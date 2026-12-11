@@ -1,171 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.151.120
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017488;
-	b=UmQHitkIBQTLgVh0nYUpDqNwaHfEc1GiN0v4LkGPxZXUuPk/GWEWo5LpQT1C6kk7q32K
-	 +pUvKMMgPtqoYy+TpkOA0vVgJkE197hpT0Ch4uKHdkHM0eNKlk8RSIzrED5sPxmaPAKA5
-	 CmlcnBgKbugeCdULn8cCYsqBtw1QXIMvN/NH6qV95t2CJ3+vuKEnnJnyDaocC9qwsT2wW
-	 tFpxymYP06OomJQxHz5eEI5shq8nXSFC7xdbwyg3b/XYHFf57PypuIXkz/INNA4N5VtH0
-	 FmwHNogB6JFQQlNecDb0mUp/9EAvE4+011PaUEJCFdd4hR8b33WXfRBlMAO9PCMl/RQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017488;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Language:Content-Type:Content-Transfer-Encoding;
-	bh=XiLqPsJeWdDO2vKsd7QUwmAlIg4LHzE9csuDRRp0iCI=;
-	b=V4/Sx07J+jsdBjzUh9h51fQ/p4h9YEuGH6OJv5V/K0Iee3WbrWecPigrWqS7NSJTPzkR
-	 iq3k+GmFQ/61M7I99rqMFqdXBwllNi7Lywv6eRjSeXitfeGembpBhgWR3T7ASlEzDoGWW
-	 TPKOhu8KQMHRwyBHGmlN7XOM93OrOZRlmUilKyJgYYXt3Ee5HX+RwR1Y2gJpWJf311ftd
-	 m5QXY8tacW08x0luWFehraQz0QUWJnmF4gdmx65VcJRwfi9sg0u88eaVkKnMWSUV6RBkU
-	 n3mDQkBI64qjZepMhJisIU9RPzAJ+9Ktt9tVN9o0O0IjkVyMTx3xl9AV5pzHjS/uXsQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=onsemi.com;
-	spf=pass smtp.mailfrom=onsemi.com;
-	dkim=pass header.d=onsemi.com header.i=@onsemi.com header.a=rsa-sha256 header.s=mimecast20250127 header.b=FpEwStCe;
-	arc=none smtp.remote-ip=170.10.151.120
-Received: from usb-smtp-delivery-120.mimecast.com (usb-smtp-delivery-120.mimecast.com [170.10.151.120])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797017533;
+	b=4lsYA27AWO1a9bLwkaFGSVjArv+0sBtQ7SVqVMkkNlxQHsUL7tD4HhyHzcMhQOywNQ5V
+	 oXN6Z7aSk4gUuZ7aWXpWbzLqN/ibJmWsLqv+zb8hXLFT+a6RBaiqJbJpimCtK5wRk/F0Q
+	 53TssN+Qv9YCEly96+fwkfsLKptNJzC3ryky28tMtgHAPRHG1+eap+tgBxVl9nx3mwy17
+	 ZTc8AJVgV9ELdGxAG9NUtZQ3YIa5A9bW+Cl13OG2WRnUEAQmOMcLUc/K3RIoxa71oVEUi
+	 feC4zMcF6gfHlgriBCgZkc+yBdyXUncSrfrC0SL6siZ/MMOxPdSpyMgJWu7+0Hfdtyw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017533;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=8b6LGTKYMQ/U5SHgBA8XMQ2NvuBwRrSDIavpomSUGZU=;
+	b=QgBj6IvntlCg7oz70OY6SkyqF+7LAinplW0e9BeKkz5BYymlhs0AebGSkaXWflknaJJE
+	 aCMogq8rEdIZ7CU3muFpmwlHrEAi2yW2UlynEiP29586LchxT5+cPG2B0JVJWBWP/PhEt
+	 QMCUFKu1rim5Ma0x4r+OiUQ/mS5IBDXYVQo6azuMwASsWl4bL+u1UkFI4sMVl1o0d6mkG
+	 a2d06TtK15ZSoPy9CQqoWSlIAQcYlM6lkEthollv+AWqkocUDz1fI91qD1GBv9Yg/x3uD
+	 Ej1RylY37Di8Z8JkGdSAf4Eu7IazzbREPkow1sjdc3tMCbz+bDQcflqffu5Uuy0yOEQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GwxXcDIo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC5EA606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:31:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC5EA606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=onsemi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=onsemi.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16FDC606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:32:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16FDC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=onsemi.com header.i=@onsemi.com header.a=rsa-sha256 header.s=mimecast20250127 header.b=FpEwStCe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=onsemi.com;
-	s=mimecast20250127; t=1797017487;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=XiLqPsJeWdDO2vKsd7QUwmAlIg4LHzE9csuDRRp0iCI=;
-	b=FpEwStCeiSE/Fm8MdvT0r85PcVujpmMwCCWbc7SjRWe8slZ5313xvY7mB18kLhIKeIglDV
-	RFLayrteBG8q4P2d/iY/hnZC5xPbhIR/4DHC+VUSEmnRXoGTGuJD5L5fFFc/v4WBhROK6L
-	AbsFgmJX2vcr/NnnL5ImIClTo5A3aiDRCncAfzXcWyHzTIHDsshdvmoG6OKyidxyzldqYU
-	auLRQwmK/NCIVras7Ntm03XsX6KlOTFbbrNOE3bc2GpXWQ7/t6mFC9rmeS6tX7m1t0jO7O
-	2DGYGbfGGyB8Oc6Jc2/ov4D7RYzAfejqGm/w0/SUGgwEiEtqrglXAU986rQnDw==
-X-MC-Rep: binary re single
-Received: from PH7PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11010063.outbound.protection.outlook.com [52.101.201.63])
- by relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id usb-mta-43-WoYZLFpeOp-HWamy66CGxw-1; Fri,
- 11 Dec 2026 19:31:22 +0000
-X-MC-Unique: WoYZLFpeOp-HWamy66CGxw-1
-X-Mimecast-MFC-AGG-ID: WoYZLFpeOp-HWamy66CGxw_1797017474
-Received: from CH0PR02MB7867.namprd02.prod.outlook.com (2603:10b6:610:110::22)
- by DS0PR02MB11087.namprd02.prod.outlook.com (2603:10b6:8:296::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Fri, 11 Dec
- 2026 19:31:09 +0000
-Received: from CH0PR02MB7867.namprd02.prod.outlook.com
- ([fe80::d722:d686:a9cb:6c2e]) by CH0PR02MB7867.namprd02.prod.outlook.com
- ([fe80::d722:d686:a9cb:6c2e%6]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
- 19:31:09 +0000
-From: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
-To: Willem de Bruijn <willemb@google.com>, "netdev-bot+sashiko@kernel.org"
-	<netdev-bot+sashiko@kernel.org>
-CC: "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net"
-	<davem@davemloft.net>, "kuba@kernel.org" <kuba@kernel.org>,
-	"pabeni@redhat.com" <pabeni@redhat.com>, "robh@kernel.org" <robh@kernel.org>,
-	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "conor+dt@kernel.org"
-	<conor+dt@kernel.org>, "parthiban.veerasooran@microchip.com"
-	<parthiban.veerasooran@microchip.com>, "horms@kernel.org" <horms@kernel.org>,
-	"corbet@lwn.net" <corbet@lwn.net>, "skhan@linuxfoundation.org"
-	<skhan@linuxfoundation.org>, "rdunlap@infradead.org" <rdunlap@infradead.org>,
-	"richardcochran@gmail.com" <richardcochran@gmail.com>, "andrew@lunn.ch"
-	<andrew@lunn.ch>, "hkallweit1@gmail.com" <hkallweit1@gmail.com>,
-	"linux@armlinux.org.uk" <linux@armlinux.org.uk>, "edumazet@kernel.org"
-	<edumazet@kernel.org>, "piergiorgio.beruto@gmail.com"
-	<piergiorgio.beruto@gmail.com>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>, "devicetree@vger.kernel.org"
-	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "linux-doc@vger.kernel.org"
-	<linux-doc@vger.kernel.org>, "jerry.ray@microchip.com"
-	<jerry.ray@microchip.com>, "ciprian.regus@analog.com"
-	<ciprian.regus@analog.com>
-Subject: RE: [PATCH net-next v13 15/15] net: ethernet: onsemi: s2500: Add
- driver support for S2500
-Thread-Topic: [PATCH net-next v13 15/15] net: ethernet: onsemi: s2500: Add
- driver support for S2500
-Thread-Index: AQHdgoP75UdlzXV9IkyxPsP7M6ZhOrdLl3KAgAAL+/CAC4SrgIAAGM9QgADjoICAAB3FYA==
-Date: Fri, 11 Dec 2026 19:31:09 +0000
-Message-ID: <CH0PR02MB7867A80A17CCD032F059494083532@CH0PR02MB7867.namprd02.prod.outlook.com>
-References: <20261202-s2500-mac-phy-support-v13-15-a2908fad2693@onsemi.com>
- <179631999583.3146.12032673410320909910@kernel.org>
- <CH0PR02MB78676D7838C3E2A07F368780834B2@CH0PR02MB7867.namprd02.prod.outlook.com>
- <willemb.1aa76eaa374e4@google.com>
- <CH0PR02MB7867340B2D16A419CDBA015483532@CH0PR02MB7867.namprd02.prod.outlook.com>
- <willemb.25acf6a5fafd@google.com>
-In-Reply-To: <willemb.25acf6a5fafd@google.com>
-Accept-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CH0PR02MB7867:EE_|DS0PR02MB11087:EE_
-x-ms-office365-filtering-correlation-id: 9fcff966-aae1-4f39-f72d-08df57bd4ec6
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|366016|23010399003|7416014|1800799024|376014|18002099003|22082099003|38070700021|10067099003|261028144727099003|261022105027099003|261026140227099003|261026121527099003|4143699003|56012099006|11063799006
-x-microsoft-antispam-message-info: mI9g77wr4K9jBfNoFuWGWYUdZBSLvXoS/KdSzy/n4/+hjFklPbfBMqh6q1Q3RTWa/Muelc+QDyPMRn1TyRzh5A6mpX6ZgYo0ydq5rixjFIPzxv4o/tb5Bh6FzXTDdmdeAPux4SOUzTemSRhI7hM1Q34oEfhdQaw7Pu4sUP3bfWAep20vgxEPSDHCDzbkEehyENI7wQfPpyPXlpAX79T3VATOdrX7HH7OTX+dt+xNnQkBtnV7/ghBizg7SIO+HUVCZAvaFdK7EnWLu/enn+mlFEZVUJUv9O5wfDJYCLig/XdVg+gEGWS+/dyNOWc3hdPLl5QJY/ZvFTzj7vTq6F77kkpIHpM5LTc6+AGU8WB2vX+aRVNWRPHxdSzDH1Q0fe0VBPtnMTUY+AvyToQZz9bvtmeRd/nkenmZ0S2JQSsnJaLJU1m5e8nbdQIBtu1ay57ScWmWMQiTDu9Axl1pQOTk31VPiBWJcs1+YTdZ5l25AuMBPFPQLz2cHYo0A8G9en2ll67m9zyWQ+DumzNQIT2td0t896Ht32L3FGN0/8SfznE6a0tb3hQFvP7edi7YibgsTdiu1RN+kAwO59lrlTmohGJXhLXWZi7Mp8voSqDq1yW5U8mD5UiEOBTD9hBu4eD9OJtcAQIbkMHDFXc3YEMBNRma6frJ+k09oSpWNgqrtOSjhK+2h9ORwH7IZW76UHgrdF/zC0Ak0BYx0KQGMu6rgGir05lLrt/hYxEEEAtoe0k=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR02MB7867.namprd02.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(7416014)(1800799024)(376014)(18002099003)(22082099003)(38070700021)(10067099003)(261028144727099003)(261022105027099003)(261026140227099003)(261026121527099003)(4143699003)(56012099006)(11063799006);DIR:OUT;SFP:1101
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?dG9pZXQxUzAvUVpvcThQVHR6STNjWTJ5NW1JMTk4Z2NkRVVyekl3ckpnM0tN?=
- =?utf-8?B?WjBjQ3lBRjN2MWowckYwMVBqQmVmQ09nRjNhR2FXV3FBUSs0NHJvSU5USXZZ?=
- =?utf-8?B?TVV5c3dOdHJUNU55RldZS1lvaUZsZWtDU015bUlmcE1KcHc0YTlESVpYNHA0?=
- =?utf-8?B?WlBhYTdkdTZ5cXQ0YnFscjAyNEFpV3JBeHlpcDd6MlRLM2RRamxpek5uSmVr?=
- =?utf-8?B?bnhETURxd2tSSnFMRHBMME9RNE41NFgwRDRZbGNpWXZmRjJRZ05TN2ZReVB3?=
- =?utf-8?B?bU1YR0JWTjAwcFliOUFCZG5YTUUxenZrQWZzb0VYK2NFZjhKNi9UZ0o0dDdV?=
- =?utf-8?B?a0VOejIyY0NkenZBaHY1QWJldEFBMjhwcFhLOWdheFJNOGpYK09IZTJJRVIx?=
- =?utf-8?B?U2hmTUdoeTUzQkhadkxhd3NiY2YrSnkzcDNiTmQ0MEZVcGZxS3hjQU04c2Rx?=
- =?utf-8?B?aHVoOHg1NDJsQ0VsU1RreThVMnFURTlSOXZOTWpFRHZoN3R6S0NnbHJOUnZ1?=
- =?utf-8?B?c1YrY0VEQUJ4dmxEVEtjSkVFMWNXcm1UR3NMQ0orWnNYNjIrN2JtTlB1OGNj?=
- =?utf-8?B?MGxqRmxaZzBuVHhpNnVIMS9QcnVrMDVPR0w4SzRxQUh3ZUxreXlDREx6amp6?=
- =?utf-8?B?N2hzT2JyMnZwR2FXbTNiYlNtMmN4OWM2cEZFQWNkQTlZcUtSc2p1ZW1McE95?=
- =?utf-8?B?VTRwRlM4aDZyc3B5MUpCdFAyR3JVMTNaWXg1cWV2bW5NVVV0Q0ZOeFY4QnBG?=
- =?utf-8?B?d21MS0ZtU3g1OTkrck9INC9rWW1PeUJudWswNSsvWEFuR01PSmdDWnhjcktS?=
- =?utf-8?B?amNRVUxQVnBKdUJQWlZCcWFZODduenJpYTBtSThQeW02TFJUejc5M2RNbFl2?=
- =?utf-8?B?cnFWS1JEQ0FpMzNMc0c3SWtoWW5HbWVnT3VwSFhONkZLZi90NU5Ea2hPL0Fk?=
- =?utf-8?B?VitrdExvREZEZERadUNmZzNpZnBvbER6RjRRVXZoRjB3dDA5dTFxWitwdVhh?=
- =?utf-8?B?VHJaYUlSQ3dZRUloNndEUzlVYXVRVDd3ZXJhdGNScHVnNzg1SDdVekNqYVlV?=
- =?utf-8?B?clpzcnJKelo2QmgzMVZlb0tQOWRPdHdQNExXUW90RjZIVjd4S2RrRFBRQkNB?=
- =?utf-8?B?OGdmeWZHY2JaQjZxZzI1dFAvN21PTmw3dnY1Y0dTVWVoTXUvWlVJeE5ldWtz?=
- =?utf-8?B?Tk80QmRueE5IRytSTU5OblJmaEtqM0NwRytudGVQUHgrSENLNDBCRDNoUldI?=
- =?utf-8?B?R0FXSXFYZWkzOVVMejVjVlJ5Q2dxWUowU0dIN0xRaVZnSUNKd21pTE45cjRO?=
- =?utf-8?B?QmdFeStudFB0YWxpdWhpdEhiMVJmZzYxcGFQK2hpeVBLNnZucFcrTmxIWFd0?=
- =?utf-8?B?NEZFWWxTemxBcXdoS0JDY1VHV1BoZm04S0ZqeFZhMUlJaEFxUnNpbjJhRnpQ?=
- =?utf-8?B?aTBDMldqOWlZVEZFTStHUXlySjBpRFFxQ2gzTXk5b3llTnJOcTBVUkZHVldR?=
- =?utf-8?B?dFBIdTZ4NWVSSFA3blp3MGJMUVIvaHF2SHBCOHlLOEJHTFU3aS92bWY5bDZk?=
- =?utf-8?B?ZjdZTFk3NjJ5ajhxNjNOSnA1Tzg5cFN4WHZVUEdGaW1mMDgxYW1jdXhEbUJw?=
- =?utf-8?B?VXlqQzRVd1ZTcG9SRVdlbHFnL0R6QUNWNTBsYzlRRXZSTWtHWklqMWVSNFFm?=
- =?utf-8?B?eGNTYm9Tdzcwb05tNE5MU2drMkFkbFBOWGs4MmExcVJxTXRQTlA3cFZuN3pn?=
- =?utf-8?B?U0xjL0dkR1NzU1k4N3RFMGduRUZFNDNVSTZEU1V6WjY5NjFrWFdUdVpwTnh4?=
- =?utf-8?B?aTZpRlptYk5wQjRLSU5JS2ZMT01LUWZIc3Z2SG1sMnAvdGJ2aWhNdWhkL1FR?=
- =?utf-8?B?aHdtYVlEazlEVHpVa3RYZ202K0VraDRVU0p6TjR3MUNBcVpLaHZZTXVCcS9K?=
- =?utf-8?B?SjZtOEt1Q3drWEFPZ3pxL2wrR3FqY1lWaGRVb1I1K21RWjR5T2xMNEIyZUEy?=
- =?utf-8?B?c1lCVXlSTTlTTWFFWWllV3pwOTZYd1lXdmg1Y1g3eUhGUEdGWG90WGlra24z?=
- =?utf-8?B?c2I3bWdXcy9raVN6bCs4bkUvaEdwejREbU90QVZJYWQ5V1JYeUpJY0xGcFpI?=
- =?utf-8?B?WnFsRjNJM1F1TmVaS2wwWUUzdXl5eUVlWHBJV1o0bkd6VWZua2dvSzJxVG9p?=
- =?utf-8?B?ZGt4M2YrL3lYVXFvTjdBcFZMWWh6djJYMmV0cUVyaTI0SlRnMHBaTCs3azJn?=
- =?utf-8?B?Y2syQUo0Znh6NTFBQ2xnTFRPVXk5dnBnRUpRbmt6eGg1elczUEsrUkZyOWMv?=
- =?utf-8?B?LzZjbzcrZ3FJS3dwY0oxSm55QzhRQTJJaDA3K2krTGlkTTBpMHBnQT09?=
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GwxXcDIo
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc2bef5e0bso6759075e9.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:32:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797017531; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TcARqMMdgUox0gHBFP+D9hz6TgJI02TE1Bhil8Rej4o+q6GJUSz0M8B9FM24ldTwbX
+         mA5rlOyUwbg6FycYhs6G67ZQ+XCjO5AaQlN8zZIuWzgf6Pb9TwOZqMG0p17GqOO21knE
+         Kzs/LpMOij7sQysODNevxEQ7j269Yj5BKTGtPlpQjkg5CpOcdZIrpMMgqShEzZAqxU3N
+         /ce3esc0Y4JauOqGlIlVfXnewBBl4ddKHMPk9d5f0tG9SSY9UFxx4FjAXOlqd/TRu48l
+         /E1ItIk/LsC525PGCzUMAMdxp8s3wZcgY6bFiVIvG+eXBuRasNEraUGfuQGmVINw6Fvn
+         NFPA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=8b6LGTKYMQ/U5SHgBA8XMQ2NvuBwRrSDIavpomSUGZU=;
+        fh=A8XbWvwuQLMZIWp2XaopYdpYJMCUbLs/DlH2ZhWRCJM=;
+        b=YpVM9DRe9cmSvbzUPhNB2IRAGZPlV5ujurKlqiTiPtcIJHPO/YimZC49bkSOwcjVap
+         lGRowgfxMLntqTNNugqgeTGuFo1Ho8Jx100+/mt7Ig84LDY+ndQ6JoO6QnGY/tSq5A0r
+         3iuKUZ7ssMMt930yTnJ1sqdR1JuMm7iVOz6AYUadnG0AmL1QtnxI8ZRtzQkzt+uId9ed
+         6cVECg5qRe0OigkastrLEDQ9HQb1Pu5ctp2gxqXIvIGak44DJEdBS6ZGPqJ8WQM2C8fs
+         7/1V64Rc4FEIHXn3u12sPBQv4hUtiQEYLzTddjoNqC50sjMOK1ukqWA2fQIWUqiY+jWp
+         gleg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797017531; x=1797622331; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8b6LGTKYMQ/U5SHgBA8XMQ2NvuBwRrSDIavpomSUGZU=;
+        b=GwxXcDIoAywTkG0vF0mM4rFvEWFxVxf2PkKQkb1XLOgHX/vRqAWA3QD3GLsz5QXEeR
+         j0+HMsRrHYCduIgHkuGDYuqiJ4Ew0vHymnf/eKxn959W+C9ysXIt+gtQ+PquaBhBFKvc
+         QMizfjpTXaUCtLw2rYyGc2ubB9XnsZ1+thI8AgwtodHUMo+GqbL+1RHu2bAPM5hm3NzC
+         0KBj9BNnUiEguxKITf/2OuV+xGFvAUsii5FOpSZvGqj38P2pVEkKN5Rz50yJMCs8WVRb
+         nC7jvMxv125qTZL9iPQBqqIiWPL3K61S3t/I8CQUiP4BfDrNKyoRjmRNnQxLv1dS+NG8
+         BItg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797017531; x=1797622331;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8b6LGTKYMQ/U5SHgBA8XMQ2NvuBwRrSDIavpomSUGZU=;
+        b=zkCgr52fmBdOiyWYNEGvQej5qg/1nvSjIfwHZi6nB25HZoTa+87Y0V4+CfZJoIf/Yi
+         57Zz5neVLTtPdoE0SBgzk214F6fMK7mvgBmBHQ28VtFHOJ5itC8PMBuWk+zzFMmWBOkp
+         YzXrhrtp8rmfzaz3Ph35oWW8+d33x6Xgsua0N1O4bBpN4418O7fpJ/yZvxnOFwMUxD13
+         DWWwifGAsC74k7TCBgSxNcGmi+5tLh5Tc706kiCk2xnqeL158c6mta0X/RX3nG52jC6A
+         eaNPTehQbg3UwjcTP2oVoO7FMaRQIEi7vWubKeqIs082NezqsXF0zxcrO/1+q8FxeU8v
+         1deQ==
+X-Forwarded-Encrypted: i=1; AL+hErG8z7CITukUuAhhIa/smMj7wx7ktppoiW4BLSRd474RfWjZh/Cu6qCvYrXw0Q/U6/vPcXylF3KMWASFoxE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/29uJu2sPEMo2iYNqoUhHaKmZVPgXj3yDZkcQz18WZRLS0LyjN
+	PvJyQcYcblwqFXwV34swoWVAUB4g1u//Iz+9JOL43S33tHOB3k0xvNq7gBzhdtxhPkoobdO4Wqp
+	jVA6B3V2h7TiraS2d1lzZRWXsLK8IZMhlOHFTm+ew
+X-Gm-Gg: AZFdTZfXdpGb2vvXrjIfYZOzjNLqaU90YQnkbZatM5CHq0xUL5JXTHhxplubNV08bdq
+	fn/kxiLePUxLS93HjcWlGQvCR+3uhEtInH4VstgeZgTupKUrlPBVn7faWjQy8UDKNpqz65X9eis
+	1Na4oDCsN/M3/n6SmgmN6CbDTnI9mPE1KKyLNel9I//7mhWt4YNQpIiZd884dbIL5StQaOYEbAS
+	DJS6XLtLqQHfgPRTFKP2ouA2O8rHi4/GgIhV+5PaCstFXEJeeOwv0zXhby9C7iO8jz6gqQE5k7n
+	VqXMmlJKp7zjZJoqKCSsD1Zlt8yLWIiTW3yQOm6+vTlEbKqUlvBcY95I9cU7UtUaGHW64kRUxIK
+	yQNAEtRGwv2FjLJpwEfJMEEOUv/IGInKUwUauuNhginkzTEdljSbycZrx/0GD
+X-Received: by 2002:a05:600c:354b:b0:4a3:5991:718 with SMTP id
+ 5b1f17b1804b1-4bc27a58b87mr72772195e9.16.1797017530808; Fri, 11 Dec 2026
+ 11:32:10 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -175,38 +104,211 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: Toz5jZx1LN8Dxedl/jgbmw9OOnSnoo2V+9A3pIAie3wEaX57uQ/5FmX0J7/X6o5kloHUNvcIlGRSB5sjPStBzcQHrT0TlqnDEqQ087jaWNzETA1+pNOcOYQix/4Uw3jOyHJ8pQ5qjWXRwwHL6K7WnOY5lEISAoplxJppGmt1WZEr2oLxt9+Vc72EtHIAXdeXFdsxBqX7rfJhZBWaQ7eYtvZSFCmFyvePa3tDCj7Vm4wdI1KU8diavKq7Q9rtNyXEtByYEOuI3sVSIBXDe9qt2D5ZUKW5S9NTcLmTChRHAsEaAOp4yOXXNJ1EczE5D2dhpaGDpbXlWH4qPHD7UQ93sA==
-X-OriginatorOrg: onsemi.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CH0PR02MB7867.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9fcff966-aae1-4f39-f72d-08df57bd4ec6
-X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 19:31:09.1821
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 04e1674b-7af5-4d13-a082-64fc6e42384c
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: WFZ/EW+oFa4YBlYVx6ruTlubUqYBGbHj3rX/wQQ12rUrKUfM/RA983/5k2zjWHui/fg1F65tt++Fdz78yTu4349NFp7AMYv5DgOP+zTx53E=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR02MB11087
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: rpX2SMMMr5qDVKaaw-HBfvcjTGTCz68lh_8bMaZaon0_1797017474
-X-Mimecast-Originator: onsemi.com
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: base64
+References: <20261209183232.2129429-1-bgardon@google.com> <DNGS5BHFVOCI.3MUJ9QDFC4NVE@gmail.com>
+In-Reply-To: <DNGS5BHFVOCI.3MUJ9QDFC4NVE@gmail.com>
+From: Ben Gardon <bgardon@google.com>
+Date: Fri, 11 Dec 2026 11:31:59 -0800
+X-Gm-Features: Aa3M54p1zDqRTr534MfEYEn883S-Zm97bsTLbBN0hshKB80KbTDQkP2cz2zipTs
+Message-ID: <CANgfPd85VR3FzhhVPk37C0bo7LKysLOCNMU4sO6DHBBzisGKNg@mail.gmail.com>
+Subject: Re: [PATCH bpf-next v5 00/13] mm: BPF OOM
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, chris@chrisdown.name
+Cc: Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal Hocko <mhocko@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Tejun Heo <tj@kernel.org>, 
+	JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	David Rientjes <rientjes@google.com>, Suren Baghdasaryan <surenb@google.com>, Josh Don <joshdon@google.com>, 
+	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, Chuyi Zhou <zhouchuyi@bytedance.com>, 
+	Yafang Shao <laoar.shao@gmail.com>, Lian Wang <lianux.mm@gmail.com>, benbwgardon@gmail.com, 
+	bpf@vger.kernel.org, linux-mm@kvack.org, cgroups@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-DQo+IC0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQo+IEZyb206IFdpbGxlbSBkZSBCcnVpam4g
-PHdpbGxlbWJAZ29vZ2xlLmNvbT4NCj4gU2VudDogRnJpZGF5LCBEZWNlbWJlciAxMSwgMjAyNiA5
-OjI3IEFNDQo+IFRvOiBTZWx2YW1hbmkgUmFqYWdvcGFsIDxTZWx2YW1hbmkuUmFqYWdvcGFsQG9u
-c2VtaS5jb20+OyBXaWxsZW0gZGUgQnJ1aWpuDQo+IFN1YmplY3Q6IFJFOiBbUEFUQ0ggbmV0LW5l
-eHQgdjEzIDE1LzE1XSBuZXQ6IGV0aGVybmV0OiBvbnNlbWk6IHMyNTAwOiBBZGQgZHJpdmVyDQo+
-IHN1cHBvcnQgZm9yIFMyNTAwDQo+IA0KPiA+IEhvcGUgdGhpcyBpcyBvay4gSWYgbm90LCBjZXJ0
-YWlubHkgd2UgY2FuIHJlLXN1Ym1pdCB3aXRoIHRoZSBjaGFuZ2VzIHlvdSBzdWdnZXN0ZWQuDQo+
-IA0KPiBDYW4geW91IHJldmlldyB0aGlzIHBhcnQgaW4gcGFydGljdWxhcjoNCj4gDQo+IEF0dGVt
-cHRpbmcgYSBiZXN0LWVmZm9ydCByZXN0b3JlIG9mIG5kZXYtPmRldl9hZGRyIG9uIGZhaWx1cmUg
-KGFzIHNpYmxpbmcNCj4gZHJpdmVyIGxhbjg2NXhfc2V0X2h3X21hY2FkZHIoKSBhbHJlYWR5IGRv
-ZXMpDQoNCg0KDQpMb29rcyBsaWtlIHRoaXMgaXMgdGhlIHByZWZlcnJlZCBhcHByb2FjaC4gU3Vy
-ZS4gV2Ugd2lsbCBhZGQgdGhhdCByZXRyeS4NCg0KTGV0IHVzIGNoYW5nZSB0aGUgc2VyaWVzJyBz
-dGF0ZSB0byAiQ2hhbmdlcyBSZXF1ZXN0ZWQiLiBXaWxsIHJlc3VibWl0IHdoZW4gcmVhZHkuDQoN
-Cg0KPiANCj4gSWYgdGhhdCBzaG93cyBhbiBlYXN5IHBhdGggdG8gcmVzb2x2aW5nIHRoaXMsIGl0
-IGlzIHByZWZlcmFibGUgYXMgbW9yZQ0KPiByb2J1c3QuDQo+IA0KPiBJZiBub3QsIGZpbmUgdG8g
-bGVhdmUgaW1oby4NCj4gDQo+ID4gU2luY2VyZWx5DQo+ID4gU2VsdmENCj4gPg0KDQo=
+On Wed, Dec 9, 2026 at 8:49=E2=80=AFPM Alexei Starovoitov
+<alexei.starovoitov@gmail.com> wrote:
+>
+> On Wed, Dec 09, 2026 at 10:32 AM Ben Gardon <bgardon@google.com> wrote:
+> > To make BPF OOM immediately usable without requiring clang or kernel
+> > sources on target machines, patches 8-12 provide a built-in
+> > systemd-oomd style policy compiled as an lskel. It is disabled and
+> > unloaded by default, can be enabled at boot via
+> > bpf_preload_oomd.enabled=3D1 or at runtime via
+> > /sys/module/bpf_preload_oomd/parameters/enabled, and can always be
+> > overridden by user-loaded bpf_oom_ops policies.
+>
+> Thanks. It's getting there,
+> but it's not quite out-of-the-box experience I was talking about.
+
+Thanks, I suppose I was responding to your request without entirely
+understanding how you envisioned this being used, or being personally
+familiar with systemd oomd beyond Roman's re-implementation.
+In response to your question and Chris's helpful comments on patch 9,
+I actually went and read the docs.
+Questions below so I can get this right in the next version of this series.
+
+>
+> To protect one service from the OOM killer the admin has to:
+
+Is ManagedOOMPreference the primary usecase you care about? I ask
+because I want to understand how you envision this being used, given
+that the policy in this series is invoked reactively in response to a
+kernel OOM versus in response to PSI or some other system. (Though
+such triggers could certainly be added in a subsequent series.)
+
+Chris commented on differences in how reclaim history is handled, but
+I have no way of knowing whether that's a consideration anyone is
+interested in for this policy trigger.
+
+I'm somewhat inclined to only handle the ManagedOOMPreference
+initially, and add the pgscan_delta stuff in a later commit running
+proactively off PSI hooks or a timer. WDYT?
+
+I'm nervous to take on the potential maintenance / compatibility
+overhead of claiming parity with or, similarity to, systemd oomd.  Is
+that valuable or would calling this just managed_oom_preference_policy
+be adequate initially?
+
+>
+>   1. build with BPF_PRELOAD=3Dy and BPF_PRELOAD_OOMD=3Dy
+>   2. echo 1 > /sys/module/bpf_preload_oomd/parameters/enabled
+>   3. mount one more bpffs. populate_bpffs() pins the maps at mount time
+>      only, and /sys/fs/bpf is mounted before step 2.
+>   4. find the id of the cgroup and write it into oomd_policies
+>   5. do step 4 again after a restart of the service.
+>      The new cgroup has a new id.
+>
+> quite cumbersome.
+>
+> Steps 2-5 can go away.
+>
+> For example
+>
+> iirc systemd keeps ManagedOOMPreference=3D in the user.oomd_omit and
+> user.oomd_avoid xattrs of the cgroup, so bpf_cgroup_read_xattr()
+> can read them and do its thing.
+>
+> The unit files that people have today will start to work.
+
+Oh that would be very convenient. I can certainly do that.
+
+>
+> Here is what to aim for:
+>
+>   the user wants to         the user does
+>   ------------------------  ------------------------------------------
+>   see the policy            bpftool link
+>   turn it off               BPF_LINK_DETACH, or the boot param
+>   load a different policy   BPF_LINK_UPDATE to another bpf_oom_ops map
+>
+> Whether to default bpf-oom on/off at boot time is arguable,
+> but if people selected BPF_PRELOAD_OOMD=3Dy, I think default=3Don is expe=
+cted
+> and bpf_preload_oomd.enabled=3D0 will turn it off.
+
+That makes sense and is very concrete. Thank you.
+
+>
+> Also pls rebase
+>
+> diff --git a/kernel/bpf/cgroup.c b/kernel/bpf/cgroup.c
+> index e4e680d..ecb5698 100644
+> --- a/kernel/bpf/cgroup.c
+> +++ b/kernel/bpf/cgroup.c
+> @@ -3265,7 +3265,11 @@ int cgroup_bpf_struct_ops_attach(struct bpf_map *m=
+ap, const union bpf_attr *attr
+>                 return err;
+>         }
+>
+> -       cgrp =3D cgroup_get_from_fd(attr->link_create.target_fd);
+> +       /* No target_fd: the root of the cgroup namespace of the caller *=
+/
+> +       if (attr->link_create.target_fd)
+> +               cgrp =3D cgroup_get_from_fd(attr->link_create.target_fd);
+> +       else
+> +               cgrp =3D cgroup_get_from_path("/");
+>         if (IS_ERR(cgrp)) {
+>                 err =3D PTR_ERR(cgrp);
+>                 goto cleanup;
+> diff --git a/kernel/bpf/preload/Kconfig b/kernel/bpf/preload/Kconfig
+> index aef7b0b..f7b4fe5 100644
+> --- a/kernel/bpf/preload/Kconfig
+> +++ b/kernel/bpf/preload/Kconfig
+> @@ -18,4 +18,11 @@ config BPF_PRELOAD_UMD
+>         help
+>           This builds bpf_preload kernel module with embedded BPF program=
+s for
+>           introspection in bpffs.
+> +
+> +config BPF_PRELOAD_OOMD
+> +       bool "Built-in systemd-oomd style BPF OOM policy"
+> +       depends on CGROUP_BPF && MEMCG && BPF_JIT && BPF_LSM && DEBUG_INF=
+O_BTF
+> +       help
+> +         Attach a systemd-oomd style BPF OOM policy to the root cgroup a=
+t boot.
+> +         bpf_preload_oomd.enabled=3D0 on the kernel command line turns i=
+t off.
+>  endif
+>
+> diff --git a/kernel/bpf/preload/bpf_preload_oomd.c b/kernel/bpf/preload/b=
+pf_preload_oomd.c
+> new file mode 100644
+> index 0000000..ab78684
+> --- /dev/null
+> +++ b/kernel/bpf/preload/bpf_preload_oomd.c
+> @@ -0,0 +1,46 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+> +#include <linux/init.h>
+> +#include <linux/module.h>
+> +#if __BYTE_ORDER__ =3D=3D __ORDER_LITTLE_ENDIAN__
+> +#include "oom/reactive-systemd-oomd/oomd.lskel-little-endian.h"
+> +#else
+> +#include "oom/reactive-systemd-oomd/oomd.lskel-big-endian.h"
+> +#endif
+> +
+> +static bool enabled =3D true;
+> +module_param(enabled, bool, 0444);
+> +
+> +static int __init load(void)
+> +{
+> +       struct oomd_bpf *skel;
+> +       int err;
+> +
+> +       if (!enabled)
+> +               return 0;
+> +
+> +       skel =3D oomd_bpf__open_and_load();
+> +       if (!skel) {
+> +               err =3D -ENOMEM;
+> +               goto out;
+> +       }
+> +       /* bpftool generates it with target_fd =3D=3D 0 */
+> +       err =3D oomd_bpf__attach(skel);
+> +       if (err)
+> +               goto out;
+> +       /*
+> +        * This reference keeps the policy attached. The link has an ID. =
+The user
+> +        * sees it, detaches it or updates it to another bpf_oom_ops map.
+> +        */
+> +       err =3D PTR_ERR_OR_ZERO(bpf_link_get_from_fd(skel->links.bpf_oomd=
+_ops_fd));
+> +       /* The fd can be 0 this early and skel_closenz() skips 0, see bpf=
+_preload_kern.c */
+> +       close_fd(skel->links.bpf_oomd_ops_fd);
+> +       skel->links.bpf_oomd_ops_fd =3D 0;
+> +out:
+> +       oomd_bpf__destroy(skel);
+> +       if (err)
+> +               pr_warn("failed to attach the OOM policy: %d\n", err);
+> +       enabled =3D !err;
+> +       return err;
+> +}
+> +late_initcall_sync(load);
+>
+> pw-bot: cr
