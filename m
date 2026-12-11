@@ -1,67 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796949831;
-	b=NdgUqFudO8tl90HWxMggcgyqu8FDAXBDPkR2WUEh2xpxWZrrcQobCwKPrXWDzSI+Gsyd
-	 Q6HurkQQGdO2VbBMd+oCwwFsliaO2NxayEGgYqnv8C0mnRUUhLvR80ORow42t40hbiGsK
-	 KLF6fBV6Z9J4ahIHiETBGEN5CwYyHnKfFnYYI5yikaaB24kcjv10E+21yjJf/pUu3dYEh
-	 rlatcW3cLjLpOhbOhQr3qyt7C4lUQLQSiFd+a3Zc0gKrydwVuKpC445D3Rq0BW7pKqa2F
-	 QEJDvrJaqeeGvN0JRyL+xh2tNtR6f5Y+QmFmjVLz+RdJJKLx9ffaN9co30Irn4CbmaA==
+	t=1796949994;
+	b=WhnbAzF0jwtt2xvLpUz97ZoErh1cmMnBgANMn0OMM8ONuHFMs3iSeymPH7fekfsEPzUD
+	 SrQJ27R0hs+M2Bh89TUgNEf9SPlYvSVbRUtSaDsMTRqiL/uw+YlqGdxtj4NfYCQjbNRCY
+	 zNdvNvZf9L/uQEec7i6+gC32hh5xzFO1KOuFeN305fF+flBsH1Dqxch/nTkdSPRkVgNoS
+	 wi0G0IbqP8Q8gOGl/AwN7KdStMZW1bgtsIG97yei2lKP+/zDkY1THkfausqa8kcEffwEQ
+	 bwB7J34CZ0CAfHT01kf1h0hnIsbicpMLodFyinnO4mI1qNNF3rEbP9IWvGBba8c1UpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796949831;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=gATCfxk9/lZPpP4Jx2hiBIIrufJiekvr4Gwmy743RYU=;
-	b=qaeeEFXMtaw9OWMCIknPjOzmDGJ8BfNbnTlcrdWB5u8yJo4fuU9ddkBLFFnxyk7Nf4BN
-	 JU4El4Y7UeWpvh/++mU60cuIXK/kZbcuMaDGSYz6NIWJKpjQfUEpXroQMWNUIgX7IOwsL
-	 SACMxXB86kSR//Ohqo9uHFfyWP8q6kI/IBOz8ZdrdCDYlW8RWdwhyxHYMHy3tq3PVVfKZ
-	 9E+wo7VfDvQ382kIImvdUWQerrSW+9n93NSkExAavmoCtg5ToYjYPsN8KiydJXxer4WYu
-	 Sp4/PQu6g481mSynzZP6/QE48q/obj1ySFoXjnrX/yCEaQWG92CPZ2K+XEpcFuONIng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796949994;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=KXrIakbwtbSbLn6aiwdyxRByAXpGbQadf9bX7oL/3Ak=;
+	b=CF2w0S+76DnPvepNaRVUO7H+S8z/z90RZ4gZPLFKFWMG5hGen5B73XL5G0/BL4SoVHSu
+	 Q/z1fZc+USkxwYb9u+4MWCm9K4bCr9NMdgFgzUU3mo3/dBQLaFbaLncTa+QCWmDVE+rSJ
+	 EZb+lsI9FDVPVMAgqDyvvLRBfYs/IwxnmKyIs8KYbFvOdQ+hWMekSiUWZWBljFQ+s2ICs
+	 M97roXnmacaT8ID4izZ2sIkDw3zy0HYAEtFOEnCgQ93/zt3hFf3UfNlkZW2swwtoWcEhE
+	 lg12N/1ae66D6Qy0v1Nrc3PJCE6q/WxCKgy300iPM1CtXGTonCnxKggO3TlGvxCjQHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=tFPrghGT;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C2F66606A31A;
-	Fri, 11 Dec 2026 00:43:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2F66606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTQLT5Ke;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BF48606A31A;
+	Fri, 11 Dec 2026 00:46:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=tFPrghGT
-Received: from localhost (unknown [4.194.122.170])
-	by linux.microsoft.com (Postfix) with ESMTPSA id AA71020B7167;
-	Thu, 10 Dec 2026 16:43:38 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com AA71020B7167
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796949826;
-	bh=gATCfxk9/lZPpP4Jx2hiBIIrufJiekvr4Gwmy743RYU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=tFPrghGTc3cum0ABb3c1Ir8i2M2husW6tKlvsxMXJ15HssJZ6QC2ieY25cIpF1Kmt
-	 SLdotWrIKe0AubcF0huq0mbckdcsXfT/sBInyjltebSIKjU2UATcrE9PBXmBf2ejdI
-	 bq/7p7AfVHMBimxYuzFwNndA5bBgJbKMngJFdiEQ=
-Date: Thu, 10 Dec 2026 16:43:36 -0800
-From: Jacob Pan <jacob.pan@linux.microsoft.com>
-To: Mukesh R <mrathor@linux.microsoft.com>
-Cc: linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org,
- iommu@lists.linux.dev, linux-arch@vger.kernel.org, jgg@nvidia.com,
- haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
- dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
- joro@8bytes.org, will@kernel.org, robin.murphy@arm.com, arnd@arndb.de,
- jacob.pan@linux.microsoft.com
-Subject: Re: [PATCH V4 5/5] x86/hyperv: Implement root partition IOMMU
- kernel only driver
-Message-ID: <20261210164336.00001c6c@linux.microsoft.com>
-In-Reply-To: <61a85f4b-b2c9-1b31-b978-318d5c2b86b3@linux.microsoft.com>
-References: <20261105020106.3496339-1-mrathor@linux.microsoft.com>
-	<20261105020106.3496339-6-mrathor@linux.microsoft.com>
-	<20261110221905.000009e2@linux.microsoft.com>
-	<61a85f4b-b2c9-1b31-b978-318d5c2b86b3@linux.microsoft.com>
-Organization: LSG
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTQLT5Ke
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F48A1F0092B;
+	Fri, 11 Dec 2026 00:46:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796949994;
+	bh=KXrIakbwtbSbLn6aiwdyxRByAXpGbQadf9bX7oL/3Ak=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=iTQLT5Kevk27Sfgi/tbVn1Iw6glmsEriT+3gsBsRWYY8DQrpczYrGcXGhNc2PaWia
+	 IQeDB39MDt2YjoxC1pJmh+PDHnHF9mq5ZzKqZbD+BoplwpC6qFTezS26l7e+3uPJbm
+	 85UJ7vMsOIxGbA2UiuQawuwBYVli2h/rm7rrIv3zh+ZG7sWyqi0PIws3B8FWv08MLd
+	 cOHft850KGaC4d3pafKlkSk5196LhZAkLNRDvr8qD2yDkn0t5D9uo0Hk1koAwXjtf/
+	 HQMyohIHciJxg0ZnABsr2sDDDmCtm2d4Z7xmadf6SHDHGOAq8Y50wYh4pldayB//3t
+	 IwdL5NVN1eY3Q==
+Message-ID: <2f88ec31-093c-4094-bc87-df9ee3fdf7f7@kernel.org>
+Date: Fri, 11 Dec 2026 00:46:30 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,45 +51,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/4] media: iris: Tear the core down when the firmware
+ does not become ready
+To: Bryan O'Donoghue <bod@kernel.org>,
+ Gourav Kumar <gourav.kumar@oss.qualcomm.com>,
+ Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Stefan Schmidt <stefan.schmidt@linaro.org>,
+ Hans Verkuil <hverkuil@kernel.org>, Vedang Nagar <quic_vnagar@quicinc.com>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261203-iris-core-open-error-fixes-v1-0-c932ddcee73a@oss.qualcomm.com>
+ <20261203-iris-core-open-error-fixes-v1-1-c932ddcee73a@oss.qualcomm.com>
+ <gSh1kbsZwIGr2fp7eyoTNMaJ_1x_E7goIopFXymQ2mudgDmmA5EVxars6GLNhnDvXFXTMbXZw1z9zUOuk8eRVw==@protonmail.internalid>
+ <496fadab-9751-4134-bfcc-d5ca1fcff655@linaro.org>
+ <3d6e5cfd-fb7f-4ed5-9f1e-9475e44c65f8@kernel.org>
+From: Bryan O'Donoghue <bod@kernel.org>
+Content-Language: en-GB
+Autocrypt: addr=bod@kernel.org; keydata=
+ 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
+In-Reply-To: <3d6e5cfd-fb7f-4ed5-9f1e-9475e44c65f8@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Hi Mukesh,
-
-On Wed, 9 Dec 2026 17:49:21 -0800
-Mukesh R <mrathor@linux.microsoft.com> wrote:
-
-> >> +static int hv_iommu_map_pages(struct iommu_domain *immdom, ulong
-> >> iova,
-> >> +			      phys_addr_t paddr, size_t pgsize,
-> >> size_t pgcount,
-> >> +			      int prot, gfp_t gfp, size_t *mapped)
-> >> +{
-> >> +	u32 map_flags;
-> >> +	int ret;
-> >> +	u64 status = 0;
-> >> +	ulong npages, sav_iova = iova, done = 0;
-> >> +	struct hv_iommu_domain *hvdom = to_hv_domain(immdom);
-> >> +	size_t size = pgsize * pgcount;
-> >> +
-> >> +	map_flags = HV_MAP_GPA_READABLE;	/* required */  
-> > Why required? If the core asks for write-only, this still grant read
-> > access? VT-d S2 PTE has separate R W bits.  
+On 11/12/2026 00:18, Bryan O'Donoghue wrote:
+> struct iris_core {
+>          enum iris_core_state                    state;
+> <snip>
+>          struct mutex                            lock; /* lock for core 
+> related operations */
+> };
 > 
-> Hypervisor will fail the mapping hypercall if this is not set.
+> So... is core->state, the literal state variable for the whole core 
+> protected by this mutex or not ?
 > 
-> > Maybe reject write-only if mshv cannot handle it.
-> > if ((prot & IOMMU_WRITE) && !(prot & IOMMU_READ))
-> >      return -EINVAL;  
-> 
-> That would require urgent addressing of the iommu core to pass R.
-> But, in general, if entry is writable, read has to be ok imo...
-> so i agree with hyp team that this should be ok.
-Actually, I think adding R=1 permission does not further violate DMA API
-expectations in that S1 PTE (when used for paging domain) has only 1
-bit for R/W, when write permission is given, read is already allowed by
-the HW. See vt-d spec 3.6.1 Access Rights, AMD v2 has similar rules
-Maybe just add the above as a comment.
+> This code looks pretty racy to me right now.
 
-Thanks,
-Jacob
+struct iris_core{} is an absolute leviathan of a thing its as clear as 
+mud what the core mutex actually protects - the whole iris_core struct 
+would be the obvious thing but - I'd guess if we audited the code we'd 
+find some pretty flaithiúlach [1] use of mutexs in this respect.
+
+Actually I'm suggesting exactly that. A sober, incisive look at what 
+exactly struct mutex is supposed to protect "lock for core related 
+operations" ?
+
+Means almost nothing - operations is what a CPU does constantly. Which 
+operations ?
+
+I'm picking on iris_core->state but it seems to me that a variable that 
+lives in iris_core is therefore protected by iris_core->lock. Clearly 
+that is not strictly enforced so to me the locking strategy here looks 
+.. random.
+
+The lock should spell out explicitly in as excruciating detail as 
+possible what it in fact does and does not protect "core related 
+operations" ain't it - I have no idea as a reviewer what that pertains 
+to - not the state variable of iris_core ? There can't be a more 
+important representation than the current state of the core.
+
+[1] https://www.teanglann.ie/en/fgb/flaithi%C3%BAlach
+
+---
+bod
