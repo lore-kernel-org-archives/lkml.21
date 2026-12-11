@@ -1,78 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007070;
-	b=GCixNKDvT+UxJf1fcjJLBKwWv+1seC9mHunYB44hu07q42Rhk6zF2YDXV1zbDtRDisf6
-	 jjGNb+KydljRsOhioSm+yzXNPb/2joY0ZlwIqyHbzNaB+Z5tEtuvqtVPSuzJPRxRIImG5
-	 bm1OlkQEfbobpDkGTUUlUlTtneOpMbFfpr//doLDcnxADomuV2n8XK8+XQMQ5rRv913OT
-	 sbkXTQME1OBCihFnA8KADsOz2vYcFAy7c4ok4G3/53bXQOiSmehy5+NTyjDAvAJ13o+y6
-	 +hXl6RmW34FmaSwvY5/fjH5HvOqugpSdw7R7gZBeKIeKOmThq7rYb3vkyjCjqyCbnvQ==
+	t=1797007096;
+	b=1PnTCsKBW8EE9OWboiNCetnX6aOfQBDG7NpBCsLOShbj8RjS+iNEeLITJMyJ6o/xNuxN
+	 EDD5Gr+x6kPGUU0y0Rfhf0k5UIi3d4lKQkberWyHUjIVG/e/txKJFMfPoJjhR6LaiFYFG
+	 uP5ulFoaopzv2953LixeNhb6NenrSandg7Af15//5Ddzjd7jNCYvTY0NnmHpwi2LGdJyY
+	 +R4/wklO7X8Oevl0BJTESxlq81wCx+kE2GrLy0TBQXkzE8Kh7S6f7mPGbdm0tdZ25se0b
+	 Y/5mBEz1KZACmk+M/uw//Qgm+guLiwJuRl1IP+4YKefj9vh2UHf3pohI7RJzRKgNxPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007070;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=GvGI15SrgM/lwMrAGTQlhNZKtwm2auFwh4NUfi//6YE=;
-	b=AgqEmYjDn/bSu32ridfXahCjhy7xHa5yb12MgOQXZtt/TL4/rP0JqUmL2at71NRTJF2T
-	 Xm5T3L7f4V0cvtdjq7k42AmvJnU5GJZoOLbGBNTfAlkzTi6NXsVTbr3eR60555fKt4Lf4
-	 +g4+hxQ7uV6DvlLR0tu8jvaAHO+QLSy4ANZtXZUTNRUUh2ZjDuzkg4yR188cuIp6i9+bY
-	 BeM6kxfgX9/PItmkqU3BjP4FQrav2zaaQJjZ/SiAstOOMHLaR8Ay3aGr7oqFCvDiSoAtc
-	 M/IUejS0SfWB35EfVUKvQUCdNHH9KUjuHruaRaSHYDce+hXKqnCdXL2W7Ow/2vxKUaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007096;
+	h=Received:DKIM-Signature:Date:Message-ID:User-Agent:From:To:Cc:
+	 Subject;
+	bh=YNsh9yNlNDvpGCy+9AM7Y4V4wuQ1Ptmc5WweKEqdwa0=;
+	b=3oArancuZLIlIoBCSPTO1bn4tAxdjb6hTZROk18ghG1RwxTsEg8cHqoEzne+oepFkccP
+	 brVs2hUqMNuQH4rXnik8FlRc1puNesx+dNZ8i8V032Sxggpl4w2/gQHtY0iTm2KFUyE4o
+	 1MrFRW728/CJ/6zqAoftxpR5GQUoS6t9SNRNPfqKBlcAAV0FFd+bJjMcL24eECbHhVPWI
+	 S9eIcuU3kET/SO7U2huLGtIXGvHYGQluSHRnywjEML2buq/fA+BmhhhcSZl8AqnKgqcnT
+	 w9rD5bPtyGqY0tJg5+KnBpKs1IylmHJ85wBnCQmCbyYCRjUrmvORn7ANgrVqvnFS/fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="swbqe/mE";
-	arc=none smtp.remote-ip=35.89.44.37
-Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOYavqhh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE9B2606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:37:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE9B2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF2E9606A31A;
+	Fri, 11 Dec 2026 16:38:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=swbqe/mE
-Received: from eig-obgw-5002b.ext.cloudfilter.net ([10.0.29.226])
-	by cmsmtp with ESMTPS
-	id bo3PxTijNVK9Uc3czxUyG2; Fri, 11 Dec 2026 16:37:49 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id c3cyxNK9z2M28c3cyxWQyA; Fri, 11 Dec 2026 16:37:49 +0000
-X-Authority-Analysis: v=2.4 cv=ff+ty1QF c=1 sm=1 tr=0 ts=6b1c26dd
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=gAnH3GRIAAAA:8 a=_jlGtV7tAAAA:8
- a=VwQbUJbxAAAA:8 a=xIEnxEUKAAAA:8 a=P1BnusSwAAAA:8 a=02jLcEg26UWwcPCzHaAA:9
- a=nlm17XC03S6CtCLSeiRr:22 a=JpDqF-G6Ufas406PgLIE:22 a=D0XLA9XvdZm18NrgonBM:22
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:MIME-Version:
-	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=GvGI15SrgM/lwMrAGTQlhNZKtwm2auFwh4NUfi//6YE=; b=swbqe/mEE+MkIpmBj4r7c2N2Rk
-	ctckzvINNkmIswli1m16EYkP80nU7gNd8ZHYHPL4SnJHylop7ho8sajreVgdWzTVUV+A0bxoIs3nJ
-	6OkIUBlUnhqyszfHioF8U5K6SuA5jhZ7Re8FHTopW+Hd30U8r4PbX8N0XJQy2QMa0NeVPLRG2e4JN
-	2b6LnI9/te85d+j0IMcbOeCHQQNfyN1doFjZaar1HUApEYcJCgkOekbj6Ili6PtieQ1/9i3nOwcvI
-	wkN7d0izwdkJ1ozbeuFmm2r0T/ctn97FgwsPUkC8742JmRZU37EFOVg5D8uV7jyBMyzyVi2kSYKCU
-	9Hh0i8DA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:50066 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xc3cy-00000002dOV-1WWg;
-	Fri, 11 Dec 2026 22:07:48 +0530
-From: Guenter Roeck <linux@roeck-us.net>
-To: Hardware Monitoring <linux-hwmon@vger.kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH] MAINTAINERS: Drop explicit entry for MAX6650
-Date: Fri, 11 Dec 2026 08:37:46 -0800
-Message-ID: <20261211163746.673577-1-linux@roeck-us.net>
-X-Mailer: git-send-email 2.45.2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOYavqhh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 772861F01562;
+	Fri, 11 Dec 2026 16:38:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797007096;
+	bh=YNsh9yNlNDvpGCy+9AM7Y4V4wuQ1Ptmc5WweKEqdwa0=;
+	h=Date:From:To:Cc:Subject;
+	b=oOYavqhhIi1tm/bj84F+JaSf9TBFfdx7dCZw2jihdETm9KWQhlikaavi+hIhZdbf0
+	 lSk3UFABRnaAdKYBC59QDHYVtjGTbva8XZaB1jkBQDB1RYhbHlk+2gugBZKpvq9QM+
+	 YSG6qA2Y9B3NGTxtCUIoXGWxgWVesMyXL+9AFvaR/popJ2mziPxu4TJcyPwT21QI+5
+	 pEM+2w2UvQGAL6jOVKSbBjtC+prTVJj/r7u8dD0kp1+69fBtqMz0HgVU/LxMJygT1S
+	 ct0Ab0LrK5gjo3gr7vk20vMFLOIKPRQ3LBtYsPLREp1wHOjykKcL5VJ/qTd+HDjllW
+	 97qX5zeSDwSEA==
+Date: Fri, 11 Dec 2026 17:38:12 +0100
+Message-ID: <20261211162752.390735087@kernel.org>
+User-Agent: quilt/0.69
+From: Thomas Gleixner <tglx@kernel.org>
+To: LKML <linux-kernel@vger.kernel.org>
+Cc: Marc Zyngier <maz@kernel.org>,
+ Gregory Clement <gregory.clement@bootlin.com>,
+ Radu  Rendec <radu@rendec.net>,
+ Alexandre Mergnat <amergnat@baylibre.com>,
+ Fil Dunsky <filipp.dunsky@gmail.com>,
+ Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>,
+ Alex Elder <elder@riscstar.com>,
+ Mark Brown <broonie@kernel.org>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ Talel Shenhar <talel@amazon.com>,
+ Bjorn Helgaas <bhelgaas@google.com>,
+ Herve Codina <herve.codina@bootlin.com>,
+ Johan Hovold <johan@kernel.org>,
+ Jiri Slaby <jirislaby@kernel.org>,
+ linux-arch@vger.kernel.org,
+ Jonathan Corbet <corbet@lwn.net>,
+ linux-doc@vger.kernel.org
+Subject: [patch 0/5] genirq/irqdomain: Setup/teardown related updates and
+ documentation
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,59 +71,39 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xc3cy-00000002dOV-1WWg
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:50066
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 1
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfCb6jxgexGg9RPToInHNiXN0+bwLfEEkDxvLsh+7gtoApkNBlAL58KLOKR/N0zevafkeXkGH3WozQluvVRXSbtbG3v+huQs8gGwJACL1iPvNzkTYrSU/
- AhAXGr8XpRu2NqC8Mv1TiPfUt/mey9OlEtkg7aWFqjyrzjjiAGAvsl8deTNQ3V4BBA+fgpNtNwxcJCmkuZlPh3wVCpmHeiE5hjtLPlU98aG8U+MNujEN0lZa
 
-The max6650 hardware monitoring driver has its own MAINTAINERS entry and
-is marked as Orphan.
+The setup and teardown of interrupt domains in general and especially for
+demultiplex handlers has been a recurring issue in reviewing patches.
 
-There is no such thing as an orphaned hardware monitoring driver: All
-hardware monitoring drivers with no explicit maintainer are maintained
-by the subsystem maintainer. Drop the explicit MAINTAINERS entry for
-MAX6650 to reflect this.
+I got tired of repeating myself, so sat down and wrote up a summary of all
+the pitfalls and issues related to that topic in the core-api/irq/
+documentation.
 
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Resulting from the discussions and the write up I also came up with two
+related code changes:
+
+  - Extend the sanity checks of chained interrupt handler installation to
+    prevent installing one on a redirection enabled demultiplexed
+    interrupt.
+
+  - Provide a way to store the domain pointer in domain specific data
+    before publishing it.
+
+>From a quick check throughout the tree there are at least 50 drivers which
+are affected by the ordering problems related to startup and teardown not
+counted the issues with demultiplex handlers.
+
+I've Cc'ed the folks who recently submitted related patches and a subset of
+maintainers which have potentially affected drivers in their subsystem.
+
+Thanks,
+
+	tglx
 ---
- MAINTAINERS | 6 ------
- 1 file changed, 6 deletions(-)
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 55b138375991..7a91924d8da3 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -16406,12 +16406,6 @@ W:	https://ez.analog.com/linux-software-drivers
- F:	Documentation/devicetree/bindings/rtc/adi,max31335.yaml
- F:	drivers/rtc/rtc-max31335.c
- 
--MAX6650 HARDWARE MONITOR AND FAN CONTROLLER DRIVER
--L:	linux-hwmon@vger.kernel.org
--S:	Orphan
--F:	Documentation/hwmon/max6650.rst
--F:	drivers/hwmon/max6650.c
--
- MAX9286 QUAD GMSL DESERIALIZER DRIVER
- M:	Jacopo Mondi <jacopo+renesas@jmondi.org>
- M:	Kieran Bingham <kieran.bingham+renesas@ideasonboard.com>
--- 
-2.45.2
-
+ Documentation/core-api/irq/index.rst            |    1 
+ Documentation/core-api/irq/irq-domain.rst       |  213 +++++++++++++
+ b/Documentation/core-api/irq/demultiplexing.rst |  367 ++++++++++++++++++++++++
+ include/linux/irqdomain.h                       |   11 
+ kernel/irq/chip.c                               |   74 ++--
+ kernel/irq/irqdomain.c                          |    8 
+ 6 files changed, 640 insertions(+), 34 deletions(-)
