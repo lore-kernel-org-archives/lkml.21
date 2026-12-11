@@ -1,79 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796947211;
-	b=BNvlfKS6r5hhsLO4hRYKLl++76Vm5G6oZf0228kPAq2CjVP2opmA53/8Bmg8I0OsLQTA
-	 aKttU4jnOFiSGF2I9NmdpzwjJmdZ0Q+NOBT+qJ5MUX4HUShyISyCBYF1GRCrxna2SverM
-	 n3IIMnK1xSUw9Cg7NKvXrC6FfjpwOu24vURbeMzsrLZ/7pXzq3x9tlHZc5UUQutLfgP3C
-	 bqhzrNVldYxrZ93Fg5iRnErUnF/fK2CRKu2wTbv8WPEVehOssZX4ptklU7idZthAIdMHD
-	 zJGdcQ3QDfWD1dxSO6N1rFzmuzQkvdj8i90W5u2/5UbKM4ljj0GS66iX32OVFkw6eWA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796947211;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hnm9Lt9PB36BF17JDGwq27PLY/EgnfI7p/nhd/AaPfY=;
-	b=LPARIHXyDXzm7C8sT37gZJyfW6ukhYHGeAvJoOQnPadDRdFEcH8PSiS6zXIn4crFVwwr
-	 tJQH3Hfa2ZPVpMTFWb3fDiejV3paN/5LX400gi6TZSCrdzZMrAhfgwXx7hS1RpH70W8nk
-	 mbmVK8Ipz4TqixaaVbLNskADEyyvHVPTe/SCfEfAyQcytvwwsomwh2kIUFCQGlHnJXXPX
-	 B0NqNPBL8ZwWtFcdh1CBxJ7zCy78sAAqzaVRIApEb/fdIzu2d7Zm/6DCIdZrXe6Mid3HE
-	 Z83ZQ13EvdT2M3lq3NYKpToCfk0UvopYD0xxv5uaT+NnVz+nphhirEHV2cmjaIHDmBA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=boYzStMH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 501B6606A329;
-	Fri, 11 Dec 2026 00:00:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796947495;
+	b=Q5GNduH0WXfNW8yOuOK9UMCaT28pNckeyxSozcZtD85csn3uzEk/Jzj0LxGSlmIqSXGP
+	 s/2wglNZNpAaHVlu3dpcwVMvHXhb5MCdlz9Hc1O7VtEax06337nxlyE3yj1jlVWS9aM2I
+	 dQPDLycTQcgKM8D9vOZevfEtCg+EXKepMtAreArHVxX0tQFLNYIWIkJmeLyKoF5vhWGB7
+	 QMKAiOKNy3WcMmyPR+TKSIngcgwhnOe3dGgDSDqISLIvZi09sggID1WVYoFQA1OCLTgP1
+	 VjsQIaW39+8s0ZEKlSK1ODlUwbE346eqpS+tlQQ3vcGWPT0jBizIQl+c7DpnKSOU4mg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796947495;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=VvPs+m9reBKvejbvimuC28o30nR1fXSKWxOHUqutDPc=;
+	b=v8xtlVDj1GSYg1keMAdulXirXiXPa5IyOTpMEVLQcCke0zV1RFp3R/6wbOnPabo27JST
+	 dXDMT1jHjXzv/Whe5WgNAnpQMbMn7AvS0b89/98YFR4JHyhYt0PHUT+XcUNXlZOeMmj6C
+	 iI5mT4wvGPy+e7tBFtebjJajdi+gBU2rgDrMSjJhGqAl5A3qo5+qGPLU/3MGun2kSF1CR
+	 vrfZ7DsbkDBYEYuDmiXxy5M6WadpgjY8ctzKB/DRwDwmwLhTj8yyvHckP3UAtUHm6ALti
+	 F2VVTqsNsomHmyMKvQqpL0apCvgIgVIlQGaleH1wJC+5pVpUGxClZ8HEB0x3VtdbNag==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uDxKafNk;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5F072606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 00:04:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F072606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=boYzStMH
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796947210;
-	b=cdUyFiEAD6YjNU09t8rZHqAfDcqryaxurwYwmaVlMUkT0G7VKKslo3f6f4KTREcMy9ML
-	 1IsYnPT8lFdxcU6uYKGUXO6fQnlzpbc2fQCc82ePOuAxn8lPi223laDOHiIqHogR4k7xf
-	 8a9nN86L6U1i8PLyZDhdFFnHHfYwuB3ybQ+6RSh9o/DmV/jmF05ma/1Ubs6WGXhCfmaVI
-	 YNkGaNtNXDhQ5OM7lb9W4kxBW7bT3onIHvLUziXrsjkN/DPJGLjz/mZG6hzqHKahdQcx2
-	 VBuT0Uu/dPw8l5r/hfK6JznRX30O3kH0Frn3Dc//BdLWpHOb4BDvExbXvhensAUXnXA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796947210;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=hnm9Lt9PB36BF17JDGwq27PLY/EgnfI7p/nhd/AaPfY=;
-	b=AUMDlBdXoQq5ahzFb9AEkHiRhGPjH4vj7Mo4Kt1RK+HbtR9KMlk77wrj2wE2g7Fw6gx4
-	 NMEzlue8qlkSNIcK3KOQ+FLU+qNqrhjuXbBfayIDtcIBMu1BKoK9jc4MIKF3Q6sArz7q2
-	 tHfcBGB/8RAlySE9zQMvdJNpDKzrpBdYEHdZx4Hzrv20ANJcwS/sNWOvvDP0XC3H3SUMG
-	 EROKGpZ10B/ZlFGqh7ACh8KlMySbasnhOTlJtF+qKiFfXSYCUY1hNgfDoB+ocw1lS9wLB
-	 oSK2147B8EKvHTHIhrZEMMyz6JEa0uFk2NmWNaHEVTOeEt6bKv3JTERgwPT+HzTVlNA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 34BDC1F0092B;
-	Fri, 11 Dec 2026 00:00:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796947210;
-	bh=hnm9Lt9PB36BF17JDGwq27PLY/EgnfI7p/nhd/AaPfY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=boYzStMHppqk3VRqDfvJfwqmYKKXuuUFagFSv0BNZK9Cs0MatHR2b+RbUn+/gelUx
-	 b7m8/+IMeCxtcMHIwq7h34rNz0heSV2OnhKPNfGgBY7s/EfMMD5BO/WzLiBxRgGD2v
-	 wBNElQvqooQmPFM8kWSxRYrIq5GNX1pSVmzScaqt1KvX3d9qYAMx+/JPt7nYFu50Eh
-	 /PspTM2yXLMjLimN2I0qazeaWmEhakfG8huEZhoLvnbw2UfgeZZ4c2qnxTFxLMKKG/
-	 leVU7t2AHvjysH7dhr9cjOz/rJeQ7O5f9oh7Eu5Z8iGTS2JL56EvO1LRpkHXBdPy6p
-	 bXqviFLE+rwJQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9EF4652363;
-	Fri, 11 Dec 2026 00:00:09 +0000 (UTC)
-From: Alexis Bouzigues via B4 Relay <devnull+BouziguesAlexis.JohnDeere.com@kernel.org>
-Date: Thu, 10 Dec 2026 18:00:10 -0600
-Subject: [PATCH] gpio: tegra186: Disable unhandled interrupts instead of
- warning forever
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uDxKafNk
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6F7F01476;
+	Thu, 10 Dec 2026 16:04:49 -0800 (PST)
+Received: from [10.57.72.205] (unknown [10.57.72.205])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0E7AF3F86F;
+	Thu, 10 Dec 2026 16:04:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796947492; bh=HoCn/a82sXoOldBpOA8tiKfTpltnvmxvQhoOD+c9mLA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=uDxKafNk7mM1zYQuzrEU4lEYLu/fSVZeJknQKQprB+Kkz4B4NJ76vb68S4l1V0i/+
+	 25zh2rvIL+uanuUbeO9h/SN+xej2dvbb2gZjHqkhXKuTgSI5gZsN/1STu8wR8xV3hs
+	 x5UtVzk28U4PSZrGcjZW03fTWBKJxo/KlIkmBWo4=
+Message-ID: <ff6001fb-ea3b-4218-997b-6fd00debaa11@arm.com>
+Date: Fri, 11 Dec 2026 00:04:46 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,112 +53,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-tegra186-gpio-unhandled-irq-v1-1-7447c3c964d5@JohnDeere.com>
-X-B4-Tracking: v=1; b=H4sIAAk9G2sC/x3MQQqDMBBG4avIrDvgBA22VyldqPkbByTaSSuCe
- HdDlx883kEZpsj0qA4ybJp1SQVyq2ic+hTBGorJ1c6Lk5q/iNZL5zmuuvAvlSjMCKz2YRn8gHZ
- s0N0bKofV8Nb9f3++zvMC8iJWX20AAAA=
-To: Linus Walleij <linusw@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>
-Cc: Prathamesh Shete <pshete@nvidia.com>, linux-gpio@vger.kernel.org, 
- linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Alexis Bouzigues <BouziguesAlexis@JohnDeere.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796947209; l=3056;
- i=BouziguesAlexis@JohnDeere.com; s=20260527; h=from:subject:message-id;
- bh=n3GICX9B/PhBxhYIQo9FiJVkO5DS5yZelSVI/9DC8zU=;
- b=HALTVeWo4FeXjdAAvIx+DPd/dxrm+SiuxbdPK+Og2IEYjx4l1JVI0tuIk70NHFhrwHVPYlzl9
- JOMHnc/axqGDziKwHfV8nwnYmIPYj9Pu5IgMceWnc1yAW0WN4hKOMsT
-X-Developer-Key: i=BouziguesAlexis@JohnDeere.com; a=ed25519;
- pk=5KJ7ArL00x5flpPhi9zRLC2p88V1rZXDQ5SXhpRvTDk=
-X-Endpoint-Received: by B4 Relay for BouziguesAlexis@JohnDeere.com/20260527
- with auth_id=797
-X-Original-From: Alexis Bouzigues <BouziguesAlexis@JohnDeere.com>
-Reply-To: BouziguesAlexis@JohnDeere.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] sched/fair: Update blocked PELT on CPUs without
+ balance domains
+To: Kayra Cizmeci <kayracizmeci@gmail.com>
+Cc: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
+ Juri Lelli <juri.lelli@redhat.com>,
+ Vincent Guittot <vincent.guittot@linaro.org>,
+ Dietmar Eggemann <dietmar.eggemann@arm.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
+ K Prateek Nayak <kprateek.nayak@amd.com>, mehmet.fide@gmail.com,
+ linux-kernel@vger.kernel.org
+References: <20261210112251.143643-1-christian.loehle@arm.com>
+ <20261210112251.143643-2-christian.loehle@arm.com>
+ <axqddIjTGs99yfIw@scheduler.schedules>
+From: Christian Loehle <christian.loehle@arm.com>
+Content-Language: en-US
+In-Reply-To: <axqddIjTGs99yfIw@scheduler.schedules>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-From: Alexis Bouzigues <BouziguesAlexis@JohnDeere.com>
+On 12/10/26 15:06, Kayra Cizmeci wrote:
+> Hi Christian!
+> 
+> Yesterday, my head split open while I was playing chess.
+> Anyways, now I have 2 metal staples in my head.
+> > The reason that I'm telling this to you is that there may be
+> brain-damage that my doctor missed. But I'm still doing reviews, so I
+> should be okay :-).
 
-If a level interrupt's status is set but linux has not mapped it,
-tegra186_gpio_irq currently prints warnings indefinitely and stalls the
-core in hardirq context. This was encountered on an Orin, where
-a ethernet phy interrupt left pending by the crashed kernel led to the
-kdump kernel's makedumpfile userspace making almost no progress to collect
-the dump.
+Hope you recover quickly!
 
-Disable and clear such a pin from the handler, similar to what
-pinctrl-amd does since commit 0cf9e48ff22e ("pinctrl: amd: Detect and mask
-spurious interrupts"). The alternate option to mask all pins at probe is
-more intrusive to pins not owned by linux. pinctrl-amd reverted that
-approach in commit 65f6c7c91cb2 ("pinctrl: amd: Revert "pinctrl: amd:
-disable and mask interrupts on probe"").
+> 
+> On Thu, Dec 10, 2026 at 11:22:50AM +0000, Christian Loehle wrote:
+>> When a runqueue has no sched_domain, sched_balance_trigger() returns
+>> before raising SCHED_SOFTIRQ. On UP this prevents periodic decay of
+>> blocked PELT averages, so schedutil can retain stale utilization after
+>> a task stops running. The same problem affects CPUs without a domain
+>> on SMP.
+>>
+>> Raise SCHED_SOFTIRQ on active CPUs with a NULL domain so its handler
+>> updates blocked averages with the usual runqueue locking. Since
+>> sched_balance_domains() cannot advance rq->next_balance without a
+>> domain, set the next deadline to one PELT period in the trigger. This
+>> avoids raising the softirq on every tick and also covers HZ_PERIODIC
+>> kernels, where rq->has_blocked_load is not maintained.
+>>
+>> Fixes: cac5cefbade9 ("sched/smp: Make SMP unconditional")
+> 
+> This tag covers the UP part of the fix. But on SMP
+> it was wrong even before this, no?
+> 
+> Just saying so you know.
 
-If a driver requests the interrupt later, it is enabled back.
+Indeed, I will carry 
+Fixes: 9ee474f55664 ("sched: Maintain the load contribution of blocked entities")
+for SMP too in v3
 
-Fixes: 5b2b135a87fc ("gpio: Add Tegra186 support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Alexis Bouzigues <BouziguesAlexis@JohnDeere.com>
----
-- Tested on Orin (6.12.y kernel) by crashing with the phy
-  interrupt pending. Loading the ethernet driver afterwards worked,
-  with the link up interrupt delivered.
-- Compile tested on HEAD.
-- Clearing all interrupt enables at probe was considered, but this
-  is more intrusive in principle (see pinctrl-amd revert).
----
- drivers/gpio/gpio-tegra186.c | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+> 
+>> Suggested-by: Vincent Guittot <vincent.guittot@linaro.org>
+>> Signed-off-by: Christian Loehle <christian.loehle@arm.com>
+>> ---
+>>  kernel/sched/fair.c | 16 ++++++++++------
+>>  1 file changed, 10 insertions(+), 6 deletions(-)
+>>
+>> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+>> index 8a55571b9719..1cafcdd8abe6 100644
+>> --- a/kernel/sched/fair.c
+>> +++ b/kernel/sched/fair.c
+>> @@ -15037,17 +15037,21 @@ static __latent_entropy void sched_balance_softirq(void)
+>>  }
+>>  
+>>  /*
+>> - * Trigger the SCHED_SOFTIRQ if it is time to do periodic load balancing.
+>> + * Trigger the SCHED_SOFTIRQ for periodic balancing or blocked load updates.
+>>   */
+>>  void sched_balance_trigger(struct rq *rq)
+>>  {
+>> -	/*
+>> -	 * Don't need to rebalance while attached to NULL domain or
+>> -	 * runqueue CPU is not active
+>> -	 */
+>> -	if (unlikely(on_null_domain(rq) || !cpu_active(cpu_of(rq))))
+>> +	if (unlikely(!cpu_active(cpu_of(rq))))
+>>  		return;
+>>  
+>> +	if (unlikely(on_null_domain(rq))) {
+>> +		if (time_after_eq(jiffies, rq->next_balance)) {
+>> +			rq->next_balance = jiffies + msecs_to_jiffies(LOAD_AVG_PERIOD);
+>> +			raise_softirq(SCHED_SOFTIRQ);
+>> +		}
+>> +		return;
+>> +	}
+>> +
+>>  	if (time_after_eq(jiffies, rq->next_balance))
+>>  		raise_softirq(SCHED_SOFTIRQ);
+>>  
+>> -- 
+>> 2.34.1
+>>
+> 
+> 
+> Yeah, AFAICT next_balance doesn't get updated normally when we are on a
+> NULL domain. Most of the updates do not run. The ones that do only
+> make it earlier.
+> 
+> So ya know, makes sense to me.
+> 
+> Reviewed-by: Kayra Cizmeci <kayracizmeci@gmail.com>
 
-diff --git a/drivers/gpio/gpio-tegra186.c b/drivers/gpio/gpio-tegra186.c
-index 6ee18b150b5c..3e9e90881974 100644
---- a/drivers/gpio/gpio-tegra186.c
-+++ b/drivers/gpio/gpio-tegra186.c
-@@ -658,6 +658,25 @@ static const struct irq_chip tegra186_gpio_irq_chip = {
- 	GPIOCHIP_IRQ_RESOURCE_HELPERS,
- };
- 
-+static void tegra186_gpio_disable_unhandled_irq(struct tegra_gpio *gpio,
-+						unsigned int hwirq)
-+{
-+	void __iomem *base;
-+	u32 value;
-+
-+	base = tegra186_gpio_get_base(gpio, hwirq);
-+	if (WARN_ON(base == NULL))
-+		return;
-+
-+	value = readl(base + TEGRA186_GPIO_ENABLE_CONFIG);
-+	value &= ~TEGRA186_GPIO_ENABLE_CONFIG_INTERRUPT;
-+	writel(value, base + TEGRA186_GPIO_ENABLE_CONFIG);
-+	writel(1, base + TEGRA186_GPIO_INTERRUPT_CLEAR);
-+
-+	dev_warn_ratelimited(gpio->gpio.parent,
-+			     "disabled unhandled interrupt, hwirq = %u\n", hwirq);
-+}
-+
- static void tegra186_gpio_irq(struct irq_desc *desc)
- {
- 	struct tegra_gpio *gpio = irq_desc_get_handler_data(desc);
-@@ -688,8 +707,8 @@ static void tegra186_gpio_irq(struct irq_desc *desc)
- 		value = readl(base + TEGRA186_GPIO_INTERRUPT_STATUS(1));
- 
- 		for_each_set_bit(pin, &value, port->pins) {
--			int ret = generic_handle_domain_irq(domain, offset + pin);
--			WARN_RATELIMIT(ret, "hwirq = %d", offset + pin);
-+			if (generic_handle_domain_irq(domain, offset + pin))
-+				tegra186_gpio_disable_unhandled_irq(gpio, offset + pin);
- 		}
- 
- skip:
-
----
-base-commit: 17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19
-change-id: 20261210-tegra186-gpio-unhandled-irq-1b6be5c4e894
-
-Best regards,
--- 
-Alexis Bouzigues <BouziguesAlexis@JohnDeere.com>
-
+Unfortunately the Sashiko review that this needs to bail out on non-hk CPUs for
+HK_TYPE_DOMAIN and HK_TYPE_KERNEL_NOISE is correct, so please do review v3 again!
 
