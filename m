@@ -1,77 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796957329;
-	b=RtuUaY+40cjy1lAdqDhqKqwxoZUMcz9gD2E6BjN3qyBRYkQt73fvcZX6K3i6Bta+B2m0
-	 guTq2UFx14bGDkNqAxGqwkgeiqUeQm2M0oV0+mbMdBb+hPDQbIoOUz9C57dvm6Ba3S3iF
-	 oWbK+ccPafH1jVLeERWaAoaIZ5DHGHdqU9tQ5butLUlfsCuztviWjubNnWL9LqYUZKbUD
-	 wT6Psl1dess9/nF7UUS59VKnzKOtrNoow1toeoGNefymPR37uI/V55JV8fNwTTidDqxSu
-	 Nc6nHZCtJNIBvwwQ9tN5awW2CqqM67dRB6GZTXL0smD7jX76zI7HYoVB5maIkDy53zQ==
+	t=1796957344;
+	b=IgfHnUxbPbbn58LU/mtQlSbjLOycngKO/Rzh2RXaoblcAD6xAUcAk6KHb9d4bA0rgMwV
+	 Uu3reCqKS9pmseh7jzYxJlRhkG81pS8/rHTr1hXHAxLGDXhgPzK0kKl35aT4AduPKirSX
+	 Oi7YwL++8NjVmEwwUp2ikthxPOPyxwYvTTs6k9Jrk6SJOdInpN1mwYWormMr9IstPZJ3E
+	 iZzENx5Pb3qZoBHc+trGRtEL2Z1G1jTnfTbzkcA2GwJKc0Vdm8bYPxBevz0IRu2jRIS4k
+	 ucfbDs7zGRpL9ZJ/W6/cU8PSpp6iDYvPS4TqIDwOEV/NcYD0o4eJ1v9zsZMMw7tRU9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796957329;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796957344;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=oxiz9iLUruaH5BcOrh6ATUbk2cS7GIrLDQLQAI0m/BA=;
-	b=4tOFqBNbOqyhUbozOwnQkE/APZgtcYuUbVls8Ym7Du8c276D3N9zWLS8855gS+9lGlK4
-	 jhVwqWFE4DAkkMTjKpo30v7nhAmj+K/2oK7dJlEB4NgBsOpcDT3vyCrTO1fC5TyR+9ix3
-	 y+qSmqx60hNniX2pbakmOf6ZHT8+BgGiDsIe+RGmHaNB+wFjC+jg18/MeG/NBvey4aA4y
-	 iNI0/vnH8G8fD9w2UAD2HfbV+CEJ9/wMLtZr+8fXwpk0k5dbFtsHXzDM4CnLqZ7yOHnBJ
-	 TWRh0NOk7syf5Cm33YmBfmS9V0BiC96s9rxnx7s4Wx1Twz/GJVJvK4Y6KSnxxfejgvw==
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=VHje3pcuTzO7JBPJjIBqHGvUm0pG0BaIBMusMEzamIY=;
+	b=zRpo9Rj5Lv77i5UHh7sNnXul6s60V4F0IOnrV4c3TN5fq9MDDg1WuAsQLuSHHkEluIDU
+	 sTn3noigpyJqh0CpYK1YzhuAYQHVI7+/740QNkcg6v/aBMKKlbz4GtNf9j74RDEezy+dc
+	 v/19mFEQPcE6Vw2wDKGD4YCt+fGwbwrOrlArMKWNTRfLUo8jkTXkUQFMcB1Rc+fSPHxW4
+	 wQ/KLRugsrw+kYOLN8OgloBQ+lzM1ObS3SFtBbfJVudZVEl2/PPSrfEm0GdqC7r0T4m3s
+	 R8gOB2iV9UavtLNYhYLhvxjBsNqEAIvEkge2ceNUkimuliDZQYLvQHokGA2Uxbt7Z5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=microchip.com;
 	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=ZzANYe9h;
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=dTQCQV+q;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8BBC606A31D;
-	Fri, 11 Dec 2026 02:48:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8BBC606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE8D2606A31D;
+	Fri, 11 Dec 2026 02:49:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE8D2606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=ZzANYe9h
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=dTQCQV+q
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796957328; x=1828493328;
+  t=1796957353; x=1828493353;
   h=from:to:cc:subject:date:message-id:mime-version:
    content-transfer-encoding;
-  bh=6l4xY8T3op3PFkyQ/hfZzwrKI3l5SGGF67Oy1S/Lb8M=;
-  b=ZzANYe9hMnd2+VOI8cHYTGxEdWmwGC7kHvQsM8TMbx4IqsSufgejYcER
-   +q5vuKckFqDzuBhKKfWzrPadXv5Fb7vznrHA1rhvuQYmL0Mt5hurIBPIn
-   X9dnD/cL37luz/K0yHAqnYrf6Z0yS2UEWvW0X4p42fC6JPwCv2tmsNafc
-   wAYoGKVgPQU9fbrX5ctf+vETGHycrFdf7nuhKR4QvJ22wyYmtO0vhqkS2
-   LABZb0w9XZuX84yCfUe9057ioTY7pBuWMU0D47q0Z5R3CUg8H+UsiUWYF
-   xQXzGvTfTQuKhecmFNyr8VPH9kZWrZ+rNcJdE9RbzmoVN6qJQqA/9aY3Q
-   g==;
-X-CSE-ConnectionGUID: zSJ0x07MS7mGE3eRQrlq9A==
-X-CSE-MsgGUID: yzRRGPdwQ/Ck1P5hrD7Z5w==
+  bh=XmljpHhq+6wc92EmL3JxEwDHJ4TZaxlJFEyzYZmkQ7A=;
+  b=dTQCQV+q8ZK4/53eWw9z7TwwIrM7UZODUzWE8QR12IbBA4r4eLOe0NLj
+   3X+VixQdz7MQtDLRWQIBGQKZ5ouETF1LLUT7yX8WRLMN7hIdRXquWcUlq
+   gPaGYjO0c/jKsGsklDSpQMzFALBGLhBwkqZZbpOCnfGNcz9YxuWi8saKC
+   CilyOtrOXdu90Sm1/ea4TcPRQ4LQeHgAbOwQou5H6zlEcyYZZPY7hCwd3
+   /UlXR5rCQagDHThumk5zfQfQRdsxeKThy1Lk7uVpbEEINp196/xULjr8d
+   cf01qSO3tJ/paMD0K1TsY4j1/qTSVbx6kczXaqw8m37Evku/fp7TwLZZ+
+   w==;
+X-CSE-ConnectionGUID: zwZjV/t9QyKYLQZnTO5+JQ==
+X-CSE-MsgGUID: GdhsCVDiTxuLsi2EjVk5XQ==
 X-IronPort-AV: E=Sophos;i="6.29,91,1794898800"; 
-   d="scan'208";a="234779388"
+   d="scan'208";a="299174625"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 10 Dec 2026 19:48:48 -0700
-Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
- chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
+  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 10 Dec 2026 19:49:12 -0700
+Received: from chn-vm-ex03.mchp-main.com (10.10.85.151) by
+ chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Thu, 10 Dec 2026 19:48:47 -0700
-Received: from pop-os.microchip.com (10.10.85.11) by chn-vm-ex01.mchp-main.com
- (10.10.85.143) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
- Transport; Thu, 10 Dec 2026 19:48:47 -0700
+ 15.1.2507.58; Thu, 10 Dec 2026 19:49:02 -0700
+Received: from pop-os.microchip.com (10.10.85.11) by chn-vm-ex03.mchp-main.com
+ (10.10.85.151) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
+ Transport; Thu, 10 Dec 2026 19:49:02 -0700
 From: <Tristram.Ha@microchip.com>
-To: Woojung Huh <woojung.huh@microchip.com>, Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>
+To: Woojung Huh <woojung.huh@microchip.com>, Oleksij Rempel
+	<o.rempel@pengutronix.de>, Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean
+	<olteanv@gmail.com>
 CC: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
 	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
 	<pabeni@redhat.com>, <UNGLinuxDriver@microchip.com>,
 	<netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Tristram Ha
 	<tristram.ha@microchip.com>
-Subject: [PATCH net] net: dsa: microchip: Fix PHY interrupt issue during suspend
-Date: Thu, 10 Dec 2026 18:50:12 -0800
-Message-ID: <20261211025012.12739-1-Tristram.Ha@microchip.com>
+Subject: [PATCH net] net: dsa: microchip: Correct the text encoding of the apostrophe
+Date: Thu, 10 Dec 2026 18:50:27 -0800
+Message-ID: <20261211025027.12754-1-Tristram.Ha@microchip.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -82,53 +83,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
 
 From: Tristram Ha <tristram.ha@microchip.com>
 
-When interrupt is used and MDIO devices are declared in the device tree
-the switch driver will enable PHY interrupt for link up/down indication.
-During system suspend the PHY will be turned off and may trigger a link
-down interrupt if it is connected.  However the core PHY driver will
-skip interrupt processing during that state.  This causes the interrupt
-to be unacknowledged and hang the system.  The switch driver needs to
-acknowledge that interrupt when the port interrupt is turned off.
+This is a cosmetic change.  The apostrophe is not encoded in regular
+ASCII code and so sometimes a warning is given about the type of file.
 
-Fixes: 3fc87cb94f5f ("net: dsa: microchip: Add suspend/resume support to KSZ DSA driver")
+Fixes: 9afaf0eec2ab ("net: dsa: microchip: Refactor MDIO handling for side MDIO access")
 Signed-off-by: Tristram Ha <tristram.ha@microchip.com>
 ---
- drivers/net/dsa/microchip/ksz_common.c | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ drivers/net/dsa/microchip/ksz_common.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/dsa/microchip/ksz_common.c b/drivers/net/dsa/microchip/ksz_common.c
-index 78af51c182b9..25b830299b9d 100644
---- a/drivers/net/dsa/microchip/ksz_common.c
-+++ b/drivers/net/dsa/microchip/ksz_common.c
-@@ -2516,8 +2516,22 @@ void ksz_irq_bus_sync_unlock(struct irq_data *d)
- {
- 	struct ksz_irq *kirq  = irq_data_get_irq_chip_data(d);
- 	struct ksz_device *dev = kirq->dev;
--	int ret;
-+	int port, ret;
-+
-+	port = (kirq->reg_mask & 0xf000) >> 12;
-+	if (port > 0 && (kirq->reg_mask & 0xff) == REG_PORT_INT_MASK &&
-+	    !(kirq->masked & BIT(PORT_SRC_PHY_INT))) {
-+		u8 data;
+diff --git a/drivers/net/dsa/microchip/ksz_common.h b/drivers/net/dsa/microchip/ksz_common.h
+index 8819670cbb05..7fcfc1dea0b1 100644
+--- a/drivers/net/dsa/microchip/ksz_common.h
++++ b/drivers/net/dsa/microchip/ksz_common.h
+@@ -263,7 +263,7 @@ struct ksz_device {
+ 	 * This points to an external MDIO bus controller that is used to access
+ 	 * the  PHYs integrated within the switch. Unlike an integrated MDIO
+ 	 * bus, this external controller provides a direct path for managing
+-	 * the switch’s internal PHYs, bypassing the main SPI interface.
++	 * the switch's internal PHYs, bypassing the main SPI interface.
+ 	 */
+ 	struct mii_bus *parent_mdio_bus;
  
-+		/* Need to read PHY interrupt status to acknowledge the
-+		 * PHY interrupt during suspend as the core PHY driver skips
-+		 * the interrupt handling.
-+		 */
-+		ret = ksz_read8(dev, kirq->reg_status, &data);
-+		if (!ret && (data & BIT(PORT_SRC_PHY_INT)))
-+			ret = dev->ds->ops->phy_read(dev->ds, port - 1,
-+						     MII_TPISTATUS);
-+	}
- 	ret = ksz_write8(dev, kirq->reg_mask, kirq->masked);
- 	if (ret)
- 		dev_err(dev->dev, "failed to change IRQ mask\n");
 -- 
 2.34.1
 
