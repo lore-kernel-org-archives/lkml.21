@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797009909;
-	b=vgrJctAJtEkkecL48OUi6AmJeRlOaOHvHPXK9Pr6InTwu8odjUoiqN3vGQe+j7VBq+Ud
-	 dSyJVa5utKza3haobAzInaaVFJNx5GLJ1Gwfu11JHF7q0Si+X+KAwtewYTVhAVOF4JX3q
-	 SYVC9JKTQEP2j95YPkFKvjPa7Jg1eIeKhhfZxzJ3GCRdRpnuWr5I8D1lmRotppburkvLW
-	 3m/YtrniZ+jtZxhQgx4uJ51CvBRDOJoW57DN1h88S8u7nN2Ou9RLmoP+/A8in3htknm7K
-	 3y1WMqHINsyZTCU0LxteI/RaMtgPXh7w19JP+rLFOEaoPO1YDxFfrm31dRbrErtSXmw==
+	b=YYi52gPGahpWkZATozkMZZHVdX3J+ThOdQJBY4ssvb0lQoUctcVNyI+DxzgJsnPR54bK
+	 YLGtuLqzyHsopP+cisIQ0sg4b/rjqedGYC/5vx/s9SDa103TMvLosacT/RmB7NmtPFsiM
+	 k67V+Vv9YaJy9lHshqbKeZkglDzZLyb/Nj/0tOEAko2HgpK/SEQWlOdr8xtWO6OnOWpP1
+	 gHrtrbUcf0p4pKLAv7IcqZMgpl3O9VNvI05VrTtzKtvJdXjgzyHu8MPn1HUpzfoM5u3u/
+	 NshoG9Emc0o3IUeHrKPheJ8aQFGDJmgCor/UHiHuaiwmD+prXb0RcVf57oc63+fF0PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797009909;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3BaHiikGK9zSen1HcPpVWUvfdSYxkM2vt4FHnwQv/qg=;
-	b=a1IV7uDysB6RU3BXdJlwY8YME4WHfU6QgJLTEzpCDob8H264ik+OcZqRzQzOWv6DImCv
-	 1RudDllQYrSk+pj9LzprRz6nbGw+1c5caevRU9GvEZi9YOgNcxclIAQ4Ek3cr8uvpM4Kt
-	 8vRMkiAmqI8BqzGeiLgZB0ANd6T5V154nCRxTE7wGmzhXu8IV3yjCyxDvFtXAQi5IIUPQ
-	 ifrUM9D5hux0ReLsjCIFygBNeply6Q465yQHl/fM2BwOg2oUHnV09w2LtG94cCA6ncD7B
-	 DiRpdI3um4GNcv26PIyXyEaqGk5VLRFAc/uJop+s8vow+yskCYxATVrUFxQZarW43bg==
+	bh=TbJOJuwrpLX33GRAIUNCCx4gtZVKVRGeMtuhs+jCd7o=;
+	b=ndjJtjNPMYJqdqHyXWBw9vUJcwUbJxXc7aBD0gJ7gNnH5ktxE3qSCPXOQNCZOABVJ+rl
+	 JRY4KJV2uOtW1pp9bbqtLNuZrLIiZIJGiqUO97B+6eVeYwax0kdMaUEf+EGzCqoNEoMA4
+	 mLApwgBUI+fHfzQLvEVg3nMqqk2kFIh+9k087MvAmwBoqLvqEgdb3cCYFeoR2K2sr6bMa
+	 tKLEZdvrH94zRcvDeJ35uj553skeTrPdQz/RfqhHuyR/NljDilgKDDTUnKVutozx/3Gpc
+	 SUO/Xcont3sFSmCdROUAmSDKICPNsJ6+WCd3xUkWvu5cOTT2SpChmSxkLuYqwWYIGvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=dolcini.it;
 	spf=pass smtp.mailfrom=dolcini.it;
-	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b="uNki/5X8";
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=QmkI1F8B;
 	arc=none smtp.remote-ip=217.194.8.81
 Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D2EC606A695;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 127D1606A6A9;
 	Fri, 11 Dec 2026 17:25:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D2EC606A695
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 127D1606A6A9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=uNki/5X8
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=QmkI1F8B
 Received: from francesco-nb.. (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
-	by mail11.truemail.it (Postfix) with ESMTPA id 44A84234CB;
+	by mail11.truemail.it (Postfix) with ESMTPA id F346C234CD;
 	Fri, 11 Dec 2026 18:25:06 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1797009906;
-	bh=3BaHiikGK9zSen1HcPpVWUvfdSYxkM2vt4FHnwQv/qg=; h=From:To:Subject;
-	b=uNki/5X8kjFpQlS8SNLUYmXTTpIL4K3VfrZwyNOm3lJkjesZelrZFT3+zp97f9w/F
-	 lCOx/gtlt/C5qGNlBzL3hLBJza9CkLPmoTsdobSY7di49pxSHZjts/JFXZqeF5E2cX
-	 KJmU3LtnpvFv2Wv+C3gXOYG7IT2srDB4MA/UV5fuVnfvjGPTT954efOVjxtvs5OhbR
-	 XnRPLKpvaTl1YI9L7prpkCFtXo3Yqu4ZxVB3egjQHS28Xa4DAyrBtDGXvWtvttWpiY
-	 3LsCtefJszt6rMbA67PQXyUbc7uxV1parERMIaE1XFktF2Aaxe18q0acmAfAlRaM8r
-	 O3F4+nABZholQ==
+	s=default; t=1797009907;
+	bh=TbJOJuwrpLX33GRAIUNCCx4gtZVKVRGeMtuhs+jCd7o=; h=From:To:Subject;
+	b=QmkI1F8BcBrzN5ghp6zcV+n1dC22Olrg4fvnf4XHSRzXMIPJtnhifNtAdmmvw2c9+
+	 XhKnm1uo0EvLnvdqNaxomFSaqS+fTdzejyYP+YZ11fe0Yt1mA1ur8B3d2Z3aovWeKI
+	 pAhSsJU8yAszQYefaAf7JDccQU1AoJ/VwxyMcyjGRXgnKDU9oVkkdCuUFV/+MLKWBF
+	 mt0dePTYK03BAjf2E0iaYZSaNxSVXKMn29La9r55BV8e2H0LtmPKJWb6K+1oUYNhMH
+	 R/MQ0p5KMoVHTLu0nYD75/9Db5Y442qhz5eWgz7FULtfXY+aaYYIUmP0JNOz22XbGD
+	 TzbAsBZwFmR2Q==
 From: Francesco Dolcini <francesco@dolcini.it>
 To: Francesco Dolcini <francesco.dolcini@toradex.com>,
 	Rob Herring <robh@kernel.org>,
@@ -59,9 +59,9 @@ Cc: linux-bsp@toradex.com,
 	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v1 4/6] arm64: dts: imx8mm-verdin: Fix CPU core name in UART_4 comment
-Date: Fri, 11 Dec 2026 18:24:52 +0100
-Message-ID: <20261211172456.218207-5-francesco@dolcini.it>
+Subject: [PATCH v1 5/6] arm64: dts: imx8mp-verdin: Configure the ETH_1 PHY interrupt pad
+Date: Fri, 11 Dec 2026 18:24:53 +0100
+Message-ID: <20261211172456.218207-6-francesco@dolcini.it>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261211172456.218207-1-francesco@dolcini.it>
 References: <20261211172456.218207-1-francesco@dolcini.it>
@@ -78,26 +78,30 @@ Content-Transfer-Encoding: 8bit
 
 From: Francesco Dolcini <francesco.dolcini@toradex.com>
 
-The i.MX 8M Mini has Cortex-A53 cores, not Cortex-A35.
+The on-module KSZ9131 interrupt is on GPIO1_IO10, but its pin group
+pinctrl_eth_tpm_int is never applied, so the active-low line keeps the
+pad reset configuration, a weak pull-down without Schmitt input,
+instead of the intended pull-up.
 
+Fixes: a39ed23bdf6e ("arm64: dts: freescale: add initial support for verdin imx8m plus")
 Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
 ---
- arch/arm64/boot/dts/freescale/imx8mm-verdin.dtsi | 2 +-
+ arch/arm64/boot/dts/freescale/imx8mp-verdin.dtsi | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/arm64/boot/dts/freescale/imx8mm-verdin.dtsi b/arch/arm64/boot/dts/freescale/imx8mm-verdin.dtsi
-index b4812dbab9f6..0609e3e7f5f5 100644
---- a/arch/arm64/boot/dts/freescale/imx8mm-verdin.dtsi
-+++ b/arch/arm64/boot/dts/freescale/imx8mm-verdin.dtsi
-@@ -776,7 +776,7 @@ &uart3 {
- 
- /*
-  * Verdin UART_4
-- * Resource allocated to M4 by default, must not be accessed from Cortex-A35 or you get an OOPS
-+ * Resource allocated to M4 by default, must not be accessed from Cortex-A53 or you get an OOPS
-  */
- uart_mcu: &uart4 {
+diff --git a/arch/arm64/boot/dts/freescale/imx8mp-verdin.dtsi b/arch/arm64/boot/dts/freescale/imx8mp-verdin.dtsi
+index ae8aba856240..7988a89b3b65 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mp-verdin.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx8mp-verdin.dtsi
+@@ -260,7 +260,7 @@ &eqos {
+ 	phy-handle = <&ethphy0>;
+ 	phy-mode = "rgmii-id";
  	pinctrl-names = "default";
+-	pinctrl-0 = <&pinctrl_eqos>;
++	pinctrl-0 = <&pinctrl_eqos>, <&pinctrl_eth_tpm_int>;
+ 	snps,force_thresh_dma_mode;
+ 	snps,mtl-rx-config = <&mtl_rx_setup>;
+ 	snps,mtl-tx-config = <&mtl_tx_setup>;
 -- 
 2.47.3
 
