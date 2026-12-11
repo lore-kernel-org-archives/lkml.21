@@ -1,72 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796948534;
-	b=blvGh022/0p3xQ8bqgoFQsy1S76wft6KzvFlUPXqAQuw1VLvWZe605XmIGCbsxKs6bHd
-	 RqjpdOIL/pqU33FI799ZwO9HHrdAXg8ZNwhkM0C8RrT5h0ZCR/JuARnUyQ2vXLto3IsVe
-	 L3Klph8lqLmfJ4MhjFuoRCLquAQlgqDJH6WX13253Gzk1WRmma9oEvUdTYGJa6oaGT3dB
-	 6yUjma64ERw2oqr20FclmX8QJFVdEBN4Iq9DDSYdxPzInSrJ9oEUlvsjL4u5Zn1ICVqh5
-	 P47f0wu6WDt7RdQ2T0AoYFfZfTZcJnbTm4io2/LlffFOzlBqPJrRvY7crqpA1ZHfbkA==
+	t=1796948563;
+	b=lpu1kdOO0kP8uxur4+fsgLUT75j/mzdt/Jb2KBKA9qYigpFsYxJNrSMNh4Z3u4IqW4WV
+	 GfjkqAqpKt08xfQHj8X9L5HqgMfZJA1W2SbxD6RLkDEblGVXCKveL2rbD7QU8eOG7nnvn
+	 My01eZR1WKsf8YeO7WRGKOhA1q1KaiftpI3MM2g4QPGv/ndlJYCe15bTNHuixQbnPrNwg
+	 DHIsiXHfdRLIJ7N4yf97k55m+IaDeII0SISEhYLmCZAHsI3NbkeLzg3FEEpd9tciOVbTr
+	 F81LkenwVe1tyAO4V7WtWID6szgevxNwmV1YY+w0D6WWmyvC9R4nDD9qIvoYYMFgRsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796948534;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=Y+mxyKTGLWG4AE0fBCy85GxOyJOINvgyZNni/J2EiS0=;
-	b=AqZcK0gCs3t3Q7mldfJuBlTB0QyqkzRJI2RBB7amKOdoxIPgmOpmT/oWugYMONV9BK/i
-	 oMd9kMfPiJJiDi6Hy/ziAyphQZu/lUKBdHHcUAw5+SnCK+OmnZCZra5YRtUudSQLSkO+g
-	 roLtA5r/h2soB9uUUUrv3+lYB6bby/XijeffBctSl68+Svaz1wdRdVNPsZI7RoLt6QueI
-	 dSXHK3ST6YrVCUPs+Mc3sTh4+3rT4bE/3X/22cc03cQOHxXrn8R+eXjS0hkT4XT20VSed
-	 HodwReatQ3SVgix3qZviq2Vj+sKAMaQMz8tJULleE9AJblkT+u6OnbH9mxf3+8zBuSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796948563;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=d5lEowngy3BxGajqENkwKSgmmJ3KKdPcOOpOWmJpjec=;
+	b=MGXnSGx49CgibfyGyKxLkoOxg0pV/eYUXmTT5yvIhTICbk1hnJ8CrdMGv2JQHZod9ee5
+	 jcxcCovD4ycqWXi6Rh4a69waJ0Ocdfd+DdAmwrx/2i0q2f5FSpB8A8VSJUVhslziGUZwz
+	 nrIKfbFXBkw9tL02IcX0qLcOaDiVjsIB0mFrDlFDPeaS02Ho9ILReahXclm4MAMgQqXe5
+	 ipQDCakQn6P/QFYwbc/m6jdWsY8yOM7njkREIv/trM+bAc4nl9bBeJnk99H75rggBYOws
+	 j8J2KFBtCrSeCi0eZQXAYG/g45rm6vx2nvUybHN2nlDBH1RfYRS6cWyMsWAm4m1iZmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--nilayvaish.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=csXp9fMH;
-	arc=none smtp.remote-ip=209.85.161.70
-Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=SAmUZkIL;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="o/V3xBeU";
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55A6F606A327
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 00:22:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55A6F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--nilayvaish.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98E92606A31D;
+	Fri, 11 Dec 2026 00:22:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98E92606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=csXp9fMH
-Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-71bce33c4d6so449042eaf.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:22:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796948533; x=1797553333; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Y+mxyKTGLWG4AE0fBCy85GxOyJOINvgyZNni/J2EiS0=;
-        b=csXp9fMHSrbPMIts4m8BslUKZD4KTgWy4IHZwzAtE4JH3alP1yjTzuE1H2HJi2wKS7
-         1jRhfQh7CTka1pPoFJZYX2bBr5ijtHup4GOXUG2xbMupxTnuBlwI11mk5iFw0Pxlm55q
-         g36RKu29qGlbBUgyzjgjJEQ4oATZhEbq+RhOPrCzizzRNvV2nwsp1Ue4LS7CjXSS3d2D
-         ipO7sXFPKffyn3ayXUzQlvCf4X9iEXnzLhXjDkriR9Y1qC9DwqKvQhK8mOK33Kdf+cLr
-         arEknXjMI1K+xaDBzUXi2Uq+0bgW7GaSsoEPUeGO50Od/TgI+lD9/NlERNOI276XpHZ7
-         BlhA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796948533; x=1797553333;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Y+mxyKTGLWG4AE0fBCy85GxOyJOINvgyZNni/J2EiS0=;
-        b=ymiyIDkMMOuFKp2tRlcDJeGObS206lpN09HXXWm4UcYMFORQY4QS3IXQFH3Vzsmu0Z
-         s9TTODGUDvvDfQIySPvCXzp2Pu4giNx1NcDap8j3wVnnFFAhPDp5SX8W+a9gEF2RZtm7
-         1fnLo2FhxSr4w+XfeRD1anTyRikjVreRdmYXIFmFQ/YsnZSPJBzs9pRrFsBNXQb4mhu7
-         0yXNuLViI6f+6JZ2XXmaJ57SvwmFLLp0vpoiMqq/D9q94bEzkRhh06RluCve0N/q2orx
-         ONIwn5Am3rnbantRV7Tg2qM6JZnXY12BRD5FQVX4KaYjAazbuCdoi2tjYtp7e5CnUXG8
-         WhYA==
-X-Forwarded-Encrypted: i=1; AL+hErGdlE7YnbXakr6QIzmnsACD1LQuxZlCPiFATS9IH2Qr1pRH233eaOJSduESm/kL3QN7qr0f7IGsbOCRvTQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8zO8ZQcr/O+o+ME3UWlXojZzZQw4abDkEKtRcl4VgWRWGjsNfT
-	LgVGotSpk3qRnvcAj1lMqZfz0Q5YqRmM1iAYHaiTh/8JLsUm1FUQcwqg8iukA1j74ozAxBITUQQ
-	9sa96ZO9CKCDSwlFJ2KZcGg==
-X-Received: from oocq9.prod.google.com ([2002:a05:6820:80c9:b0:71b:1b35:a5a8])
- (user=nilayvaish job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:824:b0:71a:fbc6:6a9b with SMTP id 006d021491bc7-71c4cf81339mr631050eaf.64.1796948532976;
- Thu, 10 Dec 2026 16:22:12 -0800 (PST)
-Date: Thu, 10 Dec 2026 16:21:50 -0800
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=SAmUZkIL;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=o/V3xBeU
+Date: Fri, 11 Dec 2026 00:22:39 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796948560;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=d5lEowngy3BxGajqENkwKSgmmJ3KKdPcOOpOWmJpjec=;
+	b=SAmUZkIL4NvNEzDJCldw9ajCO1sdts4hJjDXQznUOEqKN95vA1L+goYtraHas0Tl1uVAtP
+	4A/o839Ts2ENVJLTMmN/xuCJd6EzCh2wK61lzPyHrLP5PMUK+Dt6PGVWj0n1IfVyLXLf20
+	8GAlxoWBzXZY9SmqNweCLKscBFUf0eng6jx/cVHT9GTQsLIekrNcJrqHpDd0EzCj2rfC2R
+	8JZi2kiltYuzlavBfu5n7xMY982dwVXuMIt9GPbjhqvwqFBpjRziKMdGF4rSTBxqH8T/U7
+	pajnKKQeU/ViTQoemkK4lj/JUchjvS2f4LJQh92hvOWBRnWpI/NizWcSxRBoMg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796948560;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=d5lEowngy3BxGajqENkwKSgmmJ3KKdPcOOpOWmJpjec=;
+	b=o/V3xBeUhIwqg+37Y2lCEzU6RBzxnZi2gqZCUZ7U+EWFyscBEL1vMI0msAhXVMj6EBF9xG
+	XhyrciZky5VO5+Dw==
+From: "tip-bot2 for Vishal Verma" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: x86/tdx] x86/tdx: Move port I/O definitions to a shared header
+Cc: Vishal Verma <vishal.l.verma@intel.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Nikolay Borisov <nik.borisov@suse.com>,
+ Rick Edgecombe <rick.p.edgecome@intel.com>, x86@kernel.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261202-b4-tdx_earlyprintk_tdcalls-v6-1-779b5ae3a85d@intel.com>
+References: <20261202-b4-tdx_earlyprintk_tdcalls-v6-1-779b5ae3a85d@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,69 +81,121 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211002150.826553-1-nilayvaish@google.com>
-Subject: [PATCH] arm64: hibernate: save MTE tags for all pages of a hugetlb folio
-From: Nilay Vaish <nilayvaish@google.com>
-To: catalin.marinas@arm.com, will@kernel.org
-Cc: mark.rutland@arm.com, david@kernel.org, yang@os.amperecomputing.com, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Nilay Vaish <nilayvaish@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Message-ID: <179694855974.3159326.12046588330881232735.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-hugetlb keeps its MTE state in the folio flags only:
-folio_set_hugetlb_mte_tagged() sets PG_mte_tagged on the head page and
-leaves the tail pages alone. swsusp_mte_save_tags() nevertheless lets
-every page of a tagged hugetlb folio fall through to page_mte_tagged(),
-which tests the per-page flag. That is false for every tail page, so
-only the tags of the head page are saved and the tags of the rest of the
-folio are lost across hibernation. page_mte_tagged() also warns when it
-is called on a hugetlb page.
+The following commit has been merged into the x86/tdx branch of tip:
 
-Decide on folio_test_hugetlb_mte_tagged() alone for hugetlb folios, and
-use page_mte_tagged() only for other pages.
+Commit-ID:     4a928264064af1c7961ffe0b171aed7ae0bf53ef
+Gitweb:        https://git.kernel.org/tip/4a928264064af1c7961ffe0b171aed7ae0b=
+f53ef
+Author:        Vishal Verma <vishal.l.verma@intel.com>
+AuthorDate:    Wed, 02 Dec 2026 12:59:35 -07:00
+Committer:     Dave Hansen <dave.hansen@linux.intel.com>
+CommitterDate: Thu, 10 Dec 2026 16:16:48 -08:00
 
-Tested with QEMU (virt,mte=on) by hibernating to disk and resuming with
-a tagged 2 MiB hugetlb page mapped: before the change the warning fires
-and 511 of the 512 pages come back without their tags; after it all 512
-keep their tags and there is no warning.
+x86/tdx: Move port I/O definitions to a shared header
 
-Fixes: 25c17c4b55de ("hugetlb: arm64: add mte support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Nilay Vaish <nilayvaish@google.com>
+In preparation for adding a 'tdx' option for early_printk which uses
+direct TDVMCALLs for I/O, factor out the PORT_READ and PORT_WRITE
+definitions from arch/x86/coco/tdx/tdx.c into
+arch/x86/include/asm/shared/tdx.h, and namespace them with 'TDVMCALL_'.
+
+The decompressor also used 0/1 literals in its tdx_io_{in,out} helpers -
+switch those to use the new definitions.
+
+Signed-off-by: Vishal Verma <vishal.l.verma@intel.com>
+Signed-off-by: Dave Hansen <dave.hansen@linux.intel.com>
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Reviewed-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
+Reviewed-by: Nikolay Borisov <nik.borisov@suse.com>
+Reviewed-by: Rick Edgecombe <rick.p.edgecome@intel.com>
+Link: https://patch.msgid.link/20261202-b4-tdx_earlyprintk_tdcalls-v6-1-779b5=
+ae3a85d@intel.com
 ---
+ arch/x86/boot/compressed/tdx.c    | 4 ++--
+ arch/x86/coco/tdx/tdx.c           | 8 ++------
+ arch/x86/include/asm/shared/tdx.h | 6 ++++++
+ 3 files changed, 10 insertions(+), 8 deletions(-)
 
-Notes:
-    This patch was written with the help of an AI coding assistant (Gemini).
-
- arch/arm64/kernel/hibernate.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/arch/arm64/kernel/hibernate.c b/arch/arm64/kernel/hibernate.c
-index 8c39863d2d63..763ea1497ec1 100644
---- a/arch/arm64/kernel/hibernate.c
-+++ b/arch/arm64/kernel/hibernate.c
-@@ -286,12 +286,12 @@ static int swsusp_mte_save_tags(void)
- 				continue;
- 			folio = page_folio(page);
- 
--			if (folio_test_hugetlb(folio) &&
--			    !folio_test_hugetlb_mte_tagged(folio))
--				continue;
+diff --git a/arch/x86/boot/compressed/tdx.c b/arch/x86/boot/compressed/tdx.c
+index 8451d6a..ed278ba 100644
+--- a/arch/x86/boot/compressed/tdx.c
++++ b/arch/x86/boot/compressed/tdx.c
+@@ -22,7 +22,7 @@ static inline unsigned int tdx_io_in(int size, u16 port)
+ 		.r10 =3D TDX_HYPERCALL_STANDARD,
+ 		.r11 =3D hcall_func(EXIT_REASON_IO_INSTRUCTION),
+ 		.r12 =3D size,
+-		.r13 =3D 0,
++		.r13 =3D TDVMCALL_PORT_READ,
+ 		.r14 =3D port,
+ 	};
+=20
+@@ -38,7 +38,7 @@ static inline void tdx_io_out(int size, u16 port, u32 value)
+ 		.r10 =3D TDX_HYPERCALL_STANDARD,
+ 		.r11 =3D hcall_func(EXIT_REASON_IO_INSTRUCTION),
+ 		.r12 =3D size,
+-		.r13 =3D 1,
++		.r13 =3D TDVMCALL_PORT_WRITE,
+ 		.r14 =3D port,
+ 		.r15 =3D value,
+ 	};
+diff --git a/arch/x86/coco/tdx/tdx.c b/arch/x86/coco/tdx/tdx.c
+index 2881420..271218c 100644
+--- a/arch/x86/coco/tdx/tdx.c
++++ b/arch/x86/coco/tdx/tdx.c
+@@ -24,10 +24,6 @@
+ #define EPT_READ	0
+ #define EPT_WRITE	1
+=20
+-/* Port I/O direction */
+-#define PORT_READ	0
+-#define PORT_WRITE	1
 -
--			if (!page_mte_tagged(page))
-+			if (folio_test_hugetlb(folio)) {
-+				if (!folio_test_hugetlb_mte_tagged(folio))
-+					continue;
-+			} else if (!page_mte_tagged(page)) {
- 				continue;
-+			}
- 
- 			ret = save_tags(page, pfn);
- 			if (ret) {
-
-base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+ /* See Exit Qualification for I/O Instructions in VMX documentation */
+ #define VE_IS_IO_IN(e)		((e) & BIT(3))
+ #define VE_GET_IO_SIZE(e)	(((e) & GENMASK(2, 0)) + 1)
+@@ -673,7 +669,7 @@ static bool handle_in(struct pt_regs *regs, int size, int=
+ port)
+ 		.r10 =3D TDX_HYPERCALL_STANDARD,
+ 		.r11 =3D hcall_func(EXIT_REASON_IO_INSTRUCTION),
+ 		.r12 =3D size,
+-		.r13 =3D PORT_READ,
++		.r13 =3D TDVMCALL_PORT_READ,
+ 		.r14 =3D port,
+ 	};
+ 	bool success;
+@@ -702,7 +698,7 @@ static bool handle_out(struct pt_regs *regs, int size, in=
+t port)
+ 	 * "TDG.VP.VMCALL<Instruction.IO>".
+ 	 */
+ 	return !_tdx_hypercall(hcall_func(EXIT_REASON_IO_INSTRUCTION), size,
+-			       PORT_WRITE, port, regs->ax & mask);
++			       TDVMCALL_PORT_WRITE, port, regs->ax & mask);
+ }
+=20
+ /*
+diff --git a/arch/x86/include/asm/shared/tdx.h b/arch/x86/include/asm/shared/=
+tdx.h
+index 56d7410..3d1656a 100644
+--- a/arch/x86/include/asm/shared/tdx.h
++++ b/arch/x86/include/asm/shared/tdx.h
+@@ -86,6 +86,12 @@
+ #define TDVMCALL_STATUS_SUBFUNC_UNSUPPORTED	0x8000000000000003ULL
+=20
+ /*
++ * TDG.VP.VMCALL<Instruction.IO> direction (passed in R13)
++ */
++#define TDVMCALL_PORT_READ		0
++#define TDVMCALL_PORT_WRITE		1
++
++/*
+  * Bitmasks of exposed registers (with VMM).
+  */
+ #define TDX_RDX		BIT(2)
