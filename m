@@ -1,134 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.12
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797022287;
-	b=b19xne8ulfM6RWArM05Tdc0L40dFiWSb7/6G2mYg1jit9mNJ4Cs0aadPcgOv2SyaivN2
-	 h6u0vc92MglaSdAfXhSULMQZzTOSMjlZri3qTxhy3PKJnIPw/qzTprn1OLGXXIzL/Vtqe
-	 HikZnFsjZGlg8Hwu2X07h/DOarRv65trPzvr2FJH9+5Q/rM38NzHzZBvumAW5XZQKv9gd
-	 r2nyVdkTzMcuJBAISRxNP9wQrJWWSXoJ5sN3FhbGdZeLLbJcFcgYLN7kP5jGD1ITw0Ot3
-	 fNvkQwpcX5BDwHloFK8kALMIC7CbGhxcmEFiwe9/dCWeF5VQUG9Z7QSBQHav2kEN0qA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797022287;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=F6EbHLU0LLbi5Te71RixtHg74Kr3H2PeB/LREUL6ox0=;
-	b=4BpFHB/if26SYpz84V/EpvWwHU/I4es37B4pa/JBO243kGSTilqbFiFQVvWm5scKbceZ
-	 /p3x/7XXzKiwe7tf0QJDNSxwpH0uUTT9syAesXWOwq991dA8gNyrKsY26FPzG/GtZpW5Z
-	 OnzG8L2JCvQihBmrZ41cZ7C2uUXikvx/zvHiLc3mOctpWa6NUSoCz+HBZHi9kLrewLHYc
-	 S2x7uNqRlVjXkFtp3lgCEzEV+a4i+puaEK5L6CedaZ5IleDaonECWmXOjmfYL55uFy6qx
-	 PhN0RbsLH54A97FnLnLZz0CNKEx6ZyzsgV2tB5EZkB6zoU69YmgbSeTIp/5vatfzzBw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Avca+Xv2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.160.73.56
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797022283;
+	b=K0SZdXb0dA2dAqVaR1fkjP628GxvpKqZYbtQq/28VOYvsYQh1GoY55J97E8UupDZafwo
+	 NosEeIWYc0d34/yC0Fs2XjmowOeN7sdD13nGm3YORrm2aOdGjJ2Enij5O4NC/K/4xRRiY
+	 kX+9snDh8lJOZue0fyZlGH0zJb6gAyJXvJ8+yv+R8lc+Jg00S0ejAKXExTLghwzFNGrw7
+	 9Sv22Ws5x3jMMWnJKzRqdJlegCIHD3QZI8Wlmh2XaFvKMLfHhQU2Y2wJhZNSmUC+eVp8O
+	 g6Hw5yo2tyxMHqi2pMNigxbx84BY3FMEZENPzdGJ6RcLIqVgwfHqF7Dh764sibGFpVg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797022283;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type;
+	bh=c4m/RLiVf21Scg/qKjF99X+H0+LO//caBc9Dv74qWlc=;
+	b=blQ9o+CiW95FPqv3uRHGrHr2L/AgeINLQ0W34FAX+FTR7R2w/mtIWVe8qMK3rJv0dzMY
+	 NnvjQKurZeNtW4yFVkWlb6U0O+tk5nlYFPDtSILS1UUHjFoii+obsgxNBLNeyIJjvcDJo
+	 Vd4EeFRWLXVYoRagOr3MzYV3LWSQwZ1hWZvTMZX8OyYHNA2OFLe7XbjquHQsYiQMOP7ss
+	 qsvvl/fgMAW6mCeYa957SnA/v2RQdDG3g8f70CXXFDeWtOOLSvYNnGbUFV/YiJdgHvYcu
+	 QMhziafcvey9w45RXaEgc39VHPr55Tiz95N9t8yc1FFW0BRuir4oydHocVXk8XFN5mw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=narfation.org;
+	spf=pass smtp.mailfrom=narfation.org;
+	dkim=pass header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=lobfSS+N;
+	arc=none smtp.remote-ip=213.160.73.56
+Received: from dvalin.narfation.org (dvalin.narfation.org [213.160.73.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D56606A33A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:51:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70D56606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F013C606A31A;
+	Fri, 11 Dec 2026 20:51:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F013C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=narfation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=narfation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Avca+Xv2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797022287; x=1828558287;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=F6EbHLU0LLbi5Te71RixtHg74Kr3H2PeB/LREUL6ox0=;
-  b=Avca+Xv2qzPsCMJTnNI9EGzO0Mb3vgFjYyBVFTkiED36pzGl+8z0Z1qU
-   k+8Ny1sX2LP1u/25eEdszGc/BfLMx4AmQqdjr0E63GsawezskPFXv1HFu
-   4xgq3eHQ/gi3ReYwtN13eWPurR7DB+9pGAz+grk4+7SotJ9JH4qtXVO4E
-   +Bsic4ycIWDlmE/FbRMMVko0/JkC2oizar/mxM3lr356cXRvFbEIm95bZ
-   1QbpToUquZ5klRcZ4dv58bnRF2+w9eMUA56osy7tsot3BA/ZipVvcVwDJ
-   l6W4CMIj3Q6quTaUUKEw2dmEfR4TGUrJWbwvgwmnhA9Q+Fjgzmztm1UrM
-   g==;
-X-CSE-ConnectionGUID: /nN3Hx3oQkC+9Ai0OBSk9g==
-X-CSE-MsgGUID: mcl3eg9sR4SdAKvaPAOnfg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5979693"
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="5979693"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 12:51:26 -0800
-X-CSE-ConnectionGUID: JPHOiy9qR92yyW9VvQVciQ==
-X-CSE-MsgGUID: 5DX0IgVCSD6iRpl8wUGWSg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="15742062"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
-  by orviesa005.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 12:51:26 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 11 Dec 2026 12:51:25 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Fri, 11 Dec 2026 12:51:25 -0800
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (52.101.43.14) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 11 Dec 2026 12:51:24 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cTKxZSJ1hpSO6CaXwV+wtT0JUugeY5ICqxuhMg27Y/8b0vQj27RNVZqFtQrxIRosbw4eiXK7iGRARGMklLJ7nuWyl81l8UHFyIcw5cB1MrklvfSWZyZjpOk+xHY+p/w2MXVd/Q42Ke6J0Z8hj/ZPFbHreF+IrzRfyAhhMwW4p65/XLAs+wDDgY0Fue7rEqVjpWDsyBrwIXgpyg0oMj8UxQIP00L4XF61qStvAtj0gi57xomfaO0Hj76E3dx9bK6DxPO213YycY7HLN2eStYwAr/cSNLwen5zF7KR7fhvzK1tELbrRBlHu/7V+wp7WjNSR8g7wvNEKcmOEFCpg0vg9A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=F6EbHLU0LLbi5Te71RixtHg74Kr3H2PeB/LREUL6ox0=;
- b=W8ZnCPRmtJfESPyLeY0hoLGiZjsHi2qio5jGYMt/8XxpjoUWCBtgsFFtCii7nNHHDu7BR6edY5yy5GvXqr2KmlmJwYxYOYKmsEnj+4xuyk1j2Vi1raLvhePnOE46hZlqDUmhDXS1YlZCYIYCYLtqZiA+0oqQdLhjlVo7AOfiUaXmVj3dP+xSs/OJjMto2vIkyoQpOBHSz5gtzkE+JXdpYrwlU+WMiPIQ5oppbpnlMJ692F3GcO8S17/yfNneJkmgV84C8MqyGZA8EsKKs9I7yWRhDUb1n4a4nKjgOlbUeAsRjGfxSLzaWzaxQCwFHAlUqbTi6uPccXPOvrYYwIvVAQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by CY8PR11MB6962.namprd11.prod.outlook.com (2603:10b6:930:59::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 11 Dec
- 2026 20:51:21 +0000
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 20:51:21 +0000
-Date: Fri, 11 Dec 2026 12:51:19 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: Baoli Zhang <baoli.zhang@linux.intel.com>
-CC: <intel-xe@lists.freedesktop.org>, <intel-gfx@lists.freedesktop.org>,
-	<dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>,
-	<thomas.hellstrom@linux.intel.com>, <matthew.auld@intel.com>,
-	<rodrigo.vivi@intel.com>, <himal.prasad.ghimiray@intel.com>,
-	<honghuan@amd.com>, <maarten.lankhorst@linux.intel.com>,
-	<mripard@kernel.org>, <tzimmermann@suse.de>, <airlied@gmail.com>,
-	<simona@ffwll.ch>
-Subject: Re: [PATCH 2/4] drm/xe/sync: Do not WARN when a user fence address
- is not writable
-Message-ID: <axxiR/18Ld6Wo01q@gsse-cloud1.jf.intel.com>
-References: <20261211032536.115470-1-baoli.zhang@linux.intel.com>
- <20261211032536.115470-3-baoli.zhang@linux.intel.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211032536.115470-3-baoli.zhang@linux.intel.com>
-X-ClientProxiedBy: MW4PR03CA0097.namprd03.prod.outlook.com
- (2603:10b6:303:b7::12) To CO1PR11MB4787.namprd11.prod.outlook.com
- (2603:10b6:303:95::23)
+	dkim=pass (1024-bit key, unprotected) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=lobfSS+N
+Received: by dvalin.narfation.org (Postfix) id 345601FE13;
+	Fri, 11 Dec 2026 20:51:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=narfation.org;
+	s=20121; t=1797022274;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=c4m/RLiVf21Scg/qKjF99X+H0+LO//caBc9Dv74qWlc=;
+	b=lobfSS+NGLFaWaT5Ef8apLBdTxznlWYSDZw0SOwMDg6lfV4M5KM8UJFYUWR15ZRkqqMr+y
+	2fuJ2bN8gqFgVvLSjW/oZc5KstoCvsRNas8aDcA3UsZx+sjMZJqy6FAERpffu3q6WDOpZt
+	2qDN2xT3obr9SefEQo+eSiwZxL09t8A=
+From: Sven Eckelmann <sven@narfation.org>
+To: Toke =?UTF-8?B?SMO4aWxhbmQtSsO4cmdlbnNlbg==?= <toke@toke.dk>
+Cc: Benjamin Koerner <bk@simonwunderlich.de>, Felix Fietkau <nbd@nbd.name>,
+ Lorenzo Bianconi <lorenzo@kernel.org>, Ryder Lee <ryder.lee@mediatek.com>,
+ Shayne Chen <shayne.chen@mediatek.com>, Sean Wang <sean.wang@mediatek.com>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Jeff Johnson <jjohnson@kernel.org>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Johannes Berg <johannes@sipsolutions.net>, linux-wireless@vger.kernel.org,
+ linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ ath10k@lists.infradead.org, ath11k@lists.infradead.org,
+ sw@simonwunderlich.de, se@simonwunderlich.de,
+ Benjamin Koerner <bk@simonwunderlich.de>,
+ Harshal Gohel <hg@simonwunderlich.de>
+Subject:
+ Re: [PATCH RFC mt76-next v2 0/2] wifi: mt76: mt7996: spectrum scan / IQ
+ capture support
+Date: Fri, 11 Dec 2026 21:51:10 +0100
+Message-ID: <2085841.yKVeVyVuyW@sven-desktop>
+In-Reply-To: <87bj6rsrtp.fsf@toke.dk>
+References:
+ <20261211-spectrum-scan-v2-0-7026ec84466e@simonwunderlich.de>
+ <87bj6rsrtp.fsf@toke.dk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -138,98 +77,278 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|CY8PR11MB6962:EE_
-X-MS-Office365-Filtering-Correlation-Id: e50f851e-bec0-4a0f-0f8c-08df57c882c4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|7416014|376014|11063799006|4143699003|6133799003|261009223027099003|18002099003|22082099003|261021121427099003|56012099006|261022105027099003|261021123027099003|261026140227099003|261022075727099003|261028144727099003|261102123227099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info: QLAeLsBoTNHo72yrjkByk5Qpd60AZqyYUmCWULOzjqfz046cB/yCh/udYdjHEMypK1CeEZy1msNj196vNnju5YO8zK6k1UNoKKxHIDlmRqXlkfmgEXbkLeAfPp0vVdm/CaFfIedCDu0JgyN3y7hQRMhdZb1W4VwRuJd9drSDJTvyMc9k7cHSjcHJUmwUOM3jB6piy8VO6f0gbOepC3b6EvWec29vcHjTRm4c12V7fOcWVobBZ1M6yPn7G4KlS+dedKx4av8L42I2HR+hQ0xfX6rOd+nuTfIXyLRB+Feq7m9YA01NX7m4ibwDGB1muNAA/r8hVXhGAedkKTdCj/ER7n8lV2C8pqsKAwIqa+YIu4QQ2u8JH9lIZ9GvfP6YuhESr8EVgh48QWVOy5RgfYA6xFTHsqaAVy55kYinsixmyHoNXAIH1mKQ5Lbia8RTd1s+6uDLz6qf5l6bau8qZ3UVInFXrumB/CabgLpry6JIeJDX5wD3cQUfMkijscFgDPXkDK/epl+DHGpLAkcBtZelstCThFchjqKEHR1L7YUyBT2TJZMxXsGQAO6g3OtNFYk55S4lhjVONDtjeXVszwcwEQ3MZ+NOuPPoZz3TzCYQTM1he7KbmAX7Turo/6faCZ8P971SOOLv+1YHhwXw0BG0kMCziRiAjWb5ivOqSY6ioBk=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4787.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(7416014)(376014)(11063799006)(4143699003)(6133799003)(261009223027099003)(18002099003)(22082099003)(261021121427099003)(56012099006)(261022105027099003)(261021123027099003)(261026140227099003)(261022075727099003)(261028144727099003)(261102123227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?e0zuvHcNsF9L49mwO7wv4WJNuXw1vdCnAX9aRd6Tg3ZZWnyWaxqdY5ukTQV9?=
- =?us-ascii?Q?CiZnJz23AkISRkXFqmnOA4Byy0wi5y1dSL6QWfEn51bHHbQfyeG4w4o5Nme4?=
- =?us-ascii?Q?h/I6wwgiEhRYW1cqyViXaoK5OrLPNiv2EynXX5AT7NRTtrDWAwK4FDCPLd1U?=
- =?us-ascii?Q?vnHQMw2N2Bb2J6+SaXU+IybJbHfh7QXTS8/FOINbC7x9pMp7SDuQERodl4TQ?=
- =?us-ascii?Q?N2BpYUac3b0oNpf5Kdfz3VncgmClF1rkfOQ4XeVTaxCts8i6VjY4cUvskbOT?=
- =?us-ascii?Q?HlyeTLZH5yFIdzI/m6p9W/zXJFHF54PnkDNFRb6YdYRHIfNxurTjfeNd8an7?=
- =?us-ascii?Q?PaAzjKRE0EddxvvmGZ9WB1lAaJ4pl6vx4184q3RGOrq4PXsaVyaEQ9ue1oVE?=
- =?us-ascii?Q?0E1LhCAnLidaiKG72r9CISIUo5Pt+p5jtyL7yTVlzofyyygNuHpKfzHgsE5D?=
- =?us-ascii?Q?20IdKX/Jt3eQxZHmaRSjJdoYpUTVcjQX7/8+7dBUCHLhpw6mHRGXhY1LzZi+?=
- =?us-ascii?Q?4rCMKbUdOEnW3aY3EqjX9969aALSiS/XaukdSqH8u+c1qg4kgXVQw+uY4rqD?=
- =?us-ascii?Q?ZnMyZVzdutf8GIceviP7Vvf1LtWRSFUHUY2syV9CnATkngOCJXeUU/0im05D?=
- =?us-ascii?Q?f4SoY3qF5Gzal9ecCMewGp6eHxfsd6NmRKxnSQbBrRlSIiQ9qzyi49xsPO70?=
- =?us-ascii?Q?8Ly2Xft4VrHqf0xi2vXsfgRHqqF9bZMkRy/L1NirztH5C2aw8P61GVqpsp/s?=
- =?us-ascii?Q?eaLULBPFgL6fOilKaJclDTRrM1QYzhIgwbxQlVsbVdGwyHwT6yZFIDvmzaKt?=
- =?us-ascii?Q?NkakoK2DiG0ODnp8qR/Skz8X8C8SUfkFOybmMpi8O/6uTYQwjS+ljUWgb0sf?=
- =?us-ascii?Q?grNy8yQ2ljTO/yIxQAhLEJ+iF+LFsw3+JtJVJgg/fNZEk7t7vU5pqm/7UhN2?=
- =?us-ascii?Q?fSFJL9jbwGkurEgFWmaYO4nunqO/J5yoLjbWe9bhuHEsjyi185Ws2gcrb6Hv?=
- =?us-ascii?Q?otODB2xluhBVv2WdJcYroB+Mqo1PKlfBLX6WtQR1oLYYb0GOsUMmodgLBy/C?=
- =?us-ascii?Q?oGP7LpP8MWTwOwZK+0YmEY66zd9Zd1Ate7JREOb5GiN+FRobTH/aNWh179af?=
- =?us-ascii?Q?XwvKdAQ+2tx7M0mgoUjEexhow9GLZYPUHycIu6BwDVBuP95xYbeJ1ks7eAp3?=
- =?us-ascii?Q?tDySBFF+Ho+WWIYiRLIovriJBojUYsSxKD5vmvNWcq6Of0Jqw+Ontj9nvnwT?=
- =?us-ascii?Q?rvfkbRFMLuV8KVvk8uYEWBFmDbe/sS+iAG/G/5Wv6bhN32LgFs7bD5J8F/tW?=
- =?us-ascii?Q?k/cUL6rO1otqjkdXxlMdjRtlwxKNRCaNLo8H3I1a7bBj4HR70bKkAI6MXxXd?=
- =?us-ascii?Q?jQ3n+7H2aZqwumYmn6TCOAEWgswuJWxnz+bgR3eSYzM+qoTQTRLuXlRg6ID0?=
- =?us-ascii?Q?bLJ8BL6TQQAzklyP6ZizX3uzsyR7xIYwyg1LPISu3YRckzN6h1i3Twq7/mke?=
- =?us-ascii?Q?3rFMi/yVtLagg2nFCJeQjFjL73TBMpxM44m5v0H4Lt7lhgbbjSltXTY8TFe8?=
- =?us-ascii?Q?mfLADOOZDQqUV/pXJd1Ci14iJiyi922imeNpBc5+Bw7xRBuoxWONbIUMRIAq?=
- =?us-ascii?Q?ab+Cj1rpCwePzKtYE8qW71e6gzYEyPlZDKgLjlW0Ljk8RgCccdB1R5c7TsHX?=
- =?us-ascii?Q?dgXOefsBf15rUEA2wLmdZ09jDW3lsHJaGlQhfRjlmPJuPXlYks1DQ/fNkkAU?=
- =?us-ascii?Q?jEYFqawM00TQfIPn/5z5zG3lH40bwHk=3D?=
-X-Exchange-RoutingPolicyChecked: OTrFqZAtyj8wf2HpPcs+MupMq17JP0YDgvlnc57sOfhn1FinKUgVivbiZpeoXNnurtf4SWhNZ8yBMJHALDsVUQlR/oQ68aUbDq9mQM0GI3dLDM78y46YieXXtV1j5WOXWzm8FaUvU5wKg/papHnCr6hBh6XgruZ9vNuOA0t2pN5qgfMiQ6OJI/Bq4wuvmDLGVBO+a0tR4lgUVkWYsFfC8Wyjc87SOo7ZyQl9wfab+ygxFutNBv+URrDFFfAQNIth35cwNvQaKeNAWI03F+sCG48n9wS5sSoX34hEtwfcFEPWWfVPWkQlSZVKiI/RjccV9wjIrPKGuloF+2zGXgTYGg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: e50f851e-bec0-4a0f-0f8c-08df57c882c4
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 20:51:21.0180
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: NJEOWaktri5g5Bzi4YRzTOQhwvrMM+BN6PTU+Ft1yOletTBQGRyt+PgQyAqjHCA8QX9iJpCfkZy4h8NN6hS+gg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR11MB6962
-X-OriginatorOrg: intel.com
+Content-Type: multipart/signed; boundary="nextPart2333672.NgBsaNRSFp";
+ micalg="pgp-sha512"; protocol="application/pgp-signature"
 
-On Fri, Dec 11, 2026 at 11:25:34AM +0800, Baoli Zhang wrote:
-> Syzkaller hit a warning in user_fence_worker():
-> 
->   WARNING: drivers/gpu/drm/xe/xe_sync.c:84 at user_fence_worker+0x347/0x3f0 drivers/gpu/drm/xe/xe_sync.c:84 [xe], CPU#7: kworker/u56:1/14
->   Workqueue: xe-ordered-wq user_fence_worker [xe]
-> 
-> A user fence carries an address in the memory of the process that
-> submitted it. When the fence signals, user_fence_worker() writes the
-> fence value there with copy_to_user(), and warns if that fails. But the
-> address is only checked with get_user() when the fence is created. It
-> may not be writable at all, or the process may unmap or write-protect it
-> before the fence signals. So any process that can open the render node
-> can trigger the warning, but WARN*() must not be used for conditions
-> that user space can trigger (see Documentation/process/coding-style.rst).
-> 
-> Fix this by printing a debug message instead, as is already done when
-> mmget_not_zero() fails.
-> 
-> Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
-> Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
+--nextPart2333672.NgBsaNRSFp
+Content-Type: multipart/mixed; boundary="nextPart2264199.OBFZWjSADL";
+ protected-headers="v1"
+Content-Transfer-Encoding: 7Bit
+From: Sven Eckelmann <sven@narfation.org>
+To: Toke =?UTF-8?B?SMO4aWxhbmQtSsO4cmdlbnNlbg==?= <toke@toke.dk>
+Date: Fri, 11 Dec 2026 21:51:10 +0100
+Message-ID: <2085841.yKVeVyVuyW@sven-desktop>
+In-Reply-To: <87bj6rsrtp.fsf@toke.dk>
+MIME-Version: 1.0
 
-Reviewed-by: Matthew Brost <matthew.brost@intel.com>
+This is a multi-part message in MIME format.
 
-> ---
->  drivers/gpu/drm/xe/xe_sync.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/gpu/drm/xe/xe_sync.c b/drivers/gpu/drm/xe/xe_sync.c
-> index 48a38d64a42ac..211539e7cbbe0 100644
-> --- a/drivers/gpu/drm/xe/xe_sync.c
-> +++ b/drivers/gpu/drm/xe/xe_sync.c
-> @@ -83,7 +83,7 @@ static void user_fence_worker(struct work_struct *w)
->  	if (mmget_not_zero(ufence->mm)) {
->  		kthread_use_mm(ufence->mm);
->  		if (copy_to_user(ufence->addr, &ufence->value, sizeof(ufence->value)))
-> -			XE_WARN_ON("Copy to user failed");
-> +			drm_dbg(&ufence->xe->drm, "copy_to_user() failed, ufence wasn't signaled\n");
->  		kthread_unuse_mm(ufence->mm);
->  		mmput(ufence->mm);
->  	} else {
-> -- 
-> 2.43.0
-> 
+--nextPart2264199.OBFZWjSADL
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+
+On Friday, 11 December 2026 17:30:26 CET Toke H=C3=B8iland-J=C3=B8rgensen w=
+rote:
+> Benjamin Koerner <bk@simonwunderlich.de> writes:
+>=20
+> > This patch has been tested on a board using the MT7988A SoC and MT7996
+> > Wi-Fi chip with a recent OpenWrt kernel (backporting took place as
+> > necessary). However, the patch should just work fine in the normal
+> > kernel tree.
+>=20
+> How did you test the affected ath drivers?
+
+The ath drivers only seem to have naming changes which don't affect the cod=
+e.=20
+Build test should be enough:
+
+
+$ git clone https://github.com/nbd168/wireless mt76
+$ cd mt76
+$ git checkout -B patch-base 07b9638ec2cb817327f1ef13e1cb1e5e56de743d
+$ make allnoconfig
+$ cat >> .config << "EOF"
+CONFIG_DEBUG_FS=3Dy
+CONFIG_NET=3Dy
+CONFIG_NETDEVICES=3Dy
+CONFIG_WLAN=3Dy
+CONFIG_WLAN_VENDOR_ATH=3Dy
+CONFIG_CFG80211=3Dy
+CONFIG_CFG80211_DEBUGFS=3Dy
+CONFIG_MAC80211=3Dy
+CONFIG_MAC80211_DEBUGFS=3Dy
+CONFIG_RELAY=3Dy
+CONFIG_ATH10K=3Dy
+CONFIG_ATH10K_DEBUGFS=3Dy
+CONFIG_ATH10K_SPECTRAL=3Dy
+CONFIG_ATH11K=3Dy
+CONFIG_ATH11K_DEBUGFS=3Dy
+CONFIG_ATH11K_SPECTRAL=3Dy
+CONFIG_ATH9K=3Dy
+CONFIG_ATH9K_DEBUGFS=3Dy
+CONFIG_ATH9K_COMMON_SPECTRAL=3Dy
+EOF
+$ make olddefconfig
+$ make -j$(nproc)
+$ ./scripts/objdiff record drivers/net/wireless/ath/ath10k/*.o drivers/net/=
+wireless/ath/ath11k/*.o drivers/net/wireless/ath/ath9k/*.o
+$ git checkout -B patch
+$ b4 shazam --single-message 20261211-spectrum-scan-v2-1-7026ec84466e@simon=
+wunderlich.de
+$ make -j$(nproc)
+$ ./scripts/objdiff record drivers/net/wireless/ath/ath10k/*.o drivers/net/=
+wireless/ath/ath11k/*.o drivers/net/wireless/ath/ath9k/*.o
+$ ./scripts/objdiff diff patch-base patch
+# no output - no changes in .text, .data, .rodata, modinfo, ...
+
+
+Since nothing was changed in the resulting binary, there are no behavior=20
+changes. If there would be something (like a swap of type and length in the=
+=20
+struct), then you would see a output like:
+
+$ ./scripts/objdiff diff patch-base patch
+[...]
+@@ -648,7 +648,7 @@
+ :      3d c0 00 00 00          cmp    $0xc0,%eax
+ :      0f 87 6e 03 00 00       ja     be1 <ath10k_spectral_process_fft+0x3=
+f1>
+ :      8b 75 08                mov    0x8(%ebp),%esi
+=2D:      c6 85 d4 fe ff ff 03    movb   $0x3,-0x12c(%ebp)
++:      c6 85 d6 fe ff ff 03    movb   $0x3,-0x12a(%ebp)
+ :      8b 17                   mov    (%edi),%edx
+ :      8b 47 04                mov    0x4(%edi),%eax
+ :      8d 4e 1a                lea    0x1a(%esi),%ecx
+@@ -660,7 +660,7 @@
+ :      0f b6 4b 09             movzbl 0x9(%ebx),%ecx
+ :      0f b7 f6                movzwl %si,%esi
+ :      89 b5 bc fe ff ff       mov    %esi,-0x144(%ebp)
+=2D:      66 89 b5 d5 fe ff ff    mov    %si,-0x12b(%ebp)
++:      66 89 b5 d4 fe ff ff    mov    %si,-0x12c(%ebp)
+ :      80 f9 28                cmp    $0x28,%cl
+ :      0f 84 a9 02 00 00       je     b58 <ath10k_spectral_process_fft+0x3=
+68>
+ :      80 f9 50                cmp    $0x50,%cl
+[...]
+
+
+
+Also something more esoteric (change in modinfo section): "Boots up in fact=
+ory=20
+test mode"  to "Boots up in factory test modf" would be visible:
+
+
+diff -Nurd .objdiff/07b9638ec2cb8/drivers/net/wireless/ath/ath11k/core.dis =
+=2Eobjdiff/4a193df1568d7/drivers/net/wireless/ath/ath11k/core.dis
+=2D-- .objdiff/07b9638ec2cb8/drivers/net/wireless/ath/ath11k/core.dis      =
+ 2026-12-11 21:15:19.378148618 +0100
++++ .objdiff/4a193df1568d7/drivers/net/wireless/ath/ath11k/core.dis       2=
+026-12-11 21:40:35.106739983 +0100
+@@ -3974,7 +3974,7 @@
+ :      74 65                   je     130 <__UNIQUE_ID_modinfo_563+0x3f>
+ :      73 74                   jae    141 <__UNIQUE_ID_modinfo_563+0x50>
+ :      20 6d 6f                and    %ch,0x6f(%ebp)
+=2D:      64 65 00                fs add %ah,%gs:0x74(%ecx)
++:      64 66 00                data16 add %ah,%fs:0x74(%ecx)
+=20
+ 000000d3 <__UNIQUE_ID_modinfo_564>:
+ :      61                      popa
+
+
+
+
+But it would have been nice when the spatch [1] would have been provided as=
+=20
+part of the commit message. Something simple like the attached one can be=20
+applied with
+
+spatch --sp-file spectrum_capture_tlv.cocci --in-place --include-headers \
+  --dir .
+
+
+Together with the actual manual changes, it is creating exactly the commit =
+you=20
+see here.
+
+Regards,
+	Sven
+--nextPart2264199.OBFZWjSADL
+Content-Disposition: attachment; filename="manual-changes.patch"
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/x-patch; charset="UTF-8"; name="manual-changes.patch"
+
+From: Sven Eckelmann <sven@narfation.org>
+Date: Fri, 11 Dec 2026 21:24:30 +0100
+Subject: prepare move
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 4d56a30eb0e7f03eea4d72fa61e2481df8e06a11..65e7307dff4a361ed7246d52f1612ea38fe961ea 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -123,6 +123,7 @@ F:	include/linux/ieee80211.h
+ F:	include/net/cfg80211.h
+ F:	include/net/ieee80211_radiotap.h
+ F:	include/net/iw_handler.h
++F:	include/net/spectrum.h
+ F:	include/net/wext.h
+ F:	include/uapi/linux/nl80211.h
+ N:	include/uapi/linux/nl80211-.*
+@@ -19639,6 +19640,7 @@ X:	include/net/cfg80211.h
+ X:	include/net/ieee80211_radiotap.h
+ X:	include/net/iw_handler.h
+ X:	include/net/mac80211.h
++X:	include/net/spectrum.h
+ X:	include/net/wext.h
+ X:	net/9p/
+ X:	net/batman-adv/
+diff --git a/drivers/net/wireless/ath/spectral_common.h b/drivers/net/wireless/ath/spectral_common.h
+index fe187c1fbeb04c2dd1160b4c4f6b8184a7ac18fa..ae3bdb3b47ba7a38fa0f22da4f179ec2390be2ca 100644
+--- a/drivers/net/wireless/ath/spectral_common.h
++++ b/drivers/net/wireless/ath/spectral_common.h
+@@ -14,6 +14,8 @@
+  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+  */
+ 
++#include <net/spectrum.h>
++
+ #ifndef SPECTRAL_COMMON_H
+ #define SPECTRAL_COMMON_H
+ 
+@@ -25,27 +27,6 @@
+  */
+ #define SPECTRAL_ATH10K_MAX_NUM_BINS		256
+ 
+-/* FFT sample format given to userspace via debugfs.
+- *
+- * Please keep the type/length at the front position and change
+- * other fields after adding another sample type
+- *
+- * TODO: this might need rework when switching to nl80211-based
+- * interface.
+- */
+-enum ath_fft_sample_type {
+-	ATH_FFT_SAMPLE_HT20 = 1,
+-	ATH_FFT_SAMPLE_HT20_40,
+-	ATH_FFT_SAMPLE_ATH10K,
+-	ATH_FFT_SAMPLE_ATH11K
+-};
+-
+-struct fft_sample_tlv {
+-	u8 type;	/* see ath_fft_sample */
+-	__be16 length;
+-	/* type dependent data follows */
+-} __packed;
+-
+ struct fft_sample_ht20 {
+ 	struct fft_sample_tlv tlv;
+ 
+diff --git a/include/net/spectrum.h b/include/net/spectrum.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..0ef47d9aa119e7af5651d1b652c0985eae71a2c0
+--- /dev/null
++++ b/include/net/spectrum.h
+@@ -0,0 +1,24 @@
++/* SPDX-License-Identifier: ISC */
++
++#include <linux/types.h>
++
++/* Spectrum capture format given to userspace via debugfs.
++ *
++ * Please keep the type/length at the front position and change
++ * other fields after adding another sample type
++ *
++ * TODO: this might need rework when switching to nl80211-based
++ * interface.
++ */
++enum spectrum_capture_type {
++	ATH_FFT_SAMPLE_HT20 = 1,
++	ATH_FFT_SAMPLE_HT20_40,
++	ATH_FFT_SAMPLE_ATH10K,
++	ATH_FFT_SAMPLE_ATH11K,
++};
++
++struct spectrum_capture_tlv {
++	u8 type;	/* see spectrum_capture_type */
++	__be16 length;
++	/* type dependent data follows */
++} __packed;
+
+--nextPart2264199.OBFZWjSADL
+Content-Disposition: attachment; filename="spectrum_capture_tlv.cocci"
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="UTF-8"; name="spectrum_capture_tlv.cocci"
+
+@@
+@@
+- struct fft_sample_tlv
++ struct spectrum_capture_tlv
+
+--nextPart2264199.OBFZWjSADL--
+
+--nextPart2333672.NgBsaNRSFp
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part.
+Content-Transfer-Encoding: 7Bit
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQS81G/PswftH/OW8cVND3cr0xT1ywUCaxxiPgAKCRBND3cr0xT1
+y1GIAQCLRjDWXGDpIZ0+LMsrjjfgzvxHCyif9d5iTHfpMAqerQEAsACcAKYcLJl1
+/KiSFZzZejD4kSE/xkIT541TRVyLaQI=
+=v4m2
+-----END PGP SIGNATURE-----
+
+--nextPart2333672.NgBsaNRSFp--
+
+
+
