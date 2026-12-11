@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796973616;
-	b=A43HfnKvJKE/C0uYPkWbgL4LsGD33jC6wDJAaR4QkIqf86CwRRlnjHA7oXF1iQUQZB6o
-	 xx6tN/2rPGTHhjcBDsBG6PIpGVjIVGmXIXqn4O9s/IpajiHQVycj/SFyTw9cyVAKM94Ko
-	 xGi9pxfzkQkYNgS2Jnu+PaOFu7Glrt+87y5/4qUuwsAbnLcsGmtHUeAy9CDM4Llzva3dJ
-	 EE4JlVYPTZQAinS6a4WUwGN7vy5dkk5mQa/Y+yzPwkwZwR/k4s4oipxlLVG0ZVSFiHioU
-	 y515Cp9rgn2dvqoohb044ClEozsneO9mMxrm7j+qHxJit3bFS0WFHEV5u87BLeAciPQ==
+	t=1796973617;
+	b=O0ymZtkKKCafCzeQ4QbpuzBK9mL8StYnP21VeTu0zT+pJEtiQ4LRHzdkiyFvbgaAJAmw
+	 hlO3MmxHNW6XjEA1fU6NxW5z0P9VY8XGiXtvEW7AJGTeRt9JEuM1+zizd6d67Hsb0SE3P
+	 3uv8jYNj+hE0H2krYxoRS6nokY36g3ZfiDZKzRgJYSVrVvls/A6llMEy0XEUWRQo8qElc
+	 Z+dlR86dMokqgUNnWa6iXwFYL69ZYLwn9ha9BTU68hEXDLz4PEOVu3m6tbxxMR4FZJIWf
+	 PXzLmxnBN5HLg96prgdRnX7ImhUZwFUXE/ktyldlJQdrnyt8FGx7hgyCY6UYy5qPIVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796973616;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796973617;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=luPSkKA7cRE+XlJuVrYxvqp42VHAQdTFgaajkpVYJq0=;
-	b=uZ3ZKiLZ4V87jLzrmXfkwoIvgar/IB4mSsZTGbM8tyjiGyKn+kbRNnaPZuzzKoIpkq5K
-	 FN8mNLThRLJqpoQbvdzFk6KYjq+8ehxCfl9bY7x/fJxDZgi4VwQVp8e9e9Qez6kMGvCEq
-	 aZTzPsTlFpDWVZX498F3aOL9rEEJoDnUy6We978tPamdJ6aapLsh+jD7toyXt3fTAzJ/C
-	 TOch/p/2EFP2Lj8cvs63KvyF2FjCvKL3gE+8mEc4c4BRnabridrqFjXYm74yMifkIVZYK
-	 CVdMuIA9UPilQqEV7sr3TepCkk3tMdATUq5BguhzLTn+48qcyS9xdnNpWWKMagPkhEw==
+	bh=D0b9Zc+2L/yi8gaK3gbkINjJGsKHBkKvHzFt4KqZ6BQ=;
+	b=4e/NqmnYz7ULUy3kPiZwV/XWK/vvwmsCaLa0tG7HMrpyGOkJ3G5NRfByj3OEWYmtFI6S
+	 N6nHS8WF+qbVdi3fnijauhpzqrn9HR6dMgjMfghGuWC3tyt/LlBetW0BdRqdo0zGbybmM
+	 Pcrrh2EfvE6dK9qKIfc+7tKrLOYeSg8/M7fdgzL7btDe6OBymeDgUEy9US5I1HohvE2lR
+	 ZFj5Uz4dl53nH3At/xHUdRNmkotuZM47Hz+awsBxqo1Mn+9cMscDp1JMHdPUT683G/7yy
+	 fE907d5YydKXVkhTlQtxZ8pZ0A9ItL1hnS6CeTzA9ioSvUoBHfxWc2bMk+yK1/Zkngg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SOPCccUs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Px52FYMH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42D31606A335
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:20:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 863AE606A693;
+	Fri, 11 Dec 2026 07:20:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SOPCccUs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDC281F0093B;
-	Fri, 11 Dec 2026 07:20:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Px52FYMH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63F491F0093B;
+	Fri, 11 Dec 2026 07:20:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796973615;
-	bh=luPSkKA7cRE+XlJuVrYxvqp42VHAQdTFgaajkpVYJq0=;
+	s=k20260515; t=1796973617;
+	bh=D0b9Zc+2L/yi8gaK3gbkINjJGsKHBkKvHzFt4KqZ6BQ=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=SOPCccUskovomNfNmSVmc5VlgNecRk06g9qL4hmNiX3lqMet6jxgltDdZKrQP1jTt
-	 I+6xfZ1I0w95jJ1CMrwqQqDBKfD0VOTHTzhKWAte0RUpSx4+Mvlj31g8L5BfUh+2xn
-	 b5qVrtPqruqDlRQFPJcPy5z0AXzbG0lDZhPUcuQjBh6uRiulPUT7PTCts4gVn7cq/T
-	 xaMfKoZbbPL0Nk0OLxqrCDGBmaMdokdFcfx9VTsZLpqekSGWE783Puo0IpL7Q9zS/t
-	 Kq2u2AmSkNYvjw+m3vQjX5KqkjUrZcFBP/LXWT8YhXkKNYAcsPBDJ+EF9BDtxXHUk4
-	 6olq+mQQi6PXQ==
+	b=Px52FYMHV+DUQu8BEuCUDc6c4XnDXL5G/j8nW+4pvcuIAQkJgX1QaYnL0hpBWRcRC
+	 3zG1GX5+5+Ybu/FNqb/Md89hw/CWJ2cKdbSA4DiP7mR5B2Faux/SXu0p7SCiPoJPF8
+	 EVsithH5iaA6hS9hm4FUHFFKoPWm+pjBGvk2HiBb1RSrOtQovnr7IntgBJMlm4COzC
+	 +S4UcFcURXC2QKJdty8ZCI/3dfrAA+UuTUqSFNlb5YSLaxcblr4faPzKE50Y6W881x
+	 4c13QiJBTZZKmLNN70TM/SUqH5N2DVNUQQoTg/4fweexr45UIzqmbsF2Iga/+wyW4U
+	 6BmcQAXj6Sv6Q==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BAD380044D;
-	Fri, 11 Dec 2026 07:20:15 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 599FB380044D;
+	Fri, 11 Dec 2026 07:20:17 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,45 +54,48 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [f2fs-dev] [PATCH v3 0/3] f2fs: require write permission for
- ioctls
- that change per-file state
+Subject: Re: [f2fs-dev] [PATCH v2 1/6] f2fs: fix to clear SBI_IS_CLOSE in
+ __f2fs_remount()
 From: patchwork-bot+f2fs@kernel.org
 Message-Id: 
- <179697361439.4142832.11992676393947102187.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 07:20:14 +0000
-References: <20261207235233.26615-1-dennylin0707@gmail.com>
-In-Reply-To: <20261207235233.26615-1-dennylin0707@gmail.com>
-To: Hungyu Lin <dennylin0707@gmail.com>
-Cc: jaegeuk@kernel.org, chao@kernel.org, linux-kernel@vger.kernel.org,
- daehojeong@google.com, linux-f2fs-devel@lists.sourceforge.net
+ <179697361589.4142832.14036904425904301032.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 07:20:15 +0000
+References: <20261208085814.1779213-7-chao@kernel.org>
+In-Reply-To: <20261208085814.1779213-7-chao@kernel.org>
+To: Chao Yu <chao@kernel.org>
+Cc: jaegeuk@kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net
 
 Hello:
 
 This series was applied to jaegeuk/f2fs.git (dev)
 by Jaegeuk Kim <jaegeuk@kernel.org>:
 
-On Mon,  7 Dec 2026 23:52:30 +0000 you wrote:
-> F2FS_IOC_SET_PIN_FILE, F2FS_IOC_RELEASE_COMPRESS_BLOCKS and
-> F2FS_IOC_RESERVE_COMPRESS_BLOCKS change the state of the inode behind
-> the file descriptor without checking who the caller is, so any user who
-> can open a file read-only can change that state. Each patch requires
-> write permission on the inode in one of these ioctls.
+On Tue,  8 Dec 2026 08:58:15 +0000 you wrote:
+> From: Chao Yu <chao@kernel.org>
 > 
-> inode_permission() does not depend on how the file was opened, so
-> f2fs_io can keep using read-only file descriptors and does not need to
-> change. It does refuse write access to immutable files, so these ioctls
-> now fail on immutable files as well.
+> If f2fs_sync_fs() failed during remount ro, we need to clear SBI_IS_CLOSE,
+> even filesystem has already shut down.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: dafb84f092a6 ("f2fs: fix to propagate error from f2fs_sync_fs()")
+> Signed-off-by: Chao Yu <chao@kernel.org>
 > 
 > [...]
 
 Here is the summary with links:
-  - [f2fs-dev,v3,1/3] f2fs: require write permission for F2FS_IOC_SET_PIN_FILE
-    https://git.kernel.org/jaegeuk/f2fs/c/8a89cf1fe259
-  - [f2fs-dev,v3,2/3] f2fs: require write permission for F2FS_IOC_RELEASE_COMPRESS_BLOCKS
-    https://git.kernel.org/jaegeuk/f2fs/c/8e5d8df5c6bc
-  - [f2fs-dev,v3,3/3] f2fs: require write permission for F2FS_IOC_RESERVE_COMPRESS_BLOCKS
-    https://git.kernel.org/jaegeuk/f2fs/c/8e5d8df5c6bc
+  - [f2fs-dev,v2,1/6] f2fs: fix to clear SBI_IS_CLOSE in __f2fs_remount()
+    https://git.kernel.org/jaegeuk/f2fs/c/b46518f002a9
+  - [f2fs-dev,v2,2/6] f2fs: quota: fix to recheck quota flush after taking node_change in checkpoint
+    https://git.kernel.org/jaegeuk/f2fs/c/a7105252d5c9
+  - [f2fs-dev,v2,3/6] f2fs: cache: fix to submit cached DATA bio when waiting writeback of meta cache
+    https://git.kernel.org/jaegeuk/f2fs/c/413cd6cf0574
+  - [f2fs-dev,v2,4/6] f2fs: atomic: fix to avoid preallocating blocks in original inode for atomic file
+    https://git.kernel.org/jaegeuk/f2fs/c/5306ed022942
+  - [f2fs-dev,v2,5/6] f2fs: atomic: fix to keep committed data of atomic file in f2fs_write_failed()
+    https://git.kernel.org/jaegeuk/f2fs/c/6e152a19aae3
+  - [f2fs-dev,v2,6/6] f2fs: atomic: fix to disallow shrinking atomic file via truncate
+    https://git.kernel.org/jaegeuk/f2fs/c/e3ad390f99b1
 
 You are awesome, thank you!
 -- 
