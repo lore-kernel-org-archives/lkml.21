@@ -1,99 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001094;
-	b=WykugZcNJK4bJx35hwyqw59fOvgnkCOEcxhK7E4xRPzIPIKCu2QwP/n2+IeRyZbMIWLA
-	 oX7l/8O0uDA99hqarWS0ZdCvYiSBNZFvZtuTVplzUEmex6tILqn6xRU+Vq+7LvWoadfsz
-	 sQgrRiSUf6HXEp2gPvKiIqJK2X4cpF/2tT6YY+VC9rEF3PvxJcgwscMKy4i0tLcZhpHao
-	 +s1ArRBGP+oMuVf8bK3TyNElTix9GPdkA3cvos7X8xg4pw5YcS2T3HEQ0rF3VecyrMbHa
-	 c2y+4Nl9HkW2wP2KEI4FqLOZKhmxl0IS4CLZQdLTpOrJoB9WPYYAIYoyduUxWq9N1hw==
+	t=1797001097;
+	b=1tDF9dN8ki0QZrIDhXFPlWiTfzLqMUgDdrcR1NLtdg9k6jIhJVGJdgClqqFkWIq+p/a6
+	 ma6dZVei0pdsLM8plOMsR25hFUyNRTpWBKhvNd2TtJ0WxiAjjZhw/8zhMDmTtLSfBdQo9
+	 27hYZLKVl/rl1sOQ9eYts6QSa4DwjETjOKb5ykRrKN1KHyQurt6zyjXYK0tFOCr4yQ6oa
+	 Sd2kNuD3ikbZjibVJH0jX/W/0dcov+GYzqZpWF8DInGRK/jAX8UKMtyyHCuUbSfQ8AErt
+	 IJVSzrpxnpAaWz8nzS49CG1g2CgEdLU9+s776BF1004i9mJk1D8ZzwmtKh52goR9wcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001094;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=BmTocHRnuM0veauTOZQm2JmjPsX2qlXrBhu+3ZzbBkE=;
-	b=pu2W9Q4NiIWS7eryKt7ZkKIZ9IVB+DEsz2XihbkELrLCxOvA9aLGOI6XqpsvI1UxjNnl
-	 K/PweqLriJjXW1dhF0nRl2x/dIqHJZlJ8kCVwEMP+an3bvO43fl1CKOTtmYqnK2wG04cu
-	 N6YcHyfbrPy+fV6YNi46J3v2a190kkJ2GY6hM6x52qY4lwJGoqE8lPPWVKbaxyaIIxfvr
-	 CalRNRvT5CD71aRJeHnHwFRkBLslfxWJJrrLV9tdQK24SyHOWJZGnQC6M+pITClOUzPSU
-	 AMbPAFALgiuiaFNba1CqYVIMj0B3CWZpQqutlslC3XQbg2hkYybsnmevWYqwskEk5Vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001097;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=7/iWzIZKsGsvgNqLB2MXOumMSycJ0jmftyqe/cVMfXY=;
+	b=qfx/r997nhbuHN7JHTF3kin/g4SfPXej4kn+Kzsav0GDjWZkcC3wcXZMH6GZCCv05e6r
+	 IPacWd3qfstOJ4EI9mkNUq6R6DK+P3Y+HjKZ5iG07KZSc8PhPmJJ5Q+i0Lbm8tLFWrTAX
+	 0naAlPyZ0qtKbLN7VyOPA72OeDERHbt0NBjHyCBwUweWgNxE48ITKdDbS0lqravKYFH+I
+	 uIiewacavIA/QnhNEYf/lY28COSAVmJD0M1SqZlc9KNLE32tVPEzpKwN8gnA418egMNjA
+	 PKB7a2b8p1y+/tXnjVrbRq93H+RAIL8V341yCcN4bcftUuRy5YMBZSjVLcxwOBMZH6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W+mRi6oj;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ufH4+iJy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA72C606A338
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:58:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA72C606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0679606A681;
+	Fri, 11 Dec 2026 14:58:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W+mRi6oj
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-490d59c3edaso529008f8f.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:58:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797001092; x=1797605892; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BmTocHRnuM0veauTOZQm2JmjPsX2qlXrBhu+3ZzbBkE=;
-        b=W+mRi6ojeha44C2bIJdrJrrpVmB4aApB+SPTbw1emmgJJkmWlkPu4ySbf/DU9l2VPd
-         AAN+QXXLeYXVI4L3MedlF6wuTz1H96wMXjCxDMf+oaqHCrHc8lTr9Ldn6eZC//HzmW23
-         /s4Di0UdKXOGYcmN25CgwxPYfKDyK1nrIJs5QyKPM8sU/cP0dufffx0/90A9Gs9YMhSk
-         uXYKaboUpyFoEDvW0g1LH8no6EM31yhdtGlv6MZgid+5Jf+Dv/WpZaRUghH9qCAuIy3Y
-         3peJBCeQPearhzAcj/w8qUgxRvPIOR3WFKUrzFTjuM+xT6uFXVwh/Hoe48+nPHrm8zj8
-         TvgA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797001092; x=1797605892;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BmTocHRnuM0veauTOZQm2JmjPsX2qlXrBhu+3ZzbBkE=;
-        b=mJyhGjbY4TEiOahf1JAcpGOrfeK9KcgdbiwUV7VkNxdPECkLXWkNl7Vto27PAM/3X2
-         vcObKxoxEPl0PP3a/PCkhn5D6vMfZgz89XhKXRxLuUP/+24l3o/tvWZeqpt/+IPOT83q
-         hKnxYjlIrdRCe5jSkR8dGjout+2e66cubZ+y3fLMuFUufDuwu9kR2uFJ/vY2A+GHME3Z
-         LU7/O0PXu0vFrioKH6OLUAacZdlhC0hNKyx0mGmon0BtzH57no/sxvVDE9QUJnEZJN6s
-         irJFJxJQ0jgv+IlY/cOrO8PFifGzL3lF2DTQKj2eLoMFSQw3/ZYnrBkpBAqkYl0DNPUv
-         cTvw==
-X-Forwarded-Encrypted: i=1; AL+hErHF1MP1YrUTheL9ase0kDXhkXdytfiY6IN2qHfi71M/g7TrWpJuY65oGvOZhIxXMa56/aihM9JaSSZ/bM8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEapsuoCCikf34wzYZl/9XnxLfRgX9bg0rMZ675sWWAVmf67K8B
-	fDfFZeGdpox7XnBMV6zjRyNaVE7II025PO/77Y/xPyTY+lnjg0kc2UBj
-X-Gm-Gg: AZFdTZfHJnh70anRfjeEOzIt9MAzF6pyyPI/Nh2BebRb+hLaQk9dMVb/78T7LJcJg5Z
-	eHBBsSROrL/9rqV2xWkeoVWLOfR6A/pjdnGKJgsrsHwVAqZQGM/3bN08tc1q1l9wPp2ho05QMKn
-	RiyvSqugGLpv2UVGOg9VJtz7IZ+AqFcAXJkMClT/EzN7Xb2IcIvKQRF5iZgx2FlyVEcm5Q5AD0X
-	pSGkt0AxJQmcuQWkGJMji5+vbFOBmQX/+gPDAjNXcEQbdbMK55V8hff+CMfDEitH3Eg/vBwSobR
-	aIlKLyeX8MkHWHP+/eR1g4xxOej5OaO5Qi+MZpZhnNfZeJANSR7mFl0qNqemUvBuZij7EBxZQgo
-	jcwhwbSJit2RCHpoxow4FQGxzJD5bRNKLkMSWLp6M2yAHhncO8rX/JP3bUoQOur1O6ZJJTUElaC
-	X6c5SsUT7vwfjscWUVrIjMAGJJPnem2wubrSFiJpOVwOBRj10MWhiPn/TVK2UFwzrxYsnsdTOGt
-	xTfa4/puiot99mKdTCRcIfL9e/pkOxH+PUBvIHrGKyC8OhBDA3xlKWLZ58GwL2WnSZVxGf0h1Sz
-	W/qDUXlIpAW8tfPugeTcwS18dzaAquW37CtI3UqZurTsy79fjkDPseCaFWaPfxmw3UQKXJx1REi
-	fVMIWS/gX08nbE6CKKyN6HtZNJ12DwRb0QuivXPuWy8A=
-X-Received: by 2002:a05:6000:4509:b0:492:b1c5:6db6 with SMTP id ffacd0b85a97d-4e398e8df4dmr2477075f8f.6.1797001091796;
-        Fri, 11 Dec 2026 06:58:11 -0800 (PST)
-Received: from hermes-agent.lan (233.red-83-61-65.dynamicip.rima-tde.net. [83.61.65.233])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e33f5f8b85sm5804343f8f.2.2026.12.11.06.58.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 06:58:11 -0800 (PST)
-From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Kalle Valo <kvalo@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
-Subject: [PATCH v2] firmware: qcom: scm: Keep VMIDs >= 32 in qcom_scm_assign_mem()
-Date: Fri, 11 Dec 2026 14:57:53 +0000
-Message-ID: <20261211145753.4046323-1-ramonjesusmiranda@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261209183521.320587-1-ramonjesusmiranda@gmail.com>
-References: <20261209183521.320587-1-ramonjesusmiranda@gmail.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ufH4+iJy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E0B81F0156C;
+	Fri, 11 Dec 2026 14:58:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797001096;
+	bh=7/iWzIZKsGsvgNqLB2MXOumMSycJ0jmftyqe/cVMfXY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ufH4+iJyITivGwSBJfMTQxjc/Ci03xHYdrRFj5oWL7v4G4sxnV6YVhDVwHbSKzNM1
+	 CIIhRh2i4vhsjS2Ke00Vbe+89E3gYC8VJcFfWC1XMB6Tobr7rg26sbCe4oBlm0aI82
+	 YWhIneUS87n58J20G6xk1M2qvpcIYlR+EDLRjMD0=
+Date: Fri, 11 Dec 2026 15:58:13 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Andreas Hindborg <a.hindborg@kernel.org>
+Cc: Danilo Krummrich <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	Lyude Paul <lyude@redhat.com>,
+	Christian Brauner <brauner@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Dave Ertman <david.m.ertman@intel.com>,
+	Leon Romanovsky <leon@kernel.org>, Paul Moore <paul@paul-moore.com>,
+	Serge Hallyn <sergeh@kernel.org>, David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
+	Igor Korotin <igor.korotin@linux.dev>,
+	Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Michal Wilczynski <m.wilczynski@samsung.com>,
+	Ira Weiny <iweiny@kernel.org>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	Dave Jiang <dave.jiang@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Saeed Mahameed <saeedm@nvidia.com>, Zhi Wang <zhiw@nvidia.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Markus Probst <markus.probst@posteo.de>,
+	Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	driver-core@lists.linux.dev, linux-block@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linux-fsdevel@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-pci@vger.kernel.org,
+	linux-pwm@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+	linux-serial@vger.kernel.org, Oliver Mangold <oliver.mangold@pm.me>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>
+Subject: Re: [PATCH v23 4/5] rust: rename `AlwaysRefCounted` to `RefCounted`
+Message-ID: <2026121106-outpour-ominous-af22@gregkh>
+References: <20261209-unique-ref-v23-0-e0aaf7edc1b5@kernel.org>
+ <20261209-unique-ref-v23-4-e0aaf7edc1b5@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,73 +102,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261209-unique-ref-v23-4-e0aaf7edc1b5@kernel.org>
 
-From: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+On Wed, Dec 09, 2026 at 04:30:00PM +0100, Andreas Hindborg wrote:
+> From: Oliver Mangold <oliver.mangold@pm.me>
+> 
+> There are types whose objects may be reference counted in some cases and
+> owned in others. For such types, obtaining an `ARef<T>` from a `&T` may
+> be unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
+> 
+> Therefore, split `AlwaysRefCounted` into `RefCounted` (which `ARef<T>`
+> would require) and a marker trait to indicate that the `&T` -> `ARef<T>`
+> conversion is sound for the type. A type that implements `Ownable` may
+> only implement the marker trait if it allows an `ARef<T>` to exist
+> together with an `Owned<T>`.
+> 
+> - Rename `AlwaysRefCounted` to `RefCounted`.
+> - Add a new unsafe trait `AlwaysRefCounted`.
+> - Implement the new trait `AlwaysRefCounted` for the newly renamed
+>   `RefCounted` implementations. This leaves functionality of existing
+>   implementers of `AlwaysRefCounted` intact.
+> 
+> Suggested-by: Alice Ryhl <aliceryhl@google.com>
+> Signed-off-by: Oliver Mangold <oliver.mangold@pm.me>
+> [ Andreas: Updated commit message, rebased on v7.4-rc2, converted new
+>   implementers, relaxed the `ForeignOwnable` bound for `ARef<T>`, updated
+>   safety comments. ]
+> Acked-by: Igor Korotin <igor.korotin.linux@gmail.com>
+> Acked-by: Danilo Krummrich <dakr@kernel.org>
+> Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+> Acked-by: Uwe Kleine-König <ukleinek@kernel.org> # for pwm.rs
+> Acked-by: Christian Brauner <brauner@kernel.org> # fs, pid_namespace
+> Acked-by: Markus Probst <markus.probst@posteo.de> # serdev
+> Co-developed-by: Andreas Hindborg <a.hindborg@kernel.org>
+> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
 
-qcom_scm_assign_mem() collects the new owners in an int, so a destination
-VMID of 32 or more is lost from the bitmap returned through *srcvm. The
-next call then passes the wrong source VMs and the memory cannot be
-assigned back.
 
-Seen on a Surface Pro 11 (X1E80100): assigning a region to VMID 0x39
-returned *srcvm == 0.
-
-Make next_vm a u64 and use BIT_ULL() for both bitmaps.
-
-Found and fixed with the help of an AI coding assistant (Claude).
-
-Fixes: 968a26a07f75 ("firmware: qcom_scm: Use fixed width src vm bitmap")
-Signed-off-by: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
----
-
-Notes:
-    Changes in v2:
-    - Shorter commit message, subject prefix as used in the subsystem (Konrad)
-    - Dropped Elliot Berman's quicinc.com address from Cc (it bounces)
-    - No code changes
-    Link to v1: https://lore.kernel.org/r/20261209183521.320587-1-ramonjesusmiranda@gmail.com
-    
-    Testing:
-    - Running on a Surface Pro 11 (EL2) since 2026-11-27 with the camera ICP
-      firmware assigned to VMID 0x39.
-    - Built drivers/firmware/qcom/qcom_scm.o with W=1 (arm64): no warnings.
-    - No standalone reproducer outside that driver.
-
- drivers/firmware/qcom/qcom_scm.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/firmware/qcom/qcom_scm.c b/drivers/firmware/qcom/qcom_scm.c
-index e246749363ba..e979aebdc344 100644
---- a/drivers/firmware/qcom/qcom_scm.c
-+++ b/drivers/firmware/qcom/qcom_scm.c
-@@ -1286,7 +1286,7 @@ int qcom_scm_assign_mem(phys_addr_t mem_addr, size_t mem_sz,
- 	size_t dest_sz;
- 	size_t src_sz;
- 	size_t ptr_sz;
--	int next_vm;
-+	u64 next_vm;
- 	__le32 *src;
- 	int ret, i, b;
- 	u64 srcvm_bits = *srcvm;
-@@ -1308,7 +1308,7 @@ int qcom_scm_assign_mem(phys_addr_t mem_addr, size_t mem_sz,
- 	src = ptr;
- 	i = 0;
- 	for (b = 0; b < BITS_PER_TYPE(u64); b++) {
--		if (srcvm_bits & BIT(b))
-+		if (srcvm_bits & BIT_ULL(b))
- 			src[i++] = cpu_to_le32(b);
- 	}
- 
-@@ -1327,7 +1327,7 @@ int qcom_scm_assign_mem(phys_addr_t mem_addr, size_t mem_sz,
- 		destvm->perm = cpu_to_le32(newvm->perm);
- 		destvm->ctx = 0;
- 		destvm->ctx_size = 0;
--		next_vm |= BIT(newvm->vmid);
-+		next_vm |= BIT_ULL(newvm->vmid);
- 	}
- 
- 	ret = __qcom_scm_assign_mem(__scm->dev, mem_to_map_phys, mem_to_map_sz,
--- 
-2.43.0
-
+Acked-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
