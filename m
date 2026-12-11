@@ -1,111 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001688;
-	b=ybNHrZUsunDs6a37rtfgXT820NJFCZlgSH+lYTvdp6mVljkBCR2fpY5MfsAx5BfE6/SD
-	 DO9QZkuURW7Dk52drY8U3XhPzkrkpMFKGD0VA4RwQZH+ChHyd8oeYRrCTbwKo7lvaZz/s
-	 sq7Hyx6SgMy4FlFMnRKTx/5pHmO98Frs99kVm6CCt1IWfqCi4gEJ2SxFVJY3LWM+LrM7A
-	 1/WcQuNHQcuVI5w9OvD3GzgWhyytFb6l0zmb0x7R9/M9ybrDulRg5U3Zi9CvkPRmSvhqV
-	 EDDToIDdXi965053bmKdX0mRR6Cg8hapJrP/6crqRfdQ6p3r42a6hDGDIDvmPQUhDsg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001688;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=44czQzisf/eeZeKzmILmkIQcDWd7LOPYVL9phen+qqg=;
-	b=hT0Tyx1NuXY4pUtb3U4qBegH4L83bvDmm+mB4bZrGWnhc2e/zJJaW2RFBWLA4/bkiUMi
-	 G3rsPrqvMrQyTwv51BQ2Mv4rg5nEcqbjYs60Dc0KiFjN9o1sNo8kw7C235P9Hhi5lv6n/
-	 R3dSJT/LRtaqke4ihMydgpbbSuDzwnRQjZFQUhfbOdij9/f1ox4OMyJEPWJk0MmDLY/EC
-	 shgct5qYEO8KrL++ebGPYu1D55W+bMDTg1SPxevwHMhmxf+ZGijbkWIARLv8jv1FCHlnq
-	 MdsiS4UjENlGlH+FYfQWGIkJBadU4azpI3SUKsNyqg1VL8CKHTI2yFBD85mGo9pr5fA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=K1ZiQ6eb;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Xm0r2r9i;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797001711;
+	b=hEekwxWKF0PUvVbc8kiArWJTNZlzgx+3g26Le82A+/rL3UPN9OtzymsK23dvk2+DslyM
+	 JQobTQM1AkDl1s+qtT8tiqiQ5vbtwVYUxXzi/jJDKuUU1cMgsP9WIlk/BbdMGEjan8E/V
+	 2JRrYk4AGBT9d8/8kafHKlAFrTyDB9K76rgPzISGFO3o8wBwrZ6vWzc+/r/j6GZkwY0SA
+	 XcCuDTlobAwEHnRuuGY9Irq0I4QA2OecZAjRw25BJ1mEXsZPEt4WTacqdDILktQnljwSu
+	 /YPuUm7/Moq5RvTFhugMZb/3nNEP6Cx2KGvCx6875oxgQG2Fji6nV/N1aa92fHl9TXw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001711;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=wQE9hRL/2Mh50R2zLi3oz3VieHy6JQJs0q43HmACNc4=;
+	b=ovwcgRjREA7MpQkAQd8tzC36YauUgDTurBmaX5yy9cGiOqIeYIKjyKFQlwLS8M+5UCJF
+	 D3wVXdH1u/FC6uy5ryw6yNWrV238hUNx5AaCz0I0d2LcayNP//AxItPFBdzSvroT0SZ5A
+	 XxI7VM8TbakwlMgWAHTxWnQM3rv2l20WnqARjoP3hVxHdyW2PYp2NirB2Aqa08iuUKqqk
+	 iDzaDBYy61yvUxj6mY108SjMLigfag+rJrtINT/EsMJT5jbcyeSwyUO1MxVs0zn41Wok/
+	 7mpio08SlMznz5aGfje3rA5nEHW+xTOvN7iR/6QZG15/gK0Exaz89NvoUgUiaCm+vCg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MkAlORkP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D80C5606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:08:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D80C5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42295606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:08:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42295606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=K1ZiQ6eb;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Xm0r2r9i
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBEvOUB2304148
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:08:06 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	44czQzisf/eeZeKzmILmkIQcDWd7LOPYVL9phen+qqg=; b=K1ZiQ6ebRm3kHklO
-	yOfIGWSs6GYKiP+VG/vje1Zg3YWntiYmHVGQONIuO3xqmgIIYxSmOmpNFfjziKgP
-	FMHXI9HKNxj8ss89/DPeObWrr4Rf0LxOOBV6i5s23Rp7h5irPcxTE3aR2Errzcw7
-	P8zS2peN2KCBEr2NkA/2HqUozpz4Oq4DiyhgcCn0imOwg5mF/8QcZJOnmoksgu7+
-	/OqhXNMbYmmIMarfbNc2fQfDVWGodiSAre++0DQBjDUP8Vu+GEpNYHeLtGLABJNv
-	tJjMbE2BpGz2vmM4Gwd9FmHwC6zoq63k/KUMXnp2Kney+GKOhLV7yGfrN1LTQtic
-	vldIGQ==
-Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com [209.85.217.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbukhsey-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:08:06 +0000 (GMT)
-Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7db0636d859so35087137.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:08:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MkAlORkP
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5ffcf160dso1049004c88.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:08:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797001709; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NYlvDjcFWMkXhZbtc/hLCwvX1SA+1TaHb6qHZQaZZsXpzOEyua/F7KrFfZag2L9OMg
+         neMJRawfFK22HO2E/KeT+I27hSWIPZ4aWtyKzSo8VSwc+SyqIIwPaU7CQwy5wbNqCuFo
+         ZOImKD0AgvgBNA3EPig/mJ0DWgz8K7ZS4xj3t3ZMtbTJX56gLiNnTE9w4GiUH9dml3S+
+         Mnx0VnkpkvO+9R32ajJ1Qyi1PyxCHjLd4p5M6qwy47xz7Co142Ip052J0jSTaHyf58i7
+         9vs7gSnxwsW/RMBwNPZkP8AABIWeLxTzr74Oq7nhOQSctdJEzgHOP7cj49NJjW5ofShr
+         0jJA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=wQE9hRL/2Mh50R2zLi3oz3VieHy6JQJs0q43HmACNc4=;
+        fh=dcfWqHzi10FVDTvc15+8R1xNDOOiZX1P2qTUJV6WIoI=;
+        b=RqQNEx9vJILcKxbFixuzQFx/a74e0Jl9/e+d7lRHC/mlyMuRpCVga9LO3JZOT5DW1g
+         bbB4kWE7eDBGJHAEoDNu+vtkFxStC5JjyMzJJMJMo08vndCtgDkawD4PvrWx1GObj/H7
+         vpKAQa2DtAIkRs6Brajki+YS9cwCfAMawTgU3pY0Xl7KMAEbQujAS4zxldehtqnGUTxk
+         B1EdZI9Pf+G64z6NCDt1zqGZGGRosmLcI/tSeG8ZKy0M+tugrgb8g6kqlx7IFnxJAbCU
+         YDAUJwGJV6z9HwKHPQirkk9z+Sp8tzOBlpDmtZzqlTTEBdg+CkD9WXenj7DqyCom3mxe
+         hbjw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797001686; x=1797606486; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=44czQzisf/eeZeKzmILmkIQcDWd7LOPYVL9phen+qqg=;
-        b=Xm0r2r9ivjvM0vqPei+REb9P5gostkXJ93zl9qs9ceM6dB5nzGcvSN1yzZeejqUaoD
-         uMFO1zF5Gqg0oocSDVqwSqhklBVh7MWqsUIfDlVUWdjP8wvsFfQZFoIckDiFEGFyr9JP
-         qP/qd5ocUBX6MPFfTS2ozU1bndg+oQbvoz24luAUwkwr5lPx9OXRM0gpReNnFXt5cuyd
-         ja+del2Wvme3DChNTtBoP3HCvWJ+n86nU39ljPeISkXkJiWkwfiFZyf3/g8MnZgr8YGP
-         IAhjgSu9tW+IhvT5C7LHWse94ccZ4IIEiih4RIy5NmQgoKIM60Wv8fPIW0pkX0dhj/kM
-         eADg==
+        d=google.com; s=20260707; t=1797001709; x=1797606509; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wQE9hRL/2Mh50R2zLi3oz3VieHy6JQJs0q43HmACNc4=;
+        b=MkAlORkPoKmDZ4C51K/oURutDv8F/v/7/bSFioSvgaWwlBjzbpaFFEUO42jyYbp9bF
+         AFxU/CFzdTduIMI77djpwsNcFCY9cQuacUOR8DIPskAsa9XiwPxcVvcmqtS4insQrZXs
+         twIGDPvQ2St+570z6jhCYgEE0vH0NzZ/sMmj2Prqz7wao9wD+peuGzsMk7UJZQtptZSm
+         eEw3bZ/H9Uv7uEmuK5AfRQjWanMu93OJGPeEmAVbSb8D6wnlwfK9/dEuMWwtGA8SitJl
+         TKo2aysODf4RBMRurVa3PdcyzB7P19TFyq58oh+taFGThdCZ5lBGpmeVYbgMlokTnxNc
+         xtZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797001686; x=1797606486;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=44czQzisf/eeZeKzmILmkIQcDWd7LOPYVL9phen+qqg=;
-        b=eajO1Mwtq92MMfuzCS8+tKVb6NTwwiFeUrOiXK9jOgBlgU79aNuzW/cU67F75SrsOa
-         y4GkT4Foe9HVnJSmfhdJqacmksTFpO4IFFcGFCOswndHyA1z7PlzpO4yP/P39l9TBYFF
-         q4GADapg0QnAmkj16LtjaeD+OO/KhDUtz3F8IlpO1PrzmYmImCix59RrhguCp7SvEn9d
-         vBKe53yLmx7QlVOdFkknkW2QfOrVdy30PpXvy1MAaKH5bYd5MOBoK15M/5hFTXxuwrnY
-         GgadLRmSUpkM5InM4qjQsPMxAfHz6gI8Wln8CS4RVx+D4/NfX9clFq131E50JUzrrwM2
-         nCUg==
-X-Forwarded-Encrypted: i=1; AL+hErE3jtg8z3uE+oH+cWJ9GsV35trAg8J1fb/Wr4MELYCj95CCmzKsH6FGc1gprXtsuzIz8kudqzLJMQRtKT8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHkUGyFW+v4k5qIMKTKoAgbSishOXeuA6yGE9pOQYpgfljHex98
-	IVVcvPn+VTFxjUoy+oHna1oA2OKvFRy8I73kTq/1TMtONiuntVk/mFeQBqXWm4XZqDvEUYorpzR
-	4/M1vbVZkY5kxshgVZqpm/EBoB3tIAVmpAtK6uYqWeNP6KUinEAIKLETfYvg7tkoy1hg=
-X-Gm-Gg: AZFdTZd+abNELA0Sf4DM2GSooB0bZO4h53IIYlnXaFpuFPLloFVmBLdVbZjUQ+zBrYI
-	25ALWk6cWNDLL39hEH/e/0Ntdxz2QLU6pNw/RqOJHoRKEFlnOVfkPG6f//yqJpxY3tdPTto7xPG
-	qb9pi/o0U+sM/ytqNjaRsh0MCkaQbIg4ouiPzLkoTx+EVjqU3568lslQAl8AjIpDo0eeKXNROtN
-	NxT55W81iFuB604fuupU52TvekdtVpDsp3ptdnVjkwFXA2+KPE43zWOu80sA1F/JynHYTJdUqfR
-	5+1GkeQPROjvYGqqC1+TpH3Ge+jJwcotgSS0UZ7/1e8AZd+XjR4SouO2/ukga4qtmmjBIcTyFNa
-	n6Sjekil4rXk45IE5ertOO+kFhwxLv6E3cYWxfAyOVLa5iQ1CaHs6YCxz2SOssTYkoZqB4Po=
-X-Received: by 2002:a05:6102:a15c:b0:7db:28d8:2f0e with SMTP id ada2fe7eead31-7db72d4307fmr1623131137.1.1797001686089;
-        Fri, 11 Dec 2026 07:08:06 -0800 (PST)
-X-Received: by 2002:a05:6102:a15c:b0:7db:28d8:2f0e with SMTP id ada2fe7eead31-7db72d4307fmr1623051137.1.1797001685356;
-        Fri, 11 Dec 2026 07:08:05 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c25c05712bsm313910a12.12.2026.12.11.07.08.03
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 07:08:04 -0800 (PST)
-Message-ID: <4c95e031-318b-4a57-ba63-900ef459950f@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 16:08:02 +0100
+        d=1e100.net; s=20260707; t=1797001709; x=1797606509;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wQE9hRL/2Mh50R2zLi3oz3VieHy6JQJs0q43HmACNc4=;
+        b=krgG1zQm8C9tk9suf5MVyFkGjWYhX+PaPmM/A5/FGrMy9SjlPHZg1NKWaFn3+q4v4b
+         FasHrGGgGJLCqfYjC6PXjPlgDr6MbJok8yDaLlpteFd/Y9/+B5g70kU3NkUSzIUSw80S
+         M+8ZLyHpBhAmaVe/5NRryvVkvSSnkdIULP6LoxVyjILksZjfJWhm2tWi+VXYmFKkkbHl
+         GSnWuLuC4zl5Vcs3TGGlfeWXoePzDn7S9r7Z24GLzO9aYTjM2YbhZWOlBLDxHdESSm87
+         +SAafJyYhDESon51KLQ4Ic3TvJAG0GXrtqPx9Fd46w/jAeM9UGme5WaBFoAPhbYC43OZ
+         Eujw==
+X-Forwarded-Encrypted: i=1; AL+hErFEA3VU4kX2KRPI6r+ygt/cvavyTmy6t2Tv7pBh55pkpu5xzmm5Yf8q3c3ubwmynAMtAOZqlAcF/hPaYPo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9jO6Rt3jHGDoNuxDg8ro3hn/btEm4QPwEYWJiiQ5pmiOjKPWIs
+	tQBNAAyyzl9+Yo6PWhzeVxoxuEbBkvntXbwWz4HtA/lPsZ8Vylgc2vIAq7ISVpL9fAwi+8Si5rE
+	6XBm3Bnr0U1j2Sie4Gi7BmqqiibkEl93UETEKyxPU
+X-Gm-Gg: AZFdTZet/pix03uNEj0UOWU3PH1CdPDi7+E1/yxOIMSSaLHI172nDieIDxWH/XH/P+z
+	nmlJjSW+qbvbSllrsU11G6HjrZB/oItGFcVOQzET6mEuNGleXhox9qm8cfF7N+i+0jbmhtYGkVh
+	yOaEJ/X0TKySNFDvcl4rJrHhaDrg+v/xA03+GwwwbcSM9et8B6HMQ5xEZ607eHE8KIii+hK8Txr
+	DwP7IofE+E4siEa7to13A/gOOUXXHLjOAYWT1wwYXQzMIJwXC6nVskYW9mCFuNoOak1OWQM++RM
+	+O2DL0jfy/PxSC+Gyj55Lc5tI7mTAkGvfqCJ76Gv6xvbzFdFzDYmobWVE4l1SfwL0NoMZVwdTS2
+	yslcVgIGHD0QaH4RrTTWePtiwBgzVkbWv7LJnrBrXSQz9fFKvPjwVraEJ5YhHmfI0lppQ07Au5X
+	RcRUhPWTIb2jAnWg==
+X-Received: by 2002:a05:701b:424f:20b0:189:d6bf:7eaa with SMTP id
+ a92af1059eb24-1b614ea1e45mr2595603c88.16.1797001708596; Fri, 11 Dec 2026
+ 07:08:28 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,70 +105,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] firmware: qcom: scm: Keep VMIDs >= 32 in
- qcom_scm_assign_mem()
-To: =?UTF-8?B?UmFtw7NuIEplc8O6cyBNaXJhbmRh?= <ramonjesusmiranda@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>, Kalle Valo <kvalo@kernel.org>,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261209183521.320587-1-ramonjesusmiranda@gmail.com>
- <20261211145753.4046323-1-ramonjesusmiranda@gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261211145753.4046323-1-ramonjesusmiranda@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: WSWDbzJHr4GFdV8JrRYspiycAEaNwKZi
-X-Proofpoint-ORIG-GUID: WSWDbzJHr4GFdV8JrRYspiycAEaNwKZi
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA2MCBTYWx0ZWRfXxJ7TfehnH1/L
- rVogHzPRyPfuWpu4IdbuSKKQrrcNz7n7AZWB8vkZco/VpJ5un/q2v8Hj8cfcz/+z2LgWY7sedu8
- U+JOU4P+EYVqn9gvv4RcgcXtiK8W48ClJpxz8fVwCGaN3CiazFq523BeUmXWK0FhVcCknB6vkUf
- mKPhq/fYS8A9UUsNuphWr1mP60Igbk774AwrIguwZiSI2ZnfvQ1cMtzPh3wqonAx0FM38ElNA5a
- 4pIwlBEdVJ3MTe53smMI5WRUEAcZXNJfyZJU9R1IjKBEf5J7xIRF87uTgsPdceG/3uQQAVmOPnr
- JLpufOhu9FLJc4Ke5aMJ6aX5xHm6KUmq5+4G+oDO0ZjCH9gAVvGiZ+0RMOAnRqt208KJvTcYtno
- NJGtX7dOILcWZqlbvZMPlIgh6aPJz1ryVtDdFNoFQYJE/3YO7b3NlbbqNKVjvfbGbews1TGH9y5
- 6fdWmyVxMga5KhsFtqw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA2MCBTYWx0ZWRfX5p6Wa76jaDJ0
- x6CB5s04Nk/4KfIlaDDP9fhhuc6bwzh0BultLOEubDthpwZ3+2qeEN1KKUjdxGOQSEISbUgR6dh
- mAIYRY4J7WecFENfhXwmqUAZ27j26cw=
-X-Authority-Analysis: v=2.4 cv=BNgmP1QG c=1 sm=1 tr=0 ts=6b1c11d6 cx=c_pps
- a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=-YlXB6fcnODxFENd4mQA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=gYDTvv6II1OnSo0itH1n:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-11_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 priorityscore=1501 adultscore=0 spamscore=0
- lowpriorityscore=0 malwarescore=0 clxscore=1015 bulkscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110060
+References: <20261119065812.89959-1-songmuchun@bytedance.com> <20261119065812.89959-8-songmuchun@bytedance.com>
+In-Reply-To: <20261119065812.89959-8-songmuchun@bytedance.com>
+From: Alexander Potapenko <glider@google.com>
+Date: Fri, 11 Dec 2026 16:07:51 +0100
+X-Gm-Features: Aa3M54rZ_1OoxIk9tHfX8pE5_d8JKnLLWeVFzYDyfsWKTtI8JLoBKj5QoEkCVfQ
+Message-ID: <CAG_fn=Waaf+z=CRWn_PRMtFEWzLBLX74qCq=ZXeCYsXPgP=g9w@mail.gmail.com>
+Subject: Re: [PATCH v3 7/7] kmsan: fix metadata loss during HugeTLB struct
+ page reinitialization
+To: Muchun Song <songmuchun@bytedance.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Marco Elver <elver@google.com>, 
+	Dmitry Vyukov <dvyukov@google.com>, Chris Down <chris@chrisdown.name>, 
+	David Hildenbrand <david@kernel.org>, "Liam R . Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+	Muchun Song <muchun.song@linux.dev>, Joerg Roedel <joerg.roedel@amd.com>, 
+	Lu Baolu <baolu.lu@linux.intel.com>, Pranjal Shrivastava <praan@google.com>, 
+	Ketan <ketan.kishore@oss.qualcomm.com>, Mostafa Saleh <smostafa@google.com>, 
+	Sang-Heon Jeon <ekffu200098@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Sashiko <sashiko-bot@kernel.org>, kasan-dev@googlegroups.com, 
+	workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/11/26 3:57 PM, Ramón Jesús Miranda wrote:
-> From: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
-> 
-> qcom_scm_assign_mem() collects the new owners in an int, so a destination
-> VMID of 32 or more is lost from the bitmap returned through *srcvm. The
-> next call then passes the wrong source VMs and the memory cannot be
-> assigned back.
-> 
-> Seen on a Surface Pro 11 (X1E80100): assigning a region to VMID 0x39
-> returned *srcvm == 0.
-> 
-> Make next_vm a u64 and use BIT_ULL() for both bitmaps.
-> 
-> Found and fixed with the help of an AI coding assistant (Claude).
-> 
-> Fixes: 968a26a07f75 ("firmware: qcom_scm: Use fixed width src vm bitmap")
-> Signed-off-by: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
-> ---
+On Thu, Nov 19, 2026 at 8:01=E2=80=AFAM Muchun Song <songmuchun@bytedance.c=
+om> wrote:
+>
+> KMSAN stores each page's shadow and origin pointers in struct page.
+> Boot-time gigantic HugeTLB pages are reinitialized after
+> kmsan_init_shadow() installs these pointers, dropping the mappings and
+> leaving the allocated metadata pages unreachable.
+>
+> Move the pointers to page_ext, whose boot-time storage is available
+> before kmsan_init_shadow() and survives struct page reinitialization.
+> Use the inline unchecked lookup under notrace preemption so metadata
+> lookup cannot recurse through instrumented hooks.
+>
+> This shrinks struct page from 80 to 64 bytes on x86-64 KMSAN builds,
+> making its size a power of two and allowing HugeTLB Vmemmap Optimization
+> with KMSAN.
 
-Thanks!
+I haven't managed to reproduce it yet, but enabling HVO might break KMSAN.
+KMSAN assumes that every block returned by alloc_pages(order) has
+contiguous shadow and origin: kmsan_alloc_page() only looks up
+metadata for the first page and memsets PAGE_SIZE << order bytes from
+there.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+HVO frees memblock-allocated boot vmemmap pages into the buddy
+allocator via free_reserved_page(). Their metadata comes from
+kmsan_init_alloc_meta_for_range() and is separate from the metadata of
+neighboring free memory, so if those pages merge across a
+memblock-reserved/free boundary into a higher-order block, a
+subsequent high-order allocation can overwrite unrelated memory past
+the end of shadow/origin.
 
-Konrad
+Can you please keep HVO disabled under CONFIG_KMSAN (e.g.
+!IS_ENABLED(CONFIG_KMSAN) in vmemmap-optimization.h or "depends on
+!KMSAN" in Kconfig), and drop the HVO sentence from the changelog and
+cover letter? Making KMSAN and HVO play together can be done as a
+separate series.
+
+>
+> Fixes: fde1c4ecf916 ("mm: hugetlb: skip initialization of gigantic tail s=
+truct pages if freed by HVO")
+
+Will this work if other patches in the series do not have the Fixes: tag?
+
+
+> diff --git a/Documentation/dev-tools/kmsan.rst b/Documentation/dev-tools/=
+kmsan.rst
+> index 0dc668b183f6..5330d21d141d 100644
+> --- a/Documentation/dev-tools/kmsan.rst
+> +++ b/Documentation/dev-tools/kmsan.rst
+> @@ -376,13 +376,11 @@ Metadata allocation
+>
+>  There are several places in the kernel for which the metadata is stored.
+>
+> -1. Each ``struct page`` instance contains two pointers to its shadow and
+> -origin pages::
+> +1. Each page frame has a corresponding ``struct page_metadata`` entry co=
+ntaining
+> +two pointers to its shadow and origin pages::
+
+Please mention somewhere that page_metadata is stored in page_ext.
+
+
+>         unsigned long *_pp =3D (void *)page;
+>
+> -        /* Check that struct page is either 56, 64, 72, 80, 88 or 96 byt=
+es */
+> +       /* Check that struct page is either 56, 64, 72 or 80 bytes */
+
+Nit: Should this go to the patch description?
+
+
+> +struct page_ext_operations kmsan_ops =3D {
+> +       .size   =3D sizeof(struct page_metadata),
+> +       .need   =3D need_page_metadata,
+> +};
+
+Nit: perhaps name it page_kmsan_ops to match other page_ext clients?
