@@ -1,87 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797024644;
-	b=29cKKH2E64j+ZkwX2h03wEG6GtAS5D6oq/ZeJCdlrnwEvbfg5BvuMXHPGlgE0Duv4ms/
-	 VvEb1wHFFHcGWQpjKPYMfYnkxpZuV25EOQYGycpMtdOIb8cr6r0/WIh6/OQVhOeTP5xPD
-	 M8owZdp2ps/U/S/zjssILmkmw7dHPnvw3ZW0v8kGo9wzZMgmGc6n8MC2a+iCkiosmvycU
-	 fQYjIqpTyyDVrKx0v7QCpwxKnNtxqe0jf0uQD8FOvZvxdz1U/G6QEiXKzz8q/1XHoL7CE
-	 POE+YkjvKfEhi7OD1dBJDvDT1sxGLgQckPXmNZxlB+FrnJQUH3S5ponX6sJoFCD5oGw==
+	t=1797024658;
+	b=ff6Pzif3TTL4R8ntBYh1lRe6kkjAWQmeKsZHtxCXpG6+qjYjRNaAKwohw/LYPM2FQQqs
+	 QcEvkf1/q9lDXxRasBBT9nMErORf/dLrBm8N02WLFkkIL2qhIJwurpoPAp42JXIeRYJio
+	 YgZeTEXs2ctGlIJGgHhb1oUAJyF3O28VLofWCaNCSLNzwedmVzS8SpQuqxK6ZnsAdnjoE
+	 60rz0JqNm0cQ+UB2nxqTtz75EY9dGExAZTooghi6cp4JrhvwQ8Y/Ff2mbi+LCs+Y4/S9w
+	 Px4PdThlQqnkH87TL/z62+ySx/GDhmJEOhI04EHTRTb9us3xnVDTH3t98P5fvFq4wEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797024644;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=4dhGzneJ2gXHH1VPcppe2lajheBIPrIKvqb0fmaAxMs=;
-	b=pB56DXpccM1WNSY0mFVJzhAUuF+QW9VWfLqWxnDJ7ekR3xpfJeJCcFePwS7JG94daJYv
-	 P07BjwhqkeXUc9uzq7vtW2kJBa+YgMvGB8VG/lzvkYi5/5PK7WnrEBV+YlkJxW3upw3s/
-	 1O3WnHqIoZwLje97Cfqp0IApBYWxaCiYL2my1+tK5x5b6DxiHlAiOHJV3Zxho4byoXWfP
-	 1i6BXnCOZIAwo5TE5JQ43FkPbVEMgQcJAUO8gE+QDh4nI98X1XNxw2wEbe2CPkfTkwdh5
-	 j6P2pt5AzF0QeADth8ZhLa4/YPY46IA3T3b/0jl2NAN+UGuK9hMr/6n9L5lCQcBT9fQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797024658;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Last-TLS-Session-Version;
+	bh=t2qd5NgtHvOVTX9qk/fro7DM5M6RR6Ve2u4HJOumoHU=;
+	b=EV+m7TtdYK/asJIf2Xm/bxM0Hk7XBFrqEs45BgDd3//PXhrC1hTsEQjVrzJ96ddkCBjQ
+	 I6R8ROI83hsTYB0gl3J/7Q6py/k0ZsiTmxuBltD9fIRacNf6gs349exRtSpsbXXOpMoiu
+	 FgW6Sl505o16hLrpbFal/ASOU274tSS79z0bgF11qvit8hCgDoUQyjjtCwmaVR3lfA0Bg
+	 43Are5yX/Aowf0EFwlHrW3dRWiC6Jn9vAx3QpC8IpdDHlgHqFPMZyD6QBo4ns0pj32Ovu
+	 L0f5SRga2mFoLxFkndmu521Cbv2gkiuNAILfde/z1EJnfo9iFEJkjL7P+en9U1OHsHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fGqxTL4L;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=nabladev.com;
+	spf=pass smtp.mailfrom=nabladev.com;
+	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=X7I4GauI;
+	arc=none smtp.remote-ip=178.251.229.89
+Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DAA6606A31A;
-	Fri, 11 Dec 2026 21:30:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DAA6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97342606A327;
+	Fri, 11 Dec 2026 21:30:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97342606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fGqxTL4L
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797024645; x=1828560645;
-  h=message-id:subject:from:to:cc:date:in-reply-to:
-   references:content-transfer-encoding:mime-version;
-  bh=4dhGzneJ2gXHH1VPcppe2lajheBIPrIKvqb0fmaAxMs=;
-  b=fGqxTL4LRqoUkb9WKOUvSuQFy3PDarCnTBSKTLYuPlYcph0+eVu8S+eu
-   Zyk6RiBGpfW/H3WOy5tQ6LTqqL0rbdh/3ce7Y54RJrlQnySHjv8qQ4B9u
-   kcg3+4+qk42/r8tj5uQCo2uJm5HPqodmNC82M9kvlIW7ka2zCd68ubVxv
-   7GviYKQ3YkmER1kj4M7eMG+7AbMIZIoI28fA8SjVpFOizwRHXybcd6vkJ
-   zZGqqBxSR1dZTwHJGbXdoQGaRkgr74zNm6pditGPATWwA48HgVWlfUP+4
-   wZw2aqCbUqkC6DE+ai1qHyGoZlDerGsXBkWRhFEHGgjnuLUsgDMcHZt33
-   Q==;
-X-CSE-ConnectionGUID: VH9bqLl1RnCq+3KyGVW2TA==
-X-CSE-MsgGUID: ZzpKS3iTQ+eECz+H9QUNtQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6051096"
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="6051096"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:30:44 -0800
-X-CSE-ConnectionGUID: 45R524iQQQ+Y4iR82sSadQ==
-X-CSE-MsgGUID: hJ9wrjPdREefsDUxFRFIAg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="15864328"
-Received: from schen9-mobl4.amr.corp.intel.com (HELO [10.125.109.142]) ([10.125.109.142])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:30:43 -0800
-Message-ID: <d576a9e3f2885540895860b644f88e9272921e3b.camel@linux.intel.com>
-Subject: Re: [PATCH 03/20 v4] sched/eevdf: Reset lag at wakeup when prev CPU
- has been idle
-From: Tim Chen <tim.c.chen@linux.intel.com>
-To: Vincent Guittot <vincent.guittot@linaro.org>, mingo@redhat.com, 
-	peterz@infradead.org, juri.lelli@redhat.com, dietmar.eggemann@arm.com, 
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
- vschneid@redhat.com, 	kprateek.nayak@amd.com, linux-kernel@vger.kernel.org,
- lukasz.luba@arm.com, 	rafael@kernel.org, linux-pm@vger.kernel.org,
- tj@kernel.org, void@manifault.com, 	arighi@nvidia.com, changwoo@igalia.com,
- sched-ext@lists.linux.dev
-Cc: qyousef@layalina.io, christian.loehle@arm.com, pierre.gondois@arm.com, 
-	sshegde@linux.ibm.com, kayracizmeci@gmail.com, elif.topuz@arm.com, 
-	qiliang.yuan@linux.dev
-Date: Fri, 11 Dec 2026 13:30:42 -0800
-In-Reply-To: <20261211141119.1442608-4-vincent.guittot@linaro.org>
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
-	 <20261211141119.1442608-4-vincent.guittot@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.1 (3.58.1-1.fc43) 
+	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=X7I4GauI
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id DBE57102794;
+	Fri, 11 Dec 2026 22:30:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
+	s=dkim; t=1797024651;
+	h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=t2qd5NgtHvOVTX9qk/fro7DM5M6RR6Ve2u4HJOumoHU=;
+	b=X7I4GauIPhVhgmeysuhH8nQ7BlTYV+hSOQskhdjbrGRAUz1EmbVITCPmzI4FNEthfXWtHs
+	3egQcsobMVWK2UC+MtsTHfNNBgFNvdY3g6rjvjTMP+/DfBkcB/NyPPrT5VRmv6+yvKIPCa
+	M/BDe0+2CDl9PGtS5kOZhFn3uA/18D2aPTroQIZe0LvFR+QlltDcaQz+WBDmcG6ql6uxAd
+	mqar5xJxslngEyhDsBwt5xAk9gbeU6S0JO5ClIQLHqqpiUQdGecKHre8Rt2wTrWMqt77gP
+	P4M33IAaqGB7Xe0df0yTd0myzQZ7ltDT2LqfyseNIMDIo5dRhPGOsvkWSmn6RQ==
+Date: Fri, 11 Dec 2026 22:30:49 +0100
+From: Pavel Machek <pavel@nabladev.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev,
+	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
+	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
+	patches@kernelci.org, lkft-triage@lists.linaro.org,
+	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+	sr@sladewatkins.com
+Subject: Re: [PATCH 6.1 000/436] 6.1.195-rc2 review
+Message-ID: <axxriQnHv0mgVEGL@duo.ucw.cz>
+References: <20261211105151.464985274@linuxfoundation.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,159 +67,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-On Fri, 2026-12-11 at 15:11 +0100, Vincent Guittot wrote:
-> When prev CPU entered idle while a task was sleeping, we assume that the
-> latter received enough running time and the lag can be cleared similarly =
-to
-> what happens for a negative lag.
-> Track CPU's idle phase and save it when a task goes to sleep. Then check =
-if
-> the local CPU entered idle while the task was sleeping when enqueuing the
-> waking task.
-> This only applies if the task didn't migrate at wakeup.
->=20
-> Suggested-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-> Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
-> ---
->  include/linux/sched.h |  1 +
->  kernel/sched/fair.c   | 34 +++++++++++++++++++++++++++++++---
->  kernel/sched/sched.h  |  1 +
->  3 files changed, 33 insertions(+), 3 deletions(-)
->=20
-> diff --git a/include/linux/sched.h b/include/linux/sched.h
-> index 4b592b2ad58e..db6ba89e4de8 100644
-> --- a/include/linux/sched.h
-> +++ b/include/linux/sched.h
-> @@ -593,6 +593,7 @@ struct sched_entity {
->  	u64				vruntime;
->  	/* Approximated virtual lag: */
->  	s64				vlag;
-> +	u32				vlag_seq;
->  	/* 'Protected' deadline, to give out minimum quantums: */
->  	u64				vprot;
->  	u64				slice;
-> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> index 77f0e1ba141b..6a7c7f1ce772 100644
-> --- a/kernel/sched/fair.c
-> +++ b/kernel/sched/fair.c
-> @@ -909,10 +909,32 @@ bool update_entity_lag(struct cfs_rq *cfs_rq, struc=
-t sched_entity *se)
->  			vlag =3D min(vlag, 0);
->  	}
->  	se->vlag =3D vlag;
-> +	se->vlag_seq =3D cfs_rq->idle_seq;
-> =20
->  	return avruntime - vlag !=3D se->vruntime;
->  }
-> =20
-> +static __always_inline
-> +void clear_entity_local_lag(struct cfs_rq *cfs_rq, struct task_struct *p=
-, int flags)
-> +{
-> +	struct sched_entity *se =3D &p->se;
-> +
-> +	WARN_ON_ONCE(se->on_rq);
-> +
-> +	if (unlikely(se->vlag =3D=3D 0))
-> +		return;
-> +
-> +	/* Lag of migrating task is handled during migration */
-> +	if (flags & ENQUEUE_MIGRATED)
-> +		return;
-> +
-> +	/* CPU has been idle in between so the lag has been removed */
-> +	if (se->vlag_seq !=3D cfs_rq->idle_seq) {
-> +		se->vlag =3D 0;
-> +		return;
-> +	}
-> +}
-> +
->  /*
->   * Entity is eligible once it received less service than it ought to hav=
-e,
->   * eg. lag >=3D 0.
-> @@ -8228,7 +8250,7 @@ static void
->  enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
->  {
->  	int rq_h_nr_queued =3D rq->cfs.h_nr_queued;
-> -	int task_new =3D !(flags & ENQUEUE_WAKEUP);
-> +	int task_wake =3D flags & ENQUEUE_WAKEUP;
->  	struct sched_entity *se =3D &p->se;
->  	struct cfs_rq *cfs_rq =3D &rq->cfs;
->  	unsigned long weight;
-> @@ -8258,7 +8280,7 @@ enqueue_task_fair(struct rq *rq, struct task_struct=
- *p, int flags)
->  	}
-> =20
->  	/* Wakeup of delayed tasks must be handled above. */
-> -	WARN_ON_ONCE(!task_new && se->sched_delayed);
-> +	WARN_ON_ONCE(task_wake && se->sched_delayed);
-> =20
->  	/*
->  	 * If in_iowait is set, the code below may not trigger any cpufreq
-> @@ -8268,6 +8290,9 @@ enqueue_task_fair(struct rq *rq, struct task_struct=
- *p, int flags)
->  	if (p->in_iowait)
->  		cpufreq_update_util(rq, SCHED_CPUFREQ_IOWAIT);
-> =20
-> +	if (task_wake)
-> +		clear_entity_local_lag(cfs_rq, p, flags);
-> +
->  	curr =3D (cfs_rq->curr =3D=3D se);
->  	/*
->  	 * This can actually happen with CFS_BANDWIDTH, a task can be throttled
-> @@ -8306,7 +8331,7 @@ enqueue_task_fair(struct rq *rq, struct task_struct=
- *p, int flags)
->  	 * into account, but that is not straightforward to implement,
->  	 * and the following generally works well enough in practice.
->  	 */
-> -	if (!task_new)
-> +	if (task_wake)
->  		check_update_overutilized_status(rq);
-> =20
->  	assert_list_leaf_cfs_rq(rq);
-> @@ -8412,6 +8437,9 @@ static bool __dequeue_task(struct rq *rq, struct ta=
-sk_struct *p, int flags)
-> =20
->  	sub_nr_running(rq, 1);
-> =20
-> +	if (!rq->nr_running)
-> +		WRITE_ONCE(cfs_rq->idle_seq, cfs_rq->idle_seq + 1);
-
-Hi Vincent,
-
-Two questions on when idle_seq is incremented.
-
-1. The increment is only in the fair dequeue path. If the last fair
-   task sleeps while an RT or DL task is still on the rq, nr_running
-   is not zero here. When the RT or DL task leaves later, the CPU goes
-   idle but idle_seq does not change. A fair task that slept before
-   that keeps its lag. Is that intended? Doing the increment where the
-   CPU enters idle would cover all classes.
-
-2. v3 skipped the increment for DEQUEUE_SAVE. v4 does not. A
-   sched_setattr() or a nice change on the only task of the rq does a
-   dequeue and enqueue pair, so idle_seq changes though the CPU was
-   never idle. All sleeping tasks whose prev CPU is this one then lose
-   their lag at the next wakeup.
-
-Tim
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="Cl68LXfeLskR+zyW"
+Content-Disposition: inline
+In-Reply-To: <20261211105151.464985274@linuxfoundation.org>
+X-Last-TLS-Session-Version: TLSv1.3
 
 
-> +
->  	/* balance early to pull high priority tasks */
->  	if (unlikely(!was_sched_idle && sched_idle_rq(rq)))
->  		rq->next_balance =3D jiffies;
-> diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-> index c6337416d03d..7a44f208be4d 100644
-> --- a/kernel/sched/sched.h
-> +++ b/kernel/sched/sched.h
-> @@ -696,6 +696,7 @@ struct cfs_rq {
->  	u64			sum_weight;
->  	u64			zero_vruntime;
->  	unsigned int		sum_shift;
-> +	u32			idle_seq;
-> =20
->  #ifdef CONFIG_SCHED_CORE
->  	unsigned int		forceidle_seq;
+--Cl68LXfeLskR+zyW
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+
+Hi!
+
+> This is the start of the stable review cycle for the 6.1.195 release.
+> There are 436 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+
+CIP testing did not find any problems here:
+
+https://gitlab.com/cip-project/cip-testing/linux-stable-rc-ci/-/tree/linux-6.1.y
+
+Tested-by: Pavel Machek (CIP) <pavel@nabladev.com>
+
+Best regards,
+                                                                Pavel
+
+
+--Cl68LXfeLskR+zyW
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCaxxriQAKCRAw5/Bqldv6
+8oLmAJwK5D4CmLtk/Z/RO17kko2TPWAfXgCdGBJH+NoLIzXLzwVkOh3Yf8CpK7A=
+=l2Mk
+-----END PGP SIGNATURE-----
+
+--Cl68LXfeLskR+zyW--
