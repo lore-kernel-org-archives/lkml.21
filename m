@@ -1,80 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797012896;
-	b=K3mzzTq6SNrl/BhsNHUHubLIH9N3Yq7mFMSJb+fkptorrhHf1rzAd7GdFgIaSDP59SW5
-	 ORPpgtyWhNfBKY5mQ+MFj2QqGDOK0nGBSCqyl10mbxew/0pr/nNOUAHJgFOzXrY7wvWFi
-	 SYN/H2R8wRyzCwR4e5AMwr6BH97pLniFLBZJl51q6/sQa7z+O+4jnWthKd8tX08ULwS6h
-	 3HyVXBqk6BJV6rMV7kpMg8z6hW0aZg4zo1B1BZnc0rQvX203uM+HJlL0JF5CtBe5L7q4r
-	 r/NWsjM19p0CEMDGptNTXdRRn+L3l/Byr4JKbMAb9/wkTh75q86LvZB+XpfG+yNPCVg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797012896;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=YSdZUbauRxDNm/DEfqUC22BPAU88uPFfIGNLtcrBhMU=;
-	b=Moui75Y1WlHXPlwLQMdcS4lEWkyblQQcvOPePLiJ5ZxWs0f+gZSbMLvGy142YvzbisGT
-	 +AimiCKzcrO9yHT+EXb928K6T2DAEEotgQ2jkhYvKHyy8Xac4ftZRa+ZRmHLfX1+NeT8L
-	 D6JEELY4rNZ/a+vLAwNyZlbIvbT0dprLNlw9A2gClLLYj8a8DY7p1BxSxziyO/FT5qsb5
-	 nzfT4LGqpMfDxNtK503rwugRPwvCdKqNNGwnXu+BUgGn54frM8+CoCnwuK7+YdE4zaDcS
-	 uQ7YAdiJ05leCYApVgIsSC1VhsFWhSMvVg1nLkFOguMpaITAK4mWOfcKn/DogXIGj5w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oAZvhNvp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797012957;
+	b=hcpu7F/Ca85r+xQzytSxOcQxq2WcAfpmunizEScF6W/auIM3auWkQA/qkh7TlttZb/x0
+	 kHz5i29UAyPGfIYF4ZgkwPqXhgDYphxq5wL7d7Y2pIEkhWatWrnSg5MGSQDCLguQbofRl
+	 tPuceOW5iXaW96dnXIIvnp7VlMNMquOmqEfpGUjtzq+cbPrt/tSXM7WLzyWHP5FC806sQ
+	 xMYk/yrjnz2Kopi5GkvLLyTJlXnUkraNjA9ysc8NG55OsTxQrRGCe1GS96e1wZ/BZfMRW
+	 Jc9FWrS647tOmoPe9tSHODsVVVZYetPs34WK8A9qYDSItybOPMGKRShGjstXdLWjxBg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797012957;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=uFp9+KjlyBZvZ+E4s5fvMt4SlgnDPgsDc2LvRwsCUDE=;
+	b=ap8XmHLXj22wJPJU97nHHf1aWrwdjZjiQvRZIgxnVlPEFhdjvXM975ol+27opV/j4wLy
+	 cFKqoZXOAAXJqWYEkeZcbbnOBYLTqoJEtzAh9WLes335X8hEAg/EJhv8STmbGaZsoGnVV
+	 UTyayKpB9YHJB7JxC9OhG9WP3auFpdJSzxyeB+M89Iw4LVZR2rKPAE0p/w9R7TW2n2izq
+	 ja4EGBq2R7oi4iLy5BNjY91ZgEt7uXQkdNNtOuuK+P+76sVFGEWLnU8RPSag3cypfkPzW
+	 HviQ73A+1QKbzdGDGd9EIdGOARYhwKJQiPXODJCjcIm+3qcQ3iQ49V3U2LRGuqz5j8g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jsZgYdKl;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 774BF606A325;
-	Fri, 11 Dec 2026 18:14:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 49F25606A31A;
+	Fri, 11 Dec 2026 18:15:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oAZvhNvp
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797012896;
-	b=lbj89woAd7N1zXS51LjkOS4iBTUa+Vbys644ufcNNBIQRdo8G7t4AF74b64+F3FkTI4M
-	 3sry+mbHUQSH/eh4nH7k51ZmdvjtKdBj0RiDhJCs1ZDdJ7uE3ab07FHXNGwlZvpzXpbU2
-	 Z903tD0xkRGuyiCeCQ4wSN9si8qItYrCZNtnhSTjUyulljwLpDdK2vr8gn7MAkf6cNz1c
-	 jqiO55xRgENzdKF2gdgYbIVX7Tkdhh+0czfUIOzFAPBiHWjxO4qVDK/puTwCAa3VaRWut
-	 u43J9ZqAI0IOo6aarsbN0htts+cyZFg1KDarGi1Ai4eo1BM9jjyLdBtzE7gKh8JXCVA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797012896;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=YSdZUbauRxDNm/DEfqUC22BPAU88uPFfIGNLtcrBhMU=;
-	b=VlnWnCip9TbjSFKsn0aNe7XWEM9UNQGLBF8ULwA9rnI+BnDmHnopfwFMU7rgKCEpQDKK
-	 MauC2UhRZR2cRhq9iZzTS4/xRaF2RKAIzAcEleyXl/ij2QITWnmWWLGt/QgzyPRWTbDhM
-	 iivFK8HId509WoH61q7dIgh4xES5r0uoV8EwGjmchDW/xhEGVtjyUPojOTJswQ+8JKjEX
-	 1PmdZG5O4YUcgZBBVnVBiYv/Lil+m00TF2vbu4ejKsMAQoiO296tb5IZVSXdFr8RGXHFK
-	 JQlTQqtCmYCIFSytqd4iEbc57EMAFDf4dNgZulh3Dj0pLkOSlR5E+k4znpPwwxU2xtQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6CC861F01562;
-	Fri, 11 Dec 2026 18:14:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jsZgYdKl
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5D6431F01563;
+	Fri, 11 Dec 2026 18:15:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797012896;
-	bh=YSdZUbauRxDNm/DEfqUC22BPAU88uPFfIGNLtcrBhMU=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=oAZvhNvpgCZbW45dgaozH9KK1HdnTABDh2oU8w7SNOAeuPv/3L7b33jepDsfv/dRa
-	 FrByByf/3OXPF6I6MdgDXurABbr7AEmVgVhvT3fMQM22eKfGSKq5WL9i+fyE3A3KHi
-	 NIUGTdWZU64/WCn5OeYDc/04jdhEpH1gDQK7IODXUOXD5ONhny5MfdsC8UVJyL0l6K
-	 o6GDIAKGJnlgliHkfqPezGRvJIfjabYHRu37bZB9birVNNYnf1VP72k+pL+q0YIdhE
-	 Jg0403mctPz2h9USnrHQ1TuWshjLwCNAbo2lMpNZ5ZyO9mDRyb5WdoXQWUvpLcaXiu
-	 qtla3putxHMFA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BD2B65297D;
-	Fri, 11 Dec 2026 18:14:54 +0000 (UTC)
-From: Will Martindale via B4 Relay <devnull+wmartindale.gmail.com@kernel.org>
-Subject: [PATCH 0/2] arm64: dts: broadcom: bcm2712: rpi-5: Pass the Wi-Fi
- and Bluetooth addresses
-Date: Fri, 11 Dec 2026 10:14:48 -0800
-Message-Id: <20261211-rpi5-wifi-bt-address-v1-0-63c92e781bb8@gmail.com>
+	s=k20260515; t=1797012956;
+	bh=uFp9+KjlyBZvZ+E4s5fvMt4SlgnDPgsDc2LvRwsCUDE=;
+	h=From:To:Cc:Subject:Date;
+	b=jsZgYdKlAQL4AgoRmDKfSKR/ZAFuAkkXyQtkWKEM4EK8ULacA/P2TbBz16qqmAmdq
+	 tV4zqkvIIx2WZtSRQ73qYt3Qr51u0vAToMnKfWmwNT2SXfYU4y9ZtDDJegMz5jcLG7
+	 6SUFWs/pGPLrbGv8njCT+X8Q3xuTqKkJlB2VpvZlDU6UYT8ycFIXk+aEhm8NNRgd4V
+	 oTKeDdv2GQdt13e8ioh0meExOU/1I7gjq5n/zKtCwvQpqhR66cU7jd05Rxrm7OtIoI
+	 CO1DkCiKXxhnWbQlTlXrSymt6XF8j2zdM+vSR6iFe27vXdNyQsUpYrNi51Tz4ocNZr
+	 bAL2bN+X35UeQ==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>,
+	James Morris <jmorris@namei.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	=?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
+	Paul Moore <paul@paul-moore.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: [PATCH] KEYS: keyctl: Decouple public key operations
+Date: Fri, 11 Dec 2026 20:12:16 +0200
+Message-ID: <20261211181216.963169-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,125 +68,247 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQ6CMAyA4VchPdtkW+IkvorhwNZO6gFJi2hCe
- HcHHL/D/69grMIG92YF5UVM3mOFvzSQh358MgpVQ3Ah+uA96iRX/EoRTDP2RMpm6CJxdO0tUS5
- Q00m5yO/YPrrT9kkvzvP+gm37A0ZoNwV4AAAA
-X-Change-ID: 20261211-rpi5-wifi-bt-address-06de6087bdcf
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
-Cc: devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, Stefan Wahren <wahrenst@gmx.net>, 
- "Ivan T. Ivanov" <iivanov@suse.de>, 
- Andrea della Porta <andrea.porta@suse.com>, 
- Stanimir Varbanov <svarbanov@suse.de>, 
- Peter Robinson <pbrobinson@gmail.com>, Phil Elwell <phil@raspberrypi.com>, 
- Dave Stevenson <dave.stevenson@raspberrypi.com>, 
- linux-kernel@vger.kernel.org, Will Martindale <wmartindale@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797012894; l=4153;
- i=wmartindale@gmail.com; s=20261211; h=from:subject:message-id;
- bh=1MoYuOq7Z6pZ2Yfa9g8oc7w2lYHhtN2sirRPJdLbNA8=;
- b=AQ2O1uelKf7hDMf6oQf8MFnSeCcA3b6oFnqC6KiLDNvRe4qU01fkZA7Ckz+qyLROFwmBRYhO+
- boeUxGRSrAQANOm1jDrsfTDJO4i7zKrBWDctSKBTIONcRFVqWkyGZqa
-X-Developer-Key: i=wmartindale@gmail.com; a=ed25519;
- pk=9AYVTFwIAYubaIQFzHClG/JF10FmJwR8KY7CJ9qkaFs=
-X-Endpoint-Received: by B4 Relay for wmartindale@gmail.com/20261211 with
- auth_id=1846
-X-Original-From: Will Martindale <wmartindale@gmail.com>
-Reply-To: wmartindale@gmail.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-The Raspberry Pi bootloader passes the board's Wi-Fi and Bluetooth
-addresses to the kernel in the local-mac-address and local-bd-address
-properties of the nodes that the wifi0 and bluetooth aliases point to.
-It fills in a property that is already there and does not create one.
-The Raspberry Pi 5 device tree has neither the aliases nor the
-properties, so every board has the same Wi-Fi address
-(b8:27:eb:74:f2:6c, from the NVRAM file in linux-firmware) and the same
-Bluetooth address (43:45:C0:00:1F:AC, the BCM4345C0 default).
+Turris Omnia routers can have an ECDSA-P256 key burned into MCU's flash.
+The private key has been by the physical construction made  unreadable by
+the CPU. The board provides operations for signing and public key retrieval
+through I2C bus, which are in turn enabled by Turris Omnia MCU driver to be
+keyctl accessible.
 
-Patch 1 is the Wi-Fi half. It stands on its own, has an effect today
-and carries a Fixes tag.
+Asymmetric keys and Turris Omnia MCU driver have kconfig-tie only for the
+sake of providing keyctl pkey operations but have otherwise very little to
+do with each other. Therefore, it makes sense cut this tie with a kconfig
+flag, to which both subsystems can then depend on.
 
-Patch 2 is the Bluetooth half. It depends on two changes that are in
-linux-next (ids as of next-20261210) and not yet in mainline, so it has
-no Fixes tag and is not meant for stable:
+Introduce a hidden kconfig flag CONFIG_KEYCTL_PKEY controlling the
+inclusion of public key operations:
 
-  6154ee87a3e4 ("dt-bindings: bluetooth: brcm: Allow a platform BD
-  address"). Without it dtbs_check rejects local-bd-address in this
-  node.
+	-obj-$(CONFIG_ASYMMETRIC_KEY_TYPE) += keyctl_pkey.o
+	+obj-$(CONFIG_KEYCTL_PKEY) += keyctl_pkey.o
 
-  e0658261d1d2 ("Bluetooth: btbcm: Add default address for BCM4345C0").
-  It makes the kernel use the property on this board. With it and no
-  valid local-bd-address the controller is left unconfigured, as far as
-  I can tell from hci_bcm.c and hci_sync.c, so it may be worth having
-  patch 2 in the same release.
+Introduce also a kconfig flag CONFIG_ASYMMETRIC_KEY_PKEY, which gates
+keyctl pkey operations from asymmetric keys, and is off-by-default.
 
-Tested on a Raspberry Pi 5 Model B Rev 1.0 (8 GB, BCM2712 C1, bootloader
-2025-05-08) with v7.3.6, the DTB loaded by the Raspberry Pi bootloader
-and the kernel started through EDK2:
+On the other side, CONFIG_TURRIS_SIGNING_KEY selects CONFIG_KEYCTL_KEY
+i.e., it'll be on-by-default.
 
-  unpatched:     neither property; Wi-Fi address b8:27:eb:74:f2:6c
-  aliases only:  the same, the bootloader creates neither property
-  both patches:  the bootloader fills in both properties. The Wi-Fi
-                 interface has the address from local-mac-address (the
-                 Ethernet address + 1) and connects with it.
-                 local-bd-address holds the Ethernet address + 2, least
-                 significant byte first.
-
-Patch 1 was not booted on its own. The Bluetooth half is not tested
-beyond the property being filled in: v7.3.6 does not read
-local-bd-address on this board, and I have not booted linux-next. I
-have no D0 board to boot.
-
-dtbs_check (dtschema 2026.12) for bcm2712-rpi-5-b.dtb and
-bcm2712-d-rpi-5-b.dtb:
-
-  next-20261210: no warnings before the series, none after patch 1,
-                 none after patch 2
-  v7.3.6:        no new warning after patch 1. Patch 2 adds "Unevaluated
-                 properties are not allowed ('local-bd-address' was
-                 unexpected)" for both, as expected without
-                 6154ee87a3e4.
-
-With a wifi0 alias systemd (262 here) names the interface wld0 instead
-of wlan0.
-
-Both all-zero properties were in the first posting of these nodes [2]
-[3]. A review comment on each asked to drop them, dtbs_check rejected
-local-bd-address at the time, and the nodes were merged without them.
-They turn out to be needed: the "aliases only" result above shows that
-the bootloader does not create them. The Raspberry Pi kernel tree
-(rpi-6.12.y) has both aliases and both properties.
-
-This touches the aliases node that "arm64: dts: broadcom: reorganise the
-bcm2712 dts" [1] moves to bcm2712-rpi.dtsi. I am happy to rebase onto
-that series if it goes in first.
-
-An AI coding assistant (Claude) helped me find the cause and write these
-patches. The tests above were run on my own board.
-
-[1] https://lore.kernel.org/all/20261209153639.727669-1-pbrobinson@gmail.com/
-[2] https://lore.kernel.org/all/20240731062814.215833-7-iivanov@suse.de/
-[3] https://lore.kernel.org/all/20240731062814.215833-8-iivanov@suse.de/
-
-Signed-off-by: Will Martindale <wmartindale@gmail.com>
+Cc: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-security-module@vger.kernel.org
+Cc: David Howells <dhowells@redhat.com>
+Cc: "David S. Miller" <davem@davemloft.net>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>
+Cc: Ignat Korchagin <ignat@linux.win>
+Cc: James Morris <jmorris@namei.org>
+Cc: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Lukas Wunner <lukas@wunner.de>
+Cc: "Marek Behún" <kabel@kernel.org>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Suggested-by: Eric Biggers <ebiggers@kernel.org>
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
-Will Martindale (2):
-      arm64: dts: broadcom: bcm2712: rpi-5: Add wifi0 alias and local-mac-address
-      arm64: dts: broadcom: bcm2712: rpi-5: Add bluetooth alias and local-bd-address
+I reset acks and nacks for the sake of factchecking what I wrote
+about Turris Omnia routers.
+ crypto/asymmetric_keys/Kconfig           | 11 +++++++++++
+ crypto/asymmetric_keys/asymmetric_keys.h |  2 ++
+ crypto/asymmetric_keys/asymmetric_type.c |  4 ++++
+ drivers/firmware/Kconfig                 |  1 -
+ drivers/platform/cznic/Kconfig           |  3 +--
+ security/keys/Kconfig                    |  3 +++
+ security/keys/Makefile                   |  2 +-
+ security/keys/internal.h                 |  2 +-
+ security/keys/keyctl.c                   |  2 +-
+ 9 files changed, 24 insertions(+), 6 deletions(-)
 
- arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi | 4 ++++
- 1 file changed, 4 insertions(+)
----
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20261211-rpi5-wifi-bt-address-06de6087bdcf
+diff --git a/crypto/asymmetric_keys/Kconfig b/crypto/asymmetric_keys/Kconfig
+index ca2c11f82e32..0afb5e01390a 100644
+--- a/crypto/asymmetric_keys/Kconfig
++++ b/crypto/asymmetric_keys/Kconfig
+@@ -10,6 +10,17 @@ menuconfig ASYMMETRIC_KEY_TYPE
 
-Best regards,
---  
-Will Martindale <wmartindale@gmail.com>
+ if ASYMMETRIC_KEY_TYPE
 
++config ASYMMETRIC_KEY_PKEY
++	bool "Asymmetric key keyctl public-key operations"
++	select KEYCTL_PKEY
++	help
++	  This option exposes keyctl public-key operations (query, encrypt,
++	  decrypt, sign, and verify) on asymmetric keys to userspace.
++	  In-kernel signature verification (such as module and kexec
++	  verification) does not require this option.
++
++	  If you are unsure as to whether this is required, answer N.
++
+ config ASYMMETRIC_PUBLIC_KEY_SUBTYPE
+ 	tristate "Asymmetric public-key crypto algorithm subtype"
+ 	select MPILIB
+diff --git a/crypto/asymmetric_keys/asymmetric_keys.h b/crypto/asymmetric_keys/asymmetric_keys.h
+index dc854cb737fb..7b669f41f297 100644
+--- a/crypto/asymmetric_keys/asymmetric_keys.h
++++ b/crypto/asymmetric_keys/asymmetric_keys.h
+@@ -13,5 +13,7 @@ extern int __asymmetric_key_hex_to_key_id(const char *id,
+ 					  struct asymmetric_key_id *match_id,
+ 					  size_t hexlen);
+
++#ifdef CONFIG_ASYMMETRIC_KEY_PKEY
+ extern int asymmetric_key_eds_op(struct kernel_pkey_params *params,
+ 				 const void *in, void *out);
++#endif
+diff --git a/crypto/asymmetric_keys/asymmetric_type.c b/crypto/asymmetric_keys/asymmetric_type.c
+index 16a7ae16593c..8b8a75b70527 100644
+--- a/crypto/asymmetric_keys/asymmetric_type.c
++++ b/crypto/asymmetric_keys/asymmetric_type.c
+@@ -565,6 +565,7 @@ static struct key_restriction *asymmetric_lookup_restriction(
+ 	return ret;
+ }
+
++#ifdef CONFIG_ASYMMETRIC_KEY_PKEY
+ int asymmetric_key_eds_op(struct kernel_pkey_params *params,
+ 			  const void *in, void *out)
+ {
+@@ -603,6 +604,7 @@ static int asymmetric_key_verify_signature(struct kernel_pkey_params *params,
+
+ 	return verify_signature(params->key, &sig);
+ }
++#endif
+
+ struct key_type key_type_asymmetric = {
+ 	.name			= "asymmetric",
+@@ -614,9 +616,11 @@ struct key_type key_type_asymmetric = {
+ 	.destroy		= asymmetric_key_destroy,
+ 	.describe		= asymmetric_key_describe,
+ 	.lookup_restriction	= asymmetric_lookup_restriction,
++#ifdef CONFIG_ASYMMETRIC_KEY_PKEY
+ 	.asym_query		= query_asymmetric_key,
+ 	.asym_eds_op		= asymmetric_key_eds_op,
+ 	.asym_verify_signature	= asymmetric_key_verify_signature,
++#endif
+ };
+ EXPORT_SYMBOL_GPL(key_type_asymmetric);
+
+diff --git a/drivers/firmware/Kconfig b/drivers/firmware/Kconfig
+index a3399b6c5b37..290e9c7df5c9 100644
+--- a/drivers/firmware/Kconfig
++++ b/drivers/firmware/Kconfig
+@@ -225,7 +225,6 @@ config TURRIS_MOX_RWTM_KEYCTL
+ 	bool "Turris Mox rWTM ECDSA message signing"
+ 	default y
+ 	depends on KEYS
+-	depends on ASYMMETRIC_KEY_TYPE
+ 	select CZNIC_PLATFORMS
+ 	select TURRIS_SIGNING_KEY
+ 	help
+diff --git a/drivers/platform/cznic/Kconfig b/drivers/platform/cznic/Kconfig
+index 61cff5f7e02e..850319fb8c67 100644
+--- a/drivers/platform/cznic/Kconfig
++++ b/drivers/platform/cznic/Kconfig
+@@ -80,7 +80,6 @@ config TURRIS_OMNIA_MCU_KEYCTL
+ 	bool "Turris Omnia MCU ECDSA message signing"
+ 	default y
+ 	depends on KEYS
+-	depends on ASYMMETRIC_KEY_TYPE
+ 	depends on TURRIS_OMNIA_MCU_GPIO
+ 	select TURRIS_SIGNING_KEY
+ 	help
+@@ -93,6 +92,6 @@ endif # TURRIS_OMNIA_MCU
+ config TURRIS_SIGNING_KEY
+ 	tristate
+ 	depends on KEYS
+-	depends on ASYMMETRIC_KEY_TYPE
++	select KEYCTL_PKEY
+
+ endif # CZNIC_PLATFORMS
+diff --git a/security/keys/Kconfig b/security/keys/Kconfig
+index 3f64d60d0f8a..c0cd894d306c 100644
+--- a/security/keys/Kconfig
++++ b/security/keys/Kconfig
+@@ -22,6 +22,9 @@ menuconfig KEYS
+
+ if KEYS
+
++config KEYCTL_PKEY
++	bool
++
+ config KEYS_REQUEST_CACHE
+ 	bool "Enable temporary caching of the last request_key() result"
+ 	help
+diff --git a/security/keys/Makefile b/security/keys/Makefile
+index 5f40807f05b3..aafd28f7ee2f 100644
+--- a/security/keys/Makefile
++++ b/security/keys/Makefile
+@@ -22,7 +22,7 @@ obj-$(CONFIG_PROC_FS) += proc.o
+ obj-$(CONFIG_SYSCTL) += sysctl.o
+ obj-$(CONFIG_PERSISTENT_KEYRINGS) += persistent.o
+ obj-$(CONFIG_KEY_DH_OPERATIONS) += dh.o
+-obj-$(CONFIG_ASYMMETRIC_KEY_TYPE) += keyctl_pkey.o
++obj-$(CONFIG_KEYCTL_PKEY) += keyctl_pkey.o
+
+ #
+ # Key types
+diff --git a/security/keys/internal.h b/security/keys/internal.h
+index 4cf6b8070227..1821ba1165c1 100644
+--- a/security/keys/internal.h
++++ b/security/keys/internal.h
+@@ -316,7 +316,7 @@ static inline long compat_keyctl_dh_compute(
+ #endif
+ #endif
+
+-#ifdef CONFIG_ASYMMETRIC_KEY_TYPE
++#ifdef CONFIG_KEYCTL_PKEY
+ extern long keyctl_pkey_query(key_serial_t,
+ 			      const char __user *,
+ 			      struct keyctl_pkey_query __user *);
+diff --git a/security/keys/keyctl.c b/security/keys/keyctl.c
+index 22cdec278768..8a905e6d54a7 100644
+--- a/security/keys/keyctl.c
++++ b/security/keys/keyctl.c
+@@ -28,7 +28,7 @@ static const unsigned char keyrings_capabilities[2] = {
+ 	[0] = (KEYCTL_CAPS0_CAPABILITIES |
+ 	       (IS_ENABLED(CONFIG_PERSISTENT_KEYRINGS)	? KEYCTL_CAPS0_PERSISTENT_KEYRINGS : 0) |
+ 	       (IS_ENABLED(CONFIG_KEY_DH_OPERATIONS)	? KEYCTL_CAPS0_DIFFIE_HELLMAN : 0) |
+-	       (IS_ENABLED(CONFIG_ASYMMETRIC_KEY_TYPE)	? KEYCTL_CAPS0_PUBLIC_KEY : 0) |
++	       (IS_ENABLED(CONFIG_KEYCTL_PKEY)		? KEYCTL_CAPS0_PUBLIC_KEY : 0) |
+ 	       (IS_ENABLED(CONFIG_BIG_KEYS)		? KEYCTL_CAPS0_BIG_KEY : 0) |
+ 	       KEYCTL_CAPS0_INVALIDATE |
+ 	       KEYCTL_CAPS0_RESTRICT_KEYRING |
+
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+prerequisite-patch-id: 214edeb98b3d5beffec5ac0686cd2de282fcc0df
+prerequisite-patch-id: 267b58316a3a3d09f6913ad1f6b566f8172cb37a
+prerequisite-patch-id: 97debb4d4edfa31f461c4be499d1804e69539eb3
+prerequisite-patch-id: 40f9157f8c0d47ba04af4691f854e049937e40f7
+prerequisite-patch-id: 558af91eec8647402599ecb8ab8b360f1a6e1bad
+prerequisite-patch-id: e157c0984701564ff303023ff90a876ae70cd531
+prerequisite-patch-id: e2a4be5d4a75b4d6ce197a311770429b733e6cd0
+prerequisite-patch-id: bf0804e7867d18b9f711daa0818232e83e59f16a
+prerequisite-patch-id: b53414dbebc8c5abfbd02b4f14024474d2fe0e1c
+prerequisite-patch-id: 15b1bb8191e4798e459293fb6856f3b8ec739948
+prerequisite-patch-id: f657d50fac346253572fcd19cdf1bb787cb32198
+prerequisite-patch-id: d73af3e4137c06091f28c3066d150f0680668d83
+prerequisite-patch-id: 1aad87676c139f4dc4714658586f489bed731b82
+prerequisite-patch-id: f2f8639954fc900f818f479b7329bc733a952e07
+prerequisite-patch-id: e85b71d968559d55ae1070f745262e8c8bfe0e38
+prerequisite-patch-id: 87d163d817f4099587dd4303ea25c126b4361446
+prerequisite-patch-id: 8dbc6e5ba255ced99f9510767380ee9085a48e7c
+prerequisite-patch-id: b1bdc9f15313791b77a3aaf58488ef43a54fad66
+prerequisite-patch-id: e9605dfd0f649e4b7449450a5704b30367827efe
+prerequisite-patch-id: 1ff109e3d16acea787e1edd81265544de25e466a
+prerequisite-patch-id: 13257289266d34e7c1ea6b71b29284169a0ca7d9
+prerequisite-patch-id: 79016fbcce74bf703db5ce78ac7c257deeb481d2
+prerequisite-patch-id: f1dd3eb1b7017721f5af06f8be5c65a52ec0e8a8
+prerequisite-patch-id: 78e1da9ef17aedac90d59fba21f0c73cdfe4e6fc
+prerequisite-patch-id: 0fecaa43a41881e50bb925f3aa8a9be9c1fe3872
+prerequisite-patch-id: ebacaba266dc2da3e20aa7aa0a6a3e2b155bbadb
+prerequisite-patch-id: e1a42f95882600cd080d609396d398056c85006b
+prerequisite-patch-id: 6c4ed3b94dccd253f54ff89bde890043d8834604
+prerequisite-patch-id: 5e5e506d17bb6447e83fcc2e50f279de7fe6e799
+prerequisite-patch-id: 9f3b0e18dec3cac99a4f9a376e2c3eee997a725f
+prerequisite-patch-id: f5bf47180149dd0fa328e1fc3f03a6c59fd64b3a
+prerequisite-patch-id: 94b802cf37e96ac1cdb8464346b99532218e75d4
+--
+2.47.3
 
