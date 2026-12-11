@@ -1,80 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979248;
-	b=zw6LaVYgsA0VlktD3yprMRlwFfeOJnoAtx+pzqxFDrKcE4otaSiCmB+DEZSW0ypKL8SJ
-	 e3OI+5dZN9WBot+7jt+czHk0V83MLfwLJwtP22kEtCNj8slkzssK/xWdqdSx3OF1ty18J
-	 Fa2obup26pZ55NIG/BooRN71gu5ZVuNguVSzG7QO3Bml/shKl88uf2zvprGN299+JA5SX
-	 QXUscnlmGbIFn9KX+9GDKyDJ2pfZWOnoYs6Gk6JcezPZ9sy2xNYbilAG48NN5plWTjl3w
-	 uwV/uFdz1XdLCL+nY462hDqM8f+04NKBwZKtLS+ppyxt+OULoiG7ovLzwEJGgo8Tpvw==
+	t=1796979258;
+	b=Vi8H36pSklPujU/HjnjDslBgzR0tdMSZdadJSJ+tKfEqESgAO8Q8NKfXFHOe+4A+uTM1
+	 oAGIS0HPxmR6T5gEcemE6upUTKRP2LT1LEMO+Hj8Lk4c9BcSzOfBP6ZGg4OkT4+zoRV2Y
+	 J8X4MYVRTRmzOnR1BhAHkq/yWNrTIfvnG3lPDNTpGp/lgo64Gzfvl409EZlclBx31kzo9
+	 jjTSpw8N5y47+edejgAKH9KvQ2TIy5PkFIsV9zpATZczdXlk2HAOZ22zJRP/Ii9wyzzzi
+	 OWh66A42r6Z+HN+MXCLMZPs2azThrtDPYFF31TrghTTKKO321J/JuhzLJlMKPUzFDUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979248;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=0x5vLZ8zGwlXg9pu/9Yfny3TF2bAzzB0wXQljNklASE=;
-	b=S9tcLnwLuryoR5OKNs5XMmTmTtZGq3Sk0Rl6A3AfDSK7R2AFwMLm2W503r+yAXeGbfTq
-	 pSflfpwXU1DgnQOYQP6jg83mgc0WFVWLWYxjieWMRnFBZ7XCdp+do8AtzqTbo0OX1X1ix
-	 7FNXO+lVoxftn5CUcWufaKmfuo9pIt/tu+gUklKpx+NDhqnLq7SEJwi2X3faXHeMpYHvt
-	 dY4FSgCoblUjQQRXUPcPnZy00adSqrWy1/BTy5MsIYFDDhWdRtoZqeTKfMdu1HqPaKC3s
-	 HxJuCDCpCtJ2JEfTEV+fydXDqN95olToOHp+WiawQ5sRCAgM2G5Hr5NORm4a8ir7Rpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979258;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=fyN2xjsqyqlXRGRIVoV3RApV053l2H+1VNIna2Rlyp8=;
+	b=3FEYAw4M05zqgc3cQfbdxi9wH+dftEOccYSLYjUdmoKwn7m8rGBrWHPMSswYp3G8vxp/
+	 4fRPYK1omnxSSED+cvRL9CDysK/INvVqA2DkRpPSHY7RcSKEcP4qk5mVmoz+Y8cxcmkmP
+	 +UYNfmixXbZ/ORfEidAemiLKNi6hOfcpEbp657RhWyT1t2TMClgD++w3TF8tOzZDA0kVw
+	 kWXtJP2sCgI81QqaJPLbKYYqvGYEh+aIwa12V26b3dYZXpgTCWg9xcSFcqQOs3fpZ9ig5
+	 racFLEtQsHuUqm5g8lbNtJHxICb1wQEYCyOjN3tQDL2Yh8M5YUw47it9TWqTEgLUWMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=wc+Ciu6x;
-	arc=none smtp.remote-ip=195.10.208.62
-Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OSqqwXGZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBAB6606A688;
-	Fri, 11 Dec 2026 08:54:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBAB6606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A94B7606A693;
+	Fri, 11 Dec 2026 08:54:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=wc+Ciu6x
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jm3K70wDwzKnXw;
-	Fri, 11 Dec 2026 09:54:03 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796979243;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=0x5vLZ8zGwlXg9pu/9Yfny3TF2bAzzB0wXQljNklASE=;
-	b=wc+Ciu6xcvZCA8H8vw4ymYLtrV8dtCOL+RSyUbf1Ohr5H1mv7Ec/e41+18WbfADqwtoyBD
-	eZ5qYzEhquvpnwQbSSTNY5Gcvzrs3Q52dWVl4gFEvNapz6Djt/ebx8VeWdTYf3YnSs5EN4
-	W5I05I1UfpUpdgZW7Eo0ku1Lvxd1ri4OcVC38cOQn7jvW5B5pavStALAtprOj9gOx3M5e8
-	7VPDTNPgGA91g0tvuj/2i+027mjpgUoyh+hbYyXYCIOH/Yg7Wm4njKHgXQ1XEPYWl1r2Bb
-	Egi9U9vw2425r0jTwSm+ujporXHgWtFElKKo1u+IeANNFT4AKZkuA7xOx+gnxg==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org,
-	dsahern@kernel.org,
-	idosch@nvidia.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	linux-kernel@vger.kernel.org,
-	antonio@mandelbit.com,
-	dahern@nvidia.com,
-	andrea.mayer@uniroma2.it
-Subject: Re: [PATCH net-next v2 1/4] ipv6: base dst ownership on RT6_LOOKUP_F_DST_NOREF only
-Date: Fri, 11 Dec 2026 09:53:54 +0100
-Message-ID: <20261211085355.115456-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179691919222.3148.10692538791575960972@kernel.org>
-References: <d3946f136dbadcee6b24ca93e085f26353110fb3.1796746099.git.ralf@mandelbit.com> <179691919222.3148.10692538791575960972@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OSqqwXGZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0B2F1F00A07;
+	Fri, 11 Dec 2026 08:54:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796979258;
+	bh=fyN2xjsqyqlXRGRIVoV3RApV053l2H+1VNIna2Rlyp8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OSqqwXGZXT1Oi/VBYLi9sMX7/n8eQqlQEJiMHRNPPa9uGxTu5GncECDXTGhMRvcYm
+	 VK+4LZUL2QCsoV77WoOPT4eW8/fh5gJw5qS8oKtQGiL2SRof1poxdxovd53OulEaJ/
+	 8RslrlvqdplR2GtCur28G2+bwG4/e3g41k6mBiisvrlKYFEQHSCpr0uELxhrJALMdJ
+	 6eyTXPb67OX7WWRuhs8ehT5r0O+/hU4XEiq+WxLJlg59PtDNNvCghD1WepDjP/mJak
+	 Em4nh0pz79c27PvWQVuiWXVy8TiOazAUBchAU0BUZrTCzf1UB6KBvfay2KkFIr2TqM
+	 c17xtVsJqdc9A==
+Date: Fri, 11 Dec 2026 08:54:10 +0000
+From: Lee Jones <lee@kernel.org>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+	Filipe =?iso-8859-1?Q?La=EDns?= <lains@riseup.net>,
+	Bastien Nocera <hadess@hadess.net>,
+	Ping Cheng <ping.cheng@wacom.com>,
+	Jason Gerecke <jason.gerecke@wacom.com>,
+	Viresh Kumar <vireshk@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Alex Elder <elder@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Mario Limonciello (AMD)" <superm1@kernel.org>,
+	Kwok Kin Ming <kenkinming2002@gmail.com>,
+	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-usb@vger.kernel.org, greybus-dev@lists.linaro.org,
+	linux-staging@lists.linux.dev, bpf@vger.kernel.org,
+	stable@vger.kernel.org, Jiri Kosina <jkosina@suse.com>,
+	Peter Korsgaard <peter@korsgaard.com>
+Subject: Re: [linux-6.12.y 3/4] HID: core: introduce hid_safe_input_report()
+Message-ID: <20261211085410.GF49569@kernel.org>
+References: <87tsklwiek.fsf@dell.be.48ers.dk>
+ <2026-12-10-1-daily-reply-0008@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,24 +70,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jm3K70wDwzKnXw
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2026-12-10-1-daily-reply-0008@kernel.org>
 
-On Thu, 10 Dec 2026 16:13:12 +0000, netdev-bot+sashiko@kernel.org wrote:
-> With this change the final reference is only dropped from
-> rt6_dst_release_rcu(). Every clone now stays counted for at least a
-> full grace period, whether the caller took its own reference
-> (ip6_route_output_flags()) or not (seg6_lookup_any_nexthop()).
-[...]
-> Would it make sense to allocate the uncached KNOWN_NH clones with
-> DST_NOCOUNT, the way ip6_rt_pcpu_alloc() does for per-CPU routes, while
-> leaving the PMTU/redirect exception clones counted? Or is there a
-> reason they need to be counted against gc_thresh?
+On Thu, 10 Dec 2026, Sasha Levin wrote:
 
-Agreed, v3 allocates the uncached FLOWI_FLAG_KNOWN_NH clones with
-DST_NOCOUNT, as per-CPU dsts are, and keeps the PMTU and redirect
-exception clones counted.
+> > hid-generic 0003:0600:01CA.002D: Event data for report 125 was too short (1023 vs 31)
+> >
+> > On Debian 13 (v6.12.121) but NOT on Ubuntu 7.0.0-43 (which is 7.0.14
+> > based).
+> >
+> > Any ideas?
+> 
+> On 6.12, 6.6 and 6.1 the two HID fixes landed in the reverse order.
+> The June backport of
+> 2c85c61d1332 ("HID: pass the buffer size to hid_report_raw_event")
+> went in first and kept the memset() of short reports. Then the October
+> backport of
+> 0a3fe972a7cb ("HID: core: Mitigate potential OOB by removing bogus memset()")
+> (6.12.114, 6.6.160, 6.1.191) replaced that block with the hard -EINVAL
+> reject again. So hid_report_raw_event() on those trees drops short
+> reports that mainline, 7.3 and 6.18 still zero-pad, which is what you
+> are seeing.
+> 
+> Lee, Benjamin: could one of you send a fix-up for 6.12, 6.6 and 6.1
+> that brings hid_report_raw_event() back in line with mainline?
+
+Since Benjamin is the author, I'll let them have a go.
+
+I'll do it if Benjamin is busy.
 
 -- 
-Ralf Lici
-Mandelbit Srl
+Lee Jones
