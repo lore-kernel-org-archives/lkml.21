@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981332;
-	b=gBH8784C3ZkFNNBNBZfZkAr/nS+HpWPVtaWq2RI2dcZgIgtQnb3OXNsJNfE4EKU7+Q7e
-	 eUtMl5cTz2NXuW3kBJe+VyUg0yv1mDVysITRfHUWnX1ubcLAp4ewtGqOd7Nnn/uk5hnXK
-	 wclxTaeOi7yJ5oLp5TTDp8uOBzhDTi1lxvrMylbMdJDaP5JugKaF2ENlFTP2iT4zhB4t7
-	 w1BUS2XCmE/qTi4ws6CWVoLV3GrwdP1yn9YLI4kHCpUbe/YihET5NqnuTNB6jptpR42/4
-	 kQxun28sXY3im1A1aXr0leboLpybFAJnh1ir8N2HMavQcytMPgir/42RfwwH/hY46og==
+	t=1796981329;
+	b=QL4AW4oFgbnIBRj3shxd7WVle0P8OPH1O9Du+kWPJC8QSEfOUcO1JIcoaMvYMZLnjZE9
+	 lJEC5mt+RSxZl7ek8HW6FNPU/aS0zFxmyMMhosomGYCeNugJhDP55BCkIDi+dTQFUZDY1
+	 +JCNgDYlBLZHNNkfVZl9spAW43JBq1GlSxB0L/qA33l0SwqYUwtMqUNTCLRpNf5Kz/090
+	 naRSur0WLI7E9NpCIg1UKeT33He8Trv9lbtATMAI6C139F5b0R2SnSadqL1kFk7l7mmPm
+	 zMinc1Uw7dUxFIJfxaCC5XJvRJkeLqsv5uSJd5PlDu35H3tN9VHNM5ESsKTGG2ZYGyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981332;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981329;
 	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
 	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 Content-Type:X-MTK;
-	bh=tQgjP97unda5J6nlEOekbtf02n6trvVYUv48JpvqArg=;
-	b=LEdIxnfmvoA+Gc7S95O74Dib7qlUCaqLn3i907sLnlXZIUoHP7aYQQnG/kByfNUJ7/Xb
-	 wtsJDrAdyd2FgM++Cm3xx9PTeHkQVqbkI4HDokmR1vPM7VVt6AxflVQ/Fo5wSxl3IHnDZ
-	 HA9njvZ8iY/WdjHSKKjJm7HcgIeL/SM9FPBUbGmIvEjNl43T7GYJ4+jIrwUFuHUg/5TIM
-	 cndosJivEaCBDE4m/sEviqWFOxupMZtnypwxug7igEX9eSwBiZz7WiVxhR/0ZOAW6qRro
-	 LvEqMof5K81oRmvPCeDUFNnVkabDC1TYpvGX1KvcYHGfuul1BEf1XjCRq6ZqWrVachA==
+	bh=QpDQ2QbO4Jc3kacMLEteoPdg1jdkN8GbcOpvSoGrDOY=;
+	b=Fc87Oz5GvCNIBOXuYKui+vFFb+E/tg5OlNfDjj0B/Y/3lgrNFO/paBljcmCyrBPC6/2d
+	 7pNcohxKQ18SGiWON5Pj4EB6ftSEYVGBEXKhuejFFmi1ZY1k88zyN9iQ/KSZKpW7GzgRB
+	 MBbK6QSGKd7IMZWgjFVNJhYRACh7z2c84uNprYYReSR4CWcBYgfmgkAIDe69bQxnnjd1H
+	 cK8f968iKkTj+xeFU93NKYf2WCtTEyF1pEv4EMk65VpgKSxVAk3dZZyETWXZ2VbcDrmGX
+	 WiIsOPU4HmdtYhIJxsD64hKjPzkyI859tW5vlXjAATBZ02h7f9x6vkIq9nA4HJTT7HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mediatek.com;
 	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=MRumDScN;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=siOpFYXj;
 	arc=none smtp.remote-ip=60.244.123.138
 Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B53F60A260E;
-	Fri, 11 Dec 2026 09:28:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B53F60A260E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B544606A68B;
+	Fri, 11 Dec 2026 09:28:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B544606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=MRumDScN
-X-UUID: 407750f6f54511f1b9cf3d4034dccee2-20261211
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=siOpFYXj
+X-UUID: 407a153ef54511f1b9cf3d4034dccee2-20261211
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=tQgjP97unda5J6nlEOekbtf02n6trvVYUv48JpvqArg=;
-	b=MRumDScNHZZKdvNXP9v8eI2IUPkax1TdLH3BDr+JwD0Chgl3mGAMWYYBsvUWQ7kTSNy3Diu5b25TJxTtLnGxZYw80t8rIiXOBmRiqPL4OVPl+pcuowbEMPrzR8SGP2/Hgw/psnsUcgIGOmY/MbkbqsLeHyUfT07KOMdZVX2p7XE=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=QpDQ2QbO4Jc3kacMLEteoPdg1jdkN8GbcOpvSoGrDOY=;
+	b=siOpFYXj43J8Wed1gmCKJd5Th1+BFrTZI2uxWgzi1sq9knziOpLeZ1US8NTO+37vqhcP8X6ontxn37vcepTpBY+RthwwcbGZqCsUHyxdHykRStUzxwat6RwCqcNa37IiyPzwS1D6foZjN2pTbUaoz0A7XeIq1m6pHG9qwdsTfjo=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:78641903-ab34-484a-ae24-dcc2c1e3f927,IP:0,U
+X-CID-O-INFO: VERSION:1.3.22,REQID:2701558c-3696-4219-a795-acf402f81e01,IP:0,U
 	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
 	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:0f44accc-f14d-4915-b97a-72e083d17f88,B
+X-CID-META: VersionHash:d36851b,CLOUDID:0c44accc-f14d-4915-b97a-72e083d17f88,B
 	ulkID:nil,BulkQuantity:0,SF:81|82|102|836|865|888|898,TC:-5,Content:0|15|5
 	0|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,COL
 	:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
@@ -51,18 +51,18 @@ X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 407750f6f54511f1b9cf3d4034dccee2-20261211
+X-UUID: 407a153ef54511f1b9cf3d4034dccee2-20261211
 Received: from mtkmbs13n2.mediatek.inc [(172.21.101.108)] by mailgw01.mediatek.com
 	(envelope-from <trevor.wu@mediatek.com>)
 	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1186207666; Fri, 11 Dec 2026 17:28:40 +0800
+	with ESMTP id 1140248088; Fri, 11 Dec 2026 17:28:40 +0800
 Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
  mtkmbs10n1.mediatek.inc (172.21.101.34) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 11 Dec 2026 17:28:39 +0800
+ 15.2.2562.56; Fri, 11 Dec 2026 17:28:40 +0800
 Received: from mtksitap99.mediatek.inc (10.233.130.16) by
  mtkmbs11n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Fri, 11 Dec 2026 17:28:39 +0800
+ 15.2.2562.56 via Frontend Transport; Fri, 11 Dec 2026 17:28:40 +0800
 From: Trevor Wu <trevor.wu@mediatek.com>
 To: Vinod Koul <vkoul@kernel.org>, Bard Liao
 	<yung-chuan.liao@linux.intel.com>, Pierre-Louis Bossart
@@ -72,9 +72,9 @@ CC: <linux-kernel@vger.kernel.org>, <linux-sound@vger.kernel.org>,
 	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
 	Trevor Wu <trevor.wu@mediatek.com>, Weiyi Hsieh <weiyi.hsieh@mediatek.com>,
 	David Cemin <dcemin@nvidia.com>
-Subject: [PATCH 05/12] soundwire: mediatek: add SoundWire top control
-Date: Fri, 11 Dec 2026 17:27:39 +0800
-Message-ID: <20261211092750.47819-6-trevor.wu@mediatek.com>
+Subject: [PATCH 10/12] soundwire: mediatek: add ASoC component
+Date: Fri, 11 Dec 2026 17:27:44 +0800
+Message-ID: <20261211092750.47819-11-trevor.wu@mediatek.com>
 X-Mailer: git-send-email 2.45.2
 In-Reply-To: <20261211092750.47819-1-trevor.wu@mediatek.com>
 References: <20261211092750.47819-1-trevor.wu@mediatek.com>
@@ -91,493 +91,397 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 
-Add the control of the SoundWire top block: the register accessors
-on the AFE regmap, the configuration selection, initial settings and
-delay configuration, the PDI configuration and engine enabling, the
-group sync handling, and the stream enabling and disabling.
+Add the ASoC component of the master: the PDI route controls, the
+DAPM widgets and routes, and the registration of the DAIs of each
+link.
 
 Signed-off-by: Trevor Wu <trevor.wu@mediatek.com>
 ---
- drivers/soundwire/mediatek/mtk-sdw-common.h |   2 +
- drivers/soundwire/mediatek/mtk-sdw-top.c    | 304 ++++++++++++++++++++
- drivers/soundwire/mediatek/mtk-sdw-top.h    | 137 +++++++++
- 3 files changed, 443 insertions(+)
- create mode 100644 drivers/soundwire/mediatek/mtk-sdw-top.c
- create mode 100644 drivers/soundwire/mediatek/mtk-sdw-top.h
+ drivers/soundwire/mediatek/mtk-sdw.c | 371 +++++++++++++++++++++++++++
+ 1 file changed, 371 insertions(+)
 
-diff --git a/drivers/soundwire/mediatek/mtk-sdw-common.h b/drivers/soundwire/mediatek/mtk-sdw-common.h
-index 9b9e7a0ec51c..45a518415541 100644
---- a/drivers/soundwire/mediatek/mtk-sdw-common.h
-+++ b/drivers/soundwire/mediatek/mtk-sdw-common.h
-@@ -10,6 +10,7 @@
+diff --git a/drivers/soundwire/mediatek/mtk-sdw.c b/drivers/soundwire/mediatek/mtk-sdw.c
+index a0facee681e2..fb564f89768f 100644
+--- a/drivers/soundwire/mediatek/mtk-sdw.c
++++ b/drivers/soundwire/mediatek/mtk-sdw.c
+@@ -381,6 +381,377 @@ static const struct snd_soc_dai_ops mtk_sdw_dai_ops = {
+ 	.get_stream = mtk_sdw_get_sdw_stream,
+ };
  
- #include <linux/bitops.h>
- #include "mtk-sdw-core.h"
-+#include "mtk-sdw-top.h"
- 
- struct regmap;
- struct mtk_sdw;
-@@ -70,6 +71,7 @@ struct mtk_sdw {
- 	int num_links;
- 	u32 controller_list;
- 	u32 controller_en_list;
-+	struct mtk_sdw_top top;
- 	u32 hw_ver;
- 	struct mtk_sdw_dai *dais;
- 	int num_dais;
-diff --git a/drivers/soundwire/mediatek/mtk-sdw-top.c b/drivers/soundwire/mediatek/mtk-sdw-top.c
-new file mode 100644
-index 000000000000..b3177e50df26
---- /dev/null
-+++ b/drivers/soundwire/mediatek/mtk-sdw-top.c
-@@ -0,0 +1,304 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * MediaTek SoundWire master - top control
-+ *
-+ * Copyright (c) 2026 MediaTek Inc.
-+ * Author: Trevor Wu <trevor.wu@mediatek.com>
++/* =======================================================================
++ * DAPM: PDI <-> DP routing
++ * =======================================================================
 + */
 +
-+#include <linux/bitfield.h>
-+#include <linux/bitops.h>
-+#include <linux/delay.h>
-+#include <linux/device.h>
-+#include <linux/mutex.h>
-+#include <linux/regmap.h>
-+#include "mtk-sdw-common.h"
-+#include "mtk-sdw-top.h"
-+
-+static const struct mtk_sdw_top_cfg mtk_sdw_top_cfgs[MTK_SDW_TOP_VER_MAX] = {
-+	[MTK_SDW_TOP_VER_0] = {
-+		.name     = "hw_8901",
-+		.reg = {
-+			.tzd_delay_reg = SDW_TOP_CON0,
-+			.tzd_delay_sel = GENMASK(5, 3),
-+			.tzd_inverse = BIT(2),
-+			.tzd_delay_en = BIT(1),
-+			.phy_delay_reg = SDW_TOP_CON1,
-+			.phy_delay_sel = GENMASK(3, 1),
-+			.phy_double_delay_sel = GENMASK(6, 4),
-+		},
-+	},
++/* Playback DEMUX target DPs (item 0 == "None"). */
++static const char * const mtk_sdw_playback_dp_texts[] = {
++	"None", "DP2", "DP3", "DP4", "DP5", "DP6",
 +};
 +
-+static void topcon_updatel(struct mtk_sdw_top *top, u32 off, u32 mask, u32 val)
++/* Capture MUX source DPs (item 0 == "None"). */
++static const char * const mtk_sdw_capture_dp_texts[] = {
++	"None", "DP7", "DP8", "DP9", "DP10",
++	"DP11", "DP12", "DP13", "DP14", "DP15",
++};
++
++static int mtk_sdw_pdi_route_put(struct snd_kcontrol *kc,
++				 struct snd_ctl_elem_value *uc)
 +{
-+	int ret;
++	struct snd_soc_dapm_context *dapm = snd_soc_dapm_kcontrol_to_dapm(kc);
++	struct snd_soc_component *comp = snd_soc_dapm_to_component(dapm);
++	struct mtk_sdw *mst = snd_soc_component_get_drvdata(comp);
++	struct soc_enum *e = (struct soc_enum *)kc->private_value;
++	unsigned int item = uc->value.enumerated.item[0];
++	unsigned int pdi, dp, d;
 +
-+	ret = regmap_write_bits(top->regmap, AFE_SDW_TOP_CON_REG_BASE + off,
-+				mask, val);
-+	if (ret)
-+		dev_err(top->dev, "failed to update top con reg 0x%x: %d\n",
-+			off, ret);
-+}
-+
-+static void toppdi_updatel(struct mtk_sdw_top *top, u32 off, u32 mask, u32 val)
-+{
-+	int ret;
-+
-+	ret = regmap_write_bits(top->regmap, AFE_SDW_TOP_PDI_REG_BASE + off,
-+				mask, val);
-+	if (ret)
-+		dev_err(top->dev, "failed to update top pdi reg 0x%x: %d\n",
-+			off, ret);
-+}
-+
-+static inline u32 mtk_field_prep(u32 mask, u32 val)
-+{
-+	if (!mask)
-+		return 0;
-+	return (val << __bf_shf(mask)) & mask;
-+}
-+
-+static int mtk_sdw_top_config_select(struct mtk_sdw_top *top, int hw_ver)
-+{
-+	int ver_id;
-+
-+	switch (hw_ver) {
-+	case MTK_SDW_HW_VER_MT8901:
-+	case MTK_SDW_HW_VER_MT8971:
-+		ver_id = MTK_SDW_TOP_VER_0;
-+		break;
-+	default:
-+		dev_err(top->dev, "unsupported  hw-ver %d\n", hw_ver);
++	if (sscanf(kc->id.name, "PDI%u", &pdi) != 1)
 +		return -EINVAL;
-+	}
-+
-+	top->cfg = &mtk_sdw_top_cfgs[ver_id];
-+	dev_info(top->dev, "SoundWire top variant: %s (hw-ver %u)\n",
-+		 top->cfg->name, hw_ver);
-+	return 0;
-+}
-+
-+static void mtk_sdw_top_init_settings(struct mtk_sdw_top *top)
-+{
-+	topcon_updatel(top, SDW_TOP_CON0, SDW_TOP_CON0_GSYNC_DIR_CTRL,
-+		       SDW_TOP_CON0_GSYNC_DIR_CTRL);
-+}
-+
-+static void mtk_sdw_top_configure_delays(struct mtk_sdw_top *top)
-+{
-+	u32 val = 0;
-+	u32 mask;
-+	const struct mtk_sdw_top_reg *top_reg = &top->cfg->reg;
-+
-+	mask = top_reg->tzd_delay_sel | top_reg->tzd_inverse |
-+		top_reg->tzd_delay_en;
-+	if (top->tzd_inverse)
-+		val |= top_reg->tzd_inverse;
-+	if (top->tzd_delay) {
-+		val |= mtk_field_prep(top_reg->tzd_delay_sel,
-+				      top->tzd_delay - 1);
-+		val |= top_reg->tzd_delay_en;
-+	}
-+	topcon_updatel(top, top_reg->tzd_delay_reg, mask, val);
-+
-+	val = 0;
-+	mask = top_reg->phy_delay_sel | top_reg->phy_double_delay_sel;
-+	val |= mtk_field_prep(top_reg->phy_delay_sel, top->phy_delay);
-+	val |= mtk_field_prep(top_reg->phy_double_delay_sel,
-+			   top->phy_double_delay);
-+
-+	topcon_updatel(top, top_reg->phy_delay_reg, mask, val);
-+}
-+
-+int mtk_sdw_top_init(struct mtk_sdw_top *top, struct device *dev,
-+		     struct regmap *regmap, int hw_ver)
-+{
-+	int ret;
-+
-+	top->dev = dev;
-+	top->regmap = regmap;
-+	mutex_init(&top->group_lock);
-+
-+	ret = mtk_sdw_top_config_select(top, hw_ver);
-+	if (ret)
-+		return ret;
-+
-+	mtk_sdw_top_init_settings(top);
-+	mtk_sdw_top_configure_delays(top);
-+
-+	return 0;
-+}
-+
-+void mtk_sdw_top_configure_pdi(struct mtk_sdw_top *top, u32 pdi,
-+			       struct mtk_sdw_top_pdi_params *param)
-+{
-+	u32 val = 0;
-+	u32 mask = 0;
-+
-+	mask |= SDW_TOP_PDI_GROUP_SYNC;
-+
-+	val |= FIELD_PREP(SDW_TOP_PDI_SLAVE_MODE, param->slave_mode);
-+	mask |= SDW_TOP_PDI_SLAVE_MODE;
-+
-+	val |= FIELD_PREP(SDW_TOP_PDI_BRA_SLAVE, param->bra_slave);
-+	mask |= SDW_TOP_PDI_BRA_SLAVE;
-+
-+	val |= FIELD_PREP(SDW_TOP_PDI_BRA_EOP, param->bra_eop);
-+	mask |= SDW_TOP_PDI_BRA_EOP;
-+
-+	val |= FIELD_PREP(SDW_TOP_PDI_BRA_MODE, param->bra_mode);
-+	mask |= SDW_TOP_PDI_BRA_MODE;
-+
-+	val |= FIELD_PREP(SDW_TOP_PDI_DMIC_1XEN, param->dmic_1xen);
-+	mask |= SDW_TOP_PDI_DMIC_1XEN;
-+
-+	val |= FIELD_PREP(SDW_TOP_PDI_PDM_ONE_WIRE, param->pdm_one_wire);
-+	mask |= SDW_TOP_PDI_PDM_ONE_WIRE;
-+
-+	val |= FIELD_PREP(SDW_TOP_PDI_PDM_MODE, param->pdm_mode);
-+	mask |= SDW_TOP_PDI_PDM_MODE;
-+
-+	val |= FIELD_PREP(SDW_TOP_PDI_HD_SEL, param->hd_sel);
-+	mask |= SDW_TOP_PDI_HD_SEL;
-+
-+	val |= FIELD_PREP(SDW_TOP_PDI_CLOCK, param->clock);
-+	mask |= SDW_TOP_PDI_CLOCK;
-+
-+	val |= FIELD_PREP(SDW_TOP_PDI_PDM2PCM, param->pdm2pcm);
-+	mask |= SDW_TOP_PDI_PDM2PCM;
-+
-+	val |= FIELD_PREP(SDW_TOP_PDI_IP_SEL, param->sdw_ip_sel);
-+	mask |= SDW_TOP_PDI_IP_SEL;
-+
-+	val |= FIELD_PREP(SDW_TOP_PDI_DOMAIN, param->domain);
-+	mask |= SDW_TOP_PDI_DOMAIN;
-+
-+	val |= FIELD_PREP(SDW_TOP_PDI_FS, param->fs);
-+	mask |= SDW_TOP_PDI_FS;
-+
-+	toppdi_updatel(top, SDW_TOP_PDIN_CON0(pdi), mask, val);
-+}
-+
-+static void mtk_sdw_top_enable_pdi_engen(struct mtk_sdw_top *top, u32 pdi,
-+					 bool enable)
-+{
-+	toppdi_updatel(top, SDW_TOP_PDIN_CON0(pdi), SDW_TOP_PDI_EN,
-+		       enable ? SDW_TOP_PDI_EN : 0);
-+}
-+
-+static void mtk_sdw_top_enable_group_sync(struct mtk_sdw_top *top, u32 pdi,
-+					  bool enable)
-+{
-+	toppdi_updatel(top, SDW_TOP_PDIN_CON0(pdi), SDW_TOP_PDI_GROUP_SYNC_ON,
-+		       enable ? SDW_TOP_PDI_GROUP_SYNC_ON : 0);
-+}
-+
-+static void mtk_sdw_top_config_group_sync(struct mtk_sdw_top *top, u32 pdi,
-+					  u32 group)
-+{
-+	toppdi_updatel(top, SDW_TOP_PDIN_CON0(pdi), SDW_TOP_PDI_GROUP_SYNC,
-+		       FIELD_PREP(SDW_TOP_PDI_GROUP_SYNC, group));
-+}
-+
-+int mtk_sdw_top_group_sync_config_get(struct mtk_sdw_top *top, u8 id, u32 *cfg)
-+{
-+	if (id > MTK_SDW_MAX_GROUP_SYNC)
++	if (pdi >= BITS_PER_TYPE(mst->dp_pdi_mask[0]))
 +		return -EINVAL;
-+	else if (id == GROUP_SYNC_NONE)
-+		*cfg = 0;
-+	else
-+		*cfg = BIT(id - 1);
++	if (item >= e->items)
++		return -EINVAL;
 +
-+	return 0;
++	for (d = 0; d < MTK_SDW_MAX_DP; d++)
++		mst->dp_pdi_mask[d] &= ~BIT(pdi);
++
++	if (item && sscanf(e->texts[item], "DP%u", &dp) == 1 &&
++	    dp < MTK_SDW_MAX_DP)
++		mst->dp_pdi_mask[dp] |= BIT(pdi);
++
++	return snd_soc_dapm_put_enum_double(kc, uc);
 +}
 +
-+int mtk_sdw_top_group_sync_acquire(struct mtk_sdw_top *top, bool is_tx)
++/* Playback: PGA(PDIn) -> DEMUX(PDIn) -> one of DP2..DP6. */
++#define MTK_SDW_PLAYBACK_PDI(pdi) \
++static SOC_ENUM_SINGLE_VIRT_DECL(mtk_sdw_pdi##pdi##_enum, \
++				 mtk_sdw_playback_dp_texts); \
++static const struct snd_kcontrol_new mtk_sdw_pdi##pdi##_demux = \
++	SOC_DAPM_ENUM_EXT("PDI" #pdi " Demux Select", \
++			  mtk_sdw_pdi##pdi##_enum, \
++			  snd_soc_dapm_get_enum_double, \
++			  mtk_sdw_pdi_route_put)
++
++/* Capture: one of DP7..DP15 -> MUX(PDIn) -> PGA(PDIn). */
++#define MTK_SDW_CAPTURE_PDI(pdi) \
++static SOC_ENUM_SINGLE_VIRT_DECL(mtk_sdw_pdi##pdi##_enum, \
++				 mtk_sdw_capture_dp_texts); \
++static const struct snd_kcontrol_new mtk_sdw_pdi##pdi##_mux = \
++	SOC_DAPM_ENUM_EXT("PDI" #pdi " Mux Select", \
++			  mtk_sdw_pdi##pdi##_enum, \
++			  snd_soc_dapm_get_enum_double, \
++			  mtk_sdw_pdi_route_put)
++
++MTK_SDW_PLAYBACK_PDI(2);
++MTK_SDW_PLAYBACK_PDI(3);
++MTK_SDW_PLAYBACK_PDI(4);
++MTK_SDW_PLAYBACK_PDI(5);
++MTK_SDW_PLAYBACK_PDI(6);
++
++MTK_SDW_CAPTURE_PDI(7);
++MTK_SDW_CAPTURE_PDI(8);
++MTK_SDW_CAPTURE_PDI(9);
++MTK_SDW_CAPTURE_PDI(10);
++MTK_SDW_CAPTURE_PDI(11);
++MTK_SDW_CAPTURE_PDI(12);
++MTK_SDW_CAPTURE_PDI(13);
++MTK_SDW_CAPTURE_PDI(14);
++MTK_SDW_CAPTURE_PDI(15);
++
++/* PDI node + its selector. */
++#define MTK_SDW_PDI_PGA(pdi) \
++	SND_SOC_DAPM_PGA("PDI" #pdi, SND_SOC_NOPM, 0, 0, NULL, 0)
++#define MTK_SDW_PLAYBACK_PDI_DEMUX(pdi) \
++	SND_SOC_DAPM_DEMUX("PDI" #pdi " Demux", SND_SOC_NOPM, 0, 0, \
++			   &mtk_sdw_pdi##pdi##_demux)
++#define MTK_SDW_CAPTURE_PDI_MUX(pdi) \
++	SND_SOC_DAPM_MUX("PDI" #pdi " Mux", SND_SOC_NOPM, 0, 0, \
++			 &mtk_sdw_pdi##pdi##_mux)
++
++/* DP node. */
++#define MTK_SDW_DP_WIDGET(dp)						\
++	SND_SOC_DAPM_PGA("DP" #dp, SND_SOC_NOPM, 0, 0, NULL, 0)
++
++static const struct snd_soc_dapm_widget mtk_sdw_dapm_widgets[] = {
++	/* BRA PDIs, no DP connection */
++	SND_SOC_DAPM_PGA("PDI0", SND_SOC_NOPM, 0, 0, NULL, 0),
++	SND_SOC_DAPM_PGA("PDI1", SND_SOC_NOPM, 0, 0, NULL, 0),
++	SND_SOC_DAPM_PGA("PDI16", SND_SOC_NOPM, 0, 0, NULL, 0),
++	SND_SOC_DAPM_PGA("PDI17", SND_SOC_NOPM, 0, 0, NULL, 0),
++
++	/* Playback PDIs + demuxes */
++	MTK_SDW_PDI_PGA(2),  MTK_SDW_PLAYBACK_PDI_DEMUX(2),
++	MTK_SDW_PDI_PGA(3),  MTK_SDW_PLAYBACK_PDI_DEMUX(3),
++	MTK_SDW_PDI_PGA(4),  MTK_SDW_PLAYBACK_PDI_DEMUX(4),
++	MTK_SDW_PDI_PGA(5),  MTK_SDW_PLAYBACK_PDI_DEMUX(5),
++	MTK_SDW_PDI_PGA(6),  MTK_SDW_PLAYBACK_PDI_DEMUX(6),
++	/* Capture PDIs + muxes */
++	MTK_SDW_PDI_PGA(7),  MTK_SDW_CAPTURE_PDI_MUX(7),
++	MTK_SDW_PDI_PGA(8),  MTK_SDW_CAPTURE_PDI_MUX(8),
++	MTK_SDW_PDI_PGA(9),  MTK_SDW_CAPTURE_PDI_MUX(9),
++	MTK_SDW_PDI_PGA(10), MTK_SDW_CAPTURE_PDI_MUX(10),
++	MTK_SDW_PDI_PGA(11), MTK_SDW_CAPTURE_PDI_MUX(11),
++	MTK_SDW_PDI_PGA(12), MTK_SDW_CAPTURE_PDI_MUX(12),
++	MTK_SDW_PDI_PGA(13), MTK_SDW_CAPTURE_PDI_MUX(13),
++	MTK_SDW_PDI_PGA(14), MTK_SDW_CAPTURE_PDI_MUX(14),
++	MTK_SDW_PDI_PGA(15), MTK_SDW_CAPTURE_PDI_MUX(15),
++	/* DP nodes */
++	MTK_SDW_DP_WIDGET(2),  MTK_SDW_DP_WIDGET(3),  MTK_SDW_DP_WIDGET(4),
++	MTK_SDW_DP_WIDGET(5),  MTK_SDW_DP_WIDGET(6),  MTK_SDW_DP_WIDGET(7),
++	MTK_SDW_DP_WIDGET(8),  MTK_SDW_DP_WIDGET(9),  MTK_SDW_DP_WIDGET(10),
++	MTK_SDW_DP_WIDGET(11), MTK_SDW_DP_WIDGET(12), MTK_SDW_DP_WIDGET(13),
++	MTK_SDW_DP_WIDGET(14), MTK_SDW_DP_WIDGET(15),
++};
++
++/*
++ * Playback edge: PDIn -> PDIn Demux -> DPx (active when demux selects "DPx").
++ */
++#define MTK_SDW_PLAYBACK_DEMUX_OUT(pdi, dp) \
++	{ "DP" #dp, "DP" #dp, "PDI" #pdi " Demux" }
++#define MTK_SDW_PLAYBACK_PDI_LINK(pdi) \
++	{ "PDI" #pdi " Demux", NULL, "PDI" #pdi }
++
++/* Capture edge: DPx -> PDIn Mux -> PDIn (active when mux selects "DPx"). */
++#define MTK_SDW_CAPTURE_MUX_IN(pdi, dp) \
++	{ "PDI" #pdi " Mux", "DP" #dp, "DP" #dp }
++#define MTK_SDW_CAPTURE_PDI_LINK(pdi) \
++	{ "PDI" #pdi, NULL, "PDI" #pdi " Mux" }
++
++static const struct snd_soc_dapm_route mtk_sdw_dapm_routes[] = {
++	/* Playback: PDI2..PDI6 -> DP2..DP6 */
++	MTK_SDW_PLAYBACK_PDI_LINK(2),
++	MTK_SDW_PLAYBACK_DEMUX_OUT(2, 2), MTK_SDW_PLAYBACK_DEMUX_OUT(2, 3),
++	MTK_SDW_PLAYBACK_DEMUX_OUT(2, 4), MTK_SDW_PLAYBACK_DEMUX_OUT(2, 5),
++	MTK_SDW_PLAYBACK_DEMUX_OUT(2, 6),
++	MTK_SDW_PLAYBACK_PDI_LINK(3),
++	MTK_SDW_PLAYBACK_DEMUX_OUT(3, 2), MTK_SDW_PLAYBACK_DEMUX_OUT(3, 3),
++	MTK_SDW_PLAYBACK_DEMUX_OUT(3, 4), MTK_SDW_PLAYBACK_DEMUX_OUT(3, 5),
++	MTK_SDW_PLAYBACK_DEMUX_OUT(3, 6),
++	MTK_SDW_PLAYBACK_PDI_LINK(4),
++	MTK_SDW_PLAYBACK_DEMUX_OUT(4, 2), MTK_SDW_PLAYBACK_DEMUX_OUT(4, 3),
++	MTK_SDW_PLAYBACK_DEMUX_OUT(4, 4), MTK_SDW_PLAYBACK_DEMUX_OUT(4, 5),
++	MTK_SDW_PLAYBACK_DEMUX_OUT(4, 6),
++	MTK_SDW_PLAYBACK_PDI_LINK(5),
++	MTK_SDW_PLAYBACK_DEMUX_OUT(5, 2), MTK_SDW_PLAYBACK_DEMUX_OUT(5, 3),
++	MTK_SDW_PLAYBACK_DEMUX_OUT(5, 4), MTK_SDW_PLAYBACK_DEMUX_OUT(5, 5),
++	MTK_SDW_PLAYBACK_DEMUX_OUT(5, 6),
++	MTK_SDW_PLAYBACK_PDI_LINK(6),
++	MTK_SDW_PLAYBACK_DEMUX_OUT(6, 2), MTK_SDW_PLAYBACK_DEMUX_OUT(6, 3),
++	MTK_SDW_PLAYBACK_DEMUX_OUT(6, 4), MTK_SDW_PLAYBACK_DEMUX_OUT(6, 5),
++	MTK_SDW_PLAYBACK_DEMUX_OUT(6, 6),
++	/* Capture: DP7..DP15 -> PDI7..PDI15 */
++	MTK_SDW_CAPTURE_MUX_IN(7, 7), MTK_SDW_CAPTURE_MUX_IN(7, 8),
++	MTK_SDW_CAPTURE_MUX_IN(7, 9), MTK_SDW_CAPTURE_MUX_IN(7, 10),
++	MTK_SDW_CAPTURE_MUX_IN(7, 11), MTK_SDW_CAPTURE_MUX_IN(7, 12),
++	MTK_SDW_CAPTURE_MUX_IN(7, 13), MTK_SDW_CAPTURE_MUX_IN(7, 14),
++	MTK_SDW_CAPTURE_MUX_IN(7, 15),
++	MTK_SDW_CAPTURE_PDI_LINK(7),
++	MTK_SDW_CAPTURE_MUX_IN(8, 7), MTK_SDW_CAPTURE_MUX_IN(8, 8),
++	MTK_SDW_CAPTURE_MUX_IN(8, 9), MTK_SDW_CAPTURE_MUX_IN(8, 10),
++	MTK_SDW_CAPTURE_MUX_IN(8, 11), MTK_SDW_CAPTURE_MUX_IN(8, 12),
++	MTK_SDW_CAPTURE_MUX_IN(8, 13), MTK_SDW_CAPTURE_MUX_IN(8, 14),
++	MTK_SDW_CAPTURE_MUX_IN(8, 15),
++	MTK_SDW_CAPTURE_PDI_LINK(8),
++	MTK_SDW_CAPTURE_MUX_IN(9, 7), MTK_SDW_CAPTURE_MUX_IN(9, 8),
++	MTK_SDW_CAPTURE_MUX_IN(9, 9), MTK_SDW_CAPTURE_MUX_IN(9, 10),
++	MTK_SDW_CAPTURE_MUX_IN(9, 11), MTK_SDW_CAPTURE_MUX_IN(9, 12),
++	MTK_SDW_CAPTURE_MUX_IN(9, 13), MTK_SDW_CAPTURE_MUX_IN(9, 14),
++	MTK_SDW_CAPTURE_MUX_IN(9, 15),
++	MTK_SDW_CAPTURE_PDI_LINK(9),
++	MTK_SDW_CAPTURE_MUX_IN(10, 7), MTK_SDW_CAPTURE_MUX_IN(10, 8),
++	MTK_SDW_CAPTURE_MUX_IN(10, 9), MTK_SDW_CAPTURE_MUX_IN(10, 10),
++	MTK_SDW_CAPTURE_MUX_IN(10, 11), MTK_SDW_CAPTURE_MUX_IN(10, 12),
++	MTK_SDW_CAPTURE_MUX_IN(10, 13), MTK_SDW_CAPTURE_MUX_IN(10, 14),
++	MTK_SDW_CAPTURE_MUX_IN(10, 15),
++	MTK_SDW_CAPTURE_PDI_LINK(10),
++	MTK_SDW_CAPTURE_MUX_IN(11, 7), MTK_SDW_CAPTURE_MUX_IN(11, 8),
++	MTK_SDW_CAPTURE_MUX_IN(11, 9), MTK_SDW_CAPTURE_MUX_IN(11, 10),
++	MTK_SDW_CAPTURE_MUX_IN(11, 11), MTK_SDW_CAPTURE_MUX_IN(11, 12),
++	MTK_SDW_CAPTURE_MUX_IN(11, 13), MTK_SDW_CAPTURE_MUX_IN(11, 14),
++	MTK_SDW_CAPTURE_MUX_IN(11, 15),
++	MTK_SDW_CAPTURE_PDI_LINK(11),
++	MTK_SDW_CAPTURE_MUX_IN(12, 7), MTK_SDW_CAPTURE_MUX_IN(12, 8),
++	MTK_SDW_CAPTURE_MUX_IN(12, 9), MTK_SDW_CAPTURE_MUX_IN(12, 10),
++	MTK_SDW_CAPTURE_MUX_IN(12, 11), MTK_SDW_CAPTURE_MUX_IN(12, 12),
++	MTK_SDW_CAPTURE_MUX_IN(12, 13), MTK_SDW_CAPTURE_MUX_IN(12, 14),
++	MTK_SDW_CAPTURE_MUX_IN(12, 15),
++	MTK_SDW_CAPTURE_PDI_LINK(12),
++	MTK_SDW_CAPTURE_MUX_IN(13, 7), MTK_SDW_CAPTURE_MUX_IN(13, 8),
++	MTK_SDW_CAPTURE_MUX_IN(13, 9), MTK_SDW_CAPTURE_MUX_IN(13, 10),
++	MTK_SDW_CAPTURE_MUX_IN(13, 11), MTK_SDW_CAPTURE_MUX_IN(13, 12),
++	MTK_SDW_CAPTURE_MUX_IN(13, 13), MTK_SDW_CAPTURE_MUX_IN(13, 14),
++	MTK_SDW_CAPTURE_MUX_IN(13, 15),
++	MTK_SDW_CAPTURE_PDI_LINK(13),
++	MTK_SDW_CAPTURE_MUX_IN(14, 7), MTK_SDW_CAPTURE_MUX_IN(14, 8),
++	MTK_SDW_CAPTURE_MUX_IN(14, 9), MTK_SDW_CAPTURE_MUX_IN(14, 10),
++	MTK_SDW_CAPTURE_MUX_IN(14, 11), MTK_SDW_CAPTURE_MUX_IN(14, 12),
++	MTK_SDW_CAPTURE_MUX_IN(14, 13), MTK_SDW_CAPTURE_MUX_IN(14, 14),
++	MTK_SDW_CAPTURE_MUX_IN(14, 15),
++	MTK_SDW_CAPTURE_PDI_LINK(14),
++	MTK_SDW_CAPTURE_MUX_IN(15, 7), MTK_SDW_CAPTURE_MUX_IN(15, 8),
++	MTK_SDW_CAPTURE_MUX_IN(15, 9), MTK_SDW_CAPTURE_MUX_IN(15, 10),
++	MTK_SDW_CAPTURE_MUX_IN(15, 11), MTK_SDW_CAPTURE_MUX_IN(15, 12),
++	MTK_SDW_CAPTURE_MUX_IN(15, 13), MTK_SDW_CAPTURE_MUX_IN(15, 14),
++	MTK_SDW_CAPTURE_MUX_IN(15, 15),
++	MTK_SDW_CAPTURE_PDI_LINK(15),
++};
++
++static int mtk_sdw_add_dai_routes(struct snd_soc_component *comp)
 +{
-+	u8 min_id = is_tx ? TOP_GROUP_SYNC_TX_MIN_ID : TOP_GROUP_SYNC_RX_MIN_ID;
-+	u8 max_id = is_tx ? TOP_GROUP_SYNC_TX_MAX_ID : TOP_GROUP_SYNC_RX_MAX_ID;
-+	int best = -1;
-+	int best_refcnt = INT_MAX;
-+	int i, idx;
++	struct mtk_sdw *mst = snd_soc_component_get_drvdata(comp);
++	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(comp);
++	int i, p, ret;
 +
-+	guard(mutex)(&top->group_lock);
++	for (i = 0; i < mst->num_links; i++) {
++		struct mtk_sdw_link *link = &mst->links[i];
++		int offset;
 +
-+	for (i = 0; i < MTK_SDW_MAX_GROUP_SYNC; i++) {
-+		idx = is_tx ? i : (MTK_SDW_MAX_GROUP_SYNC - 1 - i);
-+
-+		if (idx < min_id - 1 || idx > max_id - 1)
++		if (!mtk_sdw_link_enabled(mst, i))
 +			continue;
-+		if (top->group_refcnt[idx] < best_refcnt) {
-+			best = idx;
-+			best_refcnt = top->group_refcnt[idx];
++
++		offset = 0;
++		for (p = 0; p < link->src_num; p++, offset++) {
++			char dai[32], dp[8];
++			struct snd_soc_dapm_route r = { dai, NULL, dp };
++
++			snprintf(dai, sizeof(dai), "SDW%d_Playback%u",
++				 link->ip_idx, offset);
++			snprintf(dp, sizeof(dp), "DP%u", link->src_base + p);
++			ret = snd_soc_dapm_add_routes(dapm, &r, 1);
++			if (ret)
++				return ret;
++		}
++
++		offset = 0;
++		for (p = 0; p < link->sink_num; p++, offset++) {
++			char dai[32], dp[8];
++			struct snd_soc_dapm_route r = { dp, NULL, dai };
++
++			snprintf(dai, sizeof(dai), "SDW%d_Capture%u",
++				 link->ip_idx, offset);
++			snprintf(dp, sizeof(dp), "DP%u", link->sink_base + p);
++			ret = snd_soc_dapm_add_routes(dapm, &r, 1);
++			if (ret)
++				return ret;
 +		}
 +	}
-+	if (best < 0)
-+		return -EINVAL;
-+
-+	top->group_refcnt[best]++;
-+	return best + 1;        /* 1-based id */
-+}
-+
-+void mtk_sdw_top_group_sync_release(struct mtk_sdw_top *top, u8 id)
-+{
-+	if (id == 0 || id > MTK_SDW_MAX_GROUP_SYNC)
-+		return;
-+
-+	guard(mutex)(&top->group_lock);
-+
-+	if (top->group_refcnt[id - 1] <= 0) {
-+		dev_err(top->dev, "unexpected refcnt %d\n",
-+			top->group_refcnt[id - 1]);
-+		return;
-+	}
-+	top->group_refcnt[id - 1]--;
-+}
-+
-+int mtk_sdw_top_enable_stream(struct mtk_sdw_top *top,
-+			      const struct mtk_sdw_top_stream *stream,
-+			      const struct mtk_sdw_top_pdi_params *params,
-+			      const struct mtk_sdw_pdi_params *pdi,
-+			      unsigned int pdi_count)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < pdi_count; i++)
-+		mtk_sdw_top_enable_pdi_engen(top, pdi[i].pdi_num, true);
-+
-+	if (stream->need_enable_delay)
-+		usleep_range(1000, 1100);
-+
-+	if (stream->use_group_sync) {
-+		for (i = 0; i < pdi_count; i++)
-+			mtk_sdw_top_config_group_sync(top, pdi[i].pdi_num,
-+						      params[i].group_sync);
-+		for (i = 0; i < pdi_count; i++)
-+			mtk_sdw_top_enable_group_sync(top, pdi[i].pdi_num,
-+						      true);
-+	}
 +
 +	return 0;
 +}
 +
-+int mtk_sdw_top_disable_stream(struct mtk_sdw_top *top,
-+			       const struct mtk_sdw_top_stream *stream,
-+			       const struct mtk_sdw_pdi_params *pdi,
-+			       unsigned int pdi_count)
++static int mtk_sdw_component_probe(struct snd_soc_component *comp)
 +{
-+	unsigned int i;
++	return mtk_sdw_add_dai_routes(comp);
++}
 +
-+	for (i = 0; i < pdi_count; i++)
-+		mtk_sdw_top_enable_pdi_engen(top, pdi[i].pdi_num, false);
++static const struct snd_soc_component_driver mtk_sdw_component = {
++	.name             = "mtk-soundwire",
++	.probe            = mtk_sdw_component_probe,
++	.dapm_widgets     = mtk_sdw_dapm_widgets,
++	.num_dapm_widgets = ARRAY_SIZE(mtk_sdw_dapm_widgets),
++	.dapm_routes      = mtk_sdw_dapm_routes,
++	.num_dapm_routes  = ARRAY_SIZE(mtk_sdw_dapm_routes),
++};
 +
-+	if (stream->use_group_sync) {
-+		for (i = 0; i < pdi_count; i++)
-+			mtk_sdw_top_enable_group_sync(top, pdi[i].pdi_num,
-+						      false);
++static int mtk_sdw_init_dai(struct mtk_sdw *mst, struct snd_soc_dai_driver *drv,
++			    int idx, struct mtk_sdw_link *link,
++			    unsigned int port, int offset, bool playback)
++{
++	struct snd_soc_pcm_stream *stream;
 +
-+		for (i = 0; i < pdi_count; i++)
-+			mtk_sdw_top_config_group_sync(top, pdi[i].pdi_num, 0);
++	drv->id   = idx;
++	drv->ops  = &mtk_sdw_dai_ops;
++
++	if (playback) {
++		drv->name = devm_kasprintf(mst->dev, GFP_KERNEL,
++					   "SDW%d_Playback%u",
++					   link->ip_idx, offset);
++		if (!drv->name)
++			return -ENOMEM;
++
++		stream = &drv->playback;
++	} else {
++		drv->name = devm_kasprintf(mst->dev, GFP_KERNEL,
++					   "SDW%d_Capture%u",
++					   link->ip_idx, offset);
++		if (!drv->name)
++			return -ENOMEM;
++
++		stream = &drv->capture;
 +	}
++
++	stream->channels_min = 1;
++	stream->channels_max = 8;
++	stream->rates = SNDRV_PCM_RATE_8000_384000;
++	stream->formats = SNDRV_PCM_FMTBIT_S16_LE |
++			  SNDRV_PCM_FMTBIT_S24_LE |
++			  SNDRV_PCM_FMTBIT_S32_LE;
++
++	stream->stream_name = drv->name;
++
++	mst->dais[idx].link      = link;
++	mst->dais[idx].port_num  = port;
 +
 +	return 0;
 +}
-diff --git a/drivers/soundwire/mediatek/mtk-sdw-top.h b/drivers/soundwire/mediatek/mtk-sdw-top.h
-new file mode 100644
-index 000000000000..477cbb00fe0c
---- /dev/null
-+++ b/drivers/soundwire/mediatek/mtk-sdw-top.h
-@@ -0,0 +1,137 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * MediaTek SoundWire master - top control.
-+ *
-+ * Copyright (c) 2026 MediaTek Inc.
-+ * Author: Trevor Wu <trevor.wu@mediatek.com>
-+ */
-+#ifndef __MTK_SDW_TOP_H
-+#define __MTK_SDW_TOP_H
 +
-+#include <linux/bits.h>
-+#include <linux/mutex.h>
-+#include <linux/types.h>
-+#include "mtk-sdw-core.h"
++static int mtk_sdw_register_dais(struct mtk_sdw *mst)
++{
++	struct snd_soc_dai_driver *drvs;
++	struct device *dev = mst->dev;
++	int i, p, idx = 0, num = 0, ret;
 +
-+struct device;
-+struct regmap;
++	for (i = 0; i < mst->num_links; i++) {
++		if (!mtk_sdw_link_enabled(mst, i))
++			continue;
++		num += mst->links[i].src_num + mst->links[i].sink_num;
++	}
++	if (!num)
++		return dev_err_probe(dev, -EINVAL, "no data ports allocated\n");
 +
-+#define MTK_SDW_MAX_GROUP_SYNC  4
++	mst->dais = devm_kcalloc(dev, num, sizeof(*mst->dais), GFP_KERNEL);
++	if (!mst->dais)
++		return -ENOMEM;
 +
-+enum mtk_sdw_group_sync_sel {
-+	GROUP_SYNC_NONE = 0,
-+	GROUP_1_SYNC,
-+	GROUP_2_SYNC,
-+	GROUP_3_SYNC,
-+	GROUP_4_SYNC,
-+};
++	drvs      = devm_kcalloc(dev, num, sizeof(*drvs), GFP_KERNEL);
++	if (!drvs)
++		return -ENOMEM;
 +
-+enum mtk_sdw_top_ver {
-+	MTK_SDW_TOP_VER_0 = 0,
-+	MTK_SDW_TOP_VER_MAX,
-+};
++	for (i = 0; i < mst->num_links; i++) {
++		struct mtk_sdw_link *link = &mst->links[i];
++		int offset;
 +
-+/* SoundWire top blocks inside the AFE register space */
-+#define AFE_SDW_TOP_PDI_REG_BASE          0x9000
-+#define AFE_SDW_TOP_CON_REG_BASE          0x9048
++		if (!mtk_sdw_link_enabled(mst, i))
++			continue;
 +
-+/* ---- SoundWire top registers (offsets that DON'T vary stay as #defines) ----
-+ */
-+#define SDW_TOP_PDIN_CON0(n)              ((n) * 4)   /* rel. top_pdi */
-+#define SDW_TOP_PDI_EN                    BIT(0)
-+#define SDW_TOP_PDI_FS                    GENMASK(5, 1)
-+#define SDW_TOP_PDI_DOMAIN                GENMASK(8, 6)
-+#define SDW_TOP_PDI_IP_SEL                BIT(9)
-+#define SDW_TOP_PDI_PDM2PCM               BIT(10)
-+#define SDW_TOP_PDI_CLOCK                 BIT(11)
-+#define SDW_TOP_PDI_HD_SEL                BIT(12)
-+#define SDW_TOP_PDI_PDM_MODE              BIT(13)
-+#define SDW_TOP_PDI_PDM_ONE_WIRE          BIT(14)
-+#define SDW_TOP_PDI_DMIC_1XEN             BIT(16)
-+#define SDW_TOP_PDI_BRA_MODE              BIT(17)
-+#define SDW_TOP_PDI_BRA_EOP               BIT(18)
-+#define SDW_TOP_PDI_BRA_SLAVE             BIT(19)
-+#define SDW_TOP_PDI_SLAVE_MODE            GENMASK(21, 20)
-+#define SDW_TOP_PDI_GROUP_SYNC_ON         BIT(22)
-+#define SDW_TOP_PDI_GROUP_SYNC            GENMASK(26, 23)
++		offset = 0;
++		/* Source ports -> playback DAIs */
++		for (p = 0; p < link->src_num; p++, idx++, offset++) {
++			ret = mtk_sdw_init_dai(mst, &drvs[idx], idx, link,
++					       link->src_base + p, offset,
++					       true);
++			if (ret)
++				return ret;
++		}
 +
-+#define SDW_TOP_CON0                      0x0000      /* rel. top_con */
-+#define SDW_TOP_CON0_GSYNC_DIR_CTRL       BIT(7)
++		offset = 0;
++		/* Sink ports -> capture DAIs */
++		for (p = 0; p < link->sink_num; p++, idx++, offset++) {
++			ret = mtk_sdw_init_dai(mst, &drvs[idx], idx, link,
++					       link->sink_base + p, offset,
++					       false);
++			if (ret)
++				return ret;
++		}
++	}
++	mst->num_dais = num;
 +
-+#define SDW_TOP_CON1                      0x0004
++	return devm_snd_soc_register_component(dev, &mtk_sdw_component, drvs,
++					       num);
++}
 +
-+#define TOP_GROUP_SYNC_TX_MIN_ID      1
-+#define TOP_GROUP_SYNC_TX_MAX_ID      2
-+#define TOP_GROUP_SYNC_RX_MIN_ID      1
-+#define TOP_GROUP_SYNC_RX_MAX_ID      4
-+
-+struct mtk_sdw_top_pdi_params {
-+	u32 group_sync;
-+	u32 slave_mode;
-+	u32 bra_slave;
-+	u32 bra_eop;
-+	u32 bra_mode;
-+	u32 dmic_1xen;
-+	u32 pdm_one_wire;
-+	u32 pdm_mode;
-+	u32 hd_sel;
-+	u32 clock;
-+	u32 pdm2pcm;
-+	u32 sdw_ip_sel;
-+	u32 domain;
-+	u32 fs;
-+};
-+
-+/* top control state of one stream, kept per DAI */
-+struct mtk_sdw_top_stream {
-+	unsigned int group_sync_id;
-+	bool use_group_sync;
-+	bool need_enable_delay;
-+};
-+
-+struct mtk_sdw_top_reg {
-+	u32 tzd_delay_reg;
-+	u32 tzd_delay_sel;
-+	u32 tzd_inverse;
-+	u32 tzd_delay_en;
-+	u32 phy_delay_reg;
-+	u32 phy_delay_sel;
-+	u32 phy_double_delay_sel;
-+};
-+
-+struct mtk_sdw_top_cfg {
-+	const char *name;
-+	struct mtk_sdw_top_reg reg;
-+};
-+
-+struct mtk_sdw_top {
-+	struct device *dev;
-+	struct regmap *regmap;
-+	const struct mtk_sdw_top_cfg *cfg;
-+	/* group_lock: serializes group_refcnt[] group-sync allocation */
-+	struct mutex group_lock;
-+	int group_refcnt[MTK_SDW_MAX_GROUP_SYNC];
-+	u32 tzd_delay;
-+	bool tzd_inverse;
-+	u32 phy_delay;
-+	u32 phy_double_delay;
-+};
-+
-+int mtk_sdw_top_init(struct mtk_sdw_top *top, struct device *dev,
-+		     struct regmap *regmap, int hw_ver);
-+void mtk_sdw_top_configure_pdi(struct mtk_sdw_top *top, u32 pdi,
-+			       struct mtk_sdw_top_pdi_params *param);
-+int mtk_sdw_top_group_sync_config_get(struct mtk_sdw_top *top, u8 id, u32 *cfg);
-+int mtk_sdw_top_group_sync_acquire(struct mtk_sdw_top *top, bool is_tx);
-+void mtk_sdw_top_group_sync_release(struct mtk_sdw_top *top, u8 id);
-+int mtk_sdw_top_enable_stream(struct mtk_sdw_top *top,
-+			      const struct mtk_sdw_top_stream *stream,
-+			      const struct mtk_sdw_top_pdi_params *params,
-+			      const struct mtk_sdw_pdi_params *pdi,
-+			      unsigned int pdi_count);
-+int mtk_sdw_top_disable_stream(struct mtk_sdw_top *top,
-+			       const struct mtk_sdw_top_stream *stream,
-+			       const struct mtk_sdw_pdi_params *pdi,
-+			       unsigned int pdi_count);
-+
-+#endif /* __MTK_SDW_TOP_H */
+ /* =======================================================================
+  * Per-IP bring-up
+  * =======================================================================
 -- 
 2.45.2
 
