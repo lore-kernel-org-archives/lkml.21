@@ -1,55 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998515;
-	b=Koq5+GPbIKx8R7qsq3LRnH9PTL8QU3Q0HM6Gkd2YgXErA6MK94/2gLNAx4lB5qVf4hTB
-	 5tfUbhUFHHSS1h0C/fT1jlmoYlQ8AJKkiSrMWPsHuFQDDDAZEIuupBAFUbuqPkf4Q2z/Y
-	 EaBPbcX2yXscSyC8SzHQNIyyWPL0CcVux0c02vhrgB08r/0f/1/Z9oF6Xr6cwTM2TZbrW
-	 nBGbrmwOdkJYdwwsFtVRxhz6HGh3ckqCXvt91zAAo2++vXS/U8n3aZDBG90KU06Qr12oD
-	 uDFyYZ5mpS+5tD4Os5YDbk/vPR9jaNwfqAsQ4nyDN6ie3Ul86SHmCNIwewIxbP2t0YA==
+	t=1796998544;
+	b=k0WWJicdi0YrhBRJ/VKrIxu3K9G8znpe4py396Sv1ly63na3qxoQMARdZS6o68dG0Fbp
+	 LrWlSuAe+Nq5UIrqgU3CpQdaHQq5rzv2XcUMRFcHyPM1VaTS1wRVd7VCyfiEcVJHgijkN
+	 AQf+pcWVS5WGF2LxjtqUhdpWA5ebZnR0J260KNnWCpoz2APyZ26L8gcUizfeBcY843WTa
+	 bcVivUvFYZrGSOPTi3xlJCBds8zVNjP8kEQERTb7G/HxJLA2KBssUOMNtIaXBSEX2IFAB
+	 mzOyTkyrTxfQF24YP/YdVocVn8F/WvIfY62sXbmQdBGv7d73oQ2pke1+kOYZ2fkxvOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998515;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=rZ44A77/9RUhMUS07lu3s5XJYY97CzhISg+IzGrkg/g=;
-	b=15BAPjb9Hb2if30Ut/8oRirc+R7IF8qBCPlTzhZDdpjzFdGgW/rlG3Co6MgqHDgVswVD
-	 iGcnofmuEcfdaK0uSFF0r25+ezdzR5NvOL0FAhfUREZo+e8HtNr2WXHtSXSHTkwNkAaci
-	 q8WMg9z/cl8S+kEDVMnQJaI1ztVAiIs1/G3+J7oW9tmZR2Z30/niUgOz6lcVVDM/H06Ot
-	 MV/WT2MAsdbpu/YrgFrtlz24YRdnbVbaLqd3O1xnQt62BEeU2xS3SLB05AVT6TUB8r1N6
-	 7hvCiA5IiS7Zh+DG+mPceHdqBp+pRaQlXMGbtwBaEsQ3S1Ew0AVQeOstKJCSjBUDexg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998544;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=eoE52hfLJUfqzp5q2aC/6LvlIwuEKFMbW37slwZvM7c=;
+	b=DvIQjm4WT07LqCodtn3ehAi6KiOS9CHIyoTmEacYtuBZoBPSeL7uwPu6aZrXqXk4l90D
+	 OGSxHpjCVKanoazrhbd+D8ePkBt0qbs/vImWDNqL59pEDqpzkTFoXbvzyIG+YwnJ3K0/p
+	 iIhBR6ZlLslPs2rVUbjvNdlEsbWhHj1mNkFVj4lEwVl4F6hJdMvikwy8Rl0KKFwoxCtfS
+	 hZ3AL+YwiFg1/4yvZwjmqOxS4wFvE6PJD5f+a3IH4oyp9DwSDYLXqQhqkzmfNz0VSZUBJ
+	 KqEjaqxXQtEvM6SZXlGrP5XIAhTV/MzFDuWMvr0zdDPamQ1yDZYpz60s7yWjMx0d+aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJrdm7xD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="eQg/Y1DI";
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C69606A33C
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:15:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B20F606A31A;
+	Fri, 11 Dec 2026 14:15:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B20F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJrdm7xD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E1481F00A04
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:15:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796998515;
-	bh=rZ44A77/9RUhMUS07lu3s5XJYY97CzhISg+IzGrkg/g=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=oJrdm7xDo0GCOrW7zLHyXWfaV8pXbRdhiNhOSMvEbSH9JtZZy700nNeepnMiZmKfr
-	 nN/tG29IFQle5xq+rZTj4Q7LMpZj2WS6b6Z9HbEPWzwqnaz08E9TyzzaxOMUD/D8bG
-	 0Mx8K9yrfEO5t5vbum0JXEYHSLiCloxFv6Z+kD4oHeBUWnxdxUqC9iPGbkKcKRXNKm
-	 HCAzUeywhFwPvW78hcpmbEvUIkRbFRQ4MiR3/AtAI3OqeUQQDC2l9++EkJSEluNsMI
-	 0pg0u9Rzwonytt7GLljjtF/8c0+VoKYUWkzz25jbfraGfnzJw+zWVvdcnaoKhFzsk/
-	 JgdpilAoZz89w==
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5be3cff0f6cso829733e87.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:15:15 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGTNFKREDuumRTIZ8zXEymPIhHTHQLqhbVkdRlzmtQgZgFnz2gXFDbzOdD1rSWvE0ypcR69cbobt3JothQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHiHL2kThIwSp4uFct4Ui5xjf+iwzIAFdUGmbPdO1U8B6kyl01b
-	G15BYV8oXuqBZrgtbL1s4ZECFQxtdhCp6Qkmjdch91thE1KcsGKswrJeVRcU5/cVUnR7AJd6ar5
-	3C2Q93uKq4iHUjFgJ3bSJPMIkDS9nNps=
-X-Received: by 2002:a05:6512:6ca:b0:5bf:c239:71ad with SMTP id
- 2adb3069b0e04-5c50552aecfmr682880e87.38.1796998514453; Fri, 11 Dec 2026
- 06:15:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eQg/Y1DI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796998544; x=1828534544;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=HKO4KaPxvfLUr3CG5Oc2dBF0hLE8HGrm+2wb04huDJA=;
+  b=eQg/Y1DIq6oE4wgTK8ovvl6SSI3agZyFyPJpSOmoH4uLkAxoudFBfZzP
+   4EfJteF2ck90i5cclVxQqubLju/ycEHM5sN4I/4pTNc0kxPeoS+ZTxgkt
+   /9N02va6vgdVjeEyZv3YMwP/o/7tOjhvJ/fjlk/CbKKmNSb19zN68dTDs
+   LPfdjw8lLDoA4n2w4i2gFj072UYFQTSdeFWP1I3HCi5AqSngA+XdZ2iDz
+   +mCwhhBtv7M42ZOmthLJPdpJH27fKIQSBOVXzFVZRkGdq7rxftBlNWVhg
+   py9OABBkZZWMe3F/aff7QGpKXpB+1FCfNPBwZLqpIbFx6GC4hSu4stXvi
+   Q==;
+X-CSE-ConnectionGUID: h3zNK4eMSM28IC10sEy+iQ==
+X-CSE-MsgGUID: yQyKNeMOQQyvlU7v4h9fkg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="440666"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="440666"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 06:15:43 -0800
+X-CSE-ConnectionGUID: vGvos/9fSeCnfbc2kYR+/g==
+X-CSE-MsgGUID: 82BEa9ROSOq4qApD/F/LRQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="15657297"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.215])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 06:15:36 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Fri, 11 Dec 2026 16:15:31 +0200 (EET)
+To: Ehab Ababneh <ehab.ababneh@intel.com>
+cc: Hans de Goede <hansg@kernel.org>, tony.luck@intel.com, 
+    ashok.raj.linux@gmail.com, platform-driver-x86@vger.kernel.org, 
+    LKML <linux-kernel@vger.kernel.org>, tglx@kernel.org, mingo@redhat.com, 
+    bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com, 
+    rostedt@goodmis.org, mhiramat@kernel.org, mathieu.desnoyers@efficios.com, 
+    linux-trace-kernel@vger.kernel.org, peterz@infradead.org, 
+    sathyanarayanan.kuppuswamy@linux.intel.com
+Subject: Re: [PATCH v3 13/17] platform/x86/intel/ifs: Add additional details
+ sysfs interface
+In-Reply-To: <20261120175658.1147030-14-ehab.ababneh@intel.com>
+Message-ID: <4a048f02-9efc-6cf4-c379-d89a226c9519@linux.intel.com>
+References: <20261120175658.1147030-1-ehab.ababneh@intel.com> <20261120175658.1147030-14-ehab.ababneh@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,43 +84,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-stm32mp21-sdmmc-remap-v3-0-025f882cf760@foss.st.com> <20261210-stm32mp21-sdmmc-remap-v3-2-025f882cf760@foss.st.com>
-In-Reply-To: <20261210-stm32mp21-sdmmc-remap-v3-2-025f882cf760@foss.st.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 11 Dec 2026 15:15:01 +0100
-X-Gmail-Original-Message-ID: <CAD++jLnHHj4QeE5BDwc_ti+5haV86mWv_EreDXRKfCi6rCww8Q@mail.gmail.com>
-X-Gm-Features: Aa3M54oNBgXLAe1nWBeR_fRAlwtdsorpZCv1N5PY8YcK_U3tS_UsMSi008Vao_M
-Message-ID: <CAD++jLnHHj4QeE5BDwc_ti+5haV86mWv_EreDXRKfCi6rCww8Q@mail.gmail.com>
-Subject: Re: [PATCH v3 2/7] dt-bindings: mmc: arm,pl18x: Require the
- peripheral ID on STM32MP
-To: Christophe Kerello <christophe.kerello@foss.st.com>
-Cc: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Russell King <linux@armlinux.org.uk>, linux-mmc@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-stm32@st-md-mailman.stormreply.com, 
-	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
 
-On Thu, Dec 10, 2026 at 5:43=E2=80=AFPM Christophe Kerello
-<christophe.kerello@foss.st.com> wrote:
+On Fri, 20 Nov 2026, Ehab Ababneh wrote:
 
-> Without arm,primecell-periphid, AMBA tries to read the peripheral ID
-> from the controller register window. STM32MP1 and STM32MP2 need the ID
-> to be supplied explicitly. Require it for their SDMMC compatibles.
->
-> Signed-off-by: Christophe Kerello <christophe.kerello@foss.st.com>
+> From: Jithu Joseph <jithu.joseph@intel.com>
+> 
+> The MSR_LAST_SAF_WP register provides information about the core when
+> the last WRMSR(ACTIVATE_SCAN) was executed. It is available only if
+> enumerated in bits [10:9] of MSR_INTEGRITY_CAPABILITIES.
+> 
+> Add a new sysfs interface, addnl_details_list, to the user space to
+> provide additional details about the last In-Field Scan testing.
+> 
+> Signed-off-by: Jithu Joseph <jithu.joseph@intel.com>
+> Signed-off-by: Ehab Ababneh <ehab.ababneh@intel.com>
+> Tested-by: Yi Lai <yi1.lai@intel.com>
+> ---
+>  drivers/platform/x86/intel/ifs/ifs.h     |  2 ++
+>  drivers/platform/x86/intel/ifs/runtest.c |  4 ++++
+>  drivers/platform/x86/intel/ifs/sysfs.c   | 24 ++++++++++++++++++++++++
+>  3 files changed, 30 insertions(+)
+> 
+> diff --git a/drivers/platform/x86/intel/ifs/ifs.h b/drivers/platform/x86/intel/ifs/ifs.h
+> index acf8d8a7b105..10eea2c6b871 100644
+> --- a/drivers/platform/x86/intel/ifs/ifs.h
+> +++ b/drivers/platform/x86/intel/ifs/ifs.h
+> @@ -139,6 +139,7 @@
+>  #define MSR_CHUNKS_AUTHENTICATION_STATUS	0x000002c5
+>  #define MSR_ACTIVATE_SCAN			0x000002c6
+>  #define MSR_SCAN_STATUS				0x000002c7
+> +#define MSR_LAST_SAF_WP				0x000002c9
+>  #define MSR_ARRAY_TRIGGER			0x000002d6
+>  #define MSR_ARRAY_STATUS			0x000002d7
+>  #define MSR_SAF_CTRL				0x000004f0
+> @@ -334,6 +335,7 @@ struct ifs_device {
+>  
+>  struct ifs_test_output {
+>  	u64	test_details;
+> +	u64	addnl_details;
+>  	int	test_result;
+>  };
+>  
+> diff --git a/drivers/platform/x86/intel/ifs/runtest.c b/drivers/platform/x86/intel/ifs/runtest.c
+> index 9022ec55d0a1..041d281b0103 100644
+> --- a/drivers/platform/x86/intel/ifs/runtest.c
+> +++ b/drivers/platform/x86/intel/ifs/runtest.c
+> @@ -190,6 +190,7 @@ static int doscan(void *data)
+>  	struct run_params *params = data;
+>  	union ifs_status status;
+>  	struct ifs_data *ifsd;
+> +	u64 saf_wp = 0;
+>  	int start, stop;
+>  
+>  	ifsd = params->ifsd;
+> @@ -216,9 +217,12 @@ static int doscan(void *data)
+>  	wrmsrq(MSR_ACTIVATE_SCAN, params->activate->data);
+>  	rdmsrq(MSR_SCAN_STATUS, status.data);
+>  
+> +	if (ifsd->generation)
+> +		rdmsrq(MSR_LAST_SAF_WP, saf_wp);
+>  	trace_ifs_status(ifsd->cur_batch, start, stop, status.data);
+>  
+>  	pcpu_scan->test_details = status.data;
+> +	pcpu_scan->addnl_details = saf_wp;
+>  
+>  	return 0;
+>  }
+> diff --git a/drivers/platform/x86/intel/ifs/sysfs.c b/drivers/platform/x86/intel/ifs/sysfs.c
+> index 46a74826606d..917de0efdeef 100644
+> --- a/drivers/platform/x86/intel/ifs/sysfs.c
+> +++ b/drivers/platform/x86/intel/ifs/sysfs.c
+> @@ -190,6 +190,29 @@ static ssize_t cpus_ran_list_show(struct device *dev, struct device_attribute *a
+>  }
+>  
+>  static DEVICE_ATTR_RO(cpus_ran_list);
+> +
+> +static ssize_t addnl_details_list_show(struct device *dev, struct device_attribute *attr, char *buf)
+> +{
+> +	struct ifs_data *ifsd = ifs_get_data(dev);
+> +	struct ifs_test_output *pcpu_state;
+> +	int lcpu, len = 0;
+> +
+> +	for_each_cpu(lcpu, &ifsd->grp_cpumask) {
+> +		pcpu_state = per_cpu_ptr(ifsd->result_ptr, lcpu);
+> +		len += sysfs_emit_at(buf, len, "%s%#llx", (len > 0) ? " " : "",
+> +				     pcpu_state->addnl_details);
+> +	}
+> +
+> +	if (!len)
+> +		return sysfs_emit(buf, "%s\n", "none");
 
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+%s ?
 
-DEJA VU!
+You also seem to not add sysfs.h anywhere in your series, so please add 
+that too in the first patch which adds sysfs related user (I know it's 
+pre-existing problem but lets finally add that inplace).
 
-I feel I have added my review tag on this patch two times already!
-Are you missing my mails?
+It would be good if you would generally take a quick look you've the 
+headers for what you add/use, so that I won't end up finding another 
+missing header from the next version. I usually cannot easily fix them 
+in a complex series on my own while applying.
 
-Pick up review/ACK tags in new iterations please.
+--
+ i.
 
-Yours,
-Linus Walleij
+> +
+> +	len += sysfs_emit_at(buf, len, "\n");
+> +
+> +	return len;
+> +}
+> +
+> +static DEVICE_ATTR_RO(addnl_details_list);
+> +
+>  /* global scan sysfs attributes */
+>  struct attribute *plat_ifs_attrs[] = {
+>  	&dev_attr_details.attr,
+> @@ -200,6 +223,7 @@ struct attribute *plat_ifs_attrs[] = {
+>  	&dev_attr_status_list.attr,
+>  	&dev_attr_details_list.attr,
+>  	&dev_attr_cpus_ran_list.attr,
+> +	&dev_attr_addnl_details_list.attr,
+>  	NULL
+>  };
+>  
+> 
+
+-- 
+ i.
+
