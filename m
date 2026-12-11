@@ -1,70 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796989227;
-	b=WuPz/l+r8A0TP9BMRO/PItMBXwJhgRoKeKINvWyxIP6FB7Chj4HqVYKEGW1GAOwF5TPd
-	 VMv33+QsC65NcdqgCQO7gkoFvmldSIfOV8F6ErRvqK/sS4dFsn+XsMdPEDQdx5hDodjaV
-	 iQ46aP/OeqnW2gP/nhhLlq9RbKAoI63uoHnk88u5h/BEZgVfgUSrYNKRLmctcQK9a6clx
-	 4/mjL9iNCdTemwO7EjqLORBs3039bf2NtopqXBQ07yxESBTppd1fMLcMKSOOcDuNCTBRo
-	 2nMItR14em3wztFiDMB+gkuz8l8mvYJ/RRrhDZNGZPg6+q+CaRL83UqM3DuWpwqfJaw==
+	t=1796989231;
+	b=U8yga10inoMkxAuu00n3sTKML/t5EFNi/1IbNM1FK+SkRFAWaHQw/SqTS34+Ldsovqim
+	 JlRbMwyCetkLHrHTrAqmh6k1Ci0lijJ1gchPY6xErvVTNYeqm8ndDmou0vlYkjLSCs46Y
+	 jb9zLEebocMMArUiQjfU+/qDtRAS87rk7M+JnqG6625+ayJrhiigdmk/LTBTJG6oUOS7M
+	 Srryrrhe+kqCAT2v/mFesX5z79T1ZcyF6SGSt1nk0jgOd1WR13WsqiYHeSGheeXuLq++v
+	 MyrgB8GPxIkDqnvteSjzL2qiDLq6LLNB/g8wmaIs/cMjv77UHpyevTOCs8g8i5u7Q1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989227;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989231;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=dLO0yerDbN5VwvG5tL8+k2zlgW9DpwHKXAIm519k788=;
-	b=jAcFDLrE7BN7CIlLYgPJSiISWdVDsRzJRXgD6SUxXn2+de8QOOMyzCmad9MAcSA0BziC
-	 u6C01x6k6ZMI5pjKhpK1AXySe94QOyaNQA4CtSS5tLb3ucmJTTC+K80aImU6UvQ328Kkl
-	 FWaIWfGr4bsrldzAAEaN22n7yTFPHQTgSXHQfq4vq/KIKghPEtUaXUAKR49w56Gp6eWyn
-	 QTHeJ4fBn8mDeLeQUZ+blxxy8gCZ+PX87H3HO1srhdSSt98qzOhw4e0Cwq/16Y33WN1x4
-	 cxWt2zK4Qy1Dq9bx+mQ7MJUry/ICeksvhNe5I45Q+NbQmUuiTTU2XOFwWfHcz3VtDBA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=gou2BAQIr9VSnfBXZn4Yx6W53Z0DNEdu5jS+BwhYpzo=;
+	b=rz1ZbWxwnP/U5+MQCHHfZ/fv5plYPb1r9b9kKJkfknCbqqdXXLHOENCF9Q69L4ecujis
+	 fqUwbXQduvoq9ylK7slXqqP1aTvs2XOGD0ETUZABG+N1KVJ40cIUqmHMZA6PwR8bV8P9A
+	 zG2gVrym98hH2rmrE/cMDuqfKo4psK8hLLVBAI7lQSh1LwtXdUZG9vWr4vZlvGR71p5xb
+	 MqQ8yCUbokQ3IcvUiHSkjlkCTBPnJ2znmCbgNVHoSXY2vYNrQ+j13FGzYGvItkMX15zPG
+	 8QAE6Fh04KacId/NoQJp+iy0nQ+Ct09yWz1K1AabEvlwF/wTu4tI5VjHMwr5s1virkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WMwVHlje;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IC/3MWVK";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07E02606A31D;
-	Fri, 11 Dec 2026 11:40:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4D74606A31D;
+	Fri, 11 Dec 2026 11:40:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WMwVHlje
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FBAC1F0092B;
-	Fri, 11 Dec 2026 11:40:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IC/3MWVK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03DDF1F00A11;
+	Fri, 11 Dec 2026 11:40:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796989226;
-	bh=dLO0yerDbN5VwvG5tL8+k2zlgW9DpwHKXAIm519k788=;
-	h=From:To:Cc:Subject:Date;
-	b=WMwVHljegQnouDi8ZKYogVt4ajn/jCTufIAaCITeuSGrVOzdcpieveCgevE47CAoU
-	 ZaWX2atYk3pfGssX4Rxjci1HcOQ2w3wh6fetXB6v2++pLI56xAkPx7dmkAINvgqVmE
-	 X92fKlhgnuxvu2sI/TGPqJfxgwJdAZRR7XdMA7kRMV3npxRSk4/Wb/bfQJBWrC0D5z
-	 DhYHJDUS4ECsStiml57EJUS3FTbx3hvF1+tJPutOEwFrvO0AaA8nvdUw8j57XIO/+e
-	 JGkdxeGoUHpsjNQ5gCndOLJIlqbn2zRGrim6T3BGJBYiSxxu5h0JbgcSBI+/Y2/Is9
-	 gxjds/m8Udx7g==
+	s=k20260515; t=1796989230;
+	bh=gou2BAQIr9VSnfBXZn4Yx6W53Z0DNEdu5jS+BwhYpzo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=IC/3MWVKSclmEbCAPYGfy+sqocFTm2tv66JprNV43LlL7dye+2X65b4xhg24cwsQl
+	 fKzh5k+FIGODjy/j9l+4FVhdZ8ro1fDfIbiDBTkfV4W9y9/hvP08pT+QIxFjgOOvRn
+	 5oTVxmAgMVdzqExH1fQDMifIPxHaPVtlHz2VCdSjjWnsreVqENjJy3c17aA2NaOogS
+	 hE5owul0bSKbFG3Ri4voSqe2OlcHfuTYIXjai+0wgorx9x3tq/PH3UEXIZ9bzrZZKx
+	 dUKcuD8KZ9Q0ko9X+a8HO+6NSvwlv1b3wSSPtAaW+S7C6zJ4UDxPKhRlmcrJScdQ3e
+	 gqkoKq0VOOcdA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
-	"Grant R. Guenther" <grant@torque.net>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	Alexandre Torgue <alexandre.torgue@st.com>,
-	ATI Inc <hyu@ati.com>,
+	stable@vger.kernel.org,
+	Viresh Kumar <vireshk@kernel.org>,
 	Damien Le Moal <dlemoal@kernel.org>,
-	Francesco Virlinzi <francesco.virlinzi@st.com>,
-	Hannes Reinecke <hare@kernel.org>,
-	Jeff Garzik <jgarzik@pobox.com>,
-	Jens Axboe <axboe@kernel.dk>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-ide@vger.kernel.org,
-	Mans Rullgard <mans@mansr.com>,
-	Mark Miesfeld <mmiesfeld@amcc.com>,
 	Niklas Cassel <cassel@kernel.org>,
-	Ondrej Zary <linux@zary.sk>,
-	Patrice Chotard <patrice.chotard@foss.st.com>,
-	Stefan Roese <sr@denx.de>,
-	Tejun Heo <tj@kernel.org>,
-	Viresh Kumar <vireshk@kernel.org>
-Subject: [PATCH 0/9] ata: Fix probe unwind, DMA, and lifecycle issues
-Date: Fri, 11 Dec 2026 11:40:11 +0000
-Message-ID: <20261211114020.3542807-1-lee@kernel.org>
+	Jeff Garzik <jgarzik@pobox.com>,
+	linux-ide@vger.kernel.org
+Subject: [PATCH 2/9] ata: pata_arasan_cf: Reinitialise completions and terminate DMA synchronously
+Date: Fri, 11 Dec 2026 11:40:13 +0000
+Message-ID: <20261211114020.3542807-3-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261211114020.3542807-1-lee@kernel.org>
+References: <20261211114020.3542807-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,56 +63,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+acdev->dma_completion and acdev->cf_completion are initialised once in
+arasan_cf_probe() and never reinitialised before starting a transfer.
+A late completion after a timeout leaves a stale completion count that
+prematurely wakes the next transfer, and dmaengine_terminate_all() does
+not wait for an in-flight DMA callback to finish.
 
-This series fixes nine probe-unwind, DMA-mapping, error-handling, and
-lifecycle bugs across libata and ATA controller drivers.
+Reinitialise acdev->dma_completion before submitting the DMA transfer,
+reinitialise acdev->cf_completion under the host lock before asserting
+XFER_START, and use dmaengine_terminate_sync() on DMA timeout.
 
-Cc: "Grant R. Guenther" <grant@torque.net>
-Cc: "Martin K. Petersen" <mkp@kernel.org>
-Cc: Alexandre Torgue <alexandre.torgue@st.com>
-Cc: ATI Inc <hyu@ati.com>
-Cc: Damien Le Moal <dlemoal@kernel.org>
-Cc: Francesco Virlinzi <francesco.virlinzi@st.com>
-Cc: Hannes Reinecke <hare@kernel.org>
-Cc: Jeff Garzik <jgarzik@pobox.com>
-Cc: Jens Axboe <axboe@kernel.dk>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-ide@vger.kernel.org
-Cc: Mans Rullgard <mans@mansr.com>
-Cc: Mark Miesfeld <mmiesfeld@amcc.com>
-Cc: Niklas Cassel <cassel@kernel.org>
-Cc: Ondrej Zary <linux@zary.sk>
-Cc: Patrice Chotard <patrice.chotard@foss.st.com>
-Cc: Stefan Roese <sr@denx.de>
-Cc: Tejun Heo <tj@kernel.org>
+Fixes: a480167b23ef ("pata_arasan_cf: Adding support for arasan compact flash host controller")
+Closes: https://sashiko.dev/#/bug/linux-2b2d0bdd-2350-4894-ab87-c1e6897eca2d
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 Cc: Viresh Kumar <vireshk@kernel.org>
+Cc: Damien Le Moal <dlemoal@kernel.org>
+Cc: Niklas Cassel <cassel@kernel.org>
+Cc: Jeff Garzik <jgarzik@pobox.com>
+Cc: linux-ide@vger.kernel.org
 
-Lee Jones (9):
-  ata: pata_arasan_cf: Use host->private_data in remove, suspend, and
-    resume
-  ata: pata_arasan_cf: Reinitialise completions and terminate DMA
-    synchronously
-  ata: sata_dwc_460ex: Release old DMA resources on probe failure
-  ata: sata_dwc_460ex: Do not call phy_exit() when phy_init() fails
-  ata: libata-sff: Flush dcache page after ATAPI PIO reads
-  ata: pata_atiixp: Compare PIO mode index against wanted_pio
-  ata: pata_parport: Suppress sysfs bind and unbind attributes
-  ata: ahci_st: Resume host if asserting power-down fails during suspend
-  ata: libata-core: Iterate all matching libata.force entries per device
+ drivers/ata/pata_arasan_cf.c | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
- drivers/ata/ahci_st.c                   |  4 ++-
- drivers/ata/libata-core.c               | 41 +++++++++++++++----------
- drivers/ata/libata-sff.c                |  3 ++
- drivers/ata/pata_arasan_cf.c            | 21 ++++++-------
- drivers/ata/pata_atiixp.c               |  2 +-
- drivers/ata/pata_parport/pata_parport.c |  1 +
- drivers/ata/sata_dwc_460ex.c            | 12 ++++++--
- 7 files changed, 51 insertions(+), 33 deletions(-)
-
+diff --git a/drivers/ata/pata_arasan_cf.c b/drivers/ata/pata_arasan_cf.c
+index 24437e151957..46c2e691449e 100644
+--- a/drivers/ata/pata_arasan_cf.c
++++ b/drivers/ata/pata_arasan_cf.c
+@@ -401,6 +401,7 @@ dma_xfer(struct arasan_cf_dev *acdev, dma_addr_t src, dma_addr_t dest, u32 len)
+ 		return -EAGAIN;
+ 	}
+ 
++	reinit_completion(&acdev->dma_completion);
+ 	dmaengine_desc_set_callback(tx, dma_callback, NULL, acdev);
+ 	cookie = dmaengine_submit(tx);
+ 
+@@ -414,7 +415,7 @@ dma_xfer(struct arasan_cf_dev *acdev, dma_addr_t src, dma_addr_t dest, u32 len)
+ 
+ 	/* Wait for DMA to complete */
+ 	if (!wait_for_completion_timeout(&acdev->dma_completion, TIMEOUT)) {
+-		dmaengine_terminate_all(chan);
++		dmaengine_terminate_sync(chan);
+ 		dev_err(acdev->host->dev, "wait_for_completion_timeout\n");
+ 		return -ETIMEDOUT;
+ 	}
+@@ -449,6 +450,7 @@ static int sg_xfer(struct arasan_cf_dev *acdev, struct scatterlist *sg)
+ 	while (sglen) {
+ 		xfer_cnt = min(sglen, MAX_XFER_COUNT);
+ 		spin_lock_irqsave(&acdev->host->lock, flags);
++		reinit_completion(&acdev->cf_completion);
+ 		xfer_ctr = readl(acdev->vbase + XFER_CTR) &
+ 			~XFER_COUNT_MASK;
+ 		writel(xfer_ctr | xfer_cnt | XFER_START,
+@@ -613,20 +615,15 @@ static irqreturn_t arasan_cf_interrupt(int irq, void *dev)
+ 		acdev->dma_status = ATA_DMA_ERR;
+ 		writel(readl(acdev->vbase + XFER_CTR) & ~XFER_START,
+ 				acdev->vbase + XFER_CTR);
+-		spin_unlock_irqrestore(&acdev->host->lock, flags);
+ 		complete(&acdev->cf_completion);
++		spin_unlock_irqrestore(&acdev->host->lock, flags);
+ 		dev_err(acdev->host->dev, "pio xfer err irq\n");
+ 		return IRQ_HANDLED;
+ 	}
+ 
+-	spin_unlock_irqrestore(&acdev->host->lock, flags);
+-
+ 	if (irqsts & BUF_AVAIL_IRQ) {
+ 		complete(&acdev->cf_completion);
+-		return IRQ_HANDLED;
+-	}
+-
+-	if (irqsts & XFER_DONE_IRQ) {
++	} else if (irqsts & XFER_DONE_IRQ) {
+ 		struct ata_queued_cmd *qc = acdev->qc;
+ 
+ 		/* Send Complete only for write */
+@@ -634,6 +631,8 @@ static irqreturn_t arasan_cf_interrupt(int irq, void *dev)
+ 			complete(&acdev->cf_completion);
+ 	}
+ 
++	spin_unlock_irqrestore(&acdev->host->lock, flags);
++
+ 	return IRQ_HANDLED;
+ }
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
