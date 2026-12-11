@@ -1,75 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992213;
-	b=twHojMeMALwmwmcSoaBRzGdKT8ucY/2c7jR+8npJeKyIUH7VbH6LAW6ij2Dvb50SgW1h
-	 luf6CGcoym07EvazEm0qWxGbKRRqMlliApSVKmg0bGRE5AHtZXBqyh0RvMqrWjB5yi/9N
-	 rtvR4M4tC5SeZjjQuLPveRnRt3v9JNzKS2orC+qcvER3WlNLqN2dCO+fO7WHrOXTV+YzD
-	 0qOM3CV4P0hZKmtO3/ziOlnuQEMHm79LJU3hPJmwjI0c+FF3V/UCqOfb1S+LcPcKiiEH8
-	 15NfEjiip0vfcRsOFPhLpVX2+1KVSfOOLyfmBXm2tJQAI1WraqSvdhl84djds8p6tlQ==
+	t=1796992280;
+	b=n8WZlO1jeoWfVK0QxArpEicK2HRM90kCRWjwg9itGEWMJg48oTA+7Op2dsEKLVnTvQM4
+	 nZ5MudWp8rC1DaEPgo9L6hLvU0PnkYOeDM9ttYHVhKRUxvxVGsKcnfUGAKTHsgeUiY4+s
+	 rseAdV87cvo/Hl2ZSCmgVOngtP0ux6Vj4pxFWKfJ+xtTNpRc0SFEAF+Rgm0juulAn8jA9
+	 ZJ27Ie52aA7qO8EKUtGxVoRXIDwUK/XEAWHYhsoEgDWhTm1PaK+s2jfZ4X5o17pacIeKq
+	 QFoD1sFr+KEsNsktOKhw5tZAM5ThL8t3dPCXdDqfQ0lHSzgQJXvxUAQWF72rXo/UYUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992213;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=Do4w+wW0Zfoi8jvOsneLAYlARq5HuziVCvDTiwskxBk=;
-	b=os4nUsg/jqJBSHTLV2QV8aiqHcU+5uiFeFekhxwZOXts2jg6g4FS9bkcUg33zLv7+l30
-	 cvkvOnIG1hSoxp1sKelpsLrwM/9NENMa2wJBGEs9m7hmBEzdEVZIIMGCiaPehGRq2aXs2
-	 fbMqLJdQzhecE5PWGNBUos6CoUEPcPJEC2Vh5c1bV9ZwbrWlSUt0lvdpinZ0uXfM+BTwl
-	 K+A6XxZUxkqQoZZMFKIdwazWW3LL8K5CnJSwaUw2QRYJhUwvxRBkA/ZyRHRV6LqPlfuXg
-	 Hs2/RiDVkzKehkR6EIQQ9Rj1Zqi0h2OZBTbmFqtLs5724UDQiy+T2dS6y+CvumWmUzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992280;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=UEIDUONSGidlTrVtjOJ2MqwysANuc/qbmLZusp94L0c=;
+	b=B6Hqp55dpkRQPMxXNRzR+9SFr7ySln6DIg2c6sArUU18x1v5V3KRIr+YjFEhKBHatBw7
+	 wLMvb7/yQYSJmY79UP61C0XNM4IPHL+3PsgR/kIvPoux4kUrmd4VKpqjtZDi6lbpy+uCr
+	 pMESUbyJiYtPBqxgdVH2ezPk4raCHJQR4whA/JlLhnhVuTh6PWiy+UEMxP/PLCFWJMRej
+	 TwP4p+LiVZYkF/PHNl8UnBSnHR8sqNmu4cXqILeHCzdAdG1MAgVBXeylpKhvEu2x0+pLJ
+	 2GZj57isi808DZoe+NNNg/RL+XpvceqDCZyUtjvAxJ5UXp4p8BGSnlXAt422G+GGc9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NpFs5BRf;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=dawidwrobel.com;
+	spf=pass smtp.mailfrom=dawidwrobel.com;
+	dkim=pass header.d=dawidwrobel.com header.i=@dawidwrobel.com header.a=rsa-sha256 header.s=protonmail2 header.b=McqjV6Qu;
+	arc=none smtp.remote-ip=185.70.43.17
+Received: from mail-4317.protonmail.ch (mail-4317.protonmail.ch [185.70.43.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29624606A329;
-	Fri, 11 Dec 2026 12:30:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29624606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC014606A31D;
+	Fri, 11 Dec 2026 12:31:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC014606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dawidwrobel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dawidwrobel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NpFs5BRf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796992213; x=1828528213;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=Do4w+wW0Zfoi8jvOsneLAYlARq5HuziVCvDTiwskxBk=;
-  b=NpFs5BRfgBlKhCyTqtiE5J/DfWdZIBl7CAwBfHS0WiAVUjPoV0uhScnp
-   n2pAnM7foUSx5XiLdTEhj+SDgeT1aghMvDRrNFu3xo+bmGy1DXqAZl4rL
-   OJqDdIZpLNO/BmRrsiCuX/JPAGgH98sA4S2bJqrb2MB6d3AJeB/5bRWzZ
-   aTgPaKH0588cIH0+VsrJs9H2WHLsgQ71d44bqmJ58ZgtuxjP7fGJ6l7nB
-   OEjKcIxTijq4AE1HI/ziDFyikaiIpuDJsbepye+MsOmpWkncYpgf9tc9Q
-   rT07ChEAzulsOz/cmpw3aRDi1fgAA0gW2TJFUNVEhVg283Iv+CmvcSm1T
-   Q==;
-X-CSE-ConnectionGUID: h0ENbluoTxqGJhhuhWltug==
-X-CSE-MsgGUID: pRFUKlyQQ+Ws246VlvevhQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5991156"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5991156"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 04:30:13 -0800
-X-CSE-ConnectionGUID: 4Y8ZKQ3jQSiu7SfyB33OBA==
-X-CSE-MsgGUID: Z/kjImhBS02UZnDDbN3Viw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15735327"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.215])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 04:30:10 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Fri, 11 Dec 2026 14:30:06 +0200 (EET)
-To: "David E. Box" <david.e.box@linux.intel.com>
-cc: Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, 
-    LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 5/6] platform/x86/intel/pmt/discovery: Validate feature
- table against the BAR
-In-Reply-To: <20261031012939.377995-6-david.e.box@linux.intel.com>
-Message-ID: <ceb93286-170a-393e-3df8-c83a0b6a5ced@linux.intel.com>
-References: <20261031012939.377995-1-david.e.box@linux.intel.com> <20261031012939.377995-6-david.e.box@linux.intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=dawidwrobel.com header.i=@dawidwrobel.com header.a=rsa-sha256 header.s=protonmail2 header.b=McqjV6Qu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dawidwrobel.com;
+	s=protonmail2; t=1796992277; x=1797251477;
+	bh=UEIDUONSGidlTrVtjOJ2MqwysANuc/qbmLZusp94L0c=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=McqjV6QuYEleI2sYH+SburbWaDambnT77PdnDlQQpipr20fs5cXLlZ7tOKQDBLvCu
+	 RZ8HkuapHQ5kVEjK2r0abOunYBk4A2aUWM7nCd5UxrQR+hTjBM01nJvGwivj7miHGG
+	 foSIAm9LMoody8BLHvdtwoXZbc58Sno98TImqlpG5PCCyb8GiAVa0LrCUmD+xiljYo
+	 ejDucsD+Kvcx9B+OSLNHxawAKvbc8uM8UY614a5Z16sxYhzxqP+TvnVQ8G5oaYEUN9
+	 Cx71m6D0UJAZSu2YTEcLqDy0xrL9BF3KSe+PY549ND7Jp5IDNmN+ulNOz+mVYY/IhJ
+	 xdwD7efTjQ9dg==
+Date: Fri, 11 Dec 2026 12:31:13 +0000
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Manivannan Sadhasivam <mani@kernel.org>, Jeff Hugo <jeff.hugo@oss.qualcomm.com>, Bjorn Helgaas <bhelgaas@google.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Abel Vesa <abelvesa@kernel.org>
+From: Dawid Wrobel <me@dawidwrobel.com>
+Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, Kishore Batta <kishore.batta@oss.qualcomm.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, =?utf-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, Johan Hovold <johan@kernel.org>, Chris Lew <christopher.lew@oss.qualcomm.com>, Daniel J Blueman <daniel@quora.org>, Sergey Ryazanov <ryazanov.s.a@gmail.com>, Johannes Berg <johannes@sipsolutions.net>, mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, devicetree@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFC 2/7] bus: mhi: host: pci_generic: add a DT-selected flashless SDX55M profile
+Message-ID: <a21e0028-16c2-4351-be25-4571e2af71dd@dawidwrobel.com>
+In-Reply-To: <47579ba0-0048-4549-822d-688b9a8da106@oss.qualcomm.com>
+References: <20261211-work-sdx55m-rfc-b4-v1-0-760486466777@dawidwrobel.com> <20261211-work-sdx55m-rfc-b4-v1-2-760486466777@dawidwrobel.com> <47579ba0-0048-4549-822d-688b9a8da106@oss.qualcomm.com>
+Feedback-ID: 173987960:user:proton
+X-Pm-Message-ID: a8d7fbdd3ff2259eb392dadfb372d2537c9f8ddb
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,70 +64,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, 30 Oct 2026, David E. Box wrote:
+On 11.12.2026 13:18, Dawid Wrobel wrote:
+> On 11.12.2026 11:31, Konrad Dybcio wrote:
+>=20
+>> Can we not discern them by the fact that the flashless one requests
+>> more images then? (i.e. runtime detection, no dt flag)
+>=20
+> I think we learn about that too late, i.e. it shows its flashless nature
+> after sbl1, when it sends a Sahara HELLO, but for that to happen,
+> pci_generic first needs to set the SAHARA channels, etc.
+>=20
 
-> For ACCESS_LOCAL features, the feature table resource is built from the
-> discovery table's offset and size fields, which are both read from the
-> device. The offset is a 32-bit value applied past the end of the discovery
-> region and the size is a 16-bit dword count, yet the resulting range is
-> never checked against the BAR the discovery table lives in. A malicious or
-> broken device can therefore direct the driver to map and read MMIO outside
-> of its BAR.
-> 
-> Use intel_vsec_check_bar_resource() to reject feature tables that do not
-> fit within the discovery BAR recorded by the vsec driver before mapping
-> them.
-> 
-> Fixes: d9a078809356 ("platform/x86/intel/pmt: Add PMT Discovery driver")
-> Signed-off-by: David E. Box <david.e.box@linux.intel.com>
-> ---
->  drivers/platform/x86/intel/pmt/discovery.c | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/platform/x86/intel/pmt/discovery.c b/drivers/platform/x86/intel/pmt/discovery.c
-> index 24ba7211e59d..6717121dc6f2 100644
-> --- a/drivers/platform/x86/intel/pmt/discovery.c
-> +++ b/drivers/platform/x86/intel/pmt/discovery.c
-> @@ -376,6 +376,7 @@ static int
->  pmt_feature_get_feature_table(struct pmt_features_priv *priv,
->  			      struct feature *feature,
->  			      struct feature_discovery_table *disc_tbl,
-> +			      struct intel_vsec_device *ivdev,
->  			      struct resource *disc_res)
->  {
->  	struct feature_table *feat_tbl = &feature->table;
-> @@ -404,6 +405,10 @@ pmt_feature_get_feature_table(struct pmt_features_priv *priv,
->  		 */
->  		res = DEFINE_RES_MEM(disc_res->end + disc_tbl->offset + 1,
->  				     disc_tbl->size * sizeof(u32));
-> +
-> +		if (intel_vsec_check_bar_resource(ivdev, ivdev->tbir, &res))
-> +			return dev_err_probe(priv->dev, -EINVAL,
-> +					     "Feature table %pR outside of BAR\n", &res);
+Well actually, my LLM corrects me here: it should be possible, but it
+involves creating a catch-all/superset profile for all these 0306
+modems, where the host either:
+- pushes sbl1 over BHI, and once in SBL EE, serves its
+  Sahara HELLO and the images, then AMSS,
+- or finds the modem already booted on its own, so it goes
+  straight to AMSS.
 
-Braces.
+This is a larger change, though, and I can't test this on all the modem
+variants it touches.
 
->  		break;
->  
->  	default:
-> @@ -494,7 +499,7 @@ static int pmt_features_discovery(struct pmt_features_priv *priv,
->  	if (ret)
->  		return ret;
->  
-> -	ret = pmt_feature_get_feature_table(priv, feature, &disc_tbl, disc_res);
-> +	ret = pmt_feature_get_feature_table(priv, feature, &disc_tbl, ivdev, disc_res);
->  	if (ret)
->  		return ret;
->  
-> @@ -653,3 +658,4 @@ MODULE_AUTHOR("David E. Box <david.e.box@linux.intel.com>");
->  MODULE_DESCRIPTION("Intel PMT Discovery driver");
->  MODULE_LICENSE("GPL");
->  MODULE_IMPORT_NS("INTEL_PMT");
-> +MODULE_IMPORT_NS("INTEL_VSEC");
-> 
-
--- 
- i.
+--=20
+Regards,
+Dawid
 
