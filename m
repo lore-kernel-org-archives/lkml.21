@@ -1,82 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796955722;
-	b=SgJTP0SK8+ody03HshDQ2lG1NmFOzW/YB/fhl2QnfZlzWYjleNvK2dCXgI0xhAss34wQ
-	 fggEHcHbq0Spa4ju7j43AxTSZWOcUHI+camfyKJtKmsIElShizOkquLZtq31G57wNzfu6
-	 imbosHtRj505chlPcG6B5kOKxUtqL8IYDoIlKKSXWn3PPJYDpfn0AAZnhCwoAd3h8G0R4
-	 K2Hh67WUDlTL4qulrP4UTL9FVRZepxgGCEkX0XxWN4HqPnkVh1a9RteDF7Dk3QBIfJSuR
-	 z559vUYhsOZhBcepAspcMf051ZcJKNAB+6sp8d9tOk1i+KtPz/tMJrLBe9ILW2oB19w==
+	t=1796955791;
+	b=pnbH/mWhJS0Il6fRqiRJPwsRXB8OSjmEBl5Ae3FUa2bwA3cqt8DDYUxKupAnrXI6ldeY
+	 OCbciIGUOKJPgXtIq4DzUBacldfo9v9Yuj+WLb1Ve1oi8VpMoP5h2WB7HfUm6tLvRpVy5
+	 7jUk7598W15SwRcqckInNxldJu82IKe4vlvx6BNrFEaYnYr0H/XAllnwJhBpx/MvWzaX+
+	 KNpIGjov/g+60hmHT2RuVDAJ/rJPruUAe20izjpMklu9Ui76gPEVxxSa/1X+11E6eurie
+	 VCy2sq4jRPoLyLk87Yf3FXMovacy+h1tw3bcDDlp4JKgYghmJB3/xBOn/1vVeGWBHsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796955722;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=LvrS8ukPYKpHNX6MlNbNK+v8DaCjiZ9swpyb9JOfQ8Y=;
-	b=Xv7gV595wDf3VE9qyoGbPTEI1USvJpNUBvasMHbULkEArBh+MwDh/P5ViMAZrpkNqwKo
-	 PvXOakr6+SxLAE78xW5WmG1iY6na57I6Qo8DQHXrQYB0lfWeIR8LW0HZU6mG2BxIF+jpK
-	 QY/J/ClqiMbQK+tScw/CZdjnHXkSUh+47Kwdan5arlW6ORgKUhmV1vry7/pTIxQfnOf5U
-	 mOwG6xS9fkWvYhmL4Y/P7t7YnzxAUVYau1bD3/HOwcfu0Lg5dQ6IzL1jq0021NX9qmF6t
-	 RpwV8lE0GthW7X3652CsGv9cB6sGYoXXmfwY/Ag10//Y7q43LQtwNG+F4UUms8a6deQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796955791;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=EGITtWXn19dJvxOdc434WvbZxLXO5LL71umItyW/AqE=;
+	b=ykBkxRedpAo3+6qewm8UPP36hUQkjB42Wv2jwHpA4jzx8nnEDKFBTrQ/Wwun3ql6mrrl
+	 ZLnBO+evUvZ1V5ANIIcYb4K8FT1GIpJKn0s87bW/Ds3rEe8d9M1uN6ydzoE5+qxWak0bt
+	 WwAMs/steQLlbz9OhR7eYUhrwc1Tr7oXYjqZEOUxdDwmfmjMvJGYO+CbCBTCdi97l0BzD
+	 aVIrkE5ixbWIbPjaBt7JEpnCV7Ze7hmQRAuomCSRE3MPcVYVMdUR0aUxl8+dKsRSaz2s7
+	 Cmbi3mawUrw8VGGfmmM4gpVGgcwiLZAh7Mk3aEkO+dueCn6Dap0Fdm7S3OHhUcaP6QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=UsuSwo8J;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cu7X0+xl;
+	arc=none smtp.remote-ip=209.85.222.198
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC713606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:22:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC713606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C99D606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:23:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C99D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=UsuSwo8J
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id A159140E00B8;
-	Fri, 11 Dec 2026 02:21:52 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id qdHhvqsW2FY3; Fri, 11 Dec 2026 02:21:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796955706; bh=LvrS8ukPYKpHNX6MlNbNK+v8DaCjiZ9swpyb9JOfQ8Y=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=UsuSwo8JcMtsVAyieCJDEhfUB0yzfgtBIDWei+RVqoGAPvL0eygUTfaAbDyvOs8yT
-	 o+J9/ULnOSZmVPEyQiGbsKvWTdjkcSRa9eZWp5tAk+MSSXrubxG5bhW3AYuMX1IVV+
-	 PeRCXfMLX/vu4y7b4B8uTsCbpcWopZ1SPSVfxGRl5WkJsbrL44vQ7SWh/08KNUcq0x
-	 v+6AILjz47J7hr28l0i8/pPHCi652lWvATWXFA1a97UkFgP4TBWPiPX570WUWJZ9lo
-	 uHukKYlxk15dZ259eaQBd1w+Nw/PhDmNngxzbKWdk/AOfAYdTA2UoHfa3WBuJTLCKF
-	 MN7wUwv3ER2zbByznCFotRpYRY/52AsCyulQFah5ET++0MuYDGmxWpYRKbtOSeh+e4
-	 U5egw64ElEnceOceLg4qsNzwp+u22BbcqFnJx/msIQ39c5erM/Ux01iX1Iwrx8wf1I
-	 GX51+dmaB8B5/lqFgRmOvxAcS2i0PUHQlJ54t77JTSucv2PRlr3Uti5JjXCtYVlSK3
-	 lDXWhIW1ywhrUSWkjNwe3WLiNUS014tA+ahB9HCjnEE+uuPUOtSVtwEGvOVZTH84EN
-	 0u65BjLoawHYlllZpm0TYHzECTjk9NyG7iVNwTvLrVvX8ifYBDh+kFIQ30JtaNQiMP
-	 GwKx5Ek7xzuXgDWcBJjOhIDY=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id DDF4B40E0219;
-	Fri, 11 Dec 2026 02:21:30 +0000 (UTC)
-Date: Thu, 10 Dec 2026 18:21:27 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Reinette Chatre <reinette.chatre@intel.com>
-Cc: Tony Luck <tony.luck@intel.com>, Fenghua Yu <fenghuay@nvidia.com>,
-	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
-	Peter Newman <peternewman@google.com>,
-	James Morse <james.morse@arm.com>, Babu Moger <babu.moger@amd.com>,
-	Drew Fustini <dfustini@baylibre.com>,
-	Dave Martin <Dave.Martin@arm.com>, Chen Yu <yu.c.chen@intel.com>,
-	David E Box <david.e.box@intel.com>, x86@kernel.org,
-	Christoph Hellwig <hch@infradead.org>, linux-kernel@vger.kernel.org,
-	patches@lists.linux.dev
-Subject: Re: [PATCH v14 00/24] Allow AET to use PMT as loadable module
-Message-ID: <20261211022127.GHaxteJ3_4F0yF6jeW@fat_crate.local>
-References: <20261019205031.16977-1-tony.luck@intel.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cu7X0+xl
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-94a37bdbae0so40662385a.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:23:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796955790; x=1797560590; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EGITtWXn19dJvxOdc434WvbZxLXO5LL71umItyW/AqE=;
+        b=cu7X0+xlKJ4ILbGR9RdnSNal3f1TvGJ73/xzS8rVjYyGm3y3VHF1VZIrC7b8Z5iZqp
+         dOrn0uwL/9hR6l8eBXVUNgnNEjdDK2xHcKGhigEIpYdMhDS848dXe0+HsxAdMoN/Gxzj
+         qckcZQv3C7iGiFF/HII0UNFiD4c3eTwHISl8Q+noFmOD+iQhsuKIU1dapSiT360uCFN0
+         W0+qkcURmklfyP4tPu+P5sLkNUIwC/vjo8XLD+4x45MHFAfm17GRv7Cpm2PA/L7mTQU1
+         P0Sk49zxYy77vwUpKVoy0qFPw0nTJPwT8aZ/jAj88vZhS5aQAouJfy6LRd/sm2W0rXOH
+         Cx6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796955790; x=1797560590;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EGITtWXn19dJvxOdc434WvbZxLXO5LL71umItyW/AqE=;
+        b=RhUrTj+8P1h2QA2cogMTfaffJx9pZO4y5A0Gbdltpxdu4V0pCaPcJyyqVvIjEk1ynS
+         zam5VhdKCL6ebP7gv0ZsCTfCRnQfDXuILDDPYlIpp7wfJU5pvzInJl2+YR9pse4DT8uB
+         GKq/yCwIFysC1hpo440gDj2dGYuzFiqGJdjMyoHuxNm3xs4GAVMYQhx8ju2b0Nd65g0h
+         391VtDHApf0iOUDWDyL61INcPD28f4J5eJE4U7n+CW82s713IkSZom/u09rz/dbzhfRh
+         uBnu0yp89JVIrlji50VzvWzGPsnl5JrNO1thoO5Vd00wxCkl9tZOV3Wt5gfLXxGkG0ph
+         Dy1Q==
+X-Forwarded-Encrypted: i=1; AL+hErHppfuOeySaZOaO6kob9QTVVjZKvBvwXlfc2oU8ng8K150Ccbr8S+T+I9RvQPOnDy036apBfXYWxD+mmcM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/iNaWdyLPLIWYOXVCZTIc+xJ1ExR/i6oNQmZ/CHUI7Gn5J2o6D
+	Y5Oq1/XbKnXFyzAYMROT1WK93IasR5EqgLCxS2piBE0HoQ/DdS9OhG09eq5tPG0TmWlut6BH2tk
+	sLB+BpTloPA==
+X-Received: from qknrk3.prod.google.com ([2002:a05:620a:9003:b0:947:82e7:f23b])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:3949:b0:93f:5ac:14a0
+ with SMTP id af79cd13be357-94ae6df54e4mr166529085a.67.1796955789996; Thu, 10
+ Dec 2026 18:23:09 -0800 (PST)
+Date: Thu, 10 Dec 2026 21:23:09 -0500
+In-Reply-To: <CH0PR02MB78676D7838C3E2A07F368780834B2@CH0PR02MB7867.namprd02.prod.outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,77 +77,67 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261019205031.16977-1-tony.luck@intel.com>
+Mime-Version: 1.0
+References: <20261202-s2500-mac-phy-support-v13-15-a2908fad2693@onsemi.com>
+ <179631999583.3146.12032673410320909910@kernel.org> <CH0PR02MB78676D7838C3E2A07F368780834B2@CH0PR02MB7867.namprd02.prod.outlook.com>
+Message-ID: <willemb.1aa76eaa374e4@google.com>
+Subject: RE: [PATCH net-next v13 15/15] net: ethernet: onsemi: s2500: Add
+ driver support for S2500
+From: Willem de Bruijn <willemb@google.com>
+To: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>, 
+	"netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
+Cc: "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net" <davem@davemloft.net>, 
+	"kuba@kernel.org" <kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>, "robh@kernel.org" <robh@kernel.org>, 
+	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>, 
+	"parthiban.veerasooran@microchip.com" <parthiban.veerasooran@microchip.com>, "horms@kernel.org" <horms@kernel.org>, 
+	"corbet@lwn.net" <corbet@lwn.net>, "skhan@linuxfoundation.org" <skhan@linuxfoundation.org>, 
+	"rdunlap@infradead.org" <rdunlap@infradead.org>, 
+	"richardcochran@gmail.com" <richardcochran@gmail.com>, "andrew@lunn.ch" <andrew@lunn.ch>, 
+	"hkallweit1@gmail.com" <hkallweit1@gmail.com>, "linux@armlinux.org.uk" <linux@armlinux.org.uk>, 
+	"edumazet@kernel.org" <edumazet@kernel.org>, 
+	"piergiorgio.beruto@gmail.com" <piergiorgio.beruto@gmail.com>, "willemb@google.com" <willemb@google.com>, 
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, 
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, 
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
+	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>, 
+	"jerry.ray@microchip.com" <jerry.ray@microchip.com>, 
+	"ciprian.regus@analog.com" <ciprian.regus@analog.com>
+Content-Type: text/plain; charset="utf-8"
 
-On Mon, Oct 19, 2026 at 01:50:07PM -0700, Tony Luck wrote:
-> Requiring INTEL_PMT_TELEMETRY=y to enable AET is a functional workaround
-> to enable enumeration of Application Energy Telemetry (AET) events, but
-> unacceptable to many users. It results in increased configuration complexity,
-> increased kernel memory footprint and inability to patch problems by unloading
-> a module and loading an updated version.
+Selvamani Rajagopal wrote:
+> > -----Original Message-----
+> > From: netdev-bot+sashiko@kernel.org <netdev-bot+sashiko@kernel.org>
+> > Sent: Thursday, December 3, 2026 9:47 AM
+> > Subject: Re: [PATCH net-next v13 15/15] net: ethernet: onsemi: s2500: Add driver
+> > support for S2500
+> > 
+> > > +
+> > > + ret = s2500_set_mac_filter(ndev, addr->sa_data);
+> > > + if (ret)
+> > > + return ret;
+> > 
+> > [Severity: Medium]
+> > What happens to unicast receive if one of the writes in
+> > s2500_write_filter() fails here?
 > 
-> Add a registration function to the AET code that can be used by
-> INTEL_PMT_TELEMETRY to provide the enumeration functions.
 > 
-> INTEL_PMT_TELEMETRY can be loaded/unloaded independently of
-> resctrl file system mount/unmount. Perform enumeration on
-> every mount and cleanup on every unmount.
-> 
-> Patch series based on TIP tree x86/cache branch current HEAD is:
->   2c10b3fa5bdf ("fs/resctrl: Ensure default group reports tasks on monitor-only systems")
-> 
-> Signed-off-by: Tony Luck <tony.luck@intel.com>
-> 
-> Previous version (v13) here:
-> Link: https://lore.kernel.org/all/20260928221509.68002-1-tony.luck@intel.com/
-> 
-> Changes since v13:
-> 
-> [PATCH v14 01/24] x86/cpufeatures: Add missing CQM feature dependency
-> 	Add AMD64 manual
-> 	s/Linux X86_FEATURE_CQM/X86_FEATURE_CQM/
-> 	Complete the trio of context, problem, solution paragraphs
-> 	by adding the problem statement.
-> 
-> [PATCH v14 02/24] x86/resctrl: Check if monitoring features are supported
-> 
-> 	Move maintainer note after the "---"
-> 	Put the X86_FEATURE_* parenthetical comments back (without "Linux")
-> 	s/monitoring features/resource monitoring features/g
-> 	Add Reinette RB tag
-> 	Add problem paragraph between context and solution.
-> 	Add Chen Yu Tested-by tag
-> 
-> [PATCH v14 03/24] x86/resctrl: Centralize monitoring feature enumeration
-> 	Structure commit in context, problem, solution.
-> 	Add note that there is still one user of boot_cpu_data.
-> 
-> [PATCH v14 04/24] x86/resctrl: Apply Intel MBM quirk from rdt_get_l3_mon_config()
-> 	Replaced commit message with Reinette suggestion from v12 review.
-> 	Two tweaks suggested by AI commit review:
-> 		Be more specific that "early" enumeration is simply
-> 		before resctrl.
-> 		s/consumer/reader/g
-> 
-> [PATCH v14 05/24] x86/resctrl: Delete resctrl_cpu_detect()
-> 	Split first paragraph into two: context and problem.
-> 	Don't list all the fields as a regex.
+> The error is returned to the caller. Recovery requires further SPI transactions, 
+> which may also fail, so we would prefer to keep the current implementation..
 
-Reinette,
+Not sure if too paranoid, but seemingly easy mitigation:
 
-anything against me taking the first 5 now?
+This holds only if the SPI bus has permanently failed, not for the
+transient -EPROTO echo-mismatch case that oa_tc6_check_ctrl_write_reply()
+is designed to detect. Because IFF_LIVE_ADDR_CHANGE is set and
+s2500_set_mac_filter() disables slot 0 before issuing four separate writes
+in s2500_write_filter(), a transient error on writes 2-5 leaves slot 0
+disabled with ADRF still enabled while ndev->dev_addr stays at the old MAC.
+Neither s2500_set_rx_mode() nor s2500_open() reprograms slot 0, so unicast
+RX stays dead even across ifdown/ifup.
 
-We are cleaning and restructuring the whole X86_FEATURE_ handling in tip and
-those 5 do help with the cleanup so if you think they're ready, I'd like to
-pick them up now for 7.5 so that I can cross off that area off my list.
-
-Thx.
-
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+Attempting a best-effort restore of ndev->dev_addr on failure (as sibling
+driver lan865x_set_hw_macaddr() already does) and/or programming slot 0 in
+s2500_open() is a few lines and cleanly handles transient SPI errors. Note
+also that S2500_REG_MAC_ADDRFILTL(0) and S2500_REG_MAC_ADDRFILTH(0) are
+adjacent registers (16 and 17) and slot 0's mask never changes after
+s2500_init(), so the live update doesn't even need four writes.
