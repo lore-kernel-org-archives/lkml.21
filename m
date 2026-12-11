@@ -1,88 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796954260;
-	b=vnteaI54x/R6X42y0fp9BQ1hfuFANLynfIFVfRSJGEQE9M0e64tawv5JNK3sErtUQ/Jk
-	 GbJQLYj93fbx6wnS5gmO0pq3jVPwFTQibOqWZWK6bFB1pbvTKypVbhygRJIG46M3Aohbz
-	 g6vR1QqiD3As64Ew6Y1xqu26+chX245L/L+hkyUXvkQ2LgmF1LNM9e//G50opJ3fcGdJa
-	 DwFQtoeyTzLBpAAX+5cl2XGnuwEMKgn3UtHVWdsnnNWwJEm+0uZmx2giM5myB3GOv+3FV
-	 JCmbzzKySspzy2tq0fH7rBFImXDfkAkWPtt33215dRsr6svuQf/ndxG6dk4UcIPBrzQ==
+	t=1796954289;
+	b=aWQkLyTYMssdltBGMhZgkwhNBIHqnqj6i3T8LUhtHe0dwiLxKW8EfrzMq5xhSgAgLLUD
+	 GIuoDueXBVMBzDcGueuwSm+K72Fc9vd/NhVzy8Nj8B32UFRn3e2DwYTq39ihPfd9osw26
+	 3KMShBLMgcJCmhblt0o9QI5xjeMpKhDUj+vLxsLdlrPzPRGX/AxjadTUEG5nB5xIE/h2A
+	 VYxkChnH8xE2un0si9fCVaAyqUvs9ipw/7XrkUCtuoX7YesoKtee49l4ZEdpa5PTDMa7w
+	 ROVxkspFbyQW4KI+4Dkjndgd1FbvNrjQb/EVPtaixL+1fZMqsQolw4tOePqDDak4CKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796954260;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=3RI6WZrmlcEXiCta1abdnI4SGdAV3QKTmFfXIiCwf7w=;
-	b=Wfz8Uuk45e1BVeZWM7jRJpp6sowGu0mftfFhO6sgSa8ju8PoskhRpUIoDvamuklHzE4s
-	 bjo230aIIw2BdKEWDNzF1q63mkN25UkX82D9UAS2wL/wWZfYfep4uj1TeX+XUW/4gGpyE
-	 NL3r9LaW2J5VoBKAcXUED4myOpzl5SkNU3nl2htJZlvvZSpQ5of01p+vs9ezhgTz8ogyb
-	 +mI1iffnJdJ1h7QkuiUxgPSdTXggxvzqUv+ZDTyoJXNXt+lG+VNazNoJXAnYldFHRt9IL
-	 qBMta1eeZTCA+p1qjkfZsoA1uHcugvRujs9D40Rgtz9n7U1MS5+sUZ5aWT9XTQbE1Bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796954289;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=lR6yVqQYpyGlabnjLfOWdW4t5HX09tfL06n+5XiwZ5E=;
+	b=GtPLP+p0ChElhWLaYpi9QMmdiAGtNqtewRTdydiqvWCzTZqVofFSPCqdFxJXdGXjP2oa
+	 P/xScK0vs0zdvef3aQRWjSyjnor572gFpl/mX+YTj06zq4d6o0Qu2Bg8mg7yl+ls2O4HD
+	 o5y5XWb6B66LLvfCTpQjc7HxlW1NLp9g9aRRkmLemj7bzaQM0h0yc1CBJwhBYdJbjD8BA
+	 pjSvctxBTkkBM6WCX0vMMje5FJeqYkigcS+tjWlOTSWx3F1gcxX+7Fvzo5ScKewcJN9TJ
+	 x/A3j+nfdF4Zxerb5p2wJfAw5Uel9tj56aZdJjank/jLXZ8kQlP5LHjvrbl5QTS3Q9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VjRVrrlZ;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWGLoMlS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB83D60A261A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:57:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB83D60A261A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E46BD606A327;
+	Fri, 11 Dec 2026 01:58:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VjRVrrlZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796954261; x=1828490261;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=3RI6WZrmlcEXiCta1abdnI4SGdAV3QKTmFfXIiCwf7w=;
-  b=VjRVrrlZR8ac/EJU347hLjcWCQBAnU0lG78XKZ0C/W1CfYPj1LemmQ5l
-   BzNMmlbbaqfPzRqIisc0x7BVC8y7DG63v0ATxdZ/w+W4QFE9OzTZL6WgA
-   y4UFgyK27cdsD/q1tMT+qw5OUyRLWz80GF4mQFCWMDe4IjmHWBQa/ubQU
-   Si6+L7TXRDtDGgsKgokMDvpgymWNlJ0kyrBd6RBKzRpffUkHZXr3fr54g
-   PGyij5gU7kKaftuIvOC7IbsK8/K+7zW8KHVgCqO7UWwoXYLrH+I3euR1E
-   tc7hSqAqGgrE0t6hDzjAWdZgA2QawJOJONnavOaCNIeDF6+w1T8R8yuBG
-   g==;
-X-CSE-ConnectionGUID: uQtKmeIdTvaQx5YRHxKH7A==
-X-CSE-MsgGUID: hgSPib3IS0am/auzCxquBw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5958235"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5958235"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 17:57:37 -0800
-X-CSE-ConnectionGUID: EZgcKWqISrGLkETu+S2Deg==
-X-CSE-MsgGUID: 6M89U+HZQQySPZCoc7DyMA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="7228846"
-Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 17:57:35 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: intel-xe@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org
-Cc: Carlos Santa <carlos.santa@intel.com>,
-	Ryan Neph <ryanneph@google.com>,
-	Natalie Vock <nat@pixelcluster.dev>,
-	Arun Pravin <arunpravin.paneerselvam@amd.com>,
-	Matthew Auld <matthew.auld@intel.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWGLoMlS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 105011F0093B;
+	Fri, 11 Dec 2026 01:58:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796954288;
+	bh=lR6yVqQYpyGlabnjLfOWdW4t5HX09tfL06n+5XiwZ5E=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=hWGLoMlSRs+PsJvQ0zUgIY9yN9F4K4zdHYz5FvjxBdT2KD4h86JE1LploVurOCsl/
+	 3JWavH2Biycd2Wox0iRgysX9iLZoJXil9mJArHieT1ZCcQ2qOfh+hKA8DlJZqQDq0w
+	 2QrDt4uowzRyDq8RWipRG6WirOZKhmSWPidxTNPM6KXY1QFanrsqg6gVxC5X7HkBz/
+	 RgiTTjfc/BE6KXkPfJT1pfEYj+Wv30iZD8gT31rlFyMlAI311RxW1mP3G2caAPeAFS
+	 ub75qr5pMlXaS1RU2Pzb8OdmUdY1+Geb2Zai/UZVDxuQ3qh8khFLpkdImaejLIkIsn
+	 lOtW7A4BfE/HA==
+From: SJ Park <sj@kernel.org>
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Cc: SJ Park <sj@kernel.org>,
+	kexec@lists.infradead.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: [PATCH v7 18/30] drm/xe: Add defrag profiling tracepoints
-Date: Thu, 10 Dec 2026 17:57:16 -0800
-Message-Id: <20261211015728.724000-19-matthew.brost@intel.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261211015728.724000-1-matthew.brost@intel.com>
-References: <20261211015728.724000-1-matthew.brost@intel.com>
+	linux-mm@kvack.org,
+	Pasha Tatashin <tatashin@kernel.org>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Alexander Graf <graf@amazon.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Shuah Khan <skhan@linuxfoundation.org>
+Subject: Re: [PATCH] kho: clarify that KHO is an expert feature
+Date: Thu, 10 Dec 2026 17:58:00 -0800
+Message-ID: <20261211015801.93582-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261210-kho-expert-docs-v1-1-5dc14bb88f7a@kernel.org>
+References: 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,195 +67,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add two tracepoints to profile the page defragmentation worker:
+On Thu, 10 Dec 2026 14:13:52 +0200 "Mike Rapoport (Microsoft)" <rppt@kernel.org> wrote:
 
- - xe_bo_defrag_worker: emitted on worker entry and exit with the
-   bytes processed in the run.
- - xe_bo_defrag_one: emitted per BO with the run budget, the prealloc
-   fill ratio (got/want) and the lock-held, lock-wait and prealloc
-   durations, plus the bytes consumed and the result.
+> KHO can affect workloads even when no KHO kexec is performed, but the
+> documentation and Kconfig help do not warn against enabling it by default
+> on general-purpose systems.
+> 
+> Make it explicit that KHO is an expert feature for controlled environments
+> where its impact on the system and workloads is understood and tested.
+> 
+> Link: https://lore.kernel.org/all/CAF950WJk0_qx8NOVmMzcGeP9K8Rtnhw03JOg=fJqaa-G4_1Nyw@mail.gmail.com/
+> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-These break down the cost of a defrag attempt into its locked vs
-unlocked phases, making it possible to confirm that the expensive
-beneficial-order allocation and cpu cache mode change happen outside
-the BO dma-resv lock and that the residual lock-held time is copy-bound
-(with the tail dominated by lock-wait behind active rendering).
+Acked-by: SJ Park <sj@kernel.org>
 
-v4:
- - Drop count from trace point
- - Add phase 1 to lockwait_us (Niranjana)
-v5:
- - Reword commit (Sashiko)
- - Use pp.count rather than used (Sashiko)
- - Record prealloc_ns regardless of failure (Sashiko)
 
-Cc: Carlos Santa <carlos.santa@intel.com>
-Cc: Ryan Neph <ryanneph@google.com>
-Cc: Natalie Vock <nat@pixelcluster.dev>
-Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-Cc: Matthew Auld <matthew.auld@intel.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Cc: Maxime Ripard <mripard@kernel.org>
-Cc: Thomas Zimmermann <tzimmermann@suse.de>
-Cc: David Airlie <airlied@gmail.com>
-Cc: Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org
-Cc: linux-kernel@vger.kernel.org
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
----
- drivers/gpu/drm/xe/xe_bo.c       | 17 ++++++++++-
- drivers/gpu/drm/xe/xe_trace_bo.h | 52 ++++++++++++++++++++++++++++++++
- 2 files changed, 68 insertions(+), 1 deletion(-)
+Thanks,
+SJ
 
-diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 4f7f81ff3997..6782ee379d5c 100644
---- a/drivers/gpu/drm/xe/xe_bo.c
-+++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -1541,8 +1541,10 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
- 	struct ttm_pool *pool = &ttm_bo->bdev->pool;
- 	struct ttm_pool_prealloc pp = {};
- 	enum ttm_caching caching;
--	unsigned int order, want;
-+	unsigned int order, want = 0;
-+	u64 lock_ns = 0, prealloc_ns = 0, lockwait_ns = 0;
- 	pgoff_t suboptimal;
-+	ktime_t t0;
- 	int ret = 0;
- 
- 	*consumed = 0;
-@@ -1550,7 +1552,9 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
- 
- 	order = ttm_pool_prealloc_order(pool);
- 
-+	t0 = ktime_get();
- 	xe_bo_lock(bo, false);
-+	lockwait_ns = ktime_to_ns(ktime_sub(ktime_get(), t0));
- 	if (!xe_bo_needs_defrag(bo))
- 		goto remove;
- 
-@@ -1568,7 +1572,9 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
- 		goto remove;
- 	xe_bo_unlock(bo);
- 
-+	t0 = ktime_get();
- 	ret = ttm_pool_prealloc_fill(pool, caching, &pp, want);
-+	prealloc_ns = ktime_to_ns(ktime_sub(ktime_get(), t0));
- 	if (ret)
- 		goto out;
- 	if (!pp.count) {
-@@ -1576,7 +1582,10 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
- 		goto out;
- 	}
- 
-+	t0 = ktime_get();
- 	xe_bo_lock(bo, false);
-+	lockwait_ns += ktime_to_ns(ktime_sub(ktime_get(), t0));
-+	t0 = ktime_get();
- 	if (!xe_bo_needs_defrag(bo))
- 		goto remove;
- 
-@@ -1607,6 +1616,7 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
- 				 XE_GT_STATS_ID_DEFRAG_MB_MOVED,
- 				 *consumed >> 20);
- 	xe_bo_unlock(bo);
-+	lock_ns = ktime_to_ns(ktime_sub(ktime_get(), t0));
- 	goto out;
- 
- remove:
-@@ -1616,6 +1626,8 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
- 	if (ret)
- 		xe_gt_stats_incr(xe_root_mmio_gt(xe),
- 				 XE_GT_STATS_ID_DEFRAG_FAILED_COUNT, 1);
-+	trace_xe_bo_defrag_one(bo, budget, want, pp.count, lock_ns,
-+			       prealloc_ns, lockwait_ns, *consumed, ret);
- 	ttm_pool_prealloc_fini(pool, &pp);
- 	return ret;
- }
-@@ -1644,6 +1656,8 @@ static void xe_bo_defrag_worker(struct work_struct *w)
- 		return;
- 	}
- 
-+	trace_xe_bo_defrag_worker(xe, 0, true);
-+
- 	/*
- 	 * A wedged device (declared wedged or prepared for a PCI reset) skips
- 	 * GPU submission, so a defrag move would commit uncopied backing and
-@@ -1765,6 +1779,7 @@ static void xe_bo_defrag_worker(struct work_struct *w)
- out:
- 	xe_pm_runtime_put(xe);
- 	drm_dev_exit(idx);
-+	trace_xe_bo_defrag_worker(xe, defrag_bytes, false);
- }
- 
- static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
-diff --git a/drivers/gpu/drm/xe/xe_trace_bo.h b/drivers/gpu/drm/xe/xe_trace_bo.h
-index 36fc7eb65882..d3c06fd4c7dd 100644
---- a/drivers/gpu/drm/xe/xe_trace_bo.h
-+++ b/drivers/gpu/drm/xe/xe_trace_bo.h
-@@ -90,6 +90,58 @@ TRACE_EVENT(xe_bo_move,
- 		      __get_str(new_placement_name), __get_str(device_id))
- );
- 
-+TRACE_EVENT(xe_bo_defrag_worker,
-+	    TP_PROTO(struct xe_device *xe, u64 defrag_bytes, bool enter),
-+	    TP_ARGS(xe, defrag_bytes, enter),
-+	    TP_STRUCT__entry(__string(dev, dev_name(xe->drm.dev))
-+		     __field(u64, defrag_bytes)
-+		     __field(bool, enter)
-+		     ),
-+	    TP_fast_assign(__assign_str(dev);
-+		   __entry->defrag_bytes = defrag_bytes;
-+		   __entry->enter = enter;
-+		   ),
-+	    TP_printk("dev=%s %s defrag_bytes=%llu",
-+		      __get_str(dev), __entry->enter ? "enter" : "exit",
-+		      __entry->defrag_bytes)
-+);
-+
-+TRACE_EVENT(xe_bo_defrag_one,
-+	    TP_PROTO(struct xe_bo *bo, u64 budget, unsigned int prealloc_want,
-+		     unsigned int prealloc_got, u64 lock_ns, u64 prealloc_ns,
-+		     u64 lockwait_ns, u64 consumed, int ret),
-+	    TP_ARGS(bo, budget, prealloc_want, prealloc_got, lock_ns,
-+		    prealloc_ns, lockwait_ns, consumed, ret),
-+	    TP_STRUCT__entry(__string(dev, __dev_name_bo(bo))
-+		     __field(size_t, size)
-+		     __field(u64, budget)
-+		     __field(unsigned int, prealloc_want)
-+		     __field(unsigned int, prealloc_got)
-+		     __field(u64, lock_us)
-+		     __field(u64, prealloc_us)
-+		     __field(u64, lockwait_us)
-+		     __field(u64, consumed)
-+		     __field(int, ret)
-+		     ),
-+	    TP_fast_assign(__assign_str(dev);
-+		   __entry->size = xe_bo_size(bo);
-+		   __entry->budget = budget;
-+		   __entry->prealloc_want = prealloc_want;
-+		   __entry->prealloc_got = prealloc_got;
-+		   __entry->lock_us = div_u64(lock_ns, 1000);
-+		   __entry->prealloc_us = div_u64(prealloc_ns, 1000);
-+		   __entry->lockwait_us = div_u64(lockwait_ns, 1000);
-+		   __entry->consumed = consumed;
-+		   __entry->ret = ret;
-+		   ),
-+	    TP_printk("dev=%s size=%zu budget=%llu prealloc=%u/%u lock_us=%llu lockwait_us=%llu prealloc_us=%llu consumed=%llu ret=%d",
-+		      __get_str(dev), __entry->size, __entry->budget,
-+		      __entry->prealloc_got, __entry->prealloc_want,
-+		      __entry->lock_us, __entry->lockwait_us,
-+		      __entry->prealloc_us, __entry->consumed,
-+		      __entry->ret)
-+);
-+
- DECLARE_EVENT_CLASS(xe_vma,
- 		    TP_PROTO(struct xe_vma *vma),
- 		    TP_ARGS(vma),
--- 
-2.34.1
-
+[...]
