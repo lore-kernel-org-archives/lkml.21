@@ -1,108 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.60
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797026125;
-	b=yXyo/HjKM6h/8sO7i6PkdqZmXEq4vSIYoIVHkxQ8EsoKRIyoRuIt0U9Ohc0iJSlAjgkZ
-	 RjHwb56aqOSrlHPSfLApq5x8AYQGZoEpR27cZd4GxKHOx/e3YFSP0E5nU8lrDH2xOSbY3
-	 09YrJMhmKpmrguiltacs6YDD2QIm7mRoe8kI1yB6P1XOnEcwfkPKvcTCttAz6qfKIVb9H
-	 rR7eP/z4i1Q/KInCrvplNZO/+22AuGz2NoqxSDFW6J0fHIwhmlstAOLqQ45roxQI7z+6O
-	 cONdJZyDF21yiqr5XoPFeHVks8QTBVpfjQteTpVotdMvR9t0kNrQ+fcNeE6yUCF4O1g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797026125;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=uLGlwE2lHKksOEVYhlMeXni0GmGrhG2bBDGAqvtM+so=;
-	b=TAClqrCn7/DCMbp3zZdw2xxZld53scPqCnj4valmMYxnxpfQ8CEVfaDxFDPHHdv3y3a9
-	 6pvW8BP+p0fDHZdGSdNLgpMVVVZxk4rjlYKt5PF2igHDdkfN7nSBzXuU88FFW38nprN8z
-	 eNN0elMW7Fv5JiQnwxNjRiqsALp22OHy5I+MQaLIj+SUxngjKCjG9c8NSeyD3jsYnqi/d
-	 Z/NuCjJ2ELtPss8rzw7HacEWB2bhalA3G139Ipj0sL6WTntfSiGm8QBjFS6nkkff9iVYe
-	 W9aNBW90ccd4g7v1gp/LkR8CD9rUAAIFxVLHtDOtCnQbwD94Bmk5Co+XGGEl9Cf6Kcw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=qET0diOA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.60
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013060.outbound.protection.outlook.com [40.107.159.60])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797026227;
+	b=5sK1UaDfVQ65N5gNQf76EFZJE2zuuAHcVvv/pDFYHeiL3ghE3awWwLpGYmMJ0/jCgo1G
+	 ru6Vb8ZqXOiFF5uoBIH0+YG5drb0IzVjpPnnptr4C91t7LiRgv6p5GaCPvQMNRDW97oQx
+	 WwzXOdqUoxURUt05OJBXzpn1NSS+cCglmup0Jlk14Wqy32IPN7o7YoNuAikcleWN3vjCL
+	 GDFhkupjRMG5KGpTFYe5QDL9Z0gv37yu8oGzjH5YF56RfsASno7cEIXurxvJcL/SkYstY
+	 7yRjXrfUyWrPrINC7XfS29PGKnH3MA/HFiutyLDUc1UiW5oSCo/vtqURKIF1k6Vq4gw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797026227;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=XJyXaUPO53eoTTZ5e39NTExoScaWTK/g1IpbUsqX2Yg=;
+	b=fIlb88kVEANNZd0w4X9UgF8pyKyeghoU/lpVY9akaOl6qdJqzp89HSEy28N6cfyncVje
+	 K6HjgsYsERaA5JneOTDUU8JsikeIAdX7Tzykax/PEELHrVyIcM0cmoKHbb1+6BHjFSi+k
+	 FkKCaQlEj5fjiJ6hf4DsD78dv7gV/tmQHjNrT0HsTrBKgj+g6yknx2XLDu5Z4GVPWZtu3
+	 O/E9IQ4NI25bAMCdRyJBRMjeIM8A7wHCwEzHup/cctNhImWv6y6xyHFWVEoVz1hPUuxYh
+	 PfGjfapE3EthEUhoH7ul3LX4kPYTwTCAt3siZD/veigZnXjtZoWPNbx8egHC9mIs1Wg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f4vjAb5i;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCF7F606A31A;
-	Fri, 11 Dec 2026 21:55:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCF7F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A445606A31A;
+	Fri, 11 Dec 2026 21:57:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A445606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=qET0diOA
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=J2Oid729PIaanTQkU0+2gu972p/WrW4P6fMUmTlAX77LvS8SLt8RpG+1JFBP/T66MIMro1GAK3BF6yWeD0RM0Ope5ufEiDKApeV5BFV5nM/DS//edBa/94gnUATWzToaNpTtKL9Ex9ySPGE5ekRSNvHX1ZKVI03flfnuB231yp1aIe0ep8Jo6cctdc8RiDeVSvHhbOIwTsaz2QaMwx24QmPZvePL9IH5X1nd3shx5ZokRdh3e1RKUvtYRTdxRHeEO40pnbmglvhHK0BfsE0PHl8338ffq1/eIBTLvD4vZGzBzsoOZAIpT2gF4ZHvJh5j2p60wNjUU6EMcAQoeuCiZg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uLGlwE2lHKksOEVYhlMeXni0GmGrhG2bBDGAqvtM+so=;
- b=oKbE58wee+PfJusKVHVx6c924fvgAQ27ATArR06CcNMtCFEy4qapNM12/I4MmcdGSI0yAH26ROrG7Fl+3nQ3Bt3Q9wt1QjQrD6X7DzqcobWWf+AbmwgXNUT++2dn4/B1akWP64cYhoQgJ7p3Wc6l6fWdhJD9o6dhleRYEq7tvY5QUo5OLSE8IReoBxw9cKFHQJgeGjrGbnuBtIUQXVNGULAbaSt2q5QXkL9u3xJnc/pnF5fttPxuJCaSDwn5pt3bkf3H6twq9w6ptM3uemb7wvvZ2t/OPF3Ghiw7Nreyh2IjffYCEo2blmtzky6BLIpVMfohTCD3h8tBsNxOU9xqgg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=uLGlwE2lHKksOEVYhlMeXni0GmGrhG2bBDGAqvtM+so=;
- b=qET0diOA0lZJccJo09vqxLmRiYNzjGOx2rYkKLBt0cD2iqkjfzOPNMEKgYF5TsCL9mkZLFXbXv7Ypzv1H04f6YTO7rX5GxLXKL+lVj4MGUHuZZ8oZr+0JQI39vL1OhLQ9K8zuPDm4Nv8R/wOC2xe7xLMiMXqjmLPvCn9EQes1zxM2n7s41efA8GEndGPO/gjcy/MDZQ980hkGxikh9QRWIOO2u/woDW6CMSYU3pgCwhOCYPyF2Z2ev5KLtMnjO2fAorJgDM5BDJ2HYDIlKe0KCTgwuZIn7De14evwC3j6odvvrSpXgq6isSsJWtMXkvqNxAO6wfS7wPT/U7apE/+jQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by VI0PR04MB456242.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 21:55:21 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 21:55:21 +0000
-Date: Fri, 11 Dec 2026 15:55:11 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Andrea della Porta <andrea.porta@suse.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Saenz Julienne <nsaenz@kernel.org>,
-	Stefan Wahren <wahrenst@gmx.net>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	Phil Elwell <phil@raspberrypi.com>,
-	Dom Cobley <popcornmix@gmail.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 04/28] dmaengine: bcm2835: Add NO_WAIT_RESP,
- DMA_WIDE_SOURCE and DMA_WIDE_DEST flag
-Message-ID: <axxxP6H1wmOuK6mN@SMW015318>
-References: <20261127122236.4976-1-andrea.porta@suse.com>
- <20261127122236.4976-5-andrea.porta@suse.com>
- <axChhqXuweWTVyNN@SMW015318>
- <axliy_W_3n4D_MB-@apocalypse>
- <axlqLPbuTvcK6c_t@apocalypse>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axlqLPbuTvcK6c_t@apocalypse>
-X-ClientProxiedBy: CPH1EPF0000054E.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:388::654) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f4vjAb5i
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797026226; x=1828562226;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=XJyXaUPO53eoTTZ5e39NTExoScaWTK/g1IpbUsqX2Yg=;
+  b=f4vjAb5ilixntxfJojOkTpfGUo+7jFvN/iyCYjgC7M11BRF0WFx6RNeZ
+   ike6HWsuEYGoqa3nk/aTcv8WPvnA5kOB8SPjkGX7KXnh+bgQNHdIkixhV
+   Tf9SsTQfLhTUBmCviJb92+olX9Z6RhuVi1cbAIyy5OMWXlNKskctaTXuc
+   WlmYUFlPMhz6CMgLJG77kRNUReA39M+yEdjoVlMmf+BOl/A3BqRggvJra
+   2h9BcDugVuuWMdOFdzWLAEYRvU4E739YfRXykBghLD3N1mh7k5FYXq46J
+   T35MVHBOlcdbQQl8nSiynfWyBfZoKScjdmonPoBJC5Vk4sMNX7Kv40GwZ
+   Q==;
+X-CSE-ConnectionGUID: hegJ+EVpT+S68vJlrDsOzA==
+X-CSE-MsgGUID: Rxg4bWLSSLCRY9thwIoiaQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6062010"
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="6062010"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:57:06 -0800
+X-CSE-ConnectionGUID: etvL2/rYTNqheS8eX9jcZQ==
+X-CSE-MsgGUID: oeJWdaKzToy6/Dg/SD8Cwg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="15982077"
+Received: from spandruv-desk.jf.intel.com ([10.54.55.20])
+  by orviesa007.jf.intel.com with ESMTP; 11 Dec 2026 13:57:06 -0800
+From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+To: lsanche@lyndeno.ca,
+	hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com
+Cc: platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Subject: [PATCH] platform/x86: dell-pc: Add hidden choices for missing thermal modes
+Date: Fri, 11 Dec 2026 13:56:53 -0800
+Message-ID: <20261211215653.1341689-1-srinivas.pandruvada@linux.intel.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,144 +80,162 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI0PR04MB456242:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: a7a9229f-33a6-4880-ad4a-7ae2109c73a3
-request-id: 6827a917-05be-4e35-4c6a-08df57d173dc
-X-MS-Office365-Filtering-Correlation-Id: 6827a917-05be-4e35-4c6a-08df57d173dc
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|19092799006|7416014|366016|376014|18002099003|22082099003|261026121527099003|56012099006|261021123027099003|261026140227099003|261022075727099003|261026135527099003|261021121427099003|10067099003|261026130827099003|261022115727099003|261022105027099003|261021130227099003|261021135927099003|261022113327099003|261028144727099003|261021133027099003|261102123227099003|261009223027099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	Zn/2Zdcm0atCHV4Fh4kDMuNTMPvYLvWMeEGO6fusQC1cPM51iwGgSm6iif+RC7LiNdoVdXJkcByNILnVA/QfNu453K6hB5La81lFUAjOG9I8wIBOyDpnH4jPUhtlPLhjy8z4U1GP4a7b8kumaZYyZ901V4Q6vhw/TlKnpGC/zwtbkfLcarCYZ6tFcXhQj7ZyJKRl8UD9dY6X8fNn82QuI2ooPYdNI5LAdsS+GcgwvH6jOi97ZjG6P+rNkkN9NaKDSjvcFv1C3Zg+6zuRnFyVxr+2RdFx1PPUtv2YU9tgPeFVLl6N5iVr19G60TaXDwOWYrsFqQ0leBGULpDiEhYUSzHruxQLi0tI6mSSOnxDAsImgqqL346Rtq850nbMCYHxrUgVu1cem6fhSYz3aiUhNT+248APJJiGBXCVPeCyn68DwxQlTV9T2HbZJ3oXeeJvIGWlzrO4647BdjfQDQuojCEFvbITDW9iuz+NXif6VY6o5k6LVac1wUBrel87ORqxj8C+G4XgQEtuKvBsrPkMk0R946O0tr7KgJDtqS3E4LbBrcC2hHMzoiUXGkxL6sWnnK+hM6auXJj3G88EByOz7AyMGC1p/Bwp8FjgnkHaDAvopA+k5JEzu5e2rTqcoobBjARB+Un2xUlUwrULrbSg9lytfQavRSwBovqW5Dglxwk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(19092799006)(7416014)(366016)(376014)(18002099003)(22082099003)(261026121527099003)(56012099006)(261021123027099003)(261026140227099003)(261022075727099003)(261026135527099003)(261021121427099003)(10067099003)(261026130827099003)(261022115727099003)(261022105027099003)(261021130227099003)(261021135927099003)(261022113327099003)(261028144727099003)(261021133027099003)(261102123227099003)(261009223027099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?l53fY9qloSZhHgiaZY+18+2be8/OZwa32v9HaVw8gqlY+s9Pii8nxUJHNMwj?=
- =?us-ascii?Q?LE0MlWE7ifXDMpMHHMXVCHrRzOsWgXcxCOj0+pFYdSCc1rBeeUF3ZakoBjdm?=
- =?us-ascii?Q?V+0LAtLfCAnw34s+1bHGrwqFQ7M9noepylCE3DJ1qFkw0/pEGZTSzKkgKHtY?=
- =?us-ascii?Q?RIT5G2TowfCNeKikFeCPBv5jabzu9/Dp/QGxi4tuj1OCK1YHJqmB9Fkg6TQd?=
- =?us-ascii?Q?DJaiyihmY5kUIhcJXuX8bSV5yYfPmKe6vEjolfsC4yx5KSFK9yg7FacayRZy?=
- =?us-ascii?Q?793q84KzMeRskif3xM6NL76wABhwyOyrF2h+7sVlbYuLFwLnsbiz7Xt88Rsb?=
- =?us-ascii?Q?VQuzgtwOi4Az8DPo/oyUDN5GdyUNaCnIQClI4Mr+70O0mH/JIjErk0VYqT5y?=
- =?us-ascii?Q?wJvvozFxQrpOly+HNSUltXK/ZPcMqEwEHSLwRQKJteQ/dqgaFZ9OJGPjk3K1?=
- =?us-ascii?Q?LUA7OwU8pd6Ln08XrCux1rXmxgzmbGI6/AmoPL4mbLOGkRnUPHTrzvtr9fXr?=
- =?us-ascii?Q?zWgXMoZTv8YWkWtZchxRdL2ASWakNbHMsvtG00Yy4U3stOKLARhV3VLQUsA5?=
- =?us-ascii?Q?6oaZia0n/224Rz7AyxUcog+YhrlPAOFrXkzrjhqOFDLhMph0bh8s92ubllGp?=
- =?us-ascii?Q?c7xjMNh17wavV7OA6OQUUPV5yCVa9Ap7k8zx6CwLen7O3k/1/TrL2YWCE0xi?=
- =?us-ascii?Q?2kOwlc3+FupW+jFmQADc9qr+y83L6M17ym0I12vG52r4ifFcV4oMDdudqxxI?=
- =?us-ascii?Q?25HcjSTvB51HgxzJ4q5smeejO8X00S7Fk1cxFdcbv+l6NwS0Q3C14RrpuJ/k?=
- =?us-ascii?Q?HpRgvpnapsLIZplPCvsiwebRvtTbv9sKCQOoyzlr6oEOI5uIy5SF3E2WLG6Q?=
- =?us-ascii?Q?2ldAcYIY+M8JlL6YFfdAIQSHOn+6J6+xRR4ZUPrib5v0ahg8HixSvkVHgKUo?=
- =?us-ascii?Q?HcC/UyQ2OIterI4mgN+4g0gpkjbzXmG4yV00gu27rXfKWZOIGw3WMsHFTZp/?=
- =?us-ascii?Q?1X91Y6kwHLRsqEwNYegn2V9hkg0Yu4ZJp9V52qtjTE/qDtIuGfa6nFJLRvOW?=
- =?us-ascii?Q?jOQJxbLr48IEoCuqQ7BUWFLfEqMKT6sPzSMlgE+0QMVwY9YApjXC3kWhWlTH?=
- =?us-ascii?Q?3z0HBA5Toas7E4Dxd6+fZ94BdJX+G/tjQD8KcGEaC7bjALoVZbcxB3e4qaPx?=
- =?us-ascii?Q?uSZUbOL6YGgj0uAZpj8vpT3N6PX+vGc6jZX/bNuP41AkAy7F4g++exnHvnJd?=
- =?us-ascii?Q?vk9BgPddhJYXDMHX8N8Fy++PSAWA/Mz4u0KWmAf1OKa/9rab8POKTmTkUxlV?=
- =?us-ascii?Q?nV4xagsgFPFx7hJvQwBEHEE8M32xf7Evlunrtj2J4KX05eEkkiWMpMdBRptX?=
- =?us-ascii?Q?rg5rjLBWKwXVZdzIRcxPxHWex+VZah2fG+F7vEL9/wThubO0tODb8DdeafwB?=
- =?us-ascii?Q?pZwOQAJ0HObiC/xc73/oq1PM1h8NI1A0krbd0SLEA3rGMdZ0yxOkkyvaqz6D?=
- =?us-ascii?Q?D/9ni6xfeD3aY/cFEVZBiCdl3NE3HCfSSujSnfEdM/rdmqMjysgY7OAjEGEu?=
- =?us-ascii?Q?cagIXgYrzUEhTgfQsTmesVLXNX1NS1e4psq34HmgKTnOpS+Nh9p8g21ulL1M?=
- =?us-ascii?Q?g1H6IxtynQaJwX8waRoC61Kn7FrXvtTPUceK+i6O3zRIKArjqbCe9+VT3KRL?=
- =?us-ascii?Q?Xt0Mm1lNMhsD8tMh6VSiLAY9zpc9m127cbBPlPbHHbO1u4qUUaRk7psZ1VTs?=
- =?us-ascii?Q?kHc66LdFl1pIgj9s520Bpz6yPOlqattgxVVQvTZyqf1x7Cf4BmDG?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6827a917-05be-4e35-4c6a-08df57d173dc
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 21:55:21.5882
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: qCkxSiY9SH9v9waEkcL5LfauzYGKywMBAUWHT/Dz0kwfScbh/2TC9lZIMMpq8IEEWvpaalfN/SqRL1Kgxzb5wc5PAMxeK7Xwmj0VcDD9j19sPcNILaecPvCmU1+RAul1
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB456242
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 03:48:12PM +0100, Andrea della Porta wrote:
-> Hi again,
->
-> On 15:16 Wed 09 Dec     , Andrea della Porta wrote:
-> > Hi Frank,
-> >
-> > On 16:53 Wed 02 Dec     , Frank Li wrote:
-> > > On Fri, Nov 27, 2026 at 01:21:54PM +0100, Andrea della Porta wrote:
-> > > > From: Phil Elwell <phil@raspberrypi.com>
-> > > >
-> > > > Use bit 27 of the dreq value (the DREQ cell of the DT DMA specifier) to
-> > > > request that the WAIT_RESP bit is not set.
-> > > >
-> > > > Use bits 24 and 25 of the dreq value to request that wide source reads
-> > > > or wide dest writes are required.
-> > > >
-> > > > These bits are only interpreted by the driver, which translates them
-> > > > into the corresponding bits of the TI register (or of the info field of
-> > > > the control blocks): they are never written to the hardware as they
-> > > > are.
-> > > >
-> > > > Signed-off-by: Dom Cobley <popcornmix@gmail.com>
-> > > > Signed-off-by: Phil Elwell <phil@raspberrypi.com>
-> > > > Co-developed-by: Andrea della Porta <andrea.porta@suse.com>
-> > > > Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
-> > > > ---
-> > > >  drivers/dma/bcm2835-dma.c | 22 ++++++++++++++++++----
-> > > >  1 file changed, 18 insertions(+), 4 deletions(-)
-> > > >
-> > > > diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
-> > > > index 5a9854a3c08e..7bd1fbb2c36d 100644
-> > > > --- a/drivers/dma/bcm2835-dma.c
-> > > > +++ b/drivers/dma/bcm2835-dma.c
-> > > > @@ -154,6 +154,18 @@ struct bcm2835_desc {
-> > > >  				      BCM2835_DMA_FLAG_WAIT_FOR_WRITES | \
-> > > >  				      BCM2835_DMA_FLAG_DIS_DEBUG))
-> > > >
-> > > > +/*
-> > > > + * Flags of the DMA specifier to be translated into TI register bits. They
-> > > > + * are never written to the TI register as they are, as they occupy bits
-> > > > + * which are either reserved or have a different meaning there.
-> > > > + */
-> > > > +#define WAIT_RESP(x) (((x) & BCM2835_DMA_FLAG_NO_WAIT_RESP) ? \
-> > > > +		      0 : BCM2835_DMA_WAIT_RESP)
-> > > > +#define WIDE_SOURCE(x) (((x) & BCM2835_DMA_FLAG_WIDE_SOURCE) ? \
-> > > > +			BCM2835_DMA_S_WIDTH : 0)
-> > > > +#define WIDE_DEST(x) (((x) & BCM2835_DMA_FLAG_WIDE_DEST) ? \
-> > > > +		      BCM2835_DMA_D_WIDTH : 0)
-> > > > +
-> > > >  /* debug register bits */
-> > > >  #define BCM2835_DMA_DEBUG_LAST_NOT_SET_ERR	BIT(0)
-> > > >  #define BCM2835_DMA_DEBUG_FIFO_ERR		BIT(1)
-> > > > @@ -617,8 +629,9 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_dma_memcpy(
-> > > >  {
-> > > >  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
-> > > >  	struct bcm2835_desc *d;
-> > > > -	u32 info = BCM2835_DMA_D_INC | BCM2835_DMA_S_INC;
-> > > > -	u32 extra = BCM2835_DMA_INT_EN | BCM2835_DMA_WAIT_RESP;
-> > > > +	u32 info = BCM2835_DMA_D_INC | BCM2835_DMA_S_INC |
-> > > > +		   WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
-> > > > +	u32 extra = BCM2835_DMA_INT_EN;
-> > >
-> > > why remove BCM2835_DMA_WAIT_RESP?  or previous is wrong for extra?
-> >
-> > You're right, there's no point in moving WAIT_RESP in info. Even though
-> > it should only result in a performance issue (waiting for the response
-> > on all frames instead of only on the last one), there's no point in doing
-> > that.
->
-> ... or so I thought. Checking downstream though, I've found that
-> there is one specific commit that fixes exactly this (moving the WAIT_RESP
-> flag from extra to info), for no spcified reason.
-> I guess that not waiting for the response from every frame on a multi
-> frames mem2mem transaction could led to instability (or maybe saturation)
-> on the bus. After all, waiting for the response is already done in slave_sg
-> and cyclica as well.
->
-> This fix is needed though, maybe it's better to split this patch into a
-> separate one dealing with only this bug.
+The USTT firmware interface on some Dell systems supports only a subset
+of thermal modes, for example only quiet and balanced. When dell-pc is
+registered alongside another platform profile handler, such as the
+Intel SoC power slider (low-power, balanced and performance), the legacy
+platform_profile_choices only lists the choices common to all handlers.
+In this example that is just "balanced", so power-profiles-daemon can't
+switch to power-saver or performance.
 
-Yes, don't mix change, otherwise we don't know the reason why need such
-change.
+Commit 44e94fece517 ("platform/x86/amd: pmf: Add 'quiet' to hidden
+choices") solved the same problem for amd-pmf with asus-wmi by adding a
+hidden choice. Do the same for dell-pc, mapping each hidden choice to
+the closest supported USTT mode:
 
-Frank
+ - low-power is handled as quiet, if quiet is supported
+ - balanced is handled as performance, if balanced is not supported but
+   performance is
+ - performance is handled as balanced, if performance is not supported
+   but balanced is
+
+Hidden choices are not listed in the dell-pc choices attribute, so the
+firmware-supported modes are still the only advertised choices.
+
+When a hidden choice is set, remember it and report it from
+profile_get while the firmware remains in the mapped mode. Otherwise
+the legacy platform_profile would read back "custom", because the
+handlers report different profiles.
+
+Tested on a system whose firmware supports only quiet and balanced,
+with the Intel SoC power slider. With this change,
+platform_profile_choices lists "low-power balanced performance" and
+power-profiles-daemon can switch between all three profiles.
+
+Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+---
+ drivers/platform/x86/dell/dell-pc.c | 80 +++++++++++++++++++++++++++++
+ 1 file changed, 80 insertions(+)
+
+diff --git a/drivers/platform/x86/dell/dell-pc.c b/drivers/platform/x86/dell/dell-pc.c
+index becdd9aaef29..ffa6127b2282 100644
+--- a/drivers/platform/x86/dell/dell-pc.c
++++ b/drivers/platform/x86/dell/dell-pc.c
+@@ -27,6 +27,13 @@
+ static struct faux_device *dell_pc_fdev;
+ static int supported_modes;
+ 
++/*
++ * Profile last requested through a hidden choice, or PLATFORM_PROFILE_LAST
++ * if the last request was for a choice the firmware supports directly.
++ * Protected by the platform_profile core's profile_lock.
++ */
++static enum platform_profile_option hidden_profile = PLATFORM_PROFILE_LAST;
++
+ static const struct dmi_system_id dell_device_table[] __initconst = {
+ 	{
+ 		.ident = "Dell Inc.",
+@@ -180,9 +187,58 @@ static int thermal_set_mode(enum thermal_mode_bits state)
+ 	return dell_send_request(&buffer, CLASS_INFO, SELECT_THERMAL_MANAGEMENT);
+ }
+ 
++/*
++ * Map a hidden choice to the USTT mode that implements it, so that this
++ * driver can follow the other platform profile handlers (e.g. the SoC power
++ * slider) when the firmware lacks a matching mode:
++ *  - balanced is handled as performance if the firmware lacks balanced
++ *  - performance is handled as balanced if the firmware lacks performance
++ *  - low-power is handled as quiet
++ */
++static int thermal_hidden_profile_to_mode(enum platform_profile_option profile)
++{
++	switch (profile) {
++	case PLATFORM_PROFILE_BALANCED:
++		return DELL_PERFORMANCE;
++	case PLATFORM_PROFILE_PERFORMANCE:
++		return DELL_BALANCED;
++	case PLATFORM_PROFILE_LOW_POWER:
++		return DELL_QUIET;
++	default:
++		return -EOPNOTSUPP;
++	}
++}
++
++static bool thermal_profile_is_hidden(enum platform_profile_option profile)
++{
++	switch (profile) {
++	case PLATFORM_PROFILE_BALANCED:
++		return !(supported_modes & DELL_BALANCED) &&
++		       (supported_modes & DELL_PERFORMANCE);
++	case PLATFORM_PROFILE_PERFORMANCE:
++		return !(supported_modes & DELL_PERFORMANCE) &&
++		       (supported_modes & DELL_BALANCED);
++	case PLATFORM_PROFILE_LOW_POWER:
++		return supported_modes & DELL_QUIET;
++	default:
++		return false;
++	}
++}
++
+ static int thermal_platform_profile_set(struct device *dev,
+ 					enum platform_profile_option profile)
+ {
++	int ret;
++
++	if (thermal_profile_is_hidden(profile)) {
++		ret = thermal_set_mode(thermal_hidden_profile_to_mode(profile));
++		if (!ret)
++			hidden_profile = profile;
++		return ret;
++	}
++
++	hidden_profile = PLATFORM_PROFILE_LAST;
++
+ 	switch (profile) {
+ 	case PLATFORM_PROFILE_BALANCED:
+ 		return thermal_set_mode(DELL_BALANCED);
+@@ -206,6 +262,16 @@ static int thermal_platform_profile_get(struct device *dev,
+ 	if (ret < 0)
+ 		return ret;
+ 
++	/*
++	 * Report the hidden choice that was requested as long as the firmware
++	 * is still in the mode it was mapped to.
++	 */
++	if (hidden_profile != PLATFORM_PROFILE_LAST &&
++	    thermal_hidden_profile_to_mode(hidden_profile) == ret) {
++		*profile = hidden_profile;
++		return 0;
++	}
++
+ 	switch (ret) {
+ 	case DELL_BALANCED:
+ 		*profile = PLATFORM_PROFILE_BALANCED;
+@@ -249,8 +315,22 @@ static int thermal_platform_profile_probe(void *drvdata, unsigned long *choices)
+ 	return 0;
+ }
+ 
++static int thermal_platform_profile_hidden_choices(void *drvdata,
++						   unsigned long *choices)
++{
++	if (thermal_profile_is_hidden(PLATFORM_PROFILE_LOW_POWER))
++		__set_bit(PLATFORM_PROFILE_LOW_POWER, choices);
++	if (thermal_profile_is_hidden(PLATFORM_PROFILE_BALANCED))
++		__set_bit(PLATFORM_PROFILE_BALANCED, choices);
++	if (thermal_profile_is_hidden(PLATFORM_PROFILE_PERFORMANCE))
++		__set_bit(PLATFORM_PROFILE_PERFORMANCE, choices);
++
++	return 0;
++}
++
+ static const struct platform_profile_ops dell_pc_platform_profile_ops = {
+ 	.probe = thermal_platform_profile_probe,
++	.hidden_choices = thermal_platform_profile_hidden_choices,
+ 	.profile_get = thermal_platform_profile_get,
+ 	.profile_set = thermal_platform_profile_set,
+ };
+-- 
+2.56.0
+
