@@ -1,74 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796959267;
-	b=gxHZaA7bSkEp6KWo/VI6AUDX5iqPgs/hgeG+vdWhdBB5uw4ySss7C6DbH9E6TWkLGVDV
-	 +bZNGQ+/EvbD1JUPrJuhl1OX50hw1h7Ix/iBEINMau64kG18fXfRIo/7pCZwTCKfu3r2F
-	 cswpoF+X3tfxGRmj6gw/NgzrshxHvmoPaLoIgsnsV8TTAQpbQKXfJvmFY7iUZXl4YLJMq
-	 VUbqIoLB3iBNe/EYhGP6tP/gUcF9XGJjDQcqO8b+zGH6nkPjiCrXUKriHgj6PhMbCRkKO
-	 uW2nz4gG/30JiHFxvIkFZEXpJoj8Be6vtqfGqXzzNf22SpqudczXgwRTU4n3d+B8yZA==
+	t=1796959272;
+	b=IxebSim5jIxJ/DGubbfLVILYW0yMYXLfxxQIUCsyu6BouGhJJAD8kcwOmZ1AAlkq3rjS
+	 Wgi1+bPJo9BAoEjUHbMPYBOXnQ5Mfrw072W9rDwWO9yR9mkxAGm/CFnkdImenZdl4XxlG
+	 DB7uLMgyrGdaqesJSEpc/+6SVZVWaXtn3z67wUwvUofDSBeOKNgRA42/JYGwivkP4PuUA
+	 vmpF/hzOA4HQxr/mFaVFf2NtwJNJN0NfJIyFkM5aEPNuzBP5ni7ZaxUBHyESvB/FMqz2Y
+	 OAFTOlGFMyM8W6kL3RFeG93jHLg26SQ5Xu3LI3sXq8r1arqxNsZGqvO//xJS3vH6Qmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796959267;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=heeh+yA89FyuocyO7My7o/u0WjE7Lx5OXmdXGO+FGI8=;
-	b=HXtSwY1kTkHyZnSCXBKG5WKgd80Opur88mbrBh+tgtO40Jb9yNUe31C5iXLGmc91IOVD
-	 55qAMoguxgC778kTzQWXPbhMU3aP+/btdDMn1cXxpkNeueCcCO0OYSU70psV5piv3P0pP
-	 OR2d+uVxgowIx59503hJksXYnCMtm+rI534hYbjFs0/2PF2z3tU/OcgepoEKWPDZp75NX
-	 EY5leYjn8W9xQ2Mz1TR6lq5jU5v2cE8KKiJQQlbo5J6dgTrDn91e8E2NtOvUKFRrxnN2S
-	 MzkDInWeLytph/1flvGgXmE2qs2clSjUyrkD0yO0jq1tCPo7/pIf8T5BL3j3AEfSEww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796959272;
+	h=DMARC-Filter:DKIM-Signature:Content-Transfer-Encoding:
+	 X-Original-From:In-Reply-To:References:Subject:Message-Id:
+	 Mime-Version:Content-Type:Cc:Date:X-Mailer:To:X-Lms-Return-Path:From;
+	bh=mvrj4j2BwCyE4KOVGK7gCxUtKnZ3D6Z4S7Xa0ccA+p8=;
+	b=wIjppzQyuZGZhd2eYXSglQnPVfNjmupSjqSRxJrQ0mwsL6oUQVataQp9LW87J0MSYMvW
+	 nVj2ASjvh6Kox9Aj/uL/YDgsvNiDtOPhemdOF/P3My7mw1kuEudoKMiBhHPxv+ROzuIFK
+	 Pcgik2scZEGTCIt4IvTYfCtNrRc2n0URA2iU3rc44rZJF03ZOjdGiow521dcY+cb1YxQU
+	 Ghu+pXkJmm5EJPleE4YeER98a+IOwpGpqSAhPaRFkWvhXi0LfzFAzGtYWCz2BKGFn3uEy
+	 PQXPye1V0lsPLC5Wz8Tduh+AxikxcVhzf02WPuX3gzpEi/3sg0WmiZX7ujaMgIAHLXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bnKNGW6z;
-	arc=none smtp.remote-ip=209.85.222.197
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="qExWZ/JU";
+	arc=none smtp.remote-ip=209.127.230.111
+Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFB91606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:21:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFB91606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A6E606A329
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:21:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60A6E606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bnKNGW6z
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-946038e22f5so118436485a.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:21:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796959266; x=1797564066; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=heeh+yA89FyuocyO7My7o/u0WjE7Lx5OXmdXGO+FGI8=;
-        b=bnKNGW6z3y7a6t1IwlCvDJ3wI6ijMX5oTP/6EwRXAPTCA5x6AD5XxqjRv+SXnLcYzp
-         WKuDv+3qPJBrNlwcLOLkmBfYzHolprl4EE95qyPFd8M2lP/+fIsM5M1/2WC5kCt2q/TS
-         tBrdpayIfi1C3inYkEuS+aD5ADKC9hQygHRxkbd5+Q+3rwIpIDRYZ//uvV1QCrjcmhJX
-         2AiSULwfS2Mb19Jyt03aDqM8TE12yMIPvg0PItFmVNZcfWO+9wdyMLEyYhmiIMsvjf/7
-         bdNuxeld3J2GIlAVACB3wMlueRkxYM42m5Nv4KetP5Yjbjj6N96Teeof2pK0x9y67Meg
-         xj7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796959266; x=1797564066;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=heeh+yA89FyuocyO7My7o/u0WjE7Lx5OXmdXGO+FGI8=;
-        b=K6/XECS7td2szf4+Fw88VqGlelvlOEG7ElvqsKjxhsVRbeVDz0hFLyxfCRDbDn4o6S
-         MpoLxmfG+zmlWMc6KZaqr4np9oFM8h7SnC1xeSsOBl63UAmkRiIjwZ0oGRRY6HrH6gsb
-         5F5oIIMrmYDWHNJkaUAMREGCblNbOA0EHLjung7ZcKIUTZc6qtgCQqbWZgmIpIkivaDi
-         yMviw7ZqkR7322JgesuEeMSusX9LDrLCm3YzJpgZGq3ZfcK9maIXsYgH+/iC/3R9lbiQ
-         YhfAMmRvKOzk+mpI6hIV1FE3N5vZht68lml+noWGEhVcZUshxP+YAiStxPqZIRjrd6A+
-         pTEA==
-X-Forwarded-Encrypted: i=1; AL+hErHc46NBv/xd5j02s2l/hCkBMUqMJ1A7/pWwo8DZDNc8eeDZy7dRj8qg3XPJ0mrtNSkBNbF51UH04QeZZEY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9CPDfKpjNEbzh4wk+5amUKt3wlm0owhsFblGJZyzoOCzO/Zrpx
-	9nFjIQ8Nu/IeVSVP7lVihbZvDP36OKG5esAyg5tIfRck4z+6eAtdoHpwdJ9daeFeWBBjG+OXJpW
-	DkA98TLAdgg==
-X-Received: from qknqm12-n2.prod.google.com ([2002:a05:620a:864c:20b0:946:e4b0:d665])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:4406:b0:93e:6620:bde7
- with SMTP id af79cd13be357-94ae6cc307bmr186341285a.20.1796959265460; Thu, 10
- Dec 2026 19:21:05 -0800 (PST)
-Date: Thu, 10 Dec 2026 22:20:16 -0500
-In-Reply-To: <20261202043200.286260-1-omar@blockcast.net>
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=qExWZ/JU
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796959265; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=mvrj4j2BwCyE4KOVGK7gCxUtKnZ3D6Z4S7Xa0ccA+p8=;
+ b=qExWZ/JUvk4FnTnR1VV5lci3WvTqyxnBqZPJKGMfF445H9cZ+Nc8La0Cd5nKUbD/xSnWik
+ QgmXqCEVpwQlcdpxSFwii9U2RpC5j5pXpp9IBsbPJhYVyMd70WmV1kiCp9bhg47koIIfza
+ f14lVIv3T40dtKq9kXnUBAZtS5FoGB0Cs3/b3JNnWaz7U4VNTHgs7q/10Zg5h2q+bKnTtv
+ Z5f79GJB/1ZWo3cjebHd/T6BvKPULuxzdP/AxsLcq32uM1vW7nEJ7oC4aQOIu149shBF5u
+ jis3YOHpJKfsHemx+lGpE2LYC45PM1vyftBJtqy16odiOE9ZHYvkKiL82Jvphw==
+Content-Transfer-Encoding: 7bit
+X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
+In-Reply-To: <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop>
+References: <cover.1796614246.git.changfengnan@bytedance.com> <7003997a0547faef988939bcb18826c1d1749c26.1796614246.git.changfengnan@bytedance.com> <20261208092216.GC1809@lst.de> <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop>
+Subject: Re: rcu reader overhead, was: Re: [PATCH 1/3] blk-cgroup: add an RCU-only fast path to bio_associate_blkg()
+Message-Id: <20261211032049.455048-1-changfengnan@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,101 +58,186 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261202043200.286260-1-omar@blockcast.net>
-Message-ID: <willemb.24374502a8ce6@google.com>
-Subject: Re: [PATCH net-next v6 00/12] amt: add an IPv6 outer transport
-From: Willem de Bruijn <willemb@google.com>
-To: Omar Ramadan <omar@blockcast.net>, Taehee Yoo <ap420073@gmail.com>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Shuah Khan <shuah@kernel.org>
-Cc: Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Willem de Bruijn <willemb@google.com>, David Ahern <dsahern@kernel.org>, 
-	Ido Schimmel <idosch@nvidia.com>
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=UTF-8
+Cc: "Jens Axboe" <axboe@kernel.dk>, "Tejun Heo" <tj@kernel.org>, 
+	"Josef Bacik" <josef@toxicpanda.com>, 
+	"Christian Brauner" <brauner@kernel.org>, <willy@infradead.org>, 
+	<linux-block@vger.kernel.org>, <cgroups@vger.kernel.org>, 
+	<rcu@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Date: Fri, 11 Dec 2026 03:20:49 +0000
+X-Mailer: git-send-email 2.39.5
+To: "Paul E . McKenney" <paulmck@kernel.org>, 
+	"Christoph Hellwig" <hch@lst.de>
+X-Lms-Return-Path: <lba+26b1b6c1f+220a04+vger.kernel.org+changfengnan@bytedance.com>
+From: "Fengnan Chang" <changfengnan@bytedance.com>
 
-Omar Ramadan wrote:
-> The amt driver runs AMT (RFC 7450) only over IPv4: the relay and the
-> gateway bind one AF_INET UDP socket and every message is routed and
-> sent with the IPv4 helpers. RFC 7450 defines the protocol over either
-> IP version, with an IPv6 form of the Relay Advertisement, so a gateway
-> on an IPv6-only access network cannot reach an amt relay today.
-> 
-> This series adds an IPv6 outer transport to both modes. The outer family
-> is fixed when the link is created: an IPv6 local address
-> (IFLA_AMT_LOCAL_IP6) selects IPv6, and the inner multicast family stays
-> independent, so an IPv6 tunnel carries IGMP/IPv4 and MLD/IPv6 alike.
-> 
-> Use case, which Jakub asked about on v1: Blockcast runs amt relays and
-> gateways to deliver multicast video over networks that do not carry
-> multicast natively, and some of those access networks are IPv6-only.
-> The gateway side has to reach a relay from such a network, and the
-> relay has to answer it, so both ends need the IPv6 form.
-> 
-> Patches 1-5 convert the relay: the AF_INET6 socket, the IPv6 Relay
-> Advertisement, tunnel state keyed on a union amt_addr, and the
-> Membership Query, Membership Update and Multicast Data paths, which
-> share one amt_udp_xmit() instead of IPv6 twins of each sender. Multicast
-> Data over IPv6 is checked against the tunnel MTU and never fragmented,
-> and the source of an SSM group is sent a Packet Too Big. Patch 6 sizes
-> headroom and MTU for the 40-byte outer header. Patches 7-8 convert the
-> gateway; the learned IPv6 relay address is published under a seqlock
-> because, unlike the IPv4 one, it cannot be stored in one access. Patch 9
-> adds the netlink attributes, last, so that no intermediate commit can
-> create a half-working IPv6 device. Patch 10 adds the AMT headers and
-> selftests to MAINTAINERS, and patches 11-12 add selftests. amt_v6.sh
-> needs the same tools as amt.sh (smcroute, socat, nc, jq, tc), and
-> tcpdump for the Discovery checks, which skip without it.
-> 
-> The series is based on net-next ccb81d5e317b, which carries the
-> six-patch "amt: relay tunnel lifetime, validation and request-path
-> hardening" series (net v7, merged in 24630ff92eff). It depends on that
-> series: the tunnel creation, MAC and per-source cap that patch 3 re-keys
-> are the ones it introduced.
-> 
-> The IPv6 Relay Advertisement is sent from the address the Discovery was
-> sent to, as RFC 7450 s5.1.2 requires, so a gateway can discover the
-> relay through an anycast or secondary address. A Discovery sent to a
-> multicast group, or from ::, is not answered, since neither can be used
-> as an address. A relay also drops a packet from the wire whose outer
-> source is one of its own addresses, unicast or anycast, as IPv4 input
-> does with a martian: it would answer it to itself over lo. 8/12 exports
-> ipv6_chk_acast_addr() from net/ipv6/anycast.c for the anycast half, a
-> one-line change outside amt. The IPv4 Advertisement has always been sent
-> from local_ip, which breaks the same case for an IPv4 gateway. This
-> series leaves that alone: it changes the behaviour of existing IPv4
-> relays and is not needed by the IPv6 code. The IPv4 control senders also
-> look the route up with a zero TOS while the packet carries AMT_TOS,
-> which is the mismatch that patch 2 avoids for IPv6; that is a possible
-> separate fix for net.
-> 
-> The IPv6 socket is bound to the underlying link. That makes the IPv6
-> route lookups strict about the output interface, as the IPv4 ones
-> already are, and keeps link-local peers on other links out of the
-> tunnel table. An IPv6 gateway accepts a zero UDP checksum on Multicast
-> Data only, as RFC 7450 s5.2.3.3 requires; a relay requires the
-> checksum on everything.
-> 
-> The IPv6 tunnel MTU follows the route's path MTU, as on every IPv6 UDP
-> tunnel in the tree. RFC 7450 s5.3.3.6.1 and s6.1 want a relay to offer
-> a switch that turns dynamic tunnel MTU adjustment off. The IPv6 stack
-> gives a tunnel no way to do that: it records every Packet Too Big in a
-> route exception before it looks up the socket, and "mtu lock" does not
-> apply to IPv6. So this series does not offer the switch. Patch 5
-> explains this in detail, and sends the Packet Too Big only for an SSM
-> group, as RFC 7450 s5.3.3.6.2.2 asks.
-> 
-> Received headers are handled as commit 3656a79f94c4 ("amt: re-read skb
-> header pointers after every pull") requires. amt_rcv(),
-> amt_request_handler() and amt_update_handler() copy the outer source
-> address by value before any pull, or after the last one. The discovery
-> and advertisement handlers take header pointers only after their last
-> pskb_may_pull(), and the send paths never pull the received skb.
+Hi Paul, Christoph,
 
-Please fix the shellcheck errors in the new amt_v6.sh and amt_gw_v6.sh
-selftests and address or respond to the two Sashiko Medium findings on
-Patches 5 and 7 (oversized IPv4 multicast payload handling and
-amt_send_ctrl_v6() TX error accounting) in v7.
+On Tue, Dec 08, 2026 at 02:27:33PM -0800, Paul E. McKenney wrote:
+> This appears to be preemptible RCU, and non-preemptible RCU, for example,
+> that used in a CONFIG_PREEMPT_LAZY=y kernel, should be significantly
+> cheaper.  (It would be even cheaper in a CONFIG_PREEMPT_NONE=y kernel,
+> but these are not quite as readily available as they used to be.)
 
-pw-bot: cr
+One detail worth pointing out: the v7.4-rc4 baseline kernel already had
+CONFIG_PREEMPT_LAZY=y enabled.  However, because CONFIG_PREEMPT_DYNAMIC=y
+is enabled by default on x86_64, kernel/rcu/Kconfig still selects
+CONFIG_PREEMPT_RCU=y ("default y if (PREEMPT || PREEMPT_RT ||
+PREEMPT_DYNAMIC)").  So a default PREEMPT_LAZY + PREEMPT_DYNAMIC build
+still pays the out-of-line __rcu_read_lock() / __rcu_read_unlock() cost.
+
+> According to the parent post [1], the above numbers are percentages
+> of cycles according to perf.  In the past, perf measurements showing
+> large overheads in __rcu_read_lock() and __rcu_read_unlock() have been
+> false positives.  But things might be different this time, and the ratios
+> between the __rcu_read_lock() and __rcu_read_unlock() percent-cycles are
+> not implausible.  Especially given that this appears to be a UP benchmark.
+>
+> So I put together a macro version of rcu_read_lock() in the patch
+> below, which is imaginatively named rcu_read_lock_inlined().  The
+> include/linux/sched.h header file must be included in any file that
+> invokes this macro, so this is just an experiment, not something that
+> could reasonably be upstreamed.
+>
+> But if using rcu_read_lock_inlined() shows system-level performance
+> improvement (not just perf percentages!), especially if it does so in an
+> SMP benchmark, it might be worth looking into the contortions that have
+> been posted in the past to reduce the overhead of both __rcu_read_lock()
+> and __rcu_read_unlock().
+
+I tested this on unmodified v7.4-rc4 with four kernels to check the
+end-to-end impact:
+
+- c0 (baseline): v7.4-rc4 with CONFIG_PREEMPT_LAZY=y and
+  CONFIG_PREEMPT_DYNAMIC=y (CONFIG_PREEMPT_RCU=y).
+- rculock: c0 + your rcu_read_lock_inlined() macro wired into the hot I/O
+  call sites (block/blk-cgroup.c, block/blk-core.c, block/blk.h,
+  block/blk-mq.h, include/linux/percpu-refcount.h, include/linux/cgroup.h,
+  io_uring/{io_uring.h,io_uring.c,tw.c,wait.c}, and lib/xarray.c).  Exact
+  same .config as c0.
+- rcuboth: rculock + a symmetric rcu_read_unlock_inlined() macro (inline
+  decrement of current->rcu_read_lock_nesting, calling an exported
+  rcu_read_unlock_special() only when nesting hits 0 and
+  unlikely(current->rcu_read_unlock_special.s) is non-zero) wired into the
+  same call sites.  Exact same .config as c0.
+- rcunp (non-preemptible RCU control): unmodified v7.4-rc4 with only
+  CONFIG_PREEMPT_DYNAMIC disabled while keeping CONFIG_PREEMPT_LAZY=y
+  (the only .config delta vs c0 is -CONFIG_PREEMPT_DYNAMIC and
+  -CONFIG_PREEMPT_RCU).
+
+Test setup: 2x Xeon Platinum 8457C, gcc 8.3, single raw Solidigm NVMe SSD
+(NUMA node 0), t/io_uring 4K random reads (fixed files/buffers, cgroup
+v2).  All four kernels were booted twice in forward and reverse order
+(8 kexec boots total), with 3 x 8s IOPS runs and a 4s perf stat window
+per case per boot, plus perf record -F 4999 on the forward pass.
+
+Single-core CPU-bound IOPS (average of 2 boots, vs c0; boot-to-boot
+variance between forward and reverse passes was 0.0-0.7%):
+
+Case                    c0 (MIOPS)   rculock         rcuboth         rcunp
+1c-poll-qd512 root        2.674      2.685 (+0.44%)  2.710 (+1.37%)  2.728 (+2.02%)
+1c-poll-qd512 nonroot     2.590      2.618 (+1.06%)  2.669 (+3.02%)  2.694 (+4.00%)
+1c-irq-qd256  root        1.320      1.320 (+0.00%)  1.340 (+1.52%)  1.350 (+2.27%)
+1c-irq-qd256  nonroot     1.278      1.285 (+0.55%)  1.310 (+2.50%)  1.320 (+3.31%)
+
+perf stat per-I/O counters (average of 2 boots; bm/IO = branch-misses/IO,
+ic-miss/IO = L1-icache-load-misses/IO):
+
+Case                  kernel   cyc/IO (d)   insn/IO (d)  IPC   br/IO (d)  bm/IO ic-miss/IO (d)
+1c-poll-qd512 root    c0       1146         4066         3.55   808       2.24   6.62
+                      rculock  1138 ( -8)   4048 ( -18)  3.56   801 ( -6) 2.18   6.08 (-0.54)
+                      rcuboth  1128 (-18)   3984 ( -82)  3.53   794 (-14) 2.24   6.03 (-0.59)
+                      rcunp    1121 (-25)   3934 (-132)  3.51   786 (-21) 2.34   5.85 (-0.77)
+
+1c-poll-qd512 nonroot c0       1186         4284         3.61   852       1.92   6.24
+                      rculock  1164 (-22)   4236 ( -48)  3.64   838 (-14) 1.98   5.87 (-0.37)
+                      rcuboth  1144 (-41)   4126 (-158)  3.60   826 (-26) 2.13   6.12 (-0.12)
+                      rcunp    1135 (-50)   4062 (-222)  3.58   817 (-36) 2.23   5.69 (-0.55)
+
+1c-irq-qd256 root     c0       2344         4610         1.97   902       1.92  23.40
+                      rculock  2344 (  0)   4576 ( -34)  1.95   892 (-10) 2.00  27.29 (+3.89)
+                      rcuboth  2318 (-27)   4492 (-118)  1.94   884 (-18) 2.02  22.98 (-0.42)
+                      rcunp    2292 (-52)   4428 (-182)  1.93   873 (-29) 2.01  20.80 (-2.59)
+
+1c-irq-qd256 nonroot  c0       2420         4818         1.99   945       1.92  25.80
+                      rculock  2406 (-14)   4772 ( -47)  1.98   931 (-14) 1.99  28.53 (+2.73)
+                      rcuboth  2362 (-58)   4643 (-176)  1.97   917 (-28) 2.02  24.07 (-1.73)
+                      rcunp    2344 (-76)   4572 (-246)  1.95   906 (-38) 2.01  22.21 (-3.59)
+
+2c-irq-qd256 nonroot* c0       2712         4887         1.80   958       2.00  27.41
+                      rculock  2726 (+14)   4828 ( -58)  1.77   942 (-16) 2.05  30.95 (+3.54)
+                      rcuboth  2740 (+27)   4690 (-197)  1.71   926 (-32) 2.06  25.50 (-1.91)
+                      rcunp    2672 (-41)   4622 (-264)  1.73   916 (-42) 2.06  23.76 (-3.66)
+
+4c-irq-qd128 nonroot* c0       4236         5604         1.32  1110       3.09  65.42
+                      rculock  4232 ( -4)   5548 ( -55)  1.31  1096 (-15) 3.10  65.18 (-0.24)
+                      rcuboth  4230 ( -6)   5412 (-192)  1.28  1080 (-30) 3.12  61.91 (-3.51)
+                      rcunp    4222 (-15)   5338 (-266)  1.26  1069 (-42) 3.12  63.43 (-1.99)
+
+perf report symbol breakdown (nonroot, self % of cycles, forward boot):
+
+1c-poll-qd512 nonroot             c0      rculock  rcuboth  rcunp
+  __rcu_read_lock                 1.24%   0.15%    0.25%      -
+  __rcu_read_unlock               2.39%   2.39%    0.21%      -
+  blk_mq_submit_bio               4.61%   4.73%    4.59%    4.89%
+  blk_mq_end_request_batch        4.26%   4.53%    4.73%    4.70%
+  blkdev_direct_IO                2.34%   2.47%    2.49%    2.64%
+  bio_associate_blkg              1.27%   1.11%    1.08%    1.11%
+  bio_associate_blkg_from_css     1.04%   1.04%    1.00%    0.98%
+
+1c-irq-qd256 nonroot              c0      rculock  rcuboth  rcunp
+  __rcu_read_lock                 2.07%   0.16%    0.15%      -
+  __rcu_read_unlock               2.25%   2.11%    0.10%      -
+  io_req_local_work_add           3.50%   4.77%    4.53%    5.02%
+  blk_mq_submit_bio               4.18%   3.84%    3.87%    3.98%
+  blk_mq_end_request_batch        2.94%   3.04%    3.17%    3.21%
+  bio_associate_blkg              1.24%   1.06%    0.96%    1.14%
+  bio_associate_blkg_from_css     0.79%   1.04%    0.72%    0.92%
+
+Observations:
+
+- Inlining rcu_read_lock() alone (rculock) yields modest end-to-end
+  gains: +0.4% to +1.1% on polled, and +0.0% to +0.6% on IRQ.  Even
+  though ~90% of __rcu_read_lock samples disappeared and instructions/IO
+  dropped by 18-48 (branches/IO by 6-14), L1-icache-load-misses/IO on the
+  IRQ path increased (+3.89 root / +2.73 nonroot on 1c, +3.54 on 2c),
+  offsetting much of the win.  Also, io_req_local_work_add rose from
+  3.50% to 4.77%, showing that part of the nesting update cost simply
+  moved into the caller.
+
+- Most of the PREEMPT_RCU reader overhead is in __rcu_read_unlock().
+  Inlining both lock and unlock (rcuboth) roughly triples the gain to
+  +1.4% to +3.0% IOPS (-82 to -176 insn/IO, -18 to -58 cycles/IO), with
+  L1 icache misses returning slightly below baseline (-0.1 to -1.7/IO).
+  So the perf percentages on this workload reflect real end-to-end cost
+  rather than a false positive, with unlock accounting for roughly
+  two-thirds of it.
+
+- Disabling PREEMPT_RCU (rcunp) gives the largest improvement: +2.0% to
+  +4.0% IOPS (-132 to -246 insn/IO) and the lowest L1 icache misses on
+  the IRQ path (-2.6 to -3.6/IO).  It covers the remaining kernel-wide
+  call sites and avoids loading current or checking
+  rcu_read_unlock_special via smaller per-CPU preempt_count operations.
+
+- Regarding SMP (* above): on this single Solidigm SSD, 2c-irq-qd256
+  (~2.3M IOPS) and 4c-irq-qd128 (~2.62M IOPS) show the same per-I/O
+  instruction reductions as single-core (2c nonroot: -58 / -197 / -264;
+  4c nonroot: -55 / -192 / -266), but because the single drive saturates
+  around ~2.62M IOPS (and 2c already saw 2-3% boot-to-boot variance on
+  c0 itself near the drive ceiling), these single-disk runs cannot
+  isolate CPU-bound SMP IOPS scaling.
+
+> Or, as you say, to be a bit less aggressive about using rcu_read_lock()
+> and rcu_read_unlock() where they are not absolutely needed.  Especially
+> given that there are lockdep checks for being in an RCU reader.
+
+Agreed.  As long as PREEMPT_DYNAMIC=y remains the default and pulls in
+PREEMPT_RCU=y, the real system-level cost of RCU readers on a hot
+single-core I/O path is around 2-4%, mostly in __rcu_read_unlock().  Any
+effort to reduce PREEMPT_RCU reader call overhead would need to cover
+both __rcu_read_lock() and __rcu_read_unlock() to see meaningful
+end-to-end gains; in the meantime, avoiding unnecessary nested RCU read
+sections in per-I/O hot paths remains directly worthwhile.
+
+Thanks,
+Fengnan
