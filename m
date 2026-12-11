@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796973641;
-	b=10yuGGKZ2n7OomuhtKMCdGVkONrhxP/OhQYAqeIn7e/GN+Hm12UUZSQwehfxwaaaj5A2
-	 4SWX6bUAv1l60jm9rJKFlGoc4V+MPwtXPki7s99YLTFdHxTuZWbximK+BZRvTgVhw9QPo
-	 4lCxHODTWCmN3Z86bQpYoyW2LQu39EuHMXBQW5L6+NFEdptQRGpj/TBIjQCi/QymVcayd
-	 O7NZ6vpEyTCQGje/cJ5Z+uAu4VQwyC1V7H4+10LZoEcB8w95YpZgfhKyVcAW56lJso9ut
-	 61kGdAuhndkBtEDEJWuoBxmXo2QUZb91RXDG/KrN324dK9aDos5brbf8AW/n8wazMiw==
+	t=1796973643;
+	b=0FVTRAOhAVlakFT7M02hnFhZtvsx4Y/EMz5g/F1fXIKCNeJjhJDecvvSoj9ARFSzl8MG
+	 pwIB0i7fEznB1v8sNDt8oWo9O1w2W9ddnHZs9tM+XZHsiPITSK724JxWBq6tP6Hu+PAvl
+	 8hH83KIepm148Ro475M4fb7ZmJ05gbvh7crsfux4qp3jLA3k+5IPdK0VOLn7MHRmcRqCe
+	 tj+1yY5dV7eqxY5FApLEX8Df3GwWYfSlUjkd2v3bdR/2/yjJ+YPV9SQdDuQFK4zk7/zUU
+	 ZTbXrackYADqpV/pzz1fep7q0CElvGmSZy8BevFuyquRIRyIJTwzskD6Szeh8RP7ZpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796973641;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796973643;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=wx6da51bNDvwUQ4xiGzULKixb2T2tbAy62Z9JOB2yU8=;
-	b=4LMc5XErsKEimF65U1Lii27iGewW1+fqK9ND0vUBeFEBtnZ/GXiGzg8Jzd+XSFfYeH0P
-	 3bxAhuR4mnoBdgoIBLfPIu/INem0qmqt+AT720yN3FGo9qykNMFfqlVlkNV9Xsvnw/zli
-	 SQ953kXKVsfOYdV6/FVFhmHfei8CGfV3O2ThFiGF9AYeEiEVmHAT2Td5n0WM7Ah82k7ns
-	 WmPxFj3cC9dpap9eW8W6ppx1eKtEq7ABxOWd0q0z5UqKdg2Vkh6JsN3jhcjS6hGtyoI59
-	 aHU6DWmI6dU29wDOegIaD8/YiMoJqBKzJ4lAr5Ionwqxl0R+u/95U93jXuudpSkplvA==
+	bh=y0Bf0k8zhcSe0g7wA30mXg90pwj/2iauICo6KItGz/0=;
+	b=Mh8HWNVsoo8iylwGphUk/EslBEhf7fQWBfpVyI5TMPI8f1cQkDUuGcmmGDqcv+rSpYIK
+	 hVfHcXnUiqKQlPwTVld+EM8APIh+3kSc+a+41xutJYXukSjR6q7vOJjzobvI91YytsGHM
+	 i+DvTMjth4P2te5N85pE56swpWZdctLrOMcwVUCpepMbZqC0iizkU/UJB3GweFu2oHpnI
+	 6Ids5MHF+0uZ3ysnJBwbPalcAk2OJm59wHHCZGCAd7YibpPNsqPgQf/bB801Ufs4T5kaX
+	 VagD2srtL7U4nDztdhnZI5Kihg+FsvnhavJ/T/sJD5s09bn1d6MOrajt5l2pttolAGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SLiyKQ/Q";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VwJucRuC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8537C606A698;
-	Fri, 11 Dec 2026 07:20:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33B2C606A339
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:20:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLiyKQ/Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 617801F0093B;
-	Fri, 11 Dec 2026 07:20:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VwJucRuC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF5B91F00A11;
+	Fri, 11 Dec 2026 07:20:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796973641;
-	bh=wx6da51bNDvwUQ4xiGzULKixb2T2tbAy62Z9JOB2yU8=;
+	s=k20260515; t=1796973642;
+	bh=y0Bf0k8zhcSe0g7wA30mXg90pwj/2iauICo6KItGz/0=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=SLiyKQ/QYYjU7rXdYSfggZkO/PRJvScwLglEfHnJmSIvdNMLQaTzjIo4fpx9CjC3K
-	 mki9MVgG2WB7xcy3vPqGx+5uKIsyJiqG7h21NiTn5AtK7ssJMCZIjfUIY/w8hZ15eK
-	 116h7RCuW11u95xrBSZoPKxmn4gS1JrJaF8bpYRJv/jNwfjCAPKjdPBkQdjWA7sAH3
-	 sqP9Iq1GQoFCpwhfILHFaTjsJX1BNRuPNF3JpaSWpcqSr7Axsg7Fxp73nXtHMOhAel
-	 CV7junywhtgffrgKB+CqrJMINaquFZhmYBPEsoNmjHSE7pQ5VEbS+QLBVQh5RLWXFo
-	 zWPEpUOKDVpBg==
+	b=VwJucRuCpqLk/t6FNIt8FvZscrflyzrvrHmfZEX8JJaFJt2TdYyb0uqYMynAS1Pbr
+	 u62I/6qYWmXtYQxasW8D0bZBAQ/tUgJ0QtTdlzNfEklDhp4xin42UGbiAPZhI5jfI3
+	 M9oz+VPELOeWrqEiUhFeKHlYQyXdpTVdBBPb6Vv/bENzdMMiaMVbP+PuzVqUfyXVVt
+	 qBxP51lDes+ztaVRf/hCjQhN/LitRQwDAvzYCnkmMQinRG1QNFJ0EeYNDSnnjwphIe
+	 Kv2svZwxrISMFC6YnpSmECP6lJM7XdIGRsqQw7m0meFY2Veacwi7gIONFG9fzoo1Lk
+	 ffiWm8zPqWxOw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 599A7380044D;
-	Fri, 11 Dec 2026 07:20:41 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BA7380044D;
+	Fri, 11 Dec 2026 07:20:42 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,39 +54,35 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [f2fs-dev] [PATCH] f2fs: log the inline-data inode before
- dropping
- its reference
+Subject: Re: [f2fs-dev] [PATCH] f2fs: drop obsolete f2fs_compress_aops
 From: patchwork-bot+f2fs@kernel.org
 Message-Id: 
- <179697363989.4142832.15654395250273071586.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 07:20:39 +0000
-References: <20261207071104.3790955-2-chao@kernel.org>
-In-Reply-To: <20261207071104.3790955-2-chao@kernel.org>
+ <179697364139.4142832.548881553821881628.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 07:20:41 +0000
+References: <20261210025711.2901842-1-chao@kernel.org>
+In-Reply-To: <20261210025711.2901842-1-chao@kernel.org>
 To: Chao Yu <chao@kernel.org>
-Cc: jaegeuk@kernel.org, vulab@iscas.ac.cn, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net
+Cc: jaegeuk@kernel.org, linux-kernel@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net
 
 Hello:
 
 This patch was applied to jaegeuk/f2fs.git (dev)
 by Jaegeuk Kim <jaegeuk@kernel.org>:
 
-On Mon,  7 Dec 2026 07:11:05 +0000 you wrote:
-> From: Wentao Liang <vulab@iscas.ac.cn>
+On Thu, 10 Dec 2026 10:57:11 +0800 you wrote:
+> From: Chao Yu <chao@kernel.org>
 > 
-> gc_data_segment() calls iput() and then formats inode->i_ino into the
-> error message.  If that was the last reference, the inode has been
-> evicted and the inode number is read from freed memory.
+> Commit 6a78d0488116 ("f2fs: cache: use compress cache") has dropped
+> f2fs_compress_aops definition, let's remove obsolete declaration.
 > 
-> Move the message ahead of iput() so it is emitted while the inode is
-> still pinned.
+> Signed-off-by: Chao Yu <chao@kernel.org>
 > 
 > [...]
 
 Here is the summary with links:
-  - [f2fs-dev] f2fs: log the inline-data inode before dropping its reference
-    https://git.kernel.org/jaegeuk/f2fs/c/898434385bb2
+  - [f2fs-dev] f2fs: drop obsolete f2fs_compress_aops
+    https://git.kernel.org/jaegeuk/f2fs/c/659a89dc5a1a
 
 You are awesome, thank you!
 -- 
