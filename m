@@ -1,49 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.22.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796975358;
-	b=VlW+U+VUQb+DsTFfGAkwNrZPGP6f+41W4bWPzYLSyVItwWnk556hlotW9ohj6kBfiDuq
-	 lrt9aM4Tcf9vclPehu4XfHQ5nhpT0OhQjNg6DQNd8nds4MeHt96gB9vTEM0GP/GQ/qE9B
-	 M6FkIEwNQ4MWnGhX91zCKNgL+5fZMWEiwz1nmAt04yVYJin6Ed5OMXCvjX9/9G10DvPj7
-	 HlRevqGapPd+Tdc3/hXOK48CkIpisDGV4E2OgGZt50h2+fOU/Mjaj5bZjmfb5b52LObtS
-	 NZq0Rnwrpbo2fCYdzU4oV/u7uYOL4XKCEynTFsngrA+4ryg2Jyg/pj6XHD4lLwDML3w==
+	t=1796975381;
+	b=f07K2C2AuZiU6k4RE4+f8ldKkpxScBQHKD9C4osC7fV7QFoFLTx14qIWoZZ5TZ+ck/UR
+	 ZAJw4PcdB/QrKo7T8bB5L8X3M/fKqKbjkpRGnk0S8mzMZnO2h5T3tCDV3u2Ce6kEmtvcN
+	 B0WyoShJc/M83dB8cGXXs+f86HNJBZFqFnFLk6xlg9OLHgImvIP+s1Yi7SJnokRD3Hcpm
+	 pOTr7rqf51gzabSY/yc+0F7shA/PZ+yaI1aH4hjQfpf3uvJuzR+HtZI7IKTHjOePolee7
+	 p91pnZXMLfTuSQ1AVrFgj47NmksQ55hMHnU2LXh1yJO3VYoBei6MkR2Olu2TXy4k4jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796975358;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
-	 X-QQ-RECHKSPAM;
-	bh=fSYnLSVW2+DM+ahE8OvpKxoBdO88hHAcYVFKH94sWtA=;
-	b=dooZp/ny/pnPfOuRfFHbSjToRHYbdV+gg6KTG2dWDKMTie92vbkr7Kil3yQyktN1u2/s
-	 NVB/tsfxuZ94Nsi7gNfkAaYsN0AfiFAUBtpLOxuVACcpl2r+p3WtSuROYV8EWCLobBcos
-	 G3Y3lxhBurQG4sfPnoXbe76XhS2La3nPri0cteQO7tcgap3sMgFPG9ZHWShhTTKs+mRIR
-	 9nHBrQN/86/ZftckkpNPjbSiV8hddSO0ao74+pwSd74Ed42BY9w2spTBWKF1k3sp0U0/Z
-	 o34JPCOvH8mMKdBepkrsnPqMFnbmBOcMZo/n93gwNUvggsCmCrhk4Dt2FHG8Wff+nQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796975381;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=2e74VlazCSMkrbo3j8nNQwu7zUuD1bICXyzqsXvO/IQ=;
+	b=TCZBplH7zhnLHWB5snbAQE+4N7c8WKzwN2yyxXpAkVmscRD3r0zjlmB6ejLV3x8rDZpa
+	 pqVhNHzxCMc4r0kQIP1+PRkGs4r8JmYf/MCcSrvs4iVKZpfSKfXnoIHiks5uS6oghmBLh
+	 XEEt1qYb9tzQqXKIm4f+6w9iPmRioEabL2/+mCMksyguW9mo+AUT5sWmurhd+Unxe6PK0
+	 2mQknMafBASjLwBUoRxMM6XK8/nH+kE2c6OKo4NfG1TUx67hlCTGyKS0/NuLIcJsdtAqM
+	 VcbNVR7/vkndgkwY+DMFs8scc5wkv8e7f4SAtAukIa2OAFEdlFSel+YI1GkraRzDXNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=radxa.com;
-	spf=pass smtp.mailfrom=radxa.com;
-	arc=none smtp.remote-ip=54.207.22.56
-Received: from smtpbgbr2.qq.com (smtpbgbr2.qq.com [54.207.22.56])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4E65606A31D;
-	Fri, 11 Dec 2026 07:49:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4E65606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: zesmtpip3t1796975329tfa06a060
-X-QQ-Originating-IP: TWLNijE8Ayld4qqk502LM6kILrMb1AeXb3oTzO9889U=
-Received: from [192.168.30.32] ( [localhost])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Fri, 11 Dec 2026 15:48:46 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 2244820364198984395
-EX-QQ-RecipientCnt: 19
-From: Xilin Wu <sophon@radxa.com>
-Date: Fri, 11 Dec 2026 15:48:26 +0800
-Subject: [PATCH v3 4/5] media: iris: Preserve timestamps on error buffers
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ADgpkcOf;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 23EFB606A31A;
+	Fri, 11 Dec 2026 07:49:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23EFB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ADgpkcOf
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DE9AE143D;
+	Thu, 10 Dec 2026 23:49:36 -0800 (PST)
+Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id BD4CE3F7B4;
+	Thu, 10 Dec 2026 23:49:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796975379; bh=w/FTprgSj42mbyU07Q+nS0EDw0d4q/dTlUoLSHWiQIg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=ADgpkcOf8/9pLnnnD5fDJI/ay6R8ZCfCfmx4tuZCFnGpo2HqHUmsuDXT9PZzu+Ds/
+	 0Oco14aVcQmU0PWuz4bJcq7UdzjaMuLs7Iy6i2A/CYBcKr9aEktC8YYW7R45g7KjuF
+	 vtFJvPG28w2gUXyLkUSHkzTvxthmUCokUM0dErfQ=
+Date: Fri, 11 Dec 2026 07:49:33 +0000
+From: Cristian Marussi <cristian.marussi@arm.com>
+To: Jelly Jia <jelly.jia@cixtech.com>
+Cc: John Ogness <john.ogness@linutronix.de>, Petr Mladek <pmladek@suse.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	cix-kernel-upstream@cixtech.com,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Cristian Marussi <cristian.marussi@arm.com>, printk@lists.linux.dev,
+	linux-pm@vger.kernel.org, arm-scmi@vger.kernel.org,
+	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [BUG] printk/nbcon: IRQ-side console flushing causes SCMI
+ timeouts during resume
+Message-ID: <axurDbZy_o9GOanX@pluto>
+References: <axkojoXFqfR6LI0f@ubuntu>
+ <874iclzceu.fsf@jogness.linutronix.de>
+ <axp768dsfhNBI0vf@ubuntu>
+ <87y09xxitd.fsf@jogness.linutronix.de>
+ <axuZ4Axpj/f2TeIc@ubuntu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,84 +71,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-iris-va-fixes-v3-4-41b1b1b554d4@radxa.com>
-References: <20261211-iris-va-fixes-v3-0-41b1b1b554d4@radxa.com>
-In-Reply-To: <20261211-iris-va-fixes-v3-0-41b1b1b554d4@radxa.com>
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
- dragon@radxa.com, Chris Obbard <chris.obbard@oss.qualcomm.com>, 
- Deepak Sikri <sikrid@qti.qualcomm.com>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- Loic Minier <loic.minier@oss.qualcomm.com>, 
- Jason Pettit <jason.pettit@oss.qualcomm.com>, Xilin Wu <sophon@radxa.com>, 
- sakimidare <ssmzhn@163.com>, Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1358; i=sophon@radxa.com;
- h=from:subject:message-id; bh=vdf/xCe7T0LZ/Pkuqe01b9OLBykn0hkJptSR34kuB6E=;
- b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNnSqy72bkz+8Xap+mHGvWq8Jn85Jt053uS6ri0ncWp1i
- OfLJwKaHaUsDGJcDLJiiiwK8Qxz2Stzrz0VK9WDmcPKBDKEgYtTACbyoojhfwmHi9qRixKX2gTU
- 4+9e95vTwfLF59s97dnfBayubGc5rcPI8NSY1ywjvet+pELy9OIHWw/rB8VySVucunv+oOyy6Vz
- pHAA=
-X-Developer-Key: i=sophon@radxa.com; a=openpgp;
- fpr=205F009D07796DD6E516752E32C31567AD9E324E
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: NWLpwLZrMWrIBzGvxVtMu8MO8t4cHCRISIg+LwV/FIMnGoOp9Kl24JJ+
-	p0GQuL7/cZp/50mO3W+EKX6INLiNwDEWtDNS0ptVOHVj6RpsgEvDVhoUH+rSukfuN/BXY0V
-	Is/zAhAZNaWUSYQEtUPC0eOft9Wcmblnf+odEmlWe4DIcv+EdqQAsy4Shh3bwaZo543BtXG
-	XSzOAm0XQrCvpTrOH3AciXQ0jRaKG/BSg4e959NY5HMQEGus7kNofAXGQYYvO/b4wJKpc4J
-	t9stsOLBtGHVKREWGxfrhwvDEHjPC1keHEn581zmzSSr7Q0xIvga6cBbE5awH/3EK1L8g4R
-	jQ1mEttOYnla3VecPDMeP3h4mg3Fy1x7H+3qTi7P38+jkJoAHlRnsikPuPH7s2xcxhhBOkc
-	Mab8UdwZSId7MaTrX82aX3ie2+qzOouzgm56mZtSbTYaK+ebdgKgbxHUgimacMvf1KHfmDz
-	gisAiFfX3LMJJb87RFlvI1GpQZGQ4EYsDFQT6GiL4v7nruwDu6ye9QsmfyAhBLTex2rp64P
-	MSaTL/5FHNufJFxpqguGDgvbmZpjhbQ7IWjS6jpTpAGMbv/mXV7hmTUEC0Vb+Mot5ABXOeo
-	S1NVCGxPHriG4SJgfm9IuvKL+4kQYyRn/e2TmsTW04yjRBXQYQLUlQutuAaA/t1NGjrvGK+
-	S3XYymzaaqfckpRJhUNwU387ZVGy8OraGjNXCigga5QnNhlCd7Ew/kjSThn14OsSrga8fBF
-	Qgrv/UaiohWPCxYyugq7bRjtwb3mdVBS7CbYh2aprqIi5e3KcfQTjzlvkYNwcwcLhHxvaIa
-	IPbnblHRJkpxUuX7vVCzvP2+W3+wdVe5YVDJVbei0/eA1s6myAeCSwDCzjdF8bFUf8GDPE9
-	7Sj+MWUozXi1keADfb/pViSdWw53Qsr425vZgxaTSBeiy828I2Skq/4Jw5iui6V5Pg5gm6F
-	26k0VYH3HFz7YLH+XqfXo5AJJvJS8Lfi7+yvKKkaHjkBTVJTaJZNQzZ6OvYXFQ9ZrEo5V25
-	4K/VU0ZEroxk+gKHlOoQwF/E8UJk4=
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-X-QQ-RECHKSPAM: 0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axuZ4Axpj/f2TeIc@ubuntu>
 
-Clearing timestamps on error buffers prevents clients such as libva-v4l2
-from identifying the failed picture and can cause synchronization timeouts.
+On Fri, Dec 11, 2026 at 02:36:16PM +0800, Jelly Jia wrote:
+> Hi John,
+>
 
-Preserve the firmware-provided timestamp when returning an error buffer.
+Hi,
+ 
+> Thank you for the explanation and the suggested patch. Agreed that
+> recorded messages suffice for timing analysis of successful STR cycles.
+> We still need the console to retain a diagnostic trail if STR hangs
+> before normal console output resumes.
+> 
+> On Thu, 10 Dec 2026, John Ogness wrote:
+> > ... only disable the IRQ for
+> > the serial driver.
+> 
+> In our failure, printk runs inside a GPIO hardirq and under
+> wakeup_irq_lock in pm_system_irq_wakeup(), with IRQs already disabled.
+> The saved I-bit=0 in our original report describes the interrupted task,
+> not that handler. Skipping nbcon's local_irq_save() would leave this
+> state unchanged, so the pending SCMI interrupt would still be blocked
+> while the handler drains the console backlog.
+> 
+> > Is this the kind of thing you are expecting or am I missing the point?
+> 
+> Our thought is to defer normal-priority nbcon output from interrupt and
+> IRQ-disabled callers while console irq_work is blocked during deep STR
+> with no_console_suspend. An IRQ-enabled task or console resume could
+> print the buffered messages later, while fault diagnostics retain their
+> existing behavior. We accept delayed serial output for those ordinary
+> messages.
+> 
+> Would this be a feasible way to handle the reported failure, or is there
+> an existing mechanism or a better approach you would recommend?
 
-Fixes: b791dcfcba3a ("media: iris: Add handling for corrupt and drop frames")
-Tested-by: sakimidare <ssmzhn@163.com>
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Reviewed-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-Signed-off-by: Xilin Wu <sophon@radxa.com>
-Reviewed-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
----
- drivers/media/platform/qcom/iris/iris_buffer.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+I maybe missing something and say something obvious/stupid now...
 
-diff --git a/drivers/media/platform/qcom/iris/iris_buffer.c b/drivers/media/platform/qcom/iris/iris_buffer.c
-index eb8de60c1177..f790483d13d4 100644
---- a/drivers/media/platform/qcom/iris/iris_buffer.c
-+++ b/drivers/media/platform/qcom/iris/iris_buffer.c
-@@ -899,7 +899,8 @@ int iris_vb2_buffer_done(struct iris_inst *inst, struct iris_buffer *buf)
- 	if (buf->flags & V4L2_BUF_FLAG_ERROR) {
- 		state = VB2_BUF_STATE_ERROR;
- 		vb2_set_plane_payload(vb2, 0, 0);
--		vb2->timestamp = 0;
-+		/* Allow userspace to associate the error with the input frame. */
-+		vb2->timestamp = buf->timestamp;
- 		v4l2_m2m_buf_done(vbuf, state);
- 		return 0;
- 	}
+...but if all of this is needed for debug/triage purposes and the induced
+SCMI timeouts are the only noisy issue (i.e. you are NOT trying to solve
+the generic problem of the slow-down caused by the overhead of the flood of
+debug message), cannot you simply raise the SCMI transport timeout in your
+test setup using the available binding (arm,max-rx-timeout-ms) to a point
+where you can debug easily without timeouts...because I assume this is
+anyway not anyway something that will end-up in production.
+(...also brutally patching desc.max_rx_timeout_ms in the related transport
+ could make it if you dont have the binding supported in your kernel
+ version)
 
--- 
-2.56.1
+Moreover, if testing with a huge timeout does not make the timeout go
+away we may have other problems to investigate...(not that it is what I
+am hoping for :P)
 
+Thanks,
+Cristian
