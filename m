@@ -1,104 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797025144;
-	b=iF6Kc5ChKsMCSbcfqE8CEKt1W6YzaBJs2rr6i9Q+6O+1faEptDvxvPJso20TA44fJO+l
-	 JpWQ9/dAqGBTJPFCOdF9Da5NvZXlQQrZTkhqHLB3dydZ+/OudzgAhE96Kxp3Q/T1WqSqn
-	 jfKWNdKu3XdufZ9npXtbLqpj9rqU6pySMWxpmjgEoLvUTch5vgrQFuAxlULcxh7hVKnwb
-	 t76pzThEORl0r2AwzN6ruRqH4MInCEeeDbnNn4FNlYazDSSHdIuOcmRqOnaPaxi6UNkCL
-	 k3kjbok6cuJcMTCZHomXZtUo6mM8jZ7VHvg8kQzb0XdCSOv1E4W3njHg6hk75DexVgA==
+	t=1797025152;
+	b=TB7HQopJWYrG6q2V3/cCtlONy/WU+H8DwOT2EicHZ0zER2kC4VcX0cTDEqKYUpSpxuya
+	 0Bv95G9ECgfqUX/74dj2XZ7oZlz5v3rW0MP6Gl+QjYrYLoxmekXgelMHmOZz1yAePC2bF
+	 bVL5FXGas6Yc07bvBM2JSxwSzDs3t92S5yi7jG6qBzdVP/hOfAGMZJtT64ezWp73Dh/ZN
+	 YE5IePLF6Xumy9tO4CxVqWIaRAUmVrLSKSQYR5RhUK+RV82a0habhjlEbaidu4XgVFuLM
+	 s+9THWd3Y7MIGozHwV0puk0ZGcxkjcE7/vsjuuZqvKuWY5YAmxPjDGBUeJfgGQaVdVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797025144;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=we7V0sUvj+LvQfBg78+D1s8kl1DRA2XzjNUwaf+OqQQ=;
-	b=SpNmb8PoE5cLHsXWlqtp2fRc7vKc2vWaTvvGqToqcBjXN/CXck33nNtg0+MrA5qBUEre
-	 TEBHxv1SokswD6ugYwDvFVeq1Ulp/VSN2xICz24IC8pB6y65mFJvavvxdQfuUVkwbu6pc
-	 b7h+cLblv+h+OYirkK1O872loHh9L8GygRq1CGA576N4d+8yNo8cZqDtrEB0+qkwz1bST
-	 YBoaacjNBAAsTEGvGgsO+yBnFNqZyroiW5Aab3KSGhBDor/D/GWWtpNwzZXTcrDxSGULV
-	 leO6ndxYzWK1u+pbXUVidETIJM533p8di22zDBGrUfGb9AQrR83UWs8AMm9s20w8CJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797025152;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
+	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=EtH5QmvZxOTEg4y7ATL6wimodWw87C1dsy0O0Fk6yWM=;
+	b=JZvqvKcPEZ6au6aDLjBOjAIcE9//IzoLgmgFgxd9yttraXmzN3tBJMTkjt4L47sC5tyi
+	 pG5UOd7dGat+6389meDIIXpaiUU/qDBk9xMj38xUA7/rr4oA85vxm6y29fQ9nd9e5gtlM
+	 lTcLdgm/J2VEsWTLx4BRf3JJGHGQWaHnPtVxRmJ6cLNrfefAgW+1OseSS6KikFWSdaA7l
+	 BwM7MGeN1vpjFmz6qAN4tkya3i1Lk6is8qQR7sd4B6e52R7JcxNmxd9hE1wWC6Jq7QrlM
+	 ++vj5zyBndonZjuuW6FnnTf809NVJz8ourdrFDaDYaHcAr2dEELTR/+73rCyhwPKhWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OiGX0U6s;
-	arc=none smtp.remote-ip=209.85.161.42
-Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=dwWE3rCU;
+	arc=none smtp.remote-ip=216.40.44.11
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 828B2606A682
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 21:39:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 828B2606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3456606A31A;
+	Fri, 11 Dec 2026 21:39:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3456606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OiGX0U6s
-Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-71ac9e15640so1668122eaf.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:39:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797025143; x=1797629943; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=we7V0sUvj+LvQfBg78+D1s8kl1DRA2XzjNUwaf+OqQQ=;
-        b=OiGX0U6sHX0EWtmCA320SisvUtqazc/FUbv2emzHStlXNEGq/xOYG3deYrzhGrRASY
-         Tx9GZAALW/REWmCCpIrBdp9Pr6ZAtVMFH59KKcO1K+KTFf0gE0IWQFNHoKO6H42rCtuS
-         ej8FiSUEyf3dzeC9fQhYyw5wwPmal8Ueg68QpA5JbLAc3RrYFwiQk/0k6cxDA5yvumPU
-         pSGXwbrj6HlR3710NUUrfKO6DYsoIL6FBqzxLxJuIDqKUarBRm5jFVabfKnmE5Nbdrpf
-         zjq541pa6mz6nl+8aeJ0JdS0vCZqdnKlcHZVZyExLg6cePTyXlB9JnUyZ3o1+LYsiiJe
-         ik0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797025143; x=1797629943;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=we7V0sUvj+LvQfBg78+D1s8kl1DRA2XzjNUwaf+OqQQ=;
-        b=zlUg0XT/1mZPeuE/sBYZU1sofAfx55fePTrmQpfEGAV5YOmYSZlU/MKypYmKulfrCg
-         9rGrn3Xl22zXl9mZYJKyAi3FgZDmYR1quLd7o2ctAK5JtJ5Usz+yiPnmrE8+PtQIPKD4
-         NrZSfhyHAtjF2wGr8tMt7nOiGQJ210BPR/NzYrjXfUDOTAmXjwXhZVqIoucXtAkv4DZl
-         hrp5PLCqc8h2cSe8rTjdz92AambEIcEFHsMbdOjNCHXyCSaT2Jilbzr22ajshS21bJaU
-         YdlNZyehad39H8FV8P0J0cdbOFY3K9D3fKL+XT4fPCLEqGv94jBIb07+UaBvptiz2hkg
-         o4iA==
-X-Forwarded-Encrypted: i=1; AL+hErHKgjmneFUsAjTLFP+p23G1UJVOtqYYYRbuGVCEx8kSuZa4nprS8jJxdSLWjmjZYkpNUNDBSB53CZd5vX8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/mWeDnlcYBLWIWwnx/qixORsS9Hh5lbyKpwpevgnWTKUTUNNLa
-	OJ4b7VcDjdfAo3YyHue/3rTEnf3IoUgIOQ78igHRgAu24/jyc2F+IwGC
-X-Gm-Gg: AZFdTZe+mDx1dDH+Om/5oRy92YxKmnvNCQ7eoAWguRqLC3EqS1o+jmEs/EKX7Q2LIVo
-	CfA1YnuICgcWxDyVtRpAYEdtKLcFOOZCfr5bh72gDi9ZRF+rBXUC6vJKSl0VEnUIdCKElCRHiYr
-	Pqh3iNAnRTR28HuwVlCU+snSQoHjroX6ePi75SiX8NSedovIr0U3DJdJp7mRePPyWUiS1yVAzpX
-	gl63jkZ1X3ntcq5DxG/D9YbOU8dfU9CgVUBI+8WMCKZ/pG2ZP8vcVqkateNYWXlTsKCZsEehtj1
-	9lLyGxbS7pVSz4naFnSIqifTcC7ci+k08QT/WofwksOFd2zSrtONM7mbUROrx7cCmxIf/wQfcQP
-	Bmru4IbTQVMeUA8Gh1uG5uPc3TB5Suyj7aSDaGsT1qbDb9xtXZJq/4JtvrNLaqg5Pgk66wyGS4f
-	0zEJF16LARJnmzT9KEJiXIjbkR3qHG5DsLXit9/VgELKDqbDdjQFIClTA6GhSMHQnmK8g4s+g8V
-	6fKOxyl7LA/vTlVF4hdUN4IQ9mR6Uy6HWyfVBPMLo6OB56DX+Lijv1r3RnsnfWLnmo3WxDgkg94
-	r5+vMBdStC47GIw8xX3LIAyKDymEs4E9mC5aSHBip2Gp6mbi3rEMrnpyK3Mc4kaLT02lc6R48kh
-	EFWKeY5XXOhgp0V+FF2D0lbBDQeW8vrP9mO104aFMtMAYIDqM/wK3EaN7UPFZKeZQ7AjV
-X-Received: by 2002:a05:6820:221c:b0:71b:b200:2532 with SMTP id 006d021491bc7-71c4cfbf051mr3361342eaf.81.1797025143541;
-        Fri, 11 Dec 2026 13:39:03 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c5aae08d3sm517988eaf.4.2026.12.11.13.39.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 13:39:03 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: Juergen Gross <jgross@suse.com>,
-	Stefano Stabellini <sstabellini@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
-	Jan Beulich <jbeulich@suse.com>,
-	xen-devel@lists.xenproject.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH net 2/2] xen-netfront: keep the TX slot until its grant has been ended
-Date: Fri, 11 Dec 2026 21:38:32 +0000
-Message-ID: <20261211213852.642577-6-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211213852.642577-4-oss.patchbox@gmail.com>
-References: <20261211213852.642577-4-oss.patchbox@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=dwWE3rCU
+Received: from omf04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id A9304120B84;
+	Fri, 11 Dec 2026 21:39:09 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf04.hostedemail.com (Postfix) with ESMTPA id BFE4120024;
+	Fri, 11 Dec 2026 21:39:07 +0000 (UTC)
+Date: Fri, 11 Dec 2026 16:39:06 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Lee Jones <lee@kernel.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, Tom Zanussi
+ <tom.zanussi@linux.intel.com>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] tracing/synthetic: Handle dynamic string read
+ faults
+Message-ID: <20261211163906.4250acfa@gandalf.local.home>
+In-Reply-To: <20261203152350.3832267-2-lee@kernel.org>
+References: <20261203152350.3832267-1-lee@kernel.org>
+	<20261203152350.3832267-2-lee@kernel.org>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,45 +63,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: BFE4120024
+X-Stat-Signature: rfe7ysn3dhky6gr79tbc3c9u6mo7qkrp
+X-Rspamd-Server: rspamout03
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+hkGisr6hsitqNw05ocN1vll8qYmbb/TI=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=EtH5QmvZxOTEg4y7ATL6wimodWw87C1dsy0O0Fk6yWM=; b=dwWE3rCU5kmIDaW/+hgigMt23FUm/uzaeCH/6g8nIZfywm+mm/GfPmREMrs66KtZ8jlqUZD1EcfHeQZWJxjMDF//tjBkh9ePrgY8UbP5j7lI8Np7ga403bo1NjSkfNAOn3BHo1MLnhnmXIjLbwJcooJ7PwMyeLypQvt5ej/xC3U=
+X-HE-Tag: 1797025147-616542
+X-HE-Meta: U2FsdGVkX18T+Xc7q0x0RsgyH2Z6iZ16Noxdi3tBjKeYy9ZLKSK/vCp8Rse2jFDMsLEMszNgNIuJT/tc8R95qEECSSWRB+a4gN6Gb0MUR8VuWfOBzou3V1IcV+44pFKvS+gdSdANg1W/nIyyCjUBQj2kyDMoad2/3Oir9Nu712dhzX5KxJbR9cpZpO3xRoDvW7/lMYZWbgcn0bqwJFCJ42kRVyMf18AV5dyA3D8aO/0ispWBdsm4wInPjgpqKQCcDYmiJQZn7I8zH0bTERR8mgr9uSZHN2/ZwdZtRN6EwOvuuiu1bdkllwYISf6wXXyKfSkR9M6q8Z9enWQ/+hyvNOZ2tvCEqrcc
 
-xennet_tx_buf_gc() clears the slot's skb and link before it ends the
-grant. If the backend still uses the grant, the device is disabled, but
-the slot no longer points at its skb: xennet_release_tx_bufs() skips it
-on disconnect, and the skb, its pages and the grant are leaked even if
-the backend has let go of the grant by then. Clear the slot only once
-the grant has been ended, so that xennet_release_tx_bufs() can end it
-later and free the skb, or leak it if the grant is still in use.
+On Thu,  3 Dec 2026 15:23:39 +0000
+Lee Jones <lee@kernel.org> wrote:
 
-Fixes: a884daa61a7d ("xen/netfront: don't trust the backend response data blindly")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
----
- drivers/net/xen-netfront.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Commit 0934ae9977c2 ("tracing: Fix reading strings from synthetic
+> events") switched synthetic event dynamic strings to use
+> fetch_store_strlen() and fetch_store_string(), relying on commit
+> 2e9906f84fc7 ("tracing: Add "(fault)" name injection to kernel probes")
+> to reserve and store FAULT_STRING when a string address faults.
+> 
+> When commit 4ed8f337dee3 ("Revert "tracing: Add "(fault)" name injection
+> to kernel probes"") and commit 797311bce5c2 ("tracing/probes: Fix to
+> record 0-length data_loc in fetch_store_string*() if fails") later
+> reverted FAULT_STRING injection in favour of recording a 0-length
+> data_loc on fault, synthetic events were left unchanged.
+> 
+> Consequently, a faulting kernel string address causes get_field_size()
+> to add a negative error code (-EFAULT) to fields_size, under-reserving
+> the trace buffer entry, while trace_string() casts the negative return
+> value to an unsigned length and passes it to fetch_store_string() and
+> write_synth_entry(), corrupting the ring buffer.
+> 
+> Skip non-positive lengths in get_field_size(), record a 0-length
+> dynamic field in trace_string() when fetching a dynamic string fails,
+> and print FAULT_STRING in print_synth_event() when a dynamic string has
+> zero length, matching trace_probe.
 
-diff --git a/drivers/net/xen-netfront.c b/drivers/net/xen-netfront.c
-index 18e71ffc4193..14fd228b442f 100644
---- a/drivers/net/xen-netfront.c
-+++ b/drivers/net/xen-netfront.c
-@@ -429,15 +429,15 @@ static bool xennet_tx_buf_gc(struct netfront_queue *queue)
- 				goto err;
- 			}
- 
--			queue->tx_link[id] = TX_LINK_NONE;
--			skb = queue->tx_skbs[id];
--			queue->tx_skbs[id] = NULL;
- 			if (unlikely(!gnttab_end_foreign_access_ref(
- 				queue->grant_tx_ref[id]))) {
- 				dev_alert(dev,
- 					  "Grant still in use by backend domain\n");
- 				goto err;
- 			}
-+			queue->tx_link[id] = TX_LINK_NONE;
-+			skb = queue->tx_skbs[id];
-+			queue->tx_skbs[id] = NULL;
- 			gnttab_release_grant_reference(
- 				&queue->gref_tx_head, queue->grant_tx_ref[id]);
- 			queue->grant_tx_ref[id] = INVALID_GRANT_REF;
--- 
-2.56.1
+Do you have a reproducer for this?
 
+-- Steve
+
+> 
+> Fixes: 4ed8f337dee3 ("Revert "tracing: Add "(fault)" name injection to kernel probes"")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
