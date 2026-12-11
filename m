@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796977777;
-	b=3LTzrH+zCeRLxV/7TOc/+X+kDOb8RAQOimnD7F0NKYX68rlILlRTR4i7PRKvyV0SLqKt
-	 uyvmUNMtKjHbGYfWZtVp1j6S9/fzG0v6hPOXtN4KcrBJLG6H/o3I/x5Hnf8x2sKYmwurP
-	 l93389B4x9NzEESvNlhnfakokyGUuLMnac03qzQnyz2JHeqPT17fR3gfkQAUgPVCgVG4j
-	 v959YS9s6ko+0CRkR/LF7TX/udUfbHM6b0rXsNvyAdeQ1KfmK/19fMTWMfsFqJga6qqGk
-	 Y3es3lfpa/WZMCMqi11jf2Ke99Bavdn/YKXxec9X1Fnr4zoPyhWAkwVVqK3ImQaiS8w==
+	t=1796977784;
+	b=KN18h0UivPDXR8FsTs4Ve6vuXPMVFovRfb0iKmPhNd+qgr7t25gwQo0YWqmLp4IU1Xe4
+	 T1Evl/OU82RcvfqzsKytHn6ED8WDRQABMQnGvWcjDYYCeV+i/X3K1UOBiVSTyEafveVxV
+	 mZRxwHgQOmL52MqWqgAFb5uN59QA04WzkVZx+Pt8qyj3VnD67CKvHLff6UfQQwuah55fu
+	 KMd+dIKWkzabep/1MHl/7AOJ+zicKF+leYg7xxURg2541ydnYMrK/b4f508JYZwbcJXQS
+	 Sb2XzDg/nN/J6HW7o9S/qw5stL4YpDTDaOEe20n+laucrFADRpvMjBvxPXjoGFgn75Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796977777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796977784;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=HI+7ckMZIMA7MtvOef1pKyaXTGLeFVE7ot7ZYsdLxH4=;
-	b=GVOvTMnRPFTkRWvJ7NQvD/tRW6EKTl/B8u/ov7TLf1sIndf2IYK5gS4M7VvuPmR+xbgU
-	 0hq0LEqjvbR1coDD2FjfwJI6zeWpQ93my+YzdSBggfa51ewB8CuEu99OE86ceTE2d4wHA
-	 wuZTh4INyQYJYBwnGSLY6fm3DK5MMM4LsULNs9rjun9n6B+/KYHwiuE+tsjytaZM2ugVX
-	 nnckzwIPUOjHhmgdiR9HKSUti5uOk1kmsRFu8q1xsLzOoyaD+YQTqA2s3gpGz6O7SX9tt
-	 lQnwIK3SUnMpbpZzFpYtI9jPsMCPfKTmvFajO+z2GSJfWsPCIGPCXlGGJuerdWcxhjg==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=kuo4WKvc1dZACn3DIPIqcwmOMdujpF7sFdmPtQNuorM=;
+	b=ZKAKGsLfkwK5AEm2lZwAb54S/+SjQiTIdE8Od/yAOZ2uruingv8HobUHMIztuljYLZRH
+	 e/QqaoaOtCs1vV04fQa+mo1e9m6vQ2e+OoFV/7KZypWqXlTvSWvVYaRsZbCwPD8ayLl5z
+	 KrKlqK/tITLUpU1ZPgA3vF77h86b0P3a9elSo4Omhn5WoGpCBYC+6uNfEjSDMaJBhHN+6
+	 RxbJLI7d3f3oR1D+inL9kqalF2KHi/xGZZi4J1+tOrOLvQUlv4vJx0TnA+y/QcG3ZOdfl
+	 J6vhcZiFpU5lkgDe0Sg4htwOhTLalB07D+5GwgbWQu9DhXoJDhS/wZqy8T43J/TwjhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kenhou.net;
-	spf=none smtp.mailfrom=kenhou.net;
-	dkim=pass header.d=kenhou-net.20260707.gappssmtp.com header.i=@kenhou-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XhKtCJW7;
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ABXW80ZG;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3EAD606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:29:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3EAD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kenhou.net
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=kenhou.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEEEB606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:29:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEEEB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kenhou-net.20260707.gappssmtp.com header.i=@kenhou-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XhKtCJW7
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1430eec0070so43094c88.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 00:29:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ABXW80ZG
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a56e05568aso367035e9.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 00:29:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kenhou-net.20260707.gappssmtp.com; s=20260707; t=1796977776; x=1797582576; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796977782; x=1797582582; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=HI+7ckMZIMA7MtvOef1pKyaXTGLeFVE7ot7ZYsdLxH4=;
-        b=XhKtCJW79plhcCPxMh44Z61oyHQgyUW5loZXsDporUZ+XIy75wGJEdqklOzK46rXwn
-         qrKnlVJmpT9td4C+t0NLAhL3HscpEaiQE4zusSNfzX1PE0/XZY2LeUWjiw5GoXmrsWSk
-         K7+oSciUbpdA4awc2SHmGQVymSXnqQGmG+h0It5C9GMtSx1tlAkkl/Jr3xnVj5duylwK
-         bjk6d216Cg9S/PstoA4SJGgJEDDkMuWCItZvn+ku5Q549BiBkDoEDNpl/uL0DqKvoQEc
-         3GPnV2aLEVn7ajVAJ71fVO8KaFoJbn7WXD4jtZC5IO/yFF/RT7zJKWxxG2KEheC8Zj/n
-         CMbg==
+        bh=kuo4WKvc1dZACn3DIPIqcwmOMdujpF7sFdmPtQNuorM=;
+        b=ABXW80ZGx0jbyK7TmamMi8v8pmLf4OOtMRgJbVKefsfhQ4Tq8KqTiz/yPgEKDwsPBB
+         yoy70SPZEWI0CmJRMUobT5Jx9OeHoW8kOAX+MUyd/7r7yCaRRPLIHxI0/20vTaeVfZFi
+         2h2KRQG/R3W7nck6vy+WY0jLIQmvKcRUbzLO36N5DuAya4SYS3dI/443fLRmBkOUUpZc
+         LsViC+CTVLSBLx4xzUZ4kQYz/x7yepuR1NOhVVfIhdiPTp9G8CarzTa6+aaBPO9fpZaJ
+         BGp4v5XI/i70ybyS26EB49NAsmUEjLpqgyzn5KoMwPC3Q43aHYCoSVckILgywTErvuFL
+         A01A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796977776; x=1797582576;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796977782; x=1797582582;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HI+7ckMZIMA7MtvOef1pKyaXTGLeFVE7ot7ZYsdLxH4=;
-        b=ILObwF3CZA0rtdrdOUklQd78va6xUR7YM/xQJFtCR1decfabGABNRGoBMT0ljSeVQl
-         AZsZPjTDCxCoJYR2HSMjN/s32NX1TsSQ2sYTI/EoJbWgQ3CikGnE9pWN/Gmf3os/tl1U
-         gnOCqcPJ2TXK8XIruWdkrwstGtT7CtBmxlB9oc0GS5qOD6G2JjncDaZBy3mzAgsDAf90
-         ncFXhNfcPnsipkNHyvuTNVyxZFWDjsuVQnXv+tFGIm+lJ+RxyRefO5Sowsz8Ab57XEFa
-         ED45ZoRkJUC8MH70Zr/6xFEgdDudZ1kBTa4opRV9P+D1TFaNZ1/Hd8JrMM60pUFTq7dS
-         Sa5w==
-X-Forwarded-Encrypted: i=1; AL+hErHpRcHijB4LGv/Q2PlxjF5u6pSG8a7kq+kC8IdzOlNER4fybjzp8Uc+kdghDA/0JL27OlZyJ1XEpMTnUHM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/X+8mOYf87sfLdQ+uUevhKP+xJ0ipFtrkO+JAzZxNcHTCKD4R4
-	qKt3hZiv+ue3Nzsxlyw5nmh2skccGQiwoAuuxQdEyIgD8MUEOdy2KRdjY7QMpQqY/aU=
-X-Gm-Gg: AZFdTZejSzK3tvyBpbuhIATB2eV76/5bA1zJCSxJPczwLQSZJFsc/sXjKaIhaxikvTW
-	xpW45yiUZtPHtw7Bzrwv+pb0U3JxpQmUvBWECsO2Wauwa344WXJU78RiO5OP/IhTmcrIvpmJd0Q
-	mTJMl0PZ7ctk1AMYh0XtMR0Q1BZUU10KMeJEP38DO3pxd6miHPKHYqAs+7tqapZA1gjtjOuuKR0
-	E2rluYYfyw80ja2zJO2zWQFqIDKfQeuxkmwedbPaGTfeQFf1/mDQVjKSQ/ZfT3hxtN/vHb1Yjvj
-	zu7M2mrYbGQFX4qmkaBYGzBf5n6bxryNOVAJ3WOOCBkrBMIgdkeSDjbIRgubYLYuW5wmIpaB2x5
-	wOBZWVDxQ/9KmxyH/QUPaVx9D1pcWwHy+9/f0s0D3tTki0ZKdX3xtaHMzRMrh7IHL3WwTraUySA
-	bFp0vebNpaP8G8gt8/dAHWMKFND0Bi0pM1Ph4hH3ERdPWoe1BV2XE7YA802+uwrJxBj9nXGZXHB
-	S58UfW4720HwuNMBFlxJ4Pr7MgpcxTi4Qgltkb/khxd5fqr5d412xP58mkw3Fijlj/MRz+s6HqL
-	6HEBUWeLr8BacEwLqlwwbHDlqeflpqJkk9HPeS+Jsm7ArLLo+nHRrofNnn5yYDPKEenMDLoebem
-	nwKspB8onxvmKu2WpFjR2htNNZk1yZNcVWJN3JExav51TivrB7A==
-X-Received: by 2002:a05:701a:ccc6:10b0:1b5:9c14:80ac with SMTP id a92af1059eb24-1b614d83777mr3062604c88.2.1796977775857;
-        Fri, 11 Dec 2026 00:29:35 -0800 (PST)
-Received: from z790m.tailf09bb7.ts.net ([2400:4051:e0c3:e700:1bbc:29cf:b948:2943])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618bef6fcsm3269577c88.5.2026.12.11.00.29.34
+        bh=kuo4WKvc1dZACn3DIPIqcwmOMdujpF7sFdmPtQNuorM=;
+        b=OVrUowG2BqAtkW9UBBtc07czeR1s92RloB/vQtVQkV2cDfoPKMbmit3RCBt2wn4H+a
+         jDTHg4MbAP1+NdXv5Qdy5LApQwe5PfXWXM6swdDZHLMrUiKzgdTXGAoP8ADb+m944DCt
+         O1CzV4NwJSIQmykFXW4GhtvpKGuOEXDIRuD4kA8DNK87FPJ5wjkBKiEd6u3+99wnIgmG
+         SzEqpiXCurmDOoNTMyFYU8/uMbzxa4R8rDb2sUPPFJLpTFuYLniUT+PW3ga+Vjoisk82
+         us5ZaVFgPxm+/uC66meszwVU6Zc5emzaBenR3HgvZ3lEXQVGWJQZRIzty0wCzXZXRfKH
+         8rNg==
+X-Forwarded-Encrypted: i=1; AL+hErEFReNWYu4/AEGtb0ql4tvOcHByxIRc3drmVyXDLo5+9LDVqPsACxXbbgz/vd43PifLCXJzLK+Gyu/+L1M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+5ozOsIOAT3ERrc1BoHFV7AMEIEvFg6jgP4LCZVDVbUD/6cELG
+	ihgXaA2/NYqgjdsavXEc9PowzyB5aKu0mw86vqCZL9sERabci5T3kQNT
+X-Gm-Gg: AZFdTZfgBbhRtfCEzR+4mI4KSzEtWjZx8uWk+FelE02yDzs6dPZijK6SZkN/IPfJn34
+	Ax+yCn3tP5eLcUOfrSS4RqfKxlp8Lplh2SHHiBaNdCSUsvBrO4ebuSJ3fSPZZFmmx6IAE+OXzh6
+	WwI84fdqEkC9Ij0pxdt1Wov6xb1jTy2J6psd7IZaJEO1Cv1dBKTvGk4zeqeK17FX3HfZUpLBdyO
+	u6LFBOvaei6BSgQEXA8YEfvpTjQysd0y5wwxbh0IC06C/5E7q12jLfmMOKtSBdPWcaswNWppHEa
+	cN4EdvQorCxU7pYojlTN4w16Rg22y0EoJoUEQmmqa7lUZHw74FB9203j0nqjb+NIH87+RLXahIQ
+	07GlCb8fy36BOcpUdyjNpcb6l6p8S4w2oftLjaWIYClPsuLE+Km3q7dZjNu/+q/UFN7YRNPe/j7
+	3Dd9GndpxpE4rRtHy0iYhNrXEpDKFhVghNemzntqLZqaybC8xWOUc90qHdOdCwZ7AAKSZVfb9YJ
+	yihHphaQJnr6SPN9mBe4st/PO/OVPEtEcjaVfxSWOn2QghexkBhSktnht2mXJiF8h3BaSOQ0wzS
+	l8hFsqnWAmsgUCelSZe92zRp3DBbdH76IalOnRQYTEBKHuXNsikTw7U71FslMMMhMzYTzhgrep9
+	VPg==
+X-Received: by 2002:a05:600c:478a:b0:4bb:7ad9:2f22 with SMTP id 5b1f17b1804b1-4bc277f73d8mr18289555e9.0.1796977781893;
+        Fri, 11 Dec 2026 00:29:41 -0800 (PST)
+Received: from scheduler.schedules ([85.100.68.193])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430b8aa4sm4207555f8f.55.2026.12.11.00.29.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 00:29:35 -0800 (PST)
-From: Kenhou Iijima <kenhou@kenhou.net>
-To: "Derek J . Clark" <derekjohn.clark@gmail.com>
-Cc: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	Denis Benato <denis.benato@linux.dev>,
-	Zhouwang Huang <honjow311@gmail.com>,
-	Ana Veto <green.koala2979@fastmail.com>,
-	linux-input@vger.kernel.org,
+        Fri, 11 Dec 2026 00:29:41 -0800 (PST)
+Date: Fri, 11 Dec 2026 11:29:38 +0300
+From: Kayra Cizmeci <kayracizmeci@gmail.com>
+To: Christian Loehle <christian.loehle@arm.com>
+Cc: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, mehmet.fide@gmail.com, 
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5] HID: hid-msi: Guard against delayed 0x06 MCU ACKs
-Date: Fri, 11 Dec 2026 17:29:32 +0900
-Message-ID: <20261211082932.97994-1-kenhou@kenhou.net>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <CAFqHKTmf4513MudLZH=MmMQzsvxrpH85X3Ndk2dNMkHa8aRVFA@mail.gmail.com>
-References: <20261205062637.84074-1-kenhou@kenhou.net> <CAFqHKTmf4513MudLZH=MmMQzsvxrpH85X3Ndk2dNMkHa8aRVFA@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] sched/fair: Update blocked PELT on CPUs without
+ balance domains
+Message-ID: <axuo2FLQ9KnlupZt@scheduler.schedules>
+References: <20261210112251.143643-1-christian.loehle@arm.com>
+ <20261210112251.143643-2-christian.loehle@arm.com>
+ <axqddIjTGs99yfIw@scheduler.schedules>
+ <ff6001fb-ea3b-4218-997b-6fd00debaa11@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,144 +105,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <ff6001fb-ea3b-4218-997b-6fd00debaa11@arm.com>
 
-Hi Derek,
+On Fri, Dec 11, 2026 at 12:04:46AM +0000, Christian Loehle wrote:
+> On 12/10/26 15:06, Kayra Cizmeci wrote:
+> > Hi Christian!
+> > 
+> > Yesterday, my head split open while I was playing chess.
+> > Anyways, now I have 2 metal staples in my head.
+> > > The reason that I'm telling this to you is that there may be
+> > brain-damage that my doctor missed. But I'm still doing reviews, so I
+> > should be okay :-).
+> 
+> Hope you recover quickly!
 
-Thanks a lot for rebasing it on top of your v2 series and for putting
-together the sample diff. v6 is on the list now:
+Thanks!
 
-  https://lore.kernel.org/r/20261211082859.97967-1-kenhou@kenhou.net
+[snip..]
 
-I adopted your commit window bound and the msi_remove()/msi_suspend()
-hook placement as suggested. For the remove and suspend handling inside
-those hooks, I ended up taking a slightly different approach to close a
-couple of races, so here is the reasoning:
+> > 
+> > 
+> > Yeah, AFAICT next_balance doesn't get updated normally when we are on a
+> > NULL domain. Most of the updates do not run. The ones that do only
+> > make it earlier.
+> > 
+> > So ya know, makes sense to me.
+> > 
+> > Reviewed-by: Kayra Cizmeci <kayracizmeci@gmail.com>
+> 
+> Unfortunately the Sashiko review that this needs to bail out on non-hk CPUs for
+> HK_TYPE_DOMAIN and HK_TYPE_KERNEL_NOISE is correct, so please do review v3 again!
+> 
 
-On Wed, Dec 9, 2026 at 4:43 PM Derek John Clark <derekjohn.clark@gmail.com> wrote:
-> Your clears in claw_remove() move to msi_remove(). claw_remove() cancels
-> rgb_queue after its last clear. A sysfs store still draining at that
-> point can arm a window again and then wait on it while the device goes
-> away.
-[...]
-> A removing latch under cmd_lock stops commands once teardown starts. It
-> sits at the top of __claw_hw_output_report(), just above the orphan ack
-> check. Without it the mode switch in gamepad_mode_store() and
-> mkeys_function_store() can still arm a window during unbind.
+Ugh :/. Being wrong is really ultra annoying. I'll review again on v3.
+Maybe it is because of the brain damage :-).
 
-Agreed completely that this needs a latch rather than more clears, and
-v6 sets it from msi_remove() as you suggested. In addition to checking
-it in __claw_hw_output_report() for timeout-0 commands (which covers
-direct callers like claw_switch_mode() as well as
-claw_hw_output_report()), I also check it in claw_wait_ack_window().
 
-A profile write waits for the windows in claw_hw_output_report() before
-it reaches __claw_hw_output_report(). Without checking the latch inside
-the wait itself, a store that got past the check just before
-msi_remove() could still arm a window after the clear, and the next
-write would then sleep on it for up to 700 ms while unbind waits for
-that store to drain.
+Cheers,
 
-In v6, a write that sees an open window during teardown returns -ENODEV
-instead, and msi_remove() wakes any write that is already asleep. A
-timeout-0 command is not sent at all once unbind has started, so it
-cannot arm a window during teardown either. Commands that wait for a
-reply still go out, and none of them can hold up unbind for long: before
-it is sent, a command waits at most 25 ms for the previous command's
-orphan ACK, and a read or write gives up after its 25 ms timeout.
-
-> Your clears in claw_suspend() move to msi_suspend(), one before the call
-> and one after.
-
-v6 hooks msi_suspend() in the same spot, but aborts waiting writes
-instead of clearing the windows. Clearing before claw_suspend() would
-wake a write that holds rom_mutex while it waits out a commit window,
-and that write would then go on to send WRITE_PROFILE_DATA inside the
-window it was waiting for, since claw_suspend() is still blocked on
-rom_mutex and the suspend gate isn't closed yet. That is the Medium
-Sashiko raised on v5.
-
-In v6, msi_suspend() makes the waiting write give up with -EBUSY, which
-is what the gate would return a moment later anyway, so suspend doesn't
-wait behind it and nothing goes out inside a window. In practice that
-write is the RGB work item: a sysfs store waiting on a window has
-already been interrupted by the freezer by then, like any other
-interruptible wait in the driver. The flag stays set for the whole
-suspend, so it doesn't depend on the gate staying closed in between.
-
-Nothing clears the windows after claw_suspend() either. Once the gate is
-closed, nothing can wait on them, and a window that is still open runs
-out on its own after resume. The deadlines are 64-bit jiffies now, which
-was Sashiko's other Medium on v5, so an old window can no longer wrap
-around and look open again on a 32-bit kernel.
-
-> The commit window test in claw_raw_event() also gains an upper bound.
-
-Adopted as is -- thanks for catching that.
-
-> One thing to expect once both sets are in. commit_store() flushes the RGB
-> work item and then takes rom_mutex. A commit already waiting for its
-> flash window holds rom_mutex for up to 700 ms, so a second commit can
-> block for that long.
-
-Yes, and v6 makes that explicit: a SYNC_TO_ROM now waits for the
-previous commit window before it goes out. Otherwise, with two commits a
-few hundred ms apart, the first commit's ACK could land in the second
-one's window and close it, and if the firmware then sends a separate ACK
-for the second commit, it could complete the next profile write early.
-Your 3.13 measurements were really helpful here; since they cover 250 ms
-apart (one reply) and 560 ms apart (three) but not the gap in between,
-I'd rather play it safe and serialize them. A second commit can also
-wait behind a profile write that is waiting out the first commit, in
-flush_delayed_work() or on rom_mutex. The commit message lists these
-latencies.
-
-A few smaller changes since v5:
-
-- A window is now armed only after its command has gone out, so a failed
-  send leaves nothing behind, and the restore logic v5 had on that path
-  is gone.
-- The quiet window now stays open until no 0x06 has arrived for 35 ms,
-  instead of closing 35 ms after it opened. That covers a longer burst
-  behind a commit, e.g. when several mode switches were queued during
-  it, without guessing its length.
-- Windows now count from when the command has gone out rather than from
-  just before the send, so a send that is slow to complete can't shorten
-  them.
-- A profile write that finds a signal already pending now fails with
-  -ERESTARTSYS before it is sent. The reply wait would fail it right
-  after the send anyway; this just keeps the MCU from getting a write
-  the caller is told failed. The case that matters is the freezer's
-  signal hitting a store that was queued on rom_mutex.
-- A window wait whose bound runs out with the window still open now
-  fails the write with -EBUSY, instead of sending it into the window it
-  was waiting out. Under cfg_mutex, the re-check allows up to one extra
-  35 ms quiet window so a racing SWITCH_MODE's own delayed 0x06 ACK can
-  settle cleanly instead of returning a spurious -EBUSY.
-
-Tested on an MSI Claw 8 AI+ (0db0:1901, firmware 2.30) with an
-out-of-tree build of drivers/hid/hid-msi.c (your v2 + this v6) on Linux
-7.3.7 (note: usbcore's USB_QUIRK_RESET_RESUME patch was not part of this
-out-of-tree module test):
-- SYNC_TO_ROM commit-ACK distribution (N=35: 25 standalone/rumble +
-  10 RGB commits): immediate ACK at 2.30-5.98 ms (35/35), flash commit
-  ACK at 558.57-563.89 ms (p50 562.67 ms standalone, 559.33 ms RGB),
-  confirming ~556-566 ms on fw 2.30.
-- WRITE_PROFILE_DATA immediately after commit (5x), concurrent hidraw
-  READ_GAMEPAD_MODE + SWITCH_MODE + sysfs reads during commit (3x),
-  SWITCH_MODE mid-commit at +100/250/400 ms and 3x SWITCH_MODE burst,
-  and back-to-back commits: all passed with exact readback and 0
-  unexpected warnings.
-- Concurrent SWITCH_MODE racing with WRITE_PROFILE_DATA (25x) and with
-  RGB updates followed by commit (5x): 25/25 writes and 5/5 commits
-  passed with 0 spurious -EBUSY / -EAGAIN.
-- SIGINT during rom_sync wait, rmmod while a write waits on rom_sync
-  (waiter aborted with -ENODEV, clean reload), and 2x s2idle suspend/
-  resume (idle and mid-commit): all passed with 0 kernel warnings.
-
-Thanks again for all the work on the v2 series and for helping align
-this patch with it. Happy to rebase again once your v3 is ready.
-
-Regards,
-Kenhou
+Kayra
