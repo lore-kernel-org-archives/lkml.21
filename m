@@ -1,75 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797013401;
-	b=BlGevOjJR2C9igA6wpbb0Xu6Ce03lJx7cSj+Q+gb03Gp3I8CyKfR8Cws97o42ws7IoTX
-	 +9pUlJu547kXDEB9hbzmH7/6yL4+30XalocHopM9l8F14ERjiAhSQVrpDctzKBhIvzB6H
-	 f64xi7b7WoVgxKVRpa0TX/oDfFcJfRECOV32kgx0WtUpl/MK9UYttfkAQsFp0t/Qcmogb
-	 mvdbY3g6L3uKAlD22eVSbLVg1BFk6pTgJj1Gd6/+cSAln6DQ7ZgzTvoAnCXDHPNWqi7Ik
-	 xgFDl25ptUc1W+H2ZgPWTxMvNh2JoWEB4gf3hxTwK5iZ99jb0wydiwkntknYnHWUnLQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013401;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797013451;
+	b=m8NF+ixbFlSmfFYv9tL8dd7O5ZWN/Nvbj2syGZGqbyqf1Jyzp+bcc81LiNlQJEk7hceo
+	 G2R6+yJAixtk7aOWK2+N3rw+e4zVUa5gItrCxqkw8S5eCgYC2Sk0s2ViBE0vM9/g1SP6F
+	 eEIkhBqDcRG8IMJJkpREHvPa53tiafJsW6+hY0LOGvWGl4fXkhVVafLksIXIBqGP9R2z0
+	 yxsaSVbYbXIF4nm6EwEH8EZdU/xxlXahIpRjNj0iXDzNYLQaAv5vkj1b8iXLIi2iSK6iJ
+	 nCzC/bV/67kjI0c7DLI2B1CQizZBUYDXTTFPGOrmMMBM91RjJizPbFlNr4YAPiWfkZw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013451;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=tFdY6sgJbe2a0xw7WufZ/CdZQ7XFuqpjU2Afj4qctzM=;
-	b=VyyrMXqaA+bfcvN1HIOHk6n+s+I0nWfG6VD6exG6D2ffAmkE53TEoWFKuyK4HlC5vHV7
-	 CwtrnsoJK209G+fTZ6t+n62g4LLZmQeX3M23svMRDQw85lLSuY62cp2XxfwOpShiWdSg7
-	 9KPlidfDj9qagyrTJ9eNMy9v7ng3vBsycT4GuXrX3zu3dbzkxIGoprxoQH+iGZTeUh86d
-	 mRRkrjuD68VcWuxM0ZdBUJxBUNl2Tr2NqM509k4JVjMVU0TT8TSsyUdf6wqaWd1ouFW3H
-	 3x+KEzJbU7UrNk/444x4fwPNZtvHjhiupun3XgqyTEhNIqb6CmT1eN6MDLhY/R6cf/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=R4Fr6BEG;
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=w0RD46ppMKXA4qclDOETC+IF4oAXihVfs+SvRJABtxA=;
+	b=ZDmgPLseCypi5rsHlLB1ZQqTg+mVWogU5sOI4wIxscYAirVcKapzPflGwTB7hEGhT/Wf
+	 3ReBALTvNyuWkzGkaXT0L62SRSTjESY9LWo/gU9gHxoETyVzMN1zaKVoj2b3UBbPT4IId
+	 Tyqo77niGmavslB0GvdYmh07qe0ZRPQNHKAsUw4dvJWWKzE5g+Rzvqrlu92+xBVgmLibd
+	 iBrC8pDsUUG0CKe8hWQzqvJQC84yP9hpgRT1r0x4J4FXhHFy1/PhRo8tptLtfMZ2bXSHL
+	 3Ph/9CmDomBghnJl0Rsuhjkf5BfE3k1nB/b1+jvX4pNXgLbudoAT1JDKMTuqIeBGmZQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UEjFI4dO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF6E0606F2B6
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:23:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF6E0606F2B6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61B4E606A69C
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:24:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61B4E606A69C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=R4Fr6BEG
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4a41f46d629so1788134b6e.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:23:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UEjFI4dO
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc1c1fd5bfso11030875e9.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:24:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797013450; cv=none;
+        d=google.com; s=arc-20260327;
+        b=G2DADNonW/SgyjHdEiR9pHwHyGM8FC4TA7taRMqm+ovFVt29BuY7JkE7sDAH3QSZFu
+         3zi6nKeQM5LjkrYtDneSctOrgvE0uUhdMTJovseKDoDq4yOxydbRtigZf+Y8BnyFbIlg
+         3ZMq2H1IqGCHl7nhz4wSckV7oxCtjTq1GlzFLyZ9rTzZ8NTiUHoQrY2mlsAFazMDh4+m
+         72IvBXjyBq2nXyBOx1vi62t3cGp/JT3jjad1Ryk51/kpMO2LDVQYrOCHPCGaatCSyZMp
+         o1Ya49P8KHRXD4xCYz5t7PEIq3O81pszlI/lJXP7GJvsGd9spltlTV+dvzm7dXmRjP9/
+         HgbQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=w0RD46ppMKXA4qclDOETC+IF4oAXihVfs+SvRJABtxA=;
+        fh=b+M/1GPkNoY2PpgxvbD3SpCAXUWzMXCHTNUnPjnC3eE=;
+        b=Twl8ZysCT+EeSfZzwTdFleQ7WglQfNJPRDD9Ku+QSEhLd/z1FWt7mmxefhDDYBF8lD
+         kZUcHVnDF64mu3ULNJnSlsjNO1lLPom9p0+oxFxDuSYHOh8Tk+VgP+yRFbR5XAAPFlm8
+         HGstzNvgIgHNRN7hV/rBJ8KPE1G+T85cT5ENON9Pyf+O93TGc0lUIaJwdU68I8ju8owj
+         1Gc+sdznQLaEwhCPYbwxFlZAj4siyyNsHC76qRdVX+nMiA/MN/O7n/FX4kGLyBxw6nD+
+         f4jv67rGzqQUpjpYgW1gWigDXtdwiZcsSUZ1VzRnZQST/z5iNwZRA4z05zGJivVmuzkn
+         Z2Dw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797013400; x=1797618200; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tFdY6sgJbe2a0xw7WufZ/CdZQ7XFuqpjU2Afj4qctzM=;
-        b=R4Fr6BEG+XvJ+SjC9fjpFzc+bk/J4+f9ASG8dVZ1MAMOgNfPWyvloKoHwjfgSSLCq5
-         0GF+YTCc/pvCHbKWhVODHz7F9EK7agcnHSo8i7WYMjKIGqukLxYK0GJw9imaakcCOlzv
-         hEOcMJr7ouY39hpvJufG+AnxBYj/thJ0Y0hCeFITG1utUefzC7LD4uR0SYByl8sRT6IZ
-         5u/nMZoV1cOlwfDk9DriKBmm4RDsMp8LSkKXVACiJb+q2/voNIPrB2T9kjUGtHTiNqFr
-         SrSr41xq65XMHAnOGM7I6qNsdQu2agk/GjRS8+GKxdYacrYXbceMyImyn5d2kJb4QIzo
-         MMoA==
+        d=gmail.com; s=20260707; t=1797013450; x=1797618250; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=w0RD46ppMKXA4qclDOETC+IF4oAXihVfs+SvRJABtxA=;
+        b=UEjFI4dOmpxc0wkKH4aiIC98WN4PjVCBbkMf8zjTlxAX7wIQnaIuUgFjGz97FygRp/
+         f5m3NONbezlWXRcUfFt5ZrPkrNEmCf++9epZRJ+2wRVXlIrre9NEFhOGTWXe5URi4+er
+         n3+Q7ujcZw/9cVANPITqlzNeiwauWIHGXm2LK/7XTYm9c4j9i1rcUKP3Bics5KrGZI4q
+         6xKaXtUkbet40wU+yyoT0/vGeFQXLq3+OLeR2VAovaUX07N1yR8W4JmbidwUidUNOkzQ
+         el+lb9CVl8h/wSN3GyQ2bDJzV3b3mY+COkWVj/B5UMB5Dm38fuDym6a6sfBjdojqQc6M
+         jXvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797013400; x=1797618200;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tFdY6sgJbe2a0xw7WufZ/CdZQ7XFuqpjU2Afj4qctzM=;
-        b=ga8rMmasINeeSDvolrb3VtmKGe6q1CQ8ntLb6cc/HfgPA4VufyiLCst3owqMH0jqua
-         VfvIJ5Up56Znu4h5yjVnrU/JUAEiROExPU/kOcAkcV5FYQmT4VXeV6eNF6N/bwhEFSLx
-         ExnMUvFWClEf21Qmn3325UNStsW1pboGQ88kQiUDj5TaF7IYKxBFZ6k+Ota5LqDE3qeL
-         iKG2FDPcSVRor8eQFkKaSdvNyuxIt0EudFWbMEveyIDxPuZC12SDIjR2TEaD6MCsaCCr
-         zlw6KCkgdWNSbq2Or+fgCfJ5/FRM7/YrM9PUOF+ZC3UmrJMxDSqF3QP6+5C6eqKNaxuB
-         AzvA==
-X-Forwarded-Encrypted: i=1; AL+hErEdOxrdv5zGHD9r18Lw3tUiRLEBKeeNMfdU0EyFV+X1dMQ0e8JimHZXBb/rTICRVfgvG6XmSJV074fafho=@vger.kernel.org
-X-Gm-Message-State: APuU4Z83ckT/mbsp5knOno2CSVJX2ZvGBFpVblnrOaEzzbK4ZoN/BZ56
-	Lh6hAkfZHa0Xr8aOW+m1CpdNqTkNmrbpbRZB8B4m2ZaAZH5qQDLXj6XKGmafMdFWmP7Uof5bAn7
-	1uVRrVYr60TR9FuRqlDIxCjofMw==
-X-Received: from iliy3.prod.google.com ([2002:a05:6e02:1183:b0:520:6d86:da98])
- (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:23c5:b0:557:4340:4d47 with SMTP id 5614622812f47-57fc60ddf05mr4314093b6e.35.1797013399660;
- Fri, 11 Dec 2026 10:23:19 -0800 (PST)
-Date: Fri, 11 Dec 2026 18:22:36 +0000
-In-Reply-To: <20261211182238.2460233-1-coltonlewis@google.com>
+        d=1e100.net; s=20260707; t=1797013450; x=1797618250;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=w0RD46ppMKXA4qclDOETC+IF4oAXihVfs+SvRJABtxA=;
+        b=gdpNaJPI03bXe3obT7WhT26BWTj+aQHV3lcniMxRUPNyZUbBm32FtNiHuntoC7Jvgb
+         dZdqawwzBlv7hhMPLdE2a3W4VsBDOSJBuEkXXbypRcIzphFx3GEYhd0xZH89lFnmbVm3
+         iokg+r4shpq1O+h97ZHBDSYvJZfhfZ8+Bqqb8sI++D5OCDqDZO9pVs3Ul5dE7pnnXTZc
+         5qH6P9P5T/vH70xy+miQx6+ocg10mcyl+y4UXT56+gVt5nSXzup2uQLkkePe5IJkud1m
+         U9WelsjaGX1mvbdAmT+/IiIV+idjQrbaYQAEPRi/DM5fybzuR26YJ8vE0OrG4UoZx45c
+         jONw==
+X-Forwarded-Encrypted: i=1; AL+hErEBdr7yX797j+5wDW9fs73bbsq67LAFkvqXylefyYreH0/LmCTNMnHdjqIlUFHr8zwaprP0a3ZlsvCX+Fg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+206c7a1wZEVVHDh2fOpp86NHM+XQ5CdfJyIBg6acrTM2HuWp9
+	QEudryLgMOXi1G0BBUuBMQ0mKqIo9NA8i9f+7OWOGmiDJKmWCscSn1aIEZWc8F3S803HiMU7kg+
+	u5YFqFjQmxBLMWwXs4ThszH/ALPl52ck=
+X-Gm-Gg: AZFdTZeJj3coHBgkHR/I7i5df7kVIXto5F6nsPudiZSqCQvlsFsYRxWfP7hBRjIuA2z
+	y/TuoJbnk+0NLEgTwcyfWU3qWgA8scPfH2Q1robfzYvDqb4vnol4cTzcrZDkyoIitsiBGQTAjfG
+	Itzf8RlnAl/7jBERXD29Gm643EzavxwHCPqeQNtO3a+SheKy0cintKzhGU9js3qmzw/DhXP3pCn
+	ZjDVOQUpPW3lHk1vciQeLspl+U4kxF8qOU1zspkhptsQGbGMoAIIOCuAeJZj3YqnYWhznPj8MUd
+	pcuC1VtN9O+Gz9iFUXtIvgU3D76v26OblwtJqk32HbeGH8jtvUNgihksSkPIAAHKnlz4+eA9iKj
+	S/nNVW3wBYw9C2GPpO2nuBgTLH/vHdidjG4mnvMJa3rjKrrGsAB7Y7F3rdMQSc6mWiXCydFel0J
+	71ChCowCdCRYGq+D2dCtDNNHP+8d6X3zqmpbki6lc=
+X-Received: by 2002:a05:600c:e548:10b0:4bc:4a5:e2de with SMTP id
+ 5b1f17b1804b1-4bc279c5d34mr49221935e9.1.1797013449296; Fri, 11 Dec 2026
+ 10:24:09 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,359 +104,99 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261211182238.2460233-1-coltonlewis@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211182238.2460233-30-coltonlewis@google.com>
-Subject: [PATCH v11 29/31] KVM: arm64: Add vCPU device attr to partition the PMU
-From: Colton Lewis <coltonlewis@google.com>
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Russell King <linux@armlinux.org.uk>, Jonathan Corbet <corbet@lwn.net>, 
-	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	Shuah Khan <skhan@linuxfoundation.org>, James Clark <james.clark@linaro.org>, 
-	Alexandru Elisei <alexandru.elisei@arm.com>, Mingwei Zhang <mizhang@google.com>, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
-	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Colton Lewis <coltonlewis@google.com>
+MIME-Version: 1.0
+References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
+ <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com> <CAEf4BzbXoVVbZXvVNCyiHqqWnJw3xwjgebhJFqvPiraeULXfCw@mail.gmail.com>
+ <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com>
+In-Reply-To: <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com>
+From: Andrii Nakryiko <andrii.nakryiko@gmail.com>
+Date: Fri, 11 Dec 2026 10:23:58 -0800
+X-Gm-Features: Aa3M54pWX4OkEKbadh8JtyyLOCxabT0tB4F0K5q5Bm9PmU0ByLwffAl9_VPXOCA
+Message-ID: <CAEf4BzYnXyerYtm0E-8wy4k8c2VN-uzd5ErTrbOOPEBfXrC2RQ@mail.gmail.com>
+Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux & module BTF
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: Stephen Brennan <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org, 
+	linux-arch@vger.kernel.org, linux-debuggers@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kbuild@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-modules@vger.kernel.org, Aaron Tomlin <atomlin@atomlin.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Andrii Nakryiko <andrii@kernel.org>, 
+	Arnd Bergmann <arnd@arndb.de>, Daniel Borkmann <daniel@iogearbox.net>, Daniel Gomez <da.gomez@kernel.org>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis <emil@etsalapatis.com>, 
+	Ihor Solodrai <ihor.solodrai@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Jonathan Corbet <corbet@lwn.net>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, Luis Chamberlain <mcgrof@kernel.org>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Nathan Chancellor <nathan@kernel.org>, 
+	Nicolas Schier <nsc@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
+	Randy Dunlap <rdunlap@infradead.org>, Sami Tolvanen <samitolvanen@google.com>, 
+	Shuah Khan <shuah@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Add the KVM_ARM_VCPU_PMU_V3_ENABLE_PARTITION vCPU device attribute to
-enable a Partitioned PMU on hosts with VHE and PMUv3 support.
+On Wed, Dec 9, 2026 at 6:23=E2=80=AFPM Alexei Starovoitov
+<alexei.starovoitov@gmail.com> wrote:
+>
+> On Wed, Dec 09, 2026 at 03:14 PM Andrii Nakryiko <andrii.nakryiko@gmail.c=
+om> wrote:
+> >> Let's put the VARs into .BTF.inline instead.
+> >
+> > two different data sets for two different use cases, is it really a
+> > good idea to lump them together? I'm trying to understand what's the
+> > really disadvantage to separate vmlinux.global set of BTFs, and I
+> > don't see much. why not?
+>
+> In my mind BTF for inline and for globals is for user space debuggers
+> or in case of inline for libbpf re: Jiri's series.
+>
+> The kernel doesn't use them.
+> So I don't buy size concern of combining two together.
+> 2Mbyte or 13Mbyte mmaped is the same thing for user space.
 
-When partitioning is enabled (KVM_ARCH_FLAG_PARTITION_PMU_ENABLED),
-userspace must configure guest general-purpose counters via
-KVM_ARM_VCPU_PMU_V3_SET_NR_COUNTERS before KVM_ARM_VCPU_PMU_V3_INIT:
-- Require kvm_arm_pmu_part_hpmn(n) < max_counters so at least one
-  general-purpose counter remains available for host profiling.
-- Allow n == 0 (cycle counter only) on hosts without FEAT_HPMN0 when
-  max_counters >= 2, reserving physical counter 0 (MDCR_EL2.HPMN = 1)
-  and hiding it from the guest via traps.
+I agree about kernel doesn't use it, but I think it's two different
+use cases. Inlines (and any extras we'll include later on), is mostly
+for tracers/profilers. Global variables might be useful, but certainly
+isn't something that is assumed to be understood by tracers today, it
+seems.
 
-Because PMU attributes are invoked per-vCPU while arm_pmu,
-nr_pmu_counters, and partitioning state are VM-wide, VMMs such as QEMU
-iterate over vCPUs (CPU_FOREACH) and call KVM_ARM_VCPU_PMU_V3_INIT on
-vCPU 0 before configuring vCPU 1..N. Allow SET_PMU, SET_NR_COUNTERS, and
-ENABLE_PARTITION to succeed when a vCPU PMU is already initialized as
-long as the requested value matches the VM's existing configuration, and
-return -EBUSY on conflicting changes.
+Seems like Omar and Stephen would really benefit from having ability
+to have global variables embedded, while keeping much larger "tracing
+extras" BTF separately, so that's just another vote for a separation.
 
-Tested-by: James Clark <james.clark@linaro.org>
-Signed-off-by: Colton Lewis <coltonlewis@google.com>
----
- Documentation/virt/kvm/devices/vcpu.rst | 57 +++++++++++++++--
- arch/arm64/include/asm/kvm_host.h       |  1 +
- arch/arm64/include/uapi/asm/kvm.h       |  2 +
- arch/arm64/kvm/pmu.c                    | 83 ++++++++++++++++++++++++-
- arch/arm64/kvm/sys_regs.c               |  5 +-
- include/kvm/arm_pmu.h                   |  6 ++
- 6 files changed, 148 insertions(+), 6 deletions(-)
+But I do agree that maybe we should generalize vmlinux.inlines into
+vmlinux.extras or something, so the naming makes more sense.
 
-diff --git a/Documentation/virt/kvm/devices/vcpu.rst b/Documentation/virt/kvm/devices/vcpu.rst
-index 7e23584fd74aa..1140c1d731d63 100644
---- a/Documentation/virt/kvm/devices/vcpu.rst
-+++ b/Documentation/virt/kvm/devices/vcpu.rst
-@@ -57,6 +57,9 @@ Returns:
-                   hardware PMU, or interrupt number not set (non-GICv5
-                   guests, only)
- 	 -EBUSY   PMUv3 already initialized
-+	 -EINVAL  Partitioning enabled without explicitly configuring
-+		  a valid counter count via
-+		  KVM_ARM_VCPU_PMU_V3_SET_NR_COUNTERS
- 	 =======  ======================================================
- 
- Request the initialization of the PMUv3.  If using the PMUv3 with an in-kernel
-@@ -161,16 +164,62 @@ the cpu field to the processor id.
-                   an event filter has already been set
- 	 -EFAULT  Error accessing the value pointed to by addr
- 	 -ENODEV  PMUv3 not supported or GIC not initialized
--	 -EINVAL  No PMUv3 explicitly selected, or value of N out of
--	 	  range
-+	 -EINVAL  No PMUv3 explicitly selected, or value of N > max_counters,
-+		  or N > max_counters - 1 (or N == 0 when max_counters < 2
-+		  without FEAT_HPMN0) when partitioning is enabled
- 	 =======  ====================================================
- 
- Set the number of implemented event counters in the virtual PMU. This
- mandates that a PMU has explicitly been selected via
- KVM_ARM_VCPU_PMU_V3_SET_PMU, and will fail when no PMU has been
- explicitly selected, or the number of counters is out of range for the
--selected PMU. Selecting a new PMU cancels the effect of setting this
--attribute.
-+selected PMU. The maximum number of general-purpose counters (max_counters)
-+implemented by a PMU can be queried from sysfs at
-+/sys/bus/event_source/devices/<pmu>/caps/num_counters. Selecting a new PMU
-+cancels the effect of setting this attribute.
-+
-+1.6 ATTRIBUTE: KVM_ARM_VCPU_PMU_V3_ENABLE_PARTITION
-+---------------------------------------------------
-+
-+:Parameters: in kvm_device_attr.addr the address to an unsigned int (u32)
-+	     boolean value (non-zero to enable PMU partitioning, 0 to disable)
-+
-+:Returns:
-+
-+	 =======  ========================================================
-+	 -EBUSY   PMUv3 already initialized or a VCPU has already run
-+	 -EFAULT  Error accessing the value pointed to by addr
-+	 -ENODEV  KVM_ARM_VCPU_PMU_V3 feature missing from VCPU
-+	 -EPERM   Host hardware or kernel configuration does not support
-+		  PMU partitioning (requires ARM64 VHE mode and PMUv3)
-+	 -EINVAL  No PMUv3 associated with the VM, or
-+		  KVM_ARM_VCPU_PMU_V3_SET_NR_COUNTERS was already set to
-+		  > max_counters - 1 (or 0 when max_counters < 2 without
-+		  FEAT_HPMN0)
-+	 -ENXIO   Returned by KVM_HAS_DEVICE_ATTR when PMU partitioning is
-+		  unsupported on host hardware
-+	 =======  ========================================================
-+
-+Enable or disable hardware PMU partitioning for the VM. When enabled, physical
-+PMUv3 hardware counters are partitioned between the guest and host using
-+MDCR_EL2.HPMN (and FEAT_FGT fine-grained traps when supported by hardware).
-+This grants the guest direct, untrapped EL0/EL1 hardware access to event
-+counters 0..HPMN-1 and the cycle counter (PMCCNTR_EL0), and restricts the VM's
-+supported physical CPUs to those associated with the VM's PMU.
-+
-+When PMU partitioning is enabled, userspace must explicitly configure the
-+number of guest event counters via KVM_ARM_VCPU_PMU_V3_SET_NR_COUNTERS with a
-+value strictly less than the maximum number of general-purpose counters
-+implemented by the PMU (leaving at least one general-purpose counter reserved
-+for host profiling) prior to calling KVM_ARM_VCPU_PMU_V3_INIT. Configuring 0
-+event counters (cycle counter only) on hosts without FEAT_HPMN0 programs
-+MDCR_EL2.HPMN = 1, reserves physical counter 0 in addition to PMCCNTR_EL0
-+while hiding it from the guest via traps, and therefore requires at least two
-+implemented general-purpose counters (max_counters >= 2) so at least one
-+remains for host profiling. Note that KVM_ARM_VCPU_PMU_V3_SET_NR_COUNTERS
-+configures general-purpose event counters (PMCR_EL0.N / MDCR_EL2.HPMN); the
-+dedicated cycle counter (PMCCNTR_EL0) is unconditionally assigned to the
-+guest partition when partitioning is enabled.
- 
- 2. GROUP: KVM_ARM_VCPU_TIMER_CTRL
- =================================
-diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-index a8dacf595b3f6..508d8116e978a 100644
---- a/arch/arm64/include/asm/kvm_host.h
-+++ b/arch/arm64/include/asm/kvm_host.h
-@@ -472,6 +472,7 @@ struct kvm_arch {
- 
- 	/* Maximum number of counters for the guest */
- 	u8 nr_pmu_counters;
-+	bool pmu_nr_counters_specified;
- 
- 	/* PMMIR_EL1.SLOTS value exposed to the guest. */
- 	u8 pmmir_slots;
-diff --git a/arch/arm64/include/uapi/asm/kvm.h b/arch/arm64/include/uapi/asm/kvm.h
-index 65ee09bd14636..80e2504c1d9fb 100644
---- a/arch/arm64/include/uapi/asm/kvm.h
-+++ b/arch/arm64/include/uapi/asm/kvm.h
-@@ -453,6 +453,8 @@ struct kvm_vgic_v5_ist {
- #define   KVM_ARM_VCPU_PMU_V3_FILTER		2
- #define   KVM_ARM_VCPU_PMU_V3_SET_PMU		3
- #define   KVM_ARM_VCPU_PMU_V3_SET_NR_COUNTERS	4
-+#define   KVM_ARM_VCPU_PMU_V3_ENABLE_PARTITION	5
-+
- #define KVM_ARM_VCPU_TIMER_CTRL		1
- #define   KVM_ARM_VCPU_TIMER_IRQ_VTIMER		0
- #define   KVM_ARM_VCPU_TIMER_IRQ_PTIMER		1
-diff --git a/arch/arm64/kvm/pmu.c b/arch/arm64/kvm/pmu.c
-index 18c1bffe5917f..42ca498066ea5 100644
---- a/arch/arm64/kvm/pmu.c
-+++ b/arch/arm64/kvm/pmu.c
-@@ -479,12 +479,22 @@ int kvm_arm_pmu_v3_enable(struct kvm_vcpu *vcpu)
- 	return 0;
- }
- 
-+bool kvm_arm_pmu_part_nr_valid(struct kvm *kvm, unsigned int n)
-+{
-+	return kvm_arm_pmu_part_hpmn(n) < kvm_arm_pmu_get_max_counters(kvm);
-+}
-+
- static int kvm_arm_pmu_v3_init(struct kvm_vcpu *vcpu)
- {
- 	/* Only possible when using KVM_ARM_VCPU_PMU_V3_STRICT */
- 	if (!vcpu->kvm->arch.arm_pmu)
- 		return -ENXIO;
- 
-+	if (kvm_pmu_is_partitioned(vcpu->kvm) &&
-+	    (!vcpu->kvm->arch.pmu_nr_counters_specified ||
-+	     !kvm_arm_pmu_part_nr_valid(vcpu->kvm, vcpu->kvm->arch.nr_pmu_counters)))
-+		return -EINVAL;
-+
- 	if (irqchip_in_kernel(vcpu->kvm)) {
- 		int ret;
- 
-@@ -513,6 +523,10 @@ static int kvm_arm_pmu_v3_init(struct kvm_vcpu *vcpu)
- 	init_irq_work(&vcpu->arch.pmu.overflow_work,
- 		      kvm_pmu_perf_overflow_notify_vcpu);
- 
-+	if (kvm_pmu_is_partitioned(vcpu->kvm))
-+		cpumask_copy(vcpu->kvm->arch.supported_cpus,
-+			     &vcpu->kvm->arch.arm_pmu->supported_cpus);
-+
- 	vcpu->arch.pmu.created = true;
- 	return 0;
- }
-@@ -596,11 +610,25 @@ static void kvm_arm_set_nr_counters(struct kvm *kvm, unsigned int nr)
- 	}
- }
- 
-+static bool kvm_arm_pmu_any_vcpu_created(struct kvm *kvm)
-+{
-+	struct kvm_vcpu *vcpu;
-+	unsigned long i;
-+
-+	kvm_for_each_vcpu(i, vcpu, kvm) {
-+		if (vcpu->arch.pmu.created)
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
- static void kvm_arm_set_pmu(struct kvm *kvm, struct arm_pmu *arm_pmu)
- {
- 	lockdep_assert_held(&kvm->arch.config_lock);
- 
- 	kvm->arch.arm_pmu = arm_pmu;
-+	kvm->arch.pmu_nr_counters_specified = false;
- 	kvm_arm_set_nr_counters(kvm, kvm_arm_pmu_get_max_counters(kvm));
- }
- 
-@@ -647,6 +675,11 @@ static int kvm_arm_pmu_v3_set_pmu(struct kvm_vcpu *vcpu, int pmu_id)
- 				break;
- 			}
- 
-+			if (kvm_arm_pmu_any_vcpu_created(kvm)) {
-+				ret = (kvm->arch.arm_pmu == arm_pmu) ? 0 : -EBUSY;
-+				break;
-+			}
-+
- 			kvm_arm_set_pmu(kvm, arm_pmu);
- 			cpumask_copy(kvm->arch.supported_cpus, &arm_pmu->supported_cpus);
- 
-@@ -672,14 +705,31 @@ static int kvm_arm_pmu_v3_set_pmu(struct kvm_vcpu *vcpu, int pmu_id)
- static int kvm_arm_pmu_v3_set_nr_counters(struct kvm_vcpu *vcpu, unsigned int n)
- {
- 	struct kvm *kvm = vcpu->kvm;
-+	unsigned int max_counters;
-+
-+	if (kvm_vm_has_ran_once(kvm))
-+		return -EBUSY;
-+
-+	if (kvm_arm_pmu_any_vcpu_created(kvm)) {
-+		if (!kvm->arch.pmu_nr_counters_specified ||
-+		    kvm->arch.nr_pmu_counters != n)
-+			return -EBUSY;
-+		return 0;
-+	}
- 
- 	if (!kvm->arch.arm_pmu)
- 		return -EINVAL;
- 
--	if (n > kvm_arm_pmu_get_max_counters(kvm))
-+	max_counters = kvm_arm_pmu_get_max_counters(kvm);
-+	if (n > max_counters)
-+		return -EINVAL;
-+
-+	if (kvm_pmu_is_partitioned(kvm) &&
-+	    !kvm_arm_pmu_part_nr_valid(kvm, n))
- 		return -EINVAL;
- 
- 	kvm_arm_set_nr_counters(kvm, n);
-+	kvm->arch.pmu_nr_counters_specified = true;
- 	return 0;
- }
- 
-@@ -791,6 +841,32 @@ int kvm_arm_pmu_v3_set_attr(struct kvm_vcpu *vcpu, struct kvm_device_attr *attr)
- 
- 		return kvm_arm_pmu_v3_set_nr_counters(vcpu, n);
- 	}
-+	case KVM_ARM_VCPU_PMU_V3_ENABLE_PARTITION: {
-+		unsigned int __user *uaddr = (unsigned int __user *)(long)attr->addr;
-+		u32 val;
-+
-+		if (get_user(val, uaddr))
-+			return -EFAULT;
-+
-+		if (!has_kvm_pmu_partition_support())
-+			return -EPERM;
-+
-+		if (kvm_vm_has_ran_once(kvm))
-+			return -EBUSY;
-+
-+		if (kvm_arm_pmu_any_vcpu_created(kvm))
-+			return kvm_pmu_is_partitioned(kvm) == !!val ? 0 : -EBUSY;
-+
-+		if (!kvm->arch.arm_pmu)
-+			return -EINVAL;
-+
-+		if (val && kvm->arch.pmu_nr_counters_specified &&
-+		    !kvm_arm_pmu_part_nr_valid(kvm, kvm->arch.nr_pmu_counters))
-+			return -EINVAL;
-+
-+		kvm_pmu_partition_enable(kvm, val);
-+		return 0;
-+	}
- 	case KVM_ARM_VCPU_PMU_V3_INIT:
- 		return kvm_arm_pmu_v3_init(vcpu);
- 	}
-@@ -832,6 +908,11 @@ int kvm_arm_pmu_v3_has_attr(struct kvm_vcpu *vcpu, struct kvm_device_attr *attr)
- 	case KVM_ARM_VCPU_PMU_V3_SET_NR_COUNTERS:
- 		if (kvm_vcpu_has_pmu(vcpu))
- 			return 0;
-+		break;
-+	case KVM_ARM_VCPU_PMU_V3_ENABLE_PARTITION:
-+		if (kvm_vcpu_has_pmu(vcpu) && has_kvm_pmu_partition_support())
-+			return 0;
-+		break;
- 	}
- 
- 	return -ENXIO;
-diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index ef610efa223a5..360f4c5b1e471 100644
---- a/arch/arm64/kvm/sys_regs.c
-+++ b/arch/arm64/kvm/sys_regs.c
-@@ -1591,7 +1591,10 @@ static int set_pmcr(struct kvm_vcpu *vcpu, const struct sys_reg_desc *r,
- 	if (!kvm_vm_has_ran_once(kvm) &&
- 	    !vcpu_has_nv(vcpu)	      &&
- 	    !kvm_vcpu_has_pmuv3_strict(vcpu) &&
--	    new_n <= kvm_arm_pmu_get_max_counters(kvm))
-+	    !kvm->arch.pmu_nr_counters_specified &&
-+	    new_n <= kvm_arm_pmu_get_max_counters(kvm) &&
-+	    (!kvm_pmu_is_partitioned(kvm) ||
-+	     kvm_arm_pmu_part_nr_valid(kvm, new_n)))
- 		kvm->arch.nr_pmu_counters = new_n;
- 
- 	mutex_unlock(&kvm->arch.config_lock);
-diff --git a/include/kvm/arm_pmu.h b/include/kvm/arm_pmu.h
-index 517968ba72879..b7a398d166468 100644
---- a/include/kvm/arm_pmu.h
-+++ b/include/kvm/arm_pmu.h
-@@ -145,6 +145,7 @@ u64 kvm_pmu_evtyper_mask(struct kvm *kvm);
- int kvm_arm_set_default_pmu(struct kvm *kvm);
- u8 kvm_arm_pmu_get_max_counters(struct kvm *kvm);
- unsigned int kvm_arm_pmu_part_hpmn(unsigned int n);
-+bool kvm_arm_pmu_part_nr_valid(struct kvm *kvm, unsigned int n);
- 
- u64 kvm_vcpu_read_pmcr(struct kvm_vcpu *vcpu);
- bool kvm_pmu_counter_is_hyp(struct kvm_vcpu *vcpu, unsigned int idx);
-@@ -297,6 +298,11 @@ static inline unsigned int kvm_arm_pmu_part_hpmn(unsigned int n)
- 	return n;
- }
- 
-+static inline bool kvm_arm_pmu_part_nr_valid(struct kvm *kvm, unsigned int n)
-+{
-+	return false;
-+}
-+
- static inline u64 kvm_vcpu_read_pmcr(struct kvm_vcpu *vcpu)
- {
- 	return 0;
--- 
-2.56.1.987.g2ec0ab4260-goog
+>
+> Also if we start forking such inline vs global now it won't scale.
+> resolve_btfid, sysfs, build system even packaing would need
+> to be aware of such things.
+> Then CI test matrix and kconfig multipliers
+> I'd rather rename vmlinux.inline to .extra of whatever name
+> and keep adding all future things to it.
+>
 
++1 on rename and keeping proliferation of vmlinux.X to a minimum, but
+some unbundling might be necessary and ok, perhaps?..
+
+>
+> >> Also drop DATASECs. kallsyms has the addresses.
+> >> Without the offsets there is nothing to dedup, nothing overlaps, and
+> >> kallsyms can stay where it is.
+> >
+> > for static globals name is not unique, so having offset/address would
+> > allow to disambiguate them, no?
+>
+> idead of encoding file/CU in BTF makes sense to me.
+>
+> I mainly didn't like datasec because of dedup special cases.
+> If you feel dedup concerns are overblown, then sure.
+
+tbh, I haven't looked at the code and what extra complexity was added,
+but I think we should start with what representation makes the most
+sense, and then deal with implementation complexities. so let's settle
+the former, and then we'll deal with the latter
+
+>
+> but vmlinux.global, vmlinux.macros (I'd love if we could store
+> #defines into BTF somehow), and all other future BTF extensions
+> for debugging and for userspace should go into one.
+>
