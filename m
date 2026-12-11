@@ -1,111 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797024880;
-	b=Ik3U7IZIkdcPYG7BNbPPYet3E6mrxi+0Q2JVLShA/Sf2nEuB5PXvb1D0fwqm+8NbttWM
-	 415A+autz48vz/4g/WetpCKuUbpKZfDm4+NgM/FJU5mOJhUZlL6bFFDVcBC//amYu7jMB
-	 TWD77PHpm2jAmZEnNzVeyispbXhdfQNiFCNp66XZNXXhjxhataU/Hqf0ftaVahZk8J+xE
-	 MEc4Ag0FX8LTYE7XvYiTwQioEGxIGbOIIsCVcX7k1vRqN24zUurZZ96MxjHUsUMC+4qOt
-	 aeZajYufRD1ZGJhr9q2ZgVHbg2jk0APTHZscSnO3fRdfgSfF8u5Wwc+roSD9jWWbHxg==
+	t=1797024895;
+	b=rFrcSlITTOoj18dRq/ik9jm66v4TZxLRm5rUbjJpi6d0tyiXPP0kLa9a7ocdHnZL3hVY
+	 xLgKIYuowGpZEUWwM+ctqWNXx8bkZ2kfX59TQ3b3RTQmmoHtOMM8M2hQ0nq+stbtsC7JZ
+	 9LKTdjqF4w10ERPLy1bLDPvqsxAr/qS0nwwrNQsmw3QN2B7zQUhONt8swXch0v07UVrxR
+	 O9hKtFJOMIHnsu7OQ5zPSFRnGnfdcSpshh6gxKvivgbKfXtqt1ujX0vhBYBz0W7jN9HcU
+	 ui4y7a8LR5O25apSBay/wAkPsYoczFYTyP4KAlSfYjOYSibKLMZdrqRQlmd2KBhEVAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797024880;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=kk/6BupYsNjTVm90rKgMnJvuV7wyIEo0PEuK2ASGPOs=;
-	b=GQzYUc0V5RhljZNqoChjZ+g+eHc9H1AIiatweN/bH/i4/gloltvpU7Lx2zxaiMTelKjU
-	 1swxPBtzxgjXHDdEqGt0QPAXTf3XYMzsngxp4ZkXEtV/ewb5cglftPpZUU+PzoFRyCey+
-	 JHkX+Vw3KvIhFeDFtFrPa8oJfT0aPm/5KPZTkw/EmZGIaBblerbkmYpjbtZhqZO5FwGvL
-	 ekQwM6c78/xcFHlwh9COsO/gQAG9exh00I8bUPdm2mjq2Xbq0+/jKPFy3mPpKcRsLbOtH
-	 rjHv7qQfUMyQn/487f+oZuR6pAQV0pvKnyTy9rqxVOEyAd6pVTXhiP2FnEHgfWVx6qQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797024895;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=SRs/hieSIUx/iHXVgfFOqMazaueU0LoLbomzd3fK47I=;
+	b=wJrbUdk2uuEwm2qWXMnhpt6GZRta/bKJazaJokNy6swRRLfrMfe9/x+26+zx+L1lFXRI
+	 ggOlJyfRh8skCHEVm8gJez0SidtI6qyM5/UsulactzW4YCY1P66DwKGlhSJmsJ7q/dgG4
+	 eqHT4sZtnpbPZfcZSEFRVT5aGNOShAHlwQQGL/Von2a5MvcEM5uPgL1NUFcT52INAmhlb
+	 gYcV35QSqtbArBByzpnYSS+cNfy2HqreomKgo9y+zWPyNccEbNCCaIjfKIEWU4eDWx9sF
+	 gyb//qesCW1BgiAL1YmuyDrbBS4Kq26r6WR/+oy6OevfpkRbhHui7RZpehBwkVB4kBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QmABVSbr;
-	arc=none smtp.remote-ip=209.85.167.182
-Received: from mail-oi1-f182.google.com (mail-oi1-f182.google.com [209.85.167.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dpOOY9dY;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55E81606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 21:34:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55E81606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E85A606A31A;
+	Fri, 11 Dec 2026 21:34:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E85A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QmABVSbr
-Received: by mail-oi1-f182.google.com with SMTP id 5614622812f47-55650fe1f0dso747688b6e.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:34:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dpOOY9dY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797024879; x=1797629679; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kk/6BupYsNjTVm90rKgMnJvuV7wyIEo0PEuK2ASGPOs=;
-        b=QmABVSbrZAmJTcLGr+ect6RZjjvdIBmbovK6fNPoNJClB6xdQYJQQ7kDTcFpB6xZGH
-         NuUHrW03wJFjZL/LGW4e7Yt56N8ClV1D0Qwp4JyvcVrzn7oiD/g/vG823VkldUFG7xw4
-         57Hx3d9BxB0rkrwJAFGavvJPtcK4mI+5SLw8dXAbIc0g5AoGi0HZj3RNOlUz00bK4ZH5
-         cCMOT+x94NkaObd7rD8EYRKuNhafXgfKyAsxniU5SbotNr8HZxX8IohUHdBBh7DtoC4S
-         HN/NRRuPFpx4Z66056QUoru1c2F7Gul3Wk1Jn/CqtSP06jWiyHVgY4xq3niHhW1mTKH5
-         qZ/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797024879; x=1797629679;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kk/6BupYsNjTVm90rKgMnJvuV7wyIEo0PEuK2ASGPOs=;
-        b=udFLUBPOvgCT9NS+9NlTKYgcQNIsjSsr464bPo/FrRMY7nNBtnoq4JgpyBknKM8y58
-         dnsyPVGH7zlYD/ox37fsWqe0F/oAxT62d6LiE+MixrGPASYP787DWMLkjhoNDnKk+3Yi
-         HvAHCTnEjOgJU2HM3SWz2G3c85GGy9/17bAv6YPc5iQVvLiBQ4I6ooXBVM4k8MlWjoWm
-         6eFpmG/Mnp59gBT5qvs67ye5i78f3CsohL0oucSVOW2Z5OpePtUeynHHcS+gcLgQw4QY
-         pCAN+IYeukrTbPaMVD7XiORDeVW/LtDLqJWQJ4Y5XEiglMEIUqISQct0iFML/WUniJYD
-         k+rQ==
-X-Forwarded-Encrypted: i=1; AL+hErE+9s3yjQVLtsKHOIAYPgig4el975wFuiqMwYOkIh18bcTinYOh/aUsIQ1FRLufHH8yINlpfoEp24bvQ68=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Eh+ilwz8jrwl60eA+RD6LOSqdsjaHUN2UsBVH3/kTK7POxeCE
-	aK+J4bCj1MnX8MLtua2zGkInT+z+2vUUFWtO/PdYf8uOHCEzJl4fBQTC
-X-Gm-Gg: AZFdTZebG7GbWv34OV4/QAaZ0R3YDjD7XzhxKrMmXbYFS0ZSnhvhXz6NkAOFzHholKx
-	V9VtzbglujLMq2XPjXU9GEkeNpL6zql8kq7S8iFtQoszFuAkuSexBPMunuxBQJVlA9pWC1obORB
-	C+vbtsRm6RQuuKhy/hwd3Qb3IVrmTfKX8w6G1I2L5PdAjVotfTHOCKRIEuPZMbBF2VbmPWAQHb/
-	Nbb5tRxehhx3iZiio6AUmGU3/EWhICsBW6IdjQwFUPn7mvq1dhqrx7gsEA37AsKZIBjjNncOoTW
-	lTk+6BMPrSnfJ4SUW/79PZeJKkMq5JY+cDJKivJp885cFShcZoUYpTRLdsJQZsEC/HIbR2ligRM
-	FTYyzpfBnMA428dkoNlCowcmlKIyugO8c1c48L7gXUKM1EqB/5lah1WVjqEmQWnA4U+VxMtzPEg
-	+RHq3bZTyV+s38YANAo24eis6T384eVCr1o4Bk3k2YArooEXZd6/bdLSczh6HNUJ3ohrmDouUwF
-	ELCMCR6M8PJTSKvrHbq9Az9Q8eipvfR0eh7bb8P91cghwQ+QyIJBh26Q+s9f1nBih/ElkdgOnXy
-	05eNDRD2ZWwaPTrLSV5IVH3ocx8epXrBv6nWNYjGJzC5i2wyQuzNbNpip4vekx79BCofYELL2j2
-	DwqrFLmHBtfA+gCtUEYWyWLERCvP3QYTVaG76oFQu
-X-Received: by 2002:a05:6808:2381:b0:56b:4351:49bd with SMTP id 5614622812f47-57fc636365dmr4441922b6e.52.1797024879192;
-        Fri, 11 Dec 2026 13:34:39 -0800 (PST)
-Received: from starship.unifi.local (107-216-42-6.lightspeed.austtx.sbcglobal.net. [107.216.42.6])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4fd516bcfa9sm660135fac.4.2026.12.11.13.34.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 13:34:38 -0800 (PST)
-From: Lawrence Lin <deduce@gmail.com>
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Lawrence Lin <deduce@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Stanislaw Gruszka <stf_xl@wp.pl>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Aaron Tomlin <atomlin@atomlin.com>,
-	=?UTF-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Yaxiong Tian <tianyaxiong@kylinos.cn>,
-	Tiezhu Yang <yangtiezhu@loongson.cn>,
-	Mitch Hen Chez <mitch9654@gmail.com>,
-	linux-modules@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules when loading them
-Date: Fri, 11 Dec 2026 15:34:10 -0600
-Message-ID: <20261211213410.3283730-1-deduce@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261211093604.7a207671@pumpkin>
-References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com> <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com> <axbZLf14HnDcko0K@wp.pl> <20261207181941.3384cac2@pumpkin> <20261207133246.566a3ae9@gandalf.local.home> <20261210170918.983659-1-deduce@gmail.com> <20261211093604.7a207671@pumpkin>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797024896; x=1828560896;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=SRs/hieSIUx/iHXVgfFOqMazaueU0LoLbomzd3fK47I=;
+  b=dpOOY9dYraWKe4kq60ZCgae70HXB9FAQ3TQD0YOcqkvjnDPqw0Foi39M
+   ihO1dGNXCDYAoAPN/HR+EjHT2p/QTIACucTJRku498AFn3jNtBaUO+QD0
+   8ESTs/CcQ7MbEAL7MEefzm+2Vd/LQvl6XTX+vVuD9bnL1lfm1Y4KE1cpX
+   WLdZqHvWwnv/CXkSc2vJGofCzafIbvXlsaGwvyzZ4pfAznOWUWVpahUMH
+   r7Ws7cq37TDIcp/zMSbTMOZkgcVRJwvwSHKMYQndQERWOrr/KU5/+AgvD
+   l8k74x/f4OEPKhNNcZ/08VMwS+OQgY1L/FTnkktwKDwEupVsXAig0gWOs
+   w==;
+X-CSE-ConnectionGUID: rkpKyGYXSkG36VjLIOhduQ==
+X-CSE-MsgGUID: WRDnxPXERXmEGrU9fsy/RQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6034018"
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="6034018"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:34:55 -0800
+X-CSE-ConnectionGUID: ZVh82L4aTju1abEeUGaauQ==
+X-CSE-MsgGUID: KyO5BJcKTPq3rDXF+xo1Qg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="15933348"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:34:53 -0800
+Date: Fri, 11 Dec 2026 23:34:50 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+Cc: jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
+	andy@kernel.org, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] iio: adc: ti-ads1100: fix unbalanced regulator disable
+ at unbind
+Message-ID: <axxsep5o05LiSv3S@ashevche-desk.local>
+References: <20261211202724.72070-1-ayushkumar2.0ds@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,53 +80,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211202724.72070-1-ayushkumar2.0ds@gmail.com>
 
-On Fri, 11 Dec 2026 09:36:04 +0000, David Laight wrote:
-> Just zapping the reloc type a build time doesn't work.
-> The full list of relocated mcount_loc addresses is needed to patch out
-> the calls to mcount.
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-You are right that those calls are then left in place, and I should
-have said so. I looked at what is in memory after loading kvm.ko
-(x86_64, gcc, so the sites are "call __fentry__" in the .ko), reading
-the module text through /proc/kcore:
+On Sat, Dec 12, 2026 at 01:57:24AM +0530, Ayush Kumar wrote:
+> Runtime suspend disables vdd. When the device is unbound after it has
+> autosuspended, the action of devm_pm_runtime_enable() only disables
+> runtime PM, so the actions registered before it run with the chip
+> powered down: ads1100_disable_continuous() writes its configuration
+> register, and ads1100_reg_disable() disables vdd a second time:
+> 
+>   unbalanced disables for regulator-dummy
+>   WARNING: CPU: 0 PID: 254544 at drivers/regulator/core.c:3027 _regulator_disable+0x164/0x2a8
+> 
+> Resume the device before disabling runtime PM at unbind, so that the
+> chip is powered for the actions that follow and vdd is disabled once.
 
-              the 18 weak sites    the other 1489 sites in .text
-  for-next    nop                  nop
-  v3          call __fentry__      nop
-  build time  call __fentry__      nop
+> Found by binding the driver to a simulated chip, letting it autosuspend
+> and unbinding it.
+> 
+> Tested on Linux 6.8 with the driver bound to a simulated chip, with and
+> without the fix; not tested on hardware.
+> 
+> The patch was written with the help of an AI coding assistant (Claude),
+> which also found the bug with a test harness that runs the driver's
+> own source against simulated chips.
 
-for-next still makes a record for the weak ones, and they get their
-nop from ftrace_module_init() before ftrace_module_enable() disables
-them. Both v3 and the build-time prototype lose that, as neither makes
-a record for them. So it is not particular to deciding at build time.
+Same issue with the commit message.
 
-It is also what vmlinux does since ef378c3b8233: in the same kernels
-596 of the 42121 "call __fentry__" of vmlinux have a zeroed entry, and
-the 577 of them outside the freed init text are still that call in the
-running kernel.
+...
 
-In kvm.ko the 18 are the weak kvm_arch_*() defaults of virt/kvm that
-arch/x86/kvm overrides (plus kvm_cpu_dirty_log_size() and
-kvm_vm_ioctl_enable_cap()). Nothing in the module refers to their code
-apart from __mcount_loc, .call_sites, .return_sites,
-__patchable_function_entries and the debug sections, and no branch
-reaches it without a relocation, so the calls are never run.
+>  	pm_runtime_set_autosuspend_delay(dev, ADS1100_SLEEP_DELAY_MS);
+>  	pm_runtime_use_autosuspend(dev);
 
-I only looked at x86_64. If there is an architecture where a call left
-in code that is never run is still a problem, that would be an
-argument for keeping the records as for-next does, which neither
-approach does at the moment.
+>  	pm_runtime_set_active(dev);
+> -	ret = devm_pm_runtime_enable(dev);
 
-> I wonder if some of the work could be done by the module loader?
-> It has access to the entire .ko file.
+Hmm... First of all, why wasn't this a devm_pm_runtime_set_active_enabled() call?
 
-That is v3: it zeroes the entries from ftrace_module_init(), with the
-module's symbol table at hand, before the records are made.
+> +	pm_runtime_enable(dev);
+> +	ret = devm_add_action_or_reset(dev, ads1100_pm_disable, dev);
+>  	if (ret)
+>  		return dev_err_probe(dev, ret, "Failed to enable pm_runtime\n");
 
-The scripts for the above were written with an AI assistant; I ran
-them and checked the output.
+Okay, but why can't we simply check in ads1100_reg_disable() that we already
+suspended and ignore that?
 
-Lawrence
+Second point is to move setup after PM runtime establishment and wrap it in
+runtime PM get/put calls. Something like
+
+	...setup PM runtime...
+
+	pm_runtime_get_sync();
+	// ...setup the chip with power on...
+	ret = setup(); // which includes all devm magic
+	pm_runtime_put_autosuspend();
+	if (ret)
+		return ret;
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
