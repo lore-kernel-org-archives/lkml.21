@@ -1,113 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796987359;
-	b=ru3IL2TIsfHk40N15VcPkO6aPFX7V8iPWni6zlMX5DF+oaqBkJ6vobteZlpnfKME7VWZ
-	 GKHI0GQKE+vMjSoKTeMQMIdI7d1EqISBqrL51iMQRcx38zUUM/GPYNZdiA36GJ3xfgfAq
-	 9o9Br+XkrND84dEICaTyv/587mwDEIcY+Dw9vVo39jolZsA3fLmt0L4CAThbTk55Kf3rt
-	 xms/kQh210IJ+Dmj+PDzvjkHyVGUetH3LAnN7es0JpwTT9MJ+v3nt0L8NuxDkYEBV9SX7
-	 08hKbywkeldTUIcrJsJMGZ3RvshVOj4IDkVONLFtJZ9ZM6XNxB7O8TbEADbY4MDIuPg==
+	t=1796987365;
+	b=nuN2jt7EUa2KoN+ldpG6QoR1vg1F+jLLCRK0yPmJdUY0ButuJTph7jScloZ09q0DWVQY
+	 zcdMkpmMSJ8XYBnf+0Qr43dTerzyEMhWyIKZN2MuAuLuSsS/qleH870604hOXsAuENL5d
+	 zqnTnu6bGzDMacrFcFzuuvGh1ocgk6ajOwmm4+BxjoIl82Rnb/DGVjCCqQWUz0qzmAlXO
+	 jCjs9ZLlk1HiWJwTZhjZ5+RP7/cKV0X7gV59CTtB76UEJGEyPMGgUMOk3xl1KrpOWORcZ
+	 gyh3eJNMKMMRS+w30kIdzMLCy817+fOCQXqtJyv33nXMW2TerHKyZmR52iP+Vxg2FPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796987359;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=o5vijGZPEYbaec1PLaecbr5wEXYav/C2VMrbx+dsiPo=;
-	b=ezcH7bv9krnIxh0dSqKH0zsq6KXhllMUFoI5MzXm5r3sahfugGR4eTh8HfISTiLCvist
-	 x5+ZuzIEt11cU3txjOUlYQTchax+3E1sEezVXBmRW4NZ77tZy4r4f+d4XEgzwTWYjPy2y
-	 W5B8htaPJzvA1n0tNXKKCb//7K7oUq6B79KK8AaYKa37ejofDKhL+gd415A7q8Jgx63a2
-	 o+bF9CeZV2EufaXivFykTK0bV52n7qrlSn1mi+xOP9epxmCKVSK9DouHqrIW3UUPRkefl
-	 nHXag9QJliLVfv/5rREIpL7MYyJZJcdEulGUrr70uDeM8HqQzIRz/Ef/NwiuvPx4NSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796987365;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=K8674bNJBwNXe7FXi/7tVc2A610Dnu0N88bMUjwTKBM=;
+	b=NG64y1fCzijp/vjecqENzea1H/1CDNz4g5ELffRK0N+71IX5A6lGld7kzROVUwFs9itx
+	 hedeyWgsCzI5G9ORxygSeY77i4+4DTKXyoQquAwsjDYLqwM53pRY/JySPZCeQLofLuiyo
+	 RNu+HZsJsN63PXNm+2RhBFWm5B59I6+X8nCdKOmiMb4jkDnPe/c99cI0LEn4bdBWaHspy
+	 XruSs2aJvY1t9u3Kez5GCQWyFjvKWVUw+w4uZ205XGehgyWMUfZXL0HLdg5AicflR3HR8
+	 Dk7RvAUj8abj6Km99DchSY+l4hA9IWKd5IMdGaB9ffuhKdS7vPpOTJMSFi725A7eftg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PmsF6sa7;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AUr0TC1B;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53839606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:09:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53839606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70462606A329
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:09:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70462606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PmsF6sa7
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38699cf08dfso978157eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:09:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AUr0TC1B
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796987358; x=1797592158; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=o5vijGZPEYbaec1PLaecbr5wEXYav/C2VMrbx+dsiPo=;
-        b=PmsF6sa7ksI/x1l/1I5fbrOaeYgeCwm5bgp040Yqc0l4LnGUZf38to5AAQvF8zYCMh
-         D6r5G0WP/tPkAi2rYM+lI3BPAJibxHpV7CtFdgUQ8ZxObsbtVEQ5m+dcxj+ee1jpz60b
-         VPVCdG3vjKei+cBQ0C/NO4rGki8Va1s4RVzCXCPQMOwq5c9gTjz/Tg+ka3bAfbOzZxTJ
-         e+B7Gz3lxDN1bAGc6fM9bo0IfIdz3RrwhyeQXC7TVmUU2tTH6tCCiRj4ktC0LulS7dEC
-         TfLHhjn2Xj+uP+vB328qoKCBujexyUv2f9+M98Si0bIqC0NukcFpMHR35JIbVqveX/9z
-         GRJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796987358; x=1797592158;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=o5vijGZPEYbaec1PLaecbr5wEXYav/C2VMrbx+dsiPo=;
-        b=WKOXiPl9TZaBl7RJ4IU/1ueB2YCFAN7UR8o1/k6hcgMxhW2GbhVUehLPE4ldvepFAm
-         0QtxbQD1vUoj0KF0ROpdgOch9iaV/VPlQwWyJ21tpKkACkKmZY6cBN2r6K7u2KeniEdj
-         HTxTjLpVmutCAzWngdkCyCn/YsbX8CGlCWjU6Cx/AVWRMq3sHd7Q6cJ0g6Rdu87GfwrS
-         q2FfrKKZdezHfZoPtPfuQxmyOiYDGkLAjqjne5+VmGxmSqDhUPndtrKSZIi39/pWS6s9
-         426KPPhRNduDAyqUbWSC1zxFewS8UvXFWrubNFn7RVTf3Y2R64W7+3F2J5sJgvBynoNq
-         wa0w==
-X-Forwarded-Encrypted: i=1; AL+hErH24hfHbiY17Lv4/sst6LNl7rckTLNul/fR56x71/75nSszKXhXmKZx12ek4bbgPN9ayn6ts1yl3/q0SL4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHoo8bacoDAFYjU3XQLSAF3YJP65S6ZG49aWbVPDOdCDUlQmtLp
-	sqREJQg2H2WUUIZuGzWOmfru2AtArX9pMBB/0ZGoB73h1VfBUsFTjtQv
-X-Gm-Gg: AZFdTZeJQmjYLLrngx2JlIuaUN9lsEx1OLP6m7DcbFi5VGRUSTGLqp8WyggI7zRs+DP
-	vjzsegJG3S3BzGaB1/xWQQw6MshPWdSk758riQHvhtqBmrpsw3WybL1lYv3wuW2bBvKbSEtmN8T
-	NQx8TAOILxg55L6v1jClJ4csbcvydFv8L2z0WdSBH/eJajtzeOScZkPJrRB5xXHp4gHB4F/YFfP
-	i0DplxdpLUwIADe/wnVk/9mvHKKHIXclUbjCYbGIwG8+nh2WsFGUEppbE1XJLu7T9ANmEM80D8i
-	1R/JHueMSOilBcmILgvF3Gn9byd931gwFNk/USXslVlCZfGuR1Vtn0eClTxX2wyQ9z4wCYgzU+Z
-	fVlWQ3FEXK+hT5Yae/aB6ABcPMprnw3A5ADKNEF70tM4mU7ylTalX4q9GHro8pN6uTxLDKzfvEO
-	UK35jqHjQuLMXJevIDSclHE7/rX8Rhnrsxae4K4dimRs1tZryp4cJuOfc4pL++L9u/wD5o7QtX1
-	OH2/dWiTe9l+00Y3l5Srkt2/jxpxWJSa7aO49ZaWmfk771MS3fSv8HuGFa9KHPlNLLQcJ5cGHuH
-	o1CQxsSA5cH8yLvaC8MKTh3XYjMcVowHUmaex8e8Sj2a9yFm0NBQzr6iqorhg8gSGf2Wmzrx8OP
-	vahQdTnHeNLColumy/tzFpbJsatwMEWBCECFxGqRUp+2GFWNA
-X-Received: by 2002:a05:7300:6ca8:b0:380:f112:3cc9 with SMTP id 5a478bee46e88-389e36aeff1mr1924423eec.38.1796987358272;
-        Fri, 11 Dec 2026 03:09:18 -0800 (PST)
-Received: from localhost.localdomain ([2804:1b2:aa43:7765:2ed2:6e68:e959:a3ff])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e773cf8dsm4784494eec.4.2026.12.11.03.09.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 03:09:17 -0800 (PST)
-From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-To: Alastair D'Silva <alastair@d-silva.org>
-Cc: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 5/9] arm64: dts: allwinner: sun60i-a733: Add USB 2.0 host nodes
-Date: Fri, 11 Dec 2026 08:09:02 -0300
-Message-ID: <20261211110903.39412-1-vinicius.eduardo.pedrosa@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796987365; x=1828523365;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=K8674bNJBwNXe7FXi/7tVc2A610Dnu0N88bMUjwTKBM=;
+  b=AUr0TC1Bl31CJuLwedlj8X1XEQZVLiRb7VjgpOK0JzTbnNoi0VvHYoXz
+   wy27AezI/XOlep1XPJdmrQDH9VbvB/+vVmDeZrrAPHa+rkNnsYBXu6U/t
+   r60yNSyRXOli2yL1GL8yfQbHIMZIx19YthTiA8eSwGIiB/1entL2hilsq
+   RwNIVimU0qPCwQFHUiKPe3A61bFp5zcXcFvHkPAiHfvbPg5y1j/tlGbKU
+   YQkSokXlBLFRQRtC9aGDgmQQV83/AqQ/p5CgpxxzFPdNuUSWABiNyoXUF
+   in79uSvaQvKghkti45Q5gHaekYZcZ1FtvkSvfoGzYj7I5eGcIansGNwbc
+   w==;
+X-CSE-ConnectionGUID: KNJ0Qy/ORDucAr6gwDP9Fg==
+X-CSE-MsgGUID: nKdk003kS5Cz7pmHaV0FLQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5931385"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="5931385"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 03:09:24 -0800
+X-CSE-ConnectionGUID: /AEqkRBYSUaHOl9f1jRvAw==
+X-CSE-MsgGUID: vxBaYKpFSNOK7tDPdpzjag==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="16387340"
+Received: from pankris-x299-ud4-pro.bj.intel.com ([10.238.152.122])
+  by orviesa009.jf.intel.com with ESMTP; 11 Dec 2026 03:09:24 -0800
+From: Kris Pan <kris.pan@intel.com>
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	Radu Rendec <radu@rendec.net>,
+	Kris Pan <kris.pan@intel.com>
+Subject: [PATCH] genirq/cpuhotplug: Clear IRQD_AFFINITY_SET when breaking affinity
+Date: Fri, 11 Dec 2026 19:06:35 +0800
+Message-ID: <20261211110635.3338923-1-kris.pan@intel.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <e742e4760755db9c321051f55e5f40b90699c7ef.camel@d-silva.org>
-References: <20261130011623.3475209-1-alastair@d-silva.org> <20261130011623.3475209-6-alastair@d-silva.org> <20261210111542.31781-1-vinicius.eduardo.pedrosa@gmail.com> <e742e4760755db9c321051f55e5f40b90699c7ef.camel@d-silva.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,16 +80,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Alastair,
+When migrate_one_irq() breaks affinity and falls back to
+cpu_online_mask, it overwrites desc->irq_common_data.affinity without
+clearing IRQD_AFFINITY_SET. Subsequent irq_setup_affinity() calls then
+preserve that fallback mask instead of recomputing from
+irq_default_affinity.
 
-On Fri, Dec 11, 2026 at 09:17:38PM +1100, Alastair D'Silva wrote:
-> Thanks, I have rebased v3 onto your v4 PHY series and kept the
-> standalone "allwinner,sun60i-a733-usb-phy" compatible with the three
-> clocks.
+Clear IRQD_AFFINITY_SET when breaking affinity succeeds.
 
-Thanks for the rebase, and sorry for the noise. I was testing
-against Enzo's v3, which still used three interrupt cells.
-Good to know v7 passes without warnings.
+Fixes: f1e0bb0ad473 ("genirq: Introduce generic irq migration for cpu hotunplug")
+Signed-off-by: Kris Pan <kris.pan@intel.com>
+---
+ kernel/irq/cpuhotplug.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Thanks,
-Vinicius
+diff --git a/kernel/irq/cpuhotplug.c b/kernel/irq/cpuhotplug.c
+index cd5689e383b00..14f8dcd46f75f 100644
+--- a/kernel/irq/cpuhotplug.c
++++ b/kernel/irq/cpuhotplug.c
+@@ -150,6 +150,8 @@ static bool migrate_one_irq(struct irq_desc *desc)
+ 		pr_warn_ratelimited("IRQ%u: set affinity failed(%d).\n",
+ 				    d->irq, err);
+ 		brokeaff = false;
++	} else if (brokeaff) {
++		irqd_clear(d, IRQD_AFFINITY_SET);
+ 	}
+ 
+ 	if (maskchip && chip->irq_unmask)
+-- 
+2.43.0
+
