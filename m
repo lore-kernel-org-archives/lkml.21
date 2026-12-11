@@ -1,94 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017768;
-	b=GbLySBOVPJLKIkQ6IzGQdrsdWzk0J68BPcV4IaA68zlOtNPSH2RZjHlNmob6f1Ar4fyj
-	 5San2gMJHqgEDLneYGmJhD+9EG2fyqNae/X+krRCzxuNIWDyMbpK4FuJyUuZjcv7ie8Ud
-	 R/90yjYMlP5r7SuclH8Eg8Z3+cffMzV5hJDLjLJJXd4AdQ3JirQOudaknU46KYbWBY2BK
-	 KQK5znDt0fWGMF5dVQl5frNkEoMZfY1vnzm6V/Jdp+RosrgPfYmG3cp7l0POCe8PRgrJi
-	 +Y0F0vonXO90zgM8PvfqZ2zpieMI8cEAPl47OkaOGeBefLa6hTzkkA+0nkLpuqHs8Dw==
+	t=1797017770;
+	b=zCIfp1RNvtrE3WJoCdmX6CxQ8kCQF9ewFSojMGI4PJOaVi+z2EROjDPqoM0HZWl5Fj0a
+	 tLbfSOD/3EMxnlTnQ+KPB/5R97SF5nAeUHpTx6r6bcon1hvJY/1CvRi5QXG7rLTt+BNmf
+	 O8g+zZseF6CxGhAmQ0GvrsXF3gvU2+8vHATAytBAyg2MbSbzLxWme3OY118iK4GJMqwOL
+	 c0+KGCN6VdDcnCG6s89tFKxacU6lRjoe3L4x57/HwR7Q2i1itX2B5mJR7L5KkvApXchrs
+	 sSwYt61gZCgp0RrOYD1MxIY7ADGpAseGuIyTvsZqe2/P7z8wz33rHOUOgVPJsjN5NLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017768;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=dXpyIEcuYIQIDLbd94A3eCn//StB8AbVfXPhVR5ir9U=;
-	b=X0vtl9AFkLwffCBFEVsZ6VokcSA76J1KDb0ZlpEq90X8mZdFuiXI2HfrTYxjqmkbsVLB
-	 mFc8O62+B8Iu2C/uELWFRq6G9O0Q7ScQw2H64lQL95wmtoEs8qJzeIw6wMO36YZuQzKww
-	 fln14N4rMyH7H4bqTbAILmIOgu8aEygRZpSbhq7AU9FJd3efHmXWUyMUTdTQahG1kvMJV
-	 jKs3lepOfOopwRA+TLHYnw35Do++H0MpTOp6PQq0p7BRvQlgpg5SVMapfs/hBDXTBJVjX
-	 gDTmHsJ6Mf7RWVDoRvIz94j710WPSHR65bH7kU1rklXfr9f3LGqOhgbj1eGmPxvM+MQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017770;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=R8cfsnPfMf+RELS8/AO/AuRceyIaCWtMfjeEqxsn/DU=;
+	b=RoPCWEgFKwYX1k8MDw+ONzW1GMkW0chjSNCaSapM+/9nv2NLyxp4pc28j5Y/EmQm49Po
+	 jPQySEo1oOBrDBKjSXG+znpP6el7pc3VE/Z4f3hBD/o63HWtXaA588b/ts3IDyIGrQBJe
+	 zXoTXIgFAkJv/LFPWauqxA/oUcNPZAipHUg5HwEEZUxc7b86nnDXc+SIwTbLJdNYv+qDT
+	 /L5C2FyP++8LSPwSyDlg+AQ9hfqiLMXG6go1FA1tx/fzVveXtIhPP9fkYZQLMDUDeLpiY
+	 4/HAGyGW5mJ2Sj5DFkiPiRdxOyX6iTlUh2Vy5MUgP6UO0GL/p8Mj6xtJVOAiDMmFKuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f8SaYiru;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=OdyBqMoE;
+	arc=none smtp.remote-ip=109.224.244.116
+Received: from mail-244116.protonmail.ch (mail-244116.protonmail.ch [109.224.244.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCB92606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:36:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCB92606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55408606A330
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:36:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55408606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f8SaYiru
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc28257948so11933595e9.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:36:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797017766; x=1797622566; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dXpyIEcuYIQIDLbd94A3eCn//StB8AbVfXPhVR5ir9U=;
-        b=f8SaYirumpDuuq72s+wZPX2gj6MlaCG3JtRDp52n745ZBqsTFfJg9ADv9ildwGOeDS
-         KGtAjYZ4Cwyt08QWNHkHbJ/M6EzNfn5X50nCO4lxP5Wpf/2aAA4jZMq3C+juQ0lAMbgL
-         jXlaRSqV2+X+8SiOjt0e8PQqMvIYX82RIFmUM8VhgV1in7tffTqBapc0EuWa9TEQmh8b
-         ZBy15f7fvHMP2BvE3yQI+2BeF8kX3QiIfInhkg0l7R76YgO72UHub5mYls8sgIfYtoy0
-         GGE+EubLjATX2ald+rMafGUhGkHgfaI3m+XfPNlyxI6eS/YrD85hfHMMDDgyXvBJB23H
-         9Rkg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797017766; x=1797622566;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dXpyIEcuYIQIDLbd94A3eCn//StB8AbVfXPhVR5ir9U=;
-        b=Dp6XH4IH3oPWtNxrgN2y8ExRkqoOzNm4BclcSIwF40HUqNho4dE49l0WGi5AkGQfMW
-         vbsw6swxMY0yIgfxfnqHNHmEiKDQtCwsTvNMtEvXD4g4F+ZK8eCG3xmhEV91GGKwOTL9
-         tKix2wRPGJ+5L1tPXeYQLKjHFu6Di/bNoLjioEf9YMbRxvHEihJp3CoNKK7FvtkjXEVb
-         lz5VagCiDyXHiNuQ43Sb6GReOUFRU6NoV8LiukY4b97aH7LPwDfw8sPqQsjIBYSEdFQG
-         AnJcBdKxtGkV2iHCqDF7HO+MrdQju8/cRjOQCv3k/SYBzuykGJ0xjKyBpj9mkPKU1BXK
-         dh0A==
-X-Forwarded-Encrypted: i=1; AL+hErFlOb6iyKLdRbs6HwTkTQPhPmjweOPEt0njcoaOHAjdUW3K5Uz/HABFjykdt2ENjE9hi3JvAWrLZ2P3RGc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8iaRb3/o9bDJj4gmyLXN/+IuqbgQoenMRHwM3g+G/ouBre/dxf
-	Hc19eFeupvbX5ampJP0ibKY/XwvcUuLs80PiPd0Ns2Kfgr34dhJGG/tC
-X-Gm-Gg: AZFdTZckZ+uhEyZNqpLHmQgAwVogfpDt7PzsTsgvzN5p8j/OOpSKBag2HKTkW+QntFE
-	ys0CU+upHZ/uHJGPH+jCJn/QM7pivLdZenxiPe6pMlWqgRDda+a0Jm+WzkgGKFIKEuaDMrO6klB
-	05Yljcv1zZRhDXKGbvhIWloQYtf/HxV+wo0hxCYxy7yGKJTwR32HI3rnJOYqPhl8oPVa6PzzPhv
-	CzwCvvwj06k6JlVIQEqUaRajG3R7J8KMYoAOFdHt9OzaQnoVMGeVebXJh+KSFDCG0OOiubhh0Vr
-	SxiWpdmNfIsthyND/uFLmQuXp3m7loudW75U/c1GmPAdZ5riaqQAppGrvUg3rIiJ+syNnwf9ZSP
-	SmiFDvEDy920cJLdmplkNKWNbRu7QIG7TVsuv7XY/+9H+wXXkASYYDwhPE+o6q4My/rBn/pwJaQ
-	PVEXlFJ2d6mxIykDh5OFOny4qw+ILeDBFk1Qq2JIHqmUcb/1SNdruObCpPToRIusbKpomGfmX7m
-	0PrrS9tfT6wjPJzI3ADtdAuSj2uy9bZTqIdZfmG64sIV3CeQTpMwby1+Z84iaNZp7YesxMjw4eM
-	O5VZytBlMG9G8vVHrto67NxFHIHiuprfoVxbQHKH2fsbn8wxyv5I+Zd0oEbuTHBOU1mtPOW2KcQ
-	CV9AmaUgOQZc8SEkXs/2ttkiYtjK1K4iBbg==
-X-Received: by 2002:a05:600c:500d:b0:4bc:21d1:6aed with SMTP id 5b1f17b1804b1-4bc27a2648bmr86161955e9.24.1797017765957;
-        Fri, 11 Dec 2026 11:36:05 -0800 (PST)
-Received: from shift.daheim (p200300d5ff07190050f496fffe46beef.dip0.t-ipconnect.de. [2003:d5:ff07:1900:50f4:96ff:fe46:beef])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a781f4asm69745785e9.6.2026.12.11.11.36.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 11:36:05 -0800 (PST)
-Received: from localhost ([127.0.0.1])
-	by shift.daheim with esmtp (Exim 4.100.3)
-	(envelope-from <chunkeey@gmail.com>)
-	id 1xc6OR-00000000DNG-1Sii;
-	Fri, 11 Dec 2026 20:36:04 +0100
-Message-ID: <5d9ec49c-ed82-4119-9e5f-501662db7b1a@gmail.com>
-Date: Fri, 11 Dec 2026 20:36:04 +0100
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=OdyBqMoE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797017768; x=1797276968;
+	bh=R8cfsnPfMf+RELS8/AO/AuRceyIaCWtMfjeEqxsn/DU=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=OdyBqMoEN0nXi45oXSYQBwri9rM9yHnOLHjj4qUnFQ63NmzH9Gej0pOkJyVmYuM8N
+	 PuDEAzcuaGssjj2KrTqesBFKcEZUj6lvIGQgpsjjeantX6H7hEwok2HURzRr2Z1cYa
+	 Icd0TBziYN6Pv/paaY3pfeHvGdnYByM11ILMNbZows70XqGbUpA4conVwAn9SvlAqn
+	 IzemqUUBX44WKyGs2qPA7me8LPQuwXvX1anDIZ4sgBX45Z+/McBQRp3fN+HzHixQLd
+	 81cIw5lTQ1JnpvqdhtWzLiyjXjOhCJcL/bi2eoIFjW+mkY7fBhxjbEcrBJnvMyeO+6
+	 SJxfx3PKj9B3g==
+Date: Fri, 11 Dec 2026 19:36:03 +0000
+To: Herbert Xu <herbert@gondor.apana.org.au>
+From: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: Zhiqi Song <songzhiqi1@huawei.com>, Longfang Liu <liulongfang@huawei.com>, "David S . Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, Ryan Prinz <rc4d5a@protonmail.com>
+Subject: [PATCH v7 3/3] crypto: hisilicon/hpre - fix missing DH/ECDH public key validation
+Message-ID: <20261211193512.1450839-4-rc4d5a@protonmail.com>
+In-Reply-To: <20261211193512.1450839-1-rc4d5a@protonmail.com>
+References: <20261211193512.1450839-1-rc4d5a@protonmail.com>
+Feedback-ID: 190731814:user:proton
+X-Pm-Message-ID: 4d9cd19f893ad3eace41e1bea321bb48980b0ee0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,93 +64,277 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] wifi: p54: bound Longbow calibration copies in p54_scan()
-To: Joas Antonio dos Santos <joasantonio108@gmail.com>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261211125213.14026-1-joasantonio108@gmail.com>
-Content-Language: de-DE
-From: Christian Lamparter <chunkeey@gmail.com>
-In-Reply-To: <20261211125213.14026-1-joasantonio108@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 12/11/26 1:52 PM, Joas Antonio dos Santos wrote:
-> On Longbow front ends p54_scan() copies one power-limit entry and one
-> calibration curve entry into the scan command body with
-> 
-> 	memcpy(&body->longbow.power_limits, ..., output_limit->entry_size);
-> 	memcpy(&body->longbow.curve_data, ..., curve_data->entry_size);
-> 
-> Both sizes come from the device EEPROM. A PDR_PRISM_PA_CAL_CURVE_DATA
-> record sets curve_data->entry_size from points_per_channel (up to
-> 2 + 255 * 8 bytes), and the _CUSTOM variants of both records take
-> entry_size directly from the record through p54_convert_db(). Neither
-> size is checked against the scan body, which is only 260 bytes for
-> Longbow (224 bytes from curve_data onward plus 12 trailing). The skb is
-> allocated for that body, so a crafted EEPROM read back from a malicious
-> or broken p54 device makes the copy run past the end of the skb data and
-> corrupt the slab, as soon as the interface is brought up and the first
-> channel is set.
-> 
-> Reject entries that do not fit in the Longbow scan body, the same way a
-> missing calibration entry for the channel is handled. The check keeps
-> the existing copy length, so valid EEPROMs (226-byte curve entries,
-> small power-limit entries) are not affected.
+hpre_dh_compute_value() and hpre_ecdh_compute_value() pass the peer's
+DH/ECDH public value into the hardware queue without checking it
+first. Neither hpre_hw_data_init() nor hpre_ecdh_src_data_init() do
+any validation; they only format and DMA-map the buffer.
 
-How did you get 226? Is this based on p54_scan_body_longbow's
-struct p54_pa_curve_data_sample_longbow curve_data[8]? with the __le16 added
-fro the frequency?
+The generic software implementations this driver falls back to do
+check it: crypto/dh.c's dh_is_pubkey_valid() rejects a DH public value
+outside [2, p-2], and crypto/ecc.c's ecc_is_pubkey_valid_partial()
+rejects an ECDH public point that is zero, out of range, or not on the
+curve. HPRE's hardware-accelerated path is the default/primary path,
+not the fallback, so the DH/ECDH value check is normally skipped
+rather than normally run.
 
-Anyway, yes I get the idea. But I sense something funny is going on.
+Both algorithms are registered under their generic crypto_kpp names
+("dh", "ecdh-nist-p192/256/384"), so any caller requesting those names
+gets this unvalidated path whenever the hardware is present.
+Two in-tree callers are affected:
 
-Here's why: you see for >longbow< we sort of ship a eeprom in p54spi_eeprom.h
-and there it says  PDR_PRISM_PA_CAL_CURVE_DATA_CUSTOM has >238 bytes< per entry.
-Yes they spill that into the "__le16 unkn[6];" of p54_scan_body_longbow.
-But no, other than what is written in the lmac.h "maybe more power_limits or rate_mask"
-I have not any clues/insights on what these extra values are.
+- drivers/nvme/common/auth.c requests "ffdheNNNN(dh)" for NVMe-oF's
+  in-band DH-HMAC-CHAP authentication, used by both
+  drivers/nvme/host/auth.c and drivers/nvme/target/auth.c. Forcing the
+  derived session key Ks to a known value lets an attacker who holds
+  a handshake transcript perform an offline brute-force attack against
+  the pre-shared key, which is what the DH exchange is documented to
+  protect against on top of plain CHAP. With bidirectional
+  authentication enabled, an attacker can obtain a transcript by
+  connecting to the target directly and requesting it without valid
+  credentials, exposing the target's authentication key
+  (dhchap_ctrl_secret). Cryptographic soundness then relies solely on
+  the strength of the target's key.
 
-so rather than erroring out in p54_scan... Maybe change the eeprom parser to "say no"
-when a bad eeprom tries to sneak in different entry_sizes or payload_length, offset values
-for the longbow curve_data and power_limits than what is shipped inside the p54spi_eeprom.h
-and let the spill happen as before? This will cause less breakage.
+- net/bluetooth/smp.c allocates "ecdh-nist-p256" for LE Secure
+  Connections pairing and performs no validation of the remote
+  device's public key before calling compute_shared_secret(); it
+  relies on the crypto_kpp backend. A peer can send an invalid
+  public key and force the resulting DHKey to one of a small
+  number of predictable values in a single pairing attempt.
 
-Cheers,
-Christian
+Fixed by validating the peer-supplied value before it reaches the
+hardware queue, in both compute_value() functions: for DH, rejecting
+any value outside [2, p-2]; for ECDH, reusing ecc_is_pubkey_valid_partial()
+after converting the raw big-endian coordinates HPRE already works
+with into the digit form that function expects.
 
-> 
-> Fixes: 6917f506a03b ("p54: longbow frontend support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
-> ---
->   drivers/net/wireless/intersil/p54/fwio.c | 9 +++++++++
->   1 file changed, 9 insertions(+)
-> 
-> diff --git a/drivers/net/wireless/intersil/p54/fwio.c b/drivers/net/wireless/intersil/p54/fwio.c
-> index f028a7bfa7345..43b3f7e0be3bb 100644
-> --- a/drivers/net/wireless/intersil/p54/fwio.c
-> +++ b/drivers/net/wireless/intersil/p54/fwio.c
-> @@ -475,6 +475,10 @@ int p54_scan(struct p54_common *priv, u16 mode, u16 dwell)
->   			continue;
->   
->   		if (priv->rxhw == PDR_SYNTH_FRONTEND_LONGBOW) {
-> +			if (priv->output_limit->entry_size >
-> +			    sizeof(body->longbow))
-> +				goto err;
-> +
->   			memcpy(&body->longbow.power_limits,
->   			       (void *) entry_freq + sizeof(__le16),
->   			       priv->output_limit->entry_size);
-> @@ -505,6 +509,11 @@ int p54_scan(struct p54_common *priv, u16 mode, u16 dwell)
->   		}
->   
->   		if (priv->rxhw == PDR_SYNTH_FRONTEND_LONGBOW) {
-> +			if (priv->curve_data->entry_size >
-> +			    sizeof(body->longbow) -
-> +			    offsetof(struct p54_scan_body_longbow, curve_data))
-> +				goto err;
-> +
->   			memcpy(&body->longbow.curve_data,
->   				entry + sizeof(__le16),
->   				priv->curve_data->entry_size);
+Fixes: c8b4b477079d ("crypto: hisilicon - add HiSilicon HPRE accelerator")
+Fixes: 05e7b906aa7c ("crypto: hisilicon/hpre - add 'ECDH' algorithm")
+Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+---
+v7:
+ - Reworded copy for accuracy per Sashiko.
+ - hpre_dh_peer_pubkey_valid() no longer computes p - 1 or calls
+   crypto_dh_decrement_be(): crypto_dh_pubkey_in_range() (patch 1/3)
+   takes p directly again, without mutating y, so this function now
+   passes ctx->dh.xa_p + key_sz straight through, to satisfy
+   Sashiko's callout.
+ - Removed the net/bluetooth/smp.c paragraph's explanation of a
+   hpre_ecdh_msg_request_set() dst_len bug blocking that call path:
+   that bug is already fixed upstream (commit 5184debe075b), so the
+   call now reaches this patch's vulnerable code directly, with
+   nothing blocking it.
+
+v6:
+ - Switched both rejection-path log lines (DH and ECDH) from dev_err()
+   to dev_err_ratelimited().
+ - Corrected the net/bluetooth/smp.c paragraph: the 2 * key_sz
+   requirement belongs to generate_public_key() per
+   hpre_ecdh_max_size()'s own comment; hpre_ecdh_msg_request_set()
+   reuses it for compute_shared_secret() too, not the other way
+   around.
+(All found by Sashiko's automated review.)
+
+No HiSilicon HPRE hardware was available to reproduce this. Verified
+by applying this patch to an unmodified kernel tree and building
+drivers/crypto/hisilicon/hpre/hpre_crypto.o directly (along with the
+crypto_dh_pubkey_in_range() changes in crypto/dh_helper.c), confirming
+both compile and link cleanly with no new warnings or errors. The DH
+fix now reuses crypto_dh_pubkey_in_range() unmodified, passing
+ctx->dh.xa_p + key_sz directly rather than computing p - 1; the
+standalone test described in patch 1/3 covers that function's
+correctness. The ECDH fix reuses ecc_is_pubkey_valid_partial() unmodified;
+a separate standalone test confirmed its zero-padding of a
+shorter-than-full-length coordinate produces the same byte layout as
+hpre_ecdh_src_data_init()'s existing shift-based padding. A third
+standalone test confirmed the coordinate-extraction offset correctly
+accounts for curves whose coordinate size differs from the hardware
+slot width (P-192's 24-byte coordinates inside the 32-byte P-256
+slot), while P-256 and P-384 (where the two sizes already match) are
+unaffected. A fourth standalone test confirmed the gap-byte check
+rejects a crafted P-192 value with a non-zero byte outside its real
+24-byte coordinate while still accepting both a plain 24-byte encoding
+and a caller zero-padded out to the full 32-byte slot.
+
+AI Disclosure: An AI assistant was used to assist with the
+analysis and testing. I have verified the issue, the fix, and the
+test results myself and take responsibility for this contribution,
+per Documentation/process/coding-assistants.rst.
+
+ drivers/crypto/hisilicon/hpre/hpre_crypto.c | 110 ++++++++++++++++++++++++=
+++++
+ 1 file changed, 110 insertions(+)
+
+diff --git a/drivers/crypto/hisilicon/hpre/hpre_crypto.c b/drivers/crypto/h=
+isilicon/hpre/hpre_crypto.c
+index 66a276786a7d..d9469c3a14f0 100644
+--- a/drivers/crypto/hisilicon/hpre/hpre_crypto.c
++++ b/drivers/crypto/hisilicon/hpre/hpre_crypto.c
+@@ -6,6 +6,7 @@
+ #include <crypto/ecdh.h>
+ #include <crypto/rng.h>
+ #include <crypto/internal/akcipher.h>
++#include <crypto/internal/ecc.h>
+ #include <crypto/internal/kpp.h>
+ #include <crypto/internal/rsa.h>
+ #include <crypto/kpp.h>
+@@ -471,6 +472,37 @@ static int hpre_send(struct hpre_ctx *ctx, struct hpre=
+_sqe *msg)
+ =09return ret;
+ }
+=20
++static int hpre_dh_peer_pubkey_valid(struct hpre_ctx *ctx,
++=09=09=09=09     struct scatterlist *src,
++=09=09=09=09     unsigned int src_len, gfp_t gfp)
++{
++=09unsigned int key_sz =3D ctx->key_sz;
++=09u8 *y;
++=09size_t copied;
++=09int ret =3D 0;
++
++=09if (!src_len || src_len > key_sz)
++=09=09return -EINVAL;
++
++=09y =3D kzalloc(key_sz, gfp);
++=09if (!y)
++=09=09return -ENOMEM;
++
++=09copied =3D sg_copy_to_buffer(src, sg_nents_for_len(src, src_len),
++=09=09=09=09   y + (key_sz - src_len), src_len);
++=09if (copied !=3D src_len) {
++=09=09ret =3D -EINVAL;
++=09=09goto free_y;
++=09}
++
++=09if (!crypto_dh_pubkey_in_range(y, ctx->dh.xa_p + key_sz, key_sz))
++=09=09ret =3D -EINVAL;
++
++free_y:
++=09kfree(y);
++=09return ret;
++}
++
+ static int hpre_dh_compute_value(struct kpp_request *req)
+ {
+ =09struct crypto_kpp *tfm =3D crypto_kpp_reqtfm(req);
+@@ -478,6 +510,7 @@ static int hpre_dh_compute_value(struct kpp_request *re=
+q)
+ =09void *tmp =3D kpp_request_ctx(req);
+ =09struct hpre_asym_request *hpre_req =3D PTR_ALIGN(tmp, hpre_align_sz());
+ =09struct hpre_sqe *msg =3D &hpre_req->req;
++=09gfp_t gfp =3D req->base.flags & CRYPTO_TFM_REQ_MAY_SLEEP ? GFP_KERNEL :=
+ GFP_ATOMIC;
+ =09int ret;
+=20
+ =09ret =3D hpre_msg_request_set(ctx, req, false);
+@@ -485,6 +518,12 @@ static int hpre_dh_compute_value(struct kpp_request *r=
+eq)
+ =09=09return ret;
+=20
+ =09if (req->src) {
++=09=09ret =3D hpre_dh_peer_pubkey_valid(ctx, req->src, req->src_len, gfp);
++=09=09if (unlikely(ret)) {
++=09=09=09dev_err_ratelimited(ctx->dev, "invalid peer public key, ret =3D %=
+d!\n", ret);
++=09=09=09goto clear_all;
++=09=09}
++
+ =09=09ret =3D hpre_hw_data_init(hpre_req, req->src, req->src_len, 1, 1);
+ =09=09if (unlikely(ret))
+ =09=09=09goto clear_all;
+@@ -1526,6 +1565,71 @@ static int hpre_ecdh_dst_data_init(struct hpre_asym_=
+request *hpre_req,
+ =09return 0;
+ }
+=20
++static int hpre_ecdh_peer_pubkey_valid(struct hpre_ctx *ctx,
++=09=09=09=09       struct scatterlist *src,
++=09=09=09=09       unsigned int src_len)
++{
++=09const struct ecc_curve *curve =3D ecc_get_curve(ctx->curve_id);
++=09unsigned int nbytes =3D ctx->key_sz;
++=09unsigned int half =3D src_len >> 1;
++=09u8 coord_buf[2 * ECC_MAX_BYTES] =3D { };
++=09u64 x[ECC_MAX_DIGITS], y[ECC_MAX_DIGITS];
++=09struct ecc_point pk;
++=09unsigned int cbytes;
++=09size_t copied;
++
++=09if (!curve)
++=09=09return -EINVAL;
++
++=09/* ctx->key_sz is the hardware slot width, not the curve's own
++=09 * coordinate size: HPRE pads P-192 (24-byte coordinates) out to
++=09 * the wider 32-byte P-256 slot.
++=09 */
++=09cbytes =3D curve->g.ndigits << ECC_DIGITS_TO_BYTES_SHIFT;
++=09if (cbytes > nbytes)
++=09=09return -EINVAL;
++
++=09/*
++=09 * Src_data is gx and gy concatenated, each zero-padded up to
++=09 * nbytes, matching the convention hpre_ecdh_src_data_init() uses
++=09 * for the hardware submission path.
++=09 */
++=09if (!half || half > nbytes || 2 * nbytes > sizeof(coord_buf))
++=09=09return -EINVAL;
++
++=09copied =3D sg_pcopy_to_buffer(src, sg_nents_for_len(src, src_len),
++=09=09=09=09    coord_buf + (nbytes - half), half, 0);
++=09if (copied !=3D half)
++=09=09return -EINVAL;
++
++=09copied =3D sg_pcopy_to_buffer(src, sg_nents_for_len(src, src_len),
++=09=09=09=09    coord_buf + nbytes + (nbytes - half),
++=09=09=09=09    half, half);
++=09if (copied !=3D half)
++=09=09return -EINVAL;
++
++=09/*
++=09 * If half is wider than the curve's own coordinate size (only
++=09 * possible for P-192 inside the wider P-256 slot), the extra
++=09 * leading bytes of each half must be zero, or this isn't a
++=09 * value this curve can represent.
++=09 */
++=09if (half > cbytes &&
++=09    (memchr_inv(coord_buf + (nbytes - half), 0, half - cbytes) ||
++=09     memchr_inv(coord_buf + nbytes + (nbytes - half), 0, half - cbytes)=
+))
++=09=09return -EINVAL;
++
++=09/*
++=09 * Extract each coordinate's cbytes-wide value from the end of
++=09 * its nbytes-wide zero-padded region.
++=09 */
++=09ecc_swap_digits(coord_buf + (nbytes - cbytes), x, curve->g.ndigits);
++=09ecc_swap_digits(coord_buf + nbytes + (nbytes - cbytes), y, curve->g.ndi=
+gits);
++=09pk =3D ECC_POINT_INIT(x, y, curve->g.ndigits);
++
++=09return ecc_is_pubkey_valid_partial(curve, &pk);
++}
++
+ static int hpre_ecdh_compute_value(struct kpp_request *req)
+ {
+ =09struct crypto_kpp *tfm =3D crypto_kpp_reqtfm(req);
+@@ -1543,6 +1647,12 @@ static int hpre_ecdh_compute_value(struct kpp_reques=
+t *req)
+ =09}
+=20
+ =09if (req->src) {
++=09=09ret =3D hpre_ecdh_peer_pubkey_valid(ctx, req->src, req->src_len);
++=09=09if (unlikely(ret)) {
++=09=09=09dev_err_ratelimited(dev, "invalid peer public key, ret =3D %d!\n"=
+, ret);
++=09=09=09goto clear_all;
++=09=09}
++
+ =09=09ret =3D hpre_ecdh_src_data_init(hpre_req, req->src, req->src_len);
+ =09=09if (unlikely(ret)) {
+ =09=09=09dev_err(dev, "failed to init src data, ret =3D %d!\n", ret);
+--=20
+2.51.2
 
