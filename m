@@ -1,71 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996446;
-	b=xqTlOTavVLWUUhZc1YoLaUQwjCtNRBkzPFEMyNuztP23YlYWKghr8oMJFDa76Pt0RtHY
-	 ZfSiCMAqfFVDjUDbL1XfoPJw50I4bdDW9zpb9WKc4jhvx2tL6QRsvuEvl1NRTBGo/G6dR
-	 VMiL+HUBxihMpZyv42fqMMBIFLQpOtrPj/q/kDBYm4LkSrpjzIj7sEMTdbWKQisl7Pnd6
-	 djBP04Z+TEa6mGGsgav5Aay7FEm8sL8RjUcN2xQU1mIVAeLqf7PeTFi8qN4rQklQj4rmg
-	 lYJR/q9M1Ad13MEzJEcANHWUcsQGQi9OkGgwe6U7b6Tp2+odDK+jkupqyh60eR1HnHA==
+	t=1796996459;
+	b=woempXFlbBtnaGXVZLOV7FQJq1E0ZYeqzSLSE/NuIvlCTX9GPs6Ln9AjVtEj8yGMFNf3
+	 XDixe9JxrWpzCRoOPlNKVkR8Z7azlFrrhWy40SVsd0So2dQeOQ3bmCjMoMN8Uw001fhtM
+	 H5QtMX5HKPfFE+JEOCjtmQY/DB0LA9dDcR04IP9PVGtZMpgiw9tlVTBq/8/1yNyaaQNDN
+	 Yaem31fyaz1szpF8F0SJNnmJUY19/4aqFv/K1qtd98I2svsEsnBEGhp7A/oWV8AWk92bd
+	 abIJYL6gk5PkjKm4CEzf2HF0uoA1TChnLdtRaEP3g5koroSAcosC4+tDFHNXv7e/baA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996446;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=0GyVyay1aWjJOizCRDtgIVtl+BKYh6hu/jtkJVXDIFg=;
-	b=E+kKakrx3zXvvN8sKsV01QxPx8ae6BWcGlISyy8ruUiPxft98IQ7ItaZmGFfvv9vv5+7
-	 UXqebYERgPBi5OaLQsHjb/nBklnd9NPLBhaTJIlIkbrJLuuohUvRvIh1Lg+gthmaHiash
-	 ZB59Pdsy/d8WqjDuDGmj4vaTsc6ysaW8ontdjmf/4Po/NoKH99qZPwTB3G3pC1kN/Bq6q
-	 MfaZkzQtSmyzcD/BaK3xdbXfMlQCVer34JDWX0rQ6YTIWMqExY55YPOv+P4hICR5R1Pm4
-	 lKi7CkyU+jN1Sv7Bw0kt6urZQQvDZVfkfSHRFxA8LJP2tQe4BXh/AM+Aplv0JKLMCNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996459;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UieQS7CyCf1qLzPYfASRRN9PTfzQC0jynilIsmgQB60=;
+	b=rfw135L9sq6BG5uLHSfwbNh3FGxyPr0Zeo5E2BQ3m+EuEANtcs+k0uAS0kq6Xdk7MDYY
+	 Ak/fF0IH9jTh8TkX4l8MCMrjP/mrPUy3r9nTgNh5DPYI9Q6Is3MK/nWwrCvPs/8hkcAud
+	 4ioybOatUIBo8J6P9F3kL1qwJRB8hNpQEdiATfRO7z6GzO9AjEOhDLS/XQuONcEtndQij
+	 8oLE/XbmcsnjCAeQLfCx2Jx5TfH3Wd4lzBoQTryhyVxuO6eQvW1lb0dhkO1uqL62KDThv
+	 bAvtmUZJHR1Fn5rTY/sROkfmaEB3fZvDrPn+hfyw84f6InlV7xxCKBAI6k92WVz0hTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WBf63IuH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=HQniQ8KE;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BED6606A339;
-	Fri, 11 Dec 2026 13:40:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88009606A31A;
+	Fri, 11 Dec 2026 13:40:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88009606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WBf63IuH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 320A71F00A11;
-	Fri, 11 Dec 2026 13:40:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796996445;
-	bh=0GyVyay1aWjJOizCRDtgIVtl+BKYh6hu/jtkJVXDIFg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WBf63IuHAMJH/VnHbp63AvkqPAOa5B1k0BrCAg/X3WWlEXeAxVXDlApFMEojG8vXO
-	 /AWirHYgVI6Iby4mxmLrxuuGS0LHZsYWQtFVBU+N+BI23j60xx+WxDYuvaGEXtTo87
-	 9e8Jzh7cmr+OQChK/ObZlagvXv8aNRi6iz3hfTos=
-Date: Fri, 11 Dec 2026 14:40:43 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Shengqiang Zeng <poilandgginchi@gmail.com>
-Cc: Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
-	Todd Kjos <tkjos@android.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Carlos Llamas <cmllamas@google.com>,
-	Alice Ryhl <aliceryhl@google.com>, Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Matt Gilbride <mattgilbride@google.com>,
-	Wedson Almeida Filho <wedsonaf@gmail.com>,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	llvm@lists.linux.dev, stable@vger.kernel.org
-Subject: Re: [PATCH] rust_binderfs: use the UAPI BINDERFS_SUPER_MAGIC
-Message-ID: <2026121152-glamour-hunger-82ae@gregkh>
-References: <20261211-binder-review-13-v1-1-46874d536171@gmail.com>
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=HQniQ8KE
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=UieQS7CyCf1qLzPYfASRRN9PTfzQC0jynilIsmgQB60=; b=HQniQ8KEbPnZM9O7vE9NLhbGgR
+	QYz82VMCXFXRLmNzCptfD5TZEOy1Kb3Iqqn6RkLWlc0iLdVxdpaKRdYY9bc8bZOZOl7Zf6FDQISpf
+	Nyi5xzo8cKKNoRQXpD2KLxf/9SPskPhKlKAwSSuDG2rotBypzi7GN39sL0RLQ9tWjtp0y17ND8Zaf
+	lAy/H7s9X+VYIeQKQpIoPgsOauOCtACFf6iqaBhdmjlmxCzOo20evaBgGOaCwoeXgf0jZ7oJ/i4U8
+	bRHNa5cuWLvP83xC2PZUybX5lVZgtT5JeJ4gwrnSuB3gFRI/Mxz6ijX4t0sO1OTHkTMvUb2sRBkvt
+	Rwru9Rc5mJEarOEmRYAlCYmmA06T+tSnrr0UbwxpOsJ+mS2BJ1WnQG8ANRJsKBGhE7NbaEo6WhVgI
+	fkHAgUMGuYwAuCxUVlapLtlkd31+HewsmYw4qiWVwhV3zYHRX332uMp3KFsyX17zUHFbftJL4Ao5p
+	UPJJ0iJRZ0Y805naOMm6Bu7x;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xc0rk-00000002DPh-0uqf;
+	Fri, 11 Dec 2026 13:40:52 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org
+Cc: metze@samba.org,
+	stable@vger.kernel.org,
+	Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v6 07/18] smb: client: wait for pending mids instead of sleeping 46 seconds
+Date: Fri, 11 Dec 2026 14:39:43 +0100
+Message-ID: <eeb2ea941ce67551586c1432496393901d170d66.1796995435.git.metze@samba.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1796995434.git.metze@samba.org>
+References: <cover.1796995434.git.metze@samba.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,58 +75,145 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261211-binder-review-13-v1-1-46874d536171@gmail.com>
 
-On Fri, Dec 11, 2026 at 09:05:20PM +0800, Shengqiang Zeng wrote:
-> Rust Binder registers its filesystem as "binder", but sets s_magic to
-> RUST_BINDERFS_SUPER_MAGIC (0x6c6f6f71). The UAPI magic for binderfs is
-> BINDERFS_SUPER_MAGIC (0x6c6f6f70), which the C implementation used.
-> Consequently, statfs() and fstatfs() return an unexpected f_type for a
-> Rust binderfs mount, so userspace checking BINDERFS_SUPER_MAGIC cannot
-> recognize it.
-> 
-> Use BINDERFS_SUPER_MAGIC for s_magic and remove the private definition.
-> The source already includes linux/magic.h.
-> 
-> Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
-> ---
-> Local patch ID: 0013
+If there are still mids on pending_mid_q after the demultiplex thread
+shut down the others, clean_demultiplex_info() did msleep(46000) in
+order to give the waiting threads time to exit, even if they removed
+their mids much earlier.
 
-What is that?
+Wait on server->response_q for pending_mid_q to become empty instead,
+still with 46 seconds as maximum. delete_mid(),
+cifs_sync_mid_result() and the dequeue in __smb2_find_mid(), e.g.
+from smb2_decrypt_offload(), wake it up once they removed the last mid
+while the server is exiting.
 
-Come on, this isn't how you do this, you know better.
+The 125 ms sleep after calling the callbacks of the remaining mids is
+not needed anymore either: they were all dequeued before, so the wait
+is only entered for mids that were added meanwhile.
 
-Look at how your patches showed up here:
+This relies on "smb: client: let in-flight requests hold a
+TCP_Server_Info reference": the thread that removes the last mid wakes
+cifsd while it still uses the server, which is only safe because its
+mid and the request itself hold server references.
 
+Fixes: 31ca3bc3c569 ("[PATCH] cifs: Do not init smb requests or block when sending requests")
+Cc: stable@vger.kernel.org
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Bharath SM <bharathsm@microsoft.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Cc: linux-kernel@vger.kernel.org
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+---
+ fs/smb/client/cifsproto.h |  1 +
+ fs/smb/client/connect.c   |  6 +++---
+ fs/smb/client/smb2ops.c   |  2 ++
+ fs/smb/client/transport.c | 24 ++++++++++++++++++++++++
+ 4 files changed, 30 insertions(+), 3 deletions(-)
 
- Dec 11 Shengqiang Zeng (1.8K) [PATCH] rust_binder: report BR_FAILED_REPLY when reply fd fixups fail
- Dec 11 Shengqiang Zeng (3.3K) [PATCH] rust_binder: report EPROTO for transaction-stack protocol errors
- Dec 11 Shengqiang Zeng (4.4K) [PATCH] rust_binder: report oneway spam once per low-space episode
- Dec 11 Shengqiang Zeng (2.1K) [PATCH] rust_binder: record extended error for failures without errno
- Dec 11 Shengqiang Zeng (2.0K) [PATCH] rust_binder: do not send a freeze-state notification for a dead node
- Dec 11 Shengqiang Zeng (5.2K) [PATCH] rust_binder: check freeze notification state before allocating
- Dec 11 Shengqiang Zeng (1.6K) [PATCH] rust_binder: return EINVAL for overflowing transaction sizes
- Dec 11 Shengqiang Zeng (2.1K) [PATCH] rust_binder: report death notification allocation failure via BR_ERROR
- Dec 11 Shengqiang Zeng (2.5K) [PATCH] rust_binder: return EINVAL for failed ioctl argument copies
- Dec 11 Shengqiang Zeng (0.9K) [PATCH 0/2] rust_binder: use stable thread-group membership checks
- Dec 11 Shengqiang Zeng (2.0K) ├─>[PATCH 2/2] rust_binder: use same_thread_group() for process membership checks
- Dec 11 Shengqiang Zeng (2.1K) └─>[PATCH 1/2] rust_binder: use same_thread_group() in mmap authorization
- Dec 11 Shengqiang Zeng (2.4K) [PATCH] rust_binderfs: use the UAPI BINDERFS_SUPER_MAGIC
+diff --git a/fs/smb/client/cifsproto.h b/fs/smb/client/cifsproto.h
+index f6c95a47525b..402446435105 100644
+--- a/fs/smb/client/cifsproto.h
++++ b/fs/smb/client/cifsproto.h
+@@ -82,6 +82,7 @@ char *cifs_build_path_to_root(struct smb3_fs_context *ctx,
+ 			      struct cifs_tcon *tcon, int add_treename);
+ char *cifs_build_devname(char *nodename, const char *prepath);
+ void delete_mid(struct TCP_Server_Info *server, struct mid_q_entry *mid);
++void cifs_wake_up_mid_queue_empty_locked(struct TCP_Server_Info *server);
+ void __release_mid(struct TCP_Server_Info *server,
+ 		   struct mid_q_entry *midEntry);
+ void cifs_wake_up_task(struct TCP_Server_Info *server,
+diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
+index a9531b487e82..0f57ca74c249 100644
+--- a/fs/smb/client/connect.c
++++ b/fs/smb/client/connect.c
+@@ -1197,8 +1197,6 @@ clean_demultiplex_info(struct TCP_Server_Info *server)
+ 			mid_execute_callback(server, mid_entry);
+ 			release_mid(server, mid_entry);
+ 		}
+-		/* 1/8th of sec is more than enough time for them to exit */
+-		msleep(125);
+ 	}
+ 
+ 	if (!list_empty(&server->pending_mid_q)) {
+@@ -1211,7 +1209,9 @@ clean_demultiplex_info(struct TCP_Server_Info *server)
+ 		 * response and going ahead and killing cifsd.
+ 		 */
+ 		cifs_dbg(FYI, "Wait for exit from demultiplex thread\n");
+-		msleep(46000);
++		wait_event_timeout(server->response_q,
++				   list_empty_careful(&server->pending_mid_q),
++				   46 * HZ);
+ 		/*
+ 		 * If threads still have not exited they are probably never
+ 		 * coming home not much else we can do but free the memory.
+diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
+index a9c8f9974635..7120822bf6ff 100644
+--- a/fs/smb/client/smb2ops.c
++++ b/fs/smb/client/smb2ops.c
+@@ -426,6 +426,8 @@ __smb2_find_mid(struct TCP_Server_Info *server, char *buf, bool dequeue)
+ 			if (dequeue) {
+ 				list_del_init(&mid->qhead);
+ 				mid->deleted_from_q = true;
++				/* e.g. smb2_decrypt_offload() while exiting */
++				cifs_wake_up_mid_queue_empty_locked(server);
+ 			}
+ 			spin_unlock(&server->mid_queue_lock);
+ 			return mid;
+diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
+index 0fefb84fcd0e..04e1e0f668e8 100644
+--- a/fs/smb/client/transport.c
++++ b/fs/smb/client/transport.c
+@@ -120,6 +120,28 @@ void __release_mid(struct TCP_Server_Info *server, struct mid_q_entry *midEntry)
+ 	cifs_tcp_server_put(server);
+ }
+ 
++/*
++ * clean_demultiplex_info() waits for the pending mids to
++ * be removed once the server is exiting.
++ */
++void
++cifs_wake_up_mid_queue_empty_locked(struct TCP_Server_Info *server)
++{
++	lockdep_assert_held(&server->mid_queue_lock);
++
++	/*
++	 * Order the removal of the mid before reading tcpStatus,
++	 * clean_demultiplex_info() sets CifsExiting before it checks
++	 * pending_mid_q in wait_event_timeout(), which has the barrier
++	 * on its side, otherwise both may see the old values and it
++	 * would wait the full time.
++	 */
++	smp_mb();
++	if (READ_ONCE(server->tcpStatus) == CifsExiting &&
++	    list_empty(&server->pending_mid_q))
++		wake_up_all(&server->response_q);
++}
++
+ void
+ delete_mid(struct TCP_Server_Info *server, struct mid_q_entry *mid)
+ {
+@@ -128,6 +150,7 @@ delete_mid(struct TCP_Server_Info *server, struct mid_q_entry *mid)
+ 	if (!mid->deleted_from_q) {
+ 		list_del_init(&mid->qhead);
+ 		mid->deleted_from_q = true;
++		cifs_wake_up_mid_queue_empty_locked(server);
+ 	}
+ 	spin_unlock(&server->mid_queue_lock);
+ 
+@@ -832,6 +855,7 @@ int cifs_sync_mid_result(struct mid_q_entry *mid, struct TCP_Server_Info *server
+ 		if (mid->deleted_from_q == false) {
+ 			list_del_init(&mid->qhead);
+ 			mid->deleted_from_q = true;
++			cifs_wake_up_mid_queue_empty_locked(server);
+ 		}
+ 		spin_unlock(&server->mid_queue_lock);
+ 		cifs_server_dbg(VFS, "%s: invalid mid state mid=%llu state=%d\n",
+-- 
+2.43.0
 
-What order is that supposed to be applied in?  Do we guess?  Where is
-the overall explaination for what you are doing here?  Why are you doing
-it?  Where is the "root" commit you are based this on?
-
-Please start over, make this all a single patch series, and use a tool
-like 'b4' to correctly manage the whole series and then resend.
-
-I'm deleting them all from my inbox now, sorry.
-
-thanks,
-
-greg k-h
