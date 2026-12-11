@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796957989;
-	b=chpKW9Vg0ch/EGHJWutF/Ew8PmHNay4zg5BK3kazL+ZrrmRp8e4/CDLVqt1Tzutl/KZf
-	 PF5D8A5MMip7Qs6QPwGS8BQsSRsQxraDWiq/Bew7VeqAYrw3hBDt+PgWKh8J1NPypG/SK
-	 ngoVFOesouzUQPczU+cElu/7h4kyIMFiZjrqIVzz0+t279TPczuQgA84p/PaWl0lkhXPz
-	 qS/NGT83oi5Mh7NiTRtlYs5Rc5KqLEj74io0+bS1I/ETiOgmi40bQHDszXF2oY71eqkPl
-	 QdnulDA0h2h9fZvN7aIkfghENp2qtR1PUgjOsgkadSE8nLNLv4+z7ybBYxbQ6uUIZnQ==
+	t=1796957991;
+	b=n1FAdIn7wG4814sGxH1RuBmLYjF8p/ofvg66Gn90qIbBD0h4styaluJgwjvcqc5WF/jg
+	 sMCkqy6dk9P8dJ7VSoVzFsJVfZojHvEzANAy7Q8QFGlrZ3R96/ZlIKdw587jey9/5zcnp
+	 dpQGiqBgYCKKS6nFmzYoUuGfYYOQHVBJgRvg4IOZ1JLWQRwSUAGDr1pBH1RcHkA4ZUsQ9
+	 UHh/HVRTb+FDhNK6y+xtxnj9rzTtEfcIOYd145owxGZ0JYdhbdXjNdiTPG3fN74m+09TX
+	 4gd42KCdVazc/b879Vf9Gic8fdZahxFLVrclelk12NABEElb71oCikahf5HcbiNTYJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796957989;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796957991;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ilGP0wBpIadaAVTCx2vzsuXWGjFM7PWIIozuZeXOw00=;
-	b=GJfIMQwNplLmyqbuIZ1CoarMQr0zS33H9jsNNBuDlFa125RV9d5o0PZw3xSTyRp631Hd
-	 uPnj6fBl3n0Rcgjiz9Afj/BuaHkgKi2NPP22tnmK/2tGAJZb3TGCjQYHHMwV0iq+1AhiC
-	 YMfPrGVEqZXS1QQnaGn+ncyqmxh0zTpWrpPZq0R1oGA66iQ6ltsabcOFZFNcR50dcH0jO
-	 vu1hl14QH/SfpZMeIM5dpRJK10WMwVrUc4wKOFRoXgrS7FI1qatGrzYAFfeI0PZWusxvm
-	 iazYvYjtA7OKwcbxYEeFwcbiiG2RJf2Kv26cC6y0wysJ4OLb3RFfzIIK/HXJkpWaI8g==
+	bh=8qnWOqSqrSITMvasuSumGxJXc91zwGVnyM7fq2o1GSE=;
+	b=iCDWL++eulC4Zy0WJ8MS6PnW9Iq39aJlsoGBEPfTSrePqTVCjFel6BsSLGivC3IZRuh2
+	 HVVph0LvVxw0faaa61Pod9ravDimPd2h96RROcZ8sJaycgb77kt2QzH/5hHexuN6BQJ9O
+	 +3lgzImHTbk3eYJiGE1F3ncyLrlxwbJ+Wxlh53+U1emAWu4B7lUt3mYHi5indcWGa+7nq
+	 qIIcIxivafkNR1Mm1k9DHBW+d6o2MTBGc0glTnuMVafS/caBWESWpoGt+eSIFUqzcodqI
+	 C4SoIHonGn3rcPwkZcC1LSUgiA+9/CCUwSIGjQD8OyzgyqjTrWWvSbn6gm+dlG15caA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R10Xe971;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="o9SINf/b";
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20B7360A2602
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:59:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20B7360A2602
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86F15606A689
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:59:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86F15606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R10Xe971
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c524ceb14ddso4007766b.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:59:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o9SINf/b
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c5572e41ef7so5845466b.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:59:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796957987; x=1797562787; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796957989; x=1797562789; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=ilGP0wBpIadaAVTCx2vzsuXWGjFM7PWIIozuZeXOw00=;
-        b=R10Xe9718tb41XUFIm28mTjHClarceUQavaxYzZR5Bs19oHBP1i0acKgXv08+74yTr
-         1UmhxvbjoqUornbRw7Ak5Fzi1zbp44zMgzEbOcws0Sin6/uMfSMqBA0KvKoLzUBDKflc
-         BWhf4vyhuvxSDQqs4sWaxR9eAhqtTf3DCrdntS/yF9aUNFN3YxvPzN26Ns/JTxtDqEN/
-         DS3jHrGcIrs0LVam2b9Frkn2dkyKl1SPaVnbat7hfwlv0kQH398TW8gJeODsiNPxvpRT
-         nLWUNN/Tk03f+feOAKqqYwTHBMaRQBHcFbl9Wg1OQkrr/Aw3AtzW1dbPNDa7tDtK36ef
-         uNrg==
+        bh=8qnWOqSqrSITMvasuSumGxJXc91zwGVnyM7fq2o1GSE=;
+        b=o9SINf/bCrNqJlOsq7qZtgSWlw6asYvJOgWukoC8xYF5ql+jOxn5eWQD3OH/ohmD9O
+         cWrvya+J1KteT+3Kx4ogIkxLDbeRKcXkN7i/zQLDYOE6/2L9Utje0HL57xVY/OkE9YqN
+         6BSW0YpTBbnCTviwQXdF7HRvqghXPbKtoJcYSdBoMBwd0xCMoGhDzaR1Tvgc+9N19mq9
+         VvY7cOtHIIQXTI9wZG2GzirkC/9vkUCkZfNSDbeOljObQnehe5Vc9WvzNEXMh86LPEL4
+         FFJ34cWhJ0+HnV+YsafWzDJupTMpEGt20GFKtpPuQSrvUijmxHTqdouKmtWd1sLUlgnE
+         D2wg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796957987; x=1797562787;
+        d=1e100.net; s=20260707; t=1796957989; x=1797562789;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ilGP0wBpIadaAVTCx2vzsuXWGjFM7PWIIozuZeXOw00=;
-        b=maLTnyT9zOrnrN3dCebhZRwEdhlvRI0igbBup2RZe7xBZLa6U4KfCCz4Ylv7jn55fT
-         nt2mtZiYdwvqbyyzFeDi7cvwvaO6/1xezsJzTPYOLWsrKKciN0OfCqJYn6XnlO9BmaoV
-         snATMPMfhoUdRm+I7QFkjhTE8ncDXa17wv/psymuOd+dJIkmIyXU9WnPtfnblemx2bvh
-         ieMwMcBbRmAQsWl/r0/EsHtD6OA+7I2lz9T82vSgikEaW5L+oIKt2Lkde6yk+dT3//Ij
-         NfuZX40q4AVHSH6/MrVAtm+uwPc8Nk1L0E3D1FlY1It/VbWPgfpSVF+5XzSLFsIEevPj
-         uqHg==
-X-Forwarded-Encrypted: i=1; AL+hErHzHlSbxgMm1sVoYXMb7ZN3qhqawxeWXHJeL/3s1pQtXQpyPa3HLOYpHb0fVzjbM7RehtAIO8Y4eZI6Nkw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/f1G6YorE4QOOmG3tY2J0GO88zhIZCE/Nb/HDZuL13JjesqiVK
-	R0Vt9ivcwALBvLIvN9fX/TSYetNsTX3VUzWvPO4QspafumYQvJjMvxbP
-X-Gm-Gg: AZFdTZfmwy+vWUZhq/vX+FuZzytACTg+cGtUHiNXVDoiKw7/31oSBiI7HSPJVjddHel
-	Q7JhO90DsZOfy6TJgO6kNdjKB4I7JItpuoHNCtOgFKENwwkm9Ek+roAPEQxcwz7I6Dw7O/9V2iE
-	+5jDseXEZ+nOlz7lwafco2S/rvi6RE0pz36987N5ZbgwJstIsMWaiwPoQzNX9CVvNFo6kZmbbPa
-	MnCYPnBNcaQwnEWCG3qGiq/EughD+LcULEJ46U/vIDp0t2ulPp75WFBZJbQSjEd2be78Sp+kIOr
-	d1DuSYkPyTWAeAPMfqqgssaeAY5v0/UF5LrnbZGnxXWDFVt9r1tXMCbvivdyd4JUXgrceUOWHo3
-	4fL436QaDw4txOQcUwIBOQ+vid8ZcIogkB9AclvyT4U51eKgEMqPETDnBJfByjBrmfr+0CmGQkJ
-	NtcvY9dhPgfbihFjsxZbPb0qeg74M+a5tvM85av94j7Ap9Ms7fyv2bOY/UB68Zr2w/pnGFporOF
-	LqBCOevUEOB9+dbNkvD1tLFiO6+cpT3AnZ84pC7SMXV7TYuO4B1naj+cts4+Jo8osuoMpSktI2o
-	Avy1b3GiEv9iRQ3rd5H3zM1GYkS2kORdNYD5no19JUqTGiNkL54tC/cje+5w5W28RdfIk/tse5Z
-	LMZ9SLJQ=
-X-Received: by 2002:a17:906:5946:b0:c55:8aca:1aff with SMTP id a640c23a62f3a-c55d1deb1a7mr57560266b.0.1796957987473;
-        Thu, 10 Dec 2026 18:59:47 -0800 (PST)
+        bh=8qnWOqSqrSITMvasuSumGxJXc91zwGVnyM7fq2o1GSE=;
+        b=qIVr7vd4D5Zb1sHjHDkPpLDN1TyQ3D5AMP1WXdQfrcCcMuArRJxAlhbDpA70CAai9l
+         ZmGIGgtiCa1WEQiqKy21zE7KsPJ0iGpM7IXCH6qLtxr1Wzd4AZmB3SuoMOyGyTEXjBza
+         yDAo7ruaV514yNDB5RgxSONN3hX+IW8DvcouBMdW7kdjdIMj7zl55QAPSUFA+Pg5UTvn
+         wqLNV/i0z/jAPy4K9NkyqbGw6SREDqOsL/7VpbGslfgFBcmHFK8QaXTpbFKNxCM2yPVd
+         iVjmZwqWtwo7rFXVFF6IRvXWU+py+cuSfKssBkXYpR9bn99Ytm7NuHbtM88tmCF/A7BH
+         MO1w==
+X-Forwarded-Encrypted: i=1; AL+hErFAs8qCLs1ZKVDQvy2daU/1DI9dmSr9v1Uyja9S0luEPItiYLfQmH8RuQfytKma7Y7ruLokxvHD1w5bs+8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH9vRxxuFb49hF5HlaJiEvTQfKIkkcj9gFWwXrDuCKMJaPWnX69
+	o/o+um6UwzYAALVO4V3xzKmuJRZfA5m+dlOvrDH7y9KMvzEDZxbNEQuV
+X-Gm-Gg: AZFdTZdg5ohq64Xydsruap5OZnZQlcqGXjBY9iY0XM1NhyR6LAKFeU2uH+IbuNi+yNV
+	K9zAUs04RfiVj/l7dfPGOX+DnH2/lRhMIsrzwMmFPGdfQosytaN26QEiG3KoNG1J5r8riGEW00a
+	d9OQs3pO/2Gwl9FK4sAAVHFJTZBzUwy+z7fB/urMahRjbmJhWe4VTS4NtYldP4rwmsMQxiWMwLd
+	+P6HJsMNxAdF9tvYTVnAy+C1BhhQyzqr1BwyekdDGzLyysXF1m7llYP+k57hFIzBA+DggspMm+q
+	c/F3ePd4WI2qtvjEEilTgURPxvARlgc7n7SywWllpf/YRdVttLUddcbk/ANVLKFmWBYT7RnJXiR
+	yxVqJmNOzF0qVTFlXVnYQVYOUbiWIkhFyPh0j5wIZ4ylVLJnW0KV3Giqfi3m7fpvmCtlF61UG4v
+	KR1d+aJ1i89Fwlr7Ml0VaWHMbD3MHXMTSn/lx+bsZ04yxcOwpKzWU1EpVxCJdlqaat898nXznCc
+	7CZDa8KhSkzgdeABjgA8kGBW6qbUNbqk2Hr7gGEtdfD4I9C4ArygBSC0R2DgSw/T/mB2EEvmlUY
+	5gThrlCOKrxrwfkUF2nT600n6cdUktxTDNw2uSGa271DPNJrCItYio3HyqVCvHW1Fz1WZtv+BAG
+	qk/vb8cQLlikmIF/zPz9JhTIhFyBO
+X-Received: by 2002:a17:906:b749:b0:c40:5ee3:8694 with SMTP id a640c23a62f3a-c55d2205a45mr49523766b.4.1796957988864;
+        Thu, 10 Dec 2026 18:59:48 -0800 (PST)
 Received: from laptok.lan (87-205-5-123.static.ip.netia.com.pl. [87.205.5.123])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0aa4e47sm36767766b.49.2026.12.10.18.59.46
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0aa4e47sm36767766b.49.2026.12.10.18.59.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 18:59:47 -0800 (PST)
+        Thu, 10 Dec 2026 18:59:48 -0800 (PST)
 From: =?UTF-8?q?Tomasz=20Paku=C5=82a?= <tomasz.pakula.oficjalny@gmail.com>
 To: jikos@kernel.org
 Cc: oleg@makarenk.ooo,
@@ -91,9 +91,9 @@ Cc: oleg@makarenk.ooo,
 	info@w-valzelli.dev,
 	alessandroturnaturi@libero.it,
 	lemon.xah@gmail.com
-Subject: [PATCH 19/44] HID: pidff: Add effect count helpers
-Date: Fri, 11 Dec 2026 03:58:52 +0100
-Message-ID: <20261211025917.2662277-20-tomasz.pakula.oficjalny@gmail.com>
+Subject: [PATCH 20/44] HID: pidff: Move special fields to pidff_usage
+Date: Fri, 11 Dec 2026 03:58:53 +0100
+Message-ID: <20261211025917.2662277-21-tomasz.pakula.oficjalny@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
 References: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
@@ -109,67 +109,351 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Centralize effect_count operations and logging. Easier to detect
-device quirks/anomalies and no need to log in every random place in
-the driver.
+This unifies their use in the kernel with the rest of usages. Same way
+to adjust values and check if they are present.
+
+Allows the use of pidff_usage helpers for special fields.
 
 Signed-off-by: Tomasz Pakuła <tomasz.pakula.oficjalny@gmail.com>
 ---
- drivers/hid/usbhid/hid-pidff.c | 41 ++++++++++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
+ drivers/hid/usbhid/hid-pidff.c | 150 +++++++++++++++++----------------
+ 1 file changed, 78 insertions(+), 72 deletions(-)
 
 diff --git a/drivers/hid/usbhid/hid-pidff.c b/drivers/hid/usbhid/hid-pidff.c
-index 1e27ec0dae53..2dec09df51df 100644
+index 2dec09df51df..cd54a5fae44f 100644
 --- a/drivers/hid/usbhid/hid-pidff.c
 +++ b/drivers/hid/usbhid/hid-pidff.c
-@@ -256,6 +256,47 @@ struct pidff_device {
- /* Check if HID_PIDFF_QUIRK_@quirk is set */
- #define PIDFF_QUIRK(quirk) (pidff->quirks & HID_PIDFF_QUIRK_ ## quirk)
+@@ -216,27 +216,22 @@ struct pidff_device {
  
-+/* Effect helpers */
-+
-+static uint pidff_get_effect_cnt(struct pidff_device *pidff)
-+{
-+	return pidff->effect_count;
-+}
-+
-+static bool pidff_change_effect_cnt(struct pidff_device *pidff, bool increase)
-+{
-+	if (increase && pidff_get_effect_cnt(pidff) < pidff->max_effects)
-+		pidff->effect_count++;
-+
-+	else if (pidff_get_effect_cnt(pidff))
-+		pidff->effect_count--;
-+
-+	else {
-+		hid_dbg(pidff->hid, "can't adjust effect_count!\n");
-+		return false;
-+	}
-+
-+	hid_dbg(pidff->hid, "current effect count: %u/%u\n",
-+		pidff_get_effect_cnt(pidff), pidff->max_effects);
-+	return true;
-+}
-+
-+static bool pidff_inc_effect_cnt(struct pidff_device *pidff)
-+{
-+	return pidff_change_effect_cnt(pidff, true);
-+}
-+
-+static bool pidff_dec_effect_cnt(struct pidff_device *pidff)
-+{
-+	return pidff_change_effect_cnt(pidff, false);
-+}
-+
-+static void pidff_reset_effect_cnt(struct pidff_device *pidff)
-+{
-+	pidff->effect_count = 0;
-+	hid_dbg(pidff->hid, "effect count reset back to 0\n");
-+}
-+
- /* HID helpers */
+ 	struct pidff_effect effect[PID_EFFECTS_MAX];
  
- static void pidff_hw_request(struct pidff_device *pidff, u8 report, bool wait,
+-	/*
+-	 * Special field is a field that is not composed of
+-	 * usage<->value pairs that pidff_usage values are
+-	 */
+-
+ 	/* Special field in create_new_effect */
+-	struct hid_field *create_new_effect_type;
++	struct pidff_usage create_new_effect_type;
+ 
+ 	/* Special fields in set_effect */
+-	struct hid_field *set_effect_type;
+-	struct hid_field *effect_direction;
+-	struct hid_field *axes_enable;
++	struct pidff_usage set_effect_type;
++	struct pidff_usage effect_direction;
++	struct pidff_usage axes_enable;
+ 
+ 	/* Special field in device_control */
+-	struct hid_field *device_control;
++	struct pidff_usage device_control;
+ 
+ 	/* Special field in block_load */
+-	struct hid_field *block_load_status;
++	struct pidff_usage block_load_status;
+ 
+ 	/* Special field in effect_operation */
+-	struct hid_field *effect_operation_status;
++	struct pidff_usage effect_operation_status;
+ 
+ 	int control_id[ARRAY_SIZE(pidff_device_control)];
+ 	int type_id[ARRAY_SIZE(pidff_effect_types)];
+@@ -624,8 +619,8 @@ static void pidff_set_effect_direction(struct pidff_device *pidff,
+ 		direction = PIDFF_FIXED_WHEEL_DIRECTION;
+ 
+ 	pidff->set_effect[PID_DIRECTION_ENABLE].value[0] = direction_enable;
+-	pidff->effect_direction->value[0] =
+-		pidff_rescale(direction, U16_MAX, pidff->effect_direction);
++	pidff->effect_direction.field->value[0] =
++		pidff_rescale(direction, U16_MAX, pidff->effect_direction.field);
+ 
+ 	if (direction_enable)
+ 		return;
+@@ -643,9 +638,9 @@ static void pidff_set_effect_direction(struct pidff_device *pidff,
+ 		if (index < 0)
+ 			continue;
+ 
+-		pidff->axes_enable->value[index] = 1;
+-		pidff->effect_direction->value[index] = pidff_rescale(
+-			direction, U16_MAX, pidff->effect_direction);
++		pidff->axes_enable.field->value[index] = 1;
++		pidff->effect_direction.field->value[index] = pidff_rescale(
++			direction, U16_MAX, pidff->effect_direction.field);
+ 	}
+ }
+ 
+@@ -732,7 +727,7 @@ static void pidff_set_effect_report(struct pidff_device *pidff,
+ {
+ 	pidff->set_effect[PID_EFFECT_BLOCK_INDEX].value[0] =
+ 		pidff->block_load[PID_EFFECT_BLOCK_INDEX].value[0];
+-	pidff->set_effect_type->value[0] =
++	pidff->set_effect_type.field->value[0] =
+ 		pidff_get_effect_type_id(pidff, effect);
+ 
+ 	pidff_set_duration(&pidff->set_effect[PID_DURATION],
+@@ -928,7 +923,7 @@ static void pidff_set_device_control(struct pidff_device *pidff, int field)
+ 		return;
+ 
+ 	/* Detect if the field is a bitmask variable or an array */
+-	if (pidff->device_control->flags & HID_MAIN_ITEM_VARIABLE) {
++	if (pidff->device_control.field->flags & HID_MAIN_ITEM_VARIABLE) {
+ 		hid_dbg(pidff->hid, "DEVICE_CONTROL is a bitmask\n");
+ 
+ 		/* Clear current bitmask */
+@@ -938,13 +933,13 @@ static void pidff_set_device_control(struct pidff_device *pidff, int field)
+ 			if (index < 1)
+ 				continue;
+ 
+-			pidff->device_control->value[index - 1] = 0;
++			pidff->device_control.field->value[index - 1] = 0;
+ 		}
+ 
+-		pidff->device_control->value[field_index - 1] = 1;
++		pidff->device_control.field->value[field_index - 1] = 1;
+ 	} else {
+ 		hid_dbg(pidff->hid, "DEVICE_CONTROL is an array\n");
+-		pidff->device_control->value[0] = field_index;
++		pidff->device_control.field->value[0] = field_index;
+ 	}
+ 
+ 	hid_hw_request(pidff->hid, pidff->reports[PID_DEVICE_CONTROL], HID_REQ_SET_REPORT);
+@@ -1000,13 +995,13 @@ static void pidff_fetch_pool(struct pidff_device *pidff)
+  */
+ static int pidff_request_effect_upload(struct pidff_device *pidff, int efnum)
+ {
+-	pidff->create_new_effect_type->value[0] = efnum;
++	pidff->create_new_effect_type.field->value[0] = efnum;
+ 	hid_hw_request(pidff->hid, pidff->reports[PID_CREATE_NEW_EFFECT],
+ 		       HID_REQ_SET_REPORT);
+ 	hid_dbg(pidff->hid, "create_new_effect sent, type: %d\n", efnum);
+ 
+ 	pidff->block_load[PID_EFFECT_BLOCK_INDEX].value[0] = 0;
+-	pidff->block_load_status->value[0] = 0;
++	pidff->block_load_status.field->value[0] = 0;
+ 	hid_hw_wait(pidff->hid);
+ 
+ 	for (int i = 0; i < 60; i++) {
+@@ -1014,21 +1009,21 @@ static int pidff_request_effect_upload(struct pidff_device *pidff, int efnum)
+ 		hid_hw_request(pidff->hid, pidff->reports[PID_BLOCK_LOAD],
+ 			       HID_REQ_GET_REPORT);
+ 		hid_hw_wait(pidff->hid);
+-		if (pidff->block_load_status->value[0] ==
++		if (pidff->block_load_status.field->value[0] ==
+ 		    pidff->status_id[PID_BLOCK_LOAD_SUCCESS]) {
+ 			hid_dbg(pidff->hid, "device reported free memory: %d bytes\n",
+ 				 pidff->block_load[PID_RAM_POOL_AVAILABLE].value ?
+ 				 pidff->block_load[PID_RAM_POOL_AVAILABLE].value[0] : -1);
+ 			return 0;
+ 		}
+-		if (pidff->block_load_status->value[0] ==
++		if (pidff->block_load_status.field->value[0] ==
+ 		    pidff->status_id[PID_BLOCK_LOAD_FULL]) {
+ 			hid_dbg(pidff->hid, "not enough memory free: %d bytes\n",
+ 				pidff->block_load[PID_RAM_POOL_AVAILABLE].value ?
+ 				pidff->block_load[PID_RAM_POOL_AVAILABLE].value[0] : -1);
+ 			return -ENOSPC;
+ 		}
+-		if (pidff->block_load_status->value[0] ==
++		if (pidff->block_load_status.field->value[0] ==
+ 		    pidff->status_id[PID_BLOCK_LOAD_ERROR]) {
+ 			hid_dbg(pidff->hid, "device error during effect creation\n");
+ 			return -EREMOTEIO;
+@@ -1055,10 +1050,10 @@ static void pidff_playback_pid(struct pidff_device *pidff, int pid_id, int n)
+ 		pid_id);
+ 
+ 	if (n == 0) {
+-		pidff->effect_operation_status->value[0] =
++		pidff->effect_operation_status.field->value[0] =
+ 			pidff->operation_id[PID_EFFECT_STOP];
+ 	} else {
+-		pidff->effect_operation_status->value[0] =
++		pidff->effect_operation_status.field->value[0] =
+ 			pidff->operation_id[PID_EFFECT_START];
+ 		pidff->effect_operation[PID_LOOP_COUNT].value[0] =
+ 			pidff_clamp(n, pidff->effect_operation[PID_LOOP_COUNT].field);
+@@ -1217,7 +1212,7 @@ static void pidff_autocenter(struct pidff_device *pidff, u16 magnitude)
+ 
+ 	pidff->set_effect[PID_EFFECT_BLOCK_INDEX].value[0] =
+ 		pidff->block_load[PID_EFFECT_BLOCK_INDEX].field->logical_minimum;
+-	pidff->set_effect_type->value[0] = pidff->type_id[PID_SPRING];
++	pidff->set_effect_type.field->value[0] = pidff->type_id[PID_SPRING];
+ 	pidff->set_effect[PID_DURATION].value[0] = 0;
+ 	pidff->set_effect[PID_TRIGGER_BUTTON].value[0] = 0;
+ 	pidff->set_effect[PID_TRIGGER_REPEAT_INT].value[0] = 0;
+@@ -1427,7 +1422,7 @@ static struct hid_field *pidff_find_special_field(struct hid_report *report,
+ 			continue;
+ 
+ 		if (enforce_min && field->logical_minimum != 1) {
+-			pr_err("logical_minimum is not 1 as it should be\n");
++			pr_debug("logical_minimum is not 1 as it should be\n");
+ 			return NULL;
+ 		}
+ 
+@@ -1436,6 +1431,19 @@ static struct hid_field *pidff_find_special_field(struct hid_report *report,
+ 	return NULL;
+ }
+ 
++static void pidff_set_special_field(struct hid_report *report, uint usage,
++				    struct pidff_usage *special,
++				    bool enforce_min)
++{
++	special->field = pidff_find_special_field(report, usage, enforce_min);
++	if (special->field)
++		special->value = special->field->value;
++}
++
++#define PIDFF_SET_SPECIAL_FIELD(report, usage, special, enforce_min) \
++	pidff_set_special_field(pidff->reports[report], usage,       \
++				&pidff->special, enforce_min)
++
+ /*
+  * Fill a pidff->*_id struct table
+  */
+@@ -1456,12 +1464,12 @@ static int pidff_find_special_keys(int *keys, struct hid_field *fld,
+ 	return found;
+ }
+ 
+-#define PIDFF_FIND_SPECIAL_KEYS(keys, field, name) \
+-	pidff_find_special_keys(pidff->keys, pidff->field, pidff_ ## name, \
++#define PIDFF_FIND_SPECIAL_KEYS(keys, usage, name) \
++	pidff_find_special_keys(pidff->keys, pidff->usage.field, pidff_ ## name, \
+ 		ARRAY_SIZE(pidff_ ## name), HID_UP_PID)
+ 
+-#define PIDFF_FIND_GENERAL_DESKTOP(keys, field, name) \
+-	pidff_find_special_keys(pidff->keys, pidff->field, pidff_ ## name, \
++#define PIDFF_FIND_GENERAL_DESKTOP(keys, usage, name) \
++	pidff_find_special_keys(pidff->keys, pidff->usage.field, pidff_ ## name, \
+ 		ARRAY_SIZE(pidff_ ## name), HID_UP_GENDESK)
+ 
+ /*
+@@ -1470,53 +1478,52 @@ static int pidff_find_special_keys(int *keys, struct hid_field *fld,
+ static int pidff_find_special_fields(struct pidff_device *pidff)
+ {
+ 	hid_dbg(pidff->hid, "finding special fields\n");
++	PIDFF_SET_SPECIAL_FIELD(PID_CREATE_NEW_EFFECT, PID_EFFECT_TYPE,
++				create_new_effect_type, true);
+ 
+-	pidff->create_new_effect_type =
+-		pidff_find_special_field(pidff->reports[PID_CREATE_NEW_EFFECT],
+-					 PID_EFFECT_TYPE, true);
+-	pidff->set_effect_type =
+-		pidff_find_special_field(pidff->reports[PID_SET_EFFECT],
+-					 PID_EFFECT_TYPE, true);
+-	pidff->axes_enable =
+-		pidff_find_special_field(pidff->reports[PID_SET_EFFECT],
+-					 PID_AXES_ENABLE, false);
+-	pidff->effect_direction =
+-		pidff_find_special_field(pidff->reports[PID_SET_EFFECT],
+-					 PID_DIRECTION, false);
+-	pidff->device_control =
+-		pidff_find_special_field(pidff->reports[PID_DEVICE_CONTROL],
+-					 PID_DEVICE_CONTROL_ARRAY, false);
+-	pidff->block_load_status =
+-		pidff_find_special_field(pidff->reports[PID_BLOCK_LOAD],
+-					 PID_BLOCK_LOAD_STATUS, true);
+-	pidff->effect_operation_status =
+-		pidff_find_special_field(pidff->reports[PID_EFFECT_OPERATION],
+-					 PID_EFFECT_OPERATION_ARRAY, true);
++	PIDFF_SET_SPECIAL_FIELD(PID_SET_EFFECT, PID_EFFECT_TYPE,
++				set_effect_type, true);
++
++	PIDFF_SET_SPECIAL_FIELD(PID_SET_EFFECT, PID_AXES_ENABLE,
++				axes_enable, false);
++
++	PIDFF_SET_SPECIAL_FIELD(PID_SET_EFFECT, PID_DIRECTION,
++				effect_direction, false);
++
++	PIDFF_SET_SPECIAL_FIELD(PID_DEVICE_CONTROL, PID_DEVICE_CONTROL_ARRAY,
++				device_control, false);
++
++	PIDFF_SET_SPECIAL_FIELD(PID_BLOCK_LOAD, PID_BLOCK_LOAD_STATUS,
++				block_load_status, true);
++
++	PIDFF_SET_SPECIAL_FIELD(PID_EFFECT_OPERATION, PID_EFFECT_OPERATION_ARRAY,
++				effect_operation_status, true);
+ 
+ 	hid_dbg(pidff->hid, "search done\n");
+ 	bool failed = false;
+ 
+-	if (!pidff->create_new_effect_type || !pidff->set_effect_type) {
++	if (!pidff_check(&pidff->create_new_effect_type) ||
++	    !pidff_check(&pidff->set_effect_type)) {
+ 		hid_err(pidff->hid, "effect lists not found\n");
+ 		failed = true;
+ 	}
+ 
+-	if (!pidff->effect_direction) {
++	if (!pidff_check(&pidff->effect_direction)) {
+ 		hid_err(pidff->hid, "direction field not found\n");
+ 		failed = true;
+ 	}
+ 
+-	if (!pidff->device_control) {
++	if (!pidff_check(&pidff->device_control)) {
+ 		hid_err(pidff->hid, "device control field not found\n");
+ 		failed = true;
+ 	}
+ 
+-	if (!pidff->block_load_status) {
++	if (!pidff_check(&pidff->block_load_status)) {
+ 		hid_err(pidff->hid, "block load status field not found\n");
+ 		failed = true;
+ 	}
+ 
+-	if (!pidff->effect_operation_status) {
++	if (!pidff_check(&pidff->effect_operation_status)) {
+ 		hid_err(pidff->hid, "effect operation field not found\n");
+ 		failed = true;
+ 	}
+@@ -1547,19 +1554,18 @@ static int pidff_find_special_fields(struct pidff_device *pidff)
+ 		return -1;
+ 	}
+ 
+-	if (!pidff->axes_enable) {
++	if (!pidff_check(&pidff->axes_enable)) {
+ 		hid_info(pidff->hid, "axes enable field not found!\n");
+ 		return 0;
+ 	}
+ 
+-	hid_dbg(pidff->hid, "axes enable report count: %u\n",
+-		pidff->axes_enable->report_count);
++	uint report_count = pidff->axes_enable.field->report_count;
+ 
+-	uint found = PIDFF_FIND_GENERAL_DESKTOP(direction_axis_id, axes_enable,
+-						direction_axis);
++	pidff->axis_count = PIDFF_FIND_GENERAL_DESKTOP(
++		direction_axis_id, axes_enable, direction_axis);
+ 
+-	pidff->axis_count = found;
+-	hid_dbg(pidff->hid, "found direction axes: %u", found);
++	hid_dbg(pidff->hid, "axes enable report count: %u\n", report_count);
++	hid_dbg(pidff->hid, "found direction axes: %u", pidff->axis_count);
+ 
+ 	for (int i = 0; i < ARRAY_SIZE(pidff_direction_axis); i++) {
+ 		if (!pidff->direction_axis_id[i])
+@@ -1569,9 +1575,9 @@ static int pidff_find_special_fields(struct pidff_device *pidff)
+ 			pidff_direction_axis[i], pidff->direction_axis_id[i]);
+ 	}
+ 
+-	if (pidff->axes_enable && found != pidff->axes_enable->report_count)
++	if (pidff->axis_count != report_count)
+ 		hid_warn(pidff->hid, "axes_enable: %u != direction axes: %u",
+-			 pidff->axes_enable->report_count, found);
++			 report_count, pidff->axis_count);
+ 
+ 	return 0;
+ }
+@@ -1581,8 +1587,8 @@ static int pidff_find_special_fields(struct pidff_device *pidff)
+  */
+ static int pidff_find_effects(struct pidff_device *pidff, struct input_dev *dev)
+ {
+-	struct hid_field *ste = pidff->set_effect_type;
+-	struct hid_field *cte = pidff->create_new_effect_type;
++	struct hid_field *ste = pidff->set_effect_type.field;
++	struct hid_field *cte = pidff->create_new_effect_type.field;
+ 
+ 	for (int i = 0; i < ARRAY_SIZE(pidff_effect_types); i++) {
+ 		/* HID uses 1-based indexing */
 -- 
 2.56.1
 
