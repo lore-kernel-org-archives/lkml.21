@@ -1,99 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796961627;
-	b=F3g3xFZp8OAbwHi9hdCM3HoqlSmjz8ZkEqGj39RJsnf1zeIcD9PLoxo6QSQGvK7qkPJf
-	 W1gKbdQGOV0iPwrMOJThjjw7o6l8IImYOTnSjigk7uSqcxQgJA57gsfhFZASoN0/iElDK
-	 CseLNBnwGRysWRzkz6r+/ek/MJ6DzktgPd30mLlnbfNGvsbJQKma6WWcdLZ5ZdCwKWrX2
-	 cE00N8VGjNbFGDdrugAxRg/1suOWjwlojRjOrtYZA/RkRX11t6IgjMJWERs3Ja+cHmgLR
-	 5F8BCR01oTnuT2c5UYtn5cg3WCYrVgzRp56khkib3DNaWx/Ic2KWVF+PMfy59WATGyg==
+	t=1796961630;
+	b=GMdhwxo0qsZl+qYhQbNKiTMvtsgG85sBKGF1d6nWMFy8Zz12CJCZZwPSq3DCAEY9oHra
+	 A3ZOIjnYZvCdX1FU1DeV/c36/bFwEwa4nF2HpaZLiqI6v+eRW0s9RDF9EcY6gl+SRBWb7
+	 qmTmXFwaYVwgmCRTyZSaBbAxWjnu2+VcZJ5feuCxDm1XhVdWb6CdKpmMEk3hXcmiE20uF
+	 71CEi9yRzJrTXWuK49DRWo17rHIEsXy8H6TjnKEhMnpPZIYcx0CPUDW7e/THk1BjYcsTd
+	 nxg1bYlVWo+nbmJsDz8OrUygNHUZDsL71WJWH3kIlxOypXSzp8kXVzWJ/DYEWQjYu9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796961627;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796961630;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=83fUppe3JmhLnRG89nY9zf2DcrcxP1lcFBRyxkbAbPg=;
-	b=DKzcPDbodEpeBregdOi8uEw/RiOZwkLyPXBePS8lt7xmLmcSh6wi0zu9j4XTw9daS5PO
-	 iZ+wVucGMI4Pau6IGm/5jCir2APF0DGn2lzb9Fv/eRxE9cvg5J61UsLLFCHCzms9gYWQu
-	 WCzgDgEGO8DR/gcWeqQcidJA1612olgQbQnfJ4X73OuPNeUWPr7hW9MLJLfzYp90AigE7
-	 f1ewTLVjTbPl76SNb4fu5+4LmV3MLcvVFu2c9m7TqIIXgFu0/SSVZDWbUXxZr+EAFjAi6
-	 VFHepl+DnPaZIWeUipAJcRqogtVAm94ao7aQ8FTzGb5mvsxjFSIh5K+Lj9RwDvu5twA==
+	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
+	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
+	bh=8sjnb34UBO5gW4Hs290sP7D1fMCfbMCc9KJ1zZ6HNOo=;
+	b=RyetIaOpn7Gp3XGcxhb5lxJr1z/AwM6m7582Cdti74cLwRnxW3pD9OFHalSLTIVSVkZu
+	 PgATP4EO1AFqV9esMmFN+ZAW15u3JQ8FDHzeiuZCDhI9klxvQmpq/cyXULeq04IF93pWS
+	 4uUMd8khtMmhWfx2WJ7L2Do0Bri2rYiYiwuJ/QGyb8mAwRdkgqmfyUveUufypjoVno78r
+	 l3ax18vi3A4jLcLXtUSZDM4xU0pCaLN0UlWvUZ1NCjgXYXJ6gx583FUn2gDVnpHkIMdmq
+	 m87mOEIhlUxrwLxauTlR7uEsCFxxnh49mJ4EU0bpXvoWdr4/cOwq3eweqSfvzPbqJ+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=PWEWx68l;
-	arc=none smtp.remote-ip=209.85.128.174
-Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d9GFhonS;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E5A7606A339
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:00:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E5A7606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F16E606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:00:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F16E606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=PWEWx68l
-Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b4f4095a7aso2504557b3.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:00:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d9GFhonS
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-48e47347279so232862f8f.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:00:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796961626; x=1797566426; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=83fUppe3JmhLnRG89nY9zf2DcrcxP1lcFBRyxkbAbPg=;
-        b=PWEWx68lTIJHzry08gJq2kOqb223axBlckJUwkJSHQDkPZVFf9EMYxPYTHYihF2hEN
-         WiAkF+IZg8FQkbmHXUrnl97vsLYZzFZDS2/hYLjzsJ08hN3xyXRvehR57cXXvHVTTXYX
-         PCb1U1IWPnmWo3y6IxVXh2Qrf/TbMZvTS/zrI=
+        d=gmail.com; s=20260707; t=1796961628; x=1797566428; darn=vger.kernel.org;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=8sjnb34UBO5gW4Hs290sP7D1fMCfbMCc9KJ1zZ6HNOo=;
+        b=d9GFhonSCOdMMcrSks6f468fk/4JfDFj51+EP4lKYnngtiReFU18v1fE2/Feh1ebYm
+         9lVyhxL/FV34mfvEKHVL3hDOnXUCt+wN2qY8xN7rcKupwn6aocbBmzpB8dCamWQpdO20
+         xcqBv3BOO9B5oAz7sV471C9O7FHLPCg3AsQPaWHYEzB4fV6EQYOiNzMgu8WO8wYmsvC/
+         m698NPIzXaeY+ex+MkO9t5R5bFAK22Ve+AX73FTLIMfmipzl6g7Y0qpW5gMsyqgPNSIb
+         azcmcyS5i1VqBWOBJg9OAZXyG17x73NYU2iH0a+CEoiP4QtJG2TzUI5oKkPtEtV93CK5
+         TjtA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796961626; x=1797566426;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796961628; x=1797566428;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=83fUppe3JmhLnRG89nY9zf2DcrcxP1lcFBRyxkbAbPg=;
-        b=HrrcIfwwvToZPWH8VxeWVZaSRoKsOV64BKQohA7m9SezEfdBWhmN/TO8hOq9SU6B9u
-         ZsTDJTpxlo4v5GV1Uh7SsDqVbjAt8XOJcGX2002BmelZ3MWEgXCTrpap9ZRx2akcO+tp
-         xXWfBaNckoi8rH6E+FpP2bzvCf3RyQ5Ykj8RZVTc8fO/Z3gllvVJT2qFB55657yMTTAB
-         4DtLblEjB2S+pgbgDQq0NCPj+kwX9E950w305+uDUPMcXal8tun8ITQVFcLFQI0KDNFg
-         rnOnw3FStMwUCU7NEYskUVHgn54IN5BbPM4pDkc21nA5IJghBYeVctoe2Uj/wnU2trdj
-         PpFA==
-X-Forwarded-Encrypted: i=1; AL+hErGv73cgmOisE9Lc6ynM2l+DOTQbmG7YZq4yiCyEa/EKRJHC877U/y4h0TJYH/ia8bUDObMaV6djNUL5Qik=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/d6qmThmwYT+bDL74NDNE6MxTdv4GqsiBrqMd6j5uiuwrB90r2
-	bBpTxxNPz9+i0KfxPpd+Ghp4f1hphK1lIclvTdjYD/GjIV5i7Uc78clVWbSTiOnYLcM=
-X-Gm-Gg: AZFdTZdeI/BOfTGrhEZ60Y501s7pq0XfoqybitVGG02QclcFHErza+h/shccIIJIj3K
-	7EJxPrcS8v79DWi6lSXODISA55fMWpZk1giiITkELQcMmzBJ1II6pJZeBcsI31vU8sKCiGd1BM2
-	3ckBW6G9u6uLRxBXPmgEMmsTumPgCo+hnTXBdanH6hNsTGnjlK3yyOQiur8Q3a9j9kE0tJSqlW3
-	6TSBptRk8WBodZlJ22I3zQIjrl6Hm+TZYmDXLpyq1WArxQ4d0xs5UaU09Yvl0lr6lWFDd4A6cCP
-	fy48mKCOrersqvTGIK8xIUUE/65S7wK7lVb0pZDoiJlv4JKJ/glJJRR7cuOlk15vXfAS1YB2UGt
-	2lVRaUls7x8kRAPG/z2hNZAWog6xdpb+/H/SzM6KfNVyzFRRIDQOFLtsRBRPFSmGLiyYVXl+FXI
-	DH3CKl90EwnBECKef/UNbyk6gVZMAbpMUeqxJuBA20WGY/UfwGIFN4czjZeSz2jufxDYx7H2/Zs
-	YaHcWw6o3TBj8zopHL1is4aBcIBlbJCsNpdJJnfK6/TY+0nydnTC1iVG+F6f9pMqccK3jB1SmaX
-	c6Vfu/SRlFkModGbIGCC3YQa0ALs8oYlo6fwHmGqK2E5ZRUWfcAo5yOtz2FofifknJzd3etXFdE
-	lV56UFFpz1nlJOBRAoqs/jIUFbKjdabsRTDZN6POD3+JloFVCdLRuoyCKWBFSEuD1iiRHY7nKbF
-	MlFktDFYiGiWd/4EoGQgfk0WIVacgYUSd4HVXYBW8ET0GAU/H3kYQWUTHIlEKrzVKnUB5yKavbl
-	n3EWj1hS4SFQ7Pkklo=
-X-Received: by 2002:a05:690c:e650:20b0:8b3:47fd:a020 with SMTP id 00721157ae682-8b75ead2f8emr6705007b3.35.1796961625796;
-        Thu, 10 Dec 2026 20:00:25 -0800 (PST)
-Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75eb8af31sm5408497b3.19.2026.12.10.20.00.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 20:00:24 -0800 (PST)
-Date: Thu, 10 Dec 2026 23:00:21 -0500
-From: Chris Down <chris@chrisdown.name>
-To: Baoquan He <baoquan.he@linux.dev>
-Cc: Mike Rapoport <rppt@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pratyush Yadav <pratyush@kernel.org>, Dave Young <ruirui.yang@linux.dev>,
- kexec@lists.infradead.org, linux-kernel@vger.kernel.org, vschneid@redhat.com,
- sourabhjain@linux.ibm.com, srikar@linux.ibm.com, kernel-team@meta.com
-Subject: Re: [PATCH] kexec: avoid losing kdump when panicking during a kexec
- reboot
-In-Reply-To: <axpkSs_EJASEZmI6@fedora>
-References: <82aad498df79af288947b49d4f4d4a99ae1dd3a7.1796800197.git.chris@chrisdown.name>
- <axpkSs_EJASEZmI6@fedora>
-Message-ID: <axt1VfnyAg5a-4x-@chrisdown.name>
+        bh=8sjnb34UBO5gW4Hs290sP7D1fMCfbMCc9KJ1zZ6HNOo=;
+        b=NI01jAftJyUp9+fNdLHQE3gfjKPxSLARXsiwrj8+ONC+9CFT6/1Oz6sB2/ZKjdATOI
+         qGjetgkCU5mwrF5ZzZ1aU+3esLPzg0D0pEO9XleZr0cZtR5BXkAtLrn5tfV9YczceJY+
+         bNX87d6Z8HlsB0cqZNyAShkxPaF6yWNWsuF0RDazcqIJB+dLwzQZDJXKJSRsCxDHhtww
+         3/UpzOqRtViXwEOOjARfdDJ2WQdyT8wtHvAqAq27qXP7URnVBVUJ2U9gMm7MALqvbN6w
+         WR9YoaS1khDSfGUrqtJadXC3cmuuGX1xNoxfdQTP8ygcuBXKj5bHBYMuGBrNpaKKT8I4
+         FTgg==
+X-Forwarded-Encrypted: i=1; AL+hErG90ZVNfdcqeKcuW8wZ2Htlg1KqTBLR0FbHdZRMzv3ZHvUZU6BU/dUl8Z0yQOXBVyZ+DTrYfAVzUlTMKsc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEWrPN3VaDaQBm/5LU0znL/kwG9VZUA/DFbUVm+2Krlfeg0rEd0
+	3422qtQbB0HQkdPqXfyGxE9h/UibFuCv0rUfmZ8dk1SOf+byjIQhIPE6
+X-Gm-Gg: AZFdTZdes4uQYo16G9bb8SkQH6POCi7vrDaPnlZtqxeDCwHL3XVc1ZMGnQW7k0kAlcE
+	cc6tLaZbHdGzGLfV7fP6rwKKncPg6cIZH59jufxKQRZ+GipiV1Bal7mXtN38RTH02vsbynYY10/
+	r2tV/u5CydLvLNc20Y2AJy1cHQj4dv5icWxAAxeVfNSOj5Qavast1TolTPQtjaQIqgmABZ0xpdv
+	2xDhhugOYbYwYAaQgCjZbMBvhgT0NuEzpAZnMG2rcf3H+NnH8p6LPT7oLr5R40+BVDhNuP2q7uN
+	wZ1Kuik4ROyG4eFIvEbO6c/H/X0KgQ8jIdUXGOyIRJ3lXU5uRNX6h6ceI/enCRatDh3i9PDnRO8
+	FAP1hS/2Ur2Xcg9xSVGjeUVw5ATeaq9dmO6EkuauAbCxDHH2cAkhJa8xegiDUIMJgPmBCViTET2
+	i9WltvZPTF6ektikd7z2VZOg1UP64s8g+pnG+Nk+RRpiIYt22CZweCd2wChi73mFBn/1Av352ER
+	ETvRqunXI3LlWFDjXnCB69mq7SpijTb4h9Y8Wk7MOZQMCJBXo3/DJnwpPLq1vzdjoLFs20h/vWz
+	td4nsxjM3cRET85memIWNY3aZFNBd8hDqZM=
+X-Received: by 2002:adf:f2c8:0:b0:493:2eb8:e7fb with SMTP id ffacd0b85a97d-4e33fdafe9fmr1281650f8f.41.1796961627931;
+        Thu, 10 Dec 2026 20:00:27 -0800 (PST)
+Received: from smtpclient.apple ([45.128.223.51])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430b730asm2493964f8f.57.2026.12.10.20.00.22
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Thu, 10 Dec 2026 20:00:27 -0800 (PST)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,45 +89,49 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.600.51.1.1\))
+Subject: Re: [PATCH net v6 2/2] net/sched: cbs: use atomic64_t for idleslope
+ and sendslope
+From: Jack Wang <163wangjack@gmail.com>
+In-Reply-To: <axlx_D-Hr_k-mtzW@ashevche-desk.local>
+Date: Fri, 11 Dec 2026 11:58:21 +0800
+Cc: netdev@vger.kernel.org,
+ "David S. Miller" <davem@davemloft.net>,
+ David Laight <david.laight.linux@gmail.com>,
+ Eric Dumazet <edumazet@google.com>,
+ Elena Salomatkina <esalomatkina@ispras.ru>,
+ Simon Horman <horms@kernel.org>,
+ Jesus Sanchez-Palencia <jesus.sanchez-palencia@intel.com>,
+ Jamal Hadi Salim <jhs@mojatatu.com>,
+ Jiri Pirko <jiri@resnulli.us>,
+ Jakub Kicinski <kuba@kernel.org>,
+ linux-kernel@vger.kernel.org,
+ Paolo Abeni <pabeni@redhat.com>,
+ Victor Nogueira <victor@mojatatu.com>,
+ Vinicius Costa Gomes <vinicius.gomes@intel.com>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <5414C419-E4AA-4623-8F84-86E26EF7B005@gmail.com>
+References: <20261209121301.66308-1-163wangjack@gmail.com>
+ <20261209121301.66308-3-163wangjack@gmail.com>
+ <axlx_D-Hr_k-mtzW@ashevche-desk.local>
+To: andriy.shevchenko@linux.intel.com
+X-Mailer: Apple Mail (2.3864.600.51.1.1)
 
-Hi Baoquan,
+On Wed, 9 Dec 2026 17:21:32 +0200, Andy Shevchenko wrote:
+> Not sure we need this detail in the commit message, the lore archive
+> will keep it anyway even if it's in the comment block of the patch
+> email.
+Got it, next time I'll keep it in the cover letter.
 
-Baoquan He writes:
->I understand this can be reproduced with some steps. BUT I don't think
->dumping vmcore during kexec reboot is an expected functionality, I never
->heard people use it, never heard people complain about it. I am happy
->with one lock to only allow one to do the loading, jumping at one time.
->I am not fan of being for a rarely used case while introducing a new lock
->to make it perfect. If this blocks your work, or you did see a crash during
->kexec reboot and try to debug it with vmcore dumping, please let us know.
+> Is it very strict requirement to do this kind of indentation?
+> One line reads better
+>=20
+> 		credits =3D q->credits + timediff_to_credits(now - =
+q->last, idleslope);
+>=20
+> (yes, I know that it's slightly longer than 80).
+Yep, one line reads better. I just wrapped it to stay within the =
+80-column limit.
 
-I should be more explicit that yes, we've seen this in practice, and it is
-relatively problematic for future debugging :-)
-
-Just as one example, since 8bd2fa086a04 ("virtio: break and reset virtio
-devices on device_shutdown()") in v6.15, virtio_balloon's free page
-reporting can run after device_shutdown() has broken its virtqueues, and
-can then hit the WARN_ON_ONCE() in virtballoon_free_page_report().
-
-Now, that was fixed in v7.3 [0]. But you can see the general class of issue
-that we lose kdump support for. This is not the only kind where we have
-trouble on shutdown, driver shutdown ops are also a common cause of issues,
-given we run so many types of hardware in the fleet, and this loses us a
-lot of debugging visibility for that.
-
-Re: the lock, I think this can be done without a second one. kernel_kexec()
-doesn't touch the crash image, so it can hold kexec_lock in a state that a
-panic is allowed to take it from, up until machine_shutdown(). Loading,
-unloading and hotplug could then be left as they are today.
-
-Would that be more acceptable to you?
-
-Thanks again for your thoughts!
-
-Chris
-
-[0]: https://lore.kernel.org/r/20260624140846.2616797-1-den@openvz.org
+Thanks,
+JW
