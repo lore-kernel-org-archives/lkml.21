@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.84.16
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.65.56
 ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797005290;
-	b=M4AKoCdxmKySUZCm5ufCUMxbGXrYp7d9s5W0j5sjGi6YyAaYE4tck0vZWY1WqDKRZip8
-	 8+qeUERCbhgFPpZXmbZMZFeB2+zICfsjqA0cqc73JK1mKBGeLAk2Vlh2o6RElalznjm1p
-	 hVil+MZPdRN7DCPpne2scfnH5IEIE7EFFL7Sb1CFh1X5/dSu34yyuI+DkaGSq9pL5nTOd
-	 WkALZBCcI2zKs7IHBZ76DIyj37xY3L3fuCsrBNsGT3nUXk42sBOKMoNT8vLfHNqmeZ8iF
-	 PxZCfUjpZt6EzSpoHhkauy5jVlPlmpsmlVlXbyvg0p2Cva8XsKlk+DgFB83kP3VQ3VQ==
+	t=1797005301;
+	b=LYgnd92quH2DrzX7CVISa+RpGUktOJKj5WQC3xErVJ2QGrPsTKxFhVXNSS1Ep9BkvnFV
+	 p3j1oW8qLUIXYpQedgNF7y3gM2qrCRJDPscyyyLhf5Vc3O82bqEQAAiffPKjPfOCwyp7v
+	 D3E5g9HCf1wWcfN5fzAtyvyeK01T+jzG4CW62eZAtD3hGQf6hpX3DCtn4DmE7jiZJVKg/
+	 XTXPKIJUQDF8q+IOSvZ89Ipdw3dRg4mmeQdTMemKsP+dxCWSjPv1y+i+hBH/bVM1hTee+
+	 dqkGbptjO+tVZCa0a81P0CPUf59yiXPLmQOfGh3hXpnWxOU1Ke1CpBI+HKGUVApGybw==
 ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005290;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005301;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
 	 DKIM-Signature:Authentication-Results-Original:Received:Received:From:
@@ -34,37 +34,37 @@ ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=PrkwJQCm5yQe5FyF13Tnae+42pnSEpPl8OiyUyokfeg=;
-	b=h/TYVPpfYx6UQj5Vtq/GZ/Z416cH2hqNLcAV+T5Ruzkun9qs0zSX6V9BgG0Gl5/AWbJc
-	 yN+/OFcH2lb6HEq6EauaCe97yTz5L/M3PlcjsAoyGqJKfRFg/SHRWR8Ps5Rmc1R2rYrnT
-	 Cl6F03P0+CY6SZZrhcqh7fDpLargpk6NgYINVMOJMeDRZjYFH7zM7jAze3YpGNE4TGHa9
-	 TklruyYKJTKyyy3XecZ6R/m8UBK6K0UbF83OzlxOb6ek2EKnUAnqa3i+clTNy1U3OzJs2
-	 6zHGywZM/o+CzGxwqBzsbYqvM2DyZIarAjj/isJ6CXnFaUER0Th55ivcdPxJXSeqtAw==
+	bh=fTfo7bhyjy1TJ+BW4glmA3AYCMfjpMEFUA8SvRVG2rU=;
+	b=3d6gnDCyQG2d6Tp1Egz/2PtNWRicWHHszgsXrujTQm9khE5XUnS43n1xgUSRhM8948AC
+	 XAm0UHtYAzJ62QX/23FYEN2M+Si0VmRqVVt9he6t6GMkcU1WKY2l9tZu10/S2bjUXw7sO
+	 hZyjAw1iXXvG6memzzhWrvRyazvwYWX/vcbCBsWOHizafQPPEx1ur7QMb34RrBFpoSQ44
+	 +YmrY4OHIXY0kP/qzgLnydgHUMrEJE00yU4wPSo8ymlYkoUCYiL/8pQPP3L57pNwyfUhZ
+	 TAzhWw0A+0kcZpSNW2c7jD2oFTtoWhPheE8qTN2aMMWLo19FN59Fr0WxHr84Q3WADHQ==
 ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=hGq3QsHJ;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=hGq3QsHJ;
-	arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.84.16
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010016.outbound.protection.outlook.com [52.101.84.16])
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b="StKxfA/z";
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b="StKxfA/z";
+	arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.65.56
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011056.outbound.protection.outlook.com [52.101.65.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B83E2606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:08:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B83E2606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56377606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:08:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56377606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=hGq3QsHJ;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=hGq3QsHJ
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=StKxfA/z;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=StKxfA/z
 ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
- b=XyVlYX2mbNEz9gxjapO1BAnbvoNPW4C46UzTJwzkP2qFps96uRFBx7zGKXlFcYs2n5KgAr1COSPOM9cIzEKinupbbg02DUwwrdtqqsxVzjAyNmO38tq/kPDMPWph1hQXkiw6XIjHb+yPnK/zBOFdC3wqCCBWO2qBVDlUMy3Q4KIUNpJujqgm87TeFS5PTeD20r26D0NplTyema++6GUTVzhODUrdTfYqcu+a3wClT/Lyq6l7SrKKT26UqHbbP//9rbFqVqCYOHoP4GDSsbqMmVIdbmkodmTudxTPRkZwALu3YS3JlDwnphP+r2lg0U9MBXLxdoygcVrzzDPesxpT/g==
+ b=Vr77Sk2mTBAl80Aom4WmS/rVe8ppP1NBmioL6I5OpljOMqOXjjBWHlbGPoB7I0cZYHB6nJL8Exbw3XdOD9MUsy+oHCuWuJvGamYbie90mLuFuRFBANVvLhKPr1xP9jTzwkMwXTKVjxw4azEZR6zlMX2rzWF9AglVVcVf8wH35Y9OvSEfo6u0pc/SXfXu0I6VAVpSK6v44czTymw6ew6fYU+lzH2q21rEmQUtYBs7KmzCN8stjPDOci7ytlu5rcZp7/b6IaguRDp0M8gGKfBOMFFxgKjS8qx632xRKuX52ecYFbz5UqKkwfvFGL557z4c7dUglbGDN7ROQg6htqe06g==
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=PrkwJQCm5yQe5FyF13Tnae+42pnSEpPl8OiyUyokfeg=;
- b=rUA2kgd96nxW90Sac3zbERjQmV0FqlJGldk/2y5jcYCWqRwgRmZlXvY4j+Q+wzxMjvm86yM9nhWMIzVmrM+ucqkSApDIwK3gHhLM1UTZbyLCl0DEfPPjfBljCGwKrzqRv187J2R/tIL0S2vZnBeT/oAdBKgcc4iRLgi08krfsdOss8QLwA/8IfWv3I6v6KaWIx99p89M0VrKnPwfkDfaAENv/G6YCSLvXG5nE8pJmZr5pAY6Jy27JAIsC93pu0MZPpIT/4lRWGSdgRensD8q5luhJ/5yPGll3FoCmuNhDdar4VjInMYdsRxv+Gg78t3cGK2PtAhDb784SoYofMApBw==
+ bh=fTfo7bhyjy1TJ+BW4glmA3AYCMfjpMEFUA8SvRVG2rU=;
+ b=ebInEV9OX1m5Xret27PBXaHT6Gqnn7NwDAdpzY8j8qU43ROWJ5uqQ7p/E1529GSeXbkxX51xjhiXBOcOtiDB8Qt+bwYdXE8mtfKWBHBWYmW/IeVvmw7PlwwzF0DQDDexamXlcfJVaA/WURvge+DHqu71WlptGYZ1G0O8+e3U2X68ozlzZNHfMdmsNZXbmyM6QKD/J+gdFmYy0hRre/RpDKgMuTUK47HbgPmp8/LqwSxOcuRbqBID0vSy0nvhd2DcM2rXblrT+S2+VpCrU8Vrsx0QX7Y86wJxXOmsCV647g+b+FJ1zPYSjnoFk6oUtXHsK8TYkrqh6slvVMMr2bQY3w==
 ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
  4.158.2.129) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=arm.com;
  dmarc=pass (p=none sp=none pct=100) action=none header.from=arm.com;
@@ -73,18 +73,18 @@ ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
  dmarc=[1,1,header.from=arm.com])
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=PrkwJQCm5yQe5FyF13Tnae+42pnSEpPl8OiyUyokfeg=;
- b=hGq3QsHJEZxFOFsHgMhiYT/dyHweOWLmaLmOo5opLNMEvA46crXqjENZ5Q1sIkJ44eADUhJtr6kBKyhNX8/BB9MUpyDaQXfYXfbf+mxjvrFa1dx+6znVK/gbrLLtrOEOjWeLtX9cIgLjVhzIpbynpBAC34yncZlS/vV7DlxFNVc=
-Received: from DUZPR01CA0021.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:46b::15) by PAXPR08MB6334.eurprd08.prod.outlook.com
- (2603:10a6:102:dc::16) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 16:08:04 +0000
-Received: from DU2PEPF00028D12.eurprd03.prod.outlook.com
- (2603:10a6:10:46b:cafe::40) by DUZPR01CA0021.outlook.office365.com
- (2603:10a6:10:46b::15) with Microsoft SMTP Server (version=TLS1_3,
+ bh=fTfo7bhyjy1TJ+BW4glmA3AYCMfjpMEFUA8SvRVG2rU=;
+ b=StKxfA/zjQyeviYkYcwt5re2S6123YW8pAyvUWMwCHlhnJcZrFgQB4a7MC/UIpzsrwFSTdcev809QkY2zdnoobMo1huo1+9TRwgxxBpITM6+8EOUQzd6Bd8Yj/mEp6M/cDT7N22tKVv5qjE5fRNR9LqypHu39gudZ+0gaAPqKIo=
+Received: from DU7PR01CA0028.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:50e::13) by AMDPR08MB11507.eurprd08.prod.outlook.com
+ (2603:10a6:20b:71e::5) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 11 Dec
+ 2026 16:08:16 +0000
+Received: from DB1PEPF000509E4.eurprd03.prod.outlook.com
+ (2603:10a6:10:50e:cafe::ad) by DU7PR01CA0028.outlook.office365.com
+ (2603:10a6:10:50e::13) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
- 11 Dec 2026 16:08:04 +0000
+ 11 Dec 2026 16:08:16 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
  header.d=arm.com;dmarc=pass action=none header.from=arm.com;
@@ -92,32 +92,32 @@ Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
  4.158.2.129 as permitted sender) receiver=protection.outlook.com;
  client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
 Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
- DU2PEPF00028D12.mail.protection.outlook.com (10.167.242.26) with Microsoft
+ DB1PEPF000509E4.mail.protection.outlook.com (10.167.242.54) with Microsoft
  SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Fri, 11 Dec 2026 16:08:03 +0000
+ via Frontend Transport; Fri, 11 Dec 2026 16:08:16 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=s4GK0FWEYpZvnELlruEAyqeEWW5zop3mdy/dpzCpBYSWzHSXb14Bjv18n5UtYvMgMBI0d9jV0N6zVLdGNsx5byDToc8qhdrVfwdLCeDJXN2mWiNOypM4LK9bTSkPLsdvdj34v4e0lZX8Ql3uaMulx/VgcjumPHwYY/hZa4Yh5WXQMRrDcvzFz9YtobVkBMGJpLzGhUfUzowWJv8GOwJSNyBdmes6cBAtEAWfeWtZQnCQwAdGrWIS9IaZCKWLXMBG3dt77rFp5YfBoQP+UfaDOHSLvF+uDDAqYqwVmic6qDnpvJzJGPRBvIQqsiYYgzOUbq5zK8S4mC8cqk8PBcHaXg==
+ b=YQ8H8mYFgCpBh4V8YaN44gKKq8A8M/Bgr5/QB6ViN5R2ntG9d5vRRLqL8fThd8841Aep/aLkwF2exRR/spYiqqFiKTd1O5DMCE2tkix12LZP94flkZ7nNzvKdM4OtmTRVKFdz3onEm5eynbvmGP834Po1QvrJ9cdHfY4PnsRKemuiay4rH0ngkGWRY2BGG/Fli+YUokz1xnNT7LdoH1Fc0A68tE+jcpgCeGeIN4oETD9zWQp1kp17+8N0R/Ls1jKgxMjoGjKm5/G4QszN+aXdKeArGr3aOCNOh4iFPj8+2Z5jRcMA/6I3OIQqC7XCCNp/mhuWPUi3Md4H+Ojph4niA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=PrkwJQCm5yQe5FyF13Tnae+42pnSEpPl8OiyUyokfeg=;
- b=necOOTwXQKBE97vARkes4RUWk++mNAjKljwhwl8LJghP7/GajbuhaXTPkKLPhdaaqmXPv5uZHVCjbwdY4FwsaaOcUWg/569v69U6ftzo/NxEOy4U2ha6gyvbFaLQnq2jn74eYbvm1EhyFfh6lAmcpvtJY0evdI08BzMQehhgT5Cga65YpPsbilAdljB81e60m3SSTFeouBF0mSt3RKRnI20Yaj/VGtv0UjJd9V04UETaNdqUDLp9D60lmF4BJfXX2tsl+gvlzvCCFOekbX+l6y62bgerzoe53aiPIJnTUJiDDKg4fE8TZtJpAc+hahW6wh+9aos/3r0RqRy31zipPg==
+ bh=fTfo7bhyjy1TJ+BW4glmA3AYCMfjpMEFUA8SvRVG2rU=;
+ b=dSLVUr4MCaRPRSvIET1pbdjxJNLomb3M1t+if3Q1u4IPig3SlAP5KMYutWzhaQCRnKkBw6BAX0s71l8CFayqIjY/jUf5ddPKeSiuiQA1Wtr3DuBBh5HoPWcwMQ9X1Ki6lYDYUUe0a3uTrNl9779fw/XSnvHexItdRJr8ALbnuPfvSpnLi3R9HJmn/Gf9cFLIQg/jSElPkQ4pV+AQlz1rG0yrsScZnLj3gwnBqOcvw3bss2n+MzMD1DRXzkEQkB5jN3BBKAhilt9hQukbQR52PNTYjY+RjjJNxa19s0cRlmj7ekvttkBbsBkwC8sA/yn6sK/qUi0zKGsJMFm0FZOWiw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
  header.d=arm.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=PrkwJQCm5yQe5FyF13Tnae+42pnSEpPl8OiyUyokfeg=;
- b=hGq3QsHJEZxFOFsHgMhiYT/dyHweOWLmaLmOo5opLNMEvA46crXqjENZ5Q1sIkJ44eADUhJtr6kBKyhNX8/BB9MUpyDaQXfYXfbf+mxjvrFa1dx+6znVK/gbrLLtrOEOjWeLtX9cIgLjVhzIpbynpBAC34yncZlS/vV7DlxFNVc=
+ bh=fTfo7bhyjy1TJ+BW4glmA3AYCMfjpMEFUA8SvRVG2rU=;
+ b=StKxfA/zjQyeviYkYcwt5re2S6123YW8pAyvUWMwCHlhnJcZrFgQB4a7MC/UIpzsrwFSTdcev809QkY2zdnoobMo1huo1+9TRwgxxBpITM6+8EOUQzd6Bd8Yj/mEp6M/cDT7N22tKVv5qjE5fRNR9LqypHu39gudZ+0gaAPqKIo=
 Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
  signed) header.d=none;dmarc=none action=none header.from=arm.com;
 Received: from MMZPR08MB669593.eurprd08.prod.outlook.com (2603:10a6:190:53::6)
- by MA9PR08MB241936.eurprd08.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 16:07:31 +0000
+ by DU2PR08MB10087.eurprd08.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 16:07:41 +0000
 Received: from MMZPR08MB669593.eurprd08.prod.outlook.com
  ([fe80::f3ef:efa8:e69:8b28]) by MMZPR08MB669593.eurprd08.prod.outlook.com
  ([fe80::f3ef:efa8:e69:8b28%7]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
- 16:07:31 +0000
+ 16:07:41 +0000
 From: Karunika Choo <karunika.choo@arm.com>
 To: dri-devel@lists.freedesktop.org
 Cc: nd@arm.com,
@@ -133,16 +133,16 @@ Cc: nd@arm.com,
 	Thomas Zimmermann <tzimmermann@suse.de>,
 	David Airlie <airlied@gmail.com>,
 	Simona Vetter <simona@ffwll.ch>
-Subject: [PATCH v1 08/13] drm/panthor: Generalize partition mask parsing and fix AW defaults
-Date: Fri, 11 Dec 2026 16:06:30 +0000
-Message-ID: <20261211160642.652431-9-karunika.choo@arm.com>
+Subject: [PATCH v1 11/13] drm/panthor: Add runtime arbitration assignment helpers
+Date: Fri, 11 Dec 2026 16:06:33 +0000
+Message-ID: <20261211160642.652431-12-karunika.choo@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261211160642.652431-1-karunika.choo@arm.com>
 References: <20261211160642.652431-1-karunika.choo@arm.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: LO3P265CA0012.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:bb::17) To MMZPR08MB669593.eurprd08.prod.outlook.com
+X-ClientProxiedBy: PA7P264CA0184.FRAP264.PROD.OUTLOOK.COM
+ (2603:10a6:102:376::10) To MMZPR08MB669593.eurprd08.prod.outlook.com
  (2603:10a6:190:53::6)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -154,299 +154,480 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-TrafficTypeDiagnostic:
-	MMZPR08MB669593:EE_|MA9PR08MB241936:EE_|DU2PEPF00028D12:EE_|PAXPR08MB6334:EE_
-client-request-id: dd29aa17-2354-4f0f-b387-589f5178120a
-request-id: ee289c22-9ce1-4051-ae03-08df57a0dc71
-X-MS-Office365-Filtering-Correlation-Id: 7e601b9a-ff18-42dd-d67a-08df57a0efae
+	MMZPR08MB669593:EE_|DU2PR08MB10087:EE_|DB1PEPF000509E4:EE_|AMDPR08MB11507:EE_
+client-request-id: bf0b2069-ce7e-496e-9dcc-06ab6ed504a8
+request-id: b27e376f-563d-48ca-f390-08df57a0e1fe
+X-MS-Office365-Filtering-Correlation-Id: 37e6abf5-b70a-46fa-9097-08df57a0f714
 X-LD-Processed: f34e5979-57d9-4aaa-ad4d-b122a662184d,ExtAddr,ExtAddr
 x-checkrecipientrouted: true
 NoDisclaimer: true
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam-Untrusted:
- BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|11063799006|6133799003|18002099003|22082099003|261102123227099003|56012099006|261022075727099003|261026121527099003|10067099003|261021121427099003|261009223027099003|261021123027099003;
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|22082099003|18002099003|10067099003|261028144727099003|261026121527099003|261022075727099003|261021121427099003|261102123227099003|261021123027099003|261009223027099003|261009221227099003|261026140227099003|261022105027099003|11063799006|56012099006|6133799003|3023799007;
 X-Microsoft-Antispam-Message-Info-Original:
- iAWCYAvnlTX5km2nChT4R7MMCgbUoZ6tgqgk4Dv3KJPy2fEBfpWtnyf1goTMItgUepAwcSqaD09uUCfwUV5H/aXV+hFG9WVT638xkv0N7j1i1LX9x1oFP1WTEse2zcExz0tkb4sPqgYSjHB/dYpJt/fgzY2G6AVF1O2mHbt7Lril8bdkbP75BiG7tH4dFqwqcOtJnvw2PppzNPXZN50ZOyvX5pyem2sNj0Yyl3Kc3OvpTVh1aO8kmLaFi34rk5RSLnEbSSeetwGQav5cIMcjfuqZzmE0CRA4WXJD3EZw0yDC/rKYsghIVKTR7U4/khOFYtsUAbwpgMspw6iR+bhl8uPXQaB41xxrqye6Abr2x6ty57ZkBzHQikyjjMDT1Dq/kZjkq++7BSdLUyP7j0UInkIQt4MhhNoNPlMSFrjgKuVj5GhUZY3IDtFij1W7+BNkNdxI/8c6BI8MvyywlkSZBBrhbXSkfC9E+9zFp2oQooTrJlnRb44qwR5XM64kOhkXDr8zrjBE4T5Py5Ws5XpQSU+s5gtisaBCdzbkrf5MDgAJRY0uMyNFTy7oo7K5bsH0nvjwE/d9Mza0pfBjV59woxzky9nDOUd/vbUPAed08bEmH9xVdfTTCHS5J9HzurPIvJ2IY4R7ryN0D2JAvf9hmQlUUExTOQ50a3yKXkXvlMA=
+ OKit9pTIi1BbJxv3Qq9Hrx7K1/xZoPcNcR3H5lV48e4UapFbYXpCjV8OFMB1DB955qD0MQUGHB5u5JPfNxLYVb9EHqMAj61zVnC8YkOtJlQrgDbYuJCMsDpZeeoZid+ZdMivAb+6h5jATrL0JP/P8X/v5sV9ci8kvqzxKrACSG8j878z+nQGRrE122kcAgL/cG3j/T6DrkvI0EQsFG2OZDHH7FtYwKFcOhij+mKJkvJHZvFmNOZe92FKDiB93yE53oFGiImqtzR5i6Db/1H0c6oDJ3XNxx9krZ7mUnLhBDLWRuTb+y3CjrurGsRuIvtRnUBbL0akxKpzWQRRsNi2sYc5J+465WUjqJ+pMuj13Rnb0laCg7LH3cl3tEQ3vnExYRadq//lUYVbX4M41UPgQ0BP8npsrVxtMotjPRO2J1yUMzk0+TbJteRU703q887ivTRFwOPkd6/Js/NKHw5zoOOz6eAkhrVSrrk4B3t1f1MJ25Blz0bZRlwGB7wJJJQW9ZvXJecC+HAfExaWOdKZbyxSsIcDHS6fS3cWL87nYjbv7s9Y+7uW874Yy0ZxTimdyTYzsZy1UqYSXVaiab1Q8Lf+7jm+TVrEfHYWoE/2uGMUTvb6ND5MU+2ZwZtSVD96+xygzs7elu7shm9TufhKWGKcpE6uIWK7NzFM2oJ+ZXY=
 X-Forefront-Antispam-Report-Untrusted:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(11063799006)(6133799003)(18002099003)(22082099003)(261102123227099003)(56012099006)(261022075727099003)(261026121527099003)(10067099003)(261021121427099003)(261009223027099003)(261021123027099003);DIR:OUT;SFP:1101;
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(261028144727099003)(261026121527099003)(261022075727099003)(261021121427099003)(261102123227099003)(261021123027099003)(261009223027099003)(261009221227099003)(261026140227099003)(261022105027099003)(11063799006)(56012099006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
 X-Exchange-RoutingPolicyChecked:
- KX3JW/cwwcq6K/KGvUdIWEFpBKra8cXXeVpOmvstERL4Av8b5oBTaRVb+FPTd/XRJTKBv9m7DV1PrtJAl5QN8wv/fqmooJmmnfTHgAmMPYHTxx1amGYvOQabq1Grm4AZV09RQKbx58/e2fRF7fI14yeqcK/9W5Y/BzC8LzzQoBiN2+CR+nE3Ra9Rn2DIbxPAJ5JCvkSg3Qc1sFoo7PtFp159HCC1Lim82XRA3n6yXRzV+2O6lAh/J5k1UT9x2LrQj3b6me7WASOhuqtS8peQ4AOpYiFbUkBxiAhVhPIPwBHQ82XhC8iqrrAXgzMBuKmV1xr3WIn/k/GD2PUBWV8v4g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MA9PR08MB241936
+ SuFWnJ2lRqRlatYJECJBnAiB3wjxxxzP+djUceHm6mDErvjWSeAa7Uv6PfHchswge4qt4JU+1a3CI/EIkp2ZN2cmAeOQqmJMZ5WmTy/lWx3ItqBtpg28Q0HjHsM3tW8+YfTepYj8Vr9WMqqYNr9QJCGhj4ecOEG4CfQSAWl4MicPFC2UBKyhrPdcW7cMsJsfOCfGFip/0FI4M1Af3/0TasqNOwtzA9/56C+zm9OHQjddrIYMaMpAF0SHrSramGE3zk2QejSEsZM4lMYoDSMQ0Xgh5s1XNz1cCsK2otS5WgmGpOTEzQPHBgzICMLtpo9lDUv+0rX/pU1o7x7ZjkU0eQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR08MB10087
 X-EOPAttributedMessage: 0
 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
- DU2PEPF00028D12.eurprd03.prod.outlook.com
+ DB1PEPF000509E4.eurprd03.prod.outlook.com
 X-MS-PublicTrafficType: Email
 X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	ee289c22-9ce1-4051-ae03-08df57a0dc71
+	b27e376f-563d-48ca-f390-08df57a0e1fe
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|35042699022|36860700016|23010399003|376014|1800799024|14060799003|82310400026|10067099003|56012099006|261021123027099003|261022075727099003|261009223027099003|261102123227099003|261026121527099003|261021121427099003|18002099003|22082099003|11063799006|6133799003;
+	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|14060799003|82310400026|376014|35042699022|22082099003|18002099003|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261021123027099003|261021121427099003|261022075727099003|261022105027099003|261102123227099003|261009223027099003|261009221227099003|6133799003|11063799006|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	zYIh69IE6/YPOjcsUBaYSK0z2u3WJi15nJzRXFrldUGGxddUOg5Z9SqgBkIFJay29r1aPTUs/X9msKco29xr1C0A3+QK7Js0a5bRn/bXXdC/OBVtgM8Nh8p4XqWhHlVsOHmo0f7yWAz1Dt4SxsjLyoBwB0/Vepv1FPRQO1x7n6ot99GIvddGzjR5s4d42hNHRoXdr/1EIv26qDMHtDZlcHTS+zG+4iOOAmsDVKI2HyJfxmtTpUSi7DgDjrbzN7x9LwvU05mYyws9GJ0rZf8rZcAhd6WlYqHhA3Cj3JUy3HL8dsO5oxt4e9bkr3XPDuze3LZ9hUPT/Xb0KCtbi+CvYOpRiFjk/I/RlPPD+P8gVNCCOiZvumvWnvmVsO79GwqYbZzHezbEeaCWfrX0Xo4hdKy90VKwD7kqvcB9hu2qKR1v8AMDua8x+VV0OgdtGS0Tt8Cf0dx0DNsW8NeezLYg7TWDN4CvjERp9qylMFqIJ7HP8JkTnkqpGgCCUM+ekqCQc7QAk2IqfTZNU+ubLxhZINopl7iO6EnqDcAaCtNtLZcn6lXiEe8Tr7cVpCzxmuiZKHkttOllLovxxxqIo/I6NMmPxsOMQSNvs5nm2Gc4Q1JF357Md6Jrz3w0TqGBNxZdIfNxbOUvpmnpcl5H5NJhp1Qf/z37PKBtURIpIYf84J7Q82S/p14zuoJ3/b2vmO4HiCFWAWhLyNi6QqxiivfuKg==
+	sD25B+UIKVvD4k3uhdIdBUMzkfKYBVdDvlLi9NDFeUs5WqAmT5C+veaco8vHk7CiF1hrOqmRGeu0P+eBcRMy1IAuvyTUDY+8lNE1jxjioh5CALDPl13nHMvL0b7Ey1CdssfdmXgIrChJG1j65yAlvGBY33NxgKSR7AnW2oUp8ZY6TWm/b8LfstZ5Lsu9v0L5A1+smhoBGMIJABRyNWGHfTOLT9sKWv739D8W18CpeQFkODNBnbK9p3YGAlU//zV+CpWG6+k1IuW0ZJNnfKS+UL/zK2B9dCncddWOYSVbse/tL3cCEfCl3HRQjmKcPPpn5x9XkQPQRaHsu5HqejVBiAaMK4TrvAfRnFnoJmksNVvspQosXZR/lVRsrmnHv+BYRmYSwFtzPuRdFfKSUyEhdBsGoEUc62boBy/9NOESYf7xKKrku+XYiVqEY+nAQ7uiod9UA4RNw3dCwAizkfdaJ1+ErdPiR/+8zQcHrRAwlBsXFfp2a6qJi8Q6f9GTZ/w4N85Y5pGWnA5J8lbBSU4XbOcg02zdBL/6KTFPCAgjc2phd/nH49Sg75b6tp1ks0VLbuYsdULU2QMZNX8ibjmIzzNkHlPbUOOmK+m/ABgnMrPpnj9Kk2EXbtpoPr88jPyiOTN+FeTwcJVvMkPwhK4K1ttSzLbtC/rK43Vcb4V9qhm1Mx2IL09sayqKDvXc7lPLZGOvHkwBTCqZFNO+Ro5lbw==
 X-Forefront-Antispam-Report:
-	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(35042699022)(36860700016)(23010399003)(376014)(1800799024)(14060799003)(82310400026)(10067099003)(56012099006)(261021123027099003)(261022075727099003)(261009223027099003)(261102123227099003)(261026121527099003)(261021121427099003)(18002099003)(22082099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(14060799003)(82310400026)(376014)(35042699022)(22082099003)(18002099003)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261021123027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261102123227099003)(261009223027099003)(261009221227099003)(6133799003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	GuimbboS7khffRZ/Ho//H34+MVvMp7Jk2p8MHdDcEN5Ay+wVEE5O38QeOZjAc2ZBzdevf71p20js8hZ8gQPIHQd2tMwtfD+qATkOCrsnuk27KGL4gkwwBm6mZK/tVZ9EzoZfXTpgqqndBNZ82eve2qwDFuPOgP65ZLztSxmaUNf3gg43kJITQMwAgZt4jM3ejmuSbvlqe9xRNLpL2nhaA7ZLzezWxTmhEGagvWPjKjK4uLlwPXYmfoh8GJLgvEfQ8UW8Cacg7RTbTfuA5BBj4dBYsHASac2/hXcUAVyZCAeOx0NYnTE7dnOuxolBFk9PcP/2mjKfhxMOQe7FkAwU52GnyCE+7nNL3fGUe91uL590i2wr7TYxd+RMARGw15wRINEeXsQe1rwj+t/VKEVBtdw8Z+0dcNIRftYXuhZo8Niq62hKF/3xsVOBcH5Yvn/e
+	UT6BvlQZR4s7FCSi9jpia8X6AkoqQui7A5hri7gbHvSgiYDU5KnjAl8BHb59o70YJ/gkKpUaKoZdF7Vk6nPnAAMGpXznRFxiCykEJxz7wkyr+Mc7yirMxfSR4Xkm9c24lI/I1glIqROC6TS2jqUbKUiBtHdLUmd6XysUeCi5w4dskpWSH+OxgDwCiqTZk4yXDq1OFa+i6CjE4c4tmNwTlO4/husuW0boXWZaOezTnP5YZrEYF1M4YQU4zPoGWxdl7mYm1xFi57oHUASufzJRVxXC+S1ABIzDARuZIUnNDcmld//UAiKIbm3d1T4tNW+F7CnAn+l4cbzB4mo1I08QW5b6Mm+vNdCIrTrI4DtOvoCyZdMGq+H9YQ5tgrNxW6e2p3M5UchRZg7oEnQCUxI8iwza0rGSbuTNaIHEI9t57yuoZpVkhUpnbwK2gfOteRbi
 X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 16:08:03.6393
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 16:08:16.0484
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7e601b9a-ff18-42dd-d67a-08df57a0efae
+X-MS-Exchange-CrossTenant-Network-Message-Id: 37e6abf5-b70a-46fa-9097-08df57a0f714
 X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	DU2PEPF00028D12.eurprd03.prod.outlook.com
+	DB1PEPF000509E4.eurprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR08MB6334
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMDPR08MB11507
 
-Extract a helper to read a u32 mask from each configuration node
-referenced by arm,partition-assignments. Index the masks by partition
-control ID and check for out-of-range bits and overlap across
-partitions. This lets slice assignments reuse the access-window parser.
+Add helpers used to change access-window and slice assignments at
+runtime.
 
-Apply each partition's access-window mask in a separate helper and
-check that the selected windows belong to its resource group. On
-non-partitioning GPUs, give PC0 all access windows in its resource
-group when arm,access-window-mask is absent or zero. On partitioning
-GPUs, leave the partition's assignment empty in that case.
+Stop the affected scheduler while configuration changes are applied,
+validate ownership and resource-group constraints, remove stale queued
+requests for unassigned access windows, and replay pending requests
+when an access window is assigned again.
 
 Signed-off-by: Karunika Choo <karunika.choo@arm.com>
 ---
- .../arbitration/panthor_arbitration_drv.c     | 128 +++++++++++-------
- .../arbitration/panthor_resource_group.c      |   5 +
- .../arbitration/panthor_resource_group.h      |   3 +
- 3 files changed, 89 insertions(+), 47 deletions(-)
+ .../panthor/arbitration/panthor_arbitration.h |   8 +
+ .../arbitration/panthor_arbitration_drv.c     | 269 +++++++++++++++++-
+ .../arbitration/panthor_arbitration_sched.c   |  34 +++
+ .../arbitration/panthor_arbitration_sched.h   |   5 +
+ 4 files changed, 315 insertions(+), 1 deletion(-)
 
+diff --git a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration.h b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration.h
+index f32ec6691cb3..f45b51d8b56e 100644
+--- a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration.h
++++ b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration.h
+@@ -9,6 +9,7 @@
+ #include <linux/fwnode.h>
+ #include <linux/types.h>
+ #include <linux/spinlock.h>
++#include <linux/mutex.h>
+ 
+ struct device;
+ struct panthor_arbitration_sched;
+@@ -48,6 +49,9 @@ struct panthor_arbitration {
+ 	/** @dt_info: Properties parsed from the device tree */
+ 	struct panthor_arbitration_dt_info dt_info;
+ 
++	/** @assignment_op_lock: Protects assignment operations */
++	struct mutex assignment_op_lock;
++
+ 	/** @assignment_lock: Protects assignments */
+ 	spinlock_t assignment_lock;
+ 
+@@ -77,4 +81,8 @@ int panthor_arbitration_on_close(struct panthor_arbitration *adev, u8 sched_id);
+ int panthor_arbitration_notify_yield_idle(struct panthor_arbitration *adev, u8 sched_id);
+ int panthor_arbitration_notify_err(struct panthor_arbitration *adev, u8 aw_id);
+ 
++u32 panthor_arbitration_aw_assign_get(struct panthor_arbitration *adev, u8 pc_id);
++int panthor_arbitration_aw_assign_set(struct panthor_arbitration *adev, u8 pc_id, u32 mask);
++int panthor_arbitration_slice_assign_set(struct panthor_arbitration *adev, u8 pc_id, u8 mask);
++
+ #endif
 diff --git a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_drv.c b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_drv.c
-index 67610b41bd60..26d47de9ae0b 100644
+index 8c598825888b..fa3e5955d1ef 100644
 --- a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_drv.c
 +++ b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_drv.c
-@@ -12,6 +12,7 @@
- #include <linux/of_address.h>
- #include <linux/of.h>
- 
-+#include "panthor_am_discover.h"
- #include "panthor_arbitration.h"
- #include "panthor_arbitration_sched.h"
- #include "panthor_partition_control.h"
-@@ -97,9 +98,11 @@ static u32 arbitration_get_sched_aw_mask(struct panthor_arbitration *adev,
+@@ -99,6 +99,20 @@ static u32 arbitration_get_sched_aw_mask(struct panthor_arbitration *adev,
  	return aw_mask;
  }
  
--static int arbitration_dt_parse_assigned_aw(struct panthor_arbitration *adev)
-+static int arbitration_dt_parse_pc_u32_masks(struct panthor_arbitration *adev,
-+					     const char *prop_name,
-+					     u32 *arr_ptr, int max)
- {
--	struct panthor_arbitration_dt_info *dt_info = &adev->dt_info;
-+	const u32 max_prop_mask = GENMASK(max - 1, 0);
- 	struct device *dev = adev->dev;
- 	u32 seen_mask = 0;
- 	u8 seen_partitions = 0;
-@@ -138,6 +141,7 @@ static int arbitration_dt_parse_assigned_aw(struct panthor_arbitration *adev)
- 					     DT_ASSIGNMENTS);
- 
- 		pc_id = ref.args[0];
++static u32 arbitration_get_assigned_aw_mask(struct panthor_arbitration *adev)
++{
++	u32 aw_mask = 0;
 +
- 		if (pc_id >= AM_ARB_MAX_PC_COUNT)
- 			return dev_err_probe(dev, -ERANGE,
- 					     "partition %u >= %u not supported",
-@@ -150,33 +154,44 @@ static int arbitration_dt_parse_assigned_aw(struct panthor_arbitration *adev)
++	lockdep_assert_held(&adev->assignment_lock);
++
++	for (int i = 0; i < AM_ARB_MAX_AW_COUNT; i++) {
++		if (adev->aw_sched_map[i] != -1)
++			aw_mask |= BIT(i);
++	}
++
++	return aw_mask;
++}
++
+ static int arbitration_dt_parse_pc_u32_masks(struct panthor_arbitration *adev,
+ 					     const char *prop_name,
+ 					     u32 *arr_ptr, int max)
+@@ -255,11 +269,24 @@ static int arbitration_sched_try_start(struct panthor_arbitration *adev, u8 sche
+ 	return panthor_arbitration_sched_start(sched);
+ }
  
- 		seen_partitions |= BIT(pc_id);
++static void arbitration_store_pending_requests(struct panthor_arbitration *adev, u32 mask)
++{
++	unsigned long aw_mask = mask;
++	u8 aw_id;
++
++	lockdep_assert_held(&adev->assignment_op_lock);
++
++	for_each_set_bit(aw_id, &aw_mask, AM_ARB_MAX_AW_COUNT)
++		set_bit(aw_id, adev->pending_aw_request_mask);
++}
++
+ static void arbitration_retry_pending_requests(struct panthor_arbitration *adev, u32 mask)
+ {
+ 	unsigned long aw_mask = mask;
+ 	u8 aw_id;
  
--		if (!fwnode_property_present(ref.fwnode, DT_ASSIGNED_AW))
-+		if (!fwnode_property_present(config, prop_name))
- 			continue;
++	lockdep_assert_held(&adev->assignment_op_lock);
++
+ 	for_each_set_bit(aw_id, &aw_mask, AM_ARB_MAX_AW_COUNT) {
+ 		int ret;
  
--		ret = fwnode_property_read_u32(ref.fwnode, DT_ASSIGNED_AW,
--					       &dt_info->default_aw_masks[pc_id]);
-+		ret = fwnode_property_read_u32(config, prop_name,
-+					       &arr_ptr[pc_id]);
- 		if (ret)
- 			return dev_err_probe(dev, ret, "Malformed %s",
- 					     DT_ASSIGNED_AW);
+@@ -417,11 +444,250 @@ static int arbitration_resource_init(struct panthor_arbitration *adev)
+ 			return ret;
  	}
  
- 	for (int i = 0; i < AM_ARB_MAX_PC_COUNT; i++) {
--		u32 aw_mask = dt_info->default_aw_masks[i];
-+		u32 mask = arr_ptr[i];
- 
--		if (aw_mask & ~GENMASK(AM_ARB_MAX_AW_COUNT - 1, 0))
--			return dev_err_probe(dev, -EINVAL, "%s[%d] entry exceeds max AW count",
--					     DT_ASSIGNED_AW, i);
-+		if (mask & ~max_prop_mask)
-+			return dev_err_probe(
-+				dev, -EINVAL,
-+				"%s[%d] entry (0x%x) exceeds max mask (0x%x)",
-+				prop_name, i, mask, max_prop_mask);
- 
--		if (aw_mask & seen_mask)
-+		if (mask & seen_mask)
- 			return dev_err_probe(dev, -EINVAL, "%s entries overlap",
--					     DT_ASSIGNED_AW);
-+					     prop_name);
- 
--		seen_mask |= aw_mask;
-+		seen_mask |= mask;
- 	}
+-	arbitration_retry_pending_requests(adev, AM_ARB_MAX_AW_MASK);
++	scoped_guard(mutex, &adev->assignment_op_lock)
++		arbitration_retry_pending_requests(adev, AM_ARB_MAX_AW_MASK);
  
  	return 0;
  }
  
-+static int arbitration_dt_parse_assigned_aw(struct panthor_arbitration *adev)
++static int arbitration_aw_assign_set(struct panthor_arbitration *adev, u8 pc_id, u32 mask)
 +{
-+	struct panthor_arbitration_dt_info *dt_info = &adev->dt_info;
++	struct panthor_arbitration_sched *sched = adev->sched[pc_id];
++	u32 needs_unassign_mask;
++	u32 assigned_mask;
++	u32 current_mask;
++	u32 pending_mask;
++	u32 add_mask;
++	u32 del_mask;
++	int ret;
 +
-+	return arbitration_dt_parse_pc_u32_masks(adev, DT_ASSIGNED_AW,
-+						 dt_info->default_aw_masks,
-+						 AM_ARB_MAX_AW_COUNT);
-+}
-+
- static int arbitration_dt_parse_properties(struct panthor_arbitration *adev)
- {
- 	return arbitration_dt_parse_assigned_aw(adev);
-@@ -220,13 +235,60 @@ static void arbitration_retry_pending_requests(struct panthor_arbitration *adev,
- 	}
- }
- 
--static int arbitration_resource_init(struct panthor_arbitration *adev)
-+static int arbitration_aw_assign_apply(struct panthor_arbitration *adev, u8 pc_id)
- {
-+	struct panthor_arbitration_dt_info *dt_info;
-+	struct panthor_resource_group *rg;
-+	struct panthor_am_info *am_info;
- 	struct device *dev = adev->dev;
--	struct panthor_arbitration_dt_info *dt_info = &adev->dt_info;
--	u8 seen_pc_mask = 0;
-+	unsigned long pc_aw_mask;
-+	u32 rg_aw_mask;
-+	int rg_idx;
-+	u8 aw_id;
-+
-+	rg_idx = adev->pc_rg_map[pc_id];
-+	dt_info = &adev->dt_info;
-+
-+	if (rg_idx < 0)
-+		return 0;
-+
-+	rg = adev->rg[rg_idx];
-+	am_info = panthor_resource_group_get_am_info(rg);
-+
-+	if (!adev->pc[pc_id] || !adev->sched[pc_id] || !rg)
-+		return 0;
-+
-+	rg_aw_mask = panthor_resource_group_get_am_aw_mask(rg);
-+
-+	if (!panthor_am_has_partitioning(am_info) && pc_id == 0) {
-+		/*
-+		 * For non-partitioning GPUs, if arm,access-window-mask is
-+		 * absent or set to 0, assign AWs to PC0 by default.
-+		 */
-+		if (!dt_info->default_aw_masks[pc_id])
-+			dt_info->default_aw_masks[pc_id] = rg_aw_mask;
-+	}
-+
-+	pc_aw_mask = dt_info->default_aw_masks[pc_id];
-+
-+	if (pc_aw_mask & ~rg_aw_mask)
-+		return dev_err_probe(
-+			dev, -EINVAL,
-+			"%s[%d] (0x%lx) must be a subset of AWs assigned to the resource group 0x%x",
-+			DT_ASSIGNED_AW, pc_id, pc_aw_mask, rg_aw_mask);
++	lockdep_assert_held(&adev->assignment_op_lock);
 +
 +	scoped_guard(spinlock_irqsave, &adev->assignment_lock) {
-+		for_each_set_bit(aw_id, &pc_aw_mask, AM_ARB_MAX_AW_COUNT)
-+			adev->aw_sched_map[aw_id] = pc_id;
++		assigned_mask = arbitration_get_assigned_aw_mask(adev);
++		current_mask = arbitration_get_sched_aw_mask(adev, pc_id);
++	}
++	needs_unassign_mask = (assigned_mask & mask) & ~current_mask;
++
++	if (needs_unassign_mask) {
++		dev_err(adev->dev,
++			"pc%u: AW (0x%x) must be unassigned for assignment",
++			pc_id, needs_unassign_mask);
++		return -EINVAL;
 +	}
 +
-+	return 0;
++	add_mask = mask & ~current_mask;
++	del_mask = current_mask & ~mask;
++
++	if (add_mask == 0 && del_mask == 0)
++		return 0;
++
++	panthor_arbitration_sched_disable_set(sched, ARB_SCHED_DISABLE_CONFIG);
++	ret = panthor_arbitration_sched_stop(sched);
++	if (ret)
++		goto out;
++
++	scoped_guard(spinlock_irqsave, &adev->assignment_lock) {
++		for (int i = 0; i < AM_ARB_MAX_AW_COUNT; i++) {
++			if (BIT(i) & del_mask)
++				adev->aw_sched_map[i] = -1;
++
++			if (BIT(i) & add_mask)
++				adev->aw_sched_map[i] = pc_id;
++		}
++	}
++
++	/* Store pending requests for removed AWs */
++	pending_mask = panthor_arbitration_sched_remove_requests(sched, del_mask);
++	arbitration_store_pending_requests(adev, pending_mask);
++
++	/* Replay pending requests for added AWs */
++	arbitration_retry_pending_requests(adev, add_mask);
++
++out:
++	panthor_arbitration_sched_disable_clear(sched, ARB_SCHED_DISABLE_CONFIG);
++
++	return ret;
 +}
- 
--	/* Unpack PC to RG assignments.*/
-+static int arbitration_resource_init(struct panthor_arbitration *adev)
++
++int panthor_arbitration_aw_assign_set(struct panthor_arbitration *adev, u8 pc_id, u32 mask)
 +{
-+	u8 seen_pc_mask = 0;
-+	/* Unpack PC to RG assignments */
- 	for (int i = 0; i < AM_ARB_MAX_RG_COUNT; i++) {
- 		struct panthor_resource_group *rg = adev->rg[i];
- 		unsigned long pc_mask;
-@@ -250,40 +312,12 @@ static int arbitration_resource_init(struct panthor_arbitration *adev)
- 		}
- 	}
- 
--	/*
--	 * If arm,access-window-mask is not defined or set to 0, assign AWs to
--	 * PC0 by default.
--	 */
--	if (!dt_info->default_aw_masks[0])
--		dt_info->default_aw_masks[0] = AM_ARB_MAX_AW_MASK;
--
- 	for (int i = 0; i < AM_ARB_MAX_PC_COUNT; i++) {
--		unsigned long pc_aw_mask = dt_info->default_aw_masks[i];
--		struct panthor_resource_group *rg;
--		int rg_idx = adev->pc_rg_map[i];
--		u32 rg_aw_mask;
--		u8 aw_id;
- 		int ret;
- 
--		if (rg_idx < 0)
--			continue;
--
--		rg = adev->rg[rg_idx];
--
--		if (!adev->pc[i] || !adev->sched[i] || !rg)
--			continue;
--
--		rg_aw_mask = panthor_resource_group_get_am_aw_mask(rg);
--		if (pc_aw_mask & ~rg_aw_mask)
--			return dev_err_probe(
--				dev, -EINVAL,
--				"%s[%d] (0x%lx) must be a subset of AWs assigned to the resource group 0x%x",
--				DT_ASSIGNED_AW, i, pc_aw_mask, rg_aw_mask);
--
--		scoped_guard(spinlock_irqsave, &adev->assignment_lock) {
--			for_each_set_bit(aw_id, &pc_aw_mask, AM_ARB_MAX_AW_COUNT)
--				adev->aw_sched_map[aw_id] = i;
--		}
-+		ret = arbitration_aw_assign_apply(adev, i);
-+		if (ret)
-+			return ret;
- 
- 		ret = arbitration_sched_try_start(adev, i);
- 		if (ret)
-diff --git a/drivers/gpu/drm/panthor/arbitration/panthor_resource_group.c b/drivers/gpu/drm/panthor/arbitration/panthor_resource_group.c
-index cb16663f9e19..a037f1b523e7 100644
---- a/drivers/gpu/drm/panthor/arbitration/panthor_resource_group.c
-+++ b/drivers/gpu/drm/panthor/arbitration/panthor_resource_group.c
-@@ -444,3 +444,8 @@ u32 panthor_resource_group_get_am_aw_mask(struct panthor_resource_group *rg)
++	struct panthor_resource_group *rg;
++	u32 rg_aw_mask;
++	u32 bad_aw_mask;
++	int ret = 0;
++	int ret2;
++
++	if (pc_id >= AM_ARB_MAX_PC_COUNT || !adev->sched[pc_id] || !adev->pc[pc_id]) {
++		dev_err(adev->dev, "Invalid partition id %u", pc_id);
++		return -EINVAL;
++	}
++
++	if (mask & ~GENMASK(AM_ARB_MAX_AW_COUNT - 1, 0)) {
++		dev_err(adev->dev, "Mask (0x%x) exceeds supported AW count",
++			mask);
++		return -EINVAL;
++	}
++
++	rg = adev->rg[adev->pc_rg_map[pc_id]];
++	if (!rg) {
++		dev_err(adev->dev, "rg%u unexpectedly not initialized for pc%u",
++			adev->pc_rg_map[pc_id], pc_id);
++		return -EINVAL;
++	}
++
++	rg_aw_mask = panthor_resource_group_get_am_aw_mask(rg);
++	bad_aw_mask = mask & ~rg_aw_mask;
++	if (bad_aw_mask) {
++		dev_err(adev->dev, "AW (0x%x) not in resource group (0x%x)",
++			bad_aw_mask, rg_aw_mask);
++		return -EINVAL;
++	}
++
++	ret = pm_runtime_resume_and_get(adev->dev);
++	if (ret)
++		return ret;
++
++	scoped_guard(mutex, &adev->assignment_op_lock) {
++		ret = arbitration_aw_assign_set(adev, pc_id, mask);
++
++		/* Always try to start the scheduler even on failure */
++		ret2 = arbitration_sched_try_start(adev, pc_id);
++		if (!ret)
++			ret = ret2;
++	}
++
++	pm_runtime_put_autosuspend(adev->dev);
++	return ret;
++}
++
++u32 panthor_arbitration_aw_assign_get(struct panthor_arbitration *adev, u8 pc_id)
++{
++	scoped_guard(spinlock_irqsave, &adev->assignment_lock)
++		return arbitration_get_sched_aw_mask(adev, pc_id);
++}
++
++static u8 arbitration_get_slices_assigned_to_pc(struct panthor_arbitration *adev)
++{
++	u8 mask = 0;
++
++	for (int i = 0; i < AM_ARB_MAX_PC_COUNT; i++) {
++		u8 slice_mask = 0;
++
++		if (!adev->pc[i])
++			continue;
++
++		slice_mask = panthor_partition_control_get_assigned_slices(adev->pc[i]);
++
++		mask |= slice_mask;
++	}
++
++	return mask;
++}
++
++static int arbitration_slice_assign_set(struct panthor_arbitration *adev, u8 pc_id, u8 mask)
++{
++	struct panthor_arbitration_sched *sched = adev->sched[pc_id];
++	struct panthor_partition_control *pc = adev->pc[pc_id];
++	u8 needs_unassign_mask;
++	u8 assigned_mask;
++	u8 current_mask;
++	int ret;
++
++	lockdep_assert_held(&adev->assignment_op_lock);
++
++	current_mask = panthor_partition_control_get_assigned_slices(pc);
++
++	/* Same mask. No-op */
++	if (mask == current_mask)
++		return 0;
++
++	assigned_mask = arbitration_get_slices_assigned_to_pc(adev);
++	needs_unassign_mask = (mask & assigned_mask) & ~current_mask;
++	if (needs_unassign_mask) {
++		dev_err(adev->dev,
++			"pc%u: Slice (0x%x) must be unassigned for assignment",
++			pc_id, needs_unassign_mask);
++		return -EINVAL;
++	}
++
++	panthor_arbitration_sched_disable_set(sched, ARB_SCHED_DISABLE_CONFIG);
++	ret = panthor_arbitration_sched_stop(sched);
++	if (ret)
++		goto out;
++
++	ret = panthor_partition_control_deallocate_partition(pc);
++	if (ret)
++		goto out;
++
++	/* We don't have a partition, we should block any scheduling */
++	panthor_arbitration_sched_disable_set(sched, ARB_SCHED_DISABLE_RESOURCE);
++
++	if (mask)
++		ret = panthor_partition_control_create_partition(pc, mask);
++
++out:
++	panthor_arbitration_sched_disable_clear(sched, ARB_SCHED_DISABLE_CONFIG);
++
++	return ret;
++}
++
++int panthor_arbitration_slice_assign_set(struct panthor_arbitration *adev, u8 pc_id, u8 mask)
++{
++	struct panthor_resource_group *rg;
++	u32 rg_slice_mask;
++	u32 bad_slice_mask;
++	int ret;
++	int ret2;
++
++	if (pc_id >= AM_ARB_MAX_PC_COUNT || !adev->sched[pc_id] || !adev->pc[pc_id]) {
++		dev_err(adev->dev, "Invalid scheduler id %u", pc_id);
++		return -EINVAL;
++	}
++
++	if (mask & ~GENMASK(AM_ARB_MAX_SLICE_COUNT - 1, 0)) {
++		dev_err(adev->dev, "Mask (0x%x) exceeds supported slice count",
++			mask);
++		return -EINVAL;
++	}
++
++	if (mask & (mask + (mask & (0u - mask)))) {
++		dev_err(adev->dev, "Mask (0x%x) cannot be sparse", mask);
++		return -EINVAL;
++	}
++
++	rg = adev->rg[adev->pc_rg_map[pc_id]];
++	if (!rg) {
++		dev_err(adev->dev, "rg%u unexpectedly not initialized for pc%u",
++			adev->pc_rg_map[pc_id], pc_id);
++		return -EINVAL;
++	}
++
++	rg_slice_mask = panthor_resource_group_get_am_slice_mask(rg);
++	bad_slice_mask = mask & ~rg_slice_mask;
++	if (bad_slice_mask) {
++		dev_err(adev->dev, "Slice (0x%x) not in resource group (0x%x)",
++			bad_slice_mask, rg_slice_mask);
++		return -EINVAL;
++	}
++
++	ret = pm_runtime_resume_and_get(adev->dev);
++	if (ret)
++		return ret;
++
++	scoped_guard(mutex, &adev->assignment_op_lock) {
++		ret = arbitration_slice_assign_set(adev, pc_id, mask);
++
++		/* Always try to start the scheduler even on failure */
++		ret2 = arbitration_sched_try_start(adev, pc_id);
++		if (!ret)
++			ret = ret2;
++	}
++
++	pm_runtime_put_autosuspend(adev->dev);
++	return ret;
++}
++
+ /* AW to Arbiter events */
+ int panthor_arbitration_on_request(struct panthor_arbitration *adev, u8 aw_id)
  {
- 	return rg->resource_info.am_aw_mask;
+@@ -522,6 +788,7 @@ static int panthor_arbitration_probe(struct platform_device *pdev)
+ 
+ 	adev->dev = dev;
+ 
++	mutex_init(&adev->assignment_op_lock);
+ 	spin_lock_init(&adev->assignment_lock);
+ 	for (int i = 0; i < AM_ARB_MAX_AW_COUNT; i++)
+ 		adev->aw_sched_map[i] = -1;
+diff --git a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_sched.c b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_sched.c
+index f137b73deaa3..8ad1de4b0d5c 100644
+--- a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_sched.c
++++ b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_sched.c
+@@ -178,6 +178,33 @@ static void arb_sched_queue_work(struct panthor_arbitration_sched *sched,
+ 	queue_work(sched->wq, &work->work);
+ }
+ 
++static u32 arb_sched_remove_reqs_locked(struct panthor_arbitration_sched *sched,
++					u32 aw_mask)
++{
++	DECLARE_KFIFO(tmp, u8, 16);
++	u32 removed = 0;
++	u8 aw_id;
++
++	lockdep_assert_held(&sched->lock);
++
++	INIT_KFIFO(tmp);
++
++	while (kfifo_get(&sched->queue, &aw_id)) {
++		if (BIT(aw_id) & aw_mask) {
++			clear_bit(aw_id, sched->queued_mask);
++			removed |= BIT(aw_id);
++			continue;
++		}
++
++		kfifo_put(&tmp, aw_id);
++	}
++
++	while (kfifo_get(&tmp, &aw_id))
++		kfifo_put(&sched->queue, aw_id);
++
++	return removed;
++}
++
+ static void arb_sched_queue_retry_work(struct panthor_arbitration_sched *sched,
+ 				       enum panthor_arbitration_retry_work work)
+ {
+@@ -880,3 +907,10 @@ void panthor_arbitration_sched_reset(struct panthor_arbitration_sched *sched, u8
+ 
+ 	arb_sched_queue_work(sched, &sched->reset_work);
  }
 +
-+struct panthor_am_info *panthor_resource_group_get_am_info(struct panthor_resource_group *rg)
++u32 panthor_arbitration_sched_remove_requests(struct panthor_arbitration_sched *sched, u32 aw_mask)
 +{
-+	return &rg->am_info;
-+}
-diff --git a/drivers/gpu/drm/panthor/arbitration/panthor_resource_group.h b/drivers/gpu/drm/panthor/arbitration/panthor_resource_group.h
-index 7aacf8d39eaf..c07e355c41fa 100644
---- a/drivers/gpu/drm/panthor/arbitration/panthor_resource_group.h
-+++ b/drivers/gpu/drm/panthor/arbitration/panthor_resource_group.h
-@@ -7,6 +7,7 @@
- #include <linux/types.h>
- 
- struct device;
-+struct panthor_am_info;
- struct panthor_arbitration;
- struct panthor_resource_group;
- 
-@@ -24,4 +25,6 @@ u32 panthor_resource_group_get_am_partition_mask(struct panthor_resource_group *
- 
- u32 panthor_resource_group_get_am_aw_mask(struct panthor_resource_group *rg);
- 
-+struct panthor_am_info *panthor_resource_group_get_am_info(struct panthor_resource_group *rg);
++	guard(spinlock_irqsave)(&sched->lock);
 +
- #endif
++	return arb_sched_remove_reqs_locked(sched, aw_mask);
++}
+diff --git a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_sched.h b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_sched.h
+index 7e192dfc7756..3dc09f1c8e7d 100644
+--- a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_sched.h
++++ b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_sched.h
+@@ -20,6 +20,9 @@ enum panthor_arb_sched_disable_reason {
+ 
+ 	/** @ARB_SCHED_DISABLE_RESOURCE: No resource assigned. scheduler disabled. */
+ 	ARB_SCHED_DISABLE_RESOURCE,
++
++	/** @ARB_SCHED_DISABLE_CONFIG: Resource is being reconfigured. scheduler disabled */
++	ARB_SCHED_DISABLE_CONFIG,
+ };
+ 
+ int panthor_arbitration_sched_init(struct panthor_arbitration *adev);
+@@ -38,6 +41,8 @@ void panthor_arbitration_sched_disable_clear(struct panthor_arbitration_sched *s
+ 
+ void panthor_arbitration_sched_reset(struct panthor_arbitration_sched *sched, u8 aw_id);
+ 
++u32 panthor_arbitration_sched_remove_requests(struct panthor_arbitration_sched *sched, u32 aw_mask);
++
+ int panthor_arbitration_sched_on_request(struct panthor_arbitration_sched *sched, u8 aw_id);
+ int panthor_arbitration_sched_on_idle(struct panthor_arbitration_sched *sched, u8 aw_id);
+ int panthor_arbitration_sched_on_stopped(struct panthor_arbitration_sched *sched, u8 aw_id);
 -- 
 2.43.0
 
