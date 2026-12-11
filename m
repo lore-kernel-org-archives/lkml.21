@@ -1,57 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010192;
-	b=z7jUF1P2xFV7oNoNOMxlz8PyGEDrMX46C1BP3gEl4FidTikmP6TLT15hJ0MKaG4vwbmM
-	 pbK8Z1gSsU82ZrW5Bmn1CJqwEve2zMA+MsQmiz5NGw7bMM++HByty0MOWlr8gtFVH3rBJ
-	 JsFkgCsuZCWTfcC3lIV+5JKxV3m53aO47uoqVtODkxgSdd4DAXRIQkexYlQHcj0P0YmtQ
-	 07JiZXq7Go+Y7rdBmEfDLzRgDkzvq8xQYyS9XXXnGmLJWX4uuhTGPOPoIguKG/L2N6+3D
-	 8A79eWuUCtzASg0EYszTHtYi2J6QSASDZPYF8F/GLuFspFPtdh/KpCmYPOr0zIcJDeA==
+	t=1797010306;
+	b=MdYEiEogqteDWLQSdGP/M3HFwX3nKfoIW5rvR8IYSZAXUtZDC+jX9M/J7BtQWSi4Mpjq
+	 qcJSrT6DT+zbU0Za8kebdtGON4dY1WAKG5ssbp8RvagBVaR/ihvUHrY785ck6p1R4SsD3
+	 uycQ7/SQcz4WyPRLBeJGN7NSHRBdTavuWxNwVrQeiFSbAJK6U5qJfZRNidpH1juPoDRaY
+	 9gXpTZiaamBzWao8opC2pq1sTyOeRp/V+jKHX2kivwFrHC479qHD1bjWze77Jagx+lEPr
+	 07Jk2JS7raYFCAn7D0OacnK+jv9kyLAjiOEy/VYgTA/k/fg1QJHOFVgONzY266cRMZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010192;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=r3SVq6yZO6HUFW2Ngv1mcptxhO75X92jZsTxiqavAXk=;
-	b=pYQcPEA6d/M/bV6fBTaSR4DoO9MVeswRCBsaEmm2HTkrGyedDLOf4xMNUtlMCmLD2PJE
-	 4nHeOX63fCWNqUTCW3kU7GQuF1wKt7sd8U2Oe9oVHUw+sooBvOh2wqHf2aCoaq5s3tSoI
-	 Bgca0Apodvnb1lSCx4YxttmhlRGqKeqeTVdbHzlhyEFko2Y3M6RaXCPYGVsuTXjK0wdDi
-	 /bIR+IrhMRiDFulMvHVTwXOtekgp7X5/A7fBauzxkL5Sg+A10pjtMhaESmphdlS31UdPT
-	 5dwLn8PWltl0+DYyYCPYh+VoTTiP91rhfH+4t1qM7430nvF0oueQKuLxuHgs/3scsVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010306;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=nVwMhG7kdx4SqAf3LlF9eBhGx3E3BkcfI6dqQjVQWf4=;
+	b=PFM8IAOj5p9ChxuHLO1mBbUE3rprBwzHZfB4N+M6cav/tcBjjh2J52mmGJCAp4GVTahT
+	 4pc3kLZ/ijD3VokRqLLMb9onG19opwmvJW619l4xJScuGylV1BCZwlSpcwmpbipXKRRiB
+	 uB5fdrpYPxYuglHGGzLUinEpHzLxrThc/sfOl3pxqQkz72WaH35V+T0FVfP+whir7TxQc
+	 mGCPDpb/e+Ije20MPD1O9l5hqJpxKxAh+ShuLP8woMQnZNkeiU7ByGKIJ7k8cEjcdb6kD
+	 jjoIcnpLzxgVujQbD9N16emR4aR00MTJJJ23RVIC8DfkVpUErp4lXvtubgZm1/52AOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VlE0XAlV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=g08kGVD4;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74D1D606A327;
-	Fri, 11 Dec 2026 17:29:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BFF5606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:31:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BFF5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VlE0XAlV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C04131F01562;
-	Fri, 11 Dec 2026 17:29:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797010192;
-	bh=r3SVq6yZO6HUFW2Ngv1mcptxhO75X92jZsTxiqavAXk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VlE0XAlVWIy/B+mj0VIYir9Jh/b4KfjDoW+X0Yp89nMgTxh8L6KJk352QNW+OY5u/
-	 P+d4huUXhbeSOtS5jqV6wy3gWZNLvAzBY6iCXnWpX+MqLQB9rmvWqWFFDB/HjlcDFX
-	 qI6FaOJDgYkxK6SBD3OW2mnXpw8HosxXmX9/NzOa9B+p8ToB7G+UKjRTf1Qn/4+8JX
-	 36hvauY33DlfsIkpk/3cx5pmdPESA6s70PDOXWD5UvoWcbE3kNryWBrff3E17/reQl
-	 /GnXL2KR1wqzMtUQFt/frj+qCRufVOHFCiUOQdMHpvjHWbVDlPM3zpuOC5iFBTODFC
-	 hJiFkp7VI7MKA==
-Message-ID: <sashiko-outbox-264129@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 12/58] sched/deadline: Keep departing bandwidth
- across a root domain rebuild
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
-Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <bfe267c12f8644130a6287138c29b3e7729e0bb4.1797008330.git.mathieu.desnoyers@efficios.com>
-References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
- <bfe267c12f8644130a6287138c29b3e7729e0bb4.1797008330.git.mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=g08kGVD4
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c55e785b41fso41135366b.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:31:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linux-foundation.org; s=google; t=1797010304; x=1797615104; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nVwMhG7kdx4SqAf3LlF9eBhGx3E3BkcfI6dqQjVQWf4=;
+        b=g08kGVD4KGFj3IDQGu/cZDTaXEYbJUdQrlGJjeDSUP4YV2nmDfA8zP86eUmfs6GRpW
+         Pm0UiK+jhTc+uC8XgkVB7gtxEzympz+Q0dgSbvO1vyZKXoJucdkmqs7qiiNBhNfr+2c/
+         AKriX4jr6Uva4Zdv0ro9X+whGjOpV+NLAFkJU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797010304; x=1797615104;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=nVwMhG7kdx4SqAf3LlF9eBhGx3E3BkcfI6dqQjVQWf4=;
+        b=uSFi4liPQEc/RpfW9A47d1757KbN4+jrB5S0IDV/b7SGt1b24xrMY72rxoOLj36P3d
+         DQfs59ko3UTGuGI952HRwd2Y8fU7mcymP+BPCj0RZDiHs5PPasYywemYft2g/3iw1Siy
+         hu+YMFMLIBYR3VabWIyPfaWWcNDrz8r6iMQAnTe1exx5Zy6Kt2B86GEWjigIsNoHRI29
+         yE63FNximwraBAl1Jkbh3LzfOA1fS7BjNcfdY+pxsJpKBwIX3vShXDS+BBaXCclhl/0c
+         LT6SXPq53KwlbxhrTzF5TllduzEMMNIxjLF7BboR8HEqoKJZRCYoLG8qfqZMgIvrD1Ga
+         +J3w==
+X-Forwarded-Encrypted: i=1; AL+hErHiLC4SZdELBAjL4g6SRZ6xvgEayIgo/zoLolOidKkUzyw3z07UiVQDiaQQwXjaR2tGoGPmwjPzJ1Gdb/s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHbavwhR1OJPYhzlxYnnPysin782qOcX2uOVf5RIpmdZPMtLCVL
+	/fNGMvYBicXLHnl01OJYqEzDp66kRF6HzdnCzoKMyQhKRe9jgS2x0y75Q3LM4edmThuS5RKT2ff
+	wE32zQQw=
+X-Gm-Gg: AZFdTZcOmbGNMDvyZzoYpAbkPHZnIy+cstW95LalpQmsh/QSSdhsDmLXbYdykHJB3rV
+	SFdDXcr0K8FLGwTgkRrVabNrrmmL5zFWRZZuiFxn71Naa0DSgFdXUU4VxWS/PVX6WMhed0aw1h/
+	KH21XrZORkCuPudp+m1l1MOQnYfEbDI/XFZOvuDA6e3dZV/6cdRX/9JoWaaKRAy+/j2LBuDCh3e
+	TOmpDGaNc9Lji0oaV1t1hWXjG/lhzr7D0Kit0NCv8rnGVXf6vVNJzI7xzfKusGZtRpCYxqW86J5
+	vRfbodJw2hUzCl6vVabSEPfsIXDTvzaAYXpG+PQkY/d+a/oMp3BEO/eOb5p8XvndNtfgyLo2Jwh
+	zUgDKE3TuwI0ip1gfRUx9KRaZLCSN0XOU7V+b3mXIOzQ9exl2qXdCPSJ4NoqpvzzPtnbSpAxWvN
+	oIFTPCBFKYdWfPQQEPUAZ+BvvTg1WagUly2gYMltlrPBQjeIzBdWyf/kTjCmQZh4YUpNRjSnXYd
+	2Nx8/mRzNrtt9s7PwTtqzMtYwwaEKo/Mv12R0NvSYOvTjVzSTD6F9MbFA6iqo8Xb6cvA4xYRor1
+	4KrZpQxKthfHh0E3DGVP85V+zRno7KGwsF9Yio52JzWIFlAnuPjDnfg0uM2O0J2rCkjg9a/X4MR
+	vscg=
+X-Received: by 2002:a17:907:3f12:b0:c51:37ec:380f with SMTP id a640c23a62f3a-c55d096b1b4mr249879966b.0.1797010303828;
+        Fri, 11 Dec 2026 09:31:43 -0800 (PST)
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com. [209.85.208.41])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0aa9a06sm102848466b.50.2026.12.11.09.31.43
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 09:31:43 -0800 (PST)
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so1154599a12.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:31:43 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErF9MJ9VLK0wiMcwJVinqyDw4DU9hUFo9NIaEeTOvEuqAEY9E/v/D8qicmDUpgf7wCwUN+7AXjaT1vFW4uU=@vger.kernel.org
+X-Received: by 2002:a05:6402:14:b0:6b7:bffa:6f24 with SMTP id
+ 4fb4d7f45d1cf-6c28671b9e8mr751783a12.0.1797010303095; Fri, 11 Dec 2026
+ 09:31:43 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,140 +94,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 17:29:51 +0000
+References: <CAJfpeguQh+SULGR+6UxsTPmr2Q9R7HDjZS59xo8_0=e8mpj-UQ@mail.gmail.com>
+In-Reply-To: <CAJfpeguQh+SULGR+6UxsTPmr2Q9R7HDjZS59xo8_0=e8mpj-UQ@mail.gmail.com>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Fri, 11 Dec 2026 09:31:25 -0800
+X-Gmail-Original-Message-ID: <CAHk-=wh3-ok2GkVPZOawGtRme_TTUcLC0tKni0j76=X9yr55cw@mail.gmail.com>
+X-Gm-Features: Aa3M54qc0ipBoEyzJzEwYUI8k060rA8aK_d1LH9TpsWSffeIQPWdmiY7fwy1_4U
+Message-ID: <CAHk-=wh3-ok2GkVPZOawGtRme_TTUcLC0tKni0j76=X9yr55cw@mail.gmail.com>
+Subject: Re: [GIT PULL] fuse fixes for 7.4-rc7
+To: Miklos Szeredi <miklos@szeredi.hu>, Christian Brauner <brauner@kernel.org>
+Cc: fuse-devel <fuse-devel@lists.linux.dev>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] sched/deadline: dl_clear_root_domains() holds global raw
-  spinlock over rebuild
-- [Medium] sched/deadline: global dl_departed_lock wraps dl_b->lock and
-  __dl_update()
---
+On Fri, 11 Dec 2026 at 08:38, Miklos Szeredi <miklos@szeredi.hu> wrote:
+>
+> Christian Brauner (2):
+>       fuse: make readdir requests big enough for the largest dirent
+>       selftests/fuse: test listing directories with long names
 
-commit 7a328a3f7289011198bc1ade6d97df17d8b38358
-Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Side note: I think we should not accept insane path components like this at all.
 
-sched/deadline: Keep departing bandwidth across a root domain rebuild
+Afaik, no actual real filesystem supports them anyway, do they?
 
-This commit tracks tasks that leave SCHED_DEADLINE or exit before their
-0-lag time on a global dl_departed_list with a recorded CPU and rebuild
-generation counter, so root domain rebuilds preserve their bandwidth and
-inactive_task_timer() removes it from the right root domain.
+No, we don't have a real system-wide path component size limit, but
+maybe we should introduce one instead of just saying "PATH_MAX".
 
-> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-> index be113278fdb79..5805a30492b4d 100644
-> --- a/kernel/sched/deadline.c
-> +++ b/kernel/sched/deadline.c
+I think all normal filesystems effectively limit thins at 255 bytes -
+and we technically do have a
 
-[ ... ]
+   #define NAME_MAX 255
 
-> +static void dl_task_release_bw(struct task_struct *p, int cpu)
-> +{
-> +	struct sched_dl_entity *dl_se =3D &p->dl;
-> +	struct dl_bw *dl_b;
-> +
-> +	lockdep_assert_irqs_disabled();
-> +	guard(raw_spinlock)(&dl_departed_lock);
-> +	if (dl_se->dl_departed_cpu >=3D 0) {
-> +		cpu =3D dl_se->dl_departed_cpu;
-> +		WRITE_ONCE(dl_se->dl_departed_cpu, -1);
-> +		list_del_init(&dl_se->dl_departed_node);
-> +	}
-> +	if (dl_se->dl_bw_gen =3D=3D dl_bw_gen) {
-> +		dl_b =3D dl_bw_of(cpu);
-> +		raw_spin_lock(&dl_b->lock);
-> +		__dl_sub(dl_b, dl_se->dl_bw, dl_bw_cpus(cpu));
-> +		raw_spin_unlock(&dl_b->lock);
-> +	}
-> +	WRITE_ONCE(dl_se->dl_bw_gen, dl_bw_gen);
-> +}
+in <linux/limits.h>, although the VFS layer typically doesn't enforce it.
 
-[Severity: Medium]
-Does nesting dl_b->lock and __dl_sub() inside the global dl_departed_lock
-break per-root-domain lock isolation across cpuset partitions?
+But that NAME_MAX means that *userspace* already often rejects larger names.
 
-__dl_sub() calls __dl_update(), updating remote cpu_rq(i)->dl.extra_bw
-across all active CPUs in rd->span.  Because dl_departed_lock is global, a
-slow __dl_update() on a large housekeeping root domain stalls hardirq
-inactive_task_timer() and departure paths on unrelated real-time partitions.
+Let's start enforcing a real limit instead of doing things like this.
+There is no upside in being silly and accepting garbage that isn't
+realistic.
 
-sched_dl_overflow() has the same nesting across dl_b->lock,
-dl_bw_capacity(), and __dl_add() even when old_bw =3D=3D 0 (departed bandwi=
-dth
-in another root domain or dropped), even though cpuset_mutex and
-task_rq_lock() already exclude rebuilds and concurrent releases on p.
+I've pulled this, but I don't see why we are bending over backwards
+for "look, a bad user can do something that no real filesystem can".
 
-[ ... ]
+Now, there's one subtle reason why we might accept more than 255
+characters: Windows.
 
-> @@ -3679,20 +3889,58 @@ void dl_clear_root_domain(struct root_domain *rd)
->  		dl_server_add_bw(rd, i);
->  }
-> =20
-> -void dl_clear_root_domain_cpu(int cpu)
-> -{
-> -	dl_clear_root_domain(rcu_dereference_root_domain(cpu_rq(cpu)->rd));
-> -}
-> -
->  /*
-> - * Clear def_root_domain if the rebuild with @cookie found no CPU in it.
-> - * The rebuild attaches CPUs to it for a while, and rq_attach_root()
-> - * leaves the bandwidth of their servers there.
-> + * Clear every root domain before a rebuild of their accounting, and cou=
-nt
-> + * the rebuild in dl_bw_gen. Put back the bandwidth of their servers. Put
-> + * back the bandwidth of the tasks on dl_departed_list, which no cpuset
-> + * holds as deadline tasks. Put each in the root domain of the CPU
-> + * recorded for it, or drop it if that CPU is not active.
-> + * dl_add_task_root_domain() then adds the deadline tasks of the cpusets.
->   */
-> -void dl_clear_def_root_domain(u64 cookie)
-> +void dl_clear_root_domains(void)
->  {
-> +	struct sched_dl_entity *dl_se;
-> +	u64 cookie =3D ++dl_cookie;
-> +	struct dl_bw *dl_b;
-> +	int cpu;
-> +
-> +	guard(raw_spinlock_irqsave)(&dl_departed_lock);
-> +	dl_bw_gen++;
-> +	for_each_possible_cpu(cpu) {
-> +		if (!dl_bw_visited(cpu, cookie))
-> +			dl_clear_root_domain(rcu_dereference_root_domain(cpu_rq(cpu)->rd));
-> +	}
-> +	/*
-> +	 * Clear def_root_domain if this rebuild found no CPU in it. The
-> +	 * rebuild attaches CPUs to it for a while, and rq_attach_root()
-> +	 * leaves the bandwidth of their servers there.
-> +	 */
->  	if (def_root_domain.visit_cookie !=3D cookie)
->  		dl_clear_root_domain(&def_root_domain);
-> +	list_for_each_entry(dl_se, &dl_departed_list, dl_departed_node) {
+Apparently windows also has a 255 character limit, but when they did
+their (completely broken garbage) UCS-2 thing, they made it be 255
+UCS-2 characters.
 
-[ ... ]
+That's not the same thing as 255 full unicode characters, but if you
+translate it to a sane format (ie UTF-8), it can become 765 bytes.
 
-> +		dl_b =3D dl_bw_of(cpu);
-> +		raw_spin_lock(&dl_b->lock);
-> +		__dl_add(dl_b, dl_se->dl_bw, dl_bw_cpus(cpu));
-> +		raw_spin_unlock(&dl_b->lock);
-> +		WRITE_ONCE(dl_se->dl_bw_gen, dl_bw_gen);
-> +	}
->  }
+Put another way: I think we at the VFS layer should limit path
+components to that. And because 765 bytes is such an odd limit, let's
+just make it be 1kB with the terminating zero byte.
 
-[Severity: Medium]
-Can holding the global raw spinlock dl_departed_lock with interrupts
-disabled across dl_clear_root_domains() cause long stalls on large systems
-and unrelated partitions?
+Ok?
 
-For each root domain, dl_clear_root_domain() calls dl_server_add_bw() per
-CPU in rd->span, and each call runs __dl_add() -> __dl_update() (twice with
-ext_server).  That does O(|rd->span|^2) remote runqueue cacheline writes
-per domain, plus O(|rd->span|) per departed task, with interrupts disabled.
-
-Before this change, dl_rebuild_rd_accounting() re-enabled interrupts
-between domains and took only each domain's dl_bw.lock.  Now a housekeeping
-cpuset change or CPU hotplug blocks preemption even on CONFIG_PREEMPT_RT
-and stalls hardirq inactive_task_timer() on unrelated real-time partitions.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797008330.gi=
-t.mathieu.desnoyers@efficios.com?part=3D12
+                Linus
