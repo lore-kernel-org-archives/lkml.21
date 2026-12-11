@@ -1,64 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011064;
-	b=PnvswHMghF0XdLPG7SWqpUb2PXFBZZVDkwd1mfVneFHuzabkD5mQ2rWUOYwDylAAB33T
-	 z8xUii91BpEk23X0AxQ7PWgsZDTzoeHHDDXrrfoloIDy1cOrF873C2MTre80hk+pqj9K7
-	 PP3G4AMmDjjuZbHIz6M4A8D8o5FXC0Zclv5JqjaCGzcFnasIMwy+87Sb5jo/PobqgEkBB
-	 CNkIY1HLjKKSBSZ85Sk5pIpwphdDvffS5zfq21TL+dU0WJqne3BYoFMRc8yXCaXSxDcEW
-	 6t4piDUANATmINY5TS+jFEUXxoreqfz0jP78xvOmnC9sAFMLQj7EYaEJzjQ7v2B96yA==
+	t=1797011074;
+	b=hIweUj1JOXCI96JPf9RTxQyG+Usmn21GwrnvOVbwsSdVYsINtIWpRxhRBmIqyQ8m+z8B
+	 T817J2bbJ3sJsrYMenEMiFWkjsL9t0cU0f86wv4oDiNF5MVT+jt+nGatBhIr9EM/fWieB
+	 fy41Q7fRE6JoqcA4M9FO9dxeosLhyVxvzO1wXzTF7HtnK9fz2Cn37JaBCW8KOEwD3jfr/
+	 OhtHn2mtKe/j+Nb3JZ2mvW7xJ0n5r4chE31Gj/J8wZOVoJBwFP3mgche2wU9jdtQsONGf
+	 r5khmjurFOuYQdDtRA6yHif7ilo1RAP8gQhaBSOUr0N+zoHq10qkrCCg54onwfJcykg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011064;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=VF9ESHYefRKsNlRZQwBo56lgZzAM+W/SimmbK8lUabg=;
-	b=SPzg4C/+wCGhEXVoVvCqMyoqa/pElxTXJQMVBvzEDjDDkbCT1RqLqk3uhYfKJkLJKCkh
-	 zzRPDLDGDk03eWbFxTiwtqBD1HvZJKK9fRHhiI264ZONBhQtf9Orwwbx/ilhgORR90DVb
-	 Xwltb5iLyj66kCzeDuvIWaZvQxqmy8Y61VcxxTprN/o9kLQlELYC3gWe5VqBtL0QAhNhA
-	 xqrwvjZObW5h/2tvrWveW1ETTrlQK0fyVYvdudfkVPpZRLhGp8k22dz302kSwjrC8FxQG
-	 E1MMU87qrTUCK2j+OEXfbXXhPwt3AiOz8XsU64aTDKQBX9rmkoLEsX75VtFvs9KtNcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011074;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=cd1l10HvgA/7fPK2PHsfNe3SQxioY+HPGDSrd3aH+x4=;
+	b=zYf4oqygc2WVgai0wRz/i3NBlpHrK6Q6b2WKSBmfYGBRssHxZW6q0re1poPswKBgndjT
+	 dOQDPXCOULXYbEhJSg2amPiag3v++9w6Z9RBVsVZqwdMGiqEE+nzRtMRWXqctJTrL74I3
+	 8s2vwbIkxO2Be3v90rCMv2beK5Igb2JiWE0hA+fZlWswAX76DvpbENpkoyYARlp7J6vA0
+	 tMXhKOCr4QYOMtI7dlhVhO1/yPnwniNNsiyQE+iftCO/9/1uhHQKfaNh2skTHaJ/fZjIE
+	 JqacVF+jKAshBgJaGIalbrp/7dAwiJxTe/TCxSGzeIxK3qetETdTn6KRhPoQmZNkCGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExYyrtDZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63DA1606A31A;
-	Fri, 11 Dec 2026 17:44:24 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=RYGRDW96;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8AE38606A31A;
+	Fri, 11 Dec 2026 17:44:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AE38606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExYyrtDZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F3071F01564;
-	Fri, 11 Dec 2026 17:44:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797011064;
-	bh=VF9ESHYefRKsNlRZQwBo56lgZzAM+W/SimmbK8lUabg=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=ExYyrtDZonIG+D9cyrJeYoN3CV9WYHm6DjzNaVVRxXDg8GCL15TPTwXxf7vBpVINo
-	 slOZKNIFnuSOaOcEngclBU96n6hGk2n1LVDa9oaA7KL7dYzZ+3MnhRY1tWgFyHgIks
-	 kyJqMF37gDlebIkroALi8ms4hKL1nJSb/uycVPNbNjKLCGEZdedA+WoSEusIdQ4Q0z
-	 WecoojdxEK9zVCW7qmCSFnH1iXeu+WrwE2pesRciFLtIYX9ePkoGgQ/kBnncv8R0Xk
-	 aOcmi8x8l2bHarhNLWCgATTLvofs96D9BoXdzwYU24fBY9iNgIW5go8yHdr70VvqCt
-	 eiQFDzfwBNNGw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CB3A391B071;
-	Fri, 11 Dec 2026 17:44:24 +0000 (UTC)
-Subject: Re: [GIT PULL] soc: fixes for 7.4, part 2
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <3cc368eb-e97f-427f-a6f6-b2903422c664@app.fastmail.com>
-References: <3cc368eb-e97f-427f-a6f6-b2903422c664@app.fastmail.com>
-X-PR-Tracked-List-Id: <soc.lists.linux.dev>
-X-PR-Tracked-Message-Id: <3cc368eb-e97f-427f-a6f6-b2903422c664@app.fastmail.com>
-X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git tags/soc-fixes-7.4-2
-X-PR-Tracked-Commit-Id: 3d2181855c9afbde630e876f204a0ad8038fe676
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 80c9866ee460b253a89d97bb726e3d711b219d6b
-Message-Id: <179701106279.839526.6733639927837121407.pr-tracker-bot@kernel.org>
-Date: Fri, 11 Dec 2026 17:44:22 +0000
-To: Arnd Bergmann <arnd@arndb.de>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, soc@lists.linux.dev
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=RYGRDW96
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 480A21476;
+	Fri, 11 Dec 2026 09:44:20 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C12043F7B4;
+	Fri, 11 Dec 2026 09:44:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797011063; bh=Wqm6L55hK2rkino26n/Ab1IH1f7slkpk4JLqWN19UMs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=RYGRDW96T2mD9eWNRaW2HPaOS3yJr0YhmDZTxskrbng2wy5cvtOW4bQ/asymDeI3U
+	 nl5nas+wTN/pFRwzgc1RLHcAijpU5/jh+x3pfm65OCFEHNfW3M5KZKzFLiqLkSZ/lx
+	 b1pL9Tc6WU6hKOdXYtZqr+IMekAtGPHmstamHNkw=
+Date: Fri, 11 Dec 2026 17:44:18 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Nilay Vaish <nilayvaish@google.com>
+Cc: will@kernel.org, mark.rutland@arm.com, david@kernel.org,
+	yang@os.amperecomputing.com, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] arm64: hibernate: save MTE tags for all pages of a
+ hugetlb folio
+Message-ID: <axw2cp8WM4Pohou_@arm.com>
+References: <20261211002150.826553-1-nilayvaish@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,16 +60,76 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211002150.826553-1-nilayvaish@google.com>
 
-The pull request you sent on Fri, 11 Dec 2026 16:53:10 +0100:
+On Thu, Dec 10, 2026 at 04:21:50PM -0800, Nilay Vaish wrote:
+> hugetlb keeps its MTE state in the folio flags only:
+> folio_set_hugetlb_mte_tagged() sets PG_mte_tagged on the head page and
+> leaves the tail pages alone. swsusp_mte_save_tags() nevertheless lets
+> every page of a tagged hugetlb folio fall through to page_mte_tagged(),
+> which tests the per-page flag. That is false for every tail page, so
+> only the tags of the head page are saved and the tags of the rest of the
+> folio are lost across hibernation. page_mte_tagged() also warns when it
+> is called on a hugetlb page.
+> 
+> Decide on folio_test_hugetlb_mte_tagged() alone for hugetlb folios, and
+> use page_mte_tagged() only for other pages.
+> 
+> Tested with QEMU (virt,mte=on) by hibernating to disk and resuming with
+> a tagged 2 MiB hugetlb page mapped: before the change the warning fires
+> and 511 of the 512 pages come back without their tags; after it all 512
+> keep their tags and there is no warning.
+> 
+> Fixes: 25c17c4b55de ("hugetlb: arm64: add mte support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Nilay Vaish <nilayvaish@google.com>
+> ---
+> 
+> Notes:
+>     This patch was written with the help of an AI coding assistant (Gemini).
+> 
+>  arch/arm64/kernel/hibernate.c | 10 +++++-----
+>  1 file changed, 5 insertions(+), 5 deletions(-)
+> 
+> diff --git a/arch/arm64/kernel/hibernate.c b/arch/arm64/kernel/hibernate.c
+> index 8c39863d2d63..763ea1497ec1 100644
+> --- a/arch/arm64/kernel/hibernate.c
+> +++ b/arch/arm64/kernel/hibernate.c
+> @@ -286,12 +286,12 @@ static int swsusp_mte_save_tags(void)
+>  				continue;
+>  			folio = page_folio(page);
+>  
+> -			if (folio_test_hugetlb(folio) &&
+> -			    !folio_test_hugetlb_mte_tagged(folio))
+> -				continue;
+> -
+> -			if (!page_mte_tagged(page))
+> +			if (folio_test_hugetlb(folio)) {
+> +				if (!folio_test_hugetlb_mte_tagged(folio))
+> +					continue;
+> +			} else if (!page_mte_tagged(page)) {
+>  				continue;
+> +			}
 
-> https://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git tags/soc-fixes-7.4-2
+Thanks Nilay. The hibernation fix looks right. The bug goes a couple of
+years back, so I think we can leave it for 7.5.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/80c9866ee460b253a89d97bb726e3d711b219d6b
+Reviewed-by: Catalin Marinas catalin.marinas@arm.com
 
-Thank you!
+While at it, could you also have a look at mte_dump_tag_range()? It
+seems to have the same problem. It saves the tags for the head page but
+skips the tail pages.
+
+There's a similar check on the !write side of
+kvm_vm_ioctl_mte_copy_tags(). It gets the tags right for a tagged
+hugetlb folio but for an untagged one it falls through to
+page_mte_tagged() which warns. That's just a warning in this case, no
+tag loss.
+
+Thanks.
 
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+Catalin
