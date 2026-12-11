@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796958015;
-	b=Dcty1b9HHMMCRsQojZdMOpx91xscGTdETGjoSN2Mqw6HJnHbtBgq70SnIRD6mTG5mwoP
-	 LyJkJrxlW14lfukoXiviLFV00pJYjlIYv+2btw/FB4/GKcWt07cpz8JxmEi7T5T+ijfq4
-	 DcPUny7NDF4pyRcaSe+sfWBOvfhbfXEChcLRjv7+s/qCVMoC/BJrfhXYcjZOKgDCFHcXl
-	 g6Omc3xwNJViwk/4Ax20qWzYeOI17JWnDDozIcKANcLIL7EV52SRc3v5UyPnAbEpUnOR9
-	 HB0knNlDLJXmcTDVNe8nAERXP2oAraP1GdTJzqLOQ28n7KWXveK+Vo5Z1Tp4TuFVwng==
+	t=1796958016;
+	b=cWLxgPDLUmb5NHsEtAkKG6g2Hp9sTp/K3vxkhwbHOOD9IWdfdLEQWBryTYzkEDCGTOLs
+	 nmSkcpaR3EzSztQIPCse/GQhkR6iikXT0mqMuR6x7Hh2Ll9djThzppD4YSyaNB7hRhAcj
+	 Hg41HnZHpLvk3X/QbZydKn3gu1df/HHsVOCGO13TttIapYUROfBLmu5Ne2cCyV/KtELaY
+	 v2AmdhE3VXvacRthF62o22vjQhL2P1AS9wGePbXVgxOCaf79CwTZflIHSyNHCDf+OgQ1U
+	 2jfNLUGVZMhC0QVjg4bHSeD4yIX0RIVkoXVoB3BWFgUuGnMsNgxwDJxWvS4MkchJ33A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796958015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796958016;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=xW3TxE6Wzr5Y/HktGQkm+OJVpX3AeVZEYfidk4Nj0Lk=;
-	b=duoEfOfGiO0iRrNiB+yql7XhjvuhIWDMAsuKZZa/Cm4kvoUwLVuo2iNdAmMNM5lRBaYA
-	 3m+9+LxI2AcHKVt+w++lUEF+0nUBAM9t1+dgGaqU09nTRMAupEx/Kmj12+PzFmuyGrOQI
-	 +iWWN/7jHlUY+UgUgzL6c3DQKx36wU6lT1tjCgP9DVEi93/3zpmy7RgMCMmABORYX5cZa
-	 p3AJu5aSk8ap/S/+IeikGXPEPgYY8RqIf+2AHWj65VSjq+jIx+DJB2wKOn18cPOzmTlid
-	 c+ACksIyvv3JEpi+gwZufSQnr/WH8ZAVylEEylIwfzufQpnkGj4Yee7s6bmNhvRfemw==
+	bh=ncpitOdF1FJp256rV2S+5ekpjuBWjJwVwpIgTKeNLxs=;
+	b=cqhDiUn6+kYyiZ9q5FOL19ocQsy0PXHMXVvKoF5FSSoJkFSJgMGMstNXxI6oVlTFNanY
+	 NuoX3y84QQFVPzq8leq/FjwhSiD+rHu2q0QM29ArjN9iC2x8PK9ti/Eyct5NPqf4F+Xf3
+	 j05YLqCYNutt0bdTJSmxwr0tTfsGZdO2LvbeIs5RZGWHeiTR2AqJV22U48qQiudEPxO5g
+	 ZeslQIrcQnONR2hmRKY4WBwXIFiHjH2L93nscCAtIGVCgkCLMqLpGJPDK7eGiRfmbBZoR
+	 XqOcNQLjuPEwoBGoGBctW4r8H0ppo6YQ0hJ3C58B3xUYjxiR6YB2D9bZYSiiJn5JRHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jJ97JdhR;
-	arc=none smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d2CQ1TWU;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9470960A381F
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:00:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9470960A381F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B1E260A262D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:00:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B1E260A262D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jJ97JdhR
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c558d76a3fcso4261666b.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:00:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d2CQ1TWU
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5572e41ef7so5850166b.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:00:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796958013; x=1797562813; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796958014; x=1797562814; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=xW3TxE6Wzr5Y/HktGQkm+OJVpX3AeVZEYfidk4Nj0Lk=;
-        b=jJ97JdhRC9J7fGlWfwBKZ52dVAy0ZKACtbCpT9yipCnQc9ovUWrql+cGlffvXcxSwK
-         UMzmm3ew+TkounKl1txZMJWGEM/nWfq80qoqCIabIjFR1yY5UNgFb61aPioTYA5aRmLR
-         CJTd6HCXGvB0YkFf85D3RQtzdxdEz2iZdpXh8GfrufO9aCm+M9M1oPSy98jKxBluJPr6
-         Rz8z8T2RLk8UFWrP2LZyqUekY/h5Ab4KKFFvg0TJ3p5xhXIuiidAXwpio4EtdS93x6mr
-         8Y3/noOIOF+ru8V2gYGsYu/pvNiqNtr3DvKLjq1/V/65zkCLBPKqGLTWnSw0CNK0qInS
-         GWqQ==
+        bh=ncpitOdF1FJp256rV2S+5ekpjuBWjJwVwpIgTKeNLxs=;
+        b=d2CQ1TWUE8GeHk2s1UHoVPI7hJWSccqjmispkf+aJhaWhE3gkzHIUOMOqLOVRnOlMI
+         Q169hYRmm77vgEWjwRxD5R3C3Uc60rx/zmVGSyhywZFR5Obnx53M5vQlrHmwEVhu5a3K
+         NltVqfplhrF1pO2GRalHXX4n8Kjqx/1nkbcmSrvsTEXFMXnLAzwKIJowdASYSIxEUeel
+         rpMzl1HdnclPbbnto4r3VzuQBa0wbBNll1y0EghOa/vgJfHwzoAW7JHwsLJkLeZcFnSs
+         4dciHDTes1Xkl95OTUT6spLTlAjeKeUPdTwaBUcsQ1j77e65VMDmFzVOoRV+Y/VuM1xH
+         STVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796958013; x=1797562813;
+        d=1e100.net; s=20260707; t=1796958014; x=1797562814;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xW3TxE6Wzr5Y/HktGQkm+OJVpX3AeVZEYfidk4Nj0Lk=;
-        b=RfXz+fWB0DYVD5PkQNKUx+V8XKRGqUT6aXZk7tX8adKQSCn1ycjrwcVO3mADBBLcTr
-         6S/oC62Qc2rbGskk2Tv9W4K3u1jm39kw45uR1cTt6mOKgk9baa7uffQn9i0EduBgoOm1
-         ZcwcxbAIsUZQ909eDdeQ9uwTy7J78weHx/OW22cSbfURV/vlAS7+Rkej7xw9/KdN8htn
-         m1MXu8dtycLgGFm5rcqTYOCBK0kfgIOXRG+NdtCOQ/mYhfGMmbnPcFU8adRO0Fy71fy4
-         NofOIp4pJ0ItDK5H4R8Cop7F5M6KhMY6INP5BzX+2tCF0o5YSGC0pDt51HpbzxbyWxvq
-         Uopw==
-X-Forwarded-Encrypted: i=1; AL+hErHUhjc/WTuag8HsY8Fes1TXstuwT+SSD1u+wgelfVJgubX8FhpRRY3t5N5irARJB9aIEM2OLXsptAUbeEY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFu2iF4fBfg4NWuA9xt6BFF1POrc5rIkCbwLw0xwFB0IYGu4dmX
-	Wi4HXMgf7Ew5KI+ErA6Ee93nY+sNYI/rmLV68/xidxMViq4dBaV3tnIx
-X-Gm-Gg: AZFdTZfyGY/eDjSGm1G1i6RZKb5eOFNmY+7/AtJ+wdbMo5ULV+EIhyxlCs3VEobukzA
-	Ckd3IG8ObgASiNbf5IcFR3C/iOtpOi260pcY0CnIc/EoiEPbIdkpL0sjcRhgSnVzMLCPIQuyAxY
-	d9VQc/ouKFzen6aXcxXMnZJReQtqRRLTt+o3sRS7CUvZDL/pGG0kg7zNJvk/qMPGrDXd98zvSYn
-	yQcNC0beXQynb/YO3wA2QC9iAoyCUwQABl0KFVFqNlALDLVWiDeXPpsFoPCgwwlKso2GPm0ImWx
-	ojb3Clz95vb3d2vwi5xfZGNy5vVpXM1x51JaKMAa8MUjtvQTIN9aJGjXz4DTuQFMHuIKGCZXmrI
-	YnMpLHS6MKx4N/yjiF7wZgZFlVaapaONye2y1qnWJ5MiWEXIFSW2MU0jShIWRaLSezfIleTeND2
-	pvohCnaNpxQq3Qh3VK7CBdVlGhCbgRe+i4uEvLH7burAcKWYMqL6OxApGK5WydUQuAxJuVWzSEJ
-	vjgGSkxy+n4oqIvdmbOHiXp6kV4tm1cYC4F/huI4y+mieAvaZhInyShJierofS1cCCRUba9inIm
-	RYMUK/L+to+JiLzZMwqlT1U5Z2nHpApJf9d4liecqNBSrgS2z0KWSY/oTT9emug7opemtUOfFfK
-	LYaVoVT6dPtEFj3wAixhfBGQKEV5/
-X-Received: by 2002:a17:907:7852:b0:c55:9192:ebc9 with SMTP id a640c23a62f3a-c55d1075981mr68876866b.3.1796958012834;
-        Thu, 10 Dec 2026 19:00:12 -0800 (PST)
+        bh=ncpitOdF1FJp256rV2S+5ekpjuBWjJwVwpIgTKeNLxs=;
+        b=wR/g2kZbS74womjdam/ZfvrZsInSLrtOYGXxaGl4ivS7VNmFSVyHVap0vfZspMQ3Ee
+         KreQ1Hbj4zPoQ9LKSEJoMkYie/9Uqeun3zQ0tjKAOpjWv9x26FlB4TE6ZW1jsGz+xvCF
+         S/61Fj8+doT8ulDhGT94A0r29SGz7khLao0rlEZoSvhBKtJ8ROs4gPQT+d2v2LlG0AUJ
+         UPEOU89OdglhrML7vY50AZ2ijYmZITj9amQxkzlQq2T7ztWqnAdbSfduuFAj6x/F2gMx
+         AdZlCxftObQiQtQkbjQq/dbr+3tGCqoPUg8uyA6iBrVz4lTMaEEWKHlF75fkwHxm6lFB
+         4VeQ==
+X-Forwarded-Encrypted: i=1; AL+hErFwveGW5M8V4X9GVkxW4xQxddaElTTl8y6myGL+f/J0aBAutdmDlviUixtiIOPgScJXOZXUpC64rzoegfk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGe+aUXK+srk39Mcdw/kwcL+uV67nBx97AIONlOpW1NMqKlVWLG
+	97b1fArA9zlaFH0K7W2ntTf5XuTGa1rJZNX8C3PuDPrINW59YMCm5VZfLnvh5Q==
+X-Gm-Gg: AZFdTZdmz2ylNX1Ll6bvX2CJsLA+a3OZJqL4gDCBoDj+Y+Gx9T05bBYGd/TPCkdskIE
+	4Q8oMTfLstMO62O6Om9POtbSocnLhVMDUWh2hM1Wqy25Ba/YcUYHV048vVbEmge1FI+N0cNTZEt
+	y3Tx6M3VWzTFM8K9XDhCRAqmWvEtqx2eIsqNa/IXfFlVekvoxiIy6gbaQ02JkVH38kTOpBZWrEg
+	6MfFIMyvEi3LRlQsKWd699HQn5jSsMHqf7iPRcVZ+z7EW/WlXl8YU9lS5irPwzEx/+MpUcC6d8N
+	79mjPmMA+xBgRe1V4JOjpszVXXa0NExugcGn+sxP0Ca6VohOAWcY3EwQrE5gRYWXWkKKH+US4Fe
+	KLvQPmI4OXyUsJF0uAgQz3GeNj0gQHwmpBgWNdHXNntmFt61hkx5DWFNcm+S4FXWgttILIKuqe1
+	xSQtS1HNnqLD5wUishQdop7udUdS6Oao8Cvg6T+vIzN0uQHIpUke5DuNPYkFZwC2GV2HjwjNDdi
+	ZMjDdRcerjoJQ3hoV6s8bjCK4D3UC0xWE9MkBbR+U+g1UlnPOikC8MXeWfYYSG2MLR5yBXFJiFW
+	xj5lA9qCvsFZI6/Qv/f2EMn2iv3Rs8a3SbxqjqdNECLhdSw5ISg8u7vOXt3YytMQvP5aLshwVt/
+	/vOYsNnq92v3BCRsq4tBTcGa4wzg8
+X-Received: by 2002:a17:907:edcc:b0:c55:791f:fe45 with SMTP id a640c23a62f3a-c55d21c13a9mr63979866b.2.1796958013915;
+        Thu, 10 Dec 2026 19:00:13 -0800 (PST)
 Received: from laptok.lan (87-205-5-123.static.ip.netia.com.pl. [87.205.5.123])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0aa4e47sm36767766b.49.2026.12.10.19.00.11
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0aa4e47sm36767766b.49.2026.12.10.19.00.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 19:00:12 -0800 (PST)
+        Thu, 10 Dec 2026 19:00:13 -0800 (PST)
 From: =?UTF-8?q?Tomasz=20Paku=C5=82a?= <tomasz.pakula.oficjalny@gmail.com>
 To: jikos@kernel.org
 Cc: oleg@makarenk.ooo,
@@ -91,9 +91,9 @@ Cc: oleg@makarenk.ooo,
 	info@w-valzelli.dev,
 	alessandroturnaturi@libero.it,
 	lemon.xah@gmail.com
-Subject: [PATCH 41/44] HID: pidff: Add FIX_BLOCK_LOAD_ID quirk
-Date: Fri, 11 Dec 2026 03:59:14 +0100
-Message-ID: <20261211025917.2662277-42-tomasz.pakula.oficjalny@gmail.com>
+Subject: [PATCH 42/44] HID: universal-pidff: Add VNM Elite wheelbase
+Date: Fri, 11 Dec 2026 03:59:15 +0100
+Message-ID: <20261211025917.2662277-43-tomasz.pakula.oficjalny@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
 References: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
@@ -111,105 +111,43 @@ Content-Transfer-Encoding: 8bit
 
 From: William Valzelli <info@w-valzelli.dev>
 
-Some devices answer the GET_REPORT for the PID Block Load feature
-report with 0x00 in the report ID byte instead of the real report ID.
-The rest of the reply is valid, but hid-core looks the report up by its
-first byte, finds nothing and drops it. The block load status is never
-updated, so every effect upload fails after 60 retries with -EIO and no
-force feedback works at all.
-
-Add HID_PIDFF_QUIRK_FIX_BLOCK_LOAD_ID. With it, the Block Load
-report is fetched with hid_hw_raw_request(), the report ID byte is
-restored and the buffer is passed to hid_report_raw_event() for normal
-parsing. Without the quirk the request path is unchanged.
-
-Seen on a VNM Elite wheelbase, where usbmon shows the Block Load reply
-as 00 02 01 70 02 (report ID 0x11 expected).
+VNM Elite (0483:a3d5, STMicroelectronics VID) needs:
+- FIX_BLOCK_LOAD_REPORT_ID
+- MISSING_PBO
 
 Signed-off-by: William Valzelli <info@w-valzelli.dev>
 Reviewed-by: Tomasz Pakuła <tomasz.pakula.oficjalny@gmail.com>
 Signed-off-by: Tomasz Pakuła <tomasz.pakula.oficjalny@gmail.com>
 ---
- drivers/hid/usbhid/hid-pidff.c | 44 +++++++++++++++++++++++++++++++++-
- drivers/hid/usbhid/hid-pidff.h |  3 +++
- 2 files changed, 46 insertions(+), 1 deletion(-)
+ drivers/hid/hid-ids.h             | 1 +
+ drivers/hid/hid-universal-pidff.c | 2 ++
+ 2 files changed, 3 insertions(+)
 
-diff --git a/drivers/hid/usbhid/hid-pidff.c b/drivers/hid/usbhid/hid-pidff.c
-index 491dba00e162..e994563ea26b 100644
---- a/drivers/hid/usbhid/hid-pidff.c
-+++ b/drivers/hid/usbhid/hid-pidff.c
-@@ -946,6 +946,48 @@ static void pidff_fetch_pool(struct pidff_device *pidff)
- 		 pidff_get_safe(psm, 0));
- }
+diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+index 85902527f3cd..62f6003e8152 100644
+--- a/drivers/hid/hid-ids.h
++++ b/drivers/hid/hid-ids.h
+@@ -740,6 +740,7 @@
+ #define USB_VENDOR_ID_STM_0             0x0483
+ #define USB_DEVICE_ID_STM_HID_SENSOR    0x91d1
+ #define USB_DEVICE_ID_STM_HID_SENSOR_1  0x9100
++#define USB_DEVICE_ID_VNM_ELITE		0xa3d5
  
-+/*
-+ * Fetch the Block Load report from the device
-+ *
-+ * With HID_PIDFF_QUIRK_FIX_BLOCK_LOAD_REPORT the report is read raw and
-+ * its report ID byte restored before it is handed to hid-core for parsing
-+ */
-+static void pidff_fetch_block_load(struct pidff_device *pidff)
-+{
-+	struct hid_report *report = pidff->reports[PID_BLOCK_LOAD];
-+
-+	if (!PIDFF_QUIRK(FIX_BLOCK_LOAD_ID)) {
-+		pidff_hw_get(pidff, PID_BLOCK_LOAD, true);
-+		return;
-+	}
-+
-+	struct hid_device *hid = pidff->hid;
-+	u32 len = hid_report_len(report);
-+	u8 *buf = hid_alloc_report_buf(report, GFP_KERNEL);
-+
-+	if (!buf)
-+		return;
-+
-+	int ret = hid_hw_raw_request(hid, report->id, buf, len,
-+				     HID_FEATURE_REPORT, HID_REQ_GET_REPORT);
-+
-+	if (ret <= 0) {
-+		hid_dbg(hid, "raw block load request failed: %d\n", ret);
-+		goto pidff_fetch_bl_finish;
-+	}
-+
-+	if (buf[0] != report->id)
-+		hid_dbg(hid, "block load report id: %u, fixing to %u\n", buf[0],
-+			report->id);
-+
-+	buf[0] = report->id;
-+	hid_report_raw_event(hid, HID_FEATURE_REPORT, buf, len,
-+			     min_t(u32, ret, len), 0);
-+
-+pidff_fetch_bl_finish:
-+	kfree(buf);
-+}
-+
- /*
-  * Request BLOCK_LOAD and return status.
- 
-@@ -959,7 +1001,7 @@ static int pidff_request_block_load(struct pidff_device *pidff)
- 	struct pidff_usage *bl = pidff->block_load;
- 	s32 status;
- 
--	pidff_hw_get(pidff, PID_BLOCK_LOAD, true);
-+	pidff_fetch_block_load(pidff);
- 	status = pidff_get(&pidff->block_load_status);
- 
- 	if (status == pidff->status_id[PID_BLOCK_LOAD_SUCCESS]) {
-diff --git a/drivers/hid/usbhid/hid-pidff.h b/drivers/hid/usbhid/hid-pidff.h
-index 6da708c70b25..78afeb9a3e51 100644
---- a/drivers/hid/usbhid/hid-pidff.h
-+++ b/drivers/hid/usbhid/hid-pidff.h
-@@ -27,6 +27,9 @@
- /* Allow devices with missing deadband in the set condition usage */
- #define HID_PIDFF_QUIRK_MISSING_DEADBAND	BIT(7)
- 
-+/* Fix returned Block Load report ID */
-+#define HID_PIDFF_QUIRK_FIX_BLOCK_LOAD_ID	BIT(8)
-+
- #ifdef CONFIG_HID_PID
- int hid_pidff_init(struct hid_device *hid);
- int hid_pidff_init_with_quirks(struct hid_device *hid, u32 initial_quirks);
+ #define USB_VENDOR_ID_ION		0x15e4
+ #define USB_DEVICE_ID_ICADE		0x0132
+diff --git a/drivers/hid/hid-universal-pidff.c b/drivers/hid/hid-universal-pidff.c
+index e77e72ca4d67..a829de6cac05 100644
+--- a/drivers/hid/hid-universal-pidff.c
++++ b/drivers/hid/hid-universal-pidff.c
+@@ -178,6 +178,8 @@ static const struct hid_device_id universal_pidff_devices[] = {
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_ASETEK, USB_DEVICE_ID_ASETEK_LA_PRIMA) },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_ASETEK, USB_DEVICE_ID_ASETEK_TONY_KANAAN) },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_TURTLE_BEACH, USB_DEVICE_ID_TB_VELOCITYONE_RACE)},
++	{ HID_USB_DEVICE(USB_VENDOR_ID_STM_0, USB_DEVICE_ID_VNM_ELITE),
++	  .driver_data = HID_PIDFF_QUIRK_FIX_BLOCK_LOAD_ID | HID_PIDFF_QUIRK_MISSING_PBO },
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(hid, universal_pidff_devices);
 -- 
 2.56.1
 
