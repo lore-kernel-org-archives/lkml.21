@@ -1,108 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.60
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796991024;
-	b=tCpgfkPpTUDeQ9nnSldqDE6W+FBa8SDLNHWiD8ZD5k+QgxIQ4e8rKMsjLnQyTc0/8k8J
-	 IvKkkEp6r1TPZ1fgEqp3KpGWwdWJ6BZ2xKU5rasjqEJMxSgD+ES9fqFvthEU+hSsZrTbW
-	 vuaXg0nwb8kohpLWVlUoQm9vDolmlPxODUDsMyUkkNFfsRHgGXdD8Wo2la0J2+SIQJ5No
-	 Y8AqDej5RCDGBsgkGgIFOPyU3YqWx0FhGYJfmbPR+DzUL8GIDXqjPJirGjPO04LuOMpTg
-	 5cUfaBcgoMGzVjfNIOb94EwqEgJMIbNSiWST4z2nAQDd3lVsx/si9zLS7LnipGLRIIg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991024;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=exBu1Vcix1mrYmov4pKiWINs5ETSWqoNUXeIcwQmh3Y=;
-	b=pdOYJxyIv68K2QJZxFlb1OEC0w772VPrGI3IdVw5u7xMZcFUFwQ1socij2wG8ODWZK3i
-	 y23/fSrwNqIVxrXcqtJ2a73oith4EHVP32Go0AWtzt35Io6fFeCw/SpQ6oP9Qnbe/FvBB
-	 njdulL3/LarmLFIW7AI3zCb6P6X7RN7xZBI9JgCC/az1izDvmtqE7dDgCnO6PF2BqxWfJ
-	 4V7tISAjHnY92HcOAOxaTLBdXA7xmKKax1dA9V3Y9sSmP2rqBi4YTR+TsRXm9uEtRwOlk
-	 1Sw6L5nqCLZ92ErukmJ0bHX3Mqvgbt2rxFCxZmE31DkHp5WFx/p1ncanFp+MDi6fQEQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=cxm4MaBU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.60
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012060.outbound.protection.outlook.com [40.107.209.60])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796991023;
+	b=ZBs9JLLxNuj45qKrcIbPvPGAlnevbWBqBiVxO2INn9rmzljLZYPgsYPsBkYvk2e/Tv0m
+	 3+aB9wfYt2KzA+tclzJq1T6idHRrxnDawycUyGCBOu/wx5oJlC6Lxelsx9htn37BANc/c
+	 gb/koET3IpTYTS97CPvEZjkZFF0Vd1KBykesDgyoJBu9ieNu58q/OD3VZ+ff90i3UEkkp
+	 ihw9XpbjovB/fe8UnbvkDZ3aXxDkk5nJLjFZpz/eDN+K9vDW3O0z2L0TW0hNRtDio3FM8
+	 TRV27jlly0SRgDrFK5oPkShpKeEZ7XGYH9sUPpC1q79w2kv3l51nkgKvzNiJcI6P+mw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991023;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=LsYr55XN7x+ZTW/EEG/b1KCYREq4WO0Sg2fM2VOz/Jc=;
+	b=jLKgwK5H8I8HPm5J61wd2JTptU8ZLEaO+/mVt+IWtFoywwwOwq/vET6bAwccU68+CE6l
+	 7H0AIGPVAyDCGb7sC5Ug0k2Wj39cijv6glqX3Spi1kzj2Bzj7GpSgCZd2fUsd//9bYVYX
+	 L03UlmlKoqX5Hrw7krUnFlS+b20BQLAzCGM582d+rrfUPdw7nfUtQTf0ZfhruDOacRcY9
+	 oEpj3pyvOGzTGDrX22EvDif2lohjXua/FcH/C5bubI2M6IqbWVnIAU9po6eJWAS0vk7s9
+	 feBQP/BUJHySdCmYPnpfvYbRnuze/tNXhXNPqXWYgyl9qvXr9ISBMbyREn9y/h/gv1Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=dwwsdsun;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 864F1606A68D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79A9F606A339;
 	Fri, 11 Dec 2026 12:10:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 864F1606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79A9F606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=cxm4MaBU
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nWjwiowpQYY3Q/LDuASN4QHBu6ToV4Yyr4Z9UTaHqlUfizhnG0FcojEZliQxgsQulc6rVsRjaphK3W15nCbvO0TTh0g5r8RCEOUohQ2+dCJmWlxHvJzJIkSBSPbOemT1/6MEStE6Y87/9rlhnzl71nmGsQpIhmFOoyznjby6VkmpINTnIxuErCNB2PaATZr8HMpxnd1vWGI/3Z4fg2JFKCJfO0CtUzYP8favFvjsjbS6U71fVDrx6QUXXlsLmjCAbL2r6LV819dwdDKag8unvz1erK9cF7b3zjHhWv5CJAcXJ7InoIerqqm6CsV+pKUzuY4GSasQR0nPtMZO/wqoIw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=exBu1Vcix1mrYmov4pKiWINs5ETSWqoNUXeIcwQmh3Y=;
- b=DyqhK0aGglzhsDBSBmbdu+HbiNGaBwrfqM2odaxFS8r/C8pxiZcFdHboWfqX23cWlembfVBh4zQWfQvgCKoVFAssyL929WfBDDYCkKyremOei2rO5P8ywKcgq4WxO2ybCQZsp2e1XZJ2IKqHkB8HwKFMUeBwMKyVvxnazePFbLy1yZnE9O6Xdux4awK95FFss21Z3KYRbbzv/mx7kgJ7BgUzMyRitYwRCi0pv6NY2Vezz5QvRQ3gyUTI0iy+G1C3JJPCKo8yT3FMd7Iqo8JoIOVLq3jrL4Dn+2w2Hg5JxdYTPbn50o7so7EwUU/IweEQdkqwYh4jMMvJzeodtJs6rA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=exBu1Vcix1mrYmov4pKiWINs5ETSWqoNUXeIcwQmh3Y=;
- b=cxm4MaBUVuS1fixKF/+QEDsG2a7vQtxxwego1XmObHNhJpvy1hZtLmp14YJqukmaQmgQhxS/4s4Odra3cOyyINGDTO9yyjbCe0owvNLBjrVeFJJ3j+MRa6GtMo7EKlZxuB5rzUoMJ8KI3pMvB0mgWyw5jrWqd9QS3dsnccNtM5o=
-Received: from BL1PR13CA0285.namprd13.prod.outlook.com (2603:10b6:208:2bc::20)
- by PH7PR12MB6719.namprd12.prod.outlook.com (2603:10b6:510:1b2::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
- 2026 12:10:18 +0000
-Received: from MN7PEPF00000150.namprd04.prod.outlook.com
- (2603:10b6:208:2bc:cafe::24) by BL1PR13CA0285.outlook.office365.com
- (2603:10b6:208:2bc::20) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.2 via Frontend Transport; Fri, 11
- Dec 2026 12:10:18 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- MN7PEPF00000150.mail.protection.outlook.com (10.167.254.42) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 11 Dec 2026 12:10:18 +0000
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 11 Dec
- 2026 06:10:02 -0600
-Received: from xhdshubhraj40.xilinx.com (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Fri, 11 Dec 2026 06:09:59 -0600
-From: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
-To: <linux-edac@vger.kernel.org>
-CC: <git@amd.com>, <haydenrinn@microsoft.com>, <shubhrajyoti.datta@gmail.com>,
-	<michal.simek@amd.com>, Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
-	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>, Borislav Petkov
-	<bp@alien8.de>, Tony Luck <tony.luck@intel.com>,
-	<linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>
-Subject: [PATCH v5 7/7] EDAC/versalnet: Move platform_set_drvdata() to mc_probe()
-Date: Fri, 11 Dec 2026 17:38:13 +0530
-Message-ID: <20261211120936.1762656-8-shubhrajyoti.datta@amd.com>
-X-Mailer: git-send-email 2.44.4
-In-Reply-To: <20261211120936.1762656-1-shubhrajyoti.datta@amd.com>
-References: <20261211120936.1762656-1-shubhrajyoti.datta@amd.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=dwwsdsun
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
+	from:content-type:reply-to; bh=LsYr55XN7x+ZTW/EEG/b1KCYREq4WO0Sg2fM2VOz/Jc=; 
+	b=dwwsdsunpu7c0KC0S/sj25r+7XjHq419TCLnxMm+/2qkvXEXxukkA1U7HyK5f/sIycb4RVPaa8C
+	CjOCxwZgtQgs/tvSAdTjmGJ12KZ0Au/ug+APOFixoBIjU0tlyWBzDkmQ4PmrwsfAc98T9P5QMmHN2
+	duDWuhi8VpomD6JrrLIQo0tJO9ibwFrhdTlq6O2D0eaEFitfUMhKrxvxykg02uUdAVL+/18P4ZBSX
+	/0ms7oGLExUKXJhBceq6yElUdIYacRXCS3LHn0W+d2WvWYQHx6mpSY4yowghMujH6B0M0QngLu2W5
+	FLU1pJ7/wHuC43hm2YgHuPmCDk9eecn99S4Q==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
+	id 1xbzS4-000000082YN-3bFj;
+	Fri, 11 Dec 2026 20:10:17 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 11 Dec 2026 20:10:16 +0800
+Date: Fri, 11 Dec 2026 20:10:16 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: Fei Yu <fei.yu@intel.com>
+Cc: linux-crypto@vger.kernel.org,
+	Kristen Accardi <kristen.c.accardi@intel.com>,
+	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Tom Zanussi <tom.zanussi@linux.intel.com>,
+	Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] crypto: iaa - Only set cache control when the device
+ supports it
+Message-ID: <axvoKMltGbbDnT0b@gondor.apana.org.au>
+References: <20261130071327.3120126-1-fei.yu@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,108 +70,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MN7PEPF00000150:EE_|PH7PR12MB6719:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2932bb0d-5489-4a48-cc1d-08df577fb8bb
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|376014|1800799024|23010399003|82310400026|56012099006|261021123027099003|261102123227099003|261022075727099003|10067099003|261021121427099003|261009223027099003|22082099003|18002099003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	JYSmxc5Jouo1Dth2hXuXkPSRhsdvkWS1P+IrraaEWGE3qNcUhBsIOXpu7+bwPCEaF3iECbxv0DBRU52L8FbVCvNLmF7DIhjX7SYZ+dRJR/KbZeMD8cjg1VFR5S1w1ztKDoOm24RF6E74WQnd1Ye+jf2/6rUtWPhoM4HBLFto3Ti25S3tp1OYW1ru3MH9X9WLQHgQKMPfuSpPVpSCvxoFe9OfJJWn53Hoqybw38fnPUsOo7JDxUfFHC230mZQUPR3R6Xsh7sh49ylPiKCPQjTPzRwpRlUhBPsnnRx2SWw6e4EBAhqtVpUykcvNjA+Ub88xSWJ7gUjUV5Wvj1ZDR6OVS5pLKRtnik71BWvf5v/3haQEVANrfD9npUIuCm94L5KndZP/M1HHlBc/0+dJx6Cdx3yuL6mHfZLjrGF449QpaJgxD+qLcxbEAGtvq+zKqmHqXVUn04WmI6Q30+GCiHu2Evris75DwN9a0VP8AV8pBrBTmabaEEBA/KdRrOqTRFbldx/bMqc6GqyqDxtWAOAP2BsEckqJqqqaoucbct4a6ccHXL15phCz5Eh2pRm2a+pIvfx/ieZAugUjPhTqX/hhd4OQ1cnzCGeXXANefbKKPCiVGkGiXyq6ogelPNKyhYfxqo9/oV2LeTi6AQJUThFMDjxG+MgQV5FiFqrUbWQVbRCFpivxyVLu0kZoWGuzFnR0dwBGyy4kL4JhMoeEaIq6Q==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(376014)(1800799024)(23010399003)(82310400026)(56012099006)(261021123027099003)(261102123227099003)(261022075727099003)(10067099003)(261021121427099003)(261009223027099003)(22082099003)(18002099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	4IbU86+eyQIdtm2B/3cfEyXFUr2EeTdXoYuKyzsP8/uFJQ6neWJp7duiwr64oMyzoLVqrlMPcIoRPdp/e5ODGSToIrsO0XHvjV4AqNIEF0iHFh5/2lBBS7/jhxjlRE8Zj5qIrmc9xhwajRxcn25n9mj7/dVTvbpwB35DiaB2JeKbN7v/NHLZmruxCaTOhKJWB7wI8W4IRU/4Bu4UpmXRH164iB9SgMBYGA9XBC1rh+1dhLYPWpGmXa/2tLTxaL6v3577fF00U5kiiZqTQEQwQKv2nthSAxjruHFkJOfr8/oVXEgbxi1lnhTDPDVO+axYzCU79IEkkuHSjuvly9XPVw1UC+e5Ekqsixo+tdS5jRDl92+GkshZ8yoxTRBNQnd9jMCpsueiuFbVevLwzBZRceAB9ZlNJKTE2VBBKr4h23tmIsoBZ0tpChEBVpPPKdAh
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 12:10:18.1233
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2932bb0d-5489-4a48-cc1d-08df577fb8bb
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MN7PEPF00000150.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6719
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130071327.3120126-1-fei.yu@intel.com>
 
-Move platform_set_drvdata() out of init_one_mc() and into mc_probe()
-so that the driver data is set once during probe rather than being
-redundantly set on each memory controller initialization.
+On Mon, Nov 30, 2026 at 03:13:27PM +0800, Fei Yu wrote:
+> iaa_crypto sets IDXD_OP_FLAG_CC in every compress, decompress and
+> verify descriptor. Cache control is optional: GENCAP bit 2 (Cache
+> Control Support (Memory), cache_control_mem) tells whether the device
+> accepts CC=1. The IAA on Nova Lake does not advertise it (GENCAP
+> 0x671f00801f1411), and fails each descriptor with status 0x11 (invalid
+> flags) and invalid_flags 0x100, so no request is ever offloaded:
+> 
+>   total_comp_calls: 654612
+>   total_completion_einval_errors: 654612
+> 
+> zswap then stores every page uncompressed, which hides the failure
+> apart from the error counter and a "cmp-rec" dump per request.
+> 
+> Set IDXD_OP_FLAG_CC only when the device advertises Cache Control
+> Support (Memory). The capability is read once when the IAA device is
+> added, and stored in struct iaa_device. Devices that support it, such
+> as the Sapphire Rapids IAA (GENCAP 0x71f10901f0105), keep the current
+> behavior.
+> 
+> Fixes: 2ec6761df889 ("crypto: iaa - Add support for deflate-iaa compression algorithm")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Fei Yu <fei.yu@intel.com>
+> ---
+> Tested on Nova Lake (v7.3.4 based kernel, iaa_crypto and idxd built
+> out of tree with this patch): 7 rounds of 512 MB swapped out and in
+> through zswap with deflate-iaa, data checked with SHA-256 each round:
+> 915727 HW compressions, 858471 HW decompressions, 0 einval or timeout
+> errors, 0 software decompressions. Without the patch, all 654612
+> compressions of the same test failed as shown above.
+> 
+> Tested on Sapphire Rapids (Ubuntu 6.17.0-42 kernel, iaa_crypto of
+> v6.17.13 with and without this patch, built out of tree): GENCAP
+> 0x71f10901f0105 on all 8 IAAs, so CC stays set. An fprobe on
+> idxd_submit_desc() shows the same descriptor flags with and without
+> the patch (compress 0x1010c, decompress 0x10c, CC included). zswap with
+> deflate-iaa, 3 rounds of 512 MB each, data checked with SHA-256: no
+> einval or timeout errors, the same as without the patch.
+> 
+>  drivers/crypto/intel/iaa/iaa_crypto.h      |  3 +++
+>  drivers/crypto/intel/iaa/iaa_crypto_main.c | 16 +++++++++++++---
+>  2 files changed, 16 insertions(+), 3 deletions(-)
 
-The pdev parameter in init_one_mc() and init_versalnet() is no longer
-referenced. Remove it from both function signatures.
-
-Reviewed-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-Signed-off-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
----
-
-(no changes since v2)
-
-Changes in v2:
-Add reviewed-by tag
-
- drivers/edac/versalnet_edac.c | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/edac/versalnet_edac.c b/drivers/edac/versalnet_edac.c
-index 614d8c149ddd..af61e141ee67 100644
---- a/drivers/edac/versalnet_edac.c
-+++ b/drivers/edac/versalnet_edac.c
-@@ -935,7 +935,7 @@ static enum dev_type get_dtype(struct mc_priv *priv, int i)
- 	return dtype;
- }
- 
--static int init_one_mc(struct mc_priv *priv, struct platform_device *pdev, int i)
-+static int init_one_mc(struct mc_priv *priv, int i)
- {
- 	struct edac_mc_layer layers[2];
- 	u32 num_chans, rank, config;
-@@ -992,8 +992,6 @@ static int init_one_mc(struct mc_priv *priv, struct platform_device *pdev, int i
- 	priv->mci[i] = mci;
- 	priv->dwidth[i] = dtype;
- 
--	platform_set_drvdata(pdev, priv);
--
- 	return 0;
- 
- err_mc_free:
-@@ -1006,12 +1004,12 @@ static int init_one_mc(struct mc_priv *priv, struct platform_device *pdev, int i
- 	return rc;
- }
- 
--static int init_versalnet(struct mc_priv *priv, struct platform_device *pdev)
-+static int init_versalnet(struct mc_priv *priv)
- {
- 	int rc, i;
- 
- 	for (i = 0; i < priv->num_ctrl; i++) {
--		rc = init_one_mc(priv, pdev, i);
-+		rc = init_one_mc(priv, i);
- 		if (rc) {
- 			while (i--)
- 				remove_one_mc(priv, i);
-@@ -1059,6 +1057,7 @@ static int mc_probe(struct platform_device *pdev)
- 	}
- 
- 	priv->dev = &pdev->dev;
-+	platform_set_drvdata(pdev, priv);
- 	mutex_init(&priv->ept_lock);
- 	init_completion(&priv->rpmsg_ready);
- 	amd_rpmsg_id_table[0].driver_data = (kernel_ulong_t)priv;
-@@ -1099,7 +1098,7 @@ static int mc_probe(struct platform_device *pdev)
- 		goto err_init;
- 	}
- 
--	rc = init_versalnet(priv, pdev);
-+	rc = init_versalnet(priv);
- 	if (rc)
- 		goto err_init;
- 
+Patch applied.  Thanks.
 -- 
-2.43.0
-
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
