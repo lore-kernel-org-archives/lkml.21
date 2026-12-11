@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796952850;
-	b=IlDotQIrj3k0hNyv/5LLydsjycyiTZB8wey6lMHn8H5arHUPLtSxLp30PQa7VjhMNckp
-	 3EOykP+fww4l7ZOsBRrODa05NLG/2Alr4aXfa6nar7EVsRCQQPb4+zXoVFbi2B+MpoOFZ
-	 lw5LA1cUzrPNRbMY+N4BNECaR9VIpt5SJTIH6uvN0VEo1gSSUMX9lsCc4ae6zteZlHE8w
-	 YdEKvBJ5DdnsbhoVjuC32BZrzW03knd226PzUuqxAumrDalhrMXl5gOoR0to3mom8XxtO
-	 Y04BgXWdx5YEyd+CAGFrSB9S79s1XvNMIspW59QsUNzyCtaEIKQUsszUXPH4hlnwk8A==
+	t=1796952857;
+	b=Zi2XWIZ70BwqlBAjkrn/Lh6iAtDLJpN9LYpsi44aQG2P5kErjBh95d9JrZMJoqOVH3Yj
+	 jbT1cs4AwuHu3EiJgcbZfOpLNHS5B3emxY5rBsG7Y0reRn/E1yB8YMtiaMw9JStol8uqZ
+	 /IlbZ0D1oD9o0YqiI7TZqj8+zegkwdrmcy7ewVjJO1ALZb5RXH4y52/zdMPc33Pz2G7dX
+	 76iMKWnqu86NVIxsv9/088Us6isfg1B/5dEiTBBrWreTJdayn1IF20+h0B53PZq7ERLkv
+	 0Q96X9Sf45G1iiHTYmwkN0zK49b1LRAX2sFYU6aHOhyRFJMpBUbgqmjBrc7CL0Wfz/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796952850;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796952857;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=ncciUP+58FF2Wjto1P5OO1c/gtwr3Cz41718bD3U2ds=;
-	b=ovAw0dbZxprxp4fYbLKjzhuLDcwJw403soBobretfugM4Bbxusv5Ukp/Z+5L0NOU2hyZ
-	 szteRH/LvFndAuY+whIdm9DfS8OXWtNgVENPp2lsaGO6oCNmsalRtdBcBgdTILuKtwiDc
-	 A2/EDN6Kny3J51DmJH1MOMRXKoY8QyR4qWeZdYOcDZ01dA6745pPNsRBPAy//WEBZ68Cl
-	 gFovVuW6zVt8iKfhaxAlEJkeSknGgpzogSel3S+pmavDnmgp2sxkoPlJCZ4q/wEI+7AwJ
-	 9Ms4sUAkhMstGc90Js6KQssXlYOg+cscdvzrDThYyoWkK9CH1YqI7IFpKGvfg08iBOA==
+	bh=/gHEIVIHZ3OypaPiU18oS0hEwe6WihCTiCKy0U+6uo0=;
+	b=n+us3aS0fnL3o2m0ORNAp9+dLWVGhbcNnJhfm2/uYGKPYfFLN8rvrig9INUqrNLwDJxg
+	 IxfEuUf7Njcu9xlbEe4srlHSrgU/azIgIouf4PINFVCZ7vNia/O3gNmAYNU3IUDUZYb77
+	 BpgDHB3QGvln471vyzEhn64AYk9hoy1o/ZC1b22x0MddBLB4ZJ9TJS3IuHP2xnbA+elsx
+	 3KCB56uqb3jssmo5OLFtRTe/Qf5xxk9vju8tGOAFrPcW1ynOhkHd/3+mgFQsMRcAve8t1
+	 7hdy1BUr3VRv3fv2x8WbA9OoHglO1xJR9loESip7GtBnrmMDowZyREczk7PrMSiElrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GkKryLGp;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dhqSvMwV;
+	arc=none smtp.remote-ip=74.125.82.72
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57F05606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:34:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57F05606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30D80606A32F
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:34:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30D80606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GkKryLGp
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38751f8cc15so515346eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:34:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dhqSvMwV
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5d5f27b91so437169c88.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:34:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796952850; x=1797557650; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796952855; x=1797557655; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ncciUP+58FF2Wjto1P5OO1c/gtwr3Cz41718bD3U2ds=;
-        b=GkKryLGplTHQXxnWIqS0E2ytBiXCGy+en3LjVR/NzREUbOFNukL1VJX2uKHYYOQm1i
-         dNpsZLSkdp4lYkCtlK7EW9kqCS1FUbOmDkEZmz2tcO9GowHXDNqumNJLaZj14kRwzMu2
-         HYuaZLBVuXs+sidF14g9819zVFAXstsbJMwpydYS3cqG2gchJw1zX8pz/kYP36JZBgP3
-         sggCt4hI/67TRsk5O5nlGUZQ+t0LcM6qA7Tz1phE/wKXsH8sGLle2wlNpWMLeEMfJG9e
-         2e3ALsNFRrkNafvrEpTY/TxjvheXxKvpFfuT2cCsPyWvBpsRJT+gkbxe4qt31iX8I4jy
-         /K4A==
+        bh=/gHEIVIHZ3OypaPiU18oS0hEwe6WihCTiCKy0U+6uo0=;
+        b=dhqSvMwVSc5GyURnvDoljLpMCfYKCGgvO4FQ61sLFq0Ik3Zhw86HBYlRFAPqMuiwSp
+         By7RZrMbTVe5SVu9sCQRVyxkJQ+rVi6SLH1Y1wW7dXOIotegHBAqA0Hir1u2i30ECD3j
+         SA/dcKmKN495V/02o+8co6zvs7s9q9RrqYJ94MimbIb5qkJAKIw0m8DAVzypUVKQCMzC
+         CNw1q/355kUVrDL7/yZe2FyKHOHKlwMu9xmvM76lIc7B9MEMf0LD3Mki/mpFlH1So976
+         yrbkhu5B6RYwyoesrdMhlXLXiqagVxrbOAjXoPWPqITb4x+8zk/0qpxHfGXYCL1FK122
+         K7Qg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796952850; x=1797557650;
+        d=1e100.net; s=20260707; t=1796952855; x=1797557655;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ncciUP+58FF2Wjto1P5OO1c/gtwr3Cz41718bD3U2ds=;
-        b=IzXPCV3L4p1cZD++eZrKUB3Fh4Vs9oQohP+qBUZK3dHGUgI7cRGlhCpEum6p7EEQzn
-         epnKpO52PVBiUyAblSGuQIJa9FwHVMoqy27Qn5+wl7IE17tw3VOBUJjDGdHfXl0KMSpE
-         nfsbCWzX1yFbsFM5uPPIMFjH8V1ejCVGhQwUd7NaOl08cAgnyr//DPYZczLvaq/uoHPp
-         rE1vA7WzbwPBcmLBD1oglXTvZ2Qp1m/bOp6X4KO+5YWeqvW9zKwHvoyXCpdubdQLQfRo
-         5DG1WEBANW/EXOD/nT6WxN8b+i8n8ns0LcrTR+5lJIwb1fVNCrTa1lceQillC9emoqlr
-         H0qA==
-X-Forwarded-Encrypted: i=1; AL+hErFlInURPD5vNs07xcupBGulKW+ZrbpDDPQQt2+qkZfKm7p5AmD5IKmdRT1qgovidG7nmf0WyA5aW7/Y81Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHgemdNsADUkm2vbK8iG6GKZagAetPnaSDlNugbevoKF/r10aK1
-	DNfOpU4YVdWXffqiIM0sZeUDTZAPfIZY6IACd+f9QbvIq45hYPjruBnbl1oGTCMvRQp/tWFNuby
-	5eQC1dntaMubCzw==
-X-Received: from dycqb9.prod.google.com ([2002:a05:7300:fe89:b0:386:b61f:b88e])
+        bh=/gHEIVIHZ3OypaPiU18oS0hEwe6WihCTiCKy0U+6uo0=;
+        b=kFi/BfBd7Yh2LDMOZ1RThbW0Fwe9hKwOv/CLloBOTQOE7s3W6Vdn7wybX00956rh79
+         YOeC9+6YGeEA/rqajx5eGR78fI2yXh3ZmEoKmw0yt3R5EBYDVldOm9AQb8fShCZV89mr
+         VIywANUJ0Whr/dUxE+tPhfdz1Y0AnIgO4aH6ul+CDMCiFPw8TtWezAuasxJP6m9sXec3
+         xGIbwzK8RkvQge/ybCgETfq+qZUT0B1fpAx7K55m/lHEUjbWAOfau3v+Olo9w4wSiVyE
+         /MRVEHjfvMV2LnJIXS4oMvDj/2gPMZ+V50KfHZ8IlHWlv7cB9KScL27lZkmHV5N4Rrx3
+         0OXQ==
+X-Forwarded-Encrypted: i=1; AL+hErGfLJ2KipyCgtVj9gTOpViRRowDkBj+EG1iTqXDkOXKMwbfnHPVv10w4+QHsaFo35f5EOjjQwLLl4TKTo4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+hOMm6PqHDho7YW7ulxriR4vhp0EBJf99+G3IALBIVdox4UugC
+	4SjL1hE82HmC7oPowcR5+sKeERFXTA433K/bzjKOaZFEikHSnvo9NnHzGTRaiYPpcyKyz7eXp0d
+	t+Sm7AsZAM02q3Q==
+X-Received: from dlbuy13.prod.google.com ([2002:a05:7022:1e0d:b0:1a7:17d1:fc4a])
  (user=wusamuel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7301:4902:b0:384:988d:6ec2 with SMTP id 5a478bee46e88-389e3680112mr970116eec.33.1796952849328;
- Thu, 10 Dec 2026 17:34:09 -0800 (PST)
-Date: Thu, 10 Dec 2026 17:32:18 -0800
+ 2002:a05:7022:7f0e:b0:1b5:330f:6209 with SMTP id a92af1059eb24-1b614dc23a0mr1016231c88.20.1796952854846;
+ Thu, 10 Dec 2026 17:34:14 -0800 (PST)
+Date: Thu, 10 Dec 2026 17:32:19 -0800
 In-Reply-To: <20261211013215.2443888-10-wusamuel@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261211013215.2443888-10-wusamuel@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211013215.2443888-16-wusamuel@google.com>
-Subject: [PATCH v5 6/8] docs/procfs: Document KALLSYMS_QUERY_* ioctls on /proc/kallsyms
+Message-ID: <20261211013215.2443888-17-wusamuel@google.com>
+Subject: [PATCH v5 7/8] tools: Copy KALLSYMS_QUERY_* definitions to linux/fs.h
 From: Samuel Wu <wusamuel@google.com>
 To: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
 	Randy Dunlap <rdunlap@infradead.org>, Alexei Starovoitov <ast@kernel.org>, 
@@ -101,42 +101,82 @@ Cc: Samuel Wu <wusamuel@google.com>, kernel-team@android.com,
 	linux-kselftest@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Add kallsyms to the /proc file table, and a short section that refers to
-the KALLSYMS_QUERY_* definitions in include/uapi/linux/fs.h.
+Copy the KALLSYMS_QUERY_* definitions from include/uapi/linux/fs.h for
+the proc selftests.
 
 Acked-by: Andrii Nakryiko <andrii@kernel.org>
 Signed-off-by: Samuel Wu <wusamuel@google.com>
 ---
- Documentation/filesystems/proc.rst | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ tools/include/uapi/linux/fs.h | 58 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 58 insertions(+)
 
-diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
-index fa7a468e8edf..442aae9ebd9e 100644
---- a/Documentation/filesystems/proc.rst
-+++ b/Documentation/filesystems/proc.rst
-@@ -761,6 +761,7 @@ files are there, and which are missing.
-  ioports      I/O port usage
-  irq 	      Masks for irq to cpu affinity			(2.4)(smp?)
-  isapnp       ISA PnP (Plug&Play) Info				(2.4)
-+ kallsyms     All kernel symbols (see text)
-  kcore        Kernel core image (can be ELF or A.OUT(deprecated in 2.4))
-  kmsg         Kernel messages
-  ksyms        Kernel symbol table
-@@ -1368,6 +1369,14 @@ Provides counts of softirq handlers serviced since boot time, for each CPU.
-     HRTIMER:         0          0          0          0
- 	RCU:      1678       1769       2178       2250
+diff --git a/tools/include/uapi/linux/fs.h b/tools/include/uapi/linux/fs.h
+index f0a26309b6d5..302e74ed4c39 100644
+--- a/tools/include/uapi/linux/fs.h
++++ b/tools/include/uapi/linux/fs.h
+@@ -567,4 +567,62 @@ struct procmap_query {
+ 	__u64 build_id_addr;		/* in */
+ };
  
-+kallsyms
-+~~~~~~~~
++/* /proc/kallsyms ioctls. -EPERM if the opener cannot see kernel addresses. */
++#define KALLSYMS_QUERY_BY_NAME	_IOC(_IOC_READ | _IOC_WRITE, PROCFS_IOCTL_MAGIC, 48, 0)
++#define KALLSYMS_QUERY_BY_ADDR	_IOC(_IOC_READ | _IOC_WRITE, PROCFS_IOCTL_MAGIC, 49, 0)
 +
-+Lists the kernel symbols of vmlinux, loaded modules, and dynamic sources such
-+as BPF JIT images. The ``KALLSYMS_QUERY_BY_NAME`` and ``KALLSYMS_QUERY_BY_ADDR``
-+ioctls find one symbol by name or by address without parsing the text. See
-+``include/uapi/linux/fs.h`` for their structs and errors.
++enum kallsyms_query_flags {
++	/* Match query_name as a prefix. */
++	KALLSYMS_QUERY_NAME_PREFIX = 0x01,
++};
 +
- 1.3 Networking info in /proc/net
- --------------------------------
- 
++/*
++ * Symbol returned by a query. Each buffer pointer and its *_len must both be
++ * set or both be 0. When set, the kernel sets *_len to the string size
++ * including the NUL, even if the buffer is too small and the ioctl fails with
++ * -ENAMETOOLONG. The module name of a vmlinux symbol is "".
++ */
++struct kallsyms_query_sym {
++	__u64 sym_addr;		/* out - start address */
++	__u64 sym_size;		/* out - bytes to next symbol, 0 if unknown */
++	__u64 sym_name;		/* in - user ptr to name buffer, or 0 */
++	__u64 sym_name_len;	/* in/out - buffer size / string size */
++	__u64 sym_module;	/* in - user ptr to module name buffer, or 0 */
++	__u64 sym_module_len;	/* in/out - buffer size / string size */
++};
++
++/*
++ * Find a symbol by exact name, or by prefix with KALLSYMS_QUERY_NAME_PREFIX,
++ * in the entries of /proc/kallsyms, except undefined module symbols. vmlinux
++ * matches come first. A query_module of "vmlinux" selects the core kernel;
++ * any other name selects that module's symbol table, excluding freed init
++ * functions and pseudo-modules ("bpf", "__builtin__*").
++ *
++ * Each call returns one match and sets pos to its position, even on
++ * -ENAMETOOLONG. Start with pos 0 and use pos + 1 for the next match, until
++ * -ENOENT. Use pos only with the same query. Matches can be skipped or
++ * repeated if symbols change between calls.
++ */
++struct kallsyms_query_by_name {
++	__u64 size;		/* in - sizeof(struct kallsyms_query_by_name) */
++	__u64 query_flags;	/* in - enum kallsyms_query_flags */
++	__u64 query_name;	/* in - user ptr to name or prefix */
++	__u64 query_module;	/* in - user ptr to "vmlinux", module name, or 0 */
++	__u64 pos;		/* in/out - start position / match position */
++	__u64 sym;		/* in - user ptr to struct kallsyms_query_sym */
++	__u64 sym_len;		/* in - sizeof(struct kallsyms_query_sym) */
++};
++
++/*
++ * Find the /proc/kallsyms entry that covers query_addr, or return -ENOENT.
++ * ftrace trampolines and kprobe pages are not resolved yet.
++ */
++struct kallsyms_query_by_addr {
++	__u64 size;		/* in - sizeof(struct kallsyms_query_by_addr) */
++	__u64 query_flags;	/* in - must be 0 */
++	__u64 query_addr;	/* in - kernel address */
++	__u64 sym;		/* in - user ptr to struct kallsyms_query_sym */
++	__u64 sym_len;		/* in - sizeof(struct kallsyms_query_sym) */
++};
++
+ #endif /* _UAPI_LINUX_FS_H */
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
