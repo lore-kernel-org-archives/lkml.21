@@ -1,52 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981676;
-	b=ngt7n1PwSPdlci6G3OwJqQ6eN1pTkjnvy75nLRK6+uO6PIycnAwKWc/yI/9XGtXz6UZv
-	 xJhr9kEUO8IQP8QOtjlpZnwz0H/CaRw20pHd47E/4x3fzg+ZgFOJzWmPF0lLzfMxp/iOL
-	 zg32KsCbVRz7b07RxfxrP4LMYb+TmiM7I4qTvpssWuv/qoCR8dFKYjnikWlNqdEP782aL
-	 NWbaUuJNLaYuCRQL5tHwdDuedjS2g4eOBAW36YqvTTicdlGTLksVqiEOKr6d5onEg24i3
-	 IFh/t5ouqZcbkGerm1eac9twMvTYsHZsLbRJF6XRKPLmA291YcH0ZV8bZnOhKT9fUsw==
+	t=1796981691;
+	b=ycfDKH4uXCbTOZofvAvFsih8lihTpjp/dbAxM5FopX7jOwomLfUY/1yJtxzxKi76AYBW
+	 uS755bS2H7mSNJmoSXMBJUOjNxeK9uD74ZxU/b/HZRa6tj+wKbDLZKvsOH3y73KmLhBNC
+	 5YyGsQ3fZ3wX988Y2v7Yge/BQjtSbms31oEchqYCyEyrKGAo9rvSS6cluC8fUMnww4fgv
+	 FrDf3Kx4PgJmmcPxWFwOlm+mCtDwKImr9x7CiAgFH5Yb25NauLPBwL+soKMENaR/AI65C
+	 7lI2PoPz//zF1Tba2uwQzJ5UXgz/nQb7ieyj5gFLxKOPPxipAnnz6KGeZ+Q0GLgBgYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981676;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=s155imQXPK9jLKvdrTJPpYV8h15tomzRyTXS8gbWuTE=;
-	b=WHt+C6h7+EMBINMsk1A+ZBP+Oxh8BP1AnAjllRlltohpVNDUNC6yxEZ6FrILfehGfolm
-	 91bb0zIVonnRKWku8xsXBu+Ghya1Ak0J1Nuj+65CvA06mIkeRfuOEz5QaWh0Nt6VSiRcO
-	 lFiqVOCyGJH85b4GhZN2ahHTscnVDRYy63Tg77C7TbdnE1ppVAIAmwtV2EVfyHKiWrrO9
-	 go7RR7Y9AZKP3F0HgRioTO/FhIgfD/8R468sF66SGsJ8emLW2PrfHBMbXZLAGdH35SebD
-	 3EKPGPSbgeTofjnk53sH039Eq9V6XJPl1dOOt4I8KtYIZu9KZGivu1iF+SvrRDI0Owg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981691;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=d/GQjUoowke6KUiq5M6Vcx3L9pVkYYoWwWAjxVz+gf4=;
+	b=zZh4b8ta41EonS/ZJitMciKSZ+kyxxtqWAmAmPrIqG2ump1t8wMtkOIeNGUQ/aFpskyn
+	 s0CobmxEDkUhI7BHq4JeUoVoANqhrKc8N4Kt+8Sfmh+F2iU1zZU3wBC69x44m4cpP7/eE
+	 CekmFy7ZmbAeaTO/k+Tr6uC3ERmzNoyuwpUhUMBaKR/EKoytLHf5u5Yi6C79KvJnGUlPn
+	 H1Tp7+ke4K5P/93nlO0TTeJyrdzbEMj+P3Ntf6FtZx0v/Hxl+UWxVJJ/iklNIg25ZFf6P
+	 uXSPGS2N2sMYkWi5m6oQExuDw9kG+d2ZZ4LLIK6re6N3iIaRCuLhf9NVPbZilg1XIbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=U7NhzwTE;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a28pwfZR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A363606A31A;
-	Fri, 11 Dec 2026 09:34:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A363606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08DEB606A31A;
+	Fri, 11 Dec 2026 09:34:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=U7NhzwTE
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7096fd334;
-	Fri, 11 Dec 2026 17:34:32 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	intel-wired-lan@lists.osuosl.org,
-	netdev@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net] e100: create the command block pool before register_netdev()
-Date: Fri, 11 Dec 2026 17:34:30 +0800
-Message-ID: <20261211093430.605277-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a28pwfZR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DADA1F0093B;
+	Fri, 11 Dec 2026 09:34:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796981690;
+	bh=d/GQjUoowke6KUiq5M6Vcx3L9pVkYYoWwWAjxVz+gf4=;
+	h=From:Date:Subject:To:Cc;
+	b=a28pwfZRuRCNdvhEBL17sI/M2s1HDHJ0UKl0dCU8eXXxqHmT/HHb++RAJf4ENHnKO
+	 M/2IHryT+PNPSzuOXP2qIYkaxRU+kbur6VyHCVD4e0W0pVL5Kk5RhcXM84j86q9Ata
+	 iZakGx9fJKkc53rWs6I+8XggdynWHRsla4HZiTTobpAQzUyJVVVUTgOUuHslNX2Azb
+	 PvzN/OTHdMStdXRpPbsQ7by8pulgyU9daFi1Tfd0h+3fUSITxK1iHL++K5Jdc5rA/K
+	 qINTz56aGyDU2AkifiaJucFwKa3m+mmHdBgRwqSmKGqJ4tZ8shTqSsktO0wwSJxnT7
+	 VFTCfPnwFh4uw==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+Date: Fri, 11 Dec 2026 10:34:38 +0100
+Subject: [PATCH v2] null_blk: allocate backing memory with kmalloc()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,106 +52,171 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26474488003a1kunm08ba54fdd1777
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTxkeVh1LQk0dSUsYTUwYQ1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=U7NhzwTE4tm5NjeknweLkM+nMTTtfR8y7aHe5yGXU2SvT5MJaP3vnO9PE5+dfr27OuJ1LAFZLrKYX44L4PGlO/DTy0vqrs51RHPPhaP07lfDbn+LE9md537GXDQ6C3VTojpy8ISHzxdqTZ+4YtJh1cDQUhMB97SlFrPPOyO78Dw=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=s155imQXPK9jLKvdrTJPpYV8h15tomzRyTXS8gbWuTE=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-null_blk-kmalloc-v2-1-902d35868727@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAK3DG2sC/2WNyw6CMBBFf4XM2ho6vIIr/8MQU2CASmlNC42G8
+ O9SdOfyJOeeu4IjK8nBJVrBkpdOGr0DniJoBqF7YrLdGTDGnGNcMr0oda/VyMZJKGUalooWk0z
+ wIhUI++xpqZOvI3mrvuyW+kHNHDrBGKSbjX0fn54H75fn8X/ec8ZZkndFiUWXZ4jXkawmdTa2h
+ 2rbtg9l+DAvwwAAAA==
+X-Change-ID: 20261209-null_blk-kmalloc-4ad235a174a2
+To: Jens Axboe <axboe@kernel.dk>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
+ linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Andreas Hindborg <a.hindborg@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4781; i=a.hindborg@kernel.org;
+ h=from:subject:message-id; bh=U8SPG/GLGK+n8P4p0w5ftvaLnuxVzRGeVwzxFo9fC/g=;
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrG8Ow2u7zoeuwdT/y0sdPArBa3CRnVGuGuFfVT
+ jJr++UsVz+JAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCaxvDsAAKCRD6UCkIqsW9
+ 0McAD/47KqZX90rAbZpkNW9x6XtIZp0R4iX40faCjepvhPZm1ZYdxBxyHp14V8KJt/E0BNah539
+ K6wVjVzJucuY/XD0kHsWdjaSobPV5QUAY4NdgGu7cAJaNh4zZYNflaU9r+/1BibEXux1pAPk/RR
+ qHjG6Pl6HSS6XLTjvmWEYwnCwYQdHgnwBeux5O31qkv++hnRJFQbOG3mJTGE08Jp8kjEfpCLBKT
+ +aI9S3a8d9O4DokkY5EGoTQoDXJryV8drB9ticLTkfbgvLry35ilUdNrl2i8OSFt2iYQrlrOWGI
+ s85pTPhTcuXFYHpgiCo+8Nitv4otioy+bO9bvz75XshXrIH0OOgo874/VJbhF2Hd5G1i8sxVb6K
+ //atfAs/3ZSLCFlR600QZe19DUfcLDrrwG+mxa/RBQ34v9PGLBs3YkcYZvy+hpXuvkM488L83eT
+ TV7e2TmDj/Ahco5PRVbQztmCcbTvSR+eqDQBdS9dY+8ho5kCuFw0aw0PJHIH2uXlDhJSrtgz9MY
+ CLRq7xgpigzEIe+qkzkf9ciVqvJ6uOKsxu5GnMezCDzgHPEkcViaDC1OivEBPKyLyDn+zITSSC6
+ +7dqrGeCY/ct3EgoFDNBtYBAcDJTz/hsWIrJlMdglceyYxS5NYtoqDwwU3fneniYp9MXBoccgu0
+ vsBiCSl4xxpxSew==
+X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
+ fpr=3108C10F46872E248D1FB221376EB100563EF7A7
 
-e100_probe() registers the net device and creates nic->cbs_pool with
-dma_pool_create() afterwards.  register_netdev() publishes the device in
-sysfs and releases RTNL before it returns, so the interface can be brought
-up while probe() is still between those two calls.
+A memory backed null_blk device stores its data in pages that it
+allocates directly from the page allocator with alloc_pages().
 
-e100_open() then runs e100_up() -> e100_alloc_cbs(), which passes the
-still-NULL nic->cbs_pool to dma_pool_zalloc().  dma_pool_alloc() takes
-pool->lock without checking the pointer, so enabling the interface in that
-window dereferences a NULL pointer.
+Drivers should not work on raw pages [1]. struct page is going to lose
+its reference count and other fields, and code that needs metadata for
+a page frame will have to use a proper memory descriptor.
 
-Found by a static analysis of probe() ordering in network drivers.
+null_blk does not need a page. It needs a PAGE_SIZE buffer to copy data
+to and from. Allocate the buffer with kmalloc().
 
-Create the pool before registering the device.  If registration fails,
-destroy the pool instead of unregistering a device that was never
-registered.
+The buffer is always mapped, so access it directly with memcpy() instead
+of using kmap_local_page(), memcpy_to_page() and memcpy_from_page().
+memcpy_to_page() also flushed the data cache for the page. That is not
+needed, as the buffer is never mapped to user space.
 
-The crash seen when the device is brought up during the window:
+The memory still comes from low memory, as alloc_pages() was called
+without __GFP_HIGHMEM. It is still not zeroed either. The bitmap in
+struct nullb_page tracks which sectors hold data, and sectors without
+data are read as zeroes.
 
- Oops: general protection fault, probably for non-canonical address
- 0xdffffc0000000005: 0000 [#1] SMP KASAN NOPTI
- KASAN: null-ptr-deref in range [0x0000000000000028-0x000000000000002f]
- RIP: 0010:kasan_byte_accessible+0x15/0x30
- Call Trace:
-  <TASK>
-  dma_pool_alloc+0x66/0x400
-  e100_alloc_cbs+0xe6/0x260
-  e100_up.part.0+0x17/0x1e0
-  e100_open+0x50/0x90
-  __dev_open+0x231/0x460
-  __dev_change_flags+0x2e9/0x390
-  flags_store+0x11e/0x150
-  </TASK>
-
-Fixes: 98468efddb10 ("e100: Use pci pool to work around GFP_ATOMIC order 5 memory allocation failure")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Link: https://lore.kernel.org/r/410e230b-a0b7-4439-9a47-95e556e9d2d7@kernel.org [1]
+Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
 ---
-Tested on a Linux 7.3 debug kernel (KASAN and LOCKDEP enabled) with QEMU's
-i82557b NIC: rebinding the device while the register_netdev() return path is
-delayed with kprobe_widen and then writing IFF_UP through the sysfs flags file
-produced "Oops: general protection fault, probably for non-canonical address
-0xdffffc0000000005" and "KASAN: null-ptr-deref in range
-[0x0000000000000028-0x000000000000002f]" with dma_pool_alloc, e100_alloc_cbs,
-e100_up and e100_open in the call trace, in 3/3 runs.  The report is raised by
-the KASAN check on spin_lock(&pool->lock) at RIP kasan_byte_accessible.
-e100 is built into that kernel, so the patched module could not be loaded to
-rerun the trigger; the changed file builds with W=1 and default flags without
-new warnings and checkpatch --strict is clean.
- drivers/net/ethernet/intel/e100.c | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+Changes in v2:
+- Rebase on axboe/for-7.5/block.
+- Drop the page index from `struct nullb_page`, since `page->private` is no longer used.
+- Link to v1: https://msgid.link/20261210-null_blk-kmalloc-v1-1-36f7927f6522@kernel.org
+---
+ drivers/block/null_blk/main.c | 29 +++++++++++------------------
+ 1 file changed, 11 insertions(+), 18 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/e100.c b/drivers/net/ethernet/intel/e100.c
-index 29960762e64a..27232358e65e 100644
---- a/drivers/net/ethernet/intel/e100.c
-+++ b/drivers/net/ethernet/intel/e100.c
-@@ -2945,10 +2945,6 @@ static int e100_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	pci_pme_active(pdev, false);
+diff --git a/drivers/block/null_blk/main.c b/drivers/block/null_blk/main.c
+index d3eef8d3bc46..d07560e418b6 100644
+--- a/drivers/block/null_blk/main.c
++++ b/drivers/block/null_blk/main.c
+@@ -49,7 +49,7 @@ enum nullb_device_flags {
+ /*
+  * nullb_page is a page in memory for nullb devices.
+  *
+- * @page:	The page holding the data.
++ * @data:	The PAGE_SIZE buffer holding the data.
+  * @bitmap:	The bitmap represents which sector in the page has data.
+  *		Each bit represents one block size. For example, sector 8
+  *		will use the 7th bit
+@@ -59,7 +59,7 @@ enum nullb_device_flags {
+  * null_make_cache_space
+  */
+ struct nullb_page {
+-	struct page *page;
++	void *data;
+ 	DECLARE_BITMAP(bitmap, MAP_SZ);
+ };
+ #define NULLB_PAGE_LOCK (MAP_SZ - 1)
+@@ -879,8 +879,8 @@ static struct nullb_page *null_alloc_page(void)
+ 	if (!t_page)
+ 		return NULL;
  
- 	strcpy(netdev->name, "eth%d");
--	if ((err = register_netdev(netdev))) {
--		netif_err(nic, probe, nic->netdev, "Cannot register net device, aborting\n");
--		goto err_out_free;
--	}
- 	nic->cbs_pool = dma_pool_create(netdev->name,
- 			   &nic->pdev->dev,
- 			   nic->params.cbs.max * sizeof(struct cb),
-@@ -2957,6 +2953,11 @@ static int e100_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	if (!nic->cbs_pool) {
- 		netif_err(nic, probe, nic->netdev, "Cannot create DMA pool, aborting\n");
- 		err = -ENOMEM;
-+		goto err_out_free;
-+	}
-+	err = register_netdev(netdev);
-+	if (err) {
-+		netif_err(nic, probe, nic->netdev, "Cannot register net device, aborting\n");
- 		goto err_out_pool;
+-	t_page->page = alloc_pages(GFP_NOIO, 0);
+-	if (!t_page->page) {
++	t_page->data = kmalloc(PAGE_SIZE, GFP_NOIO);
++	if (!t_page->data) {
+ 		kfree(t_page);
+ 		return NULL;
  	}
- 	netif_info(nic, probe, nic->netdev,
-@@ -2967,7 +2968,8 @@ static int e100_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	return 0;
+@@ -894,7 +894,7 @@ static void null_free_page(struct nullb_page *t_page)
+ 	__set_bit(NULLB_PAGE_FREE, t_page->bitmap);
+ 	if (test_bit(NULLB_PAGE_LOCK, t_page->bitmap))
+ 		return;
+-	__free_page(t_page->page);
++	kfree(t_page->data);
+ 	kfree(t_page);
+ }
  
- err_out_pool:
--	unregister_netdev(netdev);
-+	dma_pool_destroy(nic->cbs_pool);
-+	nic->cbs_pool = NULL;
- err_out_free:
- 	e100_free(nic);
- err_out_iounmap:
--- 
-2.43.0
+@@ -1028,7 +1028,6 @@ static int null_flush_cache_page(struct nullb *nullb, struct nullb_page *c_page,
+ 	int i;
+ 	unsigned int offset;
+ 	struct nullb_page *t_page;
+-	void *dst, *src;
+ 
+ 	t_page = null_insert_page(nullb, (sector_t)idx << PAGE_SECTORS_SHIFT,
+ 				  true);
+@@ -1046,22 +1045,16 @@ static int null_flush_cache_page(struct nullb *nullb, struct nullb_page *c_page,
+ 	if (!t_page)
+ 		return -ENOMEM;
+ 
+-	src = kmap_local_page(c_page->page);
+-	dst = kmap_local_page(t_page->page);
+-
+ 	for (i = 0; i < PAGE_SECTORS;
+ 			i += (nullb->dev->blocksize >> SECTOR_SHIFT)) {
+ 		if (test_bit(i, c_page->bitmap)) {
+ 			offset = (i << SECTOR_SHIFT);
+-			memcpy(dst + offset, src + offset,
+-				nullb->dev->blocksize);
++			memcpy(t_page->data + offset, c_page->data + offset,
++			       nullb->dev->blocksize);
+ 			__set_bit(i, t_page->bitmap);
+ 		}
+ 	}
+ 
+-	kunmap_local(dst);
+-	kunmap_local(src);
+-
+ 	xa_erase(&nullb->dev->cache, idx);
+ 	null_free_page(c_page);
+ 	nullb->dev->curr_cache -= PAGE_SIZE;
+@@ -1154,8 +1147,8 @@ static blk_status_t copy_to_nullb(struct nullb *nullb, void *source,
+ 		if (!t_page)
+ 			return BLK_STS_NOSPC;
+ 
+-		memcpy_to_page(t_page->page, offset_in_page(pos),
+-			       source + count, temp);
++		memcpy(t_page->data + offset_in_page(pos), source + count,
++		       temp);
+ 
+ 		__set_bit(sector & SECTOR_MASK, t_page->bitmap);
+ 
+@@ -1183,8 +1176,8 @@ static void copy_from_nullb(struct nullb *nullb, void *dest, loff_t pos,
+ 		t_page = null_lookup_page(nullb, sector, false,
+ 			!null_cache_active(nullb));
+ 		if (t_page)
+-			memcpy_from_page(dest + count, t_page->page,
+-					 offset_in_page(pos), temp);
++			memcpy(dest + count,
++			       t_page->data + offset_in_page(pos), temp);
+ 		else
+ 			memset(dest + count, 0, temp);
+ 
+
+---
+base-commit: fe225321b902907bc112577b33b0defd255844f2
+change-id: 20261209-null_blk-kmalloc-4ad235a174a2
+
+Best regards,
+--  
+Andreas Hindborg <a.hindborg@kernel.org>
+
 
