@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796980759;
-	b=Go58L7DjbrQnOWqlWVn2Fu9KRbKmn+GCyuAw7K0I/CCxzjpEJJQ9FGrvXOEi0HFHu6ih
-	 hF2wpTGINSB9u6FTvV/7gVDW+4qUU03Hzgtjx4nFGQqxrhUCOqY8zGvG0f+3GcaHkjlm7
-	 hzCYSKQk0Mhd5VLCIcgt3wT52bZ0hPd4GWWZJ+z8poZDQtMrupuLa50Wn8F6ayB49mVbq
-	 k64ivhFo20jGcnhXAdgJHVfpUqlvm7fSfRfdxCMIK1JzlB9n6EhQDArppje7atagPtVak
-	 LwoAgJqHogDx4lmImiiscZGkPikF6rd+Qqs3vOwtMdL7OdXyj+XUaa15M/0ESgZlrNw==
+	b=SsfXsXfESS6SqK7p0rF9QcBuss5/K2L9IG1yt2VobAufgWetprQL13yi87L7YozkyPuB
+	 mglzA0Q50vARtg8IedsYUW5PnlQb5VaS3Iu4RmSlPEuPc1M5n1CLwq7Tok7UFc7Rgwt8T
+	 H9ABPsBGI77bkWjvyRw0YoRI1NLm+GXIpDwgFSa2PpT6GcdU5JWp3HelYaaA8BlUUJaUq
+	 7qjATLprFrAddTOA+rD0wZWrQB6eAYQ2HgXLuBKEAsRf41pV9mxLH6e7mqW5vMHC/NyKs
+	 0GMy2+AKMnA+GOb6YRdT113Xo/SHqHjN+9nwxDUBgJocQRHT2HzfU1RIeSRfZyjZVAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796980759;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=FkrmiBS3+MpwAy0n77s6HzvhR1pR6PkShEOO99K6iv0=;
-	b=HPif9fZGGruNU0gqLi9L5h6qFQEWuSKQBd9T18qZLEbM1YNRsJTC1adacpuvPZYzjCfo
-	 pghTW4zHnb7AmI5jiPNsu+b7ugOSU54k86uwlQ3IXR7fHyEzYPfEFoEbew/QWhSVGn2Fl
-	 LXdaAjVVLRd2+7iOVOCDNBCZ0nxoBqBCBoRi52bpq9G/IQKQbUfbiDyM4OOE45dl+PMnZ
-	 SLQE4eQHMDG5yldM1Vc1khunACGBYNOyCdCshRzrkCblJqVZ0mDWld7HlZCue0o+84iZZ
-	 4vT92kic5EGOPxBo2om/Ndj2R3qjGR/2ZrWZSana3Oe2WTSRw+cvNdQSOycnqV6Kulg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=H7AguWI0QipMIA3+UDeBxK2DFc3aKTaoAF264HhVA2s=;
+	b=u8dKAvFLS7ugJX0WVmcB+sIlCLnG0M/q00kuUFCLZe2Kt9vlUu9cs08i1Cg6FAYwgJdR
+	 Fb7kmdHeMQmBp58GsdTJriOu3duHu8phhfWoXNCDrPNcVuCL30nLBzRcdenTrrMCBhsHQ
+	 GYwuYE2ngh5dXSNYeFJoH/77gHpLSoWuoesZBXtEnbwLDhs3+NY1mvWWDAWIErCF5szRw
+	 esXFnCdyYq1hUSm1pV+DcqoD7ZbZOLUS3l7Nh3ieXCf5kTZ2Oh08njTv7WoftNGRt3fH/
+	 yOKDW7YyL9+TlB6a9X1qtrkwzFaDP0H4SU29WAsDVvKbzX+ad9e8xN7VrJquk8wDJVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ft3mje6O;
-	arc=none smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H2cAyRLt;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96ADE606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:19:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96ADE606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 530C2606A689
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:19:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 530C2606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ft3mje6O
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c55ceef2408so107792566b.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:19:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H2cAyRLt
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c55d67e5a29so67416166b.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:19:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796980756; x=1797585556; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FkrmiBS3+MpwAy0n77s6HzvhR1pR6PkShEOO99K6iv0=;
-        b=Ft3mje6OqOXwOUOQj7Zl6f3EHDmD1/HGawdHuUUiMK5ub8vKiFefVW+RRuVr9yylL9
-         aEAJnYkvdQ/JudJvkAOGb9HEO7TIJhXg0ocZ26XxWQuJBRDy11mXVFW8N52Lvf9jhrmS
-         umG8Nz97fWXC8+4to0Mjak5m5LhFjtv9n0Ozf8fJggou/yvNjQUod48Qvvdvkpz22BqN
-         O5KOL01J3su9TbK5K0AFGMiEVNq9n6BmLYrnDOGCKVjmbQioc+IYOg9Dx+cZI6rUkB8v
-         +Nc9O0m/DRaWldN9Z3e9T8ojfaw1FCoSarDfi+BgljzAtX9Uxa138Dr5HtDrlEPFcjxS
-         0TSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796980756; x=1797585556;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796980758; x=1797585558; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FkrmiBS3+MpwAy0n77s6HzvhR1pR6PkShEOO99K6iv0=;
-        b=mN6RTvhTYC6j6N63iTJDARgiCCsq6dW6W83MbQ2uC2ig4x5E9d8u9a0IskFP/tx50Z
-         nPgbbqQR7xXfU1pTg+rXYnBHCjyOVfb3+iSjnqKyFXqVtCjFl/G3jyRnoU5nCNv6cqFV
-         YNJPxjs+9v91sfz3TDSVbkTkE23ceqKc1F/UhK8uOh0verFcEPWsc+12Fx87yQGAg1y3
-         NZcN4HoohBolkx6epCLXziAPADaZYeIHiyKuMELIT85poj6q45qg09bvuR5v8AqaOKiG
-         lfEpUcW9/rJgvGudZYcfPAqHIznMz4TGM8AfcIYzTkWnfL/ht3ef4gTuEVBndbEcHRi9
-         mAIg==
-X-Forwarded-Encrypted: i=1; AL+hErEfkeAF1tuPQek78JQdnxVTuAKiP6TxoLdDDZhb/3OcIuI0iGONl+U65nYQzUjWX7JMJpp67JlqExWiJL8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEAJLegPwsEVBKmrRnr+eurtfFViUAEEk3dqaZoJrmwbE8bzm/W
-	c6V2Dwb6ENTbSCX/PBuGKeCCyXyCQpksotBMknJORGqn96TT6a5P/By2
-X-Gm-Gg: AZFdTZc1W7Fx6TmwsqhJqCy6+HrPkGmhy7svoiajM36EL71ONaGZ1mLM+6C9Eeh6+m4
-	a7TJBBJUQ9CUXcbwsM9uwwhoEsZSkGgW2OzBV8Bpb47MPTo610nYxloRbVXL6iqmRfLCof512pW
-	+BYzl6g4tpnnWJkLVd1DeqP4NCeC9xyM1Us5tMkqIvum3VDz0L6I1+QPai615hMAonTXadUWn7T
-	9m7HhjjP2HUsh+NjyYud89ylBegje3xaihJmHy2Zb1eHYi/vRwRN8FtCLEyRvxS5SxejoBFYPnK
-	lq90lDtdXMzOQRioD3Z5waBoTclAsqNb7NW2Samw2ot5O0QdjcLX+6QGaPjHmS15hTkn0155tHw
-	ORh+3PcBefWauqXhep5+A/5JTaJLiKF9t4MIGZi3Eayn4ioNt6cndiB2bDC/TBLfBMjy+cnBMUG
-	rJGIoU/eVPSt/RH2jyqx5uNloqdsswJSi7WWQp9OgBeTKaLqGHbBqT+wvMmemH5mUhZrADyF+uB
-	PS6rEMv9Y1nkjd8sOd42ydShWVfJlOnPlCYND1CvUXZiaQ8jewTN4eqC5Ezobp0V8j/2gCAt1Qq
-	ty4NGgPZJ7lrYw6TrinZrPlU27lYmrYXg6hyhzacnXkRT5MK
-X-Received: by 2002:a17:907:9611:b0:c50:5cd7:2901 with SMTP id a640c23a62f3a-c55d114ce3bmr146882966b.23.1796980755750;
-        Fri, 11 Dec 2026 01:19:15 -0800 (PST)
+        bh=H7AguWI0QipMIA3+UDeBxK2DFc3aKTaoAF264HhVA2s=;
+        b=H2cAyRLtaQtvMSkCSrjvnusCTLDaOt/BA5MlIYESTubLh1P4xMLm1uoCoKi3XoEl/L
+         2sXUXD0h+0vqZpgUQI7Rm0EnSBuVd4s7V7zk6crZd51fLGYawZ3Pl849BhUN0mmFhZZt
+         ThIsdHwZgtyDkI59Zs7xuiF/o+CUwA5bRVP0z7kmdxcv1Yzb1lxAFhZxNl9ADyiS35VF
+         iOjisMwl8FAD7tUvT0wwtHNGmoL/J6P3yXIjW5lUNKy/M45+d2PUH2ao+UEHKd1eGftL
+         5brPPGeoOzsYfBfDNwx5x7l+tLM5JdYD6gyNFtPhXzA3EL5KX/QiZ8QKdO8ieexxR8D9
+         Gp1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796980758; x=1797585558;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=H7AguWI0QipMIA3+UDeBxK2DFc3aKTaoAF264HhVA2s=;
+        b=looRihPV4VsRPZT3PEGqlaNmAIA/Wfad/5FtNhai1cZcwtMn7YN7Yn94GJm8AXRMC4
+         AlrlGqcl9Bzj0X7Ws9qh1WZ5lUWwfYzJekm2YxxLxwVpNdQFO67mnXL5tCOY5llTCymK
+         wq70v67m2wwfGeLV69jwjtwLht47Sn7JtfO38jXjqSL17irXMwojP1n1i1MOA/t7irvD
+         oO9mOZWMtIdI/q9qdV7VQi0xsAt1/ECtQ0AH/bPZQhMcCFiD1XQ88aYOpLGdTkD8UXZ1
+         nJ6FB9m2ph+ZzpBG+Y/pBkJWFg12/+XoVYwcmmjpNpcHjK1p5g9m84sjtoyQWppLhp2G
+         sazg==
+X-Forwarded-Encrypted: i=1; AL+hErGaarq68sdHIivgzKSfyEEfW2d9s7iTSCQo4SclOHvwiMVzt/FLdx08tuF9RB8RSo4CD8oIKE/X/w9grDk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEt3w4ORcOAR+Q+lJadbEoJp8j3aCuGJ2lt8WeYXDBzLW8S85Xw
+	xFjFQqUQGqoRAxlj5pdmyM3pJARWOSJR/nyDy9gzx2fpiRS2yLNFwa5+
+X-Gm-Gg: AZFdTZc7d9thfA5Zc1IzNXcrxW9/Ujz9AwE+ttkgF3f5F+QM6v7G52i8vhEdv+nnfXm
+	AMdpaWWKCMPk+/Q7zIhdxKymssgxm8QOeAUi66RA3uDhcj1KL+jPW/PYQ3NvTYqIBDIXimpxaKK
+	JIs2Ds9QJIbuVT3UFPngUXE+ZD1xGrCZCFKSQw86ddSsGdOPgqzRWG2clJVbm149piwl7wPhe3x
+	ZiQOWXgcqc/3lQLpRJz5MYrd3GbJ8J9OjFI2x3xVOcNtMTgLiqrwUCkNtP1ZD5XXOaFTqkrmzsb
+	9bVPs3wE7xDQjSx79sr4AxAXFSwcWuQZT32bE7gm4L5EtAgM4++Q1r99QwTdeAWMlu0yhdwD9Xj
+	L8xfusNKmwUu9kUbX4uNYaqXlT9rahPL0+I5O6WA8FryYixVFgER3hzKUNguTOwrpx3hfvkg4du
+	uEeZTUFPTZy5CGrzpjk9BFfOyA+1KMGRygKUpYzwIriqjl2sHXHQsQ4oTxPWlHm5W23gOZkWTRS
+	nmI7SBlaCfJyEZVHnU+G/WcjyX5SCkY70xnuIDc/gk5o8APUAMg50wbL2B60garPBByO0/zrHZZ
+	tJ9xVJ07muFwJAPsJ4oY66H4o+swzvni2h14RDgF7Dyr5fvIHdSRMqLjEh0jr4jd75G6Ig==
+X-Received: by 2002:a17:907:1caa:b0:c55:8c17:3798 with SMTP id a640c23a62f3a-c55d11792e9mr130401366b.33.1796980757543;
+        Fri, 11 Dec 2026 01:19:17 -0800 (PST)
 Received: from Air-pasichndev ([188.163.8.107])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0bc812dsm60074866b.77.2026.12.11.01.19.14
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0bc812dsm60074866b.77.2026.12.11.01.19.16
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 01:19:15 -0800 (PST)
+        Fri, 11 Dec 2026 01:19:17 -0800 (PST)
 From: Andrii Pasichnyk <apasichnik9@gmail.com>
 To: "Jason A . Donenfeld" <Jason@zx2c4.com>
 Cc: wireguard@lists.zx2c4.com,
@@ -89,10 +90,12 @@ Cc: wireguard@lists.zx2c4.com,
 	Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net v4 0/3] wireguard: two fixes for peer removal, and a selftest
-Date: Fri, 11 Dec 2026 11:19:11 +0200
-Message-ID: <20261211091914.20358-1-apasichnik9@gmail.com>
+Subject: [PATCH net v4 2/3] wireguard: peer: wait for transmit_packet_work on removal
+Date: Fri, 11 Dec 2026 11:19:13 +0200
+Message-ID: <20261211091914.20358-3-apasichnik9@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261211091914.20358-1-apasichnik9@gmail.com>
+References: <20261211091914.20358-1-apasichnik9@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,65 +107,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Removing a peer while its receive queue is busy can leave packets on
-the per-peer receive queue. Each of them holds a keypair and a peer
-reference, so the peer and the keypair are never freed, their key
-material is never zeroed, and the peer stays in index_hashtable. Patch 1
-frees what is left.
+peer_remove_after_dead() flushes packet_crypt_wq twice, the second time
+to wait for the peer's transmit_packet_work. That does not always cover
+it. All peers share one encrypt ring, so an encrypt worker that was
+queued for another peer after the first flush began can take a packet of
+the peer being removed. The second flush waits for that worker, but the
+transmit_packet_work it queues is queued after the second flush began,
+and nothing waits for that.
 
-Patch 2 closes a window that the Sashiko review of v3 pointed out: the
-peer's transmit_packet_work can still be running when
-peer_remove_after_dead() drops its reference, and the worker reads the
-peer after its own last put. I have not reproduced this one.
+wg_packet_tx_worker() can then still be running when
+peer_remove_after_dead() drops its reference. The worker's
+wg_peer_put() for the last entry on tx_queue is then the final one, and
+the loop goes on to peek peer->tx_queue. If a grace period ends in
+between, for instance across the cond_resched() in the loop,
+rcu_release() has zeroed and freed the peer by then.
 
-Patch 3 adds the test Jason asked for in the v1 thread to netns.sh. It
-covers patch 1 only.
+Flush transmit_packet_work after the second workqueue flush. By then no
+encrypt worker holds a packet of this peer, so the work cannot be queued
+again, and tx_queue is empty when the flush returns.
 
-Tested on mainline b3b75d4f18c4 (7.4-rc6+) with the WireGuard selftest
-VM (x86_64 KVM):
+Pointed out by the Sashiko review of v3 of the previous patch. I have
+not reproduced it; the change follows from reading the code.
 
-  all three, 4 vCPUs:                       pass
-  all three, NR_CPUS=1:                     pass
-  all three, NR_CPUS=1, 200 removals:       pass, nothing leaked
-  all three, NR_CPUS=1, DEBUG_KERNEL=yes:   pass
-  all three, 4 vCPUs, DEBUG_KERNEL=yes:     pass
-  patch 3 only, NR_CPUS=1:                  fail, 4 peers and 4 keypairs
-                                            "merely created"
+Fixes: e7096c131e51 ("net: WireGuard secure network tunnel")
+Link: https://lore.kernel.org/netdev/179586151692.3135.13303430947283381708@kernel.org/
+Signed-off-by: Andrii Pasichnyk <apasichnik9@gmail.com>
+---
+ drivers/net/wireguard/peer.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-The DEBUG_KERNEL runs (KASAN, kmemleak, lockdep) reported nothing, but
-the flood is slow there and few packets are queued at the removals, so
-they say little about the leak itself. No run exercises the window
-patch 2 closes.
-
-Changes in v4:
-- Patch 1: the comment and the commit message no longer claim that
-  tx_queue entries keep the peer alive, which was wrong. The commit
-  message mentions the key material and the index_hashtable entry that
-  a leaked peer leaves behind. It also corrects how the bug was found:
-  by an LLM review of the removal path, then checked by hand and on the
-  router, not first hit on the router as v3 and my reply to the v2
-  thread said.
-- Patch 2: new, flush transmit_packet_work before the final put.
-- Patch 3: the comment above the loop says that the leak is only caught
-  reliably with NR_CPUS=1.
-- Rebased on mainline b3b75d4f18c4.
-
-v3: https://lore.kernel.org/netdev/20261127102243.49405-1-apasichnik9@gmail.com/
-v2: https://lore.kernel.org/netdev/20261126094722.73025-1-apasichnik9@gmail.com/
-v1: https://lore.kernel.org/netdev/20261003201625.4572-1-apasichnik9@gmail.com/
-
-Andrii Pasichnyk (3):
-  wireguard: peer: free packets left on the receive queue on removal
-  wireguard: peer: wait for transmit_packet_work on removal
-  wireguard: selftests: remove a peer under load
-
- drivers/net/wireguard/peer.c                  | 31 +++++++++++++++++--
- tools/testing/selftests/wireguard/netns.sh    | 16 ++++++++++
- .../selftests/wireguard/qemu/kernel.config    |  2 +-
- 3 files changed, 46 insertions(+), 3 deletions(-)
-
-
-base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
+diff --git a/drivers/net/wireguard/peer.c b/drivers/net/wireguard/peer.c
+index a1eb33b07..42bcc33df 100644
+--- a/drivers/net/wireguard/peer.c
++++ b/drivers/net/wireguard/peer.c
+@@ -130,6 +130,14 @@ static void peer_remove_after_dead(struct wg_peer *peer)
+ 	flush_workqueue(peer->device->packet_crypt_wq);
+ 	/* b.1) For send (but not receive, since that's napi). */
+ 	flush_workqueue(peer->device->packet_crypt_wq);
++	/* The encrypt workers share one ring, so a worker queued for another
++	 * peer after the first flush began can take a packet of this peer and
++	 * queue transmit_packet_work after the second flush began, which then
++	 * does not wait for it. wg_packet_tx_worker() reads peer->tx_queue
++	 * after its last wg_peer_put(), so it must be done before we drop our
++	 * reference below.
++	 */
++	flush_work(&peer->transmit_packet_work);
+ 	/* b.2.1) For receive (but not send, since that's wq). */
+ 	napi_disable(&peer->napi);
+ 	/* b.2.1) It's now safe to remove the napi struct, which must be done
 -- 
 2.43.0
 
