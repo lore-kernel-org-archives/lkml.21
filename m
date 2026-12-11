@@ -1,54 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796960552;
-	b=OFTZ/QZU2tDGTr1Nm3knT/lYgqmfE5go5odaXjHKSLRkpyyyC4MI73Wm9dm/B7QS0Luh
-	 9DjHBw1Fmd7t3JSRbHyj1z7QtyT8N4d0ACEDk9lK1Ubgg66VyJii9Tj+NcJY0m6SDm/2u
-	 dynxgcJB80Avjvi/uHVALSXaUORcSEUB04/NysbA9T47XsmVLKLlKy9+rxuZ7RoWuOxF5
-	 WOmo/ZEmEPAwyjuapwZQ51Rqjg41bfZBkh1Mhm2opuEchmdf8lSOFEX/v4dVdfhNXhwgp
-	 3Ccz+ufTqGH/9Ks9rOUIaFjEWse3PCTBAqgKkz/5k2thQt1dyIvaM9QRy0nD1m0rzlQ==
+	t=1796960597;
+	b=gdAn1UFiQ6ooTLo/VETqNB9CJU4mqx/wvMX85ulZr+Xr3ZMqOum2FGr9ch78brLg+18e
+	 Ps1mcLe8mSSlb7552O2TCUf1P5khU+Mqkhi+m81Q0Y9kcsuquXDFroppAC+eVNXPaCcZB
+	 GFJVMOQlHlcaWopRYxWOnvPqAx+vD2zyUl4n7PPC4xVcfyXSzhHB0rF+j6W6RSdUwL1fq
+	 7+JcUIW+ef97oQAMzIKRiuFsho4N4y9fTXEeczou6PmobvR0qd9409eaoJgTMXWkF5/rP
+	 HPYw8+UISbVvdEjd4UlQQAKm9P/vyJDSutUUvT2zykLuQiqnPGcv3Clrn0KHaZNq6AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796960552;
-	h=DMARC-Filter:DKIM-Signature:Message-Id:In-Reply-To:User-Agent:To:
-	 From:Date:Mime-Version:References:Subject:Content-Transfer-Encoding:
-	 X-Original-From:Content-Type:Cc:X-Lms-Return-Path;
-	bh=TTqSNRKpLkGL902ZVSXsWt8bGDErFD2Wgjz5bBJtRL0=;
-	b=EROqLe/AK6kNkdA0bnp56UDPKZpKZTfcKH0/W4xixkZVizBWk0VE2X82bZMGt0kZJEc0
-	 Olv51PJpLud8wUWP18kOBc+lX1ID1pom4Vd3zoPcgOCQEDkFrxMYmYZ3+z8HhkjoPSfx0
-	 x01AESj24dJKjL2vmnQJ7GpZ7713M3Qxf5LR4PyVPMM2Ra528HPvpWs4Y1RBBlUyZ4Ohx
-	 lAfSvEWnTiHeJfHSpsLFDZwlyutTnuZO23+q4VYvvOujttxDZzidJ8iGVTVWiW9Ww6XG3
-	 9pLx/fSSc9NGc0QWkQHNHdu8IhVi1/zCpymwr6eSyDP8wi1bNsfYZ+zHnCS+sPxqgzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796960597;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=iA4+0y+F03EFoSKu4AdNl5XYscNBBKmQpcshAKjmi5M=;
+	b=1AI3Oo3d2D/ijg9unJd0sR13NWibAV5zpB4ATJ0naRKuGZQyih/inmO0bHzSmlczcWQG
+	 6/SdkpjfPzQV+7YAKA9p5/6drqgceFvHanjUhJj0qL3TBJD7mvyOUemUZzb+zx3/iyrQY
+	 ecX6W2wJw6Qhmscorf0I5DoqTdSd7h3SO+KzMvClUIZuJ6PG3c9g4mbxSP2V5ZRquQ1Ko
+	 dDkbJS5b3e8iEPVWYCa8hldk65xV4gB15g8STgNXSh836gKCQbiq+Rk4h3pW540mdO2Z5
+	 QFsx82ye7VeEFHcfWZiNsDSc5fjUm4EQ1CHSOZ6qVAYY2/ut8S37X9VVUwVqxn0b4sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=AZawKVek;
-	arc=none smtp.remote-ip=209.127.230.111
-Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E878C606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:42:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E878C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=AZawKVek
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796960547; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=TTqSNRKpLkGL902ZVSXsWt8bGDErFD2Wgjz5bBJtRL0=;
- b=AZawKVek0X2Btbv8wRT6ze2+rXOc7u4L0f4S28VdbV8cvSI96Z0aFvPbbL3ANjb7JORncC
- /5zdgYUX2UafL7gPtO+zTSwzUfWrXkk/YhrslSXdKNxlGfpzeSAnJS/7VEmvo5DHJQUmFj
- LoVihv+p1rsVExjPkqhVMde1DdMCEZCYWRRjC3hCZVuN1IPkyV5DhgUr8j9qgNSuPQCTQX
- 0oFDcvpDx46IcO6jMh6om/Lo3r2wozIF7KY4nlQZd0OCVFSjN1soZRm1C2NMaFZpEnMAfP
- JCw6P+4INzxaU7/f26+6GqhD277Mqsg+dwgiNFaBQgR8C+1E+FptaibGRSdTMA==
-Message-Id: <bbcf379f-74de-4c79-8dff-b42d0b60c07a@bytedance.com>
-In-Reply-To: <20261211033238.3256975-1-zhouchuyi@bytedance.com>
-User-Agent: Mozilla Thunderbird
-To: <stable@vger.kernel.org>, <vincent.guittot@linaro.org>
-From: "Chuyi Zhou" <zhouchuyi@bytedance.com>
-Date: Fri, 11 Dec 2026 11:42:09 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE1B2606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:43:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE1B2606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-389b2887035so481430eec.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:43:16 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796960596; x=1797565396;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iA4+0y+F03EFoSKu4AdNl5XYscNBBKmQpcshAKjmi5M=;
+        b=O2Kg4/7kSVf9jvgy5dpfyweN7sQQAuJ7rppN3tRm+kPMGObKZvsIj8b+YC1AyZozDf
+         LtgaoygNuXIlAKYdALjHOaM+nq4+YwDHVneJhlU7NLH3xsUnJpSMKuFmN8SRoM1400eJ
+         6RpTwc9OFANxmN8xsS0gUk/R0Ho7Kmrx+MLJVW1jBAA9iP4XP1Ly2W3S739FqHXNojM8
+         ksEsoRdLSHe6VHtlW1oPbVNY1bYOxBoRWkMRfEityI1JeJOlqILYHTNfjLN3LcTK60zj
+         /JX+F8jffvOU5vWg77opjoNfdseJuQH37aeWc4BAFtvSs8jLhPkRskZLkVZr06wUkZFE
+         iAhQ==
+X-Forwarded-Encrypted: i=1; AL+hErFUG5b0egehSxqd6SsxGdCEDm/IgvZN/a7zxhee63PSY1x5CWtvwMX/MN/PlmUe+Js1wfSzwKruai4/fGE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGY++TL+NRHH/w1HBPhSeBqbnnxm42J7hskrru66J47hWfSuJLD
+	XAZeXPTgNdTBBZivXkWYzEwtw8z1uSPRxb6Jag1tvTd3Ex72ScxHxEMk67LAV+77
+X-Gm-Gg: AZFdTZdDn5NfXlKzr4+y0nu45DZeNZMO5vysIlsuw8GUQxkfue4SqhMRapM/5EkZjw+
+	ErVQCyyFTmQOC/I31JWF2mlECvm7EpUNSpV0ckB45Mu0pWuqNiVT9dYwFyux9mxT7U5uKlCIiWN
+	99Sm0syuIWq98b1MZ9Tro3MPop2tdjB29LanjaeKGlA17JU/i55PX6yMmPq6WPGqlt6eSvjhR/c
+	HRXJcE/Vb6nHd88T/QGNP/slFcO3waczsdApyeqNGm7opG6yPKp3vUzd8sXHP6OOhlEY+HA/oZt
+	JoBkf97CrFfRu94PU4zKZaPWp/D+/Apq0U8UlwJtSi0nAdvW6nkiM1uARh2E/ybGY9pfivnMQO/
+	nQo0URxCnNoX/58rD5eV2YcCp4dstbXauwvddI5E6DrDgB48P/A/tfV/bO09P9lAZFJQsfLgBo5
+	Sf9R6V7R1BmO09tZ3t9p/zXtHZZv2/fI+q/QstXiYVzHSgb5L9ROYr9T/UnxhFEdiImY8MkVis/
+	u/jd8TM0bRBxAbRS1L6Ig6oPhiG4v8K2uBkn5AmLgHyD2wiRbcDs83+SB1FkFoPk6U1O/hr3nLM
+	4jhx8MR/RFcclfIpj0YRZEWeUWBk+9QuqolC/HaLPjx/rujAY9c0Sg==
+X-Received: by 2002:a05:7300:7b8c:b0:389:d38e:935 with SMTP id 5a478bee46e88-389e3660e6bmr1402744eec.29.1796960595480;
+        Thu, 10 Dec 2026 19:43:15 -0800 (PST)
+Received: from localhost.localdomain ([2602:feda:f39d:23f0:b577:60ce:924f:a91a])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e7767b2esm1174320eec.11.2026.12.10.19.43.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 19:43:15 -0800 (PST)
+From: Hongyu Xie <xiehongyu1@kylinos.cn>
+To: Shuah Khan <skhan@linuxfoundation.org>
+Cc: shuah@kernel.org,
+	valentina.manea.m@gmail.com,
+	gregkh@linuxfoundation.org,
+	i@zenithal.me,
+	bgmerrell@novell.com,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+b6f11035e572f08bc20f@syzkaller.appspotmail.com,
+	syzbot+a7edecbf389d11a369d4@syzkaller.appspotmail.com,
+	syzbot+bfa320b67fcbe2583c6f@syzkaller.appspotmail.com
+Subject: Re: [PATCH v4] usbip: vhci_hcd: time out unanswered unlink requests
+Date: Fri, 11 Dec 2026 11:43:07 +0800
+Message-Id: <20261211034307.1066316-1-xiehongyu1@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <555db0a4-16db-49b1-a1c7-389aa1d73686@linuxfoundation.org>
+References: <179618252653.6035.16935625331395123264@kylinos.cn> <555db0a4-16db-49b1-a1c7-389aa1d73686@linuxfoundation.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,72 +89,32 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261211033238.3256975-1-zhouchuyi@bytedance.com>
-Subject: Re: [PATCH 6.1.y] sched/fair: Fix vruntime placement of new group entities
-Content-Transfer-Encoding: 7bit
-X-Original-From: Chuyi Zhou <zhouchuyi@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-Cc: <peterz@infradead.org>, <mingo@redhat.com>, <dietmar.eggemann@arm.com>, 
-	<linux-kernel@vger.kernel.org>, <gregkh@linuxfoundation.org>, 
-	<sashal@kernel.org>, <zhangqiao22@huawei.com>
-X-Lms-Return-Path: <lba+26b1b7121+96e79a+vger.kernel.org+zhouchuyi@bytedance.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-11 11:32 a.m., Chuyi Zhou wrote:
-> CFS allocates a group entity for each CPU with both vruntime and
-> exec_start set to zero. When the first task in the group becomes
-> runnable on that CPU, enqueue_task_fair() enqueues the group entity
-> with ENQUEUE_WAKEUP.
-> 
-> With exec_start equal to zero, entity_is_long_sleeper() returns false.
-> If the wakeup placement base is at least half the u64 range ahead of
-> zero, the signed comparison in max_vruntime() retains the group's zero
-> vruntime. When the group runs alone, update_min_vruntime() can then
-> move cfs_rq->min_vruntime back near zero. A task that slept across
-> that jump can wake with a vruntime far ahead of its peers and starve.
-> 
-> Place a group entity with zero exec_start directly at the wakeup base.
-> A group entity stays on its CPU. A task can have zero exec_start after
-> migration or inherit a valid vruntime at fork, so keep the existing
-> comparison for tasks.
-> 
+Hi Shuah,
 
-We saw cgroup teardown stall on a production KVM host running a
-5.10.200-based kernel after about 657 days of uptime. On CPU 29 the
-per-CPU worker kworker/29:1 had woken up and was runnable, but the
-vCPU group kept getting the CPU. Teardown was waiting for the worker
-to make progress.
+> Is peer usbip host in this case? The device needs to be detahced
+> from the client before another attach is possible.
 
-Two per-CPU group entities on CPU 29 helped us reconstruct what had
-happened. These are the values from the crash analysis, with times
-relative to the snapshot and se->vruntime in virtual nanoseconds:
+Yes, the peer is the exporting USB/IP host. The client still has
+to detach the device before it can attach that same device again.
 
-     Group                  Last ran             se->vruntime
-     scanner cgroup         41.34 days earlier         34,370
-     init.scope             28.75 days earlier       2.784e17
+> Can you describe the problem in your own words and why this needs
+> fixing keeping usbip use-cases in mind, especially when you are
+> proposing substantial changes and now you are up to v4.
 
-The low-weight vCPU group advanced its vruntime by about 256 ns per ns
-of execution. At that rate the 12.59 days between the two last-run
-times account for 2.785e17 virtual ns. This fits rq->cfs.min_vruntime moving
-from around 9.8e18 to near zero when the scanner group first became
-runnable on CPU 29, then advancing again. The transition itself is
-inferred from the saved entity values.
+If the TCP connection stays open but neither RET_UNLINK nor
+RET_SUBMIT arrives, usb_kill_urb() can wait indefinitely. During
+enumeration, hub_port_init() can hold address0_mutex while it waits.
+A different device sharing that mutex needs it before it can use
+USB address 0, so its enumeration can get stuck too.
 
-kworker/29:1 still had p->se.vruntime around 9.8202e18. With the root
-cfs_rq->min_vruntime around 8.5e17, that put the worker about 8.97e18
-virtual ns ahead of the vCPU group. The difference fits in a positive
-s64, so CFS kept the worker's old vruntime and preferred the vCPU
-group. The estimated interval since the worker last ran was about
-38 days, below the 104-day long-sleeper cutoff. With continuous vCPU
-demand at that weight, closing the gap would take about 406 days.
-
-We found entities more than 7e18 virtual ns ahead despite intervals
-shorter than the cutoff on 36 CPUs on this host and 25 on a second
-host. In a separate function-level test on unpatched v6.1.194,
-place_entity() retained zero for a new group when the wakeup placement
-base reached 2^63.
-The proposed change prevents that first group placement from moving
-rq->cfs.min_vruntime back near zero.
+I reproduced the hang while deauthorizing an imported g_serial
+device. If an unlink is still pending after 5 seconds, v4 tears
+down that connection so the client can give back the pending URBs.
+The v4 race fixes cover URBs still queued for submission or being
+handled by the receive path when cleanup starts.
 
 Thanks,
-Chuyi
+Hongyu
