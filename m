@@ -1,119 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796985529;
-	b=VOXeBXA8d1+R8ELQif/HW2k3uDBF9QzRRxqc2Cwl2c4HNiyCOpSvOFHYop1gqd+1twtn
-	 oEbxN3C15VA7ACI32+gUFUZRb71qyhVIcxWvXj6PTnzVlqt1GpqrJV5pi1n1OkxAVwFEI
-	 80IZo39Jpjq+UG3XW1pzVpALclkGzSVCzyI4MMdrEQf8SY0XwHryLqruZ34eZhNQUYld9
-	 0c0uyuDxhO6fVPnkrVdkU4WKGCCoTCHUjgj6X1XdkZ9TdP6534XJ2x5o/5KLcLFug5Moc
-	 n2yu7lh/KB4Gr7+HPOsP6sMKiDuff1N0pso4TW9nY0D054pyMt7JMgf8xKBg1JTGNPA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985529;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=LcWXDw1irDW5305D3W4gxjC/Aw0p5VOHQ5gOWUa/S18=;
-	b=zBirBPNREBJy/tSx6+cOFkrjv/hcEtfEUKk9HQgmqf4yNfeJT8zhmQp9087JAZG15DNv
-	 4vCFeVZdS7ta3X1ybpW8Y8Y8RXgM8UC9udh9lhQ0i5GKfz7x8cN/Z1bIbNIEW0RB3X89S
-	 0fwIwFFKB1QLKEXs9tivd869BwZggQC+s86WMJllCUCz0pKbQatfqefTNlBpQ2Deuzr8P
-	 F6G9QdrIMbHzSfMEcVtBkfN6nR7/ZjgMUsIyK1n8bSiqIQLp+N5VsQD/HancnF5iTsik0
-	 0sljUeIt1OQNJ52Uyv1rmuKHaf2F11qEmhzriYF9Wj021BJQUcUUGVnAAFbr26hfakA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=wrElrN8m;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.48
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010048.outbound.protection.outlook.com [52.101.46.48])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.132
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796985556;
+	b=abVyNEt8mNk2WDRTgkR+b50bPo+XLEPhBw1LYvoZe6UY9e/5Y4DdZIFxkPP8lXDZlGlM
+	 IVmC0h2jmfJ79HAqoYYDZ+7D8rx1Nc8ZV3lKly92Q/N3DTWbiL4NanQMux3U+FAw385BG
+	 w+OCUo71Ff1JlVJ9dE6d9EZcX7jqUzpOfrJJLofH6T3XwxVZXnF2vqPzfZJQ2KZea3F05
+	 Xgc/uTOcaY/bs/4WngZlunLazQoOX57qqu8eb70kjcu4eqCdvPeQLiaFk/sisd/7kg7xn
+	 jfZIalSKRgxbEa6gbwiXymo8E8sTXOgzAnRZgzxh9ojX8qAEPuQlk+m2N4avziJAEVw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985556;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=s8nkpAzMnEIQPBfyoYMGbYNVuAparFSdFBvDL080JKw=;
+	b=G+G+OMoBQgyYhzCgeYo6F7UWjsKTs81fpd44sW0kyMAourIQwnZUxBAmhOh0af5VPqAo
+	 kLLln+UylDWMMFNpP5apXssdvt3Gy2sISnIQbcntGRTdqgny6XqAiXFBAqI8BTObxVZ1j
+	 i2W0WCaH37lntlcQFR2RnH4G/YPUodk45ybOSzxxrSawdNoCAmguTONFNiRWHxB/FU7K6
+	 0bntmIpbWGMwAS8t2xJQqmjdCkOanVPyoUfnDdZQ+ZFpWqUgrni2xfwhDYLjeHO9Spx2t
+	 NQRFhiK28AqibqZpA4BKrRUQ6hYwUzA2lbU/NZhLlkZF3IHvSpDb4vpcBv77elt9q7w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HuZOG56g;
+	arc=none smtp.remote-ip=95.215.58.132
+Received: from mta1.migadu.com (out-132.mta1.migadu.com [95.215.58.132])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABD30606A339;
-	Fri, 11 Dec 2026 10:38:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABD30606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EECF5606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:39:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EECF5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=wrElrN8m
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xupHXHZ7UH8DL0gDvAn7Ps6/RPGlnsgf5dJwRK8gtPsFoilxH77uq94Vwho9EEOwCrfDtut6f4X1Sp+lbyXkNNWzvVWTT6XTEEjzQUYgyi9ar8XcNVbTNi7QA8K+euhc4Utu53sRI0hWNGrtzkckXqZT3u4G//2L9J4WdysEPL0sFfzs4URoJNSbA+JcqVt1JOVoSV3P/iBPu/4OLxicQHQ+DbbSFZ/5ww+WdJ+2V8D9UYVOUr6kgvonN7h29+JA6Z/4i5PRQaX2sOPfgCcdtteWDYyIeYVFjYM7PM+FaBV01y3bu5+W57NWZNPNfY+26+yKdrL3gvR7FFvfgCOPdg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LcWXDw1irDW5305D3W4gxjC/Aw0p5VOHQ5gOWUa/S18=;
- b=tiT5wzbRuIWOeZL2ApC8aaVFgsTpZRsSWiVw7ASRYhPS5LBQTRT84rZE3U31DpqoHZQmtbhQMwaogSkIfKd5sMROktr9cGYntpqLpHV5Y457DQovJ6yw86uRu8gzsjsjXWWZi/eHjbrKWt4C75vjuFh/78dwsanQyJCSOCZAGOMgUeLHrOAn9+AsWrPXjGGFH/C+XiS6CqZeay6o90G+gxZjc4CoR9hcEqdgQZ5OCvLtA+cldNv5Y1M3ncnvqD1V+xEWFa7zx+0GmoNcAuKa6LmU3Ye/sLp91U3WJJ4KT2IHrx94zXKifW6U1kpBILWJ8WhGoVRU1gvlFMXhDrmnpw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=LcWXDw1irDW5305D3W4gxjC/Aw0p5VOHQ5gOWUa/S18=;
- b=wrElrN8maM7GRxohAxLhdfxlxLZXwqv9hSF0jwSKK//E9963vLv9OgSuovy/YszHX6yuBu+olDZDtumqnVGFYos3LOE6hxd+o9Pc0gMPKH1D7q6QpbuU5lt1mfxRJQiD+a/jJU8y6jAaAkfIA8gnguqabRP28pW5FObGnNs77qc=
-Received: from CY5PR22CA0058.namprd22.prod.outlook.com (2603:10b6:930:1d::9)
- by PH7PR12MB6611.namprd12.prod.outlook.com (2603:10b6:510:211::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 10:38:41 +0000
-Received: from EA8PEPF0000000B.namprd05.prod.outlook.com
- (2603:10b6:930:1d:cafe::a0) by CY5PR22CA0058.outlook.office365.com
- (2603:10b6:930:1d::9) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Fri,
- 11 Dec 2026 10:38:41 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- EA8PEPF0000000B.mail.protection.outlook.com (10.167.249.234) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 11 Dec 2026 10:38:41 +0000
-Received: from aiemdee.amd.com (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 11 Dec
- 2026 04:38:26 -0600
-From: Alexey Kardashevskiy <aik@amd.com>
-To: <x86@kernel.org>
-CC: <linux-kernel@vger.kernel.org>, <kvm@vger.kernel.org>,
-	<linux-security-module@vger.kernel.org>, <linux-crypto@vger.kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, "Borislav
- Petkov" <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter
- Anvin" <hpa@zytor.com>, Sean Christopherson <seanjc@google.com>, "Paolo
- Bonzini" <pbonzini@redhat.com>, Aneesh Kumar K.V <aneesh.kumar@kernel.org>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Lukas Wunner <lukas@wunner.de>, Jiri Pirko
-	<jiri@resnulli.us>, Tom Lendacky <thomas.lendacky@amd.com>, Herbert Xu
-	<herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>,
-	Ashish Kalra <ashish.kalra@amd.com>, "Steven Rostedt (VMware)"
-	<rostedt@goodmis.org>, Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski
-	<kuba@kernel.org>, Vincent Donnefort <vdonnefort@google.com>, Randy Dunlap
-	<rdunlap@infradead.org>, "Tycho Andersen (AMD)" <tycho@kernel.org>, "Ard
- Biesheuvel" <ardb@kernel.org>, Eric Biggers <ebiggers@kernel.org>, "Michael
- Roth" <michael.roth@amd.com>, Liam Merwick <liam.merwick@oracle.com>, "Pavan
- Kumar Paluri" <papaluri@amd.com>, Joerg Roedel <jroedel@suse.de>, "Pratik R.
- Sampat" <prsampat@amd.com>, <linux-coco@lists.linux.dev>, Santosh Shukla
-	<santosh.shukla@amd.com>, Scott Soule Cheloha <scott.cheloha@amd.com>,
-	Ackerley Tng <ackerleytng@google.com>, Fuad Tabba <tabba@google.com>, "Xu
- Yilun" <yilun.xu@linux.intel.com>, Alexey Kardashevskiy <aik@amd.com>,
-	<aik@ozlabs.ru>
-Subject: [PATCH kernel 0/4] Move AMD SEV TIO host driver to drivers/attestation
-Date: Fri, 11 Dec 2026 21:38:09 +1100
-Message-ID: <20261211103813.3880585-1-aik@amd.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HuZOG56g
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=AZBMwkqUFyieVO5L7f/8EAW9I5yZPT4ZdNOHo0x/D2o=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796985552; v=1; x=1797590352;
+ b=HuZOG56gl7L9ZMpc+8Rtuq6VyYfmaVLUuvgJjw4NnObnl6Pn2DeMXWcRx0yXlTlrczjDzPvC
+ ISYHa5VXT1QROyqhW3aaB/Qf9i2ZM5WdKwFv0zgl2sn66Qpz9fAskWEd7tZ6nO77UMzhA8NSfwg
+ qkBqi9ypx3dfbaxecPuN7X1s=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id d04756c01c6fbe54;
+	Fri, 11 Dec 2026 10:39:12 +0000
+X-Mizu-Trace-ID: d04756c01c6fbe54
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <b0339373-0aa5-4dcd-911f-eef9ae4f270d@linux.dev>
+Date: Fri, 11 Dec 2026 18:39:08 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,88 +58,242 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 12/14] cpuset: use local_partition_update() to update
+ local partition
+To: Ridong Chen <ridong.chen@linux.dev>, Waiman Long <longman@redhat.com>,
+ Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Guopeng Zhang <zhangguopeng@kylinos.cn>, Ridong Chen <chenridong@xiaomi.com>
+References: <20261208112928.753766-1-ridong.chen@linux.dev>
+ <20261208112928.753766-13-ridong.chen@linux.dev>
+Content-Language: en-US
+From: Guopeng Zhang <guopeng.zhang@linux.dev>
+In-Reply-To: <20261208112928.753766-13-ridong.chen@linux.dev>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb08.amd.com
- (10.181.42.217)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: EA8PEPF0000000B:EE_|PH7PR12MB6611:EE_
-X-MS-Office365-Filtering-Correlation-Id: 32d4fce3-78d2-4bdb-34ac-08df5772ec4f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|36860700016|23010399003|7416014|1800799024|376014|11063799006|261009221227099003|261009223027099003|3023799007|13003099007|18002099003|261028144727099003|56012099006|261022075727099003|261022105027099003|261026140227099003|261021121427099003|261021123027099003|10067099003|261026121527099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	zw69ucTqXZ6yerpjbekz6doOk6PNRTCilcJ6nTXioKcA2fNbCmTlqF6aetTadW/JZLN0P82Sm0jcKLlHTj9XEYt5oEKwmyzqXR+RwnRWd4ipM1A6ERfo+A024KWCzGXqpBUW7gX60fgDMC7C7wSoqp7SJYlOybh5j/JbOQwcRNFxh7DOAB9mdr2jWBfq0ivGc/TWW8jr34wHVGPVYWyurtoL+dUj8DZ9P0Y74RxW8KIEW+8F0pQ9VOZcH0OITtfwkBguN9V4p6teJgLu0u0XWS99rWCP7R9KIcHTh6bo0uR841ukcPaDkBsLpLZ4PjbMNaDiT8u5F0xASkwurd+Q6N8Du+sgFHtyz9m1Qf/d96yZKrWVM4mPJYDZSuw7Yqel6KTJnIuzPNjkpKh4CrcSYfv2JJs3DnX/YnoDkVkC5wHgAXajeEDRGiySnockweumF8ma2AGJ3WmFCY3uUzT08w4AuPVuKr7w5qaerw9c/0cx5EYYjCZ/thgbDEhnUcW1qDLh9vxeMxQw6MJVYMErBj50vKHXCfsvviR0AXkwF1TJbRI8f4BFuKvS3kwehSHRFQ7XbIbKDXAUqY/8Un0qztAjNWEpbspQrRYm6EtCGb7CbuUvEh1ewmP2Nvq7RDl+KIHIaf5OouzV6DEybOkuAQ==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(7416014)(1800799024)(376014)(11063799006)(261009221227099003)(261009223027099003)(3023799007)(13003099007)(18002099003)(261028144727099003)(56012099006)(261022075727099003)(261022105027099003)(261026140227099003)(261021121427099003)(261021123027099003)(10067099003)(261026121527099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	nKV3NBRTkYhrtBOoCtYW40ltxu4Rh/KmBx7vWLYJylx+71kCNqRmgHf3wkiyZdRmN4l0PZRcp+S8mbRNzqOkcxi2st/uTc8MYofRRNe9M+iwtRsf461c6Q/fj+/HBTCUSP6AQ3cGA7CBKcmxG8YSlS4xeuzFKtxKGn1b8v9kZwjyRq/J1dnwdhj5Xy05f6XwKlLOwS1U5pS9qdn2DmaNDZWguWMVPUSEln6rM6gX1ZJkLTMHs3l08k+2vJzUYTIU59aZTkcQn1YG2EIf/qTGd/1JVXzyJJAAE1ciJBqQtS/V2hF8SyLXxd3nfbepyQdWksXkRh8QrW0PVDcpkBcevsDks70C4fAsEyVBYfWOf0K941aiXNJHFV0F2DpSv2QzKGV3lzI7mrEKyChN5r0QR7pnbMjVdqA1K1TqCYqv+GqvL1IOSmAyEA+ZRxbmwmeD
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 10:38:41.1042
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 32d4fce3-78d2-4bdb-34ac-08df5772ec4f
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	EA8PEPF0000000B.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6611
-
-Here is an attempt to move the AMD SEV TIO code from the CCP driver
-to the new attestation subsystem so attestation code lives under
-one umbrealla and the CCP driver does not know about TSM and simply
-forwards SEV TIO commands to the PSP.
-
-The previous conversation is here:
-https://lore.kernel.org/r/20261209144446.GR139675@nvidia.com
-
-This is based on 3 weeks old kvm/master +
-[PATCH tsm v2 0/4] Start building drivers/attestation
-and pushed here:
-https://github.com/aik/linux/commits/fe024c0dcb0756dfc61f9d526b24711d3deb610f
-which is a part of:
-https://github.com/aik/linux/commits/tsm-next-wip/
-
-Please comment. Thanks.
 
 
 
-Alexey Kardashevskiy (4):
-  crypto/ccp/tio: Keep the SEV-TIO host state in the TSM device driver
-    data
-  crypto/ccp/tio: Do not ask the TIO code for the SEV-TIO command
-    lengths
-  crypto/ccp/tio: Let KVM create and destroy the SEV-TIO host TSM
-  crypto/ccp/tio: Move the SEV-TIO host TSM to
-    drivers/attestation/amd/host as a module
+在 2026/12/8 19:29, Ridong Chen 写道:
+> From: Ridong Chen <chenridong@xiaomi.com>
+> 
+> Replace the partcmd_update handling of update_parent_effective_cpumask()
+> with local_partition_update() in update_cpumasks_hier() and
+> cpuset_hotplug_update_tasks(), and with __local_partition_update() in
+> partition_cpus_change().
+> 
+> In cpuset_hotplug_update_tasks(), local_partition_update() handles
+> both the invalidation and the revival of a local partition. A top level
+> partition is still disabled directly with PERR_HOTPLUG when
+> subpartitions_cpus becomes empty, and a nested one is invalidated with
+> PERR_INVPARENT by local_partition_update(). The load balance flag is
+> updated after a direct disable.
+> 
+> There are a few behavior changes, so that a local partition is handled
+> the same way on all paths:
+> 
+>  - A valid partition updated by its parent or by hotplug is validated
+>    with the same checks as on the other paths. So hotplug may also
+>    invalidate it for a housekeeping conflict, e.g. when an isolated
+>    partition would be left with no active housekeeping CPU outside.
+>  - A partition invalidated by hotplug clears its effective_xcpus like
+>    any other invalid partition, unless cpuset.cpus.exclusive is set.
+>    So it is revived if cpuset.cpus.exclusive, or cpuset.cpus if that
+>    is empty, has an active CPU under a valid parent, and validated as
+>    a new partition. If the revival fails, the error code is updated
+>    to the current reason.
+>  - The effective_xcpus of a cpuset that is not a valid partition is
+>    updated on hotplug as well, the same as update_cpumasks_hier()
+>    does, so it follows the parent's and is cleared for a child
+>    partition invalidated in place.
+> 
+> As partition_disable() and partition_enable() may update effective_cpus
+> directly, the tasks are always updated in cpuset_hotplug_update_tasks()
+> when the partition state is changed.
+> 
+> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+> ---
+>  kernel/cgroup/cpuset.c | 90 ++++++++++++++++++++++--------------------
+>  1 file changed, 48 insertions(+), 42 deletions(-)
+> 
+> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+> index 46e6da07bfff..052f0281353d 100644
+> --- a/kernel/cgroup/cpuset.c
+> +++ b/kernel/cgroup/cpuset.c
+> @@ -2163,7 +2163,7 @@ static bool is_user_xcpus_exclusive(struct cpuset *cs)
+>  	return exclusive;
+>  }
+>  
+> -static int __maybe_unused local_partition_update(struct cpuset *cs, struct tmpmasks *tmp)
+> +static int local_partition_update(struct cpuset *cs, struct tmpmasks *tmp)
+>  {
+>  	/*
+>  	 * Reviving an invalid partition without cpuset.cpus.exclusive also
+> @@ -2216,9 +2216,9 @@ static int __maybe_unused local_partition_update(struct cpuset *cs, struct tmpma
+>   * check for error and so partition_root_state and prs_err will be updated
+>   * directly.
+>   */
+> -static int update_parent_effective_cpumask(struct cpuset *cs, int cmd,
+> -					   struct cpumask *newmask,
+> -					   struct tmpmasks *tmp)
+> +static int __maybe_unused update_parent_effective_cpumask(struct cpuset *cs, int cmd,
+> +							  struct cpumask *newmask,
+> +							  struct tmpmasks *tmp)
+>  {
+>  	struct cpuset *parent = parent_cs(cs);
+>  	int adding;	/* Adding cpus to parent's effective_cpus	*/
+> @@ -2614,12 +2614,12 @@ static void update_cpumasks_hier(struct cpuset *cs, struct tmpmasks *tmp,
+>  		rcu_read_unlock();
+>  
+>  		if (update_parent) {
+> -			update_parent_effective_cpumask(cp, partcmd_update, NULL, tmp);
+> +			local_partition_update(cp, tmp);
+>  			/*
+>  			 * Capture current partition_root_state as it may have
+>  			 * changed. Always recompute effective cpumask as tmp->new_cpus
+>  			 * may be clobbered when update_sibling_cpumasks() is called
+> -			 * within update_parent_effective_cpumask().
+> +			 * within local_partition_update().
+>  			 */
+>  			new_prs = cp->partition_root_state;
+>  			compute_effective_cpumask(tmp->new_cpus, cp, parent);
+> @@ -2778,8 +2778,8 @@ static void partition_cpus_change(struct cpuset *cs, struct cpuset *trialcs,
+>  					   trialcs->effective_xcpus, tmp);
+>  	} else {
+>  		if (!trialcs->prs_err)
+> -			update_parent_effective_cpumask(cs, partcmd_update,
+> -							trialcs->effective_xcpus, tmp);
+> +			__local_partition_update(cs, trialcs->exclusive_cpus,
+> +						 trialcs->effective_xcpus, tmp);
+>  		else if (is_partition_valid(cs))
+>  			partition_disable(cs, -cs->partition_root_state,
+>  					  trialcs->prs_err, tmp);
+> @@ -4231,56 +4231,62 @@ static void cpuset_hotplug_update_tasks(struct cpuset *cs, struct tmpmasks *tmp)
+>  	static nodemask_t new_mems;
+>  	bool cpus_updated;
+>  	bool mems_updated;
+> -	int partcmd = -1;
+>  	struct cpuset *parent;
+> +	int old_prs;
+>  
+>  	wait_attach_done_lock();
+>  	parent = parent_cs(cs);
+> +	old_prs = cs->partition_root_state;
+>  	compute_effective_cpumask(&new_cpus, cs, parent);
+>  	compute_effective_nodemask(&new_mems, cs, parent);
+>  
+> -	if (!tmp || !cs->partition_root_state)
+> +	if (!tmp || !old_prs)
+>  		goto update_tasks;
+>  
+> -	if (is_remote_partition(cs) && (cpumask_empty(subpartitions_cpus) ||
+> -				       (cpumask_empty(&new_cpus) &&
+> -					partition_is_populated(cs, NULL)))) {
+> -		partition_disable(cs, -cs->partition_root_state, PERR_HOTPLUG,
+> -				  tmp);
+> -		compute_effective_cpumask(&new_cpus, cs, parent);
+> +	if (is_remote_partition(cs)) {
+> +		if (cpumask_empty(subpartitions_cpus) ||
+> +		    (cpumask_empty(&new_cpus) &&
+> +		     partition_is_populated(cs, NULL))) {
+> +			partition_disable(cs, -old_prs, PERR_HOTPLUG, tmp);
+> +			update_partition_sd_lb(cs, old_prs);
+> +			compute_effective_cpumask(&new_cpus, cs, parent);
+> +		}
+> +		goto update_tasks;
+>  	}
+>  
+>  	/*
+> -	 * Force the partition to become invalid if either one of
+> -	 * the following conditions hold:
+> -	 * 1) empty effective cpus but not valid empty partition.
+> -	 * 2) parent is invalid or doesn't grant any cpus to child
+> -	 *    partitions.
+> -	 * 3) subpartitions_cpus is empty.
+> +	 * subpartitions_cpus is cleared when top_cpuset runs out of CPUs.
+> +	 * Nested partitions are left to local_partition_update().
+>  	 */
+> -	if (is_local_partition(cs) &&
+> -	    (!is_partition_valid(parent) ||
+> -	     tasks_nocpu_error(parent, cs, &new_cpus) ||
+> -	     cpumask_empty(subpartitions_cpus)))
+> -		partcmd = partcmd_invalidate;
+> -	/*
+> -	 * On the other hand, an invalid partition root may be transitioned
+> -	 * back to a regular one if its effective xcpus has an active CPU.
+> -	 */
+> -	else if (is_partition_valid(parent) && is_partition_invalid(cs) &&
+> -		 cpumask_intersects(cs->effective_xcpus, cpu_active_mask))
+> -		partcmd = partcmd_update;
 
- drivers/attestation/Kconfig                                |   1 +
- drivers/attestation/amd/host/Kconfig                       |  12 ++
- drivers/attestation/Makefile                               |   1 +
- drivers/attestation/amd/host/Makefile                      |   3 +
- drivers/crypto/ccp/Makefile                                |   4 -
- arch/x86/include/asm/sev.h                                 |  17 ++
- drivers/{crypto/ccp => attestation/amd/host}/sev-dev-tio.h |  13 +-
- drivers/crypto/ccp/sev-dev.h                               |  11 --
- include/linux/psp-sev.h                                    |   1 +
- arch/x86/kvm/svm/sev.c                                     |   4 +
- drivers/{crypto/ccp => attestation/amd/host}/sev-dev-tio.c |  27 +---
- drivers/{crypto/ccp => attestation/amd/host}/sev-dev-tsm.c | 163 +++++++++++++++-----
- drivers/crypto/ccp/sev-dev.c                               |  66 ++++----
- MAINTAINERS                                                |   2 -
- 14 files changed, 214 insertions(+), 111 deletions(-)
- create mode 100644 drivers/attestation/amd/host/Kconfig
- create mode 100644 drivers/attestation/amd/host/Makefile
- rename drivers/{crypto/ccp => attestation/amd/host}/sev-dev-tio.h (90%)
- rename drivers/{crypto/ccp => attestation/amd/host}/sev-dev-tio.c (95%)
- rename drivers/{crypto/ccp => attestation/amd/host}/sev-dev-tsm.c (67%)
+Hi Ridong,
 
--- 
-2.55.0
+Before the rework, we would only try to revive an invalid partition
+if its parent was valid and its effective_xcpus contained at least
+one active CPU.
 
+> -
+> -	if (partcmd >= 0) {
+> -		update_parent_effective_cpumask(cs, partcmd, NULL, tmp);
+> -		if (is_partition_valid(cs) || (partcmd == partcmd_invalidate)) {
+> -			compute_effective_cpumask(&new_cpus, cs, parent);
+> -			cpuset_force_rebuild();
+> -		}
+> +	if (is_local_partition(cs) && parent == &top_cpuset &&
+> +	    cpumask_empty(subpartitions_cpus)) {
+> +		partition_disable(cs, -old_prs, PERR_HOTPLUG, tmp);
+> +		update_partition_sd_lb(cs, old_prs);
+> +	} else if (is_partition_valid(cs) ||
+> +		   (is_partition_valid(parent) &&
+> +		    cpumask_intersects(user_xcpus(cs), cpu_active_mask))) {
 
+Now we check user_xcpus(cs) instead. What if the active CPUs in
+user_xcpus(cs) are outside the CPUs that the parent can grant to cs?
+Could we end up reviving a partition without any active CPU again?
+
+Sorry, I've been a bit busy with year-end work and haven't had time
+to reproduce this myself. I thought you might post the next version
+over the weekend, so I wanted to bring this up now.
+
+But it seems we can't simply go back to checking cs->effective_xcpus
+either, since it may now be cleared when the partition becomes invalid.
+
+One idea I had was to recompute the effective exclusive CPUs with:
+compute_excpus(cs, tmp->new_cpus);
+and then check:
+cpumask_intersects(tmp->new_cpus, cpu_active_mask)
+before trying to revive an invalid partition on hotplug.
+
+Would that be the right approach?
+
+Thanks,
+Guopeng
+> +		/* Only try to revive an invalid partition with an active user CPU */
+> +		local_partition_update(cs, tmp);
+>  	}
+>  
+> +	compute_effective_cpumask(&new_cpus, cs, parent);
+> +
+>  update_tasks:
+> -	cpus_updated = !cpumask_equal(&new_cpus, cs->effective_cpus);
+> +	/*
+> +	 * The parent may have cleared its effective_xcpus or invalidated cs
+> +	 * in place, update it as update_cpumasks_hier() does.
+> +	 */
+> +	if (cpuset_v2() && !is_partition_valid(cs)) {
+> +		spin_lock_irq(&callback_lock);
+> +		if (!cpumask_empty(cs->exclusive_cpus))
+> +			compute_excpus(cs, cs->effective_xcpus);
+> +		else
+> +			cpumask_clear(cs->effective_xcpus);
+> +		spin_unlock_irq(&callback_lock);
+> +	}
+> +	/* A partition state change may have updated effective_cpus already */
+> +	cpus_updated = cs->partition_root_state != old_prs ||
+> +		       !cpumask_equal(&new_cpus, cs->effective_cpus);
+>  	mems_updated = !nodes_equal(new_mems, cs->effective_mems);
+>  	if (!cpus_updated && !mems_updated)
+>  		goto unlock;	/* Hotplug doesn't affect this cpuset */
 
