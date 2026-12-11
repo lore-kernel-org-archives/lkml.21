@@ -1,84 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009881;
-	b=YcbfjGKP6DVsRT5EzIy6+ZTH43wxc0ztbRWjhAOos+xtVP2IecTJIK3w1ZkoQ1qUvpjP
-	 iwU8Idx5OXOvFnaPcna/eNgzIzB6ESg1lNmvZE/Q+aKy2io1gj3GHifv+G+NGqWkIYqUP
-	 Eghs9dp2/L3di09C+Z+aJj8I5lBpW4zzn0J/wSHZUleDm0Q6rBFYfOEI5YMfuVUaHxyy9
-	 FHvw0d+RVOD8/qLViNwF+RKUvtgP/pJ4UfMAoAdfNSpYXvgywHiJ+N+Myx6qsWmuSxEE5
-	 IWvycnoZAHBSy8A1SgmVP8cPKPxOWSCYwqtdb6SGjJhOK+3NUO9CzapMUYV9n4l7FsA==
+	t=1797009906;
+	b=POrw/YXKJpcfh69UhKiwANPdtJo5VoYw4IxAu2ouRwnZJpcnBY6Oy7atPQChNo5jSy8n
+	 rIq1l+W+DyHMsjH8Wymgq11Rok1GeWyEpy8TovXMXImF/ZVuSqbVtMH4+TyHfaPwTzwuE
+	 LTxLLZjP+QMSrjGMJvZ/vmFYO1bphWVgUnNac5HpEfM6ABhnEb2SOiQT8zEfF5mV5vmaA
+	 JYa/BbMXlLPJEO2X0OzhJUOrx6mew+b04CJY7bALRQiO8p01sKOC4x7gq+TcO2hrTPPp5
+	 h9FXef6LSr/G2mkV/MtdGo7vRF3FP3xb5AYlsRUeWQwfj9n5ulRe5qtzJuN6QBI9YHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009881;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 From:To:Cc:Subject:X-Mailer:References:In-Reply-To;
-	bh=9U6BGDxsdPPsVcOfCEzbl9FRsKnyf+NSxFwFnhkDihI=;
-	b=n16riOEWteQgiQJFZGIkIEl55Uvgrw+nwEDLIOAIPKPGCGIuDWw8NNoNrVXcwWkGKXJ2
-	 byUGdAW0DPXgBDycWVNBL14RmMlj2g+Zd3/JEolLY+PAUJbzCUx4VNBbqY4Dkh7RwpFSB
-	 FlrPC51tk/3Nv7dTl1ni2nrAaEenY8HZRdoW2bEKCuLP4OWDYZ9tLImtdh4RGkBm5+KSl
-	 vqtR7hKyj1PanQq+xt+K9c5gkj0X1qcUDbPZdEJ1wXGazPGaarA0suYlL8CES7QPLYOk+
-	 qnyTT0DsKHsF9bZR8SZ7R5wKGnqaM+YIPcF2f6GVZO/NgFWyS5gbxJioZ7FlOgvZdXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009906;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=TOducyG0eKKBUDuAxJsnnAETmSWw7WU9dD8WHnUQjRc=;
+	b=FJPJCl2yt4YSwjAe6z1mJe8aS82LHBx3E2rm2N6UHPHSpCQCCaF5XQwCidiwbWstsMZ+
+	 xUjqZ1igRsEjlgaEVdDBOd6dSydlTmEhO+uj/81SfYZ8AD5iSUSFDWG8nLOSqoKZKstZW
+	 5opFjAO1TQRRLxSNuu0NrE6xveSqCDWSvTrUnHO2BrN5LaeigqOMoYhLIvnh2luaFP4sH
+	 v339yZq99sOAsdZxXoO9B5mvCVK6460f//IOqUmsymDH0OuMhdJi7ihVV/cVpiyt1SFZu
+	 7+Blre4YItjFEM0mkr5tc9UALwiQy0+XEUMsuDwuxkYyuXYJxIV0evWy76zbemkpQKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nexthop.ai;
-	spf=pass smtp.mailfrom=nexthop.ai;
-	dkim=pass header.d=nexthop.ai header.i=@nexthop.ai header.a=rsa-sha256 header.s=google header.b=YK3+oSFG;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=f07vQWgg;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E4A606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:24:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69E4A606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nexthop.ai
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nexthop.ai
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 321A3606A31D;
+	Fri, 11 Dec 2026 17:25:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 321A3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nexthop.ai header.i=@nexthop.ai header.a=rsa-sha256 header.s=google header.b=YK3+oSFG
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5e3f5d4b7so625204c88.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:24:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=nexthop.ai; s=google; t=1797009879; x=1797614679; darn=vger.kernel.org;
-        h=in-reply-to:references:subject:cc:to:from:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=9U6BGDxsdPPsVcOfCEzbl9FRsKnyf+NSxFwFnhkDihI=;
-        b=YK3+oSFGRl4/OhjUjq7CEmFw4kBSJ+QPPARI5AgGnzXqdE1FctNZL2QvkkU4XfGITT
-         Xg3I9+Viwv/NCZVm4OxYEueYFJCkMZfLWYYIZO5gJlWDAkm4wfE4eAVIT0tZEzqafLRt
-         xikplW8Xgu+GFo3f4Ob9hUDZ/Lj8tSyM8w8Hn9Sl6NFNF1VP2uFSH9vzWOHiA6UFfJE0
-         K5c2F5DpLJBaB2vosIO0WTAqBIy2rwvyehS8KBGMS/KSpGVSIrz02O5swi4mVuRx9he7
-         G5r/uTTK8dTlzh30wa6hkh9wctSqoqJncTYLUWqMOSJIbERZK9IQKvP3m0IqtKx6yDR3
-         s+lQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797009879; x=1797614679;
-        h=in-reply-to:references:subject:cc:to:from:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9U6BGDxsdPPsVcOfCEzbl9FRsKnyf+NSxFwFnhkDihI=;
-        b=vbJcpcObLLXbwUu1VFGFBi/LrPrCUV2OiSlbwbRQs3UWFw8vb+RMX3riO6FlJiz1kp
-         FjQfagzCC5324MwV/770G2KQvtvI05yBmC+NJZK0h+pteAbdN5sHT6M++S6ihdltgtVU
-         vl/vgBa5Z/v22xuG9vPcZubWtZ3NZHr3dwoUYewNmVoRZlQsysllyAHKE4xpjU7ucxVL
-         IXafgMZ6cZjuBmOvWf9TiAAtXKFuUZQ7pG2cZ1ka3SsAZ12AzjUP78f7Xdq2AI9H0lY2
-         3lTM8NvIC1nKjLA4aOpZ63IWboy/ROXtGsTD3dIbrSqKJpeA+i+ME3qp1upnOf9ReKuR
-         arsg==
-X-Forwarded-Encrypted: i=1; AL+hErFkUDNynRr2VPrLKEYvZVW74+gJsJxQBFh80fLPINJOLVdBj1axn+KKekv9XJHzhWzljhKgWK0KqCZYhnM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8KEPGTleyTRPCEywTV5TKuecGMyORmcklomFM7Zo9/AGq0a5YM
-	CYkGtTtb3W01JU4gER/YrvODOOOfd0y6XrBrUzxHCzsov/Hdta0yFRevRMfZt43Ygmk=
-X-Gm-Gg: AZFdTZcvW6tC4KEue6Ja7FWgyE0dOHlz3EB/avo9xil6wuFlD9gYFi0ZO50py8p+TqN
-	Um0NHJSRSYvKNgnv0rPTOEF3dAUngjKdrCJBUkjTLOwR+jhHc/Jl+k4VyCxUXeaOEptazD12zY1
-	3joT/EQrmfopt3nEUaRwSSqEwAzw42c9AdyfRK3gYH668fFY9mMd6YsTlkDnzQn0DAfUEnhPJ/z
-	dfLyy2AasULt+bPjQYsNsxmNIJSAhrDiYYVxU6E7wr2v535tBgzAhckUSfnEK5PVAwekqoxiaaq
-	pYoHWuXf1ZVvxH6QWY6P6eXkBja18ILMbU5NyTm0SNS1QOIomKBYopso/jsGIKKtg6iYWGCGEN+
-	0DpExKq1QKNm11TFlfrLRCoXvCSBpmueKSBVfq6ViUAlh1xI/JdH9EBlp1JYJy1G2+SO03iVvt/
-	m8P5CQPm2BirHWSKHj4ODsBjyNeQj75UQDRrvvKi6bwSz6vvjxGW7uuHpFfw02HXZ4a59ndtAF1
-	TjANCbfRc93ey5wwi1xqTMC8eGZFWafsgp5NUvr2K1Tq6pmSYOHs8u4NI3+DufNdFYuwJOrsrzF
-	P1zNxtGsmkvKopmRAS6TaulnvRcxwrdL981MK7yYbGjUvUaL
-X-Received: by 2002:a05:701b:21d3:20b0:1b5:4d7b:9ea8 with SMTP id a92af1059eb24-1b618ecd649mr1575077c88.20.1797009879028;
-        Fri, 11 Dec 2026 09:24:39 -0800 (PST)
-Received: from localhost ([23.145.140.5])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618c276c1sm7476602c88.9.2026.12.11.09.24.38
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 09:24:38 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=f07vQWgg
+Received: from francesco-nb.. (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
+	by mail11.truemail.it (Postfix) with ESMTPA id 20310234C2;
+	Fri, 11 Dec 2026 18:25:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1797009904;
+	bh=TOducyG0eKKBUDuAxJsnnAETmSWw7WU9dD8WHnUQjRc=; h=From:To:Subject;
+	b=f07vQWggObsKGRaKEsv09oUpSriYXs9S4Aet9ZfMu5+34CcyK0W/0XjY5VTEcaG+6
+	 QLqQuW5CYSoh/7ckwV0zk8WqYepgjbp3leQQNa0oz9SRdUoCtdHR1Z+pTllp8ypG5M
+	 W5fh2IfMibMnNsOgeS3yq1Fy0wur+xgwO4birvDjchUWoTSIsG3VZ+t/SroD7a0iTX
+	 i4YQJVVhETTROsafU+sSL65RJt/thRVWVtz84qSkMx22FNUyjTlR86FotN+SESZWe8
+	 yDmNeh/1kPhORZ9yB+fuJd06dRoE/rwf+ji/5mywAx6MGrXmgJGV+OsTpI731Kike+
+	 U5OVJ5Fzm+vnw==
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Francesco Dolcini <francesco.dolcini@toradex.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>
+Cc: linux-bsp@toradex.com,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v1 1/6] arm64: dts: imx95-verdin: Fix Zinnia UART_2 CTS GPIO pin group name
+Date: Fri, 11 Dec 2026 18:24:49 +0100
+Message-ID: <20261211172456.218207-2-francesco@dolcini.it>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261211172456.218207-1-francesco@dolcini.it>
+References: <20261211172456.218207-1-francesco@dolcini.it>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,190 +73,34 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 11 Dec 2026 09:24:37 -0800
-Message-Id: <DNI2U56BQ10C.2LJR4QK4TU3QZ@nexthop.ai>
-From: "Abdurrahman Hussain" <abdurrahman@nexthop.ai>
-To: "Abdurrahman Hussain" <abdurrahman@nexthop.ai>, "Michal Simek"
- <michal.simek@amd.com>, "Andi Shyti" <andi.shyti@kernel.org>
-Cc: <linux-arm-kernel@lists.infradead.org>, <linux-i2c@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, "Sasha Levin" <sashal@kernel.org>,
- "Siddarth Chilukuri" <siddarth@nexthop.ai>, <stable@vger.kernel.org>
-Subject: Re: [PATCH v2] Revert "i2c: xiic: defer RX_FULL until all trailing
- bytes are in FIFO"
-X-Mailer: aerc 0.22.0
-References: <20261008-i2c-xiic-block-read-nack-v2-1-76735ed0b0bf@nexthop.ai>
- <DMJ6JVD0I6KI.2DKEVAB8RYTO4@nexthop.ai>
-In-Reply-To: <DMJ6JVD0I6KI.2DKEVAB8RYTO4@nexthop.ai>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Sat Oct 31, 2026 at 9:55 AM PDT, Abdurrahman Hussain wrote:
-> On Thu Oct 8, 2026 at 6:01 PM PDT, Abdurrahman Hussain wrote:
->> This reverts commit e6fe3ea04f0113fe4d47c03d76e03805a4768ca7.
->>
->> That commit raised the Rx FIFO threshold for an SMBus block read whose
->> trailing bytes fit in the FIFO, on the grounds that firing RX_FULL with
->> the last byte still in flight made xiic_read_rx() NACK, and so truncate,
->> that byte. NACKing the last byte does not truncate it: it is how a
->> master ends a read. The byte is still clocked in and is drained on the
->> bytes_rem =3D=3D 0 path that follows, which also issues the STOP.
->>
->> What the higher threshold does instead is skip the bytes_rem =3D=3D 1
->> branch, the only place that sets NO_ACK, so every trailing byte is now
->> ACKed. Having had its last byte ACKed, the target goes on to drive the
->> next one, and the STOP that follows lands in the middle of it.
->>
->> Some targets ride this out; others are left wedged until the next
->> transactions clock them free. A TDK FS1412 fails the two transfers that
->> follow any block read, so it never probes: pmbus reads MFR_ID as a block
->> and then VOUT_MODE as a byte. A Renesas RAA228246 and one RAA228244 on
->> the same controller fail the plain block read itself and the byte read
->> after it.
->>
->> With commit b7e6df2f52ed ("i2c: xiic: preserve PEC byte length in SMBus
->> block read setup") and commit 840d8acc8792 ("i2c: xiic: don't clobber
->> msg->len to signal block-read completion") in place, PEC block reads
->> pass at the original threshold. The PEC failures the reverted commit
->> attributed to the threshold came from the bugs those two fix; all three
->> were developed together against an ADM1266, which rides out the extra
->> ACK, so the regression did not show.
->>
->> Twenty rounds per device of a block read and a PEC block read of MFR_ID,
->> each followed by a byte read:
->>
->>                before                      after
->>             block  PEC   byte after     block  PEC   byte after
->>   FS1412    20/20  0/20  20/40 fail     20/20 20/20   0/40 fail
->>   RAA228246  0/20 20/20  20/40 fail     20/20 20/20   0/40 fail
->>   RAA228244  0/20 20/20  20/40 fail     20/20 20/20   0/40 fail
->>
->> A second RAA228244 and an Infineon XDPE1A2G5B passed every round before
->> and after.
->>
->> Fixes: e6fe3ea04f01 ("i2c: xiic: defer RX_FULL until all trailing bytes =
-are in FIFO")
->> Signed-off-by: Abdurrahman Hussain <abdurrahman@nexthop.ai>
->> Cc: stable@vger.kernel.org # v6.3+
->> ---
->> A follow-up to my xiic block-read series, now in 7.3-rc as
->> b7e6df2f52ed, e6fe3ea04f01 and 840d8acc8792. The second of those
->> stopped NACKing the final byte of a block read that fits in the Rx
->> FIFO, which leaves some PMBus targets wedged for the next couple of
->> transfers.
->>
->> Tested on a 6.12 kernel carrying that series, against an AXI IIC
->> controller with an FS1412, RAA228244/RAA228246 and XDPE1A2G5B behind
->> it, using plain and PEC block reads and the byte reads that follow.
->>
->> The same happens on a second board, where two of four ISL68225s behind
->> the same AXI IIC core fail plain block reads and the transfer
->> after them. A capture of SCL/SDA taken inside the FPGA shows the
->> mechanism: after the last byte of an MFR_ID block read the master
->> drives ACK, the target starts on the next byte with SDA low, and the
->> STOP the master then attempts never appears, leaving SDA held low. With
->> this change the last byte is NACKed and the STOP is clean, and all four
->> pass.
->>
->> PEC block reads do not regress: 1000 PEC block reads of MFR_ID per
->> device, each followed by a byte read, on the FS1412, both RAA parts, the
->> XDPE1A2G5B and a further RAA228244 passed without a failure, both with
->> this revert alone and with Siddarth's patch on top of it.
->>
->> With this change a block read ends with a NACK, and so with TX_ERROR,
->> like any other read. That puts it in the window Siddarth's patch closes,
->> where xiic_process() sees TX_ERROR before RX_FULL and resets the core
->> even though the data is already in the Rx FIFO:
->>
->>   https://lore.kernel.org/linux-i2c/20261005-i2c-xiic-rx-fifo-v1-1-0177a=
-c5f72d7@nexthop.ai/
->>
->> The two touch different functions and apply cleanly to v7.3-rc6 in
->> either order.
->> ---
->> Changes in v2:
->> - Revert e6fe3ea04f01 outright instead of moving the threshold back by
->>   truncated), and with b7e6df2f52ed and 840d8acc8792 in place PEC block
->>   reads pass at the original threshold. The code change is the same
->>   single line as v1 minus its tail =3D=3D 1 branch, which could never ru=
-n
->>   (Siddarth, Sashiko): reads with fewer than two trailing bytes are
->>   padded to SMBUS_BLOCK_READ_MIN_LEN first.
->>   Sashiko review: https://sashiko.dev/#/patchset/20261008-i2c-xiic-block=
--read-nack-v1-1-94882af6e598%40nexthop.ai
->> - Link to v1: https://patch.msgid.link/20261008-i2c-xiic-block-read-nack=
--v1-1-94882af6e598@nexthop.ai
->>
->> To: Michal Simek <michal.simek@amd.com>
->> To: Andi Shyti <andi.shyti@kernel.org>
->> To: Abdurrahman Hussain <abdurrahman@nexthop.ai>
->> Cc: linux-arm-kernel@lists.infradead.org
->> Cc: linux-i2c@vger.kernel.org
->> Cc: linux-kernel@vger.kernel.org
->> hand: that commit's premise was wrong (a NACKed last byte is not
->> ---
->>  drivers/i2c/busses/i2c-xiic.c | 8 ++++----
->>  1 file changed, 4 insertions(+), 4 deletions(-)
->>
->> diff --git a/drivers/i2c/busses/i2c-xiic.c b/drivers/i2c/busses/i2c-xiic=
-.c
->> index 5e397a7e63f6..76ef9c26ed57 100644
->> --- a/drivers/i2c/busses/i2c-xiic.c
->> +++ b/drivers/i2c/busses/i2c-xiic.c
->> @@ -569,11 +569,11 @@ static void xiic_smbus_block_read_setup(struct xii=
-c_i2c *i2c)
->>  			i2c->smbus_actual_len =3D 1 + rxmsg_len + pec_len;
->>  		} else {
->>  			/*
->> -			 * All trailing bytes fit in the Rx FIFO. Defer RX_FULL
->> -			 * until every one of them is buffered, so the drain
->> -			 * takes xiic_read_rx()'s bytes_rem =3D=3D 0 path.
->> +			 * All trailing bytes fit in the Rx FIFO. The widened
->> +			 * condition above guarantees rxmsg_len + pec_len >=3D 2,
->> +			 * so this cannot underflow.
->>  			 */
->> -			rfd_set =3D rxmsg_len + pec_len - 1;
->> +			rfd_set =3D rxmsg_len + pec_len - 2;
->>  			i2c->rx_msg->len =3D rxmsg_len + 1 + pec_len;
->>  		}
->>  		xiic_setreg8(i2c, XIIC_RFD_REG_OFFSET, rfd_set);
->>
->> ---
->> base-commit: a90ee4305c4a5df72c11b31dacfdc76e00fcf78a
->> change-id: 20261007-i2c-xiic-block-read-nack-d2b735baddd3
->>
->> Best regards,
->> --
->> Abdurrahman Hussain <abdurrahman@nexthop.ai>
->
-> Hi Andi,
->
-> Gentle ping on this one. It missed 7.3, so v7.3 and v7.3.1 now ship
-> e6fe3ea04f01, and any pmbus device on xiic that reads a block (the
-> FS1412 above, for one) fails to probe. Could you take the revert
-> through i2c-fixes for 7.4-rc?
->
-> When you apply it, the stable hint should be
->
-> Cc: stable@vger.kernel.org # v7.3
->
-> rather than "# v6.3+". Sasha dropped e6fe3ea04f01 from the older stable
-> queues, so 7.3.y is the only stable branch that has it.
->
-> The patch still applies cleanly on current mainline. I can resend
-> against -rc1 if that's easier for you.
->
-> Thanks,
-> Abdurrahman
+From: Francesco Dolcini <francesco.dolcini@toradex.com>
 
-Hi Andi,
+The Zinnia SODIMM 143 GPIO pin group uses the node name uart8ctsgrp,
+the same as the SoM UART_2 CTS group, so dtc merges the two and
+pinctrl_uart8_cts muxes the pad as GPIO instead of LPUART8_CTS_B.
 
-It's been a while and this patch is still not reverted from 7.3 and
-7.4-rc6
+Fixes: 828a9ac30954 ("arm64: dts: freescale: imx95-verdin: Add Zinnia")
+Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+---
+ arch/arm64/boot/dts/freescale/imx95-verdin-zinnia.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Please let me know if you see any issues with the revert.
-
-Thanks,
-Abdurrahman
-
+diff --git a/arch/arm64/boot/dts/freescale/imx95-verdin-zinnia.dtsi b/arch/arm64/boot/dts/freescale/imx95-verdin-zinnia.dtsi
+index 6409a6ead713..5717e6a8db16 100644
+--- a/arch/arm64/boot/dts/freescale/imx95-verdin-zinnia.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx95-verdin-zinnia.dtsi
+@@ -412,7 +412,7 @@ &usdhc2 {
+ };
+ 
+ &scmi_iomuxc {
+-	pinctrl_uart8_cts_gpio: uart8ctsgrp {
++	pinctrl_uart8_cts_gpio: uart8ctsgpiogrp {
+ 		fsl,pins = <IMX95_PAD_GPIO_IO14__GPIO2_IO_BIT14	0x51e>; /* SODIMM 143 */
+ 	};
+ 
+-- 
+2.47.3
 
