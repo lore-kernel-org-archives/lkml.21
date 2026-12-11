@@ -1,58 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991938;
-	b=ZGvoQDWK5pgG6rcRG4vMjTzFAl1WWWVOM6PYsJcNFdeodufJVNlmnD3CAj/3aO6A0r9W
-	 Tb2g5TpMWqZSOydE9Y9EjQSxqh+dzOEN1wOCmFQ8B1cwsjhuyFFQuHcj3gMsVP6nIj5Mo
-	 rSla68zJR5yJbnrCi2SEe8I6RnA3rJw9Jm8Bns7a0LGmGXQ+kw0cbVTbziX4HvT+gO20I
-	 DmVkQGqW+KDfW+Un7Rbl55/3MD8OoHRPwUtSuhem3N8XXif171UWFsK+WQBlY3yXLgr/C
-	 zhQ1CyuOETihpNEXI3+IRbc/iJlisC/7R7Z0a8+IFp9huRGZhaj0AWzbo0nOt4YQ9qg==
+	t=1796991992;
+	b=XGH+o3cQOy6f1/nkRLrY0nTLutAiGZws6YmiaFAJS+Shou/gLBL6XE7FXJ7CuWjdaoQq
+	 bG17iAHe1OmCrG2o5GuYNikM/YA4HwaisJzqwWjOn237luWZjUDqpwrNUikWA3N3b90Kr
+	 PqMQYuE23YDyiS0WGvUBomYNv1QQ7LpGNQIUdWLkSqlVXVtKxaMdkeRITy0+R/9vyvMV3
+	 M+N6Cb/VreAM4QCmouiEL7zOdH5+eC5Qsudr300TreShZs0zeaZMoOSLDqU5zZLqoA9y9
+	 o5T2U3tMzES7nQ7MrX1Mk7PAAk1cgEbZc8Ihlt+VStTBFZAqKEjusg1bam2EUjf8l0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991938;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=ImZcpng6QEzZXERXrggQOrpZjNUqUweBLuxIfkjWtcs=;
-	b=F+gQJUbGDVaNJTMfwF1OH402v5GXjkIEU9jRKhQoEs/Xgpdg+zTlTELQlNVgkhm0dvgI
-	 XOs0xz6m/2n67fuVoz6Kpcb+hRfvmjkTR/x+XrLgzO3Kmd3tKphdRtfqdPiNqZxkXqi4q
-	 pr4oQAAMdM1z8+ytpZFFE670q7GS0sjIOmv1xPsXt38R8PuPRr9P+GsnYg1YSXNl99xuu
-	 FqoKpysMnKTjgkOusczOEHtgmSDrs++yOo/DcyBi+PRoUQ46YmKdSdNcWnz7iT5RhrEP3
-	 RLO7nT7SKQ/F6MIek4mLcSJFsArZ0FcXF1kDSHDAs7yPp2hqq7CRMdcfonX10c/8dwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991992;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=QjB10m+NzEVje35VdLKGRbrEybiUPQmhJdoWshCqWpY=;
+	b=TZ/YHuunpiZvlS5mKeTavzSiS1xt8vth6w2rAOrDTzYq5Nt1IMMMpLAa1zcyeVu9w49Q
+	 Qj9CxvoebalZdk3v5cISzVteN7loQBZA00yFUaiOCi4dGKY2EtshD6/t2YdivlBwWTzf5
+	 p0NcoAOkqnWUvs+P5rrO1NbOI1FabQSgOCfitUrZTQ9O2FL5dgiFF0ePE4kUK4EZO0qN/
+	 euKnYDslPSibmE7mQk8qZ3T7T41GL4v67br2xRvg/MIOyeaUuoQJz6es3P0Bv/7f4t5xv
+	 x+gVqHuouzJ7Iw+cyhEUmuOeVq0c1bz5BdEhmGjLwDRV/HxwqqcGye4NhrpcyH9AWpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=hSEr3Eix;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7IsLk8O;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD9A606A31A;
-	Fri, 11 Dec 2026 12:25:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DD9A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6603B606A31D;
+	Fri, 11 Dec 2026 12:26:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=hSEr3Eix
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709bc1fa5;
-	Fri, 11 Dec 2026 20:25:30 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Melissa Wen <mwen@igalia.com>,
-	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
-	dri-devel@lists.freedesktop.org
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] drm/v3d: initialize the core count before the IRQs are armed
-Date: Fri, 11 Dec 2026 20:25:26 +0800
-Message-ID: <20261211122527.1170941-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <sashiko-outbox-263053@kernel.org>
-References: <sashiko-outbox-263053@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7IsLk8O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80E121F0092B;
+	Fri, 11 Dec 2026 12:26:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796991992;
+	bh=QjB10m+NzEVje35VdLKGRbrEybiUPQmhJdoWshCqWpY=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=R7IsLk8OSo+23JTeaMTR/DdZFtZtn0yIbZUIKp7G+ZPolc2TFZMfqT3JJQG8hRxmN
+	 BQPk/TbCwoVBtKnxRKi1XoV3hQ3AdORap8gxX33cmNOwLsby8BvZ/wfXiJtXxz/+R0
+	 DERPvCOxxcFowUSfuPzzSmOLXI5zF5uQxVt/gybwEQxepnoah+e1duFyl9jS4pajnE
+	 95pU9j2WUO8NemjmNoxpmS6iJFENF9KsoAAjHVZny3SXdGoO2w0ZCsUtJEOQ2+0zey
+	 zg4qE7usmgc1+Bkb3LVBBGpHhBh1BPpK3nJeQ1JzIsJgRFconP/+eecCqwqLlc10rT
+	 UmY13GDc4crRQ==
+From: Christian Brauner <brauner@kernel.org>
+To: Shuah Khan <shuah@kernel.org>, Sasha Levin <sashal@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Nathan Chancellor <nathan@kernel.org>, 
+ llvm@lists.linux.dev
+In-Reply-To: <20261201180855.740952-4-sashal@kernel.org>
+References: <20261201180855.740952-4-sashal@kernel.org>
+Subject: Re: [PATCH] selftests/proc: avoid an ordered comparison of
+ function pointers
+Message-Id: <20261211-sandige-fernsteuern-rausch-24e87635225c@brauner>
+Date: Fri, 11 Dec 2026 13:26:28 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,109 +60,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26510d08a03a1kunm63f64abadbd70
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHUNJVkgdSUtIHkxDTEtIGFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
-	VKS0tVSkJLQlkG
-DKIM-Signature: a=rsa-sha256;
-	b=hSEr3EixQuIXNn0hZUSmL6/9OhL5PM2WL53vKWXaB4LKgFMvhUyWtLT8lXxTomvfoHMkC4X2RFhDkQsouFt5Qd9TzQlQZ1BV4F1szNUgEMJerdUQ7GiW2aEpAav6uu2vCj9ZBwVo+ul2HOSbtS85/Uhh3PlyjQRFSiSnDX+bPJM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=ImZcpng6QEzZXERXrggQOrpZjNUqUweBLuxIfkjWtcs=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-79e7b
 
-v3d_platform_drm_probe() registers the interrupt handlers before the
-device is powered, so a shared interrupt delivered while the GPU is
-still off runs the handler on unpowered hardware.  Moving the request
-after pm_runtime_resume_and_get() is not enough: the first
-v3d_irq_enable(), executed from v3d_power_resume(), runs with
-v3d->cores still zero because the field is only assigned from
-V3D_HUB_IDENT1 later in the probe.  Core interrupts are therefore
-neither cleared nor enabled, and a latched core interrupt can reach
-v3d_irq() and dereference queue->active_job once the handler is
-registered.  Under CONFIG_PM=n the error paths also leave the
-manually resumed GPU powered while the MMU page tables are freed.
+On Tue, 01 Dec 2026 13:08:52 -0500, Sasha Levin wrote:
+> ASSERT_NE() finds out whether its arguments are signed with a relational
+> comparison on their type, which clang flags for function pointers:
+> 
+>   proc-remove-mapped.c:132:2: warning: ordered comparison of function pointers [-Wordered-compare-function-pointers]
+> 
+> Check the result of signal() with ASSERT_TRUE() instead.
+> 
+> [...]
 
-The crash seen when the interrupt arrives during the window:
+Applied to the vfs-7.5.procfs branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.procfs branch should appear in linux-next soon.
 
- BUG: KASAN: null-ptr-deref in v3d_irq+0x22e/0x670 [v3d]
- Read of size 8 at addr 0000000000000128 by task insmod/79
- Call Trace:
-  <IRQ>
-  v3d_irq+0x22e/0x670 [v3d]
-  __handle_irq_event_percpu+0x115/0x430
-  handle_irq_event+0x59/0xc0
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
 
-Read the identification registers before arming the IRQs, run
-v3d_irq_enable() again with the real core count, and suspend the GPU
-on the error path when runtime PM is disabled.
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
 
-Fixes: ffd7371ed417 ("drm/v3d: Allocate all resources before enabling the clock")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/gpu/drm/v3d/v3d_drv.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
 
-V1 -> V2: Read V3D_HUB_IDENT1 and set v3d->cores before the IRQs are
-    armed, run v3d_irq_enable() again so the core interrupts are cleared
-    and enabled with the real core count, suspend the GPU on the error
-    path when CONFIG_PM is disabled, and point Fixes: at the commit
-    that moved v3d_irq_init() in front of the power-up.  Suggested by
-    the sashiko review of v1.
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.procfs
 
-Link: https://lore.kernel.org/r/20261211091933.557855-1-yuanfuxie@stu.pku.edu.cn
-
-The v2 module was built out of tree against 7.4.0-rc6
-(292ac9b693fa) with the DRM scheduler module from that tree and a
-tree-out drm_exec module; the only modpost warnings are the four
-drm_exec symbols resolved by that module, and a W=1 build is otherwise
-clean.  The same forged v3d platform device was re-used: core0 INT_STS
-is pre-seeded with V3D_INT_FLDONE, v3d_irq_enable() clears the modeled
-status, and one interrupt is injected after v3d_irq_init() returns
-(window held for 1 s).  With this patch the injection reads
-intsts=00000000, the handler returns IRQ_NONE, the driver reports
-"Initialized v3d 1.0.0", and the guest powers off cleanly with no
-warning.  Reproducer available on request.
-
-diff --git a/drivers/gpu/drm/v3d/v3d_drv.c b/drivers/gpu/drm/v3d/v3d_drv.c
-index 8d914dbc3315..728414ad5f23 100644
---- a/drivers/gpu/drm/v3d/v3d_drv.c
-+++ b/drivers/gpu/drm/v3d/v3d_drv.c
-@@ -368,10 +368,6 @@ static int v3d_platform_drm_probe(struct platform_device *pdev)
- 	if (IS_ERR(v3d->clk))
- 		return dev_err_probe(dev, PTR_ERR(v3d->clk), "Failed to get V3D clock\n");
- 
--	ret = v3d_irq_init(v3d);
--	if (ret)
--		return ret;
--
- 	v3d_perfmon_init(v3d);
- 
- 	v3d->mmu_scratch = dma_alloc_wc(dev, 4096, &v3d->mmu_scratch_paddr,
-@@ -436,6 +432,12 @@ static int v3d_platform_drm_probe(struct platform_device *pdev)
- 	ident3 = V3D_READ(V3D_HUB_IDENT3);
- 	v3d->rev = V3D_GET_FIELD(ident3, V3D_HUB_IDENT3_IPREV);
- 
-+	v3d_irq_enable(v3d);
-+
-+	ret = v3d_irq_init(v3d);
-+	if (ret)
-+		goto runtime_pm_put;
-+
- 	pm_runtime_set_autosuspend_delay(dev, 50);
- 	pm_runtime_use_autosuspend(dev);
- 
-@@ -456,6 +458,8 @@ static int v3d_platform_drm_probe(struct platform_device *pdev)
- 	drm_dev_unregister(drm);
- runtime_pm_put:
- 	pm_runtime_put_sync_suspend(dev);
-+	if (!IS_ENABLED(CONFIG_PM))
-+		v3d_power_suspend(dev);
- gem_destroy:
- 	v3d_gem_destroy(drm);
- dma_free:
--- 
-2.43.0
+[1/1] selftests/proc: avoid an ordered comparison of function pointers
+      https://git.kernel.org/vfs/vfs/c/6eabf2c664be
 
