@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796998417;
-	b=ngMOzpuWnBCELjpNvVSzT/jcxd7gOXYgmL8Hl6gfzkUWSLaPPRw3pmfdsVXUVm93geFz
-	 CW5zmxs9hJEr/Wyaw0eUC3UbS7j/OXjPK9P8XHdZv34uswSUXTHbrohvkd4mGU208q4e4
-	 1abeFjhPPgKjx1Jq8ej8o6n1G+aN35nwqOVZ33e8NuwLlIJv5lssJBBFSXcdlMSJTokUz
-	 mxSDA7QmRNmbJOCHgebc6kmK/MfIBsGpKGLXNGqHqOxmAJPylnFrCQXI/xmgHZ3UkEdD3
-	 h+FaMonCLe19BP6YLv9YMClHeYu/ytCZ7HbVhfiLH3dt8G8WX/tV9DbuC7d2oP0lB3Q==
+	b=N3Fsz9ryW/65uTSHL4qa1o5pPnS7Fm+ZqaRoStlKyVEKSLN15OyX1ewocfnh81dgaTGp
+	 hnNe19okywo/0wapRCSEWcjZfIoTef8U1S4GvfnuTdyjTICM447HtBevd1rEsIIHn9CzL
+	 Z1IZx4H/buF0UpxMNXDyxVbCKOAbrQlSvfRvdF3hR7luUnVPHNrRroMLY4nj3y+IuioAq
+	 2rIaevbN23dqBA8dVXtd7OeZZYi1XzCk9PqnpXX98Q9FoOrk/HE70q5rjHBgyH+BiWFbC
+	 EAelpH3bgPhj4UFO8fjgwJBsdCBUq5Kvajkql5U2y3eCEyMyBasaMztvNhwJBsDiQQw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796998417;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=QBjSq7MlpjmnCxzpSln8F2LpdaZvJ4vv+4GcoKlqqdM=;
-	b=fkRtM+cOdc0EQ3ThLXb/xHg/NqKWo6Q3NkIEaJRtYXtatFjM3XYsioEUOuraKynR9b7e
-	 e3Bgl1ik1wMv4Xc86BJyFywmxVspz8krjtKATecf70g1+LlH1+3E+tKRuttm2bD0W9d6g
-	 28CkuKw1Rx+ap2ooljigkJNy1WWdHMeMKEhgac6GLxlbKkDd5prlQYwyttHizysG1naH2
-	 oPaLW3VXVeUTQins/CvaaM68z8+M+PcAu2zSAaHL8zIWyIKujl9wHoizBM9/tQcnPmvQH
-	 EP4A2FkWvCm1Np27YFwKaF3hi4ZBsMSVXQAKrv7I/0QmluLX4MQcktYc2PAbi/HwZfA==
+	bh=5SXoaAqW405z8rP2J/6wGopbXUJjULvHCCUebvtU3eU=;
+	b=X2c+G1iXV76AEj31E8abZpk5z0+sLy+KcEmyWfhYu/PYWfClNT68Ik6X7LIHpW3GRQRB
+	 56prNeIhmNfL8xZsguEod3QDe4ydpHV6cV7TMDwDa6zWOFMfM72eZbKt3FguQVCzefChd
+	 mYqx6GuzPgM7eawpSi9TNoyvSL54zUS4JqZ7MdD//z7MZHIIfRL2FlvLeZmwnfcanIvuR
+	 wKgWchuwMNYplb39EHQCEHC0y0ooeGaVZNkcZ8I2e5ZrMgUXb5oHQswshHHE+GESTDSi6
+	 XAV8nLGATofpTvbiyG4ZRf0ymGIMEWd8gOZoW1LnbouWr8XPMktJfKO8Sjq5I1996Hg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGgZ98wd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8kn3Eo0;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C51FA606A339;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF3B3606A330;
 	Fri, 11 Dec 2026 14:13:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGgZ98wd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8kn3Eo0
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796998417;
-	b=dRhxShzqlEfaokKpdgui5fpfm2+OhWPXBNAdDiCnHo3Dxa3et2wDgBe+Yh9ra5lZg4Ni
-	 b3o8/Del5cbaaqr+j69DZFcAHNOjYGxOdXHuGzzVA9SDdOxX9oVsPlHuADJYOn5JYVEeg
-	 JQrz2RHdSQcmUbJ4KycnEOUM1Vg9b7sElO+A/ZpxE/ZDnTJR+F83Z4yVASa+/w+CUOj2O
-	 yRw5U5dLfYbca/YW8j+3kCNvN3mq5lQ8m0aZfDN0LK5PvvorJuV5DiqmGEh1CyWe+QsKq
-	 Jy6EL/9jbbXvSFAdCiLjE1u03LjAmHSYusr/xGTSyx/iKJ6dRoxo9E3qiEUjR5DtaQw==
+	b=iSOK498CfiAvWbbdBcK9XY2GcESuy7/jLcHLRn7+iJ3GljsGREL5PjzR7dFtD0TuQIs7
+	 BCszIG3H3pfWzVcbwY11uGIVC3khLyltJybo3XpdhVeJKBqxFvZ5gOrTK6ZZZN3V47dXX
+	 bK0XnWuCRkE5+/kBxq2CRpc6+HYrWqsJEp2vkNkBW4pCSDVNu3DTxv3T0nTi4/V9GEK8B
+	 Wu5I77B3vkOy4pCsi/rSaVbWU67n2nZT+2gWRMjGvi2a0/xxh3OZjxWuh5IkOqKR0BpM2
+	 843vmonsu19yJG9YDm8Cl5s37AMKGPYqtXSKJ4k2YDOWOUV0TmVG0aWHak7bEw8Qi+g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796998417;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=QBjSq7MlpjmnCxzpSln8F2LpdaZvJ4vv+4GcoKlqqdM=;
-	b=2RbL75ywP00Os/8gZhT1W1Ehc5W8VsMqG6XNyLZgEQz0YN+XjD9KVrPjAAWaioowwGRf
-	 3DelIWiwFUZfSbvLsaJ9JgFzZow60MHAQwrWuJEfRyIoXFIInAuFoFKL9k6txe0+FyPrQ
-	 pfwpVhY0TSzzeZOV6cgUBZTK6i4Mq0PA0NrZbVb8mSrMvMgaNwEQKFKH3ZFgwIJO8VKqg
-	 Zf5wMOwgt9W6zXdh94A4NKHXKsbhPE+ZKHCpUQIoKPT2Jc1VdcSWzERS2FK0/3Lefb40G
-	 McpbXukdKj14vdsgnUQ7Hh2i4t7+oQxO+2jiVkrLYUWis2Bn+/gt2ksJdua2jbudmIQ==
+	bh=5SXoaAqW405z8rP2J/6wGopbXUJjULvHCCUebvtU3eU=;
+	b=1dzQSbe7zGZlVdKjQpNHK3CqZMCGCizGoXRP9FE+xxXhScvFYnbFMpI93pTwfQqwm0ve
+	 YsMroxfxCydMfSIx/KkT9/JrST429YYssuTXfbVpH0dwyyBZYMPqTJfJK6nRdKtjQEylw
+	 MeiEuTpX9nTVlDF0voe33vT/j0712c5zhrJA8uCJ0DfjLirqzzzXaRHXjpmGJbuvWw9Do
+	 K0BvlCQBuE5dj/Zxl9B1PoNr4pAxvuYSCV73FpHhjDrn0qIIT169xrI0HsVhKDZxt7QTd
+	 bAgHbQ2zAtnXwUlqULbtoQ5XyDVnIidUfdoZRu8mnwJEXFGLFsEapttRzOchEtS8A7g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B98A21F00A04;
+	by smtp.kernel.org (Postfix) with ESMTPS id F338E1F00A07;
 	Fri, 11 Dec 2026 14:13:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796998417;
-	bh=QBjSq7MlpjmnCxzpSln8F2LpdaZvJ4vv+4GcoKlqqdM=;
+	bh=5SXoaAqW405z8rP2J/6wGopbXUJjULvHCCUebvtU3eU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=oGgZ98wdkxCR4/b18fiPfNI4mXSFAX9bLBGgb9dZtz+CthNeyNL3rO3l4Cf4yrID7
-	 rie/RecQkKQW4cUF0T4caR0JUnVc1teno60jxveqJSiIEDbdybmPFxBf2Z7gzgIZy8
-	 kG2sRHHcQSD2W5FRSsTdLil1Fq+1zwNNUT9tJWTvj7qxLayc09BoT0UP1uD9jKgELy
-	 XFbgU/33UkrWslhy3kqEza6LOaSeNgwo48qnAiG+Uoc0ru0hhu+2hF5aMIjtWgjflh
-	 b7sonhDNTcHPqVJxAZRTkFoCbij62V1Q21BFzuAdarSsDxqR7aUxFW+W6o0o3F1CwX
-	 OjZAAYCnK31LA==
+	b=Z8kn3Eo0HiNcARzpo3j1iVQZqLdEOm/Pp/6QVjJg5eAygvmaZY0eT/LfdFNrO4wrJ
+	 7hrpIvclFHOitJIRZ12hIwevx5YLQb20XFtsHt4DRrXwy+4TUpS1bg+ALjQmiv/iXf
+	 XuZXS8mAVWQenvPOr84i0/VkLfDg48GZu7yGsmlWVnw4fF1I2icEvLUFUmfRBDUGYp
+	 FBsl9XZJwc975dyW+Kg9gAyFP8hp+V66WHFkXqfNMRj8g8kqK4BK2u1yiGHefteC3i
+	 /m3mG22xLrMRlJFhWmBqeXV8TSySE0zI2ydebH4PHA03GKvAmt4EiYSenwq0SUeTG1
+	 fTPizHREJ/Plg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4A4735286C;
+	by lkml.kernel.org (Postfix) with ESMTP id 8064852870;
 	Fri, 11 Dec 2026 14:13:36 +0000 (UTC)
 From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Fri, 11 Dec 2026 14:13:35 +0000
-Subject: [PATCH 2/5] media: m88ds3103: Unregister the I2C client if attach
+Date: Fri, 11 Dec 2026 14:13:36 +0000
+Subject: [PATCH 3/5] media: lgdt330x: Unregister the I2C client if attach
  fails
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -85,17 +85,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-dvb-attach-v1-2-56d466a96351@gmail.com>
+Message-Id: <20261211-dvb-attach-v1-3-56d466a96351@gmail.com>
 References: <20261211-dvb-attach-v1-0-56d466a96351@gmail.com>
 In-Reply-To: <20261211-dvb-attach-v1-0-56d466a96351@gmail.com>
 To: mchehab@kernel.org, hverkuil+cisco@kernel.org
 Cc: crope@iki.fi, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796998414; l=1741;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796998414; l=1727;
  i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=nezN8eJdomJXnML406NXTvnOdiHMGpKmCHNJQLf+MVM=;
- b=p4PpJHr0Wp7/T5+TyLoalwpDSpsjA6TWgSwI0ylJnH4X6VM8Lg1q42/+Ryh3IfqIUIz1n9n3H
- eX9Ivb71qdaBcvAR/pVNuqeoxsJdT/xDJ7Q+3oknmzvm6wvg30zO7CH
+ bh=ttrfda2vmmKF1PG8dxtKijrfBaDxFt9MH9XeY0bgnxE=;
+ b=ACFZ8ltC+7BWdXbw4NXZRX/Q5YgCb6im+jQbKrFu2ZGkm5S6HkQ4Z3FLUDl2p8OiumNAYOY9g
+ VP0GOn4PhlqBecVn4lF0/H+JlZXPUTEIUVvBYR0RT47Ej1uOGvGWPR4
 X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
  pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
 X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
@@ -105,13 +105,14 @@ Reply-To: shyckless@gmail.com
 
 From: Suyuan Wang <stevewong@hust.edu.cn>
 
-m88ds3103_attach() creates an I2C client with i2c_new_client_device()
-and expects m88ds3103_probe() to bind to it. If the probe fails, for
-example because the chip ID read fails, i2c_client_has_driver() is false
-and the function returns NULL. The client device remains registered
-after attach fails, but the normal release path is not reached, because
-m88ds3103_release() is only called through a frontend that was never
-returned. The client stays until the I2C adapter is removed.
+lgdt330x_attach() creates an I2C client with i2c_new_client_device() and
+expects lgdt330x_probe() to bind to it. If the probe fails, for example
+because the demod does not answer the first register read,
+i2c_client_has_driver() is false and the function returns NULL. The
+client device remains registered after attach fails, but the normal
+release path is not reached, because lgdt330x_release() is only called
+through a frontend that was never returned. The client stays until the
+I2C adapter is removed.
 
 Unregister the client before returning NULL. i2c_unregister_device()
 handles an error pointer, so this also covers a failed
@@ -119,21 +120,21 @@ i2c_new_client_device().
 
 Found with a static analysis tool and checked by hand.
 
-Fixes: f01919e8f54f ("[media] m88ds3103: add I2C client binding")
+Fixes: 23ba635d45f5 ("media: lgdt330x: convert it to the new I2C binding way")
 Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
 Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
 Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
 ---
- drivers/media/dvb-frontends/m88ds3103.c | 4 +++-
+ drivers/media/dvb-frontends/lgdt330x.c | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/media/dvb-frontends/m88ds3103.c b/drivers/media/dvb-frontends/m88ds3103.c
-index d79b88848a8c..db930c71ba0a 100644
---- a/drivers/media/dvb-frontends/m88ds3103.c
-+++ b/drivers/media/dvb-frontends/m88ds3103.c
-@@ -1967,8 +1967,10 @@ struct dvb_frontend *m88ds3103_attach(const struct m88ds3103_config *cfg,
- 	board_info.addr = cfg->i2c_addr;
- 	board_info.platform_data = &pdata;
+diff --git a/drivers/media/dvb-frontends/lgdt330x.c b/drivers/media/dvb-frontends/lgdt330x.c
+index d90f642e9237..15a0719c0f70 100644
+--- a/drivers/media/dvb-frontends/lgdt330x.c
++++ b/drivers/media/dvb-frontends/lgdt330x.c
+@@ -922,8 +922,10 @@ struct dvb_frontend *lgdt330x_attach(const struct lgdt330x_config *_config,
+ 	board_info.addr = demod_address;
+ 	board_info.platform_data = &config;
  	client = i2c_new_client_device(i2c, &board_info);
 -	if (!i2c_client_has_driver(client))
 +	if (!i2c_client_has_driver(client)) {
@@ -141,8 +142,8 @@ index d79b88848a8c..db930c71ba0a 100644
  		return NULL;
 +	}
  
- 	*tuner_i2c_adapter = pdata.get_i2c_adapter(client);
- 	return pdata.get_dvb_frontend(client);
+ 	return lgdt330x_get_dvb_frontend(client);
+ }
 
 -- 
 2.34.1
