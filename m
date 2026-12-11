@@ -1,54 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796956523;
-	b=mppKVHBvNqt2D1x172KfrqXuJ69BumJGo7YTOixjdZ63BHQdyWEWVtHIObGuSc+bbnLc
-	 gHkHUvwolPFqHYuqXLx7iel4rVzknAOl85BMNH/4g5d3LlPe4KMt8ccrFs3jRCyUnQhZO
-	 LXhWOjc3uXdAgnHVjjz6snxL2veQ5ufcKBre+rdtH8QJjEOWckTAZ2Ms5kfiSAEh98cEz
-	 jChYidnzf80tCWpIFlpxuBUyOntMlDNPBgFiN8/LvnHiaKbFIcPFWQGnobiESt++QdE7W
-	 bsCCy5/cd/euek5HmRhvY/dDRmglfXoeKlK/5NUz2SGnw8SwQGwLoSejJMv/eK/YmKg==
+	t=1796956525;
+	b=u1iUPFZ4UcIkJRgeH6N9yLQnA0jFlXo1PsUNa85LnvE9iLUgi1HJtRrSjbGqrsbD4o4/
+	 SiD319evwr/P1CzPVowYIzVlF76vpg9S4AWvQqgT5x+9u2sN7kLno21Ym6FWNoakul3ry
+	 y70k0UiZAW/RyQkaNBU8qCdaRCuAfEocWRErwFCNiSMJnJuZROoAkNh3pvV/muEzSgfcm
+	 0qGPu4ycQowUVd/6R2J3uStxpKWYdb8j64spBGjF/DJy7rsgvdDyo7AW8gDXXfYu/obPS
+	 w+QphoDKbdcl/3C1huDLyzjN8uc0pRWwkbPQnlWyXKm9NdTPOf6Jgvqe1jPdVG4eBFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796956523;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=ucLnEQRPfddLJ2Trr/zL1xEbp8oXLeF9qX0EikNb9l4=;
-	b=NZ6bsmOL8qNNmLw5X9IuG38LZ8AHnvNVE0nQ+xdVX2prd4Z8w0Z8qWLZZxKjjF0j2GxH
-	 PYPfmfc5ZCtB+yGvj/R3X4ZXVwFBDEILzjVFz/SSKEz/1ICyD0vs5oKKks940/olb4reH
-	 Yn5q8mtw/oeKC9uuKz3z9MU4UB+fxlT6XVnu8d7+WFpYgs98VopdfRxyoq+wvqOTeX9T6
-	 VrsaR291BXsC3BtrpVmlCtZqCObxHuCFsA5tuG9HIvvYzPnT2v4GgHCqo5FGt6dXhMmm4
-	 5GVMmoIZJYaPZtNwFjT+6bnbBtbR56ERsev+gmp/gi8IprMCRmKdHLj+tYVuL42k2iA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796956525;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=T/PpN5rEGHCxAADAePMkqmsi3bxQKmowOGYrUYfWDws=;
+	b=IzOdVsoSDjnSiNhXdY0TeoC8HCscyfaAlXAekECYSELo5PmU6vJ0eNCYNJI8P2QaWSJS
+	 uGp1fQkOvHmCHrwaNq+V5pZbiOj2A40kf8zS09bDUq3380eOl+nljzwZvYLU2NaSOnTLN
+	 pEssF5k/76oFZMkJF8yt6fQkR7tJ6XqyH8kXJMLVWp9RaxZuX1TFqP10SglLO5ozhpFmx
+	 x1UCaBjutkZwnPNXa2St7IJkWyPJoDMFIv8KJPvEmfuFgjHVvVjqkrHDMc7R+h7kkSI3Y
+	 9Vs7uObPWznM3h+BfwckcR/l0mG7drafQYOJ0Ye7QNck3kOPzSzXG0y2zFWw7QnQgOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Uj0HTSvG;
-	arc=none smtp.remote-ip=91.218.175.137
-Received: from mta0.migadu.com (out-137.mta0.migadu.com [91.218.175.137])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=Rxcp1Ccg;
+	arc=none smtp.remote-ip=220.197.31.7
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.7])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 186EB606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:35:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 186EB606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92D48606A31A;
+	Fri, 11 Dec 2026 02:35:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92D48606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Uj0HTSvG
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=w/ryasNNOpfC6+nemAVYKlvoa/ERBGv2YBi8YnY3nFU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796956521; v=1; x=1797561321;
- b=Uj0HTSvG2HwM8S+Xc4wvFFF1tpVS98NYnBh5EQw1p9XeGCtfpACkc0OZZKA5QuNbha2FoWSm
- NTPxwglPU3uEpDw3qdWDSLwW1CZFgxx7mD95OfcWudONbnxTb6EF0hLVt0xsFO6r5RH1ZIqHc4j
- q458sRWmv/ocseSqp/oXMxRU=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id fd51420720467999;
-	Fri, 11 Dec 2026 02:35:19 +0000
-X-Mizu-Trace-ID: fd51420720467999
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=Rxcp1Ccg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=T/
+	PpN5rEGHCxAADAePMkqmsi3bxQKmowOGYrUYfWDws=; b=Rxcp1Ccgj/tVgs3zRq
+	1eYGNNBM6cHHykWUIGlwvNGkCc0WdCnxs+nXEw+4tbtg0lIHd1ISJqMXPP4966rG
+	UnNwjK4DICM2lFboSgkz5x9d1oVYBRUVAu71rWqPVLHCbRt2ys4bqi7os0Xy16DY
+	H6bjan8KVOVxnrIIOGKLg9dWw=
+Received: from jrlc.. (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3n4BLYRtrmuIaFA--.53989S3;
+	Fri, 11 Dec 2026 10:34:51 +0800 (CST)
+From: XueBing Chen <chenxb_99091@126.com>
+To: Tony Lindgren <tony@atomide.com>,
+	Haojian Zhuang <haojian.zhuang@linaro.org>,
+	Linus Walleij <linusw@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-omap@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	XueBing Chen <chenxb_99091@126.com>
+Subject: [PATCH 1/1] pinctrl: single: Allocate context at probe time
+Date: Thu, 10 Dec 2026 21:34:51 -0500
+Message-Id: <20261211023451.188805-2-chenxb_99091@126.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261211023451.188805-1-chenxb_99091@126.com>
+References: <20261211023451.188805-1-chenxb_99091@126.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,94 +66,99 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v3] mm/hugetlb: charge hugetlb cgroup and memcg in
- alloc_hugetlb_folio_reserve()
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261112-for-alloc_hugetlb-1109-v3-1-7a144510a373@kylinos.cn>
-Date: Fri, 11 Dec 2026 10:35:01 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Jason Gunthorpe <jgg@ziepe.ca>,
- Gerd Hoffmann <kraxel@redhat.com>,
- Dave Airlie <airlied@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- linux-mm@kvack.org,
- linux-kernel@vger.kernel.org,
- Ackerley Tng <ackerleytng@google.com>,
- Gregory Price <gourry@gourry.net>,
- Daehyeon Ko <4ncienth@gmail.com>,
- Hongfu Li <lihongfu@kylinos.cn>,
- stable@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <D11A5477-E831-4119-AF24-C896BE3A3E3D@linux.dev>
-References: <20261112-for-alloc_hugetlb-1109-v3-1-7a144510a373@kylinos.cn>
-To: Hongfu Li <hongfu.li@linux.dev>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3n4BLYRtrmuIaFA--.53989S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAr4DtF4DGFyDKrW3XF1xuFg_yoW5Xw4Upa
+	n3AFW5KrWUJ39rZr1vv3WDZFy3Cw4Iq3y8Cryvk3s5Gay5CrZ5JFZ5Aas0qrW5WrWkuFy5
+	tF40q34DA3WUJaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRiNVPUUUUU=
+X-CM-SenderInfo: hfkh05lebzmiizr6ij2wof0z/xtbBqAsM0WsbYUtyowAA31
 
+pcs_save_context() is called from the noirq suspend path. In this
+context, the memory allocator has already restricted I/O and filesystem
+reclaim paths (see kernel/power/main.c). While GFP_KERNEL is not
+strictly illegal here, allocating memory at this stage is fragile and
+can abort the entire suspend process on failure.
 
+The buffer size (pcs->size) is fixed and known at probe time. Allocate
+saved_vals during pcs_probe() instead, using GFP_KERNEL. This moves
+the allocation failure to device initialization, leaving the suspend
+path to only save register values.
 
-> On Nov 12, 2026, at 10:15, Hongfu Li <hongfu.li@linux.dev> wrote:
->=20
-> From: Hongfu Li <lihongfu@kylinos.cn>
->=20
-> alloc_hugetlb_folio_reserve() hands out a folio from the hugetlb pool =
-and
-> consumes a global reservation, but unlike the fault path it never =
-charged
-> the folio to the hugetlb cgroup or to the memcg.  Folios allocated for
-> memfd_pin_folios() through memfd_alloc_folio() were therefore silently
-> bypassing the accounting: they are never charged to the hugetlb cgroup
-> usage counter (hugetlb.<size>.current or =
-hugetlb.<size>.usage_in_bytes),
-> so the limits (hugetlb.<size>.max or hugetlb.<size>.limit_in_bytes) =
-are
-> bypassed.  In cgroup v2, with memory_hugetlb_accounting enabled, these
-> folios are also not accounted in memory.current and are not bounded by
-> memory.max.
->=20
-> Charge the folios to both the hugetlb cgroup and the memcg, just like
-> hugetlb_alloc_folio() does.
->=20
-> Test with a process that creates a hugetlb memfd and pins pages =
-through
-> UDMABUF_CREATE. The counters were read while the folio was still =
-pinned:
->=20
-> Before this patch:
-> $ echo $$ > /sys/fs/cgroup/test/cgroup.procs
-> $ ./memfd-alloc-folio 1 &
-> $ cat /sys/fs/cgroup/test/hugetlb.2MB.current
-> 0
-> $ cat /sys/fs/cgroup/test/memory.current
-> 1351680
-> $
->=20
-> After this patch:
-> $ echo $$ > /sys/fs/cgroup/test/cgroup.procs
-> $ ./memfd-alloc-folio 1 &
-> $ cat /sys/fs/cgroup/test/hugetlb.2MB.current
-> 2097152
-> $ cat /sys/fs/cgroup/test/memory.current
-> 3313664
-> $
->=20
-> memfd_pin_folios() can now fail because the memcg charge fails. Two
-> tasks allocating concurrently against the same memory.max may see a
-> spurious failure. That failure frees the folio, returns the global
-> reservation, and undoes the hugetlb cgroup charge, so no accounting is
-> left behind.
->=20
-> Fixes: 89c1905d9c14 ("mm/gup: introduce memfd_pin_folios() for pinning =
-memfd folios")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
-> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Use devm_kmalloc() instead of devm_kzalloc(), as the saved register
+values are always written before being read during restore, making
+zero-initialization functionally unnecessary.
 
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Signed-off-by: XueBing Chen <chenxb_99091@126.com>
+---
+ drivers/pinctrl/pinctrl-single.c | 25 +++++++++----------------
+ 1 file changed, 9 insertions(+), 16 deletions(-)
 
-Thanks.
+diff --git a/drivers/pinctrl/pinctrl-single.c b/drivers/pinctrl/pinctrl-single.c
+index 10f52a7a5..b0dcdabbf 100644
+--- a/drivers/pinctrl/pinctrl-single.c
++++ b/drivers/pinctrl/pinctrl-single.c
+@@ -1631,7 +1631,7 @@ static int pcs_irq_init_chained_handler(struct pcs_device *pcs,
+ 	return 0;
+ }
+ 
+-static int pcs_save_context(struct pcs_device *pcs)
++static void pcs_save_context(struct pcs_device *pcs)
+ {
+ 	int i, mux_bytes;
+ 	u64 *regsl;
+@@ -1640,12 +1640,6 @@ static int pcs_save_context(struct pcs_device *pcs)
+ 
+ 	mux_bytes = pcs->width / BITS_PER_BYTE;
+ 
+-	if (!pcs->saved_vals) {
+-		pcs->saved_vals = devm_kzalloc(pcs->dev, pcs->size, GFP_ATOMIC);
+-		if (!pcs->saved_vals)
+-			return -ENOMEM;
+-	}
+-
+ 	switch (pcs->width) {
+ 	case 64:
+ 		regsl = pcs->saved_vals;
+@@ -1663,8 +1657,6 @@ static int pcs_save_context(struct pcs_device *pcs)
+ 			*regshw++ = pcs->read(pcs->base + i);
+ 		break;
+ 	}
+-
+-	return 0;
+ }
+ 
+ static void pcs_restore_context(struct pcs_device *pcs)
+@@ -1699,13 +1691,8 @@ static int pinctrl_single_suspend_noirq(struct device *dev)
+ {
+ 	struct pcs_device *pcs = dev_get_drvdata(dev);
+ 
+-	if (pcs->flags & PCS_CONTEXT_LOSS_OFF) {
+-		int ret;
+-
+-		ret = pcs_save_context(pcs);
+-		if (ret < 0)
+-			return ret;
+-	}
++	if (pcs->flags & PCS_CONTEXT_LOSS_OFF)
++		pcs_save_context(pcs);
+ 
+ 	return pinctrl_force_sleep(pcs->pctl);
+ }
+@@ -1847,6 +1834,12 @@ static int pcs_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	pcs->size = resource_size(pcs->res);
++	if (pcs->flags & PCS_CONTEXT_LOSS_OFF) {
++		pcs->saved_vals = devm_kmalloc(pcs->dev, pcs->size, GFP_KERNEL);
++		if (!pcs->saved_vals)
++			return -ENOMEM;
++	}
++
+ 	pcs->base = devm_ioremap(pcs->dev, pcs->res->start, pcs->size);
+ 	if (!pcs->base) {
+ 		dev_err(pcs->dev, "could not ioremap\n");
+-- 
+2.34.1
 
