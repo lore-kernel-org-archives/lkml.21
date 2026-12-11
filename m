@@ -1,54 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797020903;
-	b=O2AfJm4qvsRXk60qNl6u+c78NIWpOOVg9+0oTf+3KNOS9M0r3T2MZPktQjLdT0UnLj48
-	 U0I2TW7PXJ5kfH2OgI99azri2hmdp5NGGvV/QYuzh2w+8ygBSrjyjEnZCuKhkMHL6vdFG
-	 z+pe7u3CldQpEBnT+Hc4PvHDq8quoViTY6ert5ESaY9uRUpVHRVlsyxTnuSmRrOeujTUY
-	 j8WYdoxUDF4Bl5le8BtZ8s+CHa6jqwHrBRv12JvhoZDof3YQfRObVs4HZXv4gRZY2XQo0
-	 8iDxx4FRSKvtYubUKLPKEs3J9JBgYLO1bgQTg/hWpaROES6+FpVTdSb28lLf27tv0DA==
+	t=1797020998;
+	b=Cfvswxuc4OG0OF0HLCxockUNQACSYYL1pK709YffMzybCLn0f5iQs8PT4eEmXWXPrpP4
+	 Y0ATnGwlRCYQKJx6rHLFcyafVbX8BOijtFp0bs2cYoSGXAV8YvRfz/eVlVdjE1CwRc5BF
+	 wIfduKAmr8qBEF+Pqdxb4lpCIdLRzELIllP71Y7AGTl3KAnmGBG0u7s6GcAuO92IDxZsL
+	 so1na8b4BnsdffKtY753JTvTXrIPLfHN1UZ5QwNnpZg1PohFN1//XkMIxhsUUpA2U8EqZ
+	 PcCFwnmbqC5sjxw4LRxM42E4PYTf4p7V3n4fMdL4Zppd030gt4szz2kTlR9JnGmLsbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797020903;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=t6jlLr4GAerzSBqZc1ZtJCw75/HDiEDF79UXtjOpsc4=;
-	b=UmmF5sPlWnwOIq7dqemh/Fo//lPJdlFMsw3vI4/cboXwTFh5KLCYuFBvePC5zrturvOC
-	 XiimLoNUVIownxBu1T0MVs0YDnYEc+TDiRfKuP3zVmCVQLbD5zrCnQxBJx3ILB15JPlWk
-	 aRsqPcxGVS1Hib/psUZUKTY6Ap/3+iR8f5mdQqvfHoHYB5iJZaUd6CbpEekqW1ybsfnlX
-	 59xLAuOoYEoZlKDiAsh5AKszN3/GEqke80z+tEPzJlFUVgTLbblsSagybPX2TMsS8Gx+6
-	 KuAW2cdsalMjtQrGqKuQLBavDb4X2hpZrL3mKQSbcwpII38ULmfL0LknbEHc0wYm9Sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797020998;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
+	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:Content-Transfer-Encoding;
+	bh=bOHiQF1SKNyazS1NSCQsNiC5IILdyEJTtJ2VWaWCfog=;
+	b=XfLcZqLjAKBJFELj20YlG3zbGmDIR/9x/O13kLdziRDzutRfdYtgvHzqrYqfpjJ21v1R
+	 DUgqQR8vri27DcX9Urw7HBlCFpNqDQucOhxhN+VYDIPi9lTTsp2vLdwvGu6Jxi7q5dHZu
+	 KNlp3bHo4QJmYt5HYk+5uGd3WR8jjCtUQ64xStQyScXSrDqGkRcWgeQYUbS8aRtytYSN9
+	 MrKS6Ews70zWYd50Sph0SJbizwvm3hKiXwlb70tZVz16N4aAAeSbgR9gU8eURDvuiOSX+
+	 qfYu9xkKr8ARRBsnrOn7NJDmgSZvZOMi1dX6Sbi0LfgPyp6c63oYrx+n+CMUVXqPi5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8s3prx0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=vivaldi.net;
+	spf=pass smtp.mailfrom=vivaldi.net;
+	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=PY4dsPSU;
+	arc=none smtp.remote-ip=31.209.137.12
+Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D17C8606A31A;
-	Fri, 11 Dec 2026 20:28:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B719606A31A;
+	Fri, 11 Dec 2026 20:29:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B719606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8s3prx0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 698D11F01564;
-	Fri, 11 Dec 2026 20:28:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797020903;
-	bh=t6jlLr4GAerzSBqZc1ZtJCw75/HDiEDF79UXtjOpsc4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=n8s3prx0/DpLWrKyM/QYl34wnpdM0sTy2Ckfo/iLco4W/WixVpvhEr20IUewFnnF4
-	 4sc+fSUc40Gli1d5b1CwcQxqg7CP4v76EDzxleDKnKQ1RPamUiWTfBqR586a226gek
-	 wSjKGpm6V77JGw9bZ0TTc1Q+RsvFVdM7gUQEmOFwt/+n2YkLwVzwMb2WxwAByaPSSb
-	 hp8/jve+ngBV03cv6zh/AxzhAjVMx/lgqxmptqaINRlvcZsTXIlNVJ5PYk1OVLyfAp
-	 6xfBPOJSRJIuErS8UQUR8DvUwCTw9Km4zPmSRlBV3rRda4HrfZ1aNaNpvspWOBv9b+
-	 jLenMtpL1bxqQ==
-From: Imre Kaloz <kaloz@kernel.org>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: linux-mips@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4] MIPS: SGI-IP27: find the xbow board by midplane class
-Date: Fri, 11 Dec 2026 21:28:19 +0100
-Message-ID: <20261211202819.6310-1-kaloz@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <axwSV8RZ_QdsOyhJ@alpha.franken.de>
-References: <axwSV8RZ_QdsOyhJ@alpha.franken.de>
+	dkim=pass (2048-bit key) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=PY4dsPSU
+Received: from localhost (localhost [127.0.0.1])
+	by smtp.vivaldi.net (Postfix) with ESMTP id 75FF8FCC45;
+	Fri, 11 Dec 2026 20:29:55 +0000 (UTC)
+X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
+Received: from smtp.vivaldi.net ([127.0.0.1])
+ by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id JwA-FeqPnxHE; Fri, 11 Dec 2026 20:29:53 +0000 (UTC)
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net 7A6B6FC306
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
+	s=default; t=1797020993;
+	bh=bOHiQF1SKNyazS1NSCQsNiC5IILdyEJTtJ2VWaWCfog=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=PY4dsPSUuTbeuQJtWdseRZVHXU3ZVy1NWrGxplB6ypS1eOIKcxaEDEYyPnXTmcnei
+	 49cGJGPGQDarMdDxdGTACcBxKcQ223Gn3rJGToOp7rO0biMyh3UlncwlxGggFLAwKy
+	 fmOBhkv8cwjISl1DSEk6TrDsyQeU4H9xwpi1ZeAV6cdV0rsO/m/qhvdqyapgrQ5O7h
+	 IT+9lIHErO3m3DY7k+aia2UbRyBQ6CDk1s9pcwEWIWSY3ty8RTQOFAoGx3K97ynJjI
+	 xYx80m6t1rgTyYoGdfFJbAtuCuPIeU1+x2flNHPyY/BHX2SUYl3TqGSXNW2xxnqzty
+	 76soAy9qNdb6A==
+From: Denis Yakovlev <mfthesun@vivaldi.net>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Denis Yakovlev <mfthesun@vivaldi.net>
+Subject: [PATCH v2 5/5] platform/x86: huawei-wmi: add platform_profile support
+Date: Fri, 11 Dec 2026 23:14:35 +0300
+Message-ID: <20261211201436.79072-6-mfthesun@vivaldi.net>
+In-Reply-To: <20261211201436.79072-1-mfthesun@vivaldi.net>
+References: <20261210184549.20798-1-mfthesun@vivaldi.net>
+ <20261211201436.79072-1-mfthesun@vivaldi.net>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,44 +75,199 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-An IP35-family chassis records its crossbar board as
-KLTYPE_PBRICK_XBOW rather than the KLTYPE_MIDPLANE8 of an Origin
-200/2000 midplane, so xbow_probe() found no board record and never set
-up the crossbar. Both types are in KLCLASS_MIDPLANE; look the board up
-by class.
+On HONOR MagicBook laptops that expose ACPI \STUB and support HWMI
+commands 0x0E04 (get) and 0x0F04 (set), the embedded controller manages
+Smart (0), Performance (1), and Hunter (3) thermal/power profiles.
 
-Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+Register a platform_profile handler ("huawei-wmi") supporting
+balanced (0) and performance (1, also reading 3 as performance) when
+\STUB is present and 0x0E04 returns a recognized mode. Also handle
+Fn+P EC events 0x2a0 (Smart) and 0x2a1 (Performance) via
+platform_profile_notify().
+
+Tested on HONOR MagicBook Pro 16 DRA-XX.
+
+Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
 ---
-Changes in v4:
-- Use find_lboard_class(..., KLCLASS_MIDPLANE) as suggested by Thomas,
-  drop the fallback and the warning, and retitle the patch to match.
+ drivers/platform/x86/Kconfig      |  1 +
+ drivers/platform/x86/huawei-wmi.c | 95 +++++++++++++++++++++++++++++++
+ 2 files changed, 96 insertions(+)
 
-v3: https://lore.kernel.org/r/aa381e5f1cdc0c99d15d59657632dbf40ae14757.1796598827.git.kaloz@kernel.org
-v2: https://lore.kernel.org/r/052c08ad27b1b882b27b3ced51f56194ed670637.1791890466.git.kaloz@kernel.org
-v1: https://lore.kernel.org/r/ffd72498aac1c0da37e569952ccfb219880d0860.1790857966.git.kaloz@kernel.org
-
- arch/mips/sgi-ip27/ip27-xtalk.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/arch/mips/sgi-ip27/ip27-xtalk.c b/arch/mips/sgi-ip27/ip27-xtalk.c
-index c215bc7363c3..7d7809c61d07 100644
---- a/arch/mips/sgi-ip27/ip27-xtalk.c
-+++ b/arch/mips/sgi-ip27/ip27-xtalk.c
-@@ -197,7 +197,8 @@ static int xbow_probe(nasid_t nasid)
- 	 * found xbow, so may have multiple bridges
- 	 * need to probe xbow
- 	 */
--	brd = find_lboard((lboard_t *)KL_CONFIG_INFO(nasid), KLTYPE_MIDPLANE8);
-+	brd = find_lboard_class((lboard_t *)KL_CONFIG_INFO(nasid),
-+				KLCLASS_MIDPLANE);
- 	if (!brd)
- 		return -ENODEV;
+diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
+index 4e563c4be..b961d3f99 100644
+--- a/drivers/platform/x86/Kconfig
++++ b/drivers/platform/x86/Kconfig
+@@ -26,6 +26,7 @@ config HUAWEI_WMI
+ 	select INPUT_SPARSEKMAP
+ 	select LEDS_CLASS
+ 	select NEW_LEDS
++	select ACPI_PLATFORM_PROFILE
+ 	help
+ 	  This driver provides support for Huawei WMI hotkeys, battery charge
+ 	  control, fn-lock, mic-mute LED, and other extra features.
+diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
+index 02f2ecb0f..d2b296fb6 100644
+--- a/drivers/platform/x86/huawei-wmi.c
++++ b/drivers/platform/x86/huawei-wmi.c
+@@ -17,6 +17,7 @@
+ #include <linux/module.h>
+ #include <linux/mutex.h>
+ #include <linux/platform_device.h>
++#include <linux/platform_profile.h>
+ #include <linux/power_supply.h>
+ #include <linux/sysfs.h>
+ #include <linux/wmi.h>
+@@ -41,6 +42,8 @@ enum {
+ 	FN_LOCK_SET			= 0x00000704, /* \SFRS */
+ 	FAN_SPEED_GET			= 0x00000802, /* \GFNS */
+ 	MICMUTE_LED_SET			= 0x00000b04, /* \SMLS */
++	PERF_MODE_GET			= 0x00000e04, /* \STUB */
++	PERF_MODE_SET			= 0x00000f04, /* \STUB */
+ 	KBDLIGHT_TIMEOUT_SET		= 0x00001106, /* \SKBT */
+ 	KBDLIGHT_TIMEOUT_GET		= 0x00001206, /* \GKBT */
+ 	KBDLIGHT_MODE_GET		= 0x00001306, /* \GKBM */
+@@ -76,6 +79,7 @@ struct huawei_wmi {
+ 	bool kbd_available;
+ 	u8 kbd_saved_mode;
+ 	struct device *dev;
++	struct device *pp_dev;
  
-
-base-commit: 6db33d71bbb2f4c6e379c2291ae7640bf58ef09a
+ 	struct mutex wmi_lock;
+ };
+@@ -102,6 +106,9 @@ static const struct key_entry huawei_wmi_keymap[] = {
+ 	{ KE_IGNORE, 0x293, { KEY_KBDILLUMTOGGLE } },
+ 	{ KE_IGNORE, 0x294, { KEY_KBDILLUMUP } },
+ 	{ KE_IGNORE, 0x295, { KEY_KBDILLUMUP } },
++	/* Performance mode changed by the EC (Fn+P): smart/performance */
++	{ KE_IGNORE, 0x2a0, { KEY_RESERVED } },
++	{ KE_IGNORE, 0x2a1, { KEY_RESERVED } },
+ 	/* Touchpad disabled by the EC, see 0x283 */
+ 	{ KE_KEY,    0x2a3, { KEY_TOUCHPAD_OFF } },
+ 	{ KE_KEY,    0x2a7, { KEY_REFRESH_RATE_TOGGLE } },
+@@ -1090,6 +1097,8 @@ static void huawei_wmi_process_key(struct input_dev *idev, int code)
+ 
+ 	if (code >= 0x2b1 && code <= 0x2b4)
+ 		huawei_wmi_kbd_led_notify(code);
++	if ((code == 0x2a0 || code == 0x2a1) && huawei_wmi->pp_dev)
++		platform_profile_notify(huawei_wmi->pp_dev);
+ 
+ 	key = sparse_keymap_entry_from_scancode(idev, code);
+ 	if (!key) {
+@@ -1250,6 +1259,89 @@ static void huawei_wmi_hwmon_setup(struct device *dev)
+ 			 PTR_ERR(hwmon));
+ }
+ 
++/* Platform profile (\STUB / 0x0E04 get, 0x0F04 set) */
++
++static int huawei_wmi_pp_probe(void *drvdata, unsigned long *choices)
++{
++	set_bit(PLATFORM_PROFILE_BALANCED, choices);
++	set_bit(PLATFORM_PROFILE_PERFORMANCE, choices);
++	return 0;
++}
++
++static int huawei_wmi_pp_get(struct device *dev,
++			     enum platform_profile_option *profile)
++{
++	u8 ret[0x100] = { 0 };
++	int err;
++
++	err = huawei_wmi_cmd(PERF_MODE_GET, ret, sizeof(ret));
++	if (err)
++		return err;
++
++	switch (ret[1]) {
++	case 0:
++		*profile = PLATFORM_PROFILE_BALANCED;
++		break;
++	case 1:
++	case 3:
++		*profile = PLATFORM_PROFILE_PERFORMANCE;
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
++static int huawei_wmi_pp_set(struct device *dev,
++			     enum platform_profile_option profile)
++{
++	u64 mode;
++
++	switch (profile) {
++	case PLATFORM_PROFILE_BALANCED:
++		mode = 0;
++		break;
++	case PLATFORM_PROFILE_PERFORMANCE:
++		mode = 1;
++		break;
++	default:
++		return -EOPNOTSUPP;
++	}
++
++	return huawei_wmi_cmd(PERF_MODE_SET | (mode << 16), NULL, 0);
++}
++
++static const struct platform_profile_ops huawei_wmi_pp_ops = {
++	.probe = huawei_wmi_pp_probe,
++	.profile_get = huawei_wmi_pp_get,
++	.profile_set = huawei_wmi_pp_set,
++};
++
++static void huawei_wmi_pp_setup(struct device *dev)
++{
++	enum platform_profile_option profile;
++	struct device *pp;
++	int err;
++
++	huawei_wmi->pp_dev = NULL;
++
++	if (!acpi_has_method(NULL, "\\STUB"))
++		return;
++
++	err = huawei_wmi_pp_get(dev, &profile);
++	if (err)
++		return;
++
++	pp = devm_platform_profile_register(dev, "huawei-wmi", huawei_wmi,
++					    &huawei_wmi_pp_ops);
++	if (IS_ERR(pp))
++		dev_warn(dev, "Failed to register platform_profile: %ld\n",
++			 PTR_ERR(pp));
++	else
++		huawei_wmi->pp_dev = pp;
++}
++
+ /* Huawei driver */
+ 
+ static const struct wmi_device_id huawei_wmi_events_id_table[] = {
+@@ -1274,6 +1366,7 @@ static int huawei_wmi_probe(struct platform_device *pdev)
+ 		huawei_wmi_fn_lock_setup(&pdev->dev);
+ 		huawei_wmi_battery_setup(&pdev->dev);
+ 		huawei_wmi_hwmon_setup(&pdev->dev);
++		huawei_wmi_pp_setup(&pdev->dev);
+ 		huawei_wmi_debugfs_setup(&pdev->dev);
+ 	}
+ 
+@@ -1299,6 +1392,7 @@ static int huawei_wmi_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	huawei_wmi->kbd_available = false;
++	huawei_wmi->pp_dev = NULL;
+ 
+ 	if (wmi_has_guid(HWMI_METHOD_GUID)) {
+ 		huawei_wmi_debugfs_exit(&pdev->dev);
+@@ -1321,6 +1415,7 @@ static void huawei_wmi_remove(struct platform_device *pdev)
+ 	}
+ 
+ 	huawei_wmi->kbd_available = false;
++	huawei_wmi->pp_dev = NULL;
+ 
+ 	if (wmi_has_guid(HWMI_METHOD_GUID)) {
+ 		huawei_wmi_debugfs_exit(&pdev->dev);
 -- 
-2.47.3
+2.53.0
 
