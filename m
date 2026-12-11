@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796951120;
-	b=fn+PuCqxZXG5EeHtadL+fqpeCvy1FwqIU6zUjjUAS8hnABo/ZkykUy5J/CWZJhj0N0Ad
-	 55RRMoCqmy6230ocRw7rGex1ELAtiUER186Xfv3sRD1J1Amo54kpIYfRzpB+h/VgEaYXa
-	 LacN12i8BS3dhFlVe1V9f/mpRUFGmERDjOAMjSAYPHBRDk9FRiy0Qh2VPiw/V3x810Yd/
-	 vP84gVNnymzL02EzYMIctFrD7nELEZ56TF4oC4L1hBV7uPaJ42MtFgtrbOxaZGLBA+Zuk
-	 tZnIHKu+jLOXGKMxma7mPIClNk4t4F0pW0XR+ha4TAN1FKFOopdWUNnP6BU4nqXSY3g==
+	t=1796951121;
+	b=203xtQfigZZ++rup10Z0EuXutY3ia/GOrmwGACl9yG3iuHaQI6idWeDUYyrLBms3S4Eh
+	 IFnAbt0g5Q8spLpJj+WE499QgLb111OZAKNfBcPoASt4EPmDfUGpOLdnCWi6Vd6W43Xd+
+	 6KIjT4pdsNqw25fhaGISRQRhjz8cuQAk255tmsVqDXgdQVvz7P84huAA3F29R+eBOTMY8
+	 bhL3W89PROUc1ET7yuIqK1pSDUGz8+AYgAOJi7JaKUqdewIoXvIhULTdEsqRgqQpZnnWc
+	 C0IyTlS4WGPGJyrK7jr6ZUWjB4TQZhDvAxoEYO3jdD0ggTKh9+ZoOm+iGqwn/2SJOpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796951120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796951121;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/lI320cFILZB2i3mzKt0Vn0BX1HctTSVqlMkxLNtGws=;
-	b=bINP0z9+pU8mkcoMGBCiErQ4UgHeSA7JQ9t6nyG3brM9rL7Wg+U4q2OM8kREIcPmIjDq
-	 7uejpOxgI0uPe54IMc2Xy2JGAEvtPuuSRGqOWRazGgIiOTDQVn1lwgl2Hf93QOEa4O2Gq
-	 kpT+BvsWPKY/V5QgM0RFwrqhHRf8HuaVF4D0cbSoqlvo/fIgsh8aJPqF9F72/5/uy5Cb2
-	 47vjYtq4KLBV4p7EaILfqekkMOPfvLqIbDEk9T4WhhXpNT/0jwb1qUDkmmGLsUqZu/qlj
-	 x40/vCHnzeEz5rrYQECl5wD1VqylOkCrdyOiumkf4WvjbtvJ84k/DuM/v7Bn3ELalzQ==
+	bh=dmMxO2UY8v9mefXjTfS8mbDx0ScaMn8NuaK1E6DGCW4=;
+	b=INq1vFv+wIUWHc+M8j3ZmWMbahs4IlIqKiWb/xTQMhbCRTCImN3HbqSqXzTjkYP107/1
+	 lKkqs5lLcoX32m8y0ELefvRjc4Bs/ZTF80mYuJtL5Q0PPgs4Fk2pIy9ju52TkJ1/NcG9s
+	 2bE1RvJxin8g18exIsz1QGARNhmXlIOnNMmF9fBdF2GKmN/ry9Om7oS06BvQV9VV2LE/w
+	 6yZR6tqONmFU5vRBSK/1PaoaH+MbQxqUVokcPOJxiB+6BcuHKEw6b+eL/uTP4fHe2vzCj
+	 ILe61YwpSv0XDgAMfiOK5PyPmCsAB3afmu0C1ROuwtwiRQFOawYWlRv3LpMQzDArzCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bzl7MrMD;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ilEVC9mp;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29765606A69E
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:05:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29765606A69E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42D0A606A6A5
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:05:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42D0A606A6A5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bzl7MrMD
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b602512f9aso194780a91.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:05:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ilEVC9mp
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so175520b3a.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:05:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796951119; x=1797555919; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796951121; x=1797555921; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/lI320cFILZB2i3mzKt0Vn0BX1HctTSVqlMkxLNtGws=;
-        b=Bzl7MrMDfrIgQhxEZUtjSWRMzghJfPphPV7iUxHEqr0YZreUqdaGK03RFn1d8HQASq
-         BWsXdM5fdYl/qFRZtMFE7z6zY9JEP+3Pb+RLbHE2HkLfewj5NXa//owO5nWhESlyXhpD
-         fFkaA80pDS+6B9o0B8jrQoDUSfA/Ut7Uwj7hAFvLyHnMLaa5hXEjyhTQWZF53ZNqipKM
-         6pM2R3ubiEhmHl3ePBLcR5gYzVnZgidWxIobvrfoAoCT35X8TTzPVnUiR/tfpXERfSW6
-         1zB1kn6Ttg/MeIpPcg9LKx+IgazXAcVOJnnOcScs0TNRIfFmU3keXxbDFQ6dzjkSK94M
-         gKkw==
+        bh=dmMxO2UY8v9mefXjTfS8mbDx0ScaMn8NuaK1E6DGCW4=;
+        b=ilEVC9mpN2Nti+/jtrF+IrMiuXXs0bd3tRAP301Oo2I2b1LPXxIBk7pTqPT0dk55Jh
+         XH1GWEk/eu9kwXkTnOV0GizDeuZkyhGNCZ/Fr7w+IqmRgXgRa2Y5e/G2bQ6TWwa16uZc
+         r2N5DIaf/tYA8s5kkJuFqLEMqI+snPEUAu8hTakBcfKRAYerj7h59Q6wCfxlQLUH3Ch7
+         Lh/vwa4ZB2i/9zBcws2WPzXICFlgUjyc5reW9Y+5hDPf3HjHeaQhhMWQTuWsOWBLncOp
+         wPaau3z1rGizI1eslegMSmN21Prb7nzA+FTo8t6qV86CgAh8Jla+XAkzzlFK8cu9BN0Q
+         z4jQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796951119; x=1797555919;
+        d=1e100.net; s=20260707; t=1796951121; x=1797555921;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/lI320cFILZB2i3mzKt0Vn0BX1HctTSVqlMkxLNtGws=;
-        b=2XrNVvQ41HTMTf5kl7r7+3E0k5C0uUA4ViePray2nzRzdLIoXx69mtSATG7J3IAzqe
-         a7ndfX3EOZV1cvfFSUazWjL+fmzkMpEKtW3ATNP2UGLGi25ok3HSr4lYeYWx3F1kG/2S
-         vL8QF8NqfDxo8O7vXAbUWCHZHSgi5jHm7B/u8TJyDZwYQlXgwVfxqzVe8SEOqSiU6tqx
-         Ii8DkGnDT/pLAHYAbaPixVRBwDIfasNSkBoxNaqPqIM3YgN1r8E0qcCizFPOrBQJaIYm
-         332rEJ4xdVC1Sldn2ygaX589rRnFb9u5BTugyXGgH577n6oH82n0u3A3gH4OpOdrNNKO
-         Z5kg==
-X-Forwarded-Encrypted: i=1; AL+hErEWmXRFkME4JjsKF6AeFP35CxuMzuu2K7xw9WPB/PIJPsTX0ICZsGtuNdvhRGLkIGxivqYM+nvS1XDjb2k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGwnDWeaL51/EppkWVLmG5tbDSSppWXG2LMsvy5s+hMrF7YwRAl
-	kB3cBGVgRbxkc8C3nv0lbrMyZZrMebRqet2u5UBJgu6u8dz9BfrIxCqc
-X-Gm-Gg: AZFdTZfdZXiEVP+uwFhXhMzT4586Y6LqE47Xhn6eJHBNbFdgyVkWx6icPmLkJmX3e56
-	vRhO7BD/OA23HpuNiYl8oESc3YD4D/tELicJlXEUafmNniJKpPY/PBw/RJPxyYRB5xk2Djx3AEt
-	R1I4qQx+6sARG4OzMVIMLsKgQNuBw2uLwzuXjrVafoyKjgB80mkpNL44hWeHJcqQbg3/VvMWNG3
-	ZcUTXxT+Oc7Bmfafhyf1t5h++SZc7bqM63ntoGXf8b/NW6nxjQM+/QgF7KB26k5x3jwd/Yu+ajE
-	YQlmFDQ3p8Ofrg341pelWNgYoAMStSRdPglqv/b6aLl6XrnrTXKz7jqmytUgRc6rkps2WPr/0bZ
-	qBkLHXtWrrgDixylwZGoOwLy6Xdj5YNsM3sWeSs7mpsh/SPqf9AipVnifaZ06am1PNciCZQhf/T
-	TIgAggqAqUap48GWjs/ZfsjSq6X+f7zGVFhXgY9axirB/R9PFdmPG25MJRww1vaUoED655pEMlh
-	Ddwqy2FqhUTQz2CMvZuD2Nd2L4H3ejrpzwRSRHfRofKKiadq1uq1iBQYYAuk4XlBJNEYvYRA7Sv
-	n+X21fIq3F+lqxJ6gAVNtoPKihhB7tLp7AqS2s2456khI+wmWbzulqcQiPReXYbsckG7617M4Sz
-	yrKHuyTxeB6XzCdfwXim0gJOoZp4MSYpDx1Mplmh2OVAX5j8KbuZxAcItxfUjXcXNQvmV5r+d7t
-	EtJCkxx/oNe+D99JNMZj51XKtRWEtrkY1zt/yM05O2qP7p0Pp2WbaBYtvhGUU=
-X-Received: by 2002:a17:90b:568d:b0:3ab:9c73:12e with SMTP id 98e67ed59e1d1-3b8ba1c7245mr651896a91.6.1796951119306;
-        Thu, 10 Dec 2026 17:05:19 -0800 (PST)
+        bh=dmMxO2UY8v9mefXjTfS8mbDx0ScaMn8NuaK1E6DGCW4=;
+        b=TU0ZKdD1wvD3tlI1eQX+d7EOMpMN+qkTJvpUpE2kTfqtBOMMG29bmcHuTK1o/eEUqM
+         gV9m3cKdY4cSmvptbYELARrhc1K9NgQYR5who0njLa9vchbN33wJxw+20xG1JfX1ISbv
+         VHwfn02Q8dUWhTI8tLnLH0NyjIUknLotZ0dhypYvNnAXCKkkd+YznZlvS+MeO5pScCjb
+         LHKkVAEX2dNWJoNSGZupfixZltG6dvRzf2abkZf9hyzDWmXvWlk+2DQv7AfJ+ZIA7WY5
+         eRe2tUz5rs5nFEuh6GOh4VvT8hB7gtdrVrzBFQy5S0b9aYj7JzA+9VtNiu08bRfcdBki
+         cEEQ==
+X-Forwarded-Encrypted: i=1; AL+hErG1DQLw+N08UCqUSbmY9AaBkfBI/BpSrl+xrny39LT1b2djPy2FHb0ORP+AwA03uCKaoG18osso1q5L5dQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/o7jNVrTibbeC8QVomtxaN9vhsb7VTIT8y96KMDGKVjTeQR5vP
+	urtPSgZF237B7roNzR2xUFbjp58RfiC/T/p0rpIxo67jL45YDoE3zIPw
+X-Gm-Gg: AZFdTZcQch3m7HtP3He9qbEsWrMBVAZfTghvRKgjgvI3EaEn5mjkIAWXVHxQtPFceTQ
+	hv5ijMFogii8DItH50GYDDoobo/DWki5Me4xL7AlLIEMYJreW+vereXtE0oiY5xK5cOPW+HVET2
+	yIC7D+P9ONG+1oYlBDDJeI6ki4oc6nX8kGr+isT2UVhx332Pg+bj70/oMFkfMyjPYGXEoz7u8Ke
+	Kn2Jm6KopcH+1KayKluOIiREVGCzVscPyg0eFdmWeP8BRjs2Mx+TsCv6Kpoo208sviZYhjg3jQy
+	iNZpkbcvbEM096ZbNaNgYwdvFoXaj4yMvH9ZVUbeYCLIDcWL0ZZntiyjc/2OUlvzGCj29o4xgbl
+	vjrjHn60hTKOaNOOn1XWvSzLt7ar1yOZTVkTWbxqOKTlx16QMPRezrc3LWUGb9uZ5s0rIqwwgFN
+	NE5rCFj/iMBAtL68Vgs9+H83IiQfKc8p7F09e5eG6NE12OHm8Kuh519e3fRcai+UHY4PAMAzbDV
+	qkdeHOfuwgMWJB1HjcKZTwlr2MawnvREeNxXWw7IvCXKJCu/IIdfprc76d/vhv4X/30/a20P8Mx
+	rRVYX9SwiJ/nnaWHTqlnAPBN+jN5xlplWhCOnzMs2JD8TqsVvz5nXpFcCy97c3SGST7Nk+oar6H
+	49R2WU2Siot4rzv7bKemu2W0RYdtUFHih9ah6jlJzku/DQ8pPkeErcbgDvN/tF/mB3P/u/rDmx7
+	vMcX6XVMpEhOCDZsOa0+j7E0uRkfv4edG44BjZIA==
+X-Received: by 2002:a05:6300:210f:b0:41e:acf5:af0 with SMTP id adf61e73a8af0-41f336c55f1mr910620637.67.1796951120648;
+        Thu, 10 Dec 2026 17:05:20 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195ca9578sm331872a12.23.2026.12.10.17.05.18
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195ca9578sm331872a12.23.2026.12.10.17.05.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 17:05:18 -0800 (PST)
+        Thu, 10 Dec 2026 17:05:20 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>,
 	Lorenzo Bianconi <lorenzo@kernel.org>,
@@ -94,9 +94,9 @@ Cc: Shayne Chen <shayne.chen@mediatek.com>,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org
-Subject: [PATCH mt76-fixes v2 6/8] wifi: mt76: mt76x2u: don't calibrate the channel being scanned
-Date: Thu, 10 Dec 2026 17:05:03 -0800
-Message-ID: <20261211010505.625785-7-rosenp@gmail.com>
+Subject: [PATCH mt76-fixes v2 7/8] wifi: mt76: mt76x2u, mt76x0u: rebind the driver when resume fails
+Date: Thu, 10 Dec 2026 17:05:04 -0800
+Message-ID: <20261211010505.625785-8-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261211010505.625785-1-rosenp@gmail.com>
 References: <20261211010505.625785-1-rosenp@gmail.com>
@@ -111,51 +111,101 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mt76x2u_phy_set_channel() clears channel_cal_done and skips the channel
-calibration while scanning. The calibration work runs every second
-regardless, finds channel_cal_done clear and calibrates the scan
-channel: it stops the MAC with mt76x2u_mac_stop() and runs the MCU
-calibrations, about 1.15 s on an MT7612U, on a channel that the scan
-leaves again shortly after. A single-channel off-channel scan took 2.8 s
-instead of 1.5 s because of it. mt76x2u_set_channel() used to cancel the
-work on every channel change, until commit f4fdd7716290 ("wifi: mt76:
-partially move channel change code to core") moved the channel change
-to the core.
+When the hardware init fails on resume, mt76x2u and mt76x0u free their
+USB queues with mt76u_queues_deinit(). The device stays registered with
+mac80211 though, which resumes it next and transmits, and the tx worker
+then dereferences the freed URB pointers:
 
-Skip the calibration work while scanning, and don't queue it again
-then: mt76x02_sw_scan_complete() queues it to run at once when the scan
-is done, which does nothing while the work is still pending.
+  mt76x2u 3-10:1.0: error: MCU resp evt:9 seq:1-0
+  Oops: general protection fault, kernel NULL pointer dereference 0x88
+  RIP: 0010:mt76u_tx_queue_skb+0xbe/0x1f0 [mt76_usb]
+   mt76_txq_schedule_pending_wcid+0x207/0x2c0 [mt76]
+   mt76_txq_schedule_pending+0x146/0x1c0 [mt76]
+   mt76_tx_worker+0x27/0x180 [mt76]
 
-With this, a single-channel off-channel scan takes 0.77 s, and the
-calibration work runs right after mt76x02_sw_scan_complete() (traced on
-an MT7612U).
+Keep the queues and set needs_binding on the interface
+instead, like usb-serial does when it can't reset_resume. The USB core
+then unbinds the driver right after resuming the interfaces, which
+frees the queues while unregistering, before mac80211 resumes the
+device, and probes it again in the PM complete phase. A reset queued
+from the resume callback would instead race with the resume of the
+wiphy device: the reset's unbind takes the RTNL lock and then, in
+device_del(), the wiphy device lock, which the PM core holds while
+wiphy_resume() waits for the RTNL lock. Treat a bus hang during the
+init as a failure too, so that a reset queued by the control request
+timeout handler finds the driver unbound.
 
-Fixes: f4fdd7716290 ("wifi: mt76: partially move channel change code to core")
+Tested on an MT7612U AP with a connected client by making the init fail
+during a pm_test=devices suspend cycle: the driver was unbound right
+after the failed resume, probed again in the complete phase, and the
+AP worked again, with no oops or warning. mt76x0u is not tested.
+
+Fixes: 9b2fd48d36e2 ("mt76x2u: run device cleanup routine if resume fails")
+Fixes: e30a655ef138 ("mt76x0: move mt76x0_init_hardware in mt76x0_register_device")
+Link: https://github.com/openwrt/mt76/issues/1121
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
 ---
- drivers/net/wireless/mediatek/mt76/mt76x2/usb_phy.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/net/wireless/mediatek/mt76/mt76x0/usb.c | 12 +++++++++++-
+ drivers/net/wireless/mediatek/mt76/mt76x2/usb.c | 12 +++++++++++-
+ 2 files changed, 22 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76x2/usb_phy.c b/drivers/net/wireless/mediatek/mt76/mt76x2/usb_phy.c
-index b63dd7f3ee80..0ff44d8020e2 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76x2/usb_phy.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt76x2/usb_phy.c
-@@ -45,6 +45,14 @@ void mt76x2u_phy_calibrate(struct work_struct *work)
+diff --git a/drivers/net/wireless/mediatek/mt76/mt76x0/usb.c b/drivers/net/wireless/mediatek/mt76/mt76x0/usb.c
+index 8b7a5d883551..894c9ffc84e2 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt76x0/usb.c
++++ b/drivers/net/wireless/mediatek/mt76/mt76x0/usb.c
+@@ -329,12 +329,22 @@ static int __maybe_unused mt76x0_resume(struct usb_interface *usb_intf)
+ 		goto err;
  
- 	dev = container_of(work, struct mt76x02_dev, cal_work.work);
+ 	ret = mt76x0u_init_hardware(dev, false);
++	if (!ret && atomic_read(&dev->mt76.bus_hung))
++		ret = -EIO;
+ 	if (ret)
+ 		goto err;
  
-+	/* Don't calibrate the channel being scanned: it is left again
-+	 * shortly, and the calibration stops the MAC for over a second.
-+	 * Don't queue the work again either, or the immediate run that
-+	 * mt76x02_sw_scan_complete() queues would wait for it.
+ 	return 0;
+ err:
+-	mt76x0u_cleanup(dev);
++	/* The device stays registered with mac80211, which resumes it
++	 * next and sends frames, so the queues must not be freed here.
++	 * Have the USB core unbind the driver instead, which frees them,
++	 * before mac80211 resumes the device, and probe it again once the
++	 * system has resumed.
 +	 */
-+	if (test_bit(MT76_SCANNING, &dev->mphy.state))
-+		return;
-+
- 	mutex_lock(&dev->mt76.mutex);
++	dev_err(dev->mt76.dev, "resume failed (%d), probing the device again\n",
++		ret);
++	usb_intf->needs_binding = 1;
+ 	return ret;
+ }
  
- 	mt76x2u_phy_channel_calibrate(dev, false);
+diff --git a/drivers/net/wireless/mediatek/mt76/mt76x2/usb.c b/drivers/net/wireless/mediatek/mt76/mt76x2/usb.c
+index d92c6f3be983..0b6c410ba690 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt76x2/usb.c
++++ b/drivers/net/wireless/mediatek/mt76/mt76x2/usb.c
+@@ -146,13 +146,23 @@ static int __maybe_unused mt76x2u_resume(struct usb_interface *intf)
+ 		goto err;
+ 
+ 	err = mt76x2u_init_hardware(dev);
++	if (!err && atomic_read(&dev->mt76.bus_hung))
++		err = -EIO;
+ 	if (err < 0)
+ 		goto err;
+ 
+ 	return 0;
+ 
+ err:
+-	mt76x2u_cleanup(dev);
++	/* The device stays registered with mac80211, which resumes it
++	 * next and sends frames, so the queues must not be freed here.
++	 * Have the USB core unbind the driver instead, which frees them,
++	 * before mac80211 resumes the device, and probe it again once the
++	 * system has resumed.
++	 */
++	dev_err(dev->mt76.dev, "resume failed (%d), probing the device again\n",
++		err);
++	intf->needs_binding = 1;
+ 	return err;
+ }
+ 
 -- 
 2.56.1
 
