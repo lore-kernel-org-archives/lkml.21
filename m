@@ -1,54 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000250;
-	b=ONJ84MYpvbL4r+cbMHALsZ5Pew03DgWCfFTNtqtMTiGRCRb4YIRkaTEaC4rnvd52vZxT
-	 4wiAaYLSxmUDZtu8wVTNtCEqbq1gWtDPrmjvd96/Mh4RCofvVDU6g7GyyjbLFZUlsorK8
-	 0Jil6WWm2MmdN5JKfgcst2SVj0f1Uw3QlxAY+dskr0w67zBXn5yGXFNYMhmn7Gk3hQA2M
-	 j0takdnAHHTKFqVN4R+8DwDQwJGTKgPtqR7J5Ca3tkhewTcB8DGFkwnKnwAUQoVHLcGV/
-	 otguVbDWY1ifSPiohl1N/H3tXWYRQ0bG4Bg2BrHMWGU0Ik+9CnD3nlZCARPtWuCnZGw==
+	t=1797000258;
+	b=0SS2TIOHMzxxf8wALeZbUqCPpHS1QGVeFffxbsub2SkCr0s/p8PBaqK2H+j9Iy56VOZT
+	 I+sbLjLScW6mWTmRVxcq/m/+9+Yq79HqaOA16+JXJ/itvBvhIraddPtxfFbiecgFEL0X5
+	 9jdmcDXFJ/xmf2WSTC9PCfKBMwCd1KudeYDV/MpcdmAuS3UvewJBIeLy+BjQBU9wTSPN+
+	 iGarNsOaDmnuj+6jSWaw6dmR7cENohexnef+04VLilM7IfbdvIrOmxv2ANRHKH2RHK93v
+	 biuNZWvAwvFGRUuUvX2M4ZpEvjtcrmHYT9eyYdGPu/momA2DPgcYxdymVJ/Vgaw/CHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000250;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=PlVCKYvep5oPbUvEYLRpmm8WDWoFCzPOSMjsb/Uxt48=;
-	b=yVTReI//n/hrpbRW7yTDNcHRqWAIgwxbxaCwXq1Mn+cmHJeRx+ldhtaeuytmr9rGT8N4
-	 b8YQ9R25zygv7Ssgt5KHF3/f7jYJpg5h+vmhKnuOTLRcmQQBcPWVW8UthBc6ZNVj7f4/8
-	 YpxRetDFBJ/2d4vPjAU6UKO6cYVUwss+FU7fBoXapygDN7SgAHexMe23L2N58w33kQcYT
-	 5wZFVTb9SWBy3P5vIl3AsBFy7K/SDUY4W2TqaWJppQrDdfZtC+H4mcjOWA0PxMbv+rAOs
-	 SnlFUusasVP06dNlHdCVGAPTFWSNaF6LyvX/URKA85LpJknfGbb5iP9ttaXJfOPMyzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000258;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=bFsdTlthpexx/Cm9KvJA/B5sIe7tb21/d1GLUI0yzwg=;
+	b=boYDsZkdoYP5GLoOG4BMye/DYlubTak1mCoLcjCj79fCZ9sQee+e+4iq+zROALgoPihX
+	 cZcuAyCe8WyebmwRP+ojJPAuOh9/G495bXF65b9C7bBYx/KGRtXWy6NSPVGqY++Q+YUnf
+	 3CVuM47AewWHqf5EscCSOuwik/uh+uEXREc2pw6dIr2v9nSVoZStZZjD1FCIBFeKhOcU/
+	 eR2QP9WD1Fja1jyRGg05xzD0JEz/swaNTyQ38eJmtT2744RdHiWbva2VV/Vl1BkpMEtVi
+	 9KUacYQRkiMClTP1Wp9auGA5Jg63xYR1wRHysNQYMJu1l+8cUD66rPjQJ9P7r3GqDHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aWvL2pXQ;
-	arc=none smtp.remote-ip=95.215.58.210
-Received: from mta1.migadu.com (out-210.mta1.migadu.com [95.215.58.210])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=giVckjEJ;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D895A606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:44:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D895A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EEE7606A336;
+	Fri, 11 Dec 2026 14:44:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EEE7606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aWvL2pXQ
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=PlVCKYvep5oPbUvEYLRpmm8WDWoFCzPOSMjsb/Uxt48=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797000247; v=1; x=1797605047;
- b=aWvL2pXQFt+5wk4sD0lCEYjc0EOv1LYNVpoipFBGOnLK9uhY7iDEP1A78mEQpryuw/Qefe6+
- 5rRPzplhUZWj4/7NmQ136r85j7SJFTHb2ir0R6kjZrqT3q0x+pubArncWX2/91XyNf+cqklFd9v
- xzEsoUvIo7AR+nn4PzEUktN0=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id aca2ade766ed9788;
-	Fri, 11 Dec 2026 14:44:07 +0000
-X-Mizu-Trace-ID: aca2ade766ed9788
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <ddd2cd92-4952-4ae6-a095-3599e734ab6a@linux.dev>
-Date: Fri, 11 Dec 2026 15:41:53 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=giVckjEJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797000259; x=1828536259;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=bFsdTlthpexx/Cm9KvJA/B5sIe7tb21/d1GLUI0yzwg=;
+  b=giVckjEJYaDuHpu89AgAGWeDSYoQHFthlaEapqJ7HvA6r/rE11iulv9q
+   CK62lqFMCzQ1rOoj6RE5IabJSIhcJormvZeFlcUovvDP0tlsaCpbe+IFV
+   iXqQgxDsO6Zx/e4+DU0RApHmohK88YEegrxVQF689fM3i/2wyjU6rnb4W
+   Jou8I56fhL+LC+VotI1uKJSukE3FH5r6tq/5mPgSFEyrErIpXqvYh6i3C
+   dQIUfUd2AXPiZkB8qkKY4u/lRU1gsbuBohWwt1I49JiI4O6wEonwgMovP
+   +bb6rNS1xAI9EjdIcm1uy7Inn6bPw5OcUJjXW499y2TZWGT6ENj+UiMGU
+   w==;
+X-CSE-ConnectionGUID: ggZFci2pTG+kbk8C0P13/A==
+X-CSE-MsgGUID: h/rhhKVGRICa52SQSCjidA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6036860"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="6036860"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 06:44:18 -0800
+X-CSE-ConnectionGUID: f5Hp3tx2QDiS0O3CgXfehw==
+X-CSE-MsgGUID: t1ZLPqcFSGiXw+AcJroILw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="15999557"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 06:43:10 -0800
+Date: Fri, 11 Dec 2026 16:43:07 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Stefan Popa <stefan.popa@analog.com>
+Cc: jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
+	andy@kernel.org, ciprian.hegbeli@analog.com,
+	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] iio: adc: max40080: sign-extend the voltage reading
+Message-ID: <axwL-ydS_vTINKMS@ashevche-desk.local>
+References: <20261211111403.442252-1-stefan.popa@analog.com>
+ <20261211111403.442252-2-stefan.popa@analog.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,80 +80,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/12] soundwire: mediatek: add MediaTek SoundWire master
- driver
-To: Trevor Wu <trevor.wu@mediatek.com>, Vinod Koul <vkoul@kernel.org>,
- Bard Liao <yung-chuan.liao@linux.intel.com>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- Weiyi Hsieh <weiyi.hsieh@mediatek.com>, David Cemin <dcemin@nvidia.com>
-References: <20261211092750.47819-1-trevor.wu@mediatek.com>
-Content-Language: en-US
-From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-In-Reply-To: <20261211092750.47819-1-trevor.wu@mediatek.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211111403.442252-2-stefan.popa@analog.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Well, it's not every day that we have such a big/new patchset to review.
+On Fri, Dec 11, 2026 at 01:14:02PM +0200, Stefan Popa wrote:
+> The voltage in the current/voltage word is two's complement with its
+> sign in bit 28, like the current. The driver only takes the 12
+> magnitude bits, so a slightly negative reading, which the offset and
+> the noise give when the monitored rail is at 0 V, is reported as a code
+> near 4095, about 37.5 V.
+> 
+> With the rail off, 60 consecutive readings gave the codes 0 to 4 and
+> 4091 to 4095 and nothing in between. With this change the same input
+> reads -6 to 6.
+> 
+> Take the sign bit into account.
 
-Thanks for sharing this.
+...
 
-> The manager is based on the Cadence SoundWire IP, and its master control
-> port registers largely follow the Cadence layout. This driver still does
-> not use cadence_master.c, because the control flow verified on this SoC
-> differs from what that code provides to its existing users. The flow in
-> cadence_master.c might work on this SoC as well, but checking every aspect
-> of it here would take significant effort. Supporting the verified flow in
-> cadence_master.c would need many new options in shared code that I cannot
-> test with its other users. Keeping the IP control in a separate file avoids
-> disrupting them, and also makes it easier to follow any future
-> customization of the IP by MediaTek.
-I must admit I find a number of directions controversial, specifically
-this suggestion to fork and re-implement the Cadence IP support.
+>  /* Current is a 13-bit two's-complement value (magnitude + sign bit). */
+>  #define  MAX40080_IV_I_MSK		GENMASK(12, 0)
+>  #define  MAX40080_IV_I_SIGN_BIT		12
+> -#define  MAX40080_IV_V_MAG_MSK		GENMASK(27, 16)
+> +/* So is the voltage: a 12-bit magnitude and its sign bit. */
+> +#define  MAX40080_IV_V_MSK		GENMASK(28, 16)
+> +#define  MAX40080_IV_V_SIGN_BIT		12
+>  #define  MAX40080_IV_VALID_MSK		BIT(31)
 
-It's possible that it's the right decision in the end, but you'll have
-to explain why with technical details. It wouldn't hurt e.g. to describe
-what parts of the IP are used differently. IIRC the Cadence IP has been
-around since 2015 and it's rather small. I find it surprising that you'd
-find ways to use it in completely incompatible ways requiring
-duplication of everything.
+With the same value for sign bit position the two comments are different.
+Can you make the wording consistent?
 
-One difference that I see in patch 2 is the use of polling for commands
-v. an interrupt. That's a valid use of the IP, but I don't see this as a
-good-enough reason to introduce a different module that uses the same
-register layout, the same MIPI DisCo properties, the same concept of
-ports and PDIs.
+-- 
+With Best Regards,
+Andy Shevchenko
 
-At the same time, the calculation of block offsets and bandwidth
-allocation isn't dependent on the Cadence IP, that should be indeed part
-of a Mediatek-only module - just like Intel did.
-
-An additional comment beyond the code partitioning/reuse open is "how is
-this IP connected to the rest of the system"?
-
-- Patch 11 introduces a stand-alone _HID ACPI device, that's something
-we haven't seen so far. I see this as raising interesting suspend-resume
-problems if there's no parent-child relationship with the rest of the
-audio subsystem. I didn't see any mention of suspend-resume btw, which
-is probably 90% of the job for a controller driver...
-
-- In addition, it wouldn't hurt to describe how data will flow from the
-audio subsystem to the PDIs and data ports. The Cadence IP was
-deliberately designed to allow for all sorts of connections, be they
-DMAs, FIFOs, you name it. I see a description of data ports as PGAs, a
-demux to reach PDIs, but nothing about the host-facing connections.
-Somehow there's got to be a DAPM graph continuity with some elements of
-this IP tied to FEs, BEs and DAIs, no?
-
-And before you say "this is all addressed in the other patchset", I did
-look at those additional 15 patches and found *another* ACPI NVDA9022
-_HID, and yet another platform device for the machine driver. So 3
-platform devices and still no power management?
-
-Can I please ask that you show with ascii-art or simple text how the
-various parts are connected? Also a tentative plan on if/when power
-management would be introduced would help review. Thanks!
 
