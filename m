@@ -1,100 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796950423;
-	b=P3x0MgvEpQ4NM8SVDRSbx+sMXVoIsQCXSzQQsdrjV0VkWUhGqqU9dnfB1Q6gaJU5gmwX
-	 67S0AdP8GCEMw+ciJIUn+MtK+7tUUnzxlAqYUZSPsePaDaEu7X4XWiOl8kvkZfIK+fiKW
-	 2bciMrdWvdlxvqFMlvmpHEYTIMXK88gk5WvjhXX9+dNyvQouSHkASYTClRhyMF6fbfL3X
-	 TbRhFLossWc8gTi0iBENp6w70ly9iCdJqVYzsalgHXpYfHbCSQUkBstnDiN336Uv7xWsl
-	 oaeMBQNJ1klB8U86qPpiKJAm8eb6KfYB8hOxEl0mx46UYESk7qO0+OTEynmeozJ+JUQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796950423;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Q3ADcwHeImoSTDMuHZsO5tuZSxvSaSBPKb+uRuv+7ZY=;
-	b=ibm7J5nvMs+6hS433duE1QCyU0XNu2JZfG4E/508JJez7ye1ZR+jem97oa3zx69TMztB
-	 sOjr9SxQeO7GYUvWumS9MbQkN2K6uZEFrN459s1O7FtxfsXegEdPMXV3oAnwmgRAfZKL7
-	 jW+RrxKwoZLWyY2ryhiqXk0rSs0TmPg/ORwO8qaW/AIAKlrzHn80LYGoMcR6Dl8pBSuki
-	 j0cAv7xrdLI81FleOulMz0KS7Tz8WC0DeyPrbE6u7SmGp+eega/+4dk+HioQxbK/YKb3t
-	 CivWiCquo1LEpQKKvNhOAHPlh/10BE0Mo6etb2ifatSnJoLJ0KsALPgwTvSqQT+5Ukw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=JXnFHnFu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.184.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796950437;
+	b=N30m/78d8Rr7vxhpV8/GBa+7xbVg/Hcn2WUmFCQxDa3eMZ9ZCKZoim27d6l6qNHJ3VsJ
+	 mSFO02mSEhw5H4Fi7W6Eb7ywC9PH6zaRRi90aR5482jYPyaFdaleCDuXrVzIB8+NlCKPd
+	 vKvwR6T2EvogxPwtBC5gYF9v1ojlV411U9n6442ABu7ZP0OUZB7HyGPWhPR0Hzyq0r20o
+	 71CI5OuGA7WpOgeEgA/lEknHFisC3QpvNFvAhz3m2pP6EcWk5olSvG+iQ9+XKCJpPk3GO
+	 MRY0tvACiH0+VDLwQXRsNUirupN/J/qOAa5cLB+mdiSkpPfDZKd9jb0+jJZmB/JwRpw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796950437;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:Content-Language:In-Reply-To:From:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=HO43C3iEXRa6J85xNlHDELJDyLp/RMlGT8/nfr+lOp0=;
+	b=0P1D1kFmQcShoEaJDh/YS160MaY6bOPxdQpMuwNLtA4sN1+/gkeEWCLBjjwsCYRbsWaz
+	 J6paD5nnJG6xxjgv42tRugsKCOInFtLZgQO1xFL5NGA/GN20/Mcj4VHD1kLk8nu3sH6Ln
+	 4wmhd98aN9n+d6vLEE+WZciVyLfzdJS/gT7H/1fKPebgZpYD9wSvcXQR7j3GyLZTnKwzC
+	 FcHlLfjZctltZ/ij8nZ/UDHkEYxG6EIPuZXAgjDKvV3fzjr5Usf8nHXUWPBAp1Mz2Xifo
+	 NBI5B9p07ufhfO/8yglPAf6eSNtkpceweTdSDApzb4EkM21b6TnhxQxumKT4tegwAdg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=A3TY7RkG;
+	arc=none smtp.remote-ip=66.163.184.44
+Received: from sonic317-33.consmr.mail.ne1.yahoo.com (sonic317-33.consmr.mail.ne1.yahoo.com [66.163.184.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B406606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 00:53:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B406606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95AF0606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 00:53:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95AF0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=JXnFHnFu
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c55ae474103so64734566b.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:53:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796950420; cv=none;
-        d=google.com; s=arc-20260327;
-        b=aybJU1AQXnit/W/OUJPAQk6bSG3oIVsu7osGlq6nj26GEbEcifj8+/JGdEi0bL9mmy
-         dzYkH1/Urj68XfWaGpNkS5vU/OdIfFEr1Svd5AGm6nh0uws8a79QNbsGPt4POiEa1+LL
-         Ky1Y7giGC7Onsr4amtloU8y4mqVe61/iGjhu4pLEUD/PsQg2JwYbwU2mUdfAMTO92zs7
-         qyKZ5tnzqamnDppZYB6i9RS4sdmHY892+xU1OSz3uZ3MvjKEoxecga0vkNgtReAXJL9d
-         6NGPyHJ1FlgL5dQZzW3hIf0xeK6rBFEyOPqXvLDcUDmpFACU2Q2TBKQnph+XSKPM2eeO
-         qsVQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Q3ADcwHeImoSTDMuHZsO5tuZSxvSaSBPKb+uRuv+7ZY=;
-        fh=PIaHuvZNdNBiKnNL/n3edVH5am061M0vtZUOnFl+iSY=;
-        b=DlK73jbj73QZJU1Op5xT1BIHRw4m8+0f2CMOgrDmFCVIrPHNKC3eszQ29KZ0fDhWIn
-         xGONaiXw8RtVV1T41WHcB0AvwZ1IvyBkoji+vjFZW8wIEGEllPGF3kzA1Jnal4syaLS1
-         Nu93lTaqyCx7EYU90clXnKSDuHqAJ0+Bc3MHaAtj+3ZP3WYH4hzubdcAOSU6yxW85yKp
-         Pc1QbQICigVCtlstLSPsXLB4AdceSClrbdEMrsbn7dBUjgM91IS27j9KvKFqExt0WGPv
-         PoxsGx9qON83ohnRnc1LeRCr9dTfNOvgAPv76A1uABOmREjKREv/xYZAS6LtzuWGLAJJ
-         SP7Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1796950420; x=1797555220; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Q3ADcwHeImoSTDMuHZsO5tuZSxvSaSBPKb+uRuv+7ZY=;
-        b=JXnFHnFuidoRnJtj1RcphwrM/iY5TDdiRK7R8bsJFMC/qsFHUHtID7JghF0aKJda4M
-         em26qkHZcJ+Fes4B2i4If2a/hiSNmu1rg+4162J+eqQ7iJmb5M1IGMItntaFdhob/dlL
-         MXauLxL/FhjiAp7WQ1di/+ZR3dsYsmSF5mt+6ADBB2J44g+9xdNOlW5bBK7mrimJZfgB
-         Xmu7KXD4GnOBc6i+pwmCt10v/6iD6HP7F4VrEhSgFlkr3I59V3ikL6HzmlFL+KYhcjFk
-         roPsG4ptYAFNOwfcHRF27qS+emmphJfmtgI9NfvdjHrknzf5y32XMphP8FNUJT5mdPPb
-         bExg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796950420; x=1797555220;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Q3ADcwHeImoSTDMuHZsO5tuZSxvSaSBPKb+uRuv+7ZY=;
-        b=h96z5hqjasjspIHQRRDIYPowJrfGn2F9G+Nec2qePXb0BcexJF2ILSPqDUkDCkoZqo
-         WECn3lnTnQpqo90DT2Lm909Spj+3YgJzUSI8UdXjNzBJ4GD9u9jHplWgcEp6xPwYz86R
-         xc9VyD/B8eK4lbhKwFZu27SebqChwa5O59tVRHb5SCRhdgy99/0/oJCfuzsazolLEYGK
-         qKOrzWssFtKW2gvp4rjw1lixI8Q9mo0I93VNUZ+3DK5iuOVmB13U94P9VqwXvKm94IR1
-         kGh2xLVQsvO+IWGAK+CT/7MZ/X3RM9wHHMBx9dMNU33RgbU1y/NaQY5pgaRn/kWyisSG
-         xuOQ==
-X-Forwarded-Encrypted: i=1; AL+hErGnHJKRXIP7jnUfv8pwv/GIwv+CVxzHDq/n5pK93QkHv+PlNiewIoCxLj3zbRM5+V6BNSUPY69lO+6GbVo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRR6GTU5fARGpxhgFAd/QYFozW9xEy6DD3W0yV7luGNUocEYRr
-	VLGCXZxXZY+YJIRk1BP/+n4YBMFOwm0nhTW0VVfpNwWgR1b9PHKzDGpATDo23euZ2wg7L/gIrPP
-	3w3BNsZqBvbe2K/a96qYVnTIoykzgs5n3pFg3eCfybw==
-X-Gm-Gg: AZFdTZeWfOFgMfVZGRxbJVy2pk1xZT/qRYKc3gZoYTxErve1OSaveOBf5n5BtVZdNqx
-	DsEvJSubmEordGFDF9cWR4a8RdTptgn0UClxpAq2+aVhX3lD+KlbNaiPW11IIkHfHhRAAk3/G0E
-	ZBO5Ayj6E7EcUglk7YZwNiHOdC5umtEc3Q/RsidfgtsfYCz1R08mWE1OIueiQ9x4oYsIfA+tuPX
-	bg1VGS+uGCuPzxPQJ3os1slnqdVNKRND7hQ28VFgQhRqWxue9KF0Ul66grfFsZrowIYA5FpxxSb
-	zggpcLJ+4i1a54Pt2wwFEgdKJFWiPMeaeUaI5P9sScBeeTGuR6QvfNTw0zjYF8l9oEynY+6T1sK
-	wiUyiciaNVKDqsbhvn42SW2/K9x9/3WwD88O2Yy6tGOJy1uTXRdutApgnbxHs11vi/iC7X0QgFL
-	krrrvN55JibGEdQq6vf3glpCvhU9Qy
-X-Received: by 2002:a17:907:7907:b0:c51:282b:5489 with SMTP id
- a640c23a62f3a-c55d0cd3327mr54270466b.3.1796950420511; Thu, 10 Dec 2026
- 16:53:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=A3TY7RkG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1796950435; bh=HO43C3iEXRa6J85xNlHDELJDyLp/RMlGT8/nfr+lOp0=;
+ h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type;
+ b=A3TY7RkGe9CVjJ9ur0AilMJpZmhWs6AwHCmMr0VGsl86JcQ+uqzCwz2HyFf3hKOC7ehzxsVXjbl
+ sYThUK+5X1IO8j3vXlQ6zTLiMT6B+iPrXTUEEqt+vFMA+1cj2AWf716zVJefMMx6ktdPOzLHgXL1D
+ PEazTLuP+tmbtxwJpFnPC/hEF84mxZ25t4uEm27iojUkig/vzKnxaRSqHua3J82DksiJb0w52dVus
+ iTfkePL43VcgJ1tr5MJBKlT7b5zNtNDUmJZpTGu2GWSpvlzYXucn8VFBBBi5vyY52NwIxyvqL5MsB
+ Gxuv9laBayzF6l+6H8Tki/9CqPZXg8lWiGYg==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1796950435; bh=GdERx70GVJ/aT4McLKBk1JX6TCgrxVzwFrrjZWjycor=;
+ h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=YGOq5qYLhozWs32D2I4XHjlhcDi
+ jkEuv2nTjSIQOioB/FtrZp1ZxaX9oAxogUoobhfIaupMalv7NcLPz0QYX2QXk7u/Y4NLUoObtwdxm
+ normZo/vgHPhN3Z1PUgqj98qZ6WRnXs41hDNAGZrCuCxUumaf0l2I8lYYMJjQ85J5cLv/YV4IuGC6
+ ITNkJKLhL+KS0CsYHjM/FQGuoXu9lWHVaWdayDQSF6THsyGsCdHQ2Brile7lkthFDDSzGd/FXTRfY
+ UWn8ZC02X2qMs19DBkgumhqPWSU30///lrKDJGbBYeRa8nFn3hYe/+nWMV4b77rWmoyDHgy5be19v
+ cRM1teg==
+X-YMail-OSG: dqnWHvYVM1l7vzVVHcipBTp4rV1noSSpzerCMBfDKXwVY1YRZd8gqejxGCuGRda
+ GEd6mXfJgaH7iMa_7yqexjwub9UKTIT8LbKJEqcLFYpuoCMse5zgU5.5tew1X8XrmXqCIzwqHVF1
+ zNF8TxGJUtWZT0xSrfkTnJAekuhF5CRB.eYJzwN_UbTHQjOWvS2.xJ2GmI6wZxl0FLd.k7fMxUbb
+ gy6QoJqs3XboQ99M7NuRheOHa4HGY_Y_td9.YJnDKswbUYXQHAZDd3LduRwjQAVHSPBds1CxyJya
+ COXCD1PNJr3DEtYFXzgJ2drcuvZOh4_eYrRqREaGQWTjo_Skks2sfGo1IxQkp9pC7E7u8lxTebUN
+ ZvToCgn3smDlItZEBIS8ldGcCYaYYxZL94voCaFcAvsgwwGoJ_aIbPxN4NOWM0yCG88TKdcXeoJF
+ RaZHimeMg7QDiL_QkVRy6w2.xrecIOfMK.NBwMmzI6QAp4m9.RL6ai475dn7RzvWZiERayfXnYWM
+ 5o8S8jQzU_MwmDeYUr2cyxKAZMYv4NbRM5XCKJed0WGnEzEEY5zNRgFr.D54vNgUe2LCuf91uHR4
+ SMJ1HUF6URQetUTYxO.DU3dJhuKLwqBoD.2MBKc0mGC9UShvRrDGDsowGm38AbznA5QVtLcV5aqa
+ TNdQizUyRxLM_kezoIqSxH8le80z2T8CMYXJ8lF.gnsy46tgOfYDpFkLT1U4Aj7u7IYbJhjRXj_E
+ 5.90m66Q0iNgJKqKaBvTwttepg1lRFXBCbybpDwqFpOy0Ez0O.._5PllGmt_Jrt4LidtgoR_oeSW
+ 79eXhXZYFACuDJykkgb_gXckKE_0rq_f137eGaR8NDVxrT1H10NYnZ6OkRmNCyi5EVLq8MFdBSmN
+ aTfv93ptYfmIwpWkmZhTCls1thV4JJ_XUiLN3y8oAbneluITiui_a1794zWmEAZyya6WpWx7NjoZ
+ wrriHD3m11xiOmQytcomI4E7KCl320npqVhab0EGX8aqYoo747OXLnbTdQb2S3Nsic9MmIMR3jzl
+ yBzUjjNRvlQ4RHevbCjUeCjw3bwYPVbFYlVpXTy2mvOCoukNzXFS6niJE7JCpwLK3LXGgXIbtFOG
+ kSDC2UDXQnlokaIcppPuIZh5NHZ0l4vYsfhXxiCohb1MBmNqqpPH1VigY3byIQXu4u1SdS_DXdyM
+ ra0.LTR.wMjhfo4GyIhQpfRmRtziurDwj0C8jE2MAcuYBd.fwG7OgyLK95o01OUHKBRLXedSxFR6
+ pzxpqsIGpKhUnCZzknHUzk0UpaTrgzeDAzHnClVql29nyU0tT8WG9M92y0HCM778tAiUn5GZJiK4
+ TJEMx4CZ6lThgkavKj9UZkKOjIfYHk1Nx5cooTLUNUgmacAWIECEmzrn4kkAZUux6W5QwGxSeVsi
+ PzpWoR55CfjH.z3_qKI.9sRpy0WkJyYyT3dRDoiDYLJO7Q8OUKQoWduSU4Xr3GgFZjM3IC2K_wzA
+ pWZ20CsV4Zqu9VHulGbcg0FkU_TRJrRL2yCNctPssortY2JrC77C1hacwnHib.gqAvmPOAM_f6Q5
+ OlYScf1X1Aa_1LbUsmSleqU_3z3wE9JQ5_wbSqR0JoF1hIGJl.8nXdMjyYLgdw2u.bSgIK428ySC
+ W7VzIQbGlS.flY7S4IMulPGvGDBvylCsP__956qcuvbmxPNe5k6Gap_NQHdk6IxcV._gPs7Uxe1g
+ D4VsEAmxZfaFaMBM5MkYN.XyWuP10D0bSoiTBrvUZPJf8YUwMhkYuHPCgkfq7Mwv3jyhOZhZfesr
+ gVduGxO2p16F_E54rLPWsua02SKYrJEwzfTgffP4bQz2KnnqH.xCPP68JaIaRa1c7oI07FQU4_vX
+ 6yLskUr76bxx0bNwlWX3FZviArGQOAQdqt0rj5hIGDItwxNlAqso9uNbbeXDlQlhaHonlQtaAaf9
+ tCLqAH.iAl.CBIjMhzEa.F5vKzYT6eynKikegGzCfarFky1m3M8MYM9MAyk9lesgjdZ1TAHuV59B
+ bUuNTNXsOY2CRxA9B04EKOtYgeKoonsbArUPbYx3pT9r19dwuEQKFUtqYElQVMJMoqctICx74vWq
+ 7M_NH5OitJlk3jWt7SZurx9kHS84eYlSgasQCtDh3CQKokPWQeM8z2o2M_N5RI1uKm6zgxXDKuqn
+ szLT0CgYpol2KGid0jE7KMl4OU6Vjz1kt5flg7RuPWv_rOR9WS2CDOZPY9L9GLXdBu3n74ZWNrAR
+ S73R4ZELvFJYzKR5qlKrs_ep11E6bedxZqlJxPfBjSUcQ7JykH.jpfh28wLaS_zRpzqb_8e3gHPV
+ KKB.eiPDyoPpv.5OymYpaWiMUt0iWQ_4vRuvVtA--
+X-Sonic-MF: <namiltd@yahoo.com>
+X-Sonic-ID: 32d1175c-7929-4636-9491-aaf5f388f6e4
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic317.consmr.mail.ne1.yahoo.com with HTTP; Fri, 11 Dec 2026 00:53:55 +0000
+Received: by hermes--production-ir2-7c4859dc89-5jcb7 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 391c3a7a91f9a24e35ff49a1f6f28fa2;
+          Fri, 11 Dec 2026 00:53:53 +0000 (UTC)
+Message-ID: <08503c83-d627-446c-bfcd-d821cfd7c63e@yahoo.com>
+Date: Fri, 11 Dec 2026 01:53:50 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,196 +98,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202-ceph-mdsc-mutex-optimization-v9-0-f7719b7c4f57@clyso.com>
- <20261208110916.1851139-1-amarkuze@redhat.com> <20261208221626.2521000-1-amarkuze@redhat.com>
-In-Reply-To: <20261208221626.2521000-1-amarkuze@redhat.com>
-From: Xiubo Li <xiubo.li@clyso.com>
-Date: Fri, 11 Dec 2026 01:53:28 +0100
-X-Gm-Features: Aa3M54rTD92JEjN0UFNPU_j1KTPhNpGoTjJgNUyUi2mSXBPxFOP4atckCxuhTdY
-Message-ID: <CAOJNxRJo4E_vddo1xtPOzYMU_GefLTvBMGweLvxj7TGxyCe0yw@mail.gmail.com>
-Subject: Re: [PATCH v9 0/5] ceph: reduce mdsc->mutex contention in the cephfs kclient
-To: Alex Markuze <amarkuze@redhat.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: [PATCH net-next v22 01/15] dt-bindings: net: dsa: realtek: add
+ RTL8367S-VB
+To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
+ davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
+ linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
+ fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
+ o.rempel@pengutronix.de
+References: <4ed49960-855f-4c31-b009-3ecb9ac7fb5e@yahoo.com>
+Content-Language: pl
+In-Reply-To: <4ed49960-855f-4c31-b009-3ecb9ac7fb5e@yahoo.com>
+From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Mailer: WebService/1.1.27199 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
 
-Hi Alex,
+The RTL8367S-VB (chip ID 0x6642) is supported by the rtl8365mb driver
+with the changes that follow in this series. It is identified by its
+chip ID register, so it does not need a compatible string of its own.
+List it under realtek,rtl8365mb.
 
-Thanks for the detailed review.  v10 follows the admission model you
-described; the points one by one:
+Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Reviewed-by: Luiz Angelo Daros de Luca <luizluca@gmail.com>
+---
+ Documentation/devicetree/bindings/net/dsa/realtek.yaml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> Keep the unlocked build. Add a short admission section, still in the
-> DISPATCHING owner, immediately around the send.
+diff --git a/Documentation/devicetree/bindings/net/dsa/realtek.yaml b/Documentation/devicetree/bindings/net/dsa/realtek.yaml
+index 473facd..ca775f6 100644
+--- a/Documentation/devicetree/bindings/net/dsa/realtek.yaml
++++ b/Documentation/devicetree/bindings/net/dsa/realtek.yaml
+@@ -43,7 +43,7 @@ properties:
+       realtek,rtl8365mb:
+         Use with models RTL8363NB, RTL8363NB-VB, RTL8363SC, RTL8363SC-VB,
+         RTL8364NB, RTL8364NB-VB, RTL8365MB, RTL8366SC, RTL8367RB-VB, RTL8367S,
+-        RTL8367SB, RTL8370MB, RTL8310SR
++        RTL8367S-VB, RTL8367SB, RTL8370MB, RTL8310SR
+       realtek,rtl8366rb:
+         Use with models RTL8366RB, RTL8366S
+ 
+--
+2.53.0
 
-Patch 6 ("build MDS request messages without mdsc->mutex") builds the
-message unlocked, then retakes mdsc->mutex and calls admit_attempt():
-the attempt is queued only if the request is still registered, still
-owns that attempt (a forward or a session teardown zeroes r_attempts
-and hands the dispatch back with RESEND), and has no error (abort) and
-no reply yet.  Otherwise the request goes back to the existing restart
-and the next attempt is built anew.  An aborted request is not built
-at all, so an abort does not consume releases.  When a forward or a
-session teardown comes in during the build, the request stays on the
-retry path, but the message already built is not queued, so the cap
-and dentry lease releases it carried are not sent; as with a message
-lost to a connection reset, the MDS still sees those caps and leases
-as held and revokes them.
-
-> copy filelock_change.wait into a SETFILELOCK message and write
-> oldest_client_tid, then call ceph_con_send() before dropping the mutex.
-
-New patch 5: __queue_request() writes oldest_client_tid and the
-SETFILELOCK wait flag into the message, sets CEPH_MDS_R_QUEUED and calls
-ceph_con_send(), all under mdsc->mutex.  A forward that builds a new
-message goes through it too; the replay of an unsafe request keeps its
-original message.  So an older zero oldest_client_tid can no longer be
-queued behind a later write.
-
-> That gives the interrupt path a real publication point.
-
-ceph_lock_wait_for_completion() now decides from CEPH_MDS_R_QUEUED
-under mdsc->mutex instead of r_session.  If the current attempt was not
-queued (and no earlier one is outstanding), the MDS has not seen it: the
-request is aborted without an interrupt, as before for the !r_session
-case, and admit_attempt() will not send it.  After admission the rule
-is unchanged: wait is cleared so a resend goes out with wait=0, the
-interrupt is sent after the mutex is dropped, and the caller still waits
-for the original reply.
-
-> syncfs needs to follow the registered TID rather than r_session.
-
-ceph_mdsc_sync() walks the registered requests in request_tree by TID
-and waits for the dispatch owner (wait_for_dispatch()) before it looks
-at r_session, so a request between a forward and its resend is waited
-on, and the flush goes to the session that actually got the send.  A
-request whose caller has returned (an async create or unlink, or one
-with an unsafe reply) and that went back to wait for an mdsmap, with no
-session, is no longer skipped: syncfs waits until it is sent, flushes
-that session and waits for it to be safe.  So syncfs now also waits for
-an MDS rank to come back for such a request, as it already does for a
-request sent to it; a forced umount or a reconnect ends the wait, as
-ceph_mdsc_sync() already stops on entry then.  The fsync journal flush
-and ceph_mdsc_wait_request() also wait for the dispatch owner.
-Turning a negative safe reply into a syncfs error is not in this
-series: ceph_mdsc_sync() returns no error today, and I'd rather do
-that separately.
-
-> The cap lookup is independent of this split.
-
-The only user of that lookup stored cap->mseq in r_sent_on_mseq, which
-nothing ever read.  New patch 1 removes r_sent_on_mseq, and with it the
-lookup and ceph_get_cap_for_mds(), so the sender no longer touches the
-cap at all.
-
-> Please fold that into the unlocking commit, or combine the two
-> patches.
-
-v9 patches 4 and 5 are combined into patch 6, with the dispatch claim
-and the wait-list exclusion.  The wait_list_lock patch is dropped: every
-user already held mdsc->mutex.
-
-> On xa_store() failure, release the extra async-unlink inode hold.
-
-New patch 2 drops that reference when the request is not submitted,
-without calling the success callback.
-
-While testing v10 (two and three active MDSs, MDS failovers, manual
-session resets, flock interrupts, fsstress, with injected delays in
-the unlocked build and injected replay build failures), a few more
-things turned up, and v10 handles them:
-
-- a reconnect that starts while an attempt is built: the attempt is
-  not queued ahead of CLIENT_RECONNECT; the request waits on s_waiting
-  until the session is open, with the rank hint it had, and is woken
-  also when the CLIENT_RECONNECT cannot be built;
-- an async create or unlink returns -EJUKEBOX only on its submitter's
-  first dispatch; once submitted, a later dispatch (forward, kick)
-  waits for the session like a sync request, since nothing else would
-  wake the waiters on the async operation;
-- older bugs in the same code that the stress runs hit with and
-  without this series, fixed in a separate series that I will post
-  next: a closed session's caps moved onto a new session (BUG_ON in
-  remove_session_caps()), wait-list entries left behind on unregister,
-  resends not flagged as retries (num_retry 0, so the MDS can run them
-  twice), replies that arrive before the session open is handled, and
-  resends after a session reset going to another MDS.
-
-Thanks,
-Xiubo
-
-On Tue, 8 Dec 2026 at 23:16, Alex Markuze <amarkuze@redhat.com> wrote:
->
-> Hi Xiubo,
->
-> v9's ownership model is the right one. Claiming DISPATCHING under
-> mdsc->mutex where the dispatch is decided, building the message outside
-> that lock, and letting a racer set RESEND instead of sending again is
-> the structure to keep. Path construction should stay outside the mutex.
-> A reserved nonzero oldest_tid, including the floor from my earlier note,
-> is not the fix. It would only make the MDS retain completion records
-> longer. The missing piece is smaller than that, and it fits the owner
-> v9 already has.
->
-> The remaining gap is that v9 publishes the send before the message is
-> queued. r_session is installed and r_attempts is incremented under the
-> mutex, then the mutex is dropped, and only later does __send_request()
-> call ceph_con_send(). handle_forward() also clears r_session while the
-> request is still registered. Those are route facts, not admission.
->
-> Keep the unlocked build. Add a short admission section, still in the
-> DISPATCHING owner, immediately around the send. Take mdsc->mutex, and
-> do not queue the attempt if the request is gone, aborted, or marked
-> RESEND with a new target. Return that attempt to the existing restart.
-> If construction has already consumed cap or lease releases, keep the
-> attempt on the existing retry path. Do not drop it.
->
-> In that section, copy filelock_change.wait into a SETFILELOCK message
-> and write oldest_client_tid, then call ceph_con_send() before dropping
-> the mutex. Include a forward that builds a new message. Leave an unsafe
-> replay on its original message.
->
-> That gives the interrupt path a real publication point. It already runs
-> under mdsc->mutex. If the original has not been through ceph_con_send(),
-> clear wait and let the owner send wait=0. The MDS has not seen the
-> request, so a separate interrupt only races it. Do not submit that
-> interrupt while holding the mutex. After admission, keep the current
-> rule: the interrupt cancels a waiter, not a grant, and the caller still
-> waits for the original reply so a granted lock is recorded and dropped
-> on close. A later resend must not restore wait=1.
->
-> The same publication fixes the zero watermark. A SETFILELOCK is not
-> tracked in oldest_tid, so it can stamp 0 outside the mutex and be
-> queued after a later write to the same MDS. A zero oldest_client_tid
-> trims completed requests. Stamping it under the mutex at enqueue means
-> that older zero cannot be admitted after the write and erase its
-> completion record.
->
-> syncfs needs to follow the registered TID rather than r_session. An
-> async create or unlink can already have returned when a forward clears
-> the session and drops the mutex, before the resend is queued. The
-> scanner skips a write with a NULL session and can return success for an
-> operation the new MDS has not seen. Wait on the registered request
-> through that gap, flush the session that actually receives the send,
-> and wait for a safe successful result. A negative safe reply, or a
-> failure on reconnect or forced cleanup, is not success.
->
-> The cap lookup is independent of this split. ceph_get_cap_for_mds()
-> returns an unreferenced cap after dropping i_ceph_lock, and the
-> unlocked sender reads mseq. Copy the sequence under i_ceph_lock.
->
-> Two smaller series points. The commit that first builds a message
-> without the mutex has to include the dispatch claim and the wait-list
-> exclusion. Patch 5 has them at the tip; patch 4 on its own can have
-> reconnect rebuild the same message and can put one wait node on two
-> local lists. Please fold that into the unlocking commit, or combine the
-> two patches. On xa_store() failure, release the extra async-unlink
-> inode hold. The callback that does that iput does not run on that path.
-> Do not call the success callback to compensate.
->
-> I am not applying v9 as posted. A narrower or wider admission section
-> is fine if wait, oldest_client_tid and ceph_con_send() are published
-> together, and if sync and interrupt then use that publication instead
-> of r_session.
->
-> Thanks,
-> Alex
