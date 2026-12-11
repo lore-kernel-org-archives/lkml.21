@@ -1,100 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796979906;
-	b=U20bvD7uv2boeLudIz+wQV1lrDFIxfmZpcDpj/YuHoJVA02Umowmam8JaGUzQIGECbFg
-	 wcV3HVfCykP6q3wXq8KlvVXvrKA8QfzTW+pUf52tHo0WP3GFTMLQ/Z9oTqi128greF47Z
-	 i8JUnL5z2yEzBJcywWb5S+GW/MmoNXV+8x9Fod9NGnSP66lqBEhAc9kfMTLRsQq5CGzo1
-	 uewaA8vkiPJgAuJQIYSAgcCG4SADJrQX5VAVEMgF428pi5IKiuKr1indintp/db5MnQcM
-	 lDp54OU5mED8z6EHgoAxNSM1OFi2/ltRI8ZLRPJUC1C1O1ZOPb+VeDGLgxjytsMHnNg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979906;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.128
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796979928;
+	b=Mc31G7zYnWXFCw2EYsUFSHijtLKurz1M5ElIZDP4XUyl0JdIYRK/O8lS6QG2FLDAshuy
+	 ufTsRak3Cf6doLmlgf7UVGXSonhmHiwyrTLH5dVZEc1sNuv4bo/nOXalj382jR+ghoZXI
+	 6omBf6WVlBvfY1Kp38EtTjYMr34KGyzDCIFFAFYhcYwm9ANEXDMExZjakDzIWCHK2n3ZI
+	 KS6s6pJA/oQQ+21Gn6iz5ThAm7D73/6vuOEsXazPM3NDQ2gfvEfW+y2lIQ3+XhmZSmOsU
+	 KfN4850/TzBnyK3uRUkNVlKs0otf0OHW5VhBkXaQkqeYsdCSx8//XGbyRe1FX99oYUQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979928;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=uF1itCAYwKQEI9XABvb6Cjns8P8JkPSI/nLzykZiT9M=;
-	b=tvtRDkSXjz/DjcjW1pfZOC3RZUo674Cr1KXQf1RO6n4I40rqMfrjJ4OXhzKKPDz23YUl
-	 CUUeYC4ISNLDu7QufupusvCS5p14NHflnaiVy6oXQjHQvKLHGCVArIa9A80mIUYZfYvhg
-	 6eo6VgaTDOX3THOvUObxyxpaQ0uNPYZ9VijHe7lss+n5lbneblB22b2AaOjOrtup0e+KP
-	 wEJM/ZnQ1BwBkWg0xiAiLioy6hoS2ZhJxZao7FtU7g+gH85HVuIsHu6i/SSbhpzBgrGqU
-	 m1tKUPmpf09aC7LMsDDO+YUC86Kn57oPnkGP+HMmnFYEnB1o/nRgafepnVqszhS3iUg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=kxCcAgwP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=DNgtnjp8B38Quun28G5wvJlkasJwsMYLgs77DU2bRHI=;
+	b=sfUzEpTlm6i1XVY+MVoPzx7518oWMXdW/x1J/xxQTeECizKhJHC9vAQCXYve5bdlU++1
+	 sQtmllszR5KEm+HytuPa8Epo0Joj0Zx1nNgaNdhxBLhDrCoDORbc8d39ZYpFhuxJ3B2/l
+	 CH2TOpJH+DZEToo41vWg844F8Ey3gGtdp4rUuRwThS2gRP0wuVO+0sgl12dPQZGg5pJ54
+	 G0RBKKtD0wcxH85ZPKTpLwhK0BE1v2D2O9GvQgsEupSGjcpSXoxcEjqEVzMVhsFoKpOfE
+	 qWGzZGnruBwLCV3/mZJZUR3kaekPj2d3L1KryAm6Py8XKFdVcnHIJw56Rhj+O6SjoCA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y3oY02+w;
+	arc=none smtp.remote-ip=74.125.227.128
+Received: from mail-pj2-f0.google.com (mail-pj2-f0.google.com [74.125.227.128])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5889E606A33F
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:05:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5889E606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AE51606A681
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:05:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AE51606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=kxCcAgwP
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b8786bb305so816796a12.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:05:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796979904; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ecp3Kq7X1f027oxtgldDy9J9sGzIhhrKbFHM3YDWcOUJtGLatEFvDDiBsrPLIG9YB+
-         61lYUQgrTcIVspQ80HkbXuZxXdB+tPb9biNj9wb0zieqslxV4klvZNbfmQNGQ32idD1A
-         gH89hlzJ0RG5oZJ19gAtl3bgMrDiKooEX/XEyzuVynZ8/h4VjQ0v7wMY6sR36OFVZV2y
-         jYWTtC4AJEf4KQQmdspZtCnwOyPrGMj5AB9afDlvyuNhnptFzly9zOs/Nl4X2fJgwtlP
-         S4920xnGNbyiuGbh38McZhTsso0z1nYV+IuL57HySttUU0KTNl8kmsv14XHfcuonobtj
-         WVZw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=uF1itCAYwKQEI9XABvb6Cjns8P8JkPSI/nLzykZiT9M=;
-        fh=JZawskeQ00M0kVB2Kqov5rmaSS9hM18hKCG1zwxovq0=;
-        b=a3zJz0h2is0eBSUMtjlnhCLgkBQfxYHet2dlTM1FaxmEcMAnHSxfRGSQhqOUKRzdjN
-         kg+SlhXF/FyIZQX3C5PX7NkWKXaIiS/PsDa7+GDDN77U51IZ9fCaIwoT6VjY06Bhn63J
-         2a8c/iyvIY2O2e1bZHjnyaTFl+jPZf080zxSo4HMqnAmSqfF2gbBG1HGUKfK1iqN83BD
-         LKmTfgOHZjWblkgt8SK4w7gA8uS/yIkXIbGRPwv2V4TboQ2S20OKjVOXpe0jtR/uZWNA
-         nOCXmfchsybauvvUSI1q0TriwZXGYeJoMey2JcNr/QunbRV0W1X+k+FwTwHA14qxcZOQ
-         Ep8A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y3oY02+w
+Received: by mail-pj2-f0.google.com with SMTP id d9443c01a7336-2f07885a616so199745ad.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:05:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1796979904; x=1797584704; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uF1itCAYwKQEI9XABvb6Cjns8P8JkPSI/nLzykZiT9M=;
-        b=kxCcAgwPRLSldjQdOnAyBre1fUugouahqX2LgKwqIDA2kFLJEA+JyFdCJXNwcKGmzX
-         SYhEHXxopXKjemC9HYUM7zZZeVWHltNU7IguH+A+yOOX5L47BO0lnvbq3KGqOirUImv4
-         VyXzZkYq0xhFIWdwEkabBbYyByiWIEA2S9tPG2rPZSdLtvBuCsR28IAyTMHrk8rFvLU4
-         rryNbq1cz/PXpzFxb9gUj/hUGvEf/7Uonh2yLXRPuttG0dZ3MOBg9Al1wdcX8tSqrYBC
-         e2+p2oMb6+raH+n9Es7F42AWtMZyHx/yB33VVfN4Nnwrof35GPwuQjwnGEXXELZeq/LG
-         +AKA==
+        d=gmail.com; s=20260707; t=1796979927; x=1797584727; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DNgtnjp8B38Quun28G5wvJlkasJwsMYLgs77DU2bRHI=;
+        b=Y3oY02+wdJqbmyfJcMia3NGRsVoT4ltDOZQS4zJgjVtAxpgc3ajN7012C8w4wGGiMO
+         C+uKlk4YYvNxv1HCTf4BZSkloGIMQUgPebHUl+kV7bBlwsPbtdCvVgIK5y8EyIlnwcfH
+         LAkgpqoey4L/zxnc5RkAusUNNIpxmlAsrA8LGZTgNMLZTN+jJGx3hPoeIiK4w1BhiMr7
+         nByQF4d953ksFxFLmTe22g8zEtoujhqcLjUEzC18tWuVPz5p+bWzla0RTbzm3cn4olox
+         w10vrHcae+ccZSvkm8MVn1NZmaHjBa4916TCLiTUmaMbLcJ+mSnuo5c+awGW2DM7vRsV
+         W+6w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796979904; x=1797584704;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=uF1itCAYwKQEI9XABvb6Cjns8P8JkPSI/nLzykZiT9M=;
-        b=RLsXihWWeo5w2z3L3B8G5lOsdcqaeA21Q10xbmxa59rkcNi0ewyyoPWCi3TrmfLV6L
-         f/KumPbWytIiL1+M5Xbezc/lqsF1mK72v/OuMN3k43miGpVdwNHdr+hACggtPK0i05e/
-         dmuwuH5Bab+Yj7VLDEMxQy9i2ocGdDOBC2ujipRJHLeXb9dV2GFxgvx5fRWhdvrU4Pzx
-         5sPLe6RUD2VKfLvJQIxTrQ591D0MtkWUuk3+IkbNkPntIq+Og4GgHVVx682Zt812wA9E
-         XHej49DzhORWOSUXBVPsxcIjqoX/vcrWdKKoiaP9sD7WnE1LG4cRXd0Ss7qRDZ1LzGdF
-         2pUA==
-X-Forwarded-Encrypted: i=1; AL+hErGMwvcQE0D9J17xDrPZ8L3aiMpusZZOGOtfpPX/Blc7exSb03SytRgE11a4bMvbUH5hFRjM33dlAbOlf3E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGwEwMmv3k9onmPYO3Ci1TCmeEIOiBgJNWBIMvobMX/OdEG9/iU
-	0cl3lQV8yScUa5FuL+50ULcy8suYpMxid5jiTxTo1VKuv/5QW671FRdVoJSi3278xorQiaOz3ss
-	yDnWvirGir1KwlQ2kxj6eUTUIklhsX1dwHYltoGN+YQ==
-X-Gm-Gg: AZFdTZfEJVeJT/BiqlwkdtYLExeHB6K2fxDufNU8IC6K4t3Vd0LpBFPwCNu+cjYmdxG
-	+GdUxBn0kbeLgiun9JcJ4/eIdSIL9BqVVpDquPqotIwolBqzbs2vlhKYwBkJJlJHF4M4ExdENcd
-	JyIK/t3SVTJvhvGXuiKB4+RxZ7iHmzfDGIA3xmFLerc0rQ/7RX14Z7Rut7Vs34p5WchuHCjdmWI
-	WlfKLyMkCLUNwj40UhiP901xhTiP0h+yF5iVGQkydm7JigCOpVGBOAksmX1aNT8le2YFLMMfxpB
-	/5UR/+5JUegXHV+L+bGf1fbctIRXOFM9/tbiExm0K2PoVsTolkPpvNsubt7HMIt9JTur2qg/XRe
-	eu7GPJJ+7jrqamkZ1J3T4sFsXh8y95I6DVzUfNkWZRrV6Nj9sDX5fv/0E8+mdKwOnEH2La8fKLN
-	dF2oOsfv3NEr9mHjtU8XqU7kbj/oc=
-X-Received: by 2002:a05:6402:1f4f:b0:6b8:8146:a115 with SMTP id
- 4fb4d7f45d1cf-6c168f55625mr1199296a12.2.1796979903628; Fri, 11 Dec 2026
- 01:05:03 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796979927; x=1797584727;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DNgtnjp8B38Quun28G5wvJlkasJwsMYLgs77DU2bRHI=;
+        b=V2u6ldP3Murs5GLe1rS0mvTfRyYBARnE3PwceGHzApgr2xGpu8YnZfZuIHfyubbSe3
+         aHjXy9ZV8G4puQUrRSb2gNzhjVH7XpUhV4GSJ2bLog3bdcZIxno6z+0dkuJ36nI5MgYU
+         MJS5bnYWCplFPe4XGy61QiVf/B6RG2z1ejldjMVEClVaH6/5+Nj/9iLsWniakCdp+JyE
+         w430PnApiLhxQKcVelwReJKY398m1LAdFjc3PZRvoM+wSOphSTrbzvciDELQUL+PinWS
+         SQ2Nw2kDgjgUHpgU1tXJ53ZseJEHvmSmnwUp8kALHi1+WiKzKc7zweBqUz9wYKSsIPHv
+         /ttw==
+X-Forwarded-Encrypted: i=1; AL+hErEDAH/7P87h54sWLSGsIXMOJOHipORN1lyYj0+bHnqU1lL92q/5vo2veY6HH2WPPPvFcvRugFnu0Dh+0Ow=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHbeG7aTtdw18EGHeEk8dok633Oi1nKX7RxJvi/Wm4NS4iN5boS
+	rjTKw70ArcjRlgbT94N1Ojs6bNlDyFNQGfQVEOHXg8I95TA9R1MX9t0A
+X-Gm-Gg: AZFdTZedo5T9IptTY0/qvrQDCfnrgg9UEc2Y1WyuWE4htFl5v/oRYukbFJ/dYeTu/Ym
+	wgOGj30RCce0w3XuVf65/LrqitOiADS4Ryh4eiyaBLRJgaVSdX4K/2dnNSzD/MSPtgLGiJSxBZ3
+	fFWYe5tzdG/oGKfCX/LESXF+YJvYLQWH/SkGz0p8tjIb5RlGozfWLCruGyqd772pZih1f8NNnHU
+	/S6T0uPqaFIH5xzCHjoV58snF2R6/r06ZkfaX3fajU8w8CPBLfoKzn9qRgGlb9OLtDg1sx7PH6l
+	EvqXn9Krfz2frHXK/gL64EE7c32yBT81BAX8eVBBzgMZt1qhGCzGKUp0/wVL0Wu924c4d01lf1J
+	UcFwKgxTUsEXST8TxRghjccfvzQSXN+8sdaUtwqpV1ie0hEOAkHyhL7nQjrRM1h41wCuPvtWClN
+	OHl7xC/eCQRiaVE4pj6Nd2k1mJyOPIjp99oVYxAfn2kV/MPuRsIyOURIKx8/o0A/O6XKAL43DJa
+	qZCFgcs1u2LW66IwcXumXg+xHzEGXM8yn8t2otwXFwO4U2HErHnry1n7yorB1gB6PGxGq9sLref
+	n4T7X0+dZUCmAx7Oql2PFOovbZPBYtIPeGNx//W2ceP2Y06QBeoncDIjXzF3zJyU2fI=
+X-Received: by 2002:a17:90a:74f:b0:3b8:b72a:f171 with SMTP id 98e67ed59e1d1-3b8c2f673ddmr405698a91.16.1796979926787;
+        Fri, 11 Dec 2026 01:05:26 -0800 (PST)
+Received: from nzzhao-ThinkCentre-M760t.mioffice.cn ([43.224.245.179])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf508c5dsm2600469a91.15.2026.12.11.01.05.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 01:05:26 -0800 (PST)
+From: Nanzhe Zhao <nzzhao.sigma@gmail.com>
+X-Google-Original-From: Nanzhe Zhao <zhaonanzhe@xiaomi.com>
+To: sashiko-bot@kernel.org,
+	sashiko-reviews@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	linux-mm@kvack.org,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jens Axboe <axboe@kernel.dk>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Minchan Kim <minchan@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Usama Arif <usama.arif@linux.dev>,
+	Yosry Ahmed <yosry@kernel.org>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	Chris Li <chrisl@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Ying Huang <ying.huang@intel.com>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Kanchana P Sridhar <kanchana.p.sridhar@intel.com>,
+	Wajdi K Feghali <wajdi.k.feghali@intel.com>,
+	Bala Seshasayee <bala.seshasayee@linux.intel.com>,
+	Nick Terrell <terrelln@fb.com>,
+	Barry Song <baohua@kernel.org>,
+	Tangquan Zheng <zhengtangquan@oppo.com>,
+	Bo Zhang <zhangbo56@xiaomi.com>
+Subject: Re: [RESEND RFC PATCH v5 2/4] zram: support compression at the granularity of multi-pages
+Date: Fri, 11 Dec 2026 17:05:13 +0800
+Message-ID: <20261211090515.771622-1-zhaonanzhe@xiaomi.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261205023024.3718932-3-zhaonanzhe@xiaomi.com>
+References: <20261205023024.3718932-1-zhaonanzhe@xiaomi.com> <20261205023024.3718932-3-zhaonanzhe@xiaomi.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,86 +122,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210134637.2780469-1-max.kellermann@ionos.com> <20261210134637.2780469-2-max.kellermann@ionos.com>
-In-Reply-To: <20261210134637.2780469-2-max.kellermann@ionos.com>
-From: Xiubo Li <xiubo.li@clyso.com>
-Date: Fri, 11 Dec 2026 10:04:52 +0100
-X-Gm-Features: Aa3M54rs2_MKagKt0KM4OjxA7aZpn1fnJ06n9_zTG71kcp_JLdTCTD7LoGNVH4I
-Message-ID: <CAOJNxRLfeyhTgjYXpM8xDhDupO5uFQ6P8AaFeJdLY+acQ35YnA@mail.gmail.com>
-Subject: Re: [PATCH 2/2] ceph: look up split inodes before taking snap_rwsem
-To: Max Kellermann <max.kellermann@ionos.com>
-Cc: idryomov@gmail.com, amarkuze@redhat.com, ceph-devel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Max,
+Replying to the Sashiko review of this patch, which did not reach the
+list.  The quoted text below is from that review.
 
-On Thu, Dec 10, 2026 at 02:46:37PM +0100, Max Kellermann wrote:
-> ceph_handle_snap() looks up the inodes listed in a realm split while
-> holding snap_rwsem for writing, and ceph_find_inode() waits for I_NEW
-> to clear.  If a split from one MDS names an inode that a reply from
-> another MDS is instantiating, both workers deadlock:
+> Can zram_bio_discard() free slots without holding their lock or destroy
+> live slots preceding the discard range?
+> 
+> In the prologue, if index is unaligned and the window upgrades from
+> single-page to multi-page before slot_lock(zram, head), head remains equal
+> to index while page_size becomes ZCOMP_MULTI_PAGES_SIZE, computing a wrong
+> offset and advancing index across the next window.  In the main while loop,
+> head is computed locklessly and never revalidated after slot_lock(zram,
+> head):
+> 
+> CPU0 (discard at index=2)         CPU1
+> head = zram_slot_head_index(2)
+>   /* multi-page -> head = 0 */
+>                                   slot_free(0)
+>                                   zram_write_page(2, PAGE_SIZE)
+> slot_lock(0)
+> page_size = PAGE_SIZE
+> slot_free(2)                      zram_read_page(2)  <-- unlocked free
+> index = 0 + 1  /* moves back */
+> 
+> If the window instead upgrades from single-page to multi-page before
+> slot_lock(2), slot_free(2) frees table[0].handle without holding
+> slot_lock(0) and destroys live slots 0..1 before the discard start.
 
-Reproduced, and the patch fixes it.  I held the I_NEW inode of a lookup
-reply from mds1 for 15 s before mutex_lock(&session->s_mutex) and let a
-SPLIT from mds0 name that inode:
+In the next version, I will change the locking scheme so that all slot
+operations unconditionally serialize on the naturally aligned head index:
+index & ~(ZCOMP_MULTI_PAGES_NR - 1).
 
-  without the patch: ceph_handle_snap() sits in wait_on_new_inode()
-    under snap_rwsem, handle_reply() of mds1 in down_write(), hung task
-    reports, the mount is dead;
-  with the patch: ceph_handle_snap() waits outside the lock, the inode
-    is moved to the split realm once I_NEW clears, the snapshot has the
-    right content.
+But I want to clarify the scenario described above cannot occur under the
+swap subsystem.
 
-One problem that the patch introduces:
+First, a swap discard is only scheduled when a cluster becomes completely
+empty, and setting CLUSTER_FLAG_DISCARD happens atomically under ci->lock:
 
-The lookup is now done before the lock, so an inode of the split list
-that is instantiated between its lookup and down_write() is skipped and
-stays in its old realm.  The window is not only the few instructions
-before down_write(): the loop sleeps in wait_on_new_inode() for every
-I_NEW entry.  With split_inos = { Y, X }, X held I_NEW for 15 s by a
-reply from mds1 and Y instantiated by a reply from mds2 during that
-time (nothing delayed in ceph_handle_snap() itself):
+mm/swapfile.c:
+free_cluster(si, ci) {
+    VM_BUG_ON(ci->count != 0);
+    ...
+    swap_cluster_schedule_discard(si, ci);
+}
 
-  will move ... X ... to split realm
-  (nothing for Y)
+While discard is scheduled or running, any allocation in this cluster
+must also acquire ci->lock and is strictly rejected:
 
-The unpatched kernel moves an inode that shows up in the same place
-(tested with a delay before down_write(), as it deadlocks on X).
+static inline bool cluster_is_usable(struct swap_cluster_info *ci, int order)
+{
+    if (unlikely(ci->flags > CLUSTER_FLAG_USABLE))
+        return false;
+    ...
+}
 
-Looking up the NULL entries once more under the lock, without waiting
-for I_NEW, closes it.  With the change below Y is moved in the test
-above, an inode that is still I_NEW at that point is skipped without
-waiting (no deadlock), and your deadlock test and regular snapshots
-still pass:
+Under ci->lock, if allocation runs first, ci->count > 0 prevents
+free_cluster() from being called (moving the cluster to nonfull instead).
+If free_cluster() runs first, the cluster is marked DISCARD and cannot be
+allocated.  Therefore, a zram write (which requires an allocated slot)
+and a discard on the same cluster can never run concurrently.
 
-                for (i = 0; i < num_split_inos; i++) {
-                        struct inode *inode = inodes[i];
-                        struct ceph_inode_info *ci;
+Moreover, swap discards are issued by discard_swap_cluster() in
+SWAPFILE_CLUSTER units.  The start offset is always aligned to
+SWAPFILE_CLUSTER, which is a multiple of ZCOMP_MULTI_PAGES_NR.  A
+swap-driven discard never starts at an unaligned tail slot like index=2.
 
--                       if (!inode)
--                               continue;
-+                       if (!inode) {
-+                               struct ceph_vino vino = {
-+                                       .ino = le64_to_cpu(split_inos[i]),
-+                                       .snap = CEPH_NOSNAP,
-+                               };
-+                               bool isnew = false;
-+
-+                               if (!ceph_vino_is_reserved(vino))
-+                                       inode = ilookup5_nowait(sb,
-+                                                       (unsigned long)vino.ino,
-+                                                       ceph_ino_compare, &vino,
-+                                                       &isnew);
-+                               inodes[i] = inode;
-+                               if (!inode || isnew)
-+                                       continue;
-+                       }
-                        ci = ceph_inode(inode);
+I understand this race sequence was constructed by treating zram as an
+arbitrary raw block device.  However, the call stacks provided were
+incomplete, and the prerequisites were omitted.  Please provide complete
+concurrent call stacks in future reviews, as kernel developers always do.
 
-Also, when kvzalloc_objs() fails (simulated here) the SPLIT is dropped
-and nothing is logged: mksnap succeeds and a later write to an open
-file shows up in the snapshot.
+Furthermore, zram is almost exclusively used as a swap backend.  In the
+next revision, we will also explicitly guard multi-page writes with
+REQ_SWAP.  Please consider the swap subsystem framework comprehensively
+when providing review comments, rather than analyzing zram in isolation as
+a generic block device or a filesystem mount target, which is rarely done
+in real-world scenarios.
 
-Thanks
-Xiubo
+Thanks,
+Nanzhe
