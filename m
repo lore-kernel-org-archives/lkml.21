@@ -1,89 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797013733;
-	b=KoophN3KQYWsVDZeqhRFumOAekFrJUhmSXTHSbY3QKzqJwrVV8geJ2FZAjZJ7l91fbge
-	 QnNsa0e15ySzKJ9zI1saoVB8RsIBJs8Azqp2+/KwEhkw0nJwCQHHjIL0LAiSvFhpCK1oF
-	 kq/992z/DsRlqN84q7zP1PqTCkOMbY+6fWfN2Z7OY/pKlXiKfejBO7eIN1XBQEqJEHLPm
-	 tQs23RGjiNlrta9xVkxpI5g6SxYKe8dz8ENyywxj8QrNaI9TxjTijWNqeq854R3iytEfH
-	 BI+IE4neGAKM4IjxQNcU+RizDOBxosB2thbNWojUUng7ykDvJGB+WgAJJb0x5kl7RTQ==
+	t=1797013751;
+	b=G2AZ8ACjrXdN8OTaipIxNrsD4cq6b308jiHMmBFULt/Fl0r4KeHsjn0RlxCWsnC91/Yk
+	 6SUaPTs/2iyRSLm2su9iBP3fIweeZSmyzETMnA1SEAVcZB8rNxfTOVbggP0O7sgidXwVq
+	 v/BdtyE2jKaq5StrCwiJ3cQxxW2VKCwp0DhCKUvNB9kfWqGKBLkVOWabaVM7dhvhcS8zD
+	 nR1pCBqIo2z/OaVL/q53y8Pds5MN3CgZNY/fMkYVRSB/cT/G42vKUZsK+bEoRNkAfKSwt
+	 FFh+AWhbjH58dzie6m6mA0oYZ/vtQkIGlbJLNQMP9dfzEkzRcwJS8D/QbmVQofFeA3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013733;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=0i46gWzKiUVRSUltJz7adz5HzCeQ9n9QqixyS4VsD8o=;
-	b=vjmUpyXyIPN17FTfghsZLpNLfK+YRW9IUjYcDS0d/EK9nhqxjDxr70npMWzq5rLx6A2x
-	 sSoERbgHBf2+TwhaZ9W6sSyR7EY2lXvr3quwFcyblAQ8YDKaPL2N8914hqCAH3Uu9zX6K
-	 w7MiprxGU5KC2cMoba4G82imaVyHIIb2qFkbA5DapthMjjZDW8ArZ655p5Fn1RwzovWpk
-	 lhnqVsNes1ArFh1gEF2WwRUnXWLeUIOUz7tiDvGaqALlxBqMUCqcgPzuE6PH2WDUSSpmH
-	 qv5lXYBCQDUQ24ldVgNQUE0D5yNWMEMm9NHPiRVkQjsgXlPwyby1HbCFTGN8pfN3iZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013751;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=5DzoRvLiBoZu25O5JVuqx5L/jF2LxfPZIvT9m7uhdNQ=;
+	b=Z1FqHOQL/nPLOF9U8iMFoCGUqkjocqgVjLZYu6+qqVJdFdbxSLWwpF4MPo9m/zSI5glP
+	 MnQyNqEU/teBcfxx8SrKNk2DOXdcQ2LVnp2fCmWgjY1e60ce9+UD16dAcfiHN+gJA5iJT
+	 gBr3kaTALaO/5rat0AKFpqXbogpiHFR3J1BAqqWHFjH2ufxjsCc9h8YUD2Qf0E+L2h9lM
+	 PL1LCRxdOhgBy0Q/I3MdMSo1Jp4RM7XB2G3jYgKtwLYblp1U/jWwFAOXazn9pf/3OoNRS
+	 KZPbIy2TBSczywqwAx2IAN4BQ4d6fOWDlI1d7MEC5jyiaunXuRXNx803/n9y+keW/zQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=UMXqVGn5;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XMxwQTVX;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 319DB606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:28:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 319DB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73C78606A31A;
+	Fri, 11 Dec 2026 18:29:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73C78606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=UMXqVGn5
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b09a83d12aso718494a91.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:28:52 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XMxwQTVX
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797013731; x=1797618531; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0i46gWzKiUVRSUltJz7adz5HzCeQ9n9QqixyS4VsD8o=;
-        b=UMXqVGn55rgX1oYBHUPXZ2A8fk5CxSuAtBwng3NvSDhcSn2V53eAFCqj6aWTpKlFWN
-         lV74/vNiK5oq2x/MVOIcurqvkmW5xdGjLsdZXzRzIFtSLPx/E4nSGfAON8wIHyNMmrb1
-         05JkeLyfQVyfU5yIIDmPxTHLSGK3kagLQMusRDCXhwr5YlppLu7Lj8ajFyVc64cVzeS/
-         35/Rfc4mRJQoAw/YZW1GEIwLjVz3YwecmHJ+deOblPmUOqU7LUyZe+lCaSEaedFUEmBN
-         rgILpBqfrrGlrVU2KtKqjYPbxmGiVT7gXOTAF2PaAm/oMsT3qmTcT6p6uUqH6NEiQwwD
-         tdOg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797013731; x=1797618531;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0i46gWzKiUVRSUltJz7adz5HzCeQ9n9QqixyS4VsD8o=;
-        b=dHb+8wGbpO5kUzTvRVTtgWj/+c7Wuz8xGx46EzM6Q1M1b5qjxMg0UzrsYa3m/lZnQg
-         x4cMUHWBuf+GNIDzhIIbZGl2PZGdKeoO1MLlwpMz7Wq1OAKBIvQdlcqmdxPmnOPD8PM3
-         Qrt2QXw4Ckeh48AKUydTNFpR5vnOclvtC+iAPnq+u/MW1RR4m1J5X2+OGy+Kfq9NcUN7
-         GiPmNujawl1IA8UJyzebzxKcZwzGLRyhdpRMqTrl4buvaW8CE2urwbn7FY4BHxBLoaYi
-         yhx7ECitGaTGFvZZQB6athC03/HXZRJfW6HBFOaC6/znxQ2pfO5cNEOCPbvRknr9p7+J
-         2z1Q==
-X-Forwarded-Encrypted: i=1; AL+hErGDYj2ivTcKhZrrjTVsaH5E0yByHb5JHVqTUOeXtDKLvKgnwv52cZH595IWw3hgaI3m4iUau1+a+iEUfgU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGan1ckNIDN2vhX6gxH9fE2ficfTfkflO8x6ueNrmmtPIY0b7IJ
-	aZW0nJpQroGqpXL4VrF8a3pZ6LnxGCQhWmePTUEl38Yy6uIPzKlabyH6n4oeF4TBN2E=
-X-Gm-Gg: AZFdTZfhYqgKsrGmoyX/JcZA/oueceeSeFf5MkAfaSXH0GXaVtwpptC/TYF3BaHQggk
-	rFMSkMHr/E5mfBil+8yeg+VyYur6YH/5Emfh4EhhvGPMiCxK+q/eotu/WbrhPrF+VsMNwtrJbED
-	kX0mzccwW6xZ8p/RExK1sHQdQ/jccMZJzD8Echqus91QH1ODPJ+x8gLQqafS6Hm4Eh9he/I4s42
-	k1js27nBJ+V/cskLqwoWY/pGKAJzFxyobvLFqyleSrusdDPAd39IuX+Hibez2RSvYByp1jIEdpb
-	2Z1kV1Q1MJ/kxNsZJEDBJF3gZLu+qfGgSnCBqWmEsPaSLfnfck5iTYyBInUgGvq0uBiCbuzOvo+
-	O8bfVKN+fXXeueHmppS/oO6OqvMdprxP/n1lNLl7wdlcIGLbTYz4eKwk4zS36gzvAyYcXCCyhVe
-	jyoSaGrmCDyDnc6UC7/11W9NTeaOjZmYXxkkOV0x9RNuf+9UOINlptmmlwbKUQk7W3YY+7IHSfH
-	7Oib6LF5VSEfK3EQNjn/fxlDl75ascxFWyQyahbvQEILO0nVG8Rg306p6EDIVoE4/fBcWFFwmWm
-	nv/7L5GTyg6acbZL49xfnXC7Wptl89CcnAi743oyYkPNYOL9OWvO8eD6U8Trh7wZhSEzRF5Pa6C
-	HBbvC15BWaLP+WjlMfbctjVqlv1qgvYg5iQDie1seOZo+MRSo
-X-Received: by 2002:a17:90b:6ce:b0:3b4:c66d:2633 with SMTP id 98e67ed59e1d1-3b8ba81bba3mr3101481a91.62.1797013731499;
-        Fri, 11 Dec 2026 10:28:51 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b90b9cb2sm2998167a91.0.2026.12.11.10.28.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 10:28:51 -0800 (PST)
-Message-ID: <1a109b2a-e5d0-45a2-bb9c-d8afde33b9c5@kernel.dk>
-Date: Fri, 11 Dec 2026 11:28:50 -0700
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797013751; x=1828549751;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=5DzoRvLiBoZu25O5JVuqx5L/jF2LxfPZIvT9m7uhdNQ=;
+  b=XMxwQTVXEv/LJ9YIVOGhNOJVzqhjcHXQgrwOz4okA3myn5qQVfuM9Il3
+   exXF3Gjl3d6JhRCiDK7wvIyhwoAmF9fDxZ/7edSYmRNv3KG/XA+iR1SP/
+   KFwcvnlgGVpVsjpYsFcaWqMre4ZQEoVcLLVP+wySCi8ugU3PJcZ7xH7sD
+   IK1u4rc9ObVs9YiW5vVpYj03KkT+9wtUj9LFA0HlXTBAeCGtPd1B20JvU
+   x+SG0UEV/yzzgDjYQ0OR4b2NDLiT0BrihQ20WRsf5TcLvqGrUZGfwGn6Y
+   cy/eZjVYE97Fe4MCOxboVonlrr6b6mwmD1tgPnJ3tbX3cDyQTycOxynR8
+   Q==;
+X-CSE-ConnectionGUID: OhfWYrHnSpaWLs044kGO9g==
+X-CSE-MsgGUID: 4ZM3uj7fRqKrCAlr64Gbnw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5893102"
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="5893102"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 10:29:10 -0800
+X-CSE-ConnectionGUID: N8Gpi/UNRBmpMKmx+hxvlw==
+X-CSE-MsgGUID: eoD6ThWfR3mVVLT+eGiaXQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="15696701"
+Received: from spandruv-desk.jf.intel.com ([10.54.55.20])
+  by orviesa008.jf.intel.com with ESMTP; 11 Dec 2026 10:29:09 -0800
+From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+To: rafael@kernel.org,
+	daniel.lezcano@kernel.org,
+	lukasz.luba@arm.com
+Cc: linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Subject: [PATCH] thermal: intel: int340x: Add 'quiet' to hidden choices of SoC power slider
+Date: Fri, 11 Dec 2026 10:29:02 -0800
+Message-ID: <20261211182902.1267547-1-srinivas.pandruvada@linux.intel.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,24 +80,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] block: release freeze lockdep maps before the freeze
- state can change
-To: Brahmajit Das <listout@listout.xyz>
-Cc: bvanassche@acm.org, ming.lei@redhat.com, linux-block@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- syzbot+0c1cc7a4dd90af186bc8@syzkaller.appspotmail.com,
- Brahmajit Das <bdas@suse.de>
-References: <1f56fb2e-345f-4cc6-beaa-c78eeebfbb93@acm.org>
- <20261211082547.447493-1-listout@listout.xyz>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <20261211082547.447493-1-listout@listout.xyz>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Not sure what this is against as your patch doesn't say, but in any
-case, it doesn't apply to for-7.5/block.
+On Panther Lake systems, the SoC Power Slider registers a platform
+profile handler alongside the vendor platform profile driver. The two
+handlers share no low-power choice, so the legacy
+/sys/firmware/acpi/platform_profile interface, which only exposes the
+intersection of all handlers' choices, offers only "balanced
+performance".
 
+For example, on ASUS GU606AW (also reported on GU606AX):
+
+  SoC Power Slider: low-power balanced performance
+  asus-wmi:         quiet balanced performance
+
+and on Dell XPS 14 (2026, Core Ultra X7 358H):
+
+  SoC Power Slider: low-power balanced performance
+  dell-pc:          cool quiet balanced performance
+
+As a result, the Quiet mode can't be selected through asusctl or the Fn
+key on ASUS systems. power-profiles-daemon can't select a low-power
+firmware mode in power-saver either.
+
+Follow the same approach as commit 44e94fece517 ("platform/x86/amd: pmf:
+Add 'quiet' to hidden choices") and add 'quiet' as a hidden choice that
+maps to the same slider value as 'low-power'. With this, the legacy
+choices become "quiet balanced performance" on both systems.
+
+Unlike amd-pmf, this driver derives the current profile from the
+hardware slider value. So remember the last requested profile, so that
+'quiet' is reported back. Otherwise the legacy interface would show
+"custom".
+
+Fixes: 0d50f4d6ec5a ("thermal: intel: int340x: Add support for power slider")
+Closes: https://github.com/OpenGamingCollective/asusctl/issues/387
+Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+---
+ .../processor_thermal_soc_slider.c            | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/drivers/thermal/intel/int340x_thermal/processor_thermal_soc_slider.c b/drivers/thermal/intel/int340x_thermal/processor_thermal_soc_slider.c
+index 91f291627132..daa26ff4723c 100644
+--- a/drivers/thermal/intel/int340x_thermal/processor_thermal_soc_slider.c
++++ b/drivers/thermal/intel/int340x_thermal/processor_thermal_soc_slider.c
+@@ -132,11 +132,18 @@ static const struct kernel_param_ops slider_offset_ops = {
+ module_param_cb(slider_offset, &slider_offset_ops, NULL, 0644);
+ MODULE_PARM_DESC(slider_offset, "Set slider offset");
+ 
++/*
++ * Last profile requested via platform profile. Used to report back "quiet"
++ * hidden choice, which maps to the same slider value as "low-power".
++ */
++static enum platform_profile_option slider_cur_profile = PLATFORM_PROFILE_BALANCED;
++
+ /* Convert from platform power profile option to SoC slider value */
+ static int convert_profile_to_power_slider(enum platform_profile_option profile)
+ {
+ 	switch (profile) {
+ 	case PLATFORM_PROFILE_LOW_POWER:
++	case PLATFORM_PROFILE_QUIET:
+ 		return slider_values[SOC_POWER_SLIDER_POWERSAVE];
+ 	case PLATFORM_PROFILE_BALANCED:
+ 		return slider_values[SOC_POWER_SLIDER_BALANCE];
+@@ -216,6 +223,7 @@ static int power_slider_platform_profile_set(struct device *dev,
+ 		return slider;
+ 
+ 	set_soc_power_profile(proc_priv, slider);
++	slider_cur_profile = profile;
+ 
+ 	return 0;
+ }
+@@ -238,6 +246,9 @@ static int power_slider_platform_profile_get(struct device *dev,
+ 	if (ret < 0)
+ 		return ret;
+ 
++	if (ret == PLATFORM_PROFILE_LOW_POWER && slider_cur_profile == PLATFORM_PROFILE_QUIET)
++		ret = PLATFORM_PROFILE_QUIET;
++
+ 	*profile = ret;
+ 
+ 	return 0;
+@@ -252,8 +263,16 @@ static int power_slider_platform_profile_probe(void *drvdata, unsigned long *cho
+ 	return 0;
+ }
+ 
++static int power_slider_platform_profile_hidden_choices(void *drvdata, unsigned long *choices)
++{
++	set_bit(PLATFORM_PROFILE_QUIET, choices);
++
++	return 0;
++}
++
+ static const struct platform_profile_ops power_slider_platform_profile_ops = {
+ 	.probe = power_slider_platform_profile_probe,
++	.hidden_choices = power_slider_platform_profile_hidden_choices,
+ 	.profile_get = power_slider_platform_profile_get,
+ 	.profile_set = power_slider_platform_profile_set,
+ };
 -- 
-Jens Axboe
+2.56.0
+
