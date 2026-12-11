@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797014327;
-	b=j/x/Oqzs1CorIq+Exv9Eu8yyIZvVyo35RS8WC0bHWrS6SZFnJnh0Aed+zgughiIF609y
-	 0U2UgudipHu9NoSxFrUYqhSc0hvU/nrqX1s1Sx0GqLPVcHbS+qbU0k85qLmtEonshi3tL
-	 5RvFxXILyIrkGL5Ch5bfQshPdF/P6N7f5Vu2YyirMZKK9/6g/t4CLeYI8PzoDiEilD+qo
-	 knV2X1kA5sDseT4v9tPQIUbBjWY7gLsdNXr9jdwPWFKfamTcgqbYnN4fOzgQJxdZX27Z+
-	 2hRGCUVSG9egBw3zS6fl0pXjjON7AmqKf2944u2w0EDONIkqqQoJNEVTvjtnQmC4WMw==
+	t=1797014399;
+	b=cpSY3v8Htqxy7JC2VvXA+RXqzCpIUVwxwHLfXt4XLpgsHD2VyC6A34iGLdnd0+rBia8B
+	 6jic/d89z41lq0jhjRBB1NeaMMZh45nPEjJNLDWEm2LEwztp0ZrKannU6NcmNTcZNxyXH
+	 djtxakTQquuT4F6ogpQBpFRRw2XpDgo3GBDKrEq7hgKIDrNUskn9KovLyqqu6h9AKYo83
+	 vQVwHXDxIoHN27oEpJtUhOkV5SRISgTgIAdzdGmRYbp7Y13CPxNjaWx/FdLUxScXwZjUi
+	 VPlFlb6dXJydiO7knmF5naehrQAIABcj+vBXdJE/f2aLhgkYmrUKEjMq4lK85D1IQpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797014327;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=e1Mn1tbsMmxxw98dHuyWJBbhF+3OO2OHg38yjRtd4A4=;
-	b=rpCDf/V1OiPo/flN3XM2DeUJdGgOs1S+pgLIWclCEMYHwDbZ+4vIRNQu67Qy5saZKx4V
-	 deMllDjN00S8VELIgLVNHSIdR7kdclwqVGuaImkO5Aqzyo6L8g/SrIcJ9T6nvhSR6aQtC
-	 FQcbN+H9m15o/adaxF5FNAEO2ooOLX+9oKouFRf1LvU69WdNG8bAUqgpGEBjjizFTBoOW
-	 x4+2K5G2kQKFTC/c9YMh3WZO8dlK4g/HV4Hlz8cA8nPHizvsoqV6NLjrrDJW9VA+KJhAN
-	 WGEftCWIGbGQpqb2Svuikhezxcxr7EY7axii4IC4TjCLlBQlE3nqyYW4LrEMOi7pB8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797014399;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=xfvvftvbPOWRYd35mClc/2VyRmkKjyfYlDfyaL6TY6I=;
+	b=sx2f16NG0NjEqZDlvVG/2BM1OIARBm+1cbqNV8wk5O0L1/cWSKQk4VZZb0bIRQKNCiXw
+	 0JYAbCnc0lJlHuqBIZ8ahcPSTqRjcGHp/lOVckU/TxNpMhwt4VJfQhNnI7VWTOtM6x5zR
+	 6P5K1mOAuioUSMgKod9ytHVCgZjQliXlgaR3iwtzyEpxun0pjGhLYx2+EuwH7Z0Vbzr6P
+	 wjepNG+NJNT8s1lYSPeoQnCGEr51WQBfR+Gt6LXNGQadkXtzfDxmJR/UnxXN/7DBwMSGM
+	 4FOOJXPdtVOrbyl3E41CGJDRiQmuQ0Vc9HyBrzcNylnCntOwfNz1A+jzOdf3X1PPjqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=jP2MUx6l;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=dCjJvhjU;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B683606A327
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:38:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B683606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BA7F606A31D;
+	Fri, 11 Dec 2026 18:39:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BA7F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=jP2MUx6l
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f0414c1062so6602555ad.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:38:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797014327; x=1797619127; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=e1Mn1tbsMmxxw98dHuyWJBbhF+3OO2OHg38yjRtd4A4=;
-        b=jP2MUx6lBh7TXW8uciuReV2Ot0RZYZv7XOI+76+fH1K0OM1V9Rq6E8TMZdFCXgwA4L
-         df6wY2YXGdK+yaEZUxoDYta81x7Tie4lZUV+Uytto4NpnFCDP/dTEDi72etXX9eluRmh
-         bCFWOFV7lb+b4aRf0VAJmfDLOkZsLZPedVOObvv6q25zIav3J+Fc8utbDc112ZGR4LtF
-         hFA3q2Ycuvfayj5kG4qoN3z/RGgogqHgeAPMz/uCgmK8Mt+1GoHdlxbXjHiHwt6BTuCp
-         jcXoH7h5oj4uxRXJP3p2QQHa0Dlc67bXhFRBs+MNWgvASI1gd1raCC465VAE9OXAIkCs
-         Zaag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797014327; x=1797619127;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=e1Mn1tbsMmxxw98dHuyWJBbhF+3OO2OHg38yjRtd4A4=;
-        b=zQcxICijs+n77vEezZXPr0pyAzJ8W3wcGB4pNYYE06AySruuAqctBdudarFLzjC5vo
-         9qnLD1ZcFxkWcnbiht2VZ8AL6kKVqI279KZgjf9qdhOAELj0VDZc0jnahTyDkawQy5Mf
-         dUVthISDNQ/kThlEn2yppMZhVri1knQc/iLTEpJ/d6jXt6g6cucZccCNUEx5wedPGKOo
-         9Ec71dTbUAMSDVjTbyPhdnYIXi/ub4mmQTWbCzHdUo3UzO2s8ono2YLc0GnTF3pa5+Ed
-         WRLj5GYfauSY4t9BzhC6yIrrhsz5j6K2zYDVdnt27EkCaYNd92djss4KGJulKyT+irBu
-         G+og==
-X-Forwarded-Encrypted: i=1; AL+hErFHLbWOJ2veW/yGNvFX0972qh+OKNA1m1pTugZKPaEZPMRNYRj6tQgONDQS3mvkKvgm20iT9erLPFieRAk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFcEwTsNnqSzf2sdJa3zX2BpZ3NVGDQ7UR2H0SRg9bzeW6AvN7j
-	XZ11uGKbLFBqyje54F9vMBb7zBR8dwAX5lBHObmKJKfKgDm87CCesYUrs11RBuZljjI=
-X-Gm-Gg: AZFdTZcOyt+IApkVX0se9rI0daOyK1QwKdZ+2NfMnQpuXe79nKlZFlEol9E/BmJJ4Om
-	LnheOQP/1mjKf/VmWsSVhcXL+0t02CHToAwRADESBLdl+AxoHWpqHdPYvuuUv9MfS4aMHMpuVZQ
-	ksBIVgZ2YjevMZQUNBX9pTmUA2aVWWbyqpE9fitJYCpTRBRmykjQwoUc919MrYV9/hmzrdhrMfb
-	V9H41pz8S+u6Leb+c4n8sXazNYk3TJDMOsB72RnFMcDteIXolLlbZ1oBwovtmJ7nUU3OVQXpauQ
-	NAQ/i1zXMn6sZ9OKle3I1+I1QgHgWUMOrQHXjV6Jpgf2pxKywlMiseD+ePAVbzpDOExnJ9PbbHs
-	5brAcIbhyyFvHtWLlkFwhIO3k+ftEw0okAu/WHUUaUTh9pamd0GNJRqA/ZVtUQElRbAjXbK7E+6
-	lK0LMycGo9DrwPJZvvA2xcVkzVjp6+fiX7dhbZO61QaiTMwsdsJm3DxUBqngRrod2tOgmNRaRJ3
-	LeoJDJ19WhtwP9O1rX9ZAuWaBbjvZ7y76ZtNBHFto9Ryo3pzKix1uIKfc1TrUfC0RrRkYoUKUF4
-	r+t+o8+IGBqewWWV+4Vu9sbsEhfMowNRl2t1SdmqHc+gFzMg9cmwHfECjijKuHlmXpFpQsr56a0
-	EdDPPGzeTh/1jt+lywCxlY4fnOFoirgGLHeZz6Xhzx/HLhb+U
-X-Received: by 2002:a17:902:c950:b0:2df:3b0c:a6a5 with SMTP id d9443c01a7336-2f47b58500dmr36872125ad.9.1797014326722;
-        Fri, 11 Dec 2026 10:38:46 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9b8413sm23549165ad.75.2026.12.11.10.38.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 10:38:46 -0800 (PST)
-Message-ID: <1d84211d-e593-4e2a-9c46-6241ae889c48@kernel.dk>
-Date: Fri, 11 Dec 2026 11:38:45 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=dCjJvhjU
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBH0FG71909096;
+	Fri, 11 Dec 2026 18:39:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=xfvvftvbPOWRYd35mClc/2VyRmkKjyfYlDfyaL6TY
+	6I=; b=dCjJvhjUHppsDTk7qT7SOQKaawXM90bJe/lc5BscSJcJoWnj2KoEaKAC/
+	ybFe2m56WTolWTmS8W0XqbZuqjsvyDUl1/UxO6NyMZauElBhpIrY/CxG4QZ/m2ul
+	NbQ7iOHpZJnbvBR7OdA6Sa6bNGp3uVf0gGwHAblV3gBO0u05npVHUwBXjvcVX2Z3
+	tnq37FE4jPlEKaAXtCOeDZMb4qze/5O38+qoZiexfSgKGKUuHsQbaWi6OxotwyLB
+	Uc5Rn8JsHmIy/pSJpXnnCMv072K+YMuZhgbyl9Il+03mB58VufFes68OeCZTNxMV
+	40Y5jS1IEmqgCrtjWPApPYqLJ+xow==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78uved7-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 18:39:58 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBH4Fdp062366;
+	Fri, 11 Dec 2026 18:39:57 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jf0j6m0g3-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 18:39:57 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BBIduTH61997510
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 11 Dec 2026 18:39:56 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1F88D5805A;
+	Fri, 11 Dec 2026 18:39:56 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 59A8E58062;
+	Fri, 11 Dec 2026 18:39:55 +0000 (GMT)
+Received: from li-2227244c-2a68-11b2-a85c-fc811bb24bca.ibm.com.com (unknown [9.61.88.95])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Fri, 11 Dec 2026 18:39:55 +0000 (GMT)
+From: "Jason J. Herne" <jjherne@linux.ibm.com>
+To: linux-s390@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, akrowiak@linux.ibm.com,
+        borntraeger@linux.ibm.com, agordeev@linux.ibm.com, gor@linux.ibm.com,
+        hca@linux.ibm.com, mjrosato@linux.ibm.com, frankja@linux.ibm.com,
+        imbrenda@linux.ibm.com, jrossi@linux.ibm.com
+Subject: [PATCH v3 0/7] s390/vfio-ap: Fixes for queue reset and AQIC handling
+Date: Fri, 11 Dec 2026 13:39:47 -0500
+Message-ID: <20261211183954.526982-1-jjherne@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,81 +91,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Jens Axboe <axboe@kernel.dk>
-Subject: Re: [PATCH v2] vfio: selftests: Add NVMe driver
-To: David Matlack <dmatlack@google.com>
-Cc: Christoph Hellwig <hch@lst.de>, Alex Williamson <alex@shazbot.org>,
- Josh Hilke <jrhilke@google.com>, David Matlack <dmatlack@google.com>,
- Keith Busch <kbusch@kernel.org>, Sagi Grimberg <sagi@grimberg.me>,
- linux-nvme@lists.infradead.org, kvm@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261204015203.318020-1-jrhilke@google.com>
- <20261204082456.GA17602@lst.de> <20261204091115.6a24dd76@shazbot.org>
- <20261211161142.GA26447@lst.de> <DNI4AKYE1PJ0.31TGFTR8ZY1E0@google.com>
-Content-Language: en-US
-In-Reply-To: <DNI4AKYE1PJ0.31TGFTR8ZY1E0@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA3MyBTYWx0ZWRfX7w8vVh7Jj8zx
+ PQndEB5SOCk4siQhRYViHUSWgaaX3BTWUuiPawRtaVf3eHfSNu14QFEwaC2tFWT+UoXsTUCsffU
+ u9fD/ltG0l+/Fr0wZLUNKzijUoUN12wND0S+3hHDKLct9d46+sd9K1minS9MCGkaTAps83ZU2NJ
+ 4BbvY0p9W4JU2n5wQktWP+7e9pSjjwtMzdTWcqpQB1O83vkWLF7VJ+l+dn/KNA95MxY08jC4Gwz
+ cul828/ArjRLO1FJkxferI3qZlRYeVpu7+NQVGhkWVK933BxoeWN048dutu5K1+mvaCAKuLwWDL
+ Xbekmd5rcBIrFrGefRmH28WEu4diSPmogEPfaP3DTat4JZocl6FPkExUh9BalOL/VoZ5hnIrmQ8
+ r5/dOlGpVjwp9Y+NzvQqK+fh1/8MEAby2P2hq+iJuO0a+U7iF/df1yC51DoNexC3/JAiTyE19D7
+ 14jNpfpUY4NyIyopm+A==
+X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b1c437e cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=RzCfie-kr_QcCd8fBx8p:22 a=TNq65NexRq60ib-4VcEA:9
+X-Proofpoint-GUID: rHwzQDDbq7Ug931gqyMkx8AM69AVqmVZ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA3MyBTYWx0ZWRfX5CpzaYgLxopN
+ zcrpoOZCZy5/AJ+OGeeWD4Nof1bPB3NvO0RatArAu205Ye198CF+bKaOFNou6++DdOtgoItXjaC
+ YE66N8jWB/O/RNajc4UMSqNTJj06ycI=
+X-Proofpoint-ORIG-GUID: rHwzQDDbq7Ug931gqyMkx8AM69AVqmVZ
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_04,2026-12-11_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1015
+ phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110073
 
-On Fri, Dec 11, 2026 at 11:33?AM David Matlack <dmatlack@google.com> wrote:
->
-> On Fri Dec 11, 2026 at 8:11 AM PST, Christoph Hellwig wrote:
-> > On Fri, Dec 04, 2026 at 09:11:15AM -0700, Alex Williamson wrote:
-> >> This is a device specific selftest driver, not a general purpose
-> >> userspace NVMe driver.  We're implementing low-level tests around
-> >> DMA memory copies and interrupt generation.  NVMe is an interesting
-> >> device for this as it has the potential to support p2p DMA and
-> >> migration.  It's also ubiquitous.
-> >
-> > As have others using spdk.  I'm not going to force you to use
-> > any particular infrastructure, but please do not add a user level
-> > nvme driver to the kernel tree.
->
-> I'd prefer not to depend on SPDK for two reasons:
->
-> 1. SPDK is a heavy external dependency (pulling in DPDK, etc.) that
->    isn't generally available in distros, CI environments, or
->    cross-compilation sysroots. kselftests need to be self-contained in
->    the kernel tree so developers and CI can build and run them without
->    external dependencies, across multiple architectures.
->
-> 2. More fundamentally, SPDK owns the VFIO/IOMMU/DMA/IRQ layer itself --
->    which is the exact layer VFIO selftests are testing. Our tests open
->    and drive VFIO and IOMMUFD uAPIs directly (testing all IOMMU modes,
->    specific backing memory types, intentional DMA to unmapped IOVAs,
->    P2P dmabufs, wiring specific MSI-X eventfds into KVM guests, device
->    resets, etc.). We can't hand SPDK an arbitrary VFIO device fd and
->    IOMMUFD IOAS and ask it to kick off DMA to a chosen IOVA or fire a
->    specific MSI-X vector.
->
-> For context, tools/testing/selftests/vfio/lib/drivers/ already has
-> similar minimal test drivers for IGB NICs, Intel IOAT, Intel DSA, mlx5
-> NICs, and NV GPUs. None of them are general-purpose drivers; they just
-> implement the bare minimum needed to kick off DMA and fire an MSI from a
-> real PCI device so we can test VFIO, IOMMUFD, and KVM end-to-end. They
-> sit behind a common abstraction (struct vfio_pci_driver_ops) so the
-> tests themselves stay device-agnostic and can run on whatever supported
-> PCI device a developer or CI machine happens to have.
->
-> I asked Josh to Cc linux-nvme on v2 because this patch symlinks
-> include/linux/nvme.h and we wanted to make sure the NVMe maintainers
-> were aware of that dependency. If you have any concern that symlinking
-> include/linux/nvme.h creates a maintenance burden for NVMe, we can
-> easily drop the symlink and keep the small set of NVMe spec definitions
-> self-contained in tools/testing/selftests/vfio/lib/drivers/nvme/ (like
-> nv_falcon does), so there is no maintenance impact for NVMe.
->
-> If your objection is something else, could you elaborate on what harm
-> you see in having this under tools/testing/selftests/vfio/?
+This is a bugfix series to address problems found during ai lead code review.
+Its focus is primarily reset & data security related.
 
-Going to agree with Christoph on this one, what's the point of this? I
-checked the commit message, that also doesn't explain WHY this is useful
-at all. That's where I'd expect to see it. Also puzzled why networking
-has added a bunch of those, but don't see that at all as a reason to
-proliferate that.
+Summary of patches:
+- Patch 1: Prevent passing unreset, checkstopped, or deconfigured queues
+  through to guests so we don't risk leaking sensitive leftover data.
+- Patch 2: Re-filter queues when a guest is attached to avoid passing unreset
+  queues.
+- Patch 3: Bound the queue reset verification loop (2s timeout) to avoid
+  infinite hangs if resets fail to complete (rare or impossible).
+- Patch 4: Hold a private page reference on unconfirmed resets to satisfy
+  VFIO DMA unmapping while preventing page reuse/corruption by hardware.
+- Patch 5: Reject guest requests to mess with interrupts for queues the guest
+  does not own.
+- Patch 6: Clear dangling matrix_mdev references and clean up AQIC resources
+  for filtered queues during adapter/domain unassignment.
+- Patch 7: Fix resource handling and state tracking for rejected or
+  non-NORMAL AQIC enable requests.
+
+Changelog:
+v3:
+- Patch 2: Changed Fixes tags to be more accurate
+- Patch 3: Refactored apq_reset_check() loop order:
+    - Check for successful reset completion immediately after TAPQ.
+    - Check for timeout before re-issuing a ZAPQ on -EAGAIN or deferred resets.
+- Patch 4:
+    - Fixed missing parameter to vfio_ap_irq_disable() in
+      vfio_ap_irq_enable
+    - vfio_ap_irq_disable() updated to leak nib on unconfirmed reset, this
+      needed vfio_ap_wait_for_irqclear() to return status.
+    - A new Fixes tag added to cover new work
+v2:
+- Added two new patches. #2, #5
+- Patch 1: Changed Fixes tags to be more accurate
+- Patch 4 (v1's #3): Stopped NIB page leaking in a guest initiated path to avoid
+  potential adversarial guest from causing host memory leaks
+
+
+Jason J. Herne (7):
+  s390/vfio-ap: Prevent passing unreset queues
+  s390/vfio-ap: Re-filter the shadow APCB when a guest is attached
+  s390/vfio-ap: bound the wait for queue reset verification
+  s390/vfio-ap: Hold a private NIB page reference when a reset is
+    unconfirmed
+  s390/vfio-ap: Reject PQAP(AQIC) for queues filtered from the guest's
+    APCB
+  s390/vfio-ap: clear matrix_mdev link for queues not reset on unassign
+  s390/vfio-ap: Fix resource handling for rejected AQIC enable requests
+
+ drivers/s390/crypto/vfio_ap_ops.c     | 268 ++++++++++++++++++++------
+ drivers/s390/crypto/vfio_ap_private.h |   2 +
+ 2 files changed, 206 insertions(+), 64 deletions(-)
 
 -- 
-Jens Axboe
+2.43.0
 
