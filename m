@@ -1,100 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.174
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.63
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797004493;
-	b=PR9gMc6YsHH6VcYgmCn8PUfLRBjDxH2/c1i3NMAcxJd9MwLdFZ3eNvMKn7sOz5w3T20O
-	 WZ4zs0hbn+FZfSctigXOjClU0QoDwwbt4ELbTqVEas+niTs+bS6OktSXAZQDQdHDKXUvr
-	 1TJgJw9mR2LkD0KBt2gH4oOFPyR0HxVJ/DDGHJgSIfpjtubJg+wdRkJVb/Ivp7ZoBHLW8
-	 Ad/GYsohZ1h+EaKKiY5mzvN9YODhpAMmL5E+VbrYH95+iSbk6JAEmR8x9yX8y11wcDDRK
-	 OF0i0Qld4YLNDLOD3B0JKpH1h2ErUK1NyjlEUv64Qfqo66yvlifMlRCyHEbopy0N8jg==
+	t=1797004499;
+	b=i2zk9tpsWTobYeAxn5jvVZ6XfRfZ9wY4KNBofBM2PD62+QzmPJ7fD44gwUyJr+7QoMFD
+	 XwCXTQgy8fKiuRP6zYKv3ma3ZJDGKLXuk+DGoARi7G173Va9lELsCpCej47vu5PZyl65S
+	 9twbiiWhPJMuNCxJqBF5X0Vw0sjJ0OkfHufyZZPfLJ7VuYHPBFYBg+L1V9qUA2cbDowS3
+	 WIRpN1Wvk+7vzErZTceeSs/sejUMbgU/n7c67HhZlXFh8oq/ocfpXuYOebx29C9lIsXkq
+	 FbP2Q4h6y7MiPTkeWYjFvHA0kyf1bJ0eCKYsOLQggTY3k52ZpGFnZdHzPjS2XUKrgow==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797004493;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=vBXcswd8ncAEPHQWMKOBkFvgNFbbSO3M6nVm6JOumsk=;
-	b=ojDcwdvsCX4dgIqimVL11AgFUza14MlI9DEEXJFFOJwPYzZPUjOE0znUkgqPy/c3lGOP
-	 VfNpw+MG4HytPwgezdxBx1JCWjaj4T3cb4oKpIMUQdh2bm9j6QxgHNTs5iEyNYbGeKm/1
-	 LF5Y8c0zP1Hhal1xjZhkiuEws7ylYFoYLdZGmycDYZ7EvRXzta4mdVsYpPeUZuEo2enqU
-	 tdgjcQKVxV83BK/XRs0/AmKyhOq03wF7c1jSVBqmkAu7WUIOC3bwy2ajiQjRj3s9SUmeJ
-	 IDpjIZ3spNhfhJLYX8MBscey+dQ5oQaDIB70/0xXXmfmIH4AAOFSDYhsvuJde2syN/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797004499;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=90MXmobi6OvEpSVGe4NeNyW14Pyp1UYj4MuYgG6eOMc=;
+	b=V+GcgINPLoDE65Leen5b4C12E3KLYq10qFRSu3VzNpFdeYv6aqRD6CZfNTP+2m/C8b8G
+	 2EGdlvWMPoU/TvQ9dx90+cP7dnHI8M+NHIfe58q1FnxlsDg97a10wvioPGBQwIaWQDgMR
+	 N8EU9ObTbJSxt2FOR7ZjSLf/ioJLpw69GAz9b4HMYHCCmjritslc6tbGpidSp3c5C5aad
+	 HU27WjGvjeuBKwV1a952eTiP/fXl/8uGsUk+SMY36EuRMNxz9XNG2wI5aRKdK4XVFbmF3
+	 xiB15bACwPhB76OM7zTt03cai3hzDsMcpai6ZWOQr+wHdzMfsWiuEFGz7QL0081m54Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paul-moore.com;
-	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=H5XszBH1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Y43KFemm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.63
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011063.outbound.protection.outlook.com [40.93.194.63])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F28DC606A327
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:54:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F28DC606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 033FF606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:54:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 033FF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=H5XszBH1
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f07a960666so9964285ad.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:54:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797004492; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PI5wpf3Oppb+cYMdnTLB2658k7j3MnfQruft3ssP2fzcypaSJYdNfLVvcWphuH8QUw
-         t8h9KiaBYjc8uvxAGiykob0iCSI11Yvz+vtZabBTHEpQiI1szxFYSJQnSW3cZRivvM8a
-         Kywyfv9Hr/WTKyE2UmxQdUdenqv6+sK5cKr6T2jh7vbi7NaMMlBciR5HVqf/VXFzCVlc
-         0Ve8994h3E5LPITpz6ADTOEi8GVfDg5mZ0moT/cxE6WKA5QqZr1ePAHEyaNm4BRjENNC
-         r8tqQC+pn06cMq/9NuVWjEuxm9Stq+eWA5ZMajMqz/94ZvtrKI/3z+vMggyJ/Wbt+rWq
-         02Sw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=vBXcswd8ncAEPHQWMKOBkFvgNFbbSO3M6nVm6JOumsk=;
-        fh=Pb1aSDy/h367CQLutcO08PeMRU2nVzMu8NzmxUxSKcM=;
-        b=NqpnM+frJc037oZGcGmjwnRoKvsD5DLqELkUQtnmdoocnRlDMH7OwLA7HGCLRv6Bw7
-         6Z5K53pXpr9Vn3efzru6Cwd8ZNpOdwa5vNQxAKLKirujhHN3ZDUZ5KpRJoprArpOz7Ou
-         icAxkw0FidBoSjmetixXbrIgWBahjhoeQxXJB15A36h06R3TsMMl/wupgcSSf3+dtcI/
-         Tf8W2L8p/MrH9rbI0RIz/EhicCCZyGNeTURkaoIZnKZSydiTzEUX8HR9QzDUSILlEPbP
-         IVbQbdo3x7szHqBB2W3TaLKqyz9eHshJhPOUZIUVQFtlIe0wa/2PvzVukbwZZScmT0YF
-         wasw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1797004492; x=1797609292; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vBXcswd8ncAEPHQWMKOBkFvgNFbbSO3M6nVm6JOumsk=;
-        b=H5XszBH1pIaE6Xl56U4HUIcoGNvtPrb8nVQckIkKqkCXL2JSc7nX1maLgZI6MCAJ2k
-         dhBnjNkCaolw72wn/O9tCfVFwPDFOD6VLaG1qeQUFFBXWxENsDjVpLsJCRRRr+Ulg7DY
-         mbkZjvc2e2UR+UGxyfiADkfn+dJHfAsRvk0GaCI5b4xQRK7LTRJwNB4Lz8zh6UXAE1il
-         h3tTveFrGSHET5dDLq53X4sKaJtxl9hoJ2kUc66R9xU0mWA0NQypw3hP07Z1ovB+evor
-         UkLjQ9HU1KC0+FKzW6jswElQbiOhPHK4jyjB82ScVA5Drh/5vCmwHHKTGrTRSwX24pxh
-         aU1A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797004492; x=1797609292;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vBXcswd8ncAEPHQWMKOBkFvgNFbbSO3M6nVm6JOumsk=;
-        b=de/QUl9lvERsWmsnyOZUrHo4sfrXwAT+ORNsL4yaQMrqGS4ecWHxMw6Ubr061ZHzrX
-         4GUCnSBqiGc0DKCf6etrmzqiH+w38aiPqX0M8cLc4gXVcrW6nvkP6Z1rXMDxLAabz0Tu
-         aHy8yqE0ShUCS4XnDPN8/6w9kZ6uMA6eNMTB3b+S3x7FE/c4e4vGMkC6yY+JKu2nBK9X
-         d8NjXutXFIjDDGksFc+unQNtuMRZBE2TPMMX0lM+nsMFFTYd4K6tWt6NaLLG6UAGMGvD
-         DyboiGRLAdZu7drqkYl/vPrmGJ5wrXU93naKZSaxv3XCftTfzX5u3UAkPGzww5yMdQ9u
-         DYNA==
-X-Forwarded-Encrypted: i=1; AL+hErFmzVmScY9unWMgRHWysYxC9dLaac2EqpBqR3vgwVGcHw6UjHmiq/0R9qwoy+FzaRR+NTJ4hPl/SHwE8zg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvkHE/8BX3zBbj/mi6QAtzCjwy/VonWtCPzchYg3OS39YSumFZ
-	o0kzAhFGsP7CWKCnNYvuGYqdrBJ4NHYAMV7BDS+8YmwYvnjwfjaxYQ4pzPBQKwzFITwrnknxbeh
-	M91GYBXtahxEK1kbLv9o1/LFisAIlXmyvp4D4viel
-X-Gm-Gg: AZFdTZeNjbE3CjmUnTfx06YYVJC34j2JQMLsHE51J8sei8Bd3UszFoSWhZL8wQzq3R1
-	6VRG+yr4qxYL9C2NgiAkj2JTXx+9wOzFtRd8rg60iueHBH7EVTIrpkyMiF5osKI04jC02LsDlxn
-	aTWsnJfVVGgAvG3FXli0jhRlwqFLobtozFHfaximsHV5SxAwPGe2jo75O91GVCfDH2XcT4M7i/+
-	1HYqNk1oD8zPNdzkmCHaqoxZnPpJU4nu1x9No5ngqr1WbEDtWuwdnLaF8DQ1NG9/IUtXPUGgLYN
-	+kwYEfbKpE800CkTXBfctxevV1CBpmhHgGdvd8DqV0+9fESb4DuwRnajN+VWmWkKXGTvLgtvZer
-	E+xsfPTmIZtdBWqPP6mt0IhQU1T4s+yVrzsvFwAsDseDO9T+L/6o1hA==
-X-Received: by 2002:a17:903:b50:b0:2cc:6018:f030 with SMTP id
- d9443c01a7336-2f47b7e70fdmr32007015ad.14.1797004492208; Fri, 11 Dec 2026
- 07:54:52 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Y43KFemm
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=cdZMd15ydVXqxpfKHJOXESmBAJ4yFBNZjDLYpcTv2VV0zY1UNOC8wO19r0Y+RSsgViO8CbX7B4bVpZNr7BrNr3eumYdzHuuSONOhO2piODQdGCZ2F7B+pr3RXbO/XZ97hI1k9yIky0ES7CF79ThsFuGBM2DZNnM+JvoSz9l+UElwbBMBtQGWhhDrtqMjZMaz6WtN7+3DsyCv8xhSYYx98HS5JYe5EMXSGHHyhk86tMwYDGdxe9OYD6ReP2wnPJSL2hvC7b6QgSGUzj0GCtymBPh71XsvCfVGzyc4XLOtf6WAP/2OSx4V7ZNl5iOZeRWBmS13USInIPw8JmudyZimiw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=90MXmobi6OvEpSVGe4NeNyW14Pyp1UYj4MuYgG6eOMc=;
+ b=x7t0DNeetuPPgtQsa605k1x+0pFhI7MHzETO4FK0q3gt0TvIUxTbnd2bL3IWE7xFq3Td2NKrLs+BmmsiVcu2uB/lJ2BfBcyf4+AvJqcl+BkfYIrRgl30zvo+M6N9S9uV7F3dFfy7LQZGbC/ihh6CncaKPMreUXeIFEdsRwnRALNRmb8jD12JQuFgXXbBYCrm6ho177bmIdHxDwAmRZPHC2C1T++OnFSkzmA8BCVFwYW/pqMLTnbPv7edHdvkCwdsS/CDOjbpxPL/b+4xuBSXVJ+P0Nf9Qaw4YufOeC2nMoamF7AgC2qTAbUhA53SjdiVYdYB2xbFYWZpaV2qxJUPCw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=90MXmobi6OvEpSVGe4NeNyW14Pyp1UYj4MuYgG6eOMc=;
+ b=Y43KFemmQ8sKRFamcuvvD1+VC2WPEu/tlpJ/oySPQhz0LJNBy7+OQhGYQvu8NY4pxnDSxowGLGebnwd31aTbTe/DpOhu/LAq6D+jMgrF3YGGV4RQrtYIrgdUA4fcQ7CIXzF+FK+v6qs4T8ZT/mnO16FzDsJigBjA16tzMYsMvjDSo6bmV9BkswwOLY58ZxwDnEsbekXS0856D9v7au518vP022lnWW9HjguiPkGn7kx2t3AV+mQvi/tBadyRmnWKegBiuJMyhhf9H1+zscHZOGViTjBF8ZKaOc5Yi1WTd1PdmnyBk/6qNmyu3vX9/m0RBomkxayN8rP+dJs+oA9X3g==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by DS5PPF23392922D.namprd12.prod.outlook.com
+ (2603:10b6:f:fc02::985) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
+ 2026 15:54:51 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.015; Fri, 11 Dec 2026
+ 15:54:50 +0000
+Date: Fri, 11 Dec 2026 11:54:49 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Nicolin Chen <nicolinc@nvidia.com>
+Cc: "Tian, Kevin" <kevin.tian@intel.com>,
+	"joro@8bytes.org" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"rafael@kernel.org" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	"aneesh.kumar@kernel.org" <aneesh.kumar@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Pranjal Shrivastava <praan@google.com>,
+	Mostafa Saleh <smostafa@google.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+	"driver-core@lists.linux.dev" <driver-core@lists.linux.dev>,
+	Sonang Patel <sonangp@nvidia.com>,
+	Ankit Agrawal <ankita@nvidia.com>,
+	"shameerali.kolothum.thodi@huawei.com" <shameerali.kolothum.thodi@huawei.com>
+Subject: Re: [PATCH v4 0/6] iommu/arm-smmu-v3: Support guest-level Realm
+ VSMMU (Part-1)
+Message-ID: <20261211155449.GE3036521@nvidia.com>
+References: <cover.1796069375.git.nicolinc@nvidia.com>
+ <CO1PR11MB48356A15CE58C0459E0EB9158C552@CO1PR11MB4835.namprd11.prod.outlook.com>
+ <20261209140113.GO139675@nvidia.com>
+ <axmpUpcg4rJB+oKJ@nvidia.com>
+ <20261209192305.GB1712763@nvidia.com>
+ <axm18tinevsK2w0f@nvidia.com>
+ <20261209202222.GD1712763@nvidia.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209202222.GD1712763@nvidia.com>
+X-ClientProxiedBy: YT4PR01CA0346.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:fc::16) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,94 +118,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261117101845.2523770-1-mic@digikod.net> <20261117101845.2523770-2-mic@digikod.net>
- <CAHC9VhR=nDNKhGs8zJb1aR+7WUXKb+vdcwKAkUxJhRFuiUkCNA@mail.gmail.com>
-In-Reply-To: <CAHC9VhR=nDNKhGs8zJb1aR+7WUXKb+vdcwKAkUxJhRFuiUkCNA@mail.gmail.com>
-From: Paul Moore <paul@paul-moore.com>
-Date: Fri, 11 Dec 2026 10:54:39 -0500
-X-Gm-Features: Aa3M54rB_kE_K3_y6EvehvWy0w_IstiAc4Myjs2YnGeI-XM7763lmFwU6JNddMA
-Message-ID: <CAHC9VhSAZakZQjppT9ki75fgzMn5RfE+WFh+jREJU28kNa+g_g@mail.gmail.com>
-Subject: Re: [PATCH v2 1/6] lsm: Add a capable_lsm hook for capabilities
- guarding an LSM's policy
-To: =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>
-Cc: Casey Schaufler <casey@schaufler-ca.com>, Georgia Garcia <georgia.garcia@canonical.com>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	James Morris <jmorris@namei.org>, John Johansen <john.johansen@canonical.com>, 
-	=?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
-	Serge Hallyn <serge@hallyn.com>, Stephen Smalley <stephen.smalley.work@gmail.com>, 
-	Christian Brauner <brauner@kernel.org>, KP Singh <kpsingh@kernel.org>, 
-	Matt Bobrowski <matt@bobrowski.net>, apparmor@lists.ubuntu.com, bpf@vger.kernel.org, 
-	kernel-team@cloudflare.com, linux-kernel@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|DS5PPF23392922D:EE_
+X-MS-Office365-Filtering-Correlation-Id: 51d0d15d-783c-4af6-3b7c-08df579f1704
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|7416014|1800799024|376014|22082099003|261022105027099003|10067099003|261026140227099003|261028144727099003|261026121527099003|56012099006|18002099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	CMKrtJg8sLSa8O2PQ/1iDz+c7DwQOFmj2qjz2ulnf1rxuJDF5+NokvIR8AiCelOsm26i7YMEd8hs91CKFkdazvMG1rFvzeO215bOczTMYApCF9HYxtHQ31jkD7CqeqgzPXSQL5iSh/sh5vcI7zk7nKW3oE6bARN0fDJBjCmlovW2RUlwqvHU4em4F6ty7URkApa5LqgGjzHUphDdlr6duqRTOWvVYhW18rdVU6eW86NuUmUtSZrF0Om5L44exm1sBZ/iGDDbp9FvncKzbvn5YDUxICJrT6erofvlJUxBF8KhkHJGI5Pir4NN3kdNRViT10zx/YJY9/3eyefQrgzqH+ECFfM+VVEnq3OnyDPebQndiwsezPF0XVgPfgXsDCfx+2IPa3EeiNVVRH8AV8L9c1ylOIktiT2kmdk1E1sR/abxlELgD5sZaxVsgr3luJWoHWbckNjMdEBJxYjNAu596wiRmfc3AtyFQl/97gkMFBpZMzkSjO2rsTAlF8/7mzLFg2M0VcjLdaJM8MSHTfZ0LU7aCU+bClBaa7qDc9tEAJ2X5jVVyrZ7HYgnqlpZHxEEGgOXcK2CldBUWMJMoaZ1h2A8/f+BtqdJbNqdXlFphJQPbr5SzzvoyA0pRXDenRANu4ogQvTYJPsUkPZw3LZjW9JR7BpHs14BYPvvxrl0p2s=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(1800799024)(376014)(22082099003)(261022105027099003)(10067099003)(261026140227099003)(261028144727099003)(261026121527099003)(56012099006)(18002099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?FH8o10r2p9nCyEiCdzOJc4hZA5sROB1YRw4OApDWigJxsv5bRFer7BjoMDxQ?=
+ =?us-ascii?Q?0NXnzV19hq0lkYhkf3OjpUAKcNb0waP0VmKLgbosAj8NvXJV7D5UTDVzTIbL?=
+ =?us-ascii?Q?Er9YIaea593Bs/oRiarvEeUv7tEKrf01dwIlFuAOP2HVjDEDdpjzQ6Ebfbrk?=
+ =?us-ascii?Q?3RUQWkhpjrO1qj1g4V5gHW8r2BRF+R83adnHYt0TYvQYpAMVC+vrih9Vp/cW?=
+ =?us-ascii?Q?sLfozwW1ynxd83AE6op8/2oVHccRzIdi1gDtlweUkUsLSGBI/mkc0iqC2RKZ?=
+ =?us-ascii?Q?erVaJC8X7GcEdVulUYAuZENIz5Ge2mJE/3Kjd/faUZVJ/HzW1ZxdtZyVtMJX?=
+ =?us-ascii?Q?RFmKo6p4pVjkSeLl5QJCXbVW5VLQISjFOuV3ZW15WvA90Jynj1gPUitY7akz?=
+ =?us-ascii?Q?xVLnvDPbRU2kgmntttLk6P3hTuZu8Ol0T36kOz/+2qzrMMk2F/pBxJd1HcM5?=
+ =?us-ascii?Q?t+fwhWZ8Awrox8ucVK3cFcoO47KyaiNdC7CDSBmHmwVnCtBiR/QNemM6XgP1?=
+ =?us-ascii?Q?03FiK7nm0Mjwn+LT5lWpfTFf4NkI5otc5pN9DoPRRo/cUenbO7sEjbfXVfLb?=
+ =?us-ascii?Q?Ji01cDN/FmpJ0foWbU4kmztb0Cc5SRff7TuiAjMJfRGS2w/MuEywZYiy5y6x?=
+ =?us-ascii?Q?EwvIGP29EIxwn1EeNwk5dLq+/6cw86Kqvem1hy72urknxaZLKxV5LDRccjcr?=
+ =?us-ascii?Q?UQuHC+RTqVj9ekT3pq5hpHMa0Heowukqi5aEwX/VP/NeoBWfg4d0MyBi15J0?=
+ =?us-ascii?Q?p8b1NEzo7zOQ+ouE7ecUq7sE/ybzVSj5zTtsvx2OzxJ6H/s+ZKjJmKlQPBob?=
+ =?us-ascii?Q?67tVcS0ZaZr7bAn8L2X6tVazh0VZgbiKHMxxL1YoUc00D1gwBJyja6IACvx5?=
+ =?us-ascii?Q?misX+Em46J6OmOd1YtA35ZMabewadf0maUqWyotbeRQrz8+9Ta89mkkRFnER?=
+ =?us-ascii?Q?yjpMZ9muo3nF1XMGta2hxQ3BTSeksV/ioGxqiOq/MbCS9dpuKAJJKB8dM+81?=
+ =?us-ascii?Q?ytpkSJrLKDMJZtL6qdR8dkYw7A96v9cRpg7TrC7H6K8rxIh/raJAUZ6TW2gb?=
+ =?us-ascii?Q?ii/NXzZym6UMYUvCet0CFt2PHVA+x9o+PpjXJPSHxQNn3aQD+EmTJ3guL7Wb?=
+ =?us-ascii?Q?XDv3Fd8Cbob/KStl3GVkDeKegKBAHvmTjgIH6qTyEHil8Qpj6bRHabb87XTo?=
+ =?us-ascii?Q?bW8rIOTrCnEx+KKcdQ4v/ybV7dlvo6vRUYZqi7v5A8yUvg+jVOfetF4ndvmx?=
+ =?us-ascii?Q?38IdmRKddpl6yA4kUb3lz98+lApJy/a8n/kg1bR99v2fU0yCXPHZaOqrlYV1?=
+ =?us-ascii?Q?krnJy/G/rZXTBOJey6iEl7CtLUuDgdL+Nfy58gBBfhAn0frGXsyHb6zLYjhj?=
+ =?us-ascii?Q?KnWM/A2fkSQrSi59FI+Ro8aW74DzUtKfceCCxppD4Pyg0OPSPzUjEqGQn/Xz?=
+ =?us-ascii?Q?JHCRXo9mBOMsehWtTBVk5fRRTgitpQOKAUFBJ5Qb3Y1B7oGVheAKeytl3V20?=
+ =?us-ascii?Q?cqwsoFLPcmvV//RdZEUzSxdS6VgB+Vf/+gJfgmHqtf8fYxD0z3qDb0qaSbOK?=
+ =?us-ascii?Q?cR40WVeqmOLRNYyaExZBoRuQbP6HecpPYo5BIsdxTBbvzjuge7fVeZZikqRE?=
+ =?us-ascii?Q?a1p/g1n8XamIW5WQsuh9O5ea5jkyDc6v5SKnnQpLbCuk668TR4ciMYIMZr2R?=
+ =?us-ascii?Q?9lcActk2lDj4fXoT42JIhdNfD82XTHbbQRLNkuOk1q/p21cb?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 51d0d15d-783c-4af6-3b7c-08df579f1704
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 15:54:50.8527
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5N8gq+1jCJUgyNjGms/xVNGnIkdrCMJsiJeiJgCE+sZe9bo+7WSDLkM8kH0S2gbf
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS5PPF23392922D
 
-On Fri, Dec 11, 2026 at 10:47=E2=80=AFAM Paul Moore <paul@paul-moore.com> w=
-rote:
-> On Tue, Nov 17, 2026 at 5:18=E2=80=AFAM Micka=C3=ABl Sala=C3=BCn <mic@dig=
-ikod.net> wrote:
-> >
-> > AppArmor, Smack and SELinux check the capabilities that guard their own
-> > policy (e.g. CAP_MAC_ADMIN, CAP_MAC_OVERRIDE, or CAP_SYS_PTRACE for
-> > Smack's ptrace rule) with cap_capable(), usually followed by their own
-> > internal check.  They use cap_capable() instead of capable() on purpose=
-:
-> > other stacked LSMs should not have to authorize these capabilities,
-> > which may mean something else for their security model.  This also hide=
-s
-> > these capability uses from LSMs that restrict capability use in general=
-:
-> > a Landlock domain that denies CAP_MAC_ADMIN does not prevent a process
-> > from managing AppArmor policy.
-> >
-> > Add security_capable_lsm() for these checks, and a capable_lsm hook tha=
-t
-> > it calls after cap_capable().  Only LSMs that implement this new hook
-> > see these checks, so LSMs that only implement the capable hook are stil=
-l
-> > not asked about another LSM's policy, and the calling LSM's own capable
-> > hook is not called.  The hook gets the LSM_ID_* of the LSM whose policy
-> > the capability guards, so that BPF LSM programs can tell these checks
-> > apart, and so that an LSM calling the helper can recognize its own
-> > checks.  Landlock implements this hook in the next commit.
-> >
-> > The new hook changes nothing for current users of the capable hook, and
-> > only adds a new BPF LSM attach point.  Calling every capable hook excep=
-t
-> > the caller's would not keep this property: BPF LSM programs attached to
-> > the capable hook would start seeing, and could deny, these checks after
-> > a kernel update, and the other MAC LSMs would be asked about another
-> > LSM's policy again.  A new CAP_OPT_* flag for these checks would have
-> > the same effect on BPF LSM programs, and would require every MAC LSM to
-> > explicitly ignore the flagged checks.
-> >
-> > Cc: Casey Schaufler <casey@schaufler-ca.com>
-> > Cc: G=C3=BCnther Noack <gnoack@google.com>
-> > Cc: John Johansen <john.johansen@canonical.com>
-> > Cc: KP Singh <kpsingh@kernel.org>
-> > Cc: Matt Bobrowski <matt@bobrowski.net>
-> > Cc: Paul Moore <paul@paul-moore.com>
-> > Cc: Serge Hallyn <serge@hallyn.com>
-> > Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-> > Signed-off-by: Micka=C3=ABl Sala=C3=BCn <mic@digikod.net>
-> > ---
-> >  include/linux/lsm_hook_defs.h |  2 ++
-> >  include/linux/security.h      |  9 +++++++
-> >  security/security.c           | 47 +++++++++++++++++++++++++++++++++++
-> >  3 files changed, 58 insertions(+)
->
-> My apologies, you had a couple of patchsets in flight with similar
-> names and when I was clearing out my review queue I mistakenly thought
-> this was superseeded by the patchset below (based solely on the name).
-> I'll try to get to this today, this weekend, or early next week.
->
-> https://lore.kernel.org/linux-security-module/20261118145217.2551053-1-mi=
-c@digikod.net
+On Wed, Dec 09, 2026 at 04:22:22PM -0400, Jason Gunthorpe wrote:
+> Interesting.. So "blocked" is sort of euphamism, it doesn't have to
+> literally be a blocked domain, any empty translation will do.
+> 
+> Like parking it on a DMA domain is fine as well, and then switching to
+> identity for the driver is OK.
 
-I'm quickly skimming the code and descriptions and I thought I would
-put this out for a quick sanity check: this patchset allows any LSM
-that registers a security_capable_lsm() to enforce policy on other
-LSMs when those LSMs call security_capable_lsm()?  Is that correct?
+I should clarify here this is fine only if there is no ATS
 
---=20
-paul-moore.com
+If the device supports ATS then we need the IOMMU to block translated
+requests fully until we bind a driver.
+
+> > -       if (!dev->driver && !group->domain && !dev->iommu->require_direct) {
+> > +       if (!dev->driver && !group->domain && !dev->iommu->require_direct &&
+> > +           !is_pci_bridge) {
+> 
+> But checking pci_bridge here definately seems like the wrong thing.
+
+And this case where some of these devices expect to use the MSI while
+the translation is controlled by vfio just don't work sanely. Once
+VFIO takes over the translation it blows away the MSI mappings.
+
+It is different from ARM and we designed this really with just x86 in
+mind.. Arguably if you set driver_managed you should loose interrupts
+on ARM too.
+
+Ugh, we probably need to do some surgary on this mechanism to create a
+way for drivers to say they won't use DMA but do use MSI. Maybe
+driver_managed_dma becomes an enum?
+
+Then we can create the exclusion ARM needs and the permission x86
+needs..
+
+Jason
