@@ -1,56 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796983842;
-	b=487VN45F39khCm/fkfg/9xnEjEYB2O+2NKQpL4IbymyvEQn1GNGPn9b9+Z/heG9EiWwW
-	 2VPbuynNEd8zTTthsT/g7gyQVT2czljUTRQiI1Wxq+CA3mO3q0RiKUIseo75P87P8oZ/s
-	 ddfMwSq4tlSZQvL5HWL8QTFDQeMFmk4uJhqWoPNM72xEm7e24NrtNynOkVzX36z1g0FU6
-	 RgJ1UFN3sVc9GaILb86wlzd4zCZQKquxP7/aRBDtMvm9DIw+dxwWFllryQk2stPy2Zvtn
-	 nEs14LQk0Yx+87SLuGypc62Xiiv+Uq+YuaENTyhmKky+QFwMlyCwZ2jUvrlvRcx7OWg==
+	t=1796983876;
+	b=fHezjU2krWdwIE5IB2NYjMRD6WwdDvDS4xP94fpjp3qYu9X0WU0nmLu0crvtTEdI2NSf
+	 ubbEDu3ICCGPAdzWqhHDIxnlZX1jFWVP/yzs1xsZywaSMXqmKk57v3oHPt6RdC/f3wIf2
+	 wNh6PJjeggygPf6gXt3sU7pZNLw26GJIqDgt7/3akNWUN4Jd293yq2zqbQ+gg3WatZJ4d
+	 qxwI3K1Mdx1UHRFtxp10O0sjc+M7H/IDCFZDpR3zMxzwF1MI5fcv3dVdAqA9BiZK6X9MR
+	 Qp5MUHx3ilX2YkDTAdJzsDNpxLqKBmEPX9TB8Ovgg+VAs2iW81cHjhbMXtRq+huziyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796983842;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=yB5DfBDR/bFgqsiJe4P8FXm1F8gcficwPX0E1xSPwSU=;
-	b=LKndJ4zCXW10Fjb5vvvKcyg1Y7pXI+RtRhO6aZ8D038WZxvFOWVg7ISgBd6P/UXI+zPM
-	 D85f7osHbE0oipqMci6nHaguXLL+OcMOpwRT82peJQH2U8A7935KYzTvlONKnFT340uff
-	 Q2RioG5qbNoSUZ0Hexag628uu3hPGpZf7Ee6SRIO370K+1Fmqa/Cfkp2d1QiXlWVaOtWf
-	 ln3B0y4Aw0zWwbWSg/kuQ462LnVaWyMy8fguNYl9ix/p7WwQ7scs5jzZmP58GkkQGtb+k
-	 WdcsrFWQKW4Cvu6Oie/bHLAVs7NwwV5YlFMRHEyDlXWkMQTBxKjQt6/G0bK5DPkSoXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796983876;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=CMXlGlvtjNHzV0ucTiubjGJJYJa9jOZsGAAwiAQ8CQM=;
+	b=2whkPiPR7tbyvfOWrH/u2DLnvRD3O3vyo72qRVHu2c/ba+kslgqrdf8lTFNee3tJ37pc
+	 uNy7MIbWko9JOvF+n0ZewU56rt/JMjye3xt4O6JiALRra6ILeTXmLpPE0utCiywS33txr
+	 AFCUyuSU/e8ZC6RW/Dxc/eg2H0zLNPSmTrfctb53QqVi+Cz/9KSKPhZl+p0EhFg73I09Y
+	 Ai9mZylt/R9PhIoC0+YBZ2njR5eoEfAsHYp0fU5aNKQan1P6BUZav8MWmwuWxzTceV7jR
+	 es0HjVdBBWz6opNbeifyLYqdrzTSqlKHQXJBMNwdrjP6mcsoYxRWDupG4TzKMJ6H+TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hynebVme;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+oyFgg8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37297606A31A;
-	Fri, 11 Dec 2026 10:10:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCD7D606A31A;
+	Fri, 11 Dec 2026 10:11:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hynebVme
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F6E01F0092B;
-	Fri, 11 Dec 2026 10:10:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+oyFgg8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 524861F0092B;
+	Fri, 11 Dec 2026 10:11:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796983842;
-	bh=yB5DfBDR/bFgqsiJe4P8FXm1F8gcficwPX0E1xSPwSU=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=hynebVmeZ9XSYhqq5npgM2m/2d+TryYkePGwHramsVRFAbwlh4Vmf3L85FCcKJDOW
-	 4oTrmHutioJpqp+qAxwG+tlcBcRwbrXGUdE7VHjyLrVG/1cMEC5ys2uebBrYHpJGV8
-	 qNOeUiO/cLzeqXIvGrjXbPNpuRRinB9InTXWdm85W842P5vlUCruYsAZn0cIgOvLTI
-	 DnpeMss597maYaDEN0gWDmEPeyZu77q4j1SEaYaR4NYcNGZLZcFIKWG9/y/2BoCT5k
-	 XUSVYODpwDQhgUGvQKiiFKLatFbQrv5NYgFfHgRgV5VdyzGTYK3TZPHXOVWj2GFTNJ
-	 n3OEKDI9UvqJA==
-From: Christian Brauner <brauner@kernel.org>
-To: almaz.alexandrovich@paragon-software.com, ntfs3@lists.linux.dev, 
- Shuai Liu <847807867@qq.com>
-Cc: christian.aurichzm@gmail.com, yun.zhou@windriver.com, 
- syzbot+5c0ed4f2974a8b100ed4@syzkaller.appspotmail.com, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <tencent_DEBEA5691557400C67C2D73D54FA91054305@qq.com>
-References: <tencent_DEBEA5691557400C67C2D73D54FA91054305@qq.com>
-Subject: Re: [PATCH v3] fs/ntfs3: fix double ni_unlock() in ntfs_readdir()
-Message-Id: <20261211-messbar-korbdeckel-ungeeignet-6e1855c69026@brauner>
-Date: Fri, 11 Dec 2026 11:10:38 +0100
+	s=k20260515; t=1796983876;
+	bh=CMXlGlvtjNHzV0ucTiubjGJJYJa9jOZsGAAwiAQ8CQM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=f+oyFgg8EXxyAn7BEx6GnxCuczqAmOY4QNFwv0jENUW6U2SKDsbzdzZpdIiOFUoye
+	 /AJAif84hWC4/jgazUqX6R8vldzSGJrMXk40Ei6nSvc65b1sWV61F1q8ZYD1+7AJmV
+	 yKsNDneFWhJdrKhEGHAX2BxQJKfKLuNoqT0b2zjVyHLUmlEWyw1HOdnC6GzcrA42Ft
+	 YMFeokNHbdTsDVwhJOjHmNduDA4f8PFOcYqWbcSqcOGBnhIy1zFfMF0gkkfTuGDiFp
+	 kaX2X9LKCLDwG6tLSyIG+kGy/Lc7A+oVquTpC19dMTbOHlvA5mdY3Tmb726VD5nBwE
+	 /yQeaQIXnaguQ==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xbxas-0000000A3Q8-1sX8;
+	Fri, 11 Dec 2026 10:11:14 +0000
+Date: Fri, 11 Dec 2026 10:11:14 +0000
+Message-ID: <86pkv8uny5.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Zenghui Yu <yuzenghui@huawei.com>
+Cc: <linux-arm-kernel@lists.infradead.org>,
+	<kvmarm@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>,
+	<lpieralisi@kernel.org>,
+	<tglx@kernel.org>,
+	<radu@rendec.net>,
+	<sascha.bischoff@arm.com>,
+	<oupton@kernel.org>,
+	<fuad.tabba@linux.dev>,
+	<joey.gouly@arm.com>,
+	<seiden@linux.ibm.com>,
+	<suzuki.poulose@arm.com>,
+	<wangzhigang17@huawei.com>
+Subject: Re: [PATCH v4 0/2] irqchip/gic-v5: Replace the dead linear IST ID cap with a build-time check
+In-Reply-To: <20261211040141.213-1-yuzenghui@huawei.com>
+References: <20261211040141.213-1-yuzenghui@huawei.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,37 +78,41 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-79e7b
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: yuzenghui@huawei.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, lpieralisi@kernel.org, tglx@kernel.org, radu@rendec.net, sascha.bischoff@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, wangzhigang17@huawei.com
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Thu, 03 Dec 2026 23:45:01 +0800, Shuai Liu wrote:
-> ntfs_readdir() drops ni_lock before each ntfs_read_hdr() call and jumps
-> to out if the call returns non-zero. As posted, the patch that became
-> commit 7a5aa6c45072 ("ntfs3: release ni_lock before dir_emit in
-> ntfs_readdir to fix deadlocks") used out as the label after ni_unlock().
-> It was applied on top of commit fb058ccff579 ("fs/ntfs3: take ni_lock()
-> once in ntfs_readdir()"), which renamed out_unlock to out, so these
-> jumps now unlock a lock that is no longer held.
+On Fri, 11 Dec 2026 04:01:39 +0000,
+Zenghui Yu <yuzenghui@huawei.com> wrote:
 > 
-> [...]
+> The linear IST size cap in gicv5_irs_init_ist_linear() is dead code: the
+> table is at most 256KB, well below KMALLOC_MAX_SIZE. Remove the cap and
+> enforce the maximum possible size at build time instead. Patch #1 moves the
+> ISTE/IST size helpers to the shared header so the driver can use them.
+> 
+> * From v3 [1]:
+>   - fix a comment typo
+>   - make the comment generic
+>   - (hopefully) this is the final version
+> 
+> [1] https://lore.kernel.org/20261208130904.643-1-yuzenghui@huawei.com
+> 
+> Zenghui Yu (2):
+>   irqchip/gic-v5: Move the ISTE/IST size helpers to the shared header
+>   irqchip/gic-v5: Replace the dead linear IST ID cap with a build-time
+>     check
+> 
+>  arch/arm64/kvm/vgic/vgic-v5-tables.c |  4 ---
+>  drivers/irqchip/irq-gic-v5-irs.c     | 39 +++++++++++++---------------
+>  include/linux/irqchip/arm-gic-v5.h   |  5 ++++
+>  3 files changed, 23 insertions(+), 25 deletions(-)
 
-Applied to the vfs.fixes branch of the vfs/vfs.git tree.
-Patches in the vfs.fixes branch should appear in linux-next soon.
+Reviewed-by: Marc Zyngier <maz@kernel.org>
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
+	M.
 
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs.fixes
-
-[1/1] fs/ntfs3: fix double ni_unlock() in ntfs_readdir()
-      https://git.kernel.org/vfs/vfs/c/a373eab19c7c
-
+-- 
+Without deviation from the norm, progress is not possible.
