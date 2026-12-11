@@ -1,196 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=210.61.82.184
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796981630;
-	b=Tn+g6LbFNQVgrMF1Bzq1s3+mLR+YKiup8JteO/R1jGPpAdtG9jDYoYwvXz5A1j2pyOKH
-	 GlaCAbK8j/ZxlzHvtfKf3ZWhAp5hJjtTc10yj79CFkGoH0RoF/BQ/T2dVTDslEo0e6nlw
-	 qbfmrQvAfTX9wctPeKT8qaIQG7BLAs5T+sB5eMef1kErYN7we5uEQ8/87zHtA0f73vOuy
-	 x1CQSmm1cz0PVinmzOCux+VAeDmleaZssX4hqJNNuT71WHTM04WxFyaPeDCdW0Yy2bugq
-	 0wM71F2vYDaWdC8gXP62QDg+1BVnpnGQSseB0Bo2FKHa7IMnxfxrhL6fmwA9ruMZzig==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981630;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 user-agent:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ld-processed:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-MTK;
-	bh=26k8yaCg8vsAhFP/JgC9YXjdcFfuUBWkzF3k0VOuGB8=;
-	b=tDLpYkye8TWrfvQ78xB/MgXdsSMNYwVIiyoEJjl5w5M0KkZvfQ5PcwqcPAAn0Cn8WXOP
-	 klaWECC+UuWDxmXXTfVFQEp+3QPsPgIpdN24s6VgiOoUd4R88fgtVL1OR7VFINqVZ/w+4
-	 G0C3RjpGh8T3uvSTjwSUKSvdSowCLhCdkJ6bZ7W4ijnvKq0v1HaHx14f22npLRnN3RamK
-	 wjnCsY+S4NLsMqY3BYPPrMFCnTXyipCI/kXIQFl7Lv1GPvstGScd/p+o5v5anoyzNiCmU
-	 vHFhqbnc7Eg1sm6DFUeMsReCurN+Zf09qCTyPriZsVQUwVIN7IeEcEohzEyk/qoSP4g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=h1cFoC7F;
-	dkim=pass header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=jAKzRnYV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796981676;
+	b=ngt7n1PwSPdlci6G3OwJqQ6eN1pTkjnvy75nLRK6+uO6PIycnAwKWc/yI/9XGtXz6UZv
+	 xJhr9kEUO8IQP8QOtjlpZnwz0H/CaRw20pHd47E/4x3fzg+ZgFOJzWmPF0lLzfMxp/iOL
+	 zg32KsCbVRz7b07RxfxrP4LMYb+TmiM7I4qTvpssWuv/qoCR8dFKYjnikWlNqdEP782aL
+	 NWbaUuJNLaYuCRQL5tHwdDuedjS2g4eOBAW36YqvTTicdlGTLksVqiEOKr6d5onEg24i3
+	 IFh/t5ouqZcbkGerm1eac9twMvTYsHZsLbRJF6XRKPLmA291YcH0ZV8bZnOhKT9fUsw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981676;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=s155imQXPK9jLKvdrTJPpYV8h15tomzRyTXS8gbWuTE=;
+	b=WHt+C6h7+EMBINMsk1A+ZBP+Oxh8BP1AnAjllRlltohpVNDUNC6yxEZ6FrILfehGfolm
+	 91bb0zIVonnRKWku8xsXBu+Ghya1Ak0J1Nuj+65CvA06mIkeRfuOEz5QaWh0Nt6VSiRcO
+	 lFiqVOCyGJH85b4GhZN2ahHTscnVDRYy63Tg77C7TbdnE1ppVAIAmwtV2EVfyHKiWrrO9
+	 go7RR7Y9AZKP3F0HgRioTO/FhIgfD/8R468sF66SGsJ8emLW2PrfHBMbXZLAGdH35SebD
+	 3EKPGPSbgeTofjnk53sH039Eq9V6XJPl1dOOt4I8KtYIZu9KZGivu1iF+SvrRDI0Owg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=U7NhzwTE;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 646CC606A327;
-	Fri, 11 Dec 2026 09:33:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 646CC606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A363606A31A;
+	Fri, 11 Dec 2026 09:34:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A363606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=h1cFoC7F;
-	dkim=pass (1024-bit key, unprotected) header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=jAKzRnYV
-X-UUID: f65c5b32f54511f1a7aecdb2598be72c-20261211
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=MIME-Version:Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:Message-ID:Date:Subject:CC:To:From; bh=26k8yaCg8vsAhFP/JgC9YXjdcFfuUBWkzF3k0VOuGB8=;
-	b=h1cFoC7Fj8Qwy7bs6+3xCa+UUV5v/F7pwUhL1R2NdeSiflpG6qwku5zawFdtmmylcuDXiQhmZEGsHZEvL7Cib4DPIWaqReEgwwriM/0N/0xzHK+hcP8tY3fYiTkX0Q935yl4Q2kLYgWL2KVedLFz1MpBNk04LZygHyyM0Z+wU1I=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:b16ff3b6-0b07-49cc-a130-43e215c68f25,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:1452accc-f14d-4915-b97a-72e083d17f88,B
-	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|136|836|865|888|898,TC
-	:-5,Content:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk
-	:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,
-	BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: f65c5b32f54511f1a7aecdb2598be72c-20261211
-Received: from mtkmbs13n2.mediatek.inc [(172.21.101.108)] by mailgw02.mediatek.com
-	(envelope-from <ck.hu@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1982967395; Fri, 11 Dec 2026 17:33:45 +0800
-Received: from mtkmbs10n2.mediatek.inc (172.21.101.183) by
- mtkmbs11n2.mediatek.inc (172.21.101.187) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 11 Dec 2026 17:33:44 +0800
-Received: from SG2PR04CU009.outbound.protection.outlook.com (172.21.101.237)
- by mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Fri, 11 Dec 2026 17:33:44 +0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=N7keYWF6lwMsCz5Fv3yocl93/zRbK593DavTD8q/NvEI72WZm7flFzvAu3fuYlSsyqswFj1yhl3C8hWlaAE5zOJybTmJxxfh/Q2Ehgc0xUeJcnsUcMl9h8GpwfKIA/reKGvdVliChcBY0Lkr4V/IByf2M+fly1tDFRzpNm7nozyhCOsobDabjAGaDT4UeHyItV5id35R/OaE9rT15S9WIlALFCwyH8Dh2WJmDC2zFHR6rMzgFFZmSKF1VU6YeXrRjoUfeLUCUiZVyh/CEB2KwckiB7MzAIUxSjs3rm0V9MskerrMj79XWvsCUU/LH5V+kVkGi2G6RnnsHQdJYhpHvw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=26k8yaCg8vsAhFP/JgC9YXjdcFfuUBWkzF3k0VOuGB8=;
- b=mgs3gSCyqM+qP8S8mdQbH16+o0CjQzVfgxrxtzLT4qG5tCj8x9DC1Dt8IITaCunzlp7+sDCUAzX7MBLqbR9espmoWLb/UZm/KusM51Lhifmzt4pHlOkVCaBasIVe0gKdxV+AmSQCz18C3/xOZEo0S+x9WOn/38hW+fyCqL8sdcrQpf+VCcqN7wD6APGJVj434lY7JUSs3WsXX9u+9vpMGtivsQqYr37arZYq95HtS1bYynLQ6IGsh/Whi7Wqng5/JA1eZ0eLNfXuLddBe7iSt8fdVQbqUixDC0kggcNrzGRffI9IG8Z0vkSsv2wHCCDQsemJ17SbODottcGu9ZW7Vg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=mediatek.com; dmarc=pass action=none header.from=mediatek.com;
- dkim=pass header.d=mediatek.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=mediateko365.onmicrosoft.com; s=selector2-mediateko365-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=26k8yaCg8vsAhFP/JgC9YXjdcFfuUBWkzF3k0VOuGB8=;
- b=jAKzRnYVu66iifOBSdUDwwLoZDBzb02GRysxXa3mTy6nFwsnPtv036lXh7gGDwt47zAuB56S04gJ6pnsb4uI5AXF31l41pk0oi1GAj8LYmrndd3OCA1MXt5WPMHiobgVLCtAd/UKPAysPW53uXN1ByRqH38Ix9MiVSeDpPu/p6o=
-Received: from KUYPR03MB9902.apcprd03.prod.outlook.com (2603:1096:d10:91::20)
- by SEYPR03MB6649.apcprd03.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 09:33:35 +0000
-Received: from KUYPR03MB9902.apcprd03.prod.outlook.com
- ([fe80::9598:2e59:20dd:960b]) by KUYPR03MB9902.apcprd03.prod.outlook.com
- ([fe80::9598:2e59:20dd:960b%3]) with mapi id 15.21.0709.009; Fri, 11 Dec 2026
- 09:33:35 +0000
-From: =?utf-8?B?Q0sgSHUgKOiDoeS/iuWFiSk=?= <ck.hu@mediatek.com>
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	"chunkuang.hu@kernel.org" <chunkuang.hu@kernel.org>
-CC: "robh@kernel.org" <robh@kernel.org>, "tzimmermann@suse.de"
-	<tzimmermann@suse.de>, "simona@ffwll.ch" <simona@ffwll.ch>,
-	"mripard@kernel.org" <mripard@kernel.org>, "kernel@collabora.com"
-	<kernel@collabora.com>, "linux-mediatek@lists.infradead.org"
-	<linux-mediatek@lists.infradead.org>, "maarten.lankhorst@linux.intel.com"
-	<maarten.lankhorst@linux.intel.com>, "dri-devel@lists.freedesktop.org"
-	<dri-devel@lists.freedesktop.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "p.zabel@pengutronix.de"
-	<p.zabel@pengutronix.de>, "airlied@gmail.com" <airlied@gmail.com>,
-	=?utf-8?B?SnVzdGluIFllaCAo6JGJ6Iux6IyCKQ==?= <Justin.Yeh@mediatek.com>,
-	"matthias.bgg@gmail.com" <matthias.bgg@gmail.com>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>,
-	=?utf-8?B?SmFzb24tSkggTGluICjmnpfnnb/npaUp?= <Jason-JH.Lin@mediatek.com>
-Subject: Re: [PATCH v2 40/46] drm/mediatek: Support registering disp
- controller device subnodes
-Thread-Topic: [PATCH v2 40/46] drm/mediatek: Support registering disp
- controller device subnodes
-Thread-Index: AQHdE4ZmA3ubvBxfyUyQNYNs3Hyh8rdYflUA
-Date: Fri, 11 Dec 2026 09:33:35 +0000
-Message-ID: <3530c4dcee2bd48bf5fa6c1f1644644a396b6342.camel@mediatek.com>
-References: <20260714114414.184512-1-angelogioacchino.delregno@collabora.com>
-	 <20260714114414.184512-41-angelogioacchino.delregno@collabora.com>
-In-Reply-To: <20260714114414.184512-41-angelogioacchino.delregno@collabora.com>
-Accept-Language: zh-TW, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-user-agent: Evolution 3.52.3-0ubuntu1.1 
-x-ms-traffictypediagnostic: KUYPR03MB9902:EE_|SEYPR03MB6649:EE_
-x-ms-publictraffictype: Email
-client-request-id: df2e0b24-3526-482a-8d71-b9f61661d7ea
-request-id: c70f5b50-cb11-4c97-0807-08df5769d44d
-x-ld-processed: a7687ede-7a6b-4ef6-bace-642f677fbe31,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|42112799006|366016|1800799024|7416014|376014|5023799004|11063799006|18002099003|56012099006|4143699003|22082099003|261028144727099003|261022105027099003|261021123027099003|261021121427099003|261026140227099003|261102123227099003|10067099003|261009223027099003;
-x-microsoft-antispam-message-info: +mrRTyj6SmRDD/lZklanHc95U3yCJ3neoGSLsVGasVnsA+qHZdoD8VN8FcrbKQ3ugSQdwzjGiva8/JiqvKxr/JYGKvuDcF+TZN5tcCe27uKCtQsWwksWBo753TLqVsuB+B7qnXj3lMRaPGNkxI5u9bCBMf7ek1SGiXp4nAjx7gWNI2w1d3Acka+SQWKO6u5OQNAYzPWBy/7oRMLWRsyCDRtSghW169luGxqh63tLbUrmx9glfwQsrZJZZxOBVuaCpTao7VOW0moQ4tE8W2IHPUgz2lY+82sh3lFihSaKlKvCpPCcWZvjRafCL+P4jrETTfiVg3A0o8wVMjwH/X1Rq8izuhivvVPb4xXL+fn1V7uT9IahHb8tTd7M5wgTdORPxAwNIaPMXJujvM9ohUsrvLxTzxZYrT5Cd9GdKsiPDpeb3AIpbffzieNElvcNRHoJMFtwG7sEck7cnrnXeHAohEHeyoeQGBD+QteSekFshGPuDt/kW0aHE4Vy5nUsCZQJJddt4E+46MK+03jE1lk+Vqo1J4z9defqVWGr1/awqCbQOthhIY5tDnxwWg7Wuo8NakBS+fZkBpq5r7AZcWcX11Vr1kPSFCg/Zn3kYPkCMoDuPOx5s76ra6JQL8i3YK487uw6G9Mwj0ztMVbS1u3AdQPbW+rCMQc/tHAMR92DIAg=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(42112799006)(366016)(1800799024)(7416014)(376014)(5023799004)(11063799006)(18002099003)(56012099006)(4143699003)(22082099003)(261028144727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261026140227099003)(261102123227099003)(10067099003)(261009223027099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?c0hFMGdSQTN1d2lTS1JoMEtjWTN4UTd3UGhpb1NIUXVta0tuRUJSS3dFR2lI?=
- =?utf-8?B?cEZyekJUeURYQW1xNUJiS1V3TERMbWNkb3ZaajBXUVdSYWRYam1SN01RUGEx?=
- =?utf-8?B?cFZuNUxTMXUxNGcwVWF0NzZiRzZzYmdPNFBvR1MzNHBwL2NJTkRNWUlzS0xs?=
- =?utf-8?B?WFdmM2wyZ3FacXExYkdNT2xOeFZ2OWUvdkVNUCtFQTA5eXQ4MEJ1ZGRObUJz?=
- =?utf-8?B?bUsyQjlaT2doajFLQXk5cDFPbFhiWGcxbHllMmk2VmhWVG9UVTM4S1c5T1Ra?=
- =?utf-8?B?OExCNjkranNoVG9zMEpTQklaUEg1L3VpR1VSdWZkQVk4eTcxTnBiOHhmRStM?=
- =?utf-8?B?UXpOTkxrMEdXNXQxZlhsTkVFMDVxOUZlK09EbjRQTHVkN29uRlgrS2pwOWlN?=
- =?utf-8?B?MU1rb2pJcGpIMWhYUzNEU3lmUmRwVldRbWpWS1d6bTdndjE2SDR3aTNPaXJE?=
- =?utf-8?B?a01PeGZMTVJ1YnN5QmM4NEJXeWpQOEJwNnBtRW0vc3g4NFU1ZjRySmxSQUs2?=
- =?utf-8?B?dDJkaWdyNWVGeC9MMW8rVEhYT0hRV1MyS2hFR2pxdmxYODBwbStxUnBLMExN?=
- =?utf-8?B?TW1OQkY5ZDliUlZvcXZjTkxFK1JzREhxbE5icnd0L0pxU1FMSXZwUVkzcWNu?=
- =?utf-8?B?MmNJdVNHa3VjQlkycG5VVTU3YUtrNDNBZEI2Z3JRTW93cndIcVErOTdnL3Za?=
- =?utf-8?B?Yks4QnRleW1KZGJpMHFEU2VsUytWVFBuNjhLL0xWZHpZYWVpenJZVzg5eVJU?=
- =?utf-8?B?aEpGaVlsSFRHZ0tBWS9GU2tnY2JNMlI4QVBWbU5ndkJBS0NtaG1rTFQ0b3R3?=
- =?utf-8?B?OG9kN01ZWEpuQUtSdG9iSjB6T3lGMlR3WVdMaWxMNnAvMXdRd2RwVjFvck0y?=
- =?utf-8?B?VUlKOWwvSVp5bDREY0pHNWFmY0VQcXF2RmZuSy9Rd1VLRk5WWHhWNVZWbEJj?=
- =?utf-8?B?Vk9wRWs0Z3VtM3F4eUtiWlhwK1Nta1RiUFhhcVlBWm9mT2pZVmF6eEpFcWxl?=
- =?utf-8?B?NEpDSEJZUGdOdEJLRWNqejBKZ3pNS3dBQ1hXMm9Bb1d1OE1Zd1pmOFlrWHZp?=
- =?utf-8?B?Q2gvRFEvWW00cFloS2s4aCtIemxwdzFhVktFOGs3SWluYkJOSHBnNnluU3ZW?=
- =?utf-8?B?azdtYjNIQlVjZWZQUmxXR2FSRnpOaDVGNHd6dmUyK1h2cVRSWGJnSUhvc3V5?=
- =?utf-8?B?RXpMaGtnWG56RDVxWVp2VGFrN3ZMRmNQeEwxNDJzZG03RFRwK3lldHNPcmg1?=
- =?utf-8?B?NmloTDN2dGMxRnRzT2piTjZadFV0Q3B6RmRjbkNUd3FscnZTa3dnSFh5NnJX?=
- =?utf-8?B?K2sySHVVOTdISHJ0dmptWXgrVU5FU1o2TXpxR0ttdm15Ti9SQUdJcjNDeVNM?=
- =?utf-8?B?Wk1JK0Q2UmZ6OHJlTFZTVk5VOXZLTklLZ2NFRnl4bXMyelBVWlRMbDZmdDNL?=
- =?utf-8?B?dWhKbWFTYW5ZODFuZ1ViRGo4ai9JQm16YlRjV1RmMUZOREU5K1pnQytiRjA1?=
- =?utf-8?B?SmROY25ubXhKbGJRd20yR2F1bjZHektJYnZyUFFvQy9zbStEYnptR3o5MWpS?=
- =?utf-8?B?anVtS3U0RUZET1dkMUd3SHBPUlJpY0tpa1BYWGR2RmtEckhCR0xIcHE3Z21k?=
- =?utf-8?B?VmhKUUg4TGI0cnVQc0V4Z3ZkTHB4L0JtSEF3R3VwekdNeXg0dExyR0EwcXBl?=
- =?utf-8?B?eGJDMGhIN1BkU3VpMUFvNVdaUDJIVGlseTZkVWF4aTNFQjZuR0xlTXFpZ3Iv?=
- =?utf-8?B?QzdQeGplRW5rU3NFRnkyaUxkcENaOUx2azdLcTdoRXNPaVZyRS9DOFVKZ1By?=
- =?utf-8?B?NHBBaVBFQ2FwRTM4UU1PMGgxYVB6WTlDS2hxZGxmUHd3THJlYnJHOWJTS3FI?=
- =?utf-8?B?eDliZkNzOGtGQzl3UTVtNXczQ0lTMTBFekZoTW9JY2hCTUdXTVJBYUxNa1hU?=
- =?utf-8?B?ektmTUxVQTBLQXFmNzJGVFVhV0lQRmdTTG9za1c3NkxBRklWWG92ZFgwdU5V?=
- =?utf-8?B?S3VzMTZyZUZGNy9LY1NxRTl4WFlwK0ZFZkdhd3VObG1VeGVPWk0vYnlYUFpX?=
- =?utf-8?B?Rzk5VksxNng3aTVyMEh6VTdiN0c0TXVTQkdwd3NBV2ZDMHMvV0JmbXpVUGRu?=
- =?utf-8?B?SDRuN1NYeEd1cW9nZyt0NVJselF4NnVXeXZ5cml1TU56VkQrQ0VHTWY4OVlY?=
- =?utf-8?B?bkNlR1N0VXRTbmNWM1k2Q01SUFpLZXBOeFlYYWpzd1VMNElsS0E2UVY4TWRH?=
- =?utf-8?B?K0hTSTRzblpidEFZUGdCN3ZhMldwYk5zTDBPdlZZNEFQR0UzUGtjbXFrdzlh?=
- =?utf-8?B?akdwbk5taDVRRkZ0MDk0bHNIcUw4OVE3dkc1aXMxSDFpcU12blR1QT09?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <03F1F66865979F41B653775F54A4F79D@apcprd03.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=U7NhzwTE
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7096fd334;
+	Fri, 11 Dec 2026 17:34:32 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net] e100: create the command block pool before register_netdev()
+Date: Fri, 11 Dec 2026 17:34:30 +0800
+Message-ID: <20261211093430.605277-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -200,48 +56,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: LNAyA4UXZhfakO5JJTlHCD6bUmfMoUjHP5rKXpW3GAb367BRxh5oqMy+a2G8x/piNes9hI+JayXehQMf+vDjaf9rVTPIVA0xI7PGI6T4qTOF7pGKLg1ePDkjoG0P8rf/RiS9G3PkmaxFDcfvoncLun/dp+Fm9EI70wnIZtToPMjwW1kEkJFpw9utXXeW56IsDTmyMEAvl/4KIrnMvBS8Qkbfw35uCX8lx0WwX27M8dZ8iEQsZNjeOXVZvgitwIvYwAWwEEeo/BZ+bQJoiunxmaRNAx6peE6nh9UeTfYyQ3dCUEpFcA2EjSr2im0cDa0x8k3rH5bR3Hjw6Lma7v3CLA==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: KUYPR03MB9902.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c70f5b50-cb11-4c97-0807-08df5769d44d
-X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 09:33:35.4383
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: a7687ede-7a6b-4ef6-bace-642f677fbe31
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 6sKO0N9cpWl9ypz0/IXEizu/8Jbvpc3+78liOFKAHr8B+GpnIBoTocTnl2Qsm0bKMnHeHnEZBrD61XlOgWIE3w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEYPR03MB6649
-X-MTK: N
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26474488003a1kunm08ba54fdd1777
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTxkeVh1LQk0dSUsYTUwYQ1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=U7NhzwTE4tm5NjeknweLkM+nMTTtfR8y7aHe5yGXU2SvT5MJaP3vnO9PE5+dfr27OuJ1LAFZLrKYX44L4PGlO/DTy0vqrs51RHPPhaP07lfDbn+LE9md537GXDQ6C3VTojpy8ISHzxdqTZ+4YtJh1cDQUhMB97SlFrPPOyO78Dw=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=s155imQXPK9jLKvdrTJPpYV8h15tomzRyTXS8gbWuTE=;
+	h=date:mime-version:subject:message-id:from;
 
-T24gVHVlLCAyMDI2LTA3LTE0IGF0IDEzOjQ0ICswMjAwLCBBbmdlbG9HaW9hY2NoaW5vIERlbCBS
-ZWdubyB3cm90ZToNCj4gSW4gb3JkZXIgdG8gaGF2ZSBhIGNvcnJlY3QgZGVzY3JpcHRpb24gb2Yg
-dGhlIGhhcmR3YXJlIGluIHRoZSBTb0MNCj4gZGV2aWNldHJlZSwgbG9vayBmb3IgRGlzcGxheSBD
-b250cm9sbGVyIFN1YnN5c3RlbSBzdWItY29tcG9uZW50cw0KPiBkZWNsYXJlZCBhcyBzdWJub2Rl
-cyBvZiB0aGUgZGlzcGxheSBjb250cm9sbGVyIGl0c2VsZjsgdG8gcmV0YWluDQo+IGNvbXBhdGli
-aWxpdHkgd2l0aCB0aGUgb2xkZXIgZGV2aWNldHJlZXMsIGFsc28ga2VlcCBsb29raW5nIGZvcg0K
-PiBzdWItY29tcG9uZW50cyBpbiB0aGUgbWFpbiAvc29jIG5vZGUgbGlrZSBiZWZvcmUuDQo+IA0K
-PiBTaWduZWQtb2ZmLWJ5OiBBbmdlbG9HaW9hY2NoaW5vIERlbCBSZWdubyA8YW5nZWxvZ2lvYWNj
-aGluby5kZWxyZWdub0Bjb2xsYWJvcmEuY29tPg0KPiAtLS0NCg0KW3NuaXBdDQoNCj4gKwlmb3Jf
-ZWFjaF9jaGlsZF9vZl9ub2RlKHBoYW5kbGUsIG5vZGUpIHsNCj4gKwkJcmV0ID0gbXRrX2RybV9y
-ZWdpc3Rlcl9zaWJsaW5nKGRldiwgcHJpdmF0ZSwgbm9kZSwgJm1hdGNoKTsNCj4gKwkJaWYgKHJl
-dCAmJiByZXQgIT0gLUVBR0FJTikNCj4gKwkJCWdvdG8gZXJyX25vZGU7DQo+ICsJfQ0KPiAgDQo+
-IC0JCQkJaWYgKHJldCkgew0KPiAtCQkJCQlvZl9ub2RlX3B1dChub2RlKTsNCj4gLQkJCQkJZ290
-byBlcnJfbm9kZTsNCj4gLQkJCQl9DQo+IC0JCQl9DQo+IC0JCX0gZWxzZSB7DQo+IC0JCQlyZXQg
-PSBtdGtfZGRwX2NvbXBfaW5pdChkZXYsIG5vZGUsICZwcml2YXRlLT5obGlzdCwNCj4gLQkJCQkJ
-CXByaXZhdGUtPmRhdGEtPm1tc3lzX2lkLA0KPiAtCQkJCQkJY29tcF90eXBlLCBjb21wX2luc3Rf
-aWQpOw0KPiAtCQkJaWYgKHJldCkgew0KPiAtCQkJCW9mX25vZGVfcHV0KG5vZGUpOw0KPiAtCQkJ
-CWdvdG8gZXJyX25vZGU7DQo+IC0JCQl9DQo+IC0JCX0NCj4gKwkvKg0KPiArCSAqIEFmdGVyIHRo
-ZSBwcmV2aW91cyBsb29wLCBpdCBpcyBleHBlY3RlZCB0byBoYXZlIGFsbCBvZiB0aGUgZGlzcGxh
-eQ0KPiArCSAqIGNvbnRyb2xsZXIgc2libGluZyBmdW5jdGlvbiBibG9ja3MgcmVnaXN0ZXJlZCBh
-bmQgYWRkZWQgdG8gdGhlIGxpc3QuDQo+ICsJICoNCj4gKwkgKiBJZiBub3RoaW5nIGdvdCByZWdp
-c3RlcmVkIHRoaXMgaXMgYSBsZWdhY3kgZGV2aWNldHJlZSB3aXRoIERJU1ANCj4gKwkgKiBzaWJs
-aW5ncyBsb2NhdGVkIHVuZGVyIHRoZSAvc29jIG5vZGUgaW5zdGVhZCBvZiBiZWluZyBjaGlsZHJl
-biBvZg0KPiArCSAqIHRoZSBtYWluIERpc3BsYXkgQ29udHJvbGxlciBub2RlLg0KPiArCSAqLw0K
-DQpGb3IgbmV3IGRldmljZXRyZWUsIGFkZCBjaGVja2luZyB0byBwcmV2ZW50IHRoZSBsZWdhY3kg
-c2VhcmNoLg0KDQpSZWdhcmRzLA0KQ0sNCg0KPiArCWZvcl9lYWNoX2NoaWxkX29mX25vZGUocGhh
-bmRsZS0+cGFyZW50LCBub2RlKSB7DQo+ICsJCXJldCA9IG10a19kcm1fcmVnaXN0ZXJfc2libGlu
-ZyhkZXYsIHByaXZhdGUsIG5vZGUsICZtYXRjaCk7DQo+ICsJCWlmIChyZXQgJiYgcmV0ICE9IC1F
-QUdBSU4pDQo+ICsJCQlnb3RvIGVycl9ub2RlOw0KPiAgCX0NCj4gIA0KPiAgCWlmICghcHJpdmF0
-ZS0+bXV0ZXhfbm9kZSkgew0KPiAgCQlkZXZfZXJyKGRldiwgIkZhaWxlZCB0byBmaW5kIGRpc3At
-bXV0ZXggbm9kZVxuIik7DQo+IC0JCXJldCA9IC1FTk9ERVY7DQo+IC0JCWdvdG8gZXJyX25vZGU7
-DQo+ICsJCXJldHVybiAtRU5PREVWOw0KPiAgCX0NCj4gIA0KPiAgDQoNCg==
+e100_probe() registers the net device and creates nic->cbs_pool with
+dma_pool_create() afterwards.  register_netdev() publishes the device in
+sysfs and releases RTNL before it returns, so the interface can be brought
+up while probe() is still between those two calls.
+
+e100_open() then runs e100_up() -> e100_alloc_cbs(), which passes the
+still-NULL nic->cbs_pool to dma_pool_zalloc().  dma_pool_alloc() takes
+pool->lock without checking the pointer, so enabling the interface in that
+window dereferences a NULL pointer.
+
+Found by a static analysis of probe() ordering in network drivers.
+
+Create the pool before registering the device.  If registration fails,
+destroy the pool instead of unregistering a device that was never
+registered.
+
+The crash seen when the device is brought up during the window:
+
+ Oops: general protection fault, probably for non-canonical address
+ 0xdffffc0000000005: 0000 [#1] SMP KASAN NOPTI
+ KASAN: null-ptr-deref in range [0x0000000000000028-0x000000000000002f]
+ RIP: 0010:kasan_byte_accessible+0x15/0x30
+ Call Trace:
+  <TASK>
+  dma_pool_alloc+0x66/0x400
+  e100_alloc_cbs+0xe6/0x260
+  e100_up.part.0+0x17/0x1e0
+  e100_open+0x50/0x90
+  __dev_open+0x231/0x460
+  __dev_change_flags+0x2e9/0x390
+  flags_store+0x11e/0x150
+  </TASK>
+
+Fixes: 98468efddb10 ("e100: Use pci pool to work around GFP_ATOMIC order 5 memory allocation failure")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Tested on a Linux 7.3 debug kernel (KASAN and LOCKDEP enabled) with QEMU's
+i82557b NIC: rebinding the device while the register_netdev() return path is
+delayed with kprobe_widen and then writing IFF_UP through the sysfs flags file
+produced "Oops: general protection fault, probably for non-canonical address
+0xdffffc0000000005" and "KASAN: null-ptr-deref in range
+[0x0000000000000028-0x000000000000002f]" with dma_pool_alloc, e100_alloc_cbs,
+e100_up and e100_open in the call trace, in 3/3 runs.  The report is raised by
+the KASAN check on spin_lock(&pool->lock) at RIP kasan_byte_accessible.
+e100 is built into that kernel, so the patched module could not be loaded to
+rerun the trigger; the changed file builds with W=1 and default flags without
+new warnings and checkpatch --strict is clean.
+ drivers/net/ethernet/intel/e100.c | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/net/ethernet/intel/e100.c b/drivers/net/ethernet/intel/e100.c
+index 29960762e64a..27232358e65e 100644
+--- a/drivers/net/ethernet/intel/e100.c
++++ b/drivers/net/ethernet/intel/e100.c
+@@ -2945,10 +2945,6 @@ static int e100_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	pci_pme_active(pdev, false);
+ 
+ 	strcpy(netdev->name, "eth%d");
+-	if ((err = register_netdev(netdev))) {
+-		netif_err(nic, probe, nic->netdev, "Cannot register net device, aborting\n");
+-		goto err_out_free;
+-	}
+ 	nic->cbs_pool = dma_pool_create(netdev->name,
+ 			   &nic->pdev->dev,
+ 			   nic->params.cbs.max * sizeof(struct cb),
+@@ -2957,6 +2953,11 @@ static int e100_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	if (!nic->cbs_pool) {
+ 		netif_err(nic, probe, nic->netdev, "Cannot create DMA pool, aborting\n");
+ 		err = -ENOMEM;
++		goto err_out_free;
++	}
++	err = register_netdev(netdev);
++	if (err) {
++		netif_err(nic, probe, nic->netdev, "Cannot register net device, aborting\n");
+ 		goto err_out_pool;
+ 	}
+ 	netif_info(nic, probe, nic->netdev,
+@@ -2967,7 +2968,8 @@ static int e100_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	return 0;
+ 
+ err_out_pool:
+-	unregister_netdev(netdev);
++	dma_pool_destroy(nic->cbs_pool);
++	nic->cbs_pool = NULL;
+ err_out_free:
+ 	e100_free(nic);
+ err_out_iounmap:
+-- 
+2.43.0
+
