@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796951211;
-	b=dZxGw51rFcapBsPXNu/ygzOMGmjg09499GgYIVE+HoMxOlKX0MZ7Cdyv3lSdfY8ixvxu
-	 j55pYkS0R3186pP9SQBpzREHvDsdClgYtCClJaFUInrHcx+dRBGwNHP9bBnWOEOCBj6wr
-	 Fhm7MjyWOA/Fi2tPt5zF7jSKEg2acFwIS1npqv3mLbYGAAYtuoqP7+5BuRK8JsH0uLX0X
-	 dDKfZ/V2H+ocD+LO6BsgWAPWmTNtiSH6m4Ml5GfXdAIfzlNDRZ5gC++Pk9qwOo45gz3+s
-	 blFKp5qmscOdNBFaZ37Z9f7QpdqpEfhss5wDDT4eN5eanaBOkvYOFwvK1SZXhNmV45Q==
+	t=1796951206;
+	b=gKzbkZOKHOEVt0SEjPJj7eqEgvsAvDxcZiEK+S6HPXI+TAJVsEMaWf4yUqBCkM76D9kv
+	 GBp/+OT6zJH2cRQCHTfpvNl86IY5mFVOclgWyV77kwqr5FRRn208QOI5Fa+vZqnFYUA3t
+	 eR12Zj0utHyWtjdy6Qet5tZ973KPnv09x1jnf4mYBkE0mN0ehL6nTQEjThprOyZBv7LNF
+	 9uQKk6qA9BVmUuxJmHu9BH2/qruDoRyFXS0uM7qgj8nZJ11nYamSFA2mQiEVNsVukmZ1g
+	 1Tx9JbQqDDEYyTsomEdfUt4rw+yMNx+1aImq2b8/RNi7uIc+unWzH8UxPSpiEEV690A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796951211;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796951206;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=CtCnfwDRDY4Lr59vXZkR3QbgPwy+fP0X4zohfaNhMTs=;
-	b=lMGMbERVm9R/SBeoBUmtPwTZSiDuSIE9JOhsehXnZiYANjydnTtByZGwQGgxs322Ah02
-	 6HXg6TUwqi4a16gyXg6NcwynPGOQG/ukMv/xz/Wjgb1vv4j8/KfKio151Try4fncX5N0A
-	 0z3dc2nkZYzZUe/LQ9FpkKSIAXsBb/A2Kt/Y1OqzFbBTc1E4QI4gfpnDTbKtPcYwcGIwB
-	 T6kNZ2byG3Ir6uXkaLVXT3obFlGFb3OhggS9dFmF9eVC0LdcfbZ0LqbFqzsY83bJ5CQX8
-	 h9yDVUr12YQ2xM+9JoJjAJmO9vEMenvIQgVUy8kXVdx9gy10eeetNjGvtN0mYaHsdCw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=CP8ICAwfgBaRHCrr5GKBkCjVIhdU2Ndyxl+qwZc8ZvI=;
+	b=VEClYhvJTyCrBdVw6JPCNmXiO8NSYab6VZvZM55HaWJjcJxMR0TEzPBDPX/12Cr0PxaQ
+	 OuKQBc2A+AgCupmiS3sP74xv4Cktp3MXp7Mh8+f040YkZMAtWKLmwM+M72+StHwsACltx
+	 F238wBYaJ/JutJDz++RYPPaZcDRw2ur+eprCcN/fobIcWx2EeoVt2VHWbzqtIv4cu5XZ/
+	 nWUrGJfrWnVFahyr83RnDoZiksXDHYwS0rrsW6Mn+o0O9kkzDr2vXqBz7RZBwXF/xZ2Rm
+	 CoEWhEqGuM5Gt60ZKLvEGROr3poQRBnWUwKlG93uDvX5AFdqOn7e4VwRoZ6u9m7UjYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=dubeyko.com;
 	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ZiJmekjE;
-	arc=none smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qurOzr3o;
+	arc=none smtp.remote-ip=209.85.128.176
+Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0057606A682
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:06:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0057606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1964B606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:06:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1964B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ZiJmekjE
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b595601695so3944997b3.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:06:50 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qurOzr3o
+Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b6fc6923f7so1667517b3.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:06:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796951210; x=1797556010; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CtCnfwDRDY4Lr59vXZkR3QbgPwy+fP0X4zohfaNhMTs=;
-        b=ZiJmekjEgc/knX9rAsHmvqg/rt5Z52b9ztKZqnSuIfFKF8UtNSeRqBaf4yrnhuNoOr
-         /Cc+/3jvcOa6G7jRnm6bRSWIALxDrEZtB9InioMZE1tsFYY2NIhmI7JlxCxt6aSfK5Vj
-         UqxeOe6ZZOFuFrJVwXCL5fMR5bypHSB6Dx9FtE5laBnnxDCWW1WvPPkrJOzjfoWpnxJd
-         xY1T4YIXHPGa0LB1y+Hv4HM3s8r4gl6vBNnBP6FDTBduFigvN2+4Z8rnEachMJztZ7lq
-         DjSFFDQIITv6OWLPA0BDddnibAfHqn4NG5wqj048RC+6NQ3sAeY4jHEqRtV8tolUXrmo
-         VQ2g==
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796951205; x=1797556005; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CP8ICAwfgBaRHCrr5GKBkCjVIhdU2Ndyxl+qwZc8ZvI=;
+        b=qurOzr3oJIFsntY0nAwQ5uM7LfXkx55iEsJ/hPop/GJIuJQWRXA+Y47zi0UbXAoOgu
+         MhKbqABXlvyjRW3aGvMT4IDZhnnS9Y9zneOs7w6Jrm8hZjXvkf/zREdxmppavOVmFfPn
+         81zGO8wLFl6hP23H03CnuezB3Q+OMABifOr7yomN9qd+i4j42fR4+JbWDh5W2n1E3flb
+         /z/SCtz/1WKne0WVcioMxgH2xvRB8Q7d1sDxJB+Jf/ATOlEAX0lN92Ca6e76T8UepIR6
+         mr4xXCq58gd2FGz2TTmhSsi/YCoqhakizYdNYSYQUHQv4Ha+Uumw2+NDhGqk8RGiD1oY
+         AfGA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796951210; x=1797556010;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CtCnfwDRDY4Lr59vXZkR3QbgPwy+fP0X4zohfaNhMTs=;
-        b=ojKtrIORlWwBMxFzbLhc+917VWj910kF+hxLqanW0hH5Eohqy5NFRGYKHE2SkhOWjw
-         JiuRu2yIow6GH3WC3wzu/1Pd6UM+9DYimiaRnLV7fvovYwt+8IeDbIA/OJ6fHcGraySi
-         RPGqhrPWIrhKYnUinAy9mbkZI5v31twfD5cq+NSZEOMg4WbKN3ebfEInfJTglRMJ4S0w
-         wCXMRGWMp3h8NsxjuN37ZlwvvPBaSp/TaZVEVvzh9VgVsVwQiy1MlUeH6J6c4ALVAPyN
-         igLInuxN/nZqVfFpolP1gXiNFMORREZGwCr3m009tlDk/FRZbDXc1pXOKQP6YD/nf4pg
-         LyDg==
-X-Forwarded-Encrypted: i=1; AL+hErFCfT5nSUyR1G90e2kePI4fo9xgGses/pVRPM9wj1MzA8pcr6d/CdtVEEbMGNxpiPW968wxvpsTKYRGwoE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8LNaBH/nL9DW41bksqa4Tsgj0B2+svAWlWEwtJ4NO3V9ReCPeu
-	VCQwNc6xcKrBRigiYtHFW9eJm1+UmR0PaWyDhhl0J7j5DZlfdP2GcJyjs1HSExFlaqM=
-X-Gm-Gg: AZFdTZd22VXozfpqWQdEQ8rWpnXpnMcLUV9TOVOTYuCr/IFBxLnR/H6OLOHawV9Nw2o
-	RZ9gmgo6ExGzTDn6cIts/nq5eq2fDHWpkfJFYh6prlZrvUOEsn69Ar6SP6sNbO27YGK1jN9ZZ9r
-	ClNgOw0WsWkthcwq2a8TXkHAn1DiglNyRUxGJBtVSwFM5SdevtcDJQzenhGV62tr73jm4z8zVh0
-	aUWaOo7eOus28Q2AQxmSXK9gXRfuPrZ0+/ly0/Yfj6QvcIdMSL5QR8xjCxXBmQ2xaN+rp25G/x3
-	Zb6NFXtLs9ef1eKqJa36KB5mCJoYw9wQtCqtlYy8F0qaaMmOTU2fpImIpI2uYKtmo+BrdKBfV5S
-	M4aJdzc+zab/EDwUb2SyKiCBafljDS+bqSFrsF/AFIpxEEUyOJN15noim7tEO+lRXSWKIF8VU4H
-	oelZQoQ4ghDe66fjr4qp5KKYsIL+VLHhT2yQb/GsFDkBxiTi4/zmhvarNAXWRz1epNhYOzF9VcO
-	ju1b+9LlIefxfje/RB63HyPwg3zQLThu2tRZ11TBQQDZIZfl3hRKNMUlAmJ/bwoi4DNUCWcBHfh
-	+9/lyCfVyKLHdAm27o65nUqErquJ2j6/NI3nmbh+DR3oGC6cjpQ7jCaYTfvgB6mxpnUU/r0Mbsd
-	edANIOG2Y+BzsQYZ5hkesJ8PknHHKAp/C6sYoKtTyzJGNWTrTkXwMU/dVZ571LltSCEe3VkI=
-X-Received: by 2002:a05:690c:e1a:b0:8b2:9c73:95aa with SMTP id 00721157ae682-8b75eb389f5mr4421897b3.68.1796951209771;
-        Thu, 10 Dec 2026 17:06:49 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796951205; x=1797556005;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CP8ICAwfgBaRHCrr5GKBkCjVIhdU2Ndyxl+qwZc8ZvI=;
+        b=CwY2SZYxLWphvrKLxg6O3F1PQcmVhev9Fqwfoh38QzPfoxypeLkIlruoh8KEhjFxhy
+         dVRoT0fLDo00zMoRrbQMZx2kc9kYZ6f0drNgElLvQs6tEwetuPfoxfk9jDtjDbO+gBSD
+         RInGrE2edJuMYC3RT0uNyiaJlicc6sLIj0+WNpPNnRVhb71aKuiPdlTYlYtSJLKf23/R
+         ZFVzco8rgjkp2f88Y0kTtPNYtd7OlnbsH0qZmSNErjlqbCNOFrJxkO3PodG/BJGIz+x9
+         3aWcTTohGAy7V/ReMm5rgy+xeJQYdruzVbixo42Dw/IIvcW+vqk7aYktpoS/JSgek0Fk
+         FiKA==
+X-Forwarded-Encrypted: i=1; AL+hErEHWFQZjamNXwyFJY2k/u5qD0xLtEsPX8x6rR4o5ccMuUo8NX1xqBZj2OT4chl8ZymclobkKEJh0xyRBlc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8f7R9JKVMo5pKznYZYxUbN76T8N27iz4mhx5yqI76nU+huv6w1
+	dwF62ZNzJp4MWfVVU9v8jVinWhecGD+HGyarTVC282j2Bm1yI+ufpiRXkyE8yY/WPoA=
+X-Gm-Gg: AZFdTZcL2aPk/cQl4sR+wJITEgAxdkE2lnBHEJ3+PudmrVbqUCIq5JYsl46SaVCklEN
+	J0P6rc8p6Ad/SHOF2p+eDfu6mTmWcjJZijWU9O3pPODYUyZIY+BkwwOYD4PoWcrgPHDDbKmiQnf
+	N3lFnPNJdHzNEIzyD8GI2URZw9T63AVDWgadZDomm2bzsGd/MEFOoEyO0/ral1qZzKzoSLFftNR
+	zB4KxqAl7UYkek8FkxWJPLuVrRYTDvT/p2cP5Wf3pBWLxiAlFh8IEh81Dz1k3EUYYqtfyga18nb
+	1Rs/KPciD1gkC2v4VMKFS/ZEf1clKNtEW/dw+LF34Ujv5puUB764WaTdsBulZvavlNWp30ybXlZ
+	det9R/F910uf5CxkpEuo7rZB0cRIfNCdvfgastswiFVVJCispcpbwbiyxZnmmi6TBLeT5++E6+C
+	lAA1Oq9FJk25YxiTi8JZQX9Id4yCXkcVASKqv/kchzelZG+uaHX9mzPNIodzMxKwZ4kUP7HS1YX
+	M9ZML3xIC1Miq8TaeTws+tWG/kX5maWM6xBP/qhGGWxGjdAuqHGSJcDyW3dUGtBIZENT0X9uoG9
+	THrKsPkpNQDGAmYRPzVcgXI8InATmEmgGQRqJOTsDiYD6NplgW7Za06S+EfTngidbOxZE5G9/i+
+	XlAmLwTN1pO0J8TtYX5h8lV5hzUyFfKQXqS4DnckOKlhaZH0HjQeXkTMLN2vcQRJJuxQmzXM=
+X-Received: by 2002:a05:690c:a209:20b0:8ab:4c8f:2844 with SMTP id 00721157ae682-8b75ead046emr3995167b3.39.1796951204809;
+        Thu, 10 Dec 2026 17:06:44 -0800 (PST)
 Received: from system76-laptop.attlocal.net ([2600:1700:6476:1430:83bb:3d9c:7968:6970])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ec101cesm3744427b3.40.2026.12.10.17.06.48
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ec101cesm3744427b3.40.2026.12.10.17.06.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 17:06:49 -0800 (PST)
+        Thu, 10 Dec 2026 17:06:44 -0800 (PST)
 From: Viacheslav Dubeyko <slava@dubeyko.com>
 To: glaubitz@physik.fu-berlin.de,
 	frank.li@vivo.com,
@@ -89,13 +88,11 @@ Cc: linux-fsdevel@vger.kernel.org,
 	brauner@kernel.org,
 	linux-xfs@vger.kernel.org,
 	Viacheslav Dubeyko <slava@dubeyko.com>,
-	"Darrick J. Wong" <djwong@kernel.org>
-Subject: [PATCH v6 03/11] hfsplus: move file related operations to file.c
-Date: Thu, 10 Dec 2026 17:06:25 -0800
-Message-ID: <20261211010633.502503-4-slava@dubeyko.com>
+	"Darrick J . Wong" <djwong@kernel.org>
+Subject: [PATCH v6 00/11] hfsplus/hfs: convert regular file I/O to iomap
+Date: Thu, 10 Dec 2026 17:06:22 -0800
+Message-ID: <20261211010633.502503-1-slava@dubeyko.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211010633.502503-1-slava@dubeyko.com>
-References: <20261211010633.502503-1-slava@dubeyko.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,348 +104,99 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This patch introduces fs/hfsplus/file.c and moves
-file related operations from fs/hfsplus/inode.c
-into the new file.
+Switch the HFS+ and HFS regular file data path from buffer heads and
+blockdev_direct_IO() to iomap.
 
-cc: Christoph Hellwig <hch@lst.de>
-cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-cc: Yangtao Li <frank.li@vivo.com>
-cc: linux-fsdevel@vger.kernel.org
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Acked-by: Darrick J. Wong <djwong@kernel.org>
-Signed-off-by: Viacheslav Dubeyko <slava@dubeyko.com>
----
+Patches 1-2 add generic iomap helpers. iomap_dio_end_io() is an
+->end_io handler that extends i_size after a direct write.
+iomap_dio_fallback_buffered_write() writes the part of a direct write
+that iomap_dio_rw() could not perform directly through the page cache,
+after waiting for in-flight direct I/O.
+
+Patches 3-6 convert HFS+. The file operations are moved to file.c,
+the extent lookup/allocation logic is split out of hfsplus_get_block()
+into hfsplus_map_extent(), and hfsplus_map_extent() returns -EIO
+instead of mapping allocation block 0 when no extent covers the
+requested block. Patch 6 converts the regular file I/O to iomap. The
+B-tree files keep the buffer_head-based address space operations.
+
+Patches 7-11 convert HFS in the same way. Patch 7 makes
+hfs_file_fsync() commit the MDB directly instead of flushing
+mdb_work: the completion of an asynchronous O_DSYNC direct write runs
+on the WQ_MEM_RECLAIM s_dio_done_wq and calls fsync, which must not
+flush a !WQ_MEM_RECLAIM work (generic/113 triggers the warning after
+the iomap conversion). The differences from HFS+:
+- The HFS allocation block size is a multiple of 512 bytes, but not
+  necessarily a power of two (for example, mkfs.hfs uses 131584 bytes
+  for an 8GB volume). So, the file offset is converted into the
+  allocation block number by division, and the physical offset is
+  calculated from fs_start and fs_div.
+- The allocation block numbers are 16-bit.
+- The B-tree files are S_IFREG too. They keep the buffer_head-based
+  hfs_btree_aops, and hfs_file_truncate() distinguishes them by CNID.
+- HFS has no symlinks, so no separate symlink aops are needed.
+- HFS doesn't support holes, so extending writes and truncates
+  zero-fill the gap up to the new end-of-file.
+
+Testing (KASAN and lockdep enabled):
+- HFS+, xfstests -g auto: 8 failures out of 799 (generic/193, 285,
+  294, 405, 563, 631, 634, 740) vs 14 without the series. These 8 fail
+  without the series too, and generic/091, 263, 363, 617, 760 and 803
+  pass now.
+- HFS, xfstests -g quick (with "hfs: fix next unused CNID correction
+  after catalog record delete" applied for testing): 4 failures out
+  of 650 (generic/452, 563, 634, 740) vs 12 without the series; these
+  4 fail without the series too.
+- HFS smoke tests on volumes with 512-byte and 4K logical blocks:
+  buffered and O_DIRECT writes, writes beyond EOF (zero-fill),
+  truncate up/down, fragmented files, O_DIRECT overwrite, mmap writes,
+  SEEK_HOLE, rollback of a failed truncate up, data check after
+  remount, fsck.hfs.
+- No KASAN, lockdep or WARNING reports.
+
+Viacheslav Dubeyko (11):
+  iomap: add iomap_dio_end_io() helper
+  iomap: add iomap_dio_fallback_buffered_write() helper
+  hfsplus: move file related operations to file.c
+  hfsplus: rework hfsplus_get_block() logic
+  hfsplus: return -EIO from hfsplus_map_extent() if no extent covers the
+    block
+  hfsplus: convert regular file I/O to iomap
+  hfs: don't flush mdb_work from hfs_file_fsync()
+  hfs: move file related operations to file.c
+  hfs: rework hfs_get_block() logic
+  hfs: return -EIO from hfs_map_extent() if no extent covers the block
+  hfs: convert regular file I/O to iomap
+
+ fs/hfs/Kconfig          |   2 +-
+ fs/hfs/Makefile         |   2 +-
+ fs/hfs/btree.c          |   2 +-
+ fs/hfs/extent.c         | 158 +++++++++++++++-------
+ fs/hfs/file.c           | 240 +++++++++++++++++++++++++++++++++
+ fs/hfs/hfs_fs.h         |  28 +++-
+ fs/hfs/inode.c          | 161 ++++++++--------------
+ fs/hfs/iomap.c          | 265 ++++++++++++++++++++++++++++++++++++
+ fs/hfs/iomap.h          |  17 +++
+ fs/hfsplus/Kconfig      |   2 +-
  fs/hfsplus/Makefile     |   5 +-
- fs/hfsplus/file.c       | 132 ++++++++++++++++++++++++++++++++++++++++
- fs/hfsplus/hfsplus_fs.h |   7 ++-
- fs/hfsplus/inode.c      | 119 ------------------------------------
- 4 files changed, 140 insertions(+), 123 deletions(-)
+ fs/hfsplus/extents.c    | 180 +++++++++++++++++--------
+ fs/hfsplus/file.c       | 288 ++++++++++++++++++++++++++++++++++++++++
+ fs/hfsplus/hfsplus_fs.h |  27 +++-
+ fs/hfsplus/inode.c      | 274 +++++++++++---------------------------
+ fs/hfsplus/iomap.c      | 254 +++++++++++++++++++++++++++++++++++
+ fs/hfsplus/iomap.h      |  17 +++
+ fs/iomap/direct-io.c    |  96 ++++++++++++++
+ include/linux/iomap.h   |   5 +
+ 19 files changed, 1615 insertions(+), 408 deletions(-)
+ create mode 100644 fs/hfs/file.c
+ create mode 100644 fs/hfs/iomap.c
+ create mode 100644 fs/hfs/iomap.h
  create mode 100644 fs/hfsplus/file.c
+ create mode 100644 fs/hfsplus/iomap.c
+ create mode 100644 fs/hfsplus/iomap.h
 
-diff --git a/fs/hfsplus/Makefile b/fs/hfsplus/Makefile
-index 7cb0a5ef9831..0a80ef98799a 100644
---- a/fs/hfsplus/Makefile
-+++ b/fs/hfsplus/Makefile
-@@ -5,8 +5,9 @@
- 
- obj-$(CONFIG_HFSPLUS_FS) += hfsplus.o
- 
--hfsplus-objs := super.o options.o inode.o ioctl.o extents.o catalog.o dir.o btree.o \
--		bnode.o brec.o bfind.o tables.o unicode.o wrapper.o bitmap.o part_tbl.o \
-+hfsplus-objs := super.o options.o inode.o file.o ioctl.o extents.o catalog.o dir.o \
-+		btree.o bnode.o brec.o bfind.o tables.o unicode.o wrapper.o bitmap.o \
-+		part_tbl.o \
- 		attributes.o xattr.o xattr_user.o xattr_security.o xattr_trusted.o
- 
- # KUnit tests
-diff --git a/fs/hfsplus/file.c b/fs/hfsplus/file.c
-new file mode 100644
-index 000000000000..f3d3b7dab6f7
---- /dev/null
-+++ b/fs/hfsplus/file.c
-@@ -0,0 +1,132 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2001
-+ * Brad Boyer (flar@allandria.com)
-+ * (C) 2003 Ardis Technologies <roman@ardistech.com>
-+ */
-+
-+#include <linux/fs.h>
-+#include <linux/uio.h>
-+#include <linux/mount.h>
-+
-+#include "hfsplus_fs.h"
-+#include "hfsplus_raw.h"
-+
-+static int hfsplus_file_open(struct inode *inode, struct file *file)
-+{
-+	if (HFSPLUS_IS_RSRC(inode))
-+		inode = HFSPLUS_I(inode)->rsrc_inode;
-+	if (!(file->f_flags & O_LARGEFILE) && i_size_read(inode) > MAX_NON_LFS)
-+		return -EOVERFLOW;
-+	atomic_inc(&HFSPLUS_I(inode)->opencnt);
-+	return 0;
-+}
-+
-+static int hfsplus_file_release(struct inode *inode, struct file *file)
-+{
-+	struct super_block *sb = inode->i_sb;
-+
-+	if (HFSPLUS_IS_RSRC(inode))
-+		inode = HFSPLUS_I(inode)->rsrc_inode;
-+	if (atomic_dec_and_test(&HFSPLUS_I(inode)->opencnt)) {
-+		inode_lock(inode);
-+		hfsplus_file_truncate(inode);
-+		if (inode->i_flags & S_DEAD) {
-+			hfsplus_delete_cat(inode->i_ino,
-+					   HFSPLUS_SB(sb)->hidden_dir, NULL);
-+			hfsplus_delete_inode(inode);
-+		}
-+		inode_unlock(inode);
-+	}
-+	return 0;
-+}
-+
-+int hfsplus_file_fsync(struct file *file, loff_t start, loff_t end,
-+		       int datasync)
-+{
-+	struct inode *inode = file->f_mapping->host;
-+	struct hfsplus_inode_info *hip = HFSPLUS_I(inode);
-+	struct super_block *sb = inode->i_sb;
-+	struct hfsplus_sb_info *sbi = HFSPLUS_SB(inode->i_sb);
-+	struct hfsplus_vh *vhdr = sbi->s_vhdr;
-+	int error = 0, error2;
-+
-+	hfs_dbg("inode->i_ino %llu, start %llu, end %llu\n",
-+		inode->i_ino, start, end);
-+
-+	error = file_write_and_wait_range(file, start, end);
-+	if (error)
-+		return error;
-+
-+	/*
-+	 * Sync inode metadata into the catalog and extent trees.
-+	 */
-+	sync_inode_metadata(inode, 1);
-+
-+	/*
-+	 * And explicitly write out the btrees.
-+	 */
-+	if (test_and_clear_bit(HFSPLUS_I_CAT_DIRTY,
-+				&HFSPLUS_I(HFSPLUS_CAT_TREE_I(sb))->flags)) {
-+		clear_bit(HFSPLUS_I_CAT_DIRTY, &hip->flags);
-+		error = filemap_write_and_wait(sbi->cat_tree->inode->i_mapping);
-+	}
-+
-+	if (test_and_clear_bit(HFSPLUS_I_EXT_DIRTY,
-+				&HFSPLUS_I(HFSPLUS_EXT_TREE_I(sb))->flags)) {
-+		clear_bit(HFSPLUS_I_EXT_DIRTY, &hip->flags);
-+		error2 =
-+			filemap_write_and_wait(sbi->ext_tree->inode->i_mapping);
-+		if (!error)
-+			error = error2;
-+	}
-+
-+	if (sbi->attr_tree) {
-+		if (test_and_clear_bit(HFSPLUS_I_ATTR_DIRTY,
-+				&HFSPLUS_I(HFSPLUS_ATTR_TREE_I(sb))->flags)) {
-+			clear_bit(HFSPLUS_I_ATTR_DIRTY, &hip->flags);
-+			error2 =
-+				filemap_write_and_wait(
-+					    sbi->attr_tree->inode->i_mapping);
-+			if (!error)
-+				error = error2;
-+		}
-+	} else {
-+		if (test_and_clear_bit(HFSPLUS_I_ATTR_DIRTY, &hip->flags))
-+			pr_err("sync non-existent attributes tree\n");
-+	}
-+
-+	if (test_and_clear_bit(HFSPLUS_I_ALLOC_DIRTY,
-+				&HFSPLUS_I(sbi->alloc_file.inode)->flags)) {
-+		clear_bit(HFSPLUS_I_ALLOC_DIRTY, &hip->flags);
-+		error2 = filemap_write_and_wait(sbi->alloc_file.inode->i_mapping);
-+		if (!error)
-+			error = error2;
-+	}
-+
-+	mutex_lock(&sbi->vh_mutex);
-+	hfsplus_prepare_volume_header_for_commit(vhdr);
-+	mutex_unlock(&sbi->vh_mutex);
-+
-+	error2 = hfsplus_commit_superblock(inode->i_sb);
-+	if (!error)
-+		error = error2;
-+
-+	if (!test_bit(HFSPLUS_SB_NOBARRIER, &sbi->flags))
-+		blkdev_issue_flush(inode->i_sb->s_bdev);
-+
-+	return error;
-+}
-+
-+const struct file_operations hfsplus_file_operations = {
-+	.llseek		= generic_file_llseek,
-+	.read_iter	= generic_file_read_iter,
-+	.write_iter	= generic_file_write_iter,
-+	.mmap_prepare	= generic_file_mmap_prepare,
-+	.splice_read	= filemap_splice_read,
-+	.splice_write	= iter_file_splice_write,
-+	.fsync		= hfsplus_file_fsync,
-+	.open		= hfsplus_file_open,
-+	.release	= hfsplus_file_release,
-+	.unlocked_ioctl = hfsplus_ioctl,
-+};
-diff --git a/fs/hfsplus/hfsplus_fs.h b/fs/hfsplus/hfsplus_fs.h
-index dd8f7179431a..ea2b5ac75c71 100644
---- a/fs/hfsplus/hfsplus_fs.h
-+++ b/fs/hfsplus/hfsplus_fs.h
-@@ -467,6 +467,11 @@ int hfsplus_rename_cat(u32 cnid, struct inode *src_dir, const struct qstr *src_n
- extern const struct inode_operations hfsplus_dir_inode_operations;
- extern const struct file_operations hfsplus_dir_operations;
- 
-+/* file.c */
-+extern const struct file_operations hfsplus_file_operations;
-+int hfsplus_file_fsync(struct file *file, loff_t start, loff_t end,
-+		       int datasync);
-+
- /* extents.c */
- int hfsplus_ext_cmp_key(const hfsplus_btree_key *k1,
- 			const hfsplus_btree_key *k2);
-@@ -500,8 +505,6 @@ int hfsplus_cat_write_inode(struct inode *inode);
- int hfsplus_getattr(const struct mnt_idmap *idmap, const struct path *path,
- 		    struct kstat *stat, u32 request_mask,
- 		    unsigned int query_flags);
--int hfsplus_file_fsync(struct file *file, loff_t start, loff_t end,
--		       int datasync);
- int hfsplus_fileattr_get(struct dentry *dentry, struct file_kattr *fa);
- int hfsplus_fileattr_set(const struct mnt_idmap *idmap,
- 			 struct dentry *dentry, struct file_kattr *fa);
-diff --git a/fs/hfsplus/inode.c b/fs/hfsplus/inode.c
-index 2274f782db70..d478c6c77144 100644
---- a/fs/hfsplus/inode.c
-+++ b/fs/hfsplus/inode.c
-@@ -270,35 +270,6 @@ static int hfsplus_get_perms(struct inode *inode,
- 	return -EIO;
- }
- 
--static int hfsplus_file_open(struct inode *inode, struct file *file)
--{
--	if (HFSPLUS_IS_RSRC(inode))
--		inode = HFSPLUS_I(inode)->rsrc_inode;
--	if (!(file->f_flags & O_LARGEFILE) && i_size_read(inode) > MAX_NON_LFS)
--		return -EOVERFLOW;
--	atomic_inc(&HFSPLUS_I(inode)->opencnt);
--	return 0;
--}
--
--static int hfsplus_file_release(struct inode *inode, struct file *file)
--{
--	struct super_block *sb = inode->i_sb;
--
--	if (HFSPLUS_IS_RSRC(inode))
--		inode = HFSPLUS_I(inode)->rsrc_inode;
--	if (atomic_dec_and_test(&HFSPLUS_I(inode)->opencnt)) {
--		inode_lock(inode);
--		hfsplus_file_truncate(inode);
--		if (inode->i_flags & S_DEAD) {
--			hfsplus_delete_cat(inode->i_ino,
--					   HFSPLUS_SB(sb)->hidden_dir, NULL);
--			hfsplus_delete_inode(inode);
--		}
--		inode_unlock(inode);
--	}
--	return 0;
--}
--
- static int hfsplus_setattr(const struct mnt_idmap *idmap,
- 			   struct dentry *dentry, struct iattr *attr)
- {
-@@ -356,83 +327,6 @@ int hfsplus_getattr(const struct mnt_idmap *idmap, const struct path *path,
- 	return 0;
- }
- 
--int hfsplus_file_fsync(struct file *file, loff_t start, loff_t end,
--		       int datasync)
--{
--	struct inode *inode = file->f_mapping->host;
--	struct hfsplus_inode_info *hip = HFSPLUS_I(inode);
--	struct super_block *sb = inode->i_sb;
--	struct hfsplus_sb_info *sbi = HFSPLUS_SB(inode->i_sb);
--	struct hfsplus_vh *vhdr = sbi->s_vhdr;
--	int error = 0, error2;
--
--	hfs_dbg("inode->i_ino %llu, start %llu, end %llu\n",
--		inode->i_ino, start, end);
--
--	error = file_write_and_wait_range(file, start, end);
--	if (error)
--		return error;
--
--	/*
--	 * Sync inode metadata into the catalog and extent trees.
--	 */
--	sync_inode_metadata(inode, 1);
--
--	/*
--	 * And explicitly write out the btrees.
--	 */
--	if (test_and_clear_bit(HFSPLUS_I_CAT_DIRTY,
--				&HFSPLUS_I(HFSPLUS_CAT_TREE_I(sb))->flags)) {
--		clear_bit(HFSPLUS_I_CAT_DIRTY, &hip->flags);
--		error = filemap_write_and_wait(sbi->cat_tree->inode->i_mapping);
--	}
--
--	if (test_and_clear_bit(HFSPLUS_I_EXT_DIRTY,
--				&HFSPLUS_I(HFSPLUS_EXT_TREE_I(sb))->flags)) {
--		clear_bit(HFSPLUS_I_EXT_DIRTY, &hip->flags);
--		error2 =
--			filemap_write_and_wait(sbi->ext_tree->inode->i_mapping);
--		if (!error)
--			error = error2;
--	}
--
--	if (sbi->attr_tree) {
--		if (test_and_clear_bit(HFSPLUS_I_ATTR_DIRTY,
--				&HFSPLUS_I(HFSPLUS_ATTR_TREE_I(sb))->flags)) {
--			clear_bit(HFSPLUS_I_ATTR_DIRTY, &hip->flags);
--			error2 =
--				filemap_write_and_wait(
--					    sbi->attr_tree->inode->i_mapping);
--			if (!error)
--				error = error2;
--		}
--	} else {
--		if (test_and_clear_bit(HFSPLUS_I_ATTR_DIRTY, &hip->flags))
--			pr_err("sync non-existent attributes tree\n");
--	}
--
--	if (test_and_clear_bit(HFSPLUS_I_ALLOC_DIRTY,
--				&HFSPLUS_I(sbi->alloc_file.inode)->flags)) {
--		clear_bit(HFSPLUS_I_ALLOC_DIRTY, &hip->flags);
--		error2 = filemap_write_and_wait(sbi->alloc_file.inode->i_mapping);
--		if (!error)
--			error = error2;
--	}
--
--	mutex_lock(&sbi->vh_mutex);
--	hfsplus_prepare_volume_header_for_commit(vhdr);
--	mutex_unlock(&sbi->vh_mutex);
--
--	error2 = hfsplus_commit_superblock(inode->i_sb);
--	if (!error)
--		error = error2;
--
--	if (!test_bit(HFSPLUS_SB_NOBARRIER, &sbi->flags))
--		blkdev_issue_flush(inode->i_sb->s_bdev);
--
--	return error;
--}
--
- static const struct inode_operations hfsplus_file_inode_operations = {
- 	.setattr	= hfsplus_setattr,
- 	.getattr	= hfsplus_getattr,
-@@ -454,19 +348,6 @@ static const struct inode_operations hfsplus_special_inode_operations = {
- 	.listxattr	= hfsplus_listxattr,
- };
- 
--static const struct file_operations hfsplus_file_operations = {
--	.llseek		= generic_file_llseek,
--	.read_iter	= generic_file_read_iter,
--	.write_iter	= generic_file_write_iter,
--	.mmap_prepare	= generic_file_mmap_prepare,
--	.splice_read	= filemap_splice_read,
--	.splice_write	= iter_file_splice_write,
--	.fsync		= hfsplus_file_fsync,
--	.open		= hfsplus_file_open,
--	.release	= hfsplus_file_release,
--	.unlocked_ioctl = hfsplus_ioctl,
--};
--
- struct inode *hfsplus_new_inode(struct super_block *sb, struct inode *dir,
- 				umode_t mode)
- {
+
+base-commit: a3d51b7e9f42337f0a6e6df61e4961e0ebd5868d
 -- 
 2.53.0
 
