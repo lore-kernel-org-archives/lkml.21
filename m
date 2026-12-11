@@ -1,98 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797023790;
-	b=nkgnjywS6uVeptg4syaokKq6xHGCHKKP5LXk4mQ/KxBA2CiN+PMCJVj5qsFDfNUi8Dc7
-	 gUJDzHs14lBRfvA8vAIWML/CHYD6NcBQPc/6DgP4v9f/oMK8Loi09/YY6TN6GKDg0Uk2d
-	 PaIlCG5QHcmjKuR6qtuyMv5nKmrOol9kGfRdq56px0f05zSl3adTWfX5IchRgy9xGtZq0
-	 EzW7GZmSuwPRlQ1ZdaGFbZO1+bppO7Ki1xCrGeHoayAeDY+FolRfZJHd7d+n1jmC6WKzb
-	 CVfDq5BoCMgCfcHar3aT2AT6By6idqBeJRnuxZr1uMgnyjwCtJO83NkaV4TD2NzSkQg==
+	t=1797023793;
+	b=XOXg0bb9yCg2aC8T/gT+ckbJrimiW/kkuodtRlqUVY+eJb+hrJGl1AGz7QyWMAtCx/G9
+	 q/zt5Rlx047REfVCuNw6WnG4nOLjOTHgdwmOmmB4hUI/yque+YZ6X9B61xGPtVTRr5tVT
+	 4Tg9MMgJEOOIGfJZKDgLDJS7v8oIIJDANWOOh++/uQdYzpHX2TYDj1jSnI6KsMb2K315v
+	 /spr7MGzFQtBCFcXqQphcxxpQC1L8lKLhtG/eyNgBo8y5qZVtnTZX6/En+C7KPCPz/7OK
+	 2r9z5Y7yb4rXmy6jBMoj8yU+RSPfpdTwwC/+QBsFbq/RRlkfW/blmsousSLqcz8F7Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797023790;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797023793;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=qskFByXSFmjb4WeA3czfNicDxd3v/Jg3non74DTBEs0=;
-	b=XYC7beScrtK2lu1ATgq4Diw6zOCD3PIDP7MwDe8u57WRGYPLk0HfLDRiYoKnLd2UL6Y7
-	 +9z2UuL56b9rOaOidZhHXl7BnMY9VKKOsviHOltC0/W1ZXCKy1yQ4otbiy4d4bfI0N4by
-	 uyC7gA6U1svV52w+uu6U/Y6PfxqwBzZMlgPMaTe2LRQ8TlmjM7T7+r+/L7B+XNaOCFK8c
-	 VDPfr475pwW7tQYsRlPYqpnbPsx4vKC1Ee2t4bvpi6rUhTyPHIrVeQv8HbFHLPYTLJVCh
-	 3yROLtGCybbIZUAq7jiY0SLzxf/1ziitorxtnwacfQ2FyxwDjkScn/rsMffGlMgPE6Q==
+	bh=y8j2xAqtPj7f5VJAvlQMF46rs8RgwTBnle+pTTPyYT4=;
+	b=dUcWN/RUy3tWzVSu6ZUY8BVcIqpOIpypeHVgMhYsynusTsDtw4QyAis/WWmpT2pZv0Rq
+	 C1+HdzY2Z8rrj2z1lnR0YfuTn3SAGemqRfpdJZm3plkTnG/XpTV3TgaGaR5dBl17TfD72
+	 NB8fEH4mM7754pC3IeZ91ZijA+xb2UMs9G1rMWTpuKtRe5xNlK3jwZeTxRTXyNnDBUOeK
+	 6W4MaSaBi/LhnE4HRz0PUffasHZ7WbswGZi/olukjrzn20s11XpSufpUgtxl7vpWL95nd
+	 a4DmW0ss2K+nR10dCjodvttRkk7iNZa3jadRTQlCIcCDwhkh0qY0ANO9V2d9pL0diOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=lr92gxQU;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=vueVs2ss;
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0746606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 21:16:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0746606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1F94606A335
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 21:16:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1F94606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=lr92gxQU
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso2685244c88.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:16:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=vueVs2ss
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-15ea896ddc8so1897774c88.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:16:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797023789; x=1797628589; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1797023792; x=1797628592; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qskFByXSFmjb4WeA3czfNicDxd3v/Jg3non74DTBEs0=;
-        b=lr92gxQUP/G94Ri2Bms1MiUOfsJCDw3xX4mvdUv81DSdcH4ouy8YpLdzZIBoTHMiBb
-         Rh8rkdRjcoEq85woXDnjE6+DDwfCrK4STXrVO5uuUIb/M31au7QvhB3xqa0YR07JpcpF
-         isbpxfn263Xx1C33jLkBAchYd2optVj/EdmWq6kZkDt8SiT+q/gskG31TRiRCEtBdH/R
-         milMrfSGv4e5kRaiAcKpELdy2EkMa8XsuJtrll2BDahXTCqkpnCsk48gu9x3zbaJFhbT
-         3kzk8Fs+8rMQRoSPMrKvEA0DvIsvYiLURp3qOsRs54pTvO58Vzt7X5Jz19uw9HUo8xGs
-         8jKg==
+        bh=y8j2xAqtPj7f5VJAvlQMF46rs8RgwTBnle+pTTPyYT4=;
+        b=vueVs2ssiX+c274UscFsGRZJkmitqIg7x32NdH8jkpMib+3pLy/isvGA55/RlXzhcC
+         KnOn2kxGooMg/mKtg4JF/VN/egqY57461Ri65jXs/4qLyKsNMFV+xWb8/dhp8nFDU4LZ
+         v557K4bs2mdiXEewmhhqA4GamQte0dqq5OO/4CkTjR3RJ7Lhey1Uy7NBbiJC5IzpMdiF
+         xKEUGRACS2CaBnjW3pV6+OKBbj4VzrbOx4DBq8FMmJUsvbGuuBZdajsKnNdYBqV4ACZF
+         RY3oqUOevqYZ8clOg2XCT1ZS96Insiozqk+f5uNqWSyDoQ26moXk1n5HDE+xl7OMyNRn
+         e4KA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797023789; x=1797628589;
+        d=1e100.net; s=20260707; t=1797023792; x=1797628592;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qskFByXSFmjb4WeA3czfNicDxd3v/Jg3non74DTBEs0=;
-        b=aHBTUXoRRwNV2Zb4hBM0aJ+eIymNvbxjvDsJHHTPyHu/H+O1eNrN7s0RAX1sX1NIL+
-         FINN4peAApbgxYHKVoC9WD+OtOHlFdGWn7EOSAEQGxN0jfCnan1BadnzzIbM6yTTK3FR
-         HyJX8+suSJ7C3ar0OSRGUZXKQj275EJXGNA7cxEl01tYpF0iI8bZUdBs8lwp7VymEB8J
-         A0w2bf3t/dGu5kfHP794RrGGyBddZMyilX4MjKifrCLvzQ2HitNvC2b4aGXLEAcIgjq0
-         qfHWX9n9xeDi88o1YeQyIsoVhpaCy4Ry3MvRTdar/diN7HWZiCMPIuPnv0JUMrT3Rtpm
-         rvQQ==
-X-Forwarded-Encrypted: i=1; AL+hErEQseUsOjznLEuW2K2D+SMuKtHilO06iK50hYyY/NJrhU1o/NkhrVVb6CNMFNueYhKKBkCrNsTW1jmN8jk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8zRxakFAoiNbbnt89Xh+tR/do43A0Nw/+QXDIiB7BoVIKnmnN+
-	KHl/F2zNFLptaI/aVa+XyJtUeQuzcMQrRmDlNXpp7YxAHwdXTYJC/cpvo8dWpEthKyg=
-X-Gm-Gg: AZFdTZfMj9qlBrCmGaxgerIkW6SVIst2BnkhYdG27bcCYshUiY37q8JLHHdkXqCIzHU
-	45GfUu+CxV/5/+6fEpv9VfBURjo7RupeJOefFCPbQkaQmkzdgh6iN5bRjnY423o0PNFAr73RxPn
-	XKWKN0jIsoWT90y8fGxFcqMf0OJCj3aqIZOOapvS7Myp6Irb+tJIizo6bosn+vgpAr6pGBRlgyN
-	6DNDf7EHh0ijX0tGKjx6hWu3rkHxLzzRqTGZN/SCtZxNDGvW1FGmLWnVR1k2ux7qsaMJxZyK8XO
-	mUQ3v5eRDZRstqOKuZ96eGWDkPw1yQRnJdlu3T6iFdnP8hy5RdxTx7VkGnI6voIHpZApxI6GnE+
-	K+KKsxX/0TAoVwCghz6awph2MqRYt1grFxskdQhIWAlYI/MI4WGlwk2vfJQTfn4kl91KxJGXjyC
-	H10uuBhVjeOry7ZfBH77c5Ryh+LH8p3MwnyKNr1T/eG8AmhjT5enGzfSNVUQnj0/JtAJODucm+X
-	gDps6ON1a1IIfIxtx7faOBFchfPFNVyNnEzTCXCZxGBBvvr7CwzQfmIOzLe2MZ+bxQYAmofSfEE
-	F0XA7Vl3QemA7CVXrr7UUkFDdTIUSBxk/FUK0WoJkeMkS49Ka3gv9vs3S2Ydoz10r4ZhibbQqA5
-	H4C9fe3pzamK/Sln0yfw6ke/0fFh92MsA4hOFlyYsBT0DWGM5
-X-Received: by 2002:a05:701b:4206:10b0:1b2:559b:67ed with SMTP id a92af1059eb24-1b614dd9ef9mr3137215c88.26.1797023788839;
-        Fri, 11 Dec 2026 13:16:28 -0800 (PST)
+        bh=y8j2xAqtPj7f5VJAvlQMF46rs8RgwTBnle+pTTPyYT4=;
+        b=u6+WxrsvhwowDuF5jLjGjaYX+sF10ssQhk//5tRkoATlDcqUGtlmpukK1Lqtj3n+IK
+         W9uS+5LsYeOGmxIW+u4kD5wpGNkJYW+SdWZCfU6I/6OTQmhMxRZq7X24wwUCfv6jTWXg
+         R27lzLCUH/lM6dhnpg+xkiEGYkmQRXTrWeDJro5/GTRHGbulDxKN/RSAHPjVpTElj/qq
+         uJQj5zzC/8T5qC8N9q25xrGFMPPiKHFvIjpnMAiHqZVHqxvQ2X+HRbZgt+ks8F2VgEQH
+         g9+P+XOQ8vWnJYcm0g8dtTYut4SujZdbJidxQ//hEukyI1B0zmOd/STgqyG8k9+KICPq
+         kaAw==
+X-Forwarded-Encrypted: i=1; AL+hErEX9iwtOoiZ6CNXeZ2cxtHMpN21upjLyxmVE/sSyM9uqVgtbuSmT2s+SIk3mGyqfI/TYO0zgc7+3H40Z+8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+I/1fBIPUiZUbAg+d4y8VYQFiMnbyV6Y8xNIJ96Cl4+DLlQQOx
+	CXn6wcyBt/nGHDrm/bnC3zDmhB7hsqaSL8sIaqpQKtzzXTQAaQcIXyDPZaIr0d9W4J0=
+X-Gm-Gg: AZFdTZf2VAcrtLj8BUGUb88mpJ4kNPd3dzL2pjgiCYNNMa1ayEWebn408yKwHyUUXJR
+	AWHBUA0OQYOcAFvp+Q9EBgAbUrpDc3WMX6wi9LynbywE81eJfFMb9yrOZ25dGDYh5yMXnDZMVps
+	c+UKTibV2BlqXTtvCtKrcaeMjNGACBkAmXxKoLXOc3YhwgKO1Ag5M8hxJUaWIXFKr53gs6foBz8
+	TZxHGmjiW5Qr6nuItJpPRc3aMK41uiSm8Agnv5kTk5b4Wl8j5QaFg7Q5la/H01EsJyl2KDvr1yj
+	/hkKvFahTLL8JtiS6r3HuuRQAy6X2qq+9hZZ8cCK/AH9oQQgA6QSxcR4cjyyTnXS7/6LwQ+gCTa
+	ft4LGtx6O4aG63hUr/bX+nyr3SNkGjRJKESj8fKJQ8t2+iCVGJ5bPQfFX2A+lVvvKOHdGofauSx
+	2UFtwBUd+FKldSqp0OIpEYUShyROD2Xhq5JWvwFi2JvAllPdk2pDk0EnLcHq+w0iDsPWdBcBKFf
+	U4zaVNuW5RN7KgqGsby/j84repM+neo5tmqCNN1ExozyueE60fuOXwcqYQ2ImuT79KiB6GCNZZG
+	GrxvlNBtY2MhVxCiZXwGfUBDQuM/yhsMptn74A+bRv6NDQS90cezCTcLIJ8QWCme+TCCwvU4AoP
+	Ub5x2h0GWwFAz7qezusTfp/N5x4U6Wweg5fxsxmu+wSdAkzmv
+X-Received: by 2002:a05:7022:1716:b0:1b5:e38d:302b with SMTP id a92af1059eb24-1b614de7e0amr2650954c88.27.1797023791913;
+        Fri, 11 Dec 2026 13:16:31 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b6204e5279sm874808c88.10.2026.12.11.13.16.26
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b6204e5279sm874808c88.10.2026.12.11.13.16.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 13:16:26 -0800 (PST)
+        Fri, 11 Dec 2026 13:16:29 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
-To: Tejun Heo <tj@kernel.org>, Fengnan Chang <changfengnan@bytedance.com>
-Cc: Yu Kuai <yukuai@fygo.io>, Christoph Hellwig <hch@lst.de>, 
- Christian Brauner <brauner@kernel.org>, Nilay Shroff <nilay@linux.ibm.com>, 
- "Paul E. McKenney" <paulmck@kernel.org>, linux-block@vger.kernel.org, 
- cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Josef Bacik <josef@bacik.io>
-In-Reply-To: <cover.1796907506.git.changfengnan@bytedance.com>
-References: <cover.1796907506.git.changfengnan@bytedance.com>
-Subject: Re: [PATCH v2 0/4] blk-cgroup: reduce the per-bio cost of
- BLK_CGROUP=y
-Message-Id: <179702378616.371922.491548391777059267.b4-ty@b4>
-Date: Fri, 11 Dec 2026 14:16:26 -0700
+To: Wang Yibo <wangyibo@kylinos.cn>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+ Bart Van Assche <bvanassche@acm.org>, Ming Lei <ming.lei@redhat.com>, 
+ David Gow <david@davidgow.net>, Keith Teeple <keithrteeple@gmail.com>, 
+ thanhnguyentuan2007 <thanhnguyentuan2007@gmail.com>, 
+ linux-block@vger.kernel.org, linux-scsi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261210090501.241825-1-wangyibo@kylinos.cn>
+References: <20261210090501.241825-1-wangyibo@kylinos.cn>
+Subject: Re: (subset) [PATCH v4] lib/sbitmap: test that free() clears
+ alloc_hint and ws
+Message-Id: <179702378898.371922.8051517939740029856.b4-ty@b4>
+Date: Fri, 11 Dec 2026 14:16:28 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,27 +108,23 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
 
-On Thu, 10 Dec 2026 13:18:14 +0000, Fengnan Chang wrote:
-> Since commit 7693e1350b06 ("memcg: make MEMCG select BLK_CGROUP"),
-> BLK_CGROUP=y is on in every MEMCG=y build with BLOCK=y.  On single-CPU
-> io_uring 4K random reads, BLK_CGROUP=n gets up to ~12% more IOPS in a
-> non-root cgroup and up to ~7% more in the root cgroup (root-only;
-> 2.4-5.9% with active cgroups) than BLK_CGROUP=y.  This series reduces
-> that overhead both when only the root blkcg exists and when non-root
-> blkcgs are active.
+On Thu, 10 Dec 2026 17:05:01 +0800, Wang Yibo wrote:
+> sbitmap_free() and sbitmap_queue_free() clear the pointers they free,
+> making repeated teardown safe.  Andrew Morton asked for the sbitmap
+> KUnit suite to be updated to cover this.
+> 
+> Extend the suite to check that sbitmap_free() clears alloc_hint and that
+> sbitmap_queue_free() clears ws, including a second free of each object.
+> Also check the embedded sbitmap that sbitmap_free() is called on from
+> sbitmap_queue_free(), and add a zero-depth case that poisons the struct
+> before initialization to verify map and alloc_hint are cleared.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/4] blk-cgroup: skip bio association until a non-root blkcg is created
-      commit: f35d17334448869148db62e8dbd78220698416f5
-[2/4] blk-cgroup: unify bio blkg lookup into a single RCU path
-      commit: a1d4406472c248afebf01b8c12ac2451a1c1f930
-[3/4] blk-cgroup: update the blkg lookup hint from the I/O path
-      commit: f3fa588da2a2f773ae5e37490fd6d013b0912512
-[4/4] block: check request adjacency before blk_rq_merge_ok()
-      commit: 5705367ccee679a30c5b85e9981766afb08f82fa
+[1/1] lib/sbitmap: test that free() clears alloc_hint and ws
+      commit: c46f7ecbbd38d8d4b908b9764c8957619ba2efc6
 
 Best regards,
 -- 
