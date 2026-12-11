@@ -1,83 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981329;
-	b=tcNx+kWBVcsXDy97L8fwjF7LdBMpoWfeRps9BLBvsMK9BhmYB2OuLyZJXQfKZLxqheHV
-	 jqpZ38GYBJWJaaWFW2zvQZ59cZEfC4Q6k8abp3ndITtJ5UcWxnWlxteK2i3cfXcqCP8Hl
-	 Ufafc/oi+AQWExAlQuhF+pEu21swkN2utXjTs0u9hpKQyugtibHDvWTVYmSCRwppXFBOY
-	 j+R+1PGg30KeEfwMXOWPfHl133+XWz6e0Ky7zC9VMEkW71ZIXqihjL2TxrdwNyqTWxoos
-	 yf+5l1n/0VhHEFJAq2sKWe6TuP6k4Dr7xeYieNT0jcUVwzsTRG5VTVbX5KPFfOHQx8g==
+	t=1796981389;
+	b=GNQdaQai2nSGHa9qWN4SvmQQ6bQjCx0TQXNyoIxXy56aPlWbufEPaADYn0uczPVhoN11
+	 KDD0tO7CV50LQ5dAZCjwW6Lw9/bGw8gYQF0neQeWkRBGzlhzNB6soW1pd1dRntorw5r7N
+	 XrM22VzDKdRxHRgcfbsAg4ZLZfp4/pxuYCRsbUze8CrQK8esWYjXTncD1aefLnddfummU
+	 Ze06anggJPLn1PXzdTm+elaaxOJHLPudwxn/USBmdWZ6FdC3XxI16OyTmJAZjmjC8cbKu
+	 priRjVWEwuzKQh0v9tPI1j/4I1wmzHg9hFVdAxKkiG61gISOMhoWwEkstHyf6OaEajA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981329;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-MTK;
-	bh=XeBE82Xd3Z/C55xoBv3rG1EKhgy8/4w2n46/jRXBPtY=;
-	b=WOk2m/ixbrjq4xOzuU+Pxdt7hjJjdWR1V1EyjYTfxDgN10KbzswtK19/3IWlImDLBBP5
-	 rlM8NBJtAl04GHk6x8Kn+CvRVvz7TWbRvgjJ7J8okauW+yQfBYLdMA2EZQXSGXCn0oydr
-	 VkgA9xEKK5IqnqdASgdKMlaTOkz3p7poBJp8zx6GqrHclPOpS6Zqq+UDZs9WRwJlRHeFh
-	 xR0e/o1vnVFxq7lBx2YgvBVddOSzCS7Q/MaZfe0HiKDPAoapapjc/UAxWcFXJUJISif3d
-	 0t+sPrCUtyZYfLsp0ivtdO0DIxGfr/e0GXQN64F3FTkP1lrgbY0EKSDILz6bBCi9RCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981389;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tCk47kcgMGYuoKTko0aSB21jHJAjwTwS+g//5gH/S2c=;
+	b=HIRxUojuUMrIyAMK4JBloMSitgJEJT2gCNIxHBL92cB/uHLxiPODRzw1KAc7TwHR7SSI
+	 LFGrpQSANseqwHvO5XY9oAIyhKPn74Lxp+82aUncy+6RmKiy4MCnTfoqnCiNxH7ae+l0H
+	 9tw8gatZcL3Hk21fTRcgEUIEjEU2fCC5WuUp2Sq8RRFo9hofoJqZhQNKsO9iWKOM9FmO2
+	 C7Xq7O9YvddcNYVUwKgSFRAJmN8JBX0Br09SLd419yCtvD0bgiueppEdadwCdos2WzNop
+	 rpeCnj2syr1wfI2qqOr9slIS0Lff3rpbK29q7Y2S5GKQpItGwKeGg6rWodEEPtHTjvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=LE2bsBuc;
-	arc=none smtp.remote-ip=60.244.123.138
-Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PyYXmBqn;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E51E9606A682;
-	Fri, 11 Dec 2026 09:28:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E51E9606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90BE8606A33C
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:29:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90BE8606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=LE2bsBuc
-X-UUID: 4092389ef54511f1b9cf3d4034dccee2-20261211
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=XeBE82Xd3Z/C55xoBv3rG1EKhgy8/4w2n46/jRXBPtY=;
-	b=LE2bsBucoXbG1Ve2GojNsGTtx419yoNZuxWjeIzMn55O/uTf4diOD+f5cXkRc/zJqiJGCT8nnru8bHe4iQriSmkOO73CCHyEamLo6MvwzIt2rQY/ZZ3JRmiNKidXhinkSwP//qjojq7yT7D5JeIUcXuSBlHlLTa6kFKTXuG+3sk=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:c8bff39c-3bee-49fa-b326-c551a41b8ca6,IP:0,U
-	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:-25
-X-CID-META: VersionHash:d36851b,CLOUDID:0844accc-f14d-4915-b97a-72e083d17f88,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|836|865|888|898,TC:-5,Content:0|15|5
-	0|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,COL
-	:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 4092389ef54511f1b9cf3d4034dccee2-20261211
-Received: from mtkmbs09n1.mediatek.inc [(172.21.101.35)] by mailgw01.mediatek.com
-	(envelope-from <trevor.wu@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1504870780; Fri, 11 Dec 2026 17:28:41 +0800
-Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
- mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 11 Dec 2026 17:28:40 +0800
-Received: from mtksitap99.mediatek.inc (10.233.130.16) by
- mtkmbs11n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Fri, 11 Dec 2026 17:28:40 +0800
-From: Trevor Wu <trevor.wu@mediatek.com>
-To: Vinod Koul <vkoul@kernel.org>, Bard Liao
-	<yung-chuan.liao@linux.intel.com>, Pierre-Louis Bossart
-	<pierre-louis.bossart@linux.dev>, Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-CC: <linux-kernel@vger.kernel.org>, <linux-sound@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
-	Trevor Wu <trevor.wu@mediatek.com>, Weiyi Hsieh <weiyi.hsieh@mediatek.com>,
-	David Cemin <dcemin@nvidia.com>
-Subject: [PATCH 12/12] soundwire: mediatek: add Kconfig and Makefile
-Date: Fri, 11 Dec 2026 17:27:46 +0800
-Message-ID: <20261211092750.47819-13-trevor.wu@mediatek.com>
-X-Mailer: git-send-email 2.45.2
-In-Reply-To: <20261211092750.47819-1-trevor.wu@mediatek.com>
-References: <20261211092750.47819-1-trevor.wu@mediatek.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PyYXmBqn
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b265399b07so53947c88.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:29:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796981388; x=1797586188; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tCk47kcgMGYuoKTko0aSB21jHJAjwTwS+g//5gH/S2c=;
+        b=PyYXmBqnLjC614cRSzmGHPpV1tt5JsGs/ja/b1iHmDzxxoOY8T6s4rhPPiPJqq4oUK
+         2KWCnJ22o4ktzikTQONpdGCGTtwZw12b0hID8UxBpcGXv4NdXFCY3g7bDzDGjgHevcBr
+         6/NFph28qhdBhvTDyp07lxR0RX9kLa8oQoEtOTGE1uZh2Ed9gOirmnoxgdrw7bZXRwlf
+         fapfXoXsZjnB03GLNbLyeL+MHcVoIYrQ8Vz7dgSnsqc+6IahbO79kJj5A+jAs5RY5Bav
+         OLMMnYgxCcXPbzxrX8IMuRafCe73EhF8Lxw1rSmY7gaHzE9qWg96yS27HH5SeAZaxBm0
+         6Dqw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796981388; x=1797586188;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tCk47kcgMGYuoKTko0aSB21jHJAjwTwS+g//5gH/S2c=;
+        b=f/DpVftganv/AAqczJW5lpjTpONid3l5klycwoNjUbK0Glqa+hmCERZgsR7ccFdHbg
+         TDRyBN7SzoPrh1gms62aMJFBn0BR0feEdlvevkmpanSKCHW5phBduryQAMYYqHtTE3h1
+         X91Zjl8tWGxDfAGQtMvUD5JP9lvKCpCisfFlr72geegCxQapPGqlaTSKIvx5VAcwX00A
+         mKDW+PgjF0IE2JmsUVumc5VnfwAnr2enBnJcPw6cPIFRpy1FOpnbZA06F81CYpyIFK1I
+         nbGQ5G74MUzhI3d8H9s0dlDB1QeB7rXlnNf+YshttbqhiZ7AkSNdtp55OHUBBvZtK5iK
+         E2vg==
+X-Forwarded-Encrypted: i=1; AL+hErEnpAWGv/jmr+PNIA2z2HWHDbPk3jhgBV3T8kj9DEjILnpOQ93tU1AIaP8ewyv86Ual9uzuSDI9/iZ4V3A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEv2Mibko2J277xY4h+8Up83wqZrAPDRjzza54dVHLGmU504/r5
+	uY9iiKl8EjX7k6D1aJxPBBYPvOxykJFiv3Ejn186IsVnvmw3pdVfoPG/
+X-Gm-Gg: AZFdTZd9C4V1VlHLVbmCqmBhGwj8Nl4bdgKYyKY4bQ4/KDiO7auERp+is3QPVHMEPDM
+	/W9sHcb0rIpMSyFi/hYv/E5SUOfCUmxdL17yIAd10004RFvnHoZqpbFj2ixDHN7t/N6opMXN8fd
+	6es3OW17PMSaRcAoXbcdt+m1HELEDbuhiVNBtFTLp2Rb32HPbIJx2xLRY4MzmFC0gK8pkkIoaDS
+	CuVOhh4cM7bU74B9S+UulGBu1z40K+THmpdQKMDjuni1VeqRcOWE2X5tyxP+vnOAOPSL+RvFO7k
+	LD+KM6mWT55SvxHK9XBC1tj4y8bQphmjJFYUTRDxyXxzJ8MrilhhutHZfUpx9FEVePAkLLh3OLv
+	6zNnGsvTbvokBFRaUEuDEazMamCMNEsib0EJwvsABJmglChjx0bfLMI2pnQsyNwZlD+Kp3cj+hf
+	Sh4HtB7Pg7SayKi2FfY48XkfAL1XnQy29Vs3/Op5+xAah02kOAk4u5S6KuxkeAT1DerW4kFbhmp
+	VsqO/MNdpM9iqeb5nhQ0T6je0tANgGusHlHqc2B4Zzc9jEkPp+zlvGkl6bw4qU7BgURfaeWiUmr
+	GioK8/jbvO13f86AXyB1XrhRoncJnxyzD5G3VkykfW0LBq6BQtNBEwCDKZyLteBkUAW03o1CO1d
+	nKJ3QOnSNlzfh8kPDFQkB+vwe
+X-Received: by 2002:a05:7301:144c:b0:385:1a45:47b3 with SMTP id 5a478bee46e88-389e35d0af1mr2614514eec.1.1796981388259;
+        Fri, 11 Dec 2026 01:29:48 -0800 (PST)
+Received: from DESKTOP-CJ1L666.localdomain ([211.198.99.62])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e773cf81sm3862109eec.7.2026.12.11.01.29.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 01:29:47 -0800 (PST)
+From: Jiwoo Kim <arpe1618@gmail.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>
+Cc: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Anna Maniscalco <anna.maniscalco2000@gmail.com>,
+	Julius Bairaktaris <julius@bairaktaris.de>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v5 0/3] drm/msm: Fix VM_BIND job, queue and entity lifetimes
+Date: Fri, 11 Dec 2026 18:29:36 +0900
+Message-ID: <20261211092939.789-1-arpe1618@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,69 +110,110 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-MTK: N
 
-Add the SOUNDWIRE_MTK option and build the MediaTek SoundWire master
-driver, including the MT8901 clock operations.
+These fix what happens to VM_BIND jobs, queues and entities when the
+file or a VM_BIND queue is closed while jobs are still pending, and
+make the VM unusable when a VM_BIND unmap finds part of its range not
+mapped, e.g. because VM_BIND jobs of different queues ran out of order.
 
-Signed-off-by: Trevor Wu <trevor.wu@mediatek.com>
----
- drivers/soundwire/Kconfig           | 12 ++++++++++++
- drivers/soundwire/Makefile          |  3 +++
- drivers/soundwire/mediatek/Makefile |  9 +++++++++
- 3 files changed, 24 insertions(+)
- create mode 100644 drivers/soundwire/mediatek/Makefile
+Rob applied patches 1 and 5 of v4 to msm-next, so this is based on
+msm-next and carries the remaining three.
 
-diff --git a/drivers/soundwire/Kconfig b/drivers/soundwire/Kconfig
-index 196a7daaabdb..e3ac47c8dc27 100644
---- a/drivers/soundwire/Kconfig
-+++ b/drivers/soundwire/Kconfig
-@@ -57,6 +57,18 @@ config SOUNDWIRE_QCOM
- 	  enable this config option to get the SoundWire support for that
- 	  device
- 
-+config SOUNDWIRE_MTK
-+	tristate "MediaTek SoundWire Master driver"
-+	depends on SND_SOC && ACPI
-+	select REGMAP
-+	select SOUNDWIRE_GENERIC_ALLOCATION
-+	select SND_SOC_ACPI
-+	help
-+	  SoundWire MediaTek Master driver.
-+	  If you have an MediaTek platform which has a SoundWire Master then
-+	  enable this config option to get the SoundWire support for that
-+	  device.
-+
- config SOUNDWIRE_GENERIC_ALLOCATION
- 	tristate
- 
-diff --git a/drivers/soundwire/Makefile b/drivers/soundwire/Makefile
-index e80a2c2cf3e7..9663e80501c5 100644
---- a/drivers/soundwire/Makefile
-+++ b/drivers/soundwire/Makefile
-@@ -36,3 +36,6 @@ obj-$(CONFIG_SOUNDWIRE_INTEL) += soundwire-intel.o
- #Qualcomm driver
- soundwire-qcom-y :=	qcom.o
- obj-$(CONFIG_SOUNDWIRE_QCOM) += soundwire-qcom.o
-+
-+#MediaTek driver
-+obj-$(CONFIG_SOUNDWIRE_MTK) += mediatek/
-diff --git a/drivers/soundwire/mediatek/Makefile b/drivers/soundwire/mediatek/Makefile
-new file mode 100644
-index 000000000000..908983145dbc
---- /dev/null
-+++ b/drivers/soundwire/mediatek/Makefile
-@@ -0,0 +1,9 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+#
-+# Makefile for MediaTek SoundWire driver
-+#
-+
-+ccflags-y := -I$(srctree)/drivers/soundwire
-+
-+soundwire-mtk-y := mtk-sdw.o mtk-sdw-top.o mtk-sdw-core.o mtk-sdw-mach.o mtk-sdw-clk.o mt8901-afe-clk.o
-+obj-$(CONFIG_SOUNDWIRE_MTK) += soundwire-mtk.o
+Patch 1 handles an unmap error like a failed map, and checks and sets
+vm->unusable under mmu_lock, so that the maps of all the jobs that run
+after the VM was marked unusable are skipped. Patch 2 makes a VM_BIND
+job that the scheduler kills before it runs apply its queued unmaps
+before it drops its references to the unmapped objects, release its BO
+pins, and mark the VM unusable. Patch 3 destroys the VM_BIND entity
+when its queue is closed, instead of on the final put, which can come
+after the VM's scheduler has been torn down.
+
+Changes in v5:
+- Rebased on msm-next, which has v4 patches 1 and 5.
+- Patch 1 (v4 patch 2) reworked as Rob suggested [1]: the tracking of
+  whether the map that an unmap undoes has been applied is gone. An
+  unmap error now marks the VM unusable, and vm->unusable is checked
+  and set under mmu_lock, also in msm_gem_vm_unusable(), which Sashiko
+  pointed out in its review of v4 [2]. The ioctl error path is left as
+  it is in msm-next.
+- Patch 2 (v4 patch 3): rebased on patch 1.
+- Patch 3 (v4 patch 4): unchanged.
+
+Not addressed here, and older than this series:
+- With three queues, an unmap can run while its range still holds the
+  pages of an older mapping whose own unmap is queued on the third
+  queue. For example, with R mapped by V0: J1 on queue 1 unmaps V0 and
+  waits for a fence, J2 on queue 2 then maps V2 at R, and J3 on queue 3
+  unmaps V2. If J3, J2 and J1 run in that order, J3 removes the pages
+  of V0 and J2 maps those of V2, both without error, so the pages of V2
+  stay mapped with no VMA until J1 runs, and nothing keeps them busy
+  after J2 has run. v4 caught this by tracking whether a map had been
+  applied. Attaching the job fence to the VMA, as Rob mentioned, would
+  let J3 catch it. I can send that as a follow-up if you want it
+  covered.
+- From Sashiko's review of v4 [2]: when msm_ioctl_vm_bind() fails after
+  queuing an unmap, the job is freed without applying it while its VMA
+  is already closed, and nothing keeps the object busy, so the shrinker
+  can free the pages while they are still mapped. When it fails after
+  changing job->vm with nothing queued, e.g. when vm_op_enqueue() fails
+  for the first op, the VM stays usable. v4 marked the VM unusable when
+  the ioctl failed after queuing updates; that went with the tracking.
+- A signal during the throttle wait in vm_bind_prealloc_count() makes
+  it return before job->prealloc.count is added to
+  prealloc_throttle.in_flight, but freeing the job still subtracts it.
+I can follow up on these separately.
+
+[1] https://lore.kernel.org/r/CACSVV02UtgTT_rySN+pHMF9-U_d2cgD6q-WkUxxGsLJBkwkmNA@mail.gmail.com
+[2] https://lore.kernel.org/r/sashiko-outbox-219981@kernel.org
+
+Changes in v4:
+- New patch 1, as Rob suggested: VM_BIND jobs add their fences to
+  vm->last_fence, keeping the previous fence if the merge fails. Patch
+  4 is still needed for killed jobs, which the scheduler frees only
+  after it has signalled their fences.
+- New patch 2, for the ordering problem across VM_BIND queues that
+  Sashiko found in v3 patch 2, and that v3 patch 1 also made reachable
+  through killed jobs. Unmap errors are now handled like map errors, as
+  Rob suggested, and so is an unmap that comes before the map it undoes.
+  A job that fails in the ioctl after updating the VMAs now marks the
+  VM unusable as well.
+- Patch 3 (v3 patch 1): uses the checks of patch 2, and describes the
+  window that Sashiko pointed out in v3, where a job that waits for a
+  killed job applies its updates before the killed job's unmaps.
+- Patch 4 (v3 patch 2): changelog updated for patch 1, and a second
+  Fixes tag, for the commit that added VM_BIND jobs.
+
+Changes in v3:
+- Patch 1: only apply the queued ops of a job that the scheduler frees
+  after killing it, once its dependencies and the previous job of its
+  entity are done. The error path of msm_ioctl_vm_bind() frees the job
+  right away, so v2 could apply its unmaps too early and out of order
+  (Sashiko). That path is left as it is in mainline, and the title now
+  says which jobs the patch is about.
+- Patch 3: rebased on patch 1, title adjusted.
+
+Changes in v2:
+- New patch 1, for an issue that Sashiko reported on v1 patch 1, which
+  that patch makes easier to hit.
+- Patch 2: changelog refers to patch 1.
+
+v4: https://lore.kernel.org/r/20261118020716.1698-1-arpe1618@gmail.com
+v3: https://lore.kernel.org/r/20261114141851.134290-1-arpe1618@gmail.com
+v2: https://lore.kernel.org/r/20261114081902.1669-1-arpe1618@gmail.com
+v1: https://lore.kernel.org/r/20261114062541.2001-1-arpe1618@gmail.com
+
+Jiwoo Kim (3):
+  drm/msm: Mark the VM unusable on VM_BIND unmap errors
+  drm/msm: Release the pins and ops of a killed VM_BIND job
+  drm/msm: Destroy the VM_BIND entity when its queue is closed
+
+ drivers/gpu/drm/msm/msm_gem_vma.c     | 146 ++++++++++++++++++++++----
+ drivers/gpu/drm/msm/msm_gpu.h         |   6 ++
+ drivers/gpu/drm/msm/msm_submitqueue.c |  50 ++++++---
+ 3 files changed, 165 insertions(+), 37 deletions(-)
+
+
+base-commit: b1aa8624ea18f29fee8ce2f343071d7f7563c54f
 -- 
-2.45.2
+2.43.0
 
