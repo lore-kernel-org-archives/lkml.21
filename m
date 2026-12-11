@@ -1,126 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796993733;
-	b=0kQfS+1kdIp9+oeiNeCIJ4MtFSzxO+buY1tYwg461jJpuxzFImyYAZlUx0BqKIoBzTI/
-	 D6aE9oqNOMuDVN1ujWJPQEn9E30Jm+l/4e/soHG3QEej54VwOdTt3K7Mt4N15pnc4epcL
-	 iR2nYDzz7XL69ZXpEomvOJQMYY9qje6oMU92+VenrGobbODdS5652kXTQL5g48B4DiTeQ
-	 B8aFQ9trT9Ygs8qPH03l+Jsx2rQrNGvWv9CIY3b8mTEHA+d17r4AszxIA7e0mjyuE2OLt
-	 yyAQq+hZSquSBa+WlK410Pk2d16PJUIhXvB/gSW8mdTxksXBNm8339jPo11Arx9RZJA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796993733;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=2lWLyi3rRoCITuBIIV7XYjcuje8yk0CDtleKFpmPOhI=;
-	b=0cOMHooG5qMHW4o52U++Jsuq7O18qoOgSOtZZlaFmJp3xSda1SOzGc2Gh86eN+QhViET
-	 w33T5K4MY75NVq/MIua4Qgn2ztE3WoQFXaWkqsUY06NVXzJuC9gK8vuRanY0TabzFbntg
-	 svQ2caTrH00RdxmDdWmPR5qW/wTW2CJRppY7AbItKpaRIVwD/6f5eoz+5vw2t4K5lpR4J
-	 ZVNPYXFkFIRHA6d02QISxPp8fMg1ZFtM8qvSVCxc6AE2oDvsvD9/v7bRJFXsnSKGk1oWY
-	 6xGGhOpc/TAMIsBg2s+Wfq0AJZjky5YL6NILfc5vQqY/HOE41uOi2Pg9pO6acfI3apQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=gvyTGf8O;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.50
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012050.outbound.protection.outlook.com [40.107.209.50])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796993746;
+	b=yskuhSbAMDa9Wdf9LX0TZaUWSOQdULTrEjrQN7TKqGxl6THwbNTIzMFAv7iGAoFGzgrQ
+	 mklNgAbJSG3hmr3g6cDa6mrX4CKRyrFzkSgsi/9vI8Ab+iqf1ndQrgBd04vO07cwGBxbH
+	 ayXsTZWYtDNHvAojHAsGTOrVLTLjEujZHCWLLNuVswLd/c4eN/IqyYU/BdT5vjmfjNrZx
+	 ktG5y6HPB0LpishSGJe22jhxZ7uvdJsuAvPdlNaAl+NxCHceph+7EPEL4+Bza2Z5/Ct5Y
+	 9XPUf8cBqRz6ozpNp2tHhGz8QeJ/01d9lPZkPAYJhOTAL0R2LkE4GUNttgpg2k1HM+A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796993746;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer;
+	bh=8bDuX6GSuxWlyl7Sy9TqqNYIfoplTYZRmG65ZHRw59g=;
+	b=HlWugAnxH2/yJd6G3LMUMEOGfaTKEe5cnXaPCvKzWtnV6cz6Wf3UKAOan1BN1m9Alwa6
+	 5dZLYvFVcDAgaecjrPZ9+tMyYP8YJwZnrQv4DBItm+038NfBV3W2aCRqAeDfrSRZQmo08
+	 61ulsRSbIwuas5IMclJ8QahCTbVI+bVWSGCp0rMSF9zxAEcaJFQNJLHrogL4ADY4Kc0Ay
+	 cvszsJea0p7sZCt+SgDCDavjbbX7AC3zxZcBAO39WuVd55FL86LhTfvvz5m2x4JVS2RwR
+	 NTUDzGuEXIUS1gmmv0rdippSi6JSg3QHIjM1XeqJ/3YZ2Qxqy4GuzCJm4pPajK/v7nw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eCiTd1zt;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA1F3606A31A;
-	Fri, 11 Dec 2026 12:55:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA1F3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63F0E606A6B2
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:55:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63F0E606A6B2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=gvyTGf8O
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TydvzvwG2rpoBVlktsU6ZC/DoGAqMT8s6fC09GeA3AuAGG3OBvDNVFkBeXMVxkTyZOeavYkuHFGq0fbrv8D330gbGV+tPMSXF1SMBxlIBi2nVJ9gzHNXF9rr0/ucI5ii4X1iYE+bYOTzak3sg0fnQEsi505YYL9EWBzF2kyI6euw+wgs6p6iHSTA6gWx46qTC3I3JkzjocuTNhvFfcgHgOlJN2ffcBi0vs37SMj6VizE0ZQBe0QY6Iz0u7EJMZo1Rxkgbg823hzp7+pQTH8Btc2Sxotz4LkmZ0M2DUBuFay0IQ17yZtUrPbIPOu0n7I4ZVDdLx4wflBSe44VjuSPSA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2lWLyi3rRoCITuBIIV7XYjcuje8yk0CDtleKFpmPOhI=;
- b=J4KHIZrqnvHPp8FbizhyHM+zVdn6yVhsy4ecZBGAuFXlTrkfyUE9OvInaLPXjrOYa+NsC0kxl/2KeJC+Fq/OKoUqqubsEpkV3dmNvuk2ZnIsKm3mWDMxLNxwULbY3pf7iunmob2VOiZSkjJ2BG752ih76fPjA0X+wgJrUsF4i69YPWNT8x/GdSYe4d6KEdSCLrzAOso+4DIANeoyWcryl2pYgVeU8fgjD8NUkp8l9C88U+TPGFV4VRLWpFTPyagjQoBggZz2k28b1tNpMuFT+K09JTIWJk+D15krGAed2rGth7wMQjHAtqBRswaALhq4/znHaTa9bpRJ91At8X+5uw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2lWLyi3rRoCITuBIIV7XYjcuje8yk0CDtleKFpmPOhI=;
- b=gvyTGf8OQWnBY38o9OONlY9lr0LwcopZmEy6rfAVyO5PRgVVSqnuO5LOUkzbfcJw8yF8LiosAcQkc7upeLy8t9zmFONBFFI3dByoTo2M7HiQjmRZyQC9ZlkWpNTyRqJd5ghx2gYzMqbK/RFZEPcmtivfHYtWruJu4frCxjG8gQE=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from CHXPR12MB999219.namprd12.prod.outlook.com
- (2603:10b6:610:2fd::8) by CH3PR12MB8330.namprd12.prod.outlook.com
- (2603:10b6:610:12c::22) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
- 2026 12:55:27 +0000
-Received: from CHXPR12MB999219.namprd12.prod.outlook.com
- ([fe80::da19:941f:da0c:2408]) by CHXPR12MB999219.namprd12.prod.outlook.com
- ([fe80::da19:941f:da0c:2408%6]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
- 12:55:27 +0000
-Message-ID: <09caaddd-19a2-4422-9cfd-fb51cc3e6621@amd.com>
-Date: Fri, 11 Dec 2026 23:55:00 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 22/33] driver core: Expose device trust authorization
- interfaces
-To: Leon Romanovsky <leon@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
- Heiner Kallweit <hkallweit1@gmail.com>, Russell King
- <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Johannes Berg <johannes@sipsolutions.net>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Bjorn Helgaas <bhelgaas@google.com>,
- "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
- Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, David Woodhouse <dwmw2@infradead.org>,
- Lu Baolu <baolu.lu@linux.intel.com>, Johan Hovold <johan@kernel.org>,
- Eric Dumazet <edumazet@kernel.org>, Marcel Holtmann <marcel@holtmann.org>,
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
- Nipun Gupta <nipun.gupta@amd.com>, Nikhil Agarwal <nikhil.agarwal@amd.com>,
- Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
- Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
- Alan Stern <stern@rowland.harvard.edu>, Jaroslav Kysela <perex@perex.cz>,
- Takashi Iwai <tiwai@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
- Cornelia Huck <cornelia.huck@de.ibm.com>, Andrew Morton <akpm@osdl.org>,
- Jeff Garzik <jeff@garzik.org>, "Rafael J. Wysocki"
- <rafael.j.wysocki@intel.com>, Bart Van Assche <bvanassche@acm.org>,
- Alexander Duyck <alexander.h.duyck@linux.intel.com>,
- Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>
-Cc: linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
- linux-input@vger.kernel.org, netdev@vger.kernel.org,
- linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-pci@vger.kernel.org, iommu@lists.linux.dev,
- linux-coco@lists.linux.dev, Luiz Augusto von Dentz
- <luiz.von.dentz@intel.com>, Greg Kroah-Hartman <gregkh@suse.de>,
- linux-sound@vger.kernel.org, Jason Gunthorpe <jgg@ziepe.ca>
-References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
- <20261203-device-trust-core-v5-22-485cc6eddd46@nvidia.com>
-From: Alexey Kardashevskiy <aik@amd.com>
-Content-Language: en-US
-In-Reply-To: <20261203-device-trust-core-v5-22-485cc6eddd46@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SY6PR01CA0006.ausprd01.prod.outlook.com
- (2603:10c6:10:e8::11) To SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eCiTd1zt
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f47a869962so3645015ad.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:55:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796993745; x=1797598545; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=8bDuX6GSuxWlyl7Sy9TqqNYIfoplTYZRmG65ZHRw59g=;
+        b=eCiTd1zt4o+b1GabH/uVS/2DT+5ZPLRj5VeBBZvnOKvbsDEubJmZEv1FTQyaPjT4Wn
+         Pu56F5xYFSPWDPZjOvH5iwzGGGkKiR7LJxuLL3Bp/10CHGkugloC1yATx+3XisXLsqSK
+         DFexC6JSvtHj5RvE8LNEEyKK3IJkIKnGYu7mPS1IzQrqcNdnBdoC37iOj2wToL1A6zmL
+         7LybIqersBvL8BaypW1mSVWK4g8/v23A+S85aOSRaQgf9JbJH0PwuSphxIOQJg1QbMSf
+         79dDzCydRwk8gDtEmpo6gLhcwzC8Y9NwUy8cWMp6OPUeD8ZYu0tK6rLC0WLgIe16ZMR3
+         WZGQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796993745; x=1797598545;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=8bDuX6GSuxWlyl7Sy9TqqNYIfoplTYZRmG65ZHRw59g=;
+        b=o3XZqHDo4zG7Yh07fcSmXvU7dkL/lWAUEZNU0hi1v7UGStGEHok+9ezAKfSttz56+H
+         AXkALbSAlwLH//aOE6p1dgezkCwk8J/4Oi2MWL0k4k67ydlvQhIKHe5rPMdUobHEcrve
+         p31tqg6+MpjzyLRb30EgK24i2qk3rdXidJK0rHiqHw9AdcCxoEPco3iTRKfzpOaEfBFj
+         h7yQKwYh/VS0utT3UtgoTlibFHcrijh9ernWvxOF7sOj752RL1FfkROZzHJ+eeq52NlD
+         b3XsHb9ZAu7p87p5zZBkijsrKgljxvAwNINnlWlfqh4oddjYAi17EksrQlfw/vL4nP+V
+         q+0w==
+X-Forwarded-Encrypted: i=1; AL+hErGKyiDi2RDwiZFkjRtGART6r+PsCzpTtHyJlhaEtUg06knZDQuFgc876V6H+uhKQ+q2UzXmnCYpTxKxTsA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3RmH1qH2YyHsOUcAHiq3PwaTVP8HNVap088rSlhBF1S4/0WBn
+	JcUOe4VypcZ7EAs3W3Flhr6m0uI8OWfYgxI5cdNWxPshhctQVbL1HsT/
+X-Gm-Gg: AZFdTZfQNbtp7wjMFc8e9K7ujD4jwB9rXJcLnbKO7rr+RzF/Q0Bqw3hPZWPrZEvp+IO
+	PuwIKfMSglzy5GLyDBGHsypsirzCr1paprk1svexwL/Nn4Bj7S7Cn3xTzTUqU8ZrDZBMfHBCgnq
+	dcSa0S9I5bh5erl+z4FTDNFCcw3ucuwwtfO6BQx28qSzL+fEmHTpv8H5qsOVKrU1kGcL56xIh8o
+	KFzFNoYtVAA2vBmlrJ/ZrfJXZO5i4pmdDg4IgWHIs2zhNY8LUgzggB0TOPWisRw9Y/kPmmQWIFo
+	v4GvH/QL3PhD4nOuur3QTHoWOxE+LHfkA1T5W8JULxWe1BNGsb2flm4WGNp6hVrrabtSuJ/6UfN
+	83W1jv5AuMd7B5k9p149Pf7QFhLXhBYpfPClwbFmsDU6pqlY8RFIO5VIv3vf4COWOrL9gRHo6fr
+	sn7gew/ZMnnPktTtfU5shX0dwpSHdypjWmic9QJUDPf6XwqVPBj5U5i+1/9z6uby70RBKicR1E3
+	QwVsyYjgLi+FfO4nFz7KdjspbuL1122qTzpL6IE0szZAkMZ7QtJSx3kry5IgAxYftesgDF5EuRW
+	//bPX9M+ORaPYXsG71a8+zGzdHAxIA==
+X-Received: by 2002:a17:902:b90c:b0:2f4:659:860c with SMTP id d9443c01a7336-2f47bb0ffabmr20751055ad.12.1796993744372;
+        Fri, 11 Dec 2026 04:55:44 -0800 (PST)
+Received: from [127.0.1.1] ([150.117.174.129])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9909d8sm17664545ad.29.2026.12.11.04.55.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 04:55:43 -0800 (PST)
+From: Gary Wang <is0124@gmail.com>
+Subject: [PATCH v6 0/3] upboard pinctrl support for device id INTC1055 &
+ INTC1057 & INTC105E
+Date: Fri, 11 Dec 2026 20:55:29 +0800
+Message-Id: <20261211-upboard-pinctrl-add-intc1057-intc105e-support-v6-0-fbc3c9808073@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -130,400 +92,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHXPR12MB999219:EE_|CH3PR12MB8330:EE_
-X-MS-Office365-Filtering-Correlation-Id: ae3736e3-e67c-4da9-de37-08df578600cb
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|7416014|376014|1800799024|18002099003|22082099003|921020|261102130727099003|261026140227099003|261021123027099003|261022105027099003|261021121427099003|10067099003|261026121527099003|261028144727099003|261102123227099003|261009223027099003|21046099003|4143699003|11063799006|56012099006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	irGFLXriFxfRlkziQNeke6PnPDS1pAY8AqhbBpYfJ5tMvdkNGQInUDjI2jQt6bv3/ME5oXoX8LcDbCthsogV1RGbv4EVWbU+K0uI0b7C11ZzD3+iy7H+PHPBjqFuxngoniAcLSw3/5A+RvjAfz1h43lwMuqZoWHeMEOH1OGwsjJQjbiIOBwrlXjmnJPiZWYJfrk9XZ+kgQCWES5dGXyWX6diMYMvLQ5UQAWlJfhUXRD2tnW77AAkSl/33B+LKwfFkecy0pPrC46MPWJFOdzE/ob/CBCL2c3hIoAxqPEY+8Vs7qC6a9MDHN3OzRQ3k2U+ItsI7vE9JKLVQquBJHMn9f5fYASKBP9Z3dP7gE0qG98eWZID98fRjY6EEKa5Qac5uSGPQ59K3ip/Kzn3WZDI5ka4z/3HGnf1/YKrHPKWjFotfD4sOcUEUrmoaVtoyKmrJox0aNoWhcLQgl7sKEtS69bK3lWDVgA1BEHVyEKr8PGbj/c9x06airxcpJsYJzeY4sSGpKP/XjuK58wzT7dOplpSkhdY5glA6p+O1ufA0yu0u9iuPL20HEQX0b1leiLSW5iYmFDCV+AjqgR4Bq3ubdJi7vZ9dwYEmiektEqzIjDUU/oncq4d9ek+LFXBxoJ33RVHtv6JBkrydjVKvBO8XSjGxbvX2Gt+plDwXSlkmApegUBFK3jgRGlAhlybdGGJhr83BOPdZDwbbqduKd1KqQ==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHXPR12MB999219.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(376014)(1800799024)(18002099003)(22082099003)(921020)(261102130727099003)(261026140227099003)(261021123027099003)(261022105027099003)(261021121427099003)(10067099003)(261026121527099003)(261028144727099003)(261102123227099003)(261009223027099003)(21046099003)(4143699003)(11063799006)(56012099006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?a0hyblZSMnB6U3pGeGIySE85MGxPL1BpdVdpc2lqTEJHcHVFcy9qdUwraVJP?=
- =?utf-8?B?dW54RHF0MUEySkp1a25yT3gxZnBKK0wrbmN3S3I2TzBYM3h1a0ZuQmQvbDU2?=
- =?utf-8?B?VktaY2x3dzlOR1BFVTlEM3YzZTE5dlhMUDFaeDVMWlc1ZjQ3czd4Q0lCNXVF?=
- =?utf-8?B?MExCRHFBQlFxQVkwREsybEx2RFVYc1RPUGU0aEZKRi96QzFSQUtLU1pxRldP?=
- =?utf-8?B?S1drOStGMHNVbVdkMVpPQzJGUGY5b3M3VGNVL3F0aVFWKzZFa0dnTHBVOG1N?=
- =?utf-8?B?TldTRHlXUzlWQTZiblNHUko4V2dSRWR4WUNjc1V5K25meFRFRDhRaERJRzlW?=
- =?utf-8?B?L3ZyelA1UzFzL3FCanZnR25HWEFvTDMwL0RlSFVtaHc3Qm56KzdVNXM0SGNl?=
- =?utf-8?B?WFg4aEFuMWgrNnBZYU9qWnZHbURBT2lCZDhvQ1BqRitEQWV1NHVyRXlpUTlF?=
- =?utf-8?B?U1NhL0tSMGRaTS83R015aERienBYU29YVEkxeG5GR0s0V0VmNjRMcUVIR1FP?=
- =?utf-8?B?dkJlSGlETnZaWDhNR2QwUklVRlE3ZkYzcGRwdVViMGJodzljRDVsZGQxL2N1?=
- =?utf-8?B?TEFpZ3JrS0ZKV1lYWi9Gc3kxMm5mNDNmd3UvRkxQRnRTQTN2QjNhMnY2Y3ND?=
- =?utf-8?B?ZXhNWi94TGZwMTVQM3kwNzF1cU5PYk1sc2tNWnNLL3JRZUV0UmJwdCs2Mllz?=
- =?utf-8?B?OFlYUWJVTytmVnJtaU9XeGsxQzVtVGNrTWJmOURQcC93YVFvUVlBWDJVQlg3?=
- =?utf-8?B?bkU0QUNLc0VkdEpCMnBqWVBGQmY1cW1nUnE0ZVh3KzBFU2krK2ZHYVFiYnRM?=
- =?utf-8?B?NzhQbjl4RFBrRHYyZU9ERDRtWHZwbjlFdDRBT3djcW5aYkRwWThDbTYraG5B?=
- =?utf-8?B?cXBHbGYvekIzTzBQd2Iwbkw3Rnk3SzQrV0ZJZ0QyRElIQ0YvbnJNYzVud0pL?=
- =?utf-8?B?MVliNWlSVytGT0FKZHZsQVo5YS9QMnpvcVpaUjV2MHNBN2tYMmp4RlBwODlV?=
- =?utf-8?B?eG9CVGViQXlaMHRwTHZheDJhYzUyczlhKzUwaC8wbStRR3lDbGt1QWhEbVJo?=
- =?utf-8?B?UFFvTUZkQTRKeFpyVE9ONlh5SGFpbWsvR2FBK0NFaGhNZ1FRak1ZYm1Oci9C?=
- =?utf-8?B?amRQSFlRbmpXeXFhdWpYVFdxb3BUWGxNZkJtNGlQK3U4N0ZoclB0cWNuNmVV?=
- =?utf-8?B?cU5nQmhBdDFmUllNaDJ1RTRmZE43YjJIZVRaNVdNaGRtakZwNG9mQ3ZweEQ0?=
- =?utf-8?B?aVRqVEZFY1hKdnZGTjVWWllwVnVzSW15UmN4clZJNEwxb2RGQ0IweUxnYUFk?=
- =?utf-8?B?VERLenhrQWQ3aml3RVdycGQ2dDM2TzdLUC9aczZJcUg2Ym1LRVRRL1ROcnNr?=
- =?utf-8?B?R3VmNlpSOTBmSUxqT1FhZkxkWDBxTHNzOW9icTR3aHZnR0FHQzYyNHFCaDZZ?=
- =?utf-8?B?NFd3a0ozTnRPU2g4Zk05cktxV2ZkOXBmUFlGdjRsaWM1NlBCS0dJbklXQWR3?=
- =?utf-8?B?QUYxUUxVaGpZY2hMK2U1ck83ZUpGTHpTMXY5K3pQZEM0d25kSFA4a1pQTThO?=
- =?utf-8?B?WC9uaTY5eHBHdlcxYXVBMURDK1VuMGdXb20reXA2TXQ0bjRtVmYwVkliV1lt?=
- =?utf-8?B?Z2QwTTg3Z1p1MzB2RkJSZzJMRisrRkVhRXozTHRVSkUrU2lXVHRNSGhnOFFX?=
- =?utf-8?B?K25wamNhWTNNT1AraElPM3dwZ0JSVU56ZnU0T3ljOHpVb3JDZUJrYWRTdVNo?=
- =?utf-8?B?QUFaNC83K0oxVHlQQ0FxcDNEaEY2SllPYjJ6VTlWWFNITUhjTHlXQUc4d0Jj?=
- =?utf-8?B?WG5iRjc2SUJkTXZxZ1l2RnVoY3pSNmhmdHpmeTdMVmwrdVZpS2x3TENBdURT?=
- =?utf-8?B?MmVPR1BCblVJKzZxWUdrc2NzVzYxWWk1Z3l5WXdxR3VwQVduUk5NVGVQSU1r?=
- =?utf-8?B?MVZXaXFNeTlnMlpaUmJYSWtLTzhncm50dzJyd0NNNkdXNWp3ZXpHc3hET3VK?=
- =?utf-8?B?V0pCSDRrS0pGTnJPdEF6RjRnL1VrYnJkWW9GVUdVd0hFb0l5cFlFSkRNVGhz?=
- =?utf-8?B?SmNmSkpjMGdSSnM1U05HelBHYnhoaGZ5dlVXMndqelNSYkNXT1o3MlN5NW12?=
- =?utf-8?B?RVZDRC96UWJmQWtQQ3BaNHB0YXJyVEgrWEthYTExdmJRUEZVQXBqOStkRzdi?=
- =?utf-8?B?eTE2bUlxMmV2UTFkRzNieDVQdnRKWDQyU0ptRnRiWlAvUEt0aDRSUGgvVHAr?=
- =?utf-8?B?OFFGQjI3Ri94VWJrOE9Rbzc1TEZqZkg3WjJrVGlReUp6OVc1RXNXNVVNZldi?=
- =?utf-8?B?RWpsWDM5S1FJZU1MeWhsMThtVnJCT1hhMG9mWVRicWNYSmZJVGd0Zz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ae3736e3-e67c-4da9-de37-08df578600cb
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 12:55:27.4540
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ZAi7tfi3E2o273aQjc6txXkhSb4DNBLYn81DG0XbMsJVR1GGgYIwjqw0PMVUYELVYdGVqRecNHIBccUL3pgm7Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8330
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAMHyG2sC/5XNy2rDMBCF4VcJWneKZnSxnFXfo2Qh65IIEsvIj
+ kkJfvcqgYDxzrs5s/j+JxtDSWFkx8OTlTCnMeW+Dv11YO5i+3OA5OtmxEkjkoT70GVbPAypd1O
+ 5gvUeUj855Kr5HAHG+zDkMkEwTSd5QKGVZNUcSojp8e79nuq+pHHK5e+dn/H1/ZTEztKMQBBJE
+ NkWtdH+53yz6frt8o29SjOtdbVXJ+DgDG/aaKLSbdzqYq3rvbqoukEvlGs7S1JvdbnWzV5dVp1
+ TyxuMEhuvtrpa6YLv1VXVyVmUkncyKLfWl2X5B5lW22piAgAA
+To: Andy Shevchenko <andy@kernel.org>, Linus Walleij <linusw@kernel.org>, 
+ Thomas Richard <thomas.richard@bootlin.com>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Daniele Cleri <danielecleri@aaeon.eu>, 
+ JunYingLai <junyinglai@aaeon.com.tw>, Louis Chen <louischen@aaeon.com.tw>, 
+ BillyChou <BillyChou@aaeon.com.tw>, linux-gpio@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Gary Wang <is0124@gmail.com>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.13.0
 
-On 3/12/26 23:03, Leon Romanovsky wrote:
-> From: Leon Romanovsky <leonro@nvidia.com>
-> 
-> An initrd must be able to authorize a blocked device after attestation and
-> distinguish that permission from a successful driver binding. Existing bus
-> authorization interfaces also need a way to grant access without bypassing
-> the common policy.
-> 
-> Expose policy and active trust through sysfs, with shared authorization
-> rules for bus callers. Authorizing a blocked device fixes the choice for
-> its lifetime, so a failed probe cannot reopen the decision. Require boot
-> opt-in for the new writable interface to preserve legacy attachment
-> assumptions.
-> 
-> Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
-> ---
->   Documentation/ABI/testing/sysfs-devices-trust |  32 +++++++
->   MAINTAINERS                                   |   1 +
->   drivers/base/base.h                           |   2 +
->   drivers/base/core.c                           |  15 ++-
->   drivers/base/trust.c                          | 129 ++++++++++++++++++++++++++
->   include/linux/device.h                        |   5 +
->   include/linux/device/trust.h                  |   3 +
->   7 files changed, 186 insertions(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/ABI/testing/sysfs-devices-trust b/Documentation/ABI/testing/sysfs-devices-trust
-> new file mode 100644
-> index 000000000000..54feb26ce135
-> --- /dev/null
-> +++ b/Documentation/ABI/testing/sysfs-devices-trust
-> @@ -0,0 +1,32 @@
-> +What:		/sys/devices/.../trust
-> +Date:		September 2026
-> +Contact:	driver-core@lists.linux.dev
-> +Description:
-> +		(RO) The active trust level for the device. The values are
-> +		"blocked", "adversarial", and "unrestricted". Driver core
-> +		resolves the level before driver setup and retains it through
-> +		DMA cleanup. It is "blocked" outside a binding transaction.
-> +
-> +What:		/sys/devices/.../trust_policy
-> +Date:		September 2026
-> +Contact:	driver-core@lists.linux.dev
-> +Description:
-> +		(RW) The requested trust policy for the device. The initial
-> +		value may be selected by the bus before the device is
-> +		registered; otherwise it is "bus". The policy is resolved
-> +		to an active trust level before the device is probed.
-> +
-> +		Changes through this attribute require an explicit device
-> +		trust boot option. Any such option selects an implicit
-> +		blocked default; use device_trust.default=bus to
-> +		enable them while preserving bus policy. Without one,
-> +		only writing the current policy succeeds. Existing bus
-> +		authorization interfaces remain available. Explicit unrestricted
-> +		policy disables runtime policy changes.
-> +
-> +		The values are "bus", "blocked", "adversarial", and
-> +		"unrestricted". "bus" lets the bus select the operating level.
-> +		"blocked" prevents driver binding. "adversarial" requests
-> +		classification as potentially malicious. "unrestricted" requests
-> +		normal operation. Adversarial protections depend on bus, DMA,
-> +		and driver support; classification alone adds none.
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index b726344362b4..a145aaaca2ef 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -8150,6 +8150,7 @@ L:	driver-core@lists.linux.dev
->   S:	Supported
->   T:	git git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
->   F:	Documentation/ABI/testing/sysfs-bus-drivers-probe
-> +F:	Documentation/ABI/testing/sysfs-devices-trust
->   F:	Documentation/core-api/kobject.rst
->   F:	Documentation/driver-api/driver-model/
->   F:	drivers/base/
-> diff --git a/drivers/base/base.h b/drivers/base/base.h
-> index 87e098790d09..e51637ed3719 100644
-> --- a/drivers/base/base.h
-> +++ b/drivers/base/base.h
-> @@ -195,6 +195,8 @@ void device_release_driver_internal(struct device *dev, const struct device_driv
->   
->   int device_private_init(struct device *dev);
->   
-> +extern const struct attribute_group device_trust_attr_group;
-> +
->   /* Unrestricted-only manual attachment uses the caller's subsystem serialization. */
->   void device_trust_init_state(struct device *dev);
->   int device_trust_prepare_unrestricted(struct device *dev,
-> diff --git a/drivers/base/core.c b/drivers/base/core.c
-> index c0006b3aa38f..e72424618d62 100644
-> --- a/drivers/base/core.c
-> +++ b/drivers/base/core.c
-> @@ -2999,10 +2999,14 @@ static int device_add_attrs(struct device *dev)
->   	if (error)
->   		goto err_remove_type_groups;
->   
-> +	error = device_add_group(dev, &device_trust_attr_group);
-> +	if (error)
-> +		goto err_remove_dev_groups;
-> +
->   	if (device_supports_offline(dev) && !dev_offline_disabled(dev)) {
->   		error = device_create_file(dev, &dev_attr_online);
->   		if (error)
-> -			goto err_remove_dev_groups;
-> +			goto err_remove_dev_trust_group;
->   	}
->   
->   	if (fw_devlink_flags && !fw_devlink_is_permissive() && dev->fwnode) {
-> @@ -3032,6 +3036,8 @@ static int device_add_attrs(struct device *dev)
->   	device_remove_file(dev, &dev_attr_waiting_for_supplier);
->    err_remove_dev_online:
->   	device_remove_file(dev, &dev_attr_online);
-> + err_remove_dev_trust_group:
-> +	device_remove_group(dev, &device_trust_attr_group);
->    err_remove_dev_groups:
->   	device_remove_groups(dev, dev->groups);
->    err_remove_type_groups:
-> @@ -3057,6 +3063,7 @@ static void device_remove_attrs(struct device *dev)
->   	device_remove_file(dev, &dev_attr_removable);
->   	device_remove_file(dev, &dev_attr_waiting_for_supplier);
->   	device_remove_file(dev, &dev_attr_online);
-> +	device_remove_group(dev, &device_trust_attr_group);
->   	device_remove_groups(dev, dev->groups);
->   
->   	if (type)
-> @@ -4809,6 +4816,12 @@ static int device_attrs_change_owner(struct device *dev, kuid_t kuid,
->   	if (error)
->   		return error;
->   
-> +	/* Change the trust attributes of @dev to @kuid/@kgid. */
-> +	error = sysfs_group_change_owner(kobj, &device_trust_attr_group, kuid,
-> +					 kgid);
-> +	if (error)
-> +		return error;
-> +
->   	if (device_supports_offline(dev) && !dev_offline_disabled(dev)) {
->   		/* Change online device attributes of @dev to @kuid/@kgid. */
->   		error = sysfs_file_change_owner(kobj, dev_attr_online.attr.name,
-> diff --git a/drivers/base/trust.c b/drivers/base/trust.c
-> index 01e7dfc9c6f3..684a6a7c1d8b 100644
-> --- a/drivers/base/trust.c
-> +++ b/drivers/base/trust.c
-> @@ -5,6 +5,7 @@
->   #include <linux/export.h>
->   #include <linux/init.h>
->   #include <linux/string.h>
-> +#include <linux/sysfs.h>
->   
->   #include "base.h"
->   
-> @@ -155,6 +156,134 @@ static const char * const device_trust_policy_names[] = {
->   	[DEVICE_TRUST_POLICY_UNRESTRICTED] = "unrestricted",
->   };
->   
-> +static const char * const device_trust_level_names[] = {
-> +	[DEVICE_TRUST_BLOCKED] = "blocked",
-> +	[DEVICE_TRUST_ADVERSARIAL] = "adversarial",
-> +	[DEVICE_TRUST_UNRESTRICTED] = "unrestricted",
-> +};
-> +
-> +static ssize_t trust_show(struct device *dev,
-> +			  const struct device_attribute *attr, char *buf)
-> +{
-> +	return sysfs_emit(buf, "%s\n",
-> +			  device_trust_level_names[device_get_trust_level(dev)]);
-> +}
-> +static DEVICE_ATTR_RO(trust);
-> +
-> +static ssize_t trust_policy_show(struct device *dev,
-> +				 const struct device_attribute *attr, char *buf)
-> +{
-> +	return sysfs_emit(buf, "%s\n",
-> +			  device_trust_policy_names[READ_ONCE(dev->trust_policy)]);
-> +}
-> +
-> +static bool device_trust_policy_frozen(void)
-> +{
-> +	return device_trust_configured &&
-> +		device_trust_default_policy == DEVICE_TRUST_POLICY_UNRESTRICTED;
-> +}
-> +
-> +/**
-> + * device_trust_set_policy_locked - Request policy with the device locked
-> + * @dev: registered device
-> + * @policy: requested policy
-> + *
-> + * Apply the admission rules while the caller holds the device lock.
-> + *
-> + * Return: 0 on success, -EBUSY if the policy can no longer change, or
-> + * -ENODEV if the device is being removed outside explicit unrestricted mode.
-> + */
-> +int device_trust_set_policy_locked(struct device *dev,
-> +				   enum device_trust_policy policy)
-> +{
-> +	device_lock_assert(dev);
-> +	if (device_trust_policy_frozen())
+Add support for "UP Xtreme ARL","UP Xtreme i14","UP Squared Pro 7000",
+"UP Squared i12","UP 7000" and missing groups and functions data for 
+INTC1055 & INTC1057 & INTC105E.
 
-a nit: "frozen" confused me, sounds more like "immutable" or "explicit_unrestricted".
+Fix pinmux-select set CPLD GPIO OUT not function mode for I2C pins
+on the AANT0F04.
 
-> +		return policy == dev->trust_policy ? 0 : -EBUSY;
+There are no compile-time dependencies for each file, all pin groups 
+functions data will forward to set default when pinctrl upboard probe.
+It shows an error when run-time dependencies are not mapping to right
+groups and functions.
 
-a nit: EBUSY gives some hope that it is going to allow things some time later but this is not the case here. EPERM?
+The pinctrl-upboard is provide additional driving power and pin mux 
+function through native SOC pins->FPGA/CPLD->hat pins for flexible board
+level applications. it's probe from ACPI device id AANT0F01 & AANT0F04.
 
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/pinctrl/intel.git/log/?h=for-next
 
+Note: this patch must be applied to [1] for testing functionality.
 
-Tested-by: Alexey Kardashevskiy <aik@amd.com>
-Reviewed-by: Alexey Kardashevskiy <aik@amd.com>
+Signed-off-by: Gary Wang <is0124@gmail.com>
+---
+Changes in v6:
+- Remove Intel pinctrl patches, already applied in v5.
+- Separate pinctrl upboard each logical change into a separate patch.
+- Link to v5: https://lore.kernel.org/r/20261130-upboard-pinctrl-add-intc1057-intc105e-support-v5-0-2ca1440b4e5c@gmail.com
 
-thanks,
+Changes in v5:
+- Update the fix patch to use `if` statements for improved readability.
+- Link to v4: https://lore.kernel.org/r/20261128-upboard-pinctrl-add-intc1057-intc105e-support-v4-0-029071f417d5@gmail.com
 
-> +	if (dev->p->dead)
-> +		return -ENODEV;
-> +	if (policy == dev->trust_policy)
-> +		goto set_policy;
-> +
-> +	if (dev->driver)
-> +		return -EBUSY;
-> +
-> +	switch (dev->p->trust_state) {
-> +	case DEVICE_TRUST_SELECTABLE:
-> +		if (policy == DEVICE_TRUST_POLICY_BLOCKED)
-> +			dev->p->trust_state = DEVICE_TRUST_WAITING;
-> +		break;
-> +	case DEVICE_TRUST_WAITING:
-> +		if (policy != DEVICE_TRUST_POLICY_ADVERSARIAL &&
-> +		    policy != DEVICE_TRUST_POLICY_UNRESTRICTED)
-> +			return -EBUSY;
-> +		dev->p->trust_state = DEVICE_TRUST_AUTHORIZED;
-> +		break;
-> +	default:
-> +		return -EBUSY;
-> +	}
-> +set_policy:
-> +	WRITE_ONCE(dev->trust_policy, policy);
-> +	return 0;
-> +}
-> +EXPORT_SYMBOL_GPL(device_trust_set_policy_locked);
-> +
-> +/**
-> + * device_trust_set_policy - Request a trust policy for a device
-> + * @dev: registered device
-> + * @policy: requested policy
-> + *
-> + * Apply admission rules, including on legacy boots where trust_policy writes
-> + * are unavailable. Buses with their own authorization interfaces may use this
-> + * API. Callers of device_driver_attach_unrestricted() must preserve its invariants.
-> + *
-> + * Takes the device lock except in explicit unrestricted mode, where a same-policy
-> + * request is a no-op and does not override a pending driver boot rule.
-> + *
-> + * Return: 0 on success, -EBUSY if the policy can no longer change, or
-> + * -ENODEV if the device is being removed outside explicit unrestricted mode.
-> + */
-> +int device_trust_set_policy(struct device *dev, enum device_trust_policy policy)
-> +{
-> +	int ret;
-> +
-> +	if (device_trust_policy_frozen())
-> +		return policy == READ_ONCE(dev->trust_policy) ? 0 : -EBUSY;
-> +
-> +	device_lock(dev);
-> +	ret = device_trust_set_policy_locked(dev, policy);
-> +	device_unlock(dev);
-> +	return ret;
-> +}
-> +EXPORT_SYMBOL_GPL(device_trust_set_policy);
-> +
-> +static ssize_t trust_policy_store(struct device *dev,
-> +				  const struct device_attribute *attr,
-> +				  const char *buf, size_t count)
-> +{
-> +	int policy, ret;
-> +
-> +	policy = sysfs_match_string(device_trust_policy_names, buf);
-> +	if (policy < 0)
-> +		return policy;
-> +
-> +	if (!device_trust_configured)
-> +		return policy == READ_ONCE(dev->trust_policy) ? count : -EBUSY;
-> +
-> +	ret = device_trust_set_policy(dev, policy);
-> +
-> +	return ret ? ret : count;
-> +}
-> +static DEVICE_ATTR_RW(trust_policy);
-> +
-> +static struct attribute *device_trust_attrs[] = {
-> +	&dev_attr_trust.attr,
-> +	&dev_attr_trust_policy.attr,
-> +	NULL,
-> +};
-> +
-> +const struct attribute_group device_trust_attr_group = {
-> +	.attrs = device_trust_attrs,
-> +};
->   static int __init device_trust_default_setup(char *str)
->   {
->   	int policy = match_string(device_trust_policy_names,
-> diff --git a/include/linux/device.h b/include/linux/device.h
-> index 702eb66b81bf..2914b7191d34 100644
-> --- a/include/linux/device.h
-> +++ b/include/linux/device.h
-> @@ -933,6 +933,11 @@ static inline bool device_iommu_mapped(struct device *dev)
->   	return (dev->iommu_group != NULL);
->   }
->   
-> +static inline bool device_policy_is_blocked(const struct device *dev)
-> +{
-> +	return READ_ONCE(dev->trust_policy) == DEVICE_TRUST_POLICY_BLOCKED;
-> +}
-> +
->   /* Get the wakeup routines, which depend on struct device */
->   #include <linux/pm_wakeup.h>
->   
-> diff --git a/include/linux/device/trust.h b/include/linux/device/trust.h
-> index f6f8e58a2e2b..6ce0fcd00caf 100644
-> --- a/include/linux/device/trust.h
-> +++ b/include/linux/device/trust.h
-> @@ -43,6 +43,9 @@ enum device_trust_policy {
->   void device_trust_init(struct device *dev);
->   int device_trust_prepare(struct device *dev, const struct device_driver *drv);
->   void device_trust_clear(struct device *dev);
-> +int device_trust_set_policy_locked(struct device *dev,
-> +				   enum device_trust_policy policy);
-> +int device_trust_set_policy(struct device *dev, enum device_trust_policy policy);
->   enum device_trust_level device_get_trust_level(const struct device *dev);
->   bool device_is_adversarial(const struct device *dev);
->   
-> 
+Changes in v4:
+- Add an index for ish_uart.
+- Update the fix patch using a better approach.
+- Link to v3: https://lore.kernel.org/r/20261126-upboard-pinctrl-add-intc1057-intc105e-support-v3-0-81d35c9ba246@gmail.com
 
+Changes in v3:
+- Update detailed description in the cover letter.
+- Update fixes patch detailed commit messgae.
+- Correct the I2C group mapping names for the UP Squared Pro 7000.
+- Link to v2: https://lore.kernel.org/r/20261125-upboard-pinctrl-add-intc1057-intc105e-support-v2-0-c8079f8f569f@gmail.com
+
+Changes in v2:
+- Add missing SoB.
+- Fix CPLD I2C pinmux-select by good method and update commit message.
+- Link to v1: https://lore.kernel.org/r/20261123-upboard-pinctrl-add-intc1057-intc105e-support-v1-2-f2322a91686d@gmail.com
+
+---
+Gary Wang (3):
+      pinctrl: upboard: fix I2C pinmux-select set CPLD GPIO OUT not function mode
+      pinctrl: upboard: rename a struct variable name adl-->upxadlp
+      pinctrl: upboard: add device id INTC1055 & INTC1057 & INTC105E based UP boards support
+
+ drivers/pinctrl/pinctrl-upboard.c | 111 +++++++++++++++++++++++++++++++++++---
+ 1 file changed, 103 insertions(+), 8 deletions(-)
+---
+base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
+change-id: 20261124-upboard-pinctrl-add-intc1057-intc105e-support-e87b40e13654
+
+Best regards,
 -- 
-Alexey
+Gary Wang <is0124@gmail.com>
 
