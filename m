@@ -1,101 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797033375;
-	b=VP0Fu7h2FMoE9CCxBcA2jFGUrxV2Hs05nxX4iARwOLz4Xu0w7tg/eYRTyiN0QNJqaalm
-	 hNDzGNrK5zUxsEdJBEc04PLI236jXS0XuPX6RxxZjVRidHqRcYmidtVPzAcFtOng+Gmpa
-	 TobP/bhBGv+DjkqCwQD/dNruC2kPOPgHlbiZJNx4Ai6d0ha81gfqIqcqCe7aiIPkq43nK
-	 FxRKeKF6m1yJs9e6mNL7HMAEt4gpi/1SWFOTIzs6DLS7O7HktYEqp2B5Q5znR+XquRYMa
-	 tZ3P/ADM0qOV998Bd2LlsgF4uf4wzHrgC1tr5sV5GFr1W1YYHtinFi/phzeEyfOTC0Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797033375;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797033381;
+	b=V/kKpJzn9mbI5anx93cd1Z/fJcJj05KQVcFxyRth74wYJZuyCUBBRZr2F8Dk4m+o6jYA
+	 GksvRTrAafBI22ChPKDTexCNRjyCui4Be1lG1zovhbLlauJTXo3E3eR2EexCkIzBgXriL
+	 JPi4NEwSb5kr9Etx1//3Albwhel61inpK4sIULM1/2Pg4T0fhOKpWMj8aIDjGG79afUhZ
+	 0O0RO4ESPZFv2l1s4Yu6fp/IM/5VYIaact3SkgvZZVdi1v5ymvXbecJaYxVSxTOm1BPG6
+	 X6+J6KwtoxlQMPl4gbO5Sy8N422QSTJRFIusNuNXNbRQX4b8YIE3JFXFJiGf48tf6mw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797033381;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=EAUrVdnXgJZPne/VcSsVWFAxUPO+cpghlt4qTaXGm+s=;
-	b=QRSjN8k08O/LDS1VXt03n55iDKK2EBtx8K+ftRLNMoqaVERvdgPzJEzdDJDwCu8jExVv
-	 X+/JtKpi/2tBrNASc/izIv6W7wSssNzOB6nkck7UKcyd5XvFlUoBfLtZ6p+WWs0Ea7p8v
-	 yl1+GETuk3fP2UmYU5xWoxxlqjdzshQDHnsHmfTQGRU7QiTKWczm6+TVVUk7vvG9+jyos
-	 7l1BPyIaiwGFKvMP+s1Se6BSJTGFO01W6bX5MMEn9/jDmk3hUP7ukZcisOOqYLmtg2ebO
-	 hATPFrTxrCO4sEZLUNhUZfvfxOoIi5e/Fo5RwYJz29nZ4xUrJBtUWyb2coUtUUlnpAw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Frx2PT4lwsfN92ZsNPmWuS75NO5hZpIAaNf0ZlucLmw=;
+	b=q0yQAIWO35m/GWOYMgf5s4Tkxdl4J4gYnNyX8+q3K2Zb7hrigR1J7K21YQeaJFuaxnD1
+	 Wt1ei3A7WbM7ywYflydP5yHwj+8+EOorOYbkw0XRmXP5PhQgaQEpEQC3aGtR4wZ4nfeeI
+	 3rq0fFHUvTxBFZCNJ4Cfw9Iqzit/sS5Bbv336DWt4ZLQM/fGFlnnN4GpN6gPKKIjpNW0o
+	 xGZjvtJH8Nmx/pRmGQx2Y7cD+ZbwmqajjiY8NwcD6VTaS4auQFDDbEBvAXIka9KXCE+qm
+	 hlQ4LziU87Kbk/MWFEN28Sg7560AR/PAJWpoUFicLfkPgE1/EZ2s168GAoZdTgUQjAw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ni7YshhJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.44
-Received: from mail-vs1-f44.google.com (mail-vs1-f44.google.com [209.85.217.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AI1qnSxD;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28CDB606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 23:56:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28CDB606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 737CF606A330
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 23:56:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 737CF606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ni7YshhJ
-Received: by mail-vs1-f44.google.com with SMTP id ada2fe7eead31-7d2f53aa93eso93845137.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:56:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797033374; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ml0LbdVQWrk3tmnyvw5ql/HK41c4Bg6N9S1rhvoZa3Wm28H6QD49fFMtdCXNh0k3i8
-         YsflxlMYSHaOXCsfKWQ7CBxkxuQqAUtFV7jXd3n1YDaC+nXQSIpsiOpp6+xzdHcZ6Ady
-         bSkcgsmfMVKM7iZIll4RmR/SxKQQm/heQEUpERmavL9/3yuM3JXQyb5R9f00eIVy3Un5
-         7vtyxlvSMNDN7SeNPZjlHVLkR2KJgjpPpAya8I0vnw3oHYfKU6mC/XTq57JC43BI6v2t
-         iFbBVCyzUo0PhXeBIquJ31OeazKj9fKcMPWioHFfv3ziywBTywM+v5bDKnsX6Og3mAyz
-         WG+A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=EAUrVdnXgJZPne/VcSsVWFAxUPO+cpghlt4qTaXGm+s=;
-        fh=BHo+xf3hJt9LXNu328cBEg2VsQq7ZvqmqbowVxyPzT0=;
-        b=ERxLP1uOZ3GbF3Mtppv7mZL5oVFN0TdITw3JiidKsqtlY4jqiHDTDx1khTtFWYjMLU
-         FG1jIcZKvOOYzh6B9mIpFaX1IOYZHFrcjg7k0oNQ0j3wdl18lEG8lAvXzA0kZtMS9+Uy
-         htEo/Cd23SVTfoGAZtUqSudJNFKs36POBzWP3T7GlRyaUa6Ev6kjWYS/+5FC8k3x9kti
-         AL+11d8xvkjRhlDdTy8hBMeByfnKybB3KH8cAvJbGHpahI80PF5AokrM7vnIuJzpYstR
-         8okHslMgOB4xqLVmkI9tKc9yiFbRsGKtB0CSnNtTqjt7+UKV280pY3o83wh4tWdEdRHh
-         pu9A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AI1qnSxD
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f02f04a426so13007925ad.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:56:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797033374; x=1797638174; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797033381; x=1797638181; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EAUrVdnXgJZPne/VcSsVWFAxUPO+cpghlt4qTaXGm+s=;
-        b=ni7YshhJN5BidqaS6zftGLt9BIDwXfNcYDHLx+Pzx7x9/sz1w/08tJx24iz2gvcJ9m
-         1bg/mlCelzrbHxHyUXnHubfYvycjCVeZKkOQpN+CwcPqdSJzH95AUFMqdb6wxiWOyM2t
-         vgIfwAX6vIZ2Obo0z2yZj1pJeJGvxibbJHiAAloU96ZznugkRf9L418k9etr0w+GYpQt
-         9XQodT0VLhLJYvnJe7l19V2Eis0IEzBSH//vdX6bOk9PyN+bBQxqoHo6VwTEzqvWQ0S0
-         H6ufYwKKmuaz2JA2kHKcxmLV6dmChJl7opBE/PnxVPwOMkTG+eNP8uM5bywfCUEJ7VI/
-         MPlg==
+        bh=Frx2PT4lwsfN92ZsNPmWuS75NO5hZpIAaNf0ZlucLmw=;
+        b=AI1qnSxD7rGJjHuGRwJepTHxkNyz0aoVow3oeIHbYZe9I9r+MeZByXwIp62ainhJX3
+         btjkG3jdjGO1Mhj2yzbdEKc2AtBB3bl71JQaGdklGcq5YEhB54r62XheOvC1/gEd0kHj
+         UehxPXElpTaSCFDSJnDyNgpdbHTVoGDhc4G/fLmN84qUzgVjVJu56LB+V0sMIYe0BEjg
+         B+TI1QpexlB5cETBYNGl8kYaZAq+WkN736G9Y5IeReOf3qkipE0P+NLKe4voLxxQoLj+
+         eJySTUELit0IYnM2+Ow+lhFdlu88fM5rLuT5Lq603+7kd3TFnuenuKggPu706R8sn+1f
+         L0LA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797033374; x=1797638174;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=EAUrVdnXgJZPne/VcSsVWFAxUPO+cpghlt4qTaXGm+s=;
-        b=k/jWrXFRAMGJoMz5XhRk1rMDiuwPZjDWv13t8Qx3RYKezs+fiIxXTCPNTk11FybzwB
-         +0FkaH7zwxwqIznvAPOAndBFA+8Yp4pRIOrnw87DGiBXh5XMKB7c5gJdN7cCfIRbwPgg
-         lpp0bvlcgddKLzGl7B78oQQx8uUJeNTtT6TeT+fG/HQwTNVeswnCtriktD9NWamdLICy
-         WKr2Aji7DleG3MvoibV9oTvxMseBdIn5GlQFEvMkMqdJIwjcfNUkTC6Eeiw91VZrcZkE
-         ke1dJk61HbXgrSosEfCDKWl1V0450DLqjCUV7fGbB5fpCgyQpYxI28a9bAacpSe1AeEP
-         63GA==
-X-Forwarded-Encrypted: i=1; AL+hErGZbG5OojLdOM0zBPiCNNsxGP3diAcz4Z5M/levIN19ths56hxfvPt0Y4gZmURkrJKyL1Dv/ljUvOFq7xk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHqUNsJ4LOfPiiEl+7umkqNhJIhRZxyId5u3cLGChXP48TtPuxI
-	uhJ1vDPoP2AjXDHFJ+0aDkvNkBw9gGZaTJ1qGxcqU4TS4wjvPEnJ0OlwgcAGn8ilRBYFiMJ/jSZ
-	J0r8yl6VLwcx2h3vBobBirNv8Y1iE9l4=
-X-Gm-Gg: AZFdTZfk7XpUgsPQ0A6D6UAR+86uPrck+cLicoTmq/MCanUqfSXdLUxIQ1U0i6UaInb
-	Pu70hMlzlso5N+fZvFqNucXHc0zGT0/T/SOlxcFb00jMJpMroUql4O+1JGCqmXwiq/KdSy7SaJX
-	yJ+G6UbF69HZOatFBY2L/LNMTe3BBFJne1TR1q9V+NWBjJwNfN3ixKTI/+Pz2T5nxW1owzY3dKv
-	z1AW7xd1ErWSN74QJ1Lcs+GVBA7AkVHM62a1IPryL1WQF2Cba94TXQsJA7mWaR3CkWEow7S4lCs
-	YVLLJ3bOpdTJl8O2KldWn1RqslZ/PMvcysFS2f7Ua0ljdXE+x2btbMXbLj1wYX31vX7b0ttiPli
-	Swgx3+8pCyHRPHTE0aHKP6vCp4y6V+opO9xJQCIJJQeEP7g+vnXt7pqXQ/2CTN3I7l7VtxBn8f0
-	9lZzsjxrqFK/2C0WixIOPf/NPXGHNXnyVc1fevvOAVazrQYFVnvppeqoe1WYe7GrMgguvzCh2fY
-	Wigvs6D81oPBT756QpkR4w2A14yD3Y=
-X-Received: by 2002:a05:6102:370a:b0:7db:3840:4c4e with SMTP id
- ada2fe7eead31-7db8728ae61mr509354137.3.1797033374103; Fri, 11 Dec 2026
- 15:56:14 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797033381; x=1797638181;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Frx2PT4lwsfN92ZsNPmWuS75NO5hZpIAaNf0ZlucLmw=;
+        b=y21YV99ETSFVva3gMA+l2M/4UuRoljhU0ZgE8UX9jwt0HlGjuv/0Rr55EBAihj++JV
+         aSRvEa7amXb+g1/bw+/CZg24ZbLrEMOXulH0eENLqnOXTO4Fs0D2LmpCOF2V7rQdooc5
+         2s/TpKs6lonpPPFuRU3NIx0acVARa3wdyYX+nIVsYlH715h8//lmSvbbAO7liZjMo1Fj
+         pPMLK64GdWWkHtvhJ30KelqwNW6g6WkKy1KA8SbDtUp2akNHrZhiPJY0pkUB8W2m7vF+
+         GKW3udd+MbYbSXkn1nBPE4oNDwlDYxkMZ1x+ytlFrTj2qP6ExiXYeC02FT/aoGAiunVE
+         t4lA==
+X-Forwarded-Encrypted: i=1; AL+hErH7Q1c/R7UOMxnjah0c+fQP+66KA0Lm0h5iH0FjMIBaFdXuktESBD2RA+x/12HsKKoKOLdpI3ZajskjSLU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFx/HNQ/mYpTd6GzDvXVmjMUbnv2hX3gEiNbqGYAbWTtlKdD9/s
+	IvumNVBrUB8YsmKbBgyLHW6cpcdNEsmn1PeH56yo6je2jOIUBQ3eQ1iK
+X-Gm-Gg: AZFdTZdbPPPLAvf7R71vGgFApSiQ+nMLz4XaZadO6et4/JVRkVdCKNVk64AFuLpVKPN
+	fwH6QqqDgs6wr7/9VQnb1KoOsAGd9rJFDcZqdOK8TtEHpyTZDyPTUN3ZwUqgELT7RckvN5KrGy5
+	s8nlkwmH425BbtFX1qCGn9UC/X8aVuq/wIiKJ7xrX9nwgTT/s70+aoTETAiS/tVBC1vE2b3/4CS
+	xf/kC8RWlLDt4dK+VggN9VJ5tAxAhVNf/5XXp2FzMUMVfC0nl9bMAaNkDt5x6xVU6od+TYhy4Xq
+	bTIXlgcxZPSMaM9xHVFOHvKFeLBQWoWNcv2hcMPmxL7TPOFL23CvjgLVVJiPf/oh6Vy/ziff4Mm
+	6CaDN/TmXEhAtjQw6NB4VJlZfNU9Wr+24o6Vzph+kbGIP3ZiAa7snZduvWL7gpHDtvKw2vjkbER
+	X/3mpe9wG1xTjLz8hOMffAswCLi+P2ARJjUeSpdoBepM2C9P90xTWB5NdtXZgc58CU1bbKu6IMt
+	/JQYnxasngXh/JIquW0pEXwR3vYVz6vNbS3mnQku4dq0sj8763bjHnarEEB6P3X6GnUhxMgUOCK
+	Rzn3x6rLFXJQVy7v+vRKuzziiVsTa6D9bw==
+X-Received: by 2002:a17:903:985:b0:2f0:313b:3fa0 with SMTP id d9443c01a7336-2f49f55aa3amr1721585ad.45.1797033380685;
+        Fri, 11 Dec 2026 15:56:20 -0800 (PST)
+Received: from [192.168.100.6] ([121.144.254.242])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d803c4bsm28712525ad.0.2026.12.11.15.56.16
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 15:56:20 -0800 (PST)
+Message-ID: <2ff44638-5d32-45d9-b981-cf9d2fac6197@gmail.com>
+Date: Sat, 12 Dec 2026 08:56:15 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,48 +92,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211202724.72070-1-ayushkumar2.0ds@gmail.com> <axxsep5o05LiSv3S@ashevche-desk.local>
-In-Reply-To: <axxsep5o05LiSv3S@ashevche-desk.local>
-From: AYUSH KUMAR <ayushkumar2.0ds@gmail.com>
-Date: Sat, 12 Dec 2026 05:26:03 +0530
-X-Gm-Features: Aa3M54qu9y2dNV-9RyXM17wM1Q-5N5LJ5AkqcOzVx3Sx5t7nkQkiklXe4Ox8CPw
-Message-ID: <CANGTaSqdL3LzN1og7YuaSBt5AsofMSHF6GkAqg0PmaFEFvyK0g@mail.gmail.com>
-Subject: Re: [PATCH] iio: adc: ti-ads1100: fix unbalanced regulator disable at unbind
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com, 
-	andy@kernel.org, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.18 000/583] 6.18.68-rc2 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261211105211.123655142@linuxfoundation.org>
+Content-Language: en-US
+From: Joungmin Lee <leejm516@gmail.com>
+In-Reply-To: <20261211105211.123655142@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Resending as plain text, the earlier copy did not reach the lists.
-Sorry for the duplicate.
+On 12/11/26 20:06, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.18.68 release.
+> There are 583 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+> 
+> Responses should be made by Sun, 13 Dec 2026 10:51:03 +0000.
+> Anything received after that time might be too late.
+> 
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.18.68-rc2.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.18.y
+> and the diffstat can be found below.
+> 
+> thanks,
+> 
+> greg k-h
 
-On Sat, Dec 12, 2026 at 03:04 AM, Andy Shevchenko wrote:
-> Same issue with the commit message.
 
-Will fix in v2.
+Hi, Greg:
 
-> Hmm... First of all, why wasn't this a devm_pm_runtime_set_active_enabled() call?
+6.18.68-rc2 successfully built and booted in my system without
+notable dmesg regressions. However, an unexpected EFI stub warning 
+appears from GRUB, which is not observed in 7.3.9-rc1.
 
-The driver predates that helper. I can switch to it, but on its own it
-does not fix this: its actions only disable runtime PM and mark the
-device suspended, so the actions registered before it still run with
-vdd already off.
+EFI stub: WARNING: Failed to measure data for event 1: 0x000000000000000b
 
-> Okay, but why can't we simply check in ads1100_reg_disable() that we already
-> suspended and ignore that?
+[    0.000000] Linux version 6.18.68-rc2-myllvm+ (user1@omv-zenbook) (OpenMandriva 23.1.7-1 clang version 23.1.7 (/builddir/build/BUILD/llvm-23.1.7-build/llvm-project-llvmorg-23.1.7/clang 38624ca5ce5105706a6c3f4a4ed39f29638117d8), OpenMandriva 23.1.7-1 LLD 23.1.7 (/builddir/build/BUILD/llvm-23.1.7-build/llvm-project-llvmorg-23.1.7/llvm 38624ca5ce5105706a6c3f4a4ed39f29638117d8)) #1 SMP PREEMPT_DYNAMIC Sat Dec 12 01:46:13 KST 2026
+[    0.000000] Command line: BOOT_IMAGE=/vmlinuz-6.18.68-rc2-myllvm+ root=UUID=52b2b584-3bd2-46a3-8459-cb0cec71ef2c ro quiet splash logo.nologo audit=0 rd.timeout=120 dm_mod.use_blk_mq=1 rd.systemd.show_status=0 systemd.show_status=0
 
-I looked at that, but I could not find a check that works on both paths.
-pm_runtime_status_suspended() is also true before pm_runtime_set_active(),
-so if ads1100_setup() fails in probe, vdd would stay enabled.
-pm_runtime_suspended() is false once runtime PM is disabled, which has
-already happened by the time ads1100_reg_disable() runs at unbind. And
-ads1100_disable_continuous() would still write to a powered-down chip.
+Distribution: OpenMandriva Lx (Cooker)
+Architecture: x86_64 (ASUS Zenbook UM3504DA)
+CPU: AMD Ryzen 7 7735U
+iGPU: AMD Radeon 680M
 
-> Second point is to move setup after PM runtime establishment and wrap it in
-> runtime PM get/put calls.
+Tested-by: Joungmin Lee <leejm516@gmail.com>
 
-I can restructure probe that way, but as far as I can see vdd would
-still be disabled both by runtime suspend and by the devm action, so the
-device still has to be resumed before runtime PM is torn down at unbind,
-which is what this patch does. If you and Jonathan prefer the
-restructured probe, I will do that in v2.
+Best,
+Joungmin
+
