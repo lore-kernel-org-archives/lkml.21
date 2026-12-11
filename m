@@ -1,120 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999161;
-	b=gNoWudWFMvVzBGAifLZpUjYYwWb6Wy9S/QviQoJFkK8oxxAWzZNgPxZkJ5ge2c8fez5G
-	 8PzcwyRSJ5jiDj/wJ74cs1hBI70/AhOc7Ns2WZJjXkW6+jFfd01i5ZhbuHLKpVZ1pK3Ee
-	 HXWNeRoIjfQ+IBXqYcOEl+/5F2grnSeCE1M73zcY6YgsRMgtYtFO0veeq1DLT4gKTc8EB
-	 Dhxz2a/1n0l3xeALKQrnUW45RczOruoZP/D0d56IwHwpNQi2PL9lSOJWyzCRL4JzvJei4
-	 YkxA1kyGfsBIIsCsi/n10q7JTpnHslCzU3S5nk8P0k8SKQBH2XDNwvzb7RGThRu50Iw==
+	t=1796999184;
+	b=qgrcBJGCohbQxWZJ5RDKEt/7E28z7CnIkg0ytrEkDRh97VbnLnJXpjQpSlnjIP9THTLd
+	 9b8lqClS9kpcxy6mBkBlmSf5nHuv7P1yiqJMTk7qAsQBDgygOJY2/jXwdvYwz+x0U9vEX
+	 TP5VNEUz/K4nuqgs6K/SWF23T6sUczh5TkrWYJDjcY+lCXa81Xfit4yE4GmQu5MKQuq93
+	 1w+cU62Z4sAaGqneQ5jIcI0nlzjxT+DREwFZBaP76mOslZMkfAWsKaqh0YT6LBqUcopzc
+	 JpSF3Iq19BRSrdT1tbO25IuCMlxjmac9pzAxTd/jphPTYvWyeXHbcC1wJk7JOfxw7uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999161;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=i/KjR3XlimMHa+GMxY7miVAaf0hguwki2xaR+FxLO6Y=;
-	b=OoSGXMxRvMoEu9ApxxtAs8CkCvtG0LL7gHNiK0bArTXbeSXx4cr8K+Deu0O6+/wyrkp3
-	 GJxrehs7YGZKlVVslCiu99V6YoUMPm4SkuLG4U8kxLoCu+FwkPKxurRtXw1s+LVwviLDp
-	 he2GXEDNgxNk9YTGMGAICVGZ9sZuDVNaspg8sGsieWZVf+YzDwAXZeWLltnYcySKJmOPR
-	 w9d0qxVD8P26hb4AZ4n53DCMqQOtoMNbAcvNa/I7ARdXyrOinV5mWr7rDYgCr0PpD0kV8
-	 ub0dZmSJVtlmM1IFM9Sw7PxluIbzQT9VRhMiskcl9ERbYwFmFHOhW1U8vSNjS/cpRXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999184;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=f+Uoo9EGG37yV6vMQrWJzbsZQEvHMOaSqHP//EHBFyc=;
+	b=5omw0KDdbttdi9pybxiw8VZPzCRguCNJDoxET8MQn0r9xYk5IZJLqo/65q/wE1tObvBJ
+	 PkmN7TVieZIrkREZD1CWW9PQGG2R33S4WjlvkqUiYNuQbu6YwMU/hLYx3QNNJ/YZK0poG
+	 WdSgYmAy0dgNeafDENCnpBk6a6HGnCs1PxpMtzgQowy1E887pJDNwSGDIDJagy0/Zmq9z
+	 lNY/Hjo5sSIa1Hi+e7T4Y8R9sboS9EsaRmq01WZtW+ew8WBPJPR14nIPDEdcOAMPECy5m
+	 vFFwqOqa3Q4j7qFatZYwKxxyJuR19DdpF11m0HQTsy81aZN3TUkR/jPNJaX+7M79huQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FY6uai5P;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=K6dxUyZT;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b="ODF91BY/";
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2E7E606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:26:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2E7E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53FF4606A31A;
+	Fri, 11 Dec 2026 14:26:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53FF4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FY6uai5P;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=K6dxUyZT
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8p7XP130772
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:26:00 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=i/KjR3XlimM
-	Ha+GMxY7miVAaf0hguwki2xaR+FxLO6Y=; b=FY6uai5PGrSpYcDhcJm/gI2GczQ
-	r2gNF9w3bkqL0lLEJ4KcUNTw1jh6hBVhfDTDt4Zp+7mmPT9CgVYMiZxw9NuRxGLU
-	mn9/Sh+UR0e6AQo+ORbW/KWv+9nogRVvlqeaPZcw+/jJWAATUSNm0Jeafjdgz2NT
-	dCyCTyxrTLOSLHf1Q5UDFo2gm2XiuZkp22u6hxySfRT8jHektAowZZRa1kC44F0I
-	NICnAj5FYy+2i5p0X+LHeLH/dvesHm8RDB0aSWoOSwkyfeWnjJy8PwxjMVYLURWs
-	X9FPiWcMRALLeezRYB2+gQI6vVKrazhco777IDW7+MxPlBe6x8Dveq1sP1w==
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbt8hma7-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:25:59 +0000 (GMT)
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-ce19537cccdso477852a12.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:25:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796999159; x=1797603959; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=i/KjR3XlimMHa+GMxY7miVAaf0hguwki2xaR+FxLO6Y=;
-        b=K6dxUyZTiodOvEuJvpL7MIKmMT26lbWNyusIJtFgtJpZAfzd+vx5uizXKtIEN0bTSb
-         tXIGWbXnnEMAyajNnBRMkatSi6ynugI2LYf43y4oStRvtfs/8E6F2Fg/XukZ0rZ+rLN8
-         XmfS33ZB9NhfwwNLN7ejoXXs87pS4T+Tj0NSkpfA1Oywc9LV8ZU4FB36lFJXLMuLZQFK
-         lSAkdgYU0qkT0SJQmka+ATMxP5AFhNEWamA39CgtLjj7P36ZNym8zzq/N+MAE94Dts/s
-         LgseI8AOfTL6TWWKQKPbYrsSfxd9XoF3vBaUfY/iLFF22JQtbqkBX0ReY4AwnZUGF+kj
-         7g6w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796999159; x=1797603959;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=i/KjR3XlimMHa+GMxY7miVAaf0hguwki2xaR+FxLO6Y=;
-        b=F3+S44leErdVna/SOjDs4wq3rOMyE9w2fargw8XzW6ZUMe/XNTFjMATpww3NkK1Hs6
-         hEtTGvTR4PIw7jwu/cy1yDbzeMeeqaxGSLRRYcialpBmDpALwoOAe2KPOgSWj2vfQs1+
-         nPeiF9OcZ8SbP7l1xiXtMty0ueRE7DlfDK7wB4T9Aetmd/RfxPdndnxQ0xXCg3le366S
-         BwK6CYk0x4N5atn6HQ7ECdlDPXrde7gRBxuy9qHjWbLETAb8TL3pjYxl+C2tII0dqBC5
-         5Hz0ZOEEKcxXeHwOLkgcftlenzDmFz275P79UKVQ6yurmEdeaSfaTKe/RW2oWORIf+lI
-         SRUA==
-X-Forwarded-Encrypted: i=1; AL+hErFs9FqMVuI4KANUA/+UQ8UH5BkIGHStz/X1SF9FaaAl1JVYDjkf5CWDUFgDfm2TeFgg+RATmSNlIu7MfWI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEXzqkofpqGx6TNLtf3k4qMXLO5+JWMtl6OK2BOpOKJbQ1Phif+
-	XCSs/bbN3cgGzhY2eEndipWCzM/GFv/1SvwzVdmRlyzMeqDs2+FRGdYpK1vvm2pFNl6/JP33r57
-	H60JadN4RmEeAoCR157e15r5z8Eu14IQnU/+VRJlOlOGjBboXGVE751wVKQw/htGoENs=
-X-Gm-Gg: AZFdTZdK5NW4VOEYc5HAooTciCyRz92p2PDG+SQePUrw+n5ItCK+LE8FNeB1rPsgs0n
-	xTQxm4PrgA9vuimJsAU5QoJicdys1sdjka/hm280MJ6DNdg4DY37S/1fbI6RJBHegCA+bAtuEKR
-	aASWZ8WOdPYX1Pa6lGH7GViZClrrCGnjwrE1UFMSZggSjFZI69Tv8pn+uBK0mbNoWqjCxz1YNbw
-	lBLIfnAWsXwH/Pgg1zTLWnhzzAvQHIQSDkK8t6QC3qMsKUuqotStlTCXHsly10SJbkAgDh1PcQL
-	M6i0yWqTnPCIMQfuQj1vf5NehOIAt5lgl9eB0KikgXz4w7AVeE7wnWuF2Nmmqe/CW+HULcx6nEE
-	sDjOL7aVw8UEYk5BH38jCthFxUSlp8sDnB6PGEZJA5whvYmQgYy5quYXKris4WFvh/QiVEyJ8n8
-	J11UgSh1Xqf3JSzxvhyYCoj9d3v2jDRakjaWKBgHQJDpieE3d1LmloCEw=
-X-Received: by 2002:a17:903:1a4d:b0:2ed:146c:cbad with SMTP id d9443c01a7336-2f47bb0f5c1mr29896655ad.19.1796999159312;
-        Fri, 11 Dec 2026 06:25:59 -0800 (PST)
-X-Received: by 2002:a17:903:1a4d:b0:2ed:146c:cbad with SMTP id d9443c01a7336-2f47bb0f5c1mr29896375ad.19.1796999158729;
-        Fri, 11 Dec 2026 06:25:58 -0800 (PST)
-Received: from hu-ymg-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a44c6sm19723105ad.52.2026.12.11.06.25.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 06:25:58 -0800 (PST)
-From: Yadu M G <yadu.mg@oss.qualcomm.com>
-To: Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
-        Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Manivannan Sadhasivam <mani@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        devicetree@vger.kernel.org, Bartosz Golaszewski <brgl@kernel.org>
-Subject: Re: [PATCH] dt-bindings: mailbox: Add Seca CPUCP mailbox compatible
-Date: Fri, 11 Dec 2026 19:55:53 +0530
-Message-ID: <20261211142553.1238359-1-yadu.mg@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <5bfd311f596ea5945b7c2251199d2d0ccff41133.1795517617.git.yadu.mg@oss.qualcomm.com>
-References: <5bfd311f596ea5945b7c2251199d2d0ccff41133.1795517617.git.yadu.mg@oss.qualcomm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ODF91BY/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796999182;
+	bh=TLG9UoTpIwB4pdVcwnNGVB6kkrzLvYK+tyhsiVg/VzA=;
+	h=From:Subject:Date:To:Cc:From;
+	b=ODF91BY/frGwRr67u1bGd1Oa4AX/Fc349cdHYKk5Z3raG4r4eUP3l9aB00mzRwQtk
+	 vjDvnuWg4G85Xo2dTq/69jrlIziASvXbnktD6jomruGph6Qga/uRSiBl+2GUPuK5Gh
+	 FR7dts4/XXdBCezI+iKyApUndkD1G3/MZer0gVzQRc0mjB3cjbM6zdclyxyPMjYP4U
+	 VO4YKoFUOdBRrbyMw5/L2Qm1LykFnUxFnZ7RFBnbVUXRJptN05FcmFxX9v8x78vJNF
+	 2Dz7Viu6KkF1HU8KAK2amHfN7eQbze7lnlmQu2KqKOdGUEocY17yH5RXJUP7WlT/Pd
+	 DGU4XM3L0oOJw==
+Received: from [192.168.0.15] (unknown [100.64.0.170])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: detlev)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 9211E17E0223;
+	Fri, 11 Dec 2026 15:26:20 +0100 (CET)
+From: Detlev Casanova <detlev.casanova@collabora.com>
+Subject: [PATCH v3 0/6] media: rkvdec: Enable multi-core support
+Date: Fri, 11 Dec 2026 09:26:05 -0500
+Message-Id: <20261211-rkvdec-multicore-v3-0-4046795546a1@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,36 +63,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1NyBTYWx0ZWRfXw/Wy/F39Xr3K
- QKQX3EEXPmHyJfAWNxV4qGcpFVc5giUldDrD1mJ+CLOnPXPuHUzbmH+E/Cu94hoC9FoMjnHYG4j
- onH2/rqLom/rkKQ+oGXB1DYQCHhGRXKBtUNx8RKjpV0Js/ES97hsh7i8hIa7kB4lTvtIhOhX6+z
- zRVow+8prfKfuhT09q82lf/1eK+4txV/qaTD8qHxSsVoRrbiptUKfrMng23/iB0UtelXJ6Fzia5
- miTJsa6oLnfeqXKm9MPaNizuS6xORRGDnvffSJ4C7bbss5UaWZ178GV5lwbjymOB67NwBjet1lW
- w5Ol68Gk+fXkCO6Ybv/8UU+wFZJx53AfOvCGgp31/khascFAb8bf7Ux0is4HHbUi+jcguBatlAq
- 0rUNXBwQwbCc2lTSczc1ZmwPr5ro/LvxPixprn+F8OQQLc3sytq4w9S00LtjSXIV0MuPMern9oh
- akWaI2muYEjELvMsOrQ==
-X-Proofpoint-ORIG-GUID: axfKx8TGQz7WG5tGbv6uQVAxDG2CX9-v
-X-Proofpoint-GUID: axfKx8TGQz7WG5tGbv6uQVAxDG2CX9-v
-X-Authority-Analysis: v=2.4 cv=LfOpeTfi c=1 sm=1 tr=0 ts=6b1c07f8 cx=c_pps
- a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=nMnFlzKntiaO6Jat-1kA:9 a=3WC7DwWrALyhR5TkjVHa:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1NyBTYWx0ZWRfXxWzq8j5ehT09
- ypZJ4com4AGsdNvSGk2gLAZ8jkCWLmRoWhW5BbpMGjRfT6jRu/O4sHP3iB/Cf6Iu1tgJYKEq/IQ
- znMyhySgDfQQPLE8xDFESdjTuCQlBpw=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
- priorityscore=1501 malwarescore=0 bulkscore=0 spamscore=0 impostorscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612110057
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WPy07EMAxFf6XKmqDUfSVd8R9oFq7jzATayZC0F
+ WjUfyftIIHE8lr28bl3kTh6TqIv7iLy6pMP1xyqp0LQBa9nlt7mLEBBq2qlZXxfLZOclnH2FCJ
+ Lo3VVWmxK1YHIZ7fIzn8eyNfTI6dleGOad87PRuSPJf+aH2tiwMSSwjT5uS+07RxnakMtODJom
+ sE1jTV2gLq2pu0ANaIl8dexLw7DVoFMt0XGM1a/isiaNKFTJZt+BbFrXXyaQ/w6iufRbnEQdKn
+ +d1xBqly0ddpYALL0QmEccQgRn7O2OG3b9g1QiO/7SwEAAA==
+X-Change-ID: 20260408-rkvdec-multicore-98831da51072
+To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
+ Heiko Stuebner <heiko@sntech.de>, 
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Hans Verkuil <hverkuil+cisco@kernel.org>, Jonas Karlman <jonas@kwiboo.se>
+Cc: =?utf-8?q?Sven_P=C3=BCschel?= <s.pueschel@pengutronix.de>, 
+ kernel@collabora.com, linux-media@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ Detlev Casanova <detlev.casanova@collabora.com>, 
+ Lukas Splavec <lukas.splavec@puresig.cz>, 
+ Arun Iyengar <aiyengar1990@gmail.com>, Jason Gunthorpe <jgg@ziepe.ca>
+X-Mailer: b4 0.15.2
 
-Superseded by v2, please drop this one:
-https://lore.kernel.org/r/cover.1796215830.git.yadu.mg@oss.qualcomm.com
+Since the driver is used for decoding on rk3588 and that the SoC has
+2 identical decoding cores, enable support for it.
 
-Yadu
+Instead of exposing 2 v4l2 devices to userspace, the driver will only
+expose one and handle the 2 cores transparently.
+
+The 2 cores are able to work in parallel, but only contexts are
+parallelized: 1 stream, that uses 1 context, will only be able to use
+1 core as it usually needs previous frames already decoded to use as
+reference frames.
+To avoid complex scheduling, only different streams can use cores at the
+same time.
+
+The implementation is based on Sven Püschel's RGA multi-core support[1]
+(and this patch set depends on it).
+It uses the maximum parallel jobs implementation in v4l2-core and also
+uses the same components mechanism to handle core probing.
+
+A fix for the RCB (Row and Cols Buffer) size computation is also provided
+as it was causing issues with some fluster tests.
+
+The v4l2 commit is not signed as it should be part of Sven's patch set
+v2.
+
+Performance-wise, fluster doesn't seem to run much faster, but I tested
+with an HEVC test video from Jellyfin and observed that frames start
+dropping with 6 concurrent gstreamer instances, instead of 4 without
+multi-core enabled.
+
+[1]: https://lore.kernel.org/all/20260606-spu-rga3multicore-v1-0-3ec2b15675f7@pengutronix.de/
+
+Changes in v3:
+- Rebase on 007722b8211f7b34fdf21b1e6a9c32497633ea29
+- Split multi-core/IOMMU commits
+- Reorder RCB NULL pointers check
+- Fix commit typos
+- Remove max_parallel_jobs export commit and depend on RGA's
+  multi-core series
+- Use dma api to map RCB sram buffers
+- Fix IS_ERR() mismatch on domain failure
+- Link to v2: https://patch.msgid.link/20260810-rkvdec-multicore-v2-0-986f89d22cdc@collabora.com
+
+Changes in v2:
+ - Remove job_finish/buf_done dance and use Sven's max parallel
+   implementation instead.
+ - Rework history to have a working driver at each commit.
+ - Remove the 2 cores limitation, any number of cores can be used now.
+
+Signed-off-by: Detlev Casanova <detlev.casanova@collabora.com>
+---
+Detlev Casanova (6):
+      media: rkvdec: Keep RCB to the correct size
+      media: rkvdec: Remove unused need_reset
+      media: rkvdec: Use the DMA API to map SRAM RCB buffers
+      media: rkvdec: Split into core and master platform drivers
+      media: rkvdec: Use a global IOMMU domain for all cores
+      media: rkvdec: Add multicore support
+
+ .../media/platform/rockchip/rkvdec/rkvdec-h264.c   |  17 +-
+ .../media/platform/rockchip/rkvdec/rkvdec-hevc.c   |  16 +-
+ .../media/platform/rockchip/rkvdec/rkvdec-rcb.c    | 101 ++--
+ .../media/platform/rockchip/rkvdec/rkvdec-rcb.h    |   8 +-
+ .../platform/rockchip/rkvdec/rkvdec-vdpu381-h264.c |  24 +-
+ .../platform/rockchip/rkvdec/rkvdec-vdpu381-hevc.c |  24 +-
+ .../platform/rockchip/rkvdec/rkvdec-vdpu383-h264.c |  24 +-
+ .../platform/rockchip/rkvdec/rkvdec-vdpu383-hevc.c |  26 +-
+ .../media/platform/rockchip/rkvdec/rkvdec-vp9.c    |  27 +-
+ drivers/media/platform/rockchip/rkvdec/rkvdec.c    | 615 +++++++++++++++------
+ drivers/media/platform/rockchip/rkvdec/rkvdec.h    |  31 +-
+ 11 files changed, 596 insertions(+), 317 deletions(-)
+---
+base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
+change-id: 20260408-rkvdec-multicore-98831da51072
+prerequisite-change-id: 20260602-spu-rga3multicore-ae8c8caf01e9:v2
+prerequisite-patch-id: 57496def46f4b8bf13d70a6f73dd9005b59d9ede
+prerequisite-patch-id: e89e8a899373aaaa8cd1242d30f86a957b4d7e27
+prerequisite-patch-id: d1f2bfc2a3ca3aef12a9678fe15bb93f346caf95
+prerequisite-patch-id: f46ff26bb00afaf45122256d30f68464589d9943
+prerequisite-patch-id: d516078719d7dbbdf632cfeed74e564d99777374
+prerequisite-patch-id: 6ad9550f96aeed8429737800e4afc6e35be2c3ed
+prerequisite-patch-id: 42252ba52d9c65ea011f6971395e709cc4bff684
+prerequisite-patch-id: ee88c845c3497ef96c88fe48aa0899c904ebbab7
+prerequisite-patch-id: cb6a14d144c4efa77ad6396b005fa1f97d3a834e
+prerequisite-patch-id: cb8e03525a4fb77166ebc86c91901a0b9e344ff0
+prerequisite-patch-id: d41bbe4976cbf9069ce20777787256ef53fbbd18
+prerequisite-patch-id: 73b60ff255c037c7dc36fa9bea857c7247719dc5
+prerequisite-patch-id: 280c6a3a05a9af2c9b42be2eed228c39d9fb2416
+prerequisite-patch-id: 34556969b465b8df2b44ef80db280a11f32d899d
+prerequisite-patch-id: 4d2909fb4317ff7197fbbe28952abc1b0c5889ee
+prerequisite-patch-id: 6a42180cc207a929265c148fd7518850967f5e84
+prerequisite-patch-id: 90922c8d70ee3f5d2b99109c29678d6128fefa39
+
+Best regards,
+--  
+Detlev Casanova <detlev.casanova@collabora.com>
+
