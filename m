@@ -1,97 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.21
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797000169;
-	b=e/BhngQSrA/2/dutJQZcG1l39skgCTTF/9nO2VyDmFGbFnGXmSLow0dX331mU2bLSJbz
-	 m/N3m93yDsgd6YafvrdjQ6kBoAG7L8SxkgaucaUBpyNiegSuTsf/RntqX9zT/pLTFISVe
-	 pXBqd2FnAukiS2cqALUAJHoRlLqSTb9lB6It0orl3KxDr20HKayztf/1RaArIQtMCd+wc
-	 FvJYDDtFXeKxytfOrhQ3O4GuoG+Hy9cTdJ06tWHrOaPagkljRAAwAI3eK+ZY8nMz7TLnh
-	 RUzXdKoEoiIek/tf3Ho6Cs75c/NHFj4k3jD7JOqtQ4yOUvUjSPzKVV37kaRMYB8kufA==
+	t=1797000178;
+	b=uJ8dLz192kRDm5fkmo1uczGtqBwvu5UaEKkctHs2FB/f2YzHkiuS2ZOekVS2DnNw5KmB
+	 1Zw+9f1dsHdaYhpx37Q9oQSIKO/0myO9KnAj14MNIrkzTh+MVweW6mEFW42l4XdDOrGI3
+	 HnuNe3kFVh7P5l7bVAIKYQD5dugu7+soQoHOfFMIj4XEE2P0mAUczUfDVjSpN9qPmq3tj
+	 D8brc8Io0t/fhKOLU3i6JxggqOqAX+G9bWhlXPXNptiMpQMJq4wcfx2eBTANxwUC67gfp
+	 +FinA5K7xFfvX2Jg4Be+yKTXvhZW+peyK0JanKcBlus64g+G57YBxfsSbf8J77wnQsQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000169;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=r1m1GorY/w0wSMr3+FkpmbvTNfm0PScTyFg7RFlx5B0=;
-	b=Q9MQZ8/en/CgzeF8btj7olj0qesMRve4hlWxrlRbNz3Q8waP/v0Q5xUBs2yR2LyLPVKZ
-	 WxBoGvcR2Zs34gfIQRbFxABMuaFDUTufNqxHOMKI4sdvKnCgDhv5cKOFfIvgufj63HLUY
-	 b4/s3T6AYlovgwzBpC48TY/wOOp0eekpZtW9MOy+6cGeDobc3kXnbB1wepmqWlOdYBqbq
-	 MFYAdvST8J3pezoIAYcK+EPV+mu9V9VjNe9PaYwbK59Bo/UzquHTLPRK3MOYZhY/Y7wO+
-	 Xa9IT7tQBqppw76b1EvxvpucGwZCeVCbpqJY835MUHLmpXr7wJfx1p6nUUySkDVx1tA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000178;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=57+nMLVZRDs8b+DXRK6USA4GPiVsMQYU6XzkUZDA77M=;
+	b=xDQo+MwyUtAF8h8Dg1dTU5B3KZxwSGj00RhePcctLnvMAq1ClnH71bi8KAg2XCkHpqc3
+	 GnzeRjvheTyI9ylmHVng4+mMxA4OgEsPJrLB+ogNlruXmnCpP/8g8YJUVWStjWqJ1g43I
+	 pnsuRpFj0N3H4vHJF+/xTKPyt+nJPWYQnDBDs89uwMqaW7aunuO7npLLiSR8wd/yCil+M
+	 jH4Yw9CRG5TlUSRcq9OOn8P4+GdSVhzYgTJemYfySES443/+t04ZGfzq5FNJ1Z2AzY3au
+	 F7BT6PMMwPMTvcTiCMjwa5L5d1Mu0FUY/deUgALrpKf7FZvH4ay06vzd+MglVDfDecQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amarulasolutions.com;
-	spf=pass smtp.mailfrom=amarulasolutions.com;
-	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=fsKQK4yM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
-Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=XtoBGxYm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.21
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013021.outbound.protection.outlook.com [52.101.72.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 705BD606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:42:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 705BD606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5118606A31D;
+	Fri, 11 Dec 2026 14:42:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5118606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=fsKQK4yM
-Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-67dabd38cdfso807517d50.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:42:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797000168; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YqncFnjj5c9azZeM8Y+kvmsTCaojrzyXi94g0MKxfgC+TbFbo8uEmyYCwus6zBNMQ8
-         oaDinPGY7oU/uebvL9GPpxrVRH2Qx7DyX/yz1z1j1HewpBuP+6d7jYcVygEYjTqIZYML
-         S3bc6iS4AyJ8zW6qjZupH7kVzLxPlT2/iou51pGSQg2p9uqCpwtDJbUp9nYpYLny2QaF
-         gSImLCZ6XRWK0E6HBKYokhIBJ9V2bkXXUf8rqbDRvLJZbc+niRJkpyZ1o1Rz+LgBH6Gf
-         p5cxcPOgnBeCcrFkLLZ2htVPiNrO3As63/EwUk5ASyBUC7pxTb5v+faR+3qidAKYi87d
-         XtMg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=r1m1GorY/w0wSMr3+FkpmbvTNfm0PScTyFg7RFlx5B0=;
-        fh=Da840UPBAXE2yvhwHr8pap7LEY/6xvhpC7DJmW+DC0Y=;
-        b=Y+gyWSa35A/3M3aMLsGc6rB1pRwcqlyjYO9XMim9t483bUpMJoMETj1rCg9xksnwgT
-         hYuWq35vrot6L0GJ0NNYM46vrKwAfGKgpR2Dr++XIFDz/POcQPxc7e7bNtfF9apFTjs+
-         aXJaZABO8HF7zahiO2rIiqQKeo/rM9CGMoqUlU9tDMpqyNUl9tPEUErinF7dclCU0MPs
-         sSYF8RWmIDiPCve8B+CoUcI14bziFdfsIJyKaLAkRUQ11sxEbOInICm3VdgzyLfCaERb
-         4Yl8IZ2n5AJOb00IoDnVtTnMZTF8J99ab9Uy+AcIyb1/6AJ2/iwN+HoUSDmrjNd8agXN
-         DoFw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1797000168; x=1797604968; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=r1m1GorY/w0wSMr3+FkpmbvTNfm0PScTyFg7RFlx5B0=;
-        b=fsKQK4yMFDwMTsP5oNFdiYw9ZFlqlQhhy5/RYYIidQNHSMxdWlhD2qjv3zOMRcUoce
-         kmgL6WrZdkkc6+VCP7EXuS+8HyHuh4fD7f+ZUroWgrx33tNjvTofBddq/ePos77MvGTp
-         tiP617Mo0ty7weymNPhf/5ylzqo9VZT9S0e9E=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797000168; x=1797604968;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=r1m1GorY/w0wSMr3+FkpmbvTNfm0PScTyFg7RFlx5B0=;
-        b=hIj7BSezqyr1zLnbkaLpZcloi1AEh7ePcAh+2Ic7Bv/SqJLCfRgxdKaYDckyS4qVF1
-         chFlPCcSQ+hNWrpy0HuxZ+OVnGneNo9G18xL5CPugHpByflR+xyGDttHx+vOH6LrWp5W
-         oBrgPo7Zcqgggpr4fYiaLu9dT4ivxknaV1zG3ysiBFKlnbrx0NgKYwt+umDcAibmMpv6
-         tudyNW5StbYLihX50Fz80Wuoyysg51/ddMOsegXnDc3M6id0JzyMv+RB7QQhCVyJEGXz
-         7By4e2iTXxoQ7mBwaPNPDEoDRmNVRicP+rIvH2d9vQlX5gu2QAb3YGJRiLVYgEx9/SfX
-         g3+w==
-X-Forwarded-Encrypted: i=1; AL+hErFlS5lMD7CpZOi7JwQR2oWlg3Dl+ptBxuDF+o4pQovYbuJP9TDs0+7o8rATNolz4Cp3IkOz82AcmNYlnZk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEx4r+tStXvDJJypW88iXnfwaVUBOCQLaTFeUv3LAk9wRRLOkoA
-	2Y9VKJ5gtovCNSC53kfAWrjzubGCpXCzYcujhPQkxIB7OElRYCyJdcAhRPtuAG4WjI1/b1uw/2F
-	XNI6dosBOLdsIL69+WoGVpGfNSwDnYOL/dFxcgxHARw==
-X-Gm-Gg: AZFdTZdWnOT1oNqQdV5qbOzgroXE3fUHA6/Lv7fGdvO8YATPj8tiITRcNYolLwRGuex
-	TmmEhv2KLQdDrasAL6o1bQxcqDcSZgUhcfhe77e7nCcTT1niXR6BtE3EFXAzUyi5GQpX85C9gkR
-	o6fqzzX0ySrGGNQ0DWHGDK1WgG0lGfwnYgLnAPTO4tzt571NbavPHl7gZO9SnE85m6sr0hV+tyS
-	ihXrVE983vxg1qjORFEPLAkfeImSuaGcDaplBYE5eJ6JbO/QBGl4MJKFTcymHPsX0O50kupGvra
-	Fur7vxj9KEqty4/J2UkI92tdlKIUTOlBON1kgk27vv+2uIqlqJwSsMLmeHQeQaKg2SWAz/1ZjeW
-	XJd8C8iJ0nHw1eOXL0ZJDPDEhraHL9g75sGgLA6nXF93ZZS7LzSCb3UHbn+gz9Uz606k=
-X-Received: by 2002:a05:690e:47cd:10b0:67e:cfcb:ec83 with SMTP id
- 956f58d0204a3-680501f7edbmr1080288d50.69.1797000168455; Fri, 11 Dec 2026
- 06:42:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=XtoBGxYm
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=m8tlcRmZNrf65Wg+CK8ylbWlYFCp9lbitJUfY2upIQVl/8Vp2Y5YjimCMJa8DdOUq67kZeEkNxnDfcvWxpwNp/m439a4qr1Lrh/6qcu1fXd1i+7x8FKXTVinawQMRuhQ6QRZimfu2drXGnRV/A2/5Tkn9JjJwBSxCj1WcYvJwg7D91eUzlvBTdaPU0iO2iUL+DsEPwzioF1BupjcuimgLohgUNQhfIC6vd3zKhESx9m8VqbO0FSwX+OeVZJ414+7IcyNH/4fiTJS6ECZiGKFAQpcxJdQLgaGMhUmuBXnwArv0uaC7wG+xshUDjJZQqYEnatW8UcW2fCkm9/dwYZtUQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=57+nMLVZRDs8b+DXRK6USA4GPiVsMQYU6XzkUZDA77M=;
+ b=GVm7uVmqY621yCZCL379zYEFdxmmmJjwpgdVXGQRwt72QP3jSdXKSrpWD7/OqbDfzCMTSBPawKH/dfp+MAXrdtJSmDZ7p5A1Iip4DellHmI609rJAZUOLGUzeSGoITtTrtemXR4GrjloHubwSbXbErca5G4ytkXZR3wc1a6AwABgH0M9G22NSyU3lRNgwTsuhS3dBi2iOd2mAiYInXxQnxb7Vnu7a7B065Y6piWZgpaHHGg3PFEWzIH+fXZ3rkus1bsMTuhi0Pqn0wZRzBhPzY5Sym4Z21I3m9CT5dYwQ/zlfnyq4MBV0nhjKWfP++qenozGpTb+Tvq6hSLMV1Paig==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=57+nMLVZRDs8b+DXRK6USA4GPiVsMQYU6XzkUZDA77M=;
+ b=XtoBGxYmxCZrm6Bh7KU9SrZFae3jHmzw6ZfHrZlQBMf3h7y3oyaqa/tjlxY+hTL+Vbjt8GrjH+eiKhr24pstmXFwWzDYf2KQsP0+XmnOiLgHNDZFpp+hliFLw7SveA5XSXkEvFZOTopjXVGYfLlhhSGT+U3wikjKECSaKTezLQbiPpgVJFs+OeVfuDzW8kNiuUzVPNaJi1lYukLfbMUSl6R/JHX7WxfSbOdTyggFc1eoKd9LdJy+45NqInA1Ka6FBMsGVniCtQrS8eoqcA2U5+hBo8sc0eV/jp11Ezalsiln0qdOgxnTLmoN//Znf4aGWy2tGqSVG6MnRklb4adBOQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by MA6PR04MB799950.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 14:42:54 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
+ 14:42:54 +0000
+Date: Fri, 11 Dec 2026 08:42:43 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Golla Nagendra <nagendra.golla@amd.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Michal Simek <michal.simek@amd.com>,
+	Michael Tretter <m.tretter@pengutronix.de>,
+	Harini Katakam <harini.katakam@amd.com>,
+	Shyam Pandey <radhey.shyam.pandey@amd.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>, dmaengine@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, git@amd.com
+Subject: Re: [PATCH v9 3/4] dmaengine: zynqmp_dma: avoid duplicate probe
+ error logging
+Message-ID: <axwL46hpNg4XG_c2@SMW015318>
+References: <20261210-v7_reser_series_adma-v9-0-381e4198ffe3@amd.com>
+ <20261210-v7_reser_series_adma-v9-3-381e4198ffe3@amd.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210-v7_reser_series_adma-v9-3-381e4198ffe3@amd.com>
+X-ClientProxiedBy: PH8PR07CA0025.namprd07.prod.outlook.com
+ (2603:10b6:510:2cf::13) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,128 +104,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202103901.577431-1-dario.binacchi@amarulasolutions.com>
- <20261202103901.577431-2-dario.binacchi@amarulasolutions.com> <axlwUu4wWb7VESkd@houat>
-In-Reply-To: <axlwUu4wWb7VESkd@houat>
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Date: Fri, 11 Dec 2026 15:42:36 +0100
-X-Gm-Features: Aa3M54pwYAr_Kg6d1aizq3vSet3FnGMK8tYnTgPK6li8u-j2uO2BvGOWZHlRRSA
-Message-ID: <CABGWkvpvkSa-gvkWAj-aQMn1P+ypjbH6HEE-nZduZQ2kxVLgWA@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 1/6] drm/panel: Add sro_enable_resources hook
-To: Maxime Ripard <mripard@kernel.org>
-Cc: Valeriy.Yatsenko@bshg.com, simon.holesch@bshg.com, 
-	michael@amarulasolutions.com, linux-amarula@amarulasolutions.com, 
-	Leonhard Hesse <leonhard.hesse@bshg.com>, =?UTF-8?Q?M=C3=A0xim_Pedraza_Padilla?= <maximpedraza@gmail.com>, 
-	David Airlie <airlied@gmail.com>, Jessica Zhang <jesszhan0024@gmail.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Simona Vetter <simona@ffwll.ch>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|MA6PR04MB799950:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 0779d699-2d1c-4ee7-a1fc-02a43c940977
+request-id: f52f3273-92a9-4a5e-fd72-08df57950a22
+X-MS-Office365-Filtering-Correlation-Id: f52f3273-92a9-4a5e-fd72-08df57950a22
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|23010399003|366016|19092799006|1800799024|376014|261022105027099003|18002099003|22082099003|10067099003|261021121427099003|261022075727099003|261026140227099003|261021123027099003|261028144727099003|261102123227099003|56012099006|4143699003|11063799006|261009223027099003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	hdp0xc0UqFd9LtK2Hh4o9dF+h9QDyyYqU8j1XEwkHN7JKdFv1yxuVSbllvb1WrgRC582/opjzL57wggHkElMJhWV8LukXmzY6500hsDHW+/9Uy2RDfjdLaPhtBrt5MDrfrRvtKhJoagU2PgXFHerAaHuMQ+q9+WjgfF0FEjjRn76eORSRh3PUkiAFo1eWEnYlsuHOEGNEPtiEYLjWKgqqvlX1VojAADn4mgSLWn0Mgrz6kXgNhUEkTz8ieML8vuePpHpd5v+2Brn5pHy1LinLjpWZj5Ppe2z0qC6hfrgYwNfiShUB0lr9ZVQZ5PdkZP1hSsRRSbJnPZDsuuMY3gnMiK1N37t+/qqrnYKIOHp6rLTrQaQv4wZ70kGwhsekHmnh7yREjOzp44c7OCLJXfDArZtGQBacz2LXAb1rFIn133BdICjoNrE0q0I6TvdvutLn2VXr6r9M4pKmC2W/maVJUzSOFXYhtcFxz0ckiGg41zA6hxuE/i0DL5rZ8UtHPbfro9/Evj2gjb6mJpO+ANGhpNfoooCvbHve7/rQu2Gzkw4cUb64G+r14cG7JsXUL9b9KEm6qkUdr/hVnIqjLqaL+B6fVFItwJbJsEBgC1n5oOKqJA3YAT+QMqmYBgfGIQcgaFrkOgd1VpchqQRR5l7GrVvZy/q6URf8t6PmEuC2Xk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(23010399003)(366016)(19092799006)(1800799024)(376014)(261022105027099003)(18002099003)(22082099003)(10067099003)(261021121427099003)(261022075727099003)(261026140227099003)(261021123027099003)(261028144727099003)(261102123227099003)(56012099006)(4143699003)(11063799006)(261009223027099003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?wLyizwU8BDz8WFxwGjzrDLzUanxujPgq9Rx4IpAPIaUUP0HDUwq7Dv03Q1sb?=
+ =?us-ascii?Q?0axGvHB49EBW9c7prhcupE++kpQZCdT1XAOW0SA5d5vbMIqMoJPQn834+Pcz?=
+ =?us-ascii?Q?qfwPJ6lkPXxtyj6BUGr3fTXWyAdoGCAk4vnEPVbsLQEoGUe5eSiLdKW1JVut?=
+ =?us-ascii?Q?QAVv02Sf99TooP5SmSYatEGn6CWKmPyuHEDqFazfq7Nm1vuw49fqhJI6tEU0?=
+ =?us-ascii?Q?oratZFnVobVbNxcRQwrBiKo7xg+mRjzsC2TO0OfVMbOsMMxZ6oTw8dmObQ/u?=
+ =?us-ascii?Q?9dWuis9el5MTnE0egAEcJOU1BvGw7lGeqVpxhWcax/+nfOgThKjpCmZNQP5M?=
+ =?us-ascii?Q?mLIYki/7Vf3APdghNpxl0HjOovtV9y3s/PcgMAJG9gTTTtb6JOXEUZc2elLY?=
+ =?us-ascii?Q?pqOyEFZptGYDeOnQEi7Mw+sGlA+e1kx/2izE+diF5Zsvi0Unpg4yA9pGJ3z4?=
+ =?us-ascii?Q?6iw5D2Yk1jtp/x66Xi+vYRCVf9cMqACsRu4wsYIRtHEuyAyg54XKShC81UDL?=
+ =?us-ascii?Q?7xSiDkuLT2db7CDkpzha+IY/ExjsyrHt+mNVoOei4IjDvEK4lyqnsISyu+K1?=
+ =?us-ascii?Q?p9EQX8DXIDUKHHn04iLggIAWHzvtsxqiN8GFZt8ORWCwqUpBUa9tHOnd6em1?=
+ =?us-ascii?Q?apBuJ9kjbzPTLTs55Ac0b4tZ5RSrkankeO2OVfUiva0oK3lA2HQ4cdxIwZoV?=
+ =?us-ascii?Q?AnDL8mlJOVBJXObAiWNzPLrXQE/qLXJR1DnZMGHcfqzFDXbZiOf3FH89ux1H?=
+ =?us-ascii?Q?bzHUrRtgXEMSisTEv2pHHOzyBxtJRtlUMzrCG7HyxQ1q9O3RHHCHiggWzPEQ?=
+ =?us-ascii?Q?/2hPoxg5zoo0z43+HIK0fJWZkAzgeT+hWJSzb0wJB96nTPSWRfZvbFWqhAkm?=
+ =?us-ascii?Q?+KVCkI//XSAja150rq/hNdEj5p63OE9su/akhSmvVctohqWjwFtz6CnvG6UO?=
+ =?us-ascii?Q?3NeSkcPwVrSkoAfkSpQN4cL6lpQXmggPWj+0Dnu01vhftcb5gtuu9ZxkEzfI?=
+ =?us-ascii?Q?e9rhd4aXXWhPFshrPQ9X8T8kZni6HimudZnQ3SefRBjYfs7Vb+rhsQW+PsRR?=
+ =?us-ascii?Q?FwpaeFZCKXG+bNt9nTC2DkaosqbRtDEwkLCMbi6H301gIwLgVQzK457gCCLv?=
+ =?us-ascii?Q?vQmj5AI+hXsgpuJ5oGDyqRs5AdSMyrzuAW1c/w76Vn+v4mHNLwlis9xwulkc?=
+ =?us-ascii?Q?GrV182cpFEWUNFy9b6cme4CRBSgqyqjKUuEaf8+CMYQIKyfKWtGWiIwiOxYz?=
+ =?us-ascii?Q?l79XHhyiA4vBMEKNypw3QLXDfyvwdwgsUA4ZLg4VgrzHgVsfeajTbyL2T/vv?=
+ =?us-ascii?Q?9Wrm3sYhHHupFdvoVhgdDDCxREgB3kbzq6OF47X37jOcP706WH7hSKGmbiWO?=
+ =?us-ascii?Q?/7MNDy8/T7vyQLC9udseLKL6RukbcNHu+MVxI4VWECk3u1O8zH/MjkKc/M+3?=
+ =?us-ascii?Q?3715M6mVfxpivdCnru3RLR3pDiINVGtSsjdI7HWDeGVyXUQnjWheTRb2Qp6e?=
+ =?us-ascii?Q?qVaxHnwBQNf6gjq2OL6rtCXv/ixglRdE7t3YZspzVHbumsvy5VMtYHJCXC/I?=
+ =?us-ascii?Q?kvuC4R9zaHqBLALJLyOopkg9DJEPp2224Y/aYkSxzQYKcgpPobzegZO42Yz7?=
+ =?us-ascii?Q?WZfSCVBcctdzZ8585MHFIB6+gvuo2anyqpR4DzU1o57gxRT5rjtnii824sja?=
+ =?us-ascii?Q?+fUvbQVjYuIbFafoNEbeke/j+FyZmMcBpsWSRwP+kq9Lw82ivRz4Ogecqcox?=
+ =?us-ascii?Q?Owx4Twcr5g0Bf18c34EQmACFPHaeNlBe9V/oAzZZpoYMN0BT89EG?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f52f3273-92a9-4a5e-fd72-08df57950a22
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 14:42:54.3735
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: QQ7tmHUwkZgILnn9eBiwClKyvqTbywK59DiCXXz9LjcLyNPp4U1G6U2Cf6oNm90e3bEx804Sm8ziartsgfZRUIncJLJYf5xP4ItkGNi0nBdivH8+akohFuJUpvfLECjf
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MA6PR04MB799950
 
-Hi Maxime,
-
-On Wed, Dec 9, 2026 at 4:16=E2=80=AFPM Maxime Ripard <mripard@kernel.org> w=
-rote:
+On Thu, Dec 10, 2026 at 02:57:37PM +0530, Golla Nagendra wrote:
+> Failures from zynqmp_dma_chan_probe() are already reported at the
+> failure site. request_irq failures are covered via devm_request_irq()
+> internal dev_err_probe() reporting. Logging the same failure
+> again in zynqmp_dma_probe() adds a generic duplicate message.
 >
-> On Wed, Dec 02, 2026 at 11:38:49AM +0100, Dario Binacchi wrote:
-> > When a panel is read out as active, the panel bridge prepares and
-> > enables it, so that its driver holds the resources it releases when
-> > the panel is unprepared. Doing so also resets and initializes a panel
-> > that is already displaying an image.
-> >
-> > Add the sro_enable_resources hook, for a panel driver to acquire its
-> > resources without touching the hardware. On success the panel is
-> > marked as prepared and enabled.
-> >
-> > Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-> >
-> > ---
-> >
-> > Changes in v2:
-> > - Rename the hook to sro_enable_resources
-> > - Call the hook from the panel bridge install state added by the
-> >   state readout series
-> >
-> >  drivers/gpu/drm/drm_panel.c |  8 ++++++++
-> >  include/drm/drm_panel.h     | 10 ++++++++++
-> >  2 files changed, 18 insertions(+)
-> >
-> > diff --git a/drivers/gpu/drm/drm_panel.c b/drivers/gpu/drm/drm_panel.c
-> > index ad521b6894ca..0286934de676 100644
-> > --- a/drivers/gpu/drm/drm_panel.c
-> > +++ b/drivers/gpu/drm/drm_panel.c
-> > @@ -360,6 +360,14 @@ panel_bridge_install_state(struct drm_bridge *brid=
-ge,
-> >  {
-> >       struct drm_panel *panel =3D drm_bridge_to_panel(bridge);
-> >
-> > +     /* Take over the running panel without reprogramming it */
-> > +     if (panel->funcs && panel->funcs->sro_enable_resources &&
-> > +         !panel->funcs->sro_enable_resources(panel)) {
-> > +             panel->prepared =3D true;
-> > +             panel->enabled =3D true;
-> > +             return;
-> > +     }
-> > +
-> >       if (!panel->prepared)
-> >               drm_panel_prepare(panel);
+> For -EPROBE_DEFER, the second dev_err_probe() call can overwrite the
+> previously stored deferred-probe reason with a less specific string.
+> For other non -ENOMEM failures, it produces redundant error output.
 >
-> I assume this is based on my previous patch?
-
-Yes.
-
+> Drop the generic caller-side dev_err_probe() and keep error reporting
+> at the original failure site.
 >
-> I think we should make this one standalone and merge it instead, the
+> Fixes: b0cc417c1637 ("dmaengine: Add Xilinx zynqmp dma engine driver support")
+> Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
+> ---
 
-Done in v3. A panel without the hook is left untouched.
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-> other one will never be merged because it's obviously wrong, but this
-> one is what we should be doing.
+>  drivers/dma/xilinx/zynqmp_dma.c | 4 +---
+>  1 file changed, 1 insertion(+), 3 deletions(-)
 >
-> > diff --git a/include/drm/drm_panel.h b/include/drm/drm_panel.h
-> > index d9059a9606fc..f64b4771a54a 100644
-> > --- a/include/drm/drm_panel.h
-> > +++ b/include/drm/drm_panel.h
-> > @@ -136,6 +136,16 @@ struct drm_panel_funcs {
-> >        * Allows panels to create panels-specific debugfs files.
-> >        */
-> >       void (*debugfs_init)(struct drm_panel *panel, struct dentry *root=
-);
-> > +
-> > +     /**
-> > +      * @sro_enable_resources:
-> > +      *
-> > +      * Acquire the resources of a panel found enabled when the hardwa=
-re
-> > +      * state was read out, without touching the hardware.
-> > +      *
-> > +      * This function is optional.
-> > +      */
-> > +     int (*sro_enable_resources)(struct drm_panel *panel);
+> diff --git a/drivers/dma/xilinx/zynqmp_dma.c b/drivers/dma/xilinx/zynqmp_dma.c
+> index 3b7dfa53f972..556b667f659e 100644
+> --- a/drivers/dma/xilinx/zynqmp_dma.c
+> +++ b/drivers/dma/xilinx/zynqmp_dma.c
+> @@ -1140,10 +1140,8 @@ static int zynqmp_dma_probe(struct platform_device *pdev)
+>  	}
 >
-> It's a nit, but I'd rather stick with the atomic_sro prefix here.
-
-Renamed to atomic_sro_enable_resources in v3.
-
-Thanks and regards,
-Dario
-
+>  	ret = zynqmp_dma_chan_probe(zdev, pdev);
+> -	if (ret) {
+> -		dev_err_probe(&pdev->dev, ret, "Probing channel failed\n");
+> +	if (ret)
+>  		goto free_chan_resources;
+> -	}
 >
-> Thanks
-> Maxime
-
-
-
---=20
-Dario Binacchi
-Senior Embedded Software Engineer
-M. +39 328 0625246
-dario.binacchi@amarulasolutions.com
-=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=
-=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95
-Amarula Solutions SRL
- Via Felice Cavallotti 25D, 41012 Carpi, MO, IT
-info@amarulasolutions.com
-www.amarulasolutions.com
+>  	p->dst_addr_widths = BIT(zdev->chan->bus_width / 8);
+>  	p->src_addr_widths = BIT(zdev->chan->bus_width / 8);
+>
+> --
+> 2.43.7
+>
