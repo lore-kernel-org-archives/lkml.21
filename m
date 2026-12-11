@@ -1,104 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796988906;
-	b=n5sKSGrb4tXdorXYvloOexcuWd7NW4fw+EXhmZQg74dwXe1jJi1xhAvMLfuxs7OsCyrr
-	 E/FMR7lbHdGF65bVTBQu1SyMVGkkwN53MNr1MyMmTYUeoAZ/JlvtOFNXSvF1ZQF8/j3EJ
-	 oh863+EyTAW5Bs+1gkvEDPH6YUAPWYDQ1g3v5kdS9hH5Bvbfl6/GufFJTR44k6FVaLWgr
-	 m64/dBs23Ib5tWOG1MOHxWV/+tczYAIE+vSFwqOCAEclpijr8qXFhu/PvgtXoaZmTauyB
-	 wCOeACxbUpC8aUgGGKZq9x5J9msH3rqlftCUXFzwKan01IzTTDiwqpRbrnFsMJr3pZA==
+	t=1796988951;
+	b=LgpFkaaa7AQwLmSI3s5Xp9XrQyCh+J18dMvtOAFa3InOjrqHkkj8wKDPh9MtAIghZ4DM
+	 kmNRnwdpKdxi5wuWRcTMKPEMMEuit4SGIw0PxZARkKls261aRa66dmgQcRWaxT1fFhYS0
+	 +44AT4DPOnwzmhmcp2Z5jSuL9CJoAGpoqSy5QAGuwWT9E90y6lAoMRPd4bK5ge+pv90PE
+	 83KUAGFDHNoDeOCrWeBBlSJv0ibOGqWY45XfB2z3z9ZDlJFKFbdfqN/Mugo0+nPToooVC
+	 DNosmHnL55iU/oTFFa1ueUaGxW3HOGldMOl00R/Zfq8CSJyhqbtzWxVVWifTwDhBiMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796988906;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Rspamd-Queue-Id:
-	 X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:X-Spamd-Result:
-	 X-Spam-Level:X-Spam-Score;
-	bh=/hHFe8JzXvlekOICPw55aVADmWaChZkVogJ2tkEOhKc=;
-	b=w6Iu0zLd5U722HYLH6xD8eQ5wT06pS+hX+NU2fGbHJQGp84dKJ1kVkqjoxOrI+IndWNJ
-	 zppEYhqigJ5o4ITAZY+2L5jFUSlhaJck0HsD+dh+7X6zomLfZHap4J8BlohEdLXLc0oP1
-	 k7sXTXbzUigM83KaKUcVkES0TYystfOXctxQkqxFL0AqF+hF87+Wiebm4ZD6Xtt4IMpXt
-	 uaoghokTc1H6TuH7VIuMc7ByhvPY3CTUaN14FbcHkLfe42xOlflqdAk7jPAT3QGA+i5W4
-	 sjThrKHeerqy3JOyAHJ7STq9ISP3VKR1bgHPXgcWMTzYD5NTGN7WlYzO0YWcddb2ibQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796988951;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=zmRWDDc+D/BjqKHWRKX12VDDyjqnPVEdwZSzFTGjajM=;
+	b=Phh682o47mc+Pwd5fDSSSn81objulzmrpo2SVAH07W/W5n9yy6OAqB8hl3EYc677YHNw
+	 bECk1Ai9F1riMe6TVn3M9aHD7Mshou0LYrXyrqX1LrDzU1x3LsjAG7DTpO47S5nvkpLid
+	 nzkAkrlgRx2uTvHNi5+8jREZs9IrRNNP2z+Jxh7gKP7IAZCs7KKTflP0IMejquPaB9EC8
+	 kjCrzPCDkITsxVNd13wP3urAkb3a8k03Uai43FZl+CVfwPXIhqzHbp2ML97VTKUKHC2uP
+	 HNkZpYd2eVnT+T+Pji0eqArxIsKBrtPCci2gAsir+QakXKas55YxxI6TweoyKHHXyxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JqW5V3W2;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=aehhMSof;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JqW5V3W2;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=aehhMSof;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QT5DKtKh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A15AB606A31D;
-	Fri, 11 Dec 2026 11:35:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A15AB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8284D606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:35:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JqW5V3W2;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=aehhMSof;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JqW5V3W2;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=aehhMSof
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 963481F822;
-	Fri, 11 Dec 2026 11:35:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796988903; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/hHFe8JzXvlekOICPw55aVADmWaChZkVogJ2tkEOhKc=;
-	b=JqW5V3W2jiYu13qAwBlB6sdnFbsMr8T/ZFlc3ccgGJaEZu68VGj2DqeuMjtQlUzoNpsd84
-	TXqO/qxViuvzLPdGnqTQJosAA9LNZTF+QLCZ9/i9iDuShR8UwUQ4OovjPX3/XCNUcqMTVB
-	uWketVn8r7Fy9rHVhN+M8pGbMNZsaeM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796988903;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/hHFe8JzXvlekOICPw55aVADmWaChZkVogJ2tkEOhKc=;
-	b=aehhMSofTwsblw3onCCjAGygU0kSit8YssB/F3umHNfPSsdrWMKxR/On4zjzmct5AmCHkV
-	vJZxfEf1b1KnxqBA==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=JqW5V3W2;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=aehhMSof
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796988903; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/hHFe8JzXvlekOICPw55aVADmWaChZkVogJ2tkEOhKc=;
-	b=JqW5V3W2jiYu13qAwBlB6sdnFbsMr8T/ZFlc3ccgGJaEZu68VGj2DqeuMjtQlUzoNpsd84
-	TXqO/qxViuvzLPdGnqTQJosAA9LNZTF+QLCZ9/i9iDuShR8UwUQ4OovjPX3/XCNUcqMTVB
-	uWketVn8r7Fy9rHVhN+M8pGbMNZsaeM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796988903;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/hHFe8JzXvlekOICPw55aVADmWaChZkVogJ2tkEOhKc=;
-	b=aehhMSofTwsblw3onCCjAGygU0kSit8YssB/F3umHNfPSsdrWMKxR/On4zjzmct5AmCHkV
-	vJZxfEf1b1KnxqBA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 182BD1344D;
-	Fri, 11 Dec 2026 11:35:03 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id i/vkOebfG2uWSgAAD6G6ig
-	(envelope-from <hare@suse.de>); Fri, 11 Dec 2026 11:35:03 +0000
-Message-ID: <3decbf10-b74c-4866-b8e5-c8224bb0419a@suse.de>
-Date: Fri, 11 Dec 2026 12:35:02 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QT5DKtKh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19F851F00A06
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:35:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796988951;
+	bh=zmRWDDc+D/BjqKHWRKX12VDDyjqnPVEdwZSzFTGjajM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=QT5DKtKhhSdKkIWGvtMQzyTVuzTzzLvC4lfbLmChgDDekKIl9GifrW2AJqziQSM5Q
+	 NOrV/vK16IX8FolXoTOakAip4emcYPFKcat8wRcoYD3RF5JiwuWxsIxu2a2LJ39J3l
+	 bxLpkzuongtUcpzzwT0eoHHFDwDiFMA6TM5XyEhhP/UhWp53sfLTic3kaYC878poo5
+	 7joaTESY0YI3Zao15RilkgutAir+KWnUDStgHibbGaYbUp/SjdNoEnnCmw6NCvBf7H
+	 Vi1rvyqifOC5G2p5WNES9gsHvr+EobLPS11ydIReabK3SUvP5rB3/AmlzK/fjAo8PB
+	 GpHQRKrL6i4VQ==
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b8c60e0d39so903820a12.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:35:51 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEtwtYyj22r0dA1E2HzSz42Y0oCwe8XUFqYQ/bMAV0rZWJSeMmrvwP7HJuFMn6QLMYwFx3yYYTNMPytScs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEXHDG0qpFwIuH5gNHMhNspN433bBeAaFOFRH6Qi9AO9pTqLVqa
+	X9BbiCvHsntURMGiQXhf9+K+vt+7lN9sO9stWUIwkQUkQrdhxlvoGsL1OOiTwlezX6DgUhPmzzu
+	QGPen3oXvrtTphTRaYotzqAavQ8eUsm0=
+X-Received: by 2002:a05:6402:249a:b0:6b7:221c:beb with SMTP id
+ 4fb4d7f45d1cf-6c165cc3c4emr1419562a12.0.1796988949692; Fri, 11 Dec 2026
+ 03:35:49 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,119 +59,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC net-next 3/4] handshake: pass the traffic secrets in
- the DONE command
-To: martin.nvme.dev@gmail.com, Sabrina Dubroca <sd@queasysnail.net>,
- John Fastabend <john.fastabend@gmail.com>, Jakub Kicinski <kuba@kernel.org>,
- Chuck Lever <cel@kernel.org>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>
-Cc: Willem de Bruijn <willemb@google.com>,
- Donald Hunter <donald.hunter@gmail.com>,
- =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
- Hannes Reinecke <hare@kernel.org>,
- =?UTF-8?Q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
- Eric Biggers <ebiggers@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>,
- Ard Biesheuvel <ardb@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>,
- Alistair Francis <alistair.francis@wdc.com>, netdev@vger.kernel.org,
- kernel-tls-handshake@lists.linux.dev, linux-nvme@lists.infradead.org,
- drbd-dev@lists.linbit.com, linux-crypto@vger.kernel.org,
- linux-kernel@vger.kernel.org, Martin Belanger <martin.belanger@dell.com>
-References: <20261210-keyupdate-handshake-rfc-v1-0-42c927f5b26c@gmail.com>
- <20261210-keyupdate-handshake-rfc-v1-3-42c927f5b26c@gmail.com>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <20261210-keyupdate-handshake-rfc-v1-3-42c927f5b26c@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 963481F822
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-12.00 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	XM_UA_NO_VERSION(0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[26];
-	FREEMAIL_TO(0.00)[gmail.com,queasysnail.net,kernel.org,davemloft.net,redhat.com];
-	MIME_TRACE(0.00)[0:+];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	FREEMAIL_CC(0.00)[google.com,gmail.com,fiberby.net,kernel.org,linbit.com,zx2c4.com,gondor.apana.org.au,wdc.com,vger.kernel.org,lists.linux.dev,lists.infradead.org,lists.linbit.com,dell.com];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from,2a07:de40:b281:106:10:150:64:167:received];
-	TAGGED_RCPT(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	DKIM_TRACE(0.00)[suse.de:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,suse.de:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns]
-X-Spam-Level: 
-X-Spam-Score: -12.00
+References: <20261211-b4-ntfs-extent-flags-v1-1-0d6ae579fe23@proton.me>
+In-Reply-To: <20261211-b4-ntfs-extent-flags-v1-1-0d6ae579fe23@proton.me>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Fri, 11 Dec 2026 20:35:37 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd8e0AN1N51nTOqAmQyPKbTGb8u-2G9SeBu6hivRY6dgNA@mail.gmail.com>
+X-Gm-Features: Aa3M54rRZv6ijO0Rtt6UFwosFh3tbhmmU2p2Sk_E-rDQg9o-aRNHr_ypeSZ22Hc
+Message-ID: <CAKYAXd8e0AN1N51nTOqAmQyPKbTGb8u-2G9SeBu6hivRY6dgNA@mail.gmail.com>
+Subject: Re: [PATCH] ntfs: give new attribute extents the flags of their attribute
+To: ernest.borowski.git@proton.me
+Cc: Hyunchul Lee <hyc.lee@gmail.com>, Baolin Liu <liubaolin12138@163.com>, ntfs@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/10/26 8:11 PM, Martin Belanger via B4 Relay wrote:
-> From: Martin Belanger <martin.belanger@dell.com>
-> 
-> Add the tx-secret and rx-secret attributes, so that the handshake agent
-> can pass the TLS 1.3 application traffic secrets to the kernel. An agent
-> that does not send them gets the current behavior. An agent detects
-> support from the policy of the DONE command.
-> 
-> Signed-off-by: Martin Belanger <martin.belanger@dell.com>
-> ---
->   Documentation/netlink/specs/handshake.yaml | 13 +++++++++++++
->   include/uapi/linux/handshake.h             |  2 ++
->   net/handshake/genl.c                       |  6 ++++--
->   3 files changed, 19 insertions(+), 2 deletions(-)
-> 
-> diff --git a/Documentation/netlink/specs/handshake.yaml b/Documentation/netlink/specs/handshake.yaml
-> index 0498ada2dd97..35953d0af7c7 100644
-> --- a/Documentation/netlink/specs/handshake.yaml
-> +++ b/Documentation/netlink/specs/handshake.yaml
-> @@ -96,6 +96,17 @@ attribute-sets:
->           name: remote-auth
->           type: s32
->           multi-attr: true
-> +      -
-> +        name: tx-secret
-> +        type: binary
-> +        value: 5
-> +        checks:
-> +          max-len: 48
-> +      -
-> +        name: rx-secret
-> +        type: binary
-> +        checks:
-> +          max-len: 48
->   
->   operations:
->     list:
-Ever so slightly unhappy with the hard-coded 48 here; I would have liked 
-it to be more adaptive depending on the encryption key size. But that's
-probably too much to hope at this point.
-
-So:
-
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
-
-Cheers,
-
-Hannes
--- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+On Fri, Dec 11, 2026 at 9:49=E2=80=AFAM Ernest Borowski via B4 Relay
+<devnull+ernest.borowski.git.proton.me@kernel.org> wrote:
+>
+> From: Ernest Borowski <ernest.borowski.git@proton.me>
+>
+> When the mapping pairs of a non-resident attribute no longer fit
+> in the records it already has, __ntfs_attr_update_mapping_pairs() moves
+> the rest into new extent records, creating each with flags 0.
+> For a sparse, compressed or encrypted attribute the new extents
+> therefore look like extents of a normal attribute. ntfs-3g and ntfs3
+> both copy the attribute's flags into a new extent.
+>
+> ntfs3 validates each extent by its own flags. Since commit 20fd9f64c005
+> ("fs/ntfs3: reject out-of-range evcn in mi_enum_attr()") it refuses
+> an extent of a normal attribute whose last vcn lies past the end
+> of the volume. When the mapping pairs of a sparse file written by this
+> driver fill more than one MFT record and its last extent ends past
+> the end of the volume, ntfs3 therefore marks the file bad:
+>
+>   ntfs3(loop0): ino=3D1b, mi_enum_attr
+>
+> and cannot be read, although this driver, ntfs-3g and ntfsck accept it.
+>
+> Pass the compression, sparse and encryption flags of the attribute
+> to ntfs_non_resident_attr_record_add() for new extents. Make that
+> function add the compressed_size field and set a non-zero compression
+> unit only for the first extent (lowest vcn 0), so a later extent still
+> has neither. Readers take the compression unit from the first extent,
+> and ntfs3 refuses a non-zero value in a later one, so storing it there
+> would make compressed files extended by this driver unreadable
+> for ntfs3. ntfs3 writes later extents the same way. Extents created
+> before the attribute became sparse are not updated, as with ntfs-3g.
+>
+> Reproduced on a 40 MiB volume with 512-byte clusters and fragmented free
+> space. A 52 MiB sparse file written by this driver ends up in three MFT
+> records, the last extent ending at vcn 106494 of 81919 clusters.
+>
+> A backport needs commit 8deea344965f ("ntfs: only require compressed
+> size on first extent"). Without it this driver refuses sparse extents
+> that have no compressed_size field, which includes every sparse
+> or compressed extent this patch creates after the first.
+>
+> Fixes: 495e90fa3348 ("ntfs: update attrib operations")
+> Cc: stable@vger.kernel.org # 7.3.x: 8deea344965f: ntfs: only require comp=
+ressed size on first extent
+> Cc: stable@vger.kernel.org # 7.3.x
+> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+Applied it to #ntfs-next.
+Thanks!
