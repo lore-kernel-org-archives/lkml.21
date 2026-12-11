@@ -1,57 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992289;
-	b=v91hdomYqEABfUInEgA0odv25cXe9EUxffZJYW9ZuOk2ZmX/2B6pwTaIVUFvmN+iK4tZ
-	 46sw7MbUyJS+MtS4pkSCxM8lWsfxWYIsEbK7xIhs7YQwtYczWUobofCSWcx9MM8wl+gS5
-	 /keItezsqWQz62QKY+EsRuMv8eZE1b3BCKVUWzChtJoIOrykCtnnqZnco4KzD+ZFec6Ml
-	 aTvFSm5M6nUj59E9/4YtiTlC7sGtSTUpMTYZ0dfDW4ymgI42S9WH/DgTr0IjuakvL/lO7
-	 AwoOCB6fHW4rK7e6I6VujeIwD2VC7f+xYnjhtt/NfobXRtq7+j5+XFllJYTNs3gNfuA==
+	t=1796992310;
+	b=Vg4DNBWznKjFwddVnJ6YHLqb1rN1FhWjGyNlEppmaz90iTeziWnux2IMNsQfAJr6qEVG
+	 YJHs9UaOLItYo2WIeZFBhUTH4Jdbwf/NQTmlIOBU0GNj0aWeoFO0A0p06VDz7HDGw0MIe
+	 bKBiAB0Skj7CMeu2zhIz1ipbA0p/ljKciWaR0KB20C477dhyEp0mu99XIh03UMsBvPIQv
+	 7JGismmayj47lYPZ++BDVYsudrbhqKSI0jMRHpaEKvSdS4J5kv6Ut/ASQ4nOTNkqk6Cbk
+	 fra03bChVR6yNWxRZOzYyDv0DyBHBX9QJuC85h6wyWglkmDX9Ga984SWY7WvpLxrBoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992289;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=+Wkml7xCYZWOlwJwtijlun4mKhxpFNcYai+twSNe3P4=;
-	b=FvE2g/lnrnGAfes3uGnOxccCOCfeK7CrHx6jyLVQoXezx36WMCwqgQxb+NWViIcVJAgm
-	 xO2/yrUj2mpIoBgLNqKTZRctTAXgNxp61UKgVgFDaJvt28P2qd7AAWyUXQQ+AVHdAbT2M
-	 5voOtkiOVZplEwEotQeOR/psR6hGsn+RlCQaUI0Ht2XJl26jHOZTUEsOUli2QIQDCdbH6
-	 8FX/hTAlVSSeOx4e8Lu7cnXT1l+n0b9osvxdVfFQO69ZCsHQiIxG9kNyO0N9zQNUqEEr7
-	 V3fYV1Cm3zWvyuTGs0HOjLMkXluLL5kav05wld9IVTItV1QgwkGktRwas9tWtjes5AA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992310;
+	h=Received:DKIM-Signature:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:From:To:Cc:Subject;
+	bh=LmvF0N7K0Enl+vd+Uf6MRhY2VJfsyVdO/OxKcYyd3gg=;
+	b=FqmFxH37UMt7/TUUuUg54HDCDHZ+m9VeHWYnufF/97csenmcx7xLy1rVtDgCnpDMyJzQ
+	 eSjQFWdSgINtWAhoM0sgh8jMr1z8RX1c2+4YGKtN0mscR2ZdbOKiv06fba2DH+ADbHM+G
+	 PqEMjw8Dx5XXVwXWJi5kDWIETUQNtfEok6UQYPjL9Qh7xa/o9ViJJgB9wEFbaAWlIFcCv
+	 8fznJ7EVyotynmt6fYp8ibo+FBhDOYz/o3xp04aksKKGmJM+iGvqT1tTxPzTNpXf2ZMz2
+	 Tl+aCDqN5aB247QsOhKg378upGo6cK0veLArjJCLdbYTfkQAJQfHvSxz1A29W1v50mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QHZdrZWc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VRrVAGtb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C5EF606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:31:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E06606A325;
+	Fri, 11 Dec 2026 12:31:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QHZdrZWc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DF121F0092B;
-	Fri, 11 Dec 2026 12:31:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VRrVAGtb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45F891F0092B;
+	Fri, 11 Dec 2026 12:31:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796992288;
-	bh=+Wkml7xCYZWOlwJwtijlun4mKhxpFNcYai+twSNe3P4=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=QHZdrZWcr7NYA2rAl6N7IQU7oyfVncczp8FBwWCJGj/+CEQTvYTG4MoyIztl2eKUF
-	 SRFfRo0z0ZJcdMfYKO9wjHJPDroE/Rx/fkUpp8ObB8NgswAeQ2rYyTa3DtNsF7nR29
-	 8B0I7dD1c6cQ/HRItIa4zmRr7wVH/BYS7dLT2YYEc5Xq2Y/jPU3oe9dHFMH9U8UzuS
-	 qDL/PocK8yqYU/ofn1iF/LU6EKk4Nt2qCSe29pdeXuJZI66d4tpc3PyK+XT2JjjJl8
-	 xbckbAJ2UOLS4l/Qdrc6NpJXGHm7PRnQCb5wfdYMJMXzjhtEs6VFQpZPrOkr6f0dGZ
-	 JUDmedYpvr1Ug==
-From: Christian Brauner <brauner@kernel.org>
-To: Oleg Nesterov <oleg@redhat.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Bradley Morgan <bradley.morgan@linux.dev>
-Cc: Thomas Gleixner <tglx@kernel.org>, 
- Andrea Calabrese <andrea.calabrese@amarulasolutions.com>, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261201203145.299191-1-bradley.morgan@linux.dev>
-References: <20261201203145.299191-1-bradley.morgan@linux.dev>
-Subject: Re: [PATCH] signal: simplify next_signal()
-Message-Id: <20261211-gelingen-ankaufen-logbuch-9ef449e68d86@brauner>
-Date: Fri, 11 Dec 2026 13:31:25 +0100
+	s=k20260515; t=1796992310;
+	bh=LmvF0N7K0Enl+vd+Uf6MRhY2VJfsyVdO/OxKcYyd3gg=;
+	h=Date:From:To:Cc:Subject;
+	b=VRrVAGtbXjTm+Nco/ZcQExpQHqZWT+XM4HWjVg0cKAT5A77iUryu/gSeJqu+gGk5Z
+	 Zc5Il7cxvCJbxhiE1AfRHVwbkf17IEUdpJv9fK94EPf9fYmhaA9uepLJjneq7rMwtV
+	 W+/IeGvIRXHI0ZEyotWOp7RrulcLk29p1PaLum3SyzQ4Qmln3u2pdrePp1PdFKvf9u
+	 j+Q/Zy3TWnp/AsoJIfkHUICwM7nRDJx1zZJQ0AY2s4HQ8ze1We4ci2bvLLVRTHQwXq
+	 l/ky6wwv0TGQGP9s7BAuujEobBv4v8copC5isXXm5j50hQ5dqbjDjC2D4Y9TBrqdnE
+	 bUYAFyTchLZtA==
+Date: Fri, 11 Dec 2026 13:30:49 +0100
+Message-ID: <20261211133049.a86d4abb085df167@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,38 +50,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-79e7b
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+From: Andreas Hindborg <a.hindborg@kernel.org>
+To: Breno Leitao <leitao@debian.org>
+Cc: linux-kernel@vger.kernel.org,
+ rust-for-linux@vger.kernel.org
+Subject: [GIT PULL] Rust configfs changes for v7.5-rc1
 
-On Tue, 01 Dec 2026 20:31:45 +0000, Bradley Morgan wrote:
-> Well, next_signal() has a switch over _NSIG_WORDS that special cases
-> the 1 and 2 word signal sets, but the generic loop already handles
-> both of them. The 2 word case is just the first iteration, and for 1
-> word the loop never runs at all, so none of that is needed.
-> 
-> _NSIG_WORDS is a compile time constant, so the compiler unrolls the
-> loop anyway and the switch is just duplicate code. Same thing commit
-> b7a8d7589a632 ("kernel: refactor: shorten has_pending_signals")
-> removed.
-> 
-> [...]
+Hi Breno,
 
-Applied to the kernel-7.5.misc branch of the vfs/vfs.git tree.
-Patches in the kernel-7.5.misc branch should appear in linux-next soon.
+Please pull these changes for the Rust configfs abstractions for
+v7.5-rc1. There is one fix, marked for stable, and an update of the
+'CONFIGFS [RUST]' entry in MAINTAINERS. I moved the tree to a dedicated
+repository, which is also where this pull request is fetched from.
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
+Best regards,
+Andreas Hindborg
 
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
+The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
 
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
+  Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: kernel-7.5.misc
+are available in the Git repository at:
 
-[1/1] signal: simplify next_signal()
-      https://git.kernel.org/vfs/vfs/c/945c7f1a1a09
+  https://git.kernel.org/pub/scm/linux/kernel/git/a.hindborg/configfs.git tags/rust-configfs-for-v7.5-rc1
+
+for you to fetch changes up to d66375eec700313ea6f31e65d2902476e1caba92:
+
+  MAINTAINERS: configfs-rust: move configfs-rust tree (2026-12-09 13:44:54 +0100)
+
+----------------------------------------------------------------
+Rust configfs changes for v7.5-rc1
+
+ - Set the module owner of configfs attributes created with
+   'configfs_attrs!', so that an open attribute file pins the module
+   and the module can not be unloaded while the file is open.
+
+ - Update the 'MAINTAINERS' entry to point at the new dedicated
+   configfs tree.
+
+----------------------------------------------------------------
+Andreas Hindborg (1):
+      MAINTAINERS: configfs-rust: move configfs-rust tree
+
+Shengqiang Zeng (1):
+      rust: configfs: set the module owner of attributes
+
+ MAINTAINERS             |  2 +-
+ rust/kernel/configfs.rs | 11 +++++++----
+ 2 files changed, 8 insertions(+), 5 deletions(-)
 
