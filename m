@@ -1,79 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797013681;
-	b=Ji5EZ+fbwj+lEAByVd4fM1JNNrOfT7Vmw98nXi5CciYpkrB3rv1fmVQ5AobGxM60O8dZ
-	 2Tgl0iszbUGJTjcliPJkvRlQ9F5qALCtLJ/FDxd26zaWisD1e7ulfttjiG1wbHxluo6vf
-	 Yuq/bAQ/ndbfWb06lZD46Wi3RqAEXb/Vzd0coZdh2O0HAo/bWp4sO8FwOepta2Bn/ye6+
-	 9VmgYdSiL6narF3sftqLD2Vy3Q1mzI2UqY9klFS//EvI5zYFCLvkc6mdbh191eQ7CKL9h
-	 hPbtGpelgus8mgJZoerPInVnrdawryp0nzbhieMON7m2BdX/bCsva8/0f3NP1wHx5Yg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013681;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6A6TKvhntpY06BAs3IsQmDyNdticMFszhKf2nTFgqO4=;
-	b=MFmNlTSuNVchSQMnYX5OSMpP4piOwzeVF0RmAIekKBetmsz/ikYJzWIZsfagl78nK6S7
-	 pgm75DgX+FqeDV3rtub5OryhgT4/sMt7edMrWXrh7eF6JsF286G0J3I4ZEJPdq/HUTk5B
-	 Uxtijwb0hDup55EbK7z2cKWH8WZNhHlSOi+OTZY3q493gQ3Gz6zh2mhUbDzyaHJOJEZhj
-	 CJwNIIiguHeeHwsowN4CEV7iW4ExKc+vBDqBZ/27B5CFYErXVMnmdYfUDxhaos2f8QwTH
-	 kHEaD7UM6zjLRne24fO82juITI4mO2cIeUSaziV05Wj+d5vC3h4nQvHkLd2ZFJl27gw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8OkhLBC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DCCC606A336;
-	Fri, 11 Dec 2026 18:28:01 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8OkhLBC
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797013681;
-	b=Ind2O3YknjzjaPiMLnfOCIIySKz7qRYtUa/vFi8OOGsehBmm9Q7Xpg5B2QEeAUq6CZh2
-	 rXq7LrTe5UrHp8fvEDn6QMjlJEG/xd+6Zcwf9bDZZQk5U3FdZy+dgGXaqr/Z3VfEkSVEl
-	 0OltGnyIydSRYPwFnPKDeWKzbY0D1r2r7TL+8NgZwNDuB3YVYoRE75NgvDY7BNjBn+A3a
-	 eCHcI9cOxtRbk7XSS3i/0Tx+aAWor1CRM2/d7AWeHkaa5vsUKtyKn3HigxPL96Bc1svnM
-	 b5K5jyeHbvbNsyO7B/hfkvENzfsmHSD2mactigS3qqkJJ4y8/7zGCzuR9cg+8uPBUMA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797013681;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6A6TKvhntpY06BAs3IsQmDyNdticMFszhKf2nTFgqO4=;
-	b=DrBe6D0Kj/88iANWLPxaNPxdWx1fS70pjPUMdk7UWNVAEM2XT4nHPKNyjV/ev8bFjBAu
-	 lATTJs0ouGIQtZTEeB43naZynRm8raFYXy4tGVBm7N3AHxPkO5S1p6K+XKtG1ye7v72GE
-	 LjFlbDavKv2qZrTHqRwppmt4OGs0OzsXDb5d/MPELbi9QiEnpI6OjSEF5noCWgETTfWu5
-	 VB4Nciy1sAgfvCn+2dgQJY6dpQkvUC0Az4Xrj8UfPQS63iIJfwhOvcAwg+qLVK8/FX0bm
-	 rdUiGslN4QLnppiLp7zTLzUe9Z7svANrU0rk8nU3ToA7a/amE6r7qF6aIGM1h25iQgQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797013733;
+	b=KoophN3KQYWsVDZeqhRFumOAekFrJUhmSXTHSbY3QKzqJwrVV8geJ2FZAjZJ7l91fbge
+	 QnNsa0e15ySzKJ9zI1saoVB8RsIBJs8Azqp2+/KwEhkw0nJwCQHHjIL0LAiSvFhpCK1oF
+	 kq/992z/DsRlqN84q7zP1PqTCkOMbY+6fWfN2Z7OY/pKlXiKfejBO7eIN1XBQEqJEHLPm
+	 tQs23RGjiNlrta9xVkxpI5g6SxYKe8dz8ENyywxj8QrNaI9TxjTijWNqeq854R3iytEfH
+	 BI+IE4neGAKM4IjxQNcU+RizDOBxosB2thbNWojUUng7ykDvJGB+WgAJJb0x5kl7RTQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013733;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=0i46gWzKiUVRSUltJz7adz5HzCeQ9n9QqixyS4VsD8o=;
+	b=vjmUpyXyIPN17FTfghsZLpNLfK+YRW9IUjYcDS0d/EK9nhqxjDxr70npMWzq5rLx6A2x
+	 sSoERbgHBf2+TwhaZ9W6sSyR7EY2lXvr3quwFcyblAQ8YDKaPL2N8914hqCAH3Uu9zX6K
+	 w7MiprxGU5KC2cMoba4G82imaVyHIIb2qFkbA5DapthMjjZDW8ArZ655p5Fn1RwzovWpk
+	 lhnqVsNes1ArFh1gEF2WwRUnXWLeUIOUz7tiDvGaqALlxBqMUCqcgPzuE6PH2WDUSSpmH
+	 qv5lXYBCQDUQ24ldVgNQUE0D5yNWMEMm9NHPiRVkQjsgXlPwyby1HbCFTGN8pfN3iZA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=UMXqVGn5;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8D9BF1F01564;
-	Fri, 11 Dec 2026 18:28:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797013681;
-	bh=6A6TKvhntpY06BAs3IsQmDyNdticMFszhKf2nTFgqO4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=g8OkhLBC7woNE2/2dT6yilRCDVmQXdfyGI9+ybV0C90Lr9uaup7l7qfrfDP4O4C9E
-	 5dpVsMb+deIqcwIBWD2vqBGKfFiEgyKUKkK1hlXItMBaJWP9lVk+kUb4gNRpVxn9pB
-	 sOQy6L/mLAa/csCh1pD6ldupDFvnJrsNEyKeJxxlWZzzOdmWdW2M4voUSrtRNtytse
-	 mk5POKKY6VfMCiMqSpmw6yhZyE1wuYzCykCvOaOLXDFqvKmJ8mEPObuYrUcCN5UEbc
-	 149BukPwmlD5RJ1PB8TdhhgWwcOLC3XMSOlXbpun5WolAnyrWjSjg/Rg7os2yLz9nN
-	 IW5vUfRRiHo1g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 18355529A7;
-	Fri, 11 Dec 2026 18:28:00 +0000 (UTC)
-From: Brien Oberstein via B4 Relay <devnull+coderbri.gmail.com@kernel.org>
-Date: Fri, 11 Dec 2026 13:28:01 -0500
-Subject: [PATCH net-next 2/2] net: ethernet: mtk_eth_soc: set MIB counting
- before a PPE entry binds
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 319DB606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:28:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 319DB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=UMXqVGn5
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b09a83d12aso718494a91.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:28:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797013731; x=1797618531; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0i46gWzKiUVRSUltJz7adz5HzCeQ9n9QqixyS4VsD8o=;
+        b=UMXqVGn55rgX1oYBHUPXZ2A8fk5CxSuAtBwng3NvSDhcSn2V53eAFCqj6aWTpKlFWN
+         lV74/vNiK5oq2x/MVOIcurqvkmW5xdGjLsdZXzRzIFtSLPx/E4nSGfAON8wIHyNMmrb1
+         05JkeLyfQVyfU5yIIDmPxTHLSGK3kagLQMusRDCXhwr5YlppLu7Lj8ajFyVc64cVzeS/
+         35/Rfc4mRJQoAw/YZW1GEIwLjVz3YwecmHJ+deOblPmUOqU7LUyZe+lCaSEaedFUEmBN
+         rgILpBqfrrGlrVU2KtKqjYPbxmGiVT7gXOTAF2PaAm/oMsT3qmTcT6p6uUqH6NEiQwwD
+         tdOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797013731; x=1797618531;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0i46gWzKiUVRSUltJz7adz5HzCeQ9n9QqixyS4VsD8o=;
+        b=dHb+8wGbpO5kUzTvRVTtgWj/+c7Wuz8xGx46EzM6Q1M1b5qjxMg0UzrsYa3m/lZnQg
+         x4cMUHWBuf+GNIDzhIIbZGl2PZGdKeoO1MLlwpMz7Wq1OAKBIvQdlcqmdxPmnOPD8PM3
+         Qrt2QXw4Ckeh48AKUydTNFpR5vnOclvtC+iAPnq+u/MW1RR4m1J5X2+OGy+Kfq9NcUN7
+         GiPmNujawl1IA8UJyzebzxKcZwzGLRyhdpRMqTrl4buvaW8CE2urwbn7FY4BHxBLoaYi
+         yhx7ECitGaTGFvZZQB6athC03/HXZRJfW6HBFOaC6/znxQ2pfO5cNEOCPbvRknr9p7+J
+         2z1Q==
+X-Forwarded-Encrypted: i=1; AL+hErGDYj2ivTcKhZrrjTVsaH5E0yByHb5JHVqTUOeXtDKLvKgnwv52cZH595IWw3hgaI3m4iUau1+a+iEUfgU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGan1ckNIDN2vhX6gxH9fE2ficfTfkflO8x6ueNrmmtPIY0b7IJ
+	aZW0nJpQroGqpXL4VrF8a3pZ6LnxGCQhWmePTUEl38Yy6uIPzKlabyH6n4oeF4TBN2E=
+X-Gm-Gg: AZFdTZfhYqgKsrGmoyX/JcZA/oueceeSeFf5MkAfaSXH0GXaVtwpptC/TYF3BaHQggk
+	rFMSkMHr/E5mfBil+8yeg+VyYur6YH/5Emfh4EhhvGPMiCxK+q/eotu/WbrhPrF+VsMNwtrJbED
+	kX0mzccwW6xZ8p/RExK1sHQdQ/jccMZJzD8Echqus91QH1ODPJ+x8gLQqafS6Hm4Eh9he/I4s42
+	k1js27nBJ+V/cskLqwoWY/pGKAJzFxyobvLFqyleSrusdDPAd39IuX+Hibez2RSvYByp1jIEdpb
+	2Z1kV1Q1MJ/kxNsZJEDBJF3gZLu+qfGgSnCBqWmEsPaSLfnfck5iTYyBInUgGvq0uBiCbuzOvo+
+	O8bfVKN+fXXeueHmppS/oO6OqvMdprxP/n1lNLl7wdlcIGLbTYz4eKwk4zS36gzvAyYcXCCyhVe
+	jyoSaGrmCDyDnc6UC7/11W9NTeaOjZmYXxkkOV0x9RNuf+9UOINlptmmlwbKUQk7W3YY+7IHSfH
+	7Oib6LF5VSEfK3EQNjn/fxlDl75ascxFWyQyahbvQEILO0nVG8Rg306p6EDIVoE4/fBcWFFwmWm
+	nv/7L5GTyg6acbZL49xfnXC7Wptl89CcnAi743oyYkPNYOL9OWvO8eD6U8Trh7wZhSEzRF5Pa6C
+	HBbvC15BWaLP+WjlMfbctjVqlv1qgvYg5iQDie1seOZo+MRSo
+X-Received: by 2002:a17:90b:6ce:b0:3b4:c66d:2633 with SMTP id 98e67ed59e1d1-3b8ba81bba3mr3101481a91.62.1797013731499;
+        Fri, 11 Dec 2026 10:28:51 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b90b9cb2sm2998167a91.0.2026.12.11.10.28.50
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 10:28:51 -0800 (PST)
+Message-ID: <1a109b2a-e5d0-45a2-bb9c-d8afde33b9c5@kernel.dk>
+Date: Fri, 11 Dec 2026 11:28:50 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,97 +93,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-mtk-ppe-mib-counting-v1-2-ed2b00f6ffc3@gmail.com>
-References: <20261211-mtk-ppe-mib-counting-v1-0-ed2b00f6ffc3@gmail.com>
-In-Reply-To: <20261211-mtk-ppe-mib-counting-v1-0-ed2b00f6ffc3@gmail.com>
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Daniel Golle <daniel@makrotopia.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Brien Oberstein <coderbri@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797013679; l=2788;
- i=coderbri@gmail.com; h=from:subject:message-id;
- bh=NcrsXhvSog3+56hYoDWL0T6Xg7zBTo08HOHV3OFcVMc=;
- b=XMZvMBKz2q63TMjBq2jf8cmgeZYL1IwAxJxOmibtba8I4SYf5KCLpD0r4eEwBTIbt6KrR3DJ2
- DaCrfxR1D13CraDrMrWhYuM3540BO2HyPsggKpNgTjQ2VooGada11yS
-X-Developer-Key: i=coderbri@gmail.com; a=ed25519;
- pk=21O24+mkya41Nqc3fL/I1otkl/+rxkd8PN7Bikxqfh0=
-X-Endpoint-Received: by B4 Relay for coderbri@gmail.com/default with
- auth_id=1844
-X-Original-From: Brien Oberstein <coderbri@gmail.com>
-Reply-To: coderbri@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] block: release freeze lockdep maps before the freeze
+ state can change
+To: Brahmajit Das <listout@listout.xyz>
+Cc: bvanassche@acm.org, ming.lei@redhat.com, linux-block@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ syzbot+0c1cc7a4dd90af186bc8@syzkaller.appspotmail.com,
+ Brahmajit Das <bdas@suse.de>
+References: <1f56fb2e-345f-4cc6-beaa-c78eeebfbb93@acm.org>
+ <20261211082547.447493-1-listout@listout.xyz>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <20261211082547.447493-1-listout@listout.xyz>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-From: Brien Oberstein <coderbri@gmail.com>
-
-__mtk_foe_entry_commit() writes the entry's body, then ib1, which binds
-it, and only then sets the MIB counting bit in its ib2. If the PPE reads
-the entry between the ib1 and ib2 writes, it forwards the flow's packets
-without counting them, and they are missing from the byte and packet
-counts the driver reports to the flowtable, and from there to conntrack.
-That lasts until the cache clear that ends the commit makes the PPE read
-the entry again, so only a few packets can be missed.
-
-Set the bit with the rest of the body, before the barrier that orders
-the body ahead of ib1, as MediaTek's own SDK driver does, so an entry is
-counted from the moment it binds.
-
-The order also matters beyond this window. MediaTek's driver does not
-clear the PPE cache after binding a new entry, and a change that brings
-this driver in line with it would leave an entry read mid-commit
-uncounted for as long as the PPE keeps it cached. With the bit written
-first, no such entry exists.
-
-The issue was found by an AI coding assistant (Claude) comparing this
-driver with MediaTek's SDK driver. It has not been triggered, and no
-reproducer was written: the window is a few stores long.
-
-Tested on MT7986 with OpenWrt's 6.12 kernel, where this patch has run
-with other fixes to this driver. Newly bound flows were counted as on a
-kernel without them: 20 flows at 20,000 packets a second each had
-101,800 to 102,200 packets counted 5 s after starting. Build-tested on
-net-next (arm64, W=1, no new warnings). In the generated code only
-__mtk_foe_entry_commit() changes, where the ib2 store now precedes the
-barrier and the ib1 store. No kernel selftest covers this hardware. The
-patch and this message were written with Claude.
-
-Fixes: 3fbe4d8c0e53 ("net: ethernet: mtk_eth_soc: ppe: add support for flow accounting")
-Signed-off-by: Brien Oberstein <coderbri@gmail.com>
----
- drivers/net/ethernet/mediatek/mtk_ppe.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/ethernet/mediatek/mtk_ppe.c b/drivers/net/ethernet/mediatek/mtk_ppe.c
-index 962d8ab2b216..e803896f36d8 100644
---- a/drivers/net/ethernet/mediatek/mtk_ppe.c
-+++ b/drivers/net/ethernet/mediatek/mtk_ppe.c
-@@ -634,8 +634,6 @@ __mtk_foe_entry_commit(struct mtk_ppe *ppe, struct mtk_foe_entry *entry,
- 
- 	hwe = mtk_foe_get_entry(ppe, hash);
- 	memcpy(&hwe->data, &entry->data, eth->soc->foe_entry_size - sizeof(hwe->ib1));
--	wmb();
--	hwe->ib1 = entry->ib1;
- 
- 	if (ppe->accounting) {
- 		if (mtk_is_netsys_v2_or_greater(eth))
-@@ -645,6 +643,8 @@ __mtk_foe_entry_commit(struct mtk_ppe *ppe, struct mtk_foe_entry *entry,
- 		*mtk_foe_entry_ib2(eth, hwe) |= val;
- 	}
- 
-+	wmb();
-+	hwe->ib1 = entry->ib1;
- 	dma_wmb();
- 
- 	mtk_ppe_cache_clear(ppe);
+Not sure what this is against as your patch doesn't say, but in any
+case, it doesn't apply to for-7.5/block.
 
 -- 
-2.53.0
-
-
+Jens Axboe
