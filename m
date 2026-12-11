@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796990317;
-	b=t3jAplh00z2LJvDadbFec4i6doA5++uUTQteGsr+G1XQFAX3ZFLf5J1gTDRQOtyr4Jls
-	 hhNDBgNkZGKdaKv3eCcpxLEg3HnQ5hyt/PBgzf9pRqB0hETMh0GYjw8W5JlpuZXs2H7+e
-	 924M54iWNsXd5xBFjElz/PAI2pkN7940uEvWyXet79yYkMcqvr79KARpj/cufgQQcmgo1
-	 QPsnJtheleN9SUrNpouxSCUkol97tzAZM+oaYHVGIdHnOOL5j5+vBSpB0oLpq/XMhhrnu
-	 1AOObpcaSdWkPTet/Pjav5hhPSxErdXWcH0EErys4HXHNzbCKNHjFsSmQ40yLKCRx4A==
+	t=1796990408;
+	b=p2HhiZCknFjc4Dw0aFQdNqPtlOpxKjHk/tp+XB+HTSQcFu5tTwXd9nDT4x/WpS5+hOrW
+	 SXfDCLfCHPbP9AfHCjTGbzPa3q0RH94ouvTk1q7SgY/tsN7kmyUMKzUA5IRvg9HMbqvLw
+	 MqGk6nXedx3m2cgWEQwzTIfqhqpoYcputhpL04Na7FzxTYUW6/lpdbtvh+jr66Gp4KguR
+	 9jud5cjID/b1uiggfk8S8ZdJ1rfBN0lcFvGjTpCCcttXFCRvqpAtJGCE9fKbCoF97iMMC
+	 ZxUxJAOt5sEosNNjOGP8rzqsvvzAR+YHrb8+dchRAfBuxFSJ/MQ5PoxE6a7y5XpaHvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796990317;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796990408;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
 	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
 	 Subject:From:To:Cc:Content-Type;
-	bh=XSjEbjffuB4KCGdQKUyq40CVP+V5CFY0oeJA0A1yOWc=;
-	b=Gel+S8/x6w+2RKLtbWB839o/cYwN298F33TYxMsEn5zwPZ/IyleC2vyFM3K06fLo3AYa
-	 bSN/3JU11aN1VjygOJqT56wGsH36UDMbh034LjxrTkrqfSvewE82rB/CRp87TAobeOD0a
-	 7CRde6vYIpZNYK+B2PcmLJCFrb3g1HxN2+ziclypTrErjQDgnhH49C4dhGaHoJVihxZKc
-	 vrPm9aVg6DPm0qx9UhoHa2+3nB8cgm1b7uvlQL1QXW4iTbGEOmbpqL5Z+yavToD5y1EPS
-	 pQ0KwDFem4ukJ166If0UGBMHtWO1kvT/SMqW0TLKa/GLe+tz3s2EYnBCTdeUiNqcobw==
+	bh=16ilLFYBeEaLiwbNRVE4nnnMuowLdCaFrPxDUsOQmgU=;
+	b=2nvoXNXd6OJZ7KWIUq21yuE1lOHw8QM5YxCPn+Qe0LWrsljboG/Julovj1TJG07pMdrr
+	 o60w1fzPmnQ43XrzrJdAX1v+Cu8sVBbXazyk4/kRao4V1nwpSJ6G14J/dBpLkub0XzINK
+	 NI+ukK7WxdcKOd10ZOb3NhJezAMOS3d6VUymrIEUT2DySzXXJrJmxmTdM7cED+PcDONv8
+	 wWwSKAR1mKZCb3UUI0VEfWovXDta+uhqKSYm88X3yLAhaJ+Erm+aOi3QHANeNCnzph23Y
+	 tOJhTk98I3NSPIdILMbhrSaj7WMvKtGRk/967yA+Olb6qV4jqn/1R5lxm1FYz1dr2Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=syzkaller.appspotmail.com;
 	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
@@ -26,29 +26,29 @@ Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.20
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9523606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:58:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9523606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E4BF606A327
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:00:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E4BF606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4db3db8687fso1305009b6e.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:58:36 -0800 (PST)
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-57fbeb95fe9so960290b6e.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:00:08 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796990316; x=1797595116;
+        d=1e100.net; s=20260707; t=1796990407; x=1797595207;
         h=content-type:cc:to:from:subject:message-id:in-reply-to:date
          :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=XSjEbjffuB4KCGdQKUyq40CVP+V5CFY0oeJA0A1yOWc=;
-        b=PlVVc09LZlr0tz0em9QGCUQo+FjKpyuRZeA1MPeMSuKFKOgdGPbwIAFgUIF9pGov/i
-         lTj+5pJBBDW59PhKJSAM2KvZd4UwnB7AAoWUyfCngEUAI9BH3541Fi4P8qd+yjhmq83A
-         LNlT99PdsEdU+nhWMcbiVAdTKfDKp7JYHyDjZ/MggK95TKb7NTXslsXPfghdpzEhuEBP
-         qvVE8LW5Toq4zCXfzCwkAIVNehkiRi+wMApYuhQsEOOmhVJUxPyRfuSABozSxVN8m0Qz
-         hku21hCye/O/ufRqqLYNr3+M5gcwfaeR5i7/PpNG9nznTTy7CmcytLT8nIdUolwiljLO
-         Y2Rg==
-X-Forwarded-Encrypted: i=1; AL+hErGR68fchI64Tc9AbvvcT9J+lAigKK9Qn0r9KfMYZGRslTVe5ZQTZlpPvMhTeizs1/9pbHMg4UQ2GRohjcU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9UQMHxuaVAGEmx+1DvPbiL+5U/bUdCIB+EFDxv1cN8S3mwVe7b
-	PqQ0oGDse67nasRAZh1CE5f3CJTcfz9a/nH1NgnRToSHnlYZNq1CkJi7vPFiQk5eHWajQ3Bi3aj
-	up3GDUXZVECOu9wci7YAjiQnlJtucNb3881sxXdpY9MI4/DfTqNdB8CbEPKM=
+        bh=16ilLFYBeEaLiwbNRVE4nnnMuowLdCaFrPxDUsOQmgU=;
+        b=TB6vGncPXx/1sg+VR4IRmDtAvUkIKCeOkml1hv5jBh0HYVxqXmEEWSZiWCMHxcTp4w
+         VbM3xc0qfwJnT426Fuduy66xgIsyKXXmdfIci4nvyzoTBjzKRmkLi2ERF1rVTBmfEVmJ
+         3MPd9e1Tq9hyzmhDISe1h0TNP/0C9VjtQ0R9JkwUYu64ElvIYw4VPJu3If3CkorN+6Uc
+         ToZxgL3z5iQNo+k2DMInwGI0J8EEto19jLLapWFgUW14s23Nh42GywwnpdU2KGygZwyH
+         XcwiMafp5RpKZyvxbny0GUit/P74+aTfYkR/KOWijobKUQ61I2OgfAGzJBdFRWB6lJJ5
+         +xUg==
+X-Forwarded-Encrypted: i=1; AL+hErGrbEthC2/gvFsMk365NHtgJ7IVWroZ4XkeVt1M06bxIk7WeBr81Ll6yx3CQgqqcKH9HgrR4KTAf+dJSHE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/iDNM/SUWE0gokcCPWL4RQH7M2qT0JzkfmGLB/4n2T9rWe0VkP
+	Nv3Ud28xr9mkmoyYNZtOiDdI6/Znf28aviKBxfiuigs4pFGdhVunBoC04hnYNmE+XmIIFfeJJpu
+	4JNt4WaVK4UbTiBKrRQYJazvIw6D9av6PtqJdHZM5zBDWTATPcaOCeEG9xxs=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,28 +58,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:c136:b0:573:7a6b:f32c with SMTP id
- 5614622812f47-57fc630fa1dmr2768663b6e.50.1796990315678; Fri, 11 Dec 2026
- 03:58:35 -0800 (PST)
-Date: Fri, 11 Dec 2026 03:58:35 -0800
-In-Reply-To: <CAEfrx+DpOZ64tJaB0TS8zZwZh2LNKG+ivoSAqzP4zdBG6ECTmA@mail.gmail.com>
+X-Received: by 2002:a05:6808:538f:b0:4d6:90d3:e183 with SMTP id
+ 5614622812f47-57fc6346b8emr2350063b6e.44.1796990407662; Fri, 11 Dec 2026
+ 04:00:07 -0800 (PST)
+Date: Fri, 11 Dec 2026 04:00:07 -0800
+In-Reply-To: <CAEfrx+Cgqv4kqn=LyUGYSCcLRY=-Fp=NUpgaPU=5YkR61239RA@mail.gmail.com>
 X-Google-Appengine-App-Id: s~syzkaller
 X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b1be56b.66d32aa5.2571cb.0009.GAE@google.com>
-Subject: Re: #syz test
+Message-ID: <6b1be5c7.77af066b.f53e0.000c.GAE@google.com>
+Subject: Re: Syzkaller sandbox validation
 From: syzbot <syzbot+88fa0dd41fb7ef4d9f47@syzkaller.appspotmail.com>
 To: spannme41@gmail.com
 Cc: spannme41@gmail.com, linux-kernel@vger.kernel.org, 
 	syzkaller-bugs@googlegroups.com
 Content-Type: text/plain; charset="UTF-8"
 
-> #syz test: https://github.com/jordan-edgar2002/syz-passwd-poc.git main
+> #syz test: https://github.com/jordan-edgar2002/syz-passwd-sandbox-poc.git main
 
-Command #1:
-Patch testing via #syz test is temporarily disabled.
-See https://github.com/google/syzkaller/issues/8122 for details.
-
-Command #2:
 Patch testing via #syz test is temporarily disabled.
 See https://github.com/google/syzkaller/issues/8122 for details.
 
