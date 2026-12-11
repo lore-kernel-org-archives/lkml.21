@@ -1,92 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796993524;
-	b=l14M90ZVaVLR2V2JHtKzQotIVBpsupTxzDTCbhld8BJcDDiV/Zr564zHCitpikYrKhzJ
-	 gX1D+8fYHitPmnWKgGKuL1P+6hDDO37R2WeVyL4F1goszx9s2yoAq5qS6/0cWnQk8StN9
-	 FCXJO1ihiR0wwWb+BgddEf3gptKv5dWXZZ3O4wfsm0XDYLZDPZynQWWVx+6cSGn2QjOb0
-	 JltYaKyzEUl3jt7Mtz9T28cBOrg2eORSKydgWK+ZKJSd/LmRKYT6Nq0UAYErDaRVd7CBx
-	 aHM/G2Uup3SSvQG0tSXb0GbWsYCc5d1fF95593cxQCCf9BhM69w4NOyZJCDRkguRHvg==
+	t=1796993539;
+	b=wSjhBjtGJyqUFTvhKBFzWvEJxhK0K68QY4EADdsz0bHVsv2c0KWCD67LHIvQgpEGpWKP
+	 p6Ag/twTeIcPQydBwg041s9QTPPwTNruxB22TatMlu5kUpZWqRGtQ1uFWgg0uWY8PSpb4
+	 ZsLN0De34hVEEDFCCHstgqLS0rauUFGlQUGe4xJZ+PQxQwzPMDqhWO5GYyuFTqpfd1YQB
+	 bw4aPza8BbtadtIJazNWh6A4UVk3sMgrxoAfR4vH4UIsS8H3V1Z2fcpfB4olvKBWvOwJf
+	 QgmXNevYa7mGXuktCWj6De86btmzchKlH9DLfyJ/pUg34FumImfntJ1ibtpg0xblfRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796993524;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796993539;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=D0jZXP557l5GImrc57MzQbdlEFNrMtSBu2liOURPD4E=;
-	b=2xnaOCEu1YP0qm9N30YqfdgJjbTyO5d0Z40dKqXaWTLSFovk5pjLxt6i8dKO78iZoEd7
-	 7pnxFP514Dnhuq1AswLLAP8berclETyoO8NrT1yC+1nXzP2b42yd/VHjpE2kcTlCIrpt9
-	 FtkCXKTZeFceyWHU12GNoj/vRpbsmVFr9CWtpfsBBm++ViZ5lU0yEMIoUby3oSo5DET+o
-	 AgSo7tvk1gxq3pvH/7yS4RBAnIiuqGP2OLvZfNMosFsvheVyBNWusd3L6t300BLG5oswJ
-	 VYKGf7zAJlN6QlwmjSNLJkRpek+dZpO1Zg+f7rgtK7JsqE/bHso56hhSwQVjbMiCxjA==
+	bh=aA0T9bFvkpYP8FnjBVFuhMcc0HBFjt4Uv09ysxltu/U=;
+	b=xXnmObJK8HZSRYNnQSV30oFI2Ere/0Vhop6WsSIXjmUSfptgbVfKceoTrNH566/HocT2
+	 YbXyyC4tu99maN9ucfunacgj4GNmq8vpeelRXGppQduIgjfZRyG+NOJFWzo0S7ikAQ4Cy
+	 zzgPw6tVEB3gdeJ79L1iqOaGavEinTyGb4ewf7mxeZLmrkrT9Hry3hSGpTTEQxDpEnabq
+	 Xd61b1fk7xAhxE8xTr9mvgsHHHKIsNuM292aHdDxsz+KHnL10A0sda9SejRuSyzVvT/L/
+	 jibhJIuJ5SRRXA7i0GsjQVtx5MU2YgNy/T6a9NJv9USi2rotdrjpzgak7vUF2DLImfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zu0L9PDh;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CKAEOJN5;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BC36606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:52:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BC36606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64FD0606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:52:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64FD0606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zu0L9PDh
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38747f42472so1276240eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:52:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CKAEOJN5
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38747f42472so1276521eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:52:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796993523; x=1797598323; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796993538; x=1797598338; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=D0jZXP557l5GImrc57MzQbdlEFNrMtSBu2liOURPD4E=;
-        b=zu0L9PDhd0D/QRMq1NcztE65O8TJCSZ74ytBGjMm0/vHQpzUSYK26qw0QqSAFf/JW/
-         LmwId/4mNW2GTz9CF2m2ZSpKElL3IYZH3lKpP5hL8T2KMmdDv8upc/oUYNCp2s76aU74
-         ain3NfZuJKNULxqmP7VihsS378jsQZlOXLWNsJ4Va+UXNiTHFBUo7S7WRenUGE9Wez3F
-         sw2ELxS/l7J1Fv8CHiMy9Jz8u9DtVx1ByHrAM3qZlLrRjD8GsDsuc12fxgID6jCPlQzw
-         R1dZN0Mi5NpOHHVHihZw9f2rp7nEbphFjLmzlEgQmsyZO1OWPNHMQj6uvyNQBAoeF1lU
-         kzvw==
+        bh=aA0T9bFvkpYP8FnjBVFuhMcc0HBFjt4Uv09ysxltu/U=;
+        b=CKAEOJN5GwHrQ9c2zcUsMDLPAJ2N8H0HtpYlv/1ciPGhX6vUvxLl7Z89K6l+Wx1pYa
+         m50O5k+7wh1RNeLfVgHHYn2/tqdp+8re8X8FUlI1y+Q3bsLXivuh70P5P6X01HeD100K
+         71Txkogq9qeXb1ch6lfCPWum94//koPZ79o86L37VjhLr418XjGiGWSAtN3gQF0VNjDc
+         P1sZbcCfV4n/zi3QOXiUKestbqNYve0KPIetWnuP4LewPbCzbv0jnxvhUNfwO4FDEA0G
+         2POYiEBguN6ErenpqBSQI0nHYt2D1F5B7ylMKda65sVEnR6UuOaLsaJmZf4e8YqgYxEn
+         gAMw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796993523; x=1797598323;
+        d=1e100.net; s=20260707; t=1796993538; x=1797598338;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=D0jZXP557l5GImrc57MzQbdlEFNrMtSBu2liOURPD4E=;
-        b=Cw38D+DwtrPasjE2zOlm3vsvomLwm55u8q/6YmLr+Xn/ua/wS1wNy5Z2MlQcR2yRfw
-         FHSaoHsDFNCxovTwUAVzIB1ty1XFPjjkBmfAEJYbzAHvvyjCBeGz1DLmMb7kjFSdvd0g
-         WHwSybqCPhdHC0ymLpXL/tdaev5D7SqtpFxhK2nB1px+TfxvBs7sJEN9NDUjYHu6bsB9
-         I6z7UK95WUI+bWGq/KNzvf4GUpizc6Mxegr4noH7zyiRTGOrVvCvHzd//vhSsZ4IZJR5
-         HVRxXbSTqt7nBh5GRyO0r6q0UJXZapTRglNw+s2cGtvpuMAGABUamDe5pD6OK8mGZ0kU
-         BhHw==
-X-Forwarded-Encrypted: i=1; AL+hErETOxDa1B8NKgKR7RA5le3mWC9bwFsi+8oVyF2PN3VqSMyD7TRKPCr6rTdn6rujs2tGpNGzyyy3yu0FJVw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEgJ/l02y29XwzTR4rzF/qIgMwiOlVTK0GUEIZ6bkf9hPDh288q
-	qBFobgkkIsRLXktgmZK9n7DV/btbYjiVZUV+SpVcisyP7yUQ0IEB9N0p
-X-Gm-Gg: AZFdTZcyQWPXLGVH71GzHE04hbxwFGPhNL1dKFbUFn9MiSjlo+YtJWXipnf74hpppRU
-	tEnAQRnCJUFqtBmj88m960gCSPUuEHlrdgDlpzhYdJG1KUGpxdrOqmJyy70XSdDFFXWWCF5GUBW
-	oaH5ppf/clBP97XldOcHAb5DX6VKeE92idXa/yLXcQRj8LEqGZAYI6RfeMcSaMhaH3azidC3BES
-	JYAtjPFflEcoMlVDutyr2WnBFNA6j5pf76QqMowuuGvMNUhOeimrpGQGzmK6Q8MtX9Eic8NGtnK
-	RV6bVcRltfOz7H0dLxdabgfh4MV5aC2GX7O21AMYtZaTzDBBpc/T+LOEWFzyFOS2CYaR5CSPmvT
-	FscH4HP2+kojX29lXYpqp5oqYgBo0PDzi+TZC3u0MSz0aDU014O9wXZplYmv4rVtGP7CfPGPoFB
-	HLklVpSXQmFQ1BTPMYF56oUyAWYhbnzqsrdWWclp+kXWq+7O+LHS80MZZOc9rvKK8T65AMbJCD5
-	KR3evsyvf5dDHZ+sVdXRHbQckdkH3CBW4ZjeaYWuY/mp1vPthvEx83WJ5Ddb8nUmEPr6eWUS6zv
-	LA9rQaomaOr5hQynKY+BzbqitKdCs+P9ef/FkNvw4ez7ZfpG6XkOSqC1qE1IFNQBOP22NUBVkRb
-	8szlooFaj2SSOlbIfdkD0AKE=
-X-Received: by 2002:a05:7300:a888:b0:389:b54f:f1d6 with SMTP id 5a478bee46e88-389e36bbdfemr2637015eec.39.1796993522382;
-        Fri, 11 Dec 2026 04:52:02 -0800 (PST)
+        bh=aA0T9bFvkpYP8FnjBVFuhMcc0HBFjt4Uv09ysxltu/U=;
+        b=XVxCW429BSIzZxmk5LkZBvjLs+/3x7XhqFX1V5N2vdx29HDih6ELK06//9mSVWj76W
+         avVF+6VxmW1mmtY70eWvAdan/mkNRlsZTETlnfi3dX0cVr3aEz6aNi0nocA+U37acajw
+         uUYGqWzxoITo5Jk44Wf/rjp/HLY2i/H1RaFjWqi/bNN+z6CqMtepzYjZx1MrhokGT9Rh
+         0mQW8SD09R2+lRSVcYq2bNdio+xLv+7jpPGLIFvvLM2TFo/QtPWMLz+zBONBLKY6BYQg
+         5fBTwRLR3nwZZoxIxtFAr4cOezYN2F6ElWSVBLAUVvrO7FPYrPrDo78WtDd6O6sILRTY
+         yumQ==
+X-Forwarded-Encrypted: i=1; AL+hErFOpsqhlwePPMdPTbQ1DgyckZYtgj2U1H6d/bSh2jZqDsaTKLzNBBY1IW9GOjKmFNOdbTk+SqZ6PCPBmLY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0Ikm5iwpqSabHcLH729HKqbgSr9E6ke5KichbKtoFIJEcC5rN
+	qt2Z/aWFbksAx9LK6IPNHMfZhEXHp+4+UKWvtOAq2my7FBiklFQCvYyJ
+X-Gm-Gg: AZFdTZeP8W29SsQE1eAugj160hAWaeG9XO8kg8IztLSmXeI34GEUSYPyK8uN3sF5yDg
+	mXCqrw6c3JBV8LHrK+o40EH3p7QrMwnkVoydHI795eB1NHC5j3m+F8UVGMTh/Kmv5izewJqVzs+
+	0Hn0NbwM5aFTDIGgVBnNUqWuv7xTpTe7kGzy8bGRSSFKjUqYP/hPnA7BcrATRQau5zBxBUgfQUV
+	hEuxiiB1/dhX/FPCXwroVEtMeegf4DeBbt9/03B1hltVctp4JdgdgaWQDIzno3k4Xdfz1SHbH9K
+	upH0NTyL+OuSSao20G0ytdReDbV1XMBSyNS0lDnSnIz+sopzkg+zh0cUU3EDQ2slQUtlOFfeXek
+	tcdjPTsJn0LTl1f45rB7WHLoI76MwHhEun1ybC5JwgQe9oIexbVPNWysrXSv8vEy14Ait7/hk7z
+	wyzdWwkjh3tbcEhH+AQZNHcFNIEOqoIzM+1mNoDVyXW3qPjP6n2t9gs5Yjq1XnwkqQ71qsefp6p
+	I950H6w0WFnih3JGCoiefRMcJzpJcr5TcqpDM2eIg3ib+Gjoj+kaCNSKx6P7lEk0bQUXYM3P6a0
+	fuQL9H2NeTQ5Oc7M6VNPs0Wm3/lZzBiQxjMLr/CgY8TxdGO8gh/9VVh8oLi4ENp4VML50p8+FX+
+	dGGSPIdZiQLWYIKpRQhuimNxSJOkB7yWOhalazNmviWTQ
+X-Received: by 2002:a05:693c:41c1:10b0:389:eacf:dc26 with SMTP id 5a478bee46e88-389eacfdd57mr769981eec.36.1796993537336;
+        Fri, 11 Dec 2026 04:52:17 -0800 (PST)
 Received: from localhost.localdomain ([2804:7f0:b101:e75a:68b3:965b:6ae8:f2fd])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618bef63dsm6073406c88.3.2026.12.11.04.52.00
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e77bd117sm7794739eec.26.2026.12.11.04.52.15
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 04:52:02 -0800 (PST)
+        Fri, 11 Dec 2026 04:52:17 -0800 (PST)
 From: Joas Antonio dos Santos <joasantonio108@gmail.com>
-To: almaz.alexandrovich@paragon-software.com
+To: chunkeey@googlemail.com
 Cc: Joas Antonio dos Santos <joasantonio108@gmail.com>,
-	ntfs3@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
+	linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] fs/ntfs3: reject ATTR_END as the target of attribute updates in log replay
-Date: Fri, 11 Dec 2026 09:51:58 -0300
-Message-Id: <20261211125158.13961-1-joasantonio108@gmail.com>
+Subject: [PATCH] wifi: p54: bound Longbow calibration copies in p54_scan()
+Date: Fri, 11 Dec 2026 09:52:13 -0300
+Message-Id: <20261211125213.14026-1-joasantonio108@gmail.com>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -99,121 +98,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-check_if_attr() walks the attributes of the MFT record up to
-lrh->record_off and returns true when the walk lands exactly on it. The
-walk stops at ATTR_END, so a record_off that points at the end marker is
-accepted too. That is intended for CreateAttribute, which appends a new
-attribute there, and DeleteAttribute was already taught to bound it in
-commit 408216b66afd ("fs/ntfs3: bound DeleteAttribute asize against
-rec->used in do_action").
+On Longbow front ends p54_scan() copies one power-limit entry and one
+calibration curve entry into the scan command body with
 
-The other users of check_if_attr() treat the bytes at
-record_off as an existing attribute, although check_file_record() never
-validated anything past the END marker:
+	memcpy(&body->longbow.power_limits, ..., output_limit->entry_size);
+	memcpy(&body->longbow.curve_data, ..., curve_data->entry_size);
 
- - UpdateResidentValue takes asize from attr->size and, when redo_len ==
-   undo_len, only checks aoff + dlen <= asize before
-   memmove(attr + aoff, data, dlen). With END near the end of the record
-   and an arbitrary value in the 4 bytes after it, this writes up to 64K
-   of log data at an attacker-chosen offset past the record buffer
-   (kmalloc(record_size)).
- - UpdateMappingPairs reads attr->size and moves record contents with
-   lengths derived from it; it even reads attr before calling
-   check_if_attr().
- - SetNewAttributeSizes writes the nres size fields of the "attribute",
-   past the end of the record when END is close to it.
+Both sizes come from the device EEPROM. A PDR_PRISM_PA_CAL_CURVE_DATA
+record sets curve_data->entry_size from points_per_channel (up to
+2 + 255 * 8 bytes), and the _CUSTOM variants of both records take
+entry_size directly from the record through p54_convert_db(). Neither
+size is checked against the scan body, which is only 260 bytes for
+Longbow (224 bytes from curve_data onward plus 12 trailing). The skb is
+allocated for that body, so a crafted EEPROM read back from a malicious
+or broken p54 device makes the copy run past the end of the skb data and
+corrupt the slab, as soon as the interface is brought up and the first
+channel is set.
 
-For example, a 1K record with attr_off = 0x3e8 pointing at ATTR_END,
-used = 0x3f0, 0xfffffff8 at 0x3ec, and an UpdateResidentValue log record
-with record_off = 0x3e8, attr_off = 0x18 and redo_len = undo_len = 0x200
-writes 512 bytes from the log directly after the record buffer while the
-volume is mounted read-write and the log is replayed.
+Reject entries that do not fit in the Longbow scan body, the same way a
+missing calibration entry for the channel is handled. The check keeps
+the existing copy length, so valid EEPROMs (226-byte curve entries,
+small power-limit entries) are not affected.
 
-Reproduced on b3b75d4f18 with a crafted image (record 15 changed as above,
-$LogFile with one such record) mounted read-write under KASAN:
-
-  BUG: KASAN: slab-out-of-bounds in do_action.isra.0+0x2b20/0x7304
-  Write of size 512 at addr fff0000007e75c00 by task mount/67
-   memmove+0x58/0x9c
-   do_action.isra.0+0x2b20/0x7304
-   log_replay+0x6a44/0xb0b0
-   ntfs_loadlog_and_replay+0x34c/0x448
-   ntfs_fill_super+0x1798/0x35ac
-  The buggy address is located 0 bytes to the right of
-   allocated 1024-byte region [fff0000007e75800, fff0000007e75c00)
-
-With this patch the same image is rejected and the volume is marked dirty.
-
-Add check_if_attr_exist(), which additionally refuses the END marker,
-and use it for the operations that update an existing attribute. Do the
-check in UpdateMappingPairs before the attribute is read.
-
-Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
+Fixes: 6917f506a03b ("p54: longbow frontend support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
 ---
- fs/ntfs3/fslog.c | 23 ++++++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+ drivers/net/wireless/intersil/p54/fwio.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
-index bb8d40bb58696..31519be85ffe0 100644
---- a/fs/ntfs3/fslog.c
-+++ b/fs/ntfs3/fslog.c
-@@ -2920,6 +2920,20 @@ static inline bool check_if_attr(const struct MFT_REC *rec,
- 	return o == ro;
- }
+diff --git a/drivers/net/wireless/intersil/p54/fwio.c b/drivers/net/wireless/intersil/p54/fwio.c
+index f028a7bfa7345..43b3f7e0be3bb 100644
+--- a/drivers/net/wireless/intersil/p54/fwio.c
++++ b/drivers/net/wireless/intersil/p54/fwio.c
+@@ -475,6 +475,10 @@ int p54_scan(struct p54_common *priv, u16 mode, u16 dwell)
+ 			continue;
  
-+/*
-+ * check_if_attr() also accepts a record_off that points at the ATTR_END
-+ * marker, which is how CreateAttribute appends.  Operations that modify an
-+ * existing attribute must not accept that: the bytes after the marker are
-+ * not an attribute and check_attr() never validated them.
-+ */
-+static inline bool check_if_attr_exist(const struct MFT_REC *rec,
-+				       const struct LOG_REC_HDR *lrh)
-+{
-+	const struct ATTRIB *attr = Add2Ptr(rec, le16_to_cpu(lrh->record_off));
+ 		if (priv->rxhw == PDR_SYNTH_FRONTEND_LONGBOW) {
++			if (priv->output_limit->entry_size >
++			    sizeof(body->longbow))
++				goto err;
 +
-+	return check_if_attr(rec, lrh) && attr->type != ATTR_END;
-+}
+ 			memcpy(&body->longbow.power_limits,
+ 			       (void *) entry_freq + sizeof(__le16),
+ 			       priv->output_limit->entry_size);
+@@ -505,6 +509,11 @@ int p54_scan(struct p54_common *priv, u16 mode, u16 dwell)
+ 		}
+ 
+ 		if (priv->rxhw == PDR_SYNTH_FRONTEND_LONGBOW) {
++			if (priv->curve_data->entry_size >
++			    sizeof(body->longbow) -
++			    offsetof(struct p54_scan_body_longbow, curve_data))
++				goto err;
 +
- static inline bool check_if_index_root(const struct MFT_REC *rec,
- 				       const struct LOG_REC_HDR *lrh)
- {
-@@ -3378,7 +3392,7 @@ static int do_action(struct ntfs_log *log, struct OPEN_ATTR_ENRTY *oe,
- 	case UpdateResidentValue:
- 		nsize = aoff + dlen;
- 
--		if (!check_if_attr(rec, lrh))
-+		if (!check_if_attr_exist(rec, lrh))
- 			goto dirty_vol;
- 
- 		asize = le32_to_cpu(attr->size);
-@@ -3431,11 +3445,14 @@ static int do_action(struct ntfs_log *log, struct OPEN_ATTR_ENRTY *oe,
- 		break;
- 
- 	case UpdateMappingPairs:
-+		if (!check_if_attr_exist(rec, lrh))
-+			goto dirty_vol;
-+
- 		nsize = aoff + dlen;
- 		asize = le32_to_cpu(attr->size);
- 		used = le32_to_cpu(rec->used);
- 
--		if (!check_if_attr(rec, lrh) || !attr->non_res ||
-+		if (!attr->non_res ||
- 		    aoff < le16_to_cpu(attr->nres.run_off) || aoff > asize ||
- 		    (nsize > asize &&
- 		     ALIGN(nsize, 8) - asize > record_size - used)) {
-@@ -3468,7 +3485,7 @@ static int do_action(struct ntfs_log *log, struct OPEN_ATTR_ENRTY *oe,
- 
- 	case SetNewAttributeSizes:
- 		new_sz = data;
--		if (!check_if_attr(rec, lrh) || !attr->non_res)
-+		if (!check_if_attr_exist(rec, lrh) || !attr->non_res)
- 			goto dirty_vol;
- 
- 		attr->nres.alloc_size = new_sz->alloc_size;
+ 			memcpy(&body->longbow.curve_data,
+ 				entry + sizeof(__le16),
+ 				priv->curve_data->entry_size);
 -- 
 2.39.5 (Apple Git-154)
 
