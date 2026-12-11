@@ -1,62 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017690;
-	b=LM62bIWxOIzSkbVRpyX2AILWk9XXXZVjj2h8qMJn6GwWmT4b9EKLJGd3PD3eRTeXRRbh
-	 DwgoulxHQym9KuCEHgY3wmGDqZa9i8+QBMREXSaEAXbNV27uK46rRx/FydW1aqLTZMIkd
-	 SOjKyIoqIw1dDjKUUJxCFP4D7ufDl4xGFUA9KIT97q32+hwmAx9AvJvfj7OYkHtWRv65v
-	 Zs8YPoPM1zz/oCIvBv6C53weiTVK/DrT4qx1w5ilipUuA8IsEBymyECfkukqDJXQXY7u2
-	 LRCX4wH8+gEj+gdrauBpmPrm0GO8aVoCCdFhIRf3nTIuYC/CEU/nb9ysuUcGAzNoqvA==
+	t=1797017738;
+	b=JRt3x2sefqBGUJK1rFpmM1GOcVnD2we8wky/+Lx7EYHxlvoPVvWGQmoYRNDiiWyK3yzU
+	 qJTo1kMNUPb6bR/ScG+4VPHPDwvtBk/cmdOzl0OxuH5YJN70EtSbcZ2NUdfOZMBfnxpsP
+	 gZn6rU4tZtSwILGt0ixtnKwOJ1T5pHijsX1EpMpZV5rx+jWhax1k07kyyI78KM6yDYgvn
+	 0Ekvljht5xWpOhZ5uQ938zqWA+SFPKh8POjGa5eYmAAsvMgETfrFqhtpUM7uf2Af7yCsd
+	 Zop0mqk3jdf6IK8U69jkBEllqmXf64ZP3XngZISGGQrbnn6P48KUJxqPxV5t8Tf8L+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017690;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+aRUkvOPrE7NYJuirl7vYqgAOaZsXKJFJagRTsMlJJE=;
-	b=wRMFEJx871HEn7qct9z+xyumIncfcvc/TfWNlL8Eo0p2Qrcsk4/FraDLXltIG+a5zfY1
-	 X99lz8ic9dUa8ZbN4cHQ+v/ODfh+RX2vZWXLvQ1UVB6Ublh574f6Pep1cAEG7rqYR8a0g
-	 wEf3lkeC888waEAkLK5wY3Z8HMYt5QhiYHaMaouxWug7fl6v2HKl12LRXDIJEwTaSOy2y
-	 2OolMB9sWBbFlPYnuw2lA9PJgUh6vEcgEwzAcWt+JZEiTEJ98PbzTPQDbxfcz2gv+iLLw
-	 dbpIhjUzwxz8e3q+3hZoOjJFqqYzpFW5IkRqEpdhGv+2FuF1vyrKWMx1/iR2LCj/OUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017738;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Kb0pXxwYQcMxxwiComgW6UQUci74XHe3zEiaRUMfI44=;
+	b=p+N0qfAoELrYVE/5vH77504K913ZLrmjTenVyAYIsbkqRqjlVOj/kKNz+FSYHnmOqPLh
+	 xTZDNZbkqej5rp9VBlpIGn1zYLoA2Vz80J6NxTok2v8tSGq/nxCuPUTRbMQ44iXoSO+Fo
+	 FnkGYpi2cyWWfh7aA/WlQYNl0YL5e6IKH3ql/bYqffLvM+IQ8IcTbxYLzlbZk+nWnqxlr
+	 oep0bg1Q0mJZfvoAwtmEhppfzh8hOCH6mpqi6vzQHhkYWENa/6tdnG+zEDKqSflmAPIi1
+	 vPK6t4Z/OXjizVrxfxwdPSsSF/zq3LozqbdzKwhrWfzXzgtQ4LY8PcXLCzod9T0ftkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=weHYYnUM;
-	arc=none smtp.remote-ip=91.218.175.97
-Received: from mta0.migadu.com (out-97.mta0.migadu.com [91.218.175.97])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PXKE0G3a;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94FA2606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:34:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94FA2606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79A33606A31A;
+	Fri, 11 Dec 2026 19:35:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79A33606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=weHYYnUM
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=BelfAfVgOAV9bJqfb9vA1qUAGMsnNLjNbreR5pZcAzw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797017687; v=1; x=1797622487;
- b=weHYYnUM1H6qXGEkusYqgGOiCRnEnOOo/NHU2bPCg2t+3miUPXTChCcAScxDEC/rr/Ntzxde
- raiM2QhH8wVhg7c7H8svT4tLNxBNfdtxDfPa0nvFO25svFrS2llU1ax2cC9T4meOy+PzgBdSAj8
- PJDuDz52/hiWfK56vVF6NinU=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 51a97ca5bde267f4;
-	Fri, 11 Dec 2026 19:34:47 +0000
-X-Mizu-Trace-ID: 51a97ca5bde267f4
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 11 Dec 2026 19:34:47 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: Oleg Nesterov <oleg@redhat.com>, Christian Brauner <brauner@kernel.org>
-CC: linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-Subject: =?US-ASCII?Q?Re=3A_=5BRFC_PATCH_0/8=5D_exit=3A_Add_NANA_-_Not?=
- =?US-ASCII?Q?ification_Aggregator_for_Nested_Activity?=
-In-Reply-To: <20261211192621.1056520-1-bradley.morgan@linux.dev>
-References: <20261211192621.1056520-1-bradley.morgan@linux.dev>
-Message-ID: <4ECD7C59-97FE-44B1-979E-97813249EACA@linux.dev>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PXKE0G3a
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBH0G981933842;
+	Fri, 11 Dec 2026 19:35:08 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=Kb0pXxwYQcMxxwiComgW6UQUci74XH
+	e3zEiaRUMfI44=; b=PXKE0G3aj2JCMc/wrOeaWQM/it2o79fVFOSX/TuSHJ4mVd
+	FHmSsX6LwRbdYTE5moZcqWNS1ZZ+M0SlvBAbk6W9ayY2xpQdkS/63rWmJsec6K1W
+	XHQj3L38UI3D8nrtmrnOJ1pwpAVzJcd4qjJ2fe2PKjlxR2oxB4sCxhji1E+BH4Kb
+	lCVdX4Un8SHkMXqjgfT3aXobOZZzYvwZBWEaCBJe3Edanjsm6mbg3+17P8OICPYu
+	MnRs6yvKcAI0z+3dZkiw5lAD3h++nzOND9SNsyW1IJHJ9pSZU/sULMToz+P4mCqZ
+	+qusY2Glvie0QazPRjSG6ARjGPSjLx2PGQu9XRiQ==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qw0hv-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 19:35:08 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBH4FVN3861770;
+	Fri, 11 Dec 2026 19:35:07 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jg8vb33xh-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 19:35:07 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BBJZ5Il3146646
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 11 Dec 2026 19:35:05 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6D8EE58051;
+	Fri, 11 Dec 2026 19:35:05 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8E1795805A;
+	Fri, 11 Dec 2026 19:35:02 +0000 (GMT)
+Received: from osiris (unknown [9.111.53.232])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTPS;
+	Fri, 11 Dec 2026 19:35:02 +0000 (GMT)
+Date: Fri, 11 Dec 2026 20:35:00 +0100
+From: Heiko Carstens <hca@linux.ibm.com>
+To: Muchun Song <muchun.song@linux.dev>
+Cc: "Luiz Capitulino (Red Hat)" <luiz.capitulino@linux.dev>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        Oscar Salvador <osalvador@suse.de>,
+        David Hildenbrand <david@kernel.org>,
+        Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+        "Liam R. Howlett" <liam@infradead.org>,
+        Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+        Michal Hocko <mhocko@suse.com>, Arnd Bergmann <arnd@arndb.de>,
+        kasan-dev@googlegroups.com, linux-mm@kvack.org,
+        linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/7] mm/hugetlb_vmemmap: Add page table update hooks
+ and re-enable HVO on s390
+Message-ID: <20261211193500.17564Bed-hca@linux.ibm.com>
+References: <20261210115613.2684136-1-hca@linux.ibm.com>
+ <51dec564-71eb-46c9-991d-f207dca83630@linux.dev>
+ <1F395698-F5F1-4194-A4C9-5496C4845A2B@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,219 +105,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1F395698-F5F1-4194-A4C9-5496C4845A2B@linux.dev>
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: CQCtdeWXNGtbWBsoaMgO9dYR-tov2llo
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA3NyBTYWx0ZWRfX2OVI6yuOS54w
+ f1TwTSNN4dZBxcedxuCXQTKyoN/27rl4YaFZlXT0FWkbNKl69BFajBW9okjR3Uj5WPGVwsZgNKp
+ /N5gWBQ2givb1dDpNtI0kGhc+jFvPJyxWkcrMLxpd/cU5trrhJWmR8In3c1Ib5kb8Yq2amyCygi
+ aZ3q9WpF3bjWacv1vx0ciWjI43lpZoEgc5lmArwKp8CFg5q/4lofCica/8KZucWyux+mN8SrfQj
+ rOSwLOM21nlOT4gjS74+295Gqg+zObhS/YJ+hjlFMAEsmE72JKYAdYMN1bL2jp25QBd0Iv4n7xJ
+ a91BIltNAGiHHsVQn03d8Gn0XfH2AMz3sLm6iquKIJwPJuFq1qXdNJGFSaLrAd4ViDs5f4gp3AH
+ DmU5xFXbJ/yzfxcKQcdaHY4Le7CQqEr56Z4jfmFr+TE1aBswlkdkljAEsQ2Xtje4k3vLrZy4Chp
+ H0gBXUmpDwCzGMkVDDA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA3NyBTYWx0ZWRfX8KMSs0pNypy/
+ B1S+8spuuZzo+dEsniO+enVdGgde8HZA4Wt7o6aNQYQzljkOaaGdxgX+wbAi862uQogp/03aeQw
+ RuD6eyBJT+ye6xWHg13bpAd5u7791eg=
+X-Proofpoint-GUID: CQCtdeWXNGtbWBsoaMgO9dYR-tov2llo
+X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b1c506c cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=0wNg0oAOgrxNKFKyFL0A:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_04,2026-12-11_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 clxscore=1011 suspectscore=0 spamscore=0
+ impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612110077
 
-On 11 December 2026 19:26:13 GMT, Bradley Morgan <bradley.morgan@linux.dev>
-wrote:
->Oleg, Christian,
+On Fri, Dec 11, 2026 at 01:39:32PM +0800, Muchun Song wrote:
+> > On Dec 11, 2026, at 11:58, Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev> wrote:
+> >> Tested with 1M and 2G hugetlb pages, including boot-time cases, using
+> >> mm selftests. Everything seems to work as expected.
+> >> /sys/kernel/debug/kernel_page_tables also shows the expected 4k vmemmap
+> >> mappings.
+> > 
+> > I performed similar tests:
+> > 
+> > - 1M run-time all mm selftests (HVO enabled & disabled)
+> > - 2 GiB boot-time (Muchun's command-line) only ran hugetlb-mmap for this
+> 
+> Thanks for your testing.
+> 
+> > 
+> > All passed now, with the exception that I'm getting this new WARNING
+> > even when HVO is disabled. It doesn't happen on mm-new w/o this series.
+> 
+> The warning comes from patch 4 ("s390/vmemmap: Use the generic vmemmap
+> population").
 
-ahh crap I forgot to CC the arch maintainers. Sorry.
+...
 
+> It is unrelated to HVO, which is why it also shows up with HVO
+> disabled.
+> 
+> Minimal fix is to restore the check in vmemmap_populate():
+> 
+> int __meminit vmemmap_populate(unsigned long start, unsigned long end, int node,
+>                                struct vmem_altmap *altmap)
+> {
+> +       /* The vmemmap area ends below the absolute lowcore. */
+> +       if (WARN_ON_ONCE(end > __abs_lowcore))
+> +               return -EINVAL;
+> +
+> 
+> This keeps populate and free in sync and restores the previous
+> behavior (the out-of-range chunk is rejected at memremap time).
+> 
+> Please note that this will still trigger a warning, now at memremap
+> time instead of memunmap time.
 
->
->waitid() is one child per call and thats just silly if
->you spawn thousands of the things. Say a build system,
->or an init, or a container runtime, you pay a syscall
->entry, a waitqueue round trip, and a scan of the
->children list from the head, every single child. The
->reaping is cheap, its the round trip that costs you.
->
->So NANA, waitid_batch(), one call, up to 128 children
->back, pid, uid, status, cause, and that childs own
->rusage each. Same which and upid as waitid(), P_ALL,
->P_PID, P_PGID, P_PIDFD, all of it. Same options too,
->WEXITED, WSTOPPED, WCONTINUED, WNOWAIT, WNOHANG,
->__WALL, __WCLONE, __WNOTHREAD, nothing cut. No
->WNOHANG, it sleeps till at least one matching event
->is there, then drains whats already there. It does
->not wait till the batch is full, e.g. 3 dead children
->and a cap of 128, you would just sit there forever.
->WNOHANG and nothing ready, 0 back at once. Pidfd
->opened O_NONBLOCK and nothing ready, EAGAIN, same as
->waitid(). No children, ECHILD.
->
->Like this, say 10,000 dead children waiting on you:
->
->  today, loop waitid(), one at a time:
->
->    +----------+    call    +----------+
->    |  parent  | ---------> | 1 child  |
->    |          | <--------- |          |
->    +----------+   status   +----------+
->         ^         rusage
->         |
->         +---- ... x 10,000 calls, scan from
->                   the head every single time
->
->  NANA, waitid_batch(), bulk:
->
->    +----------+  waitid_batch()  +-------------------+
->    |  parent  | ----------------> | kernel            |
->    |          |                   |  sleep till first |
->    |          |                   |  event is ready   |
->    |          |                   |  then claim up to |
->    |          |                   |  128 in one scan, |
->    |          |                   |  finish after,    |
->    |          |                   |  release in batch |
->    |          |  up to 128 back   |                   |
->    |          | <---------------- | [child][child]... |
->    +----------+  status, rusage   +-------------------+
->         ^        each, one entry
->         |
->         +---- ... x 79 calls, same 10,000
->
->WNOWAIT was the fiddly bit. It leaves the event where
->it found it, zombie stays, stopped code stays,
->continued flag stays, so a naive drain hands you the
->same child over and over. Batch claims in one scan
->under one tasklist_lock read hold, one entry per child
->per call, then finishes after the lock is dropped.
->Next call you get them again, thats WNOWAIT. Stopped
->and continued both pending on one child, one now,
->other next call.
->
->Claim and finish are shared with the single wait path,
->the zombie, stopped and continued helpers only claim,
->accounting, rusage and release happen in finish. Batch
->accounting goes to the parent under stats_lock once,
->thread group cputime is worked out once and rusage
->reuses it, dead children are released under one
->tasklist_lock write hold, pids freed under one
->pidmap_lock hold. Single path is a batch of one, no
->duplicated accounting logic anywhere.
->
->Compat is in there too, compat entry, compat rusage,
->built in the kernel and copied out once, x32 native
->copy like compat waitid. Series is split so the
->refactor is reviewable on its own, patches 1 to 5
->stand alone, patch 6 is NANA itself, arch tables
->patch 7, selftest patch 8. Mapped off
->fchroot, last syscall in, next number checked free in
->each table:
->
->  arch                    number   compat
->  asm generic             473      riscv, loongarch, rest
->  x86 64 and 32           473      yes
->  powerpc                 473      yes
->  arm64 64 and 32         473      yes
->  arm                     473      native 32
->  alpha                   583      native 64
->  mips n64, n32, o32      473      yes
->  parisc, sparc           473      yes
->  s390                    473      no compat layer
->  m68k, microblaze        473      native 32
->  sh, xtensa              473      native 32
->
->Tell me if I missed one, easy? right?
->
->You would be wondering why not just loop waitid(),
->thats what killed waitfd in 2009, fair. So numbers,
->not a paragraph. KVM guest on a Power10 box, one core
->SMT8, loop against batch on the same patched kernel,
->fork them all first, let them die, time reaping only:
->
->  children   loop       batch      change   calls
->  10,000     34.43 ms   27.05 ms   -21%     10000 -> 79
->  100,000    481.06 ms  342.25 ms  -29%     100000 -> 782
->
->128x fewer calls, wall time is about 20% or so at
->10,000, not 2x, wont pretend otherwise. Means of 10
->runs at 10,000 and 6 at 100,000, guest is noisy, I
->can share the raw runs. Profiled first btw, function
->profiler on reaping only, release_task was about 60
->percent of wait_consider_task time, thread group
->cputime got worked out twice per child, and every
->child took the tasklist, stats and pidmap locks on
->its own. Thats what the batching above is aimed at.
->Selftest passes 8 of 8 in the guest, twice per boot,
->two boots.
->
->Guest numbers btw, not bare metal, host never got
->rebooted. Stock guest looped about the same, loop
->didnt regress or anything. Numbers are exited
->children, stopped and continued go through the same
->drain, I dont have separate numbers for those.
->
->CLONE_AUTOREAP is not this, that throws the status
->away, fire and forget. This is if you need the status
->and rusage of every child, fast. Liveness only, you
->already have autoreap and PIDFD_GET_INFO.
->
->io_uring then, IORING_OP_WAITID is one wait per
->request, same as waitid just async. Batch op on top
->of that is the other shape, tell me if you would
->rather have that. systemd, crun, build systems, they
->arent setting up a ring just to reap children, so a
->plain syscall has a case. Or something.
->
->Entry is four plain fields, not a siginfo_t, no uapi
->header uses siginfo_t as a field type and those four
->are all waitid() actually reports anyway. Want
->siginfo_t per entry, I will change it.
->
->So.. syscall or io_uring op? Plain fields or
->siginfo_t? 128 the right cap? And holding
->tasklist_lock for writing across releasing up to 128
->dead children, is that too long a hold, or fine
->since each release is the same work the loop did
->under the lock one at a time anyway?
->
->Selftest in patch 8, 8 tests, exited, stopped,
->continued, WNOWAIT, mixed, bad arguments, the lot.
->
->Bradley Morgan (8):
->  pid: add free_pids_batch()
->  sys: add getrusage_cputime()
->  compat: split compat_rusage_convert() out of put_compat_rusage()
->  exit: split release_task() into pre, locked and post
->  exit: split wait helpers into claim and finish
->  exit: Add NANA - Notification Aggregator for Nested Activity
->  exit: implement waitid_batch() on every arch
->  selftests: add a waitid_batch() selftest
->
-> Documentation/userspace-api/index.rst         |   1 +
-> Documentation/userspace-api/waitid_batch.rst  | 112 +++
-> arch/alpha/kernel/syscalls/syscall.tbl        |   1 +
-> arch/arm/tools/syscall.tbl                    |   1 +
-> arch/arm64/tools/syscall_32.tbl               |   1 +
-> arch/m68k/kernel/syscalls/syscall.tbl         |   1 +
-> arch/microblaze/kernel/syscalls/syscall.tbl   |   1 +
-> arch/mips/kernel/syscalls/syscall_n32.tbl     |   1 +
-> arch/mips/kernel/syscalls/syscall_n64.tbl     |   1 +
-> arch/mips/kernel/syscalls/syscall_o32.tbl     |   1 +
-> arch/parisc/kernel/syscalls/syscall.tbl       |   1 +
-> arch/powerpc/kernel/syscalls/syscall.tbl      |   1 +
-> arch/s390/kernel/syscalls/syscall.tbl         |   1 +
-> arch/sh/kernel/syscalls/syscall.tbl           |   1 +
-> arch/sparc/kernel/syscalls/syscall.tbl        |   1 +
-> arch/x86/entry/syscalls/syscall_32.tbl        |   1 +
-> arch/x86/entry/syscalls/syscall_64.tbl        |   1 +
-> arch/xtensa/kernel/syscalls/syscall.tbl       |   1 +
-> include/linux/compat.h                        |  13 +
-> include/linux/pid.h                           |   1 +
-> include/linux/resource.h                      |   2 +
-> include/linux/syscalls.h                      |   3 +
-> include/uapi/asm-generic/unistd.h             |   5 +-
-> include/uapi/linux/wait.h                     |  15 +
-> kernel/compat.c                               |  45 +-
-> kernel/exit.c                                 | 770 +++++++++++++-----
-> kernel/exit.h                                 |   5 +
-> kernel/pid.c                                  |  49 +-
-> kernel/sys.c                                  |  19 +-
-> scripts/syscall.tbl                           |   1 +
-> tools/testing/selftests/Makefile              |   1 +
-> tools/testing/selftests/wait_batch/Makefile   |   6 +
-> .../selftests/wait_batch/wait_batch_test.c    | 327 ++++++++
-> 33 files changed, 1126 insertions(+), 265 deletions(-)
-> create mode 100644 Documentation/userspace-api/waitid_batch.rst
-> create mode 100644 tools/testing/selftests/wait_batch/Makefile
-> create mode 100644 tools/testing/selftests/wait_batch/wait_batch_test.c
->
->---
->Thanks!
->
->
+I believe this needs to be revisited when I'm back from vacation -
+initially I though this would be just a trivial patch set, but.. :)
 
---- Thanks!
+Thanks a lot to both of you for helping.
+This is highly appreciated!
