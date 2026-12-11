@@ -1,49 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797004208;
-	b=We6pZuBjg6Uh4Gajmc1p2NBdIQFXCr8UvJB1YYBOERVAgHDpLIHMJrTOUHkH885BK6TR
-	 k8HUZbk10UxZQLq4nNa0db+v/fMKO856yCMdLUwTl0Kbe0gPzyYYWisZKaP/+pdjieNnL
-	 KyZ/jmVK84cgOZz9wi7+gvaNJNzuVglarT2qAafV8Q30cUHsjOi/305y+dxHanCqVMlzm
-	 LFdlwZAlQW4T7wBBaXOHprir7+qeDr+J9eeAPGMVXB8UTCcNdagLzQVH2cCkvjLd8EsCK
-	 wM7G4MrDbhnbq4V/+2jbiH/M2Ishx+dyNRkosE0gOo/UsyP3FXwzq7zAqbMkyoTwQsQ==
+	t=1797004218;
+	b=EEGXHA1eKfP7Es678F6zjuS8PK4sdOFoVhkgKuBIpim48u8urePaCwEmzVnGNJZZKRIl
+	 X/YbUqsjO/DU/u7un1tCR4EFWd+dNPBU7Fnv9w6po6Y8+gMv7bNoQyA0TdMP9+QQQs4RW
+	 oyeeaoStNDee4N93YMOisO8vGBO3uBb8P46CIp6EHWQ6SznsA1k9buevsHCvKGzvfWYer
+	 gQ9h7VMtjbipYggbz6H6DbidO6xel4tDDd8oWe5vuHR5zuVR70OFMIkEep+vT+N6/x6Z4
+	 aOP0DGoiW3hEg7iflFaXSJbtn8+0YgDZrCSNOD0b0EBYB4lj0KBOHVdV/6cZAIq3L3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797004208;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=vHljqxpxqoF4IDZc2d9wMSuINOACj2sMC70OQIp/HMI=;
-	b=h9VjkMCeXNc9JFkLwd9z7exfRC7joLOSCvjEHmG0VqrQwNVoM12ASrls1wHQ1b/RiP75
-	 HLkUDjKL3p22NjURRtHYsMJ1Qoiz24M8lpfKV5J90LJjBZhivXPphc6dZmVxwl8kLtZsm
-	 t9IegPlLWmmSUc+cwA7NofTdHJ5LxrYbYaslJw/NbhSkUnyYGpBM78CLGPimnX63CUuf0
-	 uM8oSQAtSXl/3VQC24kTxTCXCbsUjvDF8KGxcLYtRFhwyd9uyhrw6etgwE9gda+I40K3/
-	 amBIcyyz5rwKBINa6OfdPBdrLNrZRJNmtYBM8f+zkby0aQocKFDGcL/wb1Gz+LRinEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797004218;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=n0yajvXgRn4IP0MHIyMvTr+0NJ2ScwJZxGhXf0wHS+0=;
+	b=O954xDJ7SnYP15jOgD5J6eoFtQtKFQ70Dwg63FlN1JbQ/p5e0MRScfZ3xrVNDqC+nbuY
+	 m6I1IUIvQJ+351XZlqnO+guROD6kGQpReEpJqptiqbBXAjqLf/1H49DvVt66PfJH0+6zJ
+	 EyX4w5rlwyCwnZC7GnB107DQkJw5kt/7mnoF5PnCPzquGJp0JUXgIhLRD36ifacgAtNSk
+	 vsHFaL5ow4v2d3J+WJJdFfd6sQ4/m2BJqyEc623zncbKuoVPT3OgzBgN61zBNsRmfKORG
+	 vxOyJQ07BfeUetJWhhPWDMFs0/e2BD5t1/xs0FddpEiKVlD4mTs5v4wpLXhpAIBFvmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cLGKKwNM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wCz0BbGX;
+	arc=none smtp.remote-ip=95.215.58.8
+Received: from mta1.migadu.com (out-8.mta1.migadu.com [95.215.58.8])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92B90606A31A;
-	Fri, 11 Dec 2026 15:50:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27018606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:50:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27018606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cLGKKwNM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 263991F01564;
-	Fri, 11 Dec 2026 15:50:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797004208;
-	bh=vHljqxpxqoF4IDZc2d9wMSuINOACj2sMC70OQIp/HMI=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=cLGKKwNMF/oPkczblk3zrwTqWMrm04NFNsSRusfdxLeTys1a2djEGZDElE1wHW0bS
-	 TRtTBKR13f/NCCxyDh+nsWjku+1mRvfdse6m/1Xe8TboHqpEi3ao0HZgcEKWXsr7LY
-	 5cCfeNVeRNB7BAe5y5v/khyy++xL4TlB8M+dlwtrBfXdzS8xzJPqvGwN4Dt648gPEZ
-	 ziUvx5sPyzctad5d++7g6CjUsO0UeyL4BklQ+T8xyEJlkxXflaIVTT8tbkmBHd9AbW
-	 NRUFA1W0D35TH0BVjqskm82bpLmPTShA8hFgXS398pAcrZvYi/BOsVo1X+eUmDhpVW
-	 CtsJ5ETfPibXg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA8F391B04B;
-	Fri, 11 Dec 2026 15:50:08 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wCz0BbGX
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=XlbBiZAMSqzKDmTjfeYHlQHQTu4mNlCK974j+OyiqMs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797004216; v=1; x=1797609016;
+ b=wCz0BbGXEEY6XdssYmgq9+B9H01HwBGDHcrXwXqgchthn4ZmCOvOtNATR0vkx106Eb2UdhG/
+ mei3nnGdbKa0wxYwHfWpPQwInq1AlGHZ0kHcUE5vnIZ6j2oNqVqV9qC2zpM7f6+XVWI1OrOm8Ue
+ w5oo/ps6AZiVDfsy5MsiX4Eg=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 99af0f483c3f7c93;
+	Fri, 11 Dec 2026 15:50:14 +0000
+X-Mizu-Trace-ID: 99af0f483c3f7c93
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 11 Dec 2026 15:50:14 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: Prabhakar Reddy K <k.prabhakarr84@gmail.com>,
+ "Michael S . Tsirkin" <mst@redhat.com>, Jason Wang <jasowang@gmail.com>,
+ =?ISO-8859-1?Q?Eugenio_P=E9rez?= <eperezma@redhat.com>
+CC: Jiaming Fan <fan.jiaming@hotmail.com>, kvm@vger.kernel.org,
+ virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Prabhakar Reddy K <K.Prabhakarr84@gmail.com>,
+ syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v4=5D_vhost=5Ftask=3A_don=27t_wait_?=
+ =?US-ASCII?Q?for_frozen_worker_in_vhost=5Ftask=5Fstop=28=29?=
+In-Reply-To: <20261211093639.74817-1-K.Prabhakarr84@gmail.com>
+References: <20261211093639.74817-1-K.Prabhakarr84@gmail.com>
+Message-ID: <450319E0-E927-4883-A01F-125079C407DF@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,48 +70,232 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain;
+ charset=utf-8
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH bpf-next 0/2] kallsyms: Speed up BPF kallsyms dumps
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179700420690.278744.11658519328239862227.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 15:50:06 +0000
-References: <20261209210653.7460-1-emil@etsalapatis.com>
-In-Reply-To: <20261209210653.7460-1-emil@etsalapatis.com>
-To: Emil Tsalapatis <emil@etsalapatis.com>
-Cc: bpf@vger.kernel.org, ast@kernel.org, andrii@kernel.org, eddyz87@gmail.com,
- memxor@gmail.com, daniel@iogearbox.net, peterz@infradead.org,
- linux-kernel@vger.kernel.org
 
-Hello:
+On 11 December 2026 09:36:39 GMT, Prabhakar Reddy K
+<k.prabhakarr84@gmail.com> wrote:
+>vhost_task_stop() currently waits for the worker thread to exit by calling
+>wait_for_completion(&vtsk->exited). However, vhost_task workers run as
+>PF_USER_WORKER threads and call get_signal() when a signal or freeze
+>request is pending.
+>
+>This causes an indefinite hang in the following scenario:
+>1. A process holding a vhost_task worker (for example, KVM's
+>   kvm-nx-lpage-recovery thread) is frozen via cgroup v1 (__refrigerator),
+>   cgroup v2 (do_freezer_trap), or stopped via SIGSTOP (do_signal_stop).
+>2. Another unfrozen process closes the last reference to the VM/device and
+>   calls vhost_task_stop().
+>3. vhost_task_stop() sets VHOST_TASK_FLAGS_STOP and wakes the worker, but
+>   get_signal() immediately loops back into the freeze/stop trap without
+>   returning to vhost_task_fn().
+>4. complete(&vtsk->exited) is never reached, so vhost_task_stop() blocks
+>   forever in D state.
+>
+>Fix this strictly in the signal_pending() slow path by adding
+>VHOST_TASK_FLAGS_IN_SIGNAL (serialized under the existing exit_mutex) and
+>reference-counting struct vhost_task with refcount_t (similar to commit
+>360395e8dbf9 ("io_uring/sqpoll: don't wait for the thread to exit")):
+>
+>- Initialize vtsk->refcnt to 2 in vhost_task_create() (one reference for
+>  vhost_task_stop() and one for vhost_task_fn()), releasing vtsk->task
+>  and freeing vtsk via vhost_task_put() only when the last reference is
+>  dropped.
+>- Before entering get_signal(), vhost_task_fn() acquires exit_mutex. If
+>  VHOST_TASK_FLAGS_STOP is already set, it breaks out without entering
+>  get_signal(); otherwise it sets VHOST_TASK_FLAGS_IN_SIGNAL and unlocks.
+>- When get_signal() returns (after thaw, SIGCONT, or SIGKILL),
+>  vhost_task_fn() re-acquires exit_mutex, clears
+>  VHOST_TASK_FLAGS_IN_SIGNAL, and checks VHOST_TASK_FLAGS_STOP. If a
+>  fatal signal was received and STOP is not set, it marks
+>  VHOST_TASK_FLAGS_KILLED and invokes handle_sigkill(). If either fatal
+>  or STOP is set, it breaks out, calls complete(&vtsk->exited), drops its
+>  reference via vhost_task_put(), and calls do_exit(0) without touching
+>  vtsk->data again.
+>- In vhost_task_stop(), while holding exit_mutex, check
+>  VHOST_TASK_FLAGS_IN_SIGNAL. If set, set VHOST_TASK_FLAGS_STOP, skip
+>  wake-up and wait_for_completion(&vtsk->exited), and drop its reference
+>  via vhost_task_put() after unlocking exit_mutex.
+>
+>Keeping a reference on both sides across mutex_unlock(&vtsk->exit_mutex)
+>and complete()/wait_for_completion() prevents a use-after-free if the
+>worker wakes from get_signal(), contends on exit_mutex, and exits while
+>vhost_task_stop() is still finishing __mutex_unlock_slowpath(). The
+>!signal_pending() hot path remains completely untouched.
+>
+>Reported-by: syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
+>Closes: https://syzkaller.appspot.com/bug?extid=f59eab881ec20d423ab0
+>Fixes: f9010dbdce91 ("fork, vhost: Use CLONE_THREAD to fix freezer/ps regression")
+>Suggested-by: Jiaming Fan <fan.jiaming@hotmail.com>
 
-This series was applied to bpf/bpf-next.git (master)
-by Alexei Starovoitov <ast@kernel.org>:
+Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
 
-On Wed,  9 Dec 2026 21:06:51 +0000 you wrote:
-> Dumping all BPF symbols during a kallsym dump is quadratic on the
-> number of BPF symbols currently generated by the JIT. For machines
-> with a large numbers of loaded BPF programs, this leads to long
-> kallsyms read times.
+
+>Signed-off-by: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
+>---
+>Changes in v4:
+>- Rebase onto latest master (resolving context conflict with
+>  resume_user_mode_work()).
+>- Clarify exit_mutex comment to describe IN_SIGNAL as a state rather
+>  than a call (Bradley Morgan).
+>- Update comment in if (fatal && !stopped) to explain that !stopped
+>  prevents touching freed vtsk->data after an early vhost_task_stop()
+>  return (Bradley Morgan).
+>- Add Suggested-by tag for Jiaming Fan and reference commit 360395e8dbf9.
+>
+>Changes in v3:
+>- Add refcount_t refcnt (initialized to 2) and vhost_task_put() so struct
+>  vhost_task stays alive until both vhost_task_stop() and vhost_task_fn()
+>  finish mutex_unlock(&vtsk->exit_mutex), fixing a use-after-free in
+>  __mutex_unlock_slowpath() when the resuming worker contends on exit_mutex.
+>- Verified with KASAN + Lockdep across cgroup v1/v2 freezer, SIGSTOP/SIGCONT,
+>  SIGSTOP/SIGKILL, ptrace, multi-CPU unlock contention races, and the syzbot
+>  reproducer.
+>
+>Changes in v2:
+>- Avoid locking exit_mutex on the !signal_pending() hot path by tracking
+>  VHOST_TASK_FLAGS_IN_SIGNAL strictly around get_signal().
+> kernel/vhost_task.c | 68 +++++++++++++++++++++++++++++++++------------
+> 1 file changed, 50 insertions(+), 18 deletions(-)
+>
+>diff --git a/kernel/vhost_task.c b/kernel/vhost_task.c
+>index f63ac0052..83748a429 100644
+>--- a/kernel/vhost_task.c
+>+++ b/kernel/vhost_task.c
+>@@ -4,6 +4,7 @@
+>  */
+> #include <linux/slab.h>
+> #include <linux/completion.h>
+>+#include <linux/refcount.h>
+> #include <linux/sched/task.h>
+> #include <linux/sched/vhost_task.h>
+> #include <linux/resume_user_mode.h>
+>@@ -12,6 +13,7 @@
+> enum vhost_task_flags {
+> 	VHOST_TASK_FLAGS_STOP,
+> 	VHOST_TASK_FLAGS_KILLED,
+>+	VHOST_TASK_FLAGS_IN_SIGNAL,
+> };
 > 
-> Modify the traversal of BPF JIT symbols to be O(nlogn). The dump
-> time is currently quadratic because we linearly scan existing symbol
-> IDs on every iteration, one scan per symbol. Replace the scan with
-> a lookup on the already existing symbol tree (ordered by symbol
-> address). On each iteration do a lookup in the tree to find the
-> next smallest available address instead.
+> struct vhost_task {
+>@@ -21,10 +23,19 @@ struct vhost_task {
+> 	struct completion exited;
+> 	unsigned long flags;
+> 	struct task_struct *task;
+>-	/* serialize SIGKILL and vhost_task_stop calls */
+>+	/* serialize SIGKILL and vhost_task_stop, and guard IN_SIGNAL */
+> 	struct mutex exit_mutex;
+>+	refcount_t refcnt;
+> };
 > 
-> [...]
+>+static void vhost_task_put(struct vhost_task *vtsk)
+>+{
+>+	if (refcount_dec_and_test(&vtsk->refcnt)) {
+>+		put_task_struct(vtsk->task);
+>+		kfree(vtsk);
+>+	}
+>+}
+>+
+> static int vhost_task_fn(void *data)
+> {
+> 	struct vhost_task *vtsk = data;
+>@@ -42,8 +53,33 @@ static int vhost_task_fn(void *data)
+> 
+> 		if (signal_pending(current)) {
+> 			struct ksignal ksig;
+>+			bool stopped, fatal;
+>+
+>+			mutex_lock(&vtsk->exit_mutex);
+>+			stopped = test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
+>+			if (!stopped)
+>+				set_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
+>+			mutex_unlock(&vtsk->exit_mutex);
+>+			if (stopped)
+>+				break;
+> 
+>-			if (get_signal(&ksig))
+>+			fatal = get_signal(&ksig);
+>+
+>+			mutex_lock(&vtsk->exit_mutex);
+>+			clear_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
+>+			stopped = test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
+>+			if (fatal && !stopped) {
+>+				/*
+>+				 * STOP wins over SIGKILL here, and it has to.
+>+				 * vhost_task_stop() may already have returned
+>+				 * and the caller may have freed vtsk->data, so
+>+				 * it must not be touched after this point.
+>+				 */
+>+				set_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags);
+>+				vtsk->handle_sigkill(vtsk->data);
+>+			}
+>+			mutex_unlock(&vtsk->exit_mutex);
+>+			if (fatal || stopped)
+> 				break;
+> 		}
+> 
+>@@ -60,18 +96,8 @@ static int vhost_task_fn(void *data)
+> 			schedule();
+> 	}
+> 
+>-	mutex_lock(&vtsk->exit_mutex);
+>-	/*
+>-	 * If a vhost_task_stop and SIGKILL race, we can ignore the SIGKILL.
+>-	 * When the vhost layer has called vhost_task_stop it's already stopped
+>-	 * new work and flushed.
+>-	 */
+>-	if (!test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags)) {
+>-		set_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags);
+>-		vtsk->handle_sigkill(vtsk->data);
+>-	}
+>-	mutex_unlock(&vtsk->exit_mutex);
+> 	complete(&vtsk->exited);
+>+	vhost_task_put(vtsk);
+> 
+> 	do_exit(0);
+> }
+>@@ -97,20 +123,25 @@ EXPORT_SYMBOL_GPL(vhost_task_wake);
+>  */
+> void vhost_task_stop(struct vhost_task *vtsk)
+> {
+>+	bool in_signal;
+>+
+> 	mutex_lock(&vtsk->exit_mutex);
+>+	in_signal = test_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
+> 	if (!test_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags)) {
+> 		set_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
+>-		vhost_task_wake(vtsk);
+>+		if (!in_signal)
+>+			vhost_task_wake(vtsk);
+> 	}
+> 	mutex_unlock(&vtsk->exit_mutex);
+> 
+> 	/*
+> 	 * Make sure vhost_task_fn is no longer accessing the vhost_task before
+>-	 * freeing it below.
+>+	 * returning, unless it is blocked in get_signal() (e.g. frozen or
+>+	 * stopped), in which case it will drop its ref and exit upon resuming.
+> 	 */
+>-	wait_for_completion(&vtsk->exited);
+>-	put_task_struct(vtsk->task);
+>-	kfree(vtsk);
+>+	if (!in_signal)
+>+		wait_for_completion(&vtsk->exited);
+>+	vhost_task_put(vtsk);
+> }
+> EXPORT_SYMBOL_GPL(vhost_task_stop);
+> 
+>@@ -145,6 +176,7 @@ struct vhost_task *vhost_task_create(bool (*fn)(void *),
+> 		return ERR_PTR(-ENOMEM);
+> 	init_completion(&vtsk->exited);
+> 	mutex_init(&vtsk->exit_mutex);
+>+	refcount_set(&vtsk->refcnt, 2);
+> 	vtsk->data = arg;
+> 	vtsk->fn = fn;
+> 	vtsk->handle_sigkill = handle_sigkill;
+>
+>base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
+>
 
-Here is the summary with links:
-  - [bpf-next,1/2] rbtree_latch: Add lower-bound lookup
-    https://git.kernel.org/bpf/bpf-next/c/f89d9dedb808
-  - [bpf-next,2/2] bpf: Speed up kallsyms dumps
-    https://git.kernel.org/bpf/bpf-next/c/eb7f20bd44b7
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+--- Thanks!
