@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797008638;
-	b=2PzOW+DKpKzg4bqfdh0qKpRtpjYmmXyrX/08ZektWRcaTFuqHlr4TTxI+Tahlk1ptpAx
-	 XYxzhoEa724h+bqyMLxklTKXA2eKVLrKGo5tvmfXCVoF3tyl0ByfDSXCTW/F4cauvp0P+
-	 ELNNGF5VXSOn6LPXizfpzFoHxW2oI2hx9J2xLFZk2snuw2pGC+9Con0YazvvUDZ68mHPM
-	 BTDJn8XM5J4c1BcAQV2JOXba4bJhg9rKb2LUXStWP0FlyccBjbjk/cHkKVCjCsun7O+2Y
-	 V+pYY2nrNUMBQMZofuhT+IO2MhpH+AyZTMs/O74rHgaWvJQ9VgMs69FVTAIHUt6x4tA==
+	b=cCggP7noOHY31L/lF62GFVxrtV5RL4nYQxiUz+KIeJHyvdEngb2BslvhrSLimVF/ePoj
+	 InBtDbLaukyMywo88QY7s2kErGLFelCuRt+W8/YlNKFsrXPiM4gFtEhvg/D6/OAxR67lV
+	 MHPsH36ySFdvhkTnKRDKonUbvOlJFzyxtYYNjfrutA9RefTXfM2wpPOLtntq7uSPoNFT2
+	 VHS6/H4fF2v/EHP5+VyEK5Y69Q/Z61Qnm6yDLNNP4NtyiL14Dl61Nj4z6zx7tRV4DeV73
+	 VahsUkYPgdFsicUH9QwFjtSWSHkmEGJEjsV1AFl2r+qQoF1eZfSLjsv5GuhTrH0BOTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797008638;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=BuIz2uCA4pPvRuWB0MkvNHlqLtMhQpt1AiCS+AL3fxk=;
-	b=lzQHZU5PdVi017XOvr+3HvgIWp9P2QOBarYOyIQ7CSUepCkAK959WpJSU3/41ypfARhj
-	 T9MTZDUKAIs1SYZdaCPbRCUkiR2ghBtP1YuRxDVdpc5ZB21R3arrsLkG9TPCFxgsRO7lZ
-	 bsGX79pOXyRTYQwuVUNaEbWg30nceJVq8kJLh+x8ehbgL05X7OpT28vMmRI86en2E4ro9
-	 p/rUWMB+KgBDq/220IKSu9qUc9PN5CAM61rtFgMRnWuOrTk1/615u/7JummNLusisnOMR
-	 UCoklKsrYgKF9UWGSNQLG8Pm6kAUMcfQjlFlvr/h/eHNZ39d5XAO4NXTDUHMLI4FMoA==
+	bh=vp2hQdp0WEFywNLrnqdZuIR388wc5FBq2B/ezfdciWQ=;
+	b=qjmZIxW4G0ZYGJNFFvHnLn6H8kRHEKEzNMnAF/QLsRglwcVRdWN8TXVtt0sQNGiMdEB3
+	 CSAL30ct7l8nYupEMISzXTYxAZzcNfEx/DAcVOLez3zUzdRKNRF0pdt+mgbUoCDzhIC0S
+	 zojcpEhbMvTahMYS1h5ELwDj+ZEnPZFcexkqVRnOitSRv7PtujdD/LCjnF3Q85os2sQsg
+	 bfUCL1NsK2Ya3hy8VDgjFDBRcVgxVEs1UtPNtLiK/D3BwX/NO/LXlkPHlKyLIeW2HASOM
+	 Px4fE3mJIpPM4mZElyGLONfXFN/hub2u0VbbS8+K+chTYJekF4POh0AtPoqRqf24o5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=jD2EphzW;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=rwKHtXRl;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D261606F700;
-	Fri, 11 Dec 2026 17:03:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D261606F700
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45C936070A60;
+	Fri, 11 Dec 2026 17:03:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45C936070A60
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=jD2EphzW
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=rwKHtXRl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797008625;
-	bh=BuIz2uCA4pPvRuWB0MkvNHlqLtMhQpt1AiCS+AL3fxk=;
+	s=smtpout1; t=1797008626;
+	bh=vp2hQdp0WEFywNLrnqdZuIR388wc5FBq2B/ezfdciWQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=jD2EphzWjClz91S4mbwRkR4ZYm8ojtfpT/KXQ9I1wiP0+VDrGrcgAoD8AFkePry2T
-	 QQr2JmSXU7cWP1l63rwiWJVq4x2YXt4AF56LpDqdXxoSnWsPDzJzDsMyVICXZCTfyv
-	 1jU/l+rGfX9lfOk0KSbvFrTfkC3Z+sPu6ypdSCca0+U3uy6+EnZ2w7DTK4yt4A/cVK
-	 o473/hl9HzvDyQuLxLahTz1RIr3Q/ZPhbUWUfOLgVJjTday0URqY8SX3DVPh/yIdge
-	 ee7RcvF2cF10wEQ462Qg619pHfjToaM9ExinxJ0/nPgsojYOrGj9Il518OUv7xJquC
-	 wANespb3G9W1g==
+	b=rwKHtXRlZIO3M2z6I3T5h1V/h5yHzN5DdPaorm7QPw8mXtNbYKoMaqLJouOZM1hSd
+	 XL0gKz1U8DMnqyoaWyarftGTN02kirOEGeLGz46nMNP5+dRn8BoXKHsCCDr1xJYAX7
+	 jj+d7N0/5Qx7nAddl9SNTwxFYcrlqIWlERb/2NfL2MojOTVZvUYG+ysTtopYbx/yxK
+	 UxmUzInAD7hIgBgYofyytX131JwAm7KzSnwAy3/8rlnH22lWOVnJj0YDEucfm9oz+m
+	 iWJzst15tc97c+tBF41WqOgOu+XVy3np4UkiyZZF2oVNqLemzxbL8Sjtd7+41VyNAQ
+	 1JmqtH73B+vNw==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB940lXzfLV;
-	Fri, 11 Dec 2026 12:03:45 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGBB18vwzfJZ;
+	Fri, 11 Dec 2026 12:03:46 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v15 48/58] sched/deadline: Keep the debt of a task across a change of parameters
-Date: Fri, 11 Dec 2026 12:03:23 -0500
-Message-ID: <5a2e77518adb6184d703f93c08f0a3a5fe5d31bd.1797008330.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v15 51/58] sched/deadline: Count a task that departs while a rebuild walks the tasks
+Date: Fri, 11 Dec 2026 12:03:26 -0500
+Message-ID: <e694a0c00247ba389ecb9af233de0f58fd216fd6.1797008330.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
@@ -101,670 +101,245 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-sched_setattr() leaves the period in progress of a deadline task on
-its old parameters. Commit 40767b0dc768 ("sched/deadline: Fix deadline
-parameter modification handling") chose this. A change that takes
-effect at once "would allow one to circumvent the CBS guarantees".
-Admission control counts the new bandwidth at once. The comment of
-that commit accepts the "temporary overloads" this causes, because
-tasks "will never consume more than promised".
+A rebuild of the root domains' accounting first clears them. Then it
+walks the task list, and counts each deadline task. Since
+"sched/deadline: Keep departing bandwidth across a root domain
+rebuild", earlier in this series, the clear also puts back the
+departed tasks. These left SCHED_DEADLINE, or died, before their 0-lag
+time.
 
-Two cases break that promise:
-- A task that cuts its runtime keeps the old one until the period
-  ends. Meanwhile, admission control can give the released bandwidth
-  to another task. A process that passes a large runtime back and
-  forth between two tasks repeats this every period. The overload is
-  then not temporary.
-- The timer of a throttled task stays armed for the old dl_period.
-  After a longer dl_period, it refills the task too early.
+The rebuild holds the locks that sched_setattr() takes to change a
+policy into or out of SCHED_DEADLINE. So no such change lands between
+the clear and the walk. But two departures take none of these locks.
+If one lands in that window, neither step counts the task:
+- A priority inheritance deboost, or sysrq-n, takes the task out of
+  the class. The walk skips it.
+- The task dies, and release_task() takes it off the task list. The
+  walk does not find it.
 
-A task then gets more than its bandwidth, and other deadline tasks can
-miss their deadlines. The first case is Example 1 of [1].
-params_swap_overload, a test case added later in this series, builds
-it on one CPU with 70ms and 1ms every 100ms. Admission control counts
-at most 71% of the CPU for the two tasks. On tip sched/core, they take
-99%. With the whole series, they get 65%.
+In this example, the deadline task T holds an rt_mutex. The deadline
+task W waits on it with a timeout, and boosts T. T is then switched to
+SCHED_OTHER, but the boost keeps it in the class. CPU 0 rebuilds the
+accounting after a write to cpuset.cpus.partition.
 
-Two other fixes fall short:
-- The partial fix of [1] rejects a change of parameters. That would
-  break sched_setattr(), which is user-space ABI.
-- The comment of the commit above planned to release the old bandwidth
-  at the 0-lag time. The period in progress still runs on the old
-  parameters. In a user-space model of the CBS, another task was still
-  late. In that model, sched_setattr() also failed with EBUSY on 32%
-  of the changes, at 20% free bandwidth.
+  CPU 0                                  CPU 1
+  -----                                  -----
+  dl_rebuild_rd_accounting()
+    dl_clear_root_domains()
+      clear total_bw
+      put back the departed tasks
+                                         W times out: remove_waiter()
+                                           rt_mutex_setprio(T)
+                                             switched_from_dl(T)
+                                               dl_task_depart(T)
+                                                 T joins the departed list
+    walk of the task list reaches T
+      T is out of the class: skip it
 
-Fix this by applying the new parameters to the period in progress. A
-task that ran ahead of its old reservation keeps that lead as a debt.
-It repays the debt at the new bandwidth, which admission control
-already counts:
-- An awake task goes on with its runtime left, up to the new
-  dl_runtime.
-- Its next period starts when the new bandwidth has supplied the debt
-  and that runtime. A task with no runtime left waits until then.
-- With a new constrained deadline, the job that ran counts as a whole
-  job of the new parameters. Otherwise, the old job and the new jobs
-  right after it could ask for more in a window than either set of
-  parameters allows.
-The comment of dl_setattr_place() gives every rule. A boosted task and
-a task with no period in progress keep their period. So does a task
-that comes back to the class with the same parameters.
-sched_setattr() now sets dl_new_params on these tasks, so that their
-next enqueue checks their runtime left, as a wakeup does.
+total_bw then misses the bandwidth of T until its 0-lag time. Meanwhile,
+sched_setattr() can admit tasks beyond the capacity of the root domain.
+Deadline tasks that use all their runtime would then miss deadlines.
 
-dl_next_period() must then count from period_start.
-Commit 5ac69d37784b ("sched/deadline: Make sure the replenishment timer
-fires in the next period") made the timer fire at the next period.
-Nothing recorded the start of the period then. So dl_next_period()
-computes it from the deadline, and assumes that the deadline is
-dl_deadline after the start. The new rules can give a constrained task
-an earlier deadline. Its timer would then refill it early. This was
-found by reading. Two older cases break the same assumption:
-- sched_setattr() lengthens dl_deadline of a task whose period it
-  keeps, such as a boosted task. The Sashiko AI review found this
-  case.
-- A deboosted task keeps a deadline set from the relative deadline of
-  its donor.
-So dl_next_period() now returns period_start plus dl_period, and the
-timer fires at the next period. The replenishment sets the deadline
-from period_start too.
+Fix this by counting such a task in dl_task_depart(), on the CPU the
+walk would pick, and by recording that CPU for the release. When no
+CPU of the task's mask is active, the walk reads its cpuset.
+dl_task_depart() then reads it with the helper of "cgroup/cpuset: Add
+cpuset_cpus_allowed_rcu()".
 
-A deboosted task now waits for its own next period. On tip sched/core, a
-shorter donor deadline made it refill early. In a reproducer with
-dl_deadline = dl_period = 50ms, a donor deadline of 20ms made it resume
-30ms early. A longer donor deadline made it refill late. In a second
-reproducer, a task that woke up with no runtime after its next period
-had begun waited about 200ms more. Now enqueue_dl_entity() starts a new
-period at once. Tasks now reach that branch, so it cancels their timer
-with cancel_replenish_timer(). Unlike hrtimer_try_to_cancel(), that
-drops the task reference of a queued timer.
+This was found by reading the code, and by a Spin model. The case
+pi_deboost_during_rebuild of "selftests/sched: Test a deboost during a
+rebuild in deadline_bw_test" fails without this fix. It passes with
+the whole series.
 
-User-space sees these changes:
-- New parameters apply at once. A task in debt waits until the debt is
-  repaid. A debt of 8ms at 5ms every 100ms takes 160ms.
-- Right after a change, sched_getattr() with
-  SCHED_GETATTR_FLAG_DL_DYNAMIC returns the runtime left and the
-  deadline under the new parameters. Without the flag, it returns the
-  same values as before.
-- A task in debt that leaves the class stays counted until the debt is
-  repaid. Meanwhile, sched_setattr() can refuse another task with
-  EBUSY.
-
-These cases remain:
-- A boosted task runs on the reservation of its donor, so it keeps its
-  period at the change. Its first enqueue after the deboost checks its
-  runtime left, as a wakeup does. As on tip sched/core, that check can
-  start a new period at once, and the debt is then lost.
-- The old bandwidth is released at the change. This is the temporary
-  overload that the comment above accepted. A task admitted into that
-  bandwidth could miss a deadline close to the change. A user-space
-  simulator of SCHED_DEADLINE found such misses, rarely, with an
-  earlier version of these rules.
-- With a constrained deadline, a job that already used the new
-  dl_runtime ends at the change, even with old runtime left.
-- A task that changes its constrained dl_deadline back and forth while
-  it waits moves its next period later. Each decrease of dl_deadline
-  adds the difference of the two deadlines, and nothing bounds the sum.
-  The delay falls on the task, and can fall on tasks that wait on its
-  locks.
-
-"selftests/sched: Test parameter changes in deadline_bw_test" lists the
-cases that fail without this patch. None needs the change of
-dl_next_period(). This patch updates params_switched_asleep: the
-bandwidth now stays counted until the debt is repaid. That case comes
-from commit 1b3e8ffb2f84 ("selftests/sched: Add a test of
-SCHED_DEADLINE bandwidth accounting").
-
-[1] S. Tang, J. H. Anderson, L. Abeni, "On the Defectiveness of
-    SCHED_DEADLINE w.r.t. Tardiness and Affinities, and a Partial Fix",
-    RTNS 2021, section 3.1, Example 1,
-    https://doi.org/10.1145/3453417.3453440
-
-Fixes: 40767b0dc768 ("sched/deadline: Fix deadline parameter modification handling")
-Fixes: 5ac69d37784b ("sched/deadline: Make sure the replenishment timer fires in the next period")
+Fixes: f9a25f776d78 ("cpusets: Rebuild root domain deadline accounting information")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: stable@vger.kernel.org
 ---
- include/linux/sched.h                         |  10 +-
- kernel/sched/deadline.c                       | 319 +++++++++++++++++-
- kernel/sched/syscalls.c                       |  20 +-
- .../sched/deadline/deadline_bw_test.c         |  28 +-
- 4 files changed, 339 insertions(+), 38 deletions(-)
+ kernel/sched/deadline.c | 98 ++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 82 insertions(+), 16 deletions(-)
 
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 1ca809cb40d6..70e42cbf3e65 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -712,10 +712,12 @@ struct sched_dl_entity {
- 	 * @dl_bw: add_rq_bw() and sub_rq_bw() set and clear it, under that
- 	 * runqueue's lock. Not for servers, which keep @dl_bw_attached.
- 	 *
--	 * @dl_new_params tells that the runtime left still needs the check
--	 * that a wakeup does, after sched_setattr(). The next enqueue does
--	 * that check, or the replenishment of a throttled task. It stays
--	 * set while the task is boosted.
-+	 * @dl_new_params tells that the runtime left still needs a check
-+	 * against new parameters, as a wakeup does. sched_setattr() sets it
-+	 * when it changes the runtime, the deadline or the period, or brings
-+	 * the task back into the class. It stays set while the task is
-+	 * boosted, or when the task had no period in progress: see
-+	 * dl_setattr_period().
- 	 */
- 	unsigned int			dl_throttled      : 1;
- 	unsigned int			dl_yielded        : 1;
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 6482aff8679a..f9e9784e9f56 100644
+index f9e9784e9f56..6934522f869d 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -1241,6 +1241,7 @@ static void replenish_dl_entity(struct sched_dl_entity *dl_se)
- 	u64 runtime = READ_ONCE(pi_se->dl_runtime);
- 	u64 deadline = READ_ONCE(pi_se->dl_deadline);
- 	u64 period = READ_ONCE(pi_se->dl_period);
-+	bool new_period = false;
- 
- 	/*
- 	 * A boosted entity runs on the parameters of its donor, the top
-@@ -1301,7 +1302,19 @@ static void replenish_dl_entity(struct sched_dl_entity *dl_se)
- 		dl_se->deadline += period;
- 		dl_se->period_start += period;
- 		dl_se->runtime += runtime;
-+		new_period = true;
- 	}
-+	/*
-+	 * The loop moves the deadline and period_start together. After
-+	 * sched_setattr(), deadline - period_start can differ from
-+	 * dl_deadline. Set the deadline from period_start for the new
-+	 * period. A boosted task runs on the parameters of its donor:
-+	 * leave its deadline as the loop moved it. A dl_server needs no
-+	 * fix: sched_setattr() does not change its parameters, and
-+	 * dl_server_apply_params() resets its period.
-+	 */
-+	if (new_period && !is_dl_boosted(dl_se) && !dl_server(dl_se))
-+		dl_se->deadline = dl_se->period_start + dl_se->dl_deadline;
- 
- 	/*
- 	 * At this point, the deadline really should be "in
-@@ -1491,7 +1504,9 @@ static void update_dl_entity(struct sched_dl_entity *dl_se)
- 	 * that allows more than dl_runtime. So cap the runtime at dl_runtime
- 	 * first. An implicit task is checked against its bandwidth, which
- 	 * keeps it within its reservation for any deadline. A boosted task
--	 * runs on the parameters of its donor.
-+	 * runs on the parameters of its donor. dl_setattr_period() leaves a
-+	 * task boosted at the change as it is: its first enqueue after the
-+	 * deboost needs this cap.
- 	 */
- 	if (!dl_is_implicit(dl_se) && !is_dl_boosted(dl_se) &&
- 	    dl_se->runtime > (s64)dl_se->dl_runtime)
-@@ -1527,9 +1542,15 @@ static void update_dl_entity(struct sched_dl_entity *dl_se)
- 	}
+@@ -215,6 +215,8 @@ __dl_overflow(struct dl_bw *dl_b, unsigned long cap, u64 old_bw, u64 new_bw)
+ 	       cap_scale(dl_b->bw, cap) < dl_b->total_bw - old_bw + new_bw;
  }
  
-+/*
-+ * Return the start of the next period of @dl_se. Do not work it out
-+ * from the deadline. A PI boost sets the deadline from the relative
-+ * deadline of the donor, and sched_setattr() can change dl_deadline
-+ * during the period.
-+ */
- static inline u64 dl_next_period(struct sched_dl_entity *dl_se)
- {
--	return dl_se->deadline - dl_se->dl_deadline + dl_se->dl_period;
-+	return dl_se->period_start + dl_se->dl_period;
- }
- 
++static unsigned int dl_task_count_cpu(struct task_struct *p);
++
  /*
-@@ -1582,7 +1603,7 @@ static int start_dl_timer(struct sched_dl_entity *dl_se)
- 		WARN_ON_ONCE(!dl_se->dl_throttled);
- 		act = ns_to_ktime(dl_se->deadline - dl_se->runtime);
- 	} else {
--		/* act = deadline - rel-deadline + period */
-+		/* act = the start of the next period */
- 		act = ns_to_ktime(dl_next_period(dl_se));
- 	}
- 
-@@ -1723,8 +1744,9 @@ static enum hrtimer_restart dl_task_timer(struct hrtimer *timer)
- 
- 	/*
- 	 * The timer was armed again while this handler waited for the rq
--	 * lock: the task ran and was throttled again. A refill now would come
--	 * before its next period. Leave the task to the new expiry.
-+	 * lock. Either the task ran and was throttled again, or
-+	 * sched_setattr() moved its next period. A refill now would come
-+	 * before that period. Leave the task to the new expiry.
- 	 */
- 	if (hrtimer_is_queued(timer))
- 		goto unlock;
-@@ -1756,7 +1778,9 @@ static enum hrtimer_restart dl_task_timer(struct hrtimer *timer)
- 
- 	/*
- 	 * Spurious timer due to start_dl_timer() race; or we already received
--	 * a replenishment from rt_mutex_setprio().
-+	 * a replenishment from rt_mutex_setprio(). sched_setattr() can also
-+	 * lift the throttle while this handler waits for the rq lock: see
-+	 * dl_setattr_period().
- 	 */
- 	if (!dl_se->dl_throttled)
- 		goto unlock;
-@@ -2989,10 +3013,10 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
- 	}
- 
- 	/*
--	 * A task can be enqueued with no runtime left before its deadline,
--	 * for example when update_dl_revised_wakeup() leaves it none at a
--	 * wakeup just before that deadline. It would run until the next
--	 * tick. Throttle it now, as update_curr_dl_se() would.
-+	 * A task can be enqueued with no runtime left before its deadline:
-+	 * woken or requeued after sched_setattr() left it none, or deboosted.
-+	 * It would run until the next tick. Throttle it now, until its next
-+	 * period, as update_curr_dl_se() would.
- 	 */
- 	if (!dl_server(dl_se) && !is_dl_boosted(dl_se) &&
- 	    !dl_entity_is_special(dl_se) && dl_se->dl_runtime &&
-@@ -3018,9 +3042,19 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
- 	 * Also cancel earlier timers, since letting those run is pointless.
- 	 */
- 	if (dl_se->dl_throttled) {
--		hrtimer_try_to_cancel(&dl_se->dl_timer);
-+		cancel_replenish_timer(dl_se);
- 		dl_se->dl_defer_armed = 0;
- 		dl_se->dl_throttled = 0;
-+		/*
-+		 * The timer was not started: the next period of the task has
-+		 * begun already. With no runtime, start a new period now, as a
-+		 * wakeup after the next period would.
-+		 */
-+		if (!dl_server(dl_se) && !is_dl_boosted(dl_se) &&
-+		    dl_se->dl_runtime && dl_se->runtime <= 0) {
-+			dl_se->dl_yielded = 0;
-+			replenish_dl_new_period(dl_se, rq_of_dl_se(dl_se));
-+		}
- 	}
- 
- 	__enqueue_dl_entity(dl_se);
-@@ -5195,12 +5229,229 @@ static inline bool dl_task_pi_blocked(struct task_struct *p)
- #endif
- }
- 
-+/*
-+ * Return @a * @b / @c rounded up, capped at @cap. With a raised
-+ * sched_deadline_period_max_us, a runtime times a ratio of period to
-+ * runtime can exceed 64 bits. mul_u64_u64_div_u64() then traps on
-+ * x86-64, so compare with @cap first.
-+ */
-+static u64 dl_mul_div_cap(u64 a, u64 b, u64 c, u64 cap)
-+{
-+	if (b > c && a > mul_u64_u64_div_u64(cap, c, b))
-+		return cap;
-+	return min(mul_u64_u64_div_u64_roundup(a, b, c), cap);
-+}
-+
-+/* The longest wait that sched_setattr() sets, far longer than any period. */
-+#define DL_SETATTR_WAIT_MAX	(1ULL << 62)
-+
-+/*
-+ * Fit a period of @dl_se to its new parameters. sched_setattr() changed
-+ * them from @old_runtime, @old_deadline and @old_period. At @now,
-+ * *@start, *@deadline and *@runtime describe the period in progress
-+ * under the old parameters. On return, they describe a period under the
-+ * new ones. Return true if the task must wait for that period, with no
-+ * runtime.
-+ *
-+ * These terms are used below:
-+ *  - The release of the job is *@deadline - @old_deadline.
-+ *  - The 0-lag time is when the task, served at its old bandwidth since
-+ *    *@start, would have received the runtime it used.
-+ *  - The debt is the runtime that the old bandwidth gives from @now to
-+ *    a 0-lag time ahead. A task with a debt ran ahead of its
-+ *    reservation.
-+ *  - The repayment is when the new bandwidth, from @now, has supplied
-+ *    the debt and the runtime that the job keeps.
-+ *
-+ * Keep the debt across the change. Admission control already counts the
-+ * new bandwidth, so repay the debt at that bandwidth. Otherwise, a change
-+ * could give the task a new period at once, ahead of the tasks it was
-+ * admitted with.
-+ *
-+ * If @run, the task goes on in its current job, with the runtime left
-+ * capped at dl_runtime. The next period starts at the repayment. With a
-+ * new implicit deadline, the job ends there too.
-+ *
-+ * A constrained deadline, old or new, adds these rules:
-+ *  - A job past its old deadline, or past its release plus dl_deadline,
-+ *    keeps no runtime.
-+ *  - A job keeps no more than the runtime left of a job of the new
-+ *    parameters.
-+ *  - Two releases are at least dl_period apart.
-+ *
-+ * A new constrained deadline adds these rules:
-+ *  - The job keeps no more runtime than the new density allows before
-+ *    its release plus dl_deadline.
-+ *  - A job that keeps runtime ends at max(release + dl_deadline,
-+ *    min(repayment, old deadline)). Any other job ends at its old
-+ *    deadline.
-+ *  - A job that ran counts as a whole job of the new parameters. So the
-+ *    next period starts no earlier than the end of the job - dl_deadline
-+ *    + dl_period. Otherwise, an old job followed closely by new jobs
-+ *    could put more demand in a window than either set of parameters
-+ *    does.
-+ *
-+ * Without a job to go on with, the task waits for its next period with no
-+ * runtime, or starts it now if it is due. A task @asleep with a new
-+ * constrained deadline does not wait: its wakeup starts its next period,
-+ * or throttles it until then. Throttling it while it sleeps could waste
-+ * a period. Its timer could start a period that ends before the wakeup.
-+ * The wakeup would then throttle it until the period after.
-+ */
-+static bool dl_setattr_place(struct sched_dl_entity *dl_se, u64 now,
-+			     u64 *start, u64 *deadline, s64 *runtime,
-+			     u64 old_runtime, u64 old_deadline, u64 old_period,
-+			     bool run, bool asleep)
-+{
-+	u64 dl_runtime = dl_se->dl_runtime;
-+	u64 dl_deadline = dl_se->dl_deadline;
-+	u64 dl_period = dl_se->dl_period;
-+	bool constrained = dl_deadline < dl_period || old_deadline < old_period;
-+	u64 release = *deadline - old_deadline;
-+	u64 zerolag = *start + old_period;
-+	u64 debt = 0, keep = 0, used = 0, next = now, end = *deadline;
-+
-+	/* Round against the task, here and below. */
-+	if (*runtime > 0)
-+		zerolag -= mul_u64_u64_div_u64(*runtime, old_period, old_runtime);
-+	else
-+		zerolag += dl_mul_div_cap(-*runtime, old_period, old_runtime,
-+					  DL_SETATTR_WAIT_MAX);
-+	if (dl_time_before(now, zerolag))
-+		debt = mul_u64_u64_div_u64_roundup(zerolag - now, old_runtime, old_period);
-+
-+	if (*runtime < (s64)old_runtime)
-+		used = old_runtime - max_t(s64, *runtime, 0);
-+
-+	if (run && *runtime > 0) {
-+		if (!constrained) {
-+			keep = min_t(u64, *runtime, dl_runtime);
-+		} else if (dl_time_before(now, *deadline) &&
-+			   dl_time_before(now, release + dl_deadline)) {
-+			if (used < dl_runtime)
-+				keep = min_t(u64, *runtime, dl_runtime - used);
-+			if (dl_deadline < dl_period)
-+				keep = min(keep, mul_u64_u64_div_u64(release + dl_deadline - now,
-+								     dl_runtime, dl_deadline));
-+		}
-+	}
-+
-+	next += dl_mul_div_cap(debt + keep, dl_period, dl_runtime, DL_SETATTR_WAIT_MAX);
-+	if (dl_deadline < dl_period && keep) {
-+		if (dl_time_before(next, end))
-+			end = next;
-+		if (dl_time_before(end, release + dl_deadline))
-+			end = release + dl_deadline;
-+	}
-+	if (constrained && dl_time_before(next, release + dl_period))
-+		next = release + dl_period;
-+	/* A job that ran counts as a whole job: see above. */
-+	if (dl_deadline < dl_period && (keep || used) &&
-+	    dl_time_before(next, end - dl_deadline + dl_period))
-+		next = end - dl_deadline + dl_period;
-+
-+	if (keep) {
-+		*runtime = keep;
-+		*start = next - dl_period;
-+		*deadline = dl_deadline < dl_period ? end : next;
-+		return false;
-+	}
-+	*runtime = 0;
-+	if (asleep && dl_deadline < dl_period) {
-+		if (dl_time_before(next, now))
-+			next = now;
-+		*start = next - dl_period;
-+		*deadline = *start + dl_deadline;
-+		return false;
-+	}
-+	if (!dl_time_before(now, next)) {
-+		*start = now;
-+		*deadline = now + dl_deadline;
-+		*runtime = dl_runtime;
-+		return false;
-+	}
-+	*start = next - dl_period;
-+	*deadline = *start + dl_deadline;
-+	return true;
-+}
-+
-+/*
-+ * Fit the period in progress of @dl_se to its new parameters, by the
-+ * rules of dl_setattr_place(). @old_runtime, @old_deadline and
-+ * @old_period are the parameters before sched_setattr() changed them.
-+ * A task that must wait for its next period is throttled until then.
-+ *
-+ * Treat a task blocked on an rt_mutex as awake. The chain walk copies
-+ * its deadline into its waiter node before any wakeup, so that deadline
-+ * must be right at once.
-+ *
-+ * A boosted task runs on the reservation of its donor. Leave its period
-+ * as it is.
-+ *
-+ * Return true if the runtime left still needs the check that a wakeup
-+ * does. This is the case for a task with no period in progress: its
-+ * next enqueue checks it. It is also the case for a boosted task: its
-+ * first enqueue after the deboost checks it. Return false for any
-+ * other task: it is now in a period of the new parameters. A wakeup
-+ * check would round its runtime and deadline to about a microsecond. It
-+ * could then find an overflow and start a new period, which would drop
-+ * the debt.
-+ *
-+ * The caller holds the rq lock and the pi_lock of the task, and has
-+ * updated the rq clock. The task is not on its dl_rq: every caller runs
-+ * inside a change of the task, which dequeues it first.
-+ */
-+static bool dl_setattr_period(struct sched_dl_entity *dl_se, u64 old_runtime,
-+			      u64 old_deadline, u64 old_period)
-+{
-+	struct task_struct *p = dl_task_of(dl_se);
-+	struct rq *rq = task_rq(p);
-+	u64 now = rq_clock(rq);
-+	bool asleep = !task_on_rq_queued(p) && !dl_task_pi_blocked(p);
-+
-+	if (!dl_se->deadline || !dl_se->dl_runtime || !old_runtime || !old_period)
-+		return true;
-+
-+	if (is_dl_boosted(dl_se))
-+		return true;
-+
-+	/*
-+	 * start_dl_timer() does not move a queued timer: cancel it first. If
-+	 * its handler is already running, the cancel fails. The handler then
-+	 * waits for the rq lock. It finds the task no longer throttled, or
-+	 * the timer queued again below, and returns.
-+	 */
-+	cancel_replenish_timer(dl_se);
-+	/* A yield gave up the rest of the old period only. */
-+	dl_se->dl_yielded = 0;
-+	if (!dl_setattr_place(dl_se, now, &dl_se->period_start, &dl_se->deadline,
-+			      &dl_se->runtime, old_runtime, old_deadline,
-+			      old_period, !dl_se->dl_throttled && !asleep, asleep)) {
-+		dl_se->dl_throttled = 0;
-+		return false;
-+	}
-+
-+	/*
-+	 * The next period is ahead, so the timer can be armed. The task
-+	 * stays off the dl_rq when the change enqueues it again. If it is
-+	 * running, reschedule, as a throttle in update_curr_dl_se() does.
-+	 */
-+	dl_se->dl_throttled = 1;
-+	if (WARN_ON_ONCE(!start_dl_timer(dl_se)))
-+		replenish_dl_entity(dl_se);
-+	if (task_current_donor(rq, p))
-+		resched_curr(rq);
-+	return false;
-+}
-+
- #ifdef CONFIG_RT_MUTEXES
- /*
-  * If @p waits on an rt_mutex and has dl_new_params set, check its
-  * runtime left now, as a wakeup does. __sched_setscheduler() calls
-  * rt_mutex_adjust_pi() next. It copies the deadline of @p into its
-- * waiter.
-+ * waiter. dl_setattr_period() has already fitted a blocked task with a
-+ * period in progress. This function covers a task that had none, or
-+ * that came back to the class with the same parameters.
+  * A task that leaves SCHED_DEADLINE, or dies, before its 0-lag time keeps
+  * its bandwidth in total_bw until that time. Then the inactive timer
+@@ -253,14 +255,14 @@ __dl_overflow(struct dl_bw *dl_b, unsigned long cap, u64 old_bw, u64 new_bw)
   *
-  * Leave the flag set for a task that is boosted, throttled, or in its
-  * constrained gap. Its first enqueue after the deboost, its
-@@ -5226,18 +5477,26 @@ void dl_check_blocked_params(struct task_struct *p)
- #endif /* CONFIG_RT_MUTEXES */
+  *  - The root domain has no active CPU left.
+  *  - The task leaves the class while the sched domains are rebuilt,
+- *    for example at the end of a boost. If it leaves after the clear,
+- *    the walk finds it out of the class. If it leaves before the clear,
+- *    on a CPU that is not active, the clear drops it:
+- *    dl_bw_rebuild_begin() ran before the task joined the list, so it
+- *    recorded no active CPU for it.
+- *  - The task dies while the rebuild runs, and is reaped before the walk
+- *    starts. The walk does not find it, and it was not dead yet when the
+- *    list was put back.
++ *    after dl_bw_rebuild_begin(), and its recorded CPU goes offline.
++ *  - release_task() takes the task off the task list, and its last
++ *    schedule comes after the walk. The walk does not find the task, and
++ *    it was not on the departed list when the list was put back.
++ *
++ * A task can also depart after dl_clear_root_domains(), and before the
++ * walk reaches it. Priority inheritance can deboost it, or it can die.
++ * dl_task_depart() then counts it, as the walk would have.
+  *
+  * dl_departed_lock protects the list, dl_bw_gen, and the dl_bw_cpu and
+  * dl_bw_gen of each task. sched_dl_overflow() also writes
+@@ -418,6 +420,24 @@ bool dl_task_holds_bw(struct task_struct *p)
+ 	return dl_se_holds_bw(&p->dl);
+ }
  
++/*
++ * Add the bandwidth of @p to the root domain of @cpu, for a task that no
++ * root domain counts now. Record @cpu, and set the dl_bw_gen of @p to
++ * dl_bw_gen, so that the walk skips @p. The caller must hold
++ * dl_departed_lock.
++ */
++static void dl_task_count_bw(struct task_struct *p, int cpu)
++{
++	struct dl_bw *dl_b = dl_bw_of(cpu);
++
++	lockdep_assert_held(&dl_departed_lock);
++	raw_spin_lock(&dl_b->lock);
++	__dl_add(dl_b, p->dl.dl_bw, dl_bw_cpus(cpu));
++	raw_spin_unlock(&dl_b->lock);
++	dl_record_bw_cpu(&p->dl, cpu);
++	WRITE_ONCE(p->dl.dl_bw_gen, dl_bw_gen);
++}
++
  /*
-- * This function initializes the sched_dl_entity of a newly becoming
-- * SCHED_DEADLINE task.
-- *
-- * Only the static values are considered here, the actual runtime and the
-- * absolute deadline will be properly calculated when the task is enqueued
-- * for the first time with its new policy.
-+ * Set the deadline parameters of @p from @attr. A task new to the class
-+ * gets its runtime and its absolute deadline at its first enqueue with
-+ * its new policy. For a task with a period in progress, fit that period
-+ * to the new parameters with dl_setattr_period().
-  */
- void __setparam_dl(struct task_struct *p, const struct sched_attr *attr)
+  * Put @p on dl_departed_list. The root domain of the CPU recorded with @p
+  * keeps the bandwidth of @p. @p leaves SCHED_DEADLINE, or dies, before its
+@@ -428,11 +448,24 @@ bool dl_task_holds_bw(struct task_struct *p)
+ static void dl_task_depart(struct task_struct *p)
  {
  	struct sched_dl_entity *dl_se = &p->dl;
-+	u64 period = attr->sched_period ?: attr->sched_deadline;
-+	u64 old_runtime = dl_se->dl_runtime;
-+	u64 old_deadline = dl_se->dl_deadline;
-+	u64 old_period = dl_se->dl_period;
-+	bool pending = dl_se->dl_new_params;
- 	bool held;
++	int cpu;
  
-+	if (attr->sched_runtime != dl_se->dl_runtime ||
-+	    attr->sched_deadline != dl_se->dl_deadline ||
-+	    period != dl_se->dl_period)
-+		dl_se->dl_new_params = 1;
-+
- 	held = dl_se_holds_bw(dl_se);
- 	dl_se->dl_runtime = attr->sched_runtime;
- 	dl_se->dl_deadline = attr->sched_deadline;
-@@ -5249,6 +5508,30 @@ void __setparam_dl(struct task_struct *p, const struct sched_attr *attr)
- 	else if (!dl_se_holds_bw(dl_se) && held)
- 		atomic_dec(&dl_nr_bw_tasks);
- 	dl_se->dl_density = to_ratio(dl_se->dl_deadline, dl_se->dl_runtime);
+ 	lockdep_assert_irqs_disabled();
+ 	guard(raw_spinlock)(&dl_departed_lock);
+ 	if (!list_empty(&dl_se->dl_departed_node) || dl_se->dl_bw_cpu < 0)
+ 		return;
 +	/*
-+	 * Fit the period in progress to the new parameters. Then clear
-+	 * dl_new_params if the runtime left needs no check. Keep it if it
-+	 * was set before this change: that check is still due.
++	 * Count @p now if it departs after dl_clear_root_domains(), before
++	 * the walk of the task list reaches it, as the walk would have. See
++	 * the comment above dl_departed_list. While the sched domains are
++	 * rebuilt, the clear has not run yet. It will find @p on the list,
++	 * so count nothing then.
 +	 */
-+	if (dl_se->dl_new_params &&
-+	    !dl_setattr_period(dl_se, old_runtime, old_deadline, old_period) &&
-+	    !pending)
-+		dl_se->dl_new_params = 0;
-+
-+	/*
-+	 * The inactive timer of a task asleep in the class is armed for the
-+	 * 0-lag time of its old period. dl_change_utilization() cancels it
-+	 * when dl_bw changes. sched_dl_overflow() does not call it when dl_bw
-+	 * stays the same. Arm the timer again from the period set above. If
-+	 * its handler is already running, it releases the bandwidth.
-+	 */
-+	if (dl_prio(p->prio) && !is_dl_boosted(dl_se) &&
-+	    dl_se->dl_non_contending &&
-+	    hrtimer_try_to_cancel(&dl_se->inactive_timer) == 1) {
-+		dl_se->dl_non_contending = 0;
-+		put_task_struct(p);
-+		task_non_contending(dl_se, true);
++	if (dl_bw_move_blocked(p) && !dl_bw_rebuilding()) {
++		cpu = dl_task_count_cpu(p);
++		if (cpu < nr_cpu_ids)
++			dl_task_count_bw(p, cpu);
 +	}
+ 	list_add(&dl_se->dl_departed_node, &dl_departed_list);
  }
  
- void __getparam_dl(struct task_struct *p, struct sched_attr *attr, unsigned int flags)
-diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
-index 32747619ea53..dfea66885aed 100644
---- a/kernel/sched/syscalls.c
-+++ b/kernel/sched/syscalls.c
-@@ -230,15 +230,31 @@ static void __setscheduler_params(struct task_struct *p,
- 		const struct sched_attr *attr)
+@@ -4387,7 +4420,8 @@ void __init init_sched_dl_class(void)
+  * CPUs isolated at boot, put the active isolated CPUs instead. @cpus is
+  * then empty if all the CPUs isolated at boot are offline.
+  */
+-static void dl_get_task_effective_cpus(struct task_struct *p, struct cpumask *cpus)
++static void dl_get_task_effective_cpus(struct task_struct *p, struct cpumask *cpus,
++				       bool cpuset_locked)
  {
- 	int policy = attr->sched_policy;
-+	bool enters_dl;
+ 	const struct cpumask *hk_msk;
  
- 	if (policy == SETPARAM_POLICY)
- 		policy = p->policy;
- 
-+	enters_dl = dl_policy(policy) && !dl_policy(p->policy);
- 	p->policy = policy;
- 
--	if (dl_policy(policy))
-+	if (dl_policy(policy)) {
-+		u64 period = attr->sched_period ?: attr->sched_deadline;
-+		bool same = attr->sched_runtime == p->dl.dl_runtime &&
-+			    attr->sched_deadline == p->dl.dl_deadline &&
-+			    period == p->dl.dl_period;
-+
- 		__setparam_dl(p, attr);
--	else if (fair_policy(policy))
-+		/*
-+		 * A task that comes back to the class before its 0-lag time
-+		 * still has its old runtime and deadline. With new parameters,
-+		 * __setparam_dl() has fitted its period to them. With the same
-+		 * ones, set dl_new_params, so that the runtime left is checked
-+		 * as at a wakeup.
-+		 */
-+		if (enters_dl && same)
-+			p->dl.dl_new_params = 1;
-+	} else if (fair_policy(policy))
- 		__setparam_fair(p, attr);
- 
- 	/* rt-policy tasks do not have a timerslack */
-diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-index b4a19596053a..4b87e799cedf 100644
---- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-+++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-@@ -1196,17 +1196,17 @@ static long long bw_of(uint64_t runtime, uint64_t period)
+@@ -4413,9 +4447,13 @@ static void dl_get_task_effective_cpus(struct task_struct *p, struct cpumask *cp
+ 	 * take those of the closest ancestor that has one, up to the top
+ 	 * cpuset. @cpus then holds an active CPU. But that ancestor can be
+ 	 * outside the partition of @p, so its CPUs can be in another root
+-	 * domain.
++	 * domain. Without cpuset_mutex, a change of the cpusets in
++	 * progress can make the CPUs stale.
+ 	 */
+-	cpuset_cpus_allowed_locked(p, cpus);
++	if (cpuset_locked)
++		cpuset_cpus_allowed_locked(p, cpus);
++	else
++		cpuset_cpus_allowed_rcu(p, cpus);
  }
  
  /*
-- * A deadline task of 20ms every 100ms runs 10ms of a new period, then
-- * sleeps. The main thread changes its parameters, then switches it to
-- * SCHED_OTHER. task_non_contending() computes its 0-lag time from the
-- * 10ms left and the new parameters. The root domain keeps the new
-- * bandwidth in its total_bw until then.
-- *  - Changed to 5ms every 100ms, the 10ms left overflow the new
-- *    parameters. The 0-lag time has passed. The bandwidth must be
-- *    released at once. The old parameters would keep it about 40ms more.
-- *  - Changed to 50ms every 100ms, the 10ms left fit. The 0-lag time is
-- *    20ms before the deadline, about 70ms ahead. The bandwidth must still
-- *    be counted right after the switch, and released after the deadline.
-+ * A deadline task of 20ms every 100ms runs 10ms at the start of a new
-+ * period, then sleeps. In those 10ms, its bandwidth gave it 2ms: it ran
-+ * 8ms ahead. The main thread changes its parameters, then switches it
-+ * to SCHED_OTHER. The change keeps the 8ms as a debt, repaid at the new
-+ * bandwidth. The inactive timer releases the bandwidth once the debt
-+ * is repaid. Until then, the root domain counts the new bandwidth in its
-+ * total_bw:
-+ *  - changed to 5ms every 100ms, for about 160ms;
-+ *  - changed to 50ms every 100ms, for about 16ms.
-+ * The bandwidth must be counted right after the switch, and released
-+ * within 300ms.
+@@ -4451,13 +4489,16 @@ static void dl_get_task_effective_cpus(struct task_struct *p, struct cpumask *cp
+  * on if it is a candidate. Else take the first candidate, a housekeeping
+  * one if there is one. A task on isolated CPUs that all went offline can
+  * have no candidate at all.
++ *
++ * @cpuset_locked tells whether the caller holds cpuset_mutex, for the
++ * read of the cpuset when no CPU of the mask of @p is active.
   */
- static int params_switched_asleep(void)
+-static unsigned int dl_task_rebuild_cpu(struct task_struct *p)
++static unsigned int __dl_task_rebuild_cpu(struct task_struct *p, bool cpuset_locked)
  {
-@@ -1231,16 +1231,16 @@ static int params_switched_asleep(void)
- 			ret = KSFT_FAIL;
- 		} else {
- 			bw = total_bw_of(cpu);
--			want = base + (i ? bw_of(rt[i] * NSEC_PER_MSEC, PERIOD) : 0);
-+			want = base + bw_of(rt[i] * NSEC_PER_MSEC, PERIOD);
- 			if (bw != want) {
- 				ksft_print_msg("%llums every 100ms: total_bw %lld after the switch, %lld expected\n",
- 					       (unsigned long long)rt[i], bw, want);
- 				ret = KSFT_FAIL;
- 			}
--			sleep_ns(PERIOD);	/* past the deadline */
-+			sleep_ns(3 * PERIOD);	/* past the 0-lag time */
- 			bw = total_bw_of(cpu);
- 			if (ret == KSFT_PASS && bw != base) {
--				ksft_print_msg("%llums every 100ms: total_bw %lld after the deadline, %lld expected\n",
-+				ksft_print_msg("%llums every 100ms: total_bw %lld after the 0-lag time, %lld expected\n",
- 					       (unsigned long long)rt[i], bw, base);
- 				ret = KSFT_FAIL;
- 			}
+ 	struct cpumask *msk = this_cpu_cpumask_var_ptr(local_cpu_mask_dl);
+ 	/*
+-	 * Read the record once. The caller holds only the pi_lock. Under the
+-	 * rq lock of @p, the release of a task that died or left the class
++	 * Read the record once. Some callers do not hold the rq lock of @p.
++	 * Under that lock, the release of a task that died or left the class
+ 	 * clears the record. It runs at the last schedule of a dead task, or
+ 	 * later in the inactive timer.
+ 	 */
+@@ -4470,7 +4511,7 @@ static unsigned int dl_task_rebuild_cpu(struct task_struct *p)
+ 	    (cpu == recorded || !cpumask_test_cpu(cpu, &p->cpus_mask)))
+ 		return cpu;
+ 	if (cpumask_empty(msk)) {
+-		dl_get_task_effective_cpus(p, msk);
++		dl_get_task_effective_cpus(p, msk, cpuset_locked);
+ 		cpumask_and(msk, msk, cpu_active_mask);
+ 	}
+ 	if (recorded >= 0) {
+@@ -4494,6 +4535,29 @@ static unsigned int dl_task_rebuild_cpu(struct task_struct *p)
+ 	return cpumask_first(msk);
+ }
+ 
++static unsigned int dl_task_rebuild_cpu(struct task_struct *p)
++{
++	return __dl_task_rebuild_cpu(p, true);
++}
++
++/*
++ * Return the CPU on which the walk of the task list would count @p, for a
++ * task counted outside the walk. Return nr_cpu_ids if neither the mask nor
++ * the cpuset of @p has an active CPU. This happens to a task on isolated
++ * CPUs that all went offline. The caller must disable interrupts: the mask
++ * is built in the per-CPU local_cpu_mask_dl.
++ *
++ * The callers hold raw spinlocks. They can take neither cpuset_mutex nor
++ * callback_lock, which sleeps on PREEMPT_RT. So read the cpuset under RCU
++ * alone. While the walk runs, the rebuild holds cpuset_mutex, so the
++ * answer is that of the walk. A new child before cgroup_post_fork() is
++ * the exception: it is still in the top cpuset.
++ */
++static unsigned int dl_task_count_cpu(struct task_struct *p)
++{
++	return __dl_task_rebuild_cpu(p, false);
++}
++
+ /*
+  * Add the bandwidth of deadline task @p to its root domain. The caller is
+  * dl_rebuild_rd_accounting(), under the locks it asserts.
+@@ -4543,7 +4607,9 @@ static void dl_add_task_root_domain(struct task_struct *p)
+ 	 *  - a departed task that priority inheritance boosted back into
+ 	 *    the class after the clear: the clear counted it too;
+ 	 *  - a task that died after the clear, whose bandwidth
+-	 *    dl_task_release_bw() released.
++	 *    dl_task_release_bw() released;
++	 *  - a task that departed before the walk reached it:
++	 *    dl_task_depart() counted it.
+ 	 */
+ 	if (p->dl.dl_bw_gen == dl_bw_gen)
+ 		goto unlock;
 -- 
 2.47.3
 
