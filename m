@@ -1,67 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.76
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796983601;
-	b=FUEzlkMnYPJcMBvI3X0t0DF4ZljScOywcJH1dVyFgNKSBu5NSxl5TIQh9AUS4eZUG9Eo
-	 7+T76yxrBuyz5U+qCUclgQJgwuVYJ4HoEJK1ppPZdJ025ymUiNK0j0x6iJqq9No6JDMFs
-	 6At1vOhFI++Endg/kD03+KqIw+m+YfwL3kchOwx4q2aICozugmuuoylJWkO+bU3b4MbaJ
-	 qKfwb5aXl9wdF3eTe0lIkx3MZs7f+2kMxBmWwdV8MvRxGDoBCH4VJncNFkhP4hVs+SSrB
-	 uqK4EUh9FhltVfSKBg6t3nnRNSbWUHNyoUzloQYdnSjCZP82u419rKUG7T3a+b3ignw==
+	t=1796983784;
+	b=EMA5zslcnP1S2ihR3XlhDhGk8OiIYUyqIDQORStesss+08cQ0vhIBskw460SG3jCh8pH
+	 lJL/8iCKJVTVkmilz2YIixvX6j0sBj0G+FebaRcp7u48eeI5SZL8+pww6RyfUYi+2deNe
+	 RH0l00AQzR3rFXxOo8dwf0+utznrkGclfeM0V9uKtHSSYQmAZN9q6haC2wYXbfiK/KmvM
+	 cmpUfIwUz0QkvwqiZHpXj43bt5K70utcaqE5HeagcYXag3vWLNrUfQkpbqb3P8Dr1FH5e
+	 kgEWgBUceccnRD0q+kzACInzW/sO2AkQam4vXu92CiRMyCO/CodPMObI7lM623d1pzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796983601;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FbE6Z2l1jKYFAC8tBDlxnPM+S49oLz8afnkhSV365Dk=;
-	b=CIEn0NCbkcEDj5peHBmTA8FwcGhKJGrp+HJLeHmy+q9ychRG4MzQy2FTNcxnJzAcppHw
-	 hyfNZT3b6fAcvXQdE9hXCZNaW3Fl2LmnJz7uknby+b7B8z7J75dGV4NTiIW7afkIoFhK7
-	 k8c8gIGr3cB5oJ1dbVV7jeZ2Hw3V+hIOUfXGHRK6l1c0szLkiQVgIbZVez0ZDZOQHPnlS
-	 NPZb6i3mUgsjDdXKl/IeN+oPkIVEWTAvejp9ZumaW2+HNhSEYPIhDUIcr1oo1EIGbzVwM
-	 RFzC1xwUY6+icickg6Jo4um4mtyH7vQdyzFXJPtRF/9CCLTTi7tj3amW8PfE12f6GNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796983784;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=DKMF9BUMtMGhgSe0NmLTsOkH6fLYFJjGJjSFvKYR64Q=;
+	b=Cpe0zvd9NRILakoQp4dCpkFNKV6O0dkTjpUsB31pGTShoP1Z0FnJ1Xo2fBFV6drLFGYv
+	 zA2DihVk+ZYaD7u+Qpqkottq1jWYV+Rp38ZTp6oY2TnsbRPfVqIESrUhvBc1cw1C5NqKH
+	 6pXMRM2aVjCNjAG33UMTxy9M6Rd6s3oiQ/DfXtd5YlGHd/r1AjxWQ2wwjwKamSWFyj2R0
+	 B5nDkfkb+EQ/llGFAxtfAVq1TfoJnMBmAl5WKP+Ju6bYprhQnIAcMoHtlUpj3npFK8S+e
+	 ljhUyC7yJXVsIXKEEiIgZDaC50WhC0ycCsj8muRu1ItYB/hNCzVZO8+ZQVEGVB2HmJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LqJ5QTzR;
-	arc=none smtp.remote-ip=91.218.175.76
-Received: from mta0.migadu.com (out-76.mta0.migadu.com [91.218.175.76])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76677606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:06:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76677606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bCWswWHR;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C51CC606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:09:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C51CC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LqJ5QTzR
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=t3dWJRr7zqZG0hjt7A6aboHntRJw3OA4WNNpxTRsHHw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796983598; v=1; x=1797588398;
- b=LqJ5QTzRxm/GMFN4hBGLSgruynE19imXHrfDy0TXYahpbe0Blc7QvIgQPClnO/WrKqwWQMRz
- EQG9Lc/dqJS8fs0JXU+iubKmBy58tn22KB7bcSzFi7Y1dvLkAG+EMcqSs+n2saw+lWu//uSGm6d
- XoWJgwf5Yh0yIHxOL2Qy1Vjs=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 74694af5ea183d86;
-	Fri, 11 Dec 2026 10:06:38 +0000
-X-Mizu-Trace-ID: 74694af5ea183d86
-X-Migadu-Flow: FLOW_OUT
-From: Lance Yang <lance.yang@linux.dev>
-To: zhujia.zj@bytedance.com
-Cc: akpm@linux-foundation.org,
-	lance.yang@linux.dev,
-	feng.tang@linux.alibaba.com,
-	pmladek@suse.com,
-	mhiramat@kernel.org,
-	leon.hwang@linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] hung_task: respect warning budget before calling sys_info()
-Date: Fri, 11 Dec 2026 18:06:29 +0800
-Message-ID: <20261211100629.89203-1-lance.yang@linux.dev>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261211091341.34346-2-zhujia.zj@bytedance.com>
-References: <20261211091341.34346-2-zhujia.zj@bytedance.com>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bCWswWHR
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 28BC21476;
+	Fri, 11 Dec 2026 02:09:31 -0800 (PST)
+Received: from e127648.cambridge.arm.com (e127648.arm.com [10.0.130.226])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 7E3EA3F86F;
+	Fri, 11 Dec 2026 02:09:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796983768; bh=xEQQT99TMDiwZF2e9ggIsHnsKs0+eg5P2ldqz0Mgqks=;
+	h=From:To:Cc:Subject:Date:From;
+	b=bCWswWHRF7vxoA+kKFSKEXtFPrnzvRq8kCgd1Z4YZOdVWpENHAar82qX1Vwk2DRqA
+	 xiNtcB/fk4lIODg+dFPPPvOwQrikVxxWhg4zQI9gQFsXVKpv+DxZ5vQt7580s6sDL3
+	 kAQz8g8He6YV3tibk2Y9ZOBRupwN5VizLrQVg6/8=
+From: Christian Loehle <christian.loehle@arm.com>
+To: Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	mehmet.fide@gmail.com,
+	linux-kernel@vger.kernel.org,
+	Christian Loehle <christian.loehle@arm.com>
+Subject: [PATCH v3 0/2] sched: Make schedutil available on UP kernels
+Date: Fri, 11 Dec 2026 10:09:05 +0000
+Message-Id: <20261211100907.680042-1-christian.loehle@arm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,50 +68,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+PELT runs on UP kernels, but sched_balance_trigger() skips runqueues
+without a scheduling domain. Their blocked averages are therefore not
+updated periodically, leaving schedutil with stale utilization after a
+task blocks. Update blocked averages on CPUs without a balance domain,
+then allow schedutil to be selected on UP.
 
-On Fri, Dec 11, 2026 at 05:13:40PM +0800, Jia Zhu wrote:
->sys_info() is called outside the "need_warning || hung_task_call_panic"
->check, so hung_task_sys_info (or kernel_sys_info via sys_info(0)) is
->still dumped on every scan after the warning budget is exhausted.
+On a ticking housekeeping CPU without a scheduling domain, this adds
+periodic SCHED_SOFTIRQ activity even when schedutil is not in use or
+there is no blocked load left to decay. Suppressing the tick stops the
+periodic trigger. CPUs outside the domain or kernel-noise housekeeping
+masks are excluded to avoid disturbing isolated CPUs.
 
-Heh, we really should have caught this one earlier ...
+Changes since v2:
+- Exclude isolated CPUs from the NULL-domain softirq trigger (Sashiko).
+- Add a Fixes tag for the pre-existing SMP case (Kayra).
 
-Given the lack of reports, I guess neither of these sys_info knobs sees
-much use :)
+Changes since v1:
+- Add the scheduler fix for blocked PELT on CPUs without a balance
+  domain, with a PELT-period deadline for NULL-domain updates (Vincent).
 
->Move sys_info() into the check so it honors the warning budget.
->
->Fixes: 8b2b9b4f6f4f ("hung_task: add hung_task_sys_info sysctl to dump sys info on task-hung")
->Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
->---
-> kernel/hung_task.c | 5 +++--
-> 1 file changed, 3 insertions(+), 2 deletions(-)
->
->diff --git a/kernel/hung_task.c b/kernel/hung_task.c
->index b8554aedc589b..701abcd0e6e90 100644
->--- a/kernel/hung_task.c
->+++ b/kernel/hung_task.c
->@@ -372,9 +372,10 @@ static void check_hung_uninterruptible_tasks(unsigned long timeout)
-> 
-> 		if (sysctl_hung_task_all_cpu_backtrace)
-> 			si_mask |= SYS_INFO_ALL_BT;
->-	}
-> 
->-	sys_info(si_mask);
->+		/* Respect the warning budget unless panicking. */
->+		sys_info(si_mask);
+Christian Loehle (2):
+  sched/fair: Update blocked PELT on CPUs without balance domains
+  cpufreq: schedutil: Allow use on UP kernels
 
-LGTM.
+ drivers/cpufreq/Kconfig |  4 +---
+ kernel/sched/fair.c     | 20 ++++++++++++++------
+ 2 files changed, 15 insertions(+), 9 deletions(-)
 
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
+-- 
+2.34.1
 
->+	}
-> 
-> 	if (hung_task_call_panic)
-> 		panic("hung_task: blocked tasks");
->-- 
->2.39.5 (Apple Git-154)
->
