@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796990488;
-	b=xTNHGGBEBS25RhucNbCD4lwhbDI/GW2tzs2RcfNqjn0dlBA2UQauaebyZkE9OloVKgyG
-	 sqD/wqI+J4BmEwefbck8EBkXT2S1x/GR2Z7/I0Xe27nWFKIAAn1tchqetDKjN4XDsbIH1
-	 OwfGqd8cNIivtTwaDxluBmZk0y2Dz6jDrkHqChbcaqu4VM6gQ5xNB5bX2zV60Y1XMwTCG
-	 E2xPreVtlc51usbhP4Prc/MgK7RTlOHI7Ay1cW//21RctHexk93sBLW4CLSW+e/jWR/pO
-	 9P46PEOqvPnONj7/L+i/Omq8gGuoYA8BGxIdv8xoA8KhJjkpg6SXxTktQCX9fneBCfQ==
+	t=1796990493;
+	b=jzZvlA1t4aWMj/28hiIx6rPLd2PuE/Bu8IsaAX3xa2vw0x83m64Ixdrq4Ci1kAZKiA5l
+	 MCS1FWUeDKuvOyLfYFWq7jCTve3EQsA/6Xi0uoi6DEr7cMl7zeh6Kl37Rt13t4zggTQ6o
+	 EGra2KRL5lX08hBih9Lw/g1IxDkHZX9CZ904g8DxawsxFhB262l5YqKXxOFGu+uasmR11
+	 EVLFliybihJKaM0YUg6kFVV9ipgEgjfmPyIoVyQAooPxPNA2koyPYWDGjqDX/NmYrrhDB
+	 fuioXUNJ4qgWolfYF9rGnenvDk5gEX8XC4BAyeRabesXr80JVpOszedHP4qCV35IG1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796990488;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=BWM1Xd0WKJOW+DujkpmkJzhxz6GV5TS8BnG2GPkx6pI=;
-	b=I1szHU91KcKPwWJhwrqMj2gFhGSoMYSm5VAAoEowmzYFYCwE2RR+IvRYvQNdVd8Cxq4I
-	 t1eBTD9QCddaZ0KqJMzDl36Q/SicwddrEMkXrIyf8WWNnbKIMg7KOTMZtYF4ViLjvuz4x
-	 qEshlk6FeQ42RWpDe9fpYW6hFMFwJ4z6Ko0b6wrEMc1E6BH8P99/90snwDmYRC00piAwK
-	 PNnjRKyeiyNz98vWXXR5xjHo438OLxns9T+GjiCOCWSODNZYKeMl3GL/JRg/U5LeX3XHr
-	 ntryVJquX0Ze8MlDnop/uDJZ0voBg85b1j6jowNuqFxJvONiVuCK4/WbgiRAwek6dHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796990493;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=nMp+OBczJyQGULV85NFOKHncU5lclPIWMrtyMRMoPYw=;
+	b=VPKb3qIjBGI8QZ4WfDiK1LJbjkW4v2/ng/0VV1oRK3ZuiuFFapDU62pY/vrNVyM+Cn6r
+	 I8gAWkAZ3QguQW/UYpVVb9DYNdq+WDBgekIkF9clGPVQXkrbJfCSp8YmcXW9Yjgu99dW6
+	 hGwKFWtU0NaGsN3U3cIkQFM/e5nlH0b/Y/4lvqv106SE9ya3xSHxJvBdRIGW+U6YV2bFp
+	 EuJ2jHHfD9IAymOvCdgJM9bhEnZ5bKS+AMx0dx1fzxeGR+9DkQJYqOxFcXu/0NHQ+hiZU
+	 fK5ZbNdURgLhUg3YME8ogKwy0gZvAzoUJG5ChhPupoWffJoTMyqewpSZdkVuJOu99+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bhEwyk+o;
-	arc=none smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JOamWiLY;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D100A606A329
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:01:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D100A606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84A67606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:01:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84A67606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bhEwyk+o
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6bc48670259so722071a12.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:01:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796990486; x=1797595286; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BWM1Xd0WKJOW+DujkpmkJzhxz6GV5TS8BnG2GPkx6pI=;
-        b=bhEwyk+o0Qz+9YR5xxkdnH3dm0dSJpcbaILbbDPoKnvG+uCzbT+v1HfmTSEZ+OhEYo
-         bCnyPwr32URjefVYav3obm92nSY9bvsx77Wm6z+4/REMY1FjCnUhhrt0PK9F6NIRDP+W
-         JoehnSUPbJPpTpJOgukW9FzDHF/exlOSwH64IAqtYjJ5/xrucbIGUUxo51gep1axeYWr
-         gYOEUMisLGB4n/W4VOKXTsc9DdVN8cQnbTmQCHQ8mn+UaM+vM03nwFMMp5QwrQQRWmF/
-         WYy5YeFTXW/nzcGD9vHfoUMrgltJ5ciYyoBwFiB2rB3v0uUYGe4DF3FrhvTmOWudcAT5
-         rENg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796990486; x=1797595286;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BWM1Xd0WKJOW+DujkpmkJzhxz6GV5TS8BnG2GPkx6pI=;
-        b=SBg5TxDpFtLOS78TWBBoq6Ksy2X8Si4yaQXiM3ENNfpG3Ex8kIO3lAwQkghcdmFshe
-         5J25eCPtDCBiu+GQuHZDQJ/kF3wxNH57vBT2YLkQjEU9FgI9j/pggL1oIENKLW5hX6bj
-         lD5R71T2CqoaqGMPFKZ7UQ+WLBsDPfHEEVpdTeYcz+cTq1WJmQ9QiiJUHhy5S5lXXoMq
-         YzrY/lEzJG7KGwSilN+8gnvcWxkWu5FhZaF859FfO9LnY7Dk3QFC8dLJItzhVK7BODl/
-         beSvPgk+nNe0bPz/QU5x3jQFqNMf1T7zoikethl93GCFnXok99EgP1IYu6fKzi7ThYw0
-         roZQ==
-X-Forwarded-Encrypted: i=1; AL+hErFIwtmaZh3u2AVTe+/bXp5WBjCvQd9E8/5A4pbr60kUze9SWXa+gA9MS1cm2E6oPq8z9BI0LHalGnY6670=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFbvY9GU7cv6K9V52C8mlrAOQsC3UJBWjQD2WVSJb+H//w4/wQU
-	qXAwiUNCn1vn6rV5Y1gYQi1QWiSt44U37fktViK/2UxYIlNIrmxp9Ry1
-X-Gm-Gg: AZFdTZeUA6law7PH/noM8PAXjne942eigOs5C7G0/zx24oZuJFMnhj4NG6kahBvqgfq
-	JCNU95lZd7EBfk+l52gftO1SA2oK2+/zjHLaAjx3dY3s5sfalHZWyRC0e8VUmsnDg6P/2Mhis+E
-	cXtlZpGaiuDFXemi2OBdSswffLw7uGma9wXbVNKRZXySfy6HAkJ+UPXS/gcBBSTM0mvqh8K+yLD
-	XUjOBvfY0cnhzJkBDuc4dTNCM5LQPUKLW32tqasQaHsiugm3+7i/fsKAjrl/s4TFXAc/d9HcugI
-	k5DQq2qQqO3YaY0+Whxh+0DEqLkW2a+GppwbLlsoHDGDzyBjzc0p4dAGGOxi6HsFadBMCn+HtRO
-	562qSPhJfow6nEp16tySnf7LNjg/4xV+/NAcJb7mW1yzL82YjYIehPjDyKEHM7RgxFBJ4USWGfO
-	Nadw+IKWC1gkETrGNNYdUL/weHgf7gGqJC+SpdEaWwpMf11CCXZpeI9VLeFdYXWAWDipOUKzZ1G
-	miwY4QmJ8xRfbY34TIN/VnXQgFN6yfhhrdURSXdocRtel02BeYv67zHfndhwPtIctXiTA8hkbRy
-	ypMywgk1aKjoYiMoWYZ72VdOZkyzEXSpykqPCL/0S/GlRPeElGtwVAOk3tWTK2uJEUhDJd+o7tc
-	Lu5HS4ugYOrQvIyElvqlkr4Ala5jBkD9aPEQf8ZIgaj/YXwNj6ACvKSxJfqMk8nfMNfgD3PhpnK
-	o8+LEDIsPbaOUCX2A8OX4c4olR2YViPFa7yI4a/Tca/m8KeJ5gSGOmIg4=
-X-Received: by 2002:a05:6402:2803:b0:6b5:646b:2c39 with SMTP id 4fb4d7f45d1cf-6c16d360cf7mr1265688a12.30.1796990484550;
-        Fri, 11 Dec 2026 04:01:24 -0800 (PST)
-Received: from Ubuntu.lan (87-205-15-91.static.ip.netia.com.pl. [87.205.15.91])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c160f25a59sm652444a12.35.2026.12.11.04.01.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 04:01:24 -0800 (PST)
-From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-To: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] net/sched: taprio: fix race between taprio_change() and advance_sched()
-Date: Fri, 11 Dec 2026 13:01:17 +0100
-Message-ID: <20261211120117.1091586-1-krystianmkaniewski@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JOamWiLY
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 63E8DC0A280;
+	Fri, 11 Dec 2026 12:01:45 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 777B460223;
+	Fri, 11 Dec 2026 12:01:30 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9238C11ED00D7;
+	Fri, 11 Dec 2026 13:01:24 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796990485; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=nMp+OBczJyQGULV85NFOKHncU5lclPIWMrtyMRMoPYw=;
+	b=JOamWiLYL+M0bOpd+sEEORKsRUGT5smqM6loh+bwKejtHSzVVMCC6OQMZ1+fYkYpshUQvY
+	aQxIKWZxMir3Z5qUgd2fRYBLhJsk52qcQxYbEYfF2e9RTav0kyduc929W8KcO3bOQKamfg
+	dim+9fIB0ZyOSN8MplmexgglQVwfVB5QMCqGSnHElzejwok4w5ieuTGp0zA/MPDzAVoIrX
+	OB00TiUvT5vmHm+lYZJnUHh5gYEAZQB/+EFku3kT8wkUpn/JRzwOFLJ1FttFZI0RrUtBro
+	LIZf3YW+m1pg1EvJjavhhBiW88heyE0fAJ+5ir8LxEQUefF9URvCxkZDGrGTJw==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+Date: Fri, 11 Dec 2026 13:01:11 +0100
+Subject: [PATCH 01/13] mtd: spi-nor: winbond: Prepare introduction of
+ W25HxxRV parts
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,61 +64,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-winbond-upstreaming-spi-nor-w25h-v1-1-73aedf953359@bootlin.com>
+References: <20261211-winbond-upstreaming-spi-nor-w25h-v1-0-73aedf953359@bootlin.com>
+In-Reply-To: <20261211-winbond-upstreaming-spi-nor-w25h-v1-0-73aedf953359@bootlin.com>
+To: Pratyush Yadav <pratyush@kernel.org>, Michael Walle <mwalle@kernel.org>, 
+ Takahiro Kuwano <takahiro.kuwano@infineon.com>, 
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Steam Lin <STLin2@winbond.com>, linux-mtd@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Miquel Raynal <miquel.raynal@bootlin.com>
+X-Mailer: b4 0.14.3
+X-Last-TLS-Session-Version: TLSv1.3
 
-advance_sched() picks the next entry under q->current_entry_lock, but
-writes the new expiry with hrtimer_set_expires() only after it has
-dropped the lock. taprio_change() calls taprio_start_sched() under the
-same lock, so on another CPU it can run before the callback takes the
-lock or after the callback drops it, until the expiry is written.
-taprio_start_sched() then reads the expiry that has just fired and
-queues the timer with it, in the past.
+W25HxxRV devices are Winbond new automotive 3.3V SPI-NORs. The -Q
+variants share the JEDEC ID of the W25QxxRV family (EF40xx), but report
+a newer SFDP revision (minor 0Ch versus 0Ah), which allows
+discriminating them. The -M variants have their own JEDEC ID (EF90xx).
 
-If hrtimer_start() comes first, advance_sched() changes the expiry of a
-queued timer from the old one to the end of the new entry. The timer
-keeps the place that the old expiry gave it, at the head of the queue
-of its clock base, so timers queued behind it with an earlier expiry
-wait until it expires. If the clock base also keeps the old expiry as
-its first one, every hrtimer interrupt on that CPU until then ends in
-the hang path of hrtimer_interrupt(). Otherwise hrtimer_start()
-replaces the new expiry with the old one, the callback runs again at
-once and the entry it has just started gets no time.
+They also feature the same on-chip ECC as the W25QxxPW family. 16 bytes
+chunks are protected against single errors. In case a non-aligned or
+repeated write happens, ECC is locally disabled until the next erase.
+Add a match helper and apply the ECC configuration fixup to the
+W25HxxRV-Q chips only, leaving the non-ECC W25QxxRV parts untouched.
 
-Cancel the timer in taprio_change() before the schedule is changed.
-hrtimer_cancel() waits for a running callback, and only taprio_change(),
-which runs under RTNL, and the callback itself arm this timer. So
-taprio_start_sched() reads the expiry of the last callback, and the
-callback never writes the expiry of a queued timer. advance_sched()
-takes only current_entry_lock, which is not held at this point, and
-taprio_reset() already cancels this timer with qdisc_lock() held.
-
-Fixes: a3d43c0d56f1 ("taprio: Add support adding an admin schedule")
-Signed-off-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 ---
- net/sched/sch_taprio.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/mtd/spi-nor/sfdp.h    |  1 +
+ drivers/mtd/spi-nor/winbond.c | 30 ++++++++++++++++++++++++++++--
+ 2 files changed, 29 insertions(+), 2 deletions(-)
 
-diff --git a/net/sched/sch_taprio.c b/net/sched/sch_taprio.c
-index 4f69ef3d847a6..79c00be6358be 100644
---- a/net/sched/sch_taprio.c
-+++ b/net/sched/sch_taprio.c
-@@ -1998,6 +1998,14 @@ static int taprio_change(struct Qdisc *sch, struct nlattr *opt,
- 		if (admin)
- 			call_rcu(&admin->rcu, taprio_free_sched_cb);
- 	} else {
-+		/* advance_sched() sets the next expiry after it drops
-+		 * current_entry_lock. Stop the timer and wait for a running
-+		 * callback, so that taprio_start_sched() reads the latest
-+		 * expiry and no callback rewrites the expiry of a queued
-+		 * timer.
-+		 */
-+		hrtimer_cancel(&q->advance_timer);
-+
- 		setup_first_end_time(q, new_admin, start);
+diff --git a/drivers/mtd/spi-nor/sfdp.h b/drivers/mtd/spi-nor/sfdp.h
+index 1e49ed548a7e..1cf02d141a72 100644
+--- a/drivers/mtd/spi-nor/sfdp.h
++++ b/drivers/mtd/spi-nor/sfdp.h
+@@ -13,6 +13,7 @@
+ #define SFDP_JESD216A_MINOR	5
+ #define SFDP_JESD216B_MINOR	6
+ #define SFDP_JESD216F_MINOR	10
++#define SFDP_JESD216H_MINOR	12
  
- 		/* Protects against advance_sched() */
+ /* SFDP DWORDS are indexed from 1 but C arrays are indexed from 0. */
+ #define SFDP_DWORD(i)		((i) - 1)
+diff --git a/drivers/mtd/spi-nor/winbond.c b/drivers/mtd/spi-nor/winbond.c
+index 51f6bcd3f8e5..df1d4c7a95f6 100644
+--- a/drivers/mtd/spi-nor/winbond.c
++++ b/drivers/mtd/spi-nor/winbond.c
+@@ -43,6 +43,22 @@ static bool is_w25qxxrv(const struct spi_nor *nor)
+ 	return sfdp_h->minor >= SFDP_JESD216F_MINOR;
+ }
+ 
++static bool is_w25hxxrv(const struct spi_nor *nor)
++{
++	struct sfdp_header *sfdp_h = spi_nor_sfdp_get_header(nor);
++
++	/*
++	 * W25HxxRV chips are the automotive counterparts of the W25QxxRV
++	 * family. Their -Q variants re-use the same JEDEC ID as W25QxxRV.
++	 * Chips are very similar, but the W25HxxRV family features on-chip ECC.
++	 *
++	 * They can be distinguished based on their SFDP minor revision:
++	 * W25QxxRV: JESD216F, minor revision == 0Ah
++	 * W25HxxRV: JESD216H, minor revision >= 0Ch
++	 */
++	return sfdp_h->minor >= SFDP_JESD216H_MINOR;
++}
++
+ static bool is_zd25q128c(const struct spi_nor *nor,
+ 			 const struct sfdp_parameter_header *bfpt_header)
+ {
+@@ -71,6 +87,11 @@ static bool winbond_rv_match(const struct spi_nor *nor)
+ 	return nor->sfdp && is_w25qxxrv(nor);
+ }
+ 
++static bool winbond_w25h_q_match(const struct spi_nor *nor)
++{
++	return is_w25hxxrv(nor);
++}
++
+ static bool is_w25qxxpw(const struct spi_nor *nor)
+ {
+ 	struct sfdp_header *sfdp_h = spi_nor_sfdp_get_header(nor);
+@@ -239,8 +260,9 @@ static const struct spi_nor_fixups winbond_nor_partname_fixups = {
+ static int winbond_nor_ecc_configuration_post_sfdp_fixups(struct spi_nor *nor)
+ {
+ 	/*
+-	 * PW chips feature automatic error correction. Non 16-byte aligned
+-	 * writes work, but disable error correction on the region until next erase.
++	 * Chips featuring automatic error correction protect 16-byte chunks.
++	 * Non-aligned or repeated writes work, but disable error correction on
++	 * the region until the next erase.
+ 	 */
+ 	nor->params->writesize = 16;
+ 	nor->params->flags |= SNOR_F_ECC;
+@@ -669,6 +691,8 @@ static const struct spi_nor_fixup winbond_fixups[] = {
+ 	{ .id = SNOR_ID(0xef, 0x40, 0x19), .fixups = &w25q256_fixups },
+ 	{ .id = SNOR_ID(0xef, 0x40), .match = winbond_rv_match,
+ 	  .fixups = &winbond_nor_partname_fixups },
++	{ .id = SNOR_ID(0xef, 0x40), .match = winbond_w25h_q_match,
++	  .fixups = &winbond_nor_ecc_configuration_fixups },
+ 	{ .id = SNOR_ID(0xef, 0x40, 0x21), .match = winbond_jv_match,
+ 	  .fixups = &winbond_nor_multi_die_fixups },
+ 	{ .id = SNOR_ID(0xef, 0x40, 0x22), .match = winbond_jv_match,
+@@ -688,6 +712,8 @@ static const struct spi_nor_fixup winbond_fixups[] = {
+ 	  .fixups = &winbond_nor_ecc_configuration_fixups },
+ 	{ .id = SNOR_ID(0xef, 0x80), .match = winbond_pw_match,
+ 	  .fixups = &winbond_nor_partname_fixups },
++	{ .id = SNOR_ID(0xef, 0x90),
++	  .fixups = &winbond_nor_ecc_configuration_fixups },
+ };
+ 
+ const struct spi_nor_manufacturer spi_nor_winbond = {
 
-base-commit: 08d0d57c8b4e3bb880f959d2ef94c67d4cce8a40
 -- 
-2.53.0
+2.56.0
 
