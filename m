@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.27
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.29
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017201;
-	b=5psjgdk8eU+pmSGDP84zGMe9CEX+y950jQxRtmetyNpRKbyOQl1Vij9/ld2uLyMHLzkY
-	 ciaNCx+g2ELnkhaqsgxp0bpNtoJhsw4SJKBtsMie/xw6QpOy91Ww7vYdw0Z+ffksstDoZ
-	 ybYUtLlIdyXbY7ysB/nQISWWcCDTjAT/UlYn34514S8uuB4eieldLZLPT9FFU6naHaq7z
-	 8EQm+Lc9opJURq9lf+Dcd6OY8ct8vJxZM1PCaRYkJSYQNsPDPyhIRas4xU3x6dtkJqVAq
-	 IU3LPAm5jWHSv4fuxjknAHKftesn3N36w30cMBkkAevxOExJQ3tWESbOCe7h1bPt/OA==
+	t=1797017203;
+	b=uCG8zRtcc2Do+LOJ1brv6PfmwuVkZPqRZINEmNsoLmqWqzViPx/YPY28eud3COIOcWsA
+	 g/oBhesmKDzsCXHUxbHmYolNvet2aHW2Xvtq81IXkMjB+Q3YV3HEqVXg/PWKIuKsmtg0q
+	 KtKa50otyunsRteb1X14j44P3lo24a0a2uGYBv7f6EkhgaaGuj1vnVMbFL//4oB4XcBaU
+	 yqXck0UGOccmz5GwwxKrzfUMiowopxKBkwJbeqL733hGNSLKGRQ+yo7aOeDDXa2rfYiXp
+	 clQDKR6ix4X9EGv5WTXzKJ85wbzSXzEwbyODs0dCl7X56zHjQmPjxbj0KIufiMJi4Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017201;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017203;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=asNjpFFVeARcMuJqxiyazNw1XBPSULIhpv8sSHq6V04=;
-	b=ls46Xo14s4AsfRn/S0iQ6382YkRza/LVxdWnhF2wlQV6EqSFN/8rx707hl/B35R/sPvi
-	 gkM07E8wE34n3cXcIHWwI06rq356oHeG6VylpFrOaTCT6ehvggpm0XM98cW6r7hagBmoO
-	 RQ5Tu9fJ1VcJzAg1bwlENS6flu33bhxBVP5gqYwrD0a+Ghn54wAtHihrRs5aEdvb9snS5
-	 uMUDjSMqLZ7P+wgWA1PYc99SeQ6YTaxmvEmgNJZwJ0VZlNWMCMzgkM4I7dkru6WLJwKdN
-	 TQhDWPSJQXtAt7WFr6LifAgMvwWwLtlYv+BfTF5VOsSF8osVUyXn6vImdbzXvVZEG0A==
+	bh=1i51/Uj/lI2vaid4PE3ILD9WAgm8Ax5eb35xtxGJS1I=;
+	b=rSN8O3WAtCefypqghrvUG6L8m6UjysBSMO+hOwQiwDO0DJC9I8xFqwdON9SuJxH/l7Sn
+	 xoGy0ShLv2k1+c8vJjeYGCoBh0F3xLSPm/j76tBymxeFkEEnovrRphA1fUUGw6Pmfww2h
+	 +/fh57+tBRySexXlceduqs8mrBj6g59pWmThLLavA/AaydNBChwpN+afBoV8oY7qnM11L
+	 qQ806yTOOHo3/Ihfyho2d1PD4JankAi3k2N9rpqL4SL+4bkWmaKUi1hSVQANaj51oUME8
+	 5qEMjwLlxVLhl2+ChgJgcnKs9e76zKAtexmHgSM9BVVE6YM4bV9jIIWxgoM87Pt2Zmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lLsniZiu;
-	arc=none smtp.remote-ip=91.218.175.27
-Received: from mta0.migadu.com (out-27.mta0.migadu.com [91.218.175.27])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MS4nlKRX;
+	arc=none smtp.remote-ip=91.218.175.29
+Received: from mta0.migadu.com (out-29.mta0.migadu.com [91.218.175.29])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71923606A331
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:26:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71923606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D565F606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:26:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D565F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lLsniZiu
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MS4nlKRX
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=VqHfmuTt2hsAyUTPXUBFYuPCE8YcPf32HIau0DaVu8I=;
+DKIM-Signature: a=rsa-sha256; bh=FgMFtAe5xBhxOS4nRDNkWmsD8kEfgdYfDIRx4+zAqG4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797017198; v=1; x=1797621998;
- b=lLsniZiuSNWAvqo8Ui+DEaT8wkenmHceGXYMCYDsIQtQT3hlt9KF0/ExQR8d9Y+qQX5RstaF
- Y5CwIWf1PwUkJM24y3lhjK6D18EUlrHEN2yDjEhxWZQtkJ/P1ik0kxrn7EgnTQ5htkKlbLTTOaI
- Frr4OJ7WU1pUhqHXoj1DkvoA=
+ t=1797017200; v=1; x=1797622000;
+ b=MS4nlKRXHy0iwa3CdTc8DXZ+q6b/BCOTK92u9jdTYbjPQD0+71l/1SC3kF0d6JBosXw5NkaU
+ xtyKAT+Mp1jNo6tmTzKJsly7083W5sN6xTc+TSxqYCBBlrMcH9q6vh1f+2nt4n/EP1Y2JnFr9ar
+ 9vFEtFIk0eA72cgcr6CSlHY0=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 5c171dfca43f8c9e;
-	Fri, 11 Dec 2026 19:26:38 +0000
-X-Mizu-Trace-ID: 5c171dfca43f8c9e
+Received: by mta12.migadu.com with ESMTPS id f336e9c8ab33c775;
+	Fri, 11 Dec 2026 19:26:40 +0000
+X-Mizu-Trace-ID: f336e9c8ab33c775
 X-Migadu-Flow: FLOW_OUT
 From: Bradley Morgan <bradley.morgan@linux.dev>
 To: Oleg Nesterov <oleg@redhat.com>,
@@ -54,9 +54,9 @@ Cc: linux-kernel@vger.kernel.org,
 	linux-api@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Bradley Morgan <bradley.morgan@linux.dev>
-Subject: [RFC PATCH 3/8] compat: split compat_rusage_convert() out of put_compat_rusage()
-Date: Fri, 11 Dec 2026 19:26:16 +0000
-Message-ID: <20261211192621.1056520-4-bradley.morgan@linux.dev>
+Subject: [RFC PATCH 4/8] exit: split release_task() into pre, locked and post
+Date: Fri, 11 Dec 2026 19:26:17 +0000
+Message-ID: <20261211192621.1056520-5-bradley.morgan@linux.dev>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211192621.1056520-1-bradley.morgan@linux.dev>
 References: <20261211192621.1056520-1-bradley.morgan@linux.dev>
@@ -71,94 +71,163 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-put_compat_rusage() converted a rusage and copied it
-out in one go. A caller building an array of compat
-entries in the kernel wants the conversion on its own,
-then one copy_to_user() for the lot, not a put_user()
-per field per entry.
+release_task() did work before tasklist_lock, work
+under it, and work after it, all in one function with
+a repeat loop for a zombie leader. A caller releasing
+many dead children wants those phases apart, pre for
+all of them, locked for all of them under one write
+hold, post for all of them after.
 
-Move the conversion into compat_rusage_convert(),
-put_compat_rusage() calls it and copies out as before.
-A later patch in this series is the first new caller.
+Split it into release_task_pre(), release_task_locked()
+and release_task_post_work(), state carried in a
+wait_batch_event. release_task() itself is pre, lock,
+locked, unlock, post, repeat for a zombie leader,
+same order as before, same work in each phase.
+
+A later patch in this series releases a batch through
+these helpers, this one stands on its own.
 
 Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
 ---
- include/linux/compat.h |  2 ++
- kernel/compat.c        | 45 ++++++++++++++++++++++++------------------
- 2 files changed, 28 insertions(+), 19 deletions(-)
+ kernel/exit.c | 79 ++++++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 60 insertions(+), 19 deletions(-)
 
-diff --git a/include/linux/compat.h b/include/linux/compat.h
-index ad37ca617..7316a7c48 100644
---- a/include/linux/compat.h
-+++ b/include/linux/compat.h
-@@ -314,6 +314,8 @@ struct compat_rusage {
+diff --git a/kernel/exit.c b/kernel/exit.c
+index d5e7bc2af..bad65c76b 100644
+--- a/kernel/exit.c
++++ b/kernel/exit.c
+@@ -131,6 +131,23 @@ struct release_task_post {
+ 	struct pid *pids[PIDTYPE_MAX];
+ };
  
- extern int put_compat_rusage(const struct rusage *,
- 			     struct compat_rusage __user *);
-+void compat_rusage_convert(struct compat_rusage *dst,
-+			   const struct rusage *src);
++/* One claimed wait event, finished after tasklist_lock is dropped. */
++struct wait_batch_event {
++	struct task_struct *task;
++	struct waitid_info info;
++	struct rusage *rusage;
++	struct release_task_post post;
++	struct pid *thread_pid;
++	struct task_struct *leader;
++	u64 tgutime;
++	u64 tgstime;
++	int state;
++	int wo_stat;
++	bool have_cputime;
++	bool zap_leader;
++	bool defer_release;
++};
++
+ static void __unhash_process(struct release_task_post *post, struct task_struct *p,
+ 			     bool group_dead)
+ {
+@@ -240,14 +257,12 @@ void __weak release_thread(struct task_struct *dead_task)
+ {
+ }
  
- struct compat_siginfo;
- struct __compat_aio_sigset;
-diff --git a/kernel/compat.c b/kernel/compat.c
-index c754793c7..94069d6d8 100644
---- a/kernel/compat.c
-+++ b/kernel/compat.c
-@@ -80,28 +80,35 @@ COMPAT_SYSCALL_DEFINE3(sigprocmask, int, how,
+-void release_task(struct task_struct *p)
++static void release_task_pre(struct wait_batch_event *event)
+ {
+-	struct release_task_post post;
+-	struct task_struct *leader;
+-	struct pid *thread_pid;
+-	int zap_leader;
+-repeat:
+-	memset(&post, 0, sizeof(post));
++	struct task_struct *p = event->task;
++
++	memset(&event->post, 0, sizeof(event->post));
++	event->zap_leader = false;
  
- #endif
- 
-+void compat_rusage_convert(struct compat_rusage *r32,
-+			   const struct rusage *r)
-+{
-+	memset(r32, 0, sizeof(*r32));
-+	r32->ru_utime.tv_sec = r->ru_utime.tv_sec;
-+	r32->ru_utime.tv_usec = r->ru_utime.tv_usec;
-+	r32->ru_stime.tv_sec = r->ru_stime.tv_sec;
-+	r32->ru_stime.tv_usec = r->ru_stime.tv_usec;
-+	r32->ru_maxrss = r->ru_maxrss;
-+	r32->ru_ixrss = r->ru_ixrss;
-+	r32->ru_idrss = r->ru_idrss;
-+	r32->ru_isrss = r->ru_isrss;
-+	r32->ru_minflt = r->ru_minflt;
-+	r32->ru_majflt = r->ru_majflt;
-+	r32->ru_nswap = r->ru_nswap;
-+	r32->ru_inblock = r->ru_inblock;
-+	r32->ru_oublock = r->ru_oublock;
-+	r32->ru_msgsnd = r->ru_msgsnd;
-+	r32->ru_msgrcv = r->ru_msgrcv;
-+	r32->ru_nsignals = r->ru_nsignals;
-+	r32->ru_nvcsw = r->ru_nvcsw;
-+	r32->ru_nivcsw = r->ru_nivcsw;
+ 	/* don't need to get the RCU readlock here - the process is dead and
+ 	 * can't be modifying its own credentials. */
+@@ -260,19 +275,25 @@ void release_task(struct task_struct *p)
+ 	 * Pin @thread_pid before __unhash_process() clears it. The last
+ 	 * PIDTYPE detach can otherwise free it before proc_flush_pid().
+ 	 */
+-	thread_pid = get_pid(task_pid(p));
++	event->thread_pid = get_pid(task_pid(p));
 +}
 +
- int put_compat_rusage(const struct rusage *r, struct compat_rusage __user *ru)
- {
- 	struct compat_rusage r32;
--	memset(&r32, 0, sizeof(r32));
--	r32.ru_utime.tv_sec = r->ru_utime.tv_sec;
--	r32.ru_utime.tv_usec = r->ru_utime.tv_usec;
--	r32.ru_stime.tv_sec = r->ru_stime.tv_sec;
--	r32.ru_stime.tv_usec = r->ru_stime.tv_usec;
--	r32.ru_maxrss = r->ru_maxrss;
--	r32.ru_ixrss = r->ru_ixrss;
--	r32.ru_idrss = r->ru_idrss;
--	r32.ru_isrss = r->ru_isrss;
--	r32.ru_minflt = r->ru_minflt;
--	r32.ru_majflt = r->ru_majflt;
--	r32.ru_nswap = r->ru_nswap;
--	r32.ru_inblock = r->ru_inblock;
--	r32.ru_oublock = r->ru_oublock;
--	r32.ru_msgsnd = r->ru_msgsnd;
--	r32.ru_msgrcv = r->ru_msgrcv;
--	r32.ru_nsignals = r->ru_nsignals;
--	r32.ru_nvcsw = r->ru_nvcsw;
--	r32.ru_nivcsw = r->ru_nivcsw;
++/* Caller holds tasklist_lock for writing. */
++static void release_task_locked(struct wait_batch_event *event)
++{
++	struct task_struct *p = event->task;
++	struct task_struct *leader;
+ 
+-	write_lock_irq(&tasklist_lock);
+ 	ptrace_release_task(p);
+-	__exit_signal(&post, p);
++	__exit_signal(&event->post, p);
+ 
+ 	/*
+ 	 * If we are the last non-leader member of the thread
+ 	 * group, and the leader is zombie, then notify the
+ 	 * group leader's parent process. (if it wants notification.)
+ 	 */
+-	zap_leader = 0;
+ 	leader = p->group_leader;
++	event->leader = leader;
+ 	if (leader != p && thread_group_empty(leader)
+ 			&& leader->exit_state == EXIT_ZOMBIE) {
+ 		/* for pidfs_exit() and do_notify_parent() */
+@@ -283,18 +304,25 @@ void release_task(struct task_struct *p)
+ 		 * exited already, and the leader's parent ignores SIGCHLD,
+ 		 * then we are the one who should release the leader.
+ 		 */
+-		zap_leader = do_notify_parent(leader, leader->exit_signal);
+-		if (zap_leader)
++		event->zap_leader = do_notify_parent(leader,
++						     leader->exit_signal);
++		if (event->zap_leader)
+ 			leader->exit_state = EXIT_DEAD;
+ 	}
++}
+ 
+-	write_unlock_irq(&tasklist_lock);
+-	proc_flush_pid(thread_pid);
+-	put_pid(thread_pid);
++static void release_task_post_work(struct wait_batch_event *event,
++				   bool free_pids_now)
++{
++	struct task_struct *p = event->task;
 +
-+	compat_rusage_convert(&r32, r);
- 	if (copy_to_user(ru, &r32, sizeof(r32)))
- 		return -EFAULT;
- 	return 0;
++	proc_flush_pid(event->thread_pid);
++	put_pid(event->thread_pid);
+ 	exit_cred_namespaces(p);
+ 	add_device_randomness(&p->se.sum_exec_runtime,
+ 			      sizeof(p->se.sum_exec_runtime));
+-	free_pids(post.pids);
++	if (free_pids_now)
++		free_pids(event->post.pids);
+ 	release_thread(p);
+ 	/*
+ 	 * This task was already removed from the process/thread/pid lists and
+@@ -308,10 +336,23 @@ void release_task(struct task_struct *p)
+ 		flush_sigqueue(&p->signal->shared_pending);
+ 
+ 	put_task_struct_rcu_user(p);
++}
+ 
+-	p = leader;
+-	if (unlikely(zap_leader))
++void release_task(struct task_struct *p)
++{
++	struct wait_batch_event event = { .task = p };
++
++repeat:
++	release_task_pre(&event);
++	write_lock_irq(&tasklist_lock);
++	release_task_locked(&event);
++	write_unlock_irq(&tasklist_lock);
++	release_task_post_work(&event, true);
++
++	if (unlikely(event.zap_leader)) {
++		event.task = event.leader;
+ 		goto repeat;
++	}
+ }
+ 
+ int rcuwait_wake_up(struct rcuwait *w)
 -- 
 2.43.0
 
