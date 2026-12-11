@@ -1,70 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002418;
-	b=Iu8MA7Kv7Nzm6r3ZxPBcMCl8d0IcWeSx4ZQc4b6rogUu/WzRsmxnnl/XH8QhDPlFsC7g
-	 eFNdZSHK8X/DyLuK1RM43WjieZs7moLkIlZtDQzDxTHeL2DxrtE1wew1icG0mJzSbRhos
-	 wDZkoEzboSrAb5UKBACLXFCti3ND8+VAUQddZcVT3y5FkYX3OdWfz7ZpOYcfOQbGe7ctr
-	 KVJyXphZGtqwfAfM7pBzF/PCgNRrDSWYFnAAeGF3hHdaCAwPpsa3tY+cGbsusSFw28xPR
-	 /mQ0R53p55VLKHoKFyGgdU9AIwNbV22rb11nIGigD2CixZ8lAylDvCOHBa4W9ItKvuA==
+	t=1797002417;
+	b=nYVaHPcSPX11m2YfWj8SgInAHWY/jfrDzblaII7p4qDIHOxnSSGwxJ1n5d7j8/6fdRKH
+	 uni19eSwIQYyHGBEWG33g6Z9ks9t0bSMi/kDOjxbWzo/Uq8vRlt8ssBbKNGVX7pCytyWW
+	 2wqYS5AQPz79rGX8Ix0kWLSLiwS5j+N8TP/lKloStNF142qDN9+BWlBTHOWSG6oJN3Azy
+	 yIqCjiPuqSiJNyH9qLceypEGXG59/YNDsBrLHT8eSZ/4yIm79kYv8H+oU6gcN5utCSsXQ
+	 TvKM3Sz4CQ4KowvgR/mkuXwJ1ZZv09INyEZ2XqlysvnpXYMIWGjMv2VvIqJaCj4P3Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002418;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Ga9GMe/i/mxKkfJ70b/SlRs7AgZV38CcuUl0H/MLmek=;
-	b=QTQ6woldc49IoXHhpo7r6EILomW7zx2HSWulPpmIjFxhbpL6bZ6BpRNMt/JQttTkE/hd
-	 oV1NOhtWVwRqfPIwtjzvNHC7wyE1Czfu1mhhi5fZpwmdYqhenK+//NqNDWZzv1LVNCSUh
-	 XfLVi/CY6DeYROahrqklZAsPXE7tr0whyQtGhFbQSVqofebBgHXbYdLoji+G8R6AJBBpS
-	 OMAxH0j1PgZYbPrQLXH7PK70nTQnZJqqSkgopQ4VTCUqVsp8mA1m6kxz31Ab697uGf0Lt
-	 9z6ENLCV9LTbFXXHtkdkw6tIhbO5P9Vhn1c23DZtoRZKKOPS+WNiOJtJQL/JGC9kuUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002417;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=ue+9gVRnUzZM8RGiyEArxcqi4dkYAbASa/wB1QNHvRk=;
+	b=IKjGIbLxj9uIAQKKQvDKMRt1EZCpy1g4yfT625JwVKbYnrMr/jfqrKJMTR/D1fjx9Rca
+	 VoKAKsnNMPY63c6niUJ5esT//koQoP+es5fVCBoyMtntWCRqSjIWLAr/juCapvjgDg5C2
+	 EW/GLOj9XpGIQe6RSFOLbq7tKWUB8Z86ojUj4kN0GLt5oeROWDOy4Eu2DZE3hdOgc+u8I
+	 UorEfeE1crW04/k/Z9uRUHtL3Pb8XQ5jVvBjT5NJsz3RoNSm7QEVnQbXaxxSncYIksTX5
+	 eLy/inYPVn6PTm4HqXMAAuAV3eQE8pFGrPIbVMR5HnAqWfLcgBY4lPYX+7LHnBQOrDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0YQlt3A;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=AUv6Bbhs;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9068606A32F;
-	Fri, 11 Dec 2026 15:20:18 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0YQlt3A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94ED31F01567;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 816EF606A33E;
 	Fri, 11 Dec 2026 15:20:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797002418;
-	bh=Ga9GMe/i/mxKkfJ70b/SlRs7AgZV38CcuUl0H/MLmek=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L0YQlt3AcAZnNNhOP8mucZuh0GuCc7o6xih7EyZh6QzoN2mJHIVfdGZLOpgJ20Gqm
-	 ONXwFvuDbbnnhpfCJODMftXA7H1uxe/8FKAPtfwCeI+ULWgkYwHuI2BcaXdEhorhoR
-	 L9xqdv125f84433Rz3a15i9cwaTR5fVX3N/v7CtHMMvcRDoKyz+2bXu99pyNyAumhp
-	 1oBs8w7qyh+GPdfnN5kET/QWHfYXsdGBZoLYwySMQKd0CBv2M2e1uEsaX9yiioml7m
-	 GmWl1omuaOLQJO+stiIbLVYx5k71dOIOlom2fWSmiLsYXyuJGN6neQqbjz6QK7E3m0
-	 RKPYeilh0260Q==
-From: Jisheng Zhang <jszhang@kernel.org>
-To: Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 816EF606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=AUv6Bbhs
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709f12adf;
+	Fri, 11 Dec 2026 23:20:10 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Arnd Bergmann <arnd@arndb.de>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	richard.genoud@bootlin.com
-Subject: [PATCH net-next v7 2/2] net: stmmac: Add glue layer for Synaptics SL2610 SoC
-Date: Fri, 11 Dec 2026 22:59:40 +0800
-Message-ID: <20261211145940.9010-3-jszhang@kernel.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261211145940.9010-1-jszhang@kernel.org>
-References: <20261211145940.9010-1-jszhang@kernel.org>
+	stable@vger.kernel.org
+Subject: [PATCH] misc: apds9802als: init mutex before publishing sysfs attrs
+Date: Fri, 11 Dec 2026 23:20:06 +0800
+Message-ID: <20261211152008.1710221-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,259 +55,110 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa265b0b88003a1kunmbed87cb0e3b9c
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTR9DVkgdHhpCTEhLGk4aTFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=AUv6Bbhs9LNBR6PLGuKm0aML3bu2BKLFmtPBnp3clQwlyih7U37WqWplFWffjLaKoSl/o93aU1+6+GjLu8nqD7N7hyb8+4y3zDcmP73CEzvnNhxbXBZM1wyeh+W30aK8yjF1Ojlkhn8Cd1Gi1iUHfYx0kO/kI6Q5iaOpp2L8dzQ=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=ue+9gVRnUzZM8RGiyEArxcqi4dkYAbASa/wB1QNHvRk=;
+	h=date:mime-version:subject:message-id:from;
 
-Add a glue driver for the DesignWare-based GMAC controllers in the
-Synaptics SL2610 SoC. Configure the PHY interface mode and the routing
-of the shared MDC/MDIO signals through the system controller.
+apds9802als_probe() calls sysfs_create_group() to publish the
+lux0_input and lux0_sensor_range attributes before it runs
+mutex_init(&data->mutex).  data comes from kzalloc_obj(), so until
+mutex_init() runs, data->mutex is all zero.  The attributes are
+visible in sysfs as soon as sysfs_create_group() creates the kernfs
+files, so a reader of lux0_input (or a writer of lux0_sensor_range)
+can reach als_lux0_input_data_show() / als_sensing_range_store() and
+call mutex_lock() on the uninitialized mutex while probe() is still
+inside als_set_default_config().
 
-The two MACs have separate MDIO controllers but share one external MDIO
-bus. Require an explicit, enabled MDIO child node on the MAC providing
-that bus and disable the legacy MDIO auto-probe path. Describe all PHYs
-under that child; the other MAC references its PHY through phy-handle
-and omits or disables its MDIO child. Either MAC can provide the bus,
-including on boards using only one MAC.
+Trace (excerpt; the tail of the trace, including the userspace
+register rows, is omitted) from a v7.3 test kernel with
+CONFIG_DEBUG_MUTEXES=y, with the unmodified apds9802als driver built
+out-of-tree and bound to an i2c-stub device; the reader (cat) read
+lux0_input while probe() was inside als_set_default_config():
 
-Validate the Ethernet interface control offset for every MAC during
-probe. This offset also identifies the hardware instance used to select
-the MDIO controller, independently of DT aliases. Only the bus provider
-programs the shared routing selector, including when its init callback
-runs on resume.
+ ------------[ cut here ]------------
+ DEBUG_LOCKS_WARN_ON(lock->magic != lock)
+ WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0xa42/0x1500, CPU#1: cat/82
+ CPU: 1 UID: 0 PID: 82 Comm: cat Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+ RIP: 0010:__mutex_lock+0xa49/0x1500
+ Call Trace:
+  <TASK>
+  als_lux0_input_data_show+0x3f/0x110 [apds9802als]
+  dev_attr_show+0x3b/0x90
+  sysfs_kf_seq_show+0x129/0x1b0
+  seq_read_iter+0x2a3/0x7d0
+  copy_splice_read+0x2e5/0x590
+  do_sendfile+0x5a2/0x670
+  __x64_sys_sendfile64+0x142/0x160
+  </TASK>
 
-Reserve the shared bus with an atomic driver-wide claim because the MACs
-probe independently but control the same routing selector. Reject a
-second provider with -EINVAL to prevent it from redirecting the bus away
-from the first. This rejects the second MAC's probe as an invalid DT
-configuration. Release the claim on probe failure or driver removal,
-after any registered MDIO bus has been removed
+On kernels with CONFIG_DEBUG_MUTEXES this hits the
+MUTEX_WARN_ON(lock->magic != lock) check early in __mutex_lock() and
+raises a DEBUG_LOCKS_WARN_ON warning; the read races with the
+still-running probe.  On non-debug kernels the zeroed mutex happens
+to look like an unlocked mutex, so the lock silently "works" until
+mutex_init() reinitializes it while a holder may exist.
 
-Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Move mutex_init(&data->mutex) up next to i2c_set_clientdata(), before
+sysfs_create_group().  mutex_init() only needs the data pointer, which
+is already allocated at that point; the probe error paths are
+unchanged (nothing before sysfs_create_group() can fail after the
+allocation, and the original code never calls mutex_destroy()).
+
+Fixes: 22d96aa59cf1 ("drivers/misc/apds9802als.c: ALS drivers for the apds9802als")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/net/ethernet/stmicro/stmmac/Kconfig   |  14 ++
- drivers/net/ethernet/stmicro/stmmac/Makefile  |   1 +
- .../net/ethernet/stmicro/stmmac/dwmac-syna.c  | 175 ++++++++++++++++++
- 3 files changed, 190 insertions(+)
- create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
+ drivers/misc/apds9802als.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/Kconfig b/drivers/net/ethernet/stmicro/stmmac/Kconfig
-index c6559e749c0c..c3346b686999 100644
---- a/drivers/net/ethernet/stmicro/stmmac/Kconfig
-+++ b/drivers/net/ethernet/stmicro/stmmac/Kconfig
-@@ -310,6 +310,20 @@ config DWMAC_SUN55I
- 	  stmmac device driver. This driver is used for A523/T527
- 	  GMAC200 ethernet controller.
+Tested in a QEMU guest on a v7.3 test kernel with KASAN, lockdep and
+CONFIG_DEBUG_MUTEXES=y, with the apds9802als module built from an
+unmodified v7.3 source and bound to an i2c-stub device via new_device.
+The probe window was widened with a test kretprobe module hooked on
+als_wait_for_data_ready() (the data-ready poll inside
+als_set_default_config()): its return handler busy-waits 2 s on the
+probe CPU.  Reading lux0_input inside that widened window produced the
+DEBUG_LOCKS_WARN_ON above in 2/2 runs; a third unpatched run, from an
+earlier variant of the guest script with a shorter delay before the
+read, triggered in the natural blocking window (the ~330 ms data-ready
+poll, before the kretprobe widened it) and warned as well, 3/3 in
+total.  With this patch applied, the same test (window still widened
+and entered, attributes created, chip init completed) produced no
+warning in 1/1 run.  The patched driver builds with W=1 with no new
+warnings.  On master b3b75d4f18c4 the probe order is unchanged and the
+patch applies; on master I only ran checkpatch --strict (clean apart
+from the missing Signed-off-by, which comes with sending) and verified
+the ordering by inspection.
+
+A reproducer is available privately on request.
+
+diff --git a/drivers/misc/apds9802als.c b/drivers/misc/apds9802als.c
+index 1488e28819b7..f5f47c5cab32 100644
+--- a/drivers/misc/apds9802als.c
++++ b/drivers/misc/apds9802als.c
+@@ -223,6 +223,7 @@ static int apds9802als_probe(struct i2c_client *client)
+ 		return -ENOMEM;
+ 	}
+ 	i2c_set_clientdata(client, data);
++	mutex_init(&data->mutex);
+ 	res = sysfs_create_group(&client->dev.kobj, &m_als_gr);
+ 	if (res) {
+ 		dev_err(&client->dev, "device create file failed\n");
+@@ -230,7 +231,6 @@ static int apds9802als_probe(struct i2c_client *client)
+ 	}
+ 	dev_info(&client->dev, "ALS chip found\n");
+ 	als_set_default_config(client);
+-	mutex_init(&data->mutex);
  
-+config DWMAC_SYNA
-+	tristate "Synaptics SL2610 DWMAC support"
-+	depends on OF && HAS_DMA && (ARCH_BERLIN || COMPILE_TEST)
-+	select MFD_SYSCON
-+	help
-+	  Support for the Synaptics SL2610 DesignWare Ethernet MAC glue.
-+	  This configures the PHY interface and selects the controller for
-+	  the shared external MDIO bus through the system controller. Only
-+	  one MAC may have an enabled MDIO child node; the other MAC uses
-+	  phy-handle to reference PHYs on that bus.
-+
-+	  To compile this driver as a module, choose M here. The module
-+	  will be called dwmac-syna.
-+
- config DWMAC_THEAD
- 	tristate "T-HEAD dwmac support"
- 	depends on OF && (ARCH_THEAD || COMPILE_TEST)
-diff --git a/drivers/net/ethernet/stmicro/stmmac/Makefile b/drivers/net/ethernet/stmicro/stmmac/Makefile
-index b16a456b730e..d132353e9403 100644
---- a/drivers/net/ethernet/stmicro/stmmac/Makefile
-+++ b/drivers/net/ethernet/stmicro/stmmac/Makefile
-@@ -35,6 +35,7 @@ obj-$(CONFIG_DWMAC_STM32)	+= dwmac-stm32.o
- obj-$(CONFIG_DWMAC_SUNXI)	+= dwmac-sunxi.o
- obj-$(CONFIG_DWMAC_SUN8I)	+= dwmac-sun8i.o
- obj-$(CONFIG_DWMAC_SUN55I)	+= dwmac-sun55i.o
-+obj-$(CONFIG_DWMAC_SYNA)	+= dwmac-syna.o
- obj-$(CONFIG_DWMAC_THEAD)	+= dwmac-thead.o
- obj-$(CONFIG_DWMAC_ULTRARISC)	+= dwmac-ultrarisc.o
- obj-$(CONFIG_DWMAC_DWC_QOS_ETH)	+= dwmac-dwc-qos-eth.o
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-new file mode 100644
-index 000000000000..07f60e152d44
---- /dev/null
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-@@ -0,0 +1,175 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Synaptics DWMAC platform driver
-+ *
-+ * Copyright (C) 2026 Synaptics Incorporated
-+ * Author: Jisheng Zhang <jszhang@kernel.org>
-+ *
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/bitops.h>
-+#include <linux/module.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/of.h>
-+#include <linux/of_device.h>
-+#include <linux/of_mdio.h>
-+#include <linux/of_net.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+
-+#include "stmmac_platform.h"
-+
-+/* PHY interface selector occupies bits [4:1], but bit 4 is unused. */
-+#define CTL_PHY_INTF_SEL	GENMASK(4, 1)
-+#define CTL_PHY_INTF_RGMII	FIELD_PREP(CTL_PHY_INTF_SEL, PHY_INTF_SEL_RGMII)
-+#define CTL_PHY_INTF_RMII	FIELD_PREP(CTL_PHY_INTF_SEL, PHY_INTF_SEL_RMII)
-+
-+#define SYNA_RGMII0_CTRL	0xa18
-+#define SYNA_RGMII1_CTRL	0xa3c
-+#define SYNA_TW_PORT_CTRL	0xa04
-+#define SYNA_MDIO_MASTER_SEL	BIT(4)
-+
-+struct syna_dwmac {
-+	struct plat_stmmacenet_data *plat;
-+	struct regmap *regmap;
-+	u32 rgmii_ctl;
-+	u32 mdio_sel;
-+	struct device *dev;
-+};
-+
-+/* Only one MAC can provide the shared external MDIO bus. */
-+static unsigned long syna_mdio_claimed;
-+
-+static void syna_dwmac_release_mdio(void *data)
-+{
-+	clear_bit(0, &syna_mdio_claimed);
-+}
-+
-+static int syna_dwmac_claim_mdio(struct syna_dwmac *dwmac)
-+{
-+	if (!dwmac->plat->mdio_bus_data)
-+		return 0;
-+
-+	if (test_and_set_bit(0, &syna_mdio_claimed))
-+		return dev_err_probe(dwmac->dev, -EINVAL,
-+				     "Shared MDIO bus already claimed\n");
-+
-+	return devm_add_action_or_reset(dwmac->dev, syna_dwmac_release_mdio, NULL);
-+}
-+
-+static int syna_dwmac_set_phy_intf_sel(void *bsp_priv, u8 phy_intf_sel)
-+{
-+	struct syna_dwmac *dwmac = bsp_priv;
-+	u32 phyif;
-+
-+	switch (phy_intf_sel) {
-+	case PHY_INTF_SEL_RMII:
-+		phyif = CTL_PHY_INTF_RMII;
-+		break;
-+	case PHY_INTF_SEL_RGMII:
-+		phyif = CTL_PHY_INTF_RGMII;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	return regmap_update_bits(dwmac->regmap, dwmac->rgmii_ctl, CTL_PHY_INTF_SEL, phyif);
-+}
-+
-+static int syna_dwmac_init(struct device *dev, void *priv)
-+{
-+	struct syna_dwmac *dwmac = priv;
-+
-+	/* Only the MAC providing the shared MDIO bus selects its master. */
-+	if (!dwmac->plat->mdio_bus_data)
-+		return 0;
-+
-+	return regmap_update_bits(dwmac->regmap, SYNA_TW_PORT_CTRL,
-+				  SYNA_MDIO_MASTER_SEL, dwmac->mdio_sel);
-+}
-+
-+static int syna_dwmac_probe(struct platform_device *pdev)
-+{
-+	struct stmmac_resources stmmac_res;
-+	struct plat_stmmacenet_data *plat;
-+	struct syna_dwmac *dwmac;
-+	int ret;
-+
-+	ret = stmmac_get_platform_resources(pdev, &stmmac_res);
-+	if (ret)
-+		return dev_err_probe(&pdev->dev, ret,
-+				     "failed to get resources\n");
-+
-+	plat = devm_stmmac_probe_config_dt(pdev, stmmac_res.mac);
-+	if (IS_ERR(plat))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(plat),
-+				     "dt configuration failed\n");
-+
-+	/* Require an explicit, enabled MDIO child; do not scan a legacy bus. */
-+	if (!of_device_is_available(plat->mdio_node)) {
-+		if (!plat->phy_node && !of_phy_is_fixed_link(pdev->dev.of_node))
-+			return dev_err_probe(&pdev->dev, -EINVAL,
-+					     "phy-handle or fixed-link required without an enabled MDIO node\n");
-+
-+		devm_kfree(&pdev->dev, plat->mdio_bus_data);
-+		plat->mdio_bus_data = NULL;
-+	}
-+
-+	dwmac = devm_kzalloc(&pdev->dev, sizeof(*dwmac), GFP_KERNEL);
-+	if (!dwmac)
-+		return -ENOMEM;
-+
-+	dwmac->regmap = syscon_regmap_lookup_by_phandle_args(pdev->dev.of_node,
-+							     "syna,syscon", 1,
-+							     &dwmac->rgmii_ctl);
-+	if (IS_ERR(dwmac->regmap))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(dwmac->regmap),
-+				     "Failed to get syscon regmap\n");
-+
-+	/* Interface-control offsets identify the hardware MAC, unlike aliases. */
-+	switch (dwmac->rgmii_ctl) {
-+	case SYNA_RGMII0_CTRL:
-+		dwmac->mdio_sel = 0;
-+		break;
-+	case SYNA_RGMII1_CTRL:
-+		dwmac->mdio_sel = SYNA_MDIO_MASTER_SEL;
-+		break;
-+	default:
-+		return dev_err_probe(&pdev->dev, -EINVAL,
-+				     "Unknown Ethernet interface register %#x\n",
-+				     dwmac->rgmii_ctl);
-+	}
-+
-+	dwmac->dev = &pdev->dev;
-+	dwmac->plat = plat;
-+	plat->bsp_priv = dwmac;
-+	plat->init = syna_dwmac_init;
-+	plat->set_phy_intf_sel = syna_dwmac_set_phy_intf_sel;
-+
-+	ret = syna_dwmac_claim_mdio(dwmac);
-+	if (ret)
-+		return ret;
-+
-+	return devm_stmmac_pltfr_probe(pdev, plat, &stmmac_res);
-+}
-+
-+static const struct of_device_id syna_dwmac_match[] = {
-+	{ .compatible = "syna,sl2610-dwmac" },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, syna_dwmac_match);
-+
-+static struct platform_driver syna_dwmac_driver = {
-+	.probe = syna_dwmac_probe,
-+	.driver = {
-+		.name = "syna-dwmac",
-+		.pm = &stmmac_pltfr_pm_ops,
-+		.of_match_table = syna_dwmac_match,
-+	},
-+};
-+module_platform_driver(syna_dwmac_driver);
-+
-+MODULE_AUTHOR("Jisheng Zhang <jszhang@kernel.org>");
-+MODULE_DESCRIPTION("Synaptics DWMAC platform driver");
-+MODULE_LICENSE("GPL");
+ 	pm_runtime_set_active(&client->dev);
+ 	pm_runtime_enable(&client->dev);
 -- 
-2.55.0
+2.43.0
 
