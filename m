@@ -1,98 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796989395;
-	b=xPRnwgOxCH79oDL9b6K950UMVkPZg/wv2WDNcw++41DG0MeO0Ne9tyd0A+wTS6cbzE8M
-	 3wm2+gLkgYnU/cZZYBtmZRJLqyf7D9TXMFm2GE1J8L8Zmtx/RhH2EtXn+00099FuReiNV
-	 E0WRUm3ecf7Wahz8QYvqKLtclzbvwo+7ZT996LMma0dVGedEoGAyPlvQVEqbTlblmf9wN
-	 A+8v8e0BO/XnrjJg9/YFvXV9VKy/LcKlXII0+c32yxaUF0pmonuVjw468O95WsfAjfdKd
-	 MpaSuxs6NzQqTeffq16KDHZuv2FDzj1WsN9MLQ/Ezje90Psv/cHPXjB8IOxXausEleg==
+	t=1796989416;
+	b=DQyZ7jAZMmzIQ4KMUcpPEVc95bpR5w51vpZXUzFM8ypGDx+o2a0t9N3XeWNqXic+ZuLC
+	 NZ54XZfQq6EVb63SfqT5rd1egHZaWDLgIi7Oa79ONGi6aR71gZsz81P5pPTaMx0ts1Q6a
+	 bYYnDqcQ55Mpez0VAITK+RtMhhTo8ZLEoAlo/3JCjmnZ/LKQ0qFX+DCBfpVimES6ZAYNl
+	 x7YOO82m9L7OPTJEJaBctXG7xwKJHu69dMwSLDXphnSVgqEE5LWh21yf59VV5v7drJSGO
+	 EQu0cVnCkQbkp/4D3yDlB7dUo54H3TEkRFNfeI2XttAEiL/7p2fmMxRGKzSzeHX0cIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989395;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=QEDFPMHa6Xe/Z7DZjK4xoxh2oDzKWaf4wUtm7bm7RG0=;
-	b=ZWf0LxoyExQ7TAVmUNx9Xf2LhazkEeCdygmQvCItvG8ZzHMJaPSCLh6pNM05rueDyUhq
-	 6MMUY2RatFdDCovArbNPUPNAArDj9jyH3Xe9OEuhys7sJ39uktfjwtXeIY44yx6e6YqCw
-	 g3D49sOB25Ele0i5apKQqmknzdIceDdEuQr8d7O2ijO7OB2RtSyT+0ui8WzdYshNjIJFw
-	 8IR9kEvJaxnsIeN4uEs4XB4YyYJ7zI6ff5Ll1GjX5te0urB+DVI1Hf7qGwCoEkVLgiHls
-	 Lm4qEJzZyFTEdaeCEzDidSWGlR/yW+No0pXGvaysLm8UH9FQV3IZPlfL+DTd2CLQI/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989416;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=dc8JQt7gfUVcmLOxBcdQ55T+gxaqZulkRxNM9gu6VpM=;
+	b=eE0Dtqt5+IPDW/kZxrufMCWfF9W1NzzPuJHkmoshrTHIPTePemySuGJ3AODXb2v0LxnM
+	 wPizjtof9bBlcgPHrhlTMa8IRMIp79qQXUAJKGyJ9fnaUn5d0tOaZFKvQ/ef+9zDmx04F
+	 +W0j/tlf8CWAQAm2dNN30VDRIh03VHkrs4KFG1wAw857YHiirrwkFaVi9Rm+NTnY99s1y
+	 1qa3eU35YMkJ11UBWkoDBvSuXKPAmBv3u5Pdyp5CzEE/Yitdd+1ycFGFURlj2TH3MMtQB
+	 msoJdaAGuhfpFQSJR4n3PD8jKu3IX9yKgHYUl1yhXF7ouLclyUuXE8U51pcT4cxCz2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="XZk/FKdX";
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsrOaCcW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85029606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:43:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85029606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BAF1606A33E;
+	Fri, 11 Dec 2026 11:43:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XZk/FKdX
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a35ac4475dso4767485e9.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:43:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796989393; x=1797594193; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=QEDFPMHa6Xe/Z7DZjK4xoxh2oDzKWaf4wUtm7bm7RG0=;
-        b=XZk/FKdX1pgwR5N2HNn1gxPW9DeVgkcsz75PFhHZ/f/nNJlrWstFN0vWFM/V2zt+ID
-         KtBZDZrBLAspdaKt/LUFZhqlMLxuV9Lu86kLeEdsq5U0t8jreESL/JxqMtaCBbpVhMIY
-         PF6BNF2VKF81BBwQnSGZjz3AqZZUAD/N/DTMZe3s5j7FFJXW6ScHsxfYaM86EYbFPGoS
-         5ocFCM55Jf0iPjZAjnrnK4OhLBXXVsx9wWfom3FM8AAANlhSuQBPqCtGbA2/z9rXUJ6A
-         j9NTiqqBPM/5pTy5IBXUzqgxfWhu/cmMkXxj4iQB2vm6b/eRA96fyO1Tma2BbQzDMD9G
-         C4vw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796989393; x=1797594193;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QEDFPMHa6Xe/Z7DZjK4xoxh2oDzKWaf4wUtm7bm7RG0=;
-        b=rwkZCymKTbJmrCV+uEnln54/df3SLh4ZVGrk0+npifndT+e7qnpQEFBHOO1PmvXY8e
-         eM6hgA5WIiYdp2X+lgU6rvGSyavoD77OM+KcM2DQ46QidoSQceuVNbDSpVZfHJB/0Mwd
-         Z4Ia9oOd8zpon/6LCFhhfTDOWRVwE1L84vLr/HLU+zUoRLgbvrKiJd6nscZWZ4UhYIVm
-         HFPdFLyzTB2O5pZL2gJne7X6AaC8CSJXR7dD/eBopFkAy7jrFlk4neM9vYCO8BJqGBcT
-         BgDWy1lAzFlgE1xEOWyRgUv3/qhUxxnWFX6wiB5JjHnVMKRY1w5IrHlVtwJVJtUxvzPy
-         0/4Q==
-X-Forwarded-Encrypted: i=1; AL+hErGIILi7HHM9ks8ecN8bKVgGWZNPZqS/LsQ8sBElrrE/J9AnZGPE6A/NqvTlnV5W4DQH5+AfU/DkhWFRaog=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Ln8I7xOVMPRFjhCbyX9H5MIGyX1AXZQdgKV78gtqgXTPrwkEP
-	1n+LgiLYDgKUbwkLqSGOTM2kYqSFjWD3YrJhu0Bz9ObcXo+x3XXKnus/Bh+n1d6VIf79
-X-Gm-Gg: AZFdTZe+NvyINXAkExGGbqxNR6jLJcm9uJ1oTLklyAubtD7FbcedF367Gb621wi6fte
-	uIVRJQekr+GZrjzlHRyGNEHfaz2Ouu2Q8cCQR9dKKPAPadXM/JUxOC8YiHIsSBFvrsSdwkmwlBq
-	w+Kh3jesqqRXRcgIY+rC5BODZeqo4Zo6ra3geoFX2wqKubDY6FxRfhx7G2zKuXpEbK/EePmEhml
-	YVaOf3++FYR1l6Rh83eR/cmRBAYbsOs1w+5gm8NsOgYLLg/RJfCcImcDK6eH5sRX4smeH50+shl
-	SFRJzJGUO0cZhIzDwz+D+2UBUCzgAJjWa0OfDcD7fkT6dQN4J9NNgd4iuYMG6nnhLNgOtqhqxWl
-	IqZDM9J1S2QDj/8afZRKjnmi7LB9uHO/n1tIisYK+oId4eTAMR/qFzwiMRTw2u/DtZAx9srDyid
-	fJOT/0aCn/rMUT7rZuYehub3fNTvlFgTJu6cputiYwA1I42u+JzGl/ehXJstlQKrn57EXx27OFp
-	fMRt/BuyPJSBhYzdSikmAZmJgg3ZrtnziQXwofgLo2O/AtujO2QayRmcnvRKYbB+dpIMTZWoQig
-	rPnuUhQDgtgDG4W65ZSAXIVTqdMstjgQbMz/i+DE+65Q5592OVYyua1/HwK1oWpD5ftNlky4jEC
-	oVZ50kfsV
-X-Received: by 2002:a05:600c:5013:b0:4bc:259c:fac4 with SMTP id 5b1f17b1804b1-4bc27a2e996mr41463165e9.22.1796989392898;
-        Fri, 11 Dec 2026 03:43:12 -0800 (PST)
-Received: from [10.0.0.233] (tmo-074-49.customers.d1-online.com. [80.187.74.49])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341e7a2c6sm3816799f8f.27.2026.12.11.03.43.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 03:43:12 -0800 (PST)
-Message-ID: <998c5de1bd5d11d470b127c9ff1dd80a656f4b40.camel@amutable.com>
-Subject: Re: [PATCH v1] openpromfs: fix out-of-bounds read in property_show
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: Jiahao Li <lijiahao1@kylinos.cn>, davem@davemloft.net,
- andreas@gaisler.com, 	viro@zeniv.linux.org.uk, brauner@kernel.org,
- jack@suse.cz, 	linux-fsdevel@vger.kernel.org
-Cc: sparclinux@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Fri, 11 Dec 2026 12:43:11 +0100
-In-Reply-To: <20261210093745.2895044-1-lijiahao1@kylinos.cn>
-References: <20261210093745.2895044-1-lijiahao1@kylinos.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsrOaCcW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB3351F0093B;
+	Fri, 11 Dec 2026 11:43:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796989415;
+	bh=dc8JQt7gfUVcmLOxBcdQ55T+gxaqZulkRxNM9gu6VpM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=QsrOaCcWUY6HV8Bi+mZQpzFfPlFPtpDlT/3MR4H45Xu60iVeKFFtbiVj5y2W3l8gD
+	 9rjePYKEBona4CgzsWMVmn2eWQFR4a3d98Jy3DBe758bgcDcGZFJY9dE68OLj5HHHI
+	 BUXzGX4KzVVqwJjI38lX3RhmfqavH1xaUjOe7zsla8+P6H8ITTIYl9+waQJCeWbU3w
+	 j5LDL+vSYd/2Ys3xca69rKoQwDq5eSTskVIg9u+85sWxXbfrG6jNgzsQsnBjvIEDsO
+	 jC93mSTdzOYuCE+ZqnCBrknbUR/FgMILbgTwold/NiqdW8UemKc9QDY+cypL6qBkWP
+	 +snBDnPCqSBUQ==
+Subject: Re: [PATCH net-next 3/4] eth: mpnic: support configuring the RSS key
+ and indirection table
+From: netdev-bot+sashiko@kernel.org
+To: daniel.zahka@gmail.com
+Cc: alexanderduyck@fb.com, kuba@kernel.org, kernel-team@meta.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, pabeni@redhat.com, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, dimitri.daskalakis1@gmail.com, mohsin.bashr@gmail.com,
+ edumazet@kernel.org, linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ bpf@vger.kernel.org, daskald@meta.com
+Date: Fri, 11 Dec 2026 11:43:34 +0000
+Message-ID: <179698941452.3148.17148695991827861403@kernel.org>
+In-Reply-To: <20261209-mpnic-rss-v1-3-76f5baa71327@gmail.com>
+References: <20261209-mpnic-rss-v1-3-76f5baa71327@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,54 +67,110 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Thu, 2026-12-10 at 17:37 +0800, Jiahao Li wrote:
-> is_string() only checks that each byte within prop->length is
-> printable
-> ASCII or an internal NUL; it does not require the buffer to be
-> NUL-terminated.=C2=A0 When a device tree property value is not
-> NUL-terminated, strlen(pval) and the following "%s" in seq_printf()
-> scan past the end of prop->value, leaking kernel heap data to
-> userspace via read() on /proc/openprom/<node>/<property> (or oopsing
-> if the walk crosses into an unmapped page).
->=20
-> Fix it by bounding the string walk: use strnlen(pval, len) instead of
-> strlen(), and replace "%s" with "%.*s" plus the resulting length so
-> that neither operation can read beyond prop->length.=C2=A0 NUL-terminated
-> properties are printed exactly as before; a non-terminated buffer is
-> printed up to its last byte and the loop then terminates.
->=20
-> Fixes: 3d824a46b721 ("[OPENPROMFS]: Rewrite using in-kernel device
-> tree and seq_file.")
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Hi Jiahao,
+Low priority / nit picks for your consideration:
 
-> Signed-off-by: Jiahao Li <lijiahao1@kylinos.cn>
+- [Low] The ethtool RSS key interface added by this patch reports and
+  accepts a key longer than what the driver programs into the hardware.
 
-LGTM, please feel free to add:
+--
 
-Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+eth: mpnic: support configuring the RSS key and indirection table
 
-Kind regards,
-Alex
+This patch adds ethtool ops to the mpnic driver so the RSS key and
+indirection table can be read and replaced with ethtool -x / -X. Only the
+Toeplitz hash function is accepted. It also makes mpnic_rss_indir_size()
+non-static so the ethtool code can use it.
 
-> ---
-> =C2=A0fs/openpromfs/inode.c | 4 ++--
-> =C2=A01 file changed, 2 insertions(+), 2 deletions(-)
->=20
-> diff --git a/fs/openpromfs/inode.c b/fs/openpromfs/inode.c
-> index fb8d84bdedfb..bb8b28c28425 100644
-> --- a/fs/openpromfs/inode.c
-> +++ b/fs/openpromfs/inode.c
-> @@ -75,9 +75,9 @@ static int property_show(struct seq_file *f, void
-> *v)
-> =C2=A0
-> =C2=A0	if (is_string(pval, len)) {
-> =C2=A0		while (len > 0) {
-> -			int n =3D strlen(pval);
-> +			int n =3D strnlen(pval, len);
-> =C2=A0
-> -			seq_printf(f, "%s", (char *) pval);
-> +			seq_printf(f, "%.*s", n, (char *) pval);
-> =C2=A0
-> =C2=A0			/* Skip over the NULL byte too.=C2=A0 */
-> =C2=A0			pval +=3D n + 1;
+> diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_ethtool.c b/drivers/net/ethernet/meta/mpnic/mpnic_ethtool.c
+> new file mode 100644
+> index 0000000000000..a299dd785f128
+> --- /dev/null
+> +++ b/drivers/net/ethernet/meta/mpnic/mpnic_ethtool.c
+
+[ ... ]
+
+> +static u32 mpnic_get_rxfh_key_size(struct net_device *netdev)
+> +{
+> +	return MPNIC_RSS_KEY_BYTES;
+> +}
+
+[ ... ]
+
+> +static int mpnic_get_rxfh(struct net_device *netdev,
+> +			  struct ethtool_rxfh_param *rxfh)
+> +{
+> +	struct mpnic_net *mpn = netdev_priv(netdev);
+> +	u32 size = mpnic_rss_indir_size(mpn->num_rx_queues);
+> +
+> +	rxfh->hfunc = ETH_RSS_HASH_TOP;
+> +
+> +	if (rxfh->key)
+> +		memcpy(rxfh->key, mpn->rss_key, sizeof(mpn->rss_key));
+
+[ ... ]
+
+> +static int mpnic_set_rxfh(struct net_device *netdev,
+> +			  struct ethtool_rxfh_param *rxfh,
+> +			  struct netlink_ext_ack *extack)
+> +{
+> +	struct mpnic_net *mpn = netdev_priv(netdev);
+> +
+> +	if (rxfh->hfunc != ETH_RSS_HASH_NO_CHANGE &&
+> +	    rxfh->hfunc != ETH_RSS_HASH_TOP) {
+> +		NL_SET_ERR_MSG_MOD(extack, "Only Toeplitz hash is supported");
+> +		return -EOPNOTSUPP;
+> +	}
+> +
+> +	if (rxfh->key)
+> +		memcpy(mpn->rss_key, rxfh->key, sizeof(mpn->rss_key));
+
+[Severity: Low]
+Does the key size reported to userspace match what the hardware is
+actually programmed with?
+
+mpnic_get_rxfh_key_size() returns MPNIC_RSS_KEY_BYTES, which is
+MPNIC_RSS_KEY_QWORDS * 8 = 56 bytes (448 bits). This memcpy() stores all 56
+user bytes in mpn->rss_key. However, mpnic_rss_write() masks the last qword
+before it writes it:
+
+drivers/net/ethernet/meta/mpnic/mpnic_rpc.c:mpnic_rss_write() {
+    ...
+	for (int i = 0; i < MPNIC_RSS_KEY_QWORDS; i++) {
+		key = get_unaligned_le64(&mpn->rss_key[i * 8]);
+		if (i == MPNIC_RSS_KEY_QWORDS - 1)
+			key &= MPNIC_RSS_KEY_LAST_MASK;
+		mpnic_wr64(mpd, MPNIC_RSS_KEYS(0, i), key);
+	}
+}
+
+MPNIC_RSS_KEY_LAST_MASK is CSR_GENMASK(41, 0), so the device receives
+6 * 64 + 42 = 426 key bits. Bits 2-7 of byte 53 and all of bytes 54-55 are
+dropped without any error.
+
+mpnic_get_rxfh() returns the cached mpn->rss_key, so after
+ethtool -X <dev> hkey ... the output of ethtool -x includes those bits in
+the active key, even though the hardware never got them.
+
+Hashing itself is not affected. The largest input hashed here is the IPv6
+4-tuple (36 bytes), and a Toeplitz hash over it reads at most 320 key bits,
+so the dropped bits are never used. The only effect is that the readback
+does not match the device. The later patch "eth: mpnic: support configuring
+the RSS hash fields" does not change this code.
+
+Could the driver advertise the real key width, mask the cached copy in
+mpnic_set_rxfh() so the readback matches the hardware, or reject keys that
+set bits in the unsupported range with an extack message?
+
+> +	if (rxfh->indir) {
+> +		for (int i = 0; i < rxfh->indir_size; i++)
+> +			mpn->rss_indir[i] = rxfh->indir[i];
+> +	}
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-mpnic-rss-v1-0-76f5baa71327%40gmail.com
