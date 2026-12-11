@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007204;
-	b=ILN1thLfhtxoN9r1Dm9WLOgXhZkOS8tZeu1ZuFa6zLnOsr6a2SDyoIRe/65OtQcHdzX6
-	 n05tiGPdt4irXYjb6og6ZYDjV9Yx4TSZzHJILioHzdgPy6x+mzKJBgLsrptpWXuNzIKhl
-	 9nLKicIRJtwToux3MZaeklkygMuK/oL+DQvBb2GkGhj8gISW2z4EZvZAJV1jv6lP9P245
-	 L7J0nNbSKyQcCiEZpbkOcL4TZvRcbLePjML7WkfaT42ffDrISp+9rDbHnStl5lR1Al8Wb
-	 hfr9kpEf005DpgQAwKAic9ikVKxUnLEYHAX8o+BOz+a+JpuNrAk+UTH2PV6Fi06gkxQ==
+	t=1797007207;
+	b=Xz7KGyVeSO31oXsQUK/OFL4PsYU2sZ47eDmKzWW+h4l+cE08ScV5LNj+U/zabjN8I0eI
+	 Xc246iEFaf0Jntj9EZK80NrWLPyXlhFrUzd2UPF/OHvGvW5AEITq1/XRkHVt92pI/Kl6q
+	 hkUSwEcT1h4mLycP3AlRepVr+d53aNK7t5IEdsKa3stDajQlH1FUC2Ro2d+G+bDqMPeo9
+	 7R+qEODApWxvW1ydYB7FxOKEqHJNugo97UNaUmM9R5kUEL3N8//ZuTRlNMN+osSrxZhwJ
+	 d9cUvA6DidbzGES/WO/EMSoebF23Ye6bHMzf5f5sgfuGYy2Y8Cr1xn58Vp3TiM8bStw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007204;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007207;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=bdKXjDQWGYunhbY8VMW8W+GxglVXHbM8oRn8mdhQVfM=;
-	b=xe6uHxXuSHtKyVFZJg56xl0pODe2lB9r+6s4UA3jG+3Mv4yECY0JBBAR9NKQE0SN7XJc
-	 sko6zVDtpfKnD8Ls+y3RXnbgWED/pM6Z2HgV7aBrWcPjJSKOSo5DvbeB87KvMGldwrYYD
-	 bD8EEcjfDjhAqYesmJNdghl9k4fdqSZWKtq2vE1Mx1kbsWWXTXj6OcwRRlKCV6IvEuEK5
-	 RL5RbRJnKIM8Kvpk5gcoBjfihvFkT8KBHb0Jxp0mJm0i4mvvgnE9hTlSsBGdb6uuekJ8I
-	 vc5qrT/+HuxqhHHrSbeEPgg3hX7GbCz3czY861RlEsOMHz4m9GATwpGdLwGgbdsj82A==
+	bh=ksSaCi4N79LU5Wtb0C+46bClFoE6zeUcrdlh/4/FpYU=;
+	b=asmW7pg8kyRWhx1mlJQKMqcjZAMfNg5Xvs4vye+tvmDvzvg3t4N9s10IJ2wBITTtZbaa
+	 BhChqMWWTxbXoYjh/c2JrjYb6s9DYNiKuT4VtJX4NsEiaxLBw27a6+Ckbq9iy8d5001cd
+	 a2G7VpB3mOxTPM62U+B6s8I4x7Qmqhp8CS+jUao97K1pqdnm+zYkNheXUp3BuoykpDbOH
+	 qiWOIxS6IwudGU6D2RANIH0WhuHfW4NgXEB7B0lC0T2wUxACP6LtlW2sp7lhTYK5whk52
+	 rB5NkhI2rbVHlBqQdwQa3VUo/4l2xgEf90m3s9/1twxOGbdqbzAlg7YqYyB2MgwOO+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRN2vvFt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjRN10XG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 849A5606A329
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:40:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 879D9606A6AA
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:40:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRN2vvFt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D51BF1F01568;
-	Fri, 11 Dec 2026 16:40:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjRN10XG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E07A31F0156F;
+	Fri, 11 Dec 2026 16:40:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007204;
-	bh=bdKXjDQWGYunhbY8VMW8W+GxglVXHbM8oRn8mdhQVfM=;
+	s=k20260515; t=1797007207;
+	bh=ksSaCi4N79LU5Wtb0C+46bClFoE6zeUcrdlh/4/FpYU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QRN2vvFt6JgvY4juXIsS6KALTo/LB2plh3/gHf/ziKYcsRoiM86pHL+tLGN/Hcs3R
-	 AdDdiVOcIQB7gQhWpsJCdMXRtGq33ifnkRpGu++cJaAknXD6TyZ5P6XFs5cqkYD4Io
-	 j0c4VwjzByv6ps6eCZ9y9v+7X3EwQWuVJqHPpespiXc76GBiKg6ooq4PwFNyEm2pLY
-	 YegA8hun6lFwotCw7ji0YnuV4kwP8/aYh2nAlPt8hIdO0DilQQ2jtNnCpo+SuLkrNh
-	 RaWKzspM5p6rqLudrme9IeiLML9xy7us2T849gUTfbxxPRRBEx9JuWLVwgp8x/z29E
-	 KGVpiaQN7s88A==
+	b=gjRN10XGGHGundutiEb+1bLxwaJKbwInvxN3Dh309+tJwawEMCg79AXSnCEyHBVzq
+	 ME6grktw2+E85D+U/2XaPv1yvwgk8QZsDjD9MUcowMOL/auC17xdQSshwgVglMGsk5
+	 H26Jyfy8LE/mU2OeLzhsLF65PBc2+czvshhlKcb2JMbDprb3+BxKaGWdNzFfm7xEwM
+	 jiEr2ffD8VxB/yXpqbrVjjaErX/gu7nPLUGJ0ZfXoO++E2EEVZH6Czfon79fmT7NJY
+	 8F0dX3GeBWLAwMHPF4laKfu34enRVYNweBWgXoCgZifInJFcJBbOxPdW76XGoK/8b3
+	 VEBlx28XJv1QQ==
 From: Yosry Ahmed <yosry@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>,
@@ -52,9 +52,9 @@ Cc: Johannes Weiner <hannes@cmpxchg.org>,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	Yosry Ahmed <yosry@kernel.org>
-Subject: [RFC PATCH 05/10] mm: zsmalloc: unify size class lookup helpers
-Date: Fri, 11 Dec 2026 16:39:49 +0000
-Message-ID: <20261211163954.2782889-6-yosry@kernel.org>
+Subject: [RFC PATCH 10/10] mm: zswap: batch zsmalloc frees when freeing entries
+Date: Fri, 11 Dec 2026 16:39:54 +0000
+Message-ID: <20261211163954.2782889-11-yosry@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211163954.2782889-1-yosry@kernel.org>
 References: <20261211163954.2782889-1-yosry@kernel.org>
@@ -69,118 +69,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Now that the ZS_OBJ_CLASS_BITS and !ZS_OBJ_CLASS_BITS implementations of
-obj_class_get_and_lock() have the same structure, factor the class-index
-lookup locking and resolution into helpers and unify
-obj_class_get_and_lock() into a single implementation.
+Replace the per-entry zs_free() loop in __zswap_entry_free() with a
+single batched zs_free() call before uncharging and freeing the zswap
+entries.
 
-No functional change intended.
+This activates batched zspage freeing, batched pages_allocated updates,
+and size-class lock batching in zsmalloc for zswap invalidation.
+Measured incrementally on top of batched LRU deletion on a 48-vCPU
+Sapphire Rapids VM (2 MiB THP, zstd), the combined net improvements are:
+
+- 16-class munmap microbenchmark [1] (256 MiB/proc):
+  - shared memcg (1 proc):
+    - wall time: -19.4% (18.36 -> 14.80 ms)
+  - per-process memcgs (1 proc):
+    - wall time: -21.7% (20.10 -> 15.75 ms)
+  - per-process memcgs (48 procs):
+    - wall time: -39.5% (230.71 -> 139.53 ms)
+    - sys time: -45.2% (10.26 -> 5.62 s)
+
+- vm-scalability usemem with the Silesia corpus [2] (shared memcg):
+  - free time: -2.2% (1.35 -> 1.32 s)
+  - sys time: -0.3% (474.7 -> 473.4 s)
+  - wall time: -0.3% (28.69 -> 28.61 s)
+
+- 30-process vm-scalability usemem [3] (10 GiB/proc, shared memcg):
+  - free time: -87.7% (22.21 -> 2.73 s)
+  - sys time: -34.3% (1691.7 -> 1111.6 s)
+  - wall time: -27.8% (70.44 -> 50.85 s)
+
+[1] https://lore.kernel.org/linux-mm/20261016120927.3191690-1-hongfengchen@xiaomi.com/
+[2] https://lore.kernel.org/linux-mm/CACpmpofN-JfCgJtW9D0wNu0_pL1pRWGfNphUQnE9Bse-P5tHpQ@mail.gmail.com/
+[3] https://git.kernel.org/pub/scm/linux/kernel/git/wfg/vm-scalability.git
 
 Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 ---
- mm/zsmalloc.c | 67 +++++++++++++++++++++++++++++----------------------
- 1 file changed, 38 insertions(+), 29 deletions(-)
+ mm/zswap.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
-index 3abfd5947ead3..6dd84aa7d2735 100644
---- a/mm/zsmalloc.c
-+++ b/mm/zsmalloc.c
-@@ -1408,37 +1408,48 @@ static unsigned int obj_to_class_idx(unsigned long obj)
- #endif
+diff --git a/mm/zswap.c b/mm/zswap.c
+index aeca5af0ef5a2..26be27b5113a4 100644
+--- a/mm/zswap.c
++++ b/mm/zswap.c
+@@ -834,10 +834,11 @@ static void __zswap_entry_free(struct zswap_pool *pool,
+ 	if (WARN_ON_ONCE(!pool))
+ 		return;
  
- /*
-- * Resolve @handle to its zspage / size_class and acquire class->lock.
-- *
-- * When class_idx is encoded in obj (ZS_OBJ_CLASS_BITS > 0), it is
-- * invariant under page migration, so the handle can be read locklessly
-- * to pick the size_class.  Once class->lock is held migration is
-- * blocked and the handle is re-read to obtain a stable PFN.
-- *
-- * Otherwise (32-bit, or 64-bit fallback paths like UML where the
-- * encoding is disabled), fall back to pool->lock for the lookup.
-+ * Resolve an object's immutable size class index.  When class_idx is
-+ * encoded in obj, this is lockless; otherwise pool->lock must be held
-+ * across the lookup so page migration/compaction cannot move the zpdesc.
-  */
- #if ZS_OBJ_CLASS_BITS > 0
--static inline void obj_class_get_and_lock(struct zs_pool *pool,
--					  const struct zs_handle *handle,
--					  unsigned long *objp,
--					  struct zspage **zspagep,
--					  struct size_class **classp)
--	__acquires(&(*classp)->lock)
-+static inline void zs_class_lookup_lock(struct zs_pool *pool) {}
++	zs_free(pool->zs_pool, handles, nr);
 +
-+static inline void zs_class_lookup_unlock(struct zs_pool *pool) {}
-+
-+static inline unsigned int zs_obj_class_idx(unsigned long obj)
-+{
-+	return obj_to_class_idx(obj);
-+}
-+#else
-+static inline void zs_class_lookup_lock(struct zs_pool *pool)
-+	__acquires_shared(&pool->lock)
-+{
-+	read_lock(&pool->lock);
-+}
-+
-+static inline void zs_class_lookup_unlock(struct zs_pool *pool)
-+	__releases_shared(&pool->lock)
-+{
-+	read_unlock(&pool->lock);
-+}
-+
-+static inline unsigned int zs_obj_class_idx(unsigned long obj)
- {
- 	struct zpdesc *f_zpdesc;
--	unsigned long obj;
+ 	for (i = 0; i < nr; i++) {
+ 		entry = zswap_entry_from_handle(handles[i]);
  
--	obj = handle_to_obj(handle);
--	*classp = pool->size_class[obj_to_class_idx(obj)];
--	spin_lock(&(*classp)->lock);
--	/* Re-read under class->lock: PFN is now stable vs migration. */
--	obj = handle_to_obj(handle);
- 	obj_to_zpdesc(obj, &f_zpdesc);
--	*zspagep = get_zspage(f_zpdesc);
--	*objp = obj;
-+	return get_zspage(f_zpdesc)->class;
- }
--#else
-+#endif
-+
-+/*
-+ * Resolve @handle to its zspage / size_class and acquire class->lock.
-+ *
-+ * class_idx is invariant across compaction and page migration, so once
-+ * it is resolved we can acquire class->lock and re-read @handle to
-+ * obtain a stable PFN and zspage.
-+ */
- static inline void obj_class_get_and_lock(struct zs_pool *pool,
- 					  const struct zs_handle *handle,
- 					  unsigned long *objp,
-@@ -1449,11 +1460,10 @@ static inline void obj_class_get_and_lock(struct zs_pool *pool,
- 	struct zpdesc *f_zpdesc;
- 	unsigned long obj;
- 
--	read_lock(&pool->lock);
-+	zs_class_lookup_lock(pool);
- 	obj = handle_to_obj(handle);
--	obj_to_zpdesc(obj, &f_zpdesc);
--	*classp = zspage_class(pool, get_zspage(f_zpdesc));
--	read_unlock(&pool->lock);
-+	*classp = pool->size_class[zs_obj_class_idx(obj)];
-+	zs_class_lookup_unlock(pool);
- 
- 	spin_lock(&(*classp)->lock);
- 	/* Re-read under class->lock: PFN is now stable vs migration. */
-@@ -1462,7 +1472,6 @@ static inline void obj_class_get_and_lock(struct zs_pool *pool,
- 	*zspagep = get_zspage(f_zpdesc);
- 	*objp = obj;
- }
--#endif
- 
- void zs_free(struct zs_pool *pool, struct zs_handle *handle)
- {
+-		zs_free(pool->zs_pool, &handles[i], 1);
+ 		if (entry->objcg) {
+ 			obj_cgroup_uncharge_zswap(entry->objcg, entry->length);
+ 			obj_cgroup_put(entry->objcg);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
