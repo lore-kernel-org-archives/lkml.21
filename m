@@ -1,100 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796969308;
-	b=vemqTVZDCZqpsW1q7GZx8C6UWpc/UVeCEPi73/E7FsApqpRdfBx4hyFSn9Lqz9/XRk0F
-	 wcTxCM2IA1K/KdgHynTojcmb+Lbg5mC6L7eSXwzV6S2yTCI/KYfsNyGCPHUhyzppaozN3
-	 lS51OGxlC6t6Dm8pDW2MGaY4m4Fdh3k9OAFieSrQ2hjSYcKdVgp1pYR6M7/PiduJ9DD76
-	 DM2dnv2G7aE3vRXy13QW6ndnc7DO1VVlkdlEyboDDLVDy5/5jsVBdnMdLp5WjKBtiWwz8
-	 m9VptJyg92wcBt88Bbid3sApvTozfKdWzp4ybl83g9NkaqcErAlar0CU8Q5LKrsji5A==
+	t=1796969312;
+	b=cnuTKrS4rrsIAZiRreUiwcG6LAiRgS1xLQOJLjfdyxjM1M4fJ2PVSypjE+vVfM1sZjjg
+	 mRRMKJ540R84FnjERXWHgnqQnmNQNp45CPwxJvnGzAE0OrghoAXo1Xyoag388H0hogjAa
+	 milTNIZt+Lne5MGsHyRi9Fu1xFJy23L74g8LFkgH3E/P0R9oi4X2bee1YqQCesb0GKBXk
+	 gtC9wBxttjo3xMTUtGX6g7DjcSyRsaT+k0S8fYnlqt8TXX1oGR2iBS2uGnPZ2mhy9YnXF
+	 u8EkJdwdyuRp123+ImLcY19hByb/SsqD0RKYuHg/qqFLalxEmM+U//BspdI08mOoB1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796969308;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=z9ztMlqJ2gFrmclOJhU1k81U7hm/rXgL3BUwb+6yhsQ=;
-	b=LDAFGpC01BK9GbwCS9NRyfp94b/yYz2LFWpi5/Vi/V3fNcXJi8hCAJrNPJjA/gDNoNWv
-	 ynrHdBmHT2l044RwDFXCvR/h7wGLAq632AFUSdsGQ+ajN0QQV2CeRelTbss6d2K7CobyL
-	 UMnwhs1eZv0UVRlZvWebhZ1Ccq2TqRFoYf5vj4YWrA2YcbL+WiQOub838WPr4VFHxF+F8
-	 7AqqpKIt0zY7FJa0XlDg5AX9V8zTh+Eqc4zbEN7oQhvjLDHP9fW0iN67i75zdh3tIhotp
-	 nKEYRU8g8WbuHJyUt7Zj/rqOaaICAHWI1j8RlKxmIrXgsDLLQK0solRfNUTPMgb3ALQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796969312;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=ejVM4wkSwSmCWVGbFrCGYBrrcNbpKsTNIM0YcEzbq1o=;
+	b=Azlwd/Ojt9AU68Y+mqsBbN5ebcCYZrh6nBPaVgsLr4+0+egyXANMYTLnGLwwh9qxulFZ
+	 JxshUEepl+iS7Y8IMNeznx8XHdZ7BnxAqWdbDCGM0xgvpx3hjK+oAomXCn3zXQb2fpaWe
+	 2DlT3mMosqyEUnRKYxVvA4x7mb4ywg225soQ3EHgJHjmx9jbPLnLqKCzclwAMQGowpkBL
+	 aNhWjR38/DZHH6FiYMhTS+xCx4j7pq7K1ROZ0L3XuiqjwAJ+0u3lscZMO+YBGTr/0mqB7
+	 NwPrI+ULjVFXQuXMTXlYVhqlJCBl7pHts1tH7UF9uN0T9oZGCubv83dAO69ExbAiaRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="deEWVzG/";
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lNzPgvPu;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=M0EWgJrw;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E8F6606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:08:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E8F6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A6D606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:08:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91A6D606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=deEWVzG/
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f01f296937so4883685ad.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:08:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lNzPgvPu;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=M0EWgJrw
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB4uDp62871420
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:08:31 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=ejVM4wkSwSmCWVGbFrCGYBrrcNbpKsTNIM0
+	YcEzbq1o=; b=lNzPgvPuoEB0OdO3nChFCnX7bTMWkG1WG2yAYMzJbkZfsZaC6PN
+	3En4W/3DQseVyZuqaHGK4MXmKobCxnuHJAbG6HM4/2EbwO02NbYu/KREr2ZgiOKk
+	dKrnuv/xKuP+ymius2NVuJwzpRN/ddZFNSJtVsbKdEiY1LpihT3ksCWokaDIenLW
+	BUWkI5KHJqDWrtJI7vY7c79qVUWAL0QJrljhDSOG+iNEsT/q6mHJH1hKaLIv2Pn5
+	gWp/qMpKiVEw36+gmKzc8gyKBSEikfDw21InsYhg8yz1jOUGsI9LYSuVGPwsrAZo
+	F2rVGaDv/bx25ynF4YXO6cOXzTnU98KZWEg==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg5xb965b-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:08:30 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b5c5797c3eso521449a91.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:08:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796969307; x=1797574107; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=z9ztMlqJ2gFrmclOJhU1k81U7hm/rXgL3BUwb+6yhsQ=;
-        b=deEWVzG/dIh93FsVT58r08EwSsPj2nsODb67S+L3so81fnggP10yPgPicJC+lbqOhb
-         YUkZPnBdVGgIFJ+ybZJbLjFPmE8a9qkZO706xR5iuV5lhlfW+idVq5KFqTW5YLuUaa7d
-         DHz/Zf/yWaFO9LxOloVa64Xv/R8VOulrzngLAV0SuWFywd14+bbfhIELrma8W4ejBR7y
-         6pml5ALej7i3tK+yKZjanW6yA/4yCA9u45S79NIhfpCwXr8rxtKZVOxH/f1IRL48+dy1
-         DBOJMI6noexzQOjBtIHrtIfV73cTHePruCqqxCnPv3bxpPOAZ4l9dZrFw3GS/sX3xrsh
-         1T7g==
+        d=oss.qualcomm.com; s=google; t=1796969310; x=1797574110; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ejVM4wkSwSmCWVGbFrCGYBrrcNbpKsTNIM0YcEzbq1o=;
+        b=M0EWgJrw5KyC8euZEcTjt96JPOtD4eYdHnaj6D/pE9HsZz7J+flj9MFb12nzFc5M7j
+         L4sFiiLo8jmGQ8Eh3i7DB9bq90tO+cgDd/J25o7bGlQiudgtmjmR70J9f8WCgZxIeHr8
+         4/nlbh9bsy/iO8Vc5JvlaHw9eZgPDIJe1dgmvyZPmKKLwzrQmuiPLsqKfJ0jENrsEY6S
+         uRO9ZF4wu9SToTLPTTTnDXPZxojkbtSK2xYexmDCqV5JMksydJK7CPJVJ/0b1dIHkkEr
+         aKV2klDBxBgws1V288GzmkVrvBNT5Hy2EppVY7y3a3Ohck4CGbzmsWOwptDvpxo6HiOk
+         Jsjg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796969307; x=1797574107;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=z9ztMlqJ2gFrmclOJhU1k81U7hm/rXgL3BUwb+6yhsQ=;
-        b=UDYbGhSz1RO6/bD049yuVj9Aw0gnNiUmtc7Lwc0M4FijQl9AmfCg92tPDY3sxsRjXJ
-         +GhqNHZVBcEiDE1BECPRnz+GJTtJTlZxjte0e6oYTpVIOMVYQdcmwUCeWrGBTPO5RA50
-         JEKR3G/PxO7ECTWHWEsgaNVdjtf/HcsJqIJ1jAaPoszA6oYy1paAaDCgfv826xHZE592
-         eNPJmGlYupjqgRFEfO62WQc3KLnB+8+s2jjBorNnAj7A6c8ckUcENXlZi+5mvEpl2ZvQ
-         XrfDGWDkRClynaueK1Q15OxrdFVa+o21uPBX85mWnVzXX0vdmXDP6e7QkkG7JUw5v1AD
-         mq0A==
-X-Forwarded-Encrypted: i=1; AL+hErGkb2XBSrRsDf/v8zaTd3HfG3QxJp8hIxaGTo3khqqaemVeY8yNoe+3ILExyyiOO7Grx3bc515SY190jTA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGpbGjtnGJOCkICA2gOPOyBC2C0YAOTnwGYNp+OwMOwIKpSR5mL
-	KaUGlhkyCICg/rbUWtmbxZbK73DuhZsQqYJezaFuKG4nqmyrI27RQxMg
-X-Gm-Gg: AZFdTZftNCc5J2d5/VUp+i4no5YyCD6SqaFug4HfKlzNCMYKyr0Tm/lt+0ZWZzQayQK
-	3Zgc9xvV2zLe2wN8CS2b5aZ2hG/td1N1A7A4IhOVSAr/djS86p3YMzcUjslU/Ml2aozIC52RSyk
-	jHjlXkvIoNaKz2GtohgBjq9qcBVmbIrDkVqcr5FbUKM1krePw50VQjECVdTqhogbXqvQIgCI5UI
-	rEJJ2EidPA7eg8e1tTaI4bllXRPhbHJ6gHHnTVM+VACe8rSKY+qbH5AMSK1pRMGeNKNiInLuLyL
-	tNodppgxpr6TGS/voMagnFpYbNoB6Iv2yJfMUuoGlr0YYL6pZA9Proq8/t2rEz5cLidf65U9n3d
-	gL321EmdbuFoA7bRxzbWR2Kj7lDhpnLvpsfoL6QHKDuFgtpQvII+MChtw8AOQCZ9FEdlOrrHWLO
-	bCDHCqnKaWsxou/Ny30pglf4K/SNKZ8x8ji4BDgn4Is9HGlPrhQKscKrbEe6r1Lc3YeFTbMAcbc
-	MVCqIU7HRmKHoL1rreZC1rbs6ss4uJSqG00w6IHwVY1D4hdsnkJRaSuG1w0MCliVNLeBRSlEzO8
-	N73Ee6x7jiP7cLUZq6KyZz3lWbQlbCumWnLBICmrWnms5vzjNt5FjK1hZzZGtLpd+GklgdAnP1Q
-	VZA==
-X-Received: by 2002:a17:903:3c6b:b0:2f0:340d:ddb1 with SMTP id d9443c01a7336-2f47b8f1139mr18048405ad.13.1796969306783;
-        Thu, 10 Dec 2026 22:08:26 -0800 (PST)
-Received: from debian.ari ([47.30.31.111])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d976640sm8705945ad.18.2026.12.10.22.08.21
+        d=1e100.net; s=20260707; t=1796969310; x=1797574110;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ejVM4wkSwSmCWVGbFrCGYBrrcNbpKsTNIM0YcEzbq1o=;
+        b=gtVjdd5fZUXaFH/SdG8CH1o5DkOWNOqVj7KIQbgCk7dqBl4TnDpnOyaz3vtTUUjhP+
+         rXOjikQVw2VldB7UkOJc+yxtNANK+KmPZSrs77qur/jos7odX1qW6ng+EPxeKF0pnqYK
+         WstRUlDG+CZlQRSair+Zo+j3mLc/Hiy4MSAltxcb0nAs0Vq99ARsc5pSvUJrQg/ka4fG
+         9GDvgsVI5Thsrvvg5IsWhVXk14SiVFKR631KbpVtKqbgBD/4lhMG4zsAeZqR1sWwt8Av
+         gbd7oS1fx4SROuFHi8dhT8Vwx/d+fzsKQwt20eP2OoQsyn6CX0jJYbcO5RIm1ZpGpvr9
+         CyNw==
+X-Forwarded-Encrypted: i=1; AL+hErGFmfvZGBLDhBFIudDSJ8uk6Fv4ZANjxYUPBAVJPdAVj6nhyZQkC+0x0a+CRXXycI7kyMidLQ5rVeCFGpw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG/2zRottxDMYCMvLJDcADn++DQU+VPBpGyclkFr3MreefbKKVR
+	+6okO10ZQAkaMAZOrMcCRaGZOQmwSNsJC9wxGFnK0BVsX+pRVVh/xnirYMZ50raEgWsEUuEKP1C
+	yUDeHE7sZpDNzeShOpX9mj/Hb37zKRBuW/wxxmDfhbMKIIj5siDVsL+9pOyaDdJ9h6LI=
+X-Gm-Gg: AZFdTZeuH0N8u/UPdFwyURkzXIUG4dcFXxQeICqXdq82HhKToFJWNesFRNWfHyaMG7m
+	B4Pa7THTzvZbzsWFkUAOqXrntFuNNoYT64NmQ1958X3g+1B2huYg5i1QxIjqPcpsAnFzh3aIVLz
+	zCdzkajoSPDD2WkLxz3RTYICjPicMnHQeH580vhOlVP5BUH2+YXk3wsE0uVfuEHR/I/M7y3PNPQ
+	j5KjHDCCw/kfoKlEGetVr/qWj0rYZpeWvxf19NJQXvzSyoKzNysaNaoFPdO+d/+TMiwNUa5maaB
+	xYPPA016efoEnKH/INeLIgdqAzQHG+/+ynAE9M1n+rWwz5gDAwWEyJdnoio2/+GTwN6KW8MBLYV
+	NpBZJRtrXPhMb7LBeW0NKuP6H/4XzTIpD9ZSUug2QQAbRf2j6hxq2snQNnS9r6TRy02Rpb1oa7C
+	YGRZs=
+X-Received: by 2002:a17:90a:d003:b0:3ac:4e18:237c with SMTP id 98e67ed59e1d1-3b8ba01cef2mr1281606a91.0.1796969310191;
+        Thu, 10 Dec 2026 22:08:30 -0800 (PST)
+X-Received: by 2002:a17:90a:d003:b0:3ac:4e18:237c with SMTP id 98e67ed59e1d1-3b8ba01cef2mr1281582a91.0.1796969309710;
+        Thu, 10 Dec 2026 22:08:29 -0800 (PST)
+Received: from hu-taparana-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf343cfesm1626117a91.3.2026.12.10.22.08.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 22:08:26 -0800 (PST)
-From: Archit Anant <architanant5@gmail.com>
-To: jic23@kernel.org
-Cc: dlechner@baylibre.com,
-	andy@kernel.org,
-	nuno.sa@analog.com,
-	u.kleine-koenig@baylibre.com,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	joshua.crofts1@gmail.com,
-	Archit Anant <architanant5@gmail.com>
-Subject: [PATCH v7 11/11] iio: adc: ti-ads1015: Replace custom shift macros with FIELD_PREP/GET
-Date: Fri, 11 Dec 2026 11:37:15 +0530
-Message-Id: <20261211060715.22557-12-architanant5@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261211060715.22557-1-architanant5@gmail.com>
-References: <20261211060715.22557-1-architanant5@gmail.com>
+        Thu, 10 Dec 2026 22:08:29 -0800 (PST)
+From: Tapas Rana <tapas.rana@oss.qualcomm.com>
+To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Abel Vesa <abelvesa@kernel.org>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+        linux-kernel@vger.kernel.org, Tapas Rana <tapas.rana@oss.qualcomm.com>
+Subject: [PATCH] phy: qcom: qmp-combo: tune glymur USB3 PLL bias and PCS power state
+Date: Fri, 11 Dec 2026 11:38:24 +0530
+Message-ID: <20261211060824.538995-1-tapas.rana@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,195 +123,76 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: iT_F7sa9NBFiOyzfL_dnSXgXKmeNUfO3
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAyNCBTYWx0ZWRfX+npT9q3yF+lw
+ yelA7lRZRYLZMWlndKyejRlJtxgANsblR7p2j6VnP06ZqExQlZTzmjDvmIlf/TMCmDR03WtZ05/
+ lP5DLGh/BMWVKuGcY5koHhE54LgtgOAULiIBYhXoVw/uhfbS+92a6EVhiBug7QvUf4+sJ1EaBnP
+ Eb6rZtehWmG4f1fwF8kIAsfcfZwkWh5i0u/qg6tygfCXeP1A/Uo1NRIFJG/dOqN73duaRODbCsI
+ huOSEEN8hNzVo05MAQ+ylajE8mM18jgkyns5PEJwQNIvJphhjwZhwHi3ljsqnhsK0Zsu66+6hmo
+ gVEeZB8pGt+9YW3UaCIEzR5LIJPUjTPP+69eC3U1Az4t1XkyuY6fom3fJiMTdcqbY0fjdbUk4VS
+ 0QRqFE1xBp17TA5XrfY+xEvVc8Og3tYCAHjp72GDDdtnwTyPqcUlqZM2ooceDgAmW6FWfoEPcoX
+ eQst6VXJNCDL9ZKMIvw==
+X-Proofpoint-GUID: iT_F7sa9NBFiOyzfL_dnSXgXKmeNUfO3
+X-Authority-Analysis: v=2.4 cv=LLPz05W9 c=1 sm=1 tr=0 ts=6b1b935e cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
+ a=Y6yTTiLKD-yg5Fc4XskA:9 a=uKXjsCUrEbL0IQVhDsJ9:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAyNCBTYWx0ZWRfXzAKRHCVa/73n
+ b9opbeqJvQJG0liUVB+gSXeAj8BM4pxoQ8eKzZ+ppHVxnPgCWhIMbL0Gb3GCoBvvzSaonbpcC68
+ gwcBdOyFr+UKBD0UCTWcxRE/nmBaFyU=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_02,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 lowpriorityscore=0 adultscore=0 malwarescore=0 suspectscore=0
+ priorityscore=1501 phishscore=0 impostorscore=0 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110024
 
-The driver currently uses custom _SHIFT macros and manual bitwise
-operations to read and write to the configuration register.
+Two registers in the glymur USB3/DP combo PHY init tables are left at
+their power-on-reset (POR) values, which differ from the characterized
+targets. Program both so the PHY runs at its validated operating point.
 
-Modernize the bitwise logic by replacing all manual shifts with the
-standard FIELD_PREP() and FIELD_GET() macros from <linux/bitfield.h>.
-This improves readability and prevents potential bitwise errors.
+QSERDES_V8_USB43_COM_CMN_IETRIM sets the PLL IE-branch bias-current
+trim. POR is 0x20; the characterized trim is 0x0a. At POR the
+charge-pump/VCO bias runs well above target, shifting Kvco and
+charge-pump balance off the characterized point and degrading PLL lock
+margin and jitter across PVT corners.
 
-Remove the now-unused _SHIFT macros from the top of the file.
+QPHY_V8_PCS_USB_POWER_STATE_CONFIG2 POR is 0x0d; the target 0x3d also
+sets G12S1_EN_VREG_USE and G3S2_EN_VREG_USE, sourcing lane bias from the
+shared lane LDO in the G12S1 and G3S2 low-power sub-states (P1/P2)
+instead of the always-on analog supplies. Without them the PHY forgoes
+the lane-LDO power optimization and loses the margin downstream blocks
+expect in those sub-states.
 
-Suggested-by: Jonathan Cameron <jic23@kernel.org>
-Signed-off-by: Archit Anant <architanant5@gmail.com>
+Fixes: 5b289913959b ("phy: qualcomm: qmp-combo: Update QMP PHY with Glymur settings")
+Signed-off-by: Tapas Rana <tapas.rana@oss.qualcomm.com>
 ---
- drivers/iio/adc/ti-ads1015.c | 67 +++++++++++++++++++-----------------
- 1 file changed, 35 insertions(+), 32 deletions(-)
+ drivers/phy/qualcomm/phy-qcom-qmp-combo.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/iio/adc/ti-ads1015.c b/drivers/iio/adc/ti-ads1015.c
-index fd9897d81da10..6534d280518c8 100644
---- a/drivers/iio/adc/ti-ads1015.c
-+++ b/drivers/iio/adc/ti-ads1015.c
-@@ -11,6 +11,7 @@
-  *	* 0x4B - ADDR connected to SCL
-  */
+diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
+index 813a0955c591..cc30036e33e5 100644
+--- a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
++++ b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
+@@ -386,6 +386,7 @@ static const struct qmp_phy_init_tbl glymur_usb43dp_serdes_tbl[] = {
+ 	QMP_PHY_INIT_CFG(QSERDES_V8_USB43_COM_SYSCLK_BUF_ENABLE, 0x0a),
+ 	QMP_PHY_INIT_CFG(QSERDES_V8_USB43_COM_PLL_IVCO, 0x0f),
+ 	QMP_PHY_INIT_CFG(QSERDES_V8_USB43_COM_PLL_IVCO_MODE1, 0x0f),
++	QMP_PHY_INIT_CFG(QSERDES_V8_USB43_COM_CMN_IETRIM, 0x0a),
+ 	QMP_PHY_INIT_CFG(QSERDES_V8_USB43_COM_SYSCLK_EN_SEL, 0x1a),
+ 	QMP_PHY_INIT_CFG(QSERDES_V8_USB43_COM_LOCK_CMP_EN, 0x04),
+ 	QMP_PHY_INIT_CFG(QSERDES_V8_USB43_COM_LOCK_CMP_CFG, 0x04),
+@@ -430,6 +431,7 @@ static const struct qmp_phy_init_tbl glymur_usb43dp_pcs_tbl[] = {
+ static const struct qmp_phy_init_tbl glymur_usb43dp_pcs_usb_tbl[] = {
+ 	QMP_PHY_INIT_CFG(QPHY_V8_PCS_USB_LFPS_DET_HIGH_COUNT_VAL, 0xf8),
+ 	QMP_PHY_INIT_CFG(QPHY_V8_PCS_USB_RXEQTRAINING_DFE_TIME_S2, 0x07),
++	QMP_PHY_INIT_CFG(QPHY_V8_PCS_USB_POWER_STATE_CONFIG2, 0x3d),
+ };
  
-+#include <linux/bitfield.h>
- #include <linux/cleanup.h>
- #include <linux/delay.h>
- #include <linux/i2c.h>
-@@ -38,15 +39,6 @@
- #define ADS1015_LO_THRESH_REG	0x02
- #define ADS1015_HI_THRESH_REG	0x03
- 
--#define ADS1015_CFG_COMP_QUE_SHIFT	0
--#define ADS1015_CFG_COMP_LAT_SHIFT	2
--#define ADS1015_CFG_COMP_POL_SHIFT	3
--#define ADS1015_CFG_COMP_MODE_SHIFT	4
--#define ADS1015_CFG_DR_SHIFT	5
--#define ADS1015_CFG_MOD_SHIFT	8
--#define ADS1015_CFG_PGA_SHIFT	9
--#define ADS1015_CFG_MUX_SHIFT	12
--
- #define ADS1015_CFG_COMP_QUE_MASK	GENMASK(1, 0)
- #define ADS1015_CFG_COMP_LAT_MASK	BIT(2)
- #define ADS1015_CFG_COMP_POL_MASK	BIT(3)
-@@ -384,15 +376,16 @@ int ads1015_get_adc_result(struct ads1015_data *data, int chan, int *val)
- 	dr = data->channel_data[chan].data_rate;
- 	mask = ADS1015_CFG_MUX_MASK | ADS1015_CFG_PGA_MASK |
- 		ADS1015_CFG_DR_MASK;
--	cfg = chan << ADS1015_CFG_MUX_SHIFT | pga << ADS1015_CFG_PGA_SHIFT |
--		dr << ADS1015_CFG_DR_SHIFT;
-+	cfg = FIELD_PREP(ADS1015_CFG_MUX_MASK, chan) |
-+	      FIELD_PREP(ADS1015_CFG_PGA_MASK, pga) |
-+	      FIELD_PREP(ADS1015_CFG_DR_MASK, dr);
- 
- 	if (ads1015_event_channel_enabled(data)) {
- 		mask |= ADS1015_CFG_COMP_QUE_MASK | ADS1015_CFG_COMP_MODE_MASK;
--		cfg |= data->thresh_data[chan].comp_queue <<
--				ADS1015_CFG_COMP_QUE_SHIFT |
--			data->comp_mode <<
--				ADS1015_CFG_COMP_MODE_SHIFT;
-+		cfg |= FIELD_PREP(ADS1015_CFG_COMP_QUE_MASK,
-+				  data->thresh_data[chan].comp_queue) |
-+		       FIELD_PREP(ADS1015_CFG_COMP_MODE_MASK,
-+				  data->comp_mode);
- 	}
- 
- 	cfg = (old & ~mask) | (cfg & mask);
-@@ -403,7 +396,7 @@ int ads1015_get_adc_result(struct ads1015_data *data, int chan, int *val)
- 		data->conv_invalid = true;
- 	}
- 	if (data->conv_invalid) {
--		dr_old = (old & ADS1015_CFG_DR_MASK) >> ADS1015_CFG_DR_SHIFT;
-+		dr_old = FIELD_GET(ADS1015_CFG_DR_MASK, old);
- 		conv_time = DIV_ROUND_UP(USEC_PER_SEC, data_rate[dr_old]);
- 		conv_time += DIV_ROUND_UP(USEC_PER_SEC, data_rate[dr]);
- 		conv_time += conv_time / 10; /* 10% internal clock inaccuracy */
-@@ -730,7 +723,9 @@ static int ads1015_enable_event_config(struct ads1015_data *data,
- static int ads1015_disable_event_config(struct ads1015_data *data,
- 	const struct iio_chan_spec *chan, int comp_mode)
- {
--	struct device *dev = regmap_get_device(data->regmap);
-+	struct regmap *map = data->regmap;
-+	struct device *dev = regmap_get_device(map);
-+	unsigned int val;
- 	int ret;
- 
- 	if (!ads1015_event_channel_enabled(data))
-@@ -743,10 +738,9 @@ static int ads1015_disable_event_config(struct ads1015_data *data,
- 			comp_mode == ADS1015_CFG_COMP_MODE_WINDOW)
- 		return 0;
- 
--	ret = regmap_update_bits(data->regmap, ADS1015_CFG_REG,
--				ADS1015_CFG_COMP_QUE_MASK,
--				ADS1015_CFG_COMP_DISABLE <<
--					ADS1015_CFG_COMP_QUE_SHIFT);
-+	val = FIELD_PREP(ADS1015_CFG_COMP_QUE_MASK, ADS1015_CFG_COMP_DISABLE);
-+	ret = regmap_update_bits(map, ADS1015_CFG_REG,
-+				 ADS1015_CFG_COMP_QUE_MASK, val);
- 	if (ret)
- 		return ret;
- 
-@@ -933,10 +927,12 @@ static void ads1015_power_down(void *p)
- {
- 	struct ads1015_data *data = p;
- 	struct regmap *map = data->regmap;
-+	unsigned int val;
- 	int ret;
- 
--	ret = regmap_update_bits(map, ADS1015_CFG_REG, ADS1015_CFG_MOD_MASK,
--				 ADS1015_SINGLESHOT << ADS1015_CFG_MOD_SHIFT);
-+	val = FIELD_PREP(ADS1015_CFG_MOD_MASK, ADS1015_SINGLESHOT);
-+	ret = regmap_update_bits(map, ADS1015_CFG_REG,
-+				 ADS1015_CFG_MOD_MASK, val);
- 	if (ret)
- 		dev_warn(regmap_get_device(map),
- 			 "Failed to power down (%pe)\n", ERR_PTR(ret));
-@@ -948,6 +944,7 @@ static int ads1015_probe(struct i2c_client *client)
- 	struct device *dev = &client->dev;
- 	struct iio_dev *indio_dev;
- 	struct ads1015_data *data;
-+	unsigned int cfg_mode;
- 	struct regmap *map;
- 	int ret;
- 	int i;
-@@ -1018,19 +1015,20 @@ static int ads1015_probe(struct i2c_client *client)
- 		unsigned int cfg_comp_mask = ADS1015_CFG_COMP_QUE_MASK |
- 			ADS1015_CFG_COMP_LAT_MASK | ADS1015_CFG_COMP_POL_MASK;
- 		unsigned int cfg_comp =
--			ADS1015_CFG_COMP_DISABLE << ADS1015_CFG_COMP_QUE_SHIFT |
--			1 << ADS1015_CFG_COMP_LAT_SHIFT;
-+			FIELD_PREP(ADS1015_CFG_COMP_QUE_MASK,
-+				   ADS1015_CFG_COMP_DISABLE) |
-+			FIELD_PREP(ADS1015_CFG_COMP_LAT_MASK, 1);
- 
- 		switch (irq_trig) {
- 		case IRQF_TRIGGER_FALLING:
- 		case IRQF_TRIGGER_LOW:
--			cfg_comp |= ADS1015_CFG_COMP_POL_LOW <<
--					ADS1015_CFG_COMP_POL_SHIFT;
-+			cfg_comp |= FIELD_PREP(ADS1015_CFG_COMP_POL_MASK,
-+					       ADS1015_CFG_COMP_POL_LOW);
- 			break;
- 		case IRQF_TRIGGER_HIGH:
- 		case IRQF_TRIGGER_RISING:
--			cfg_comp |= ADS1015_CFG_COMP_POL_HIGH <<
--					ADS1015_CFG_COMP_POL_SHIFT;
-+			cfg_comp |= FIELD_PREP(ADS1015_CFG_COMP_POL_MASK,
-+					       ADS1015_CFG_COMP_POL_HIGH);
- 			break;
- 		default:
- 			return -EINVAL;
-@@ -1049,8 +1047,9 @@ static int ads1015_probe(struct i2c_client *client)
- 			return ret;
- 	}
- 
-+	cfg_mode = FIELD_PREP(ADS1015_CFG_MOD_MASK, ADS1015_CONTINUOUS);
- 	ret = regmap_update_bits(map, ADS1015_CFG_REG, ADS1015_CFG_MOD_MASK,
--				 ADS1015_CONTINUOUS << ADS1015_CFG_MOD_SHIFT);
-+				 cfg_mode);
- 	if (ret)
- 		return ret;
- 
-@@ -1074,9 +1073,11 @@ static int ads1015_runtime_suspend(struct device *dev)
- 	struct iio_dev *indio_dev = i2c_get_clientdata(to_i2c_client(dev));
- 	struct ads1015_data *data = iio_priv(indio_dev);
- 	struct regmap *map = data->regmap;
-+	unsigned int val;
- 
-+	val = FIELD_PREP(ADS1015_CFG_MOD_MASK, ADS1015_SINGLESHOT);
- 	return regmap_update_bits(map, ADS1015_CFG_REG, ADS1015_CFG_MOD_MASK,
--				  ADS1015_SINGLESHOT << ADS1015_CFG_MOD_SHIFT);
-+				  val);
- }
- 
- static int ads1015_runtime_resume(struct device *dev)
-@@ -1084,10 +1085,12 @@ static int ads1015_runtime_resume(struct device *dev)
- 	struct iio_dev *indio_dev = i2c_get_clientdata(to_i2c_client(dev));
- 	struct ads1015_data *data = iio_priv(indio_dev);
- 	struct regmap *map = data->regmap;
-+	unsigned int val;
- 	int ret;
- 
-+	val = FIELD_PREP(ADS1015_CFG_MOD_MASK, ADS1015_CONTINUOUS);
- 	ret = regmap_update_bits(map, ADS1015_CFG_REG, ADS1015_CFG_MOD_MASK,
--				 ADS1015_CONTINUOUS << ADS1015_CFG_MOD_SHIFT);
-+				 val);
- 	if (!ret)
- 		data->conv_invalid = true;
- 
+ static const struct qmp_phy_init_tbl glymur_usb43dp_lalb_tbl[] = {
 -- 
-2.39.5
+2.43.0
 
