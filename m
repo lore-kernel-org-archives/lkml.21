@@ -1,161 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.126
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796974067;
-	b=J3/clr7G9itfJRQbRbCTsIQSVlurnxecfEIRUjsi5dz/J8NBVFvAesS/B1Bf7HBRDVvW
-	 Q2/cYF2TN0pXCTRrCFjON9jnlx69t0FH5gk7IBSU99nx3nAt4idyaRqYbZwVp+sUo+tSX
-	 kmFzWYOb7eqPUfGK74G2g+jU4Ui5BV4oCPnrqXgJTMXnCMSXHjD3aZNhzghk4XiHq9CEn
-	 PJ3Nxn0Q6gc1CsIk3Ji1+uI12qxQYtKF/73puHxeLL2rSIwMn4k5GuW8WfjIUP1/GmJrY
-	 sCaxDY7ZSpAIz/SFDi4heD+9dooGRNTCwaH62i603t0DUFfHB1TPnyc7STadakU1UCQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796974067;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=+Qt3yRyJ8Z3TcntPeFZJ0TtAvzNRwcyAL4Lg+qeDqyk=;
-	b=z+VsvaHNe03F77QzYkzEdE94IHOoF9K3YYLdEUMYzTM6OsHLEDYwmAJ2CV7ZH2KVmh/3
-	 oYe/PJ3Y1OOR3apULRpBwyd3JQCfRagnRS4nurHNGc6sVfsP1dAQXQyhgdFzyMEnqnI23
-	 KahIiz+ib+pztiYPIlZWOKOgCznJ59Yhum1zqhf+3/lhYXYurr/Vzw0XSwjsQbbhEB8nR
-	 QxisJ3wn2G0wvVjhQszmVP3rlZgut+scCjxgW7zZ9ftTuTRBKoOWU9XCpWkxHIz71vEpR
-	 mfqgJ8mlXI8LubB2Cfp2lXbP00Abp0okZTD+xMpob1uHXZf0CCEN3Wn8KD8jZFNojJg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=gYIeybdN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.126
-Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023126.outbound.protection.outlook.com [52.101.127.126])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796974141;
+	b=OzHyFSUB+RV/h2jT6sPANKB7566tg9tGwS7OGdadqc3rf2oTrCnh/G/9E/ykNOQm/ntu
+	 d13193H7rIXCjTHWx+/D/ATwIhncrl0K7lsMgGnP75CS0METqZ9mcoNdscbRPuBIhXvQu
+	 2x64r/IieiL9iHBo4fkrH4HUzO7WFjF3Yk0aHszUMDuzDLKqo9EJNRt6PTaF4j9tmB+Ye
+	 s5ou5sxI9dkwVpc3HM/i9BZHi/+hE8VmRarBgj/AGQ5+bMWVIAJd/bcilITACzIHmQKhy
+	 LwCM/iv/5flyp5MG7RzcTyjXuHENJC1k2nstGEMsMtJQa1h3WrG2iemNupRlITKZCUw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796974141;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Hb7A1EWIEMxnv8nElWMjZVegoOWWCEnx3AV8AKKk3g8=;
+	b=5DAvdxjBh3UBAzwyynvltpUefXTgy+tvEkAlz02WNR5WzpI6AzEeE6gH6FAN1DGIvG0u
+	 T/mejcJ4MWPgizC4Vv+s2Hk94mdAwyEHYr6oM7W5hZTFVzgK2RpipCTP6CDhbIccidnRl
+	 S6zqNO2Pf7RnU+Pj1oha7kiAmryQ1lcycYTOlVokUG4DxZRbMe1F5dfUpU9XwpI9l15Ut
+	 p0pZLkAM0NrX42OXrk9wrMvqbCVRSBqfgnbNI/6mjpKYjP7SA7Im1Hi7DYrj0csiIaxAB
+	 eq9HZ3Tj1mhdHq+K53o7CWO4p04VT2JPPHO2UDZCL7JUEqtPC3z3gMaOZlgpf/ICJDg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="DIMgg/Hj";
+	arc=none smtp.remote-ip=209.85.215.176
+Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67758606A31A;
-	Fri, 11 Dec 2026 07:27:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67758606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA5FD606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:29:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA5FD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=gYIeybdN
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nglX8t7MJcdOwfw1gwaeO8QCoeXD+oEmZ1Bu4VHgBuMEPPERGrI/mViOav/lFD//gAV8i+RbZoMmHSJLqXpgEm+tepyy/EGzjEd9kHXPa+kQ5WdfOQMcE/sjRgM0gEuySyS6hYpZHxCblwucdEZLnegpmKqPJLj1jb+B6KXB/wwxRxJLW8+o8L6JmjSFdGsDtCSLmDxIENRw59dDf3IWpUfhnJhUmVtvRtfdV9VHtUpQ4e1/m8K2Ie9D2MzXPgmXj3hf0/6KBpheqZcs0obKezQUUIMwztBlj5J9wxZhLFHNANt1Cxtf0GYpVCldba5bZxxtUDeHsVWvqrdzIv7hxQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+Qt3yRyJ8Z3TcntPeFZJ0TtAvzNRwcyAL4Lg+qeDqyk=;
- b=VB77iRNT/G0/b8eLygtr76WRzv9BJmmqh8hLebDs5aZzfcWOM9eCWXozcFSvLslsK77RmEJzgL7qT1Q/SVF7qILW2gTJeQYm2ow5QmYgNWr6abVvrsmVEfIlLQyaaIKj6SX7rQoOSlomZFPtnqh0CbmsDpQqt6mR7emtNP11+aRZP2ul6cVfTrV4b2E7/04KdzSvsYnIQ+D6Au5EqE4EMb33GRHnDGTbLvch2vL616JUZvwJsNYnygyF81LxkeFWqIYx6pYLuuuwq6kz5sc23v5vFG0tAEJov4RZxVa6jJ4I7ajyOQQGM4/tNubQXtBxL3BHMAHMB7mhK6U8MUYQQw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+Qt3yRyJ8Z3TcntPeFZJ0TtAvzNRwcyAL4Lg+qeDqyk=;
- b=gYIeybdN1jk9FUkcZcxgIUdDuj65Mf8cMw1mAOq5BicTjgU9FLkIIq/6hg6JUAIQk9l70y3rijeLEuPrRDR9j6zv+oJNjAchdF71fHBw71Drh/a54LJ1yqgoQZd1rJ8VA1LWvKHFI6j6IoQDolTzlWWXaby64tugxoQ8Zo3TxOpkIwYXrzxwibWz9w3ah+oMYoxBQg7UU0C5/siNdQEN0TcL+QQjgvnp2P+mujl2ae6tvuawD5cA+MrC+svtAgdL1hSzByG/MdPYtuuSGh7tWzkAPpXNwFNBrHOx69jYWI/dZeX+Czo6FxsMaQKYfV3E7q227rmWCfY1RYgI0BOWKQ==
-Received: from KUXPR03MB9689.apcprd03.prod.outlook.com (2603:1096:d10:5b::12)
- by TYSPR03MB7330.apcprd03.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 07:27:43 +0000
-Received: from KUXPR03MB9689.apcprd03.prod.outlook.com
- ([fe80::dd25:455d:8d52:bc12]) by KUXPR03MB9689.apcprd03.prod.outlook.com
- ([fe80::dd25:455d:8d52:bc12%3]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 07:27:42 +0000
-From: Zelong Dong <Zelong.Dong@amlogic.com>
-To: Marc Kleine-Budde <mkl@pengutronix.de>
-CC: Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman
-	<khilman@baylibre.com>, Rob Herring <robh@kernel.org>, Martin Blumenstingl
-	<martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>,
-	Vincent Mailhol <mailhol@kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "linux-amlogic@lists.infradead.org"
-	<linux-amlogic@lists.infradead.org>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "devicetree@vger.kernel.org"
-	<devicetree@vger.kernel.org>, "linux-can@vger.kernel.org"
-	<linux-can@vger.kernel.org>
-Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
-Thread-Topic: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
-Thread-Index:
- AQHdht/DG8QuAGUweEi60Qj00apqZLdTkCSAgAD0egCAAAGGgIAABvWAgAAHlgCAAQAlgIAAjXGAgAFSAAA=
-Date: Fri, 11 Dec 2026 07:27:42 +0000
-Message-ID: <8b53db4f-678d-48c4-8740-6dd627833bbd@amlogic.com>
-References: <20261208064513.857997-1-zelong.dong@amlogic.com>
- <20261208064513.857997-3-zelong.dong@amlogic.com>
- <20261208-masterful-juicy-roadrunner-d840ae-mkl@pengutronix.de>
- <aa11fa0b-6539-4cf7-9449-f731c61e1afc@amlogic.com>
- <20261209-serious-bumblebee-of-competition-f732c9-mkl@pengutronix.de>
- <8bd70600-dd5e-4c01-9753-ef2f7944c0c2@amlogic.com>
- <20261209-courageous-auspicious-hound-9ec504-mkl@pengutronix.de>
- <c1cf4239-3f44-49ff-9e5f-cf21d949820a@amlogic.com>
- <20261210-solemn-benevolent-zebu-ee0538-mkl@pengutronix.de>
-In-Reply-To: <20261210-solemn-benevolent-zebu-ee0538-mkl@pengutronix.de>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-traffictypediagnostic: KUXPR03MB9689:EE_|TYSPR03MB7330:EE_
-x-ms-publictraffictype: Email
-client-request-id: 72e86ba3-0d80-4e4d-a6b2-39bbaa658104
-request-id: b7fa2891-80c1-47e1-9387-08df57583e5c
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|7416014|376014|1800799024|18002099003|22082099003|10067099003|56012099006|261026121527099003|261009223027099003|4143699003|11063799006;
-x-microsoft-antispam-message-info:
- b8gNG/MIwadwkf4x62mzVLTm6vm4EyAKghYgZj71Jxe5WE/7Kd1N+w4w2LxoyCXz7l1RbeneFKhkYccfrqZ+oHZqhT6QnZUpWoi4+SzC+LkJ3cmR/d/hrjyRuagMHd4KOVWoLoYXJ3hOtw8eSsr0y+HK1J+9rtKY7CR0Oxvt+TQqhiEgh7QVmIvYnY3s5rYal14pImbmbFoiHWCSQQrk6SscUE/cuRQlJUaS/SxWkmuOZhpb6LpEOKTi3uV43P+BVGti67xBArouGjRfazNsxhrsSXtVwc/EAhB0u5WB3CUlNfhwcBVAfX59SLwGRNDmHM1KbQ/cJn8DwVUB8h2JqqMWJEkeK4sGVsBT1iMLz2aY7cmzblpUXXOHq7gR1dYG14ntBlzqv3kcSOVFiypFhacl+TbmTBJnxOXTz5iG4lFMc89GcdEMP1w4Rp5lm6x9KZ66zcudlIe6FDX48e+WszewKTHTfda0R/lBnNMQJ2hbwKR0useaO5rriOV/Hf3fMWDZuaMoRNaXYoBIP1D4oZBgh66zsBxr0/CUHIoO9lrWPmiQfnXVGj+Cl+op3JHu5DA8sWD+sHJP+W13gFvNl8+j8ECoXrvvP3CSbQlStbN5zI/QdJe0QpWrf2Pl2VtnuUn1ZK9QQWC5yNV9jFLLn+lh+gt1GBDeq1zIE2JVWAI=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:zh-cn;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(376014)(1800799024)(18002099003)(22082099003)(10067099003)(56012099006)(261026121527099003)(261009223027099003)(4143699003)(11063799006);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?YktVLzFORFA4SmJEb3RSUTg2UEdteGkwdmdJck4zSlZiRDlQcG1qdjdrZmRU?=
- =?utf-8?B?VEYvanpiR3c5aENSU1ZqTFlaZTczMmdqeW05dk8xb1l6RG5MM01FNTIrVDlT?=
- =?utf-8?B?Ty9rbEI0Ym5NUnh2MGRxQWxienBlR2ZSdDZNNWU2aEw2eVVWSUNtZEZBUEs4?=
- =?utf-8?B?UnVMLzBiejBycDE1TGZyc1haeGp4eWxYcFZxUG1KTWVZQndqTE9VUmlIbndR?=
- =?utf-8?B?YktsQlA0Vy9XakxpODJVTTVSY0ZSUk1OTGdyR3Q0NEIxYnBka1M4bnpPRDZm?=
- =?utf-8?B?WUF6eFJrdkg3M1doM3l4bi9ObnJmWTlMVk91MGo2ck1tK0Z4bDhRR1BWVlhh?=
- =?utf-8?B?RmFiOWRCcmtFektnVmJ6RGFaRi9oYW82Q1RhZlFxWjVrR0V3QW4rcGlCMTBk?=
- =?utf-8?B?UzFQQlROM3EvZU4zZXFDczVlYnpmMFJ1K09qcXh2VHZjS0RnL3MvUmhyZDBJ?=
- =?utf-8?B?RDZOYkZ6bFo1NVZKWEF6SmNvMG9TTkphODBVOCsrM0NINkVKOFhzN3FhT1Nj?=
- =?utf-8?B?UENrQnN3WjFBYzZNc1RxOHE5bGc0bjl1QlUzMGxwbkxQb2Q2dVlLeFYzbHZD?=
- =?utf-8?B?ZEtwdmtYRnF0dHQ2YWk0MXk4anFhampld2ZlK01TRXc3MERjMGE1dmdBY3kv?=
- =?utf-8?B?ZHRqRU1ZR0NyY2VKcE8yQ1J1VzBpdlo0eGZJTjZrLzZhN1RjT3MreXNRYlNx?=
- =?utf-8?B?SzJ1eTVHeHg5VFFLcEU5dEdjZkxlcjh2N0VmRkF0TS9aMGpEcUZieFIwZlRv?=
- =?utf-8?B?N0dvYWFISGpUMy9LeUd2Z3ZYcUVaNU5Fc3lRQ3phd2Z2SkUyNW9FSDU2eVZT?=
- =?utf-8?B?OWJsN1o1d0p6SWlsQ1ZWa0E0NE1KSkVoaFFPaHl3UW4xaWNWMDllZVhwWjRN?=
- =?utf-8?B?bFNqaDJqYzY5STBDajl3bDc3RlFiN2drTnN3R09IUmE1enU5U2oxQTRGNEdF?=
- =?utf-8?B?TWJvSmFOV3g4NUR3dStHaVNTU21iWkM5czJJTzN4UGZIelZFUTd2VnlKSUhY?=
- =?utf-8?B?MjRBa081cWNOcHFEblRzOWxQak16VlJ0ZTRvdlduNjFOZUNYWGZDYkdJNUlU?=
- =?utf-8?B?RmJLZW9xUFBiQkpPd1Y4Zk9qSFliR29BOWswbmlCQjhkNlRxOE90OXpVZEVT?=
- =?utf-8?B?S2Z6VExHSEZjdE9keHpCWmdXWDY2QW9iV3pFWkJqZUNXSTNPT1YxV013d1Iv?=
- =?utf-8?B?YXErQjNsd1dRMmVnQnNhN2YxVFB5TEQ2TWs0RzZvZVhPZlFaeVFKOHNFYWgy?=
- =?utf-8?B?WitvLy8rYU9GUEhDckw3V2VhZ05tVmgwbE11R3BLOGpNSngzZ3M3RXZuTTAw?=
- =?utf-8?B?SExHeDRWbi9nc09BYWVXTGFQNDBaNTc0TU04ei9ab2t4bzZtZE03RGtVbk84?=
- =?utf-8?B?QzgyMHpvN1lTcnFiYkFqaUswclMvMXZBWnZmMEFwRlJkVGFpRWZncnZLM0dG?=
- =?utf-8?B?ZERKeXdoUGtOMmF5ejNmV0tHSUZoL0E0ekJ0NVB2SHVVQ1M0YW1mNklPa1JZ?=
- =?utf-8?B?YnF0VEk1eU9hZStIdmJiWHhYeG9Wd2VUTFhkaXl1S1o4MlRGa0NlR2kxWkhu?=
- =?utf-8?B?QVlMRlZ4b0cxVnBWRGRDREkwK29NQlNGbW1yWTJwQ3ZCZmpORnNqN2twN2NQ?=
- =?utf-8?B?bTc4MEJRN2pJb3UxUTJYZXMzQ1BKNGQ1NDIzL2dEVnBXY1hvTGhkbDZCcUNZ?=
- =?utf-8?B?UkptM1p3ZGVPdDBTVGZVS2hSZ2F5SFpRVDduRHE5Y2RMalpXbUFFM0l5VTZC?=
- =?utf-8?B?ZnRjYUphV0kzNkpLMEZQWHNNcEpDVVBBbFp4TmJ2NU4xckVYaTRaTXJwQTBY?=
- =?utf-8?B?TlFZbStRRDd6bGNkejhGNDN5MTFITk9OQUs4MnNIaVluYVZSS1NCbmprZjcv?=
- =?utf-8?B?QWZBNDlqYUorQXJHSiswd3BlbFQ3VmoweUl2NWdzc1dQY0dQNTlMYkhMSWc3?=
- =?utf-8?B?WTkrK1N5S1lta2RsTHFaRkFueS8rTjdLekQwVm5NZDNrNzhnUW8ybk5YeCto?=
- =?utf-8?B?ZGVMZFZjVHZIWEw2UmlFUm1Ia1ZaWXR3RjVUdlpKY2dySmtVTnM4T0xjYlIv?=
- =?utf-8?B?dmhxUkR3eW8yTzFmdXBLZndER0tvaWZSRlpFRVFjSTRnV1IrQWlZWkpyaVA2?=
- =?utf-8?B?K1B5YUdPb2g1RCtVWUdJQUlYTnV5TURTNWJvQnpBbDFESGR4amtwaHpBN1Br?=
- =?utf-8?B?UHBYWlQzZU9HTllNNU5DWXdWdTdDRzdLaHEyOXFodE9ZYXNQaHM3NEdoK0Nz?=
- =?utf-8?B?TUx6VDRGZk5FRllmbHNSOE1iV1Ftb0RObmkvNXJNcStGbTgwbytKM3dDRC9H?=
- =?utf-8?B?ejJMYVk1bzgzdUlKeFhrY2IxbkRoMDNhRGhxa1BXMWRDandMbnhMUT09?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <A6B06C5CFD1B304CA47A1586416B65D4@apcprd03.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DIMgg/Hj
+Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce19c50af01so39958a12.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:29:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796974140; x=1797578940; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Hb7A1EWIEMxnv8nElWMjZVegoOWWCEnx3AV8AKKk3g8=;
+        b=DIMgg/Hjz9sLA6+Km6wnihLKMabpsJBG1sHSmCgM6vkZIrSD24YnE370TK6AGe7nrH
+         ny2Id9gvcq3ZATKRapnGHpwxIDfdxKbWoX1xgwMNYi+RDSEl3tZDlo628teoESXDNy/u
+         lQBx9/IRxoNFjCPx1sm28XhM5EnCuUPshhfQXPmiuTgaWWiVtroIkK74rR4L+KxhNgBi
+         aYShKpcaDk7lJgEnAAvWcpDG7VgqJ9clhd3rB+dumr8MfOrMvSMkMqoSbUIBkz8wQIoA
+         xJyQSxawt79Nx5MVy7jd9aql4uwE1ESIoweQ+5rRRECnWcdJEupDIjV/pPRoaJrx9XKM
+         IDDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796974140; x=1797578940;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Hb7A1EWIEMxnv8nElWMjZVegoOWWCEnx3AV8AKKk3g8=;
+        b=bqYmLJoKELyvffdo2lKdAa6nwNa1X3FfgmzcwooPUoC0GYp06QJo6M3QCt6cpyZSkb
+         lTPRMeQ+wxl2E1cXZPiR9eCq/ukgG0QYXsypXNiUvV/pjfkAGvyV/LptIQiXRUk2N8vQ
+         iHWW0XdgsnwYQvv9h5YUHswhmCz2jkAyLHKAh25X+C/jVTVAAtRzC79LexmqW7CZE7K8
+         fiM5Nr6b53GM6hlJmIoQTKePBDCR1m0LTLIReJgEpe3Wi3REB5axCYtifnM/kxqutLsy
+         VtM9PFVDg53hLNABbc7M4hFuzHauRaWUGsOZ7a8PHG8lR1CgB385vdaRXEeliDzOwKfM
+         9Oxg==
+X-Forwarded-Encrypted: i=1; AL+hErF+cSA3UbwIvNaIo+0lqPSS6g4kddnfA/BX+Z60biQPgshIZqHobw3t/WSlqTqKQiHjd0WD2BomvU3sSNQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8LhwEX4N5b5KfXzQrhM9euW+5DkqUczQjIezZHWgawPVZmLsRV
+	v15qc4BL4eWM9Wc2AcdKH15CS6dJggGs20QrAVI8eFGfcMapme65tk80
+X-Gm-Gg: AZFdTZcNc+drvL/1TNJ891PammTh0HvXpuXlAjkWAuef0dDXSOi97V/OezfddVKRR/M
+	igxFEYyDU14C2YOUyCvkiwzXj3a/XlPjjpMbhQ5CRkdqiWlWjii+Y2SUlTY4Dzno8B76qCSI+6A
+	ZlbYglWbxZt65Y4Yhz/UV8NB45H5GOOj/T2IWhDD5xf/kNPDAxbguUOTfdBzXqHFHzYXOBQizva
+	Bd1ldygUDZGWjOcW71BmDVsT76YNaXJ0pq5mH9AQGn6f/+SpAbM7bdh+iuXIOfuRBhTKRWJwZrg
+	3jGNVkLXvXnRmULjb7FBstxN4w/EFMf8nN+AmljRh4tBcYnVtd6XG3h4Kh+lNVxmUyN50rlKvbX
+	bBo8c2L6H2wuj4l5oH0jvjugIHLKCfy7IQEIqdGI9WK1uubesG0Olkx4x5uezF/9ApPPJnENqP0
+	13Zhaz8oPQRb7coCnjmtxqWHuByxikWljwNv7w00a/kLb8fF1MqSRBhkaJWhzqxsHoJP36cGcab
+	nNSK+pq6TArhIe2nRaFcf452DMcNqDyX83WX2RSOxAYAJzCH/+3U6jHj0ijQLiifjdwSmSIADOI
+	urwl2+fF/r1ThGA0GX2gwSzRj4+BsN6OA3qKSRe6qmrF6w==
+X-Received: by 2002:a05:6a21:6116:b0:408:d8f0:5424 with SMTP id adf61e73a8af0-41f330b48d2mr1993491637.68.1796974140143;
+        Thu, 10 Dec 2026 23:29:00 -0800 (PST)
+Received: from osman.mioffice.cn ([43.224.245.178])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce196b00706sm821786a12.30.2026.12.10.23.28.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 23:28:59 -0800 (PST)
+From: Zhan Xusheng <zhanxusheng1024@gmail.com>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: liubaolin12138@163.com,
+	ernest.borowski.git@proton.me,
+	ntfs@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	zhanxusheng@xiaomi.com
+Subject: [PATCH v6] ntfs: zero up to a page that a shared mapping makes writable
+Date: Fri, 11 Dec 2026 15:28:53 +0800
+Message-ID: <20261211072853.1659836-1-zhanxusheng1024@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -165,38 +99,264 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: KUXPR03MB9689.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b7fa2891-80c1-47e1-9387-08df57583e5c
-X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 07:27:42.4539
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: /5egY6TZuewdPSCRcaQOn2F/ZIitj0FS3CzdfLZ+vs3rSaCX6OJjQmIeWI3BSfZ/YJXsw1QTZOqpIavqJWz2XQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYSPR03MB7330
+Content-Transfer-Encoding: 8bit
 
-5ZyoIDIwMjYvMTIvMTAgMTk6MTcsIE1hcmMgS2xlaW5lLUJ1ZGRlIOWGmemBkzoNCj4gT24gMTAu
-MTIuMjAyNiAwMjo1MTo0MSwgWmVsb25nIERvbmcgd3JvdGU6DQo+Pj4+Pj4+IFBsZWFzZSBkZWZp
-bmUgYSBjb25zdGFudCBmb3IgdGhlICIyIg0KPj4+Pj4+IHNvcnJ5LCB0aGlzIGlzIGEgYml0IG1p
-c2xlYWRpbmcsIGl0IHNob3VsZCBtZWFuIGEgY291bnQgZm9yIGdsaXRjaCwNCj4+Pj4+PiB3aGlj
-aCBpcyBhIHB1bHNlIHdpZHRoIHdoaWNoIHdpbGwgYmUgZmlsdGVyZWQuDQo+Pj4+Pj4gc28gSSB1
-cGRhdGUgdGhpcyBtYWNybyBuYW1lIHRvIEZMRVhDQU5fVE9QX0NUUkxfR0xJVENIX0ZJTFRFUl9D
-TlQuDQo+Pj4+PiBUaGF0IG1ha2VzIHNlbnNlLiBIb3cgZGlkIHlvdSBjb21lIHVwIHdpdGggdGhl
-IHZhbHVlIDIgaGVyZT8NCj4+Pj4gICAgwqBjb3VudCA9IDwzbiAqIGZpbHRlcl9jbGtfcGVyaW9k
-Pg0KPj4+Pg0KPj4+PiBGb3IgZXhhbXBsZSwgZmlsdGVyIGNsb2NrIGlzIDgwTWh6LCBmaWx0ZXJf
-Y2xrX3BlcmlvZCA9IDEyLjVucywgY291bnQgPQ0KPj4+PiAyKjMqMTIuNW5zID0gNzVucy4NCj4+
-Pj4NCj4+Pj4gdmFsdWUgMiBpcyBhIHR5cGljYWwgdmFsdWUuDQo+Pj4gU28gdGhlIHZhbHVlIGRl
-cGVuZHMgb24gdGhlIGZpbHRlciBjbG9jayByYXRlPw0KPj4geWVzLg0KPiBUaGVuIHlvdSBzaG91
-bGQgY2FsY3VsYXRlIHRoZSBjb3JyZWN0IHZhbHVlIGRlcGVuZGluZyBvbiB0aGUgZmlsdGVyDQo+
-IGNsb2NrIHJhdGUuDQo+DQo+Pj4gQXQgOG1iaXQvcyBhIDc1bnMgZ2xpdGNoIGZpbHRlciB3b3Vs
-ZCBiZSBoYWxmIHRoZSBiaXQgdGltZSwgcmlnaHQ/DQo+Pj4gU2hvdWxkIGl0IG9uIHRoZSBiaXQg
-cmF0ZSwgdG9vPw0KPj4geWVzLCBhdCA4bSBiaXQvcywgdGhlIGhhbGYgb2YgYml0IHRpbWUgaXMg
-NjIuNW5zICgxMjVucyAvIDIpLCB0aGV5IGFyZQ0KPj4gY2xvc2UuDQo+IEknbSBub3QgYW4gZXhw
-ZXJ0LCB3aGVuIGl0IGNvbWVzIHRvIGdsaXRjaCBmaWx0ZXJpbmcsIGJ1dCBJIHRoaW5rIGENCj4g
-Z2xpdGNoIGZpbHRlciA+PSBoYWxmIG9mIHRoZSBiaXQgdGltZSBpcyB0byBiaWcuDQo+DQo+IFNv
-IHNob3VsZCB0aGUgZmlsdGVyIHdpZHRoIGFsc28gZGVwZW5kIG9uIHRoZSAoZGF0YSkgYml0IHJh
-dGU/DQoNClRoZSBmaWx0ZXIgd2lkdGggb25seSBkZXBlbmQgb24gZmlsdGVyIGNsb2NrLg0KDQpz
-bywgc2hvdWxkIEkgdXBkYXRlIHRoZSB2YWx1ZSB0byAxICgzNy41bnMpID8gb3IgY2xvc2UgaXQ/
-DQoNCj4NCj4gTWFyYw0KPg0KDQo=
+From: Zhan Xusheng <zhanxusheng@xiaomi.com>
+
+A page fault that makes a page of a shared mapping writable moves the
+initialized size to the end of that page.  If the page starts past the
+initialized size, nothing zeroes the range in between, and the
+allocated tail of the cluster holding the old initialized size becomes
+readable with whatever the disk held before.  This needs clusters larger
+than a page.
+
+For example, with 64K clusters, write 4K to a new file, map it 4M
+MAP_SHARED, grow it to 4M with ftruncate() and store 8 bytes at 2M
+through the mapping.  After msync() and a remount, [4K, 64K) reads back
+the old contents of the cluster.
+
+Zero the gap with ntfs_extend_initialized_size() before the fault takes
+the invalidate lock, as a write past the initialized size does.
+
+Unlike a write, the fault does not hold i_rwsem.  An O_DIRECT read that
+has already flushed the page cache would then read the gap from disk
+once the initialized size covers it, so have the fault write the zeroes
+back first.  If that direct read writes them back itself and fails, it
+clears AS_EIO, so check for an error against the writeback error
+sequence taken before the zeroing.  mmap() of a shared writable range
+also extends the initialized size without i_rwsem, so do the same
+there.
+
+A truncate can shrink the file between the fault and the zeroing.  Have
+ntfs_extend_initialized_size() check the file size under the invalidate
+lock, or the initialized size ends up past the end of the file.
+
+Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+---
+v6, the four points Sashiko raised on v5 (Baolin):
+- Read the initialized size in the fault under size_lock.  Hongling's
+  "ntfs: update the in-memory sizes under the size lock" puts the
+  stores under it, so with that series the read cannot tear.  Its
+  "ntfs: read initialized_size under size_lock in the mmap prepare
+  path" changes the same lines of ntfs_file_mmap_prepare().
+- Write the zeroes back only when iomap_zero_range() zeroed something,
+  and drop the cached pages only up to the faulting page, not to the
+  end of the file.  63 forward stores 1M apart into a 64M file that
+  is grown after it is mapped: 3235 ms with v5 and 762 ms with v6 on
+  4K clusters, 3265 and 810 ms on 64K clusters, with the same write
+  I/Os.
+- Mark an earlier write-back error seen before taking the error
+  sequence, instead of using filemap_sample_wb_err(), which returns 0
+  for an unseen error.  With v5, after one failed write-back of the
+  zeroes the file could not be mapped again until an fsync().  With v6
+  a later store goes through, 4 of 4.  Files already open still report
+  the earlier error, and a file opened later does not, as after an
+  fsync().
+- Not changed: mmap() still writes the zeroes back under mmap_lock.
+  The gap has to be on disk before the initialized size covers it.
+  I tried dropping the extension in mmap(), and the same write-back
+  moved into the faults.
+
+Ernest's "ntfs: zero the old end-of-file folio before the file grows"
+v2 conflicts with this patch in ntfs_file_write_iter() and in the
+declaration of __ntfs_extend_initialized_size().  The fix is to pass
+false for the new argument at its call sites.  The results below are
+the same on top of that series.
+
+v5: https://lore.kernel.org/all/20261208034021.349671-1-zhanxusheng1024@gmail.com/
+v4: https://lore.kernel.org/all/20261205092448.3416486-1-zhanxusheng1024@gmail.com/
+v3: https://lore.kernel.org/all/20261204035543.2835520-1-zhanxusheng1024@gmail.com/
+v2: https://lore.kernel.org/all/20261201125126.1651071-1-zhanxusheng1024@gmail.com/
+v1: https://lore.kernel.org/all/20261130030220.1100209-1-zhanxusheng1024@gmail.com/
+
+Tested in a VM on ntfs-next 4c99144c5e44, with all free space filled
+with a known pattern first.  With 64K clusters there are 0 old bytes
+for the example, for a direct read racing the store or mmap(), and for
+the failed write-back of v5, where the store now gets SIGBUS.  The
+truncate race leaves 65536 for both sizes, and 200 gapped writes do no
+write I/O.  With 4K clusters the example reads 0 old bytes with and
+without the patch.  mmap, fsx (buffered and O_DIRECT), insert/collapse
+range, aio, partial O_DIRECT and the short write cases give the same
+results with and without the patch.  No lockdep or KASAN reports.
+
+ fs/ntfs/file.c  | 24 ++++++++++++++++++++--
+ fs/ntfs/inode.c | 53 ++++++++++++++++++++++++++++++++++++++++++-------
+ fs/ntfs/inode.h |  2 +-
+ 3 files changed, 69 insertions(+), 10 deletions(-)
+
+diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+index a026459281bc6..b35549e7603dd 100644
+--- a/fs/ntfs/file.c
++++ b/fs/ntfs/file.c
+@@ -1138,7 +1138,7 @@ ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 
+ 	if (NInoNonResident(ni) && !NInoCompressed(ni) &&
+ 	    end > old_init_size) {
+-		ret = ntfs_extend_initialized_size(vi, pos, end);
++		ret = ntfs_extend_initialized_size(vi, pos, end, false);
+ 		if (ret < 0)
+ 			goto out;
+ 	}
+@@ -1179,6 +1179,8 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
+ 	struct inode *inode = file_inode(vmf->vma->vm_file);
+ 	struct address_space *mapping = inode->i_mapping;
+ 	bool stream = ntfs_inode_is_named_stream(NTFS_I(inode));
++	loff_t pos, init_size;
++	unsigned long flags;
+ 	int err;
+ 	vm_fault_t ret;
+ 
+@@ -1197,6 +1199,24 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
+ 		file_update_time(vmf->vma->vm_file);
+ 	}
+ 
++	/*
++	 * Making the page writable moves the initialized size up to its end.
++	 * If the page starts past the initialized size, zero what lies between
++	 * first, as a write there would, or the tail of the last initialized
++	 * cluster becomes readable with whatever the disk held.
++	 */
++	pos = (loff_t)vmf->pgoff << PAGE_SHIFT;
++	read_lock_irqsave(&NTFS_I(inode)->size_lock, flags);
++	init_size = NTFS_I(inode)->initialized_size;
++	read_unlock_irqrestore(&NTFS_I(inode)->size_lock, flags);
++	if (NInoNonResident(NTFS_I(inode)) && pos > init_size) {
++		err = -EIO;
++		if (!NVolShutdown(NTFS_I(inode)->vol))
++			err = ntfs_extend_initialized_size(inode, pos, pos, true);
++		if (err)
++			goto out_error;
++	}
++
+ 	/*
+ 	 * Serialize against truncate/fallocate which hold the lock
+ 	 * exclusively while invalidating pagecache and changing extents.
+@@ -1239,7 +1259,7 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
+ 			   from + desc->end - desc->start);
+ 
+ 		if (NTFS_I(inode)->initialized_size < to) {
+-			err = ntfs_extend_initialized_size(inode, to, to);
++			err = ntfs_extend_initialized_size(inode, to, to, true);
+ 			if (err)
+ 				return err;
+ 		}
+diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+index 3aac1d7d310f8..077f82f946841 100644
+--- a/fs/ntfs/inode.c
++++ b/fs/ntfs/inode.c
+@@ -2595,7 +2595,8 @@ int ntfs_show_options(struct seq_file *sf, struct dentry *root)
+  */
+ static int __ntfs_extend_initialized_size(struct inode *vi,
+ 					  const loff_t offset,
+-					  const loff_t new_size)
++					  const loff_t new_size,
++					  bool flush)
+ {
+ 	struct ntfs_inode *ni = NTFS_I(vi);
+ 	struct ntfs_inode *mrec_ni = ntfs_base_inode(ni);
+@@ -2620,20 +2621,52 @@ static int __ntfs_extend_initialized_size(struct inode *vi,
+ 		goto out;
+ 
+ 	if (!NInoCompressed(ni)) {
++		errseq_t since = 0;
++		bool did_zero = false;
++
++		/*
++		 * Another flush of the range, such as a direct read, can
++		 * clear AS_EIO before this one checks it, so check against
++		 * the error sequence.  Mark an earlier error seen first, or a
++		 * failure below with the same errno would not change it.
++		 */
++		if (flush)
++			errseq_check_and_advance(&vi->i_mapping->wb_err, &since);
++
+ 		/*
+ 		 * Zeroing skips holes, so discard cached uninitialized bytes
+ 		 * before making them visible to writes or shared mappings.
++		 * Past @new_size, a fault makes only its own page visible and
++		 * mmap() nothing.
+ 		 */
+-		clear_size = max_t(loff_t, i_size_read(vi), new_size);
++		clear_size = flush ? new_size + PAGE_SIZE :
++			     max_t(loff_t, i_size_read(vi), new_size);
+ 		truncate_pagecache_range(vi, old_init_size, clear_size - 1);
+ 
+ 		if (old_init_size < offset) {
+ 			err = iomap_zero_range(vi, old_init_size,
+ 					       offset - old_init_size,
+-					       NULL, ntfs_seek_iomap_next,
++					       &did_zero, ntfs_seek_iomap_next,
+ 					       &ntfs_iomap_folio_ops, NULL);
+ 			if (err)
+ 				goto out;
++			/*
++			 * A direct read that is not excluded by i_rwsem and has
++			 * already flushed the page cache would read the gap from
++			 * disk once the initialized size covers it.
++			 */
++			if (flush && did_zero) {
++				err = filemap_fdatawrite_range(vi->i_mapping,
++							       old_init_size,
++							       offset - 1);
++				filemap_fdatawait_range_keep_errors(vi->i_mapping,
++						old_init_size, offset - 1);
++				if (!err)
++					err = filemap_check_wb_err(vi->i_mapping,
++								   since);
++				if (err)
++					goto out;
++			}
+ 		}
+ 	}
+ 
+@@ -2645,12 +2678,18 @@ static int __ntfs_extend_initialized_size(struct inode *vi,
+ }
+ 
+ int ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
+-				 const loff_t new_size)
++				 const loff_t new_size, bool flush)
+ {
+-	int err;
++	int err = 0;
+ 
+ 	filemap_invalidate_lock(vi->i_mapping);
+-	err = __ntfs_extend_initialized_size(vi, offset, new_size);
++	/*
++	 * A page fault or mmap() looks at the file size without the lock, so
++	 * a truncate may have shrunk the file since: don't initialize past it.
++	 */
++	if (new_size <= i_size_read(vi))
++		err = __ntfs_extend_initialized_size(vi, offset, new_size,
++						     flush);
+ 	filemap_invalidate_unlock(vi->i_mapping);
+ 	return err;
+ }
+@@ -4176,7 +4215,7 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
+ 		 * invalidate lock.
+ 		 */
+ 		ret = __ntfs_extend_initialized_size(vi, pos + count,
+-				pos + count);
++				pos + count, false);
+ 		modified |= ni->initialized_size != old_init_size;
+ 		if (!ret)
+ 			ret = ntfs_attr_fallocate(ni, pos, count, true);
+diff --git a/fs/ntfs/inode.h b/fs/ntfs/inode.h
+index 8c1929bebe44a..622c89a021ee0 100644
+--- a/fs/ntfs/inode.h
++++ b/fs/ntfs/inode.h
+@@ -381,7 +381,7 @@ static inline void ntfs_commit_inode(struct inode *vi)
+ 
+ int ntfs_inode_sync_filename(struct ntfs_inode *ni);
+ int ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
+-		const loff_t new_size);
++				 const loff_t new_size, bool flush);
+ void ntfs_set_vfs_operations(struct inode *inode, mode_t mode, dev_t dev);
+ struct folio *ntfs_get_locked_folio(struct address_space *mapping,
+ 		pgoff_t index, pgoff_t end_index, struct file_ra_state *ra);
+
+base-commit: 4c99144c5e44ef57c3f620b0e0451f6e61780800
+-- 
+2.43.0
+
