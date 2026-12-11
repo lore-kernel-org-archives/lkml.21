@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796973630;
-	b=Zuv+R7xgJdzcS2mFWIt0cnWmDpkQU7FTnj6JWymkUQmR3WEOWwZDUh67yWBfcvvmEgS4
-	 2wrVVcxx7uJjleUeqhEiIH6HEVNjz+jd/Yn++YSg/0svaqTyOcDg4KMTejQHPKWW9jZ4p
-	 M1SRyYESEkVe52fjPjODvEN+XQvQ7D/ab7tQKlWn8q34EFGkwFRdbtNZUExGhPPjHpFWu
-	 zCB1tD7t75L/1O6D3gVXAGo/1yBeaE3zzLbCmzrqkD6LtajzdodtiWYqOaGyokCK9Otx0
-	 JUW8wgmvihwNSGu1U1fra8IafFo2BtwmH+AYhIImvWVmTJeFBEyHQabhe0tY7N3A7ow==
+	t=1796973631;
+	b=X5X3SqcFKt2vcwIOJfbvwESb8gw8ST0o8EoGg4Tla3WhpvSk1DKsefWHOYCSefrJdrWc
+	 oOV00go75h510yPmZ5ovMPkMpIac1ipzTp1G8pQRuU9r0BMue6vtiKufdGC+A3bQi2E16
+	 w4vPKZp1xaQA2Zv9lNPvM5syln+22vnfd8jFvy07esi2q16b2hQRer4QJ8KMwh065Z+9e
+	 P/YneMB/8YtfNDnrzfw7JnT4GAub2NjjsfRSpqlE/frjgGa2T2LEQbfGDbYy2LorUd+96
+	 ClDH0SbgvX6iV85fyMgkqxcOvEpSFLzWpcKrBwX6DhXRc8nzG5kYmqkJTjFpEg0sClQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796973630;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796973631;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=64hHWoC9u6eKhHivoup03S08xvOIFcR3doyBVuGH7bk=;
-	b=cjGBCxPJZJ38HnWblaVmumesRtEhluRAlQrsTFDOxiykRCbDTshyGJ0Pg9r5tFFsCRcZ
-	 YNWLqTXCoOauKCWJVXob780GxFOpfgJy3juWVh3274osY+mX5iHRLfr5SSKsOHR6Ezb/+
-	 3X38CiJq2xDm9OUi6EIodp4YN0+jzzTa0p7ns6FwzzrXlpPnBdgTmeZhDpn+wWCMu/8Ur
-	 /G1S5OHdYQT7Hy61mY1J5G7PAdvZbkvloAfcHcZR/JtDbLYb/2mAUqjgBj1KH8Z+0kxLt
-	 X04AhVlMaonnqQRo+vR9gQ+bc1BgEpU9sGkVeh/gjKbmmiQJ6NFfOCgtaJCZQxE/bgg==
+	bh=G288Y/xkJVL4xfSbUR3yeodfM6uAmL0uOX7eBNtfdpE=;
+	b=VMgphV9CNs0hgKtGPzPzeo8f8rRJ6j3Yf2t9ezWRTGPk2CaiVYjkdeS10WYwJL0VUWhV
+	 e7rt0nPg0V7KAbIsj2cXhCp4YNWZ0WGJ4ufyUXHZ4iBsk3QSIKfql9e1HQHXDgaEH64GH
+	 d+io/Zj3ydL6ZTX8RSQ16JXdMDSEXWn2YjbiigyoQxecDZAzDwQN5Kkq1ncKD3Nj0Atjj
+	 PeCfJI7w/0ASdvGL0yI1m2OQBMXKDBEdjqM2vDhPbOglDnDmfnX77PHjFKCsyxmCz3jxF
+	 nu8jCJnE4pG60jyMB24SaJPzY8CTWh1duR5tJHOjpSNpeiZFI5l0tEuI9xR/VZBXT+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVHYqw1z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BLkzbAlM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9B1E606A684
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:20:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31849606A336
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:20:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVHYqw1z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 697381F0180A;
-	Fri, 11 Dec 2026 07:20:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BLkzbAlM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD50B1F00A1C;
+	Fri, 11 Dec 2026 07:20:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796973629;
-	bh=64hHWoC9u6eKhHivoup03S08xvOIFcR3doyBVuGH7bk=;
+	s=k20260515; t=1796973630;
+	bh=G288Y/xkJVL4xfSbUR3yeodfM6uAmL0uOX7eBNtfdpE=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=eVHYqw1zIS7sRQ8WTV2pRuwAWXQPiehD2wraTx8GISsbRn5tsTcmUgeqLblGDQ0Rj
-	 dvi2i5NWnbvo7NG1iITw5PJj85kJKUp57794PYPG0bLaDL1+2K5Jy56kmqVV4/DDyS
-	 OI0DxceZYGP8LpRQGgCGvZBh2/DK9TP7urI+/AJHQ2T8BbZCjZ0i2lyKXDYHoxx9hX
-	 BdSjEiFszxEss2gKJPopr+1fHlSllw8sCsNqlE+JGUfb30WpLwa1w0QCN9n5wrnyio
-	 oD+GVV6I7ruaLhXYh6E615mBUG02m/6YNZWmtxo28pI5FUcs4dxeeCyh+gI11ar6sU
-	 vj31aGxpnvtpg==
+	b=BLkzbAlMQtG82PniHbIvpJQVrglazQD6zyiPUiYjs4L6J5VvHm+vEksx3c6BAOT4/
+	 89WRA1IARdGXWanHCKXocer6K2iN2hx3DKdMG5ARFqH2KuKc9qj/3436vbPF5UqxXG
+	 0dJNgCYx8t4GHEyFRMuXfkF2mA/WabWVIOF0wwqzxWMVRrIRWHtkwOoe+I5oUI1365
+	 rQDdRF3izcRZuDIwXxx2kUQa5N3qGB5trpoyCzLVfZNTPdrxjYmQbwDsAUzqeicKFn
+	 NoJcHhQKg2gmwl/0mjhEAO15lHuHa+W2l7HBH6NfF3Tn4d/DZv98y5z0iU02AYqeG5
+	 WqrIkTvtyJo1Q==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 598CC380044D;
-	Fri, 11 Dec 2026 07:20:29 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3B48380044D;
+	Fri, 11 Dec 2026 07:20:30 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,16 +54,16 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [f2fs-dev] [PATCH] f2fs: make num_compress_pages independent of
- PAGE_SIZE
+Subject: Re: [f2fs-dev] [PATCH] f2fs: avoid false corruption report for stale
+ file handles
 From: patchwork-bot+f2fs@kernel.org
 Message-Id: 
- <179697362789.4142832.11710106408004825766.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 07:20:27 +0000
-References: <20261210033741.2932904-1-chao@kernel.org>
-In-Reply-To: <20261210033741.2932904-1-chao@kernel.org>
-To: Chao Yu <chao@kernel.org>
-Cc: jaegeuk@kernel.org, josliu@google.com, linux-kernel@vger.kernel.org,
+ <179697362939.4142832.15564354915716089701.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 07:20:29 +0000
+References: <20261024114316.1604043-1-luojiahao.fs@bytedance.com>
+In-Reply-To: <20261024114316.1604043-1-luojiahao.fs@bytedance.com>
+To: Jiahao Luo <luojiahao.fs@bytedance.com>
+Cc: jaegeuk@kernel.org, chao@kernel.org, linux-kernel@vger.kernel.org,
  linux-f2fs-devel@lists.sourceforge.net
 
 Hello:
@@ -71,19 +71,22 @@ Hello:
 This patch was applied to jaegeuk/f2fs.git (dev)
 by Jaegeuk Kim <jaegeuk@kernel.org>:
 
-On Thu, 10 Dec 2026 11:37:41 +0800 you wrote:
-> From: Chao Yu <chao@kernel.org>
+On Sat, 24 Oct 2026 19:43:16 +0800 you wrote:
+> File handles do not pin inodes. Once an unlinked inode loses its last
+> reference, F2FS may free its nid and later allocate that nid as a
+> non-inode node belonging to another file.
 > 
-> num_compress_pages counts pages, so the same value preallocates 4x more
-> memory on a 16KB page kernel than on a 4KB one. Android devices can
-> switch between both kernels at runtime with the same kernel cmdline,
-> so the value tuned for 4KB pages wastes memory on 16KB pages.
+> f2fs_nfs_get_inode() currently uses f2fs_iget(), which requests an inode
+> node before it can compare i_generation. If a stale handle's nid now
+> identifies a non-inode node, footer validation reports an inconsistent
+> node, sets SBI_NEED_FSCK, and records a filesystem error even though the
+> filesystem is consistent.
 > 
 > [...]
 
 Here is the summary with links:
-  - [f2fs-dev] f2fs: make num_compress_pages independent of PAGE_SIZE
-    https://git.kernel.org/jaegeuk/f2fs/c/dc5ee876c1c7
+  - [f2fs-dev] f2fs: avoid false corruption report for stale file handles
+    https://git.kernel.org/jaegeuk/f2fs/c/1b1833b8f797
 
 You are awesome, thank you!
 -- 
