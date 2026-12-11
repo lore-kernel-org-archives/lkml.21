@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992552;
-	b=tJKk90TyzfLnpJEaFVF5PXuDUIUglKXHP1eEkXEc7d03cWnZhFIJtKH5CXN9e93YVBVX
-	 ezOxf2BCHM1ykxvH5FeMDx90wwN1zHjabR9gA8xOL8pZ8Dwy4Y8tQ7LC976UvwtRoRRof
-	 8+oXhHYT0Q3HKPqx5ZP/dMJLJ1wyTKjSh1o2+qasBUCSxCeOjc+NM5RNjj1G1Eb97fezq
-	 8yh49rNOSoK5Ah/vu61+FmoYO/x6C7ymWEICJ0P55Rim7wauOtkkZuVqspetPvBgPkvr1
-	 RoBcsC4+1pr4qJ/L3LSoN/EAwgSUgJFWnAURNk/Ps2IE/ks37kNFEWMdTvn8kzBBaLA==
+	t=1796992550;
+	b=PI483F1g7uP4gGoWFpTcEdLiA1AW3o+PLQ4cHcQ88+OuhLCpWHx+zJ32tGe3nOqyp97m
+	 zKK9VDlKcU6/VbQj1DKx9QcewAh8YNYKSk6KssK/dS5tJ5y+WfqwDZAyTSbXBpJrdILBZ
+	 sgB3dph/YIwFZNHxnHfkRDl7WHrUPRUOjLZfqqRk0P9NXnDSXn2gKLpNaTPB+2F6JtxiW
+	 w8Ght1XyUzSir0wtMvpS8HuCtVoMPAJPJSIEYAtCKB286Nsot7hCGkjleoUXLuW/qobrk
+	 +iazSUOd4DytRA/V43TrxdAUtgYuJ8fqBznyk7wdTyjIL2/qXWn1edTu2Qd9OMc2CUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992552;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992550;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=asukrlTg9vFVqvCsJxEkm5yfG8lmgJnvcILmw2vKjKY=;
-	b=kZVOeglpwbo6HfRlLRrZuRvqyxH9plDA7GjmtkmS6qH7BKi4tlmSt0PXmuo31zeUtrt3
-	 BoFV164U+ycamGbrUCPS6sjYghBxtgIbwkwQ0a+KE5qJJt9cMTk3P62dMDnsiFgld2L9H
-	 /eHY3YWgEorrDs9sPc2HXp2DUSk6O3zshdY6K/rStFPYBPHRa/fPOxG1E5N4KY30TsvU5
-	 75KqrL5wFmal4X1XoEtpxdhM6WMp0GdXPD1+j/DLjxlhl6jbkbLsalSdH6S+fk3JzzXUp
-	 5hjshAWhKByDOUbB+IXdftLtzc9k5oa4jcLPaTgJ65iza4FhbrKw/xYszstxHMRllBg==
+	bh=w9brLgnlBjqt2D0ZmBff+r8fHkfEIfwXJbHdnJKIfz0=;
+	b=NPaD40OonV9gRi3SzR38XbPr0PcFGgt/CHItFB2csaUAYcTUThwEK0ixCMqPmnOYm3Bu
+	 oVGJnIJUkDdcYiWXfZzMdzbW7av0+kZXMI03z5OSlkkgo0F08jxPyr4PIpu2jt6GSlLcy
+	 kfcv46bum2l6IumGQYnvN8D3fH1ovHWuCPhpgB2GrWp8byPYAygUyR3pXEXz/laIS1EHt
+	 yV5JZHo2OKErMOREPCdNOi1ZOqJqtD+UV1XOxLvRet+3RCHvUg2d+13h9aKWVSlvRfGqT
+	 t3Cd566iRYwF5w7ySjq0GG8pEKdCNQ6q/TpBAz05sAhgCFaqzuq6RhJY4F1yxMIhDNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alpha.franken.de;
 	spf=pass smtp.mailfrom=alpha.franken.de;
@@ -24,24 +24,24 @@ Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C17160A2636;
-	Fri, 11 Dec 2026 12:35:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C17160A2636
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75C2F606A6B1;
+	Fri, 11 Dec 2026 12:35:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75C2F606A6B1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
 Received: by elvis.franken.de (Postfix, from userid 10)
-	id 7C17410049C; Fri, 11 Dec 2026 13:35:44 +0100 (CET)
+	id 2A110100452; Fri, 11 Dec 2026 13:35:44 +0100 (CET)
 Received: by alpha.franken.de (Postfix, from userid 1000)
-	id 15108C07CF; Fri, 11 Dec 2026 12:48:25 +0100 (CET)
-Date: Fri, 11 Dec 2026 12:48:25 +0100
+	id 79A1DC0E8F; Fri, 11 Dec 2026 12:51:37 +0100 (CET)
+Date: Fri, 11 Dec 2026 12:51:37 +0100
 From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 To: Imre Kaloz <kaloz@kernel.org>
 Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 12/30] MIPS: SGI-IP27: xbow_probe(): recognize
- KLTYPE_PBRICK_XBOW
-Message-ID: <axvjCb8zW73qAqNt@alpha.franken.de>
+Subject: Re: [PATCH v3 02/30] MIPS: PCI: xtalk-bridge: comment on
+ multifunction slots
+Message-ID: <axvjySc8DZ6Bm8Gi@alpha.franken.de>
 References: <cover.1796598827.git.kaloz@kernel.org>
- <aa381e5f1cdc0c99d15d59657632dbf40ae14757.1796598827.git.kaloz@kernel.org>
+ <9cdafa32c6fd53a316639c20eafb07c39591808b.1796598827.git.kaloz@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,33 +53,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <aa381e5f1cdc0c99d15d59657632dbf40ae14757.1796598827.git.kaloz@kernel.org>
+In-Reply-To: <9cdafa32c6fd53a316639c20eafb07c39591808b.1796598827.git.kaloz@kernel.org>
 
-On Mon, Dec 07, 2026 at 12:39:26PM +0100, Imre Kaloz wrote:
-> An IP35-family chassis records its crossbar board as KLTYPE_PBRICK_XBOW
-> rather than the KLTYPE_MIDPLANE8 an Origin 200/2000 midplane carries, so
-> xbow_probe() found no board record and never set up the crossbar. Fall
-> back to the brick type when the midplane lookup misses, and warn when
-> neither matches.
+On Mon, Dec 07, 2026 at 12:39:16PM +0100, Imre Kaloz wrote:
+> bridge_setup_slot() leaves a slot alone once any of its functions has a
+> resource, so on a multifunction device the PROM configured only in
+> part, the other functions stay unconfigured. Say so at the check.
 > 
 > Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 > ---
->  arch/mips/sgi-ip27/ip27-xtalk.c | 15 +++++++++++++--
->  1 file changed, 13 insertions(+), 2 deletions(-)
+>  arch/mips/pci/pci-xtalk-bridge.c | 4 ++++
+>  1 file changed, 4 insertions(+)
 > 
-> diff --git a/arch/mips/sgi-ip27/ip27-xtalk.c b/arch/mips/sgi-ip27/ip27-xtalk.c
-> index 5519eeb3f339..0d47e361d943 100644
-> --- a/arch/mips/sgi-ip27/ip27-xtalk.c
-> +++ b/arch/mips/sgi-ip27/ip27-xtalk.c
-> @@ -166,8 +166,19 @@ static int xbow_probe(nasid_t nasid)
->  	 * need to probe xbow
->  	 */
->  	brd = find_lboard((lboard_t *)KL_CONFIG_INFO(nasid), KLTYPE_MIDPLANE8);
-> -	if (!brd)
-> -		return -ENODEV;
+> diff --git a/arch/mips/pci/pci-xtalk-bridge.c b/arch/mips/pci/pci-xtalk-bridge.c
+> index 827007344493..2107c0f2e19b 100644
+> --- a/arch/mips/pci/pci-xtalk-bridge.c
+> +++ b/arch/mips/pci/pci-xtalk-bridge.c
+> @@ -809,6 +809,10 @@ static void bridge_setup_slot(struct bridge_controller *bc,
+>  	unsigned long flags = 0;
+>  	int i;
+>  
+> +	/*
+> +	 * A slot is left as the PROM set it up if any of its functions has a
+> +	 * resource, so a function the PROM did not configure stays without one.
+> +	 */
+>  	list_for_each_entry(pdev, &bus->devices, bus_list) {
+>  		if (PCI_SLOT(pdev->devfn) != slot)
+>  			continue;
+> -- 
+> 2.47.3
 
-did you miss to include my suggested change or have you found a corner
-case, where it doesn't work ?
+applied to mips-next
 
 Thomas.
 
