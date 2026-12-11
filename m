@@ -1,79 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998134;
-	b=CZvmceCOShProIVmCwcvOpfB/Luhx+QMonm1RaopQR4ood9NiuAt0wmUVPokU4+oQrlY
-	 eC/w8nZs+tZNW+vhfnShXcpSJa8tGAAmrHGU6C1G9TLI8e9tYOtWJbwo0H8NwxuHPQZIR
-	 HwWK5Qy10Ovuk2amPl33zujvLlb1B8NJM4AXuGu9NuUIKTSatROSbgRjaO4Vemv9dXHyU
-	 x5G2bdK6AAvuIwV4mfrVPpgmmN5Srgr8VrK8Q+0tut2WbRVM+aRqocj3C8/PeNQPn9ljo
-	 KyMmsA1Vm5bVOXIZcyYGFPqBGNnp+/ByESyUmyu2T1cOGi0Rn16U+dKyxZ+V5ceCx1w==
+	t=1796998171;
+	b=AQ0g1n/rV+VpTDyK3Jv9R8BA0/3bslPPbD6hMvxyg5OrIV+a4xhqHcQC+c0TXuxGIKzK
+	 uhPTajtxbYXwpj9Ho2gAi5OW93fQ2vm5y9sMbEiUO2ddEi6KTa7bhK5v6YpZogd19eVqb
+	 kulTL07PBuOZB9N0gNEES5J8y6Njhwey6YrD5IrbdKWliUUCIoeuvRRB510TmGujCZFtl
+	 h8L3wgxhXJ0+lEWsbaVgojLRPFNGAJ7N224TPl8d6RoDW9cmrnmNk5VRB19Y7jWBu3Z6o
+	 qxva2jvGfnNrc47VF1mon0KWgnBgZ0y8Pmt2+B98QTvKjIAmWhykMdYh8rb8EDcF/Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998134;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=EZhFc5XAR+qcicbsw8YlVHbJXldPjnkEYfYVLzrkngk=;
-	b=hxBEsyMCTQH+nMzABeK1moJYRzepgO6DnfQWuZuWhP1pYxUMZENGJD6elZP46mNg/dMw
-	 RHZTSyhxOBdPKhyolimgikkA3oIReHlgH2HtcvrWfnxKTjrnag94BqaB4sRkIyNzxakom
-	 +/x1HGOOLSLkExD0ogqYs+kNH7x8SptQybkmngOQ+niZ2+wrRCppkMxzmX8t0NUBhxfsO
-	 KqkwDpc9GmBzclk9XtySWnv3vIko4fRl76YWxZJKR5qhKHffAM/iZg7U5JNWctOeGM+Qw
-	 +ixYr6J22HQQwxK+4S38zLEI2e5+p3zBViIpBeIKsxIQE6HycKBABsFqAZouHHXNUsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998171;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=TS9aAHAYn3kN7cgnNvWsJQ4B3QEmKZGVjEkFQlxwMHQ=;
+	b=eNjFe22d/A++i5J+BRGRRUowNRcAwR8QR+2Cli+nX7z7+d6iuBbmcX9KsdM8Qf0Fbez1
+	 8sZXgaKVqbtNopG1cEKwlJ9gaMTTkyb1hwyfv54yGxoRVALspjLYd0vpI5cvn+q0+3ECd
+	 77zWfAocRObCQPqjojMiNHK8vNSEQHGh3W+2BT8AUJ5muAik1bil/za2Sa2OHh6q24i4g
+	 e69w0KqzvXoCxm81Dw3gcm8sRQYpARYKM+yNFXorqx2JQDw6PDjw1b7aN+ZMZu5YLKrNb
+	 jPyrx2tG+Dgh/N82GfqC1Dth1U4b9hbouc+U/kV/GplO2QJeXyGeIRlCbIb33ZZ0kSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ETYhDVZt;
-	arc=none smtp.remote-ip=44.202.169.39
-Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZb5azvi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D706606A33B
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:08:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D706606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 348CE606A32F
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:09:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ETYhDVZt
-Received: from eig-obgw-6007b.ext.cloudfilter.net ([10.0.30.166])
-	by cmsmtp with ESMTPS
-	id blFExx1V0OOJnc1IqxcWkm; Fri, 11 Dec 2026 14:08:52 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id c1IpxtJE0xnYNc1IpxtBMW; Fri, 11 Dec 2026 14:08:52 +0000
-X-Authority-Analysis: v=2.4 cv=UuVjN/wB c=1 sm=1 tr=0 ts=6b1c03f4
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=pGLkceISAAAA:8
- a=_lNg8hgRXKZZcB9skhcA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=EZhFc5XAR+qcicbsw8YlVHbJXldPjnkEYfYVLzrkngk=; b=ETYhDVZtNTF/PpLjNCJENPb4vO
-	NnrGqZda49BW+wCDKwQjA0RoE9BnBPm14DcGC2T3IekBUPyFtbZb+pwm+nW6Tb+p953EYVvK68AJ7
-	eQGEzWN4WkRx1mFqOATiaVhlxewonivOGUtPrNA6wPDjegD1+VAr5ucNL+pPrRhdtFSk09J44+2BF
-	pCwm3CvJfgxjY5YdUOb6ExxPrpSIlylwSsIVuQaTFRBAHOLxyjmpYSYVFWVfJbS88GEHa0lm5f7mS
-	3Vwbwkeh9vACEObnfST9fE2IOihqutK6qfGCpBYSiW239WaC/I1L323sArh9T11tRIo4v4Aad8K/7
-	3xszxg+A==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:43434 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xc1Ip-00000001IkJ-1tYq;
-	Fri, 11 Dec 2026 19:38:51 +0530
-Date: Fri, 11 Dec 2026 06:08:50 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Aveline Noir <jm5905938@gmail.com>
-Cc: Jean Delvare <jdelvare@suse.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Asaf Nuri =?utf-8?Q?Bertizlio=C4=9Flu?= <asafbertizlioglu@gmail.com>
-Subject: Re: [PATCH] MAINTAINERS: Add Aveline Noir as coretemp maintainer
-Message-ID: <bcc7ec3b-71c0-4146-82cf-05e4d9414faf@roeck-us.net>
-References: <20261211-hwmon-coretemp-maintainer-v1-1-1aeca7b6cbe2@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZb5azvi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB5A71F00A1D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:09:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796998170;
+	bh=TS9aAHAYn3kN7cgnNvWsJQ4B3QEmKZGVjEkFQlxwMHQ=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=GZb5azviC05MP/Iguw/haCXXeQ1jMfwNlkQcmylbM+hQ0kM+VT/5puo8BqECsWDBe
+	 8v9FMVzgoHXHCLPJ/yd6IvRSXpvJwMFz/Wswkt/gJLWzZVnYnGfwFAwNYyCCkcf2Ot
+	 ER4YfXG+viOQb6ndfkCbC2xhkNVJziyA1vGLREBPBrVEZzEFtlQWZe/LCPOAQA5N0i
+	 nlVImZDKgdwfs4xN0Wfx0mBELa2arO2C1OtfVMZbST88oAovxhwuLRIdQC5dMOUrC7
+	 JQ792xxP/rstyrsBedvsGFU4XdPFpeBZhLEYc7GXmRA/lpg6+DflNlM5wKqdEl5Vfr
+	 R577MHddcWiFw==
+Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3aff917a861so5679701fa.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:09:30 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErF6PcL9/oaiKY673/n/0yWJ/5LkHRtsS5I7OpuYUGN/iy4RSYNG5gJ+e0IyWIFYLSHK2Hbu6FTq6obnFgE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwDkK7QZk7+y31F9Xgan1LhXSPBSZ6zBWGzj5rQs2wUIw1fc4k
+	ycU9BroHukgO304taxoZbmMkeXynqD5ghgoZWalhwNcIyDKXd/QNNSgGeDbVv7AQDEEEJFImXHr
+	fJQ09nNkcvoO9a/mbug68HkJnPeoGhIM=
+X-Received: by 2002:a05:6512:3c92:b0:5c3:ab7f:4bc2 with SMTP id
+ 2adb3069b0e04-5c50555f237mr731706e87.55.1796998169420; Fri, 11 Dec 2026
+ 06:09:29 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,40 +59,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211-hwmon-coretemp-maintainer-v1-1-1aeca7b6cbe2@gmail.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xc1Ip-00000001IkJ-1tYq
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:43434
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 6
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfO5pR/lWxSMRbUEFOO3nQBZ661gRPB48xmsrXBhx88plBinAH28ZM0ONpcgtRmWrQSvpVgL4QN20aq2xw75OpZax5ZV8x36n9hfHteegxkJu3e20yXrn
- noAEJH3LAWVcApf0KUMp/VGWH3m3Z2xgJD28cPz5SUenAaQHTxIyGdV1s3xZ9/nSJkLqpAwkMIWjaviVTb4CaxDTrFJlJUl3cTek6LaaseWHTnLzl5ZGYYtX
+References: <20261130142053.189002-1-shubham.paralikar@mediatek.com>
+In-Reply-To: <20261130142053.189002-1-shubham.paralikar@mediatek.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Fri, 11 Dec 2026 15:09:17 +0100
+X-Gmail-Original-Message-ID: <CAD++jLn7gXmdxE_f9JpbDtOjr3imucymZopgb7Za6fqiJRjG-w@mail.gmail.com>
+X-Gm-Features: Aa3M54rcyvUCvU0tsgC2kVVNYJmK2h_LbpmnuPw6luWUxvhDE60m22MbD24KscA
+Message-ID: <CAD++jLn7gXmdxE_f9JpbDtOjr3imucymZopgb7Za6fqiJRjG-w@mail.gmail.com>
+Subject: Re: [PATCH v5 0/1] pinctrl: mediatek: Add MT8901/MT8971 ACPI driver
+To: Shubham Paralikar <shubham.paralikar@mediatek.com>
+Cc: Sean Wang <sean.wang@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Bartosz Golaszewski <brgl@kernel.org>, =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <ukleinek@kernel.org>, 
+	Fred-WY.Chen@mediatek.com, Arnab.Layek@mediatek.com, 
+	linux-gpio@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 10:22:51PM +1100, Aveline Noir wrote:
-> The coretemp driver is orphaned. I'd like to volunteer to maintain it
-> and share the workload with the hwmon maintainers.
-> 
-> Signed-off-by: Aveline Noir <jm5905938@gmail.com>
+Hi Shubham,
 
-Sure, why not. Applied.
+thanks for your patch!
 
-Asaf, if you would like to add yourself as maintainer as well,
-please feel free to do so.
+First: look into what Andr=C3=A9 said: split up the patch it is way too big=
+.
 
-Thanks,
-Guenter
+I have some overall comment as well:
+
+On Mon, Nov 30, 2026 at 3:21=E2=80=AFPM Shubham Paralikar
+<shubham.paralikar@mediatek.com> wrote:
+
+> MT8901 and MT8971 boot with ACPI firmware and both describe their
+> GPIO/pinctrl controller with the same _HID, NVDA9221. The existing
+> MediaTek Paris pinctrl drivers only probe from devicetree, so neither
+> SoC gets pin control, GPIOs or EINT interrupts.
+
+Is there a version of these SoC:s that do *not* have ACPI support
+so the drivers should actually have device tree bindings and
+.compatible fallbacks for that as well?
+
+Yours,
+Linus Walleij
