@@ -1,68 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796971897;
-	b=omTN6H0AsmTA7OlVYRPtKh7Db4JGlCq3umRBi3WFKfjEsGZSZXf6sLNM/fnba9Nhr4Uo
-	 mAxlkTmCUhciri2yyKPQkA9rtAVSncQfqSBfErLmjsjbpOorWMM3+p83HCXf8R24Vui4X
-	 YI9ac/GE++YZjh4JGyeM1oOWr/SF6sQvQk+zfmU6JH9GW9hJjbjLm7mlT7z7y+OHMENA3
-	 ic6EkCpxUsRzm4XOV1r5KWGYelJXDshUv8Weey54Dc+fTw3geVZ2vLJrAjFb0snLFz5ib
-	 VAwY44WISf5HuOuPe0qkpsJvJTXnDgxqWUv+X0AYO+EPRqF2FtsyJrCM0qsycQ69V4w==
+	t=1796971912;
+	b=IxYsJS6/P2jTw3KfN2Smn5texXOmR8Acoe5fwTgoyhYRt6Kqfxak+IwvKADJD6FYEotJ
+	 8ww0yyKCUOog2bBc1ib2Mk9iJwJ9HOre3J1Pm+DMs1vHjEJ2fz1QFaZrRilEPI6iqncZH
+	 0lFr3h0qGuRggsO8IxdisXyFT3l+7eJTodb71onOF2FYTQOO5J78AyFjCS8RvdkwOaMI4
+	 Eyi9NWykxLFJsVd51SlDtfI9gKM5U0adtFvuVXw4iRPLnNBnyzVDTgxsNW4kRj57r8Wr0
+	 3EAvVg3xk7WxLuCQLsu805VyOwMetsu4D3qzshlhVREqKxLpKpd3m24yrZT8xLp15MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796971897;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=54cCgpoXM50KZfFoYI9PDkcudZpgNgdSI1u6WVQ6nAU=;
-	b=I9/W2cwda8ngiIEFbpbp0d0HFtd6Kcs3Tc7wnVGPR+ONl4ijekjGDf47h8daqgMoTklu
-	 WwhMQeP4PWHYmTs15njpEzcG7gmbc4M78TwKebJHPWOZQzNU93F+CJspAIYUSdutYRzSh
-	 HVBOSlLNk/yghzWi2XKM6WQsXUmP5avB1i2SGOx1yXMkNKVNk39NPCpexKAfniABwkYUA
-	 YMwnivw7SmNHFxlVAz9QCMKG8ENi6lX0DJ7fLMVZt/b6t1TA0UC/HslZdKHDQwZFmwkKP
-	 GZO9d2fXp69q3nYpzyFbTPslrOI/6oHdE3f0F2XMe014+JTaLPIxDEXSrh4QwO8bCzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796971912;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=BMnIv/c7R6exepX2fB/zaoOs1QTn9W0Kq7A6yUO1z70=;
+	b=cuc7BZNwbn6Q6sBdpjQ2pYUvqb787f64mUocUViz82kiYBf2psBVAJ0Ei4PtnWUncawG
+	 o79nFOJYN1l3F+zug1GNgrLW21Ab8XTT7MP8QpCQqNR3Mu+CVkGuk+gUNwNqDOg4YA1Fj
+	 SufV7Grfs7stWb2/5lPm16irrPNXkGH2dDCsTkw5cmPhTidSTFL30pNVFO3uLcBQeMlo7
+	 v67cSrhJd7BmKgTJrih3yie/wleu66UFhH8ZOwpqzE4uOEsIj7lcm8q4RWp7q++4sc+s9
+	 GdtjZclFJGXchWPY1KMG1e4RKLCOrxlL0oEVckpTIWjDPwX+lUqRTeq35UrzF+yDJdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gsgXN29f;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jx2Sp1mw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E37D1606A327;
-	Fri, 11 Dec 2026 06:51:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E37D1606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD8B3606A31D;
+	Fri, 11 Dec 2026 06:51:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gsgXN29f
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796971897; x=1828507897;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=54cCgpoXM50KZfFoYI9PDkcudZpgNgdSI1u6WVQ6nAU=;
-  b=gsgXN29fhDDx1uWNWf3LHx5tJKym3usdm5mK9zkuHrEP3EFGUs5R5InM
-   19tVcyxd2+ATk9wKsp1p6rZykd15dGTsJVKrSKkEGnCp1ij+MhvOJthXx
-   8t52lvi84eOYf5D6yFFvUkxXggPQ0S0WF4IkkQHbaXXn73mspDZnxBzsr
-   wlYsg1p85ahfIr7GUlDcVG0aU2nBC+aj9/TsFg2Tspr0H7wzPiX1NMjXB
-   J3wZHgkEw2ryIL3Aibpyc371Nf2GxF8/uewnulh7+HPFzWUWU11LVTV+5
-   xFAQyyUf7mFzgi0PjSuP4O+b3q0pS0mRCzP0fOuS6Iekh7O+ClZE1B4e/
-   g==;
-X-CSE-ConnectionGUID: ePTf6VCuT5e7odzqr2FfAg==
-X-CSE-MsgGUID: eBsdD3RdRpaciArlfADvhQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5865438"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5865438"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 22:51:36 -0800
-X-CSE-ConnectionGUID: +NxAhtdnRXyYaybIPa5kLw==
-X-CSE-MsgGUID: Kov2HhYbSamIi8lTxA9nOw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15675105"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 22:51:33 -0800
-Message-ID: <2891434b-3cae-46c6-a649-7df042c6b437@linux.intel.com>
-Date: Fri, 11 Dec 2026 14:51:31 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jx2Sp1mw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3EDA1F0092B;
+	Fri, 11 Dec 2026 06:51:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796971912;
+	bh=BMnIv/c7R6exepX2fB/zaoOs1QTn9W0Kq7A6yUO1z70=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=jx2Sp1mwFy29FfkmsmofpZ+0UMPsOKdB9VZmTsAyUs7bw3YklvdLlOVtu4h1ZQcuM
+	 RKNC5kIGu9FOGQJRC/L8x7FQaz3OP0SwAjZKmf/U1Wedn6IpPfJb8KNUHdTjGigruo
+	 EGF2fWkfKzQe5T1cJ1rkhN9zbCY9S79/Fr0fpcre32mJB755PtU3zlj70B91p551Bm
+	 orA07JjVsgpmf14MaZVjka2iA/nT5BnjZwHTNguGwBWtRhNs6aY5RcBJxn1gQ8DSI0
+	 UAzyYMjHhR2CeSHyG6pmmQ+4H5vKmn6Y83yKPei2hId6eVK5QPzyskC2Jhitxob+kA
+	 iPWF1UDPQLkJw==
+Subject: Re: [PATCH net v2 1/2] fsl/fman: Clean up the MAC when
+ dpaa_eth_add_device() fails
+From: netdev-bot+sashiko@kernel.org
+To: yigejiang86@gmail.com
+Cc: madalin.bucur@nxp.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ sean.anderson@linux.dev, amishin@t-argos.ru, linux@armlinux.org.uk,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Fri, 11 Dec 2026 06:51:51 +0000
+Message-ID: <179697191129.3148.15688302731988076903@kernel.org>
+In-Reply-To: <20261208-fman-mac-free-v2-1-64835ff26542@gmail.com>
+References: <20261208-fman-mac-free-v2-1-64835ff26542@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,125 +64,171 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, iommu@lists.linux.dev, x86@kernel.org,
- linux-coco@lists.linux.dev, kvm@vger.kernel.org,
- Jason Gunthorpe <jgg@ziepe.ca>, Kevin Tian <kevin.tian@intel.com>,
- Kiryl Shutsemau <kas@kernel.org>, Rick Edgecombe
- <rick.p.edgecombe@intel.com>, xiaoyao.li@intel.com,
- Chao Gao <chao.gao@intel.com>, Binbin Wu <binbin.wu@linux.intel.com>,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/9] x86/virt/tdx: Add SEAMCALL wrappers for IOMMU
- setup/clear
-To: Xu Yilun <yilun.xu@linux.intel.com>
-References: <20261112043054.2664857-1-baolu.lu@linux.intel.com>
- <20261112043054.2664857-2-baolu.lu@linux.intel.com>
- <axp59WQk/7q/TJkU@yilunxu-OptiPlex-7050>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <axp59WQk/7q/TJkU@yilunxu-OptiPlex-7050>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 12/10/2026 6:07 PM, Xu Yilun wrote:
-> On Thu, Nov 12, 2026 at 12:30:46PM +0800, Lu Baolu wrote:
->> Intel VT-d hardware gains a second set of DMA translation structures,
-> 
-> First of all, I really think we should start with why the "IOMMU setup"
-> should be the first part of PCIe link encryption. Actually for this
-> x86 patch, I prefer the log emphasize more on the link encryption
-> support, less on the DMA translation.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Fair point.
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
-> 
->> managed by the TDX module and used only for devices assigned to TDs.
->> Each IOMMU has a trusted root-table address register and a trusted
->> invalidation queue, both accessible only from SEAM. The existing
->> untrusted DMA translation path of the IOMMU stays under host control.
->>
->> Before trusted DMA can be used through an IOMMU, the TDX module must
->> initialize these resources. TDH.IOMMU.SETUP does this: it puts the
->> IOMMU into Secure TDX Mode, programs the trusted root table and the
->> trusted invalidation queue, and protects the related I/O resources
->> from further untrusted host access.
-> 
-> These details are about how trusted/legacy DMA is going to work. They
-> will be attactive when enabling Trusted DMA, but here I don't suggest
-> we talk too much. The only exception is the Invalidation Queue pages,
-> they are explicitly named in ABI and in your code, so make a brief
-> introduction.
-> 
-> But it's good to me that you explain these details in vt-d patches in
-> this series.
-> 
-> I'm trying to write some draft for your reference. Some of the content
-> does not belong to this patch, I just try to make a complete story that
-> x86 cares:
-> 
-> ------
-> PCIe link encryption for TDX involves multiple host side I/O components,
-> such as the IOMMU, and the IDE Key Configuration Unit and the root ports
-> associated with the IOMMU. This per-IOMMU I/O stack is allowed to be
-> configured by the host OS after a clean boot (though no kernel support
-> yet). However, when enabling TDX-based link encryption, it must be
-> transitioned into a mode where only the TDX module can access its secure
-> configurations. Subsequent link encryption operations must be executed
-> in this "TDX mode".
-> 
-> The TDX module manages the per-IOMMU I/O stack in the same way as a TD
-> or a vCPU: Each has SEAMCALLs to create and delete it, and the TDX
-> module keeps its state for the object in memory provided by the host.
-> 
-> TDH.IOMMU.SETUP sets up the TDX mode for one I/O stack. Note that the
-> TDX mode is not just for link encryption but also for the following
-> Trusted I/O, so this SEAMCALL leaf also does some per-IOMMU
-> configurations for Trusted DMA translation. For example, it needs
-> contiguous pages of memory to set up a trusted invalidation queue. TDX
-> module defines a dedicated in-memory-ABI (called IOMMU_MT) to specify
-> the HPA and the page order of each donated memory block.
-> 
-> Query TDX module how much memory needed, allocate it, populate the
-> IOMMU_MT, add the memory to the TDX module when setting up the TDX mode,
-> get it back when exit the mode via TDH.IOMMU.CLEAR.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Thanks for putting this together. It's much better from an x86
-perspective. I will adapt this into the commit message for v4.
+- [Medium] The new probe error path in mac_probe() (label
+  _return_mac_free, drivers/net/ethernet/freescale/fman/mac.c:315-316)…
+- [Medium] The new _return_mac_free path in mac_probe()
+  (drivers/net/ethernet/freescale/fman/mac.c:315-316) calls…
 
-> ------
-> 
-> When writing this, I feel it may be better to re-organize the x86
-> patches.
-> 
-> We have not been using independent patches to add global metadata &
-> seamcall wrappers for a long time. We add necessary wrappers when we use
-> them. Rick's DPAMT, Chao's TD preserving, my TDX module extensions all
-> follow the same pattern. That solves an annoying problem: The wrappers
-> can't support a complete story on their own, so when you introduce these
-> wrappers, you need to explain why/how to use these wrappers all by text,
-> you need to ramp up the background and the workflow that can't be
-> reflected by the code. Eventually in the patch that uses them, you
-> repeat all these things again. That makes the changelog difficult to
-> write and revise.
-> 
-> I'm not trying to challenge the splitting of seamcall wrapper & SPDM/IDE
-> series, the splitting has merit when the whole series is large. But since
-> we present the IOMMU patches as an entire series. Maybe the re-organization
-> make our x86-log-writing easier.
-> 
-> I revisited the last patch that uses the wrappers, and have some quick
-> idea that splits it into 3:
-> 
->   1. Find the iommu params, inform legacy iommu driver to prepare/unprepared
->      for TDX mode. We use the previously introduced IOMMU kAPIs immediately.
->   2. Emulate the iommu_mt memory amount, allocate the memory, populate the
->      memory layout. Metadata reading could be included in this patch.
->   3. Enter/exit TDX mode via tdx_iommu_setup/clear. SEAMCALL wrapper could be
->      included in this patch.
+--
 
-Good ideas. I already have some patch re-org planned for v4, although
-without going as far as merging those two patches. Let's discuss this
-further based on that.
+fsl/fman: Clean up the MAC when dpaa_eth_add_device() fails
 
-Thanks,
-baolu
+This patch adds a free op to struct mac_device and points it at
+memac_free(), dtsec_free() or tgec_free(). mac_probe() calls it from a
+new _return_mac_free label when dpaa_eth_add_device() fails. That path
+then falls through to drop the FMan and port device references.
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/freescale/fman/mac.c b/drivers/net/ethernet/freescale/fman/mac.c
+> index 29c2fa2be8378..6421e1bb554fd 100644
+> --- a/drivers/net/ethernet/freescale/fman/mac.c
+> +++ b/drivers/net/ethernet/freescale/fman/mac.c
+> @@ -307,10 +307,13 @@ static int mac_probe(struct platform_device *_of_dev)
+>  		dev_err(dev, "failed to add Ethernet platform device for MAC %d\n",
+>  			priv->cell_index);
+>  		priv->eth_dev = NULL;
+> +		goto _return_mac_free;
+>  	}
+>  
+>  	return err;
+>  
+> +_return_mac_free:
+> +	mac_dev->free(mac_dev->fman_mac);
+
+[Severity: Medium]
+
+Does this fully undo what init() set up? The commit message says "init()
+unmasks the MAC exceptions and registers the MAC interrupt handlers".
+However, memac_free(), dtsec_free() and tgec_free() only call
+free_init_resources(), and that only unregisters the handlers:
+
+drivers/net/ethernet/freescale/fman/fman_memac.c:free_init_resources() {
+	fman_unregister_intr(memac->fm, FMAN_MOD_MAC, memac->mac_id,
+			     FMAN_INTR_TYPE_ERR);
+
+	fman_unregister_intr(memac->fm, FMAN_MOD_MAC, memac->mac_id,
+			     FMAN_INTR_TYPE_NORMAL);
+    ...
+}
+
+The exception mask written by init() stays set. The dTSEC init() does
+this:
+
+	iowrite32be(exception_mask, &regs->imask);
+
+The TGEC init() does this:
+
+	iowrite32be(ioread32be(&regs->imask) | exception_mask, &regs->imask);
+
+The mEMAC init() does the same through set_exception(regs, exceptions,
+true).
+
+IEVENT is only acknowledged by the MAC ISRs: dtsec_isr(),
+memac_exception(), memac_err_exception() and tgec_err_exception(). Once
+isr_cb is NULL, call_mac_isr() returns IRQ_NONE without touching the MAC:
+
+static inline irqreturn_t call_mac_isr(struct fman *fman, u8 id)
+{
+	if (fman->intr_mng[id].isr_cb) {
+		fman->intr_mng[id].isr_cb(fman->intr_mng[id].src_handle);
+
+		return IRQ_HANDLED;
+	}
+
+	return IRQ_NONE;
+}
+
+fman_irq() and fman_err_irq() read fm_npi/fm_epi but never clear them.
+
+Suppose this MAC raises an exception after the failed probe. Would the
+event stay pending, so the shared FMan IRQ keeps firing and returning
+IRQ_NONE? This assumes the FPM pending bits reflect IEVENT & IMASK at
+level.
+
+If so, the spurious IRQ detector could disable the FMan interrupt line.
+Exception reporting would then stop for the other MACs, ports and
+QMI/DMA modules on that FMan.
+
+Should this path also clear IMASK (and tmr_pemask for dTSEC) and
+acknowledge IEVENT before the handlers are unregistered?
+
+[Severity: Medium]
+
+Can a handler already running on another CPU still be using the
+fman_mac when this frees it?
+
+mac_dev->free() ends up in fman_unregister_intr(), which does two plain
+stores with no lock and no synchronize_irq():
+
+	fman->intr_mng[event].isr_cb = NULL;
+	fman->intr_mng[event].src_handle = NULL;
+
+memac_free() then frees the object right away (dtsec_free() and
+tgec_free() do the same):
+
+	kfree(memac->memac_drv_param);
+	kfree(memac);
+
+After mac_probe() returns, devres also unmaps the registers and frees
+mac_dev.
+
+call_mac_isr() can run from fman_irq()/fman_err_irq() on any CPU. It
+reads isr_cb twice and src_handle once, all with plain loads. The
+exceptions are still unmasked, so could this interleaving happen?
+
+CPU0                               CPU1
+                                   fman_irq()
+                                     call_mac_isr()
+                                       memac_exception(memac)
+mac_probe()
+  mac_dev->free()
+    fman_unregister_intr()
+    kfree(memac)
+                                         uses memac->regs,
+                                         memac->exception_cb,
+                                         memac->dev_id
+
+Depending on timing, CPU1 could:
+
+- use the freed fman_mac, and then the unmapped registers and the freed
+  mac_dev passed to mac_exception()
+- see isr_cb as non-NULL in the check and NULL on the reload, then call
+  through a NULL pointer
+- call the handler with src_handle set to NULL
+
+For this to happen, an exception from this MAC (for example an ECC
+error) has to be serviced on another CPU during the error path.
+
+The commit message says this patch fixes the stale handler use-after-free
+on this path. Would it make sense to do the following before freeing?
+
+- mask the exceptions
+- make the unregister visible to call_mac_isr(), using READ_ONCE()/
+  WRITE_ONCE() or a lock shared with call_mac_isr()
+- call synchronize_irq() on the FMan IRQs
+
+The follow-up patch "fsl/fman: Free the MAC in mac_remove()" frees the
+MAC the same way in mac_remove(), without synchronization, so the series
+doesn't seem to address this either.
+
+>  _return_dev_arr_put:
+>  	/* mac_dev is kzalloc'ed */
+>  	for (i = 0; i < PORT_NUM; i++)
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208-fman-mac-free-v2-0-a547990b9607%40gmail.com
