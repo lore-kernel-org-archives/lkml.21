@@ -1,49 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001829;
-	b=fe9MO1kSLW/KnYVsDciUxGQNDSJMpSq/SzOZuO0gw4xBlwU0NMpE//cwoU83sK7lABFM
-	 2YgM/vkSVem6bZBK2QsEdPGhuw+Ng1HvPNfN5uDlVy9/Hh+BB5I7Je++t2d6+KK+6nli+
-	 vGZeTEKy/dddnYuKNEnyJsDwzYyuXYOSOohnu3zFKtYjyunFkQd7FxQ7uCMFJ+hSTp4MN
-	 noEX7Ht+RZqrFZVn639p5Z4nNL/2QLtYkGjxawkXeiZr0aPzHWyH8z4bBgkclYOc3rWHk
-	 AJwpMlHQAHm5xG/7sKgKsYc2y/dD4cXaqn/Xtm1YEs9SsrmikMaXGRhrR8l9ymrLEVQ==
+	t=1797001832;
+	b=SyVYOGOOy/Xak9QlpQUC/Tmp2lZw1EftVMzUanwVxD8FSgLbT9/kRKEZHP1hHBA0n53o
+	 NulKoOI7pAx61+xi8ZpJlJQVKyJ/F4QImOq2jPLZWwF8pbiZhUfe8ZG8OcF6rSkz2oJAo
+	 XaWUnqUUYO2DXf4abFRNLrgkD/UU5QYwS2ZI1Rj+wrZLelGqOummLhnzReGKCZTaUA6mC
+	 ARsXHdloa1uJSuSX6k0xTgMNPr5358jtiy4kzw1DYSOsOFnyjyvoiyzu6ry8qTAyMjTOj
+	 phYGQD1csiBoWTM/52wbW04ilqAuWksDvDm1js6ybiCxeJE5ETrv1CvMkXX16uDB0CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001829;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=j4PVCJSTCJo7CzwkpXRDHGjbKR/0l1L7qiLsOd1gvzc=;
-	b=ZuC33uzGstp/8WzH6p0gYsiZ0W/l8WF4tQANrzA+VkMf5Cch9gp+gkqwDMrdMOghy3t+
-	 Wphp8ovrxoryIpn7sKQqxB4eLLZ3+hUATqjSjli3dvS3wDKu3pm+I7liahJs9H46V8vdi
-	 mTd1Mn8K908Q9C7qnQj51RqjDjiM2d1f6/GchLTQtbwRI4x0R8Ow4beW/Bbf9TjgEXVbm
-	 qR82bqTxO6yP4hFmJJQtaolBJUZ3212NCuFrYvjTmrxMawzi0vojyiXE9FfZjdyd4F3hV
-	 R1fQhOB6wxUoWCPCsM7r/6XMMfqCaD0K8XZfYr86V97qqG5qrRNRqEycJY2NacZclQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001832;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=KU2tvZP0mvb9RoLwmvZSUSRdosQcBb/PzF5Rbru+eHc=;
+	b=QaOytT2lmq1N6ICaqLxocvs5wQ/Srz+s91MCcdwmul5ALWqgY6HihW+lTvr+HMzR1edg
+	 FwKIaW+H2oKR1XQLTz0r9NO/Z53JZzX6V6VWdRYKMkcgvd2ZGtUzkCLKBezbAIpUBPZtq
+	 RBxevxM0S4HIHN7lPx4uOF8+P3zDcARjIxnRI7GEiIxgeACYoY4TrCWy9j2tPDWSloyqn
+	 34YJtTavJS/wkGV90sRmI71rE8tpbu9rm9qHlJAhsVLwpneZMndVIvJJ5jpxntYk+eJxJ
+	 orR7li9xVoSlwt48HhUQCygvt7qMOVy4Y1PwKUHQRbWe2mronjUak0p9DQYaDBoCkJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=alpha.franken.de;
-	spf=pass smtp.mailfrom=alpha.franken.de;
-	arc=none smtp.remote-ip=193.175.24.41
-Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZhEBTYvQ;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F417D606A327;
-	Fri, 11 Dec 2026 15:10:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F417D606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
-Received: by elvis.franken.de (Postfix, from userid 10)
-	id 13C5710042C; Fri, 11 Dec 2026 16:10:26 +0100 (CET)
-Received: by alpha.franken.de (Postfix, from userid 1000)
-	id 0FA5CC07CF; Fri, 11 Dec 2026 16:10:15 +0100 (CET)
-Date: Fri, 11 Dec 2026 16:10:15 +0100
-From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: Imre Kaloz <kaloz@kernel.org>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 12/30] MIPS: SGI-IP27: xbow_probe(): recognize
- KLTYPE_PBRICK_XBOW
-Message-ID: <axwSV8RZ_QdsOyhJ@alpha.franken.de>
-References: <cover.1796598827.git.kaloz@kernel.org>
- <aa381e5f1cdc0c99d15d59657632dbf40ae14757.1796598827.git.kaloz@kernel.org>
- <axvjCb8zW73qAqNt@alpha.franken.de>
- <48e11577-c5df-4b18-a34b-6ce02fb6069d@app.fastmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46D76606A325;
+	Fri, 11 Dec 2026 15:10:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46D76606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZhEBTYvQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797001833; x=1828537833;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=KU2tvZP0mvb9RoLwmvZSUSRdosQcBb/PzF5Rbru+eHc=;
+  b=ZhEBTYvQMreOu5MSy6kGjvETzgOhC0Whl7b98Vlbwb2C7qAElAfIVWom
+   w6qtevo3Mmb77Ww0S6yf+aDs8HU9RMW4Dx5V2OmsLFM7WBLcOXmteuIQD
+   ZZIyjVXlkyrfZWVfRGCc0qekKhYjDy0tBL4QuJc+90BCeUcgXVGjhfHpE
+   7eV0jr2Q6t/5K4I5G8vjSLhvjDGokC+uE7viQJw60PVS4j2gNBslJjySP
+   /bKvVyn+1e1zcTDVimeMN1rCPTN5L4HcLxdBJ0AAcQ7/Z2gdcuVZDiDwm
+   FPcztpJO8cyekdcLYNTdYWBPfWrgOU7avwRyQettmQV1Z7LaRH36MIr9Q
+   w==;
+X-CSE-ConnectionGUID: 2o4yxmZATB2OF5K3T272ng==
+X-CSE-MsgGUID: Gp9NdN8ZRtK7BiDm8qd7RA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5929858"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="5929858"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:09:25 -0800
+X-CSE-ConnectionGUID: rvfXpjQUSP6npH5+xZuYgQ==
+X-CSE-MsgGUID: 56C+1GkYQKqCms/LZSKE+g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="16091622"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:09:21 -0800
+Date: Fri, 11 Dec 2026 17:09:19 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: gregkh@linuxfoundation.org, jirislaby@kernel.org, michal.simek@amd.com,
+	linux-serial@vger.kernel.org, kees+treewide@kernel.org,
+	soren.brinkmann@xilinx.com, jakub.turek@elsta.tech,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] serial: xilinx_uartps: register clk notifier after port
+ setup
+Message-ID: <axwSH60KdyuG7ahe@ashevche-desk.local>
+References: <20261211145343.1637616-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,47 +84,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <48e11577-c5df-4b18-a34b-6ce02fb6069d@app.fastmail.com>
+In-Reply-To: <20261211145343.1637616-1-yuanfuxie@stu.pku.edu.cn>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, Dec 11, 2026 at 03:59:54PM +0100, Imre Kaloz wrote:
-> On Fri, Dec 11, 2026, at 12:48, Thomas Bogendoerfer wrote:
-> > On Mon, Dec 07, 2026 at 12:39:26PM +0100, Imre Kaloz wrote:
-> >> An IP35-family chassis records its crossbar board as KLTYPE_PBRICK_XBOW
-> >> rather than the KLTYPE_MIDPLANE8 an Origin 200/2000 midplane carries, so
-> >> xbow_probe() found no board record and never set up the crossbar. Fall
-> >> back to the brick type when the midplane lookup misses, and warn when
-> >> neither matches.
-> >> 
-> >> Signed-off-by: Imre Kaloz <kaloz@kernel.org>
-> >> ---
-> >>  arch/mips/sgi-ip27/ip27-xtalk.c | 15 +++++++++++++--
-> >>  1 file changed, 13 insertions(+), 2 deletions(-)
-> >> 
-> >> diff --git a/arch/mips/sgi-ip27/ip27-xtalk.c b/arch/mips/sgi-ip27/ip27-xtalk.c
-> >> index 5519eeb3f339..0d47e361d943 100644
-> >> --- a/arch/mips/sgi-ip27/ip27-xtalk.c
-> >> +++ b/arch/mips/sgi-ip27/ip27-xtalk.c
-> >> @@ -166,8 +166,19 @@ static int xbow_probe(nasid_t nasid)
-> >>  	 * need to probe xbow
-> >>  	 */
-> >>  	brd = find_lboard((lboard_t *)KL_CONFIG_INFO(nasid), KLTYPE_MIDPLANE8);
-> >> -	if (!brd)
-> >> -		return -ENODEV;
-> >
-> > did you miss to include my suggested change or have you found a corner
-> > case, where it doesn't work ?
+On Fri, Dec 11, 2026 at 10:53:42PM +0800, Yuanfu Xie wrote:
+> cdns_uart_probe() publishes the clock rate-change callback before the
+> port pointer it uses exists: clk_notifier_register() is called at
+> drivers/tty/serial/xilinx_uartps.c:1754, while
+> 	cdns_uart_data->port = port;
+> only happens at :1784 (master 07aa4b02beee).  The callback resolves the
+> driver data with to_cdns_uart(nb) and dereferences the port at once, so
+> a rate change on uartclk delivered in that window runs with
+> cdns_uart->port == NULL.
 > 
-> I missed it, sorry. I'll send a v4 of just this patch using your suggestion, and thanks for applying the rest.
+> cdns_uart_clk_notifier_cb() reads port->suspended before it handles the
+> event; that load faults as a NULL pointer dereference at offset 0x1c4
+> (offsetof(struct uart_port, suspended)) and kills the task running the
+> notifier chain.
+> 
+> Observed on a v7.4-rc6 test kernel with KASAN, with the driver bound to a
+> stub clock whose rate is changed in that window:
+> 
+>  BUG: KASAN: null-ptr-deref in cdns_uart_clk_notifier_cb+0x97/0x760 [xilinx_uartps]
+>  Read of size 1 at addr 00000000000001c4 by task repro/83
+>  CPU: 1 UID: 0 PID: 83 Comm: repro Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
+>  Call Trace:
+>   <TASK>
+>   cdns_uart_clk_notifier_cb+0x97/0x760 [xilinx_uartps]
+>   notifier_call_chain+0x5d/0x1e0
+>   __clk_notify+0xe4/0x140
+>   clk_propagate_rate_change+0xf9/0x110
+>   clk_set_rate+0x48/0xa0
+>   kthread+0x1dc/0x220
+>   ret_from_fork+0x3ca/0x530
+>   </TASK>
+>  BUG: kernel NULL pointer dereference, address: 00000000000001c4
+>  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 
-np, I stopped at the L1 part, because I'm not sure whether a polling
-driver is the right way. My L1 driver is already using interrupts and
-supports console over L1. But I need to look closer, if combining both
-is feasable/usefull.
+The Submitting Patches is clear what to do with backtraces in the commit
+message. Please, read it and act accordingly.
 
-So just sending an updated version of this patch would be enough.
+> Move the clk_notifier_register() call after uart_add_one_port() has
+> succeeded, so the callback cannot run before cdns_uart->port is set.
+> The registration only warns and continues on failure, so no later
+> failure path needs to unregister; the err_out_clk_notifier label and
+> its clk_notifier_unregister() are removed, and the two failure exits
+> that previously jumped there now go straight to err_out_clk_disable.
 
-Thomas.
+Rewrite the commit message by yourself, drop this AI slop.
+
+...
+
+> +#ifdef CONFIG_COMMON_CLK
+> +	cdns_uart_data->clk_rate_change_nb.notifier_call =
+> +			cdns_uart_clk_notifier_cb;
+
+Keep it a single, but slightly longer, line.
+
+> +	if (clk_notifier_register(cdns_uart_data->uartclk,
+> +				&cdns_uart_data->clk_rate_change_nb))
+> +		dev_warn(&pdev->dev, "Unable to register clock notifier.\n");
+> +#endif
 
 -- 
-Crap can work. Given enough thrust pigs will fly, but it's not necessarily a
-good idea.                                                [ RFC1925, 2.3 ]
+With Best Regards,
+Andy Shevchenko
+
+
