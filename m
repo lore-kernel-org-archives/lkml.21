@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796957970;
-	b=qrucuy8nDK1mKBN28x1KWVs3Nki3bp+97QXe2Wicc0Rqj71MrA5h57smDN5OPWxu33bE
-	 fQLu21YkXYYmjOnbPyw0NkmyPF/y0WKpqTvU2GZxbZNe/TjlrjyxpXte7LkZqOBSxH70T
-	 YYwDpeY2CvqbHIZp95OV62PgiG+f1VIjYJ4DxQt88JXjPEb5cbowxc2IPiE3Y9SYssddh
-	 4TM+8jnt5rMIjyr+er0GXZdIK49pG38dS814LYJra58RqYLsBhXavfokPLcX1wTDGDjgD
-	 LX7GNAAZ+Cvop3XikQOpDqVV6r/+Z7qa/cZGPL4cX4RU99XCBConzzRIX2merN0kzZQ==
+	t=1796957972;
+	b=QMFXnlGuVr2eAdOtGuewFrgFHzwM9T62QMfCBVf3zRjsjVVOwflQH3GCsVBr8gQg2dZK
+	 FYhkIhISUCO+cSJkOuKY8Jetph8Rfom24ogx2W7KP1k2SDXz4yLgCA7uDn2FaGw9bEI0g
+	 77rwzbZwxu6U02cHRcLO5eevG2SZgOtmmgzN7HzA2G+dA5AdhObGVrdYV8Y9vRfyNWIlF
+	 5id0rbCtSeo8Cw9/lJefDsRJme/k7Zof8pChTqTy6eoHHuaFw50MdwXx4DJeGoypE/G6M
+	 0duhwIWn5anX7JRz0UYzoX4yWD5mkykoOZaygGtT4qAfSVnRny+eN/YvuZ5SYyfF5RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796957970;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796957972;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=w/IPF9SwGvGbw+HN8pVLLPwWK23qUob7kxPvm4r19yk=;
-	b=SvXpIzicqgDLZD5oDY7BjwM0OPQ1r9/fsR9W1YeequU/mLoFOLP9YSseDSTTceY4ncB7
-	 xCwR5AMtYlWzjrFG2Ua4LMqjVqQmQfyjGOciOmcVqCRoDLHaAT3X3FqV0sNspFyjFI0gx
-	 KmmkyHCZCo6ucLmGCxx1FXYs2gZDfku7Y/GX0dnqa/+7qDjtQ4BmmGeBDXdlz9VpU/AEY
-	 jFd3a0oSl0XD+3TKhIoVuq44qqmw4wpm1x8WhbvjEXdU+oJiURsgVG6GKvOqzpMd5StPN
-	 Jm/H8373cUWbDtd3Rd6cAHMC++5amm5qQH3azbOsaZHkdIL0LhJkMSm57xPU+kw30Ww==
+	bh=K2JmrE+QhzKImo5g7EBrRs0Yy9i2F7vQ4R4HzYt95WE=;
+	b=dMfy/boGEMaOvnlEgiBd5KHfCsI/zvzLyjhebeTkfJVUgIObY+iJVKY04eCyMUkCUnJK
+	 /gpYqr9vwUg/8+V8pLNOMGpUqIkDf/eI7mn5Wk4lbCUWC4hp1me9MdYIxDYhbA8wxpwc0
+	 hxoJBadXXx1qPPvS0qVqvAkTD72EgB6blDLaB56FPDFSA9L0oKhAgzw7HylHqiSW0g8KM
+	 f9SNROaBZP571rlEoa9CmoF4MwxSnfUKVrqjLyzGNNIFCgKYMm39Fjd249uFyNYYc+miO
+	 iwv76MFJMW05wWs/BkdQay8UEbEGdcWOC53e+GCvwHYmDy797bA2n42djfKl16sSXHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mzMiH+Ym;
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ZtK0Sq/K";
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7730E606A68C
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:59:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7730E606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A8D606A329
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:59:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0A8D606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mzMiH+Ym
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c52b17b9a08so4904166b.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:59:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZtK0Sq/K
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c52759d62feso7054766b.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:59:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796957969; x=1797562769; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796957970; x=1797562770; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=w/IPF9SwGvGbw+HN8pVLLPwWK23qUob7kxPvm4r19yk=;
-        b=mzMiH+YmarxKBJHTbb2LF0T7VAMW2+9o01qlyrn58+iOI2NqxUgU+AVUtMUfK+a7IG
-         2SvascjF35Ho/diwt8+a8f7j4EsY0JYAqnEfaY5s/jW4xTujZcoK06XJjUYtLJs159jT
-         QuLZZxbv6262Yxa1sCrmsuwGESv6y9JKjFhKueYkpjbUXY/018nLrESNhZh4Fq/DTfU6
-         j+qXy6odEzD1V3Ei3C7Ys2MTMOg2h5hrwMYWl8TOG+1lrzjK1e9ZxQHMFYMgsvXoqZfr
-         4X8UCCCWTBEXDEBxoSer2eqMVZOtTeOQP2SsoS8ayvrsk/3s0MHSP5E9AMUKpwHzRtiJ
-         B00A==
+        bh=K2JmrE+QhzKImo5g7EBrRs0Yy9i2F7vQ4R4HzYt95WE=;
+        b=ZtK0Sq/KZwtMHKC00ml/s8+x/XSmiJ4gJfruuElTG5UprCH9+XzSCYsvqDaF8RvcKS
+         +LCdblwNNbLQTbYF1ces7PRdcUpIwpagA+hjLlMJRiYnBWVv9nmfQfGpF8X/5Q+SiyB6
+         lrsL9J//hPHQL724WJEtLvAvnuJKQq9060SK8NXcFHNUVfb/kD5N066RVYhDzhihDQ75
+         Z6vunjRXWKEoYiGHjZymSnwUGRWEzt8HsPuIOHdlAvJv6aHaDiXbf+zUbEWPsbfw0Qx5
+         2ojQRzHDMy18CoTNPZciUVbt3qTyJXGTIMZDF1c6QMKxcnJi0ks73/HL5PhDAQL27a1x
+         whzw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796957969; x=1797562769;
+        d=1e100.net; s=20260707; t=1796957970; x=1797562770;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=w/IPF9SwGvGbw+HN8pVLLPwWK23qUob7kxPvm4r19yk=;
-        b=ovtEy3pnckyJGyJqxuFMyYKXK8zer638VxXIpTGs0XMcVxN6YRVWexbhJQ7ujVEoCz
-         S6kyXZnJTMptPnDV0eWv1eNWGTLiDX5xeEpNXooHX2gMu0V2rPQjYLQIiHG2S4M5en+w
-         WcBTB/jI2aGkwRRrsJw1ln0zk5tLmz7Dq/ky/Xh2+p0w7Gyk5jSdfefR4lJW+PQgw0Tj
-         xeK3uSwqeiEqnSam1JjPCyexUulrII46km3t7cHq5O/XhTZ2g2outPV7GeS9HzTuv0qW
-         6KsRjIxe7d7KyL/XQs7s8wZOP7Ubjyjz+rQTk6G6XQi6Iaka9l0rAg0+fJWlVD4dhSwj
-         l13A==
-X-Forwarded-Encrypted: i=1; AL+hErEdnIGXUnoaMmmNA9thCFcr7E9XglXil/BtCSEESbESlIQKPVe/NyxhzYguYERET7c0fFDsKMV71l6aly8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFxD7qFDQjXXFOwJvCMKv+FkhGPu6Ssm7T4NoSEyCIoRGBRDoFp
-	Ycu0QneG0pxonVf0QY59fUSku9T5xwAT4Vx32ADiYTHJ6P9BcYqj7SWP
-X-Gm-Gg: AZFdTZdLwhuJjz3uZDO+R/0SLM1pld2hlrI9vcOjJnphNqcp8gToWr0Pzpr9XvywgIE
-	ulr+cJ2kSG29XXVSz515mcV9DMtIYqwEJJRAfJMVa50YR/ievB0zYP3OLifqv1do626OycdNm9q
-	KsgR2OiJ6sr8lLZ5D/sJ3EIjq18L4vc2wOLxAj5grEvo8G+j8MzyMA4wJcz9ofUn5B22uZi8emY
-	Enq4j0dgTp32eEeLlv0/ZR3o6Xg1pHY+wtBgXLpPIoMM1LTuip+kiVBBZlQSQef7RLAij8Xjalt
-	3I0B28DbkeIY9wTsqpWt+WUYvexRXnBfiYg9b09MaMVq39M26TusaKNDHYaHpN91MGQUkCPk5Ta
-	5oMWlThUHqP5vboT+6HAuBU7JELH7gaMLwPUc/bbjmcfbqVD6zbZYMkgViCEBrd3wKv+mzPzZIA
-	XFQvwUqIBoXvrD0GsiC8MPn+CvEZEH4dQSeutd4XKYd5fFdLZx6gBWzqTIz8GDzFCRNmHNwLMw2
-	mofy5822vMFiEnQZqEBxJ4E/3F6HST5LVc1enfoqZbw7VcYMCPKrNFGRnpsWQFODeVUobLtP7R1
-	3aYP9m8vYQC6K/we9gCyJhi86cVYXhFM2Dz9ql/gw6D+x5LTniC56GuIIgZvGaQqfzvmGro7GAA
-	9wlrve0l7
-X-Received: by 2002:a17:907:7e66:b0:c51:356c:2657 with SMTP id a640c23a62f3a-c55d21e489bmr64963466b.3.1796957968853;
-        Thu, 10 Dec 2026 18:59:28 -0800 (PST)
+        bh=K2JmrE+QhzKImo5g7EBrRs0Yy9i2F7vQ4R4HzYt95WE=;
+        b=Pb/mvlvJaW5woSPPeGOng0OM4Ic/1wkYELFj8FL3DBl89dG3W4DDZT7m4r+D16KJuH
+         2XzgmFNszjjXz4C1VoRYI2qxad3UO82zDbUEudHk4cwsD4AalFLVg/4phtxZtZ+sjDM9
+         riHevWqGJAXxIE6SRxcqHLLyFAAuMndRxATeq6e5q2Fx5K5sIGDy4tdXxcduO8nxDkOQ
+         aupiPbIJ1x9DjnN+v4uok2/Laln4VVSbOes2afJKqV+6kA2TIMcLVEaVE6o8KxnLjBJc
+         /kCyeMaUjvTztYo6zL1yrVnad0r5D/hbY+r0rhYYRzVJd0/MOf+HOtmV6Fu1gbE3Zjh6
+         SiOg==
+X-Forwarded-Encrypted: i=1; AL+hErG2nj7SI+pMyI4TD+2O8VBjprC643ckLFNMLTFLKKhmalJrBfCQDt9l0btRf6/JayqKlKr9xmVd65RY/4Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEqqwLfVEQLZfJri7KZth4nF7dGXy2Q7oSCdv443xq9CNvPZI8R
+	+0l8QVlRhF62h2mPt6fYX7VmShAMrE9egrencgo5X+TBGd6YyQSgRHWl
+X-Gm-Gg: AZFdTZddlyi8/47OYP/r2PuhGOV+u6wU/AET0kj3wr0xkKKXCs8+BURCjkm0LNO4AhG
+	aYjrBv4SyRfvHc9e4R8x+xSJVJ+17S3IkvNtE+fYveaWqfZrVyJ1Jb8xXRROSw5eqw6kO1i73tv
+	NRElTl5Z5A7JpaKTf4FewuYpEGKnKhc2AtyENgaHI2VhQF1Ovx/vCgbJ3f4oKAQkCrMKbcjgPHa
+	iNQhETGGy4/vdG2w/PrW1h29DY2kuZYJH1o01d3X7D5mvPvGnMaS+vwe318azHZA6N0V+8EOjJF
+	L9r5enULJWVF6u7mXwR3ouYDfrninQn/eIyufIenRQj5QD6LNG3Y9JX+v7hpU2J8beMnUkTtehh
+	+rwDtuSJwXiysGoKF7/Z03W5F8wbuhFW5JBFSvasm2g068GvVskh4MRsTd0BE4LZQaV6TW6/bPa
+	qHOvsQLjHm49gLEFyLscOsVxSqgucAf9OCQj9RFVtPzv1dT35zg+E4VH91DTrDCYiV8EHbWOIK+
+	oiQNZ4ashcWyh7DxB9E14YEWNAJZttpaSy97MxIkZI+APeKIlkKqVicLjuwGwli2R953sPZnQOJ
+	JnUlKsEwjqgLGX/6nd3G3GzjTqRLtmCguo6/C1YHHMR88UM8KgYsyjOeO5zv6vZuBbSMKiqxyk2
+	snCePHLI=
+X-Received: by 2002:a17:907:a601:b0:c55:85f4:859c with SMTP id a640c23a62f3a-c55d101eea4mr79379966b.2.1796957970202;
+        Thu, 10 Dec 2026 18:59:30 -0800 (PST)
 Received: from laptok.lan (87-205-5-123.static.ip.netia.com.pl. [87.205.5.123])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0aa4e47sm36767766b.49.2026.12.10.18.59.27
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0aa4e47sm36767766b.49.2026.12.10.18.59.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 18:59:28 -0800 (PST)
+        Thu, 10 Dec 2026 18:59:29 -0800 (PST)
 From: =?UTF-8?q?Tomasz=20Paku=C5=82a?= <tomasz.pakula.oficjalny@gmail.com>
 To: jikos@kernel.org
 Cc: oleg@makarenk.ooo,
@@ -91,9 +91,9 @@ Cc: oleg@makarenk.ooo,
 	info@w-valzelli.dev,
 	alessandroturnaturi@libero.it,
 	lemon.xah@gmail.com
-Subject: [PATCH 04/44] HID: pidff: Fix negative saturation scaling
-Date: Fri, 11 Dec 2026 03:58:37 +0100
-Message-ID: <20261211025917.2662277-5-tomasz.pakula.oficjalny@gmail.com>
+Subject: [PATCH 05/44] HID: pidff: Remove PERMISSIVE_CONTROL quirk
+Date: Fri, 11 Dec 2026 03:58:38 +0100
+Message-ID: <20261211025917.2662277-6-tomasz.pakula.oficjalny@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
 References: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
@@ -109,44 +109,76 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: William Valzelli <info@w-valzelli.dev>
+In case of device_control being a bit mask, a logical_minimum of 0
+is a completely valid value and we already handle bitmask-type
+device_control.
 
-Negative Saturation is an unsigned magnitude like Positive Saturation,
-but since the MISSING_NEG_SATURATION quirk was added it has been set
-with pidff_set_signed() on the __u16 left_saturation. Values above
-0x7FFF wrap negative, so the common full-range 0xFFFF becomes ~0, and
-values up to 0x7FFF are scaled twice as large as intended.
+PERMISSIVE_CONTROL was always automatically detected, and set.
+pidff_find_special_field was always re-run in such cases. The quirk was
+never actually checked, so it didn't DO anything useful, besides being
+shown in the quirks mask during debugging.
 
-Set it with pidff_set() again, the same as Positive Saturation.
+We already have all the necessary info coming from device_control
+operations.
 
-Seen on a VNM Elite wheelbase: with Assetto Corsa Competizione the
-device received 0 for negative and 10000 for positive saturation of the
-same effect. After this change both are 10000.
-
-Fixes: d9cef0989ace ("HID: pidff: Add MISSING_NEG_SATURATION quirk")
-Signed-off-by: William Valzelli <info@w-valzelli.dev>
-Reviewed-by: Tomasz Pakuła <tomasz.pakula.oficjalny@gmail.com>
-Cc: <stable@vger.kernel.org>
 Signed-off-by: Tomasz Pakuła <tomasz.pakula.oficjalny@gmail.com>
 ---
- drivers/hid/usbhid/hid-pidff.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/hid/hid-universal-pidff.c |  3 +--
+ drivers/hid/usbhid/hid-pidff.c    | 12 +-----------
+ drivers/hid/usbhid/hid-pidff.h    |  3 ---
+ 3 files changed, 2 insertions(+), 16 deletions(-)
 
+diff --git a/drivers/hid/hid-universal-pidff.c b/drivers/hid/hid-universal-pidff.c
+index f1854cfe42d0..6d98b68a7f89 100644
+--- a/drivers/hid/hid-universal-pidff.c
++++ b/drivers/hid/hid-universal-pidff.c
+@@ -168,8 +168,7 @@ static const struct hid_device_id universal_pidff_devices[] = {
+ 	  .driver_data = HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIRECTION },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_CAMMUS, USB_DEVICE_ID_CAMMUS_C5) },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_CAMMUS, USB_DEVICE_ID_CAMMUS_C12) },
+-	{ HID_USB_DEVICE(USB_VENDOR_ID_VRS, USB_DEVICE_ID_VRS_DFP),
+-	  .driver_data = HID_PIDFF_QUIRK_PERMISSIVE_CONTROL },
++	{ HID_USB_DEVICE(USB_VENDOR_ID_VRS, USB_DEVICE_ID_VRS_DFP) },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_FFBEAST, USB_DEVICE_ID_FFBEAST_JOYSTICK), },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_FFBEAST, USB_DEVICE_ID_FFBEAST_RUDDER), },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_FFBEAST, USB_DEVICE_ID_FFBEAST_WHEEL) },
 diff --git a/drivers/hid/usbhid/hid-pidff.c b/drivers/hid/usbhid/hid-pidff.c
-index d0638f6b5a78..54ad6c8b8508 100644
+index 54ad6c8b8508..eda14d59e8c1 100644
 --- a/drivers/hid/usbhid/hid-pidff.c
 +++ b/drivers/hid/usbhid/hid-pidff.c
-@@ -634,8 +634,8 @@ static void pidff_set_condition_report(struct pidff_device *pidff,
+@@ -1268,17 +1268,7 @@ static int pidff_find_special_fields(struct pidff_device *pidff)
+ 					 PID_DIRECTION, 0);
+ 	pidff->device_control =
+ 		pidff_find_special_field(pidff->reports[PID_DEVICE_CONTROL],
+-			PID_DEVICE_CONTROL_ARRAY, 1);
+-
+-	/* Detect and set permissive control quirk */
+-	if (!pidff->device_control) {
+-		pr_debug("Setting PERMISSIVE_CONTROL quirk\n");
+-		pidff->quirks |= HID_PIDFF_QUIRK_PERMISSIVE_CONTROL;
+-		pidff->device_control = pidff_find_special_field(
+-			pidff->reports[PID_DEVICE_CONTROL],
+-			PID_DEVICE_CONTROL_ARRAY, 0);
+-	}
+-
++					 PID_DEVICE_CONTROL_ARRAY, 0);
+ 	pidff->block_load_status =
+ 		pidff_find_special_field(pidff->reports[PID_BLOCK_LOAD],
+ 					 PID_BLOCK_LOAD_STATUS, 1);
+diff --git a/drivers/hid/usbhid/hid-pidff.h b/drivers/hid/usbhid/hid-pidff.h
+index c413aa732842..f5e07ab9587b 100644
+--- a/drivers/hid/usbhid/hid-pidff.h
++++ b/drivers/hid/usbhid/hid-pidff.h
+@@ -12,9 +12,6 @@
+ /* Missing Paramter block offset (0x23). Skip it during SET_CONDITION upload */
+ #define HID_PIDFF_QUIRK_MISSING_PBO		BIT(1)
  
- 		/* Omit Negative Saturation if missing */
- 		if (!(pidff->quirks & HID_PIDFF_QUIRK_MISSING_NEG_SATURATION))
--			pidff_set_signed(&pidff->set_condition[PID_NEG_SATURATION],
--					effect->u.condition[i].left_saturation);
-+			pidff_set(&pidff->set_condition[PID_NEG_SATURATION],
-+				  effect->u.condition[i].left_saturation);
+-/* Initialise device control field even if logical_minimum != 1 */
+-#define HID_PIDFF_QUIRK_PERMISSIVE_CONTROL	BIT(2)
+-
+ /* Use fixed 0x4000 direction during SET_EFFECT report upload */
+ #define HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIRECTION	BIT(3)
  
- 		/* Omit Deadband field if missing */
- 		if (!(pidff->quirks & HID_PIDFF_QUIRK_MISSING_DEADBAND))
 -- 
 2.56.1
 
