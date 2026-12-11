@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.126
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980275;
-	b=PHDDXwFhh4my8GZrIZu/sTysIKYWGGyVAD2RBgcy/bPJVKvgvhFLGPi3hExzITHdOQnq
-	 xLrLj5gO6MQmhm9Pt05JRJZl9GHHdg2L2xMEZVgKwoLQXGyA4iaQzleaYJHZybh6Kq8yf
-	 Ehm9U1QBQzUXoygpZgBAEZXBtDAY15P5lIZyAiG8aEdrVKRdzBZy0aGwjIsVBq7sKp2Uk
-	 lUyVe2urwWsiVZSTAc4kxSkSAkfD3kuSQiP8D36oJ1TFZccra5sanPG6eJkFN7KhOgpON
-	 QQwKJ1ds4B16pyDc3JVrmpFxPapsDMBK3L8sVPENJ9Za9wJHChcN0Adu+7ww03lEnGg==
+	t=1796980323;
+	b=JDFQ2ao1wrH0IPKbgn9KjKWGVB8CAaXjstikECWcBelJihQLCNpT6cHX9vyLAVkKyzx1
+	 lyIMVvgmoxuOQjWg6P0I+NszfropQasNdPE6EhUVVcPWdu1Clo6MRFqqxd+as7/Npxzpt
+	 1ctud8N8QhaCj9KP44pcUzT+G/vey+tIj/j8k7E1+FoJi0Bq426JjJlbooCmg2C8LMB2W
+	 Ghe7h3CXpnwyveaG/AiMXDifzwOVL9tAYc1Mh5PgTmueH8eLyhG0iMZISZEzbU+5lQ4fq
+	 WK+DlNJhfRVbS2mA7SSY1WMQYVEhMTRj5ttMpkNlmB3EV3UZCkZ2ge6hKUPjs14qGhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980275;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=gf953cZSQCdImmHGteP/jTuA7hytekTgSk0SxMqSUJo=;
-	b=s3/Kksaq2pnV64k8auK/BtKEuS3gNSDNBhZ2N18Ok/4G4StQlB1nQoJ+Nzeq9X3fB3Ii
-	 I6zrI+yssymYaTjTtxCByzc7SgDhxfZixJ8aYZ4lv1mXOfPB0f0d9M4yYYgjoJLdcxT9e
-	 BZZswynA6kCf8XI5mwMlwfV6Jq9g3L5Rnf/jXgtFAY1xVDZM9qF/0EfOk328XDT0E3rNq
-	 prpNieMVdJ2UkqgLi94KrJIYaxH5eCyrw5KUejpNNsh0tpeHZDhkYrlS4Wd6mKo3DiRhU
-	 d216eXQSygkP558pefmmqXoNDsUxBdGoLJSc5FfRCaeomHWd7I+PLp03vD49AQJEStA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980323;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=L/VtSscsrIn3Z4Qbc32j/+bx6+3ZZ+Nco8H8n8nN7mM=;
+	b=eatZCkKGBvvPFhdzd4KQa50iwIqci56ACKMdg9J/1taBGdzSy4U07wc+O73Vh5i4AiL0
+	 pj7ltRreiZxkZbjkQf4yoXwRpZdnr3Ul+nfwI5BRyw1xVw6L4dSssgoNrQTfJQzpXg+X2
+	 /2X0md1WsNCPPKAkcOodQpRjFpWc+q9XtVaVEDqsKxgIBtH7Dlm9KivBWH5zx+bxMBjuS
+	 0J2FLa+wCbdkAyYkZ+DlMAOqBdYyJEfq3EApXNqx1ICi6qxvPgfr8TF80Kja+7TDnhWGH
+	 bBqjU9pfctxUYYIQAT2VZ3nbJHQy5GD5av/LL7sBSYcXjzQqON8oW8qJMiB7FRkiMHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=f0aqYUn5;
-	arc=none smtp.remote-ip=95.215.58.126
-Received: from mta1.migadu.com (out-126.mta1.migadu.com [95.215.58.126])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHONipDr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 232F8606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:11:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 232F8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 638A1606A31A;
+	Fri, 11 Dec 2026 09:12:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=f0aqYUn5
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=f5Wq1GBLelv/vlmdViy3g5Rko+KW6ccOr0u/NPvSXpI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796980273; v=1; x=1797585073;
- b=f0aqYUn5LNwkDNmbVh0YNPp+1KlwZ2Yxc3TRQfEiogxdF3bnPr67KZ7ewtC982csdgiCA3Qt
- pGNScFZMkX3JoLp0E05A2GPkOSy0OpKF18PmX+S59OGMUmb3HCk0BZo5MLT3ZMawL52lQalpP3x
- Qc47a/CLFgCQc3Rqy59JzciQ=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 9a96aa416689bb0e;
-	Fri, 11 Dec 2026 09:11:04 +0000
-X-Mizu-Trace-ID: 9a96aa416689bb0e
-X-Migadu-Flow: FLOW_OUT
-From: Atish Patra <atish.patra@linux.dev>
-Date: Fri, 11 Dec 2026 01:10:30 -0800
-Subject: [PATCH v10 10/10] tools/perf: Add RISC-V CounterIDMask event field
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHONipDr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 800831F0092B;
+	Fri, 11 Dec 2026 09:12:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796980323;
+	bh=L/VtSscsrIn3Z4Qbc32j/+bx6+3ZZ+Nco8H8n8nN7mM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nHONipDrm7Y7M6iEcnZME/nxa9AUpIQK7+eCKmw773wW4kwWxlE8Zkh05i9Yh+yb+
+	 ANUKq4nfovhVOJN0rzycTJrIh6NS+k4KpXKh+eT2sYInw9uPmkUk0jYR5kfVyYY5ca
+	 4H6Wjkx4f102qHHKVZ8Djsrx1xL7l4lhIMiMTMq2wdT1t/4I18IsZSr9a5hmx5/jJu
+	 InhK6w01hQYpAvrKNnSBRKgGwCeuLfuHFkkO7vd7fevgrTjiDnUQ1x1ZIYahTJPGPv
+	 CpNPnaj5Y7oO6oNPUb1C4MYF9v4xUVuaq5kEQGMHasgZrI5SBw2VtDIqne+3Dekicy
+	 Fe46poyzKXaSg==
+Date: Fri, 11 Dec 2026 09:11:58 +0000
+From: Lee Jones <lee@kernel.org>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
+	Ulf Hansson <ulfh@kernel.org>, mfd@lists.linux.dev,
+	linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [GIT PULL] Immutable branch between MFD and Regulator due for the
+ v7.5 merge window
+Message-ID: <20261211091158.GI49569@kernel.org>
+References: <20261202-ux500-epod-regulator-removal-v3-1-9778bff59110@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,56 +59,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-counter_delegation-v10-10-f1cf3eba83ab@meta.com>
-References: <20261211-counter_delegation-v10-0-f1cf3eba83ab@meta.com>
-In-Reply-To: <20261211-counter_delegation-v10-0-f1cf3eba83ab@meta.com>
-To: Paul Walmsley <pjw@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Will Deacon <will@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, Atish Patra <atish.patra@linux.dev>, 
- Anup Patel <anup@brainfault.org>, 
- Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
- Ian Rogers <irogers@google.com>, James Clark <james.clark@linaro.org>
-Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Conor Dooley <conor@kernel.org>, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org, 
- Yunhui Cui <cuiyunhui@bytedance.com>
-X-Mailer: b4 0.13.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202-ux500-epod-regulator-removal-v3-1-9778bff59110@kernel.org>
 
-Counter delegation lets supervisor mode choose the hpmcounter for an event,
-but the hardware may only allow a given event on a subset of counters. Add
-a RISC-V specific "CounterIDMask" json event field, handled like the other
-arch-specific entries in event_fields[], that carries the allowed-counter
-bitmask through to the driver's existing counterid_mask (config2:0-31)
-format.
+Enjoy!
 
-The value is the bitmask directly so no counter-list to bitmask
-conversion is needed, and because the field is RISC-V specific it is a
-no-op for every other architecture's events (unlike the shared "Counter"
-field).
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-Signed-off-by: Atish Patra <atishp@rivosinc.com>
-Reviewed-by: Ian Rogers <irogers@google.com>
-Signed-off-by: Atish Patra <atish.patra@linux.dev>
----
- tools/perf/pmu-events/jevents.py | 1 +
- 1 file changed, 1 insertion(+)
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-diff --git a/tools/perf/pmu-events/jevents.py b/tools/perf/pmu-events/jevents.py
-index 862b24e0a2fba..bbef8fe3022d3 100755
---- a/tools/perf/pmu-events/jevents.py
-+++ b/tools/perf/pmu-events/jevents.py
-@@ -390,6 +390,7 @@ class JsonEvent:
-         ('EnAllSlices', 'enallslices='),
-         ('SliceId', 'sliceid='),
-         ('ThreadMask', 'threadmask='),
-+        ('CounterIDMask', 'counterid_mask='),
-     ]
-     for key, value in event_fields:
-       if key in jd and not is_zero(jd[key]):
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/lee/mfd.git ib-mfd-regulator-ux500-v7.5
+
+for you to fetch changes up to cd78a5e6eac2b5aa356f67aa7a24bbad41ec44cb:
+
+  mfd/regulator: db8500-prcmu: Remove EPOD regulators (2026-12-09 15:41:52 +0000)
+
+----------------------------------------------------------------
+Immutable branch between MFD and Regulator due for the v7.5 merge window
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCAAdFiEEdrbJNaO+IJqU8IdIUa+KL4f8d2EFAmsbvjoACgkQUa+KL4f8
+d2GhHw//Z9MRKJ6k17SOkBEJhtSWnCpxn4Pfp/fnHkn59SBcJ2Pi2sVx6e4zvaQK
+3p3+fg6wYocbJHC4JCHb9pvi7eNMXQOtrl4LmcZVvB28wI9WIt6pjJvF12V2L6I1
+Mv+gR29Gf+jjhKK6543jcwPutEej0nyr6kgqUBrhcQH8JMVSD3VnHgKDGn6qcuvx
+ehXGSZ+sVPY6687oNY/irE9Wp6H3gN7IQjgkCDPFcHT2PbO7Diu3V63h7X+lftje
+PWTV4vFzAe3CuH5Pds/FLUtuKLj+PAgrE/ARCgXMLzmWYrceJBt1OAZ+Z6Dq4LB8
+azTKJWMwPa+nGMez7Ojuay6ZV2EtBq/rr53gg5w8ubY7+4iTNM+ve40H6C7dskbU
+Qce78EotW86epU9s9SP9rKwvK3Y37ibTLA7iMUeHplUzu4GJBEDpzAQ2nBYOk8pl
+uwYKzqvRtfYYZ7fhdPjSiNYMsTKTS+1sqlQmnt8eDrWuYpmaTL3MkdC6XD08HGhR
+H4jvB+62DaRMCcOBJodmh8tLOmXWmMI48KIcRh13bS03+mAJmRbkUG4IFLhLVFdy
+nUVyZZyo7tCNUyRbIAEFH6AZN3VMasykerZE3P74NkgxE7z1hHeA+JdPBo+b5KRi
+wUWn90ItgrR45rB+EcCUMIm56+YOR0b2+PjVOp6O4crohuiyzk8=
+=Fg8n
+-----END PGP SIGNATURE-----
+
+----------------------------------------------------------------
+Linus Walleij (1):
+      mfd/regulator: db8500-prcmu: Remove EPOD regulators
+
+ arch/arm/mach-ux500/Kconfig            |   1 -
+ drivers/mfd/db8500-prcmu.c             | 239 ----------------
+ drivers/regulator/Kconfig              |  11 -
+ drivers/regulator/Makefile             |   2 -
+ drivers/regulator/db8500-prcmu.c       | 501 ---------------------------------
+ drivers/regulator/dbx500-prcmu.c       | 155 ----------
+ drivers/regulator/dbx500-prcmu.h       |  55 ----
+ include/linux/regulator/db8500-prcmu.h |  38 ---
+ 8 files changed, 1002 deletions(-)
+ delete mode 100644 drivers/regulator/db8500-prcmu.c
+ delete mode 100644 drivers/regulator/dbx500-prcmu.c
+ delete mode 100644 drivers/regulator/dbx500-prcmu.h
+ delete mode 100644 include/linux/regulator/db8500-prcmu.h
 
 -- 
-2.53.1-Meta
-
+Lee Jones
