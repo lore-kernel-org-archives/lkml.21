@@ -1,42 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996738;
-	b=3YfkbmUMkE4FCVabYs7fpuamIYn+B9emBL15K7zA+xnN9ykEUnbUjiqa3VmJZqjRNREs
-	 YgyjnyNF6N83KhYRFqvUxax/BEq2T1CVItsI9jHpWuQG2akiElgjyeAEavh6l5U95Vajr
-	 49cLRQHxFE+lLf7Aj/gkjqhWsez4HwVfiw/CB5psE7p0CGW+Ui63pQa0HVUocbw4IiU7g
-	 ViS4evajQDdBdgzm+uetZt4ot5SJOpwGTro/QX1F3U1kvON7U7HCEPZWVglY/9CcuTjh7
-	 8Wxjmmdi9hQhNUbgwtZ9kebAi4/UaCuvL8qNBNClIvVJuWMSSsYqrDY6ief+07FelhA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996738;
-	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
-	 X-CM-SenderInfo;
-	bh=5G3s+RX9jr2KKO4ru2urOP01ml+7AuRxls/qk1KkQyw=;
-	b=3JPRUIOydqQNLsmF3FLPxXF39qczV+fWaEbiPa/1suUPqU1X2vn95LEsySj1AslvV+Zw
-	 VGmCYZiddVYukEwJaADnfX4CAhXZLc6Wzm929F4c4UXOvETfKXF7vep/lNEg1U1eHNSfk
-	 +3YpjdHJNfjzgCPKyPlxO1Dxo0tnvueXRe1iWxbZ2sA/Ev2PGCVAkTRBPG1EM7zhjNZ+W
-	 tZBq0ZGEyiOPb9nCO38Yx4eND36NecvRegn5khyZlFGPERiwkEbmT+r7X04htypfQqJCp
-	 5edULhJo3NYhbkEgMSjN0ptX1vEd0e9gMnFgcrUdHH4peZC5Ed8VbZYB72I0ermOT3w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iscas.ac.cn;
-	spf=pass smtp.mailfrom=iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.25
-Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796996788;
+	b=XbMM4EhxUX11rqsI7SsPJrehUV2tJQpNDjNYEZYc4T9cEGs+uIFthWhyP7f9/SEAqh3X
+	 FaTvJmnNUZqc8aJ4ZMCaYGa1QTIFk5D/GaxSBZaLXxOT0342oo4RIEc1VpYFsYYGEg4JY
+	 P+4cnN9/u2RnzAmVNPBjhs7rsKK/Ch6ms+SMzir6kBjuFpAG7JZO7mNJeRKI8zYpv8kDr
+	 ssYwhtkr5SgXyEYtx07E71YWHRrJamIrcxrlMkyWCOAqisq1HRkjbJBnAdtqh7+MESDne
+	 Y/ALLvo58uTaWItSRjsCJjiG8Y/POc+RAGw5D+N3gK4rJEH+P3VkFwhQqq1m3kTY05Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996788;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=yIBMPyGVGVGAh36kNOaj181NnvBdEYbVsevy5R/kI3I=;
+	b=v0BIumGwRw0NwM7g6RKJT+iqNmL0bjmAktIk4TWNL/9InJoCMgzdo87XhlAu1OgXYarl
+	 FFRXbQyy89MlJ4Zs63lWTO6l4YdrXEC3V+byqupr2S31ofoX+4jY/cbMULij6dRta6k/Q
+	 mdp6UMztTnabwTspQQH6cbc1R2EVZUO29q/m4g12F0y08YPiyuFBkpGJfQ2MrraiR4jE+
+	 2zygAg7bYxMeh1+wmR8wIitYEsMo4xkm6Gwxh+dTUAAiBXuA/9mOS69BgBltJoon4D9UT
+	 2WLewRv0Dlfco5YhavD1FW2IRSD2XKifsr14rmXixIPLk2ObwNjHuXkn5CaPbhwXmEg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LDWuyCWQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1647D606A31D;
-	Fri, 11 Dec 2026 13:45:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1647D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
-Received: from edelgard.fodlan.icenowy.me (unknown [112.94.100.186])
-	by APP-05 (Coremail) with SMTP id zQCowACXM7lf_htrnzIJAw--.46606S2;
-	Fri, 11 Dec 2026 21:45:04 +0800 (CST)
-From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-Date: Fri, 11 Dec 2026 21:44:55 +0800
-Subject: [PATCH] perf symbols: skip local label names in RISC-V binaries
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EC15606A327
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:46:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EC15606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LDWuyCWQ
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so1983851c88.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:46:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796996787; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fb1hgrGdeg/5MG1d5QgAJwvn44KJpwg/9L9uvnJeBrMXKxrcROJXiznzK9lC64xDFI
+         8MSKzdx5LwZrZGPbMkjTm7wIM5k9OdNlW4p+utLvr3YHQyHJ2RLeinYh46uDOcejF6hw
+         tIOwdPzii+xPg4NXUJSfuT/Zo4sHVDdffxSzi7EtpwaCf4v5G8vo6o0V2RrQ7vGrilDG
+         DLVE1RvweS6uCo5X2htVYHvP+feGgMX5/d0OESKxXyJEI4fDMuNZnpdzUsnRdh7unzBZ
+         fC9XfHeIQ5tfv/Y2taZzjhEUURr8t7pgHl6qsxF7ZUr/n8fUeaksXeq7YL4/bIeWYzR7
+         aKmg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=yIBMPyGVGVGAh36kNOaj181NnvBdEYbVsevy5R/kI3I=;
+        fh=p6w3o2N3xotyLrzO5oWmdOyxzEyOWJCzUzDaslobTCs=;
+        b=MxH0zblx/34oYjutyzh1JlOFplcUMQlrXExxSEgA6StAwUQXXQ7rfd0NiN/9Doab2z
+         f+ohj4c7LSiH/KY4w1FapZGrexbfdOhld57J0MG4MjZiURQT0JqhL9C1ZhfexJiip76/
+         5PShQ6kS5yW/j2a8RKXBKDQFr05epMY4hsFxnZfv2SxxTxEa4Ju5LrAZiHkdvb3p5uQO
+         iuCPgsGVaDkpLigX/FHax7l1QI3YO7JqtleOaBr4NKwBXb3wPMjkYhsGRwbJqe4ZSwZb
+         Wob/ZG1DdEnWBmb9yA+aNn1Lor59Zk5lKdM2xvQJw5/pRD62pm9neEtRSZFeQ6fKSEJi
+         jlZA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796996787; x=1797601587; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yIBMPyGVGVGAh36kNOaj181NnvBdEYbVsevy5R/kI3I=;
+        b=LDWuyCWQcyhYIyU1Jz4x8BF7xLYEE24ceCibIVQaNVmd5cqWmPp+RaVwiUkBqIL6f7
+         uR0ub49rUb+TnzOo7Y672UwCpiUPXYvB6kux1OUyrcnL10WqbkqYqXm8+Nq51tvciNaA
+         kkSyimFCKY9ALUUBrprPlKA4pYee5diKr6y+OyF9XrhU4MSDLJa6ce0SnQl52TPaA5M9
+         aQ18PJE6RpFZoWiBCksR9UyJY1K2/HOgdscZ/Pq2/9xuM7UMmrVh8WCi4gGZMD0hv1P2
+         f6Ma1HlcruOfVMZIrOOwCOXwkrlrUEUKdl106KlioGkMlMdVZo/gDnZrgtOmgR97NU+5
+         wC/w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796996787; x=1797601587;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=yIBMPyGVGVGAh36kNOaj181NnvBdEYbVsevy5R/kI3I=;
+        b=Tu7wg97ifi2On/L8ceEhailIf580j1+ISdJKSoZmUWrJExf2+IZKBTaT+7PnecMy1A
+         2uKF0lj13qc5zE6JpXZXt6lSiM7VEqKFi6Cml9G6ye3GmSgATksGENxbKJI0qpf8ulTm
+         AflJfomYjUSmsaKrpO9u5R5WG6QZvEgLjrTiEtOuSDD7z7ck4tDPP+J8Onkb9/ggWQBQ
+         0hF7gC0kJs03JZhIIblQyF+0Rtc0uHjfG4uvTrQ39prfhftqty9m3fEA5ZaLPjoXsDP/
+         6PPM+VPZr8ohOjXtCK/MnJ75vwNHbxC1Us7eVtWwWXQ4TRR5sAppI2kxX65p2D6hWZiB
+         F3Xg==
+X-Forwarded-Encrypted: i=1; AL+hErGLIwa/gfacJN+S1ujV8hXC0+R1qHCEnWwj0rKiL5xyaS0YoakNu219YmzI8/OCCVEAkydWP9YrK3LmBok=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/gESZrjvjHVPnyoGg4L3SAJzZxoFub4hMXM7uYjeZmEuG8Jbz5
+	WBdCoK2xWjYQ3OcLO5vmjewyxZgVfSX4LQ9YVz7frR2VH2T7d30mHMnZprAs98uh1RJ2WratY5s
+	gwjRg4J5MDSPbv2Wz+X0Bgy805XHLOt0JSxqJhVWK
+X-Gm-Gg: AZFdTZfgFJVg6mSudIUu6GwvTZMkewjios/x0V0R59FJBHJvToGS/IdWgGP0QVM87uM
+	lcYPM5snBeBlASUylB6jrztr7gZuwe7M6uRePvKu0PHZObTaIWgcC0EtGR8u8IDD/5Rb5Gu3hQU
+	QBqTyq8Rx0KRkqCsoaVvNMBTgJSHtargseoRVQKpqj4wWg2jSnofQU4aj+moiZZOR3wS4Yn8Wef
+	kti69bUlJPDs0jM/oqU1rtvco58QZCiwlMgHkcDbqXBPw8KXGbrumhiyiR6KI35PPCmwCdtCbVL
+	JSzDGGlc7AxnesyhkP/KhLRg79HYOl0orIzuUSMCKMIitOIpUkNL/L6VV5V+v4f8oFIAtoqlyZI
+	Idc0CHuTkMJxqfKVPEsuM6+NCO/ucTJmQu05PrOU8tiGr8tCVVQEqX6xw8Cfr0sDQzcpMVs3XaS
+	g5zloj4vJz68fl
+X-Received: by 2002:a05:7022:5f07:b0:1b5:b9a4:803a with SMTP id
+ a92af1059eb24-1b614de58b2mr2060042c88.26.1796996785958; Fri, 11 Dec 2026
+ 05:46:25 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -46,80 +104,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-perf-rv-ignore-local-label-name-v1-1-f41cabe3c33b@iscas.ac.cn>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNwQrCMAyA4VcZORtYAhP1VcRD26UzUtuRziGMv
- btVj9/l/zeoYioVLt0GJqtWLbmBDh2Eu8uToI7NwD0fiYlwFotoK+qUiwmmElzC5LwkzO4peAr
- nkT0PQ+wJWmU2ifr+Ha63v+vLPyQs3yzs+wdo9zWNgwAAAA==
-X-Change-ID: 20261211-perf-rv-ignore-local-label-name-8c9d2b255f01
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
- Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, 
- James Clark <james.clark@linaro.org>
-Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-riscv@lists.infradead.org, Icenowy Zheng <uwu@icenowy.me>, 
- Icenowy Zheng <zhengxingda@iscas.ac.cn>
-X-Mailer: b4 0.15.0
-X-CM-TRANSID:zQCowACXM7lf_htrnzIJAw--.46606S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7tw4DZw1DJr1kXF1DZr48tFb_yoW8GrW7pr
-	97CF4fGwn8XFyF9an0qF4rXFW7WrsxZrZ2kr1ay3yfCFn2vF1DXrZFqFnxWr1jvr4xZa10
-	yFWjqryYgwn7AF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9j14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s
-	0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xII
-	jxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr
-	1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E8cxa
-	n2IY04v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4
-	AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE
-	17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMI
-	IF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4l
-	IxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvf
-	C2KfnxnUUI43ZEXa7VUbGQ6JUUUUU==
-X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
+References: <20261119065812.89959-1-songmuchun@bytedance.com> <20261119065812.89959-6-songmuchun@bytedance.com>
+In-Reply-To: <20261119065812.89959-6-songmuchun@bytedance.com>
+From: Alexander Potapenko <glider@google.com>
+Date: Fri, 11 Dec 2026 14:45:48 +0100
+X-Gm-Features: Aa3M54ps5wK_ZCXcahpJFlbo3pbRkjC_CyNthRpN7C7HVWc2HnQMeIEgm1HCyHE
+Message-ID: <CAG_fn=XB=yx4R_Jj5b+MCWjpZUCizRddGKKo9wa2wGj9g58W7Q@mail.gmail.com>
+Subject: Re: [PATCH v3 5/7] mm/page_ext: allocate page extensions early for SPARSEMEM
+To: Muchun Song <songmuchun@bytedance.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Marco Elver <elver@google.com>, 
+	Dmitry Vyukov <dvyukov@google.com>, Chris Down <chris@chrisdown.name>, 
+	David Hildenbrand <david@kernel.org>, "Liam R . Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+	Muchun Song <muchun.song@linux.dev>, Joerg Roedel <joerg.roedel@amd.com>, 
+	Lu Baolu <baolu.lu@linux.intel.com>, Pranjal Shrivastava <praan@google.com>, 
+	Ketan <ketan.kishore@oss.qualcomm.com>, Mostafa Saleh <smostafa@google.com>, 
+	Sang-Heon Jeon <ekffu200098@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Sashiko <sashiko-bot@kernel.org>, kasan-dev@googlegroups.com, 
+	workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org
+Content-Type: text/plain; charset="UTF-8"
 
-Kernel modules are partial linked object files, so many local label
-names starting with ".L" are present in them, pointing to addresses
-covered by other symbols (e.g. real function names).
+> --- a/mm/mm_init.c
+> +++ b/mm/mm_init.c
+> @@ -2705,10 +2705,6 @@ void __init mm_core_init(void)
+>         build_all_zonelists(NULL);
+>         page_alloc_init_cpuhp();
+>         alloc_tag_sec_init();
+> -       /*
+> -        * page_ext requires contiguous pages,
+> -        * bigger than MAX_PAGE_ORDER unless SPARSEMEM.
+> -        */
+We probably need a comment here noting that page_ext_alloc() must run
+before kmsan_init_shadow() and memblock_free_all()
+Otherwise KMSAN will silently lose per-page metadata if someone
+reorders this later.
 
-This fixes kernel-space callgraphs with a GNU addr2line (which would
-ignore local labels and report the correct function name) when code in
-modules are involved.
+This patch also obsoletes some comments:
+https://elixir.bootlin.com/linux/v7.3.4/source/mm/page_ext.c#L55
+(boot-time SPARSEMEM page_ext is now allocated early, before
+memblock_free_all())
+https://elixir.bootlin.com/linux/v7.3.4/source/include/linux/page_ext.h#L14
+(@offset is now computed in page_ext_alloc())
+https://elixir.bootlin.com/linux/v7.3.4/source/mm/mm_init.c#L2683
+(page_ext_init() no longer allocates tables via vmalloc)
 
-Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
----
- tools/perf/util/symbol-elf.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/tools/perf/util/symbol-elf.c b/tools/perf/util/symbol-elf.c
-index 1e2716c6af457..e3405d54e6081 100644
---- a/tools/perf/util/symbol-elf.c
-+++ b/tools/perf/util/symbol-elf.c
-@@ -1650,10 +1650,12 @@ dso__load_sym_internal(struct dso *dso, struct map *map, struct symsrc *syms_ss,
- 				continue;
- 		}
- 
--		/* Reject RISCV ELF "mapping symbols" */
-+		/* Reject RISCV ELF "mapping symbols" and local labels */
- 		if (ehdr.e_machine == EM_RISCV) {
- 			if (elf_name[0] == '$' && strchr("dx", elf_name[1]))
- 				continue;
-+			if (elf_name[0] == '.' && elf_name[1] == 'L')
-+				continue;
- 		}
- 
- 		/* Reject kernel mapping symbols for kernel DSOs only */
+>
+> -static void *__meminit alloc_page_ext(size_t size, int nid)
+> +static __ref void *alloc_page_ext(size_t size, int nid)
+>  {
+>         void *addr;
+>
+> +       if (!slab_is_available()) {
+> +               addr = memblock_alloc_try_nid(size, PAGE_SIZE, __pa(MAX_DMA_ADDRESS),
+> +                                             MEMBLOCK_ALLOC_ACCESSIBLE, nid);
 
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261211-perf-rv-ignore-local-label-name-8c9d2b255f01
+This now runs before kmemleak_init(), so MEMBLOCK_ALLOC_ACCESSIBLE
+calls kmemleak_alloc_phys() for every 128 MiB section and takes an
+entry from kmemleak's static mem_pool (default 16000 entries).
 
-Best regards,
---  
-Icenowy Zheng <zhengxingda@iscas.ac.cn>
+On a machine with ~2 TiB of RAM, that is enough to exhaust the pool
+and disable kmemleak permanently.
+I think we should use MEMBLOCK_ALLOC_NOLEAKTRACE here (matching
+memmap_alloc() in mm/mm_init.c) and drop kmemleak_free_part_phys() in
+free_page_ext().
 
+
+> +               if (addr)
+> +                       memmap_boot_pages_add(DIV_ROUND_UP(size, PAGE_SIZE));
+> +               return addr;
+> +       }
+> +
+>         addr = vzalloc_node(size, nid);
+>         if (addr)
+>                 memmap_pages_add(DIV_ROUND_UP(size, PAGE_SIZE));
+> @@ -309,7 +305,7 @@ static int __meminit init_section_page_ext(unsigned long pfn, int nid)
+>         if (section->page_ext)
+>                 return 0;
+>
+> -       table_size = page_ext_size * PAGES_PER_SECTION;
+> +       table_size = PAGE_ALIGN(page_ext_size * PAGES_PER_SECTION);
+>         base = alloc_page_ext(table_size, nid);
+
+We are unconditionally calling kmemleak_not_leak(base) right below.
+If we go with MEMBLOCK_ALLOC_NOLEAKTRACE above, we won't need it for
+`base` allocated in alloc_page_ext() on the memblock_alloc_try_nid()
+path - only on the vzalloc_node() path.
