@@ -1,108 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981768;
-	b=ouMeuo63pQwZTPbyaEuvPCn43qqC78oHP2NzYcA5Z4Le6Yk/2jZAeHztrn2uaywSIz2g
-	 CMD9QQHd7KKIykAdApdTesekgY++3Ye7eZ8oUCAdyTCOF/FXxnbP12fiojatX7BlWD82r
-	 0FC3STBafA/eXInDPt0YSDWfXd4aAj/RsozOEcgvQDsu3Dmh6hWquA74f7h4f8GqZe4zG
-	 gK1NOpadlH9irSJlJnH9wW9LXPFmHBdrLIE6Udbk+Fqos6LVzPWK6foDbHquNPaiElvoU
-	 dizwqfCJzHTaKFy8CAihVXQWjjip7dXHoOFm2Ej+/lfzJbuXEZ46FwWXqWCpLkHRgjg==
+	t=1796981781;
+	b=AIUGK20uePrZOXCdBsl1On2ysbYGPubdGxryD5I9htCC2p3WEI74rRA5BMl38CsdTsk5
+	 cAO13JmR7dICmRcjjVC4BU61K/Sb//DUoeDn3LclFGcLAqQ04rA07HHRsru3DO6HCcfi5
+	 q9YuuiMXP5dSKao+aInMRWE/DBLGjklVj2hk1WCqaHmXHqB43fbCAEV/qYw3gyGrbYq9K
+	 0EbkceZYiAlot/C5ou6TPGSGfdkoX9RRkB1SE4H+vZ4XmmPAJzn0sisd63ld1ZNaPr2Cv
+	 G+eBTZ8fxfD2Jo9DZFDWZgy5vDT6M9I/ydded0U6QtAmyQVlrY0NyG382Jy4Y7SDB8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981768;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ogos29G9WcHqNS3VsCo2KIrPGb4gBg77We4jVij7iuc=;
-	b=1MEupFDScAfVqT/S71qFL6uEaUGsyUnJGEfSak7E7vy0uKiVyYtGug4Ox14VyoXZqFD7
-	 X94ZNj04fAC2PVnxv+s30WolZ3Wd6DK2lPZzcO0BKTPfAHA3pxpU+1jXY2H28NTEiYOiL
-	 3yCV4BEtTudQUjUCUa3zczZil6LL27CPnuhUrDOI2OhkDcrLMnaj7o4JSL0Vrxf8fcWy9
-	 aOACIa0Qm8bz52xu4IXbcEUl4UtuI6rJEL5gnxSz4M9te6P1B+Ra3ioBnjY5esPGL9BOH
-	 ADPqamokiXcQ9zE29paRstCQC9nCuet4Z4zk6vqxLbsYgcRYgond3avBsQo/Uptdp3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981781;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=QxcLfXTtfsFvsYB2YY3T86bjMj24ZziHjkQg8XRPPEs=;
+	b=p2akubnW6+Pjn105wEbqgxJp/5GDCoo3bVnx7C+valLEIZs6hRx+yE1PbUUcq888HK+L
+	 RhC1oCr7DW/JK/+Qr0uk7/RKdXIi/HLlZf0XSuuRcjoNA9aGUWVduO9epA02E/ts0UiFW
+	 z7SnRnEOfLT19DuMj1JICrjpRmUU/3piNQ+G/RXw2xId8FDi1unqFHF5EaL0qFofXf9S9
+	 vyjb2hbJPVJr3gbvw1R2SpFXQ93IaL1amTf/CMSy98EpHMZJoEoO4JYWDazDjJlqlV/Cc
+	 EXR7uNLDPxZ6tlegfN9ac98C6cS99p/JHygPlK5NXBhnCgIp2V0g/za9YhD4F7wa5mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TAykcTHZ;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxnASQXu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 503FB606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:36:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 503FB606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 356D7606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:36:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TAykcTHZ
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-49d05d51553so4649555e9.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:36:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796981767; x=1797586567; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ogos29G9WcHqNS3VsCo2KIrPGb4gBg77We4jVij7iuc=;
-        b=TAykcTHZbE2FcvDtHNa4HATaO9ltifO83/4wUvN3AGsBXA96DN9GIGJfL4C1z2sYr5
-         MdI7kLu5cRUbPbSrPL6tcjI2IqWpHOJTZwrfqJAfFOffEdVyBs3owbqiXMvpI13UscZM
-         AIdl8JtQGFhYmoe6L4/xvLqIXDKMNRrObKqHiaedBvcRS6jMDlddwOIMy0KGVkYTSIoH
-         krm7zEFW9kDUpX2MUNyXyViNoTJbAWImnFbkJ9qnxsRiFCaykj76XvW4S8nSa/4+sO6h
-         jfb4m4WGHrojxIKR6UxKc/c8aOzy577jov5sfgUhgK3h46k75eUrIs1zG+JWziCeUR8D
-         le+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796981767; x=1797586567;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ogos29G9WcHqNS3VsCo2KIrPGb4gBg77We4jVij7iuc=;
-        b=rudixMsX9ZQGZNjP2fTK6ueNXo1od5/x335gwDKr7DWA0A7PKydm/zqW4SPi99h75T
-         lvieo31nRGz2OEbFbHRwmj7IXxsam+yfxGl+Q5dajJCbw4aYfSdCHYxp93yum6C2l3+j
-         fzUCQ8ANFi+0b0kekbQenEdgeFBYrxllghJWEIJOz0sSXM/1JKpVggfDpsplA1w5rpHC
-         1yc8H4LqgelZ98Eu0JzdR7EBs7aHisE+Q/SNGuXGmUVKfV2Oy2oPdD1xl6XRJwo9Bbl5
-         ZggUg4eWt7b6Srg9Sgq5JjnTaM0N0jJ0mfHK4OMkUtSCoo2PZ7fIgsCwiQBUPv93aH86
-         nxaA==
-X-Forwarded-Encrypted: i=1; AL+hErGn6OsMyzEkctRmotExajMl+x2TAuikPoVw5O3DkbeR7pX6FgLXSKgl5N2TWEmpD1Yx/sqfUBOTCpHNwF4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+cFZil1Ea8hQ5RX90T9eRFFeYJVH4FkKDRm2hRCHkAsOuHYN5l
-	xMUNkFkYu5CqcLcteSwGVlfkiG3EacD7PFpsVtPYwTi7aDFEYwHpr7p4
-X-Gm-Gg: AZFdTZcTk8pywPvGkT7cNjtzTYpG0554DkLH7q7caUzv1oPMyIMzk4yDRGV2FxmW2DZ
-	Js6zqJ+fHLRkxSNllQGU3DKbUbGsevq6E3OPhL/eRqssj4qbmiVRPHQaZDb6La2owv+AmxiZpie
-	IpgfZ8I0BlO2P14nP6eyn6QBYGMALGU1mYQr0XO8saI5PT3JMwdOB6mjsLO6Fsxmk1YJqFGHu1A
-	oND9yRUvvabI1wh01cyF/+Ow50vJrtUUPW1XGc6aoDLvUYc8O6BE7/9q/4OwrvoaqSzPq/YBW3H
-	PFN0gLxZ2FN+fNbiOFwdoe4+uh5EN4J9HgMehuokPknSMAXyQ73aaLmVnhQBS9nwS4GhFVSrAzt
-	nL0ZYxuKyuRyk0CmmdrQ8cyqKRksUBsMJmkLsoE6ynT7OnByjUHRQO/gxOz562Nj8t50GKAy4bs
-	aL+eHGc+sKiqAvFRIYDriW5aTG3nt0rulBja6En6eYr28AEEv0ZRYqt28xBZuRPcDhiHMbxQ5Zd
-	YrROYZ4ltyWDQ1jpo1Kg0GbGZC9Sv98tRFc6f/SB1yayWSLQ6hTPAZNMPH7o8TMcNk12zMmleyc
-	1dnCU7Mn7XWmREoadJloduwupqr95KrKwf1NGOc66mRhvS3xcI0wmXxjFvVKjXwVbLA=
-X-Received: by 2002:a05:600c:1daa:b0:4bb:e992:1ddc with SMTP id 5b1f17b1804b1-4bc27be245amr36369075e9.31.1796981766462;
-        Fri, 11 Dec 2026 01:36:06 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a79d559sm32030355e9.9.2026.12.11.01.36.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 01:36:06 -0800 (PST)
-Date: Fri, 11 Dec 2026 09:36:04 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Lawrence Lin <deduce@gmail.com>
-Cc: Steven Rostedt <rostedt@goodmis.org>, Petr Pavlu <petr.pavlu@suse.com>,
- Stanislaw Gruszka <stf_xl@wp.pl>, Masami Hiramatsu <mhiramat@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Luis Chamberlain <mcgrof@kernel.org>,
- Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen
- <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>, Krzysztof
- =?UTF-8?B?V2lsY3p5xYRza2k=?= <kwilczynski@kernel.org>, Yaxiong Tian
- <tianyaxiong@kylinos.cn>, Tiezhu Yang <yangtiezhu@loongson.cn>, Mitch Hen
- Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
- when loading them
-Message-ID: <20261211093604.7a207671@pumpkin>
-In-Reply-To: <20261210170918.983659-1-deduce@gmail.com>
-References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
-	<20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
-	<axbZLf14HnDcko0K@wp.pl>
-	<20261207181941.3384cac2@pumpkin>
-	<20261207133246.566a3ae9@gandalf.local.home>
-	<20261210170918.983659-1-deduce@gmail.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxnASQXu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B15871F0092B;
+	Fri, 11 Dec 2026 09:36:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796981780;
+	bh=QxcLfXTtfsFvsYB2YY3T86bjMj24ZziHjkQg8XRPPEs=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=RxnASQXuDjgvYX3CbD11UHY/z7rcvE0GW8kbyHONAT3S8EHb9BpOo6V6F79ZXwKDQ
+	 7pG6H6F99/UIs22tfk14aFXWNWeXvu6i95tCw1nUM2pyogOELWxcWfJlLahYXJIT2O
+	 xKKLa/l93aG6AZUyU7mqtpkn4PHgX2UF2BewdXBcLfNyx0wmL8JGzASb4095MrH0XV
+	 iVAsuexHDcem5KtyzfmzXLqeg4kKuWk0VXs6gKJwL/L0G5w1QRaMznKko1ZqHKTHQr
+	 em2EdMMQUVBslazzQvR75I2m5nFpLjS/Ku2gTVz2r2IuE/9XX41dtx6jw/7rUxdhrr
+	 V42lbycp0fUXQ==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id D3A7E198003A;
+	Fri, 11 Dec 2026 04:36:17 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 04:36:17 -0500
+X-ME-Sender: <xms:DcQba_Eg0psvMCIn6lqXgHkwO7Odr1LvaRgPLtYW6stcSOz0kZXdyQ>
+    <xme:DcQba8xC3o9wReNL7oCqPn-G4NpOh2dkTcd6myDLsHpOGd15zIIBMaArH4BjaGD0s
+    66HOJJEHyKUjGRSLKNBInsDcSc9O547f2NPjgxftE5jthJWKWDTU6M>
+X-ME-Proxy-Cause: dmFkZTEO9cEMvUIwl8eLkS8aSYydA8rAWaKKl/e9KnPjXot95fSIBpJC6dX3+43pKvR4uI
+    Dsh2EOatZfnLXpSS28eZDC1cJtybEAdqp3ZlMjQrc4s+VYe6CghhIiZYZfUhvZjatIS9if
+    Qr6Quz4RTBWlu7YjW/61N3ua3flJjSHucP6dpSQbphfdXfnxIssIiBN5GHSqCNnWz0HTCq
+    Sk1yMG2f1rNOvTxioQTxUv1Dsi73ryrYgb4MN9OwgRmOuEl902chLOK5ZvRc2v3CPposEP
+    MysFweE4kidpvoqkj0wKSel+BLYSaBdY2Q9pUO8Gshm3fFEzSu87ksmeoVX1rrtAzTunLq
+    HCfUlyHOxIEaybrKcDYpPTqL2FUdoLumUHx/C4HTm6nicDl1B6wQENijuim3ZlnbQ5bWxv
+    S1r7k1lrdo3aX7Uva2Mb+onwP6CaxX1xWYLauSb7fGSgZop9MJdJqyq0zKN3NfjXRg/qZR
+    JNtZ1plK842al1nBwo9+1v/CiXMZSiiYDVrdcPa9iQfnSLXKdkknFT3L6GR7Q9PJ2lEr82
+    klFO7P+AY/DMQdjLsGwj4O1g10DgLMjkvGJA7aAIYZNIfIzGi04CFWzhGixGFlQjC2Mw/h
+    S9oEgkhblOxUlC0R23p+tT7jji6NqM6rkVQfsP/8Y8ou+dVOJVXV+ksi7vJA
+X-ME-Proxy: <xmx:EcQbawBk1Q46m7Z2nkdCpddoWwM0OASXqmSaYCoAxBwFXSHHhu3Okg>
+    <xmx:EcQbawBEg2i9kSyoJsB3x7uqbGGgNnaLwc4a6iF35v0QMQkNtSTlTw>
+    <xmx:EcQba_oJcSli9iHYy3XmPIM3E0G2CJh3y58pcH8l7zEFodwGomnMkA>
+    <xmx:EcQba0DDANER64gQ3plhhCa14OGeLtguu8b1bFKQdytziC27UFFCGw>
+    <xmx:EcQba3wjmMdjZEEySqVjjEJVlYAWl8kTETMYVQcsEitFku0PcIapAuKE>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id EF6CFF80093; Fri, 11 Dec 2026 04:36:13 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,41 +77,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Date: Fri, 11 Dec 2026 10:35:53 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Saurabh Singh Sengar" <ssengar@linux.microsoft.com>,
+ "Borislav Petkov" <bp@alien8.de>
+Cc: "Eric Biggers" <ebiggers@kernel.org>,
+ "Jason A . Donenfeld" <Jason@zx2c4.com>, linux-crypto@vger.kernel.org,
+ "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
+ "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H . Peter Anvin" <hpa@zytor.com>, "Luis Chamberlain" <mcgrof@kernel.org>,
+ "Petr Pavlu" <petr.pavlu@suse.com>, "Daniel Gomez" <da.gomez@kernel.org>,
+ "Sami Tolvanen" <samitolvanen@google.com>,
+ "Aaron Tomlin" <atomlin@atomlin.com>, linux-modules@vger.kernel.org,
+ "Peter Zijlstra" <peterz@infradead.org>,
+ "Mark Rutland" <mark.rutland@arm.com>, linux-kernel@vger.kernel.org,
+ ssengar@microsoft.com, srivatsa@csail.mit.edu, jloeser@linux.microsoft.com
+Message-Id: <029aeef2-a7dc-4d6b-933b-59d4ec271a89@app.fastmail.com>
+In-Reply-To: 
+ <axt+nTj2GWI49arU@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+References: <20261210163806.1246348-2-ssengar@linux.microsoft.com>
+ <20261210205228.GCaxsRDNMBTiH0nrga@fat_crate.local>
+ <20261210230426.GB1957487@google.com>
+ <20261210232437.GDaxs0teJz2rz796Yc@fat_crate.local>
+ <axt+nTj2GWI49arU@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+Subject: Re: [RFC PATCH] lib/crypto, lib/crc: Select optimized code before SMP bringup
+ on x86
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-On Thu, 10 Dec 2026 11:08:45 -0600
-Lawrence Lin <deduce@gmail.com> wrote:
+On Fri, 11 Dec 2026, at 05:39, Saurabh Singh Sengar wrote:
+> On Thu, Dec 10, 2026 at 03:24:37PM -0800, Borislav Petkov wrote:
+>> On Thu, Dec 10, 2026 at 11:04:26PM +0000, Eric Biggers wrote:
+>> > Speeding up boot is valuable, even if it's only by a little bit (and
+>> > mainly affecting systems with huge number of CPUs).
+>> 
+>> I don't mind at all when one is speeding up the boot, as long as it is not
+>> a hack.
+>> 
+>> -- 
+>> Regards/Gruss,
+>>     Boris.
+>> 
+>> https://people.kernel.org/tglx/notes-about-netiquette
+>
+>
+> Thanks everyone for the feedback. I'll drop this approach.
+>
+> Ard, if you post your cpu_features_enabled() work, or convert the
+> x86 glue along those lines, I'm happy to test it on a 640-vCPU
+> Hyper-V guest and report the boot time impact.
+>
 
-> They differ on a module whose local symbols were stripped. After
-> "strip --strip-unneeded" amdgpu.ko has no symbol for 8234 of its 15957
-> ftrace locations:
-> 
-> - for-next disables those 8234 records and lists them as
->   __ftrace_invalid_address___.
-> - v3 zeroes them along with the weak ones, leaving 7723 records. This
->   is what the sashiko review of v3 pointed out.
-> - The build-time kernel keeps all 15957 records, as the weak ones were
->   decided before the strip (kvm.ko still loses exactly its 18). But
->   with the check gone the 8234 are no longer disabled, and reading
->   available_filter_functions hits the WARN_ON_ONCE() in t_show().
-> 
-> So deciding at build time is the only one of the three that tells a
-> weak function from a stripped static one, but ftrace_module_enable()
-> then still needs some answer for records without a symbol. If it keeps
-> the check for them, it is back to what for-next costs at enable time,
-> and the build step only removes the placeholders.
-
-Just zapping the reloc type a build time doesn't work.
-The full list of relocated mcount_loc addresses is needed to patch out
-the calls to mcount.
-For x86 the 'call mcount' could be converted to 'cmp $mcount,%eax'
-(both are 5 bytes) in the .ko file at build time.
-But that won't work for calls that aren't in .text or for architectures
-that have absolute addresses in call instructions (nios2 at least).
-
-I wonder if some of the work could be done by the module loader?
-It has access to the entire .ko file.
-(I've not looked at the module loader code.)
-
-David
+I pushed the PoC branch here:
+https://git.kernel.org/pub/scm/linux/kernel/git/ardb/linux.git/commit/?h=x86-crypto-alternatives
