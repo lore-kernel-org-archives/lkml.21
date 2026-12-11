@@ -1,78 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796972684;
-	b=YDttTW5VQsgNofSrN8jH46RH6SkEvPN73QY5lFGRYMTsEUmEh0lBpimMiIxsJCzTNb2l
-	 vqxvyO7R4mr0F5hw456xCRVXP5hJhy6QRZfao8D8MWyQLXrMIh888oQxPNWbftfW7FcHx
-	 Y8lMuwgDCw2/BW7qGiOpJpoTcrBrOWWwM9vdqk2sj/ApX1w3sxt4Qy05cjnZR87q59Miw
-	 6rlOUe4fBbVeBfwkzbtrHdKjKWvJdleMBJ1K2l529Y0CQLx5AKoTU7Zafbvj/KxoPEdpF
-	 Tyfauaq6a7hO0EK8IXfMfbvabsQIYXXI7K0kLIxAS4KqQrOX4AlnbwXvIWZ0s9Yi6Sg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972684;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version;
-	bh=0iON1EX8LXDTu+dg87JkateyDMWmGghp6QsysNOWwAM=;
-	b=1jG4kOjpyOkmKNpysahDVYwZfetvttXEFtKwrFq4MXPQ80/k5Qr30+Y0j8YU/M+HZYd9
-	 Lqwzn13RY0pjL5Pdxozs139PCl9MUDihcixzWApmeBXWBZApWJ6g+sKCGaM0slgmr1Oux
-	 s8Fe/As+WJWkXyzw1AE0qD4asp/7TlY4tL44nnje5osMynTbfRj6mulPosr4jxM4p2IHd
-	 cmLLuhPTZy7t/5hpMXlgj904gmXJslXIXz44rbd/YjYkWs/jHPLf4B2o0rgp+mltuMWrb
-	 JyUSpqSGL4zW5CSQ00ap9etU8iqTmjl1A6QwvQs2dRsHApGLuBwmLcavIZXwAPcNsMg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=X6Tq0AZz;
-	arc=none smtp.remote-ip=203.205.221.173
-Received: from out203-205-221-173.mail.qq.com (out203-205-221-173.mail.qq.com [203.205.221.173])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796972724;
+	b=2Nh7DkffHTXTMRrZksRlRIf5W2pph09FQh985zJcxo7Rp60E0jctdq00rAM9Jw3ryoXh
+	 RNrKsZrvodoSIJBZsDEZ5l7+XxmfdIhxPJQkD4SZI6EZa5sqR62SckEXqDL3+66Tv4ZBz
+	 nuthd0h4jUHDjxgwqjxI/pXud783bfBpKV1W4JUmPJtKq5fpOf0SHRJQWGvnwH1aorQux
+	 qK+IUQoWMT4EbSepRolYs0VLeC/xkzFwuB2zSBr4ANuIkoGry53DfoRl/ZAaYi2oXVKot
+	 thY+VnF8Gcsug598JNNaVeRZTvHZgMbR3VVPq65L1aTaSTjxvcuVsdS0jOCi8WTIPOg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972724;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NTsNDMBuz7zPhiY5EdCthhkTLILbhAv/FdI9gjXNQX4=;
+	b=QkqmoGMHQFt6StYK1atjhuXroN0JAc3hyFvZKlWrIhqJW9PA1auk3Woh/qsC8VolQVrR
+	 LuJfHsm9QybVyyb4tG13T3+j8vhIYwLlqu4WhxfDVPVX+o+IdcxU+12J1WqgRqobSE28Q
+	 GPivcGstoP5c8J6O8v3x9JfYsiyYgncvZEUFietTx9ZhVqNZCopx7KGc0eNWi+xgjk1yn
+	 5zBd+WN2jukA80AcvAtSvxv2r2Ik9LfoDhSNUUzaM/3XPaP4CA6WrQ5aNAa5tiATGL935
+	 jWVZOO1a9od5TKkinZmsukhE97oAWcwrQ4FOlB9lI/T5T/EcDAIR/BxIwtqkCu//img==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwBNa4is;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AE6E606A327
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:04:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AE6E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C52A7606A33E;
+	Fri, 11 Dec 2026 07:05:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=X6Tq0AZz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796972679; bh=0iON1EX8LXDTu+dg87JkateyDMWmGghp6QsysNOWwAM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X6Tq0AZzKKsN4ru8Viu4uxvvVtlvFdnLAwYWYUzGQ3RcwpnajwwRut6Fh8/UoMfMt
-	 v8h8Xq6Cuq+21MwEGtmh73Ij81gHI7HgtUM+2h15Hzb7QNIEbya0vPabK9WuDPuOER
-	 EgnXrTxpx0VOzgNzSEfjON0YA6k7Xx5gJdfTOScQ=
-Received: from [127.0.0.1] ([14.103.216.145])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id 125982AE; Fri, 11 Dec 2026 15:04:37 +0800
-X-QQ-mid: xmsmtpt1796972677ts17jj6mn
-Message-ID: <tencent_6852A2A61E0840C5171B8F679712B6AED805@qq.com>
-X-QQ-XMAILINFO: NTROUgtLnrF72eN0hf+kqrSBPWmcmDZ2l+vcmMyu7C03Yce/FJElcQ/WTnuOUi
-	 XdPXZCMO6pj/UFNGYyCTz9rFPGjY/Y/+2ktLu7+mBTe931T7WUT+urk7xZL66cKYtZ0yrCNaBL1k
-	 A12EcZBBRxmT/iwgT2UjM8wMHG5gwrJuq8D4pO8HOEi2QQgjCgr9Yo/hr9Xfk4HkVZntcy/XSJ3I
-	 /pFD3UUIaBW4SH//XuVY3ss1PbaZoUEwlmnvG0YtVqXRs1DFJQGwWrcZw2Fimvsu89mO4gSs4MLO
-	 rLu9hqP5OINyUiIK3uEW3fIDj5VyxyUsO7XCjr/BNCk6kHcwmj/Vyv4NR8nSIF8mmecdZxJ8PzZu
-	 bQVTZ2yhRWydglHPp+/x9hTaU/GcG3SihAy7p2IcC7wswlTrS9M42RB2DD/P1uVXSM8ej4F4AwiP
-	 eCMAeR6OQOu9Vo4v+pCEE9+Es+7CyBqOF1y9Nuod5Ni1jkv9JhM7Wj0iVGDKW3jNEWQhxwISkw8E
-	 U3VVBx5oJcRXEOMPylNpCuWP/RtLT9hV7Ht8QaG5v29KrjVZpxDZ4kNqARCuqj8e+1iNFZundSp7
-	 bJc1R58vM/L8nS/z1sxpSUX3sUcaPeoFPqmf8Rn6jgKIrLvFmlDWm/WpcThPUnbMoGBaOIkNZ8Rf
-	 AczwKuEAMwvFuCBn/ZhySU7BQ5SWlNGEj0v4KkPCSPxglcULNS+FCXLIQPCkyS7fYrRPLKbKe9wb
-	 i5+PG6mzjsKXcsqMxmt/EmMjfc2hIwwNoHqn2O1M/aie7msDvYA5CbmsQiv8xEWlnrQArVDxhU4T
-	 rSI5L5LkGu43Aya4pRvPj5Ri2Gk3AHDe11c1UjE768RYp4VtWEIwPOf9Fv0/BdzH+XQKGOPD/7/V
-	 gpPGiTcUPk833hsrsvid/6HCaB0A5DIpGr18u+hufZuNctM9YB3QG4LNwOegLF6MAKLLkccGacbW
-	 8QssiijmNGVLzmSRbZCN9ir+l/izNPKP+rOy+dFbYsiR9jxDtJoDbwLIr464OqKJN1Ya+eQkFaz2
-	 nkSQyADQ==
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-From: kkU1444 <1691565877@qq.com>
-To: Willy Tarreau <w@1wt.eu>
-Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
- ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: ntfs3: SetIndexEntryVcnAllocation OOB write -- new issue or
- CVE-2026-64532 follow-up?
-Date: Fri, 11 Dec 2026 15:04:37 +0800
-X-OQ-MSGID: <1796972677.4976.0x12@qq.com>
-In-Reply-To: <axuCZ6w03QVddtH4@1wt.eu>
-References: <tencent_20F04476A561298B6D2460EA01009A7C1109@qq.com>
- <axuCZ6w03QVddtH4@1wt.eu>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwBNa4is
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796972724;
+	b=KdjZLtEJloeh+JH9/7TBTkGjQVKrbmt92ew5GCv2Hy4z6ylQLi7IlPWB4BYkv6LFXqN0
+	 1lhsXrBz4ioi+LQ5X5DEFwUWGEy4d503WdkCyI3Pbks1P05P9AoDkTGhKGTctjsVtH3X3
+	 IZ0aVUTNI0b2jXeXsqlvxedvz9gO+py+OXpPpS1CnJQbAKc6XTEUIqAv8afJBelmNo552
+	 qrCWyuO3qVl3x/5ITvbrEv/WumNoohiawL8pMaPB8B0K5xR7QurhJy3laJ4ZvKNbSUBqY
+	 I1ub5oqq24zFBLT/YOdS434/ILQ4v8cY7Q+g/GWfNNptCYCzg9oZuGFbB6OHxulWybA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796972724;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NTsNDMBuz7zPhiY5EdCthhkTLILbhAv/FdI9gjXNQX4=;
+	b=wkIRU+0obKlbO71i9F6TuADP75IxY/oHJm6rtRMECdLmsHuRx4mxfmFF1S02ibyLWfbG
+	 Sgs5BucY8deByywC1J7iT7Qt2NSs2Lv2zdLSRLz8W5f8YE0uxrwaBIYBLuHtQiLvymdrG
+	 0y3sWNyh875j065Ox4IW0iNY09Pp6FWI2MJX7dwVo29kHmJ9iZ2kPDlf8sVhuEqpLXed4
+	 RPKWOfa+4qRr4WY3F6dvzkHGRkdOuBd8v6HyX2vfxI5wS80s03U2du8laDkG6z8uBbFZO
+	 tFRwlrJQiQezyoOaBCPwetQkR+mV4j8OahOIJzHRiJBPvj/0dDtEaU0qaSOQ4oeRwsw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C8B411F00A06;
+	Fri, 11 Dec 2026 07:05:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796972724;
+	bh=NTsNDMBuz7zPhiY5EdCthhkTLILbhAv/FdI9gjXNQX4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=dwBNa4ishcac1ztQgbCiRR3w2PdOz6w7Z2AjD53bCrRPJHG/KqTgDPdjnmRh9KwDA
+	 r3aXYEodG4JBU4zidqcLeq/JJWfog5RcBSNpEPk1quKCTLdzhU/yuk/uHI/sYULBrd
+	 RhzDaHp2/3lp0aypt/NMDcy7ZOfZyUmaVA4ty/hCgWOPzvGEwbgu1NukMJqbGJNtQt
+	 P3j5ilSqMtqGZVyaJbU6YQjUkqsxhnS5FiwU7rFBzYB7pHjjuAh01gvXpQNndwVt44
+	 AeUzEXfW5EnfdeCJKcPhuP0QZ402S8X4hXaf58zIeJQzkRkprYep4nYoLHT+n4u3MJ
+	 3SadsGKIE+s0Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4E890525DF;
+	Fri, 11 Dec 2026 07:05:21 +0000 (UTC)
+From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
+Date: Fri, 11 Dec 2026 02:04:47 -0500
+Subject: [PATCH v7 01/65] nodemask: add node-state iterators
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,131 +82,139 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-private-numa-nodes-v7-1-1be29f58c80f@gourry.net>
+References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
+To: Yury Norov <yury.norov@gmail.com>, 
+ Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+ Harry Yoo <harry@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, Gregory Price <gourry@gourry.net>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+ Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Juri Lelli <juri.lelli@redhat.com>, 
+ Vincent Guittot <vincent.guittot@linaro.org>, 
+ Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
+ K Prateek Nayak <kprateek.nayak@amd.com>, Kees Cook <kees@kernel.org>, 
+ Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Kairui Song <kasong@tencent.com>, 
+ Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ David Rientjes <rientjes@google.com>, Len Brown <lenb@kernel.org>, 
+ Pavel Machek <pavel@kernel.org>, Nico Pache <nico.pache@linux.dev>, 
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Kiryl Shutsemau <kas@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
+ Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+ Chris Li <chrisl@kernel.org>, Kemeng Shi <shikemeng@huaweicloud.com>, 
+ Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
+ Waiman Long <longman@redhat.com>, Ridong Chen <ridong.chen@linux.dev>, 
+ Tejun Heo <tj@kernel.org>, 
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+ Dave Chinner <david@fromorbit.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org, 
+ driver-core@lists.linux.dev, damon@lists.linux.dev, 
+ linux-pm@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
+ linux-kselftest@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972715; l=2119;
+ i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
+ bh=G4ssD0bod7vgjZxwR56nCucNo1kgkEnObUnor5Z23Ok=;
+ b=tYTjfTAY7pysLl4qdJvCsuMNwSrqXEQs5aN63wd2YevgTF3JF3OtfOpVKU+pV1nM+lmBG5JIn
+ KxVGLbKnZ7aAZzvP5Rf5boOc9LKwL68CnM4Hc8XJ0qe4L0YWEcqMNhn
+X-Developer-Key: i=gourry@gourry.net; a=ed25519;
+ pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
+X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
+ auth_id=1586
+X-Original-From: "Gregory Price (Meta)" <gourry@gourry.net>
+Reply-To: gourry@gourry.net
+Content-Transfer-Encoding: 7bit
 
-Konstantin, all,
+From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-You are right on every point. I have now read Documentation/process/security-bugs.rst
-and Documentation/process/cve.rst. The report should have gone to the security team
-first, as plain text, without a binary image and with a patch that actually applies.
-Requesting a CVE myself was wrong as well; that is the kernel CNA's call. The public
-posting was my mistake and I will not repeat it.
+Add first_node_state() and next_node_state(), so callers can walk any
+node state the way first_memory_node and next_memory_node walk N_MEMORY.
 
-Below is a proper patch against current mainline. It also applies to the 7.3.7
-snapshot I used (offset +2), and it compiles cleanly against a 6.12.120 tree
-(fs/ntfs3/fslog.o, no new warnings).
+Add for_each_node_mask_state(), which iterates a nodemask intersected
+with a node state using the bitmap intersection helpers, without a
+temporary nodemask.
 
-What it does: check_if_alloc_index() accepts attr_off == end of the used region,
-because AddIndexEntryAllocation() needs that offset for an insert. The two update
-actions then dereference an entry that does not exist. The new helper requires a
-complete NTFS_DE that fits inside used, so the record goes to dirty_vol instead of
-de_set_vbn_le() storing to e + e->size - 8.
-
-The same predicate was already run against the reproducer image in a 7.3.7 guest:
-the cross-object run went from SKB_HITS=1 with the 8-byte store at victim+8 to
-SKB_HITS=0 with mount rc 0. This submission only factors that predicate into a
-helper and applies it to UpdateFileNameAllocation as well, which has the same
-pattern (e + 1).
-
-I am not asking for a CVE here. If this should be tracked separately from
-CVE-2026-64532, that is your and the CNA's decision and I will follow it. If you
-want it as a formal [PATCH] to ntfs3/linux-fsdevel rather than inside this thread,
-say so and I will send it that way.
-
-Patch follows.
-
-From: kkU1444 <1691565877@qq.com>
-Date: Fri, 11 Dec 2026 15:03:40 +0800
-Subject: [PATCH] ntfs3: validate index entry bounds before updating VCN
-
-When a log record replays SetIndexEntryVcnAllocation or
-UpdateFileNameAllocation, do_action() takes attr_off from the record,
-checks with check_if_alloc_index() that it is a boundary of the entry
-chain, and dereferences the entry at that offset.
-
-check_if_alloc_index() walks the entries and returns true when the walk
-ends exactly on attr_off.  That includes the end of the used region,
-which is the offset AddIndexEntryAllocation() uses to insert a new
-entry.  For the two update actions there is no entry at that offset:
-de_set_vbn_le() reads e->size from outside the used region and stores to
-e + e->size - 8, and UpdateFileNameAllocation() writes the duplicated
-information at e + 1.
-
-With attr_off at the end of a 4096-byte index buffer and e->size left at
-0x20, the store in de_set_vbn_le() lands 8 bytes past the allocation:
-
-  BUG: KASAN: slab-out-of-bounds in do_action.isra.0
-  Write of size 8 at addr ffff88800b2e3008 by task mount/758
-  The buggy address is located 8 bytes to the right of
-    allocated 4096-byte region
-
-Reject attr_off unless it addresses a complete NTFS_DE that fits in the
-used region, and route such a record to dirty_vol.
-
-Link: https://lore.kernel.org/lkml/tencent_20F04476A561298B6D2460EA01009A7C1109@qq.com/
-Signed-off-by: kkU1444 <1691565877@qq.com>
+Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- fs/ntfs3/fslog.c | 36 ++++++++++++++++++++++++++++++++++--
- 1 file changed, 34 insertions(+), 2 deletions(-)
+ include/linux/nodemask.h | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
-index bb8d40b..0657399 100644
---- a/fs/ntfs3/fslog.c
-+++ b/fs/ntfs3/fslog.c
-@@ -2997,6 +2997,36 @@ static inline bool check_if_alloc_index(const struct INDEX_HDR *hdr,
- 	return o == attr_off;
- }
+diff --git a/include/linux/nodemask.h b/include/linux/nodemask.h
+index 607373bd83ee..90bdcffa42ea 100644
+--- a/include/linux/nodemask.h
++++ b/include/linux/nodemask.h
+@@ -411,6 +411,11 @@ enum node_states {
  
-+/*
-+ * check_existing_alloc_index - Check that attr_off addresses a complete
-+ * NTFS_DE inside the used region of an allocation index buffer.
-+ *
-+ * check_if_alloc_index() accepts the offset of the end of the entry chain
-+ * as well, which is what AddIndexEntryAllocation() needs for an insert.
-+ * The actions that update an existing entry must not accept it: there is
-+ * no NTFS_DE at that offset, so e->size and the destination computed from
-+ * it point past the used region.
-+ */
-+static inline bool check_existing_alloc_index(const struct INDEX_BUFFER *ib,
-+					      const struct INDEX_HDR *hdr,
-+					      u32 attr_off)
+ extern nodemask_t node_states[NR_NODE_STATES];
+ 
++/* Iterate the nodes in a mask that also belong to the specified state. */
++#define for_each_node_mask_state(node, mask, state)			\
++	for_each_and_bit(node, nodes_addr(mask),			\
++			 nodes_addr(node_states[state]), MAX_NUMNODES)
++
+ #if MAX_NUMNODES > 1
+ static __always_inline int node_state(int node, enum node_states state)
+ {
+@@ -435,6 +440,12 @@ static __always_inline int num_node_state(enum node_states state)
+ #define for_each_node_state(__node, __state) \
+ 	for_each_node_mask((__node), node_states[__state])
+ 
++#define first_node_state(state)	first_node(node_states[state])
++static __always_inline unsigned int next_node_state(int nid, enum node_states state)
 +{
-+	u32 off = offsetof(struct INDEX_BUFFER, ihdr);
-+	u32 used = le32_to_cpu(hdr->used);
-+	const struct NTFS_DE *e;
-+	u32 esize;
-+
-+	if (attr_off < off || attr_off - off > used ||
-+	    used - (attr_off - off) < sizeof(struct NTFS_DE))
-+		return false;
-+
-+	e = Add2Ptr(ib, attr_off);
-+	esize = le16_to_cpu(e->size);
-+
-+	return esize >= sizeof(struct NTFS_DE) &&
-+	       esize <= used - (attr_off - off);
++	return next_node(nid, node_states[state]);
 +}
 +
- static inline void change_attr_size(struct MFT_REC *rec, struct ATTRIB *attr,
- 				    u32 nsize)
- {
-@@ -3727,7 +3757,8 @@ move_data:
- 		if (!check_lsn(&ib->rhdr, rlsn))
- 			goto out;
- 		if (!check_index_buffer(ib, bytes) ||
--		    !check_if_alloc_index(hdr, aoff)) {
-+		    !check_if_alloc_index(hdr, aoff) ||
-+		    !check_existing_alloc_index(ib, hdr, aoff)) {
- 			goto dirty_vol;
- 		}
+ #define first_online_node	first_node(node_states[N_ONLINE])
+ #define first_memory_node	first_node(node_states[N_MEMORY])
+ static __always_inline unsigned int next_online_node(int nid)
+@@ -481,6 +492,12 @@ static __always_inline int num_node_state(enum node_states state)
+ #define for_each_node_state(node, __state) \
+ 	for ( (node) = 0; (node) == 0; (node) = 1)
  
-@@ -3748,7 +3779,8 @@ move_data:
- 		if (!check_lsn(&ib->rhdr, rlsn))
- 			goto out;
- 		if (!check_index_buffer(ib, bytes) ||
--		    !check_if_alloc_index(hdr, aoff)) {
-+		    !check_if_alloc_index(hdr, aoff) ||
-+		    !check_existing_alloc_index(ib, hdr, aoff)) {
- 			goto dirty_vol;
- 		}
- 
++#define first_node_state(state)	0
++static __always_inline unsigned int next_node_state(int nid, enum node_states state)
++{
++	return MAX_NUMNODES;
++}
++
+ #define first_online_node	0
+ #define first_memory_node	0
+ #define next_online_node(nid)	(MAX_NUMNODES)
+
+-- 
+2.56.1
+
 
