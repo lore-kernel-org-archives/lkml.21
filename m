@@ -1,88 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010583;
-	b=YQNuXEktMG4SB5E1StV3h3I4sGYc2OJTWZ7+DmYTI7AZWevf0dTaNDhYP1sSnXXju4IS
-	 Ofa6IHQMVzy8gOmUj0WA9ASbCDMp0WN/2wz/JNaYStUM0p//2VmxDTJSFSdCAnn7oV6RG
-	 VGZSvX4dqYapvvEfxkSRt6zFjOUjc9X2P3I1FrMUC+zG9lEWIcYE18Do1YuPuNSyoPZwk
-	 L0rNQ0qpQMlFkhelhAvtZRLHM1R3QdrJd7YfmrBdyKNjNP6znpKfnEWCFBiIMeGn6/AYM
-	 7b0yt83nGfc9ftRN30vHdn/2YfiyGz0p0wJqLFbhIeWvW8adWFDvatA+6zqo6SApVAA==
+	t=1797010590;
+	b=tCLBp0gaeqluN0wHTiSnmP+Pmw86i6auaK1DHMr2PZWSP87bVhPbB+SO5asOaF8Wx3g4
+	 4CER8PZXzwT6TNwszmxI+5Rx0VhMbsUflNbRS5zEuU11gZpPdRnM6Z48GPJ3M3Mpylmy9
+	 ksdSqnFcdYYqfxIp9fSkQWb2D/F6lXW5JKfP/Uo8fJVwNBuyxXAoWsUfy4xZF/q0xv9Fa
+	 yzkuD/Z//oxIfOVXg9MGOlzOVJbQ2/Ry/7/EavT4+fMJjkN4qUTcU7sHRdD4Qzaf9VKf6
+	 z6zNz2ikQQUvYDXNQrXkpiqfzcAXOFrCiED8DwcQSz3101XbokD8Oa8kHoKjqDLje+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010583;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=HMBbyO62RH+RGG/iG9fR9wECmBJcld1PZvd2ejhn1MQ=;
-	b=JPQNqyfwVwagrD4BmMe2OPsTIftLlPBF4YzncGetEO8rLZIL0Elu/VJnTc+Dah0WhnHL
-	 sWB7arg9ELLK8ol/SiCifBPO+r+wMUbDTTuPClxAJWKA0hhBHclcuWz5b3YMhg4YdKkh4
-	 Uf6ZUqC7jwP95gw2+audkIdqUv4Cwvi0rWg64oPl+bv1CheTSeC1MY2D7CyT2cvMcJKhg
-	 E+MJp4ErKjMgtq9g0qEDxmXGINyaTNbRoGgFAdLSfkH5ozm4rREqeXnyxvke/oFYaKTdc
-	 zpGTTHwn9DioDN4KrYgbtju+ZFQ5ydjCkhsyqrCHVY4nWNGhXDmvWPfnKWFI8RySrAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010590;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=IfthZwDCrKWEDIhdqaw4WEGKTAIPLJUelhgod+QbOgs=;
+	b=zP2Lg2k6InxzWBzEN88LojgXXBHn1ce868h+MCQ4LhJRqJwWA0w0EKc0mHSuG05aafs9
+	 SusLHFRQ7C2DUxV496XZ2T1z29LCrfrKZe8ZrtT4JmRJmTAvxUilT8aEZwJ3PIJ5UWgrF
+	 byluVMI8Kapg+pl0aaX1/9TAtkD/4R610HtsGxnqQqvuW6olgwK8ZB1OcKbX1rvgRJcvS
+	 V+b0mwN4wxtspjiJeoijm53aZahTViX2/uOdn8TLBPqsUke3u9U90mIchtco47JbQgJp7
+	 Bko4pVpDwrfe0fC5d4vu9RjkKox/kVfwAbFNeDtCS0EzpY/IMPEEZQ0k75N+Rz4vlLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=CPNOvSZg;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T5pXozjh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8248C606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:36:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8248C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95E7D606A31A;
+	Fri, 11 Dec 2026 17:36:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=CPNOvSZg
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso935962f8f.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:36:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797010582; x=1797615382; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HMBbyO62RH+RGG/iG9fR9wECmBJcld1PZvd2ejhn1MQ=;
-        b=CPNOvSZgyG5m6AIVMDZfjJaGjl0DGqrgoObUPjZxAmcJ7cVs/jxsVaqUERIWZnDmPQ
-         DU6HMUjva1jPkoDa2LGFamwZR7iiB5hJNk5/p+cORLznomJDoSVy0Brcz/LhVoplOcbG
-         00yq+RIi4DvOQBU5lKSSKYVVn3WGPpykPfxgk4zUF7D5spJErPJHo5oKN2D5bspQcsgS
-         n1FGzNsj658mqSzOEcB2/I7uYf74fzrzSIf1x7yqqrx1tlaOMnnNOgElJUNvP2232PmK
-         uVP5FAireKX8tJQoK67BM64CHdmX7rqhbrlFM4mfqkOOVOVZEr1h3Ttdw5/vOGXTHUg3
-         6ikw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797010582; x=1797615382;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HMBbyO62RH+RGG/iG9fR9wECmBJcld1PZvd2ejhn1MQ=;
-        b=Yl45TyasLVe+CnzZ0mv5jybubRBm0aoXjezLip7FvwcDC+nRAyN7zeYJrxwGdm7mdT
-         qOcDn0+WmXJUZVOxIXoT7TVl3GcQgmKbuBqMPkK181Iqzu8NV2mfhiidguIHO5bIJ4NK
-         XmJh18EZDOTDK+hsmT9iQAZT8FC010cDeXAk47FHflCk+np1tZPuKYL29R+1964OgOIe
-         WRUUBEzsPLGsekNBsUAYj1euZkSvqV6F09UQ0fa7CGqZapiJ5K729ay1DEeZk77aBFzm
-         Y5RY4+pCwB2nMm5q7VeveHZRJpQgy/oDyJgTn+XERxnrQaOW3neehDNnX0HZktBlgsnK
-         U9AA==
-X-Forwarded-Encrypted: i=1; AL+hErHHW6yY/uLXCPtByPCfIb994C6iBS1d85zT18DABtbnaeR55qVVxcrehMCHnXP+xtP/4VRSCezBoZCTQfU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEyPsobQcyFQAXborT5/nYTLuZA0TZOBwbOY+rlLsei8MI3pvnQ
-	RpfkZ+Ozky9tH3bhh5HMnJKXz+/5MXsjAlCwlB0sEgNg4ZSTIJ0mPbHo8wchwrU9NoA=
-X-Gm-Gg: AZFdTZdznj4VB3NZcgJKjPgnZT4AF4aF1RwX1QFVctexaa0PzOeeEDib2mBAzhRQpwI
-	71/cwjLSDk8Gxw4PG6tc97Fz5EgqWbChXqpyUW6U0YVBsQrp3z9wexcE1o4G3NGysMZ4Sq1WG+W
-	ceSZ3qcoVesfsKbRCe5Ps36nI7YAImbVXLPQ0Ybs2dg2zWJSiq9lD/BYF+mGjUf6lSFSYq1Qu+4
-	MaftBzENVmmjiaYL/hoorkd/uH492YaqHzG0Q/63WNBAOEPPfk0YUGaLDt0S7trytmbQ4BNGVu9
-	0xI+Rpq8QcbQJzMGJ/uYk2r8SDpYMlF9UgJjGB+SBOvqTg1EPwMCai7xSgyX/aQXErKCwxpN6md
-	w6V0ns9HPqOyAmhIv0CDI45AWwfLrNy4+F43kdsehbDPSMfnKg5yvR1sJhmqFPAyzWd6B9nt13y
-	+t+N0ziPfbs30QPAjzQTVJwl9r/n7/ducJmDtdj8B6JNB1YUBVKCW6hxWNIk2DGS1yST8rQc4I2
-	qBhaufsFQ/xXQUo/j6iKNzhGvOCT0rImk6yOeSdzjA9bUetBeVcYDMjPuTCZ1xmW7MsJIomCtPD
-	NyO5mSDAJ9n31o4G5q9oU69MVQ3LDifF/g==
-X-Received: by 2002:a5d:5f86:0:b0:4e4:4cac:421e with SMTP id ffacd0b85a97d-4e44cac42d1mr1832655f8f.46.1797010581869;
-        Fri, 11 Dec 2026 09:36:21 -0800 (PST)
-Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b33eesm6935490f8f.9.2026.12.11.09.36.20
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 09:36:21 -0800 (PST)
-Message-ID: <d2b41a99-81dd-4b5d-a527-42929c544bf7@linaro.org>
-Date: Fri, 11 Dec 2026 17:36:20 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T5pXozjh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F108D1F01562;
+	Fri, 11 Dec 2026 17:36:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797010590;
+	bh=IfthZwDCrKWEDIhdqaw4WEGKTAIPLJUelhgod+QbOgs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=T5pXozjh28VymdTSWfjnnL8AcO5Wz4gbCKd6Yipxx2RCxvfjkHEd3iWm0jqrD0sIE
+	 0UuYXbe0NEIipu/8UnOk4356ZYchpFMuT6kVXfXA2/pqNj46zom7Nws1WdWuyx8o9X
+	 kftV6pj6O3uZw6gpneN75uwvCkc9lmS4kNNjFaAD4xA+iO4Z3Pea9SuBS4T3CoH3/8
+	 BHpZ+YQg1QlKalDxsN9f3T1nHLCFkovrS/vWacBtbnUFDUFCVPePBqOUVKfS35XFcf
+	 uQyDBIWUAVbrmN2weKmnMytS+fTxIDdgUrSO/F9XSHUz9TCIrqlM7nIHxfgJq7mPAz
+	 Lwz8Vksnk64kw==
+Message-ID: <sashiko-outbox-264149@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v15 20/58] selftests/sched: Test the root domain rebuild
+ in deadline_bw_test
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
+Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
+In-Reply-To: <e7a77c8aa46dd62491e0c0fc071b5eb0ebc4abf4.1797008330.git.mathieu.desnoyers@efficios.com>
+References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
+ <e7a77c8aa46dd62491e0c0fc071b5eb0ebc4abf4.1797008330.git.mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,42 +61,163 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] coresight: Add missing dev_pm_ops to AMBA drivers
-To: Eric Chan <ericchancf@google.com>
-Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
- Mike Leach <mike.leach@linaro.org>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Leo Yan <leo.yan@arm.com>, Anshuman Khandual <anshuman.khandual@arm.com>,
- Sudeep Holla <sudeep.holla@kernel.org>, coresight@lists.linaro.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261211155614.730489-1-ericchancf@google.com>
- <8df86cea-95f3-4668-accf-61dee96facc7@linaro.org>
- <18f042e51cfb9d3e.3137322e31362e3134372e313234.d8c61.0000sendgmr@google.com>
-Content-Language: en-US
-From: James Clark <james.clark@linaro.org>
-In-Reply-To: <18f042e51cfb9d3e.3137322e31362e3134372e313234.d8c61.0000sendgmr@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Fri, 11 Dec 2026 17:36:29 +0000
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] selftests/sched: hotplug_departed() assumes symmetric CPU
+  capacities
+- [Low] selftests/sched: fixed cpu_set_t breaks deadline_bw_test with
+  >1024 CPUs
+- [Low] selftests/sched: hotplug_sleeper_switched() skips 0-lag wait on
+  early return
+--
 
+commit bedbdc86d6b019823b1067ecdc0b33601adf2645
+Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-On 11/12/2026 17:23, Eric Chan wrote:
-> Hi James,
-> 
-> Thanks for the review and pointing out the right Fixes commits.
-> 
-> Just to double check my understanding: when a driver only needs
-> apb_pclk, the AMBA bus already handles it so .pm isn't needed on the
-> AMBA driver; once atclk was added, the AMBA bus doesn't manage it, so
-> those three atclk commits are where the leak started.
+selftests/sched: Test the root domain rebuild in deadline_bw_test
 
-Yep I think that's it.
+This commit adds eight test cases to deadline_bw_test covering root domain
+bandwidth accounting across CPU hotplug, priority inheritance of departing
+tasks, and races between sched_setaffinity() and sched_setattr().
 
-> 
-> I'll split this into 3 patches with the updated Fixes tags and add your
-> Reviewed-by in v3.
-> 
-> Thanks,
-> Eric
+Link: https://github.com/jlelli/sched-deadline-tests
 
+> diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/=
+tools/testing/selftests/sched/deadline/deadline_bw_test.c
+> index 3463364e9b460..662907c6d1550 100644
+> --- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+> +++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+
+[ ... ]
+
+> @@ -4594,6 +4606,231 @@ static void cpu_up(int cpu)
+
+[ ... ]
+
+> +static pid_t sleeper_on(int cpu)
+> +{
+> +	pid_t pid =3D fork_child("a deadline sleeper");
+> +
+> +	if (!pid) {
+> +		cpu_set_t all, one;
+> +
+> +		CPU_ZERO(&one);
+> +		CPU_SET(cpu, &one);
+> +		if (sched_getaffinity(0, sizeof(all), &all) ||
+> +		    sched_setaffinity(0, sizeof(one), &one)) {
+
+[Severity: Low]
+Will fixed-size cpu_set_t masks fail here when nr_cpu_ids > 1024?
+
+sys_sched_getaffinity() returns -EINVAL whenever len * BITS_PER_BYTE is
+smaller than nr_cpu_ids, so passing sizeof(all) fails unconditionally on
+large-SMP hosts both here and in affinity_vs_setattr().
+
+When hp_cpu >=3D 1024, CPU_SET() on a fixed cpu_set_t also drops the bit
+and leaves an empty mask for sched_setaffinity() here, in
+hotplug_no_admission_pinned(), and in hotplug_departed(), while
+affinity_vs_setattr() only scans up to CPU_SETSIZE.
+
+Using CPU_ALLOC() and CPU_ALLOC_SIZE(), as deadline_rebuild_test.c does,
+would handle systems with more than 1024 CPUs.
+
+[ ... ]
+
+> +static int hotplug_sleeper_switched(void)
+> +{
+
+[ ... ]
+
+> +	mv_state[0] =3D 0;
+> +	pid =3D sleeper_on(hp_cpu);
+> +	if (pid < 0 || child_up("a deadline sleeper", 0)) {
+> +		reap(pid);
+> +		return KSFT_FAIL;
+> +	}
+> +	sleep_ns(PERIOD);
+> +	cpu =3D task_cpu_of(pid);
+> +	if (cpu !=3D hp_cpu) {
+> +		ksft_print_msg("the sleeper is on CPU %d, not on CPU %d\n", cpu, hp_cp=
+u);
+> +		reap(pid);
+> +		return KSFT_SKIP;
+> +	}
+
+[Severity: Low]
+Can these early returns leave departing bandwidth counted for the next
+test case?
+
+When cpu !=3D hp_cpu, reap(pid) wakes the 30% deadline sleeper with SIGKILL
+into a fresh period.  If do_exit() runs long enough for
+task_non_contending() to arm inactive_timer, the task's bandwidth stays
+counted past waitpid().
+
+Because main() runs hp_cases[] back-to-back, hotplug_no_admission_pinned()
+can measure a reduced baseline in probe(NULL) and then fail on
+after !=3D base.  Calling sleep_ns(3 * PERIOD) after reap(pid) here, as on
+the normal exit path, would let the 0-lag time pass first.
+
+[ ... ]
+
+> @@ -4648,6 +4885,406 @@ static int hotplug_refused(void)
+
+[ ... ]
+
+> +static int hotplug_departed(void)
+> +{
+> +	int base =3D probe(NULL), base_off, after, cpu, ret =3D KSFT_PASS;
+> +	pid_t pid;
+> +
+> +	/*
+> +	 * Take the reference with hp_cpu offline and no task of ours. The
+> +	 * task may end up on another CPU: the case assumes that any one CPU
+> +	 * offline leaves the same room. The case compares while the task's
+> +	 * CPU is still offline. Bringing it back rebuilds the accounting,
+> +	 * which would hide an error.
+> +	 */
+> +	if (cpu_online(hp_cpu, 0)) {
+> +		ksft_print_msg("offline of CPU %d refused\n", hp_cpu);
+> +		return KSFT_FAIL;
+> +	}
+> +	base_off =3D probe(NULL);
+> +	cpu_up(hp_cpu);
+
+[ ... ]
+
+> +	cpu =3D task_cpu_of(pid);
+> +	if (cpu < 0 || !cpu_hotpluggable(cpu)) {
+> +		cpu_set_t set;
+> +
+> +		/* Out of the class now, the task can be pinned to hp_cpu. */
+> +		cpu =3D hp_cpu;
+> +		CPU_ZERO(&set);
+> +		CPU_SET(cpu, &set);
+> +		if (sched_setaffinity(pid, sizeof(set), &set))
+> +			ret =3D KSFT_FAIL;
+> +	}
+> +	if (ret =3D=3D KSFT_PASS && cpu_online(cpu, 0)) {
+> +		ksft_print_msg("offline of CPU %d refused\n", cpu);
+> +		ret =3D KSFT_FAIL;
+> +	}
+> +	sleep_ns(3 * PERIOD);	/* past its 0-lag time, the CPU still offline */
+> +	if (ret =3D=3D KSFT_PASS) {
+> +		after =3D probe(NULL);
+> +		if (after !=3D base_off) {
+
+[Severity: Medium]
+Will comparing after against base_off falsely fail on asymmetric CPU
+capacity systems?
+
+base_off is measured with hp_cpu offline, while the unpinned task may run
+on another hotpluggable CPU of different capacity.  On asymmetric systems
+(e.g. big.LITTLE or hybrid x86), dl_bw_capacity() sums per-CPU capacities,
+so offlining cpu leaves a different admission count than hp_cpu.
+
+Placing the task on hp_cpu initially, or measuring the offline reference
+for cpu when cpu !=3D hp_cpu, would avoid assuming symmetric capacities.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797008330.gi=
+t.mathieu.desnoyers@efficios.com?part=3D20
