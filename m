@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796992547;
-	b=BjQ0fo3V7B/DQ6SHE6fEbL6rc+ul9MkJX3gDo432VVHqaEE24mmAo5kEPf+cM4VtCwrZ
-	 uOkNUFyQEpTXRhM+PplHO1wKjv8R771G9/zu1P1fe7ip9f/knf4IsBtUWEUCCQ4dojjq+
-	 jM/z7bOyJQkiaU01tO8GxEBoJ9xCN/8qhmJUmi/mNaOCeCyNvoEnx1w/H0msVmF9v5QVm
-	 lZu1tW9x8RpkLhtJkeAfQISjOPwPO5p5bQvELkEi0nxlGcElUqVx0QW9ndjSQAT7Lzq6q
-	 EEDr7uyhtERrMcUv6Qqghy1FCr26XH3uaeAnZIoDCklkA6o+5ONBjGn9MixDDUwfy1Q==
+	b=yTFwjvR8WOWiVcI24Z7ezoJ+j7ulAC0iiyWLEJj/S0sW2nNWTiXdeneQRBp3Ge2ywURi
+	 +x4ktTYb9RaR1hfDjlqNzmUtqPO9saDvnQ84MhL4ZWsSvc1nCGE8B4W1qATW8opO0fW3g
+	 SWy7xvlkp0+GsDVVbWSo2rxLpqL/8+bN6aDq2pmh1GUH7ABEGknSCb78iGnYiG+P6H4MX
+	 +12pQitOkj6x/tMR5VqCYAQAsoC628cXKNgYunr3yZp5Dp2/MzM5wyGEtua5g6bmN3zXa
+	 aD9YL8c+ztWBa1Dss/1Zes2sc8vB/EDeKI7VowD/TtMVuyqj4JX5uIahxtmFnTBnNTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796992547;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=McjPhg6PxC5Yv+oV72oxiGMIIAs1dhxiNDuexgBJ/Wg=;
-	b=EkQIBLxQplBFwoRyWZ0PMU1e4Gwet5QMnUSvZNNYwfxPNTAy+mC9c4HMftPxd4dCTto7
-	 KN8P03HKXS0/UFJ4NvIexuP2GulsXds7qOzS9wCf7gb7AaEARouF7lgJD5lEzVSwopBw0
-	 u8qe9JGkd3QoWxXl8c+9kgsO1rV6LxVKAgsGGURj5NlDre7OhP2s6qaAeGOIZeh3gc+NP
-	 QxTEXdbK4xhaWvmC8ohBDwVaPBSwYB24R0N75s0xCQ9kZulB8D+aWG5vEXmFAa46rzT0A
-	 KMx0y0r90KXBLowd7WM9zK3zR73W4lVF1h+yc5dtdpX48GhE8FXyddNONhCShusjtQQ==
+	bh=ZSuvHCRlgg7dVaFLp/ZMJ2I+rzNuXRDLanq++mcEqRU=;
+	b=Y085XFzY3WsIcC8xMhz04siwQK7/1XLASlczHSq41iQlEb+pjKfgGFFidmqUk1uf2H9S
+	 g0f7zu794FtTsWyRSgGm7JzLokOlADzAYrT+L9Zlj7PDbDXD4Y9ocInW9m246xZiUZmRa
+	 T5eVM4EeYbLdYO0wUOjmKavRWKkNbH3ctFxluoAjw3v4iEqPBKW1/jVqFaJgGIzzxX+Gl
+	 8GhiWHTlHCuCZWDc2LBCGG0/ZjTdwB7wakT69aZikGIzPwN4SY1Enn6R38KVgmY53i1ge
+	 dBVAz8BESPNTQ7nqNkd96m9nyiFKUlKddU+5Mt/HG+Q912iERZ9Ftmru1K9Ly5k7EDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alpha.franken.de;
 	spf=pass smtp.mailfrom=alpha.franken.de;
@@ -24,29 +24,24 @@ Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CA92606A327;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CAD7606A329;
 	Fri, 11 Dec 2026 12:35:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CA92606A327
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CAD7606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
 Received: by elvis.franken.de (Postfix, from userid 10)
-	id EF59C100493; Fri, 11 Dec 2026 13:35:43 +0100 (CET)
+	id 02FF6100492; Fri, 11 Dec 2026 13:35:44 +0100 (CET)
 Received: by alpha.franken.de (Postfix, from userid 1000)
-	id 4E52DC11DA; Fri, 11 Dec 2026 13:31:40 +0100 (CET)
-Date: Fri, 11 Dec 2026 13:31:40 +0100
+	id B22BAC0F7C; Fri, 11 Dec 2026 12:53:58 +0100 (CET)
+Date: Fri, 11 Dec 2026 12:53:58 +0100
 From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: Rong Zhang <rongrong@oss.cipunited.com>
-Cc: Markos Chandras <markos.chandras@imgtec.com>,
-	Paul Burton <paulburton@kernel.org>,
-	John Crispin <john@phrozen.org>,
-	Leonid Yegoshin <Leonid.Yegoshin@imgtec.com>,
-	James Hogan <jhogan@kernel.org>, Rong Zhang <i@rong.moe>,
-	Yao Zi <me@ziyao.cc>, Icenowy Zheng <uwu@icenowy.me>,
-	Jiaxun Yang <jiaxun.yang@flygoat.com>, linux-mips@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] MIPS: tlb-r4k: Only apply 'ntlb' option to VTLB
-Message-ID: <axvtLJM_unP4yh96@alpha.franken.de>
-References: <20261110-mips-ntlb-only-vtlb-v1-1-41a40980f072@oss.cipunited.com>
+To: Imre Kaloz <kaloz@kernel.org>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 08/30] MIPS: SGI-IP27: address a CPU's own PI for NMI,
+ IPI and RT counter
+Message-ID: <axvkVhnaUqfmboqE@alpha.franken.de>
+References: <cover.1796598827.git.kaloz@kernel.org>
+ <bb89b41a79ad1c998a6d48413cde9cd17da23331.1796598827.git.kaloz@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,49 +53,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261110-mips-ntlb-only-vtlb-v1-1-41a40980f072@oss.cipunited.com>
+In-Reply-To: <bb89b41a79ad1c998a6d48413cde9cd17da23331.1796598827.git.kaloz@kernel.org>
 
-On Tue, Nov 10, 2026 at 11:36:01AM +0800, Rong Zhang wrote:
-> FTLB entries cannot be wired and thus are inapplicable to the 'ntlb'
-> option.
+On Mon, Dec 07, 2026 at 12:39:22PM +0100, Imre Kaloz wrote:
+> REMOTE_HUB_SEND_INTR(), SEND_NMI() and nmi_dump_hub_irq() reach the first
+> PI only; address a CPU's own PI. Call hub_rtc_init() once per PI; its
+> LOCAL_HUB writes reach the calling CPU's own PI. Read the clocksource from
+> the boot CPU's PI and enable the Bedrock NI reset for NMI.
 > 
-> Print a notice message when FTLB is enabled, and ignore any ntlb value
-> larger than the size of VTLB.
-> 
-> Fixes: 75b5b5e0a262 ("MIPS: Add support for FTLBs")
-> Signed-off-by: Rong Zhang <rongrong@oss.cipunited.com>
+> Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 > ---
->  arch/mips/mm/tlb-r4k.c | 13 +++++++++++--
->  1 file changed, 11 insertions(+), 2 deletions(-)
-> 
-> diff --git a/arch/mips/mm/tlb-r4k.c b/arch/mips/mm/tlb-r4k.c
-> index 78bafa317fa6..288fcfb8990a 100644
-> --- a/arch/mips/mm/tlb-r4k.c
-> +++ b/arch/mips/mm/tlb-r4k.c
-> @@ -839,8 +839,17 @@ void tlb_init(void)
->  	r4k_tlb_configure();
->  
->  	if (ntlb) {
-> -		if (ntlb > 1 && ntlb <= current_cpu_data.tlbsize) {
-> -			int wired = current_cpu_data.tlbsize - ntlb;
-> +		int tlbsize = current_cpu_data.tlbsize;
-> +
-> +		/* Disabling FTLB will suppress the message. */
-> +		if (current_cpu_data.tlbsizeftlbways && current_cpu_data.tlbsizeftlbsets) {
-> +			pr_notice("FTLB is enabled. The 'ntlb' option will only apply to VTLB\n");
-> +			pr_notice("Consult 'noftlb' to disable FTLB when desired\n");
-> +			tlbsize = current_cpu_data.tlbsizevtlb;
-> +		}
-> +
-> +		if (ntlb > 1 && ntlb <= tlbsize) {
-> +			int wired = tlbsize - ntlb;
->  			write_c0_wired(wired);
->  			write_c0_index(wired-1);
->  			printk("Restricting TLB to %d entries\n", ntlb);
-> 
-> ---
-> base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
-> change-id: f0ec6aac-mips-ntlb-only-vtlb-e1d248e397f7
+>  arch/mips/include/asm/sn/intr.h        |  4 +--
+>  arch/mips/include/asm/sn/kldir.h       |  1 +
+>  arch/mips/include/asm/sn/sn1/bedrock.h | 13 +++++++++
+>  arch/mips/include/asm/sn/sn1/kldir.h   | 14 ++++++++++
+>  arch/mips/sgi-ip27/ip27-init.c         | 14 ++++++++--
+>  arch/mips/sgi-ip27/ip27-nmi.c          | 38 ++++++++++++++++++--------
+>  arch/mips/sgi-ip27/ip27-smp.c          |  4 +--
+>  arch/mips/sgi-ip27/ip27-timer.c        |  8 ++++--
+>  8 files changed, 75 insertions(+), 21 deletions(-)
+>  create mode 100644 arch/mips/include/asm/sn/sn1/kldir.h
 
 applied to mips-next
 
