@@ -1,51 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796976658;
-	b=UyHY+stM+ag/rx9ulvOVtQXaePV7jxUkES8kNYEmoqnBrxqAS3eO+2kF0PAoHmslD7xA
-	 hH6FLbRJJ3e+qGRaBTkGiYrB2I8rohNnFM2eYpBKThsB/B+0XVO6MSxCk2Joa12Skgfuz
-	 Eev6GWhrqzxhlFMN31F/286rGmo5zEJXM1bj0FnTfgO0PxRCEP4g1kDoPimLUgSAaBZOx
-	 7kWEQudw+Lmwn7Yf8oWUzfHf2a/pCN9lAl98/8PNB8Hh/t5HgHAi7C0JqIyntt8r1oLpv
-	 ve63Cx0t8ritNgrjp1TaHTN/aJotjc7nDojznWQxveijCgJOIQZbAYVsqJYYxSCfyPQ==
+	t=1796976826;
+	b=VfUx0PjqIliHt+W9FpCsnsgcuZpou5jEWMQZO3u+ihgU/eRSIwo0vfaWwFpf/o/5ikRZ
+	 zHzS5NpCkur/+/S/urXLd38wxv3Ao2yCMsA+pf9iRkPFx7zbPfxTZXQX9qqz7Wgyb7Ve3
+	 N6YJvsLIm1ovh9gS+CgA/ocHyBnuEiiNcYjtaLPFEYNuDBYoNCEhtuVi3I9AFxp44PGO0
+	 bLrDN7LRJqQiv7WQtkq3MVyIqLKOnyIEB3I9SjEfYiTp9+one1QRYte8dt1Fyh1+swg/N
+	 7R8xZhUNS6InP3XYd3/8tBh25hQiWl48vHx/k65XrXk6u14HTsF4tPh6ATpQjKE2Hnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796976658;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=fv3irB5XKqSklIvsrPSKeyZf6y5EiUC/TTZUX+lG92M=;
-	b=BPpmy4HOIh1/L2hXt6aZm5xxM3n1XRj4PkiAE9l3WHpxeVtrRzWuwfTC0xSY3aAE7hxr
-	 br6CzhWFyZemlANPM1iadoEQDRIVJl0I3jfeC496ocrsuHI9J+j1wjvg7QWV3QllYPyXD
-	 ef76ap0+gTSqK9zmaJHHqSZ8jksg8WFwGPjDqTmODYIiVeB/0pw+J/UL7XDIrlXVcAeIa
-	 qOzBBHn2cb5kyUGoIOFGGdwxwOcQp3TwrBFU+3fbNJPnNIy9Xp9UYYkZjbVJ/PnpZRc/I
-	 xivzfq3h3ilEMM8NVop0U2a9ZX45RvxFtLWBsH18KalGxSXvG6w5uYNMCuktmPMxCLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796976826;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:To:From:
+	 Subject:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=Gs5EegGjSfv/WIC9GqCwW0vjzNBVIDKr4XK5Egv9wyo=;
+	b=faWYxbu/sF5lJS3t7YH2Bp6bh9flia/J0XsINGkldTcYyWaIVEYrMCrZGsfgWhDfIKbu
+	 k4ap7NEtqrVOCE+785F3Wvw5y4gdJ3pFhCADGZHmouoW5xYB3UpJp9aOuhALofnxO/2zL
+	 /6BsKn9mmZSQjuc7LUkRhcNykhT3VD9xqdtJnRzkFCOZ6iTDsrc5ujxmWOezjuqi5VjuG
+	 AFkyjcGWngVEQgxe72Tk1fYMMOFkreZESEV2bm1u6SDp/y0U/cP9jb23DQ0wWDpwNDnE4
+	 ocJOlI2bzjRrhhRENDGTJROw0KMKoefo7Y0mq+uEDa5a40C6GH4eD9Ulc8xJkTpasaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CS39jvCr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EKToVt3d;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 951DE606A31A;
-	Fri, 11 Dec 2026 08:10:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 582DB606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:13:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 582DB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CS39jvCr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7148F1F0093B;
-	Fri, 11 Dec 2026 08:10:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796976658;
-	bh=fv3irB5XKqSklIvsrPSKeyZf6y5EiUC/TTZUX+lG92M=;
-	h=From:To:Cc:Subject:Date;
-	b=CS39jvCrLXUfrKe8k2+wZRECapWpcZpx3Z0LhmgURVb+8hwp1FguQ8Qr8rZU2p+Ed
-	 6bVeUBAoY6EQrGUazJoPjMQ9M6PH8v8949LCnnDhvpiQd9S4SK11RuHdw6gT+mV44l
-	 DdFGbnnM+zPeh+CQ3MPA7UUhAnSItAU/uJU5QH4J/ZrfC/xG0mxOr0kh36WlknNKF/
-	 cZOGsYxLngIjJ6mTK7Fk2A6x5CZ+nLAL3MrkllP9tb4FQ67zpN1svS65DuHUMI2oOj
-	 K+b8dz7yYuWC2q1Owfm4LUBI1KHvVGz84+/1ueY06Ei+EjJOX3+6aG7tLpECNTGFJG
-	 EzGweOx0n63dA==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>, Shuah Khan <shuah@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, oliver.sang@intel.com, lkp@intel.com, oe-lkp@lists.linux.dev, linux-trace-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] selftests/tracing: Fix flakiness in trigger-hist-poll.tc by waiting for task exit
-Date: Fri, 11 Dec 2026 17:10:54 +0900
-Message-ID: <20261211081019.65108-1-mhiramat@kernel.org>
-X-Mailer: UndineD 0.1
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EKToVt3d
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 69BD21A1A47;
+	Fri, 11 Dec 2026 08:13:43 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 3A39760223;
+	Fri, 11 Dec 2026 08:13:43 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C3E7911ED0761;
+	Fri, 11 Dec 2026 09:13:33 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796976821; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=Gs5EegGjSfv/WIC9GqCwW0vjzNBVIDKr4XK5Egv9wyo=;
+	b=EKToVt3dHn61TvEMx+QewiYx4R2YeCWNcukjy5I17j+lnsCZhDSVwiALnCWNpkV4/4Slr6
+	Y8jrO650fnZDTerxccEiWHAm7QUMC3AJq81wsvKJcblq2uxIJWFflC07KfyO0WjFjADv5f
+	9cy5lfaf1peSmpe6hJwc27FAw/G18tac5PKahEbgyL/CVXLABrzF0XNeqSsTvbt/AP6Uu9
+	eS7++TsDsPl6lvh+3yVExDr4HEmFYmSX/kxzPX3aVl/g5pmlrNyTph7r4gcjGUDJmkny8k
+	03x4ZUZanEWaXdLZJTeFtL8k3twbPd3P7Nd/X2qs3iUueA8KghrAWKe7gNNNnQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,66 +58,57 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 11 Dec 2026 09:13:32 +0100
+Message-Id: <DNHR471172NM.30CPAX9I2QXNU@bootlin.com>
+Cc: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>, "Srinivas
+ Kandagatla" <srini@kernel.org>, "Loic Poulain"
+ <loic.poulain@oss.qualcomm.com>, "Igor Opaniuk"
+ <igor.opaniuk@oss.qualcomm.com>, "Konrad Dybcio"
+ <konrad.dybcio@oss.qualcomm.com>, "Alexey Klimov"
+ <alexey.klimov@linaro.org>, <dri-devel@lists.freedesktop.org>,
+ <devicetree@vger.kernel.org>, <linux-arm-msm@vger.kernel.org>,
+ <linux-sound@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+To: "Riccardo Mereu" <r.mereu.kernel@arduino.cc>, "Neil Armstrong"
+ <neil.armstrong@linaro.org>, "Dmitry Baryshkov" <lumag@kernel.org>, "Luca
+ Ceresoli" <luca.ceresoli@bootlin.com>, "Robert Foss" <rfoss@kernel.org>,
+ "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Jernej Skrabec"
+ <jernej.skrabec@gmail.com>, "Maarten Lankhorst"
+ <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
+ "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Rob Herring"
+ <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "Xin Ji" <xji@analogixsemi.com>, "Bjorn
+ Andersson" <andersson@kernel.org>, "Konrad Dybcio"
+ <konradybcio@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>
+From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+Subject: Re: [PATCH v2 2/3] drm/bridge: anx7625: accept 32-bit I2S sample
+ width
+X-Mailer: aerc 0.22.0
+References: <20261210161459.642000-1-r.mereu.kernel@arduino.cc>
+ <20261210161459.642000-3-r.mereu.kernel@arduino.cc>
+In-Reply-To: <20261210161459.642000-3-r.mereu.kernel@arduino.cc>
+X-Last-TLS-Session-Version: TLSv1.3
 
-Commit c5c413534d40 ("selftests/tracing: Have trigger-hist-poll.tc use
-sched_process_exit") changed the target event from sched_process_free to
-sched_process_exit to avoid timeouts under CONFIG_RCU_LAZY.
+On Thu Dec 10, 2026 at 5:14 PM CET, Riccardo Mereu wrote:
+> From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+>
+> Some I2S hosts, like the Qualcomm Q6 DSP on QRB2210, run the link with
+> 32-bit slots. The ANX7625 handles this: it takes up to 24 valid bits
+> from each slot. Right now hw_params turns down a 32-bit width with
+> -EINVAL, so these hosts get no audio at all.
+>
+> Treat a 32-bit width like 24 bits and program AUDIO_W_LEN_24_24MAX, the
+> widest word length the chip has.
+>
+> Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+> Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
 
-However, sched_process_exit fires inside do_exit() before the exiting task
-completes teardown and before the parent shell reaps it. When poll unblocks
-upon sched_process_exit, checking whether /proc/${BGPID} exists immediately
-after poll returns causes a race condition between poll exiting and the
-parent shell reaping the child process.
+Acked-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 
-Fix this by waiting for the background sleep process (wait ${BGPID}) and
-removing the fragile /proc/${BGPID} check. Checking whether the event was
-logged in the trace buffer already verifies that poll did not exit before
-the event occurred.
-
-Reported-by: kernel test robot <oliver.sang@intel.com>
-Closes: https://lore.kernel.org/oe-lkp/202607161651.ab0a5bf6-lkp@intel.com
-Fixes: c5c413534d40 ("selftests/tracing: Have trigger-hist-poll.tc use sched_process_exit")
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
----
-Changes in v2:
- - Remove two stray trailing newlines at the end of trigger-hist-poll.tc.
- - Rebase onto v7.4-rc6.
-
- .../ftrace/test.d/trigger/trigger-hist-poll.tc       | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
-
-diff --git a/tools/testing/selftests/ftrace/test.d/trigger/trigger-hist-poll.tc b/tools/testing/selftests/ftrace/test.d/trigger/trigger-hist-poll.tc
-index 04eb8546fc07..4c3953233c93 100644
---- a/tools/testing/selftests/ftrace/test.d/trigger/trigger-hist-poll.tc
-+++ b/tools/testing/selftests/ftrace/test.d/trigger/trigger-hist-poll.tc
-@@ -38,11 +38,7 @@ BGPID=$!
- ${POLL} -I -t 4000 ${EVENT}/hist
- echo 0 > tracing_on
- 
--if [ -d /proc/${BGPID} ]; then
--  echo "poll exits too soon"
--  kill -KILL ${BGPID} ||:
--  exit_fail
--fi
-+wait ${BGPID} 2>/dev/null ||:
- 
- if ! grep -qw "sleep" trace; then
-   echo "poll exits before event happens"
-@@ -60,11 +56,7 @@ BGPID=$!
- ${POLL} -P -t 4000 ${EVENT}/hist
- echo 0 > tracing_on
- 
--if [ -d /proc/${BGPID} ]; then
--  echo "poll exits too soon"
--  kill -KILL ${BGPID} ||:
--  exit_fail
--fi
-+wait ${BGPID} 2>/dev/null ||:
- 
- if ! grep -qw "sleep" trace; then
-   echo "poll exits before event happens"
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+--
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
