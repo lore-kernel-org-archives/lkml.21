@@ -1,83 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.172.75.126
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996945;
-	b=ZBH3dlEyGv6wtk0387nrh2cd8RuzuCb0sIJZcI/79B4kLb120CN7ctvA8MkZ5fmcoKzv
-	 9WlzT+MSGPv6qk9ULSD8MdFQ4JkjZN5I2ZFnVuViD+GYo1tWlW7E+qTBivFb9uIg1bN3e
-	 16cPO+HS8ipiuwRqIJjZhef+m+7hNrtYigqQ1l1XLu6Bv1hEpo1+4cQKNVQpPfHnuyY4u
-	 PWzy0dcJcA4o0D9eatzLRb0gqzMzjg4pQTtrs50s6a0lhYKxw2IR1/zhhqFh7p/4PcdOL
-	 t1wu+SqjSDCH01lfOnuQW4o9HuhOY7M993daWm2Jc4a+mZdFo4qbyGpubWl2UIMxj/w==
+	t=1796996958;
+	b=YqxoQCbWSCy9tq6j0sFiIpXDPq3sx87oUIzz0vp+W2iUvbHatLovFCOpcL4edC0eGBZN
+	 2TcYaOsWoEQ6yF0X5EU6CE2/7HY2YVc6JKQnIsMjlxpv7EWifu3PDJGl892x2aeiGwqUE
+	 scrgn6s703P0VwzdOdABvTBuoNfnPF+zrvkqcOBT1YOqX9arCA5c8xc5PhALn2yA2cXn3
+	 cNMv4AjYRmDR6SY7bmlUTorOsUcRCsZJzyKzDcMuQSR2LyJ/AuW4NERuUKe1JO3vNHck4
+	 zPAz3jgGn1Dm+TPn2zXb9Zs5A+tgeok0oDJHCHFQg84xMJ9a6OT833QSGjulZ12sMcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996945;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=j2Hrg0HAUa659awyY26bVWkYsL8rIvgWfwFzH7gQwT8=;
-	b=CUToA+YdEY10C+S/YgO5mLXdeZXewGMClyURADAeF9IBV4PprDMjZa+LPZEMY3TgAmO/
-	 y9JoLkt9Ddr97LnSUZdexdSwpPGrfKj5odz6xJP+CAuOeJVStKHiui1mudLy1dyuslIDB
-	 p5nqdC3TGe+R/Aed3J8jGVtQkC5DvUryAGTVlqeGqVNaMgLRCz28BOkspWFO1QMRDNUwx
-	 HC6ojKdkUJX3VqUvLVLshbrOiQadFGpGBgcVPKTURDykselOi2+zwys0L8sxwCUjFQ1Gr
-	 qMCPO5aRlBYrZyfmL2TJUgdD1rvyZhbKP2gvbF19/upMmMAmPNpwDlmMyFNRgLfpZmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996958;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=yXRteCI+ouR/Y4NjKNZVn6C+ZzvHrp6R4sLWJanptUA=;
+	b=cJLbqr0bNMgePRj3L/zay1SE5+8jDb2T+GXbTU09bjSsK3ijlSKrChG6Ff+JTCoHSPt5
+	 Mnoqygif7ypv1qBxDugeejVjpt1YVUIxpg4f040iIsmDEGfcmxcRcX0HPIXY8OR2ZiyEw
+	 QmYh42g98JW2illhdulaZP8Mg5nPcLjLeoR9BpGeAEJfChUs54QV/J+89XDOJv73es754
+	 HWFDKTQD/q2yuzFbxpsdxkXe4Bv/xDZXML1U9/Oy2+vf97mKdH1SFpb7oSO63ox1E/tCL
+	 TdWO0qQ6ZNJd2MJBnmfuJQGNghJe0AmN+AO4nlskBydKyaHzMwRKZ3vOiUbvov9UxSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFrE9IeM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mantly.vip;
+	spf=pass smtp.mailfrom=mantly.vip;
+	arc=none smtp.remote-ip=144.172.75.126
+Received: from mail.wgnode.com (mail.wgnode.com [144.172.75.126])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB85606A31A;
-	Fri, 11 Dec 2026 13:49:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFrE9IeM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEE211F0092B;
-	Fri, 11 Dec 2026 13:48:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796996945;
-	bh=j2Hrg0HAUa659awyY26bVWkYsL8rIvgWfwFzH7gQwT8=;
-	h=From:To:Cc:Subject:Date;
-	b=OFrE9IeMNf3atfhvQqWCR8TvNZOdk6fkttUK/z+i4ivuwGHcJxKBWkwVimxIH7H3H
-	 Xjsu0GwESQCOo8VDDOcJDUdxtKQifzZ9XZhJb6uahSISi7jm2d1oD5LEOx6pmtZNZ5
-	 yUN2SfsaJEH/xiQ+G3rkTmiRTa8VX0ZCPXOpulYuTwkLdzfCWjZk03SNRanVyJ7kTg
-	 SpT1DAFZuqLJHwtEvdb6NrDCh+MsNRGTcX8vjM9tz8Jxm+lhJW96VB+aR/Bzh0wnxU
-	 BGHKe8Odqpk6HlcOVXHfhunt6PiyUS77Z8X0EH3QtYBM/zgm1wmrp90zPDtNObveRy
-	 KG9I7qCBIuLXQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Heiko Stuebner <heiko@sntech.de>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
-	"David S. Miller" <davem@davemloft.net>,
-	"Ji-Ze Hong (Peter Hong)" <peter_hong@fintek.com.tw>,
-	"N. van Kempen" <waltje@uwalt.nl.mugnet.org>,
-	Akshay Bhat <akshay.bhat@timesys.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Casey Fitzpatrick <casey.fitzpatrick@timesys.com>,
-	Christer Beskow <chbe@kvaser.com>,
-	Cunhao Lu <1579567540@qq.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Henning Colliander <henning.colliander@evidente.se>,
-	Jakob Unterwurzacher <jakob.unterwurzacher@theobroma-systems.com>,
-	Jimmy Assarsson <extja@kvaser.com>,
-	Johan Hovold <johan@kernel.org>,
-	kernel@pengutronix.de,
-	Kvaser AB <support@kvaser.com>,
-	Laurence Culhane <loz@holmes.demon.co.uk>,
-	linux-can@vger.kernel.org,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Martin Elshuber <martin.elshuber@theobroma-systems.com>,
-	Max Staudt <max@enpas.org>,
-	Oliver Hartkopp <socketcan@hartkopp.net>,
-	Pavel Skripkin <paskripkin@gmail.com>,
-	Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Philipp Tomsich <philipp.tomsich@theobroma-systems.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Sebastian Haas <haas@ems-wuensche.com>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Wolfgang Grandegger <wg@grandegger.com>
-Subject: [PATCH 00/10] can: Fix lifecycle, bounds, and locking issues
-Date: Fri, 11 Dec 2026 13:47:43 +0000
-Message-ID: <20261211134857.3855305-1-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7745606A329
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:49:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7745606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mantly.vip
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mantly.vip
+Received: from mx.wgnode.com (mx.wgnode.com [127.0.0.1])
+	by mail.wgnode.com (Postfix) with ESMTP id 4jm9sh07JQz3NtT
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:49:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mantly.vip; h=
+	content-transfer-encoding:content-type:mime-version:references
+	:in-reply-to:x-mailer:message-id:date:subject:to:from; s=dkim;
+	 t=1796996951; x=1799588952; bh=yXRteCI+ouR/Y4NjKNZVn6C+ZzvHrp6R
+	4sLWJanptUA=; b=NqygDdlzceHCPAN4lVipINqP96hfuECurIdIQcONVDPhccQV
+	BluXqAnvPu8lbuSPXUi2ZsEq+NTI4FGgoeVZQ/bHNLzpvWYx/KvgYDaSXTc6KrLJ
+	8k2ezb+92PQoIieSst8qYOmH1LSvMu05RDTSQg9Jq90ncyxOPmtXrRcLFAHSlvVd
+	YKco/L+mw5pDu8rWefj07Eed6gsoOunYZM3Y0BZokhywdy9ncojB3QfPzu1Qq2bD
+	NoaW4iyaL8a7qCym1DTAoRtDbJ16AHE8IYazfnGVUE8fXO4hH5ipi4l0R96eMjPJ
+	bvQL0gse2pVBhg3ct/MF4jGZl2rptCY1E31MMw==
+X-Virus-Scanned: Debian amavis at mail.wgnode.com
+Received: from mail.wgnode.com ([127.0.0.1])
+ by mx.wgnode.com (mx.wgnode.com [127.0.0.1]) (amavis, port 10026) with ESMTP
+ id j94NpjJTYGtR for <linux-kernel@vger.kernel.org>;
+ Fri, 11 Dec 2026 13:49:11 +0000 (UTC)
+Received: from william-x2-elite.localdomain (pool-151-202-48-158.nycmny.fios.verizon.net [151.202.48.158])
+	by mail.wgnode.com (Postfix) with ESMTPSA id 4jm9sd4PyTz3Nt1;
+	Fri, 11 Dec 2026 13:49:09 +0000 (UTC)
+From: William Mantly <william@mantly.vip>
+To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Cc: abelvesa@kernel.org,
+	alsa-devel@alsa-project.org,
+	andersson@kernel.org,
+	broonie@kernel.org,
+	conor+dt@kernel.org,
+	corbet@lwn.net,
+	devicetree@vger.kernel.org,
+	konradybcio@kernel.org,
+	krzk+dt@kernel.org,
+	kuninori.morimoto.gx@renesas.com,
+	lgirdwood@gmail.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	perex@perex.cz,
+	pierre-louis.bossart@linux.dev,
+	rdunlap@infradead.org,
+	robh@kernel.org,
+	skhan@linuxfoundation.org,
+	tiwai@suse.com
+Subject: Re: [PATCH v5 00/24] ASoC: qcom: AudioReach Active speaker protection for WSA88xx
+Date: Fri, 11 Dec 2026 08:49:08 -0500
+Message-ID: <20261211134908.63867-1-william@mantly.vip>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cf80422e-d6cd-41ba-b97e-aadb99accfcb@oss.qualcomm.com>
+References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com> <20261210181618.29458-1-william@mantly.vip> <cf80422e-d6cd-41ba-b97e-aadb99accfcb@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,71 +90,15 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
 
-These issues were reported by Sashiko.
+On 12/11/26 11:21 AM, Srinivas Kandagatla wrote:
+> Exactly, I will be spinning a new v6 series hopefully today or early
+> next week I can test full end-to-end on A16 including the full tplg
+> changes and share it the details.
 
-This series fixes ten lifecycle, bounds-checking, error-unwind, and
-locking bugs across the CAN core and drivers.
+Thanks Srini, that's great. I'll watch for v6 and test it on the
+UX3607OA as soon as it lands, including calibration, and report back
+on the thread.
 
-Cc: "David S. Miller" <davem@davemloft.net>
-Cc: "Ji-Ze Hong (Peter Hong)" <peter_hong@fintek.com.tw>
-Cc: "N. van Kempen" <waltje@uwalt.nl.mugnet.org>
-Cc: Akshay Bhat <akshay.bhat@timesys.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>
-Cc: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Casey Fitzpatrick <casey.fitzpatrick@timesys.com>
-Cc: Christer Beskow <chbe@kvaser.com>
-Cc: Cunhao Lu <1579567540@qq.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Heiko Stuebner <heiko@sntech.de>
-Cc: Henning Colliander <henning.colliander@evidente.se>
-Cc: Jakob Unterwurzacher <jakob.unterwurzacher@theobroma-systems.com>
-Cc: Jimmy Assarsson <extja@kvaser.com>
-Cc: Johan Hovold <johan@kernel.org>
-Cc: kernel@pengutronix.de
-Cc: Kvaser AB <support@kvaser.com>
-Cc: Laurence Culhane <loz@holmes.demon.co.uk>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-can@vger.kernel.org
-Cc: linux-rockchip@lists.infradead.org
-Cc: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: Martin Elshuber <martin.elshuber@theobroma-systems.com>
-Cc: Max Staudt <max@enpas.org>
-Cc: Oliver Hartkopp <socketcan@hartkopp.net>
-Cc: Pavel Skripkin <paskripkin@gmail.com>
-Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>
-Cc: Philipp Tomsich <philipp.tomsich@theobroma-systems.com>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Sebastian Haas <haas@ems-wuensche.com>
-Cc: Vincent Mailhol <mailhol@kernel.org>
-Cc: Wolfgang Grandegger <wg@grandegger.com>
-
-Lee Jones (10):
-  can: rockchip_canfd: Initialise timestamp delayed work once in probe
-  can: can327: Validate DLC and skip payload copy on RTR frames
-  can: hi311x: Hold hi3110_lock across CAN_MODE_START in
-    hi3110_do_set_mode()
-  can: f81604: Anchor TX URBs to urbs_anchor
-  can: f81604: Cancel clear_reg_work on f81604_start() failure
-  can: f81604: Cancel clear_reg_work after unregistering URBs on close
-  can: kvaser_pciefd: Bound DMA word index against DMA buffer size
-  can: ucan: Validate error and RTR frame lengths in ucan_rx_can_msg()
-  can: ems_usb: Prevent double-free of RX DMA buffers in
-    unlink_all_urbs()
-  can: ems_usb: Call close_candev() before ems_usb_write_mode() on close
-
- drivers/net/can/can327.c                      | 17 +++++++++----
- .../can/kvaser_pciefd/kvaser_pciefd_core.c    | 17 ++++++++++---
- .../net/can/rockchip/rockchip_canfd-core.c    |  2 ++
- .../can/rockchip/rockchip_canfd-timestamp.c   |  8 ++++++-
- drivers/net/can/rockchip/rockchip_canfd.h     |  1 +
- drivers/net/can/spi/hi311x.c                  |  7 +++---
- drivers/net/can/usb/ems_usb.c                 | 14 +++++++----
- drivers/net/can/usb/f81604.c                  |  5 +++-
- drivers/net/can/usb/ucan.c                    | 24 +++++++++++++++++--
- 9 files changed, 75 insertions(+), 20 deletions(-)
-
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+William
