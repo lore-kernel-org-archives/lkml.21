@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796959551;
-	b=l36wizxX5Gju+Vj/+gBWi4SErkjYSPdQ179bFkghB9QMH1A9kyHaHeMHd1d3tHHzFlid
-	 9R2CtdXBz2IW3cxYTBS2bgHuK+x6J2wHzuowq8uuMzlR/zwxyjuMY16ewyLHV2HBu3bB1
-	 0cIMn/fJZVl3srbwd243m7qigxwVisZc6xZCCyKyse8JwhEYY9cm++em++oeM9tw2p60f
-	 DJ7jioeT0UmFOgqkcI9hYFHlpBTMwloCO54yMqI9AvnjIY7RmLd1Drmsm6d5KkeBk5uiA
-	 Dz4J0pW0VnroZzRsoOqotbNSu1j0vQbaAksho2LFWFQFl/fH2VQS5a695hCn7TnKumg==
+	t=1796959556;
+	b=nPPJjhFGl1oeuhQ9QZSjWJORZhHXxwj3R6UXw2h5K0pu+NVUJCDz4Ih1+fxGbwfgVg7D
+	 hx+vaGL6MQshI51Jl8k1VrHXx/mNJ4w6sKmkXoc+EMrULzvAv7S3E5h8eeVl8bcE8MrNh
+	 Yn7U5fVhLwa2+wCg80PENCsanaq/+L5wUZKMOibnciVS9pRiacxnF0rn0wLZGAQLzDFwW
+	 PFWKGKhaw0Pk3cVuIMEa4PYl55eEj2FMKnJi2sCaSOrvcJcGotx1bvqlCAKiAi55OtYNZ
+	 RV2ETRbhew5CU2JZUMmQqJ271EscLjCaLIyVsFWQyFvXWq+DF5fGwdAsRypY1iVAz9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796959551;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796959556;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=u9IaNAJAGOCZrtHYxcRH5VmTAVgoCO6SY324Yi1YYAQ=;
-	b=VuNqQbhwT+oY8Mx8km6ab8qXhby8+M65bwS2oa+ulpyf+kT+WFh9aCvzxRAWy8TpVlqz
-	 xvmluY73OFHUsEr5XkdaFbUzVx2o+NBHzTTRMtw7yf57TgoYODnOv5I1rPnb4iXaik+5U
-	 My9XW19tin2AmObf/z4Azyi6Y0mtWjfRuP4mRqKFd3UFPJr+fcejVdUIJCBmHT7bRku4q
-	 nUHvDiNw36SOS2GYMtmNqhf+Gfi4U2I2PpKWMqCynZKyeBVq+ZWyVreV7LSDlKY/mtjFH
-	 wfwswJlHnNwTe6QxwWDkb/ZQb6JrAECzeatusd8ykh1blkHIddchJgnhUd89/jfgaCA==
+	bh=Cy0r87qqHzXm/jmTbFIkPuSWsqH3y63aCsgIpTs8cY0=;
+	b=HNPQWMf2w3VkyEBIsk6qcolTy4LWyBkPqWvtaajDX7TFm5gyPCjOfUpt8HkP5KYx+PC+
+	 CnEl0Q6RfqIVGiUONBy2zffKv5v7kFhXJOM+zo6jAzZVZrVGv/m+dj4MrDlBfFEH5etzO
+	 Vl0yCcvXTDpreo0UI8/pYMziM0kQMT9n+7bqa5sxc8jJ+PaYJW94fWrmOXorD+idqSj2f
+	 YOu+EFtsXvM0bMRiDh9ZS3t/0PMqApQfv40zpFhsGUOzxOMD5xBjU/6DSAuqYG2sTrsV+
+	 EubfaUzk7dYKMJgeUDycW1nEax7UaJOAp/krtjNdB4nyGmUQPG5trcxmWqpKIUOHmtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DLSEAuSO;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mKlxXGDB;
 	arc=none smtp.remote-ip=192.198.163.5
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AAC3606A327;
-	Fri, 11 Dec 2026 03:25:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AAC3606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D78E4606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:25:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D78E4606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DLSEAuSO
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mKlxXGDB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796959552; x=1828495552;
+  t=1796959556; x=1828495556;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=Id0FeiNF57UBAxzr57hox5nVVGHjUwrxwLvK08WWqaI=;
-  b=DLSEAuSOnFHJsI0Es8BOqwBV3p/24p6Gr6lm4KS76ml9s1E5Nq/q3HWw
-   YXUiSoyX8SqSoV+y/Ku7f1SSkT9+Dp0rCRZN5QblchZ3ClRgM9GOmlOAp
-   LnpO1aCnnudBN+QrgxhiUdCGMCUlV7KTahu3pHerJhDHsiPDxj8CrkvSf
-   O0PfTnEz/t1kRGY0tcK+gQ7ztzy9U4iazTg+QDZQbbcbnhPyJEqdfs0gb
-   RtRDrLQkUspA3uAIzW+xiGjT8GAYTD93/+khk312Zc5rgvQTgYSWbkWOt
-   2eUUFdv+3ntQPRkxjRb/1AX25qemYG3aPSSQzw9sexiW0ow8UvvnkN3Jz
-   w==;
-X-CSE-ConnectionGUID: py+YCLGFQZ2OQ/jkq6OCGA==
-X-CSE-MsgGUID: 4BvbRQKDTf25kARxicm6dw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="415152"
+  bh=KpAWwFIU3D9t2yNRZZdIgNGV6hyMnXGy2QhuhlkefPk=;
+  b=mKlxXGDBaA3a1yLjiHkxlY9HQ0hh2pYQuOY2T6DieOXCjIF8WVR5u/uw
+   t3lg3ELapL9DIAkCFCqnOHl6ZmzVIOuJF08LoCqwBIS0NxVfsarp8PyH4
+   j65O+fAUQ9zC9EKAhb95LnuYECg/UzRgbo7oM83BSORurT+2In3t1Dq7X
+   WgCSYNj0lrrwNp6j2WjklXv8+PxEnJZGuU6BgRF4iG2/Z6X8aH7wK/teU
+   G1KihM1lqphms0ZXVssGb6GEH3wCAbfyV+JRq1QVczHbDLdceeVpq/11I
+   39BxY255YnKTVWZSFeu6tQ9B8pq04EPkrOkgDKwsU3OcCYtcYJp1VKswI
+   A==;
+X-CSE-ConnectionGUID: g5aR2UpqQci3wtlhL9Aoww==
+X-CSE-MsgGUID: okQZHCRpSe+um0xZ1rxNKA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="415162"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="415152"
+   d="scan'208";a="415162"
 Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 19:25:51 -0800
-X-CSE-ConnectionGUID: Gdog+4WpRviqiNxDGu8pIg==
-X-CSE-MsgGUID: kYHzcjiURVK6skswWIElHw==
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 19:25:56 -0800
+X-CSE-ConnectionGUID: s0Qdr/r5SrOt9XBSPjQ95Q==
+X-CSE-MsgGUID: TwYQjU0BQT+6Ibsw4dnyGw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15912968"
+   d="scan'208";a="15912983"
 Received: from emr-371.sh.intel.com ([10.112.106.129])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 19:25:47 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 19:25:52 -0800
 From: Baoli Zhang <baoli.zhang@linux.intel.com>
 To: intel-xe@lists.freedesktop.org,
 	intel-gfx@lists.freedesktop.org
@@ -77,11 +77,10 @@ Cc: dri-devel@lists.freedesktop.org,
 	tzimmermann@suse.de,
 	airlied@gmail.com,
 	simona@ffwll.ch,
-	Baoli Zhang <baoli.zhang@linux.intel.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 1/4] drm/xe: Reject binding a VM-private BO into another VM
-Date: Fri, 11 Dec 2026 11:25:33 +0800
-Message-ID: <20261211032536.115470-2-baoli.zhang@linux.intel.com>
+	Baoli Zhang <baoli.zhang@linux.intel.com>
+Subject: [PATCH 2/4] drm/xe/sync: Do not WARN when a user fence address is not writable
+Date: Fri, 11 Dec 2026 11:25:34 +0800
+Message-ID: <20261211032536.115470-3-baoli.zhang@linux.intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261211032536.115470-1-baoli.zhang@linux.intel.com>
 References: <20261211032536.115470-1-baoli.zhang@linux.intel.com>
@@ -96,54 +95,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Syzkaller hit a series of warnings when closing a DRM file:
+Syzkaller hit a warning in user_fence_worker():
 
-  WARNING: drivers/gpu/drm/xe/xe_bo.h:210 at xe_vma_destroy+0x727/0xd10 drivers/gpu/drm/xe/xe_vm.c:1271 [xe], CPU#4: syz.0.9641/58278
-  ...
-   xe_vm_close_and_put+0x821/0x1640 drivers/gpu/drm/xe/xe_vm.c:1967 [xe]
-   xe_file_close+0x249/0x350 [xe]
-  ...
-  WARNING: drivers/gpu/drm/drm_gpuvm.c:2143 at drm_gpuva_unlink+0x29b/0x390 drivers/gpu/drm/drm_gpuvm.c:2143 [drm_gpuvm], CPU#4: syz.0.9641/58278
-  WARNING: drivers/gpu/drm/drm_gpuvm.c:1661 at drm_gpuvm_bo_destroy+0x241/0x4d0 drivers/gpu/drm/drm_gpuvm.c:1661 [drm_gpuvm], CPU#4: syz.0.9641/58278
+  WARNING: drivers/gpu/drm/xe/xe_sync.c:84 at user_fence_worker+0x347/0x3f0 drivers/gpu/drm/xe/xe_sync.c:84 [xe], CPU#7: kworker/u56:1/14
+  Workqueue: xe-ordered-wq user_fence_worker [xe]
 
-A BO created with a vm_id shares the dma-resv of that VM, and the uAPI
-says such a BO must only ever be bound to that VM. But xe_vm_bind_ioctl()
-does not check this, so the BO can be bound into any other VM of the
-same file. The driver treats a BO with bo->vm set as private to the VM
-it is mapped in, and assumes the VM lock also covers the BO. For
-example, xe_vm_close_and_put() destroys such VMAs holding only the lock
-of the VM being closed. It then unlinks the VMA from the BO and updates
-the BO's VMA counts without holding the BO's dma-resv, which belongs to
-the other VM. Those updates can race with operations on the BO done
-under its own dma-resv, such as binds in the BO's VM or eviction.
+A user fence carries an address in the memory of the process that
+submitted it. When the fence signals, user_fence_worker() writes the
+fence value there with copy_to_user(), and warns if that fails. But the
+address is only checked with get_user() when the fence is created. It
+may not be writable at all, or the process may unmap or write-protect it
+before the fence signals. So any process that can open the render node
+can trigger the warning, but WARN*() must not be used for conditions
+that user space can trigger (see Documentation/process/coding-style.rst).
 
-Fix this by rejecting the bind with -EINVAL when the BO is private to
-another VM.
+Fix this by printing a debug message instead, as is already done when
+mmget_not_zero() fails.
 
 Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
-Cc: stable@vger.kernel.org
 Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
 ---
- drivers/gpu/drm/xe/xe_vm.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/gpu/drm/xe/xe_sync.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
-index c774804ca5567..d23874a403e7c 100644
---- a/drivers/gpu/drm/xe/xe_vm.c
-+++ b/drivers/gpu/drm/xe/xe_vm.c
-@@ -4180,6 +4180,12 @@ int xe_vm_bind_ioctl(struct drm_device *dev, void *data, struct drm_file *file)
- 		}
- 		bos[i] = gem_to_xe_bo(gem_obj);
- 
-+		/* A BO created with a vm_id shares that VM's dma-resv */
-+		if (XE_IOCTL_DBG(xe, bos[i]->vm && bos[i]->vm != vm)) {
-+			err = -EINVAL;
-+			goto put_obj;
-+		}
-+
- 		err = xe_vm_bind_ioctl_validate_bo(xe, bos[i], addr, range,
- 						   obj_offset, pat_index, op,
- 						   bind_flags);
+diff --git a/drivers/gpu/drm/xe/xe_sync.c b/drivers/gpu/drm/xe/xe_sync.c
+index 48a38d64a42ac..211539e7cbbe0 100644
+--- a/drivers/gpu/drm/xe/xe_sync.c
++++ b/drivers/gpu/drm/xe/xe_sync.c
+@@ -83,7 +83,7 @@ static void user_fence_worker(struct work_struct *w)
+ 	if (mmget_not_zero(ufence->mm)) {
+ 		kthread_use_mm(ufence->mm);
+ 		if (copy_to_user(ufence->addr, &ufence->value, sizeof(ufence->value)))
+-			XE_WARN_ON("Copy to user failed");
++			drm_dbg(&ufence->xe->drm, "copy_to_user() failed, ufence wasn't signaled\n");
+ 		kthread_unuse_mm(ufence->mm);
+ 		mmput(ufence->mm);
+ 	} else {
 -- 
 2.43.0
 
