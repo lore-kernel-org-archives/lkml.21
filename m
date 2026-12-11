@@ -1,88 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.129
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796968782;
-	b=pCZKsVcsWy5y40pv/bH0hGq/e9RfyR1luxSKzAq12f47y3HhPZgG7sP17wZhDUsGkA11
-	 rtfCBmY4jdF36MIwvbs5rX9+nvYGwkwKx9thvltS3XYWkSKLtVCu/oDDnVGrFybk4QbxE
-	 i/1s9NqWf6VX8z3hM8gN28MaRYM3rT/iQr+C5zdDMtVcZtFC1tDI1CqCf1YJeOKwSEsH+
-	 Un0WpOch9eaPSCOgU59Sw90XCCUn3ZSrvGut3WSPvQ1H5mC2lt4a3JQ0ziYH+8Wtyt487
-	 rQswbpvXNTeS07oQkNNEr2Odov1iu2Hpp1LV3eoAILnoNFkRtRnMWAgoZxvyntT/GBw==
+	t=1796968974;
+	b=Dfzz5tL1/cJ0UlLS+qezZmxeCDFKx/7kHgsONWOEHYwcQuCIn73GNNe7XGn+Nhkg5LK5
+	 fl0hA4WAw/Kib+G5nlq6jJfe7VRU3+YwPwuSbPx7rlKRvidjmuL8MLRPRM2eox7MwJNoC
+	 oxEHVvFA3SGclSLgbssCNGeOAMCgTMH/K1FsVXuvv8Nup7GEKKkzASHvP6GXDsDJb6QN5
+	 z+kH4TnSpVkAAyZbiGxQHPcXqvuz0YD45a4p2MYiqq+5vfRK87USHc2b2Uw79USw+Ul7Y
+	 mMvGC9RHQcQlO+Xa8APFlAV590haEVmEtQS/2sStVdY0bcl0sUiEyMyHYjSBcj8cIUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796968782;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796968974;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=uL96uOCxCumvIH7GKC06aAUWREptVFRT+A+BKeloeJg=;
-	b=D18MwdA0+Kjuf4eJ8qyklOsthnyFOuK+KuChGzZlqup46caDaAuS21Xjez/dJprdKTR5
-	 c/loMlbgwFEJUtVMZ0fcM4INomi+rawJWqhH1dRnBIoHtYAyaE3/NOQkfARl+YSLHnYYQ
-	 86J/kGCvgnj70M2ZtlNoYHf6JQrlxhZBlLoweu1efOruyI+n0vvf1ijvEVCh/9cuHprta
-	 kxjTte4u/+4el/II9yO/VAepC1F4qOG4lfrdLn9+yjbCNRGW3ZvRKDJPdbuloBJBJ5bVW
-	 8jMta2LH+cM/tRTFw+fgS9Cv2e6sFygk/VCWwmQCEFY4oM8o4uSPjwkHeHQuEvnoxOg==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=sGcCbmSS8k1aZ/eRDZ70wQJ2tudweivXa/7Rt4DjjeU=;
+	b=Yd3ivOhY1/UKHHQudiLtjSPMe4k2s1XYpQprjOB/YDiYrYG4MVvZPk+hb2fR8UPIk/5E
+	 VpjTsaWUClJ7OuBOFYUUHwkxOlZB/mf3ZFUyJBtz4/w4ZjQez+Oh3BNUXDtO2a60YLUAD
+	 4lYvBIV0CHm/LYv7nSGZUpBjABmNWRfs10lRtSa+AT/PtXOIPK9/D5OBVBACOk9dWQs5V
+	 cYF+40/Lx8tQHNXj0kAHa/T+8E12oLpJ1A1bSs6/Y0xeNnQgsuHjfQkYGoEyl6XSzvfiu
+	 NOtVKTlopk+V1xtRgFaO0gemnF4ECqVey6wGu84P2G7v8AFvY2O0fScOInS+jEsH0ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d9V3HiEy;
-	arc=none smtp.remote-ip=74.125.227.129
-Received: from mail-pj2-f1.google.com (mail-pj2-f1.google.com [74.125.227.129])
+	dmarc=none header.from=osandov.com;
+	spf=none smtp.mailfrom=osandov.com;
+	dkim=pass header.d=osandov-com.20260707.gappssmtp.com header.i=@osandov-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="kBLEr/tC";
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D90F2606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:59:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D90F2606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B18DA606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:02:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B18DA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=osandov.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=osandov.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d9V3HiEy
-Received: by mail-pj2-f1.google.com with SMTP id d9443c01a7336-2f1a3901066so1481355ad.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 21:59:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=osandov-com.20260707.gappssmtp.com header.i=@osandov-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=kBLEr/tC
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b5912156e9so67498a91.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:02:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796968781; x=1797573581; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uL96uOCxCumvIH7GKC06aAUWREptVFRT+A+BKeloeJg=;
-        b=d9V3HiEyBzWYeo6x+UV+FeBsv1dtPFpASW3sbJz0jdErh65tb/1J/nGD44br6HXFYW
-         UQIoRHTBu0V0+1nN3Cdu65yR3OZC1IBmjsposrpedekC+rMTj2/uUDz130zC/Osyn9f7
-         JGoaxUH1ICUtI0FAJ+PmlbilPh8esrNJfbtJ4nRLZgdPhVRrXXQrqVl2V77OOVSzs0Gp
-         xFplWYX8LJGi6VBePpKTQVkdq6vRO+6M4T7YITv2lkmzu8LfUobqE/dN+9dHA7M2SQJx
-         PWzhopQIuA8zbYxlB8GQWr3kTDYRm1wovIaooFdziI2ztPFnJxpVnENFHIyIRTlZWlrf
-         5NlQ==
+        d=osandov-com.20260707.gappssmtp.com; s=20260707; t=1796968973; x=1797573773; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sGcCbmSS8k1aZ/eRDZ70wQJ2tudweivXa/7Rt4DjjeU=;
+        b=kBLEr/tCRq8KbrMf7Qg98SkODCr9cSzxJDULjUzod4WPT43wJcPsDrFc+Qgc3ZyyZn
+         jISiEfcDy64Fzl/i/CMMWF1UOaneiHQUAlOx4oEYuy+u//mOU9ecKbHcKME5z6zv/AFS
+         i2U0BoW/Rx24htXuB446OkTCZz9Xg1wzKAv9HoE5wQ9SQB+vg7qTmCNvgytLfMK8LHbQ
+         qhparFtDYvjB6FTEWSmF7regSnX24PzWcOmNfbo8FN/qL7N0SZcN6DCWbj5eFD8kufDj
+         qlK1tsD0HoMX4sEu7fUFLL4MOu1QpfBTNXg4ieEuplb5wZ/AZIq1LcBPq+llTqpAr313
+         NcVA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796968781; x=1797573581;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796968973; x=1797573773;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=uL96uOCxCumvIH7GKC06aAUWREptVFRT+A+BKeloeJg=;
-        b=A5DsrC9bubBPGSJoy+VJmdoFSsguT6v3x8sCwpdp504VB14RbI+wiTh/LKequeUDvj
-         cNecReycpSFsSHxLeU/WworM1atdTDNVy/LoIcPknNkSG46KHNL1zcj82dYSekirVJ5T
-         Xr6RjmP6XK1/ss0/LV8/yeJG+UClqUVhnOoGOZFk9LR1ZQOteKGP62rtZ0Uf1UYBwPFI
-         uH8RAgZMlvfDZCeVrn2EXeefnnMhMRm5A54/plmeQLq/94J9CJFNXOFKLjyYTu9jkOVH
-         Xx26dNQ/RvmazWxAwpIGPY2exlr9YGGfWRNCQSJqsjF05Jwd13cB783xhmWYu0G1XEGJ
-         BPqQ==
-X-Forwarded-Encrypted: i=1; AL+hErGpAHf9lrHyLhGgeMNkQ6OVmTIN7RJvuWofsW5cAiB4Ag84nlKfkszO3PtkoRWr3ROq7F+8wOuUgettkYI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGxRwpqm6hctWM60QYiz8qkeY0lDM07RentUChEkznATgIGIe61
-	M/8WOqGJV6OCPDjZ55zGQ6XYVcDZcmEq+yT11f1rwTz5F8Jn8cRrPbtV
-X-Gm-Gg: AZFdTZfgRpiByPCZjlfHnRLHjivbfM5g73BLWf3tQMnIxnY6V5ICcfKTja9G6yxmH9b
-	dOciNGiQnrVfNUjeYBsPHR+Y5iEofO3KlL/R+A2bUWF0NC/pjZ8bT0RI/G5vrTLecqCmecRzRIM
-	bnEDfzTCuWLre4kX1LfzrFzUb+3Vh9RPpsN82Hi9wHTZY5RxkgdXnGRS4kgzforvdVqQ+1MMUZX
-	cTiQ9d/SdKjG/JF8d8P2WdOpQm7cIMuwSyv5QSI+20i3G79N4DsM406tucolUDlRKl1zN9GGjdk
-	0KGbDjOUXaYe0MpXCLlKtVt1GAekg5r1VsPPjX1c/HfkmWFYrrnUTsdqVgYgalXdAXEYmKGRaRL
-	PCmWI0kbZB/ad0Kd1IgzSFj5KeuORB9SgI4yMS8XMBDVfSEdgCOF3HAhoT7Enkt1Wz2XewC3rUy
-	NemQMa4Ir6dED6Cuo7nN8zsHznPzoGjOwPlMBcMJ1nhzUjyou5kBSHwWCeJmLQZ/EkSAoQgNHMq
-	b6XO6r1qqgzKHSABx9CsxRcPYFTKEHCZ4BmRcfxiIW7uNxlZ4asxnCruWytvL+LMKJSQXL62FZJ
-	yfNozkB0BvePzeMSQy2bozHP/M4R/fFILZ4MFrxOStignm0d32yvJi5xcIphRjHd8heK3XMpAxJ
-	y53bVnUMJ9o7a30wGj/QGqAChwWyAVB8kcHr1KL+nyEkyfbTZbjCqYBeRSkOs4bQ=
-X-Received: by 2002:a17:902:ccc8:b0:2f0:7e65:bf0b with SMTP id d9443c01a7336-2f47b8fae98mr17442415ad.24.1796968781216;
-        Thu, 10 Dec 2026 21:59:41 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a3413sm8673475ad.46.2026.12.10.21.59.24
+        bh=sGcCbmSS8k1aZ/eRDZ70wQJ2tudweivXa/7Rt4DjjeU=;
+        b=yf01nOwxObLumGGGnvOedmx+gbSfr0YsmZzKW1J//P3wac4sxEqr4jhRmO9LMA/dGG
+         ytMU+8QP6QpPUArjTLLTFxsgG9fQO0Kr+vpSOHn/k1Iji/LKyKx9GUsN4zbd0C+OLnr7
+         CjsLSLvcjxdYIw+yxkn4k4Ta2tV6+Ew+pxTec4mmN5scVAYUVfaY1zd9QJLT/h6UyTIE
+         ayXLTG05PBI9bftWqDEInfwODisjmJs0QS+YRPtMDmhQpmFTzaO+F66y8k7srsABQ+aa
+         YCAex8z/Q+G7bpKml21Q0+UFz7TXSA38kzn6/Iqq91d6SjHpNhe7WgB1xVE5HwgpYImX
+         Q+5A==
+X-Forwarded-Encrypted: i=1; AL+hErHw9PEyC8HfLQ7kiTBVutsOuo9ZcjkXgKgOnrCgg7vV812JCsrNP0MLA8uNwvMa8hQSz2O7zhQowgtRlJw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGhu3t6159cW43yWiMBZMfhEJ2ca7aEZvabJUvP5wHuz5Xg1bj3
+	CAT6vNanZDNTemsb+9sql9HNC8phA3EcLks6bM4FO6u9+vGlNVrOZEEx6TZFK6OpR6A=
+X-Gm-Gg: AZFdTZcDbAHDW45pliFUqCxwswOMd62ytso0C/iSeah90tOpAK0CF9JFH2IsIWRUFl9
+	HSD7V9/PckF7qoEu9EWQPed5Huu0FHyIGZbfUZ+pSNMn7D6QNAfcwaOBzvs/aqfgGioqUa9Xpev
+	w7WT9Oibmf/r8j/29H+WxgkBD2Fpv2KSKTt7NwnMy/yKUD0STxp+0XdFK3oZXgE9CYfXbKUaoSt
+	wUtXyad8xmHD0NpqrwcO0yVT0tsg3irjqebq6mfICJBI+yftt7lUZMx8n2aqUEtF5rGI7hBLY+X
+	jppWQh0RAJ4h6Pe3o0AlYUc+UxoS2/1M+YPaKwsL3PxUCH0hLYaoYS1iAxJCf6LmiRkh9Pt3Ff8
+	E/33WJM5cOYYdkD5k8EISnwIOyWZhgDnfGvmy4PoW7Vyu4xXDks2iOLzRMt45Lg8WhITC5d9Yh6
+	oTqKQ8nSw80499PNwqdyjegob29ldL7Hj7XLkYViOmb51Nz8d8hoplrsPhvCtk36x2Wg0eiqcqJ
+	o7hrQ6qaaKHvlUjM6PNmHCC1/49Zcmc0bpVYofFrY7QvLmSxByGmlWFnBDn80h7FJMKQQ2VzzuF
+	VrL/EZ03jEB7X0J7FdfDcqmDRgSU1tgdgfFH455xi7M89Izgxcv2V/EGhvYJjkdt+4nL8P8seU6
+	amIEvkd+MRE4acsXT4DEJnGIAxMEoe2G+HqP4KzzBNi7Z9bTtedTNEnr4n+X7ag==
+X-Received: by 2002:a17:90b:1c02:b0:3b3:cb03:8740 with SMTP id 98e67ed59e1d1-3b8ba9b66b2mr2177250a91.5.1796968973126;
+        Thu, 10 Dec 2026 22:02:53 -0800 (PST)
+Received: from os-N5J97HY9XQ.tail2dda0.ts.net (c-67-185-21-237.hsd1.wa.comcast.net. [67.185.21.237])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf08f04asm1659513a91.12.2026.12.10.22.02.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 21:59:40 -0800 (PST)
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Fri, 11 Dec 2026 16:49:38 +1100
-Subject: [PATCH v3 2/2] HID: picolcd: Avoid framebuffer last-close deadlock
+        Thu, 10 Dec 2026 22:02:52 -0800 (PST)
+Date: Thu, 10 Dec 2026 22:02:51 -0800
+From: Omar Sandoval <osandov@osandov.com>
+To: Aveline Noir <jm5905938@gmail.com>
+Cc: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	Ackerley Tng <ackerleytng@google.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Zhao Li <enderaoelyther@gmail.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	linux-debuggers@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org, Michal Hocko <mhocko@suse.com>,
+	Muchun Song <muchun.song@linux.dev>,
+	Oscar Salvador <osalvador@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev,
+	Usama Arif <usama.arif@linux.dev>, ye.liu@linux.dev,
+	Jinmeng Zhou <zhoujinmeng@bytedance.com>
+Subject: Re: [PATCH v3] tools/mm: add a drgn script to show HugeTLB
+ reservations
+Message-ID: <axuSC88jPO60EwR1@os-N5J97HY9XQ.tail2dda0.ts.net>
+References: <20261210-hugetlb-resv-drgn-v3-1-01d0c5d08766@gmail.com>
+ <0b6577eb-f9cd-4494-8168-07252ad24c21@kernel.org>
+ <179687823067.2.17019287329055344427.b4-reply@b4>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,188 +113,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <20261211-hid-picolcd-locking-v3-2-c86b731a50df@gmail.com>
-References: <20261211-hid-picolcd-locking-v3-0-c86b731a50df@gmail.com>
-In-Reply-To: <20261211-hid-picolcd-locking-v3-0-c86b731a50df@gmail.com>
-To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- =?utf-8?q?Bruno_Pr=C3=A9mont?= <bonbons@linux-vserver.org>, 
- Clark Williams <clrkwllms@kernel.org>, Helge Deller <deller@gmx.de>, 
- dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org, 
- linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, 
- Patrik Jakobsson <patrik.r.jakobsson@gmail.com>, 
- Steven Rostedt <rostedt@goodmis.org>, simona@ffwll.ch, 
- syzbot+912222e4cb82423535fa@syzkaller.appspotmail.com, 
- Takashi Iwai <tiwai@suse.de>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Mika Westerberg <westeri@kernel.org>
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179687823067.2.17019287329055344427.b4-reply@b4>
 
-Closing=20the=20last=20framebuffer=20descriptor=20can=20deadlock=20against=
-=20PicoLCD's
-deferred=20update=20worker.=20fb_release()=20holds=20info->lock=20while=20w=
-aiting=20for
-deferred=20work,=20and=20picolcd_fb_update()=20takes=20the=20same=20lock.=
-=20Lockdep
-reports=20the=20cycle=20through=20deferred-work=20completion=20and=20fbdefi=
-o_state->lock.
-Repeated=20framebuffer=20open/write/close=20with=20concurrent=20device=20de=
-struction
-reproduces=20the=20hang=20in=20a=20PREEMPT_RT=20QEMU=20guest.
+On Thu, Dec 10, 2026 at 03:50:30PM +1100, Aveline Noir wrote:
+> Hi Vlastimil,
+> 
+> On Wed, 09 Dec 2026 20:10:28 +0100 Vlastimil Babka (SUSE) wrote:
+> 
+> > The "below its minimum" part was a kernel bug, not a normal state, right?
+> 
+> Right.
+> 
+> > Will it be still useful in practice now that the bug has been fixed?
+> 
+> I think so. Even when the count is right, it might be still handy to be
+> able to tell which file or private mapping is holding the reservation.
+> 
+> > Which I'd say makes it a better fit for drng contrib directory, as we
+> > discussed on v1?
+> 
+> That's the part I'm still unsure about... If only a handful of HugeTLB
+> developers would use it, IMHO maybe it won't be a good fit for drgn too.
 
-Use=20a=20private=20update=20mutex=20in=20the=20deferred=20worker=20instead=
-=20of=20info->lock.
-Take=20it=20in=20picolcd_set_par()=20as=20well=20to=20preserve=20serializat=
-ion=20of=20pixel
-format=20conversion=20and=20framebuffer=20updates.=20Initialize=20it=20befo=
-re=20exposing
-the=20framebuffer.
+The bar for drgn's contrib directory is "it is relevant to drgn" and "it
+has a short comment describing what it is, plus the mandatory
+copyright/license stuff". So the considerations about how widely
+applicable a script is aren't necessary there.
 
-The=20test=20with=20the=20preceding=20output-request=20fix=20hung=20in=20th=
-e=20first=20round
-and=20reported=20a=20circular=20locking=20dependency.=20With=20this=20chang=
-e,=20all=20five
-rounds=20completed,=20including=2029=20successful=20framebuffer=20write=20c=
-ycles=20and
-concurrent=20LCD,=20backlight,=20two=20LED=20and=20UHID=20destroy=20operati=
-ons,=20without
-BUG/WARNING.=20The=20original=20syzkaller=20reproducer=20and=20persistent-o=
-pen
-framebuffer=20tests=20also=20passed=20again.=20These=20are=20bounded=20virt=
-ual-device
-tests;=20physical=20hardware=20and=20suspend/resume=20remain=20untested.
-
-Fixes:=203efc61d95259=20("fbdev:=20Fix=20invalid=20page=20access=20after=20=
-closing=20deferred=20I/O=20devices")
-Acked-by:=20Helge=20Deller=20<deller@gmx.de>=20#=20fbdev
-Signed-off-by:=20Aveline=20Noir=20<jm5905938@gmail.com>
----
-=20drivers/hid/hid-picolcd.h=20=20=20=20|=20=202=20++
-=20drivers/hid/hid-picolcd_fb.c=20|=2033=20++++++++++++++++++++++-----------
-=202=20files=20changed,=2024=20insertions(+),=2011=20deletions(-)
-
-diff=20--git=20a/drivers/hid/hid-picolcd.h=20b/drivers/hid/hid-picolcd.h
-index=20846a8ceb95ac..33e6654ca08b=20100644
----=20a/drivers/hid/hid-picolcd.h
-+++=20b/drivers/hid/hid-picolcd.h
-@@=20-115,6=20+115,8=20@@=20struct=20picolcd_data=20{
-=20struct=20picolcd_fb_data=20{
-=20=09/*=20Framebuffer=20stuff=20*/
-=20=09spinlock_t=20lock;
-+=09/*=20Deferred=20I/O=20runs=20while=20fbdefio_state->lock=20is=20held.=
-=20*/
-+=09struct=20mutex=20update_lock;
-=20=09struct=20picolcd_data=20*picolcd;
-=20=09u8=20update_rate;
-=20=09u8=20bpp;
-diff=20--git=20a/drivers/hid/hid-picolcd_fb.c=20b/drivers/hid/hid-picolcd_f=
-b.c
-index=201ddf9d954107..40e5481c919f=20100644
----=20a/drivers/hid/hid-picolcd_fb.c
-+++=20b/drivers/hid/hid-picolcd_fb.c
-@@=20-231,7=20+231,8=20@@=20static=20void=20picolcd_fb_update(struct=20fb_i=
-nfo=20*info)
-=20=09struct=20picolcd_fb_data=20*fbdata=20=3D=20info->par;
-=20=09struct=20picolcd_data=20*data;
-=20
--=09mutex_lock(&info->lock);
-+=09/*=20fb_release()=20flushes=20this=20work=20while=20holding=20info->loc=
-k.=20*/
-+=09mutex_lock(&fbdata->update_lock);
-=20
-=20=09spin_lock_irqsave(&fbdata->lock,=20flags);
-=20=09data=20=3D=20!fbdata->ready=20?=20fbdata->picolcd=20:=20NULL;
-@@=20-258,11=20+259,11=20@@=20static=20void=20picolcd_fb_update(struct=20fb=
-_info=20*info)
-=20=09=09=09=09spin_lock_irqsave(&fbdata->lock,=20flags);
-=20=09=09=09=09data=20=3D=20fbdata->picolcd;
-=20=09=09=09=09spin_unlock_irqrestore(&fbdata->lock,=20flags);
--=09=09=09=09mutex_unlock(&info->lock);
-+=09=09=09=09mutex_unlock(&fbdata->update_lock);
-=20=09=09=09=09if=20(!data)
-=20=09=09=09=09=09return;
-=20=09=09=09=09hid_hw_wait(data->hdev);
--=09=09=09=09mutex_lock(&info->lock);
-+=09=09=09=09mutex_lock(&fbdata->update_lock);
-=20=09=09=09=09n=20=3D=200;
-=20=09=09=09}
-=20=09=09=09spin_lock_irqsave(&fbdata->lock,=20flags);
-@@=20-277,13=20+278,13=20@@=20static=20void=20picolcd_fb_update(struct=20fb=
-_info=20*info)
-=20=09=09spin_lock_irqsave(&fbdata->lock,=20flags);
-=20=09=09data=20=3D=20fbdata->picolcd;
-=20=09=09spin_unlock_irqrestore(&fbdata->lock,=20flags);
--=09=09mutex_unlock(&info->lock);
-+=09=09mutex_unlock(&fbdata->update_lock);
-=20=09=09if=20(data)
-=20=09=09=09hid_hw_wait(data->hdev);
-=20=09=09return;
-=20=09}
-=20out:
--=09mutex_unlock(&info->lock);
-+=09mutex_unlock(&fbdata->update_lock);
-=20}
-=20
-=20static=20int=20picolcd_fb_blank(int=20blank,=20struct=20fb_info=20*info)
-@@=20-332,17=20+333,24=20@@=20static=20int=20picolcd_set_par(struct=20fb_in=
-fo=20*info)
-=20{
-=20=09struct=20picolcd_fb_data=20*fbdata=20=3D=20info->par;
-=20=09u8=20*tmp_fb,=20*o_fb;
-+=09int=20ret=20=3D=200;
-+
-+=09mutex_lock(&fbdata->update_lock);
-=20=09if=20(info->var.bits_per_pixel=20=3D=3D=20fbdata->bpp)
--=09=09return=200;
-+=09=09goto=20out;
-=20=09/*=20switch=20between=201/8=20bit=20depths=20*/
--=09if=20(info->var.bits_per_pixel=20!=3D=201=20&&=20info->var.bits_per_pix=
-el=20!=3D=208)
--=09=09return=20-EINVAL;
-+=09if=20(info->var.bits_per_pixel=20!=3D=201=20&&=20info->var.bits_per_pix=
-el=20!=3D=208)=20{
-+=09=09ret=20=3D=20-EINVAL;
-+=09=09goto=20out;
-+=09}
-=20
-=20=09o_fb=20=20=20=3D=20fbdata->bitmap;
-=20=09tmp_fb=20=3D=20kmalloc_array(PICOLCDFB_SIZE,=20info->var.bits_per_pix=
-el,
-=20=09=09=09=20=20=20=20=20=20=20GFP_KERNEL);
--=09if=20(!tmp_fb)
--=09=09return=20-ENOMEM;
-+=09if=20(!tmp_fb)=20{
-+=09=09ret=20=3D=20-ENOMEM;
-+=09=09goto=20out;
-+=09}
-=20
-=20=09/*=20translate=20FB=20content=20to=20new=20bits-per-pixel=20*/
-=20=09if=20(info->var.bits_per_pixel=20=3D=3D=201)=20{
-@@=20-369,7=20+377,9=20@@=20static=20int=20picolcd_set_par(struct=20fb_info=
-=20*info)
-=20
-=20=09kfree(tmp_fb);
-=20=09fbdata->bpp=20=3D=20info->var.bits_per_pixel;
--=09return=200;
-+out:
-+=09mutex_unlock(&fbdata->update_lock);
-+=09return=20ret;
-=20}
-=20
-=20static=20void=20picolcdfb_ops_damage_range(struct=20fb_info=20*info,=20o=
-ff_t=20off,=20size_t=20len)
-@@=20-506,6=20+516,7=20@@=20int=20picolcd_init_framebuffer(struct=20picolcd=
-_data=20*data)
-=20
-=20=09fbdata=20=3D=20info->par;
-=20=09spin_lock_init(&fbdata->lock);
-+=09mutex_init(&fbdata->update_lock);
-=20=09fbdata->picolcd=20=3D=20data;
-=20=09fbdata->update_rate=20=3D=20PICOLCDFB_UPDATE_RATE_DEFAULT;
-=20=09fbdata->bpp=20=20=20=20=20=3D=20picolcdfb_var.bits_per_pixel;
-
---=20
-2.56.1
-
+Thanks,
+Omar
