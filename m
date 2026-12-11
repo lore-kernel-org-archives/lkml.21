@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979294;
-	b=f/gH8F6tzhMBF+hrhtpdbhCsO1fr8SdgluGr+4Gs8wV+OpMAzTuCBeMPpFZuXEo/aDCu
-	 mpeewCw2zunTEW5/qdrXHaBAp2RR4JQ5jb7ApjVPd2hbvSpekG++1qjTI2ZIWn9Vj0S4o
-	 d8MIr37Cyps0QpLcQdEFgSvm6VlEHbN24Q6T7R96tQXFoRbJY+ZZMe5jVv6aRXxZSJzKg
-	 t/FDvNzDfjQtElKjmQvXN04mm9o9LeoC2Wh7NF3raLg73FROc3Qi2sRuzverlpqB8Gly2
-	 CcKRyOeV2jB6uMCiwUaVmqJns04EJyuETJGKcf8Us+kK8UsSiwUPpJAt/QPS1RjgbuA==
+	t=1796979302;
+	b=y0mtRATAgVgtd1Fef69GJwwbC6vZVxTox/8cn9BA5aTSz0/XtO9MP6r0VsRsV3CGWgHE
+	 GOlIbXxvwEQRQU2mTk0zRjG8MEYEBOFmIxyepWGLjrYbnS0zi3n2EeqPpUhIV5/lVd9ID
+	 5bCHE3z15IXnZeiKBUdsXbNgFV5yk+eYVe7EHkNLyw8OvccmyqkJoV2EuX1E5VJf6+QJO
+	 tCbNbXOsXBpKNw4v2uVNueE34ws66j7RwrpGYHGrtKwpEjCMukOF0SRqK6Q9wFpCjjVMD
+	 XTg8ACgta4kvRDGJOdP5nfmW7U8JzeENT151IolrU4lav+Z0044Lge35Y8K3ESScHPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979294;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979302;
 	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=W/XYCIN8fhq0+mcrtZle8D2yifv5ZpRKuAi1cAjVb4I=;
-	b=4ud0kJ1xfABRuNkCtPEvhrOFz14ciMzIO32kuIBXPwsfHosf5zSAg3Iu+9Ndd3Qt0Pcq
-	 Kd3HjPbK65du4rVFSp7dgqx50qqeO6eTMqG1MuJn0kEzxt4fJF6yctLq+ubVE/kAEg4Po
-	 1YMwnHm2hFB5x6UYWidWlaRjD9NZRUbKGv2GXwND3VlK4iIWAQq52Spu+kKRrKaaiAkNu
-	 srysMB4Ld9aCnv+GWqtdWKFXV9O8JskZeXOA9p679y15muq8ICv4ksG4W1HNIwACbD9ml
-	 GM36d+x8r1fp1OF32UO+LFFuGVnmGmvEA0ZqL9ypd8/9oy+X8RHtfQkL7VQXU5ioMaA==
+	bh=+xV/b9NLHGgHWHI7v01DOFMLiEIyimsS0WGvugWyNk0=;
+	b=f6Ur+O5npA0MTZZcAmyNyr6yZQk2q6K9+LHfrK0+sweZ/KRhEZsZyeoSU2bJUWiuKiZs
+	 2xkt+9z/uWAMxje5wEJr47bbin9d+O6A6QcgQ8ZPLfj4w1wKw5/IZGdfG7jbPZ13ZMZJ/
+	 p/50htPVzEYSJnetKjSzOvmP5AEEmebJCkt75h+pZRRnfCBceaitxukXd/2qWGB+iz8C6
+	 jTBbyxGcDSDjsV76fFhrlYspC4rZ7sx0irQ1ozeYynQdciGE2ieQ1sOzhUlGe7M7MlevB
+	 spftnwGMpwWiY6nbfJ7Y4dotQRrPhb5PpAnQQ/F9Sci3TdFYp2guKZNyit7eeXib7KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=d-silva.org;
 	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ZGfZk8nu;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=KPOGEca8;
 	arc=none smtp.remote-ip=119.15.109.137
 Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52DF4606A699;
-	Fri, 11 Dec 2026 08:54:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52DF4606A699
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86595606A68F;
+	Fri, 11 Dec 2026 08:54:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86595606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ZGfZk8nu
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=KPOGEca8
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id D5047407A6;
-	Fri, 11 Dec 2026 19:54:40 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id 7911F423FB;
+	Fri, 11 Dec 2026 19:54:47 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796979280;
+	t=1796979287;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=W/XYCIN8fhq0+mcrtZle8D2yifv5ZpRKuAi1cAjVb4I=;
-	b=ZGfZk8nuL2X1wDMiHrPr/Q9uy8AU0UGheXba6udyNJ84TBEs+4HaL4R3+nwo50Pkr/L291
-	67PAftgMbm6GG5Sdu+5AX43UsHCEPCPT8gtvbaYutD9qJ5BGm01NwxN7O14Th8z4s0JyIZ
-	RutE34kIjfYn8inwVn0sVH6T6m7VWkXsyizC7qaC0OgCZHjhCftZCrPQixZqOl0BoewgXD
-	EU7pbtJeJ7gUENQlRasebWDRz0i8Ifn2FXih4GRGfIsTj+GCGZwSNa8SJ7c7IFBHmzZTiG
-	7cpbnbZA5N+hqaKAMbU8R3AoTrMUZMBR+Ib0g4XMYphJ7xQ6hr8KhbnyzqdqPg==
-X-GPT-Reason: legitimate personal/professional correspondence;
-	the email is a technical patch submission (Linux kernel style)
-	regarding "dt-bindings: arm: sunxi" which is highly relevant to
-	the personal/professional domain of the recipient; the sender "alastair@d-silva.org" perfectly
-	matches the personal mailbox "alastair@d-silva.org" provided in
-	the environment context; there are no phishing indicators, no urgent
-	scare tactics, and the content is a standard technical contribution
-	with a clear "Signed-off-by" and "Acked-by" (robh@kernel.org)
-	structure.
+	bh=+xV/b9NLHGgHWHI7v01DOFMLiEIyimsS0WGvugWyNk0=;
+	b=KPOGEca8/bXQqOGthSAp2MRe0WwnUJRtkVnNXGZGP1Xk14TLJVI6k9uyLtLMJIoc43gsvq
+	YskEh0mAJPPBWd1Ly6FAdbjb4JqILGJwPd8MPfTcnd5TzVxm2mJ/P5oRFX4gZZIvMVTrwu
+	WZBH8IkKnedg/ltKLmR72P/T6/pVbs9yoQxSyOJYWUY301TCOawmokcpjKLriVUz3/j1f8
+	p6BlMwMQWSDQDJiNmz1jGFbGmK895lwgQBu6Ris/djaKUe/CzqATkS+RRvwpsSu6g3KulB
+	rEqBdxUuxQNg4IIfpNwEPMnq3kxbyNnRwzRU0jp+EziypeGLz9ckzmVDnapCNg==
+X-GPT-Reason: legitimate; the email is a personal/technical communication
+	from a known sender (alastair@d-silva.org) whose identity matches
+	the "Signed-off-by" field and the mailbox (alastair@d-silva.org);
+	the content is a specific, non-marketing technical patch description
+	for a device tree (OrangePi 4 Pro) which is highly relevant to
+	a developer-oriented mailbox; there are no phishing indicators,
+	no suspicious URLs, no urgency/scare tactics, and the sender domain
+	perfectly aligns with the recipient domain.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
@@ -72,9 +71,9 @@ Cc: devicetree@vger.kernel.org,
 	Enzo Adriano <enzo.adriano.code@gmail.com>,
 	Maxime Ripard <mripard@kernel.org>,
 	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v4 1/2] dt-bindings: arm: sunxi: Add Xunlong OrangePi 4 Pro
-Date: Fri, 11 Dec 2026 19:54:29 +1100
-Message-ID: <20261211085430.3084217-2-alastair@d-silva.org>
+Subject: [PATCH v4 2/2] arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro board
+Date: Fri, 11 Dec 2026 19:54:30 +1100
+Message-ID: <20261211085430.3084217-3-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211085430.3084217-1-alastair@d-silva.org>
 References: <20261211085430.3084217-1-alastair@d-silva.org>
@@ -89,30 +88,414 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Document the Xunlong OrangePi 4 Pro board compatible.
+Add the initial devicetree for the Xunlong OrangePi 4 Pro board.
+
+Enable UART0 console, SD card (MMC0), the AXP318W PMIC on R-I2C0 with
+all regulators and pin bank supplies, the external HYM8563 RTC on R-I2C2,
+the 32.768 kHz RTC clock, and the status LED. Omit audio, WiFi, USB, and
+Ethernet for follow-on series.
 
 Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
 ---
- Documentation/devicetree/bindings/arm/sunxi.yaml | 5 +++++
- 1 file changed, 5 insertions(+)
+Tests on OrangePi 4 Pro V1.3.2:
+- make CHECK_DTBS=y allwinner/sun60i-a733-orangepi-4-pro.dtb: 0 warnings.
+- Booted to /bin/sh over UART0 (ttyS0 base_baud = 1500000); verified
+  AXP318W PMIC, all &pio bank supplies (no dummy regulator warnings),
+  sun6i-rtc (rtc0), HYM8563 on R-I2C2 (rtc1, hwclock write/readback),
+  green status LED heartbeat (PB6), and 4-bit SD High Speed (50 MHz)
+  hotplug + 32 MiB dd read on MMC0.
 
-diff --git a/Documentation/devicetree/bindings/arm/sunxi.yaml b/Documentation/devicetree/bindings/arm/sunxi.yaml
-index cd97a0886dee..51be4b6e5be9 100644
---- a/Documentation/devicetree/bindings/arm/sunxi.yaml
-+++ b/Documentation/devicetree/bindings/arm/sunxi.yaml
-@@ -1036,6 +1036,11 @@ properties:
-           - const: xunlong,orangepi-4a
-           - const: allwinner,sun55i-t527
- 
-+      - description: Xunlong OrangePi 4 Pro
-+        items:
-+          - const: xunlong,orangepi-4-pro
-+          - const: allwinner,sun60i-a733
+ arch/arm64/boot/dts/allwinner/Makefile        |   1 +
+ .../allwinner/sun60i-a733-orangepi-4-pro.dts  | 371 ++++++++++++++++++
+ 2 files changed, 372 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
+
+diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts/allwinner/Makefile
+index cdeb966031ee..199ce022d94d 100644
+--- a/arch/arm64/boot/dts/allwinner/Makefile
++++ b/arch/arm64/boot/dts/allwinner/Makefile
+@@ -72,3 +72,4 @@ dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-orangepi-4a.dtb
+ dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7a.dtb
+ dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7s.dtb
+ dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7z.dtb
++dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-orangepi-4-pro.dtb
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
+new file mode 100644
+index 000000000000..1af2c4370eaa
+--- /dev/null
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
+@@ -0,0 +1,371 @@
++// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
++/*
++ * Copyright (C) 2026 Alastair D'Silva <alastair@d-silva.org>
++ */
 +
-       - description: Xunlong OrangePi Lite
-         items:
-           - const: xunlong,orangepi-lite
++/dts-v1/;
++
++#include "sun60i-a733.dtsi"
++
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/interrupt-controller/irq.h>
++#include <dt-bindings/leds/common.h>
++
++/ {
++	model = "Xunlong OrangePi 4 Pro";
++	compatible = "xunlong,orangepi-4-pro", "allwinner,sun60i-a733";
++
++	aliases {
++		serial0 = &uart0;
++	};
++
++	chosen {
++		stdout-path = "serial0:115200n8";
++	};
++
++	osc32k: clock-osc32k {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <32768>;
++	};
++
++	leds {
++		compatible = "gpio-leds";
++
++		status-led {
++			function = LED_FUNCTION_STATUS;
++			color = <LED_COLOR_ID_GREEN>;
++			gpios = <&pio 1 6 GPIO_ACTIVE_HIGH>; /* PB6 */
++			linux,default-trigger = "heartbeat";
++		};
++	};
++
++	reg_vcc5v: regulator-5v {
++		compatible = "regulator-fixed";
++		regulator-name = "vcc-5v";
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++	};
++};
++
++&cpu0 {
++	cpu-supply = <&reg_dcdc5>;
++};
++
++&cpu1 {
++	cpu-supply = <&reg_dcdc5>;
++};
++
++&cpu2 {
++	cpu-supply = <&reg_dcdc5>;
++};
++
++&cpu3 {
++	cpu-supply = <&reg_dcdc5>;
++};
++
++&cpu4 {
++	cpu-supply = <&reg_dcdc5>;
++};
++
++&cpu5 {
++	cpu-supply = <&reg_dcdc5>;
++};
++
++&cpu6 {
++	cpu-supply = <&reg_dcdc3>;
++};
++
++&cpu7 {
++	cpu-supply = <&reg_dcdc3>;
++};
++
++&hosc {
++	clock-frequency = <26000000>;
++};
++
++&mmc0 {
++	bus-width = <4>;
++	cap-mmc-highspeed;
++	cap-sd-highspeed;
++	cd-gpios = <&pio 5 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>; /* PF6 */
++	disable-wp;
++	vmmc-supply = <&reg_swout2>;
++	status = "okay";
++};
++
++&pio {
++	vcc-pb-supply = <&reg_swout2>;	/* via VCC-IO */
++	vcc-pc-supply = <&reg_cldo5>;
++	vcc-pd-supply = <&reg_swout1>;
++	vcc-pe-supply = <&reg_bldo1>;
++	vcc-pf-supply = <&reg_swout2>;	/* via VCC-IO */
++	vcc-pg-supply = <&reg_dcdc1>;
++	vcc-ph-supply = <&reg_swout2>;	/* via VCC-IO */
++	vcc-pj-supply = <&reg_swout1>;
++	vcc-pk-supply = <&reg_bldo1>;
++};
++
++&r_i2c0 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&r_i2c0_pl_pins>;
++	clock-frequency = <400000>;
++	status = "okay";
++
++	axp318w: pmic@36 {
++		compatible = "x-powers,axp318w";
++		reg = <0x36>;
++		interrupts-extended = <&nmi_intc 0 IRQ_TYPE_LEVEL_LOW>;
++		interrupt-controller;
++		#interrupt-cells = <1>;
++		aldo156in-supply = <&reg_vcc5v>;
++		aldo234in-supply = <&reg_aldo1>;
++		bldoin-supply = <&reg_swout2>;
++		cldoin-supply = <&reg_vcc5v>;
++		dldoin-supply = <&reg_vcc5v>;
++		eldoin-supply = <&reg_dcdc9>;
++		ips-supply = <&reg_vcc5v>;
++		vin19-supply = <&reg_vcc5v>;
++		vin23-supply = <&reg_vcc5v>;
++		vin45-supply = <&reg_vcc5v>;
++		vin678-supply = <&reg_vcc5v>;
++
++		regulators {
++			reg_aldo1: aldo1 {
++				regulator-name = "vcc-pl-pm-usb";
++				regulator-min-microvolt = <3300000>;
++				regulator-max-microvolt = <3300000>;
++				regulator-always-on;
++			};
++
++			aldo2 { };
++			aldo3 { };
++			aldo4 { };
++			aldo5 { };
++			aldo6 { };
++
++			reg_bldo1: bldo1 {
++				regulator-name = "vcc-pe-pk-mcsi";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++			};
++
++			bldo2 {
++				regulator-name = "vcc-lvds-lcd";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++			};
++
++			bldo3 {
++				regulator-name = "vdd08-ufs";
++				regulator-min-microvolt = <1200000>;
++				regulator-max-microvolt = <1200000>;
++			};
++
++			bldo4 {
++				regulator-name = "vdd08-hdmi";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++			};
++
++			bldo5 {
++				regulator-name = "vcc18-audio";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++			};
++
++			cldo1 {
++				regulator-name = "vdd18-lpddr";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-always-on;
++			};
++
++			cldo2 {
++				regulator-name = "vcc18-hdmi";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++			};
++
++			cldo3 {
++				regulator-name = "vcc-pll-dram-avcc";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-always-on;
++			};
++
++			cldo4 {
++				regulator-name = "vcc-sensor";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++			};
++
++			reg_cldo5: cldo5 {
++				regulator-name = "vcc-pc-combo";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++			};
++
++			reg_dcdc1: dcdc1 {
++				regulator-name = "vcc-pg-wifi";
++				regulator-min-microvolt = <3300000>;
++				regulator-max-microvolt = <3300000>;
++				regulator-always-on;
++			};
++
++			dcdc2 {
++				regulator-name = "vdd-sys";
++				regulator-min-microvolt = <800000>;
++				regulator-max-microvolt = <800000>;
++				regulator-always-on;
++			};
++
++			reg_dcdc3: dcdc3 {
++				regulator-name = "vdd-cpub";
++				regulator-min-microvolt = <800000>;
++				regulator-max-microvolt = <1000000>;
++				regulator-always-on;
++			};
++
++			dcdc4 {
++				regulator-name = "vdd-gpu";
++				regulator-min-microvolt = <800000>;
++				regulator-max-microvolt = <960000>;
++			};
++
++			reg_dcdc5: dcdc5 {
++				regulator-name = "vdd-cpul";
++				regulator-min-microvolt = <800000>;
++				regulator-max-microvolt = <1000000>;
++				regulator-always-on;
++			};
++
++			dcdc6 {
++				regulator-name = "vcc-draml-vddq";
++				regulator-min-microvolt = <500000>;
++				regulator-max-microvolt = <600000>;
++				regulator-always-on;
++			};
++
++			dcdc7 {
++				regulator-name = "vcc-dram";
++				regulator-min-microvolt = <1050000>;
++				regulator-max-microvolt = <1120000>;
++				regulator-always-on;
++			};
++
++			dcdc8 {
++				regulator-name = "vdd-dram";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-always-on;
++			};
++
++			reg_dcdc9: dcdc9 {
++				regulator-name = "eldo-input";
++				regulator-min-microvolt = <1240000>;
++				regulator-max-microvolt = <1260000>;
++				regulator-always-on;
++			};
++
++			dldo1 {
++				regulator-name = "vcc-efuse";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++			};
++
++			dldo2 {
++				regulator-name = "vcc-ctp";
++				regulator-min-microvolt = <3300000>;
++				regulator-max-microvolt = <3300000>;
++			};
++
++			dldo3 { };
++			dldo4 { };
++			dldo5 { };
++
++			dldo6 {
++				regulator-name = "vcc-ufs";
++				regulator-min-microvolt = <2500000>;
++				regulator-max-microvolt = <2500000>;
++			};
++
++			eldo1 {
++				regulator-name = "vcc09-vdd2l";
++				regulator-min-microvolt = <870000>;
++				regulator-max-microvolt = <1120000>;
++				regulator-always-on;
++			};
++
++			eldo2 {
++				regulator-name = "vdd-ve";
++				regulator-min-microvolt = <800000>;
++				regulator-max-microvolt = <800000>;
++			};
++
++			eldo3 { };
++			eldo4 { };
++			eldo5 { };
++
++			eldo6 {
++				regulator-name = "vdd-cpus-usb";
++				regulator-min-microvolt = <800000>;
++				regulator-max-microvolt = <800000>;
++				regulator-always-on;
++			};
++
++			rtc-ldo {
++				regulator-name = "vcc-rtc";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-always-on;
++			};
++
++			reg_swout1: swout1 {
++				regulator-name = "vcc-3v3-phy-pd-pj";
++			};
++
++			reg_swout2: swout2 {
++				regulator-name = "vcc-3v3";
++			};
++		};
++	};
++};
++
++&r_i2c2 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&r_i2c2_pl_pins>;
++	status = "okay";
++
++	rtc@51 {
++		compatible = "haoyu,hym8563";
++		reg = <0x51>;
++		#clock-cells = <0>;
++	};
++};
++
++&r_pio {
++	/*
++	 * Specifying the supply would create a circular dependency.
++	 *	vcc-pl-supply = <&reg_aldo1>;
++	 */
++	vcc-pm-supply = <&reg_aldo1>;
++
++	r_i2c2_pl_pins: r-i2c2-pl-pins {
++		pins = "PL10", "PL11";
++		function = "r_i2c2";
++		allwinner,pinmux = <3>;
++	};
++};
++
++&rtc {
++	clocks = <&r_ccu CLK_BUS_R_RTC>, <&hosc>, <&r_ccu CLK_R_AHB>,
++		 <&osc32k>;
++	clock-names = "bus", "hosc", "ahb", "ext-osc32k";
++};
++
++&uart0 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&uart0_pb_pins>;
++	status = "okay";
++};
 -- 
 2.53.0
 
