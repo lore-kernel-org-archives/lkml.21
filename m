@@ -1,100 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011533;
-	b=VERb6bQvVmH05WHeAS7suvHpmIebI6AYa9OBMOMStW/4b/AxlK/IZs7CveXMuSI3dj2U
-	 liPq8H22g7cYcaEAuBmhMWuluidhB7yKaIEEtArq4y8qopbj1zF5WtzH4E3hckdnINkDc
-	 +C+rBh4U3gwFZJDqrKV0XUFrrgbdoD4cv3HC+MjzZm7Rq1nxq4/NFobKbLXV6B33Cf5G1
-	 t1xSaM1ghn94UOqkVEgDDh1OhZoURCasoqsyJFPAMfXxXvMycc8AF5YPa0FbsVVXzTiM9
-	 1STwIDNyBPndGPqHI4bNkogUtUqgsRQGXmRqszGQfIERrMZK0Ll9ihpi/ypL9rdhvlA==
+	t=1797011534;
+	b=cBT/Z400RRRyZfYUlI2ZUDrOfqVeeiXPYua7XMwV6lbUkusfvQRV7baB/B78lUF4t8kG
+	 6Nlf4t17PMK/ZdAXnWTNICk7ayGWf0X81bm8s7j1MrMwj6xngO4/tXrnizlzrWluEquLC
+	 2JH5x6jy/Q1jD91GmHsZV2cQ6ol+VWVL0wgXfi3xdy0MLMc+6KLbyNQkhvT02bCnRgdTT
+	 oyotdlPKtp5TCzsSCpXKWyz2/IyXiD6Ve2Q3cF8XRvR9f5iHtUBzc9z72mN2bhgT531P7
+	 YCUAjurtJ+818ulaPnJ/mQQqwlH1/IuFw3hk1ogNd+bL0KQI0HmgFyQWgbXs7P5jvqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011533;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=L2qAywsSXCc4pX4ErWaObzlCRKo+UwJvbmyT7pbf0cc=;
-	b=y9MiHcq/Yph6sUpRBeLXCo8mXb0Ew8udOPtSe4RvWVHqDU7t+DEHi2bRdHMP/ORhlXDo
-	 7PUs+65m/S/fg13baNLYdTmruwM9XsfMLk9cuxKlNPtytFjf6wwWQ6DXGZ91dJczFjIqk
-	 awE2b5G8IwDwPpsE8JmkGh/WQnKE5kZPNBiU022aQkKAW9OkfAkdv8j3kCEquylJNyQAH
-	 QvieDv1bssCU0AazSaAUKXq/BLUPOK8fVF7h3eYu3MRfdQh/fRwdug31k+hbvLFOff1tV
-	 DCQGl60CCyKOmY4IBwODb632rWDMd1jKaAhL/fscYqHNMi9t10jCbFUl+7aQr1K26SA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011534;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=p8zDGmH2VJov00qbmBEWUSEk2QFkNut1rAFxeW5dC0Y=;
+	b=4ULsqW7SENRJGZve+ffbh7ugRIEfFFmkcBGtrojs1DLiffN57kqT6HL5C6AIc0wE4ZdU
+	 yXfP9yN0W0sOZiLSVMwTg3Z0MdHA7uMkqciLfwtOd8zEUQ50ibn+ayZ6+VYT6b+jVPDAZ
+	 oqqAMC9om/XJk8hoWrRA1Qcl4KmMM7jgzIPVSoKwfPcMRV9nXM34FVAHtDBMtOcQku6kO
+	 tpD+JZZsIzqxttH5jxb7W/bwG5ga5Yyisz4aWwydJh8k3aAh9h2S8PFevRDL7LEVWdyxC
+	 NGq8mEHA6xrkZbYl9tib/S0LHFZ904/gRl70m5K6ojdcYJ1w0oPU3rDGVEwkFK08XBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linbit.com;
-	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b="A8rtCX/3";
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwvLDj65;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21EE1606A6B4
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:52:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21EE1606A6B4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 936A2606A690;
+	Fri, 11 Dec 2026 17:52:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=A8rtCX/3
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc1c8e8e73so7025745e9.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:52:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1797011530; x=1797616330; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=L2qAywsSXCc4pX4ErWaObzlCRKo+UwJvbmyT7pbf0cc=;
-        b=A8rtCX/3gpvnVzajqylZpkYmaBRLqMYJ/mj7gRT1qMz9HcfsG/6LVCkce2llp3NnPP
-         IAU34wWcAksoVZMPRfzpt9WCm6P4DX1H21ccv3iDAItSAr19LkMyA2r8xCQDH/OEiuFD
-         jBCZv886CKJF7EFOlJYkiYB6Cwlpr8KlHt3gTl3weuf8pQo+qxXhOJV1/jilEqlkOTwH
-         app2lWVdD5n0ZNVu8moySGdEleQ277lkD7GkL1xpKFIznM6W7quoSkWGo7mIENcYPV+z
-         F0ZAhHMKRAEg4/7WAJr153sSwb49HOnUEWypq4g9s4VCRGj34UrWUJ303QNiX1mQEI2v
-         GZQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797011530; x=1797616330;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=L2qAywsSXCc4pX4ErWaObzlCRKo+UwJvbmyT7pbf0cc=;
-        b=NetliqDByArrfS/uFP8HfpLJZuwLgUcOabxtu/mjzXq6BuGBvyf43QP3YdWC8chKd5
-         jGs2kDt0lvI2gteCco8MXvaNJJEkXyZIISHEJDEfCG2/vcoGJYQByYZOBa36zNyPkiQ4
-         0qTGnXC+6TUw23PcaY3TPy4USO88J4C3yHHqNlSsa58VyCIatwAh9qVKfUpRMIiKH309
-         nXaTU70B3XkLuDxm+nkEwicHCsCxox4IbRf2YGCYucSX1Be80yENKHGwMI+JKFH8/uOW
-         DYlGTdzJ+9Xx9SWidiKhbkKZ/uq4h4AmHR/1beRhFkms6zFFTnLm0dLbjNDwLIVXoEmZ
-         FpDQ==
-X-Forwarded-Encrypted: i=1; AL+hErGeocDhsCMRgo10oxhWQYM1/wt7iHsk3z8w9eJJ0/R+Ce46CcRGcD07+mtgwThbQwoWSrUhaQNOvhA2JEo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Ji5wll+nC4q1KSudIrz9ui6U0TEhkGfbCWhz01zem3JScJ6EL
-	5GFejWyCVRvDP7v2l8GJxUVYObFnk76CkvsBpF949KtchiwE/vsgA+ClWvNiGt1MJgA=
-X-Gm-Gg: AZFdTZdwT0uB5BYwRE7XImUjH/4qX77l13Nr/uNk8QEO4NvVsP1tdGRZxzPC3wS5vex
-	QbyrCcjQ0jprFXF+rX/IA8jHSUGMdJkI2TiUsmUe7MSHYD0Dxk8AYSDMmbr8uEwmFA/1ANyzcU1
-	6vB6NyOIKZwVe2L3cGEoxGfjRA6M060KdypcDVd4YfWlLn4FV1r2HXnKpNzK1jO6ii+jP9tLQHB
-	a/mOAa9jI0gbhS7xNs++SBYZC4sT+BUphVzcN9Xi1pEX/VBScMjUzt+cDDtVT+GS+zGm53IuivB
-	W0Ui15x+GtOeFOvQHLr5R0Uxv8Cq/abgpppLojfftSAEjt6B1W7+mRlHjEpevSZwcC+hM+vk5Kf
-	w+oG1SlOX1UBfMCkfYNsGvTg58KvoN76u5E4SBTO4dVo+RIi4BUefoMl9VvwWSjv1wiw4KXSSzd
-	XvJrTTVsVZE4oin/6c3uzabf1rTyVj/wcgKmoTvcOx8g2+8ifDzTWnf3cMoXhuVuJ81MifUmaKq
-	u9iwa16+dpVi/Vz1h8viEFCB2GHB3dVwKYXDi2yYFVhpTQQJRN6OCXOH7DZ9q1XBrydAT8bKJ/J
-	sm2e1iqkbJqxirMHX1w1DOiHb+zmrfQdDQ1wvjVF8nA5e7oM48V568WeBC50AEoeRdDrTd2yhQ=
-	=
-X-Received: by 2002:a05:600c:1990:b0:4bb:e306:b046 with SMTP id 5b1f17b1804b1-4bc27a3d8d4mr73834165e9.27.1797011530303;
-        Fri, 11 Dec 2026 09:52:10 -0800 (PST)
-Received: from linbit.com (h082218129081.host.wavenet.at. [82.218.129.81])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a781f4asm64871345e9.6.2026.12.11.09.52.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 09:52:09 -0800 (PST)
-From: =?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: drbd-dev@lists.linux.dev,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Philipp Reisner <philipp.reisner@linbit.com>,
-	Lars Ellenberg <lars.ellenberg@linbit.com>,
-	=?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
-	Joel Colledge <joel.colledge@linbit.com>
-Subject: [PATCH v6 08/21] drbd: add optional compatibility layer for DRBD 8.4
-Date: Fri, 11 Dec 2026 18:51:33 +0100
-Message-ID: <20261211175147.688458-9-christoph.boehmwalder@linbit.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261211175147.688458-1-christoph.boehmwalder@linbit.com>
-References: <20261211175147.688458-1-christoph.boehmwalder@linbit.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwvLDj65
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6A881F01565;
+	Fri, 11 Dec 2026 17:52:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797011534;
+	bh=p8zDGmH2VJov00qbmBEWUSEk2QFkNut1rAFxeW5dC0Y=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TwvLDj65AIda2oYL8C4R80ri0THG3HoLoMRCt7g2Kmp6XOATHpgs7kAQxqSqavha/
+	 aHhdZhVTWNKDcgG4O+hApVdv0qX9rkT5+WdZ4CQjLneR5fLQtvSn7PM10VuCUY9Z8m
+	 ZIAg3iPcW1/xSIkofthhxNqmcNqIDlXN7GKMgae1b86Uezt/kemgcjqFjCc/9GVVQn
+	 bYdMJcRxaZKLQ3QNrGAghG1nPUiFDys0XnsO0phHnwLczf51J2KqZwdap8+cOSzHO9
+	 /An42TUNfrMTZ7BxG/6vrIIMJOzCjRxI+DBhDr5uhPiyJVAssfz3wYC3X/n52CQEvQ
+	 MTDgQEJskgdFg==
+Message-ID: <sashiko-outbox-264175@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v15 28/58] cgroup/cpuset: Reserve the bandwidth in the
+ root domain a task moves to
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
+Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
+In-Reply-To: <9e26024fba22db761acd8f6bfe8167b0abbfaa4e.1797008330.git.mathieu.desnoyers@efficios.com>
+References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
+ <9e26024fba22db761acd8f6bfe8167b0abbfaa4e.1797008330.git.mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,878 +61,335 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Fri, 11 Dec 2026 17:52:13 +0000
 
-Introduce a Kconfig option, DRBD_COMPAT_84, that enables a
-self-contained source module that encapsulates everything needed to
-interoperate with the userspace and on-disk formats of DRBD 8.4 (the
-version that has been shipped with the kernel until now).
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] cgroup/cpuset: unconditional dl_task_bw_unreserve() walk
+  defeats v2 fast path
+- [Medium] sched/deadline: affine_move_task() skips migration to
+  reserved root domain
+- [Medium] sched/deadline: PI-boosted tasks with dl_bw bypass
+  root-domain pinning
+- [Medium] sched: sched_setaffinity() misses cpuset attach wait for
+  PI-boosted DL tasks
+- [Low] cpuset: unlocked dl_bw read and zero-bw alloc in
+  cpuset_can_attach()
+--
 
-This ensures compatibility with existing userspace tooling is kept.
+commit 7e9a34bbd8fd4a28995cb318ffb55be12352e22c
+Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-The main DRBD code is deliberately kept as clean as possible from any
-backward compatibility hacks, so that this acts as the "main switch" for
-enabling compatibility with old DRBD userspace utilities.
+cgroup/cpuset: Reserve the bandwidth in the root domain a task moves to
 
-Co-developed-by: Philipp Reisner <philipp.reisner@linbit.com>
-Signed-off-by: Philipp Reisner <philipp.reisner@linbit.com>
-Co-developed-by: Lars Ellenberg <lars.ellenberg@linbit.com>
-Signed-off-by: Lars Ellenberg <lars.ellenberg@linbit.com>
-Co-developed-by: Joel Colledge <joel.colledge@linbit.com>
-Signed-off-by: Joel Colledge <joel.colledge@linbit.com>
-Signed-off-by: Christoph Böhmwalder <christoph.boehmwalder@linbit.com>
-Link: https://patch.msgid.link/20261206233942.344522-9-christoph.boehmwalder@linbit.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
----
- drivers/block/drbd/Kconfig          |  26 ++
- drivers/block/drbd/Makefile         |   1 +
- drivers/block/drbd/drbd_legacy_84.c | 653 ++++++++++++++++++++++++++++
- drivers/block/drbd/drbd_legacy_84.h | 129 ++++++
- 4 files changed, 809 insertions(+)
- create mode 100644 drivers/block/drbd/drbd_legacy_84.c
- create mode 100644 drivers/block/drbd/drbd_legacy_84.h
+This commit changes cpuset attach to choose and reserve a per-task
+destination CPU for each migrating deadline task's bandwidth, rather
+than reserving per destination cpuset, and passes that CPU to
+set_cpus_allowed_bw_reserved() so the task and its bandwidth move to
+that root domain together.
 
-diff --git a/drivers/block/drbd/Kconfig b/drivers/block/drbd/Kconfig
-index fbf1d5011aa3..19c56590df7a 100644
---- a/drivers/block/drbd/Kconfig
-+++ b/drivers/block/drbd/Kconfig
-@@ -103,3 +103,29 @@ config BLK_DEV_DRBD_TCP_TLS
- config DRBD_DAX
- 	def_bool y
- 	depends on BLK_DEV_DRBD && FS_DAX && ARCH_HAS_PMEM_API
-+
-+config DRBD_COMPAT_84
-+	bool "Enable legacy (8.4) /proc/drbd and metadata compatibility"
-+	depends on BLK_DEV_DRBD
-+	default y
-+	help
-+
-+	  This option enables the DRBD-8.4 style representation of
-+	  DRBD devices in /proc/drbd. With DRBD 9.0, released in 2015,
-+	  we deprecated this interface. The replacement is `drbdsetup
-+	  status [--json] <resname>`. The new interface is optionally
-+	  machine-readable, extensible, and scales to 1000s of
-+	  resources. The deprecated interface had issues with all
-+	  three areas.
-+	  At the same time, this option also enables the DRBD driver
-+	  to read and write the deprecated 8.4 version of the
-+	  metadata.
-+	  Only when you create a DRBD resource in the legacy way
-+	  `drbdsetup new-resource <resname>` (no node-id positional
-+	  argument), then the resource is put into legacy mode, and
-+	  shows up in /proc/drbd, is capable of reading and writing
-+	  the 8.4 metadata, and can have only a single peer. Without
-+	  this compile-time option, creating a resource without a node
-+	  ID is not possible.
-+
-+	  If unsure, say Y.
-diff --git a/drivers/block/drbd/Makefile b/drivers/block/drbd/Makefile
-index 750202bce516..9aa3d91040af 100644
---- a/drivers/block/drbd/Makefile
-+++ b/drivers/block/drbd/Makefile
-@@ -7,6 +7,7 @@ drbd-y += drbd_nl_gen.o
- drbd-y += drbd_transport.o
- drbd-$(CONFIG_DRBD_DAX) += drbd_dax_pmem.o
- drbd-$(CONFIG_DEBUG_FS) += drbd_debugfs.o
-+drbd-$(CONFIG_DRBD_COMPAT_84) += drbd_legacy_84.o
- 
- obj-$(CONFIG_BLK_DEV_DRBD)     += drbd.o
- obj-$(CONFIG_BLK_DEV_DRBD_TCP) += drbd_transport_tcp.o
-diff --git a/drivers/block/drbd/drbd_legacy_84.c b/drivers/block/drbd/drbd_legacy_84.c
-new file mode 100644
-index 000000000000..f0696f26b734
---- /dev/null
-+++ b/drivers/block/drbd/drbd_legacy_84.c
-@@ -0,0 +1,653 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (C) 2025, LINBIT HA-Solutions GmbH.
-+ */
-+
-+#include "drbd_legacy_84.h"
-+#include "drbd_meta_data.h"
-+
-+/* MDF_84_* masks and the flags table they encode are declared in
-+ * drbd_legacy_84.h, shared with drbd_nl_84.c (GET_STATUS's disk_flags).
-+ */
-+
-+struct meta_data_on_disk_84 {
-+	__be64 la_size_sect;      /* last agreed size. */
-+	__be64 uuid[UI_SIZE];   /* UUIDs. */
-+	__be64 device_uuid;
-+	__be64 reserved_u64_1;
-+	__be32 flags;             /* MDF */
-+	__be32 magic;
-+	__be32 md_size_sect;
-+	__be32 al_offset;         /* offset to this block */
-+	__be32 al_nr_extents;     /* important for restoring the AL (userspace) */
-+	      /* `-- act_log->nr_elements <-- ldev->dc.al_extents */
-+	__be32 bm_offset;         /* offset to the bitmap, from here */
-+	__be32 bm_bytes_per_bit;  /* 4k. Treat as magic number, must keep it compatible. */
-+	__be32 la_peer_max_bio_size;   /* last peer max_bio_size */
-+
-+	/* see al_tr_number_to_on_disk_sector() */
-+	__be32 al_stripes;
-+	__be32 al_stripe_size_4k;
-+
-+	u8 reserved_u8[4096 - (7*8 + 10*4)];
-+} __packed;
-+
-+
-+static const char * const drbd_conn_s_names[] = {
-+	[C_STANDALONE]       = "StandAlone",
-+	[C_DISCONNECTING]    = "Disconnecting",
-+	[C_UNCONNECTED]      = "Unconnected",
-+	[C_TIMEOUT]          = "Timeout",
-+	[C_BROKEN_PIPE]      = "BrokenPipe",
-+	[C_NETWORK_FAILURE]  = "NetworkFailure",
-+	[C_PROTOCOL_ERROR]   = "ProtocolError",
-+	[C_CONNECTING]       = "WFConnection",
-+	/* [C_WF_REPORT_PARAMS] = "WFReportParams", does no longer exist in drbd-9.x */
-+	[C_TEAR_DOWN]        = "TearDown",
-+	[C_CONNECTED]        = "WFReportParams", /* drbd-8.4 for "Negotiating" or "Off" */
-+	[L_ESTABLISHED]      = "Connected",
-+	[L_STARTING_SYNC_S]  = "StartingSyncS",
-+	[L_STARTING_SYNC_T]  = "StartingSyncT",
-+	[L_WF_BITMAP_S]      = "WFBitMapS",
-+	[L_WF_BITMAP_T]      = "WFBitMapT",
-+	[L_WF_SYNC_UUID]     = "WFSyncUUID",
-+	[L_SYNC_SOURCE]      = "SyncSource",
-+	[L_SYNC_TARGET]      = "SyncTarget",
-+	[L_PAUSED_SYNC_S]    = "PausedSyncS",
-+	[L_PAUSED_SYNC_T]    = "PausedSyncT",
-+	[L_VERIFY_S]         = "VerifyS",
-+	[L_VERIFY_T]         = "VerifyT",
-+	[L_AHEAD]            = "Ahead",
-+	[L_BEHIND]           = "Behind",
-+};
-+
-+static const char write_ordering_chars[] = {
-+	[WO_NONE] = 'n',
-+	[WO_DRAIN_IO] = 'd',
-+	[WO_BDEV_FLUSH] = 'f',
-+	[WO_BIO_BARRIER] = 'b',
-+};
-+
-+
-+static int seq_print_device_proc_drbd(struct seq_file *m, struct drbd_device *device);
-+
-+atomic_t nr_drbd8_devices;
-+
-+/*
-+ * 8.4 meta-data has one peer slot and no node ids. Before the first connect
-+ * (my_node_id == -1) decode it into slot 0; drbd_setup_node_ids_84() moves
-+ * it to the peer's slot. Once the node ids are set, decode it there right
-+ * away, where drbd_md_peer_84() finds it once attach has set md->node_id.
-+ */
-+void drbd_md_decode_84(struct meta_data_on_disk_84 *on_disk, struct drbd_md *md,
-+		       int my_node_id)
-+{
-+	struct drbd_peer_md *peer_md;
-+	const int peer_node_id = my_node_id == 0 ? 1 : 0;
-+	u32 on_disk_flags;
-+	unsigned long flags;
-+	int i;
-+
-+	md->effective_size = be64_to_cpu(on_disk->la_size_sect);
-+	md->current_uuid = be64_to_cpu(on_disk->uuid[UI_CURRENT]);
-+	md->prev_members = 0;
-+	md->prev_features = 0; /* no features field in the drbd-8.4 meta-data */
-+	md->device_uuid = be64_to_cpu(on_disk->device_uuid);
-+	md->md_size_sect = be32_to_cpu(on_disk->md_size_sect);
-+	md->al_offset = be32_to_cpu(on_disk->al_offset);
-+
-+	md->bm_offset = be32_to_cpu(on_disk->bm_offset);
-+
-+	on_disk_flags = be32_to_cpu(on_disk->flags);
-+	md->flags = on_disk_flags & MDF_84_MASK;
-+
-+	md->max_peers = 1;
-+	md->bm_block_size = be32_to_cpu(on_disk->bm_bytes_per_bit);
-+	md->node_id = -1; /* no node_id in the drbd-8.4 meta-data */
-+	md->al_stripes = be32_to_cpu(on_disk->al_stripes);
-+	md->al_stripe_size_4k = be32_to_cpu(on_disk->al_stripe_size_4k);
-+
-+
-+	for (i = 0; i < DRBD_NODE_ID_MAX; i++) {
-+		peer_md = &md->peers[i];
-+
-+		peer_md->bitmap_uuid = 0;
-+		peer_md->bitmap_dagtag = 0;
-+		peer_md->flags = 0;
-+		peer_md->bitmap_index = -1;
-+	}
-+
-+	peer_md = &md->peers[peer_node_id];
-+	peer_md->bitmap_index = 0;
-+
-+	flags = (on_disk_flags & MDF_84_PEER_MASK) | MDF_HAVE_BITMAP;
-+	flags |= on_disk_flags & MDF_84_PEER_OUTDATED ? MDF_PEER_OUTDATED : 0;
-+	flags |= on_disk_flags & MDF_84_CONNECTED_IND ? MDF_PEER_CONNECTED : 0;
-+	peer_md->flags = flags;
-+	/* An 8.4 bitmap fully records the divergence; set the UUID (and its
-+	 * divergence flag) after the other flags so it is not overwritten.
-+	 */
-+	drbd_set_peer_bitmap_uuid(peer_md, be64_to_cpu(on_disk->uuid[UI_BITMAP]), 0);
-+
-+
-+	for (i = 0; i < HISTORY_UUIDS_V08; i++)
-+		md->history_uuids[i] = be64_to_cpu(on_disk->uuid[UI_HISTORY_START + i]);
-+}
-+
-+void drbd_md_encode_84(struct drbd_device *device, struct meta_data_on_disk_84 *buffer)
-+{
-+	struct drbd_md *md = &device->ldev->md;
-+	struct drbd_peer_md *peer_md = drbd_md_peer_84(md);
-+	u32 flags = (md->flags & MDF_84_MASK) | (peer_md->flags & MDF_84_PEER_MASK);
-+	int i;
-+
-+	if (device->bitmap == NULL)
-+		flags |= MDF_PEER_FULL_SYNC;
-+
-+	flags |= test_bit(__MDF_PEER_OUTDATED, &peer_md->flags) ? MDF_84_PEER_OUTDATED : 0;
-+	flags |= test_bit(__MDF_PEER_CONNECTED, &peer_md->flags) ? MDF_84_CONNECTED_IND : 0;
-+	buffer->la_size_sect = cpu_to_be64(md->effective_size);
-+	buffer->device_uuid = cpu_to_be64(md->device_uuid);
-+	buffer->uuid[UI_CURRENT] = cpu_to_be64(md->current_uuid);
-+	buffer->uuid[UI_BITMAP] = cpu_to_be64(peer_md->bitmap_uuid);
-+	for (i = 0; i < HISTORY_UUIDS_V08; i++)
-+		buffer->uuid[UI_HISTORY_START + i] = cpu_to_be64(md->history_uuids[i]);
-+	buffer->reserved_u64_1 = 0;
-+	buffer->flags = cpu_to_be32(flags);
-+	buffer->magic = cpu_to_be32(DRBD_MD_MAGIC_84_UNCLEAN);
-+	buffer->md_size_sect = cpu_to_be32(md->md_size_sect);
-+	buffer->al_offset = cpu_to_be32(md->al_offset);
-+	buffer->al_nr_extents = cpu_to_be32(device->act_log->nr_elements);
-+	buffer->bm_offset = cpu_to_be32(md->bm_offset);
-+	buffer->bm_bytes_per_bit = cpu_to_be32(BM_BLOCK_SIZE_4k); /* treat as magic number */
-+	buffer->la_peer_max_bio_size = cpu_to_be32(device->device_conf.max_bio_size);
-+
-+	buffer->al_stripes = cpu_to_be32(md->al_stripes);
-+	buffer->al_stripe_size_4k = cpu_to_be32(md->al_stripe_size_4k);
-+}
-+
-+
-+/*
-+ * This is DRBD 8 userspace compatibility mode, so we do not have a node ID
-+ * yet. We derive our own node ID from the peer node ID. drbdsetup gives us the
-+ * peer-node-id, which it determines by comparing the IP addresses.
-+ */
-+int drbd_setup_node_ids_84(struct drbd_connection *connection, struct drbd_path *path,
-+			    unsigned int peer_node_id)
-+{
-+	int vnr, my_node_id, nr_legacy = 0, nr_v9 = 0;
-+	struct drbd_resource *resource = connection->resource;
-+	struct drbd_peer_device *peer_device;
-+	struct drbd_device *device;
-+
-+	my_node_id = !peer_node_id;
-+	idr_for_each_entry(&resource->devices, device, vnr) {
-+		if (test_bit(LEGACY_84_MD, &device->flags)) {
-+			nr_legacy++;
-+		} else {
-+			nr_v9++;
-+			if (get_ldev(device)) {
-+				int md_my_node_id = device->ldev->md.node_id;
-+
-+				put_ldev(device);
-+				if (my_node_id != md_my_node_id) {
-+					drbd_err(connection, "inconsistent node_ids %d %d\n",
-+						 my_node_id, md_my_node_id);
-+					return -ENOTUNIQ;
-+				}
-+			}
-+		}
-+	}
-+
-+	if (nr_legacy && nr_v9)
-+		drbd_warn(connection, "legacy-84 and drbd-9 metadata in one resource\n");
-+
-+	drbd_info(connection, "drbd8 userspace compat mode: setting my node id to %d\n",
-+		  my_node_id);
-+
-+	/* setting up all node_ids*/
-+	resource->res_opts.node_id = my_node_id;
-+	connection->peer_node_id = peer_node_id;
-+	idr_for_each_entry(&resource->devices, device, vnr) {
-+		peer_device = list_first_entry_or_null(&device->peer_devices,
-+						       struct drbd_peer_device, peer_devices);
-+		peer_device->node_id = peer_node_id;
-+
-+		/* A diskless device gets its bitmap index at attach. */
-+		if (get_ldev(device)) {
-+			const struct drbd_peer_md clear = { .bitmap_index = -1 };
-+			struct drbd_md *md = &device->ldev->md;
-+			struct drbd_peer_md *to = &md->peers[peer_node_id];
-+			int i;
-+
-+			peer_device->bitmap_index = 0;
-+
-+			/* The 8.4 state events pick the slot under uuid_lock. */
-+			spin_lock_irq(&md->uuid_lock);
-+			md->node_id = my_node_id;
-+			for (i = 0; i < DRBD_NODE_ID_MAX; i++) {
-+				struct drbd_peer_md *from = &md->peers[i];
-+
-+				if (from->bitmap_index != -1) {
-+					if (from != to) {
-+						*to = *from;
-+						*from = clear;
-+					}
-+					break;
-+				}
-+			}
-+			spin_unlock_irq(&md->uuid_lock);
-+			put_ldev(device);
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+
-+/*
-+ * Some resources may be operating in "DRBD 8 compatibility mode", where the
-+ * user created the resource using the old drbd8-style drbdsetup command line
-+ * syntax.
-+ * This implies that the user probably also expects the old drbd8-style
-+ * /proc/drbd output showing the device state.
-+ * If the flag is set for a resource, we show the old-style output for that
-+ * resource.
-+ * If any resource is in DRBD 8 compatibility mode, this function returns true.
-+ */
-+bool drbd_show_legacy_device(struct seq_file *seq, void *v)
-+{
-+	struct drbd_device *device;
-+	int i, prev_i = -1;
-+
-+	if (!atomic_read(&nr_drbd8_devices))
-+		return false;
-+
-+	rcu_read_lock();
-+	idr_for_each_entry(&drbd_devices, device, i) {
-+		if (!device->resource->res_opts.drbd8_compat_mode)
-+			continue;
-+
-+		if (prev_i != i - 1)
-+			seq_putc(seq, '\n');
-+		prev_i = i;
-+
-+		seq_print_device_proc_drbd(seq, device);
-+	}
-+	rcu_read_unlock();
-+	return true;
-+}
-+
-+static void seq_printf_with_thousands_grouping(struct seq_file *seq, long v)
-+{
-+	/* v is in kB/sec. We don't expect TiByte/sec yet.
-+	 * v can be negative: while the resync loses ground to incoming
-+	 * application writes the out-of-sync count grows, so the rate at
-+	 * which it shrinks is negative. Show that honestly.
-+	 */
-+	if (v < 0) {
-+		seq_putc(seq, '-');
-+		v = -v;
-+	}
-+	if (unlikely(v >= 1000000)) {
-+		/* cool: > GiByte/s */
-+		seq_printf(seq, "%ld,", v / 1000000);
-+		v %= 1000000;
-+		seq_printf(seq, "%03ld,%03ld", v/1000, v % 1000);
-+	} else if (likely(v >= 1000))
-+		seq_printf(seq, "%ld,%03ld", v/1000, v % 1000);
-+	else
-+		seq_printf(seq, "%ld", v);
-+}
-+
-+/* like bit_to_kb(), but accepts a signed bit count so we can express a
-+ * negative kB/sec rate when the out-of-sync set is growing.
-+ */
-+static long signed_bit_to_kb(long bits, unsigned int bm_block_shift)
-+{
-+	if (bits < 0)
-+		return -(long)bit_to_kb(-bits, bm_block_shift);
-+	return bit_to_kb(bits, bm_block_shift);
-+}
-+
-+void drbd_get_syncer_progress_84(struct drbd_peer_device *pd,
-+		enum drbd_repl_state repl_state, unsigned long *rs_total,
-+		unsigned long *bits_left, unsigned int *per_mil_done)
-+{
-+	/* this is to break it at compile time when we change that, in case we
-+	 * want to support more than (1<<32) bits on a 32bit arch.
-+	 */
-+	typecheck(unsigned long, pd->rs_total);
-+	*rs_total = pd->rs_total;
-+
-+	/* note: both rs_total and rs_left are in bits, i.e. in
-+	 * units of BM_BLOCK_SIZE.
-+	 * for the percentage, we don't care.
-+	 */
-+
-+	if (repl_state == L_VERIFY_S || repl_state == L_VERIFY_T)
-+		*bits_left = atomic64_read(&pd->ov_left);
-+	else
-+		*bits_left = drbd_bm_total_weight(pd) - pd->rs_failed;
-+	/* >> 10 to prevent overflow,
-+	 * +1 to prevent division by zero
-+	 */
-+	if (*bits_left > *rs_total) {
-+		/* D'oh. Maybe a logic bug somewhere.  More likely just a race
-+		 * between state change and reset of rs_total.
-+		 */
-+		*bits_left = *rs_total;
-+		*per_mil_done = *rs_total ? 0 : 1000;
-+	} else {
-+		/* Make sure the division happens in long context.
-+		 * We allow up to one petabyte storage right now,
-+		 * at a granularity of 4k per bit that is 2**38 bits.
-+		 * After shift right and multiplication by 1000,
-+		 * this should still fit easily into a 32bit long,
-+		 * so we don't need a 64bit division on 32bit arch.
-+		 * Note: currently we don't support such large bitmaps on 32bit
-+		 * arch anyways, but no harm done to be prepared for it here.
-+		 */
-+		unsigned int shift = *rs_total > UINT_MAX ? 16 : 10;
-+		unsigned long left = *bits_left >> shift;
-+		unsigned long total = 1UL + (*rs_total >> shift);
-+		unsigned long tmp = 1000UL - left * 1000UL/total;
-+		*per_mil_done = tmp;
-+	}
-+}
-+
-+static void drbd_syncer_progress(struct drbd_peer_device *pd, struct seq_file *seq,
-+		enum drbd_repl_state repl_state)
-+{
-+	unsigned long dt, rt, rs_total, rs_left;
-+	long db, dbdt;
-+	unsigned int res;
-+	int i, x, y;
-+	int stalled = 0;
-+	unsigned int bm_block_shift = pd->device->last_bm_block_shift;
-+
-+	drbd_get_syncer_progress_84(pd, repl_state, &rs_total, &rs_left, &res);
-+
-+	x = res/50;
-+	y = 20-x;
-+	seq_puts(seq, "\t[");
-+	for (i = 1; i < x; i++)
-+		seq_putc(seq, '=');
-+	seq_putc(seq, '>');
-+	for (i = 0; i < y; i++)
-+		seq_putc(seq, '.');
-+	seq_puts(seq, "] ");
-+
-+	if (repl_state == L_VERIFY_S || repl_state == L_VERIFY_T)
-+		seq_puts(seq, "verified:");
-+	else
-+		seq_puts(seq, "sync'ed:");
-+	seq_printf(seq, "%3u.%u%% ", res / 10, res % 10);
-+
-+	/* if more than a few GB, display in MB */
-+	if (rs_total > (4UL << (30 - bm_block_shift)))
-+		seq_printf(seq, "(%llu/%llu)M",
-+			    bit_to_kb(rs_left >> 10, bm_block_shift),
-+			    bit_to_kb(rs_total >> 10, bm_block_shift));
-+	else
-+		seq_printf(seq, "(%llu/%llu)K",
-+			    bit_to_kb(rs_left, bm_block_shift),
-+			    bit_to_kb(rs_total, bm_block_shift));
-+
-+	seq_puts(seq, "\n\t");
-+
-+	/* see drivers/md/md.c
-+	 * We do not want to overflow, so the order of operands and
-+	 * the * 100 / 100 trick are important. We do a +1 to be
-+	 * safe against division by zero. We only estimate anyway.
-+	 *
-+	 * dt: time from mark until now
-+	 * db: blocks written from mark until now
-+	 * rt: remaining time
-+	 */
-+	/* Rolling marks. last_mark+1 may just now be modified.  last_mark+2 is
-+	 * at least (DRBD_SYNC_MARKS-2)*DRBD_SYNC_MARK_STEP old, and has at
-+	 * least DRBD_SYNC_MARK_STEP time before it will be modified.
-+	 */
-+	/* ------------------------ ~18s average ------------------------ */
-+	i = (pd->rs_last_mark + 2) % DRBD_SYNC_MARKS;
-+	dt = (jiffies - pd->rs_mark_time[i]) / HZ;
-+	if (dt > 180)
-+		stalled = 1;
-+
-+	if (!dt)
-+		dt++;
-+	db = (long)pd->rs_mark_left[i] - (long)rs_left;
-+	if (db <= 0) {
-+		/* out-of-sync is not shrinking: under this write load the
-+		 * resync is not converging, so there is no finish time.
-+		 */
-+		seq_puts(seq, "finish: ∞");
-+	} else {
-+		rt = (dt * (rs_left / ((unsigned long)db/100+1)))/100; /* seconds */
-+		seq_printf(seq, "finish: %lu:%02lu:%02lu",
-+			rt / 3600, (rt % 3600) / 60, rt % 60);
-+	}
-+
-+	dbdt = signed_bit_to_kb(db / (long)dt, bm_block_shift);
-+	seq_puts(seq, " speed: ");
-+	seq_printf_with_thousands_grouping(seq, dbdt);
-+	seq_puts(seq, " (");
-+	/* ------------------------- ~3s average ------------------------ */
-+	if (1) {
-+		/* this is what drbd_rs_should_slow_down() uses */
-+		i = (pd->rs_last_mark + DRBD_SYNC_MARKS-1) % DRBD_SYNC_MARKS;
-+		dt = (jiffies - pd->rs_mark_time[i]) / HZ;
-+		if (!dt)
-+			dt++;
-+		db = (long)pd->rs_mark_left[i] - (long)rs_left;
-+		dbdt = signed_bit_to_kb(db / (long)dt, bm_block_shift);
-+		seq_printf_with_thousands_grouping(seq, dbdt);
-+		seq_puts(seq, " -- ");
-+	}
-+
-+	/* --------------------- long term average ---------------------- */
-+	/* mean speed since syncer started we do account for PausedSync periods */
-+	dt = (jiffies - pd->rs_start - pd->rs_paused) / HZ;
-+	if (dt == 0)
-+		dt = 1;
-+	db = (long)rs_total - (long)rs_left;
-+	dbdt = signed_bit_to_kb(db / (long)dt, bm_block_shift);
-+	seq_printf_with_thousands_grouping(seq, dbdt);
-+	seq_putc(seq, ')');
-+
-+	if (repl_state == L_SYNC_TARGET ||
-+	    repl_state == L_VERIFY_S) {
-+		seq_puts(seq, " want: ");
-+		seq_printf_with_thousands_grouping(seq, pd->c_sync_rate);
-+	}
-+	seq_printf(seq, " K/sec%s\n", stalled ? " (stalled)" : "");
-+
-+	{
-+		/* 64 bit: we convert to sectors in the display below. */
-+		unsigned long bm_bits = drbd_bm_bits(pd->device);
-+		unsigned long bit_pos;
-+		unsigned long long stop_sector = 0;
-+
-+		if (repl_state == L_VERIFY_S ||
-+		    repl_state == L_VERIFY_T) {
-+			bit_pos = bm_bits - (unsigned long)atomic64_read(&pd->ov_left);
-+			if (verify_can_do_stop_sector(pd))
-+				stop_sector = pd->ov_stop_sector;
-+		} else
-+			bit_pos = pd->resync_next_bit;
-+		/* Total sectors may be slightly off for oddly sized devices. So what. */
-+		seq_printf(seq,
-+			"\t%3d%% sector pos: %llu/%llu",
-+			(int)(bit_pos / (bm_bits/100+1)),
-+			(unsigned long long)bit_pos * sect_per_bit(bm_block_shift),
-+			(unsigned long long)bm_bits * sect_per_bit(bm_block_shift));
-+		if (stop_sector != 0 && stop_sector != ULLONG_MAX)
-+			seq_printf(seq, " stop sector: %llu", stop_sector);
-+		seq_putc(seq, '\n');
-+	}
-+}
-+
-+static const char *drbd_conn_str_84(enum drbd_conn_state s)
-+{
-+	return s < ARRAY_SIZE(drbd_conn_s_names) ? drbd_conn_s_names[s] : "TOO_LARGE";
-+}
-+
-+/*
-+ * Select an 8.4-mode device's peer device (there is at most one: an
-+ * 8.4-mode resource has one connection, which creates a peer device for
-+ * every device) and fetch the raw state: the peer device's if one exists,
-+ * else the device's own.
-+ *
-+ * The result is DRBD 9's unpacked union drbd_state, with DRBD 9's own
-+ * disk/pdsk numbering and quorum bit still in place; drbd_pack_state_84()
-+ * applies the v1 wire remap on top, seq_print_device_proc_drbd() feeds it
-+ * to DRBD 9's own name lookups and must not.
-+ *
-+ * The caller holds rcu_read_lock() across this call and for as long as it
-+ * keeps using *peer_device_r: the peer device is found without taking a
-+ * reference.
-+ *
-+ * @peer_device_r: the selected peer device or NULL; may be NULL.
-+ */
-+static union drbd_state drbd_get_state_84(struct drbd_device *device,
-+					  struct drbd_peer_device **peer_device_r)
-+{
-+	struct drbd_peer_device *peer_device;
-+
-+	peer_device = list_first_or_null_rcu(&device->peer_devices, struct drbd_peer_device,
-+					     peer_devices);
-+	if (peer_device_r)
-+		*peer_device_r = peer_device;
-+
-+	return peer_device ? drbd_get_peer_device_state(peer_device, NOW)
-+			    : drbd_get_device_state(device, NOW);
-+}
-+
-+/*
-+ * Pack a device's current state into an 8.4 wire state word (union
-+ * drbd_state as u32).
-+ *
-+ * conn/repl numbering needs no translation: DRBD 9 split 8.4's enum
-+ * drbd_conns into drbd_conn_state and drbd_repl_state but kept the numeric
-+ * values. disk/pdsk do: DRBD 9 inserted D_DETACHING at index 2, so
-+ * drbd_disk_state_84() shifts everything above it by one, the same remap
-+ * send_state() uses for a pre-9.0 peer. s.quorum (bit 23) is _pad on 8.4
-+ * and must read as 0.
-+ *
-+ * The result carries 8.4 numbering: do not feed it to drbd_disk_str() and
-+ * friends.
-+ */
-+u32 drbd_pack_state_84(struct drbd_device *device)
-+{
-+	union drbd_state s;
-+
-+	rcu_read_lock();
-+	s = drbd_get_state_84(device, NULL);
-+	rcu_read_unlock();
-+
-+	s.disk = drbd_disk_state_84(s.disk);
-+	s.pdsk = drbd_disk_state_84(s.pdsk);
-+	s.quorum = 0;	/* bit 23 is _pad to 8.4 */
-+
-+	return s.i;
-+}
-+
-+static int seq_print_device_proc_drbd(struct seq_file *m, struct drbd_device *device)
-+{
-+	unsigned int send_kb, recv_kb, pending_cnt, unacked_cnt, epochs;
-+	struct drbd_connection *connection = NULL;
-+	struct drbd_peer_device *peer_device;
-+	union drbd_state state;
-+	const char *sn;
-+	bool have_ldev;
-+	int local_cnt;
-+	char wp;
-+
-+	/*
-+	 * Unpacked on purpose: state.disk/state.pdsk go to DRBD 9's own
-+	 * drbd_disk_str() below. The caller holds rcu_read_lock().
-+	 */
-+	state = drbd_get_state_84(device, &peer_device);
-+
-+	if (peer_device) {
-+		connection = peer_device->connection;
-+		send_kb = peer_device->send_cnt/2;
-+		recv_kb = peer_device->recv_cnt/2;
-+		pending_cnt = atomic_read(&peer_device->ap_pending_cnt) +
-+			atomic_read(&peer_device->rs_pending_cnt);
-+		unacked_cnt = atomic_read(&peer_device->unacked_cnt);
-+	} else {
-+		connection = list_first_or_null_rcu(&device->resource->connections,
-+						    struct drbd_connection, connections);
-+		send_kb = 0;
-+		recv_kb = 0;
-+		pending_cnt = 0;
-+		unacked_cnt = 0;
-+	}
-+	if (connection) {
-+		struct drbd_net_conf *nc = rcu_dereference(connection->transport.net_conf);
-+
-+		wp = nc ? nc->wire_protocol - DRBD_PROT_A + 'A' : ' ';
-+		epochs = connection->epochs;
-+	} else {
-+		wp = 'C';
-+		epochs = 0;
-+	}
-+
-+	sn = drbd_conn_str_84(state.conn);
-+	/* Read before taking our own reference, which lo: must not count. */
-+	local_cnt = atomic_read(&device->local_cnt);
-+	have_ldev = get_ldev_if_state(device, D_FAILED);
-+
-+	if (state.conn == C_STANDALONE &&
-+	    state.disk == D_DISKLESS &&
-+	    state.role == R_SECONDARY) {
-+		seq_printf(m, "%2d: cs:Unconfigured\n", device->minor);
-+	} else {
-+		seq_printf(m,
-+			   "%2d: cs:%s ro:%s/%s ds:%s/%s %c %c%c%c%c%c%c\n"
-+			   "    ns:%u nr:%u dw:%u dr:%u al:%u bm:%u "
-+			   "lo:%d pe:%d ua:%d ap:%d ep:%d wo:%c",
-+			   device->minor, sn,
-+			   drbd_role_str(state.role),
-+			   drbd_role_str(state.peer),
-+			   drbd_disk_str(state.disk),
-+			   drbd_disk_str(state.pdsk),
-+			   wp,
-+			   drbd_suspended(device) ? 's' : 'r',
-+			   state.aftr_isp ? 'a' : '-',
-+			   state.peer_isp ? 'p' : '-',
-+			   state.user_isp ? 'u' : '-',
-+			   '-' /* congestion reason... FIXME */,
-+			   test_bit(AL_SUSPENDED, &device->flags) ? 's' : '-',
-+			   send_kb,
-+			   recv_kb,
-+			   device->writ_cnt/2,
-+			   device->read_cnt/2,
-+			   device->al_writ_cnt,
-+			   device->bm_writ_cnt,
-+			   local_cnt,
-+			   pending_cnt,
-+			   unacked_cnt,
-+			   atomic_read(&device->ap_bio_cnt[WRITE]) +
-+			   atomic_read(&device->ap_bio_cnt[READ]),
-+			   epochs,
-+			   write_ordering_chars[device->resource->write_ordering]
-+			);
-+		seq_printf(m, " oos:%llu\n", (peer_device && have_ldev) ?
-+				device_bit_to_kb(device, drbd_bm_total_weight(peer_device)) : 0);
-+	}
-+	if (have_ldev) {
-+		if (state.conn == L_SYNC_SOURCE ||
-+		    state.conn == L_SYNC_TARGET ||
-+		    state.conn == L_VERIFY_S ||
-+		    state.conn == L_VERIFY_T)
-+			drbd_syncer_progress(peer_device, m, state.conn);
-+
-+		put_ldev(device);
-+	}
-+	/* drbd_proc_details 1 or 2 missing */
-+
-+	return 0;
-+}
-diff --git a/drivers/block/drbd/drbd_legacy_84.h b/drivers/block/drbd/drbd_legacy_84.h
-new file mode 100644
-index 000000000000..686e76fb2645
---- /dev/null
-+++ b/drivers/block/drbd/drbd_legacy_84.h
-@@ -0,0 +1,129 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Copyright (C) 2025, LINBIT HA-Solutions GmbH.
-+ */
-+
-+#ifndef __DRBD_LEGACY_84_H
-+#define __DRBD_LEGACY_84_H
-+
-+#include "drbd_int.h"
-+
-+struct meta_data_on_disk_84;
-+
-+/*
-+ *   drbd-8.4                      drbd-9 md.flags                   drbd-9 peer-md.flags
-+ * MDF_CONSISTENT      1 << 0  MDF_CONSISTENT =        1 << 0,   MDF_PEER_CONNECTED =    1 << 0,
-+ * MDF_PRIMARY_IND     1 << 1  MDF_PRIMARY_IND =       1 << 1,   MDF_PEER_OUTDATED =     1 << 1,
-+ * MDF_CONNECTED_IND   1 << 2                                    MDF_PEER_FENCING =      1 << 2,
-+ * MDF_FULL_SYNC       1 << 3                                    MDF_PEER_FULL_SYNC =    1 << 3,
-+ * MDF_WAS_UP_TO_DATE  1 << 4  MDF_WAS_UP_TO_DATE =    1 << 4,   MDF_PEER_DEVICE_SEEN =  1 << 4,
-+ * MDF_PEER_OUT_DATED  1 << 5                                    MDF_PEER_DIVERGENCE_BITMAP = 1 << 5
-+ * MDF_CRASHED_PRIMARY 1 << 6  MDF_CRASHED_PRIMARY =   1 << 6,   MDF_PEER_BITMAP_AUTHORITATIVE
-+ *                                                                                       = 1 << 6
-+ * MDF_AL_CLEAN        1 << 7  MDF_AL_CLEAN =          1 << 7,
-+ * MDF_AL_DISABLED     1 << 8  MDF_AL_DISABLED =       1 << 8,
-+ *                             MDF_PRIMARY_LOST_QUORUM = 1 << 9,
-+ *                             MDF_HAVE_QUORUM =       1 << 10,
-+ *                                                                MDF_NODE_EXISTS =      1 << 16,
-+ */
-+
-+#define MDF_84_MASK (MDF_CONSISTENT | MDF_PRIMARY_IND | MDF_WAS_UP_TO_DATE | \
-+		     MDF_CRASHED_PRIMARY | MDF_AL_CLEAN | MDF_AL_DISABLED)
-+#define MDF_84_PEER_MASK (MDF_PEER_FULL_SYNC)
-+#define MDF_84_CONNECTED_IND (1<<2)
-+#define MDF_84_PEER_OUTDATED (1<<5)
-+
-+/*
-+ * Mask for the v1 DEVICE_STATISTICS dev_disk_flags and
-+ * PEER_DEVICE_STATISTICS peer_dev_flags attributes. DRBD 9 keeps 8.4's
-+ * bit positions for every bit 8.4 knows about, so masking off the newer
-+ * bits is enough; nothing needs remapping.
-+ */
-+#define PEER_DEV_FLAGS_84_MASK (MDF_PEER_CONNECTED | MDF_PEER_OUTDATED | \
-+				 MDF_PEER_FENCING | MDF_PEER_FULL_SYNC)
-+
-+/*
-+ * The md.peers[] slot of the one 8.4 peer, where it is now: slot 0 while
-+ * md->node_id is -1, the peer's slot once drbd_setup_node_ids_84() has set
-+ * it. Attach sets md->node_id from the resource's node id. A failed first
-+ * connect resets only the latter, and the slot stays where md->node_id says.
-+ */
-+static inline struct drbd_peer_md *drbd_md_peer_84(struct drbd_md *md)
-+{
-+	return &md->peers[md->node_id == 0 ? 1 : 0];
-+}
-+
-+#ifdef CONFIG_DRBD_COMPAT_84
-+extern atomic_t nr_drbd8_devices;
-+
-+void drbd_md_decode_84(struct meta_data_on_disk_84 *on_disk, struct drbd_md *md,
-+		       int my_node_id);
-+void drbd_md_encode_84(struct drbd_device *device, struct meta_data_on_disk_84 *buffer);
-+int drbd_setup_node_ids_84(struct drbd_connection *connection, struct drbd_path *path,
-+			   unsigned int peer_node_id);
-+bool drbd_show_legacy_device(struct seq_file *seq, void *v);
-+u32 drbd_pack_state_84(struct drbd_device *device);
-+void drbd_get_syncer_progress_84(struct drbd_peer_device *pd,
-+		enum drbd_repl_state repl_state, unsigned long *rs_total,
-+		unsigned long *bits_left, unsigned int *per_mil_done);
-+
-+/*
-+ * Remap a DRBD 9 enum drbd_state_rv value to one 8.4 userland's own SS_*
-+ * string table can render truthfully. SS_UNKNOWN_ERROR (0) through
-+ * SS_O_VOL_PEER_PRI (-20), every success code and every enum drbd_ret_code
-+ * are numerically identical in both dialects. From SS_INTERRUPTED (-21)
-+ * down, DRBD 9 has nine codes 8.4 numbers differently (SS_INTERRUPTED
-+ * collides with 8.4's SS_OUTDATE_WO_CONN) or lacks entirely (8.4 ends at
-+ * SS_AFTER_LAST_ERROR = -22); passed through raw they would print a wrong
-+ * message or "unknown error code". Map each to the nearest 8.4 code whose
-+ * string does not mislead: the interrupted, timed-out and retried
-+ * handshake cases to SS_IN_TRANSIENT_STATE ("retry"), a blocking
-+ * read-only opener to SS_DEVICE_IN_USE, a handshake-forced disconnect to
-+ * SS_CW_FAILED_BY_PEER, and the quorum, weak-connectivity, bitmap
-+ * negotiation and sentinel codes, which have no 8.4 meaning, to
-+ * SS_UNKNOWN_ERROR. compat84_put_outcome() is the only place a
-+ * drbd_state_rv reaches the v1 wire.
-+ */
-+static inline enum drbd_state_rv drbd_state_rv_84(enum drbd_state_rv rv)
-+{
-+	switch (rv) {
-+	case SS_INTERRUPTED:
-+	case SS_TIMEOUT:
-+	case SS_HANDSHAKE_RETRY:
-+		return SS_IN_TRANSIENT_STATE;
-+	case SS_PRIMARY_READER:
-+		return SS_DEVICE_IN_USE;
-+	case SS_HANDSHAKE_DISCONNECT:
-+		return SS_CW_FAILED_BY_PEER;
-+	case SS_WEAKLY_CONNECTED:
-+	case SS_NO_QUORUM:
-+	case SS_ATTACH_NO_BITMAP:
-+	case SS_AFTER_LAST_ERROR:
-+		return SS_UNKNOWN_ERROR;
-+	default:
-+		return rv;
-+	}
-+}
-+
-+/*
-+ * Fused v1 SIB_SYNC_PROGRESS event, called from update_on_disk_bitmap()
-+ * (drbd_sender.c), mainline 8.4's own call site; already throttled there
-+ * by drbd_lazy_bitmap_update_due().
-+ */
-+void compat84_notify_sync_progress(struct drbd_peer_device *peer_device);
-+#else
-+static inline void drbd_md_decode_84(struct meta_data_on_disk_84 *on_disk, struct drbd_md *md,
-+				     int my_node_id) {};
-+static inline void drbd_md_encode_84(struct drbd_device *device,
-+	struct meta_data_on_disk_84 *buffer) {};
-+static inline int drbd_setup_node_ids_84(struct drbd_connection *connection, struct drbd_path *path,
-+			   unsigned int peer_node_id) { return 0; };
-+static inline bool drbd_show_legacy_device(struct seq_file *seq, void *v) { return false; };
-+static inline u32 drbd_pack_state_84(struct drbd_device *device) { return 0; };
-+static inline void drbd_get_syncer_progress_84(struct drbd_peer_device *pd,
-+		enum drbd_repl_state repl_state, unsigned long *rs_total,
-+		unsigned long *bits_left, unsigned int *per_mil_done) {};
-+static inline void compat84_notify_sync_progress(struct drbd_peer_device *peer_device) {};
-+#endif  /* CONFIG_DRBD_COMPAT_84 */
-+
-+#endif  /* __DRBD_LEGACY_84_H */
--- 
-2.56.0
+> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+> index 32df5768fb344..2aa388b593f00 100644
+> --- a/kernel/cgroup/cpuset.c
+> +++ b/kernel/cgroup/cpuset.c
 
+[ ... ]
+
+> @@ -3246,16 +3262,20 @@ static int cpuset_can_attach(struct cgroup_taskse=
+t *tset)
+>  				goto out_unlock;
+>  		}
+> =20
+> -		if (dl_task(task)) {
+> -			/*
+> -			 * Count all migrating DL tasks, so that
+> -			 * clear_attach_data() clears the deadline data of
+> -			 * this cpuset. Only tasks that need a root-domain
+> -			 * bandwidth move contribute to sum_migrate_dl_bw.
+> -			 */
+> -			cs->nr_migrate_dl_tasks++;
+> -			if (dl_task_needs_bw_move(task, cs->effective_cpus))
+> -				cs->sum_migrate_dl_bw +=3D task->dl.dl_bw;
+> +		if (!dl_task(task))
+> +			continue;
+> +		/*
+> +		 * Sum the bandwidth of the deadline tasks that move to another
+> +		 * root domain, per CPU that the move records. That CPU depends
+> +		 * on the CPUs the task gets. A cpuset can span more than one
+> +		 * root domain, and the affinity of a task can keep it in any
+> +		 * of them.
+> +		 */
+> +		cpuset_attach_cpus(cs, task, cpus_attach);
+> +		cpu =3D dl_task_bw_reserve_cpu(task, cpus_attach);
+> +		if (cpu >=3D 0) {
+> +			per_cpu_ptr(&cpuset_dl_bw, cpu)->sum +=3D task->dl.dl_bw;
+> +			cpumask_set_cpu(cpu, dl_attach_cpus);
+>  		}
+>  	}
+
+[Severity: Low]
+Can reading task->dl.dl_bw here without task_rq_lock() or READ_ONCE() race
+with __dl_clear_params() and trigger a spurious -EBUSY?
+
+dl_task_bw_reserve_cpu() drops task_rq_lock() before returning, so
+__dl_clear_params() (for example from inactive_task_timer() or an exiting
+task) can concurrently execute WRITE_ONCE(dl_se->dl_bw, 0).  Besides the
+KCSAN data race, if task->dl.dl_bw drops to 0 before this read, cpu is still
+added to dl_attach_cpus with sum =3D=3D 0.  Because cpuset_reserve_dl_bw() =
+no
+longer skips zero sums, it calls dl_bw_alloc(cpu, 0), which fails with
+-EBUSY if the destination root domain is already overcommitted.
+
+Returning the locked dl_bw snapshot from dl_task_bw_reserve_cpu() (or
+reading it with READ_ONCE() and skipping zero sums) would avoid both.
+
+[ ... ]
+
+> @@ -3291,51 +3313,58 @@ static int cpuset_can_attach(struct cgroup_taskse=
+t *tset)
+>  static void cpuset_attach_task(struct cpuset *cs, struct task_struct *ta=
+sk)
+>  {
+> -	bool reserved =3D false;
+> +	struct cpuset_dl_bw *b =3D NULL;
+>  	struct mm_struct *mm;
+> +	int cpu =3D -1;
+> =20
+>  	lockdep_assert_cpuset_lock_held();
+> =20
+> -	if (cs !=3D &top_cpuset)
+> -		guarantee_active_cpus(task, cpus_attach);
+> -	else
+> -		cpumask_andnot(cpus_attach, task_cpu_possible_mask(task),
+> -			       subpartitions_cpus);
+> +	cpuset_attach_cpus(cs, task, cpus_attach);
+>  	/*
+> -	 * cpuset_can_attach() counted the deadline tasks that need a
+> -	 * bandwidth move, and cpuset_reserve_dl_bw() made room for them.
+> -	 * Run the same test here. Flag the move of such a task, so that
+> -	 * its bandwidth moves with it.
+> +	 * For each deadline task whose bandwidth changes root domain,
+> +	 * cpuset_can_attach() made room on a CPU, and saved that CPU in
+> +	 * dl_bw_resv_cpu. Flag the move with that CPU, so that the
+> +	 * bandwidth goes there. Do not choose again: the choice prefers the
+> +	 * CPU the task is on, which may have changed since.
+> +	 *
+> +	 * A task with no CPU saved needs no move, or was not a deadline
+> +	 * task in cpuset_can_attach(). Its move is not flagged, so that it
+> +	 * cannot use the room made for another task. Its bandwidth stays
+> +	 * where it is counted.
+>  	 */
+> -	if (dl_task(task) && dl_task_needs_bw_move(task, cs->effective_cpus))
+> -		reserved =3D true;
+> +	cpu =3D dl_task_bw_reserved_cpu(task);
+> +	if (cpu >=3D 0)
+> +		b =3D per_cpu_ptr(&cpuset_dl_bw, cpu);
+>  	/*
+>  	 * can_attach beforehand should guarantee that this doesn't
+>  	 * fail.  TODO: have a better way to handle failure here
+>  	 */
+> -	if (reserved) {
+> +	if (b) {
+>  		u64 moved;
+> =20
+>  		/* @task may have left SCHED_DEADLINE: count only what moved. */
+>  		WARN_ON_ONCE(set_cpus_allowed_bw_reserved(task, cpus_attach,
+> -							  &moved));
+> -		cs->sum_moved_dl_bw +=3D moved;
+> +							  cpu, &moved));
+> +		b->moved +=3D moved;
+> +		/*
+> +		 * set_cpus_allowed_dl() cleared dl_bw_resv_cpu, unless the task
+> +		 * left SCHED_DEADLINE. Clear it then too.
+> +		 */
+> +		dl_task_bw_unreserve(task);
+>  	} else {
+>  		WARN_ON_ONCE(set_cpus_allowed_ptr(task, cpus_attach));
+>  	}
+
+[Severity: Medium]
+Does this else branch allow a PI-boosted task carrying deadline bandwidth to
+be migrated across root domains without admission control?
+
+cpuset_can_attach() and __dl_task_bw_move_cpu() check dl_task(p) and
+p->dl.dl_bw, so a task that left SCHED_DEADLINE for SCHED_NORMAL while still
+PI-boosted (or boosted back before its 0-lag timer fires) is treated as a
+deadline task.  When its counted root domain intersects the destination
+mask, __dl_task_bw_move_cpu() returns -1 and cpuset_attach_task() takes the
+else branch without SCA_DL_BW_RESERVED.
+
+In __set_cpus_allowed_ptr_locked(), dest_cpu and p->wake_cpu are then
+unconstrained, so cpumask_any_and_distribute() can pick a CPU in another
+root domain (such as an isolated CPU under isolcpus=3Ddomain).  Later commit
+"sched/deadline: Keep a task in the root domain that counts its bandwidth"
+adds a dl_task_bw_span() fallback, but dl_task_bw_rd() checks
+!task_has_dl_policy(p) and still returns NULL for these PI-boosted tasks.
+When commit "sched/deadline: Move a task's bandwidth to the root domain it
+runs in" then moves the task's bandwidth in migrate_task_rq_dl(), it can
+overcommit the destination root domain.
+
+Checking !dl_task(p) instead of !task_has_dl_policy(p) in dl_task_bw_rd()
+would keep these tasks pinned to their counted root domain.
+
+[ ... ]
+
+> @@ -3409,6 +3438,16 @@ static void cpuset_attach(struct cgroup_taskset *t=
+set)
+>  	if (cpuset_v2() && !attach_ctx.cpus_updated && !attach_ctx.mems_updated=
+) {
+>  		llist_for_each_entry(cs, dst_cs_head.first, attach_node)
+>  			cs->old_mems_allowed =3D attach_ctx.nodemask_to;
+> +		/*
+> +		 * No mask changes, so no bandwidth moves. Forget the CPU that
+> +		 * cpuset_can_attach() saved with a deadline task, as
+> +		 * cpuset_attach_task() does. A later cpuset_can_attach()
+> +		 * saves a CPU only for the deadline tasks it sees. A task it
+> +		 * did not see could then keep a stale CPU, and take the room
+> +		 * made for another task.
+> +		 */
+> +		cgroup_taskset_for_each(task, css, tset)
+> +			dl_task_bw_unreserve(task);
+>  		goto out;
+>  	}
+
+[Severity: Medium]
+Does this unconditional taskset walk defeat the cgroup v2 fast path in
+cpuset_attach()?
+
+This fast path was meant to avoid iterating over tset when neither effective
+CPUs nor mems change, such as when enabling cpuset in cgroup.subtree_control
+while cgroup_update_dfl_csses() holds the global cgroup_threadgroup_rwsem
+write lock.  Calling dl_task_bw_unreserve() for every task reintroduces an
+O(N) walk and cold task->dl.dl_bw_resv_cpu loads even when no deadline task
+had bandwidth reserved.
+
+cpuset_can_attach()'s error path and cpuset_cancel_attach() also walk the
+entire taskset unconditionally after cpuset_free_dl_bw() has cleared
+dl_attach_cpus.  Gating these loops on !cpumask_empty(dl_attach_cpus) before
+calling cpuset_free_dl_bw() would preserve the fast path.
+
+[ ... ]
+
+> diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+> index bcbfdefb5e1f2..387234aea6042 100644
+> --- a/kernel/sched/core.c
+> +++ b/kernel/sched/core.c
+> @@ -3264,6 +3264,23 @@ static int __set_cpus_allowed_ptr_locked(struct ta=
+sk_struct *p,
+>  		goto out;
+>  	}
+> =20
+> +	/*
+> +	 * The caller made room for the deadline bandwidth of @p in the root
+> +	 * domain of ctx->dl_bw_cpu. The new mask can span more than one root
+> +	 * domain: keep @p in that one. Also make dest_cpu the wakeup CPU of a
+> +	 * sleeping @p. Else select_fallback_rq() could pick a CPU of another
+> +	 * root domain.
+> +	 */
+> +	if ((ctx->flags & SCA_DL_BW_RESERVED) &&
+> +	    cpumask_test_cpu(ctx->dl_bw_cpu, cpu_valid_mask) &&
+> +	    cpumask_test_cpu(ctx->dl_bw_cpu, ctx->new_mask)) {
+> +		if (!cpumask_test_cpu(dest_cpu,
+> +			rcu_dereference_root_domain(cpu_rq(ctx->dl_bw_cpu)->rd)->span))
+> +			dest_cpu =3D ctx->dl_bw_cpu;
+> +		if (!task_on_rq_queued(p))
+> +			p->wake_cpu =3D dest_cpu;
+> +	}
+> +
+>  	do_set_cpus_allowed(p, ctx);
+> =20
+>  	return affine_move_task(rq, p, rf, dest_cpu, ctx->flags);
+
+[Severity: Medium]
+Can affine_move_task() skip migrating the task to ctx->dl_bw_cpu's root
+domain even after set_cpus_allowed_dl() moves its bandwidth there?
+
+__set_cpus_allowed_ptr_locked() constrains dest_cpu to ctx->dl_bw_cpu's root
+domain and set_cpus_allowed_dl() moves p's bandwidth accounting there, but
+affine_move_task() returns early without migrating p whenever
+cpumask_test_cpu(task_cpu(p), &p->cpus_mask) is true.  If task_cpu(p) is in
+a different root domain that is also part of the destination cpuset, p keeps
+running there while its bandwidth is accounted in ctx->dl_bw_cpu's root
+domain:
+
+CPU0 (cgroup attach)              CPU1 (task T, arm64 32-bit execve)
+cpuset_can_attach()
+  reserves T's bw on hk CPU 2
+  unlocks cpuset_mutex
+cgroup_migrate_execute()
+  css_set_move_task()
+                                  force_compatible_cpus_allowed_ptr(T)
+                                    cpuset_cpus_allowed() -> {0, 2, 3}
+                                    migrates T to isolated CPU 0
+cpuset_attach_task()
+  set_cpus_allowed_bw_reserved(T, ..., cpu=3D2)
+    set_cpus_allowed_dl()
+      moves bw to hk CPU 2
+    affine_move_task()
+      CPU 0 in T->cpus_mask       <-- skips migration to CPU 2
+
+T then continues running on the isolated root domain while its bandwidth is
+counted in the housekeeping root domain, allowing the isolated domain to
+over-admit deadline tasks and the housekeeping domain to reject tasks with
+-EBUSY.  Later commits "sched/deadline: Move a task's bandwidth to the root
+domain it runs in" and "sched/deadline: Keep a task in the root domain that
+counts its bandwidth" do not fix this for a running task because
+affine_move_task() never invokes migrate_task_rq_dl().
+
+[ ... ]
+
+> diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
+> index b0f1ad25ae3dc..00d7c0b1ec70a 100644
+> --- a/kernel/sched/syscalls.c
+> +++ b/kernel/sched/syscalls.c
+> @@ -1384,6 +1384,10 @@ long sched_setaffinity(pid_t pid, const struct cpu=
+mask *in_mask)
+>  	 * of a deadline task, as a policy change does. The wait is for any
+>  	 * attach, not only one of @p, so a fatal signal ends it.
+>  	 *
+> +	 * cpuset_can_attach() picks the CPU of the reservation within the
+> +	 * affinity of the task, and cpuset_attach_task() moves the bandwidth
+> +	 * there. So the affinity must not change in between.
+> +	 *
+>  	 * Also keep a rebuild of the root domains out, as an admission does.
+>  	 * dl_task_check_affinity() reads the span of a root domain, which a
+>  	 * rebuild changes one CPU at a time. cpuset_mutex keeps a rebuild
+
+[Severity: Medium]
+Can sched_setaffinity() race with a cpuset attach for a PI-boosted task that
+still carries deadline bandwidth?
+
+cpuset_can_attach() reserves bandwidth for any task with dl_task(task) and
+task->dl.dl_bw > 0, which includes a SCHED_NORMAL task that left
+SCHED_DEADLINE while PI-boosted (or was boosted back before 0-lag).
+However, sched_setaffinity() and the SCA_DL_NOWAIT check in
+__set_cpus_allowed_ptr_locked() gate cpuset_lock_no_attach() on
+task_has_dl_policy(p), so sched_setaffinity() does not wait for the attach:
+
+CPU0 (cgroup attach)              CPU1 (sched_setaffinity on T)
+cpuset_can_attach()
+  reserves T's bw on hk CPU 0
+  unlocks cpuset_mutex
+cgroup_migrate_execute()
+  css_set_move_task()
+                                  task_has_dl_policy(T) is false
+                                  skips cpuset_lock_no_attach()
+                                  migrates T to isolated CPU 1
+                                  user_cpus_ptr =3D {0, 1}
+cpuset_attach_task()
+  set_cpus_allowed_bw_reserved(T, ..., cpu=3D0)
+    set_cpus_allowed_dl()
+      moves bw to hk CPU 0
+    affine_move_task()
+      CPU 1 in {0, 1}             <-- skips migration to CPU 0
+
+T stays running in dl_sched_class on the isolated root domain while its
+bandwidth is accounted in the housekeeping root domain, leaving the isolated
+domain under-accounted and the housekeeping domain holding unused bandwidth.
+Gating the wait in sched_setaffinity() and the SCA_DL_NOWAIT check on
+dl_task(p) (or task_has_dl_policy(p) || (dl_task(p) &&
+READ_ONCE(p->dl.dl_bw))) would close this race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797008330.gi=
+t.mathieu.desnoyers@efficios.com?part=3D28
