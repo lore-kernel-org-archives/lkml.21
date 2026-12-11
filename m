@@ -1,59 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797009188;
-	b=zEi/5jCj28V+nvjLqe+3eJjYT4nL8Waej7c90NJNXslnoF0EaMC31giOcbXeRgHrkIE3
-	 kxtsSN56qSnDF35B6kxdUaiC6heVU8kTWvntXOJzQh3DiZtPgkLIHbQpOa7koadWxU9JD
-	 22qMLtuRPxb7cNJYDB2abHHaDr0QKiCkGC2MM6SGwo/qI6gvh94PeahcBDjB6X7rXZF0J
-	 1UCbd50yto1DU25AZfYOtzIgrFKLrtiCrKYrR6zYJDfi28FovD2L/b5QPTClJutwq9YV/
-	 mfXlsapW9sCuQZ0AgK3dMaDVW1koj/TyqWCMa/55fPHhZAUvtu8KvvnRE1gs435GFog==
+	b=ITEK+FssYiILJwnnr/hlL2vqldUsMlAIoTO7krV+cpP0rFn9ZISOK+BREr5Jt9S+HoKe
+	 vCteToObQXq5mRYuBmh00ZWdWRZ3g7gvl5QH/7zIFhy5wqF0kOx45XSQ7Oise3xu4sz3p
+	 EBR4pEfyYl03QYQIML1FQ6at2mO+MgTFkw4AQ35b/kVRtZby/HulNEuBvOlGqaI5+yFF1
+	 4NdChiizp3oxv4WuQv7XmGgI8HQ53T1ApKovPAnqAyOFSlKSvlMfse5SRYSkqW5Gqh6jz
+	 sPFa2HCXbRgDU3ca9x4mWvRbUE+ZCbOHxKNdMh3gOy6AY0+61PKPMQMUFjHJeJ5cghQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797009188;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=vXcAXCDor51e8OsBmR0dKtwxXtwpO1DjNqSxcjm65/M=;
-	b=SjjAldWnQlFioXXPAjCoaT9qjUMz5g3YL/po5BEUjjpA7LPeStAz8HD3u1M2bnbfsqvw
-	 OtfIilEUKU/HKp30kO6EXWj0oc4LMH94knyqXp4fOU+zHqVCjh4JX02zeZA0FHgS/5p5m
-	 zQlIp/mSvSA32s/f6xqBrfRz4HkfABUcSUNHJLkfV5ZE0h+o1bBNqeA5cdOiuoeNMbQw0
-	 5zOStdA7715XWaFDJIB7CvYcPUbLYhjtLOk801uUj++FpQvi5uuBRMWjjoPUmY+uqzlPo
-	 rFGrmvJIVsMCRgaRcJm9sAUNa0FaQYcnT3zHTX2GwqMfWup8tgHeSPWip4wFgwH+noQ==
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
+	bh=+mS6KR5U+iPsazm2/ZRWIlURJ2UI8koYdnjqpv2RTcQ=;
+	b=OAmwTEd/YW1eiT+BHZMhNVUEVx+S5qfdbrRPj06GUG3/qf1xMRg0TiWZ6ecfgJV9VLMa
+	 rYlg4Q26zmrh/OIfJtlwy2ObnaDhocO1+SoUvy5GP8lHfljcuo4a5/jnpiV+IDl2o27Cd
+	 YWY2B7HszwUn4/J0BGIqTM7TMw6pMzQRh3oWhFzv89ajoSR/xERaP8LLqHPqg4qW4lOQt
+	 jbRYodR2cgwPc76OkjJRzveGlug9WBBiil893LRvcSjVq7q1+Q04KTrAbGDCiM3lJTe0o
+	 HLO7cqm0WZUbpgxi872Mp5Jcdl4zRjDOpOobFbeVCyCZ1BuzEfPmMPLR9IQl43PR5mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YtE172bX;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ZfWw2RZq;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=l+bpKssy;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=X+bsfB7f;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=qLpED+hM;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F29E606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:13:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F29E606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F35CA606A334;
+	Fri, 11 Dec 2026 17:13:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F35CA606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YtE172bX
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 4EE791A1A53;
-	Fri, 11 Dec 2026 17:13:06 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2299B60223;
-	Fri, 11 Dec 2026 17:13:06 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7D67711ED0CC1;
-	Fri, 11 Dec 2026 18:12:57 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797009184; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=vXcAXCDor51e8OsBmR0dKtwxXtwpO1DjNqSxcjm65/M=;
-	b=YtE172bXMOHFw6ZoLpSN2Pjvu7ah0ytu1+MgAYLpWmDgf9gcL0QaSYb5P6mohi9s1Al5fq
-	WjG00VxaEzNhZfjqxg+RZ4rCfvSI2aJXM+UqeseK59Hk5qAqFG6jHwdD/RWEE5Um7s99gV
-	xrclM8YZBZ8jj2EoARoPPq9SgGemmfXUfzWXC/9LJZFC4ZFoHmqFCRy6+DA7Akzr+rEW+8
-	P6gM3VrdxOcxVnlE0N5KRD4JE59QrAb7Hh0rLdNW2ZoLnd+ymGE5DiNH8X625Uh+Rdf/7b
-	vearqICIEt3zudb0awtQkmPZzv8RXcFVpRkTtiJi5ZrcvU0AB4okFjZkBBEG5w==
-From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Fri, 11 Dec 2026 18:12:27 +0100
-Subject: [PATCH net-next v10 1/7] net: macb: move macb_tx_complete() ahead
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ZfWw2RZq;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=l+bpKssy;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=X+bsfB7f;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=qLpED+hM
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 1DACB21E0C;
+	Fri, 11 Dec 2026 17:13:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797009184; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+mS6KR5U+iPsazm2/ZRWIlURJ2UI8koYdnjqpv2RTcQ=;
+	b=ZfWw2RZqYvJWSKlw2se50risTEUnkdqn19jBDxQAoHcq0/weET47Ltpvu/8BezHvcKTWTu
+	qeaczaR2wfouHqSJbKU8lTUZPDKMYj6raFhAeHAHHwWPSfM/UuEKX3r2ZxhtXlpedLWHKW
+	ooWNX9zymGcQEJIc8dIdR6pPQy0QtfI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797009184;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+mS6KR5U+iPsazm2/ZRWIlURJ2UI8koYdnjqpv2RTcQ=;
+	b=l+bpKssyy5gzKrKh8FsDjAjZLFneDHOaIpWWsepTm8WZD58cQa4nhJz9RB7KT5AlfyD8+O
+	AWAvXI15CmKB4PCA==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797009183; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+mS6KR5U+iPsazm2/ZRWIlURJ2UI8koYdnjqpv2RTcQ=;
+	b=X+bsfB7fZl3W/kxr0kYFofb0ANHspotSh1Stv/nrFBB8/Y7yUBfRVQQlnp5Bg4vGQHezFY
+	81BUK/76Ic33YP6aDfhbTQf58juFFWIziP9C85nC5YYddtVak9geh/232sezs9xyeIi9Bq
+	eGQydIs9EWXTVabJ2mocFJPng/PMuxU=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797009183;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+mS6KR5U+iPsazm2/ZRWIlURJ2UI8koYdnjqpv2RTcQ=;
+	b=qLpED+hMIB6LkQjz92XlKze2otuWmpr9J9hz26b3T1PKXq7Y/wWQOwO/eHRWgUPIITDzS7
+	otffOTycnbl8LkBw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A644F13316;
+	Fri, 11 Dec 2026 17:13:02 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 5tECHh4vHGvIZgAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Fri, 11 Dec 2026 17:13:02 +0000
+Date: Fri, 11 Dec 2026 18:13:02 +0100
+Message-ID: <878q1vyc4h.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: HyeongJun An <sammiee5311@gmail.com>
+Cc: tiwai@suse.com,
+	broonie@kernel.org,
+	perex@perex.cz,
+	shuah@kernel.org,
+	ivan.orlov0322@gmail.com,
+	linux-sound@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] selftests: ALSA: Count utimer ticks without an async handler
+In-Reply-To: <20261211095836.3214937-1-sammiee5311@gmail.com>
+References: <20261211095836.3214937-1-sammiee5311@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,334 +114,59 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261211-macb-set-channels-v10-1-c64d63c6c722@bootlin.com>
-References: <20261211-macb-set-channels-v10-0-c64d63c6c722@bootlin.com>
-In-Reply-To: <20261211-macb-set-channels-v10-0-c64d63c6c722@bootlin.com>
-To: Conor Dooley <conor.dooley@microchip.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Russell King <linux@armlinux.org.uk>, Simon Horman <horms@kernel.org>, 
- Kevin Hao <haokexin@gmail.com>, Richard Cochran <richardcochran@gmail.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Nicolai Buchwitz <nb@tipi-net.de>, Paolo Valerio <pvalerio@redhat.com>, 
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
- Gregory CLEMENT <gregory.clement@bootlin.com>, 
- =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Vineeth Karumanchi <vineeth.karumanchi@amd.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-10.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_TLS_ALL(0.00)[];
+	ARC_NA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	TO_DN_SOME(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	RCPT_COUNT_SEVEN(0.00)[9];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[suse.com,kernel.org,perex.cz,gmail.com,vger.kernel.org];
+	FREEMAIL_TO(0.00)[gmail.com];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -10.80
+X-Spam-Flag: NO
+X-Spam-Level: 
 
-The macb_tx_complete() function will soon have a new caller,
-which lives earlier in the file.
+On Fri, 11 Dec 2026 10:58:36 +0100,
+HyeongJun An wrote:
+> 
+> The utimer test fails with alsa-lib 1.2.13 to 1.2.16.1:
+> 
+>   global-timer: async.c:167: snd_async_del_handler: Assertion `0' failed.
+> 
+> The global-timer helper counts the ticks in an async handler. Since
+> alsa-lib 1.2.13, snd_async_del_handler() reaches a switch that has no
+> case for a timer handler, and it hits assert(0). The helper calls it
+> through snd_timer_close(), so it aborts before it prints the tick count,
+> and the test sees 0 ticks. The alsa-lib fix came from a report of this
+> test failing on Ubuntu 26.04, which has 1.2.15.3. It is in alsa-lib git
+> but not in any release yet.
+> 
+> Read the ticks with poll() and snd_timer_read() instead. The helper then
+> does not depend on the alsa-lib async code, and it no longer spins on
+> the CPU while it waits.
+> 
+> Link: https://github.com/alsa-project/alsa-lib/pull/525
+> Signed-off-by: HyeongJun An <sammiee5311@gmail.com>
 
-It will also get modified. To avoid drowning those changes in the
-move, do it as a two-step operation. Here, only move code around.
+Applied to for-next branch.  Thanks.
 
-This implies moving ptp_one_step_sync() and macb_tx_unmap() which
-are called by macb_tx_complete().
 
-Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
----
- drivers/net/ethernet/cadence/macb_main.c | 264 +++++++++++++++----------------
- 1 file changed, 132 insertions(+), 132 deletions(-)
-
-diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cadence/macb_main.c
-index 9f6111661b40..002f4374ead1 100644
---- a/drivers/net/ethernet/cadence/macb_main.c
-+++ b/drivers/net/ethernet/cadence/macb_main.c
-@@ -862,6 +862,138 @@ static void macb_mac_link_down(struct phylink_config *config, unsigned int mode,
- 	mutex_unlock(&bp->mac_cfg_lock);
- }
- 
-+static bool ptp_one_step_sync(struct sk_buff *skb)
-+{
-+	struct ptp_header *hdr;
-+	unsigned int ptp_class;
-+	u8 msgtype;
-+
-+	/* No need to parse packet if PTP TS is not involved */
-+	if (likely(!(skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP)))
-+		goto not_oss;
-+
-+	/* Identify and return whether PTP one step sync is being processed */
-+	ptp_class = ptp_classify_raw(skb);
-+	if (ptp_class == PTP_CLASS_NONE)
-+		goto not_oss;
-+
-+	hdr = ptp_parse_header(skb, ptp_class);
-+	if (!hdr)
-+		goto not_oss;
-+
-+	if (hdr->flag_field[0] & PTP_FLAG_TWOSTEP)
-+		goto not_oss;
-+
-+	msgtype = ptp_get_msgtype(hdr, ptp_class);
-+	if (msgtype == PTP_MSGTYPE_SYNC)
-+		return true;
-+
-+not_oss:
-+	return false;
-+}
-+
-+static void macb_tx_unmap(const struct macb_info *info,
-+			  struct macb_tx_skb *tx_skb, int budget)
-+{
-+	if (tx_skb->mapping) {
-+		if (tx_skb->mapped_as_page)
-+			dma_unmap_page(&info->pdev->dev, tx_skb->mapping,
-+				       tx_skb->size, DMA_TO_DEVICE);
-+		else
-+			dma_unmap_single(&info->pdev->dev, tx_skb->mapping,
-+					 tx_skb->size, DMA_TO_DEVICE);
-+		tx_skb->mapping = 0;
-+	}
-+
-+	if (tx_skb->skb) {
-+		dev_consume_skb_any(tx_skb->skb);
-+		tx_skb->skb = NULL;
-+	}
-+}
-+
-+static int macb_tx_complete(struct macb_queue *queue, int budget)
-+{
-+	struct macb *bp = queue->bp;
-+	struct macb_txq *txq = macb_txq(queue);
-+	unsigned int q = queue - bp->queues;
-+	struct macb_context *ctx = bp->ctx;
-+	unsigned long flags;
-+	unsigned int tail;
-+	unsigned int head;
-+	int packets = 0;
-+	u32 bytes = 0;
-+
-+	spin_lock_irqsave(&queue->tx_ptr_lock, flags);
-+	head = txq->head;
-+	for (tail = txq->tail; tail != head && packets < budget; tail++) {
-+		struct macb_tx_skb	*tx_skb;
-+		struct sk_buff		*skb;
-+		struct macb_dma_desc	*desc;
-+		u32			ctrl;
-+
-+		desc = macb_tx_desc(ctx, q, tail);
-+
-+		/* Make hw descriptor updates visible to CPU */
-+		rmb();
-+
-+		ctrl = desc->ctrl;
-+
-+		/* TX_USED bit is only set by hardware on the very first buffer
-+		 * descriptor of the transmitted frame.
-+		 */
-+		if (!(ctrl & MACB_BIT(TX_USED)))
-+			break;
-+
-+		/* Process all buffers of the current transmitted frame */
-+		for (;; tail++) {
-+			tx_skb = macb_tx_skb(queue, tail);
-+			skb = tx_skb->skb;
-+
-+			/* First, update TX stats if needed */
-+			if (skb) {
-+				if (unlikely(skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP) &&
-+				    !ptp_one_step_sync(skb))
-+					gem_ptp_do_txstamp(bp, skb, desc);
-+
-+				netdev_vdbg(bp->netdev, "skb %u (data %p) TX complete\n",
-+					    macb_tx_ring_wrap(ctx, tail),
-+					    skb->data);
-+				bp->netdev->stats.tx_packets++;
-+				queue->stats.tx_packets++;
-+				bp->netdev->stats.tx_bytes += skb->len - tx_skb->fcs_len;
-+				queue->stats.tx_bytes += skb->len - tx_skb->fcs_len;
-+				packets++;
-+				bytes += skb->len;
-+			}
-+
-+			/* Now we can safely release resources */
-+			macb_tx_unmap(&bp->info, tx_skb, budget);
-+
-+			/* skb is set only for the last buffer of the frame.
-+			 * WARNING: at this point skb has been freed by
-+			 * macb_tx_unmap().
-+			 */
-+			if (skb)
-+				break;
-+		}
-+	}
-+
-+	netdev_tx_completed_queue(netdev_get_tx_queue(bp->netdev, q),
-+				  packets, bytes);
-+
-+	txq->tail = tail;
-+	if (__netif_subqueue_stopped(bp->netdev, q) &&
-+	    CIRC_CNT(txq->head, txq->tail,
-+		     bp->ctx->tx_ring_size) <= MACB_TX_WAKEUP_THRESH(bp))
-+		netif_wake_subqueue(bp->netdev, q);
-+	spin_unlock_irqrestore(&queue->tx_ptr_lock, flags);
-+
-+	if (packets)
-+		macb_tx_lpi_schedule(bp);
-+
-+	return packets;
-+}
-+
- /* Use juggling algorithm to left rotate tx ring and tx skb array */
- static void gem_shuffle_tx_one_ring(struct macb_queue *queue)
- {
-@@ -1287,25 +1419,6 @@ static int macb_halt_tx(struct macb *bp)
- 					bp, TSR);
- }
- 
--static void macb_tx_unmap(const struct macb_info *info,
--			  struct macb_tx_skb *tx_skb, int budget)
--{
--	if (tx_skb->mapping) {
--		if (tx_skb->mapped_as_page)
--			dma_unmap_page(&info->pdev->dev, tx_skb->mapping,
--				       tx_skb->size, DMA_TO_DEVICE);
--		else
--			dma_unmap_single(&info->pdev->dev, tx_skb->mapping,
--					 tx_skb->size, DMA_TO_DEVICE);
--		tx_skb->mapping = 0;
--	}
--
--	if (tx_skb->skb) {
--		dev_consume_skb_any(tx_skb->skb);
--		tx_skb->skb = NULL;
--	}
--}
--
- static void macb_set_addr(const struct macb_info *info,
- 			  struct macb_dma_desc *desc, dma_addr_t addr)
- {
-@@ -1476,119 +1589,6 @@ static void macb_tx_error_task(struct work_struct *work)
- 		netdev_err(bp->netdev, "BUG: TX buffers exhausted mid-frame\n");
- }
- 
--static bool ptp_one_step_sync(struct sk_buff *skb)
--{
--	struct ptp_header *hdr;
--	unsigned int ptp_class;
--	u8 msgtype;
--
--	/* No need to parse packet if PTP TS is not involved */
--	if (likely(!(skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP)))
--		goto not_oss;
--
--	/* Identify and return whether PTP one step sync is being processed */
--	ptp_class = ptp_classify_raw(skb);
--	if (ptp_class == PTP_CLASS_NONE)
--		goto not_oss;
--
--	hdr = ptp_parse_header(skb, ptp_class);
--	if (!hdr)
--		goto not_oss;
--
--	if (hdr->flag_field[0] & PTP_FLAG_TWOSTEP)
--		goto not_oss;
--
--	msgtype = ptp_get_msgtype(hdr, ptp_class);
--	if (msgtype == PTP_MSGTYPE_SYNC)
--		return true;
--
--not_oss:
--	return false;
--}
--
--static int macb_tx_complete(struct macb_queue *queue, int budget)
--{
--	struct macb *bp = queue->bp;
--	struct macb_txq *txq = macb_txq(queue);
--	unsigned int q = queue - bp->queues;
--	struct macb_context *ctx = bp->ctx;
--	unsigned long flags;
--	unsigned int tail;
--	unsigned int head;
--	int packets = 0;
--	u32 bytes = 0;
--
--	spin_lock_irqsave(&queue->tx_ptr_lock, flags);
--	head = txq->head;
--	for (tail = txq->tail; tail != head && packets < budget; tail++) {
--		struct macb_tx_skb	*tx_skb;
--		struct sk_buff		*skb;
--		struct macb_dma_desc	*desc;
--		u32			ctrl;
--
--		desc = macb_tx_desc(ctx, q, tail);
--
--		/* Make hw descriptor updates visible to CPU */
--		rmb();
--
--		ctrl = desc->ctrl;
--
--		/* TX_USED bit is only set by hardware on the very first buffer
--		 * descriptor of the transmitted frame.
--		 */
--		if (!(ctrl & MACB_BIT(TX_USED)))
--			break;
--
--		/* Process all buffers of the current transmitted frame */
--		for (;; tail++) {
--			tx_skb = macb_tx_skb(queue, tail);
--			skb = tx_skb->skb;
--
--			/* First, update TX stats if needed */
--			if (skb) {
--				if (unlikely(skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP) &&
--				    !ptp_one_step_sync(skb))
--					gem_ptp_do_txstamp(bp, skb, desc);
--
--				netdev_vdbg(bp->netdev, "skb %u (data %p) TX complete\n",
--					    macb_tx_ring_wrap(ctx, tail),
--					    skb->data);
--				bp->netdev->stats.tx_packets++;
--				queue->stats.tx_packets++;
--				bp->netdev->stats.tx_bytes += skb->len - tx_skb->fcs_len;
--				queue->stats.tx_bytes += skb->len - tx_skb->fcs_len;
--				packets++;
--				bytes += skb->len;
--			}
--
--			/* Now we can safely release resources */
--			macb_tx_unmap(&bp->info, tx_skb, budget);
--
--			/* skb is set only for the last buffer of the frame.
--			 * WARNING: at this point skb has been freed by
--			 * macb_tx_unmap().
--			 */
--			if (skb)
--				break;
--		}
--	}
--
--	netdev_tx_completed_queue(netdev_get_tx_queue(bp->netdev, q),
--				  packets, bytes);
--
--	txq->tail = tail;
--	if (__netif_subqueue_stopped(bp->netdev, q) &&
--	    CIRC_CNT(txq->head, txq->tail,
--		     bp->ctx->tx_ring_size) <= MACB_TX_WAKEUP_THRESH(bp))
--		netif_wake_subqueue(bp->netdev, q);
--	spin_unlock_irqrestore(&queue->tx_ptr_lock, flags);
--
--	if (packets)
--		macb_tx_lpi_schedule(bp);
--
--	return packets;
--}
--
- static int gem_rx_refill(struct macb_context *ctx, unsigned int q)
- {
- 	struct device *dev = &ctx->info->pdev->dev;
-
--- 
-2.56.1
-
+Takashi
