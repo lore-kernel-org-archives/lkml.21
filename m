@@ -1,100 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972732;
-	b=JoQ7rjZ3kDa7V7fgyvwQF+1KoP8uIHm+3z1EWaaygfTsVRb7iD1Jlxzvds/6Rhy3wqT0
-	 NnzYyX3yVqnVoVoyoh0zQ1zDM9IdONm50otNIhZSKRXWcqvRFUAAxx4XPUuvUBncyxSi3
-	 n5aiqioTQ6pBZdW0YSaYJdEmCutUEGsNN6DqN/xclIpPEgsxpVTtT1EMOLjHtOwQCvg5S
-	 Ld3M9WLc/J3ambdMr4Rp5na/GVBBi4nEk94eBlzhFNHOq7AT0M5mixeiSNK3Me4NqtxyD
-	 SHc3UeWpnYXY2ygoPypc/GphgDhl5RfoIxropAhYf8ljOlCxReZpvS+gGiFaEpH+ecQ==
+	t=1796972729;
+	b=oa1dzQ4DD2DLNCw7bEK9doRGAu44MGfQR+qfLoW9/pxHrdzctZDnfeav6XTUDivfcIBy
+	 dfxy/7ugAD2mDGZ1/WUyRCuzNZR9MAyJbXzB8n3akH6mX/DubdA5DUktBmFshH257OQFu
+	 Nceg8m/ZIaF7Vbrne4Cm4yZ15FDnIAb5P9dEBuKWNryyzJ6dt3sQe8ixe6wWu/jmWFA9U
+	 4iu+8oc8s/Yl0Y3NcFTNTrw3gryWubn5id0/gryZYAtg/ojzPiIK41CYSzfD53ZusyPlq
+	 JuBHYcuoiwD+zYEG5t2fyHF3XaXoEMIuKMywXfGhB0RWcc9Wdv9qzaf1D+axIOPjIgA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972732;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=1dKUXqbZcYYsjEfA58z6OeUzapJZ/qET0nFSEyHX5Ls=;
-	b=XazmnDvJJcndWL/sXAxubt6kO/NQ9K/ndd6VXGPxDjjmnFmqi1/jqJJR3uGNxPMFEWlu
-	 mWcM+IeEatFc6D1SPytDGMmalIULd47+zFfQ/P36wmPhFzgs4B5l3nJlN/oV3sj0o61Dy
-	 5WanWur8VT+XwgK5/etLJaRpxK5x8Nihx6s/GrtAMj9sVBAM8QVOY0cddXE5Nm9K4r/d9
-	 iFKFAlUaj+gAhvokY+vOsZ9+pBITR8Zrbe/aARqp/IW6PrYB8RV59Oe9HNG7e40ER10r1
-	 Mf0VOmcBYYDfwQx2t7IxO0NWOC8hgmEChvtpMJ8ZqdOr2tw53m2JmdUdLF2sfqqqXeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972729;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ee79xbTJKgXU4YvTz1S2LPA9XzilalaBVfFAZEelRfs=;
+	b=PTifJckp+38T7xagdnsBEV5nokJqqlTKXGWTH4fl+Pvk6hjqp9NA+Ruac3GAiSlUQuKh
+	 UWtUnCAy/gyzUrgOHH+kLquLy5F9Sn78WUDyJNlVOM01789yfOR2h/mtiEwuLe7balHgV
+	 WXUc1dlF7Rps0mcRu6CygfGjg4igVmUJw4LfcnSeqv1ZzsI+cdzOrZXkO7Y32jLY6QM3j
+	 tbBDTH5lImZ0dPs4DdPKnLRbETEks7yqxvZ4BdOlH/OBGxqrJ8JfgvKGwr9kkpBq2Fcze
+	 xTZMK9lsh2di2/OVm2d74KSMmuFCW8pJr2470d38wau+QX8Aw1BHwgncgj8K7GDBq9g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=X9GvkX09;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSYG2vE8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A527B606A6A6;
+	Fri, 11 Dec 2026 07:05:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSYG2vE8
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796972729;
+	b=rvgEb/mUOA/vBCFJVAODdqnLA0M6py6Sh3M/9JicDTTmYBHv6yXkLdXrOWXXgnmPXesM
+	 Jfn8afepswyxdxWVEf+89AIw+iY8fLLGCzz5FBH5PngsXrT9ivP/zjv1g1m53dL52P8ZK
+	 65btSY3a6WOLH+FfCLBs8hMJPsGXG6bVAFq8owPH3hdaDUT5noWFG6c4rDj6UA2oXpmNQ
+	 uv8EuDrxcqeNfN/PQlyTd71eA1MJV+NTu5Fsr+lzXGdWoKgKCSS6cjiWz2bprd0Mvaspl
+	 RJdOCicR97tD6HTA3wqYIQCoaMqp85L7in8HcYC3nGJBssKUvTvqBuR33U3+TC6+XZg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796972729;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ee79xbTJKgXU4YvTz1S2LPA9XzilalaBVfFAZEelRfs=;
+	b=KkwOM9VWMEljk9NRx0tiCWGM5DjVYc5/gHAnVrdWs1HqyIKYHUz9U5fgU3mqTQnLKe4k
+	 6Tpsiwn/fidzI3i51LQlUntDNK/ohHbcefnGp0ZiOQBPsB6fNCOIrIL1gaqWWap7NoERH
+	 vWbKrg5gg/S9e/zhJVZtCFFjyZ8vVwFpTzdN++cR7a2Ol8ABF+D08D4ahl6WoSLw9JLgg
+	 lILQrg3M9XJmZxluy9Af9tRhrPeCquL01CUv7EaFrSMyDyCwMG0eJK63wYz6pb5sYemzL
+	 B1piUfc4DPUg5MxQrNkEHe8tlGHTyqTw8sR4rAb3k2F/NX1ueOaCkOQCi4EYjmvgvtQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFFD760A261F
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:05:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFFD760A261F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=X9GvkX09
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b86bbce3d1so625454a12.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:05:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796972730; cv=none;
-        d=google.com; s=arc-20260327;
-        b=o0bdYx2EtematE57K7osgy7NDiRCaG3jVdPx8fflih5tVUXod6nIHeXpfi5jwHyfiv
-         XNrR5x6sI/G13ycezZCKsEgA862cLUBDp2muUY+vuHglu0RYP6NvLT6jvbS6JDpdqZtT
-         oWCG3Z7hvyvOvXlno66qjHtG5s9SpjqGg8BaJiWtq0CIPzNSnDaWrkhCtAcvDf2NJr31
-         xtEpXqTzGf79Mx+0tQZd0Pz2KzAIqwJSH25ggIVMEVZxoF1WinI2nQWlYhEDnB4YipGI
-         IBD59MsSTD6xpaLxL2SFkDQ/SXIwHTI1Y4yxNThzG+12XVJL54lqqYxlh3yoHWEKAdn3
-         8bHg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=1dKUXqbZcYYsjEfA58z6OeUzapJZ/qET0nFSEyHX5Ls=;
-        fh=avduvSEMtbPvXXnw3PpiPjvJodiFFDhEyiFwWsPWcVE=;
-        b=ebFUG1BMm+mnPfGKnAfuU1g/UvUxtU/bp1SEpKrdS5T1WpNpUacKI966q6P1aRp7yG
-         26l6Gd2z31Caq1oJOo3xcVPPk1b8Cdaq1vjkEiCMf/xeevwsiMXy+EB/i1z1NBgZ5zyD
-         frwUz4IkhPaBIGrj5v4EZvEZ9hHI4qHZ98rvKr8Sn1tqN7APl9kk1ZrEzn6CF0d81Ftb
-         xuH3KOOiKxS9kWv5W/nt/DJb0wSvJWPEFbIExMuJ3aWecgp8qp49uAXxluqQTW0LwdUr
-         yFIYSX1SzTQGM7EWnJdVTiRcfPCEvSHozVx1wsO0Tev6vXr5W7j48zbvZqb2ik87Yeh2
-         2A8w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1796972730; x=1797577530; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1dKUXqbZcYYsjEfA58z6OeUzapJZ/qET0nFSEyHX5Ls=;
-        b=X9GvkX09kpUmw9nX8WJ3HqDQoLdMwNuKTgjMi/iDueMKE5t8hZXWrXVsdYq2U0MG1z
-         PngAR4/ER7KAg/TgTLhcsXjE+8R5MRb+udhOQR3alJKrV4910HqTPF/DhoWVHrHNn7CY
-         w1sVfIZ1QuQXDby5kMSfBs1bvhRKa5fY8EQT7i1mCAEIdWVQNlKvs9SBhbAHfqKVzGPK
-         VQ3UWEpNA4IMTB4I9iyRUkVtRymg6ow+tJ42n5c6frRXbfGNFr/cxsIfV6+93PWqfOCs
-         8ZAEMgAEcRmL7z2npvzC+O2b9IzqBJEUSPV84YLNfTLglHLGFMcKXQKxTqhMtkc3DnRd
-         ucfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796972730; x=1797577530;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=1dKUXqbZcYYsjEfA58z6OeUzapJZ/qET0nFSEyHX5Ls=;
-        b=CrjpY/+iu5l/yzQTaWCkxvpkr4nI/DgrPYT37h+h2F1/PmoEyKeKLzkzap1DyzxxLe
-         axTLyUPx5f2HiAxEY0G+SNt1aNcUp4h4vEcaTMszdsz883AZALqWteWbdcm14V+xjBK1
-         1kFQnltWnMFQ7R2NELy8KymzPK1DPnRplEIODIYYjjCh5csi9U+uLMqf1gRK6oTzJRSE
-         SgewMDfSdpErFyriLNdcq+L1LPRRkZ9YIHqYHPDf0CNwoXD6Jczf5OAupYAyqvcTySQ4
-         vQ3IpGnM6nPjmCvMp6j4WXfB4Ins/Lfo0M5wh4YlGjPPVQmnoHuSVeWSPkn7YlcoKF5K
-         d4YQ==
-X-Forwarded-Encrypted: i=1; AL+hErEQet6RRevw/A4u7eAIfJbS9CjehAf0yA3IIRYBVdGg4/9M9GTj8BvdGbsIVKyo5j/LTqFLs/5Arh+fHEQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFS4N3qtUO46ZsuRUb+0aXLNLSYGDT6OJRC+8mKEGv95je5vikF
-	khI44gaGq+uVcrn7l/Y6HekhJrnBrUFKD/1WAYDi8ef2wnBMqqyENWeAqww/uB3+AwvfFZgZaLh
-	vVgwpFyxFur3qrhu6bsKkiukMFApXQTqqYCkQy+M3Aw==
-X-Gm-Gg: AZFdTZdZ3U3raoCmu5L1087Sp3jPOGRGPOVbs9bkMCsGqWZusF39JXglN9N7X5RlRL9
-	TDjb1Swik/YkycDH7E3O/oTEEfylgd0aQoxY4iUr7T0+aRZxT47NapGI74pD1QL38v5SHXo/Kio
-	cimJFqO00KeR0E0OT7aWCf4i1QBUGxQyM6mruHf3w+FKV1FbsyWIhqGhoHkP/zpHhHWlmPAgmo0
-	6jDroj7PVese1loUr7DxG9OvxRf+vIXGtBErDIOru3yKxKOav4juFpUpdQ2RVzJgE/ZohTmnaFK
-	urTNV+nPFw+Firh9c16Ht/KFWQ/AmHBJwbsQ4kNRW301n35XkO5X/ORYBULLRcztAh5SObYUdTW
-	vSqXps44QfDGZ4LN+GBTi5yGgYS8yWhvHNC4xnIXD4/p757RufFc3CqTCtBkqlzKwtH2C3DTePA
-	E9y4fw4YInq4uNUosOu7T+JNggKr8=
-X-Received: by 2002:a05:6402:274c:b0:6b7:f9e0:a5bd with SMTP id
- 4fb4d7f45d1cf-6c16d551ed4mr994556a12.23.1796972730154; Thu, 10 Dec 2026
- 23:05:30 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 99E971F00A17;
+	Fri, 11 Dec 2026 07:05:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796972729;
+	bh=ee79xbTJKgXU4YvTz1S2LPA9XzilalaBVfFAZEelRfs=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=WSYG2vE8pIi8NtwiC0HpO6Csqm8KtWx8Wqctk7mYjM5tWixWg2dB7yzn40kB1+16p
+	 koziHRc0f1DKIMQ7N3xz72AGt6BVyz2/84RV3oLcx97gpCsnnnA49g4oViPvBtP7h/
+	 X+dyLC193ZxlZOQWixaUKAIdjX7CWWGIokRePLP9pDFB9vLMPrG+VlDzF0zl/YXt3u
+	 ZfzX659duIj/XenNPa/vyylI8OjhC4ft8hpeyfBYMbqxFDG+QLXR9n9l9m0hbnuac5
+	 VCyijzUS+tjwPHK6RyWaMhUkTrbZoSSRayzShY0c1kY2bA/L4RIaQY/BGOqTTNoFfx
+	 xY+G8CGxxyVDQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B3E71525E3;
+	Fri, 11 Dec 2026 07:05:21 +0000 (UTC)
+From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
+Date: Fri, 11 Dec 2026 02:04:49 -0500
+Subject: [PATCH v7 03/65] mm: introduce the common-memory node state
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,107 +82,236 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208-ceph-mdsmap-dispatch-stall-v1-1-a21fbcfb12ac@clyso.com> <20261209202317.2821065-1-amarkuze@redhat.com>
-In-Reply-To: <20261209202317.2821065-1-amarkuze@redhat.com>
-From: Xiubo Li <xiubo.li@clyso.com>
-Date: Fri, 11 Dec 2026 08:05:18 +0100
-X-Gm-Features: Aa3M54qi-V6Kuos7PeI9ZoQPWPU6AVvZqVUT1OYkWaG3VdOsHuVHUoP_2kb5Kc4
-Message-ID: <CAOJNxRJYvSzjFY96fiCw=MoYUnU1uHPmXZh5wdvYr0FYKwLreQ@mail.gmail.com>
-Subject: Re: [PATCH] ceph: don't block the monitor dispatch on s_mutex in check_new_map()
-To: Alex Markuze <amarkuze@redhat.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-private-numa-nodes-v7-3-1be29f58c80f@gourry.net>
+References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
+To: Yury Norov <yury.norov@gmail.com>, 
+ Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+ Harry Yoo <harry@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, Gregory Price <gourry@gourry.net>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+ Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Juri Lelli <juri.lelli@redhat.com>, 
+ Vincent Guittot <vincent.guittot@linaro.org>, 
+ Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
+ K Prateek Nayak <kprateek.nayak@amd.com>, Kees Cook <kees@kernel.org>, 
+ Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Kairui Song <kasong@tencent.com>, 
+ Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ David Rientjes <rientjes@google.com>, Len Brown <lenb@kernel.org>, 
+ Pavel Machek <pavel@kernel.org>, Nico Pache <nico.pache@linux.dev>, 
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Kiryl Shutsemau <kas@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
+ Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+ Chris Li <chrisl@kernel.org>, Kemeng Shi <shikemeng@huaweicloud.com>, 
+ Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
+ Waiman Long <longman@redhat.com>, Ridong Chen <ridong.chen@linux.dev>, 
+ Tejun Heo <tj@kernel.org>, 
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+ Dave Chinner <david@fromorbit.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org, 
+ driver-core@lists.linux.dev, damon@lists.linux.dev, 
+ linux-pm@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
+ linux-kselftest@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972715; l=6041;
+ i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
+ bh=ajsO63VrYOt1/B86M9EiwRSYqxX+EUlgXltSDFFhAuY=;
+ b=ovLhdxUamIutXOFpmjhe6ePwgZMkAZh8F1XnXuGWz17IjBoLmmMMjp7H69YEeulQkfb1rbbm6
+ vEvvipUTbmOBFTQBPn75kVZ4KJQIjvN77tpDRQgOJF58abAH1ktAtpC
+X-Developer-Key: i=gourry@gourry.net; a=ed25519;
+ pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
+X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
+ auth_id=1586
+X-Original-From: "Gregory Price (Meta)" <gourry@gourry.net>
+Reply-To: gourry@gourry.net
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 9, 2026 at 20:23, Alex Markuze wrote:
-> Keeping s_mutex out of monitor dispatch makes sense. After
-> check_new_map() closes the old connection, an OPEN reply already in
-> handle_session() can set the session back to OPEN. The worker then
-> skips the reconnect because the session is no longer RESTARTING, even
-> though it has no connection to the new MDS address. Please don't let
-> that stale OPEN cancel the reconnect. Keep the rank-state check that
-> defers reconnect during replay.
+From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-Hi Alex,
+N_MEMORY is overloaded with two meanings:
+  1) a node has memory.
+  2) a node's memory is reachable via ordinary allocation or
+     an arbitrary MM service may use that memory.
 
-Thanks, you're right on all three; I reproduced each of them on a
-test VM.
+Allow N_MEMORY to mean #1, and introduce N_MEMORY_COMMON to mean #2.
 
-v2 no longer uses s_state to decide that a reconnect is owed.
-check_new_map() sets a NEED_RECONNECT bit, under mdsc->mutex, when the
-address changes; only send_mds_reconnect() clears it.  An OPEN still in
-flight from the old connection is ignored while the bit is set, and
-messages the closed connection had already received are dropped (new
-libceph patch 1/4 lets the dispatcher tell).  send_mds_reconnect()
-checks again, for every caller, that the rank is at least up:reconnect,
-so a reconnect is still deferred during replay.
+N_MEMORY_COMMON nodes contain "common memory" capable of being managed
+arbitrarily by the kernel MM based solely on zone membership. Following
+commits convert relevant N_MEMORY users to N_MEMORY_COMMON.
 
-With a test-only delay on that OPEN reply, the client was evicted and
-the mount was dead (0 writes, ls failed); with v2 it reconnects and
-isn't evicted ("sopen2" in the 4/4 commit message).
+Expose the state via `has_common_memory` so userspace can identify
+the memory available to ordinary allocations and common MM services.
 
-> A newer map can also change the rank state while the worker is building
-> the reconnect message. check_new_map() sees RECONNECTING and doesn't
-> queue another reconnect. If encoding then fails, restoring RESTARTING
-> doesn't revisit that map. Please retry for that map change if the
-> session still needs to reconnect, rather than waiting for another one.
+Add has_memory to the docs while we're here.
 
-A failed build now sets the bit again and requeues the work if a map
-came in meanwhile.  A failure with no later map is also retried, by
-delayed_work(), while the rank waits in up:reconnect.  Failing the
-build once, with no later map, used to end in two denied reconnects,
-an eviction and 1150 failed writes; with v2 the retry reconnects 2.7 s
-later and all writes succeed ("rfail0").
+Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
+---
+ Documentation/ABI/stable/sysfs-devices-node | 17 +++++++++++++++++
+ Documentation/mm/physical_memory.rst        |  8 +++++++-
+ drivers/base/node.c                         |  2 ++
+ include/linux/nodemask.h                    |  9 ++++++++-
+ mm/page_alloc.c                             |  3 +++
+ 5 files changed, 37 insertions(+), 2 deletions(-)
 
-> Please also preserve the locking from Praneeth's cap-wakeup fix [1].
-> The worker's ACTIVE path drops s_mutex before wake_up_session_caps(),
-> but its cap iterator requires the caller to hold s_mutex.
+diff --git a/Documentation/ABI/stable/sysfs-devices-node b/Documentation/ABI/stable/sysfs-devices-node
+index 2d0e023f22a7..0a2cf3088233 100644
+--- a/Documentation/ABI/stable/sysfs-devices-node
++++ b/Documentation/ABI/stable/sysfs-devices-node
+@@ -10,6 +10,15 @@ Contact:	Linux Memory Management list <linux-mm@kvack.org>
+ Description:
+ 		Nodes that are online.
+ 
++What:		/sys/devices/system/node/has_memory
++Date:		December 2012
++Contact:	Linux Memory Management list <linux-mm@kvack.org>
++Description:
++		Nodes that have memory.
++
++		This memory may or may not be reachable via standard
++		allocations, see has_common_memory for details.
++
+ What:		/sys/devices/system/node/has_normal_memory
+ Date:		October 2002
+ Contact:	Linux Memory Management list <linux-mm@kvack.org>
+@@ -29,6 +38,14 @@ Description:
+ 		Nodes that have regular or high memory.
+ 		Depends on CONFIG_HIGHMEM.
+ 
++What:		/sys/devices/system/node/has_common_memory
++Date:		November 2026
++Contact:	Linux Memory Management list <linux-mm@kvack.org>
++Description:
++		Nodes whose memory ordinary allocations may use without
++		requesting the node explicitly, and that kernel memory
++		management services manage.
++
+ What:		/sys/devices/system/node/nodeX
+ Date:		October 2002
+ Contact:	Linux Memory Management list <linux-mm@kvack.org>
+diff --git a/Documentation/mm/physical_memory.rst b/Documentation/mm/physical_memory.rst
+index 2e67e8b23a99..86a7d6080535 100644
+--- a/Documentation/mm/physical_memory.rst
++++ b/Documentation/mm/physical_memory.rst
+@@ -168,7 +168,12 @@ nodes with particular properties as defined by ``enum node_states``:
+   The node has regular or high memory. When ``CONFIG_HIGHMEM`` is disabled
+   aliased to ``N_NORMAL_MEMORY``.
+ ``N_MEMORY``
+-  The node has memory(regular, high, movable)
++  The node has online memory (regular, high, movable).  This is a topology and
++  accounting state. Presence in this mask does not mean ordinary allocations
++  can use the node's memory. See ``N_MEMORY_COMMON``.
++``N_MEMORY_COMMON``
++  Ordinary allocations and memory management services may use the node's
++  memory.
+ ``N_CPU``
+   The node has one or more CPUs
+ ``N_GENERIC_INITIATOR``
+@@ -184,6 +189,7 @@ For example, for node 2 with normal memory and CPUs, bit 2 will be set in ::
+   node_states[N_NORMAL_MEMORY]
+   node_states[N_HIGH_MEMORY]
+   node_states[N_MEMORY]
++  node_states[N_MEMORY_COMMON]
+   node_states[N_CPU]
+ 
+ For various operations possible with nodemasks please refer to
+diff --git a/drivers/base/node.c b/drivers/base/node.c
+index dcdc8626627a..cc6696d1390f 100644
+--- a/drivers/base/node.c
++++ b/drivers/base/node.c
+@@ -965,6 +965,7 @@ static struct node_attr node_state_attr[] = {
+ 	[N_HIGH_MEMORY] = _NODE_ATTR(has_high_memory, N_HIGH_MEMORY),
+ #endif
+ 	[N_MEMORY] = _NODE_ATTR(has_memory, N_MEMORY),
++	[N_MEMORY_COMMON] = _NODE_ATTR(has_common_memory, N_MEMORY_COMMON),
+ 	[N_CPU] = _NODE_ATTR(has_cpu, N_CPU),
+ 	[N_GENERIC_INITIATOR] = _NODE_ATTR(has_generic_initiator,
+ 					   N_GENERIC_INITIATOR),
+@@ -978,6 +979,7 @@ static struct attribute *node_state_attrs[] = {
+ 	&node_state_attr[N_HIGH_MEMORY].attr.attr,
+ #endif
+ 	&node_state_attr[N_MEMORY].attr.attr,
++	&node_state_attr[N_MEMORY_COMMON].attr.attr,
+ 	&node_state_attr[N_CPU].attr.attr,
+ 	&node_state_attr[N_GENERIC_INITIATOR].attr.attr,
+ 	NULL
+diff --git a/include/linux/nodemask.h b/include/linux/nodemask.h
+index 90bdcffa42ea..c3b984105bd1 100644
+--- a/include/linux/nodemask.h
++++ b/include/linux/nodemask.h
+@@ -398,7 +398,14 @@ enum node_states {
+ #else
+ 	N_HIGH_MEMORY = N_NORMAL_MEMORY,
+ #endif
+-	N_MEMORY,		/* The node has memory(regular, high, movable) */
++	/*
++	 * N_MEMORY indicates online memory exists on the node - it is used
++	 * to manage per-node meta-data and topology decisions.
++	 * N_MEMORY_COMMON indicates whether the node can satisfy arbitrary
++	 * allocations and whether a service should manage that node's folios.
++	 */
++	N_MEMORY,		/* the node has memory */
++	N_MEMORY_COMMON,	/* common pool (fallback zonelist) */
+ 	N_CPU,		/* The node has one or more cpus */
+ 	N_GENERIC_INITIATOR,	/* The node has one or more Generic Initiators */
+ 	NR_NODE_STATES
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 88d507f93b1a..ddb04b72a160 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -203,6 +203,7 @@ nodemask_t node_states[NR_NODE_STATES] __read_mostly = {
+ 	[N_HIGH_MEMORY] = { { [0] = 1UL } },
+ #endif
+ 	[N_MEMORY] = { { [0] = 1UL } },
++	[N_MEMORY_COMMON] = { { [0] = 1UL } },
+ 	[N_CPU] = { { [0] = 1UL } },
+ #endif	/* NUMA */
+ };
+@@ -211,10 +212,12 @@ EXPORT_SYMBOL(node_states);
+ void __meminit node_set_memory_state(int nid)
+ {
+ 	node_set_state(nid, N_MEMORY);
++	node_set_state(nid, N_MEMORY_COMMON);
+ }
+ 
+ void __meminit node_clear_memory_state(int nid)
+ {
++	node_clear_state(nid, N_MEMORY_COMMON);
+ 	node_clear_state(nid, N_MEMORY);
+ }
+ 
 
-Fixed: the work calls wake_up_session_caps() with s_mutex held, as
-check_new_map() does after [1].  All tests ran on a KASAN + lockdep
-kernel, with a lockdep_assert_held(&session->s_mutex) added to the cap
-iterator for the test: it fires on v1 from ceph_session_recover_work(),
-and never on v2.
+-- 
+2.56.1
 
-The deeper review this prompted found more problems that also come
-from deferring the work: the stopped rank cleanup, cap export to a
-target in up:reconnect, a REJECT racing with a reconnect, and teardown
-at umount.  v2 fixes them and splits out two older bugs found on the
-way:
 
-  1/4 libceph: let a dispatcher tell whether its connection was closed since
-  2/4 ceph: don't read the mdsmap without mdsc->mutex on an MDS peer reset
-  3/4 ceph: don't bounce an async request back once it was submitted
-  4/4 ceph: don't block the monitor dispatch on s_mutex in check_new_map()
-
-v2 follows.
-
-Thanks,
-Xiubo
-
-On Wed, 9 Dec 2026 at 21:23, Alex Markuze <amarkuze@redhat.com> wrote:
->
-> Hi Xiubo,
->
-> Keeping s_mutex out of monitor dispatch makes sense. After
-> check_new_map() closes the old connection, an OPEN reply already in
-> handle_session() can set the session back to OPEN. The worker then
-> skips the reconnect because the session is no longer RESTARTING, even
-> though it has no connection to the new MDS address. Please don't let
-> that stale OPEN cancel the reconnect. Keep the rank-state check that
-> defers reconnect during replay.
->
-> A newer map can also change the rank state while the worker is building
-> the reconnect message. check_new_map() sees RECONNECTING and doesn't
-> queue another reconnect. If encoding then fails, restoring RESTARTING
-> doesn't revisit that map. Please retry for that map change if the
-> session still needs to reconnect, rather than waiting for another one.
->
-> Please also preserve the locking from Praneeth's cap-wakeup fix [1].
-> The worker's ACTIVE path drops s_mutex before wake_up_session_caps(),
-> but its cap iterator requires the caller to hold s_mutex.
->
-> Thanks,
-> Alex
->
-> [1] https://lore.kernel.org/r/20261204184500.1685696-1-praneethb2002@gmail.com
