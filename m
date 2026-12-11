@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797026227;
-	b=5sK1UaDfVQ65N5gNQf76EFZJE2zuuAHcVvv/pDFYHeiL3ghE3awWwLpGYmMJ0/jCgo1G
-	 ru6Vb8ZqXOiFF5uoBIH0+YG5drb0IzVjpPnnptr4C91t7LiRgv6p5GaCPvQMNRDW97oQx
-	 WwzXOdqUoxURUt05OJBXzpn1NSS+cCglmup0Jlk14Wqy32IPN7o7YoNuAikcleWN3vjCL
-	 GDFhkupjRMG5KGpTFYe5QDL9Z0gv37yu8oGzjH5YF56RfsASno7cEIXurxvJcL/SkYstY
-	 7yRjXrfUyWrPrINC7XfS29PGKnH3MA/HFiutyLDUc1UiW5oSCo/vtqURKIF1k6Vq4gw==
+	t=1797026234;
+	b=MgF06Itjq0MYhPE5/Xc0n9JLbnf8tGZgqybAu+pdy0MLesr7WUBH+PKq2S6fHR0skbta
+	 96bqOXs6JW6x5TEvkQSx/MBwapozwbilJ38NKKhjIOsGXJer5yQ95WF92C+vgvPsgXFHG
+	 CPnyO2hBW3R7TswCiGcHbOvmgO++EjIN8JDu/HUs1yzvmvokDrP57cHgmOGMF4lk+DFNg
+	 rv5Gk0N1PESPhtEdo1eXMZvhc3tTo6wEXxKQyZKELkGsXEI/DlRbLivGkU+wPUHA47w/W
+	 B5lViOtpWqNRtzDeO82IkwTlTnR2ZA56H4nFigvgz6rcOuuVLTq/uk2kKZVjGlxv62A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797026227;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=XJyXaUPO53eoTTZ5e39NTExoScaWTK/g1IpbUsqX2Yg=;
-	b=fIlb88kVEANNZd0w4X9UgF8pyKyeghoU/lpVY9akaOl6qdJqzp89HSEy28N6cfyncVje
-	 K6HjgsYsERaA5JneOTDUU8JsikeIAdX7Tzykax/PEELHrVyIcM0cmoKHbb1+6BHjFSi+k
-	 FkKCaQlEj5fjiJ6hf4DsD78dv7gV/tmQHjNrT0HsTrBKgj+g6yknx2XLDu5Z4GVPWZtu3
-	 O/E9IQ4NI25bAMCdRyJBRMjeIM8A7wHCwEzHup/cctNhImWv6y6xyHFWVEoVz1hPUuxYh
-	 PfGjfapE3EthEUhoH7ul3LX4kPYTwTCAt3siZD/veigZnXjtZoWPNbx8egHC9mIs1Wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797026234;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=3AZ1xQGUIuYNqrZv1x5nbrjMUAhFGeEDkRjcz0f5DmM=;
+	b=rYXuz9NF10S+j7sl6yH0oZOCN0m7+Qphv1YcanGwanfFurH7RhMQRLxC+nU+dF17N4k5
+	 91wRPnoMFXwZBdus9vgolTl5/KZtcihfoVGDtZR/gvRzrdTKefhjv9zXEHv46J1N2eYpq
+	 LEzLdHUCfsfSexnFd1l1ebrnvjiZztEcHAS+FAT7w1wD37J+PWVRCNjzs5BMFCCUNZry/
+	 33W9J/sYAipJMpnaW4XB3eM8VgV6rnCHtwZQxabJhIwvKQlNNms9Q9v719jBDSo90nTL3
+	 Isi4h8S8N9+xeKl7yP1PJJLI9kZQUBdHwQHurn5RtfP6FK64hZMg5AflCznIkq1ZwUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f4vjAb5i;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=daPV6vmg;
+	arc=none smtp.remote-ip=209.85.214.198
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A445606A31A;
-	Fri, 11 Dec 2026 21:57:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A445606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC3AD606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 21:57:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC3AD606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f4vjAb5i
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=daPV6vmg
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f1426c0ee8so21426065ad.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:57:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797026226; x=1828562226;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=XJyXaUPO53eoTTZ5e39NTExoScaWTK/g1IpbUsqX2Yg=;
-  b=f4vjAb5ilixntxfJojOkTpfGUo+7jFvN/iyCYjgC7M11BRF0WFx6RNeZ
-   ike6HWsuEYGoqa3nk/aTcv8WPvnA5kOB8SPjkGX7KXnh+bgQNHdIkixhV
-   Tf9SsTQfLhTUBmCviJb92+olX9Z6RhuVi1cbAIyy5OMWXlNKskctaTXuc
-   WlmYUFlPMhz6CMgLJG77kRNUReA39M+yEdjoVlMmf+BOl/A3BqRggvJra
-   2h9BcDugVuuWMdOFdzWLAEYRvU4E739YfRXykBghLD3N1mh7k5FYXq46J
-   T35MVHBOlcdbQQl8nSiynfWyBfZoKScjdmonPoBJC5Vk4sMNX7Kv40GwZ
-   Q==;
-X-CSE-ConnectionGUID: hegJ+EVpT+S68vJlrDsOzA==
-X-CSE-MsgGUID: Rxg4bWLSSLCRY9thwIoiaQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6062010"
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="6062010"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:57:06 -0800
-X-CSE-ConnectionGUID: etvL2/rYTNqheS8eX9jcZQ==
-X-CSE-MsgGUID: oeJWdaKzToy6/Dg/SD8Cwg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="15982077"
-Received: from spandruv-desk.jf.intel.com ([10.54.55.20])
-  by orviesa007.jf.intel.com with ESMTP; 11 Dec 2026 13:57:06 -0800
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-To: lsanche@lyndeno.ca,
-	hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Subject: [PATCH] platform/x86: dell-pc: Add hidden choices for missing thermal modes
-Date: Fri, 11 Dec 2026 13:56:53 -0800
-Message-ID: <20261211215653.1341689-1-srinivas.pandruvada@linux.intel.com>
-X-Mailer: git-send-email 2.55.0
+        d=google.com; s=20260707; t=1797026233; x=1797631033; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3AZ1xQGUIuYNqrZv1x5nbrjMUAhFGeEDkRjcz0f5DmM=;
+        b=daPV6vmggucr9yKBdozN4h+vmxP7yXSPMBXQ4WSZH49aGcbjNYzUoaiGknD7ht4n97
+         WxbAD7htvqCeysxdlEzFrPA7OQNjwNrJpwq1yEncjeUmHY/zVQDOB0ck1YD0TOg+5UKW
+         kDJzNGbTyzJhYs5eqy5Ei2NC4lyXrltjgK8+j900/sIPPDHLG0V9koLqvDbl75f9vLaN
+         nBaarEHd+0yoxTseo7W8pY1ySHW5H4xL9lqYxqN1zl9Lwxf4g5rE73/dVTt8JWgbGmuH
+         FVjg8erLGP3DtvmD5yUgP/38II3/3J9FWF2vSkCaDKda8YdUwhIks6QvQQR7RyLHVwlj
+         f8Cg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797026233; x=1797631033;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3AZ1xQGUIuYNqrZv1x5nbrjMUAhFGeEDkRjcz0f5DmM=;
+        b=KtyrJ72f4y0lqT45xtSBy2pjWGIvLWDu6VG4ZT0xj1nwLKSwKYNf9zKOyVqFwo/dcE
+         f7EvBEtQHO3WC0a1HgAwVD9Y30jhDANdIuN4XvB8hwJAhLbTqA1rm4Euuw7KkSuBHNu+
+         2vuxfuDZHrZpCejFDsEav2mARXo30yovpUY/kD5SgCHXjTewlCBMF6OEvh8LiGVSKDT7
+         STxd18+BPrbNqePnpp1ua3FgnkU/eGIPZ0lbPF21PVgkHUgDPgrbN5+zkgqr2zoxO3WN
+         nIZVH70YHxjNResK23jjUpx4JCRhibVCcfejn3NC/m56cFCB4gublgiQm/bVvGImQdgw
+         O8Eg==
+X-Forwarded-Encrypted: i=1; AL+hErFQCsd6t8IHYFOLywLPboGPJQHLtFUAtGrXfAthEdYZFPP4BmRHXtYP0TpQ7vnhYPOLw5SpH0sigAiOVyg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEpDqJUSE5yijR4APi6JF2CXfj4Jw+eFFAIndBGZ5HqPYQH8/Jr
+	fVz26kxUbBZmXYPM++FxQHIHa1slko4g6i9gNqLUhtiCrZIPumCCRJWYq2jAhwNtHmcHi2mithn
+	2zKGM6UyOF+73QX2dqiDjuQdAIgnX4w6R9A==
+X-Received: from plky2.prod.google.com ([2002:a17:902:7002:b0:2f0:56:63ba])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:903:f8d:b0:2f1:950d:f7de with SMTP id d9443c01a7336-2f47b58ad0fmr38751555ad.3.1797026232990;
+ Fri, 11 Dec 2026 13:57:12 -0800 (PST)
+Date: Fri, 11 Dec 2026 21:57:12 +0000
+In-Reply-To: <20261209235848.2707-1-ilpo.jarvinen@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,163 +79,44 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261209235848.2707-1-ilpo.jarvinen@linux.intel.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261211215712.255089-1-rathodpriyank@google.com>
+Subject: Re: [PATCH 1/1] PCI: Restore resource when firmware address is
+ outside bridge windows
+From: Priyank Rathod <rathodpriyank@google.com>
+To: "=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, "Maciej W. Rozycki" <macro@orcam.me.uk>, Yang Siyuan <hsyysy@163.com>, 
+	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-The USTT firmware interface on some Dell systems supports only a subset
-of thermal modes, for example only quiet and balanced. When dell-pc is
-registered alongside another platform profile handler, such as the
-Intel SoC power slider (low-power, balanced and performance), the legacy
-platform_profile_choices only lists the choices common to all handlers.
-In this example that is just "balanced", so power-profiles-daemon can't
-switch to power-saver or performance.
+On Thu, 10 Dec 2026 01:58:47 +0200, Ilpo J=C3=A4rvinen wrote:
+> pci_revert_fw_address() moves the resource to the firmware address and
+> clears IORESOURCE_UNSET before looking for a parent resource. When the
+> device is behind a bridge and no bridge window contains the firmware
+> address, it returns -ENXIO and leaves the resource at the firmware
+> address without IORESOURCE_UNSET, although nothing was assigned. Only
+> the conflict path restores the resource.
+>
+> Restore the original range and IORESOURCE_UNSET on both failure paths.
+>
+> Fixes: 0e3281839742 ("PCI: Sanitise firmware BAR assignments behind a PCI=
+-PCI bridge")
 
-Commit 44e94fece517 ("platform/x86/amd: pmf: Add 'quiet' to hidden
-choices") solved the same problem for amd-pmf with asus-wmi by adding a
-hidden choice. Do the same for dell-pc, mapping each hidden choice to
-the closest supported USTT mode:
+Hi Ilpo,
 
- - low-power is handled as quiet, if quiet is supported
- - balanced is handled as performance, if balanced is not supported but
-   performance is
- - performance is handled as balanced, if performance is not supported
-   but balanced is
+Thanks for catching this.  Leaving IORESOURCE_UNSET cleared on the -ENXIO
+path would otherwise propagate the unreachable firmware range into
+fail_head and subsequent assignment retries.
 
-Hidden choices are not listed in the dell-pc choices attribute, so the
-firmware-supported modes are still the only advertised choices.
+I traced pci_revert_fw_address() against its caller in
+pci_assign_resource() (where IORESOURCE_UNSET is set up front) and the
+retry/failure paths in setup-bus.c, and verified that it compiles cleanly
+with W=3D1 C=3D2 on drivers/pci/setup-res.c and merges onto pci/resource.
 
-When a hidden choice is set, remember it and report it from
-profile_get while the firmware remains in the mapped mode. Otherwise
-the legacy platform_profile would read back "custom", because the
-handlers report different profiles.
+Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
 
-Tested on a system whose firmware supports only quiet and balanced,
-with the Intel SoC power slider. With this change,
-platform_profile_choices lists "low-power balanced performance" and
-power-profiles-daemon can switch between all three profiles.
-
-Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
----
- drivers/platform/x86/dell/dell-pc.c | 80 +++++++++++++++++++++++++++++
- 1 file changed, 80 insertions(+)
-
-diff --git a/drivers/platform/x86/dell/dell-pc.c b/drivers/platform/x86/dell/dell-pc.c
-index becdd9aaef29..ffa6127b2282 100644
---- a/drivers/platform/x86/dell/dell-pc.c
-+++ b/drivers/platform/x86/dell/dell-pc.c
-@@ -27,6 +27,13 @@
- static struct faux_device *dell_pc_fdev;
- static int supported_modes;
- 
-+/*
-+ * Profile last requested through a hidden choice, or PLATFORM_PROFILE_LAST
-+ * if the last request was for a choice the firmware supports directly.
-+ * Protected by the platform_profile core's profile_lock.
-+ */
-+static enum platform_profile_option hidden_profile = PLATFORM_PROFILE_LAST;
-+
- static const struct dmi_system_id dell_device_table[] __initconst = {
- 	{
- 		.ident = "Dell Inc.",
-@@ -180,9 +187,58 @@ static int thermal_set_mode(enum thermal_mode_bits state)
- 	return dell_send_request(&buffer, CLASS_INFO, SELECT_THERMAL_MANAGEMENT);
- }
- 
-+/*
-+ * Map a hidden choice to the USTT mode that implements it, so that this
-+ * driver can follow the other platform profile handlers (e.g. the SoC power
-+ * slider) when the firmware lacks a matching mode:
-+ *  - balanced is handled as performance if the firmware lacks balanced
-+ *  - performance is handled as balanced if the firmware lacks performance
-+ *  - low-power is handled as quiet
-+ */
-+static int thermal_hidden_profile_to_mode(enum platform_profile_option profile)
-+{
-+	switch (profile) {
-+	case PLATFORM_PROFILE_BALANCED:
-+		return DELL_PERFORMANCE;
-+	case PLATFORM_PROFILE_PERFORMANCE:
-+		return DELL_BALANCED;
-+	case PLATFORM_PROFILE_LOW_POWER:
-+		return DELL_QUIET;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+}
-+
-+static bool thermal_profile_is_hidden(enum platform_profile_option profile)
-+{
-+	switch (profile) {
-+	case PLATFORM_PROFILE_BALANCED:
-+		return !(supported_modes & DELL_BALANCED) &&
-+		       (supported_modes & DELL_PERFORMANCE);
-+	case PLATFORM_PROFILE_PERFORMANCE:
-+		return !(supported_modes & DELL_PERFORMANCE) &&
-+		       (supported_modes & DELL_BALANCED);
-+	case PLATFORM_PROFILE_LOW_POWER:
-+		return supported_modes & DELL_QUIET;
-+	default:
-+		return false;
-+	}
-+}
-+
- static int thermal_platform_profile_set(struct device *dev,
- 					enum platform_profile_option profile)
- {
-+	int ret;
-+
-+	if (thermal_profile_is_hidden(profile)) {
-+		ret = thermal_set_mode(thermal_hidden_profile_to_mode(profile));
-+		if (!ret)
-+			hidden_profile = profile;
-+		return ret;
-+	}
-+
-+	hidden_profile = PLATFORM_PROFILE_LAST;
-+
- 	switch (profile) {
- 	case PLATFORM_PROFILE_BALANCED:
- 		return thermal_set_mode(DELL_BALANCED);
-@@ -206,6 +262,16 @@ static int thermal_platform_profile_get(struct device *dev,
- 	if (ret < 0)
- 		return ret;
- 
-+	/*
-+	 * Report the hidden choice that was requested as long as the firmware
-+	 * is still in the mode it was mapped to.
-+	 */
-+	if (hidden_profile != PLATFORM_PROFILE_LAST &&
-+	    thermal_hidden_profile_to_mode(hidden_profile) == ret) {
-+		*profile = hidden_profile;
-+		return 0;
-+	}
-+
- 	switch (ret) {
- 	case DELL_BALANCED:
- 		*profile = PLATFORM_PROFILE_BALANCED;
-@@ -249,8 +315,22 @@ static int thermal_platform_profile_probe(void *drvdata, unsigned long *choices)
- 	return 0;
- }
- 
-+static int thermal_platform_profile_hidden_choices(void *drvdata,
-+						   unsigned long *choices)
-+{
-+	if (thermal_profile_is_hidden(PLATFORM_PROFILE_LOW_POWER))
-+		__set_bit(PLATFORM_PROFILE_LOW_POWER, choices);
-+	if (thermal_profile_is_hidden(PLATFORM_PROFILE_BALANCED))
-+		__set_bit(PLATFORM_PROFILE_BALANCED, choices);
-+	if (thermal_profile_is_hidden(PLATFORM_PROFILE_PERFORMANCE))
-+		__set_bit(PLATFORM_PROFILE_PERFORMANCE, choices);
-+
-+	return 0;
-+}
-+
- static const struct platform_profile_ops dell_pc_platform_profile_ops = {
- 	.probe = thermal_platform_profile_probe,
-+	.hidden_choices = thermal_platform_profile_hidden_choices,
- 	.profile_get = thermal_platform_profile_get,
- 	.profile_set = thermal_platform_profile_set,
- };
--- 
-2.56.0
-
+Best regards,
+Priyank
