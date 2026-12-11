@@ -1,92 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796993542;
-	b=dojr/s/TELBrsZVdzBa3hw+fFRb4VsLsOI76FgWImR3yVQYXVMsDA2z8S/Xp57KkZOLA
-	 5ieLJbkHaTjoiN+9Xihgp/b2BX5Y3z05+sxVnmtrMDbmIZX/vQ6Agbk9g4S4HK5IbjKP4
-	 dQ3kKTi+/Q1T7Qpobc81Lis4BveCFaxN6A8GMLxJ4LeoLw/hxVzehwO8dpTFMMlGkVHQh
-	 cmJzuoBu57CrCf3nmN0A/Boj5fBhdlj1spf0Gb1bccp8ZJZET+OAFhPF6IPbOv4gNpZ03
-	 JsnKUT+i66jNSCm6WE1yVTcA+SI5vBH3MmY0sUFVSzVDsyQZVmIcinCPGj7h6xqgtdg==
+	t=1796993547;
+	b=eCnGpJ5MK2p7b89XAjzi0Zfx96pjPMSABmLaNPPJ3HObei1nocq4Anr6xkRAnGt/Xjch
+	 rXJXhZFrguz8Bk8JbnrkBV1jz+VD7VjiV/TT0d92o9y9TITAs8aRdgHjkP0oAkJwEDVHa
+	 kfR1OmwYTMet1bOQ3XXM3MQZyFr4xRAEhSh/jojqCmPQIbhOx4mwE1JNG+j2CAHbNh47Y
+	 nSRcus1eDvmVM4sWOqUIHA72W2q4r3Qg36kBzGwnoSJ+vA/fdx8v3ob11IiHKmBkdgEkJ
+	 IxiZ0qLPb0UafEbBtjshg9L5kk7+FNG8RcjtomMj8zGpJ5aP29uQy5JHvrflveW/o8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796993542;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796993547;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=1yORcxPEeeo3GASqFmIGY/LW/CWCsDpOuNj6N2ZqI6g=;
-	b=Rr/Ep81TZXm4VsDgJFB+hrY+tEQ4LVliU0TuoZ7fBklq3NcSFk78c27bJg4JaKvgYeTP
-	 ypNBf84vZG60CZYtM68jC2rB6k3gYMeFDqGuiQ5/t+O8rUfaHf+wzojyZB3oG0AmNAxo/
-	 mD7OoJYMn6u2E3Qc2BuMZGxtG1oEwuo52L7NrjOsVkiKvg1gW7a6nElVOoP2yjDRKtcYF
-	 raexjSDIZkHDm7YxkWGfuosPAwZO1cFvynDpcQUXtMwHxvxE+z/aa//aVRBiROz8Nmp9w
-	 mWJkTEu7DyDeuPTp1dQa+GjbT+evgU9fkhWJksT40c2BZ39ycdalyjj8uIa1K5/bEOA==
+	bh=6ZSelyW/QrGgWCP656XkJkY9ZZTQdwxMriylLASoqYY=;
+	b=tbLdYt/o0o6etaNydqAqTbLzQ0gORiCIMg0OIMTZtTv+b5ll6gUbzYdbmmW03TJm9ajC
+	 q0gh8ETzuOdO9oMN2EMoA2lQAz1jjo9phlphBfQZPF8unUS54jWzFxXz1RfV4s0ULTdKx
+	 SCHXy0gTcRR3zOC9AblC+TUBQYuJ0nEYRdE07IVvoLKJMt6ZVsSZr1TLIFGfVYbYCJqeI
+	 SdD7syQx8qqYvQJoIvRFN6UAbl6pQfrjnOL7EL1qdkL2CT1jxM6FajGPeBCVl6yIsv+YF
+	 qy+5H79XqLcMkLZi8mT5+3qFcTKQReU0ZPsdRVRDvcAQTBRZuJCiSUQST37rpeyJHfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KY3hzBge;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nln8OgU+;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49EBD606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:52:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49EBD606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DC97606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:52:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DC97606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KY3hzBge
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38692f62b22so729917eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:52:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nln8OgU+
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3282db206d3so1701769eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:52:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796993541; x=1797598341; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796993546; x=1797598346; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1yORcxPEeeo3GASqFmIGY/LW/CWCsDpOuNj6N2ZqI6g=;
-        b=KY3hzBgenqF7P/IGR939U9h6lA+MkS4mIcSocp+A+cMuB5ve+Jx5A6Z8Mr0/mZilNZ
-         43JhQBhdyFxdQak1ROaR3ivltKdyJXlgp+LuVxp6j9YqEd472Zl4yHhLsDbwTWQyupLD
-         ZHm39SqKRcIVHYPukRepGJsk7rBSjHEctKBSSZdkIHi77hjmKdzn+NyAa3AH00S+iExv
-         eq5pKfqX2R+hXTQyr+lscxqH0WAE9mtHQgtUMGB/kGQApj6qWWytp+zl/KY+t8nCPTF/
-         /uBYC9sfR4mKD3OnWGZEUKmA32GWPErjQ/5pPULoa6ARyZkUJ1aeu4cHDySgcQ/FqbQa
-         rB2Q==
+        bh=6ZSelyW/QrGgWCP656XkJkY9ZZTQdwxMriylLASoqYY=;
+        b=Nln8OgU+A04oFQVKpXP4qlqClrWtxO2M/EDFWxxKFaLIwNUWH+9uDsf+mTgeQrC8Cr
+         ac720NncE0visQuIzS6meRhZe9sgN1nPB3B11iF8p9bjC5tXgxfBmw63LGvyyQvYdRUQ
+         FRQNBDTnNs5Z+KXacdrBfRtCjWy+F8HCIU+F2Yeu68H2YR8YzEHR2ho4ieHoLLvRxIHQ
+         4hnE+HwpKlUusQpOlacvWZXBILNZAVlPNNgJ0ua36v72cLNLbdDAuAOAiVLtTJnhyIea
+         Cg7aLM3YaWkGKoOSXpTuNhXZ2Pw6kjPEZa6/3snIBfugX0M3lTHW3IatyYUGku3Q+sqJ
+         JpUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796993541; x=1797598341;
+        d=1e100.net; s=20260707; t=1796993546; x=1797598346;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1yORcxPEeeo3GASqFmIGY/LW/CWCsDpOuNj6N2ZqI6g=;
-        b=o1yN7e66VZR6uMZUo1Mpxs1XrdXXrwHjxxxY71wVdE5LGa21lXewpMdNy0ICNUmKXI
-         nIWw5BNJ0soFJRQukZhCPlqlwIOhxZSTTMtPYZxeSvP/voxpP89fJQFScVOwYSsxY6jE
-         om7ksQU12h6HEyqd3p9dCkqHHq2doZHtaPYYGmfkxnW89m2GaQFQMmfSq6gYko7l5kug
-         2BpIwxsS1Xw+i3aAYnQwJsphgHr5JbbI+YKHEBH9S+QGekuwirEjhDZW5/hPjk2nMYT1
-         9fsAhjm+jIRlBTEjrEaCXm8KIZ4Rq8HDBuUiUh+ybLCaB/2yv8EmguoCC8m6C+JOajAG
-         5quw==
-X-Forwarded-Encrypted: i=1; AL+hErE0H26fbRUGMynJYXIcczaOKfyC7AS0DfJNDVjSlL5HniqUaxztREuLYow0dQPQdqBL0YO6iDy1qp934Gg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFjhg8Wup+nKaB6+f0dVR8sCl5niALHokSBGd+HsKzXTyJvRWjb
-	jkd4Nsfwe7cjXz9mwOjkIPlsHkszzYm3LhCmNZHIhTbm0s0+hsWqRf3a47zi5L0/L+U=
-X-Gm-Gg: AZFdTZc2OAzeqYZMGqGDr3Rz2ZaxtYO+pQvgBI7twpEw2nhBn+U+VDilwQMo+IyfmOB
-	B09/oygGPfz/U2BjNTfhmRMwN0DUFv9XlZ0b6yDLEhjWEOCc/GtJUojM+p+3z1H1ScUUZTDSZkw
-	kBdEKJmVx9q9OUtaKVPQOSpBMhOUwZZ/lM8AObpjD4lIEW2t2e6+G5UqywsUMzwgmKonDmUZ3Es
-	W4T/rTzATPI9nYJMdPkNlTwvNI8sSwUM2MnF5oZGde1vICWB99VjJntifIwCH4O90WPD6o1anlu
-	iLr1hIBRWjMo+TIh3Vu8pfxdxlhiWCAR3Ed5cJr5ame4cKIASDGEusibfArw1yEJOhdV1I43xAa
-	BCSxLzh14GyMF7nCTWaTXA2/odcxuAPIdzn/aL4tEd3xMM/PkrOSnDOpDuhWLCyhKVeQQMqr8Qf
-	miUW1hV0I89+o0VPucJoeCiHktLI9b7LrQoevySSlI6P6SPXBMfPRdVMEdzkCOImyK3HCJlW63h
-	Ad9o6/zqFJL8Z0ZC7S7cdGs+VDHVqNUZxoFIDJnShkohvi+Dc8NW4PSalSwzIfC8Y4baK3/yz+u
-	XMs3IOErDmxaajs9P2nyyptEdmZmeiH6s2wlrvFlf/XmKZZVyp9OkvTUSmWP1zKoXRpdQC33atB
-	U4iW0jUgMs1XEsGaoCh5JV94=
-X-Received: by 2002:a05:7300:6115:b0:387:55b4:75f8 with SMTP id 5a478bee46e88-389e36acbb6mr2625632eec.39.1796993541383;
-        Fri, 11 Dec 2026 04:52:21 -0800 (PST)
+        bh=6ZSelyW/QrGgWCP656XkJkY9ZZTQdwxMriylLASoqYY=;
+        b=uyIXMEVT3m17N1NcffsVnyanale9NL393dfhW3Ds19STVgad/sw8q7rhE4oji43VOM
+         ElM3nMiOLFrlzjMeWFbX8Ly7GY80cr18T369kjbSa+SYYKumG5J8eQTSviMHC560hfyC
+         hm3m6jypzzr+jkeENBH2cg/1Rdsu1hcLi1WXtgYAuE3u7qMnPLOPn7zgjT05tNH6aSJj
+         YTc9x7L6ujMkgMQsvJnyDW8k5YyG7E5ARY4vN3YbEOXyTvcNDRkYrORwl8tBmt+Yz/Wi
+         QE+qLew0o5BsmxmX55UkDekitoFala7A8ILuRVfpnVOF8oD6NYjTmoyf8H1Uhnkg4J4j
+         r+0g==
+X-Forwarded-Encrypted: i=1; AL+hErHKq5sj4dV3Tzq1SuNnu9tT2aG6I/+92FPhRlHuwRH9182iug1p5RTbpjvCOBm9MjMr53cz/QSivmGpDho=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFqNTpuWCJ+9kGwGFF3OGLqX7tiRJESusUFMi6h8x9G/Z2kSauT
+	BnUR1MqkEmIQmp/IegGs6QLo8Sfw24sGuzMVZrftNL2u11a37BlFLW06
+X-Gm-Gg: AZFdTZfGwXYyHtCVrXrTp6JCFFZyANIc7klbsYe5+87/Gz3/pw/q3F8C6ra9tVxU9Ww
+	XQY25SNSzeKJ2Q9LU+lXF8tBx9nRwc7pqtABdG4A3g6NQ+9dDArxhQ75vlv2oUgR5L/YnOujZH/
+	05dO3fs4LRNoEzUctaACc17Mn+Suf8lkzEDeCOg2POEYDCYEqPBLbvvCsPNUMboLsDDs4GqRnuv
+	yIzjSZSGOGSw5kvDSzAjhKf/b9V5qVJsYOI7iqvzxyEiaknWXB3ee3kt4cCLOBKWmVSJcuEuVBk
+	btSYB5bsKO5t0S80xdhbGSRZkGYQR0BDeTL1Ex6wQ3DRaX3kRT3LdV2U1YI9SAV3c9j8Ug62y9A
+	VLMfuv7JC1zS0Cr8X4MjMMI3PDMpfN0P0b+WlUbMIIggUOKYwOB/KTNeY3w1Hqz7RUB/RnGbUZ1
+	pdtAniNPcNpYj/xonizMggcW+D07AQ83b7eMUoh+UlTXZ07lr7/nyt+2pMRQxv6c9dxYPQuX34+
+	o4Ky1P5FdLztLT+dkGKtP7nHQqywVhqY+2PD0qin6Bo+bi9m79IDw/BLy5zO6hN7Q8UAf0XPfzB
+	Rubw0jQ0OP1cIVRBlTKiwvY49wS2Q6XUbwj1AT5qsHW3/F29bPvKklm1JsTky13Y5TfgpmxpCXW
+	6Wz9I+Zv+EjyzQnjl/gjlqvE=
+X-Received: by 2002:a05:7301:580b:b0:387:4c2a:ecf4 with SMTP id 5a478bee46e88-389e368c136mr2724362eec.41.1796993545411;
+        Fri, 11 Dec 2026 04:52:25 -0800 (PST)
 Received: from localhost.localdomain ([2804:7f0:b101:e75a:68b3:965b:6ae8:f2fd])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e7460b94sm8621562eec.3.2026.12.11.04.52.19
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e77f760asm5460095eec.29.2026.12.11.04.52.23
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 04:52:21 -0800 (PST)
+        Fri, 11 Dec 2026 04:52:24 -0800 (PST)
 From: Joas Antonio dos Santos <joasantonio108@gmail.com>
-To: tiwai@suse.com,
-	perex@perex.cz
-Cc: Joas Antonio dos Santos <joasantonio108@gmail.com>,
-	linux-sound@vger.kernel.org,
+To: linux-wireless@vger.kernel.org
+Cc: jjohnson@kernel.org,
+	Joas Antonio dos Santos <joasantonio108@gmail.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] ALSA: hda: hdmi: Protect channel-map put against runtime detach
-Date: Fri, 11 Dec 2026 09:52:17 -0300
-Message-Id: <20261211125217.14049-1-joasantonio108@gmail.com>
+Subject: [PATCH] wifi: wil6210: validate TID from extended CID/TID events
+Date: Fri, 11 Dec 2026 09:52:21 -0300
+Message-Id: <20261211125221.14077-1-joasantonio108@gmail.com>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -99,77 +98,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-hdmi_chmap_ctl_put() checks substream->runtime and then reloads it to
-read the stream state.  Final PCM close clears and frees the runtime
-under pcm->open_mutex, while the control callback holds only
-controls_rwsem:
+Since firmware with more than 8 stations is supported, ADDBA request and
+DELBA events may carry the CID and TID in separate u8 fields
+(CIDXTID_EXTENDED_CID_TID) instead of the packed 4+4 bit cidxtid. The CID
+is checked against max_assoc_sta, but the TID is used as is to index
+sta->tid_rx[WIL_STA_TID_NUM]:
 
-  Control PUT                         Final PCM close
-  -----------                         ---------------
-  snd_ctl_elem_write()
-    down_read(controls_rwsem)
-    hdmi_chmap_ctl_put()
-      check substream->runtime
-                                      lock(pcm->open_mutex)
-                                      snd_pcm_release_substream()
-                                        snd_pcm_detach_substream()
-                                          substream->runtime = NULL
-                                          kfree(runtime)
-                                      unlock(pcm->open_mutex)
-      substream->runtime->state
-        NULL or freed-pointer access
-    up_read(controls_rwsem)
+  wmi_evt_delba():
+	r = sta->tid_rx[tid];
+	sta->tid_rx[tid] = NULL;
+	wil_tid_ampdu_rx_free(wil, r);
 
-Commit bb4834d5242c ("ALSA: pcm: Protect channel-map reads against
-runtime detach") fixed this for the generic pcm_chmap_ctl_get(), but the
-HDMI codecs replace the put callback of the same control with
-hdmi_chmap_ctl_put(), which has the same pattern and was not converted.
+  wil_addba_rx_request():
+	wil_tid_ampdu_rx_free(wil, sta->tid_rx[tid]);
+	sta->tid_rx[tid] = r;
 
-Copy the stream state under open_mutex, as the generic get does.  Use
-trylock with -EBUSY for the same reason: snd_pcm_dev_disconnect() takes
-open_mutex before removing controls under controls_rwsem.
+A TID of 16 or more makes these read a pointer from past the array (into
+the following wil_sta_info fields or the next station), free it, and
+then store NULL or a newly allocated reorder buffer there. A malfunctioning
+or malicious firmware can thus corrupt memory and free an arbitrary
+pointer.
 
-Fixes: d45e6889ee69 ("ALSA: hda - Provide the proper channel mapping for generic HDMI driver")
+Reject TIDs outside the tid_rx array in both paths.
+
+Fixes: bf0353a67491 ("wil6210: support up to 20 stations in AP mode")
 Cc: stable@vger.kernel.org
 Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
 ---
- sound/hda/core/hdmi_chmap.c | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ drivers/net/wireless/ath/wil6210/rx_reorder.c | 6 ++++++
+ drivers/net/wireless/ath/wil6210/wmi.c        | 5 +++++
+ 2 files changed, 11 insertions(+)
 
-diff --git a/sound/hda/core/hdmi_chmap.c b/sound/hda/core/hdmi_chmap.c
-index c897fc443467..062e3d945650 100644
---- a/sound/hda/core/hdmi_chmap.c
-+++ b/sound/hda/core/hdmi_chmap.c
-@@ -779,6 +779,7 @@ static int hdmi_chmap_ctl_put(struct snd_kcontrol *kcontrol,
- 	unsigned int ctl_idx;
- 	struct snd_pcm_substream *substream;
- 	unsigned char chmap[8], per_pin_chmap[8];
-+	snd_pcm_state_t state;
- 	int i, err, ca, prepared = 0;
+diff --git a/drivers/net/wireless/ath/wil6210/rx_reorder.c b/drivers/net/wireless/ath/wil6210/rx_reorder.c
+index 5841098ff8f98..963aeb14c975c 100644
+--- a/drivers/net/wireless/ath/wil6210/rx_reorder.c
++++ b/drivers/net/wireless/ath/wil6210/rx_reorder.c
+@@ -329,6 +329,12 @@ __acquires(&sta->tid_rx_lock) __releases(&sta->tid_rx_lock)
+ 		goto out;
+ 	}
  
- 	err = chmap_value_check(hchmap, ucontrol);
-@@ -793,9 +794,18 @@ static int hdmi_chmap_ctl_put(struct snd_kcontrol *kcontrol,
- 
- 	ctl_idx = snd_ctl_get_ioffidx(kcontrol, &ucontrol->id);
- 	substream = snd_pcm_chmap_substream(info, ctl_idx);
--	if (!substream || !substream->runtime)
--		return 0; /* just for avoiding error from alsactl restore */
--	switch (substream->runtime->state) {
-+	if (!substream)
-+		return 0;
-+	/*
-+	 * PCM disconnect takes open_mutex before removing controls.
-+	 * Use trylock to avoid a deadlock with controls_rwsem.
-+	 */
-+	scoped_cond_guard(mutex_try, return -EBUSY, &info->pcm->open_mutex) {
-+		if (!substream->runtime)
-+			return 0; /* just for avoiding error from alsactl restore */
-+		state = substream->runtime->state;
++	if (tid >= WIL_STA_TID_NUM) {
++		wil_err(wil, "BACK: invalid TID %d\n", tid);
++		rc = -EINVAL;
++		goto out;
 +	}
-+	switch (state) {
- 	case SNDRV_PCM_STATE_OPEN:
- 	case SNDRV_PCM_STATE_SETUP:
- 		break;
++
+ 	sta = &wil->sta[cid];
+ 	if (sta->status != wil_sta_connected) {
+ 		wil_err(wil, "BACK: CID %d not connected\n", cid);
+diff --git a/drivers/net/wireless/ath/wil6210/wmi.c b/drivers/net/wireless/ath/wil6210/wmi.c
+index 479b2418ca340..43c3970787dc1 100644
+--- a/drivers/net/wireless/ath/wil6210/wmi.c
++++ b/drivers/net/wireless/ath/wil6210/wmi.c
+@@ -1335,6 +1335,11 @@ __acquires(&sta->tid_rx_lock) __releases(&sta->tid_rx_lock)
+ 		return;
+ 	}
+ 
++	if (tid >= WIL_STA_TID_NUM) {
++		wil_err(wil, "DELBA: Invalid TID %d\n", tid);
++		return;
++	}
++
+ 	wil_dbg_wmi(wil, "DELBA MID %d CID %d TID %d from %s reason %d\n",
+ 		    vif->mid, cid, tid,
+ 		    evt->from_initiator ? "originator" : "recipient",
 -- 
 2.39.5 (Apple Git-154)
 
