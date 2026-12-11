@@ -1,53 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797031691;
-	b=Baz67eLL06LqzHgqaw/Imo65dIggMV+8dKlb6tqDAVNzbzgTma4zvd4HF0QoSsSRBhGC
-	 IT3ylkU1RhTnXkfRIdEjhqy/nZMpj/hSv6c1qLfk3QXPbAgJXmbGhQULJ9WiTnrdBtgv1
-	 TIUi9c3ZC7DsaJsx/wgsBOoAaSqbwZpGdmbaPpuxTMnu6zJiw37LC+2nGOzNIs0Ptsfri
-	 PwM9n90l6T0fv2w3eiRSgpPeCtC9xJ88gcKwETp9/WN2vYYuPjSPr8iDcNnf8nFe3OVVm
-	 /kTLYhdpv/M2CifYNoPG/SQKc55vFEw/OQgbqtUt4fC+Uh5OKiAsxn/90uqGGvJ9sgA==
+	t=1797031730;
+	b=49xrxItOQT9RNsJoKlLRT15lqwzk7iftagsDFijltfb2Gt3e+1pQyBG2AJ/5daUHva/D
+	 Q7TPdWm3Mb0Q7XBa0LUJZWwNgn7GdLaMgRzRRDLxUsAfCPsMEIRH/jggi034JqPPZLMfd
+	 kBsGrDX2graQi1pM+AdFOblE5Pjm9zCgchR7hTU7+034coxDT/2hweTwv7bsXhxyeb5H6
+	 LExdPiHbHp1OSjxY8LnGJ81BCGxnQJvJZeRZcBScNBLWVKHBl8/IJwiNIsUbZ+MWshTlr
+	 2d6D/qMZ/SvozfZAJitdvQsSfXK8XqCtcwgdlBiVDx9WTPHXAXEqEyqXec/LSwVwGrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797031691;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=9ZHrsrOrLuGUbAosDq4puoiU1CD4BD/Ju8HlYxgLos8=;
-	b=SOD6LGR4QXa8YhwrfsXMY0/Y09/hyc18Y+nMpXVQv+JLMNb6nONhF4PQHs5GOz29V0/z
-	 XHxpVmNyHwfzFmGUYzjEIhaK+GO0zWFxJrZ6YJB3T+w36JZ0ZWxeudJppgDlZjibhdR1C
-	 fwlxiejY4+EGKUTg2l4yQyFUEVq2bGBQCtM5y8Gq9kdAHExqoI4u/rYWShA/9RbfXRC7S
-	 LbjxLh9Stik0fJ2JCmKPmalZ+J/faV0Q87+a+Dq7ytxSFdj9R5NYe2lLCMR1fuPQlss0m
-	 8QKjTD9ZLnsuD5ariKwUq1Z0CnLVYPeKi6rXPV3WR5H/BDq5shh3zR1YOHGo/xE7sJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797031730;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=7OzC/Xa5H1HdAqJdiTc6jQ4OEmVrrCV6xrNIfXNNm6w=;
+	b=hj7aiKq5VA5Nix2rJU+9MiMsCcwxaI1fmZVQ/XGTShJuFD3h0qaOrUGYxkhDkfC3157g
+	 q0xUdxuEobz8IxsWwXHZbGmjTIHPuP5bs+Y4Wy8orrpbr2CXfNAnHFmQ2v3gLyEMsQd8c
+	 1Hzi+E+++2IzrZ1dUUxxOQQck7wNJ7YPCVcDZCWjyJ/Ozb9qszzSoU78WIa2lvHZzdIS9
+	 bk3FruxkGCDyWt0lA8g5AJD2UEGYvr0cf376klRX7KZucstTEQilQl+oMDK93zXh8dnry
+	 bCjQ6Wp2EemBOK9SroV9nP4FI4uM5aJUYVpqD5jeC8VQl6+M/RolDKAZIpC6BXtNITA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNl2kBk4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lDhjWeA+;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 974F9606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 23:28:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50CAF606A31A;
+	Fri, 11 Dec 2026 23:28:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50CAF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNl2kBk4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44C211F01565
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 23:28:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797031691;
-	bh=9ZHrsrOrLuGUbAosDq4puoiU1CD4BD/Ju8HlYxgLos8=;
-	h=From:Date:Subject:To:Cc;
-	b=NNl2kBk46NRV5kYSqQtpOFuOvLQPdLZT0FIoniB5xswWyh9jFyyEzNetvtyp9VpId
-	 yuATivSjkmwZ8OyDAOH6YLexy4cZnPUFu7t5kigm74FZJuB6sMRNZv5WD6pJS1dlri
-	 w5opmwkdpyUZGL+SntVC/DhZlmlj1tsOkdYX6QfWEj67+GDocmiDz/I8WCP9exJzOi
-	 Tu8O7E9FNRXn/jJMz2jbBn4Mv4johfHF5vZQeolZ7S2kEhWQZmCAvt4+JX9gD3jiBa
-	 MQMnypGrZNyIWU6ORAW6X/l+ZKOpQT4zGvM2ff3z8iHrbptTh0x5xvWzErDlPPv+UE
-	 s2UMRU7eET36w==
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c5198302d38so205845266b.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:28:11 -0800 (PST)
-X-Gm-Message-State: AB4q+uFGQYzHNLIy1quKoIM3j36jhRQT3tphWOqFPQ+REMLzRotjA7qk
-	kHQa1pKbDjn4a4iL6sQg3D8kW0r9/16ZQCOnfx8xM8wyxT5YWk1G45jdx2SBQRM0QjSsbnZ0k57
-	wLFjnt3tKAVipFNE3jXbTQGDUqiRHoNg=
-X-Received: by 2002:a17:907:d649:b0:c31:8cfe:9a25 with SMTP id
- a640c23a62f3a-c55ed9e6e71mr9314466b.9.1797031689899; Fri, 11 Dec 2026
- 15:28:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lDhjWeA+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797031729; x=1828567729;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=7OzC/Xa5H1HdAqJdiTc6jQ4OEmVrrCV6xrNIfXNNm6w=;
+  b=lDhjWeA+bAB2t5Wr29VGPhfOex4HlEcW1QSUcDVaso6JJKGRZg3A0bME
+   QOnigKOESy+sOzaYRrU2rnzE9e88akSqExhwgnpWSG4wgCBHPCPW74apE
+   B8aOfc68hqeRBZpKx/57yZchd6P3gyC963AC8jMHyD6uSk6QkRfdbtS5C
+   EGgW+PN/v0NO4r/U09ThCmruT3BJ5P4nJQSMdfpULRJyhUXecYbVqoKN1
+   eiJePRNURqMuuqJkYhzDDe07E8oBosl7BwsMT2FCkYsM2ifC6qvpav1be
+   C5vYaYVaQPFIq5kSgemyfEGlVkZQqEtf6Rx66qZIzBNyGHw05NQg5YDG5
+   g==;
+X-CSE-ConnectionGUID: AAsg0zQoTQy6kpExt3GSWQ==
+X-CSE-MsgGUID: oO5rrAGyT2ikTspoesSp0Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6079821"
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="6079821"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:28:44 -0800
+X-CSE-ConnectionGUID: 5u9pitVrTBWb2s5u9YQdWQ==
+X-CSE-MsgGUID: h2m/BMNbTWWyZ4nsBPKohA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="16190823"
+Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.121]) ([10.125.109.121])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:28:44 -0800
+Message-ID: <49ec1605-d564-413c-8402-121084ccb2ca@intel.com>
+Date: Fri, 11 Dec 2026 16:28:43 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,93 +72,173 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sat, 12 Dec 2026 08:27:57 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd8SY9tO-ncFr+ESU_cf-Vre9qmUUNH==iQgc24gOcSJ3w@mail.gmail.com>
-X-Gm-Features: Aa3M54oFXpv3k4ZZkv9U8-wgFLPvby4AbKUltTTgRTmLm7q2rq9qvm8mwvBlISY
-Message-ID: <CAKYAXd8SY9tO-ncFr+ESU_cf-Vre9qmUUNH==iQgc24gOcSJ3w@mail.gmail.com>
-Subject: [GIT PULL] ksmbd server fixes for 7.4-rc7
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, CIFS <linux-cifs@vger.kernel.org>, 
-	Stefan Metzmacher <metze@samba.org>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 02/10] dmaengine: idxd: detach the user fault workqueue
+ under the event log lock
+To: Daniel Byrne <daniel1.byrne@intel.com>, Vinod Koul <vkoul@kernel.org>,
+ dmaengine@vger.kernel.org
+Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+ Frank Li <Frank.Li@kernel.org>, Fenghua Yu <fenghuay@nvidia.com>,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ Frank Li <Frank.Li@nxp.com>
+References: <20261211152113.597556-1-daniel1.byrne@intel.com>
+ <20261211152113.597556-3-daniel1.byrne@intel.com>
+From: Dave Jiang <dave.jiang@intel.com>
+Content-Language: en-US
+In-Reply-To: <20261211152113.597556-3-daniel1.byrne@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Linus,
 
-This is ksmbd server fixes pull request for v7.4-rc7. I add a description of
-this pull request below. Please pull ksmbd with following ones.
 
-Thanks!
+On 12/11/26 8:21 AM, Daniel Byrne wrote:
+> The event log walk tests wq->wq and queues fault work on it, and the
+> drain of a closing context's PASID tests it and drains it, both under
+> evl->lock. The user driver's remove destroyed the workqueue without that
+> lock, so a walk could queue on a workqueue being destroyed. The probe's
+> error path destroyed it without clearing the pointer, so a later drain
+> found a dangling one. That happens when a context's file stays open
+> across an unbind, a rebind's probe fails after it created the workqueue,
+> and the file then closes.
+> 
+> Detach and destroy the workqueue under evl->lock, in one helper that the
+> remove and the probe error path share, and clear the pointer in both. A
+> walk or a drain that finds it gone knows that the fault work it would
+> have waited for has run.
+> 
+> The probe attaches the workqueue and sets the type under the same lock,
+> so that a walk sees them together.
+> 
+> Fixes: c40bd7d9737b ("dmaengine: idxd: process user page faults for completion record")
+> Cc: stable@vger.kernel.org # 6.4+
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
+> ---
+> v3: Reviewed-by from Frank Li added. The comment that this patch extends
+> is the corrected one of patch 1. No other change.
+> 
+> v2: idxd_user_drv_probe() creates the workqueue into a local and stores
+> wq->wq and the IDXD_WQT_USER type together under evl->lock, the lock
+> they are detached under, so that a walk sees the two together; the
+> message gives the sequence that leaves a drain with the dangling pointer
+> (a file kept open across an unbind, a rebind whose probe fails after it
+> created the workqueue, then the close) and no longer says that a walk
+> finds it; Fixes and Cc: stable tags added.
+> 
+>  drivers/dma/idxd/cdev.c | 42 ++++++++++++++++++++++++++++++++++-------
+>  drivers/dma/idxd/irq.c  |  5 ++++-
+>  2 files changed, 39 insertions(+), 8 deletions(-)
+> 
+> diff --git a/drivers/dma/idxd/cdev.c b/drivers/dma/idxd/cdev.c
+> index 82b07cf942ef..50cd2e3f342d 100644
+> --- a/drivers/dma/idxd/cdev.c
+> +++ b/drivers/dma/idxd/cdev.c
+> @@ -592,11 +592,33 @@ void idxd_wq_del_cdev(struct idxd_wq *wq)
+>  	put_device(cdev_dev(idxd_cdev));
+>  }
+>  
+> +/*
+> + * The event log walk tests the fault workqueue and queues on it, and the
+> + * drain of a closing context's PASID tests it and drains it, both under
+> + * the log's lock, which neither the probe nor the remove otherwise takes.
+> + * The workqueue is therefore detached and destroyed under that lock. A
+> + * walk or a drain that finds it gone knows that its work has run.
+> + */
+> +static void idxd_user_wq_destroy_fault_wq(struct idxd_wq *wq)
+> +{
+> +	struct idxd_evl *evl = wq->idxd->evl;
+> +
+> +	if (evl)
+> +		mutex_lock(&evl->lock);
 
-The following changes since commit e844957d87c06463e4a63eae5a2544b9fec88b31:
+why not just do
+	if (!evl)
+		return;
 
-  Merge tag 'nfsd-7.4-3' of
-git://git.kernel.org/pub/scm/linux/kernel/git/cel/linux (2026-12-09
-13:55:52 -0800)
+	guard(mutex)(&evl->lock);
 
-are available in the Git repository at:
+> +	wq->type = IDXD_WQT_NONE;
+> +	destroy_workqueue(wq->wq);
+> +	wq->wq = NULL;
+> +	if (evl)
+> +		mutex_unlock(&evl->lock);
+> +}
+> +
+>  static int idxd_user_drv_probe(struct idxd_dev *idxd_dev)
+>  {
+>  	struct device *dev = &idxd_dev->conf_dev;
+>  	struct idxd_wq *wq = idxd_dev_to_wq(idxd_dev);
+>  	struct idxd_device *idxd = wq->idxd;
+> +	struct idxd_evl *evl = idxd->evl;
+> +	struct workqueue_struct *fwq;
+>  	int rc;
+>  
+>  	if (idxd->state != IDXD_DEV_ENABLED)
+> @@ -629,13 +651,22 @@ static int idxd_user_drv_probe(struct idxd_dev *idxd_dev)
+>  		goto wq_err;
+>  	}
+>  
+> -	wq->wq = create_workqueue(dev_name(wq_confdev(wq)));
+> -	if (!wq->wq) {
+> +	fwq = create_workqueue(dev_name(wq_confdev(wq)));
+> +	if (!fwq) {
+>  		rc = -ENOMEM;
+>  		goto wq_err;
+>  	}
+>  
+> +	/*
+> +	 * Attached under the lock it is detached under, so that a walk sees
+> +	 * the workqueue and the type together.
+> +	 */
+> +	if (evl)
+> +		mutex_lock(&evl->lock);
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/smb.git
-tags/ksmbd-for-7.4-rc7
+This is kinda awkward. Maybe just use a helper function. the wq->type doesn't need to be under evl lock right? Suggest to avoid conditional locking pattern if you can help it.
 
-for you to fetch changes up to 0d62f9f0148dc449ca1ef41cfd48d47f7329f6c8:
+DJ
 
-  smb: smbdirect: don't warn if a teardown races with the connection
-setup (2026-12-10 07:13:41 +0900)
+> +	wq->wq = fwq;
+>  	wq->type = IDXD_WQT_USER;
+> +	if (evl)
+> +		mutex_unlock(&evl->lock);
+>  	rc = idxd_drv_enable_wq(wq);
+>  	if (rc < 0)
+>  		goto err;
+> @@ -653,8 +684,7 @@ static int idxd_user_drv_probe(struct idxd_dev *idxd_dev)
+>  err_cdev:
+>  	idxd_drv_disable_wq(wq);
+>  err:
+> -	destroy_workqueue(wq->wq);
+> -	wq->type = IDXD_WQT_NONE;
+> +	idxd_user_wq_destroy_fault_wq(wq);
+>  wq_err:
+>  	mutex_unlock(&wq->wq_lock);
+>  	return rc;
+> @@ -667,9 +697,7 @@ static void idxd_user_drv_remove(struct idxd_dev *idxd_dev)
+>  	mutex_lock(&wq->wq_lock);
+>  	idxd_wq_del_cdev(wq);
+>  	idxd_drv_disable_wq(wq);
+> -	wq->type = IDXD_WQT_NONE;
+> -	destroy_workqueue(wq->wq);
+> -	wq->wq = NULL;
+> +	idxd_user_wq_destroy_fault_wq(wq);
+>  	mutex_unlock(&wq->wq_lock);
+>  }
+>  
+> diff --git a/drivers/dma/idxd/irq.c b/drivers/dma/idxd/irq.c
+> index 7a51b76a6ff0..319257128d6a 100644
+> --- a/drivers/dma/idxd/irq.c
+> +++ b/drivers/dma/idxd/irq.c
+> @@ -338,7 +338,10 @@ static void process_evl_entry(struct idxd_device *idxd,
+>  			 * PASID xarray, which is populated by cdev opens
+>  			 * alone. A kernel WQ, or a user WQ whose cdev driver
+>  			 * is not bound, has no fault workqueue to queue the
+> -			 * work on. Note it and move on.
+> +			 * work on. Note it and move on. The user driver
+> +			 * detaches the workqueue under evl->lock, which this
+> +			 * walk holds, so the one tested here is the one
+> +			 * queued on.
+>  			 */
+>  			if (!is_idxd_wq_user(wq) || !wq->wq) {
+>  				dev_warn_ratelimited(dev,
 
-----------------------------------------------------------------
-- Serialize connection setup and teardown status changes, and prevent
-  work initialization from re-enabling work disabled by teardown.
-- Stop accepting new connections once listener teardown starts, and
-  initialize the backlog before rdma_listen() so early connection
-  requests are accounted for and cleaned up correctly.
-- Protect sends and MR operations against teardown, ensure MR work
-  requests are covered by the QP drain, and wait for registration
-  completions before deregistering MRs.
-- Separate MR registration and invalidation completion entries, track
-  actual remote invalidations, and handle scatterlist construction errors.
-- Randomize MR IOVAs to avoid exposing DMA addresses and prevent address
-  wraparound errors with irdma.
-- Abort failed send batches to avoid incomplete PDUs, wait for posted
-  sends before releasing caller buffers, restore credits on failure,
-  and wake credit waiters.
-- Avoid spurious warnings caused by concurrent teardown and use the
-  correct socket argument in the status-check logging macro.
-
-----------------------------------------------------------------
-Stefan Metzmacher (20):
-      smb: smbdirect: don't register MRs on a torn-down connection
-      smb: smbdirect: don't post sends on a torn-down connection
-      smb: smbdirect: handle errors from smbdirect_iter_to_sgt()
-      smb: smbdirect: give back the send credit if waiting for a recv
-credit fails
-      smb: smbdirect: don't post a partial PDU after a send error
-      smb: smbdirect: introduce smbdirect_connection_invalidate_rkey()
-and its logic
-      smb: smbdirect: use separate cqes for MR registration and invalidation
-      smb: smbdirect: don't let INIT_[DELAYED_]WORK() undo a disable
-from the teardown
-      smb: smbdirect: don't warn about a status changed by a concurrent teardown
-      smb: smbdirect: don't expose DMA addresses as iova of our MRs
-      smb: smbdirect: don't let MR work requests miss the QP drain
-      smb: smbdirect: wake up the credit waiters after a failed send
-      smb: smbdirect: give back granted receive credits if a send fails
-      smb: smbdirect: don't let the connection setup overwrite a teardown status
-      smb: smbdirect: use the socket argument in __SMBDIRECT_CHECK_STATUS_WARN()
-      smb: smbdirect: don't accept new connections on a listener being torn down
-      smb: smbdirect: don't deregister an MR before its registration completed
-      smb: smbdirect: set the listen backlog before calling rdma_listen()
-      smb: smbdirect: don't let concurrent teardowns move the status backwards
-      smb: smbdirect: don't warn if a teardown races with the connection setup
-
- fs/smb/client/smbdirect.c     |  14 +-
- fs/smb/smbdirect/accept.c     |  90 ++++++++---
- fs/smb/smbdirect/connect.c    |  74 +++++++--
- fs/smb/smbdirect/connection.c | 217 ++++++++++++++++++++++----
- fs/smb/smbdirect/internal.h   |  12 ++
- fs/smb/smbdirect/listen.c     |  66 ++++++--
- fs/smb/smbdirect/mr.c         | 296 ++++++++++++++++++++++++++++++++---
- fs/smb/smbdirect/socket.c     | 355 ++++++++++++++++++++++++++++++------------
- fs/smb/smbdirect/socket.h     |  62 +++++++-
- include/linux/smbdirect.h     |   5 +-
- 10 files changed, 973 insertions(+), 218 deletions(-)
