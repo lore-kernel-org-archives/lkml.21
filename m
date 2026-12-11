@@ -1,81 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796970341;
-	b=koYkQJ/FcU4S30vOw/CuznGMc71V8J/AZAXNNogfp3EtJ/6E9agsbscbSBc23C0TS2So
-	 sWEIc81zMbrhtOU0ptA1N1J/VhHoEWRgmogwSnIYBA+g+TU4pVxvTMVNyqk5TjPCM1mdY
-	 a1GHb3g3lfi5MCT5cUG5D8ItKLLWcPYhNiu6/aRK4RATzsD/JrklPyRLYLzh8UihBo/Il
-	 p/g+dXzLbAf+9qTr3VqGI6/lJf/8oSK+XOrFz03g60z4NB1hWDomwh5ArpgYY+g/vOcNd
-	 Ri0GXgodFZyAYqqbZ+/JnhF8aXcm81h2+F6CA/kqLV9jxhXqQeQXrytJjhvslAVPoVw==
+	t=1796970350;
+	b=NCIs++UhLwZbfLzRcYBxDTJ+gqQ+4/pd00r/Xa7zgdgH/GQwRlBxti4dKSDNWz3k30AR
+	 /3B76t7RH11Ii6OwNKGi0JJxA/6XiIidcDWfVqtm3RcXO1ErReO6vqhGp9573K85bFHwv
+	 dYH/nhL6xOPTsHhSQA4IIF46iwE9DXLcKJhJKMcq/WzAzfyJDYjsB81NMoD6SuGaQ7p50
+	 5idkF6KjszhrZ2udWENKU+pccQ1BugR49PiKTByXmHKO/YtJnfXLMuPZmtItRPVzs3pLN
+	 QVZmBfUsJ2uZoOxhVw+s6fs280Gy0AXrR5vxZvHjuFVARTZcf64wd2mvS0BDwDqL6BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796970341;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy;
-	bh=VwENydov+IyFxbxFDheAw7jFx7N6c43IQ216FnOrz7k=;
-	b=AcgcewfapZv2HMyQV+kPfFOE6+qJ0bLev7BDsL8CQIx85DOYlsNe2fbti/4epfB5aeco
-	 FuhvZuKhYZ5CWBq12N+zWmVVNGjI5Zf7YqigwoHqmeDOLn5ythXayt1/v1oK6ni/ghJPQ
-	 61vf1JOYMjdQGoh4FmmNlJJae9Xx2isqIZzmw5ZBTOaOxHYohnXM2cQRxT4yW3KE1pk/w
-	 YGN6rjMo3AyCxPvc5IqQIFLhTVuwYPz+BjFGQvhaOGwHsCGzw9tuiN6T4jthmRfhTPjS5
-	 ds2dOmbKau52poLQU+Gz6pqxECT005DjPWy578rshkiVDp61sSqjL9uyy/2eIKD7nwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796970350;
+	h=DMARC-Filter:DKIM-Signature:To:Cc:Date:References:X-Lms-Return-Path:
+	 Subject:Mime-Version:Content-Type:X-Original-From:Message-Id:
+	 In-Reply-To:User-Agent:From:Content-Transfer-Encoding;
+	bh=jmAYt2ezmNZLVbMgrHee/hiuM0De6kGqM2+OBXGV5lI=;
+	b=UOfJGnslboIWoMmiT/Ob40Vo9CU1Ixi/hXH1hy68eFuxFtexx/ppPT5oD93Fh93TfVj8
+	 Q8roMHZ9DKCQ6HqqtqlOKFpMqDX9jBj+NXenrYzW4EMcRR5EakgxTjrf7DoqBzNRh/pFv
+	 kXVxp5SdOz4vUnQ6ST+qZfAnukXAxegrA5oT70A6nLYLNhcHOuG3xGoCvlT5sIiLM8+Ix
+	 aMfaW7/yJ+Utv7bbkOgqvZ0FtsIIRB9Vbg8HAdrDA8fp1KsnFQH3myFGpBf9xaleoflKA
+	 OUc8qO6PVQAAwhRs20wQQXO15y33TchWsZHYo9eZM+UkiEE+azda72mA3SPIyY7Znpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=T6CDZOFu;
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=dJpatjp2;
+	arc=none smtp.remote-ip=209.127.230.111
+Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02316606A33E;
-	Fri, 11 Dec 2026 06:25:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02316606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F00606A685
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:25:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6F00606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=T6CDZOFu
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id DB8C420748;
-	Fri, 11 Dec 2026 07:25:26 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id 4yf6ZF2TIkqT; Fri, 11 Dec 2026 07:25:26 +0100 (CET)
-Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id 0E3BB2067A;
-	Fri, 11 Dec 2026 07:25:26 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 0E3BB2067A
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796970326;
-	bh=VwENydov+IyFxbxFDheAw7jFx7N6c43IQ216FnOrz7k=;
-	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
-	b=T6CDZOFuYjxWRkmw9OfKsxR6hYeZsvi9yeljjxM1W/kCfUDIUpj+q25kDwLRoNZbi
-	 bv4annp2d6ycSM4oyQ5pYiyXbog6PAS7ZQiA72hOvgEYNH3bmh5Afe2ugKda598VYl
-	 OPeTu6NoIv3M/UVXThK/LWpD9DGR5G2AgTcscFmEBty4kmldWu0lvZ3hAEcZYgLVTF
-	 4QVUNdirzv21rV6nwSr/Q0xN94Op831J49/xSwpgrsDMHcZTfjGx9dsLV/CFfFN6Cv
-	 XAETmoGo39HkzFWUeKJlsFZCIvX2+4OlJER21z0Zvf5yt1tjdzf9mHli9wH0ery2fm
-	 gJdk9edSIxtDA==
-Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Fri, 11 Dec
- 2026 07:25:24 +0100
-Received: (nullmailer pid 460271 invoked by uid 1000);
-	Fri, 11 Dec 2026 06:25:24 -0000
-Date: Fri, 11 Dec 2026 07:25:24 +0100
-From: Steffen Klassert <steffen.klassert@secunet.com>
-To: Rustam Mustafin <rmustafin@cloudlinux.com>
-CC: Herbert Xu <herbert@gondor.apana.org.au>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
-	<willemb@google.com>, Simon Horman <horms@kernel.org>, Christian Hopps
-	<chopps@labn.net>, <netdev@vger.kernel.org>, <ipsec@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, Sashiko <sashiko-bot@kernel.org>,
-	<stable@vger.kernel.org>
-Subject: Re: [PATCH ipsec] xfrm: iptfs: report the too big error to the
- frame's own socket
-Message-ID: <axuXVBfBravjI6-m@gauss4>
-References: <20261127142550.66326-1-rmustafin@cloudlinux.com>
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=dJpatjp2
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796970339; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=jmAYt2ezmNZLVbMgrHee/hiuM0De6kGqM2+OBXGV5lI=;
+ b=dJpatjp2BuYoCE7jkc2CossYwLOt4odTR0z3YhxWZ/kyEL9T6hBGhpsMD2DLkzrOL5iaMg
+ KLaITvjDWAQHodr9/q+FlgYTsWaUvqTAEwiWJHXCUkAVlw+hSmr0YLv3MenZALSVGZuVOc
+ DkuLQAAAaoell6vsqYOlfb72nT0No70uOBFFNDW1z33cJ0sMmxTrvqt66+DZVR3XMLAdwd
+ IOdgqME9wfJWdnPjfmsdTlHgrTnLkALB6qaopOML+MhMPS+iQGyhpiZc/0O0WEatvSKSu7
+ 7LZf8pMNZpBfB/XY93amObI7LvvMi8omf2yFr8zF05HyxnDzUO0X7aHrflt+tQ==
+To: <paulmck@kernel.org>
+Cc: "Josh Poimboeuf" <jpoimboe@kernel.org>, 
+	"Peter Zijlstra" <peterz@infradead.org>, 
+	"Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, 
+	"Borislav Petkov" <bp@alien8.de>, 
+	"Dave Hansen" <dave.hansen@linux.intel.com>, <x86@kernel.org>, 
+	"H. Peter Anvin" <hpa@zytor.com>, 
+	"Frederic Weisbecker" <frederic@kernel.org>, 
+	"Neeraj Upadhyay" <neeraj.upadhyay@kernel.org>, 
+	"Joel Fernandes" <joelagnelf@nvidia.com>, 
+	"Josh Triplett" <josh@joshtriplett.org>, "Boqun Feng" <boqun@kernel.org>, 
+	"Uladzislau Rezki" <urezki@gmail.com>, 
+	"Steven Rostedt" <rostedt@goodmis.org>, 
+	"Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, 
+	"Lai Jiangshan" <jiangshanlai@gmail.com>, 
+	"Zqiang" <qiang.zhang@linux.dev>, 
+	"Sebastian Andrzej Siewior" <bigeasy@linutronix.de>, 
+	"Petr Pavlu" <petr.pavlu@suse.com>, <linux-kernel@vger.kernel.org>, 
+	<rcu@vger.kernel.org>
+Date: Fri, 11 Dec 2026 14:25:10 +0800
+References: <20261210045103.26247-1-zhaogongyi@bytedance.com> <e953779b-3515-4350-96fd-74ab8e82421f@paulmck-laptop>
+X-Lms-Return-Path: <lba+26b1b9760+ec3ea8+vger.kernel.org+zhaogongyi@bytedance.com>
+Subject: Re: [PATCH v2] x86/unwind/orc: Avoid tracing the per-frame RCU read lock
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,42 +74,21 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261127142550.66326-1-rmustafin@cloudlinux.com>
-X-ClientProxiedBy: EXCH-03.secunet.de (10.32.0.183) To EXCH-01.secunet.de
- (10.32.0.171)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
+Message-Id: <f35a9c05-b321-40cd-b58c-0521ad4a6609@bytedance.com>
+In-Reply-To: <e953779b-3515-4350-96fd-74ab8e82421f@paulmck-laptop>
+User-Agent: Mozilla Thunderbird
+From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
+Content-Transfer-Encoding: 7bit
 
-On Fri, Nov 27, 2026 at 09:25:50PM +0700, Rustam Mustafin wrote:
-> iptfs_is_too_big() calls xfrm_local_error() when its sk argument is set,
-> but xfrm_local_error() reports to skb->sk and dereferences it. vxlan
-> passes its tunnel socket as sk for a forwarded frame that has no
-> skb->sk, so an oversized forwarded frame on an IP-TFS SA with dont-frag
-> oopses:
-> 
->   KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
->   RIP: 0010:xfrm_local_error+0x92/0x190
->   Call Trace:
->    iptfs_output_collect+0x2c2/0x1170
->    udp_tunnel6_xmit_skb+0x713/0xd90
->    vxlan_xmit_one+0x1ebc/0x3490
->    ip6_forward+0x1573/0x35c0
-> 
-> Check the frame's own full socket instead, as xfrm4_tunnel_check_size()
-> does, so a forwarded frame gets the ICMP error. Drop the now unused sk
-> argument.
-> 
-> Reproduced on a KASAN kernel with vxlan forwarding over an IP-TFS SA;
-> with the fix the oops is gone and an ICMPv6 Packet Too Big is sent. The
-> xfrm_state.sh, xfrm_policy.sh, xfrm_policy_add_speed.sh,
-> vrf-xfrm-tests.sh, pmtu.sh and ipsec selftests pass with and without the
-> fix.
-> 
-> Fixes: 0e4fbf013fa5 ("xfrm: iptfs: add user packet (tunnel ingress) handling")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/all/179551712630.3135.52212996809224784@kernel.org/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Rustam Mustafin <rmustafin@cloudlinux.com>
+Hi Paul,
 
-Applied, thanks a lot!
+Thanks for the review. Yes, for this ORC scope, if RCU is watching on 
+entry, it remains watching until the guard is released. In v3, I moved 
+the entry check to unwind_next_frame() and used static inline notrace 
+for both helpers.
+
+Thanks,
+Gongyi
