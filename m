@@ -1,58 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003800;
-	b=LC+JLafSdPBF5WsgJg358AnUtts86aFRZlA4OXUg2tNvh4cToYiUGyyFHwsA2KedyEDV
-	 c9MwxLE16+3IANifRBbrxPM80PQ23lP/x8mQWvXf38eL5FiHJb7Pez2OD4rRBj/6NBtWn
-	 4wQ/Q1RSP+IrHIgWNfMH5ZS3PsM8JuN0wisKS2r9oF6F3Ss/33+aDMk+v9pAEZTlShQLd
-	 aOI3/d/MCqNEJd6uI01ppefButlzZD4+m31ATaunQ2yQO5l2CrOWXdrrabto+bM8v+c6x
-	 nuk3DfnOzKjuuBUfIqpaELocT0lQ+fmEvifHddJMDg2uv3e/tp1USKelvBkv1i6iz1g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003800;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Wqq0zk3AeW6p9h6TkNSMEfCMCeFrmbh7U90HsA/YzCM=;
-	b=T+Z0pQ+h3+fr5X66PYkvq1EnuqK2qgZOKs86MpZybJyV1uPxsJwExucRy8xE2llWyHvz
-	 PV4y7s6e+MsPbF0515RohNUrNvH3FOGBgSSDrknqpot1jMzLxoVzTW3KS/0NUjKOpmodM
-	 1vXBrhkX9Z7NlOgu6jxNNMLUfGK5ZvNdgppje/PnnxEsWuvH3OGcp/Gs5gRJ6VEo8yjfp
-	 4pgiO8ak7gZg8DLqU/w+YvGc8n560mfwAGRqPbu+Jw5f9i/qjgzEojj8qeK4PsSxTnMtQ
-	 wcaj3MKw6570xAGgsPxFfHJDjhpMVJPPi9Z5CX55biZsv9Ki/IiXdC53jdc0kgBoxxw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsXftnsH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.33
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797003851;
+	b=Cfcu/B2ssMZY9o5pHZf8VTXT8CrH/ie50jyMUKg/f/sGawadNCPYnT8Tj9xITBHvjQlN
+	 fETNqzMh74PYBdjv/wZg5JYHZjwA22zRsI/BryvHZDNoTy8f3AGw4Adx31Far4nqN07/j
+	 5AmSWEFOX+EU6Y/1yUu/Tpp4+XrpNH0H0bWxzaGPYUZYiYyIoaP40NpRfw8BD8albqr0+
+	 BgCdvYrs/imLHbmMdpLMhF+ZVvK16E+uQUbBgvSFscvfJDjbLHX8Fl2w0+ujrpZbTanE0
+	 c6AxAJVZrLLL3YEHHim5lZu96TSslOh4iKDzoIPZ6BG5nD6ObAsATnTGL89OSeKNbzw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003851;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=KnX3aLtXHGB0IqSmFyc+HLZA67P4SZsDXuTrpIAVCCk=;
+	b=Rcc8yA0NrNPPMFQt2k9bFCFv7mwZ+Y/Vf91KJazzwBDYmHJ/KwG99w9V6k+ft6pQapRW
+	 0dLa+18ZDJZsgv+FBmWUJUELAy23+GGHr/yIB6ooV2yB6GBu64eX0RIkbmpGRJ86/yNGv
+	 j4k526F9OEdFF9By/taOGgt4Hy1zQR4hsUcfjIcqSftR6/KsvHWOB2Wubtpf79g+PtUme
+	 7AgsCFg9S+VNoKXFkksl/x+zXMBRmpIar8vY1pF+krDsm7V6t8O9TwXVAyEstqK2lT+qD
+	 5oGDjq4VFCc4HDcJfZts0UF91gY94HAHTZdiHN2qTjntuhK2XYWoZSsRUY0n48vmz/w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=fpwPz7DY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.33
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010033.outbound.protection.outlook.com [52.101.61.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC79606A31A;
-	Fri, 11 Dec 2026 15:43:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 022DE606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:44:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 022DE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsXftnsH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAFEA1F01562;
-	Fri, 11 Dec 2026 15:43:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797003799;
-	bh=Wqq0zk3AeW6p9h6TkNSMEfCMCeFrmbh7U90HsA/YzCM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hsXftnsH3xgVkgdapK+WAia8x7zzTfa5rWzoIsMrXr/soz+O6fA3p2DtnwrJGm1J1
-	 cOSYuivy69UCoC6CLwiySdwHJjaaf4O1yeLcTyc28I2/0rWoOhb0mdGg9cOwJQ3nr5
-	 knQ3nHgjeYW+r1Kgvd5RvJ+bHg6Y8CHrYqlVPpyCpbrumPD/aPVZK3kZqVipi3ZbSq
-	 mh52jeRZ0gLMU697pSagOvE5aw1Bp85IWT84NF6AcOUysvovTQvw4wIbkb/sNw4sgk
-	 6cOG8op4hzNM4+som51D6QUaXqDfWTTeD5BF8ugfywG/ZWi6A81KjG4ugqjF8VAIPg
-	 FBF3Xyr5z+o+w==
-Date: Fri, 11 Dec 2026 15:43:12 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Fuad Tabba <fuad.tabba@linux.dev>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
-	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	Steffen Eiden <seiden@linux.ibm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Kajetan Puchalski <kajetan.puchalski@arm.com>, Fuad Tabba <tabba@google.com>
-Subject: Re: [PATCH] KVM: arm64: nv: Return 1 for every stage-2 walk fault
- the guest causes
-Message-ID: <axwaBnMxbjSTIo-7@gremlin>
-References: <20261210144152.3588019-1-fuad.tabba@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=fpwPz7DY
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=aTnb7rf9W4itYrE4eehB91xXE9zPO5tYsGP3GVxrR9UL54Pe1nJT0qk8s2FFpmeRX31Ck7xnvsNIo94oiLab95/OCH/ZqMqZMUubSLYWfonF9idt3o2xM/wwZZcW/YKRSHv6Pn9tnefqaHKEZyZs+szhNncB+6CdQ95gdcfrT4SKU10GeYxD/bitmv3UTAykC+3315dq7Jeygd8TT4LdzjcvUwDx1P7556gyd78pVTtZKvmiwSf034Jx8nF99Td7g3GTKFXMv8T2VRuZE4iGwhwQcivMyRtbNfmzy3+Vwpmg35e7urWx13e27rLWsqX/bC5w1vZxNg+1PJZIBbVw2A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=KnX3aLtXHGB0IqSmFyc+HLZA67P4SZsDXuTrpIAVCCk=;
+ b=BWTlG28sXmg9+qhIQ59bCn9voRmt1mJU69seJiFeBx5bQxLTyVkPS31pzya96GLbwsWbM88PpBrRiB8SsYGTcuA+3gudX+2z6St7Yu+hSGSQ/mdOPYDLMdhWd1eijCW3iSeSFi1nmdMjrELjtMubRD4CbTHLHCfLHct/eJW+CwzhpL5vSt9mznrRu930idRBmFsEr/mde1kZvl6JTaYNfa4fgm1Y7NEglKjINJuofeospJGU5yU5P0CAlYrwuPN45I0QTNz30siJK+73ilAOjRTF7rTcG/2zI6i5nxOzc/8lbpb1vdALEwUEAYcs7mRJFscQBThEm2CZPIthQEih9Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=KnX3aLtXHGB0IqSmFyc+HLZA67P4SZsDXuTrpIAVCCk=;
+ b=fpwPz7DYIYaVZ1Io6qbgP0NeQ4cBuHKEVHSs3RgPgslIAldZ7arxrYxBmTDQ+7nAfQwMaaMhDoqcjCGp4s3gb3YK0fjs/dZnqKBVhKmWiCtthF+HBuySttXlue5lOc0IPlFhCvC0DL2AAOAqp3V4ZDxMW2z/qu6EeoAmyIpwuen+psLQUsmzvBYW7RCuC5Z4zCAxn+iZHCjIa3339K32c498tNw8C3QYmLfREhOa/CiS49os2RpurkFNbyvuaEFyqOVmh7J6ZRr5IcY36V22/pKG+xEz+ha7QxhKxH+9c2w01lRB+XFyPtt9eUKVxPtoKlyZLqGuBZ17DldYjxYclw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by SA3PR12MB8762.namprd12.prod.outlook.com
+ (2603:10b6:806:31f::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
+ 2026 15:44:03 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.015; Fri, 11 Dec 2026
+ 15:44:03 +0000
+Date: Fri, 11 Dec 2026 11:44:02 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Nicolin Chen <nicolinc@nvidia.com>
+Cc: "Tian, Kevin" <kevin.tian@intel.com>,
+	"joro@8bytes.org" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"rafael@kernel.org" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	"aneesh.kumar@kernel.org" <aneesh.kumar@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Pranjal Shrivastava <praan@google.com>,
+	Mostafa Saleh <smostafa@google.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+	"driver-core@lists.linux.dev" <driver-core@lists.linux.dev>,
+	Sonang Patel <sonangp@nvidia.com>,
+	Ankit Agrawal <ankita@nvidia.com>,
+	"shameerali.kolothum.thodi@huawei.com" <shameerali.kolothum.thodi@huawei.com>
+Subject: Re: [PATCH v4 0/6] iommu/arm-smmu-v3: Support guest-level Realm
+ VSMMU (Part-1)
+Message-ID: <20261211154402.GC3036521@nvidia.com>
+References: <cover.1796069375.git.nicolinc@nvidia.com>
+ <CO1PR11MB48356A15CE58C0459E0EB9158C552@CO1PR11MB4835.namprd11.prod.outlook.com>
+ <20261209140113.GO139675@nvidia.com>
+ <axmpUpcg4rJB+oKJ@nvidia.com>
+ <CO1PR11MB48353156D0F827ACE240F21F8C532@CO1PR11MB4835.namprd11.prod.outlook.com>
+ <axtrAC+uHLtTNZHy@nvidia.com>
+ <CO1PR11MB48359B1C1CBF3D70031D46F88C532@CO1PR11MB4835.namprd11.prod.outlook.com>
+ <axt1bUcE+dkOlnoq@nvidia.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axt1bUcE+dkOlnoq@nvidia.com>
+X-ClientProxiedBy: YT4PR01CA0227.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:eb::20) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,88 +119,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210144152.3588019-1-fuad.tabba@linux.dev>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|SA3PR12MB8762:EE_
+X-MS-Office365-Filtering-Correlation-Id: f004a2e8-5a38-484f-1ea5-08df579d9534
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|366016|1800799024|7416014|23010399003|11063799006|4143699003|22082099003|18002099003|10067099003|56012099006|261009223027099003|261021135927099003;
+X-Microsoft-Antispam-Message-Info:
+	WKNbsEYRFNh7ssvfsmuZNpECGJaMlKr9lf9fYwwAQfaWz/nUHHawOkE1bPY1FPN27XPL1oTVzXMK+Di4m8vmCMPn4GvQ/7980GnvXOenm4EdqYZgnXVxMEs5EMAmOs6Bva8lK99kzqN+eTLNwk7AoPO9LOTaByPZ9sC+DXkrbU+DpA3wVMSt9ZT7vA00NkYWC0eGgrbyGY4rDA44GEIupsaPyVgghWwuAMHE8zgg0OZtvjVN6YheFpP6tw6LjvuIu5e+7TM7fuWw3W/Fjwz9SSyHohLc4QTGShAD8hWJpICP1wajUzp9lAoX2tT7SGvDsP1K4jOPG/tKRdXQ7YTCANiYbnFvCwBxrm4LyBz6ovQ74ryw5l+Men99FeYwxgDPTk7HB9DQiQGbceQBBGbqtced75bTRYBdYvOVjOpC5YdxGn0AZDSY4XxjcF34A+A6ih4ACWS0vQq6MvVvEau9wUZQ+zHxo6oX/k2L+ySq0T5uAsVk5GF3T3Olei+9qGz3zSKFJqMfU7x7Qc3aFwL3y4zBXbp9XwLMaL8vyGZzMAaGWp6OvMnG3m+gK16fgL1fUQoNILEO8FyuDBE1RSYN/fWjpYk1X88EDk9KF07g0pjx5x8mwM9/iWkd/Pw42LsIOgpSYKPMJ9U0oGUHH2ZefcP0YoA+mcUvJoIS2xumWnI=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(7416014)(23010399003)(11063799006)(4143699003)(22082099003)(18002099003)(10067099003)(56012099006)(261009223027099003)(261021135927099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?jWNa2WiLOjMZkpa4wHAfb5ZNGwd9ecD8dMWS6scEhXfd12sFrYJxC5DH1hYz?=
+ =?us-ascii?Q?1EUH72rFWATsubiXkj+w15Q3IErAexiIZo4qqILPseIuSJ/pePcZd9dN4js5?=
+ =?us-ascii?Q?j8e/OH6YSRcvs59S+0klboMbAlyP2GTZFfEUFCbWXtQGBmBxMOafh7RWerkH?=
+ =?us-ascii?Q?DFDvzOE7zuy+e4tG0X1hnZEpjLw3B9bc9lFVhi9ZgWm5AHZqj9FDDMTQpkIP?=
+ =?us-ascii?Q?q9U9/XilB+3pLhpDD4titGqXLSHgMKpXPuzi3RjLtdSTvyqYuCYTNNC4ExZS?=
+ =?us-ascii?Q?lVSb4T5kPSQvbhN1QcSiRKmh1rzAPzjnCtbGguezOL6osItIS4ukz71At7bk?=
+ =?us-ascii?Q?YiU7xcTQw7KTOtWkG4HQD0KIzIKiPmlNJCgVCtOY1cJMcJq6I+QUHjTkrhcb?=
+ =?us-ascii?Q?9lwu41ZBfvNyrlLVXbqdAEnmy2sdvXVMFDjMtE5LbAWZlYuiKBFe32kACet+?=
+ =?us-ascii?Q?qIGgfsXgSB/4nhRQiGBJ2Y1CXbqbOp+mqTafjN1t0MUHY4awJkTshXxa0vbG?=
+ =?us-ascii?Q?8Qo2xL5QcbaDQ8iPkOpt8Q+qOwydmthPQF/UPY7xhsXW/MDQAQd6AwR35//M?=
+ =?us-ascii?Q?sETZX83tFCZMXBTHyn5lzZ08rtyAtXQ6dnUqMX60UlYSVZ0IrEe46KvNtW20?=
+ =?us-ascii?Q?ypoKpf5GU9VISGkVAYQkpQkcilLGTEeZ5P48Ja1iCW5D0XjjHiU+G+aI2Mon?=
+ =?us-ascii?Q?7TwC6n20VutoiE7F6O7db/FcilqeqDmNsVxJp8dJmWLvif1v0cLxXK4k7n6N?=
+ =?us-ascii?Q?KmZ71SRhmbTOvkinupqCEVbuCBwAGy9YiA+7Q+4L02D7SSUefoXwucg9kCUp?=
+ =?us-ascii?Q?KpH0qfnwfKxu7GvuPPn0t0ixy42KS3kVMpJRNrmW/SE+4ZfUhnx3VsJcsNu/?=
+ =?us-ascii?Q?MXjS91LEHX++EXgHLsbz+d1wo0tmD+GJlAhZteByJvjd+gfoyUnWwKgyl3L5?=
+ =?us-ascii?Q?4x+5hCwZsaLrGVdOpvDpH80l+ePb1hLUDBBlonytwLRtSWDKlycm6d/jnZFL?=
+ =?us-ascii?Q?hSKBwf4OhRJ0cjU9y/uIR/mhChemT8PXwYbf8ebS+yW2DCKtCyez+dPdAZgg?=
+ =?us-ascii?Q?VXiVEIr1D4z5+/J5mAO8P7hqeknFQjksB2Rp1n1R+bDv/YEd1R+Smw0CmhQE?=
+ =?us-ascii?Q?uewez+OEMliRjXC/Bf0qUHIuLEdAS9GJ2VBhQsA6QrHdQTxzHHxMMu3SvU1P?=
+ =?us-ascii?Q?uzcxPklJKBVoK5G2skiYAuaSXk9ToAo1tUoVhnxo8Mw7akz1n3dxRj2uicg3?=
+ =?us-ascii?Q?jqAFTW89XN8f/x6vQA2wySOYKFdRHqolxMBmZ7LTTJukzguZNeo4qeH6kSSS?=
+ =?us-ascii?Q?pX2wJvzq2yVCXZ+ku9Ue2Ys/VYKoi8w0C/XRyvxPjwsuANlnoRkSEwzZuwzq?=
+ =?us-ascii?Q?2PEXnCj3YiQQ/HRy5H1QKhdcV2g/G8aXcNvtM/T/eMKIX+57/zM9J+Y2voyd?=
+ =?us-ascii?Q?Thm046IWGLyWCK69QefeTcOPyg5YqhpbQyKWYI3+AAouurKGfVXzvhN6XcyB?=
+ =?us-ascii?Q?SG3nMiQ0Gk1b2TIpcbTRnKTIWJMtsc2pdZymlJhWq+OsYNUQ+spFZJqyNLQB?=
+ =?us-ascii?Q?i1qSafaRyfNU16njrAm7gG3NNSYa0xJwtUGCBYoQhYBTaaoRekdzvoZUGKVw?=
+ =?us-ascii?Q?0mQmyaTXRdFNhir57ZBfvDW0TXzkiEd3IDnYXrBaEd1a+r82H/0S2SuC59lN?=
+ =?us-ascii?Q?MYVreDcNpXBf+B9njIIjcA19yCRYyi3MloRcMwNFAxLy11lK?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f004a2e8-5a38-484f-1ea5-08df579d9534
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 15:44:03.5686
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1hItlp7fGi/MI1WL4TZIqYy97mfgevX3LROOmkINfbnm3rXXa46ntDsGhan1DJev
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB8762
 
-On Thu, Dec 10, 2026 at 02:41:52PM +0000, Fuad Tabba wrote:
-> KVM's walk of an L1 guest's stage-2 tables returns 1 for a fault. An
-> invalid VTCR_EL2.SL0, an out of range T0SZ and a descriptor that KVM
-> can't read return -EFAULT instead. For those, KVM never retires an
-> AT S12E{0,1}{R,W}, so the guest executes it forever, and on an L2 abort
-> KVM injects a fault into L1 and then returns -EFAULT from KVM_RUN. KVM
-> also WARNs each time check_base_s2_limits() fails, and the T0SZ range
-> check leaves the syndrome at 0, an Address size fault.
->
-> Return 1 for all three and drop the WARN. Set a stage-2 level 0
-> Translation fault for an invalid SL0 (AArch64_S2InvalidSL(),
-> AArch64_S2InconsistentSL()) and for an out of range T0SZ, which KVM
-> doesn't clamp (AArch64_S2TxSZFaults()). A failed descriptor read keeps
-> its external abort syndrome, as a failed descriptor update does.
->
-> Fixes: 61e30b9eef7ff ("KVM: arm64: nv: Implement nested Stage-2 page table walk logic")
-> Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+On Thu, Dec 10, 2026 at 08:00:45PM -0800, Nicolin Chen wrote:
+> > > We finalized the logic to cover any mismatch like that one.
+> > > 
+> > > static inline bool iommu_cc_viommu_bypassed(struct device *dev)
+> > > {
+> > >         return dev->iommu->iommu_dev->cc_private !=
+> > > dev_dma_cc_private(dev);
+> > > }
+> > > 
+> > 
+> > I meant if T=1 transition behind a T=0 vIOMMU is prohibited then the
+> > T=0 vIOMMU will never see a T=1 device then all existing logic just
+> > keeps. No need to handle bypass and any other corner cases.
+> 
+> Well, the line that you commented on actually didn't make it to
+> the latest cover letter, as we finalized the helper above.
 
-LGTM thanks!
+I was hoping the corner case is something that falls out easially if
+we make the logic properly general
 
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+If not we should block it
 
-> ---
->
-> Notes:
->     Lorenzo hit the WARN from an L1 guest and asked for its fix to be
->     sent ahead of the rest of the series [1]. I've squashed it with
->     the two patches that followed it, since all three fix the same
->     bug. The remaining fixes from that series will follow as their own
->     series.
->
->     Tested on QEMU: npVM and pVM boots. With kvm-arm.mode=nested,
->     AT S12E1R with an invalid VTCR_EL2.SL0 reports the fault in PAR_EL1,
->     and an L2 load through a stage-2 table that KVM can't read no longer
->     fails KVM_RUN.
->
->     Based on Linux 7.4-rc3 (aebb727447640).
->
->     [1] https://lore.kernel.org/all/axlmAlb8ILqZKDph@gremlin/
->
->  arch/arm64/kvm/nested.c | 11 ++++-------
->  1 file changed, 4 insertions(+), 7 deletions(-)
->
-> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-> index 4d83281a7a28b..5c3c9e9d19c66 100644
-> --- a/arch/arm64/kvm/nested.c
-> +++ b/arch/arm64/kvm/nested.c
-> @@ -286,13 +286,10 @@ static int walk_nested_s2_pgd(struct kvm_vcpu *vcpu, phys_addr_t ipa,
->
->  	stride = wi->pgshift - 3;
->  	input_size = get_ia_size(wi);
-> -	if (input_size > 48 || input_size < 25)
-> -		return -EFAULT;
-> -
-> -	ret = check_base_s2_limits(vcpu, wi, level, input_size, stride);
-> -	if (WARN_ON(ret)) {
-> +	if (input_size > 48 || input_size < 25 ||
-> +	    check_base_s2_limits(vcpu, wi, level, input_size, stride)) {
->  		out->esr = compute_fsc(0, ESR_ELx_FSC_FAULT);
-> -		return ret;
-> +		return 1;
->  	}
->
->  	base_lower_bound = 3 + input_size - ((3 - level) * stride +
-> @@ -318,7 +315,7 @@ static int walk_nested_s2_pgd(struct kvm_vcpu *vcpu, phys_addr_t ipa,
->  		ret = read_guest_s2_desc(vcpu, paddr, &desc, wi);
->  		if (ret < 0) {
->  			out->esr = ESR_ELx_FSC_SEA_TTW(level);
-> -			return ret;
-> +			return 1;
->  		}
->
->  		new_desc = desc;
->
-> base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
-> --
-> 2.47.3
->
-
---
-Cheers, Lorenzo
+Jason
