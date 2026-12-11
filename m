@@ -1,59 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999190;
-	b=x0WoYke7oTUARIEF6GLPmSRtCSv9iob2asPhKWOEwE//EmnOi+LA6X4QOQDfTVOClg5x
-	 MM3im0qa65p0mD51mlFdEeVLY7B9MRoOItTYIbx4Vxav6CknrZufnLtGV9UNwqu+1l2TB
-	 x0J5I+YMkLk9/5CKsQekJzBf+64X5mk4gsa4kVtaeXELuhf1ImC85NH48wR9UYcC76JWQ
-	 TKLz6zQMY0rOpsP5VgzxRGSCTdFgOw+X9V3eNLBOJpeKD7IqyEilR3xZ+pNSQKZgJaVZ3
-	 NpeQ2/w4U7KgQmznjsBU6L8w45aaUQazchFNVEoNJZT+TJKQZIJ/ovx89EMngxZipGQ==
+	t=1796999191;
+	b=fsdTzqjsB9BBYkVCpHfOuLUKvEct4zHXH8xJnqK/yR2bm5EZROmhvJqJDOY+Jj6zwhIN
+	 EAHMmdNLYvdc8u7C+gSGc5yZy4BpRxIv5Zls2/+zKGXjDO/4zNDkqQB3Ro5Lp4i/209Ul
+	 IG3tO8AE2cOIiPM6i5r5SzU4XUfVMn9DddnsOMAyWr2TiqWn3vhOEObxr9GVDNYorkkMc
+	 Z1CzT+BfNQWm4UqKgbPgEoyP0xB0a6M0tZsfiLWeMvWf6B7KKb1ZU3U37B1kBMpFxQ6uw
+	 0iZJ4DqZwvOFlG9uxttPIfJV8UIpwVT9xbTp2jHAeKqKdVaocPH370kiuTHf9NW2oZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999190;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=IR9xS6KT/tbdSCGrSu4gMCXIeIsj01WdVDpT3CFGIpA=;
-	b=4NxIXLuojRig7DF+FS1S7FeKdEqhPB44tW04NjP8lX9XDDk1GrT0CTiHtMr5RrJdaGiq
-	 /T+qSmvGZuCRdIDCkjMd+4705txhUwS/NG9VARQX6PBNCblBs+l1a1qs62C5CdPqO+sir
-	 bIXl23Ox7S1T7xxCiykfeN7ANifvBJwxooIMp/KShxwNeNqI70IueDscMAp3Ln3d0o4zE
-	 LS/aC02+ZORiTQhxAqsg69qs5BZmq46zqGYwurcbnbcJBLMZUh5tNT477+ee6lQ1ag8MW
-	 TiN3ng+G6N4+EfWs1kuf+ukA1e63ZW15GDkdvQm7Oz7JkvpYPZZ9yZprYXHJHeNfjDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999191;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:MIME-Version:Content-Type:Content-Disposition;
+	bh=p4gk05i0a2bzsLRhicpG4+A8sT1sIAFCR1QicAF5fj4=;
+	b=oTWCE5TqJcqED/c25kYmY77zfmL/HC7VCFHyqkwGEYDPL4JV55kSB7rh0jZ9xMlZm1fc
+	 ZYD9NdoU6t+hY1IL2v4zGSzI5Xq5R3v83d2sX5XUksJCCfMrwm8kHE02OdhhRFzjYwUZV
+	 9DnSHyQlflbJrbwxyLjcXKB8z0hfQyYLHoigpUhcvNySK1xAV5E6aJWlES6Dv5LF3uudm
+	 lwBNunCpbTrDZQU/ME/FmEZTWl/kwZCUCJ+1tZNBb/mhz7Hl38zKxAPv3UCx3htwFWxys
+	 qpbBaNwpiCUWH+dY0N0ySe+8H9YW0NI8W1VY4/qKxe8f3fq3MK3C/7t4W2LLv6VJsnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=badEmzRu;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kT3E31nk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A3E7606A338;
-	Fri, 11 Dec 2026 14:26:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A3E7606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52622606A680;
+	Fri, 11 Dec 2026 14:26:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=badEmzRu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796999188;
-	bh=HrzyAKwObBefCm3RXFucoVoHH0sCN4Zfz7RA81UxRjc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=badEmzRu3dkk2AWug81F/Au8Qv/GI3AHf5UhgkxkLPIIiSyLpOR2FRRcWoMx/xE6u
-	 gKhay+RTCLfgJDwISZidy1sZmcCQ/JWQpaPe+OblQq5xSz4KOMvUKG8pf1Harvi0h7
-	 A2cY9d1zAqfmFg9G8UgqHhkUyJ4FHNjnh8zQ9mxZf9cRo/C86ADMxiPAnqibSIajMm
-	 9r6jHTIpo9GKUEaKEvoPtfm0VppvHgu6OfKE0ycxqjuhoyPQZeI1YDNnubHIl0fU8i
-	 1UUpnPitjICWnwWqPGR4F8tH7Pi8Verne6dU3a0ss1UYycvsOh6Zel6rwF3xphxv4U
-	 vwliV4Jl+N1/Q==
-Received: from [192.168.0.15] (unknown [100.64.0.170])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: detlev)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id E5A3117E0E6C;
-	Fri, 11 Dec 2026 15:26:26 +0100 (CET)
-From: Detlev Casanova <detlev.casanova@collabora.com>
-Date: Fri, 11 Dec 2026 09:26:08 -0500
-Subject: [PATCH v3 3/6] media: rkvdec: Use the DMA API to map SRAM RCB
- buffers
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kT3E31nk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DAD71F0156E;
+	Fri, 11 Dec 2026 14:26:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796999190;
+	bh=p4gk05i0a2bzsLRhicpG4+A8sT1sIAFCR1QicAF5fj4=;
+	h=Date:From:To:Cc:Subject;
+	b=kT3E31nkY/VLYkqf5+KtSnkrLzsU5PkAndv2X+bFa3cD/Ycn4sPSS2/FV2/b8Twur
+	 aJiPlXPq9adCjjXP54D6RkmpPSujtGyhvweBS7/ON8+u1qnG65qpCJG1MwjNm0sTvM
+	 VEuu0bitqMXox6ax4bQQXSLc06ylPSekulnaT4dVB+aTxJ2a29iMwpcg8Ry/LW0ugu
+	 JuT58r+DQ2WOSFHWdy0edXHzFw7oSaNXq9/4gAZ3BJ47wT26mp4dO/qkSmhXWDiUTf
+	 2+GQinAhCu8JdGQ0hHCjt6YAg2K3zR/q3LxNPLW5VjnW8+b7UUrkTSS1x4vlEg4me9
+	 N8006jTV0EmXg==
+Date: Fri, 11 Dec 2026 14:26:25 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Simona Vetter <simona.vetter@ffwll.ch>,
+	Intel Graphics <intel-gfx@lists.freedesktop.org>,
+	DRI <dri-devel@lists.freedesktop.org>
+Cc: Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Sumit Kumar <sumit.kumar@oss.qualcomm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Sumit Semwal <sumits@kernel.org>,
+	Wireless <linux-wireless@vger.kernel.org>
+Subject: linux-next: manual merge of the drm-misc tree with the wireless-next
+ tree
+Message-ID: <axwIEZtd1EsXIPpF@sirena.org.uk>
+Mail-Followup-To: Simona Vetter <simona.vetter@ffwll.ch>,
+	Intel Graphics <intel-gfx@lists.freedesktop.org>,
+	DRI <dri-devel@lists.freedesktop.org>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Sumit Kumar <sumit.kumar@oss.qualcomm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Sumit Semwal <sumits@kernel.org>,
+	Wireless <linux-wireless@vger.kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,117 +77,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-rkvdec-multicore-v3-3-4046795546a1@collabora.com>
-References: <20261211-rkvdec-multicore-v3-0-4046795546a1@collabora.com>
-In-Reply-To: <20261211-rkvdec-multicore-v3-0-4046795546a1@collabora.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
- Heiko Stuebner <heiko@sntech.de>, 
- Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Hans Verkuil <hverkuil+cisco@kernel.org>, Jonas Karlman <jonas@kwiboo.se>
-Cc: =?utf-8?q?Sven_P=C3=BCschel?= <s.pueschel@pengutronix.de>, 
- kernel@collabora.com, linux-media@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, 
- Detlev Casanova <detlev.casanova@collabora.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>
-X-Mailer: b4 0.15.2
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="3eg5egQkNDb+6Uv+"
+Content-Disposition: inline
 
-When an IOMMU is present, the SRAM RCB buffers are mapped with
-iommu_map() directly in the device's default DMA domain, using the CPU
-virtual address returned by the gen_pool as IOVA. That IOVA is not
-reserved in the DMA API IOVA allocator managing the domain, so it can
-clash with other DMA mappings of the device.
 
-Use dma_map_resource()/dma_unmap_resource() instead, so that the IOVA
-is properly allocated when an IOMMU is used, and the correct bus address
-is used for the device when it is not.
+--3eg5egQkNDb+6Uv+
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Fixes: e5640dbb991c ("media: rkvdec: Add RCB and SRAM support")
-Reported-by: Jason Gunthorpe <jgg@ziepe.ca>
-Link: https://lore.kernel.org/all/20261118195130.GE3115493@ziepe.ca/
-Suggested-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-Signed-off-by: Detlev Casanova <detlev.casanova@collabora.com>
----
- .../media/platform/rockchip/rkvdec/rkvdec-rcb.c    | 32 ++++++++--------------
- 1 file changed, 11 insertions(+), 21 deletions(-)
+Hi all,
 
-diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec-rcb.c b/drivers/media/platform/rockchip/rkvdec/rkvdec-rcb.c
-index 039e575f4fbd..359a16fe13cd 100644
---- a/drivers/media/platform/rockchip/rkvdec/rkvdec-rcb.c
-+++ b/drivers/media/platform/rockchip/rkvdec/rkvdec-rcb.c
-@@ -9,7 +9,7 @@
- #include "rkvdec.h"
- #include "rkvdec-rcb.h"
- 
--#include <linux/iommu.h>
-+#include <linux/dma-mapping.h>
- #include <linux/genalloc.h>
- #include <linux/sizes.h>
- #include <linux/types.h>
-@@ -63,7 +63,6 @@ void rkvdec_free_rcb(struct rkvdec_ctx *ctx)
- {
- 	struct rkvdec_dev *dev = ctx->dev;
- 	struct rkvdec_rcb_config *cfg = ctx->rcb_config;
--	unsigned long virt_addr;
- 	int i;
- 
- 	if (!cfg)
-@@ -77,11 +76,11 @@ void rkvdec_free_rcb(struct rkvdec_ctx *ctx)
- 
- 		switch (cfg->rcb_bufs[i].type) {
- 		case RKVDEC_ALLOC_SRAM:
--			virt_addr = (unsigned long)cfg->rcb_bufs[i].cpu;
--
--			if (dev->iommu_domain)
--				iommu_unmap(dev->iommu_domain, virt_addr, rcb_size);
--			gen_pool_free(dev->sram_pool, virt_addr, rcb_size);
-+			dma_unmap_resource(dev->dev, cfg->rcb_bufs[i].dma,
-+					   rcb_size, DMA_BIDIRECTIONAL, 0);
-+			gen_pool_free(dev->sram_pool,
-+				      (unsigned long)cfg->rcb_bufs[i].cpu,
-+				      rcb_size);
- 			break;
- 		case RKVDEC_ALLOC_DMA:
- 			dma_free_coherent(dev->dev,
-@@ -145,29 +144,20 @@ int rkvdec_allocate_rcb(struct rkvdec_ctx *ctx, u32 width, u32 height,
- 							SZ_4K);
- 		}
- 
--		/* If an IOMMU is used, map the SRAM address through it */
--		if (cpu && rkvdec->iommu_domain) {
--			unsigned long virt_addr = (unsigned long)cpu;
-+		/* Map the SRAM physical address for the device (IOMMU or direct) */
-+		if (cpu) {
- 			phys_addr_t phys_addr = dma;
- 
--			ret = iommu_map(rkvdec->iommu_domain, virt_addr, phys_addr,
--					rcb_size, IOMMU_READ | IOMMU_WRITE, 0);
--			if (ret) {
-+			dma = dma_map_resource(rkvdec->dev, phys_addr, rcb_size,
-+					       DMA_BIDIRECTIONAL, 0);
-+			if (dma_mapping_error(rkvdec->dev, dma)) {
- 				gen_pool_free(ctx->dev->sram_pool,
- 					      (unsigned long)cpu,
- 					      rcb_size);
- 				cpu = NULL;
--				goto ram_fallback;
- 			}
--
--			/*
--			 * The registers will be configured with the virtual
--			 * address so that it goes through the IOMMU
--			 */
--			dma = virt_addr;
- 		}
- 
--ram_fallback:
- 		/* Fallback to RAM */
- 		if (!cpu) {
- 			cpu = dma_alloc_coherent(ctx->dev->dev,
+Today's linux-next merge of the drm-misc tree got a conflict in:
 
--- 
-2.56.1
+  .mailmap
 
+between commit:
+
+  fdab2deb2cfa2 ("mailmap: add entry for Sumit Kumar")
+
+=66rom the wireless-next tree and commit:
+
+  f387ae927d9d8 ("mailmap: Update Sumit Semwal's email address")
+
+=66rom the drm-misc tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc .mailmap
+index b66378dc8080b,8695813114cae..0000000000000
+--- a/.mailmap
++++ b/.mailmap
+@@@ -970,8 -915,8 +970,9 @@@ Sudarshan Rajagopalan <quic_sudaraja@qu
+  Sudeep Holla <sudeep.holla@kernel.org> Sudeep KarkadaNagesha <sudeep.kark=
+adanagesha@arm.com>
+  Sudeep Holla <sudeep.holla@kernel.org> <sudeep.holla@arm.com>
+  Sumit Garg <sumit.garg@kernel.org> <sumit.garg@linaro.org>
+ +Sumit Kumar <sumit.kumar@oss.qualcomm.com> <quic_sumk@quicinc.com>
+- Sumit Semwal <sumit.semwal@ti.com>
++ Sumit Semwal <sumits@kernel.org> <sumit.semwal@linaro.org>
++ Sumit Semwal <sumits@kernel.org> <sumit.semwal@ti.com>
+  Surabhi Vishnoi <quic_svishnoi@quicinc.com> <svishnoi@codeaurora.org>
+  Sven Eckelmann <sven@narfation.org> <seckelmann@datto.com>
+  Sven Eckelmann <sven@narfation.org> <sven.eckelmann@gmx.de>
+
+--3eg5egQkNDb+6Uv+
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmscCBAACgkQJNaLcl1U
+h9DokQf/YjIrE96MNJKAslTHN7KCTz4Jm54KRol6aoT8uvbCCcbd9hZdxiweZPKf
+LlKA8AY2/oyhMxdXhfjS9L5lf9QS+HQl+XcqwAXv70JlN0uHvu7/Wi0W5YJ230+G
+CFRThU/uwO2HevODhB6hTSRCSYWTL1vGq0bh5ilFoJ4+aI9L1apQwbArZftjrEYK
+cjHsVYPLZG/P+vYyUe6ACXv3sKsOH3XAsHm+f4x+yjEPhwX4SkBQoAg+VNYBoKVm
+wPSlAadzEC9S0gqXM+P3EmIcSJwPzaNo7/Y3h0W3iK46E4jTCt8whBW8UI3C3/91
+yC4uS4aJJgH5wGty5J2kzveUMM83ww==
+=jyt9
+-----END PGP SIGNATURE-----
+
+--3eg5egQkNDb+6Uv+--
