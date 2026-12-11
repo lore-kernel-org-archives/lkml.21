@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797027012;
-	b=F+LndnsRP+or8xa8laz5nXbYyEqQ8AIsMKDm8E+/afDyAlcvq+GnMMZnh//5yenAxVyr
-	 N+9nJKSFfoAumsipmnon+ivDoL33knF7xTiSIGQY8XviIzax1Xhc4fBNGzh9pDaaOGgez
-	 xAHHZZrigTpdufYPWaEp4DiEF8PDdqu+G0MRgQNBI1ZBgwm3Z3OhAq+n0vaQcb58v+OMx
-	 GjpZPq4WC4/9h2mLfLxguweFW1Y7DFJA4OsOXTLpE42e4PovXh8lKOnpfEPsGFycqhIzo
-	 yR5xSdvYh/HXTeEP+nBvVl85QN6kYF2OyLTKAEsfDglF1Mf4OZsf+VyHEL6aUCjqfZA==
+	t=1797027016;
+	b=vxn01j72pUjYVyK+Jp8NIe8Lzf467GSwiezk201Mk0SjiCsjIuUTmawP5bqHXqOoAmwD
+	 dfycpbk5RKm7qL4MdIIYjgDyVqx/+kf14Cx0j4rgxpX0is/AAtrYDna3rbvn8UqXYJx8B
+	 oQn4mlwD9nyZUkfCtOq55MYDWbCd2XPQRIdxgHXURbBNPFptRR6fNu+VYHYPc3AailFcH
+	 08gi7FPIOLXs1XWC2v2kXwGDaaQfAeoJPu1UTVWu+RU6MCmG3zQxXnmw436Y36V7eSaf2
+	 0QAjOCYcIk2oHk5y0ZxMDt9IKcfCEhrvl0jIciWwn0wVNm4+Mfnt2hJRjDfiAKt8kTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797027012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797027016;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=YWNVKWVPftU1jfIhEiCk4pWqCHU2oXKkC7/6GbdhNJo=;
-	b=kStbxfdXxDzAX+Hj0xs9SN1K2NJ8eVWsgeKfKBjR+1Nxkjb7/wj/j7wd3xLcnpfb48CP
-	 DbL73enjysSXE0x05VP4xLIR4F1apA8JUkSJfVJvIQW90M3BK7HXZkV/fkuLmo529xebh
-	 L/EagIjiM5eEvKmhyD+79CW4BnQX5Ybx4GXnoIpnk/2gEPs548Q4qEV9TlYNZBCoz3TQu
-	 DILlR8l9ki4AecbJYwbK0PjS+YrohDlEVoiw1XK7nVb31P6JD2O46oupVrqZvZ5Bj7EP2
-	 fvRl8OtJWhSavxT4LrpoD7Y/yidkGAutWkTg9OJX08NEyjxyzkW7NPVLg132aldu6NQ==
+	bh=zZ0ZExTO+GqZBPAmd5tDvdhBgZxHdyfGlEgdJ2gP6/c=;
+	b=pAxvX9WSePAQbH5pWV5x3O2Fv9AVvZGW33sOlNHrKr8LCA8ct1QWVXW9HTxgUB1PJv2T
+	 luaTJ4ItZca1MsemIfeCGJxIQhWHannllout5J2OIiCvjL4NXyDYFhoI25YG1FS8t2UtC
+	 IMWsz/hfRvOH62uTKsv5Rl0HYOwKXZXMLX0aD1yYhNBIpEdmUPJ+NT9cu5McG4qxqT9kk
+	 LTfS7fArLVwC6Ar8rBGhgxk6fI/KKN6T7piXdMXS8guFqbWOyjWdwawxw9NECZB5ijefz
+	 oLNEfwVzkZQx9njoiJX2Br+7veV7GRYfD7Tl+uQc3SkP6AuKwzP5laR8T67m3ztIDlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=icpC89cQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghK6ZyUn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64334606A31A;
-	Fri, 11 Dec 2026 22:10:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A740606A338;
+	Fri, 11 Dec 2026 22:10:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=icpC89cQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0F471F01567;
-	Fri, 11 Dec 2026 22:10:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghK6ZyUn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 643A81F01564;
+	Fri, 11 Dec 2026 22:10:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797027012;
-	bh=YWNVKWVPftU1jfIhEiCk4pWqCHU2oXKkC7/6GbdhNJo=;
+	s=k20260515; t=1797027016;
+	bh=zZ0ZExTO+GqZBPAmd5tDvdhBgZxHdyfGlEgdJ2gP6/c=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=icpC89cQRqtEwdogS2nPJ/yRbTsxLnt3oeBXEGNU7kVZYX4J8UVwyk7TmRvzkOKVt
-	 NGZQzDVSnIGxnkktZ3WZty0j3J2lYnpWcKfrYBCSJpNi/I/qGiNiCLdhmhV9WDNErP
-	 4dtYfQwkSC/K+gq4ddYnUD3ckKEtfsdV/wnETfWsCL3VWVPJOrj8bcae1mL0IgCF/3
-	 IoPwBFvX8xBvdSZ0u+VsyhSmhdQbDpEJZAHJlesBdmZWDjQANgSmvuYQJscTqr8/8D
-	 SDJkAzSWwTns633ZYsvbKwB3W8IxTfaaS6+8f6mXCUX9/nxUfP9TBDqk0xeZxBKbeB
-	 OLl4I7HtQLxug==
+	b=ghK6ZyUne1hTs4NFdr2bLt/io/mCZ15PHDVWyY9aMwmCKD0hltSZ0KNxcdqhIwGHy
+	 qQsFNllEmlX3klETD3lCNK+HHdhDPXkCIaS30iUjMmcr3Vha9TDFYVOC/N8NI5Fln3
+	 rZ4+Wj4KWxv6JG34/d+tWQd9OcJpMw8bVYna+YbnRBjPzbWCaWJGH+J1YIXZmAvDl/
+	 qALiyTrdP3kFwH+rv8J5HYEE4uoHW6ccQ4ZjJsSzy9uGGtSwdO3cZ2aZ8ARlxuiKQ0
+	 GGY7xSPejnkIHvsJ33Ltdm36P0Ofiaq89aFWy4Uz7gSZPyuQrJs8rlp8kUQ87zZJSQ
+	 IFRm9YM2h2bLg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C503808236;
-	Fri, 11 Dec 2026 22:10:11 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B523808236;
+	Fri, 11 Dec 2026 22:10:16 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,16 +54,17 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net: mctp: Reject duplicate wildcard-peer binds
+Subject: Re: [PATCH net] net: smsc9420: init spinlocks before
+ register_netdev()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179702701041.976783.9731452638032932143.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 22:10:10 +0000
-References: <20261204184302.70865-1-bugs@stellman-greene.com>
-In-Reply-To: <20261204184302.70865-1-bugs@stellman-greene.com>
-To: Andrew Stellman <bugs@stellman-greene.com>
-Cc: jk@codeconstruct.com.au, matt@codeconstruct.com.au, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ <179702701491.976783.17124686769109721185.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 22:10:14 +0000
+References: <3E0DE29C-0BDD-4170-8860-6D993EA99AAD@stu.pku.edu.cn>
+In-Reply-To: <3E0DE29C-0BDD-4170-8860-6D993EA99AAD@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: steve.glendinning@shawell.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
 Hello:
@@ -71,20 +72,20 @@ Hello:
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Fri,  4 Dec 2026 13:43:02 -0500 you wrote:
-> From: Andrew Stellman <astellman@stellman-greene.com>
-> 
-> mctp_sk_hash() hashes an unconnected socket and one connected to
-> MCTP_ADDR_ANY into the same bucket, and mctp_lookup_bind_details()
-> matches both against any source EID. The duplicate check treats them
-> as different peers, so a second bind() with the same net, local EID
-> and type succeeds when only one socket is connected to ANY.
+On Tue, 8 Dec 2026 03:01:43 +0800 you wrote:
+> smsc9420_probe() calls register_netdev() before it initializes
+> pd->int_lock and pd->phy_lock.  register_netdev() releases RTNL
+> before it returns, so at that point the interface is visible to user
+> space and smsc9420_open() can run on another CPU while probe() has not
+> reached the two spin_lock_init() calls yet.  smsc9420_open() takes
+> pd->int_lock right away, so it then takes a lock that is still all
+> zeroes.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] net: mctp: Reject duplicate wildcard-peer binds
-    https://git.kernel.org/netdev/net-next/c/c10eb8383b63
+  - [net] net: smsc9420: init spinlocks before register_netdev()
+    https://git.kernel.org/netdev/net-next/c/2b591642db43
 
 You are awesome, thank you!
 -- 
