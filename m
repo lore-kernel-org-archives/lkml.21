@@ -1,54 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001210;
-	b=UQcBhmrE8Nn0DRZeGrqnWZp1cWFCN/wc1fJQxFsvvhBS3D7NhfHiVlTeo46F6z8T9q3V
-	 XiKKHEFQp+V2LL4sNb3UwtYrujPCTGIlV07p08DoI6vR9jUJm8POuqY7ldO6bZLe3DOcI
-	 JC2sTsOiHw8ZmarVjXF4/xbfe1mjURkww2SsX72iMq4uGIto44L7KPO+gNCOzkB6qVb+F
-	 zKVWkD8c0Rn0eeU7i7S444OltmA42FlM59ueJdbUu6CE17QT8mPX8MuEI2T9NmCZaBaTc
-	 AXP9MK3LhF78Rz8K0riOVCAm1TPcX0de8zBes8JyP4EtP4bVREJAc1zdy7IoPcKWIBw==
+	t=1797001229;
+	b=I1CnXJiNDRIfjdl55mGiYoujme8F3Ubd/c9b2k5V12ihNcIUX7hda7oJgnKPoczOyMq6
+	 8pU0RqjgV9wefGoSmdrmY3O0vrWWOnCFOaV2+UQCzofS4BRNowZ1tUcD+icXK5xqN2dbB
+	 IoGRehtFF+29pQ+615rz5KL8pwk7l2FPzEYFWCuHImcDB+LkzDWDyu+voPhnuYwwtWX/g
+	 KNkXxFoOhXZpWWl6vWwIpA2vTrojS5U+IkCvuVO0cAWXgZ4rh1KO5GpOXWOm030pejRA3
+	 kkEucYq5jqNXi8e5lpdILGG16ZVYc5LnVh8LFfke5ZKVu/rnolBrRVPuoCdeYk/Btog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001210;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=iTfYyBgdfgvqUozgCw7MbRWYmcIamO8j+hh8iAnKkxE=;
-	b=cWuSmwG0JETwOKxQgNzV+CXiqtLJoqk65hKIvAeEHSovWlAPA4Cc7xF9sBhHhiAMWgMd
-	 z0Do64hfeauiNucE+0bYCAFMbgfAEwf1Xon57YU/K7xc0gYvVMVH6twFOD7sKS96Mlpla
-	 MYxvCcuEgLknw1nFQhrwhHIXMWXOsLiEFB3EGJJXsi5T0TMa+1jCXhjjZrHxK6UmFp7ub
-	 dCpcKdTid9XQ2nMMFsREH5A48Py+PZUwmohoX6zc7vItxS5wWiVv/YFrEphtfpgdYVDCt
-	 6UzVfVTJgx1oPuV9X2KXeROivYgBXMKmANA1J35IpfITtFwQD47qOxfPV8JAz1VoSDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001229;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=uTF4aARMAfRCov2wAobHzrF/tjX6cikaPwv0VQbYh84=;
+	b=vq23B9RM4Py8mRRwwN53pVQeVGKn7NOQW8QjbrReix/cV5oCP+6f6Zm8oHQs34pfGdnr
+	 KVpI8q+Sc2YDXN7oODzjOhM9zM7C5rjJgyO3UyEh/5f9AYlynzeYezrMNudG4NaZR0rhj
+	 suw8Z+r1329ov2UudQaXGva0q3NNyuQfCQZYu4oxrZqzcmko0kIF5mZ5QI08Bw4j5AoE0
+	 3sM+ZxZslnmN4IL/h8S1+x6JKs/OGp0OoGX81FWhrVx+XQPBb76bzMBnOM2y04wMEbtbi
+	 O3Prm27W6Qyy7DJ2N3rouzjwdslZ632DvRAMbGgo/U/ZJVBxt0YBPKLlMCPuUfjoZsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Vf/Q1sDR";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="XBZ8Tas/";
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0D79606A325;
-	Fri, 11 Dec 2026 15:00:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E37B606A31D;
+	Fri, 11 Dec 2026 15:00:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E37B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vf/Q1sDR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5F491F01562;
-	Fri, 11 Dec 2026 15:00:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797001209;
-	bh=iTfYyBgdfgvqUozgCw7MbRWYmcIamO8j+hh8iAnKkxE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Vf/Q1sDRgchw32mVjBlA1c9S3vzc62bWnUmhJpJhwez1TWLFDIBy8gsQoEWXwJc0L
-	 NCpzkR8XC7Re8vEAIz2g2KGF6SNT8OyfnpqnU+3WMUJx8oi/CQdUs/edt+hAMKNMHt
-	 VJouFQaEvbnPQAvpV2qIV2LgURuosec0wyDp4FiU=
-Date: Fri, 11 Dec 2026 16:00:06 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Oliver Neukum <oneukum@suse.com>
-Cc: Timo Joannin <timo.joannin@gmail.com>,
-	=?iso-8859-1?Q?Bj=F8rn?= Mork <bjorn@mork.no>,
-	Greg Suarez <gpsuarez2512@gmail.com>,
-	Gui-Dong Han <hanguidong02@gmail.com>, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+eb8f169da355a394fe04@syzkaller.appspotmail.com
-Subject: Re: [PATCH v2] usb: cdc-wdm: fix double submission of URB
-Message-ID: <2026121152-lullaby-barometer-610f@gregkh>
-References: <20261203121557.249197-1-timo.joannin@gmail.com>
- <adee423b-adf8-40e0-8eb4-aa09eaf79a39@suse.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XBZ8Tas/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797001229; x=1828537229;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=uTF4aARMAfRCov2wAobHzrF/tjX6cikaPwv0VQbYh84=;
+  b=XBZ8Tas/YQkImJDu1vVQvRHFALYdqkrNEqSKRGdFnCKbA9pj83zXs/U9
+   Zn33CjvY3HMyK1Qw2QQ+lFrnfFRApEGuj1GJAoWgEds6EZs3c0UFCpmkW
+   JDsGCQT2r955H/75D9ciAL6f7oRNC8UJDvIH/okAZiSvSZaQ0+1iOraGj
+   s3VtMcsxwpenj3RnoHGNFMlV7VYRjgjcdv+6KMXYxgCs7MsNW3Z67n1vF
+   3yYIo2XFjdDn6KfFuZ0HxYLWNrMsLbjiE1U0+Rh7S3vBBBZRROWGNHpZ4
+   4H171Pl8TaHFQfaNZIINvukqU64PJhptbHJG8b3pr0Mox5KR5rrHoIKqW
+   g==;
+X-CSE-ConnectionGUID: 9fAL5uKUQVaS2pDTXneqiQ==
+X-CSE-MsgGUID: 9unIqC+bSXWZ62E3ejrC3Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6040519"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="6040519"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:00:28 -0800
+X-CSE-ConnectionGUID: 2Vkglx8ISiaCCe09mSmYQQ==
+X-CSE-MsgGUID: Q7X8eHgGTVeNsQKNISexnw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="16003436"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.215])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:00:19 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Fri, 11 Dec 2026 17:00:13 +0200 (EET)
+To: Lee Jones <lee@kernel.org>
+cc: Jorge Lopez <jorge.lopez2@hp.com>, Hans de Goede <hansg@kernel.org>, 
+    Mario Limonciello <mario.limonciello@amd.com>, 
+    Muhammad Bilal <meatuni001@gmail.com>, 
+    =?ISO-8859-15?Q?Thomas_Wei=DFschuh?= <linux@weissschuh.net>, 
+    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>, 
+    stable@vger.kernel.org
+Subject: Re: [PATCH 03/10] platform/x86: hp-bioscfg: Propagate negative
+ instance ID on attribute store
+In-Reply-To: <20261207175250.1097664-4-lee@kernel.org>
+Message-ID: <87be3a70-ef9d-bf95-407c-d15fa08ce367@linux.intel.com>
+References: <20261207175250.1097664-1-lee@kernel.org> <20261207175250.1097664-4-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,36 +83,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <adee423b-adf8-40e0-8eb4-aa09eaf79a39@suse.com>
+Content-Type: text/plain; charset=US-ASCII
 
-On Mon, Dec 07, 2026 at 12:46:29PM +0100, Oliver Neukum wrote:
-> 
-> 
-> On 03.12.26 13:15, Timo Joannin wrote:
-> > Syzbot found a bug where "URB submitted while active".
-> > This is because service_outstanding_interrupt() doesn't check whether
-> > WDM_RESPONDING is already set and allows it to resubmit an already
-> > active URB triggering the warning.
-> > 
-> > An earlier attempt to check responding in service_outstanding_interrupt()
-> > was reverted in commit 1607830dadee
-> > ("Revert "usb: cdc-wdm: close race between read and workqueue""),
-> > because wdm_int_callback() left WDM_RESPONDING stuck at 1
-> > and service_outstanding_interrupt() decremented desc->resp_count
-> > before checking the bit
-> > 
-> > In wdm_int_callback check the desc->resp_count before setting
-> > the WDM_RESPONDING bit so that when desc->resp_count >= 1,
-> > we leave WDM_RESPONDING unchanged.
-> > In service_outstanding_interrupt() bail if WDM_RESPONDING is set
-> > before decrementing desc->resp_count.
-> > 
-> > Reported-by: syzbot+eb8f169da355a394fe04@syzkaller.appspotmail.com
-> > Closes: https://syzkaller.appspot.com/bug?extid=eb8f169da355a394fe04
-> > Fixes: 73e06865ead1 ("USB: cdc-wdm: support back-to-back USB_CDC_NOTIFY_RESPONSE_AVAILABLE notifications")
-> > Signed-off-by: Timo Joannin <timo.joannin@gmail.com>Acked-by: Oliver Neukum <oneukum@suse.com>
+On Mon, 7 Dec 2026, Lee Jones wrote:
 
-Oliver, this means your ack will never be picked up by our tools, so be
-careful...
+> Both ATTRIBUTE_PROPERTY_STORE() and store_password_instance()
+> call get_*_instance_id(kobj) and skip validation when the returned index
+> is negative while leaving ret == 0.  Subsequent code then indexes
+> bioscfg_drv.<type>_data[i] or bioscfg_drv.password_data[id] with a
+> negative error code, causing an out-of-bounds memory access.
+> 
+> Propagate the negative instance ID into ret so the error path is taken.
+> 
+> Fixes: 5f94f181ca25 ("platform/x86: hp-bioscfg: bioscfg-h")
+> Fixes: 8646a3b5ee3a ("platform/x86: hp-bioscfg: passwdobj-attributes")
+> Closes: https://sashiko.dev/#/bug/linux-a0630072-c3ab-4ff3-990c-00e48d8d73e2
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
+>  drivers/platform/x86/hp/hp-bioscfg/bioscfg.h              | 2 ++
+>  drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c | 2 ++
+>  2 files changed, 4 insertions(+)
+> 
+> diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
+> index 94619c034187..1aec8a356e35 100644
+> --- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
+> +++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
+> @@ -335,6 +335,8 @@ enum hp_wmi_data_elements {
+>  			i = get_##type##_instance_id(kobj);		\
+>  			if (i >= 0)					\
+>  				ret = validate_##type##_input(i, attr_value); \
+> +			else						\
+> +				ret = i;				\
+
+Could this do the normal goto based error handling instead of this?
+
+The entire macro is super ugly chain of delayed error handling.
+
+>  		}							\
+>  		if (!ret)						\
+>  			ret = hp_set_attribute(kobj->name, attr_value);	\
+> diff --git a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
+> index e7921d9295e0..e58b1a457347 100644
+> --- a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
+> +++ b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
+> @@ -103,6 +103,8 @@ static int store_password_instance(struct kobject *kobj, const char *buf,
+>  
+>  		if (id >= 0)
+>  			ret = validate_password_input(id, buf_cp, is_current);
+> +		else
+> +			ret = id;
+
+Ugh, what I'd like to see here is a direct return on error.
+
+That will require using __free() for buf_cp.
+
+>  	}
+>  
+>  	if (!ret) {
+> 
+
+-- 
+ i.
+
