@@ -1,54 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.191
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.245
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796959475;
-	b=0qyxgGQju/8YgDJFSwVlFYty0ItgSkqZh7HjkO/rXVybGR39pBFFkUl3LnMh4+m42j0G
-	 wxN5u3GfYKK1ZgVuYVgCUdFTE9mjHhKSRZxzSHoEymYjvkwztlfFsWc+6CivyqMURt0Eo
-	 OcODcnmQvdcIf4HlnSHKGQJoFWOJYcPoRjAV3q+fUzEwhW/Hgd9qAhwah93ySg5cjNGf+
-	 pJUUTpdqs5r0ZAFWQB8UzxjgNrH9F4oQ3zk3s+i1fkBTyY6L+DpCjVZrp7Mlkor8GcqoA
-	 u8BZ3GCiUCJqfmT0FWmw7wmwWgLebc8xX/RDSlreCRukz64Ip2ModHpWVAGYwXc7I1Q==
+	t=1796959480;
+	b=HSousQFT+RqJ/Qd9QtJyi/v21cqdIsNgVynABMoMv2jgVp1WEl7tkivvEB2o04FAjAqQ
+	 w/AxTjzfaz6X+7x+WhmfnLF3P2A95VVbtJlbm90a01zA1hYyeI6UI6q9KwWBRkS7zduNP
+	 Aa9R/NlsPSa1pu98wIWH3sdRogBlHrVIjxEeQogqQjp7Bwg1/kcRnzt2Nj9STofowam1b
+	 +XNf9qtXi024BhIbEilRXCGkB2ooQW0dXp4Curd6dMbPkSoHbmWHhJ3tmn9AHmcbybCO+
+	 cSRSR3ozwVMTbX0Gs+mS5AHWrYws+fxRECbYQYBkz2J2tlFWVEJEnJQ7RNV3X7V2S/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796959475;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=J/v6wmn45LmTsVVjaaajvoIc0i34l3keUW4aqKQLf2A=;
-	b=UZCr3zSH1XVrHpT8Av4R15iQpRmodmnkmx84tXFoEhchczN3aaojdOvUsr3U5Gk7BBhK
-	 xOJIb2ZKpi4aGIGA7e8ysi7ijzGN8eGWOfFXDADelzv1ZL+D64w1bAdXw25LoKdmrOOX4
-	 k4CA8rPECEMw2K3yd9PPpP2lg0wqiypnYpy+YhPDnLRmNQF8VBGnE4lEtxiJcmW4Caj/T
-	 8+ikHTr+PdwsVNUtEmmUGjnqHSRg5Et1r/5W6UpEawUCX4JTCNA6cCLXq+fIOUApEDsjs
-	 Hnd7Ra2ALoc+WLX4Kp1xMQmwoshcjWsCYUqry4at9WmrNNCaDiPQxdv/dcTarWachLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796959480;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=AVOBLBWOm8XgxcgpGBvblMVihz8JLIg9u1yvw93bglc=;
+	b=Bn+oRMsUrk9F21s6F0W9VO9Q6Lk3pcpRxFDZV51iAx0QWAeCsI1NbaQfE/qqCjiQAKaa
+	 eYI/ycDNX1dm/GLBXEoSugyYjBOJKS3x0dl2XJhP7FNypLU8cxRg3oKHSZuM7vSCAo/Pq
+	 AZiStbzNdQfwqPgxU6Xj82pgKBds5BGY48NzPFoytL/CKzUkkn0chrYwi+iPJV9QfN21a
+	 V/HKtM41SM+1V12rLieEH9gzgRtaJdMWYplkDNQp9XEJqBFgLgEpjP1To1WHUzz40y99J
+	 q/Om1VKg+zoF7dxHlccAxO9+86LojS3XA0OneWKX95mSKOcQ9feTHq5ErcCZ/HyxNYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kmLRykcW;
-	arc=none smtp.remote-ip=91.218.175.191
-Received: from mta0.migadu.com (out-191.mta0.migadu.com [91.218.175.191])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=UB9qCG+c;
+	arc=none smtp.remote-ip=203.205.221.245
+Received: from out203-205-221-245.mail.qq.com (out203-205-221-245.mail.qq.com [203.205.221.245])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 386A2606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:24:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 386A2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8B34606A32E;
+	Fri, 11 Dec 2026 03:24:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8B34606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kmLRykcW
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=DMbxwl9P2rNAIkYtLzXfJzXgStA+SDRxzeSqCmektfM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796959471; v=1; x=1797564271;
- b=kmLRykcWxvCl9R83zujMyuKvTBOvWXfmF/NbD1sgg2GLNzUUQsa+x1ikwMxVI4B9CMCQckgF
- 4AKGodEcBYF2PpjFEK2ExvgL1qfyqawN/Qq/WSe4aCQVdAgRVGVlx4QH+sVZH3aFZWr1X7sjDaZ
- 66boEMKsEytvgcpHXTl7HNwM=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 178e9abf7c551ed7;
-	Fri, 11 Dec 2026 03:24:31 +0000
-X-Mizu-Trace-ID: 178e9abf7c551ed7
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <2efc76f8-ebd0-477a-a144-b8f4ed0013f8@linux.dev>
-Date: Fri, 11 Dec 2026 11:24:23 +0800
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=UB9qCG+c
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796959469; bh=AVOBLBWOm8XgxcgpGBvblMVihz8JLIg9u1yvw93bglc=;
+	h=From:To:Cc:Subject:Date;
+	b=UB9qCG+cRHp+29zPmWjTO+UmJXQRCu6QwQzmOxiEKj36JjqGG6A8QlwgWJxhzOsSw
+	 gnmAwAfgJv9VcPwR1Tq/xTIEucfwk7fz2oAKg0pUgTPMjsqpDw53HXvTnYK/pAsrI9
+	 93T/pR+0+tDYv/H3n+60PhbS8NjYnMmQwAcw0w/U=
+Received: from HF ([183.15.201.1])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id 61881808; Fri, 11 Dec 2026 11:24:24 +0800
+X-QQ-mid: xmsmtpt1796959464tzsykyc8k
+Message-ID: <tencent_79CEAC82BF4708EF9E927FC55007C6773E09@qq.com>
+X-QQ-XMAILINFO: OZMlMiGBv3y9S/SRlkh+bjghK/5AxBnpTwvVDe5k5X/Lmd9R8QAFE9xfhuvyNk
+	 jRaG3DhCNiat9V2e3ms6t8W7NEQHuQkm565RKSPIqKDBPgvb5KhLCAerMtDd+d5l+5Sv4nRg6uJ+
+	 5QITFDKbwq+kmkXAJ964oOlbotIIupfk2XjmZoBRuvD67Hk8OqsPollg7/q3sIPX8HQQC9UDJSHK
+	 E1xTn+O2TGzoFF6aTl0b7FcUTSr54rARvICCku8vBOfGeRSoYX6Rke3HoA19sqnyG25+YQjdPstl
+	 lu1fOFocs9Ny9Tew75wTTDvSzU/jkk1tQh5gaobWvg2G9pHVkdPdXXqGj/KxRp6zFtemXQPlS3dR
+	 NXE4ii7oUE+tnEWz78NP8EFcyn6rEIVRVO6hl9Qstm4QDgkpw0jci0uo+muLQnG+pruYU+2+vUvF
+	 KEvTweErdUrK1RAUrgSLwQPbBD0mwNNNPwgib6Pms3ShrvNlVMH4J5obaIPSH9k43ptkxnIPrJhJ
+	 GUtN5wyJm5IMvxPTf3pk507RUGmeDlYLuMvwEmMaP9+3hFpXf3+skUA2FW2xwGzfDvHEVmRVgAdM
+	 9n243N2gVXlU+A2vYzxJQB1t+lnrQiSGkg8vEbqxd4NuI6OEBZZ9i4sXRJX/9A6TLbIdlrQKjJSO
+	 OLsaLzbbj/7RUEIl7MzNN8d1Ry34d3rpdfe3Ax6FrYiKfYnomSWNbcSE3VQM7mE8VR0GXikHLGfg
+	 xw+UwcGr5PnIynUKjYbvJBGTWI/1zD6mmF27XQ3WyTgIbEH3jMusrlc0G3sB89ZLT2U02mtEWPBY
+	 Fn7PS6UNlpU541RZNK5cV2rQCSJRMaTFpt1/aGGQmJahsw4KxIQc8cR4KS3r5JEpfkhI6ia9DTVk
+	 EeolUd3M7xzp7aOyNlGrmd9uEcU2Ystgnmb7TaLsxMk4KWe5YI97UYSpx2+RuI1FHH4C+I+r49cK
+	 zZ0qb/CGIBAjpMluiGvbKrGQnMOKzxfEMy+x9y9Bmcvt9DljAA2lEd3cGFbiHCGw1M8uUd5YOoLg
+	 Snq/CfTttMZWkPF8hYToNXWCZNbiNfyend+0s5uA==
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: Hefei <3066883572@qq.com>
+To: dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	linux-fbdev@vger.kernel.org
+Cc: neil.armstrong@linaro.org,
+	jesszhan0024@gmail.com,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	dmitry.torokhov@gmail.com,
+	lee@kernel.org,
+	danielt@kernel.org,
+	jingoohan1@gmail.com,
+	pavel@kernel.org,
+	griffin@kroah.com,
+	rydberg@bitmath.org,
+	deller@gmx.de,
+	3066883572@qq.com
+Subject: [PATCH v7 0/6] Add VIEWE 7" JD9365TX MIPI-DSI panel support
+Date: Fri, 11 Dec 2026 11:24:24 +0800
+X-OQ-MSGID: <20261211032424.1848-1-3066883572@qq.com>
+X-Mailer: git-send-email 2.55.0.windows.5
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,117 +98,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v1 1/2] tcp: do not queue post-FIN segments in
- tcp_rcv_state_process()
-To: Xuanqiang Luo <xuanqiang.luo@linux.dev>, netdev@vger.kernel.org
-Cc: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>,
- Kuniyuki Iwashima <kuniyu@google.com>, "David S . Miller"
- <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-References: <20261208085242.826100-1-xuanqiang.luo@linux.dev>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <20261208085242.826100-1-xuanqiang.luo@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+
+Hi,
+
+This series adds support for the VIEWE 7KF82 7" 720x1280 in-cell
+MIPI-DSI panel based on Jadard JD9365TX (2-lane video mode), plus the
+I2C touchscreen and I2C backlight MCU on the same FPC.
+
+The programming model is not the same as panel-jadard-jd9365da-h3.c:
+page select is 0xDE, unlock is 0xDF, and the lane setting is 0xCC.
+
+Tested on Raspberry Pi 4 and Raspberry Pi 5. The dtoverlay is not part
+of this series:
+  https://github.com/raspberrypi/linux/pull/7633
+
+Changes in v7:
+- Rebase onto v7.4-rc6
+- 20ms delays use usleep_range()
+- v3 did not build on drm-misc-next (of_drm_get_panel_orientation).
+  v6 and this version call drm_of_get_panel_orientation()
+  https://lore.kernel.org/oe-kbuild-all/20261125220244.8Pj15HWb-lkp@intel.com/
+  https://lore.kernel.org/oe-kbuild-all/20261125235231.H9Nhpv9l-lkp@intel.com/
+- Recipients taken from scripts/get_maintainer.pl --no-git-fallback
+
+v6: https://lore.kernel.org/all/20261125102130.256-1-3066883572@qq.com/
+
+Thanks,
+Hefei
+
+Hefei (6):
+  dt-bindings: display: add VIEWE 7KF82 JD9365TX panel
+  dt-bindings: input: add Jadard JD9365TX touchscreen
+  dt-bindings: backlight: add VIEWE 7KF82 I2C backlight
+  drm/panel: add VIEWE JD9365TX 7 inch DSI panel
+  Input: add Jadard JD9365TX in-cell touchscreen driver
+  backlight: add VIEWE 7KF82 I2C backlight driver
+
+ .../bindings/display/panel/viewe,7kf82.yaml   |  67 ++++
+ .../input/touchscreen/jadard,jd9365tx.yaml    |  63 +++
+ .../leds/backlight/viewe,7kf82-backlight.yaml |  46 +++
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ MAINTAINERS                                   |  21 +
+ drivers/gpu/drm/panel/Kconfig                 |  11 +
+ drivers/gpu/drm/panel/Makefile                |   1 +
+ drivers/gpu/drm/panel/panel-viewe-jd9365tx.c  | 359 ++++++++++++++++++
+ drivers/input/touchscreen/Kconfig             |  12 +
+ drivers/input/touchscreen/Makefile            |   1 +
+ drivers/input/touchscreen/jadard_jd9365tx.c   | 352 +++++++++++++++++
+ drivers/video/backlight/Kconfig               |  11 +
+ drivers/video/backlight/Makefile              |   1 +
+ drivers/video/backlight/viewe_bl_i2c.c        |  83 ++++
+ 14 files changed, 1030 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/display/panel/viewe,7kf82.yaml
+ create mode 100644 Documentation/devicetree/bindings/input/touchscreen/jadard,jd9365tx.yaml
+ create mode 100644 Documentation/devicetree/bindings/leds/backlight/viewe,7kf82-backlight.yaml
+ create mode 100644 drivers/gpu/drm/panel/panel-viewe-jd9365tx.c
+ create mode 100644 drivers/input/touchscreen/jadard_jd9365tx.c
+ create mode 100644 drivers/video/backlight/viewe_bl_i2c.c
 
 
-
-On 12/8/26 4:52 PM, Xuanqiang Luo wrote:
-> From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-> 
-> In TCP_CLOSE_WAIT, TCP_CLOSING, and TCP_LAST_ACK, a FIN has already been
-> received in order, so RCV_SHUTDOWN is set and tp->rcv_nxt has advanced
-> past it.
-> 
-> tcp_rcv_state_process() currently only ignores segments with
-> !before(seq, tp->rcv_nxt) in these states and falls through to the
-> TCP_FIN_WAIT1/TCP_FIN_WAIT2 check:
-> 
->   after(end_seq - th->fin, tp->rcv_nxt)
-> 
-> An overlapping segment with seq < tp->rcv_nxt whose payload ends at
-> tp->rcv_nxt and carries FIN (e.g. seq == tp->rcv_nxt - 1, 1 byte of
-> payload and FIN, so end_seq == tp->rcv_nxt + 1) bypasses both checks.
-> tcp_data_queue() then treats it as a partial overlap, queues it after
-> the FIN on sk->sk_receive_queue, and advances tp->rcv_nxt.
-> 
-> Repeated segments keep queueing post-FIN skbs, leaving SIOCINQ/tcp_inq()
-> non-zero after EOF and causing __tcp_close() to see unread data and send
-> an RST (LINUX_MIB_TCPABORTONCLOSE).
-> 
-> Per RFC 9293 section 3.10.7.4, also ignore segments with
-> after(end_seq, tp->rcv_nxt) in these states. Call tcp_data_queue()
-> directly when seq < tp->rcv_nxt && end_seq <= tp->rcv_nxt so pure
-> retransmissions (such as retransmitted FINs) still trigger D-SACK and an
-> immediate ACK, without falling through to TCP_FIN_WAIT1/TCP_FIN_WAIT2
-> (where subtracting th->fin is still needed for the peer's initial FIN).
-> 
-> Note that overlapping segments carrying new payload past tp->rcv_nxt in
-> these three states previously fell through to the TCP_FIN_WAIT1/2 reset
-> path (LINUX_MIB_TCPABORTONDATA + RST), and are now ignored just like
-> seq >= tp->rcv_nxt segments.
-> 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/all/sashiko-outbox-233462@kernel.org/
-> Closes: https://sashiko.dev/#/bug/linux-ddef83cf-eb5a-48d6-b4ef-687a557a5260
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-> ---
-> This issue was flagged by Sashiko as a pre-existing bug when reviewing
-> an earlier posting ("tcp: avoid a stack canary in tcp_rcv_established()"):
-> https://lore.kernel.org/netdev/20261124130631.1886963-6-xuanqiang.luo@linux.dev/
-> 
-> Reproduced on an unmodified kernel and verified fixed with the packetdrill
-> selftest in patch 2.
-> 
->  net/ipv4/tcp_input.c | 10 ++++++++--
->  1 file changed, 8 insertions(+), 2 deletions(-)
-> 
-> diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-> index 50c0da17923e..5215d99a5e54 100644
-> --- a/net/ipv4/tcp_input.c
-> +++ b/net/ipv4/tcp_input.c
-> @@ -7485,7 +7485,11 @@ tcp_rcv_state_process(struct sock *sk, struct sk_buff *skb)
->  	case TCP_CLOSE_WAIT:
->  	case TCP_CLOSING:
->  	case TCP_LAST_ACK:
-> -		if (!before(TCP_SKB_CB(skb)->seq, tp->rcv_nxt)) {
-> +		/* A FIN has already been received; ignore segments at or
-> +		 * extending past tp->rcv_nxt.
-> +		 */
-> +		if (!before(TCP_SKB_CB(skb)->seq, tp->rcv_nxt) ||
-> +		    after(TCP_SKB_CB(skb)->end_seq, tp->rcv_nxt)) {
->  			/* If a subflow has been reset, the packet should not
->  			 * continue to be processed, drop the packet.
->  			 */
-> @@ -7493,7 +7497,9 @@ tcp_rcv_state_process(struct sock *sk, struct sk_buff *skb)
->  				goto discard;
->  			break;
->  		}
-> -		fallthrough;
-> +		tcp_data_queue(sk, skb);
-> +		queued = 1;
-> +		break;
-
-I think this hunk is redundant.
-
-With the new condition, a segment that gets here must have
-seq < rcv_nxt && end_seq <= rcv_nxt, so in TCP_FIN_WAIT1/TCP_FIN_WAIT2
-
-	  after(TCP_SKB_CB(skb)->end_seq - th->fin, tp->rcv_nxt)
-
-is always false, and it ends up in tcp_data_queue() anyway.
-
-So we can keep the fallthrough, right?
-
->  	case TCP_FIN_WAIT1:
->  	case TCP_FIN_WAIT2:
->  		/* RFC 793 says to queue data in these states,
-> 
-> base-commit: 39920e20d7e3adea0ae70955bd7984d7f54c9c16
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.55.0.windows.5
 
