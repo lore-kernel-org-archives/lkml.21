@@ -1,111 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997959;
-	b=tV31nt5qbRk/Q6rc5wbunfgxbi56eckuBW8xx54MvFB/18Q0CLm7TUN3CIaa1vGv+ca+
-	 lR8pckSWffTwv9y8GjzbWtuJVb8zifLaToF3BrU5beWMvKWn9aTOzSB2CPe5ohz16wMpr
-	 ZuCLPMo/sLzXsy8/9SaH/JFCTTYuOphgs8pQvz1QPCixsQ7qUEAC2KCbwGce0lUASAVky
-	 646dhYFnF7eSO2Wr1tBeVLZQJmTwR/UaeIPRw+aXWFkZeVhd024ko1dveLG3eRTI1ZtvR
-	 piOm5ox4ma0q/0vjfN4rlobV83KBn5TQE53bUKb3RJndY9XA2HYXGCnpYGi95HQvNMA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997959;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=cwLqvb1BhK2D1BjMPdpt6wgIa6lsaMyDieoWGxM7dec=;
-	b=TDNZzRJgx4NGeFWVyuXKxMPZ8wVmnfnsc7RuLBPduvmY7/g76T9Tt581uX5/hh0VYtjY
-	 LFyz/XqiTSEDZaORC0udvzT+oQ19AOYHUs14Kc2jutZGLh2iydOneWS0viIfzTdqKKMaV
-	 qrYki7FJkShIwUcZZpchVBngeAHXyDdicxounSEkWjwsJ7hg+S502BFZYGLQ4a2kiXXT1
-	 bHkEjJHIw/111Gx75gQIT4aakgl4+/WJbrJU1j/Der6yG4d/bVWYU8djUAj71JF2pKcWs
-	 TK/l4HdqD9MFoexVWuiuFyFaP9Ugml43WsmonEKAJU0Ip9OsaaUuKSgMfnpYbh/0mHA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BiPNpW1y;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bVSO+xng;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796997965;
+	b=uVLuPLlg51IfPtz7h1RNnTwii9MADtXAu/RrNQsBp6K5S4sHFL8iEzDVpCHWfDdjuQJM
+	 pZ8M/UZENdufh/0mXJ9/9XcmPHAKbCdZDzXEfYcqmfM0VPQXl9eIn6F4WpTLvqyoyDVSw
+	 H0HheGCi2w+uiMBPizPuiQdmwW8Cc60xOm/MIbuRQ4XNva2lIBddEyow52Z9kY1ixk02K
+	 KfE38MUefMVAzm8AYxaNNf7NyKC/fPHZQgNwdGi49cT2baUwph2EBkqX8fCtlb7IU/aic
+	 H2N0Ip0A7KtqKoXOxAyx1/ET1MIKsNZ4s/+k+K6HIG0R/M3aWPiZdLz+vy0+TDIfYhA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997965;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=ttSxlF7m0SHIXscuV4zBWgNJeNix3NMy2rpXzS17+gA=;
+	b=VDNczS/rOTQIXrnhnRev9KrQ5LhFkdUebGUjMZ3I2A1uhexutBWHPqi332VEWr4AeFY0
+	 IG+udgenoLqULri8APdgdesXR/PRelSoNCz/pRYXv5Tvek7gYEcyny7quHd0iV56D5rhP
+	 Xl3u+1mH2KwMWSLix2DqtLjH0v64Ui6WQTszQI/AgMrOHl0/zwxzeHsSliJfr3GaU9Cp1
+	 Xkx3JMNG7syTlfsssvwkKaO74+PYodW3+dJlYaKKSKyhSjhAoIeYvVk3WsG5EUHjVR65A
+	 3o6UQIbRnV7drrhGHsFUQciUDFLlHESfCOwA+wsKrG2JwTQaKqfGUEsb98ykZwi0DUQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="DdG3YP/T";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FCF6606A693
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:05:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FCF6606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 304AF606A69C;
+	Fri, 11 Dec 2026 14:06:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 304AF606A69C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BiPNpW1y;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bVSO+xng
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pGrD2380588
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:05:59 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	cwLqvb1BhK2D1BjMPdpt6wgIa6lsaMyDieoWGxM7dec=; b=BiPNpW1y89dMGND1
-	gU8v/aPDAh4r8ae5zWoB0+8Dc/bvC+nEld1x+I2/cleVv7ksNm5KpZeQ2bdxjE2Z
-	l25RgVJ25ZIjvv5qXMO2oTttJ3IQF1S1vj9CT0qADTlSnLEO2q/kEc/c8LCc3198
-	P+dbqYmMHvcWDR6pbTOOkxLLgl7ceQBtRkecMcHqCbefyiYa3CdnrV58C0d7hNjh
-	boiUXiF5AmKKiSIo2pPG1zVycpMB6EpqYtQRLnN3ybscQCvG1rGTxHUe6y5WZ4zw
-	wf48apiN2x6VVtuFh6CpL2O9OIxPyQmLrlAzEQBuCZmoIY+dqHHEU2eLqwP0MzZd
-	l+MZnA==
-Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com [209.85.221.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg6fbansr-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:05:58 +0000 (GMT)
-Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f0282786c5so59370e0c.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:05:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796997958; x=1797602758; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cwLqvb1BhK2D1BjMPdpt6wgIa6lsaMyDieoWGxM7dec=;
-        b=bVSO+xnghMKNnWXLlhDfsbvKJG+lBEC9eHXyepoqNw3ueVKFEMJQ7/dk08lU6fGHEf
-         ioO8FkIV/WVFZ8NIJaOQXjxyNoTIaH3lCrmbcAaODIjVLjHC3BtumvDjlMi1P+daWbQ5
-         8VqWJnyIDVGbIqcfECm9XVeMPJMSFaJ9lcLeMYg/343nwy7XbFUeMLNwSRdBwwe831iL
-         iCN65nNPOtAkrP5L+N9os5/C9rzWgdgi+Ezg2Po+9QIUIDCoHN0LrU/ThZOKPI9QbYZ8
-         a7mCltwdCuUCeLgqTnVDqsDjJM2A11L5DTFC/SMBdVbaC3Hd9MnC/W9wflONUxIrx93N
-         kCpw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796997958; x=1797602758;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cwLqvb1BhK2D1BjMPdpt6wgIa6lsaMyDieoWGxM7dec=;
-        b=jGL16xtw9iaXWfyCZkcVLhYDBXf5wcavmzzg+3A7adT3H30SxSievdU9sor4rJkWZY
-         S9oAAyRqt0N5s2teHCtbAIYkAwQZZ7p+kIHzGLlwtlPnzkQi0+4xA0QXgGb6Aiqvxs9X
-         A2mJWIO7Q+6QvJXqJ1AkZfWpXwda7kqSUEBEzAaXCSK60SwRV9PiTqJiCSQxRwFIpumU
-         b4lS13iUoHwZbzeTHXkmXhTQOTt6S7NdvwY4tEn5bzRZ/qxEY9ECR2v9Vp4QzpJ2o4sw
-         dDwj1jqeJ94sMSc6D19a/tJxz3rVeCdBMM0WWQCDWvO6RmqWXc01mKC0Xr1FezdoXZMV
-         /WfQ==
-X-Forwarded-Encrypted: i=1; AL+hErEMv9baCnYltsLdCwvht2WS22PaSJRDJgNlTXmWuSfEXfIspiaZtcLB8fnbX6i6/alKR2/vxxllmmuL9ho=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFSDBq1mMAjq4JwF4xe/dN1Q1qPqDIWH4GKxryECcfRljEhvaZI
-	7a86bcXeDZIVZp1xRj5wz1yqv46nhC1fyWfkw9P5T/PEJllGkczmEDFCupxJng+GvI1v1l7wnPl
-	+9JC5uXoErQ1/TRTPUp7WbHpDOfj8UqCxWu8wmgfA9PAnP0bUM79Po3FOmADB6sP3/Fc=
-X-Gm-Gg: AZFdTZdeAJW9GAUID2DLXUvs2QqrfQdGtAK7Hc9xo80VYsQdGlELEBu1n3poBFPf9HK
-	K8/wnnxRAbSCFMO7/Mj1IUskT/v7C0l0+lCOlf4EvkImmtqzYDuECprBX9zYmIFIn4gmrUqwiSx
-	zROt9JQNsj9xa57UUOpl2edKxmcJxbdvre3z84iFPiVskT2yxLpjSoV0npR9nl3iGZ7zwdeo/Cp
-	fYq3nIFSVNNH8GIutCl8xjBNK8yavlpvotp5WvQJPJ+hXviapSQmhWxP0GrdMHXMk2Ti9F1N2a9
-	+rwx6vsG94bKt0mDigbKhbV4joSjNqejyLFBif223hcvomkrD38flvlMojDWzGu23u53XAocXcn
-	mtE7vCFXW3m/FGrUG5sS+2lY3gEQJUPV83fpKWo5uS8/VxcpyyJzN7e+1/i+mVjGIx+XxpcM=
-X-Received: by 2002:ac5:c011:0:10b0:5f0:3528:df2 with SMTP id 71dfb90a1353d-5f06c0c949cmr760284e0c.5.1796997957655;
-        Fri, 11 Dec 2026 06:05:57 -0800 (PST)
-X-Received: by 2002:ac5:c011:0:10b0:5f0:3528:df2 with SMTP id 71dfb90a1353d-5f06c0c949cmr760231e0c.5.1796997957167;
-        Fri, 11 Dec 2026 06:05:57 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d09509d0sm83371066b.22.2026.12.11.06.05.54
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 06:05:56 -0800 (PST)
-Message-ID: <e0c66fee-addb-417a-a2fc-7246d161ea26@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 15:05:53 +0100
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=DdG3YP/T
+Received: from pengutronix.de (p20030102af17cb000705791b5e148598.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:705:791b:5e14:8598])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 7F692202B21;
+	Fri, 11 Dec 2026 15:06:01 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796997961;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ttSxlF7m0SHIXscuV4zBWgNJeNix3NMy2rpXzS17+gA=;
+	b=DdG3YP/TlYmUIKPMRzWkBmFpAL/ZvxHabR/XqOjI8HaMq3boGT13Kt3SaB/aiLnLu9Q0jr
+	TxZ2YgqcFNgT+N/iKtOM5PalTVJ6uR7cIFbUMoXNRymR2mCCRZDddWEiD0D6d4obS5+KkF
+	t5/PCMz+bVfh+co8BUPo6ijIY80Z8Y6pXOv8bIgRTwkaYn4TyZiydlFuc+Zxkch8lRZyTS
+	Xhfnh0u9svvH7C/AH1CephH7Mw2nYBeRz79DfafA1zUdpvFdpZSmvxRNpcNA3tXYhjq+S7
+	h+GTAREn1dlfYg2zht/dgL+BlShnfC+gBqdUWA+0GFVVl/tLSqpr6OS+LWlhvQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796997961;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ttSxlF7m0SHIXscuV4zBWgNJeNix3NMy2rpXzS17+gA=;
+	b=Xlht3gFMlPxDnBSOiOUDNi8xzrr6UqOAeTqqJGQWrBqHUsQ7NlIh2Z9JnivQRV0mFHD192
+	S+4uim/uDZ3R6zVC2TI6Tdi0mQbbqD1msEXJq7l01vDjn77OFhg9JE8aWhvFDxhUHp0W2M
+	W1VZVjO9nohybGRU88VhoxSEy1FgI84qH7bi/lyhG8mmuRrUAt1nSQMltFWfrCDvvLK9zU
+	w2EEWKg8wwhKnwS23XIUu2C4fSGvkMsnTW6PsdjnQ9iReVbjgO6EXPlTbbuk2OGoISvjSh
+	KaTs74z9lqsVtp3A0W8MPcFwMiLi7dAvqt9d2pCUtRQ0wXlKTSxO1r9JcPg2eQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796997961; a=rsa-sha256;
+	cv=none;
+	b=CpPQbQtRiiKow4gonwfYMbq0gzfdYiYa9+PZsP9LsHntkDdK33hYqvW/UGMAUGDCnnrecz
+	OkivGtJmCcaqDaq9EBWVK0ii/qvVTSrt6AtSRnH0IuUFGN+ABCPdo/KfOliPnLTm4auba3
+	fB636309UkXpnQsvs5zmiem3EddYezPffR8OAAkHWUzPZk8VwfcxE7K9vyq2bsbsZCubss
+	+VrkzagoPR/OM5mH1tpKAGPj5CEhfWn76tUHv/kob2MZcvcD8SELxGJp5rKtCvpcuVLQHY
+	BsqLVZ0XJcx9gpoWj+W+BkmfZUbgtoz3Zm+beqgxFQfH2ZvV25Ps0E4P8gSRWA==
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+Date: Fri, 11 Dec 2026 15:05:49 +0100
+Subject: [PATCH can-next v3 3/8] can: gs_usb: gs_update_state(): convert
+ CAN state handling to can_change_state()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,62 +84,238 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 07/10] arm64: dts: qcom: sm8250-lg-timelm: enable
- SW43103 panel
-To: Abdur Rofik <rofikcoga@gmail.com>, linux-arm-msm@vger.kernel.org
-Cc: devicetree@vger.kernel.org, phone-devel@vger.kernel.org,
-        dri-devel@lists.freedesktop.org, linux-input@vger.kernel.org,
-        linux-kernel@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-        Ivon Argel <ivonargel13@gmail.com>
-References: <20261118120714.31505-1-rofikcoga@gmail.com>
- <20261118120714.31505-8-rofikcoga@gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261118120714.31505-8-rofikcoga@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1NiBTYWx0ZWRfX4mxg1f7fl6mm
- 4oZ/aUHE3XVDZNi8yqMRbV6Gd40vE/r7gYazxeiYR2rjbLFJoF9MIZBffkNH3+bxUk5bmi8LJb4
- 9IN9NL1mYCbCohg84nX2CQ15MsGdEec=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1NiBTYWx0ZWRfX2vYVQjjN3Mkd
- SaA0h1VrEjse0FMjmLyLvO6GWRBBTYGYZHLbEM2mKuFMM56+9glQ9P3rJ1/4QbkGQUw4wtJcRVn
- 8xAT60bGSI2dpdPBOIfInO/QhrRpsV3M7zhRXgrwi0aUkXdBZFFIstBMspnm2CdV4eBIcRkp4I7
- wIa33HPKGBClTWaNz6av3f2dUTvfo3AuqM8d3OxQ8zI71BmtIhm1FjpMgoz2kXTzMTNjr4e+eUa
- 9hkdZDgiMXcX3/tkM3OAYDXl/2FDNEk/n3G24mLf4xWA5QB7wDRJYLTehPkVZy4FHG8ve35OvR3
- emLMogNI8lRNd0iUNKMMXYw1jLYZmN6Nl7eOLdEEvxuKdaaw8j40olmhGOz2rbwb2IV2QTTsvoz
- Hi2PyZWddfxb0n7RyvsULgIUyG/3v+J8ofH3pkdS5Z1Hm/inbPRCGB8A5rLoQRnYKXL+LKqEtPT
- scVnFnackoA44nPsouA==
-X-Proofpoint-ORIG-GUID: 5MW1rhYgrGFfn1ZXq5TplSD6EVqAo0nP
-X-Proofpoint-GUID: 5MW1rhYgrGFfn1ZXq5TplSD6EVqAo0nP
-X-Authority-Analysis: v=2.4 cv=BvoIUoX5 c=1 sm=1 tr=0 ts=6b1c0346 cx=c_pps
- a=1Os3MKEOqt8YzSjcPV0cFA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=WFEntY7N4bXrkElhsh4A:9 a=QEXdDO2ut3YA:10
- a=3e4dQu4VzkYA:10 a=hhpmQAJR8DioWGSBphRh:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 impostorscore=0 lowpriorityscore=0 adultscore=0
- malwarescore=0 suspectscore=0 clxscore=1015 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110056
+Message-Id: <20261211-gs_usb-new-features-v3-3-7aa56a3ee16f@pengutronix.de>
+References: <20261211-gs_usb-new-features-v3-0-7aa56a3ee16f@pengutronix.de>
+In-Reply-To: <20261211-gs_usb-new-features-v3-0-7aa56a3ee16f@pengutronix.de>
+To: Vincent Mailhol <mailhol@kernel.org>
+Cc: linux-can@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ kernel@pengutronix.de, Marc Kleine-Budde <mkl@pengutronix.de>
+X-Mailer: b4 0.17-dev-f0275
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7682; i=mkl@pengutronix.de;
+ h=from:subject:message-id; bh=RME4iXBS4l843BBDSdvB/dJYTcUZl/QeB0Hf1VzubDI=;
+ b=owGbwMvMwCV2xirl17qZay8xnlZLYsiWYXY85SH/1X1x7Wz7WTJ/P006tyiUY2l1yueutZ8mv
+ l+R/yX0ZkcpC4MYF4OsmCLL0h8nFAUCHUp7XyZMgpnDygQyhIGLUwAmcv4gw//AswmP5eMUpuha
+ 7Noc7HFnb0SbT1PLOeXEyEjGdUFt9+oZGX6eV1z76eXtroOlVzvt8let23SaydFb/N6sN6zez5K
+ WuHACAA==
+X-Developer-Key: i=mkl@pengutronix.de; a=openpgp;
+ fpr=C1400BA0B3989E6FBC7D5B5C2B5EE211C58AEA54
 
-On 11/18/26 1:07 PM, Abdur Rofik wrote:
-> Enable MDSS, DSI0, and its PHY. Attach the SW43103 panel with its power
-> rails, enable and reset GPIOs, and four-lane DSI link.
-> 
-> Signed-off-by: Abdur Rofik <rofikcoga@gmail.com>
-> ---
+The gs_usb compatible firmware signals CAN state changes via CAN error
+frames to the host. As the kernel tracks the state of the CAN device, the
+driver has to parse the CAN state from these CAN error frames.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Since the driver has been written, the can_change_state() helper was
+introduced to the kernel, in order to send more uniform CAN state error
+frames to the user space. Convert the driver to make use of the
+can_change_state() helper.
 
-Konrad
+Implement gs_usb_state_get_by_hf() to figure TX and RX state by parsing the
+received struct gs_host_frame.
+
+If the CAN error counters are not 0, some firmware repeatedly send CAN
+state error frames, even if the CAN state does not change. Implement
+gs_usb_should_handle_can_error() to drop these, but keep other CAN error
+frames.
+
+Update gs_update_state() to make use of can_change_state(), clear all CAN
+state information from the CAN frame (which will be send to user space) and
+let can_change_state() populate it consistently from the previously parsed
+CAN TX and RX state information.
+
+Some firmware does automatically CAN bus off recovery, without signaling
+this via CAN_ERR_RESTARTED. If the CAN state changes from Bus Off to Error
+Active, Warning or Passive, treat this also as a restart of the CAN
+controller.
+
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+---
+ drivers/net/can/usb/gs_usb.c | 150 ++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 126 insertions(+), 24 deletions(-)
+
+diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
+index a5de7f804fe0..922149f6df03 100644
+--- a/drivers/net/can/usb/gs_usb.c
++++ b/drivers/net/can/usb/gs_usb.c
+@@ -508,29 +508,47 @@ static void gs_usb_timestamp_stop(struct gs_usb *parent)
+ 	cancel_delayed_work_sync(&parent->timestamp);
+ }
+ 
+-static void gs_update_state(struct gs_can *dev, const struct gs_host_frame *hf)
++static void gs_update_state(struct gs_can *dev, const struct gs_host_frame *hf,
++			    struct can_frame *cf, const enum can_state tx_state,
++			    const enum can_state rx_state)
+ {
+-	struct can_device_stats *can_stats = &dev->can.can_stats;
++	const enum can_state new_state = max(rx_state, tx_state);
+ 
+-	if (hf->can_id & cpu_to_le32(CAN_ERR_RESTARTED)) {
+-		dev->can.state = CAN_STATE_ERROR_ACTIVE;
+-		can_stats->restarts++;
+-	} else if (hf->can_id & cpu_to_le32(CAN_ERR_BUSOFF)) {
+-		dev->can.state = CAN_STATE_BUS_OFF;
+-		can_stats->bus_off++;
+-	} else if (hf->can_id & cpu_to_le32(CAN_ERR_CRTL)) {
+-		if ((hf->classic_can->data[1] & CAN_ERR_CRTL_TX_WARNING) ||
+-		    (hf->classic_can->data[1] & CAN_ERR_CRTL_RX_WARNING)) {
+-			dev->can.state = CAN_STATE_ERROR_WARNING;
+-			can_stats->error_warning++;
+-		} else if ((hf->classic_can->data[1] & CAN_ERR_CRTL_TX_PASSIVE) ||
+-			   (hf->classic_can->data[1] & CAN_ERR_CRTL_RX_PASSIVE)) {
+-			dev->can.state = CAN_STATE_ERROR_PASSIVE;
+-			can_stats->error_passive++;
+-		} else {
+-			dev->can.state = CAN_STATE_ERROR_ACTIVE;
+-		}
++	if (cf) {
++		canid_t can_id_mask = ~(CAN_ERR_BUSOFF | CAN_ERR_RESTARTED);
++
++		/* keep CAN_ERR_CRTL for RX/TX overflows */
++		if (!(hf->classic_can->data[1] &
++		      (CAN_ERR_CRTL_RX_OVERFLOW | CAN_ERR_CRTL_TX_OVERFLOW)))
++			can_id_mask &= ~CAN_ERR_CRTL;
++
++		cf->can_id = le32_to_cpu(hf->can_id) & can_id_mask;
++
++		/* clear CAN state information, will be set consistently by
++		 * can_change_state() below
++		 */
++		const u8 data_mask = ~(CAN_ERR_CRTL_RX_WARNING | CAN_ERR_CRTL_TX_WARNING |
++				       CAN_ERR_CRTL_RX_PASSIVE | CAN_ERR_CRTL_TX_PASSIVE |
++				       CAN_ERR_CRTL_ACTIVE);
++
++		memcpy(cf->data, hf->classic_can->data, CAN_ERR_DLC);
++		cf->data[1] &= data_mask;
+ 	}
++
++	if (new_state == dev->can.state)
++		return;
++
++	/* some firmware does automatic CAN bus off recovery, account for this */
++	if (hf->can_id & cpu_to_le32(CAN_ERR_RESTARTED) ||
++	    (dev->can.state == CAN_STATE_BUS_OFF && new_state < CAN_STATE_BUS_OFF)) {
++		dev->can.can_stats.restarts++;
++
++		/* some firmware doesn't set CAN_ERR_RESTARTED, fixup */
++		if (cf)
++			cf->can_id |= CAN_ERR_RESTARTED;
++	}
++
++	can_change_state(dev->can.dev, cf, tx_state, rx_state);
+ }
+ 
+ static u32 gs_usb_set_timestamp(struct gs_can *dev, struct sk_buff *skb,
+@@ -752,6 +770,82 @@ gs_usb_get_gs_can(const struct gs_usb *parent,
+ 	return dev;
+ }
+ 
++static void
++gs_usb_state_get_by_hf(const struct gs_can *dev, const struct gs_host_frame *hf,
++		       enum can_state *tx_state_p, enum can_state *rx_state_p)
++{
++	enum can_state tx_state, rx_state;
++
++	/* extract CAN state from frame */
++	if (!(hf->can_id & cpu_to_le32(CAN_ERR_CRTL | CAN_ERR_BUSOFF | CAN_ERR_RESTARTED))) {
++		*tx_state_p = dev->can.state;
++		*rx_state_p = dev->can.state;
++
++		return;
++	}
++
++	const u8 err_crtl = hf->classic_can->data[1];
++
++	if (hf->can_id & cpu_to_le32(CAN_ERR_RESTARTED)) {
++		tx_state = CAN_STATE_ERROR_ACTIVE;
++		rx_state = CAN_STATE_ERROR_ACTIVE;
++	} else if (hf->can_id & cpu_to_le32(CAN_ERR_BUSOFF)) {
++		tx_state = CAN_STATE_BUS_OFF;
++		rx_state = CAN_STATE_BUS_OFF;
++	} else {
++		if (err_crtl & CAN_ERR_CRTL_RX_PASSIVE)
++			rx_state = CAN_STATE_ERROR_PASSIVE;
++		else if (err_crtl & CAN_ERR_CRTL_RX_WARNING)
++			rx_state = CAN_STATE_ERROR_WARNING;
++		else
++			rx_state = CAN_STATE_ERROR_ACTIVE;
++
++		if (err_crtl & CAN_ERR_CRTL_TX_PASSIVE)
++			tx_state = CAN_STATE_ERROR_PASSIVE;
++		else if (err_crtl & CAN_ERR_CRTL_TX_WARNING)
++			tx_state = CAN_STATE_ERROR_WARNING;
++		else
++			tx_state = CAN_STATE_ERROR_ACTIVE;
++	}
++
++	*tx_state_p = tx_state;
++	*rx_state_p = rx_state;
++}
++
++static bool
++gs_usb_should_handle_can_error(const struct gs_can *dev, const struct gs_host_frame *hf,
++			       enum can_state *tx_state_p, enum can_state *rx_state_p)
++{
++	gs_usb_state_get_by_hf(dev, hf, tx_state_p, rx_state_p);
++
++	/* If the CAN error counters do not show a value of 0, some firmware versions repeatedly
++	 * send CAN status error frames, even if the CAN status does not change. Handle changes in
++	 * CAN status only.
++	 */
++	const enum can_state new_state = max(*tx_state_p, *rx_state_p);
++
++	if (new_state != dev->can.state)
++		return true;
++
++	/* handle RX and TX overflow */
++	const u8 err_crtl = hf->classic_can->data[1];
++
++	if ((hf->can_id & cpu_to_le32(CAN_ERR_CRTL)) &&
++	    err_crtl & (CAN_ERR_CRTL_RX_OVERFLOW | CAN_ERR_CRTL_TX_OVERFLOW))
++		return true;
++
++	/* handle TX timeout */
++	if (hf->can_id & cpu_to_le32(CAN_ERR_TX_TIMEOUT))
++		return true;
++
++	/* handle CAN bus errors */
++	if (hf->can_id & cpu_to_le32(CAN_ERR_LOSTARB | CAN_ERR_PROT | CAN_ERR_TRX |
++				     CAN_ERR_ACK | CAN_ERR_BUSERROR))
++		return true;
++
++	return false;
++}
++
+ static void gs_usb_receive_bulk_callback(struct urb *urb)
+ {
+ 	struct gs_usb *parent = urb->context;
+@@ -810,13 +904,21 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
+ 				cfd->flags |= CANFD_ESI;
+ 
+ 			memcpy(cfd->data, hf->canfd->data, data_length);
++		} else if (hf->can_id & cpu_to_le32(CAN_ERR_FLAG)) {
++			enum can_state tx_state, rx_state;
++			struct can_frame *cf = NULL;
++
++			if (!gs_usb_should_handle_can_error(dev, hf, &tx_state, &rx_state))
++				goto check_overflow;
++
++			skb = alloc_can_err_skb(netdev, &cf);
++			gs_update_state(dev, hf, cf, tx_state, rx_state);
++
++			if (!skb)
++				goto check_overflow;
+ 		} else {
+ 			struct can_frame *cf;
+ 
+-			/* ERROR frames tell us information about the controller */
+-			if (hf->can_id & cpu_to_le32(CAN_ERR_FLAG))
+-				gs_update_state(dev, hf);
+-
+ 			skb = alloc_can_skb(netdev, &cf);
+ 			if (!skb) {
+ 				stats->rx_dropped++;
+
+-- 
+2.53.0
+
