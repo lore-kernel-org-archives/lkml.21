@@ -1,66 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995967;
-	b=oZornq9YJIWGxWHwtuXcaPZB16ffkFC+A8JdBmjka5Gv2136QgKfbVe6QAKjp/dLfXCd
-	 l6BQ49TaF7ZkXySiXjmIrlGY88Jbg0fCO5+CDmYcRVtB+gpdHA1dBc/I9g6JxJhkM6DRa
-	 KCYccxYuhTmPFxHDZzhjf9RWNCsxhvl3r62Q+r/U/SGWzRtr/y6LH518Eu0hlGXH6G6qb
-	 g01I/kC7+b/Sl3im8Ymo+WoYW9SMoOVBeUxOlhPzMNsynaD2hZBEfZDDHRvopU14jcVf3
-	 ZDKSU0VVfc4JHuAnoB3QO7WdvwqOnV6coaPbFbbHRNCNm+Uo3R3hXF+D7kf+cx3cbGQ==
+	t=1796996103;
+	b=crwrYelK8kZmyEOn6Ut8xdOTXB259WzzvX9cFpgaXDlEdcKAWK/FV61lSrNW4B7AeQVb
+	 fTv0A7LYWz0b8mfDB3Z7aqeMGiRHezlrD8w6/l5ERGbyurm+RGwCNAyur5F4Kf6M3RVEc
+	 IWu0hj4vnMT7rqRpxo7E3NBmb46Gl2xUkIkypidXXrtPYdrNzoBBoTh6vy9oTFdmci2og
+	 7arc3CBk/aSmYesMFWHS77VhgJPr7pvr2hehytR2vMTNct80JZDeAXKYDaILUzfs4Rj/R
+	 8RSzme7F9/JrmO9D2w7HaWyhUllD0t7IHptRddjm3a1rWQThlNc/d/pof3wLXHHxzmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995967;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=xK4U2QOhAXw42HMxTVFtmVpfj+c3IukCqXjFsbj5AnI=;
-	b=xCd0jHPd1zR58RVX0F8H9qXoqazCjhp9xko0h9zZeU8m+40KG86ZKRfkif7wbyxFVbWn
-	 bSAWS44ODB/sOqzNZ7vlwL2L2fjo5MTMwjmTHNC1fXSXk4u9rkNhPh1LRrYnnphnFvBR/
-	 OjbHmb01UeHcPT+adlFg7tymWqlmLhc83m/2IZ9x/KXYra7TfgP+yrrzjs+ig+gl3jNTS
-	 vX+dcwbq3nFGfAhUwqhXGmhF+O4bdUEeGYUmueNef/LX6nM3CNPkCTXxMlz+uohide3Ys
-	 vE05byc+JC5u3e+V7cw5jfzW4Iq0HiPsHtfdtOK5fvbYYVbR9BITHbQZd65ILHs7u2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996103;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=riu0fmLTECuwUeoLOvITJTb3mfmkKWys0Qun7GYBAb8=;
+	b=eIfBJXYB54fh+pB6n3gpinwd7I83+lPHASNalhBMrju4o362/XnF/VROp6r83fhoLrlH
+	 d5bgEjlH714Va9jvb6YvnTZvOFyUYqOCAYqnELoKrpwRaU8IgSJcQHBzTivsnQpnciXG0
+	 r4gDFCbTnQyuk1NFe5YuqC9fzMNQRTSFZ5rgu7Og392EN7D1F9E/38t8rZ30iFsteza5K
+	 ZYPkMV03osKgnTBCquO3eM3vOYzX0UBVtIzb6bqNh4rBPTMUGgzXsZx8A9u2lZSjuwCY0
+	 PluOOyA0pOBgIv6Zk6LWAZ2rKtZZnGpD7+2ekBBIsxv9Vt/tiHaGRElREY/3qQFO+qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSt56VMz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=f5GY+fFZ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=b3CJs0uj;
+	arc=none smtp.remote-ip=202.12.124.151
+Received: from fout-b8-smtp.messagingengine.com (fout-b8-smtp.messagingengine.com [202.12.124.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01DFA606A31D;
-	Fri, 11 Dec 2026 13:32:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2820606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:35:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2820606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSt56VMz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E4A71F0092B;
-	Fri, 11 Dec 2026 13:32:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796995966;
-	bh=xK4U2QOhAXw42HMxTVFtmVpfj+c3IukCqXjFsbj5AnI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VSt56VMz3A5Sq+NWujXKeQc4ou51BBDnZzgC4Dz0mkwMjsjqK49c0uFWHjGokmeIN
-	 2v2BhhnSau4VKDQTBG0AxEOT0nNpoACBJJ4prvKmD/oToFdNnuewrT8ObMQ7/Y8GR0
-	 V7HsS/XOXqMtEWWa0tWJ/E6bKjJZiQgHMkFTyl8h9+dMbWAEL7grwOtSHtiWA+094u
-	 Fmw+gbXSeM2eAhHM/FoaRJBJGUkRzW3EY3remqMPB12o/uPfCG4MT4zkfI91cgUukb
-	 2HmqiGFiun9C/fbJoCBZiuAxAgvDvdkNRcq5BXeiKxmIXQgqIVDmtodZHwpQhYBMs0
-	 LGXfpNjKW5zPw==
-Date: Fri, 11 Dec 2026 07:32:41 -0600
-From: "Serge Hallyn (AMD)" <sergeh@kernel.org>
-To: =?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>
-Cc: Casey Schaufler <casey@schaufler-ca.com>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	James Morris <jmorris@namei.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>,
-	Paul Moore <paul@paul-moore.com>, Serge Hallyn <serge@hallyn.com>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Christian Brauner <brauner@kernel.org>,
-	KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>,
-	apparmor@lists.ubuntu.com, bpf@vger.kernel.org,
-	kernel-team@cloudflare.com, linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org
-Subject: Re: [PATCH v2 1/6] lsm: Add a capable_lsm hook for capabilities
- guarding an LSM's policy
-Message-ID: <axv7eWPSk_vGAD6_@shallyn-amd>
-References: <20261117101845.2523770-1-mic@digikod.net>
- <20261117101845.2523770-2-mic@digikod.net>
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=f5GY+fFZ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=b3CJs0uj
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.stl.internal (Postfix) with ESMTP id EB2231D0021D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:35:01 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 08:35:02 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796996094;
+	 x=1797082494; bh=riu0fmLTECuwUeoLOvITJTb3mfmkKWys0Qun7GYBAb8=; b=
+	f5GY+fFZ0xwNY14sxQi5oINkPl49UeIEHqcblPLQdwJMx0X9c8JJxYHFLO1AinMu
+	49HovUIdskJ3rb4qgiQdVnGgZnmCnVCTV07YZoRqFOknFITVWWtpLSI2tAKdmOhK
+	6PHBYrl9zvBcDb24VfXSPHsmgJeAiDfdp2BnBX+65G11KqKwRKd6KrHz1cdKIxEi
+	1jFMTkeXCLGReuUPPV4QSuUTkRWicKyQguvqA6jMBIgIqkdTLzrW44IwUGz3XyLH
+	oJf/xx5sWe5hzrxZXlpZbm8cOCFd20SFE2vzyqVHKxuz+2bQLZNqc0Ma+lrahrlZ
+	3ygnlWuQpNMupj0aqQ0GbQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796996094; x=
+	1797082494; bh=riu0fmLTECuwUeoLOvITJTb3mfmkKWys0Qun7GYBAb8=; b=b
+	3CJs0ujaoZy00sPxFG+XSc43UBn6KHeSmJRM3YtNLwTY0zHnzGnG1ovuisIGyphd
+	V8BeuGqwN3VYccpfGaaoqIVv6vpv1yGo7TsWo9g5+KZB/nU2bCrG6sZsMO/f6L/v
+	JWgxNTjg8LRQV5IOBN5rCvhZ8MvTiIKHxjm7KgPFYBjUHUm+1bv/ufLamQIL0vZN
+	hQxes42zxcOg5ytQY0pc4rwg+oLWuqWH8N3lnXz/jQqc4DpB5gLwpJJlMRmQb0wQ
+	wP96HMhKow6hYzk92EFx3h3NzAdVExOq3M59TstoB4UF4iiYpfrOXyJRdamrt8bO
+	tHBoGl7D94gzetP5AVdJQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796996094; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:II96IlBt3J3RAwjUs464QJ5MGCP7hP4lMyQ76kAdQNrgI+o
+	Xn2Iy1Bp/2irS6cueisvox7AhDIJM9/QhFZvGgLquFDBGBZ8bfnSHAiJQ38iyMAx
+	PbKaaXH5foRw3XJny1z0wnCRZZfdceulBgae5DCvr8613HhOjjRwayl9IgIvMg8Q
+	IMyIVcx6KBBleuEuRdowqCZqyyj2C6KJ3xumOfbrb69n7OgWGopWefv9TqkNUpIU
+	oRIPt1T68T1XkZdgy0XaiFkVQJpr1lKdg0UAGa88efVNXVfQjBMGEPU2F3CRG0CA
+	JGkU0jnghaI0JripOddZj2z70xL4qhPN4OmQ6tQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:gZRPQS/H9TzGcup5GYNgvw1fQ7QVpX2gVt43sCIVvGY=:mr8qy5QSAx9BzaFyVWXwZO3LG7P/cyP3nZ5frPlXfaU=;
+X-ME-Sender: <xms:-fsba7sm7EPfQygrwGII8ugMtqb2shv5Y2VUUSBpE0-AAVI1xuvZvA>
+    <xme:-fsba3RTS9A7jP43trPywPiuRi5cOGEKeegoeh8vtJ9s2hqrbkVMlq43-QdmfdWIv
+    ewMbn7Dfbj6FtIUkNP-_HDWyH3wTOI7i0ywUu6FN9fpREsi5xdM-0o0Sg>
+X-ME-Proxy-Cause: dmFkZTEX8xHGNNSrF5fyYLQFCtz9JniHsskRfxiZgM7o8996nATqV3HkiFSOnTi8v0RKyG
+    P+LO3nOELMRt7ztilUjbePzsOrCetV6PNDxizR771sNhcjoIoaHWB07vHn1XpDBrGVAS42
+    DyXp1/FPaV7ByxRj0w8qMaJCbGNSYTve7txNix9UnHEqr8tZnUC7VZXJrkJ2iNStqr8nuj
+    uHE0fDf3sjOCzQefiBvlr/pKJeECqWE+2osD2w6x/t2X0/mD1iEXoln8vtV+mJmPL1TTVA
+    uSJyUwoOolrSc8hFWOlQrJYyVhUnx24B3x8L4rktdMjGP2dCLFCOKVHOhJe2pdH6cm6Nm/
+    f8wjBk4/hhy4nzBejeSdFSKLSnqedHrkBH7ZlmzJUxv1Oplq0/U1Ool+8Ea+3M5sAUr+I0
+    LlAZyDUV9gwCFUSRpXmrGP2uyEJ1/l1MJ29SzjxjXdfLCHppaWJTwZa9RGeVXdGx+KXK1N
+    19fFadusGKzaMLwImebyeLM6/P4lj4fTxd6096ryXx72jeJFI2OtfRRUGAoNJM/D9op9Sq
+    +L4+yzGgLC16kEaOy+teLO7wLFwUkjcUY73zYn8G5WJDTO+9r1j78zKRQJkzOC90UHG3NU
+    3pSk0H8HQ1y8sq7wtTzrT0bBjz57hmBiwN8SQ/KAaPI6BHVvCRcJJuEhn+JQ
+X-ME-Proxy: <xmx:-_sba8mOKx-WbaJDXs7-QhAQrNUSuxa2qWi7yr9ud3P8EQW2B5D_cQ>
+    <xmx:-_sba7agPvXAjGOrG8M5iJvaUxHEzN1pokKOVIsTCa0-TneWTaKVfw>
+    <xmx:-_sba--EUY6bhwZCz-xrSIMYLBq1pqTx-9fMdvQbMyLe6NEuk1Il0w>
+    <xmx:-_sba7HTWOWDFEMpA_Iy4GKIcMip5NdElTQT5s0Fsd2SIt0-w4kXFw>
+    <xmx:_vsbazGM3CZ5qfpahMFL8pVVZJ4hEDt5TT85iHtdtCRiUuMlFWiy7y5M>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 0166D32A00A0; Fri, 11 Dec 2026 08:34:48 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,189 +115,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261117101845.2523770-2-mic@digikod.net>
+X-ThreadId: AHaruv5fOK0o
+Date: Fri, 11 Dec 2026 14:34:28 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>,
+ "Linus Walleij" <linusw@kernel.org>, "Bartosz Golaszewski" <brgl@kernel.org>,
+ "Chen-Yu Tsai" <wenst@chromium.org>
+Cc: "Catalin Marinas" <catalin.marinas@arm.com>,
+ "James Clark" <jjc@jclark.com>, "Will Deacon" <will@kernel.org>,
+ "Thorsten Leemhuis" <regressions@leemhuis.info>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ "open list:GPIO SUBSYSTEM" <linux-gpio@vger.kernel.org>,
+ stable@vger.kernel.org
+Message-Id: <35af0b6f-1c9e-4907-bc2f-717e44525490@app.fastmail.com>
+In-Reply-To: 
+ <20261211-gpio-shared-proxy-kconfig-usb-onboard-v1-1-32a31f744ddf@oss.qualcomm.com>
+References: 
+ <20261211-gpio-shared-proxy-kconfig-usb-onboard-v1-1-32a31f744ddf@oss.qualcomm.com>
+Subject: Re: [PATCH] gpio: shared-proxy: make the module built-in if building the
+ onboard USB hub
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Tue, Nov 17, 2026 at 11:18:38AM +0100, Mickaël Salaün wrote:
-> AppArmor, Smack and SELinux check the capabilities that guard their own
-> policy (e.g. CAP_MAC_ADMIN, CAP_MAC_OVERRIDE, or CAP_SYS_PTRACE for
-> Smack's ptrace rule) with cap_capable(), usually followed by their own
-> internal check.  They use cap_capable() instead of capable() on purpose:
-> other stacked LSMs should not have to authorize these capabilities,
-> which may mean something else for their security model.  This also hides
-> these capability uses from LSMs that restrict capability use in general:
-> a Landlock domain that denies CAP_MAC_ADMIN does not prevent a process
-> from managing AppArmor policy.
-> 
-> Add security_capable_lsm() for these checks, and a capable_lsm hook that
-> it calls after cap_capable().  Only LSMs that implement this new hook
-> see these checks, so LSMs that only implement the capable hook are still
-> not asked about another LSM's policy, and the calling LSM's own capable
-> hook is not called.  The hook gets the LSM_ID_* of the LSM whose policy
-> the capability guards, so that BPF LSM programs can tell these checks
-> apart, and so that an LSM calling the helper can recognize its own
-> checks.  Landlock implements this hook in the next commit.
-> 
-> The new hook changes nothing for current users of the capable hook, and
-> only adds a new BPF LSM attach point.  Calling every capable hook except
-> the caller's would not keep this property: BPF LSM programs attached to
-> the capable hook would start seeing, and could deny, these checks after
-> a kernel update, and the other MAC LSMs would be asked about another
-> LSM's policy again.  A new CAP_OPT_* flag for these checks would have
-> the same effect on BPF LSM programs, and would require every MAC LSM to
-> explicitly ignore the flagged checks.
-> 
-> Cc: Casey Schaufler <casey@schaufler-ca.com>
-> Cc: Günther Noack <gnoack@google.com>
-> Cc: John Johansen <john.johansen@canonical.com>
-> Cc: KP Singh <kpsingh@kernel.org>
-> Cc: Matt Bobrowski <matt@bobrowski.net>
-> Cc: Paul Moore <paul@paul-moore.com>
-> Cc: Serge Hallyn <serge@hallyn.com>
-
-Sorry about the delay.  Minor request below:
-
-> Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-> Signed-off-by: Mickaël Salaün <mic@digikod.net>
+On Fri, Dec 11, 2026, at 14:17, Bartosz Golaszewski wrote:
 > ---
->  include/linux/lsm_hook_defs.h |  2 ++
->  include/linux/security.h      |  9 +++++++
->  security/security.c           | 47 +++++++++++++++++++++++++++++++++++
->  3 files changed, 58 insertions(+)
+> FWIW this could work as the alternative to reverting "arm64: enable
+> HAVE_SHARED_GPIOS for all ARM64 platforms" but that ship seems to have
+> sailed...
+
+Right, I'm about to send the pull request for that, but I agree
+we should fix it properly for the merge window and go back to
+having it enabled unconditionally.
+
+> --- a/drivers/gpio/Kconfig
+> +++ b/drivers/gpio/Kconfig
+> @@ -2224,6 +2224,7 @@ config GPIO_SIM
 > 
-> diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
-> index 87d9d06710cb..dc24e19f7eea 100644
-> --- a/include/linux/lsm_hook_defs.h
-> +++ b/include/linux/lsm_hook_defs.h
-> @@ -43,6 +43,8 @@ LSM_HOOK(int, 0, capset, struct cred *new, const struct cred *old,
->  	 const kernel_cap_t *permitted)
->  LSM_HOOK(int, 0, capable, const struct cred *cred, struct user_namespace *ns,
->  	 int cap, unsigned int opts)
-> +LSM_HOOK(int, 0, capable_lsm, const struct cred *cred,
-> +	 struct user_namespace *ns, int cap, unsigned int opts, u64 lsm_id)
->  LSM_HOOK(int, 0, quotactl, int cmds, int type, int id, const struct super_block *sb)
->  LSM_HOOK(int, 0, quota_on, struct dentry *dentry)
->  LSM_HOOK(int, 0, syslog, int type)
-> diff --git a/include/linux/security.h b/include/linux/security.h
-> index 40831fab5470..1e89bc1fec17 100644
-> --- a/include/linux/security.h
-> +++ b/include/linux/security.h
-> @@ -352,6 +352,8 @@ int security_capable(const struct cred *cred,
->  		       struct user_namespace *ns,
->  		       int cap,
->  		       unsigned int opts);
-> +int security_capable_lsm(const struct cred *cred, struct user_namespace *ns,
-> +			 int cap, unsigned int opts, u64 lsm_id);
->  int security_quotactl(int cmds, int type, int id, const struct super_block *sb);
->  int security_quota_on(struct dentry *dentry);
->  int security_syslog(int type);
-> @@ -710,6 +712,13 @@ static inline int security_capable(const struct cred *cred,
->  	return cap_capable(cred, ns, cap, opts);
->  }
->  
-> +static inline int security_capable_lsm(const struct cred *cred,
-> +				       struct user_namespace *ns, int cap,
-> +				       unsigned int opts, u64 lsm_id)
-> +{
-> +	return cap_capable(cred, ns, cap, opts);
-> +}
-> +
->  static inline int security_quotactl(int cmds, int type, int id,
->  				     const struct super_block *sb)
->  {
-> diff --git a/security/security.c b/security/security.c
-> index 4727b8347fc4..36365fac5801 100644
-> --- a/security/security.c
-> +++ b/security/security.c
-> @@ -664,6 +664,9 @@ int security_capset(struct cred *new, const struct cred *old,
->   * credentials.  @cap contains the capability <include/linux/capability.h>.
->   * @opts contains options for the capable check <include/linux/security.h>.
->   *
-> + * An LSM checking a capability that guards its own policy uses
-> + * security_capable_lsm() instead.
-> + *
->   * Return: Returns 0 if the capability is granted.
->   */
->  int security_capable(const struct cred *cred,
-> @@ -674,6 +677,50 @@ int security_capable(const struct cred *cred,
->  	return call_int_hook(capable, cred, ns, cap, opts);
->  }
->  
-> +/**
-> + * security_capable_lsm() - Check a capability that guards an LSM's policy
-> + * @cred: credentials to examine
-> + * @ns: user namespace
+>  config GPIO_SHARED_PROXY
+>  	tristate "Proxy driver for non-exclusive GPIOs"
+> +	default y if USB_ONBOARD_DEV
+>  	default m
 
-Patchset looks good, my only objection is about '@ns' here.  It should
-be renamed to target_ns, and the description clarified, e.g.
+I see that this only changes the default, but still leaves =m
+as a valid option regardless of GPIO_SHARED_PROXY.
 
-	* @target_ns: the user namespace being accessed
+What I have not been able to figure out yet is what exactly
+happens with USB_ONBOARD_DEV=m GPIO_SHARED_PROXY=m, does
+that end up working through deferred probe?
 
-Since all users so far pass init_user_ns, I was considering asking that
-it be dropped and assumed, but I suspect that could actually be more
-confusing in the context of other capabilities code.  And I have a
-vague feeling apparmor may one day pass something different.  But I'm
-fine either way.
+If it does, then I think this version would be more reliable:
 
-Meanwhile,
+diff --git a/drivers/usb/misc/Kconfig b/drivers/usb/misc/Kconfig
+index 91b62acb537b..ec817a1f7beb 100644
+--- a/drivers/usb/misc/Kconfig
++++ b/drivers/usb/misc/Kconfig
+@@ -335,6 +335,7 @@ config BRCM_USB_PINMAP
+ config USB_ONBOARD_DEV
+ 	tristate "Onboard USB device support"
+ 	depends on OF
++	select GPIO_SHARED_PROXY if GPIO_SHARED
+ 	help
+ 	  Say Y here if you want to support discrete onboard USB devices
+ 	  that don't require an additional control bus for initialization,
 
-Reviewed-by: Serge Hallyn (AMD) <sergeh@kernel.org>
+Or for the same effect but avoiding the select: 
 
-for 2-6.
+diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
+index 55e4280029d8..894349fd3286 100644
+--- a/drivers/gpio/Kconfig
++++ b/drivers/gpio/Kconfig
+@@ -2172,7 +2172,8 @@ config GPIO_SIM
+ 	  driver.
+ 
+ config GPIO_SHARED_PROXY
+-	tristate "Proxy driver for non-exclusive GPIOs"
++	tristate "Proxy driver for non-exclusive GPIOs" if !USB_ONBOARD_DEV
++	default y if USB_ONBOARD_DEV=y
+ 	default m
+ 	depends on GPIO_SHARED || COMPILE_TEST
+ 	select AUXILIARY_BUS
 
-Also,
-
-> + * @cap: capability requested
-> + * @opts: capability check options
-> + * @lsm_id: LSM_ID_* of the LSM whose policy the capability guards
-> + *
-> + * Check whether @cred has the @cap capability, when @cap guards the policy of
-
-... "Check whether @cred has the @cap capability against user namespace @target_ns,"
-
-thanks,
--serge
-
-> + * the LSM identified by @lsm_id (e.g. CAP_MAC_ADMIN to manage this policy).
-> + * @cap is first checked with commoncap, and then the LSMs implementing the
-> + * capable_lsm hook may restrict this use of @cap.  LSMs that only implement the
-> + * capable hook are not asked, so they do not have to authorize capabilities
-> + * that guard another LSM's policy.
-> + *
-> + * Callers: An LSM uses this function instead of cap_capable() or capable() for
-> + * a capability that guards its own policy, with its own LSM_ID_* as @lsm_id,
-> + * and then makes its own decision, without calling its own capable hook.  This
-> + * function must not be used for other capability checks.
-> + *
-> + * Implementations: A capable_lsm hook can only deny a capability that commoncap
-> + * granted.  It may be called in atomic context, including with interrupts
-> + * disabled or from an interrupt handler (e.g. Smack's SIGIO check), and @cred
-> + * might be another task's credentials (e.g. a ptrace tracer or a SIGIO
-> + * recipient).  An LSM that restricts capability use in general should implement
-> + * both the capable and the capable_lsm hooks.  This function calls every
-> + * capable_lsm hook, so an LSM implementing this hook and calling this function
-> + * should ignore checks for its own @lsm_id.
-> + *
-> + * Return: Returns 0 if the capability is granted, or a negative error code
-> + * (e.g. -EPERM) otherwise.
-> + */
-> +int security_capable_lsm(const struct cred *cred, struct user_namespace *ns,
-> +			 int cap, unsigned int opts, u64 lsm_id)
-> +{
-> +	int rc;
-> +
-> +	rc = cap_capable(cred, ns, cap, opts);
-> +	if (rc)
-> +		return rc;
-> +
-> +	return call_int_hook(capable_lsm, cred, ns, cap, opts, lsm_id);
-> +}
-> +
->  /**
->   * security_quotactl() - Check if a quotactl() syscall is allowed for this fs
->   * @cmds: commands
-> -- 
-> 2.56.0
-> 
+     Arnd
