@@ -1,85 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.172.75.126
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996958;
-	b=YqxoQCbWSCy9tq6j0sFiIpXDPq3sx87oUIzz0vp+W2iUvbHatLovFCOpcL4edC0eGBZN
-	 2TcYaOsWoEQ6yF0X5EU6CE2/7HY2YVc6JKQnIsMjlxpv7EWifu3PDJGl892x2aeiGwqUE
-	 scrgn6s703P0VwzdOdABvTBuoNfnPF+zrvkqcOBT1YOqX9arCA5c8xc5PhALn2yA2cXn3
-	 cNMv4AjYRmDR6SY7bmlUTorOsUcRCsZJzyKzDcMuQSR2LyJ/AuW4NERuUKe1JO3vNHck4
-	 zPAz3jgGn1Dm+TPn2zXb9Zs5A+tgeok0oDJHCHFQg84xMJ9a6OT833QSGjulZ12sMcw==
+	t=1796996962;
+	b=JUbFEx0a1bwe/VH9A5D8kiHX46gvIy62b7i10aqlUlOigqfxDP6YedELgMCOAo2jtlSt
+	 2GK4bz77/WaL9A2ZNhtaGGWeCvwKdPY9S/cBWYBNmh+mQk9ZTadZvLWA4FUtjoOiu2JpG
+	 aWWpBaNksbJSYGl7rrBUlM/pki99uKjVUE8tnf8r1e5PFsWsx3/8+E64QDCKm6qaaA3H9
+	 /dM/Xklb9NYwW2EAZOGnlUJWsun01JQHBVQu+insPildwPYwv817Ewn/1sGiueSzTD6vS
+	 9yQDLqibe12J+SdV0z3N2dwMMuvqY/JtMRyRrBlk4zue3dXdRVTM5x8DF3+Io5KP6nA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996958;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=yXRteCI+ouR/Y4NjKNZVn6C+ZzvHrp6R4sLWJanptUA=;
-	b=cJLbqr0bNMgePRj3L/zay1SE5+8jDb2T+GXbTU09bjSsK3ijlSKrChG6Ff+JTCoHSPt5
-	 Mnoqygif7ypv1qBxDugeejVjpt1YVUIxpg4f040iIsmDEGfcmxcRcX0HPIXY8OR2ZiyEw
-	 QmYh42g98JW2illhdulaZP8Mg5nPcLjLeoR9BpGeAEJfChUs54QV/J+89XDOJv73es754
-	 HWFDKTQD/q2yuzFbxpsdxkXe4Bv/xDZXML1U9/Oy2+vf97mKdH1SFpb7oSO63ox1E/tCL
-	 TdWO0qQ6ZNJd2MJBnmfuJQGNghJe0AmN+AO4nlskBydKyaHzMwRKZ3vOiUbvov9UxSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996962;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=ZHSN49P1Rdae+DBOUIz49n+naWNDVW5u0CokN7c4FSk=;
+	b=WQcu+pxKAG82KXrfxK5+AXD7yh0FkPPX3Y1NHesaouMda9uCQJ79j2nrVx1Q08XSzDKN
+	 QxPRULXutdOOl0UWHe3ntAgl8VfgNoe9zvNYL9K5xwy0YnLq9YYKQcjRzvpQ8PHwZ0GZn
+	 WmrqbdVO4Xld9vhgyb5P3wH7SlX1ds7lvz7SsTMJN8yOPrxdPOgaUb/YwHNpF9seByZEO
+	 WnsxLNZ5Ik6tv0Bj7TbBYXBVsTks8TRGlRbWiF7JwFfM+hL1RWZb2TBhpffuoefYlP085
+	 ltEEocELvEWOJOTaXANpHKqguf4HLsO8BoK75lf1qNPe69cREJav2aDTJDxn+CTcISQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mantly.vip;
-	spf=pass smtp.mailfrom=mantly.vip;
-	arc=none smtp.remote-ip=144.172.75.126
-Received: from mail.wgnode.com (mail.wgnode.com [144.172.75.126])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sq8YMdux;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7745606A329
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:49:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7745606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mantly.vip
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mantly.vip
-Received: from mx.wgnode.com (mx.wgnode.com [127.0.0.1])
-	by mail.wgnode.com (Postfix) with ESMTP id 4jm9sh07JQz3NtT
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:49:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mantly.vip; h=
-	content-transfer-encoding:content-type:mime-version:references
-	:in-reply-to:x-mailer:message-id:date:subject:to:from; s=dkim;
-	 t=1796996951; x=1799588952; bh=yXRteCI+ouR/Y4NjKNZVn6C+ZzvHrp6R
-	4sLWJanptUA=; b=NqygDdlzceHCPAN4lVipINqP96hfuECurIdIQcONVDPhccQV
-	BluXqAnvPu8lbuSPXUi2ZsEq+NTI4FGgoeVZQ/bHNLzpvWYx/KvgYDaSXTc6KrLJ
-	8k2ezb+92PQoIieSst8qYOmH1LSvMu05RDTSQg9Jq90ncyxOPmtXrRcLFAHSlvVd
-	YKco/L+mw5pDu8rWefj07Eed6gsoOunYZM3Y0BZokhywdy9ncojB3QfPzu1Qq2bD
-	NoaW4iyaL8a7qCym1DTAoRtDbJ16AHE8IYazfnGVUE8fXO4hH5ipi4l0R96eMjPJ
-	bvQL0gse2pVBhg3ct/MF4jGZl2rptCY1E31MMw==
-X-Virus-Scanned: Debian amavis at mail.wgnode.com
-Received: from mail.wgnode.com ([127.0.0.1])
- by mx.wgnode.com (mx.wgnode.com [127.0.0.1]) (amavis, port 10026) with ESMTP
- id j94NpjJTYGtR for <linux-kernel@vger.kernel.org>;
- Fri, 11 Dec 2026 13:49:11 +0000 (UTC)
-Received: from william-x2-elite.localdomain (pool-151-202-48-158.nycmny.fios.verizon.net [151.202.48.158])
-	by mail.wgnode.com (Postfix) with ESMTPSA id 4jm9sd4PyTz3Nt1;
-	Fri, 11 Dec 2026 13:49:09 +0000 (UTC)
-From: William Mantly <william@mantly.vip>
-To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Cc: abelvesa@kernel.org,
-	alsa-devel@alsa-project.org,
-	andersson@kernel.org,
-	broonie@kernel.org,
-	conor+dt@kernel.org,
-	corbet@lwn.net,
-	devicetree@vger.kernel.org,
-	konradybcio@kernel.org,
-	krzk+dt@kernel.org,
-	kuninori.morimoto.gx@renesas.com,
-	lgirdwood@gmail.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	perex@perex.cz,
-	pierre-louis.bossart@linux.dev,
-	rdunlap@infradead.org,
-	robh@kernel.org,
-	skhan@linuxfoundation.org,
-	tiwai@suse.com
-Subject: Re: [PATCH v5 00/24] ASoC: qcom: AudioReach Active speaker protection for WSA88xx
-Date: Fri, 11 Dec 2026 08:49:08 -0500
-Message-ID: <20261211134908.63867-1-william@mantly.vip>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cf80422e-d6cd-41ba-b97e-aadb99accfcb@oss.qualcomm.com>
-References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com> <20261210181618.29458-1-william@mantly.vip> <cf80422e-d6cd-41ba-b97e-aadb99accfcb@oss.qualcomm.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D12B6606A325;
+	Fri, 11 Dec 2026 13:49:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sq8YMdux
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A55B41F00A11;
+	Fri, 11 Dec 2026 13:49:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796996962;
+	bh=ZHSN49P1Rdae+DBOUIz49n+naWNDVW5u0CokN7c4FSk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Sq8YMduxII2/eC0QPkd8lOT7oQgDhWkwwTahPPxC06HFfzyjlyGiJl4Lkb6hiBOrH
+	 JIQ5Aiubh4+VJH3pMp3eRSRvyjpKkBNhIsycXoshAhydHlo62OBJNvNHYh/pgnPqiB
+	 YiulRs7Sw2OcASjy2XPGkWzpk/KINjF1/gUuBR5K44wLExQPHXukpAeYPKPxSO86TP
+	 wN6HOCk7vSx0SXiYy4R6qNHw1GPqSdmOyvXjeM2qsAMWADAiawE4iwAbwVGZYFhcix
+	 Yf/NhSl+5mC8rnrQqXSn5xal+nxFRhS5/+fTGW7un6cMqD2dlqZXaw8EBkABzlDbx3
+	 LZfBdwMfxVwnQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	kernel@pengutronix.de,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Cunhao Lu <1579567540@qq.com>,
+	linux-can@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 01/10] can: rockchip_canfd: Initialise timestamp delayed work once in probe
+Date: Fri, 11 Dec 2026 13:47:44 +0000
+Message-ID: <20261211134857.3855305-2-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261211134857.3855305-1-lee@kernel.org>
+References: <20261211134857.3855305-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,16 +66,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On 12/11/26 11:21 AM, Srinivas Kandagatla wrote:
-> Exactly, I will be spinning a new v6 series hopefully today or early
-> next week I can test full end-to-end on A16 including the full tplg
-> changes and share it the details.
+On bus-off in hardirq context, rkcanfd_chip_stop() calls the
+asynchronous cancel_delayed_work() on priv->timestamp.  If
+rkcanfd_timestamp_work() is concurrently executing and re-arms itself,
+subsequent bus-off recovery calls rkcanfd_timestamp_init() which runs
+INIT_DELAYED_WORK() on the active delayed work, corrupting the timer
+wheel.
 
-Thanks Srini, that's great. I'll watch for v6 and test it on the
-UX3607OA as soon as it lands, including calibration, and report back
-on the thread.
+Initialise priv->timestamp once during probe via a new
+rkcanfd_timestamp_setup() helper, and stop any pending work
+synchronously at the start of rkcanfd_timestamp_init().
 
-William
+Fixes: 4e1a18bab124 ("can: rockchip_canfd: add hardware timestamping support")
+Closes: https://sashiko.dev/#/bug/linux-57c7805f-a469-4fa0-8995-b51e7fafde50
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/net/can/rockchip/rockchip_canfd-core.c      | 2 ++
+ drivers/net/can/rockchip/rockchip_canfd-timestamp.c | 8 +++++++-
+ drivers/net/can/rockchip/rockchip_canfd.h           | 1 +
+ 3 files changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/can/rockchip/rockchip_canfd-core.c b/drivers/net/can/rockchip/rockchip_canfd-core.c
+index 37c1c22c40c9..3d9ef1bc0aa5 100644
+--- a/drivers/net/can/rockchip/rockchip_canfd-core.c
++++ b/drivers/net/can/rockchip/rockchip_canfd-core.c
+@@ -929,6 +929,8 @@ static int rkcanfd_probe(struct platform_device *pdev)
+ 			priv->can.ctrlmode_supported |= CAN_CTRLMODE_FD;
+ 	}
+ 
++	rkcanfd_timestamp_setup(priv);
++
+ 	err = can_rx_offload_add_manual(ndev, &priv->offload,
+ 					RKCANFD_NAPI_WEIGHT);
+ 	if (err)
+diff --git a/drivers/net/can/rockchip/rockchip_canfd-timestamp.c b/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
+index 72774cd2f94b..85562fa8f097 100644
+--- a/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
++++ b/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
+@@ -37,6 +37,11 @@ static void rkcanfd_timestamp_work(struct work_struct *work)
+ 	schedule_delayed_work(&priv->timestamp, priv->work_delay_jiffies);
+ }
+ 
++void rkcanfd_timestamp_setup(struct rkcanfd_priv *priv)
++{
++	INIT_DELAYED_WORK(&priv->timestamp, rkcanfd_timestamp_work);
++}
++
+ void rkcanfd_timestamp_init(struct rkcanfd_priv *priv)
+ {
+ 	const struct can_bittiming *dbt = &priv->can.fd.data_bittiming;
+@@ -46,6 +51,8 @@ void rkcanfd_timestamp_init(struct rkcanfd_priv *priv)
+ 	u64 work_delay_ns;
+ 	u64 max_cycles;
+ 
++	rkcanfd_timestamp_stop_sync(priv);
++
+ 	/* At the standard clock rate of 300Mhz on the rk3658, the 32
+ 	 * bit timer overflows every 14s. This means that we have to
+ 	 * poll it quite often to avoid missing a wrap around.
+@@ -73,7 +80,6 @@ void rkcanfd_timestamp_init(struct rkcanfd_priv *priv)
+ 	max_cycles = min(max_cycles, cc->mask);
+ 	work_delay_ns = clocksource_cyc2ns(max_cycles, cc->mult, cc->shift);
+ 	priv->work_delay_jiffies = div_u64(work_delay_ns, 3u * NSEC_PER_SEC / HZ);
+-	INIT_DELAYED_WORK(&priv->timestamp, rkcanfd_timestamp_work);
+ 
+ 	netdev_dbg(priv->ndev, "clock=%lu.%02luMHz bitrate=%lu.%02luMBit/s div=%u rate=%lu.%02luMHz mult=%u shift=%u delay=%lus\n",
+ 		   priv->can.clock.freq / MEGA,
+diff --git a/drivers/net/can/rockchip/rockchip_canfd.h b/drivers/net/can/rockchip/rockchip_canfd.h
+index 95bea9bfd8a2..dabd0ca9e692 100644
+--- a/drivers/net/can/rockchip/rockchip_canfd.h
++++ b/drivers/net/can/rockchip/rockchip_canfd.h
+@@ -551,6 +551,7 @@ int rkcanfd_handle_rx_int(struct rkcanfd_priv *priv);
+ 
+ void rkcanfd_skb_set_timestamp(const struct rkcanfd_priv *priv,
+ 			       struct sk_buff *skb, const u32 timestamp);
++void rkcanfd_timestamp_setup(struct rkcanfd_priv *priv);
+ void rkcanfd_timestamp_init(struct rkcanfd_priv *priv);
+ void rkcanfd_timestamp_start(struct rkcanfd_priv *priv);
+ void rkcanfd_timestamp_stop(struct rkcanfd_priv *priv);
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
