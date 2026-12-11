@@ -1,61 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796989415;
-	b=2xsAigeCBHU23BBFLlBJQ1fiH6FpkAGzP7bIrj/had22ZcuHFK72OryXI3GRrRNwa4zu
-	 42xqNqYHX3ZAswh9HIzsFwGenPgaca008cu7ReMc8nneE9Hs6nYBPzsU06N9IKxTmkaQO
-	 0ziHsjBhuYmGuiRLYTGkBEoDZK2r6sgmzubN4x5zC9CBilQfAdb6uQPnvi5ZkbN3I10kM
-	 PUVpbWyvzfKnEx8CwMsNjPkzbrUQaBWJ4vLiHzO5faXEGuNGwCsjadO6neRWnXTLVZCXK
-	 lHtszqQDuQ/06B7OpCZjbjMEmgmPxE56Z3KsGgTcN6bZOVdT793O4gKxpSeKxR08N2g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989415;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=HFO/A4kZWidlpVgPrSTBLzmMhVh/EhinyKVAWsaQRhI=;
-	b=ANPk6pPORk9qAqxEGdCbJ+KtVIgC/NiWy9IEHpFDvTpoKvCPK/z60UNYT/7Gf6ST3iRw
-	 A7XQYoMC+RFM0Rn0hi3rGmwqHGcDetO1yfFKFmHs/12H3U3DZhPJtxAcNlxYB66qOPpuc
-	 5UuUW8DE5mmpYy0D30RPui3CXeczM2PfkGlvDwBDojU5ilILyt4SVtFWcQxkxJf6bXtX5
-	 FlvHe92MDgti3wubyr9aQzkWpdTIGS8X4MWUuAR77b2yW+TLW4LdMmPsP7K2Ip38A7O57
-	 QjhERWlT5sEz8oegbKdpm0My1zeFB0+HoL2AA2X9+8f2HalTHY57LDDvUqIAwkRkqWg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QO6nWx1S;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796989433;
+	b=sIrJe6pNK/fuXmejUrY6tx6tSZ+PBBZ4Mq5L9SzY+lAATao5xWtkRdAHJsURmVWtrGdX
+	 Sd53jV8vsxLSa27CcMJQPmR7IuQHA0WkdGh7sFiT8/jlq4NnY4tSRPtFvnxVVeJxd9f+m
+	 8iOuxDeKUkweaSYnG6OSz21erNmeR1p4eg7TJhMktZyUhiUzv+/LPOe0XCCpGQxDFyHFw
+	 qqLwVTYxm97JAWX0qteqdvWs04Xj5m1hA8SGfgQYEphYibxJL61GfXMESpJM0uf1Uc3Zd
+	 IvThbMbyny1K2p54bjIP5r1FLJ9JoA2eDXM+zKOmWc++Nezg01SkvZgUcn9HwVnba7w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989433;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=NPTyTWDrCjBPluE6buFPRhf8yBG4D0WTouDQIDu2lx4=;
+	b=aAlQlqhcxtT7lTx2w7uurD1yPlNQGF+20fGpHg9puAmWOp1G84744XjLkQbqbRB5O2RW
+	 vd8S8kIMgn7YB88aaoZwRQuwObiM9WXKDr209C2EaF8OvKHngt6H6/hUyQTUzzw+UyJWU
+	 9VE0eeREooxdBdX84nf4bro+6bCg/3D0lAEYE5MRVFf9gxo8UBjNmz+t86SxwsG/DFOyq
+	 C7mcmKa6FuF9JwMvewmqrRjS9lGbUJt1MvxSDQ7tqTy8Ut8eMsJX4XVbGmrDdKo0qD/px
+	 BoaZ4uUgGoo6kVnqqSxvaZsVoMuBTPyE78zlJkLTewDH0Yq68KO9C0+zxlA5cSkQ3ng==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ap6HSJNt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05C26606A31A;
-	Fri, 11 Dec 2026 11:43:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A727D606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:43:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A727D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QO6nWx1S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36EA21F0092B;
-	Fri, 11 Dec 2026 11:43:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796989414;
-	bh=HFO/A4kZWidlpVgPrSTBLzmMhVh/EhinyKVAWsaQRhI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=QO6nWx1S43Q1LCXISDgns//oPoLgJzviJlxE5athMFX9MxJBhoQsNnYJxNx/4ZKub
-	 jhYX3vsqjvSHaN3cVfkysfhRwAddpzc+qRUiMFffuornJfFpxM4bO2je1svUtRWi75
-	 lhPMa53Q6TsHRn/99V3C+btT9eXuJdzLq8TB71v7JpLjCqnTxdcNAk4MsYujHqzsih
-	 NuUXQo4SoGLVolvx+C6vjcEJWxUPTRfKlDy3D9TGNqyyffZ5+7zRkB1/8x+Dwa13Oe
-	 ItxCk0XpFEBJX5r0AJ5F/Zzq08laQSiuv3n169AxP4hoN0kpI9Qgf4EqVRdsWAi4hf
-	 Mo3pXhMpvj42Q==
-Subject: Re: [PATCH net-next 2/4] eth: mpnic: report per-skb Rx hashes
-From: netdev-bot+sashiko@kernel.org
-To: daniel.zahka@gmail.com
-Cc: alexanderduyck@fb.com, kuba@kernel.org, kernel-team@meta.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, pabeni@redhat.com, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me, dimitri.daskalakis1@gmail.com, mohsin.bashr@gmail.com,
- edumazet@kernel.org, linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- bpf@vger.kernel.org, daskald@meta.com
-Date: Fri, 11 Dec 2026 11:43:32 +0000
-Message-ID: <179698941267.3148.15430380908599657479@kernel.org>
-In-Reply-To: <20261209-mpnic-rss-v1-2-76f5baa71327@gmail.com>
-References: <20261209-mpnic-rss-v1-2-76f5baa71327@gmail.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ap6HSJNt
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-15ea896ddc8so1128961c88.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:43:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796989432; cv=none;
+        d=google.com; s=arc-20260327;
+        b=h0voFrlcUyp7hIYLa1osPb5gtShlPqLWfV92gulXyQzrdB3tXKJ9gr+J1k5tK4VCxq
+         +A6sPDOpKjYqtLZmDG3O5ASAYw79B7JF/uBFAPSqzLGap7srmG4yBH5x+hw7Ly/a9yMT
+         jon/h8B3wPoxp/1jYJyxLzzkmg85RWLITf7aK42owQnr6PQCXPQBjtQ6INc42ujVdIzH
+         nq1jeneSFoynjhNBJXPkqK5hpK7TfzfpD6lagyzCxj3NhrrqE6YzH0gX/jnuw23QWCmF
+         HytRKuGWv9F7SfZ6RRsGbWZuFwuJt2GBLdOk191Y0WKlAsmXzgXYuD451Fv9ctgiqRS+
+         gs+g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=NPTyTWDrCjBPluE6buFPRhf8yBG4D0WTouDQIDu2lx4=;
+        fh=TkZhIfzTYllmaffpllTxMpe07gDZk3uGW9okVIvikak=;
+        b=ZcQu+JaG0O2AFjerAddc56u1L5ofkB12WJ33WqyKY1S/ddk5pqoWD0W2zrHXs793MM
+         nlW7umFQETidhhiOCAyDW01lseOhuxMMLR/NuBDwrYNnTbc7MpaaanHj7YO/urAr+75s
+         +Rl+fvr+PSLk2n+K+rwXxKT+tUxSPy81d8ZlkXvw0Y63ExNwqGOQGXcyavGoU4XT/g8o
+         I+69QRcdGxaXl3ZNwAX66h6lQroapen7sd4Rxl9zW50Zu1O52HyQPK2T916r5HwZ0wEM
+         JqsXXXimHeJhRiR7KxGf9WZi8RJRmmvfis5w95mmkWeauRvScARd0TA/lUH2XA+5FvCD
+         ah1g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796989432; x=1797594232; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NPTyTWDrCjBPluE6buFPRhf8yBG4D0WTouDQIDu2lx4=;
+        b=Ap6HSJNtlxzytiZYBshkfClN8Vi+yahEcjU7lCprc90uDOHAyxua5TDxqJ4O4n9iDs
+         HifWyrLRFhBAn9nATKldNqoGmwux8JU5jsqt2P6vWHZqG0T769Crdso1nc3OK5kEXSn1
+         txR9+/71BJ+ed6z6cMnIit9K4UkXZfY3hktbI3y7YswXo/9eIHhxN1DCSwlo4BsAPdfP
+         jMHM8ehmDhcH4vfRUryUTqay/TOgrU5T38Jai1cbnkPDYPXLQWaAiMYvxN/MiGDFpsRa
+         IoAt3cPBj6QCwxOajXgL1fc78ab+9EZftCNsho21+YnxkQH/ePJaMqgQzIDXF8c5xOzr
+         nv7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796989432; x=1797594232;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=NPTyTWDrCjBPluE6buFPRhf8yBG4D0WTouDQIDu2lx4=;
+        b=eAlMjUypJ8sG5gfNiWDZCBsARKPyl18tR40o3DCIXH+zMjs6QkK2Rr36anMQj+0P4i
+         DOsTGpkBCB1324ng/N7vuEnYwntWkyA+LTGAie36ObwDYuR2SUvMAMFsWR+SV2GOt8kc
+         HVWe87XFFdVP+ZsVpqMoC7z+oOsEYVXIwd7ITYxGUNLElEtHqJkWT6P1Wig9M/n5yY/1
+         FTV49lJbBtGwS3PbS9E8VlfDPhu/FwPxceos2W1sVN/BnQ/pV63GHSp43+ax6LxuEgrp
+         dKESen21gghTHmCFnITXHy6Hrr40Jb8RM1s7kX3rOpUByLAUF4g/5iDPiGrbdtVxZtm3
+         u1rw==
+X-Forwarded-Encrypted: i=1; AL+hErFfOqC4mmnSyNY8H/eNSiJUTONquxc+ZjQisu7yM90QrYXGv2PFoI1AgBePOSntZEam+vxEJlkIQCctx84=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+dtrwu1mKnnrmokOX65Bnj9OpKiG6GggbmULkSeuPlXKTirh17
+	bSTEkcQF2mH3ZxZRplba5iKcTCcPhnEXdMwAIoohBrSj6hpdfa3Pf3ZAiZtgK2FKHeXt7S67GIL
+	Q/8GEnq2/LdDTSVFPYCHLuvzTy2yW2qhxRA7oQzLo
+X-Gm-Gg: AZFdTZeFQqBnmc9IM+kvyjuoNS1gBKalJngjmMwWOXAdhHiLNZQMGUK4Nv5K2YTp3IQ
+	B4tkCMHhr+xc6n21VLSsfvHm52O3m4mPd+cLFAj4xS9Av5bCgqiCVhhSXvNJRuBkc7V7XicTnow
+	jv+OkPpmsXXGXINnstPZau/iRxAFmdyB/3MRFVibcJ3mZWbhsfZL4aM6B2yfrzAQDI9hJN/aMw6
+	SlRVc2IY/voTllmm5AItp881DCfe2a3MQ3zbHgkqKKujd2DWlpeHSwY59kPuuL09n5jko+xCnmr
+	UTDkNN7pbQ1kvJLVL08EygMNbwt6JqMg68XFzcqixLYiUIsXkwiSccUr9UjIgdlvopusgjUFZYz
+	2BhPOc4wYgXx3WNSI+lBvCAuACESUJdRWJ2Ixzmjpjf+fbvclnBLF7pyY4DXphrtVRnNeP1U1ge
+	2cm4qaR7B3L1Gn9qaJonIiy1cuL0LZ2yQubQ==
+X-Received: by 2002:a05:701b:2903:b0:144:eaa7:2763 with SMTP id
+ a92af1059eb24-1b614db9501mr2063564c88.16.1796989430967; Fri, 11 Dec 2026
+ 03:43:50 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,94 +104,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261119065812.89959-1-songmuchun@bytedance.com> <20261119065812.89959-2-songmuchun@bytedance.com>
+In-Reply-To: <20261119065812.89959-2-songmuchun@bytedance.com>
+From: Alexander Potapenko <glider@google.com>
+Date: Fri, 11 Dec 2026 12:43:14 +0100
+X-Gm-Features: Aa3M54pdyqWe3u9mW3OADFyMfS2-mHoUSRciKgBR3HdZhkvAoKZVYVA3rQC-t0o
+Message-ID: <CAG_fn=Wu1Z9OzzNQM8EkvkZvkLSrmGt6HSaGjiFgy5G_z5kkVA@mail.gmail.com>
+Subject: Re: [PATCH v3 1/7] kmsan: encapsulate per-page metadata access
+To: Muchun Song <songmuchun@bytedance.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Marco Elver <elver@google.com>, 
+	Dmitry Vyukov <dvyukov@google.com>, Chris Down <chris@chrisdown.name>, 
+	David Hildenbrand <david@kernel.org>, "Liam R . Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+	Muchun Song <muchun.song@linux.dev>, Joerg Roedel <joerg.roedel@amd.com>, 
+	Lu Baolu <baolu.lu@linux.intel.com>, Pranjal Shrivastava <praan@google.com>, 
+	Ketan <ketan.kishore@oss.qualcomm.com>, Mostafa Saleh <smostafa@google.com>, 
+	Sang-Heon Jeon <ekffu200098@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Sashiko <sashiko-bot@kernel.org>, kasan-dev@googlegroups.com, 
+	workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+> No functional change is intended.
+>
+> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+> Reviewed-by: Chris Down <chris@chrisdown.name>
+> Tested-by: Chris Down <chris@chrisdown.name>
 
-Low priority / nit picks for your consideration:
+Reviewed-by: Alexander Potapenko <glider@google.com>
+(feel free to only fix the nits if you respin a v4)
 
-- [Low] mpnic_rx_hash() in drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
-  only ever reports PKT_HASH_TYPE_L4 or PKT_HASH_TYPE_NONE.
+>
+> +static __always_inline
+> +struct shadow_origin_ptr __kmsan_get_metadata(void *address, unsigned int mask)
 
---
+Nit: Can this be named kmsan_internal_get_metadata() instead?
 
-eth: mpnic: report per-skb Rx hashes
-
-This commit turns on NETIF_F_RXHASH for mpnic. It fills in the skb hash
-from the 32b RSS hash in the Rx metadata completion descriptor.
-mpnic_rss_write() builds a bitmap of RCD packet types that are hashed on
-the full 4-tuple, and mpnic_rx_hash() uses it to decide when to report
-PKT_HASH_TYPE_L4.
-
-> diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
-> index 90bb37fab8cad..c5b606e390901 100644
-> --- a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
-> +++ b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
-> @@ -831,6 +831,21 @@ static void mpnic_rx_csum(u64 rcd, struct sk_buff *skb,
->  	}
->  }
->  
-> +static void mpnic_rx_hash(u64 rcd, struct sk_buff *skb)
 > +{
-> +	unsigned int pkt_type = FIELD_GET(MPNIC_RCD_META_PKT_TYPE, rcd);
-> +	struct mpnic_net *mpn = netdev_priv(skb->dev);
-> +	enum pkt_hash_types type = PKT_HASH_TYPE_NONE;
+> +       struct shadow_origin_ptr ret = {};
+> +       struct page_metadata meta;
+> +       struct page *page;
+> +       u64 addr = (u64)address;
+> +       u64 origin_addr = ALIGN_DOWN(addr, KMSAN_ORIGIN_SIZE);
 > +
-> +	if (unlikely(!(skb->dev->features & NETIF_F_RXHASH)))
-> +		return;
+> +       if (kmsan_internal_is_vmalloc_addr(address) ||
+> +           kmsan_internal_is_module_addr(address)) {
+> +               if (mask & KMSAN_META_MASK_SHADOW)
+> +                       ret.shadow = (void *)vmalloc_meta(address, KMSAN_META_SHADOW);
+> +               if (mask & KMSAN_META_MASK_ORIGIN)
+> +                       ret.origin = (void *)vmalloc_meta((void *)origin_addr,
+> +                                                         KMSAN_META_ORIGIN);
+> +               return ret;
+> +       }
 > +
-> +	if (READ_ONCE(mpn->rss_l4_hash_mask) & BIT(pkt_type))
-> +		type = PKT_HASH_TYPE_L4;
-> +
-> +	skb_set_hash(skb, FIELD_GET(MPNIC_RCD_META_RSS_HASH, rcd), type);
+> +       if (mask & KMSAN_META_MASK_SHADOW) {
+> +               ret.shadow = arch_kmsan_get_meta_or_null(address, KMSAN_META_SHADOW);
+> +               if (!ret.shadow)
+> +                       goto lookup_page;
 
-[Severity: Low]
-When the driver already knows the hash layer, should this also report
-PKT_HASH_TYPE_L3 (and PKT_HASH_TYPE_L2)?
+Nit: Can you please add a comment here that we assume
+arch_kmsan_get_meta_or_null() always returns either both shadow and
+origin or neither?
 
-As written, mpnic_rx_hash() only ever picks PKT_HASH_TYPE_L4 or
-PKT_HASH_TYPE_NONE.
-
-mpnic_pkt_hash_opt[] maps the IPV4, IPV6, V6V4 and V6V6 packet types to
-MPNIC_IPV4_HASH_OPT and MPNIC_IPV6_HASH_OPT. mpnic_rss_init() sets both
-of those to an L3 hash:
-
-drivers/net/ethernet/meta/mpnic/mpnic_rpc.c:mpnic_rss_init() {
-    ...
-	u32 l3 = RXH_IP_SRC | RXH_IP_DST;
-    ...
-	mpn->rss_flow_hash[MPNIC_ETHER_HASH_OPT] = RXH_L2DA;
-	mpn->rss_flow_hash[MPNIC_IPV4_HASH_OPT] = l3;
-	mpn->rss_flow_hash[MPNIC_IPV6_HASH_OPT] = l3;
-    ...
-}
-
-So those frames get PKT_HASH_TYPE_NONE, which skbuff.h describes as
-"Undefined type". The same is true for OTHER frames, which are hashed on
-RXH_L2DA.
-
-The comment above enum pkt_hash_types says "A driver should set the most
-specific hash possible". It only allows a less specific type if the
-driver "can't unambiguously determine" the layer.
-
-mpnic_rss_write() already walks rss_flow_hash[] to build
-rss_l4_hash_mask. Could it build L3 and L2 masks the same way? For
-comparison, fbnic_skb_hash_type() in the fbnic driver reports L4, L3 and
-L2.
-
-skb_set_hash() only checks for type == PKT_HASH_TYPE_L4, and mpnic does
-not implement xmo_rx_hash. That means the resulting skb hash fields are
-the same either way. The only effect is that the reported type is less
-specific than it could be.
-
-The later patches in the series don't change mpnic_rx_hash(), so this is
-still the case at the end of the series.
-
-> +}
-> +
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-mpnic-rss-v1-0-76f5baa71327%40gmail.com
+Alex
