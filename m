@@ -1,47 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796987649;
-	b=28m8l2VGcxQqQ1+VEDzW3kp3QNK80iwvNWSs3ym+MP7UjBM6Pp+RwKPHEhdqTeKT6ZDN
-	 Pnp77HLVOV9hNa9pfgH95keDrWPwUDjrF1m1DbzzgEb2aWTPJAm/xtLtqqmpF88vQqXuq
-	 /0myc+mcy7YqCcWzNAf59ahzKUD9Fuj4zx4IcAlX/YFfU8WLS0SNuSspO1rLrZpnVEneS
-	 DFyWNfBpTzM/dRhfdzKXdV06up3CHG6/OnacD9MsP+5s+HRYR6J+IWMydTgJf79ZhisDN
-	 rykJf3AYJ5uMDKAoodPyEwzNrfgqIPuR9lKqMMpCBNj9Ru3XBxtprI57ldvSyrECevw==
+	t=1796987667;
+	b=Yve+EhWKFqTXqH/7G7LYrk9XtaS7w51m/NwQ1ikCovw687EsE6rl4I0Mm5922p+wzflf
+	 ynp3J6pDDHMFYN02EYDnBzNsFN7hpz91PC8wI8EABogj6+goVDW//XaJj1bMGwH94R8Y5
+	 1/f3FW+0EUroE+QTHEDpS36w83dd0l2JwyQ2LcdW001ytahiyWwoEw7wbhmbvzxA+SrXo
+	 vAxm29U7d8JjP0yjq2gwFM3TpBauZStGXJ4BgaUmAx6Np6T5XXV0AroBWoVKOZN0rniah
+	 YadY5lXFV2oFLc8wB64Kk7LRYJz+qNCSncm/uAgqotAbPFThWtZw5MwwL4AugXjVknw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796987649;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=TpTJf94NqVdn5n3uLcaTV/sXYLTzCvQKMri2RHhQuhA=;
-	b=XjnRajud8oeLYV1Q1KxyRU38X289/jd4beIwEutDeOSQk/8twrF7kE904NoqUam95Mbt
-	 NeWOSJcPN1vGBkvE/uYXtstRdfFc/4aymd4YxX+T6+dkDkKRviI71jEA0+IV8mMVrdXaU
-	 XaNbkrFxCE6kGIzNLK9zRPLPOOPODRskKGmuxA7qAVcYZ8nN4HQlN4PJGHefDSnZY1peZ
-	 uoq5R2mqA+dj7vmju/LZRlxA98MV+JN6BUu3mF0Z9qX8SNnJjZJxTrmG0+ZOrf2ZpgLkx
-	 g7ec3HgUaWqaqX8FnnHcF8atlGKIU8HL0OujamavEUK/O7q7MJnPitvxqcyzbwued/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796987667;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:Received:Received:Received:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-ADIRuleOP-NewSCL:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=nkZNd8I/ipn0nTEclL0fs3FRAUYOHdCLH7yVd8LPBZc=;
+	b=s+0u2YnVnxmMCr4WkvbjouBU0ocCyyPbMOlztD4ldWztWTQuzcCVX4cCHZ+OnRq44bi7
+	 TmO6Vs0PoYgMotoLQgrJIv6HfGPxUGool227fZMf6sP0ACKnJuNEUFgaFfeiYRb+deROe
+	 EYh70189XYeQIZTSWCdWJjN0peXcpYGVeaNCVOVMn30Zm37V3ZXgwRxr2XAizV+QRxmdV
+	 AN74j4tPJdUTLIbd/H3jFj0ogUQlWjLChfG6O+00HQ+qQIZK156E4X8/dB/7F0i4+3Um6
+	 E6wUtjVPpt/4Em5+NqAmrwW1KdsgAO2VDNRmgPWb2o3Im6/FC7g9rUL+CMiTxcKUWPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jq3W8auE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=analog.com;
+	spf=pass smtp.mailfrom=analog.com;
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=Pu703LlD;
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=sMTVudxr;
+	arc=none smtp.remote-ip=148.163.135.77
+Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4850D606A329;
-	Fri, 11 Dec 2026 11:14:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8B03606A31A;
+	Fri, 11 Dec 2026 11:14:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8B03606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jq3W8auE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4DB41F0092B;
-	Fri, 11 Dec 2026 11:14:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796987648;
-	bh=TpTJf94NqVdn5n3uLcaTV/sXYLTzCvQKMri2RHhQuhA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=jq3W8auE1nqJQFSbtA/eIdTGzrHKzPhubjJqvRwhxpEb8y9JIASaOw32By6jcmxXf
-	 Ykaf7FncIvX0gR25lXSnx01LVT08R7uGu1DV6o5mtomeYgeRN6M3gCgx/OVwi26Ix7
-	 D/VjZVV9FGFng6yMnmO2hE4gLYck01vZu9XcbRzD90gaMoiL9vY3RrCQ93kmqwWXx+
-	 tiF9Io54r2Sio980ZMp+ftjcanzSSDsgPfKA0BWoHgUoSRPxlMBrnuCgZSZ+eStAd9
-	 bRnEiYaGuanUDSwXhY8/R1aG9qHtLFMmEW8M9bctL7JYUt6U3eJ01AJyIK0lgg+9ls
-	 fCEhYIz/mPllw==
-Message-ID: <2a230259-ff1e-4fda-9f50-09255431aba5@kernel.org>
-Date: Fri, 11 Dec 2026 13:14:02 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=Pu703LlD;
+	dkim=pass (2048-bit key, unprotected) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=sMTVudxr
+Received: from pps.filterd (m0167088.ppops.net [127.0.0.1])
+	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8nJoo1385481;
+	Fri, 11 Dec 2026 06:14:23 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:message-id:mime-version:subject:to; s=DKIM; bh=nkZNd8I/ipn0nTEc
+	lL0fs3FRAUYOHdCLH7yVd8LPBZc=; b=Pu703LlDPEKahHhyQiag3i42avyqhPfe
+	2nV6VYxhFpxW8oQTHjalIAIgg8yt0/UDF4ofiKaKKV/QD0bQipja8lgbOgvAZN84
+	nWh+SnjfgVsirrQ1jnfuFMLgb9BuIPNB3ULU7NGiX3kR3r8Ugs7/DIcixPzu67MJ
+	kYRYWX5RQQbaj+OMadPtUR3pFrBDXyEtjXUmAGGOyIpT7CnhOZKBatMoDHIHuaVc
+	+AWIb/EYk8oJybe4qbPAf+4S4pWrz/eeAwr3NhImY4KQrtCnaw506GFmIkFuK5D1
+	yzeSnMDFBX8OxKMTNVztW4U+4K9BjSbmwX/ZU26QQVPaNp+pNMk3Lw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=DKIM; bh=nkZNd8I/ipn0nTEclL0fs3FRAUY
+	OHdCLH7yVd8LPBZc=; b=sMTVudxrUrOrOLlCBG5knlOmKIE//JQ0iu2MaPkHmJg
+	+NplSKO+I0VPhjLXuVYMkMR8/uo7wIEJvoCaHU0te6/9v8QIy3whpxzIupbqPZhc
+	1lXmiuq/xVOVIW2miIK6A893h6ANP+EWK+gl/P1kB14PzLEO/XmqwKWQOHy5rine
+	1Gp47uM/JYuFxy+NYeDgwHoOz81Chv/pIO3veeREwVH5zzbOlXUcIYnNgaphjKic
+	bfzhvScStQuDLfxTGfAtgGLTLuGYmyx8wBS2vFQlBz85jUhAVMRt+iqPh455zmb6
+	KlQ0XaNuf3J0PFm3kOqTP9e7faNWhFZg/widB2a7DmQ==
+Received: from nwd2mta4.analog.com ([137.71.173.58])
+	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jfy0m4emb-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 06:14:23 -0500 (EST)
+Received: from ASHBMBX8.ad.analog.com (ASHBMBX8.ad.analog.com [10.64.17.5])
+	by nwd2mta4.analog.com (8.14.7/8.14.7) with ESMTP id 6BBBEMVs056361
+	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Fri, 11 Dec 2026 06:14:22 -0500
+Received: from ASHBMBX8.ad.analog.com (10.64.17.5) by ASHBMBX8.ad.analog.com
+ (10.64.17.5) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 11 Dec
+ 2026 06:14:22 -0500
+Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx8.ad.analog.com
+ (10.64.17.5) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Fri, 11 Dec 2026 06:14:21 -0500
+Received: from HYB-JRXo5UEs61B.ad.analog.com ([10.66.6.190])
+	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6BBBEA8o032674;
+	Fri, 11 Dec 2026 06:14:13 -0500
+From: Stefan Popa <stefan.popa@analog.com>
+To: <jic23@kernel.org>
+CC: <dlechner@baylibre.com>, <nuno.sa@analog.com>, <andy@kernel.org>,
+        <ciprian.hegbeli@analog.com>, <linux-iio@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, Stefan Popa <stefan.popa@analog.com>
+Subject: [PATCH 0/2] iio: adc: max40080: voltage sign fix and triggered buffer
+Date: Fri, 11 Dec 2026 13:14:01 +0200
+Message-ID: <20261211111403.442252-1-stefan.popa@analog.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,137 +96,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 04/10] media: qcom: cam-icc: add the Titan camera NoC
- driver
-To: "Gjorgji Rosikopulos (Consultant)"
- <gjorgji.rosikopulos@oss.qualcomm.com>,
- Atanas Filipov <atanas.filipov@oss.qualcomm.com>, bod@kernel.org,
- linux-pm@vger.kernel.org, linux-media@vger.kernel.org
-Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
- abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, loic.poulain@oss.qualcomm.com,
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Prashant Shrotriya <pshrotri@qti.qualcomm.com>,
- Vikram Sharma <vikram.sharma@oss.qualcomm.com>
-References: <20261204075339.4077387-1-atanas.filipov@oss.qualcomm.com>
- <20261204075339.4077387-5-atanas.filipov@oss.qualcomm.com>
- <bf1acd88-83bf-4c33-aa81-d38ac66285b8@kernel.org>
- <e91858b1-0282-4165-8f51-b9e9e60ba1a8@oss.qualcomm.com>
- <271b316f-d99e-4030-b2f7-f5bef880cae0@kernel.org>
- <72dee93a-ee97-41bd-93aa-a6a423e322bd@oss.qualcomm.com>
-From: Georgi Djakov <djakov@kernel.org>
-Content-Language: en-US
-In-Reply-To: <72dee93a-ee97-41bd-93aa-a6a423e322bd@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ADIRuleOP-NewSCL: Rule Triggered
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0NCBTYWx0ZWRfX7YD0VxNXHTtY
+ yDaQN5UEljCBBpr21kCJB7C8WBu6eEdlvE9C6iq4jVCj6zerybxY4CuYTdd+WArFEcmnLN86ULD
+ ekvR+nzPVzkdZx3G46aooJu77SiaVUr29vqv9M3Xj3jvga6fp693
+X-Proofpoint-GUID: nA1-qgJAsQK9wyAtmGsLNWJM7np1dgQB
+X-Proofpoint-ORIG-GUID: nA1-qgJAsQK9wyAtmGsLNWJM7np1dgQB
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0NCBTYWx0ZWRfX7+hmdvD6fHG0
+ 0obVAdiiQlatzpQbFFwtRLA8dwEeltr3mJ71J4VzNyaWBRnF8SIRichjrsZb/DXdUzYj26T3Gpy
+ tj+orvFunN+Do7LncfBOb0A5oRq0MvWHj9rwLGzpA6L2Ts0apTyn/JB+iqGMep8dhDevVczv+/o
+ L76paiZxmlTn+i/OGAjar/9Rx2fvSzBjLX6Vu4p9Nl4fH+QzxDhiUcGPUlArMF2zuLsGtc2UDyr
+ GBbKpRJ780WJ1KsJXgFuX+J90fz5QHsEunetmtvlaBL9A4oNfpoYmw2MvZFH+rwmSI8mon0NyXB
+ VGFfR98PpphlYDXsSsyi/kNa7jFUlALVJYk9lQfKj15HdkvtP6lS7uNpy1a83p3xeM51/uunykK
+ pUCOXiA/mFq3BNKiCgwTa5E3yOYTgOYzxGmvK8kb2aYW8zY+vyituh1tRgHGCiB4j2UHvotq/Ga
+ aBVoEiYio7dvnxHeh2g==
+X-Authority-Analysis: v=2.4 cv=UZjE26SN c=1 sm=1 tr=0 ts=6b1bdb0f cx=c_pps
+ a=3WNzaoukacrqR9RwcOSAdA==:117 a=3WNzaoukacrqR9RwcOSAdA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22
+ a=uXIjobp8t2wMuQ0fPvqm:22 a=VwQbUJbxAAAA:8 a=gAnH3GRIAAAA:8
+ a=6ORhYpXsR5J4YnPt21EA:9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 impostorscore=0 bulkscore=0 adultscore=0 phishscore=0
+ malwarescore=0 priorityscore=1501 spamscore=0 suspectscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110044
 
-On 12/11/26 11:31 AM, Gjorgji Rosikopulos (Consultant) wrote:
-> Hi Georgi,
-> 
-> On 12/11/2026 11:12 AM, Georgi Djakov wrote:
->> On 12/10/26 3:33 PM, Atanas Filipov wrote:
->>> On 12/4/2026 2:25 PM, Georgi Djakov wrote:
->>>> Hi Atanas,
->>>>
->>>> On 12/4/26 9:53 AM, Atanas Filipov wrote:
->>>>> Add an interconnect provider for the Titan camera NoC. CAMSS blocks
->>>>> vote bandwidth on their camera NoC port to DDR and on the camera AHB
->>>>> path. The driver sets the camera NoC AXI and AHB clock rates from the
->>>>> aggregated votes, and the rail level through an OPP table.
->>>>>
->>>>> On every runtime resume the driver writes the static QoS settings and
->>>>> enables the camera NoC error interrupt.
->>>>>
->>>>> Signed-off-by: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
->> [..]
->>>>> +
->>>>> +static int qcom_cam_icc_set_axi_rate(struct qcom_cam_icc *camnoc, u64 rate)
->>>>> +{
->>>>> +    unsigned long freq = min_t(u64, rate, ULONG_MAX);
->>>>> +    struct dev_pm_opp *opp;
->>>>> +    int ret;
->>>>> +
->>>>> +    if (!rate) {
->>>>> +        ret = clk_set_min_rate(camnoc->axi_clk, 0);
->>>>> +        if (ret)
->>>>> +            return ret;
->>>>> +
->>>>> +        ret = clk_set_rate(camnoc->axi_clk, 0);
->>>>> +        if (ret)
->>>>> +            return ret;
->>>>> +
->>>>> +        return dev_pm_opp_set_opp(camnoc->dev, NULL);
->>>>> +    }
->>>>> +
->>>>> +    opp = dev_pm_opp_find_freq_ceil(camnoc->dev, &freq);
->>>>> +    if (IS_ERR(opp))
->>>>> +        opp = dev_pm_opp_find_freq_floor(camnoc->dev, &freq);
->>>>> +    if (IS_ERR(opp))
->>>>> +        return PTR_ERR(opp);
->>>>> +
->>>>> +    ret = dev_pm_opp_set_opp(camnoc->dev, opp);
->>>>> +    dev_pm_opp_put(opp);
->>>>> +
->>>>> +    return ret;
->>>>> +}
->>>>
->>>> Have you tried to run this with a real client and PROVE_LOCKING enabled?
->>>>
->>>
->>> Thanks, good point. With PROVE_LOCKING on RB3 Gen2 (SC7280) and CAMSS
->>> as the client, lockdep reports this chain:
->>> icc_bw_lock -> prepare_lock (clock calls in set()),
->>> prepare_lock -> fs_reclaim (clock registration),
->>> fs_reclaim -> icc_bw_lock (icc_init()).
->>
->> Right, this is what i am expecting. And there is also an OPP call that makes it
->> wider than just the clock lock. The dev_pm_opp_set_opp() under icc_bw_lock also
->> takes the OPP table and genpd locks for the rail performance state etc.
->>
->> Probably the best would be a commit step in the core, outside the icc_bw_lock,
->> if all this can't be handled in the OPP layer. But actually can it?
-> 
-> It seems we have more general issue :/
-> The camnoc is real hw block within the camera subsystem and as such it
-> shares gdsc, axi and ahb clocks with other camss cores.
-> So per my understanding it holds the requirements for an interconnect
-> provider.
+This is the buffered capture promised in the cover letter of the
+driver series [1], which Jonathan asked to see when applying it.
+Sorry it took this long.
 
-Yes
+Patch 1 is a fix. While testing the buffer on hardware, the voltage
+read back as about 37.5 V with the monitored rail switched off. The
+voltage is a two's complement value like the current, but the driver
+only took the 12 magnitude bits, so small negative readings around
+0 V came out as codes close to full scale. With the fix the same
+rail reads codes between -6 and 6. It carries a Fixes: tag and does
+not depend on patch 2, so it can go through the fixes branch.
 
-> However with the current icc framework and the things you have mentioned
-> it seems we have an architecture issue.
-> 
-> Maybe the main question to be answered is:
-> 
-> Can we have icc provider with his own clocks and his own opp as of today.
+Patch 2 adds the triggered buffer: one single measurement per
+trigger, pushed as current, voltage and timestamp. It depends on
+patch 1, since the voltage scan element is signed.
 
-Functionally yes, but it's not very clean because of the above issue and
-a possible recursion - the provider in theory can have it's own OPP table that
-itself also has opp-peak-kBps which will be picked by the OPP core etc. So
-today it is possible but might be fragile as it trips lockdep and depends on
-what's there in the DT.
+The device's own FIFO and ALERT_ interrupt are not used. That needs
+the alert pin wired to an interrupt, which the hardware I have access
+to does not have.
 
-> And the next question will be: shall we support such an internal interconnects
-> in the ICC framework.
+Tested on a ZynqMP based board with the patches backported to a 6.12
+kernel, hrtimer trigger: 100 scans at 20 Hz with intervals between
+49.99 and 50.01 ms, direct reads refused with -EBUSY during the
+capture, buffer and direct readings in agreement. The highest sample
+rates are in the commit message of patch 2. The patches as posted
+were also run in User-Mode Linux against i2c-stub.
 
-I think yes, but we need to address also the issue in icc-clk.
+The series applies on top of togreg. It is independent of, and does
+not conflict with, the INT_EN fix sent earlier [2].
 
-Thanks,
-Georgi
+[1] https://lore.kernel.org/linux-iio/20260831134334.196359-1-stefan.popa@analog.com/
+[2] https://lore.kernel.org/linux-iio/20261210124656.451705-1-stefan.popa@analog.com/
 
-> ~Gjorgji
->>
->> Thanks,
->> Georgi
->>
->>> In v3 set() will only store the target rates and queue a work on a
->>> kthread worker with SCHED_FIFO. The worker will set the clock rates
->>> and the OPP outside of icc_bw_lock.
->>>
->>
-> 
+Stefan Popa (2):
+  iio: adc: max40080: sign-extend the voltage reading
+  iio: adc: max40080: add triggered buffer support
+
+ drivers/iio/adc/Kconfig    |   2 +
+ drivers/iio/adc/max40080.c | 112 ++++++++++++++++++++++++++++++++++---
+ 2 files changed, 105 insertions(+), 9 deletions(-)
+
+
+base-commit: d0ac0ed03397698072d7b3b146b75cef734b70f9
+-- 
+2.53.0
 
