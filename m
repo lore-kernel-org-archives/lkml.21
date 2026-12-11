@@ -1,57 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005371;
-	b=mpDVnmKVlx51Rcqsb7Gb2UniELjDFcUSzj4w2Xe37RPHQEqxSDeS56xbNowHw59cZlQD
-	 U9SDMQpf5ZR1QArgTYT8XZMMq/37qLho8jlqT+fL/MggZdlOoFzTj4yWjKL9UlaewERc2
-	 SOB66BnopVzg1UJNfY9ONYvVsCN6gruG8GZF0kyMF9l2qCO1qBwhcV1zZD+OwJlLaRUZw
-	 GXPk/jmCZ6Xka9Aj0iiiIj4HI1pBUmARr43zaI6OWukAr21W+YwGU3d39z8F+hnnSIb2I
-	 VEotIS4nND6M1rHNZGRk6lRr8zR/X+BdCk4yI8XZIWzQwDWY/gYQezzKuZAqtHUQ6eA==
+	t=1797005374;
+	b=WnaUYhN+5EMjhMw95cDiRAxeRsy4wxmcgiKsBYdEHx6z9HR1VIdRYXfLM2VdGR4ExtYb
+	 sBAe3a9IKnr8LgP2TWCrTD70rU4DUKAuRH8FOV6DSOV9/9x/dEs593iF601EFOVGIwB27
+	 Hzz1jh38Hk8pUv0NBZUCxSpq8KU9rzztrK3n2tNwRRhEX2cd+2cJ6XRxduInMXt+z0lls
+	 LbF7fclthuCRP90QoZkVDLLROIlpoqc3IWLjxpPeZJWtRRVV3qvx08hIMEesf6hhvjBai
+	 g6HHL/sGDxFMjTG2D63F+qpLz2eR7I+HvxfMZNQJxIFWIQfOFYlJlbPH+/i69yfIdLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005371;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=pcrTVwMZeVs2R4aEXLEGqJiZKJ+yFS437iOgSgOo+7k=;
-	b=c7ajwTBnsL+ctbqcWNMOY0x6yvxHSPJ3VQwfYnwnaku1HPpLPEqID1AJJUUhGXqkZksz
-	 4sw2CLK8mBQhqNXtiWN+pn2N9eYChMSrSzJz41HgMtMwcA1zak9PWv7qxH/Pl4EWY33kn
-	 s9yevb9szUykBkAZm1ksd/SFbXBk9/qnmL2qBTRGScGO3r9j63tCL3CEctNyqYxchgyNk
-	 MCybU3qx0sDNbd0sZtEAG77tFPYF8SZvJzSFiO9xzYSnHMic/gGMqV/tbZfKCdHih+mAH
-	 +ghRskUdv2eMQCIhn4IUTergKhfcWb2d9OwKCF3uQ9UgghPOw3qB2JCOM8zr2pTzqww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005374;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=qqPAspL2Hqf5G7pYHXo74w511G3mLAKY4L6M7/PTDAw=;
+	b=wbWYtZ7YARQ+He1pNtm5zHf5ZEfE2lLyanULSVd6iv4UTfkTEzm/MxINlteAzKeLrhLa
+	 5/PKa2Hy8hMKlj14p66r+EOcL0GdoDl2oWPTbwmrpi6DiBTW3hK+RLKc5i0DYyWoQpKEu
+	 TnYlGvtqzgqQGyKD0MdXyTxUlDwTEL3NXJ1gHxZ7PStxxFtt7xtlcEt6QevsBopnwWeQx
+	 BxUNogMUFBHf3z6n+Kfb1zOKI+LcTWNhdREsTtdfwF5wsD01n/9lvrSddJW/2fDG7g+7d
+	 UvF1Z6/wcJoi2m9jKcbnx+XABOPxAURzSP24gttwK/glRIS5HIEvlS5WypbFcULBgVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fJSBCrE+;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0JhWw32r;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FD93606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:09:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FD93606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84FB6606A32D;
+	Fri, 11 Dec 2026 16:09:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84FB6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fJSBCrE+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=pc
-	rTVwMZeVs2R4aEXLEGqJiZKJ+yFS437iOgSgOo+7k=; b=fJSBCrE+YckkT685WO
-	21Jep61H4l/yyGlM3Y11T+GsIdTYxEH7ULFdktoLssebU9MXb0fRqMM8rV9idPY1
-	C+zFTh9DtqzsYsU0NwqJmko856VNbyT64lE+1TrvrIbp7OfHi0zKi6VHP4mTPwsB
-	0iXmLD/kP6TrUK07KLVHrZxHU=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wAnBxMqIBxrElcaOA--.32659S2;
-	Sat, 12 Dec 2026 00:09:14 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: hirofumi@mail.parknet.co.jp
-Cc: linux-kernel@vger.kernel.org
-Subject: [PATCH v2] fat: zero the unwritten EOF tail once
-Date: Fri, 11 Dec 2026 16:09:14 +0000
-Message-Id: <20261211160914.1801645-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <87v750mnhh.fsf@mail.parknet.co.jp>
-References: <20261210151312.577309-1-shawnq1@163.com> <87v750mnhh.fsf@mail.parknet.co.jp>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0JhWw32r
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=qqPAspL2Hqf5G7pYHXo74w511G3mLAKY4L6M7/PTDAw=; b=0JhWw32rjr/H78hNMNhD3rS8J7
+	NwD3AWjB9RYVZpboH9afBiyKhiU58Lz46SW1CXEIT6vooErA9p9+KBVMJrsaPUcWFpgWVzK7lTaKD
+	EuiUj/VvzAGrLmnXbqjd+MOXKakg+8b0eRZUFL1EXZj5isCKnoNjZ1PNhSmGwpGps3sMwBZFGkFaE
+	hiku/7WkyoSQRULsCKMiy5YYqdXK3+oi2xzbE/34xh1BYG0HM4BvR7tKrgYH42OZkTAGX4eoYEqMi
+	5MPb8ypIb72TobiZ5bPVuNMDWgxCeus+XtQyLsSx8troq64WY/q70mPomDiovJ32+/TtG/SSFPC6c
+	6KURtcJQ==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xc3Bb-00000001GeC-3nbu;
+	Fri, 11 Dec 2026 16:09:31 +0000
+Date: Fri, 11 Dec 2026 08:09:31 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Pratyush Yadav <pratyush@kernel.org>
+Cc: Christoph Hellwig <hch@infradead.org>,
+	David Matlack <dmatlack@google.com>, kexec@lists.infradead.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-riscv@lists.infradead.org,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Alex Williamson <alex@shazbot.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jacob Pan <jacob.pan@linux.microsoft.com>,
+	Jason Gunthorpe <jgg@nvidia.com>, Josh Hilke <jrhilke@google.com>,
+	Lukas Wunner <lukas@wunner.de>, Mike Rapoport <rppt@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Parav Pandit <parav@nvidia.com>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Pranjal Shrivastava <praan@google.com>,
+	Samiullah Khawaja <skhawaja@google.com>,
+	Shuah Khan <shuah@kernel.org>, Vipin Sharma <vipinsh@google.com>,
+	kexec <kexec-bounces@lists.infradead.org>
+Subject: Re: [PATCH 01/18] liveupdate: Export symbols needed by modules
+Message-ID: <axwgO_o0CmKt5Tiu@infradead.org>
+References: <20261202003955.3607156-1-dmatlack@google.com>
+ <20261202003955.3607156-2-dmatlack@google.com>
+ <aw_GRSQ9qoLhShG4@infradead.org>
+ <DNAF5ARP5PDX.U9IPGTUI5XB0@google.com>
+ <axEgAvVcYmO606II@infradead.org>
+ <2vxzzeumtyul.fsf@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,119 +84,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wAnBxMqIBxrElcaOA--.32659S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxuF4fCr43XF4UGrW8Xr1xGrg_yoWruF1Upr
-	W3K3WSkrZ7G34j9rn2qr1jqw4Ska4DWr47ua40kw1YvFyDX34vgFnYvFyakrW7Aws3Cw4j
-	qFZ8KFWUursrJ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRuyIbUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8QvzAmscICtGIgAA3T
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2vxzzeumtyul.fsf@kernel.org>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-A buffered write can extend i_size while mmu_private is rounded up to an
-allocated block boundary. If the write starts before the old EOF and ends
-inside that block, the existing block tail remains untouched. A later file
-size extension can expose those bytes.
+On Thu, Dec 03, 2026 at 10:58:26AM +0000, Pratyush Yadav wrote:
+> >> it, since that's how drivers like vfio-pci are expected to preserve
+> >
+> > The main concert is adding it without a real user, which is a complete
+> > no-go.  But even with a user like vfio-pci (which should have been part
+> > of the series) this looks dangerous enough to not be exported globally.
+> 
+> Why do you say it is dangerous? What's so bad with modules being able to
+> register with live update?
 
-Zero and commit the remainder of the EOF block before generic_write_end()
-publishes the new i_size. Track the cleared boundary per inode to avoid
-repeating the zeroing for short writes, and rewind the boundary after a
-truncate so a later extension clears the tail again.
-
-Fixes: d7777a25a07e ("fat: convert to new aops")
-Signed-off-by: Shawn Shao <shawnq1@163.com>
----
-v2:
-- Track the cleared-tail boundary per inode, and rewind it after truncate,
-  so successive one-byte extensions do not repeatedly zero the same block.
-- Explain that cont_expand_zero() clears a gap from mmu_private to the write
-  position. Here the old size and mmu_private are 200 and the write starts at
-  196, so cont_expand_zero() returns without clearing data;
-  block_write_begin() reads the existing block after mmu_private is rounded to
-  512. The reproducer seeds 0xa5 bytes in the allocated cluster, writes 16
-  bytes at offset 196, calls ftruncate(fd, 512), and reads [212, 512).
-- Tested: KASAN x86-64 build; QEMU/KVM positive and control cases, 100
-  one-byte extensions with shrink/regrow, and 400 one-byte extensions across
-  a filesystem-block boundary.
-- Reproduction material: https://gist.github.com/shaos26/312557b21afd56473b5fa6a020407d76
-
-diff --git a/fs/fat/fat.h b/fs/fat/fat.h
-index a8a3ca4f465bf..0dbc27df5a219 100644
---- a/fs/fat/fat.h
-+++ b/fs/fat/fat.h
-@@ -123,6 +123,7 @@ struct msdos_inode_info {
- 
- 	/* NOTE: mmu_private is 64bits, so must hold ->i_mutex to access */
- 	loff_t mmu_private;	/* physically allocated size */
-+	loff_t eof_zeroed;	/* end of the zeroed EOF tail */
- 
- 	int i_start;		/* first cluster or 0 */
- 	int i_logstart;		/* logical first cluster */
-diff --git a/fs/fat/file.c b/fs/fat/file.c
-index 70583e791bdc7..373a5919642e4 100644
---- a/fs/fat/file.c
-+++ b/fs/fat/file.c
-@@ -416,6 +416,10 @@ void fat_truncate_blocks(struct inode *inode, loff_t offset)
- 	const unsigned int cluster_size = sbi->cluster_size;
- 	int nr_clusters;
- 
-+	/* A shorter EOF invalidates the recorded zeroed tail. */
-+	if (MSDOS_I(inode)->eof_zeroed > offset)
-+		MSDOS_I(inode)->eof_zeroed = offset;
-+
- 	/*
- 	 * This protects against truncating a file bigger than it was then
- 	 * trying to write into the hole.
-diff --git a/fs/fat/inode.c b/fs/fat/inode.c
-index 642e690632d83..d8c90bac35220 100644
---- a/fs/fat/inode.c
-+++ b/fs/fat/inode.c
-@@ -244,7 +244,24 @@ static int fat_write_end(const struct kiocb *iocb,
- 			 struct folio *folio, void *fsdata)
- {
- 	struct inode *inode = mapping->host;
-+	struct msdos_inode_info *ei = MSDOS_I(inode);
-+	loff_t new_size = pos + copied;
- 	int err;
-+
-+	/* Avoid zeroing the same block tail for each short EOF extension. */
-+	if (copied && new_size > i_size_read(inode) &&
-+	    new_size > ei->eof_zeroed) {
-+		loff_t zeroed_end = round_up(new_size, i_blocksize(inode));
-+		size_t tail_start = offset_in_folio(folio, new_size);
-+		size_t tail_end = tail_start + zeroed_end - new_size;
-+
-+		if (tail_end > tail_start) {
-+			folio_zero_range(folio, tail_start, tail_end - tail_start);
-+			block_commit_write(folio, tail_start, tail_end);
-+		}
-+		ei->eof_zeroed = max(ei->eof_zeroed, zeroed_end);
-+	}
-+
- 	err = generic_write_end(iocb, mapping, pos, len, copied, folio, fsdata);
- 	if (err < len)
- 		fat_write_failed(mapping, pos + len);
-@@ -557,6 +574,7 @@ int fat_fill_inode(struct inode *inode, struct msdos_dir_entry *de)
- 		inode->i_mapping->a_ops = &fat_aops;
- 		MSDOS_I(inode)->mmu_private = inode->i_size;
- 	}
-+	MSDOS_I(inode)->eof_zeroed = inode->i_size;
- 	if (de->attr & ATTR_SYS) {
- 		if (sbi->options.sys_immutable)
- 			inode->i_flags |= S_IMMUTABLE;
-@@ -793,6 +811,7 @@ static struct inode *fat_alloc_inode(struct super_block *sb)
- 	init_rwsem(&ei->truncate_lock);
- 	/* Zeroing to allow iput() even if partial initialized inode. */
- 	ei->mmu_private = 0;
-+	ei->eof_zeroed = 0;
- 	ei->i_start = 0;
- 	ei->i_logstart = 0;
- 	ei->i_attrs = 0;
-@@ -1375,6 +1394,7 @@ static int fat_read_root(struct inode *inode)
- 			   & ~((loff_t)sbi->cluster_size - 1)) >> 9;
- 	MSDOS_I(inode)->i_logstart = 0;
- 	MSDOS_I(inode)->mmu_private = inode->i_size;
-+	MSDOS_I(inode)->eof_zeroed = inode->i_size;
- 
- 	fat_save_attrs(inode, ATTR_DIR);
- 	inode_set_mtime_to_ts(inode,
+That you can now persist arbitrary state for every piece of loadable
+code.  This includes every bit of malware.
 
