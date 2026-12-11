@@ -1,81 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006057;
-	b=CUvvQx12Iy0ct6e0bH7mP7DZTetmZFIJ1/nHWgufyZig4clmhXCbaz94yymVOOFKxjkm
-	 0gJe5KTTqOC4Xi2U53cXx2ocPlVq1r+0SU+zPQUU0wIFKZCLYX4WTSYEe/I/9bTduUMYK
-	 Y65KL3hA/VNJJkDFv+bjPS6BGdwOAsBFs9GR7mxPYv7dvfq4/lCBPOThR74hKAk0fMSD/
-	 Cl3lbcihUaPcwJBtXU1LQX+23NC4zjUpH+MI0ZLv4TSrka3QjXAGKrEkDjkjUKbRGot5O
-	 y1rGDrLCJgD31T8ZL2vBcgSLTrabXOZtvCtw89/QEcb0YMZfrkdr4nSBoBo/7GYrfVg==
+	t=1797006084;
+	b=OKCOyrka27CqFSSQPEVFIAOyZ4/ZLVWHqEtWMKV0P9zXDhdB4uLowu3qc37mYqMJ3aNO
+	 Li9/xrvOhWJTktfZ6IUDvUqOHiJ42Rq87b7qK41tn9nAWN4GV8eUQ1bNCpsRle5shXa0i
+	 QXk7sYR/XL0DktyrWdnw3T/Bg35V7+0F5+zKelI5VN9RJUoHdo0TRwxLkRzf+JgoQVVcr
+	 Jgwvv0XqGXbUrbwJBP0/fylVfJNi7WO3/hOrePybXVlciPdnjzqGcJAphfG7LY8e09Msv
+	 z6GKAsPFZj37fHRilqUtQH/BdQ3/yQrudXXXzLSrhwe5YrPXOz4g/D+cl2qMRcNePpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006057;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:X-Amp-Original-Verdict:Received:Received:
-	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=AQg91k6MOiQxPYR1oUxiFsJFP9n7sZi7tkorvrHJm8I=;
-	b=dQWZilRUE4JenWZ7lCAKsikU+mg1d4FdyF+DJcTgVkfrKubmJuU9Hjzrl/7vLTmYNn0j
-	 qjMSYYIRYd8+V2xc3OEpUOL95PVJtOiiE0e8BfvOxrhc6fTTMIpdeWwsn9VYZg8OZyTY6
-	 EDTxWc7IvmxmEsxiLz6bX0axoxC4hOEUQV3aL9lWdl0JFDRuaxiSsqGhM9+yOJZoB7cEY
-	 3QCVgIuDjHKBInlsHQVSj2al/UNCzjouqdSiq1kqjx3KZbgYzwV9vqFChqgkGcVw/M0yT
-	 BcNB8QkY6Xn0SyKfvsbDoavAdKBvhSqWj2xy75XIq2qN2vxwiZztqIJpX2C5QGlfeHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006084;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=d+juNAC0SaEAwNi9diDOIPfxG84xf4f4icWt/yNq+Ic=;
+	b=ICqFYSj8jpLGdtIuNVaeELGFa/AU2QmVBxg1lkONEfyyOiJM7ukdMRm+LNx+ekNv3gVT
+	 BI8jTvNDdTbuukXFf241gF4f3OnpkWk3B2pYvocOlQapX7mMK6cYMArFnHKkWk77z1GWp
+	 dJ8PLbpj0qmYTr//CpWfVK6z4m6pRsLHTz1WIlEa15JFXIwDa3pAD8WwokRGdVYOCk+Nk
+	 u2m/Z4DzYmsUrcCIsWbEt1m0XEwbb334P2akdPxoWiowGd5Q4Orms1vbgc7kNMVdXYXXB
+	 59PP2uMhfTBw8uChbCipHHPU+fW/Y9CuJKzgUdYKcWnhb1wKaAmN3zwZ/iSqrdlByvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=U0K7SR4q;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=i66dpwTl;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CFF8606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:20:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CFF8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0403606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:21:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0403606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=U0K7SR4q
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1797006066; x=1828542066;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=AQg91k6MOiQxPYR1oUxiFsJFP9n7sZi7tkorvrHJm8I=;
-  b=U0K7SR4qeNxTzTZvRVQUdTfCNGTDbAJpI1OepWi0hF3t0pTU377YVwuz
-   p3vuNxMXxMsrMKvumjw1Kya+FOZvhAAfl/xxYPFiQn5EkzmPU0xmjYLjk
-   frC7YXGPKGkO98tPPHQmTlCPLT31+g3Lps+yOrr3jV0yp07/9p7iMKBUL
-   SShFB1PtjQiXV0XJW/txUnZ8TfFZE4m7gnkT2XHfVbchIJ5QHRNHAsQFi
-   ME1KSC/8MT7FNv/XBDSfjOqOIQtbI+/Iir0VvlgsmNiKaTdUhFyc3blnH
-   SkrT93Cl65Ri2ngFUAn0eHPPRHTfT8phNlDwjl/+s1IJjr3vjJw3wtYiS
-   Q==;
-X-CSE-ConnectionGUID: NaWAaAbiQQWcKO7nsXNHiA==
-X-CSE-MsgGUID: 6/kci0bERTqetyY+8ksciQ==
-X-IronPort-AV: E=Sophos;i="6.29,93,1794898800"; 
-   d="asc'?scan'208";a="78771234"
-X-Amp-Result: UNKNOWN
-X-Amp-Original-Verdict: FILE UNKNOWN
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 11 Dec 2026 09:21:05 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
- chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Fri, 11 Dec 2026 09:20:55 -0700
-Received: from wendy (10.10.85.11) by chn-vm-ex04.mchp-main.com (10.10.85.152)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Fri, 11 Dec 2026 09:20:54 -0700
-Date: Fri, 11 Dec 2026 16:20:45 +0000
-From: Conor Dooley <conor.dooley@microchip.com>
-To: Paul Walmsley <pjw@kernel.org>
-CC: Pengpeng Hou <pengpeng@iscas.ac.cn>, Conor Dooley <conor@kernel.org>,
-	Jonathan Cameron <jic23@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Samuel
- Holland <samuel.holland@sifive.com>, <linux-riscv@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v4] cache: sifive_ccache: create debugfs after driver
- registration
-Message-ID: <20261211-uptake-drearily-8b8a51b368e0@wendy>
-References: <20261203034051.61193-1-pengpeng@iscas.ac.cn>
- <a7bf96f9-5314-e73f-df0f-290a8e5badc8@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=i66dpwTl
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so711157b3a.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:21:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797006083; x=1797610883; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=d+juNAC0SaEAwNi9diDOIPfxG84xf4f4icWt/yNq+Ic=;
+        b=i66dpwTl6ClEfd1IiY6bYgNDp45T4Ud85jBx0Qe8551YRXyegb0KVyM2h3xm2DfIja
+         A7RhmY/ZyDa3qWeUnNiMmrR5ynFhJYMamVcsr76Sho3QMwlaI1OF8DxPwFkakFoJViSJ
+         G352a55rIK3RP/jNNikhTOg4rs7KhQO21X4nclML/cTazSH829PLowOoypwHjN7FoeJq
+         18te2TDKDq3v++hG85WS10OvFaDuZjxdQjVjAvb4SgAV2C/gXkVJcVkH+l3Vn63IiYKE
+         fWH78q0ebnbQ2LFVT1V4WR/aQgx7oiIRVz/lUTI0FzFIUU1vjgod+LJnwToxNiT322Ov
+         2hEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797006083; x=1797610883;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=d+juNAC0SaEAwNi9diDOIPfxG84xf4f4icWt/yNq+Ic=;
+        b=Exf7WLIEStorR2TwFiaAW1KtNOAqM3Q2r7USQJrKNpVS8pUoxc/a6a//uikkoNU+l/
+         KJNcMOirv2tvaYNe3PmAiElS8tBLklEXCiUWwBvRBdlkiH3J+ylc8/80/aIYNx6cO0Im
+         8Rz9vEFx2dTuWiRCpdKLZTmSLrs1GKKpFEzERix9MY936cH50nlH4pxVXbAjBcrb9tD4
+         E6zBvq8ETSK8cYyICAVN1+FN8Zw0CHPVmTMsrmItTyXo1e1yarN+eknCskuocIl+cBcx
+         /ge1EkKx0sQDZWdgfwQBiHsbpzp+Ki5pIQLmB8h+QRYEyh+kVmDBzhGu5EaE6JH1txMp
+         RVrw==
+X-Forwarded-Encrypted: i=1; AL+hErFCviErCuUpUElQvBs8yWfHkpOECw7xsXkU3HwfpOhPiLhqgAYjSYciXQbque7ADPrG3UhfkRrGWVQs1S8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG1lXv9mU0zUVFYhdIG71P19VvNS+QW1q7hI4k1KTea6FCe17lt
+	K8ECqriB3Uk+vUVnaeGGUwvfuZ2fPdy50Q+HHiJT/ACTwcgF3X66yDKwApmp1LRu9iA=
+X-Gm-Gg: AZFdTZceMxxUJVmbG1viz9f+vO3crdXkd2o+MFC+1mv+6FNMJEkH6QKAXldzPKaneSQ
+	TblItMuqtHRO5oJjQ1pCUQgFzz4XblS+prmuHmi3CefLvre6t+RUGPDCCybIhPyuDs4EXpb3KNn
+	A4RsjWi62KrFhFcNcQPUdIEauhoR2bcSqVGJl9Z5Wt/TinZpCShrPleiJgq6/dst8Wx0cuctPhN
+	lsnr9dJqfhKuHKa3a7Ng24wPYmHIRLr0HG5enzPsDpHaIfBkTyMFnSOi9gKGXxkec/ejH4QRz/P
+	AN0F5HfhvX/tbOtZuoMEbpYUcVfuUZJwQJ+HLq4oipg0TvXC9MMV+B6KQrxuhtuMnGLzpdmsrCf
+	+RgaXk50/nWKI7gisQyyCviMfycENPW70hxSJT43EbolYNFfQrvmI+FaCORAVi8ji/ppRP1nGRH
+	7SwK76Etx+Nkezeo7oxPrI0QesJBWWwSKNWsSw1yzo2MlgGiKR3dJo89bqkjkrxp42+5Bsz6W2s
+	Csfv4AN0o5MRcty4yGPktc7N9zSP3Pbcpl4jguqz1z7rqWCpC3F/t4MDL9EUpScWBUqXeHdsiEE
+	3cuKS2DwXNH+qMzzFGflq4Ltu+PJe4448n9UFWxiTAa9LSamq1QLnyp3Z006K9xLfcWCdqY4fru
+	pxDRLeZJ60sqznXxYyfnJ/CtbyqJhTQi0cIarHVt9C8Pr7qe6
+X-Received: by 2002:a17:90b:3c41:b0:3b5:cf2c:be6 with SMTP id 98e67ed59e1d1-3b8ba82bfc0mr2251787a91.64.1797006082957;
+        Fri, 11 Dec 2026 08:21:22 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195c72fe9sm1861791a12.13.2026.12.11.08.21.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 08:21:22 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Josef Bacik <josef@bacik.io>
+Cc: Tejun Heo <tj@kernel.org>, linux-block@vger.kernel.org, 
+ cgroups@vger.kernel.org, nbd@other.debian.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261210-maintainers-address-v1-1-61449d9ed66e@bacik.io>
+References: <20261210-maintainers-address-v1-1-61449d9ed66e@bacik.io>
+Subject: Re: [PATCH] MAINTAINERS: update my email address
+Message-Id: <179700608205.170956.13909186299204747323.b4-ty@b4>
+Date: Fri, 11 Dec 2026 09:21:22 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,46 +98,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature"; boundary="tOBkF11ODO0IO7q2"
-Content-Disposition: inline
-In-Reply-To: <a7bf96f9-5314-e73f-df0f-290a8e5badc8@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
---tOBkF11ODO0IO7q2
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10, 2026 at 05:56:47PM -0700, Paul Walmsley wrote:
-> On Thu, 3 Dec 2026, Pengpeng Hou wrote:
->=20
-> > sifive_ccache_init() creates the debugfs injection file before
-> > registering the driver. If registration fails, the error path unmaps the
-> > controller but leaves the file behind. Create the file only after
-> > registration succeeds. This avoids adding a conditional remove path;
-> > the existing guard on setup is unchanged.
-> >=20
-> > Fixes: c90847bcbfb6 ("cache: sifive_ccache: Partially convert to a plat=
-form driver")
-> > Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
->=20
-> Thanks, queued for v7.5.
+On Fri, 11 Dec 2026 11:19:33 -0500, Josef Bacik wrote:
+> I use josef@bacik.io for upstream work now.  Change the entries for NBD and
+> the block I/O controller, and map my old addresses to it.
 
-Cool, suits me. I realised after I sent my PR to Arnd that I had missed
-this.
+Applied, thanks!
 
-Thanks,
-Conor.
+[1/1] MAINTAINERS: update my email address
+      commit: 945b30814fc95f5c30ab4d3527dc9892f7392f5d
 
---tOBkF11ODO0IO7q2
-Content-Type: application/pgp-signature; name="signature.asc"
+Best regards,
+-- 
+Jens Axboe
 
------BEGIN PGP SIGNATURE-----
 
-iHUEABYIAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxwi3QAKCRB4tDGHoIJi
-0ojlAP90HYVKl8dOsSGS6vYI4ICVoSVoHZq9EOdhjZ+6+flFQwEAgn/DD/h/iRNQ
-p8hSwwXb9RwiKnFSyl5muXM+L2qVIAk=
-=Pl3h
------END PGP SIGNATURE-----
 
---tOBkF11ODO0IO7q2--
