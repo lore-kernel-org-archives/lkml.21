@@ -1,90 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797014403;
-	b=DDGHy/nmUdt7Eastl7NKIOeja4EqPs0WQbiyuQtP0lP/+RbG/qHYP9vofjuc0qiwUiwh
-	 VQMn/7jtI4QZuY5bKblrXGWRUh5JVkPctGVn2HmOSFDlszx7FtV+bDxSudTVSmr5j34jq
-	 pYKc68N/NAHjyLrXeDtqNGG7Oa3IC6tgtTok4qhseuccVzKJ6XFT9J6YA3+mFvQ0yW01U
-	 eaIfArd5JQT7EG9BX6yfjaFMw1/3zhL6njWniWTSlIXqjeGT6n/zONdUDFWT+mzEfFnp0
-	 YapXBh34s7OyHbt4G7NYswvIs8enuT3MeEbzDCDE9KodgbBa4kUYiXurgems1ZlVP5A==
+	t=1797014478;
+	b=iW/UCXX3UeqD33B09XKOB3jSkORcP/J9ferHkC3GGjxWSzixVN8vTdR+TroHgUXbdssr
+	 lnVcz1BvxwG5XbHWpW2Of0aEXWc9w1JW3utjISdjYAYWlquHDMr0zGBSqaSGMCDxGo66V
+	 rJZheAMzdEI+iu9Elrq9qhw9KPB4bCDA76BV0Sh1AkLTldfND9tQnmQpp09OLeBjy8QOI
+	 WWAYZpQhlMeEmdcGP9hk83lWZVbN9LYAbMMnBgS1z6SYzhgaXZ6IAjeiNAl8419R8zPwj
+	 pgM2K1ZqPSOpSAYbhzQnVDowzL6sOhJb7zjxnTYaI6rm6T0vkFDBXdpYCk+qiIu/MKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797014403;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=bgN7WAEGecNkjtLb9UGX9RK7r+ihOK7hKD55zYgh0a4=;
-	b=BtvEuH3dVe7kzk5sUfd49gPywEJ/CbmkrzcKOnyCP6cjFx2dbPht7i5KDd2gCxKHyBmN
-	 W9bArwur52yLiL+JLtcYXqd+gJIgv1PVa5uwtKCuCwGa4YmG97397zZE97FGXPmuiYaUr
-	 OGUh75WSC99B0qv98/iz8pLEAhp+eIin6IreXVQ571CGoKaQCNnKR6QRPh0XQNrzeTqKX
-	 Qxk9DscpOpMN/32+lm01glPLDNsP9mxofHs9kiz4UI7P7dGxgpJF0q1cLG0eSp1s+bub5
-	 rhcDPIbQcLY2Q4rF7CplWG+Pdev0GojS+mgwqfl8P8ELZ4MvfT2T3phcjusI8mThdkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797014478;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=GcU6hvaMdXBYJBHW+mNrf0vExhFOZ+DPFlYRCn/ev4A=;
+	b=uUoYoMnmnPDg9hUpiuPS2cU8QyN0OEeInv0RR0r7xRnShKxa3l75RczgSPLE5M+2fo6r
+	 g/bqp/K5TbojuNHRcsdwCKBMKD+V1iVX3l9wIoXKDwTFEjHoJN3ha43Sq+NKReHATflhK
+	 PrMhVhHDNdw3DjNX4ssggDIoxonc1cEsiP3QiW1A4yQKRDdNzTnFD6hpHdybCTkw6T78R
+	 y4DL7Ak1Tob5NCzr/vFFzbLDY32na8sobgZXFSljZGmxLDdb4od9/Yj1PYForucXJK8Js
+	 pwMSgunVqiKVz4ljQ0Bj4o5bCby3i+BQmMF4UQhmuu8p0vJacJp1wO4RTR7tW88T86g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=jPsE3nNE;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=iPCLC1CK;
+	arc=none smtp.remote-ip=209.85.210.53
+Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A73EA606A69F;
-	Fri, 11 Dec 2026 18:40:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A73EA606A69F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F2C1606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:41:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F2C1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=jPsE3nNE
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBH0F1d1933726;
-	Fri, 11 Dec 2026 18:40:01 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=bgN7WAEGecNkjtLb9
-	UGX9RK7r+ihOK7hKD55zYgh0a4=; b=jPsE3nNEErDhio6f3LlhXR6Cn+S6lSUiC
-	dX1Y48dbynP00Iplfawy0tYcKgGxLjv7z97sWM9SenXSjtfiioXz9ASfkW7L6nIB
-	0WJeFlckHygunPxZNf2rkwDg/TF42ekvzi1D7DI8AWXxUXsDyjdkrM7vFuM1XoRB
-	EvIdxLRBEXHAQ3iGfrqojMyIRdf4vaFfY9NC3x1/th/8xlwlF9ZwjnIARmuuNMrf
-	sWGBKurHwHwgPfRfJp1x9m/g6F7j2nHLBdoKfkRhcVQYIfqrduLIcZG3f8HxGcay
-	yhUuB/3yRtHdFVEQ6owv5rzIHzqGwQ83Eq75y0GdcJxu/T8nisuJA==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qvu04-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 18:40:01 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBH4GxZ810026;
-	Fri, 11 Dec 2026 18:40:00 GMT
-Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jfwhedy5f-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 18:40:00 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BBIdxj729033204
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 11 Dec 2026 18:39:59 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DBB855805A;
-	Fri, 11 Dec 2026 18:39:58 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1698858052;
-	Fri, 11 Dec 2026 18:39:58 +0000 (GMT)
-Received: from li-2227244c-2a68-11b2-a85c-fc811bb24bca.ibm.com.com (unknown [9.61.88.95])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Fri, 11 Dec 2026 18:39:57 +0000 (GMT)
-From: "Jason J. Herne" <jjherne@linux.ibm.com>
-To: linux-s390@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, akrowiak@linux.ibm.com,
-        borntraeger@linux.ibm.com, agordeev@linux.ibm.com, gor@linux.ibm.com,
-        hca@linux.ibm.com, mjrosato@linux.ibm.com, frankja@linux.ibm.com,
-        imbrenda@linux.ibm.com, jrossi@linux.ibm.com, stable@vger.kernel.org
-Subject: [PATCH v3 3/7] s390/vfio-ap: bound the wait for queue reset verification
-Date: Fri, 11 Dec 2026 13:39:50 -0500
-Message-ID: <20261211183954.526982-4-jjherne@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211183954.526982-1-jjherne@linux.ibm.com>
-References: <20261211183954.526982-1-jjherne@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=iPCLC1CK
+Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-862a5b64755so733985a34.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:41:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=riscstar.com; s=google; t=1797014476; x=1797619276; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GcU6hvaMdXBYJBHW+mNrf0vExhFOZ+DPFlYRCn/ev4A=;
+        b=iPCLC1CK2uxq/WWiw02Y+i3Zoz+xz78nLyBqjstyqTuTanLqvJ5KQaaYe+HNIZYGhu
+         YSSYBjr5+vGAZfWd2Qrk+Vn1XWES0RvgNCHuvBk12W0Aenhhlnpx/Vz42jKCooAWd46U
+         MDTapwOhu2KGemq7c1HbDBE2nPFaX1vnmF5XZKB9FAZKaQQ80Feh2LyZs2MEzgMG2hLf
+         Azrfj1I33ug14Xg0whh1fJRqkSHb7EGzsZ6AAvv68wcMZdaXOeNvedrSbOyax0EFZO2s
+         QYs6l3kBPMDh+EcGOnLaiK7cKa2QMfqz4vrDhUANcp/6itS9FE8qa7BNtF70PM5wdtxq
+         DtPg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797014476; x=1797619276;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GcU6hvaMdXBYJBHW+mNrf0vExhFOZ+DPFlYRCn/ev4A=;
+        b=NZLt2uDn6uZWVC94QBqb813rw8zbYhNjgacvfMCOcrvo2S/Z0AXhsKkPOm+G+9KPqm
+         YfJcckopnKCRvJkR0b/6mzueQfw2OOZn7nT9OYRco4oMKSzCVkor9QJq/AUdTDoJtyJK
+         e4VRGuIXZmSPj5NTu36hDcSv3hgKxMTY685HnUY2eWBR333nKe3efZEw0VDF5mUlZDeI
+         ASwsj59C8OdDyDtn9C88Tq5uIV62A5g0cVSN2wZojDVTNBKaXl4D0OqMTZOhhFCLTzl/
+         v/DRdZG4IYSW7sfcHvVK2DJ28nsliHIe+U2uAD9Z0ejlQnHPO1S/iECj1Urs+8O/uKkG
+         PaXg==
+X-Forwarded-Encrypted: i=1; AL+hErFLeN+48MtIQugFWqI/vSMNuzIVoMz9/LHcvVN1PZYI85cd5znEAKWZ9OzrS9IJCDvZX/Ni22j1X6W5PZI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/F+Vh9n6bBhmOMz9ROuFl8DCK+Y9+D8nO9xyTjnE/NMq1bOoG5
+	2Tphe4+joE7esx/TsywP0gkgAIw0YHFevf2rMP7LlEbGaGrZH9afds4pl9p74PLpf+Y=
+X-Gm-Gg: AZFdTZcnGOkjuRNQWXpBgug0QVO+EBfOiu6xUv3HgzbWZbZKzDZcOcy9NDBjkl0puc3
+	+GMb7b5nXwulh2367AwY29X+4g4MKa/rzEkl72DvUn4I7P/nTh/GL3pr6RRrSoTxPZkCDmlNwYC
+	+4Mb0K1CpvdKbkX2xdm45U+r0SYAgEIFGd9JdSuvToXQSF15g1pW1Vws12HmdAHGw5Z/bo9eQOc
+	M+GFvTbTQ7dWokVUnA22wr31EmHhmf/lg6sFWxqIp241IKV0gAEqvlBzila6GEx5G/CtRXagikv
+	QREt1HYuK79dVSBtBQtWM9H2eCvdpT/ltEe/Qq33D7wBoU1621NraiSKFkot0MzwLp8aZ42X26G
+	xnVlgbliwGhBT+dnl5hfU51jJ4LFyedBrPiQbcKXqBGfO43valu17H3r5mANu/LNv1VWwrtjfc/
+	NkztO0JOY6WF+oUDOEM/eNDiL4rcNIc9s9YnrDUMsyvCVFBuMvOQ4M4k5FWBAFNta1ziEilo8dP
+	qUdhQHsdbsnjW9M31YXXztgnc3M6xLNTXL6hX4PxPYBNRE8iBNCaf3FdefJjRjyme5IlA1+kp2a
+	rNzwlildshtoVmEIZLmYpZsU/CaPguJl
+X-Received: by 2002:a05:6830:441f:b0:863:f069:4b91 with SMTP id 46e09a7af769-8645bf03f0cmr3907287a34.11.1797014476107;
+        Fri, 11 Dec 2026 10:41:16 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646bf91f81sm50048a34.14.2026.12.11.10.41.14
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 10:41:15 -0800 (PST)
+Message-ID: <c7875df7-7dfb-44d0-aa2d-dd04d13d7a72@riscstar.com>
+Date: Fri, 11 Dec 2026 12:41:14 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,140 +92,161 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: _y9Y8gGGYtdczsRiTA9TPBlFecK7U6eP
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA3MyBTYWx0ZWRfXxaLMEGulTbu6
- o9z9bWDjXXITPILD1H+G6zP4inHcLu4gnZv9+W+mXlgAtWG9eerUgMwwbtV8wlI1ZbwAN7DLQ16
- Fh8bvoMh+SFqGestuJhcUFOddTz+Avkrl+MEH0sBS6wUKJTzJpi1eFqJ2WGg1Ruavaz50555HDB
- 872QpvTVRWWM2f/22c5Jm32NB5CTcP36OWGlgPCCEqvnBmYypSjBUsn6JPKAdv8BwU9nw+7fqK4
- Ssh/qzoK/Bwjfb08/UzgTPcKRok2/H7aNwzcvYfm4W0v4YWFkaSV7aO2rL0dqjTRFqDE3GIlqLs
- 5gcfLscTYlHE9DBfd6wZHJ8JE6u2j675le/phlC4juTssvafflcp61eaziETjraefmGP7RHtYsp
- EBB47R0GMB+74SjrzTZWIfxVA4guDRmSg8vPgx1lmuFpTNOIzGzz275/mtYp3CCuB8WiPEsszOR
- 77QOIrhYqfg+5sAxtew==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA3MyBTYWx0ZWRfX/nXY9VUvBkW4
- INfcwVwKRAI36rkwRkPrXWp/WZOs/Zhot+fbbztGgc7OipJ/5taaJi851sIJ5UzNWDjYL4jSdei
- 9yQaKEEHxdZ66VPmY/iAWd1KHlT5zZU=
-X-Proofpoint-GUID: _y9Y8gGGYtdczsRiTA9TPBlFecK7U6eP
-X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b1c4381 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=GCRbf9d9-vbxgl56MhwA:9
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_04,2026-12-11_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 clxscore=1015 suspectscore=0 spamscore=0
- impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612110073
+User-Agent: Mozilla Thunderbird
+Subject: Re: [patch 1/5] genirq: Prevent chained handler installation on
+ redirect interrupts
+To: Thomas Gleixner <tglx@kernel.org>, LKML <linux-kernel@vger.kernel.org>
+Cc: Marc Zyngier <maz@kernel.org>,
+ Gregory Clement <gregory.clement@bootlin.com>, Radu Rendec
+ <radu@rendec.net>, Alexandre Mergnat <amergnat@baylibre.com>,
+ Fil Dunsky <filipp.dunsky@gmail.com>,
+ Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>,
+ Mark Brown <broonie@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
+ Talel Shenhar <talel@amazon.com>, Bjorn Helgaas <bhelgaas@google.com>,
+ Herve Codina <herve.codina@bootlin.com>, Johan Hovold <johan@kernel.org>,
+ Jiri Slaby <jirislaby@kernel.org>, linux-arch@vger.kernel.org,
+ Jonathan Corbet <corbet@lwn.net>, linux-doc@vger.kernel.org
+References: <20261211162752.390735087@kernel.org>
+ <20261211163655.790324886@kernel.org>
+Content-Language: en-US
+From: Alex Elder <elder@riscstar.com>
+In-Reply-To: <20261211163655.790324886@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-apq_reset_check() TAPQ polls the queue until reset/zeroize is confirmed.
-Commit dd174833e44e ("s390/vfio-ap: remove upper limit on wait for queue
-reset to complete") removed the time limit, because the architecture
-defines no upper bound for a RAPQ/ZAPQ and giving up early and freeing the
-AQIC resources could let a still-active queue write to a reused NIB page.
+On 12/11/26 10:38 AM, Thomas Gleixner wrote:
+> Demultiplexed interrupts with affinity (redirect) support are executed
+> asynchronously and therefore can run into a situation where the first event
+> executes the handler on CPU A and in case of a new event (edge allows that)
+> a second instance is redirected to CPU B due to an affinity change. That
+> causes concurrent execution because chained handler lack re-entrancy
+> protection.
+> 
+> Regular interrupts do not have that issue because the flow handlers are
+> re-entrancy protected.
 
-That left the loop with no exit if the reset never completes. This can
-happen when TAPQ keeps returning a busy/reset-in-progress response, or
-when the ZAPQ is repeatedly rejected with reset-in-progress or
-state-change-in-progress (or the queue keeps reporting an asynchronous
-association failure) and is reissued on every pass. The work item then
-spins forever, and anything that flushes it, such as
-vfio_ap_mdev_reset_queues() and vfio_ap_mdev_reset_qlist(), waits
-forever with it.
+You don't say what the patch is actually doing, but what I see is:
+- You define a new function irq_setup_valid() to encapsulate checks
+   done for __irq_do_set_handler().  It ensures a chained handler has
+   a chip and does *not* allow an irq_pre_redirect callback.
+- For non-chained handlers, the new function ensures the handler or
+   (if there's hierarchical support) an ancestor has a chip defined.
+- You change the type to bool of the is_chained argument
+   to __irq_do_set_handler()
 
-Give up after 2 seconds. A timeout does not confirm the queue was
-reset, so do not free the AQIC resources, which leaks the pinned NIB page
-rather than risk a write to memory that has been reused.
-Record the last TAPQ status in q->reset_status, substituting
-AP_RESPONSE_BUSY if it was AP_RESPONSE_NORMAL, so the queue is not
-considered passable and the reset callers report -EIO.
+I have one more comment below.  This change looks OK to me,
+but I'll leave it to others to provide a proper Reviewed-by
+tag.
 
-This keeps the original safety property (never free resources for a queue
-whose reset is unconfirmed) while removing the hang.
+					-Alex
+> 
+> Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+> ---
+>   kernel/irq/chip.c |   74 +++++++++++++++++++++++++++++-------------------------
+>   1 file changed, 41 insertions(+), 33 deletions(-)
+> 
+> --- a/kernel/irq/chip.c
+> +++ b/kernel/irq/chip.c
+> @@ -943,39 +943,47 @@ void handle_percpu_devid_irq(struct irq_
+>   		chip->irq_eoi(&desc->irq_data);
+>   }
+>   
+> -static void
+> -__irq_do_set_handler(struct irq_desc *desc, irq_flow_handler_t handle,
+> -		     int is_chained, const char *name)
+> +/*
+> + * Validate that there is a valid interrupt chip installed.
+> + *
+> + * Chained handlers require that the outermost chip is set up when the handler
+> + * is installed because the interrupt is immediately started up.
+> + *
+> + * This is critical for hierarchical domains because the outermost chip is the
+> + * last to be installed. This catches the case where a domain in the inner
+> + * hierarchy tries to install a chained handler.
+> + *
+> + * It also ensures that the outermost chip is not supporting interrupt
+> + * redirection for affinity management when a chained handler is installed,
+> + * because chained handlers lack re-entrancy protection.
+> + */
+> +static bool irq_setup_valid(struct irq_data *irqd, bool is_chained)
+>   {
+> -	if (!handle) {
+> -		handle = handle_bad_irq;
+> -	} else {
+> -		struct irq_data *irq_data = &desc->irq_data;
+> -#ifdef CONFIG_IRQ_DOMAIN_HIERARCHY
+> -		/*
+> -		 * With hierarchical domains we might run into a
+> -		 * situation where the outermost chip is not yet set
+> -		 * up, but the inner chips are there.  Instead of
+> -		 * bailing we install the handler, but obviously we
+> -		 * cannot enable/startup the interrupt at this point.
+> -		 */
+> -		while (irq_data) {
+> -			if (irq_data->chip != &no_irq_chip)
+> -				break;
+> -			/*
+> -			 * Bail out if the outer chip is not set up
+> -			 * and the interrupt supposed to be started
+> -			 * right away.
+> -			 */
+> -			if (WARN_ON(is_chained))
+> -				return;
+> -			/* Try the parent */
+> -			irq_data = irq_data->parent_data;
+> -		}
+> -#endif
+> -		if (WARN_ON(!irq_data || irq_data->chip == &no_irq_chip))
+> -			return;
+> +	struct irq_chip *chip = irqd->chip;
+> +
+> +	/*
+> +	 * Chained handlers require the outermost chip to be there and not
+> +	 * redirect enabled
+> +	 */
+> +	if (is_chained)
+> +		return chip && chip != &no_irq_chip && !chip->irq_pre_redirect;
+> +
+> +	/* At least one valid chip must be available independent of @is_chained. */
 
-Fixes: dd174833e44e ("s390/vfio-ap: remove upper limit on wait for queue reset to complete")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
----
- drivers/s390/crypto/vfio_ap_ops.c | 46 +++++++++++++++++++++++--------
- 1 file changed, 34 insertions(+), 12 deletions(-)
+s/ independent of @is_chained//
 
-diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/vfio_ap_ops.c
-index dfb3928d4dc2..14c2d630d593 100644
---- a/drivers/s390/crypto/vfio_ap_ops.c
-+++ b/drivers/s390/crypto/vfio_ap_ops.c
-@@ -31,6 +31,7 @@
- #define AP_QUEUE_IN_USE "in use"
- 
- #define AP_RESET_INTERVAL		20	/* Reset sleep interval (20ms)		*/
-+#define VFIOAP_RESET_TIMEOUT		2000	/* Max wait for reset to complete (2s)	*/
- 
- static int vfio_ap_mdev_reset_queues(struct ap_matrix_mdev *matrix_mdev);
- static int vfio_ap_mdev_reset_qlist(struct list_head *qlist);
-@@ -2002,6 +2003,30 @@ static void apq_reset_check(struct work_struct *reset_work)
- 			vfio_ap_free_aqic_resources(q);
- 			return;
- 		}
-+		if (ret == 0 &&
-+		    q->reset_status.response_code != AP_RESPONSE_RESET_IN_PROGRESS &&
-+		    q->reset_status.response_code != AP_RESPONSE_BUSY &&
-+		    q->reset_status.response_code != AP_RESPONSE_STATE_CHANGE_IN_PROGRESS) {
-+			/* Tapq rc is 0, and the last zapq was accepted. */
-+			memcpy(&q->reset_status, &status, sizeof(status));
-+			if (q->saved_isc != VFIO_AP_ISC_INVALID)
-+				vfio_ap_free_aqic_resources(q);
-+			return;
-+		}
-+		if (elapsed >= VFIOAP_RESET_TIMEOUT) {
-+			/*
-+			 * Reset timed out. The queue could still be active so
-+			 * leak AQIC resources rather than risk wild DMA write.
-+			 */
-+			pr_warn_ratelimited("Reset timed out for APQN %02x.%04x: leaking NIB page to prevent host crash\n",
-+					    AP_QID_CARD(q->apqn),
-+					    AP_QID_QUEUE(q->apqn));
-+			memcpy(&q->reset_status, &status, sizeof(status));
-+			if (!q->reset_status.response_code)
-+				/* Record BUSY status so queue is not passable. */
-+				q->reset_status.response_code = AP_RESPONSE_BUSY;
-+			return;
-+		}
- 		if (ret == -EBUSY) {
- 			pr_notice_ratelimited(WAIT_MSG, elapsed,
- 					      AP_QID_CARD(q->apqn),
-@@ -2009,19 +2034,16 @@ static void apq_reset_check(struct work_struct *reset_work)
- 					      status.response_code,
- 					      status.queue_empty,
- 					      status.irq_enabled);
--		} else {
--			if (q->reset_status.response_code == AP_RESPONSE_RESET_IN_PROGRESS ||
--			    q->reset_status.response_code == AP_RESPONSE_BUSY ||
--			    q->reset_status.response_code == AP_RESPONSE_STATE_CHANGE_IN_PROGRESS ||
--			    ret == -EAGAIN) {
--				status = ap_zapq(q->apqn, 0);
--				memcpy(&q->reset_status, &status, sizeof(status));
--				continue;
--			}
--			if (q->saved_isc != VFIO_AP_ISC_INVALID)
--				vfio_ap_free_aqic_resources(q);
--			break;
-+			continue;
- 		}
-+
-+		/*
-+		 * ret == -EAGAIN, or ret == 0 and our previous ZAPQ was rejected.
-+		 * Because ret is now 0, that means whatever condition was
-+		 * blocking our last zapq has cleared, and we're free to try again.
-+		 */
-+		status = ap_zapq(q->apqn, 0);
-+		memcpy(&q->reset_status, &status, sizeof(status));
- 	}
- }
- 
--- 
-2.43.0
+Nice that there's no need for the #ifdef.
+
+> +	for (; irqd; irqd = irqd_get_parent_data(irqd)) {
+> +		chip = irqd->chip;
+> +		if (chip && chip != &no_irq_chip)
+> +			return true;
+>   	}
+> +	return false;
+> +}
+> +
+> +static void __irq_do_set_handler(struct irq_desc *desc, irq_flow_handler_t handle,
+> +				bool is_chained, const char *name)
+> +{
+> +	if (!handle)
+> +		handle = handle_bad_irq;
+> +	else if (WARN_ON(!irq_setup_valid(&desc->irq_data, is_chained)))
+> +		return;
+>   
+>   	/* Uninstall? */
+>   	if (handle == handle_bad_irq) {
+> @@ -1021,7 +1029,7 @@ void __irq_set_handler(unsigned int irq,
+>   		       const char *name)
+>   {
+>   	scoped_irqdesc_get_and_buslock(irq, 0)
+> -		__irq_do_set_handler(scoped_irqdesc, handle, is_chained, name);
+> +		__irq_do_set_handler(scoped_irqdesc, handle, !!is_chained, name);
+>   }
+>   EXPORT_SYMBOL_GPL(__irq_set_handler);
+>   
+> @@ -1032,7 +1040,7 @@ void irq_set_chained_handler_and_data(un
+>   		struct irq_desc *desc = scoped_irqdesc;
+>   
+>   		desc->irq_common_data.handler_data = data;
+> -		__irq_do_set_handler(desc, handle, 1, NULL);
+> +		__irq_do_set_handler(desc, handle, true, NULL);
+>   	}
+>   }
+>   EXPORT_SYMBOL_GPL(irq_set_chained_handler_and_data);
 
