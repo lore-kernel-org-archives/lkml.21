@@ -1,47 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.11.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796963634;
-	b=f70uvoVraEpfqR4bSzHFq250aqACo7k5X54B2hHbfR/aeZEGVKz+SUpRMNRtm90JGiTz
-	 ZKbWy7vBVDVLJCA7O8Jj/EAby3C9tUxVDVhx+MVt+h9Jtv3T/h4ymdQ7DZzaQ1f6ZJil1
-	 2Pgd22zV1Lh/Xt5kmVam5W8LNUBFtSn1TvNrsaCXw/6q6Jt1bV3jC/nyIeGvAV7YSWPDS
-	 Ou1RzuzRojYiEzhKBTnM3xmm4VzjDBCLiFMTQKfz3OGenfORwpxvV+ya5DzQw20VlXDQB
-	 j19IWxP7IOKdzVEpCWVojcml1EQyYu3cW87n3hGQTC4LHHp8iXALHMaCKFWu7hOHVgA==
+	t=1796963689;
+	b=a/rLmEhdCHaU0+fQll7DUn08fjNNPIo09uPs/BAKDVuGwOB6IGZ5TU9p8zajn1p0IpaL
+	 uWnG10NhreWxOavw98hZUb2S71y9EzxfxXGkKFFxF/KIm7O7DEzFiued7RTjjs67xrJC1
+	 tXQPnDgEnE1eZkfCCJFNSU4M+TiZZefMXCSXhP0JjnmCECAMEGJHibfHX/CYENu2qMHWx
+	 XwP4aRH+wy8GJlcN+3rjgmRp+qAfCoBHPm9zysdrbvU7akUdHggTqnOZmXaZld0kW9KLp
+	 jVvobk0YOCRRCZiMAZmA4jxukKWERwBOCEg/WESo684vgBI/7w+A467jkSi+qc13ReQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796963634;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:X-Lms-Return-Path:
-	 In-Reply-To:Content-Transfer-Encoding:Message-Id:Subject:References:
-	 From:Mime-Version:Content-Type:Date:To:Cc;
-	bh=IENb+S67zFkZqk/L0Y1anPdYg9pZwvy+uxWKtkIDkg0=;
-	b=tmgii+GvqyTm49CcdgEudZuAyklNu0ibDCVkOW3s5aEQT8OaB9HDsq8hAS2sWVetepmv
-	 BCboFUhVz5//xn62qAsdqO7MypeFgHFUK2E1qV5EebKPMqcaRmeT2cZcOkGk6HG0kohUJ
-	 hIt/0lyKLP1xwzvcqJMRfDIve5POt5H56Mb0MfLZUg/W94mD4OL/EH7W7GDe+vPJJPYBn
-	 KqkdfEdlqXsX24xROUZgOpsP4uQj96g4szrCMkXU3aif+3BgKIDIjcVQ7kvLQXTFgrDFQ
-	 OiFkW55LW2ZhAjCuIv1/KzdrVUMppJKfaTVKFbswe5SmSRRxPfAyFQt+a1J3gcyouXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796963689;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
+	 X-Mailer:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
+	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=L7JBtvUUVN+RqJl0+RUNSjC1+4wATxANPQfqAMkRUmc=;
+	b=5mjalsjkacv+46emVuSxZbxnME48XML3gR8N6OlGjVCmYVdv/DHSAoTQRiciMxjuJqkx
+	 QNiBHqkHx0fAb0x+IvSOV0tTeotz1F/hWxqToVvtk4NaFZddnTK1ULBwqyk/01KakOPLi
+	 u36bbnAXIOizWTt1kXQ2rEuD6MVJhCC1HZWe8YeQhCEfnZTgWM0+kHcaTrgqhUmq3d/OX
+	 yyKbYfpyavZxA6sjb+xePSwn8rCL/aNmhvL+hwe7nZSITb2WuJH98pplLO9/GKyIIdOL5
+	 GSip32ZYntTrPLyXylFjTK9XGmA49f7/zU+eWBx5ZZw7N2UzqJQAuu/nkXHEPQ8qFJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kaihong.com;
-	spf=pass smtp.mailfrom=kaihong.com;
-	arc=none smtp.remote-ip=115.124.28.221
-Received: from out28-221.mail.aliyun.com (out28-221.mail.aliyun.com [115.124.28.221])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=asailor.org;
+	spf=pass smtp.mailfrom=rsend.asailor.org;
+	dkim=pass header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=QbZ8LjFE;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=RtzYePqF;
+	arc=none smtp.remote-ip=54.240.11.149
+Received: from a11-149.smtp-out.amazonses.com (a11-149.smtp-out.amazonses.com [54.240.11.149])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D4C0606A31D;
-	Fri, 11 Dec 2026 04:33:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D4C0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08805442|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_enroll_verification|0.00562844-0.000858275-0.993513;FP=17293783804716393843|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024159255;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=10;RT=10;SR=0;TI=SMTPD_---.kLLFLMt_1796963622;
-Received: from localhost(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kLLFLMt_1796963622 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Fri, 11 Dec 2026 12:33:43 +0800
-X-Lms-Return-Path: <lba+16b1b7d24+3c9366+dragonzap.com+wangxiaolei01@kaihong.com>
-In-Reply-To: <CAD++jLkBw8QCzi1e8HHRxxsbdgMV_zC1Dc7x2=ONfmXSENAqkg@mail.gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F60B606A31A;
+	Fri, 11 Dec 2026 04:34:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F60B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asailor.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.asailor.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=QbZ8LjFE;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=RtzYePqF
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=asailor.org; t=1796963688;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=xvAi4ArKVRJLBIOJ1P5FLUQnY3t0RbNEdhqZj8xPzXQ=;
+	b=QbZ8LjFETsogAokoBxoGPSII+Tsd7exQSfm7gRXEYp950owwN2BWUPRRzUTjBgr2
+	V3VhraSwgZoEC2C3BFL8zsSWJeu2jc/FQTpt9nPJn9+qxIFU0doYG6ZKVpw/YiYAUdP
+	vAh8KBg9CAvG7DJ5MvBBEq37ouD77jlVpt1aXBJo=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1796963688;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=xvAi4ArKVRJLBIOJ1P5FLUQnY3t0RbNEdhqZj8xPzXQ=;
+	b=RtzYePqFR03+QQLSNuSqmSBWVRbCCqF1Q5LI0xjb5NI+6l0C3Ds7Te2Bn0GoJXzo
+	PswVZXB98MCkvvTADhUOLNKQ5P1HbZLnWT99obwx8LhYfIndIP7HkVtajaScLvrvcb9
+	FlyQFWatyFyhM8FyWJ0MgtNCsBM9PtZV7oM8nVDg=
+In-Reply-To:
+ <010001a2635f1257-8c41961d-106e-416b-ad92-44090471db29-000000@email.amazonses.com>
+References:
+ <010001a2635f1257-8c41961d-106e-416b-ad92-44090471db29-000000@email.amazonses.com>
+X-Mailer: git-send-email 2.56.1.windows.2
+From: Aethersailor <me@asailor.org>
+To: heiko@sntech.de, devicetree@vger.kernel.org
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 1/3] dt-bindings: vendor-prefixes: Add NLnet
+Message-ID: <010001a26361de36-a2430c5c-dec6-45a2-ac26-bfd34ba2a652-000000@email.amazonses.com>
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <e457d7c64cc913174affb10b272225cc3cbe88a3.8b667295.0d65.46a0.a268.f3f759593c02@feishu.cn>
-Subject: Re: [PATCH v3 1/2] pinctrl: rp1: use raw spinlocks for the GPIO and RIO regmaps
-References: <20261210085905.3478639-1-wangxiaolei01@kaihong.com> <20261210085905.3478639-2-wangxiaolei01@kaihong.com> <sashiko-outbox-260622@kernel.org>
-	<CAD++jLkBw8QCzi1e8HHRxxsbdgMV_zC1Dc7x2=ONfmXSENAqkg@mail.gmail.com>
-From: "Xiaolei Wang" <wangxiaolei01@kaihong.com>
+Date: Fri, 11 Dec 2026 04:34:48 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,47 +71,30 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 11 Dec 2026 12:33:40 +0800
-To: "linusw" <linusw@kernel.org>, 
-	"florian.fainelli" <florian.fainelli@broadcom.com>, 
-	"daniel" <daniel@dragonzap.com>, "andrea.porta" <andrea.porta@suse.com>, 
-	"iivanov" <iivanov@suse.de>, "phil" <phil@raspberrypi.com>
-Cc: "sashiko-reviews" <sashiko-reviews@lists.linux.dev>, 
-	"linux-gpio" <linux-gpio@vger.kernel.org>, 
-	"linux-arm-kernel" <linux-arm-kernel@lists.infradead.org>, 
-	"linux-kernel" <linux-kernel@vger.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.us-east-1.LKYkO4ZnB31t8r5ASdUG7Zg3F9nIEylx41jWc2Re+v/QBeJiSm7F3/e6kqYa6Ul5ejXiiAZ81bUeCtknawiOZTTYNcGuEhETSFTno5F/zTJJf7kEwyh8JT+/vx8TsOaDjcJM7viQJj4qENHW/YFLo1MHj0r8FWmihWuKqqenh0Q=:1.us-east-1.bUdgMqWxfG2SVsrQjgiKGviqCgupN9bd/NLnQooLs3w=:AmazonSES
+X-SES-Outgoing: 2026.12.11-54.240.11.149
 
-Hi Linus,
-Thank you for reminding me.
+Register the vendor prefix used by the NLnet XiGuaPi V3 board.
 
-> From: "Linus Walleij"<linusw@kernel.org>
-> Date:=C2=A0 Thu, Dec 10, 2026, 20:59
-> Subject:=C2=A0 Re: [PATCH v3 1/2] pinctrl: rp1: use raw spinlocks for the=
- GPIO and RIO regmaps
-> To: <sashiko-reviews@lists.linux.dev>
-> Cc: "Xiaolei Wang"<wangxiaolei01@kaihong.com>, <linux-gpio@vger.kernel.or=
-g>
-> On Thu, Dec 10, 2026 at 10:09=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
->=C2=A0
-> > - [High] pinctrl: rp1: pads regmap omits use_raw_spinlock on atomic GPI=
-O
-> > =C2=A0 paths
->=C2=A0
-> Address this comment in a reply or send a new version fixing it
-> so I know what to do with the patches.
-
-https://lore.kernel.org/all/sashiko-outbox-260622@kernel.org/
-
-Sashiko is right. Such a theoretical path does indeed exist, and since
-rp1_gpio_chip declares .can_sleep =3D false, I'll add it in the next versio=
-n
-unless anyone objects.=F0=9F=98=8A
-
-Thanks
-Xiaolei
->=C2=A0
-> Yours,
-> Linus Walleij
->=C2=A0
+Signed-off-by: Aethersailor <me@asailor.org>
+---
+diff --git =
+a/Documentation/devicetree/bindings/vendor-prefixes.yaml =
+b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index 5471a06..de58f84 100644
+--- a/Documentation/devicetree/bindings/vendo=
+r-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.=
+yaml
+@@ -1214,6 +1214,8 @@ patternProperties:
+     description: Nippon =
+Ceramic Co., Ltd.
+   "^nintendo,.*":
+     description: Nintendo
++  "^nlnet,.*":
++    description: NLnet
+   "^nlt,.*":
+     description: NLT Technologies, Ltd.
+   "^nokia,.*":
