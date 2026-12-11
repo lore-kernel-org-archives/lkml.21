@@ -1,79 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797008965;
-	b=q00k5Xdg5Wdgi0UVvCb16uFTwWnFfTN/4wRByiYFrm3F7YI1QS+JT0dMx+C4j42mU8Nv
-	 bFosbGg+0IqUsV0JKFVGU9MVQeftyXES6KS6R6UPg+dZRrEPrtEGcSfer03tCNyj1o1iD
-	 O+OMOwLcvfBOAPO9bjWliZL4OzDVrYJt0cAyRwpNVskovuU3Tfkf1LF+D63vvqwNArnSD
-	 +AxLeAoGMuqkwGJGsBmoJLkDlCCIXOWZsVepTEJryMkN1fhQu6E9J6i42WArNWGfJ0pdm
-	 7om1ZtPV2hX8+AD6aeTJqVdsf4NcufSdatyRU8hL2S5pyTwANFJYMISW9Fl/Id0xgjw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008965;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7OJEHbm08w8yBqEQgl01zQNOi9Nyl4jbQDQ05MuO1Q8=;
-	b=urhlx9MG8Lv7akcZQHLdxkbO5E+koHOwm/1R8xWoxkeul64JTn+/Mqj9reesmfubsJmQ
-	 k0pdWBVna1ZVfucPGQ+l2VGfk5u/pvaTlolD+gSaLYdvNu17KDOyvBcW4ksvMlxzRKPY0
-	 y7/J0Ub/krmuH4304IJ4XD13FfmRbQgaH7vzXbZcQ4ZxzoPvs88a9tbS0xaiPPU9QWShZ
-	 Rq7mu3+BPnuI9nXTHDkAeOVN6cpBE8zyDlqcvpjubr01RHzUCT4ZmByuiLkECxr0Ee9aX
-	 20NDCEnwLPO96oD9c3BmKYUP84yLWv3kEOBhyE4/5JQGk4RQrgpk4KwokS5mMFj/huw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRBD5ay6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D89606A32F;
-	Fri, 11 Dec 2026 17:09:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRBD5ay6
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797008965;
-	b=nCKNyqQsytJ5lRPYYB/4hr02VF9oe6p1KHgsyjrweeNfxbZXr9WwyDh0ZNKw6fYFAbd6
-	 phRamyQLO3p5tJOTh8QQzHxHfg9xOxXLl3uaklVe2uQaIT4S/TOl7+rmIHd1nhXdNAiuy
-	 f838hxDzBkNeauFjRJmA3CK6X8sCvJVkasyI6oKXyR/1mtkAoHZ+8ggzoaAXsms5Jw+eo
-	 s6vXN21o2mDtgV16HiMeZ9K079erHguotpYhNIvPFAM8lyPzZEIhuwRvTZXTGWgSPOi1G
-	 vx3mougT3p+CyL8N2yR59/Hm1i1BcjBrBGtQK4kccBN71sVPvbRDAYeSEDFLtXJDQ1w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797008965;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7OJEHbm08w8yBqEQgl01zQNOi9Nyl4jbQDQ05MuO1Q8=;
-	b=jpmLHfhfUNw8O2nh8ROnCQXRK9EAxj2G10Q8ogc+PfLTel9cLB47alnGpxDq54NxWdQ8
-	 xSUWIVwQFFllV2Pff07/nLrPFIbsMl0gio6dPTn8pNgvFpjoohOlDKP4VP+ZEKwqiKZf/
-	 8P5TpEB7LGk0vrArMLjO6YJ+CyXdlMGedZ1d0gLH2NIEYNwh2HrjG3ULgoId60lfgCuSk
-	 gGXIrJzDuE1sO4Duaw+bcgipqoSD+cIsCYBhy2plDaj1iMlW7wqwSM6XZ8k4uOOocgWg7
-	 n5HSnIhnhspBkEoa4rIUOhZB9oZFty+1cpLfnpNsS92qQbLc7y58/gaXdFiI97S5I2A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797008982;
+	b=KJaZCGZS8xvyIjdGI8fqvI1ItrC67n/N6XiS48IhFR6v6flYLjoa8e9kXCerXorKv4yZ
+	 9oLEPqdSDT/28qP0LYVzLbfhd5EyBvkB4wLGkwN9UQYY38LOW1kFnjlUeeTfSoq2N1udr
+	 /ry4KIBqKmHjUKAoiFa7xpSwfn5LcnB9BefwGgaEo6ga4QStm/ViVgTTfbUTWcaOxVW9p
+	 2+t6WgtRnytwyW2ivkTtnwr4yARpb5B9EU+sGbMMTAAithLKJmp5+wrVe9qcTxXsokP8W
+	 ZylzYYJxpZfVWx3ANxUqFhrxbfJyTPn2tB8txisHp/ygUsGxVe66Kgj849GdoXoxG5g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008982;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=NKOTn8KMMrXldUbwim6GHkUXAW/s2NYyZ+Q6aRT+EpQ=;
+	b=r0xWC/fshAZB2gnDaLIB3vOBjwHUaYYHoWAbya+HkLU458h5RYkc7qsP9BbZewA5VQOy
+	 ayNnJIGOpD5rYWZBVZlqIjrbMZP29RNbly10/IYmtqPoXYHTfofEDE7qSdJjrcGP1wm9n
+	 ccYZGQ8uunZPcIm79B66glQApPuGhdh6xk06zGIm+KdKr3LLHHJScEI8nf3z24aDpRO/k
+	 FsrezWd2PQSVlpGk/xh2isbE308yq3G79jSlkgk7cwPy6Gx1WGcXYOp5GyUcpTW9kS/G0
+	 zv4IIDUrgTNfXI0rH1QiPKQjq4z39j6Ws2fIB3dXsu5aIF1nbJmZj6SX6oIP7iXz02A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oIs6kiOH;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HfIDSfu2;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5A96B1F01563;
-	Fri, 11 Dec 2026 17:09:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797008964;
-	bh=7OJEHbm08w8yBqEQgl01zQNOi9Nyl4jbQDQ05MuO1Q8=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=iRBD5ay6ZwcZme71c81z5m3fkaXfdRLp/oSfNjnkZbbnbg+hf7qKQ4bclgfsEd6Tm
-	 wtu3LTw19AyezdJjwLKKA1DtOIwAnCtz8UTLP4CYNLsD0DR1ajWAQrIa/IM8iSIpQ5
-	 3xkHY1vsFz0j+89g016gXj1rM4yTFLukPkNWJP7X2kfK3yjF9eU0BXtCGi1flJk6b/
-	 O5dt2tZ0LPU00nOOmOwpHk654JjSiId80W95lVVIeSTwIVBq8OUmKZQjRLY3ztDreC
-	 4fS5CNejGZzJD1KdY9aZ9vVUyTCeH5MtjRc9XUVd59GWiXqZai4zwC+hEJFBEfrDSu
-	 X1Gulp+NGLi1Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E23A45290B;
-	Fri, 11 Dec 2026 17:09:23 +0000 (UTC)
-From: Nicholas Velten via B4 Relay <devnull+nicholasfvelten.gmail.com@kernel.org>
-Date: Fri, 11 Dec 2026 14:09:10 -0300
-Subject: [PATCH v2] usb: gadget: u_ether: refuse to re-register a failed
- net_device
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 914C2606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:09:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 914C2606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oIs6kiOH;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HfIDSfu2
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBGuBHW787107
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:09:40 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	NKOTn8KMMrXldUbwim6GHkUXAW/s2NYyZ+Q6aRT+EpQ=; b=oIs6kiOH1oPOBW7n
+	iW4iUv7bpH9aJbX+wR9cArpHnzGHIijBMrOUgL1fCAS7X7jtHw1QUArQfmhP7QWi
+	y0VzQp8USN4ZnX+T0//2eY6J8NfZypcYoPARdHLijqPEdGTby+uEcxAd/LU754IB
+	7iT8nFPAmVncOdCWLESUsCS8buMEde0xBBsO65ra29ZZEmgk3/FwWHr5mQsPLn3s
+	0UL8EwS1I8I7aliFUaGSc+5Du+CemTHmL7arOEMyNsX/NnljSn2eITaJOQdCtZZy
+	FTiUbu84iHMEO1IWrzhgz6PM2t4MsE0GNSipLL+6A4mOpxowPgts5pIOZgfbw8Gp
+	N3iPHA==
+Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com [209.85.221.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbsv2fxw-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:09:40 +0000 (GMT)
+Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5f04f42e76fso362597e0c.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:09:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797008980; x=1797613780; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NKOTn8KMMrXldUbwim6GHkUXAW/s2NYyZ+Q6aRT+EpQ=;
+        b=HfIDSfu2xfsCFSOFEWPD/iGyRCGAlcVA40XHAGBwbfu781PJUeRUqfU+ftuGoCuoe1
+         doJwoExLLsShz/nSqXOTCgH61xAlzh9d5D6tzZwtWgI3poL9GHjAhtzvwur/VeV9rOvc
+         xYzOCxhTpX7J274gW62dMHBVm4cE5emrRegyC9ZrFWsISJmOb67vmcsB3hVA6Y2cOxA9
+         HNeGRU0IYqItKhK3lhWGoVe91QkV5HPsehu2zS6mQ4fl0FCEFwTOZ3Kg5BNktQ0P9VL/
+         8LvKF4iuOSHkvNuB95lIltGd+a5yoGNloeZHLs9276VWaoqLHZTcEIN42ocWvckhAgYx
+         d9Ow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797008980; x=1797613780;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NKOTn8KMMrXldUbwim6GHkUXAW/s2NYyZ+Q6aRT+EpQ=;
+        b=i/9l2mKqdvJWJOfxLbcsDd31M4HWJGZNOrfy1HcoFVLEJQ9aV9Q+r8BT6jfEFM5mwT
+         fOj051FlNA+iaLt59nd3cbWhTPesugHez+XnMtOHN2ZKiD5SsxMA6RL3GImnYLgNrC3n
+         QPyfcSdg+nltsX69+k3SJv3FivTscxK5RXwafGuA3aq0vJiDYNP7Kv7K/jbR9T0pz3Jr
+         rquJ0l/bKs4x24t1Lnr7kkK97SAOrzbkLbSTBInHZQlj+1pGTVZRAiisp6o/N6uNS96r
+         eFDTdg6gcpwRIvfwMod180AFIEowVIx9tagrZMf5UcC43FF7wy4LyKG1GwhXlVuy2gKs
+         q/PA==
+X-Forwarded-Encrypted: i=1; AL+hErHaR/sFVV7suldByryen7rQ70N0+o/SsrTlNQNXF8V0t1usC+Z2IU7M85wiqW+TqLgqaa3eMh6nG4ERURw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFpW6C8VcBLFfDLj6/ibn0Dr62KEASWRCBmSyKKCX0HAQQGBBL4
+	bLK5YvMWeXNE3rKsUjDrTyYYOp9PUfBCun7j2qdzmM11w2X3+6ZJeX1LtGfoH1f5HjClJsLQtqt
+	npisBvK/4V6ZgROO4TFD4GIjBnUbZwSr+DWl5omLkvMcHPDSRt+vzidEcXS5dz0uWf5A=
+X-Gm-Gg: AZFdTZddkUdYjqh01zgOUTDGpQWnMRw/9G5Hdt/DM+ele0bAR1ThaCHhIzvdnN5mZWm
+	tw0Ldoml4XihS85v0FTlM0P+AyVGsNDklUIFMIowgda7e9nMCGE6b7EJOAuNzMB+CYAJJyoyBYf
+	FeuPK1P2I/Ny2ZEsNv7qPtRa0oPSCTHYzzin5CINsTqpwP7VvQgQoTeH3twPHptYow9TF97+qot
+	TuxzM1uNgxCR81bGg5Xb498SENMiUiw7kOTrbP5DRQP2njcZallPBdQZ8CW8YQGlmGJ+oX/HzM5
+	Vns48L5Oa+zKdzQQG0M30iEFB1NsXm5pgOctnZ/k/DgwWeDrQ1ffldl+XmUYR1t1JO0VLAIK2v2
+	RxhYiB4e2EafBFXXAIPgjD1ucOgSIm8fUOM4HjymV5SX5ZYspn922aBxNzjhZt/gfLhjZNGYszL
+	jiDETG
+X-Received: by 2002:a05:6122:e184:b0:5f0:d45:476 with SMTP id 71dfb90a1353d-5f0674899f4mr2799993e0c.1.1797008979719;
+        Fri, 11 Dec 2026 09:09:39 -0800 (PST)
+X-Received: by 2002:a05:6122:e184:b0:5f0:d45:476 with SMTP id 71dfb90a1353d-5f0674899f4mr2799918e0c.1.1797008979193;
+        Fri, 11 Dec 2026 09:09:39 -0800 (PST)
+Received: from [192.168.1.73] ([92.247.57.178])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0ab10a8sm100604466b.63.2026.12.11.09.09.37
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 09:09:38 -0800 (PST)
+Message-ID: <c10be2e5-d2f3-4beb-a0c0-ae27261fa5f5@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 19:09:36 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,134 +116,148 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-fix-gadget-netdev-reregister-v2-1-b409c8d162be@gmail.com>
-X-B4-Tracking: v=1; b=H4sIADUuHGsC/42NQQ6CMBBFr0Jm7ZiWIKauvIdhUdppqREw09poC
- He34AVcvuT99xeIxIEiXKoFmHKIYZ4K1IcKzKAnTxhsYahF3UohG3ThjV5bTwknSpYyMjH5EBM
- xnk/GNUIJ7aiHkngyFX/P37ofx1d/J5O25mYMZTjzZ//PcvP+vMoSJQrXK6mUslq0Vz/q8Diae
- YRuXdcvB7tmetoAAAA=
-X-Change-ID: 20261014-fix-gadget-netdev-reregister-75cf4090afeb
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
- syzbot+85ede281798faf736677@syzkaller.appspotmail.com, 
- Nicholas Velten <nicholasfvelten@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797008959; l=4493;
- i=nicholasfvelten@gmail.com; s=20261014; h=from:subject:message-id;
- bh=eQmp/nqaUIQDgNXDXUfVuBoC1ns2uVYDnkOT3/3raKM=;
- b=6TIEYV47NWv883+1bT/Thn5KzMmM3ad5u0H7tUC4Bo3DbANhiO/1Ce71rvC3vb3qUJrEfRLlN
- XB7Cs8jQCaVCcFJnnMq1m1+rjSSAjy43pTx3pG0aXmJEGaeaRDTTA6Q
-X-Developer-Key: i=nicholasfvelten@gmail.com; a=ed25519;
- pk=WVTZgm6yXQ+XrhULAObg4lwcHPhhxAXrAY+YY6svXzg=
-X-Endpoint-Received: by B4 Relay for nicholasfvelten@gmail.com/20261014
- with auth_id=1173
-X-Original-From: Nicholas Velten <nicholasfvelten@gmail.com>
-Reply-To: nicholasfvelten@gmail.com
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 04/10] media: qcom: cam-icc: add the Titan camera NoC
+ driver
+To: Georgi Djakov <djakov@kernel.org>, bod@kernel.org,
+        linux-pm@vger.kernel.org, linux-media@vger.kernel.org
+Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
+        abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+        conor+dt@kernel.org, loic.poulain@oss.qualcomm.com,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Prashant Shrotriya <pshrotri@qti.qualcomm.com>,
+        Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
+        Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
+References: <20261204075339.4077387-1-atanas.filipov@oss.qualcomm.com>
+ <20261204075339.4077387-5-atanas.filipov@oss.qualcomm.com>
+ <bf1acd88-83bf-4c33-aa81-d38ac66285b8@kernel.org>
+ <e91858b1-0282-4165-8f51-b9e9e60ba1a8@oss.qualcomm.com>
+ <271b316f-d99e-4030-b2f7-f5bef880cae0@kernel.org>
+Content-Language: en-US
+From: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
+In-Reply-To: <271b316f-d99e-4030-b2f7-f5bef880cae0@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: TbZtv5ZkwCGG9Kjyg_PO5nhOjkZM4tU6
+X-Authority-Analysis: v=2.4 cv=EttHPicA c=1 sm=1 tr=0 ts=6b1c2e54 cx=c_pps
+ a=wuOIiItHwq1biOnFUQQHKA==:117 a=ybD9qRDIDfZaXNPQ7Ca20A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=9kV24CoqPET-6cmp8SkA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=XD7yVLdPMpWraOa8Un9W:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA2OCBTYWx0ZWRfX4ow9LdlOfviy
+ SfuvLxHTAiR82fsWhz0Dre16so7rcG3K2RCOqZr584iMIEVkK3SzUOaLoc/HM5Q1KSJsBBl8D/a
+ qRXCBs52PlXejWLlSbfpkBg1fImStJFNDdgGfGZzNZIOFVpA8OOWvhjF2jiSSElWCSfrEUZlFXs
+ R6x6kN0qPaA4Bigzg7Niyk5FOum7azSn64QCuI0guM0PMtn5HIkEqsVl3zScmWwo6ZQi+LPnotR
+ Q6uEj8FMIYkUYByUQ7FB1MWwhVDUbc2P0f9BFfl3p5xDdxzTm8SfVh2woAdw+jkHr9g2FyFGwPR
+ bWXlskkmoboG68sqkkj1S5tEweYh3sVafy4GaXlra6qolforAkia5yDptCJycIEsrd76d3FLgIP
+ VFaswfX0dgNtm3ZUwyrknbAlzcry2roCmiCCoAYz4qlku4dECYD+zUAHQXL+ptwbqZ1fJlY79c5
+ JcQHP/5XuFQroULCIfw==
+X-Proofpoint-ORIG-GUID: TbZtv5ZkwCGG9Kjyg_PO5nhOjkZM4tU6
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA2OCBTYWx0ZWRfXzIN13tddkSBI
+ 2EHmFm3oH3lSlLpwHZA5Ei6nHuUZOBKZmEytRjBKvhB8dMwnHqvDTm/7myEHLst26GSmwrkdCDs
+ sploBbeFKQum9jE/vPJ+Tcz1bUDi1u4=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_04,2026-12-11_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 phishscore=0 adultscore=0 impostorscore=0 suspectscore=0
+ lowpriorityscore=0 malwarescore=0 clxscore=1015 priorityscore=1501
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612110068
 
-From: Nicholas Velten <nicholasfvelten@gmail.com>
+On 12/11/2026 11:12 AM, Georgi Djakov wrote:
+> On 12/10/26 3:33 PM, Atanas Filipov wrote:
+>> On 12/4/2026 2:25 PM, Georgi Djakov wrote:
+>>> Hi Atanas,
+>>>
+>>> On 12/4/26 9:53 AM, Atanas Filipov wrote:
+>>>> Add an interconnect provider for the Titan camera NoC. CAMSS blocks
+>>>> vote bandwidth on their camera NoC port to DDR and on the camera AHB
+>>>> path. The driver sets the camera NoC AXI and AHB clock rates from the
+>>>> aggregated votes, and the rail level through an OPP table.
+>>>>
+>>>> On every runtime resume the driver writes the static QoS settings and
+>>>> enables the camera NoC error interrupt.
+>>>>
+>>>> Signed-off-by: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
+> [..]
+>>>> +
+>>>> +static int qcom_cam_icc_set_axi_rate(struct qcom_cam_icc *camnoc, 
+>>>> u64 rate)
+>>>> +{
+>>>> +    unsigned long freq = min_t(u64, rate, ULONG_MAX);
+>>>> +    struct dev_pm_opp *opp;
+>>>> +    int ret;
+>>>> +
+>>>> +    if (!rate) {
+>>>> +        ret = clk_set_min_rate(camnoc->axi_clk, 0);
+>>>> +        if (ret)
+>>>> +            return ret;
+>>>> +
+>>>> +        ret = clk_set_rate(camnoc->axi_clk, 0);
+>>>> +        if (ret)
+>>>> +            return ret;
+>>>> +
+>>>> +        return dev_pm_opp_set_opp(camnoc->dev, NULL);
+>>>> +    }
+>>>> +
+>>>> +    opp = dev_pm_opp_find_freq_ceil(camnoc->dev, &freq);
+>>>> +    if (IS_ERR(opp))
+>>>> +        opp = dev_pm_opp_find_freq_floor(camnoc->dev, &freq);
+>>>> +    if (IS_ERR(opp))
+>>>> +        return PTR_ERR(opp);
+>>>> +
+>>>> +    ret = dev_pm_opp_set_opp(camnoc->dev, opp);
+>>>> +    dev_pm_opp_put(opp);
+>>>> +
+>>>> +    return ret;
+>>>> +}
+>>>
+>>> Have you tried to run this with a real client and PROVE_LOCKING enabled?
+>>>
+>>
+>> Thanks, good point. With PROVE_LOCKING on RB3 Gen2 (SC7280) and CAMSS
+>> as the client, lockdep reports this chain:
+>> icc_bw_lock -> prepare_lock (clock calls in set()),
+>> prepare_lock -> fs_reclaim (clock registration),
+>> fs_reclaim -> icc_bw_lock (icc_init()).
+> 
+> Right, this is what i am expecting. And there is also an OPP call that 
+> makes it
+> wider than just the clock lock. The dev_pm_opp_set_opp() under 
+> icc_bw_lock also
+> takes the OPP table and genpd locks for the rail performance state etc.
+> 
+> Probably the best would be a commit step in the core, outside the 
+> icc_bw_lock,
+> if all this can't be handled in the OPP layer. But actually can it?
+> 
+> Thanks,
+> Georgi
+> 
 
-When register_netdevice() fails in or after netdev_register_kobject(),
-it returns an error but leaves the net_device in NETREG_UNREGISTERED.
-Such a device can never be registered again; the only valid thing to do
-with it is free_netdev().
+I do not think the OPP layer can handle it. The cycle needs only
+prepare_lock, and clk_set_rate() takes it. This is in the clock core,
+not in the OPP core. Also, the camera NoC AHB clock is set without OPP.
 
-The configfs Ethernet functions (ECM, EEM, NCM, RNDIS and subset)
-allocate their net_device once per function instance and register it
-from the bind callback, retrying on every bind for as long as the device
-is not registered (formerly tracked by a "bound" flag, now by
-device_is_registered()). After a failed registration the next bind
-therefore calls register_netdev() on an NETREG_UNREGISTERED device and
-hits the BUG_ON() at the top of register_netdevice():
+>> In v3 set() will only store the target rates and queue a work on a
+>> kthread worker with SCHED_FIFO. The worker will set the clock rates
+>> and the OPP outside of icc_bw_lock.
+>>
+> 
 
-  kernel BUG at net/core/dev.c:11440!
-  Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
-  RIP: 0010:register_netdevice+0xc21/0x1d00
-  Call Trace:
-   register_netdev
-   gether_register_netdev
-   ncm_bind
-   usb_add_function
-   configfs_composite_bind
-   gadget_bind_driver
-   ...
-   gadget_dev_desc_UDC_store
+After this discussion I drop the worker. With the worker,
+icc_set_bw() returns before the clock rate is set. A client can start
+streaming while the camera NoC clock is still low, and an error does
+not reach the client.
 
-syzbot hits this by binding a gadget from a memory cgroup with a tiny
-limit, which makes the memcg-accounted allocations in
-netdev_register_kobject() fail. That is why its bisection lands on
-commit 425b9c7f51c9 ("memcg: accounting for objects allocated for new
-netdevice"): that commit made the failure reachable that way, while the
-retry itself is much older.
+I will look for a commit step in the ICC core, outside icc_bw_lock,
+with minimal risk: an optional callback, so providers that do not use
+it see no change. icc-clk could use it too.
 
-Refuse to register a net_device that is not NETREG_UNINITIALIZED in
-gether_register_netdev(), which all of these functions use, so that the
-bind fails with -EINVAL instead of crashing. The function instance has
-to be recreated to get a usable net_device again.
-
-Reproduced with fail-nth fault injection on the allocations of the
-write() to the gadget's UDC attribute, binding again without injection
-after each failed bind, using a fresh function instance per iteration:
-without this change NCM, ECM and RNDIS hit the BUG_ON() at the 16th
-injected allocation; with it, 400 iterations for NCM and 300 each for
-ECM, EEM, RNDIS and subset complete with no BUG or KASAN report.
-
-Fixes: 40d133d7f542 ("usb: gadget: f_ncm: convert to new function interface with backward compatibility")
-Reported-by: syzbot+85ede281798faf736677@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=85ede281798faf736677
-Signed-off-by: Nicholas Velten <nicholasfvelten@gmail.com>
----
-The syzbot C reproducer did not reach the gadget bind in my virtme-ng
-guest (its sandbox setup appears to fail there), so I reproduced with a
-small fail-nth program instead. I can post it if useful.
-
-Not tested: architectures other than x86_64, and the legacy (non-configfs)
-gadgets that also call gether_register_netdev() (g_ether, g_multi,
-g_ffs); they register once from their bind path and should be unaffected.
-
-The f_phonet counterpart, where the failed device is freed instead and
-the retry becomes a use-after-free, is posted separately:
-https://lore.kernel.org/all/20261014-fix-phonet-free-on-failure-v1-1-3c93c48e7527@gmail.com/
-
-Also touching gether_register_netdev(), without conflict:
-"usb: gadget: u_ether: Fix NULL pointer deref in debug logging".
-
-I used an AI assistant (Claude, claude-opus-5-5) to help analyze the
-syzbot report, write the fail-nth reproducer and draft the patch and
-changelog. I reviewed and tested the result myself. v1 disclosed this
-with a trailer that has since been removed from the process docs, so
-it is disclosed here instead.
----
-Changes in v2:
-- Drop the comment above the reg_state check (Greg)
-- Drop the Assisted-by: trailer; AI use is disclosed above instead
-- Link to v1: https://patch.msgid.link/20261014-fix-gadget-netdev-reregister-v1-1-0fb91999da06@gmail.com
----
- drivers/usb/gadget/function/u_ether.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/usb/gadget/function/u_ether.c b/drivers/usb/gadget/function/u_ether.c
-index 59d85d6a84a8..c8270b1baec3 100644
---- a/drivers/usb/gadget/function/u_ether.c
-+++ b/drivers/usb/gadget/function/u_ether.c
-@@ -865,6 +865,10 @@ int gether_register_netdev(struct net_device *net)
- 
- 	if (!net->dev.parent)
- 		return -EINVAL;
-+
-+	if (net->reg_state != NETREG_UNINITIALIZED)
-+		return -EINVAL;
-+
- 	dev = netdev_priv(net);
- 	g = dev->gadget;
- 
-
----
-base-commit: a90ee4305c4a5df72c11b31dacfdc76e00fcf78a
-change-id: 20261014-fix-gadget-netdev-reregister-75cf4090afeb
-
-Best regards,
---  
-Nicholas Velten <nicholasfvelten@gmail.com>
-
-
+Thanks,
+Atanas
