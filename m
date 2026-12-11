@@ -1,66 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.208.142.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796974565;
-	b=QlZXxN9Q5sztNVO5OVnbyozVP+1Sx0zm1CeQbZXZCd//HLjNUsnU+fSKUiOOHpmfkTVO
-	 m4fYmHhuS/yUjFDyqz9HjQeLvfEwvRv4DFXCGGqqQruGeNOQxSRNISzmP/jnKPVfzGip2
-	 pSOD1bOrCZXnhCbG0n1vcrMZodkNBhkdmKONQyLG5Ln/BYCctplfPmijK0315V7/OONms
-	 sdmFvEztedWY8lzijEnHW9c6QbYrqzwz+WGuKLBcXxLaTjBnV1hSMZjQKm10J6tsjYSi6
-	 WCjH2jzXloQcdT/axMhatqgIr0lauCdQPG7QdpwdwOeugoNkakm9z6gToCJG6gecseg==
+	t=1796974587;
+	b=Cnac7cCUkDqjqYEFs5Og6yTpU6VZNadeNhpVKgUhGWXjBhSYtKPzQPq4hpolNDjG/4TR
+	 FSYi8FWUCD2vDcpmiPk4Z8Razo6KEjJ9oIvTH1HneRmlVNPgfePlhv56cHTalcihr+QNN
+	 aNm/+Uw4FXvojIY1HaO2BpisBM3isKjKWXZEvHfRU4r1gMbfccI68vyQVrv3h+fN01nO0
+	 QPj1eFcm9P7o9AfQ4BXe3XFWUo+fwyvcyWYiQyt970QzIZ1eP1yqQ7uw5AmgY0j2O6+Fy
+	 kZFlugzUrZu+O7rEnaO8Z6qdyEa/zE1eEasAC/p3MtK2hJqN4MGDyx8OKw7tBUniDKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796974565;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Developer-Signature:X-Developer-Key;
-	bh=CSzVzRwOzZirJRordqDO+tYsOBhWDdEw0rbSceNBZlA=;
-	b=oSY7JJLViNMfTaq/PeXJbrYnGAlXrybqwWSFAD7xSBocw+8IuaImc4YzeoNDmGfCdEkL
-	 UuVgwytc0R+ap4tKzylRK4Tb0k2PX10TB0LALQwvIM8LXAizX6M2ObYCeQZkKLJrCcUdr
-	 dSmpjJoF9xTghItTqlYbTcV5UkkRivTh9wprW9sJf9knG/OX0MGRLWAHDLRU0xIp76vHk
-	 JNGr97dhf8EYJgL2G9qAPuVb/E4Z4fYAB64jhjhotQ6ekKy2BLiiTsLgQMJZp94OQ6vcZ
-	 myBpmYsDSeYOke2mOpqb2hf6vvyTnZwYvek4RKM3JYOoAxqe+E/1QCwE9r63Uj3WVRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796974587;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=SLvC+7dVgy0G6liDQoeGSnv2LzWnHFohud7Yu0JWKeY=;
+	b=4tDF7kMarfJlbwsiZG77mNK6kftLMVG+osZPbaM4DRS9zG9EBXukfsyacYvTFSAoLI6/
+	 KMVb3tHYaWGB8rrfE8qbDp1O8F+1LsRQ7rdWdMGr/GobN+cYtudDl+RQAgFmu3GOhZBP4
+	 qy+KD1iOm2jPNYxiCXkXOXQsSkiXjCp3WfDbyI0FjHeMpfcsKzCqGO8xBpxriM49+Ka7i
+	 jQq7lpYZ7bXA0w/al8HMgvRGEwJMOp2X0YX6rnfF4fY2C+/TrbaioAOpD8IXMXPckP2mY
+	 TUDChahNJru7q4ueHntBWABRYCqf27ulzQH8BSvtF9qmHQesLw64/k8DHjzOHWBukAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernelriot.com;
-	spf=pass smtp.mailfrom=kernelriot.com;
-	dkim=pass header.d=kernelriot.com header.i=@kernelriot.com header.a=rsa-sha256 header.s=kr2026 header.b=RTi58i6a;
-	arc=none smtp.remote-ip=74.208.142.49
-Received: from mail.kernelriot.com (mail.kernelriot.com [74.208.142.49])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Zin5AV+L;
+	arc=none smtp.remote-ip=91.218.175.101
+Received: from mta0.migadu.com (out-101.mta0.migadu.com [91.218.175.101])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60257606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:36:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60257606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kernelriot.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelriot.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FCEB606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:36:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FCEB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernelriot.com header.i=@kernelriot.com header.a=rsa-sha256 header.s=kr2026 header.b=RTi58i6a
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernelriot.com;
-	s=kr2026; t=1796974557;
-	bh=gIPFhQOS2G3OOxVLtT+6lbnf5aBpndwHKyHj49/+O9Q=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:From;
-	b=RTi58i6au5O1pixQzbn1JjOQucTDlnLOpTRxoSKQZxzmqK3ENEHW0XyVkFpdIPh9E
-	 yvcOKMXW/3aokPmZYlrR6RsrHstBbbzTixsJwsRf714vblTb/QCXQeBRCMe1agpy7w
-	 1TfsZpkD8/nkIIeFNw9gV4JNf6rqt3Mz7nocDh7rnjqp0EN4skbAHWjFYM/dNbv4k4
-	 iCsNuXLjWcN0+nYfq20Wag/8V/XLinDmNbZBLUGVOV0MOl4/4tItb7Vch18cvd+Cdq
-	 fGWIwzGTO29XHqr+7F6fwcyIXvGwbcS92gQeXckb8dn+Of8YhLe19NcCtYPn809jdI
-	 WMJpIAiJLtNTA==
-Received: by mail.kernelriot.com (Postfix, from userid 995)
-	id D6ACC8D991; Fri, 11 Dec 2026 07:35:57 +0000 (UTC)
-From: Magnus Leatti <magnusleatti@kernelriot.com>
-To: Borislav Petkov <bp@alien8.de>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org
-Cc: "H. Peter Anvin" <hpa@zytor.com>,
-	Sohil Mehta <sohil.mehta@intel.com>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] x86/microcode/intel: Add Broadwell-X to the old_microcode defines
-Date: Fri, 11 Dec 2026 08:35:57 +0100
-Message-ID: <20261211073511.149773-1-magnusleatti@kernelriot.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209193104.1251538-1-magnusleatti@kernelriot.com>
-References: <20261209193104.1251538-1-magnusleatti@kernelriot.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Zin5AV+L
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=aBlOVJgnB1UTGPD6JKcgzkeo7EQwBeWc6oXVruEylUI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796974583; v=1; x=1797579383;
+ b=Zin5AV+LKtS5+sIJkBb41oDTbePKIZKGnXrzLGILKYxB1BGmC7QGTTh4dlwrVM1in+SKnZp2
+ aW6L1rwNyXlITDZxh0YdjbPAYaw5PldxOgQIXmhVJb3nyX9Ezulv9T/okV74ys11B9+S8Wq5WLC
+ u0i+ffLj9KUBaQLO9LO3PqnY=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3485dcaae46a4cc1;
+	Fri, 11 Dec 2026 07:36:23 +0000
+X-Mizu-Trace-ID: 3485dcaae46a4cc1
+X-Migadu-Flow: FLOW_OUT
+From: Ridong Chen <ridong.chen@linux.dev>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Kairui Song <kasong@tencent.com>,
+	Barry Song <baohua@kernel.org>
+Cc: Michal Hocko <mhocko@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Yu Zhao <yuzhao@google.com>,
+	Kalesh Singh <kaleshsingh@google.com>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Charan Teja Kalla <quic_charante@quicinc.com>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Ridong Chen <ridong.chen@linux.dev>,
+	Ridong Chen <chenridong@xiaomi.com>
+Subject: [PATCH] mm/mglru: account refaults regardless of the evicting memcg
+Date: Fri, 11 Dec 2026 15:36:11 +0800
+Message-Id: <20261211073611.3162162-1-ridong.chen@linux.dev>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,42 +83,62 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Developer-Signature: v=1; a=openpgp-sha256; l=752;
- i=magnusleatti@kernelriot.com; h=from:subject:message-id;
- bh=gIPFhQOS2G3OOxVLtT+6lbnf5aBpndwHKyHj49/+O9Q=;
- b=owEBbQKS/ZANAwAKAcuwmeoEBWMmAcsmYgBrG6fdSD3+RRmlWhxd5Pb2+jOqIhi5NQv8cf2c1
- obOJjmRZICJAjMEAAEKAB0WIQSpvRh1Zlwbry2JERXLsJnqBAVjJgUCaxun3QAKCRDLsJnqBAVj
- JoKeD/9RfCYTuwXFKVHE5TZAj5cxrRguY6GQo1mYZQhj1TY+MFofw7bXSQzGhtpD75jUkrlLFEO
- cdtuPOUHYI3UC5gojq0vyaTl6pYdqM9OUWHc002Tw7hHeTfWdgnHEE2dd7puaeSo6GDrypZ55Tm
- zR2e+oMlseVzfWHv94voX2uU8Kbi2VXTwRZsSuaEdB1F7UhcuPDfygCpOWpGesf2iGq7HkJL0rk
- rER+HTvZEF/IKNeW4R3iHzC/Y3RV29WRH0h7rMG9QvQFpXuBkP2YOHQ93Qk9dNX4gQ/SuPWx1qQ
- QyB3ZPG5P9ByJHHPRCvQZxTATc7J6+KWYA+qVqQmH+BnPhoUm5uEHzVwJGwc9OcXZqiwt+vjjmA
- duSbej2/NneFZHef9Opd6KOUP9KP+6Wlr2KkcEH74WGl9zxMmNsOfLhIMirPmXL3z55UU6E6wDs
- lf95rZXeJyfvjnOxWRee8tfDyLJ3fopqUqagBWujYruSm0Z2UH9qaiEf5hllsjOF3tGhsUoFeSW
- UBIJY4LFWQDExUHGv9rR6Gl7GoOUvRiKcGCH+chn7t5vFrdKauwuK/m5rjKmhD3HVEDQf7e7da6
- RyOhizBe6N+LnH/gS6UOTSoUQJ7teBp8IPY0WQEnxvgyD5sO8LHyIdd5s/WqYccAtk8LRcWpyZh
- TgUhwAbY+VtYUug==
-X-Developer-Key: i=magnusleatti@kernelriot.com; a=openpgp;
- fpr=A9BD1875665C1BAF2D891115CBB099EA04056326
 
-On Wed, Dec 09, 2026 at 08:31:49PM +0100, Magnus Leatti wrote:
-> VMs skip the check,
-> so it's i3.metal and bare-metal boxes like mine where it matters.
+From: Ridong Chen <chenridong@xiaomi.com>
 
-BTW, I just tested on another box: Huawei XH620 V3 (BC21HGSB0), Xeon
-E5-1620 v4, Insyde BIOS 3.99 (2018-06-11). BIOS leaves it on
-0xb00002e, older than mine. Debian 13,
-no intel-microcode package, nothing updates it.
+lru_gen_refault() only counts WORKINGSET_REFAULT when the lruvec
+decoded from the shadow entry matches the lruvec of the refaulting
+folio.  When a folio is evicted from one memcg and faulted back in from
+another, the refault is dropped from the statistics entirely.  This
+happens whenever file pages are shared between memcgs, and also when
+the evicting memcg has been removed in the meantime: its private ID is
+gone, so the shadow resolves to the root lruvec.
 
-Same microcode, 7.4-rc5 without and with this patch:
+The classic LRU accounts the refault to the memcg that owns the folio
+now and only uses the shadow's memcg for the activation decision.
+Reading a 200M file in memcg A, reclaiming it, then reading it again
+from a sibling memcg B gives:
 
-  without: "Model not found in latest microcode list", "Not affected"
-  with:    "Running old microcode", "Vulnerable", taint S
+                              workingset_refault_file
+                           classic   MGLRU   MGLRU, patched
+  A kept                    +48648      +0          +48643
+  A removed                 +48648      +0          +48643
+  read back in A            +48648  +48643          +48643
 
-mds, tsx_async_abort and mmio_stale_data say "no microcode" on both.
+Userspace that watches refaults to detect thrashing, such as Android's
+LMKD, does not see these refaults.
 
-That makes two dies and two SKUs: HCC on mine (E5-2696 v4), LCC on
-this one (E5-1620 v4).
+Account the refault to the folio's lruvec before looking at the shadow,
+like workingset_refault() does.  The per-tier refault stats and the
+workingset handling still require the lruvec the folio was evicted
+from, since they feed that lruvec's PID controller together with its
+eviction stats.
 
-Thanks,
-Magnus
+Fixes: 3af0191a594d ("Multi-gen LRU: fix workingset accounting")
+Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+---
+ mm/workingset.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/mm/workingset.c b/mm/workingset.c
+index 1504f91cdca5..475b390977f2 100644
+--- a/mm/workingset.c
++++ b/mm/workingset.c
+@@ -302,12 +302,12 @@ static void lru_gen_refault(struct folio *folio, void *shadow)
+ 
+ 	rcu_read_lock();
+ 
++	mod_lruvec_state(folio_lruvec(folio), WORKINGSET_REFAULT_BASE + type, delta);
++
+ 	recent = lru_gen_test_recent(shadow, &lruvec, &token, &workingset, type);
+ 	if (lruvec != folio_lruvec(folio))
+ 		goto unlock;
+ 
+-	mod_lruvec_state(lruvec, WORKINGSET_REFAULT_BASE + type, delta);
+-
+ 	if (!recent)
+ 		goto unlock;
+ 
+-- 
+2.34.1
+
