@@ -1,125 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010618;
-	b=47enppFNbjhIyQKqq6iiFys/nkkHS74T+up6ZoklotLc3pP60454/+EeR1vbDa7xdfhF
-	 dGCIlmVRuX3jRsyTTzGm924f8lP6F8MdxzTWUTSCmPRFoyiUrheZyqHdTBVq9ZLZMWUue
-	 kPOgNMnB//whXWLiClfTvYEO6PWs9bD1QmxXZmeBHNtpjKbCifAenxq0LXoKc8RAuHBHq
-	 hm78ROLE2G4HKSn7XRRO/ZY0am42V9S8Wfdk3pvJ7TSkDi2TX1F4olTzA+Omfoy9Qh51e
-	 zg1DHf6g/ubL5YRFY1+ceDbFVrRr5VbPKSZuHa5NB/IHmZ4If7sISCXqP+vfGm/Zn0g==
+	t=1797010624;
+	b=qlToz3Y8WUMf2gbyCDVaEsLWQKrp3eKVm6xlnxpgEObp0ug80Q4Fk/1qPkYTrcrxWno0
+	 YIS4+hUqOZoEeUBciH/a7ewIO7Xg173fsftkMtXraIz/Q1rqVjDbl6+FQm9u7yYVmri5A
+	 65K/0Vcy+hjv3Kb0KswrxH67CMgBRXTaCZ5OTkQ8yooW3FxdPv8CVZXgqbngrQvt52qHD
+	 VSuv13pD+iqCCckgdPA7PzfToe/LyX95TeSUbSSVHY6zONuCFUihX+ihNK5NuPEn13Y0i
+	 QcSBQ41uVg6N9vuRylrF00MGMnSnvjgeAAnOocas27QzUjA2XCe4CfCYYko1nKeG/fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010618;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=hONJh0NnPJNkdKM6F6Ika/yUaNQvCg2wXyLnsfI2y84=;
-	b=BV4a96CYYQJsIGjSRbBVhsfqDTynwWlQpe0Ol9+r7Pls+CKSutMNgzG0hgnCKbyinTPp
-	 Ik/acy0GyLGPHD6L1Fyrc0yFAqtD+099RpnX81M5vIfz7cKb8MO68mllfPyTsem8vNJyq
-	 NKgDYdhLB0aHXFZCupQKCK+AzIwddfkcNS2dM5ZsbxzZhZnSIviss3FGFi8KCu31OHmLK
-	 e/PnYSE4W75YrsYlMv2DXAA9mBaqjiB17BOOyDMXaXqf5R5CtgTZAY74IAe4Bnt6Xmbgj
-	 z/8QUKkNGO0eKwx+37AWsgbRpkr2M50e+TrqJcASRYF7Tf3FY+VUMaZKpEzRqv9oNKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010624;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=qqTtY84mMf9yk6uCNHU1F8WNwW34Dw2eUcxH/e55B9A=;
+	b=exK0r7mnYjKjohTArEiHkaO73yiwZF1KE0/+a+5FIE0eleqATj03ALuzSurhKWTJysu1
+	 zB/zHGH3j4qeEltAK/k4a8S1B5tzx0YElJft0htKLZTVIVLiutMhwKnaHKkb4qG2gw2RW
+	 L/OQY3+6273JbpqeEZ+vzyO8PWLINDO7L4ygW67zEu0tzr0JJ+mEhlAjlG7r30pcEG+I6
+	 jyUnK9LefiFbfgRIEgexuPxVbad6HDZI9xRWEV3p/rE8vpBy76moAEJvBa5K5SX4yAmBM
+	 Z+9ihgpkLYcDc1sXv1RArzWdVDYG+ijOeCZwCyEJBv+o4NXr0gNHNsct8hbpRb7alqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ragnatech.se;
-	spf=pass smtp.mailfrom=ragnatech.se;
-	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=uUHGGgZ1;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=i7dLUzLi;
-	arc=none smtp.remote-ip=103.168.172.144
-Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xs8GjDBd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B03E606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:36:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B03E606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72EAE606A31A;
+	Fri, 11 Dec 2026 17:37:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=uUHGGgZ1;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=i7dLUzLi
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfout.phl.internal (Postfix) with ESMTP id CBF73EC0438
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:36:56 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-06.internal (MEProxy); Fri, 11 Dec 2026 12:36:56 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797010616;
-	 x=1797097016; bh=hONJh0NnPJNkdKM6F6Ika/yUaNQvCg2wXyLnsfI2y84=; b=
-	uUHGGgZ1oQZi3q7Xzx8idtguNpMPKpkMjOV4L/wpBETFRxve27U9HatdJtsm0WG0
-	/Gz3IumqPCyg2cDRmq1jPQ2ItmuC9zqu9XcW7+b9IUqfvoK2pxtTyzDOKFKy+gq7
-	sQTqCD8nDIrbELVX6j55G2IL7xcqCOYhuGv8obyxyq+Jbt43Jh23OSG1rwTyarYM
-	Q7oG2GFoB1fhzoU/sgAxmHp63lOm+4ysngZwZHlx9jXZcPZXeq6Bg/n7gdQesP9U
-	cHTneTWm4Ci+kRHCaJxwBCwmKdhiAGGnY78in9dpiI7fpH/PILlCRquzKj6btHZC
-	83iXby6x1Ql5e3diqqUaPA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797010616; x=
-	1797097016; bh=hONJh0NnPJNkdKM6F6Ika/yUaNQvCg2wXyLnsfI2y84=; b=i
-	7dLUzLixFSjYrPHzHPoK06gGPYe08GSN3llJJNc75rsHupXkfxaM76RiOkOSyvwu
-	XVJba9LUpIW3TGJyBF16KdQ9YHhw4MnvEb51JDkT1pkUJ+t+UbfnOMVCiblePsgX
-	knjNBKgExB7JoEMDYdLoJmoFSXw06su5nyxg/bxCjt/8jnkLZqvTBxeINmvBG/M2
-	brSUXn+4SrEHYBi86vZ4ofVtuknQ+lT07VfeuQ3tlp+R/0YygkT2lykKRNd6M/od
-	n1u/KBpUi7KqukgT/3drxEwJBWZIsQXJOZwsjHqOj0FAAXCCFdLghJmIBPgDeWbq
-	Ql8DT+bRir8CUVVYlE02w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ragnatech.se a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797010616; d=ragnatech.se;
-	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:TmA/LH6qMqhj/CQWP2p8lDY71SWuA6YGvOXtPZeoxLzNb2O
-	XjAYuOctlPiONLx2wxHQbyVscr/Cl2C1K4bNv3Fqd00gyQf6/JxOzLDti6WB5Brb
-	pr17Xxj6evxVAeE2+c1CL1SNJawQCdILMLFo0hO9RgvLaLqXMCSDI0OVnHpPvUvZ
-	QNhvb7BuXneD9gO8Ixgx4yzXEbhI/5ySAh5fgJcMBZy0EfboXXYM/h2runq06IUA
-	5M2uAjxDFUsGN8MjrxKTkPuoRJs2QDULFZCCvgu6EzL1xSPAy9pFmJoChxp2FprT
-	0dx30SUyBgkr4kOEXWmNz4+TRIyUO3iGQNtggRQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:A/bnhA3TUE+GAgvoEdMV3spPVPxViX/IjyYJtACAO9M=:7lUsgEdai+MiNIyrIycaVoD4YahtqzvaUqpeRdVCCHo=;
-X-ME-Sender: <xms:uDQca4vvix-7YvVMVGc-06WnWFFhNPR8Huhq9MP8AD4UnI8DJcjAjQ>
-    <xme:uDQcayDHu_1igmeB7u9CksOKXgaxY2fac9tl5oZab-T5Mse1U0s5klfj5xwB8c8sO
-    deejBek1KoZuXcudP5ZSDlL51Wlxc8EOg3Mpps4Fl-rInCP7W7DVb8>
-X-ME-Received: <xmr:uDQca4PBAINcV2Vwdgz-fLuihYU5K1XT-3MuWRuCpiOugl_Ot2qhjaoytMyL8MVWGbzor3DZ2M2m9chlPaQ4j3htzOfyXp8>
-X-ME-Proxy-Cause: dmFkZTG2+JxG7VGtoIW/xy+tjI6JP8jBl5fzFAA7isuIYcMM9Ia9w/CNHrybqRY2s5VUIt
-    fcj6MgXyur71TfgNnUPmlgrKe4vet0nkH9SHSoB99KvvwypiTWy240Zulvl1/nnkeMi3De
-    Dui/njrmXz7Ni5m7iuhuyvg5YnuHI+kguF+dTJ75SrhfW8GjQzLbzC64tqIlOvqmfJ71/q
-    eFVidYDhkz34EwIirCAk0iVxPxM43RKKn8J/aZpYWNM4N7G2BAPbNjZEyf5U6HtuPXQEiL
-    Jxun02VtdsapCPvaP7PYfEDpaFd0dlscTS0Yns5gVNgtHB1YwIMb/bxyoh+Xlzq3MSSGpd
-    5dndR+gN2tj5Pi4IBaMPci21HpbGB0quy+igMlQiGVCZTOAi1yDdXFmylIyPUoC2/EhD9W
-    c6uERts3WQFHFrAxtJHqHYY4Bz4jmQiOymTM8vRJ3ovx8bsoxJdW2ux4g1KYHks4jPWXMp
-    5b8G5DaK+GQO06j0n6dap5w+zP59TkOIqS573YAAO3JijmxCCoK6WsWZijjxOpYCeiUis6
-    xFnQ835EYIF4DzWaGvsDxAutc390o/0kmB+sRuCjo3GYf0dfjGCqUuceSPtw1RRVWKVtyt
-    Ep7JEs7XGdh2JvtT/nXx14rUeG9gn1BGbBMiNSZf9vaavSXf/O/vl1GDyZQQ
-X-ME-Proxy: <xmx:uDQcayAYZ6Qpf6S-07LVTMuXPPWzj1yavOFTQsBABan1AfCXQC4Pag>
-    <xmx:uDQca57dL_kG3Ze9H_sWX9qn3gPnXIJOypZnW3HKmVZ58ca5qDHtxA>
-    <xmx:uDQca87HJ0XMV8Z356EpwOMAVylbqBuyrPPGUfTRyUxcBsK3-zGXqQ>
-    <xmx:uDQca7SPG5lmE0rRYIkkMfB1B3_14dBtQw4f6ewHMk-cOPNY_o0xdg>
-    <xmx:uDQcax2_ila9iL7AMlKqhtJb5McCW-qoIko065ZbDxgq7PpRt56uZSUD>
-Feedback-ID: i80c9496c:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 11 Dec 2026 12:36:55 -0500 (EST)
-Date: Fri, 11 Dec 2026 18:36:54 +0100
-From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-media@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] media: rcar-isp: free the core IRQ before removing the
- core
-Message-ID: <20261211173654.GD2981378@ragnatech.se>
-References: <20261211092006.2081917-1-haojiang@stu.pku.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xs8GjDBd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC2F31F01563;
+	Fri, 11 Dec 2026 17:37:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797010624;
+	bh=qqTtY84mMf9yk6uCNHU1F8WNwW34Dw2eUcxH/e55B9A=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Xs8GjDBdYBP078Wr2Q58Et4Ia1CaUGdyvRf8s1pgVWKMmeYedr6C8jHXPYOgftCqB
+	 me847u0sH1dVg2DzbZPGJKcg56A4Dyp9uQ6+dwKsiv4TA7PtGHwVI5XHUN1b2qwize
+	 Zrxar+Bv3OtIyYdFo9PftOxvIhfX8f5lYOQtaAGDhrbdIuTCn11H/zqPLSfiR9aLgg
+	 13fr8iTqH/Gf/EWE6D3VWrjhgRk6649DpdoNjzzelTzwc5hS1ahZ/KZ7UpWbe9M+7n
+	 87Co8/o2claMfj/pp40zSt2yjZdK6aFJEWeiJDaSMpsGSDdDXhR3vc2XNDQAHvDj6C
+	 lh7f64SCpnqnQ==
+Message-ID: <sashiko-outbox-264150@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v15 22/58] cgroup/cpuset: Wait for an attach before
+ rebuilding the sched domains
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
+Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
+In-Reply-To: <816f204b3d3491943873c081697d2a23504bb7f6.1797008330.git.mathieu.desnoyers@efficios.com>
+References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
+ <816f204b3d3491943873c081697d2a23504bb7f6.1797008330.git.mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -129,114 +61,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261211092006.2081917-1-haojiang@stu.pku.edu.cn>
+Date: Fri, 11 Dec 2026 17:37:03 +0000
 
-Hi Hao,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] cgroup/cpuset: missing context-analysis annotations on
+  cpuset_full_lock()
+--
 
-Thanks for your work.
+commit 44e3f48550eb15af9df0e3e1989c486fde2b8578
+Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-On 2026-12-11 17:20:06 +0800, Hao Jiang wrote:
-> risp_remove() destroys the ISP core while its interrupt handler is
-> still registered.  risp_core_probe_resources() requests risp_core_irq() for
-> the "core" interrupt with devm_request_irq() and IRQF_SHARED
-> (core.c:801-806), so the action stays live until devres_release_all() runs
-> after risp_remove() returns.  The first thing risp_remove() does is call
-> risp_core_remove(), which frees struct rppx1 through rppx1_destroy()
-> (core.c:914, rppx1.c:144-148), while risp_core_irq() passes core->rpp to
-> rppx1_interrupt() without checking it (core.c:690).  The IRQ is neither
-> disabled nor synchronized in between, and the remove path shares no lock
-> with the hardirq handler, so a "core" interrupt delivered in that window
-> runs rppx1_interrupt() on the freed object.
-> 
-> The report below was reproduced on Linux 7.4-rc6 (292ac9b693fa) with the
-> unmodified rcar-isp module.  A KASAN report in rppx1_interrupt() is
-> included below.
+cgroup/cpuset: Wait for an attach before rebuilding the sched domains
 
-Do I understand it correctly, you fake an interrupt while unhiding this 
-driver? Would it not make more sens to disable interrupts?
+This commit makes rebuild_sched_domains_cpuslocked() and cpuset_full_lock()
+wait for an attach in progress before taking cpuset_mutex, and converts
+cpuset_write_resmask() and cpuset_partition_write() to call
+cpuset_full_lock().
 
-Side question, there are a _lot_ of patches adding manual freeing of 
-devm_ interrupts flying around. Is the goal to remove devm_ for 
-interrupts?
-
-> 
-> Fix this by freeing the IRQ before risp_core_remove(), both in
-> risp_remove() and in the risp_probe() error_core path, and by using
-> platform_get_irq_byname(pdev, "core") to match the IRQ that probe
-> requested.  devm_free_irq() drops the action synchronously and removes the
-> devres entry, so once it returns the handler can no longer reach
-> core->rpp and devres_release_all() will not free the IRQ a second time.
-> The driver also supports devices without an ISP core (risp_probe() treats
-> -ENODEV from risp_core_probe() as valid, csisp.c:693-701); in that case
-> risp_core_probe_resources() returns before devm_request_irq() and no IRQ
-> exists, so risp_remove() frees the IRQ only when isp->core.base is set.
-> 
-> Fixes: af1ffd628adf ("media: rcar-isp: Add Renesas R-Car Image Signal Processor driver")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
-> ---
-> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with a fake R-Car ISP
-> platform device, CONFIG_KASAN=y and CONFIG_DEBUG_SHIRQ=y.  Without the
-> patch the KASAN report below reproduces in 3/3 runs on 7.4-rc6; the same
-> report also reproduces on current mainline (07aa4b02beee).  With the
-> patch applied it does not appear in 2/2 runs on 7.4-rc6.
-> A reproducer is available privately on request.
-> 
-> [   10.940934] BUG: KASAN: slab-use-after-free in rppx1_interrupt+0x1e/0xf0 [dct_rpp_x1]
-> [   10.940952] Read of size 8 at addr ffff88800c52a008 by task rmmod/91
-> [   10.940974] Call Trace:
-> [   10.940977]  <TASK>
-> [   10.941048]  rppx1_interrupt+0x1e/0xf0 [dct_rpp_x1]
-> [   10.941060]  risp_core_irq+0xf4/0x260 [rcar_isp]
-> [   10.941102]  free_irq+0x34b/0x4c0
-> [   10.941116]  devres_release_all+0xe7/0x130
-> [   10.941141]  device_release_driver_internal+0x255/0x2e0
-> [   10.941156]  __do_sys_delete_module+0x25e/0x3a0
-> ...
-> [   10.941362] Freed by task 91:
-> [   10.941378]  kfree+0x31f/0x500
-> [   10.941381]  risp_core_remove+0x93/0xc0 [rcar_isp]
-> [   10.941388]  risp_remove+0x32/0x70 [rcar_isp]
-> [   10.941395]  device_release_driver_internal+0x21b/0x2e0
-> [   10.941406]  __do_sys_delete_module+0x25e/0x3a0
-> [   10.941418] The buggy address belongs to the object at ffff88800c52a000
-> [   10.941418]  which belongs to the cache kmalloc-2k of size 2048
-> [   10.941421] The buggy address is located 8 bytes inside of
-> [   10.941421]  freed 2048-byte region [ffff88800c52a000, ffff88800c52a800)
-> 
->  drivers/media/platform/renesas/rcar-isp/csisp.c | 5 +++++
->  1 file changed, 5 insertions(+)
-> 
-> diff --git a/drivers/media/platform/renesas/rcar-isp/csisp.c b/drivers/media/platform/renesas/rcar-isp/csisp.c
-> index 5d19391bb..ef692e94e 100644
-> --- a/drivers/media/platform/renesas/rcar-isp/csisp.c
-> +++ b/drivers/media/platform/renesas/rcar-isp/csisp.c
-> @@ -714,6 +714,8 @@ static int risp_probe(struct platform_device *pdev)
->  	return 0;
->  
->  error_core:
-> +	devm_free_irq(&pdev->dev, platform_get_irq_byname(pdev, "core"),
-> +		      &isp->core);
->  	risp_core_remove(&isp->core);
->  error_subdev:
->  	v4l2_subdev_cleanup(&isp->subdev);
-> @@ -730,6 +732,9 @@ static void risp_remove(struct platform_device *pdev)
+> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+> index 850ccca3a44dd..e5176ec7091f7 100644
+> --- a/kernel/cgroup/cpuset.c
+> +++ b/kernel/cgroup/cpuset.c
+> @@ -296,17 +296,21 @@ void lockdep_assert_cpuset_lock_held(void)
+>  	lockdep_assert_held(&cpuset_mutex);
+>  }
+> =20
+> +static void wait_attach_done_lock(void) __acquires(&cpuset_mutex);
+> +
+>  /**
+>   * cpuset_full_lock - Acquire full protection for cpuset modification
+>   *
+> - * Takes both CPU hotplug read lock (cpus_read_lock()) and cpuset mutex
+> - * to safely modify cpuset data.
+> + * Takes cpuset_top_mutex, the CPU hotplug read lock (cpus_read_lock())
+> + * and cpuset_mutex, to safely modify cpuset data. Waits for an attach in
+> + * progress before it takes cpuset_mutex, so that cpuset_attach() can re=
+ly
+> + * on what cpuset_can_attach() set up.
+>   */
+>  void cpuset_full_lock(void)
 >  {
->  	struct rcar_isp *isp = platform_get_drvdata(pdev);
->  
-> +	if (isp->core.base)
-> +		devm_free_irq(&pdev->dev, platform_get_irq_byname(pdev, "core"),
-> +			      &isp->core);
->  	risp_core_remove(&isp->core);
->  
->  	v4l2_async_nf_unregister(&isp->notifier);
-> 
-> -- 
-> 2.43.0
+>  	mutex_lock(&cpuset_top_mutex);
+>  	cpus_read_lock();
+> -	mutex_lock(&cpuset_mutex);
+> +	wait_attach_done_lock();
+>  }
+> =20
+>  void cpuset_full_unlock(void)
 
--- 
-Kind Regards,
-Niklas Söderlund
+[Severity: Low]
+Should cpuset_full_lock() carry __acquires(&cpuset_top_mutex) and
+__acquires(&cpuset_mutex), with matching __releases() annotations on
+cpuset_full_unlock()?
+
+cpuset_write_resmask() and cpuset_partition_write() now lock with
+cpuset_full_lock() and unlock with cpuset_update_sd_hk_unlock(), which
+declares __releases(&cpuset_mutex) and __releases(&cpuset_top_mutex).
+
+Without matching annotations on cpuset_full_lock(), builds with
+CONFIG_WARN_CONTEXT_ANALYSIS_ALL=3Dy emit lock imbalance warnings (or fail
+under CONFIG_WERROR=3Dy) in both callers.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797008330.gi=
+t.mathieu.desnoyers@efficios.com?part=3D22
