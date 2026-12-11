@@ -1,91 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796993539;
-	b=wSjhBjtGJyqUFTvhKBFzWvEJxhK0K68QY4EADdsz0bHVsv2c0KWCD67LHIvQgpEGpWKP
-	 p6Ag/twTeIcPQydBwg041s9QTPPwTNruxB22TatMlu5kUpZWqRGtQ1uFWgg0uWY8PSpb4
-	 ZsLN0De34hVEEDFCCHstgqLS0rauUFGlQUGe4xJZ+PQxQwzPMDqhWO5GYyuFTqpfd1YQB
-	 bw4aPza8BbtadtIJazNWh6A4UVk3sMgrxoAfR4vH4UIsS8H3V1Z2fcpfB4olvKBWvOwJf
-	 QgmXNevYa7mGXuktCWj6De86btmzchKlH9DLfyJ/pUg34FumImfntJ1ibtpg0xblfRA==
+	t=1796993542;
+	b=dojr/s/TELBrsZVdzBa3hw+fFRb4VsLsOI76FgWImR3yVQYXVMsDA2z8S/Xp57KkZOLA
+	 5ieLJbkHaTjoiN+9Xihgp/b2BX5Y3z05+sxVnmtrMDbmIZX/vQ6Agbk9g4S4HK5IbjKP4
+	 dQ3kKTi+/Q1T7Qpobc81Lis4BveCFaxN6A8GMLxJ4LeoLw/hxVzehwO8dpTFMMlGkVHQh
+	 cmJzuoBu57CrCf3nmN0A/Boj5fBhdlj1spf0Gb1bccp8ZJZET+OAFhPF6IPbOv4gNpZ03
+	 JsnKUT+i66jNSCm6WE1yVTcA+SI5vBH3MmY0sUFVSzVDsyQZVmIcinCPGj7h6xqgtdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796993539;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796993542;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=aA0T9bFvkpYP8FnjBVFuhMcc0HBFjt4Uv09ysxltu/U=;
-	b=xXnmObJK8HZSRYNnQSV30oFI2Ere/0Vhop6WsSIXjmUSfptgbVfKceoTrNH566/HocT2
-	 YbXyyC4tu99maN9ucfunacgj4GNmq8vpeelRXGppQduIgjfZRyG+NOJFWzo0S7ikAQ4Cy
-	 zzgPw6tVEB3gdeJ79L1iqOaGavEinTyGb4ewf7mxeZLmrkrT9Hry3hSGpTTEQxDpEnabq
-	 Xd61b1fk7xAhxE8xTr9mvgsHHHKIsNuM292aHdDxsz+KHnL10A0sda9SejRuSyzVvT/L/
-	 jibhJIuJ5SRRXA7i0GsjQVtx5MU2YgNy/T6a9NJv9USi2rotdrjpzgak7vUF2DLImfA==
+	bh=1yORcxPEeeo3GASqFmIGY/LW/CWCsDpOuNj6N2ZqI6g=;
+	b=Rr/Ep81TZXm4VsDgJFB+hrY+tEQ4LVliU0TuoZ7fBklq3NcSFk78c27bJg4JaKvgYeTP
+	 ypNBf84vZG60CZYtM68jC2rB6k3gYMeFDqGuiQ5/t+O8rUfaHf+wzojyZB3oG0AmNAxo/
+	 mD7OoJYMn6u2E3Qc2BuMZGxtG1oEwuo52L7NrjOsVkiKvg1gW7a6nElVOoP2yjDRKtcYF
+	 raexjSDIZkHDm7YxkWGfuosPAwZO1cFvynDpcQUXtMwHxvxE+z/aa//aVRBiROz8Nmp9w
+	 mWJkTEu7DyDeuPTp1dQa+GjbT+evgU9fkhWJksT40c2BZ39ycdalyjj8uIa1K5/bEOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CKAEOJN5;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KY3hzBge;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64FD0606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:52:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64FD0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49EBD606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:52:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49EBD606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CKAEOJN5
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38747f42472so1276521eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:52:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KY3hzBge
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38692f62b22so729917eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:52:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796993538; x=1797598338; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796993541; x=1797598341; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aA0T9bFvkpYP8FnjBVFuhMcc0HBFjt4Uv09ysxltu/U=;
-        b=CKAEOJN5GwHrQ9c2zcUsMDLPAJ2N8H0HtpYlv/1ciPGhX6vUvxLl7Z89K6l+Wx1pYa
-         m50O5k+7wh1RNeLfVgHHYn2/tqdp+8re8X8FUlI1y+Q3bsLXivuh70P5P6X01HeD100K
-         71Txkogq9qeXb1ch6lfCPWum94//koPZ79o86L37VjhLr418XjGiGWSAtN3gQF0VNjDc
-         P1sZbcCfV4n/zi3QOXiUKestbqNYve0KPIetWnuP4LewPbCzbv0jnxvhUNfwO4FDEA0G
-         2POYiEBguN6ErenpqBSQI0nHYt2D1F5B7ylMKda65sVEnR6UuOaLsaJmZf4e8YqgYxEn
-         gAMw==
+        bh=1yORcxPEeeo3GASqFmIGY/LW/CWCsDpOuNj6N2ZqI6g=;
+        b=KY3hzBgenqF7P/IGR939U9h6lA+MkS4mIcSocp+A+cMuB5ve+Jx5A6Z8Mr0/mZilNZ
+         43JhQBhdyFxdQak1ROaR3ivltKdyJXlgp+LuVxp6j9YqEd472Zl4yHhLsDbwTWQyupLD
+         ZHm39SqKRcIVHYPukRepGJsk7rBSjHEctKBSSZdkIHi77hjmKdzn+NyAa3AH00S+iExv
+         eq5pKfqX2R+hXTQyr+lscxqH0WAE9mtHQgtUMGB/kGQApj6qWWytp+zl/KY+t8nCPTF/
+         /uBYC9sfR4mKD3OnWGZEUKmA32GWPErjQ/5pPULoa6ARyZkUJ1aeu4cHDySgcQ/FqbQa
+         rB2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796993538; x=1797598338;
+        d=1e100.net; s=20260707; t=1796993541; x=1797598341;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=aA0T9bFvkpYP8FnjBVFuhMcc0HBFjt4Uv09ysxltu/U=;
-        b=XVxCW429BSIzZxmk5LkZBvjLs+/3x7XhqFX1V5N2vdx29HDih6ELK06//9mSVWj76W
-         avVF+6VxmW1mmtY70eWvAdan/mkNRlsZTETlnfi3dX0cVr3aEz6aNi0nocA+U37acajw
-         uUYGqWzxoITo5Jk44Wf/rjp/HLY2i/H1RaFjWqi/bNN+z6CqMtepzYjZx1MrhokGT9Rh
-         0mQW8SD09R2+lRSVcYq2bNdio+xLv+7jpPGLIFvvLM2TFo/QtPWMLz+zBONBLKY6BYQg
-         5fBTwRLR3nwZZoxIxtFAr4cOezYN2F6ElWSVBLAUVvrO7FPYrPrDo78WtDd6O6sILRTY
-         yumQ==
-X-Forwarded-Encrypted: i=1; AL+hErFOpsqhlwePPMdPTbQ1DgyckZYtgj2U1H6d/bSh2jZqDsaTKLzNBBY1IW9GOjKmFNOdbTk+SqZ6PCPBmLY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0Ikm5iwpqSabHcLH729HKqbgSr9E6ke5KichbKtoFIJEcC5rN
-	qt2Z/aWFbksAx9LK6IPNHMfZhEXHp+4+UKWvtOAq2my7FBiklFQCvYyJ
-X-Gm-Gg: AZFdTZeP8W29SsQE1eAugj160hAWaeG9XO8kg8IztLSmXeI34GEUSYPyK8uN3sF5yDg
-	mXCqrw6c3JBV8LHrK+o40EH3p7QrMwnkVoydHI795eB1NHC5j3m+F8UVGMTh/Kmv5izewJqVzs+
-	0Hn0NbwM5aFTDIGgVBnNUqWuv7xTpTe7kGzy8bGRSSFKjUqYP/hPnA7BcrATRQau5zBxBUgfQUV
-	hEuxiiB1/dhX/FPCXwroVEtMeegf4DeBbt9/03B1hltVctp4JdgdgaWQDIzno3k4Xdfz1SHbH9K
-	upH0NTyL+OuSSao20G0ytdReDbV1XMBSyNS0lDnSnIz+sopzkg+zh0cUU3EDQ2slQUtlOFfeXek
-	tcdjPTsJn0LTl1f45rB7WHLoI76MwHhEun1ybC5JwgQe9oIexbVPNWysrXSv8vEy14Ait7/hk7z
-	wyzdWwkjh3tbcEhH+AQZNHcFNIEOqoIzM+1mNoDVyXW3qPjP6n2t9gs5Yjq1XnwkqQ71qsefp6p
-	I950H6w0WFnih3JGCoiefRMcJzpJcr5TcqpDM2eIg3ib+Gjoj+kaCNSKx6P7lEk0bQUXYM3P6a0
-	fuQL9H2NeTQ5Oc7M6VNPs0Wm3/lZzBiQxjMLr/CgY8TxdGO8gh/9VVh8oLi4ENp4VML50p8+FX+
-	dGGSPIdZiQLWYIKpRQhuimNxSJOkB7yWOhalazNmviWTQ
-X-Received: by 2002:a05:693c:41c1:10b0:389:eacf:dc26 with SMTP id 5a478bee46e88-389eacfdd57mr769981eec.36.1796993537336;
-        Fri, 11 Dec 2026 04:52:17 -0800 (PST)
+        bh=1yORcxPEeeo3GASqFmIGY/LW/CWCsDpOuNj6N2ZqI6g=;
+        b=o1yN7e66VZR6uMZUo1Mpxs1XrdXXrwHjxxxY71wVdE5LGa21lXewpMdNy0ICNUmKXI
+         nIWw5BNJ0soFJRQukZhCPlqlwIOhxZSTTMtPYZxeSvP/voxpP89fJQFScVOwYSsxY6jE
+         om7ksQU12h6HEyqd3p9dCkqHHq2doZHtaPYYGmfkxnW89m2GaQFQMmfSq6gYko7l5kug
+         2BpIwxsS1Xw+i3aAYnQwJsphgHr5JbbI+YKHEBH9S+QGekuwirEjhDZW5/hPjk2nMYT1
+         9fsAhjm+jIRlBTEjrEaCXm8KIZ4Rq8HDBuUiUh+ybLCaB/2yv8EmguoCC8m6C+JOajAG
+         5quw==
+X-Forwarded-Encrypted: i=1; AL+hErE0H26fbRUGMynJYXIcczaOKfyC7AS0DfJNDVjSlL5HniqUaxztREuLYow0dQPQdqBL0YO6iDy1qp934Gg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjhg8Wup+nKaB6+f0dVR8sCl5niALHokSBGd+HsKzXTyJvRWjb
+	jkd4Nsfwe7cjXz9mwOjkIPlsHkszzYm3LhCmNZHIhTbm0s0+hsWqRf3a47zi5L0/L+U=
+X-Gm-Gg: AZFdTZc2OAzeqYZMGqGDr3Rz2ZaxtYO+pQvgBI7twpEw2nhBn+U+VDilwQMo+IyfmOB
+	B09/oygGPfz/U2BjNTfhmRMwN0DUFv9XlZ0b6yDLEhjWEOCc/GtJUojM+p+3z1H1ScUUZTDSZkw
+	kBdEKJmVx9q9OUtaKVPQOSpBMhOUwZZ/lM8AObpjD4lIEW2t2e6+G5UqywsUMzwgmKonDmUZ3Es
+	W4T/rTzATPI9nYJMdPkNlTwvNI8sSwUM2MnF5oZGde1vICWB99VjJntifIwCH4O90WPD6o1anlu
+	iLr1hIBRWjMo+TIh3Vu8pfxdxlhiWCAR3Ed5cJr5ame4cKIASDGEusibfArw1yEJOhdV1I43xAa
+	BCSxLzh14GyMF7nCTWaTXA2/odcxuAPIdzn/aL4tEd3xMM/PkrOSnDOpDuhWLCyhKVeQQMqr8Qf
+	miUW1hV0I89+o0VPucJoeCiHktLI9b7LrQoevySSlI6P6SPXBMfPRdVMEdzkCOImyK3HCJlW63h
+	Ad9o6/zqFJL8Z0ZC7S7cdGs+VDHVqNUZxoFIDJnShkohvi+Dc8NW4PSalSwzIfC8Y4baK3/yz+u
+	XMs3IOErDmxaajs9P2nyyptEdmZmeiH6s2wlrvFlf/XmKZZVyp9OkvTUSmWP1zKoXRpdQC33atB
+	U4iW0jUgMs1XEsGaoCh5JV94=
+X-Received: by 2002:a05:7300:6115:b0:387:55b4:75f8 with SMTP id 5a478bee46e88-389e36acbb6mr2625632eec.39.1796993541383;
+        Fri, 11 Dec 2026 04:52:21 -0800 (PST)
 Received: from localhost.localdomain ([2804:7f0:b101:e75a:68b3:965b:6ae8:f2fd])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e77bd117sm7794739eec.26.2026.12.11.04.52.15
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e7460b94sm8621562eec.3.2026.12.11.04.52.19
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 04:52:17 -0800 (PST)
+        Fri, 11 Dec 2026 04:52:21 -0800 (PST)
 From: Joas Antonio dos Santos <joasantonio108@gmail.com>
-To: chunkeey@googlemail.com
+To: tiwai@suse.com,
+	perex@perex.cz
 Cc: Joas Antonio dos Santos <joasantonio108@gmail.com>,
-	linux-wireless@vger.kernel.org,
+	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] wifi: p54: bound Longbow calibration copies in p54_scan()
-Date: Fri, 11 Dec 2026 09:52:13 -0300
-Message-Id: <20261211125213.14026-1-joasantonio108@gmail.com>
+Subject: [PATCH] ALSA: hda: hdmi: Protect channel-map put against runtime detach
+Date: Fri, 11 Dec 2026 09:52:17 -0300
+Message-Id: <20261211125217.14049-1-joasantonio108@gmail.com>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -98,62 +99,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Longbow front ends p54_scan() copies one power-limit entry and one
-calibration curve entry into the scan command body with
+hdmi_chmap_ctl_put() checks substream->runtime and then reloads it to
+read the stream state.  Final PCM close clears and frees the runtime
+under pcm->open_mutex, while the control callback holds only
+controls_rwsem:
 
-	memcpy(&body->longbow.power_limits, ..., output_limit->entry_size);
-	memcpy(&body->longbow.curve_data, ..., curve_data->entry_size);
+  Control PUT                         Final PCM close
+  -----------                         ---------------
+  snd_ctl_elem_write()
+    down_read(controls_rwsem)
+    hdmi_chmap_ctl_put()
+      check substream->runtime
+                                      lock(pcm->open_mutex)
+                                      snd_pcm_release_substream()
+                                        snd_pcm_detach_substream()
+                                          substream->runtime = NULL
+                                          kfree(runtime)
+                                      unlock(pcm->open_mutex)
+      substream->runtime->state
+        NULL or freed-pointer access
+    up_read(controls_rwsem)
 
-Both sizes come from the device EEPROM. A PDR_PRISM_PA_CAL_CURVE_DATA
-record sets curve_data->entry_size from points_per_channel (up to
-2 + 255 * 8 bytes), and the _CUSTOM variants of both records take
-entry_size directly from the record through p54_convert_db(). Neither
-size is checked against the scan body, which is only 260 bytes for
-Longbow (224 bytes from curve_data onward plus 12 trailing). The skb is
-allocated for that body, so a crafted EEPROM read back from a malicious
-or broken p54 device makes the copy run past the end of the skb data and
-corrupt the slab, as soon as the interface is brought up and the first
-channel is set.
+Commit bb4834d5242c ("ALSA: pcm: Protect channel-map reads against
+runtime detach") fixed this for the generic pcm_chmap_ctl_get(), but the
+HDMI codecs replace the put callback of the same control with
+hdmi_chmap_ctl_put(), which has the same pattern and was not converted.
 
-Reject entries that do not fit in the Longbow scan body, the same way a
-missing calibration entry for the channel is handled. The check keeps
-the existing copy length, so valid EEPROMs (226-byte curve entries,
-small power-limit entries) are not affected.
+Copy the stream state under open_mutex, as the generic get does.  Use
+trylock with -EBUSY for the same reason: snd_pcm_dev_disconnect() takes
+open_mutex before removing controls under controls_rwsem.
 
-Fixes: 6917f506a03b ("p54: longbow frontend support")
+Fixes: d45e6889ee69 ("ALSA: hda - Provide the proper channel mapping for generic HDMI driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
 ---
- drivers/net/wireless/intersil/p54/fwio.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ sound/hda/core/hdmi_chmap.c | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/wireless/intersil/p54/fwio.c b/drivers/net/wireless/intersil/p54/fwio.c
-index f028a7bfa7345..43b3f7e0be3bb 100644
---- a/drivers/net/wireless/intersil/p54/fwio.c
-+++ b/drivers/net/wireless/intersil/p54/fwio.c
-@@ -475,6 +475,10 @@ int p54_scan(struct p54_common *priv, u16 mode, u16 dwell)
- 			continue;
+diff --git a/sound/hda/core/hdmi_chmap.c b/sound/hda/core/hdmi_chmap.c
+index c897fc443467..062e3d945650 100644
+--- a/sound/hda/core/hdmi_chmap.c
++++ b/sound/hda/core/hdmi_chmap.c
+@@ -779,6 +779,7 @@ static int hdmi_chmap_ctl_put(struct snd_kcontrol *kcontrol,
+ 	unsigned int ctl_idx;
+ 	struct snd_pcm_substream *substream;
+ 	unsigned char chmap[8], per_pin_chmap[8];
++	snd_pcm_state_t state;
+ 	int i, err, ca, prepared = 0;
  
- 		if (priv->rxhw == PDR_SYNTH_FRONTEND_LONGBOW) {
-+			if (priv->output_limit->entry_size >
-+			    sizeof(body->longbow))
-+				goto err;
-+
- 			memcpy(&body->longbow.power_limits,
- 			       (void *) entry_freq + sizeof(__le16),
- 			       priv->output_limit->entry_size);
-@@ -505,6 +509,11 @@ int p54_scan(struct p54_common *priv, u16 mode, u16 dwell)
- 		}
+ 	err = chmap_value_check(hchmap, ucontrol);
+@@ -793,9 +794,18 @@ static int hdmi_chmap_ctl_put(struct snd_kcontrol *kcontrol,
  
- 		if (priv->rxhw == PDR_SYNTH_FRONTEND_LONGBOW) {
-+			if (priv->curve_data->entry_size >
-+			    sizeof(body->longbow) -
-+			    offsetof(struct p54_scan_body_longbow, curve_data))
-+				goto err;
-+
- 			memcpy(&body->longbow.curve_data,
- 				entry + sizeof(__le16),
- 				priv->curve_data->entry_size);
+ 	ctl_idx = snd_ctl_get_ioffidx(kcontrol, &ucontrol->id);
+ 	substream = snd_pcm_chmap_substream(info, ctl_idx);
+-	if (!substream || !substream->runtime)
+-		return 0; /* just for avoiding error from alsactl restore */
+-	switch (substream->runtime->state) {
++	if (!substream)
++		return 0;
++	/*
++	 * PCM disconnect takes open_mutex before removing controls.
++	 * Use trylock to avoid a deadlock with controls_rwsem.
++	 */
++	scoped_cond_guard(mutex_try, return -EBUSY, &info->pcm->open_mutex) {
++		if (!substream->runtime)
++			return 0; /* just for avoiding error from alsactl restore */
++		state = substream->runtime->state;
++	}
++	switch (state) {
+ 	case SNDRV_PCM_STATE_OPEN:
+ 	case SNDRV_PCM_STATE_SETUP:
+ 		break;
 -- 
 2.39.5 (Apple Git-154)
 
