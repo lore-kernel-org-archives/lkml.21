@@ -1,99 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.5
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796956252;
-	b=VJ7zciq+9chs6QDdGKKVBDViOmKpCY3hfnd+LK8a8XSd0bF9uedFkxpIl/HjyEVlB/sM
-	 lAyfmouBxlZDA6Nmgyp3k75+jN9GemPqtjOo2I/SbMU/DahPUF3FiTtdZAZuaJeT3nGOo
-	 9aPEXsIOYDKQLCQtgEgaQx2DA04vylUQNOgdwRDtsDPZ+1F6GlyGj0E/190OxvwUkNqy5
-	 yuVLVt4hDftPNdRTrnjQntEEcSk4cYRdnFgT6VvKMo7Rn7x0/QjcaKYr7Kb2GColFSDi8
-	 obJi1XYjqo2QVpiXtekeEw//hP3GfzUAbkPSgRlaYevdlQ6MaW6qj+fVBhh9Ii3JEzw==
+	t=1796956445;
+	b=5Rx34klVuDfF77WXfYpJwATJGTpF8y4oS4YBBnPUadVBVeJ8qVLNhLRgccOAz8dUjl0B
+	 rYnOxrVC6QqWkjjVJ/tmDprZ2FB/VC+UGLjrZfp0wtEFvvhP/8LvCuyPB4uufri2H0Ruq
+	 Eormi05svye2IRq6ZLX9tNeMI6Lt67FKPTgBeiLam8yntjS8LBc6n8RUS09mV5fPYD6+d
+	 2VixLkvaB08Imn6tgU/CgfUe+DZx4vt7/8wXxWc5a2JcxLskrQKdEIjNR3cycEcSgvy3z
+	 VQTDiMnRwWWXyz4SJySWgAQXplMIypQ7KN7u2v2qsVMgsqxp0Uad03UBXEj6yfJuyJA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796956252;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=1S8nGIaFr164IZyCzMuY2CGq6MFQthAe12naxPRTeDY=;
-	b=PloZ/A/WlilrMRkoxCL4iNton3qvA2tMk8emG29Xo9XYa1OqX1/TlHm+erHSFy1RTt9W
-	 Nr9L54mF5QOwMFuQzB8WQ/q54x0ZyhvhEGCm+jOi40B8bLOBZfEk5gmIHTH+mwFsJ/xng
-	 orXh9KoHzz5H510OkVLEv48NzyqGxImRXDlb9yb+/4LyMdzuLM020bnbk6c9bwH105HKP
-	 Ii4yo/Igui0YsXwoROLBtz2f/JRVFtYbDzUeuGVo1y5dnznCC/HR9svv0KzEEXKw1zPQd
-	 XndCifECUvzhNDQsth3/YsATc5sYe44oOPEsVYy/hEzlg8Ck1wpv36xPMiipc5IeTBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796956445;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=pqq+mun9XmuHtLxqJl2WOtAqiB/atjScBOHFlG4EJyw=;
+	b=JYvC6FoqZX6LRaE/yhN1xGNda3FNZg2dY5v6VX9EKtoOwTPmpdMyTf1GrTjboP+Udqw2
+	 Oj9DiapSFZ4TLOFRublH/TwW+ghBxlV8t9uHrSo38z250wtdqtIe627I1ttfm1wB0CRV3
+	 Uasz/lBlKoGa1146Q4NnaIVbpi+pvRsSYOUMqf9Aejwp3nvn6h3HusOjwS2pvbbLeCgsu
+	 7geMKgGGU0s72tSrzFeRiOLdfu8fzlcvcggUMbZ+chRYmABrLwmZweFg/4Vg0xX9Se8Br
+	 /9sU8XL3JUgg8OUOsg0BVvGopvXVq5h1g+p5iM5KPGdNeUtNv4frpDF+dsNMIYxn/Mw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CjQQQK7t;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L4UoNWzk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62D4D606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:30:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62D4D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88085606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:34:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88085606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CjQQQK7t
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso209440f8f.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:30:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796956250; cv=none;
-        d=google.com; s=arc-20260327;
-        b=iEqTWHUOaGVSiSUaQhh6D945D9/MiD0/av7uapjZGxNEn7boxzy5kMoG21nAuUrKN2
-         ZMDy8LIl49zkBh5Eo1lWqmVE3l+QQr3fx5QkyYg6r6we8qfGaitUVbxNABs293Q6jMZN
-         Kp1F6jcfQENRxYegl/7D+k+/I3h69EGgr+Asez8EvPLT2F8Aq4b8HY+6RVBO2Of7MobY
-         Ywg47K7ncw7N1dVkzKQanrQaATvt18WHyN+Na/LfB5yom4ByZZOXmXiYrXae0ZAgqjQP
-         +hBNBFqP60iCo0v0zc8tMVvLenayCpXI2I9JUSyboEu5qqWrkLuP0n9Y1WcFoAH4BDT/
-         oxQg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=1S8nGIaFr164IZyCzMuY2CGq6MFQthAe12naxPRTeDY=;
-        fh=zYRRhx2WsqG+F5Yt5rX21fKRu6fZ09LnMIrSfHa5fUQ=;
-        b=VubTxyz9CBbHkWGszcnj/i5C/tYELR6s3k6mAfEIfcBIih9j94hiHJIiEFTE7F+9cS
-         aOUmzJetBu5HA/VNgcVijbmfxkz0l4qcP4MQqQ0vEODMHWc5Uwf23oifQqbQCWi7+7f7
-         luNdxEH+wFMQtgzvLoR4CTPwplvqPe3+FYxp28fPED6smgbBJDDh1KjoPGae6DiOasv6
-         zEXM/1A4Vz2aSBnEKp9hORDVsuTpAmbeC1n6vb0qaPxQ2R58GwM4s38MezFJZIls8naf
-         K4u8CEX4n554CjRZojeJeOLP4cMNMD1oh1cj5qlAN9Q2VO1eiQ4EpnHVKd4iVAmmZqZX
-         28ow==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796956250; x=1797561050; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:subject:message-id:date
-         :from:in-reply-to:references:mime-version:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1S8nGIaFr164IZyCzMuY2CGq6MFQthAe12naxPRTeDY=;
-        b=CjQQQK7tplBvYxzutZZTUo6X4tJRzX+LyYyg/441jxXUd8gZy+nByQ/Dgk6UAVDZ6R
-         y+/cullmcdp31yauUoK4XCyGfhrifTzJsQmHXsAYvL1BMgxEZSPRCrNJ7jCxopmQBW4v
-         rmFjrJJo9w05b4rV315e03RP1fvfHFBmhRefd7zNZU3junGQDa2N39Tz5waH6wjAZOFO
-         tYB6qXviHkhQmwpNSIkgv1JUfLE6cTvOmn4M8ghK+edc+oE0PNETbgJj91QSyHiO3xjL
-         q0hNbQoijVxJP0V065TV3MCYrZzJFUxYQiflUI+cFYFSAcWjNDN41vxRLKSyFyqF78os
-         zscw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796956250; x=1797561050;
-        h=content-transfer-encoding:content-type:cc:subject:message-id:date
-         :from:in-reply-to:references:mime-version:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1S8nGIaFr164IZyCzMuY2CGq6MFQthAe12naxPRTeDY=;
-        b=J7BH/gYoDGGTdYQ/u/D5rujyhmV3LvLrIZz21EA8ezqycATlDV6OoLjMH5qpyR+5eA
-         weBwNpQYNhLl7slwst+ZmcvjGBItzZ2Ee4NiOvMmNrxctAAr8DhA535jni2hsWv7xNZo
-         fv3Q5gsj8izZsxblz61ry3gECLy9DgYKujeTkI4PSgQafpYNzEB9bQL0XqvKYvwZNPej
-         GRC6K22SRpHYlcAMdX4EhQWymZxLSO5SrB0EJaXYT+9w75iEe0NI9yiVaWBGM6KIV84n
-         Xx3MzpYFzhyMj1FYdUhCX1ltedgTbtXZ0hd26mPVT3cssFUxkT+yO955gX+g8n5nYC/S
-         Ru5w==
-X-Gm-Message-State: AB4q+uG10CSECMcyDcJj0eOVP5qxniTwwdBZVgkQsnU8daqQn/tc+ILw
-	SjwVpMAB/Igu0HD7PJkXVh+1lbdygNmJbaPf7SarZncaIjdAYUvywvMF+Y2BN7zynlCLGyq4EyD
-	uZkamM4mI1C63AjhwyVc0R+35n+Maz7eMVzXyrsK1TGF2he8=
-X-Gm-Gg: AZFdTZevtA9o89NCe71IsLE1lFe3zZjAt8pmdwW15KWOVqknHrjVXxMYacWf8PsyPG0
-	D2KAw7HSRkgp3QYxwQYDfDQt5LKpPpv7Ng3Lq0UA0yRl8G50S48j3hW+VIBvmNhxRDrNJsT6Sf4
-	suDQ4cD0gByaDhZKQ/tgDwWKwZgvEUFpw+7uJi6tURKpHejBPDOIRjUkTaOyZdTjklX4pC9VGtU
-	W3s3q9xj15fi72K6+N3dTTk8RiIhJZb2rJ/5tuuFzHUqLLE794wt30L9xWiZVzqRulaor5q8D3Y
-	LHpRNxDusZiU3f/XDc+BZaMJosQdRLvEA/uzE9ovsD4A0D1w1ak/SEPDfiVVRsfa65oZSY4y+rT
-	2N4nvtKUXrDPr9aK0PbejvtNUeT0MtOsXEMwIagIWgyWeDKUwWnFAG/eTAW9dRA1kMSceT+hYhw
-	hfrzy1tATS/WUZAZmSgQGw
-X-Received: by 2002:a05:6000:45cd:b0:4a7:790c:4a34 with SMTP id
- ffacd0b85a97d-4e33e5a004cmt906980f8f.20.1796956249740; Thu, 10 Dec 2026
- 18:30:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L4UoNWzk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796956445; x=1828492445;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=uYS9rUi8Lt3HT5sj0/PyOX22sLlvmck9rQf+JiyYegU=;
+  b=L4UoNWzkEazszY5WreE2N5TCI9cQ/gpaY4qbIkPfV9L7/7HPaf1X86v4
+   o0tFgmZnLQ8fP/WGxkbrWxGBWaB4j6uSpaKdOmdKcFTNVdvb3Qp2nFNmt
+   9h79+qQ/NYKfZWIWqvZd06kbUB9VhmDhepwiEYLvdhkmvYoMO+ZW6p80o
+   5jK6aqqpFq9LjW7U1SO5Hv0k2UkbpCiYg9/nqb6VSeufTlgMd1UgyHyR1
+   jgC1aI7ccB0Jdg+R2pQQPdoDJSD/6LWFzlRSS4zOvXi6W0ixYGQSkmp+R
+   TnrmQB6XCWva/ztJT3B+IS5BlaOZW41W93e8E9n4pdOd3phmXtb+3C9tG
+   w==;
+X-CSE-ConnectionGUID: apCejHcdT52VvsLpHsmjoA==
+X-CSE-MsgGUID: c4f0CVR3RMOux36Ji8H/IA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="413695"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="413695"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 18:34:04 -0800
+X-CSE-ConnectionGUID: xsuRtoDrSl6b5N2gP+8ZnQ==
+X-CSE-MsgGUID: i+Cn0MbpQGqDXzPGemkvUg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="15761393"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+  by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 18:34:03 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 10 Dec 2026 18:34:02 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 18:34:02 -0800
+Received: from CY7PR03CU001.outbound.protection.outlook.com (40.93.198.16) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 10 Dec 2026 18:34:02 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GXN/6tNh35B4HG3vf6oD2bKzcQRAaqanRTGGlq2MN1i6rqY1FlGnt+VDLQMLCxYHQ4kcAE/12hXaT2FJxDBuvD1GnNxmyTA0zOx2atCk3UDEnGpXi1gFglqymRIZD3a4ugVfEnntHLO4+i9gJxEa6aOhW/3yZZZQ0SzGGTWi4cwut8/PJddeJub2GwSBz0/xcTYbXEKWSrwuDX7zVGBYZ4FZxxo5FZjiYktbI7gSE7ClBzP84mnC5TVigNGl6JQWbNYz2BBxrd09WwB0MNC/HiiZqWVOOEq6O1T7PqMucgHwWaWrX6JwVF7Qn2iZvVLy8bQFfiIep4glIG68d/zP8Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pqq+mun9XmuHtLxqJl2WOtAqiB/atjScBOHFlG4EJyw=;
+ b=yUwjRD/MhOINQNYiXV9K7eYe2wEgjmx1NesiL/sxtUUjNfCONBlqQl6rZXy97A4u7VbwLcnSm3Iu+KLvAjlzvTAAMn4JaQ+vbzJpuwI+GAM9fthPu8owxVQlQurMALneebXOgK5XobCoj0Pgds6HOjWKf37nWjDlQxvBtn0FQ7iTCHP0+4WS1uTttWWwXkbpoOAbytOx+yCHU5m6fLc0gxzNgD9DU0K+qdyFcp55mqHULUsXD8lPkvWOxzvrOiCrfrLqoLnZ+LgyePV/B0wWD/G4bXmKFqKUwjczEmbnAb9G2B668xZVHNWqPiaabP5lGzPcL++dP1iIHZpTNEo++w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com (2603:10b6:f:fc02::9)
+ by IA4PR11MB9443.namprd11.prod.outlook.com (2603:10b6:208:55e::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 11 Dec
+ 2026 02:33:55 +0000
+Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com
+ ([fe80::f57:a372:5509:48c3]) by DS4PPF0BAC23327.namprd11.prod.outlook.com
+ ([fe80::f57:a372:5509:48c3%7]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
+ 02:33:55 +0000
+Date: Thu, 10 Dec 2026 18:33:44 -0800
+From: Alison Schofield <alison.schofield@intel.com>
+To: Yi Lu <cod2643377464@163.com>
+CC: Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>, Yi Lu <amatri@whu.edu.cn>, Jing Chen
+	<chenjing@whu.edu.cn>, Cong Wu <cnacwu@whu.edu.cn>, Ruichao Liang
+	<ruichao.liang@ntu.edu.sg>, Ira Weiny <iweiny@kernel.org>,
+	<nvdimm@lists.linux.dev>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] nvdimm: Free cpumask event attribute on PMU teardown
+Message-ID: <axthCLVK3tjG44le@aschofie-mobl2.lan>
+References: <20261209032904.411-1-cod2643377464@163.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209032904.411-1-cod2643377464@163.com>
+X-ClientProxiedBy: MW4PR04CA0221.namprd04.prod.outlook.com
+ (2603:10b6:303:87::16) To DS4PPF0BAC23327.namprd11.prod.outlook.com
+ (2603:10b6:f:fc02::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,146 +134,142 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203134353.528455-1-poilandgginchi@gmail.com> <axsgfn4H0GmPvFC2@google.com>
-In-Reply-To: <axsgfn4H0GmPvFC2@google.com>
-From: Poil Zero <poilandgginchi@gmail.com>
-Date: Fri, 11 Dec 2026 10:30:37 +0800
-X-Gm-Features: Aa3M54rTs5rI5vZjiv-4Efz-_NXnlHwvmJbcosWKZi_YLPL_YyOy5xIAAIjrr2I
-Message-ID: <CAGdLfDdeh+6Vy-HzB2_ySmQDWERX_pF2u49LxnOdmJ9mxM_Y+g@mail.gmail.com>
-Subject: Re: [PATCH v5] rust_binder: unregister shrinker if binderfs
- initialization fails
-Cc: linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS4PPF0BAC23327:EE_|IA4PR11MB9443:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6c92ebd8-a605-4f55-409d-08df572f3374
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|6133799003|261009223027099003|18002099003|22082099003|261022105027099003|261022075727099003|10067099003|56012099006|261102123227099003|261028144727099003|261026121527099003|261021121427099003|261021123027099003|261026140227099003|11063799006|5023799004;
+X-Microsoft-Antispam-Message-Info: p7yMyV1KX1BoB5oMQv4EdGYXmpvZ3t/JWoPY367VwwLFOkcCy7qA9mV05bMx8etFcDK5ldowjTsm1V9dqG76wQf3i+k42B5uIkfhDrHznJLJcmMO9EpLyKBrWCNs/Pg3P0DIRHagexZegnsYayhFNuouBDnALK6YH7W72Dxw9iT5o1+RT4hFa5bTJsNM4SYlGoQNgwkJfGjif3VtOuG2YUea4obm3/RTRgNFm2nmYmoMBLCc79pswkfVTn/ASSbk0JJIm/ycSdjIWBYq0x0btRlzbMzkf56aCGv1lQj+QrVeOyKcLkrjcArO5l+owPvLX7kXSHwx9MxSdrut3e0+t6xvpAzFLCovjO/YrB8++RdbqjvSMMVtkCCocnNV4YmUW6EvjIIVZV/95UPshvN0m8Obr3H2gUSW+8uvBj+r6J8aiB2M+09pDU+GIbSS4nSyht3r+2eU85Niq/DxuNS1oHqbUE/VXMluF9cGruN6qRAHcmXUQFD6dSYkcj/33Dx/b0ukoPC4812rN/tBPTghmWBBYuYfNp/8q+ddsOI66oJmQFP+ZM7sPoj/z4H88u26FXpTRhLz/0782z/4QHn7EQfugRs36HzvmcXE0AQowOLXZV2dNoqaVCCek5qSKFQ8
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPF0BAC23327.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(6133799003)(261009223027099003)(18002099003)(22082099003)(261022105027099003)(261022075727099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026121527099003)(261021121427099003)(261021123027099003)(261026140227099003)(11063799006)(5023799004);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?7vmD0ZJbrJBHrVqGxNFBm3f4AeeWDOHQerT2W60hfFdBgVSwPpRRDvyirktx?=
+ =?us-ascii?Q?Ioa0oWY2aeBdl7Suos55OaEQfAz3BDIdtC2MSkO+a0DG2CJSUN/qu2/5/k0A?=
+ =?us-ascii?Q?EMxmT8K6FIkg9pVfSrFJD6D2KPi0xp7XY1wz4a4MkE8pKIt+qnaBHbltMD+z?=
+ =?us-ascii?Q?CbkOacgqd3lT1H0f1bCvHJFOKTfZp5PKrL2zN8dyPtVLyOiAZM15+cpdOPD5?=
+ =?us-ascii?Q?jcwrGQeia6Zyt744D5r/kGcS+xHwiYv54t/Ec7/LmI51bsyImElyW0OallcN?=
+ =?us-ascii?Q?YZHA1kEiUobVFS2vPkKWpHoB+/O3FWkY0n9DbdMie6J5wh4WmJyNutOYq6JK?=
+ =?us-ascii?Q?eZgekA6mJRG3f7vwB8tZOISlJklHmuPOtuzHe5OJ1qxi8SU7rFmx/HOjL1O2?=
+ =?us-ascii?Q?MRmISumClT1qPmtgDeonlgtEeZqeoRMzqqO2nEomVS6xHy0smHtDSw7nzS7O?=
+ =?us-ascii?Q?JUw8Libey7wZLIw6EPb6dRC4cv2pJ4KQCBwZAr6mxaDwuC3Lfq78Hh9HS1l4?=
+ =?us-ascii?Q?oGaTOLkYcSIx/mAIwNIytQLGw95IZud4NTvH0iYHD5YYROljH+w0l2OrQF4M?=
+ =?us-ascii?Q?nZ3UKFFJBgON6Vv+OYalM3B9KC4m3A1VPLXP9Eu7IdyrnQSpuaf8ipqBZ7gS?=
+ =?us-ascii?Q?a7TXvEstz9CpyU6XEkP11uiRBumhQr/bjdLzlqGjI6RPejwnCGg6ucPFdH39?=
+ =?us-ascii?Q?qr+K3fupIxZdq8jO48FNyyRz2clIoyAc4euPRoR8/IJA2fIFFQpF+WPB9YNj?=
+ =?us-ascii?Q?2uf80tOSPTLBi7L+be4GSzB45w+AbwVDJ0fPdIAqaN9Wmu2HX5lx2sWgyHtB?=
+ =?us-ascii?Q?sSVq8+XHBA3gvBbVco0Sh/NRSyLFnfuuK0hOHDP8sJtrct8k7NBsO5LtK/lf?=
+ =?us-ascii?Q?yEDOK7KfnxMJEBhYXNX2Mz8+rvF+o97U/NrdeU3C/1zyJ8bCVhITVF7nk9ny?=
+ =?us-ascii?Q?00VS4+yfx18E+GamntN0FLduig1Bh22S4qAsPoXgohAJmZr0KVqn/D/LHJz9?=
+ =?us-ascii?Q?MpNBMbTzdpproqjC5WDSLhHwAZOvpB0hiCXtnuP63JlJjdpTC1PWaV5wmIXG?=
+ =?us-ascii?Q?fivvR5CX15xUy3Jvc7u6Sqe8TJ6FrhT/XtyBsELFXJTkctysKfez9AdJRpka?=
+ =?us-ascii?Q?KK7icVzPmd0K8tdhprIVwFNwp5dJrUQxm2immXrDPQ8ClzVH/lblrwIq7nuX?=
+ =?us-ascii?Q?YD7hq5aq8Uv1G0U3nNHLQKl8pyBN1GMaavrt2+yPUW0PBTZYWQ1S8dGBmp7t?=
+ =?us-ascii?Q?+km9k2oUI8a2qmiWpVemtQOpbslTJvQmLLUj5ch+3JvTbhoNg7iXO82QZ5Wp?=
+ =?us-ascii?Q?6QlQdEOnybZdHNEDacKIPO/tRKRO2AQlTkaOmFqRLgnvtbxktTR29SfjTp+a?=
+ =?us-ascii?Q?XcYfxswLfGGPo5DYaG/0kUiqtPfoPINeIiGKmZeYkgnYk04Llz/OMfvQi6Gm?=
+ =?us-ascii?Q?hLJEB/Md37AbsM58QkHVSlk2bD/PWl+AP7ReKCRnuywKnrzeN/mwoFpPUKC3?=
+ =?us-ascii?Q?wMTRhVuJEE9JLSHFf91FgXfmblSUxbkprlePquulcLJiCoqu4C6beoRplVt7?=
+ =?us-ascii?Q?auqrl7f2I95ULYqmY8TlbGn+rKM27EdHTXorgNCmCBt9EfsiCom0+oDaetIS?=
+ =?us-ascii?Q?6edqY4wd8TJdnQ4m6qGuSlC9UBlrsm03bD0EGRyPAQu7K7sDpilAn2fgNZ0D?=
+ =?us-ascii?Q?W56X8sk6V1/9T/qaTCKymPgQ6YwDk/EFL6gy+u7vZfcA8et53eR4Pdjn8ev8?=
+ =?us-ascii?Q?WgLdVfqizT6if08CahlWBQHHLZhzYzI=3D?=
+X-Exchange-RoutingPolicyChecked: OjXizOHBsIyM9wJQQTXuiFjFOATq2XKZw8Inp4tprb0NSb0dmSdSaVaSV0n+8nVSCCalgxkpOX/EomHENXReII69YOHed4dNL5qPSpSDcbE7Bbb3B61285sYv2Fd5LapV1LQAWD2IHxkcWJ08we8WVGirOfNigQfIwIsd31eHs8tv6gvC4x6UfkZL+2L0Mbk3tbbZLZMUKn5eScAAJZkemWqIBk8vNda73Cmr4TngZNFu/cLqvygK1RyHDz7YH/s0a1JFvxFDGuQy2idpd+3nLlx4vRwwPDVMXbtOo+EwOcCq5kvA3LjaWZWjPEaRuPi3LJvyayuX/4BWF8IbOkNZw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6c92ebd8-a605-4f55-409d-08df572f3374
+X-MS-Exchange-CrossTenant-AuthSource: DS4PPF0BAC23327.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 02:33:55.0422
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: hvBB08geB59jItQPrablF9Kf8xW8sOFD70EImr+4E7cHjTOHeTbhaGeY2nUHVRY9YxpDDoPFQ5LAiWttjzFtMtrzSloQ/CImkTH+86rgBq0=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR11MB9443
+X-OriginatorOrg: intel.com
 
-Hi Carlos,
+On Wed, Dec 09, 2026 at 11:29:04AM +0800, Yi Lu wrote:
+> From: Yi Lu <amatri@whu.edu.cn>
+> 
+> create_cpumask_attr_group() dynamically allocates three objects: a
+> struct perf_pmu_events_attr for the "cpumask" attribute (stored only via
+> attrs_group[0]), the attribute pointer array, and the attribute_group.
+> However, nvdimm_pmu_free_hotplug_memory() only frees the pointer array
+> and the attribute_group, leaking the struct perf_pmu_events_attr on
+> every NVDIMM PMU unregistration and on perf_pmu_register() failure.
+> 
+> Recover the struct perf_pmu_events_attr pointer from attrs[0] via
+> container_of() (matching nvdimm_events_sysfs_show()) and free it during
+> teardown. Both callers invoke nvdimm_pmu_free_hotplug_memory() only
+> after create_cpumask_attr_group() has succeeded, so attrs[0] is always
+> valid when cpumask_group is non-NULL.
+> 
+> Found by static analysis and compile-tested with CONFIG_LIBNVDIMM=y and
+> CONFIG_PERF_EVENTS=y.
 
-Thanks for the review. I'll add the stable Cc in the next revision.
+Hi Yi Lu,
 
-Yes, I saw Greg's reply after I sent v5. Shengqiang Zeng is the pinyin
-spelling of my Chinese name, and I'll use it in both the From and
-Signed-off-by lines.
+Thanks for tracking down the leak. For v2, can you make the cpumask attribute,
+its attribute array, and its group, all static?
 
-Thanks,
-Shengqiang Zeng
+The attribute describes the sysfs file and its callback. The value still comes
+from the individual PMU. nvdimm_pmu_cpumask_show() gets that PMU through
+dev_get_drvdata(dev), so each device can have its own cpumask file while sharing
+the same attribute definition.
+
+The format and events groups in nd_perf.c already work this way. Perf core also
+shares a static DEVICE_ATTR_RO(cpumask) across the PMUs that expose its cpumask
+file. 
+
+Dan suggested using static attributes during the original NVDIMM PMU review here:
+https://lore.kernel.org/all/CAPcyv4jSL2cDxGiXEtyyce3eNEE_QUnnMjuLXb3iCwO8_7a7LQ@mail.gmail.com/
+
+With a static group, you can remove create_cpumask_attr_group(), the error path
+for that call, and the corresponding frees. That fixes the leak on both paths
+you identified, so please keep the Fixes: tag and stable Cc.
+
+-- Alison
 
 
-Carlos Llamas <cmllamas@google.com> =E4=BA=8E2026=E5=B9=B412=E6=9C=8811=E6=
-=97=A5=E5=91=A8=E4=BA=94 05:58=E5=86=99=E9=81=93=EF=BC=9A
->
-> On Thu, Dec 03, 2026 at 09:43:53PM +0800, Shengqiang Zeng wrote:
-> > BinderModule::init() registers the Binder shrinker before initializing
-> > binderfs. If init_rust_binderfs() fails, the driver returns an error
-> > but leaves the shrinker registered and its list_lru allocated.
-> >
-> > Unregister the shrinker on this error path before destroying its
-> > list_lru so that active reclaim callbacks finish before teardown.
-> > Return the original binderfs error.
-> >
-> > Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
->
-> I'm not sure what the rules these days are but if you have a Fixes: you
-> may want to add the Cc: stable@vger.kernel.org too?
->
-> > Reviewed-by: Shuai Liu <847807867@qq.com>
-> > Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
-> > ---
-> > Changes in v5:
-> > - Use Shengqiang Zeng in From and Signed-off-by, as requested by Greg.
->
-> Did you see Greg's:
-> https://lore.kernel.org/all/2026120427-suing-railroad-b0d7@gregkh/
->
-> > - Alice suggested extending the safety contract on Shrinker::new() or
-> >   making unregister() unsafe. I chose the latter: only the caller knows
-> >   whether a Binder page range can still use the LRU.
-> > - Document the preconditions on unregister() and explain why the
-> >   binderfs init failure path satisfies them. This follows
-> >   ShrinkablePageRange::fill_zero() in drivers/android/binder/page_range=
-.rs,
-> >   which also leaves a page-lifetime check to the caller.
-> >
-> > Review: https://lore.kernel.org/r/CAH5fLgjDuAi6-QQ9q9X20oKZdOPr_j71Ncnz=
-pyzmk+dY2jhbxQ@mail.gmail.com/
-> > Rust safety documentation: https://docs.kernel.org/rust/coding-guidelin=
-es.html
-> >
-> > Changes in v4:
-> > - Resend with git send-email to preserve the diff headers.
-> >
-> > Changes in v3:
-> > - Match the From and Signed-off-by names.
-> > - Use Error::from_errno() via the prelude (Alice).
-> >
-> > Previous revision: build-tested the Rust Binder object on x86_64 at
-> > 89a312991dc6 with CONFIG_ANDROID_BINDER_IPC_RUST=3Dy and checked the
-> > failure path by source inspection on v7.4-rc5 (fe6ff8d5d675).
-> >
-> >  drivers/android/binder/page_range.rs       |   20 ++++++++++++++++++++
-> >  drivers/android/binder/rust_binder_main.rs |    9 ++++++++-
-> >  2 files changed, 28 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/drivers/android/binder/page_range.rs b/drivers/android/bin=
-der/page_range.rs
-> > --- a/drivers/android/binder/page_range.rs
-> > +++ b/drivers/android/binder/page_range.rs
-> > @@ -103,6 +103,26 @@ impl Shrinker {
-> >
-> >          Ok(())
-> >      }
-> > +
-> > +    /// Unregister this shrinker and destroy its LRU.
-> > +    ///
-> > +    /// # Safety
-> > +    ///
-> > +    /// The shrinker must be registered. The caller must ensure it is
-> > +    /// unregistered only once and that no `ShrinkablePageRange` can u=
-se it
-> > +    /// during or after this call.
-> > +    pub(crate) unsafe fn unregister(&'static self) {
-> > +        // SAFETY: A successful register initialized list_lru and
-> > +        // stored the registered shrinker in inner.
-> > +        unsafe {
-> > +            let shrinker =3D *self.inner.get();
-> > +            if !shrinker.is_null() {
-> > +                bindings::shrinker_free(shrinker);
-> > +                self.inner.get().write(ptr::null_mut());
-> > +            }
-> > +            bindings::list_lru_destroy(self.list_lru.get());
-> > +        }
-> > +    }
-> >  }
-> >
-> >  /// A container that manages a page range in a vma.
-> > diff --git a/drivers/android/binder/rust_binder_main.rs b/drivers/andro=
-id/binder/rust_binder_main.rs
-> > --- a/drivers/android/binder/rust_binder_main.rs
-> > +++ b/drivers/android/binder/rust_binder_main.rs
-> > @@ -309,7 +309,14 @@ impl kernel::Module for BinderModule {
-> >          BINDER_SHRINKER.register(c"android-binder")?;
-> >
-> >          // SAFETY: The module is being loaded, so we can initialize bi=
-nderfs.
-> > -        unsafe { kernel::error::to_result(binderfs::init_rust_binderfs=
-())? };
-> > +        let ret =3D unsafe { binderfs::init_rust_binderfs() };
-> > +        if ret !=3D 0 {
-> > +            // SAFETY: We registered the shrinker above. Binderfs regi=
-stration
-> > +            // did not succeed, so no Binder device was exposed and no=
- page range
-> > +            // can use the shrinker.
-> > +            unsafe { BINDER_SHRINKER.unregister() };
-> > +            return Err(Error::from_errno(ret));
-> > +        }
-> >
-> >          Ok(Self { _netlink: netlink })
-> >      }
-> >
-> > base-commit: 89a312991dc6e638a36adc43ccb91dbc25504c04
-> > --
-> > Shengqiang Zeng
->
-> The change itself LGTM so:
->
-> Reviewed-by: Carlos Llamas <cmllamas@google.com>
+
+> 
+> Fixes: 0fab1ba6ad6b ("drivers/nvdimm: Add perf interface to expose nvdimm performance stats")
+> Cc: stable@vger.kernel.org
+> Reported-by: Jing Chen <chenjing@whu.edu.cn>
+> Reported-by: Cong Wu <cnacwu@whu.edu.cn>
+> Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
+> Signed-off-by: Yi Lu <amatri@whu.edu.cn>
+> ---
+>  drivers/nvdimm/nd_perf.c | 15 ++++++++++++---
+>  1 file changed, 12 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/nvdimm/nd_perf.c b/drivers/nvdimm/nd_perf.c
+> index 9e497ca..e3a986e 100644
+> --- a/drivers/nvdimm/nd_perf.c
+> +++ b/drivers/nvdimm/nd_perf.c
+> @@ -262,12 +262,21 @@ static int nvdimm_pmu_cpu_hotplug_init(struct nvdimm_pmu *nd_pmu)
+>  
+>  static void nvdimm_pmu_free_hotplug_memory(struct nvdimm_pmu *nd_pmu)
+>  {
+> +	const struct attribute_group *cpumask_group;
+> +	struct perf_pmu_events_attr *pmu_events_attr;
+> +
+>  	cpuhp_state_remove_instance_nocalls(nd_pmu->cpuhp_state, &nd_pmu->node);
+>  	cpuhp_remove_multi_state(nd_pmu->cpuhp_state);
+>  
+> -	if (nd_pmu->pmu.attr_groups[NVDIMM_PMU_CPUMASK_ATTR])
+> -		kfree(nd_pmu->pmu.attr_groups[NVDIMM_PMU_CPUMASK_ATTR]->attrs);
+> -	kfree(nd_pmu->pmu.attr_groups[NVDIMM_PMU_CPUMASK_ATTR]);
+> +	cpumask_group = nd_pmu->pmu.attr_groups[NVDIMM_PMU_CPUMASK_ATTR];
+> +	if (cpumask_group) {
+> +		pmu_events_attr = container_of(cpumask_group->attrs[0],
+> +					       struct perf_pmu_events_attr,
+> +					       attr.attr);
+> +		kfree(pmu_events_attr);
+> +		kfree(cpumask_group->attrs);
+> +	}
+> +	kfree(cpumask_group);
+>  }
+>  
+>  int register_nvdimm_pmu(struct nvdimm_pmu *nd_pmu, struct platform_device *pdev)
+> -- 
+> 2.43.0
+> 
