@@ -1,103 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007434;
-	b=B5TmhAGyclz546Pxb0jMCfAdAU61U1Sa/7jDHdrLo2w6PZw8FIfbWvevY3RfqR5g0EZ/
-	 gkvwDHxCWYbQwUsAgx3pka985rOlibnZgJOAGHqgCrJRpSupFDM2HAGCUkHq8lv6uIFkW
-	 Hy/B88ojE+6dBegOM015j78O2GdDvjBNnyWnrd0dRRsZ2/L7dc0rFdrcPlPhtmUm1/tZN
-	 GaegOiWkpTGB+TyTXhZJhajvaWek2QK756kFLJTZKcmYcdCeuwTgyVM8uQmSFW+gTMyxl
-	 ZxajRlQh6F07KIkuw+Mvnvzqt4njAXnv87Sc7eKL86w9qIzAEABt41bpk9n901g1zVw==
+	t=1797007449;
+	b=y/VhnfN3rFtpaIeZYhna54nHLAYV9vxYSTcm4aGzIE4hr/uK1KLTWhDfj3g9rFEzfyi4
+	 fJ9JPyRLAzzrepkfeFLTg9xJQvpqD0r2YVeerabiATD/JAfYdRK7gwX9nM8ddK+SoB1PT
+	 5IRHSkHaRX77YGnIkge52tZT5pzk0pS+duRSER1lpuBYht4N2cC72BmV2N94z7EHsaMyr
+	 OIHcRnRSdbVvTdnTRPHMAun66KmUIUoxhGjoLZXNJupV6XAHCqXVT/xEUciaGpmQWvi5e
+	 08JQ1L3qSDqCd/QZzY6+nueNO/WFnIi4IrSvVlGTwIf5YGo7v8gGMuJUKPxPQIpFBQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007434;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=km57+1xIVeUIAXqdwePzaEgVSyFn2x2BLD9IsJCtffE=;
-	b=oFalgkfrf6WhWfIDbJKhc/CHaRC7XBLIr6UCcq3Qn20i5tjZUIM1D04xKHgKqTlAVWFY
-	 GTMbqkEvlFF8ESbhxFFE6N4+NTtmqq114jBt88sb1zm+PgUpKEr1JaCIRYHY1I60NyaM0
-	 Nn96TVtk2voCfW6fhUEPwpORzdV+vhe9dWarkp2LZ7aImeNCSN2AVfr7Uu3oMQ+XZrOzu
-	 rDFuB8Uhp33mPfoT65VVtHuyKP4Rrl2mK5a9LRpVfxWCiSSzYQ25po0Dj0fkiFbcz4zz6
-	 8xwdIt6d73AB54c7+mZxa6foozPkqxHtTz9tQXcy95Tgg7nixWq3xYU6aVg8yDQXN0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007449;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=J8oM8jKKNqDcAmr24CBwyD6MXz3+C6vV3zs6cPU7N6Y=;
+	b=WrYtMqv7URGlSy/2xlSdjq5x7FTExly0oKfSXpWKvmKejTQ4S1ZVrtZ/21R+mVSdg2RQ
+	 Kga8NK5D+p+k1J5AsHdQ9LocZYlg8RxX+hctXh+CK3Nffk+UWSsA+XucRHxXYtKMQvcJd
+	 ijToZ10Ea9ASddp0LrnCLenanW7VBnhrOW5RTQJ6C6IxxbOtN6eBdkywyVkl3Dl/mhFNx
+	 ZEmuuELcA59o8EvQYUkhpveSC4dXFhq5Z3vqD9XPGsBD1CjxuT2AMom51Awe3QRvrKsNZ
+	 oc/G4e4OD4CRVbG/FWlCzc4L1khrAGr/TRF5S//YUaKyj/x+p6qNa9zesr7QDuwPI/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gxO7PU4I;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SBRoiVDe;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D4C606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:43:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04D4C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 105E9606A31A;
+	Fri, 11 Dec 2026 16:44:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 105E9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gxO7PU4I
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so8424725e9.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:43:53 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SBRoiVDe
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797007432; x=1797612232; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=km57+1xIVeUIAXqdwePzaEgVSyFn2x2BLD9IsJCtffE=;
-        b=gxO7PU4IYmV4FhPHNlXLs769OPl/3wFlgjO9tl5jixU1XNWkpDHCuoWKb5SqA6v8k0
-         xfmwsgaLmz1AE5RK6BNtEBGctRK+5kSgHRDEJ5Mv5SFtJsfn3W6AK0jtPx9ZApBphJ9Y
-         989CzoK7mhC8PdRkX7Ctvpjk+6b4f9SJdcYjhEvSP6LuFbhwoJTdST6QFThK2WlB4Vw2
-         lV2quLFWfhpNMALcObOdY2O7ZIOEW5xfVctDJWyAjC/0gmz/CGcEyOOeqsjAt/4mqZeM
-         6XmosIDgaY6Aj+1adZVWsAu6402fDNl4gwXUIM73WbjU7NEe9IgrC2apDOA6va8Ddk5I
-         DGsQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797007432; x=1797612232;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=km57+1xIVeUIAXqdwePzaEgVSyFn2x2BLD9IsJCtffE=;
-        b=H+0/+vojxOal8wIECY0aXsxYa5PwsgwC4fhfvmHx/tX25IxoU2H/c5H7osH2IrDCSA
-         tefS1e2lUKD1O1IzHSKOmWXmRQZPK2ePAeAi0usmAYSjEURYsXU7s3aJRNyTQ/N+HCU2
-         4H6SwGc0J2QDetpX02L4hUXcrcdba0Uo9e+2sLeRAVbStRc6D65ZAxmDSY/km3raAgo0
-         Sbx+IKwM27wMsVs47HIZvJqStLHRHPjEhT4YrEC/PXL3Hl8dVFrpKIBsO6EwrGN6qqcN
-         hrjXvHto9sUY0LVJgGR4VTZ7bXbpRRsVLNLjmu12xd1DtLD8iJ8j7y/s10DavPvFK2EY
-         RqIQ==
-X-Forwarded-Encrypted: i=1; AL+hErHceJZXJ3i540YnCqqd+yg1D+gczWAIygY2vW9XfbRMTCoE9P8NO1lfhMVdhyzVm/XvMqiakj8y+yuPb4M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8UlbzMWaSofRvYhBH7K5/0yErxK5vO9FivsaG3ui1Z5JgkxL1m
-	QUFtGntrWd+Y3erxKlqq02EXhIzw+jMEWIhzBzBIXArtKd5qI583bvr+
-X-Gm-Gg: AZFdTZdmrg6aqfIqsXMZqd8HkiNBZm2W8dMlxQb6PM26wHRXgCcGIjmvWBfjINAgNL+
-	C/+foC0KSXEhoqOtcmpGtqdml/iW8TeSlyIn55G1O7SOozDlkwc9szR/ck3xD85nZfiYl3m7IZR
-	kfeIVrj3nKec4uKH5BXIirj0DFLOo64QHtx5Z5vEe+uhAAPMsmBadAU4cqjkhMls4HrmWeJNyt3
-	yDD5lVM7nPiUcgwFDoiWIquMpaHrv+rdDMJGZ3JAPZ62NQha4OCmLVWxyx63RHfPXLKopbGdiNU
-	x1ZuMM9cXip3bcRWbTYE/T1uuiL1YrEfYkGYnguTb/x11AeUwY+LTbcjUSGCjlQOV0emiOrD+0o
-	7AbdpMdNEPlU2P9EABsq2GVbwm0/skWDMYDiF6eb8Ql0vNQXwK1mnBTw22PxfVTa1QWj+kEEN5T
-	nqpXT7mSeaxx4Q9HkgRbc3z1Asq3+K41s0XMT13t7ovvpmPDpcdAOafv+nuWxiwc2cZyVupqTra
-	82z8UlrykfRO3yE1JHwtNqpTp6+i2/mypVZsHw4/M9jlW3zw1To8QWVhMFxgmRujLyKrXgB8zNv
-	wa+FjkVoMHwq4azYvnapTgqcTf99efqLTOMllL1FuIPMFHVpehKel0umks2Iv19HAw==
-X-Received: by 2002:a05:600c:4f95:b0:4bc:78e:3a81 with SMTP id 5b1f17b1804b1-4bc2c80de06mr43559735e9.3.1797007432264;
-        Fri, 11 Dec 2026 08:43:52 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b1e65sm6738456f8f.17.2026.12.11.08.43.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:43:52 -0800 (PST)
-Date: Fri, 11 Dec 2026 16:43:50 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: "Chris Mason" <mason@kernel.org>
-Cc: "Christoph Hellwig" <hch@lst.de>, "Keith Busch" <kbusch@kernel.org>,
- "Sagi Grimberg" <sagi@grimberg.me>, "Jens Axboe" <axboe@kernel.dk>,
- linux-nvme@lists.infradead.org, "David Hildenbrand (Arm)"
- <david@kernel.org>, "Josef Bacik" <josef@bacik.io>, "Hannes Reinecke"
- <hare@kernel.org>, linux-kernel@vger.kernel.org, "David S . Miller"
- <davem@davemloft.net>, "Eric Dumazet" <edumazet@kernel.org>, "Jakub
- Kicinski" <kuba@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>, "Willem de
- Bruijn" <willemb@google.com>, netdev@vger.kernel.org
-Subject: Re: [PATCH 1/3] nvme-tcp: copy data if splicing it fails
-Message-ID: <20261211164350.26b2008b@pumpkin>
-In-Reply-To: <bb67cee6-3294-4556-82c1-fbba56794847@app.fastmail.com>
-References: <20261210192717.31744-1-mason@kernel.org>
-	<20261210192717.31744-2-mason@kernel.org>
-	<20261211064715.GC26950@lst.de>
-	<bb67cee6-3294-4556-82c1-fbba56794847@app.fastmail.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797007448; x=1828543448;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=J8oM8jKKNqDcAmr24CBwyD6MXz3+C6vV3zs6cPU7N6Y=;
+  b=SBRoiVDei1qmYlFbKHWfr7SOsgQCwm0p0m9QbFRpyV5GMpzSLroWwkRj
+   IVWTBoa/VqTbxwt8pmicWnd5ETAdZjzz+EOl1GzOi9U975zY0gjVYWD4g
+   QnQKDu6b+SAWF0l+ppy+yx29hvFsCgIdStUpUDXgKkAfojLuBXlAtjoK9
+   KsybWNp3fT1y+fT/ERC+XbdJcqnH2howm14hvWV+dyiVd0D7Zeew3Wxah
+   +ygnzroqPCnnEgjq87/BG9j3RZkLvepT+Q8721piNrDV3gwyiQAsZfQ2r
+   bx+zfn/+vlmr9Qlu9yA48c7iEw9dt7AuNQ9ccSnRM6S37Gjc8wpEWciY1
+   w==;
+X-CSE-ConnectionGUID: WnPaqsyYRhWN8jMdnE21vw==
+X-CSE-MsgGUID: mljQakTuSUGhjCzFgM6mcA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6037107"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="6037107"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:44:00 -0800
+X-CSE-ConnectionGUID: MIubiBW6QzaTyT0YaKzlKg==
+X-CSE-MsgGUID: NkfHDOZeRimOA5/MsMyECQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="17552078"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:43:57 -0800
+Date: Fri, 11 Dec 2026 18:43:53 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Akhilesh Patil <akhilesh.patil@linux.dev>
+Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
+	joshua.crofts1@gmail.com, siratul.islam@linux.dev,
+	maxwell@maxwelld.cc, u.kleine-koenig@baylibre.com,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
+	akhilesh@ee.iitb.ac.in
+Subject: Re: [PATCH v3 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
+ sensor
+Message-ID: <axwoSf5fnPYJHDlm@ashevche-desk.local>
+References: <cover.1796958811.git.akhilesh.patil@linux.dev>
+ <64775cd3c3b72d532c7029a840ecfbc652a6c162.1796958812.git.akhilesh.patil@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,58 +85,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <64775cd3c3b72d532c7029a840ecfbc652a6c162.1796958812.git.akhilesh.patil@linux.dev>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, 11 Dec 2026 10:00:13 -0500
-"Chris Mason" <mason@kernel.org> wrote:
+On Fri, Dec 11, 2026 at 04:13:19AM +0000, Akhilesh Patil wrote:
+> Add driver for Aosong ASAIR ACD10 carbon dioxide sensor.
+> Use serdev interface to communicate with sensor over UART.
+> Implement read co2, get software revision, get instrument number
+> commands.
 
-> On Fri, Dec 11, 2026, at 1:47 AM, Christoph Hellwig wrote:
-> > On Thu, Dec 10, 2026 at 02:43:02PM -0500, Chris Mason wrote:  
-> >> nvme-tcp corrupts data on disk when writing a page that has reached the
-> >> folio refcount limit.
-> >> 
-> >> TCP refuses to splice such a page, so nvme-tcp sends the PDU header but
-> >> not the data:
-> >> 
-> >>     nvme_tcp_try_send()
-> >>       nvme_tcp_try_send_cmd_pdu()   /* sends the header */
-> >>       nvme_tcp_try_send_data()
-> >>         tcp_sendmsg()
-> >>           skb_splice_from_iter()    /* -EFAULT */
-> >>       nvme_tcp_fail_request()
-> >>   
-> >  
-> >>  		bvec_set_page(&bvec, page, len, offset);
-> >>  		iov_iter_bvec(&msg.msg_iter, ITER_SOURCE, &bvec, 1, len);
-> >>  		ret = sock_sendmsg(queue->sock, &msg);
-> >> +		if (unlikely(ret == -EFAULT && !copy)) {
-> >> +			/* TCP can't take a page reference, so copy the data */
-> >> +			copy = true;
-> >> +			continue;  
-> >
-> > Meh.  We really need to fix this shit in the networking core.
-> >
-> > The callers literatelly do not give a f**k if the underlying code does
-> > zero copy or not.  We just need a notification through say
-> > kiocb->ki_complete when it's done.  This whole mess of networking core
-> > randomly refusing operations for no good reason just creates masses of
-> > boilerplate code and bugs in the callers.
-> >
-> > I guess until we get this sorted we'll have to live with a fix like
-> > yours, but this really sucks and probably shows up in tons of other
-> > callers as well.  
-> 
-> I'll do a search for similar problems and see if I can mock up a networking
-> side fix.
+...
 
-I remember some other c**p being replicated from TCP that strongly tied the
-callback for an skb being freed with zerocopy.
-The latter requires the former, but isn't the only plausible reason.
+> +config ACD10
+> +	tristate "Aosong ACD10 CO2 gas sensor"
 
-David
+Make this text to be the same with top comment in the driver and MODULE_DESCRIPTION().
 
-> 
-> -chris
-> 
+> +	depends on SERIAL_DEV_BUS
+> +	help
+> +	  Say Y here to build Aosong ASAIR ACD10 CO2 (carbon dioxide)
+> +	  sensor driver.
+> +
+> +	  To compile this ACD10 driver as a loadable kernel module,
+> +	  choose M here: the module will be called acd10
+
+...
+
+> +#include <linux/array_size.h>
+> +#include <linux/bits.h>
+> +#include <linux/cleanup.h>
+> +#include <linux/completion.h>
+> +#include <linux/dev_printk.h>
+> +#include <linux/errno.h>
+
+> +#include <linux/iio/iio.h>
+> +#include <linux/iio/sysfs.h>
+
+> +#include <linux/iio/types.h>
+
+No need, iio.h guarantees that.
+
+
+> +#include <linux/jiffies.h>
+> +#include <linux/module.h>
+> +#include <linux/mutex.h>
+> +#include <linux/regulator/consumer.h>
+> +#include <linux/serdev.h>
+> +#include <linux/string.h>
+> +#include <linux/sysfs.h>
+> +#include <linux/types.h>
+> +#include <linux/unaligned.h>
+
+...
+
+> +static int acd10_get_instrument_num(struct iio_dev *indio_dev)
+> +{
+> +	struct acd10_state *drv_state = iio_priv(indio_dev);
+> +	struct device *dev = &indio_dev->dev;
+> +	int ret;
+> +
+> +	guard(mutex)(&drv_state->lock);
+> +
+> +	ret = acd10_serdev_transfer(drv_state, ACD10_CMD_READ_INS_NUM);
+> +	if (ret)
+> +		return ret;
+
+> +	memcpy(drv_state->inst_num, &drv_state->buf[ACD10_FRAME_DATA_START_IDX], 10);
+> +	drv_state->inst_num[10] = '\0';
+> +
+> +	dev_dbg(dev, "Instrument number: %s\n", drv_state->inst_num);
+
+As Jonathan already pointed out, use %.10s.
+
+> +	return 0;
+> +}
+
+...
+
+> +static size_t acd10_receive_buf(struct serdev_device *serdev,
+> +				const u8 *data, size_t len)
+> +{
+> +	struct iio_dev *indio_dev = serdev_device_get_drvdata(serdev);
+> +	struct acd10_state *drv_state = iio_priv(indio_dev);
+
+You may make this shorter by calling it simply acd10.
+
+> +	size_t consume = len;
+
+Don't assign variables here that may be altered later on.
+
+> +	int i = 0;
+
+Why signed? Also it can be gotten rid of.
+
+> +	while (drv_state->rx_expected_len && consume > 0 &&
+> +	       drv_state->buf_idx < sizeof(drv_state->buf)) {
+> +		drv_state->buf[drv_state->buf_idx++] = data[i++];
+> +		consume -= 1;
+> +		drv_state->rx_expected_len -= 1;
+> +	}
+
+	consume = min3(len, acd10->rx_expected_len, sizeof(acd10->buf) - acd10->buf_idx);
+	for (unsigned int i = 0; i < consume; i++)
+		acd10->buf[acd10->buf_idx++] = data[i];
+
+	acd10->rx_expected_len -= consume;
+
+> +	if (drv_state->rx_expected_len == 0) {
+> +		drv_state->buf_idx = 0;
+> +		complete(&drv_state->buf_ready);
+> +	}
+> +
+> +	return len;
+> +}
+
+...
+
+> +	init_completion(&drv_state->buf_ready);
+
++ blank line.
+
+> +	ret = devm_mutex_init(dev, &drv_state->lock);
+> +	if (ret)
+> +		return ret;
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
 
