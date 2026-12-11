@@ -1,58 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796989452;
-	b=Gj9SK92pRZiFXx7rpPivyo6T5Jqyr/6GtK/cEvb66mSyvo6Q3p6uDiiE5a3O+iOTZ1Ux
-	 r+ZTJ7P4gEEOZabQFe+cC9XYDeJXNgQcU5gyu3ZjiTVZ1LdgIzt+GzTSgL9OAVb63KHbi
-	 rA/ldjYZT3VEc7q6uSw5qwwCKESqnEjYz8b96wMW1Rc67AWZC7KWR9pRU10nKJN6vNV69
-	 9zbkVn7dLXLPAztHyr4k1nEeJRMnWxh7ExXCVOwXhie2XkS4/sRHEXzb9aJkpKa7ISywH
-	 s9JLFMFY/ehdEGeDH3itXtU4k4ORxaOs8gWdh+lGTnpLumtEAC6r6zsHmkbGFU+Mhrg==
+	t=1796989460;
+	b=mRxQFKq6EC9nBhuXKYSieoB+d/o5pxwg65kxcrd9Qr+5Tl3HpI6gDMBJ2Fw4I7yMJNTN
+	 iouumNw0p1sEow2fob9WPiRMVHNtCVzEbS9tFZsyHo4fKv80Xp1f/hOnlpyQ3L0sPdn1y
+	 3NAeGbdkfQoaJemC7ym9hHaiZTNyZR8RbK9+9umrszMpD0dQGD65afd1WZxpqNmvIebys
+	 GaoApKqLcSFYkoA1pH38E3xa/kUiJcsAmPs3kuO4DbApZl0aTRPqSAgO+xegJTVuqO5zp
+	 WNc55KSnf6rm07vyK1ofrGNIzgkWtUQgVYiuZ8EDtcl7tveEYmBhWFhhuEKC6rxGxMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989452;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=py8+T4RrDppjKOU24Ab4tYfLLKNfLr4jDqqyrPDrIZI=;
-	b=hhfyEbXmrNmV4ogWblezL6BGD6e9tQZhQTG+CHSukqyckGREQ2DprxLIEn061gg0C3xc
-	 x2j3fHieVF5OHw9L5JoiWXWg9XW5gEygQcBQTS9l/D4UClZpabSSjrP7b4q1SdqI27M5W
-	 9unXBbhiA00s3w8Hb27Y1H2GhTrVueubk6To9ilQHxldq9hNJH7bf1BscIxJNCrdNFl2q
-	 uN+NmKAuslQhDqd74kEzlQRorJ/S5xss/WJTlrwL/E4bp458acR4ieEZU+uovDLpHKY4p
-	 UyrFRyMx3YurbmeXPgi5brrJYpU3Nk6EgETizB0+c06oM2HaBcdfFNglKugHfiQWz/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989460;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MEmUZ15bndFxktT1DRp/CGFifDT6JN9RGs/91UboRLg=;
+	b=jL9Gkdooe7jyyaikA7639CyRUzIaABkGfZWEGVAw5UWkJnUh+vk4wwbAgkxQYzFf9ZxE
+	 GV+TMBwD/vafQBqnbHC3AmsYmWgPaA6vg2PBCtNSk10nhvAhNmOJWYqIT5yqERid8I74+
+	 2he7Q0R1+lwFlOUztL7HL6xS7D5wlyGLvzMFm/6pGZwuYhxK3fhZouhDBqTWE0woYYzMM
+	 GjKBZ+Q+gYjeQlx9+LRg/j7OCTVAgPzTJRA1uy2VXrU/ZHU1SeXegQNAuSEuiBNrsWxav
+	 XUq2rKIcxMvKEXFTHkD0CouDTngvuY2IEIVw+FjXPcBswzaXxhH5L31kFO96oCzHNtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XZ9huxtO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KjWlpe2N;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 085F4606A31A;
-	Fri, 11 Dec 2026 11:44:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71477606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:44:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71477606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XZ9huxtO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70B591F0092B;
-	Fri, 11 Dec 2026 11:44:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796989451;
-	bh=py8+T4RrDppjKOU24Ab4tYfLLKNfLr4jDqqyrPDrIZI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XZ9huxtOVn2KheC6n19PwbQttoRj0PlQrEVA+u4EonWGhPBEcZHR16P05DKmU6CUA
-	 uIf2Od462dlmkOlzkUtRo1PnqKKE8QxRAknOTRKo29nzjG/pfdBuCwtjNLJtBLxSuy
-	 SQc+fgmhk524warlRmOKjukRMs75/XGpnkjjQ4qKpQ3MNOk+tULH34FaY22kZizdHe
-	 epW/kGv36scnWuv2/ra0xTMbwPB65pB8hXII9ZrATMwxTq97inMctOY1VQ7i/lOBOJ
-	 fqqcbVfGayyGPpt0tubiE3iT9u3GTub1+MoxogD+mKRMMCPRf1sIUSfchBBtuQifQb
-	 hzo9BMTbEQIbg==
-Message-ID: <sashiko-outbox-263293@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v3] mm/filemap: wait for the xarray lock instead of
- spinning on a frozen folio on PREEMPT_RT
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hui Dong" <donghui@xiaomi.com>, "Matthew Wilcox" <willy@infradead.org>, "Sebastian
- Andrzej Siewior" <bigeasy@linutronix.de>, linux-rt-devel@lists.linux.dev
-Cc: linux-mm@kvack.org, "Andrew Morton" <akpm@linux-foundation.org>, tianxiaobin@xiaomi.com, xiaoyaoli@xiaomi.com, ningzuobin@xiaomi.com, ningbo1@xiaomi.com, linux-kernel@vger.kernel.org
-In-Reply-To: <20261210114352.2936-1-donghui@xiaomi.com>
-References: <20261208101743.Wu0lGvK9@linutronix.de>
- <20261210114352.2936-1-donghui@xiaomi.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KjWlpe2N
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so8148005e9.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:44:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796989459; x=1797594259; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MEmUZ15bndFxktT1DRp/CGFifDT6JN9RGs/91UboRLg=;
+        b=KjWlpe2N5+ww7rlWYFWHZJtAiTqgWL7l2YmhOlMyrS1KKlKq9xs0NK1ufX7LPukVjG
+         EeJvG5sGV7+Rg8LOKIlDCziOrPEj7HlC4M0RFgwUelsxzuOYtWvXiUgFeTCwkRM4Euj8
+         m5+qO80ot5zr+55j8MnlDH+iHz3fjyE0Lp+YO7KPCj5Lj0RuKXa+WLVX/x4tE10KcABi
+         M0Ng/t0CAp9f2EC3YQu0H0mDegeMUwlMizV2IXELgX0FhDzuh+VHz3Ea000gacS+L/IF
+         AUdDFx0GBCILdqFOI24ZShicsWYPTfk4qtSPSKmO7V2iunupjIQ3NZFvq4QyOm3K9zi7
+         w23Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796989459; x=1797594259;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MEmUZ15bndFxktT1DRp/CGFifDT6JN9RGs/91UboRLg=;
+        b=Vqr9k28jfgoiJS4ZzBeQqesLzOH1iZV+LVukY5Pc/QXvQ/VtkQVoEQVdm8hxiJ9cbJ
+         gh2uqbjL8G5QX7rPg7jPtMbqswPHx9IPS0zOcVEQoCvT8eTjtPQ+DVPIso7JvKlb6KPR
+         48aA/ERQmgzp906Ynr3L/ybADO+J82OvJfYEwTfiynUoauUnFjrAMI2hQYQoDoZJWKuF
+         60YPnTB43GTV1ELLBolXoVHzLniJX7q4+JM2tPQU88RERI/5A9IKT9cSVF0Hw9AlHBaU
+         3WwgnPpCiF7X1K0bSc+dkL+ZerLoD82EUaLf/iR0s7UlShmlAKiQXSsM/561DEI99tTI
+         o+Ow==
+X-Forwarded-Encrypted: i=1; AL+hErEGUfUE3YnMN6YBjIuhqgaCRl7LN4ALA2BXN0jKqEBNmC4T9O7ls67tXDSj1yIRw9iC8bOsZ+cPsLsfznw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+G2vP02qwuR+LLLp9b242a4oIKdAkmR5viPkdksmp7BfLDaXIV
+	KLPSFLwZ4Ql74QGrM1MF5L9jbPcaucFw3ZSsHy6vUeq938CKWG1i6HYIcifdyAoLweQ=
+X-Gm-Gg: AZFdTZfbVAaEfUdlJSO29hWZmnkHsDSQWKOlRE9Uo/QLsakHC+XRTEVUfB+4bWO4GOx
+	LVYClamFJc9GxWY2GtHGA5J5L1R3WkBqVEY7fkBQYxFgiXJHO3a9avGWi7bg9UkHjNCRt5M2uqY
+	/AXLtxYwdFYH0tXxqqRuCRkD2OmZgw0zNk/GyL9e9doOk/fXKKZDhOPNRNgGM/SNzt1knnB0bdF
+	5H0WsWkcM1jeaXiJ6wwmt7LzOsVNTbnwHh+QrTA4oyBFWYDA64p7i54HGCmBVhhS0CVZEaw8du1
+	4Bz0GojCkjBIUpgo3LivuX/piIHBsYN2GKYJdueUkLROPQm6hqLM9dS3BWVu6l86GWww1CSYQNQ
+	sYElLjdDEDLwYCJ/Zgsgsasxt3fzLK0nyzfqBHP/MLBY7wckNd2rGNfxSvzsQCdU+cznkcg14Hc
+	cG9djDGuqp9i/T61iATRse7giFm1GMfJuuBfovFE8c4AZKzcKiS5ReoltCwolnzey1Z4WPF3Z/F
+	KuP4kYb5KXh7Wwbk0kCVebRlOcc3LSboIymBVwPGiTiD7HREmegFBDNITrjqETObBhWBDxWSpSP
+	udaAh5TmK4E/9Tt/+olG4Pw+0LLlWUTvofXSYVQ=
+X-Received: by 2002:a05:600c:c0c9:b0:4bb:a60e:a316 with SMTP id 5b1f17b1804b1-4bc27a20122mr36262265e9.12.1796989458794;
+        Fri, 11 Dec 2026 03:44:18 -0800 (PST)
+Received: from [10.11.12.111] ([79.115.63.240])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27bf1a3asm41071955e9.1.2026.12.11.03.44.17
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 03:44:18 -0800 (PST)
+Message-ID: <67456838-60e7-4789-877c-fde9e922c621@linaro.org>
+Date: Fri, 11 Dec 2026 13:44:16 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,126 +92,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 11:44:11 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 3/4] dt-bindings: mailbox: Add Google Laguna MailBox
+ Array
+To: Douglas Anderson <dianders@chromium.org>,
+ Jassi Brar <jassisinghbrar@gmail.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+ Joonwon Kang <joonwonkang@google.com>,
+ =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
+ Subhash Jadavani <sjadavani@google.com>, Lucas Wei <lucaswei@google.com>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ Brian Norris <briannorris@chromium.org>,
+ Peter Griffin <peter.griffin@linaro.org>, Conor Dooley
+ <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-samsung-soc@vger.kernel.org
+References: <20261211025619.3129204-1-dianders@chromium.org>
+ <20261210185604.v4.3.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid>
+Content-Language: en-US
+From: Tudor Ambarus <tudor.ambarus@linaro.org>
+In-Reply-To: <20261210185604.v4.3.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] mm: filemap_get_entry() can sleep or deadlock in atomic BPF
-  callers
-- [Medium] mm: filemap might_lock() triggers lockdep IRQ-state splat on
-  non-RT
-- [Low] mm: find_get_entry() calls might_lock() per entry inside
-  rcu_read_lock()
---
 
-commit 4cf36aaf2425509c76dba7a425cf41fb6c097e46
-Author: Hui Dong <donghui@xiaomi.com>
+Thanks for addressing all the v3 comments!
 
-mm/filemap: wait for the xarray lock instead of spinning on a frozen folio =
-on PREEMPT_RT
+On 12/11/26 4:56 AM, Douglas Anderson wrote:
 
-This commit adds a helper that acquires and releases the mapping's xarray
-lock on PREEMPT_RT when folio_try_get() fails in page cache lookup loops,
-and annotates the four lookup paths with might_lock(&xas.xa->xa_lock).
+cut
 
-> diff --git a/mm/filemap.c b/mm/filemap.c
-> index 5895c9a7bd4ca..9d15f8dec257f 100644
-> --- a/mm/filemap.c
-> +++ b/mm/filemap.c
-> @@ -1913,6 +1913,28 @@ EXPORT_SYMBOL(page_cache_prev_miss);
+> +  Conventions will be supported with a small number of properties specified
+> +  for each mailbox.
 
-[ ... ]
+Nit: a short mapping from the conventions to the properties would help
+DT writers, e.g.:
+  1 (RX):            google,rx-payload-words = <N>
+  2 (TX):            no property
+  3 (half-duplex):   google,rx-payload-words = <N>
+  4 (queued RX):     google,rx-queue-payload-words = <N>
+  5 (queued TX):     google,tx-queue-payload-words = <N>
 
-> +static inline void filemap_lock_xa_lock(struct xa_state *xas)
-> +{
-> +	if (IS_ENABLED(CONFIG_PREEMPT_RT)) {
-> +		xas_lock_irq(xas);
-> +		xas_unlock_irq(xas);
-> +	}
-> +}
 
-[Severity: High]
-Can filemap_get_entry() sleep in atomic context or self-deadlock when called
-from in-tree non-sleepable BPF paths?
+cut
 
-In-tree BPF programs can reach filemap_get_entry() from NMI, hardirq,
-preempt-disabled, raw_spinlock, or xa_lock-held contexts through
-freader_get_folio() -> filemap_get_folio() (used by non-sleepable
-bpf_dynptr_from_file() readers and BPF stackmap build_id_parse_nofault()).
-On PREEMPT_RT, hitting a frozen folio from a preempt-disabled or
-raw_spinlock context will try to sleep on the rt_mutex-backed
-xas_lock_irq(), and a probe firing while mapping->i_pages.xa_lock is
-already held will self-deadlock:
+> +    properties:
+> +      reg:
+> +        items:
+> +          - items:
+> +              - multipleOf: 0x1000
+> +                description:
+> +                  0x1000-byte aligned offset of this mailbox's client register
+> +                  window within the region mapped by `ranges`, matching the
+> +                  mailbox's index in the array.
+> +              - description:
+> +                  Size of this mailbox's client register window.
 
-__remove_mapping()
-  xa_lock_irq(&mapping->i_pages)
-  folio_ref_freeze(folio, ...)
-  __filemap_remove_folio()
-    trace_mm_filemap_delete_from_page_cache(folio)
-      <BPF tracepoint>
-        bpf_file_fetch_bytes() -> ... -> filemap_get_entry()
-          folio_try_get(folio)          /* fails: folio is frozen */
-          filemap_lock_xa_lock(&xas)
-            xas_lock_irq(&xas)          <-- self-deadlock
+Nit: since the windows are 0x1000 apart, "maximum: 0x1000" here would
+catch an oversized window in the schema rather than at probe time.
 
-Even without hitting a frozen folio, the unconditional
-might_lock(&xas.xa->xa_lock) in filemap_get_entry() triggers lockdep NMI,
-invalid wait context, and recursive-locking splats on both RT and non-RT
-kernels with CONFIG_PROVE_LOCKING.
-
-[ ... ]
-
-> @@ -1930,6 +1952,7 @@ void *filemap_get_entry(struct address_space *mappi=
-ng, pgoff_t index)
->  	XA_STATE(xas, &mapping->i_pages, index);
->  	struct folio *folio;
-> =20
-> +	might_lock(&xas.xa->xa_lock);
->  	rcu_read_lock();
-
-[Severity: Medium]
-Will calling might_lock(&xas.xa->xa_lock) with interrupts enabled trigger a
-lockdep inconsistent lock state splat on non-PREEMPT_RT kernels?
-
-On non-PREEMPT_RT kernels with CONFIG_PROVE_LOCKING, mapping->i_pages.xa_lo=
-ck
-is acquired from hardirq/softirq bio completion in __folio_end_writeback().
-Because might_lock() calls lock_acquire() with sync =3D 0 while local hardi=
-rqs
-and softirqs are enabled, mark_usage() marks the lock class as used with
-interrupts enabled, which conflicts with its IRQ-context use and disables
-lockdep (or panics with panic_on_warn=3D1) as soon as both a page cache loo=
-kup
-and a writeback completion occur.  The same applies to the other three
-might_lock() sites in find_get_entry(), filemap_get_folios_contig(), and
-filemap_get_read_batch().
-
-Using lock_map_sync() (which sets sync =3D 1 so mark_usage() skips the
-IRQ-enabled state check while still validating lock ordering) or gating the
-annotation appropriately would avoid this.
-
-[ ... ]
-
-> @@ -2109,6 +2134,7 @@ static inline struct folio *find_get_entry(struct x=
-a_state *xas, pgoff_t max,
->  {
->  	struct folio *folio;
-> =20
-> +	might_lock(&xas->xa->xa_lock);
->  retry:
-
-[Severity: Low]
-Should this lockdep annotation be hoisted out of find_get_entry() to its
-callers ahead of rcu_read_lock()?
-
-All five callers (find_get_entries(), find_lock_entries(),
-filemap_get_folios_tag(), filemap_get_folios_dirty(), and
-mapping_seek_hole_data()) call find_get_entry() in a loop inside
-rcu_read_lock().  Unlike the other three lookup helpers, placing the
-annotation here runs a full lock_acquire()/lock_release() check on every
-entry visited during gang lookups and file scans when CONFIG_PROVE_LOCKING
-is enabled.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210114352.2936=
--1-donghui@xiaomi.com?part=3D1
+Reviewed-by: Tudor Ambarus <tudor.ambarus@linaro.org>
