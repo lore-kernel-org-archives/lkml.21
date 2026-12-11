@@ -1,108 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797004023;
-	b=ZfmE6572oQV6UYeasnKVp5jClpmgH4yNXGZxLmah2+Gf4/0AUpg+482KHYw1nPMQn7cK
-	 At3nxYLGoAJMpBMfZGt83kTLnTfNt938IyoJi8kh1PqgdXiuZ2pNEkZQ5ZCTuc1IrJCJD
-	 PB56QDMScpUc2BWa8bJbWgc6FGFT23A0B3GaZTh0bp79aAI0MGjRmVjlX9JCVyTt5oSDK
-	 9hoFJskRH+tJ7AhUaB/jTBVjWWg4BpU8p8C1b5I0JwGGW2cq6ktRBqhIHjEBBk96CuXmn
-	 M7+idADJsw7RaELyc/0seyPFTMm6d1YeNGq3RwWxDovvSGYNc2sfsoDfDf62YLFSv6w==
+	t=1797004025;
+	b=OXtqGvf0gVXpYz32E5ytrCd2k1AcHh5BkX68SXWmWY32zV9unV4WMdDCUjC31B5ienSq
+	 M31O/nW0rcBpi3VG1yw/WgvP+p+wR8tghRJn3BrS1+a+WPoN1YudmEX5QILB1HcR3ZUzI
+	 RWDwCG2Nl9U04/OPWTVRTvJMa7t+6yE5lx3YUw/WJbD0eKyMuYHxvKgSuz+syf+UNvr3V
+	 zxnUuyjiYzfZhjmlIWkpyGiamJFGH2NCZSiJYxr32uqZmpjweV2rdVmQgzGoNu7OmQc0W
+	 iD169Y0Qr/UxZgqiRghGgnwaDq9QjQMCFpiVbBpbPV9v1+iDOhIbF9fPmYBcvkLw73w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797004023;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=gf+oIwinviKgq5SFrzs7h7XtL1uzEd8AIUl8r2qNcy4=;
-	b=p8EYSMZilkr7hdbDtijNA4PxVn/tgMQEUtEgYrOkg25Z82usaBM0GXiVNAmBKn+9e/KH
-	 NyuPNBiBUtTydyWhp/OiJE27XPstRmXkXbQLVsn3ENmPKAqQnuAE78d1NIUINCoXAVR/U
-	 ulg+DTLHhQlGR9XV4hJoj7pBRmPavZWg8oEoPvqlcHQ6EwkvRK3GXFmNry4BBiahA+fDM
-	 xm/2Y9B655R3214+2fD3uP8QCUz8OSrjUaM/k0AZkO0TWVc6M30d3H5UxUseSTQD0nNq0
-	 GWaHRSuvS1Y6uCb7UXWJTIb/gzMg0Jf1FBgcInOUNmTYSeLfIq3+SKNfw9nLlBWQcxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797004025;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=VZvWAvois8CBUgIVcamX2ZHNA+v2R02waCBAlFNS8Mg=;
+	b=LrzSmML2WGvcIHXNoKTOgAFo6cTAfkMPgJfRRON/X/PGtQvnSTCsNFaks/rfpx0K2lBs
+	 yy8NDiQ4tzYTRMrR7TdPwdnQOk+Hkqru0eB3ijauM3T7VhoEzPbSdu0YwcyKaNwQd38lm
+	 uiD0k4oKDlaa3QVVxnhITCr1nelbc7BGIbbuPYBP4V3Akg25TLxHq83EH68OGhCOCtEG0
+	 LFjf3cNT2uLcpofUC7WnOMERlD6G82pdrDlmrw9qkZR586nYkXP79VYD1IpzpIiJtnEVc
+	 wZv66Jws1xPg9No0eeY0PDy4uZwl5pcILKklF/xwdPS6wjTgsi+9E7yKQ5dvNPvL4Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DTOHukXH;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nq+FN4kQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFCF3606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:47:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFCF3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EF22606A68C
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:47:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DTOHukXH
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-3875618ad88so72162eec.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:47:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797004022; x=1797608822; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gf+oIwinviKgq5SFrzs7h7XtL1uzEd8AIUl8r2qNcy4=;
-        b=DTOHukXHwim9j6zGwbPFdarAGah25UcxypYoNXO+pIa9eV3hwVRYYP5FLPqfY89yWX
-         XGtv9Xv98muUnclCxLk5jHMPkWBGT1li8trOoXagB5U1Ua1JTsBUDVxWIyo5nh0AAN/4
-         A64OhtSIYRX7vPaCPbGKAxURQJepAhcjb3C3uA1SnYJI19kBJBD7iC/GKOEhd2VF+MxW
-         zk/CgI08n+pfEMWp5GcC729awBL3Ho6iBHos5H5B8cgFrE3s6KjkdrBHNpPxD7eL8g0F
-         Xyl+Fn7KV7kJmWmvm95ku8LOc4GLlbzJmMlGbXQrILUiuuTPRYZl8ItwH71dHIJMPj9v
-         G5sQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797004022; x=1797608822;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gf+oIwinviKgq5SFrzs7h7XtL1uzEd8AIUl8r2qNcy4=;
-        b=F8ELRCjKzEr7k3RGfrzv+0NQ08HNi8wReQQG4ER+u6yVZz90t7CYxoPky5Ru1M7ugq
-         bFmxU4eg4eNpAKmqgED8vLnxxkfDlL1+AjkfMV0TIJ+MYtJU/ryF4/J22VvwuTPL5YvH
-         5B+f1DPMINtf9VXj7loClEmVaaqVi85GArOPX6+IMaX+qVuQdI3YsLNdLTlYx/l1rkeT
-         P7QSgG9LGjuSdrGA/6LCVMqwLfV9RtMnLv8IPtyiUa6+iG6Dz/y8d8PQzkIsVlv/r4fz
-         mMo2gO9+loly4K0RnXg1QdrkOR6glEY8TcXXf4xZEQeCPy5NjAopdQvLY76ZqXWfxDtT
-         G3fQ==
-X-Forwarded-Encrypted: i=1; AL+hErFEHMrYy8P/HF3patii7N5UU88up5V0tsemYEIrlTK+WMrDiqtEwNafU1wA0RA3PmMKJq2y1JNHIPkprks=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+TFeZWGOsa8bU3uU3AHpnGXDj57BdkXs8OnaAxVLXDcJhFPrtB
-	JBFN+4x+wI6mHhPdPdDEhNRn9dCGeXio1FyC9D9Iio7j5MdpefNmWnId
-X-Gm-Gg: AZFdTZfXnz2OdpFX97KW4ywnCmPzrmdfy5D3aV0Kz6iCdypTZInVJPUrLyqPTuEktHM
-	tvUNGenBzyUafGJKTkC83e1hATt+zDYBUS4lBSBRc0QF32QefbJlQJUZyx+rXNgGHmre2z7QfsK
-	7WNv8WVeCOGRTL855xvi+CWAibXBFu0RCCfif4W0MYh+uyI4tJBUfJ3m6vqo9Y78tMX3lAPyTqx
-	gYy6YZ7zL3tKJ9H2mohZ+x1jq4fE0a/lp1UA0nLmiQHqB84Xh8dRB8NTcz0+5s/xzrPHcdlvRgS
-	79n9rS5epmO8cAphNUtoahFn1pw1sm/HaxRHREU4QRh1bhok+cvXHNUtur7jViealVM2YnMUYju
-	D6w5SeoWssCJdG2vSx95syXgpcyUoJghrEM+c0khnh8bRr00v2LDHzMIxHJH2ajjwzOofNTYk8t
-	fVlFiaEJnQkE4U/hvJucTl6q9u4+Wosraxp2fY+r2Rc6YR1eHoVouL8ceNbLXhk7YVXvN4lku1U
-	7gNEvruRRykHgW2VHS2dNk06j6OiHCBR6YQyjbYeMuA1PSBbRBSe4UC2B/glpbsUzoojlgpFEe8
-	hZXgf0chraW8NvAIx7KI34YeMMWAsRJy+Snvm7ogW6MhhYVt/hdPQbNd3gGYo6JcxIzE3IwTzgp
-	TFz5xnSrGzaLx0cGLh/jxzBmu
-X-Received: by 2002:a05:701a:cc1a:10b0:1b6:1c8e:b092 with SMTP id a92af1059eb24-1b61c8eb24amr1224475c88.1.1797004021868;
-        Fri, 11 Dec 2026 07:47:01 -0800 (PST)
-Received: from DESKTOP-CJ1L666.localdomain ([211.198.99.62])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618941205sm7128196c88.1.2026.12.11.07.46.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 07:47:01 -0800 (PST)
-From: Jiwoo Kim <arpe1618@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>
-Cc: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Anna Maniscalco <anna.maniscalco2000@gmail.com>,
-	Julius Bairaktaris <julius@bairaktaris.de>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v6 1/4] drm/msm: Mark the VM unusable on VM_BIND unmap errors
-Date: Sat, 12 Dec 2026 00:46:46 +0900
-Message-ID: <20261211154649.1780-2-arpe1618@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211154649.1780-1-arpe1618@gmail.com>
-References: <20261211154649.1780-1-arpe1618@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nq+FN4kQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D864E1F01569;
+	Fri, 11 Dec 2026 15:46:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797004025;
+	bh=VZvWAvois8CBUgIVcamX2ZHNA+v2R02waCBAlFNS8Mg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Nq+FN4kQrKeIiyZZaQ+rwlEZ8lS5i3wZRhmw2NFlz4+AgzNSb7LNfPaZciTbumo7h
+	 l5zwmAdcP73J/g1Q1OpWLuRI+8Vt463rBVnNDpnbAx/i8MLz9aiq6vxS30qQvdDMcu
+	 etumsi1XqhymLhkj5GR0Pnt29KsX6Ly6dSdQTiLCIa6uGGHpKCun1CQh7xADFKVfp/
+	 PfrFLW0kAYJH1UK8X8DujK50i/dql/QbuI9Dh0HjLlAXL5+qwsA9+gORmoOrsdBT1a
+	 s7sLvvqq5sWu3qa/RNtuRix43WRXI3Y0cNbcHVlII9Uit68/H/UIzvvE7mrcvE3HPt
+	 yRIlkqeHb3yTQ==
+Date: Fri, 11 Dec 2026 15:46:55 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	"David Hildenbrand (Arm)" <david@kernel.org>, "Liam R. Howlett (Google)" <liam@infradead.org>, 
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	Jani Nikula <jani.nikula@linux.intel.com>, Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
+	Rodrigo Vivi <rodrigo.vivi@intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>, 
+	intel-gfx@lists.freedesktop.org, Juergen Gross <jgross@suse.com>, 
+	Stefano Stabellini <sstabellini@kernel.org>, xen-devel@lists.xenproject.org, 
+	Peter Zijlstra <peterz@infradead.org>, Christoph Hellwig <hch@lst.de>, kernel-team@meta.com
+Subject: Re: [PATCH] mm/memory: don't let apply_to_page_range() get any more
+ users
+Message-ID: <axwa6R82B4-xK9wZ@gremlin>
+References: <c15ffec55f0d3bdcfd88230407bf82a605b31834.1796963858.git.chris@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,175 +64,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c15ffec55f0d3bdcfd88230407bf82a605b31834.1796963858.git.chris@chrisdown.name>
 
-msm_ioctl_vm_bind() updates the VMAs of the VM right away, and queues
-the matching pgtable updates on the job, but the VM_BIND jobs of
-different queues are not ordered against each other. If userspace does
-not order them, a job can unmap a range before the job of another queue
-that maps it has run. If nothing is mapped in the range at that point,
-the unmap finds nothing mapped, and the map that runs after it leaves
-pages mapped that no VMA tracks and that nothing keeps alive.
+On Thu, Dec 10, 2026 at 11:38:10PM -0500, Chris Down wrote:
+> apply_to_page_range() lets a driver write user PTEs directly without any
+> of the checks which vmf_insert_pfn() and friends do. Drivers should
+> absolutely not be (ab)using it.
+>
+> Unexporting it needs longer term discussion about what to do with i915,
+> gntdev, and privcmd, but for now let's make sure the tumour cannot grow
+> any further in the interim.
+>
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 
-msm_iommu already returns an error when part of the range to unmap is
-not mapped, but vm_unmap_op() ignores it. Return the error, and handle
-it in msm_vma_job_run() like a failed map: skip the remaining maps of
-the job and mark the VM unusable, after which SUBMIT and VM_BIND fail
-with -EPIPE. Check and set vm->unusable under mmu_lock, which
-serializes the pgtable updates of the VM, so that the maps of every job
-that runs later are skipped, including a map that was queued before
-the unmap but runs after it. msm_gem_vm_unusable() is also called
-outside of the jobs, so set it under mmu_lock there as well.
+Nice, thanks!
 
-This does not catch an unmap that runs while the range still holds the
-pages of an older mapping, e.g. one whose own unmap is queued on a
-third queue: that unmap succeeds, and so does the map that runs after
-it.
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-The patch and its changelog were drafted with an AI coding assistant.
-The issue has not been reproduced, and the change has only been
-compile-tested.
+> ---
+>  mm/memory.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/mm/memory.c b/mm/memory.c
+> index 7a0ed3a9ed2d..9abcc4e3a06a 100644
+> --- a/mm/memory.c
+> +++ b/mm/memory.c
+> @@ -3740,7 +3740,7 @@ int apply_to_page_range(struct mm_struct *mm, unsigned long addr,
+>  {
+>  	return __apply_to_page_range(mm, addr, size, fn, data, true);
+>  }
+> -EXPORT_SYMBOL_GPL(apply_to_page_range);
+> +EXPORT_SYMBOL_FOR_MODULES(apply_to_page_range, "i915,xen-gntdev,xen-privcmd");
+>
+>  /*
+>   * Scan a region of virtual memory, calling a provided function on
+>
+> base-commit: 5c05274b2f45e48d714ffe012533f104d3d67d5f
+> --
+> 2.56.1
+>
 
-Fixes: 2e6a8a1fe2b2 ("drm/msm: Add VM_BIND ioctl")
-Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/r/sashiko-outbox-214650@kernel.org
-Suggested-by: Rob Clark <robin.clark@oss.qualcomm.com>
-Link: https://lore.kernel.org/r/CACSVV02UtgTT_rySN+pHMF9-U_d2cgD6q-WkUxxGsLJBkwkmNA@mail.gmail.com
-Signed-off-by: Jiwoo Kim <arpe1618@gmail.com>
----
-Unchanged since v5, where it was reworked as Rob suggested. The
-tracking of whether the map that an unmap undoes has been applied is
-gone. v4 also marked the VM unusable when msm_ioctl_vm_bind() failed
-after queuing pgtable updates, which that tracking required; that is
-left out as well, so the ioctl error path is as in msm-next. The cover
-letter lists what remains open.
-
-VMAs that the shrinker unmapped are no longer marked mapped, so no unmap
-is queued for them, and a VMA whose map has been applied is fully
-mapped, as VM_BIND pgtables only use single-page granules. So the new
-error should not trigger for userspace that orders its VM_BIND jobs.
-
- drivers/gpu/drm/msm/msm_gem_vma.c | 49 +++++++++++++++++++++++--------
- 1 file changed, 37 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/gpu/drm/msm/msm_gem_vma.c b/drivers/gpu/drm/msm/msm_gem_vma.c
-index b31b0e4bb84b..9b641fae5f1e 100644
---- a/drivers/gpu/drm/msm/msm_gem_vma.c
-+++ b/drivers/gpu/drm/msm/msm_gem_vma.c
-@@ -183,14 +183,18 @@ msm_gem_vm_unusable(struct drm_gpuvm *gpuvm)
- 	uint32_t nr_vm_logs;
- 	int first;
- 
-+	guard(mutex)(&vm->mmu_lock);
-+
-+	/*
-+	 * Set under mmu_lock, as msm_vma_job_run() checks it under mmu_lock
-+	 * before it applies the maps of a job.
-+	 */
- 	vm->unusable = true;
- 
- 	/* Bail if no log, or empty log: */
- 	if (!vm->log || !vm->log[0].op)
- 		return;
- 
--	mutex_lock(&vm->mmu_lock);
--
- 	/*
- 	 * log_idx is the next entry to overwrite, meaning it is the oldest, or
- 	 * first, entry (other than the special case handled below where the
-@@ -218,8 +222,6 @@ msm_gem_vm_unusable(struct drm_gpuvm *gpuvm)
- 		       e->op, e->queue_id, e->iova,
- 		       e->iova + e->range);
- 	}
--
--	mutex_unlock(&vm->mmu_lock);
- }
- 
- static void
-@@ -243,7 +245,7 @@ vm_log(struct msm_gem_vm *vm, const char *op, uint64_t iova, uint64_t range, int
- 	vm->log_idx = (vm->log_idx + 1) & ((1 << vm->log_shift) - 1);
- }
- 
--static void
-+static int
- vm_unmap_op(struct msm_gem_vm *vm, const struct msm_vm_unmap_op *op)
- {
- 	const char *reason = op->reason;
-@@ -253,7 +255,7 @@ vm_unmap_op(struct msm_gem_vm *vm, const struct msm_vm_unmap_op *op)
- 
- 	vm_log(vm, reason, op->iova, op->range, op->queue_id);
- 
--	vm->mmu->funcs->unmap(vm->mmu, op->iova, op->range);
-+	return vm->mmu->funcs->unmap(vm->mmu, op->iova, op->range);
- }
- 
- static int
-@@ -718,13 +720,20 @@ msm_vma_job_run(struct drm_sched_job *_job)
- 	struct drm_device *dev = job->vm->drm;
- 	struct msm_gem_vm *vm = to_msm_vm(job->vm);
- 	struct drm_gem_object *obj;
--	int ret = vm->unusable ? -EINVAL : 0;
-+	int ret, err;
- 
- 	vm_dbg("");
- 
- 	mutex_lock(&vm->mmu_lock);
- 	vm->mmu->prealloc = &job->prealloc;
- 
-+	/*
-+	 * vm->unusable is checked and set under mmu_lock, which serializes the
-+	 * pgtable updates of the VM, so that once it is set, the maps of every
-+	 * job that runs later are skipped.
-+	 */
-+	ret = vm->unusable ? -EINVAL : 0;
-+
- 	while (!list_empty(&job->vm_ops)) {
- 		struct msm_vm_op *op =
- 			list_first_entry(&job->vm_ops, struct msm_vm_op, node);
-@@ -740,7 +749,17 @@ msm_vma_job_run(struct drm_sched_job *_job)
- 				ret = vm_map_op(vm, &op->map);
- 			break;
- 		case MSM_VM_OP_UNMAP:
--			vm_unmap_op(vm, &op->unmap);
-+			/*
-+			 * An unmap that finds part of its range not mapped
-+			 * means that the pgtables no longer match the VM, e.g.
-+			 * because it runs before the map that it undoes, which
-+			 * userspace queued on another VM_BIND queue without
-+			 * ordering the two.  Handle it like a failed map, so
-+			 * that such a map is skipped when it runs.
-+			 */
-+			err = vm_unmap_op(vm, &op->unmap);
-+			if (err && !ret)
-+				ret = err;
- 			break;
- 		}
- 		drm_gem_object_put(op->obj);
-@@ -748,13 +767,19 @@ msm_vma_job_run(struct drm_sched_job *_job)
- 		kfree(op);
- 	}
- 
--	vm->mmu->prealloc = NULL;
--	mutex_unlock(&vm->mmu_lock);
--
- 	/*
- 	 * We failed to perform at least _some_ of the pgtable updates, so
--	 * now the VM is in an undefined state.  Game over!
-+	 * now the VM is in an undefined state.  Game over!  Mark it unusable
-+	 * before dropping mmu_lock, so that the maps of the jobs that run
-+	 * after this one are skipped.
- 	 */
-+	if (ret)
-+		vm->unusable = true;
-+
-+	vm->mmu->prealloc = NULL;
-+	mutex_unlock(&vm->mmu_lock);
-+
-+	/* This also dumps the VM log: */
- 	if (ret)
- 		msm_gem_vm_unusable(job->vm);
- 
--- 
-2.43.0
-
+--
+Cheers, Lorenzo
