@@ -1,57 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011044;
-	b=jCR0ySwuEigpur6lxBcKhJvsCgMeRIghbpPSAAFyMTFSijioge44sGHe15ixsXkXN/Pf
-	 VIx7SSyv95gm0/kq3+5tg3JLjqGhn1h5m3jBIKUAOWnESz+rza6Zomfkw06y/CSDm7c9v
-	 y97/nILn6t+s/hyl/XbfCBvIRfHiVYuQhD0QD/jXyqPqCaIlbBgfhrk12JiliZ7QoeuCm
-	 kU8CnfaZD9ex6qG0C9hFz+ideKDE77hEtEH6MUjjY7ZrHFjyxEcFVuqQtyi5NGMMIWOmF
-	 XzoMX533MxU76NrG+YTm/SRJcnPOTRVOwKK8lPp6dukFV4ilYWBX8DqymZQeuK/wtsg==
+	t=1797011048;
+	b=ycpWXlHg77nitkrhHbUXjInBZOEq8W1BlFpcPwzY/qQaaecIRTYe7wYhIR4p9HGfhGwz
+	 0HxYR75D6XuwBPfvuxvhDp7yihcB9qFMW0PwGK1LkXHmfVf0on3RLGAkIpbe59ovLT9WG
+	 QXBtMpYV9uBDMO+0OoQACSDj1ClisCJ9anTKyRAZdpCaragCeJOeLTgdang7ZWbEeSeXi
+	 qQJ/C6E0IqxRb8qTCpEFbh6ZAcQjLrBBRPxZNybbvnlhaTxNzrFu3tV6MnTs0HwklbbAz
+	 Yf0hy8fRZyCn1y6/NMgas1Wbhp6AY14f+VQK7Y6H6jT85DEj0RavD8s76ztpCbDWQrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011044;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=p1TYPHb2Hubcc5KacaVhH4V+Husw/8HdmK14lPxFQeo=;
-	b=SK3NwVu0Qw/91q9rMbCBRYs9IU/eTjxCbVGkAQ7YwSpNSahwQu5HB+j4wR9G4Y7BCN0a
-	 ikvDPzx6IjWF8AsA3+O7eATDJiREEybJyKZloTPVbqU0b4BgWIiuhYIZNgtywSfckAzdD
-	 EsVBXvtAmSnWUV4IIKjuKpMu0XTRMvy/i5ygFu2P3Pt+T54oiW56HPdfcSa9CeiRUrtfR
-	 T0QrQQa4Ky2+GOLiLU2HVaTosCL6JeHQk2PJwnyFKUvencSUnmkWrozcvmIKOYTfFXNuS
-	 Dkq3vQodvh7561vqFJpYQA+EWkiSXeGDy5863rj0WXSZc9G1lZBsYa/Tybb+yXxOGzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011048;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=7RKoz+7D+rJgPFm0L36YHDgEHMCPlHbASHSqH2eQ1Ws=;
+	b=y/UvO2zvAD99q64E330udAFPUiMC1iaT6sPbXirBMsiydpqSeEUATRmCbJwOvXpfXgp6
+	 e/FZfR9xAeqoeOB8mv9fqZMmyiSatKT251zYXIA5tuRcx5tyqrqgM5UkSm7qS5Uf19l/S
+	 tZOfPCZrkl8HNPRhRqpyJ0hFEM2KnuDulksdSA4MSYKDh4YiPFAlMypfllqjD2lqZ4VwJ
+	 gR9Tpdck0LrY+C8A8Eq/OWpl1Y864SnA6ckFAuisW81YANlC3H0cc9+h/XmDFJOfeJtpl
+	 lCWeMqihUjUsN1u9eQfYVhXys/fwK+Z0RnzT8IT1ndFAoLUkJpbqM6j8+Et69BiO4YA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b="Bt84a4K/";
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E108606A325;
-	Fri, 11 Dec 2026 17:44:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E108606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Us8SySqX;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EB821606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:44:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB821606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Bt84a4K/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797011041;
-	bh=z2V0tmg0o58CQxmxyd9sjDJW5xwoToc/J7jFIxLPuhY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Bt84a4K/E3It8XiPWEUtzdyDCq0oQTrbICq/p2JMSqpQgjiUyQuk+5Wm21619ZIQW
-	 4V7T4Kc1jyLJXnYq/OOiKTIrP4Ib0rujXLcxBVpM60AAmyuazyHSSGOvm8zpLItkfv
-	 0HWOLhgIylzzMNzgWdxNCgUlVJ5kWQ/EvQd1DdNkwqR/UtnbuMCuJq7ACmbsPAUk9M
-	 Kfb+128ZOMfEyFFFj5xu28VWRN+KYk5FlVsfz/xTgEV0AN2I/ar4sdy58KO4p5RQYI
-	 nH+3sj6U6I3OANhaHqo1ZwEI7ecmoYB5gXP6Jd0HONzX714MI0+tKkUHPY692FXgvZ
-	 aFLcjoTVfJUBQ==
-Received: from [100.64.0.241] (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 85C3217E061F;
-	Fri, 11 Dec 2026 18:44:00 +0100 (CET)
-Message-ID: <61fd4422-0cd1-4bbc-9ad2-a30d773ccae5@collabora.com>
-Date: Fri, 11 Dec 2026 19:43:59 +0200
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Us8SySqX
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9DE1E1476;
+	Fri, 11 Dec 2026 09:44:04 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DE3CB3F7B4;
+	Fri, 11 Dec 2026 09:44:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797011047; bh=jnBbjtc0W+1znUNLSU5SmaLD/KJr4TcXrPPQtH++qJM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Us8SySqX0XHdA+M75Q5hz/M6qPL+B/DIXyWw5vfWnSmBbAfhng8GiTJHpQ93nXNJn
+	 /p8E2AtbWWfePYbJ2ZvkfWsN0zc8uy3kaO7nd/2G7DUUKUDeKmVgqp1q8Yi8aItCVf
+	 opns1dYiCsvNcS7fYzyOJRVaV2Ft2xvS8fGfyw+M=
+Date: Fri, 11 Dec 2026 17:44:04 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: Eric Chan <ericchancf@google.com>
+Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Mike Leach <mike.leach@linaro.org>,
+	James Clark <james.clark@linaro.org>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>, coresight@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] coresight: Add missing dev_pm_ops to AMBA drivers
+Message-ID: <20261211174404.GE7232@e132581.arm.com>
+References: <20261211155614.730489-1-ericchancf@google.com>
+ <20261211162013.GA7232@e132581.arm.com>
+ <18f042e4c0b6b0d4.3137322e31362e3134372e313234.d8b9e.0000sendgmr@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,93 +66,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v11 68/74] drm/connector: Remove
- drmm_connector_hdmi_ini2()
-To: Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>,
- Dmitry Baryshkov <lumag@kernel.org>, Andrzej Hajda
- <andrzej.hajda@intel.com>, Neil Armstrong <neil.armstrong@linaro.org>,
- Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>,
- =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>,
- Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
- Raphael Gallais-Pou <rgallaispou@gmail.com>, Sandy Huang
- <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>,
- Andy Yan <andy.yan@rock-chips.com>, Algea Cao <algea.cao@rock-chips.com>,
- Daniel Stone <daniels@collabora.com>, Liu Ying <victor.liu@nxp.com>,
- Phong LE <ple@baylibre.com>, Helge Deller <deller@gmx.de>
-Cc: kernel@collabora.com, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev, linux-rockchip@lists.infradead.org,
- linux-fbdev@vger.kernel.org, Diederik de Haas <diederik@cknow-tech.com>
-References: <20260901-dw-hdmi-qp-scramb-v11-0-bc12954a0688@collabora.com>
- <20260901-dw-hdmi-qp-scramb-v11-68-bc12954a0688@collabora.com>
- <DNHZ55MGHEJT.63GMUGXRKY9H@bootlin.com>
-Content-Language: en-US
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-In-Reply-To: <DNHZ55MGHEJT.63GMUGXRKY9H@bootlin.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <18f042e4c0b6b0d4.3137322e31362e3134372e313234.d8b9e.0000sendgmr@google.com>
 
-Hi Luca,
-
-On 12/11/26 4:30 PM, Luca Ceresoli wrote:
-> Hello Cristian,
+On Fri, Dec 11, 2026 at 05:23:21PM +0000, Eric Chan wrote:
+> Hi Leo,
 > 
-> On Tue Sep 1, 2026 at 8:51 PM CEST, Cristian Ciocaltea wrote:
->> All callers have been converted to the new drmm_connector_hdmi_init()
->> signature.  Remove the transitional drmm_connector_hdmi_ini2() function,
->> its declaration, its EXPORT_SYMBOL() and its kernel-doc.
->>
->> Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPC-T6 LTS, Rock 5B
->> Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-> 
-> Any news about removing the old drmm_connector_hdmi_ini2()?
-> 
-> As of current drm-misc-next it is used only by tests, so I guess the test
-> need to be converted to the new _init() API first. After all, testing a
-> function that is unused outside of testing is pretty useless, isn't it? :)
-> 
-> So I was wondering whether you have a specific series to do that.
+> cpu-debug and tnoc only use pclk ..., and for AMBA devices pclk is
+> skipped there because the AMBA bus already manages apb_pclk.
+> So setting .pm on their AMBA drivers would be a no-op now.
 
-Yes, this is handled in [1].  We could merge the first 20 patches if Maxime is
-happy with:
+Good summary.
 
-  [PATCH v2 04/25] drm/display: hdmi-state-helper: Reject connectors lacking HDMI funcs
+> Do you think it's worth wiring up .pm on cpu-debug and tnoc
+> in a separate cleanup patch now (even though it's a no-op today), or
+> better to leave them as-is until needed?
 
-The remaining 5 patches are just tests that need R-b/A-b, and some of them have
-a runtime dependency on a couple of commits from drm-misc-fixes that haven't
-been merged back to drm-misc-next yet.
+Let us defer until needed.
 
-Now I'm wondering why b4 didn't pick you among the target email recipients. The
-only bridge-related changes in that series are for
-drivers/gpu/drm/tests/drm_bridge_test.c, so I've just done a quick test:
-
-  $ scripts/get_maintainer.pl --file drivers/gpu/drm/tests/drm_bridge_test.c
-  Maarten Lankhorst <maarten.lankhorst@linux.intel.com> (maintainer:DRM DRIVERS AND MISC GPU PATCHES)
-  Maxime Ripard <mripard@kernel.org> (maintainer:DRM DRIVERS AND MISC GPU PATCHES,commit_signer:7/10=70%,authored:4/10=40%,removed_lines:114/120=95%)
-  Thomas Zimmermann <tzimmermann@suse.de> (maintainer:DRM DRIVERS AND MISC GPU PATCHES,commit_signer:3/10=30%)
-  David Airlie <airlied@gmail.com> (maintainer:DRM DRIVERS)
-  Simona Vetter <simona@ffwll.ch> (maintainer:DRM DRIVERS)
-  Luca Ceresoli <luca.ceresoli@bootlin.com> (commit_signer:5/10=50%,authored:2/10=20%)
-  [...]
-
-So you are not listed as maintainer, and b4 seems to trigger separate
-invocations, and both exclude non-maintainers:
-
-  scripts/get_maintainer.pl --nogit --nogit-fallback --nogit-chief-penguins --norolestats --nol
-  scripts/get_maintainer.pl --nogit --nogit-fallback --nogit-chief-penguins --norolestats --nom
-
-I added you manually to the recipients list in the cover letter so you won't
-miss the next revision(s).
-
-Regards,
-Cristian
-
-[1] https://lore.kernel.org/all/20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com/
+Thanks,
+Leo
