@@ -1,58 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796957994;
-	b=oRsNh/ZVM1cJcv9anaa+ElDT+FXC/z8a+h/7n6kKnCmAqAAQ1IUDPRC21xzfVG24hrre
-	 ovHFCt61xbTScQBimmayaUAQUxxiIDNFYQGRFrRQPjyfhX6L+wygLnf2KEngR4s/ucYJ4
-	 jEUTQ/OBgJGpE1MjWtami29QwDmcptrw+1/vLlOPHPsbRW6zV2XVrYMsOYjT4umDEkVNg
-	 N7yJgoPBP0ADDpzoIsOLBVtTS+VaVaiCt0VfAMU54K0FwjG5mF0fg1hQDN0gKv/Y8Zqsu
-	 85jGor2Bvez4uUw2SzX9/C1uMHG/s4U5y2PdW9LABA/kKTsRU16igHmsZrB7HXG2BXw==
+	t=1796958000;
+	b=EiEQBEMrLeQPz9sN/NY2w2fHwlb+/Lq1IKoigcTf72Yo2VcKe+x914UbI0CBn31CHsjv
+	 CRi6Yrs0BmGj3FYYUQCMiyCjVokzYi1NPd/3XKZtTIO0Ce2j2G1/rF7jGlZx/DMl3XTjO
+	 V4oEmDrNYYvlQS4b/2x4hxBF7rku9V0noKsC5WlF0yDJHw7bC3Wyc2lFn3NORxji2AOo7
+	 j2rfZ3r0bFC4sX5DD7B+n7cYWbQkfKVNAzxm4JM3oRDHn9NIvNFgBtNyHvi42mqf7DXgJ
+	 0lPyyFgOAKylyftUoze8azCm7rKYvTmiIbUAer4ehHvui8jp4nLd20AZj7VZy8EtOCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796957994;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=SAELUbZzFptq93S+TC8dwNXhU/VU08EfM19JQTvw6uc=;
-	b=np5JX1C/Pabci4daXcPbxO6sZfAJqG4F2O+JcblZsKSB1z5jcngFXN7gGpiImdt654lu
-	 wBtZLDxe9CeTXnEdN5Ueh/v9ZgGRo3zYhHMgyk4zQTwqY5ahJ1V7EiCYDuoMAlkCh9je6
-	 xkge7b1G/u7dyucv88strOCv7Ztu9sCAZj5zrX5uosquk18fKMgPOZ5vTs1b5nZUPMa5Z
-	 lup3MXuWfDyZrfCvVT8rRrZbZIvfUZPZI3sRsyeRhpQHtk8RycQvmPX2cri/CnUCzpwIA
-	 fkewI8glTn+BrmoyxKkrTT2E6fh6g0PWHgs1HbKTIc1MnxL7AjRPl5+fSdVRJPBOxbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796958000;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=uW/7pQPpA4ML2qRBJix7sr4r0Q6LLwFx9vR0XaGanpE=;
+	b=ElAswTPno2FSMd1748CclgbXV4zmXJkUKGjGiZH9kUjnk74a5k8bjAeANiG5vAVbhUxQ
+	 5h7ggV9SCcKRmSUoeZNHR+Soi76aIx2IBnQvOYuErPkJlybuC0W4KJAOKnX0P5p5RA7tB
+	 /2qX/oakO2tABpYNXlDfUbhP5bZp2ojgGYMe4uyjAfMRKKoevm7fXBlifTUmhvZ3fFzRU
+	 gHSlS9axTDq6flC679afoerlNw0gNHSGBEq8ha7TJ0ypn1h/7TZ3Qyxdia9iNHlTxCpYM
+	 3fVnCBdbACDonoX+LfEEjjVl8IYu33Vg7IGZsJXuLopjCJ/ZWTGgzPoIelNXWcUpowA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=O2c9yZ17;
-	arc=none smtp.remote-ip=113.46.200.223
-Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com [113.46.200.223])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LeM8xnGR;
+	arc=none smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9F5860A380C;
-	Fri, 11 Dec 2026 02:59:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9F5860A380C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B322C60A5BC6
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:59:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B322C60A5BC6
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=O2c9yZ17
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=SAELUbZzFptq93S+TC8dwNXhU/VU08EfM19JQTvw6uc=;
-	b=O2c9yZ174VzxIy5J1rvcmnUAKHBTkzTBJouDWbNyin4thtyn9QsmYcqoViPoBjhVcdwe5iAgQ
-	Ci8W4lmDhfRuBr+pVG2mBtAuKJ4GS0jZFcU+KC0a7ATnwwTqBhsg4Aq9azoQTr78gbGxxv48ORl
-	LppWLfobMVgKJDh7bGRMwi8=
-Received: from mail.maildlp.com (unknown [172.19.163.200])
-	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jlvQP4BGMzmV7q;
-	Fri, 11 Dec 2026 10:58:05 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 8FC284056A;
-	Fri, 11 Dec 2026 10:59:41 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Fri, 11 Dec
- 2026 10:59:40 +0800
-Message-ID: <b192c0ee-f841-4dcb-9697-161d67c630d5@huawei.com>
-Date: Fri, 11 Dec 2026 10:59:39 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LeM8xnGR
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6ba85ac95b7so62144a12.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:59:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796957998; x=1797562798; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=uW/7pQPpA4ML2qRBJix7sr4r0Q6LLwFx9vR0XaGanpE=;
+        b=LeM8xnGREvPQfObgya83gfhmX9+3R50GcxfLslN5iIcqfPL+gfdWdVJXTeyJmEgs/8
+         aX7bpdms+9bRm+zoPy0xzUo04TcaXR81K/nn8v4t49eLYZQr3y9CPpHmXZlLtYwD6mRj
+         9baazSxFI/+SC1xlYB/s7oEuA3xX2QNyCUbv6HdT8qJXELTsLgz5pGXUz6AMjKwL7wPD
+         RKyNNdeJX7yD+Guh/a3cShlvqfT8GBz2cSxE8qxD8dhC3dE6J+tcoWdU7NRmidSCDY+5
+         ydFWHDoWP3npGnzRyjAk40O9tzjuJGLOdVb+kBhH23he78SCBqtUXAquhzbzPBeCZNi1
+         vHgA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796957998; x=1797562798;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uW/7pQPpA4ML2qRBJix7sr4r0Q6LLwFx9vR0XaGanpE=;
+        b=rs4aJiySQXVEEL74mSAzjf99fQBIJjQgvh7WcLmtrR/8ItLzBhSnj7wvRD5/BaAq9W
+         /6rUhwGlZbgAj2UsH2MbtiDOaNlLOR/XMWXyy1B6BRN7D6eRK/vp3zKwz534ftvBRNQk
+         kSqRKhOs8WmyJdK1KdaUzc8n2rcidWmn52Y/8ScT1ZOrIXzMFRuaoA3EqJteCOHP4QpT
+         FB3xcVr+YAJkAn0hBL7pyv+EAbyiq700/GH7sPHe8J/P+VmCCAgN4xh6BABWQrSidUrn
+         JPwIY6jtafeOfklUbbd6jHc6AR9/09nr980i/2cqJk5oyoCUW72Bx+Ny+yx5SKYuv3ld
+         7jrQ==
+X-Forwarded-Encrypted: i=1; AL+hErHlylcwu7iNnviO4W8vO8InvTLxNO0DcOQTwypKBJqdaczCpdlXjca89pQc2A+rb/vid/VqQQgctSXEeUs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uENtyK6x1ued6Upaxwguyh3JFeDX0p9mhVf+CYwehQ5gt8rIirx
+	JN00tpytZ3L51t75GO1VD2SSPs1bBO7LJ28ZHoG6IRLt2ZdNRIDjKddC
+X-Gm-Gg: AZFdTZeLqGwRc0KHTRVJ3liCtXpxte6smQi/NKwNLzU5cVrtnnCiXeebGohqzNjG3Oi
+	Heg/pizVdZb+nR/JOBbEuJbMI9DOonWEEfV6a0lbpyZUoUwsXPVDwMcq9HSpdzKnG1BUqzvNl4p
+	iFqyHXqPtzIlwQEF7Q02Lkc6c2xgOLfBcO2d/+WD/pYAwQ3LmCAu2sz73d6DIqAc0dhG7PuYpcV
+	1WqEqdR5we2KZ9OXO4ci3XTqYtEuay5D8reWNZKaaOkwQQ5hREagM4/T4iVl3suztJEiu8KZj/u
+	zypsFgLCpmp2f20Yl9ijX63RhOm819ktDgfVziFQ0nYWjIVE6rXB14rHMKqHW/qdwuqwP8OC3mr
+	ZRWlD50E6b4uc0phLE/65bYm6/JhGbVS5Enq1QFTbRWSMNLSj+/ZGDkuIaqsNK5wGR0UZtX4LON
+	pXuWqEoGymlOkHedp27ZjTjVtrywUzZTf+OsbHsbD0JSOanj4FqrqgpUePPLhMKviFlIpEUSSaV
+	/8+QsKLK1Lv/oeN9cZhZ5wK/8z5KzLHZ5aqiWXHizExln8rrXYJczwV8x6PwjxD9m9WeTgPp2aw
+	ZSZwxZD3FMQIhpnjnDa+cLNDpG9OCH0edz3vZ9qyGSZzLe2Ama4FZnStdD2VIpx1WH+lKot6DiJ
+	PCmg0O7jG5n35JeKApjMHHEnxgkQr
+X-Received: by 2002:a17:907:fdc9:b0:c55:957b:a57 with SMTP id a640c23a62f3a-c55d10ad198mr77340266b.3.1796957997919;
+        Thu, 10 Dec 2026 18:59:57 -0800 (PST)
+Received: from laptok.lan (87-205-5-123.static.ip.netia.com.pl. [87.205.5.123])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0aa4e47sm36767766b.49.2026.12.10.18.59.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 18:59:57 -0800 (PST)
+From: =?UTF-8?q?Tomasz=20Paku=C5=82a?= <tomasz.pakula.oficjalny@gmail.com>
+To: jikos@kernel.org
+Cc: oleg@makarenk.ooo,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	tomasz.pakula.oficjalny@gmail.com,
+	yfzhang23@stu.pku.edu.cn,
+	me@cherr.cc,
+	info@w-valzelli.dev,
+	alessandroturnaturi@libero.it,
+	lemon.xah@gmail.com
+Subject: [PATCH 28/44] HID: pidff: Refactor set_condition_report
+Date: Fri, 11 Dec 2026 03:59:01 +0100
+Message-ID: <20261211025917.2662277-29-tomasz.pakula.oficjalny@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
+References: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,233 +106,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 8/8] fs/resctrl: Recreate the dirty RMIDs when the CDP
- state changes
-To: Reinette Chatre <reinette.chatre@intel.com>, <tony.luck@intel.com>,
-	<ben.horgan@arm.com>, <Dave.Martin@arm.com>, <james.morse@arm.com>,
-	<babu.moger@amd.com>, <fustini@kernel.org>, <corbet@lwn.net>,
-	<skhan@linuxfoundation.org>, <rdunlap@infradead.org>, <bp@alien8.de>,
-	<tan.shaopeng@fujitsu.com>, <gshan@redhat.com>, <jic23@kernel.org>,
-	<fenghuay@nvidia.com>, <will@kernel.org>, <zengheng4@huawei.com>,
-	<x86@kernel.org>, <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>
-References: <20261208120853.4042454-1-ruanjinjie@huawei.com>
- <20261208120853.4042454-9-ruanjinjie@huawei.com>
- <2561b791-4f54-4b99-8bf4-c9252fe78b01@intel.com>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <2561b791-4f54-4b99-8bf4-c9252fe78b01@intel.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- kwepemk200008.china.huawei.com (7.202.194.74)
 
-⚠
-*[ThunderAI | 批量停止] *已处理 28 封邮件后停止邮件处理：超出了 AI
-服务提供商的速率限制或配额。请稍后重试。
-⋮
-×忽略
+Use helpers to clean up the code. No functional changes.
+Quirks helper nicely explains what previously was in the comments.
 
+Signed-off-by: Tomasz Pakuła <tomasz.pakula.oficjalny@gmail.com>
+---
+ drivers/hid/usbhid/hid-pidff.c | 63 ++++++++++++++--------------------
+ 1 file changed, 25 insertions(+), 38 deletions(-)
 
-在 2026/12/9 9:19, Reinette Chatre 写道:
-> Hi Jinjie,
-
-Hi Reinette，
-
-> 
-> On 12/8/26 4:08 AM, Jinjie Ruan wrote:
->> On MPAM an RMID is read through the PARTIDs of its CLOSID: CLOSID c is
->> PARTID c without CDP, and PARTIDs 2c and 2c+1 with CDP. A mount that
->> changes the CDP state changes how every RMID is read, but the RMIDs keep
->> the dirty state they had under the previous CDP state.
->>
->> With 5 PARTIDs:
->>
->>   mount                  CDP off, CLOSID c -> PARTID c
->>   mkdir g1..g4           CLOSIDs 1..4
->>   umount                 RMIDs enter limbo with CLOSIDs 1..4
->>   mount -o cdp           CDP on, CLOSID c -> PARTIDs 2c, 2c+1
->>   limbo handler          reads CLOSID 2 as PARTID 5 > PARTID_MAX 4
->>
->>   mpam:__mpam_irq_handler: error irq from msc:1 'MSMONCFG_ID_RANGE', partid:5, pmg: 0, ris: 0
->>   mpam:mpam_disable: MPAM disabled due to hardware error interrupt
->>
->> The other direction fails silently, and the free RMIDs are affected too.
->> With CDP the default group's code accesses tag cache lines with PARTID 1.
->> Mounted again without CDP, a new group given CLOSID 1 and RMID 0 starts
->> out counting those lines, although that RMID was never in limbo.
->>
->> When a mount changes the CDP state, put every RMID that can be allocated
->> in limbo, so that each one is checked as it is now read before it is
->> reused. Until then, creating a group may fail with -EBUSY. The RMIDs of
-> 
-> Could this highlight the cost? I am considering the sashiko report here:
-> 	https://sashiko.dev/#/message/20261208120853.4042454-9-ruanjinjie%40huawei.com
-> 
-> How long that pass takes depends on the MPAM implementation. Whether it is acceptable
-> is for the MPAM folks to judge?
-> 
->> a CLOSID that is out of range under the new CDP state can neither be
->> read nor allocated, and stay free. Compare the CDP state of every
->> resource, since CDP on any resource changes how every CLOSID is
->> monitored. Leave the limbo handling unchanged where the RMID does not
->> depend on the CLOSID, as on x86.
->>
->> Fixes: 6789fb99282c ("arm_mpam: resctrl: Add CDP emulation")
->> Suggested-by: Ben Horgan <ben.horgan@arm.com>
->> Suggested-by: Reinette Chatre <reinette.chatre@intel.com>
->> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
->> ---
-> 
->> @@ -1032,6 +1039,13 @@ int setup_rmid_lru_list(void)
->>  	if (rmid_ptrs)
->>  		return 0;
->>  
->> +	if (IS_ENABLED(CONFIG_RESCTRL_RMID_DEPENDS_ON_CLOSID)) {
->> +		struct rdt_resource *res;
->> +
->> +		for_each_rdt_resource(res)
->> +			limbo_cdp_enabled |= resctrl_arch_get_cdp_enabled(res->rid);
->> +	}
-> 
-> The sashiko report looks real to me with this missing a CDP state that a
-> failed mount enabled. Looks like even the first mount may now
-> need to rebuild the RMID list?
-> 
-> Could the need for a rebuild be decided from the mount request, before
-> rdt_enable_ctx() changes anything, and kept until the rebuild has been
-> done? For example:
-> 
-> - limbo_cdp_enabled is the CDP state the RMIDs were last made valid
->   under. It starts as false and only a rebuild changes it.
-> 
-> - rdt_get_tree() sets a sticky flag before rdt_enable_ctx() when the
->   requested state, ctx->enable_cdpl2 || ctx->enable_cdpl3, differs from
->   limbo_cdp_enabled. Nothing but a rebuild clears it. A mount that
->   fails anywhere before the rebuild leaves it set for the next one
-
-Sahiko pointed out a bug here, if we do as below, when mpam
-CONFIG_EXPERT=n is in effect, in a cdp mount,
-`resctrl_arch_set_cdp_enabled` will fail, but we will set
-limbo_cdp_rebuild to true but fail to do the latter rebuild and
-limbo_cdp_enabled  will keep false.
-
-Therefore, a plain mount after a cdp mount, `limbo_cdp_rebuild` is still
-in the setting state, and rebuild will place all allocatable RMIDs into
-limbo. The subsequent `mkdir` call will fail with an `-EBUSY` error,
-while `cqm_handle_limbo()` will hold the `rdtgroup_mutex` throughout the
-scanning process.
-
-+void cqm_request_cdp_rebuild(bool cdp_enabled)
-+{
-+	if (!IS_ENABLED(CONFIG_RESCTRL_RMID_DEPENDS_ON_CLOSID))
-+		return;
-+
-+	if (cdp_enabled != limbo_cdp_enabled)
-+		limbo_cdp_rebuild = true;
-+}
-
-rdt_get_tree()
-{
-...
-+	cqm_request_cdp_rebuild(ctx->enable_cdpl2 || ctx->enable_cdpl3);
-+
- 	ret = rdt_enable_ctx(ctx);
-...
-        setup_rmid_lru_list()
-...
-}
-
-I think we could do cqm_request_cdp_rebuild() after
-resctrl_arch_set_cdp_enabled() succeed in rdt_enable_ctx() and Only
-cover the scenario where the mount type is changed from plain mount to
-CDP mount.
-.
-> 
-> - setup_rmid_lru_list() rebuilds when the flag is set (on the first
->   mount as well as on later ones). It records the CDP state the
->   architecture reports in limbo_cdp_enabled, and clears the flag.
-
-If we switch CDP mount to a plain mount in the opposite direction, the
-rebuild in setup_rmid_lru_list() could check and do it when rmid_ptrs is
-not NULL (avoid entering limbo mindlessly for the first time.).
-
-We can also rebuild according to the above plain -> cdp
-limbo_cdp_rebuild flag.
-
-After the rmid_ptrs allocation is successful, not rebuild but record the
-CDP status in limbo_cdp_enabled.
-
-What do you think of this idea?
-
-And What do you think of these names?
-- limbo_cdp_rebuild. The sticky flag for the requested state
-- cqm_request_cdp_rebuild(), cqm_rebuild_rmids()
-
-The implementation prototype is available at the following GitHub link:
-
-Link: https://github.com/ruanjinjie-eng/linux/commits/resctrl-fixes-v9
-
-Thanks,
-Jinjie
-
-> 
-> The flag is set from the request rather than from what the architecture
-> did. This may thus rebuild once more than needed.
-> 
-> This drops the need to tell the first mount apart. Although,
-> first mount with -o cdp after boot rebuilds while nothing has been
-> used yet.
-> 
-> With this, cqm_resume_limbo_handler() only need to restart the handler.
-> 
-> The loop that computes the CDP state should only be needed once?
-> 
->> +
->>  	idx_limit = resctrl_arch_system_num_rmid_idx();
->>  	rmid_ptrs = kzalloc_objs(struct rmid_entry, idx_limit);
->>  	if (!rmid_ptrs)
->> @@ -1058,11 +1072,45 @@ int setup_rmid_lru_list(void)
->>  	return 0;
->>  }
->>  
->> +/*
->> + * A change of the CDP state changes how every RMID is read, so any RMID, free
->> + * or in limbo, may now count cache lines left by another. Put every RMID that
->> + * can be allocated in limbo. The others can neither be read nor allocated
->> + * until the CDP state changes back. Without a resource that can allocate, only
->> + * the default CLOSID is used.
->> + */
->> +static void limbo_redirty_all(struct rdt_resource *r)
->> +{
->> +	u32 num_closid = resctrl_arch_alloc_capable() ? closids_supported() : 1;
->> +	struct rmid_entry *entry, *tmp;
->> +	struct rdt_l3_mon_domain *d;
->> +
->> +	lockdep_assert_cpus_held();
->> +	lockdep_assert_held(&rdtgroup_mutex);
->> +
->> +	/* Only the default group exists, so this frees every other RMID. */
->> +	list_for_each_entry_rcu(d, &r->mon_domains, hdr.list, lockdep_is_cpus_held())
->> +		release_limbo_rmids(d);
->> +
->> +	/* The walk below relies on every RMID being on the free list. */
->> +	WARN_ON_ONCE(rmid_limbo_count);
->> +
->> +	/* Skip the default RMID, which stays allocated. */
-> 
-> Comment left over from v7?
-> 
->> +	list_for_each_entry_safe(entry, tmp, &rmid_free_lru, list) {
->> +		if (entry->closid >= num_closid)
->> +			continue;
->> +
->> +		list_del(&entry->list);
-> 
-> The issue reported by sashiko looks real to me.
-> 
->> +		limbo_add_entry(entry);
->> +	}
->> +}
->> +
-> Reinette
+diff --git a/drivers/hid/usbhid/hid-pidff.c b/drivers/hid/usbhid/hid-pidff.c
+index a508e26a601a..84c1f7f53471 100644
+--- a/drivers/hid/usbhid/hid-pidff.c
++++ b/drivers/hid/usbhid/hid-pidff.c
+@@ -791,43 +791,30 @@ static bool pidff_needs_set_periodic(struct ff_effect *effect,
+ static void pidff_set_condition_report(struct pidff_device *pidff,
+ 				       struct ff_effect *effect)
+ {
+-	int i, max_axis;
+-
+ 	/* Devices missing Parameter Block Offset can only have one axis */
+-	max_axis = pidff->quirks & HID_PIDFF_QUIRK_MISSING_PBO ? 1 : 2;
++	int max_axis = PIDFF_QUIRK(MISSING_PBO) ? 1 : 2;
++	struct pidff_usage *sc = pidff->set_condition;
+ 
+-	pidff->set_condition[PID_EFFECT_BLOCK_INDEX].value[0] =
+-		pidff->block_load[PID_EFFECT_BLOCK_INDEX].value[0];
++	pidff_copy_effect_block_index(pidff, sc);
+ 
+-	for (i = 0; i < max_axis; i++) {
+-		/* Omit Parameter Block Offset if missing */
+-		if (!(pidff->quirks & HID_PIDFF_QUIRK_MISSING_PBO))
+-			pidff->set_condition[PID_PARAM_BLOCK_OFFSET].value[0] = i;
++	for (int i = 0; i < max_axis; i++) {
++		struct ff_condition_effect *c = &effect->u.condition[i];
+ 
+-		pidff_set_signed(&pidff->set_condition[PID_CP_OFFSET],
+-				 effect->u.condition[i].center);
+-		pidff_set_signed(&pidff->set_condition[PID_POS_COEFFICIENT],
+-				 effect->u.condition[i].right_coeff);
+-		pidff_set_scaled(&pidff->set_condition[PID_POS_SATURATION],
+-			  effect->u.condition[i].right_saturation);
++		PIDFF_SET_IF_EXISTS(PBO, pidff_set_signed,
++				    &sc[PID_PARAM_BLOCK_OFFSET], i);
+ 
+-		/* Omit Negative Coefficient if missing */
+-		if (!(pidff->quirks & HID_PIDFF_QUIRK_MISSING_NEG_COEFFICIENT))
+-			pidff_set_signed(&pidff->set_condition[PID_NEG_COEFFICIENT],
+-					effect->u.condition[i].left_coeff);
++		pidff_set_signed(&sc[PID_CP_OFFSET], c->center);
++		pidff_set_signed(&sc[PID_POS_COEFFICIENT], c->right_coeff);
++		pidff_set_scaled(&sc[PID_POS_SATURATION], c->right_saturation);
+ 
+-		/* Omit Negative Saturation if missing */
+-		if (!(pidff->quirks & HID_PIDFF_QUIRK_MISSING_NEG_SATURATION))
+-			pidff_set(&pidff->set_condition[PID_NEG_SATURATION],
+-				  effect->u.condition[i].left_saturation);
++		PIDFF_SET_IF_EXISTS(NEG_COEFFICIENT, pidff_set_signed,
++				    &sc[PID_NEG_COEFFICIENT], c->left_coeff);
++		PIDFF_SET_IF_EXISTS(NEG_SATURATION, pidff_set_scaled,
++				    &sc[PID_NEG_SATURATION], c->left_saturation);
++		PIDFF_SET_IF_EXISTS(DEADBAND, pidff_set,
++				    &sc[PID_DEADBAND], c->deadband);
+ 
+-		/* Omit Deadband field if missing */
+-		if (!(pidff->quirks & HID_PIDFF_QUIRK_MISSING_DEADBAND))
+-			pidff_set_scaled(&pidff->set_condition[PID_DEADBAND],
+-				effect->u.condition[i].deadband);
+-
+-		hid_hw_request(pidff->hid, pidff->reports[PID_SET_CONDITION],
+-			       HID_REQ_SET_REPORT);
++		pidff_hw_set(pidff, PID_SET_CONDITION, false);
+ 	}
+ }
+ 
+@@ -837,21 +824,21 @@ static void pidff_set_condition_report(struct pidff_device *pidff,
+ static bool pidff_needs_set_condition(struct ff_effect *effect,
+ 				      struct ff_effect *old)
+ {
+-	bool ret = false;
++	bool need = false;
+ 
+ 	for (int i = 0; i < 2; i++) {
+ 		struct ff_condition_effect *cond = &effect->u.condition[i];
+ 		struct ff_condition_effect *old_cond = &old->u.condition[i];
+ 
+-		ret |= cond->center != old_cond->center ||
+-		       cond->right_coeff != old_cond->right_coeff ||
+-		       cond->left_coeff != old_cond->left_coeff ||
+-		       cond->right_saturation != old_cond->right_saturation ||
+-		       cond->left_saturation != old_cond->left_saturation ||
+-		       cond->deadband != old_cond->deadband;
++		need |= cond->center != old_cond->center ||
++			cond->deadband != old_cond->deadband ||
++			cond->left_coeff != old_cond->left_coeff ||
++			cond->right_coeff != old_cond->right_coeff ||
++			cond->left_saturation != old_cond->left_saturation ||
++			cond->right_saturation != old_cond->right_saturation;
+ 	}
+ 
+-	return ret;
++	return need;
+ }
+ 
+ /*
+-- 
+2.56.1
 
