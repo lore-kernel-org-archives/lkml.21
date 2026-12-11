@@ -1,64 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796951035;
-	b=xrW9FXDHR2WV2VyheNx0qy966GqymE/B8SePiD5sxBOcfQXubIRR+1+H7y5mNAc4d6rp
-	 7iQxlncudO/mWptfE97Tv2CfsPdirEKSJASy3GsPnIkWV//adKt+8ViGfS1LHzZUBAqoT
-	 LbmrDa0hIFxC1VcfIwYPx+BKkQHYEnhYhQu93B/9yz6kMXnHmHRS2RweMq+M/vaTGC7eb
-	 yKFfHv3D6+YtcJETe6xATDxgxDGdSaH2T7rchlK9gUjlhOZpjXzWhoKldsbcooDRjWyta
-	 eeq183XuL6pOK7oJaHt22khLU0igsSSqx4qA2JVhkgFkOmYWstbXT1d99U7Cv/lIy7A==
+	t=1796951112;
+	b=ek/F2+jM8aU2LXk0G6c1mbHzR/s+CQcgLHu5zHmvdksyTHLvtszG5BMFJwlE6fbuE2Mq
+	 2LtBXbYvc2SxLEHb3i1llRVzS/rspMEUr69iLxyTdngRsHcipZb/r4HS2pcomMtrW0Fvk
+	 vqox0fKOs0HbOSccCVdcQhKMn0H4+t2u2IE0Qc+3KI1zEwmJ6lEvfhkF815zrbCKOKCfR
+	 afEpSlOgQhElvlGI4lUBeJPfyLaqyzV7rObDUTThosHlJ76OXP1Zo+MPPC223DFBzvlT5
+	 8qdxHVldwm4tMkaCrOku30MzbliYrukvDhhUEhibSoml7XRmeT9Fn5iPQDd9f5k0sQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796951035;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=YbN47104q1/8HjtIZUQacEtAFhTIpK0PR/pqrzs0MUA=;
-	b=syDKxnBIxinDYuZnQcNVK9uP7XC5Bc2wRY3m1m2r6OTkxfFFHl/ccnv57JVQz11CoOWG
-	 pDByeF9+W+8g/HBq957pKGGR/FoHTSHlUgG8VokX0NIwf7nxcgZGPmN/1XiwIf582VxYi
-	 zbtus+UaKpf6+NhYCnxaLCukMsTZ4ZC8PsM+ie4Xyeiez3Q5AIUL/Vt0Qu0iPMH7fbcei
-	 PV8wmqsOYn2HxRxVaRcIjLsOmHX5OA7qMZt2ujZyVNl2gWKdrRfLQM/D6PGOJgKblagD4
-	 cyEZjx8L2zMEa6ee+K+agv18tAiAD1Xei+Z1hhRDiFm94fhWYdLvAMFQBi/ieS9/5VQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796951112;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xUzfDz5LAw8Q2fta8H2NStNgp6LDWQ5tIQhEBiHqQDo=;
+	b=yWqR7PbYHVSkvgvFIpkccZYeubPeg84fIQUH9J4bTnLJtwBQbB6UOYz7ewUzl7nTj2th
+	 iiPahge3tTWtPN4WtnkyWmNmvLFLCP/bp/puGUwQlugMGlY2z0LsihXR+VgzsZrSi3UzE
+	 QlFUp1UgJbGQb+HmSjnZXOtHwTVaRQJOCZQMKnPMBqwv6JSODRx2vM89drXHTkQJaOtra
+	 23OHtkEOUiIWNsXPcNtwWwkhy/UO3ioyqilscZpbg8HIA7Ht2PJYDdkTkqvfQ3L+8t2dG
+	 fVQ5O8uvPNVgeYhJ07nqqvhjQ6MarTmsBeBY59+n0/Z9054If5udVV0KVvIYlFpht8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cy0qcYHd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SQ5nxcXs;
+	arc=none smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86F9A606A335;
-	Fri, 11 Dec 2026 01:03:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AF44606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:05:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AF44606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cy0qcYHd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07A631F0092B;
-	Fri, 11 Dec 2026 01:03:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796951035;
-	bh=YbN47104q1/8HjtIZUQacEtAFhTIpK0PR/pqrzs0MUA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cy0qcYHd6O+zUsqzEFWSn2iwJOHkOAZ1DDkqJgnWoKjwZLKtxGHEZ9WgWWKk480BU
-	 JyvS1LwKNx3hcmoGhqeXduelWVZq9QNAMgXZ0ljwS09pUJlV6WH3eQ9hG02k82TbXB
-	 7/q2NxGNvjwZYcKOcjEfw5CupsV18y3d5/FBHfyZt6X5OQZKDigOJHlHajj8xscpdD
-	 Fa5U36ivEmABgKZYNg8ICIWY03UDPMeQBaPY1+gnqUbuPQXS+7P3Hin2Rv0rRNqRco
-	 t3q+0i+tCTYl7T6v0AQ+J1Fn/cWBVNSuWVtYxs2an4fOfAufBw+qIF2vZbWLUUt/nd
-	 xMiE+XHAFyzjg==
-Subject: Re: [PATCH net-next v6 2/2] net: stmmac: Add glue layer for Synaptics
- SL2610 SoC
-From: netdev-bot+sashiko@kernel.org
-To: jszhang@kernel.org
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- sebastian.hesselbarth@gmail.com, maxime.chevallier@bootlin.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- richard.genoud@bootlin.com
-Date: Fri, 11 Dec 2026 01:03:53 +0000
-Message-ID: <179695103353.3148.15803601221763947710@kernel.org>
-In-Reply-To: <20261210004105.7311-3-jszhang@kernel.org>
-References: <20261210004105.7311-3-jszhang@kernel.org>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SQ5nxcXs
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce1525052a1so39364a12.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:05:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796951111; x=1797555911; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xUzfDz5LAw8Q2fta8H2NStNgp6LDWQ5tIQhEBiHqQDo=;
+        b=SQ5nxcXsyFLxbciMNtH1+vf3IgBjbq4UuCTaA0tlIge3Lit/7tgQo/W57MvjqN91aI
+         ivw4E34Swz3ffp2El5fo+SWlL/0DIaJKoHhcgLZ9ysJfMONPIlWJFiHXZ5JkJRNBED5Y
+         Iumhyzn8Hwn5yL4KLwIfyk25QtViBYFLEHu8MJROuKIEp5AiUoEbP7+ownC+QR3vkVPq
+         pDK/XeQfE+JLRJYwUWCi8kx44HlYhu9VCLDbZKRCRK5JeShPGk2lRKuajw734Lhmsw9l
+         suV10hbJR4nyY21/jUv7nGH/h8XpRnu3Y2GZwMTggBNz2Mff8Fd0oNmqqPODisjoLHB2
+         rduA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796951111; x=1797555911;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xUzfDz5LAw8Q2fta8H2NStNgp6LDWQ5tIQhEBiHqQDo=;
+        b=0Q0gxuX80DHOBT9IMCmOeM0LNdUqWWkoQhYbVX5YY8iTQi4VjLnJS+q2tCLiRGlgu4
+         6DulyV0jrV73lwxvvR8Y1wDby7W3xeZbqjw1WklOvvVIH2WNXSbnViBWOqMu1XnBvHuN
+         GnVEIb6EjkmfNE/7UWtzxoTc0UA5XGUgrTSj5h+iAasnFuANOsIIc9KXX9j2XpbHRgyc
+         YSxBgihwESgq/PIHSi79bfd1e0Je2qb+hYlwRuHDPggp6LJJ/nzUZMIUfbyYb7kWclsl
+         QJ2lOd1d3TkG4RgbQ/n+ZvPc/5O+Dazj1Rg5vQUqL9ra+cFYnluJN4QyTjX4LzEA94OG
+         dPQw==
+X-Forwarded-Encrypted: i=1; AL+hErGBvtzZA5iCjz0VjCdvpRV4cmpGhsjEuX4FnezFnxj05VLSuogYqnHkDZ+n8ZTm1ffGCI8/sRTKse8fIvY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9+7fCZeOruVhE9Qx/POvrNPI2asJD+nH941iZgMU/f/SEg8FUz
+	XPU3kKQUn5HB9s+le/D5mpshy3P8Nrx7PiZv54yFW9Bt5EetcQ/QwtNs
+X-Gm-Gg: AZFdTZeS0rVsXe7z/LnkFySrqUfBiPsseGCLKGed3Z1xdlRZYQfA/JnnpfOdJUR0HXn
+	bi82GjDp0ekqpRzyai/nuKhnnzj54Kb+4WVuSA3WkYWhXE1TQsCtSvk1VtyEAjnW+wwbZ1Gtk6s
+	h+E7taMjpbi3Xphe1Y00/5aMqwidhEMMkcgI58VD3rHOhfO/jN/G2HCZpwP2CKUvcYpBE91WYPl
+	Pq4UmE6COgb+eSgGGMpZkDL9zRKd7omuDEQhX3tJCrBJEsqBD5XgSIRtUUDBf482TK7aSLWNqJ4
+	9IcQcAsxfYeZrZX1uEyfJ3KXZWriXgL3xQ/LBYc7F0OzdPAeDubSUaXH4j3oe4NFMfeHgsHLySc
+	LoI60X/Sg4GpgNm9mU3PqXD2dgBz2coFSMRw6uGCIa3FjlRV66Il7v67KbCgnw1Xi/mBEWZThmB
+	1HrlDX2oVgv0MbuLak+8aRA8e38DrPB9/Y1UDYVqr0ytgjBKg6GSCivCIC5wXxJpagDkdRkMgPL
+	SrB87yL3f/FUXvg0x02pX23aKODThfZ4KEWFHZ5keEqWT7CWIn52awIMnwNJR6d13bUedsOCwM/
+	n3KUF6z3grY4ZvP2yvivwrS07msRy3NrBW7+DH1I3zh695StFKaRTFI3DPRWF++6UGc47Hmst7Z
+	16LlXZUubX0P2bS1One2LQlKF2ootJ0E18/s9XCLcPQxBB6xv4oL3a/tFsTFHKlaxHW8Jo/LVQL
+	1OwXqxlTA455j7BE5X2Bt6ZdFqrD/bdjuwL1pzRw==
+X-Received: by 2002:a05:6a20:7348:b0:41d:6ec4:cfdd with SMTP id adf61e73a8af0-41f2ec85839mr907492637.7.1796951111139;
+        Thu, 10 Dec 2026 17:05:11 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195ca9578sm331872a12.23.2026.12.10.17.05.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 17:05:10 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: Felix Fietkau <nbd@nbd.name>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Ryder Lee <ryder.lee@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Kalle Valo <kvalo@kernel.org>,
+	Stanislaw Gruszka <sgruszka@redhat.com>
+Cc: Shayne Chen <shayne.chen@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH mt76-fixes v2 0/8] wifi: mt76: mt76x02 fixes
+Date: Thu, 10 Dec 2026 17:04:57 -0800
+Message-ID: <20261211010505.625785-1-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,135 +106,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Fixes for mt76x02 (mostly the MT7612U), plus one for the mt76 core tx
+scheduling, for mt76-fixes. They are independent of each other. The
+series is based on mt76-fixes: patch 3 and the A-MSDU fix already in
+mt76-fixes touch the same part of mt76x2/usb.c.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+1-2: bad-FCS frames no longer go through the station's block ack
+     reordering, and TKIP MIC failures are reported, with a station's
+     stale hardware group keys cleared so that they can't cause false
+     MIC failures.
+3:   reset an MT76x2U/MT76x0U whose control requests time out, instead
+     of hanging the wiphy.
+4-6: off-channel scans no longer stall TX for seconds: skipped txqs
+     stay scheduled, mac_stop no longer waits on TX pages, and the
+     calibration work leaves the scan channel alone.
+7:   a failed resume no longer leaves freed USB queues behind (oops).
+8:   the MT7632U ROM patch semaphore is released on every exit, so warm
+     reboots no longer break the probe.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Each patch says how it was tested. 3 was tested with an injected
+timeout and 7 with an injected init failure, 8 is build-tested only,
+and the mt76x0u and PCIe parts are untested.
 
-- [Medium] syna_dwmac_probe() in
-  drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c frees…
-- [Low] CTL_PHY_INTF_SEL in drivers/net/ethernet/stmicro/stmmac/dwmac-
-  syna.c is defined as GENMASK(4, 1), a 4-bit field.
+An AI coding assistant (Claude Code) helped analyze the problems and
+draft the code and commit messages. I reviewed and tested every patch
+as described in it.
 
---
+v1: https://lore.kernel.org/linux-wireless/20261210001619.110708-1-rosenp@gmail.com/
 
-net: stmmac: Add glue layer for Synaptics SL2610 SoC
+Changes in v2, mostly from the review of v1:
+- Dropped "wifi: mt76: mt76x02: don't send rate probes ahead of the
+  queued frames". Air captures showed that on the EDCA queue, most rate
+  probes still go out inside the A-MPDU before them, at its rate, even
+  with a block ack window of 0, and clearing their A-MPDU flag instead
+  breaks up aggregation. It needs a different approach and will be
+  sent separately.
+- 1/8: also clear status->wcid for bad-FCS frames: on PCIe, skb->cb
+  still holds the DMA descriptor info there. Fixes: tag corrected.
+- 2/8: no longer clear hardware keys when a key falls back to software
+  crypto, which could send queued frames unencrypted and could clear
+  the group key of an AP interface sharing the WCID. Instead, clear a
+  station interface's shared key slot when its group key is removed:
+  a station never transmits with it. Fixes: tag corrected.
+- 3/8: also switch the register accesses to ones that read 0 and write
+  nothing once the bus is hung, like mt792x, so the tx status worker
+  can't spin on a FIFO that reads as ~0; set the timeout handler under
+  usb_ctrl_mtx.
+- 4/8: return the skipped txqs once the scheduling round is over, so
+  that one put back at the head of the airtime schedule can't end the
+  round before the txqs of other radios.
+- 6/8: don't queue the calibration work again while scanning, so the
+  run queued at scan completion isn't delayed. Fixes: tag corrected.
+- 7/8: set needs_binding instead of queuing a USB reset from the
+  resume callback, which could deadlock against the resume of the
+  wiphy device. Fixes: tags corrected; subject changed from "reset the
+  device when resume fails".
 
-This adds a glue driver for the DesignWare GMACs in the Synaptics SL2610
-SoC. It configures the PHY interface mode and the routing of the shared
-MDC/MDIO signals through the system controller. Only the MAC with an
-enabled MDIO child node provides the shared bus, and a driver-wide atomic
-claim rejects a second provider.
+Rosen Penev (8):
+  wifi: mt76: mt76x02: keep frames with a bad FCS away from the station
+  wifi: mt76: mt76x02: report TKIP MIC failures
+  wifi: mt76: mt76x02u: stop USB register access after bus hang
+  wifi: mt76: keep skipped txqs scheduled while off-channel
+  wifi: mt76: mt76x2u: don't wait for TX pages when draining RX in
+    mac_stop
+  wifi: mt76: mt76x2u: don't calibrate the channel being scanned
+  wifi: mt76: mt76x2u, mt76x0u: rebind the driver when resume fails
+  wifi: mt76: mt76x2u: release the ROM patch semaphore on every exit
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-> new file mode 100644
-> index 0000000000000..29ab6286b1a6b
-> --- /dev/null
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-> @@ -0,0 +1,169 @@
+ drivers/net/wireless/mediatek/mt76/mt76.h     |  1 +
+ .../net/wireless/mediatek/mt76/mt76x0/usb.c   | 14 ++-
+ .../net/wireless/mediatek/mt76/mt76x02_mac.c  | 27 +++++-
+ .../net/wireless/mediatek/mt76/mt76x02_usb.h  |  1 +
+ .../wireless/mediatek/mt76/mt76x02_usb_core.c | 86 +++++++++++++++++++
+ .../wireless/mediatek/mt76/mt76x02_usb_mcu.c  |  5 ++
+ .../net/wireless/mediatek/mt76/mt76x02_util.c | 10 +++
+ .../net/wireless/mediatek/mt76/mt76x2/usb.c   | 14 ++-
+ .../wireless/mediatek/mt76/mt76x2/usb_mac.c   | 10 ++-
+ .../wireless/mediatek/mt76/mt76x2/usb_mcu.c   |  8 +-
+ .../wireless/mediatek/mt76/mt76x2/usb_phy.c   |  8 ++
+ drivers/net/wireless/mediatek/mt76/tx.c       | 33 +++++--
+ 12 files changed, 196 insertions(+), 21 deletions(-)
 
-[ ... ]
 
-> +#include "stmmac_platform.h"
-> +
-> +#define CTL_PHY_INTF_SEL	GENMASK(4, 1)
-
-[Severity: Low]
-Is GENMASK(4, 1) the right width for this field? The driver only writes
-the standard 3-bit DWMAC phy_intf_sel encodings, PHY_INTF_SEL_RGMII (1)
-and PHY_INTF_SEL_RMII (4). After FIELD_PREP() these become 0x2 and 0x8,
-so bit 4 (0x10) is never set.
-
-syna_dwmac_set_phy_intf_sel() does a read-modify-write with this mask:
-
-    return regmap_update_bits(dwmac->regmap, dwmac->rgmii_ctl, CTL_PHY_INTF_SEL, phyif);
-
-So bit 4 of the interface control register at 0xa18/0xa3c is cleared
-before every MAC reset, which happens on each open and resume.
-
-The SL2610 selector might really be bits [3:1], with bit 4 a separate
-control such as a clock direction, clock enable or delay setting. Would
-its boot or firmware value be overwritten here in that case?
-
-If bit 4 is part of the selector, or reserved within it, could a comment
-or the commit message say so?
-
-> +#define CTL_PHY_INTF_RGMII	FIELD_PREP(CTL_PHY_INTF_SEL, PHY_INTF_SEL_RGMII)
-> +#define CTL_PHY_INTF_RMII	FIELD_PREP(CTL_PHY_INTF_SEL, PHY_INTF_SEL_RMII)
-
-[ ... ]
-
-> +	plat = devm_stmmac_probe_config_dt(pdev, stmmac_res.mac);
-> +	if (IS_ERR(plat))
-> +		return dev_err_probe(&pdev->dev, PTR_ERR(plat),
-> +				     "dt configuration failed\n");
-> +
-> +	/* Require an explicit, enabled MDIO child; do not scan a legacy bus. */
-> +	if (!of_device_is_available(plat->mdio_node)) {
-> +		devm_kfree(&pdev->dev, plat->mdio_bus_data);
-> +		plat->mdio_bus_data = NULL;
-> +	}
-
-[Severity: Medium]
-What happens in syna_dwmac_probe() if the MAC has no MDIO child, no
-phy-handle and no fixed-link?
-
-In that case stmmac_mdio_setup() allocates mdio_bus_data only through the
-legacy path:
-
-drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c:stmmac_mdio_setup() {
-    ...
-	legacy_mdio = !of_phy_is_fixed_link(np) && !plat->phy_node;
-	if (legacy_mdio)
-		dev_info(dev, "Deprecated MDIO bus assumption used\n");
-
-	if (plat->mdio_node || legacy_mdio) {
-		plat->mdio_bus_data = devm_kzalloc_obj(dev, ...
-    ...
-}
-
-This block then frees it. Probe still succeeds, but the MAC has no MDIO
-bus and no PHY reference. stmmac_mdio_register() returns early, so
-priv->mii stays NULL:
-
-	if (!mdio_bus_data)
-		return 0;
-
-On open, stmmac_open()->stmmac_init_phy() finds no phy-handle and falls
-back to the PHY address path.
-
-With the default phy_addr of -1, open fails with "no phy found" (-ENODEV).
-The log also still says the deprecated MDIO bus assumption is being used.
-
-phy_addr can also be >= 0. The stmmac phyaddr module parameter is applied
-to every instance in stmmac_dvr_probe(), and the deprecated snps,phy-addr
-property sets it too. Can that lead to a NULL pointer dereference?
-
-stmmac_init_phy()
-  mdiobus_get_phy(priv->mii, addr)    /* priv->mii == NULL */
-    mdiobus_find_device()
-      return bus->mdio_map[addr];
-
-The core's missing priv->mii NULL check is older. This glue does seem to
-be the first to make that path reachable from a DT-based platform.
-
-The syna,sl2610-dwmac.yaml binding requires compatible, clocks,
-clock-names, resets, reset-names, phy-mode and syna,syscon. It does not
-require phy-handle or fixed-link. The rule that non-provider controllers
-must use phy-handle appears only in the description text. A DT that passes
-the schema can therefore reach this path.
-
-Should probe reject the case where there is no available MDIO child and
-neither plat->phy_node nor a fixed-link is present? The schema could also
-require phy-handle or fixed-link when the MDIO child is absent or
-disabled.
-
+base-commit: 7ec7ce74c41551aa39e0c1d6a69c4a2c66377c32
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210004105.7311-1-jszhang%40kernel.org
+2.56.1
+
