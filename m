@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001071;
-	b=5kGjuxw9Ab/WHPmUy1Pwj2HEq+Jpa050VnlyFY/prplgvmy8N5pvaozT7jox8BR4AAue
-	 t86TdfU0yWLWe+T3wkXNjFbWbOtKb9NJwQcTLMApTSu2L9bc0bXQZMVVOmItSi34VpCcc
-	 wxnD1bJjWw5zXWghUUWKRyq3zoWQG5i0xvqbsyoy7MSbpUbg2XN2GnOU7kcKDnAb538ht
-	 hSSMpUCkRMjssQoHCFaF4MRMdw8Qx7WwbboHJdqVyzRTtBZoTxkifrtkimpFcmLWE5zJQ
-	 wEKdC076zCB1eogoybBwGKwE8mEPvMuQmXxAYFs/gQ5+Y7aDEQhHM82noxqrmxsDNyg==
+	t=1797001093;
+	b=mrQqEVqV2IT7eisNIGlVpdNMvijJXCVEJ8u4cmnG7Qj8rKfcb+/6m9LG6XjdEV6FV//X
+	 cGqMmUlRgWqEn/MBIX8rgg2jVsS/9oBa/Mck9WG+fnQA5WHZsDnoK1R1o1QafkjQsan3k
+	 jjvurWM6iSZ1uzhtWEPjZqs3QDFn1AhHHqTzq7feC1P5pigRSAN3klsJOOb1lHyxaPJhO
+	 xAl/4CeMadC5qevD+2k/3f0cabrNgMXOKd/JUuL7qUPS/Xrw9CTGdpU8xOFCtgUv2nfqQ
+	 THmVxyAmhe9qy9ddQvcn8pXJ/6qUEUKX2AMCJ1MsyrqWsG6b794EmR3NLeqT4TgZwDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001071;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001093;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=bQHr3Bm45zgvk+erg6vhgeUYCh8vMjdW/ytMkyEGQi0=;
-	b=OaK+nU5Tt7tZPfzAAZErlgW7hhrvR9FJCkb7sPYIVTf0zQZVIohSGKwYEzIaZ5Mb1EDy
-	 4k6hmC6tzDCgSZRMqFzVFpII+H+ZPxihO2wdXH6xSuifquyCisYFeCYomEa4KPs7Xg4d0
-	 1tTVGUkaMBMClD6Cj5l4KriaRmKSTGI8hgNKURNyi8Esa5+JEn0XyIkzQ/5yo05tNe20E
-	 wj0aHgogyczrMWFK90pBRa64/LYV/qVZJ3/OFydytSLt/vA/GwiP70cL9/bbUJoH60SgW
-	 yvpdwZlJhUa2AZh9ueO29JftBWXHNnxe1rr9ptU98ClroOhQqYTqpfi5VeQ3At1wm6g==
+	bh=8TaTEJVMW831LZq5YLyCJkuwQgPDpSYbLYTzVLthsSw=;
+	b=R/bx+FCVPdkvMDsYPZUO58ASifm1ycyiKPwDFSy/eAS5cLRao65RZb+YDnpRUHgybCI3
+	 l7UiMDbjMpLrRZfLa2vr6pKc8LkbebM0z8gZWfXFW/fIHj1q83+EopL7xf7m4rsOhagiE
+	 yWeJYzojXXQ3jl7dzX5RBqJdrEmzXLinmVXSqyqe2M5yvewKuCnj6TPX4pZAADAOJ5BNv
+	 gNuTEC60jvWTCvp/efw1sz8F7IK/y+2yVQNCaQAtoEhYO+r8aCoODr13M2PlQPk7PX8Uk
+	 5vAZfxaK1A8n6X1MEjDC0bwqpZiTOWNY6wg0iMvl1KHtJgrmKj7ZsYiG/fCZQ+gQ8rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=oRXbJXIZ;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=DhfBKPK4;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5679606A331
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:57:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5679606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D0AB606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:58:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D0AB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=oRXbJXIZ
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so553031f8f.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:57:50 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=DhfBKPK4
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so8362165e9.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:58:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797001069; x=1797605869; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bQHr3Bm45zgvk+erg6vhgeUYCh8vMjdW/ytMkyEGQi0=;
-        b=oRXbJXIZdmCRQ5Z3dTEixSYTBDJtFixtrnexzQ+/edmgRa6gjczQ3K155LvIIuCM+J
-         69u/vNj0+I2CcDNNoAKL/+tRGCRj7buLFNAUYSjZmdUbnKzmA+y+54xQmpst8UrywTLx
-         MxJwqNcq9HowdItxONKQzS2BErZvEfdE8bSpEXIkvnn1qv4Ns14EeuZtyc3fuCu0rjG3
-         tM6EDXvtlsPjSANu99mZZgYP8ArcPcJPRozGIrblFE8XEdl5NiJVUi8dEcJqRZVeZkpA
-         T0wf9l59mLY8xuSO5iPsqW2FI7wcYAMaGrmxYDh0Lbw85SezxC7GdKow4w1q8c11U1Ew
-         QvMA==
+        d=suse.com; s=google; t=1797001091; x=1797605891; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
+         :content-language:from:references:cc:to:subject:user-agent
+         :mime-version:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=8TaTEJVMW831LZq5YLyCJkuwQgPDpSYbLYTzVLthsSw=;
+        b=DhfBKPK4cwXPUmaHo+g85A9srZnfONsQ756I4ioK5jzMMFCDNgtPMhJvHG6NCSY6D6
+         7IP3JYViywcoAwNiWnDbjCHvQhrUKYbL7CeyjboqIN0WUepq8tq9Y9WYBBuOIrs/dAdT
+         dB337n+tMgJO+x3iwkRufGlnM/6XOvpc+UZbwDZIZ5irbXSq//hBAkNNAI8BGmkXsu1+
+         wwIRQjsW2b4xlyX6CuB9M9SAc95B6LMQa7Pp/sqWDPqT+BqWDqwgcc08e3ItbwkOiHe6
+         Ab9pz8W6gK//QVtKDXBC/dllVqQSc+MRy6P9Jn9UMhwkam175PTGye9hGdTXn/uRBCXX
+         X9sg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797001069; x=1797605869;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bQHr3Bm45zgvk+erg6vhgeUYCh8vMjdW/ytMkyEGQi0=;
-        b=sZu/Gk1JHe7QvjnqLsA9Isi3/WWXYSL0dqXg46TvC6fb9csL4wKGEgNJnKYjk+uoIm
-         rWylZBqTHlT1OCFf2cB/LUQ+IonDbcs2EmPo1FFGYxKfjhnb4UcAMH4hATZVFBAmQWe0
-         kYOZhD7g7ikRle/6eyqqscDFdPgUelxaWqn2rmE/+Rl5bjmDhvbbqnpS0/IriEE5nwEw
-         5XIAhZ1z71Atv/7lojadL7OAd1oPw8+l+TvAIDDSgZevnEmYUJg9CTDDHdKtq5nx0W6P
-         JXcIcAejpMMg9hK2mw96AcUv1qTNJyAlUMjkWQNhXq4ZXL15J94S7kcOjDXYVVrmWuRV
-         OBAA==
-X-Forwarded-Encrypted: i=1; AL+hErHVY5ScYkp+ALRYIlrWk1UBOAoEjncbrMeSEbozVdBLpZr98wKpqNKCP7rmwKbpvjfqj71gU+tJh0gG8j8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjnpjmFKrgGfJ7FW1sf1RrvNPAss1+wZfwAwHs/ze0nhAeop3T
-	TTQ29we4SkP58ZjE/0tcz0W9qt886QZXu4xjSLhaarxa1DRFTJClrEIKxE5fm8hbc3Q=
-X-Gm-Gg: AZFdTZdn/TVGbcWrajX+CeWinCorTgh9D+WBphaM9w+Yv90DDz9iMEe3DXj5/nfEN0M
-	pzzNxdy+0rFm3vxV6xs2wvIl6V9q8Oc8Rnb8JEYmz0p6oCVvvrE5EHdrubKBEOB8ZBcWeiLOCJc
-	SbWapT6KHcCCnopt/+3YXSaW3iNJ8Egy5oEtU9r5Z7jOC57IRr2uhB+gPGTfm/G59bxcj7Nyrqo
-	m88JoRQVxl2KmvklRnpo293mpR52ChAhv3H+SESVPa3CUbZOuAFr/0jY+uYMWakaBpkQfTBlSEv
-	G1GqM3D4zoUPnTZIhcpWGa7gjRHepyFkeFd6mfLWxR5rYN7preAJGiBXljunk2gr3ZE8sGw6COU
-	IAj6APsvr+9c/3A/lLlwvTShMWQfdHbqyFCGsQzeic1V+JV/n1BIz0Gfkwb3jX+rPPuIYe4oEzB
-	+3/SOMMEfAczO8Z/bYdESAwN7hfBs+BAXNGQViq+FuGHrkrEidtBpIesQZP0sS0YwBDyp3jeWri
-	n4nX+q0jGeJrfeNnKv2hKDxGhEGTz3V5vhyqJ1G3nflb0uMC1tv/FCtfy6CXH/VjzcBJbIgyiOu
-	IOI5S6IHcI0qTvDVlnpPoeeR0EDQsVJf1w==
-X-Received: by 2002:a05:6000:2b85:b0:492:b221:ac38 with SMTP id ffacd0b85a97d-4e33d26617dmr3752597f8f.26.1797001069279;
-        Fri, 11 Dec 2026 06:57:49 -0800 (PST)
-Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342fc23f8sm6489091f8f.51.2026.12.11.06.57.48
+        d=1e100.net; s=20260707; t=1797001091; x=1797605891;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
+         :content-language:from:references:cc:to:subject:user-agent
+         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=8TaTEJVMW831LZq5YLyCJkuwQgPDpSYbLYTzVLthsSw=;
+        b=kf/VQHZvRZlSkMyT23QBCCcshv80uX/TtiYUZVqCFv6y6lYKP6waT/PmNz0vDJQSD6
+         RU0AxJqe2LXA/Ie4dyZ3ONAaUAnFmWQywpo1HZF2Aat51wU0Z75rn16JmHYvCe4e40Mo
+         lLHpcT2RUu3IaiMYnTsEFuCnsmMbOwqBpf5oQ9TpK86FlpCwkbWjWqiKPjqvVHXP0p6Q
+         l8Tk47cwPxXqlNF+2jtAbOIbSQU33kE2wmt5iQ26Eq9mNJrG6W8X/UqLqHn1tWOrlIDt
+         3w2cHANp2UP9s3RABUlfmWwEB5OPQy858Vl6QaOMznvt4gBwptgJxxRkA/nwoMGGej3c
+         klfg==
+X-Forwarded-Encrypted: i=1; AL+hErGcEsuk/BO6zbcGSpJUkkGxyqo/YJyPzbCbIGgvxSu164VAdZoQFdlyMQUUQ/O0TuHHuZ9jU6dQq6XpVZo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/wKaBjLKdqATRoUUM/OCop6+JvIBEQvsrfj8VpGB8hz9nPMzKP
+	Pb+7l/AwWDoyIiAWLKrOCRTjHBxf7CZf2u66Nu89Wd8ETkNJcCJcIxMHX5MCsRpMKeA=
+X-Gm-Gg: AZFdTZc36lxkxS6Q7CB1lugqzLGKwhU8JE7FHrjAGmIdqtPtRQcxTcN9oV9xFcHSLlq
+	mlIi+6nRv8POoyUt8iqe9kfwvdrfiKd2eKRSvoG/SDHGsVliWFnT3wN02DhUUSC5B+zl0hqllzO
+	ytYa78eMG0U2Aai1ln1b7Pj8Ly68eIxMASO3NGw3xSMdhUPjw3hz/WceOpRyPW3mVLEUuogl8Gf
+	QjwICnRst79KD0vtaLY13aiDcFxBhG+WWThm0Q6/JMWGCoxWm+TAHfR7vGxLeps/wDNKIe4xZti
+	Uz1I5DK3Wge5+K/9xYrOwGvBWfdJW/yCxQH+NeKxe2gsJtyVCYrfHlKvSb6JCc+OlLJK1SNZR5u
+	vRpM2cgjeGKa4umX2l/J7K0RwjRk3Jtfa2J9+fCcWPApldp1zLp8qRycf3jj3lpl9jjpXguzcBZ
+	QzQ9Qcc2dM2TDm5ovOABJiLamUVm/Fjcky2TYFa+g5e6b/KNrXamajnCoUJQ9P6ERCR99RD5Cey
+	Me3LCCFZhMirgO50BOT8dYWTIpQvf9HrY+5ChqIFZAfwyrUcS8V4xIwoj8GTfOBZzgOnlZxB6uS
+	JxV8u71ncaq8DcJZ2BaP/gGdQ1Yjtt8BO+AerBmc7vN0Q/oBXy8=
+X-Received: by 2002:a05:600c:3e16:b0:4a2:133:45e1 with SMTP id 5b1f17b1804b1-4bc27a34069mr56077795e9.24.1797001090917;
+        Fri, 11 Dec 2026 06:58:10 -0800 (PST)
+Received: from [10.20.0.214] (ivokam.ddns.nbis.net. [109.121.139.111])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4d7a70sm45466415e9.14.2026.12.11.06.58.08
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 06:57:48 -0800 (PST)
-Message-ID: <44d6eb01-0fee-4f42-a4d3-7d7005bd8a72@linaro.org>
-Date: Fri, 11 Dec 2026 14:57:47 +0000
+        Fri, 11 Dec 2026 06:58:10 -0800 (PST)
+Message-ID: <744be9e2-8403-437d-8689-051334753169@suse.com>
+Date: Fri, 11 Dec 2026 16:58:07 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,87 +93,135 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] perf/core: Clamp wakeup watermark as unsigned long
-To: Hans Lin <tsehanlin@google.com>
-Cc: Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, linux-perf-users@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>
-References: <20261211035632.2181390-1-tsehanlin@google.com>
- <20261211035632.2181390-2-tsehanlin@google.com>
+Subject: Re: [PATCH v3 5/8] KVM: TDX: Report maximum Quote size in TDX
+ capabilities
+To: Peter Fang <peter.fang@intel.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, linux-kernel@vger.kernel.org,
+ linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+ Xu Yilun <yilun.xu@linux.intel.com>, Jason Gunthorpe <jgg@nvidia.com>,
+ Tony Lindgren <tony.lindgren@linux.intel.com>, Chao Gao
+ <chao.gao@intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>,
+ Binbin Wu <binbin.wu@linux.intel.com>, Sohil Mehta <sohil.mehta@intel.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Kishen Maloor <kishen.maloor@intel.com>,
+ Elena Reshetova <elena.reshetova@intel.com>
+References: <20261204182022.324230-1-peter.fang@intel.com>
+ <20261204182022.324230-6-peter.fang@intel.com>
+From: Nikolay Borisov <nik.borisov@suse.com>
 Content-Language: en-US
-From: James Clark <james.clark@linaro.org>
-In-Reply-To: <20261211035632.2181390-2-tsehanlin@google.com>
+Autocrypt: addr=nik.borisov@suse.com; keydata=
+ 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
+In-Reply-To: <20261204182022.324230-6-peter.fang@intel.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
-On 11/12/2026 03:56, Hans Lin wrote:
-> In perf_mmap_rb(), event->attr.wakeup_watermark (__u32) is passed
-> unvalidated to rb_alloc(), which currently accepts a signed long
-> watermark and forwards it to ring_buffer_init().
+On 12/4/26 20:18, Peter Fang wrote:
+> Add a "quote_max_size" field to KVM_TDX_CAPABILITIES so userspace knows
+> how big a Quote buffer should be for KVM_TDX_GET_QUOTE.
 > 
-> On 32-bit kernels, any wakeup_watermark >= 0x80000000 converts to a
-> negative long. ring_buffer_init() then computes min(max_size, watermark)
-> as a signed comparison, storing a negative value in rb->watermark
-> instead of clamping it to max_size.
+> Quotes can have different size limits. They depend on the signing
+> algorithms and platform configuration. A value of 0 means quoting isn't
+> available in the TDX-Module.
 > 
-> Change the watermark parameter of rb_alloc() and ring_buffer_init() (and
-> max_size in ring_buffer_init()) to unsigned long, and clamp rb->watermark
-> to LONG_MAX as well. This keeps the clamping unsigned and ensures
-> rb->watermark is always non-negative (<= min(max_size, LONG_MAX)) on
-> both 32-bit and 64-bit kernels.
-> 
-> Analysis and this changelog were prepared with assistance from an AI
-> coding assistant (Google Gemini).
-> 
-> Fixes: d57e34fdd60b ("perf: Simplify the ring-buffer logic: make perf_buffer_alloc() do everything needed")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Hans Lin <tsehanlin@google.com>
+> Signed-off-by: Peter Fang <peter.fang@intel.com>
 > ---
->   kernel/events/internal.h    |  2 +-
->   kernel/events/ring_buffer.c | 13 ++++++++-----
->   2 files changed, 9 insertions(+), 6 deletions(-)
+> v3:
+>   - New patch.
+> ---
+>   arch/x86/include/uapi/asm/kvm.h | 4 +++-
+>   arch/x86/kvm/vmx/tdx.c          | 6 ++++++
+>   2 files changed, 9 insertions(+), 1 deletion(-)
 > 
-> diff --git a/kernel/events/internal.h b/kernel/events/internal.h
-> index c03c4f2eea57..e9bddd0fea11 100644
-> --- a/kernel/events/internal.h
-> +++ b/kernel/events/internal.h
-> @@ -80,7 +80,7 @@ static inline void rb_toggle_paused(struct perf_buffer *rb, bool pause)
->   }
+> diff --git a/arch/x86/include/uapi/asm/kvm.h b/arch/x86/include/uapi/asm/kvm.h
+> index 9326f48c0d377..ee32d5225985f 100644
+> --- a/arch/x86/include/uapi/asm/kvm.h
+> +++ b/arch/x86/include/uapi/asm/kvm.h
+> @@ -1012,7 +1012,9 @@ struct kvm_tdx_capabilities {
+>   	__u64 kernel_tdvmcallinfo_1_r12;
+>   	__u64 user_tdvmcallinfo_1_r12;
 >   
->   extern struct perf_buffer *
-> -rb_alloc(int nr_pages, long watermark, int cpu, int flags);
-> +rb_alloc(int nr_pages, unsigned long watermark, int cpu, int flags);
->   extern void perf_event_wakeup(struct perf_event *event);
->   extern int rb_alloc_aux(struct perf_buffer *rb, struct perf_event *event,
->   			pgoff_t pgoff, int nr_pages, long watermark, int flags);
-> diff --git a/kernel/events/ring_buffer.c b/kernel/events/ring_buffer.c
-> index 95f4fbdfd276..39448cdf758c 100644
-> --- a/kernel/events/ring_buffer.c
-> +++ b/kernel/events/ring_buffer.c
-> @@ -311,12 +311,13 @@ void perf_output_end(struct perf_output_handle *handle)
->   }
+> -	__u64 reserved[250];
+> +	__u64 quote_max_size;
+> +
+> +	__u64 reserved[249];
 >   
->   static void
-> -ring_buffer_init(struct perf_buffer *rb, long watermark, int flags)
-> +ring_buffer_init(struct perf_buffer *rb, unsigned long watermark, int flags)
+>   	/* Configurable CPUID bits for userspace */
+>   	struct kvm_cpuid2 cpuid;
+> diff --git a/arch/x86/kvm/vmx/tdx.c b/arch/x86/kvm/vmx/tdx.c
+> index 704a267e9f8be..5118498a3f351 100644
+> --- a/arch/x86/kvm/vmx/tdx.c
+> +++ b/arch/x86/kvm/vmx/tdx.c
+> @@ -189,6 +189,8 @@ static void td_init_cpuid_entry2(struct kvm_cpuid_entry2 *entry, unsigned char i
+>   static int init_kvm_tdx_caps(const struct tdx_sys_info_td_conf *td_conf,
+>   			     struct kvm_tdx_capabilities *caps)
 >   {
-> -	long max_size = perf_data_size(rb);
-> +	unsigned long max_size = perf_data_size(rb);
+> +	u16 quoting_sessions, quoting_threads;
+> +	u32 quoting_max_size;
+>   	int i;
 >   
->   	if (watermark)
-> -		rb->watermark = min(max_size, watermark);
-> +		rb->watermark = min3(max_size, watermark,
-> +				     (unsigned long)LONG_MAX);
+>   	caps->supported_attrs = tdx_get_supported_attrs(td_conf);
+> @@ -207,6 +209,10 @@ static int init_kvm_tdx_caps(const struct tdx_sys_info_td_conf *td_conf,
+>   	for (i = 0; i < td_conf->num_cpuid_config; i++)
+>   		td_init_cpuid_entry2(&caps->cpuid.entries[i], i);
+>   
+> +	if (tdx_quoting_enabled(&quoting_max_size, &quoting_sessions,
+> +				&quoting_threads))
+> +		caps->quote_max_size = quoting_max_size;
 
-Isn't there the same issue for aux_watermark? Probably makes sense to 
-fix both at the same time. But for this patch:
+Those 3 members really start to look as if they have to be cached in 
+tdx_sys_info in a sub-struct, similarly to how the rest of the config is 
+done?
 
-Reviewed-by: James Clark <james.clark@linaro.org>
+> +
+>   	return 0;
+>   }
+>   
 
