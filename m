@@ -1,98 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.30
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796980512;
-	b=Pu8ujK1SvFlZOQ+TlPqEMmPRX5J+CWD36RDUeRGXfu4ICS31EEu/7gMDa0J75TfKd2xW
-	 iwZUasO2g/eSoF4ETEeXHW6Qwvz0PnMes3juiKz/S3sBAPJAzMMQyw+y1M3ZDuQYrrGpC
-	 tpwy4YWaF6ug6pKtAe3lWu+CuG2YufckKgW3rw/au50vHQdfZks+FfFYJRFBYrXk6ktbU
-	 TE/q+ZmWwvUTxExFstS8LHUAMQtm0hjurEmwkLpkPM9ssgzA4AVbqa8fz8S4u4krP2OZ8
-	 pUv95yFs8Q0jcDwYWWwI9dKcvJ9MaTf1uH+4b/Kezmiy6eOFTcIgnuJ8i23G5YZHszA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980512;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=QhsXe7q6qHSQmdaWMRFYGtHcuFvlV7RfWG1oA6Qh6B8=;
-	b=ogC9egcnmSFjeN7UdCJE2uYGMPOorVptB5PhUHhljEwQgZ8eDg9sAW+tsVgTfoVE85dm
-	 l5USxr2Kqhm3twa1oticXh657ZSrtQIyK3Vk/VsRMvuQVtkvxB6Wlu15n+RmtG4LKlnNs
-	 KdTeYAGx+p/c9gafKzOVr3xt8j5Vl4iQMcl7lVQVq4lAE4X0gOC9zm238Yl8X3n+8x4et
-	 /w32dYkL5RZhMfliqWpz2TgD/9RN6h6pQ8UlqpINYr1l/jWaGoASla5TfLY1A3KPOhgRE
-	 D+iGy8RlZyeL9Dm8/SMwaEnkgsL2HMe8CFIleaJCusdfaJfpxpAZ7IF4TpbPhtgV9gQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=utc4gYoJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.30
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012030.outbound.protection.outlook.com [52.101.48.30])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796980571;
+	b=QO2gmImprYHfbABcxCdImLLzdf7JMZkTJsQ8osmBFTK1+xoYtjVM3ubBDYXVfk2wHaiJ
+	 vWbvzhjS98R2mlyacKd9YlUyJnH4BaLd46cCzfepsUid6aiVKm/ldXVMclrf8dEZ6nAtM
+	 CILCnxhlF2n4PAKsnJJO2DeKSUeWmU6y+9hLqX9ERbiqYc7wP0dUzpp226emVx3/yy1LZ
+	 wBH9xzDqeoYvwcxoZRcMJE+TXAS+3pwXIEhdW2sEFyTL2n+ilgR77W1l47vWjAYfYVP2o
+	 6V0DeFCao5SYANCRDzwDzaaE4S545IcJSX6ne0b3hhjpO8Fg+KRlVu6Z5JCfhJYwi0g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980571;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=WHVRWMXFCPGRG1B4D1yAV61WUY1pEMQ84kNKC1FoDjs=;
+	b=eoEbK7NuVmHLnvXf6FX/u7XPY3OOckmqy+trqBg6P5nlaiTcP2X/ZXJLH2H6Ad8T8uu6
+	 B5odUG5+n1KVSA2wCqJgAwYw6yhKCJsw54o1VXgE63KbBHX2wxlmOZHGDz1YwRe+bVew7
+	 6xMJQHSDebWoDCtZ3YixJ45PDhT2ow+UUUKvyWUDCq6RZiPYbf65GxFaCltidVLLYX7gE
+	 nmmsE6vNwg7yWsIqTOdYch8RtgUZPoXY5l7Z3tatF9iPiseO0Ufd2Vpu7NmISz/4Df9ng
+	 4TkeqYbY0HKWYnYmny30XF+GbQ8RREZ1JGMJ4Xofs3flocEWSkObq1A7dxG3Hzxy3DA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b="R0jzBy/7";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=JXSX7iHR;
+	arc=none smtp.remote-ip=103.168.172.158
+Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99122606A690;
-	Fri, 11 Dec 2026 09:15:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99122606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B95606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:16:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02B95606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=utc4gYoJ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=g+3VVroKD4ALfMhES7MiSDy3SvPeuMNwQGtIVeqAxHlhU5XY+6Z/yhc3j+RvyH/+BhmbHGc/WTSS3tz+BRME3lZAltDjOzqqRCq0d58MlPIafEtvt8R9Zupe3IHPprQtFP8Yq7Wqth6Kd32o4cmREK4aGvQR7p1N6PpovdkceLxPqN5vV/9dBbZNGL7syGbL7tS+oAL2/qYy4yDmohkUhaoaua+BCfLNLKRUz6VpN4LsKE8ZwFyjchMLI/3FNOXUielST13+ukqUgRIMw5aSiZLOc0ouMJ8Mlge/3ke5Qpck8JDjMm6SpRShVqiXtixWhr/dNaogs++trdFdswAqxw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=QhsXe7q6qHSQmdaWMRFYGtHcuFvlV7RfWG1oA6Qh6B8=;
- b=c1g/sAwp+16KTOdwBOFGNR5N2VrkF3QJxGJcGW9tUTB5SJUfC3ZkP2K5X8l1ZIS/hejV1K6NBIArWVkDMla2xVeVI3Bxg1J63HZO+rN9oBn2IISi5pP7q53e621lqBLBqhq7eyZPd1o6aV8EFHpsFqIEK4Jl4pP8HwWF5n5QPLn65bT1KVe8kFQXln6QI2TxiWOFrdub9p8KT+Op9T8F/VC3cgUR2fmZjMpLEt3Ns/h5b/HpGpMTQWVbZepRq0/KZpKer6ALIHhH4h/vPNmyP7QZEuLmf04ng18UTRcraLDhVLtiH4ixFQ2XZaeasHlw1Q3Dx7RhNMGrLM7MKets1g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=QhsXe7q6qHSQmdaWMRFYGtHcuFvlV7RfWG1oA6Qh6B8=;
- b=utc4gYoJJbz2rtPWG0ukqeEoZHvrPUa4kgjMto1vO8jHvb9vIr5TyzQb/3rEqUIQ2RjQcQEKoumQuRzhdeBL6MzQ7hjd++ALoc9tlavwbWIrqJ8MKU8uqls0xNh+CusNZg37FtEoQuiqjpqH2H7bsqeECZlzLUULjVYa9ziYEdOkaO0EguaP/N8EshE56Av0vpbFw2M9Jh64AlJQ6La7/NgmJPyjdwKMFImIKqxYSFe5g+17nYD0hOriNiftvj4w3JL14/m7iM6XCzIoACKrC631Z0R2LUVKDPnhcIr0T5M02QLgIeQna0uQKIKIgwWTly0AHBLiof+7m7xwEZqs8Q==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from PH8PR12MB7110.namprd12.prod.outlook.com (2603:10b6:510:22e::11)
- by PH7PR12MB6788.namprd12.prod.outlook.com (2603:10b6:510:1ae::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 09:15:06 +0000
-Received: from PH8PR12MB7110.namprd12.prod.outlook.com
- ([fe80::736a:e1be:ec64:5740]) by PH8PR12MB7110.namprd12.prod.outlook.com
- ([fe80::736a:e1be:ec64:5740%6]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
- 09:15:06 +0000
-Message-ID: <d716b0dc-6c7d-4d8d-9881-f9a61e2b83ea@nvidia.com>
-Date: Fri, 11 Dec 2026 09:15:00 +0000
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] gpio: tegra186: Disable unhandled interrupts instead of
- warning forever
-To: BouziguesAlexis@JohnDeere.com, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>,
- Thierry Reding <thierry.reding@kernel.org>
-Cc: Prathamesh Shete <pshete@nvidia.com>, linux-gpio@vger.kernel.org,
- linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261210-tegra186-gpio-unhandled-irq-v1-1-7447c3c964d5@JohnDeere.com>
-From: Jon Hunter <jonathanh@nvidia.com>
-Content-Language: en-US
-In-Reply-To: <20261210-tegra186-gpio-unhandled-irq-v1-1-7447c3c964d5@JohnDeere.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MM0P280CA0081.SWEP280.PROD.OUTLOOK.COM
- (2603:10a6:190:8::31) To PH8PR12MB7110.namprd12.prod.outlook.com
- (2603:10b6:510:22e::11)
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=R0jzBy/7;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=JXSX7iHR
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 032A91400266
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:16:09 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 04:16:10 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796980562;
+	 x=1797066962; bh=WHVRWMXFCPGRG1B4D1yAV61WUY1pEMQ84kNKC1FoDjs=; b=
+	R0jzBy/7Dvn2wMjgyFQiCksfynp/ZRV1a3uofctCjOmRMbr0kQAey4Pp0LUbwAIO
+	7aspY8ZseSkJ2XdoXI9UwbogNNpc6bj+v1SlJJK5t1s1DjOuQAMOw3IwTGkLons0
+	JkzRgV1ouqWPF3VE20HjNWdyLcHTea9gGIzaB8FXtV7nr1OX9sC4ytFysOrnuGca
+	4rr5qc3QmgScrv9mtvhSejeBQIk+WNPWtRxFkU6gBsgW09BE9sDHi+RMxXwu5DMh
+	FWuMNUkXI4718Yg2OQmW6q/MbSnIaGKjckmVvqgtecC7E1GlP/LqGYgu63Ui0I9n
+	OLv3XydazhGosCXYm4dtPg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796980562; x=
+	1797066962; bh=WHVRWMXFCPGRG1B4D1yAV61WUY1pEMQ84kNKC1FoDjs=; b=J
+	XSX7iHRcO7/g6pDAEAqyGNK8/3Dr7ryKkjhE1+gqD/lM7w6QszUhQ174FLCgo4Yj
+	jaBRG+9vBRzoUNdzFpn9RgkMH5d13mQsIurOUFwfwn7WI/YaBCyzA60S1OB5d3yg
+	I4/lS13hDlkaq5fWBqiKvs9lqlo9Uu/5GN4JJ3e23Qwza+xvJdqYIY2nN5aZkYzO
+	Qek08PAFhYZKGsSVud5xPhGs5oYXiJiVhXt0sV7vt1XYvdWgohTTZN31vR5IOxfn
+	RrqEawoz+6VUrmn8FGZyCvDb4j8FlKqaPKmB127vGH9maewT1Y4wmH1/cxiXEjyM
+	SI7ELUJ3/BknB0erzH2Qg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796980562; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:CAUi2A/uJFrkPadUKToV/tL3+ZnT9FVQAH5P7uDfMh59STb
+	6uOyI+uerhXhYZvEoYcQPmZ9RR/MwqnXwmeuY7Ka695+LZFNABmDApS5mudFiNor
+	3+SuYaClOk2M+Yt+aev5eFV+rUwyp+XOvUvSuN+OJ8IHEbfpSROCeW1PEat+55Fc
+	KIEz7zhiyoKO6Q7hF0NyUWski2S42t7rKUj2jjzoWTm88dv/TvFIHUilINw5tl1x
+	cDlQW/eAjhX3El9S9QWyK5y6evbm9DMVNnj4Q6Ouv2PGUSIc/oFnpneSaZAnsogJ
+	frYzfgmydHBkkplQbn/Ldyz7+uTAD7Mptw/Tk0Q==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:iRUFIFWxk1j1lVr7QwY473Yq/2enXVUlNbN144w/MlQ=:O5t6BSb7FU3/M5921/CXEXNp+nGj77NKCeugrrIXfyo=;
+X-ME-Sender: <xms:Tb8ba7eBOLPjr0LEbPLsmqQchJj2yqAe7cmJL5w6tZ8S7gpNL19qqQ>
+    <xme:Tb8ba8B43DVnjbv7Y9KQG7zmAkdAP8ruaiWDwAmqdho07KI8pjKgI0rAArygF50Ve
+    PLgjJ9C880dfLorzQ8yq7vWo1KohfGs90BN7XhpNHwVKfLGbgP2LpXW>
+X-ME-Proxy-Cause: dmFkZTEZMYCr9LdAe5mmvVqPcbxmo2ZfziC8Ad37TpnhYvFFGskf+OC0MHtSemQYQNFEIE
+    lwM9wMtMzwAHs+rZqzNZBvNuP4O/jHg1ngfNkabUmmn4JkdDTJ1IUvAgOJffXBLC1NyqV0
+    DPgYrBfeN/WgY80W82noXMHhnwk5u/fwIZlYAhLrqwHqfo9Ur/vDdezFR2LRU1FK5sC8Fg
+    UyrqYetiAP+KAe23yGeEK1n+au+KnP8rkRT4/DXQLEtgmLA7mW2BGRhjWgl45VAKSMtvfL
+    VeXnSmCf+nQlZ5ALFXIrOebcT1X6GChU+i3z/TfU0P8a2zN6yyLiwSrr7kCuULZ+ulg7tG
+    aCXQCs6YbEp3qngJ5YlZE6wXqnnPYWtkN3r5kYmx931t1cngHf19B9mbIfleMUlpCgeZo0
+    zESq7nLd/by51Jem6PMIs3Bbi+JQEfD9/Y/45RT1cqFI6TNaaJUWetunRLpP6PK2Z8M87n
+    WXyBCbzVjnV6zgIpTG1Rv2zt9ZfEJ4qGJpW04ZvSQO+jhkg1shBpMW2LLfvgnrXxWQOSx1
+    9qQlZf2sQT0InZFX3IbdlWloT6HOXUM2qLrV5tw/Iv2n93JKLURt/222YSfd0ot/aA4C2J
+    CB+28TE/rMs7EDv94P+IqSwFmYG1WrZ+54LR/Dg4i3kgvTVQ5YFSZQkyZu1g
+X-ME-Proxy: <xmx:T78ba2WDlQJfKAPPZAIIRWZO3csq3odlwI-8aZxRqqT9tY28JSGhsw>
+    <xmx:T78ba9SId0fkvc9I_9iWrhjtkYWzB-law4_yyc_ZGjRd-zl94ehvMA>
+    <xmx:T78baxBtA9s4FUTVvkFLNI2_1R6gJjEkvNyRmeATzjZc4S_g3zuDEA>
+    <xmx:T78ba4RrWlwa6U3qSCTVfwIFoiuMp0r3MsSMx_tFsWPPWuuYBewRsw>
+    <xmx:Ur8ba8J6z74A9qGQ_Xu0QG3zrsxTdURSP1DXHDCEXsafv_tKpd-03hGB>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id E57D832A009C; Fri, 11 Dec 2026 04:15:56 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,93 +115,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH8PR12MB7110:EE_|PH7PR12MB6788:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5bcd5097-0407-48f0-9308-08df57673edc
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|376014|366016|10070799003|1800799024|22082099003|18002099003|10067099003|261022075727099003|56012099006|261102123227099003|261021121427099003|261026121527099003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	OwDKfWEyf6HMftSH3h3a6yj06mNW4LBxiaJ8GwI78Ki3P/llcgnTSXW3QpjnZWFaw1WDysYPKL6scYcZfHYy3wR2/Lq1XblHbB+hdwJpo4iRW3TL/MivG3flLmepzrvo2EQcUqBWrQsBAoerfhXB42uZfp83E1yJ7bEMR3p/g45GNs00JVpWIyR4KqMyDBPuQ5LsKmkZsnXaxJ7loRq/XhKGqvjDWO3wlxkwo6IAjwCQsVVas2v0PfDHSOgvzcYl/2rDyFv9iO3AmR+lzKrx5DJ1uw3asAbJaeoE91dg3nq/mwi0MHvOZdBQYaVq4leNrR7EdBF34o5tixUvfsQx1djP14LSIpAUg+R1eGX8zKcZi6aXVRZpMC91BU8FCUzA9VPQoAzEDW4lWCwNwl8h9VRlYjm2tTyJQvcwnBX5r9v5nmpI2FmXxKi0Pe8LzisMRunHKBC3hi24jqRkmYmGEqL3mMrWuHRKFyNt7Aiz9+diqPG+jGamNvuagAYDzWiOmthz/QumMoA4Iaa0TjZMMKywur5qDoGuce3ZiSmB+tmvYiJredJSOTeTjRw7XDwx2TW3vTpQ8Z+u2Q+KI+m2zGrBqOYLjCVOOrjX4Faa9ACPaen9bYbVn+OyDahD4IkWvF+P1JSleyHrfoDC6LAF6kv+SA2s0IGRNiU7/VxhWjw=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH8PR12MB7110.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(366016)(10070799003)(1800799024)(22082099003)(18002099003)(10067099003)(261022075727099003)(56012099006)(261102123227099003)(261021121427099003)(261026121527099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?dXdqNFAzcW1LaWFCejRSamg1cEtxeTkxOFZRSm1jcDh5VUNQK2tZZ2R2V0Ja?=
- =?utf-8?B?ZjR1TnBNY3pFQkR3WFFOVzQ2dFBiRjd5bXkzNmlwZWxNbzJZZXprMXdmcnF1?=
- =?utf-8?B?ZGt4YitEelliQ3NyWGh0SkxtQ0pkRFZmcmFXb0xZc1VjVHQvUEYvcEpBYUZV?=
- =?utf-8?B?QWRkWXZNUXY4S085blJvVFdmWG9kd0p4NzVweEdnWENvV2p2TnVIdkZCN3Fw?=
- =?utf-8?B?bnBxSVhuWjNTRGxldTFtQXBiNjBMS2JCZzZXUCtaZW1TSVhiSGFMbUozSk40?=
- =?utf-8?B?cjBsMTM3UU1sL3dXb2dlSTBQVUZNVEd5MWJtM0w4UExjZitEMjBoNWNDdDVB?=
- =?utf-8?B?UEFGZFVJNjE5cmprT1U2MEtsOE1HNWFPMEtRa1FIMmtPbE90QWdKVkRHbXFJ?=
- =?utf-8?B?MDNTSlN6RUlUUHBzbFZjTlZ2Y0x2c2lZbytXdUNSYnB3QnVPU1NrQThINThJ?=
- =?utf-8?B?UXNTNEUxK2VxaFRVWEdDMW16bWFQa2k2R3hOQnV6a2Jsenc1M0loVHdvYWVZ?=
- =?utf-8?B?U1ZZUGIzMmJ0L2FKN2M0eXdTS0ZEYm81U2hCQUlhUTdBQ0lTMHNZUitOQVcz?=
- =?utf-8?B?ckczeWxqa1ZPVnVXTFo3NmFhWWVscFZ5bXpnbUkvc3JSeXdCMkNqc3JiNmlP?=
- =?utf-8?B?WUhWOUhZajVNYkpqMXh5RGVydFlVOXozMmR4NzM2R0JlMTlCM0VQVDloL0dY?=
- =?utf-8?B?UUd0UVc5cVEyUkgxd29ibXB4ZVpMNlVOMDQ2WnREd1ludUJUUjRTekRlSUVC?=
- =?utf-8?B?N3BDVDZrdEdLM0lIbE5pQTZyWTQ5T0RCMTByZGxCczMreE9rTXdlaWVoYndD?=
- =?utf-8?B?N0xVd1R1ZUZQTW5leVdlMDYyTXlUM2psVW9EVlFHZ1F1NVRDUUR3VEZpNmZG?=
- =?utf-8?B?RG1VQXVTMVNsSWpRc2NGd01qdkdYNy9GblpMZzBnU0FSZzczWVBVcTdZVEVP?=
- =?utf-8?B?ZXgreGFPbThWaXA0SE50K0dLMFJsdmZqbCsyRFRsZkFIVmRnZzVPam1OTEFN?=
- =?utf-8?B?Wk56UXBIdEpBZy9JZjIvT0dUbGU5aWtXRmE1cDh1OWFBdEFNaGlUVkJSL243?=
- =?utf-8?B?K0FWRlJTTW5iQUltZHMxT1lXbzZ4ZlFDSitLK2E4VEVvczZsallkeXhxdmVj?=
- =?utf-8?B?c0w3Z3VhM3g0d1pyRmU0a2g5VDZVa3d1TTJ6SENBcjd2MkQxMENFSzVVT1dD?=
- =?utf-8?B?K0ExdnlzVUVCbmVROTIzd2dkRHlkb1JWKy80cDlXNzh4MDRSRU5ibWwxZ3FT?=
- =?utf-8?B?dnpVTHAvZm51Q0VnN3lqMU1RVDZ4Q3plbVM0QjBXbGFVdE81WElvWkthbCts?=
- =?utf-8?B?MmphekVIVi9nYW5wamRzT3pkS1BBK2JhU2hacDZySHVIZldWWkxFdEt2VkVu?=
- =?utf-8?B?Y1VrMklsQXZjOHgvY1VPSkRNYUpwZHFBYzM5SWZJZENvdlp4M0d6c0NkbEZX?=
- =?utf-8?B?UytNOWk0b2s2Q3VEdmd5cjlYQXBIK1NkVXVCUXBjb0JnWXd3dm9jY1Y5L3cr?=
- =?utf-8?B?eGZBYmYyL3MyNlUwbEw1NDhNTzVzdmorS0dKcjdhREJCMHBtVVF5bkZETlJi?=
- =?utf-8?B?M2hEU3hzeEkranJzTGllWTI3d2VIMjJSQTZZR0NYb3owNy8zWHZPRWNWbXBi?=
- =?utf-8?B?MEJiS1JNcUtWSlErWTJObHEvQ0ZFQlZmOWlRVmdjTmFib05HS1ZZdmlLcDFQ?=
- =?utf-8?B?MGMxWExyRUpLTTRpSE9lM0xlVmNUUzhiWUIxSGZnVkFjMFR0N0NacVg1RXRG?=
- =?utf-8?B?U254RUF0dmtHV0xCTGlIam9QSkZpUkVtV2VBMk1oWm9LTHl3bWlWTGpMR2t2?=
- =?utf-8?B?STREU01VUm9pdlBzQkdzOE05MlE2cDZuOU5Memc1NmUyekx1S29KREZnVzht?=
- =?utf-8?B?b3pMVEZQSEFOTnRFdmxDeEpwWUt2eVU1UlAxem5tQVIxOTh1SUh1YUhuYW9I?=
- =?utf-8?B?Yk1hWkw4MUFGZThScGZqNytFcmR3L25IQ0w2cUNLYVVDMDJRN1Zkd3Jqc0ow?=
- =?utf-8?B?aWNlSllNMUxobmNTbDRCenQ4WTRYTmlCS2VIbjZqS2Z6VS8vQmZyZDFnTmFF?=
- =?utf-8?B?VStIakhJcFBqOWtOZzY3V0ZQSTJGMUp2WW5oaFdkK3VjUEdTaS9xUW1COC80?=
- =?utf-8?B?REFWN244NmRIOHExclVZSVFCcDRzUjJUVVpURmJJTDJJU2tlb1l5SVJia0Ex?=
- =?utf-8?B?dHYzeWVjNSsrMWZnU1VLNk9HNXlKdGc2dkpvMCtjKzI5RlRSc05aRThJMExY?=
- =?utf-8?B?K2ROakVRYlJ1R1pSRVZuanVDWURvcDFRWm54eVpWTXFubmdSYWpFR1UxNGNQ?=
- =?utf-8?B?ck0rcTdXQW9XRXNMWjlnd2VZSkVDOGZIYjJOVDloc2xWRUhySGErYzFKWDJs?=
- =?utf-8?Q?kNJwSG8iZxyOpVPdwJHmb4yINsDZlB0m31Gp04jTDk2B3?=
-X-MS-Exchange-AntiSpam-MessageData-1: +gbpozeeU5t8Aw==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5bcd5097-0407-48f0-9308-08df57673edc
-X-MS-Exchange-CrossTenant-AuthSource: PH8PR12MB7110.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 09:15:05.9808
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: BKykMFHAWbriFVs6GR6oZJB26tAES35geeQyVim9K22S3p96BJafhyCr7/NbCgiLwwr7Zy05/Y6hq+3Dct98iA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6788
+X-ThreadId: AxCIM4loqCzg
+Date: Fri, 11 Dec 2026 10:15:14 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Robin Murphy" <robin.murphy@arm.com>,
+ "Sven Schnelle" <svens@linux.ibm.com>, "Marc Zyngier" <maz@kernel.org>,
+ "Mark Rutland" <mark.rutland@arm.com>, "Joerg Roedel" <joro@8bytes.org>,
+ "Will Deacon" <will@kernel.org>
+Cc: "Catalin Marinas" <catalin.marinas@arm.com>,
+ "Sudeep Holla" <sudeep.holla@kernel.org>, "Ard Biesheuvel" <ardb@kernel.org>,
+ linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org,
+ "Christian Borntraeger" <borntraeger@linux.ibm.com>,
+ "Hendrik Brueckner" <brueckner@linux.ibm.com>,
+ "Ulrich Weigand" <Ulrich.Weigand@de.ibm.com>, linux-s390@vger.kernel.org
+Message-Id: <ee8f0dc0-08d6-43d4-99a4-6346f4d3f0cf@app.fastmail.com>
+In-Reply-To: <160e7ab9-7139-47f0-b9df-fe231e3f93e9@arm.com>
+References: <20261210144240.351272-1-svens@linux.ibm.com>
+ <20261210144240.351272-4-svens@linux.ibm.com>
+ <15fbf9a0-b6ca-46f8-aabb-49bd06494244@arm.com>
+ <53949b15-1a97-4612-8d6a-c2084c736733@app.fastmail.com>
+ <160e7ab9-7139-47f0-b9df-fe231e3f93e9@arm.com>
+Subject: Re: [PATCH v2 3/3] drivers: firmware: add ARM on s390 accelerator driver
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
+On Thu, Dec 10, 2026, at 19:16, Robin Murphy wrote:
+> On 2026-12-10 5:40 pm, Arnd Bergmann wrote:
+>> On Thu, Dec 10, 2026, at 17:12, Robin Murphy wrote:
+>>> On 2026-12-10 2:42 pm, Sven Schnelle wrote:
+>>>
+>>> As far as the rest of the driver goes, the lack of any kind of
+>>> synchronisation is rather disconcerting. What prevents TTBR0_EL1 going
+>>> out-of-context while the accelerator is... accelerating? Certainly not
+>>> SVA, that's for sure.
+>> 
+>> The st64bv0 instruction in this case is safe because it is executed
+>> synchronously and there are no background memory accesses once the
+>> instruction is completed.
+>
+> OK, then it would be nice if the patch made that clear. For all I know 
+> the payload of the ST64 might just be some source and destination buffer 
+> addresses and the return value signifies "you are number 37 in the 
+> queue, I'll have your result in 5 minutes."
 
+Right, that is how Intel and presumably Microsoft are using the
+enqcmd/st64bv0 instruction and how Documentation/arch/x86/sva.rst
+describes it. However, the Arm architecture reference manual
+definition of st64bv0 leaves out any mention of what the device
+does with the PASID or an IOMMU, it only defines a method of
+sending 60 bytes of user registers plus 4 bytes of kernel status
+to an I/O device and atomically return 8 byte result, which is
+very similar to what cpacf and dfltcc do on z/Architecture.
 
-On 11/12/2026 00:00, Alexis Bouzigues via B4 Relay wrote:
-> From: Alexis Bouzigues <BouziguesAlexis@JohnDeere.com>
-> 
-> If a level interrupt's status is set but linux has not mapped it,
-> tegra186_gpio_irq currently prints warnings indefinitely and stalls the
-> core in hardirq context. This was encountered on an Orin, where
-> a ethernet phy interrupt left pending by the crashed kernel led to the
-> kdump kernel's makedumpfile userspace making almost no progress to collect
-> the dump.
+Whether the implementation of the MMIO register space is done in
+the CPU, in EL2/EL3 firmware or on a PCIe device should in theory
+not matter to the OS or the architecture, but I agree that in
+practice there is a significant difference between async operations
+that require an SMMU and a valid PASID and synchronous operations
+that may or may not be fine without one.
 
-I don't understand the 'not mapped it' part given that this is used by
-the ethernet PHY driver.
+> It would not have been my first guess that you can offload enough useful 
+> work behind a single atomic memory operation without blocking 
+> asynchronous exceptions for an uncomfortably long time, but oh well, 
+> interesting!
 
-> - Tested on Orin (6.12.y kernel) by crashing with the phy
+If you are interested, you can read about "Specialized-Function-Assist
+Instructions" in chapter 26 of the "z/Architecture Principles of
+Operation".
 
-Any reason why this is not tested on something more recent?
+>> It is SVA in the sense that there is actual hardware using the
+>> process page table to access its memory transparently, but it is
+>> different from PCI SVA in the way it gets there, in particular
+>> not using ATS or SMMU.
+>
+> I meant that if there _were_ anything asynchronous, the SVA framework 
+> would not help with managing it, since it is rather than point that the 
+> PASID context exists independently of CPU thread scheduling.
+>
+> But now that you've said it, yes, I do firmly think that this is not 
+> "SVA", just like SPE and TRBE are not SVA either. There is no IOMMU, 
+> it's a CPU component using the CPU MMU to do CPU things; in this case 
+> apparently a clever trick to effectively implement custom data 
+> processing instructions without impinging on the ISA or system register 
+> space ;)
 
-Jon
+Huawei's Uacce, Intel's IDXD and presumably Microsoft's accelerator
+in Cobalt have pretty much the same goal, aside from how each one
+gets to the user data:
 
--- 
-nvpublic
+- Intel and Microsoft use SVA with a shared hardware workqueue,
+  passing the PASID of the running process through enqcmd/st64bv0.
+- Huawei and AMD use dedicated workqueues, with the PASID
+  configured in the hardware by the kernel driver, using
+  movdir64b/st64b stores instead of enqcmd/st64bv0.
+- IBM shares the CPU's page tables and TLB, which indeed is a
+  bit like how the Cell SPE worked. This one is strictly
+  synchronous while the SPE is asynchronous on the hardware side
+  (spufs makes it appear synchronous to the user to simplify
+  the kernel interface).
+- Arm CLA like IBM uses the CPU TLB, but this one does attempt
+  to do it asynchronously, and using plain MMIO instead of
+  st64bv0.
 
+So there are at least three dimensions in this:
+
+a) MMIO store vs enqcmd/st64bv0 transactions
+b) IOMMU vs CPU TLB
+c) synchronous vs asynchronous
+
+My goal for the enabling st64bv0 was to keep the arch/arm64
+code portable and make it work the same for all combinations,
+but that means it has to interact with drivers/iommu/iommu_sva.c
+for Microsoft's code to work, and I ended up with the SVA
+code in charge of dealing with the non-IOMMU side.
+
+In IBM's case it would be sufficient to just always enable
+st64bv0 support for all processes, but that would mean
+that the arch/arm64 core code has to know (a little bit)
+about device driver details.
+
+Maybe splitting iommu_sva_bind_device() into two functions
+would help here? This way we can allocate a pasid for the
+Intel, Microsoft, Huawei and AMD drivers but not IBM, and
+enable enqcmd/st64bv0 for Intel, Microsoft and IBM but
+not Huawei and AMD. I tried this originally, but struggled
+to come up with a good representation of the task's
+combined pasid/st64bv0 state in current->mm->iommu_mm
+or elsewhere without introducing awkward corner cases if
+you have have both in the same task.
+
+       Arnd
