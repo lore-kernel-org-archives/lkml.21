@@ -1,88 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006584;
-	b=nKySZDKvM3Js3xUiDRR08p7UHCcnWEJQW8saihQtivDfDkGI0O820CFXr/sPrmvdesCf
-	 dkzkKD7KU2g7fD0tBqXijEoF2PP4jzgCI46wImRb6M0dsICQjg5wjK+HBwJ3Ny1OHJx5i
-	 /yGilXcuNKNou6nAEkgCaaFVw0KHyZB7qA1InLomMWZrj0yVAcEvoqERdt8fJM6YZAiz9
-	 hSuVX+Rknlrja/w77QW/2mj0gtcxhh3aBGY2O93Ycgg2xD1eEUwnurBSHFErL/UuhffD8
-	 HyDYl6PfU99yu0Jc2Ns0n9e3Dwhljzzsm4m4LB6xnGOiTbtn/pFuQoryLubYbrD3LXQ==
+	t=1797006599;
+	b=tTex0AJJdgYt0l5q43VJAVSu6hJ2aZxqraBA7feYXfEmNSDc8/Ybusy2lIHMgh52aYWK
+	 D2Skw1mMsnlciIQuIhFC2WpfTbwnext9Oh0+A/zWY/X+9rTwXTLcYy3f4Zy6BVd/x4qys
+	 EqyNfC0gG8h+eQtyUfn560g3OGq8VpbSU488bh3gdrrVFo5uTQwXaqyX52WlO6qgJnU2r
+	 BBJS4zDUksd1RiIOTUMeCLK3uVRMVRQTba43ejXCIk90DNTIBueXjcI45/gvbRqYxT7IF
+	 UCAHxhg0yiBkA/2AC5yJmPZMQS5JuZo2tzA+NiOdRBgo9JYTmvfAfUBSfFUV5pCC6fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006584;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+blxTaKbmTxdHg3FaltMf296XX54d03qD/42Yw7HdRw=;
-	b=AjmHUcpAKF9HvLcrBWLdxxNfhESAVs3Bvmb4kM30Hdd2lTuTjoSntzqRJXM2Fu2vySSE
-	 ZiM2p7SCGs1TDnsYNkc3Hb5iEdTWVFwEKoSXUV6DlTtClT7AaYO2+kJrz61vY97/1SdxU
-	 WqP+UdjEZj6k+FRsQ8iW6mJrRVuzpXcSfCwUQZyUgV+HlIE42iIVhO45fP9h2LmJVDZeQ
-	 Q2ViJaPbHhMrPzwkdgO9SKAYkp5iAkLQFprvC0LX5f843gicjVgJfOUVNYQ55MgsV98d5
-	 L4jdDQsEAiWzBel08oijhq8ORqyAijx2/ClPMKVQcqof2WgvvrR300OwYZAwJHSxW7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006599;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=9ZzNUs4chuCO0jCNaRl2YYOW08LmMZ6JjWGsGcn2xrc=;
+	b=0t/ailD4/WhpJPcKSsmUYy3xdaLQHPzg4ZnjDV3jzIZw2IOALfxtV3Lv0IuiW4fTh5Mm
+	 5vjNVx3yzeqizvO7okQ9znvyXEY754bzC/wDecIXllYZY39z69C6qfix6P8uO/UyrHfd8
+	 1aG2KT9YiHVCKT8mufOQ29ndZO3M4f4PhzOhTQEiHOiW/2xJl+S7q84U48PV9sNBIblcX
+	 aXRQn9ENrXLeKWbXVqxH1dqWFOzbVEXN3sMMHn5WuyqgCq8Tue1CrrJYnqZilDzCkWntK
+	 2bxl+Ckd4tfsKcmCjjZO6LB7o8/0sKzZ/uuJnBR6eR/F32dm2qju1koYC60K+TyJifQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cTyh4wef;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YYGnuFZg;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30752606A32F
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:29:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30752606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4BC3606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:29:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4BC3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cTyh4wef
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so11294125e9.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:29:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797006581; x=1797611381; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+blxTaKbmTxdHg3FaltMf296XX54d03qD/42Yw7HdRw=;
-        b=cTyh4wef3/+9IOilXmFqfrYaUMTdkRa/5CNaU4J0psqZ9+uHAbFE4gxwMJDsCnJlWp
-         +5Jk1nvhmXri/t7MXtYYKLIofETb+VbttAlHc+iBJIZ+YJTEx7b9ehUV2lDCQ4hLBIhQ
-         Ajci0l3P2lvJlYWwV44OZD5sIk1TKClblPMBSmKLx4yybR/5wmQwatXBmSsIjZ+w358M
-         ENau1ABgQB68IklwPHG+brerFAoF/Afil96VaRUAj36RMa6odZbTkDh+x4rBLQtsfIv7
-         O1fhp2VPfHdZNdn/qkRHQvELQqtxWYPZ49lVhVim4RjpYXOVA3MWVDKauf5klTaG99kQ
-         04+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797006581; x=1797611381;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+blxTaKbmTxdHg3FaltMf296XX54d03qD/42Yw7HdRw=;
-        b=nAftnMuStCxokbxMv8nHg4ARYdsD7JSVCaWtKZB8Bfc2XUYr7vWGuHziLu72DKvW7R
-         YjrsGfRlaXnCj4onxlJXmyq6Wz8fzVwvu3daljNpTIQa9fL1d4PfLSq9ZX3l5M9UzmFV
-         vHBYHwqRGeFzClwcW7LZSYzX/pS2CPMUffxqOyVugt0dMKTeC0tuvZh0fWu12kL1Vitc
-         K5kMRLCUCkoeNhJHuMAT/FfFm6N9Jfc+yTYiZ+F/JfLCHPniW5FCXOcBSSn9Hf8DT7lI
-         4Dqzlw6p07r3CJv2U4tgDWL0g84NpeBxv5iPSXJDoKvxMgyZaAfml2D/eDt1avZgYr73
-         Zing==
-X-Forwarded-Encrypted: i=1; AL+hErFux6qZpmWjqJitrPC/Wal6ctN2sHqPpSjmBxilukZKQhsQ0WEpakPdxLNExmJSXcrEO8fWauvhmcWZVXc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z803+1fabtp35R9KuOoOP0pGVBrPz/aUe6h3QrJEDk4Oyboq2lA
-	bThSezZygxUlgFw0qrDK61J+5ywFbLf0BHPCGbztq4qPHNyRjuKGf5TpZ0d85U7O87o=
-X-Gm-Gg: AZFdTZc9yvcaUqB+e3jI6Fk766O2w0Jpjo5u7GOjWfypkaVf8AYoUZJCFpwnYj5JOBW
-	uZMG5OuBTazWCUTKMhDKHxqHEuxubJD2O8sZPT91j81lFbuCuf7ufOjhT471C8Y+/joijWmvSts
-	cwYGemZDZcz//s7PeGfcJnUSDYSoz+l316kKodWphigZwLkvCFY8pCcRFF5M2ZH+qKTU3tQ9Dwp
-	1SqNmENtRBhTbDfsF526DZuDHdk6KedjyO3xIqoaAkKDuz7LNbC6JkyGODEyzPEC5IawSdPI/dp
-	fDT8ah12DRFWJ0s3+9uFPAy7Lh44r18gxN08arHyP9qIpnTn+Eg5F9XhurisTFQHyxfnN2q0t0E
-	2xsKXl1y3zJXOGAL+0VCxOAfiTH7grbNkMZPqq2Nksl7GGRSoy3MLTLp4ecgNLrrvbqWtSBjuSG
-	YNhBPxF6k45TsGKM5j3QPKd3zRnzSFL7gLgA3ZDMtBnA8ZDaEsCQyn/eXmRoM0247nRj2DhWoN8
-	+No7/6l/UhsCIzJrrKTnVWCusXrSivACbUparrwB0hA8NC36oJf3BGTtn+NV8gqgFH0lpnZzd3Q
-	US2IupDIM3fzysh3oTpTyz6LR1rvm6eC42JC9g==
-X-Received: by 2002:a05:600c:6995:b0:4bb:d46d:a400 with SMTP id 5b1f17b1804b1-4bc27a47310mr64536645e9.25.1797006581309;
-        Fri, 11 Dec 2026 08:29:41 -0800 (PST)
-Received: from [10.11.12.111] ([79.115.63.240])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34290bd2esm7108966f8f.47.2026.12.11.08.29.39
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 08:29:40 -0800 (PST)
-Message-ID: <84b1f79e-b57a-4ed0-aea5-54b678da4032@linaro.org>
-Date: Fri, 11 Dec 2026 18:29:39 +0200
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YYGnuFZg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797006598;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=9ZzNUs4chuCO0jCNaRl2YYOW08LmMZ6JjWGsGcn2xrc=;
+	b=YYGnuFZgTdZwfcshUH1QC0oyIs0Po4PG86PXHe3O3IKQxlAr9dfR0Egs8Rp7WEhDOj1vsA
+	cVwkxYvRqFTku2vqsPbl7ytfpHiOIxVz3eJOvRk1dAw3IxlPu5lATx/6acMXoHRTj9PMBp
+	lmULoayR6KJuYATq9a0hzus07YMLxP4=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-352-gA402Nv5MdO4HVNfdUHH1Q-1; Fri,
+ 11 Dec 2026 16:29:54 +0000
+X-MC-Unique: gA402Nv5MdO4HVNfdUHH1Q-1
+X-Mimecast-MFC-AGG-ID: gA402Nv5MdO4HVNfdUHH1Q_1797006592
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D1017195608E;
+	Fri, 11 Dec 2026 16:29:51 +0000 (UTC)
+Received: from gmonaco-thinkpadt14gen3.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 833CD30002DE;
+	Fri, 11 Dec 2026 16:29:49 +0000 (UTC)
+From: Gabriele Monaco <gmonaco@redhat.com>
+To: linux-kernel@vger.kernel.org,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-trace-kernel@vger.kernel.org
+Cc: Gabriele Monaco <gmonaco@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Andrea Righi <arighi@nvidia.com>,
+	Nam Cao <namcao@linutronix.de>
+Subject: [PATCH v4 0/2] rv: Adapt handle racing preemptions in nrp
+Date: Fri, 11 Dec 2026 17:29:39 +0100
+Message-ID: <20261211162941.288415-1-gmonaco@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,100 +78,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 4/4] mailbox: goog-mba: Introduce the goog-mba mailbox
- driver
-To: Douglas Anderson <dianders@chromium.org>,
- Jassi Brar <jassisinghbrar@gmail.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>,
- Joonwon Kang <joonwonkang@google.com>,
- =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
- Subhash Jadavani <sjadavani@google.com>, Lucas Wei <lucaswei@google.com>,
- =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- Brian Norris <briannorris@chromium.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>, Kees Cook <kees@kernel.org>,
- linux-arm-kernel@lists.infradead.org, linux-hardening@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
- Juan Yescas <jyescas@google.com>
-References: <20261211025619.3129204-1-dianders@chromium.org>
- <20261210185604.v4.4.I5cef580a62c86ba6c3465ad336fa509afbdf1476@changeid>
-Content-Language: en-US
-From: Tudor Ambarus <tudor.ambarus@linaro.org>
-In-Reply-To: <20261210185604.v4.4.I5cef580a62c86ba6c3465ad336fa509afbdf1476@changeid>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-Hi, Douglas,
+As Prateek pointed out and Andrea validated, the schedule_entry event
+may be seen before the set_need_resched event that caused the
+preemption. This rare race can occur because the schedule_entry is
+emitted before taking the rq lock and is now emitted after the flag is
+visible. [1]
+The nrp model expects a strict order and catches this as a violation.
 
-Reviewed-by: Tudor Ambarus <tudor.ambarus@linaro.org>
+Add a branch to handle this inverted order. Essentially allowing a
+preemption provided the set_need_resched is visible before being done
+scheduling (switch out or sched_exit if there was no switch).
 
-A few comments below, none blocking.
+The nrp model is now transformed to a HA to validate the TIF is set
+during preemption. This triggers a useless timer cleanup callback.
 
-> +/**
-> + * goog_mba_rxq_send_data() - Mailbox send_data op for RX queue mode.
-> + * @chan: The Linux mbox_chan structure associated with the mailbox.
-> + * @msg: Unused; TX is not supported on RX-only queued mailboxes.
-> + *
-> + * Return: Always -EINVAL.
-> + */
-> +static int goog_mba_rxq_send_data(struct mbox_chan *chan, void *msg)
-> +{
-> +	struct goog_mbox_info *goog_mbox = chan->con_priv;
-> +
-> +	dev_err_ratelimited(goog_mbox->mba->dev,
-> +			    "%pfwP: Cannot TX on RX-only queued mailbox\n",
-> +			    goog_mbox->mbox.fwnode);
-> +	return -EINVAL;
+The first patch in this series skips the cleanup callback when not
+necessary.
+The second patch is the main change described above.
 
-maybe -EOPNOTSUPP?
+[1] - https://lore.kernel.org/lkml/arqhnt6lW8qiCo19@gpd4
 
-Either way the client never sees it: msg_submit() treats every
-send_data() error as "retry later", so a refused message stays at the
-head of the channel's queue, no tx_done() is called, and a blocking
-mbox_send_message() only returns -ETIME after the timeout.
+To: Steven Rostedt <rostedt@goodmis.org>
+To: linux-trace-kernel@vger.kernel.org
+Cc: K Prateek Nayak <kprateek.nayak@amd.com>
+Cc: Andrea Righi <arighi@nvidia.com>
+Cc: Nam Cao <namcao@linutronix.de>
 
-I think the core should fail messages the controller can never send:
-keep retrying -EBUSY, plus -EAGAIN and -ENOSPC which some controllers
-use for a full queue, but drop the message on any other error, report
-the error through tx_done() and a blocking mbox_send_message(), and go
-on with the next queued message. I can send a patch if that sounds
-useful.
+Gabriele Monaco (2):
+  rv: Skip HA auto cleanup for monitors without a timer
+  rv: Adapt handle racing preemptions in nrp
 
-cut
+ Documentation/trace/rv/monitor_sched.rst | 101 ++++++++++++++---------
+ include/rv/ha_monitor.h                  |   5 ++
+ kernel/trace/rv/monitors/nrp/Kconfig     |   6 +-
+ kernel/trace/rv/monitors/nrp/nrp.c       |  61 ++++++++++++--
+ kernel/trace/rv/monitors/nrp/nrp.h       |  54 ++++++++++--
+ kernel/trace/rv/monitors/nrp/nrp_trace.h |   4 +
+ kernel/trace/rv/rv_trace.h               |   2 +-
+ tools/verification/models/sched/nrp.dot  |  25 ++++--
+ 8 files changed, 195 insertions(+), 63 deletions(-)
 
-> +	/* Start with all interrupts disabled and cleared */
-> +	writel(0x0, goog_mbox->iomem + GOOG_MBA_CLIENT_IRQ_CONFIG);
-> +	writel(GOOG_MBA_CLIENT_IRQ_STATUS_MSG_INT | GOOG_MBA_CLIENT_IRQ_STATUS_ACK_INT,
-> +	       goog_mbox->iomem + GOOG_MBA_CLIENT_IRQ_STATUS);
-Sashiko flagged this on v3 and again on v4 (part 4 of
-https://sashiko.dev/#/patchset/20261211025619.3129204-1-dianders@chromium.org):
-the startup ops deliberately don't clear MSG_INT so pending RX messages
-aren't lost, but probe does, acking a message the remote posted before
-probe without reading it. Clear only ACK_INT here?
 
-> diff --git a/include/linux/mailbox/goog-mba-message.h b/include/linux/mailbox/goog-mba-message.h
-
-> + * 2. Queued RX mode (google,rx-queue-payload-words):
-> + *    Exposes a single receive-only channel backed by a hardware circular queue
-> + *    of fixed-size slots. TX is not supported (send_data() returns -EINVAL).
-cut
-
-> + *	  completion before sending regular messages; violating either ordering
-> + *	  requirement triggers a one-time kernel warning and returns -EBUSY
-> + *	  from send_data(). Setting @init on a non-queued mailbox is rejected
-> + *	  by send_data() with -EINVAL.
-The comments might let the reader think that the core does something with
-the failed, but it's not the case as per my goog_mba_rxq_send_data()
-comment.
-
-Maybe add a short paragraph on the overview and refer to it from both places,
-e.g:
- * Refused messages: a message the driver cannot accept (TX on an RX queue,
- * @init misuse, wrong payload size) is a client bug. The refusal is not
- * reported through mbox_send_message() or tx_done(): the mailbox core keeps
- * the message queued on the channel and may still transmit it later.
-
-Cheers,
-ta
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+-- 
+2.56.1
 
