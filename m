@@ -1,64 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797025168;
-	b=tt1rWU8p7FZIhnAlt5t6Wp5CZjnl9pWeMJkDJCFO6cb2JEu0jN+0PvCc/oUqqLqn+fv4
-	 5c7X88FIYTnSYkjVEHUW4rtPcQhzuqna1dAEwND1FhJKMNCUhRo0JzZnoWPHXpot2ox5p
-	 t5UMpQEJQGkhlHmQZK5CUCZzuXoSJSsWZJEY3dS4LlAkXG8WTp/1vetpV9bePTvblS44o
-	 jabH6wjN6VGW7vjXBvGUY9hfGAwvHqE/28Bg7uNi1Px4e1DeERu62/kRVAHEnOyQgrlAZ
-	 E4AlLU6wR8RXqgNMwNIliYVkMZeDm4LL0nZ8Xl6F2ZBmlbV9ZCBgcCXeVQSOJUTpAVQ==
+	t=1797025199;
+	b=csZqao856+3SeuA8IwxmlzwLYjnrHzwzqiOS38vNmuzDKnMFNF6jSN7xP6x+kCj46ysN
+	 ckjunzqnPYL8c0bC0rSQFsrTf3FM3jlvnltngodnTAdz7ntJq1AKpYMMoF4up+/NsKMJW
+	 RAwU5npivOyHIHNWUVrEUGtn/PN9j4Dj6yqFwA610ctVKDRZhieBD+QK+E1YZFUNyqILo
+	 veViIBZC0o/o7m/MWc9SeLUNYuxPVb4l+HXpLlAf1jE24bpXyR9B3WiCMCSjFFtJR+sBG
+	 6RHP6se6zjFFM/t6tQ4IRbEKNqk4qb3lgYJAX1/HHI6gbPHkOz6YTXO3uT9Jm31CPtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797025168;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=iQ+/K7AGuE778ciuzdzmbKR1wqXTApj7okO8/kTqXsw=;
-	b=YQPhhr5qp3ee4yfj3urwjgTK6NN1gZUwm4o5Mn8fFolH4M1FG2RGX220GyABz8h7vH4F
-	 ZOzvrVxc+An1j+MYwReghhgSePaqN09eLFX5NhjcwF2BHB4kVN5LQN4RcAs9YbTp74uxD
-	 V5i0Dhx8hJPs1I/um9yGFSdCT2pRV8GvK1fFFju4H8H5UOAT/PcePEFShnRQmWtJGc596
-	 gTASI5IfbgnFEi3WpNakiUApf7LPpjdnf7fx8wpBlUdIair6VxPJoSPJTVJ7A2qHi9BMw
-	 gWIeoXWTXE+vvKE3rI4vsshLdO2Wls5cIfJHmTfdYo+hs/hVjTWALlWJ6Tt+BeoP4NQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797025199;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=P7QCOyHg3N8EyqUwU7KXxYK6CUUfVISJdBSzR/52Hx0=;
+	b=nOHnKt3pLi0X1isF+Vn2dQhiAnoH+7yZq5VeAnhfixuTKg5hf6NO7jmh+kY4UCcLNx2T
+	 viqBBk0MawvZoXFWqAkvcYTJiPgughx5EoKiOIWxuZ7ySYzrPFe9er0e8VrNtgDktsuaf
+	 ZuK8TjmNcLR/Ur16nTOk8TjfJk7RUZ9Jy/PmsPHLgGOC15+gE11Thv8udrMp1DVchWU7s
+	 bhcPYWXmD03V0ok67mVBLjbvJuIhGUJwLzLOpXzhZbTAGFa3DVEeXRx0KnkEDpP5XZ/VN
+	 uHoHEC/XsxQhS+lGjkVFYOLe4lwvwwUbvtyIPg/cmlFdIgILNPaBZ3ywBKrNFvv2Gjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mi5J2JF1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b="XTCTI/Go";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=S6fkZyFj;
+	arc=none smtp.remote-ip=103.168.172.149
+Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 152A2606A31A;
-	Fri, 11 Dec 2026 21:39:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6CAC606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 21:39:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6CAC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mi5J2JF1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4D811F01564;
-	Fri, 11 Dec 2026 21:39:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797025167;
-	bh=iQ+/K7AGuE778ciuzdzmbKR1wqXTApj7okO8/kTqXsw=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=mi5J2JF1S7aJbdO5ygdTBawvF+SUTXxtVG2+l/Zjm4S/eWnEVXO3yoOagPAJ5z09m
-	 OzBdJiHPx7fH2KBTZ3N9b6u/ScCLWqCuFsbOWX6IQW6M+7i4khEuHBddIewTXwCdiI
-	 yabsurJZ9CaiIB2QLFXZI/HMHpkB+mxqFrO6sswwQXD3J9l0agBTNqhvfGCWwuuZma
-	 xWka8XP3eTcvkz/flPCFp8aP8YlOq4g/DU7ThtdN6Axl7Rlqy+lVELkQXt13opflTZ
-	 CHWPEiqR2nH+6x9j6/+qic4WfM3ob43csoXAqf0Yq51pbMV3zvRiIfMgv2M6zvbLfx
-	 8iGcixVZl6jcQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 976553809A0C;
-	Fri, 11 Dec 2026 21:39:27 +0000 (UTC)
-Subject: Re: [GIT PULL] PCI fixes for v7.4
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261211211759.GA2069037@bhelgaas>
-References: <20261211211759.GA2069037@bhelgaas>
-X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261211211759.GA2069037@bhelgaas>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git pci-v7.4-fixes-2
-X-PR-Tracked-Commit-Id: b788bedeca21f1566725849096fee77164c8db51
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 4ec72f133408234710423aa2978cb6645137ea93
-Message-Id: <179702516617.960713.4585917430406463410.pr-tracker-bot@kernel.org>
-Date: Fri, 11 Dec 2026 21:39:26 +0000
-To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org, Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>, Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, Jiri Slaby <jirislaby@kernel.org>, Niklas Cassel <cassel@kernel.org>, James Le Cuirot <chewi@gentoo.org>, Wilfred Mallawa <wilfred.mallawa@wdc.com>, Shawn Lin <shawn.lin@rock-chips.com>
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=XTCTI/Go;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=S6fkZyFj
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.phl.internal (Postfix) with ESMTP id 93480EC041C
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:39:57 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 16:39:57 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797025190;
+	 x=1797111590; bh=P7QCOyHg3N8EyqUwU7KXxYK6CUUfVISJdBSzR/52Hx0=; b=
+	XTCTI/GopsV5NtrRMq7s54JzKTY3sUdWXm+Jwj696ha4AImuXDAE0h8QIYgD+Qgc
+	sJXiswNSzGGaISHshdl2B5ZvOXIPaBZF4QmgXgEtdTzMoasA9ZmrErFIwq0XwUsx
+	pZXdyknWVjFdyIM+fqKJ/mOzzVZuFvruv9qv+esrYabtgzFeqvkRqH2TsPMNPpyA
+	9smbAEIKIHtprq9L1M23ljKuOZ/zFE5qy2O9tqpPp7hCzmJfg23qCFeU1JcAkWk0
+	JXnnrZJoGCd7VN4DRLB/GtDXfL4shXI3Hc2tXWh7GjKCnbugnMmfMFe33Xaf0vVp
+	3kT+4ceYHD8ND31fuZUgdw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797025190; x=
+	1797111590; bh=P7QCOyHg3N8EyqUwU7KXxYK6CUUfVISJdBSzR/52Hx0=; b=S
+	6fkZyFjDbGZLI9VAIa1Xhvl7DbxctfGy5LIYYZA/F6IY5Z4DoHmJ4D762PcFEEbT
+	DSzl/xN3HhnELbdrEDOl2p0cV1gct4QNyS7cC6bQT4dNl0lRC7OoPzzPV620l/ZW
+	QdIGsOLGEiVz5sjWGcKFoH1G74bvAdEIB4nAYz1Ic3VNDE9QS4IcibI5GSele+ei
+	yhxtGqS8gXGM69s2+iVr102zLVHaJ4PBVuQNL+3kmLaI9b1kSpt84xleclFkJIdB
+	b5qmcczqzisSWCWXRGHaYKHv/J0jEF6aAt3MrflBkG0/QvKPiDafMdGB8S9oKneh
+	t+JLW7VL7Q64Fjb5agu6A==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797025190; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:LaZUG/4nRJBZGZAESFal1/PuCZNINqlD5/x8KOHQjqOB3Xb
+	/OSNXkiFQadN11VwPHMsnciihqi12gyAMte+gnTk3Ag1nr1jhYB1aD141ZC2PoXk
+	DGvGkgppDOHsXBzCLmEdCXb2hQ2e7zZ4lz+2ZTTQaKt9os5QuXSmgIVIhTToe+bj
+	Fb9b/5gyZpebAZzKfSyGlcVN5h77/sGvhqeQHM2FnJK5qwT+UBDJ822exEVziUtS
+	BjsNtTwTYzmP+avr7xEfdlc+cNKr7IKCWsobbl5qJyfh3xri1xzLjk509AUWYLJu
+	3jbRQdHPy5R2wQpf9xnA2QNmN9zHyXn4zuht2EQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:6hVM0RQTAgBb0v01cCRhxAud75aTxUrQjlde7G113eg=:TuKnpZLD9a+V3xi5oaBwmD9b8VHvpxrqGTYnMweZsz8=;
+X-ME-Sender: <xms:oW0ca9YkvWrgByyIMXSZsPNpBwHD60UEWrqYtab-cgAcWPsDVduDjA>
+    <xme:oW0ca_PGd8Y2fcWa6ALXi3H8Ro-8X3-zzT78VDdyASOnlvT6H0tNDdRKBITRF_Fe0
+    AisJ5rIUqE1mb7Sv_geO75V1wlNZgVMCjG_Ay85k31Hv9MB7G4De7sM>
+X-ME-Proxy-Cause: dmFkZTFCtRKw+L3Rm3Hxg1gQLtpaFftpKDRRyKS6f7A5ekV8dQlJqm8apmNY/v2Z/pmtYP
+    PTlDzNDteJhapNvE6JH4r9Wa5DO32ABVNsz43NuYLfmWcb7EH1HrsW1hhbCD8Fcz9PC2j8
+    YtGWboGNvFYDesci2IdHIDEiPEt87GFKw5LNRz5R+/mIgBUydQTzM6ChBVoyIQsCB/WFtX
+    pi0Z8xPeg3KBDU+NEmfPGzBrSpmC8BQV2guwcUu043AqudvuXla2T/LdIOPl7n+SQdnFic
+    5tqf35CBcnLEO65jPmO6QkAgevUO9RdEFntdZb9zoK60Y28oyWYByVGvGxeNLJLALKEzTN
+    t+YpS2hkJ+qp7YFaXitaHZLqXpJrcndBj+fEPlDn3bVAlj73pVYkXZNH8UqWhB5gwAAQoT
+    fUWT/pySfmbF0WGbmnLdZIu+AkpSu4Xa7525j165aPWMzWt/90KP8tpH8KGjDxdk10FGJu
+    ovVVbgmtlgdz2ICvsOnWVXtbRc4CrMrRymdIKV4GWmvYv3OXnEjpwyWCx4VLjyELLICc8O
+    hnRymutknKuAq3t/WmOmttSwEknI95BAZI3EsTgsYW6pkQh6Vg2IBoYPZEnr3zWTZ5Q1Qa
+    FghX5tyGiwg1S3OMN1AHzLChXeEERl1hKmCajGmmcvN33iV6+wRIF8VIh1eQ
+X-ME-Proxy: <xmx:o20ca9qbbHXKDYw5stJz4S0ZSeZ-QbOWqFtKLmEedA6uIgymcNkGxQ>
+    <xmx:o20ca8C3HI2DE0siL07aaiCI4LsjzclbPGEb9HTkwia98AymH_1jDA>
+    <xmx:o20ca-pNDAoVtkOOktsPrEyFoh5x46cLJyS4RLX8ch87KbpbjQtioQ>
+    <xmx:o20ca3B9KpyIz0qlHg_QtMH395zYnktlhxZ8r7G3w2e0ggwo8QJUIA>
+    <xmx:pm0ca8nc8N8boVhh3qEjeFAVMAEnJ8QsIzPafP0h5Xgu5q0YZpeBJAi7>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 5072532A009C; Fri, 11 Dec 2026 16:39:45 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,16 +114,63 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-ThreadId: AC4ZuDaUD-5g
+Date: Fri, 11 Dec 2026 22:39:05 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Dave Hansen" <dave.hansen@intel.com>,
+ =?UTF-8?Q?Radek_Marci=C5=88a?= <github.unusual340@8alias.com>,
+ "Sasha Levin" <sashal@kernel.org>, stable@vger.kernel.org
+Cc: "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
+ "Borislav Petkov" <bp@alien8.de>,
+ "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "Andrew Morton" <akpm@linux-foundation.org>,
+ "David Hildenbrand (Red Hat)" <david@kernel.org>, linux-mm@kvack.org,
+ "Michael Kelley" <mhkelley58@gmail.com>, linux-kernel@vger.kernel.org
+Message-Id: <07490901-5ee3-4f69-9c3b-8967d8b8f6ad@app.fastmail.com>
+In-Reply-To: <6b20fa0d-997d-44c9-925c-dfcc1e1e0188@intel.com>
+References: <179693390501.7.3488757405834672446.1850839084@8alias.com>
+ <2026-12-11-1-daily-reply-0022@kernel.org>
+ <b264c510-1bdb-4b1c-a5e3-43b6b30a4d19@intel.com>
+ <179701735704.6.3040549551865701971.1853860078@8alias.com>
+ <a32fffb6-795b-40b2-a819-0da4f70281df@intel.com>
+ <179701966063.7.4608772741601792994.1853951449@8alias.com>
+ <6b20fa0d-997d-44c9-925c-dfcc1e1e0188@intel.com>
+Subject: Re: [PATCH RESEND 6.12.y 0/2] Fix ioremap of addresses above 4 GiB on x86-32
+ PAE
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-The pull request you sent on Fri, 11 Dec 2026 15:17:59 -0600:
+On Fri, Dec 11, 2026, at 22:25, Dave Hansen wrote:
+> On 12/11/26 12:07, Radek Marci=C5=88a wrote:
+>>> Why on earth would you be running a 32-bit kernel with 4GB on RAM on
+>>> 64-bit hardware? Is this even consistent with the current Debian
+>>> advice for running their remaining 32-bit builds?
+>> I needed to compile something in a 32-bit environment for testing.
+>> Incus was handy for VM setup, but always uses qemu-system-x86_64 to
+>> launch it, which explains the 64-bit part. And I bumped the memory to
+>> 4GB since I knew x86 supports it, an I wasn't sure how much the
+>> compiler needs.
+>
+> There's _something_ else in that setup causing this whole mess. I have
+> run 32-bit kernels under qemu with >=3D4GB of RAM all the time without=
+ issues.
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git pci-v7.4-fixes-2
+As far as I can tell, the analysis was correct, but this only
+really shows up when there is an MMIO area at a >32-bit address,
+which is rare in practice because PCI memory BARs usually end
+up in the third gigabyte on 32-bit systems.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/4ec72f133408234710423aa2978cb6645137ea93
+IIRC there is a difference between qemu-system-i386 and
+qemu-system-x86_64 in how they handle memory and I/O at
+high addresses with or without -highmem=3Don.
 
-Thank you!
+There is also another issue that remained after my patch to
+remove CONFIG_HIGHMEM64G: we should not even need a 64-bit
+phys_addr_t/dma_addr_t any more now, but my patch to change
+that to 32-bit had to be reverted because it broke booting
+qemu images that have RAM at high addresses. It is possible
+that both issues had the same root cause if qemu attempts
+to put an MMIO register area at a high address.
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+    Arnd
