@@ -1,58 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007010;
-	b=SvJFdlj/LASx+jVawZQjEth90bsUOVuZmfkNvL3teGLbDDEPy2hNYY5CtfckDpuUHC6v
-	 j3l+vkXZ7f6RR+a9lEFr9O4Al+qcMBAYLwXJ36Z40aQU0xrPLTxbtd2yR1vHEq2MlXcph
-	 +6bjT6cMbPTxQzMjmzJICgUiZN9W0CSiPEmQmzHRetTHzYk+4ST4K/0IBh82NkMYd/wEu
-	 91sqo8l8dEwv2N2s6s51FnlnjzSHbW/rWFtuRSadlNdg9+FuqVcBJxk0CzZnYH2KPjYoN
-	 SJN9fg7ygE5HwGOUM9ji5fZcnw+ROZd0puR7Gifmv//YGxlsda9+XEYukKP/ew9fAWw==
+	t=1797007046;
+	b=F9RIxus2zrdkGQW0ao/O4R5foRpA6l0PPV5AJQ22QmMmFcZP9qq0hkRwdUAh6i2PJLBc
+	 Raf1p5bUBrCxRHGuiEs/M06lv7+WxgEZ/77SdvSUFuNuZTb3VNhZUdQZfrLVXYDNFZwPz
+	 32AY+WUUgOfu/MSXHW1WvndelSR7dgBYueL2rySTsHD4IiQXygD6s8uISFuYmKlT7GA5m
+	 aZOadMwAN/hJCgKbATvDGQgXooQ03mRn3vAv8ZWQRqxo6+u1dd2ztiMiuULb8CrhnsWnK
+	 C5InGVTIZmB3N6vpavFVbEWEAf+uoycSwhM1QMHL7BHcioxQcD3Mi1uGc/ze5v/NfyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007010;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=okX/2WOpJLt9baQTEJqMgKi+RBviqyH4EKusGAqppxg=;
-	b=2mX/KJcsFTwT12hdKHeCHdoxAfwSPjNFPNtHl2QF27oOTGOlOjsJ5zWMGEp+NDUB9ppx
-	 w+BP4a25TO6Fb46pSy4A3TioFIj7Sl8cX+jOI+48ywADG8UGJqPE5KpeaKKbkAqobk9WL
-	 yGgwoNv31uFtFEChJ8AgJen7BBL118FgvRcBygupIB9UKe9GSt3B9GFHetZIqXLvQDzvX
-	 XIFUvyG/s2jj0Uewk6fGkdsT7MCRgZ9lo1Q6Kzdtqb02DR33F04OJjANlEh4+OBkReIqP
-	 coylnz9Jx7r3YrfP2hGzqy/wZgNeiKkjwLiGQaekwaoa5ZdxSSqBZ5UTVd6+EpEPTFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007046;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Ldrxc846qHWr7eUUdzf+E49d4l3A1XCG1+ftmlhTzZs=;
+	b=aqDv3lB43ijUU7YAjdCr5p+7C48hKF1GbqWtrqjfCJ+/hy0p2HmwcETFzlfhbpGIK/Rc
+	 86xGnC1OgUjCqn6is3cKAvIyx4LYdr9fvfoOQju+UVmmm8faOjF4Y2sdIVjMVyk4pj95a
+	 itYqZmOvFQQnJPxvz4RK3hwOzh0/axboSW5axxYsA7n1Gqzz/SQWjhH3jg2lj82mDjeB+
+	 P+h9tkgHc0FGz2OI/SCwpNCP9ajlYnEL0/qzNdwoXQ9lDF8x4pX/8vp3uNVYjAtDDDt8y
+	 g8nD3subRDREOb1LDzdIz5k4rY64alyMDn+o2u1zSLvxpzFdJ4kYAgdcQJctux8J0kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRImMTPg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=RZ3w51da;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9169606A31A;
-	Fri, 11 Dec 2026 16:36:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BBF7606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:37:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BBF7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRImMTPg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEA991F01562;
-	Fri, 11 Dec 2026 16:36:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007010;
-	bh=okX/2WOpJLt9baQTEJqMgKi+RBviqyH4EKusGAqppxg=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=TRImMTPg8y8XEzZg1PyQK+G2c3PzNphoFOKWEe8W3OwF5hGcZBSaeW4oY2Wj4ITPb
-	 lAAK1na6dt6CnFb06lzyja5udkvwVrS2CpehigmYgyQLfLK+PDjM/eFL/8tAE2s9ff
-	 Qmx2QfwvYBrkerEquiHhHJ6oUNCL6JO5gvR8XzYS9Nz8SBltkS73MgqnOFltNRS9rA
-	 vcqKjsrNCS+/zVH1y/mjVA1O4Jl2UUUSFBewY4F34XwaIa6jA9gt1MraeFpn9IYdcy
-	 x1Zwov76ILRP7vWactHw2oZGJwFLSx0IkEMrClV+AhD2ugB9gq4Dot51BtOG3sftXx
-	 gvTGVip/GNdNw==
-Date: Fri, 11 Dec 2026 17:36:47 +0100 (CET)
-From: Jiri Kosina <jikos@kernel.org>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-cc: Sasha Levin <sashal@kernel.org>, Mark Brown <broonie@kernel.org>, 
-    Benjamin Tissoires <bentiss@kernel.org>, 
-    Joshua Leivenzon <hacker1024@users.sourceforge.net>, 
-    linux-input@vger.kernel.org, linux-pm@vger.kernel.org, 
-    Linux Next Mailing List <linux-next@vger.kernel.org>, 
-    Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
-Subject: Re: linux-next: semantic conflict between the hid and pm trees
-In-Reply-To: <CAJZ5v0iup0grrQ56mpAWPW35HP-a7mVhhqJC5WnOk-YRa7ha-A@mail.gmail.com>
-Message-ID: <rn04po9o-4rr2-o647-841r-34rp4oo2q05n@xreary.bet>
-References: <20261120194507.593601-1-sashal@kernel.org> <20261123212630.1203859-1-sashal@kernel.org> <CAJZ5v0gAwqHNkLGkoKx=mSxeC4UuHdpY=71O3UDxBK99WshULQ@mail.gmail.com> <20261124135909.3358923-1-sashal@kernel.org>
- <CAJZ5v0iup0grrQ56mpAWPW35HP-a7mVhhqJC5WnOk-YRa7ha-A@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=RZ3w51da
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=Ldrxc846qHWr7eUUdzf+E49d4l3A1XCG1+ftmlhTzZs=; b=RZ3w51daYPS7jOV2eJ5YEbi4rH
+	+gvoycnY6i2AGIT/+nR41Yc64zYKY3Yf1SmvnIJjRMxpCczX3jU1DStYT4U7J+mTEUnBQK5wrU4ml
+	DvUNQOCT/It8sO57KkmfUYddAyWckWDF/RqDWFRNWgJwfNohoCwktjO1OSUlvXnhpIBJsxLMg/bgZ
+	mWdqpCvGI7bVQLqg6dPKVEsrS4OfYKUFFTBrl3hpisCZV193YSiQs/5edaYgNRTpoDPssEGS7JcZ+
+	4YZia7gR3BYPeylSiEpD+mAwRlR3Uja3eRisyqF2pK/OsccOL20naVEEybIK1PXGBPV6eKKBKhIP0
+	QIbR9Zdw==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xc3cQ-00000002qLg-1nTI;
+	Fri, 11 Dec 2026 16:37:14 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id E20E0300454; Fri, 11 Dec 2026 17:37:12 +0100 (CET)
+Date: Fri, 11 Dec 2026 17:37:12 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Zhan Xusheng <zhanxusheng1024@gmail.com>
+Cc: jstultz@google.com, mingo@redhat.com, kprateek.nayak@amd.com,
+	tglx@linutronix.de, juri.lelli@redhat.com,
+	vincent.guittot@linaro.org, vschneid@redhat.com,
+	suleiman@google.com, arighi@nvidia.com, hannes@cmpxchg.org,
+	Metin.Kaya@arm.com, dietmar.eggemann@arm.com, rostedt@goodmis.org,
+	zezeozue@google.com, longman@redhat.com, boqun.feng@gmail.com,
+	paulmck@kernel.org, joelagnelf@nvidia.com, qyousef@layalina.io,
+	xuewen.yan94@gmail.com, kuyo.chang@mediatek.com, hupu.gm@gmail.com,
+	soolaugust@gmail.com, sh_def@163.com, sh@gentwo.org,
+	kernel-team@android.com, linux-kernel@vger.kernel.org,
+	zhanxusheng@xiaomi.com
+Subject: Re: [PATCH v34 14/14] sched/proxy: Add deactivated (sleeping) owner
+ handling to find_proxy_task()
+Message-ID: <20261211163712.GG2668804@noisy.programming.kicks-ass.net>
+References: <20261202035248.1210026-15-jstultz@google.com>
+ <20261202083057.2073247-1-zhanxusheng1024@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,34 +77,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202083057.2073247-1-zhanxusheng1024@gmail.com>
 
-On Tue, 24 Nov 2026, Rafael J. Wysocki (Intel) wrote:
-
-> > >I think I'll create an immutable branch with platform profile changes,
-> > >so that the hid-asus can be rebased on it.
-> > >
-> > >Will that work?
-> >
-> > Yes. Once the hid tree is on top of that branch, the two
-> > CONFIG_ACPI_PLATFORM_PROFILE checks in hid-asus.c can become
-> > CONFIG_PLATFORM_PROFILE there, and linux-next won't need a fixup.
+On Wed, Dec 02, 2026 at 04:30:57PM +0800, Zhan Xusheng wrote:
+> Hi John,
 > 
-> Done.
+> On Wed, Dec 02, 2026 at 03:52:42AM +0000, John Stultz wrote:
+> >  		ttwu_queue(p, cpu, wake_flags);
+> >  	}
+> >  out:
+> > +	if (woken)
+> > +		activate_blocked_waiters(cpu_rq(task_cpu(p)), p, wake_flags);
 > 
-> Jiri,
+> When the owner goes through the wakelist, this can run before the
+> owner is activated, and a donor can then be queued on the owner after
+> the list was taken:
 > 
-> git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm.git \
-> acpi-platform-profile
-> 
-> which is an immutable branch, can be pulled into the hid tree which
-> will allow the conflict to be resolved locally via a follow-up patch.
+>   CPU0: ttwu(owner)             CPU1: find_proxy_task(donor)
+>     ttwu_queue_wakelist(owner)
+>     activate_blocked_waiters()
+>       blocked_head is empty
+>                                   !owner->on_rq
+>                                   lock owner->blocked_lock
+>                                   !owner->on_rq
+>                                   proxy_enqueue_on_owner()
+>   CPU2: sched_ttwu_pending()
+>     activate_task(owner)
 
-Now rebased and pushed out, so the conflict in -next should be gone.
+Yes, I found the same.
 
-Thanks,
+I have tried very hard to ensure:
 
--- 
-Jiri Kosina
-SUSE Labs
+ - we first enqueue the 'real' task (owner in the above)
+ - we enqueue all waiters in the same rq->lock section.
 
+Not sure how well I succeeded, but it boots.
