@@ -1,73 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797015402;
-	b=O5yoyQVnANVz918+QFngq4pCTsbSMGflNsNYTvWE8xnxcfZoX/YLkjf7FFjelg8mPgI8
-	 dAiUxb8AePLMenwizXV8vbgyylOBaLEf35N4k7FFVygzb09hE38HtmusBnTddU1T74phB
-	 akikZSAZIBvCgCnT7Kdli6BqpjAVASz3+RiIL4cCQF8NHXkDYtK+C32EjnVROWIIEg6D4
-	 4jWo6Rao8TCAC8QQkN2feD2Ci5F1SiHacEUnwBTlxrcLVHUVIKojO3xIUCuv5r5dQ+ZTS
-	 KRQEOauaBi1+kt6ueSJ6VFfH01in5M/0lAuqkiCP1uwchXmE45NWaYFUxA4EqxNw0/Q==
+	t=1797015405;
+	b=cMD/L7zllgJP5Geey+36DQLRjLTEph6z/fg435OGcqv2PcT2GPdYPCSSQAPHfAZIIynZ
+	 kuIqyTV5WRV6HEXS0WB3yRU9cLSKZHa6g76AvGXleHnwUVz6cieYOMYJICOqO9ggYqzJ4
+	 uLq2yC8KgEgMIW368sRFCWHvXU4lDOFDgmDobhH/3fcNcPlKjH4957XPSb3q26lNd4kcu
+	 q7GuCvnR7HLimd2p8G86mYSzaUlmaihtXQN4lABdxK7sfWPhRLXqALrcvxpYUAkLuJuq1
+	 WrjJqLWsVzpQlW4M2wigcqV6oJvYKtdOtt8Bj8K/rannW50ftQVif9WUb0sjQU9HZKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797015402;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=3sVK6f4oMYMAT4ahJROMcG2Vg9wem8YeyQvg1Y4Fcjc=;
-	b=I8/l+yZhGIpZ/dUviQzcXGIoip9beMBsSGVZCxz5TvEw86IKmbQ268y3MAi/EWHrQguz
-	 bUb2Ox39O0eNMFu2UMWTrne+gruJ7ytjMnhrVYJNM9dvkOWalvzp+fSUFYGy407YQ5EzO
-	 oUM4y8Lehp3dNl6GrXwXCz9h7u7kbN667b7xm0d+U6JlaVrb2iX0Mcuhugp3rmn+iURud
-	 pOrQpbtRRx/HfCuG+6j3spT6Q4Y2+n1Rppylf3qR20v1P8kBcOdkidhAQtKE5G6/7qAUh
-	 SgXrEDAenU2XHVMAeNMeS0yiJqzZQ8EUESMRHfQ/PpskhNMaeSN+PP4OJ1UjPmI7HzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797015405;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id;
+	bh=3IgNRe0O+GFDm1OsDfk24CmlmpqDPBq3tIYzbGqcmLQ=;
+	b=0iCPM7HwjkOaDItku0gZn0FFlPI3pJEl1Ql+j0hcVywqIlLL+Mt4KcALXdl6D2741iqx
+	 /9shGrtj3iQaCNU2PSuGdroEA0q7hjGhhcrIXOW8A/oq6USQzbhTOEiwJPXicPGB9cwBC
+	 ybPz+mrMOgqNZv+k/U/ClYanVcQREr2MKXfUS6etu3VDIqKNrkg/irBSrG2/mGP7XH/bs
+	 J7M9hL9yvaJmgDijHrPgOWSt7q/5gqaVc4hXKWYZhyYjMwKQLsFa1Hd4HX0gQO1HKO7ZD
+	 oSHr6ZvcYJ1FWJiF+8KjZ1guYVmelBvB4lRmjciycMnsa/8D6gn6jphnSkl6RbHadWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dp4jX8e2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=listout.xyz;
+	spf=pass smtp.mailfrom=listout.xyz;
+	arc=none smtp.remote-ip=80.241.56.161
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09A84606A31A;
-	Fri, 11 Dec 2026 18:56:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dp4jX8e2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 716101F01563;
-	Fri, 11 Dec 2026 18:56:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797015401;
-	bh=3sVK6f4oMYMAT4ahJROMcG2Vg9wem8YeyQvg1Y4Fcjc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dp4jX8e2/G+9lGnlpdwh0Ek1DVop2IFvKK3xQ9Uee7fueG1rjt7NFlMUaJ/3QGCpc
-	 EuTIvQU8a2z3wDi0MGufCP8LJBYY7gtXJTGw7aSewyMAZKjcs9s5F5r+BzBqlKzQeP
-	 4BR9dLwDNcvElIEAlNXcN1BjKoyPLR7EFREFlVO6uiI1S8W5R+ncm+dgl/iEh+rv8I
-	 AauHdQFyaP/RUMLQmfTgZ3lyqHVH/8FElM7IQBtq8OegEtKyOB1JLhTuUUicgQ08+L
-	 Zl51qSVmdnpmBr9Iuk0ibddp4fcuymabkSnia8Bsfdv5Oc5o2vre7GTkJs43+gWpvj
-	 uldkLQ3Q2YAOg==
-From: Sasha Levin <sashal@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	patches@lists.linux.dev,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28EB4606A31D;
+	Fri, 11 Dec 2026 18:56:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28EB4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=listout.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=listout.xyz
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jmJhL0By4zKpCp;
+	Fri, 11 Dec 2026 19:56:34 +0100 (CET)
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of listout@listout.xyz designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=listout@listout.xyz
+From: Brahmajit Das <listout@listout.xyz>
+To: axboe@kernel.dk,
+	linux-block@vger.kernel.org
+Cc: bvanassche@acm.org,
+	ming.lei@redhat.com,
 	linux-kernel@vger.kernel.org,
-	torvalds@linux-foundation.org,
-	akpm@linux-foundation.org,
-	linux@roeck-us.net,
-	shuah@kernel.org,
-	patches@kernelci.org,
-	lkft-triage@lists.linaro.org,
-	pavel@nabladev.com,
-	jonathanh@nvidia.com,
-	f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com,
-	rwarsow@gmx.de,
-	conor@kernel.org,
-	hargar@microsoft.com,
-	broonie@kernel.org,
-	achill@achill.org,
-	sr@sladewatkins.com,
-	Peter Schneider <pschneider1968@googlemail.com>
-Subject: Re: [PATCH 6.18 000/588] 6.18.68-rc1 review
-Date: Fri, 11 Dec 2026 13:56:15 -0500
-Message-ID: <2026-12-11-1-daily-reply-0001@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <bd5a6874-c472-43fa-9b15-b45e211fcf12@googlemail.com>
-References: <bd5a6874-c472-43fa-9b15-b45e211fcf12@googlemail.com>
+	syzbot+0c1cc7a4dd90af186bc8@syzkaller.appspotmail.com,
+	Brahmajit Das <bdas@suse.de>
+Subject: [PATCH v3] block: release freeze lockdep maps before the freeze state can change
+Date: Sat, 12 Dec 2026 00:26:23 +0530
+Message-ID: <20261211185623.994444-1-listout@listout.xyz>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <1a109b2a-e5d0-45a2-bb9c-d8afde33b9c5@kernel.dk>
+References: <1a109b2a-e5d0-45a2-bb9c-d8afde33b9c5@kernel.dk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,18 +63,190 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jmJhL0By4zKpCp
 
-> Additionally, I'm seeing a new warning message:
->
-> [    7.691437] ------------[ cut here ]------------
-> [    7.691442] WARNING: CPU: 22 PID: 479 at fs/libfs.c:495 offset_readdir+0x1ae/0x1d0
+From: Brahmajit Das <bdas@suse.de>
 
-Thanks for the report. The warning comes from 309f7a5585ae ("libfs: walk offset
-directories in offset order"): its VFS_WARN_ON_ONCE() expects
-DCACHE_PERSISTENT, and nothing in 6.18 sets it. I've dropped it and its
-dependency 8a210cacf5dc ("introduce a flag for explicitly marking persistently
-pinned dentries") from the 6.18 queue.
+blk_unfreeze_release_lock() decides which lockdep maps to release from
+q->mq_freeze_disk_dead and q->mq_freeze_queue_dying. They are recorded
+by blk_freeze_set_owner() when a freeze starts at depth zero.
 
+blk_mq_unfreeze_queue_nomemrestore() reads them after
+__blk_mq_unfreeze_queue() has dropped mq_freeze_lock, when the freeze
+depth may already be zero. A concurrent freezer can then start a new
+freeze and overwrite both fields, so the release no longer matches the
+acquire. syzbot hit this with device-mapper: TABLE_LOAD froze the queue
+of a not yet registered disk (only q_lockdep_map is acquired), and a
+concurrent DEV_REMOVE ran blk_mark_disk_dead(), which set
+QUEUE_FLAG_DYING and started a new freeze before TABLE_LOAD released
+q_lockdep_map:
+
+  TABLE_LOAD                           DEV_REMOVE
+  blk_mq_freeze_queue()
+    depth 0 -> 1, queue_dying = false
+    acquire q_lockdep_map
+  blk_mq_unfreeze_queue()
+    depth 1 -> 0, owner cleared
+    mutex_unlock(mq_freeze_lock)
+                                       blk_mark_disk_dead()
+                                         set QUEUE_FLAG_DYING
+                                         depth 0 -> 1, queue_dying = true
+    blk_unfreeze_release_lock()
+      queue_dying, skip release
+  return to user space holding q_lockdep_map
+
+Release the lockdep maps in blk_mq_unfreeze_queue_nomemrestore() while
+still holding mq_freeze_lock. In del_gendisk(), release them before the
+queue can be unfrozen. With that, no caller uses the return value of
+__blk_mq_unfreeze_queue() anymore, so make it return void.
+
+The race for ->mq_freeze_disk_dead started with
+commit 6f491a8d4b92 ("block: track disk DEAD state automatically for
+modeling queue freeze lockdep"), and
+commit f6661b1d0525 ("block: track queue dying state automatically for
+modeling queue freeze lockdep") extended it to ->mq_freeze_queue_dying.
+
+Reported-by: syzbot+0c1cc7a4dd90af186bc8@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=0c1cc7a4dd90af186bc8
+Fixes: 6f491a8d4b92 ("block: track disk DEAD state automatically for modeling queue freeze lockdep")
+Fixes: f6661b1d0525 ("block: track queue dying state automatically for modeling queue freeze lockdep")
+Signed-off-by: Brahmajit Das <bdas@suse.de>
+---
+
+Notes:
+    This patch was prepared with AI assistance (Claude).
+    
+    Changes in v3:
+     - rebase onto for-7.5/block (v2 was based on v7.4-rc6 and didn't apply
+       because of the tag_to_blk_status() prototype change in block/blk.h);
+       no code changes
+    
+    Changes in v2 (Bart Van Assche):
+     - add Fixes: 6f491a8d4b92, where the race on ->mq_freeze_disk_dead began
+     - make blk_mq_do_unfreeze_queue() and __blk_mq_unfreeze_queue() return
+       void, since no caller uses the return value anymore
+     - __del_gendisk(): release the lockdep maps once, before the
+       GD_OWNS_QUEUE check, instead of in both branches
+     - fix the misplaced Signed-off-by (v1 had it below the --- line)
+    
+    v2: https://lore.kernel.org/all/20261211082547.447493-1-listout@listout.xyz/
+    v1: https://lore.kernel.org/all/20261209011211.670741-1-listout@listout.xyz/
+    
+    Testing: syzbot's reproducer did not trigger the warning locally in
+    ~47 minutes, because its device names leak after the first iterations,
+    so I used a small C program that races DM_TABLE_LOAD (empty multipath
+    table) against DM_DEV_REMOVE in a loop. To make the window reliably
+    hittable, both test kernels add msleep(20) for dm queues on the owner
+    unfreeze path: between the unfreeze and the lockdep release before this
+    patch, and after mutex_unlock() with it. With syzbot's config (v1):
+    
+     - unpatched (822ba3a89c78 + delay): "lock held when returning to user
+       space" within seconds; a debug check showed queue_dying changing
+       0->1 under the release, with the remover thread as the new freeze
+       owner, 287 times
+     - patched (+ same delay): ~16000 iterations over ~10 minutes, the race
+       path was hit at least 2313 times, no lockdep warnings, debug_locks
+       still 1
+    
+    v2 and v3 are build-tested only; the blk-mq.c change from v1 is
+    functionally the same. The del_gendisk() hunk is build-tested only; this
+    reproducer doesn't exercise a disk that doesn't own its queue.
+
+ block/blk-mq.c | 22 +++++++++++++++-------
+ block/blk.h    |  2 +-
+ block/genhd.c  | 10 +++++++---
+ 3 files changed, 23 insertions(+), 11 deletions(-)
+
+diff --git a/block/blk-mq.c b/block/blk-mq.c
+index b6b5012a644b..570ac53cae40 100644
+--- a/block/blk-mq.c
++++ b/block/blk-mq.c
+@@ -208,10 +208,9 @@ void blk_mq_freeze_queue_nomemsave(struct request_queue *q)
+ }
+ EXPORT_SYMBOL_GPL(blk_mq_freeze_queue_nomemsave);
+ 
+-bool __blk_mq_unfreeze_queue(struct request_queue *q, bool force_atomic)
++static void blk_mq_do_unfreeze_queue(struct request_queue *q,
++				     bool force_atomic, bool release_lock)
+ {
+-	bool unfreeze;
+-
+ 	mutex_lock(&q->mq_freeze_lock);
+ 	if (force_atomic)
+ 		q->q_usage_counter.data->force_atomic = true;
+@@ -221,16 +220,25 @@ bool __blk_mq_unfreeze_queue(struct request_queue *q, bool force_atomic)
+ 		percpu_ref_resurrect(&q->q_usage_counter);
+ 		wake_up_all(&q->mq_freeze_wq);
+ 	}
+-	unfreeze = blk_unfreeze_check_owner(q);
++	/*
++	 * Release the lockdep maps before dropping mq_freeze_lock. Once the
++	 * lock is dropped, the freeze depth may already be zero and a new
++	 * freezer can overwrite ->mq_freeze_disk_dead and
++	 * ->mq_freeze_queue_dying, which decide what has to be released.
++	 */
++	if (blk_unfreeze_check_owner(q) && release_lock)
++		blk_unfreeze_release_lock(q);
+ 	mutex_unlock(&q->mq_freeze_lock);
++}
+ 
+-	return unfreeze;
++void __blk_mq_unfreeze_queue(struct request_queue *q, bool force_atomic)
++{
++	blk_mq_do_unfreeze_queue(q, force_atomic, false);
+ }
+ 
+ void blk_mq_unfreeze_queue_nomemrestore(struct request_queue *q)
+ {
+-	if (__blk_mq_unfreeze_queue(q, false))
+-		blk_unfreeze_release_lock(q);
++	blk_mq_do_unfreeze_queue(q, false, true);
+ }
+ EXPORT_SYMBOL_GPL(blk_mq_unfreeze_queue_nomemrestore);
+ 
+diff --git a/block/blk.h b/block/blk.h
+index 851a1baf902b..8239e3f194f5 100644
+--- a/block/blk.h
++++ b/block/blk.h
+@@ -54,7 +54,7 @@ const char *blk_status_to_tag(blk_status_t status);
+ blk_status_t tag_to_blk_status(const char *tag);
+ enum req_op str_to_blk_op(const char *op);
+ 
+-bool __blk_mq_unfreeze_queue(struct request_queue *q, bool force_atomic);
++void __blk_mq_unfreeze_queue(struct request_queue *q, bool force_atomic);
+ bool blk_queue_start_drain(struct request_queue *q);
+ bool __blk_freeze_queue_start(struct request_queue *q,
+ 			      struct task_struct *owner);
+diff --git a/block/genhd.c b/block/genhd.c
+index 251a5b07baff..490942020bee 100644
+--- a/block/genhd.c
++++ b/block/genhd.c
+@@ -772,6 +772,13 @@ static void __del_gendisk(struct gendisk *disk)
+ 
+ 	rq_qos_exit(q);
+ 
++	/*
++	 * Release before the queue can be unfrozen: once it is, a new freezer
++	 * may overwrite the state blk_unfreeze_release_lock() depends on.
++	 */
++	if (start_drain)
++		blk_unfreeze_release_lock(q);
++
+ 	/*
+ 	 * If the disk does not own the queue, allow using passthrough requests
+ 	 * again.  Else leave the queue frozen to fail all I/O.
+@@ -780,9 +787,6 @@ static void __del_gendisk(struct gendisk *disk)
+ 		__blk_mq_unfreeze_queue(q, true);
+ 	else if (queue_is_mq(q))
+ 		blk_mq_exit_queue(q);
+-
+-	if (start_drain)
+-		blk_unfreeze_release_lock(q);
+ }
+ 
+ static void disable_elv_switch(struct request_queue *q)
+
+base-commit: ac7f407c599c188600caccd98ea2c22233bfd7b0
 -- 
-Thanks,
-Sasha
+2.56.1
+
