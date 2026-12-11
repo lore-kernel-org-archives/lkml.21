@@ -1,68 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797032485;
-	b=moCEx1N1MH2linIfoC0Ci0KePIvmFHiJ7x6qPWCo8Nou/D5tszl0TcRWpsmiezH1fkJm
-	 qaj8OQXS9l2UF1QZ3A5kM3wv/GejEHNwU0sPhMMfh/vyq+oM5p9JuIAq3iqJMqWk/aZWq
-	 sEHLJZHZtt7ENEjDpJb7HnKR02XW2B3m+PJC5NwGvU/SgrWKY/t9rUqQSRG7zS/U4QL28
-	 rTP9gICWs/QCZKCR9HRa7X1Rwa/jjMRww5mdZyQJ9Kv80EOHhMQLBVtgcHUDtPPZpa21u
-	 XEkD3/Xp8SNV4KJ27BfmyFq1pnGm7rv1L7MYgVxo/AhbExDI32huAoAxJ8zxXYVX1DA==
+	t=1797032516;
+	b=iwVOOPn9venFrNKyd49J6antREFoMK5oC0/CE9QH8HOO98Zu1nUxJlWqROpB8RgEcp2V
+	 Oy1jdy91tkPfeYFpoQoHcrUZ4sKhQy743DheBIUTacKdI9mEHJNLYW5Nmr+5KShIHKOEW
+	 u9UBbKkJ/yzBgZriop3jwQsCyOcmWOIUkPPSKCgoyQdV4SrS/o3uG1n5xHJgNH2xVDcTX
+	 MWSA/WgUsEdpvQaha71WDdlPowV2f+IfSHdmYLUOp/NZb3ADL4W9d3smDVe48zc2h6TU7
+	 113A1eCEaeoec4GVS2ZvHcBMW2GpGeNgWBFHeYhEP4TGRi30A9kt/ysJ/2mQwZlAvWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797032485;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=k6e0DfFiX/j0vzJK+VJDj+FwQ0nnVOkczvEDZkQ5wKY=;
-	b=UtQqd0n6bWeJ0ckXNME8TPJI0z1rK47LcgoDc77sfjF2pX5GL4iKxAPleNKXY1yABu5w
-	 M7vrEuNCKfSXURuGx8Kc9/iJXzilSVjVcIHMK/gAxT9ZNX90VpUX4O8XP4BOk3FYRVBJV
-	 FC/iUEwNSClnvif+SXbwS1ehGgSQyy1AdRG8Q61eUfxUeRD2wN5iglWQPX5crx8IP+Nki
-	 YuvP3dyxe6hPfGkvwd1hmF4tJqy6PIBUDXgkwiPirsYRTrXhYxC9xqR4VHdGaEEoeknv4
-	 MdBdiRAlE0UD+Nxikvn9BzC2Cu7AFp+BgPYj3m19fI3X3vY7gl/3r9+5115X6r6AJ7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797032516;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=K4MkyxXzzse9fNfxQT4VPqVorF2VWgNVOn8HElYa0t8=;
+	b=osG3UUYAJ6V0Y/r86UtfkxzJ7HeiOoaGh1eCo8XDDllUfTCTNGell53FbdQNIavMS3lT
+	 KUDyWVMlJdVctj+S9152CTohFnytn6uylREBp+0+7c8WONovMru89o9hleRXzwo2QCPXr
+	 pfRv7SCaAk8LWIK6nASJ73qEZKBDKI0BV/CKW9Eq0fi5ayR4POLCyNR2kdIvzf7TSJxto
+	 tyZt6AuMYNCygnvVr+c7+k/xDXnecub08Y+1Xo6LuSNnUcLyaRa0CLOzJIua7yIMRaC+T
+	 2MJ5hVfQJmeflrlSYQRCDbZobA2rsOWgWEyo8pzKMnCLXuKgHfj6yxxFt7XGEW9nGGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IohQfE+K;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJjhBxBm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA339606A31A;
-	Fri, 11 Dec 2026 23:41:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA339606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE560606A325;
+	Fri, 11 Dec 2026 23:41:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IohQfE+K
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797032485; x=1828568485;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=k6e0DfFiX/j0vzJK+VJDj+FwQ0nnVOkczvEDZkQ5wKY=;
-  b=IohQfE+KSLANM3O+Tp3YYVoVOvSH1RyqbUa+G6b+CQyJlUQiblfBmWyW
-   8DQ8iw+dz/fNr1P8p0pFsYUfZMH8gVX3wKXcoNDZUQKPThmCL5p87tTRB
-   hGuuYKAZ19hFrq9qAwxOVJN5FstQCxZu+rI/BMpm9kaMhaQa0clDtRErd
-   V5j8vS1bj5Q2AHGXyGgpeuNfNyknBgSI2lzfcxVGFbv15DF/i9FEL8jvO
-   QCu1CIq3c+IXBv32m6uEnXO0bV0XJ0MtfnoY2flDP5fpOoVbclazVrpS+
-   lJJw/RTFoQ4L6ccLym55OFOXbfbahH0QLd1p4EbbSc7DjqJ+cZL8+FneT
-   A==;
-X-CSE-ConnectionGUID: hxgIOeq6Qy+w6unJ7YBiWA==
-X-CSE-MsgGUID: xSntRvDtQQCvPKRBLBR5zQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6042774"
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="6042774"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:41:24 -0800
-X-CSE-ConnectionGUID: ErSvBIH0RyGoysHYz5rAmw==
-X-CSE-MsgGUID: mKtQjT1VSy+sHm3E0if7jQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="17706067"
-Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.121]) ([10.125.109.121])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:41:22 -0800
-Message-ID: <885ae879-2539-4f8b-8ab1-da0f3d1a4fa5@intel.com>
-Date: Fri, 11 Dec 2026 16:41:21 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJjhBxBm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A88C1F01564;
+	Fri, 11 Dec 2026 23:41:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797032516;
+	bh=K4MkyxXzzse9fNfxQT4VPqVorF2VWgNVOn8HElYa0t8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lJjhBxBm9I5TJ6sMS5//AE9KfSz6joMr8fg9OrEZ5mSfy7bhMD+HTWRECtThi3n1b
+	 L5cZ0MkBZQznx1Qm3lQdwfWfDLiGWr7oRM5o0/HbqHgjUpJ/jOYKK8LUcrV79eLQbV
+	 JlsUPY+0VW/CIEI0bGygbXPcJOfHbgU8kqsDA1sEGRMjEI2EEMv4lS1p/wTVyvoglB
+	 vp8CkSpLkeVE2qyMnHMLPhx4sKmW7ZrzizgL3u+dCOTtaq0WZvwXT8TrS6YV1rEzqh
+	 709hnZ0U91yMZKqAyE191Qy0sXRUx5BD9ENJAWFj1ngTamZds56ow11E+85SJ4EcUM
+	 17pww/DhypqoQ==
+Date: Sat, 12 Dec 2026 00:41:53 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Hex Lindqvist <hex@freenixos.com>
+Cc: Ajay Gupta <ajayg@nvidia.com>, 
+	Wolfram Sang <wsa+renesas@sang-engineering.com>, linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] i2c: nvidia-gpu: Log transfer timeouts at debug level
+Message-ID: <axyKJ0CYvPV8s5hT@zenone.zhora.eu>
+References: <20261114013235.1239905-1-hex@freenixos.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,106 +56,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 09/10] dmaengine: idxd: free the queue interrupt when
- the percpu_ref setup fails
-To: Daniel Byrne <daniel1.byrne@intel.com>, Vinod Koul <vkoul@kernel.org>,
- dmaengine@vger.kernel.org
-Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
- Frank Li <Frank.Li@kernel.org>, Fenghua Yu <fenghuay@nvidia.com>,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261211152113.597556-1-daniel1.byrne@intel.com>
- <20261211152113.597556-10-daniel1.byrne@intel.com>
-From: Dave Jiang <dave.jiang@intel.com>
-Content-Language: en-US
-In-Reply-To: <20261211152113.597556-10-daniel1.byrne@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261114013235.1239905-1-hex@freenixos.com>
 
+Hi Hex,
 
-
-On 12/11/26 8:21 AM, Daniel Byrne wrote:
-> When idxd_wq_init_percpu_ref() fails, idxd_drv_enable_wq() unwinds
-> through idxd_wq_free_resources() and then idxd_wq_free_irq(). Since
-> commit d9cfb5193a04 ("dmaengine: idxd: Fix memory leak when a wq is
-> reset") the first clears the queue's type, and the second returns at
-> once for a queue whose type is not kernel. The interrupt stays
-> requested with the queue's interrupt entry as its cookie, and on a
-> device that uses interrupt handles the handle is not released. The next
-> enable of the queue fails to request the vector.
+On Fri, Nov 13, 2026 at 05:32:35PM -0800, Hex Lindqvist wrote:
+> GPUs without a USB Type-C port, such as the GTX 1660 Ti, have no CCGx
+> controller behind the ccgx-ucsi client, so every transfer to it times
+> out and logs:
 > 
-> Allocate the resources before the interrupt is requested. The unwind
-> then frees the interrupt first and the resources after it, in the order
-> of idxd_drv_disable_wq(), and runs straight through its labels. The two
-> steps do not depend on each other. A failed interrupt request now goes
-> through idxd_wq_free_resources() as well, which clears the queue's
-> type. The dmaengine and iaa_crypto probes clear it themselves after
-> any failed enable, so nothing changes for them.
+>   nvidia-gpu 0000:01:00.3: i2c timeout error e0000000
 > 
-> Fixes: d9cfb5193a04 ("dmaengine: idxd: Fix memory leak when a wq is reset")
-> Cc: stable@vger.kernel.org # 7.0+
-> Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
+> The caller already gets -ETIMEDOUT and decides whether it matters. Log
+> the timeout at debug level.
+> 
+> Tested on an ASUS TUF Gaming A17 (FA706IU, GTX 1660 Ti): the error is
+> gone, and the timeout still shows up with dynamic debug.
+> 
+> Assisted by LLM.
+> 
+> Link: https://bugzilla.kernel.org/show_bug.cgi?id=206653
+> Link: https://lore.kernel.org/all/20200921180840.GA18032@ninjato/
+> Signed-off-by: Hex Lindqvist <hex@freenixos.com>
 
-Reviewed-by: Dave Jiang <dave.jiang@intel.com>
+pushed to i2c/i2c.
 
-> ---
-> v3: no goto between the error labels (Frank Li). The resources are
-> allocated before the interrupt is requested, and the unwind runs
-> straight through. The error path was run with fail_function at each of
-> its three steps, see the cover letter.
-> 
-> New in v2.
-> 
->  drivers/dma/idxd/device.c | 22 +++++++++++++---------
->  1 file changed, 13 insertions(+), 9 deletions(-)
-> 
-> diff --git a/drivers/dma/idxd/device.c b/drivers/dma/idxd/device.c
-> index c187ef12a5e9..d56a4671635b 100644
-> --- a/drivers/dma/idxd/device.c
-> +++ b/drivers/dma/idxd/device.c
-> @@ -1508,13 +1508,6 @@ int idxd_drv_enable_wq(struct idxd_wq *wq)
->  
->  	wq->client_count = 0;
->  
-> -	rc = idxd_wq_request_irq(wq);
-> -	if (rc < 0) {
-> -		idxd->cmd_status = IDXD_SCMD_WQ_IRQ_ERR;
-> -		dev_dbg(dev, "WQ %d irq setup failed: %d\n", wq->id, rc);
-> -		goto err_irq;
-> -	}
-> -
->  	rc = idxd_wq_alloc_resources(wq);
->  	if (rc < 0) {
->  		idxd->cmd_status = IDXD_SCMD_WQ_RES_ALLOC_ERR;
-> @@ -1522,6 +1515,13 @@ int idxd_drv_enable_wq(struct idxd_wq *wq)
->  		goto err_res_alloc;
->  	}
->  
-> +	rc = idxd_wq_request_irq(wq);
-> +	if (rc < 0) {
-> +		idxd->cmd_status = IDXD_SCMD_WQ_IRQ_ERR;
-> +		dev_dbg(dev, "WQ %d irq setup failed: %d\n", wq->id, rc);
-> +		goto err_irq;
-> +	}
-> +
->  	rc = idxd_wq_init_percpu_ref(wq);
->  	if (rc < 0) {
->  		idxd->cmd_status = IDXD_SCMD_PERCPU_ERR;
-> @@ -1532,10 +1532,14 @@ int idxd_drv_enable_wq(struct idxd_wq *wq)
->  	return 0;
->  
->  err_ref:
-> -	idxd_wq_free_resources(wq);
-> -err_res_alloc:
-> +	/*
-> +	 * Free the interrupt before the resources. idxd_wq_free_irq() returns
-> +	 * at once for a queue whose type idxd_wq_free_resources() has cleared.
-> +	 */
->  	idxd_wq_free_irq(wq);
->  err_irq:
-> +	idxd_wq_free_resources(wq);
-> +err_res_alloc:
->  	idxd_wq_unmap_portal(wq);
->  err_map_portal:
->  	if (idxd_wq_disable(wq, false))
-
+Thanks,
+Andi
