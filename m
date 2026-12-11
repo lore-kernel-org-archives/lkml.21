@@ -1,111 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003359;
-	b=Gnik5geNv+eCrPehQzVrF8erkDGNKSL4qk+0VOpAZ4U1Yd3sLLcSz6tHJw1ETN47nQww
-	 Oc8SB7BYDcFzYJZiKpOPqd2sqBLI1+jIUEyYngE14OrbZeYSXUbcv8jeITIgQNOWTpBF/
-	 k3TZ1zNSMYthwQLjcPBkLwQTFYnNzVrJPrZuptatSVAM7mw4PAKrzdLfrA4AHKKbalVDW
-	 Oz3ZGjG2UNDch7Wurt08oR3GqZPu3A32BZlT0Z5VOZXdO/8XTfT0BgPysrkx4pBVusEmw
-	 CtW+6Ei0AdVzZbWSgu4u6s5+Iky3kfmNdHPQBLk0svDtQ/hLZPMHmieCqQ348Dfytxg==
+	t=1797003395;
+	b=NQocy/FE6zb9yOUUbzuZJas6/ngmC33SBRKBUyElQS/KAYUsB0xmfLnwWPfcsiR/43O0
+	 Fw/n8Bpu5VPaHdeAI00UvNDwvbIHQ3Tm7uiKR51ijFAm/4vRh4xQCcGnFtoQKlVjHkHRE
+	 GP6/d5DcgUZ6nxBTaJOjdvUahUpK3NxRFaxvBPGRMzMLLLAK2rSLbNpZtu3lv6x3n/iGy
+	 0H3h7xI1rV4T+/37DsRV2XeUs1gDYm0vgDM+I6eNSssTs28FcIdjjo7sudb/Jx0KmH50x
+	 f7kiUgVg+RlxuDboIg8699lp+lZEb7QNjMroxoNin4gi0iHha7h5pn/b0Tc+zrFlE2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003359;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=G95JVsVyTi5Cbe7ScnFQHrJq5p+KQ+FgerBo7IniFDA=;
-	b=kAivsmBnShA7CdkUL98r2MU/vCcoDchsGYJ00cD5PBGfCF0vCsHsAw7qcJI66MXlQT1U
-	 JVXWF8pkh9Jarlh23erQG5dG9Ngc+2mWy19ACxfqIcAmc6W+jksaT0dW9Sn5dMXKADOvN
-	 uHnPKxvlwzrjs+6NIk817XCWvOCdKt4D2V5q6UzH0oh5lF27Pu2uH9QlVC2yFYeFGrhBX
-	 UNEMbHmRuvryRTm+Fp3yF8piMqBCDUaX2jBMp5H2ILnL+dXrcx3pgYPCN3ytKrtlUcKV3
-	 3RjMNJsguUYsYincTMU+VgcKGl5+DIXdo/GZLypZt+VZtNT9n+l/FlI2NINPyom1UdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003395;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=3wcVlbtIEhHq2cbgOZbP2fzUfyNWfQui0SbL/6K/424=;
+	b=AJ164XcRXuMPBbuUcDaYTJhVc15/UAy/Nqz0ubaTXpRtr7ymu/jIP1fZOaUhTExEYUmi
+	 RLlNK6vHIFhLqqzSbKbjOg+mibIr1WyVwu9jKpoPSQIq5lk6EkSzuQkgFR/d99YdplM5u
+	 L//nlhtZheg2Xz0qv8XIN9JHoDMlieg0GT3B8Xxb6YZD/dYojEOD9ioQO92Pebhr0JCcU
+	 y2a0qLq7O4EgUHlwrzodaBjz+MXY/pyA9NZIhrcZTJaollZQen8w1/1iQjLolHE8LsNkD
+	 AXJUaj1kSu5zY2TEF8Tv3MUbv5ehNtrNeT971sCGrgt7AdvybQ5cRa7UntaIHYlY0FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=ekv5uaKa;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zhEez3Ud;
-	arc=none smtp.remote-ip=202.12.124.146
-Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
+	dmarc=pass header.from=free.fr;
+	spf=pass smtp.mailfrom=free.fr;
+	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=VkqJNJUV;
+	arc=none smtp.remote-ip=212.27.42.4
+Received: from smtp4-g21.free.fr (smtp4-g21.free.fr [212.27.42.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66980606A336
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:35:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66980606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0574606A31A;
+	Fri, 11 Dec 2026 15:36:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0574606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=ekv5uaKa;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zhEez3Ud
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfout.stl.internal (Postfix) with ESMTP id 6DBDF1D00315
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:35:58 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 10:35:58 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797003336;
-	 x=1797089736; bh=G95JVsVyTi5Cbe7ScnFQHrJq5p+KQ+FgerBo7IniFDA=; b=
-	ekv5uaKar9J1Ex+HGX953DtdF1ftwRw67Cy6VDRAOiI55UTFCuFjnum4aI+p6y8Y
-	QSwJYggthGuHFiRmGXhpK+2A0C3dwDHbkhbrY0pCTmOHW5bZu6MxzXeGUOl3eJIv
-	7vqSiHxZKlOnxunWsUf8QeF+eEPsW8D6vE59eUtIDlT9dPlJJ7/CNEKEYm32KrH/
-	sMNoyb8WcwtumQcgHWnC3gLMN41fW9a8u28rX4/jnddimEh/kzFipJHCTr9BkIrK
-	pl9XNAoTwSO3/DWso+7Ijzk5l6PeDN0cvA+kd+XGg82IlbNs7mYvwT6nRE4zHb80
-	eLeRkKPL+6vnD5lvOLXDzw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797003336; x=
-	1797089736; bh=G95JVsVyTi5Cbe7ScnFQHrJq5p+KQ+FgerBo7IniFDA=; b=z
-	hEez3Udb9p6vaxFjtFW2eKlldnYb/RIr5/W3EqWVxTTUjc7hSu3qDTpDfSzSmWRl
-	ZZwQvwrAhJ2DYOsF30vk7PvPtBdcIratmq12r6H3yN+7czbVPPbKq1qLysH+rvG9
-	AUci65mdaB5Z4a5jXFsbkRXHvgXgF694EbDUg27+4F9hf1+Ex+WT77wljEHgPyJx
-	71KONlBa1FLIP/ly8y/ZQo6TwUnJJOqXhA4paC67IYPTFZBwbfu1uMyd4yiMKjuQ
-	riokqrr5vDPGL9g53xEUbAw02R7l7Gs/4iO22gExTokR78t5WmAxt3s/bG3P9UfS
-	/DRf2oJu70C2+hQPINl3g==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797003336; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:UY3CgSUBaKzAuEGZw2Mo06SAh6BFFQK0wMNBkTimG/pZg8B
-	80hk90gaqxJ9xjNfjALZRxr5j4PzTioHFIxFPNQ/8DPzgexUJnDYAomVB3q9HVlH
-	Kk8pJ7mDkMdGJMOH0k9YMLQTtdX0BigavTwNjeJK6gUvVlfTJZtcCDNrIdo+pT8S
-	W7fOWPx+jkYxKnTWriRnvxBwjVQl26DSFzURITlF7v2L8yQ2/9V0FyzR1jDPj8Zp
-	k3xsQuoLizHGF0YeKSDDel0Mu7aCpAViZ4kP4pO8AXfnmmWc48khpm6ONshDBbqg
-	ZMLRsobRb8MNzkXLAN7X22A6ah29rW3uY8XiPRw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:VIrmWrVCNDpG90AnNiK7GSq90cSs/Z5cmP4D6dUVuT0=:EKBzvZ7SOmO978QtM0gS2I60KClhGkYtKunxa1OEBas=;
-X-ME-Sender: <xms:Phgca1HmsvJNn6sqZ1Yv5AjFT2JP3YDSjEFhXOAQrtBxEBxpOvgI1Q>
-    <xme:Phgca1KqU33gHK-LAz7f1KZqDCNqVSzWYpImRreO4Jgf5B44qukIburiypvynL9qv
-    LExn2OaMDr8liHoVrL69WWAIguDmUqW8jwACtMwt5QWnA7VCTSpQiVK>
-X-ME-Proxy-Cause: dmFkZTGeO2WhjtE90leM6zqAOzrl8qBp43vtjMVxFLFe+B8X5PyhYsEW6IXvTkgnG0XYFc
-    PhExiOWJK8nBBNokR6wUINbhtYopyTVcRZqLSZz3cmnd36H/cOWC9+9VF5uPB41cELqfwU
-    v06qbnbudgxO0+uU7m4vto89j5RFLJ1sDSxFcxm4ihgpCOkPXbDN8rwp6f2QPgs272Jo04
-    9kVz1lwxMvP+a4w7kfC9iyrI08U9b3yZ/ZMWhJqs8tu2dveylSltZ7FaXGwOfN2m7Fa+ZX
-    EPLjaJKU9/HHEpPKqHKBiNVxnsjWRYE0epeASEYi42sCkb8+VqWPxnKMNGhfgdwPQ5dJgJ
-    VukOcEEzYG8xgJPDrzN7ybycyJ3nK95cIgp7e381/laKllbfmGEkOwHs6pnfAivfHChGvZ
-    oYXNyUnyuiB96ukaFukTvgcTq2cLlHEWVn88sY84UHt0cz8bF15hzGhhzBRhk0BIm18fE6
-    Sv8CVTdquh32JS52jnYRz4V5Af4sDxNcWbaOib8I70gzA7wDpAHv6/o8sDI1nE84o0kSjM
-    Cx5uN4pg/Ck+4dddhLvYlluhujaxeU2qOVRFHD0teSnqrg2c6B5C8Jhfz5xX43cSsPSA7N
-    3dmTfmiyJhrq7s7v6SDgAniMrwOaUmI50O1n6WhPd8K1Z/DLwjK+KsBwOUFw
-X-ME-Proxy: <xmx:Qxgcaz8pATNsAk3lmY8WG5rkz_G41R7K93sanlsz4VKYtPFW5CIE5A>
-    <xmx:Qxgca5G74Y612v6vcuWtzieRx3gecqeDlfzxA3gtbZTWV7l-XSUKgg>
-    <xmx:Qxgca6Khb1vuSyvMziaeWNgNxKj9A_k5U96tzWYCwTS6UrlzXMIWAg>
-    <xmx:QxgcayeM9PEUG1N8tpo79zxECpJJn4zRi2zJMOrWKkABUTZI0LKHQg>
-    <xmx:SBgca7iSye0haGi1skgdAv1K60I86WgzfZvV8DMOerh6rODJQrWnNVvi>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id CAF3E32A009C; Fri, 11 Dec 2026 10:35:26 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=VkqJNJUV
+Received: from stf-laptop.peak-system.com (unknown [IPv6:2a02:8424:8fef:6e01:5381:8308:68f8:4012])
+	(Authenticated sender: stephane.grosjean@free.fr)
+	by smtp4-g21.free.fr (Postfix) with ESMTPSA id 2C3E119F574;
+	Fri, 11 Dec 2026 16:36:24 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
+	s=smtp-20201208; t=1797003392;
+	bh=vl5GN8YZb/HJmTze9cTyDEel0WONjEhl99kAEKt3vs4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=VkqJNJUV4ePDloQi/odNg0mzKFyWTG7LIYQyeMbRriplu28Q4mEotLwb8I8cy9E4A
+	 0MYOBHfNuSClCysAdiI2l4fZ4yM4g805knH/FIzRcXczkpgVFmbbnSjDiEj9wKDLCX
+	 B8nyhk2/b6Bs0MDrbEO/aTWnwKi5b0q6Cj5tUohm4q3XYc8030pcMiyXa9T3lif7+C
+	 z2NgB4Ap92tKAgLpEkbHPUekN2D3jdiMpArvE7xTvCtSAuFc3/z1xs583044N15lPG
+	 Kwrz8AGpEd1C2916yi999x7/H/tjgddtJtImPNtHqGDKZgV4pS0e1xtCFhmxKJcVdb
+	 xtg0McTZQe9Aw==
+From: =?UTF-8?q?St=C3=A9phane=20Grosjean?= <stephane.grosjean@free.fr>
+To: Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: Vincent Mailhol <mailhol@kernel.org>,
+	PEAK-System Linux support <socketcan@peak-system.fr>,
+	Oliver Hartkopp <socketcan@hartkopp.net>,
+	Andri Yngvason <andri.yngvason@marel.com>,
+	Wolfgang Grandegger <wg@grandegger.com>,
+	linux-can@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	s.grosjean@peak-system.fr
+Subject: Re: [PATCH] can: peak_usb: ignore the records of a channel that is not started
+Date: Fri, 11 Dec 2026 16:36:09 +0100
+Message-ID: <20261211153614.102422-1-stephane.grosjean@free.fr>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261207-curious-laughing-grasshopper-9834ab-mkl@pengutronix.de>
+References: <20261207-peak_usb_not_started-v1-1-ba95ea384ee9@peak-system.fr> <20261207-innocent-tuatara-of-fury-873439-mkl@pengutronix.de> <20261207-curious-laughing-grasshopper-9834ab-mkl@pengutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,88 +72,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A3GrfuC-YVK7
-Date: Fri, 11 Dec 2026 16:35:06 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "James Houghton" <jthoughton@google.com>
-Cc: "David Laight" <david.laight.linux@gmail.com>,
- "Andrew Morton" <akpm@linux-foundation.org>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Sean Christopherson" <seanjc@google.com>,
- "Paolo Bonzini" <pbonzini@redhat.com>, "Jim Mattson" <jmattson@google.com>,
- "Jens Axboe" <axboe@kernel.dk>, "Christophe Leroy" <chleroy@kernel.org>,
- "David Hildenbrand (Red Hat)" <david@kernel.org>,
- "Chris Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>,
- "Dinh Nguyen" <dinguyen@kernel.org>,
- "schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>,
- "David Sterba" <dsterba@suse.com>, "Alexei Starovoitov" <ast@kernel.org>,
- "Daniel Borkmann" <daniel@iogearbox.net>,
- "Andrii Nakryiko" <andrii@kernel.org>,
- "Eduard Zingerman" <eddyz87@gmail.com>,
- "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
- "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>,
- "Peter Zijlstra" <peterz@infradead.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Arnaldo Carvalho de Melo" <acme@kernel.org>,
- "Namhyung Kim" <namhyung@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>,
- "Masami Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org,
- linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
- linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-Message-Id: <af2c6268-c084-4d50-9b49-560262d4dd79@app.fastmail.com>
-In-Reply-To: 
- <CADrL8HV0hqxHxeVo8iq9OyMu40omNUBMwdW3-smjaZDzttZBxg@mail.gmail.com>
-References: <20261209163830.476066-1-jthoughton@google.com>
- <20261209163830.476066-8-jthoughton@google.com>
- <20261210100636.08ecfdc4@pumpkin>
- <CADrL8HWkjKOL7W5s-Psk4YGYGOmJBS-m9fa0PCKHyOAO0V9JYw@mail.gmail.com>
- <a8b39a5e-485a-4c7d-ba32-fb2c04408b44@app.fastmail.com>
- <CADrL8HV0hqxHxeVo8iq9OyMu40omNUBMwdW3-smjaZDzttZBxg@mail.gmail.com>
-Subject: Re: [PATCH v3 7/9] uaccess: Refuse and warn on user copies when current->mm is
- NULL
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026, at 16:32, James Houghton wrote:
-> On Fri, Dec 11, 2026 at 6:00=E2=80=AFAM Arnd Bergmann <arnd@arndb.de> =
-wrote:
->>
->> On Thu, Dec 10, 2026, at 18:00, James Houghton wrote:
->> >
->> > If we could make "runnable without an mm" compile-time enforceable,
->> > then I could get behind the static analysis argument. might_sleep()=
- is
->> > a useful preexisting analogue. If might_sleep() could be made
->> > compile-time-enforceable, then we could make the current->mm check
->> > compile-time-enforceable too.
->>
->> I think I'd also prefer a compile time option here, but perhaps
->> one that is default-enabled. CONFIG_DEBUG_ATOMIC_SLEEP is usually
->> turned off in distros and mostly used for debugging, while
->> CONFIG_HARDENED_USERCOPY is already turned on by a lot of distros
->> and by kernel/configs/hardening.config, though the default is off.
->>
->> I'd also be fine with making it part of CONFIG_HARDENED_USERCOPY
->> itself, as both the current->mm check and the object size check
->> deal with runtime detection of usercopy bugs that can lead
->> to data corruption.
->
-> Putting the new check behind a Kconfig (that generally =3Dy) makes sen=
-se.
->
-> CONFIG_HARDENED_USERCOPY would be a good fit conceptually, but it BUGs
-> on failure (and its checks are more expensive). I think many
-> production kernels will leave CONFIG_HARDENED_USERCOPY off but would
-> want the new check.
->
-> So I think something like USERCOPY_CHECK_CONTEXT (bool "...." if
-> EXPERT, default y, in security/Kconfig.hardening) is probably best.
->
-> (To be clear: this Kconfig only applies to patches 7-9, *not* patch 6,
-> which adds the current->mm check to the nofault helpers. The nofault
-> helpers are meant to be callable in any context, including without an
-> mm. So the check must be there.)
+Hello Marc,
 
-Sounds good to me.
+On 07/12/2026 18:11, Marc Kleine-Budde wrote:
+> On 07.12.2026 18:01:19, Marc Kleine-Budde wrote:
+>> can you prepare, just in case a v10 of your series, where you squash
+>> this fix into the problematic patch?
+>>
+>> Note, I've updated the patch description of: "can: peak_usb: reject
+>> records for unset channels in PCAN-USB Pro", see:
+[...]
+>> Please also include this fix in your series.
+[...]
+> Seems this patch needs rework. I think I'll postpone your peak_usb fixes
+> until sashiko is happy.
 
-     Arnd
+Done in v10:
+
+https://lore.kernel.org/r/20261211-canfd_check_channel_idx-v10-0-dae38e6429e4@peak-system.fr
+
+- patch 1 is Tristan's "fix use-after-free on PCAN-USB disconnect",
+  unchanged;
+- patch 7 takes your updated description;
+- this fix is squashed into patch 8 ("register the netdevs only once
+  all channels are set up"), reworked after the Sashiko review of this
+  v1. I'll answer that review in this thread.
+
+This patch is therefore superseded by v10.
+
+Thanks,
+
+Stéphane
