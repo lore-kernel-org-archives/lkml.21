@@ -1,111 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796986778;
-	b=MIzapSOvjuAfErOGsPUBaBxrMjMnDRjfnWdmqFS2L4ZgT5aHGkVVJcIBuskju+vFWcyr
-	 V2I0Tf1VAo0gylHhU5+GB8484s3PhmMkds1/xkWC96R+ptMv+iLFon/bvE5G2abSIr81J
-	 tm9EYF1Wk4z9sXBfZl7ZWQB+0fAJDeewtf1woIU/6EqzJFOBe9LOygvBguxyBar0kRjbf
-	 t0lEDSB6U0jmDI10oCQk/iD7WxON7jCDSLJ/aDiaWK5Oe3VCmDeqruiWRL1dBwapYYVrO
-	 6kwvKvggU9XvvtkBCCgKfatsrPFDkI5VknJVeDt02xu6Gs1H/w3iQ3//vaefGeUghKQ==
+	b=D8OtAmMo5ksyxUudP833iVUNmlxCaJ53KAZX8Hyyo58zmzoze33G6840e/2QB3HV5mAQ
+	 qyrFoesEqv8GSmpoJU2SjjvaMDBdryCho9R5INnqTW+ig7iqhbAhS8PX2FjZUdkAUE6ws
+	 i0d+mdDtcsQrF/X2hG/OEfD6fHr0q/7QNH+RxR8FhepdWr4Uzz+R16Vny5VFHMtWWvZoG
+	 A2BuSAprVUzaciLj79rYBaCAXuhT6IAh8ky65U7epjlt8Qtut7cQcyG9HzoH3vqDsEOIc
+	 39bRI8oONXAGPR7r4/24NK75wtRVTfLuEkoRPkvOzZKiqvDzN8OxuSZDpYoSfEQx7KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796986778;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=e1evTBEu5CcCdAjuAHDICQ1oQOxVraUsviE44Fce6zg=;
-	b=RpukSPQ0xLeK2AAsG5Ppkd+KTnF1BSjsE5EiMt2fNEiRMNQiNCbhr0DKguLJavCOje7T
-	 FBVn4c2XP7xdkSLUyxavOrkWW+0Q5auoCeTHp/EKjFEKYItQ3GJyRUbGzHSbJGNPm+74G
-	 Rx1CD96DK7PVYTWQ/qssst8MjSbFiUXjemQBORvclsO3fZ2CUsIbxEgsW1zoqYTJ371tU
-	 sSZf6db+B8ZW73IK8eBaFEcY5fXFpw3OfovCXuoxWpWDL7FNIebBLnbXKIb965GTTL576
-	 b4XAvDmsDHEpDtpiuJPWGMcCspm+ytDtHVPdTYxt/aEjGDE6FzeWxPyBqPQ9mgqvkVA==
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=cp1MULf3fbq3D3GQvjwi8pKXsBfIbBftSK339/C3YRM=;
+	b=07swBGxLkfs76th9rVXKhvgz4FQZt67NdBwNZslvf3tV3Ffkx0SLF6eDZ/xb98PdiMAZ
+	 VGUN4Dk8GhUJ9q2n1eIn4B+BLNu3WtpTvBq8VMDH3RCMhHCBXpAtT1f6Hovrh0DxU+bfh
+	 8ZsoV1CHxv/Wo+6W/fZKrgsPiof2N4w3MSS28nyFzx+5HRHYFSMrr/234lJK408nJZp/1
+	 xGzZq+l57FwfV8rLK+8SKNQyGf+gvWxKA41Uk8Zdn6zagh784RBl5gJ5x7Euhlwp8PQVn
+	 defHtSetpu/J0O8kBlBPlQHtjEKKlnRcRnxX/SHM6P2XY8Pk45O3CZU2FBZp6vaRHoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Vl9N3jwN;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TSiC977t;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SWOJJHBN;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=IxaZp6lz;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A24B7606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32109606A32D
 	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:59:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A24B7606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32109606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Vl9N3jwN;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TSiC977t
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8p5lG1483855
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:59:36 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	e1evTBEu5CcCdAjuAHDICQ1oQOxVraUsviE44Fce6zg=; b=Vl9N3jwNgVWn+Tup
-	eK9Vh+fB+X696Y4pFeA5oEdgXTH+pZI6WpKOlJUs3Nzr+wlrggH+/W3PeOFOYP60
-	VMv6WRfEVD707ZKRDfrusPzr7+DgQUJmKk8U2ts9ohRw9XglmdKaU2DDaHM3rOAq
-	NuEBtAVxiY4XfKUv8UBIhxpFmHsefb7wct+Zwdw/vIgQrRZtI5o3S0/6j1Okb83L
-	uzfnS0tF2Gw+lFl8IthGZEdFu9DvOK6IYjw8at1eSn70Q0sYlrvebrKDzKqFkvln
-	RQA9n3D+Ne4HrCwsErG6XpdmV97vcf+Ts2J1pedcA1DpiLjq1WM8WBDkuDrbgx1A
-	jBS41A==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbukgych-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:59:36 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-5476f5bd009so3035391cf.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:59:36 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SWOJJHBN;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=IxaZp6lz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796986778;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=cp1MULf3fbq3D3GQvjwi8pKXsBfIbBftSK339/C3YRM=;
+	b=SWOJJHBNTml2mAYoYZlE1qrIEVWpM6oJ5dbzWoi3wiXVut5PH0UVJnsm+W+qN5hYrZb8oH
+	5oxbrjY8GspDuHq3G0a7Aizx5LwRds/zvvPEENvAgYLx9ryLBoIUivTXVLe3ZGWpSzIbgy
+	uDQTcubTITfQhc1aqtO6zvlOBgS+7TU=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-86-7hkNtMtVMkWxt9kgT18bZA-1; Fri, 11 Dec 2026 10:59:35 +0000
+X-MC-Unique: 7hkNtMtVMkWxt9kgT18bZA-1
+X-Mimecast-MFC-AGG-ID: 7hkNtMtVMkWxt9kgT18bZA_1796986774
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bbdd4beae6so2913165e9.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:59:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796986776; x=1797591576; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e1evTBEu5CcCdAjuAHDICQ1oQOxVraUsviE44Fce6zg=;
-        b=TSiC977tji/S1tlrBrmTwtB1wqNuKy3RQ6inwVMaXPMWAcEZYmH/keQ0XPEZSnABsK
-         EgFgVOoj4nYq+2/htZMCKn+DoYI/M6q8eWo6oXttgA3RFf5+aQLgHqtXIV+ok8p5b+nm
-         ChVyWig9K+gs51uBENF5BSey7Pd0jvcEEbzLTgtkGwIUqlIGjJx6+gAPMzucY9+8p+bB
-         VEsgPP0TJ8HCnNVO5lYUfFzEmyflU2ZykGf9XzbQytz2fHJuPCq8S0mBgqv1MKKBriQh
-         w7+B8Zn52zxveHSKqmWs2fCEjMk02Mfo6cleDXZLVtPWlv26MW30gH+fb1eJE28tiqO9
-         RxtA==
+        d=redhat.com; s=google; t=1796986774; x=1797591574; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cp1MULf3fbq3D3GQvjwi8pKXsBfIbBftSK339/C3YRM=;
+        b=IxaZp6lz5Q4EGiQ6XvptToIvb3Ie/fgsX+TTR0bOp9RzdCK1EJkNwbaxjjBWJi0dKQ
+         fWKzsn9Zre8TdmWl2kzutqu2aZ3+s5vO8slJ1thdB7ge91VqVrSlah8/3ECahmiFUFVV
+         e5B/7qSJdkTGmbcYEVdyKxdhLMCGtlNm73BcLKG29iUzfFM7x9VTqtM32laV4vrBOT6j
+         vgvBoQuZThTgzh2NcgwQnAzPq91Glw9P9SBz3VSRySI7+unBnWymWnwYB84ENXjY+dAa
+         ZA+2CmcXU21mEnU9oYKnnprfTSTJTWQ/L2kj0LHg4mwac+T/ZqiLo6Xc2PB/RM0nrHvh
+         FF5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796986776; x=1797591576;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=e1evTBEu5CcCdAjuAHDICQ1oQOxVraUsviE44Fce6zg=;
-        b=lKfpRh0K83l4giZqdCvfQt+eZh28lNo3K/Yt6DLWjyAYqY9EgHWhAM3NGqxiqDfPdS
-         /CAXYq6qHKjXbdwB2wsPDc6S4H6hiaTG54Q7MFbEy4/E6tz189BH8IYyP5z962UkHsaM
-         nxYDn/e6dy771BmjX8zMcqHTvv2Xn+Urq/PJf9sRtS41fpe409P5tTSNdIwDsnv5vjxb
-         YchvKifXXW4PkWl+haIyvCehx64IuVzHCyrr3+cjKLBWO+zTK3MQ24iRrh6xCZ2o1uGl
-         znRhPT8+yyX3mJK+YfDg4g169yoeD1xJDap7KoEuRi2nySR3ngy9FRCQeopw62BcdURs
-         XRHQ==
-X-Forwarded-Encrypted: i=1; AL+hErGm8OfFbY896sXoB0wG3YUPL5m+LyXm4c9YgxM7n3OPjJMqCEZcSyFFj8ZoywO8/1ejDs6+zhdcvefABE4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/GcyhBzqr2q0F3lCH0K8dPbx7eh3KRg5Fy005l0C1GEy+pes2j
-	Gh5M6bqYMRPPzoPKs/HAH4pQarZWHGuutVJeZkAc5l0pcjjM0z9IHhaQv+UkDZ4G8i0A5A1V/DC
-	yZUwHAED8d37q6MtU/JAcBwbHk75Zi7hXhzty/J9MksJOX9S1nXdkb6Ecg2dP09L0seo=
-X-Gm-Gg: AZFdTZc67BoSKkiQGp0+wcR+5yTrplHE2wKR8UeYOHBqA3pzTx/OtJaYrn+AIJ8ooz5
-	9I1ddIK+ha6yfVZ5vfJ9ncrvXwlIcYGToPVEwCvZTwLb4vH0x/fKzyWzSJdr0QWrBzhxFwzqxow
-	zJzbEDZ+St58eSUx+ZHrwxtu+YUuLQ1OAtb/dBXDDnhc0gAooWsR/0712W53G73yHOh9JrfPXhG
-	RMeq9ldhOokDS4jDt8lfPvAV2CwXJPsa46J2y9PG4fQfIf6eMrObOynz6yffKi7ClWkAZOCkDLU
-	3b7k/Y5NrOHpbK0oOLgkf7yCyJFTMVdchn8szt3/2cOerb1EDmbnWvc5TItudRzjYHAJP3gDHA7
-	/cEwBuWhXninmADYynNjOwGsfXQpuouxyMRt9Q4MFchZBYEkyQeidiP0A3jVrVTGBJj790nM=
-X-Received: by 2002:a05:622a:9d8:10b0:55d:bbaa:fd0b with SMTP id d75a77b69052e-55e9fc49057mr9673361cf.1.1796986775879;
-        Fri, 11 Dec 2026 02:59:35 -0800 (PST)
-X-Received: by 2002:a05:622a:9d8:10b0:55d:bbaa:fd0b with SMTP id d75a77b69052e-55e9fc49057mr9673061cf.1.1796986775288;
-        Fri, 11 Dec 2026 02:59:35 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d094ff44sm70343166b.26.2026.12.11.02.59.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        d=1e100.net; s=20260707; t=1796986774; x=1797591574;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=cp1MULf3fbq3D3GQvjwi8pKXsBfIbBftSK339/C3YRM=;
+        b=hLcZ/Y0sw0Jrx+uAj6dAXzuIOTQ4g3PkYM1Y0VgXs9xJYSBl4tteTVJj6C+r4qrF9k
+         U1XPrq2ZntqciSWHG96YEZ5DyDoCQWeZt9/S4pcL8jiEPxvywgwJTLRw8tZzMKu7ZXEi
+         pqSd+PoEWsUbYITmNYRaR5KflUUjlPXTKVLcIAFqomPy0vn/qVHzdHuydcE+jb4XeKuB
+         yDOKs5BNjzTwe48QOIwKe+Tw9NnzWzBO1K+2WsfVRSPk/x8SiG5KCxwJJW/CSsMsES4L
+         cnoIQeNEtSrcqA04oDs2ary1cNLh6ZslGqZTI2TxUdn7DVmwFoFTuw5pP4klEgJ8rOh0
+         +X7A==
+X-Forwarded-Encrypted: i=1; AL+hErHoOvEYEc6DKz1ItkHl7AzKi539qVjGRVX4qg6wPqpBo8+fWX83BOe0/PVjjsL2m1gen6Q/cYXzJM245ug=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8S7xsr1Q7KP1COdXh2YhHVnJVE6gjY5bZHvQ91gAubO8lTCgDI
+	xI0nOLifAB1h2YUlCd/vBJrR5TCkhJJwNTLBImjmhylxncMcDaCzM9U14ZaiXcq7v3llz7Dgxex
+	SjsGPzWKFuJoa5G0cBbeM8eSRTy1MaVOObtFEY834a0DT9KgB4DVpqK5wbpFzWItitA==
+X-Gm-Gg: AZFdTZd/MdNMBvBEC8vAQawij48m4iq5WzBZ2c8WRCLpS1J6j/3kDTsadFev4hPMz1D
+	N3rgWM0MDwj+ThgOKSi++xYuRo4UUS+/y1AI5xL5I5kxQIV57tf5CaR4dslyO3ocb4Noc1IpLsj
+	2KjJIBvlw1M0YwEIpoll6tT44QEXPb8NLTVP5h3Z+lhdlTegIaxM+mPOpKccwIfGgIFa3EwGha6
+	IXs31I9lh/sq9mzrtquTJUIicMIe2rriRo2TJaAoq+C5ZU29kjM2Od5Cwu91gwpobfw6iFJCLip
+	GnDastr8Qo5FrkYEnJyUeR/Rs2dMggKqDLrLGh34bIvZY9h1VcOwhGEWUAFECIoP2gaApKoucFq
+	f+VewnRdUpqNQCiI9g8Dj7NYAPtQqD17AEyVCVDQJszTSOPPZAlU9fQ==
+X-Received: by 2002:a05:600c:4ba3:b0:4bc:eb1:5575 with SMTP id 5b1f17b1804b1-4bc2c0786admr16910295e9.16.1796986774378;
         Fri, 11 Dec 2026 02:59:34 -0800 (PST)
-Message-ID: <d4f22ef9-5f52-4ecc-a20a-38408895cc59@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 11:59:32 +0100
+X-Received: by 2002:a05:600c:4ba3:b0:4bc:eb1:5575 with SMTP id 5b1f17b1804b1-4bc2c0786admr16909945e9.16.1796986773872;
+        Fri, 11 Dec 2026 02:59:33 -0800 (PST)
+Received: from sgarzare-redhat ([80.116.143.202])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b336bsm4863386f8f.13.2026.12.11.02.59.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 02:59:32 -0800 (PST)
+Date: Fri, 11 Dec 2026 11:59:29 +0100
+From: Stefano Garzarella <sgarzare@redhat.com>
+To: Krzysztof =?utf-8?Q?Wo=C5=9B?= <krzysztof.wos@gmail.com>
+Cc: Stefan Hajnoczi <stefanha@redhat.com>, 
+	"Michael S. Tsirkin" <mst@redhat.com>, Bobby Eshleman <bobbyeshleman@meta.com>, 
+	Jason Wang <jasowangio@gmail.com>, Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, 
+	virtualization@lists.linux.dev, netdev@vger.kernel.org, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] vhost/vsock: wait for RCU grace period before rehashing
+ guest_cid
+Message-ID: <axvXbpa4TFiraWd4@sgarzare-redhat>
+References: <179627895906.335073.17960904565008606745@gmail.com>
+ <axFG8LeimFx1Zrk9@sgarzare-redhat>
+ <179630003262.439139.12879743486189024236@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,64 +122,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/5] arm64: dts: qcom: sm8550-xiaomi-ishtar: Supply PM8010
- LDO6 from BOB1
-To: zhongyuan026@gmail.com, Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org
-References: <20261209-upstream-ishtar-dts-fixes-v1-0-361388b8e19c@gmail.com>
- <20261209-upstream-ishtar-dts-fixes-v1-3-361388b8e19c@gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261209-upstream-ishtar-dts-fixes-v1-3-361388b8e19c@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: f1gTQqGfFJq1IZl0sUzQddDquyb52cLn
-X-Proofpoint-ORIG-GUID: f1gTQqGfFJq1IZl0sUzQddDquyb52cLn
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0MyBTYWx0ZWRfXwtxIOZOtFVdW
- 0lKAeTJPOIZty3VZMNGipbxzQeieMPlOTX8lCvT6ExkfN0YIwM70hYcilM5WccClveOzuxwu8at
- m2G7uK7kjwaScH4QNwNx/3mkVWwHRlDsFqIVl11NbOcua3D1AJVjYaPGeUQbGecJWngROdR9BvE
- CtMXEgUlZerM2hpGEzGP0xpLZej5dlefVVx0CScKXdS7wSOCaPeph4bbe1EkdukbSJjKrNcvgtd
- pOzD3/VwR/lzl93z4HyIE3LrLZFZv06pAJmOu42yrsflYtHNINgkbwH7uPK+Im/RbBGWMqI8aYk
- HTWL6EEIpO5cEajQk+E2vIHoUr9shb9KcV+cYJVtMyqJrPM9j+X7xcmULFm/KvAcC4M43xq0LCC
- pMvDEb84E6OVFevBSxA6SnqIAG4+Qz0q9DmIR6YhRRGMaCOGOG5M60XchBsjDraNy4qbE1UPOgm
- TehKME2v0wDpj6beWHw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0MyBTYWx0ZWRfX/eBnZNbf9bZO
- GKVVTtR7xgC0KrJPuiMusnm/3QszvLkvclov6B/JDnoZeoMTwhfQrKSsg0FTbJbefROT1WCdGsr
- Knjt0TbafMQagAAvdW5bad2zPppbkfA=
-X-Authority-Analysis: v=2.4 cv=BNgmP1QG c=1 sm=1 tr=0 ts=6b1bd798 cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=YRXPKOlQMCt6I_PfEFYA:9 a=QEXdDO2ut3YA:10
- a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 priorityscore=1501 adultscore=0 spamscore=0
- lowpriorityscore=0 malwarescore=0 clxscore=1015 bulkscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110043
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179630003262.439139.12879743486189024236@gmail.com>
 
-On 12/9/26 7:15 PM, Zhongyuan Zhang via B4 Relay wrote:
-> From: Zhongyuan Zhang <zhongyuan026@gmail.com>
-> 
-> LDO6 of the PM8010 at "m" is a PLDO that this board runs at 3.2 V, but
-> its vdd-l6 input points at vreg_s6g_1p8, a 1.8 V rail that cannot feed
-> it. The other SM8550 boards take the input of a PM8010 LDO6 at 3.2 V
-> from BOB1 (and of one at 1.8 V from S6G). Do the same.
-> 
-> Fixes: d8c28a57051b ("arm64: dts: qcom: Add Xiaomi 13 Ultra")
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Zhongyuan Zhang <zhongyuan026@gmail.com>
-> ---
+On Thu, Dec 03, 2026 at 12:13:52PM +0000, Krzysztof Woś wrote:
+>On Thu, Dec 03, 2026 at 11:43:29AM +0100, Stefano Garzarella wrote:
+>> 1 commit for all of those fixes?
+>>
+>> BTW it seems your LLMs are founding the same issue in the last weeks,
+>> so, please, before posting a patch, can you check if there are patches
+>> fixing the same issue?
+>>
+>> Please test those patches already posted, and comment on them if you
+>> think they are not complete.
+>
+>Hi Stefano,
+>
+>My sincere apologies for the duplicate submission and for bundling
+>multiple changes into a single commit. This is one of my first kernel
+>submissions: I checked torvalds/linux HEAD (d06ce6f1eb5e) without
+>checking net-next and lore.kernel.org/netdev first, and I should also
+>have split distinct changes into separate commits. Going forward I will
+>always check net-next and lore/Patchwork before posting.
+>
+>Please drop/ignore this patch in Patchwork in favor of Nguyen Dinh Phi's
+>merged net-next commit c68d8b4cb2e7 ("vhost/vsock: annotate lockless
+>accesses to guest_cid") and Bilal Hashim's v2 thread
+>(179614298864.2872.3567081270371906851@126.com).
+>
+>Looking through Bilal's v2 and Michael's hlist_nulls follow-up there,
+>two small notes in case they help that discussion:
+>
+>1. On Michael's question whether synchronize_rcu() runs on every VM
+>   boot: on initial VM boot vsock->guest_cid is 0 (kzalloc'd in
+>   vhost_vsock_dev_open()), so synchronize_rcu() is skipped and only
+>   triggers if user space calls VHOST_VSOCK_SET_GUEST_CID again to
+>   reassign an already-configured fd. Still, holding global
+>   vhost_vsock_mutex across synchronize_rcu() blocks unrelated VMs'
+>   vhost_vsock_dev_release() and SET_GUEST_CID calls during that grace
+>   period, and leaving vsock->guest_cid non-zero across synchronize_rcu()
+>   lets vhost_vsock_handle_tx_kick() keep accepting TX packets with the
+>   unlinked CID until guest_cid is updated.
+>
+>2. On Michael's hlist_nulls sketch: get_nulls_value(node) != bucket
+>   catches cross-bucket moves at end-of-chain, without needing
+>   synchronize_rcu(), if other == vsock returns early. One subtlety is
+>   same-bucket CID reassignment (e.g. CID 3 -> 259, both hashing to the
+>   same 8-bit bucket): if two instances in the same bucket are
+>   repeatedly re-added at head via hlist_nulls_add_head_rcu() without a
+>   grace period, a concurrent RCU reader positioned on them can bounce
+>   between the two nodes without reaching the nulls marker. Also,
+>   hlist_nulls_add_head_rcu() updates n->next via WRITE_ONCE() before
+>   publishing head->first, so rehashing an existing live node (unlike a
+>   freshly allocated SLAB_TYPESAFE_BY_RCU node) needs smp_wmb() between
+>   updating guest_cid and overwriting n->next.
+>
+>Thanks, and sorry again for the noise,
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+No problem, but please post those notes in the related threads.
 
-Konrad
+Thanks,
+Stefano
