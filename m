@@ -1,101 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796998718;
-	b=lyNOE1FfUp+8ZVvJoNm79fP/lLi12/LzcFb6lNCuKKLBIY0euBIzXgjboQwBha8FAoim
-	 cSNzGmBjwrZDwY6YRJdvCZ7YO7YSNBtqQDO+KA7fV6jt3ZpKxz8ejdm/svXjKZ2ULwrn2
-	 1TNH+XXjo4xqhcBsFx8WbFeH5AUHDdXZavwPJ8hcPKOHXtyP2bAe9cYdAYyV4M3ir3Syc
-	 fP7MYA1kt8tHVJ6psW5nf4KUSALWgGnV7M+3mWE4kqb5d5GYKch0UIAcO9Ge/iBVFheDC
-	 HWX7e9Q3TN2XaAKOSOE/XhYz0Bq2mFyrc2Cka6I8ox2BzomEtYd6kJe48qe/PF4X7YA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998718;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=t0jO40U5t7b0V67kdwZFeYLBaON/E8ard7oOwnNshao=;
-	b=ameU81UIy/8lPrKl8p1uqM9qo9nBCS0hjK/ejD2aMBJtiAp/R8wtgEVp6KTb70ocdgWF
-	 vgK5S35hOXwRgBJiC+fT9vvbFc7gCMRr8hGEfw4fMfzBuFlMbHEnLWJL5rhCAHVorLANE
-	 DR32qt7c1gTXeneOX4dlgdn79U2Cu4XKALF/IswqYvMF80lN5pP43nO+/E29/n5aGtE94
-	 TldhtTPJox/OuGqpnxaDxt/1nERxTZQ+SjzckB27OmKAqNw58QdBTwmE5y7ad9Fuz5ewG
-	 B/Iu1uX2acJEQH88KA28DzkfVplv+LECw+EycJ0GXadUVV0DjynSkqcUfeW6sRtM4gg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KjNty1Ex;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796998737;
+	b=CJuDCWioCsRHebPjawmnVaVB07lCktVZ2Xgplx4+g2gxbpNUB0cCreIo8/L+GZEit92g
+	 HfdYt4buTe0v2bO3+TwpwmEpwi9jj74cARSMaqOlfgwlnCBew2AXJRjaZZjYCAOdvSERf
+	 RFBsS1VOPlx+uPMPowOgOrAGTst8A1Xp9hjnseWSIB/8xzrcYuQwnvFPRv9Fe2eQygd25
+	 G+fa6Q11hdn6+0lh08q4//PsPus6XYog2qlOofhaBFLITEg4dKMw7t/l3h14NsRCP9U5A
+	 JPgfGhT8e4FhC3JcgjRptvNRqWu89UPs1XtmYyr5BSGVbaqQjRPKwFnHb9fcfz0G+Gw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998737;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=AEfTT+L9AbZ8O67vM2UPNj7NM/VIodnAh9xOjZC6iy4=;
+	b=oARUzgWH+V4eGTG/bbfYtdOUcTUzFsykeUzQhceyjc3yFknE6oMR9QW+G744IImRo4PU
+	 lIoINoHJOLzLV30MHIQ+9ubt+plyS5mYhrg6BUXPzVxgFMQM3HHPBH6jBQ3lFUCPczdtS
+	 75n9YXzFkAkFE2h4jZjtSkY0OOwOyhEiMKkt3iPwWYYusa/mrmlk+s3O3pViNB1FQBLxz
+	 loD9GgFx/attEY5ZI6g/hy6SF3H2pTe3NIwNbj70QugnjDZhwkSNC9HkLZ4fKUYWHxXnm
+	 EX+hVTnPYO/lkcVHOPEmJKUMpWTB/aEOf3MR1y8HsaWDlBTlxOs6l6Qg14g+w0ceycQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YZePlnkS;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TA9u1SdX;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED7F606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:18:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BED7F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D6C3606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:18:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D6C3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KjNty1Ex
-Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67be9601f31so819027d50.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:18:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796998717; cv=none;
-        d=google.com; s=arc-20260327;
-        b=k0B3RR4Gjd2MwWpZT79UHth8J/FA6cHcy0SxYn7fq+wsEb5/4PdwmP2pY9gZpYtzJj
-         9pAJLeLzsWXnTghltX+Hg0emQDcvg2QD+9zRGi66Mc43Tc2cdHuaXZ0jd2jv9bYfPa/b
-         8d/ODdFJS0gceYOti0hIK5b5h1UEFIKXGbSfmkEyXdgrkjGtO8LUpcIaZ5Bqfh6mM0fk
-         pSgec4nUohhqnl3dz6/P3XBkVfoqr/RODpYlI0On8u6tGYJ3Diw3QAQBUrknjDXcvn97
-         6UdUpgnPXOsxk4cUxDqolzPLEB1si631OiEFfappXmzD47bUAB2gHu3P38xxc9l9kJWX
-         IbPg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=t0jO40U5t7b0V67kdwZFeYLBaON/E8ard7oOwnNshao=;
-        fh=7yTPRZ6Q0/nok+qpfyiT01H5EmGN+R3nR4zaBpAtcGE=;
-        b=DroHh8uh/hEiwU7sJRB3EKAAK8v1Bi2d/esRtxMKJ+0iAttdRX4bs/vy0AK6mmOufI
-         6bl91sjKs3480hkhOvGL/KCda20l8f/lk5ygjbZyCMNCYOC0eX0hQS7H6B5LahfRk2dW
-         mapnePsSxZwtQ4M986vT1bvOPnuMd91Nw1M02HF3P2lWQj1DnlSWj8vgmKeZ3dGYI334
-         5Dx+5bMq1YxhgJY0CR9yQYV9MYfM3CkpVcBszCtQcjlO+FOvNAKoFA2gr79+Gta7JVnX
-         3Wax+lDir5deer0KXkFbq/T3iS7XtITqD7UXVorRSGsbngYVPT1lBbxwFNKlw1JzGNQp
-         dj5g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YZePlnkS;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TA9u1SdX
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pR8x3405954
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:18:56 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=AEfTT+L9AbZ8O67vM2UPNj
+	7NM/VIodnAh9xOjZC6iy4=; b=YZePlnkS4IhlRuVGl0Si/+k+U/jlx1ju8GmSXE
+	BwfoZHEwFODDV317hyZfaFyqcUlA7et0ar9WHIfwT2rA87+fuLckmw089pn+s+yA
+	9+X93I/+YtZgK9JKmGNh5SnlCLDbrYAu1eDZDodTcAWckkEw0Fx97WmHZGfwDq2u
+	/bFXu0JZCDmYeaAsyVlQj2OcLEazSTjK3ex4bMAnHtbCo5V5xbnxdrhyx2I4tXmt
+	tlVmNTL+VXTJRwmF2ZpEjAMWkXy9y7VlYEugXHGxgv/GOEWJqVFOaSbp55Wq6ko2
+	vcPSNi8oSs6JhtaFQIk44riHwBT0+Un1S3y7J31fb1q4SzTQ==
+Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg5xbatt2-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:18:56 +0000 (GMT)
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cc4ac5feaa4so595623a12.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:18:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796998717; x=1797603517; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=t0jO40U5t7b0V67kdwZFeYLBaON/E8ard7oOwnNshao=;
-        b=KjNty1ExSTSOgjuC7LHDW0dtpLENaCH1+7vbP67Cze6HN/SESw7tM6PB5TqfR3mog5
-         7aqb5StvCxgAk/NR2OCicd0BLw7TUx2hev7e3fi0Md+JERvIqNdyD3n/ellyfiED1OJ5
-         YEScVz+ZSduW7s+HOQ9Cm6GK2Ui073DkDURQkfKvFjxXY5zZ2g3wUxnhcv8N1zdRgneH
-         GDR5rD1OSqzEe0HFvPl1J/CZIZ7HcJTjb0SlzlbgQNJafjOtx1uSr3mAuQE3uFniciGJ
-         yu1Qa0M8PqcKeg+2yrhD2yumWmwKi2utNlxwP6aLszKDh4I4Z1Fj/nbbdd8/v8cJYGnC
-         BGiw==
+        d=oss.qualcomm.com; s=google; t=1796998736; x=1797603536; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=AEfTT+L9AbZ8O67vM2UPNj7NM/VIodnAh9xOjZC6iy4=;
+        b=TA9u1SdXSOshqjshYWbgLGOWntt9S9vjeIV4/KJ8pRzzW7yz5nrOihIVyaiUGnb/Vw
+         lgAUnV7+60QEmoiV+vnvYiq3gj5jv7ZXfbT4ZU6wEcSQVjC7FnI//+A9ru2d/KwaFoNW
+         vVyb0h+SsiFaGZ1REbf7lH1Db7JqBQYzMCsAlg2h8ABQrRL6rl8DqLLjoH0o5uKyrNgo
+         xujQ3ygzpfnummm1KV7l94zFN3HjmZ1FIQg8IwqjMTTsSJU6b2IZOWuHakMWTnXSIQ4Z
+         2/yeCkiRkpMSWi1+VdJUjpbZ/02ae6KwwVCvtsrJj4OTYma3Q8kMIwu4E2U1oIp0DfFP
+         DHNQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796998717; x=1797603517;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=t0jO40U5t7b0V67kdwZFeYLBaON/E8ard7oOwnNshao=;
-        b=2DGkJ+KegKmUoV6JTPbO7/s5AK6JvIfbdoaD1miwgX2icu/ugcSHG1yhRVxd/U0f6x
-         POiHLCl5G0tvVriE8UZNt3CbBk/uFhVfstRSH0KeTW4KkLcwfTxvT2aKwQOhxZ1sMSgw
-         VinEAYsgrQ1Vxz2/WB1zLTOIB0BfwMH1g0egVzTszHbDGdbF20xpZ5e22VRqx6EHu28x
-         sIOpjTQt7ZUOS5J1enlsCJ6vsoHgyqJ9dOYHYbGUqcqrTuoLWrEe2s9/F/kBUFz+3Znj
-         Qsho9MOQARSxwr7sOszA/OCYXooKVlKQyRfPO0muh57Rakjgpb8GuDTpwLxgNzqoR1rM
-         OioA==
-X-Forwarded-Encrypted: i=1; AL+hErGvSl5icd81gkILlj/2ntEfe/9sPHa/q5QmtbqVZgDIOgHyA06dbwHrl+f1E31cy78bIPDvQV/hA+ypqmk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGDMTF6rQZt+QpAWkEg0+Rs2aKmlGR0X6L8HeL8hl5oXsmyt6XF
-	Xb9VSyr45qNGX5LTUsSAEorOMAFgY5T/LLAcrz92o0iFh5xUn3amQVA/p13DK55aTFQDres/q8h
-	l1OEYrhQEqRNXPTEGi3QB/kJVtp5HEqU=
-X-Gm-Gg: AZFdTZeFjZChlDybJhc5CqyPLZaHTh+7iwQb7qNrfsUuiwrnbyHw4DDoqLjGxBnM/vb
-	HEg0tEYNmfXiEmV8hK2gxiFuuPFz1OU8JsDevvRvLiFpUEE3rAxHeh4+npoe3lRpfrDvhMthttu
-	8nXkA0j4PeH7SRbozvDCXaFc5jwWfs62iQaf8omYxf/0ch56RtQui4DpZ+UhjuDNcXp0DFu6sfO
-	fK2W1Ng4AjtzeOi3vc7Y3HkuUTf6/BFXbUfFlI0OjJn6eifguzvhN9j/N72w6FHfEpqAV7dIPTM
-	VeZdI+yRLy3mScuDyqP+bo6h5KbfMpCh7wT7cBJZpxFwPRQt4cF/iQD6CQfUhhCJZ4FkqP5PwSg
-	B6ewxLGyEVJQUWVR/DAqUbfeK/NGB74FlNt968aF8caEqKMYfkw/pSKGqrctB7LoOlUcx1hynKp
-	zmyYROWxAIe9F+Of4CvEnjFHtgF0clrPOGs/sMpEHfWkMHnTw=
-X-Received: by 2002:a05:690e:1917:b0:67c:58f1:80b0 with SMTP id
- 956f58d0204a3-680500c070cmr1474173d50.80.1796998716437; Fri, 11 Dec 2026
- 06:18:36 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796998736; x=1797603536;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=AEfTT+L9AbZ8O67vM2UPNj7NM/VIodnAh9xOjZC6iy4=;
+        b=YdARqmCOLkoG1Z1QPcvl3dvrP3cm6wOBkaPEPhsrsU+PbjtOsUrZvtObgxNqufZsMd
+         bcK5gvAiOQSUxIIm43C7iLt9JjGQXm410J2Gz+Rpd+ZEO55aNE33EhTEx2/J2P7ZvuVn
+         DLlKEaeq2Kdo8bzncVv+w/flxpFcOAcJ0HOcttgBIvmO6+walZGs9a7Ovy7r1NMEOI3g
+         rdbCsg3foFCERlW1KYRmkXLUNb368TzuvKDhf1wITb7sc/Ws7jLUUlONVTvpKtwpJvpk
+         AG45uo+urxQqabGFxaKd4+miLmmj4U/DOukLGhamJUpBTVXovwWa1c5lH2+0iaC5IMiP
+         lohA==
+X-Forwarded-Encrypted: i=1; AL+hErFyNtaXLWwA0HEXnlrXdXnnkB3Iz1vVSKpbhqjA1QtBBSjgVBXCEACTD0/huNJUwQNDknUdqATvNz8rI/g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEcUERjqnhAR8a1XqG82I//0luDMqKM5LGnRgLxKCHEjagMaYNo
+	yQ2sttqRkZU5TzwiJZUVjdcmwHIgBPwvyLhv4tc7fu/45jcH2x09q4i4ciATPLZORXVrRVcxNJ3
+	SXUrdh5sL/gxBK6xxIvNFf2Zg/ARjj4OZ8iaJ4g4IgWlnoHJv8kytGcFroWdFWuu0j2c=
+X-Gm-Gg: AZFdTZfL3F3nAJX3r61GYbJr3m7ECQvhXtvMTUcTgbLC+Zl/QxCctxRCZZIo+J1LyY+
+	6HmdgEyHoQOonJ6s/hLOPXJbSCEjPm97PZhyNMaJRJ0VyX3M0rOYJNPTGMpLyFDi+Y2E6KLiJbG
+	vORtysp3XK2F7orOyk1QxEkCadKBut0y8oeoYGST6sn7fng1Q/lrUwxeI9cuXRkAOiuDvXYwEhB
+	H1k1fcl82fbzmlUnWR4IVLh1M9lo++yQ53L9jzIEgfwMtY2LZIHRFWnaMpK9hmFrN0xJFr39xkr
+	gTRvwd4v47X1q4XBeQP8Y9kVBYcpPPbqsK/R839Fmv+ors96H0wd0JFBezO/Qo7N1kBjoArV1eK
+	ljgnFiYnq68DJisVNigkZedcYa8TmRylrtQh4WlVcdLE73w0kgUjF0NbXfFWQISzoFE/1rlPLSO
+	WxWM7c+TKf
+X-Received: by 2002:a17:90b:5608:b0:3a4:ca46:840f with SMTP id 98e67ed59e1d1-3b8ba6d34fdmr2119607a91.8.1796998735616;
+        Fri, 11 Dec 2026 06:18:55 -0800 (PST)
+X-Received: by 2002:a17:90b:5608:b0:3a4:ca46:840f with SMTP id 98e67ed59e1d1-3b8ba6d34fdmr2119581a91.8.1796998734935;
+        Fri, 11 Dec 2026 06:18:54 -0800 (PST)
+Received: from hu-manafm-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f19a1e24sm1897141b3a.10.2026.12.11.06.18.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 06:18:54 -0800 (PST)
+From: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
+Subject: [PATCH v5 0/3] Add Qualcomm SPEL powercap driver
+Date: Fri, 11 Dec 2026 19:48:46 +0530
+Message-Id: <20261211-qcom_spel_driver_upstream-v5-0-0224cd457550@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,135 +115,165 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201165256.1286791-1-ekffu200098@gmail.com>
- <20261201165256.1286791-4-ekffu200098@gmail.com> <axvmBRqFQdi6CKmu@minisforum>
-In-Reply-To: <axvmBRqFQdi6CKmu@minisforum>
-From: Sang-Heon Jeon <ekffu200098@gmail.com>
-Date: Fri, 11 Dec 2026 23:18:23 +0900
-X-Gm-Features: Aa3M54qhoEsFMrGOmeqKgQTBTDzYgSCf6ML5UEHRQOjUMHApiO9Hq2WJlt0bY34
-Message-ID: <CABFDxMHqJp+0=iGGhuNg6ZqoOw8o_HOt2f8oX1mGExCjv6=FrQ@mail.gmail.com>
-Subject: Re: [PATCH 3/3] mm/slub: copy only the requested size in kvrealloc()
-To: Harry Yoo <harry@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Christoph Lameter <cl@gentwo.org>, Danilo Krummrich <dakr@kernel.org>, David Rientjes <rientjes@google.com>, 
-	Hao Li <hao.li@linux.dev>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	Michal Hocko <mhocko@suse.com>, Roman Gushchin <roman.gushchin@linux.dev>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAEYGHGsC/4XRTWrDMBAF4KsEraOgf9ld9R6lGFkeN4I4tiVbt
+ ATfPROnNJvG2QieYL6BNxeSIAZI5G13IRFySKE/Y9D7HfFHd/4CGhrMRDBhuGCGjr7vqjTAqWp
+ iyBCreUhTBNdRp63ivgYlnSc4P0Row/dqf3xiPoY09fFnXZX57XdVmeblhpo5ZdRqqU3Da9uW6
+ r1P6TDO7oQj3QEfcsOzeIBGsC1QIOgkgCmk9bxon4DyAVomtkCJoJKq0axlXtfsCaj+wBdFZoU
+ gN4UprZUGSv0PuNwLjjDOeLPpt+VluQKKaoVI0QEAAA==
+X-Change-ID: 20261206-qcom_spel_driver_upstream-a5741cbe43ac
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
+        Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796998730; l=5923;
+ i=manaf.pallikunhi@oss.qualcomm.com; s=20260206; h=from:subject:message-id;
+ bh=SN/ZBYqA1euB9d4z4cOAO6YjSKey+YmAe8VOHERuzEg=;
+ b=C+Lzeq51qapHVVPha2P+o/b3QGyw7VWsr+CHUVDPGH8zbDTjZ6PIml95LBpyGdkCj9rTY23v4
+ /bLkwYNH2J5DILYJDs/tthxlvzTi3ZV9Y/10f8L2R1ZnwKVMB1QBq3Y
+X-Developer-Key: i=manaf.pallikunhi@oss.qualcomm.com; a=ed25519;
+ pk=oZ3x9jh+FDyPwxHmCbyzEMQHMzKqrH6hUbbL7dEBe2g=
+X-Proofpoint-ORIG-GUID: OxdNDeQEBiGR8x9Inlf0imuzQWgHRqTH
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1NiBTYWx0ZWRfX0WUBoXJpqYrK
+ wFJMtpr8pbSJHToc5sFko67ZZKSyfJOYneOuYK4mXgM35+Fz03EDU4yYCSIpNBlGJjuf+n/Wcwz
+ eFHiZjuY1ACU0Oy3qPNeSI4iYPkksBa00iTIuBKS9vYBD5cFSp2+OMdGQlXBBhhLUMRh+v32TBd
+ LjWKwiuTpYx7CvnlsL0WL9hwvZKXh1ChPmo6P2rQEeMcd2uw34vt5Ccb9oQMbJ0+jktQ+bBW5We
+ 37fvi1lZ/snb5hfrmi5G58I3TpdfQYB7sch5sWjSeNHufEiIBesQenbSlKvqQCsCb5P9eCcSc/R
+ /mHH5aCW7XatgnVc19v5n5/RN6yeBcZNgItBoHSaydi0rKVmbTvEy1VvOksFz2MF3p7p2rAigpq
+ wxJ/Y/6lRuWUKiZcMR9HH0gY5xSe97IzuEEl3i5HNz6XLp33DFOnBl1cornYvvF0fRFvdFHfgsF
+ g/Et1NGhJ1GyUk0ii0w==
+X-Proofpoint-GUID: OxdNDeQEBiGR8x9Inlf0imuzQWgHRqTH
+X-Authority-Analysis: v=2.4 cv=LLPz05W9 c=1 sm=1 tr=0 ts=6b1c0650 cx=c_pps
+ a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=_yJMo7Nwfqcq65rVBWsA:9 a=QEXdDO2ut3YA:10
+ a=3WC7DwWrALyhR5TkjVHa:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1NiBTYWx0ZWRfX2Hcs/bH1ndD+
+ +XAW8ziuWRY1R+h1Vfe6QrmHbjZS1DvZm7UU2o5nrLQwKkQqYM3epn1cO6iM9DM8JZ9GrhOA/wP
+ Bmhj0RIkDcfGQ1MkXGEOSNfxXL0JJjc=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 lowpriorityscore=0 adultscore=0 malwarescore=0 suspectscore=0
+ priorityscore=1501 phishscore=0 impostorscore=0 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110056
 
-2026=EB=85=84 12=EC=9B=94 11=EC=9D=BC (=EA=B8=88) =EC=98=A4=ED=9B=84 9:23, =
-Harry Yoo <harry@kernel.org>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
->
-> On Wed, Dec 02, 2026 at 01:52:51AM +0900, Sang-Heon Jeon wrote:
-> > If SLAB_STORE_USER is enabled, the requested size is tracked and
-> > kzalloc() zeroes only the requested size.
-> >
-> > But if kvrealloc() falls back to kvmalloc(), it copies the bytes beyond
-> > the requested size up to ksize(p), which might be non-zero even if
-> > __GFP_ZERO is set.
-> >
-> > So copy only the requested size instead, like krealloc() already does.
->
-> We'd need Cc: stable I think...
->
-> But looks like backporting this automatically would cause quite some
-> pain though :)
->
-> > Fixes: 590b9d576cae ("mm: kvmalloc: align kvrealloc() with krealloc()")
-> > Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
-> > ---
->
-> FWIW,
-> Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
->
-> with some comments below.
->
-> >  mm/slub.c | 12 ++++++++++--
-> >  1 file changed, 10 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/mm/slub.c b/mm/slub.c
-> > index 8e6e900fc39b..9742c2825a06 100644
-> > --- a/mm/slub.c
-> > +++ b/mm/slub.c
-> > @@ -7272,10 +7272,18 @@ void *kvrealloc_node_align_noprof(const void *p=
-, DECL_TOKEN_PARAMS(size, token),
-> >               if (!n)
-> >                       return NULL;
-> >
-> > -             if (p) {
-> > +             if (!ZERO_OR_NULL_PTR(p)) {
->
-> Ok, this is to skip ZERO_SIZE_PTR as virt_to_slab() doesn't work for it.
->
-> > +                     struct slab *slab =3D virt_to_slab(p);
->
-> Slab objects and kfence objects will return their slab here.
-> (and NULL for large kmalloc)
->
-> > +                     size_t old_size;
-> > +
-> > +                     if (!slab)
-> > +                             old_size =3D ksize(p);
->
-> so this is for large kmalloc.
->
-> Hmm perhaps page_size() (or large_kmalloc_size()) would be better?
-> (It's hard to think about all the things that ksize() do and we don't
->  need that)
+This patch series introduces support for Qualcomm's SPEL (SoC Power
+and Electrical Limits) hardware, which provides power monitoring and
+limiting capabilities for various power domains in Qualcomm SoCs.
 
-I don't think there is much difference, at least for the issue that we foun=
-d.
+The SPEL hardware enables:
+- Real-time energy consumption monitoring across multiple power domains
+- Hardware-enforced power limits with configurable time windows
+- Support for up to 4 power limits (PL1-PL4) per domain
+- Hierarchical power domain organization (SYS -> SOC -> subsystems)
 
-> so what about amending below:
->
-> diff --git a/mm/slub.c b/mm/slub.c
-> index 947cdc1f6b4f..7f37bb7464e5 100644
-> --- a/mm/slub.c
-> +++ b/mm/slub.c
-> @@ -7305,11 +7305,12 @@ void *kvrealloc_node_align_noprof(const void *p, =
-DECL_TOKEN_PARAMS(size, token),
->                         return NULL;
->
->                 if (!ZERO_OR_NULL_PTR(p)) {
-> -                       struct slab *slab =3D virt_to_slab(p);
-> +                       struct page *page =3D virt_to_page(p);
-> +                       struct slab *slab =3D page_slab(page);
->                         size_t old_size;
->
->                         if (!slab)
-> -                               old_size =3D ksize(p);
-> +                               old_size =3D page_size(page);
->                         else
->                                 old_size =3D get_orig_size(slab->slab_cac=
-he, (void *)p);
->
->
-> > +                     else
-> > +                             old_size =3D get_orig_size(slab->slab_cac=
-he, (void *)p);
->
-> Slab and kfence objects will return orig_size here.
-> (My previous comment was wrong, get_orig_size() handles kfence objects)
->
-> > +
-> >                       /* We already know that `p` is not a vmalloc addr=
-ess. */
-> >                       kasan_disable_current();
-> > -                     memcpy(n, kasan_reset_tag(p), min(size, ksize(p))=
-);
-> > +                     memcpy(n, kasan_reset_tag(p), min(size, old_size)=
-);
-> >                       kasan_enable_current();
-> >
-> >                       kfree(p);
-> > --
+The driver integrates with the Linux powercap framework, exposing SPEL
+capabilities through standard sysfs interfaces. This allows userspace
+applications and thermal management daemons to monitor energy consumption
+and configure power limits for optimal power/performance balance.
 
-Looks okay to me as well. I'll address it and send another v2 patch
-which only includes this single patch.
+This series is based on top of the powercap hierarchy patchset [1], which
+is already part of linux-next.
 
-> --
-> Cheers,
-> Harry / Hyeonggon
+[1] https://lore.kernel.org/all/cover.1793666444.git.daniel.lezcano@oss.qualcomm.com
+
+Signed-off-by: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
+---
+Changes in v5:
+- dt-bindings: Added Reviewed-by from Krzysztof Kozlowski.
+- Removed unconditionally seeding POWER_LIMIT1 for all domains.(Sashiko)
+- Clamp a non-zero power limit or time window that rounds down to 0 to the
+  minimum representable value. (Sashiko)
+- Check POWER_LIMIT_ENABLE before extracting the limit field, so a disabled PL
+  reads back as 0 instead of a stale previous value. (Sashiko)
+- Simplify energy counter handling: drop the hibernation snapshot/
+  restore and the software wrap accumulator for the energy counter. (Sashiko)
+- Scope the Kconfig "independent power limits" claim to the SYS/SoC
+  domains, matching the dt-bindings fix. (Sashiko)
+- Expanded the commit message to describe the driver's architecture. (Daniel)
+- Replace get_pl_ops_offset() with spel_find_constraint().
+- Thread the power zone hierarchy template through OF match data
+  instead of hardcoding Glymur's template.
+- Removed single-use functions for freeze/restore.(Konrad)
+- Fixed a u32 truncation issue in spel_write_pl_data().(Sashiko)
+- Link to v4: https://lore.kernel.org/r/20261206-qcom_spel_driver_upstream-v4-0-168697736e95@oss.qualcomm.com
+
+Changes in v4:
+- Reworked the driver onto that generic powercap hierarchy API.(Daniel)
+- Single self-contained qcom,glymur-spel.yaml moved to Documentation/devicetree/bindings/soc/qcom/
+  and dropped the separate power-limit-controller.yaml and the power/limits/ path.
+- Moved the driver file under powercap/qcom path and added MAINTAINERS update.(Daniel)
+- Added hibernation support: spel_domain_pm_freeze()/spel_domain_pm_restore() snapshot and
+  replay per-domain power limits, time windows, and cumulative energy across a hibernation cycle.
+- Fixed two use-after-free bugs: dangling released pointer in spel_create_zone()/spel_probe()
+  after successful registration, plus a u64 overflow in spel_unit_xlate()'s unit conversion (Sashiko).
+- Addressed v3 other review feedback from Daniel/Krzysztof/Konrad/Sashiko/Uwe.
+- Preserved fractional unit precision.(Daniel)
+- Updated glymur powercap hierarchy nodes and removed usb* nodes.
+- Link to v3: https://lore.kernel.org/r/20260702-qcom_spel_driver_upstream-v3-0-434d50f0c5b0@oss.qualcomm.com
+
+Changes in v3:
+- Created common power-limit-controller schema under power/limits and described
+  power-limit-controller device common capabilities.(Krzysztof)
+- Created SoC-specific qcom,glymur-spel.yaml file instead of generic one and updated
+  description and commit.(Krzysztof)
+- Used FIELD_MODIFY() macro at different places.(Konrad)
+- Updated glymur specific domain info table.(Konrad)
+- Updated all for-loops iterator declaration to C99 style.(Konrad)
+- Fixed use-after-free bugs.(Sashiko)
+- Corrected time_unit documention to reflect the logic.(Sashiko)
+- Link to v2: https://lore.kernel.org/r/20260620-qcom_spel_driver_upstream-v2-0-a3ee6837c18f@oss.qualcomm.com
+
+Changes in v2:
+- Fixed DT issues: corrected unit-address mismatch and made compatible
+  platform-specific.(Konrad/Krzysztof)
+- Cleaned up bitfield handling: switched to GENMASK, FIELD_* macros.(Konrad)
+- Converted hex values to lowercase and simplified array definitions.(Konrad)
+- used devm_platform_ioremap_resource_byname().(Konrad)
+- Refactored data structures: merged domain data into spel_domain_info
+  and removed hardcoded limits using ARRAY_SIZE().(Daniel)
+- Added bounds checks (TIME_WINDOW_MAX) and fixed time window RMW
+  handling (preserving reserved bits + firmware notify).(Sashiko)
+- Resolved use-after-free, replaced allocation strategy, and
+  added proper cleanup in .release().(Sashiko)
+- Updated time window calculation logic.
+- Removed cyclic dependency, improved validation logic, and aligned
+  naming consistency.(Daniel)
+- Link to v1: https://lore.kernel.org/r/20260519-qcom_spel_driver_upstream-v1-0-75356d1b7f94@oss.qualcomm.com
+
+---
+Manaf Meethalavalappu Pallikunhi (3):
+      dt-bindings: soc: qcom: Describe Qualcomm SPEL hardware
+      powercap: qcom: Add SPEL powercap driver
+      arm64: dts: qcom: glymur: Add SPEL node
+
+ .../bindings/soc/qcom/qcom,glymur-spel.yaml        |  64 ++
+ MAINTAINERS                                        |  13 +
+ arch/arm64/boot/dts/qcom/glymur.dtsi               |  10 +
+ drivers/powercap/Kconfig                           |   3 +
+ drivers/powercap/Makefile                          |   1 +
+ drivers/powercap/qcom/Kconfig                      |  14 +
+ drivers/powercap/qcom/Makefile                     |   2 +
+ drivers/powercap/qcom/spel.c                       | 903 +++++++++++++++++++++
+ 8 files changed, 1010 insertions(+)
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261206-qcom_spel_driver_upstream-a5741cbe43ac
 
 Best regards,
-Sang-Heon Jeon
+-- 
+Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
+
