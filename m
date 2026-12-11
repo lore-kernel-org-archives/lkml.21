@@ -1,100 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796989800;
-	b=4QaMJWO+e+ipFiN6nUKNEAnRhDYSIcL+f53GwylHfE9xTzkJnJHvP/RTM75tO7OqYyld
-	 iiu50uyeif1N7mCne8/OJPlnvk2Ho4l9intlr25x20RHHkPSVirTfX39VS0/Ds/GqrdoO
-	 yQ0ibdrp+K1NnwkY24o+47rGjxY7qm7RJRs3pBQvraruaTmzUUk6/Uy11PJAUwoyrWZEq
-	 cBRV988xsJetHyzzNi5Sh3JTnMSWSL6BXNkG3vWVLpxRgLF/RRX9yNvpNARz5HXSJSUgV
-	 fDecNG/r65TLVIzYlelzkhf+qScGonms6z3FK19U1/vv+X4/qM+WPBVPLVBCAcJt4NA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989800;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=KotE6rrN7jGLw2LRjJahANvMmMFY7aEnf+SVKO+j2yw=;
-	b=GzJhKpkFwuZipoUvMA2YPR/bHGTFKtzvbukBQqMr4srFkdg+L/zCaUYzM47dVNtGYOHW
-	 wfAN1/cy0n9uu+WVjh4AFk83axzLN77d7yGg9mivHEKfQlhqy/whVUKCzZN+nLpfeLWsC
-	 3JOYzoA2Q2O39EY3KE3JngM9jWQU8bTb4NF/2nXNlbJZ6C8gAOt+ysFaevHEdVUNBiD6C
-	 4gC1kPfYlNdEiNSDeQyAyvRDdLFwUxadjwSpu607jHMwQx2vGaId+rg95Nvw+yqgMYVte
-	 YoO+utFVSrgxzOAhiTNbY8fYoytMwr+LLak7E6lxEuXSWJV9z59BUPzv9zpEv2A+eYw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zj+Yde5b;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.10
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796989818;
+	b=QnEjgjSLBbD8zl6MVpI6qOkDuT5o04j35Ax3mlxt+rKubL5/+11oioToYnrOaAmcQYfC
+	 iGZAjIGjzXvqUiKo+zyXg40cKv33odhCk04KJ6ZoArkTtcDwOaBPtUqY/6jENuxVgQuHv
+	 SqqD5UDAPfmgjauoELEZodX80idmckvc7kE+OensYY25lAM9CtrJJf07Gdrl7sxbqibOv
+	 zAWycMTho6QgagkeTb+Rcdz1JaY0npA5u4qU7rqrDtNO693D3wRsyRCXmweZbU40pDBMz
+	 29LB4LO6NoNOppb2hplwsDNmaA/h4yObIluksramw4ihr6/BfEnlP9H2/AL2VXvqCPA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989818;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=T66kYURnXcP8iQkIQNlhl6aURI/ibw3h1i2vngEG/lI=;
+	b=b2FomU1VS6xUEIFdUvgncQDQEOs4Ce6uELx/EQMgzs1a9d76DGbJ7O+bNkuCF9/lgUIz
+	 3W4DV69fkcF2hP+5p3ZkoYKTDo4F6d4sYHtWaB1ffF5k4ePet1wvjCrAqYr+skpitJlHp
+	 ZkEajsF/zXS4bTMCW83sFAN/uD4xCW6RHSWy0JPGc3Bc9tgVAfBcEzIq4RXwgXkjVQ6US
+	 2WMKnbrxstuIaIqdGId0figjil/k3cB3U+fjUpO9/9mTHX6JwNUWLTCErfrBXeXVBUrge
+	 jYF65+kun3KEzucbHc9ZX8nxXh70nb/w+SbubHFlWD7SnKHT+BnuJzSNVZ3QWVyJI9g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oldschoolsolutions.biz;
+	spf=pass smtp.mailfrom=oldschoolsolutions.biz;
+	dkim=pass header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=mUw+5EEO;
+	arc=none smtp.remote-ip=212.227.17.10
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.17.10])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 670A7606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:50:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 670A7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BD7C606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:50:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BD7C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oldschoolsolutions.biz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oldschoolsolutions.biz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zj+Yde5b
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-386bd881d39so1464518eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:50:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796989799; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EkIkkieW6r/96nQswErtWicsDzIKq3nhV+VVT2DtvkK4NK01+nkc0oipUAD/eUalpq
-         2oAnXHMc3sNVlh2shDnFIOxrlgBoQUY4X9pW4hOjt5x7UT0glRtg1O9oROjODzqxcxOh
-         zJAsV2MU3Z6CfSCSfhkAMXVzUk5ILYkEQD8NT+XFoWdV8kEmThIKmYLLt2KEl42PHaTH
-         HlK8cyAGAFI25AM4yilCtVsH7skgzoz65rPRCKEa97+0nWaZrOze5E80wgYCChq9hUhL
-         afOaNnH+VVnLMj4m5JbJk6in2pWpJohoZiUqii8w4g/cWSgT0bH3/SGHlOt8LJJtY9Jb
-         T+Xg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=KotE6rrN7jGLw2LRjJahANvMmMFY7aEnf+SVKO+j2yw=;
-        fh=S0da8Xe0SEkpd6KtX1PutydWyLSIhUhPCfWlQyUiO2o=;
-        b=sPopc4qgvbbna7g91UKNCJZeC/n+fMJAuZi4Qtpf6pQ9F2xykXspYBgjcLrXuGTqzV
-         S/YbaOtliSzDlVNAn+6JiJqWE5a83mLcP91SqRmPcG0/KuJO6LedeGyVbDmfKhhKLT3P
-         gEyD1k6ZnUKa/5ri/1EPFWxYWx31kjDhGpC/dnQn3EKdDIzbEcP+O3qhixflhrBJeKND
-         hL96wqSYLDS1px8qjaCb8ueTabgENfybu1JxsRAyGmvp6X2xDdAy9j7XD4zftplI0T5x
-         fr0gOgB3iCiloXQikdvhpXe9apvNyfx2apuFoEv+SmEG+cE/1taW9GB4jWJm6vbQgQi7
-         Creg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=mUw+5EEO
+DKIM2-Signature:  i=1; m=1; t=1796989815;
+ mf=PGplbnMuZ2xhdGhlQG9sZHNjaG9vbHNvbHV0aW9ucy5iaXo+;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=oldschoolsolutions.biz;
+ s=s1-ionos:rsa-sha256:oaFmQco+bWCzB0QKhGLhKpUsG5Zm
+   Oq6CsXd/1Eqxf5I7uwR5ZloMzLduQ9IjtcPMvjjNgt8U0wgO+Xg7amQhetbRrLQSBgYoOQNW9Jt
+   tYF3l/uNhHCYmomj9+5PBdloemDXgY3xTwQt0S+HyWhgM6SAKtNik2JEgNmmARW/KSJnt2e609t
+   gBB3LE2gi9UqYqvtXV6j6S4a1kZJnUO39xz8rF9JVC83B2zQXO7lK49B3v10T5xKJ6HPsCWTAEw
+   hvyv7juCZsHCaXPc7O88dnJeNSQjap+VwcwxIWRu+Ik5CmQ4e68HdVFrpspuQwMCcAVZB39bPou
+   1fZcieuP2wkUPA==;
+Message-Instance:  m=1;
+ h=sha256:
+   0SRUNYcm+FpPWta/5vX/0I7fPtmuzkwARk2vftoIZoA=:
+   T66kYURnXcP8iQkIQNlhl6aURI/ibw3h1i2vngEG/lI=,
+  sha512:
+   2SKPRewHa/H/9ooSewnGwGQYw/jSFitDQtokUoHzG7ZfA+UPzLjiL2CAnL58/AbrsVaNml5OEvxh/KAuwMR+Dg==:
+   Oy6RNxkkfZ7FBCVcjD3Pbst6vEquSOID3x9omO6Fo+jcR2FoACQnW05SJbbjdiRD1ERoPUO4WLSgv13riaLlPA==;
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796989799; x=1797594599; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KotE6rrN7jGLw2LRjJahANvMmMFY7aEnf+SVKO+j2yw=;
-        b=zj+Yde5bouAbz33bI+1gKP0w0ZssyKQoI8WXqUP+Gzo+jRAPnbOSphDsUsUujk/tHQ
-         gjO/RVgB9ouFLZWSteH6Ag4Qnp1Q3krgvpOWhuWdXP+o74kLqki0GKT3AfJgmzQNDEKb
-         3U6VG93orbXo1u4+4Fk7GK4cg42nR1Q3c5OKTOUoDcoIm6BuUMgphZlVbKbpt6WPNtYy
-         Dw2jSW842D6JmZjqkZw18AmRubRsye9qXspK3uPTVcXK04mqoW0D+DIaAzfXI2etoNGe
-         iVqP3YHsg6N61k1FPsrF1WHjtk1mKLHrPSEc/iC4UFpKOsOwbu+f9+fiPXWKBIGJfs8P
-         DQKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796989799; x=1797594599;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=KotE6rrN7jGLw2LRjJahANvMmMFY7aEnf+SVKO+j2yw=;
-        b=d6h9Lg6EHZqAI0fbG7myBes1UI8ygzrfTn4ZaeFYYdCyLgVwwAWVbe7ce0PuD6vOKj
-         xoQC+Nh+5z+2Kn1Z+FZec3o4xXQ3QauUaaF8sAJNt77uqn63dlF1MVQhmFfbUgvRrKyr
-         PfSE3QQzCAhRMKqZcBLOGM5T2UL5A3YTxMC49dZBvinYzi+bOcXZ4iuTH2Nh/C9CleFT
-         bAWICvLWU+m6iB3C+RXoBI8U7CGciQOS8nM3qwwDMW0sGEOvvkYmhh04U+AAvv8B7N0K
-         qiGACs+RdnzbQC/GXYcI34N+42yPM6OyXQXfxrbpKQ7bWfbRJ5UrTdsBgxZYpXrOWsK0
-         NsuQ==
-X-Forwarded-Encrypted: i=1; AL+hErFZuL+cOchnRhpl4uf3VlMl5tzEAiGcHrUdRkD/HaHr2jpYQShmS8Amw+QaqHaaUxOMSmua82Ow+gtFAcs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEZ14yQKuOWnT4zNWt7/STASwgfqPCoj/FpmUch4fnfxamn14k4
-	X0Hi5DcBn7FFdmxozR4wy7iYyfbHndx1zfPSgzFih0cqfbKEfRryjpd7Om4ViB3wIHN42x9M5Tw
-	4+3O5yvFhwb4re9PSU0FA/CVbS0Pbfg8=
-X-Gm-Gg: AZFdTZeD3528iKIlftNyoaA9kOZYcJGrn5jaC1fDCxBIg39LgXflrmthD/86usRlD6z
-	QoyW68TbXK4IXpXA3RThBYlOkIgyHF1BT7b0Yyl2UFCw7Q01foHQ8kGWtD96pjRkavWBcOIhFWQ
-	MBbpL2n9chaQH9ckEa+SsmQhXdjp31PxHsVRQvimkhSp24fc9mvk6YUdXQeYub+pgFcXs1/SH48
-	uROXw1J2mPSXMbShAZRpVf4ktUE3JrVbX1vrLU/XOQSxYpnNVBxtA95vaVMShG49zigKcxExh3p
-	iET5bjwjpqptQbT/ex8S0CiMunjEsH3nWdM1V0s6uoVf/dionc7V47mb/5937zQjsszGLfbMHqj
-	1ivfTg04wny/E5UM2IIHDka8UATjHQHN1KLXJ4t5vyHlQ/98DSLOBFA3/hjJRJEG+u6cydex4gA
-	iMJWaohiz6+6UnmXE=
-X-Received: by 2002:a05:7301:678f:b0:387:5117:e0 with SMTP id
- 5a478bee46e88-389e35a5bc6mr2227996eec.7.1796989799440; Fri, 11 Dec 2026
- 03:49:59 -0800 (PST)
+	d=oldschoolsolutions.biz; s=s1-ionos; t=1796989785; x=1797594585;
+	i=jens.glathe@oldschoolsolutions.biz;
+	bh=T66kYURnXcP8iQkIQNlhl6aURI/ibw3h1i2vngEG/lI=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=mUw+5EEOu4wj46j5TF4PNztZaQ7S1o6Fwdl2bZT+6qyEgYX8/ya5TVTFZzSVcBps
+	 ja8L1St/Y7gUGioKyfu+lBGTPOWF/P4eFrpk0sM3o4+/hPGKm62azWmDF5EP7swPc
+	 2/jMKpCbc3VRn8id9kk2f8dcgxsrtcq1nmEKMht/BHhYfmt228jpvjx/cPygG0j6j
+	 5kr0ya0oBZ7XpZJFZOclmqbrmarOCvR5LfJlsuTFXPosQIGkeiJDTGgfRxIxFLINy
+	 mcwvEzpP044E20LBHKfp0QPkKrFgIB79jgmjEXugbwuYO0/ypd1tljp+PVJXX6ju1
+	 7IQN44PwV3Cs5IkcMg==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue106
+ [212.227.15.183]) with ESMTPSA (Nemesis) id 1N7hrw-1yWPF43vH8-014oh5; Fri, 11
+ Dec 2026 12:49:45 +0100
+Message-ID: <223af000-d87f-439a-8db6-4341a6e2b4a8@oldschoolsolutions.biz>
+Date: Fri, 11 Dec 2026 12:49:43 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,87 +82,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261120-etnaviv-gpu-freq-trace-v1-0-445fc6eacddf@igalia.com>
- <20261120-etnaviv-gpu-freq-trace-v1-7-445fc6eacddf@igalia.com> <2c16c8f0a5bc44fdc767d7830781ca1ef943cb65.camel@pengutronix.de>
-In-Reply-To: <2c16c8f0a5bc44fdc767d7830781ca1ef943cb65.camel@pengutronix.de>
-From: Christian Gmeiner <christian.gmeiner@gmail.com>
-Date: Fri, 11 Dec 2026 12:49:45 +0100
-X-Gm-Features: Aa3M54p0h3LHeKolBDrIqlhUIONSKfKnW-77YFeMFpnD3bXqD0d-z-Jx2cxWmgM
-Message-ID: <CAH9NwWd=335T320-5MfR0J40zgFNCSszuO6FwTY+i+J_xKGUhA@mail.gmail.com>
-Subject: Re: [PATCH 7/7] drm/etnaviv: Add an ioctl to read back GPU clock changes
-To: Lucas Stach <l.stach@pengutronix.de>
-Cc: Russell King <linux+etnaviv@armlinux.org.uk>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, kernel-dev@igalia.com, 
-	etnaviv@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org, Christian Gmeiner <cgmeiner@igalia.com>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] PCI: Avoid bridge D3 on Qualcomm SC8280XP
+To: sophon@radxa.com, Alex Robinson <alex@ironrobin.net>,
+ Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
+Cc: Steev Klimaszewski <threeway@gmail.com>,
+ Manivannan Sadhasivam <mani@kernel.org>, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261208213516.3216-1-alex@ironrobin.net>
+ <20261208213516.3216-2-alex@ironrobin.net>
+ <4CC29CA25B115432+4dffed77-f546-45e1-b801-ec44dd1ceb27@radxa.com>
+ <2b5f95dc-2a58-416e-9e8f-492f36699cd6@oldschoolsolutions.biz>
+ <065E07ECC0CCDED5+d5de9df7-e6e3-43fa-9db4-aade09096e22@radxa.com>
+Content-Language: en-US
+From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+In-Reply-To: <065E07ECC0CCDED5+d5de9df7-e6e3-43fa-9db4-aade09096e22@radxa.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:aIMSG/GQhyKKClK5tpm8KihU8YhEVFWdhFsGplGtgJNLke9XGWd
+ HhkVOp1fYvnNEQEgXhOk2vGIc5bJpE8/o9glUQalR0rBgaTtRI9HuYSkgN/zhsfmZ+FL7iE
+ i6X5yHYTGz/pLDNXhh1s+QvTqiOT6mHmor7xOst/eQWp4m5JoPwcKAqayn51NKEvGnPUMDv
+ +mIIu0bq8mqDhWqkNO2uQ==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:SaM2HxxpC2I=;ekfsHWf82GFMAQOT4kWTc8F84y0
+ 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
 
-Am Fr., 11. Dez. 2026 um 11:02 Uhr schrieb Lucas Stach <l.stach@pengutronix.de>:
+Hi Xilin,
+
+On 12/9/26 16:45, Xilin Wu wrote:
+> I took a quick look at your tree, and I think some patches are=20
+> incorrect. Could you try my tree here with minimal addtional patches=20
+> if possible?
 >
-> Am Freitag, dem 20.11.2026 um 11:40 +0100 schrieb Christian Gmeiner:
-> > From: Christian Gmeiner <cgmeiner@igalia.com>
-> >
-> > Userspace that converts GPU cycle counts to time needs the core clock
-> > rate a job ran at. The trace event has this information, but only a
-> > privileged tracer can read it.
-> >
-> > Keep the last 256 clock changes per GPU in a ring buffer, 10 KiB per
-> > GPU. A record is written together with the trace event. It has the
-> > same times and flags, the rate after the change and a sequence number.
-> > The ring only fills as fast as the thermal governor changes the
-> > cooling state.
-> >
-> > Add an ioctl that returns the records newer than a given sequence
-> > number. It also returns the newest sequence number the kernel has, so
-> > a reader knows when to call again. A reader that has fallen behind
-> > sees a gap in the sequence numbers. The caller passes the size of its
-> > record struct, so the record can grow later without a new ioctl. The
-> > first clock setup after bind is recorded too, so a new process can
-> > read the current rate.
-> >
-> > Bump the minor version so userspace can check for the ioctl.
-> >
-> How would userspace correlate the clock changes to when a job from its
-> context has actually run on the GPU?
-
-Mesa takes the CPU time at submit and the timestamp of the out fence.
-It uses the rate of the newest record before the fence. A change after
-the submit is fine if it happened between jobs. If the BUSY flag says
-a job was running during the change, the rate is unknown and Mesa
-drops the timestamp.
-
-> If we only change the clock
-> between jobs, why can't this be a per context ringbuffer with
-> statistical information about the actually executed jobs? An entry
-> could then be something like
->
-> fence ID (so userspace can match it with its submitted jobs)
-> start time (timestamp of the scheduled fence after the job is finished)
-> end time (timestamp of the finished fence)
-> clock rate (the GPU clock rate used during execution of this job)
->
-> Maybe throw in some reserved fields in the entry, so it is extensible
-> with more information if needed.
+> https://github.com/strongtz/linux-radxa-qcom/commits/sleep/cxsd-7.3.6/
 >
 
-That is simpler for userspace. It gets the rate of its job and does not
-have to match time windows. I will do it this way in v2. Two questions
-before I start:
+thanks for looking into this. Since you're working from the
+documentation, I'd prefer your approach over a platform quirk.
 
-- Fence IDs of one context are not contiguous, so a reader that fell
-  behind can not see a gap. I would add a per context sequence number
-  to each entry. Is that ok for you?
+I tested it on the ThinkPad X13s (7.3.8 base), with Clover's
+quirk reverted and these on top:
 
-- Mesa reads the entries when it resolves a timer query or a u_trace
-  flush, which can be a few frames after the submit. glmark2 submits a
-  few hundred jobs per second. I would start with 256 entries per
-  context and allocate the ring on the first ioctl call, so contexts
-  that never call it pay nothing. Does that sound fine?
+ =C2=A0 PCI: host-common: Fix early bus-walk exit in d3cold_possible()
+ =C2=A0 PCI: qcom: Skip ASPM enablement walk on resume
+ =C2=A0 PCI: host-common: Ignore bridges when looking for wakeup devices
+ =C2=A0 PCI: qcom: Resume the controllers asynchronously
+ =C2=A0 interconnect: qcom: sc8280xp: Keep CN1 and PCI0 alive in the wake =
+set
 
--- 
-greets
---
-Christian Gmeiner, MSc
+The Root Ports enter D3hot, all three hosts take the D3cold path
+in suspend_noirq, and the links retrain on resume. I also ran a
+10 h s2idle test with the PCIe GDSCs allowed to power off
+(PWRSTS_OFF_ON) and saw no crash, abort, or reset (resume in
+~2.5 s). So on the X13s, the bridge-D3 quirk isn't needed with
+this stack.
 
-https://christian-gmeiner.info/privacypolicy
+Two notes: 1c00000 still logs "Timeout waiting for L2 entry" on the
+way down (unrelated to the quirk), and the X13s still does not
+enter AOSD/CXSD yet even with the PCIe GDSCs powering off and all
+APPS sleep votes clean.
+
+Best regards,
+Jens
