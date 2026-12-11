@@ -1,59 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010468;
-	b=mWuWqd/q5KsWGPo5Hl/1x9yF9auvGfaytq6kSJh1e/Ym+6AjZNrd3UZR6mu1sf4NGsoT
-	 oVynmI/BHdzVTE9G6FOVoUOIpRn4t0TPoX2XmkDa+vwh7CQ7bTMgIW46DvQkPm+Idp2BJ
-	 X03zdkHKT0kQSEYgXzDTQ4FWx9u2fb4A47FyYpC8gPwdIKTSwBwT2HrkxOMbRoLo1YSkU
-	 TS3PPin0sJ7WqNikReGB4biAEa0q/Tjnu4OtzCqEUpeeX92bZDNCGDAO10Ay2Qas1iBfX
-	 xKCBV7e/pRibOPVCL8hGjgMdInem39QjiqpATJuy+ZeETKlkBdzvgK6osl4aFRMnN7A==
+	t=1797010483;
+	b=h7n3/rmSoEeOwWZjgIW+7JNSAzZm0PWwtSE0LihXJl/Zzz/IcuTkP7DntD4Y6Zyy6kvs
+	 pjas78ADYORSLSn2woHOUy7Je/c3O03K+G0iatD/l48ea1VhespOpcqtTJpMZx8seQ2xH
+	 ptInINJpblJj2Oo7NF8kf7Lr4/XSoDTVJ1+Z7j9S0GTfsp6vGD9J8CPSUxihSbYvWFqZX
+	 Fn5Dpny+wqmeI8GKfeV6FvMypeROjESArkQ4hnR/NgGWD7WK31u4q9SLxrGgKkOqEvqqE
+	 gq5qatflJFTwz4yILtYli1USVJ+RxSB19NACD8L6GqpyiXoBB10YutiaAKXqP3lqGvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010468;
-	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
-	 Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=u3Tyk8JKb5f/IHfSY5rqHzZ17AUA/Y8fve5OkRYYS6M=;
-	b=5Dh/0hjKfagHJQBl1OZB90bpKX4AVw7ehgP08Mp+fTIVAPumxrGAQGW2P0aDN6Vk+Gjm
-	 JTWEbMh8fY8EMzna5XNX8Hku6JTfK+ZjzHcWGq7UTMvEYdfVxsmcVLnH9Lyt88Qa/zD7B
-	 lK/gSFXvBEg7T0wjkhSnKRuasnM1Q50dr4y9gFpce0h9vqPiuSLxGKICEevONZW9e9UY/
-	 W/uF7/gg20IyRzNyFH9Z5WK+NfXhGXnVkXLNfBz9Pdtav0bpk5aRPKoNm3KD2D3f6dAno
-	 QbjyNHiYJ5NKTB/jfnKOZZQAkS6qHGNyLeOcMsCAz5yYlwzypbvoAs3neffBK9BUFtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010483;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=6Mr+bDkKRnf2PwOfe/ajR+NGuMJZJoqbKYIA1ScRsfI=;
+	b=lrRZOVeVT1AXUt5MsrzDrxmgXH8CFLe7n22cMXAIvJvvHc45zzSpctqSFf6C+9EQ/6rZ
+	 BqcCy/XZVGfb9KxareD3C0HDU3Tc8N9vNsQI8MKhqnHUV6qI5FKsCGy4hIDv3dz997NvT
+	 cnRQQ62/DuDXlaSth+RJppGo2j0mWnhiI3Z5aW/pC6zCKWvlm1VVtnGvWAOcfGYotH4sK
+	 xqqy/hWFU+7d+Tyyu+DA6I2obcbgCQxh2kCa28MSn2xISrK8eM8xozEEEijwR0+zkbJwn
+	 7n/8nI9k6fn4tfWWuPPHT2NrMd5rzdGdwsTPsdEkkbgA1jfD1ryBGNNFF0wQbt1DW3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yv53CC6h;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=Il+BsxVE;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94315606A31A;
-	Fri, 11 Dec 2026 17:34:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60167606A31A;
+	Fri, 11 Dec 2026 17:34:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60167606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yv53CC6h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC1291F01562;
-	Fri, 11 Dec 2026 17:34:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797010468;
-	bh=u3Tyk8JKb5f/IHfSY5rqHzZ17AUA/Y8fve5OkRYYS6M=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Yv53CC6h1+NrJ8FeAIzkdrqS3gAfE08e9swS1f4Xx4yYUX0DbXuJ7goXfxEZ14vjF
-	 J94n0woHY3T8nRHnEZRp6aRk5NbvfRM5WmRD3qj/lar/tkXZDFANL4PdelRyLQ1mnH
-	 Zzly00XN7H1hDCDh1O7UiFoQcqvqLEKqCDmgY3YYOx6x1O4t017ADht5jj2Z7CY5vZ
-	 JCnRVZ+HlY1atbBPv0OjgtKs+/vzitL98ZF+HQdhnU4EGNvcQb6Wk5qoJ9/InL27Eq
-	 HpcDa7r4xALwB338TbrMfyktKzpfRsezlcLRvI2nY64hbhJSo6nkKVkjutmyJlmnvO
-	 wEOzB+oUvO27w==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id AB6B035E0A66;
-	Fri, 11 Dec 2026 17:34:24 +0000 (GMT)
-From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Matheus Barbosa <code@matheusmbar.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Matheus Barbosa <matheus.barbosa@toradex.com>
-In-Reply-To: <20261201-nau8822-sequential-play-v1-1-7d79b093f0ac@toradex.com>
-References: <20261201-nau8822-sequential-play-v1-1-7d79b093f0ac@toradex.com>
-Subject: Re: [PATCH] ASoC: nau8822: reprogram PLL after it has been
- disabled
-Message-Id: <179629523011.888730.17541178499723783325.b4-ty@b4>
-Date: Thu, 03 Dec 2026 10:53:50 +0000
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=Il+BsxVE
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 6651640E01B5;
+	Fri, 11 Dec 2026 17:34:40 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id lVWsmQr3zSKK; Fri, 11 Dec 2026 17:34:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797010476; bh=6Mr+bDkKRnf2PwOfe/ajR+NGuMJZJoqbKYIA1ScRsfI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Il+BsxVEzhLoJ3XMYMHuJOccnci15gUgTeLLVIRKB68h8fkg+zpcIT2QQXQbSKTOR
+	 2SgCpv5d8WHI5+rUGmgElTS03FyCwZRljBe5lXdwLD4GoruUEk30M0pUMdswGGiowE
+	 rSYcV4+/UnwfK86w3vCbx/apmuJgz7jTQHZCwjArdhA0B/Sj+Yn662jVA3cINx9bTK
+	 jQR624j9TlKHEZbFTxemFNmY/4R+FTMZNlOsi7v4bbWltjzTv+vzf2jBjckrVUd2mm
+	 KkM9QpsmxQCgQp60jDHU1qj6HmLcnAFf3bmbYBru99JIG3n1Ff+zmztct161tMena5
+	 /4KENBWvbSlJZh3qfG9b5pvmc+o3as9eDbiygOnJux852Gr8X8A6bi90+F05S9TWhw
+	 pN68SXVwTC4WDpw8NgNEFgSQTYk+Mn1UhtTqoH4uCSwSIqQ4it2++7QepZ/xc5gIEi
+	 vo7Qs59Pa7sZpy+rUymdye0Cen2OHmYv2FQx0sbb2jdNWKd9gnjGKvVKn+mDetwX2G
+	 WBurnZFVlfMppldkfOpULk9YphxZHJ+QUV2H6Qnp/MOHwRw2atLnFrrf3BLEXusR1B
+	 opoHuAFqw9kZcYtJsKfiHGX/iW5dw2TF2jMjSoOXd7dvNDxdqj3WyCHOSw7T6h7icr
+	 r6MU5eGZPmSGR0QQreI1FRd4=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 141D740E0225;
+	Fri, 11 Dec 2026 17:34:25 +0000 (UTC)
+Date: Fri, 11 Dec 2026 09:34:22 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
+Cc: linux-edac@vger.kernel.org, git@amd.com, haydenrinn@microsoft.com,
+	shubhrajyoti.datta@gmail.com, michal.simek@amd.com,
+	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
+	Tony Luck <tony.luck@intel.com>, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v5 1/7] EDAC/versalnet: Guard against NULL drvdata in
+ rpmsg_cb()
+Message-ID: <20261211173422.GCaxw0Hu98h0SaN8Qb@fat_crate.local>
+References: <20261211120936.1762656-1-shubhrajyoti.datta@amd.com>
+ <20261211120936.1762656-2-shubhrajyoti.datta@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,38 +84,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261211120936.1762656-2-shubhrajyoti.datta@amd.com>
 
-On Tue, 01 Dec 2026 11:17:19 -0300, Matheus Barbosa wrote:
-> ASoC: nau8822: reprogram PLL after it has been disabled
+On Fri, Dec 11, 2026 at 05:38:07PM +0530, Shubhrajyoti Datta wrote:
+> The rpmsg core creates its own endpoint bound to rpmsg_cb() in
+> rpmsg_dev_probe(), before rpmsg_probe() runs and attaches mc_priv via
+> dev_set_drvdata(). A message dispatched to that endpoint in that
+> window would dereference a NULL mc_priv and crash.
+> 
+> The same race exists on the teardown side: rpmsg_dev_remove() calls
+> rpmsg_remove() first, which clears drvdata back to NULL, and only
+> destroys the core's default endpoint afterwards. A message arriving
+> in that window reaches rpmsg_cb() with drvdata already NULL.
+> 
+> Check for a NULL mc_priv in rpmsg_cb() and drop the message instead
+> of crashing, in either window.
+> 
+> Reviewed-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
+> Fixes: d5fe2fec6c40 ("EDAC: Add a driver for the AMD Versal NET DDR controller")
+> Signed-off-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
+> ---
+> 
+> (no changes since v4)
+> 
+> Changes in v4:
+> Reordered to 1/7 from 4/7
+> 
+> Changes in v3:
+> Add reviewed by tag
+> 
+> Changes in v2:
+> Patch addition for the rpmsg drvdata race
+> 
+>  drivers/edac/versalnet_edac.c | 6 ++++++
+>  1 file changed, 6 insertions(+)
+> 
+> diff --git a/drivers/edac/versalnet_edac.c b/drivers/edac/versalnet_edac.c
+> index 729cf66c5c79..6965c7bdc919 100644
+> --- a/drivers/edac/versalnet_edac.c
+> +++ b/drivers/edac/versalnet_edac.c
+> @@ -597,6 +597,12 @@ static int rpmsg_cb(struct rpmsg_device *rpdev, void *data,
+>  	const char *err_str;
+>  	u32 *adec_data;
+>  
+> +	if (!mc_priv) {
+> +		dev_warn_ratelimited(&rpdev->dev,
+> +				     "Dropping rpmsg message, driver not ready or being removed\n");
+> +		return 0;
+> +	}
+> +
+>  	if (*(u8 *)data == MCDI_RESPONSE) {
+>  		cdx_mcdi_process_cmd(mc_priv->mcdi, (struct cdx_dword *)data, len);
+>  		return 0;
+> -- 
 
-Applied to
+Sashiko has a question here:
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.4
+https://sashiko.dev/#/patchset/20261211120936.1762656-1-shubhrajyoti.datta%40amd.com
 
-Thanks!
+And note that you don't have to rush the fixes. If they are important fixes,
+they will get routed to stable.
 
-[1/1] ASoC: nau8822: reprogram PLL after it has been disabled
-      https://git.kernel.org/broonie/sound/c/390cdd61a947
+And fixes which need to go to stable need to come first in the set and have
+Cc: <stable@kernel.org>
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+I see only patch 3 so is that the case? Or others too?
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+If so let's sort them properly first after giving folks several days to take
+a look.
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+Thx.
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+-- 
+Regards/Gruss,
+    Boris.
 
-Thanks,
-Mark
-
+https://people.kernel.org/tglx/notes-about-netiquette
