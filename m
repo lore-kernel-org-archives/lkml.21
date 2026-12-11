@@ -1,88 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797028285;
-	b=NYrXG4evpmygdgrVAIQFRG0yQRWc0DNCrDC2V+k8RagUixhmHrBg9jiSckSKdY5oVebu
-	 BVrDiBaUvzi8TtM6HA1un4aY/DYU2adHl6ENO+zMtP8QjNQOVcxycmm03iCNF4HUHV1pt
-	 Y316lKWy9UzyJwq0gciIGR+DWXX9VEPLNnPcADmZsm/HzcJTdIqLrbNu08GzDbA3RWEJ3
-	 Zp+/Mt6Oo2jyzq5qrzgthK+R14phkUcnIxt+6OjhUz54z7P1IxFW7c4zJZ4a4DUebNqc0
-	 47h9UXOloIB6cxMP9RUsbMW+gRGeQsan6jzsLHi3eAdXqCOq/88q5NOPvvaqc5bLJZw==
+	t=1797028379;
+	b=VbMf3v4kcrDa4RgW3AE2/7/q3YAZe5E/WUKUjHbB8ukPrOorCvCZpabaDVmCnI1Ws/PU
+	 J5P9A8uKZ26Ij+6lvQrfIoJzeFb89maVGc0IKMm9I/mr24kesUEoSjTMnsghKAIyVsMuw
+	 f38y/WkCMlctcIHIGpG5072htcVuGckM6X9MvKNwufAxnuLeep5Y43cIyOARKEyqhe23X
+	 4Kl9kjU3Fy81pp+lMuiqhSqV1CejIyn8DTPN/cHAIwqB/3zJcjrOFPQw67u99/uUg1NDD
+	 2GwP53NdBlQQksYRbQ+UDGyXO3PTR+x2CD5d3tZ3vUr3VKHJaHJ1xDVIuWODSvuXnOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797028285;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=ttS+AF9JPXdl+U/1ngPfIoO9vxlmZqSjhpa0oWRN1WI=;
-	b=TqqHmEagrKdlEQSaJaST13LC38SSLtAIQVEh9sUgI+2XCXDUMwIValtNFVBa0uNa7J7+
-	 t5TVLbExXpZR9xAI7EdrwAcLFshgDUTRxRaC8ypi7PNjfYi/3ZsKvna+ceqATnVsyFyjT
-	 SSuUHfi8rpPFmZWKaOzE/1LxD36NfCtXCdjpGGCk9ed1GHMj5C9mhSawpXZJaFrPuNedv
-	 btNXXEgFFG3/u/80a1SFJRvMZ6C/dtZWNTfy6o2ESOjH2lHOCo2y6qU0XeF1tcT03c8lz
-	 lhAlXxdd8YkoHBD/VKyoa+jZOwlDFUe4mG3cxcn3YIKvv0R2xEtt6Z4LPLmRqBTAW4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797028379;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=teB8PHRKgSXyJnCLfcQzJuhu85y+vLLc5F9ETQ/LSrk=;
+	b=GsaqWm6L8m0oLxbnnUqFevIIx2RBy7Yzr8xgLwBQmFLE9p6eQxvbMgUV81SDbFgyJQnd
+	 XsqlnLPQM+KHcJznI8ziG8Kq3050U1Ih2DrYVHoYSAHq0nNotQJq8QNMB+t9zjXT6c/6r
+	 /EA21QTugeu+1g27AsLN4jpQU0c3aP5iTtHuEmecjyuNPOpYDpmhOhuQK5ptGlX6pT8H1
+	 drQMVCvp+c1eox8HH5N/ZyD49/sw+t4ThkJ7FRoVRsD5GiITpO4osBE0javyPjE88TiBK
+	 8ExkE9IZF4h8oACqui978SKDxaihMhV8b5utKB34T3vRKLGaF6fX+MRGVw0gZiyRCRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MCTygxo4;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="FON/NrAx";
+	arc=none smtp.remote-ip=209.85.161.70
+Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFFBB606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 22:31:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFFBB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAF31606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 22:32:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAF31606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MCTygxo4
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FON/NrAx
+Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-71b793871dcso1680923eaf.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:32:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797028284; x=1828564284;
-  h=message-id:subject:from:to:cc:date:in-reply-to:
-   references:content-transfer-encoding:mime-version;
-  bh=ttS+AF9JPXdl+U/1ngPfIoO9vxlmZqSjhpa0oWRN1WI=;
-  b=MCTygxo4DsfqbErkKivrm5tOFTAMHefNpvhOZ9C21lj6gDGnXYfNfwEm
-   XnvCSKeHIxZyqiJcPSqx19h6ML0nC/9MOBJTa6+4Eo9lBwxPKFlcHzBy+
-   6iLxpDywwhE4TTHofc3EMM0nMMJavFzN/upWgv0Qp2uv/kML0HRmjrFSC
-   s6Udgi2NUBTNTzJuA1OYuZW+XeM+cc6uZVu/ynkWEAZzJQ+20kROrvJYA
-   JXKQU+uurkiGGb4w8kwtLusODGWmyfPkL52ibg3PGL1TMcqff02QMKuhu
-   b2kUwRtoOMa+dx1zk4O7OE209C6PQDmH/AccL8w4wDg2fBWs+o56XiBlc
-   Q==;
-X-CSE-ConnectionGUID: +KqjkIl/RWuNIqDzT9UfAg==
-X-CSE-MsgGUID: ZT6TUzfUTiCR0VP1SqV4aw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6075892"
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="6075892"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 14:31:24 -0800
-X-CSE-ConnectionGUID: lirxGbFQRzWJUYm5tIhJQQ==
-X-CSE-MsgGUID: 2mt4C4omRtmjqKUa2GJXPA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="15745639"
-Received: from schen9-mobl4.amr.corp.intel.com (HELO [10.125.109.142]) ([10.125.109.142])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 14:31:24 -0800
-Message-ID: <69e4ce56920ab98fbc3972c969bbc1f56eb9f0a8.camel@linux.intel.com>
-Subject: Re: [PATCH 6/6] sched/cache: Use the RSS as the footprint floor
- until the second NUMA sweep
-From: Tim Chen <tim.c.chen@linux.intel.com>
-To: Jirka Hladky <jhladky@redhat.com>, Chen Yu <yu.c.chen@intel.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
- Vincent Guittot <vincent.guittot@linaro.org>, K Prateek Nayak
- <kprateek.nayak@amd.com>, Juri Lelli	 <juri.lelli@redhat.com>, Dietmar
- Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>,
- Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,  Valentin
- Schneider	 <vschneid@redhat.com>, linux-kernel@vger.kernel.org, Hang
- Zhengyang	 <hang.zhengyang1010@gmail.com>, Jemmy Wong
- <jemmywong512@gmail.com>, Phil Auld	 <pauld@redhat.com>, Shrikanth Hegde
- <sshegde@linux.ibm.com>
-Date: Fri, 11 Dec 2026 14:31:23 -0800
-In-Reply-To: <CAE4VaGBaBaZeTCfmMvW8Jm+8hAHnsiepJ33eOZ_Z+FQwNys7VQ@mail.gmail.com>
-References: <cover.1796981894.git.yu.c.chen@intel.com>
-		 <81ac6cb001540d7041a471c3820cddbf96cfb4c4.1796981894.git.yu.c.chen@intel.com>
-	 <CAE4VaGBaBaZeTCfmMvW8Jm+8hAHnsiepJ33eOZ_Z+FQwNys7VQ@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.1 (3.58.1-1.fc43) 
+        d=google.com; s=20260707; t=1797028377; x=1797633177; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=teB8PHRKgSXyJnCLfcQzJuhu85y+vLLc5F9ETQ/LSrk=;
+        b=FON/NrAxcsWg/B//prkj/2FEcIG4702lr8v6A7hJncDg3nnyQ/KgaOulWsM2CC0HbG
+         q6rdKGX1v6FY9DD2UtGjWGOowHj7LQ98vGf6c47bh9gAYSdmW/4SnRGJjXw5hhdxJ6nC
+         x2JUd/rrioOdmrqqo32siHJ7jtTCHskEB18FOO22wzndHm2TL2ZRCmh0C2roIdCwmLe/
+         avfRjFWrTmfC10RV4TgQkgs/MsTj4JzCS6/a63QA2ZvjOlsnyAHSp0oWyIs6y6eV0Ziz
+         +xNhN5ljA0d+X4+LCrNVi0S+EgO4OJUEMJtQ4G2ge1MRi6PYeJAkoiEHRxNyu2ZK3Ish
+         fT6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797028377; x=1797633177;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=teB8PHRKgSXyJnCLfcQzJuhu85y+vLLc5F9ETQ/LSrk=;
+        b=Rqb9BvxBzG5rBhh/mitUOmha0wpT7hgZ/lrefeiLQMa6Jr3oc9mhHdtDrmq1kmUAj0
+         X1NuTVA8fRlItKwFV55ZtI6hdDGv3hS8waeBT16dwNVjdzTrRE0pGJsTDpypk1rdTqTv
+         A9i6otq8y1qYLSgzLHbeFZGd8RMeyDtNISlaBewqqDFVhm9F6yEJXlRAJxUH39OblQH1
+         j5AhjLSx/oGqu97M0fosKE6OPu0cNgjKDEvJWKuH00OGQzfr2icloPC9eX0p7ezBgJz1
+         wpBYgyGGPjVPoPeEzhnpY1jcMKuu3vW6vME7SrELbaKL3IVoSzJJDwUbQc4ysrQPq+Hi
+         j5tg==
+X-Forwarded-Encrypted: i=1; AL+hErHjs8hBrHCjKIHe6Sl1FMUPdKd23BF9w1oD21WOK6XVefbWmPH6LIbJTjliZwABCeE05RJb3PjpRXaSlYY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9f2AujljlnPTHLVDOSackrcrSQcKbmjDlwkiMWhV5dCNvZLm5O
+	4ikx4egcm5qutMhLVChJGVGUnSoFTtQAzoAVrPySEe9XYKhczfczLx/ASpySX13b+ua2g0CheT0
+	ixCTgOZkFJw==
+X-Received: from oacdr30.prod.google.com ([2002:a05:6871:2b1e:b0:4f3:8144:a13d])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:1351:b0:71a:eeee:a49c
+ with SMTP id 006d021491bc7-71c4cfcf748mr3421151eaf.88.1797028377141; Fri, 11
+ Dec 2026 14:32:57 -0800 (PST)
+Date: Fri, 11 Dec 2026 14:32:54 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,113 +75,210 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261211223254.4134887-1-irogers@google.com>
+Subject: [PATCH v2] perf pmu-events: Replace backup filename filters with git warning
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
+Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, 2026-12-11 at 19:32 +0100, Jirka Hladky wrote:
-> Hi Chen Yu,
->=20
-> On Fri, Dec 11, 2026 at 6:19=E2=80=AFPM Chen Yu <yu.c.chen@intel.com> wro=
-te:
-> >=20
-> > From: Tim Chen <tim.c.chen@linux.intel.com>
-> >=20
-> > Problem Statement:
-> > Jirka Hladky reported that NAS MG Class D ran 65% slower with
-> > Cache-Aware Scheduling on a two-socket Sierra Forest system.
-> > Proposal:
-> > Use RSS if the NUMA-fault-based footprint is unavailable, because
-> > RSS reacts much faster to the workload's memory footprint.
->=20
-> While checking this series we found that the RSS floor also closes a
-> PowerPC hole that may be worth stating explicitly, because on POWER9
-> the current code aggregates workloads that the "disabled on PowerPC
-> for now" comment in kernel/sched/topology.c says it should not:
->=20
->     /*
->      * Note: get_effective_llc_bytes() returns 0 on PowerPC.
->      * thus cache aware scheduling is disabled on PowerPC for
->      * now. PowerPC does not use the generic cacheinfo framework --
->      * it has its own cacheinfo with a separate struct cache hierarchy
->      * and does not populates the per-CPU struct cpu_cacheinfo array
->      * that get_cpu_cacheinfo_llc() reads.
->      */
->=20
+Commit 16660006a740 ("perf pmu-events: Ignore backup and non-event JSON
+files in metric.py"), commit 2937df2a860c ("perf jevents: Replace ftw()
+with in-memory tree map and ignore backups"), and commit 112d990b7c28
+("perf build: Avoid copying pmu-events JSON files into OUTPUT") added
+hardcoded filename heuristics to skip multi-dot backup copies and git
+mergetool backup files ("*_{BACKUP,BASE,LOCAL,REMOTE}_<pid>.json").
 
-Perhaps we should add an explicit check for cache size to be 0 in
-exceed_llc_capacity() to actually do what the comment says.
+As James Clark pointed out during review, hardcoded backup-filename
+patterns are fragile and incomplete compared to letting git report
+untracked files in a dirty worktree. Simplify the filtering and replace
+those heuristics with a git worktree warning:
+- Drop _MERGETOOL_BACKUP_RE and the multi-dot filename check from
+  metric.IsValidJsonFilename(), keeping only the minimal structural and
+  bisect guards (hidden dotfiles, os.path.isfile(), isinstance(data,
+  list), metricgroups.json, GENERATED_JSON_NAMES for leftover in-tree
+  generated files, and IsValidDirName()'s dot check so directory names
+  stay valid C identifiers in file_name_to_table_name()).
+- Drop the matching backup-filename -not -name clauses from
+  FIND_SRC_EXPR in tools/perf/pmu-events/Build.
+- Add _warn_untracked_files() in tools/perf/pmu-events/jevents.py to
+  run "git ls-files --others --exclude-standard" on the scanned
+  architectures when starting_dir is inside a git worktree (skipped for
+  arch="none" to avoid duplicate warnings, and silently doing nothing
+  outside git such as tarball builds or standalone tests), intersecting
+  the result with the exact set of source JSON files collected by
+  scan_arch_tree() (plus mapfile.csv) so depth, --model, isfile(), and
+  --gen-dir filtering match what is actually included in pmu-events.c.
 
-Shrikanth is working on patch series to allow Power PC to properly
-report LLC size in cache info.  So this issue should be gone after
-that series landed.
-See: https://lore.kernel.org/all/20261209141544.388107-1-sshegde@linux.ibm.=
-com/
+For example, if an untracked backup file is left in the tree, jevents.py
+emits on stderr (truncating with "(and N more)" past five files):
 
-Tim
+  Warning: untracked files in pmu-events/arch included in pmu-events.c:
+    x86/skylake/cache.bak.json
+    Remove stray/backup files or 'git add' new ones.
 
-> The setup: IBM ic922, 2-socket POWER9, SMT4, RHEL 9 development kernel
-> with the CAS series backported (the code paths in question match v7.2
-> through current mainline).
->=20
-> stress-ng sem regresses 29% on this machine, starting at the build
-> whose only kernel change is CONFIG_SCHED_CACHE=3Dy. Turning CAS off via
-> /sys/kernel/debug/sched/llc_balancing/enabled on the same boot recovers
-> it fully. Reproducer:
->=20
->   stress-ng --sem 16 --verbose --oomable --metrics-brief --no-rand-seed -=
-t 23
->=20
->   34.1 M ops/s (CAS off) -> 26.8 M ops/s (CAS on)
->=20
-> The runs aggregate all sem processes onto node 0 and about half the
-> physical cores, so with SMT4 the processes end up sharing cores.
->=20
-> > +static unsigned long sched_cache_early_rss(struct task_struct *p)
-> > +{
-> > + struct mm_struct *mm =3D p->mm;
-> > +
-> > + /*
-> > + * The RSS is only used until the NUMA balancing footprint can be
-> > + * trusted. ...
-> > + */
-> > + if (!mm || READ_ONCE(mm->numa_scan_seq) >=3D 2)
-> > + return 0;
->=20
-> The reason the current code fails open on PowerPC: llc_bytes stays 0
-> because PowerPC does not use the generic cacheinfo framework, and a
-> zero llc_bytes does not by itself disable anything. The capacity check
-> is
->=20
->   llc_bytes * scale < footprint * PAGE_SIZE
->=20
-> and with llc_bytes =3D=3D 0 it is true (aggregation refused) whenever the
-> footprint is nonzero, but false (aggregation allowed) when the
-> footprint is zero. A task that never takes NUMA faults never
-> accumulates a footprint, so for it the comparison is 0 < 0 and
-> aggregation goes ahead; stress-ng sem is such a workload during the
-> runs. The same fail-open shape exists on x86 for zero-fault tasks,
-> PowerPC just makes the zero-estimate window permanent, and SMT4 makes
-> the damage large.
->=20
-> With the RSS floor in exceed_llc_capacity() every resident process
-> presents a positive footprint against the zero-sized LLC, aggregation
-> is refused, and CAS becomes effectively off on PowerPC, which happens
-> to match the "for now" intent. Two questions:
->=20
-> 1. Is effective-off the desired end state for POWER until PowerPC
->    fills in the generic cacheinfo LLC data? If so, would it be worth
->    making it explicit in the capacity check (an "if (!llc) return
->    true" would document it and also cover the residual case of a
->    zero-footprint, already-scanned mm where the floor has expired),
->    or in the documentation?
->=20
-> 2. Would POWER9 numbers for this series be useful? We have ic922 in
->    the lab and can report test results alongside the x86 testing we
->    are doing.
->=20
-> [1] https://lore.kernel.org/lkml/cover.1796981894.git.yu.c.chen@intel.com=
-/
-> [2] https://lore.kernel.org/all/CAE4VaGAZavgRWDf=3Dukaj_EJvOO52hTpAYKPe1J=
-EtUE3E2q0y0w@mail.gmail.com/T/#u
->=20
-> Jirka Hladky
-> Red Hat
+Suggested-by: James Clark <james.clark@linaro.org>
+Link: https://lore.kernel.org/linux-perf-users/039d27d9-4385-43eb-ae07-3e903770b198@linaro.org/
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+Changes in v2 (addressing Sashiko AI review):
+https://lore.kernel.org/linux-perf-users/20261211201727.3622792-1-irogers@google.com/
+- Collect the exact relative paths selected by scan_arch_tree() (plus
+  {arch}/mapfile.csv) and intersect git ls-files --others with that set
+  so _warn_untracked_files() stays consistent with depth, --model,
+  os.path.isfile(), and --gen-dir filtering.
+- Keep metric.IsValidDirName()'s '.' check (and FIND_SRC_EXPR's
+  -not -path '$(SRC_DIR)/*.*/*') so dotted directory names cannot
+  produce invalid C identifiers in file_name_to_table_name().
+
+Notes:
+- Per Documentation/process/coding-assistants.rst and
+  Documentation/process/generated-content.rst, this patch was drafted
+  with AI assistance from Jetski under the author's direction and
+  verified locally (libpmu-events.a, mypy-pmu-events,
+  pylint-pmu-events, metric_test.py, jevents_bad_key.sh, checkpatch.pl,
+  and untracked-file warning tests covering --model filtering, >4-level
+  depth, non-hidden dangling symlinks, dotted directories, --gen-dir
+  vs. standalone extra-metrics.json, >5-file truncation, arch="none",
+  non-git directories, and missing git binary).
+
+ tools/perf/pmu-events/Build      |  4 +--
+ tools/perf/pmu-events/jevents.py | 50 ++++++++++++++++++++++++++++++++
+ tools/perf/pmu-events/metric.py  | 13 ++-------
+ 3 files changed, 54 insertions(+), 13 deletions(-)
+
+diff --git a/tools/perf/pmu-events/Build b/tools/perf/pmu-events/Build
+index 8bcf7223ed73..1d5668d527b7 100644
+--- a/tools/perf/pmu-events/Build
++++ b/tools/perf/pmu-events/Build
+@@ -72,9 +72,7 @@ JEVENTS_FLAGS_STR := $(NO_JEVENTS):$(JEVENTS_ARCH):$(JEVENTS_MODEL):$(JEVENTS_CO
+ SRC_DIR		:= pmu-events/arch
+ GEN_DIR		:= $(OUTPUT)pmu-events/gen
+ FIND_SRC_EXPR	:= \( -type f -o -type l \) -not -name '.*' -not -path '*/.*' \
+-		   -not -path '$(SRC_DIR)/*.*/*' -not -name '*.*.json' \
+-		   -not -name '*_BACKUP_*.json' -not -name '*_BASE_*.json' \
+-		   -not -name '*_LOCAL_*.json' -not -name '*_REMOTE_*.json' \
++		   -not -path '$(SRC_DIR)/*.*/*' \
+ 		   -not -name 'legacy-cache.json' -not -name 'extra-metrics.json' \
+ 		   -not -name 'extra-metricgroups.json' \
+ 		   \( -name '*.json' -o -name '*.csv' \)
+diff --git a/tools/perf/pmu-events/jevents.py b/tools/perf/pmu-events/jevents.py
+index cd3286779799..4ae4f53e01ee 100755
+--- a/tools/perf/pmu-events/jevents.py
++++ b/tools/perf/pmu-events/jevents.py
+@@ -8,6 +8,7 @@ import importlib
+ import json
+ import metric
+ import os
++import subprocess
+ import sys
+ from typing import (Callable, Dict, NamedTuple, Optional, Sequence, Set, TextIO,
+                     Tuple)
+@@ -92,6 +93,42 @@ _valid_keys: Set[str] = {
+ }
+ 
+ 
++def _warn_untracked_files(starting_dir: str, archs: Sequence[str],
++                          included_files: Set[str]) -> None:
++  """Warn on stderr if any included files under starting_dir are untracked in git."""
++  if not archs or not included_files:
++    return
++  try:
++    result = subprocess.run(
++        ['git', '-C', os.path.abspath(starting_dir), 'ls-files',
++         '--others', '--exclude-standard', '-z', '--', *archs],
++        stdout=subprocess.PIPE,
++        stderr=subprocess.DEVNULL,
++        check=False,
++    )
++  except OSError:
++    return
++  if result.returncode != 0 or not result.stdout:
++    return
++  untracked = []
++  for raw in result.stdout.split(b'\0'):
++    if not raw:
++      continue
++    rel = raw.decode('utf-8', errors='replace')
++    if rel in included_files:
++      untracked.append(rel)
++  if untracked:
++    shown = ', '.join(untracked[:5])
++    extra = f' (and {len(untracked) - 5} more)' if len(untracked) > 5 else ''
++    print(
++        f'Warning: untracked files in {starting_dir} included in '
++        f'pmu-events.c:\n'
++        f'  {shown}{extra}\n'
++        f"  Remove stray/backup files or 'git add' new ones.",
++        file=sys.stderr,
++    )
++
++
+ def _parents_match_model(parents: Sequence[str], model_arg: str) -> bool:
+   """Return True if directory components match the --model filter."""
+   if model_arg == 'all':
+@@ -2308,6 +2345,19 @@ struct pmu_table_entry {
+   for arch in archs:
+     scan_arch_tree(arch, f'{_args.starting_dir}/{arch}', (), skip_src_generated)
+ 
++  if _args.arch != 'none':
++    included_src_files: Set[str] = set()
++    for arch in archs:
++      for filename in arch_std_files[arch]:
++        included_src_files.add(f'{arch}/{filename}')
++      for parents, files in arch_model_files[arch].items():
++        prefix = '/'.join((arch,) + parents)
++        for filename in files:
++          included_src_files.add(f'{prefix}/{filename}')
++      if arch not in ('common', 'test'):
++        included_src_files.add(f'{arch}/mapfile.csv')
++    _warn_untracked_files(_args.starting_dir, archs, included_src_files)
++
+   if _args.gen_dir:
+     if _args.gen_manifest or _args.gen_file:
+       gen_rel_paths: list[str] = []
+diff --git a/tools/perf/pmu-events/metric.py b/tools/perf/pmu-events/metric.py
+index 3328675a1fb0..e6e5bf506e9b 100644
+--- a/tools/perf/pmu-events/metric.py
++++ b/tools/perf/pmu-events/metric.py
+@@ -21,10 +21,6 @@ GENERATED_JSON_NAMES = frozenset({
+     'extra-metricgroups.json',
+ })
+ 
+-# Backup files created by git mergetool end in .json and would otherwise look
+-# like valid topic tables.
+-_MERGETOOL_BACKUP_RE = re.compile(r'_(?:BACKUP|BASE|LOCAL|REMOTE)_\d+\.json$')
+-
+ 
+ def IsValidDirName(name: str) -> bool:
+   """Return True if a directory under arch/ should be traversed."""
+@@ -32,16 +28,13 @@ def IsValidDirName(name: str) -> bool:
+ 
+ 
+ def IsValidJsonFilename(name: str, skip_generated: bool = False) -> bool:
+-  """Return True if filename looks like a PMU event/metric JSON table.
++  """Return True if filename is a non-hidden PMU event/metric JSON table.
+ 
+-  Skips hidden dotfiles (including Emacs '.#*' lockfiles), multi-dot backup
+-  copies (e.g. 'cache.bak.json', 'cache.orig.json'), git mergetool backups,
+-  and optionally generated filenames when scanning checked-in sources.
++  Skips hidden dotfiles (including Emacs '.#*' lockfiles) and optionally
++  generated filenames when scanning checked-in sources.
+   """
+   if name.startswith('.') or not name.endswith('.json'):
+     return False
+-  if name.count('.') != 1 or _MERGETOOL_BACKUP_RE.search(name):
+-    return False
+   if skip_generated and name in GENERATED_JSON_NAMES:
+     return False
+   return True
+
+base-commit: f3ea12f38600e1dd98ccfe764a67241637bed213
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
