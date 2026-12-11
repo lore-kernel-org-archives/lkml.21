@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797028815;
-	b=YhXraPRJYzBMahHAR3ttUIV820E90Xqp/vVikj4xnlKOVMe3GNcqUxizI6WgTkkd7TFP
-	 9X5xHv03kCxQRBeOu44P8KuLwhjtwSRZqr2nfz3k6pT1Oe7F0qpVnaewb3NRxmniKL6bu
-	 fXyC9BisGFOa7+sG0sOdsRvBqg05xLJjyIAchImYvzPaMfVuxgGq/vokPbPX9Fv4cbwXl
-	 XaVh0c7Kg6vip2IeeVqNkd17k38z/L1YJhVz/aZkws/4Ni2CxLvLQhuumduBQH3wxLdVP
-	 ZwGDEjHZyZW0x/OUIS/xguFOjyjoe6O/M4qVGifOrXoAztnIdXUc1n4y627reuXNEpQ==
+	t=1797028810;
+	b=YH3Loc0P+FuhUDfJf4syB6uHPtM0Cgmz3ZM4Z6bu0qun9Ke/z35iHEugFE9zAKkjMP/v
+	 sFlbv4I00PPIV8gwS1plzhxD2bd5em2Z7F8vnqNlzQZM2xL5N3t+a5fPJetZjDUpqkV0S
+	 IojYpVufIx8mrN7rEeyFsv0eGe2C93BVw584Xy+tcLI2Cx9z91lS1Odzz4GtUu8sXvpDC
+	 NDsgP1FnIASitY+eKRNDuI2TmYUCX9WlB5PPrWmoyc8jokHlD/IWRsEzb4cIRCIzWO5Gw
+	 dQQHLi7ZxLqxZN3F7ELwxPiEuaxolF9qPFRqdpK/h6eFbBufQ6E9ecc6b4vJUUGc7Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797028815;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797028810;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=vMNBQ+koBIF1f4vZg/868u/0EodNo29wzuVvmR+CSG0=;
-	b=LubDXlDAQcp9H6Afbk2ZBQVuKHU9i8Nm8sIDNYHLG0TVDN3Ew4Rb99pCVkj/+My7r843
-	 Rd+dJGtmp1PRCWlp0cAnrcWeiwR5PwkDwu1zAmHJHv1GkEfx3WoVHZ2bhlwYvjRZWj5Wm
-	 Sl7gNlT2PqZBTw2lEjWJVHI2q7fxANPz3P2m6lSqwRBD2wqBlCaTaFSajbg0wpaKpEO0z
-	 WSSjtKW3zWkxgo7N78JT3UAuqFJyDr2U9F0qZBRuW7MdpPwP3lGpFaxWs85JinTYkb8dj
-	 wgxQS6aaZB2elsQkW2u8KFUa4qYQJuDDQj8EeO9xSXTSoWFSj5GOoqsMB1udNXF7TXg==
+	bh=LyPLqPgqN/gLpXjCl8Eq3dOJZ41icrwPgKz0Gj5jhhw=;
+	b=W1T4rn+gETZjxBO9CVLV1OAlYO2fVJxjAGkFoT1Rp6VyDjxQK5JjeBQitFseipCFugX6
+	 sYrKQrF6x2I5kldmqAOyrcmnO7rf5AtFxETnC/4balETepZpBPcQu+BK3M4bL14draaeY
+	 iPrq7lJiUOyI55khSa82i5C9TkhZ5ugjdS7ZOodE25MkJkW6sCVpKusteqmi/FW2CKsZf
+	 Apoqee2MmfCIo0YPtSqg9OwKVEoxIW6uSUbClCrhaQBl47BxsG/3+kyeNzZ6CgjreyqaE
+	 8iOxJnGCoLldW1zeDrhjYULzY7BNkcQzIbzGbJp4Uopor8t6yyeaN1y3SSIONdMUnTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZUyf6Nb7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fubx0xmL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27C1A606A329;
-	Fri, 11 Dec 2026 22:40:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83FCF606A32D;
+	Fri, 11 Dec 2026 22:40:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZUyf6Nb7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A64B11F01565;
-	Fri, 11 Dec 2026 22:40:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fubx0xmL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25E7F1F01563;
+	Fri, 11 Dec 2026 22:40:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797028814;
-	bh=vMNBQ+koBIF1f4vZg/868u/0EodNo29wzuVvmR+CSG0=;
+	s=k20260515; t=1797028810;
+	bh=LyPLqPgqN/gLpXjCl8Eq3dOJZ41icrwPgKz0Gj5jhhw=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=ZUyf6Nb72pkph4C+RL4ysYpj/W+dJHcj+yq/T46OuNfkp3S4q5fQ+LCjDb402rsyx
-	 4q74rBI0+O4PAqttyMxwSQ4NLBH/EYNXm4JJFO/h85P45W3bWpfq38y0SFvd1ArjcH
-	 hH51b6ZKjbdwL6Vtab44mLmH1Mt7id4JN7NlMtDaDtrGuTarYyPR0KHvebGrrJcb48
-	 sFaTxHC2bFsr9kytjpRAmJIwCDmxjJoGJuJWjtAnFw3wcIKDsLeaE3gpLxv15gwVbo
-	 Kg1jkJUSVIe0HRL9EREWZLU659Bzyz+IJOVep0pjMccjKcjJGuyKN9hOEFnJGC//vB
-	 zgyTqSQ0o/rWA==
+	b=Fubx0xmLVV7jKnI88eN0zr57oc/DFjKt16qN9DH80QWMdiEDFKfTFdV1uL3bMADAU
+	 0J71OQoNFAAq/ZAm3fnxydBowMSNMikvDQC8/GjZRSxR3o1/Czn0EG6qwfUMoi+zlN
+	 /VGQ2EUYdKzZACfsYiytsFfxLA4umi170fAr41ugnLmLKRELGNQNA1/zLb2u+3krFz
+	 NXFj0GSr+++ll6UbBmRPfRfaad20fgf/12c3nAEs1jmb26HzPjZf9zkzYGqxULfp9S
+	 tvpnEX2LxQsrORsgasiHoLtnD3nwaoFWnTp/EtqkwDbRJZFwAANv43a/zhnx2Cj39i
+	 3CbCNR328JjiQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96BC03808236;
-	Fri, 11 Dec 2026 22:40:14 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CAA23808236;
+	Fri, 11 Dec 2026 22:40:10 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,41 +54,41 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v3] net: ethernet: mtk_wed: fix double free with
- mtk_wed_free_rx_buffer
+Subject: Re: [PATCH net-next v2 0/2] ipv6: keep fib6 node serials from going
+ backwards
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179702881315.989612.10854481786496298022.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 22:40:13 +0000
-References: <20261208-doublefree-v3-1-fff4c061f74f@gmail.com>
-In-Reply-To: <20261208-doublefree-v3-1-fff4c061f74f@gmail.com>
-To: Zhi-Jun You <hujy652@gmail.com>
-Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch,
+ <179702880864.989612.4954324217932139737.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 22:40:08 +0000
+References: <cover.1796737684.git.ralf@mandelbit.com>
+In-Reply-To: <cover.1796737684.git.ralf@mandelbit.com>
+To: Ralf Lici <ralf@mandelbit.com>
+Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
- sujuan.chen@mediatek.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, sashiko-bot@kernel.org,
- stable@vger.kernel.org
+ willemb@google.com, horms@kernel.org, linux-kernel@vger.kernel.org,
+ antonio@mandelbit.com
 
 Hello:
 
-This patch was applied to netdev/net-next.git (main)
+This series was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue, 08 Dec 2026 21:25:21 +0800 you wrote:
-> mtk_wed_free_rx_buffer and mtk_wed_hwrro_free_buffer leave
-> rx_buf_ring.desc, hw_rro.desc and hw_rro.pages set.
+On Tue,  8 Dec 2026 16:53:36 +0100 you wrote:
+> Hi,
 > 
-> On v3 hardware, this would lead to double free because
-> mtk_wed_hwrro_free_buffer is called twice and the NULL checks are
-> bypassed.
+> Two writers can give a fib6 node a serial older than the one it had,
+> or one that fib6_new_sernum never allocates: ip6_link_failure writes -1
+> into the node of a default route, and fib6_flush_trees allocates its
+> serial before walking the tables, so it can overwrite a newer serial
+> stamped by a concurrent route change.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v3] net: ethernet: mtk_wed: fix double free with mtk_wed_free_rx_buffer
-    https://git.kernel.org/netdev/net-next/c/5d669861e77e
+  - [net-next,v2,1/2] ipv6: stamp the default route node with a fresh serial on link failure
+    https://git.kernel.org/netdev/net-next/c/84c2377be889
+  - [net-next,v2,2/2] ipv6: allocate the flush serial under each table's lock
+    https://git.kernel.org/netdev/net-next/c/c1e75c1847f8
 
 You are awesome, thank you!
 -- 
