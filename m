@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797015901;
-	b=M+k0DVQlCG8PXzrd9Lx/j+fIqjzyiUqjaojyL8xHOsIJZUSUtJg1GU40/3+E2h1KuJiG
-	 Q6HaVhTq7Pm85B64xSFUHJ9TQDmgSGfTTxzyVOeWIvghjia1cf1DoQ3uoeJ1QtXueneX0
-	 m6O2GPKKSSA86I+qag0uGEpq+IpuetXtAyTeIo+TvgOYw8EZncUyLajkWpE1vuJWvyxiK
-	 7nXFd695Y0O/tlYiV5rlxvX+HaSMxkE+Rk5/q7RVqCVThUjCTX9sGiusGQiKjC3Iu6T6p
-	 nBNjP89oPat6iBPWAuEZa+rk+HnAArSgAY/cRb5vcsakkWXv62RFGSQWBIvDDOdZSUw==
+	t=1797015903;
+	b=onU3AEHmiNXrV0TVFCgD5L5/mkJFw9nuLif1K0vQJ7rhc3f7GBqoBLetis6sD0OMqC8n
+	 5Wt4YacLb7BpBhFEMD7lkRQcgWw7F9c46GYbxfQCLllQgrQqVWFH77eFNcKr0D/dr8iEn
+	 JTxOptQNhy0UqcAK8JjZeCgtiqmsE/gkpqd0yha0tig9AXVYlMA9sHNVjKg1sxjmuh+ZL
+	 taC33AoJ08RqAU/PcntnTF/yCTfsxaLahCtbVq07+vzuNT8dFxzTA2Mz7m5qU6F6dx0bE
+	 EPr0KL7CeRNaen5Ht3UlDTtj/QKHBkgZcB06hNgkK2fOqX55kr1xIS0x06ebhdQDQEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797015901;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797015903;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=o/hSiCqTwAummc33xopXEF4FTL6V8IEOUTXpnk0/V44=;
-	b=lyg//Wbb1pNVle1JUEMyiyUz3/Vdxz0pf/ps8p7VFhzt845Yh5Ff7Cd85ydMPKJO4pOQ
-	 SLdgqJalAh/8qfZkmK7uNTUi7NOWigvjdH93t5Szw0KMChPsHPHbrCwqIx8e88nroibgQ
-	 eFLoVv8uyygeKHV1xDwybYqgr2wxiGhg01z0si9dLMyuCzAHepeQtflvQG4EJNX86Er8o
-	 HQQlOzKws54rTM50efUVYsH+euhzZvU54L7Rc9uBjsNYoGg19PXN5yTBce6Mio8dyS9rK
-	 aGg4lPMGQNzOR1uguAanT+BPV4JarFWmLOb+hLGMpeZ9AWU5Ls73HlkxTAwbPpC/K8Q==
+	bh=bDLvLnl8SFT+h9HrfzD/wS43bT/s9MVfpbb8UHcW1hc=;
+	b=3CUvHYnpOS5rZKKBeT5XC9yN9l5IVQIDQPShqEWSJvk9/5Ls3k7jd5DvpTBDpz4FWUgQ
+	 6SeNt/I93GGoXGTegbadhooxAxvGnen1GIjRl570n+MHZFY6SYwIADrcOdOXUY8TOtHNs
+	 U0p2fwxzgPvFWgglz9LCAvZdYCq7uDkqh4m4Bb/ituTFm5G5XrUqizPIoVU4S4qszhje0
+	 lwF5APdByUk3xTJgheccKV1l6HLgykbZcXSrgfx+mFCXIi7moBQ0uvV7lGe5BizM9oqq3
+	 AH5nB6tPtIZHo7DTNtmqat+Fh2GNtHWgIjmVSyrv0RPyAYX1yvqouYm99dOMGg2vJGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OJCw6rjI;
-	arc=none smtp.remote-ip=209.85.218.72
-Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UfFLcjxD;
+	arc=none smtp.remote-ip=209.85.218.70
+Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com [209.85.218.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BAD7606A327
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:05:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BAD7606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE678606A680
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:05:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE678606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OJCw6rjI
-Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c554807b1ccso112400366b.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:05:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UfFLcjxD
+Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c525afa7494so94960166b.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:05:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797015900; x=1797620700; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797015901; x=1797620701; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=o/hSiCqTwAummc33xopXEF4FTL6V8IEOUTXpnk0/V44=;
-        b=OJCw6rjIWqydec3oJ3cvKpPunrU/yzrQxc5tXzom0DsgecHpfMFwI0GExaTdOvyCnf
-         hcQR/sffmkQ6bQ9/6V6ToODf49gwfdclU1Zai/3uTdUz17NjmiXw0Rm4x/dwW8j900hG
-         o/XlcpbI9GpMjkL7/wHjGY0kVpWmYOWENNZ85Vu7ENAuk0GZCIAs59eNeYBBJdjuk8PE
-         VlgcJySjnhyrEAVv+0PHXT9/QCwYk9PlApOET24YiW+zvxgrfbSAmNz+dmpJIcVnKpYy
-         L2ZQhpKW/DdSxC2KtN5qf75t9aSf3Ssce9GUT6BhHd7bl2Z1vviUQHrp1+hMxOB6RgXw
-         lxmQ==
+        bh=bDLvLnl8SFT+h9HrfzD/wS43bT/s9MVfpbb8UHcW1hc=;
+        b=UfFLcjxD1nMJkaAxLEZHoKlB9o+zI7cIkqUcJKrbzeakqQf4VZWi6rSgWXaF7ENSYS
+         l4CVDMOcOOvVX1aVEc1bnRTDzUO9TUCw0srRPLlK8a1WlbVzHk3kZcgcg7ilwktlpfdK
+         qXTfXJJu5wZV80ZD3H/SeEHUC1pgR6xEqjHcdVZhC06QiF79cIH6AKzGIIlyFCCnyRG7
+         GY9INdJ/Rf7L6rCBoqELFR5NsEiwNbTNLgK6PPjV4YkN4BL45dIAROx7cjmIB9TIdJpd
+         Kmf024RKEhq9RYcg6BPYaCOasFDQJrs83SCYd+AEWxK2jyK8K6sGlEqiCMvNPpwfIsPO
+         2SPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797015900; x=1797620700;
+        d=1e100.net; s=20260707; t=1797015901; x=1797620701;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=o/hSiCqTwAummc33xopXEF4FTL6V8IEOUTXpnk0/V44=;
-        b=zpah9fryWKbSdBHg8iIapRUYUGILPURvHMjKlgnpghaCw30RBX6m7HL9dOOK0jV6Ee
-         1lDmgl0zcPActJmMtFxZD2FsEXgBhZ+kARDT0FBbYr+mDhBMREJg7GsXcrBio/JG+Pr1
-         D4L3jQvE1ejzyt7wQAP6/IQmm0h1Xv/LNtp3htxphiugt9V9gSHugWzAbb636MxHSVYn
-         qqx4mF+yfxfttJIlWiiS9Kiduh4Zt9DRO6NqIACh6fSvtIYO1e53fCOboEbI21ce8PUj
-         F23Ze3bST42uKLSpae5U+xAqJffZSpDQwNFS4OaEWloxd8+6jNZIcT6dLeB/gfU8Gu2/
-         +y9g==
-X-Forwarded-Encrypted: i=1; AL+hErFjVQVC2dcXaQgnI3nz/RrWAplQeLaj+SCq6wkTzL5Q5R8qyUcHco/eiCgLDJvgbo+qstFmoWmqmVn+MjA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8kSV7en+X8huS5BOytriq9YqYvUlUhqq4gYw5EUpXody+lFnhE
-	fG4j15270taaa3SRBlB8TRJ2Ie2JnxkT/jmyNir/oLPSh4xAowJmJF1INoCh8syHY1pYwb/lFe2
-	ukQ==
-X-Received: from ejcxh7.prod.google.com ([2002:a17:907:d707:b0:c51:2661:f999])
- (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:7917:b0:c52:4ce6:5e58
- with SMTP id a640c23a62f3a-c55d120a3f6mr276005566b.38.1797015899902; Fri, 11
- Dec 2026 11:04:59 -0800 (PST)
-Date: Fri, 11 Dec 2026 20:04:53 +0100
+        bh=bDLvLnl8SFT+h9HrfzD/wS43bT/s9MVfpbb8UHcW1hc=;
+        b=hKR4U0T2/l1UIO1IpytHjaBWa7Vft+SooyrMsKUxUkTohkRReuMVRiInR7xxAN0s+7
+         9cuadK8rt9PQq+QUAaE5BIRgHAiN4wCCpDcQHzWbvi62XcEGnhdx/DOcMyLaezPSmwqZ
+         LpIyYKIDWx8hBMQnws9ckiXv84uXLUpJ/oe+FDKSxaolgzOolm2OoRcwq3aMF+tDsdXY
+         a1WQOWkIYb1OhEoNUBqay/qOVwSUniTtFeGXsjxNsy1waZmec0iLWzRev+MLDM7U9hIM
+         htKBXxmiRgiYA0SUgMfLXCLJGjvyoBXwvMbsJzvdL3vl5zRiM9mN3wM6JQ40U7HjA1EK
+         N0Dg==
+X-Forwarded-Encrypted: i=1; AL+hErHOwszuRykMv9CWQkZ61UC+nAIKv08Vq63Fmm09IWaitpogGXQmGv7/KLcyDPfVxTUOPgSndrfjejiNwxA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHpIEd8CXaHJELxdSIsRdEuAVb5RqsIaQT8nG5OTULRMtC+ql9m
+	dU62EkbL6E/yBz7Qt0JImdU43/ckGnKNs2Q65saz71HVFsZGDZTfT6ePnDITHvDHm4Hq+AiuF8t
+	/aQ==
+X-Received: from ejdai4-n1.prod.google.com ([2002:a17:907:e144:10b0:c2d:c9e0:1b5a])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:1609:b0:c55:8fff:b92b
+ with SMTP id a640c23a62f3a-c55d1170919mr306010266b.37.1797015901174; Fri, 11
+ Dec 2026 11:05:01 -0800 (PST)
+Date: Fri, 11 Dec 2026 20:04:54 +0100
 In-Reply-To: <20261211-kasan-fix-unpoison-vmalloc-v1-0-ed7a0adbd1cd@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -82,8 +82,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261211-kasan-fix-unpoison-vmalloc-v1-0-ed7a0adbd1cd@google.com>
 X-Mailer: b4 0.14.3
-Message-ID: <20261211-kasan-fix-unpoison-vmalloc-v1-1-ed7a0adbd1cd@google.com>
-Subject: [PATCH 1/5] kasan: make kasan_vmalloc_enabled() public
+Message-ID: <20261211-kasan-fix-unpoison-vmalloc-v1-2-ed7a0adbd1cd@google.com>
+Subject: [PATCH 2/5] mm/vmalloc: introduce should_skip_vmalloc_kasan()
 From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
 To: Andrey Ryabinin <ryabinin.a.a@gmail.com>, Alexander Potapenko <glider@google.com>, 
 	Andrey Konovalov <andreyknvl@gmail.com>, Dmitry Vyukov <dvyukov@google.com>, 
@@ -96,86 +96,75 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>, Dev Jain <dev.jain@arm.com>,
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-Move it out of the private mm/kasan/kasan.h to linux/kasan-enabled.h,
-enabling upcoming calls from mm/vmalloc.c and public headers.
+Extract a helper similar to should_skip_kasan_unpoison() for vmalloc.
 
-Note the need to mimic the static key definitions in hw_tags.c; a future
-change will also clean that up and unify the different paths.
+Note that __GFP_SKIP_KASAN is 0 when !IS_ENABLED(KASAN_HW_TAGS), such
+that the way skip_vmalloc_kasan is computed checks that HW_TAGS is
+not disabled twice (once in kasan_hw_tags_enabled(), second in the mask)
+which can be simplified to kasan_enabled() and the GFP flag check. This
+future-proofs the helper for a hypothetical decoupling of KASAN_HW_TAGS
+from __GFP_SKIP_KASAN.
+
+Furthermore, as "hw_tags_enabled() && !skip_vmalloc_kasan" i.e.
+
+  hw_tags_enabled() && !(hw_tags_enabled() && (gfp & __GFP_SKIP_KASAN))
+
+is equivalent to
+
+  hw_tags_enabled() && !(gfp & __GFP_SKIP_KASAN)
+
+which expands into
+
+  IS_ENABLED(HW_TAGS) && kasan_enabled() && !(gfp & __GFP_SKIP_KASAN)
+
+so simplify the expression with our new helper, since it is the inverse
+of those last two operands; no functional change.
 
 Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
 ---
- include/linux/kasan-enabled.h | 19 +++++++++++++++++++
- mm/kasan/kasan.h              | 13 -------------
- 2 files changed, 19 insertions(+), 13 deletions(-)
+ mm/vmalloc.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/include/linux/kasan-enabled.h b/include/linux/kasan-enabled.h
-index 9eca967d8526..4f9e76b37bfe 100644
---- a/include/linux/kasan-enabled.h
-+++ b/include/linux/kasan-enabled.h
-@@ -46,4 +46,23 @@ static inline bool kasan_hw_tags_enabled(void)
+diff --git a/mm/vmalloc.c b/mm/vmalloc.c
+index d4bac018571f..941787791d09 100644
+--- a/mm/vmalloc.c
++++ b/mm/vmalloc.c
+@@ -4196,6 +4196,14 @@ static gfp_t vmalloc_fix_flags(gfp_t flags)
+ 	return flags;
  }
- #endif /* CONFIG_KASAN_HW_TAGS */
 =20
-+#if defined(CONFIG_KASAN_HW_TAGS)
-+#if defined(CONFIG_KASAN_VMALLOC)
-+DECLARE_STATIC_KEY_TRUE(kasan_flag_vmalloc);
-+#else
-+DECLARE_STATIC_KEY_FALSE(kasan_flag_vmalloc);
-+#endif
-+
-+static __always_inline bool kasan_vmalloc_enabled(void)
++static inline bool should_skip_vmalloc_kasan(gfp_t flags)
 +{
-+	/* Static branch is never enabled with CONFIG_KASAN_VMALLOC disabled. */
-+	return static_branch_likely(&kasan_flag_vmalloc);
-+}
-+#else
-+static __always_inline bool kasan_vmalloc_enabled(void)
-+{
-+	return IS_ENABLED(CONFIG_KASAN_VMALLOC);
-+}
-+#endif
++	if (!kasan_enabled())
++		return true;
 +
- #endif /* LINUX_KASAN_ENABLED_H */
-diff --git a/mm/kasan/kasan.h b/mm/kasan/kasan.h
-index 43d608899544..c6ebe8d07de8 100644
---- a/mm/kasan/kasan.h
-+++ b/mm/kasan/kasan.h
-@@ -32,8 +32,6 @@ static inline bool kasan_stack_collection_enabled(void)
++	return flags & __GFP_SKIP_KASAN;
++}
++
+ /**
+  * __vmalloc_node_range - allocate virtually contiguous memory
+  * @size:		  allocation size
+@@ -4247,7 +4255,7 @@ void *__vmalloc_node_range_noprof(unsigned long size,=
+ unsigned long align,
+ 	kasan_vmalloc_flags_t kasan_flags =3D KASAN_VMALLOC_NONE;
+ 	unsigned long original_align =3D align;
+ 	unsigned int shift =3D PAGE_SHIFT;
+-	bool skip_vmalloc_kasan =3D kasan_hw_tags_enabled() && (gfp_mask & __GFP_=
+SKIP_KASAN);
++	bool skip_vmalloc_kasan =3D should_skip_vmalloc_kasan(gfp_mask);
 =20
- #include "../slab.h"
-=20
--DECLARE_STATIC_KEY_TRUE(kasan_flag_vmalloc);
--
- enum kasan_mode {
- 	KASAN_MODE_SYNC,
- 	KASAN_MODE_ASYNC,
-@@ -46,12 +44,6 @@ extern unsigned long kasan_page_alloc_sample;
- extern unsigned int kasan_page_alloc_sample_order;
- DECLARE_PER_CPU(long, kasan_page_alloc_skip);
-=20
--static inline bool kasan_vmalloc_enabled(void)
--{
--	/* Static branch is never enabled with CONFIG_KASAN_VMALLOC disabled. */
--	return static_branch_likely(&kasan_flag_vmalloc);
--}
--
- static inline bool kasan_async_fault_possible(void)
- {
- 	return kasan_mode =3D=3D KASAN_MODE_ASYNC || kasan_mode =3D=3D KASAN_MODE=
-_ASYMM;
-@@ -82,11 +74,6 @@ static inline bool kasan_sample_page_alloc(unsigned int =
-order)
-=20
- #else /* CONFIG_KASAN_HW_TAGS */
-=20
--static inline bool kasan_vmalloc_enabled(void)
--{
--	return IS_ENABLED(CONFIG_KASAN_VMALLOC);
--}
--
- static inline bool kasan_async_fault_possible(void)
- {
- 	return false;
+ 	if (WARN_ON_ONCE(!size))
+ 		return NULL;
+@@ -4299,7 +4307,7 @@ void *__vmalloc_node_range_noprof(unsigned long size,=
+ unsigned long align,
+ 	 * kasan_unpoison_vmalloc().
+ 	 */
+ 	if (pgprot_val(prot) =3D=3D pgprot_val(PAGE_KERNEL)) {
+-		if (kasan_hw_tags_enabled() && !skip_vmalloc_kasan) {
++		if (IS_ENABLED(CONFIG_KASAN_HW_TAGS) && !skip_vmalloc_kasan) {
+ 			/*
+ 			 * Modify protection bits to allow tagging.
+ 			 * This must be done before mapping.
 
 --=20
 2.56.1.987.g2ec0ab4260-goog
