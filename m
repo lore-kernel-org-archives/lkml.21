@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796972770;
-	b=jt6oNlqd3Ohl3c4ERDxJsSfSPwdCdlXsbOmgoeLnMBB6C3TP4fFaIHgCDYCK4CCmBSJS
-	 ywqZOQ6LDCNctkNXzLlm7nHLJb+EtwKf37agFeXxSuldrS8vUxy2WIHt34Gi6LkHZ77K+
-	 0PhqhTUSAvYOSBzRKpTZi5TeO2a+Dbp3tLFIZ30aO7is4VSRlex66SAqW5KgLVsFWV6m/
-	 aMgMwNZ9unr76hKfUhcTMBNfG3nSv9YI0CIUBRLd7dDPInRXtQvC2noVBNvnSN8ySQtbW
-	 pRBxU8WnzcP1K273cgQ/QovjAcUZDsFtPNY/eGJLqlvsp2Ns1EGR0LJLQ8J7EVlEraQ==
+	b=udvMpXopuWRHiSR5Z/cU3nlTpzaNG4yZRHkj/0f/MH3xmT8IYe9nlAJpsPzwzSlAYnPJ
+	 JaxSbJiLb9MCwNsb/+5MDyEbOfW66v2AhYDaHtzqYaSwplfiqLBetL3KGJbR0OmaQu/dG
+	 hTeKm7oyJyLdtCwK/8gFMtIrM6pFbuzSCFxka33Sd47VFrDfckN6Egb0FABhIeBBIUtuP
+	 n4RZ7VBs0C+Asf2qMAn+4ufUOQmcowNVYvBJbxoCxxDOMnjW0jRczcEgkh7T32AsvOeZ2
+	 V6vkh4qOzwX+g+GdRoAbYbaINKuhYUnmMi4EotEdWo/0KvPlIb6hxasooRVwEO2ZASw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796972770;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7aK6Ze0jmcWyct5wzC3X8/TIHjDjnQ0TgpxasEd9YF4=;
-	b=lS6jHWQWyCRLgRbvN8UXInv+KYjSbnsnnBQ8uelS/iOSJz61SQdj4KR8DwoWVmgXM+sh
-	 xXURnpPK3FT+QVcJEcAVzM1ZkZ7+2jIfj/DZaKccJfKxvRGFzDkE0KabJibh2i5tFA+Pv
-	 EkTHgn0Pi2vb2Jh4wWdhMxHJ3MU/3mN3AHJSx96ZBlNub+ZTGx5mjJv9ID7BMbMGXzejB
-	 qmzwg8q0mfGzFARSMLOdinlFsMBfCYadcRI7mA1RbGYiQuhKTy3dZkXuiM42Joqt8K+Ef
-	 e9p16Abik1B1h2P+yfQVYmP0DPjz/vMgS1jJgnLzIL61bJtJiNc557iM84NSVOdqEbg==
+	bh=VL6VqpeV/zy3vyMZPuHwml8MUqkYBzM05BCrVUylBDw=;
+	b=la/bRSZBRpZdd+VhGDrlsIi9sZqOCqC76q3stxkbpcMhXd50z4MBFaF0muymnTnAcxqE
+	 aTRax9skp1L/e3JHpGIWE4niQLSUHFAzgIyWJ2HOW6Bxb5Fvte91AOMklCMuhhoSwhY+U
+	 BPTIl0fexdLXvW/b9nb8OnWXGUj06GvPSpP9o5XZ7SpB269cQv4Axcswvy/oFxQ3LbuNo
+	 QrdWQr+uoTzyAhi4B4W77bmKs6XdvxEaOopu5jA28QVBr+OlIcQvcw+QF/zvrPjwbdywX
+	 awuFRaxNay9saiyNhYEVOhpQB1IIAaRosY8DY7xWAPEJzIsXqBikhqMaW/dlhuOvNkw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NuXO6NCc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sjo1LyIt;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25148606BB65;
-	Fri, 11 Dec 2026 07:06:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 510A160A261A;
+	Fri, 11 Dec 2026 07:06:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NuXO6NCc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sjo1LyIt
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972769;
-	b=k1BC6gQRIWRPcr2juCxgeTn769Po+5+Z4sw1rr61ZRzMpdnhRfROvAdrZSSfZnQGDSCt
-	 WdakrUB4AVKNhwikKkWs1t9epWvb2nVCtM9nQXI/qNOY/sSUwV8jrc46+sxedyFWtOb21
-	 /2oktQSoBJIdaVW7upnALf1ZBtaYsAWMivYWrezSyTJE+iAKiK18azA8sqn7FMaWsFSFi
-	 w2f/SmW3cqeJo+9TozJC6eAsbA4tn6yyHqRrer2FmtJBs2xJqjC6AW/ez7ZYnXtBmEKzy
-	 n1fjCVuakAxOR062NQ8Rlx/maZwFsMZgz8lDJlnKu7F7owwpofY5q9TsKRMogO5c6Dg==
+	t=1796972770;
+	b=NcWaqpi4/dIbN4KP2GaFwOpyL7iSwjDwwK7KWJlcr/EkVvpq25oeozwkAhi8kQCEVM+7
+	 SChGSlxcxfycU3bxhEmCPj8PzToBvbx/Wb1xfSbOcMATq1UUSunbTsDzx1XORBqWNUWdW
+	 9w4en8wn3nwKLb8P5Bo22eIvIm6iG/yy3VaAShGUUrAFdn+1wajTN4+imxvzx2+NQjMPk
+	 zeHCpC7ZkDTet6QmWbrXEvVd917DUZ9O8rh2IRtX4L51L2WFVT5nPJfHU4Kw8Jp4GHypg
+	 YXVH63z0jSclh5vgQd7D36fR0MlHV3cIVD1SnB1A5NYFoISGA8cG+xj7HCiZGnBONhQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972769;
+	c=relaxed/relaxed; t=1796972770;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7aK6Ze0jmcWyct5wzC3X8/TIHjDjnQ0TgpxasEd9YF4=;
-	b=YtwrOmfN3NNqgSmBMU4I1aK2DPSDbOgItA7We5cfvW7HaG/t2VcjLnYP29AhPg/sOb0M
-	 nEs+zPRfySpVg+MGlbO8df8gfTRyEdmuDPrFZ9P7Qu/JQuAT3ZBwAR45OSnBpNQvnYXuE
-	 oxh8zRChgC5u5gKQ2cyeWQbT5VHuvwH7mhCmwXod5IqepO1LQ5MhB1ZZxFGj8OxL+DKVG
-	 g2CXnUTj0m+Kmou0A/ZrZSRwZ+FDIUkgnRBO69URA3QbbhDFYls1LFW+HA7I8XtISb21D
-	 rFrE/ibTvV2jkBfUKE7F1/y7yFbYOqjsDuEUB0FEHFphVbFfejonGZ9PFbL/V9yNGPg==
+	bh=VL6VqpeV/zy3vyMZPuHwml8MUqkYBzM05BCrVUylBDw=;
+	b=1YLcH9+Hb5doLijJbktOfjgOAyVhxe6EcmV6pBOn6msDujaPNu23JZ/wl67PnrudnHw3
+	 PqPTD87Qa4AmuinZOCmL5TGatR16nS3SDn1iQdQBzzTaP098V+ODT8wK5muTceiTjiVhF
+	 OJLLMoLfQqaKt8qHNP0x3HNUJEOj7WPKXd0cb5Mn2FO1EFUKpA/CC4svNpiEfu3CIAg62
+	 bYRcaSvxC8NulyuvEvcck41YZjNTYRnAuk9ZYVMrwjIICaMFI7qhq1D+Pbyaas6V8MJhH
+	 DIfInhYwIPg1ZPqwKf7SH5wfERniQMKDFsDCysQESsQo/0C9tfQJvIbii57BseECzyA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2C2001F02EF3;
-	Fri, 11 Dec 2026 07:05:50 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 443781F0093B;
+	Fri, 11 Dec 2026 07:06:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972769;
-	bh=7aK6Ze0jmcWyct5wzC3X8/TIHjDjnQ0TgpxasEd9YF4=;
+	s=k20260515; t=1796972770;
+	bh=VL6VqpeV/zy3vyMZPuHwml8MUqkYBzM05BCrVUylBDw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=NuXO6NCcL36OHe2DtGC/i/xonQPJsJXx1WJqaioTqME28oNSOJW6TGhZ4eTi8MWBk
-	 KMMTOikP4V9k/Ch/cCe1yb5/kHnPSIidTFMBQtl5btsaCLfQCF6OgOgNIMFeeo0bBu
-	 uRJILfznjv5NLmdObbxgY+DLPB+UQptvmYN1c2FIkhmdSbnrcc4Rpi0QVgDU9T54cy
-	 1ISu0CU5FNFv5Ab4lGtcTzjuoQ5Mnssl43jxNX+JU4dxvClB2Hmgp/1o5bkzfHwglX
-	 DCZ/OG/WjUiJYiDvzITrmm3/x2w8pMn2l7EJJjtOvWjj68PO+wDGsPbYhGZycuN0U1
-	 VJDQg7mlpmpyw==
+	b=Sjo1LyIttpwn1f0FHMT1spglVTlLTq36vj5aw5PPRplpoL2L2JlPDALCPIqBW36ck
+	 kaGAFcS3tcpA7Z4hOt8R4WbRYn34s1Nn21d2IiSrQZdQ+kJREPliqHXwH4Xbx+siPf
+	 zy5Di3fuyx/+wVhzmXD++rUUx1SjBDy6uYmGk0xDMoWTvx+bnwkQKtlPKKaA6ymrnd
+	 KiawqkvX+v1s9EWzoLy8i8CWynNiy+UXnVadE+F2ygP9FFGXrjQVUVT/hOetckpJSm
+	 XUT/V91C1qDrAoMh/pSiILRQ+td6Gs1hoO2V25Ntyjr+zRZuH6Rp59vMLAa3W4SQqy
+	 OgVMWArmD41sw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 07A4D52657;
-	Fri, 11 Dec 2026 07:05:28 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 68B4B52693;
+	Fri, 11 Dec 2026 07:05:31 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:19 -0500
-Subject: [PATCH v7 33/65] cgroup/cpuset: keep spread page cache off private
+Date: Fri, 11 Dec 2026 02:05:35 -0500
+Subject: [PATCH v7 49/65] mm/vmscan: keep kswapd's MGLRU OOM kill on common
  nodes
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-33-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-49-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -145,11 +145,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=1904;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=1491;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=tdeehcUVPRzmvqyn1dOThtK5NdHHsMWJEQ7Kg1wEPBo=;
- b=bT2FQC5qXliZ1xaBLquaSp4JVfvpU7ciedkuYQeBNFnnFov9wQ2BmFe7cJsI3WaOI0w5kWvaA
- +8CNDzT4PabB3sTIfqPz7YPHwA1aYB+rpf1qe2Ofz2nBpWSUBjILTA+
+ bh=9b8o+dUo8zVRQemvojlJpCebCkfD6z5CJ/jvi0SUf7k=;
+ b=I1pbT0voxKEXCOsxCnha3bs+XZYBa46vlRDl/cLWWr3NFHywadcoLHunWErREedE2zvyxpGh8
+ Pc7m9OR1+NmA8aPDv6SE4Q+aN3/umFARwO4A9/TaNPBcV/d6fUQ8HEw
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -160,59 +160,41 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-With memory_spread_page set, cpuset_mem_spread_node() rotates the
-preferred node for page cache over the task's mems_allowed.
+Private nodes that permit reclaim are about to run kswapd.
 
-mems_allowed can include private nodes. A private preferred node will
-fall back to the nearest common node, which takes an extra share.
+With MGLRU and min_ttl_ms set, kswapd invokes the OOM killer when every
+generation on its node is younger than the TTL. Its oom_control names
+no zonelist, nodemask or memcg, so the kill is global and the victim
+need not hold any memory on the node.
 
-Rotate over the intersection of mems_allowed and N_MEMORY_COMMON, and
-seed the rotor at random from it. Taking the intersection once per call
-avoids a race condition where a cpuset membership changes concurrently.
-
-If no allowed node is common, return the local memory node and leave
-the rotor alone. This is usually a temporary condition resulting from
-hotunplug or cpuset membership updates.
+Exhaustion of a private pool fails its own allocations instead. Gate
+the OOM call on N_MEMORY_COMMON without changing aging, reclaim or
+memcg OOM handling.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- kernel/cgroup/cpuset.c | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ mm/vmscan.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-index fd4ed5395359..8be1a555d16b 100644
---- a/kernel/cgroup/cpuset.c
-+++ b/kernel/cgroup/cpuset.c
-@@ -4620,7 +4620,17 @@ void cpuset_nodes_allowed(struct cgroup *cgroup, nodemask_t *mask)
-  */
- static int cpuset_spread_node(int *rotor)
- {
--	return *rotor = next_node_in(*rotor, current->mems_allowed);
-+	nodemask_t common;
-+
-+	/* Spread page cache only over memory that ordinary allocations use. */
-+	if (!nodes_and(common, current->mems_allowed,
-+		       node_states[N_MEMORY_COMMON]))
-+		return numa_mem_id();
-+
-+	if (*rotor == NUMA_NO_NODE)
-+		return *rotor = node_random(&common);
-+
-+	return *rotor = next_node_in(*rotor, common);
- }
- 
- /**
-@@ -4628,10 +4638,6 @@ static int cpuset_spread_node(int *rotor)
-  */
- int cpuset_mem_spread_node(void)
- {
--	if (current->cpuset_mem_spread_rotor == NUMA_NO_NODE)
--		current->cpuset_mem_spread_rotor =
--			node_random(&current->mems_allowed);
--
- 	return cpuset_spread_node(&current->cpuset_mem_spread_rotor);
- }
- 
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 16e09b04e34f..86c9589fa08f 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -4578,8 +4578,13 @@ static void lru_gen_age_node(struct pglist_data *pgdat, struct scan_control *sc)
+ 	 * The main goal is to OOM kill if every generation from all memcgs is
+ 	 * younger than min_ttl. However, another possibility is all memcgs are
+ 	 * either too small or below min.
++	 *
++	 * The kill is global: the victim need not have any memory on this node.
++	 * A private node is a fixed pool whose exhaustion fails its own
++	 * allocations instead, so only a common node may OOM kill here.
+ 	 */
+-	if (!reclaimable && mutex_trylock(&oom_lock)) {
++	if (!reclaimable && node_state(pgdat->node_id, N_MEMORY_COMMON) &&
++	    mutex_trylock(&oom_lock)) {
+ 		struct oom_control oc = {
+ 			.gfp_mask = sc->gfp_mask,
+ 		};
 
 -- 
 2.56.1
