@@ -1,44 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.79.60.121
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796971614;
-	b=gDvEJeyVUlMkAwU0yc5WRIfctlUfCdLBMu1D/6/FD2zmE+d01nHcPA7v8WkL9YY5ZxiV
-	 /WyAf3Km75WuMZ7kDc9kFC9+ydkE4alckgvRSNPXglrvfcm8bq4A/2ohwqXfPQ8Zact5m
-	 XnJ+06/WCAifVAvzOUKdCYFUHXY/9Fh3BNdssxtF/kPh9elR7duKtco4/PzalLvEoa880
-	 TBfGZKgrSF7lX33lA4BMvNx0H+zlOwaPlp4KNO4ptCVs1kMwkBjQCmjKjjWnWyvsD+DNF
-	 Fiq3RbiNvf+h/XjpON/vz2VB8E+55ZP8LZhK+idaeYjhWdyk6gdAs/VvDnV4dKj4Sdw==
+	t=1796971636;
+	b=MvDJ9j+wSCUk56aMHZVBkk3TrJ8i8O6TgPfAogjk5sDmnF799qAIUYhVuLf4PDnD11dR
+	 jqXMHPqfWGJ+5QkaKdrcxXsGEelr0C4Tx4gcWIwPPKPdwzeQ/dpnMltNY+SGCQTK0rLOu
+	 SVgmJIiDov4ntB2QZdA201u42J/H3SYfy44y/T23bMhAYsnn0e0U5qm02yRTY48cvy6yv
+	 MSbvTqqTQ37QApw0GmQDiofkjApEWoUZ6VODYFkdSXOwxoKJtaR1rbzP1mnMl+DVbCJNI
+	 frVm6DW27bjMu/AS1eQuFwZkXjmHZW2OprrtrOSEnKNsUpDQ4Y1IEW2nyf+Z3A7y8cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796971614;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=M+PvIl8fjvpq3MsWjT48t/juxGtdmQJVnfLjgA5ulYQ=;
-	b=S0/zOu2YB35vADRCLCV/U4qarzGByzSCoZczGRbJed/TWUVIBI6RWb6gFAqW3oNpqCVS
-	 QRa2qlAbgxKQOd12vbhnCOFGdKd6RRyMxL9dnKFf4JUpxgRnUlpCQJz9dAIBd9XaN8m+2
-	 ZhQ0d3Wp1zSKfWrjblRPp6Xz2I3MDoFmf8w+nZTGOgXSop67CO9i/S23L4ICVqRonzRF5
-	 lmjhTvXdnfu1UV8z5B71KzDZrAZdSG1tPn+2MPgWr9q2fM4pVMmebL3uSyQXdQxc90cNL
-	 6VKE2Acc4i5+6bQ83SFKRotUnMRhJdCcIAcaTRPplg1k7C7KBbpY6cG1hUtk2UEThNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796971636;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=Qvy/R5w8zmddfRdjO4OGKUCixFH7Gfa7BU3bZuLdDYg=;
+	b=4wn1wbsP5XGEdJ8cOF7vcwT/DVpfT3935Z4VdS5AhtPgMZywATWCFt7AvPVMdvtrIs09
+	 gqlL6PGEDW2vQveLGYuvDZmlYKdQkVqvrSkfPf/XTM1VeZWOZnJGS1QUhdtpjWdsYFnRo
+	 CB/9YGNnRO9gSsWWtkkDZjVHZAihrBL/F8kRzmpOB/BbLREBjChm6N5i3AIksoA406fJr
+	 4ZewhRZwPwK0b2TGhqgcHx69bTPfDQNfNE9FHMRfqjXyMG4AISTAXZxkAGb5aKMMAOpyr
+	 9xyKG4uHibs4bTZGV0Hi8SBcUtopQEJg1oOtGYIoYnrp1oLb03zArS/6+pHByE7CqnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=d8ahapVu;
-	arc=none smtp.remote-ip=210.79.60.121
-Received: from mail-m60121.netease.com (mail-m60121.netease.com [210.79.60.121])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=RsoGH29H;
+	arc=none smtp.remote-ip=209.85.128.177
+Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76A1D606A31A;
-	Fri, 11 Dec 2026 06:46:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76A1D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E86C606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:47:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E86C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=d8ahapVu
-Received: from [172.16.12.48] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 708f8750d;
-	Fri, 11 Dec 2026 14:46:41 +0800 (GMT+08:00)
-Message-ID: <7c930aa5-6111-4f04-98d9-1a0de8e2bb8e@rock-chips.com>
-Date: Fri, 11 Dec 2026 14:46:40 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=RsoGH29H
+Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b0ca1ebc8bso2986517b3.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:47:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796971635; x=1797576435; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Qvy/R5w8zmddfRdjO4OGKUCixFH7Gfa7BU3bZuLdDYg=;
+        b=RsoGH29HAhZZCIO5vcYYlSAFbUAiiYvsB78h4tSbXLVdUof6IlPC6FHKkNW7pplNRE
+         ZQU7kPoFYInxoK7w7MPIRQBnM63Yw+dXIiK5nDTIs79giRWWP3z6RrEwltFHmUDmN9I+
+         U5GOUDcdHdAbbP0OS5kGx84VyZ/g8aP/lTC5E=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796971635; x=1797576435;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Qvy/R5w8zmddfRdjO4OGKUCixFH7Gfa7BU3bZuLdDYg=;
+        b=GIKrCMaKTibIcJfwxTADzSk79gd5MbGUz2JIkVzAIpFE0pwrdiyKQD47QCPPaLrEnq
+         Ve02WoqdAkIQFTf7RvRpuviF1f4qef7itn0fKj7IYssi3wI8Tv5ppPNpZ9fkJllW6aco
+         bOkf9Eg1bJJsnGGpUPWQ7oi1Q66Lz5MABGuTH5yDz4u00NJ08O2R+61m3xUbI/NON3sn
+         R8Eg/cc6tXlOaqqzpWk4J8z3OqNLH3vkeyD73gKPKtdvYMRNaymQUEJFiIdBUfOFp9cd
+         Zv3qVdzK+X3B/VV40ti/omXwtc+5pVzQxEhk503RW6XfS88UHbismsUTf1j42pYyKhEm
+         0zyQ==
+X-Forwarded-Encrypted: i=1; AL+hErHFyfu02jg5oGybSVBXPCtnudOfmeWYCB7n8yMIPf/JMbCzwP8oxJvAd8Q3MyqIPzMJZmIJ0w0fCkEq0YU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/9809J7NJHUJmmzL+NwNYLaoB2+kq3VMZUS34eUa08Zl7Marj2
+	mV/9SHpqOIc+JsBis+YKs8ewNzD1luHDJeTIHiiVMY1H6AyuHp3Jw3dn7OJQOej7rx8=
+X-Gm-Gg: AZFdTZfcxGQBKxD3lxRM9BmGrqSHAFIXVuK+dN6ElxeMK7JCT/2qtshfDGNz+Rz/Zsp
+	FhACUWTenhnC/eZjg8e9gcPbklj3W8sLRcKAUINUXF6HlURlN9BwbRCyiCJRvocI5k29MU8cgk/
+	+ksGVZsymqzjqLUVyJlqNIeZhwVPcZ3zj5AI/wOeWj/eVm0zKIp2T+8R0Hdxdt2DwDzuODdBJQb
+	86sJdiJPiZgzAlxOej+GEsfxg0KDr4OrLh9TViXNHbENFUsQDWykVHN2/SUCo5SZvjAYoUcLsMv
+	Hcp7AVjJHrxB9lMgzUOHmdb6Kw11RSuglR0aJT2AkxzpBxesxkzo7GaaA8Xap94FqyAmoWgZ+E5
+	AKQRqsSmqZAMO/ETHWNxOSiV5tqbOkCztE/5h50oPiuKaPBPchzIWsdY+GIitzyRF90VGAWzJRA
+	xiS+6F70QlBuoJSs/rbbs3MWRF2QCc+d8k5A6E+Lo3Zx6AgYf93fnAqXi5bPSgmw8dNGMaJvIiN
+	7jxBdJ+8cuAWHeL35nEXoPcZ14mzoltNQwNB//RGm8bbuuZ0HqvhSSRX04/KRNqrBAR6q7ZClyb
+	d+++RxbsBgcs/qYaRgpbWr/VYhiV6Bl2k3PPt8r6FmuBBSnMSNSo3zttHtqBqk2sjSRUpupsC49
+	1Wjl/zaAKIATuvMikOTmnad7gCg1wkxuE3WKWiLQMPDd+leQmjehpjBvLIwaQccM2k28t90VzwY
+	j96ZCvjeBlPb7c9n7/9cXje+WAwiZWihNBcGc8D65oZAGbfH+xyxe2Ozxy9YH308FLO3YDJZpbe
+	QRw7X3qFR42vI5pcOCr
+X-Received: by 2002:a05:690c:dc8:b0:8b3:527b:d18f with SMTP id 00721157ae682-8b75ea81a88mr10012207b3.11.1796971635287;
+        Thu, 10 Dec 2026 22:47:15 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ea5ff50sm6834687b3.4.2026.12.10.22.47.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 22:47:13 -0800 (PST)
+Date: Fri, 11 Dec 2026 01:47:10 -0500
+Message-ID: <d4e9284c8f2d445090054650cd1639ccf144c2f2.1796971445.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH] x86/sgx: use the page walk API in
+ sgx_encl_test_and_clear_young()
+To: Jarkko Sakkinen <jarkko@kernel.org>,
+    Thomas Gleixner <tglx@kernel.org>,
+    Ingo Molnar <mingo@redhat.com>,
+    Borislav Petkov <bp@alien8.de>,
+    x86@kernel.org
+Cc: Dave Hansen <dave.hansen@linux.intel.com>,
+    "H. Peter Anvin" <hpa@zytor.com>,
+    linux-sgx@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    "David Hildenbrand (Arm)" <david@kernel.org>,
+    "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+    linux-mm@kvack.org,
+    kernel-team@meta.com
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,841 +105,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@rock-chips.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
- heiko@sntech.de, devicetree@vger.kernel.org
-Subject: Re: [PATCH 3/3] arm64: dts: rockchip: Add NLnet XiGuaPi V3
-To: Aethersailor <me@asailor.org>
-References: <010001a2635f1257-8c41961d-106e-416b-ad92-44090471db29-000000@email.amazonses.com>
- <010001a263620b77-bb6e7bcc-15ba-496f-b889-c97929f6725f-000000@email.amazonses.com>
-From: Shawn Lin <shawn.lin@rock-chips.com>
-In-Reply-To: <010001a263620b77-bb6e7bcc-15ba-496f-b889-c97929f6725f-000000@email.amazonses.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa263da9e4203a4kunm177d029820a556
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQxkfVkJCSkgdGUoZSRhOTlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQkxVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=d8ahapVu3TNhb7o9FyAgBy8DmVsEUJc6iAhX/83yTFtPVGBTcu3zA//Y434rAvJNFO5PRa5dBAasRyl2CBg0HlMCsfu3yVieUijVK+BbTgeu6SdUVPhcrKkM82MIkjL4oo6eEdWfB+Uw/Ehgq0qkdtHCPD/72Aj2h1lTw8PyRDE=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=M+PvIl8fjvpq3MsWjT48t/juxGtdmQJVnfLjgA5ulYQ=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
+sgx_encl_test_and_clear_young() uses apply_to_page_range() to find the
+PTE for one enclave page and tests and clears the Accessed bit from it.
 
+This is pretty wasteful given an enclave page which has been added but
+not yet accessed through that mm may not have that yet, so
+sgx_reclaimer_age() ends up allocating page tables just to find out that
+the page is not young.
 
-在 2026/12/11 星期五 12:34, Aethersailor 写道:
-> From: KCrO <2209352301@qq.com>
-> 
-> Describe the RK3568-based XiGuaPi V3 carrier with onboard eMMC, a
-> microSD slot, two RTL8211F Gigabit Ethernet PHYs, HDMI, USB, a PWM
-> fan and PCIe expansion slots.
-> 
-> Use the common RK3568 device tree. Keep the eMMC and microSD aliases
-> stable and use the SoC's CPU cooling map alongside the board's four
-> fan cooling maps.
-> 
-> GPIO0_D4 controls the PCIe reference-clock, Wi-Fi and WWAN supplies.
-> Model their shared enable and the separate supply inputs as shown
-> in the V3 carrier schematic.
-> 
-> Link: https://github.com/immortalwrt/immortalwrt/commit/edf9154f6d2436da3af2d66606044c3ed8401639
-> Signed-off-by: KCrO <2209352301@qq.com>
-> Signed-off-by: Tianling Shen <cnsztl@immortalwrt.org>
-> Signed-off-by: Aethersailor <me@asailor.org>
-> ---
-> diff --git a/arch/arm64/boot/dts/rockchip/Makefile b/arch/arm64/boot/dts/rockchip/Makefile
-> index 442d322..2378ec7 100644
-> --- a/arch/arm64/boot/dts/rockchip/Makefile
-> +++ b/arch/arm64/boot/dts/rockchip/Makefile
-> @@ -171,6 +171,7 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3568-rock-3b.dtb
->   dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3568-wolfvision-pf5.dtb
->   dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3568-wolfvision-pf5-display-vz.dtbo
->   dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3568-wolfvision-pf5-io-expander.dtbo
-> +dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3568-xiguapi-v3.dtb
->   dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3576-100ask-dshanpi-a1.dtb
->   dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3576-anbernic-rg-vita-pro.dtb
->   dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3576-armsom-cm5-io.dtb
-> diff --git a/arch/arm64/boot/dts/rockchip/rk3568-xiguapi-v3.dts b/arch/arm64/boot/dts/rockchip/rk3568-xiguapi-v3.dts
-> new file mode 100644
-> index 0000000..fbdaace
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/rockchip/rk3568-xiguapi-v3.dts
-> @@ -0,0 +1,753 @@
-> +// SPDX-License-Identifier: (GPL-2.0-or-later OR MIT)
-> +// Copyright (c) 2021 Rockchip Electronics Co., Ltd.
-> +// Copyright (c) 2022 AmadeusGhost <amadeus@jmu.edu.cn>
-> +
-> +/dts-v1/;
-> +#include <dt-bindings/gpio/gpio.h>
-> +#include <dt-bindings/input/input.h>
-> +#include <dt-bindings/interrupt-controller/irq.h>
-> +#include <dt-bindings/leds/common.h>
-> +#include <dt-bindings/pinctrl/rockchip.h>
-> +#include <dt-bindings/soc/rockchip,vop2.h>
-> +#include "rk3568.dtsi"
-> +
-> +/ {
-> +	model = "NLnet XiGuaPi V3";
-> +	compatible = "nlnet,xiguapi-v3", "rockchip,rk3568";
-> +
-> +	aliases {
-> +		ethernet0 = &gmac0;
-> +		ethernet1 = &gmac1;
-> +		mmc0 = &sdhci;
-> +		mmc1 = &sdmmc0;
-> +	};
-> +
-> +	chosen {
-> +		stdout-path = "serial2:1500000n8";
-> +	};
-> +
-> +	adc-keys {
-> +		compatible = "adc-keys";
-> +		io-channels = <&saradc 0>;
-> +		io-channel-names = "buttons";
-> +		keyup-threshold-microvolt = <1750000>;
-> +
-> +		button-reset {
-> +			label = "reset";
-> +			linux,code = <KEY_RESTART>;
-> +			press-threshold-microvolt = <0>;
-> +		};
-> +	};
-> +
-> +	hdmi-con {
-> +		compatible = "hdmi-connector";
-> +		type = "a";
-> +
-> +		port {
-> +			hdmi_con_in: endpoint {
-> +				remote-endpoint = <&hdmi_out_con>;
-> +			};
-> +		};
-> +	};
-> +
-> +	leds {
-> +		compatible = "gpio-leds";
-> +		pinctrl-0 = <&sys_led_pin &net_led_pin>;
-> +		pinctrl-names = "default";
-> +
-> +		net-led {
-> +			color = <LED_COLOR_ID_BLUE>;
-> +			function = LED_FUNCTION_WAN;
-> +			gpios = <&gpio3 RK_PA4 GPIO_ACTIVE_HIGH>;
-> +		};
-> +
-> +		sys-led {
-> +			color = <LED_COLOR_ID_BLUE>;
-> +			function = LED_FUNCTION_STATUS;
-> +			gpios = <&gpio0 RK_PA0 GPIO_ACTIVE_HIGH>;
-> +		};
-> +	};
-> +
-> +	fan: pwm-fan {
-> +		compatible = "pwm-fan";
-> +		#cooling-cells = <2>;
-> +		cooling-levels = <30 75 135 195 255>;
-> +		pwms = <&pwm7 0 40000 0>;
-> +	};
-> +
-> +	rfkill-modem {
-> +		compatible = "rfkill-gpio";
-> +		label = "M.2 USB Modem";
-> +		radio-type = "wwan";
-> +		shutdown-gpios = <&gpio2 RK_PD7 GPIO_ACTIVE_LOW>;
-> +	};
-> +
-> +	vcc0v6_ddr: regulator-vcc0v6-ddr {
-> +		compatible = "regulator-fixed";
-> +		regulator-name = "vcc0v6_ddr";
-> +		regulator-always-on;
-> +		regulator-boot-on;
-> +		regulator-min-microvolt = <600000>;
-> +		regulator-max-microvolt = <600000>;
-> +		vin-supply = <&vcc_sysin_b>;
-> +	};
-> +
-> +	vcc_3v3: regulator-vcc-3v3 {
-> +		compatible = "regulator-fixed";
-> +		regulator-name = "vcc_3v3";
-> +		regulator-always-on;
-> +		regulator-boot-on;
-> +		regulator-min-microvolt = <3300000>;
-> +		regulator-max-microvolt = <3300000>;
-> +	};
-> +
-> +	/* The PCIe clock, Wi-Fi and WWAN rails share GPIO0_D4. */
-> +	vcc3v3_pi6c: regulator-vcc3v3-pi6c {
-> +		compatible = "regulator-fixed";
-> +		enable-active-high;
-> +		gpios = <&gpio0 RK_PD4 GPIO_ACTIVE_HIGH>;
-> +		pinctrl-names = "default";
-> +		pinctrl-0 = <&pcie_en>;
-> +		regulator-name = "vcc3v3_pi6c";
-> +		regulator-min-microvolt = <3300000>;
-> +		regulator-max-microvolt = <3300000>;
-> +		vin-supply = <&vcc5v>;
-> +	};
-> +
-> +	vcc3v3_sd: regulator-vcc3v3-sd {
-> +		compatible = "regulator-fixed";
-> +		gpio = <&gpio0 RK_PA5 GPIO_ACTIVE_LOW>;
-> +		regulator-name = "vcc3v3_sd";
-> +		regulator-always-on;
-> +		regulator-min-microvolt = <3300000>;
-> +		regulator-max-microvolt = <3300000>;
-> +		vin-supply = <&vcc_3v3>;
-> +	};
-> +
-> +	vcc_3v3_wifi: regulator-vcc-3v3-wifi {
-> +		compatible = "regulator-fixed";
-> +		gpios = <&gpio0 RK_PD4 GPIO_ACTIVE_HIGH>;
-> +		enable-active-high;
-> +		regulator-name = "vcc_3v3_wifi";
-> +		regulator-always-on;
-> +		regulator-boot-on;
-> +		regulator-min-microvolt = <3300000>;
-> +		regulator-max-microvolt = <3300000>;
-> +		vin-supply = <&vcc_3v3>;
-> +	};
-> +
-> +	/* U5 switches BAT+ to the M.2 WWAN slot. */
-> +	vcc_4v0_5g: regulator-vcc-4v0-5g {
-> +		compatible = "regulator-fixed";
-> +		gpios = <&gpio0 RK_PD4 GPIO_ACTIVE_HIGH>;
-> +		enable-active-high;
-> +		regulator-name = "vcc_4v0_5g";
-> +		regulator-always-on;
-> +		regulator-boot-on;
-> +		regulator-min-microvolt = <4000000>;
-> +		regulator-max-microvolt = <4000000>;
-> +	};
-> +
-> +	vcc5v: regulator-vcc5v {
-> +		compatible = "regulator-fixed";
-> +		regulator-name = "vcc5v";
-> +		regulator-always-on;
-> +		regulator-boot-on;
-> +		regulator-min-microvolt = <5000000>;
-> +		regulator-max-microvolt = <5000000>;
-> +	};
-> +
-> +	vcc5v0_usb_otg0: regulator-vcc5v0-usb-otg0 {
-> +		compatible = "regulator-fixed";
-> +		enable-active-high;
-> +		gpio = <&gpio0 RK_PA6 GPIO_ACTIVE_HIGH>;
-> +		pinctrl-names = "default";
-> +		pinctrl-0 = <&vcc5v0_usb_otg_en>;
-> +		regulator-name = "vcc5v0_usb_otg0";
-> +		regulator-min-microvolt = <5000000>;
-> +		regulator-max-microvolt = <5000000>;
-> +		vin-supply = <&vcc5v>;
-> +	};
-> +
-> +	/* sourced from vcc5v and bat+ via rk817 sw5 */
-> +	vcc_sysin_b: regulator-vcc-sysin-b {
-> +		compatible = "regulator-fixed";
-> +		regulator-name = "vcc_sysin_b";
-> +		regulator-always-on;
-> +		regulator-boot-on;
-> +		regulator-min-microvolt = <4000000>;
-> +		regulator-max-microvolt = <4000000>;
-> +	};
-> +};
-> +
-> +&combphy0 {
-> +	status = "okay";
-> +};
-> +
-> +&combphy1 {
-> +	status = "okay";
-> +};
-> +
-> +&combphy2 {
-> +	status = "okay";
-> +};
-> +
-> +&cpu0 {
-> +	cpu-supply = <&vdd_cpu>;
-> +};
-> +
-> +&cpu1 {
-> +	cpu-supply = <&vdd_cpu>;
-> +};
-> +
-> +&cpu2 {
-> +	cpu-supply = <&vdd_cpu>;
-> +};
-> +
-> +&cpu3 {
-> +	cpu-supply = <&vdd_cpu>;
-> +};
-> +
-> +&cpu_thermal {
-> +	trips {
-> +		cpu_low: cpu-low {
-> +			temperature = <40000>;
-> +			hysteresis = <5000>;
-> +			type = "active";
-> +		};
-> +		cpu_warm: cpu-warm {
-> +			temperature = <50000>;
-> +			hysteresis = <5000>;
-> +			type = "active";
-> +		};
-> +		cpu_hot: cpu-hot {
-> +			temperature = <60000>;
-> +			hysteresis = <3000>;
-> +			type = "active";
-> +		};
-> +		cpu_hall: cpu-hall {
-> +			temperature = <70000>;
-> +			hysteresis = <2000>;
-> +			type = "active";
-> +		};
-> +	};
-> +
-> +	cooling-maps {
-> +		map1 {
-> +			trip = <&cpu_low>;
-> +			cooling-device = <&fan 0 1>;
-> +		};
-> +		map2 {
-> +			trip = <&cpu_warm>;
-> +			cooling-device = <&fan 1 2>;
-> +		};
-> +		map3 {
-> +			trip = <&cpu_hot>;
-> +			cooling-device = <&fan 2 3>;
-> +		};
-> +		map4 {
-> +			trip = <&cpu_hall>;
-> +			cooling-device = <&fan 3 4>;
-> +		};
-> +	};
-> +};
-> +
-> +&gmac0 {
-> +	assigned-clocks = <&cru SCLK_GMAC0_RX_TX>, <&cru SCLK_GMAC0>;
-> +	assigned-clock-parents = <&cru SCLK_GMAC0_RGMII_SPEED>;
-> +	assigned-clock-rates = <0>, <125000000>;
-> +	clock_in_out = "output";
-> +	phy-handle = <&rgmii_phy0>;
-> +	phy-mode = "rgmii-id";
-> +	pinctrl-names = "default";
-> +	pinctrl-0 = <&gmac0_miim
-> +		     &gmac0_tx_bus2
-> +		     &gmac0_rx_bus2
-> +		     &gmac0_rgmii_clk
-> +		     &gmac0_rgmii_bus>;
-> +	status = "okay";
-> +};
-> +
-> +&gmac1 {
-> +	assigned-clocks = <&cru SCLK_GMAC1_RX_TX>, <&cru SCLK_GMAC1>;
-> +	assigned-clock-parents = <&cru SCLK_GMAC1_RGMII_SPEED>;
-> +	assigned-clock-rates = <0>, <125000000>;
-> +	clock_in_out = "output";
-> +	phy-handle = <&rgmii_phy1>;
-> +	phy-mode = "rgmii-id";
-> +	pinctrl-names = "default";
-> +	pinctrl-0 = <&gmac1m1_miim
-> +		     &gmac1m1_tx_bus2
-> +		     &gmac1m1_rx_bus2
-> +		     &gmac1m1_rgmii_clk
-> +		     &gmac1m1_rgmii_bus>;
-> +	status = "okay";
-> +};
-> +
-> +&gpu {
-> +	mali-supply = <&vdd_gpu>;
-> +	status = "okay";
-> +};
-> +
-> +&hdmi {
-> +	avdd-0v9-supply = <&vdda0v9_image>;
-> +	avdd-1v8-supply = <&vcca1v8_image>;
-> +	status = "okay";
-> +};
-> +
-> +&hdmi_in {
-> +	hdmi_in_vp0: endpoint {
-> +		remote-endpoint = <&vp0_out_hdmi>;
-> +	};
-> +};
-> +
-> +&hdmi_out {
-> +	hdmi_out_con: endpoint {
-> +		remote-endpoint = <&hdmi_con_in>;
-> +	};
-> +};
-> +
-> +&hdmi_sound {
-> +	status = "okay";
-> +};
-> +
-> +&i2c0 {
-> +	status = "okay";
-> +
-> +	vdd_cpu: regulator@1c {
-> +		compatible = "tcs,tcs4525";
-> +		reg = <0x1c>;
-> +		fcs,suspend-voltage-selector = <1>;
-> +		regulator-name = "vdd_cpu";
-> +		regulator-always-on;
-> +		regulator-boot-on;
-> +		regulator-min-microvolt = <800000>;
-> +		regulator-max-microvolt = <1150000>;
-> +		regulator-ramp-delay = <2300>;
-> +		vin-supply = <&vcc_sysin_b>;
-> +
-> +		regulator-state-mem {
-> +			regulator-off-in-suspend;
-> +		};
-> +	};
-> +
-> +	rk817: pmic@20 {
-> +		compatible = "rockchip,rk817";
-> +		reg = <0x20>;
-> +		interrupt-parent = <&gpio0>;
-> +		interrupts = <RK_PA3 IRQ_TYPE_LEVEL_LOW>;
-> +		pinctrl-names = "default";
-> +		pinctrl-0 = <&pmic_int>;
-> +		system-power-controller;
-> +		wakeup-source;
-> +		#clock-cells = <1>;
-> +
-> +		vcc1-supply = <&vcc_sysin_b>;
-> +		vcc2-supply = <&vcc_sysin_b>;
-> +		vcc3-supply = <&vcc_sysin_b>;
-> +		vcc4-supply = <&vcc_sysin_b>;
-> +		vcc5-supply = <&vcc_sysin_b>;
-> +		vcc6-supply = <&vcc_sysin_b>;
-> +		vcc7-supply = <&vcc_sysin_b>;
-> +		vcc8-supply = <&vcc_sysin_b>;
-> +		vcc9-supply = <&dcdc_boost>;
-> +
-> +		regulators {
-> +			vdd_logic: DCDC_REG1 {
-> +				regulator-always-on;
-> +				regulator-boot-on;
-> +				regulator-initial-mode = <0x2>;
-> +				regulator-min-microvolt = <500000>;
-> +				regulator-max-microvolt = <1350000>;
-> +				regulator-name = "vdd_logic";
-> +				regulator-ramp-delay = <6001>;
-> +
-> +				regulator-state-mem {
-> +					regulator-off-in-suspend;
-> +				};
-> +			};
-> +
-> +			vdd_gpu: DCDC_REG2 {
-> +				regulator-always-on;
-> +				regulator-initial-mode = <0x2>;
-> +				regulator-min-microvolt = <500000>;
-> +				regulator-max-microvolt = <1350000>;
-> +				regulator-name = "vdd_gpu";
-> +				regulator-ramp-delay = <6001>;
-> +
-> +				regulator-state-mem {
-> +					regulator-off-in-suspend;
-> +				};
-> +			};
-> +
-> +			vcc_ddr: DCDC_REG3 {
-> +				regulator-always-on;
-> +				regulator-boot-on;
-> +				regulator-initial-mode = <0x2>;
-> +				regulator-name = "vcc_ddr";
-> +
-> +				regulator-state-mem {
-> +					regulator-on-in-suspend;
-> +				};
-> +			};
-> +
-> +			vcc3v3_sys: DCDC_REG4 {
-> +				regulator-always-on;
-> +				regulator-boot-on;
-> +				regulator-min-microvolt = <3300000>;
-> +				regulator-max-microvolt = <3300000>;
-> +				regulator-initial-mode = <0x2>;
-> +				regulator-name = "vcc3v3_sys";
-> +
-> +				regulator-state-mem {
-> +					regulator-off-in-suspend;
-> +				};
-> +			};
-> +
-> +			vcca1v8_pmu: LDO_REG1 {
-> +				regulator-always-on;
-> +				regulator-boot-on;
-> +				regulator-min-microvolt = <1800000>;
-> +				regulator-max-microvolt = <1800000>;
-> +				regulator-name = "vcca1v8_pmu";
-> +
-> +				regulator-state-mem {
-> +					regulator-on-in-suspend;
-> +				};
-> +			};
-> +
-> +			vdda_0v9: LDO_REG2 {
-> +				regulator-always-on;
-> +				regulator-boot-on;
-> +				regulator-min-microvolt = <900000>;
-> +				regulator-max-microvolt = <900000>;
-> +				regulator-name = "vdda_0v9";
-> +
-> +				regulator-state-mem {
-> +					regulator-off-in-suspend;
-> +				};
-> +			};
-> +
-> +			vdda0v9_pmu: LDO_REG3 {
-> +				regulator-always-on;
-> +				regulator-boot-on;
-> +				regulator-min-microvolt = <900000>;
-> +				regulator-max-microvolt = <900000>;
-> +				regulator-name = "vdda0v9_pmu";
-> +
-> +				regulator-state-mem {
-> +					regulator-on-in-suspend;
-> +				};
-> +			};
-> +
-> +			vccio_acodec: LDO_REG4 {
-> +				regulator-always-on;
-> +				regulator-min-microvolt = <3300000>;
-> +				regulator-max-microvolt = <3300000>;
-> +				regulator-name = "vccio_acodec";
-> +
-> +				regulator-state-mem {
-> +					regulator-off-in-suspend;
-> +				};
-> +			};
-> +
-> +			vccio_sd: LDO_REG5 {
-> +				regulator-min-microvolt = <1800000>;
-> +				regulator-max-microvolt = <3300000>;
-> +				regulator-name = "vccio_sd";
-> +
-> +				regulator-state-mem {
-> +					regulator-off-in-suspend;
-> +				};
-> +			};
-> +
-> +			vcc3v3_pmu: LDO_REG6 {
-> +				regulator-always-on;
-> +				regulator-boot-on;
-> +				regulator-min-microvolt = <3300000>;
-> +				regulator-max-microvolt = <3300000>;
-> +				regulator-name = "vcc3v3_pmu";
-> +
-> +				regulator-state-mem {
-> +					regulator-on-in-suspend;
-> +				};
-> +			};
-> +
-> +			vcca_1v8: LDO_REG7 {
-> +				regulator-always-on;
-> +				regulator-boot-on;
-> +				regulator-min-microvolt = <1800000>;
-> +				regulator-max-microvolt = <1800000>;
-> +				regulator-name = "vcca_1v8";
-> +
-> +				regulator-state-mem {
-> +					regulator-off-in-suspend;
-> +				};
-> +			};
-> +
-> +			vdda0v9_image: LDO_REG8 {
-> +				regulator-always-on;
-> +				regulator-boot-on;
-> +				regulator-min-microvolt = <900000>;
-> +				regulator-max-microvolt = <900000>;
-> +				regulator-name = "vdda0v9_image";
-> +
-> +				regulator-state-mem {
-> +					regulator-off-in-suspend;
-> +				};
-> +			};
-> +
-> +			vcca1v8_image: LDO_REG9 {
-> +				regulator-always-on;
-> +				regulator-boot-on;
-> +				regulator-min-microvolt = <1800000>;
-> +				regulator-max-microvolt = <1800000>;
-> +				regulator-name = "vcca1v8_image";
-> +
-> +				regulator-state-mem {
-> +					regulator-off-in-suspend;
-> +				};
-> +			};
-> +
-> +			dcdc_boost: BOOST {
-> +				regulator-always-on;
-> +				regulator-boot-on;
-> +				regulator-min-microvolt = <4700000>;
-> +				regulator-max-microvolt = <5400000>;
-> +				regulator-name = "dcdc_boost";
-> +
-> +				regulator-state-mem {
-> +					regulator-off-in-suspend;
-> +				};
-> +			};
-> +
-> +			otg_switch: OTG_SWITCH {
-> +				regulator-name = "otg_switch";
-> +
-> +				regulator-state-mem {
-> +					regulator-off-in-suspend;
-> +				};
-> +			};
-> +		};
-> +	};
-> +};
-> +
-> +&i2c5 {
-> +	status = "okay";
-> +};
-> +
-> +&mdio0 {
-> +	rgmii_phy0: ethernet-phy@1 {
-> +		compatible = "ethernet-phy-ieee802.3-c22";
-> +		reg = <0x1>;
-> +		pinctrl-names = "default";
-> +		pinctrl-0 = <&eth_phy0_reset_pin>;
-> +		reset-assert-us = <20000>;
-> +		reset-deassert-us = <100000>;
-> +		reset-gpios = <&gpio3 RK_PB7 GPIO_ACTIVE_LOW>;
-> +	};
-> +};
-> +
-> +&mdio1 {
-> +	rgmii_phy1: ethernet-phy@1 {
-> +		compatible = "ethernet-phy-ieee802.3-c22";
-> +		reg = <0x1>;
-> +		pinctrl-names = "default";
-> +		pinctrl-0 = <&eth_phy1_reset_pin>;
-> +		reset-assert-us = <20000>;
-> +		reset-deassert-us = <100000>;
-> +		reset-gpios = <&gpio3 RK_PB0 GPIO_ACTIVE_LOW>;
-> +	};
-> +};
-> +
-> +&pcie2x1 {
-> +	reset-gpios = <&gpio3 RK_PC1 GPIO_ACTIVE_HIGH>;
-> +	vpcie3v3-supply = <&vcc_3v3_wifi>;
-> +	status = "okay";
-> +};
-> +
-> +&pcie30phy {
-> +	phy-supply = <&vcc3v3_pi6c>;
+apply_to_page_range() is also an interface which we want to unexport and
+eventually get rid of, and the page walk API already does everything
+which is needed here.
 
-Could model it into a clock node for the controller which
-uses it? Check rk3588-jaguar.dts(pcie_refclk) for a good
-reference.
+So let's use walk_page_range_vma() instead.
 
+Also while we're here, for a young page the function now returns 1 as
+the kernel doc says, it used to return _PAGE_ACCESSED. Callers don't
+care, but it seemed worth cleaning up.
 
-> +	data-lanes = <1 2>;
-> +	status = "okay";
-> +};
-> +
-> +&pcie3x1 {
-> +	num-lanes = <1>;
-> +	reset-gpios = <&gpio3 RK_PA1 GPIO_ACTIVE_HIGH>;
-> +	vpcie3v3-supply = <&vcc_3v3_wifi>;
-> +	status = "okay";
-> +};
-> +
-> +&pcie3x2 {
-> +	num-lanes = <1>;
-> +	reset-gpios = <&gpio2 RK_PD6 GPIO_ACTIVE_HIGH>;
-> +	vpcie3v3-supply = <&vcc_3v3_wifi>;
-> +	status = "okay";
-> +};
-> +
-> +&pinctrl {
-> +	leds {
-> +		net_led_pin: net-led-pin {
-> +			rockchip,pins = <3 RK_PA4 RK_FUNC_GPIO &pcfg_pull_none>;
-> +		};
-> +
-> +		sys_led_pin: sys-led-pin {
-> +			rockchip,pins = <0 RK_PA0 RK_FUNC_GPIO &pcfg_pull_none>;
-> +		};
-> +	};
-> +
-> +	pcie {
-> +		pcie_en: pcie-en {
-> +			rockchip,pins = <0 RK_PD4 RK_FUNC_GPIO &pcfg_pull_none>;
-> +		};
-> +	};
-> +
-> +	pmic {
-> +		pmic_int: pmic-int {
-> +			rockchip,pins = <0 RK_PA3 RK_FUNC_GPIO &pcfg_pull_up>;
-> +		};
-> +	};
-> +
-> +	usb {
-> +		vcc5v0_usb_otg_en: vcc5v0-usb-otg-en {
-> +			rockchip,pins = <0 RK_PA6 RK_FUNC_GPIO &pcfg_pull_none>;
-> +		};
-> +	};
-> +
-> +	gmac0 {
-> +		eth_phy0_reset_pin: eth-phy0-reset-pin {
-> +			rockchip,pins = <3 RK_PB7 RK_FUNC_GPIO &pcfg_pull_up>;
-> +		};
-> +	};
-> +
-> +	gmac1 {
-> +		eth_phy1_reset_pin: eth-phy1-reset-pin {
-> +			rockchip,pins = <3 RK_PB0 RK_FUNC_GPIO &pcfg_pull_up>;
-> +		};
-> +	};
-> +};
-> +
-> +&pmu_io_domains {
-> +	pmuio1-supply = <&vcc3v3_pmu>;
-> +	pmuio2-supply = <&vcc3v3_pmu>;
-> +	vccio1-supply = <&vccio_acodec>;
-> +	vccio3-supply = <&vccio_sd>;
-> +	vccio4-supply = <&vcca1v8_pmu>;
-> +	vccio5-supply = <&vcc3v3_sys>;
-> +	vccio6-supply = <&vcca1v8_pmu>;
-> +	vccio7-supply = <&vcc3v3_sys>;
-> +	status = "okay";
-> +};
-> +
-> +&pwm7 {
-> +	pinctrl-0 = <&pwm7_pins>;
-> +	pinctrl-names = "default";
-> +	status = "okay";
-> +};
-> +
-> +&saradc {
-> +	vref-supply = <&vcca_1v8>;
-> +	status = "okay";
-> +};
-> +
-> +&sdhci {
-> +	bus-width = <8>;
-> +	max-frequency = <200000000>;
-> +	mmc-hs200-1_8v;
+Signed-off-by: Chris Down <chris@chrisdown.name>
+---
+I don't immediately have a machine with SGX easily to hand so to check the
+conversion I ran sgx_encl_test_and_clear_young() and sgx_vma_fault() in a
+VM against a VMA set up like how sgx_mmap() does it, with an ordinary page
+behind it in place of an EPC page. Testing on real SGX definitely
+appreciated.
 
-Remove mmc-hs200-1_8v, it's redundant for sdhci which
-reads speed support from its cap registers.
+ arch/x86/kernel/cpu/sgx/encl.c | 24 +++++++++++-------------
+ 1 file changed, 11 insertions(+), 13 deletions(-)
 
-> +	non-removable;
-> +	pinctrl-names = "default";
-> +	pinctrl-0 = <&emmc_bus8 &emmc_clk &emmc_cmd &emmc_datastrobe>;
-> +	status = "okay";
-> +};
-> +
-> +&sdmmc0 {
-> +	bus-width = <4>;
-> +	cap-sd-highspeed;
-> +	cd-gpios = <&gpio0 RK_PA4 GPIO_ACTIVE_LOW>;
-> +	disable-wp;
-> +	pinctrl-names = "default";
-> +	pinctrl-0 = <&sdmmc0_bus4 &sdmmc0_clk &sdmmc0_cmd c>;
+diff --git a/arch/x86/kernel/cpu/sgx/encl.c b/arch/x86/kernel/cpu/sgx/encl.c
+index 3f0222d10f6e..38d96e06eb82 100644
+--- a/arch/x86/kernel/cpu/sgx/encl.c
++++ b/arch/x86/kernel/cpu/sgx/encl.c
+@@ -4,6 +4,7 @@
+ #include <linux/lockdep.h>
+ #include <linux/mm.h>
+ #include <linux/mman.h>
++#include <linux/pagewalk.h>
+ #include <linux/shmem_fs.h>
+ #include <linux/suspend.h>
+ #include <linux/sched/mm.h>
+@@ -1109,20 +1110,17 @@ void sgx_encl_put_backing(struct sgx_backing *backing)
+ }
+ 
+ static int sgx_encl_test_and_clear_young_cb(pte_t *ptep, unsigned long addr,
+-					    void *data)
++					    unsigned long next,
++					    struct mm_walk *walk)
+ {
+-	pte_t pte;
+-	int ret;
+-
+-	ret = pte_young(*ptep);
+-	if (ret) {
+-		pte = pte_mkold(*ptep);
+-		set_pte_at((struct mm_struct *)data, addr, ptep, pte);
+-	}
+-
+-	return ret;
++	return ptep_test_and_clear_young(walk->vma, addr, ptep);
+ }
+ 
++static const struct mm_walk_ops sgx_encl_test_and_clear_young_ops = {
++	.pte_entry	= sgx_encl_test_and_clear_young_cb,
++	.walk_lock	= PGWALK_RDLOCK,
++};
++
+ /**
+  * sgx_encl_test_and_clear_young() - Test and reset the accessed bit
+  * @mm:		mm_struct that is checked
+@@ -1148,8 +1146,8 @@ int sgx_encl_test_and_clear_young(struct mm_struct *mm,
+ 	if (encl != vma->vm_private_data)
+ 		return 0;
+ 
+-	ret = apply_to_page_range(vma->vm_mm, addr, PAGE_SIZE,
+-				  sgx_encl_test_and_clear_young_cb, vma->vm_mm);
++	ret = walk_page_range_vma(vma, addr, addr + PAGE_SIZE,
++				  &sgx_encl_test_and_clear_young_ops, NULL);
+ 	if (ret < 0)
+ 		return 0;
+ 
 
-It confuses me that which card detect method you expect to use.
-I guess cd-gpios, so please remove sdmmc0_det from pinctrl.
-
-> +	post-power-on-delay-ms = <800>;
-> +	sd-uhs-sdr50;
-> +	vmmc-supply = <&vcc3v3_sd>;
-> +	vqmmc-supply = <&vccio_sd>;
-> +	status = "okay";
-> +};
-> +
-> +&tsadc {
-> +	rockchip,hw-tshut-mode = <1>;
-> +	rockchip,hw-tshut-polarity = <0>;
-> +	status = "okay";
-> +};
-> +
-> +&uart2 {
-> +	status = "okay";
-> +};
-> +
-> +&usb2phy0 {
-> +	status = "okay";
-> +};
-> +
-> +&usb2phy0_host {
-> +	status = "okay";
-> +};
-> +
-> +&usb2phy0_otg {
-> +	phy-supply = <&vcc5v0_usb_otg0>;
-> +	status = "okay";
-> +};
-> +
-> +&usb2phy1 {
-> +	status = "okay";
-> +};
-> +
-> +&usb2phy1_host {
-> +	status = "okay";
-> +};
-> +
-> +&usb2phy1_otg {
-> +	status = "okay";
-> +};
-> +
-> +&usb_host0_ehci {
-> +	status = "okay";
-> +};
-> +
-> +&usb_host0_ohci {
-> +	status = "okay";
-> +};
-> +
-> +&usb_host0_xhci {
-> +	dr_mode = "host";
-> +	status = "okay";
-> +};
-> +
-> +&usb_host1_ehci {
-> +	status = "okay";
-> +};
-> +
-> +&usb_host1_ohci {
-> +	status = "okay";
-> +};
-> +
-> +&usb_host1_xhci {
-> +	status = "okay";
-> +};
-> +
-> +&vop {
-> +	assigned-clocks = <&cru DCLK_VOP0>, <&cru DCLK_VOP1>;
-> +	assigned-clock-parents = <&pmucru PLL_HPLL>, <&cru PLL_VPLL>;
-> +	status = "okay";
-> +};
-> +
-> +&vop_mmu {
-> +	status = "okay";
-> +};
-> +
-> +&vp0 {
-> +	vp0_out_hdmi: endpoint@ROCKCHIP_VOP2_EP_HDMI0 {
-> +		reg = <ROCKCHIP_VOP2_EP_HDMI0>;
-> +		remote-endpoint = <&hdmi_in_vp0>;
-> +	};
-> +};
-> 
-> _______________________________________________
-> Linux-rockchip mailing list
-> Linux-rockchip@lists.infradead.org
-> http://lists.infradead.org/mailman/listinfo/linux-rockchip
-> 
+base-commit: cee9395acd8043be0644b25c34bfa86623f2b935
+-- 
+2.56.1
 
