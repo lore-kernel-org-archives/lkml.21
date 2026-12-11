@@ -1,108 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005811;
-	b=euI/X+PAJN3/XunHgtAhD2/cV7Hh6SUYp6tTlcFwpCHNaN3f/M0Tw01EPEdD+sgMR5mK
-	 mClMbA7M9TUHIiAPlMMB17bl1xDVdr8S0p7hWJj/P3ftvcUuzOdN216+391Ud5DxBylEr
-	 3QUr5pIOvLGdrkahX22ND2fkwP5lt5qcEBkgV1sJ4D7X2E+HdPffurAVe3BMISEWlxf30
-	 d7iMOURRtdhkEvZxaikBGYHf0DMib/MfKNAjN1E10fow4qDDG4dH3w6lONisgtmAKbIQL
-	 MHK95zXJp0mnOJu123YieH2x7b5luvfCUsN2gizvAa621Xs3W3+Ht43ozL3cdMhEKSg==
+	t=1797005832;
+	b=o4WSpOvyKf/Cr8cIiNYm9gZWAHy00Eebz7PU+Imzst8hXM/FW0BU/oTx/sz1qsBk0Yfv
+	 +9rlH33GpQzKPkGIPboQFMyCA9itLvlk5+R3msdPiPz26oQmZAxGOFV72dMJiRbKBbRZT
+	 6eXa/oFerXgIjKL89L8uaX+5SDTfBdhjU+RIcKnA0XgitHfajfQLOl3VvehC9KRY2yl8D
+	 5PLYT8BQq4za92Jg2P2X+7F15mGL23r12rRgRqMRR+qthPhLKhDDo+n9fk2nXxZOcal+S
+	 xzXHYsWMVMM6qpghk7qGtwYC4Hy+O+XXFuPMHsQGGETTMRC+0H9fqxWhF+6Fh0eQ6LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005811;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=JI/OBYeGPAQxeAm/uHe4sJGZzAhW/FTpvoJ61SbbFxI=;
-	b=2LnhTdxh9MTZvoubi/rXjtPGP2a0m8MfFuuxSM+5GODIY57ePL6rFbNv+teokpaHiOb3
-	 /l6RRZIVpcRbF+rQ0or78YREnXsQaFfhmK5gSatMSEJI7qcUipLt2xBgUr7WyUBmZdYV1
-	 rx/YsOBbO0whaobRRJuMdDzVrvbEwALtxBkbBgbZYjVXhAG1ZU5NYnF0lpq65Q19iRi8E
-	 OjuDgHGHsjg43mI0XHmsGPiYFaVbm5npk/+rNA4IBLVpP5RW0pYT6QyzsJvkrDoM9rRYb
-	 TLcGOxJQeWlAIrXBmFiSQRxTvZWPG1xKJMnW5q6nhoORDl9keQkkggbOZobCGK+gzAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005832;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=s6/TS7QQ8qh8PQQEIQwhlikgoBspdVdL3TAt7DqmrRc=;
+	b=Nz07mnkQlwTXjYAfYM8AJJaGmfs6L/nmBbtkMjMlNm+Rs2v9xe3a2IcNJEe2SW0rNpPh
+	 0ac4QO7Ou8YRIRrGpVNsrKSF9SbeRGcVeZ9M5tEz6b8PZYXW/D+OxkqF4qYifJy7LG6CB
+	 u/QsfPhb4mWZ0ajWD4a9rvbp0yPIK3xWYGvfucFV6zPrtlPYnPSNhgwX48X27zMocNm5y
+	 8HY7uEkdWU+lJf3i+6fU5rnYj5hJja0am9XN4buSzVGn4bM5uTlSQXs8gRKhaPxIpGFit
+	 uTtguYVYeKP9UcMNCoZGVeRjg9nXe52nvPlb8B3jXb0HQ+5OUJJhErPVFdksBZSqY5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V8TwIFG1;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=fastmail.org;
+	spf=pass smtp.mailfrom=fastmail.org;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=nBKJDwIT;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=hh0VGJlX;
+	arc=none smtp.remote-ip=103.168.172.146
+Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 373A1606A327
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:16:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 373A1606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 256B0606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:17:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 256B0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V8TwIFG1
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-49d05d51553so8104035e9.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:16:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797005809; x=1797610609; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JI/OBYeGPAQxeAm/uHe4sJGZzAhW/FTpvoJ61SbbFxI=;
-        b=V8TwIFG1Cgi3SZ74c23Ud25KULvIfBoX0THhrAEgAoFlUGKoVE6xNnp/J3mZG1KByv
-         7H48bhLYmdVdjep/qDaenIYtkQ+KTC8gWomT9p6xE9z995KTJHssiremLxRbCCJ3YvJx
-         RoJvKz5xJFbUIyA0Ptp6GdUbs9erkC9GTLEwFU3XREM+5yYF6hlJE3LLVj1JadvWA4J1
-         dbkLpRyttrUu81RbDdZuEf4pXetfvSDuwrrfaqCeLnGJFHF/jHVZIKlOs9hELGDMEV6t
-         CcKucTUw8fsFTwvKmP+MLTE4HWSj5OmPwrfKLwY2UM942DYTu+4eobo5HxnFtnhWPcmk
-         3avg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797005809; x=1797610609;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JI/OBYeGPAQxeAm/uHe4sJGZzAhW/FTpvoJ61SbbFxI=;
-        b=GjtnJG4QznVV586xsoUUT5YN7sFbY8rmgOnZ0Ii2/tZ51CoCIENOlgcisb67+Fq2AM
-         PXkkblW0tU+rUCBl5Lr/auH1epaSBDlU/gt1vp+qBc8eaf5iuHH/LmWmiQVBN5Hb2oW7
-         vDWo9NXq+6wxDXB2xZiqLogIJ8i06t7lpwlKN5B6MWtc6HYo+Enbdlx++5CTejyHIZ9i
-         wVJ4wxREJvKiwWfFMCPtrXEdOCBvmjkhegtMsc2ouT66JvUEWZmez3aKBzofT1j3YfPE
-         NujaEw+c++eaN4h0I7aYBaQ6uGlPVM6CXdgZWKj94qfcNdv8hu8A3p7Kr1O9lLNHeVrB
-         qKEA==
-X-Forwarded-Encrypted: i=1; AL+hErGhmvI2652WG+kNqxb/WO/K06YbXDDy0pKlUtRLGUQEp2Rkbjj/CQUWNg841NHEHYCwwfWj3jJ40tJ2Yx4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+psB71BzdKM4xX5U1RwQfQQIGwluNqfneGUWAWiTNY/t4UHLXR
-	otb0tsXzBMKe3hlbG9fEut3EOQXheUQbnpyvWULRXeEAZSm/Y8h7kjww
-X-Gm-Gg: AZFdTZe9ratEjBDzEM9thVJmEgudviaIhplWRAaA9jXBsZSzArlRzeJxw+f0NdDQCJr
-	W11MLWQVAzUTVZyzb5e0WsHyRlMy48z4vyPgKBQuOCfxlkmS0KScOtRQ10mwR2AIFA2ECwMA99+
-	XbTh5YMwkcAbpS+ewI1wHK1XVaflpwOA4Aoq99tVDKed8DgvamGnfrdYqib8Bs4q+1IWBvEqDYd
-	FrNhD144lEBDSjU7G0uQnTe8LLsCqcZ2hbmb1YC4epp2TSBxvt0J+9ncYPZJvcwsc1yNUF0QEnq
-	Ikf9s3UIQ2R1bvL8IOLrOsrOktDCYSBz2hPywmjtAIOXHIF1gleHKfuI0xedCHV11rQSMHDMTRW
-	Mh7yLA6eUvIHTaZE17rteUmoy3HaEYTOYtdzoeNqg4fhl2wMO7Q4zeVZQC40gDZVkOjzmUhbDXv
-	UnFLk4t8TCbinySfK3Xn5jZTMm0GA+i1HxOsXUKag+aH3AJJC8WF/JE7VsJZuTFp2rlfI45MlEC
-	NtTIJF4iV7p/zoKQYUAQhXzWaTem+nzY0BnjX8W2D2uy4Y/BCDZ6hKAEvdDipEeo4uR3+atl7gw
-	b+PuXiR06sw2bk9TgFbJxw+44NAjzthdiot9CsH7N+SnVHbovT275Be6R0a8aLc7YNb9bGxI5g=
-	=
-X-Received: by 2002:a05:600c:6215:b0:4bb:7e4e:de53 with SMTP id 5b1f17b1804b1-4bc27b6b4a6mr68050795e9.12.1797005809415;
-        Fri, 11 Dec 2026 08:16:49 -0800 (PST)
-Received: from andrewsalko.domain.foss.kharkov.ua ([188.190.249.216])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a460e3bsm58712885e9.0.2026.12.11.08.16.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:16:49 -0800 (PST)
-From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>,
-	Joonhoe Kim <26rote@gmail.com>,
-	Zhendong Liu <yzddmr6@gmail.com>,
-	Jameson Thies <jthies@google.com>,
-	Ivan Ezequiel Rodriguez <ivanrwcm25@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 1/7] usb: typec: ucsi: Clear the connector state on unregister
-Date: Fri, 11 Dec 2026 18:16:02 +0200
-Message-ID: <20261211161608.1773-2-tvlad744@gmail.com>
-X-Mailer: git-send-email 2.45.1.windows.1
-In-Reply-To: <20261211161608.1773-1-tvlad744@gmail.com>
-References: <20261211161608.1773-1-tvlad744@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=nBKJDwIT;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=hh0VGJlX
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.phl.internal (Postfix) with ESMTP id 55325EC03E9
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:17:06 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Fri, 11 Dec 2026 11:17:06 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1797005825; x=
+	1797092225; bh=s6/TS7QQ8qh8PQQEIQwhlikgoBspdVdL3TAt7DqmrRc=; b=n
+	BKJDwIT1PQlp6fqG1ofaRZpKPEMMCRsQAj+ng1j2pScsxD5aDCWceML2Y0YxwW+y
+	tCWWOd6TT1PvxGm+wq32GDORqtEgBTL5vIze2gYUE3ypyCCKG4I8SgqZy+5SRqik
+	knOAWybH8VxVwzB0Y9D0fHYNejLmsv9mlKUlOyWKt9ytuZBcb3f095+8x3MojvgC
+	d86NSG3NlQvKaZzegXT3YileBa16f/UY4Dc5zVNHQkZi39vJvbMHLKMDWzsEC6rC
+	tzxsav8UNzSYVvvbn3lKGT7lhmA28iyC9o22UuYQHb5a5q+IXx8dNsRG5FCoR9Kv
+	Ge6PO4dm7ukirCpBB9OEg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1797005825; x=1797092225; bh=s
+	6/TS7QQ8qh8PQQEIQwhlikgoBspdVdL3TAt7DqmrRc=; b=hh0VGJlXaO1B6AQqE
+	uXLLE8GHZv6ZRji3PubZ4u+NZIMCPwXG/i3EcWAKQO+h5VwOPd6Y/wMEkaeIFHdN
+	Binth2hJhpabMVQWfMtWulT7DX7PyxgtAzBlfB6iPXUfoL1DHxvq0SZ5/I/LP4w4
+	8aqJ9vGs76QH3x7Z0FTbn712PYNUz9zAC+gFqr6ueDvUuhjVitGu9HA8ZMNO8NUQ
+	iqineo94jXjiamSp0sECmnc0+eAv2L1GbHMlTSQKKRwnvKRqHQs7U1HDyh3ytiHS
+	t70M4ZpEoxA4yENzandXsNSQLRP0DdAQtRvsZ3TkQ5g+sricDl0onr6nPZVDJkl6
+	y5oWA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797005825; d=fastmail.org;
+	mf=PGljYkBmYXN0bWFpbC5vcmc+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:WOTK/6CBGXXgXny/mjdYUGTHKVW5hTnbAPxoA2xllcaKYCK
+	Z1AYvcZQRI3Es4ekLaJyw/OjWXNs/Fw2EwQQqr3FhWhHVEs6P2n79eADBY3Lw+Pz
+	Ymh55B8s2uI6mozUX9Sjo0lTWEYXbVMhizFvwT4dC8JejoQJvZgRIQXxW9mm3484
+	OkiACVfHm5Mrk0HLq6hl2rWJU+T+XZ15eRp2q3Oy283ZQ1u7FwZtsZGM/iyC3Hqb
+	wP9zkXoZkO4bwOlJHdw4Utf4KL0MvwIOzT86QttgEn4Xd+XF2NQ2YRXPVfnvB0RE
+	jG/fyMDcUcDIRKGx3jnGZ4X5CTFRVO30J8KEsBA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:58sqy6NnnZNtkpuK8jueCrH656K2XpxV8rRF+2mnkdk=:s6/TS7QQ8qh8PQQEIQwhlikgoBspdVdL3TAt7DqmrRc=;
+X-ME-Sender: <xms:ACIca3ST5E5KrhpzH7k_djkw3oAW0XTgW_EsClddCsjUoGIw_fns_Q>
+    <xme:ACIca70BMqveiMKMCEEoEh82eEtf60alUiMzk-hOsxJtmMg4oMhZDxMTr0FyHXfxW
+    3noxWS8ctKwVyhYihzbtLu6k05mF8fMBZEod336--BUIl_GBdy7tIig>
+X-ME-Received: <xmr:ACIca3djNK4Mx8MKqpJx4jiybzu94RXhX31lOUMSZJ0V-dlVietFA4Zb52BrF0pe>
+X-ME-Proxy-Cause: dmFkZTE0ZVpgCTjbtDaqVT7LJjewFD5s4v1cQxoz41cyaKhj4bmODj5Xhn9PK21tVgv9aq
+    Re1OXCEVZhABAPhtDwCOrHtAu0bsoxjpHkuJ5Dvlj+ldpJ6ElHpNunrRqv8vD/LBfKzvl+
+    9ziT4WmMl2z5lcoSLdD3ttAk+o0tnHZj+jlwP8tpxB7LjeIYvqso+eGt3NP/sr6D5Kwxfp
+    VsSP16PRrMSPkDPYf3ZPG1oD3hHORHxlSutQBcZB49WJKHNzGve0t6wL+5Te6D2KYg2n18
+    afOo+UWMxyu9zwAdPFZjl6Uw2Mv56RLwygJ1lTWnD4VAf05wfu0Ego2C3mNsLXeu9VQPtW
+    YwqFyWHGa/wbePbJvNyA28TL4IfYij3bLauj2RJZB/sLA80J0U/hg7Or5+c/ZPVGmEn/lz
+    MqIJwqk5RgRGRdNHirPNpWKnIuB79RdGrNzjN/dRpxyPLX30CNkZaLdGa2NkZlqg90l1QW
+    OiW3XCKxhIMI5JUp9ajMuULxOGQESnbCg397TspDkuwlFG5urQyYtsu4KHW3OTOCuxqc2J
+    j1vY3yqeOJWHWZE4z5c8eKFmI+Q3zloYGCDOPArNuY9nGCI4r+oj7vhOIoax19+Dp5xahb
+    y29KaT/OaMO313QlxHrLPd9QHMTNu0SxER3Raz8tmQfQtIwbtrWh4FBdJr1g
+X-ME-Proxy: <xmx:ACIcazO7YfqPX5WLyQruddUcrz-uSEc_B9Xgoyx7ZUB1YD5XMIOL9A>
+    <xmx:ACIca7XvkMpavOYaAKeP_2AlPTXG4a2W-DPVJo02Pj4t2x-F9tBVVQ>
+    <xmx:ACIca7y-YCopfmqaaeADkbIKvOI53gpzRqfWTNFBkOurI7egi0Usww>
+    <xmx:ACIcay_gWF1nqO6qWwAyywJQa73RqCXMlAfaxRmx-oPDIhUKqpFtdQ>
+    <xmx:ASIca4MMHlHF-jaNkT8ibBMallxTzkon9blbNY1Yyuyd7FKxsEkixAxu>
+Feedback-ID: ib53e4b78:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 11 Dec 2026 11:17:03 -0500 (EST)
+From: Ian Bridges <icb@fastmail.org>
+To: Hungyu Lin <dennylin0707@gmail.com>
+Cc: linkinjeon@kernel.org,
+	senozhatsky@chromium.org,
+	tom@talpey.com,
+	chenxiaosong@chenxiaosong.com,
+	hyc.lee@gmail.com,
+	lsahlber@redhat.com,
+	linux-cifs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ian Bridges <icb@fastmail.org>
+Subject: Re: [PATCH v5] ksmbd: refuse to open an append-only file for writing without O_APPEND
+Date: Fri, 11 Dec 2026 10:16:57 -0600
+Message-ID: <20261211161657.3582003-1-icb@fastmail.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <CAGEkeHfdnZ1d22QJFH2gJrD3Do2EoEKMkLd8o-jDAKDx291VSQ@mail.gmail.com>
+References: <20261207224833.16631-1-dennylin0707@gmail.com> <20261208171349.86769-1-icb@fastmail.org> <CAGEkeHfdnZ1d22QJFH2gJrD3Do2EoEKMkLd8o-jDAKDx291VSQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,143 +134,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Glue drivers such as ucsi_ccg, ucsi_stm32g0 and ucsi_glink register the
-same UCSI instance again after unregistering it. ucsi_unregister() leaves
-ucsi->connector pointing to freed memory, ucsi->ntfy set and
-EVENT_PENDING possibly set, which leads to use-after-free, double-free
-on a failed re-init, or dropped connector change events.
+On Wed, Dec 09, 2026 at 03:08:43AM -0800, Hungyu Lin wrote:
+> Without the patch the READ fails. Without the block it returns the
+> data. Should the block stay for that case?
 
-Clear all three on unregister, and serialize ucsi_connector_change() with
-updates to ucsi->ntfy and ucsi->connector using a spinlock so a
-concurrent notification cannot schedule work on freed connectors.
+You are right. My earlier reply missed the guest case. The block is
+needed there only because a guest that asks for MAXIMUM_ALLOWED
+matches the Authenticated Users ACE, which it should not. An explicit
+FILE_EXECUTE open by the same guest does not match the ACE and is
+refused. So I think the block can go once smb_check_perm_dacl() stops
+matching guests against Authenticated Users, but not before.
 
-Fixes: e32fd989ac1c ("usb: typec: ucsi: ccg: Move to the new API")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/all/20260903030356.58597-1-ivanrwcm25@gmail.com/
-Signed-off-by: Vladyslav Tymoshchuk <tvlad744@gmail.com>
----
- drivers/usb/typec/ucsi/ucsi.c | 29 ++++++++++++++++++++++++-----
- drivers/usb/typec/ucsi/ucsi.h |  3 +++
- 2 files changed, 27 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-index 9e453d216c16..ea8a8972317d 100644
---- a/drivers/usb/typec/ucsi/ucsi.c
-+++ b/drivers/usb/typec/ucsi/ucsi.c
-@@ -6,7 +6,9 @@
-  * Author: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-  */
- 
-+#include <linux/cleanup.h>
- #include <linux/completion.h>
-+#include <linux/spinlock.h>
- #include <linux/property.h>
- #include <linux/device.h>
- #include <linux/module.h>
-@@ -1561,7 +1563,10 @@ void ucsi_connector_change(struct ucsi *ucsi, u8 num)
- {
- 	struct ucsi_connector *con;
- 
--	if (!(ucsi->ntfy & UCSI_ENABLE_NTFY_CONNECTOR_CHANGE)) {
-+	guard(spinlock_irqsave)(&ucsi->ntfy_lock);
-+
-+	if (!(ucsi->ntfy & UCSI_ENABLE_NTFY_CONNECTOR_CHANGE) ||
-+	    !ucsi->connector) {
- 		dev_dbg(ucsi->dev, "Early connector change event\n");
- 		return;
- 	}
-@@ -2140,7 +2145,8 @@ static int ucsi_init(struct ucsi *ucsi)
- 	 * enabled below, and ucsi_connector_change() indexes into
- 	 * ucsi->connector, so it must not be NULL at that point.
- 	 */
--	ucsi->connector = connector;
-+	scoped_guard(spinlock_irqsave, &ucsi->ntfy_lock)
-+		ucsi->connector = connector;
- 
- 	/* Enable all supported notifications */
- 	ntfy = ucsi_get_supported_notifications(ucsi);
-@@ -2149,7 +2155,8 @@ static int ucsi_init(struct ucsi *ucsi)
- 	if (ret < 0)
- 		goto err_unregister;
- 
--	ucsi->ntfy = ntfy;
-+	scoped_guard(spinlock_irqsave, &ucsi->ntfy_lock)
-+		ucsi->ntfy = ntfy;
- 
- 	mutex_lock(&ucsi->ppm_lock);
- 	ret = ucsi->ops->read_cci(ucsi, &cci);
-@@ -2162,7 +2169,8 @@ static int ucsi_init(struct ucsi *ucsi)
- 	return 0;
- 
- err_unregister:
--	ucsi->connector = NULL;
-+	scoped_guard(spinlock_irqsave, &ucsi->ntfy_lock)
-+		ucsi->connector = NULL;
- 	for (con = connector; con->port; con++)
- 		ucsi_unregister_port(con);
- 	for (i = 0; i < ucsi->cap.num_connectors; i++)
-@@ -2365,6 +2373,7 @@ struct ucsi *ucsi_create(struct device *dev, const struct ucsi_operations *ops)
- 	INIT_DELAYED_WORK(&ucsi->resume_work, ucsi_resume_work);
- 	INIT_DELAYED_WORK(&ucsi->work, ucsi_init_work);
- 	mutex_init(&ucsi->ppm_lock);
-+	spin_lock_init(&ucsi->ntfy_lock);
- 	init_completion(&ucsi->complete);
- 	ucsi->dev = dev;
- 	ucsi->ops = ops;
-@@ -2424,6 +2433,7 @@ EXPORT_SYMBOL_GPL(ucsi_register);
- void ucsi_unregister(struct ucsi *ucsi)
- {
- 	u64 cmd = UCSI_SET_NOTIFICATION_ENABLE;
-+	struct ucsi_connector *connector;
- 	int i;
- 
- 	/* Make sure that we are not in the middle of driver initialization */
-@@ -2433,6 +2443,8 @@ void ucsi_unregister(struct ucsi *ucsi)
- 	ucsi_debugfs_unregister(ucsi);
- 
- 	/* Disable notifications */
-+	scoped_guard(spinlock_irqsave, &ucsi->ntfy_lock)
-+		ucsi->ntfy = 0;
- 	ucsi->ops->async_control(ucsi, cmd);
- 
- 	if (!ucsi->connector)
-@@ -2444,7 +2456,14 @@ void ucsi_unregister(struct ucsi *ucsi)
- 		lockdep_unregister_key(&ucsi->connector[i].lock_key);
- 	}
- 
--	kfree(ucsi->connector);
-+	scoped_guard(spinlock_irqsave, &ucsi->ntfy_lock) {
-+		connector = ucsi->connector;
-+		ucsi->connector = NULL;
-+	}
-+	kfree(connector);
-+
-+	/* The canceled work can no longer clear it */
-+	clear_bit(EVENT_PENDING, &ucsi->flags);
- }
- EXPORT_SYMBOL_GPL(ucsi_unregister);
- 
-diff --git a/drivers/usb/typec/ucsi/ucsi.h b/drivers/usb/typec/ucsi/ucsi.h
-index c695b7e7420d..0192ce0c02ae 100644
---- a/drivers/usb/typec/ucsi/ucsi.h
-+++ b/drivers/usb/typec/ucsi/ucsi.h
-@@ -8,6 +8,7 @@
- #include <linux/completion.h>
- #include <linux/device.h>
- #include <linux/power_supply.h>
-+#include <linux/spinlock_types.h>
- #include <linux/types.h>
- #include <linux/usb/typec.h>
- #include <linux/usb/pd.h>
-@@ -498,6 +499,8 @@ struct ucsi {
- 
- 	/* The latest "Notification Enable" bits (SET_NOTIFICATION_ENABLE) */
- 	u64 ntfy;
-+	/* Serializes connector change events with ntfy and connector updates */
-+	spinlock_t ntfy_lock;
- 
- 	/* PPM communication flags */
- 	unsigned long flags;
--- 
-2.43.0
-
+Thanks,
+Ian
