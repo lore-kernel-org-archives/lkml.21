@@ -1,95 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008640;
-	b=slz3M7YpNczKpp5LaLWyb3xroh3hGwoTS0oJj6nEdBLh+t14fGQ1HuFvy8tLo4seBY15
-	 hjPAbmHwOp/VKq4T/Z5acKVFtAHt4EEd3nEzGvwu3vWcIOZ24CkKyiVh302uOQPs02KNN
-	 OEhqOWBTL12PzjP5cr+wkB9S1OkPijjYrU0ml8J+UPMWK3LMkVzj7CqGPv0j7mJ6WkIn3
-	 10r8A0gZHRKjejvkDxXgWiC0z0BH9pj2EwGHDCx4uRtMPWHtLju5P+SKXCkvIHVZc3yoS
-	 2sPxTOeO2e5A6sdU+pxkza0luk+QqK7OblLtjF/rWJNtnrn4XzAjYmva4C198Dyd/sQ==
+	t=1797008711;
+	b=OREKe7oIT+IvLvBUHnsjqPmNthO/Sp/JdZXkMEs5QMKDTp5kD2/C7SbfbMu0SCC6EMu9
+	 L+9H0hFiIaXwyiNcFStjYeluJy4qUaPTtlqyItmM0P/y7cutwszlp7RZRBjPGLvi6Qvup
+	 leoOxiego4Ax65bUnFxQUzH+/E5sKeanAMDIDz8ZyuW3NIkwh0f3tcEPsO2yajk6i4PpX
+	 SMbDuH4E2+ULmGtft3bxSBnIyPHBG2dHW9aDqrY42mTjlSFSBOOYl0VWzwfeS0tkHzO3f
+	 tyeDhUxSbgCSpF0zpU46EzBwN4vD8OhBsH1/Dn470Y5nmm5vFwkYqVONBZjbsGAObVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008640;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008711;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=bnfjzVskv4qu3vsmTtnDOueYgO0+0TJaFf/eG88DRpM=;
-	b=OljO4qQ67dSmA2QWnSMEXEglYZML7ILpsNRUUIw2vTHXZBE09xwWos0l507HnsVyEIBP
-	 LSQQOhcZJ6kkoO2zMuRuiTq669nVd130wrRUUqNzMBj6ICxue3nIDqlQKD+9XqKrHTldw
-	 zVhkpGWjuCnGQp+GCHBjTCXRREjlILwHheILErdasHzLiX5QuchfSh3osz0zZ9auLm4v2
-	 97GzqQN7zxDVeaUYXrErr4LVDQ4diQrLzZSkOExm6o5Kcl6axdJpyY8xFSFy06sLyQXBR
-	 4zmTpD8Gu3PMTTwyJqouxJv9Q7u0mMx/nlFJhA0s7+dZcLRfpVxz+zN8CpDGXJ03GsQ==
+	bh=Bd+GaoLnXg7PdR5BzQ8SfJDYM9y2I8nDne+usI7HEDI=;
+	b=5pKTe9JuAvRH+sPY0LQayk2RpXb4O8h3VnQd/Hthhwn2zfkgRClMiAihZ2i9DmfkRP5U
+	 eIB+/RdzgNBEiQ3VJcWT5t6k1/vN8RBOLOZR/6pa1KzZaijHaytEWtwOTcc9JlB3Y1KiC
+	 3recidAxq2drhqA2OwRObF8mC4vVis9icIMI4WQIPbe8hmzXvZielNych0czed2KRTR8f
+	 mXsitfuY6NTm+g1gO+uLjp8tz26i/PyOoSZ7IvAFxBd6lS3nNv9Ip8Sy51QB4J+gO4uo2
+	 Q9jSc9W8+Z+8puAaGZ+DA0OOsmb3F7fCNTFstNAc7BUMjQvg7VjWFOlUe6epqL+T5Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=FglkvotT;
-	arc=none smtp.remote-ip=158.69.130.18
-Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HqNk7Ra+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 665DF60A263A;
-	Fri, 11 Dec 2026 17:04:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 665DF60A263A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77835606A327;
+	Fri, 11 Dec 2026 17:05:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=FglkvotT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797008627;
-	bh=bnfjzVskv4qu3vsmTtnDOueYgO0+0TJaFf/eG88DRpM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=FglkvotTBuyFeIURdTeyD4a/XB4tX3Qu37gAnsP+fLKZOlca73SK84jC4Skcq8vIj
-	 nGo89ByQ7xS9TL8cznhz9Su3mCFGDsq9dsCxfa0bJvrE7PaE0I+32Gh4VDirX2ZhHM
-	 m8v1GZTvev6WXT1YBeqNKozMYF8j0fQMN4a1QhI1QQAN8nGMu9Lzzs/+PBce0OptFu
-	 rVbGyDoMyr2a5u4pbzdir9+Oj/d7Adzimm0nGBbawEOLAzHizQ8HQ+RH8qdVPcuHoX
-	 C71dYyL23jEoAsUys/Rhc/sNgSNkMYp98DBvnW+F79lYXwj5v+2gAAa58ZvFqmZrQd
-	 gCGszxvVxVLqQ==
-Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGBC15g9zdqH;
-	Fri, 11 Dec 2026 12:03:47 -0500 (EST)
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: juri.lelli@redhat.com,
-	peterz@infradead.org,
-	mingo@redhat.com,
-	vincent.guittot@linaro.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	tglx@kernel.org,
-	anna-maria@linutronix.de,
-	frederic@kernel.org,
-	will@kernel.org,
-	boqun@kernel.org,
-	dietmar.eggemann@arm.com,
-	rostedt@goodmis.org,
-	bsegall@google.com,
-	mgorman@suse.de,
-	vschneid@redhat.com,
-	kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it,
-	tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org,
-	longman@redhat.com,
-	ridong.chen@linux.dev,
-	tj@kernel.org,
-	hannes@cmpxchg.org,
-	mkoutny@suse.com,
-	shuah@kernel.org,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	parri.andrea@gmail.com,
-	m.szyprowski@samsung.com,
-	kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com,
-	linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	oleg@redhat.com,
-	brauner@kernel.org
-Subject: [PATCH v15 55/58] sched/deadline: Warn when a runqueue keeps the bandwidth of a task
-Date: Fri, 11 Dec 2026 12:03:30 -0500
-Message-ID: <1e41ef3f2091f5197f9822e4da2bdab9af5c68ee.1797008330.git.mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
-References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HqNk7Ra+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D3161F01562;
+	Fri, 11 Dec 2026 17:05:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797008711;
+	bh=Bd+GaoLnXg7PdR5BzQ8SfJDYM9y2I8nDne+usI7HEDI=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=HqNk7Ra+Wz0RlelWj5S29/bVmoi2swo+jRma6oApBPCXe5wvWilN/ZunZ6BHvuj4k
+	 7IVgXOZKJ61wCCMkF2QzQFhK2a6EIs/5xka5pGNWRQBV1iH1Ou5nGeK1yPnTa+LC+c
+	 vdtEv5/F6OypPoN5Mh4rQbsiP06aSQL/gRpOPJrXsfb0sfWXgdf9Xp4MFK6XKrq8yf
+	 aLdnd1i+jTnGp9iU4RxlDTtHFtk7/Da+v1T++FvdMPFlkvoIWgGUWJxgmKx0zW9h+p
+	 j6QPM1zE3/JJp5DS+MhhpfXz5a411sWKHYJBrg7pYiu0BQBUwdzku+1M3qbtb/0KY3
+	 DJtc6Mebq/SQw==
+Date: Fri, 11 Dec 2026 18:05:08 +0100 (CET)
+From: Jiri Kosina <jikos@kernel.org>
+To: =?ISO-8859-2?Q?Tomasz_Paku=B3a?= <tomasz.pakula.oficjalny@gmail.com>
+cc: oleg@makarenk.ooo, linux-input@vger.kernel.org, 
+    linux-kernel@vger.kernel.org, yfzhang23@stu.pku.edu.cn, me@cherr.cc, 
+    info@w-valzelli.dev, alessandroturnaturi@libero.it, lemon.xah@gmail.com
+Subject: Re: [PATCH 00/44] hid-pidff fixes, new devices and refactor
+In-Reply-To: <f14e3330c941a78ca5046bb91977a038446a9196.camel@gmail.com>
+Message-ID: <r39qs9qq-5q13-2rr7-6n2s-8s8r953s54o6@xreary.bet>
+References: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com> <289n8p77-n648-3988-0s7n-01n3749sr2p7@xreary.bet> <f14e3330c941a78ca5046bb91977a038446a9196.camel@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,91 +59,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-The this_bw of a runqueue counts the bandwidth of each task whose
-dl_bw_oncpu is set. add_rq_bw() sets the flag and sub_rq_bw() clears
-it. A task out of the class must not have the flag set: when it leaves
-the class, its bandwidth comes off this_bw.
+On Fri, 11 Dec 2026, Tomasz Paku=C5=82a wrote:
 
-Two states would leave a bandwidth in this_bw for ever:
+> > > Let me first apologize for the size of the series, but half of it is =
+just
+> > > code refactoring without changes to logic. I split code refactors int=
+o
+> > > separate function-by-function commits so it's easier to follow and sp=
+ot any
+> > > possible issues, though after testing, there shouldn't be any.
+> >=20
+> > It'd indeed make it easier if this wasn't such a huge code dump, but in=
+=20
+> > this case specifically, you are the maintainer of this, so I could have=
+=20
+> > just pulled this via your (potential) tree, and also, given all the=20
+> > incoming LLM-generated patchfloods left and right, this is a drop in th=
+e=20
+> > ocean.
+> >=20
+> > Applied, thanks.
+>=20
+> Thank you, but I'm a bit surprised. Sashiko discovered quite a few
+> issues which I'll have to address. I honestly got a bit carried away
+> with reordering the patches and created some uncompilable commits (at
+> least not with -Werror).
 
-- A task out of the class still has its flag set, and moves to another
-  CPU. Only the deadline class takes the bandwidth off the old
-  runqueue: dequeue_task_dl() for a queued task, and
-  migrate_task_rq_dl() for a waking one. A task of another class
-  calls neither.
-- The flag is still set when task_non_contending() or
-  inactive_task_timer() releases the total_bw of a task. They then
-  call dl_release_params(), which clears both the flag and dl_bw.
-  sub_rq_bw() can then no longer remove it from this_bw.
+Ah, I merged the patches before having received the Sashiko responses.
 
-Without a check, a test sees such a leak only later, as a this_bw
-which does not return to its starting value. It cannot tell which
-path leaked.
+> I'm now looking at running sashiko locally to catch these mistakes
+> earlier. Sorry for the trouble (like always).
 
-Warn about the first state in set_task_cpu(). Warn about the second
-in task_non_contending() and inactive_task_timer(), before they call
-dl_release_params().
+Thanks for the heads-up. I will just drop the branch for now.
 
-The check in set_task_cpu() runs with CONFIG_PROVE_LOCKING only, as
-assert_balance_callbacks_empty() does. It reads p->dl, a cache line
-which the migration of a task of another class does not touch
-otherwise.
-
-No warning fires in the selftests of this series, run with
-CONFIG_PROVE_LOCKING.
-
-A review of the accounting code by an LLM suggested these checks.
-
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
----
- kernel/sched/core.c     | 9 +++++++++
- kernel/sched/deadline.c | 4 ++++
- 2 files changed, 13 insertions(+)
-
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index ce58277538c6..a6bc78d711cd 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -3534,6 +3534,15 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
- 	 */
- 	WARN_ON_ONCE(!cpu_online(new_cpu));
- 
-+	/*
-+	 * Only the deadline class takes a bandwidth off the this_bw of the
-+	 * old runqueue. So a task out of the class must not count in it.
-+	 * Check it with CONFIG_PROVE_LOCKING only: the migration of a task
-+	 * of another class does not read p->dl otherwise.
-+	 */
-+	WARN_ON_ONCE(IS_ENABLED(CONFIG_PROVE_LOCKING) &&
-+		     !dl_task(p) && p->dl.dl_bw_oncpu);
-+
- 	/*
- 	 * Proxy execution can move a blocked task's scheduling context to any
- 	 * CPU without moving its migration-disabled execution context. The
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index f0c169ff7e09..9db9c5170f24 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -963,6 +963,8 @@ static void task_non_contending(struct sched_dl_entity *dl_se, bool dl_task)
- 			if (!dl_task || READ_ONCE(p->__state) == TASK_DEAD) {
- 				if (dl_task && READ_ONCE(p->__state) == TASK_DEAD)
- 					sub_rq_bw(dl_se, &rq->dl);
-+				/* this_bw must no longer count dl_bw. */
-+				WARN_ON_ONCE(dl_se->dl_bw_oncpu);
- 				dl_task_release_bw(p);
- 				cancel_replenish_timer(dl_se);
- 				dl_release_params(dl_se);
-@@ -2883,6 +2885,8 @@ static enum hrtimer_restart inactive_task_timer(struct hrtimer *timer)
- 			dl_se->dl_non_contending = 0;
- 		}
- 
-+		/* this_bw must no longer count dl_bw. */
-+		WARN_ON_ONCE(dl_se->dl_bw_oncpu);
- 		dl_task_release_bw(p);
- 		cancel_replenish_timer(dl_se);
- 		dl_release_params(dl_se);
--- 
-2.47.3
+--=20
+Jiri Kosina
+SUSE Labs
 
