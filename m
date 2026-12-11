@@ -1,74 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.71
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796955653;
-	b=OT2KcRz2784VXb+oyecoXVUNdUuJX/DR5Hs1pqrDqID6HZVEDnb2OeDbhuUXB0q2x/Ih
-	 ZtYw9TaMqrUeGcr3nwOjrNqtKNYdmR/HG4dyE/S6Xoo5anDLJctXxxJZOmk+IJgzTERhc
-	 PWyh1sqcwM+a+3LfTj81uKqgd+sigG56hWP69pK9GHVoYBhz8m7wa+XaqkIY1UEygHaTn
-	 nN1UbIJqc4ld+kh0wF0aOwn2SxDEkaLmG7raeQ+vT8TIDnEuIauGETFE9e3FSx81jAoYG
-	 SdoN3O0fPGhsO49czMfxVJez8D8jZDlE2aoejEFzjm7HVPtzPMb6zZsiufLtOq7UZsQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796955653;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=fVksKjeNEpGDaLquzsu2wsQKqQ6H83VzPuojtUw51xw=;
-	b=sp+JsX4wi4nMFzDEDf8cIj/zkcEniKGhKnSAkG6Ho1pmT9vRAgJ+pSEj3nHzFT9HD/Oo
-	 j80o0ovv65u4n19Ula1ZwBYiAslGx4NnlFfUJNo5SdWt7b3Q8XzP4VwsP+D8IuLbUor12
-	 5eS1zlA3w3D3H9l1Cm6L4JEpcCofVDNf0v6G7a7HYWrrn7NnA3pYl6L4cO8S9wtAoPtQb
-	 2hsNaJkakW78ZlsRDeIXPugANSK/DJEO2J9jE/wf8+VSqj4IW55B6Q11sYXITD+Lep7pZ
-	 AXM6fHQROPM6vtNG65sVE582EFe+/HxXwAPPgORmwqTAkjTFI0uWeuE5/DarH6k91Og==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MG07JDxv;
-	arc=none smtp.remote-ip=209.85.219.71
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796955682;
+	b=mkFSVSBo9ZJQEuP2l2N6OYjfmYFY4lWOdTddeSA6El2xz7NbSVCYKgK7XG+qSm505sUw
+	 D2nqnUCgMh9RCbLowiknqQME5A0yTDh3T5TuB2DldW4rJ9dImIHydYiKPidXHPW4AU3yl
+	 YS/8sHU5v/vY4FsInLDTispEHyxDs97Is1jsHFd/3zsughCIX1fPm5JfZkDdF1mG4fpzQ
+	 ZRmgwJmECOcjlVC/i7d0KB9/Jyyg9WMcqxQ/SjywmpEcEw/B+9oNN/jHqOyTvCy1NwhF3
+	 3yraaX55gVQZ4QlOQvEU/3T7PTW+2FjpDrqg/AH2YQMKfY2fVGspecen73/aLOt4ixA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796955682;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=KnlV+2t1FFyam3AbEBvDAYCXVpV163B9/dPcEoxxyD0=;
+	b=ekGVkDqLu3Rl2CIs0dTfIrXkCZJCdN9n2br2kQ1xyVKQ/b+p7sFd5MY0W+rk9JIR5I56
+	 Sv66WiTqpmaPkGfiIh986bSuP28ebpsbQ8dM2TNdzjnvK5M4ml8rSjfeUdusZJxi4Bn0U
+	 MwqcKg6mLxEOc5EiemXWkDMbxZoz3DaRYhNk4AVyozo3F43O/lzOEywhSAl5ldrnxxXxe
+	 YIIfvIUKxya/tXoUiAnPS1tPMNW1eNxfwg0MSB6UED38b5kmZ8srqMc3OKKiKVLuVhrEm
+	 klk9LXeDn+kwO54frcbsCh+3zVMVEu/P613GfQtdjN0ZefXzGDs+0fXSvCfPfBL6x+w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="VCTDmGn/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EF83606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:20:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EF83606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE356606A31D;
+	Fri, 11 Dec 2026 02:21:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE356606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MG07JDxv
-Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-921e1950a0dso3223636d6.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:20:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VCTDmGn/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796955652; x=1797560452; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fVksKjeNEpGDaLquzsu2wsQKqQ6H83VzPuojtUw51xw=;
-        b=MG07JDxvujsGXmzv78i7fSzYoGtbekgsvH4/3Zx5+PYQEoBCBPtH/qmMCekonf9Hfj
-         WMLlMFzoNKTj9qFfzWtV4IOj80mGX5uG9C1DoT07pSxy0PEihcap/p6wb8ffp1rx/Z4P
-         WJzrI7fQuCMsL6hRWzD+fDYCMEvW8p7hZ/6mUW/YNVioYzhTKSLw0/Pdp0rcOmGh8c3Z
-         l/Yw/i8jLlfXJ08c87Xuo3Pz7zIR/+yYdwC6FMJAijwgCGpXwF5qN2TorjXz2w6v/Kee
-         rc4DSyLMab/636uC0eOqT9l4R9yCfzGZBE454w82rB0QiZpz5CaRYEfuakMCxMsEjm9g
-         6VXA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796955652; x=1797560452;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fVksKjeNEpGDaLquzsu2wsQKqQ6H83VzPuojtUw51xw=;
-        b=fWmGW6DQvQIjSTQ691n89JQ5KPmggz8BhOXwP1TCjpIWLNGuJ37ExNW1UFa710S7oc
-         jbO2P89Oc3AtscLcAJgZZTv3EXTTWlXtkOKWWUoZ3s/6HoBuD0nJ9bNEO7/4l7PTqug+
-         hnb4Ni7aYtNkNqOEG+1QyERUcpyy1uclqUTsNZYnBAoZX6zcnwNkGAj4GL1/ZS79l5eB
-         N7FVmyrF0e1SFG3j6mYhidVw6XNmiZlUbPxocjj/e/ZbTA5SgpFwrotm+JqF1JotC7b+
-         BITToQTqglMsZgKnGmTLu0pJKiP1ItBeo+LOV72sv59FxHxTQJCxaEehVpr1cgHXpQsS
-         cy0A==
-X-Forwarded-Encrypted: i=1; AL+hErE7EW0AtUtIPHjAqTUjrhr5rxq1bidHgd9czcNVjSni8uSolj+78BJJKWvf0cC1oyueRl4gczuf6VlVEpw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFBqYE9tWybDDC+JfQmXNjlySXtCYWIb0nQl74UAuMoSSIXin9L
-	2YXIUQSjDt6oW7uZHuERyrw4gKmFqArFMTeihls0tSCd1TP+WdlOXP/4nc+CFVVaQRM8+WVc6qn
-	Um2eX6HYcQA==
-X-Received: from qvbow10.prod.google.com ([2002:a05:6214:3f8a:b0:921:f066:62e1])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:f02:b0:923:e239:911f
- with SMTP id 6a1803df08f44-923e5703b9amr17563296d6.35.1796955652192; Thu, 10
- Dec 2026 18:20:52 -0800 (PST)
-Date: Thu, 10 Dec 2026 21:20:51 -0500
-In-Reply-To: <CH0PR02MB7867190646137BC9441D9B40834B2@CH0PR02MB7867.namprd02.prod.outlook.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796955682; x=1828491682;
+  h=date:from:to:cc:subject:message-id:references:
+   content-transfer-encoding:in-reply-to:mime-version;
+  bh=KnlV+2t1FFyam3AbEBvDAYCXVpV163B9/dPcEoxxyD0=;
+  b=VCTDmGn/WgghlpBjoNAxvoiNzrIkX862T/yUBWgPvsq7cuQYeQbyLcgi
+   YO+QcLYpTi9ZEVocIwDczYA23XCOCGmsFkOqI1+yPcYThG1/aLXZdGjd8
+   scPvUlf599KBkm1B+arC6pMx/k+7uvEcHqXQP3V/GTOIT5plkA4thof69
+   FiGkp6iOqBkXUKdV9r9XIzjsTAJUaK/Uc6Q3pCYIb8pj7bG00fd+m8GpY
+   3+YZY/NQTWy0r7VSWA/+RUjt06vmo68KfkLBAi7QlDwm7s2kaaCnhtA3y
+   t8AUeRyQlHqa6se8P1EAkJ5B6i0AoJcIhCmJ68p4FuOOs4RGHUeTEPmPF
+   g==;
+X-CSE-ConnectionGUID: 3UTK581MS/mylyiVroRpIA==
+X-CSE-MsgGUID: 4SN85DfAS421dTORTqFlWQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5992521"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="5992521"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 18:21:21 -0800
+X-CSE-ConnectionGUID: V/NCRF2GTNqPUH+1+ZjU/Q==
+X-CSE-MsgGUID: lFV3E/d7RPqocsEmtKf3Wg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="15540460"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+  by orviesa005.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 18:21:20 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 10 Dec 2026 18:21:19 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 18:21:19 -0800
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (40.93.194.18)
+ by edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 10 Dec 2026 18:21:19 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=kK492L/loUxqc+JdxA+8omrpLwIVCVyAb0qhQCf0hjeDIP+3SCOseLEwWJJTGzvqQhcNpSEz6zUlkM1RXmEZdbp7qjcz/LV+zce6Ib3A2QkigA6h85UVqLcmE+6NbUr/y3V1Fu00fQBmt0/4qfMx3rRga6IYwWNF+qXkjieUTp3RF5GE9iQd/cBNXlWm0i51Q5OxrI6IYFeIcXG+xcZv6L7PMiNm5DGK+13QaHbE45Lxvt4sDFODp4L8Rj/yHI6TorHAjBH1TxePJ2jgM8D5kap5TJVq5nyafZD8s+pNWogXDOIWohwo4XfGgEKjQRZMEjdU9oaYTO8hFlxakJm4Jg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=KnlV+2t1FFyam3AbEBvDAYCXVpV163B9/dPcEoxxyD0=;
+ b=LOVrTSLVdSAvO0dgnx/eg9XnagZUsAG/kF4cv6liGgb1LzHHbEM6ctlDrrB+hooWndPwF4dHJbw8HpDcNWO9MtGvAKJismEJWP1VL8e9/nh3fNJElq60yN3BU0+AhUEqf4KGOu1pZPPDn0rS3Vf1hq4xtFph5k1ixLKC0F0HExCWNoWGNgeA3mK/hTOgx1+rcu3lkObIK5xZbouprZoflR3SoAIyB4xLSW3aZmN/Ngi9Fc9G+BmRR3BeW1wUst1Eu/NDGSw/foB4aJf1PCYu2U1/3Au0qxbbgUh3tC3dMUcU+l7iQ7pCfPoLzye2LSJrcBsNX+zGI/ot7qAcOAfTjA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com (2603:10b6:f:fc02::9)
+ by LV8PR11MB8485.namprd11.prod.outlook.com (2603:10b6:408:1e6::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
+ 2026 02:21:05 +0000
+Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com
+ ([fe80::f57:a372:5509:48c3]) by DS4PPF0BAC23327.namprd11.prod.outlook.com
+ ([fe80::f57:a372:5509:48c3%7]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
+ 02:21:05 +0000
+Date: Thu, 10 Dec 2026 18:21:01 -0800
+From: Alison Schofield <alison.schofield@intel.com>
+To: Guixiong Wei <weiguixiong@bytedance.com>
+CC: Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>, <nvdimm@lists.linux.dev>,
+	<linux-cxl@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>
+Subject: Re: [PATCH] dax/bus: avoid deadlock when reading mapping attributes
+Message-ID: <axteDU9TzBawwPey@aschofie-mobl2.lan>
+References: <20261030050639.3462-2-weiguixiong@bytedance.com>
+ <axDSOfkSmZk6QBl8@aschofie-mobl2.lan>
+ <451788d5e97cba38274e663d2b7952c593e959be.e19995c7.8d63.48de.b345.af14b396801b@bytedance.com>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <451788d5e97cba38274e663d2b7952c593e959be.e19995c7.8d63.48de.b345.af14b396801b@bytedance.com>
+X-ClientProxiedBy: MW4PR04CA0124.namprd04.prod.outlook.com
+ (2603:10b6:303:84::9) To DS4PPF0BAC23327.namprd11.prod.outlook.com
+ (2603:10b6:f:fc02::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,102 +135,182 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202-s2500-mac-phy-support-v13-7-a2908fad2693@onsemi.com>
- <179631999173.3146.3476539071105534145@kernel.org> <CH0PR02MB7867190646137BC9441D9B40834B2@CH0PR02MB7867.namprd02.prod.outlook.com>
-Message-ID: <willemb.175d27d088f61@google.com>
-Subject: RE: [PATCH net-next v13 07/15] net: ethernet: oa_tc6: Support for
- hardware timestamp
-From: Willem de Bruijn <willemb@google.com>
-To: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>, 
-	"netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
-Cc: "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net" <davem@davemloft.net>, 
-	"kuba@kernel.org" <kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>, "robh@kernel.org" <robh@kernel.org>, 
-	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>, 
-	"parthiban.veerasooran@microchip.com" <parthiban.veerasooran@microchip.com>, "horms@kernel.org" <horms@kernel.org>, 
-	"corbet@lwn.net" <corbet@lwn.net>, "skhan@linuxfoundation.org" <skhan@linuxfoundation.org>, 
-	"rdunlap@infradead.org" <rdunlap@infradead.org>, 
-	"richardcochran@gmail.com" <richardcochran@gmail.com>, "andrew@lunn.ch" <andrew@lunn.ch>, 
-	"hkallweit1@gmail.com" <hkallweit1@gmail.com>, "linux@armlinux.org.uk" <linux@armlinux.org.uk>, 
-	"edumazet@kernel.org" <edumazet@kernel.org>, 
-	"piergiorgio.beruto@gmail.com" <piergiorgio.beruto@gmail.com>, "willemb@google.com" <willemb@google.com>, 
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, 
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>, 
-	"jerry.ray@microchip.com" <jerry.ray@microchip.com>, 
-	"ciprian.regus@analog.com" <ciprian.regus@analog.com>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS4PPF0BAC23327:EE_|LV8PR11MB8485:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6a0fabe9-992b-4fac-216c-08df572d68ca
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|376014|366016|23010399003|11063799006|4143699003|18002099003|22082099003|10067099003|56012099006|261021123027099003|261028144727099003|261021121427099003|261026121527099003|261022075727099003|261022105027099003|261026140227099003|261009223027099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info: lyeHfLWfRkULDEIpRecB2KCyD78FQn1dDjAZiyJsk4wc2Z3JdsOF4v9vsErvRVVt7JX8lbSAPZCHGK8RIbFmfzoMUylCpEgY8vNgg3NG2z/586cBK491vkfvj5/StT8iuXXKDL1iKPQp1gn5kYraf2vDAEJIw69FbANgi6F0p33D1+1njqm2CDRMIFcUV0tosWcnF5dcevvDIuu2GDmXQtcLBs+4Fb55vpAsepBngmeVXYEQqbLyNuSTMPeX4/dmn3sihLyP4rYmjtLoM5s9F6opQNNy61NCFhZVXuPLcnnpg5yGHcpUe4THjj1RGBkjpFxG/+A8+tDWUbghsOu9jTp8oZxAr/GTAEmmhqcVZMhyf1SufVzymBjGNahI10xxdHJV2GDki5CZFheWjRYHqy4wIjjUIXN4COQUvgBeg/eDaCZgLQr/F8tdkfDOCDB5yp994/NMyP9D4+9v0ZHoKVF4xXyvFEqoaU6ZZGk8EiTIVGttONYWYwnPjJ/IeSGTzFOBsFAtS9XA2OiHYA+tyj3lA0YL6Cn2wSDZkurcvN2M8mTb1tr0YpnmN/BOlAHOv00z0HhGp+eUGAfXXllR+MzmNsDF2jw2YIS74yfqaQXQv2qiSmWFLxyGeAyIz8erp4tiaEAQw9r+JhEALbGYIIZV4RMsz7IoisJyIDUp9ew=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPF0BAC23327.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(11063799006)(4143699003)(18002099003)(22082099003)(10067099003)(56012099006)(261021123027099003)(261028144727099003)(261021121427099003)(261026121527099003)(261022075727099003)(261022105027099003)(261026140227099003)(261009223027099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?L3A3dGNRSG9rbjdlU0lmd2NVRDd1Smd0NEdoc05jSFZXdWNuY3hScDRTWmN2?=
+ =?utf-8?B?cEpmSGh0ejZVOEtNNVlaNmRrVU5kdjlYNmNtTTU1STBUQzdneXB2cVJIUGIx?=
+ =?utf-8?B?cHJTWXJjcUlTL1kvRHlGRjhyL2REOGVhUlpZb2UwMWNCM3pONk1WVk51Y25s?=
+ =?utf-8?B?K1JaTzBBWVVHS3VTSmlQM2YyMW5qVGEvWnMwKzljQzRKa3JqVHpDaFYrVTE0?=
+ =?utf-8?B?bXJrQW9HZ3hKV0t1dldMZFFMMk1ORVNQRHh1SEdLR0NQMERGZmNOaUJoK3FJ?=
+ =?utf-8?B?WEh4SDRnUXZncWRUMmRuQ1RGU2lGKzRzdDBYZzFqUlp0UXpYNGJjQ1pQdGhN?=
+ =?utf-8?B?Q3ppMGtCRW9RS0htWU9yNkJMMUF1QXZXdEJITVBLU3JtSTFiZ0JvTFZ4Vk55?=
+ =?utf-8?B?TFlLMC9kQ1NmRXRjS05hRlBoeDBqUlhyK0poUGhxMFVHT0pHdzJBblVxY1Ro?=
+ =?utf-8?B?QXZUaW1YZmNCeVZYNHZ3aEpVVzFrR0hNaGx1QmYyYnkranlIeHFtczJXWFdq?=
+ =?utf-8?B?dm1MWndrTVZxWFVSamQwTGMweWFQZExFb0RzWnNpK2g3cHBvbnpIRksyWUt0?=
+ =?utf-8?B?RnVuUjUvWmxPeVBqSk4rU1dpTStSMzAxS3hQZ0hTNmZYYkhyOHYxdHQydm92?=
+ =?utf-8?B?SUJ5ZWR0VmUyYkVaa1lVODFRT1ByUExWcENmTXJYRFFKQTlUdlVTcCtUSFpK?=
+ =?utf-8?B?NlBFM0ZSK2htZ3lGZUNXd2tTdDRKdjF0Nm15L0F2UktjMG9hYmFmdlcwamU3?=
+ =?utf-8?B?MnQrS2dmVU1RWTNhb0h0dnQ0RFY0RkFmSTkxMlUzZEljNWNPbDRPOTZGa2cr?=
+ =?utf-8?B?aDFibzlPN2w3VFRxV0JRT1NmRmFqVTJKV1Vqb1VmenJ2N04wRW9qQjY1b2Y3?=
+ =?utf-8?B?YytNQjVNMC9WVFF0ZDQwTEp1NCtyNXhIZmZjaGtVRWJqd00wN2FFTDl0aXdT?=
+ =?utf-8?B?b1JhbDcwSjN5Q1pZVlNaejdCN3MzQ0xPSnNGVmRLQnNIYWNCSUh1azVnUzhw?=
+ =?utf-8?B?STg0RVVTQXhPVW44YUJmRHJ2UXMzcHFCLzlWbkNmKzN6c0dWY1NXTUM5WGhl?=
+ =?utf-8?B?RDFaTlFDb1FyeHJWT1JzTmE0d3h6SC9yOTVmVjBJL25TaldzWlVFOU0wZUJT?=
+ =?utf-8?B?N2RVdm40WU1Pc3ppa2dLZzV6amE2cWtzUXpxenh3Y1JoNkVsbG5kdm1IQWlO?=
+ =?utf-8?B?V09hcnVudTR5Wm02TEZYblNZVmdQb0xxSjA4SzdNS2VHTFRmY3lHWE5pbXZ0?=
+ =?utf-8?B?Z1lheXE2L2FRaDNpcXR3SHVuN2tvYTI1b3UwMVNJUlhOazMrZ0JXZGd3eFA3?=
+ =?utf-8?B?aXJnVGsrT3pVR3RPcDU3UlFwMlA4U2cyR0RkZ3I2eWE4MlIyMmtuc2U1c0tx?=
+ =?utf-8?B?aVBzYm51aHNRWUthMzFIUkNEK1FrRnlTV09lSmhCT0tJVmVTeG1ybS9pR2FM?=
+ =?utf-8?B?SU5zU1dxS3luSWFweEQzZEtNTnJGOHhhRWVhV1FtRUJJUktMK0NGTWNReVQ3?=
+ =?utf-8?B?ODh2ekZTWjAzNEFGNVFZRWt6a1ByKy9wa014aUlxT2NxSForc3FEaFJBSzF1?=
+ =?utf-8?B?S0VlNytrNHM1YUNlSzJNc3E3Q0kydmozTGxVejFxdkxYUlhvV1VGWENnOElX?=
+ =?utf-8?B?amY3d2RORElLamlybkg5VkhUMUxZdXkwR0kvZ3BKaEo3ZjduQWo4SGpFdGcz?=
+ =?utf-8?B?RVcyTDVLcitpT3lJNktsL2pHNUFaQjRtVFdheHRNRXNqZDB3MGVhU3pqa1hE?=
+ =?utf-8?B?K3YxclR3U3I2SUdyb3dUQW56V3FLd3ZGQnp2NkladE1tbklJNVliYzIrbVFU?=
+ =?utf-8?B?aENPR3pzK0kwY29SQ0NxVDR3cE9HbEhtRkpBNzV3bDl6UzhtZ2F0aGlHWUJF?=
+ =?utf-8?B?YWYzRDFwcFJCZDlzUnB0MHpPN2ZPQXRkY2VTUWRtSDJ5UlNMVkYxOUhzR2ZF?=
+ =?utf-8?B?SDJEY09oZjZNR2ZzclFIRzZwUjNETU05Sk5xMFVxczNKSTYwbmY4MGthUFhj?=
+ =?utf-8?B?L2dFRGhuNUgvWUdaQzYyRFBCVGFqS2ZudnlEbjdrS2E3VEtmYVpweTUvU2xT?=
+ =?utf-8?B?MFQ4Rmk4VlRGc3FPZkt3Ylc2K1lIYmg4akR3bXdha21rdm55ekp6NVY5cXBk?=
+ =?utf-8?B?c04raGJLbm5FOUYyQzk3Mnd5M1YxOU4vUis2dkY2WHJuVVdMUDlJNnlYMTRo?=
+ =?utf-8?B?WHRDVHFYWjFuc3pUMFkxMVJqR2p3bWlvNDlSam1iS0dBR2J6Z2VVZkZoemEy?=
+ =?utf-8?B?ZU1GVGRKQzdua1pDK2lDNStPdUlic3FQUVVMNGdzaDJQcWlLZHBRajhNZXc5?=
+ =?utf-8?B?SnNZdTd0RXVGQlFHcFpzclR2RVpjQjB4UHNyMnR3YjBlRGxscXBXSFNXVzVL?=
+ =?utf-8?Q?gqMGyIhGG9NLgQbs=3D?=
+X-Exchange-RoutingPolicyChecked: L3MoWLIe37jP4Hp9XU2c1kjEzdhI6IuUO8VTlrdyQ3HSCuCX1BhYOQcxXSVyWh3BNZDEW5kiu89iQgd6xTkNiZUMVhJbXxQ7ly7bOD2tny3koRqMTUHvzr7NXhG5sjcLqP108MZy1qjdQCel73XNUC8td6XWkLQju7hMOdiq/Nnr/m4Z21f4pLlg3GaTFlsLyLxNEQFAWbKQzSODNlVphnJDyNFZKTiiSYzeLmk2GYBFUqoUCDcFmUULyMBgMNII4w5xPHWFtarJMGmAjbqZr4SgkYQtjP/5zG2z9zKoPj5ljJoblLNFfBR5TfjmGfbPE2oxjaId+fE0eg0lIo+/Ig==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6a0fabe9-992b-4fac-216c-08df572d68ca
+X-MS-Exchange-CrossTenant-AuthSource: DS4PPF0BAC23327.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 02:21:05.5474
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: cKKGe4oz3uLPA/n6Le4o1ntl/u9YaR50qvV++5Zw2vX4gWVsWd7hYkrK2FVxRzKXSH9muEabv1sI9fwsiUFkcqJpxNrw/oZxFW3UkHy1M8o=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR11MB8485
+X-OriginatorOrg: intel.com
 
-Selvamani Rajagopal wrote:
+On Sun, Dec 06, 2026 at 11:02:39PM +0800, Guixiong Wei wrote:
 > 
-> > -----Original Message-----
-> > From: netdev-bot+sashiko@kernel.org <netdev-bot+sashiko@kernel.org>
-> > Sent: Thursday, December 3, 2026 9:47 AM
-> > To: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
-> > Subject: Re: [PATCH net-next v13 07/15] net: ethernet: oa_tc6: Support for hardware
-> > timestamp
-> > 
-> > 
-> > 
-> > > + tsc = tc6->ttsc_current_id;
-> > > + if ((tc6->ttsc_pending | tc6->ttsc_held) &
-> > > + BIT(tsc - OA_TC6_TTSCA_REG_ID)) {
-> > > + tc6->tx_hwtstamp_err++;
-> > > + return;
-> > > + }
-> > 
-> > [Severity: Medium]
-> > What frees a capture register if the MAC-PHY never reports the TTSCAx
-> > event for it?
-> > 
-> > Only oa_tc6_events_handle() clears ttsc_held, and only when a PTP clock
-> > is registered and STATUS0 has the matching bit set. On ifdown,
-> > oa_tc6_netdev_event()->oa_tc6_cleanup_tx_tstamp_skbs(tc6, true) does:
-> > 
+> > From: "Alison Schofield"<alison.schofield@intel.com>
+> > Date:  Thu, Dec 3, 2026, 10:22
+> > Subject:  Re: [PATCH] dax/bus: avoid deadlock when reading mapping attributes
+> > To: "Guixiong Wei"<weiguixiong@bytedance.com>
+> > Cc: "Dan Williams"<djbw@kernel.org>, "Vishal Verma"<vishal.l.verma@intel.com>, "Dave Jiang"<dave.jiang@intel.com>, <nvdimm@lists.linux.dev>, <linux-cxl@vger.kernel.org>, <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+> > On Fri, Oct 30, 2026 at 01:06:40PM +0800, Guixiong Wei wrote:
+> > > Reading a mapping's start, end, or page_offset attribute takes
+> > > dax_region_rwsem while holding a kernfs active reference. When
+> > > size_store() shrinks a device, it holds the rwsem while unregistering
+> > > mappings. Unregistration waits in kernfs_drain() for active references
+> > > to be released, so a concurrent attribute read can deadlock:
+> > > 
+> > >   Reader                         size_store()
+> > >   kernfs_get_active()
+> > >                                  down_write(dax_region_rwsem)
+> > >                                  device_unregister(mapping)
+> > >                                  kernfs_drain()
+> > >   down_write(dax_region_rwsem)
+> > > 
+> > > Setting range_id to -1 before unregistering does not break the cycle
+> > > because get_dax_range() checks it only after acquiring the rwsem.
+> > > 
+> > > Use down_write_trylock() and restart the read on contention. Returning
+> > > from the show callback allows kernfs to drop the active reference, so
+> > > mapping unregistration can finish. Keep active protection throughout
+> > > the callback to preserve the existing teardown synchronization.
+> > > 
+> > > The same inversion existed with the region device lock before it was
+> > > replaced by dax_region_rwsem, so the problem dates back to the
+> > > introduction of mapping devices.
+> > 
+> > Hi Guixiong,
+> > 
+> > Thanks for tracking this down. The change breaks the deadlock you describe,
+> > but I’d like to see a revision before taking it. IIUC the trylock and
+> > syscall restart can spin whenever the global dax_region_rwsem is contended,
+> > even during ordinary reads of unrelated mappings. AIO and io_uring can also
+> > turn the restart into -EINTR, so contention that previously caused a read
+> > to wait can now appear as an error.
 > 
+> Agreed. I will drop the trylock and restart_syscall().
+> > 
+> > Please look at the approach in 79c61899b5ee ("net-sysfs: remove rtnl_trylock
+> > from device attributes")? It uses `sysfs_break_active_protection()` so the
+> > callback can wait for the lock without blocking attribute removal. Would
+> > that work here with the lifetime of the mapping device and its parent, and
+> > the range_id check under the rwsem? If the callback needs to retain active
+> > protection, please explain what it protects. Does get_dax_range() need the
+> > write side of the rwsem?
+> Yes. get_device() on the mapping while the kernfs active reference is
+> still held, then break that reference, then take dax_region_rwsem for
+> read. The read side is enough. range_id is checked under the rwsem,
+> and the range fields are copied out before it is dropped. range_id < 0
+> returns -ENXIO, the existing error from get_dax_range().
 > 
-> Held bits prevent a late capture event from being attributed to the wrong skb.
-> We confirmed that this happened. That's why held bit mechanism was introduced.
+> The extra device reference keeps the mapping, and the mapping's
+> reference to its parent dev_dax, alive across put_device() in
+> unregister_dax_mapping(). That reference is dropped after the rwsem.
+> The callback does not need to keep the kernfs active reference.
 > 
-> Apart from SPI failures, which would have broader consequences, we have not seen 
-> any driver issue that would cause a missing event. Technically hardware issue could 
-> cause this, but we have no evidence of one. We would prefer to proceed with the current
-> implementation.
+> > 
+> > There also seesm to be another instance of the same lock inversion-
+> > unregister_dev_dax() holds the rwsem across device_del() and that can drain
+> > a size, mapping, or align store that is itself waiting for the rwsem. Could
+> > you confirm that path and say whether it can use the same fix or should be
+> > handled in a follow-up?
+> Confirmed. device_del() drains those stores while dax_region_rwsem is
+> held, and the stores are waiting for that rwsem. The same sequence
+> applies there: pin the dev_dax, break active protection, then take
+> the rwsem. I would handle that as a follow-up. Please say if you want
+> it in this patch.
 
-Is that complete?
+Hi Guixiong,
 
-Missing TTSCAx events do not require an SPI failure or hardware
-defect. This series targets a half-duplex 10BASE-T1S MAC-PHY (S2500
-explicitly tracks FramesAbortedDueToXSColls and
-FramesLostDueToIntMACXmitError): any TSC-tagged frame aborted by the MAC
-after excessive collisions, TX underflow, or carrier/link loss never
-departs onto the wire and never produces a TTSCAx capture. Likewise, in
-netif_close_many(), ndo_stop runs before NETDEV_DOWN: s2500_stop() calls
-phy_stop() and clears S2500_MAC_CTRL_TXEN while a TSC-tagged frame may
-still sit in the MAC-PHY TX FIFO (the author's own observation of late
-captures across close confirms frames remain buffered at stop time). If
-clearing TXEN or stopping the PHY aborts that frame, no event ever arrives.
+Please include the unregister_dev_dax() case in v2. Since both paths hit the
+same lock inversion and use the same fix, I’d prefer to review them together.
 
-Second, a single missed capture causes three compounding failures with no
-recovery short of unbinding the device:
-1) While the interface stays up, the skb sits on tc6->ttsc_skb_list
-   indefinitely with no timeout, pinning its socket's sk_wmem_alloc.
-2) oa_tc6_req_tx_hwtstamp() returns without advancing tc6->ttsc_current_id
-   when the current slot is busy, so one stuck register permanently blocks
-   all subsequent TX timestamp requests even while the other two registers
-   are free.
-3) On ifdown, oa_tc6_cleanup_tx_tstamp_skbs(tc6, true) promotes
-   ttsc_pending into ttsc_held, and only oa_tc6_events_handle() receiving
-   the missing STATUS0 bit ever clears ttsc_held. Thus down/up cannot
-   recover a stuck slot, and oa_tc6_hwtstamp_req_process() blocks
-   HWTSTAMP_TX_OFF forever (-ETIMEDOUT from oa_tc6_hwtstamp_post()).
+Please describe both paths in the commit log and explain how the size, mapping,
+and align stores handle the device being removed before they acquire dax_region_rwsem.
 
-Consider a TX tstamp expiry timeout (tracking submission/hold jiffies
-and reclaiming expired ttsc_skb_list entries as tx_hwtstamp_lost and
-expired ttsc_held bits after a bounded window, as standard across netdev
-PTP drivers), and let oa_tc6_req_tx_hwtstamp() search across all three
-capture slots instead of head-of-line blocking on ttsc_current_id.
+If that turns out to require a different fix or a separate change in behavior,
+got ahead and split it into its own patch in the same series.
 
-Optionally in a separate follow-up patch. This series is rather
-complete otherwise. But this is important enough to at least review.
+Thanks,
+Alison
+
+
+
+
+
+
+
+
+> 
+> > 
+> > Please include how you reproduced the hang and tested the fix.
+> 
+>   daxctl reconfigure-device --mode=devdax --force dax0.0
+>   daxctl disable-device dax0.0
+>   daxctl reconfigure-device dax0.0 -s 1G
+> 
+> Readers looped on mapping0/{start,end,page_offset}, which is what
+> daxctl list -M reads. size_store() returns -EBUSY while device_dax is
+> bound, so the device was disabled first. This then hung:
+> 
+>   daxctl reconfigure-device dax0.0 -s 0
+> 
+>   daxctl:  size_store -> devm_release_action -> device_unregister
+>            -> kernfs_drain
+>   readers: start_show / end_show / pgoff_show -> device lock
+> 
+> Thanks,
+> Guixiong
