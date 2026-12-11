@@ -1,51 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980647;
-	b=KZ8vIOr6ms9jWIVF4LOtVr1h/n5erseVN7sUXK3xeqdCbAyAAv2e5LNiMxvkRr9Cd5fL
-	 LcF1N5pusKd3qfkw2KTgyowAzI2KfRHHmHiSjCHiZfmGk27KVWWSbU99egeCWJ0xUynFS
-	 wuEfAUo8RfO4AZE/0BbY2SvqT6zBq3WPt/5OytauEd68gX9R4DoblB2ydEImVRetnWdwT
-	 N5RZwQKyvSJpX9QOTs1QC3VT0+TVHC4YX+pGKNhG6wfgFnh8QW+b7Hrjkvl9F+G4Br7dj
-	 54g+/++t9raTultYLtr7wzKLrcBmVR4/ylNtalKSyj4Q3FZtBqSWZEfvGQTgpgJg8CQ==
+	t=1796980653;
+	b=vZaCttAaKTx2wu8DeGZN49HZbqk/+l6Y3QAxUbUqochDf2JMH9d9w7d9G1gJg1shNiWV
+	 gwRdxJCjoRXfuH0CrjdeycojSISpHlk1TLt/WtPxWBWJUPiW/HFyiUtVvYgChoTzx/J8R
+	 2QZ/idiIyeOXno2rihoDwFL0bZGA4nMjV7ntTelcTusr7iRgQTSsjovNy9SDDB0SXNGnK
+	 re4DJ6VxPLJeypyM2SLULVMkaj2XK2iuzdXowsiXr5JGoDWS0YkbSen32e5tBSVK7DdRl
+	 LmlpnYTqCGSArgiRDqI7d9f0Z2p87Ujs5FyU4rJhGl+0rgPqPYfaDyyEK+mZ7JnCFwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980647;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=owG6ytAn2Mwqf6gABhfPj5MNH5NZPJCG41UrmYayRY4=;
-	b=XrJCGDjX7plpS5q1U6t94hAxnNkzZgHppmbdJF6TVDZs2BC1VOKm7DNPLFn4gnXh7Yc2
-	 nvpvhniiJ7/u+t/SHDk8egPqoEzQex8+SAuMVxZqw9v7TnpxwPHZxbSmc2GMrS/UcNVyh
-	 8w3yaAvwsWQQ3Oi0+YSQOQuKqSK1vL6kZ3LrlnKO8shGCrRiXSBTKJZeYzQx4SEmOUOLr
-	 unn7/9GS6j6rVQBI/kBkppPY80uLHZ1Fl4plyw+gh00aS9K77CNlctb3sFVnp5gIwkB5s
-	 hzVDZwvoi9VE9n7iNGhiY6qbCelP11PZo2sht0e0GWTQNCiDg3WJpQGFAbTChHFT0GQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980653;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Debian-User;
+	bh=p4+JapIEVLM/192DANkrKkLUwz85yGOI1LtuO4CU+LQ=;
+	b=q6PC4/GWfQBwXxBL7/hHURCdz6lJ5b5xEL3WZjJvSZ3dKKb4D0OI/Cq3fUOji6cRc29y
+	 ZH/3HPeLigL1vkjNGxkM4DtopiiF1HRWOrmozfl5QMTNCvCtIKDw4v2h7j2gOx0MWDl95
+	 2wcuXR3/Spep2hDuHpp93LPW92/dTNFrCg9a4tOZbqc4WWm3fIzeofoM8fmjCKe/lXdPH
+	 UnFpY55+CJc9VOIEIS4EPrCn1T+TpEhCJ20I95+oPxn1syIkEaLAM/wQYLmazsI8k/yD9
+	 +eKI+mFp0YkKO9j5noTqunJpYLWrV3BkoXTutqULB8PbvLx0jFbpLx4QT19VhGoTSVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="XwK/JEwB";
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=WKXfmETS;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64D12606A680;
-	Fri, 11 Dec 2026 09:17:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64D12606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D29E2606A31A;
+	Fri, 11 Dec 2026 09:17:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D29E2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=XwK/JEwB
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70963b231;
-	Fri, 11 Dec 2026 17:17:23 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	dmaengine@vger.kernel.org
-Cc: Frank Li <Frank.Li@kernel.org>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] dmaengine: ae4dma: initialize queue state before requesting IRQs
-Date: Fri, 11 Dec 2026 17:17:21 +0800
-Message-ID: <20261211091722.553790-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=WKXfmETS
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
+	:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=p4+JapIEVLM/192DANkrKkLUwz85yGOI1LtuO4CU+LQ=; b=WKXfmETSkQ5ilzx5SQXSLN1Xub
+	Vjjx7gF5LFtORuEvVsZF4gZzu8XrbL5cUg6QT/L/a/FkqKuzSIrvrxOzyc7scD0rhAwVkqVcO/ngo
+	v2Hcor34RTQSg8mhgtg+0AN/+zfm/crH7kcUV1agwe0vQ+r7Rnd+9Zw7w2OW/uTLO6vJ8SvDJSgup
+	qmOy26TUfZPH6HlyP9keefnTSA+J3zvtufOXSDUeWQGa7BFPctT8nPjjzS8CcXXBc246zrqc3u3C7
+	rCgMo6QrxU8Tdl83T6dMjUMYcGOXOQQQKpUrU1yUIY56tb1asbkq9qwHcJzdmaV2GWkF0+dZHaQ5j
+	w67w1NYQ==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <emfox@debian.org>)
+	id 1xbwkn-001DAU-1X;
+	Fri, 11 Dec 2026 09:17:26 +0000
+From: Emfox Zhou <emfox@debian.org>
+To: Even Xu <even.xu@intel.com>,
+	Xinpeng Sun <xinpeng.sun@intel.com>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: [PATCH v12 0/6] HID: intel-thc-hid: intel-ipts: support THC IPTS ports
+Date: Fri, 11 Dec 2026 17:17:06 +0800
+Message-ID: <cover.1796968819.git.emfox@debian.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,93 +71,120 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2646496fa03a1kunme68b5ba2cf6dd
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGksYVkNCTx1CHx9OT0odS1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=XwK/JEwBHjEqLvt3QQun1bM5ezLFZA568aTO+W86aj2FEu6xwD/YFffxl8TMxSjd0fNYrf9MbviQ35wrybL79ZOnH+IK+4ddsM60GdPmOxByQcwqu0NW/XPeo9/3sbnwnia4oi1jjmG6j0lvwFIH3bL29D7Cx6Vp+U4Y9QQiO30=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=owG6ytAn2Mwqf6gABhfPj5MNH5NZPJCG41UrmYayRY4=;
-	h=date:mime-version:subject:message-id:from;
+X-Debian-User: emfox
 
-ae4_core_init() requests each queue interrupt before the per-queue wait
-queue, command list and completion are initialized. request_irq() starts
-the line, and ae4_core_irq_handler() unconditionally calls
-wake_up(&ae4cmd_q->q_w), so an interrupt delivered in that window walks a
-zero-initialized wait queue head and dereferences a NULL entry in hardirq
-context.
+The THC ports on Tiger Lake, Lakefield, Alder Lake and Raptor Lake can
+run in IPTS mode: plain SPI with a private framing instead of the HIDSPI
+framing intel-thc-hid uses today. This adds a backend for them next to
+intel-quickspi and intel-quicki2c, on top of the same core.
 
-The controller is not reset and its interrupts are not masked before the
-requests either, so stale status left by kexec or by a previous user of
-the engine reaches the handler immediately.
+ 1/6: add the two core APIs IPTS mode needs
+ 2/6: add the IPTS driver framework and bring the port up
+ 3/6: receive reports
+ 4/6: add the HID device
+ 5/6: handle system sleep
+ 6/6: document the IPTS mode
 
-Initialize the queue state before the interrupt is published.
+The hardware facts this driver relies on - port IDs, the configuration
+block layout, frame codes and header sizes - were confirmed on a Surface
+Pro 8 with a 045e:0c37 controller.
 
-The crash seen when the injected interrupt arrives during the window:
-
- BUG: KASAN: null-ptr-deref in __wake_up_common+0x62/0x110
- Read of size 8 at addr 0000000000000000 by task sh/304
- Call Trace:
-  <IRQ>
-  __wake_up_common+0x62/0x110
-  __wake_up+0x36/0x60
-  ae4_core_irq_handler+0x99/0xb0 [ae4dma]
-  __handle_irq_event_percpu+0x115/0x430
-  handle_irq_event+0x59/0xc0
-  handle_edge_irq+0x1a1/0x360
-  </IRQ>
-
-Fixes: 90a30e268d9bd29dac63fece0509f9f8d4835d57 ("dmaengine: ae4dma: Add AMD ae4dma controller driver")
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/dma/amd/ae4dma/ae4dma-dev.c | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
 
-Tested on v7.3 (KASAN + LOCKDEP) in QEMU. The unmodified driver was built
-out-of-tree and bound to a QEMU edu PCI device through driver_override;
-the MSI vector was injected in the window after devm_request_irq().
-Before the patch the guest reports "BUG: KASAN: null-ptr-deref in
-__wake_up_common+0x62/0x110" with ae4_core_irq_handler() on the stack
-(3/3 runs); with the patch the same injection produces no splat. Builds
-with W=1 and default options are warning-free.
+Changes in v12:
 
+ - 1/6 is titled "Add two APIs for IPTS mode" now; both functions carry
+   full kernel-doc, and the reset function documents the 1 ms release delay
+   and the context of the call.
+   The APIs follow the naming suggestion from the v10 review:
+   thc_supported() for the THC port capability, thc_tic_reset() for the
+   touch IC reset, and the IPTS entry points drop the redundant "port"
+   (thc_ipts_start() and thc_ipts_stop()).
+ - The messages of 2/6 and 4/6 are rewritten to cover why, what and
+   impact, and the two function comments Even flagged are now full
+   kernel-doc.
+ - ipts.h is split: it keeps the PCI IDs and the device state,
+   ipts-protocol.h takes the configuration block, the frames and the SPI
+   settings, and ipts-hid.h the HID interface. The documentation follows.
+ - The frame buffers are allocated once, with kmalloc, from the
+   configuration block read during bring-up, and freed in remove(); the
+   resize path is gone, so a start after a resume reuses them. A start that
+   reports larger sizes, which is not expected, replaces them.
+ - The device side moves out of ipts-protocol.c into pci-ipts.c: the DMA
+   engines, the interrupt handlers, the recovery work item, the ring
+   read and the buffers. ipts-protocol.c keeps the protocol.
+ - The HID device is registered once, from probe and after the port is
+   up, and destroyed in remove(). port_start() and port_stop() no longer
+   add and remove it, so it is not torn down across system sleep and the
+   hidraw node survives.
+ - Declarations are sorted longest first, and comments that fit on one line
+   are kept to one line.
+ - A start that fails before the controller is taken out of reset no longer
+   quiesces or resets it; one that fails later still parks it in reset. A
+   recovery work item that finds a teardown in progress leaves the engine
+   alone.
+ - The interrupt tail no longer reopens the line while a reset is queued:
+   only a write waiting for its completion keeps it open, and the hardirq
+   masks the line and reports it handled while a reset runs, so an overrun
+   can neither spin the IRQ thread nor trip the spurious interrupt
+   detector.
 
-diff --git a/drivers/dma/amd/ae4dma/ae4dma-dev.c b/drivers/dma/amd/ae4dma/ae4dma-dev.c
-index 8de3bef41b58..6cf266280805 100644
---- a/drivers/dma/amd/ae4dma/ae4dma-dev.c
-+++ b/drivers/dma/amd/ae4dma/ae4dma-dev.c
-@@ -106,6 +106,10 @@ int ae4_core_init(struct ae4_device *ae4)
- 
- 		cmd_q->reg_control = pt->io_regs + ((i + 1) * AE4_Q_SZ);
- 
-+		INIT_LIST_HEAD(&ae4cmd_q->cmd);
-+		init_waitqueue_head(&ae4cmd_q->q_w);
-+		init_completion(&ae4cmd_q->cmp);
-+
- 		ret = devm_request_irq(dev, ae4->ae4_irq[i], ae4_core_irq_handler, 0,
- 				       dev_name(pt->dev), ae4cmd_q);
- 		if (ret)
-@@ -133,9 +137,6 @@ int ae4_core_init(struct ae4_device *ae4)
- 		writel(lower_32_bits(cmd_q->qdma_tail), cmd_q->reg_control + AE4_Q_BASE_L_OFF);
- 		writel(upper_32_bits(cmd_q->qdma_tail), cmd_q->reg_control + AE4_Q_BASE_H_OFF);
- 
--		INIT_LIST_HEAD(&ae4cmd_q->cmd);
--		init_waitqueue_head(&ae4cmd_q->q_w);
--
- 		ae4cmd_q->pws = alloc_ordered_workqueue("ae4dma_%d", WQ_MEM_RECLAIM, ae4cmd_q->id);
- 		if (!ae4cmd_q->pws) {
- 			ae4_destroy_work(ae4);
-@@ -143,8 +144,6 @@ int ae4_core_init(struct ae4_device *ae4)
- 		}
- 		INIT_DELAYED_WORK(&ae4cmd_q->p_work, ae4_pending_work);
- 		queue_delayed_work(ae4cmd_q->pws, &ae4cmd_q->p_work,  usecs_to_jiffies(100));
--
--		init_completion(&ae4cmd_q->cmp);
- 	}
- 
- 	ret = pt_dmaengine_register(pt);
--- 
-2.43.0
+v11: https://lore.kernel.org/linux-input/cover.1796215044.git.emfox@debian.org/
+v10: https://lore.kernel.org/linux-input/cover.1795794049.git.emfox@debian.org/
 
+Emfox Zhou (6):
+  HID: intel-thc-hid: intel-thc: Add two APIs for IPTS mode
+  HID: intel-thc-hid: intel-ipts: Add the IPTS driver framework
+  HID: intel-thc-hid: intel-ipts: Receive reports
+  HID: intel-thc-hid: intel-ipts: Add the HID device
+  HID: intel-thc-hid: intel-ipts: Handle system sleep
+  HID: intel-thc-hid: intel-ipts: Document the IPTS mode
+
+ Documentation/hid/intel-thc-hid.rst           | 146 ++++-
+ drivers/hid/intel-thc-hid/Kconfig             |  13 +
+ drivers/hid/intel-thc-hid/Makefile            |   5 +
+ .../hid/intel-thc-hid/intel-ipts/ipts-hid.c   | 287 +++++++++
+ .../hid/intel-thc-hid/intel-ipts/ipts-hid.h   |  10 +
+ .../intel-thc-hid/intel-ipts/ipts-protocol.c  | 435 +++++++++++++
+ .../intel-thc-hid/intel-ipts/ipts-protocol.h  | 122 ++++
+ drivers/hid/intel-thc-hid/intel-ipts/ipts.h   | 108 ++++
+ .../hid/intel-thc-hid/intel-ipts/pci-ipts.c   | 577 ++++++++++++++++++
+ .../intel-thc-hid/intel-thc/intel-thc-dev.c   |  55 ++
+ .../intel-thc-hid/intel-thc/intel-thc-dev.h   |   2 +
+ 11 files changed, 1762 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/hid/intel-thc-hid/intel-ipts/ipts-hid.c
+ create mode 100644 drivers/hid/intel-thc-hid/intel-ipts/ipts-hid.h
+ create mode 100644 drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c
+ create mode 100644 drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.h
+ create mode 100644 drivers/hid/intel-thc-hid/intel-ipts/ipts.h
+ create mode 100644 drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c
+
+This applies on top of the base below with three prerequisites, in this
+order:
+
+  [PATCH v3 0/5] HID: intel-thc-hid: intel-thc: DMA lifetime fixes
+  https://lore.kernel.org/linux-input/cover.1795791500.git.emfox@debian.org/
+
+  [PATCH v8] HID: intel-thc-hid: intel-thc: restore PRD table capacity
+  https://lore.kernel.org/linux-input/20261127234500.424242-1-emfox@debian.org/
+
+  [PATCH] HID: intel-thc-hid: intel-thc: raw spinlocks for registers
+  https://lore.kernel.org/linux-input/20261119091311.471920-1-emfox@debian.org/
+
+The first gives the DMA engines a lifetime, the second keeps a PRD table
+from overrunning after a reset, and the last makes the port regmap safe to
+write from the hardirq handler under PREEMPT_RT. The receive path relies on
+the first two, and the hardirq handler on the last.
+
+The base-commit below is the tree those prerequisites apply to. The six
+patches here apply on top of them, not to the base alone: 1/6 extends the
+core file the first series rewrites.
+
+base-commit: 4f048c56c2697000105a75c28b918ae76f11fcef
+prerequisite-patch-id: 1921888f4500ace81255e73142f40b89e4a75fd2
+prerequisite-patch-id: e87bd84cb62f9d122e80b0636ec02103ee4eef96
+prerequisite-patch-id: 682e6eeea6eb7792c7b2f00b14226cb9a3d1c56c
+prerequisite-patch-id: efd51e0ca2778c5028ba030ddfaee6da5a82622d
+prerequisite-patch-id: 1fa0e32622986734adb7ce7040400f169bc26f2b
+prerequisite-patch-id: 06a128cb2c3db1f80116b314d11d69cda0d4dce0
+prerequisite-patch-id: 43d98d6a21a1de0fe554e408e6657f6d90f0fcb7
