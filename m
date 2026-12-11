@@ -1,95 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796981552;
-	b=igtCdpTKyFeXo5ZGRSSNqI2phylNA/1P7C8qqUe3nczRYSAy6J0dkSan8PkYIhpx06P1
-	 i01BnlvCFpviQxy/RmKI9EB2ED/w8TE+yQMtxCswJ5YVcsBcDK2s+bj+6XlTmLtKVI7O+
-	 8/DyiAbavEnmNAB1r/KAZLTa++UxNO9x9PBaYU27B2SZc1VirMkBzR15vhIPcYxX0QMUW
-	 sNgMs6q/61NqIl6PGvwt1Fzm0cB8OMtBDoV+iuOpuUaJkpE4dh8NiP/DgGAUr0w7sgv0H
-	 Jf+7DtSKvLjvGTf5OA2sjQq9iHPAN3hlJS6t4pNUw7cg/e71vvxTdJWwfYrd698VE9A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981552;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=WyEcxA+NNDmqBk6xCDML94ElyoPKJbW55MKQPq0HaBs=;
-	b=JWMu3BPkBqXa6Aq1nmD5ZX9PBeA6udLaAzVOpgw96tDIMBWOzesL1XKHZvcC0s0OQWyy
-	 ke/BhsraS3ta+cWHZ4N1XlK9XEcIeAGPOrw2z6fUxoOyaY4K7AN6JrVV6xuCkySU1AJwB
-	 yc3BRGgkp4Q+MwpFucxQLcc7bFZ/Q76dMR3IlW/dsjKJVi/9TG71X+6z6T5vugKLzKzg4
-	 fj1y4eBffyqp1t52kW3qhJiTz5P2iFpTBZVrgRgrGrtZk9xq4I0FXO96Eef6Uf9u2R0Wb
-	 zcM8xEYvTh9q909zie4i4J+Q945EyT2hRz531AhJGPaFIkUxDcjmbdOONfOEQ8phdTA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dnvPcBpz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796981566;
+	b=HDLtLG6LLhHmWTS/7c4WGhOfVOptU9zG57nV6gGy8eM5yUK31LYGcCdcFz0xv9h6XsvF
+	 ryvmUdpCdnt6VigVTIqERGh6ZdXGMDXbShmZBFXUu+/419T2c0txJRTLzdTBczZYaPdMX
+	 p/misK1FDLo4ibCI/dFNWDjyMkJV6ZmZAZM8Ee14uyE2OjU9POuWfBQtnE2AvydIjnnW1
+	 ExDjNmGRfCzm22QT3F8due3S8Cg6Oybve74cN0Kbk8uKMyBrPkvNypVqFIXsyG7wuPaxJ
+	 8Zt21+4rBKTRDKTz8xksPpID/iu/RY7hXj6/XCXCTCBjxjpu6+2jPOS/CARo7oeGS7g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981566;
+	h=DMARC-Filter:DKIM-Signature:Reply-To:To:From:Subject:X-Original-From:
+	 Received:X-Lms-Return-Path:References:Cc:Date:Message-Id:User-Agent:
+	 Content-Transfer-Encoding:Content-Type:Mime-Version:In-Reply-To;
+	bh=CnAH3PSKKYwPYrvUWxVjnsjAtubqKwJHVt0ZnWq47FM=;
+	b=kccBXwAqW4cafXWwSg2JGD97rIP/SqthxFp5RAgHYExP5Y3JOIKERwOHrbUorQOHqCm7
+	 VLiNLhBcOig2ziVXBUY11VY8165/84btscWWf/mjN9UQyUXH+EfAMsljZCEe37ZdBxbGT
+	 HrN8xH/ZYAihhcEpqXl3EoUcMnFF3xNDMlaUp+atWtpztPQwT2fFFr2IuvP5iP/CnL6oB
+	 dqHRm5wzEXKjS0NPJRrduS0qWFVR4nhgPO424ElaqZwyyyd6GHiLK0t3rcmvmajCOQnMX
+	 1LRQS52GqbquuXTrAKV0O3yF0kvtx/PWzMPFQLevwRWez1wWOVEqSTcPAPEYP9wuhWg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=fygo.io;
+	spf=pass smtp.mailfrom=fygo.io;
+	dkim=pass header.d=fygo.io header.i=@fygo.io header.a=rsa-sha256 header.s=lark2612080907 header.b=otKqQapG;
+	arc=none smtp.remote-ip=209.127.231.51
+Received: from va-2-51.ptr.blmpb.com (va-2-51.ptr.blmpb.com [209.127.231.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E087B606A325;
-	Fri, 11 Dec 2026 09:32:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E087B606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B9E606A327
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:32:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4B9E606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dnvPcBpz
-Received: from [IPv6:::1] (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: lst@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 3D873201C37;
-	Fri, 11 Dec 2026 10:32:29 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796981549;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=WyEcxA+NNDmqBk6xCDML94ElyoPKJbW55MKQPq0HaBs=;
-	b=dnvPcBpzcFt7DNbSYhr0M4uXB5YglsztS9oVypTi7Oo5cDa4DMyN1EKIWzxmCxJ2RjvWV1
-	wsRqEFNdF3NuDyKr5te4UuwiHUPP01kVSI/wBtlBX4joWUxu7Z6r/3R2yO4ii29LQZtkR8
-	54FQt5L+Lld5KRkKrCvF1268ONovnOmOTyyVaxz+hNiymacgD5e+ayzVNYTzM3aApREv3q
-	pRfBsPJ2YCMe89FzAIXy5QSRIXGpl+Lugws1Awx/dcyHwDgRFNkQbALwfQxkG7AaDbkZTw
-	NywJYgL6mBgrWGqUYlRrfSRc0lpRqqWyOfVNcIZlHLNNy2Cd6yxQaEnzLPhkqw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796981549;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=WyEcxA+NNDmqBk6xCDML94ElyoPKJbW55MKQPq0HaBs=;
-	b=Ar9t/qkV8ozWoH+7tzpmPYD9IGZ+jmQ+usnlnDGIolu88NxAo1RoeQj4qqfFGPajBf3a3+
-	Yg0U7GVBqI7XcFDKHDhRS3r0UfqX/4R9fzhIZMWOtsdcKxBMw6X6cm5I8IA2FBiONbo/Rq
-	rFYB8EA0IIx7TH5dA1wd5eTD8WeW2bIMk3kjrQoCCiHKMmzNkBgWHLUDbXE6WHIzEfgcTf
-	b0yJ5l6TG5U5Hw89wbBYvKF1XWu94YUVNvPmchNc94d/6EFnl62lnRGt+r/2LU0kdrkDaC
-	m4Gj9acCKrp6wK7Ul372u9YY4OdStyE/bx/+8ljEOfk+yj/l7WirVNDLphBFzA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=lst@pengutronix.de smtp.mailfrom=l.stach@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796981549; a=rsa-sha256;
-	cv=none;
-	b=cW/yDppvsZ5w0XsBo/mddQ7Ww0LpsnmrTwCn/h5dOsWjtY733DBPIHBYNogJaMoXOSqe3V
-	+QYbTrnDlziiYW3mNai7gYT23CWoW5arDhMsILJuvHv+cGgJheda5RsVHkL3Dmi2XEuajf
-	n4ue40votFyqPbpz5bHMTUckJXnZfY1Uc5V5v/S6nWJfQAUgyJGnnV7dTecbcXkGK5P4Hq
-	Icad+IBsCFcm2TgKgShJynlmcEVjEoQYrH+AJGLh49eOqe5aCrtxRIfBfqDBV3ZBnHidVs
-	1MM2NWzsh2jmHh/4NqQKHOmjBNjGoowop03w4k5Q76IPVIb4qIzAXLWPzpZe5g==
-Message-ID: <61d85becd1fde7362e25bfa0eccfa64473c0a4cb.camel@pengutronix.de>
-Subject: Re: [PATCH 2/7] drm/etnaviv: Register the cooling device last and
- unregister it first
-From: Lucas Stach <l.stach@pengutronix.de>
-To: Christian Gmeiner <christian.gmeiner@gmail.com>, Russell King	
- <linux+etnaviv@armlinux.org.uk>, David Airlie <airlied@gmail.com>, Simona
- Vetter <simona@ffwll.ch>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard	 <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>
-Cc: kernel-dev@igalia.com, etnaviv@lists.freedesktop.org, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Christian
- Gmeiner	 <cgmeiner@igalia.com>, stable@vger.kernel.org
-Date: Fri, 11 Dec 2026 10:32:28 +0100
-In-Reply-To: <20261120-etnaviv-gpu-freq-trace-v1-2-445fc6eacddf@igalia.com>
-References: <20261120-etnaviv-gpu-freq-trace-v1-0-445fc6eacddf@igalia.com>
-	 <20261120-etnaviv-gpu-freq-trace-v1-2-445fc6eacddf@igalia.com>
-Content-Type: text/plain; charset="UTF-8"
+	dkim=pass (2048-bit key) header.d=fygo.io header.i=@fygo.io header.a=rsa-sha256 header.s=lark2612080907 header.b=otKqQapG
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=lark2612080907; d=fygo.io; t=1796981554; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=CnAH3PSKKYwPYrvUWxVjnsjAtubqKwJHVt0ZnWq47FM=;
+ b=otKqQapGMsk2TTpoDxaKpDaS+QlHXrxFLnZhA98SIGpNDD+pg8QJ61egqUqRqV+MtMV6EH
+ thxobOp88rT6R5/Rk/YNlslpFsrqHExF0omQa5qCOvtF5rEOYg+Jj1WhWjdCheD6+L5e7Q
+ FEIkFPS0Xt0vqZFOIjCkmaNimOH+mKkxT4lis2O6QBxWb0W7sh3uDUszSXtX2IbHUc7yth
+ IiK83ta30UGJcpVZh0bXwHSl9EDMic378jItD8OdRdok1iCytqYjZJzlxNLK/pkPhQIVtU
+ Y+Enmqqxvsy1Na3NpgIgdwoFSvFAiylhhzHyXWDjJVSZ+J0w/Eto6UDgVnGr0w==
+Reply-To: yukuai@fygo.io
+To: "Chandradhar Kumar" <chandradhar.2003@gmail.com>, <song@kernel.org>, 
+	"yu kuai" <yukuai@fygo.io>
+From: "yu kuai" <yukuai@fygo.io>
+Subject: Re: [PATCH v5 0/3] md: enforce MD_SB_DISKS bounds across v0.90 superblock paths
+X-Original-From: yu kuai <yukuai@fygo.io>
+Received: from [192.168.1.104] ([39.182.0.158]) by smtp.larksuite.com with ESMTPS; Fri, 11 Dec 2026 09:32:32 +0000
+X-Lms-Return-Path: <lba+26b1bc331+5170e5+vger.kernel.org+yukuai@fygo.io>
+References: <20261117092053.10884-1-chandradhar.2003@gmail.com>
+Cc: <xiao@kernel.org>, <magiclinan@didiglobal.com>, 
+	<linux-raid@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
+	<syzbot+9e3014263a35700ab49b@syzkaller.appspotmail.com>
+Date: Fri, 11 Dec 2026 17:32:28 +0800
+Message-Id: <62a27830-e5c7-4d38-9335-00e0b977f7af@fygo.io>
+User-Agent: Mozilla Thunderbird
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,123 +68,82 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+In-Reply-To: <20261117092053.10884-1-chandradhar.2003@gmail.com>
 
-Am Freitag, dem 20.11.2026 um 11:40 +0100 schrieb Christian Gmeiner:
-> From: Christian Gmeiner <cgmeiner@igalia.com>
->=20
-> etnaviv_gpu_bind(..) registers the cooling device before the workqueue,
-> the scheduler and the clocks are set up, and etnaviv_gpu_unbind(..)
-> unregisters it after they are gone. So a cooling request can come in
-> while the GPU is not set up yet or already torn down.
->=20
-> With CONFIG_PM the GPU is runtime suspended at these points and the
-> request only stores the new state. Without CONFIG_PM
-> pm_runtime_suspended(..) always returns false and the request accesses
-> a GPU whose clocks are off.
->=20
-> Register the cooling device as the last step of bind and unregister it
-> as the first step of unbind. A following patch makes cooling requests
-> wait for the queued jobs and needs this order too.
->=20
-> Fixes: bcdfb5e56dc5 ("drm/etnaviv: add etnaviv cooling device")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Christian Gmeiner <cgmeiner@igalia.com>
+=E5=9C=A8 2026/11/17 17:20, Chandradhar Kumar =E5=86=99=E9=81=93:
 
-Reviewed-by: Lucas Stach <l.stach@pengutronix.de>
+> The legacy v0.90 superblock format (mdp_super_t) embeds a fixed-size
+> array of MD_SB_DISKS (27) disk descriptors (sb->disks[27]). Currently,
+> several configuration, metadata load, and sysfs store paths do not
+> enforce this upper bound, allowing mddev->raid_disks, rdev->raid_disk,
+> or rdev->desc_nr to exceed MD_SB_DISKS - 1 and trigger an out-of-bounds
+> array access in super_90_sync():
+>
+>    UBSAN: array-index-out-of-bounds in drivers/md/md.c:1740:29
+>    index 124 is out of range for type 'mdp_disk_t [27]'
+>
+> To keep each logical change self-contained and easier to review, v5
+> splits the fix into a 3-patch series:
+>
+> - Patch 1/3 hardens on-disk v0.90 metadata loading, validation, and
+>    synchronization (super_90_load(), super_90_validate(), and
+>    super_90_sync()), preventing the out-of-bounds access reported by
+>    syzbot.
+> - Patch 2/3 validates raid_disks and maintains mddev->max_disks when
+>    configuring v0.90 arrays via metadata_store() and md_set_array_info().
+> - Patch 3/3 enforces max_disks and MD_SB_DISKS bounds across all
+>    branches of raid_disks_store() and slot_store() so out-of-range sysfs
+>    configurations are rejected upfront.
+>
+> Changes in v5:
+> - Split the monolithic patch into a 3-patch series.
+> - Use 64-bit signed arithmetic (s64)mddev->raid_disks - mddev->delta_disk=
+s
+>    and reject negative disk or pre-reshape counts in metadata_store() and
+>    md_set_array_info().
+>
+> Changes in v4:
+> - Cast sb->delta_disks to s32 before subtracting in super_90_load() so
+>    shrinking reshapes do not zero-extend negative deltas.
+> - Check pre-reshape disk count against MD_SB_DISKS in metadata_store()
+>    and md_set_array_info().
+> - Update Fixes tag to commit 1a33a379e678 ("md: reject v0.90 arrays with
+>    too many devices").
+>
+> Changes in v3:
+> - In super_90_load(), also validate sb->delta_disks (for minor >=3D 91)
+>    and active/sync disk raid_disk indices against MD_SB_DISKS.
+> - Move the rdev->desc_nr bounds check to the top of super_90_validate()
+>    before the mddev->pers =3D=3D NULL branch indexes sb->disks[], and che=
+ck
+>    desc->raid_disk < MD_SB_DISKS before assigning rdev->raid_disk.
+> - Reject n > INT_MAX in raid_disks_store() to prevent signed overflow of
+>    mddev->raid_disks prior to metadata_store().
+> - Update mddev->max_disks in the info->raid_disks =3D=3D 0 branch and the
+>    non-persistent branch of md_set_array_info().
+>
+> Changes in v2:
+> - Drop early return in super_90_sync() so rdev->sb_size and sb_page are
+>    initialized before sync_sbs() sets rdev->sb_loaded =3D 1.
+> - Do not reset rdev2->desc_nr =3D -1 or zero sb->this_disk on skip; inste=
+ad
+>    populate sb->this_disk as faulty/removed with rdev->desc_nr.
+> - Validate mddev->raid_disks and set mddev->max_disks in metadata_store()=
+,
+>    and move the raid_disks_store() check above the reshape/active branche=
+s.
+>
+> Chandradhar Kumar (3):
+>    md: validate v0.90 superblock disk bounds on load and sync
+>    md: maintain max_disks for v0.90 arrays in metadata_store and ioctl
+>    md: enforce max_disks and MD_SB_DISKS in raid_disks and slot sysfs
+>      stores
+>
+>   drivers/md/md.c | 89 +++++++++++++++++++++++++++++++++++++++++++++++--
+>   1 file changed, 86 insertions(+), 3 deletions(-)
+Applied
 
-> ---
->  drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 42 ++++++++++++++++++-----------=
-------
->  1 file changed, 22 insertions(+), 20 deletions(-)
->=20
-> diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etna=
-viv/etnaviv_gpu.c
-> index 2a15ae6135f5..2a56bdf2510a 100644
-> --- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-> +++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-> @@ -1808,19 +1808,9 @@ static int etnaviv_gpu_bind(struct device *dev, st=
-ruct device *master,
->  	struct etnaviv_gpu *gpu =3D dev_get_drvdata(dev);
->  	int ret;
-> =20
-> -	if (IS_ENABLED(CONFIG_DRM_ETNAVIV_THERMAL)) {
-> -		gpu->cooling =3D thermal_of_cooling_device_register(dev->of_node, 0,
-> -								  dev_name(dev),
-> -								  gpu, &cooling_ops);
-> -		if (IS_ERR(gpu->cooling))
-> -			return PTR_ERR(gpu->cooling);
-> -	}
-> -
->  	gpu->wq =3D alloc_ordered_workqueue(dev_name(dev), 0);
-> -	if (!gpu->wq) {
-> -		ret =3D -ENOMEM;
-> -		goto out_thermal;
-> -	}
-> +	if (!gpu->wq)
-> +		return -ENOMEM;
-> =20
->  	ret =3D etnaviv_sched_init(gpu);
->  	if (ret)
-> @@ -1840,20 +1830,32 @@ static int etnaviv_gpu_bind(struct device *dev, s=
-truct device *master,
->  	INIT_WORK(&gpu->sync_point_work, sync_point_worker);
->  	init_waitqueue_head(&gpu->fence_event);
-> =20
-> +	if (IS_ENABLED(CONFIG_DRM_ETNAVIV_THERMAL)) {
-> +		gpu->cooling =3D thermal_of_cooling_device_register(dev->of_node, 0,
-> +								  dev_name(dev),
-> +								  gpu, &cooling_ops);
-> +		if (IS_ERR(gpu->cooling)) {
-> +			ret =3D PTR_ERR(gpu->cooling);
-> +			gpu->cooling =3D NULL;
-> +			goto out_clk;
-> +		}
-> +	}
-> +
->  	priv->gpu[priv->num_gpus++] =3D gpu;
-> =20
->  	return 0;
-> =20
-> +out_clk:
-> +	gpu->drm =3D NULL;
-> +	if (!IS_ENABLED(CONFIG_PM))
-> +		etnaviv_gpu_clk_disable(gpu);
-> +
->  out_sched:
->  	etnaviv_sched_fini(gpu);
-> =20
->  out_workqueue:
->  	destroy_workqueue(gpu->wq);
-> =20
-> -out_thermal:
-> -	if (IS_ENABLED(CONFIG_DRM_ETNAVIV_THERMAL))
-> -		thermal_cooling_device_unregister(gpu->cooling);
-> -
->  	return ret;
->  }
-> =20
-> @@ -1864,6 +1866,10 @@ static void etnaviv_gpu_unbind(struct device *dev,=
- struct device *master,
-> =20
->  	DBG("%s", dev_name(gpu->dev));
-> =20
-> +	if (IS_ENABLED(CONFIG_DRM_ETNAVIV_THERMAL))
-> +		thermal_cooling_device_unregister(gpu->cooling);
-> +	gpu->cooling =3D NULL;
-> +
->  	destroy_workqueue(gpu->wq);
-> =20
->  	etnaviv_sched_fini(gpu);
-> @@ -1887,10 +1893,6 @@ static void etnaviv_gpu_unbind(struct device *dev,=
- struct device *master,
-> =20
->  	gpu->drm =3D NULL;
->  	xa_destroy(&gpu->user_fences);
-> -
-> -	if (IS_ENABLED(CONFIG_DRM_ETNAVIV_THERMAL))
-> -		thermal_cooling_device_unregister(gpu->cooling);
-> -	gpu->cooling =3D NULL;
->  }
-> =20
->  static const struct component_ops gpu_ops =3D {
+--=20
+Thanks,
+Kuai
