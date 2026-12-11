@@ -1,89 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797029659;
-	b=UrFdcheY7ZVXMXfh9W7Vq5dymmhWp7AJRBHazupomV3PGQM/zi4PiHpTGycEYfE6FPL8
-	 7iVy/TOcVPo+Mqi718eSq2c/zXMFMilam9ppp16DSXkvzAwZp2MQhLC0oZxsRFSzzjvTE
-	 9VEM93M94ywHWF/oSfiKKhcnR/rNckB894dpncAidD8x8p/x4EV1caUgyjnWXtHADH/1v
-	 V4qIsE9F5j7awfdTlQ+CCREb5314auJWT6v4CNU6J6rUBqwm0ACkCGC2IDE4f0FNoegjT
-	 b70dlapQfbFF2Ev6TxDFnx3LSLscxH4WPJBHgkFTv+nuRx95737e803DyI2RYNU7tow==
+	t=1797029759;
+	b=XWSIX6dm9dI2gGdcvfM1bPuA+C6/p+hCYS2hulwnDWkY9Dh82LqSRGbwH5q+2/v8ue5X
+	 gsoMWJo2zkx3ciV+CLWAHcif4pvEaKB9+VzRHDb4PHf6lXnZS6aef20HWP10uRx4x1+4X
+	 pkCh/MVK7qGfvwid7d6EKtMkiNF58bck4rwVwLkCtHzu/lsUCOVLJhN9ouzWhF1V1M4J5
+	 9pHYn0nrfKi1tFErBRdIDuw2IRvsCLqtx3fZUI5Wud8luPv08qVY1otZzwxcTqcPxjqi3
+	 UJhdmqNixAHaYuCXT26UXbLbwRjVwnV3+oPRUkg8RcM581r5Zipnu/2vrWO1YuTicZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797029659;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=uiA4+yeH5ClRgZTylgaM7kpLH1Ya1o5wA5TEqzgwxHw=;
-	b=DS4YiIMXm8n6omAN+zU5LdozCKcQfteEb9yILxf38bNl6X0YTXJyijwjrRbv8/wYtJfl
-	 VATu1nE0WA+ueTiIKQePCBHgN/w2zIDXg4TFVKc/nuIkfK94yl7SD0JrbGL3vdal0vnjl
-	 vLFsPdUMDOwdDbcGu2m+uCwsY/64doy0Cz7HScVcZIPRT67tb3E+8VfBUPJAbII0YCrTy
-	 EE/NXiwOmur1H7GLKyGoMUONXykrBCwgmwFQvVkX8GRJmSgx5ICTfxJCiWFKBIrqpgmR8
-	 aV9nu3LpcRuBocvgr7e75Fx1DKYJSnNn4jFROQoCPNm7I+zmr219T2JDP6bqOgZDLwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797029759;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=b0KJqKBV446z0zzfFgHkzY5VXCZgdntWU/awX2TmaAw=;
+	b=5mUz+R/KjDW1xeBzN5o2l8vQ2v2niVJNZq+Xt0xHwlmjInLHrKmxPSlZahSOIFrrlB0+
+	 CGLv2/wbIB3MoS74YnQSyDoQdE/VFuMzK8G3Ll+mUfJoLNAo72sIfSzcyZhWB2s3FqQJk
+	 yxShMQ4OVyRhn3VoEDaYkzKL4mXmmsZcv34taeMG937SOOW/IX2e8+hh8Z+CUpFCZj8RB
+	 pzkemHbmiCT+FSsPCEvoAkcy1eSE/d4LuJkMALbNw1ijbKiuAIbc4ZEwKUpffvBpg6HpY
+	 HmB3W7rmm+/J+S1yBLvK0Bif/pfuyZZFvWXyekbSTD54IXqfbw9fBOQCK2reujetZVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Kn3kxEMB;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EzunxUqC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A3F8606A31D;
-	Fri, 11 Dec 2026 22:54:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A3F8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 011A9606A31A;
+	Fri, 11 Dec 2026 22:55:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Kn3kxEMB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797029658; x=1828565658;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=uiA4+yeH5ClRgZTylgaM7kpLH1Ya1o5wA5TEqzgwxHw=;
-  b=Kn3kxEMBDZkfozdKcgy2GzZDX28mYd0w9L9Tyam1emJ/6KNHzQ3U8BDo
-   BODYFn/Q/T8EhqqYt67RJxkndz9u4gDEO/FlKa31+TaqNqYtN5xfp4plo
-   /DeLsh/HC68WnfvC7Tl59URoc/7aiFi/xSTA9k/gQA2ef7jA4n/crbJhg
-   ffuVeJacaO85dt04unP8BHYvoYdNKKJ2dCQdMBAx7NZVpz8d3oH0W419s
-   teBacCp9i8ST71QyR2ve/XXRaiJY7vwCLeJiINFGpu1VIkN+xB6JV9rxA
-   /2EdymVTLRsDyffU/wRL9oTpB+Le5UFD3IXDsOkWw5r1ugB8EQPvu10x+
-   g==;
-X-CSE-ConnectionGUID: NI8Da6wYRRKnRoSKuSta0Q==
-X-CSE-MsgGUID: loxzCtVQSfisJfDeDxsC7A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6065275"
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="6065275"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 14:54:18 -0800
-X-CSE-ConnectionGUID: sXvXZvn0RR60Qb1HGLIPuA==
-X-CSE-MsgGUID: awkax7xERdKI64GmwfFgsA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="16182345"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa001.jf.intel.com with ESMTP; 11 Dec 2026 14:54:11 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xc9VA-00000000BNP-0tNH;
-	Fri, 11 Dec 2026 22:54:08 +0000
-Date: Sat, 12 Dec 2026 06:53:31 +0800
-From: kernel test robot <lkp@intel.com>
-To: Vincent Guittot <vincent.guittot@linaro.org>, mingo@redhat.com,
-	peterz@infradead.org, juri.lelli@redhat.com,
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
-	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
-	linux-kernel@vger.kernel.org, lukasz.luba@arm.com,
-	rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org,
-	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com,
-	sched-ext@lists.linux.dev
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	qyousef@layalina.io, christian.loehle@arm.com,
-	pierre.gondois@arm.com, sshegde@linux.ibm.com,
-	kayracizmeci@gmail.com, tim.c.chen@linux.intel.com,
-	elif.topuz@arm.com, qiliang.yuan@linux.dev,
-	Vincent Guittot <vincent.guittot@linaro.org>
-Subject: Re: [PATCH 11/20 v4] sched/fair: Add push task mechanism for fair
-Message-ID: <20261212064727.32WYNaOO-lkp@intel.com>
-References: <20261211141119.1442608-12-vincent.guittot@linaro.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EzunxUqC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46B4F1F01562;
+	Fri, 11 Dec 2026 22:55:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797029758;
+	bh=b0KJqKBV446z0zzfFgHkzY5VXCZgdntWU/awX2TmaAw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=EzunxUqCU3kvl/lkIjCeJb915p9O9pg+jMwy+Uk8ZP6G5jd8fwkPSgEbRF8RMx4Kw
+	 nwkGOwXM5do7fyC7t4Ui7gepCYLD+ch91omCo3BzFFfLzKSFcnWiBS6E8zzLMhjWmk
+	 QbF1KDxLCTE5qIqdNujAMgkDW1zGOz3F0fQU/uCC30Y98nXOHAvoa8Ec+L59Ek44cs
+	 QbO47C6MwR8UpMCc2LFkLzV9yziJM58/eWJZdOK72z99y9PAwW4oJtSWGDfmOOf8Wv
+	 PjmgUBJI5Al3dH9Ux5veaF3RtXBVZLCX/2HznaJw4iZtVWBZSoz+vaVkGgC31k6UGH
+	 EbEqZ0AJ3hIQA==
+Date: Fri, 11 Dec 2026 22:55:44 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Ahmed Tiba <ahmed.tiba@arm.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
+ <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, Hanjun Guo
+ <guohanjun@huawei.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Shuai
+ Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, Saket Dumbre
+ <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, Dave Jiang
+ <dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>,
+ Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>,
+ Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, Mahesh J
+ Salgaonkar <mahesh@linux.ibm.com>, Oliver O'Halloran <oohall@gmail.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
+ <skhan@linuxfoundation.org>, linux-kernel@vger.kernel.org,
+ linux-acpi@vger.kernel.org, acpica-devel@lists.linux.dev,
+ linux-cxl@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-edac@vger.kernel.org, linux-doc@vger.kernel.org,
+ pawel.chmielewski@intel.com, rdunlap@infradead.org, justin.he@arm.com,
+ David.Hu2@arm.com, Michael.Zhao2@arm.com, icheng@nvidia.com,
+ Dmitry.Lamerov@arm.com, maciej.wieczor-retman@intel.com,
+ sourabhjain@linux.ibm.com
+Subject: Re: [PATCH v8 17/22] ACPI: APEI: GHES: move vendor record helpers
+Message-ID: <20261211225544.7dafef1d@jic23-hlaptop>
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-17-157aac88560b@arm.com>
+References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
+	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-17-157aac88560b@arm.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,90 +79,16 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211141119.1442608-12-vincent.guittot@linaro.org>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Vincent,
+On Thu, 03 Dec 2026 13:40:22 +0000
+Ahmed Tiba <ahmed.tiba@arm.com> wrote:
 
-kernel test robot noticed the following build warnings:
+> Shift the vendor record workqueue helpers into ghes_cper.c so both GHES
+> and future DT-based providers can use the same implementation. The change
+> is mechanical and keeps the notifier behavior identical.
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
-[auto build test WARNING on tip/sched/core]
-[also build test WARNING on peterz-queue/sched/core next-20261211]
-[cannot apply to amd-pstate/linux-next amd-pstate/bleeding-edge linus/master v7.4-rc6]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Vincent-Guittot/sched-fair-Always-clear-se-exec_start-when-migrated/20261211-151059
-base:   tip/sched/core
-patch link:    https://lore.kernel.org/r/20261211141119.1442608-12-vincent.guittot%40linaro.org
-patch subject: [PATCH 11/20 v4] sched/fair: Add push task mechanism for fair
-config: x86_64-kexec (https://download.01.org/0day-ci/archive/20261212/20261212064727.32WYNaOO-lkp@intel.com/config)
-compiler: clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261212/20261212064727.32WYNaOO-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261212064727.32WYNaOO-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
-   kernel/sched/fair.c:10219:2: warning: releasing raw_spinlock 'rq_lockp(cur_rq)' that was not held [-Wthread-safety-analysis]
-    10219 |         task_rq_unlock(cur_rq, next_task, &rf);
-          |         ^
-   kernel/sched/fair.c:10224:1: warning: raw_spinlock 'rq_lockp(_task_rq_lock(next_task, rf))' is still held at the end of function [-Wthread-safety-analysis]
-    10224 | }
-          | ^
-   kernel/sched/fair.c:10203:11: note: raw_spinlock acquired here
-    10203 |         cur_rq = task_rq_lock(next_task, &rf);
-          |                  ^
-   kernel/sched/sched.h:2044:27: note: expanded from macro 'task_rq_lock'
-    2044 | #define task_rq_lock(...) __acquire_ret(_task_rq_lock(__VA_ARGS__), __rq_lockp(__ret))
-         |                           ^
-   include/linux/compiler-context-analysis.h:451:3: note: expanded from macro '__acquire_ret'
-     451 |                 __acquire(ret_expr);            \
-         |                 ^
-   include/linux/compiler-context-analysis.h:375:23: note: expanded from macro '__acquire'
-     375 | #define __acquire(x)            __acquire_ctx_lock(x)
-         |                                 ^
->> kernel/sched/fair.c:10250:3: warning: calling function 'fair_push_task' requires holding raw_spinlock 'rq_lockp(rq)' exclusively [-Wthread-safety-analysis]
-    10250 |                 fair_push_task(rq, p);
-          |                 ^
-   3 warnings generated.
-
-
-vim +10250 kernel/sched/fair.c
-
- 10227	
- 10228	static void fair_push_tasks(struct rq *rq)
- 10229	{
- 10230		struct list_head *tasks = &rq->cfs_tasks;
- 10231		struct sched_entity *se;
- 10232		struct task_struct *p;
- 10233		int max_loop = min_t(unsigned int, rq->cfs.h_nr_queued, SCHED_NR_PUSH_BREAK);
- 10234	
- 10235		while (!list_empty(tasks)) {
- 10236			if (--max_loop <= 0)
- 10237				return;
- 10238	
- 10239			p = list_first_entry(tasks, struct task_struct, se.group_node);
- 10240	
- 10241			se = &p->se;
- 10242			list_move_tail(&se->group_node, tasks);
- 10243	
- 10244			if (!__check_pushable_fair_task(rq, p))
- 10245				continue;
- 10246	
- 10247			if (!fair_check_pushable_task(rq, p))
- 10248				continue;
- 10249	
- 10250			fair_push_task(rq, p);
- 10251		}
- 10252	}
- 10253	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+> 
+> Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
