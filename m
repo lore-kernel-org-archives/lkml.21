@@ -1,78 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796989543;
-	b=JvpIwBdxKQ9SopSj6uZwz20DHZ0Z1GSWcZzYr6V2EBIFuFJ2g6K6ZDdCWfQcgDflFgbO
-	 zSTstYGppCMZEZbgVsaL8UGjFqDQT3vQDBkdnCOrGAWOWClqQJKgZvQMq7FVTymzScwYv
-	 Z/O9khpHk/OsdCID/TsubDlNxjJzRW/DjQUpNeG8omSvpLAATe0cEoXenyvYX0YKP/5Oa
-	 iIbohp+TVpF1W4aGSOwtyGptB6JHN5CCDkXtzSYgirEd2pKbgE3fxFI0izN5sj5LyUuPo
-	 yb/DusYp1WFphJrE3fcktT3+OvnXV083unP1PtuhtJaAZehZ7yYbMtvdDhVQBlsnWkg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989543;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=OH/Ksys80yR1kqfGQ0sASzviFj7JBh0PtDOgdgYa0ws=;
-	b=yaL4wvCqwtmZfcaAVUi5XpotJPtm6tdEHj4X+/ZEGvolNPRpzT6/G88U+mHuVeInCkAx
-	 iAeFsYoZVg2450n8msqFxqKvMbYwm4dMv55Tw7aMuWa+UJhj2TLjLMfI/VlnfAkJ59ACl
-	 qZwVYZOoL/o9RqYID9IiD6V9CiepbRC2unaMpQDKEbuph2OWfgmfF/UijKBwYP6+fxgU/
-	 gmIjQXndK987dptVNOMuTHvHPXYYvlo29NSo+N5nD/Edr682Llw9UUIqlNfzB9z8L8x51
-	 u4AjPOYNRelKzwAS63ZdHVIRv4SO/ylA7ULztpdUPD/P6Rhrkx90MAPi79ffU/29B/A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=jGVsEsy4;
-	arc=none smtp.remote-ip=43.163.128.48
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.48])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796989571;
+	b=j9qT9SOIKxtgbBf4GxxyLTC8vQ75/SHc//KOFKwzUKx8QkHQn/IhKh9hofcSGU0Ep5HZ
+	 fEmBWZiL/bTn0uvfLmOgXPs3Ne817aAzMqnh80wpiB5XwHZE0W5tTHJdFhIvNGrz7Mi5s
+	 gRjSM/YPtU1Ray6Kkuy3Y8SbZmPtZx4qmGze5VkgnG0pxRxQMQswt+ktymmFmRRwiH7r4
+	 4TgKV40kMnyqHgBb9smwCiySs0hU91QZZlC77LAN/LWly+nE8GXOts8KR1nL9Oz6RA9JD
+	 pqabUTF0TG4NWiy7guWVs6CLEgDT6qx6jUYK89ilzkmShYhYO7qv+8TZx+3C1UaOXpg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989571;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=vkdRi+BIpMqgDNd2OfatmZJmblDmcMlPlQaOzIvS8ps=;
+	b=ZocRTyZQmNlPJ6sxrFPVEJAXCjBnwcU99JcU7R7h/MdMMZ8z9Wa1CslZkMsSiktfU5yy
+	 M+2AsboetidPvS7zV1Ld3fiPRnK8iffZdhPAvgAQuQ2WJetFzq2eXKLmOPXXcbZobMnlv
+	 HhvnXluSPphdr7ks7ZLoOqrYlUBSMc2rWSTQ4sP2MhH2eDqb9jcnw/kNEUI2MmcXNYOIW
+	 mFv37vVQYWo0T71DLoY3BdXAxXEGn7uDwySOHoJdHMZszGgm3HLZCkiZmBV/MF+fViahf
+	 l9m/laL+0O3HPh7Y/+wQPYowTUpLDZKyVmyeA1SIb9i0482gaWuCG4K3ZIMl7vy1Usg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NN9uI3rU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
+Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E76F7606A68F;
-	Fri, 11 Dec 2026 11:45:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E76F7606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0FA1606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:46:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0FA1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=jGVsEsy4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796989539; bh=OH/Ksys80yR1kqfGQ0sASzviFj7JBh0PtDOgdgYa0ws=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jGVsEsy4CnSz4smDHADZcoKerpfO62h/90/x5Onze3eTGGEg+zoTlcG4hPaghjKSI
-	 GdLolvblZaOf7hMbZvI/dY4ZkLzIV9fbDBMu7es26f+HodeuGFwshtHlQJqkWJIgsm
-	 tPNutxzGOI0UkrwpuVwmf00woOTQfdmFfYUk2rTE=
-Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id B651AE04; Fri, 11 Dec 2026 19:45:37 +0800
-X-QQ-mid: xmsmtpt1796989537t2kuofio9
-Message-ID: <tencent_DF5B9A807113C456265EDDDFA55158D0E409@qq.com>
-X-QQ-XMAILINFO: NT7uTz3cNku2CKQQUMp3LQta5+UNQzVCLvCf4YoP48NcjZVSWXotpm7HfNBqaH
-	 qRqgdCdATdJesm/5ASc/vaGZE6C3f9XBljDqyBmrckzQaMwuwvaHk3PnyrxQ9St5RoXXpOAwItfA
-	 zbLV5nIMi1E3wt6zFPTGABUtHN4C5tfuXE/cGKGWhHVC+pXdRpCLPhVxgaJdlqE9liGdLweEz9Ha
-	 tAN2ucA5icTIobD6zSlAN2SPzgsyv38TK6XrIaawoCCuUWvL6Oc0iEdenFnFnVfQ4IVEZsWQt1Wx
-	 ASfRJkvtujJqQSqjAoT7jyl4SKgNHZwS+rfQZNRZfhykW5MwbwHbpP0ktd+av1aAexcb6YA9vOAc
-	 TPwS5odQJNQ62dlWjcOSoXMfAtHYMGHxLnKt7sHTaH4eR5b5CZMHi+EPna099iUwhKjzCqllEZoL
-	 C5XQ4tdUbicRVXNU2QpUif6ZUnVh994IzGc6ApBcrEzJPSLBBapuI0eJz39kg1736qqkreOBtxE4
-	 0f7qC5WPZlbcWmgrCka7DvmVTdIBBs/Ce4lL9NvOaxQxl76cQ0TBPKPeXqk/niT3xPeWvRCLc99o
-	 NdWDYsCY3ha8ksps8iIe759rHZcHvxXhINtb7sxDpr7AUeRQHm97Wh+M6u7thBl85mFZ1fuD07aN
-	 pUv9aKjwZLlM1Y0jps5e0aKHSz21fQsuh6zdwTQ5sRM8vauSUP1NhcWZZXmCpwp8o257bs8Wjyq2
-	 lOayYnKCbfZ0wd9kVZTR2N/S1AnCbfGVola6eZ3ckV5BX31BJply4CuT8Lr/DgS4KsXKoo+rbANX
-	 7Qp4kubfCAsiDN1gUJtNbr5i2Ha4wk61lLz5QURBSzl/I2AWDv08eqjhxn4BZywA0Gj9G+/UG4Op
-	 ubZW/oy1EVdLj6bcywOEUerIoRG4N/jCTeXoPCGJy/lZjBSXEXfa40WSZTsLA5A1nvCgC8AdAfmQ
-	 VrHU6kT+JOAXQw46EZjzLT0UQzz7mdM1l3I7eTXrS3SnULzEYIbYtTI+ty9KChvzYbrZlFVgeNuo
-	 RBz3A7CXYcqjBl6qQ7BHQwDn02ERIOrMuXr8egJAFialT1wYH9umogaK5HzCBDfe0QqCUxUQ==
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-From: Shuai Liu <847807867@qq.com>
-To: dakr@kernel.org
-Cc: linux-spi@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	broonie@kernel.org,
-	ojeda@kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v8 2/3] rust: spi: add SPI driver abstractions
-Date: Fri, 11 Dec 2026 19:45:37 +0800
-X-OQ-MSGID: <20261211114537.3767858-1-847807867@qq.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <DNGKEMA8YQWM.ETTABHZLP2JF@kernel.org>
-References: <DNGKEMA8YQWM.ETTABHZLP2JF@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NN9uI3rU
+Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-68025ff7ea2so728723d50.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:46:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796989570; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ksgBS/CGRC8gxNii2G54F4uw6UBQuk+/3qCb9o37dJFrcKDAxiJf4axQyVupRjro3t
+         j/Zx0CQXvTEnD5VKggD0dA2yuwF5N1ppnR5vTIvVYSWw53lTjKTAGtFg8rxaAYeiyce1
+         Kwr0WSnMKfO+0V1BZu3pdBZ8Ncma950Hag2OTUKu5F0uXIsnGs+AFPzXbEIEK/vNjWXJ
+         M4uJuOwDxtK0WWrIvTRG8XGs4FpzvPzVFLPhJN6ndGgn755EYdgQUHTBKScFmDnuIjNk
+         z0evZiQ1rWIOBiuZNhdMZbxJeScX5qMy1S01Mu1Kefb4wkwEHmkznP9cnlKhHgO38oLf
+         fdxg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=vkdRi+BIpMqgDNd2OfatmZJmblDmcMlPlQaOzIvS8ps=;
+        fh=NoA+5GT1YBTlIJQIRc0pNkrRVrqJ7GQxCWlYbZNBKbw=;
+        b=YaYKiULLq9WiPd9OWuNKGgttWlpLhHOavbfZ6OXBnnQdfL1mli2hHtjhvnRVqrPtN8
+         EaXJzf7VMg8J1Jx316HKeSZc+FSkwMCLr7llj0VVlwghW0oZQcVQgKQLvqoJwwlU0ZIn
+         PfBUjhxqklEa5ByfleiTIjbGHUi4AOtcbJ5cvPXJIWMuZo5O6t7IQKifxH3/AnxLDuQG
+         OaXgUmLVBU+LVCqrS1w8bcjXMAyEUrrr5ahv7Jm0F9Fvy3hdolbEMp0tiWr2+IgoksK5
+         eFMYvDjOVExZl+xrt+3OwEswr+7GaisPvvrgyGQEjY5TxVFA0gh6uuIqmAAWdmIjhHLY
+         H7ag==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796989570; x=1797594370; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=vkdRi+BIpMqgDNd2OfatmZJmblDmcMlPlQaOzIvS8ps=;
+        b=NN9uI3rU5UqvkKtBAbAVv4subobcLnZb7dvrSKJQGck4YE4opDj/QY/6wPDiUvq70X
+         kr3dw4CD5S6T1y1pyGGteImRIS8cyuF4P7uY6tW+MpsrCnJQR7on/LRbuX39UslllsGh
+         aIFUUvjSAdHH5WZjE3Aa1dB1Sif+C06l0CVYBg5u7a5HfNYTLcYH/Bsl80GsruzD5Xa5
+         8UOgIaqN/D1Aqudlv+Kv/87TF0jIkoGJqSA29GJsnnUlb3P34LPf+FuBd/5zRbbDZM8j
+         DBUcoJh6wiEiDJlkLuajaFS2sPJoxpY94BHHaYi/1mUeq9s6fVVaYIi6QXkZkwsxfICn
+         rKGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796989570; x=1797594370;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vkdRi+BIpMqgDNd2OfatmZJmblDmcMlPlQaOzIvS8ps=;
+        b=zRBCB1ZMWdWYJ/MHLCe9boowzE+VyXodSiAxMbXlU5GrodWU5P+v4oiIDeEa4D3lIf
+         L4ByaXrwWjFCWNjJcbM7KhfoWnTwgZ2zDR1HwfjryNB0Lg2Waibg11cHFZc3IdmRbCuC
+         LUiOxKmR8o0lSoYz+sFP2AZeoTUYdSrYpgEtv8yv2dxcC2pyHfJRd2urhhMh2Vhi4FXu
+         KRVFEbs8ETe2JQSD34BauHEtUTphhGIE/NTkjx97T+CDGWKs7LvLPezObh6XaPmpNtt/
+         +iJNHf3EBBnXeqDftrEpCntWpKbMkBZTOR9qdQeJGOvAV+OtFOpsS4KyOPjGtmxGeuCl
+         VLSQ==
+X-Forwarded-Encrypted: i=1; AL+hErEn7fUcwrPMADsy8NZmZeVwmIFFHdKr6IfKwvK1VW+NA7pE5b32cVfWqQH1eqBbGQ1xRsYIbIT2uJMoDi4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHq9CAplCjOz8M1Nw4aQ3Bd4grRW4T01RsefMI+dgwBLe2LKoes
+	9u7J/CH+3XDXcvCHR8dSsABZYJ3u0s9cMHX6A1RynNBO28Fo7QwsOr4hBsJ5U1EoI/5gnJ1n9A/
+	QcjZr8ksl4qvLa7rmytIREGmEYjpfj1E=
+X-Gm-Gg: AZFdTZfqyhruHyeIe7UTpr2r4mXbdUPLd2a2byMGvSdm2Q+d0vHRgOMzJ707+RWilG1
+	U3wrORikQ6fUEdpeWzj9306ZAHKTw/WO2mozXUKsdIuJTefXG1VWi1dMEr5dwgv0XEcDJnSRcXA
+	6Gah+FjBjtbGF91LbUFq0IswiJZUYi1VfXxiVlb/t/OzSG/AI7TB1y9baRcMf3KpjzZ3aY1sJr5
+	iggaOOtJb2hWakt4gfQ6adnngSnPsTqSfQk558RyeyUI0eL2Uk+5Ws/NF23KZCDzNNw9Z9lyRhP
+	b7JN6iIt4ZO5wwXFH+blBgnff9gaZJYkOY7Z0HGVHMBAfDA8qNEAR7cWIJRxLkaLko84sf4T9Kz
+	8lT5jPpkQBmiXc/9vdgEOBk+V92b+o0DgVVKuxJJn6Lq17eEuKrFPDrLKY3A+Lsqu4meCzboAdH
+	XsRdOmDKK6HwRWlfOsRg1MaxPxNlRX9mV8EWeed1cltjnSpvZa
+X-Received: by 2002:a05:690e:4510:20b0:67d:b299:df5e with SMTP id
+ 956f58d0204a3-6805010a52bmr759921d50.108.1796989569668; Fri, 11 Dec 2026
+ 03:46:09 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,61 +105,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261209-slub-calculate-sizes-dead-return-v2-0-cb6b2be5e5db@gmail.com>
+ <20261209-slub-calculate-sizes-dead-return-v2-3-cb6b2be5e5db@gmail.com> <axtM4l7aYKZ3sLS5@minisforum>
+In-Reply-To: <axtM4l7aYKZ3sLS5@minisforum>
+From: Sang-Heon Jeon <ekffu200098@gmail.com>
+Date: Fri, 11 Dec 2026 20:45:58 +0900
+X-Gm-Features: Aa3M54qn8r6e3atR1MDYx3nHPAYDbj_tosWZaUo1UsR8XqdobNRvAfVu3EEMgtI
+Message-ID: <CABFDxMEk_QLmqap-hayFxe8CbYin9kp0Pt1-T7dhnvO2cZS46A@mail.gmail.com>
+Subject: Re: [PATCH RESEND v2 3/4] mm/slub: copy only the requested size in kvrealloc()
+To: Harry Yoo <harry@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Christoph Lameter <cl@gentwo.org>, Danilo Krummrich <dakr@kernel.org>, David Rientjes <rientjes@google.com>, 
+	Hao Li <hao.li@linux.dev>, "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, linux-kernel@vger.kernel.org, 
+	linux-mm@kvack.org, Michal Hocko <mhocko@suse.com>, 
+	Roman Gushchin <roman.gushchin@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Danilo,
+2026=EB=85=84 12=EC=9B=94 11=EC=9D=BC (=EA=B8=88) =EC=98=A4=EC=A0=84 10:13,=
+ Harry Yoo <harry@kernel.org>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
+>
+> On Wed, Dec 09, 2026 at 01:58:10AM +0900, Sang-Heon Jeon wrote:
+> > If SLAB_STORE_USER is enabled, the requested size is tracked and
+> > kzalloc() zeroes only the requested size.
+> >
+> > But if kvrealloc() falls back to kvmalloc(), it copies the bytes beyond
+> > the requested size up to ksize(p), which might be non-zero even if
+> > __GFP_ZERO is set.
+> >
+> > So factor out realloc_orig_size() from __do_krealloc() and use it in
+> > kvrealloc(). Since realloc_orig_size() returns the size of big kmalloc
+> > objects, remove the zero handling of orig_size as well.
+> >
+> > Fixes: 590b9d576cae ("mm: kvmalloc: align kvrealloc() with krealloc()")
+> > Suggested-by: Harry Yoo <harry@kernel.org>
+> > Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
+> > ---
+>
+> We should probably pick this up as part of PR for 7.5-rc1.
+> (unlike other patches that are less urgent).
+>
+> Hmm, apparently my suggestion led to quite an intrusive patch to be
+> backported :) Sorry.
+>
+> v1 looks more appropriate for backporting.
+>
+> I need more thoughts on how to refactor this and improve readability,
+> but let's fix the bug first.
+>
+> I'll review v1 of this and either pick it up or adjust :)
 
-Thank you for the review. I have posted v9 as a new thread [1] addressing
-all of your comments:
+Cool. I'll keep an eye on that thread too.
 
-> Please drop the unbind() callback, also see [1]. With the you can also drop
-> remove_callback() entirely.
+> Thank you and sorry for the noise!
 
-Done. `unbind()` is gone from `spi::Driver`, and `remove_callback()` has
-been dropped entirely. The `Data<'bound>` documentation now states that
-device teardown should be performed in `Drop` or `PinnedDrop`, and that
-the `'bound` lifetime allows the data to retain device resources and a
-`Device<Bound>` reference for use during teardown, per the redesign
-series [2].
+With your suggestion, we can now see which is better. So I believe it
+was quite worthwhile.
 
-> I'd avoid using "driver's private data" as it usually means the driver's
-> bus device private data.
+As I replied in another thread, I'll continue working on this after
+7.5-rc1. Thanks for reviewing :)
 
-Done, now documented as "the driver's `IdInfo`".
-
-> If you want this in a separate function, it should take a &SpiDevice<Bound>
-> even though it is private.
-
-Done, `spi_id_info()` takes a `&Device<Bound>`.
-
-> Since it already gains the Rust module prefix, users can refer to this as
-> spi::Device, which is what all other buses do as well.
-
-Done, renamed `SpiDevice` to `Device` throughout.
-
-> I'd suggest to split out the I/O primitives into a separate patch and leave
-> the device, driver and bus abstractions as a separate patch.
-
-Done. v9 is now a four-patch series: helpers, abstractions, device I/O
-primitives, and the sample driver.
-
-> I suggest to expose this as I/O backend [1], such that SPI can use the common
-> register!() definition infrastructure [2], projections and views. Primitive for
-> bulk and full duplex transfers can remain separate.
-
-Agreed. I plan to follow up with an RFC converting the register accessors
-to the I/O backend, keeping the bulk and full-duplex transfer primitives
-separate.
-
-Additionally, v9 fixes a build error that v8 had: the `tx` field of the
-local `Bounce` struct was never read, which fails the build with
-`-D warnings`. It is now `#[expect(dead_code)]` with a comment explaining
-that the field only keeps the bounce buffer alive for the `tx_buf`
-pointer.
-
-[1] https://lore.kernel.org/rust-for-linux/tencent_2480D8EDC49EBB843429CBBD3C58D309AE06@qq.com/
-[2] https://lore.kernel.org/driver-core/20261112005455.1224352-1-dakr@kernel.org/
+> --
+> Cheers,
+> Harry / Hyeonggon
 
 Best regards,
-Shuai Liu
-
+Sang-Heon Jeon
