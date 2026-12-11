@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007617;
-	b=MwxsJVzOAL2BGUTUMRbRBluNTZu51WFVAm35k9b3A3NLMCzfrT5X4s9N3HgwqG41JWtH
-	 Ezr9TE0ioZRBUqZyVjzU4nB6AlvpkYnsiuPr90Tuj2Qkz9cZLVWeTc3RCfJNyT4U0gmY8
-	 1Zh3QtefVNOYtzGnx0KUzhJ9iWURzlZ0F0LfoMiHMcMSASIpATNWGnD6RTI1epkdPpsYf
-	 24OsPxHXAAJXz168K/lj3+h8+Q9tTtuQ8mgpdVnrcw0+2Ty3SfGJ63Np6Bv514yo3gNMq
-	 I/eTgyFhNXxAWMQpdqjXdmTrISm2UysXRhfsv2j1pUFZ0CV4wbGOaOjMQWOq6PCpxQg==
+	t=1797007654;
+	b=3/jVjASw4PrcQbBWFh1Osy1cUXRbigD4ftZ+UwiQhtH72K+kLFkMxEVNRuf4AfsncCqg
+	 j87csicaIgZYGCz2UmN4+/nw+LWYhXoioW2/aty+KpevteTj5jeBma3ecNiZNqbnHFVI3
+	 fcsEyQfUrNKZ01yNgxPLbCU/gUAS1oNO4NtfGZb1vpC3qoMoDBPkxbNmcBWWEwjWdPwf9
+	 17XK9UpBqEecG331doP+JxnDaCRJ6BVATQSqCH/DOTr111unLGa78C6+vTiPHAVMkQfMT
+	 5UtRrY7DZAzLIMdnuDE1fEZ0uNO8qp40meVM1+9fYzO2MfoRLVNhkMA+k0x0cLUUsCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007617;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=rGrf+Ane1ZziRqpuRvy2azATWve2H3YMMtyILhmr26w=;
-	b=4Xvz47xKkC5epdBCOzVWTaa1nH0I2sSjx6eqTohXkynwD+RxTKvMUp/G4Ao7ignKHAzm
-	 BJf2RuueIDT5GslB0ZiZqtRaY0n5as2u1Xb2w5p2hSDg06ShXhyjYu59kAXRp+PsA8LVl
-	 bxHXADm8hCX2FEfP0tQFjA/Gghx4AI9I4CcAZnPMFjlJqkWt6mr1FA4nlgYIWZsX6PqAS
-	 1Zfee2XkCAkGHxS1B2uMglgcZ1jScLThJ+WD33GbYhV+ye2Wrno1fKiKW8vpKq5tLWR7b
-	 SmjmX6jZUjmHf05+a7bflC3YuU86fH9TeVT3wpGWDuczDRAZW0KZXw/q8c2eHRFCmbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007654;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=6GqKqrLZD1q2e2k1veNkylEaV5likxPF4Bwj9k5v4Wg=;
+	b=Ud+BsE2IWs+4LjMl2tTPe+yntW8L4xEl8aN8y87T1Q2SCF/1v/NeyeUSnpGQRggoP7r8
+	 7YHQpehsnuSRzJl0fy5t1jzQrUFFgtaeXdJ/TS3WarKt++2WDTDqr6pHlyZfdlupyUN+J
+	 bBjeWuXDwiK47/tA9VBYcjLhWgiqcF3OS+uNo5VpWV0CaRlW6C2SbOOyam9exTVSI5bGx
+	 CSK/bAcWvgE/PwiL4pyp2Ga/vRyGwM9a7/Tm/CIXRAj8AbLYj2wBhXo3XOTDkX/vzRYxD
+	 buHfbv1JnUBxvr/6nWkUisO90m5eruI5a2t3ovEe4cBEr5K0dAiGPmxyluwBBQfm0yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6d5koB9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ijA/geTc";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05AB4606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:46:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4AD7606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:47:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6d5koB9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 252311F01563;
-	Fri, 11 Dec 2026 16:46:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ijA/geTc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80E0B1F0156A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:47:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007616;
-	bh=rGrf+Ane1ZziRqpuRvy2azATWve2H3YMMtyILhmr26w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Z6d5koB9nOoilXJ1sYPIS+2Z6jgfJPWPG+d4k5Toh5vgwC6jCHnaw+85+olYYc27P
-	 ET/YZvD5pWQPOrNz4miYPXbr3HQsAIZ2LMv47li5X6b+WgWukHzDx82AEFfrp47VKs
-	 7+NDVTRrFe9PajCqUBlhZLxfNaPt6vuntDdzcR2Qsb8d2s0XB2X+jYIlkzQrg8gLLk
-	 HhPV2FBCrnTMsfoS+xq+5Rj+OEmYaNGrqALhYj26m4ATuqYX0wj2qFumZIrwhpJD1q
-	 5G7vsU9Gsopp68idCtd90mQoGzx21JC5F17cfEoqtZRcgA7vUKb6LmJ0VQ/xttAo/Y
-	 v14sFEg8PPr8w==
-Date: Fri, 11 Dec 2026 16:46:54 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Sang-Heon Jeon <ekffu200098@gmail.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Christoph Lameter <cl@gentwo.org>, 
-	Danilo Krummrich <dakr@kernel.org>, David Rientjes <rientjes@google.com>, Hao Li <hao.li@linux.dev>, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org, Michal Hocko <mhocko@suse.com>, 
-	Roman Gushchin <roman.gushchin@linux.dev>
-Subject: Re: [PATCH 3/3] mm/slub: copy only the requested size in kvrealloc()
-Message-ID: <axwlNCzYz4JnTyQ6@thinkstation>
-References: <20261201165256.1286791-1-ekffu200098@gmail.com>
- <20261201165256.1286791-4-ekffu200098@gmail.com>
- <axvmBRqFQdi6CKmu@minisforum>
- <CABFDxMHqJp+0=iGGhuNg6ZqoOw8o_HOt2f8oX1mGExCjv6=FrQ@mail.gmail.com>
+	s=k20260515; t=1797007654;
+	bh=6GqKqrLZD1q2e2k1veNkylEaV5likxPF4Bwj9k5v4Wg=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=ijA/geTcSkAz+PmNGl4h2LXLdtlaHZpR+seCM2alNT6kbzXDxxAb4hRePg+Bc/IYU
+	 ZC/dmZnjk97s/8vqqCjH+jkuwo3IU5pIPPCeKByc9uHc7F0vL7CIWU5qVlGwyDYfrf
+	 DQQHg+ljMmlg8eJw1kf42xqaf22JX+oyXXuxl1Y9OEGIr1USUVREgpMVjsKKzSbwBL
+	 4dL32/rjTlDKXlAQr5Ni2hlnONWs9oAlfaVEPfM8oB7GVsRCioY1MrE8VgQo82qjqD
+	 6+CK8o+uSqwuqBdc2bGrxLXz1Cjw12wgMyBfbmB+pT4MwX9aLlWaKUgP+CLJBpiCRR
+	 3FuXQ9UI71LWA==
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c52748f6330so166699366b.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:47:34 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGksnJBUDi679VxRtOx8sCbo/fgSo9GsKlPDZooDv5tra5t7Q2eobHGSZz7au8ytlbg6+mtc4qdhV8zdAs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE7TjHHS7IjFKMld2Dk5DIWlnLmuurKaqyxICiVX2EmbdFwydb9
+	e0rvUFnY73jtSSUai4OaxVae1losawYoVBOnQ/ktr9NfyFMFPQnhdrqe+yQoU0UKsP0qkeOYyd7
+	xhl9k3lhlEN9xQo7u8pk9eM4Cvpq51vU=
+X-Received: by 2002:a17:907:2d93:b0:c54:9fc0:dfdc with SMTP id
+ a640c23a62f3a-c55d10de1a8mr235331966b.16.1797007653387; Fri, 11 Dec 2026
+ 08:47:33 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,51 +59,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CABFDxMHqJp+0=iGGhuNg6ZqoOw8o_HOt2f8oX1mGExCjv6=FrQ@mail.gmail.com>
+References: <20261211072047.1868714-1-chenhongfeng0212@gmail.com> <CAO9r8zPKUAJWBE5QuaEx6RgxfPVLjSxOgF=uWigNBXFETp6M3g@mail.gmail.com>
+In-Reply-To: <CAO9r8zPKUAJWBE5QuaEx6RgxfPVLjSxOgF=uWigNBXFETp6M3g@mail.gmail.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Fri, 11 Dec 2026 08:47:21 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zPWVb9QGyca46mTyrUa7CgDR56cQup+WxX=hcQaM_e=aQ@mail.gmail.com>
+X-Gm-Features: Aa3M54qw3yzgfjPRru0y40aUNnmpM38LZjWlPzNaLKoyoheicVHkpHZyHccgxT8
+Message-ID: <CAO9r8zPWVb9QGyca46mTyrUa7CgDR56cQup+WxX=hcQaM_e=aQ@mail.gmail.com>
+Subject: Re: [RFC PATCH 0/4] mm/zsmalloc, zram: free swapped-out slots in batches
+To: Hongfeng Chen <chenhongfeng0212@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Barry Song <baohua@kernel.org>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Jens Axboe <axboe@kernel.dk>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Minchan Kim <minchan@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Sergey Senozhatsky <senozhatsky@chromium.org>, Wenchao Hao <haowenchao@xiaomi.com>, 
+	Wenchao Hao <haowenchao22@gmail.com>, Hongfeng Chen <hongfengchen@xiaomi.com>, 
+	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Youngjun Park <youngjun.park@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-block@vger.kernel.org, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 11:18:23PM +0900, Sang-Heon Jeon wrote:
-> 2026년 12월 11일 (금) 오후 9:23, Harry Yoo <harry@kernel.org>님이 작성:
-> > diff --git a/mm/slub.c b/mm/slub.c
-> > index 947cdc1f6b4f..7f37bb7464e5 100644
-> > --- a/mm/slub.c
-> > +++ b/mm/slub.c
-> > @@ -7305,11 +7305,12 @@ void *kvrealloc_node_align_noprof(const void *p, DECL_TOKEN_PARAMS(size, token),
-> >                         return NULL;
+On Fri, Dec 11, 2026 at 7:55=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wrot=
+e:
+>
+> On Thu, Dec 10, 2026 at 11:21=E2=80=AFPM Hongfeng Chen
+> <chenhongfeng0212@gmail.com> wrote:
 > >
-> >                 if (!ZERO_OR_NULL_PTR(p)) {
-> > -                       struct slab *slab = virt_to_slab(p);
-> > +                       struct page *page = virt_to_page(p);
-> > +                       struct slab *slab = page_slab(page);
+> > From: Hongfeng Chen <hongfengchen@xiaomi.com>
+> >
+> > Freeing swap entries is expensive when unmapping a VMA that holds many =
+of
+> > them. swap_range_free() already has the freed slots as one contiguous
+> > range, but it notifies zram one slot at a time, and zram calls zs_free(=
+)
+> > for each slot. Every zs_free() takes the class lock, frees an emptied
+> > zspage on its own, and updates pool->pages_allocated, and zram updates
+> > its statistics per slot as well.
+> >
+> > This series frees a range of slots together, so the unmapping path does
+> > less work.
+> >
+> > Patch1 adds zs_free_batch(), which frees up to ZS_FREE_BATCH_MAX (64)
+> > handles in one call, frees the emptied zspages after the last class
+> > lock is dropped, and updates pool->pages_allocated once.
+>
+> Hi Hongfeng, I have an RFC series that optimizes zswap invalidations
+> that I am getting ready to send out. It does a few optimizations (also
+> batching) on the zswap side, followed by something very similar to
+> zs_free_batch() on the zsmalloc side. I also try to batch class lock
+> holding on top. I was hoping to send it out earlier this week, but
+> life happens, I will try to send it out today or early next week.
+>
+> I think our series can be combined. Your patches 2-4 (and any
+> remaining part of 1) on top of my series would basically give you the
+> zsmalloc batching as well class lock batching.
+>
+> If you're interested, I can send the RFC and we can go from there,
+> either land them on top of one another or combine into one large
+> series. WDYT?
 
-claude flagged this will silently break in v6.18 as it applies cleanly
-but page_slab() doesn't return NULL on v6.18.
+I sent it out, it's a bit rough around the edges but should give you a
+good idea of what I had in mind:
+https://lore.kernel.org/linux-mm/20261211163954.2782889-1-yosry@kernel.org/=
+.
 
-So I kept it as:
-
-                if (!ZERO_OR_NULL_PTR(p)) {
-                        struct page *page = virt_to_page(p);
-                        struct slab *slab = virt_to_slab(p);
-                        size_t old_size;
-
-                        if (!slab)
-                                old_size = page_size(page);
-                        else
-                                old_size = get_orig_size(slab->slab_cache, (void *)p);
-
-However backporting it to v6.12 would still need more care. Ugh :)
-
-> Looks okay to me as well. I'll address it and send another v2 patch
-> which only includes this single patch.
-
-Since it is pretty tight I am queueing it to slab/for-next now.
-I'll post the adjusted patch, please take another look to make sure
-it's correct.
-
-Again thank you for fixing this, Sang-Heon!
-
--- 
-Cheers,
-Harry / Hyeonggon
+It probably makes sense for the first 3 zswap patches to go in
+separately, and we can figure out what to do about the rest of the
+patches and your series. Let me know what you think.
