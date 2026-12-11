@@ -1,105 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997531;
-	b=pJbcR3q+SDssHuj/8VWxWsygNsSjKJVHD7aIUI0n0ObsAC46AC826X03kABbGMmw2dIe
-	 IaOtDX0W47OGtVaPbIGRPaX9me2sZy3X/8q2MnK/BkSzfBBYI8+ea48WWw4c5bWMULBr9
-	 2dfhKtrEJMpHle7cKicrOOiLbTIFYdH+pVl1kO3u/aVSHuht6XkaN8vIJsIgYwQ/cueV7
-	 l1YCeLKw6dpVdr1gQTw7jWBBusgp7Brt4pZm/+mfkzoqqxx1Uj00IC/5E1YMtrxEd/7bf
-	 zqa8xR+OPpHyFAsEDMjd0x7lFNg/p5Ghe0hUCB3L553Vq8poAkz41qWJuBQNzAyT1qw==
+	t=1796997532;
+	b=ctP4JPFzdZVwozX70Jr/KFGl1WgsYkOBG+cHGqQ2inbfzUmXtM/YWW/+Rg8/lhUFkIOs
+	 laZXC/Kh5mGJ/GgVXtpXPbBi+4QNescPD4G2cq8HsjIFvvEvTlPF6is9um3RKHGAiK7Gc
+	 p8jaC4V2zDDwhtTDdL16aaNkuZeU8yEdYhw2cWhUJjWrOzZvsXfr+EY8t55/93QJajBPO
+	 XlVdo3JNLysfDYG+aA1B0OA98wTjc23hxnp7/YjwSapxUGeLPWBaCk+BbLgjd8ioL9u6L
+	 9eczKXiOzJSCizX8xLb/T7smiP5IW4yLX1Eu9h/V+/osbFbEB8UhgVDBqYNlxY+YaOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997531;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=6AwZbUg9Oq8HJ6GZjPE+8+uFXsTj/kt7D6Y2b/88fK4=;
-	b=ZB/O+fhsrPYge3UQGoGbPT+6+Q9HS8pvBGAhgZDvN4elCSo2joxUf0xOe7OpinUo/Qzo
-	 8brdjWYBD39Ha1+NLRmx+U62E+mp6HDziJnUlRxy8wZ6gmiGIGCuHm+L8GX/bgweZ2FLO
-	 3tC4IZHjZVKKOAznppA44CL8EUXmfHxADwxXqiph6h377kcR9knCo22OuyXZvyQdU9Bm4
-	 vjfIZbF0p/PzTJ9Y87EPrdC9HDYvh+l0mreiFCVxDMaNulXJWNoDt/GEYqaZXvNSeqt2h
-	 h55thxH6GuYdr3Xrir33lg9CRKanjwgimD7442yzdCjiuOymQqXBVD+sWbA/xqYA/SA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997532;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:X-Source:
+	 X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=mTnX+2CH+GFK+8fGM/8GvlXovVwem+yzLATDSbB7tdY=;
+	b=KrqV14ckcsRg8EzI5dna2Frqv7DcJ73PGcgYkCKEoAfG9neFzM2VEtmSJkdlYjRHJUFD
+	 Ox9QU8neSRUGqHwYCJTWkTIccyWjZTHREnMkhwiJfAdhE+vYMjPxAq4iFX8inmW7Uj2lT
+	 m0OtYCuRwpB+U8foyAZQoT2GBdOoacARaFF0mhGfRicomg4e3K1prLC9HqxVscy8jFOjV
+	 MvO8I5SJMIkNQwc/TsXusQHJaOFuJklaBvHc/ce5ml4jDcnxAipXH9/Z4pzXvtaILAy++
+	 d6eQ0mD7GGb3ZPKoyLB5ko9WBgxsZje8DvAlDcguGmGhVp2FsyvcUVTxkRtLlDAmGFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KrG4dRY2;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=XA1uNAI3;
+	arc=none smtp.remote-ip=35.89.44.33
+Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08999606A680
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:58:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08999606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12CB2606A329
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:58:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12CB2606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KrG4dRY2
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so506075f8f.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:58:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796997529; x=1797602329; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6AwZbUg9Oq8HJ6GZjPE+8+uFXsTj/kt7D6Y2b/88fK4=;
-        b=KrG4dRY2zB1StlMtSgjq8VXLPGOGWo6pyH+Pe2cvHure3GfLU1hVEMS0/fyMwpOn0u
-         Jbu0DIoYSO/mIVIt9thE/OsSJt/IUdlqQXJnL2SlvmdkpNo/3uV/ZiP+PU16H4Sqf/DW
-         yiCbH2jXgHVbcW6xUAW0R7r80Yh6qx+vNiN+te7CbhnZUQeKclOmv6hrKs0poeJQ/qau
-         8YNObYF/R9jQFY8lwB3z3YnCjH5oAshFaRmavvXZX2F3FYfDZiVI34TTv1LYEVXcSHYf
-         WixE1hV3QrXtOhhN+eglwIzQz1rrDbT1sCdWFu6WjxWFPMGTSbG7IkZ5btg3piztmTXv
-         BEpw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796997529; x=1797602329;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6AwZbUg9Oq8HJ6GZjPE+8+uFXsTj/kt7D6Y2b/88fK4=;
-        b=w5gvHyBJTsQX6fHe+TajfKNQW2WLYk61pFH01gHHGZgNoHxOJ1U4cLNY1P9nLHFCmj
-         r2reNgW8h1ME37sGqIoZaQhRODjpueRKcxzoeniQ63p/IMMODjEOCvjFEHhZbk+Xw7UP
-         zCq6vYpg25pUyWaoIVa8EetUNHMgMYfpvEO7WimRqvjC6nXUvIjzNaWse1fG9m9WQwTq
-         WAXsW6jXD9/ddlnfXleQqMWK/4YS5RD08Mc5UdZ4bAIHkXZ4odqnu99GWiHo3VukZAdI
-         fixJFFXS4YF03AHFADcVx1RM0eiW/D6ycSI+I7z/r7eO1wcGRplmhO+79XOLtQXgQCew
-         XYCA==
-X-Forwarded-Encrypted: i=1; AL+hErF9hnjiTFq+3HlxilaEhDwfjAqEKPrzogdP7QGAzgUCbMXW8JI1Coj2SJWAYiS9MDJdMin4EmhKwWWYKpE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/iw3ExCBf7ej4aMVH/RApaIHWhz62ZUPtzWIkrb7LKrABQGsHt
-	tJ8ItWLdLGC83XoLOOAKmPxDdo4eAnW40C8LDjaJWiQdsnbZ+0iO8CTZ
-X-Gm-Gg: AZFdTZex7SaHio60+XSlsFav+n4UdofMxZsnZObIl7EF5B5a38dPJn3/RmTxSv2iRbR
-	qBTpXkVuppB8OFlOUs8kXhvJCsI7kyw5M1TCdx+wwq1EdMNnrGcYI/2rot088/8u+wBNaKeeA7X
-	0izDxPb4cN1xNAEhOMpCOR+5+TRWmFVL2nvlBAUOI4ex9KYzcipD9ZaW/XDqDb+mcoLej7JmRht
-	PHI9IHQN5jiKrVR46qyGQQcvJgCObsTjP7jq4q8pV1YZK0w+aZVDvMFnPDV6bUQ3cpoAk4RTlCp
-	WTjXLzEtnIwkkqlN69CxAaa16lQQQUwoHuhUrI3YgdRb0r3aSm2lpFhCuFVjcJnLAXGLspjccvX
-	5GtpawQ9+vCZPOdRYwxS3qAw/KCRGBK0W3WlsHrBuiJnNJdn2GbxDeuaoYEzwKKIP+ug7/WVthk
-	bi8WM4qE/uD2+avshj1Kor/7842aZ7rVzJ3UuCbtZ0A+VA2MSAz1vWysPQTFQtUxaS4v2WQ/y5k
-	AQK9IxkjzT5NaGD1saGgY2y9GZND1cmwlPrfYEukDEhLKn6IhKD9bGRZauSGCdFY7rUYH1pyyBh
-	kup7PGcnEIwa3OE8U7N1UbZZ3F3QRicqlasZE4+d2Bs6EaYXi7E=
-X-Received: by 2002:a05:600c:c4a4:b0:4bb:6c71:b269 with SMTP id 5b1f17b1804b1-4bc27bdc454mr50167445e9.28.1796997529473;
-        Fri, 11 Dec 2026 05:58:49 -0800 (PST)
-Received: from angelo-Precision-7550 ([2.58.136.216])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28b2dfe1sm42448275e9.4.2026.12.11.05.58.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 05:58:49 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: Daniel Palmer <daniel@thingy.jp>,
-	Romain Perier <romain.perier@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Daniel Palmer <daniel@0x0f.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Russell King <linux@armlinux.org.uk>,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH v3 5/9] ARM: dts: sigmastar: infinity: Correct opp table name
-Date: Fri, 11 Dec 2026 14:58:33 +0100
-Message-ID: <20261211135837.1216279-6-angelo.compagnucci@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211135837.1216279-1-angelo.compagnucci@gmail.com>
-References: <20261211135837.1216279-1-angelo.compagnucci@gmail.com>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=XA1uNAI3
+Received: from eig-obgw-5002b.ext.cloudfilter.net ([10.0.29.226])
+	by cmsmtp with ESMTPS
+	id blFExq9IPAR1ic199x5RoD; Fri, 11 Dec 2026 13:58:51 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id c199xHnm62M28c199xSThN; Fri, 11 Dec 2026 13:58:51 +0000
+X-Authority-Analysis: v=2.4 cv=ff+ty1QF c=1 sm=1 tr=0 ts=6b1c019b
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=pGLkceISAAAA:8
+ a=6t3c6vvMmYnG70zB1DEA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=mTnX+2CH+GFK+8fGM/8GvlXovVwem+yzLATDSbB7tdY=; b=XA1uNAI31PYs
+	0+XnzjRlyEx7e8TL0MF8VOM684pBJwtmwP+tBGsp1JBECN6wJpgPgIcFck60Z8SgKmfGfTpDDQ5OW
+	uLNIIC4wxS48cGch4ctafMW01Bdcpb+ndqDV9ciyBsoWiOdOLjRm0J2aURc1u43wzUnD7zEmecz7j
+	5IfpheSWZgzHF6PV17StBMueA3HpfRzBDzPQX2V/ztZq51iLHk8kpGRgAxTQ/jiJCbarissbJb46q
+	AkPBIl/HTqMhZeVHWgMZJ+ES3YhVZbIa7rVKqXT9xGD7m2Pr0jk/E//C+9eIMABLFFsY5OJ4xMLbw
+	GEpq6lJ4FuHwEkIrj5vv/A==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:56510 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xc198-00000001CwD-3IXd;
+	Fri, 11 Dec 2026 19:28:50 +0530
+Date: Fri, 11 Dec 2026 05:58:50 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Asaf Nuri =?utf-8?Q?Bertizlio=C4=9Flu?= <asafbertizlioglu@gmail.com>
+Cc: linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] MAINTAINERS: Add myself as reviewer of the coretemp
+ driver
+Message-ID: <e35f835b-8899-4900-908e-9295390075a6@roeck-us.net>
+References: <20261210200053.1232375-1-asafbertizlioglu@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,34 +82,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261210200053.1232375-1-asafbertizlioglu@gmail.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xc198-00000001CwD-3IXd
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:56510
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 15
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfIw3DZO1DJ08/PVqIOWTkaLAd7EUOT7t7wcHCPeo8jWoBGTg+bl5ZQqMpHSMZfA2JwhVXebvjHb6M2eOtmwgPSnlm5Xq6ZCuA7/BSpD5nfwJwNkny7C3
+ p1FBQnmE0sxU6NvvvW/nMNwpWVCwfJPW6sy23CFW85A5upQc8iscvu8+NMN/hLooQRihxaKwfzWAcQ5zJ0G+Bp/gamIDbHtON+P4X4AxpqlK9ojqsui+BBhi
 
-From: Daniel Palmer <daniel@0x0f.com>
+On Thu, Dec 10, 2026 at 11:00:53PM +0300, Asaf Nuri Bertizlioğlu wrote:
+> The coretemp driver is marked Orphan and has no dedicated maintainer or
+> reviewer. I have been testing coretemp changes since October 2026 and
+> reviewing them since November, and have a hybrid Intel system (Core
+> i7-14700F) to test on.
+> 
+> Add myself as designated reviewer so that I am copied on coretemp
+> patches. The status stays Orphan, and patches continue to go through
+> the hwmon tree.
+> 
+> This changelog was drafted with an LLM-based coding assistant and
+> reviewed by me.
+> 
+> Signed-off-by: Asaf Nuri Bertizlioğlu <asafbertizlioglu@gmail.com>
 
-The dt validation stuff expects the name of the opp table
-to match a regexp and it currently doesn't.
+Applied.
 
-Update the name to match the regexp.
-
-Signed-off-by: Daniel Palmer <daniel@0x0f.com>
-Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
----
- arch/arm/boot/dts/sigmastar/mstar-infinity.dtsi | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/arch/arm/boot/dts/sigmastar/mstar-infinity.dtsi b/arch/arm/boot/dts/sigmastar/mstar-infinity.dtsi
-index 441a917b88baf..40e38d9955421 100644
---- a/arch/arm/boot/dts/sigmastar/mstar-infinity.dtsi
-+++ b/arch/arm/boot/dts/sigmastar/mstar-infinity.dtsi
-@@ -9,7 +9,7 @@
- #include <dt-bindings/gpio/msc313-gpio.h>
- 
- / {
--	cpu0_opp_table: opp_table0 {
-+	cpu0_opp_table: opp-table {
- 		compatible = "operating-points-v2";
- 		opp-shared;
- 
--- 
-2.53.0
-
+Thanks,
+Guenter
