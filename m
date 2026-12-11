@@ -1,98 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.38
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.171
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797011408;
-	b=kDXeyh5kALnRVdwUN51eFUValJnxWRHUxlhhx+PfnwprLdW2kRD/iUpS9ce90AUsur7+
-	 HgdedUjzhkE6F2GcUSkMQqx1IwysFQS9DNuz0tR7q/pw0cIISbhhnl2pDWRqD1JCiGT9o
-	 QVL7DSkaV5n7XIcLcfOQ+ask6++oMDzS8olf7sJxs3pHy1R3HsAoJbUQxDYsJD/JIxQcF
-	 VyAIJuKpEmk0tQ6iEARKG4lMRXrsWsXGxZVJBvvTYOUbqpivUHnf10JxEt/UZ7a7lU8D9
-	 6NzF5AighIdpDr1o0t0man8pWxvJxf3ifOIFpn0dDGSkXzFXb2hXsV0oR+IEfJpoT3w==
+	t=1797011454;
+	b=dTg9KYUdwCPcWDM5onoSNKdAAV2SOk6NGREmwLOppGMNccAxf60Uwf51nnhObXVbvob9
+	 9W4savvnZrBxD3oSMjoI/lnxgmCAr4vHaH23624DaV8AMpYULogBHwEiYM0Gx3bFUB4tU
+	 N/sZy0hDUVsZxfuQlOqjL0D53vIiLz2aZU1IA0fIRAg0vKKqaE7vx7ZIy9MOsM5zvs+C3
+	 y6jF+iIIX35+VtH2iAQtkxAZdejcUleym7c8eGf3n10+Be3bRumHaMqjbZJYulJq0XUdt
+	 +T3rAGm2m1dvoKCegL8GBfOYBxBNx8YT9/+udKOLj1bLwb8xE4D1UsKI2eCNz+Tr9cg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011408;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=XMj71aMIQcvbnDpj0kqUTytxm5tByyN96QjGxesJxkg=;
-	b=B4B2Gjc4a17Jg0Ir9/a237uch5bOdsl3kLKoMte+mOVSBHgs4muAsNCk4Ni2c0vDbF3w
-	 HfdDzgVI6Sq5zrx17fB1SWzVz1lh5QDYkHUFFmkTfY34gusTgwLWUxuZpQJOZLoBgaVU6
-	 JMtRI7MpiWXTJIJjC8zYoDvSkMDnp8zxCiBz4rDFgKCvZzjFikts5Mz9rYCOGHqLptGCd
-	 p+9oR895w7eK7joV9MzLMkVBzMo5Kfz/NwYn3IqbXyYa7hRJI+ATlGjv9mjKBxnDZBU9v
-	 TXWcGmdfNjd3ZNei3AHawaVQ/khQB9gvfSpl1v5O6s3wqbp/3Y8HXKa71tTnhfNnG4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011454;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Kzc6rTeu+RE2VfWSCF39VS7DaDxrSbiXFJTwiEDaHDc=;
+	b=u85iHVUIA5a+bIr/Y9BwkM7paqlYReAFayCSGPtdD/t9fzqdCfn0XNqXQPhyMyvA3Rcp
+	 KGI0OMyiC17vnQ1STtMqEyfA/KLGBR41uiv4W5LAjf2dQ73ZIAEm3/R0qXRkreYPiGpK4
+	 eYCS/Z6ce7nCsFuS3CwEae2+h9Jhx1R76vk9FcGMcAb0lZCtZLXs3a2qKnVnJGPX/w5v/
+	 wceTNJGEpmOCUOL4q72m0BdcUxA3/hBJlG3RbIcpDpWNbJY2+/xPEhtcLzW8Wt4QmY8Ki
+	 fzeJUZnFOVD8DThQPujP7/HpUHkb2qO4AX8hXtqIqxA3aDrv+V7F9BrM+p09WB7uCcA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=kC8iThK6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.38
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011038.outbound.protection.outlook.com [52.101.70.38])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zIL3G29o;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB02606A31A;
-	Fri, 11 Dec 2026 17:50:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BB02606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D12606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:50:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63D12606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=kC8iThK6
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=by/YkuIrpjX3JD6Ye4qqiIrMmUQ8D+vwO55Qh2AGjIWE2kJlI2Z1hACzaAZn/O1it9eseCULG86KJtu1zHrf9hW89HvWnzCMTnYtRynj/wEBB9ULokrHiL4GhUbYAW5G3OR1I3uEtWAi7C663Kqa9rvgIKFttHay/3MDee2WiRvY4vRJVDrYmj+WSvSFcdIqdhTWSgmXWw9PE80WdgE1VKgKoOir2thw5ru95UQ/BsxED2mznrzKXGcnCJSqyVfnacNyzsWctpTMfmpLS5v6VxO79LzC0vVnnHmwI3+Aq4b/D+FuB3by1R2I5nW6unbNGngQmIg2q5oDX4Vm//Bo7g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=XMj71aMIQcvbnDpj0kqUTytxm5tByyN96QjGxesJxkg=;
- b=FBYMh3WbppNpVPnSktpL1s/DuELrTq74NxNN39ZS6o0igyjXqvdl4eZcnak1fhL42TEZEEAUk+kx2XRVCQQMvNmyewuzsiT+70MoTS1vSe3MzK/WPPsWiD0g6Pukb7w2Xyh7HKHYabZNcJp8hYfxF6g1SrGUkKMrFrMeTZ/on+3YWTTHBRf3cBIHUmoRAIfOyvGnnDYjr+Yw/Rtft3unSQmVO2Jvoy4ZA4xktUeLDIwIiihfCoiKzjqnOT4zMkc2K9N1DSCJzvB/t65lsBN9V8GECkHG/5VZ9zKSTOSAC9kEGRa+aZbof3ak0zq1uAVf8Kzy4PaJFqoDD3s/chyUwQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=XMj71aMIQcvbnDpj0kqUTytxm5tByyN96QjGxesJxkg=;
- b=kC8iThK6trnEIBv/hXAKK+ORf3byMc/NoruoGJ2iJOwNk2p9DZmEuXyk+Vk7/pB2kNeHK4y94biGCEcs0s/CmKdZXJY60kJAqysTntsRkxLdtgjGXwDfpN1fWkuvf/sDPc+PdJw/Arls7IhCREs6v1cZVQqYEiXkLB7CxJoiIyg6ExvHooiyXw0rmtVYoFeuPEikeQRZGevC4HxWH+dSObr+3ePGMntyAHYEktHuX1nKVdcmGeLU40ShqAOoefY4k5zfvlksHwruYUytJJrBv/4ANk5sL5nEjh21A4/D6Ix+bsZNNYnOg3s4GzXBHzbTMJE4W+I/yIQXdDUB2vYJ/A==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by PR3PR04MB7483.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 17:50:04 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 17:50:04 +0000
-Date: Fri, 11 Dec 2026 11:49:53 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Jon Mason <jdmason@kudzu.us>, Dave Jiang <dave.jiang@intel.com>,
-	Allen Hubbe <allenbh@gmail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Kishon Vijay Abraham I <kishon@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
-	Koichiro Den <den@valinux.co.jp>, ntb@lists.linux.dev,
-	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 02/12] PCI: endpoint: pci-epf-vntb: Prevent integer
- overflow in scratchpad BAR allocation
-Message-ID: <axw3wf9np1W3lgYm@SMW015318>
-References: <20261211162734.32596-1-lee@kernel.org>
- <20261211162734.32596-3-lee@kernel.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211162734.32596-3-lee@kernel.org>
-X-ClientProxiedBy: PH7P220CA0071.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:510:32c::33) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zIL3G29o
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e62bd929acso536938b3a.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:50:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797011454; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Flc4warAY+oRPYTPY9j8xjIR6azL4olzBBr6X56/TGvw7aE4JaZkc8/JGXz5Anvkh5
+         kQWK4aHWObtD+zgZZRoEzOZMdalx0z9AUPFYtyXurYMgsS0BQCTLvJkO8fcxIVDPLAoe
+         iKKKyZ/Uc1Afk522p5OheIhZsxfUkGs6jcYutxEyfcNj6GxQ666Lzeb61p5w4F75wk43
+         JH74wskndNOGSNGe59hxkQpN2KIGZOUHl3sRpQ8LiyxDu+avgH9t7efOikWcVwQiX8lT
+         CRhc4Ol2NLXA111PVnQN0IhkQ/T4nJ3oH2vPxwD2pRd+X5soVCBICy7qUPBD5Nx4Pp7M
+         4g6g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Kzc6rTeu+RE2VfWSCF39VS7DaDxrSbiXFJTwiEDaHDc=;
+        fh=h/B/54DsW7ikDTlB51um2AphzO13i7JDl7+dJz//aos=;
+        b=QdyTIIpEb6AGCaQ0ZE2yaFDOEUuoV5NGqcHgsC81AdSDZ0ufpe9BEJOqIW9W1PG0ow
+         LnUc4+2+1VJocDuOaaKHzubr2vxRHCIeuElxHUn2HVdXk6oAmDn0I9rfpVj2KM+FsKm6
+         udrfK4N4lDctY/M17a0jNaTj8P+iGBUbRlbmhvCFzX4jVG566l7+b44gOQOqCoKuaE9k
+         hlPofWYNeokvv5D0E4LkeRHpicwHq1F7nMny40undgBxTb281RB0lIG7amKxvMFsIeCM
+         iJBoO6mVamULXmD5VxZ3+nSAVr82+kQpKpsdGlljMK2pWV8OrEt4GbCS/JRXwr76eOk4
+         Bi3Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797011454; x=1797616254; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Kzc6rTeu+RE2VfWSCF39VS7DaDxrSbiXFJTwiEDaHDc=;
+        b=zIL3G29oZJeSeWZWJ5he9lkKbUW8Ym1Dchi1qniCr6QQT3FQud1miTq+M2/qXetNjY
+         /Z1u1rXUPWjFIAvNfV0CENm7jFv2z7HOujliCHKpBXrjE1SzOHQbb4nEOeLpsbiUKuuh
+         8RXfX8vlTgMOZiMMsVWL686ReNrsjXLH8O5ZRFfFv0Se6Icr0YNVHiS6+0FqsfblB2+M
+         T8MVQ4k9Yf47gTVwet76bFvsHQ9RaunB+IFTOP5EezmvVa0PNuwUe9AiRiqQQbCdOjJM
+         LvCiGqL3yAlPu1IitTGzIWasvjBBT6mpATxdtkX1F+yjGuLBCVQTJAV0t+eIAhy2Kunh
+         2R2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797011454; x=1797616254;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Kzc6rTeu+RE2VfWSCF39VS7DaDxrSbiXFJTwiEDaHDc=;
+        b=cty5zDDjKofuhPU30pLYeyNe+t7ImkA1vGGKHpCYa586qGm7qjA9+Nu67RsXn3gmwZ
+         UXTgliRDB4v4yVXJC+JKVyCUbEgWAXLYW55ncnE2SaCSLDkE22MEFB7udD8KllhkUO9U
+         SGoZ24WkzR0+r/Xks1jt/vwHZ8Fxc0Lqix0R888uKrosN8SQAn3OF1gy5JNemH3e8PKi
+         pT2WesOKxnKiZa80HvIQ8mpu1TsRZxKdZTKT5UFhXBwmUz71P84rtVgt5dtzJNdtEw4y
+         2ilxcWNwSiDJ1thH+ImluDSd6MdNUKAa4L+5/2D6Z7ByY8dVSZW1CfpccQ0Kc1q9g/Ow
+         N0kg==
+X-Forwarded-Encrypted: i=1; AL+hErGnQiIKwBWgQdr0BK++RkDymo64+qYuvS0nkH+zNq19RaHTYiWqzcusf99C5mZCCpGJftWlu+54f0klIPg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHuNkpt8OBfVxQRSb7q+Jil+7ljAWL1wKZ9UQRTNwMfrFLxjcrx
+	eQ5rE+Ypi1woJGvm3LVCpUDcyrafTpIxLwsdDUf6JWar+ckrX4COCudsDWxTbXgTCj6q1u30U7S
+	tPUDQvKd6NN54cspMwO+mtWCsv8AzE98=
+X-Gm-Gg: AZFdTZfiu2MuSveC3Mg6hdUeS5HSNQ9D15mt5PCgjHihYbVenznAr6VaRKe42ZGZHEQ
+	n1JJZhWv4Bgjk+kRwkQuURiM59JnWNLKq6hJeI2Tht2gm8s74Q2h8curyPKz4GmXEgPqB7d3wrA
+	859dqa7T9GtJ/wspBUvMbsneNKyYBFZDR5+9M3T0Z7YaEDBDwCD9zEHslxyWIo4+7Nla4AezJgS
+	lkS8nwxKzdozChNPnAXLJFpxl8JbC+uxeeU5xo15OTl9Gis9ux1W0iu8cXjNeIvfpxhVhMaePo2
+	5/SFpSdGDHPwZIPHdR5a2MbpWoAdnesZ171GP9Rs0352/kCVFUwHAEaD7+MWsDSaZ40etbKNEOb
+	ao59U9liwNqw9VakWMF0f9vBmA7vDxf0aeU52TBxpRDvFdwq7cdEXsDgk/s0kvU9wIkDEqyw6AB
+	rpF3uqd+L7gcuxZmugvQ1a7MO9a2+fE/t0vqMN7GOukyCL0vE=
+X-Received: by 2002:a17:90b:1e47:b0:3b4:1a5f:8664 with SMTP id
+ 98e67ed59e1d1-3b8ba8a6ee2mr2793012a91.65.1797011453541; Fri, 11 Dec 2026
+ 09:50:53 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,110 +105,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PR3PR04MB7483:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 00221828-b137-42b7-9937-672850f4f6e6
-request-id: 73692c62-5c65-48c5-8c5b-08df57af2fc3
-X-MS-Office365-Filtering-Correlation-Id: 73692c62-5c65-48c5-8c5b-08df57af2fc3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|19092799006|7416014|376014|22082099003|18002099003|10067099003|56012099006|261022105027099003|261028144727099003|261102123227099003|261021121427099003|261026140227099003|261021123027099003|261009223027099003|6133799003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	eCLwCUCHQta52xBtsgUwH+Aw0WeCnPtyv3Z/J7GRp4L42pMFf60luMJAoo+zi0KJ0/Akrx/mHhC2w02XRNWqGe+afaw+haYbnyekSW8c5if7cBgjqWlT2+PLNRQkqqTeARDeQadWgPEGeu3rUebSXz4AtvXaR8znD1L85Kjiz+WbU1KKBCnYwgMlZ5ZEWk7srbadf73C/3B/UGnmR7Xg6ElpNCvh1uxNd+EkPs/EGX2QRyJYWGw7GREFKeH502HissOiTHF3+/IYkxQYNPaHGgSfPpqgNToIX9C3kN5ps1ghgOdZtLFYXvShhMM0OmcbK1JyI6EnL0m+rT++83nltvKWRhRF3IWQhz5/yF5rWA7IWS111QmwTJVrDyWr9d7cxqoyY9mSZZ4frm6UtD/R6v4pcRZ2kpTRdKs0a1L0XDxjT5BucG6KhfsVypb6Zr74i1jWo/90rIJBgB7RSzD0ZrJlx1zfGbiN3bgBy0zhws2aMmdXZIOe0fV63zGkh1WyW09a8katNPgUpsnAiWYXKNI3EvVgvwH4b4TBBTpTwr9Z9azJ8Nhmk2kvwA25V35YVsFc9o5VGo/a1ZRuG+jNjFAlzM15xaeQzN/78cHxhQc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(19092799006)(7416014)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261022105027099003)(261028144727099003)(261102123227099003)(261021121427099003)(261026140227099003)(261021123027099003)(261009223027099003)(6133799003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?VHLGEmrWBYRLqMCT22FPESdQcvV+moDpXlTv93wgSgo5cKUaqDVwzUPaDOzI?=
- =?us-ascii?Q?+ZYyY2/VCMaPqvOfZOy5Yn+orMhdetVAoI6OsWsXFPubRPRHlWXj3uTbPr/J?=
- =?us-ascii?Q?auR5PxoauoAm4HzYGjAveLRmKP42/BVzVNUDPoXtsgb5ZeX6feDKpVbfvQpk?=
- =?us-ascii?Q?l0QBsJbTQMi7n6V2d1KubjBtUBfTh24PlVHz+YjXgvCJ2aa7PIMs/reZOeU2?=
- =?us-ascii?Q?Tile8wwEANcHX3ESnsbqpn7EyrNA/GHYe7cFI8xhPAX97O5rPNmTUnEAluF2?=
- =?us-ascii?Q?9mYcOoFkSPlsmQV4E6UfFpsjoCzUMEPuewRL0Fm1x52r+SGY7GmnqAMbvtUG?=
- =?us-ascii?Q?06r+mg0RFNprS0LzwA7PO0VOi2t5IB0w+FdrAvU0OdTRAhpDTCOIkfulpr8z?=
- =?us-ascii?Q?EclXCc9SBqqceXfAjF7COBJYzluffh/OxZIkNin608iAnNRyloWX5QTqaL5v?=
- =?us-ascii?Q?7No3pa6OAKOgop8jnqjzbyo9n5J05LiHLEqvI/oEDcdrkeFYHFrU89QKPGvf?=
- =?us-ascii?Q?nBpHaQiixeEJLnmKn8uHikHg+ylCJ/pOTts6OsD0yZoTsGu1iABhwJXAsNzC?=
- =?us-ascii?Q?ePg1X+XS610tvPR81o2S6KqvHLFIX0YhQGtX7AaVuryJUCsvuIwbpY4m05BB?=
- =?us-ascii?Q?B/QajIFXg2H8MPAcGF5YDvlKg1tW6NqwWhHF6bFpHqCcdas/L4h5CTM0rOFr?=
- =?us-ascii?Q?4xOc48/eAL4KTDL3ql60vBvb9G+Ys4cneWnsqgeF9NCTb7Lsz/e4uEhpNR9J?=
- =?us-ascii?Q?wapnkaN3LW09CL3Ahu86xPOv8zN2kFIkWWmoVslBpdZYUvh/fcDWQ9Z3uDWP?=
- =?us-ascii?Q?6hKxLn8QY9UJBNiYqd6DwukVGdmXW4kAcGoxAaH20nZYyElhcDYyqwEqKUHF?=
- =?us-ascii?Q?PhFXveBIC+zGLv7pojVGk+p3HvagNuC8kSpLGTGaEkZwNQ+jdTLcxlqs6oyu?=
- =?us-ascii?Q?TCx7FWvh5BD8zZvJ2VegpAeNqwJlRm1Y7YFepsjSoCx64ACCOcG708T1QVmj?=
- =?us-ascii?Q?jGFZ4uO37PyEYM4GXOa5/vw/cuu+blECmDjLQc5c+FNgS3x+WpCxFng5Qal3?=
- =?us-ascii?Q?6UdBPJrz5CGIBIREIZUizPIEfDUPRn78cO9kcU0aYKyguJWk8pqqhJXckNcP?=
- =?us-ascii?Q?H6LFCoNYHpCxqXASjcld16KSuX7NOYb1DQ+mTCteeiCim5+WcoE2Ckvfq2aj?=
- =?us-ascii?Q?kVvw23eR6Zb9FBQKWBELqA5cOHidCKena0XxupBmQIxFmQfHnnAgODfxOVlE?=
- =?us-ascii?Q?a0JvH/YF8ssH3yg22QjdkvhGsbL4dJK2Fy2UtSnV/yqSGqdjWMEjxIUT/V5f?=
- =?us-ascii?Q?04re8sOJLAc6705Eu6aGW4NW523CiBh0VZ54QwN+rZdPb17yLNfzsMp4UHnT?=
- =?us-ascii?Q?ZKazIdZaSEEP+xIWDVqJ8lvFi4dtEroxmwy0K2hjePZfu3ooDKdj56V4URjb?=
- =?us-ascii?Q?R5Sthbw7ll2zjExQC9W9GAkmlqt98w+Wm6ig9EfukBg0lvXUkuHRuG0Un5jK?=
- =?us-ascii?Q?7JCOpIvNpzhhq2NIUs8XpU+Tmu2S9P64PFYkDNZpll1xGlTw8gsTcI2rY2FZ?=
- =?us-ascii?Q?Fr6GcAd9pI4nQN57SurmsNjanV+4inonkspAEFAEOOA92V1pPVKO+nM9KpIa?=
- =?us-ascii?Q?hEooSP3aJvhYxXccqPs+B+EqqnFnH1FFNOWZBptcu7iOTf23AbNucS78RZiO?=
- =?us-ascii?Q?yM+7nNYqOrtLPm/cxyr4rHaNR4sGMNlx6HcpjCG7/xQhDflJE+C8xfUeNcpl?=
- =?us-ascii?Q?ylxs+DA2JVGdWx3L5aZia+XeBWwi60quTEegAkbmUNWVq+mlk5bZ?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 73692c62-5c65-48c5-8c5b-08df57af2fc3
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 17:50:04.4173
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: z4AY3z1of8m+YZ1u1zIrgnksaRNLmf0bpJzUBBWCOGXUnD4a/ZerBBAFu76QxO36CJ1gYPA177Y9SgLCHBhdWVxX0CmQ2zuDym82X/Nzk1Y3eMCG8bkSJjygpLTYFS1X
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PR3PR04MB7483
+References: <20261211-krealloc-fix-v2-1-5529228a262c@kernel.org>
+In-Reply-To: <20261211-krealloc-fix-v2-1-5529228a262c@kernel.org>
+From: Sang-Heon Jeon <ekffu200098@gmail.com>
+Date: Sat, 12 Dec 2026 02:50:40 +0900
+X-Gm-Features: Aa3M54qdXU9wQwsQNphAtyv_08FmT5A65RXKeR1aowuQ_83iPHm8r4wDlrlg08s
+Message-ID: <CABFDxMEFnPLzk+soZMcXReaMmTqRJ128hF9-UvxFMFDQYUbdvg@mail.gmail.com>
+Subject: Re: [PATCH v2] mm/slub: copy only the requested size in kvrealloc()
+To: "Harry Yoo (Meta)" <harry@kernel.org>
+Cc: kernel-team@meta.com, stable@vger.kernel.org, 
+	Vlastimil Babka <vbabka@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, Hao Li <hao.li@linux.dev>, 
+	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Michal Hocko <mhocko@suse.com>, 
+	Danilo Krummrich <dakr@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 04:26:11PM +0000, Lee Jones wrote:
-> epf_ntb_config_spad_bar_alloc() multiplies spad_count by 2 * sizeof(u32)
-> and adds ctrl_size in 32-bit arithmetic without checking for overflow.
-> A large configfs spad_count can wrap to a small allocation, causing
-> subsequent writes to overflow the allocated BAR buffer.
+Hello,
+
+2026=EB=85=84 12=EC=9B=94 12=EC=9D=BC (=ED=86=A0) =EC=98=A4=EC=A0=84 2:03, =
+Harry Yoo (Meta) <harry@kernel.org>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
+
 >
-> Use check_mul_overflow() and check_add_overflow() before calling
-> pci_epf_alloc_space().
+> From: Sang-Heon Jeon <ekffu200098@gmail.com>
 >
-> Fixes: e35f56bb0330 ("PCI: endpoint: Support NTB transfer between RC and EP")
-> Closes: https://sashiko.dev/#/bug/linux-4dcc4284-e8d4-4cbe-bff2-51af7d50e6b3
+> If SLAB_STORE_USER is enabled, the requested size is tracked and
+> kzalloc() zeroes only the requested size.
+>
+> But if kvrealloc() falls back to kvmalloc(), it copies the bytes beyond
+> the requested size up to ksize(p), which might be non-zero even if
+> __GFP_ZERO is set.
+>
+> So copy only the requested size instead, like krealloc() already does.
+>
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+> Fixes: 590b9d576cae ("mm: kvmalloc: align kvrealloc() with krealloc()")
+> Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+> [ harry: use page_size() instead of ksize() for large kmalloc. ]
+> Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
+> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
 > ---
-
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-
->  drivers/pci/endpoint/functions/pci-epf-vntb.c | 8 +++++---
->  1 file changed, 5 insertions(+), 3 deletions(-)
+> Changes in v2:
+> - use page_size() instead of ksize() for large kmalloc.
+> - Link to v1: https://patch.msgid.link/20261201165256.1286791-4-ekffu2000=
+98@gmail.com
 >
-> diff --git a/drivers/pci/endpoint/functions/pci-epf-vntb.c b/drivers/pci/endpoint/functions/pci-epf-vntb.c
-> index 5625a48b1a3a..0e07615325f6 100644
-> --- a/drivers/pci/endpoint/functions/pci-epf-vntb.c
-> +++ b/drivers/pci/endpoint/functions/pci-epf-vntb.c
-> @@ -513,7 +513,7 @@ static int epf_ntb_config_spad_bar_alloc(struct epf_ntb *ntb)
->  	u32 spad_size, ctrl_size;
->  	struct pci_epf *epf = ntb->epf;
->  	struct device *dev = &epf->dev;
-> -	u32 spad_count;
-> +	u32 spad_count, total_size;
->  	void *base;
->  	int i;
->  	const struct pci_epc_features *epc_features = pci_epc_get_features(epf->epc,
-> @@ -529,9 +529,11 @@ static int epf_ntb_config_spad_bar_alloc(struct epf_ntb *ntb)
->  			    ntb->db_count * PCI_MSIX_ENTRY_SIZE +
->  			    BITS_TO_U64(ntb->db_count) * sizeof(u64);
->  	}
-> -	spad_size = 2 * spad_count * sizeof(u32);
-> +	if (check_mul_overflow(spad_count, (u32)(2 * sizeof(u32)), &spad_size) ||
-> +	    check_add_overflow(ctrl_size, spad_size, &total_size))
-> +		return -EOVERFLOW;
+> To: Vlastimil Babka <vbabka@kernel.org>
+> To: Harry Yoo <harry@kernel.org>
+> To: Sang-Heon Jeon <ekffu200098@gmail.com>
+> To: Andrew Morton <akpm@linux-foundation.org>
+> To: Hao Li <hao.li@linux.dev>
+> To: Christoph Lameter <cl@gentwo.org>
+> To: David Rientjes <rientjes@google.com>
+> To: Roman Gushchin <roman.gushchin@linux.dev>
+> To: Michal Hocko <mhocko@suse.com>
+> To: Danilo Krummrich <dakr@kernel.org>
+> Cc: kernel-team@meta.com
+> Cc: linux-mm@kvack.org
+> Cc: linux-kernel@vger.kernel.org
+> ---
+>  mm/slub.c | 13 +++++++++++--
+>  1 file changed, 11 insertions(+), 2 deletions(-)
 >
-> -	base = pci_epf_alloc_space(epf, ctrl_size + spad_size,
-> +	base = pci_epf_alloc_space(epf, total_size,
->  				   barno, epc_features, 0);
->  	if (!base) {
->  		dev_err(dev, "Config/Status/SPAD alloc region fail\n");
+> diff --git a/mm/slub.c b/mm/slub.c
+> index d4a5985e8356..e27a3f00a295 100644
+> --- a/mm/slub.c
+> +++ b/mm/slub.c
+> @@ -7249,10 +7249,19 @@ void *kvrealloc_node_align_noprof(const void *p, =
+DECL_TOKEN_PARAMS(size, token),
+>                 if (!n)
+>                         return NULL;
+>
+> -               if (p) {
+> +               if (!ZERO_OR_NULL_PTR(p)) {
+> +                       struct page *page =3D virt_to_page(p);
+> +                       struct slab *slab =3D virt_to_slab(p);
+> +                       size_t old_size;
+> +
+> +                       if (!slab)
+> +                               old_size =3D page_size(page);
+> +                       else
+> +                               old_size =3D get_orig_size(slab->slab_cac=
+he, (void *)p);
+
+Thanks for the quick patch, Harry.
+
+In v6.12, get_orig_size() does not handle kfence objects. So do we
+also need to send 9ef8568bd7cd ("mm/slub: Consider kfence case for
+get_orig_size()") as a separate patch for 6.12.y?
+
+>                         /* We already know that `p` is not a vmalloc addr=
+ess. */
+>                         kasan_disable_current();
+> -                       memcpy(n, kasan_reset_tag(p), min(size, ksize(p))=
+);
+> +                       memcpy(n, kasan_reset_tag(p), min(size, old_size)=
+);
+>                         kasan_enable_current();
+>
+>                         kfree(p);
+>
+> ---
+> base-commit: 4eee01b1742414277e0b4ff1049f2402bdddfd54
+> change-id: 20261211-krealloc-fix-f41f4f290c0f
+>
+> Best regards,
 > --
-> 2.56.1.987.g2ec0ab4260-goog
+> Cheers,
+> Harry / Hyeonggon
 >
+
+Best regards,
+Sang-Heon Jeon
