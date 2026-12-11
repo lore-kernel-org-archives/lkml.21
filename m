@@ -1,19 +1,19 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.65.8
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.66.39
 ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797013517;
-	b=q3mdUXhm0vrpbzaqZocvseDvWPuVDjrXN9LTEnkROn2HBAtCVWrjztGzknzJeajpl+yE
-	 uCOqyIDAfoy9e9RgRDP0dbq9v678z88yjGgcOhnNjS7Ox+JqhosIa5GNBH2xipwEmGfio
-	 mB7g0EU85gKJv0hBFby3n4zWZryFUOkdv6WECF17oiiJtuMXg4IogbbCqOMeSsPalTGTx
-	 Kn67+3Rh7x2SWlwwrAc+l18zTErVK1/OvI4AZlaiN4PZzv4igoljJoK/tiNCuKXiFx8zY
-	 tJcTY7QfphYSPyy4DSp5JYVpFGJrF0fuZ8Jd5u5M1FE76JAOHZ/cVX5tdo7uGy+bzFg==
+	t=1797013513;
+	b=Igy/kydBMc5GRe8lSNHjNlaQ0FqMwv3K052NtbTja/EGYwz9zMcgiJIhhXymD5ZJJ8Uv
+	 Kbqj4UY5ztVhppV9oVJDpsbajVxe84DugvKTVFREU8T5OrXNJPEvxRmmabqT7TY4QpgGf
+	 biiCU4O2NwM34NnNVggSpIqlcH8WekB+hE5WlTDQ1yK6ttA8sfI5mtdhb8rGgyjtkytD8
+	 50Ha8KaZbt3NXE0obIk4MgGDr5w5utPGexuJnYfvaJMSrCqBJDofpiAlMuvXqecH9Em23
+	 WFw2wY9fYiOC3Uah/D/QJhq7x3QSD5v/Uw/jx2JdDLGooRMaShaTPLPbhO9S4+ynLjw==
 ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013513;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
 	 DKIM-Signature:Authentication-Results-Original:Received:Received:From:
-	 Date:Subject:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:client-request-id:request-id:
+	 Subject:Date:Message-Id:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-ClientProxiedBy:
+	 MIME-Version:X-MS-TrafficTypeDiagnostic:client-request-id:request-id:
 	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
 	 x-checkrecipientrouted:NoDisclaimer:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam-Untrusted:
@@ -34,37 +34,37 @@ ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=iL2BUp/WrTKfgi5OE5S6nniqgKJrKDUB21tQlRacdik=;
-	b=bJnOupaCWOscSRNDjCq+KvtqApY1DIrQeCYPBgVlgR5QT1L9F1qgZUiksU5M+N72YEO8
-	 6+vYE2sRdzaWq6Xym/cY+9i5l3+/ufvcouI/pkUP1tykGD7Qfdt1g95zBG9McDE2oID0w
-	 X2Is808zwFwk7YcEprN2R8pkKcDVdNSVJF96gEpkuZl+wSffmwwlMo9SesYWnRdyT0niR
-	 Wp45PgI4+jKPn9E6sVc2B3e0BTvndT+gvV/hSSqm6X+Rrmfll0TMFzLGUCtDpDt7bQmCK
-	 WMlFemOtVZ+q5SQVqpcGKel4BMpysuybXkZ5Ih+6UHdZhjPfOXzxiCo4pdid+MnlSjw==
+	bh=DoyqitlDs6ILFFyMVXdvd+x54yojTs+O/SgDpUN004E=;
+	b=DfMDyqx6esvGy41L/oYqRTtJRshj/Sq3oU/ZZ7auYqQoOSmtC29ceD5sACKLKhvFZvL8
+	 shYfbpf0fdJK0XiJIoKYepcik3zGWi6DnK1T+xtjrm3m6YD/LCAeRqZdLIIxLKTrRwnr9
+	 O2bOJq4qs+FyIWHirVx4zsV5aaHVI7r/Bqm8U7jCgQXhF6zUH/UAGGC0mVCZ9xzuIZ3d4
+	 XiEiHeqY6GTwf9n+uq8fqFyq60ZG7jQ4O1ujrWDlGRD986z2HnjWWZdpNnDXfkcbeRD2u
+	 Nv2c0DBM4DIMdhSrw3Z7c457FuBrLEBmOunYtseQKWqYpkLDTkRq4hB9GCA57T1iU+A==
 ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=BBxxk6JZ;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=BBxxk6JZ;
-	arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.65.8
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011008.outbound.protection.outlook.com [52.101.65.8])
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=GxKjmDqG;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=GxKjmDqG;
+	arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.66.39
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012039.outbound.protection.outlook.com [52.101.66.39])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B380606A68A;
-	Fri, 11 Dec 2026 18:25:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B380606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63357606A31A;
+	Fri, 11 Dec 2026 18:25:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63357606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=BBxxk6JZ;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=BBxxk6JZ
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=GxKjmDqG;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=GxKjmDqG
 ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
- b=VOHs5hKp6uxG6T7Shb+G5zX2ooMwFclyPUVsY3gAaI5k1cv3a0Dv8shcqzYP0+vZkkBBfKTrhSlrAy9wFY2HVPWgfbL+qTAThLTp45H2ZX3qVZ+vd3X8bOp/jwkqLQ29m4DArq6iFeMwH9bjyggbVAINF6WAbn+eVYY+7iK78cWXRziazJxk9d1vPD3hvy1hPmbF9nBkbU5/ArTPSWBzhi5xzzZfgOjH99ulocTcpCSxRQxMYBQ15T1AUZ5b5dmhkUQ5hRpXQ7nYre9k1exKeLhsce1xZ9mjLEAsk3nfN2YSY0F634AezG3IyEAhoD4oHMEprx5mp1W5gANrhGGB3g==
+ b=S9k1XGSbSvqAJG/b1tlZgSBeaI3UP9xhkL9mc+k9dPjIv3ftshWRyb10ZELifRd0oNIX9A+O8/gfHtWz5Nkf6USgZjubamU1K/9xshYdfA7Clpq99vsNa55rwUlhlDjvm/5uDtxa9hLAcIC5DHl9q9Xbybw7IlH1Ab+/ZOu21lvA9IsE2nO/doPHl+JPIayf/aLARd9CRkV+AGdG79gkrLoKL4Q/k5yEUeYpAhWc1MDMz5QzdT8nf0/jULlaqvgFo5FbblN7LMEJ2cngYij5IzkuDKFwRWnRjNh2IJ2ombiReLCXAHy5EWYzrYCA1aatRJB6R+jOYj/dtIDsdm3W4A==
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=iL2BUp/WrTKfgi5OE5S6nniqgKJrKDUB21tQlRacdik=;
- b=ZhB1BIHxWxlYe7vxDTHuc3FZcKl072HpezvGY+eGf6FzPz8LYwwyndhQ4jhhnqr6QjjZAQuJMHQzW/UR4sMKbLI2GCZ/CsnI7a4NdoWxoQDKXgM8EdiVZ5EQyjzS+zFGlej0xQsPitSUsTmQFE29HZcjQNHH5QJH+lFlmrL84ogC1QSBdduYIrePjjf9wccqRu6wDxelVhl0LQkK9xW1Y3fbMU9oYoLlo1nXhQ4CQUY/Gl97X9wOBtxmQC4XsmG+SFqcA8ZDzRk5RC6K7CJfXAM4n7FeJDxIWXc8zd/Qm8Lth8PipNWlPlFp1Xt+qABXgVk9WK5had7ZteLmO7S1KA==
+ bh=DoyqitlDs6ILFFyMVXdvd+x54yojTs+O/SgDpUN004E=;
+ b=O6ryU+Ztj4txL9rWYDM+5y98Y3UrmxbCcSoQnCcnP83cLsqYtXz/xQSUGx6d1I2qbaqXEqd2UaYeLHOMZco3Ql/N6Ip6+9Tw2Yt0xguG3CgT2CfB/G8/bCcOyx596nJm/vG9eGByyHzIOzs/3OrExeoO0wmQ00Q3ccqFbDTDo1mmq7nbZg2KrXXjfhYkm/i/gdjh0m8LmeMFrNsciIVcmsNJ7OomJMa2huqE0OCdpFp5nWBYZ9O3lkN4wfG6ns2izTAOtvQFK+XyFgoLfx6Tu0Nof3QvsxK9idB+xkv7NeMmZmbI1VAaTXUJ/QZzkPrIQF2guzOmVpt1F2qo91uDVA==
 ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
  4.158.2.129) smtp.rcpttodomain=gmail.com smtp.mailfrom=arm.com; dmarc=pass
  (p=none sp=none pct=100) action=none header.from=arm.com; dkim=pass
@@ -73,18 +73,18 @@ ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
  dmarc=[1,1,header.from=arm.com])
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=iL2BUp/WrTKfgi5OE5S6nniqgKJrKDUB21tQlRacdik=;
- b=BBxxk6JZRkyhR9QCbCgOyg/Gn2n2cv8YEUWxXf5gZI0NTtbMfDGvOIY7lnQjc6fk0syTJavzpC7AABlCJYtJOP3TyeG9VTn+tvkZLWQUITBa+LWb8inrtBCDE0MglKVC7Id1MEklcdP4FImtuI9eJrgkzCyELI2CcYn/eiPCXXg=
-Received: from DU7P250CA0024.EURP250.PROD.OUTLOOK.COM (2603:10a6:10:54f::17)
- by PAVPR08MB9530.eurprd08.prod.outlook.com (2603:10a6:102:314::5) with
+ bh=DoyqitlDs6ILFFyMVXdvd+x54yojTs+O/SgDpUN004E=;
+ b=GxKjmDqGgZF+165whcXgQ82z/LV0yMlL7PyoclDhdvRspzw9DcvbQrLjzpZau2CF0XmYL88EMWc6dAb/JIwMSyegzySspubsO6066wybhZ4QGTdhtbV30Uf9hkRqm7NgCgC2f9WNsb7BdzJGvuXG5ipOaZqxR+OLsHVfcjC+SJo=
+Received: from VIUP296CA0141.AUTP296.PROD.OUTLOOK.COM (2603:10a6:800:34c::19)
+ by AM0PR08MB11702.eurprd08.prod.outlook.com (2603:10a6:20b:740::6) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 18:25:08 +0000
-Received: from DU2PEPF00028D03.eurprd03.prod.outlook.com
- (2603:10a6:10:54f:cafe::2a) by DU7P250CA0024.outlook.office365.com
- (2603:10a6:10:54f::17) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
+ 2026 18:25:06 +0000
+Received: from ZR1PEPF0000E6B6.eurprd07.prod.outlook.com
+ (2603:10a6:800:34c:cafe::93) by VIUP296CA0141.outlook.office365.com
+ (2603:10a6:800:34c::19) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
- 11 Dec 2026 18:25:08 +0000
+ 11 Dec 2026 18:25:06 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
  header.d=arm.com;dmarc=pass action=none header.from=arm.com;
@@ -92,41 +92,44 @@ Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
  4.158.2.129 as permitted sender) receiver=protection.outlook.com;
  client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
 Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
- DU2PEPF00028D03.mail.protection.outlook.com (10.167.242.187) with Microsoft
+ ZR1PEPF0000E6B6.mail.protection.outlook.com (10.167.241.69) with Microsoft
  SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Fri, 11 Dec 2026 18:25:08 +0000
+ via Frontend Transport; Fri, 11 Dec 2026 18:25:05 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xBnObZsTKqZ5MLJNaNZWNQtH/LfX6hCH7wwiXuaA64g+dICDcQucZGr27EZ7XGJlYcmn70ttGa+NxjBwdRDYbklpXB/sgjeaBBfWlgh+0P7iWAkcHY/RVIV4+EuAogaWaH8QAKD/E2p08VIEeGVuwERITapAf+vjGT7gurcnhbpgPz56LyrUKDdCBbU2fGhUA1bwg/50Fo0w5yFqlV2aatXCTFTRheqPyY3BWECNbfXk7iagKE4LEgJIqHtiBi1B5typxMnVX5K1d7NOMkKhC95sm+u1Iyp+diSCZACL0NTOu0P/SclvR5BecX8ICFtEZBQyaQ/o7konPGHvSk7HTQ==
+ b=s6a54PqYF7xFwwvLVlqkx3vAzS4XDcYPsuHLssW8xWQkF3tWwg4sm7pXSB9h/HdnUeXNcRRG6nQ4hdhadUBWffClESXAeS7MDNw3L1QCdDoqAvxG7iMFfoa2GwqdSOGkoaiGcZn/wpWdbxIDKtUA0MkQ9weqXroWq9o26hI6AyqLkCDtbRwjS/Zi+gKUxTYh5ie9YOki76rurZUmqSz9gDH99VRcWLyhd4LfzElLvDFyiYFWTBuQOCzIZN3Bku6p9zs2/osStT6tYqzy6T1mjW7d3ngr/R8tTyI6ErUq53Qzu67Ne1rpNIWuYprVHCBw1ZbOjl28+c4S3HpxZ4R1Ng==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=iL2BUp/WrTKfgi5OE5S6nniqgKJrKDUB21tQlRacdik=;
- b=Els50YpwOqt62WT9WWxFKff6aF7k0vt8NIxPOfmQbO6xm0EsLLemAv7xGFvjtGyVGVfHjc+awNuwbysjGAAO+5eTjY4+2X9cv5USUeQKZXjf68U+mYGsWs8lnOmY75XISLzaX8CD5IedDF62gL9ECOfvnP/xWS6ZV2kMjgfx5KAco+MQIPyS3BLERCd6Fa+r+gZoQU28KhSXoocxqsTrVYR+alvbQavAPSrisyMycI4L+bdVpWn64fynWOxZdop94fRoL2sV/jJc+44ZiG71kXIj4LfGOPlk58p8L4Yx0t/8If+n5YK79KoGPHI8UydwCrWAo2RQuWgdVxM7weKsjg==
+ bh=DoyqitlDs6ILFFyMVXdvd+x54yojTs+O/SgDpUN004E=;
+ b=BbxpGEjwhM9Nn9A8srN6UCxbg9U+ISXJK+f7KUsRAXbW4N7YPoiHQxIRAlTEX8BOkas/JXDDFcIhlzXNPissFH75r613rbz0XrBdiZ/EVsI8JrAMahpmKMs4X/jbDOnnXV8LTbGsiYj47zPf3bUJ6ofHVU5IqE52FcT6M4aCAM3BgQxxPA123Z7xhaKUzuSAUDEoXi/mO8j+/3OWqqgi0Tc+4P5H6sPAFy+QIptJt2l9Mg74ttFH/zeWkB1mD7p19ttdrdiM7gml8LEQF7iVi4hoHX3ZucbLAYBo/uIj80aYojRn/bu0xekxAIaubFoaHd0CusNIX547J9QyGNe64w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
  header.d=arm.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=iL2BUp/WrTKfgi5OE5S6nniqgKJrKDUB21tQlRacdik=;
- b=BBxxk6JZRkyhR9QCbCgOyg/Gn2n2cv8YEUWxXf5gZI0NTtbMfDGvOIY7lnQjc6fk0syTJavzpC7AABlCJYtJOP3TyeG9VTn+tvkZLWQUITBa+LWb8inrtBCDE0MglKVC7Id1MEklcdP4FImtuI9eJrgkzCyELI2CcYn/eiPCXXg=
+ bh=DoyqitlDs6ILFFyMVXdvd+x54yojTs+O/SgDpUN004E=;
+ b=GxKjmDqGgZF+165whcXgQ82z/LV0yMlL7PyoclDhdvRspzw9DcvbQrLjzpZau2CF0XmYL88EMWc6dAb/JIwMSyegzySspubsO6066wybhZ4QGTdhtbV30Uf9hkRqm7NgCgC2f9WNsb7BdzJGvuXG5ipOaZqxR+OLsHVfcjC+SJo=
 Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
  signed) header.d=none;dmarc=none action=none header.from=arm.com;
 Received: from AM9PR08MB6052.eurprd08.prod.outlook.com (2603:10a6:20b:2d5::15)
- by DB9PR08MB9753.eurprd08.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 18:24:34 +0000
+ by DB4PR08MB8008.eurprd08.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 18:24:30 +0000
 Received: from AM9PR08MB6052.eurprd08.prod.outlook.com
  ([fe80::5ba6:c70c:1cd:48cd]) by AM9PR08MB6052.eurprd08.prod.outlook.com
  ([fe80::5ba6:c70c:1cd:48cd%7]) with mapi id 15.21.0709.009; Fri, 11 Dec 2026
- 18:24:34 +0000
+ 18:24:30 +0000
 From: Lukas Zapolskas <lukas.zapolskas@arm.com>
-Date: Fri, 11 Dec 2026 18:24:00 +0000
-Subject: [PATCH v9 3/3] drm/panthor: Expose performance counter queries and
- ioctls
+Subject: [PATCH v9 0/3] drm/panthor: Performance counter implementation
+ with single manual client support
+Date: Fri, 11 Dec 2026 18:23:57 +0000
+Message-Id: <20261211-panthor-performance-counters-v9-0-7d063d245dc3@arm.com>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-panthor-performance-counters-v9-3-7d063d245dc3@arm.com>
-References: <20261211-panthor-performance-counters-v9-0-7d063d245dc3@arm.com>
-In-Reply-To: <20261211-panthor-performance-counters-v9-0-7d063d245dc3@arm.com>
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAL0/HGsC/4XNSw6CMBSF4a2Qjq1pL5SHI/dhHJRykZrQklsgG
+ sLepThgpsOTnHz/wgKSxcAuycIIZxusd9uoTgkznXYP5LbZNgMBuVBQ8UG7sfPEB6TWU6+dQW7
+ 85EakwFWVNaghKwzUbCMGwta+dv52/+4w1U80YzTjo7Nh9PTe+3MRf3tKCil/p+aCCy7BpJBVS
+ uTQXjX1Z+N7FkNzeVAS8j9UuVE5Fk0t0KRpqw5qXdcPLXCCIiMBAAA=
+X-Change-ID: 20260529-panthor-performance-counters-594dea247c2b
 To: Daniel Almeida <daniel.almeida@collabora.com>, 
  Alice Ryhl <aliceryhl@google.com>, 
  Boris Brezillon <boris.brezillon@collabora.com>, 
@@ -138,10 +141,12 @@ To: Daniel Almeida <daniel.almeida@collabora.com>,
  Lukas Zapolskas <lukas.zapolskas@arm.com>, 
  Chris Diamand <chris.diamand@arm.com>
 Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- nd@arm.com, rust-for-linux@vger.kernel.org
+ nd@arm.com, rust-for-linux@vger.kernel.org, 
+ Mihail Atanassov <mihail.atanassov@arm.com>, 
+ =?utf-8?q?Adri=C3=A1n_Larumbe?= <adrian.larumbe@collabora.com>
 X-Mailer: b4 0.15.2
-X-ClientProxiedBy: LO2P123CA0105.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:139::20) To AM9PR08MB6052.eurprd08.prod.outlook.com
+X-ClientProxiedBy: LO4P265CA0092.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:2bc::13) To AM9PR08MB6052.eurprd08.prod.outlook.com
  (2603:10a6:20b:2d5::15)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -153,599 +158,233 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-TrafficTypeDiagnostic:
-	AM9PR08MB6052:EE_|DB9PR08MB9753:EE_|DU2PEPF00028D03:EE_|PAVPR08MB9530:EE_
-client-request-id: 028e1143-6097-4af7-9b76-8308b9ec9093
-request-id: 52bad3a4-3204-42b7-4c1d-08df57b4017c
-X-MS-Office365-Filtering-Correlation-Id: ebefde8f-3582-4c96-083e-08df57b415e1
+	AM9PR08MB6052:EE_|DB4PR08MB8008:EE_|ZR1PEPF0000E6B6:EE_|AM0PR08MB11702:EE_
+client-request-id: 0347af84-5a53-4079-847a-8999c0515745
+request-id: c255e1ed-b2d7-4460-2f9c-08df57b3ff1e
+X-MS-Office365-Filtering-Correlation-Id: 93f3e312-c0e9-472b-ba6b-08df57b41471
 X-LD-Processed: f34e5979-57d9-4aaa-ad4d-b122a662184d,ExtAddr,ExtAddr
 x-checkrecipientrouted: true
 NoDisclaimer: true
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam-Untrusted:
- BCL:0;ARA:13230040|23010399003|1800799024|376014|366016|7416014|22082099003|921020|261026140227099003|261009223027099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261026121527099003|261028144727099003|10067099003|261102123227099003|18002099003|56012099006|11063799006|6133799003;
+ BCL:0;ARA:13230040|23010399003|376014|366016|1800799024|7416014|11063799006|18002099003|56012099006|6133799003|3023799007|13003099007|921020|261021121427099003|261022075727099003|261021123027099003|260925021911599003|260925021311599003|260925022911599003|10067099003|261028144727099003|261026121527099003|261009223027099003|261026140227099003|261102123227099003|261022105027099003;
 X-Microsoft-Antispam-Message-Info-Original:
- bBwvMt45uLvXjvnZdZAk9S2ZGYW1RJbf2jXHukUsNVn00bDEWTrd5PgK/gN1N9r27yMo/EEp2XcFLSGEKMf7xnriHamakO5oA6jFUxU0xEKTLwsGFbMVM5a8YafrEJNqEC95OlYSACCmXDckNKSnhYeCo6S27t1oeE6UsfCoV7MngLRzZY3dQMxhrgwhTA4LqrVVeutnslhDOW70J/TVc7KHgUk8Fx+P/YLhHZ2pPavjXoyYkubW+iTTxQ2hQXR5iKEKEGRzfHesAWEBZM4JVakCrU/ldTIjxvtdPh6qS61dm6KS6RRS2KcI/13PIjlb9KJw4JiBVyShjFePcIIOBjXvDxB5Z2x0JEHYdT+BSN4k+InoKzZ97AA3rU7Wd+O4IX5poMTXumaCA8GAiKh/IWDdDMNozyC4/IbrbupliWpjp1z+IDjgFKKTVFg3MbxEQ386kqSfgswCD2zuC5Kjnfz1ASyCrVwfpOMBxdzcaKCcilwPyugEhpmyhJvqlaivGikrVgThuwThcSdopZfR5iU1XTN7aMB1rqZF0tLaOea791PbmWv6RmbZkm7sUliMNBMiJrJn9OXwXXRBGsGs6L3Xt7XARTv96wh68pKTdCrQaqdjV68xaQSMNHF/PgmRi4eNogBrgyqpeIvtydBM49aaXc62rEgcHyYeeBT0GhKIK8dCxF/uL4FezuF0liMxvWYdcDwFeAfi1ypCuk1bZw==
+ QIx0fTjIQlckocj8GljKj1dfEXtWTGVvEBYA95gmDcvM15jIqgeOxhDqdFf2EK7CYPLKm0MT3X3JTAY8DC7utCveyR0bEbgdQYJjsVPDA9YrEjM/0/LBBZIw+5a9QQfb2hj7rfjjVRvLa4705oGTU64tnb86PloJ3ERmBZoSXG1woz3jDo5EKQn/dM6Cm4wZ9OH7CbLWD8jbjdoXI9BnF6fOU8KDOgxzSYTnRIaJLH2de6vIK3wVd5M6ZShbhLY4WoxMI9aI5yCBisYMtgbJbkw+ol94SS3rXuxIi5Gd712OT5c2I0YA9Nsf2A71f0WwFoWk1blllYbkRa7gRmzkL837EExaMTVCAEEaJyVJ5RlbLq3ilAFYhTKzA9UAxHhZ3oHe0AkVIOQ/iOrnXotOBnXqQY8WGDTnRUqy1ZT2ZlMf/U0Gn0NqM7sA9aPzIHAv565U6SnOyt3HPezbhag72ya2TbFTVo59qQ1vPzgiblF//W1sffdmAO3bBl6heTljVg5gNLZ1XFDD0jw8LlyVLEzxceEtZ4mnQqSWcj5qziv6D44T/w4DPLSR0AfebpKesaov48pL90ZtQjjnLtK+/cjJWk4B0xees/o6K43n40j6Dk2TW8cDdTG7l2vQX+5rGDjagYuw3pqk9uUv5CNOAySmuBDQJ0Vj/7/aN00ipqo=
 X-Forefront-Antispam-Report-Untrusted:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(366016)(7416014)(22082099003)(921020)(261026140227099003)(261009223027099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026121527099003)(261028144727099003)(10067099003)(261102123227099003)(18002099003)(56012099006)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(366016)(1800799024)(7416014)(11063799006)(18002099003)(56012099006)(6133799003)(3023799007)(13003099007)(921020)(261021121427099003)(261022075727099003)(261021123027099003)(260925021911599003)(260925021311599003)(260925022911599003)(10067099003)(261028144727099003)(261026121527099003)(261009223027099003)(261026140227099003)(261102123227099003)(261022105027099003);DIR:OUT;SFP:1101;
 X-Exchange-RoutingPolicyChecked:
- oqxKxGmSjnTZ7z1ogHCzdLWA11w3TzGE1PGbh+GRZEw7RVGgg6VMN0KZ0UgbQvHlWINhq8Nx065A1HSIReOSvxXW2yzTn9tPgy5//NKQJo3wecHtUVHPkUWQRafkMScIdEJwWux24JGsthvqZltcvnE9Xrw9IMOSSyQ2L0Q0XU68Y4vn27tUT/3dl14l3o6WS47wnr6EYo9NtiNvnrtIuneuYGvNQScKjW7wuCwW9xSXVBsYzGqUirWtTgd4cq1qNF+xBX0wsIFnmJe5c1v6HSlN2ii6Td453mpn0doD/kYhYIqdLYnM4kOl0DlCWkbRV0YvosBMYfEixx8qJeg2uQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR08MB9753
+ MY1Y/OgOPQk7UhWdHDApeTcWFZ4c6PG91LSOifVabp2ic26Tu6rH0zbcRrhSUZmglB8zcKqF3t2YQF63dJ1zaezrgBAAH8rIDy5QhyMnZswjVvk+5RUodL8NIAWY4F9zueAOx8Mrv7dnQrnTTQMjrHYjYX5doZjDmDNLzo69OCHATk88spOKOISIzc4arFNDL/ijHDvaBJPaDQZjHotuiPIldLdntmWKYwr3qtilIDHx68hIrmyEWMKrGEaQqzzBh9WHkSsSSsP5j0lbnc9nof2O3S/cHerZLRusqmq/SuR3nkj3nyImBqQBrPzVRX9vyEEnQcfui9jrZFMgnHrYVA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB4PR08MB8008
 X-EOPAttributedMessage: 0
 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
- DU2PEPF00028D03.eurprd03.prod.outlook.com
+ ZR1PEPF0000E6B6.eurprd07.prod.outlook.com
 X-MS-PublicTrafficType: Email
 X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	52bad3a4-3204-42b7-4c1d-08df57b4017c
+	c255e1ed-b2d7-4460-2f9c-08df57b3ff1e
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|82310400026|23010399003|14060799003|36860700016|7416014|376014|35042699022|11063799006|6133799003|18002099003|22082099003|261022105027099003|921020|261026140227099003|261021121427099003|261026121527099003|261028144727099003|56012099006|261022075727099003|10067099003|261009223027099003|261102123227099003|261021123027099003;
+	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|35042699022|376014|7416014|14060799003|82310400026|18002099003|921020|10067099003|260925021911599003|260925022911599003|260925021311599003|261022105027099003|261021123027099003|261022075727099003|261009223027099003|261021121427099003|261102123227099003|261026121527099003|261028144727099003|261026140227099003|6133799003|11063799006|56012099006|13003099007|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	Wk3jzNlLcC65aeU6C0Nlk7r+4A5hzOzTMqtadawq5+hdAia5ItqCgfsjI15MMCG72ntkg9UeqvrQoH9JNkd4yAYI//4WBlfRx85s4enM268fYVAU0/mmi0Pgd3bmsO9Zu78FziPlLJv7l+eDt6IrGuAq5+2jsBdL0Go0QAG+cR2pNZ+Ob0wsGzheRzYpJhjlYCGqajoI4B5991VsfMBQ1soleOeugOXqtSznOCcsVLfQd3tp4LsTpews8SS5umRp0eAedID5jP57l6wy1o0idyjps7KfjZdZ8hOKbYY8wUSnIWEQmoJg8V+cAC3m0u+kRi/P5yMtrKlf8gRc2uu7nPt9uMGzRkhClR7KMgyTDFhp4A/pPUc/+oEvUv2xSnbZ9HgFFzdWfXUH7xfUCFmym3qysZmCKxaX0PKLRZr9YjwZ45nOS28d9MwjxVRujcnWQ13isq3qyse9YyWcceSDzxp4ULYO1zn7xYsD6X+lWbHigdxV6R/8uw4AOeiCA5TQZA7KWfZQ+m4AZ7XmL/wfjw5mtim66NgoyKey5VEjLEFsoBPFyp5hknwGbyYLaKkY5mEzmGYsR0er7H++PhKXdyAcoDTJSRO0TQdaUTsVxsElh+1YnJyui3oeQ1pXxtkbnqZLjVz75mo6hRTBlOjRcSSNu+bSTe0Hq55b9TpuntDfBkU8PuRcvhCvf8zNyE8DQupPC3vMa+Ivzyd23j8hE0sMeRPmjqMKRMK7PZ5aHRISEi8cikcAfSVA20EDyEQE
+	0hxoOfmFrld3RnvhmkSYozxaIXpQu659fN2pjGHZtKpLizrQCpTMzQY77xi8pP7QH0DE+EJ06EaS+9s3rfRxRv+dXz30IHBXuhOBHEhXlb76AI5G63O2dkigDjoLPrUv5CWQavvPP0yUl1BoR8TOGsdv9VCsrYmYjCl41noxjdf7NQbc0OsJj/7Ikv1WqqaqYxdbwCL+q1CPWHLGN6TtLkUxYnAkcAFHJciaGEHKOSZwo7FJ+l7c+q/dK7pGG9uhgmGo3z2rMWLLnxxASqMCTiVaRbrJuw2PIrJwXxhcpwGwL+bPtkgTsl4lCkuMK2rOcQC/bJOtK6cdxMqebrjPK9PWBpC+zHhiPZHLb3rjF9WJ1bHeEfeyIJrHZqc8Douh3XwH8GQSYwrWAGSq7KCuWua8uwljm7ibQO1ugu9JPk4p+uyB4EGrH01xHIVZmzhKInSsdK5vNvLPUp8gsDpEru/V3XP3uglQ4j2iY0W/IwFfVON2FbZr4Wwtf7vH81PBDkpBHHgLEJz7VKRV2eLNAIvQ8PcIbYKwvGR3yCd7OEna7TahacUZwZoXl3NKUYwHFcu5y21jKzrB2R+jIG60ATkN+3RjBin/eB3qSCnL3L+usq83VzhzCZFE6phzUepYrr3njdbziXEZ3xuFezR+YoGJLGUfU/z/fi3Z7fB/za2NEor/Uear3DsFgb/Gjm71
 X-Forefront-Antispam-Report:
-	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(82310400026)(23010399003)(14060799003)(36860700016)(7416014)(376014)(35042699022)(11063799006)(6133799003)(18002099003)(22082099003)(261022105027099003)(921020)(261026140227099003)(261021121427099003)(261026121527099003)(261028144727099003)(56012099006)(261022075727099003)(10067099003)(261009223027099003)(261102123227099003)(261021123027099003);DIR:OUT;SFP:1101;
+	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(35042699022)(376014)(7416014)(14060799003)(82310400026)(18002099003)(921020)(10067099003)(260925021911599003)(260925022911599003)(260925021311599003)(261022105027099003)(261021123027099003)(261022075727099003)(261009223027099003)(261021121427099003)(261102123227099003)(261026121527099003)(261028144727099003)(261026140227099003)(6133799003)(11063799006)(56012099006)(13003099007)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	CEhtG7NMLNU9Rq8+JtWyqmP8kPbQnzT+94v1+IFe73JJQJeM6GdsgmHZVmNZdQlui0X1jVzGWyQ7kNgyMlGnaZ7F5IfU+rp3m6+XjxivCTpcqWToOXH+gTT+UEQIgIJDkP45jfhJXywK4+JAB7PXwQJCJGDqMd/recEm90PzAiJJVU645FhxgJVeNGHlhqyHipYL7aQHt/gDgAWMRBqY4e3jhiEEJ2SkyWBDTcqJU0JGWZ4JfryAfkSAaL5xbOr0ZEaz8+iRhzpn8vFQegicY7PJAUbifHOtJbJFJbFSer0kDxufpEcmVGlINQD49yG1xE54VOHO05rxsFtS7eaC8WUEn5Q8KgdNV91WqTawyVUMZYLlkTOYNUOfHoNbnIM9uBqjHMhUu4vbISu3EnpQwO22bMu/kQk6jayy1kkPJ2k6jv9rsdzSWdk62T71U/Ap
+	3cSd7txPWeSfNRGjzAVrvqPn7KPZ3InZ415BG0iDGh79WnkPlUHXybMFHnAtSuk+vJOa69x/FukqGyJXxcEn+ReUoPwylTktYdZMDG6VXZ8nt0dfMxdeBHjTpAVadjTx9e32/P3fXL3XeYEK18aeN793uzKBBfNVFsk6JFJeLSvewbpaEtmG6fiWLp8mwZNOH3tAPl8qh7s3yFa6a+CdpTC5FJU+Vg7ScpNpKsajt5X1AeT37x4108NKWxn8CbuvaH7AZqGXkeLyYjLLIkcnHx141sckhyQTEocuRs7ZwEJveHhQtaj/O6wKbf8LEEknGH830vIJrcDqPx3zB9MAuRdInkr+rkEf7iK/pFXMYWRzT7iPQfK3xpT1k6TNEk2BxJDWNA7OkQEOB6VpFTBCOnxUpy1scfJbyabBYLsNPJKA6MHihIUpPEI+GpeOH3yd
 X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 18:25:08.1603
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 18:25:05.6990
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ebefde8f-3582-4c96-083e-08df57b415e1
+X-MS-Exchange-CrossTenant-Network-Message-Id: 93f3e312-c0e9-472b-ba6b-08df57b41471
 X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	DU2PEPF00028D03.eurprd03.prod.outlook.com
+	ZR1PEPF0000E6B6.eurprd07.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAVPR08MB9530
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR08MB11702
 
-Expose DEV_QUERY.PERF_INFO and the five performance counter session
-ioctls with documentation. Introduce a small scope-based wrapper around
-drm_dev_enter() and drm_dev_exit() to ensure proper cleanup.
+Hello,
 
-Signed-off-by: Lukas Zapolskas <lukas.zapolskas@arm.com>
+This patch set implements initial support for performance counter
+sampling in Panthor, as a follow-up for Adrián Larumbe's patch
+set [1]. In response to follow-up comments on v6, uAPI features that
+were not being populated in the original series are now dropped, leaving
+only the features necessary for the initial implementation.
+
+The Mali performance counters are controlled via a global firmware
+interface to point to a buffer that contains samples of either 64 or 128
+32-bit counters per block instance. Each of the block types has its own
+32-bit enable mask, allowing for finer-grained control of which counters
+are emitted. The size of the sample is dictated by the sum of the
+FIRMWARE_SIZE and the HARDWARE_SIZE fields, but neither the FW nor the
+HW provide sufficient information about what block types are present at
+what offsets. This information is architectural, and may change between
+different major versions, as well as different firmware revisions.
+
+To work around the instability of the counter block layout, the kernel
+maintains its own offset table per GPU, and provides that via
+additional block headers inserted into the data. This enables old
+userspace clients to interpret a buffer copied over directly from hardware,
+and lets users like libGPUCounters[2] embedded in an executable retain some
+level of support for counter sampling without being updated.
+
+The following performance counter implementation supports a single
+userspace explicitly requesting samples via ioctl, and managing the
+consumed samples via a ring buffer and a set of control indices. The
+user client passes in the resources to create a session, at which point
+they can explicitly enable or disable sampling via the
+PERF_SESSION_START/PERF_SESSION_STOP ioctls.
+
+Samples are requested via an explicit PERF_SESSION_SAMPLE ioctl. When
+the request round trips back to the KMD, an eventfd is signaled for the
+user indicating that the sample is complete and can be found in the
+shared user/kernel ring buffer.
+
+Existing performance counter workflows, such as those in game
+engines, and user-space power models/governor implementations
+require the ability to simultaneously obtain counter data on the same
+driver. Though this is not enabled out of the box, handling for multiple
+sessions sampling at different cadences is added via the sample
+accumulation handling.
+
+Mesa MR: https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/35024
+
+Changes in v9:
+- Iomem buffers are now not permitted for either the ring buffer or the
+  control indices
+- The control BO now requires DRM_PANTHOR_BO_WB_MMAP
+- The session handle is now returned via a field in the ioctl struct
+- Simplify __free(session_put) calls
+- Remove a redundant STOPPING check
+- Use the named max value for FW ring buffer slots
+- Use the FW ack/req bits to check for on-going samples instead of using
+  a kernel-side flag.
+- Fix 32-bit builds by using the appropriate format strings, dropping
+  modulo operations in favor of mask checks, and using atomic64 operations
+  for the shared ring indices.
+- Use the raw CSHW timestamp for every output block (in case of blocks
+  that do not emit timestamps)
+- Clear counters outside the session's requested enable mask.
+- Drain samples when disabling firmware sampling, pause firmware event
+  handling for reset and suspend, and requeue the worker after restart.
+- Release pool references in one pass and then proceed based on whether
+  perf is still available or not.
+- Use panthor_device_resume_and_get() for session creation.
+- Link to v8: https://patch.msgid.link/20261126-panthor-performance-counters-v8-0-6e7db0ec33f5@arm.com
+
+Changes in v8:
+- Consolidated the series into three patches.
+- Converted bitmaps to use DECLARE_BITMAP directly.
+- Documented session_try_start and session_try_stop return values.
+- Added overflow checks for the user_sample_size.
+- Reworked session destruction order.
+- Reset session state on start.
+- Added graceful failure for perf registration.
+- Documented interface use and memory barriers
+- Fixed ring buffer size wording in the uAPI docs, and relax user buffer
+  size requirements
+- Link to v7: https://patch.msgid.link/20261011-panthor-performance-counters-v7-0-12c32495062f@arm.com
+
+Changes in v7:
+- Move the perf commands into their own ioctls
+- Moved session tracking to the pfile
+- Fixed padding on uAPI structs
+- Removed the sampler abstraction
+- Moved new registers to a separate commit
+- Drop the offset argument for session creation
+- Drop the count of enabled clients, using the session_list directly
+- Removed the r-b's due to significant changes in the patches
+- Added check for CAP_PERFMON on session setup
+- Fixed architectural handling of prfcnt_en
+- Link to v6: https://lore.kernel.org/dri-devel/20251215171453.2506348-1-lukas.zapolskas@arm.com/
+
+Changes in v6:
+- xa_erase -> xa_delete to fix up dangling session issues
+- Move setting user data into request callback to avoid setting it on error
+- Embed the enable mask into the sampler
+- Added helper for sample_enable and sampler_disable to eliminate duplicate checks
+- Drop PM reference on session enable failure
+- Drop the panthor_perf_em_zero function
+- Added R-b's for the first several patches
+- Added reading of the PRFCNT_FEATURES register on supporting architectures
+- link to v5: https://lore.kernel.org/dri-devel/cover.1753449448.git.lukas.zapolskas@arm.com/
+
+Changes in v5:
+- Started re-using perf info size fields instead of
+  recomputing the size where needed
+- Removed panthor_file pointer to the drm_file
+- Fixed ordering of subsystem unplug on init failure
+- Using the kernel struct size to allocate memory for user-passed
+  uAPI struct.
+- Inlined panthor_perf_sampler_{suspend,resume} into
+  panthor_perf_{suspend,resume}
+- Inlined
+- Updated all callers of CIRC_SPACE_TO_END to use CIRC_SPACE
+  for correct ring buffer wraparound.
+- Free the session and sampler enable maps on termination
+- Drop the return values from panthor_perf_{suspend,resume}
+- Update userdata and end timestamp on accumulation
+- Removed the ptdev checks on suspend and resume paths
+- Link to v4: https://lore.kernel.org/dri-devel/cover.1747148172.git.lukas.zapolskas@arm.com/
+
+Changes in v4:
+- Added sample size to the uAPI.
+- Clarified the bit-to-counter mapping for enable masks.
+- Fixed IRQ handling: the PERFCNT_THRESHOLD and PERFCNT_OVERFLOW
+  interrupts can be handled by checking the difference between the
+  REQ and ACK bits, whereas PERFCNT_SAMPLE needs external data to
+  validate.
+- FW ring buffer indices are now only wrapped when reading the buffer
+  and are otherwise left in their pre-wrapped form.
+- Accumulation index is now bumped after the first copy.
+- All insert and extract index reads now use the proper, full-width
+  type.
+- L2 slices are now computed via a macro to extract the relevant
+  bits from the MEM_FEATURES register. This macro was moved from
+  the uAPI due to changes in the register making it unstable.
+- Consistently take the sampler lock to check if a sample has been
+  requested.
+- Link to v3: https://lore.kernel.org/dri-devel/cover.1743517880.git.lukas.zapolskas@arm.com/
+
+Changes in v3:
+- Fixed offset issues into FW ring buffer
+- Fixed sparse shader core handling
+- Added pre- and post- reset handlers
+- Added module param to control size of FW ring buffer
+- Clarified naming on sampler functions
+- Added error logging for PERF_SETUP
+- Link to v2: https://lore.kernel.org/dri-devel/20241211165024.490748-1-lukas.zapolskas@arm.com/
+
+RFC v2:
+- Link to v1: https://lore.kernel.org/lkml/20240305165820.585245-1-adrian.larumbe@collabora.com/T/#m67d1f89614fe35dc0560e8304d6731eb1a6942b6
+
+[1]: https://lore.kernel.org/lkml/20240305165820.585245-1-adrian.larumbe@collabora.com/T/#m67d1f89614fe35dc0560e8304d6731eb1a6942b6
+[2]: https://github.com/ARM-software/libGPUCounters
+
 ---
- drivers/gpu/drm/panthor/panthor_drv.c | 119 +++++++++++++++-
- include/uapi/drm/panthor_drm.h        | 258 +++++++++++++++++++++++++++++++---
- 2 files changed, 355 insertions(+), 22 deletions(-)
+Lukas Zapolskas (3):
+      drm/panthor: Add perf setup and session management
+      drm/panthor: Implement performance counter firmware sampling
+      drm/panthor: Expose performance counter queries and ioctls
 
-diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
-index 09cc3f699154..844fa1955f54 100644
---- a/drivers/gpu/drm/panthor/panthor_drv.c
-+++ b/drivers/gpu/drm/panthor/panthor_drv.c
-@@ -7,6 +7,7 @@
- #include <asm/arch_timer.h>
- #endif
- 
-+#include <linux/cleanup.h>
- #include <linux/list.h>
- #include <linux/module.h>
- #include <linux/of_platform.h>
-@@ -182,7 +183,8 @@ panthor_get_uobj_array(const struct drm_panthor_obj_array *in, u32 min_stride,
- 		 PANTHOR_UOBJ_DECL(struct drm_panthor_queue_submit, syncs), \
- 		 PANTHOR_UOBJ_DECL(struct drm_panthor_queue_create, ringbuf_size), \
- 		 PANTHOR_UOBJ_DECL(struct drm_panthor_vm_bind_op, syncs), \
--		 PANTHOR_UOBJ_DECL(struct drm_panthor_bo_sync_op, size))
-+		 PANTHOR_UOBJ_DECL(struct drm_panthor_bo_sync_op, size), \
-+		 PANTHOR_UOBJ_DECL(struct drm_panthor_perf_info, shader_blocks))
- 
- /**
-  * PANTHOR_UOBJ_SET() - Copy a kernel object to a user object.
-@@ -959,6 +961,10 @@ static int panthor_ioctl_dev_query(struct drm_device *ddev, void *data, struct d
- 			args->size = sizeof(ptdev->mmu_info);
- 			return 0;
- 
-+		case DRM_PANTHOR_DEV_QUERY_PERF_INFO:
-+			args->size = sizeof(ptdev->perf_info);
-+			return 0;
-+
- 		default:
- 			return -EINVAL;
- 		}
-@@ -992,6 +998,9 @@ static int panthor_ioctl_dev_query(struct drm_device *ddev, void *data, struct d
- 	case DRM_PANTHOR_DEV_QUERY_MMU_INFO:
- 		return PANTHOR_UOBJ_SET(args->pointer, args->size, ptdev->mmu_info);
- 
-+	case DRM_PANTHOR_DEV_QUERY_PERF_INFO:
-+		return PANTHOR_UOBJ_SET(args->pointer, args->size, ptdev->perf_info);
-+
- 	default:
- 		return -EINVAL;
- 	}
-@@ -1590,6 +1599,101 @@ static int panthor_ioctl_bo_query_info(struct drm_device *ddev, void *data,
- 	return 0;
- }
- 
-+static int panthor_drm_dev_enter(struct drm_device *ddev)
-+{
-+	int cookie;
-+
-+	if (!drm_dev_enter(ddev, &cookie))
-+		return -ENODEV;
-+
-+	return cookie;
-+}
-+
-+static void panthor_drm_dev_exit(int cookie)
-+{
-+	if (cookie >= 0)
-+		drm_dev_exit(cookie);
-+}
-+
-+DEFINE_CLASS(panthor_drm_dev, int, panthor_drm_dev_exit(_T),
-+	     panthor_drm_dev_enter(ddev), struct drm_device *ddev)
-+
-+static int panthor_ioctl_perf_session_create(struct drm_device *ddev, void *data,
-+					     struct drm_file *file)
-+{
-+	struct drm_panthor_perf_session_create *args = data;
-+
-+	CLASS(panthor_drm_dev, cookie)(ddev);
-+	if (cookie < 0)
-+		return cookie;
-+
-+	return panthor_perf_session_create(file, args);
-+}
-+
-+static int panthor_ioctl_perf_session_start(struct drm_device *ddev, void *data,
-+					    struct drm_file *file)
-+{
-+	struct panthor_file *pfile = file->driver_priv;
-+	struct drm_panthor_perf_session_start *args = data;
-+
-+	CLASS(panthor_drm_dev, cookie)(ddev);
-+	if (cookie < 0)
-+		return cookie;
-+
-+	if (args->pad0)
-+		return -EINVAL;
-+
-+	return panthor_perf_session_start(pfile, args->handle, args->user_data);
-+}
-+
-+static int panthor_ioctl_perf_session_sample(struct drm_device *ddev, void *data,
-+					     struct drm_file *file)
-+{
-+	struct panthor_file *pfile = file->driver_priv;
-+	struct drm_panthor_perf_session_sample *args = data;
-+
-+	CLASS(panthor_drm_dev, cookie)(ddev);
-+	if (cookie < 0)
-+		return cookie;
-+
-+	if (args->pad0)
-+		return -EINVAL;
-+
-+	return panthor_perf_session_sample(pfile, args->handle, args->user_data);
-+}
-+
-+static int panthor_ioctl_perf_session_stop(struct drm_device *ddev, void *data,
-+					   struct drm_file *file)
-+{
-+	struct panthor_file *pfile = file->driver_priv;
-+	struct drm_panthor_perf_session_stop *args = data;
-+
-+	CLASS(panthor_drm_dev, cookie)(ddev);
-+	if (cookie < 0)
-+		return cookie;
-+
-+	if (args->pad0)
-+		return -EINVAL;
-+
-+	return panthor_perf_session_stop(pfile, args->handle, args->user_data);
-+}
-+
-+static int panthor_ioctl_perf_session_destroy(struct drm_device *ddev, void *data,
-+					      struct drm_file *file)
-+{
-+	struct panthor_file *pfile = file->driver_priv;
-+	struct drm_panthor_perf_session_destroy *args = data;
-+
-+	CLASS(panthor_drm_dev, cookie)(ddev);
-+	if (cookie < 0)
-+		return cookie;
-+
-+	if (args->pad0)
-+		return -EINVAL;
-+
-+	return panthor_perf_session_destroy(pfile, args->handle);
-+}
-+
- static int
- panthor_open(struct drm_device *ddev, struct drm_file *file)
- {
-@@ -1674,6 +1778,11 @@ static const struct drm_ioctl_desc panthor_drm_driver_ioctls[] = {
- 	PANTHOR_IOCTL(SET_USER_MMIO_OFFSET, set_user_mmio_offset, DRM_RENDER_ALLOW),
- 	PANTHOR_IOCTL(BO_SYNC, bo_sync, DRM_RENDER_ALLOW),
- 	PANTHOR_IOCTL(BO_QUERY_INFO, bo_query_info, DRM_RENDER_ALLOW),
-+	PANTHOR_IOCTL(PERF_SESSION_CREATE, perf_session_create, DRM_RENDER_ALLOW),
-+	PANTHOR_IOCTL(PERF_SESSION_START, perf_session_start, DRM_RENDER_ALLOW),
-+	PANTHOR_IOCTL(PERF_SESSION_SAMPLE, perf_session_sample, DRM_RENDER_ALLOW),
-+	PANTHOR_IOCTL(PERF_SESSION_STOP, perf_session_stop, DRM_RENDER_ALLOW),
-+	PANTHOR_IOCTL(PERF_SESSION_DESTROY, perf_session_destroy, DRM_RENDER_ALLOW),
- };
- 
- static int panthor_mmap(struct file *filp, struct vm_area_struct *vma)
-@@ -1794,6 +1903,12 @@ static void panthor_debugfs_init(struct drm_minor *minor)
-  * - 1.8 - extends DEV_QUERY_TIMESTAMP_INFO with flags
-  * - 1.9 - adds DRM_PANTHOR_DEV_QUERY_MMU_INFO query
-  *       - adds DRM_PANTHOR_VM_BIND_OP_MAP_SPARSE flag
-+ * - 1.10 - add DRM_PANTHOR_DEV_QUERY_PERF_INFO query
-+ *        - adds PERF_SESSION_CREATE ioctl
-+ *        - adds PERF_SESSION_START ioctl
-+ *        - adds PERF_SESSION_SAMPLE ioctl
-+ *        - adds PERF_SESSION_STOP ioctl
-+ *        - adds PERF_SESSION_DESTROY ioctl
-  */
- static const struct drm_driver panthor_drm_driver = {
- 	.driver_features = DRIVER_RENDER | DRIVER_GEM | DRIVER_SYNCOBJ |
-@@ -1807,7 +1922,7 @@ static const struct drm_driver panthor_drm_driver = {
- 	.name = "panthor",
- 	.desc = "Panthor DRM driver",
- 	.major = 1,
--	.minor = 9,
-+	.minor = 10,
- 
- 	.gem_prime_import_sg_table = panthor_gem_prime_import_sg_table,
- 	.gem_prime_import = panthor_gem_prime_import,
-diff --git a/include/uapi/drm/panthor_drm.h b/include/uapi/drm/panthor_drm.h
-index 314ad00dd4c6..99d5e7927488 100644
---- a/include/uapi/drm/panthor_drm.h
-+++ b/include/uapi/drm/panthor_drm.h
-@@ -154,6 +154,23 @@ enum drm_panthor_ioctl_id {
- 	 * This is useful for imported BOs.
- 	 */
- 	DRM_PANTHOR_BO_QUERY_INFO,
-+
-+	/** @DRM_PANTHOR_PERF_SESSION_CREATE: Create a performance counter session. */
-+	DRM_PANTHOR_PERF_SESSION_CREATE,
-+
-+	/** @DRM_PANTHOR_PERF_SESSION_START: Start a performance counter session. */
-+	DRM_PANTHOR_PERF_SESSION_START,
-+
-+	/** @DRM_PANTHOR_PERF_SESSION_SAMPLE: Request a manual sample on a performance counter
-+	 * session.
-+	 */
-+	DRM_PANTHOR_PERF_SESSION_SAMPLE,
-+
-+	/** @DRM_PANTHOR_PERF_SESSION_STOP: Stop a performance counter session. */
-+	DRM_PANTHOR_PERF_SESSION_STOP,
-+
-+	/** @DRM_PANTHOR_PERF_SESSION_DESTROY: Destroy a performance counter session. */
-+	DRM_PANTHOR_PERF_SESSION_DESTROY,
- };
- 
- /**
-@@ -256,6 +273,9 @@ enum drm_panthor_dev_query_type {
- 
- 	/** @DRM_PANTHOR_DEV_QUERY_MMU_INFO: Query MMU information. */
- 	DRM_PANTHOR_DEV_QUERY_MMU_INFO,
-+
-+	/** @DRM_PANTHOR_DEV_QUERY_PERF_INFO: Query performance counter interface information. */
-+	DRM_PANTHOR_DEV_QUERY_PERF_INFO,
- };
- 
- /**
-@@ -1357,6 +1377,68 @@ struct drm_panthor_bo_query_info {
- 	__u32 pad;
- };
- 
-+/**
-+ * DOC: Performance counters
-+ *
-+ * The PERF_SESSION ioctls enable sampling from device-wide counters.
-+ *
-+ * Using the interface
-+ * -------------------
-+ *
-+ * 1. Call DRM_IOCTL_PANTHOR_DEV_QUERY with DRM_PANTHOR_DEV_QUERY_PERF_INFO
-+ *    to obtain &struct drm_panthor_perf_info, including sample and header sizes.
-+ * 2. Use DRM_IOCTL_PANTHOR_BO_CREATE to create two BOs: a ring buffer of at
-+ *    least ``sample_slots * sample_size`` bytes and a control buffer for
-+ *    &struct drm_panthor_perf_ringbuf_control. Set DRM_PANTHOR_BO_WB_MMAP on the
-+ *    control BO so both CPU mappings support atomic index accesses. Both buffers
-+ *    start at BO offset zero. Obtain their offsets with
-+ *    DRM_IOCTL_PANTHOR_BO_MMAP_OFFSET and mmap() them with MAP_SHARED.
-+ * 3. Pass an eventfd, the BO handles, counter set, enable masks and
-+ *    slot count to DRM_IOCTL_PANTHOR_PERF_SESSION_CREATE. On success, the ioctl
-+ *    writes the session handle to &drm_panthor_perf_session_create.handle.
-+ *    The session starts stopped, with both control indices initialized to zero.
-+ * 4. Call DRM_IOCTL_PANTHOR_PERF_SESSION_START. It waits for and discards a
-+ *    clearing sample to exclude counter data from before the start command. Then
-+ *    use DRM_IOCTL_PANTHOR_PERF_SESSION_SAMPLE to request samples asynchronously.
-+ *    Only one SAMPLE request may be pending. Wait on and read the eventfd, or
-+ *    poll insert_idx, then consume samples as below.
-+ * 5. Once done sampling, call DRM_IOCTL_PANTHOR_PERF_SESSION_STOP. It waits for
-+ *    a final sample to be published. Once the final sample is published, and the
-+ *    session is stopped, either call DRM_IOCTL_PANTHOR_PERF_SESSION_DESTROY
-+ *    before releasing the BOs and eventfd, or restart sampling with
-+ *    DRM_IOCTL_PANTHOR_PERF_SESSION_START.
-+ *
-+ * Reading samples
-+ * ---------------
-+ *
-+ * The indices count samples modulo 2^64. ``insert_idx - extract_idx`` gives the
-+ * number of samples available to userspace, with sample i at byte offset
-+ * ``(i % sample_slots) * sample_size`` in the ring buffer BO. For example::
-+ *
-+ *             extract_idx % sample_slots  insert_idx % sample_slots
-+ *                    |                            |
-+ *                    v                            v
-+ *     +--------------+----------------------------+--------------+
-+ *     |              | published, unread samples  |              |
-+ *     +--------------+----------------------------+--------------+
-+ *
-+ * See &struct drm_panthor_perf_ringbuf_control for the memory ordering requirements.
-+ *
-+ * Each sample has the following layout::
-+ *
-+ *     +--------+--------+------------------+--------+------------------+-----+
-+ *     | Sample | Block  | Block of         | Block  | Block of         | ... |
-+ *     | header | header | 64-bit counters  | header | 64-bit counters  |     |
-+ *     +--------+--------+------------------+--------+------------------+-----+
-+ *
-+ * Each sample starts with a &struct drm_panthor_perf_sample_header containing
-+ * timestamps, sample flags and the command's user data.
-+ *
-+ * Each block starts with a &struct drm_panthor_perf_block_header identifying its
-+ * type and index, followed by counters_per_block 64-bit counters, as reported by
-+ * &struct drm_panthor_perf_info.
-+ */
-+
- /**
-  * struct drm_panthor_perf_block_header - Header present before every block in the
-  * sample ringbuffer.
-@@ -1380,6 +1462,9 @@ enum drm_panthor_perf_sample_flags {
- 	/**
- 	 * @DRM_PANTHOR_PERF_SAMPLE_OVERFLOW: This sample contains overflows due to the duration
- 	 * of the sampling period.
-+	 *
-+	 * Counter collection has lost data. Further SAMPLE requests fail with -EACCES
-+	 * until the session is stopped and restarted.
- 	 */
- 	DRM_PANTHOR_PERF_SAMPLE_OVERFLOW = 1 << 0,
- };
-@@ -1415,11 +1500,7 @@ struct drm_panthor_perf_sample_header {
- /**
-  * enum drm_panthor_perf_counter_set - The counter set to be requested from the hardware.
-  *
-- * The hardware supports a single performance counter set at a time, so requesting any set other
-- * than the primary may fail if another process is sampling at the same time.
-- *
-- * If in doubt, the primary counter set has the most commonly used counters and requires no
-- * additional permissions to open.
-+ * If in doubt, the primary counter set has the most commonly used counters.
-  */
- enum drm_panthor_perf_counter_set {
- 	/**
-@@ -1437,53 +1518,81 @@ enum drm_panthor_perf_counter_set {
- };
- 
- /**
-- * struct drm_panthor_perf_ringbuf_control - Struct used to map in the ring buffer control indices
-- *                                           into memory shared between user and kernel.
-+ * struct drm_panthor_perf_ringbuf_control - Shared ring buffer control indices.
-  *
-+ * After CREATE initializes both indices, userspace owns extract_idx and the
-+ * kernel owns insert_idx, with the expected memory barrier semantics outlined below::
-+ *
-+ *     Kernel                                Userspace
-+ *
-+ *     Write sample counters and headers
-+ *     store_release(insert_idx)
-+ *     wmb()
-+ *     eventfd_signal()                      Wait/read eventfd
-+ *                                           load_acquire(insert_idx)
-+ *                                           Read/copy published samples
-+ *     load_acquire(extract_idx)             store_release(extract_idx)
-+ *     Reuse consumed slots
-+ *
-+ * The kernel writes the sample, then store-releases the insert_idx to publish it.
-+ * The following wmb() orders this publication before the eventfd notification.
-+ * Userspace must load-acquire the insert_idx before reading samples to ensure
-+ * the published sample writes are visible.
-+ *
-+ * To release slots, userspace store-releases the new extract_idx. The kernel load-acquires
-+ * the extract_idx before reusing those slots. This prevents the kernel from overwriting data
-+ * userspace is still reading.
-  */
- struct drm_panthor_perf_ringbuf_control {
- 	/**
- 	 * @extract_idx: Number of samples consumed or discarded by userspace. Only
- 	 *               modifiable by userspace.
-+	 *
-+	 * Userspace updates this after it has consumed or to discard samples from the ring buffer.
- 	 */
- 	__u64 extract_idx;
- 
- 	/**
- 	 * @insert_idx: Number of samples emitted by the kernel. Only modifiable by
- 	 *              the kernel.
-+	 *
-+	 * Userspace must read this before reading samples from the ring buffer.
- 	 */
- 	__u64 insert_idx;
- };
- 
- /**
-  * struct drm_panthor_perf_session_create - Arguments passed to DRM_PANTHOR_PERF_SESSION_CREATE.
-+ *
-+ * The ioctl may return:
-+ * - 0 on success, with the session handle written to @handle.
-+ * - -EACCES if neither CAP_PERFMON nor CAP_SYS_ADMIN is held.
-+ * - -EINVAL for an invalid set or control BO, or @sample_slots below two or not
-+ *   a power of two.
-+ * - -EBUSY when the device-wide limit of sessions has been reached, or when there is already
-+ *    a conflicting block set configured.
-+ * - -EOPNOTSUPP if performance counters are unavailable.
-+ * - Other error codes are possible.
-  */
- struct drm_panthor_perf_session_create {
- 	/**
- 	 * @block_set: Set of performance counter blocks, member of
- 	 *             enum drm_panthor_perf_counter_set.
- 	 *
--	 * This is a global configuration and only one set can be active at a time. If
--	 * another client has already requested a counter set, any further requests
--	 * for a different counter set will fail and return an -EBUSY.
--	 *
--	 * If the requested set does not exist, the request will fail and return an -EINVAL.
--	 *
--	 * Some sets have additional requirements to be enabled, and the setup request will
--	 * fail with an -EACCES if these requirements are not satisfied.
-+	 * If the requested set is unavailable, the request will fail and return an -EINVAL.
- 	 */
- 	__u32 block_set;
- 
- 	/** @fd: eventfd for signalling the availability of a new sample. */
- 	__u32 fd;
- 
--	/** @ringbuf_handle: Handle to the BO to write perf counter sample to. */
-+	/** @ringbuf_handle: Handle to the BO containing samples, starting at offset zero. */
- 	__u32 ringbuf_handle;
- 
- 	/**
--	 * @control_handle: Handle to the BO containing a contiguous 16 byte range, used for the
--	 * insert and extract indices for the ringbuffer. The BO must be created with
--	 * DRM_IOCTL_PANTHOR_BO_CREATE and DRM_PANTHOR_BO_WB_MMAP.
-+	 * @control_handle: Handle to a separate BO containing
-+	 * &struct drm_panthor_perf_ringbuf_control at offset zero. The BO must be
-+	 * created with DRM_IOCTL_PANTHOR_BO_CREATE and DRM_PANTHOR_BO_WB_MMAP.
- 	 */
- 	__u32 control_handle;
- 
-@@ -1491,7 +1600,7 @@ struct drm_panthor_perf_session_create {
- 	 * @sample_slots: The number of slots available in the userspace-provided BO. Must be
- 	 * a power of 2 and at least 2, to leave space for a sample and the final STOP sample.
- 	 *
--	 * If sample_slots * sample_size is smaller than the ringbuf BO, the setup will fail.
-+	 * If sample_slots * sample_size is larger than the ringbuf BO, the setup will fail.
- 	 */
- 	__u32 sample_slots;
- 
-@@ -1534,6 +1643,105 @@ struct drm_panthor_perf_session_create {
- 	__u64 shader_enable_mask[2];
- };
- 
-+/**
-+ * struct drm_panthor_perf_session_start - Arguments passed to DRM_PANTHOR_PERF_SESSION_START.
-+ *
-+ * Starts a stopped session and waits for a clearing sample, which is discarded.
-+ * An already active session is unchanged. Ring indices and unread samples are
-+ * preserved.
-+ *
-+ * The ioctl may return:
-+ * - 0 on success.
-+ * - -EINVAL for an invalid @handle or nonzero padding.
-+ * - -ENOSPC if fewer than two ring buffer slots are free.
-+ * - -EBUSY if the session is stopping.
-+ * - -ETIMEDOUT if starting has not completed. The transition is not cancelled
-+ *   and may complete later, so resuming the operation by calling the ioctl again is possible.
-+ * - Other error codes are possible.
-+ */
-+struct drm_panthor_perf_session_start {
-+	/** @handle: Performance counter session handle. */
-+	__u32 handle;
-+
-+	/** @pad0: MBZ. */
-+	__u32 pad0;
-+
-+	/** @user_data: User provided data for automatic samples. */
-+	__u64 user_data;
-+};
-+
-+/**
-+ * struct drm_panthor_perf_session_sample - Arguments passed to DRM_PANTHOR_PERF_SESSION_SAMPLE.
-+ *
-+ * Requests a sample from an active session. Sample availability is signaled via the
-+ * eventfd passed during session setup.
-+ *
-+ * The ioctl may return:
-+ * - 0 when the request is accepted.
-+ * - -EINVAL for an invalid @handle, nonzero padding, or a session that is not active.
-+ * - -EBUSY if a sample request is already pending.
-+ * - -ENOSPC if fewer than two ring buffer slots are free.
-+ * - -EACCES after overflow; stop and restart the session to resume sampling.
-+ * - Other error codes are possible.
-+ */
-+struct drm_panthor_perf_session_sample {
-+	/** @handle: Performance counter session handle. */
-+	__u32 handle;
-+
-+	/** @pad0: MBZ. */
-+	__u32 pad0;
-+
-+	/** @user_data: User provided data that will be attached to the sample.*/
-+	__u64 user_data;
-+};
-+
-+/**
-+ * struct drm_panthor_perf_session_stop - Arguments passed to DRM_PANTHOR_PERF_SESSION_STOP.
-+ *
-+ * Stops an active session and waits for a final sample to be published. A stop request
-+ * on an already stopped session is ignored and produces no sample.
-+ *
-+ * The ioctl may return:
-+ * - 0 on success.
-+ * - -EINVAL for an invalid @handle or nonzero padding.
-+ * - -EBUSY if the session is starting, a sample request is pending, or no ring
-+ *   buffer slot is free.
-+ * - -ETIMEDOUT if stopping has not completed. The transition is not cancelled
-+ *   and may complete later.
-+ * - Other error codes are possible.
-+ */
-+struct drm_panthor_perf_session_stop {
-+	/** @handle: Performance counter session handle. */
-+	__u32 handle;
-+
-+	/** @pad0: MBZ. */
-+	__u32 pad0;
-+
-+	/**
-+	 * @user_data: User provided data attached to the final STOP sample.
-+	 */
-+	__u64 user_data;
-+};
-+
-+/**
-+ * struct drm_panthor_perf_session_destroy - Arguments passed to DRM_PANTHOR_PERF_SESSION_DESTROY.
-+ *
-+ * Destroys a stopped session. The handle is no longer valid after this call.
-+ *
-+ * The ioctl may return:
-+ * - 0 on success.
-+ * - -EINVAL for an invalid @handle, nonzero padding, or an active session.
-+ * - -EBUSY if the session is starting or stopping.
-+ * - Other error codes are possible.
-+ */
-+struct drm_panthor_perf_session_destroy {
-+	/** @handle: Performance counter session handle. */
-+	__u32 handle;
-+
-+	/** @pad0: MBZ. */
-+	__u32 pad0;
-+};
-+
- /**
-  * DRM_IOCTL_PANTHOR() - Build a Panthor IOCTL number
-  * @__access: Access type. Must be R, W or RW.
-@@ -1584,6 +1792,16 @@ enum {
- 		DRM_IOCTL_PANTHOR(WR, BO_SYNC, bo_sync),
- 	DRM_IOCTL_PANTHOR_BO_QUERY_INFO =
- 		DRM_IOCTL_PANTHOR(WR, BO_QUERY_INFO, bo_query_info),
-+	DRM_IOCTL_PANTHOR_PERF_SESSION_CREATE =
-+		DRM_IOCTL_PANTHOR(WR, PERF_SESSION_CREATE, perf_session_create),
-+	DRM_IOCTL_PANTHOR_PERF_SESSION_START =
-+		DRM_IOCTL_PANTHOR(WR, PERF_SESSION_START, perf_session_start),
-+	DRM_IOCTL_PANTHOR_PERF_SESSION_SAMPLE =
-+		DRM_IOCTL_PANTHOR(WR, PERF_SESSION_SAMPLE, perf_session_sample),
-+	DRM_IOCTL_PANTHOR_PERF_SESSION_STOP =
-+		DRM_IOCTL_PANTHOR(WR, PERF_SESSION_STOP, perf_session_stop),
-+	DRM_IOCTL_PANTHOR_PERF_SESSION_DESTROY =
-+		DRM_IOCTL_PANTHOR(WR, PERF_SESSION_DESTROY, perf_session_destroy),
- };
- 
- #if defined(__cplusplus)
+ drivers/gpu/drm/panthor/Makefile           |    1 +
+ drivers/gpu/drm/panthor/panthor_device.c   |   15 +-
+ drivers/gpu/drm/panthor/panthor_device.h   |   12 +-
+ drivers/gpu/drm/panthor/panthor_drv.c      |  128 +-
+ drivers/gpu/drm/panthor/panthor_fw.c       |    7 +
+ drivers/gpu/drm/panthor/panthor_fw.h       |    7 +
+ drivers/gpu/drm/panthor/panthor_gpu.c      |    5 +
+ drivers/gpu/drm/panthor/panthor_gpu.h      |    2 +
+ drivers/gpu/drm/panthor/panthor_gpu_regs.h |    4 +
+ drivers/gpu/drm/panthor/panthor_perf.c     | 2064 ++++++++++++++++++++++++++++
+ drivers/gpu/drm/panthor/panthor_perf.h     |   38 +
+ include/uapi/drm/panthor_drm.h             |  482 +++++++
+ 12 files changed, 2761 insertions(+), 4 deletions(-)
+---
+base-commit: 97429bac371273886238bfcf63d78e7405cacb46
+change-id: 20260529-panthor-performance-counters-594dea247c2b
 
--- 
-2.43.0
+Best regards,
+--  
+Lukas Zapolskas <lukas.zapolskas@arm.com>
 
