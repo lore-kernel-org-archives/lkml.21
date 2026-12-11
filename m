@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797014695;
-	b=u3gusFXces/8+N+ze9GlS+oeDhvlHMapkkSzIZUvekSs4GTPkk5RPcrboGdZuTpSrYTs
-	 l9YDtnkDGDcf6OW/ULn4TJpvr/1rBKgOuu4KBw+OKouKz4h3tEkWHUfcuQvxabJJjPDsp
-	 ewBn2BoaOL/FHC3j2d7KXP2FxOvUHFgi/7Y9965BfBioCvcDyvv+vYhRUI+RPpzYyBtjB
-	 XLEY/zGRgjrl1rzGGXDh6ImeJ1BQZnsp3ep/SqMqPkGlLTky0X09MBiRL0f57Cti1Pm3a
-	 Iju47lJrJBOx6g/3wk9fD1cWlf6GxkdHxs3QkI/9LJJHEWSYF9K614z0s2wDKvjLMrQ==
+	t=1797014696;
+	b=4ufuQM+KQXSWrbDCPukgGjNaZ2NQb+fyIKSCJHXQDD3/zJ+3bxYvtHOln52SV4+dUBhk
+	 7e0EgEuvaSFWQ8EnyjH5BnyzD8OAgzorEZ9MpPHKE0MtmG9ttS7rwBB0NMaqT2MMPLEYv
+	 wpyEfUVrlsyU/PLm9DxiKEHH0c4AZGiiOkcetN+UZfoM6TSbFlmkYnui4Ei+1xYh4mrTf
+	 52WgyQMYeUAdY5AxQtP4KxN0KqI8Dvlnxer4bCQ1MBOFWc1+7shFC6CKnfVhdivzpX55U
+	 0HPmXhJ8CyaPq8eP5BNpbFq+HCCTfkKIJVfa03OhKWxDaLTdkVaZtIE5iwpabSVH72A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797014695;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797014696;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=OrdQNI8dtXWbWxj3AVDrBkOZ07KrChFe4jeXabnrpL4=;
-	b=jf0GM9hotNl+KwWJqwY+rC85aE/+K69tdSpNJ/aIRhHpDbTf/n8EQuJYnypwp3+aP6o1
-	 ZZsEefZwUpQES1GGCFnN1AaMw5eHDwSXiIY+urMvh1m9XRqcdUQLlXotyuEykdEXAUfL2
-	 bdBkq7sKmwcMoOBBZocPIHExDQgq4IptEfdF64Tt61fMJlx3osI7VpMNA1hSKRigCBhFp
-	 4cJpUyGrtlCfzgqViCN94B7cJrK8PbEVaxtEpWRnmMsQUtP3BgyjIUJvW0UJNWoBhTzGr
-	 6NQuWIutcQFswru/Ou7kcnu2ptAWmvrJOlU1SIEij8He3LRVXCN9Maup1Hul3K+RttA==
+	bh=yMQ2FnPytoMNzFwPuV6ar5oTgSn8uG4mFLpMMvJ0Akw=;
+	b=Opbdtqk64fZgfxkzge/aebidaEKmI5yeaCsxjtogThPoMuoByC4J0fVQNgDzf3ZM8vmc
+	 STTEthRUw9eL+2jmInKXLSebajsuLRIO288bAldHdlzBpfy5wEtA5DvQJ9oOVWL384Jf8
+	 CAlFmBEpvlUOtJkHmDAlPpd/0AUIo0CWYuwZe/BFkPs1f/IlCsPlOfi/bnWtvy0DOuCI0
+	 uuAUi0rtNqxR1+49WDMY2wkh4DKPG2VhZooG17IKLZZeUM2OwC7aV18+S6plYkjxADEeL
+	 mavnuPtQPhqUkqlwdwcj/wIfXW8cpQFs0vSDZ5iAhodWdAB+HHSV00m7aeGDOk+dubQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=stellman-greene.com;
 	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="cexUPK4/";
-	arc=none smtp.remote-ip=209.85.219.51
-Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=WfyRF6to;
+	arc=none smtp.remote-ip=209.85.222.175
+Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC40B606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:44:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC40B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CFB7606A334
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:44:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CFB7606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cexUPK4/
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-920fed989b2so8443386d6.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:44:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=WfyRF6to
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-94961ed97bcso134235185a.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:44:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797014693; x=1797619493; darn=vger.kernel.org;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797014695; x=1797619495; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OrdQNI8dtXWbWxj3AVDrBkOZ07KrChFe4jeXabnrpL4=;
-        b=cexUPK4/dNecrEQeuSiSPbgMTXUWJ6Dti8qVyLFvupsukKLjeC/YJksmhCEsdWN6jk
-         AgL8BX4/i4LNWXqOZZb3wWfyBVE1PHrdlZva5XZguEz4qlgFHQdNC44DQQgVuS/k4tXT
-         7iycDpzS9wENx6jsj0+qWbbAXUQgUZyQSLApa9jj/aLoBhSRMa3NssJX4ziYIdDYiH02
-         Mg7AL3ezSAeoU5wn0WKGx3dMcF9mdnRqkwQqoJYbM8ZQiq+MUyEpUT4a5cUq4PKFwy8Q
-         TrBX4xNfXWp3rEmTt4MmQje5W2sDPIBby9AvTC/2wEFNAmcPbYaSrzPZzDmaQbzUpJm6
-         9f9g==
+        bh=yMQ2FnPytoMNzFwPuV6ar5oTgSn8uG4mFLpMMvJ0Akw=;
+        b=WfyRF6toEDiofSLJ6cagHFfPL8eXFd9t7Gd7+Ni+TrxtMuxtFpELlHEJQQfU8Krszu
+         NGoSTlI9z21v8BLyfDrWHzP3Fj3KSHKyVgmypNHrjUvurhR1AWFwSpQRYd/MuW6KL/Be
+         4PWC//uevUESwB80B3dhbI9NO20GYWGZSdAAFFLY/1J2ZNg7wGhByyZWGZN6ecOh+unh
+         WcFA05/pjqskKhl0r26sKOWU15oUIHbks6bFnyJFmj2e2i7RVr11Aa906hswTW8yJw9C
+         fND3BJY1au5bmOYsczol+3XSKNdZ36xKSd10nAvHdsmKlpWBowlPKkA8B5FTw7+mEtTL
+         s9mQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797014693; x=1797619493;
+        d=1e100.net; s=20260707; t=1797014695; x=1797619495;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OrdQNI8dtXWbWxj3AVDrBkOZ07KrChFe4jeXabnrpL4=;
-        b=K6BE8qTw0GZAIxA5xQdQcDwwUc5G7x2i6gs24nSlgod/nHWrEACInAXK5jD7ZO/E10
-         wh4b2XjvNLrJdPOH/9cHEf13+1tYmnXLRdduXyI4/NEapE3eQl1yHOaqMywIEexuHW40
-         Fy5md8ALP/CWYmoQzyg53/vPzoRw+kNoSyr7vomnq6oQRMsz6aU0r4KvZr4ulFt9/UOw
-         9xoGLkZ/rspvBzWnn4dPpgQAh9q4FB7128FUQhEn7i95ifqFCjk0T8dce8NLTwa5DnCA
-         cJUtMZhJGoAVUbeqLlxKv5yofeRFEMih8w/hXDnttSh0VrKDuv4wDQJ6f1zOuNmAq/pF
-         Z7LA==
-X-Forwarded-Encrypted: i=1; AL+hErFidL31Km+ynnuC1d7KlKhlM+vy1LWQM4egOWQUXqjAuO4HYzgbb82a2JlnOt9/kK1KgmzU9ZB7Z8Puc80=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHAKBNIMhrjD9SPlDmMJJWJtY2guGwKrhtv1xJAyJxdzr41r+5E
-	EtBE1m6ZinttKS2wAEmBNZ4LPAnWvjuBrSpAAvkAUUvByhLIQEww/xehpjVBcxQzMfI=
-X-Gm-Gg: AZFdTZeVNp2Zci+ISrK4wDs5We2EXF7cyYa8hU6Ujn8Bqq8SyY6004rOCFm2z7WiOAj
-	C6EzESNuEFntkTYh09xZgHurKqMMrwSLf8UrcRFeW9tMjD1y8NJR+427Y1iNssRsFdUDXeDj9dl
-	TSLxhDO7ArS557zMXmGH4qlOgMD1hCY782YJKmKuVhgGAZbj3OM6cNSX24XXnp1H6IbuN/X5AkV
-	BdKt5zXPo8W7xi4LIMD8gq3eju+Zdja6y27FhXB9Om061+pD8TEc1AzTasun2R36j5CnK0qeT24
-	1QGfMdv4Rr1CY1SrqCHSOIYEKmXaTqrJz3qIKNiDOklf+PvL072VZWkoGQtxrGKUS6xjMRuUvnT
-	EOGytPbHSjq1MMGvFNPDHa3Yv0i6fWhNU3Z5AV6Zr1tyck7miKvYZOBwCtWH1RbA/Cfcn3MkC3H
-	6MkxAG0T642kQLk4b75orOHGNppocyIfe7joOvSdOI8RokSHLVtugiZtmCJAvAjzW1sPDBQTvck
-	BO7xq5/yo4CliwLj9A5DzxfzNGJOnwn4+ddcTjO3iEIHau0V89yBSm4cK16p4hbCIjbsROpJ71v
-	gAFr/+WMJMhyFjeJbbhaQdru5UHOW7/W3NfG2DkMMZysU3RqPmVQTgTHZA0+BsjknFyi2CJgRhn
-	cSQ==
-X-Received: by 2002:a05:6214:598e:b0:921:d3ae:6945 with SMTP id 6a1803df08f44-923e53d91cfmr50276526d6.20.1797014693444;
-        Fri, 11 Dec 2026 10:44:53 -0800 (PST)
+        bh=yMQ2FnPytoMNzFwPuV6ar5oTgSn8uG4mFLpMMvJ0Akw=;
+        b=HTDBvXwMIdkZjY0NyUJFsLezU4G+V0gvGHdcO30lEMVNkw0xORTEWGyHEisvT1ldsh
+         nFs87x6G/I3qLhyNzqb41BJHTnF4eqpZicP3ckUd2/f8mJ7agNXvK9nTm5e0nhmZ/nun
+         IMPy3SuUJFlvZANeirJHV6w05986S5+/49JZHtlGX0n+ngllT23lu/+iwx54lcJeEoBu
+         X1sVYlVPqiSopUililGQByuuA4jibcC2O/0/3MElLvHzOIt05ocnzH24MuZ7NOI8MkZz
+         tul3gC0gG5FL9nUvMuh5OTqrOqpRniv8u4LGh9Jiqmv0+HO7l3rTD+lZAgl/ZXF5j2Pv
+         5H1w==
+X-Forwarded-Encrypted: i=1; AL+hErGbJV/5VCukE+wHHpj+Rgj/3MPENweaTENB7YqqW2fpKOxZ+AXMj5izEfiNZcqL2zJd5iY5WNhbaZ8UAj0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+LBOo/0qhyxR8u2+TuEzlQyuuLrtWZDvd6pxqT5raLlOELMi9+
+	T0eaONlClt46oVXau31FWd9sHfIBp5fuykUUstorxtPh0SB7FN6ffxZKGu7VcbVd9bw=
+X-Gm-Gg: AZFdTZdlEJoIzpBhhkZtiPR7inKhCbUwFbY7/736W7k0/jGv517COYFG41HbzB7NWtA
+	HO9jl+DYaH5CZiCvKmVqMnAFmbDVt1yVWSA/kt5lmxKZJ+CnO1Uz2QMohJU9sqYTlTh7febHDrV
+	+gyVN8d58N9iRyzhR6trSFDL/3jn+qJhfQgWb2hqI2T9DfV+Fogv9OroJJh4gKnCbEm61D2QKHN
+	BbxafVdnvGT7xg76pStkJ4eexCpCggcImNreM8fQUKrxUNl7Bu3le1oHY3JLJVMSxOj+j67MK5q
+	9Av7/3GCoLbEiTg4BOI/4HV08N7FsoZmhvTPzwfbRX90HCEetm6Ltm03RjO/D9ytn3ewl33ARev
+	tmdzo3adpq3Gdv7q/vAObbmPnkdwndNDeKys60ZgJTEsjIX3O6Ies2TQJJ/8DmJbR56I7ZKwhqs
+	aq2vLd5raM5aHCgw73X6cbEUor6K9RzBAlEltd2IXz0jieLAfQUtcrai3so/+/T2Y5oRL09tZTu
+	AJ7LcVdDNEz5PanHm/uoUizSevmd3S7iJ6DUOwJYiaJ44RGBpZktOQMunebediFhwzTySjgQ6JM
+	kJrCTCCcshk44T9E5QleSvroWG3N4v7OYE2x+YK9z+eTASWIEhZyAiN3704Yr7fcSoJlk9d09GI
+	IMBEnvQziaqlbMMhuqE6PeBPA
+X-Received: by 2002:a05:620a:4624:b0:949:e399:dc04 with SMTP id af79cd13be357-94ae6cc19a5mr572011885a.27.1797014695458;
+        Fri, 11 Dec 2026 10:44:55 -0800 (PST)
 Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:dd5e:58b9:ee7a:d349])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3eae15esm27529586d6.21.2026.12.11.10.44.52
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4c16b13sm293796185a.29.2026.12.11.10.44.54
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 10:44:53 -0800 (PST)
+        Fri, 11 Dec 2026 10:44:55 -0800 (PST)
 From: Andrew Stellman <bugs@stellman-greene.com>
-To: Hannes Reinecke <hare@suse.de>,
-	Christoph Hellwig <hch@lst.de>,
+To: Christoph Hellwig <hch@lst.de>,
 	Sagi Grimberg <sagi@grimberg.me>,
 	Chaitanya Kulkarni <kch@nvidia.com>
 Cc: Keith Busch <kbusch@kernel.org>,
+	Damien Le Moal <dlemoal@kernel.org>,
 	linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] nvmet-auth: keep PSK inputs until AUTH_Success2
-Date: Fri, 11 Dec 2026 13:44:52 -0500
-Message-ID: <20261211184452.74067-1-bugs@stellman-greene.com>
+Subject: [PATCH] nvmet: pci-epf: cap queue IDs to the allocated queues
+Date: Fri, 11 Dec 2026 13:44:54 -0500
+Message-ID: <20261211184454.74089-1-bugs@stellman-greene.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -103,51 +103,41 @@ Content-Transfer-Encoding: 8bit
 
 From: Andrew Stellman <astellman@stellman-greene.com>
 
-nvmet_execute_auth_receive() frees C1, C2 and the session key after
-AUTH_Success1, so nvmet_auth_insert_psk() fails with -EINVAL and no TLS
-PSK is generated when a host requests secure channel concatenation with
-bidirectional authentication. Keep them until AUTH_Success2 and free
-them in nvmet_auth_expired_work() if the transaction expires.
+nvmet_pci_epf_create_ctrl() allocates min(max_qid + 1, max_nr_queues)
+queues, but nvmet_check_sqid() and nvmet_check_io_cqid() accept IDs up
+to max_qid. A host can then send a Create I/O SQ or CQ command that
+indexes past ctrl->sq or ctrl->cq. Set max_qid to nr_queues - 1, which
+also lowers the Number of Queues reported to the host to the number of
+I/O queues allocated.
 
-The issue was found by Claude Opus 5.5 and Claude Sonnet 5.5 running
-Quality Playbook, an LLM-driven code review tool:
+The issue was found by Claude Opus 5.5 running Quality Playbook, an
+LLM-driven code review tool:
 https://github.com/andrewstellman/quality-playbook
 The fix was drafted with OpenAI GPT-6 (Codex), and this changelog with
 OpenAI GPT-6 (Codex) and Claude Sonnet 5.5; I reviewed both of them.
 
-Fixes: fa2e0f8bbc68 ("nvmet-tcp: support secure channel concatenation")
+Fixes: 0faa0fe6f90e ("nvmet: New NVMe PCI endpoint function target driver")
 Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 ---
-Tested with a host patched to request bidirectional concat: the
--EINVAL is gone with the fix, but no TLS connection was completed.
+Tested in a userspace build of pci-epf.c (no hardware): creating CQ 4 on
+a 4-queue controller overflowed under ASan before the fix, not after.
 
 A reproducer is available on request.
 
- drivers/nvme/target/fabrics-cmd-auth.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/nvme/target/pci-epf.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/nvme/target/fabrics-cmd-auth.c b/drivers/nvme/target/fabrics-cmd-auth.c
-index 34c2e14d0bd9..5a212463b65f 100644
---- a/drivers/nvme/target/fabrics-cmd-auth.c
-+++ b/drivers/nvme/target/fabrics-cmd-auth.c
-@@ -29,6 +29,7 @@ static void nvmet_auth_expired_work(struct work_struct *work)
- 		 __func__, sq->ctrl->cntlid, sq->qid, sq->dhchap_tid);
- 	sq->dhchap_step = NVME_AUTH_DHCHAP_MESSAGE_NEGOTIATE;
- 	sq->dhchap_tid = -1;
-+	nvmet_auth_sq_free(sq);
- out_unlock:
- 	mutex_unlock(&sq->auth_lock);
- }
-@@ -647,7 +648,8 @@ void nvmet_execute_auth_receive(struct nvmet_req *req)
- 	status = nvmet_copy_to_sgl(req, 0, d, al);
- 	kfree(d);
- done:
--	if (req->sq->dhchap_step == NVME_AUTH_DHCHAP_MESSAGE_SUCCESS2)
-+	if (req->sq->dhchap_step == NVME_AUTH_DHCHAP_MESSAGE_SUCCESS2 &&
-+	    !(ctrl->concat && req->sq->dhchap_s2))
- 		nvmet_auth_sq_free(req->sq);
- 	else if (req->sq->dhchap_step == NVME_AUTH_DHCHAP_MESSAGE_FAILURE1) {
- 		nvmet_auth_sq_free(req->sq);
+diff --git a/drivers/nvme/target/pci-epf.c b/drivers/nvme/target/pci-epf.c
+index 4199fead04ff..9a834ada9b32 100644
+--- a/drivers/nvme/target/pci-epf.c
++++ b/drivers/nvme/target/pci-epf.c
+@@ -2084,6 +2084,7 @@ static int nvmet_pci_epf_create_ctrl(struct nvmet_pci_epf *nvme_epf,
+ 
+ 	/* Allocate our queues, up to the maximum number. */
+ 	ctrl->nr_queues = min(ctrl->tctrl->max_qid + 1, max_nr_queues);
++	ctrl->tctrl->max_qid = ctrl->nr_queues - 1;
+ 	ret = nvmet_pci_epf_alloc_queues(ctrl);
+ 	if (ret)
+ 		goto out_put_ctrl;
 -- 
 2.53.0
-
