@@ -1,52 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000775;
-	b=2APRP5wA/uPdpxSGL2noEey7HaIO/UAqyJ4CmAwL+Lme1NLwKfjdBqFYKA+wBYY0DyFH
-	 zd0TWhG0UqcWm0Zc3F6Mx0FmtoLMVJalchLqL2Y+5i9mjsbo0JJTk0faxFN3G/44H+mNn
-	 dzpkUkZBmyk8yOHiiTqSFhUQhyKW1rKly1FHIExNYJYbNAj7NnZWZURcOisQ/BjQKQYWh
-	 g2KagFQ4UO7PpSXERtI53zGxJLmEVa4IdQgTAQk07e2Li7mV3rNvBWnwrt9iploHdms9y
-	 oO6kAgoJ6jsx8yH1UIUAiVkl1eyfkCenxhsLhgsgGkUoTLeWF2X9GeBDXoa73RUKYPQ==
+	t=1797000797;
+	b=sD3fDa6M5BnCSxXqmxXfXaqNNxt+J5ScLa0Fo0sulYbt+8q//3KX2eDcR1Y/KwUe4yFg
+	 iQQwXhV99ij3qcSQ98hJpNZY7wHqv1PrKXpTizlYfJrJH58Djb5X0GzKStQg515RK6SNu
+	 Y9uORYyotzMGlChDpLigZJbEzx592e3Bhi6scZB7xQnY1dvNmtbZ8pJT+3X5KJEwZqnT8
+	 e62MjAEVs4xz6YzVMa33KwWfckn+SHLDuExRGXnBHabo4LyvkRz/ezbfiZ+EaxWvRmYji
+	 v6EVR7z8MRccXJJvETlzwI1izn2s6W0JWQ50KMewoERqYxB1SzMhzzFAJGHdEkaZyYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000775;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=uZZXC+PpjBVUTpyXtTHisR1nOFTykjFtcenPdcco2D0=;
-	b=XVvkB8YPl03eTnuzlhNlu6N4E6cnXFJIbvhhjOOYTazyWCASKTjx4wUfmJwnuoAYbn3t
-	 3PuPqTP22y33fotaXJuA4cNlUJTaPRC6U6TfX4LDcGTy8Nk46B4eW2PzsnBMte/tIXZO3
-	 9nRKVp/9VH7JduubaqOg+RY84M4G0wVCYKmntFbKiGvBu5Y5e8Priw833oA3ie2KiWb7q
-	 8kyGM5Ps8FTjNCaz15gbsHIXl2dWEHJ0U6RYpoMosG7zT9r4fbLYiAFohgbU57V9widPc
-	 jB/3HrLmIVIi+fI+rva3WqoR92SwKGdJq1ovMZnk0f+xyvb6JsG7RB5bkYS6v0ngQYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000797;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=+pLaolYsp90WHLuf0u/YI/BnJCB6nCUlur25GOW0dmc=;
+	b=UagSP1YiMp4jDAMn1uNUlrfhaXkUAzGo+f5+epb/6riGBgkG+cwNjFDFPBAB0FC7IGx9
+	 WUwscb3SaEVkY4/Nz1M4wMinqT1LDDbqX1kMSBe7sJXf3aR/wygkqRq24HFI5uebgPuR+
+	 citPsHv0ORaolgtUBdvfASG+6YK8R+q7MHNcgmzl9c1vVlLTpYRyadjPJb+XkjCALBfQt
+	 9CTPdVGu43VtcKCnzPCmRH6J9R053J6DRq207kn/neVff83YRzgrMvVDLV5NO1IMi2aV4
+	 wS9/x78U96hOGIuCWZyynJzxabeurqZfYgOcw+4BukcOo/bduSYJZZe/c6yyaB5pjJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="M/QPdzkn";
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rjajEsnF;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7ABA606A327;
-	Fri, 11 Dec 2026 14:52:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7ABA606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E028A606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:53:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E028A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=M/QPdzkn
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709e90404;
-	Fri, 11 Dec 2026 22:52:46 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org
-Cc: "Jiangong . Han" <jiangong.han@windriver.com>,
-	Kees Cook <kees@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] USB: usbmon: initialize mon_bus0 before cdev_add()
-Date: Fri, 11 Dec 2026 22:52:40 +0800
-Message-ID: <20261211145241.1633984-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rjajEsnF
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bbe5374f4fso713885e9.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:53:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797000795; x=1797605595; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+pLaolYsp90WHLuf0u/YI/BnJCB6nCUlur25GOW0dmc=;
+        b=rjajEsnFTwo1CXovovTd2PvMqdJB14ddGvehAASJ7Z2u5ooJzL4pmYaI8/mui4Afsv
+         /hkpg0ZYKHq8aYAZ80Ry+HwiSpBXj/l9K9sV1T70eG8RrKW8GeJBIObS/gk/lrX902wR
+         aYeAxfzc8KZOcFINgClhj5SaNUG1sgX5HVOZ1zJIjNzR1D5p6XraqQXZLJz37m4GNxNr
+         CNgTBQwVUmdAx1kxGRdRqClAiwIK1OIFpZrKCpXjVjPu4KCi7o5T5aw8S2EqFCdMoPVp
+         ucP1YJAbNSNl34Yr7hAUoJ15K+7X54SqReRV4du2ngVbVuKvS/xDlyxeMd6iGnAKptVe
+         x/Xw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797000795; x=1797605595;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+pLaolYsp90WHLuf0u/YI/BnJCB6nCUlur25GOW0dmc=;
+        b=X9VuUCoFlmm+1zHTLR0BIrHdVsa38UHAjjcXs8OxKYUne3XiK4BKtIPa+dJsyVd4V5
+         tyzaMwRFa0zh1XM8S5tJWDmA/2pwsBKxI/ClvGCMQ27Pz0dk2tg02DNWpVACCYVTxayS
+         qDZ+VgthtEyE6+bnX91nmm78lTatkXoWcqofPedkc1acJ1afHgNXuNaKMUPKQP4eUGQm
+         iCSI15NQSGpeZP0Qel5FOZ18OdC9YzDnQ+GLxbz8hmSO2yDTuXbgm/74MOmAHKxru9d5
+         ySuQZ+wedo/IFy1v2F4XkwslnsW9S4ZY6pF1bLhNREOQhZsXJe8AdA0/XMquDWZfQgmQ
+         T1aw==
+X-Forwarded-Encrypted: i=1; AL+hErGktbKk/Wy+W7yHocl5UkQpHVUSfOQRJRh7PKHTxALhP7jb+zMRnOJzrLGYhrqVggJXcX/wNFxrXLYjx54=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/+yBkyWP1/LyULBxt59pgk7DZV0SzhSYV6MOBPVMIc3NmP6lsv
+	Fne7XD0kIpgQHDVNI6hTFFRcBBKSp8zRxz9zZEjgIr9k5lfnipMvyEyG
+X-Gm-Gg: AZFdTZdCcgZQy0D2A8IpoTxE5HTYyEAUllfVCzv46n3hY/fdUiYw32cr7/1ukz46pXO
+	c/+fxOh73PXdke1azMpQ6FTl5uMp0NAmaKfmhrirLnnF/sQiSkfbJk0QiZbLN6/fhRSnQ5ciN8M
+	CofjYrKwnwXtsT+oiRpYVJjeFKfO1sVW0qMp8ovW4sfMchHjHW3gafutgz+oM1W76bYTGs2os+Y
+	eANuvOPz82wYCb7PAKIZV1fb/oat5+m9PCnVV9aVuswpebCwu6Y7YjE6BTFzPUyS3csvAjrnt63
+	blLLCoV+e0BkMQDf3USjl/tnFYzk8DJ8sYOXMa2mIVciRSESRD7tazQ2u9OzOzcowQNcMYZ71RO
+	/Lwa+BKNxR5OOL3szTU1hutyNpydCflz0h6LD8mTJ/HVn71mF1i4k5YIyOz5NvARrBBIkxmzHV/
+	r5OOgZO8oJpr9BAYPia/Rwsw6INkccBwdign4jO0S/Wb7Dt/OoOBdkIypWHZXrEPCUQ18fRFB53
+	qQRRM33SkFing57MEkCwj25NAk0IY/Eyc2MhjabpsnM2DI3WWWUKXzFp2ZnB2xJnoLj5pLBtQww
+	YEPiU1a5kVsc6iMrkDPIZ3nSuc9zfw2ozo9eedx3bngRCSoCfmZqQ+JdzGiHdwBfhP+1MgSCUVg
+	KJA==
+X-Received: by 2002:a05:600c:55d0:b0:4bb:6c01:de9c with SMTP id 5b1f17b1804b1-4bc27a0548bmr37941555e9.2.1797000794770;
+        Fri, 11 Dec 2026 06:53:14 -0800 (PST)
+Received: from scheduler.schedules ([85.100.68.193])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34290baa3sm5659059f8f.46.2026.12.11.06.53.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 06:53:14 -0800 (PST)
+Date: Fri, 11 Dec 2026 17:53:09 +0300
+From: Kayra Cizmeci <kayracizmeci@gmail.com>
+To: Christian Loehle <christian.loehle@arm.com>
+Cc: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, mehmet.fide@gmail.com, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] sched/fair: Update blocked PELT on CPUs without
+ balance domains
+Message-ID: <axvjEAcbwgLBtIJ7@scheduler.schedules>
+References: <20261211100907.680042-1-christian.loehle@arm.com>
+ <20261211110402.701512-1-christian.loehle@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,102 +103,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26597a29603a1kunm3ce9783ee2a88
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQkgaVklIQk5LSUhDQ0JCSVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=M/QPdzknc3zetmszgzmHHMAUaIrRNQ3onO0bVyYwbHRNKQ4vRDyOXAjJW5Iftz/JR0UEJFngVisYKPEoLyBjGI27L69+GBTuSqBu/LsPc0DZ9zxOr9SVKLZ6TreoaWmsWTwxWjVcffZZFpR0b2uFxSkWDJ4V+l+9HoedQmqIelM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=uZZXC+PpjBVUTpyXtTHisR1nOFTykjFtcenPdcco2D0=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261211110402.701512-1-christian.loehle@arm.com>
 
-mon_init() publishes the usbmon character device before it initializes
-mon_bus0.  mon_bin_init() registers the device region with cdev_add()
-(drivers/usb/mon/mon_bin.c:1425), and minor 0 becomes openable there,
-while kref_init(), spin_lock_init() and INIT_LIST_HEAD() for mon_bus0
-run in mon_bus0_init() (mon_main.c:305, the three calls at :309-311),
-which mon_init() calls at :350, after mon_bin_init() at :347.
+Hi Christian,
 
-An open() of minor 0 in that window goes mon_bin_open()
-(mon_bin.c:678) -> mon_bus_lookup(), which returns &mon_bus0 for 0
-(mon_main.c:330) -> mon_reader_add(), which takes mon_bus0.lock (:41),
-links into mon_bus0.r_list (:54) and takes mon_bus0.ref (:57).
-mon_bus0 is a static object (:28) that is still all zero: the lock has
-magic 0, and list_add_tail() adds to a head whose prev is NULL, so
-__list_add() stores through a NULL pointer.
+On Fri, Dec 11, 2026 at 11:04:02AM +0000, Christian Loehle wrote:
+> When a runqueue has no sched_domain, sched_balance_trigger() returns
+> before raising SCHED_SOFTIRQ. On UP this prevents periodic decay of
+> blocked PELT averages, so schedutil can retain stale utilization after
+> a task stops running. The same problem affects CPUs without a domain
+> on SMP.
+> 
+> Raise SCHED_SOFTIRQ on active CPUs with a NULL domain so its handler
+> updates blocked averages with the usual runqueue locking. Since
+> sched_balance_domains() cannot advance rq->next_balance without a
+> domain, set the next deadline to one PELT period in the trigger. This
+> avoids raising the softirq on every tick and also covers HZ_PERIODIC
+> kernels, where rq->has_blocked_load is not maintained.
+> 
+> Exclude CPUs outside the domain or kernel-noise housekeeping masks to
+> avoid periodic softirqs on isolated CPUs. On a housekeeping NULL-domain
+> CPU with a running tick, the softirq still fires every PELT period even
+> without blocked load (including idle UP with nohz=off); suppressing the
+> tick also stops the periodic trigger.
+> 
+> Fixes: cac5cefbade9 ("sched/smp: Make SMP unconditional") # UP
+> Fixes: 9ee474f55664 ("sched: Maintain the load contribution of blocked entities") # SMP
 
-Observed on a v7.3 test kernel with CONFIG_DEBUG_SPINLOCK and the
-unmodified usbmon module, with an open() of minor 0 in that window:
+IDK if there is a format like this on Fixes tags... Sashiko
+says it's a problem. Tho, again IDK.
 
- BUG: spinlock bad magic on CPU#1, dd/87
-  lock: mon_bus0+0x10/0xe0 [usbmon], .magic: 00000000, .owner: <none>/-1, .owner_cpu: 0
- CPU: 1 UID: 0 PID: 87 Comm: dd Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
- Call Trace:
-  <TASK>
-  do_raw_spin_lock+0x160/0x1b0
-  _raw_spin_lock_irqsave+0x48/0x60
-  mon_reader_add+0x29/0x1c0 [usbmon]
-  mon_bin_open+0x1d0/0x270 [usbmon]
-  chrdev_open+0x159/0x370
-  path_openat+0x96d/0xe40
-  __x64_sys_openat+0xd0/0x140
-  do_syscall_64+0x116/0x5f0
-  entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-Move the three initializations to the top of mon_init(), before the
-first call that can expose anything.  They take no resources, so the
-failure paths below them are unchanged.
+> Suggested-by: Vincent Guittot <vincent.guittot@linaro.org>
+> Signed-off-by: Christian Loehle <christian.loehle@arm.com>
+> ---
+>  kernel/sched/fair.c | 20 ++++++++++++++------
+>  1 file changed, 14 insertions(+), 6 deletions(-)
+> 
+> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+> index 8a55571b9719..3b942b0533f8 100644
+> --- a/kernel/sched/fair.c
+> +++ b/kernel/sched/fair.c
+> @@ -15037,17 +15037,25 @@ static __latent_entropy void sched_balance_softirq(void)
+>  }
+>  
+>  /*
+> - * Trigger the SCHED_SOFTIRQ if it is time to do periodic load balancing.
+> + * Trigger the SCHED_SOFTIRQ for periodic balancing or blocked load updates.
+>   */
+>  void sched_balance_trigger(struct rq *rq)
+>  {
+> -	/*
+> -	 * Don't need to rebalance while attached to NULL domain or
+> -	 * runqueue CPU is not active
+> -	 */
+> -	if (unlikely(on_null_domain(rq) || !cpu_active(cpu_of(rq))))
+> +	if (unlikely(!cpu_active(cpu_of(rq))))
+>  		return;
+>  
+> +	if (unlikely(on_null_domain(rq))) {
+> +		if (!housekeeping_cpu(cpu_of(rq), HK_TYPE_DOMAIN) ||
+> +		    !housekeeping_cpu(cpu_of(rq), HK_TYPE_KERNEL_NOISE))
+> +			return;
+> +
+> +		if (time_after_eq(jiffies, rq->next_balance)) {
+> +			rq->next_balance = jiffies + msecs_to_jiffies(LOAD_AVG_PERIOD);
+> +			raise_softirq(SCHED_SOFTIRQ);
+> +		}
+> +		return;
+> +	}
+> +
+>  	if (time_after_eq(jiffies, rq->next_balance))
+>  		raise_softirq(SCHED_SOFTIRQ);
+>  
+> -- 
+> 2.34.1
+> 
 
-Fixes: ecb658d387dc ("usbmon: bus zero")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/usb/mon/mon_main.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Yeah. Well now the problem that we are trying to solve is still there on isolcpus,
+no? Is it out of scope for this patch? If so, what is the plan for it?
 
-Tested in a QEMU guest on a v7.3 kernel (c03c1a14507d) with KASAN,
-lockdep, DEBUG_SPINLOCK, DEBUG_LIST and BUG_ON_DATA_CORRUPTION, usbmon
-built as a module from the unmodified v7.3 source.  A test module with a
-kretprobe on cdev_add() held the insmod thread for 2 s after that call
-returned, and opening minor 0 from the other CPU then reported "BUG:
-spinlock bad magic" for mon_bus0+0x10, "list_add corruption. prev is
-NULL." and "kernel BUG at lib/list_debug.c:25", with mon_reader_add()
-and mon_bin_open() in the stack, in 3/3 runs.  With this patch applied
-the same trigger opened minor 0 with no report, in 2/2 runs.
-checkpatch --strict is clean, and the patch applies to master
-07aa4b02beee, where the order is unchanged.
+Other than that tho, everything looks correct to me.
 
-A reproducer is available privately on request.
+So I should probably do:
 
-diff --git a/drivers/usb/mon/mon_main.c b/drivers/usb/mon/mon_main.c
-index 600c9de84c7e..c040ed6bec2b 100644
---- a/drivers/usb/mon/mon_main.c
-+++ b/drivers/usb/mon/mon_main.c
-@@ -306,10 +306,6 @@ static void mon_bus0_init(void)
- {
- 	struct mon_bus *mbus = &mon_bus0;
- 
--	kref_init(&mbus->ref);
--	spin_lock_init(&mbus->lock);
--	INIT_LIST_HEAD(&mbus->r_list);
--
- 	mbus->text_inited = mon_text_add(mbus, NULL);
- 	mbus->bin_inited = mon_bin_add(mbus, NULL);
- }
-@@ -342,6 +338,10 @@ static int __init mon_init(void)
- 	struct usb_bus *ubus;
- 	int rc, id;
- 
-+	kref_init(&mon_bus0.ref);
-+	spin_lock_init(&mon_bus0.lock);
-+	INIT_LIST_HEAD(&mon_bus0.r_list);
-+
- 	if ((rc = mon_text_init()) != 0)
- 		goto err_text;
- 	if ((rc = mon_bin_init()) != 0)
--- 
-2.43.0
+Reviewed-by: Kayra Cizmeci <kayracizmeci@gmail.com>
 
+And I should probably drink some coffee.
+
+Cheers,
+
+Kayra
