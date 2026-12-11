@@ -1,58 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796955865;
-	b=pvU9QY5pWS2ilAMy1BPVLlNtu+AVzRwTQjeYi1d9MD8Ca6y52NEE+INMLVcXy3l9V3Uo
-	 +nvp2ly/OZBO8wrMyv1EIVwtMcpcuxq1jl2LCKybIf2dcilG9QmS5/u7iFKpeKW18E+fo
-	 5ZhxhXrjGIwPsQkeKq9JYgDSukoHjJ5MiqLjAoV0fKOy/AkKVamXm6JoWIvTfMVXa3ML1
-	 Ebav3k+Tu9yu9gkASHbBQkKNPqVZZ5qkgiZNEjxYvtAgumdtJnuAl/fktrlJ21HUWwLTu
-	 WL5cqfKHRev2q9J3nAUrlr6TRWbNiI+8xlHYkYbiDvhfoQWuGr6s2vdAkwY8bzPr0uA==
+	t=1796955870;
+	b=dKrKj5/iSZa1kP6eoYFRO83PWDs+qS9yD9D+9CM8x5/RUXLSn5m2vU7mrfYstU86W49X
+	 uWrk9IIgYPR//bB4z6VUoQ7Z13ZojWF3CrZJxCs/DlKyNQ4rbPnCsIMSEAHglJVG6nGuw
+	 QIQJCWr6jnbnVsCepA4x5dA42CH5yisirtcRAK75KUEwkzl/YOrXDUTUA9SfhSbVuJ3Xq
+	 frsAD8bIoi06Xj8GUEw6YUKZFfAqIFEDh+YigDieRcDjQWb9sEJ9W+wBx8ARqADdTU6Jr
+	 Fs7G/g10PM/DR5vUQesGLovPYMASkRa+V62DoZ2MDaBGTFgHNzuqsZL6gz22sJt6aKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796955865;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=/ep/DAjY1v4l1sshOkN+bBfEuLq7+8ONd3vLBbaI094=;
-	b=c4aBn5Y9MXeYG7nFMcylM9p2tlzCLMZxAgNcu+3BkqS/LgTr/K56VvO53bohZnw3kZTO
-	 Ui8TglmuzKsn4Ex1ZINO4qXdi/WeNiYNgn2Hvlll5ECkKVGL4TYQTJBzAEU6lrNkBXSAl
-	 vsG7OQaS4deAbFTcSJV+SCg7uvXHO4LVAMYfqAMnfMJyHl/FUx+DrTSUiTksvs5XVLM0y
-	 2KXDeM2ZKUMp2DYSGL4IHCb0fmzBSksZ3ZqoTc2x54MdtbnfrdeCLw9pcjCyjETQYaM3Z
-	 V0aN0VwjX2ONjJ3VxJH45Yk9UQAhJ+Fz1MWls4Ur8EFQdAMzEHG0+gFQRHuJsQ+Nt1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796955870;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=yoPuyY9OMaTycLeyhzFtFsqmNaIM3NFkbJMW+yJqyF8=;
+	b=Nnn6zfsucg9F4vdOKajTGpcrd0BK5NUfQj1Y/p+UQWJZ2AyVWCiBacxkEo2uuTsuzotJ
+	 HUmT3bO9qTBOchWAVtENLxCkfEiKa9LOo71UXN2AhsONZneANy7yw0K9xXldg9f8i1SnH
+	 dI8OIjJiQx2PoMMVJ28zo6aDGWX2joyVBeaY4CZb74q0Kr4NC0Noxz2NqwPuLjWGRhjt6
+	 0gExcSsxCawDsVCPXDZolt7mUNoATxeDuWnhXD77qeIgzLgwQVd3J/yAiTiq6G29XtSMr
+	 kDmWefkKGz1xqf1FAVjGODdPAsqizWWaFM3Ezg1ULv3D6IBfoKV9tkQyr8ZiGfIUCjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0TQQw7b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nWrT4PLE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C99AF606A31A;
-	Fri, 11 Dec 2026 02:24:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EEA3606A325;
+	Fri, 11 Dec 2026 02:24:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0TQQw7b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE71F1F0093B;
-	Fri, 11 Dec 2026 02:24:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nWrT4PLE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E80C1F00A04;
+	Fri, 11 Dec 2026 02:24:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796955865;
-	bh=/ep/DAjY1v4l1sshOkN+bBfEuLq7+8ONd3vLBbaI094=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=J0TQQw7buOJXI4TIhaYkpeL0CyJZhdNBBwzwQzVBiGZDnAGQITEAOTu18c+1ZG3YG
-	 ya7y4ir4TMySMDhmO2K9XOaIX60+hIqPEWL3Y0TPfAuRJVRRknGn9aqP46V6YmChLo
-	 QgzS7P222AujuZ8fUp7bBZUZ8KowtObV3gd0yvJ9PGVM6+wX00cydRj0IC5rLTIXkn
-	 WdOamF4e69gE2HNFb0mqjQmgVF2hW3YmY1z5yFAUmm+iro0faoNnQ9hLK2D8XgaF65
-	 IcaEmdv6IcEox0a7Y4pfz80ZwXiddETYW8ldyxru9YEmipmPhqv/QNRbVksUPz6GyJ
-	 MVizlPb8eBo8g==
-Subject: Re: [PATCH net-next] net: dsa: lan9645x: add port statistics
-From: netdev-bot+sashiko@kernel.org
-To: jensemil.schulzostergaard@microchip.com
-Cc: UNGLinuxDriver@microchip.com, andrew@lunn.ch, olteanv@gmail.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org
-Date: Fri, 11 Dec 2026 02:24:24 +0000
-Message-ID: <179695586425.3148.1640331466077112637@kernel.org>
-In-Reply-To: <20261208-lan9645x-add-port-stats-v1-1-5986379a9777@microchip.com>
-References: <20261208-lan9645x-add-port-stats-v1-1-5986379a9777@microchip.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796955869;
+	bh=yoPuyY9OMaTycLeyhzFtFsqmNaIM3NFkbJMW+yJqyF8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nWrT4PLEIfZo3yIhTVVP80QwITbwEK1CBelWkgHoyBjQOFz4SLdTbRaCdzLwJhp4a
+	 nlvvgcgs0ExNO5xK5r0oFvOw4G+e0wJMOEDys1IRx2cZBLlWKzBJTftFSY4Xgsaohz
+	 hQ743XBnQlCR8Mf5fyCl1PL/212Fri8ZlKgxDokCrCiijLkrCKqTc4mgZMR8ou9qWx
+	 loebHnnOuLLEZYxUY221FGC9qKD4zM3dR+yfCZ1C/+sT/S11dwDfhmv4giz6Hj/J1m
+	 m4xTp3SzvNuigIPDMIJ1Zbjp/S8MO9iTP4kQ4p5+1YGgPVCzE0ArffyeLJBlfAmcTX
+	 A/YqAw6vLh2jQ==
+Date: Fri, 11 Dec 2026 02:24:27 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: Hannes Reinecke <hare@suse.de>
+Cc: Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	Chaitanya Kulkarni <kch@nvidia.com>,
+	David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	Martin Belanger <martin.nvme.dev@gmail.com>
+Subject: Re: [PATCH v8 00/15] nvme-auth: switch to use the kernel keyring
+Message-ID: <20261211022427.GA2514083@google.com>
+References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
+ <20261209034938.GE2380@sol>
+ <d434b118-fc9f-4f24-962b-64975b146927@suse.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,159 +70,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <d434b118-fc9f-4f24-962b-64975b146927@suse.de>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On Thu, Dec 10, 2026 at 12:15:05PM +0100, Hannes Reinecke wrote:
+> And, of course, I'd be happy to address any other issues you might have.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Using the keyring to pass keys by serial is okay if really needed.  The
+main question is whether NVMe needs to hold 'struct key' at runtime.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+I still think the simplest design is to look up the key once when the
+connect option or sysfs/configfs attribute is written.  The kernel would
+copy the decoded secret into 'struct nvme_dhchap_key', then call
+key_put() right away.
 
-- [Medium] In `__lan9645x_stats_view_idx_hw_read()`
-  (drivers/net/dsa/microchip/lan9645x/lan9645x_stats.c:280), the per-…
-- [Low] The ordered workqueue allocated in `lan9645x_stats_alloc()`
-  (lan9645x_stats.c:781, `alloc_ordered_workqueue("%s-stats", ...)`) is…
+This is how dm-crypt and fscrypt-provisioning work.  It keeps the
+keyrings subsystem out of the runtime authentication path, and it avoids
+keyring lifetime issues on reconnect and re-authentication, where key
+revocation, expiry, or keyring teardown would otherwise break later
+authentication.
 
---
+It still meets both of your requirements:
 
-net: dsa: lan9645x: add port statistics
+- Secrets stay out of command lines, connect strings, config files, and
+  sysfs/configfs output.
 
-This adds port counter support to the lan9645x DSA driver. The 32 bit
-hardware counters are polled every 3 seconds by a delayed work into a
-64 bit software copy. They are reported through the standard ethtool
-MAC, PHY, ctrl, pause and RMON stats, through get_stats64, and through
-ethtool -S for the counters that have no standard place.
+- External provisioning still works the same way: an external daemon
+  loads write-only keys into the keyring, and nvme-cli or
+  nvme-keysd/nvme-discd only passes the key serial.  New connections
+  automatically pick up any updated key from the keyring.
 
-> diff --git a/drivers/net/dsa/microchip/lan9645x/lan9645x_stats.c b/drivers/net/dsa/microchip/lan9645x/lan9645x_stats.c
-> new file mode 100644
-> index 0000000000000..a21afb4d98532
-> --- /dev/null
-> +++ b/drivers/net/dsa/microchip/lan9645x/lan9645x_stats.c
-> @@ -0,0 +1,854 @@
+- For external rotation on the target, nvmet_host is already per host
+  NQN.  nvmet_setup_auth() reloads the key on each connection or
+  re-authentication, so rotating a key is a single configfs write.
 
-[ ... ]
+- For external rotation on the host, userspace can scan sysfs for
+  controllers matching the rotated key and write the key serial.  This
+  works for controllers in a reconnect loop too, since sysfs store
+  updates the key even when the controller is not live.
 
-> +static int __lan9645x_stats_view_idx_hw_read(struct lan9645x *lan9645x,
-> +					     enum lan9645x_view_stat_type vtype,
-> +					     int idx)
-> +{
-> +	struct lan9645x_stat_region region;
-> +	struct lan9645x_view_stats *vstats;
-> +	int err;
-> +
-> +	lockdep_assert_held(&lan9645x->stats->hw_lock);
-> +
-> +	vstats = lan9645x_get_vstats(lan9645x, vtype);
-> +	if (idx < 0 || idx >= vstats->num_indexes)
-> +		return -EINVAL;
-> +
-> +	lan_wr(SYS_STAT_CFG_STAT_VIEW_SET(idx), lan9645x, SYS_STAT_CFG);
+  This is no worse than keyctl update for live controllers or rollback.
+  keyctl update does not trigger re-authentication by itself, so
+  userspace already has to iterate matching controllers via sysfs and
+  handle partial failures either way.  The only case where keyctl update
+  avoids touching sysfs is if you wait for controllers to reconnect on
+  their own.
 
-[Severity: Medium]
-What happens here if the STAT_VIEW write fails but the bulk reads after
-it succeed?
+The tradeoff is just some extra glue in userspace.
+nvme-keysd/nvme-discd or a helper needs sysfs/configfs access to push
+rotations to existing controllers, and it has to account for concurrent
+connects.
 
-lan_wr() returns void and only does this:
+Even if you stick with holding 'struct key' so the kernel picks up
+keyctl updates automatically, several issues raised on v6 are still
+unaddressed in v8:
 
-    WARN_ON_ONCE(regmap_write(lan_tgt2rmap(lan9645x, t, tinst), addr, val));
+- Raw secrets shouldn't be put in ".nvme".
 
-In that case __lan9645x_stats_view_idx_hw_read() returns 0, but
-vstats->buf holds the counters of the port that was selected before.
-That is usually the last port polled.
+- "dhchap" keys should be write-only, with no ->read method.
 
-__lan9645x_stats_view_idx_update() then copies those values into the
-shadow counters for port idx through lan9645x_stats_update_counter():
+- nvmet's dhchap_key and dhchap_ctrl_key configfs attributes should be
+  mode 0600.
 
-    if (hw < (*sw & U32_MAX))
-        *sw += (u64)1 << 32; /* value has wrapped */
+- ".nvme" key description lookup should be dropped.  Userspace can
+  resolve descriptions to serials.
 
-    *sw = (*sw & ~(u64)U32_MAX) + hw;
+New issues since v6:
 
-The other port's low half replaces this port's. The next correct read of
-port idx is likely lower than it, so it looks like a wrap and adds 2^32.
+- Key lookup should use lookup_user_key(serial, 0, KEY_NEED_SEARCH) so
+  permission checks aren't bypassed.  Sashiko already flagged this and
+  it was wrongly dismissed (all callers of nvme_auth_extract_key() run
+  in userspace syscall context, not a kernel task).
 
-The software counters only move forward, so wouldn't this permanently
-inflate rx_bytes, tx_bytes and the frame counters? That affects
-get_stats64 and all of the ethtool paths.
+- If keeping 'struct key', then nvmf_ctrl_options and nvmet_host should
+  hold a 'struct key *' instead of a bare serial number.
 
-A bulk read error already skips the transfer. Could the view select call
-regmap_write() directly and return its error the same way?
+- Overloading the host's dhchap_secret and the target's dhchap_key with
+  serials, descriptions, and raw secrets creates parsing ambiguities.
+  Separate key-serial options like tls_key=%d would be much cleaner.
 
-> +
-> +	/* Each region for this index contains counters which are at sequential
-> +	 * addresses, so we can use bulk reads to ease lock pressure a bit.
-> +	 */
-> +	for (int r = 0; r < vstats->num_regions; r++) {
-> +		region = vstats->regions[r];
-> +		err = lan_bulk_rd(&vstats->buf[region.cnts_base_idx],
-> +				  region.cnt, lan9645x,
-> +				  SYS_CNT(region.base_offset));
-> +		if (err) {
-> +			dev_err_ratelimited(lan9645x->dev,
-> +					    "stats bulk read err vtype=%d idx=%d err=%d\n",
-> +					    vtype, idx, err);
-> +			return err;
-> +		}
-> +	}
-> +
-> +	return 0;
-> +}
+With these changes, DH-HMAC-CHAP no longer needs ".nvme" at all.  That
+should simplify the series considerably, and copying the secret out up
+front would simplify it even further.
 
-[ ... ]
+Please also send the independent patches 2-5 and 12 separately.
 
-> +int lan9645x_stats_alloc(struct lan9645x *lan9645x)
-> +{
-
-[ ... ]
-
-> +	stats->queue = alloc_ordered_workqueue("%s-stats", 0,
-> +					       dev_name(lan9645x->dev));
-> +	if (!stats->queue)
-> +		return -ENOMEM;
-
-[Severity: Low]
-Can this workqueue leak after shutdown?
-
-The queue is not devm managed. The only destroy_workqueue() call is in
-lan9645x_stats_free(), which runs from the probe error path and from
-lan9645x_remove().
-
-lan9645x_shutdown() only cancels the work and then clears drvdata:
-
-    lan9645x_stats_deinit(lan9645x);
-
-    dsa_switch_shutdown(lan9645x->ds);
-
-    dev_set_drvdata(&pdev->dev, NULL);
-
-DSA allows .remove to be called after .shutdown, for example when a
-parent bus driver unregisters its children at shutdown. In that case
-lan9645x_remove() sees NULL drvdata and returns early, so
-destroy_workqueue() never runs.
-
-Would devm_alloc_ordered_workqueue(), or destroying the queue on the
-shutdown path, avoid this?
-
-> +
-> +	mutex_init(&stats->hw_lock);
-> +	spin_lock_init(&stats->sw_lock);
-> +	INIT_DELAYED_WORK(&stats->work, lan9645x_check_stats_work);
-> +
-> +	return 0;
-> +}
-> +
-> +void lan9645x_stats_free(struct lan9645x *lan9645x)
-> +{
-> +	cancel_delayed_work_sync(&lan9645x->stats->work);
-> +	destroy_workqueue(lan9645x->stats->queue);
-> +	mutex_destroy(&lan9645x->stats->hw_lock);
-> +}
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208-lan9645x-add-port-stats-v1-1-5986379a9777%40microchip.com
+- Eric
