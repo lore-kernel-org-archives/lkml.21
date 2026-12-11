@@ -1,76 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797020652;
-	b=GdmgvPpoAiLlLBU93EYTYQ3jtXwqQAoyHQWK2cpTg6f+Ya/sJ4GCvvXXV0OKIpykJMKl
-	 O5CffBrrzz0r8JG+Hun/2rbvb4qhi+Zv8ZB9eLnfOojfGSnw35IRP2AXxB4lik6/zk5d5
-	 IA6wYvdcqyE8vbIKxamnfxDWHlsEKbKkAuuKOj59Od75MbT5yBplGLhef6kJKiQBNLCRt
-	 gejUVh/EFF4A/ja4y1DyQprfEbWCpH3ITH4DrKGh7wVQhXtQoFsH2APaX+ZuXHG7XinL/
-	 7IcKCrWMb9KbbUhPRs7S5o+hISr2Wqu8ZMq2/V5JgBjx366wOnHWF8fLx7yqNGFXWwA==
+	t=1797020660;
+	b=slx+HQrIJZWdu3xX1qQmpLfCERPZUI9Oh92jtdRlajvwVo8WNCMTkalGthV90DoGMg2y
+	 AxcwTmguX37SBwFyBUWTC/nO0Sx3aZsFirYZRf81oFgolQNE4eBGnSVxZfIgt8NxVE1pq
+	 wULJXXE/wYNcirHaYfob0yqTMOpdZNYl7NdEGXVQrohF4/PhN5BhFjbBzQ3sINFaxQT94
+	 Yk98rIqWUKg2/WuxAcgQK5s+Gd08dT7x5R2hvm+153qpJ61uUM/8W99e36SLefx8UVmRR
+	 K3OwFv8tdmNtp/btBD8DihczWyJill1HxDhQywzI6wm/9z6B8Pa0EjakOH+D67ornAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797020652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797020660;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=77U5AxdIzeIRJhIdMqKTwWROHu180jhKLcf6UlUFvuM=;
-	b=1JMCNp/2tpImj9I26f4x66Yw8z9lXlMEy7o+u4JkAoXI2gKi2uF5tvPUEajpySk39+FM
-	 E5b5yI8Pb05DRzqKrVnfHZEXVxySqWiganl5uyDdH/moV/m48jP11c716vMGPtxBCMldT
-	 t4QV6/WAS7pWGfW6/XaMnnk6rmNDrwkyP2P/zuSlAeICg90H99O8gyur1nDHFr/pg0HWw
-	 ipAd63UkrdE4TKM6ksLTzrWM8CU85ThXbTFSJn4cvVbWH10izM3Ji1Dr+8kRQg3vyoV0v
-	 fsf+9qYwW9b7kJI69twuFQPSBXpRURDbQ6xSNmo1ddYKbbq+cTrzNo+db8qixxEdKOA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=tHLM1WaqMNXn7oR2s4in1rOI85ddnnnB4gWYpev8asE=;
+	b=ZBoOIlwKsEjEmYlZFXqFPfOy4W5Mi6LB/SnzgRHlmsEo4RIJBMAJoXyo+XQKV7zgt7Mv
+	 Yh58g9GaKTuI70m++UiIOOEuk/+/0ejMgj4Jq9JTaotbnPmbfV4jsEgKkQ2YFdI2Gb8MW
+	 UsNvmbzwKS2luzysd5D8lxRfmPT6Mwh9NPsIDazCcZBrAjXyUyhkBM/EIg09B0og1wn+2
+	 Xn4yw2IcauOewoA+BT37prsF9q82YGbv032F5e7Gj9TMvcTPL+YvKrLPyu+eVlGRPJ0yh
+	 yJvZ6wNIbQ/vXb0lYzBDn1RQwYgtIoUtpO9S2SPoHK4HuXoRvprXQrgRILBnZya75oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VWmKjsBw;
-	arc=none smtp.remote-ip=209.85.208.71
-Received: from mail-ed1-f71.google.com (mail-ed1-f71.google.com [209.85.208.71])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BQCn3bBt;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31E7A606A329
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:24:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31E7A606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB67A606A334
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:24:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB67A606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VWmKjsBw
-Received: by mail-ed1-f71.google.com with SMTP id 4fb4d7f45d1cf-6bab3771146so1275765a12.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:24:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BQCn3bBt
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386a2dc17adso146410eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:24:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797020651; x=1797625451; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=77U5AxdIzeIRJhIdMqKTwWROHu180jhKLcf6UlUFvuM=;
-        b=VWmKjsBwgzt9MmrnqZm81Wqe8h8hEL5hXTt+mZgJOMXen71P20cpOREZqt2ed2U3qb
-         5hR8H2vfztQ0IsWSqqKWrHnkBRghrIDyrJzEaVM6lrY8tAwgA1V1+v1Bcc4Tddgr8HCB
-         3OzPBIcpUKqRZh4tPQAn+U1YuF95GyU9p7MOTr6PINqyuj4uZEYsuAuOOiqS1VpMJUar
-         X/Oqx4HhJI/Az/bOdJyEPD02gpGQNtB7M3zCC1rf+Gva/bE5Ot0lVYM28tKPST8ObJNZ
-         aV1zlgMfQgJtxWYd87tFlriKQ3qQFbUI1QzXJnFC2dD6hTqXWGlbzJyXXyVLK2ezvyeM
-         vvlw==
+        d=gmail.com; s=20260707; t=1797020659; x=1797625459; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tHLM1WaqMNXn7oR2s4in1rOI85ddnnnB4gWYpev8asE=;
+        b=BQCn3bBtk+9kGH4zWNKEE+anEEyNkHma7ZaSu1V7ZSAxPn/JYVdyrL+12WhZTxJkj9
+         7KDT/6/oAffxYCNY7o0rZmrlsmXpxVq+EjR+14ykhcNKLRRRNIv+EKDBUfwxyVFKyT2b
+         RobUci7iKhKEr3Rn/4aK56rFvxNaMSFG5mpbNY7KL3pt0m2uIqVU5aVJcVzCTPGw+Mpk
+         LhMCkHDYgmvkBEwS3uyV/HmvEC2NGVYG4PhjL+0QsQ4rGG1CWvEZDoKpti0n7UXXQwDV
+         HIhK5yOliLpuimz7ekr3tZvF8EbuZGhK86BP56bJ9Git1LUMws4vcpDC0oMQrCWL4Wo6
+         bLfg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797020651; x=1797625451;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=77U5AxdIzeIRJhIdMqKTwWROHu180jhKLcf6UlUFvuM=;
-        b=gHqc5fNQM6PjM1Cc5qVfZI7Y3bXHxtFQXJVc9SAsJT/AOl+s4qaEznjzSlPqKfw5Zj
-         q7cGFNcxzotqh4a+x6TgfiQ7WGpP8/4qpPydFiC7U1sb1eHjHnxGotTi9fck3Y16SLQQ
-         LZT1e3HVqWtTrhKmHzudTw18xkIIgqHJ00E1+zI/EQzON1kXZRl7KG1SHZpyTyuIN/hV
-         VNzdBbB3uh4TO8Yx3Hkyef7G0T+CLQ3VgDDd5qD7yCtwvCOUkeSvH0fjd8P8O4jOj9PW
-         KshDAiAknKK8c5GwjDqRIhFr5Xq77uFdjmce0t8xK5xzIJre9DNlKhsHf1JRShYeX0HJ
-         BvPg==
-X-Forwarded-Encrypted: i=1; AL+hErGq+z1tcQTErlrZzO9q6SM+uKS5O4NDEyzGGq5Gs731c5R8A1+XCLuJbKj0uMZYCcjy+Skvyrx/IWH1ruQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHGUBbf/6rFDOIQUExn8fkhrPTrMqRDZpV7Ac/BxGeAn65kUi2K
-	rcP+YUfRzN5Zal+lD+fHM9khyXlEeK49qzHyf/GvLD9HqU0D+X+Apo9zb1LkKIAvRGaLVBlV4Fo
-	Phg==
-X-Received: from edvf4.prod.google.com ([2002:a05:6402:1604:b0:6bb:1f33:f068])
- (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6402:c891:20b0:6bc:6c6b:350e
- with SMTP id 4fb4d7f45d1cf-6c16d26a54dmr1829675a12.19.1797020650467; Fri, 11
- Dec 2026 12:24:10 -0800 (PST)
-Date: Fri, 11 Dec 2026 21:20:46 +0100
-In-Reply-To: <20261211-mte-batch-thp-alloc-v1-0-96b812f08912@google.com>
+        d=1e100.net; s=20260707; t=1797020659; x=1797625459;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tHLM1WaqMNXn7oR2s4in1rOI85ddnnnB4gWYpev8asE=;
+        b=22EbYd0rw3xRdp0UhpH3b5lzJ7ih5qTw4w40D1LAQaZfBlo8R8hCclQlqMQsf2ei3N
+         gg0p9dxzF6snReOqL7G8cm7ASPacpCsmHfBlmK3DzGTLXnChDhxL/YkHIBq9YKGZxQhY
+         vODnCVrOqHX4FLhQ2LrL4aYjBaUTY1xxTmVHWv+YMquq9AsJodjTeEA1wL2oWmCV7BBH
+         8gkEW2vCQyoCIaCoVVzMDgXNOXOYfQlEhqJqee0aPvP7EJwA3L/NEeB4GheHXmqFIu+J
+         z9yCd6zBJMxYov+OaRsVq+aC+/O8JmOQghgN0D4SdWr0FG6h7ac8E1lwBuH6Pm/fyAIj
+         VEqA==
+X-Forwarded-Encrypted: i=1; AL+hErH6xrDaRk8ngh9bRxCgywRAV4mm5OI3QCH336FeVLbQeSYoEiDcXaRJnPlvY6ymSsqog18E7ZeWAFKIdIA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFY56lRnpKJaV49dVBZ6f8xDVD8g7Wh8IAqgfRcuQL9MVELwFnJ
+	kfcl7j8lctxgMr1BSK7VFlYmJX1EJoYkAEdqapjbftZ+A65FUOiP3OdI
+X-Gm-Gg: AZFdTZdCapWlB/pP4084zghYKNav4jqVeBUd+5MCjlq/XTKW0uGi927xquctWKbNQ5N
+	B5SYelf8L1g+wbubrKBXcU4yXNkVOWsA+oKnu8yN6E4GLZ6zE21s345+npjLFHw/FV0jVhXEURR
+	QT0dMWlcqhrcOXPReYmfdW2Wf+jaTX72enq1xcUApbnXxDt5dBeS1s7l33VShO/o4HZUVO4pjOa
+	JFn65MqsK39380gQr8FWdF3SPTz4cSUQHQ51Sua+L8e0CSURlWHm2E47gGAnrZtpkNkHEV/A+xc
+	q9M9/7ntmLLJydRcFA8UlKRWz4vFTDhimJoUEl4XxQfAkrsWrEFxmKW3JGgJU015RdEXxy0EObw
+	taQLkbozJfnVx3zCMeOsKWApnX42eX83bQS2ijxIjEpqXLw4d47hi2ONeQ54dhTsiGvvIJHH+Ew
+	82jkJrzOCxvPkZISZabzXrqrltpx/04wej1iLrwDc/hgCmGzV7TC7fpm83CF7EGNP1OmID1ZsR+
+	M6SFRug6qz1v1D/C9U3rMUw12dtGSh8g5MRPGAKdj8hQsxliu/AV7lwhN/DIONkyN1emHmUDE0d
+	PQTWJ8YBR/lcIfYRLXdO0BB2/waJfmwUg+MLjOAJsknbMc5gzMzf3LOuGY1JC2JwS0V4z6+G8KR
+	Tdye0USxI2aMDAFpq/jFbEw7429C4vSgNYv+dyiFecHSVuZZB/VIYpfn94tPhAPmlw8nhSeKUXs
+	YfuaXpL0IXZg==
+X-Received: by 2002:a05:693c:8804:20b0:386:a698:6755 with SMTP id 5a478bee46e88-389f455a065mr160116eec.0.1797020658641;
+        Fri, 11 Dec 2026 12:24:18 -0800 (PST)
+Received: from localhost.localdomain ([2409:40c4:5c:8fde:4ca4:e194:67b3:5556])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f39137a0sm678826eec.11.2026.12.11.12.24.15
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 11 Dec 2026 12:24:18 -0800 (PST)
+From: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+To: jic23@kernel.org
+Cc: dlechner@baylibre.com,
+	nuno.sa@analog.com,
+	andy@kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ayush Kumar <ayushkumar2.0ds@gmail.com>
+Subject: [PATCH 2/2] iio: temperature: tmp007: fix out-of-bounds read of sampling_frequency
+Date: Sat, 12 Dec 2026 01:53:27 +0530
+Message-ID: <20261211202328.70660-2-ayushkumar2.0ds@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261211202328.70660-1-ayushkumar2.0ds@gmail.com>
+References: <20261211202328.70660-1-ayushkumar2.0ds@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,95 +102,46 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261211-mte-batch-thp-alloc-v1-0-96b812f08912@google.com>
-X-Mailer: b4 0.14.3
-Message-ID: <20261211-mte-batch-thp-alloc-v1-1-96b812f08912@google.com>
-Subject: [PATCH 1/2] arm64: Add helper for batch-unlocking of MTE pages
-From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
-To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>, David Hildenbrand <david@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>
-Cc: Mark Rutland <mark.rutland@arm.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, 
-	Andrey Konovalov <andreyknvl@gmail.com>, Steven Price <steven.price@arm.com>, 
-	Anshuman Khandual <anshuman.khandual@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-mm@kvack.org, "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Prepare for a change which will batch tag initialization, moving from
-per-page lock-tag-unlock to full-range (or subrange batched) lock-all,
-tag-all, unlock-all. The last step will be handled by the helper this
-change introduces, mte_finalize_pages().
+tmp007_read_raw() takes the conversion-rate field (bits 11:9 of the
+configuration register, which probe reads from the chip) and uses it to
+index tmp007_avgs[], a table of five rows. The field is three bits wide,
+so a chip that holds 5, 6 or 7 there sends a read of sampling_frequency
+past the end of the table, and sysfs reports whatever follows it.
 
-For now, use it to implement the existing set_page_mte_tagged().
+Return -EINVAL for a rate the table does not describe.
 
-Note that the new name favors a terminology based on the action/process
-(initialization =3D lock+tag+finalize) instead of using the overloaded
-term "tagged", which can be confusing since all pages are already
-"tagged" (i.e. mapped as Normal Tagged Memory) but also haven't yet been
-"tagged" (i.e. poisoned by KASAN or colored by userspace).
+Found by running the driver against random register contents with
+UBSAN enabled.
 
-Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
+Tested on Linux 6.8 with a simulated chip, with and without the fix: the
+file now fails with -EINVAL and UBSAN stays quiet. Not tested on hardware.
+
+The patch was written with the help of an AI coding assistant (Claude),
+which also found the bug with a test harness that runs the driver's
+own source against simulated chips.
+
+Fixes: 948b707df8d2 ("iio:temperature: Add support for TI TMP007 sensor")
+Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
 ---
- arch/arm64/include/asm/mte.h | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ drivers/iio/temperature/tmp007.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/arch/arm64/include/asm/mte.h b/arch/arm64/include/asm/mte.h
-index c63a077f50ca..e970e1e77699 100644
---- a/arch/arm64/include/asm/mte.h
-+++ b/arch/arm64/include/asm/mte.h
-@@ -36,16 +36,22 @@ void mte_free_tag_storage(char *storage);
- /* simple lock to avoid multiple threads tagging the same page */
- #define PG_mte_lock	PG_arch_3
-=20
--static inline void set_page_mte_tagged(struct page *page)
-+static inline void mte_finalize_page_nosync(struct page *page)
- {
- 	VM_WARN_ON_ONCE(folio_test_hugetlb(page_folio(page)));
-+	set_bit(PG_mte_tagged, &page->flags.f);
-+}
-=20
-+static inline void mte_finalize_pages(struct page *page, unsigned long npa=
-ges)
-+{
- 	/*
- 	 * Ensure that the tags written prior to this function are visible
- 	 * before the page flags update.
- 	 */
- 	smp_wmb();
--	set_bit(PG_mte_tagged, &page->flags.f);
-+
-+	for (unsigned long i =3D 0; i < npages; i++)
-+		mte_finalize_page_nosync(page + i);
- }
-=20
- static inline bool page_mte_tagged(struct page *page)
-@@ -110,7 +116,7 @@ size_t mte_probe_user_range(const char __user *uaddr, s=
-ize_t size);
- /* unused if !CONFIG_ARM64_MTE, silence the compiler */
- #define PG_mte_tagged	0
-=20
--static inline void set_page_mte_tagged(struct page *page)
-+static inline void mte_finalize_pages(struct page *page, unsigned long npa=
-ges)
- {
- }
- static inline bool page_mte_tagged(struct page *page)
-@@ -156,6 +162,11 @@ static inline int mte_ptrace_copy_tags(struct task_str=
-uct *child,
-=20
- #endif /* CONFIG_ARM64_MTE */
-=20
-+static inline void set_page_mte_tagged(struct page *page)
-+{
-+	mte_finalize_pages(page, 1);
-+}
-+
- #if defined(CONFIG_HUGETLB_PAGE) && defined(CONFIG_ARM64_MTE)
- static inline void folio_set_hugetlb_mte_tagged(struct folio *folio)
- {
-
---=20
-2.56.1.987.g2ec0ab4260-goog
+diff --git a/drivers/iio/temperature/tmp007.c b/drivers/iio/temperature/tmp007.c
+index 4e743424f..32a399875 100644
+--- a/drivers/iio/temperature/tmp007.c
++++ b/drivers/iio/temperature/tmp007.c
+@@ -133,6 +133,8 @@ static int tmp007_read_raw(struct iio_dev *indio_dev,
+ 	case IIO_CHAN_INFO_SAMP_FREQ:
+ 		conv_rate = (data->config & TMP007_CONFIG_CR_MASK)
+ 				>> TMP007_CONFIG_CR_SHIFT;
++		if (conv_rate >= ARRAY_SIZE(tmp007_avgs))
++			return -EINVAL;
+ 		*val = tmp007_avgs[conv_rate][0];
+ 		*val2 = tmp007_avgs[conv_rate][1];
+ 
+-- 
+2.55.0
 
