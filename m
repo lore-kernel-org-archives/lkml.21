@@ -1,76 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.193
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998692;
-	b=wF+3zv33JueNBlx5YqM8E9Dm6PtDDZDTeP87Y+bTa36QT4lun2O+k3ABwX+Bici3ctEt
-	 MXgIascjhJXPGeNOsbfWQrFK5NPmQjA3M6aV9/nlNzLLCVAJPnZhJ5/OjbTwvEEVr4ceb
-	 SXmWsjpuHpcok00wtB9+42AlaXTWCrQlWtp5Bj3kytN8f9MVmGzQISicjmJ2pkWDSnse3
-	 llaKYiJvRwWd9uJL1HZNkpqZyU5IQL7IPCl+LRKG4zfElmMMMQCcW8NXixLCegl3zxGNf
-	 +On5v5INBtmB2QrDM1HdCl6mGW1hnywoOINuD74BVkNwEeN3XXf88gK/w75LHEUL68w==
+	t=1796998707;
+	b=d9j9orYLWbuQntCyxg7wm34ose+5n4kjsP85TuWsNAETE/HtxjD/ASWcI2vdTn2Jz5v3
+	 81UnWOXvxCH1YGbL0I4iixbceeLhWuOiZ+0FNlyubIIcujQqsuA5A4E4PayREjkGwTk0o
+	 Gbw6nux+ttr68wAXzv8N24lwGXwzWNNeZEehKt0rMSjySyZLR3ECazQDCZwf9i/1p/Un+
+	 YYczD3D+6vaCtsCb7EgXS3PZKhh/FMgifSDspWvTnSeKVM6LJwORx1AlvCpbGZGKQc5i1
+	 AnK05k1AmU+Zf6Imbi/6QQpldRfwOlKftPG34rs6UVvlYizO247I+pcTQM9PjFU7Bgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998692;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-GND-Sasl:X-GND-Score:X-GND-Cause:X-GND-State;
-	bh=fdEtimMa+wnS05uyzh4/ahNerzUBftSGy5IpPBgw1c0=;
-	b=TVxtwTFIY+eIVqIKpDOgr7TJ2qqZIF9twHWjNHx1qYWjrn7nU1TtAVRxdS3geaalaQA0
-	 Wqj47f2w3SB4+0AD3NYnmIasFy9JfrE74v8l9z0zlNfNV/FrBy4BVKJdws1B48vyTFcy9
-	 rLu3SMZYk7lmN0gwt22o9oS2mAXmSupPXwcLWWewLjhoxylJHp5SqsYbp9hUobsEat0Ae
-	 hIq3rrDtNS+4sGGXJihEwHLZDTNpKHm2XtUVNlJ/l+KVT0oAmB9cvKsr/xQuzRd36JgLr
-	 gbYY8hpAtiYCV0KHuqmVn/5fE+1l0awC44K9z3xHbsbRrQtBDrv85pgyeBjK8uybraQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998707;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=X0SuG1TsFTLlwrhhTPboUJB6b5Vc8bZpyUn1ZgUmcI4=;
+	b=V/0g3CXJckkERsKmRTugKT54ncOFCYwl7MOqW28n1IUWzMOn+E7RfQpEX58f0LTfCaQr
+	 2RNNY21D1SiFRIwwNaUiwt+tUmkhQH7IdTI6lpY/eEALF6Mqy3MMia7DQNL6zsApCAO2a
+	 YK+lx9Rtqmexg1DVu00gTer8EgfJXH/dIt0ecA5JoLsHJbkQCZn7TRssYG50Ilpyk89aP
+	 eK785YxVROpACXcN8ST1B8uir+8SmI5wV3LQyd+AcJr8rz43uM3byKBdi+y1DW5FgS7cx
+	 5BCVqq67mucKgqFYFxdmSTEYinLX4YG2T8UczAUTWTvT34Q+qOWVIuUOqEPsQ3+oZvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ghiti.fr;
-	spf=pass smtp.mailfrom=ghiti.fr;
-	arc=none smtp.remote-ip=217.70.183.193
-Received: from relay1-d.mail.gandi.net (relay1-d.mail.gandi.net [217.70.183.193])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=qmuj1EPh;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D90A606A339
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:18:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D90A606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ghiti.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ghiti.fr
-Received: by mail.gandi.net (Postfix) with ESMTPSA id 9CD5F3EE29;
-	Fri, 11 Dec 2026 14:18:06 +0000 (UTC)
-From: Alexandre Ghiti <alex@ghiti.fr>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Chris Li <chrisl@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Kemeng Shi <shikemeng@huaweicloud.com>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Youngjun Park <youngjun.park@lge.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Yosry Ahmed <yosry@kernel.org>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	Usama Arif <usama.arif@linux.dev>,
-	Kunwu Chan <kunwu.chan@gmail.com>,
-	David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Hugh Dickins <hughd@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Joonsoo Kim <iamjoonsoo.kim@lge.com>
-Cc: Kairui Song <ryncsn@gmail.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Alexandre Ghiti <alex@ghiti.fr>
-Subject: [RFC PATCH 2/3] mm: workingset: handle refaults after LRU insertion
-Date: Fri, 11 Dec 2026 15:15:47 +0100
-Message-ID: <20261211141555.1093608-3-alex@ghiti.fr>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211141555.1093608-1-alex@ghiti.fr>
-References: <20261211141555.1093608-1-alex@ghiti.fr>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F7C0606A327;
+	Fri, 11 Dec 2026 14:18:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F7C0606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=qmuj1EPh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796998704;
+	bh=vz/LBzYyfkZSZRZ2mLFEjLgr6CGe5zvuY6TuBSJNKOA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=qmuj1EPhQVCVP44YEK2qaWn/eW8Bkw910PJfZP9kvjLTWlV10ZDQN4k06viJJjGtt
+	 /ChODsFogXOdctSRUIZl/eKy6LGrOwmykurr4RPAIlDFGB5BBOL00diGwyX+dYbmr1
+	 dPwqgxjSsYqmMQllZ1VikxCgg8DLjpw2U37sO1HcNljfdBCvsLr6ikcZWhwlzVPjM+
+	 dSyC4R16mR5n4YKOQu7D1+1IoVY5muPdfv+alJdhYNmqJfi4GZXzya30XRm2dZk9xk
+	 quXsTb3oDWDkLZryguTzE909o2q1JWMvKfr0pUDPTQbe5e8LCfiqLOih16PCVmBhQT
+	 lR5SV+X4yWv1g==
+Received: from laura.lan (unknown [100.64.0.215])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: laura.nao)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3CACD17E0DEB;
+	Fri, 11 Dec 2026 15:18:24 +0100 (CET)
+From: Laura Nao <laura.nao@collabora.com>
+Date: Fri, 11 Dec 2026 15:18:12 +0100
+Subject: [PATCH v8 1/3] drm/tyr: add HwGate::try_access_atomic()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,171 +62,154 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-GND-Sasl: alex@ghiti.fr
-X-GND-Score: -100
-X-GND-Cause: dmFkZTGuAau1pzDza6tvDGAEs1BweTkyoXemeWyZD4kCaWydsEKvO3ey4CCgSyiEuEhUytC5NsiUZR7nXelCeBjiWA5Nak4AdjidAMzivYuo/h3bMl4i4bpzsvWHAQZJUiQdcHZqHizA/wEHxc3pjHKM3FbBaA2+L/B6pi9xEiFI3lFc8i/zJj3IjOA6XHo42ZiSxTTbiKl3QwvqiclgWwRcmQs9FqBhm3aEQpgvhvgEkzDw8rcs1rOHqIQFUsBUOr+lax3BOTPlfNsLGZQAUX1R2pOhF3QxiOYjB7XRlraWxnPU0iWwjB42rNM1aU3uZEY31LPqz7S6TWw51jbVIct6/vehFHF7Ql9pKbrNjh8wdwdkABXW1dvo9b0ntbiRM6so8XkPV9ol9vA3HPfFRlbDUayYTcpt3ZCU4kasAO9k83oozYH7J6PxLtoybERHkDnGgRnXWdosCarDNWiNO6+cD21osRo2lKWd6IGaEPDi6CWu5F1v52HtT9wH/FkC0d/6kaksfOEQskbHLbE6kpNpZ+/S19PvFHaSlsD6gi3XwdM02Lq7kZ51V3zHncdGzg4cnHsGNw4ycfzV3LeQChLZwAO8ST52mV/iBSqQp/gwNQmy/mgX53poTvw9lahI+cxsJuyOMIaZLa5wGrVl7Qfpog5pF3c+uMWPHTJHVPi57wS3DQ
-X-GND-State: clean
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-tyr-irq-v2-v8-1-ceb70490314b@collabora.com>
+References: <20261211-tyr-irq-v2-v8-0-ceb70490314b@collabora.com>
+In-Reply-To: <20261211-tyr-irq-v2-v8-0-ceb70490314b@collabora.com>
+To: Daniel Almeida <daniel.almeida@collabora.com>, 
+ Alice Ryhl <aliceryhl@google.com>, Danilo Krummrich <dakr@kernel.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Trevor Gross <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ rust-for-linux@vger.kernel.org, kernel@collabora.com, 
+ Laura Nao <laura.nao@collabora.com>
+X-Mailer: b4 0.14.3
 
-A swap-in can find a zswap writeback folio that completion has already
-returned to the LRU. Do not set PG_active while it is linked, or try to
-restore MGLRU references on a folio that still belongs to a generation.
+From: Daniel Almeida <daniel.almeida@collabora.com>
 
-Isolate the folio first, evaluate its refault and put it back with the
-restored state. If it is still queued for insertion or another caller
-already isolated it, record the refault and its MGLRU history without
-claiming activation or restoration.
+HwGate::access() takes gate_lock, which is a mutex, so it cannot be
+called from atomic context. IRQ handlers need to access the GPU
+registers, and those are only reachable through the gate.
 
-Fixes: aae466b0052e ("mm/swap: implement workingset detection for anonymous LRU")
-Co-developed-by: Nhat Pham <nphamcs@gmail.com>
-Signed-off-by: Nhat Pham <nphamcs@gmail.com>
-Signed-off-by: Alexandre Ghiti <alex@ghiti.fr>
+Add HwGate::try_access_atomic(). It enters SRCU without taking gate_lock
+and returns None if the reset worker has closed the gate. close() now
+sets a closed flag before waiting for SRCU readers, and HwClosedGuard
+clears it when dropped. SRCU guarantees that a reader either sees the
+flag set or is waited for.
+
+An IRQ handler that gets None cannot acknowledge its interrupt, so its
+interrupt has to stay masked while the gate is closed. Document this on
+close(). No caller needs to do this yet: the only reset runs at probe,
+before any IRQ handler is registered.
+
+There are no users yet. The Job IRQ handler will be the first one.
+
+Signed-off-by: Daniel Almeida <daniel.almeida@collabora.com>
+Reviewed-by: Onur Ozkan <work@onurozkan.dev>
 ---
- mm/internal.h   |  1 +
- mm/workingset.c | 69 +++++++++++++++++++++++++++++++++++++++----------
- 2 files changed, 56 insertions(+), 14 deletions(-)
+ drivers/gpu/drm/tyr/reset/hw_gate.rs | 55 ++++++++++++++++++++++++++++++++++--
+ 1 file changed, 53 insertions(+), 2 deletions(-)
 
-diff --git a/mm/internal.h b/mm/internal.h
-index 8942e57744a9..be620bdc7eb6 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -35,6 +35,7 @@ void workingset_age_nonresident(struct lruvec *lruvec, unsigned long nr_pages);
- void *workingset_eviction(struct folio *folio,
- 			  struct mem_cgroup *target_memcg);
- void workingset_refault(struct folio *folio, void *shadow);
-+void workingset_refault_lru_managed(struct folio *folio, void *shadow);
- void workingset_activation(struct folio *folio);
+diff --git a/drivers/gpu/drm/tyr/reset/hw_gate.rs b/drivers/gpu/drm/tyr/reset/hw_gate.rs
+index 201f8c953078..40b38f07c472 100644
+--- a/drivers/gpu/drm/tyr/reset/hw_gate.rs
++++ b/drivers/gpu/drm/tyr/reset/hw_gate.rs
+@@ -6,10 +6,18 @@
+ //! access with reset. Readers hold the mutex while entering SRCU, then release
+ //! it before accessing hardware. The reset worker holds the mutex while waiting
+ //! for admitted readers and resetting hardware.
++//!
++//! Readers that cannot sleep use [`HwGate::try_access_atomic`] instead. It
++//! enters SRCU without taking the mutex and fails if the reset worker has set
++//! `closed`, which it does before waiting for readers.
  
- /* mm/folio.c */
-diff --git a/mm/workingset.c b/mm/workingset.c
-index 79cfaefad772..34a976d51ead 100644
---- a/mm/workingset.c
-+++ b/mm/workingset.c
-@@ -236,6 +236,11 @@ static void unpack_shadow(void *shadow, int *memcgidp, pg_data_t **pgdat,
- 	*workingsetp = workingset;
+ use kernel::{
+     prelude::*,
+     sync::{
++        atomic::{
++            Atomic,
++            Relaxed, //
++        },
+         new_mutex,
+         srcu,
+         Mutex,
+@@ -32,6 +40,9 @@ pub(crate) struct HwGate<'hw> {
+     /// Drains readers that entered before the reset worker acquired `gate_lock`.
+     #[pin]
+     srcu: Srcu,
++    /// Set while the reset worker owns the hardware. Checked by readers that
++    /// cannot take `gate_lock`.
++    closed: Atomic<bool>,
  }
  
-+enum refault_mode {
-+	REFAULT_RESTORE,
-+	REFAULT_COUNT_ONLY,
-+};
+ impl<'hw> HwGate<'hw> {
+@@ -41,6 +52,7 @@ pub(crate) fn new(iomem: IoMem<'hw>) -> impl PinInit<Self, Error> {
+             iomem,
+             gate_lock <- new_mutex!(()),
+             srcu <- kernel::new_srcu!(),
++            closed: Atomic::new(false),
+         })
+     }
+ 
+@@ -60,15 +72,45 @@ pub(crate) fn access(&self) -> HwAccessGuard<'_, 'hw> {
+         }
+     }
+ 
++    /// Enters a reset-sensitive hardware-access section without sleeping.
++    ///
++    /// Returns `None` while the reset worker owns the hardware, in which case
++    /// the caller must skip its hardware access.
++    #[expect(dead_code)]
++    pub(crate) fn try_access_atomic(&self) -> Option<HwAccessGuard<'_, 'hw>> {
++        let srcu = self.srcu.read_lock();
 +
- #ifdef CONFIG_LRU_GEN
- 
- static void *lru_gen_eviction(struct folio *folio)
-@@ -294,7 +299,8 @@ static bool lru_gen_test_recent(void *shadow, struct lruvec **lruvec,
- 	return abs_diff(max_seq, *token >> LRU_REFS_BITS) < MAX_NR_GENS;
- }
- 
--static void lru_gen_refault(struct folio *folio, void *shadow)
-+static void lru_gen_refault(struct folio *folio, void *shadow,
-+			    enum refault_mode mode)
- {
- 	bool recent;
- 	int hist, tier, refs;
-@@ -324,6 +330,9 @@ static void lru_gen_refault(struct folio *folio, void *shadow)
- 
- 	atomic_long_add(delta, &lrugen->refaulted[hist][type][tier]);
- 
-+	if (mode == REFAULT_COUNT_ONLY)
-+		goto unlock;
++        // `close()` sets `closed` before waiting for readers, so SRCU guarantees
++        // that this reader either sees it set or is waited for.
++        if self.closed.load(Relaxed) {
++            return None;
++        }
 +
- 	/*
- 	 * Activate a fault-driven refault folio, which would have been
- 	 * promoted had it stayed in memory.
-@@ -356,7 +365,8 @@ static bool lru_gen_test_recent(void *shadow, struct lruvec **lruvec,
- 	return false;
++        Some(HwAccessGuard {
++            gate: self,
++            _srcu: srcu,
++        })
++    }
++
+     /// Stops new readers and drains admitted readers for the reset worker.
+     ///
+     /// Callers must serialize write-side access. The reset controller's state
+     /// machine provides that serialization.
++    ///
++    /// An IRQ handler that uses [`HwGate::try_access_atomic`] cannot acknowledge
++    /// its interrupt while the gate is closed. Callers must mask such an
++    /// interrupt before closing the gate and keep it masked until the gate
++    /// reopens.
+     pub(super) fn close(&self) -> HwClosedGuard<'_, 'hw> {
+         let gate_lock = self.gate_lock.lock();
+ 
+-        // Holding `gate_lock` prevents new readers from entering SRCU. Readers
+-        // admitted before us are enrolled, so wait for their read-side work.
++        // Stop `try_access_atomic()` readers. This must happen before waiting
++        // for readers below.
++        self.closed.store(true, Relaxed);
++
++        // Holding `gate_lock` prevents new readers from entering SRCU through
++        // `access()`. Readers admitted before us are enrolled, so wait for their
++        // read-side work.
+         self.srcu.synchronize();
+ 
+         HwClosedGuard {
+@@ -104,3 +146,12 @@ pub(super) fn iomem(&self) -> &IoMem<'hw> {
+         &self.gate.iomem
+     }
  }
- 
--static void lru_gen_refault(struct folio *folio, void *shadow)
-+static void lru_gen_refault(struct folio *folio, void *shadow,
-+			    enum refault_mode mode)
- {
- }
- 
-@@ -545,16 +555,8 @@ bool workingset_test_recent(void *shadow, bool file, bool *workingset,
- 	return refault_distance <= workingset_size;
- }
- 
--/**
-- * workingset_refault - Evaluate the refault of a previously evicted folio.
-- * @folio: The freshly allocated replacement folio.
-- * @shadow: Shadow entry of the evicted folio.
-- *
-- * Calculates and evaluates the refault distance of the previously
-- * evicted folio in the context of the node and the memcg whose memory
-- * pressure caused the eviction.
-- */
--void workingset_refault(struct folio *folio, void *shadow)
-+static void __workingset_refault(struct folio *folio, void *shadow,
-+				enum refault_mode mode)
- {
- 	bool file = folio_is_file_lru(folio);
- 	struct mem_cgroup *memcg;
-@@ -565,7 +567,7 @@ void workingset_refault(struct folio *folio, void *shadow)
- 	VM_BUG_ON_FOLIO(!folio_test_locked(folio), folio);
- 
- 	if (lru_gen_enabled()) {
--		lru_gen_refault(folio, shadow);
-+		lru_gen_refault(folio, shadow, mode);
- 		return;
- 	}
- 
-@@ -583,7 +585,8 @@ void workingset_refault(struct folio *folio, void *shadow)
- 	lruvec = mem_cgroup_lruvec(memcg, folio_pgdat(folio));
- 	mod_lruvec_state(lruvec, WORKINGSET_REFAULT_BASE + file, nr);
- 
--	if (!workingset_test_recent(shadow, file, &workingset, true))
-+	if (mode == REFAULT_COUNT_ONLY ||
-+	    !workingset_test_recent(shadow, file, &workingset, true))
- 		goto out;
- 
- 	folio_set_active(folio);
-@@ -599,6 +602,44 @@ void workingset_refault(struct folio *folio, void *shadow)
- 	mem_cgroup_put(memcg);
- }
- 
-+/**
-+ * workingset_refault - Evaluate the refault of a previously evicted folio.
-+ * @folio: The freshly allocated replacement folio.
-+ * @shadow: Shadow entry of the evicted folio.
-+ *
-+ * Calculates and evaluates the refault distance of the previously
-+ * evicted folio in the context of the node and the memcg whose memory
-+ * pressure caused the eviction.
-+ *
-+ * Context: @folio must be locked and not yet queued for LRU insertion.
-+ */
-+void workingset_refault(struct folio *folio, void *shadow)
-+{
-+	__workingset_refault(folio, shadow, REFAULT_RESTORE);
++
++impl Drop for HwClosedGuard<'_, '_> {
++    fn drop(&mut self) {
++        // Reopen for `try_access_atomic()`. A reader that races with this and
++        // still sees `closed` set returns `None`, as it would have before the
++        // store.
++        self.gate.closed.store(false, Relaxed);
++    }
 +}
-+
-+/**
-+ * workingset_refault_lru_managed - Evaluate a refault after LRU insertion.
-+ * @folio: The folio the evicted folio is refaulted into.
-+ * @shadow: Shadow entry of the evicted folio.
-+ *
-+ * Isolate @folio before changing its activation and reference state, then
-+ * put it back so the LRU can use the restored state. If @folio is still
-+ * queued for insertion or another caller owns its isolation, account for
-+ * the refault without changing its state.
-+ *
-+ * Context: @folio must be locked and referenced; IRQs must be enabled.
-+ */
-+void workingset_refault_lru_managed(struct folio *folio, void *shadow)
-+{
-+	if (folio_isolate_lru(folio)) {
-+		workingset_refault(folio, shadow);
-+		folio_putback_lru(folio);
-+	} else {
-+		__workingset_refault(folio, shadow, REFAULT_COUNT_ONLY);
-+	}
-+}
-+
- /**
-  * workingset_activation - note a page activation
-  * @folio: Folio that is being activated.
+
 -- 
-2.53.1-Meta
+2.39.5
 
