@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992109;
-	b=vgHxqlbHx5TE2XJ93R1ED0FFD/SIyFza208Rs5l4yWwA9xG478dAxbn9aP15sUfI7HHQ
-	 3GT7ce0D3jNnchTr3p8axZP28Iv/1r/HNQf0qS5CqSbvBef/jTZ7/Eiu2JQw3zrEISW8P
-	 QxyWDGVhznOziClfhDqDj3rna8q4JgPbJGaHwhLi3zFaoawwHS5LWrhT8ydvZoGVzk/4j
-	 gFWiWhDLTXLpJfPjVGJV2rSSn9XUKamBLGNPCefHupSm7mt0lfm4k+brOrXJJR1ME3Txy
-	 7yhhNINLcm/y9rm5fvKySPrSEwX24te0eHuM4qbXJqecW5HTkukXd7xHhl9b3+GZ2tQ==
+	t=1796992118;
+	b=aXNDY9tXU3qmdHfiaqcTkr8mu6ZNIPPi1fIZLNkkhUw7tE4miZNqfd+d5YGEQdCKthrm
+	 PfY5V2BFhF1NcRjzjDI7gEQJzSXFqK4Qw0UF/4dJIjTjHftT7pEmZ36kOXsJjEQIwH59T
+	 c24Pk3j8mrOMVYwbJe7Z5OWOLnN9O2DunM/fFUASywTSOA849aP0hBJke51knD2hxWRW+
+	 JCnqEkrOolDZxuAq2ngWogSWqEB9b0cmkk3mlK0XsFErK3enVFemH4SBXIZ+oVyljNBIT
+	 oE0x7hmyQesL/Jv6zd8njQEei2XyqrDvLwZnF2HMuTSPQPrhu2SqTaZFPp4Oa9eqh9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992109;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992118;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=sJYXKIurllCs1EW1AY/KjST8dlGXE0yc09wVaLWKyEY=;
-	b=HIy21ucOy8EpfjPwvyiE7mL3H+waCKGO7+pAVQFo5aP698NfooEIqdUPRMe08CYaHpjc
-	 j+F3NkK1A9H5j7aOaGfLsEvb305lud8AfdUlOApFumc0woN8iSIUCMT1/xofsOYXk1gWV
-	 eTNBEQP8QK9fWWU3ncbHrSXzjqhv4N3lrG0Ppt9RFbnr8QvRpq+TJBKFIUJipuSm5ccf5
-	 lOx0uLmtd+qGv28OX1NSOdvNMct48Ug4kZGmEb7GedVN0w3xK80e9lsigULHhV1nJfNJ4
-	 iqpGSjG/qUE/DKbu2rD/h3ZG7c2kqrrepZlJA8nh41DOMZLNX4okPyPGlCa7OXR1Jlg==
+	bh=bkdpsBLYzsre3XTJFKcElaZ+i3cJDP/dVNCWVkNvrq4=;
+	b=ci5Zk31ymfVQZsf3oA9QOK5Sry0H5ymFpJjSshjrr73ZZfsBMU8d8Q2d7jdFHFHtsHsW
+	 jPHXJE4J9DOkgXeYi44Yw7fzPyTvWyDb/7YlHQ8Xha1X6WgITscQEhzxh0ROEUU0B8lP0
+	 yGOswITbEApZLKvrsEIpyC9/0S3Od3i5V7adZdDOVbDg7MNuvg2SmbcKA5xQMY261n4zG
+	 qHPB76VlWEcOmSOSjxzRpGs/XcCpS4YOCLM7TcFty6zfMmt/19008HbXVskZmc4IQLj9c
+	 iY6NJuadNocJeF/5zayi1ILKsvx/gN2nFdpaJRNJ+/HOcxJ6x4GCEHJ9tOl5fTtRl5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=igalia.com;
 	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Bj+6PHLm;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=ALYCy2Qq;
 	arc=none smtp.remote-ip=213.97.179.56
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B43E606A325;
-	Fri, 11 Dec 2026 12:28:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B43E606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 003C8606A31A;
+	Fri, 11 Dec 2026 12:28:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 003C8606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Bj+6PHLm
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=ALYCy2Qq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
 	s=20170329; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
 	MIME-Version:Subject:Date:From:From:Reply-To;
-	bh=sJYXKIurllCs1EW1AY/KjST8dlGXE0yc09wVaLWKyEY=; t=1796992109; x=2112352109; 
-	b=Bj+6PHLmAJDlmwkwHLQh2r0IMMpZ02kGxULk4GpVfBbmcfLI+SYTfbrlf4YpKDoMfEhRr5K8D77
-	l5VWXf79JAT3hol/eXz45cU1gPGI/7Ly3gvi8ZjqEMCRD2Z3rohksOAHaMgaxeBwFhaTmSMBjOhC/
-	u57X/SIRYuBy4ouR7kuneTa8fazWDfxMaUd/+dKyLPx/6wPks+vlweTdjbYxLWOcH23ooV4UcAIs7
-	6c46vV5v8yDAwi42hyJ7Po/A3/YLc+CFwl+Y7Y0GgfxKDlbZjChublbXWF/nyQ2Opznc6kP5N/KKR
-	kZoKXcnd8uWvNSkgKxL1WgI7p5TPB9MmvkRA==;
+	bh=bkdpsBLYzsre3XTJFKcElaZ+i3cJDP/dVNCWVkNvrq4=; t=1796992117; x=2112352117; 
+	b=ALYCy2QqNdaBzrHQlU+rAjyTkNxGcnRnQR9wP5GvhV2Y68Z+Y9K+/eRRpvCSppPN6PnyQZNVAlL
+	3OLfvp+GNk+PfgqXQlmyVrPrrE7iNKgUBGWofv0wWg+daOa0mj9w+6GrUBKCW5oXrWspY8BA1JFgv
+	f4ETRvCkBbugqh3hiZTNiRyA/aNpkg266Ox6MKQKDGsA7j26JEzzodW3mdvwL7nJTJLODG7FL/aZq
+	rEPq9h4WNCD50I9ldvojDaqXgdTXHIgixDMd5tHvilPCb5Eor3GecV6mKisKUHlZ7mvfUGJRt46Li
+	UZxnqBxbAYwGTLi7CBC5aHg29sKcpQrXJPaw==;
 Received: from [191.19.134.178] (helo=[192.168.15.100])
 	by fanzine2.igalia.com with esmtpsa 
 	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
 	(envelope-from <andrealmeid@igalia.com>)
-	id 1xbzjf-00000004qwG-1pfv;
-	Fri, 11 Dec 2026 13:28:27 +0100
+	id 1xbzjn-00000004qwG-3f5q;
+	Fri, 11 Dec 2026 13:28:36 +0100
 From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-Date: Fri, 11 Dec 2026 09:28:00 -0300
-Subject: [PATCH v10 09/14] futex: Make futex_task_robust_list() get list by
- index
+Date: Fri, 11 Dec 2026 09:28:02 -0300
+Subject: [PATCH v10 11/14] futex: Wire up set_robust_list2 syscall
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261211-tonyk-robust_futex-v10-9-b67ace9ff926@igalia.com>
+Message-Id: <20261211-tonyk-robust_futex-v10-11-b67ace9ff926@igalia.com>
 References: <20261211-tonyk-robust_futex-v10-0-b67ace9ff926@igalia.com>
 In-Reply-To: <20261211-tonyk-robust_futex-v10-0-b67ace9ff926@igalia.com>
 To: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
@@ -79,96 +78,193 @@ Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
  =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
 X-Mailer: b4 0.15.2
 
-Instead of a boolean compat flag, pass the robust list index directly.
-This is in preparation for supporting multiple robust lists per task,
-beyond the native/compat pair.
-
-As with exit_robust_lists(), the bit mask only applies to indexes for the
-new syscalls. Current syscalls can accept unaligned head addresses so the
-bit flag wouldn't work.
-
-No functional changes.
+Wire up the new set_robust_list2 syscall in all available architectures.
 
 Signed-off-by: André Almeida <andrealmeid@igalia.com>
 ---
- kernel/futex/syscalls.c | 26 +++++++++++++++-----------
- 1 file changed, 15 insertions(+), 11 deletions(-)
+ arch/alpha/kernel/syscalls/syscall.tbl      | 1 +
+ arch/arm/tools/syscall.tbl                  | 1 +
+ arch/m68k/kernel/syscalls/syscall.tbl       | 1 +
+ arch/microblaze/kernel/syscalls/syscall.tbl | 1 +
+ arch/mips/kernel/syscalls/syscall_n32.tbl   | 1 +
+ arch/mips/kernel/syscalls/syscall_n64.tbl   | 1 +
+ arch/mips/kernel/syscalls/syscall_o32.tbl   | 1 +
+ arch/parisc/kernel/syscalls/syscall.tbl     | 1 +
+ arch/powerpc/kernel/syscalls/syscall.tbl    | 1 +
+ arch/s390/kernel/syscalls/syscall.tbl       | 1 +
+ arch/sh/kernel/syscalls/syscall.tbl         | 1 +
+ arch/sparc/kernel/syscalls/syscall.tbl      | 1 +
+ arch/x86/entry/syscalls/syscall_32.tbl      | 1 +
+ arch/x86/entry/syscalls/syscall_64.tbl      | 1 +
+ arch/xtensa/kernel/syscalls/syscall.tbl     | 1 +
+ include/uapi/asm-generic/unistd.h           | 5 ++++-
+ scripts/syscall.tbl                         | 1 +
+ 17 files changed, 20 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/futex/syscalls.c b/kernel/futex/syscalls.c
-index 4d1a2448ed72..27b8c8720ae1 100644
---- a/kernel/futex/syscalls.c
-+++ b/kernel/futex/syscalls.c
-@@ -40,15 +40,12 @@ SYSCALL_DEFINE2(set_robust_list, struct robust_list_head __user *, head, size_t,
- 	return 0;
- }
+diff --git a/arch/alpha/kernel/syscalls/syscall.tbl b/arch/alpha/kernel/syscalls/syscall.tbl
+index 52e3538cc7df..cdf641845014 100644
+--- a/arch/alpha/kernel/syscalls/syscall.tbl
++++ b/arch/alpha/kernel/syscalls/syscall.tbl
+@@ -512,3 +512,4 @@
+ 580	common	listns				sys_listns
+ 581	common	rseq_slice_yield		sys_rseq_slice_yield
+ 582	common	fchroot				sys_fchroot
++583	common	set_robust_list2		sys_set_robust_list2
+diff --git a/arch/arm/tools/syscall.tbl b/arch/arm/tools/syscall.tbl
+index 55717ed32c27..c287461803ff 100644
+--- a/arch/arm/tools/syscall.tbl
++++ b/arch/arm/tools/syscall.tbl
+@@ -487,3 +487,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	set_robust_list2		sys_set_robust_list2
+diff --git a/arch/m68k/kernel/syscalls/syscall.tbl b/arch/m68k/kernel/syscalls/syscall.tbl
+index ba7a4d8903d0..beb0ba7f350c 100644
+--- a/arch/m68k/kernel/syscalls/syscall.tbl
++++ b/arch/m68k/kernel/syscalls/syscall.tbl
+@@ -472,3 +472,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common  set_robust_list2		sys_set_robust_list2
+diff --git a/arch/microblaze/kernel/syscalls/syscall.tbl b/arch/microblaze/kernel/syscalls/syscall.tbl
+index 76d7cbe2a133..bf04133f7239 100644
+--- a/arch/microblaze/kernel/syscalls/syscall.tbl
++++ b/arch/microblaze/kernel/syscalls/syscall.tbl
+@@ -478,3 +478,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	set_robust_list2		sys_set_robust_list2
+diff --git a/arch/mips/kernel/syscalls/syscall_n32.tbl b/arch/mips/kernel/syscalls/syscall_n32.tbl
+index 9ae88e4eac61..5b5b217ee7f3 100644
+--- a/arch/mips/kernel/syscalls/syscall_n32.tbl
++++ b/arch/mips/kernel/syscalls/syscall_n32.tbl
+@@ -411,3 +411,4 @@
+ 470	n32	listns				sys_listns
+ 471	n32	rseq_slice_yield		sys_rseq_slice_yield
+ 472	n32	fchroot				sys_fchroot
++473	n32	set_robust_list2		sys_set_robust_list2
+diff --git a/arch/mips/kernel/syscalls/syscall_n64.tbl b/arch/mips/kernel/syscalls/syscall_n64.tbl
+index 83dc93a0712f..6f203cb3a558 100644
+--- a/arch/mips/kernel/syscalls/syscall_n64.tbl
++++ b/arch/mips/kernel/syscalls/syscall_n64.tbl
+@@ -387,3 +387,4 @@
+ 470	n64	listns				sys_listns
+ 471	n64	rseq_slice_yield		sys_rseq_slice_yield
+ 472	n64	fchroot				sys_fchroot
++473	n64	set_robust_list2		sys_set_robust_list2
+diff --git a/arch/mips/kernel/syscalls/syscall_o32.tbl b/arch/mips/kernel/syscalls/syscall_o32.tbl
+index 9c62429c9b7b..d170650521a7 100644
+--- a/arch/mips/kernel/syscalls/syscall_o32.tbl
++++ b/arch/mips/kernel/syscalls/syscall_o32.tbl
+@@ -460,3 +460,4 @@
+ 470	o32	listns				sys_listns
+ 471	o32	rseq_slice_yield		sys_rseq_slice_yield
+ 472	o32	fchroot				sys_fchroot
++473	o32	set_robust_list2		sys_set_robust_list2
+diff --git a/arch/parisc/kernel/syscalls/syscall.tbl b/arch/parisc/kernel/syscalls/syscall.tbl
+index 88adc4016cce..f9317ff28e37 100644
+--- a/arch/parisc/kernel/syscalls/syscall.tbl
++++ b/arch/parisc/kernel/syscalls/syscall.tbl
+@@ -471,3 +471,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	set_robust_list2		sys_set_robust_list2
+diff --git a/arch/powerpc/kernel/syscalls/syscall.tbl b/arch/powerpc/kernel/syscalls/syscall.tbl
+index cfbb70039ff0..acb9d446d1f6 100644
+--- a/arch/powerpc/kernel/syscalls/syscall.tbl
++++ b/arch/powerpc/kernel/syscalls/syscall.tbl
+@@ -563,3 +563,4 @@
+ 470	common	listns				sys_listns
+ 471	nospu	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	set_robust_list2		sys_set_robust_list2
+diff --git a/arch/s390/kernel/syscalls/syscall.tbl b/arch/s390/kernel/syscalls/syscall.tbl
+index 1b45e68a217b..987e026ffbcf 100644
+--- a/arch/s390/kernel/syscalls/syscall.tbl
++++ b/arch/s390/kernel/syscalls/syscall.tbl
+@@ -399,3 +399,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	set_robust_list2		sys_set_robust_list2
+diff --git a/arch/sh/kernel/syscalls/syscall.tbl b/arch/sh/kernel/syscalls/syscall.tbl
+index ace068dff0de..c944333c1990 100644
+--- a/arch/sh/kernel/syscalls/syscall.tbl
++++ b/arch/sh/kernel/syscalls/syscall.tbl
+@@ -476,3 +476,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	set_robust_list2		sys_set_robust_list2
+diff --git a/arch/sparc/kernel/syscalls/syscall.tbl b/arch/sparc/kernel/syscalls/syscall.tbl
+index 5b9fe0e8140f..3c01fa1cd885 100644
+--- a/arch/sparc/kernel/syscalls/syscall.tbl
++++ b/arch/sparc/kernel/syscalls/syscall.tbl
+@@ -518,3 +518,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	set_robust_list2		sys_set_robust_list2
+diff --git a/arch/x86/entry/syscalls/syscall_32.tbl b/arch/x86/entry/syscalls/syscall_32.tbl
+index 2c172ef48dfd..11ebbf074920 100644
+--- a/arch/x86/entry/syscalls/syscall_32.tbl
++++ b/arch/x86/entry/syscalls/syscall_32.tbl
+@@ -478,3 +478,4 @@
+ 470	i386	listns			sys_listns
+ 471	i386	rseq_slice_yield	sys_rseq_slice_yield
+ 472	i386	fchroot			sys_fchroot
++473	i386	set_robust_list2	sys_set_robust_list2
+diff --git a/arch/x86/entry/syscalls/syscall_64.tbl b/arch/x86/entry/syscalls/syscall_64.tbl
+index d5b6045b0090..53398e8d4981 100644
+--- a/arch/x86/entry/syscalls/syscall_64.tbl
++++ b/arch/x86/entry/syscalls/syscall_64.tbl
+@@ -397,6 +397,7 @@
+ 470	common	listns			sys_listns
+ 471	common	rseq_slice_yield	sys_rseq_slice_yield
+ 472	common	fchroot			sys_fchroot
++473	common	set_robust_list2	sys_set_robust_list2
  
--static inline void __user *futex_task_robust_list(struct task_struct *p, bool compat)
-+static inline void __user *futex_task_robust_list(struct task_struct *p, unsigned int idx)
- {
- 	uintptr_t *rl, head = 0;
--	unsigned int idx = FUTEX_ROBUST_LIST2_NATIVE_IDX;
+ #
+ # Due to a historical design error, certain syscalls are numbered differently
+diff --git a/arch/xtensa/kernel/syscalls/syscall.tbl b/arch/xtensa/kernel/syscalls/syscall.tbl
+index d354bb231796..7ba9d6993800 100644
+--- a/arch/xtensa/kernel/syscalls/syscall.tbl
++++ b/arch/xtensa/kernel/syscalls/syscall.tbl
+@@ -443,3 +443,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	set_robust_list2		sys_set_robust_list2
+diff --git a/include/uapi/asm-generic/unistd.h b/include/uapi/asm-generic/unistd.h
+index 5b7e77a7c736..7525e0add809 100644
+--- a/include/uapi/asm-generic/unistd.h
++++ b/include/uapi/asm-generic/unistd.h
+@@ -867,8 +867,11 @@ __SYSCALL(__NR_rseq_slice_yield, sys_rseq_slice_yield)
+ #define __NR_fchroot 472
+ __SYSCALL(__NR_fchroot, sys_fchroot)
  
--#ifdef CONFIG_COMPAT
--	if (compat)
--		idx = FUTEX_ROBUST_LIST2_COMPAT_IDX;
--#endif
-+	if (idx >= FUTEX_ROBUST_LIST2_MAX_IDX)
-+		return NULL;
- 
- 	scoped_guard(rcu) {
- 		rl = rcu_dereference(p->futex.robust_lists);
-@@ -58,10 +55,13 @@ static inline void __user *futex_task_robust_list(struct task_struct *p, bool co
- 		head = READ_ONCE(rl[idx]);
- 	}
- 
-+	if (idx > FUTEX_ROBUST_LIST2_COMPAT_IDX)
-+		return (void __user *)((uintptr_t) head & FUTEX_ROBUST_LIST2_ENTRY_MASK);
++#define __NR_set_robust_list2 473
++__SYSCALL(__NR_set_robust_list2, sys_set_robust_list2)
 +
- 	return (void __user *)head;
- }
+ #undef __NR_syscalls
+-#define __NR_syscalls 473
++#define __NR_syscalls 474
  
--static void __user *futex_get_robust_list_common(int pid, bool compat)
-+static void __user *futex_get_robust_list_common(int pid, unsigned int idx)
- {
- 	struct task_struct *p = current;
- 	void __user *head;
-@@ -88,12 +88,12 @@ static void __user *futex_get_robust_list_common(int pid, bool compat)
- 	if (!ptrace_may_access(p, PTRACE_MODE_READ_REALCREDS))
- 		goto err_unlock;
- 
--	head = futex_task_robust_list(p, compat);
-+	head = futex_task_robust_list(p, idx);
- 
- 	up_read(&p->signal->exec_update_lock);
- 	put_task_struct(p);
- 
--	return head;
-+	return (void __user *)head;
- 
- err_unlock:
- 	up_read(&p->signal->exec_update_lock);
-@@ -112,7 +112,9 @@ SYSCALL_DEFINE3(get_robust_list, int, pid,
- 		struct robust_list_head __user * __user *, head_ptr,
- 		size_t __user *, len_ptr)
- {
--	struct robust_list_head __user *head = futex_get_robust_list_common(pid, false);
-+	struct robust_list_head __user *head;
-+
-+	head = futex_get_robust_list_common(pid, FUTEX_ROBUST_LIST2_NATIVE_IDX);
- 
- 	if (IS_ERR(head))
- 		return PTR_ERR(head);
-@@ -550,7 +552,9 @@ COMPAT_SYSCALL_DEFINE3(get_robust_list, int, pid,
- 			compat_uptr_t __user *, head_ptr,
- 			compat_size_t __user *, len_ptr)
- {
--	struct robust_list_head32 __user *head = futex_get_robust_list_common(pid, true);
-+	struct robust_list_head32 __user *head;
-+
-+	head = futex_get_robust_list_common(pid, FUTEX_ROBUST_LIST2_COMPAT_IDX);
- 
- 	if (IS_ERR(head))
- 		return PTR_ERR(head);
+ /*
+  * 32 bit systems traditionally used different
+diff --git a/scripts/syscall.tbl b/scripts/syscall.tbl
+index 0ab531605120..c8d261cb8762 100644
+--- a/scripts/syscall.tbl
++++ b/scripts/syscall.tbl
+@@ -413,3 +413,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	set_robust_list2		sys_set_robust_list2
 
 -- 
 2.56.1
