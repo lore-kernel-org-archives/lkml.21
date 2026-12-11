@@ -1,88 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796961265;
-	b=Z7fteYeebLOd+vpZmjxGD3QGtAtSP1BHqCvbU+y9HwwA/6wnuBEkuvfxAF97r2biND3V
-	 PYLvpi5MtGaiPL/Y9j1kX58Rq7b6QKsvdcbde4mQYf6EtKoBGlBym+p4wm9SaUPy1sTPG
-	 a1kUvLbwv+wGsH2zznzIf9QBqi84b8zqBSdCzwl9Hbd0R+Rlvv8cTY22t7VvZfH6lJb1S
-	 x6dm+51MAjZUOtHzKJ2Lqdc5Pokdj4SdjRlMSRWB550jE4P/Bc7FParI2eSUadNNENBOM
-	 tawR+4TGSHZZU0FRQZWIU0cwrK7MrxtP90n5t4uxapk66RPUXfzEKkf83liXmCHuUTQ==
+	t=1796961409;
+	b=d2axdJv5bP/3VVRiHXPp3TtomT2DHvUiwuVkJtMtQfxAoM4pbMSB+G/3LtBqKWdg3VMi
+	 hN3xh/cpUtJuzFTcAcJ1NWmwgcoKrI57/Bqc1x6uV7stUyF9ZuWke6GhRj83LDKJRB5iy
+	 9ZJgiEYh+III0pwV+Vw2XogFcK6S2/ZdSlwXVVttkzeWfa5/gozlKIAbeCJFO3e4aEMQW
+	 v1qPG1eHqEZGB7v5MbtqD57kx7exH207AzbiAmtLVmBkSmKD7Vz6rDvqnhUqmYFXUBXTe
+	 y6WySF2UxQc/O38i9WUomsGqqdhjnXAtbMtlDoCujWdo+EjCApwxyjSFgZhSxkXcyEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796961265;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Mb9rLyJ6YpA+CtdXKgjIvUAeZfW2G3/3Qryv0++aHTw=;
-	b=a3trfuedXQtCijgRpqyPg0iS41Da20fiH++7PYViFlIuH9E0KgUY/S4ZU7GjJZ0lRZw7
-	 hbD9XS7IB1oHOiptI/PAuZibCKtD8jdd7wEtmFZuYrCXFOGvh1wSsKN6hPKcIEcylty0M
-	 RoSxSWkt+sR/FNq6Zvw0ln0HG2eOaTYPA/qvHjsSeXKIw90dP20pmL98aBvo3F/dGrVFp
-	 tdQUuNih2lqgFn3bK2NsaJL2/doflaTILx/u7Pe4aZoEpAMrJK2pLWAVF0gN/okf5xfqm
-	 JHqg4kKE7qupOxGuKI67/sDKSkl0UprZSJaXaxYrPXQRp1h6OKiqt/OCFH7CYeCWfAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796961409;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=5Y2s0UBCXplBM6TfjOWZk8lLIdRZm9k2hN0vnMkKytc=;
+	b=Q8LGE5H8kIqDg/fzlv2J3OhZvAlXrML9cedmG9iWt0KI6rmx95T9NdMEkxr2LBKWTig3
+	 dZNIULbe6op2dtzGAi2+zlq2iHk3/ZRBsHkVQemoV+R99I7b0IqH2cuMLEDHeMjWitV4k
+	 gxAGDsYKQNq5dmdooUcycXtgtWCkVCowYslXN2HvwpcCzP0CKAmyKEDsgtYE6t3bhkKli
+	 zMidSsPvb0Z9ZiO6NNZ/fRLQrucTvcu7GGI1knxFwtCraP93GZsR21z5AQHyajB3aevmx
+	 Y4GL4ZyQCoyOZn59PYzG0EhrbjxyVTDCy9zVk5dIE8JBEh0GkUhPWGTzH/alOW/1h4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=telaak.dev;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.178
-Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--tsehanlin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XT06ac5w;
+	arc=none smtp.remote-ip=209.85.215.199
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86CE4606A327
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:54:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86CE4606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b4d26094beso2142727b3.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:54:25 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796961264; x=1797566064;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F9E2606A327
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:56:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F9E2606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tsehanlin.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XT06ac5w
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cdb8c46e240so356934a12.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:56:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796961407; x=1797566207; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Mb9rLyJ6YpA+CtdXKgjIvUAeZfW2G3/3Qryv0++aHTw=;
-        b=tFbrtGBI1nryOGrpf7HYDqKrWOXg63+Ct27X0ATgMUODYjWZIndQbTJglnBMiEok9r
-         JnAlEj4LpAteHeUEk/XIHEShv0s7K/bBgmE6cz+ByEbstwDW3jY94MFdkUyL+KPVQNmq
-         LmanvG+v8RwHYHzUZLmCl9/EH2wXBcynUyXL2BLa2msoYWd7iZ43eYWbCbUOeQOkVX4V
-         y7MnPbe/E5xOYiP7BYegZqx0/5Ah+mo6bH1wfpTMGQMJ1e277+Ra/ZF1uxtPndZB/VHb
-         WUOJf3gf8rWi5Dc8jgGjPLGG8gcuXUZqV9AYrdDSpyZm6hWysISPsRehN59GJX078uUf
-         iyJQ==
-X-Forwarded-Encrypted: i=1; AL+hErFRF5wzCUU+F0tiurs8rdk5lAc06mcHI0SSBSM5t2BL5RYyBznL9ZjhbhWMPAAmB83cgp9jrMlIkcwfaQ0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9YRryLNsK+6SwRw0ZyMDk2DPTwvwt1Y991PXBNWfk5NIyopWQB
-	21PD1jWJQ7KUKKQnpaHqcqyD/QLpjw+Xolaj8J2rruMhR1qY8d4VCXTW
-X-Gm-Gg: AZFdTZfXKTYQchiQ4CgT3XMGkvTyxFEOzCWI5qKKzbABRGfyrQXGI+UoXc9sOYmbWW/
-	z/l23BVmBhjhe5PCXJOXiW4Eq1V/WrWwyHewotraScwwgkArIkuIogOufOHxAuTTg7NhQVlzIvC
-	wMMQ1jOUSEWgXmv/tf0+NhddVvHPpFwanVBIYg2NugRqV1GCR7RqTAz6OzcKiXDKZ4b3DgvU62e
-	k3kV3aRyRBmx5Jxa/dfwvj2FqiIsdl8wawVo0Qq9Arja9/bvNyEtyjxg76BtAqg+e+Ejrt+N0nt
-	/2BzxCc4gsBpG9CAPBYDCJE4QWC9FYf4CgE8jHhIHjeyJJEcgORuwJOdVPQJx4Dh1f4++unVdv7
-	Wzb3YDa84MPVvCs7K96ajr2Pdd568i60wl9qKHmY14bKJ8RQp6XGc/SXVr/uAR1kaQoKVsITVZn
-	Zk/jFTc3ClXKq5DjVzV5HBWTEqLwvlbqIgQCQ31UAeIDa2fBc60IqMaN+ZZRb4N8p8ha6wfJdIf
-	5V1+MaQiZEhVpfG+rrBp4G41XabGwnwvxdzOHPYmzJAY9KfPWTTpqD12jSJbJsLxg94FRg6Dum3
-	gVzYLOnJ6ycHSim0ydtIkh0arJ7eqitbEMoocXWWVkoxeFRR4UvajvDMndY0uMXzEKH8v0DjJth
-	KaafpcLp2od4PrARsUUm5vUSlvtWEZz/bZRBMsCvA1N+pUluOGw4q
-X-Received: by 2002:a05:690c:f15:b0:8b4:d6ad:5638 with SMTP id 00721157ae682-8b75ea81a78mr7270617b3.13.1796961264465;
-        Thu, 10 Dec 2026 19:54:24 -0800 (PST)
-Received: from localhost.localdomain ([71.68.170.161])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ebc71adsm5315977b3.29.2026.12.10.19.54.22
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 19:54:23 -0800 (PST)
-From: Joseph Telaak <joseph@telaak.dev>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Paul Burton <paulburton@kernel.org>,
-	Jiaxun Yang <jiaxun.yang@flygoat.com>,
-	Chuanhong Guo <gch981213@gmail.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	linux-mips@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/5] MIPS: Add support for Siflower MIPS SoCs
-Date: Thu, 10 Dec 2026 22:54:21 -0500
-Message-ID: <20261211035421.11095-1-joseph@telaak.dev>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <CAPY4CJ6wCWTVUdPeGuWGddjAQW_R9U7uXtpCcpUA6RHAQ+hkDw@mail.gmail.com>
-References: <20261126-sf19a2890-mips-v3-0-1f808d38ab37@telaak.dev> <20261126-sf19a2890-mips-v3-1-1f808d38ab37@telaak.dev> <aw6Czj8lEWbt6bOE@alpha.franken.de> <CAPY4CJ6wCWTVUdPeGuWGddjAQW_R9U7uXtpCcpUA6RHAQ+hkDw@mail.gmail.com>
+        bh=5Y2s0UBCXplBM6TfjOWZk8lLIdRZm9k2hN0vnMkKytc=;
+        b=XT06ac5wqxfTRAx1oARO9rOHXD8FFeA+3CDgUy62dLqM3FMF0dwvJUzaEYfT/TFFxU
+         D3aU8OnchPgHEaGxRpUrmxexnb9VLa2h4vGHjG/DerfdAYKPpks9kDOFRkBAvEKpjQfB
+         AK+SRqEfsuIh8IsrUmZ6N4BR+bzCtkXnKjeq7FDD1i1Y0M5XAmJ2NbgFtleK0Isbw1/e
+         LQdxrx+DCwpnZnxrQSFxkyU80xrgl35hBddwF0ud42Bn1klQTAsTd2LrMGC94hoiGG4u
+         oZYWQiiLfuStgNFhma9onF4atsEKlGSpgnA9Et1ey9LTv03EuTuabEn0Ne/a/ev2lYFB
+         uq9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796961407; x=1797566207;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5Y2s0UBCXplBM6TfjOWZk8lLIdRZm9k2hN0vnMkKytc=;
+        b=WJkMiK3nGsyLFH1GMD7e/9PAUtXuwM4mNwZDAlx4iq2g3skU5SdRu3nqS2L/of+U9q
+         /Dm5TYqQ7Tr3gUIMQLH76u8tf+YyR/p4+QTxHHLkRHhxdx8SFzlmcdRhFo15jTK/t3UE
+         6Cr9OrHUbu//wMNpZMuwPjMsj6LqNy29cn1yrvjTXpe/6TjF7uNkXRFiY/nlVeLYWdA0
+         XhSZF66OTt+4h5EDhOLs2ZsywtfMT1OOAua50bcxSAWfMQ7Uj9VmU49ohamzpzEE0+oF
+         YoerplmUTxsdTvTMNvvDiH4S1obA6+FAnWEVTU2tNPYTCHGnZPgNjNFAOkiCj4ezqAnx
+         uMhg==
+X-Forwarded-Encrypted: i=1; AL+hErHIvIgIzrHknczEf0VX/c0lb78AUiMJrzaS6lfKI7Qx89g3d8Hgso7R3FKRyxL7vLMGz/ENH6unMMXn4s8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/9G3rRrn7mD6xAkhZBZ5+vGeWbygNg4lgqW/zdrWPSbh5C0Nlk
+	ENZwCt3Y1Mfah0M7f8T3INaO+nmlZSC6/sQMhGTbsDAWdXnrUUnyJpxZh1wXMEk93LVCtNdeLcP
+	sEmAHTdobQnwsKuMpwg==
+X-Received: from pgbj5-n1.prod.google.com ([2002:a05:6a02:61c5:10b0:ce1:403b:b757])
+ (user=tsehanlin job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a20:7f94:b0:41d:9393:f529 with SMTP id adf61e73a8af0-41f3299bb5emr1361391637.27.1796961407339;
+ Thu, 10 Dec 2026 19:56:47 -0800 (PST)
+Date: Fri, 11 Dec 2026 03:56:29 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,20 +75,60 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261211035632.2181390-1-tsehanlin@google.com>
+Subject: [PATCH 0/3] perf/core: Fix wakeup watermark underflow, race, and drift
+From: Hans Lin <tsehanlin@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Hans Lin <tsehanlin@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 01, 2026 at 04:27:17AM -0500, Joseph Telaak wrote:
-> I'd suggest it goes through the MIPS tree with the rest of this series,
-> which does not depend on the clk series, and I'll drop it from the clk
-> series.
+This series fixes three related bugs in perf ring-buffer wakeup
+watermark handling in kernel/events/ring_buffer.c:
 
-Gentle ping. v3 still applies cleanly to mips-next, and v7 of the clk
-series [1] no longer carries MACH_SIFLOWER_MIPS, so this series is now
-its only copy. Does that work for you, or would you like anything
-changed before taking it?
+1. Clamp wakeup_watermark as unsigned long (and cap rb->watermark at
+   LONG_MAX) in rb_alloc() and ring_buffer_init() so 32-bit kernels
+   cannot store a negative rb->watermark when userspace passes
+   wakeup_watermark >= 0x80000000.
+2. Cast (head - wakeup) to signed long and update rb->wakeup with
+   local_cmpxchg() using unsigned addition in __perf_output_begin() to
+   prevent a nested IRQ/NMI writer from latching an unsigned underflow
+   wakeup storm or double-advancing rb->wakeup.
+3. Clamp next up to head - rb->watermark when (long)(head - next) still
+   exceeds rb->watermark so small watermarks (< record size) cannot
+   drift behind head and wrap past LONG_MAX on 32-bit kernels (or
+   trigger repeated spurious wakeups after oversized records), while
+   preserving normal wakeup cadence for records <= rb->watermark.
 
-[1] https://lore.kernel.org/all/20261210-sf19a2890-sysm-v7-0-5a360dda8091@telaak.dev/
+Testing:
+- Hardware verification on ARM64 with pseudo-NMI enabled under
+  high-frequency perf sampling combining software context-switches with
+  PMU events (4 MB ring buffer, 2 MB watermark): wakeup-storm latching
+  dropped from 13/20 runs (65%) before the fix to 0/20 runs (0%) after.
+- Build tested each patch with W=1 (LLVM/Clang 19) on arm64, arm
+  (32-bit, CONFIG_PERF_USE_VMALLOC=y), i386 (32-bit), and x86_64.
+- Verified clean application on both tip.git perf/urgent and perf/core.
 
-Thanks,
-Joseph
+Analysis and patch descriptions were prepared with assistance from an
+AI coding assistant (Google Gemini).
+
+Hans Lin (3):
+  perf/core: Clamp wakeup watermark as unsigned long
+  perf/core: Fix unsigned underflow and race in wakeup check
+  perf/core: Prevent rb->wakeup from drifting behind head
+
+ kernel/events/internal.h    |  2 +-
+ kernel/events/ring_buffer.c | 24 +++++++++++++++++-------
+ 2 files changed, 18 insertions(+), 8 deletions(-)
+
+
+base-commit: 26ad5e531d98f084752eca22494ebcd320b9ba04
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
