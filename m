@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992550;
-	b=uC1ddlW6Xkd8zSmWn3UwA2V8GE7vWsl4YbWTC4u7DsfrO7iT1P/TEvkbl003D5jC5pfq
-	 eHBxlTINTvoDCDuNkHU1sq+3IHy1AEgZuVd1HUor1L4lQ74SgbrL2AjjkldUjC5vp7Naq
-	 U64VMJvesPLp0DAkaGviolUaala3Qk0vrfK867ivSEexZRQW1YJHmhKMkdwwR7eLEi8cx
-	 2+HxTNqoNJwpALA+Wv3rv5L7dILpyIscEI8R3yPP88px4GppmGpuSiMnxasPExKAc4vDO
-	 Vw9ppFSLEn8cduGsaYs/dAx5MsvaMPW6xoBTOuM8oYKIHNSOFAXzvbnsB8EGdbpjo8A==
+	t=1796992552;
+	b=hp1cD0mHdqPsKinTSd9+IBlsgbA7U9EiIRg9Cwu++B5SpomPs6ex8z33vcrqPFWnHp/j
+	 XF0w9h4jHsl55lqVHHXcp8WaSV3+0iztr9qlvG5hNBuEGNx6SQ2D9f6bkVA0hw9xr4hHx
+	 fCxZq3GW3BGcdBX4OiZzZ6G+mZDieFB8o7VgtDwNYW3i8UODC2sM0+NOKOkPt6upvgoxm
+	 xS1KX29hXLpYPKwlhG/OSIC242JyTKegn2qE41mAL/EUP4Lg2fDipPgErcoWAuiTQGqB4
+	 EHVL2vy+GDE7uNRHgDhJKOz9jXuZbao6bEjEGDlH9ppCnNjK7QtHrGuOyorvGMtAQOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992550;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992552;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=J7Bqsvw6H0Q8iQGInJ7SRe1QaDYozd+7y9FrGZSKhuI=;
-	b=v+9ilVHGlW1MdrLTVrmNFRxZKRpwmddtn2D3ASBqFRAMovvQLncF0UhAxvgjey/uVVFs
-	 VLU3itPs53/qAIey6Upza4q5n2JkiZ3fHy0eWnITnvlr85M/IblU9XP3XMkOV/iyhbNPl
-	 6lAbpSeCEsQQu2rJnwI5DZTAjI612Eaj7Ge2r0iVLwyeBLha+nuAlEyB+DbyiIPfSKzLT
-	 Ezy8tt4E2WlA2m6vkzLQ3MD+aZkGM2ZXCWzEuEWSUYMt5Mf/C9hHIaPz5V2aVA1kkSGi/
-	 TEIwIvpYGMnNQZwz5wnyxHTulxzm+l2FkFgFVDtQGYbQ/dr+v2e7I4Qa/ul0GW1rKqQ==
+	bh=Yuoym7lXzAmSQ8SP6cFMkAEkrF/vOo2BBL8cFsjE42E=;
+	b=YtJZZj0xhGgcBvcke8hE88cdpLPcZFKAMPlwAhgHLJkOKyYDgjX+KUinXWT/fzLjIwiv
+	 kJCY/67hT81FIgtA1HvJ0NDvSoDJyTlYGrWffh7CO0a8uG+NUJptb0wQMj+QSqMVE/Rdv
+	 BUNHsrDZrHQ+IGiu+0k9hcduzx35hjgYNbutDXva9vbGSrmXn75T5azsL+7v+4wrRgDwh
+	 TiqvKaR7G+KzGZRE39Bp1uSQA2lsi99bQvBeKZGyzA0jjFyrAKJSbvXfLkEe1/gm7Vfjw
+	 sQz20C0axkLTyus0nfjAov+/oW3iJIsgJXxX/vrkW2h25zbm93VRfVys3P72uosLI0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alpha.franken.de;
 	spf=pass smtp.mailfrom=alpha.franken.de;
@@ -24,24 +24,23 @@ Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75C11606A6B0;
-	Fri, 11 Dec 2026 12:35:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75C11606A6B0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C1B160A2638;
+	Fri, 11 Dec 2026 12:35:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C1B160A2638
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
 Received: by elvis.franken.de (Postfix, from userid 10)
-	id 3F92010045C; Fri, 11 Dec 2026 13:35:44 +0100 (CET)
+	id 550B9100451; Fri, 11 Dec 2026 13:35:44 +0100 (CET)
 Received: by alpha.franken.de (Postfix, from userid 1000)
-	id 9572AC112C; Fri, 11 Dec 2026 12:55:14 +0100 (CET)
-Date: Fri, 11 Dec 2026 12:55:14 +0100
+	id B7214C1176; Fri, 11 Dec 2026 12:56:03 +0100 (CET)
+Date: Fri, 11 Dec 2026 12:56:03 +0100
 From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 To: Imre Kaloz <kaloz@kernel.org>
 Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 13/30] MIPS: ip27_defconfig: enable the IOC3 MFD, its
- cell drivers and tg3
-Message-ID: <axvkoiZp_DujDW7R@alpha.franken.de>
+Subject: Re: [PATCH v3 15/30] MIPS: SGI-IP27: recognize the PXBow crossbar
+Message-ID: <axvk0xA_t6Fl0snx@alpha.franken.de>
 References: <cover.1796598827.git.kaloz@kernel.org>
- <39294b17ea2ca313748813e584277d3016554fea.1796598827.git.kaloz@kernel.org>
+ <bfb8316df9ddd59158149673e404790a8fd1b402.1796598827.git.kaloz@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,24 +52,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <39294b17ea2ca313748813e584277d3016554fea.1796598827.git.kaloz@kernel.org>
+In-Reply-To: <bfb8316df9ddd59158149673e404790a8fd1b402.1796598827.git.kaloz@kernel.org>
 
-On Mon, Dec 07, 2026 at 12:39:27PM +0100, Imre Kaloz wrote:
-> CONFIG_SGI_MFD_IOC3 was unset, leaving the MFD core out of the built
-> kernel and the existing CONFIG_SGI_IOC3_ETH=y line unsatisfiable, since
-> that driver depends on it. Enable it with the 8250 and PS/2 cell
-> drivers, and enable tg3, which drives the Tezro's Gigabit Ethernet.
+On Mon, Dec 07, 2026 at 12:39:29PM +0100, Imre Kaloz wrote:
+> A Tezro's crossbar is a PXBow, widget part number 0xd100. Without
+> recognizing it, xtalk_probe_node() logs the widget as unknown and never
+> calls xbow_probe(), leaving every IO widget behind it unenumerated.
 > 
-> On IP27 the IOC3 sits behind a Bridge whose probe defers until its
-> 1-wire PROM is readable, so also enable the SGI 1-wire master and the
-> DS250x slave.
-> 
-> Fixes: 0ce5ebd24d25 ("mfd: ioc3: Add driver for SGI IOC3 chip")
-> Fixes: 5dc76a96e95a ("MIPS: PCI: use information from 1-wire PROM for IOC3 detection")
 > Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 > ---
->  arch/mips/configs/ip27_defconfig | 7 +++++++
->  1 file changed, 7 insertions(+)
+>  arch/mips/include/asm/xtalk/xwidget.h | 7 +++++++
+>  arch/mips/sgi-ip27/ip27-xtalk.c       | 2 ++
+>  2 files changed, 9 insertions(+)
 
 applied to mips-next
 
