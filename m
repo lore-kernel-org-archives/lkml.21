@@ -1,68 +1,136 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.12
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797009266;
-	b=jkoY69rRyEY5k9duA7uSXZaoUerVB4WGouKcYY3tqKJf5axGjYqS/WZ9CbpoBt6ZkVs7
-	 zUK7juOMNdl30vVWoADeQoheYesHwM37Nchm2W4TQh8NheszM/LdvidplCFI1ij8V2huX
-	 QG7xdpcJ6g7CbAC8Qa8zgmhWKoo1LRPtnMo8ahr3Se4JVySEPEv6qaLboINAaNQ5ufJT/
-	 4G4g0fEcQfTrRrYRI1rS9rGqICAUy125eXiQ6yunhpZUqAj+B5Stmk2zKkr0Mm2eSL3fV
-	 iRM6IRlMhiXGRH5JiFLTRJrwjVZ4KJdu/vbisXJGBvaj5chcqY4M8aR+Y3RZnrYG7Rw==
+	t=1797009320;
+	b=KR67xcc8nrn7WrOPpFMvo6tqTeDfUhxA73U0ZyIsvLKavX3yW3Ntmv9V5gIJZb8pQL4P
+	 C60XTcqEk8d0w7NVsHSgmePo4miQm6PlXnNmlXrT66m1lm1sg2jxH5cHQHx5hpK1gXw5r
+	 LQGR6qURLxFiTdGMd5gcNoYppYA3Lh5wFCsPs3xw2ltQfS5v7fgJximZ4WXoSnG+YpMJY
+	 Q6+jSRfJnFfO7bi0BZtSsJ37WkuryaNZWjKAlxKUmcsv6qTYD/MCFeQUFsBXDHtwB+SMP
+	 Np4EwljOR+MZefa2SnsmDFCLGv01DcQuM8yCMVfUWS4JWjtWDlaHrofZC/SB0RHSbmw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009266;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=0InRgYU6ZwgBFSJwJ5kgTroa0oHV45Y8Rn3A7gYggxo=;
-	b=Vhu7Qhkt1tioBKIWrF9PV+nSLPfehy2Q5JRfRshgKN8SXzGZLn39sZlj2cGGKl0LpDsI
-	 VDbv6Srsi5i4kx2bjnBS0CuiVacS/OLcMTdZ4cKJnlvGWfV0O/l5+e3G+c5PJoCHozPWr
-	 k+wDPIVqI/p7I7k4wtidfffLgPjRiOXLOuqskZR/6JFX24W56GNHxjf+1cnDwGz/UscPV
-	 Eu77nPbxCdiAeVOQwph/EKowbbjY2uqDp7pQXsgQlwFv94Tvm2w4ptysRykefSrXsue/Z
-	 yBDbeaR1G/1tZgdWlk+efzu0aDPa2xeZcMTgw8DMzSIRQXEvsjdn4RJwxca7pxkWzmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009320;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=59IJjxnx18Aqn7N/FV8pKIijOQKZQ9t9P0KnE3wIgrU=;
+	b=rAoS0TD85LHLmoXg1wkmJsrKv0f4cxtaWzJ27Zw8283fzYJj8pGM/ui1K8/AsThB51Ls
+	 ZkicuWiGI3anJLpepTUavPPd7Z12IZnGwK8PghaFFXanmaMVo48O1JW7wrLdptD74M6Es
+	 rxVF9MoQ0ND0plli6dMDcFgsFSTnqnmvltc4avFvDEzLI8qEZWOccwHEk46TgihHj8EBq
+	 /zy+MVkEAzoitq2dJjrVqQgCYb+ewk9COfX14oqTDNhNFYChLrKU/MgMIZHIShPR+zX97
+	 fsfWU8Z9mpB42tWbmU8oibm/GTZw5rNFNbf9cn004lv7ZYi/bxrgLD3MmEz0JNTWW3g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=KiHMeJMA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
-Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CD3yEBpm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69522606A325;
-	Fri, 11 Dec 2026 17:14:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69522606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA9A9606A327
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:15:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA9A9606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=KiHMeJMA
-ARC-Seal: i=1; a=rsa-sha256; t=1797009257; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=KduHzWtln4pM0215csj/6yCBfE6ux28RPfAzP8bMx2f3zPMAz8JnJRzwRP2HyB9zIwEt5FZk+DA1RK/esFN3JsWUI4fYzOlbEOEJZmSSYF6E0fIhPAy/6x4zeYmQZ77HzmwYvTLDppZZ5F1besPR4A6IG9VyqrASwzHpHoK60eE=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797009257; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=0InRgYU6ZwgBFSJwJ5kgTroa0oHV45Y8Rn3A7gYggxo=; 
-	b=FDVUmvGn6s9f3IbmTfL+SwkVHpx4g+fM0HZB7mk0bb3TOhMIjPvnBWytV7dwW2Pvg9Jzpn/Q26W/hPCoKPo8RYtoJvr7WbodHSuXVg7x55u9QDwjDCtM5DkszTZfryYAxi6FeyXxLKTED35BqDj6lJv8rs0nGJmSng32Oj83zvY=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=KiHMeJMAV7WHgDuX6wQxzVOPpOZ/fLML4or+CrGE9ORNIxTdbWsiL1+ZRykE5BxypBSspNAGHWWFMiwywu5VIX3rgw+cbBOWRsxvBUSFhGrT7jL0pDoRyPuP13aSG0uNcXaaXvX12s/diK4N2sZJBCIYBZXNtJeA1GqNlgJM56ZRMGGJsUK7CP2dw3m0Qr2oHbCXrXkpsya2JzTUUYzhToAlBl+2JwMLHQazFvpHYMNuz/NkMleg92qmRqJXauPwONKYAD17bXBECMa60pGCEI9ibzCB43ZjUx1hFlH1OR6Z9nRaXHax2uhP6odUIhNBKHRmyo0hS1CzPJVbxRx+Lg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=0InRgYU6ZwgBFSJwJ5kgTroa0oHV45Y8Rn3A7gYggxo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 17970092554535.248675151312227;
-	Fri, 11 Dec 2026 09:14:15 -0800 (PST)
-Message-ID: <12b1c51a0989bcb4fa0b1ed8e118c82905796fe1.camel@rong.moe>
-Subject: Re: [PATCH] platform/x86: lenovo-wmi-other: Expose fan sensors
- without Fan Test Data
-From: Rong Zhang <i@rong.moe>
-To: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>, Ilpo
- =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, Hans de Goede
- <hansg@kernel.org>
-Cc: "Derek J . Clark" <derekjohn.clark@gmail.com>, Mark Pearson
-	 <mpearson-lenovo@squebb.ca>, Armin Wolf <W_Armin@gmx.de>, 
-	platform-driver-x86@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-In-Reply-To: <20261211141553.762523-1-karpenkovladyslav227@gmail.com>
-References: <20261211141553.762523-1-karpenkovladyslav227@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 12 Dec 2026 01:09:08 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CD3yEBpm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797009320; x=1828545320;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=59IJjxnx18Aqn7N/FV8pKIijOQKZQ9t9P0KnE3wIgrU=;
+  b=CD3yEBpmvGPljt20tMd70yo87TolPIaOFkBAPJbiLMyplYf1wmc1VGAm
+   9dUERmqYlFDkiMDSwhKE+1Sqa9jLJOG86fxX6JyOhASjA1ir0qxSapSFS
+   UM7pCAjVqQLpb33t8VGfQRxRRlSk23TosIMSmBmJNGu1jhiMqX0TxfyUT
+   YzlguPwUmmfXoi1kGEehTz9NQX1mQ9QAWMf9Zy//NknFtv3O56tObz69s
+   Ost7izS+7mOLnqzXp8TPmXe/yvB6YS0ZDRuoDiUX84ILZrH+5k1QN4KQz
+   L/NqU8BSDPwDEaXhOavYVnAmqlX9eqvhmMvNAVBlzrKfCGoKtKP3BMJ6x
+   g==;
+X-CSE-ConnectionGUID: Ya0fs/WCT+KCY9u5O5mwbA==
+X-CSE-MsgGUID: Lh2fFfOGSdCy/5Cly8OVrw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5943967"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="5943967"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 09:15:20 -0800
+X-CSE-ConnectionGUID: KFM3urJPRd6dkDqewBK27w==
+X-CSE-MsgGUID: a/s5q7SISHat7ZrS3O2lfw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="15821043"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+  by orviesa003.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 09:15:18 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 11 Dec 2026 09:15:17 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Fri, 11 Dec 2026 09:15:17 -0800
+Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.10) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 11 Dec 2026 09:15:17 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=fgRpGqJhyYTXKRSfpNrUFsclHiR84n7hq+5on/QQ82o0ohZ/Fh1xNQyWIaIgyll+fH9uMCutmbpgnVNg21K00no2HtooqGljbt32okNRtWpEPa/3/dNZrt5rXLoyqW+JkE0nbdh2BrZLR/yUslQtX8HVXN+THJBOw4x6r1+MBadRan8OZP/TQws9K9vYhbL98BJNyeybgusfqNz/c35mnbyp1n4smbKJ+sR1lG/vxYLM0ef0ifzXkuQJx3zl0wjPOiAG+XuHqrvSSTRX871HPWmFih5saCNIRd1yILxp+x4Elgoz28ZHGtTuc2j3aAFsYmmi/Sx++5lpA4ViTsk35A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=59IJjxnx18Aqn7N/FV8pKIijOQKZQ9t9P0KnE3wIgrU=;
+ b=nPs67XOM/Z8UU7ZsgdU+TE6HTsvUdi2rRyqO5VGtM8Nv8s6MnECfitRvuZz6D6Xnhsnz/eDqSp4YmhbyLtqjVJY6KL9Yu474hK98DZew1GJzl7uj8ctTA49z1O0vQtRbuufDr2bqwqgpDS96cY3kZoNHFUfeyXm3DLsrwKBQ76jvcdqVswwL6YhB14LUTHT0fZsBqkdd7iXvw2kUKewEG9+4HuUWGaIzbhgr1FGJSSuDYvODYWzfvzM7GyZqsi92kB4uYzUYMy51wTvOgShBkpED8BfswrZivX1L0oFyhg6Suv0/ceRPW+i4ONtFNwwbonSeF5jUJHG1N4we9Uv+Ng==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from SJ2PR11MB8370.namprd11.prod.outlook.com (2603:10b6:a03:540::20)
+ by SJ0PR11MB5920.namprd11.prod.outlook.com (2603:10b6:a03:42e::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.18; Fri, 11 Dec
+ 2026 17:15:10 +0000
+Received: from SJ2PR11MB8370.namprd11.prod.outlook.com
+ ([fe80::b6cf:ce77:3cdf:7cc]) by SJ2PR11MB8370.namprd11.prod.outlook.com
+ ([fe80::b6cf:ce77:3cdf:7cc%7]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
+ 17:15:10 +0000
+Message-ID: <4fd631e9-e02a-4494-a331-fce056a20bc2@intel.com>
+Date: Fri, 11 Dec 2026 09:15:07 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v14 04/24] x86/resctrl: Apply Intel MBM quirk from
+ rdt_get_l3_mon_config()
+To: Tony Luck <tony.luck@intel.com>, Fenghua Yu <fenghuay@nvidia.com>, "Maciej
+ Wieczor-Retman" <maciej.wieczor-retman@intel.com>, Peter Newman
+	<peternewman@google.com>, James Morse <james.morse@arm.com>, Babu Moger
+	<babu.moger@amd.com>, Drew Fustini <dfustini@baylibre.com>, Dave Martin
+	<Dave.Martin@arm.com>, Chen Yu <yu.c.chen@intel.com>, David E Box
+	<david.e.box@intel.com>, <x86@kernel.org>
+CC: Christoph Hellwig <hch@infradead.org>, <linux-kernel@vger.kernel.org>,
+	<patches@lists.linux.dev>
+References: <20261019205031.16977-1-tony.luck@intel.com>
+ <20261019205031.16977-5-tony.luck@intel.com>
+Content-Language: en-US
+From: Reinette Chatre <reinette.chatre@intel.com>
+In-Reply-To: <20261019205031.16977-5-tony.luck@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MW4PR04CA0283.namprd04.prod.outlook.com
+ (2603:10b6:303:89::18) To SJ2PR11MB8370.namprd11.prod.outlook.com
+ (2603:10b6:a03:540::20)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,287 +140,153 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ2PR11MB8370:EE_|SJ0PR11MB5920:EE_
+X-MS-Office365-Filtering-Correlation-Id: a2b17b41-60a2-4cf0-607d-08df57aa4f70
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|11063799006|56012099006|4143699003|5023799004|3023799007|921020|18002099003|22082099003|10067099003|261022075727099003|261026121527099003|261021123027099003|261022105027099003|261026140227099003|261009223027099003|261028144727099003|261102123227099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info: QUolO7ERJEZB8uj5phWuqWYRAbCG+kmK5G0MGRwloAj5WgI8JpsnJrxV7E0rHIS4wK83HvLxSuRwZm6NPwqQWuG21d/J/CrXWM8dsj9vMlT1iDMwG3fSyBcxZeHprWUyiiPCcdDaVHbwRuzw6ZiBpep/fVtFE+kaeLTjWZf/uisdMW1WIBSp7yxoIIT7hZUdx6iiwEvNJaaZaSGzfy8V26rkbFZNm+vf4w8rl/LIVs0uwNYhvuFdPUntmJ+ati4guVcM1mcSlQlG0ce3iXyMWDWh3CcJD1h7MZARtqAtEndKkXcGKLzDoJOQI85LRs5Mcg+K5XOaWsL1LheON+TBIemkgnTFQSAwFmzc1mJ1ZN3tS/1qqtHFWdU0h4Ax5tGSr4cxEaS5zTNGZUTdStS6A3ETye8TqegzWVatwvHqaQLrGFqiFYZv7q9DbZXjBWtIsGTqiwB+kutZt6GHIbh/RXIY/LHuLaw5NeZvtaQYP3itVqkqpVHs7Y9oQvhqhYHhDSytcqq1gNZf3x+VwGk1LMLx0n67MMjKx8vL3svSbegoEZkfo9MrF51x3uKtRC3FW266G+aZFY+fuTa74VGzZsHsuA1NRklUWOa+jLON/MgANHuJ1GcVEjv/wRAzXdtxD83+UB3SLKvMxml/EQLrTcVPBZIVTMZ/k4taKKMLxT246xHaPtqbov8mlS9+jdbjbSBYeUcxS2m8oITXkaT4LQ==
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB8370.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(11063799006)(56012099006)(4143699003)(5023799004)(3023799007)(921020)(18002099003)(22082099003)(10067099003)(261022075727099003)(261026121527099003)(261021123027099003)(261022105027099003)(261026140227099003)(261009223027099003)(261028144727099003)(261102123227099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?V043ZjNYcEp4dS9GOUs1a1BENGI5dGxPTTN1eCtxbXkyVlp0cDBucXFiYVNx?=
+ =?utf-8?B?VkNzSzcvWFJEbjBWS1NJYjB6K0UxMklSVDM5YS9YR1IxMmpLYiswVXRIZCti?=
+ =?utf-8?B?VlhRQ0pjY3dyZmJ2a2pwUHdERXl1U3owLzVTS3FYa2tFZU1wYjN4OFFJNSsv?=
+ =?utf-8?B?bGN6djRpdHhwY2dYWlk2S3NORWNoT1RuUVNqNkgrUk9GbU5VOU9pVXpRQW9j?=
+ =?utf-8?B?c1RtNTBSMTQ1d3czL0pPaTdhWFlocERTNDNtcVZLV1ZDK2VvSWFkdEYrMkJI?=
+ =?utf-8?B?TjV4M3FMbkZlMHo3QlBmM1RTRVB5b3JjWWJ3NlpPYU5tRk4wRnVONk9ldG1m?=
+ =?utf-8?B?UWFaZ2xoVm5ZN3lwN1R4bGZTNEtieUpDRi92Z3pHeCtFbEZSZ2s4SGxVa2FX?=
+ =?utf-8?B?a0ZlT1JlYnJlamxmZ3ZNYlY1UzU4UHRUZ3JtT1ROdmpvdVhBL2Y2dGQxMWRX?=
+ =?utf-8?B?SFVSak55ekVHVDNLSmFYdDZtOWdEMWo4ZmJsakVQWmxXY3hXMWU0bVBWUVRO?=
+ =?utf-8?B?Mkp1T1NNVmRlYmxsMXc3dlZ5OEhWcTRHMVdxWkh5ZG5uWW5uOXJXQW5YSTRW?=
+ =?utf-8?B?d0ZrOGNTR3BWU3hMWnJJd1pSMkpHVnVIY0xHd0R4YmlhY00rOEtXZ3lkaXFD?=
+ =?utf-8?B?OGFiVUZBbUVHbDdkcWRUdUl6TmR5RXEwUjhGOVZWemYxbW4rMVNSVTJscWk5?=
+ =?utf-8?B?Y0tmM2VXQmFzcUZDUmpUTWRIUWhWTWtXVUorZFcvcTllRzM5TC9KRWlEaU10?=
+ =?utf-8?B?ZUNiWFZJM3U3TWJPNUFEa0hVV0V5SDFOTkEvQzlsdGRXcVI2R0hEOFMwUm0z?=
+ =?utf-8?B?RGdVcldtTW9QanJBRFYySklVTDM5bDlYYlpQbjBCMlBVMWF5QzJtdmlMVXpm?=
+ =?utf-8?B?SlFHUjhSQjlKSTFpdzlvSGh5elB5WHM3dnRDRVVnZDVxQjVEU1h5bFJNSGNs?=
+ =?utf-8?B?L1hLZzNZZStrV0ROcWJpNUxydkdJWG1JZWpvaHdGcmFyZE02QzA4UWhVaVNp?=
+ =?utf-8?B?QkJOY1VldkhpY1dreHpoR1d2ejY2WUxBUE5OY0NUNnl2MitBM0RSNmF0OWJP?=
+ =?utf-8?B?a2VHYUhZNWlVdDlFWm9mYlBXRG1FTytLU2MvRTNmT3dac0VqVWViZTZwR3Fj?=
+ =?utf-8?B?cEhESDdoMkxNZzRrVWgzMFI3MkoybzhBejdzMUVBZHpldFhUck8zRjZMNWtT?=
+ =?utf-8?B?OUJCdXBXTThSeU4rSWZSRmNKYkQwZDhqZzB1YVVrSXJQWGhpR3FTL0F5ZmIw?=
+ =?utf-8?B?YndIYk9oaHo2SGovaVR4WDludGI3Q3JYKzArUTdGbTdCMWplaTgxMCtLbHhM?=
+ =?utf-8?B?ZDhUZWdxWUZLUTNtM1UwOHNLdmMwWHYwWjhsZWhFdWdUeTU1NHdVYTliUGFW?=
+ =?utf-8?B?ZGR2NExxSXlsbGNCVmNNaFVHektvdERGZ2hNNEVZTUZBTFNwWXlkOERpeEll?=
+ =?utf-8?B?QUdJU1RWQWt6VG5raDl6L0VUOVdPbnpMYUxqQTVKc1hlSHQyaHFUMWt4MXBx?=
+ =?utf-8?B?NHZvNHZsLzRkQUNSYVhBSWdHMnB4UlhuUFR6YTdBZ3N5UWY2b1NSbThQalZa?=
+ =?utf-8?B?NE5QSlR2YUlCUUIyem1la2k1TnlUZ3pqMllUZkZXWUM4eW16cmF6Q2VpT3N5?=
+ =?utf-8?B?RytTSW1HQWdtRVh1OXZQQy9mTUhxYU84TnRXYWZPdE1Ha0lUdUNQZmhNd3d0?=
+ =?utf-8?B?SXRwZ0lEV0xpVTJiYmlmaWlmMEVIclRKNVMwYTIzZjVWMjA0Vm11bGZPMmhm?=
+ =?utf-8?B?Nkh5aThiL0o4dFkxOCtMdVRwMHY1SkdOOE90d1lLQ3dmdm5yWS9YZUlwVDM5?=
+ =?utf-8?B?dGhGbTgySzJvYU40bDJ5WTFiYktJZU5Zb2dIYy9LMU1kQWhuK2cxTmg3akZm?=
+ =?utf-8?B?YXF4ZGsya0gvSEMyZk14M05menZtUTl2K1FRZVlxWnlMY2pQZEdnY3dLUk5J?=
+ =?utf-8?B?MWVkWjcyMFF1MjZyMndMU1E0Tmg5ejVQeU8wdXVVQXRVd3ZJbmlldGdReWg2?=
+ =?utf-8?B?SmlUeGRpTDNIMHJrU2FsN1Eza2JGWkRNR2tqQnh6dEI0T1ZjeEtIUE5lRzNp?=
+ =?utf-8?B?eHRoMVVycnRHOGlyOGxFVkpta2xBbDBpWFNWK3cxU3AwdVNjZWRYUGhpRFg2?=
+ =?utf-8?B?R0lwcVJDZnhQeVJtRGlBSXZWaURsNEZINTdKdFZISG5FVWpYWERaVHVCQmp4?=
+ =?utf-8?B?eXExK1hWTWl6Vm5HKzJRZUN2clM5d1R2UjRpNTd5MjdCaDY5RXN5RUVtcGhu?=
+ =?utf-8?B?MnlXUElOR3JzKzNiL2FST1oxaXlleHJLVHNLTm9Vb2tLRDFNY0JMcFNaa3BB?=
+ =?utf-8?B?YjVjSDA4K1M2TzI2VWNFZjcxNDZRZkdPZmh0OUlGcnRPNWh6RG5sVzdqYzIz?=
+ =?utf-8?Q?mcTUmK3HpqPUzybs=3D?=
+X-Exchange-RoutingPolicyChecked: nVbuLvR9ERTIuP8uAj/dyKEg91p1oZc9xeVJr3MnTqfT2wwb8r69VH9HuZrWLJ7be64PqgifOt0u+ZX08NwBy6A7rAng2Cw4k97Tf0tbLqhrpuw8AjD5EKrPKg6owCCnIZFixnw4Cslath4XyNdiL/dL7FinPnP5E6bUw/fclUGe717cdayNezxlV+l3llKpGO034FmG7ktlqjWjLtR13bMCS2UB4MGT68F/p3TuCEkY93+QAxbAQuN1WaeVfKgxctJgY+xxFG10buKq0r/tAL/ibdhxUaijDp59+8PyzW+p4bf1qnrqoNO0v6Z0G++lTJ/ubSXZuZS3exuDK/BWyA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: a2b17b41-60a2-4cf0-607d-08df57aa4f70
+X-MS-Exchange-CrossTenant-AuthSource: SJ2PR11MB8370.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 17:15:10.0195
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 8QhpVhLBthR4+GF30Mqu6Zs1g6NaYc5M2r0Qrz0JUcyLtwVP/KcCnV/wSThE9Y1C5+egCuUlG1kHaEMA0AVc7np22XVyhsL9X4QpeFWAtNE=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR11MB5920
+X-OriginatorOrg: intel.com
 
-Hi Vladyslav,
+Hi Tony,
 
-Thanks for working on this.
+nit: Same comment as v12. To avoid narrating code the subject can be:
+	x86/resctrl: Apply MBM quirk during feature enumeration
 
-On Fri, 2026-12-11 at 15:15 +0100, Vladyslav Karpenko wrote:
-> Currently lwmi_om_hwmon_add() hides every fan channel that lacks
-> min_rpm/max_rpm from LENOVO_FAN_TEST_DATA unless expose_all_fans=3D1 is
-> passed. This hides dummy fans on devices that provide Fan Test Data
-> and broken fan entries on devices where GetFeatureValue() fails, but it
-> also hides working read-only fan RPM telemetry on laptops without
-> usable Fan Test Data.
->=20
-> For example, on Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW),
-> LENOVO_CAPABILITY_DATA_00 advertises fan RPM attributes 0x04030001 and
-> 0x04030002 with capability 0x07 (VALID|GET|SET), and GetFeatureValue()
-> returns live RPM values (EC0.FA1S * 100 and EC0.FA2S * 100). However,
-> capdata00 does not advertise Fan Test (0x04050000), the
-> LENOVO_FAN_TEST_DATA GUID is absent, and SetFeatureValue() for those
-> attributes is a no-op returning 0. As a result, fan monitoring is
-> hidden by default and the driver logs:
->=20
->   fan reporting/tuning is unsupported on this device
->=20
-> Track whether a non-empty Fan Test Data list was delivered.=C2=A0
->=20
+On 10/19/26 1:50 PM, Tony Luck wrote:
 
-You are talking about emptiness here but your code checks against
-NULLability. Please rephrase the commit message.
+...
 
-> When it is
-> present, keep hiding channels absent from it so dummy fans remain
-> hidden. When no usable Fan Test Data list is available and
-> expose_all_fans is not set, probe readable channels via
-> GetFeatureValue():
-> - Also treat U32_MAX (0xFFFFFFFF) in lwmi_om_fan_get_set() as -EIO,
->   since some Lenovo firmware signals unavailable fan RPM with all-ones.
-> - If the probe fails, hide the channel as before.
-> - If the probe succeeds, clear LWMI_SUPP_SET and expose the channel
->   read-only (fanX_input and fanX_div only). Clearing LWMI_SUPP_SET
->   preserves the existing module parameter contract so that
->   relax_fan_constraint=3D1 alone cannot expose an unverified or stubbed
->   fanX_target without expose_all_fans=3D1.
->=20
-> Note that the GetFeatureValue() probe only filters WMI/ACPI evaluation
-> errors and U32_MAX sentinel responses; it cannot distinguish a firmware
-> returning 0 as a stub from a legitimately stopped fan, so this relies
-> on capdata00 GET capability when Fan Test Data is unavailable.
->=20
-> Signed-off-by: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
-> ---
-> Notes:
-> - Independent of the zero-valued firmware_attributes patch (both apply in
->   either order on pdx86/review-ilpo-next f5982feac39a; this patch also
->   applies cleanly to for-next).
-> - Live-tested on Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW, capdata00 has
->   0x04030001/0x04030002 =3D 0x07, no 0x04050000, no FAN_TEST_DATA GUID) w=
-ith
->   an equivalent v7.3.6 backport across all parameter combinations:
->     * default: RO fan{1,2}_{div,input} (live 1900->2900 RPM), no warnings
->     * relax_fan_constraint=3D1: RO only, no fanX_target (only the expecte=
-d
->       unconditional "fan RPM constraint relaxed" warning)
->     * expose_all_fans=3D1: RO + "fan tuning disabled due to missing RPM
->       constraint" warning
->     * expose_all_fans=3D1 relax_fan_constraint=3D1: fan{1,2}_target (0644=
-)
->       exposed (note: SetFeatureValue is a no-op returning 0 on this BIOS)
->     * sysfs unbind/bind cycle of DC2A8805-...-25: clean re-registration
->   Compile-tested with W=3D1 on review-ilpo-next.
-> - Question for Rong Zhang / Derek J. Clark: are there known models withou=
-t
->   LENOVO_FAN_TEST_DATA whose capdata00 advertises dummy fan channels that
->   return 0 on GetFeatureValue()? If so, happy to narrow this fallback
->   (e.g. DMI allowlist) instead.
+> @@ -421,6 +423,20 @@ static __init int snc_get_config(void)
+>  	return ret;
+>  }
+>  
+> +static void __init intel_rdt_mbm_apply_quirk(u32 num_rmid)
 
-I haven't seen such devices.
+nit:
+Per Documentation/process/coding-style.rst the storage class attribute
+should be before the return type. I acknowledge that resctrl is not
+consistent in this regard, as is clear in rdt_get_l3_mon_config() that can
+be seen in this hunk. This is something I would prefer to not proliferate
+though so preference here is for it to match snc_get_config() (also visible in
+this hunk) that precedes it (and Documentation/process/coding-style.rst).
 
->  .../wmi/devices/lenovo-wmi-other.rst          |  5 ++
->=20
->  drivers/platform/x86/lenovo/wmi-other.c       | 69 ++++++++++++++++---
->  2 files changed, 65 insertions(+), 9 deletions(-)
->=20
-> diff --git a/Documentation/wmi/devices/lenovo-wmi-other.rst b/Documentati=
-on/wmi/devices/lenovo-wmi-other.rst
-> index 011054d64..d39bfae3d 100644
-> --- a/Documentation/wmi/devices/lenovo-wmi-other.rst
-> +++ b/Documentation/wmi/devices/lenovo-wmi-other.rst
-> @@ -46,6 +46,11 @@ The following HWMON attributes are implemented:
->   - fanX_input: current RPM
->   - fanX_target: target RPM (tunable, 0=3Dauto)
-> =20
-> +When LENOVO_FAN_TEST_DATA is unavailable or provides no usable data,
-> +readable fan channels are exposed read-only (fanX_div and fanX_input)
-> +by default; fanX_target remains hidden unless both expose_all_fans and
-> +relax_fan_constraint are set.
-> +
->  Due to the internal RPM divisor, the current/target RPMs are rounded dow=
-n to
->  its nearest multiple. The divisor itself is not necessary to be a power =
-of two.
-> =20
-> diff --git a/drivers/platform/x86/lenovo/wmi-other.c b/drivers/platform/x=
-86/lenovo/wmi-other.c
-> index 60c8a03f6..32562d70a 100644
-> --- a/drivers/platform/x86/lenovo/wmi-other.c
-> +++ b/drivers/platform/x86/lenovo/wmi-other.c
-> @@ -202,6 +202,7 @@ struct lwmi_om_priv {
->  =09struct {
->  =09=09bool capdata00_collected : 1;
->  =09=09bool capdata_fan_collected : 1;
-> +=09=09bool has_fan_test_data : 1;
->  =09} fan_flags;
-> =20
->  =09enum power_supply_charge_behaviour charge_behaviour;
-> @@ -211,19 +212,25 @@ struct lwmi_om_priv {
->  };
-> =20
->  /*
-> - * Visibility of fan channels:
-> + * Visibility of fan channels (assuming required GET/SET capability bits=
-):
->   *
-> - * +-------------------+---------+------------------+-------------------=
-----+------------+
-> - * |                   | default | +expose_all_fans | +relax_fan_constra=
-int | +both      |
-> - * +-------------------+---------+------------------+-------------------=
-----+------------+
-> - * | canonical         | RW      | RW               | RW+relaxed        =
-    | RW+relaxed |
-> - * +-------------------+---------+------------------+-------------------=
-----+------------+
-> - * | -capdata_fan[idx] | N       | RO               | N                 =
-    | RW+relaxed |
-> - * +-------------------+---------+------------------+-------------------=
-----+------------+
-> + * +-------------------------+---------+------------------+-------------=
-----------+------------+
-> + * |                         | default | +expose_all_fans | +relax_fan_c=
-onstraint | +both      |
-> + * +-------------------------+---------+------------------+-------------=
-----------+------------+
-> + * | canonical               | RW      | RW               | RW+relaxed  =
-          | RW+relaxed |
-> + * +-------------------------+---------+------------------+-------------=
-----------+------------+
-> + * | -capdata_fan (RO probe) | RO      | RO               | RO          =
-          | RW+relaxed |
-
-s/ (RO probe)//
-
-> + * +-------------------------+---------+------------------+-------------=
-----------+------------+
-> + * | -capdata_fan[idx] / err | N       | RO               | N           =
-          | RW+relaxed |
-> + * +-------------------------+---------+------------------+-------------=
-----------+------------+
->   *
->   * Note:
->   * 1. LWMI_ATTR_ID_FAN_RPM[idx].supported is always checked before expos=
-ing a channel.
-> - * 2. -capdata_fan implies -capdata_fan[idx].
-> + * 2. When no usable Fan Test Data list is delivered, readable channels =
-that pass a
-> + *    GetFeatureValue() probe are exposed read-only by default (LWMI_SUP=
-P_SET cleared).
-> + * 3. When a Fan Test Data list is delivered, channels absent from it ar=
-e treated as
-> + *    dummy fans and hidden unless expose_all_fans is set.
-> + * 4. expose_all_fans bypasses the GetFeatureValue() probe.
->   */
->  static bool expose_all_fans;
->  module_param(expose_all_fans, bool, 0444);
-> @@ -279,6 +286,8 @@ static int lwmi_om_fan_get_set(struct lwmi_om_priv *p=
-riv, int channel, u32 *val,
->  =09=09return err;
-> =20
->  =09if (!set) {
-> +=09=09if (retval =3D=3D U32_MAX)
-> +=09=09=09return -EIO;
-
-This needs a dedicated patch beforehand. Please submit a series in the
-next revision.
-
->  =09=09*val =3D retval;
->  =09=09return 0;
->  =09}
-> @@ -488,6 +497,39 @@ static const struct hwmon_chip_info lwmi_om_hwmon_ch=
-ip_info =3D {
->  =09.info =3D lwmi_om_hwmon_info,
->  };
-> =20
-> +/**
-> + * lwmi_om_fan_probe_ro() - Probe a fan channel for read-only reporting
-> + * @priv: Driver private data
-> + * @channel: Fan channel index (0-based)
-> + *
-> + * When no usable Fan Test Data list is available, verify that reading t=
-he
-> + * channel via GetFeatureValue() succeeds before exposing it read-only.
-> + * Note that this filters WMI/ACPI evaluation errors and U32_MAX sentine=
-l
-> + * values, but cannot distinguish a firmware returning 0 as a stub from =
-a
-> + * stopped fan.
-> + *
-> + * Return: true if the channel can be exposed read-only, false otherwise=
-.
-> + */
-> +static bool lwmi_om_fan_probe_ro(struct lwmi_om_priv *priv, int channel)
 > +{
-> +=09u32 rpm;
-> +=09int err;
+> +	unsigned int cf_index;
 > +
-> +=09if (!(priv->fan_info[channel].supported & LWMI_SUPP_GET))
-> +=09=09return false;
+> +	cf_index = num_rmid / 8 - 1;
+> +	if (cf_index >= ARRAY_SIZE(mbm_cf_table)) {
+> +		pr_info("No MBM correction factor available\n");
+> +		return;
+> +	}
 > +
-> +=09err =3D lwmi_om_fan_get_set(priv, channel, &rpm, false);
-> +=09if (err) {
-> +=09=09dev_dbg(&priv->wdev->dev, "fan%d read probe failed (%d)\n",
-
-"fan%d read probe failed: %d\n"
-
-With these fixed:
-
-Reviewed-by: Rong Zhang <i@rong.moe>
-
-Thanks,
-Rong
-
-> +=09=09=09LWMI_FAN_ID(channel), err);
-> +=09=09return false;
-> +=09}
-> +
-> +=09dev_dbg(&priv->wdev->dev, "fan%d read probe succeeded (%u RPM), expos=
-ing read-only\n",
-> +=09=09LWMI_FAN_ID(channel), rpm);
-> +=09return true;
+> +	mbm_cf_rmidthreshold = mbm_cf_table[cf_index].rmidthreshold;
+> +	mbm_cf = mbm_cf_table[cf_index].cf;
 > +}
 > +
->  /**
->   * lwmi_om_hwmon_add() - Register HWMON device if all info is collected
->   * @priv: Driver private data
-> @@ -521,6 +563,12 @@ static void lwmi_om_hwmon_add(struct lwmi_om_priv *p=
-riv)
-> =20
->  =09=09if (!expose_all_fans &&
->  =09=09    (priv->fan_info[i].min_rpm < 0 || priv->fan_info[i].max_rpm < =
-0)) {
-> +=09=09=09if (!priv->fan_flags.has_fan_test_data &&
-> +=09=09=09    lwmi_om_fan_probe_ro(priv, i)) {
-> +=09=09=09=09priv->fan_info[i].supported &=3D ~LWMI_SUPP_SET;
-> +=09=09=09=09continue;
-> +=09=09=09}
+>  int __init rdt_get_l3_mon_config(struct rdt_resource *r)
+>  {
+>  	struct rdt_hw_resource *hw_res = resctrl_to_arch_res(r);
+> @@ -500,25 +516,19 @@ int __init rdt_get_l3_mon_config(struct rdt_resource *r)
+>  		hw_res->mbm_cntr_assign_enabled = true;
+>  	}
+>  
+> +	/*
+> +	 * This quirk only applies to Intel Skylake and Broadwell
+> +	 * CPUs. These don't support Sub-NUMA Cluster. Pass the
+
+Skylake *does* support SNC, no? resctrl does not consider it as part of
+the SNC detection because it does not support the model specific
+MSR_RMID_SNC_CONFIG, not because it does not support SNC?
+
+Perhaps 
+	"These don't support Sub-NUMA Cluster." 
+should instead be
+	"These do not support MSR_RMID_SNC_CONFIG." ?
+
+> +	 * raw number of RMIDs enumerated by CPUID(0xF,0x1).ECX.
+> +	 */
+> +	if (intel_rdt_mbm_need_quirk)
+> +		intel_rdt_mbm_apply_quirk(num_rmid);
 > +
->  =09=09=09dev_dbg(&priv->wdev->dev, "missing RPM constraint for fan%d, hi=
-ding\n",
->  =09=09=09=09LWMI_FAN_ID(i));
->  =09=09=09priv->fan_info[i].supported =3D 0;
-> @@ -592,6 +640,7 @@ static void lwmi_om_fan_info_init(struct lwmi_om_priv=
- *priv)
-> =20
->  =09priv->fan_flags.capdata00_collected =3D false;
->  =09priv->fan_flags.capdata_fan_collected =3D false;
-> +=09priv->fan_flags.has_fan_test_data =3D false;
+>  	r->mon_capable = true;
+>  
+>  	return 0;
 >  }
-> =20
->  /**
-> @@ -630,6 +679,8 @@ static void lwmi_om_fan_info_collect_cd_fan(struct de=
-vice *dev, struct cd_list *
->  =09if (!cd_fan_list)
->  =09=09goto out;
-> =20
-> +=09priv->fan_flags.has_fan_test_data =3D true;
-> +
->  =09for (i =3D 0; i < LWMI_FAN_NR; i++) {
->  =09=09err =3D lwmi_cd_fan_get_data(cd_fan_list, LWMI_FAN_ID(i), &capdata=
-_fan);
->  =09=09if (err)
->=20
-> base-commit: f5982feac39a9181dfacf83bd3ee93b6ec79c14c
+>  
+> -void __init intel_rdt_mbm_apply_quirk(void)
+> -{
+> -	int cf_index;
+> -
+> -	cf_index = (boot_cpu_data.x86_cache_max_rmid + 1) / 8 - 1;
+> -	if (cf_index >= ARRAY_SIZE(mbm_cf_table)) {
+> -		pr_info("No MBM correction factor available\n");
+> -		return;
+> -	}
+> -
+> -	mbm_cf_rmidthreshold = mbm_cf_table[cf_index].rmidthreshold;
+> -	mbm_cf = mbm_cf_table[cf_index].cf;
+> -}
+> -
+>  static void resctrl_abmc_set_one_amd(void *arg)
+>  {
+>  	bool *enable = arg;
+
+| Reviewed-by: Reinette Chatre <reinette.chatre@intel.com>
+
+Reinette
+
