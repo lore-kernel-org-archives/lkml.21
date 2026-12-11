@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796951122;
-	b=AbHdjCuN1bq+fNdxjlPFRJ86GadVILRjD4VzYc2bBcUQhO/ohaMByk7cIP8a/5nFfbsM
-	 KAU/lf0ZKJ2Q2cRaqRhtT6W3jD7ecdiHKMZr3yBwDiYwG/eJ5h+FrQPyYjDrE7sixGU/W
-	 1Rf778c2wwRqK5qvw+0ZMgB9L8aFfwp/Wk7R4xNj0KGw97fqu8+ZPxuTlFWaVvLBDF48L
-	 mxl839fZpkQ34KV1mUbeL82KrPT8ryBFimG2HTWLK96E/TDZJjcDm3NrTv2sNkjOYheQ/
-	 Mt6dwnd8+xwl9vX1mUFDz7AU0q511NsgSFXtsI8EYBaOFoNuM471faiTUUAgDCL6wuA==
+	t=1796951119;
+	b=jlktcPnihqE5uovuCA4uZE/wrfaUGdM35vjDcD/Z11mZj3h5pqdWk1dgXpwuJmPC4b51
+	 CTIp0fsM2sjm45fF/y/B4F86lkaeGfLWJGNtkO1LLEvVXPnBaVBdlPKWrDGFOf1UQNprM
+	 h9NjMF6a8bY4G8ctpjAIFgmggCuOJ9r8m5YEfOqB87rmelXSBZGt3IcMDOOswjzrq51eb
+	 X2vE+CwrGxQ6TK9hfe3KfJ/iXh7LOkhb1rq8dfkBPZAwJ0tq4vSoWQJzH/uWVXmWnCI5r
+	 nXy3cHYzsVr86xNEiLV1HIGV5gjO639HD7FeEDiVzQO3Yy67GjPbBCw8fI1W6pz6p2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796951122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796951119;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=D+z526xZk8WkcERjOQU4RjC1FpKKv6pItXlae20clOM=;
-	b=wKIIbIOyQw0fC+CXrW2kMUiiA/lCG/CxltUBHJSt40dioJtlidNNn7X4go+TOvINjFim
-	 h8MF+1lWAbF8YMhpg3B0yhnIEvuIuoQc47k7nFgPwmfXWrh3DaP74nKJlvSLEI5VBiZCD
-	 5I64vAarPJBu4c386VxXRi71sPUS+Eb/zSBZ8WKAOrLa3ZBWLcxhQzbqmf4FMB2AsIQXK
-	 3JFUdeF+xJtMTgf6KysocgiM1OgNzPIyoNhC3DZ48NsEHIfVWUwXbCnKSccDAs2qjXnUB
-	 rwyqFlVprPPaiEKW5e1UxElw6pDITLg3A73qfzb/7seecGdTfGZQT6DRheYXGxkqJeQ==
+	bh=1/c++dTDoVM/upvX6DXYJu3VxDkZDSvHiXPKEG+1ikg=;
+	b=x0u9CaohJaQVvrKiuYW8/e2Cv3tyngBO0w3hF5RZJXgGHUQTKDrlKRS+9Z/xN6mknfpb
+	 IbAZL1AVp8ewlrfcXfFbiiHGg7Qi1A/JhUWoHF81tP2+eZEtA5odSTQ8Q69pcvGuWy7FX
+	 l2Z34pNWRz/xm6aD9TXgNwunzbFdr5j/sBs1D2axeB5bkosWITigXhSns9dRsl9B4dGV+
+	 0q8uA4iYyDwaUVF6oUEFC7MdNXiYXyo90yU95UuEMUQ1yaNLDbM0YshGXSd/TsQLP7O4i
+	 PUfWLlBiM2hiCzQZUOWfpoRv/1g3TVCsFviSK/RfH86D1kHppRg4MWg1WqMwxPHEgbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EHFWwJ47;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oh8V6gCs;
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85DF760A261E
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:05:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85DF760A261E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D927E606A698
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:05:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D927E606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EHFWwJ47
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f402a5e13bso2311655ad.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:05:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oh8V6gCs
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce16016c6faso281398a12.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:05:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796951122; x=1797555922; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796951118; x=1797555918; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=D+z526xZk8WkcERjOQU4RjC1FpKKv6pItXlae20clOM=;
-        b=EHFWwJ47HTy6FpWHGQQMmVRlu6v4U0xrzwtDZp3wYokHPsQOt3RetSJs5fJWkn+08s
-         FE6WsJAAp+reWE5m7dKwJt8A0MwhgB8d2Ua1cWbzbARjCKkY04m5ChVUARSxh0dskK18
-         Hl59n5s1bEsFkDIUQSzHuojJkUPa1hlrbqq5qJ+yX5R7murw7RmAx6go+9ic3968s3co
-         SG+dxCr1u05T69xvb33ahhzNrKLW6+Duk03qyp5oW0sV5T+mUK7kqUHp0WbnmAiHvLFH
-         us2wZ4Nl4un2LMOSHLiLxfl2pmK099CiMUx/hwfHu+Vnl3OP5wR3ETmmGhQvVvlHPnsA
-         T3VQ==
+        bh=1/c++dTDoVM/upvX6DXYJu3VxDkZDSvHiXPKEG+1ikg=;
+        b=oh8V6gCsYsQBXfWI3azLNo/C5OjsFzYLwlgcggmJ3CBaAt+jtY7pshGlYHhAExRcZW
+         U5jrKDDV3yeT9evv+Hc2JpS4oHKzE5jbfGbW7+jxkfZQYGgXUBX8oCosXpphANALj0zg
+         UWlG+Pp4kkMEJscpm/lUhiYoC1SyaaIVNPg3Z489Yu4nhid8bRWC8gCLzs+a8QLUhqYl
+         iwiL7+jNGE9t4UtYeeDSzHrj3hCYA0kSbRLh97JZOx5RBXV3K5aS6vMFJdcMiQafhY+E
+         GgcZ1hnO2rQUWquWCdDZb3mw19XZT5HRWx+42F+ipJXG2OjpeZGDyAO0MzSg7kDT0Kel
+         w3FA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796951122; x=1797555922;
+        d=1e100.net; s=20260707; t=1796951118; x=1797555918;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=D+z526xZk8WkcERjOQU4RjC1FpKKv6pItXlae20clOM=;
-        b=2lR/QGoSVhTBSFsT6WFUK//Ffi80Ac3lAbpAiVgWPuEuK2MRAXXyiDkcZH3pXWfLtH
-         mO922sy2mER0nvsWS/5WDtxwhEdSpEPgBBY9P2lQDiCjcyHljrZxE3bjnTL68pfzZwU2
-         QWc+pCS5pZXqzHN2rUabh6fwjLk4/r1V1EBHhYKrH7+huKIrCWkeVDA5r5Oa04Fx2tVo
-         G0atL9UyONItgC/KKYdTjjj++l4BaVzxB1+/swBt6+kypy+3boartURm8muclyQRzDxb
-         0B0l8hpk/TFkw8irfTNxgN6IKIMU5AOBe4mW3kku6myClDVfIKIy4UHDuim+vTp/tyft
-         4Gsw==
-X-Forwarded-Encrypted: i=1; AL+hErHZlJjBlkkSr78U8BFu9kNTcbnep1Ucm7aOYP1pSa7X0rlhse4oZnwbtS3dpFi9Oecf+yFVZh6oxnFxLxM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEB/NyF8hgterPf+jUGy6mSf9MdVXMSRbXWL7nG9+UxRSJDbzYz
-	NyA4ntKUvioCxpaP4fPwMhCwC8JyTnt7NSVcbowWfkOK/wsY33EUtzE3//6tQuKw
-X-Gm-Gg: AZFdTZdhK7UnP2hFh5Kl6fD8j5GsNh/rWX7OvcGo1YrRTZRBr4Eo+D7UBvV4Vkdj+Yt
-	/DCJRv+mKNNRpd44WzVbyv6vUQ7wgrIEQXKn8a3acauVO/GXIAHr6KW2g+yuY/NHgdOyrDBEeMQ
-	UEXP6ZxZvGsBKM+cnoGk0YGwbHuDk/aEBOFUZbCxofuzVwSnUwu3IQluJgzFkGOubQKqozaxMaq
-	CDd2Z8GMbeNwMtln9wLpcIKFoumBsiLkpU+1O1HCUM3Ie6M4GVElfvavNDjt+eZhLtzgErFywdE
-	HdqtU0MXUOAYSjtFF0RTbIo8BC6VxK4ZKkYiNDlIofrTMuLVXR3OlkJlSZu8bqJT+UQ9du6NVUi
-	Lba4TCBCpO2b3/d+sGt5QhpkubQ+ByV2tFVi2jy16V336nnq8U20rrQAXy/IF+WAa38HyWW5DbH
-	L+gjzTD9XbfIQpEgo3539ThFm/H5eUSTviOHK9JcPC2qyWvz6+zquRq0RHF68U62VwlZ2ykGQdk
-	aKYHuCUQP6dKOAa90v94qgEIoruAR7QuUJ3y4eHJH4PRihKA9IYHu+ZSWQfR2IRLQU16hp1gqei
-	FaT/qHAVCxGMRKVanSp9mtym3pe7/r7JC8uGw7Vu4DAAo47hfoaGsFj+pqPeF9WE/DAqC2MbkIy
-	aKZiAt9V9O40Nfhu1HweM9/iT7YwjBEe8TFyXObUPojl96PSY+OvsCgmbbJcACgjFdmWeoNJiA1
-	4scnon6fMut+jDsyc09Xgf/8m0Dl7IBmRDFI5VDA==
-X-Received: by 2002:a17:90b:4a03:b0:3b4:9a2:9a2f with SMTP id 98e67ed59e1d1-3b8ba6d7c40mr811618a91.14.1796951121959;
-        Thu, 10 Dec 2026 17:05:21 -0800 (PST)
+        bh=1/c++dTDoVM/upvX6DXYJu3VxDkZDSvHiXPKEG+1ikg=;
+        b=2yKSWF5YKZeOuFOhvxjlKR2zHVLq0tA+4V6B9vu0zyybrdcS/3NC00grZslSTLN8rp
+         IMYNpgJOOtbl3oOZfrnvrJZoWL6HxRJFY+/Q9QxyWXkhwDLcuZNT+AEMQK2PpAG8MpUZ
+         pYi/MUFLGY0eWjkc6Q2cBS1zKkNk4/2rG4TCv/PeFTBasV11EX7/db73jwfvcNTKBLIO
+         l1U3zGanTinrcXj6D12R+1PFZEtTBfySP9Valkh3OXkRsrR+h2FmtAZ/OHwKiyMNpd+C
+         +NxcA0ab/rZs755APY4Fx8LgB3Au+cN1yG3ZLghyi+7xT2t8vL738+ZQNHQ45bfCLWxE
+         dpeQ==
+X-Forwarded-Encrypted: i=1; AL+hErGcAJtD2djiq4VQaqjVsN4hIV3ehYu1zJRvfSw7BxXWZFpI+a+UPw7ukUtBYJKSk7JG4VyY15ygJ9A6nS4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+dMPwZuN4QPIbZpwPvMdsTJLhdVlgM4hG1AkcdKLmWSgPyyuPk
+	xgSsF4j0qdiYHaJ61/Hqifz+O+ZKzx8kHvn8RcfK2y3BGufsoP5JzWg3
+X-Gm-Gg: AZFdTZdPljRzQwSvtj6cLbH6pS/LMS1bs94wshl4pmECBMNHBEttjPpUKAyTwsYqaAq
+	IHmEIDc273m6gIUKLo+YfXM8g4irVV3AnYPGZrReegeUEa1thFOfJRnwCqmYZ9UfrcFER4KWxy8
+	dIkfzErfXx0EhOAR+N1FpqTDmRUU+wWiGJzyX5Bx15wvh84hD6eqgTswwcs6RijCkIlxgCPhTBt
+	AVQm52UirGU62OPR42AbCW3eAlcN4ZOHSIm+uTJK/MXYP+U15gNQZ3cAvk/k3pRTKX8/fSGStvr
+	dV0ZV70JCkznCg5KdibSKrho/fQrQMG8B02+zktQNCmgaCaQ7CyFO7YF9WdCHaIZto1P3k4vcjf
+	T5pp4rSFkrsQKXMZfVQM7IijwMNC1aJsZKLijw1vTW87WmMaAcfpU0Jp1sknxINBHKm0DLhw7EN
+	mmQGfMUWxOYDx4lJTPDZa9Uwlr7w9Lal+TV+wCBx0xWhfCDhcyva2RUrjfKncnlw7nx+UbSIqKE
+	YrWPzDQ/aibS4/dDye83hQdMaQj0ZM2D5gFVpRsZMeX/gyqdljKGtCTOBvC390J0GLHN+WHn/xe
+	VVLTVK4abV6089gKUFCVmOLl6uBJ43CnXDVxcj5pO16yprQzgHiPvS5yxwm8aKtAZ377w1Er9md
+	CtTaHD9G/qW2vTNViZ1TwW+DwXGOgtvpvNJxN/wFb3RFRbL8TkxhQhd4meI9n1Mn2d3vu08oU0q
+	+zAT7qHvE6zR2qvAbxJImyjSueY1J/Rl0rKGkvRQ==
+X-Received: by 2002:a05:6a20:c905:b0:400:a999:d213 with SMTP id adf61e73a8af0-41f3138646emr1093919637.23.1796951118005;
+        Thu, 10 Dec 2026 17:05:18 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195ca9578sm331872a12.23.2026.12.10.17.05.20
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195ca9578sm331872a12.23.2026.12.10.17.05.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 17:05:21 -0800 (PST)
+        Thu, 10 Dec 2026 17:05:17 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>,
 	Lorenzo Bianconi <lorenzo@kernel.org>,
@@ -94,9 +94,9 @@ Cc: Shayne Chen <shayne.chen@mediatek.com>,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org
-Subject: [PATCH mt76-fixes v2 8/8] wifi: mt76: mt76x2u: release the ROM patch semaphore on every exit
-Date: Thu, 10 Dec 2026 17:05:05 -0800
-Message-ID: <20261211010505.625785-9-rosenp@gmail.com>
+Subject: [PATCH mt76-fixes v2 5/8] wifi: mt76: mt76x2u: don't wait for TX pages when draining RX in mac_stop
+Date: Thu, 10 Dec 2026 17:05:02 -0800
+Message-ID: <20261211010505.625785-6-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261211010505.625785-1-rosenp@gmail.com>
 References: <20261211010505.625785-1-rosenp@gmail.com>
@@ -111,62 +111,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On parts other than the MT7612U, mt76x2u_mcu_load_rom_patch() takes
-hardware semaphore 3 before checking whether the ROM patch is already
-applied. When it is, the function returns without releasing the
-semaphore, and so it does when the firmware request fails. The
-semaphore survives a warm reboot, so on the next probe the poll for it
-times out and the probe fails:
+mt76x2u_mac_stop() disables TX and RX and then waits for the RX page
+counts to clear, reading 0x0430, 0x0a30 and 0x0a34 every 50 ms for up to
+200 rounds. It checks every bit of 0x0a30 and 0x0a34, but the TX page
+counts checked just above live there too (0x0a30 bits 7:0, 0x0a34 bits
+31:24 and 15:8, as in the vendor driver). TX is already disabled at this
+point, so TX pages still queued never drain, and the loop then always
+runs to its limit: 10 seconds with the MAC stopped. A reporter's
+MT7612U read 0x0a30 = 0x37 throughout, and stalled for about 14 seconds
+after every off-channel scan, as the channel calibration that follows a
+scan calls mt76x2u_mac_stop().
 
-  mt76x2u 2-1:1.2: could not get hardware semaphore for ROM PATCH
-  mt76x2u: probe of 2-1:1.2 failed with error -110
+Leave the TX counts out of the RX check. Also poll every 1-2 ms instead
+of every 50 ms: the loop still needs 11 clean reads before it gives up
+waiting, which took at least 550 ms even when nothing was queued, and
+the limit drops to well under a second if a count never clears.
 
-This matches the report: the first boot applies the patch, the first
-reboot finds it applied and leaks the semaphore, and every later boot
-fails until a power cycle.
-
-Leave through the label that releases the semaphore, as the PCIe
-version in mt76x2/pci_mcu.c does.
-
-Only build-tested: on the MT7612U the semaphore is not taken.
+On an MT7612U whose counts clear, mt76x2u_mac_stop() now takes 250-290
+ms instead of 715 ms. That card never left TX pages behind, so the
+masking was not tested against a stuck count.
 
 Fixes: ee676cd5017c ("mt76: add driver code for MT76x2u based devices")
-Link: https://github.com/openwrt/mt76/issues/471
+Link: https://github.com/openwrt/mt76/issues/1144
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- drivers/net/wireless/mediatek/mt76/mt76x2/usb_mcu.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/net/wireless/mediatek/mt76/mt76x2/usb_mac.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mcu.c b/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mcu.c
-index 9102be1803b7..ceb8896a53a2 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mcu.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mcu.c
-@@ -59,8 +59,8 @@ static int mt76x2u_mcu_load_rom_patch(struct mt76x02_dev *dev)
- 	bool rom_protect = !is_mt7612(dev);
- 	struct mt76x02_patch_header *hdr;
- 	u32 val, patch_mask, patch_reg;
--	const struct firmware *fw;
--	int err;
-+	const struct firmware *fw = NULL;
-+	int err = 0;
- 
- 	if (rom_protect &&
- 	    !mt76_poll_msec(dev, MT_MCU_SEMAPHORE_03, 1, 1, 600)) {
-@@ -79,12 +79,12 @@ static int mt76x2u_mcu_load_rom_patch(struct mt76x02_dev *dev)
- 
- 	if (rom_protect && (mt76_rr(dev, patch_reg) & patch_mask)) {
- 		dev_info(dev->mt76.dev, "ROM patch already applied\n");
--		return 0;
-+		goto out;
+diff --git a/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mac.c b/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mac.c
+index d0cb511ac6a2..740af3a1a834 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mac.c
++++ b/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mac.c
+@@ -147,14 +147,16 @@ int mt76x2u_mac_stop(struct mt76x02_dev *dev)
+ 		mt76_clear(dev, MT_BBP(CORE, 4), BIT(0));
  	}
  
- 	err = request_firmware(&fw, MT7662_ROM_PATCH, dev->mt76.dev);
- 	if (err < 0)
--		return err;
-+		goto out;
+-	/* page count on RxQ */
++	/* page count on RxQ, without the TxQ counts checked above: TX is
++	 * disabled by now, so TX pages left in the queue never drain.
++	 */
+ 	for (i = 0; i < 200; i++) {
+ 		if (!(mt76_rr(dev, 0x0430) & 0x00ff0000) &&
+-		    !(mt76_rr(dev, 0x0a30) & 0xffffffff) &&
+-		    !(mt76_rr(dev, 0x0a34) & 0xffffffff) &&
++		    !(mt76_rr(dev, 0x0a30) & 0xffffff00) &&
++		    !(mt76_rr(dev, 0x0a34) & 0x00ff00ff) &&
+ 		    ++count > 10)
+ 			break;
+-		msleep(50);
++		usleep_range(1000, 2000);
+ 	}
  
- 	if (!fw || !fw->data || fw->size <= sizeof(*hdr)) {
- 		dev_err(dev->mt76.dev, "failed to load firmware\n");
+ 	if (!mt76_poll(dev, MT_MAC_STATUS, MT_MAC_STATUS_RX, 0, 2000))
 -- 
 2.56.1
 
