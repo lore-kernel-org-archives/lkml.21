@@ -1,94 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998957;
-	b=lNfJXAlubJv0Ft4DDPdNmNRkVow2b4n3U0+fBmp4hjlrPrebX482EzklUiyVwo+owuUn
-	 0d5Z3X5zH76theOrcLbpS9QBPj1gaGBO/UluruRJJAVQQgyuJd43au3SqA4AFXo7VdvGr
-	 mrMVhXv0LPLweozK4R5cjSrFO/QbWvzosFmawA6uSyBAtKFYgM5CEVNGfaaqkKDtEwoTz
-	 vw0iNrQGl6CJ5N0nsWC173k48yfeiU8oLRG6kxc0L3Ka6j7swNORNEt/O+Wmtx0XzePWQ
-	 uQhqSM3VMJpbq53WkQym/CcRDpoa7NOZe9kt1Q6/8Uer6zapbPdVdJNnlwGe29Pu/+g==
+	t=1796998970;
+	b=ulV750/fBVlcMjHE+liq/JVFZc+b84xHG1WQeUeJyOQynOqmk4CdAPXByphU0L6c95t1
+	 AVy/HCivheJmzlCSTL5ad2AYTXe6uheXY6yJNjdX1bDe2g+yoQZH3EpN9sssM+l7jEBMu
+	 2r0OuniIna1blSJphpFCIZMNpV5hk08HW+hxUUR5DuHZZlQ+YuL2WaKQVekBn9SQyR7nH
+	 8TOIL2+chCXFSyyzWUKsOJATu/cqCJZNn5yCWTQ38aUUoLhUUmrd4LljFd0+QfB41YAeU
+	 DzO7IR+GZGdVq8IcdjxGztkGDB8VJd1+7VcWKcZIHmQvVy9e1n+17FZQrCV2lQlBU8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998957;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=wC4iUfHiWXfPnGRpZpgSptYfBeXUQzpiMc0xlvSh4ws=;
-	b=OFWULx+MuTnvA/UBBsnQC6iJ1vsyvGkYUZRJ/98nnMSEUqGH4CWYdvugtz6KPgwSVpsy
-	 UGTd47HxemceklmIzKBhmRsKx+wXBZuMDvO+vhM/lYWPY6ribsWQoYe8sh4sTaxbQhtPA
-	 5wy6E1QNgq+K4RNRzBqcHsM8w/cI6P6XXilJ/AuXurp8ADk2iSK4jQ2+wflA4vlbX8Nhl
-	 8elIBu1ilHpEbxJ5sH4R2rhT4fDOg/ESfb2ECaB2igb8XF/ZeEHn0T3eDyU8IB/rQ3SOX
-	 8Y8rM9z+mYvBz2Yb6HXFUbEi0ihOC8ZNaSG+Cb78XxsTwW8Ny3CBvnEoVF3hmGotKxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998970;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=zA5JZIHd0w8XnPpSip7w2cp10Xqw1Jom6paYKZ9qjss=;
+	b=Xrg/ngxzxWZT8W0gKBega4Wn7rVHCNGcE8dH0tH4Eq6tk5JECmDjQbMSFqf3389T2H7I
+	 tTZh4pIqz91Nl4NOIly+6s4VPSxuStpz8UuJL33BqzSE5I+sXMo1qvl2EASJpK9xGJQal
+	 PxL5uxgLbnCnpwn1fq1IeDaCoTAJQUFGB+iDt3Zz8589jcEP2HI0ws3FPnFc8VgYoSk22
+	 KKVlzp0hLDcL9ejUf+dpMvDJC/V26T0j7SCrE7G+zuScjcY2tRzUuQBuwZt6HT2uoNmE2
+	 zqq6JlHzesZ0Q8RNTsXxR3SwypntqMDvhH0YXbbjm0Hs4CuRRaEDd/2hqOntmGBKbgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TeD51C+I;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wL6fQLnb;
+	arc=none smtp.remote-ip=91.218.175.150
+Received: from mta0.migadu.com (out-150.mta0.migadu.com [91.218.175.150])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 489BE606A336
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:22:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 489BE606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B90AD606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:22:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B90AD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TeD51C+I
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so1536812c88.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:22:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796998956; x=1797603756; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wC4iUfHiWXfPnGRpZpgSptYfBeXUQzpiMc0xlvSh4ws=;
-        b=TeD51C+IHb+s3/3Zt2C8Pgs1rOnvUC5hDP9gJHuzks2yV5xqUYsQkO3zBHWXHcpL0S
-         +j03a3NwUYroFqGT61XzJzSSyMn7Ylw03zPn7HJQiQnrOPVQUbrhXn/cRopCFkiO82wX
-         vonOYXoQSNdlMeCo6CoRgaUPsKAytwv9GZldUJnpE52zN8LNZxkPCWhJyGBN1P2bOieM
-         C7v/fEr/atFEcG/uff4lJTAEU/HLtyZmXIQoZ+MdQPpMlK/PovLzTNuKNuNi7x70sOMg
-         hLQUKsz43rDJBJ5ruCI+MZGeS07hWQctvag+4eAotNinFI/wurf/3kkC5Iz/vPxlUizc
-         nrYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796998956; x=1797603756;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wC4iUfHiWXfPnGRpZpgSptYfBeXUQzpiMc0xlvSh4ws=;
-        b=pFmkPEgH3oWAw2kDWJfq46yYOEOkqDHJzV1yvrxYUbW4dps4elLVkdGEIQEV/DR6Qg
-         CRfNIksVSxIX3gUgxWVr21wDRnpQUmJ92R6qiRghBk5jCb9y3Iakki8xuBjA3pLICKE9
-         bHtMbWurOVzF1HPeo87UCqU1x50oP8UIjvcP9jp2ZLM9qgHTwGecAI6QW981Fgt5xjiP
-         Z5dMhgQrKO8siqewkoHfmVqbENpdLDWvhJeCwt1Dbxfw6XeEN4JX4UgqMhBsxGMQtP5O
-         lxiu3xKVPNucGhQwHsyaADBM8IZu0U0zLgBU71laxvJ3LxplTZDYDIbXw82uyWm2gGVr
-         9rjw==
-X-Forwarded-Encrypted: i=1; AL+hErHvj8FrOjnkU2HpIhGL8V6pdmxJ6uuwoMTsW4hhgHAE9xUsJseL6l/EUuUKfgDP7CtWsEnT96fiOwUacaE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/hJhI57+ofyQPtXXbDpIBYzxrdiuLqWyxn8ibHcm6r2cS55Ic7
-	tC+sQqSSUtjfv+Nz5jpqFye47utXALFmUEkI4iw3xwRUbo52P28KqYXv
-X-Gm-Gg: AZFdTZcm4TLy7sYCkkPKV2ur/9PPm9vd513AZEfkQZms7hb1WuACGAH0wVGNCbkULcg
-	bkkuPsJ5XjDQyaE6UXm9jDPQeMd5fUBH02BuzDDCNUWdfDrV093gOvVi3Hmh7MpM6ZzvDfsQWGF
-	Jiu+hLn69YodkLhy7uwSwnwMrCUvEQ5O944nJAC9yr1dyfdU+NV6YeN/W8pb6BXYofjKwrp4SgR
-	XN1/qn73Jim/WlD51uDbc9q2NIZXC3XJMmx7NdDrBQsXdyo8wuKqyM+AaQgF2VcdYAvPYTz5Yfc
-	vX83/9Y5wcODQtFhW4lZd6bkDJ5Jk5oJZL+Tz3mYu7PT/0NQq/knaquRoluupsyJ4faFPAA0JIZ
-	djVJAgfMsNm1HRorrqN6fjxwkibSo6VKZZQpCeBgbqWBziv26YHIa+CYkQKNenXW7y78QaoAouR
-	eha08S2IexAsaYFXPOTSzW7spxYKuAxZt2wJrLiwDCME+QO78ckCcvtOO7MAMG+Lje/wqQPh8Wl
-	S9L2eNrroq6iUpoK8NNICqb9KlcbpLQWSpeq2mBlyY49xri+2AkJ+ae1KqbCFQyMdZeXN4+Ltsh
-	Bq1loPOydzUHENfaj0d1mGT4j3/QjdP1I6xVK0NJyU+CgFNqKHQYsym2kfFxt+DpUtvRLtqwt9x
-	/EiqVwVq4fEX+Je1zTrKTM1g=
-X-Received: by 2002:a05:701a:cc91:20b0:1b6:137f:e2d3 with SMTP id a92af1059eb24-1b614e0f49dmr2326194c88.41.1796998956320;
-        Fri, 11 Dec 2026 06:22:36 -0800 (PST)
-Received: from localhost.localdomain ([2804:7f0:b101:e75a:68b3:965b:6ae8:f2fd])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618c276c1sm6235615c88.9.2026.12.11.06.22.34
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 06:22:36 -0800 (PST)
-From: Joas Antonio dos Santos <joasantonio108@gmail.com>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: Joas Antonio dos Santos <joasantonio108@gmail.com>,
-	ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ntfs: reload the extent inode array after retaking extent_lock
-Date: Fri, 11 Dec 2026 11:22:32 -0300
-Message-Id: <20261211142232.51609-1-joasantonio108@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wL6fQLnb
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=7pPga/VG1o4Ora8rK6YF5UMYLJGkRW/PUwQsPY00TEI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796998966; v=1; x=1797603766;
+ b=wL6fQLnbUos+QEdUkw/cSB/1MqCr9yonDKPbOhgmyqWM+nqBzaLrOOYlaatgEiv6BPGfbQ3B
+ vke9qljOQLXryMauSlqY/VnkklG7dVjHvz/uF9TimEQSGK075ezVyB6KiJ03vwuiRmoXVtCTQGN
+ 2Aj3KNuG7HKi6o2Krhl52MhQ=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8827179ebfec24bd;
+	Fri, 11 Dec 2026 14:22:46 +0000
+X-Mizu-Trace-ID: 8827179ebfec24bd
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,49 +57,61 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v5] dax/bus: Fix Device DAX range alignment validation
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261024112555.2476001-1-songmuchun@bytedance.com>
+Date: Fri, 11 Dec 2026 22:22:26 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Dan Williams <djbw@kernel.org>,
+ Vishal Verma <vishal.l.verma@intel.com>,
+ Dave Jiang <dave.jiang@intel.com>,
+ Alison Schofield <alison.schofield@intel.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Joao Martins <joao.m.martins@oracle.com>,
+ nvdimm@lists.linux.dev,
+ linux-cxl@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: 7bit
+Message-Id: <40CEC9D8-05A0-417F-BBA3-4C05177F1274@linux.dev>
+References: <20261024112555.2476001-1-songmuchun@bytedance.com>
+To: Muchun Song <songmuchun@bytedance.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-map_extent_mft_record() reads base_ni->ext.extent_ntfs_inos into
-extent_nis under extent_lock, drops the lock to allocate and map a new
-extent inode, and then retakes the lock to check whether another task
-attached the same extent in the meantime. That check still walks the
-extent_nis pointer read before the lock was dropped, up to the current
-nr_extents.
 
-If another task attached extents in between, the array may have been
-reallocated and the old one freed with kvfree(), or it may not have
-existed at all when nr_extents was 0, so the loop reads freed memory or
-dereferences NULL.
 
-Reload the array pointer after retaking the lock.
+> On Oct 24, 2026, at 19:25, Muchun Song <songmuchun@bytedance.com> wrote:
+> 
+> Only range sizes are currently validated against dev_dax->align. A
+> dynamic device can therefore select a large-page alignment and allocate a
+> range whose start is not naturally aligned.
+> 
+> Sashiko found that memmap_init_zone_device() could then initialize the
+> struct pages with a large-page order for a physical range that is not
+> naturally aligned. A subsequent write to a userspace mapping then
+> triggered a kernel panic in testing.
+> 
+> The automatic resize path can also split a size-aligned request across
+> arbitrary free gaps. When devices with different alignments fragment a
+> region, this can extend a range by less than the device alignment. A later
+> allocation then fails, leaving the failed resize partially applied.
+> 
+> Initialize the device alignment before its first allocation. Validate both
+> the start and size of allocated and adjusted ranges. Use the same
+> aligned-gap iterator for free-space accounting and range allocation so the
+> pre-check and allocation path cannot diverge. Skip unusable gaps and
+> serialize size validation with alignment updates.
+> 
+> Static Device DAX already has a pre-populated pgmap whose full range was
+> validated against memremap_compat_align(). Its usable data range may begin
+> after namespace metadata, so require only dev_dax->align for static
+> devices. Dynamic Device DAX builds its pgmap from the allocated ranges and
+> must continue to satisfy both alignments.
+> 
+> Fixes: 6d82120f4156 ("device-dax: add an 'align' attribute")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 
-Found by code review; build-tested only, not runtime-tested.
-
-Fixes: 115380f9a2f9 ("ntfs: update mft operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
----
-
-Notes:
-    Found and fixed with the help of an AI assistant; I reviewed the analysis, the reproducer and the fix.
-
- fs/ntfs/mft.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/fs/ntfs/mft.c b/fs/ntfs/mft.c
-index d2852fc68838c..6721e107e7efb 100644
---- a/fs/ntfs/mft.c
-+++ b/fs/ntfs/mft.c
-@@ -350,6 +350,8 @@ struct mft_record *map_extent_mft_record(struct ntfs_inode *base_ni, u64 mref,
- 	}
- 
- 	mutex_lock(&base_ni->extent_lock);
-+	/* The array may have been (re)allocated while the lock was dropped. */
-+	extent_nis = base_ni->ext.extent_ntfs_inos;
- 	for (i = 0; i < base_ni->nr_extents; i++) {
- 		if (mft_no == extent_nis[i]->mft_no) {
- 			mutex_unlock(&base_ni->extent_lock);
--- 
-2.39.5 (Apple Git-154)
+Just a ping on this bugfix. Thanks!
 
