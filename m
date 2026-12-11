@@ -1,54 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006265;
-	b=OM7tOEmtYMPMYEmO6vs0NXK4zWWnRxPBh2loV7l3V2O2e3wFK0VhWiaUo6CF2tjEENgO
-	 ++Bkb9U/6/zmCd6xf6G0DLEmQR+HX2SmOTWD3SDabW12bqODqWxXRR5IAHNX64aMcEUA1
-	 /d9RfaiqWLw2ez6F9UEp6N7mV8K7cu9C0d3Uz+J8/pL29pIHRO8MrN+rH7fNN43HAEBpw
-	 DQRhep+5ektgi6M+wropdJwVSxYt4QzfcljtZRpBWLvUQWj4Ky9B/7aBdAuQbAn+l2VCp
-	 TJl0xDbZRVZCR55zIjvr9npqUDDgQudTvEIPGD60Ski9WsDmy4z8K9+SNXajDGIKFuw==
+	t=1797006302;
+	b=dxcifXvK5YwMZOFSnNi9cCaKxvq90YH6zgbDYNQG2Vl3OB83zLdb+uwJnyTRITzfGeOq
+	 Yg7Kvc/fhdRmAps0LLTuq24fa8LkE/vod2yUvZL6wrDf1Tj/Yb/qEPFjs6EoGj4CpRbHo
+	 RAMOsND0i6ZRRiwNV+sfpuXsvKCp3yUF9SkZcV/U0a+HSJIuk+WrATuSWOL2lRWXF/Pt5
+	 WoJpzZP5aYsUD9X4UTD4fi63k7h15Wbm+OD0rh8MGGz5mBGmRr3uhbNHL+OfxJa3WKADe
+	 mfNLV/GyUfdQri+DdOZj3OZ4YHOnUFRz37oMOsMuzzTFqvmcM1CX3hloFa92x6YJjrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006265;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=R0lGkQHt0Blm+0O2OahqIIpW3Cf+raIwgYllQyj7ueo=;
-	b=vZzcWzLsgwC/R7GaJM2PabIK4q3iow/n4L/BtpeU3ZBqUz1txmEx5KLRRxhW/um/bgDP
-	 89tDST0fgrfEryXqAupXOA6DLUjUvUvITe5frID4SUmlA5kD2A3GUWMytHvyYfQDbzjfg
-	 xm6ctLa//AbeHngqiWK7Hd+DFQ7GKczJVCeY+shRYFcf2Cff3so2E60B/X+LqKoKQwQZT
-	 atZqpxCVOg1xjX3HQ7LZg9AyE8fwxozz7g0ZZvj5/B3eYRAx+TIjvOz1xOFjkWHJzd9Fx
-	 ghD6IyP4zMg7NrVOaHT1JdcEmxjuDiTVOb1iNynrFaVGDbVQgPKuWUlQRKIrsFiudvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006302;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
+	bh=tqp80lfP1Kyqx21y7Xc/JevdrPFtit9yphqwJBD/FMU=;
+	b=5Bulwnbne31b3pUeQZ9KeIzK7qJ5H34okW6tpbk24hKuItt2NOu8gCElrR7K9Iz8ETRh
+	 4pKAOhqc4CXKc1hvZ6KpT9qqD8ruUxZQjNle3dQjONk14iB0l5Yw544+A8XOhQ+44ijxS
+	 3lOvx0T9jRfAybEzc8Z+LbmYXNwMvA0d66KM6o31SouLcjm/xb6gDqa0jYuMLADaDlCq5
+	 fVsS3gsDLyQ0DjjRXPLYEe7sxA8rPDROgmDoN/SQzoK7h81MBYQugXRdPWMbxS4rd/7qv
+	 TeaWNKUn/bBbC5q1x+Tsxogqz1C5geGwCzI4hbk0cZkEEULG9tM0+kjtWidt/EB3uMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sq+lxMXi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQtUMiPh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E807606A31A;
-	Fri, 11 Dec 2026 16:24:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EE82606A31A;
+	Fri, 11 Dec 2026 16:25:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sq+lxMXi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF96D1F01562;
-	Fri, 11 Dec 2026 16:24:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQtUMiPh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58FC51F01562;
+	Fri, 11 Dec 2026 16:25:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797006265;
-	bh=R0lGkQHt0Blm+0O2OahqIIpW3Cf+raIwgYllQyj7ueo=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=Sq+lxMXirMKD6OE2QZeU81QupbV41OK7hmBPT8h/cOmWRv30lKnUS2B8q6sx4Ghbh
-	 TuTVZHJiBA68wffltc5KDgKsjamzuQ3iJ+X38VfIoVbqEYmQBPwth8Tl2J8FDLoeUj
-	 qNdMkT/npEar1Xs00RkbkgkSw02AdYeRWq5kAvIgg/v6JX481KAGHIbjzVzPDDTLMs
-	 4r4YInkC6EXQ0ycumakcv5CjlkkEyHrddpGfO+CKbzX7k1osOeG4NIHnAIDjduAaGZ
-	 EXzTLERljII5uW+Ml3mrUox5jzqH4z664bmHdG8uoi2l63bwzYJZYAhqGgvkVpJCb9
-	 nUa6/93n02MTQ==
-Date: Fri, 11 Dec 2026 17:24:22 +0100 (CET)
-From: Jiri Kosina <jikos@kernel.org>
-To: =?ISO-8859-15?Q?Erik_H=E5kansson?= <erikhakan@gmail.com>
-cc: Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
-    linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] HID: steelseries: space Arctis 7 status requests
-In-Reply-To: <20261024-feature-arctis7-v1-1-583951aa6583@gmail.com>
-Message-ID: <85945779-n7oq-8rss-spo5-47r928004q72@xreary.bet>
-References: <20261024-feature-arctis7-v1-1-583951aa6583@gmail.com>
+	s=k20260515; t=1797006302;
+	bh=tqp80lfP1Kyqx21y7Xc/JevdrPFtit9yphqwJBD/FMU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=VQtUMiPheLmPdHQtSiJANThIRbYoTT+EBP5fMBx6UEwwVPlRXZmGaPAvTlWtxmhAw
+	 CXQRYlrMb3GpFpNy3cGVpcmadr97jYhSC2TY3sIJXy+HxgtD1IZ7A9GaBEMo9yxBHX
+	 3BSWHbwQZKMQAmRWICEy6Bmv/LwB7Bt7QL1EKbQQc86xSx5LylZhexPyPV+u2YeqiW
+	 Yok+ooDTte8w6SF0jiS+Q00kcddEQmbpfHjrT4DVcJpE06xuOgZNc4Llfn0Ou5eUc9
+	 9ZQYE9eD8Dv6XUMyYzGcm35VehFtolLbVQiFLegpoXSkGD41/r12FS8KxboGmN8EG6
+	 bPnFOKBStaGgQ==
+From: Christian Brauner <brauner@kernel.org>
+To: Shuah Khan <shuah@kernel.org>,
+	David Carlier <devnexen@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [RFC PATCH 0/2] pidfd: add PIDFD_GETFD_NO_SELF
+Date: Fri, 11 Dec 2026 17:24:47 +0100
+Message-ID: <20261211-umfahren-einpacken-mondgestein-dbaa7158e29c@brauner>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261129212732.805592-1-devnexen@gmail.com>
+References: <20261129212732.805592-1-devnexen@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,48 +64,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-15
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+Content-Type: text/plain; charset="utf-8"
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1678; i=brauner@kernel.org; h=from:subject:message-id; bh=5QcOhlM+JeoLZEjsh82prgSHlp4FJVK9wWvlcZDmr/o=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrHCPTJDYNxirAVo9naKhih30jsxcX3mflTaqLJ G9LP3/WNLOJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxwj0wAKCRCOsFbVPuyx LYuDEAC4q1W0vD+fcfYsT3cQzvcwifwvpesj9YR7eUcFDT5VcheckWBY2jmo5p6BRrgwVE4askj YvLlJSKoygTxu4NmBuLbr+E38W6aI6Yh0lAaNkKUkBx/vb7nRXbI8FV/+SFdmRhDVsJHwZzwFph 9bCDPYKsiRIpoFG6J6hQLuzCbdt9Jk+mC2kmAhvnJpv61KUl44R0qj/JvcCg8OhAdTVDHCavAhP 7Y+EfDIGES9yZCr806wZvQeaFybRSJhbtBf/b++FhBm7IKjdnf6wy80A0Epe+kfQXN+FGSn41dy sDUOl/8ZfjqaG8N5MUxj+BmP5zE83P2ug416fBssH5WuxFOd3rjDXguEkWX2GSN/7U0J3qKpWok YwYGLSWexm5YBxXcxhNbDe4OmqgQxiD/yn9bBDkk1hp0mUNnaDpBolKMOwzWKhp/44HRvtJBQU4 wqtROT8IYDgkYkAosxfalbZvmuHAPAWkk5+kFzOZeWtazl3pDhFbIuFSTbfTR5AOUndWrx9P3yM nO4MDbR5sPaVMwVTBzz22Ir5Yc9CS1jxte2x4z5ESQUmP6VX6bW5RLionuuJl1tFBIVzc3opoyp 9OLG1MdEyA4aLgOtHFIoaTaYc+peENfBqBNPGDjUFONxGXvG9Z3IzZTT2YBOJty3bx4o243GCp0 bE8z1o1LoY
+ EqeDg==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+Content-Transfer-Encoding: 8bit
 
-On Sat, 24 Oct 2026, Erik H=E5kansson wrote:
+On Sun, 29 Nov 2026 21:27:30 +0000, David Carlier wrote:
+> pidfd_getfd() on a task that shares the caller's fd table duplicates one
+> of the caller's own descriptors. This is the only case that forces a
+> pidfd_getfd() wrapper in the Rust standard library to be unsafe [1].
+> 
+> Add PIDFD_GETFD_NO_SELF, which makes pidfd_getfd() fail with ELOOP when
+> the target shares the caller's fd table: the caller, its threads, or a
+> CLONE_FILES task that has not unshared. The check is on the fd table
+> rather than the thread group. A tgid comparison in userspace misses
+> CLONE_FILES, and kcmp(KCMP_FILES) depends on CONFIG_KCMP.
+> 
+> [...]
 
-> A user reports that the Arctis 7 (2018) frequently reports a battery
-> capacity of 3% before returning the correct value about 30 ms later,
-> causing false low-battery notifications. In the reporter's tests, this
-> occurs when the receiver is connected through a USB hub, but not when
-> connected directly to a root port.
->=20
-> The driver sends connection (0x14) and battery (0x18) requests back to
-> back. The spurious battery value, 0x03, matches the connection reply's
-> connected value, suggesting that the firmware may return stale buffer
-> contents when the requests arrive too close together.
->=20
-> Add a 10 ms sleep between the requests. Arctis Sound Manager uses the
-> same minimum spacing for this device family, citing the behaviour of
-> the proprietary SteelSeries GG software in its configuration comments.
->=20
-> The reporter tested both versions on CachyOS Linux 7.3.0 with receiver
-> 1038:12ad behind a USB hub. During separate 60-second runs, the stock
-> module produced eight false battery reports of 3%, whereas the patched
-> module did not exhibit the issue.
->=20
-> Reported and tested by a user who wishes to remain anonymous.
->=20
-> Link: https://github.com/loteran/Arctis-Sound-Manager/blob/342194fb24873b=
-343a4b38336aa14bffabfe6e09/src/arctis_sound_manager/devices/arctis_7.yaml#L=
-2-L3
-> Fixes: 7e749a797282 ("HID: steelseries: Add support for Arctis 7 (2018)")
-> Signed-off-by: Erik H=E5kansson <erikhakan@gmail.com>
-> Assisted-by: LLM
-> ---
-> Add spacing between the connection and battery requests to prevent
-> spurious low-battery reports on the Arctis 7 (2018).
+So I've renamed it to PIDFD_GETFD_NO_SHARED_FILES. A CLONE_FILES task
+isn't really "self".
 
-Pretty disgusting, but what can we do once the device behaves like this.
+ELOOP is fine. Applied to vfs-7.5.pidfd, thanks!
 
-Thanks, applied.
+---
 
---=20
-Jiri Kosina
-SUSE Labs
+Applied to the vfs-7.5.pidfd branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.pidfd branch should appear in linux-next soon.
 
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
+
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.pidfd
+
+[1/2] pidfd: add PIDFD_GETFD_NO_SELF to pidfd_getfd()
+      https://git.kernel.org/vfs/vfs/c/09d8dbd9bd1b
+[2/2] selftests/pidfd: test PIDFD_GETFD_NO_SELF
+      https://git.kernel.org/vfs/vfs/c/6be1ddfb5fc3
