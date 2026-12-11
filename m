@@ -1,77 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797024177;
-	b=3vvsN/NPAaAtVh+0ufOzUAjyEJkFaVCKBHbYqJIf2uYnNQTPtRA56PJSmdkH+WkHqr1A
-	 vTVh+QeBzVkEJJNt/6876Q5jg9zAFIO8FTaSeMB8p9LoFN1nQv/JX/yK3sEEMjVDLy61t
-	 tK8ZaZiJocHySc9r4YxUDgc058+p59FShTU7tkaKHyIfT8ADQzaP+42/99TyzP8T5cziW
-	 x1okKGAd3Qz3fR6z75YaCXQMq7SomyUY7MwXE9SbxXfFBQSqOsXVMYiXeDXvszAToaRR7
-	 JVIdBORXmSXZ/yIEA/qryP+Fc95iGOBJK2n7FrgRyzecFxyWThku1XhLcHMxGnel5tw==
+	t=1797024229;
+	b=AfWcfWivVdZG2TRWQsOLnpNN2N32v5u0tJRpleuhUF9uL6r5mHFNZnCwhYyAem3Sq5LZ
+	 Pjj0vakm9oBBwGQcaN1SJnoZ5qMpchFu12BCijw17u51NnyQVAr79uY8MzvYMLPxfSn7I
+	 iVU7UtfSEH1AFMjb2DwFK8Re/242xkxASslOPpJw5e+PR0duALtoDBAIlPwUXIugfaKBR
+	 r5SDfobPA9abzIoOHDwe/IK8ij6u00p+1zZhwomcp2mH3KrJJ7ndysxl3p2Py04UQPmdy
+	 iBHG1kGQcn5kUeExT2uXPVWjCB4TE2rZAr8SDGk5VcChwxUfQ7LhN6N8agOfeJl49MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797024177;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Patchwork-Hint:Organization;
-	bh=9gt7UVgdaiPOMGa3qMmFJKMb6vOsow2XKApX0cqkkDQ=;
-	b=Z+WYjyUOjmd0Iuaze1v1c0VG4I+LDCDg3BWDh+JUZ0WlA/XcFxwd8iKNJxlav3itUVyT
-	 x020KHxvYrWXk5G8NPuR6htvNOYGFiy3uwv1Bc0NrH1fJQr5RAiFYWPcZVV40ALss6ODS
-	 5iO4/FCASEBL/B6d7O63XRfba23P2uTRO4V5W6C17yw/FXKVFT4lcAYYSyYh0LS2yJaqe
-	 IBZsi5ve6Z7kugKJnUJGn3v18+31wXBat6Ywozk/IbUFllDZfoGhNn1ftpMy+nYxZttWF
-	 44e7HMmuSk8JevaYW3lyRV0bzTq+Kesp0iIxGggB5sSLl3NDZFemEx4eZOgA1KLGBrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797024229;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=Kbj2zIP07XxjW0LrVXv0YuiZ/IuBcU6mxBJPoUDZ9Bk=;
+	b=nMhTch/BTRkijNHf8Y8MxlpDhDSjJykdYaS+QcwJJhWqgt9aIVxJ7j81DwfTBUJ8ymlv
+	 h/GDdjCmL0BxXx8qdPNNxc60giC7jPslDH0ghrEnqM7RM7YfWnQuLya5XJ8lNYUVbg3d8
+	 E5nWmCZqYd2Y7CAReLUXRf4KNe35XnPPr2Kal2j2nlfAVGgaGf50sfVsp9rn4o/HN9oQD
+	 6Zdro2yG+l8p17N4Gp50f6JFrF4HqDsqv/rqww3PirFFhOhOrNxHmC3u2pUKsrN84J+xJ
+	 tOehDcpdw55JBfb2Qw7QkKz0n8556l50p72PSzkAcClIbOIOZSdbUpKlmwBUwCpBLNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lrQhE3V4;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b="UEKBGN3/";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ttOhu10Z;
+	arc=none smtp.remote-ip=103.168.172.149
+Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 370D7606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 21:22:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 370D7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BD6C606A329
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 21:23:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BD6C606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lrQhE3V4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797024177; x=1828560177;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=9gt7UVgdaiPOMGa3qMmFJKMb6vOsow2XKApX0cqkkDQ=;
-  b=lrQhE3V4f41cxyuKEk2n+O/94q0VYCt4Ma6cOKri0m3SM6z4eEKBTg5r
-   tNUCrKE1NVZp0iM4QqnXRGOOUXx+ucu34P/1sq0e3Y2RiWl3MrG+U3D19
-   Bn0UUlW1jpfvh4KS75DenniAs/dYX4Culm4a78lIYCuBIsg3KGzFq7862
-   BQrchfRQpsO+oIgIjEeDdpgy4sBMZMqy2wpX8CW+/4GqZtrhBHcl226iD
-   OVmf20ZRQGb2Mzs+7K22qUYvUUZiBNEwbSYgd3IK3z5CkzpgUghfPRziu
-   yFrZQdCVa35YNjqnfCt6nPgPll3EdE/9bpFEl7IQCPzH5SPLSN5EY5Bey
-   g==;
-X-CSE-ConnectionGUID: Kq7Kg7EuRxy80hlxJVfIbw==
-X-CSE-MsgGUID: rwFJROeKRNaFzEK5mnUKJA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6066628"
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="6066628"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:22:57 -0800
-X-CSE-ConnectionGUID: N3lVlsowQ1OPK8qmwqycyA==
-X-CSE-MsgGUID: 8wlApeizSICBs3D6asAtyQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="16521321"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.245.24])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:22:54 -0800
-Date: Fri, 11 Dec 2026 23:22:49 +0200
-From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
-To: Jernej Skrabec <jernej.skrabec@gmail.com>
-Cc: maarten.lankhorst@linux.intel.com, mripard@kernel.org,
-	tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch,
-	lexander.deucher@amd.com, dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] drm/edid: Fix sync polarity of DMT 1920x1080@60Hz
-Message-ID: <axxpqaKgYO3qQECh@intel.com>
-References: <20261114180711.207722-1-jernej.skrabec@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=UEKBGN3/;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ttOhu10Z
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.phl.internal (Postfix) with ESMTP id 975FBEC0193
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:23:47 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 16:23:47 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797024216;
+	 x=1797110616; bh=Kbj2zIP07XxjW0LrVXv0YuiZ/IuBcU6mxBJPoUDZ9Bk=; b=
+	UEKBGN3/EGQJMKN+ioVwEpTtm7eptqT7y5j1MYBk8A2T7ewXxaeFIId5a+Mp3O3W
+	w9DVsewkVq4v3CtiTC1j/kQILXXNBlVoBY7V6eCF5a7ovgPq8JsLS2JbndIAtvNE
+	Th2lfWxNQsBAO3SUddCS/9MUsY3XSMgR5G66Kn24nT77TQQETqf6pXHIAaN6mILA
+	HX3NhFJDVh626V3jMdGR+BZhmfFEpxCdrPAvSMzGiC/f5Vn7veu9TdBVIJ9cSm8S
+	LqKofiFBlKdppYHDHBrD/lycUgX8xgTFRBlvgVRccFNE6dj5b8l5ki4XnmfXOhOY
+	tzBur8KLCD4+o8rPNIoqOw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797024216; x=
+	1797110616; bh=Kbj2zIP07XxjW0LrVXv0YuiZ/IuBcU6mxBJPoUDZ9Bk=; b=t
+	tOhu10Z6qTrFJ/viG4j/arJjR3IVONaXF3Ts0uRSLBegoTGepI8XksEiY+w2qXhY
+	xltetykRDyrLZszi1DbNSr72QeetZAJXx3l8HBhdP4DIc2NnZg6Zfh1W3XfmYOwc
+	vurzHmAxM2sOO4PrY3wJ1po37qX1fu2dINMBXg8gxxy/DvozxDF/9pFjsr+D4S6b
+	o4uQEQJfM5lqDfAFbbjUDk2NQpQC9ifc49iIT7AuLud061tbpa1e+FRv+3tiPmed
+	PKjb9dwHBbLYkgvhfwgzVgmFO9zVvQ7fB0GuTPNNfRCGz58XprlDwEHy7tf9gEIZ
+	6tML1cihQUH65FIPVEEWA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797024216; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:fstkEdhQYL64QXTryR+j479ORosPA/8pr6X4wvLFUmncgtR
+	ZB7CjYX5AXsFJs0Gv3z2ZlKQ70iAbH0c6XksM4ybTobWCzAFEHXDrihAmOleVjEG
+	MKAUjmjGEUBdcVftuGTIizV3/kDXCngI9RaeYG1DSYJUoPxcARYDAdcbOo+Zk6KG
+	PS/pHYD35+dBL9WDzv7Ar1pyq+GYbDrr+3fIMBElCaiT/qNFv5dVqmRc3vNTeDR6
+	6XpS7xN8t4uGTTgzhkd0rq4nRC1xqqMdiIYi/6meLgTY8BY7BkR3UE3ieLDYJh2u
+	wHtWfw5f8S5BhmsL3EWwZ9CNSYsSMiStiyD35mg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:fwtbhqBKr9oCYZdoPHBsITDkajBmmrSJ08mJujg2ekk=:3q2TQL2DmhElU6uveOVlxkhX5GMX+Jmd0LE06N/FXCM=;
+X-ME-Sender: <xms:0Gkca2ONBmMsW60oRMyf7HPRhwKvgzktz5a5uKhXH9I1fV5qg2augg>
+    <xme:0Gkca_z4oxnKgZKQdMxrd1KyE5Obw-aeESOg3vAkM1CO8wOq6EjVC0FgkfvuX4k2U
+    vmXuE_6oVXzYA7rdgivFBhuxTVGbeiEX8K5fB-vOHVuk7pDeYvo-bvY>
+X-ME-Proxy-Cause: dmFkZTFpKC4JpV6FLy+Hbsv8/AWluMMTVemb5X1jWrmzHzEuJJZgjbLDpGvgzgU+AUh2cx
+    QrHuYqKKzJ3Fo9gc5+jjYd/56PkBTIZTBtnFjov9ppbvEKFclsUrEbsBQkXSt7Bx9/MJwl
+    PjMYENIGJNZyxCwkxPYFp8jlL4pQUfiiIutlZ9p4GpbkxL3zR+uS5bLCjTVE2PpT9EeQth
+    +BzRjaCZpZOYGXxrwCnT/ojTSHrWLxd0qdbH/Ma81ytqsQLbJj8YXo99McXkzsZeCfHuyV
+    porjB7GepAdK3zcz04Ozh8EsvUl66S/cjSmNKV3xKPGf6vQwtiKr+xft0Fc6wblmbVzoXc
+    rBpwalbfCObptrjlKlZzOazIKBJI6Mf7nwEQuaHiBC+bd7mubdgJLcKk2zZopjNZyHer3n
+    o4a90R/Y3y2npWFJOZd5M65cpzn6wDc3p0YuArh049QsFalzItF7LDHnkPLKysALaoaOtK
+    rPU0P6HHqspSDDIAzheSq8tVIb8yaI+Y9CqKpoeTFyferKbMBDt51xEdv2+Y/Kpp+GPiL2
+    xSGOTgv1d6XOz83FZ1GgkVZwn30OvERorgaRkbcA5bBGOTUH9ZIaTA7+p0fvyXNghyV5Q3
+    f/U5OtICoYlcvrP+AFq8AMQBeKKEzz3tFAvdP+4afJUWLwrEnVDfZINojM+Q
+X-ME-Proxy: <xmx:1Gkca5fH_eRxUlY-vrwLe7wDtDS1MY2reb_JNG23N-Bx5h6D-tc1mw>
+    <xmx:1GkcawSbAszjjwWZHfKuoIXU2eZ9lJrAN1jXCPO61WCfkMPyrNGG4A>
+    <xmx:1Gkca7n1fZju9zoGTcxg3_g1ukBf1zKp2KHUSdkkDjOym39P5afCmg>
+    <xmx:1Gkca-tU1C1VhrBSmeSnuSC2L5ybicPs6QEyinKPOEYnCWjeQwSWpA>
+    <xmx:2Gkca7hsycw0tBeKG7BsXc1LMuGqKZOIRM9ilpGkNOApI7X1aRvUOfYn>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id B9DAC32A009C; Fri, 11 Dec 2026 16:23:28 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,54 +115,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261114180711.207722-1-jernej.skrabec@gmail.com>
-X-Patchwork-Hint: comment
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+X-ThreadId: Ad96sRbd30VJ
+Date: Fri, 11 Dec 2026 22:22:28 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Catalin Marinas" <catalin.marinas@arm.com>,
+ "Arnd Bergmann" <arnd@kernel.org>
+Cc: "Mark Rutland" <mark.rutland@arm.com>, "Will Deacon" <will@kernel.org>,
+ apais@microsoft.com, "Christian Borntraeger" <borntraeger@linux.ibm.com>,
+ "Fuad Tabba" <fuad.tabba@linux.dev>, hargar@linux.microsoft.com,
+ "Joey Gouly" <joey.gouly@arm.com>, "Marc Zyngier" <maz@kernel.org>,
+ "Navneet Singh" <navneetsingh@microsoft.com>,
+ "Oliver Upton" <oupton@kernel.org>, rlmenge@gmail.com,
+ "Siddharth Chintamaneni" <sidchintamaneni@gmail.com>,
+ "Steffen Eiden" <seiden@linux.ibm.com>,
+ "Suzuki K Poulose" <suzuki.poulose@arm.com>,
+ "Sven Schnelle" <svens@linux.ibm.com>,
+ "Yicong Yang" <yangyicong@hisilicon.com>,
+ "Zenghui Yu" <yuzenghui@huawei.com>, "Zhou Wang" <wangzhou1@hisilicon.com>,
+ kvmarm@lists.linux.dev, kvm@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Message-Id: <f2aab82f-c328-4488-98d5-0407e7aa0501@app.fastmail.com>
+In-Reply-To: <axxESxfh0eDz8dJZ@arm.com>
+References: <20261210145406.2786343-1-arnd@kernel.org>
+ <20261210145406.2786343-3-arnd@kernel.org> <axxESxfh0eDz8dJZ@arm.com>
+Subject: Re: [PATCH v4 2/4] arm64: dynamically enable st64bv0 for SVA
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Sat, Nov 14, 2026 at 07:07:11PM +0100, Jernej Skrabec wrote:
-> VESA DMT defines 1920x1080@60Hz (DMT ID 0x52) as the CTA-861 1080p
-> timing (VIC 16), with positive horizontal and vertical sync. The DMT
-> mode table has both polarities negative instead.
-> 
-> Since drm_match_cea_mode() also compares sync flags, a 1920x1080@60Hz
-> mode created from an EDID standard timing doesn't match VIC 16 and ends
-> up as a separate mode next to the one from the CTA Video Data Block. When
-> userspace picks it, the sink receives the wrong sync polarities, and
-> because the mode isn't recognized as a CTA format, the AVI InfoFrame
-> carries no VIC and RGB output uses full instead of limited quantization
-> range.
-> 
-> Use positive sync polarities, as defined by VESA DMT.
-> 
-> Fixes: bfcd74d2aeda ("drm/edid: Add DMT modes with ID > 0x50")
-> Signed-off-by: Jernej Skrabec <jernej.skrabec@gmail.com>
 
-Thanks. Pushed to drm-misc-fixes.
 
-> ---
->  drivers/gpu/drm/drm_edid.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
-> index b8f882a17c8f..7adaa428163f 100644
-> --- a/drivers/gpu/drm/drm_edid.c
-> +++ b/drivers/gpu/drm/drm_edid.c
-> @@ -607,7 +607,7 @@ static const struct drm_display_mode drm_dmt_modes[] = {
->  	/* 0x52 - 1920x1080@60Hz */
->  	{ DRM_MODE("1920x1080", DRM_MODE_TYPE_DRIVER, 148500, 1920, 2008,
->  		   2052, 2200, 0, 1080, 1084, 1089, 1125, 0,
-> -		   DRM_MODE_FLAG_NHSYNC | DRM_MODE_FLAG_NVSYNC) },
-> +		   DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_PVSYNC) },
->  	/* 0x44 - 1920x1200@60Hz RB */
->  	{ DRM_MODE("1920x1200", DRM_MODE_TYPE_DRIVER, 154000, 1920, 1968,
->  		   2000, 2080, 0, 1200, 1203, 1209, 1235, 0,
-> -- 
-> 2.43.0
+On Fri, Dec 11, 2026, at 19:43, Catalin Marinas wrote:
+> On Thu, Dec 10, 2026 at 03:54:04PM +0100, Arnd Bergmann wrote:
+>> +void do_el0_other(struct pt_regs *regs, unsigned long esr)
+>> +{
+>> +	switch (ESR_ELx_ISS(esr)) {
+>> +	case ESR_ELx_ISS_OTHER_ST64BV0:
+>> +		if (!system_supports_ls64_accdata())
+>> +			break;
+>> +
+>> +		if (try_enable_st64bv0())
+>> +			return;
+>> +
+>> +		arm64_notify_die("st64bv0 without a valid PASID",
+>> +				 regs, SIGBUS, BUS_OBJERR, regs->pc, 0);
+>> +		return;
+>> +
+>> +	case ESR_ELx_ISS_OTHER_ST64BV:
+>> +	case ESR_ELx_ISS_OTHER_LDST64B:
+>> +	default:
+>> +		break;
+>> +	}
+>> +
+>> +	/* Treat all other "other" trapping instructions as illegal opcode */
+>> +	force_signal_inject(SIGILL, ILL_ILLOPC, regs->pc, 0);
+>
+> I think we should pass the ESR as the last argument here. Before this
+> series, an EL0 ST64BV trap went through bad_el0_sync(), so the SIGILL
+> frame included an esr_context record. Passing zero here drops that
+> record.
 
--- 
-Ville Syrjälä
-Intel
+Ok, got it now. I was mainly worried about being consistent between
+CPUs with and without FEAT_LS64_ACCDATA that would present a different
+EC and ISS/ISS2 value here, but you are right that we already report the
+EC=0x0A format on CPUs with FEAT_LS64_ACCDATA, and passing down
+the entire ESR means that the result is the same regardless of
+CONFIG_ARM64_LS64_ACCDATA on a given CPU.
+
+     Arnd
