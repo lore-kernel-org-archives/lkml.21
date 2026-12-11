@@ -1,64 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797018026;
-	b=Wqs9ukFB3GMWpqcyO2tJ6F/vVWADyE1siOd+o0qmt5PgLoUeGC5sP+5TzBQyvjFTCuz8
-	 kZ7Qm2RCtoDiOqU8XnguwA+BSfNtb8bc7TgHvRRL9nhpYuefGx68QEZ5AS05cIihv8Oc1
-	 uCaZsX6jbhsZlYyqSjHAJLyiyixE+KTjz3dvfOnjNmIZkbR/oxdFYNd3kk8kkDUnk5K1o
-	 MkMChVStBShAwh8tTVPSEl7sUeWHkIarZlnPcgayIkExrjIBhZGaulx6n+SHVov7fmBs+
-	 u0cULggflHtc/RnBrLZx79UK+B/UsqAlhG4WTKsaik5VrYJ7D7THIMPOPh1Uk6Ip2mQ==
+	t=1797018037;
+	b=orFsU4rQjWOCflaDwUW6IxGNI2FhCuLHz5cC65aAe+XHkirwmZ+qwC+oH1ytamc6sNtJ
+	 mVk77/AG5XqJNNeRHzHV/hkIrI2nJbCBgaE1Ds1Kfg1hb9g315IdGGXVJRiVbdGbHDKO3
+	 2ghs4iCgcjyH4MhlmoNkDZVADGxXJIqbi5jZkVqvg5WpBx/US/EDa3byNpjzJ/S2L3/+a
+	 fc/JrbvgZlY2wCU7DprAveedD90Hby02lVWReT2rJW4FeavvLJ0h8U355TCtxX+h0troM
+	 sR9S9zBJsW13UdWq+XpNRYfQpeuax1uZlv/OhgJ5ErGxxjGNIBo0CpID5WuXw6A0M0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797018026;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=slohvWu06bT4bLUzblkG1XuVhBDHXVHmtgSuYNOyp84=;
-	b=1vqegfKQviDepFLzwgyD+ToOyX2aHcB3/2B82+v6S6/iVIgENZfED9jULD6dxyD4f837
-	 SVnJYFl/W8Sqz0Ws+wdQx1MiZ95wC8q5gus4KqAxBlz8awtwwL0ernSX3Bg0aG9S4c1SQ
-	 NdAmWt7VhJSQl4u9djGE+rl1E6XYghnXZThi5kfo+PWsMlXTp5cb9Z13lexQHN8N3Ajcw
-	 nw/Nvzwis6HE1L2HfKviPPzQlBV/bOETTZ0NXebC6hvIKWVYGanyfCtWWFVvXlQoyKNmz
-	 kW1jAHQL72pQfMLjzNLeDYPZ3RzvNpjY87AuHHqXNIsnYw5TiFxo4WOpDa8MPJDQHTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797018037;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1ivS1vxqaE78Ia8rQgjoyvURVcz4Pwq6VIgXjl/eKXE=;
+	b=asqjkyt3zpTprzId5pAxBLvuW0QcZL9lt9sTTW5ok3ugydy3tZblfsaNune7cEoqg8gZ
+	 f6opP60oexjg2VSu6yQ3ehv5PAdbSIb/NgY8RGGJ0U/2llQv20EA0VKojy3WIzskmNgB/
+	 ZsKlzZ9d0nuRL2HtBBE5MA2ICxJvuYiXo5BR+RYTlISdqnz04lypQ9B82W9olyG4IkqCP
+	 wSuDgEOP39YCh5l33g4PoFRyyhXMn9Nkuvs1dzXBNkg0LN9d2vQorYYB/oFXzZ2lBk53J
+	 WcdRevkKGU72lB+U6a+8OKndMknW7r6Mw/Fi8MXt8PTiQ4ymhkgGV4pVoFCVAATGYtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SWkLYTnu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=Arp9qqVX;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA89D606A329;
-	Fri, 11 Dec 2026 19:40:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DE40606A31A;
+	Fri, 11 Dec 2026 19:40:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DE40606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SWkLYTnu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD3FA1F01562;
-	Fri, 11 Dec 2026 19:40:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797018026;
-	bh=slohvWu06bT4bLUzblkG1XuVhBDHXVHmtgSuYNOyp84=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SWkLYTnurkCS+eB/DB30Eg+0SEj978rW/uVL7S2a01g8hXi2XViy5KwM7LY7T1+XW
-	 IqOnLEGms8MEEPhAehK2RExXbOYQ/P8J37gvvaWDamTLvtyok/rqRNU3n/4oD/ZUNU
-	 6FErZC84ByTlOIo5++iOCXfbHtoBIKKZFxBXVc8zygbsL31CLERrZaQZKUrHe+UJMD
-	 uiQ5cLJiFvhdyYvVb4xM3OWFX8xPjCybw7MI0Z8oGDcFT6yUrA2EFLc1ws7v+5uWxs
-	 uhSK6mNvRL4EuC1Rc955Wkb1WTt4evXadAYbjWyVwy6tExz8mf+eK1zik+1n/iuBlX
-	 by7O1nODQoYnQ==
-Date: Fri, 11 Dec 2026 19:40:24 +0000
-From: Harry Yoo <harry@kernel.org>
-To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-Cc: Salvatore Dipietro <dipiets@amazon.it>, linux-kernel@vger.kernel.org, 
-	hch@infradead.org, abuehaze@amazon.com, Andrew Morton <akpm@linux-foundation.org>, 
-	alisaidi@amazon.com, blakgeof@amazon.com, brauner@kernel.org, dgc@kernel.org, 
-	dipietro.salvatore@gmail.com, djwong@kernel.org, hannes@cmpxchg.org, 
-	Brendan Jackman <brendan.jackman@linux.dev>, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
-	linux-xfs@vger.kernel.org, mhocko@suse.com, ritesh.list@gmail.com, rvvandan@amazon.com, 
-	stable@vger.kernel.org, surenb@google.com, vbabka@kernel.org, willy@infradead.org, 
-	ziy@nvidia.com, David Hildenbrand <david@kernel.org>, 
-	Christoph Hellwig <hch@lst.de>, Dmitry Ilvokhin <d@ilvokhin.com>, usama.arif@linux.dev
-Subject: Re: [PATCH v6] mm/page_alloc: avoid direct reclaim and compaction
- for costly __GFP_NORETRY allocations
-Message-ID: <axxBod5DSY2KjXoV@thinkstation>
-References: <20261001082152.2879289-1-dipiets@amazon.it>
- <aw12ZA6QugnWNSnX@thinkstation>
- <axHjfsDZpq0Oj3-W@shutemov.name>
- <axK6nSmiF7FYG4kM@thinkstation>
- <axNCXqd77MnUVhlO@shutemov.name>
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=Arp9qqVX
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=1ivS1vxqaE78Ia8rQgjoyvURVcz4Pwq6VIgXjl/eKXE=; b=Arp9qqVXCjtWM2EONiKuJOK1cH
+	aIXhOX9ARCbnHc1YsiWBipxNg/vlPkqMawyW2TQ2Rn9DaDWqMfTCNMapNTORNr33KxGeXiK/Ja/Yx
+	holp2QiFcRXV4bA620JvZOElx2NdbL89CsIf4LRRAwtb15rGtYHIf6/pRMxsJO/L9dlF90ksRUcDZ
+	xl0WgDkkGVYyksCVzi/o9UPAa0HGwfxQYQFPz/Qj0IwdKjoODM1uAB/cvcaR65AEiDrsb/6VXrwkP
+	o1kIao5KkQTLrbQDaurA71IlKIXo5KwlBsLi/tkJ/5dpdKUZwmESn6x4uXIUEocmgx/Wz9y4iiY5D
+	t/NlvajXgosfGf9w+LNc/LWOXtvhAVX9UagxIUDw+413pPfJ6KYERvQMIPCGdknP89qMf09Mk/vmv
+	OTD8h5e/4PIS8VOz6mD1MRdjlpw2qF4tjPrBYpLRjcU3L2kAZfiWLvVeDtF7xSqZlb6vVjJkf2MDv
+	GSlHof0dslCGrKFlIQCaefUe;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xc6Tj-00000002HxX-3aPU;
+	Fri, 11 Dec 2026 19:40:28 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org
+Cc: metze@samba.org,
+	stable@vger.kernel.org,
+	Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v7 18/19] smb: client: don't read from or reuse a failed socket
+Date: Fri, 11 Dec 2026 20:38:16 +0100
+Message-ID: <c0ede232f386e9b58833302c39f4e5ed7b262af1.1797017646.git.metze@samba.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1797017646.git.metze@samba.org>
+References: <cover.1797017646.git.metze@samba.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,62 +75,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axNCXqd77MnUVhlO@shutemov.name>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 02:45:51PM -0800, Kiryl Shutsemau (Meta) wrote:
-> On Fri, Dec 04, 2026 at 01:12:34PM +0000, Harry Yoo wrote:
-> > On Thu, Dec 03, 2026 at 02:05:24PM -0800, Kiryl Shutsemau (Meta) wrote:
-> > > On Mon, Nov 30, 2026 at 01:27:02PM +0000, Harry Yoo wrote:
-> > > > > @@ -4802,6 +4802,18 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
-> > > > >  	bool can_retry_reserves = true;
-> > > > >  	unsigned long alloc_start_time = jiffies;
-> > > > >  
-> > > > > +	/*
-> > > > > +	 * Costly __GFP_NORETRY callers have a cheap fallback, so don't stall
-> > > > > +	 * them in reclaim or compaction. __GFP_THISNODE callers are exempt.
-> > > > > +	 */
-> > > > > +	if (costly_order && (gfp_mask & __GFP_NORETRY) &&
-> > > > > +	    !(gfp_mask & __GFP_THISNODE))
-> > > > > +		gfp_mask &= ~__GFP_DIRECT_RECLAIM;
-> > > > 
-> > > > Does this apply when the order is not costly but reclaim_compact_order
-> > > > is promoted to a costly order by defrag_mode?
-> > > 
-> > > No, the check uses the request order and the promotion happens later.
-> > > 
-> > > I think the question is whether, under defrag_mode, a __GFP_NORETRY
-> > > request whose reclaim and compaction get promoted to pageblock_order
-> > > should skip direct reclaim like a costly one does.
-> > 
-> > Yes, that's what I meant. Thanks.
-> > 
-> > > Such a request of order 1-3 currently compacts at pageblock_order,
-> > > reclaims at pageblock_order and compacts again, then fails without
-> > > dropping ALLOC_NOFRAGMENT.
-> > 
-> > which should be avoided given the purpose of this patch.
+If the server answers the NEGOTIATE with an RFC1002 negative session
+response, is_smb_response() calls cifs_reconnect_once(). If its only
+reconnect attempt fails in kernel_connect(), generic_ip_connect()
+released the socket and set server->ssocket to NULL, the server stays
+in CifsNeedReconnect and cifsd continues to read from server->ssocket,
+so sock_recvmsg() dereferences NULL. The same happens, also for SMB
+Direct without server->smbd_conn, if a failed read of an encrypted
+response made cifsd reconnect, the reconnect stopped as the server is
+exiting and receive_encrypted_read() then discards the rest of the PDU.
 
-Hi Kiryl, sorry for the late response.
+Let cifs_readv_from_socket() reconnect instead of reading, if there's
+no transport.
 
-> I am not sure. I can see it both ways.
-> 
-> The request is not costly, but under defrag_mode the only way to serve
-> it is costly work: reclaim and compaction at pageblock_order. That is
-> what this patch spares costly __GFP_NORETRY requests.
+If bind_socket() or ip_rfc1001_connect() failed, the socket was kept,
+bound or connected, and the next attempt reused it, so that
+bind_socket() failed with -EINVAL again and again with srcaddr=, or
+kernel_connect() with -EISCONN. Release it like after a failed
+kernel_connect(), which is safe now.
 
-Yup.
+Fixes: 665e18794804 ("cifs: Improve handling of NetBIOS packets")
+Fixes: a9f1b85e5ba8 ("CIFS: Simplify ipv*_connect functions into one (try #4)")
+Cc: stable@vger.kernel.org
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Bharath SM <bharathsm@microsoft.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Cc: linux-kernel@vger.kernel.org
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+---
+ fs/smb/client/connect.c | 33 ++++++++++++++++++++++++++++-----
+ 1 file changed, 28 insertions(+), 5 deletions(-)
 
-> On the other hand, non-costly requests are expected to reclaim and
-> compact. If these skip it, block device writes get order-0 folios
-> whenever no free unmovable chunk is around, even when one pass could
-> have made a whole block for them.
-
-Well, the downside is with defrag_mode non-costly unmovable allocation
-will be stuck in compaction trying to create a free pageblock even when
-there is a cheap fallback :(
-
+diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
+index 2c5e3be40397..3d764ccb3792 100644
+--- a/fs/smb/client/connect.c
++++ b/fs/smb/client/connect.c
+@@ -1036,7 +1036,21 @@ cifs_readv_from_socket(struct TCP_Server_Info *server, struct msghdr *smb_msg)
+ 
+ 		if (server_unresponsive(server))
+ 			return -ECONNABORTED;
+-		if (cifs_rdma_enabled(server) && server->smbd_conn)
++
++		/*
++		 * A failed attempt of cifs_reconnect_once(), see
++		 * is_smb_response(), or a reconnect that stopped as the
++		 * server is exiting, after which receive_encrypted_read()
++		 * still discards the rest of the PDU, leaves no transport
++		 * behind, reconnect instead of reading from it.
++		 */
++		if (cifs_rdma_enabled(server) ? !server->smbd_conn :
++						!server->ssocket) {
++			cifs_reconnect(server, false);
++			return -ECONNABORTED;
++		}
++
++		if (cifs_rdma_enabled(server))
+ 			length = smbd_recv(server->smbd_conn, smb_msg);
+ 		else
+ 			length = sock_recvmsg(server->ssocket, smb_msg, 0);
+@@ -3778,7 +3792,7 @@ generic_ip_connect(struct TCP_Server_Info *server)
+ 
+ 	rc = bind_socket(server);
+ 	if (rc < 0)
+-		return rc;
++		goto release;
+ 
+ 	/*
+ 	 * Eventually check for other socket options to change from
+@@ -3815,9 +3829,7 @@ generic_ip_connect(struct TCP_Server_Info *server)
+ 	if (rc < 0) {
+ 		cifs_dbg(FYI, "Error %d connecting to server\n", rc);
+ 		trace_smb3_connect_err(server->hostname, server->conn_id, &server->dstaddr, rc);
+-		sock_release(socket);
+-		server->ssocket = NULL;
+-		return rc;
++		goto release;
+ 	}
+ 	trace_smb3_connect_done(server->hostname, server->conn_id, &server->dstaddr);
+ 
+@@ -3831,8 +3843,19 @@ generic_ip_connect(struct TCP_Server_Info *server)
+ 	    server->rfc1001_sessinit == 1 ||
+ 	    (server->rfc1001_sessinit == -1 && sport == htons(RFC1001_PORT)))
+ 		rc = ip_rfc1001_connect(server);
++	if (rc < 0)
++		goto release;
+ 
+ 	return rc;
++
++release:
++	/*
++	 * Don't let the next attempt reuse a socket that is already bound
++	 * or connected, bind_socket() or kernel_connect() would fail then.
++	 */
++	sock_release(server->ssocket);
++	server->ssocket = NULL;
++	return rc;
+ }
+ 
+ static int
 -- 
-Cheers,
-Harry / Hyeonggon
+2.43.0
+
