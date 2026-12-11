@@ -1,61 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992042;
-	b=b8damIBJF85RWEVP+74EBnWlJCOUxgVvNPMWioWFjW63Db3Zskj8s1lBY8NHYXDM4/yp
-	 hlWDpcaK9GdN1IOkFlA7vZ4JU9XSKUc+SlI0PQVpXAJ411Q8bfK/N0atFRr90HbGFzhnF
-	 DQNwZD7TdKA7YiH+HzG7f5yiUwlSBjFLkKx0UfJVeflT7CgB5WGFXkJM0l/qQBsU6x+2P
-	 jOyzpiayG5sdX3WelI10sOeN/DaHPzHDzI1wnaDEEPpuH1qjQHtRQtv2aW4I0WuI+i3rf
-	 ej9KJHOWLfjdv53q5mbjNOXUqi6loqlOV1XKp4qHCR7m7OyBO4CR1N0iX32Z5rEhLlA==
+	t=1796992075;
+	b=S9+4/DTXUsC+XMJ6JkMsDzwtk2JDMQpTllXx5/mCimxzDLqlymQf+VToSbbywoVSCBOl
+	 qfdkakGZGTlqACAUhBHrxz46SRu0cxHCFmtdkysHA31eHaUP542/sP6aS5qJYwZPhjWiy
+	 LvfcRDnG9G7vseGjCu70oT5Cw90ektmhk6L57jm89yBWsZDbkIrd3vcAmsDqGJ1I1SPNK
+	 RJmCvSweMgNEGlxB03W+ZW+0ACenkI+z0bt8qV+LkkrGpTYfP5K8FqEPNf5OjVLwHu97J
+	 nzHR0pdEJ4+0h2cjpUH1QxmfHXv2H0/T8nv8SnO8GoWSIbJ2x/LD4G0KVR8FO4RqpKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992042;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=VsNKBFuwoVXq3zzDfINw2GBvoC+Q8ouxF2nS7Fa8qu0=;
-	b=VJhbNMXVZ32BFu4nVSFoEdwd5JYlPpW21XrmLcgTI/a0jA22OM29ZnfFMLw4xx12dBfN
-	 jgf6f3ciNyXxNvo2XrQ6rMSOit6Zh5eOCIc/K53BJuBiS7Ml1KtCW7k+xgzpWLFf6CUit
-	 PFzUOntL7QprYMPpeaGnlucJaj4eUfqrtfXE1e/EIba3Gorf97DtkY1SLYzV+8nVcBwQ/
-	 KJDIC4FlAnPX0IfSEicGAwZbtbBtZfrFgRi18xf/9oAVxuE9813I2TMpLHSc7pAYu5wtA
-	 zr99xvqVskEmtCOyxUH1uY50bzjqxoPBY/IuU4/QVc08dfsgPAALaGLv3RMVZjeHIzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992075;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=zptM4bkD7/jRnh5Oo44NV4CQ3zT6FLQDuMPAkSDOGwk=;
+	b=i0Uzstquo0GgkmcwR8BLU1CfTh2xtM93QCPZxLv8m+ZA3t/Raq8BFPyMoQ7UM8P0BY+7
+	 k9zL1noTAcEpgF28u8Fr5umnbPdz3OjRdroYuqjPB3RZe5L8ur4sawbHiL1Ntw+2oB3zQ
+	 Zza+Mhe0CkaayJfarphkEIt0JRFI+GYx9+RRx1TfxL4u4o9C6lZhP4zBkTrlQkTzv5Lg8
+	 GT+9i3EicuDJQ2dSsAFipizicEXfK9W479Scln4FWMV0QX2SrpbdYkFXp4O6BQ1vf/wvt
+	 mkB4xqaeERcn4d6lAcdLcDxDpoKUmYJax7HfoZ473Ey3onxJIO7OSKpnqatxQKodarQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=dCc7uRpI;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=RY4SNnth;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5626B606A31A;
-	Fri, 11 Dec 2026 12:27:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5626B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A68606A31A;
+	Fri, 11 Dec 2026 12:27:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05A68606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=dCc7uRpI
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=VsNKBFuwoVXq3zzDfINw2GBvoC+Q8ouxF2nS7Fa8qu0=; 
-	b=dCc7uRpIzZ43how6yA8OeLygWpuFKM6UPTiTDxU00yo3PQ33dp0F4Z6CI/ko1N6uqHFVg2mrmN5
-	D6TA2K5UfeiseAISMkJB6HWHHIoBA+hMwneJQtckWal9o6UPvd8EsjGAS9X8cqGdfnmMTwnHpq9ER
-	V0A2YFhlYJFgAOyzgqQ+0GVBJ9Oojx+RyIzCc8Bh4RC+iVOBmICdCYq2/SkF+rXizHDxMXAzik58u
-	4aI1SV3H0fBmaJTVUDvJ4PpGgd5E+k3sKq1eNAsp4hEAe9SPM4K+FbW25Qu24HCOnWnpjvNeizM3H
-	8R5pUrTCtIrnAxKHfccmA8nrjr17bLSvyxAQ==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xbziX-00000008304-21MM;
-	Fri, 11 Dec 2026 20:27:18 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 11 Dec 2026 20:27:17 +0800
-Date: Fri, 11 Dec 2026 20:27:17 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Fang Xieyan <fangxy@xiaopeng.com>
-Cc: davem@davemloft.net, linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] crypto: scomp - Bound the single-page source scratch
- buffer
-Message-ID: <axvsJc3ePXZVUDic@gondor.apana.org.au>
-References: <20261204081833.32720-1-fangxy@xiaopeng.com>
+	dkim=pass (2048-bit key, unprotected) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=RY4SNnth
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Cc:To:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	Message-Id:Date:Subject:From:From:Reply-To;
+	bh=zptM4bkD7/jRnh5Oo44NV4CQ3zT6FLQDuMPAkSDOGwk=; t=1796992073; x=2112352073; 
+	b=RY4SNnth5I6U+LtI1smWbE9GHIvZjvQjqRoikRUisi4G9g9nMdyCE2oCh0bowad84g9vhuy3YEb
+	PW89RBQ3v9jlL99vzVfvWR8tSoqzgHbTXBQ0J6zZ8n35ciCEO3DGTMLxAM9DDUaiZK5xSyX1rz1+5
+	NYen5fZZvvoTJLixRtn0JzySG8dvykKsBJAoPARd3B3ZA64uuHdOSA9TGiduE6AIDXpNWg/bdxQOr
+	pOEybkJMLQUI8job3cvpnX0YqxgDyjTXwexJcyvtkjykcsOMQd9KCFq/ptNhl3LKWnIhiG1RnHa+G
+	oazV64hX+2qDjIQoD+w6Au02rvupNbrsnrKA==;
+Received: from [191.19.134.178] (helo=[192.168.15.100])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+	(envelope-from <andrealmeid@igalia.com>)
+	id 1xbzj3-00000004qwG-221H;
+	Fri, 11 Dec 2026 13:27:49 +0100
+From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
+Subject: [PATCH v10 00/14] futex: Create {set,get}_robust_list2() syscalls
+Date: Fri, 11 Dec 2026 09:27:51 -0300
+Message-Id: <20261211-tonyk-robust_futex-v10-0-b67ace9ff926@igalia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,68 +61,174 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204081833.32720-1-fangxy@xiaopeng.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23Q3WrDMAwF4Fcpvp6H/CPH3tXeY4zhxHJrtsYjS
+ UNLybvP6VjLiC/PQfoEurKRhkQje9ld2UBzGlPuSxDwtGPdwfd74imUgkmQCFIin3J/+eRDbk/
+ j9BFPE525AR+Igu+MQ1YWvweK6XxT395LPqRxysPldmTWa/vLoYQaN2sOXAipwClCF+g17f1X8
+ s9dPrLVm/FhGGmqBq5G44TToQ1k48Ywd6OcklXDFAMwkgdADzFsjObPMODqr5mbYgQBDp0TAmW
+ 3MezdEGWgathieB1JN0opL+3GcA9Dgq4arhiNVsHYoK1t8Z+xLMsP9DE9BgoCAAA=
+X-Change-ID: 20250225-tonyk-robust_futex-60adeedac695
+To: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Darren Hart <dvhart@infradead.org>, Davidlohr Bueso <dave@stgolabs.net>, 
+ Arnd Bergmann <arnd@arndb.de>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Waiman Long <longman@redhat.com>, Ryan Houdek <Sonicadvance1@gmail.com>, 
+ Florian Weimer <fweimer@redhat.com>, Gabriel Ravier <gabravier@gmail.com>, 
+ Thomas Gleixner <tglx@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ linux-api@vger.kernel.org, kernel-dev@igalia.com, 
+ libc-coord@lists.openwall.com, 
+ =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
+X-Mailer: b4 0.15.2
 
-On Fri, Dec 04, 2026 at 04:18:33PM +0800, Fang Xieyan wrote:
-> When a non-virtual source scatterlist cannot be mapped directly,
-> scomp_acomp_comp_decomp() copies it into a per-CPU scratch buffer that
-> is exactly one page (alloc_pages_node(..., 0)) yet passes slen straight
-> to memcpy_from_sglist() without checking that size, so a multi-entry
-> source totalling more than a page overruns the scratch and corrupts
-> adjacent kernel memory.
-> 
-> Restore the source limit dropped when the scratch was shrunk to a
-> single page: at the top of the function, reject a non-virtual source
-> longer than a page with -ENOSYS, mirroring the destination side.
-> 
-> Link: https://lore.kernel.org/all/20261128145056.78807-1-fangxy@xiaopeng.com/
-> Fixes: 2d3553ecb4e3 ("crypto: scomp - Remove support for some non-trivial SG lists")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Herbert Xu <herbert@gondor.apana.org.au>
-> Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
-> ---
-> Changes since v1:
->   - Moved the bound to the top of the function as a single explicit
->     contract, dropped the mid-function bail (and the added out: label
->     and goto), and used -ENOSYS to match the destination-side limit.
-> 
-> Boundary analysis:
->   - src_isvirt is true for DMA/non-DMA virtual sources; those take
->     src = req->svirt and never enter the "!src_isvirt && !src" scratch
->     branch, so bounding only the non-virtual path cannot reject them.
->     req->src and req->svirt share a union, so the existing
->     "!req->src" null check still passes for them.
->   - Hibernation (kernel/power/swap.c) is the concrete caller that must
->     stay served: non-DMA virtual sources of up to
->     bytes_worst_compress(UNC_SIZE) (139333 bytes on 4 KiB pages) run
->     through req->svirt, so !src_isvirt leaves them untouched.  zswap, an
->     SG decompression user, stays within entry->length <= PAGE_SIZE.
-> 
-> Testing:
->   - QEMU/KVM, KASAN probe build on d998a300b881 (7.3-rc7) with a
->     built-in lzo trigger and WARN_ON_ONCE(slen > PAGE_SIZE) at the
->     scratch copy.  Baseline: a 2-entry SG source with len0=2048 and
->     slen=8192 warns at crypto/scompress.c:239 and still returns 0, i.e.
->     the one-page scratch is overrun silently.
->   - This patch: slen=4096 -> ret=0; slen=8192 -> ret=-38 (-ENOSYS) and
->     the probe no longer fires, so the copy is refused before it happens.
->     A single-entry SG that is directly mappable at slen=8192 goes from
->     ret=0 to ret=-38, pinning the SG contract where there is no
->     overflow.  No new WARN/BUG/KASAN in dmesg.
->   - Hibernation shape, unaffected: non-DMA virtual source, compress
->     slen=131072 -> ret=0 (cmp_len=131590), decompress that back with
->     slen=131590 -> ret=0.  Herbert's unconditional check turns the same
->     compress call into -ENOSYS, which is why the bound is scoped to
->     !src_isvirt.  This is the acomp call shape, not a full
->     suspend/resume cycle.
-> 
->  crypto/scompress.c | 3 +++
->  1 file changed, 3 insertions(+)
+This patchset creates two new syscalls {set,get}_robust_list2(), that allows for
+setting multiple lists per task and using 32-bit lists on 64-bit kernels.
 
-Patch applied.  Thanks.
--- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+ * Use case
+
+The use-case for the new syscalls is detailed in the last patch version:
+
+  https://lore.kernel.org/lkml/20250626-tonyk-robust_futex-v5-0-179194dbde8f@igalia.com
+
+ * The syscall interface
+
+Userspace have access to two sysctl to get the list limits:
+ - futex.robust_list2_list_limit: the number of robust_list heads per task
+ - futex.robust_list2_elements_per_list: for every list, how many elements can
+ it handle
+
+After that, userspace can set a robust list like:
+
+  idx = set_robust_list2(head, 0, FUTEX_ROBUST_LIST2_FLAG_NEW_ENTRY);
+
+On success, idx gives the index on the robust lists array that where head was
+set.
+
+Getting the list head for this index:
+
+  get_robust_list2(0, &head, idx, 0);
+
+To clean such index later, userspace can use:
+
+  set_robust_list2(NULL, idx, 0);
+
+The kernel guarantees that an index returned by NEW_ENTRY is an empty element.
+Userspace is the responsible for not messing up with the list.
+
+The commit message that introduces each syscall has the detailed information
+about the interface.
+
+ * Testing
+
+I expanded the current robust list selftest to use the new interface,
+and also ported the original syscall to use the new syscall internals,
+and everything survived the tests. Tested on both x86 and arm64.
+
+Also tested with glibc's tests nptl/tst-robust* and nptl/tst-mutex*.
+
+ * Changelog
+
+Changes from v9:
+- Use RCU to protect uintptr_t *robust_list from race conditions
+- Added READ_ONCE/WRITE_ONCE() to list index access
+- Fixed selftests issues, like out of bounds array usage
+- Added COND_SYSCALL() stubs 
+- Legacy syscalls can accept unaligned addresses, so don't use bit flags in the
+  pointer values
+- Refactored alignment check for set_robust_list2()
+- Fixed build for 32-bit kernel
+- Link to v9: https://patch.msgid.link/20261204-tonyk-robust_futex-v9-0-743d68d488b5@igalia.com
+
+Changes from v8:
+- Simplified the syscall interface. No more CREATE/MODIFY flags.
+- The code itself got much simpler as well, without the switch case multiplexing
+- User can modify any index at any giving time. To create, a flag
+  FUTEX_ROBUST_LIST2_FLAG_NEW_ENTRY returns an unused index
+- Reordered the preparatory patches
+- Link to v8: https://patch.msgid.link/20261115-tonyk-robust_futex-v8-0-a4fe47333a28@igalia.com
+
+Changes from v7:
+- Expanded the selftest for more corner cases and error handling
+- Fix a lot of Sashiko findings, including:
+- Refactor handling of 32-bit lists in get_robust_list2 
+- Fix legacy 32-bit list creation overwritting 64-bit list
+- Fix 32-bit list never getting cleared
+- Fix corrupting error code
+- Fix logic for modifying list elements
+- Link to v7: https://patch.msgid.link/20260925-tonyk-robust_futex-v7-0-d1095991152c@igalia.com
+
+Changes from v6:
+ - Interface now uses CREATE/MODIFY semantics instead of SET. This allows to
+ both libc and app to use the lists without conflicts.
+ - Rebased on top of mainline, including the new VDSO changes
+ - v6: https://lore.kernel.org/r/20251122-tonyk-robust_futex-v6-0-05fea005a0fd@igalia.com
+
+Changes from v5:
+ - Complete interface rewrite, there are so many changes but the main
+   ones are the following points
+ - Array of robust lists now has a static size, allocated once during the
+   first usage of the list
+ - Now that the list of robust lists have a fixed size, I removed the
+   logic of having a command for creating a new index on the list. To
+   simplify things for everyone, userspace just need to call
+   set_robust_list2(head, 32-bit/64-bit type, index).
+ - Created get_robust_list2()
+ - The new code can be better integrated with the original interface
+ - v5: https://lore.kernel.org/r/20250626-tonyk-robust_futex-v5-0-179194dbde8f@igalia.com
+
+Feedback is very welcomed!
+
+---
+André Almeida (14):
+      futex: Use explicit sizes for compat_robust_list structs
+      futex: Make exit_robust_list32() unconditionally available for 64-bit kernels
+      futex: Give a specific head pointer to exit_robust_list()
+      futex: Introduce futex_get_robust_lists() and futex_sched_data::robust_lists
+      futex: Create exit_robust_lists() for multi-robust list
+      futex: Use the multi-robust list infrastructure for current syscalls
+      futex: Expose robust_list2 limits via sysctl
+      futex: Create set_robust_list2() syscall
+      futex: Make futex_task_robust_list() get list by index
+      futex: Create get_robust_list2() syscall
+      futex: Wire up set_robust_list2 syscall
+      futex: Wire up get_robust_list2 syscall
+      selftests/futex: Expand for set_robust_list2()
+      selftests/futex: Expand for get_robust_list2()
+
+ Documentation/admin-guide/sysctl/kernel.rst        |  13 +
+ arch/alpha/kernel/syscalls/syscall.tbl             |   2 +
+ arch/arm/tools/syscall.tbl                         |   2 +
+ arch/m68k/kernel/syscalls/syscall.tbl              |   2 +
+ arch/microblaze/kernel/syscalls/syscall.tbl        |   2 +
+ arch/mips/kernel/syscalls/syscall_n32.tbl          |   2 +
+ arch/mips/kernel/syscalls/syscall_n64.tbl          |   2 +
+ arch/mips/kernel/syscalls/syscall_o32.tbl          |   2 +
+ arch/parisc/kernel/syscalls/syscall.tbl            |   2 +
+ arch/powerpc/kernel/syscalls/syscall.tbl           |   2 +
+ arch/s390/kernel/syscalls/syscall.tbl              |   2 +
+ arch/sh/kernel/syscalls/syscall.tbl                |   2 +
+ arch/sparc/kernel/syscalls/syscall.tbl             |   2 +
+ arch/x86/entry/syscalls/syscall_32.tbl             |   2 +
+ arch/x86/entry/syscalls/syscall_64.tbl             |   2 +
+ arch/xtensa/kernel/syscalls/syscall.tbl            |   2 +
+ include/linux/compat.h                             |  12 +-
+ include/linux/futex_types.h                        |   9 +-
+ include/linux/syscalls.h                           |   5 +
+ include/uapi/asm-generic/unistd.h                  |   7 +-
+ include/uapi/linux/futex.h                         |  21 +
+ kernel/futex/core.c                                | 214 ++++++--
+ kernel/futex/futex.h                               |  16 +
+ kernel/futex/syscalls.c                            | 108 +++-
+ kernel/sys_ni.c                                    |   2 +
+ scripts/syscall.tbl                                |   2 +
+ .../selftests/futex/functional/robust_list.c       | 601 +++++++++++++++++++--
+ 27 files changed, 921 insertions(+), 119 deletions(-)
+---
+base-commit: 3e9cee9d48f86ed6a7be517bd75d11ac381836fd
+change-id: 20250225-tonyk-robust_futex-60adeedac695
+
+Best regards,
+--  
+André Almeida <andrealmeid@igalia.com>
+
