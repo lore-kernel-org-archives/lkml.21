@@ -1,101 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796980224;
-	b=w88Dt2VNWfLaalXcD/vkhj00J4NAQRVPGE13IBCyq9U/cgCqDg2FrIrdXIV4kOiRGmqw
-	 JhRpxzen/0C1Z9boGlB7qJ9aVMjWF4TlhtvxCpAoWAFAYZpip8m3MhwKD507XaBmbY6Ea
-	 0x7nhd/B5QMt7osibfIigX5a2bn9EWtZQA5oAmx20G3p9dTSvfnuiS0mcjAS4YkV1XYyk
-	 HrANOs7rjM/tjj0zL5noa8IVb1MM6jLplRBhfx6Oy5cmH4hlp89gMI5yx+GbfQlnC3Ekt
-	 JDxonY5K6i1OOTwfPgkXH9ZyvAu5AvzKJcN1C5hY0QA/58OnK8CKmK9arWyA8RKjBBQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	b=sVjDeIaibCODj1AWHhREbT2IYvPxxDC2IL0N14eyLVmTQfXZCO7m5m9AoApAAO2J9evH
+	 tv0JsJsnSrT6mWpMoMYGbh/q97Eu2QO4L7gtdB9PL/yYojfb2EoBL5HEK8ymBetBnMhWq
+	 KyggutqFg0dwfwnjKim6wb+7PxeFU/6f2oW2KtmFTpxesQYYNcSf4h4dNOqlrUw9/I0wp
+	 XjtKJl0tu92ZxK34XqT+K01vwNI1nxfCeug4DckTVmyB6xXoWzKkl9626fb7F5tLoH1AM
+	 kxWtf518XR/lvFA6L0SOoEHW00X2HLvh0r8DMHsOlVP3NL4FDi8yODhWmgWZTKqEK4A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796980224;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Z1KNvsz3+5vhbyEriJD1wW1nrN6Z/BAQgoNlxzbD1Xc=;
-	b=OSU7Mf4tFfJ/MNsqlE9D02VWCFIarexvrVD9fvtkFlhq3nh+UDlMV6gHXPWVBRNtUzxB
-	 oLSUWzjU8BC0pWNX05VGO2I+hCCuL/J/C9T/PnNV8LPUiPecxmoGpvdQWEm2cnPaVmEeI
-	 VZSIYahT95mNbo4VjVnd9EfQmCpMwM0fDSHWaoaK2C6KbTnFwXMsPUobNINzkz98Vq4pz
-	 sbLQzc5t7el6fe/oNt3phaDoGql4FfHcF3AJ+QVbffjNK4XgabmXYVi0NQcCijortGFXP
-	 zAZ2il4AgAAmGDCQil+Jeeh69Ioi271MB0VoWhWGwzg4SxknyiyjHzvPyt+/OovdbVg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flipper.net;
-	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=NADDQJKI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=q6zUfpaZ7bGUZdSqIFYHm4eM2J3HnH6eaYBFdyvyyH0=;
+	b=sqS7IGufFnQfd3TZBPjFD7glrIXC0HoIIH6XD7ocuxHGQMeAdzgTj8aIVqMib3lrfI2t
+	 ARISP1Ld09U9VaBT7Rwt0Vi/8z2t0oqqlkhE1RQ5lEoNG4pEHV+JSXtzNRARCrvXk1VDc
+	 S1ZywPZgbNDVjTOsv2amvyHDVSFDBzsT8flQQkdrLTM6LbFyjsl4KVgOCYEUDu3EO4tG8
+	 ij+EWwUEYFOiDp1qw28aOg7ZnYAPqSZ3lgFNaadQN7h7oLfkzMT/aXG6FrFa0jUHvB8/X
+	 OT2PEJvPWY9DN22bHQJ59UZK1nKj3TQ+BX3dAR6UIgySYpRSu0xSHIcfpTPGCv4+MUA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=oNUy1S8r;
+	arc=none smtp.remote-ip=195.10.208.62
+Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB41F606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:10:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB41F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6F61606A31A;
+	Fri, 11 Dec 2026 09:10:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6F61606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=NADDQJKI
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c525b413cceso82820966b.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:10:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796980222; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TREaox9Ht+OAaX9rOl91ONi6sXXZpIpN3S87bt2Msniv4INrrC7FuvaI9qeZSPo5Cj
-         S36owCgGwQVdH3Boid3qb1SVQhZWs7betADWyWkIb69p/EU+sfI2Ix0h1HLZQCTZQSss
-         qzXYquxs+AyfB6Zb61ZYoBQ0gi3E4AXRM3gsgiHUMM6ObTIA1XqDUsJiaqlKYNJBLW4d
-         G/Dq3y1n+eMkgHSFfJDk2J0KMvBmLRxpYRbNs4M6kHBDqRe9Cb0AjkX4vNlSzMcsdJkP
-         MrHM/astMS0hU1/SAx3tMWWXD5RlgNzYfUKrUUQHnxLs9Ye1BNgft965peLpiOIsRjr6
-         5bOg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Z1KNvsz3+5vhbyEriJD1wW1nrN6Z/BAQgoNlxzbD1Xc=;
-        fh=CDUCGnraVzbpXwPLFllFnjcWgDLTFdRmfWE8LCJdkeU=;
-        b=XAyEgoYmEcWtYIrzMbzUd9O5ZNhMI8Jk32JjcRC+ha8HSa4fmkvky5bhYX/qRD2Ntf
-         gNNzisXEoXqWRHhlX9921dFC/hn5HrF7CFggEDBtyVs3MrVJ3ZonVnHecw5Y1/GY9ZNC
-         QbVt/FU0xauuP1G/PwXsvytG/IOgiCRkFsCvMeOV+B/YkI/GerCWqH1FivNm2Ym/bUEw
-         YBbKRQgk9gLik/kbdULnT3cyVSfJErkI2PjY8Ojvl6R/Ycs0RErN3ZVwQO/fH3D0vl5S
-         4dRYwKkVCAWxlOGaQ1CSQ4+GMjzqBgYY6L3Skp/rj8XMcMfq6xO8I0OsGpFA+P+B1KmY
-         Yn5A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1796980222; x=1797585022; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Z1KNvsz3+5vhbyEriJD1wW1nrN6Z/BAQgoNlxzbD1Xc=;
-        b=NADDQJKI637nSk0mD+1/7z60L5KcNf1g3Wkj+39aeZ2IQHtMz/sX1nCogabvIvelj4
-         DNZNEZIxdDQLyOBjDyqvgjY4uajoU8Mu1TKOwsDyyGwo6LYy8VosrE6dYDTtx7j+DVZZ
-         qyX4k9BgdPHt8scBwDfT6t0mZSM4x2fomW7hniiAI5qxOYoBbSGY3a1MKACWRcIM8aEc
-         ODZpZqgMyW8eOkPKKUviwwmALD66jKlBY5zn6Hd923qOgvdtMxU9e3xeYlg0ICH5awaT
-         BBdDY0I7g5P07QB4db87FbmetpWcb0FjkVGHUN4o22UA3SwSbJeejpJ2IcBsbSvvWo9G
-         +5sg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796980222; x=1797585022;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Z1KNvsz3+5vhbyEriJD1wW1nrN6Z/BAQgoNlxzbD1Xc=;
-        b=hlm5AydvWWtuKVFH4OEutDiIvmQLC3/cE17XN+M3pLyGao7Z9vkff+fMVCO0hF5INE
-         Tk2S55TL4bbo0Cuk9TFR7hagYFixhaWAuvfblAlNVQ3diYfufQPpD7JdcvkVgGoxpM5I
-         dZ1oAniwWRFSS8EEpuASFFIvn8Kwk2AaDBpn07SIcbiXUXgArA4GSOVmOP8nAwD5+qJ0
-         QPoDdymTDDqmo+JbfJ2K9pT0JF4ggoOOdPHIMHXhMrEVK7EDws2qLn13Z7PqLA+CNJxy
-         PrdmrCVZ2GL+qlz3GVqHGVP+bX1YONIEDKzrvdaW1WHXn77rSHakW6yCh7/3h7ihaRRi
-         yoBA==
-X-Forwarded-Encrypted: i=1; AL+hErHvFtUrUv+aCiGHi0b/hdUbbwYVwFkoNgrQ4gQ9ipExPReyy8zWeBKjMAdPOt3uGb2c9eFRJN3x22SFLiI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEduCvrtRUQ57HxZEC55fLpcXX+JyVNjew9+emFVFk6y1EILUmf
-	ac0sJh7PrHTIV8uNIbNhaqpmCs+fkbjfHarMCgShL+p20UIP6u8+1Mc/HgQELECV8N2PQMYVOG2
-	oTEqd3QlI6MOh2FvHsAu8F5/ihEuX4RVqfKThwFlO0Q==
-X-Gm-Gg: AZFdTZfWefdDA7Z6KAHq4H5MzOsqA6Tov7Ro1EtvbxKGm0i8kJqzHQDvwoIjIAo2UhH
-	SPUP5Eh7gwN/SuSBVu0JFll7NKZMiAcW6aE9dJ4JJXysVjzxL5lYsfZQqvx5sGLoBTMW3xrpLT5
-	gjzJLd3/4dTx0ytxtKAkDVkhVho1Uwy30q6iXnpN8exolV34UCR07XzUFol2CHRghkJrIbusLlc
-	WLLEEPPkSTu+8Lw0+WqAr3WTrnv/7lapADiM9GFIsDojNTQn2EhO2IPSc2QmonHSyqo+oJsLQRu
-	YL2maydlcT1XI/vzvj2vLutpzjCF5SV9jYEUTKSFaqo1rGXQQVWRTuKmFSG4H4eysolvrr74kLx
-	hn6YZJlKemHV2GNkWgFEiMH/FFKbc1rwX6nUfbkwIkI5W9cXKJoWOqWV81jMkI1b57gX1AKQiVO
-	9K6OuiX43GDyJVAU0=
-X-Received: by 2002:a17:907:1ca6:b0:c55:48e6:d65e with SMTP id
- a640c23a62f3a-c55d11832d2mr117359066b.34.1796980222192; Fri, 11 Dec 2026
- 01:10:22 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=oNUy1S8r
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jm3gv3yPjzKnwF;
+	Fri, 11 Dec 2026 10:10:19 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796980219;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=q6zUfpaZ7bGUZdSqIFYHm4eM2J3HnH6eaYBFdyvyyH0=;
+	b=oNUy1S8rRLVtI/lwgKUDBmb0skPLdHNBAq2Ov53l9KAwO/6qppruUOSDwbqsNyIL9LqkBT
+	ZvXWBQS7Q8W2PAoMFHiDxk2Q+TX/WRbFddvXZ1mN5kI0K2KCDb9rQtM2MJ7cxI6H4U23Jc
+	py5V8YZGfw3t8OLQkPSEJr9JIe2wbhNfvzCPoIhZrQlM8YazwArbTgmd4v56Jj0Bvlz+Vl
+	Ru8pB2S5Z2gDQucn8FEpyTN4WESTl8NQxXQqQ7qOsJtMPLHfAXaMKrn3IOTRRGFKrpoJuT
+	2fDJMxA/+ih1HpTJ1OGqrNiVMqeI4ULRiZCpMS0ih51mIB5sBMIsrmwBGnRj8Q==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org,
+	dsahern@kernel.org,
+	idosch@nvidia.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	linux-kernel@vger.kernel.org,
+	antonio@mandelbit.com,
+	dahern@nvidia.com,
+	andrea.mayer@uniroma2.it
+Subject: Re: [PATCH net-next v2 2/4] ipv6: check nexthop-object dsts under RCU and require their route
+Date: Fri, 11 Dec 2026 10:10:09 +0100
+Message-ID: <20261211091009.138589-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179691919360.3148.4257237181846587782@kernel.org>
+References: <7130199338cdd4966b7493378147a2bf86f68c6e.1796746099.git.ralf@mandelbit.com> <179691919360.3148.4257237181846587782@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,103 +84,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net> <3261c7ae-9fd0-47ad-98f7-0acfd77f17ff@bootlin.com>
-In-Reply-To: <3261c7ae-9fd0-47ad-98f7-0acfd77f17ff@bootlin.com>
-From: Alexey Charkov <alchark@flipper.net>
-Date: Fri, 11 Dec 2026 13:10:14 +0400
-X-Gm-Features: Aa3M54rvlOczYqxT9M0pokKvRL9DK_2gin0uIv-Gh1W5u17n_U9v6LQKilQPzkE
-Message-ID: <CAKTNdwEZMaXtS+qdG7Z=XqERJvVWcaKaCX+inXMZ2gb2TfCNwQ@mail.gmail.com>
-Subject: Re: [PATCH net v2] net: stmmac: Stop the DMA on shutdown of platform devices
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: Heiko Stuebner <heiko@sntech.de>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Roger Chen <roger.chen@rock-chips.com>, Frank Li <Frank.Li@nxp.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Fabio Estevam <festevam@gmail.com>, Keguang Zhang <keguang.zhang@gmail.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
-	Jerome Brunet <jbrunet@baylibre.com>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
-	Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, 
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
-	Romain Gantois <romain.gantois@bootlin.com>, Jan Petrous <jan.petrous@oss.nxp.com>, s32@nxp.com, 
-	Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, Yixun Lan <dlan@kernel.org>, 
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Emil Renner Berthing <kernel@esmil.dk>, 
-	Minda Chen <minda.chen@starfivetech.com>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
-	Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, Fu Wei <wefu@redhat.com>, 
-	Jia Wang <wangjia@ultrarisc.com>, 
-	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Giuseppe Cavallaro <peppe.cavallaro@st.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, netdev@vger.kernel.org, 
-	linux-stm32@st-md-mailman.stormreply.com, imx@lists.linux.dev, 
-	linux-mips@vger.kernel.org, linux-amlogic@lists.infradead.org, 
-	linux-arm-msm@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
-	sophgo@lists.linux.dev, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, linux-sunxi@lists.linux.dev, 
-	linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-mediatek@lists.infradead.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jm3gv3yPjzKnwF
 
-Hi Maxime,
+On Thu, 10 Dec 2026 16:13:13 +0000, netdev-bot+sashiko@kernel.org wrote:
+> Should this patch have a Fixes: tag? Both the early return before
 
-On Fri, Dec 11, 2026 at 12:49=E2=80=AFPM Maxime Chevallier
-<maxime.chevallier@bootlin.com> wrote:
->
-> Hi Alexey,
->
-> On 12/10/26 09:42, Alexey Charkov wrote:
-> > Close a running interface on shutdown, so that the DMA stops before
-> > kexec hands its memory to the next kernel. Do it in a helper shared by
-> > the platform glue drivers, as none of them but dwmac-sun8i has a
-> > .shutdown callback and nothing else on the platform bus stops the
-> > controller: received frames otherwise keep landing in buffers the old
-> > kernel had posted, until the next kernel probes the device and resets
-> > it. Leave the PCI glue drivers alone, as the PCI core clears bus
-> > mastering ahead of kexec.
-> >
-> > Don't rely on userspace taking the interface down first, as kexec-tools
-> > does by default but not with --no-ifdown, nor an initramfs loader that
-> > issues the kexec syscalls itself: on an RK3576 board with the link up
-> > and LAN traffic flowing, the next kernel then fails to unpack its
-> > initramfs ("ZSTD-compressed data is corrupt") or oopses later, with
-> > frames sent after the handover found in its memory.
-> >
-> > Leave an interface armed for Wake-on-LAN alone on power-off, as closing
-> > it detaches the PHY and asserts its reset, while a running DMA is
-> > harmless once the power is cut.
-> >
-> > Hook the helper up in every platform glue driver, and call it from the
-> > dwmac-sun8i shutdown callback ahead of the PHY power-down there, which
-> > leaves the DMA running.
-> >
-> > Cc: stable@vger.kernel.org
-> > Fixes: 47dd7a540b8a ("net: add support for STMicroelectronics Ethernet =
-controllers.")
-> > Suggested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-> > Signed-off-by: Alexey Charkov <alchark@flipper.net>
->
-> That's better, thanks.
->
-> However I think we should split that :
->
->  - Send to -net the new helper + rockchip using it, as it's the one
->    you've tested on.
->
->  - All the other glue conversions should go to net-next in a separate
->    patch (once this one is merged in net, then net merged into net-next).
->
->    We can't test on all these and having all of that in one
->    patch will make a potential revert break RK again.
+No. As Ido put it [1], Fixes tags on net-next patches are for problems
+that only exist in net-next, and the review bot's requests for them on
+net-next patches should be ignored [2]. That holds for every patch in
+this series, so I won't reply to the Fixes tag findings on it any
+further. The v3 cover letter states this once for the series, although I
+don't think Sashiko reads covers.
 
-Sounds good, will do. There are also some valid suggestions from
-Sashiko, so I'll resend v3 for -net with those folded in, and then
-follow up with non-RK platforms separately.
+[1] https://lore.kernel.org/netdev/20261202160249.GA2795090@shredder/
+[2] https://lore.kernel.org/netdev/32654b3f-76ba-4830-b351-1bfcf93cf740@redhat.com/
 
-Best regards,
-Alexey
+> ip6_dst_check() now rejects a sernum dst whose from is NULL. Does the
+> lookup side keep handing that same dst back?
+[...]
+> One option is to also evict a sernum pcpu_rt with a NULL from in
+> rt6_get_pcpu_route(). Another is to move the from check into
+> rt6_is_valid() so both callers apply the same rule. Would either of these
+> work here?
+
+Yes, I'm going with the second suggestion (check rt->from in
+rt6_is_valid) in v3.
+
+-- 
+Ralf Lici
+Mandelbit Srl
