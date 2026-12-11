@@ -1,130 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.179
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796956445;
-	b=5Rx34klVuDfF77WXfYpJwATJGTpF8y4oS4YBBnPUadVBVeJ8qVLNhLRgccOAz8dUjl0B
-	 rYnOxrVC6QqWkjjVJ/tmDprZ2FB/VC+UGLjrZfp0wtEFvvhP/8LvCuyPB4uufri2H0Ruq
-	 Eormi05svye2IRq6ZLX9tNeMI6Lt67FKPTgBeiLam8yntjS8LBc6n8RUS09mV5fPYD6+d
-	 2VixLkvaB08Imn6tgU/CgfUe+DZx4vt7/8wXxWc5a2JcxLskrQKdEIjNR3cycEcSgvy3z
-	 VQTDiMnRwWWXyz4SJySWgAQXplMIypQ7KN7u2v2qsVMgsqxp0Uad03UBXEj6yfJuyJA==
+	t=1796956446;
+	b=NBvqMyajBlsQfoivkGalnFBPZIFgEuOGX7Myw7w3hKmdLLrQ7ZY+xfSoDsByTBwKvIl7
+	 +V2rTBbZbAIyWEn+0WcGPVT0VlvYR54ZZnSXCEOSbKQKG/6fWM3ci/W+w5qFkhk5R6kTM
+	 bSuRqLIWghKTrD9osvE+MxRLjVROiFLIqU4GSpHMJ6mZc5XqxDo/rCM+F59GbOv0dtRnW
+	 LCgUWjHcp7hAMPgIqJQUbmD+C60qdmDMEn565g38xual9F5hQl60kayasOGaGcwxdshTK
+	 HBkI/88dGpfRzyxsuxSUVFSEoAtyxu7mxxt2//Eh3qqS6TFHM30ZkZ+g9tCYSajkyzQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796956445;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=pqq+mun9XmuHtLxqJl2WOtAqiB/atjScBOHFlG4EJyw=;
-	b=JYvC6FoqZX6LRaE/yhN1xGNda3FNZg2dY5v6VX9EKtoOwTPmpdMyTf1GrTjboP+Udqw2
-	 Oj9DiapSFZ4TLOFRublH/TwW+ghBxlV8t9uHrSo38z250wtdqtIe627I1ttfm1wB0CRV3
-	 Uasz/lBlKoGa1146Q4NnaIVbpi+pvRsSYOUMqf9Aejwp3nvn6h3HusOjwS2pvbbLeCgsu
-	 7geMKgGGU0s72tSrzFeRiOLdfu8fzlcvcggUMbZ+chRYmABrLwmZweFg/4Vg0xX9Se8Br
-	 /9sU8XL3JUgg8OUOsg0BVvGopvXVq5h1g+p5iM5KPGdNeUtNv4frpDF+dsNMIYxn/Mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796956446;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=EFhasztJLSES17eSxQn3vt5RX4s4r0NkQzxcjU35+LI=;
+	b=1wccqTxLU/NK8yqtWpF8xAnihqP8BO+r72CrHKf7+4hNyNKguWLFiTWAGsh3lqhJqcKe
+	 EAf+Y+ZKmR6ok9J+rOYLBhujOZJfwqEDpTqr0S3aGtonsQtV4gcEF4m/wHU1dgFZ9NkWH
+	 TEC94scWhkEZSBfaPJXB5Vqsc5Mnw1k/cT4SGWkETDWXR4543akP4X4rWZE//tw9CYr71
+	 3BEHLuAhR7vzHeLW8Sby93uuYi3b/5LnYDWp3nIazIITLiyD4eTQc3IoH3JNn1xPcwZK3
+	 IKqLcOjkRVggI7CMPplJjqzdcXKSUvWUD+u2/sKMZTmewB3B3XOP2N0oqj73+1iC1Kw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L4UoNWzk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0O2ysbvB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.179
+Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88085606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:34:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88085606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96A00606A334
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:34:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96A00606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L4UoNWzk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796956445; x=1828492445;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=uYS9rUi8Lt3HT5sj0/PyOX22sLlvmck9rQf+JiyYegU=;
-  b=L4UoNWzkEazszY5WreE2N5TCI9cQ/gpaY4qbIkPfV9L7/7HPaf1X86v4
-   o0tFgmZnLQ8fP/WGxkbrWxGBWaB4j6uSpaKdOmdKcFTNVdvb3Qp2nFNmt
-   9h79+qQ/NYKfZWIWqvZd06kbUB9VhmDhepwiEYLvdhkmvYoMO+ZW6p80o
-   5jK6aqqpFq9LjW7U1SO5Hv0k2UkbpCiYg9/nqb6VSeufTlgMd1UgyHyR1
-   jgC1aI7ccB0Jdg+R2pQQPdoDJSD/6LWFzlRSS4zOvXi6W0ixYGQSkmp+R
-   TnrmQB6XCWva/ztJT3B+IS5BlaOZW41W93e8E9n4pdOd3phmXtb+3C9tG
-   w==;
-X-CSE-ConnectionGUID: apCejHcdT52VvsLpHsmjoA==
-X-CSE-MsgGUID: c4f0CVR3RMOux36Ji8H/IA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="413695"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="413695"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 18:34:04 -0800
-X-CSE-ConnectionGUID: xsuRtoDrSl6b5N2gP+8ZnQ==
-X-CSE-MsgGUID: i+Cn0MbpQGqDXzPGemkvUg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15761393"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 18:34:03 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 18:34:02 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 18:34:02 -0800
-Received: from CY7PR03CU001.outbound.protection.outlook.com (40.93.198.16) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 18:34:02 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GXN/6tNh35B4HG3vf6oD2bKzcQRAaqanRTGGlq2MN1i6rqY1FlGnt+VDLQMLCxYHQ4kcAE/12hXaT2FJxDBuvD1GnNxmyTA0zOx2atCk3UDEnGpXi1gFglqymRIZD3a4ugVfEnntHLO4+i9gJxEa6aOhW/3yZZZQ0SzGGTWi4cwut8/PJddeJub2GwSBz0/xcTYbXEKWSrwuDX7zVGBYZ4FZxxo5FZjiYktbI7gSE7ClBzP84mnC5TVigNGl6JQWbNYz2BBxrd09WwB0MNC/HiiZqWVOOEq6O1T7PqMucgHwWaWrX6JwVF7Qn2iZvVLy8bQFfiIep4glIG68d/zP8Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=pqq+mun9XmuHtLxqJl2WOtAqiB/atjScBOHFlG4EJyw=;
- b=yUwjRD/MhOINQNYiXV9K7eYe2wEgjmx1NesiL/sxtUUjNfCONBlqQl6rZXy97A4u7VbwLcnSm3Iu+KLvAjlzvTAAMn4JaQ+vbzJpuwI+GAM9fthPu8owxVQlQurMALneebXOgK5XobCoj0Pgds6HOjWKf37nWjDlQxvBtn0FQ7iTCHP0+4WS1uTttWWwXkbpoOAbytOx+yCHU5m6fLc0gxzNgD9DU0K+qdyFcp55mqHULUsXD8lPkvWOxzvrOiCrfrLqoLnZ+LgyePV/B0wWD/G4bXmKFqKUwjczEmbnAb9G2B668xZVHNWqPiaabP5lGzPcL++dP1iIHZpTNEo++w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com (2603:10b6:f:fc02::9)
- by IA4PR11MB9443.namprd11.prod.outlook.com (2603:10b6:208:55e::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 11 Dec
- 2026 02:33:55 +0000
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::f57:a372:5509:48c3]) by DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::f57:a372:5509:48c3%7]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 02:33:55 +0000
-Date: Thu, 10 Dec 2026 18:33:44 -0800
-From: Alison Schofield <alison.schofield@intel.com>
-To: Yi Lu <cod2643377464@163.com>
-CC: Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>, Yi Lu <amatri@whu.edu.cn>, Jing Chen
-	<chenjing@whu.edu.cn>, Cong Wu <cnacwu@whu.edu.cn>, Ruichao Liang
-	<ruichao.liang@ntu.edu.sg>, Ira Weiny <iweiny@kernel.org>,
-	<nvdimm@lists.linux.dev>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] nvdimm: Free cpumask event attribute on PMU teardown
-Message-ID: <axthCLVK3tjG44le@aschofie-mobl2.lan>
-References: <20261209032904.411-1-cod2643377464@163.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209032904.411-1-cod2643377464@163.com>
-X-ClientProxiedBy: MW4PR04CA0221.namprd04.prod.outlook.com
- (2603:10b6:303:87::16) To DS4PPF0BAC23327.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::9)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0O2ysbvB
+Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-949589c1495so38032385a.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:34:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796956444; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DOnOiSIF/KyWhchbWr/sEFwpqd/ORn1SVPJPEpNtHUdV4gkW/Nfzhrq03Ds3C8f81G
+         ebAbbFgueAMQwGJDTzVDtYuNFvTPSZPXFVZBX/vsTwYonjSyFq7VJxavWiaGSMSEgHnv
+         cOKXWFI5+kIOxR8eO57pIZP1L3O1TOezZ92oDBxA9RxMbb15e7Rb8/5u4pi30eSg2M1u
+         Xtj4LStw5nnXkLDHyOsAop7VbOBWDPi7IbtXJWAdfqjZSBfY2BwJ6d1to3RY7H08Dapi
+         RVvKik6PnWnaMjaWwb7O6DbPrkZMZsJdCU5eC7V2s6+flwJBelKNr9VBU6OLUug7sAFc
+         HlHg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=EFhasztJLSES17eSxQn3vt5RX4s4r0NkQzxcjU35+LI=;
+        fh=dfYPhXRXaH7abIk+t/cZzRIqsb+F06wA2PkO4Kt/+1Q=;
+        b=XGK3/B7a825i0SXYspxbmtJI0oM/IYerlhbEHJ/RS0o12Dl9Y+42nQdqdzjymJDX6D
+         fbpKg16NiokBTnjIs7mqLkrZYpQElpFsgHrioaI/LzQD61R56pT6sgV4vE/PnX5i3hpS
+         6YfVmthYyflZn9lwOw6lC4Vbw6CjcFiDMTzXDkLQm7G5UoMfs2ffMzqTBgUyiI8I0oiV
+         coAVDBEJ0l1fHJzTUCfSfYiOellqylicN5dmqTRunDlkZ7cvilNsR18MzJtIUt5iebVF
+         jW5b5nW3VdqOCeIqnQyZauDwJpfVziEgo7K2NwViOQulVBjCYt2aaoNHLyr5v9tKpRCO
+         XdzA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796956444; x=1797561244; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EFhasztJLSES17eSxQn3vt5RX4s4r0NkQzxcjU35+LI=;
+        b=0O2ysbvBF5IMEj39oOJ96IiySLpF2zlRIRpYqUybCX4riAiaXWKVU9k93dYkQOy3ly
+         m9b1WjgS0yDjVjvjBtnf3GHutHXX1YZV80utlCTuLEehywY01l03oxlTcv+bxAh4hY+l
+         yrc8CR7niC8eAZMrNqS7YVFbDRfxKlyi7FWiEVg416KtGlaFxoBEjiONLtxQD2lL8j3K
+         p7OR0JesK2OSCarcEy9eIuhSA0ukf/KxGzkgFLua9obyrhvuPVdToDJj//ItO5jO8/+r
+         1wAUPNv7blZYYTiqJ+ZVo7CXbX5HeUk3vD3JX4Ewhe7U9Khgrk7/8aLnF2hNIFY7BBPT
+         qvjg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796956444; x=1797561244;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EFhasztJLSES17eSxQn3vt5RX4s4r0NkQzxcjU35+LI=;
+        b=km/cIk0/UGAXtD6AzdjIWANUtAIxCAoS//3L1VJTgMAZ/z19ZD8XbK9gW5EcT3RcIU
+         eaAhqu8pGPJnrVGH5+0srXJvh4HMsNO1k6AKFxKFzEYtQ5S7vc2eJLDNvwv+f1A2xuo2
+         t7LHFBW639SaeKC483UQJk1TC6J5CESiNErt3I5n5uPrQKuDMd9WgbxzDFn62gFJapw/
+         VNocvZlIJSSiS1Md5KqjuE4YReWdM8pvvx8fZztFvHh2UmB8cbv9jnYk6J+g8Sykkwzu
+         KBw7boy8AoCY/7aRmEHc4U6Yelcwb9Y4vCllXQg/bCNiiRC8D/4VBCVVk3ST3wALkO6g
+         gxhg==
+X-Forwarded-Encrypted: i=1; AL+hErFdwmqPi5hR8SqYibBFxdXyF2F7Rw2EDgshW5Jnuc9rcksM4En2di8Kn+NKl5b5ftIuazcGw4tuEzZlDJk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z81Dqo12qEAqOWawUxrH8+Bbq9xLnrC3YS/kghD3xpWNV3AJqGo
+	XgT4SIsur6RjlcNmNllAKXGWUPwfAOF56DKrQCkATPFuTr4j8TNWzZueW6pUi/KvviTnlZuWcv0
+	6XAJ588RyLFXQqihw3SlzUl7MbugRlqE=
+X-Gm-Gg: AZFdTZcGWJAHk4a+2FhStuaWtkXhN8wl6Vq46aS1jxp+r4c8oWB8j75nXflfwk4Gpdd
+	srd00bp/A8ljIc5XYp29zWUZdwR6NoLY6xzsgNB/QCn8wnBmjrtqMi967z0oDLld/9p7ucOL4Hi
+	bmFrDm9RRCyPAOLu+bx4JGK7J00x7AAThbuLNlML8oeKeS99AM/O9j/r6DM0Az1v2DP+grw3Zi5
+	dtyzqJYTV0oCLpd2zDD9zPq9BOdt/WRKCXd7ahkfxWvfoHvt73g7CXLBZSGf+H0YDoL8dCDzMqd
+	f5XhyZ8zkpidTTgkSfHMWrjEnLPdWmWwKe5SHlPvSzxz6NyZTJyAxjrk4AysGGeFPtylNDVQxEb
+	s6GcMcKtxwz8evIjixl1N1CiqtBa7GOcJTCYUY0CR6TFRQcyfaycX3arhha4B7kr8HlCl
+X-Received: by 2002:a05:620a:28d3:b0:946:f22d:1efc with SMTP id
+ af79cd13be357-94ae6e3d083mr164891185a.67.1796956443414; Thu, 10 Dec 2026
+ 18:34:03 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -134,142 +103,345 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PPF0BAC23327:EE_|IA4PR11MB9443:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6c92ebd8-a605-4f55-409d-08df572f3374
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|6133799003|261009223027099003|18002099003|22082099003|261022105027099003|261022075727099003|10067099003|56012099006|261102123227099003|261028144727099003|261026121527099003|261021121427099003|261021123027099003|261026140227099003|11063799006|5023799004;
-X-Microsoft-Antispam-Message-Info: p7yMyV1KX1BoB5oMQv4EdGYXmpvZ3t/JWoPY367VwwLFOkcCy7qA9mV05bMx8etFcDK5ldowjTsm1V9dqG76wQf3i+k42B5uIkfhDrHznJLJcmMO9EpLyKBrWCNs/Pg3P0DIRHagexZegnsYayhFNuouBDnALK6YH7W72Dxw9iT5o1+RT4hFa5bTJsNM4SYlGoQNgwkJfGjif3VtOuG2YUea4obm3/RTRgNFm2nmYmoMBLCc79pswkfVTn/ASSbk0JJIm/ycSdjIWBYq0x0btRlzbMzkf56aCGv1lQj+QrVeOyKcLkrjcArO5l+owPvLX7kXSHwx9MxSdrut3e0+t6xvpAzFLCovjO/YrB8++RdbqjvSMMVtkCCocnNV4YmUW6EvjIIVZV/95UPshvN0m8Obr3H2gUSW+8uvBj+r6J8aiB2M+09pDU+GIbSS4nSyht3r+2eU85Niq/DxuNS1oHqbUE/VXMluF9cGruN6qRAHcmXUQFD6dSYkcj/33Dx/b0ukoPC4812rN/tBPTghmWBBYuYfNp/8q+ddsOI66oJmQFP+ZM7sPoj/z4H88u26FXpTRhLz/0782z/4QHn7EQfugRs36HzvmcXE0AQowOLXZV2dNoqaVCCek5qSKFQ8
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPF0BAC23327.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(6133799003)(261009223027099003)(18002099003)(22082099003)(261022105027099003)(261022075727099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026121527099003)(261021121427099003)(261021123027099003)(261026140227099003)(11063799006)(5023799004);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?7vmD0ZJbrJBHrVqGxNFBm3f4AeeWDOHQerT2W60hfFdBgVSwPpRRDvyirktx?=
- =?us-ascii?Q?Ioa0oWY2aeBdl7Suos55OaEQfAz3BDIdtC2MSkO+a0DG2CJSUN/qu2/5/k0A?=
- =?us-ascii?Q?EMxmT8K6FIkg9pVfSrFJD6D2KPi0xp7XY1wz4a4MkE8pKIt+qnaBHbltMD+z?=
- =?us-ascii?Q?CbkOacgqd3lT1H0f1bCvHJFOKTfZp5PKrL2zN8dyPtVLyOiAZM15+cpdOPD5?=
- =?us-ascii?Q?jcwrGQeia6Zyt744D5r/kGcS+xHwiYv54t/Ec7/LmI51bsyImElyW0OallcN?=
- =?us-ascii?Q?YZHA1kEiUobVFS2vPkKWpHoB+/O3FWkY0n9DbdMie6J5wh4WmJyNutOYq6JK?=
- =?us-ascii?Q?eZgekA6mJRG3f7vwB8tZOISlJklHmuPOtuzHe5OJ1qxi8SU7rFmx/HOjL1O2?=
- =?us-ascii?Q?MRmISumClT1qPmtgDeonlgtEeZqeoRMzqqO2nEomVS6xHy0smHtDSw7nzS7O?=
- =?us-ascii?Q?JUw8Libey7wZLIw6EPb6dRC4cv2pJ4KQCBwZAr6mxaDwuC3Lfq78Hh9HS1l4?=
- =?us-ascii?Q?oGaTOLkYcSIx/mAIwNIytQLGw95IZud4NTvH0iYHD5YYROljH+w0l2OrQF4M?=
- =?us-ascii?Q?nZ3UKFFJBgON6Vv+OYalM3B9KC4m3A1VPLXP9Eu7IdyrnQSpuaf8ipqBZ7gS?=
- =?us-ascii?Q?a7TXvEstz9CpyU6XEkP11uiRBumhQr/bjdLzlqGjI6RPejwnCGg6ucPFdH39?=
- =?us-ascii?Q?qr+K3fupIxZdq8jO48FNyyRz2clIoyAc4euPRoR8/IJA2fIFFQpF+WPB9YNj?=
- =?us-ascii?Q?2uf80tOSPTLBi7L+be4GSzB45w+AbwVDJ0fPdIAqaN9Wmu2HX5lx2sWgyHtB?=
- =?us-ascii?Q?sSVq8+XHBA3gvBbVco0Sh/NRSyLFnfuuK0hOHDP8sJtrct8k7NBsO5LtK/lf?=
- =?us-ascii?Q?yEDOK7KfnxMJEBhYXNX2Mz8+rvF+o97U/NrdeU3C/1zyJ8bCVhITVF7nk9ny?=
- =?us-ascii?Q?00VS4+yfx18E+GamntN0FLduig1Bh22S4qAsPoXgohAJmZr0KVqn/D/LHJz9?=
- =?us-ascii?Q?MpNBMbTzdpproqjC5WDSLhHwAZOvpB0hiCXtnuP63JlJjdpTC1PWaV5wmIXG?=
- =?us-ascii?Q?fivvR5CX15xUy3Jvc7u6Sqe8TJ6FrhT/XtyBsELFXJTkctysKfez9AdJRpka?=
- =?us-ascii?Q?KK7icVzPmd0K8tdhprIVwFNwp5dJrUQxm2immXrDPQ8ClzVH/lblrwIq7nuX?=
- =?us-ascii?Q?YD7hq5aq8Uv1G0U3nNHLQKl8pyBN1GMaavrt2+yPUW0PBTZYWQ1S8dGBmp7t?=
- =?us-ascii?Q?+km9k2oUI8a2qmiWpVemtQOpbslTJvQmLLUj5ch+3JvTbhoNg7iXO82QZ5Wp?=
- =?us-ascii?Q?6QlQdEOnybZdHNEDacKIPO/tRKRO2AQlTkaOmFqRLgnvtbxktTR29SfjTp+a?=
- =?us-ascii?Q?XcYfxswLfGGPo5DYaG/0kUiqtPfoPINeIiGKmZeYkgnYk04Llz/OMfvQi6Gm?=
- =?us-ascii?Q?hLJEB/Md37AbsM58QkHVSlk2bD/PWl+AP7ReKCRnuywKnrzeN/mwoFpPUKC3?=
- =?us-ascii?Q?wMTRhVuJEE9JLSHFf91FgXfmblSUxbkprlePquulcLJiCoqu4C6beoRplVt7?=
- =?us-ascii?Q?auqrl7f2I95ULYqmY8TlbGn+rKM27EdHTXorgNCmCBt9EfsiCom0+oDaetIS?=
- =?us-ascii?Q?6edqY4wd8TJdnQ4m6qGuSlC9UBlrsm03bD0EGRyPAQu7K7sDpilAn2fgNZ0D?=
- =?us-ascii?Q?W56X8sk6V1/9T/qaTCKymPgQ6YwDk/EFL6gy+u7vZfcA8et53eR4Pdjn8ev8?=
- =?us-ascii?Q?WgLdVfqizT6if08CahlWBQHHLZhzYzI=3D?=
-X-Exchange-RoutingPolicyChecked: OjXizOHBsIyM9wJQQTXuiFjFOATq2XKZw8Inp4tprb0NSb0dmSdSaVaSV0n+8nVSCCalgxkpOX/EomHENXReII69YOHed4dNL5qPSpSDcbE7Bbb3B61285sYv2Fd5LapV1LQAWD2IHxkcWJ08we8WVGirOfNigQfIwIsd31eHs8tv6gvC4x6UfkZL+2L0Mbk3tbbZLZMUKn5eScAAJZkemWqIBk8vNda73Cmr4TngZNFu/cLqvygK1RyHDz7YH/s0a1JFvxFDGuQy2idpd+3nLlx4vRwwPDVMXbtOo+EwOcCq5kvA3LjaWZWjPEaRuPi3LJvyayuX/4BWF8IbOkNZw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6c92ebd8-a605-4f55-409d-08df572f3374
-X-MS-Exchange-CrossTenant-AuthSource: DS4PPF0BAC23327.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 02:33:55.0422
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: hvBB08geB59jItQPrablF9Kf8xW8sOFD70EImr+4E7cHjTOHeTbhaGeY2nUHVRY9YxpDDoPFQ5LAiWttjzFtMtrzSloQ/CImkTH+86rgBq0=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR11MB9443
-X-OriginatorOrg: intel.com
+References: <20261209145249.143330-1-physicalmtea@gmail.com>
+ <20261209145249.143330-4-physicalmtea@gmail.com> <axsaBFVFrgXN/PQr@devvm29614.prn0.facebook.com>
+In-Reply-To: <axsaBFVFrgXN/PQr@devvm29614.prn0.facebook.com>
+From: Jia Jia <physicalmtea@gmail.com>
+Date: Fri, 11 Dec 2026 10:33:26 +0800
+X-Gm-Features: Aa3M54ofIwb-EwxpaUwhJk5VLyAXa2eRBAN6N1nV-eov8hFIthedLtV6FlHpnN8
+Message-ID: <CAJwVaMLbTg8A7wa+2vQzGoUr9EXMQwwrXhrTzQ5+=AmLyEOVTg@mail.gmail.com>
+Subject: Re: [PATCH net-next v8 3/3] vsock/virtio: amortize RX socket locking
+ for stream packets
+To: Bobby Eshleman <bobbyeshleman@gmail.com>
+Cc: Stefan Hajnoczi <stefanha@redhat.com>, Stefano Garzarella <sgarzare@redhat.com>, 
+	virtualization@lists.linux.dev, "Michael S . Tsirkin" <mst@redhat.com>, 
+	Jason Wang <jasowangio@gmail.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Simon Horman <horms@kernel.org>, kvm@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, Dec 09, 2026 at 11:29:04AM +0800, Yi Lu wrote:
-> From: Yi Lu <amatri@whu.edu.cn>
-> 
-> create_cpumask_attr_group() dynamically allocates three objects: a
-> struct perf_pmu_events_attr for the "cpumask" attribute (stored only via
-> attrs_group[0]), the attribute pointer array, and the attribute_group.
-> However, nvdimm_pmu_free_hotplug_memory() only frees the pointer array
-> and the attribute_group, leaking the struct perf_pmu_events_attr on
-> every NVDIMM PMU unregistration and on perf_pmu_register() failure.
-> 
-> Recover the struct perf_pmu_events_attr pointer from attrs[0] via
-> container_of() (matching nvdimm_events_sysfs_show()) and free it during
-> teardown. Both callers invoke nvdimm_pmu_free_hotplug_memory() only
-> after create_cpumask_attr_group() has succeeded, so attrs[0] is always
-> valid when cpumask_group is non-NULL.
-> 
-> Found by static analysis and compile-tested with CONFIG_LIBNVDIMM=y and
-> CONFIG_PERF_EVENTS=y.
+>
+> On Wed, Dec 09, 2026 at 02:52:49PM +0000, Jia Jia wrote:
+> > The virtio-vsock RX worker looks up a socket and takes its lock for every
+> > packet. Retain the connected lookup reference and socket lock across a
+> > bounded run of STREAM/RW packets for one established socket.
+> >
+> > Reuse the locked socket while packets match the same flow. Finish the
+> > batch on a flow change, non-RW traffic, or a change to
+> > the socket state or transport. A connected lookup miss falls back to the
+>
+> nit: I think this transport check is gone now?
+>
 
-Hi Yi Lu,
+Thanks for catching that, I'll drop that part in v9.
 
-Thanks for tracking down the leak. For v2, can you make the cpumask attribute,
-its attribute array, and its group, all static?
+> > existing receive path, which can still find a bound socket.
+> >
+> > Limit an uninterrupted socket-lock ownership interval to 64 packets. The
+> > limit uses VHOST_NET_BATCH as a reference; it is a policy choice rather
+> > than a protocol limit.
+> >
+> > Beyond this limit, a larger batch would only further amortize socket
+> > lookup and lock/unlock operations, while virtqueue work, validation,
+> > tracing, skb ownership, credit update, and queueing remain per-packet. I
+> > therefore expect diminishing returns while the uninterrupted socket-lock
+> > interval continues to grow, but I have not measured larger limits yet.
+> >
+> > Only the guest virtio RX worker is changed. The benchmark exercises the
+> > host-sender-to-guest-receiver direction, where this worker is on the
+> > receive path. I have not measured the corresponding worker and socket-lock
+> > overhead in vhost-vsock or vsock_loopback, and they use different worker
+> > and locking models. Leave those paths unchanged pending separate policy
+> > and validation. I plan to evaluate vhost-vsock separately as follow-up
+> > work.
+> >
+> > Performance:
+> >
+> > Tested on a single-stream vsock connection (one Guest receiver thread on
+> > CPU0, virtio-vsock IRQ on Guest CPU1, fresh QEMU Guest per state, with 16
+> > accepted, balanced AB/BA pairs per payload). The host uses vhost-vsock.
+> >
+> > For throughput, vsock_perf runs on the host as the
+> > sender, with a custom single-threaded Guest receiver pinned to Guest CPU0
+> > using blocking recv(). The table uses a 64K buffer. The virtio-vsock
+> > IRQ/RX worker is pinned to Guest CPU1. To normalize run times across
+> > payloads into a bounded, deterministic window and avoid long runs being
+> > skewed by host background noise or virtualization scheduling jitter,
+> > transfer sizes scale proportionally with the request size (64B/64M,
+> > 256B/256M, etc.), capped at 2G for 4K-64K. The custom receiver keeps the
+> > recv() size and count explicit; vsock_perf's receiver uses poll()+read().
+> >
+> > End-to-end RX throughput
+> > (64K Guest recv() size, SO_RCVLOWAT=1; Gbit/s):
+> >
+> >   payload  baseline RX  series RX  throughput change (95% CI)
+> >            (Gbit/s)     (Gbit/s)
+> >   64B          0.1212      0.2555  +110.81% [+106.99%, +114.70%]
+> >   256B         0.5551      1.0212  +83.95% [+79.94%, +88.06%]
+> >   512B         1.0568      1.8761  +77.53% [+73.02%, +82.15%]
+> >   1K           1.9260      3.1453  +63.31% [+58.58%, +68.17%]
+> >   4K           3.9497      7.5715  +91.70% [+86.36%, +97.19%]
+> >   8K           4.8355      8.0738  +66.97% [+62.71%, +71.33%]
+> >   16K          5.4708      8.0804  +47.70% [+44.61%, +50.86%]
+> >   64K          5.8880      8.2147  +39.52% [+35.87%, +43.26%]
+> >
+> > Fixed-syscall stress test
+> > (receiver recv() size = sender write size; Gbit/s):
+> >
+> >   payload  baseline RX  series RX  throughput change (95% CI)
+> >            (Gbit/s)     (Gbit/s)
+> >   64B          0.1435      0.2750  +91.60% [+82.19%, +101.50%]
+> >        recv() calls (baseline/series): 1048577/1048577
+> >   256B         0.4218      0.9659  +129.00% [+110.65%, +148.95%]
+> >        recv() calls (baseline/series): 1048577/1048577
+> >   512B         0.8062      1.6979  +110.60% [+94.49%, +128.04%]
+> >        recv() calls (baseline/series): 1048577/1048577
+> >   1K           1.5116      2.9585  +95.72% [+85.22%, +106.82%]
+> >        recv() calls (baseline/series): 1048577/1048577
+> >   4K           3.0190      6.3147  +109.16% [+99.17%, +119.66%]
+> >        recv() calls (baseline/series): 537756/525298
+> >   8K           4.0434      7.3899  +82.76% [+75.28%, +90.56%]
+> >        recv() calls (baseline/series): 276505/263947
+> >   16K          4.9556      8.2543  +66.56% [+61.89%, +71.38%]
+> >        recv() calls (baseline/series): 147233/132504
+> >   64K          5.8581      8.2548  +40.91% [+36.91%, +45.03%]
+> >        recv() calls (baseline/series): 50990/33103
+> >
+> > Signed-off-by: Jia Jia <physicalmtea@gmail.com>
+> > ---
+> >  include/linux/virtio_vsock.h            |  8 +++
+> >  net/vmw_vsock/virtio_transport.c        | 40 ++++++++++-
+> >  net/vmw_vsock/virtio_transport_common.c | 89 +++++++++++++++++++++++--
+> >  3 files changed, 130 insertions(+), 7 deletions(-)
+> >
+> > diff --git a/include/linux/virtio_vsock.h b/include/linux/virtio_vsock.h
+> > index f91704731057e..fff7580fc543e 100644
+> > --- a/include/linux/virtio_vsock.h
+> > +++ b/include/linux/virtio_vsock.h
+> > @@ -282,6 +282,14 @@ void virtio_transport_destruct(struct vsock_sock *vsk);
+> >
+> >  void virtio_transport_recv_pkt(struct virtio_transport *t,
+> >                              struct sk_buff *skb, struct net *net);
+> > +
+> > +/*
+> > + * For length-validated STREAM/RW packets. A non-NULL *batch_sk owns a socket
+> > + * lock and a connected lookup reference that the caller must release.
+> > + */
+> > +bool virtio_transport_recv_pkt_batch(struct virtio_transport *t,
+> > +                                  struct sk_buff *skb, struct net *net,
+> > +                                  struct sock **batch_sk);
+> >  void virtio_transport_inc_tx_pkt(struct virtio_vsock_sock *vvs, struct sk_buff *skb);
+> >  u32 virtio_transport_get_credit(struct virtio_vsock_sock *vvs, u32 wanted);
+> >  void virtio_transport_put_credit(struct virtio_vsock_sock *vvs, u32 credit);
+> > diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
+> > index 4f9aa9c4c3aa5..1e6215b95ab78 100644
+> > --- a/net/vmw_vsock/virtio_transport.c
+> > +++ b/net/vmw_vsock/virtio_transport.c
+> > @@ -22,6 +22,12 @@
+> >  #include <linux/mutex.h>
+> >  #include <net/af_vsock.h>
+> >
+> > +/*
+> > + * Bound the number of packets processed while an RX worker owns a socket
+> > + * lock. The 64-packet policy uses VHOST_NET_BATCH as a reference.
+> > + */
+> > +#define VIRTIO_VSOCK_RX_BATCH_MAX    64
+> > +
+> >  static struct workqueue_struct *virtio_vsock_workqueue;
+> >  static struct virtio_vsock __rcu *the_virtio_vsock;
+> >  static DEFINE_MUTEX(the_virtio_vsock_mutex); /* protects the_virtio_vsock */
+> > @@ -633,6 +639,8 @@ static void virtio_transport_rx_work(struct work_struct *work)
+> >  {
+> >       struct virtio_vsock *vsock =
+> >               container_of(work, struct virtio_vsock, rx_work);
+> > +     struct sock *batch_sk = NULL;
+> > +     unsigned int batch_pkts = 0;
+> >       struct virtqueue *vq;
+> >
+> >       mutex_lock(&vsock->rx_lock);
+> > @@ -685,11 +693,41 @@ static void virtio_transport_rx_work(struct work_struct *work)
+> >                       /* Force virtio-transport into global mode since it
+> >                        * does not yet support local-mode namespacing.
+> >                        */
+> > -                     virtio_transport_recv_pkt(&virtio_transport, skb, NULL);
+> > +                     if (hdr->op != cpu_to_le16(VIRTIO_VSOCK_OP_RW) ||
+> > +                         hdr->type != cpu_to_le16(VIRTIO_VSOCK_TYPE_STREAM)) {
+> > +                             if (batch_sk) {
+> > +                                     release_sock(batch_sk);
+> > +                                     sock_put(batch_sk);
+> > +                                     batch_sk = NULL;
+> > +                                     batch_pkts = 0;
+> > +                             }
+> > +
+> > +                             virtio_transport_recv_pkt(&virtio_transport,
+> > +                                                       skb, NULL);
+> > +                             continue;
+> > +                     }
+> > +
+> > +                     if (!virtio_transport_recv_pkt_batch(&virtio_transport,
+> > +                                                          skb, NULL,
+> > +                                                          &batch_sk)) {
+> > +                             batch_pkts = 0;
+> > +                             continue;
+> > +                     }
+> > +
+> > +                     if (++batch_pkts >= VIRTIO_VSOCK_RX_BATCH_MAX) {
+> > +                             release_sock(batch_sk);
+> > +                             sock_put(batch_sk);
+> > +                             batch_sk = NULL;
+> > +                             batch_pkts = 0;
+> > +                     }
+> >               }
+> >       } while (!virtqueue_enable_cb(vq));
+> >
+> >  out:
+> > +     if (batch_sk) {
+> > +             release_sock(batch_sk);
+> > +             sock_put(batch_sk);
+> > +     }
+> >       if (vsock->rx_buf_nr < vsock->rx_buf_max_nr / 2)
+> >               virtio_vsock_rx_fill(vsock);
+> >  out_nofill:
+> > diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+> > index bebf63115b263..8764405c07c4b 100644
+> > --- a/net/vmw_vsock/virtio_transport_common.c
+> > +++ b/net/vmw_vsock/virtio_transport_common.c
+> > @@ -1787,10 +1787,21 @@ virtio_transport_find_socket(struct sockaddr_vm *src,
+> >       return sk;
+> >  }
+> >
+> > +static bool
+> > +virtio_transport_recv_pkt_set_owner(struct sk_buff *skb, struct sock *sk)
+> > +{
+> > +     if (skb_set_owner_sk_safe(skb, sk))
+> > +             return true;
+> > +
+> > +     WARN_ONCE(1, "receiving vsock socket has sk_refcnt == 0\n");
+> > +     return false;
+> > +}
+> > +
+> >  /*
+> > - * The caller holds sk's socket lock.
+> > + * The caller holds sk's socket lock. Return false if socket/source validation
+> > + * rejects the packet.
+> >   */
+> > -static void
+> > +static bool
+> >  virtio_transport_recv_pkt_locked(struct virtio_transport *t,
+> >                                struct sk_buff *skb, struct sock *sk,
+> >                                struct net *net)
+> > @@ -1813,7 +1824,7 @@ virtio_transport_recv_pkt_locked(struct virtio_transport *t,
+> >            !vsock_check_source(vsk, &t->transport, &src))) {
+> >               (void)virtio_transport_reset_no_sock(t, skb, net);
+> >               kfree_skb(skb);
+> > -             return;
+> > +             return false;
+> >       }
+> >
+> >       space_available = virtio_transport_space_update(sk, skb);
+> > @@ -1846,6 +1857,8 @@ virtio_transport_recv_pkt_locked(struct virtio_transport *t,
+> >               kfree_skb(skb);
+> >               break;
+> >       }
+> > +
+> > +     return true;
+> >  }
+> >
+> >  /* We are under the virtio-vsock's vsock->rx_lock or vhost-vsock's vq->mutex
+> > @@ -1892,10 +1905,8 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
+> >               goto free_pkt;
+> >       }
+> >
+> > -     if (!skb_set_owner_sk_safe(skb, sk)) {
+> > -             WARN_ONCE(1, "receiving vsock socket has sk_refcnt == 0\n");
+> > +     if (!virtio_transport_recv_pkt_set_owner(skb, sk))
+> >               goto free_pkt;
+> > -     }
+> >
+> >       lock_sock(sk);
+> >       virtio_transport_recv_pkt_locked(t, skb, sk, net);
+> > @@ -1912,6 +1923,72 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
+> >  }
+> >  EXPORT_SYMBOL_GPL(virtio_transport_recv_pkt);
+> >
+> > +bool virtio_transport_recv_pkt_batch(struct virtio_transport *t,
+> > +                                  struct sk_buff *skb, struct net *net,
+> > +                                  struct sock **batch_sk)
+> > +{
+> > +     struct virtio_vsock_hdr *hdr = virtio_vsock_hdr(skb);
+> > +     struct sock *sk = *batch_sk;
+> > +     struct sockaddr_vm src, dst;
+> > +
+> > +     vsock_addr_init(&src, le64_to_cpu(hdr->src_cid),
+> > +                     le32_to_cpu(hdr->src_port));
+> > +     vsock_addr_init(&dst, le64_to_cpu(hdr->dst_cid),
+> > +                     le32_to_cpu(hdr->dst_port));
+> > +
+> > +     if (sk && !vsock_connected_match(vsock_sk(sk), &src, &dst, net)) {
+> > +             release_sock(sk);
+> > +             sock_put(sk);
+> > +             *batch_sk = NULL;
+> > +             sk = NULL;
+> > +     }
+> > +
+> > +     if (!sk) {
+> > +             sk = vsock_find_connected_socket_net(&src, &dst, net);
+> > +             if (!sk)
+> > +                     goto recv_pkt;
+> > +
+> > +             if (sk->sk_type != SOCK_STREAM) {
+> > +                     sock_put(sk);
+> > +                     goto recv_pkt;
+> > +             }
+> > +
+> > +             lock_sock(sk);
+> > +             *batch_sk = sk;
+> > +     }
+> > +
+> > +     trace_virtio_transport_recv_pkt(src.svm_cid, src.svm_port,
+> > +                                     dst.svm_cid, dst.svm_port,
+> > +                                     le32_to_cpu(hdr->len),
+> > +                                     le16_to_cpu(hdr->type),
+> > +                                     le16_to_cpu(hdr->op),
+> > +                                     le32_to_cpu(hdr->flags),
+> > +                                     le32_to_cpu(hdr->buf_alloc),
+> > +                                     le32_to_cpu(hdr->fwd_cnt));
+> > +
+> > +     if (!virtio_transport_recv_pkt_set_owner(skb, sk)) {
+> > +             kfree_skb(skb);
+> > +             goto release;
+> > +     }
+> > +
+> > +     if (!virtio_transport_recv_pkt_locked(t, skb, sk, net) ||
+> > +         sk->sk_state != TCP_ESTABLISHED || sock_flag(sk, SOCK_DONE))
+> > +             goto release;
+> > +
+> > +     return true;
+> > +
+> > +release:
+> > +     release_sock(sk);
+> > +     sock_put(sk);
+> > +     *batch_sk = NULL;
+> > +     return false;
+> > +
+> > +recv_pkt:
+> > +     virtio_transport_recv_pkt(t, skb, net);
+> > +     return false;
+> > +}
+> > +EXPORT_SYMBOL_GPL(virtio_transport_recv_pkt_batch);
+> > +
+> >  /* Remove skbs found in a queue that have a vsk that matches.
+> >   *
+> >   * Each skb is freed.
+> > --
+> > 2.53.0
+>
+> This all LGTM, though I do think Sashiko's item is worth resending.
+>
 
-The attribute describes the sysfs file and its callback. The value still comes
-from the individual PMU. nvdimm_pmu_cpumask_show() gets that PMU through
-dev_get_drvdata(dev), so each device can have its own cpumask file while sharing
-the same attribute definition.
+Sounds good, I'll add a check to avoid the extra lookup and resend v9.
 
-The format and events groups in nd_perf.c already work this way. Perf core also
-shares a static DEVICE_ATTR_RO(cpumask) across the PMUs that expose its cpumask
-file. 
-
-Dan suggested using static attributes during the original NVDIMM PMU review here:
-https://lore.kernel.org/all/CAPcyv4jSL2cDxGiXEtyyce3eNEE_QUnnMjuLXb3iCwO8_7a7LQ@mail.gmail.com/
-
-With a static group, you can remove create_cpumask_attr_group(), the error path
-for that call, and the corresponding frees. That fixes the leak on both paths
-you identified, so please keep the Fixes: tag and stable Cc.
-
--- Alison
-
-
-
-> 
-> Fixes: 0fab1ba6ad6b ("drivers/nvdimm: Add perf interface to expose nvdimm performance stats")
-> Cc: stable@vger.kernel.org
-> Reported-by: Jing Chen <chenjing@whu.edu.cn>
-> Reported-by: Cong Wu <cnacwu@whu.edu.cn>
-> Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
-> Signed-off-by: Yi Lu <amatri@whu.edu.cn>
-> ---
->  drivers/nvdimm/nd_perf.c | 15 ++++++++++++---
->  1 file changed, 12 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/nvdimm/nd_perf.c b/drivers/nvdimm/nd_perf.c
-> index 9e497ca..e3a986e 100644
-> --- a/drivers/nvdimm/nd_perf.c
-> +++ b/drivers/nvdimm/nd_perf.c
-> @@ -262,12 +262,21 @@ static int nvdimm_pmu_cpu_hotplug_init(struct nvdimm_pmu *nd_pmu)
->  
->  static void nvdimm_pmu_free_hotplug_memory(struct nvdimm_pmu *nd_pmu)
->  {
-> +	const struct attribute_group *cpumask_group;
-> +	struct perf_pmu_events_attr *pmu_events_attr;
-> +
->  	cpuhp_state_remove_instance_nocalls(nd_pmu->cpuhp_state, &nd_pmu->node);
->  	cpuhp_remove_multi_state(nd_pmu->cpuhp_state);
->  
-> -	if (nd_pmu->pmu.attr_groups[NVDIMM_PMU_CPUMASK_ATTR])
-> -		kfree(nd_pmu->pmu.attr_groups[NVDIMM_PMU_CPUMASK_ATTR]->attrs);
-> -	kfree(nd_pmu->pmu.attr_groups[NVDIMM_PMU_CPUMASK_ATTR]);
-> +	cpumask_group = nd_pmu->pmu.attr_groups[NVDIMM_PMU_CPUMASK_ATTR];
-> +	if (cpumask_group) {
-> +		pmu_events_attr = container_of(cpumask_group->attrs[0],
-> +					       struct perf_pmu_events_attr,
-> +					       attr.attr);
-> +		kfree(pmu_events_attr);
-> +		kfree(cpumask_group->attrs);
-> +	}
-> +	kfree(cpumask_group);
->  }
->  
->  int register_nvdimm_pmu(struct nvdimm_pmu *nd_pmu, struct platform_device *pdev)
-> -- 
-> 2.43.0
-> 
+> Best,
+> Bobby
