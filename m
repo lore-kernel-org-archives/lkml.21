@@ -1,99 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796985455;
-	b=WR6JKRsXP96qIFqZMhdXjrJlKlvqZlkkaW18f5qCfYNT2oN0cIAtEaRneIlCQRY+U8L+
-	 gnMGAzzlgYH1npeFWypjz0+cEaiaC5O/sz2Yt3Qej/FP2C8QPMbPp1yy8o7yuADfJe6f8
-	 pYTKnI/jBNp9iJUPWP5HNp8ChPnnedalyDSPOBSDJH0WJSB0/tc848IC7GQiokjHgQRkB
-	 UaxaIUOm9le5HkbrAmwA2ykdgQl2PyTH5dVkGF4kaCxIFcnLpMEzpaH7DvrIgI9dPrGjo
-	 sHK1xTnLwrkxPE+RsLt7Kfygzy+csT/HYN/SOXl6r6iylBFX7jtx2jQJzF9xA3ETgrQ==
+	t=1796985529;
+	b=VOXeBXA8d1+R8ELQif/HW2k3uDBF9QzRRxqc2Cwl2c4HNiyCOpSvOFHYop1gqd+1twtn
+	 oEbxN3C15VA7ACI32+gUFUZRb71qyhVIcxWvXj6PTnzVlqt1GpqrJV5pi1n1OkxAVwFEI
+	 80IZo39Jpjq+UG3XW1pzVpALclkGzSVCzyI4MMdrEQf8SY0XwHryLqruZ34eZhNQUYld9
+	 0c0uyuDxhO6fVPnkrVdkU4WKGCCoTCHUjgj6X1XdkZ9TdP6534XJ2x5o/5KLcLFug5Moc
+	 n2yu7lh/KB4Gr7+HPOsP6sMKiDuff1N0pso4TW9nY0D054pyMt7JMgf8xKBg1JTGNPA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985455;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=knkLYZjE6TnldwpeVH2PTNobYLeA/kgBTRHL8OErWns=;
-	b=UTvJ/DIvAXzKsZ/DJV/MCp+rtcLwM+7lkx/6iVVTwjOLSCjXpXZ513AgXdrRWkYIpu/M
-	 ZGgEfegdRD8HbkWzMOh396pe6QgLtEjTQKG5a5Bdx9/JTun4lOIjega6xQRQLpbJZp9ZD
-	 Ufuw/YNbzFU3Gv4sE7FP6dzvRFlQeNr3Vviw3Q4WLGyiUiYIHEfSlPugidNEXcSbEuag+
-	 WnczrT1TsG2DDnF5e88D/1cPfI3kxoA7UCkz0NTFjCxt82adB84gfSdGVJfU6NXRdcz1R
-	 R4ie0gQ5DQoFCp6rQsw0KCQRDhciz6K4aLLCS+O1pZsAvuVeEYw9LDnfwgi5joQZ+/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985529;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=LcWXDw1irDW5305D3W4gxjC/Aw0p5VOHQ5gOWUa/S18=;
+	b=zBirBPNREBJy/tSx6+cOFkrjv/hcEtfEUKk9HQgmqf4yNfeJT8zhmQp9087JAZG15DNv
+	 4vCFeVZdS7ta3X1ybpW8Y8Y8RXgM8UC9udh9lhQ0i5GKfz7x8cN/Z1bIbNIEW0RB3X89S
+	 0fwIwFFKB1QLKEXs9tivd869BwZggQC+s86WMJllCUCz0pKbQatfqefTNlBpQ2Deuzr8P
+	 F6G9QdrIMbHzSfMEcVtBkfN6nR7/ZjgMUsIyK1n8bSiqIQLp+N5VsQD/HancnF5iTsik0
+	 0sljUeIt1OQNJ52Uyv1rmuKHaf2F11qEmhzriYF9Wj021BJQUcUUGVnAAFbr26hfakA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s2z64gj6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=wrElrN8m;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.48
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010048.outbound.protection.outlook.com [52.101.46.48])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98DC3606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:37:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98DC3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABD30606A339;
+	Fri, 11 Dec 2026 10:38:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABD30606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s2z64gj6
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3874cf7625cso743728eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:37:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796985454; cv=none;
-        d=google.com; s=arc-20260327;
-        b=sdq8K0APkLh9kwOq39yBOfUA6RFwrrxHxLwOeh7BRiJDi0UkEadQu7OqGI93rczxFQ
-         Ior88ufk5+b7AZHdZwlDdC6YCMcMbiYALvJJ1M6BurAA5U1t3kmbu3vhFOcuBPiqkgwh
-         SafpoZHrzlIFDGuS788pLq4hw3e4vzcrE8zFNKIFnpiDhDn3CN56bdrppXTNUd0igf07
-         QuI2WSRNgLyaTZ2zbRYV27zJJy4JrX7vhDhQ75G9EhmTSk3DJY0x1kG8XMyqGVivEKL0
-         kNxZw3jhDNK0aOYT/DDyLLHGR0kflGWt9a9Ih2/trNi4yhh4stARBhRGViMlsVfhTiqv
-         We2Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=knkLYZjE6TnldwpeVH2PTNobYLeA/kgBTRHL8OErWns=;
-        fh=ihG3zLaj98QMF2G68bElksBmW26tVmg2kalzvXffWwU=;
-        b=sIsnit1G3J1Dk5hP2DRRL3Ub8JWC00Fn01SWICRd33MfSpzn7g9wONpiEk6HTTbCsg
-         GyAsLVOA9pp5P/TSdj94LGX6KL7P6FRpFv/gw8DXmIXtuhvj3310T7cAGtiV+AAkSb+b
-         0eet/uMJqyeCmxfe2/qnGcsgnxq9n1axs2NIQBYLskR+5Uo0GYKj772xv4subU1/3l2g
-         P05CKL7yI0ljNOoJLlyQN2lo96+34Pe+tbL47NpuyYtqW4fFvtx5uPHLBfhHZHGyQXJy
-         wUyHHTuwexQgfRVHhtSqLJ6mXyFcbvZz9emBxZKJjOMYhDIE5SmC1qebrpzADJTfzAVq
-         ChFQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796985454; x=1797590254; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=knkLYZjE6TnldwpeVH2PTNobYLeA/kgBTRHL8OErWns=;
-        b=s2z64gj6XEabOPDXA1JtEjLD3RQYJcayWHl8vVZ9g7+JBYLVayQhweQV0X1aQbEoVo
-         vStFksHAlDtzg04x1+/Fx8frEAdvCwXYNqLcnF2WhvxDmJxmPpnoTigz5Zz4iLhlTrAM
-         dO9WWpVcZNVp63fIu0T93NSRb0zZ+Wljp9X3XJsDcspN+Hmthk/crB4Gd+oCdi7R4kTU
-         oNqMda/CKmdzvHMPCOIGD5itHjvlXaDmUnbMqZz11ZKIAHkPxOXZW486yeXvIi81E88/
-         cON3rjSsobeU1dHc6aif744g0GDwqN+N5lWBezasCi+TmwLXSUu8tgK4eZq++MWafRHp
-         NptQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796985454; x=1797590254;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=knkLYZjE6TnldwpeVH2PTNobYLeA/kgBTRHL8OErWns=;
-        b=vCjq4hCYXW8I+6jEl1PlMUmgIuquDpoBT1CiG9HWJMNMW/o8ZcKneQh9iHN2PChN32
-         75JEXWDkfXxnBINWcWAsgheiPhlYN5EzQZEH+vhycbjbyiWrV9F8oHEm3XPpSlmOOTDa
-         0t+ZqM66go97Us6lcj5UlVhxEi+Epnfu88uWJYZHA9CzxqMY+O9QYH+WvRI6iLd/KOJm
-         5gECJOUXAPOncxBVhkJOk74g83ihzqw7dq+JpRq/15wySdEUDLYVZvzQsGOgWwjwj4Vy
-         wom8n9rlcLlSpjl5KJpo57RHf+30mfo1y4W1bxzmCc8QDCjftK8UL66PWbIXZcNsTyZG
-         Ry1g==
-X-Forwarded-Encrypted: i=1; AL+hErGxGAS5SvwWhZca8tqzt6s2DljZrvXxJXJFPk30KTHEqpMIOwYFtfULLjYECuXkIR+hEpDgLwBG48U65/Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFFxrhg3NlRrm77N38AIB5ZMSsN//iMukNM/IYF039Cuc+aUJTg
-	u9D60JtVVMrLFGCAtnKPNqgnc9bnQEuIvpURygmrA7P0wYo6ckvQOzqF68yI2kkK/AO4I3KWw4w
-	KnOT/iIwUzmSoWxoS2gtc4cEPCfzVuJ8=
-X-Gm-Gg: AZFdTZcYT09BwBC1OEZ+WZ4uCc5wNOAbS7gg5P/v5Bhw05TRiH0rKCPfDZZWxoQf5Zt
-	xK3cH2mj05b6WhNuAG18S3UCfRmAA7YID5xJd8uK41RheJsnzAzeT5hTlYc4E23rT3fT9ujGC+f
-	FhDosot9FkHX1NZJD9tn7aLPEM/MnGjZ8mULJxwWOZrEft6ccLo+YtSZwvHgXFKg8KMHpJBQ8wb
-	zPFeDz8rEOzyoDiN10A4aTotWhKgblpYCQ2keywgxmQTVQw6Hplk8tkIG5vBph3TTKFfDlfJndd
-	A75tX7u1vBSdnqRMRJlRKFrP1LC80TAceZwYMr0P4ENTkEA9pfWoZG11N6jDESoJ/DnTCVtHPk+
-	6oaHtcLJv7ZWPH+lUShM0MPphsHoHzVTBam+LAGuwkwTRCQpP4y/D3rZ5hJ2sDswzT0WlyQ==
-X-Received: by 2002:a05:7301:4184:b0:387:43db:4d5 with SMTP id
- 5a478bee46e88-389e34ca79bmr2381779eec.2.1796985453567; Fri, 11 Dec 2026
- 02:37:33 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=wrElrN8m
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=xupHXHZ7UH8DL0gDvAn7Ps6/RPGlnsgf5dJwRK8gtPsFoilxH77uq94Vwho9EEOwCrfDtut6f4X1Sp+lbyXkNNWzvVWTT6XTEEjzQUYgyi9ar8XcNVbTNi7QA8K+euhc4Utu53sRI0hWNGrtzkckXqZT3u4G//2L9J4WdysEPL0sFfzs4URoJNSbA+JcqVt1JOVoSV3P/iBPu/4OLxicQHQ+DbbSFZ/5ww+WdJ+2V8D9UYVOUr6kgvonN7h29+JA6Z/4i5PRQaX2sOPfgCcdtteWDYyIeYVFjYM7PM+FaBV01y3bu5+W57NWZNPNfY+26+yKdrL3gvR7FFvfgCOPdg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=LcWXDw1irDW5305D3W4gxjC/Aw0p5VOHQ5gOWUa/S18=;
+ b=tiT5wzbRuIWOeZL2ApC8aaVFgsTpZRsSWiVw7ASRYhPS5LBQTRT84rZE3U31DpqoHZQmtbhQMwaogSkIfKd5sMROktr9cGYntpqLpHV5Y457DQovJ6yw86uRu8gzsjsjXWWZi/eHjbrKWt4C75vjuFh/78dwsanQyJCSOCZAGOMgUeLHrOAn9+AsWrPXjGGFH/C+XiS6CqZeay6o90G+gxZjc4CoR9hcEqdgQZ5OCvLtA+cldNv5Y1M3ncnvqD1V+xEWFa7zx+0GmoNcAuKa6LmU3Ye/sLp91U3WJJ4KT2IHrx94zXKifW6U1kpBILWJ8WhGoVRU1gvlFMXhDrmnpw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=LcWXDw1irDW5305D3W4gxjC/Aw0p5VOHQ5gOWUa/S18=;
+ b=wrElrN8maM7GRxohAxLhdfxlxLZXwqv9hSF0jwSKK//E9963vLv9OgSuovy/YszHX6yuBu+olDZDtumqnVGFYos3LOE6hxd+o9Pc0gMPKH1D7q6QpbuU5lt1mfxRJQiD+a/jJU8y6jAaAkfIA8gnguqabRP28pW5FObGnNs77qc=
+Received: from CY5PR22CA0058.namprd22.prod.outlook.com (2603:10b6:930:1d::9)
+ by PH7PR12MB6611.namprd12.prod.outlook.com (2603:10b6:510:211::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
+ 2026 10:38:41 +0000
+Received: from EA8PEPF0000000B.namprd05.prod.outlook.com
+ (2603:10b6:930:1d:cafe::a0) by CY5PR22CA0058.outlook.office365.com
+ (2603:10b6:930:1d::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Fri,
+ 11 Dec 2026 10:38:41 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ EA8PEPF0000000B.mail.protection.outlook.com (10.167.249.234) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 11 Dec 2026 10:38:41 +0000
+Received: from aiemdee.amd.com (10.180.168.240) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 11 Dec
+ 2026 04:38:26 -0600
+From: Alexey Kardashevskiy <aik@amd.com>
+To: <x86@kernel.org>
+CC: <linux-kernel@vger.kernel.org>, <kvm@vger.kernel.org>,
+	<linux-security-module@vger.kernel.org>, <linux-crypto@vger.kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, "Borislav
+ Petkov" <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter
+ Anvin" <hpa@zytor.com>, Sean Christopherson <seanjc@google.com>, "Paolo
+ Bonzini" <pbonzini@redhat.com>, Aneesh Kumar K.V <aneesh.kumar@kernel.org>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Lukas Wunner <lukas@wunner.de>, Jiri Pirko
+	<jiri@resnulli.us>, Tom Lendacky <thomas.lendacky@amd.com>, Herbert Xu
+	<herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>,
+	Ashish Kalra <ashish.kalra@amd.com>, "Steven Rostedt (VMware)"
+	<rostedt@goodmis.org>, Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski
+	<kuba@kernel.org>, Vincent Donnefort <vdonnefort@google.com>, Randy Dunlap
+	<rdunlap@infradead.org>, "Tycho Andersen (AMD)" <tycho@kernel.org>, "Ard
+ Biesheuvel" <ardb@kernel.org>, Eric Biggers <ebiggers@kernel.org>, "Michael
+ Roth" <michael.roth@amd.com>, Liam Merwick <liam.merwick@oracle.com>, "Pavan
+ Kumar Paluri" <papaluri@amd.com>, Joerg Roedel <jroedel@suse.de>, "Pratik R.
+ Sampat" <prsampat@amd.com>, <linux-coco@lists.linux.dev>, Santosh Shukla
+	<santosh.shukla@amd.com>, Scott Soule Cheloha <scott.cheloha@amd.com>,
+	Ackerley Tng <ackerleytng@google.com>, Fuad Tabba <tabba@google.com>, "Xu
+ Yilun" <yilun.xu@linux.intel.com>, Alexey Kardashevskiy <aik@amd.com>,
+	<aik@ozlabs.ru>
+Subject: [PATCH kernel 0/4] Move AMD SEV TIO host driver to drivers/attestation
+Date: Fri, 11 Dec 2026 21:38:09 +1100
+Message-ID: <20261211103813.3880585-1-aik@amd.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,109 +123,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261120-etnaviv-gpu-freq-trace-v1-0-445fc6eacddf@igalia.com>
- <20261120-etnaviv-gpu-freq-trace-v1-1-445fc6eacddf@igalia.com> <33cecbe10f52b5af38e2cf965b75e65ce51b69fb.camel@pengutronix.de>
-In-Reply-To: <33cecbe10f52b5af38e2cf965b75e65ce51b69fb.camel@pengutronix.de>
-From: Christian Gmeiner <christian.gmeiner@gmail.com>
-Date: Fri, 11 Dec 2026 11:37:21 +0100
-X-Gm-Features: Aa3M54qzKZyjjxvqcXP4iC4pIPDYG2HAEDzTK-EGV1pdWlBInSLmbN7zQOUQt6E
-Message-ID: <CAH9NwWdEHARViba8R=E6d-Q9qYiB4uRccciW7Nh91N5_UD1s5g@mail.gmail.com>
-Subject: Re: [PATCH 1/7] drm/etnaviv: Don't set up a GPU on resume that is not initialized
-To: Lucas Stach <l.stach@pengutronix.de>
-Cc: Russell King <linux+etnaviv@armlinux.org.uk>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, kernel-dev@igalia.com, 
-	etnaviv@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org, Christian Gmeiner <cgmeiner@igalia.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb08.amd.com
+ (10.181.42.217)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: EA8PEPF0000000B:EE_|PH7PR12MB6611:EE_
+X-MS-Office365-Filtering-Correlation-Id: 32d4fce3-78d2-4bdb-34ac-08df5772ec4f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|36860700016|23010399003|7416014|1800799024|376014|11063799006|261009221227099003|261009223027099003|3023799007|13003099007|18002099003|261028144727099003|56012099006|261022075727099003|261022105027099003|261026140227099003|261021121427099003|261021123027099003|10067099003|261026121527099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	zw69ucTqXZ6yerpjbekz6doOk6PNRTCilcJ6nTXioKcA2fNbCmTlqF6aetTadW/JZLN0P82Sm0jcKLlHTj9XEYt5oEKwmyzqXR+RwnRWd4ipM1A6ERfo+A024KWCzGXqpBUW7gX60fgDMC7C7wSoqp7SJYlOybh5j/JbOQwcRNFxh7DOAB9mdr2jWBfq0ivGc/TWW8jr34wHVGPVYWyurtoL+dUj8DZ9P0Y74RxW8KIEW+8F0pQ9VOZcH0OITtfwkBguN9V4p6teJgLu0u0XWS99rWCP7R9KIcHTh6bo0uR841ukcPaDkBsLpLZ4PjbMNaDiT8u5F0xASkwurd+Q6N8Du+sgFHtyz9m1Qf/d96yZKrWVM4mPJYDZSuw7Yqel6KTJnIuzPNjkpKh4CrcSYfv2JJs3DnX/YnoDkVkC5wHgAXajeEDRGiySnockweumF8ma2AGJ3WmFCY3uUzT08w4AuPVuKr7w5qaerw9c/0cx5EYYjCZ/thgbDEhnUcW1qDLh9vxeMxQw6MJVYMErBj50vKHXCfsvviR0AXkwF1TJbRI8f4BFuKvS3kwehSHRFQ7XbIbKDXAUqY/8Un0qztAjNWEpbspQrRYm6EtCGb7CbuUvEh1ewmP2Nvq7RDl+KIHIaf5OouzV6DEybOkuAQ==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(7416014)(1800799024)(376014)(11063799006)(261009221227099003)(261009223027099003)(3023799007)(13003099007)(18002099003)(261028144727099003)(56012099006)(261022075727099003)(261022105027099003)(261026140227099003)(261021121427099003)(261021123027099003)(10067099003)(261026121527099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	nKV3NBRTkYhrtBOoCtYW40ltxu4Rh/KmBx7vWLYJylx+71kCNqRmgHf3wkiyZdRmN4l0PZRcp+S8mbRNzqOkcxi2st/uTc8MYofRRNe9M+iwtRsf461c6Q/fj+/HBTCUSP6AQ3cGA7CBKcmxG8YSlS4xeuzFKtxKGn1b8v9kZwjyRq/J1dnwdhj5Xy05f6XwKlLOwS1U5pS9qdn2DmaNDZWguWMVPUSEln6rM6gX1ZJkLTMHs3l08k+2vJzUYTIU59aZTkcQn1YG2EIf/qTGd/1JVXzyJJAAE1ciJBqQtS/V2hF8SyLXxd3nfbepyQdWksXkRh8QrW0PVDcpkBcevsDks70C4fAsEyVBYfWOf0K941aiXNJHFV0F2DpSv2QzKGV3lzI7mrEKyChN5r0QR7pnbMjVdqA1K1TqCYqv+GqvL1IOSmAyEA+ZRxbmwmeD
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 10:38:41.1042
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 32d4fce3-78d2-4bdb-34ac-08df5772ec4f
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	EA8PEPF0000000B.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6611
 
-Hi Lucas,
+Here is an attempt to move the AMD SEV TIO code from the CCP driver
+to the new attestation subsystem so attestation code lives under
+one umbrealla and the CCP driver does not know about TSM and simply
+forwards SEV TIO commands to the PSP.
 
-Thanks for taking the time to review this series!
+The previous conversation is here:
+https://lore.kernel.org/r/20261209144446.GR139675@nvidia.com
 
->
-> Am Freitag, dem 20.11.2026 um 11:40 +0100 schrieb Christian Gmeiner:
-> > From: Christian Gmeiner <cgmeiner@igalia.com>
-> >
-> > etnaviv_gpu_init(..) can fail, for example for a VG core with FE2.0,
-> > which is ignored on purpose. The device stays bound and is runtime
-> > suspended and resumed later.
-> >
-> > etnaviv_gpu_rpm_suspend(..) sets the state to identified without
-> > looking at the old state. So the next resume programs the clock and
-> > runs etnaviv_gpu_hw_init(..) on a GPU that is not initialized. An
-> > unbound GPU keeps the identified state as well, so the next bind sets
-> > it up before it is reset.
-> >
-> > Go back to the unknown state when etnaviv_gpu_init(..) fails and in
-> > etnaviv_gpu_unbind(..), and keep it in etnaviv_gpu_rpm_suspend(..).
-> >
-> > Seen on an i.MX6Q with its ignored GC355, and with its GC320 on every
-> > bind after the first.
-> >
-> > Fixes: 647d817d8071 ("drm/etnaviv: better track GPU state")
-> > Cc: stable@vger.kernel.org # 6.6+
-> > Signed-off-by: Christian Gmeiner <cgmeiner@igalia.com>
-> > ---
-> >  drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 8 +++++++-
-> >  1 file changed, 7 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-> > index 6a4aab75ebba..2a15ae6135f5 100644
-> > --- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-> > +++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-> > @@ -951,6 +951,8 @@ int etnaviv_gpu_init(struct etnaviv_gpu *gpu)
-> >       return 0;
-> >
-> >  fail:
-> > +     /* the GPU is not used, a resume must not set it up */
->
-> I don't really like the resume part of the comment. That's the issue
-> you are fixing here, but the GPU state is supposed to be a global
-> thing. Maybe just say the driver should treat the GPU as in unknown
-> state if the init failed?
->
+This is based on 3 weeks old kvm/master +
+[PATCH tsm v2 0/4] Start building drivers/attestation
+and pushed here:
+https://github.com/aik/linux/commits/fe024c0dcb0756dfc61f9d526b24711d3deb610f
+which is a part of:
+https://github.com/aik/linux/commits/tsm-next-wip/
 
-Agreed, I will change it in v2.
+Please comment. Thanks.
 
-> > +     gpu->state = ETNA_GPU_STATE_UNKNOWN;
-> >       pm_runtime_mark_last_busy(gpu->dev);
-> >  pm_put:
-> >       pm_runtime_put_autosuspend(gpu->dev);
-> > @@ -1874,6 +1876,9 @@ static void etnaviv_gpu_unbind(struct device *dev, struct device *master,
-> >               etnaviv_gpu_clk_disable(gpu);
-> >       }
-> >
-> > +     /* the GPU is not initialized any more, a resume must not set it up */
-> > +     gpu->state = ETNA_GPU_STATE_UNKNOWN;
-> > +
-> >       if (gpu->mmu_context)
-> >               etnaviv_iommu_context_put(gpu->mmu_context);
-> >
-> > @@ -2019,7 +2024,8 @@ static int etnaviv_gpu_rpm_suspend(struct device *dev)
-> >
-> >       etnaviv_gpu_hw_suspend(gpu);
-> >
-> > -     gpu->state = ETNA_GPU_STATE_IDENTIFIED;
-> > +     if (gpu->state != ETNA_GPU_STATE_UNKNOWN)
->
-> The GPU states are ordered, so I think it would be clearer to write
-> this as
->
 
-Yes, that reads better. Will do.
 
-> if (gpu->state > ETNA_GPU_STATE_IDENTIFIED)
-> > +             gpu->state = ETNA_GPU_STATE_IDENTIFIED;
-> >
-> IMHO this better tells that the suspend drops the GPU down into
-> identified state, when it was in a higher operation state before.
->
+Alexey Kardashevskiy (4):
+  crypto/ccp/tio: Keep the SEV-TIO host state in the TSM device driver
+    data
+  crypto/ccp/tio: Do not ask the TIO code for the SEV-TIO command
+    lengths
+  crypto/ccp/tio: Let KVM create and destroy the SEV-TIO host TSM
+  crypto/ccp/tio: Move the SEV-TIO host TSM to
+    drivers/attestation/amd/host as a module
 
+ drivers/attestation/Kconfig                                |   1 +
+ drivers/attestation/amd/host/Kconfig                       |  12 ++
+ drivers/attestation/Makefile                               |   1 +
+ drivers/attestation/amd/host/Makefile                      |   3 +
+ drivers/crypto/ccp/Makefile                                |   4 -
+ arch/x86/include/asm/sev.h                                 |  17 ++
+ drivers/{crypto/ccp => attestation/amd/host}/sev-dev-tio.h |  13 +-
+ drivers/crypto/ccp/sev-dev.h                               |  11 --
+ include/linux/psp-sev.h                                    |   1 +
+ arch/x86/kvm/svm/sev.c                                     |   4 +
+ drivers/{crypto/ccp => attestation/amd/host}/sev-dev-tio.c |  27 +---
+ drivers/{crypto/ccp => attestation/amd/host}/sev-dev-tsm.c | 163 +++++++++++++++-----
+ drivers/crypto/ccp/sev-dev.c                               |  66 ++++----
+ MAINTAINERS                                                |   2 -
+ 14 files changed, 214 insertions(+), 111 deletions(-)
+ create mode 100644 drivers/attestation/amd/host/Kconfig
+ create mode 100644 drivers/attestation/amd/host/Makefile
+ rename drivers/{crypto/ccp => attestation/amd/host}/sev-dev-tio.h (90%)
+ rename drivers/{crypto/ccp => attestation/amd/host}/sev-dev-tio.c (95%)
+ rename drivers/{crypto/ccp => attestation/amd/host}/sev-dev-tsm.c (67%)
 
 -- 
-greets
---
-Christian Gmeiner, MSc
+2.55.0
 
-https://christian-gmeiner.info/privacypolicy
+
+
