@@ -1,85 +1,149 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005183;
-	b=CpsgVcid9fQmkxNlpV4bEsqSD2sp8uUHsMXT4IgbFgA4bnjmeft5CFsuHt/ecSpK/Oyp
-	 ehTz7JJ/IUvtizLqd3no85rzTyhyHrKI3UYX3/hGG6p/J7vAge3ZAbj1nmYnKsOIdiMYz
-	 82l4g66fzYgEvPAHYIJYIaAeETfpoxXh1pW+1+lvVRGRVBI9W7igm4Tv3WAes9L0guFXn
-	 C1FYSIQhPsGKtsuxDLdkdWl0rd5Lq8r/lEjIPjD4qU7RrK0jZuHV9IhJ2Jry16waUp+0H
-	 SHYOHybbSzwLrNjr25uUlMO44SqJ5BlvgNq3lmuufyUwVwS2wETB5E+FPTlci671rWw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005183;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=2CMlt463CUUVLVL7LfyRspqYrncIeAvd/QbPjcbmECU=;
-	b=D9f6iGrXLoQb0lL9TqNaH0ibI5kxNtO7S7YHRgaQt2dqEO01QztCKfLT3FNDuaonZmt5
-	 +sdhOP0jyxd4FYT26Yr4An6Wc03Ha+Ddv7HkeFbour7tU6GP6O0qBIEio4l2rjdmfVm7q
-	 E2Yo9HzW6euO/3mXTXBWL3rA/JKEM3DNjlL2pQnrGEQW/tdgdiNCMNUNvB/GG/Xj2/Vow
-	 xPSBug6jw7SLBrIFhRnLTM/iPFQnh2gdIl/IBQlNxBzjp/UEf/HscJZdt4KwKpLdfCBvN
-	 t1UgpayVSoN69hjzcEAcmU9l7wa0X08gC1O3wgjhURc5SXUoU18Xv6YS1LCTPezxQfQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=TcmTZnLY;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.83.53
+ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797005262;
+	b=PKVlUZFveEm7cu/QXuyMYRKSucYRaXWwYbMDZEH2S1MNvy3YS0gRduNAPr0eFkEYZkWc
+	 GaRG4agWQa/19yQBqevjBPbnm0N9tStWbb+88ugYXQ6QtHKlvDKT+OTmLIiwKTtm7YQnQ
+	 CYvHGiA9GeZB/2GKcYGCqv99+DL3qvNZiURtWlHgcmwIB27aNoYFH8n5xokI6UoNPOYv3
+	 cXP/3lPpJjLtfcuDGogCRgruyZbWVV0mJJGdSBfuny1kv6s4LarBmy98Sm+fb0N8YxNe5
+	 QheiMLZP5r9LfOIr7KTS04AsgGmGld6ctH8yNFPM9TSv4gFxaYYAVXYhnXg+w2K2yhw==
+ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005262;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
+	 DKIM-Signature:Authentication-Results-Original:Received:Received:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 x-checkrecipientrouted:NoDisclaimer:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam-Untrusted:
+	 X-Microsoft-Antispam-Message-Info-Original:
+	 X-Forefront-Antispam-Report-Untrusted:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-EOPAttributedMessage:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=lyci8yrQdayU+mJruWEq/9znp7KR2gis8tRyYCUiQBY=;
+	b=fwhrhE7WqdUUcN1V6kwfhRhcDBvHxm5L0uy9cK5UTEd0lQ8R0QnMrSS4iuH6xfBdGjku
+	 WohCEKzUCJ+WbUWlOfkwP93vlt9jrvwXNwa/kaR5m8NnxRItiDTWEoN0sWg6J9ZQcBmmH
+	 SE+h4oy4TSQpZWgBezTl4VgLTtPxsEEXlEXGHte6o1B70uoLKaL4bg6Nz2g/Fj+lVz/At
+	 5Hba7YnFSTt39tlYem8aMP01W5zAMUWB79HalothMR2Rq/PRhPyfyE2QtzyBVspuBNgjU
+	 uuZEf5ZAA2lQ0pFkXBfn0TAsn/3tQnKmcSrZlwe0nnZuJK74v4dUJbsMBUc6Mbkx9vg==
+ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=SdruKkTy;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=SdruKkTy;
+	arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.83.53
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013053.outbound.protection.outlook.com [52.101.83.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C051F606A68F
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:06:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C051F606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EC3C606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:07:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EC3C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=TcmTZnLY
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso879013f8f.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:06:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797005181; x=1797609981; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=2CMlt463CUUVLVL7LfyRspqYrncIeAvd/QbPjcbmECU=;
-        b=TcmTZnLYZEG1JzLlUfo/YkmPto/UUDms2C5HMIPTOPm4cW5nQUHBerBSii6+CTkz5l
-         rBiv1WCYboFN4hUhOB6Gnd/LTzIaZxM1ztw8c/c6QY8/xX+9Mw2V5GE3QkJqcmC/lJYo
-         5F4AqvNQ7HQrf0PN08Fr58HFrzuf7eUYEaxPg4C2Ft82F4qj84LTGZrHZ/ZwzEeIimgn
-         uXhKWBAq4g0XoNshssyUd0XJJr5+qW2ZyEt10Ihn2V0SNC1TngCOvM4HRumWlyJGcCoy
-         jpMynh1xCCMIwjorDBJ+uaDhAz9cLrSAgFryfixya8YJDOqVE2bNAg5LRpBlzdMpQos5
-         CKSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797005181; x=1797609981;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2CMlt463CUUVLVL7LfyRspqYrncIeAvd/QbPjcbmECU=;
-        b=k8IxSWFkL3JgfpQTIqKv1i0RP9jsvkmT9eaWliCo7CB2WrCtqKsk6BX737DLNmi2Tn
-         Hp/Nhqfo3qOvgEnvtgzm4I8e+CH86QgTe//PYjTm9t5B/DbGwpw6tsAfJxAsBKPCCtsT
-         6SbED1x6nwsdGTpnn3nvpyQjzV5Ww5nWwY3dRhuvRaiPzhgyqc03XYwgIyk7POghCrdz
-         WVhLkvpnYMzSW2gW4CUJ0GolqJtdc2VA3s5FvuRAi/DH0O/6MdQcMZfgfzliZ/c5mRSf
-         ctHDagBKKGgvVZpex/5PsIiq0MPzvDnsZA6pA5reE8ZSoqRjfaHXoXlaA2af9k4UXndS
-         TiWQ==
-X-Forwarded-Encrypted: i=1; AL+hErHSoNlDfNidzLLUXbgE4WdiOeElKBz9OE1AqCrLFOAXMWmCa89NOTvF3TmYracbpALQ9W9svaTxN+GIe1w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+WxfpBAQSIgBuQm67Es6P28kUNasxEpcBJg7Fb5wEUA/AMN9oc
-	IhRuSp8SFe6gK3Tk2PmC0Kl3jtppxu1yK/RYjQO9IVAKaMf0p5fmqSfHxJrTEQJYGgw=
-X-Gm-Gg: AZFdTZeUNRjbwXxhiOBi4WUxtQenh8j2eVvRQA8qs3IbBbjGbIIZv2iOWtPzqvCYEWd
-	lNRZ9l4xr3so1FQjScPqy4uDJfJh+1E+k9OwP7wSTO795XPEZ8sqFgFcFeKju3gwttiW/IBVd8f
-	dimADwrM4We3/wbeCNpRHq++q4MVG+8dl9TJ83Z4R2BRMgjAAQgyk1WhmxFWEQ3W6EXUphVpuN6
-	2YEqeD4THrbnK1zyj+s4Ps3cOFkT3/R7P5YtfM7g2/tjtxbt37E6HauOuluxEq8C+BwK9Q9iHMX
-	QWgSOfY7sqQ25IHJAc2iqcfZLy5NSGjfVJ/Bu5Cc3UWgemli/kx0ps5URuvIBmqsE4g0fkdiZvX
-	8/p2hE3bVl2gfyTjDCrWl/7344IxiviNLn27Q0T0Q3CTJeBJW2rOfvVCXWtf14pL/gJcb+Q3sHV
-	ALYvZYtKWINfW5HNWHqpubvrs+KjRzB2wbeDy4m550CLeWNo/ata02xHcaqbnTvHIHg8O4DrpNS
-	YlIFwalDlSGPNzjgdJZOUyN6FNshiGEIdkWeuUc/3PhcXDpWbci9oo7c15ICM8/U9YlW7CrBiJO
-	1t3aLy/UrN3e0qSpeg1TXBLkR8/p1eMQ2DCk857i0GWo6QiI
-X-Received: by 2002:a05:600c:4684:b0:4bc:2f0e:b8 with SMTP id 5b1f17b1804b1-4bc2f0e0470mr32528315e9.0.1797005181080;
-        Fri, 11 Dec 2026 08:06:21 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341f72807sm5820167f8f.30.2026.12.11.08.06.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:06:20 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=SdruKkTy;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=SdruKkTy
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
+ b=mhAv5ywtJFj4cQs3eOphkrgx/cpeT0L29Z2i+17ZrC+fqmLZL5DPlmocGWkk3EEBq1o7/snIS67ql/cs9Qe0s5hZvLLED9wPR5JauvOP13OebUB+I76TvJ8x02IzdUo7AfLYyT3w4PCbQ9UM9b2lGzYYtXlXoQR7mbiPDH5btNbtJYEpDfvBQjfPf3JWelbeVY+0Q6wuTzYDRcUebAWZ41omN0AS1Yps16Zu6Gq7jZbTKFbg/fxIhXKikr5fB0lCv1a0x/D3uIleqV6tYSz9KZo4f3ZMiRBpE30oq8V+B5JICdCnFUNOSJTECNuRV+1O8UvV2RpS6t3o+COyumqv4w==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=lyci8yrQdayU+mJruWEq/9znp7KR2gis8tRyYCUiQBY=;
+ b=v5zdRl0eTIyaQcqS+IaZ9rTsWOTGoQZ3BALIIyRw2GXa94x4u5iok4ifX32+TYl85L25L1kvc+GMLBreWd1wn3s+3x0uwJ5Sv88AAtToa8hK7iLlQ0gYxVk1337J4btJfYWLA5dOx1TcYri37fk7vdoixR06eDm8OIUfAg/8pmQ5IeocNjnGqLeo0vqihz9Y5DeivCHbylnFBgLimpfrcl0Jt6G5LC2QhcBkINaq2zxqXLgqlcGmAHP0OA/J+J1YmX93rp+v2aNAH1F9H0LovDGiyka61bWPHM6q7SgQO0Rpg36AoxLmTeFR+SK1MGbphmWY038MSavwVJVCnBobTg==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
+ 4.158.2.129) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=arm.com;
+ dmarc=pass (p=none sp=none pct=100) action=none header.from=arm.com;
+ dkim=pass (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
+ spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
+ dmarc=[1,1,header.from=arm.com])
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=lyci8yrQdayU+mJruWEq/9znp7KR2gis8tRyYCUiQBY=;
+ b=SdruKkTy2vBmyZB+pR0fSMzlufedplNo6y20hkSjeFWT3GdOKQhXvMcSB0CdM65qjFxmDzOSXXQ2WtB7upUog716mRFM8m3seFK1OfkTmuMOHftdsWGhG2eWsJ32EFu2nel7t3l/Sa9/6Nvoz2pIPOGa0jB0c09DZqt+7/tx7ZA=
+Received: from DB9PR01CA0015.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:1d8::20) by GVXPR08MB426399.eurprd08.prod.outlook.com
+ (2603:10a6:150:392::6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
+ 2026 16:07:35 +0000
+Received: from DB1PEPF000509F6.eurprd02.prod.outlook.com
+ (2603:10a6:10:1d8:cafe::a8) by DB9PR01CA0015.outlook.office365.com
+ (2603:10a6:10:1d8::20) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Fri,
+ 11 Dec 2026 16:07:35 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
+ header.d=arm.com;dmarc=pass action=none header.from=arm.com;
+Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
+ 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
+ client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
+Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
+ DB1PEPF000509F6.mail.protection.outlook.com (10.167.242.152) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Fri, 11 Dec 2026 16:07:35 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ER8XGg5EnaPacoPegIdIEN3poX/7nVXtANL1u5RPOJK7gl651QBmL+alZ557SHQfKarVIi1SdWyZ2X7KkiSBUj6XzmVO/pCA4if1DmxVBhFPsWolVMYU0j0nHCnRUAaB07YFzMneyW4YGW81NojKWazA4hcl+b/IADC5XggZM3pef/+FIngAndl+TsslILsfHVjOFryrftTsJ+OI0ppasKcI/Ucn4+1X8lTRCkOpqRFa4f0zARFZpG7FhyqVqAbLaYs3GR+kFpyJfIhwCOp2dxJ7gfjQEOoznrx9EBUpkurcoQUacJUQL5ZH4qMuxiu/PaXmANJrmMqVFDjhn7p8XA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=lyci8yrQdayU+mJruWEq/9znp7KR2gis8tRyYCUiQBY=;
+ b=VCURp1o440s58WdvLYWFyLaGTSTHjiSprgc3m/nZiH2uTJs9h9Fsk/JM/fDKzGl2oCMEMPC7yrQfMdmaI3LB3NYpb2KBHNRugPfsdBANuHil0Ge/u5EkDTtp4EIDw9OBBt9OkV0HKzdXTHU3R82+Y/h3YIsRZSC76cfsS6Ze5UvguhLOpSQpWh/fL+YpejwsN40Az/ojUSpq2bRvxhSVglIgglELnUKYYMTx2kICdIdJEWNEK1BB2qYgGxDdUt5IT/Mk8Psz+lLq07fD+V8vzQnz7GjlAu7+9DnHPmESALKjxLXL9eP1y/U/yIAvDMlkxGSHjl+D4dER4FCWRi0ajA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
+ header.d=arm.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=lyci8yrQdayU+mJruWEq/9znp7KR2gis8tRyYCUiQBY=;
+ b=SdruKkTy2vBmyZB+pR0fSMzlufedplNo6y20hkSjeFWT3GdOKQhXvMcSB0CdM65qjFxmDzOSXXQ2WtB7upUog716mRFM8m3seFK1OfkTmuMOHftdsWGhG2eWsJ32EFu2nel7t3l/Sa9/6Nvoz2pIPOGa0jB0c09DZqt+7/tx7ZA=
+Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
+ signed) header.d=none;dmarc=none action=none header.from=arm.com;
+Received: from MMZPR08MB669593.eurprd08.prod.outlook.com (2603:10a6:190:53::6)
+ by PAVPR08MB9859.eurprd08.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 16:07:01 +0000
+Received: from MMZPR08MB669593.eurprd08.prod.outlook.com
+ ([fe80::f3ef:efa8:e69:8b28]) by MMZPR08MB669593.eurprd08.prod.outlook.com
+ ([fe80::f3ef:efa8:e69:8b28%7]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
+ 16:07:01 +0000
+From: Karunika Choo <karunika.choo@arm.com>
+To: dri-devel@lists.freedesktop.org
+Cc: nd@arm.com,
+	Boris Brezillon <boris.brezillon@collabora.com>,
+	Steven Price <steven.price@arm.com>,
+	Liviu Dudau <liviu.dudau@arm.com>,
+	linux-kernel@vger.kernel.org,
+	Akash Goel <akash.goel@arm.com>,
+	Lukas Zapolskas <lukas.zapolskas@arm.com>,
+	Chris Diamand <chris.diamand@arm.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>
+Subject: [PATCH v1 01/13] drm/panthor: Add support for AM_DISCOVER registers
+Date: Fri, 11 Dec 2026 16:06:23 +0000
+Message-ID: <20261211160642.652431-2-karunika.choo@arm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211160642.652431-1-karunika.choo@arm.com>
+References: <20261211160642.652431-1-karunika.choo@arm.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: PA7P264CA0048.FRAP264.PROD.OUTLOOK.COM
+ (2603:10a6:102:34a::20) To MMZPR08MB669593.eurprd08.prod.outlook.com
+ (2603:10a6:190:53::6)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,203 +153,267 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH RFT v4 08/14] clk: meson: gxbb: Model the PLL
- pre-divider as a divider clock
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Jian Hu <jian.hu@amlogic.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Jerome Brunet <jbrunet@baylibre.com>, Kevin Hilman <khilman@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Michael Turquette <mturquette@baylibre.com>, 
- Carlo Caione <ccaione@baylibre.com>, linux-clk@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
-In-Reply-To: <20261210-meson_refactor_n-v4-8-c9c808b4a7ad@amlogic.com>
-References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
- <20261210-meson_refactor_n-v4-8-c9c808b4a7ad@amlogic.com>
-Date: Fri, 11 Dec 2026 17:06:16 +0100
-Message-Id: <179700517685.4130260.14884316424203544511.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5513; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=3BvrzEvYE+eKs3Ojn+x5ed6VwrmqiCKMomnQcxcFBt0=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNky8lWnNUpDtKumPv28dE94mMfpwLXpe7effvvVvd1Ec
- vnNH5M+d5SyMIhxMciKKbLUcFeLv5PU+jJrus5tmDmsTCBDGLg4BWAiU18xMux80R7zadH3avkz
- AtF75LwzpPY3/b06+bGRfRjfH+0N/68x/LPaaTp9xt6V6RoJbw+4Rc3d+MTv9Z2vUo99/h5ZER7
- l+oIDAA==
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
+X-MS-TrafficTypeDiagnostic:
+	MMZPR08MB669593:EE_|PAVPR08MB9859:EE_|DB1PEPF000509F6:EE_|GVXPR08MB426399:EE_
+client-request-id: 97a29809-7463-41bf-98bd-2018bf2e9f69
+request-id: dc4ad76d-f442-4d94-2a92-08df57a0caa3
+X-MS-Office365-Filtering-Correlation-Id: 3737f4e2-8b3d-43b1-8448-08df57a0deab
+X-LD-Processed: f34e5979-57d9-4aaa-ad4d-b122a662184d,ExtAddr,ExtAddr
+x-checkrecipientrouted: true
+NoDisclaimer: true
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam-Untrusted:
+ BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|261102123227099003|261026121527099003|261026140227099003|261028144727099003|261009223027099003|261022113327099003|10067099003|260925021911599003|260925021311599003|260925022911599003|261022075727099003|56012099006|261021121427099003|261022105027099003|11063799006|6133799003|18002099003|22082099003;
+X-Microsoft-Antispam-Message-Info-Original:
+ 1+tTIq+kjlV1eyusNafSR6D6Lz6o3zCXjTPOJ2Tk5mLc5vSgLQRT8RhC+urqjSkSm1H3kltgVJ/HQUzy1PWqWGR5maJWLkNyVk/Ge8klHFe/x1VdO0mQ7aMR73DohTVdidWJt7jPiwebBQsBqtHlWgX7gq3DCqMCEPQdEpER4kZLmYFv+wX4O90iIffh4jdfnFIyTzfDcOZHl2FcPKQ1Tfc2uQaEOWg5OGCh94MS5QH0Pc17UoDVqyphFriDK19dIk7MgnOxhTaByM0cjqRcFg0STQbSy0wawPAfdMXZXJBOrv33E3oRyOTSbkJiTXyluZ9XaboM7nAx3MEVtVOB9aIFZpXrxeTKuLxxgQSmBSGrNgdV9Q7lzLrUogJOd5fG56Psi6Z+D+AeZDbpGOww9VeR1NQs0vG13yjtErcEppBk/SsCEM4N3cyGytDQoOvkmlPfx2UnE371MuoxzjMhnU/Fi9nTGSa4YfGc0QvbKnS21uWL/zBSCWK12VZAmn2cJhCrkqMZO4Z9NvUs0BnaVtZrM8qv4iAWAT6ecYU8436PCnRfd9gDibUEuVhPTSmAMYJj+0m49FQWJNhXppa4nb+K45UJRF44Lg1niCROlpAtiFPpwIMziW0bh2yFt8Oz/fxmAJl4M7waSFjKHTvuMbSY0jZrmouFdHy4W7RSVRU=
+X-Forefront-Antispam-Report-Untrusted:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(261009223027099003)(261022113327099003)(10067099003)(260925021911599003)(260925021311599003)(260925022911599003)(261022075727099003)(56012099006)(261021121427099003)(261022105027099003)(11063799006)(6133799003)(18002099003)(22082099003);DIR:OUT;SFP:1101;
+X-Exchange-RoutingPolicyChecked:
+ Q2LB03EOA2ySwRNJ2rm4SGrBR7hGqb6ZnfyUIZaqV6YisDOLx1cgiljLj/+tC7XxaRAyaNFRwHJSJcxdFgYmatHAdn0zOCBs5aCUgVllGZNriHgQhYRtSZM2n5+t+VGmpGgWk6mYL9QzOFYwZAIeyEdgZ/Ul4NAGTEwtZG9cpaw/5k0pmxrTragehTl0iNchV7qUiOGsUpEikmF9/4dgKPOrlapPwMNXyqxJiqhCNGLTjNmiTV3ZyhFKCbZGJY1YAA4iBYUlNB8NQB4L7qLpikBTA7hVrcE5ofQgZCnGXlN985hMIRzk+LmTg2fTXs0dZEcvhTpbzIlF0NjWH2fgbA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAVPR08MB9859
+X-EOPAttributedMessage: 0
+X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+ DB1PEPF000509F6.eurprd02.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	dc4ad76d-f442-4d94-2a92-08df57a0caa3
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|14060799003|376014|36860700016|23010399003|82310400026|35042699022|1800799024|260925022911599003|260925021911599003|261022113327099003|260925021311599003|261022075727099003|56012099006|261021121427099003|261026121527099003|261009223027099003|10067099003|261102123227099003|261022105027099003|261028144727099003|261026140227099003|22082099003|6133799003|18002099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	WpvTISaq+ncLbj/meGw90+Xdf7FGynY4cia8Zyp/TvE64UP7ILXoYZfWEuluIUcmvpYYpgQnbYJzg5iLi/vjAHjv/PbEs/QLD/kS9cXp0Pn3/gKYbX00hoaYVDNHFDH13Jw3juPKk2FmvI/Qk9R9f0LffiitsAvj7kGrkgIXwSyTcS4BKrb9yC9zSTnH8paP1pOIDRPxAx3F5jOZRd2w4JRt4nTdpbpQMHDxprkdgxwwFbnSCg2B4SIpw61/nmqwfP/aQ0ZyyvKGhTCfg+/hi+H6YdE6JvaJD7MANTj7spubclzk2oB4D49D/KjT5hy8SHcGDTT+aSLFAnLDzF7m8VXNjtGBpFDJEIAFzxZG0ru6QnC5Iy31BDszF8Zo/POnI6SAqV9JMt20qWmrb8dYriaXYbeCm528lK9dIfM9FbGNIh0sWdns94/B6cffGWHdF9p2Fv3KPnpn/m9fyKCLY1DjIN5nVBVoD+TwYFJwJ0jhih2QtONa2SG1Xgs2fJ9eZpmAmjG7K0yPdhJFiUYLxo1ROHgud2vuqOsg+EwA/K4tmR/Y5c3V8XQ1KSkdBih0DsE75kp5Mr487b9aKrFhVWMrR/XxCX/Eo8r0UQRm4NES78uWw3mne8QBCJcPM5YjhZ05YPQdruMLQeOvTL+LLBH7BgTxmKJPepHGmHNRt4faUV/+3SzjFzhM1oZESqDwBfJpPAPEZzhAVvdgTeQytQ==
+X-Forefront-Antispam-Report:
+	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(14060799003)(376014)(36860700016)(23010399003)(82310400026)(35042699022)(1800799024)(260925022911599003)(260925021911599003)(261022113327099003)(260925021311599003)(261022075727099003)(56012099006)(261021121427099003)(261026121527099003)(261009223027099003)(10067099003)(261102123227099003)(261022105027099003)(261028144727099003)(261026140227099003)(22082099003)(6133799003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	6H4cGckc1app1tu5Owu5HcTqkK4StlIQa2uVDJc7aVP00bIOanwFxzAtEFf0jAX8yD4YkpokBtz9sarAj4oVCm3sIG7+pfMzLfTgGRC3U9mWMMM4glmFCFKc2DWNGdm3ZCmI/jeTdbb8n2Wo4gtiQQFplHWZSzfZK73KWGok1J0JOw6XjjwnhZpGeIAmFGaCSW7rfRU82sk7KCteHrLOF2UjNfgaSrDiZbiqhaGZgIIt5h2I1nTY3Aaa/vnU2pN/58PD0b1WbPbQcrfzFPJsZ4qrfeKb5xc4Z62WikNlEVoAWspxVjPhbXOEhCXmPyjdXALy2Eh+Z/L4+Ye2WESKt136JZKAlU6p/s0jZhM3JK6IDHv1zlM4BXIUsBUp6GuC7zzyaY7R3RmCITcLmpwlVt3a4Aot0ewoqim5l/ANHyd4M68UR6W+IgRQqfwSlHhN
+X-OriginatorOrg: arm.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 16:07:35.0987
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3737f4e2-8b3d-43b1-8448-08df57a0deab
+X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DB1PEPF000509F6.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR08MB426399
 
-> The pre-divider is currently described by a dedicated n parameter,
-> although it is a plain divider between the input clock and the DCO.
-> 
-> Model it as a regular divider clock and make it the parent of the DCO.
-> 
-> The GP0 PLL table lists contiguous multipliers, describe it with a
-> pll_mult_range instead of a table.
-> 
-> Signed-off-by: Jian Hu <jian.hu@amlogic.com>
-> ---
->  drivers/clk/meson/gxbb.c | 259 +++++++++++++++++++++++++++++------------------
->  1 file changed, 158 insertions(+), 101 deletions(-)
->
-> diff --git a/drivers/clk/meson/gxbb.c b/drivers/clk/meson/gxbb.c
-> index 2d5128c0bf9e..69ba06c367f2 100644
-> --- a/drivers/clk/meson/gxbb.c
-> +++ b/drivers/clk/meson/gxbb.c
-> @@ -115,6 +115,29 @@
->  #define HHI_BT656_CLK_CNTL		0x3d4
->  #define HHI_SAR_CLK_CNTL		0x3d8
->  
-> +static struct clk_regmap gxbb_fixed_prediv = {
-> +	.data = &(struct clk_regmap_div_data){
-> +		.offset = HHI_MPLL_CNTL,
-> +		.shift	= 9,
-> +		.width	= 5,
-> +		/*
-> +		 * The GXBB and GXL fixed PLLs share this clock, but the
-> +		 * pre-divider is fixed differently on each SoC:
-> +		 *  - GXBB: divide by 4, 6 MHz input, 2.55 GHz output
-> +		 *  - GXL:  divide by 3, 8 MHz input, 2 GHz output
-> +		 */
-> +		.flags = CLK_DIVIDER_ONE_BASED,
-> +	},
-> +	.hw.init = &(struct clk_init_data){
-> +		.name = "fixed_prediv",
-> +		.ops = &clk_regmap_divider_ro_ops,
-> +		.parent_data = &(const struct clk_parent_data) {
-> +			.fw_name = "xtal",
-> +		},
-> +		.num_parents = 1,
-> +	},
-> +};
-> +
->  static struct clk_regmap gxbb_fixed_pll_dco = {
->  	.data = &(struct meson_clk_pll_data){
->  		.en = {
-> @@ -127,11 +150,6 @@ static struct clk_regmap gxbb_fixed_pll_dco = {
->  			.shift   = 0,
->  			.width   = 9,
->  		},
-> -		.n = {
-> -			.reg_off = HHI_MPLL_CNTL,
-> -			.shift   = 9,
-> -			.width   = 5,
-> -		},
->  		.frac = {
->  			.reg_off = HHI_MPLL_CNTL2,
->  			.shift   = 0,
-> @@ -151,8 +169,8 @@ static struct clk_regmap gxbb_fixed_pll_dco = {
->  	.hw.init = &(struct clk_init_data){
->  		.name = "fixed_pll_dco",
->  		.ops = &meson_clk_pll_ro_ops,
-> -		.parent_data = &(const struct clk_parent_data) {
-> -			.fw_name = "xtal",
-> +		.parent_hws = (const struct clk_hw *[]) {
-> +			&gxbb_fixed_prediv.hw
->  		},
->  		.num_parents = 1,
->  	},
-> @@ -192,6 +210,29 @@ static struct clk_fixed_factor gxbb_hdmi_pll_pre_mult = {
->  	},
->  };
->  
-> +static struct clk_regmap gxbb_hdmi_prediv = {
-> +	.data = &(struct clk_regmap_div_data){
-> +		.offset = HHI_HDMI_PLL_CNTL,
-> +		.shift	= 9,
-> +		.width	= 5,
-> +		/* The pre-divider: divide by 1, 48 MHz input */
-> +		.flags	= CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO,
+They provide information about the GPU's capabilities to the arbitration
+driver.
 
-I (and sashiko) have already commented on this. It is annoying to see it
-un-adressed and nothing clearly explaining why it stays that way.
+Signed-off-by: Karunika Choo <karunika.choo@arm.com>
+---
+ .../arbitration/panthor_partition_control.c   | 12 +++
+ .../arbitration/panthor_resource_group.c      | 13 +++
+ drivers/gpu/drm/panthor/panthor_am_discover.h | 86 +++++++++++++++++++
+ .../drm/panthor/system/panthor_system_drv.c   | 10 +++
+ 4 files changed, 121 insertions(+)
+ create mode 100644 drivers/gpu/drm/panthor/panthor_am_discover.h
 
-I should not to fish in your big series to see if the comments are addressed
-or not.
-
-Please reply comments, triming your reply when you disagree or have a question.
-Do not reply to say "ok, I'll do it", just do it.
-
-There are other unadressed points from v3. Please also address sashiko concerns
-or clearly explain why you think they do not apply.
-
-> +	},
-> +	.hw.init = &(struct clk_init_data){
-> +		.name = "hdmi_prediv",
-> +		.ops = &clk_regmap_divider_ro_ops,
-> +		.parent_hws = (const struct clk_hw *[]) {
-> +			&gxbb_hdmi_pll_pre_mult.hw
-> +		},
-> +		.num_parents = 1,
-> +		/*
-> +		 * Display directly handle hdmi pll registers ATM, we need
-> +		 * NOCACHE to keep our view of the clock as accurate as possible
-> +		 */
-
-what you claim here is wrong. NOCACHE rereads only if this predivider is read.
-When display changes this behind CCF back, the cache value the PLL gets goes
-stale. This is how it is.
-
-> +		.flags = CLK_GET_RATE_NOCACHE,
-> +	},
-> +};
-> +
->  static struct clk_regmap gxbb_hdmi_pll_dco = {
->  	.data = &(struct meson_clk_pll_data){
->  		.en = {
-> @@ -204,11 +245,6 @@ static struct clk_regmap gxbb_hdmi_pll_dco = {
->  			.shift   = 0,
->  			.width   = 9,
->  		},
-> -		.n = {
-> -			.reg_off = HHI_HDMI_PLL_CNTL,
-> -			.shift   = 9,
-> -			.width   = 5,
-> -		},
->  		.frac = {
->  			.reg_off = HHI_HDMI_PLL_CNTL2,
->  			.shift   = 0,
-> @@ -229,7 +265,33 @@ static struct clk_regmap gxbb_hdmi_pll_dco = {
->  		.name = "hdmi_pll_dco",
->  		.ops = &meson_clk_pll_ro_ops,
->  		.parent_hws = (const struct clk_hw *[]) {
-> -			&gxbb_hdmi_pll_pre_mult.hw
-> +			&gxbb_hdmi_prediv.hw
-> +		},
-> +		.num_parents = 1,
-> +		/*
-> +		 * Display directly handle hdmi pll registers ATM, we need
-> +		 * NOCACHE to keep our view of the clock as accurate as possible
-> +		 */
-> +		.flags = CLK_GET_RATE_NOCACHE,
-> +	},
-> +};
-> +
-> +static struct clk_regmap gxl_hdmi_prediv = {
-> +	.data = &(struct clk_regmap_div_data){
-> +		.offset = HHI_HDMI_PLL_CNTL,
-> +		.shift	= 9,
-> +		.width	= 5,
-> +		/*
-> +		 * The pre-divider: divide by 1, 24 MHz input.
-> +		 * The same applies to below.
-
-This sentence refers to nothing: there is no other pre-divider below.
-
-The divide-by-1 statement has the same problem Carlo raised on S7 in
-v3. The clock is read-only and reports what the register holds, so the
-comment can only go stale or be wrong. On S7 the stated value was wrong
-(N = 3), and Carlo suggested dropping the sentence. v4 fixed the value
-on S7 only. The other read-only pre-divider comments of this kind (axg,
-a1, g12a, s4, meson8-ddr, gxbb hdmi, sm1 gp1) should get the same
-treatment.
-
+diff --git a/drivers/gpu/drm/panthor/arbitration/panthor_partition_control.c b/drivers/gpu/drm/panthor/arbitration/panthor_partition_control.c
+index 2c0f8dc0b3bf..104c75113fc4 100644
+--- a/drivers/gpu/drm/panthor/arbitration/panthor_partition_control.c
++++ b/drivers/gpu/drm/panthor/arbitration/panthor_partition_control.c
+@@ -8,6 +8,7 @@
+ #include <linux/pm_runtime.h>
+ #include <linux/property.h>
+ 
++#include "panthor_am_discover.h"
+ #include "panthor_arbitration.h"
+ #include "panthor_device_io.h"
+ #include "panthor_partition_control.h"
+@@ -67,6 +68,9 @@ struct panthor_partition_control {
+ 	/** @iomem: CPU mapping of the partition control IOMEM region */
+ 	void __iomem *iomem;
+ 
++	/** @am_info: AM_DISCOVER info */
++	struct panthor_am_info am_info;
++
+ 	/** @irq: IRQ number */
+ 	int irq;
+ 
+@@ -458,6 +462,14 @@ static int partition_control_init(struct panthor_arbitration *adev, int i)
+ 	pc->irq_suspended = true;
+ 	gpu_write(pc->iomem, AM_PART_IRQ_MASK, 0);
+ 
++	ret = panthor_am_info_init(&pc->am_info, pc->iomem);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to read AM_DISCOVER");
++
++	/* If hardware does not support this many PCs return -ENODEV */
++	if (i >= panthor_am_partition_count(&pc->am_info))
++		return -ENODEV;
++
+ 	spin_lock_init(&pc->lock);
+ 	pc->current_aw = AW_UNASSIGNED;
+ 
+diff --git a/drivers/gpu/drm/panthor/arbitration/panthor_resource_group.c b/drivers/gpu/drm/panthor/arbitration/panthor_resource_group.c
+index 26b22461f6d3..a9d556fce007 100644
+--- a/drivers/gpu/drm/panthor/arbitration/panthor_resource_group.c
++++ b/drivers/gpu/drm/panthor/arbitration/panthor_resource_group.c
+@@ -8,6 +8,7 @@
+ #include <linux/property.h>
+ #include <linux/workqueue.h>
+ 
++#include "panthor_am_discover.h"
+ #include "panthor_am_msg.h"
+ #include "panthor_arbitration.h"
+ #include "panthor_device_io.h"
+@@ -38,6 +39,9 @@ struct panthor_resource_group {
+ 	/** @iomem: CPU mapping of the partition control IOMEM region */
+ 	void __iomem *iomem;
+ 
++	/** @am_info: AM_DISCOVER info */
++	struct panthor_am_info am_info;
++
+ 	/** @irq: IRQ number */
+ 	int irq;
+ 
+@@ -322,7 +326,16 @@ static int resource_group_init(struct panthor_arbitration *adev, int i)
+ 	spin_lock_init(&rg->irq_lock);
+ 	rg->irq_suspended = true;
+ 
++	ret = panthor_am_info_init(&rg->am_info, rg->iomem);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to read AM_DISCOVER");
++
++	/* If hardware does not support this many RGs return -ENODEV */
++	if (i >= panthor_am_resource_group_count(&rg->am_info))
++		return -ENODEV;
++
+ 	rg->wq = devm_alloc_ordered_workqueue(dev, "panthor-%s-wq", WQ_FREEZABLE, name);
++
+ 	if (!rg->wq)
+ 		return -ENOMEM;
+ 
+diff --git a/drivers/gpu/drm/panthor/panthor_am_discover.h b/drivers/gpu/drm/panthor/panthor_am_discover.h
+new file mode 100644
+index 000000000000..e60a6db5ae73
+--- /dev/null
++++ b/drivers/gpu/drm/panthor/panthor_am_discover.h
+@@ -0,0 +1,86 @@
++/* SPDX-License-Identifier: GPL-2.0 or MIT */
++/* Copyright 2026 ARM Limited. All rights reserved. */
++
++#ifndef __PANTHOR_AM_DISCOVER_H__
++#define __PANTHOR_AM_DISCOVER_H__
++
++#include <linux/types.h>
++#include <linux/bitfield.h>
++
++#include "panthor_device_io.h"
++
++#define AM_ID					0x0
++#define AM_UNIT_FEATURES			0x8
++#define   AM_UNIT_FEATURES_PARTITIONS(x)	FIELD_GET(GENMASK(7, 0), x)
++#define   AM_UNIT_FEATURES_ACCESS_WINDOWS(x)	FIELD_GET(GENMASK(15, 8), x)
++#define   AM_UNIT_FEATURES_SLICES(x)		FIELD_GET(GENMASK(23, 16), x)
++#define   AM_UNIT_FEATURES_RESOURCE_GROUPS(x)	FIELD_GET(GENMASK(31, 24), x)
++#define   AM_UNIT_FEATURES_HAS_PARTITIONING	BIT_U64(32)
++#define AM_SLICE_FEATURES			0x10
++#define   CORE_MASK_STRIDE_GET(x)		FIELD_GET(GENMASK(7, 0), x)
++#define AM_SLICE_CORES				0x18
++#define   AM_SLICE_CORES_GET(x, n)		(((u64)(x) >> ((n) * 8)) & 0xFF)
++
++#define AM_MAX_RG_COUNT				4
++#define AM_MAX_SLICE_COUNT			8
++#define AM_MAX_PC_COUNT				4
++#define AM_MAX_AW_COUNT				16
++
++struct panthor_am_info {
++	u64 am_id;
++	u64 am_unit_features;
++	u64 am_slice_features;
++};
++
++static inline bool panthor_am_has_partitioning(struct panthor_am_info *info)
++{
++	return info->am_unit_features & AM_UNIT_FEATURES_HAS_PARTITIONING;
++}
++
++static inline u8 panthor_am_partition_count(struct panthor_am_info *info)
++{
++	return AM_UNIT_FEATURES_PARTITIONS(info->am_unit_features);
++}
++
++static inline u8 panthor_am_aw_count(struct panthor_am_info *info)
++{
++	return AM_UNIT_FEATURES_ACCESS_WINDOWS(info->am_unit_features);
++}
++
++static inline u8 panthor_am_slice_count(struct panthor_am_info *info)
++{
++	return AM_UNIT_FEATURES_SLICES(info->am_unit_features);
++}
++
++static inline u8 panthor_am_resource_group_count(struct panthor_am_info *info)
++{
++	return AM_UNIT_FEATURES_RESOURCE_GROUPS(info->am_unit_features);
++}
++
++static inline int panthor_am_info_init(struct panthor_am_info *info,
++				       void __iomem *iomem)
++{
++	info->am_id = gpu_read64(iomem, AM_ID);
++	if (!info->am_id)
++		return -ENXIO;
++
++	info->am_unit_features = gpu_read64(iomem, AM_UNIT_FEATURES);
++
++	if (panthor_am_has_partitioning(info))
++		info->am_slice_features = gpu_read64(iomem, AM_SLICE_FEATURES);
++
++	if (!panthor_am_resource_group_count(info) ||
++	    !panthor_am_slice_count(info) ||
++	    !panthor_am_partition_count(info) || !panthor_am_aw_count(info))
++		return -EOPNOTSUPP;
++
++	if (panthor_am_resource_group_count(info) > AM_MAX_RG_COUNT ||
++	    panthor_am_slice_count(info) > AM_MAX_SLICE_COUNT ||
++	    panthor_am_partition_count(info) > AM_MAX_PC_COUNT ||
++	    panthor_am_aw_count(info) > AM_MAX_AW_COUNT)
++		return -ERANGE;
++
++	return 0;
++}
++
++#endif
+diff --git a/drivers/gpu/drm/panthor/system/panthor_system_drv.c b/drivers/gpu/drm/panthor/system/panthor_system_drv.c
+index 5810a4e09147..ee1971178734 100644
+--- a/drivers/gpu/drm/panthor/system/panthor_system_drv.c
++++ b/drivers/gpu/drm/panthor/system/panthor_system_drv.c
+@@ -12,6 +12,7 @@
+ #include <linux/regulator/consumer.h>
+ #include <linux/types.h>
+ 
++#include "panthor_am_discover.h"
+ #include "panthor_device_io.h"
+ 
+ #define AM_SYS_IRQ_RAWSTAT			0x40
+@@ -50,6 +51,9 @@ struct panthor_system {
+ 	/** @iomem: CPU mapping of the AM_SYSTEM IOMEM region */
+ 	void __iomem *iomem;
+ 
++	/** @am_info: AM_DISCOVER info */
++	struct panthor_am_info am_info;
++
+ 	/** @regulator: Pointer to device regulator */
+ 	struct regulator *regulator;
+ 
+@@ -329,6 +333,12 @@ static int panthor_system_probe(struct platform_device *pdev)
+ 		}
+ 	}
+ 
++	ret = panthor_am_info_init(&sdev->am_info, iomem);
++	if (ret) {
++		dev_err(dev, "Failed to read AM_DISCOVER");
++		goto err_rpm_put;
++	}
++
+ 	ret = panthor_system_reset(sdev);
+ 	if (ret) {
+ 		dev_err(dev, "Failed to reset GPU");
 -- 
-Jerome
+2.43.0
 
