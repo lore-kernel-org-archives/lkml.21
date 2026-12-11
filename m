@@ -1,81 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796970529;
-	b=2Fl69wWIu+F5BKZTFDA03lQZgZpFC/Z5jFM9ZRWVEzd04XlXV7L2V/d87jCp1CfpmMz4
-	 bDwJhZNDlRMxQLLNDtwreOgztMP5iHIK31E04Z6jRX0nSM4qthwZkrJEAq8LPY+BCG5il
-	 C/KZHW9nF0rFr4R2PIB6KAw6Nf7JHlQzdS2+C+wvh5I8uPhCICm67ew3C1pQ7bAJmTsFp
-	 Wj1qNTyTWTeFr4BTvo5G/lnXn7ljRWyuS/l3MB3Pr3g1ppqCYcr1oYoY0Sa/oVTDUW0Do
-	 k6pgYEiE1yUQ7gC1Mx8qVK8c3mOP1n+v2I8R7/V8MdOTkt1Rx6SmdgxcyAq4CHQ+SRA==
+	t=1796970530;
+	b=fRi1tpVzLuGys16kSpl49gs+DBMbuHgtdbxTexHz0BvseOphX5mzvJS9MXRlI1vGYWKC
+	 4pm5vw0SKlW4yJ2vX9cBcFp5LcIHQ0aV9xPfNm5i5usZogXQJPkDTAdTKho1eUe21G3fz
+	 gBrP9PiWDU7ckDX9IuaPp9J41JY7ia7oia7UBCDnpuPrysGNczRWDAGfZlMB4ojYoNjU9
+	 /HY9XY4MGtExq1R71fm4hk8LhMkzgGcg/IOvIIyF83zjzGzu1LHzS9krL0dhInb8e6rTl
+	 rQKPMoxM5GeN8uPPMxHkYLe9nnW3gD93wN9m7o66BAkbIFw+diuXI9XW2hRqMHCtROg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796970529;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy;
-	bh=0N2iGVB9XQTSohzlu+TsjTuNVeTH+GEhNEdE7oFn/Ms=;
-	b=lTXcnqsk0Wxf+auJKMfMN1tga8iiYBak/WdGs4Fqd8xzTf549Sur4wykt4ni/D1MAIRw
-	 1O7MvvEiVQweXKIvT3k439IDDNra44XwD87EaoE5AVAcvpVOorvT7f1RJAJBz0MneejFE
-	 G37OkOGycy0odpbjKb+pU7Uo58pkKVFWzE8/PEO2DvNgq2cpgG2cGV7o5iIoDJhJhoiZQ
-	 QlBbE1OZZkLJjVU36KpbcKjxkTuEzIafzGw0i7cibF7j0OkDfO3kNBF8llM7tXdJ55BWj
-	 DSvnEJ7T1G3wMokk0UTOu7ggDqVlLnf3aWNagaVMDxcyXv9OOGGjSQWI6wNomfnVpSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796970530;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=7fnpEkVHpLj25c4s5+IgF7D1P64eJuJBTZweTZddP4s=;
+	b=2HiM3pexAMKkxmlWMuvahm6fD1B7958Q5G7XQXZ92typumRgEe0sSenB17Gnvu9V8TqP
+	 kcI42XCmqpCmHI6Rz4AWcvBAv+YKkg0g1OtfUQHD2GfxczdRN7kB1bWTo6w9SyWDEOj3+
+	 Dx9uOE+OQ/4LltU76G903PFOay21m+2dTl0jv4VWds51734R9whJRemlwtq7l9WuhOzEH
+	 tdSDJ7g2KkrHOsVQSXivfkf3m3h3y6J3GXA7GzvpwfjamvKci1itiZS17PBnovD1kK6XH
+	 jOK+uuXZ4A5IOHrJ2xXhrGC5tn1en38k1k/h9ZPMdwlQgj08+d7SWBUogPJwrgV7XAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b="Pn3E/vSu";
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eRZWRzwz;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F39F606A682;
-	Fri, 11 Dec 2026 06:28:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F39F606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46801606A699;
+	Fri, 11 Dec 2026 06:28:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46801606A699
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=Pn3E/vSu
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id A2DED20748;
-	Fri, 11 Dec 2026 07:28:43 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id Zc4PA7ZlwhP3; Fri, 11 Dec 2026 07:28:40 +0100 (CET)
-Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id BEBD52067A;
-	Fri, 11 Dec 2026 07:28:40 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com BEBD52067A
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796970520;
-	bh=0N2iGVB9XQTSohzlu+TsjTuNVeTH+GEhNEdE7oFn/Ms=;
-	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
-	b=Pn3E/vSuCQfsbUDREN2GfBTEYYh0RjxbZF68HE35QSEL9ymvBTPe9tQsI1Mk5L2bX
-	 SGSXOvNaNpY0f2prj6uDbWZlDjhK92El1HWnE9H5zafNEubXAZEgu98lW/9Z8LpdcS
-	 Xh2KtlG2nAZjGy7STH36Td+XdUG0nRl/Bw3fzE3JTxIMpLnr/9mM41kmECuQdETBb8
-	 nbPeBK6X8K34xIAsr4pwZ+Yll2y2ni6TgOX4fAx/nathpAIjJarzlHNHE4a+CGBkLx
-	 6mGXDhGhpzhuyENk96nlMvEnq/6AKdN9OOkH7w6kAWe9FYS0v7a0V7H+merSbyeMX/
-	 ugWJjX2ViJ+Ng==
-Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Fri, 11 Dec
- 2026 07:28:39 +0100
-Received: (nullmailer pid 467819 invoked by uid 1000);
-	Fri, 11 Dec 2026 06:28:39 -0000
-Date: Fri, 11 Dec 2026 07:28:39 +0100
-From: Steffen Klassert <steffen.klassert@secunet.com>
-To: Xiang Mei <xmei5@asu.edu>
-CC: Herbert Xu <herbert@gondor.apana.org.au>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
-	<willemb@google.com>, Simon Horman <horms@kernel.org>,
-	<netdev@vger.kernel.org>, <ipsec@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, <co+b1976ad70cba359d@bugs.sh>,
-	<stable@vger.kernel.org>
-Subject: Re: [PATCH ipsec] xfrm: delete the offloaded state on the
- xfrm_state_construct() error path
-Message-ID: <axuYF67KIkFgqMYM@gauss4>
-References: <20261130221605.663236-1-xmei5@asu.edu>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eRZWRzwz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796970530; x=1828506530;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=7fnpEkVHpLj25c4s5+IgF7D1P64eJuJBTZweTZddP4s=;
+  b=eRZWRzwzFbDEX84afM3KXgKJWhw52XFOzabQe0FmFFfy3I0tYUUYWoPR
+   ERIMAgS5G5laQSmqAxmbkzCTCE0cqJmG+a5Jr1N/T7YNfsKamop6fyQvd
+   eDzReBSeJGQKnkCmDe2/vKulHDgRi6p3uqW9CKFVJBQ0MTkkKLOUQ6eqj
+   kJFUshFalmudacpnMZ0i5sedHtfJF+mqEv0fKxCBYuh0wuYCbHYSCmTBI
+   fxfayh2ZvJQzot+85og19x81g8EFqMalU4bFhVqjEcFpnPP+cXYnzNa/9
+   BVCN63ISE4kqanNbcg1l414Q2DkA44TJLPvNY99XLK6L4Ch48KkrhiQPC
+   g==;
+X-CSE-ConnectionGUID: PmfSnghkToGBxbjnMjWZkQ==
+X-CSE-MsgGUID: QcjY8LMjT++9Gm/oN1uUDw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6033817"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="6033817"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 22:28:49 -0800
+X-CSE-ConnectionGUID: I0Rrz/7wQe6GYdMCXzhI0A==
+X-CSE-MsgGUID: 0MkAxSP2TcWmEF0PQf8BXw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="15736916"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by orviesa006.jf.intel.com with ESMTP; 10 Dec 2026 22:28:45 -0800
+Date: Fri, 11 Dec 2026 14:16:35 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: Xiaoyao Li <xiaoyao.li@intel.com>
+Cc: x86@kernel.org, linux-coco@lists.linux.dev,
+	linux-kernel@vger.kernel.org, Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>, dave.hansen@intel.com,
+	kvm@vger.kernel.org, yilun.xu@intel.com, sohil.mehta@intel.com,
+	adrian.hunter@intel.com, kishen.maloor@intel.com,
+	tony.lindgren@linux.intel.com, peter.fang@intel.com,
+	baolu.lu@linux.intel.com, zhenzhong.duan@intel.com,
+	chao.gao@intel.com, artem.bityutskiy@linux.intel.com,
+	nik.borisov@suse.com
+Subject: Re: [PATCH v6 4/6] x86/virt/tdx: Don't enable any add-on feature
+ when DPAMT is on
+Message-ID: <axuVQ3rlFNWqJD+1@yilunxu-OptiPlex-7050>
+References: <20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com>
+ <20261202-tdx-module-ext-v6-4-f6d8510fe498@linux.intel.com>
+ <d872ca71-b73c-4b4d-b925-386de162cbdb@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,56 +89,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130221605.663236-1-xmei5@asu.edu>
-X-ClientProxiedBy: EXCH-03.secunet.de (10.32.0.183) To EXCH-01.secunet.de
- (10.32.0.171)
+In-Reply-To: <d872ca71-b73c-4b4d-b925-386de162cbdb@intel.com>
 
-On Mon, Nov 30, 2026 at 03:16:05PM -0700, Xiang Mei wrote:
-> xfrm_state_construct() runs the mode's ->user_init() after
-> xfrm_dev_state_add() has handed the driver a raw pointer to the state
-> (netdevsim's ipsec->sa[i].xs, mlx5e's sadb entry). When ->user_init()
-> fails, the error: label just drops the last reference and the gc worker
-> frees the state via xfrm_dev_state_free(), which never calls
-> xdo_dev_state_delete. The driver keeps a dangling pointer and the
-> hardware SA is never retired. iptfs_user_init() returns -EINVAL for a
-> non-zero XFRMA_IPTFS_PKT_SIZE no larger than header_len, so a single
-> XFRM_MSG_NEWSA with XFRMA_OFFLOAD_DEV and XFRMA_IPTFS_PKT_SIZE=1 is
-> enough; netdevsim's ipsec debugfs file then reads the freed state:
+> > Don't enable any add-on features when DPAMT is on. In this case, the
+> > extensions are inactive and the memory-adding process remains
+> > unreachable, which avoids DPAMT-missing errors.
 > 
->   BUG: KASAN: slab-use-after-free in nsim_dbg_netdev_ops_read (drivers/net/netdevsim/ipsec.c:42)
->   Read of size 2 at addr ffff888010e31b42 by task exploit/146
->   Call Trace:
->    nsim_dbg_netdev_ops_read (drivers/net/netdevsim/ipsec.c:42)
->    full_proxy_read (fs/debugfs/file.c:379)
->    vfs_read (fs/read_write.c:552)
->    ksys_read (fs/read_write.c:696)
->    do_syscall_64 (arch/x86/entry/syscall_64.c:89)
->    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-> 
->   Allocated by task 146:
->    ...
->    xfrm_state_alloc (net/xfrm/xfrm_state.c:738)
->    xfrm_add_sa (net/xfrm/xfrm_user.c:933 net/xfrm/xfrm_user.c:1072)
->    xfrm_user_rcv_msg (net/xfrm/xfrm_user.c:3934)
->    netlink_rcv_skb (net/netlink/af_netlink.c:2585)
->    ...
-> 
->   Freed by task 48:
->    ...
->    kmem_cache_free (mm/slub.c:6764)
->    xfrm_state_gc_task (net/xfrm/xfrm_state.c:621 net/xfrm/xfrm_state.c:638)
->    process_one_work (kernel/workqueue.c:3495)
->    ...
-> 
-> Call xfrm_dev_state_delete() before dropping the reference, as the
-> xfrm_add_sa() failure path already does. It is a no-op when no offload
-> was installed, since xfrm_dev_state_add() clears xso->dev on failure.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: 7ac64f4598b4 ("xfrm: add mode_cbs module functionality")
-> Reported-by: co+b1976ad70cba359d@bugs.sh
-> Signed-off-by: Xiang Mei <xmei5@asu.edu>
+> From the code, no add-on feature doesn't mean ext.required_pages is 0.
+> That is, it is still possible tdx_ext_mem_setup() can call tdx_ext_mem_add() to
+> add memory to TDX module and cause DPAMT-missing error.
 
-Applied, thanks a lot!
+No it's not possible.
+
+I have a comment in patch 3.
+
+   /*
+    * Skip the memory setup if no memory is required. This may happen when
+    * no add-on features requiring TDX module extensions are configured
+    * via TDH.SYS.CONFIG.
+    */
+   if (!ext.required_pages)
+	return 0;
+
+I feel the "This may happen" cause the confusion. Let me change
+something confirmative:
+
+	/*
+	 * Skip the memory setup if no memory is required, for example, when no
+	 * add-on features requiring TDX module extensions are configured via
+	 * TDH.SYS.CONFIG.
+	 */
