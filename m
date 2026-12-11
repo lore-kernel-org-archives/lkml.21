@@ -1,57 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.6.132.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796969964;
-	b=yKWDQYDfg2sVhaA/w9OsIetVZYCjwuCATuq8BUsZSBJYSGz0tc7SK9irOWn2qxRvIAyb
-	 eJAxilfBIzRyAZ2223/TJ0d+OkJYnj4UikwAYcv5DobmHNqN7cIqe9z8u22EFhH/GWKG9
-	 YiQxaW9yGT864+b3MMCBG95URTxbeF0hPh0/vICeR3xCg5TJN63fgoliwncT4O8xUh9Op
-	 bvV7dylU7YNJpJLk+YpppsNGH+6HTs+p8jnYl6gEMm3pFA1GtBlRYtzmX2vKGGWKKXiX/
-	 wQaHVY3MTbzJ/5SHQfntqTr9LU9c2hD+l8JNjG2vzEsac/Q57xf2otgoo+u4M70iiDg==
+	t=1796970092;
+	b=ZA8d+Vw70iqFaGNGvCU4UIeVmyoHQ3nIojHAsKesk4dxxx1N+eJphQP/cFOGJpw7wyPP
+	 kHF41o4BiHlQRIfxxeJYrPR6t5XpbziWH/V7Ht/hw0txjtE091gqSVPbEvpx1XpbIcmir
+	 AXGE/38qZkl8gv//gDP4uBU/iBFagrav8lzAQVRstkCX+AD7p6iAndkWF7i26q6gNYqgh
+	 AU9dFQ/bthSiLIKrt/5SIyxQYUs2e6S6+aUApWmOvzfL4dXuiGce+gQy1MyXk+NyXxPs1
+	 Op7bejORgl9qv7qLkox0nCrQJvXfSqjo1kNsOqxiUlhe9F096fM16ixzT44RP82PmLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796969964;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=giARobR9PDky+T55PLjES5FTqXrxMn/c8J+kwfp4Tp4=;
-	b=x47HmNpyITY5w0o/+04BLJZd73beNlEDtNtrILhfHRIkaJZu9pO0AUyK6RyGDK0X7FBE
-	 c9nnXSnkJknod0KdQNwgn9pWaWHdrDhK5s/5mugdpLnaDRQEiqALmF1OcGyC3BOmT8oTo
-	 AVYvHyZCl7EtgSuGaELpo3LdIPJJJMoOMfsTAe1oUd+Y1CRwyHAJWit3NOuBaYxWBUZCS
-	 /MgNDxpxNXcGm6CrAVOcBtppxAhzeBBIyfgqsAnldF8crMCWoq/uZDEYEZPzxSvUdAXB+
-	 0eK9yFZ6h5uqEbagqN48n5EFVJMqY4fvCINc/XU9L3IIMlt1V/AH7/u2bl9fZZaqfnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796970092;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:Message-ID:Subject:From:To:Cc:Date:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version:
+	 References:X-Mailer;
+	bh=WT9bWXvQM5F/7pMZCTBOMLcqYWl1nNdKiINxStLtU2w=;
+	b=aSNx/nrXH31ybKCyjxW1lX67AAWh2/bEykErfdms71uM3WBAfVFGl4rb3m7uwDZYctSg
+	 OBaajf1U1oR97tzP0iv9SGaht7jIm9piDD7YNQOvJAv77YBfxmyV7DtF9XVB9EPMKu/HT
+	 Tv07No6mH1nhGldZSgLiTePrLHw3qQTXb2krkJT6SHbl8tsLdlHqlmrrRJucMPPCtFRJ/
+	 CJW1BCgCdfnreHSw95dhhzElWb4QQnrdHIRNQuAOFZTOBxd+4xmNfV2mzJjiOy/ZhyB+U
+	 wJyQjdtKss9mmc3g/snK18zMPR8m1hxsiTnGlUyWx+z5SchDNqsveFG0JrN/4xMNYOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJGJkAaX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=gCvhfRrB;
+	arc=none smtp.remote-ip=74.6.132.125
+Received: from sonic314-15.consmr.mail.bf2.yahoo.com (sonic314-15.consmr.mail.bf2.yahoo.com [74.6.132.125])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A8B2606A325;
-	Fri, 11 Dec 2026 06:19:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD2EB606A681
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:21:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD2EB606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJGJkAaX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73A141F00A04;
-	Fri, 11 Dec 2026 06:19:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796969963;
-	bh=giARobR9PDky+T55PLjES5FTqXrxMn/c8J+kwfp4Tp4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bJGJkAaXl2v5PvsVqAWAd5CevvwS2qDDDXkNgLaB3wTTLSspWvITxbMBVEbudj251
-	 Vmqu7U63BvWOCSIfo2UWNGtzxW3CMoWxEKd/oTJrVb+t5y/0SYD2rmllQHvmFUiRVe
-	 yQ+iNXZw/XQfaVazWcz2Aix62q/nLzVVolr3DMJmTFolMHnRFxy69tBS5TiPAOUljK
-	 3pVZaDOO2REpDLQcecnXYQnAPyraSKJ3zJwNaXb4k+CL4S1CYciEZk9CH/5rQSZHbn
-	 csKm1tznEFvwSR/4tVo6n+SJGFhgw35dyABPQtIpK1X5eOpvnyj0akqSVvDL73RQzM
-	 62qNCAWr05jJA==
-Message-ID: <sashiko-outbox-262661@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/2] HID: picolcd: Move output requests out of
- spinlocked sections
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aveline Noir" <jm5905938@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-input@vger.kernel.org, linux-rt-devel@lists.linux.dev, dmitry.torokhov@gmail.com, linux-kernel@vger.kernel.org
-In-Reply-To: <20261211-hid-picolcd-locking-v3-1-c86b731a50df@gmail.com>
-References: <20261211-hid-picolcd-locking-v3-0-c86b731a50df@gmail.com>
- <20261211-hid-picolcd-locking-v3-1-c86b731a50df@gmail.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=gCvhfRrB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1796970090; bh=WT9bWXvQM5F/7pMZCTBOMLcqYWl1nNdKiINxStLtU2w=;
+ h=Subject:From:To:Cc:Date:Content-Type:References:From:Subject:Reply-To:Content-Type;
+ b=gCvhfRrByCnTQQBJtGfQdJwMnzRTB93eUbLITCqGJCKJpDDrymQBEQnXNXz7Vu1oiV1f1lafLj9
+ rt1WB/m31NUNs5UmGSh1NggZmJKnj/292s54mpJotg0Vkw7Mgcx/R31qGO+TSENMqKdL9NIMnmrS+
+ lQd02xTXA8nSZ+QgMU8Ny00l1ReKrVZnThMcXWpSo18gJuvZ60TgBswJLhS1+vmPcMiFD03dqM4Fk
+ ++PIu8slvi18N61ZSNfbA9aqgSOaw4a9lomLn9JV8VQm69/E4MQKUwXUbMMvocTwwpb49mRr4i6f9
+ 2a8coASAiV9xJoCknGO7kFoVDgfOMGcBNmqw==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1796970090; bh=hIZF9aV5djLFIEDeJeKjZJQQGjASY3QK7F4Qex5wLsj=;
+ h=X-Sonic-MF:Subject:From:To:Date:From:Subject; b=NF23LYjRDeBdqY+H7UFxMR+UdYn
+ okNK32sjjjVlQaPuPeoTTiK6HGWpfLgNQfsLL3WL42PlZ+DEXcP743a2G4pGwHPBG5D/upMJI4zfq
+ 6665mk1VmDjbvZKj++dVQMHCGy+RaP01bOadvAl6fOBVN6ARYGV5leEQgZwHvtrsr8jKITjt2T7Zs
+ R9sqmBQymVCFYtPAHOO1fq5eX1P6k5G2Ba2XtpXhKPLTXYd8U3BGfBtY6Z5E22ddFLXB41fEWJtUy
+ OYW09NFQ/EGnTwJ/k8yc/rwEw6fHwybyGXgSM5HRPw9lAHhCP5lUxKQtyu6eFKUWqi+FGjU9kYLuz
+ I+BcR9g==
+X-YMail-OSG: duzvRRgVM1lnM94fP5dsqzsDn_ljqh.jZ0W4pQyqeCuFG55QY9Zc7oxa1rAxxhF
+ dltSHEFw2ogefiIBJ9srZgrgNh3Y3LeSMyvZnGvfNVfvZv.9fzerDpGqI2bvdXBQX9EsPNFr_MvO
+ owlQnK9FTF0zHjrhmz1dmkmEX_IJ00IeDQqzUx7Z9dVGXBtQGSw5Fmm1Ik5EwLdCMbxvuknbi1IQ
+ YcFwsmHOMPkAQy5AdE_rR_OYFg_KRhXLN8SILBcZ7Xm9eTFhIeAg40Z8TA5gYChiP3IW0OtyX5py
+ H9JCGmBSwiaexp2ayUc0lrnrYtBVvkGncsYQCQd5hnY9dJDs9J5FDUUDvoCSWYgbpmMRCeWOCovl
+ NozgMalojsiKaAbn9m.rTIhR6s3nmErv9JK9LdeO3p5X98CnPDtfKOXNYcsIfJw.N0QB0Ui7X4dj
+ ZFHjN_jcqTHgmbeEdNnG9jX2dEFbCpfPteM5hvB12yBkLGmJahTY6ktcetsq1UHOdcubCqoth.pD
+ roCaG4EbTyzY5cohWLTICX7mvWtO6jfJfUkeWCS4dTYpviNiKe0KBnmGK6tIUfktsbaEzN50f0Yj
+ M.gJ3y_MxH6E_22FSlqzBSrzzLXlSH51vb4FyHMFJpybT6Rd7scykgyCuwZYQwJDE3RM3_y_BSz0
+ so_iOS7dG6_57S9O0mJVPCBQhhF1Xo8_OSPOJH1Dlsv5yaG_iOp_wxSk.OYdmU1FJ5765EtcyesG
+ 2FBRfWcv48EsAsyDC3oqeQ.ojevqCc9iF3Puzb3ztqEo5vURM_KrEdgmIznKjVdEAh4o8yDVYi.p
+ bAmkbrrL5zSA_TiksLaPS2Bo_Kw5BAmdkVM3tBt_wQPVlc5.3VnaNJ4qzSslQ92_11J0c0.5pyFG
+ TKshzEMFqb7UcDyRjOnLyyYGBPZI6AIKIiEvATxUwMDAoXmnXRenXzrIwk70E.ZbhxkU3zr4k0YK
+ _Cu2L9Humsah6LxvGBkL6PTRmUy5.EUrQp8.nFPxquanmLFR7g146m.yThYCKA2Hc3U8lKrHVIsn
+ kg_4v5.Pt.oUt45wZbFKgYfygdbnR_do1l6pUgFFTH0e5OqaVYvGeZYvP9ouoRfmvTrobqdc4yHQ
+ eCXKu9Xi6BloDKvfDjyiCnCmTyOebdaHIOlEgFAQZHrybqJa1eUV.trID0V0OYjfGAi8axEYlPJW
+ eYYmULrvmF6Y3aaIZP_aS142GDoLaUEzsRoLyOXaAZjsASlJoNcJ08EdRlnHcD.EjCS0Mvc5E8VE
+ oOdS5tBhLUD2o7.PagCEXtSNyNp48FgsP.xH93LHVK37p084oO8mSHIucrSo5BG83mkxBD2ImC_X
+ ny8WxAwKfchhtSRlETDhGgU5rePHp.i61ucBar3_3r3Ew8QkPsi3tSwhIXn_fvdX_BceMXDYz7Mp
+ QVDRVVKCuY.8NDgaU6oQKdw1IETKTuJHGLrAP104U.O20F9bUFSxo.4Sm5WqoTPNDOm_ashv39G7
+ 4cTnrT_QoT7gxkgkbeVN8.2hMBdmPVtYfCwXhS.MywsRbAyZlWBqLBLECOdD64jDIgwdj80g7t9X
+ _yRzCL93mcLwcwTqrRqX2SqVfOW9gKbZFIc7_EudDgXno7rfsajqYi_QC7_6Ny7nq8iqDF76LcaT
+ mEJvsC_hv_GP7Rjj8hHM3SQzYkM.mel7USlsmq1gIsZUtv6xpyI2IdUHUBqf.9UxRuKhEW4OGqb.
+ 5sNpSf819hdZFRc_gItXBP1aZBJAB6tpMIZEWJXVcxr2i0h4M.gkdyaPpkKua1PY6UdcDlCSwgrV
+ nvqO7YU0WP2QSO5g3vFgBu3.jqOTyWSQKue7fE4gZy4Mnp9gm0bWSAVHn1zpst3YjuWxtU8KO6yz
+ h_nBtdiY4clo27Ndo_7CEP0xkhEh9VL1jUViWgn0UaMflGBpw08.FOWXzwKtbyyxjcgCBm8BiqHV
+ VC6SUbabKS.zE69Hd45TOBaDSYP18.JRES4xMeEfoQW69s6I7xdfSRsn6s7fMBvTrmDJV7TXhQWH
+ cbGvGx0Mt8mR5ng1zY4b4yWp7n.en1.q3MdOJI2BmvlAU1M4I_966ypU.n91ncysxptcr70g8Udf
+ wGLVuQfAVLcPi4TxNgOfnSRRBoJ6HL_0AeCcY3apSdpBGtETnuIliuzrohbgDCr1LyaDwkmLbBi_
+ uSgsnn8QpM1XeJ_CbzuaRHLG9yIgO46_Uue._4XHdgxTWrbAr2fub2EefH1RPmVzc9vGHC0F1czr
+ VP5yX5xYouX23_RdSh906QTv..GoelfMCy4EwuTPagdDVhKBJg2hme2voykk-
+X-Sonic-MF: <sallysocial-int@yahoo.com>
+X-Sonic-ID: be3f768e-7cc9-48bc-8fc8-7ec981abf669
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic314.consmr.mail.bf2.yahoo.com with HTTP; Fri, 11 Dec 2026 06:21:30 +0000
+Received: by hermes--production-bf1-8768df57c-x85xj (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 60a803f3065ea7471c814a27bf47c990;
+          Fri, 11 Dec 2026 06:21:30 +0000 (UTC)
+Message-ID: <065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com>
+Subject: [REGRESSION] mfd: rk8xx: Pinebook Pro (RK3399/RK808) fails to power
+ off completely since v7.3.6
+From: "Sally A.haj" <sallysocial-int@yahoo.com>
+To: Eric Anderson <ejona86@gmail.com>, Lee Jones <lee@kernel.org>, Heiko
+ Stuebner <heiko@sntech.de>
+Cc: Sasha Levin <sashal@kernel.org>, linux-rockchip@lists.infradead.org, 
+	stable@vger.kernel.org, regressions@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Date: Fri, 11 Dec 2026 01:21:28 -0500
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 (by Flathub.org) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,109 +108,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 06:19:23 +0000
+References: <065715c1d0a40709680e50b84bb62803a34da4fb.camel.ref@yahoo.com>
+X-Mailer: WebService/1.1.27199 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] HID: picolcd: unpaired READ_ONCE() races with unmarked
-  status/led_state writes
-- [Low] HID: picolcd: report_mutex declaration omitted due to stray
-  wiimote hunk
---
+Hi,
 
-commit 8288fe91095f3b03671436ac631d9b2381375955
-Author: Aveline Noir <jm5905938@gmail.com>
+After upgrading from Linux 7.3.5 to 7.3.6 on a Pine64 Pinebook Pro
+(RK3399 + RK808 PMIC), `poweroff` no longer powers the hardware off
+completely.
 
-HID: picolcd: Move output requests out of spinlocked sections
+Symptoms:
+- Userspace shutdown (systemd) completes cleanly in ~4 seconds and the
+  display turns off.
+- However, the board remains partially powered: faint electrical/coil
+  noise is audible from the underside of the laptop, and leaving the
+  laptop powered off for 2-3 days drains the battery to 0% (observed
+  twice: 33% -> 0% over 72h, and 22% -> 0% over 64h).
+- Booting back into 7.3.5 and running `poweroff` powers the laptop off
+  completely (completely silent).
 
-This commit introduces a separate report_mutex to serialize PicoLCD output
-report updates and hid_hw_request() calls outside spinlocked sections,
-switches LEDs to brightness_set_blocking, and moves picolcd_fb_reset() out
-of fbdata->lock.
+Hardware & environment:
+- Device: Pine64 Pinebook Pro (rk3399-pinebook-pro.dtb)
+- PMIC: Rockchip RK808 on i2c0 (i2c@ff3c0000/pmic@1b, system-power-
+controller)
+- Storage: NVMe SSD (BIWIN CE430T5D100-512G on RK3399 PCIe)
+- Boot: UEFI + GRUB (Debian forky/sid arm64)
+- Last known good: 7.3.5 (Debian linux-image-7.3.5+deb14-arm64 7.3.5-1)
+- First known bad: 7.3.6 (Debian linux-image-7.3.6+deb14-arm64 7.3.6-1)
 
-> diff --git a/drivers/hid/hid-picolcd_backlight.c b/drivers/hid/hid-picolc=
-d_backlight.c
-> index 4b43b64537a33..9fe27437d26f9 100644
-> --- a/drivers/hid/hid-picolcd_backlight.c
-> +++ b/drivers/hid/hid-picolcd_backlight.c
-> @@ -23,19 +23,18 @@ static int picolcd_set_brightness(struct backlight_de=
-vice *bdev)
->  {
->  	struct picolcd_data *data =3D bl_get_data(bdev);
->  	struct hid_report *report =3D picolcd_out_report(REPORT_BRIGHTNESS, dat=
-a->hdev);
-> -	unsigned long flags;
-> =20
->  	if (!report || report->maxfield !=3D 1 || report->field[0]->report_coun=
-t !=3D 1)
->  		return -ENODEV;
-> =20
-> +	mutex_lock(&data->report_mutex);
->  	data->lcd_brightness =3D bdev->props.brightness & 0x0ff;
->  	data->lcd_power      =3D bdev->props.power;
-> -	spin_lock_irqsave(&data->lock, flags);
->  	hid_set_field(report->field[0], 0,
->  		      data->lcd_power =3D=3D BACKLIGHT_POWER_ON ? data->lcd_brightness=
- : 0);
-> -	if (!(data->status & PICOLCD_FAILED))
-> +	if (!(READ_ONCE(data->status) & PICOLCD_FAILED))
->  		hid_hw_request(data->hdev, report, HID_REQ_SET_REPORT);
-> -	spin_unlock_irqrestore(&data->lock, flags);
-> +	mutex_unlock(&data->report_mutex);
->  	return 0;
->  }
+Suspected commit:
+Between 7.3.5 and 7.3.6, the only rk8xx / rk3399 poweroff change is:
+  128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic
+phase")
+  (backported to 7.3.6 as 725b4ba6e592)
 
-[Severity: Low]
-Can READ_ONCE(data->status) here race with unmarked compound writes under
-KCSAN?
+In 7.3.5, rk808_power_off() was registered in
+SYS_OFF_MODE_POWER_OFF_PREPARE (before syscore_shutdown() and
+local_irq_disable()), and cut power cleanly on this RK3399/RK808 board.
+In 7.3.6, registering it in SYS_OFF_MODE_POWER_OFF (atomic phase, using
+i2c-rk3x polling after syscore_shutdown() / local_irq_disable()) fails
+to power off the RK808 rails on Pinebook Pro.
 
-Dropping data->lock in the output paths (and adding the lockless check in
-picolcd_send_and_wait()) leaves READ_ONCE(data->status) racing with plain
-|=3D and &=3D updates in picolcd_cir_open(), picolcd_cir_close(),
-picolcd_remove(), and picolcd_reset().
+#regzbot introduced: 128115b520c6b61afbffd01809cfc3e8cbb78516
 
-The same pattern appears in drivers/hid/hid-picolcd_leds.c, where
-picolcd_led_get_brightness() reads READ_ONCE(data->led_state) without
-data->report_mutex while picolcd_led_set_brightness() updates it with
-plain |=3D and &=3D.
+Happy to test patches or collect additional debug output (e.g. console
+logs with `quiet` removed) if helpful.
 
-KCSAN flags compound read-modify-writes as data races even with
-CONFIG_KCSAN_ASSUME_PLAIN_WRITES_ATOMIC, so concurrent CIR open/close or
-LED sysfs reads will trigger KCSAN warnings unless those writers use
-WRITE_ONCE() (or atomic bitops for data->status).
-
-> diff --git a/drivers/hid/hid-picolcd_core.c b/drivers/hid/hid-picolcd_cor=
-e.c
-> index d73e97c8b853e..9d6bf75aba3d4 100644
-> --- a/drivers/hid/hid-picolcd_core.c
-> +++ b/drivers/hid/hid-picolcd_core.c
-
-[ ... ]
-
-> @@ -537,6 +547,7 @@ static int picolcd_probe(struct hid_device *hdev,
-> =20
->  	spin_lock_init(&data->lock);
->  	mutex_init(&data->mutex);
-> +	mutex_init(&data->report_mutex);
->  	data->hdev =3D hdev;
->  	data->opmode_delay =3D 5000;
->  	if (hdev->product =3D=3D USB_DEVICE_ID_PICOLCD_BOOTLOADER)
-
-[Severity: Low]
-Where is report_mutex declared in struct picolcd_data?
-
-This patch uses data->report_mutex across five files without touching
-drivers/hid/hid-picolcd.h.  It only builds on mainline because
-report_mutex was accidentally added there by unrelated commit
-7e1b58bd6d36 ("HID: wiimote: initialise rumble_worker once per device").
-
-Since this patch carries Fixes: d881427253da ("HID: use hid_hw_request()
-instead of direct call to usbhid"), backporting it to a stable tree
-without that stray hunk will fail to compile.
-
-Removing the stray field in a preceding cleanup patch and declaring
-report_mutex here would keep this fix self-contained.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-hid-picolc=
-d-locking-v3-0-c86b731a50df@gmail.com?part=3D1
+Thanks,
+Sally
