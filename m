@@ -1,82 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797014284;
-	b=VcTBWCTxmS2zxLCKTnmtudnSqYWpGW4Geqz26tO6q3XbxGm0sZNHJSakmbl7Loj4+e8v
-	 Y+UH3vHhIORZiB4nXaAfh44F0gp302XN/37/LSoXRdIIPyxNoS3pS6IyCB6i/8Fw8sEUM
-	 nffK81FFF2HoxpOBSmUXSml6k+1dzG13FZI/wwdkjv1lfaB1oVgItM3JR8dfBoRSKduMy
-	 2QFT223cWgohLhjUT6XWea/NhDF4GvBexwMOCO9oDIcsKGTxgeYa/ZSRF3VthJtPls9c/
-	 C4qtd6+zyeDfpa6U2SRd8PfL2uG7IaPyO9xk70u1o3YFdmHiLpFpcvfcWN9aS9ktafw==
+	t=1797014327;
+	b=j/x/Oqzs1CorIq+Exv9Eu8yyIZvVyo35RS8WC0bHWrS6SZFnJnh0Aed+zgughiIF609y
+	 0U2UgudipHu9NoSxFrUYqhSc0hvU/nrqX1s1Sx0GqLPVcHbS+qbU0k85qLmtEonshi3tL
+	 5RvFxXILyIrkGL5Ch5bfQshPdF/P6N7f5Vu2YyirMZKK9/6g/t4CLeYI8PzoDiEilD+qo
+	 knV2X1kA5sDseT4v9tPQIUbBjWY7gLsdNXr9jdwPWFKfamTcgqbYnN4fOzgQJxdZX27Z+
+	 2hRGCUVSG9egBw3zS6fl0pXjjON7AmqKf2944u2w0EDONIkqqQoJNEVTvjtnQmC4WMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797014284;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=WWz6/tFdE3IzaQ062MraQKzbHYvOW2eFWA/0132zrMc=;
-	b=CzQGUlAKbLfKkj8DxyCZaw1UvM3oTYiX4xgN8hwCgC+KwJM9FofsAn54vG32ZQBlw1Ub
-	 kRgcxNPuyDIW9eHyAz4663wjhmsg20UvDYaHkynwaNx1OALFayen3D6H/qxA53WM10COH
-	 JTAlfHeHhyZEhToSwkmmxzJUiPHa/I1kjrAhjZpnpG+95lAvG2H+2qxHTwJPmqmCWC2OL
-	 q27EKJR0lAVZRMSVjzXZL7AUEGXmI93dpZCSinp08Al77prlRPmOIjsoEVYgMjZD25Jym
-	 hB071Wq4lmRWySg4WMVvkKKvRSFkTwiBwA2nqZbSMtjfxDF5zsfph9A9pwUhnmRL4HA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797014327;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=e1Mn1tbsMmxxw98dHuyWJBbhF+3OO2OHg38yjRtd4A4=;
+	b=rpCDf/V1OiPo/flN3XM2DeUJdGgOs1S+pgLIWclCEMYHwDbZ+4vIRNQu67Qy5saZKx4V
+	 deMllDjN00S8VELIgLVNHSIdR7kdclwqVGuaImkO5Aqzyo6L8g/SrIcJ9T6nvhSR6aQtC
+	 FQcbN+H9m15o/adaxF5FNAEO2ooOLX+9oKouFRf1LvU69WdNG8bAUqgpGEBjjizFTBoOW
+	 x4+2K5G2kQKFTC/c9YMh3WZO8dlK4g/HV4Hlz8cA8nPHizvsoqV6NLjrrDJW9VA+KJhAN
+	 WGEftCWIGbGQpqb2Svuikhezxcxr7EY7axii4IC4TjCLlBQlE3nqyYW4LrEMOi7pB8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=RF9N03Xn;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=jP2MUx6l;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82F7C606A31A;
-	Fri, 11 Dec 2026 18:38:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82F7C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B683606A327
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:38:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B683606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=RF9N03Xn
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBH0FMw243648;
-	Fri, 11 Dec 2026 18:38:03 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=WWz6/t
-	FdE3IzaQ062MraQKzbHYvOW2eFWA/0132zrMc=; b=RF9N03Xn6FOwz3OUPZczSD
-	4wBsh5N6uOag9S/GHH/qY711XJbArWxbz08Qh+AR2+lLA0tGQ8PwXB1v/yMixSwS
-	hlgI5GwrgGGm7J2EWP84HC4ekzKxpn1fGpt4sVV8OWcwK7H6/HOtKWchc4de+OW0
-	QLzjw+B18RoszseQ49v2uP9JzdQV0IC59onl2Skal7CZWtVIbiplxSiSZECJpSxT
-	KpoTidoHwHpvbJ1hAYyZPvUwi0zR9ZF2UoIIh3JYTu6poVR6xCI6HcnvEEuCQ1Rf
-	n8ejbbVd66ieDIAxG9JW+0/ZvN3kHYis1uecGOb7lPf1cd8VbTu7rtWD41+L2ulQ
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9r8mj6-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 18:37:53 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBH4Oh22232765;
-	Fri, 11 Dec 2026 18:37:52 GMT
-Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jfsmj6sh2-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 18:37:52 +0000 (GMT)
-Received: from smtpav05.wdc07v.mail.ibm.com (smtpav05.wdc07v.mail.ibm.com [10.39.53.232])
-	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BBIbpqv31654558
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 11 Dec 2026 18:37:51 GMT
-Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 599C158053;
-	Fri, 11 Dec 2026 18:37:51 +0000 (GMT)
-Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 28FBC58043;
-	Fri, 11 Dec 2026 18:37:50 +0000 (GMT)
-Received: from [9.61.88.95] (unknown [9.61.88.95])
-	by smtpav05.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Fri, 11 Dec 2026 18:37:50 +0000 (GMT)
-Message-ID: <35b8bb25-d73d-41cc-871b-c806d309c9e5@linux.ibm.com>
-Date: Fri, 11 Dec 2026 13:36:07 -0500
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=jP2MUx6l
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f0414c1062so6602555ad.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:38:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797014327; x=1797619127; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=e1Mn1tbsMmxxw98dHuyWJBbhF+3OO2OHg38yjRtd4A4=;
+        b=jP2MUx6lBh7TXW8uciuReV2Ot0RZYZv7XOI+76+fH1K0OM1V9Rq6E8TMZdFCXgwA4L
+         df6wY2YXGdK+yaEZUxoDYta81x7Tie4lZUV+Uytto4NpnFCDP/dTEDi72etXX9eluRmh
+         bCFWOFV7lb+b4aRf0VAJmfDLOkZsLZPedVOObvv6q25zIav3J+Fc8utbDc112ZGR4LtF
+         hFA3q2Ycuvfayj5kG4qoN3z/RGgogqHgeAPMz/uCgmK8Mt+1GoHdlxbXjHiHwt6BTuCp
+         jcXoH7h5oj4uxRXJP3p2QQHa0Dlc67bXhFRBs+MNWgvASI1gd1raCC465VAE9OXAIkCs
+         Zaag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797014327; x=1797619127;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=e1Mn1tbsMmxxw98dHuyWJBbhF+3OO2OHg38yjRtd4A4=;
+        b=zQcxICijs+n77vEezZXPr0pyAzJ8W3wcGB4pNYYE06AySruuAqctBdudarFLzjC5vo
+         9qnLD1ZcFxkWcnbiht2VZ8AL6kKVqI279KZgjf9qdhOAELj0VDZc0jnahTyDkawQy5Mf
+         dUVthISDNQ/kThlEn2yppMZhVri1knQc/iLTEpJ/d6jXt6g6cucZccCNUEx5wedPGKOo
+         9Ec71dTbUAMSDVjTbyPhdnYIXi/ub4mmQTWbCzHdUo3UzO2s8ono2YLc0GnTF3pa5+Ed
+         WRLj5GYfauSY4t9BzhC6yIrrhsz5j6K2zYDVdnt27EkCaYNd92djss4KGJulKyT+irBu
+         G+og==
+X-Forwarded-Encrypted: i=1; AL+hErFHLbWOJ2veW/yGNvFX0972qh+OKNA1m1pTugZKPaEZPMRNYRj6tQgONDQS3mvkKvgm20iT9erLPFieRAk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFcEwTsNnqSzf2sdJa3zX2BpZ3NVGDQ7UR2H0SRg9bzeW6AvN7j
+	XZ11uGKbLFBqyje54F9vMBb7zBR8dwAX5lBHObmKJKfKgDm87CCesYUrs11RBuZljjI=
+X-Gm-Gg: AZFdTZcOyt+IApkVX0se9rI0daOyK1QwKdZ+2NfMnQpuXe79nKlZFlEol9E/BmJJ4Om
+	LnheOQP/1mjKf/VmWsSVhcXL+0t02CHToAwRADESBLdl+AxoHWpqHdPYvuuUv9MfS4aMHMpuVZQ
+	ksBIVgZ2YjevMZQUNBX9pTmUA2aVWWbyqpE9fitJYCpTRBRmykjQwoUc919MrYV9/hmzrdhrMfb
+	V9H41pz8S+u6Leb+c4n8sXazNYk3TJDMOsB72RnFMcDteIXolLlbZ1oBwovtmJ7nUU3OVQXpauQ
+	NAQ/i1zXMn6sZ9OKle3I1+I1QgHgWUMOrQHXjV6Jpgf2pxKywlMiseD+ePAVbzpDOExnJ9PbbHs
+	5brAcIbhyyFvHtWLlkFwhIO3k+ftEw0okAu/WHUUaUTh9pamd0GNJRqA/ZVtUQElRbAjXbK7E+6
+	lK0LMycGo9DrwPJZvvA2xcVkzVjp6+fiX7dhbZO61QaiTMwsdsJm3DxUBqngRrod2tOgmNRaRJ3
+	LeoJDJ19WhtwP9O1rX9ZAuWaBbjvZ7y76ZtNBHFto9Ryo3pzKix1uIKfc1TrUfC0RrRkYoUKUF4
+	r+t+o8+IGBqewWWV+4Vu9sbsEhfMowNRl2t1SdmqHc+gFzMg9cmwHfECjijKuHlmXpFpQsr56a0
+	EdDPPGzeTh/1jt+lywCxlY4fnOFoirgGLHeZz6Xhzx/HLhb+U
+X-Received: by 2002:a17:902:c950:b0:2df:3b0c:a6a5 with SMTP id d9443c01a7336-2f47b58500dmr36872125ad.9.1797014326722;
+        Fri, 11 Dec 2026 10:38:46 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9b8413sm23549165ad.75.2026.12.11.10.38.45
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 10:38:46 -0800 (PST)
+Message-ID: <1d84211d-e593-4e2a-9c46-6241ae889c48@kernel.dk>
+Date: Fri, 11 Dec 2026 11:38:45 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,124 +92,80 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 5/7] s390/vfio-ap: Reject PQAP(AQIC) for queues
- filtered from the guest's APCB
-To: Anthony Krowiak <akrowiak@linux.ibm.com>, linux-s390@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, borntraeger@linux.ibm.com,
-        agordeev@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
-        mjrosato@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com,
-        jrossi@linux.ibm.com, stable@vger.kernel.org
-References: <20261208103550.408508-1-jjherne@linux.ibm.com>
- <20261208103550.408508-6-jjherne@linux.ibm.com>
- <77d6a434-c18f-44ff-aed0-69a5eaf191d0@linux.ibm.com>
+From: Jens Axboe <axboe@kernel.dk>
+Subject: Re: [PATCH v2] vfio: selftests: Add NVMe driver
+To: David Matlack <dmatlack@google.com>
+Cc: Christoph Hellwig <hch@lst.de>, Alex Williamson <alex@shazbot.org>,
+ Josh Hilke <jrhilke@google.com>, David Matlack <dmatlack@google.com>,
+ Keith Busch <kbusch@kernel.org>, Sagi Grimberg <sagi@grimberg.me>,
+ linux-nvme@lists.infradead.org, kvm@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261204015203.318020-1-jrhilke@google.com>
+ <20261204082456.GA17602@lst.de> <20261204091115.6a24dd76@shazbot.org>
+ <20261211161142.GA26447@lst.de> <DNI4AKYE1PJ0.31TGFTR8ZY1E0@google.com>
 Content-Language: en-US
-From: "Jason J. Herne" <jjherne@linux.ibm.com>
-In-Reply-To: <77d6a434-c18f-44ff-aed0-69a5eaf191d0@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: nlGYUmhOVty_oyVU9_W8HD6tc0YZZCSN
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA3MyBTYWx0ZWRfX8JWtL0up2Fb5
- 629FD7cOBhXhCZyBeFDQ9c4DOnfT/33CmCgJSa/FzopfDmYAEbSW4iuHXZgh//F4yRvIq0y0wjG
- bI1wanI5kh6XdsZRBLRPF/vZtfbnse4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA3MyBTYWx0ZWRfX2jxdgb5wnSeC
- KTbqd0qRav1JhpfuC2S4ZlSlx8mg73/PtceSvTlyWGlOg/2OWDgjXrsgwys/6rfDPTfI2bppX2b
- GYwKvAOXHOWHCUh6ng3ZWw23v7cl51jTuukEgK6uyw6YGKnelaYb2TH90dT6I5MQEvktrOQVSXD
- imh3kcmTiR0knpUWNZ2GCEcXardUbX64z1qKbHlaaTKGLfN4HjkItyiHbUtannvIU/JuSFPExu2
- Km5iwmH1q4w9wWEKh5R77HBGAZhFRoRuLXCfu0enGtVKKnmjcM2CU+Hxi1Ta4lQs6InAWcbOpAO
- eoI9eiG4iMJ9luR6awOG+qCC3cnxXq8CleaafETAf65mNfz2Sk7JIGWl4Mwz5cZwrmDHd99LJAm
- 4ZQFC1zCFTercKSlROM4T346HJK8lg==
-X-Proofpoint-ORIG-GUID: nlGYUmhOVty_oyVU9_W8HD6tc0YZZCSN
-X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b1c4301 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=3aXtYLzb7K9jT30W0gMA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_04,2026-12-11_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 lowpriorityscore=0 suspectscore=0 malwarescore=0
- bulkscore=0 adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612110073
+In-Reply-To: <DNI4AKYE1PJ0.31TGFTR8ZY1E0@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
+On Fri, Dec 11, 2026 at 11:33?AM David Matlack <dmatlack@google.com> wrote:
+>
+> On Fri Dec 11, 2026 at 8:11 AM PST, Christoph Hellwig wrote:
+> > On Fri, Dec 04, 2026 at 09:11:15AM -0700, Alex Williamson wrote:
+> >> This is a device specific selftest driver, not a general purpose
+> >> userspace NVMe driver.  We're implementing low-level tests around
+> >> DMA memory copies and interrupt generation.  NVMe is an interesting
+> >> device for this as it has the potential to support p2p DMA and
+> >> migration.  It's also ubiquitous.
+> >
+> > As have others using spdk.  I'm not going to force you to use
+> > any particular infrastructure, but please do not add a user level
+> > nvme driver to the kernel tree.
+>
+> I'd prefer not to depend on SPDK for two reasons:
+>
+> 1. SPDK is a heavy external dependency (pulling in DPDK, etc.) that
+>    isn't generally available in distros, CI environments, or
+>    cross-compilation sysroots. kselftests need to be self-contained in
+>    the kernel tree so developers and CI can build and run them without
+>    external dependencies, across multiple architectures.
+>
+> 2. More fundamentally, SPDK owns the VFIO/IOMMU/DMA/IRQ layer itself --
+>    which is the exact layer VFIO selftests are testing. Our tests open
+>    and drive VFIO and IOMMUFD uAPIs directly (testing all IOMMU modes,
+>    specific backing memory types, intentional DMA to unmapped IOVAs,
+>    P2P dmabufs, wiring specific MSI-X eventfds into KVM guests, device
+>    resets, etc.). We can't hand SPDK an arbitrary VFIO device fd and
+>    IOMMUFD IOAS and ask it to kick off DMA to a chosen IOVA or fire a
+>    specific MSI-X vector.
+>
+> For context, tools/testing/selftests/vfio/lib/drivers/ already has
+> similar minimal test drivers for IGB NICs, Intel IOAT, Intel DSA, mlx5
+> NICs, and NV GPUs. None of them are general-purpose drivers; they just
+> implement the bare minimum needed to kick off DMA and fire an MSI from a
+> real PCI device so we can test VFIO, IOMMUFD, and KVM end-to-end. They
+> sit behind a common abstraction (struct vfio_pci_driver_ops) so the
+> tests themselves stay device-agnostic and can run on whatever supported
+> PCI device a developer or CI machine happens to have.
+>
+> I asked Josh to Cc linux-nvme on v2 because this patch symlinks
+> include/linux/nvme.h and we wanted to make sure the NVMe maintainers
+> were aware of that dependency. If you have any concern that symlinking
+> include/linux/nvme.h creates a maintenance burden for NVMe, we can
+> easily drop the symlink and keep the small set of NVMe spec definitions
+> self-contained in tools/testing/selftests/vfio/lib/drivers/nvme/ (like
+> nv_falcon does), so there is no maintenance impact for NVMe.
+>
+> If your objection is something else, could you elaborate on what harm
+> you see in having this under tools/testing/selftests/vfio/?
 
+Going to agree with Christoph on this one, what's the point of this? I
+checked the commit message, that also doesn't explain WHY this is useful
+at all. That's where I'd expect to see it. Also puzzled why networking
+has added a bunch of those, but don't see that at all as a reason to
+proliferate that.
 
-On 12/9/26 9:00 AM, Anthony Krowiak wrote:
-> 
-> 
-> On 12/8/26 5:35 AM, Jason J. Herne wrote:
->> handle_pqap() looks up the target queue in the mdev's queue table but
->> does not check whether the queue is in the guest's shadow APCB. A queue
->> that has been filtered from the APCB stays in that table, so a guest
->> can still issue PQAP(AQIC) against it, pin a NIB page, register a GISC
->> and arm interrupts.
->>
->> A filtered queue is not available to the guest. Fail the request with
->> AP_RESPONSE_Q_NOT_AVAIL, as is done for a queue that is not bound to
->> the vfio_ap driver. This also ensures that a filtered queue holds no
->> AQIC resources that later paths would have to clean up.
->>
->> Fixes: 48cae940c31d ("s390/vfio-ap: refresh guest's APCB by filtering 
->> AP resources assigned to mdev")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
->> ---
->>   drivers/s390/crypto/vfio_ap_ops.c | 15 ++++++++++++++-
->>   1 file changed, 14 insertions(+), 1 deletion(-)
->>
->> diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/ 
->> vfio_ap_ops.c
->> index aac457eb5256..0e4ed7ee88b0 100644
->> --- a/drivers/s390/crypto/vfio_ap_ops.c
->> +++ b/drivers/s390/crypto/vfio_ap_ops.c
->> @@ -611,7 +611,8 @@ static void vfio_ap_le_guid_to_be_uuid(guid_t 
->> *guid, unsigned long *uuid)
->>    * REG[2]: NIB
->>    *
->>    * Response.status may be set to following Response Code:
->> - * - AP_RESPONSE_Q_NOT_AVAIL: if the queue is not available
->> + * - AP_RESPONSE_Q_NOT_AVAIL: if the queue is not available or is not 
->> in the
->> + *   guest's APCB
->>    * - AP_RESPONSE_DECONFIGURED: if the queue is not configured
->>    * - AP_RESPONSE_NORMAL (0) : in case of success
->>    *   Check vfio_ap_setirq() and vfio_ap_clrirq() for other possible RC.
->> @@ -670,6 +671,18 @@ static int handle_pqap(struct kvm_vcpu *vcpu)
->>           goto out_unlock;
->>       }
-> 
-> Just a suggestion: Maybe move the block below to just after the
-> matrix_mdev = container_of... above to circumvent all of
-> the code below that?
-> 
-> Other than that:
-> Reviewed-by: Anthony Krowiak <akrowiak@linux.ibm.com>
-> 
-
-Moving the new check before `vfio_ap_mdev_get_queue()` would mean that 
-if a guest issues PQAP(AQIC) for an APQN that is neither in the APCB 
-_nor_ in the queue table, you'd hit the APCB path and log "not in 
-guest's APCB" when the more accurate message is "not bound to the driver."
-
->> +    /*
->> +     * Don't allow the guest to operate on a filtered queue. Filtered 
->> means
->> +     * the guest doesn't have access to that queue.
->> +     */
->> +    if (!test_bit_inv(AP_QID_CARD(apqn), matrix_mdev- 
->> >shadow_apcb.apm) ||
->> +        !test_bit_inv(AP_QID_QUEUE(apqn), matrix_mdev- 
->> >shadow_apcb.aqm)) {
->> +        VFIO_AP_DBF_WARN("%s: Queue %02x.%04x not in the guest's 
->> APCB\n",
->> +                 __func__, AP_QID_CARD(apqn),
->> +                 AP_QID_QUEUE(apqn));
->> +        goto out_unlock;
->> +    }
->> +
->>       status = vcpu->run->s.regs.gprs[1];
->>       /* If IR bit(16) is set we enable the interrupt */
-> 
+-- 
+Jens Axboe
 
