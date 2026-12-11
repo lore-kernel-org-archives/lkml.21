@@ -1,111 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797024229;
-	b=AfWcfWivVdZG2TRWQsOLnpNN2N32v5u0tJRpleuhUF9uL6r5mHFNZnCwhYyAem3Sq5LZ
-	 Pjj0vakm9oBBwGQcaN1SJnoZ5qMpchFu12BCijw17u51NnyQVAr79uY8MzvYMLPxfSn7I
-	 iVU7UtfSEH1AFMjb2DwFK8Re/242xkxASslOPpJw5e+PR0duALtoDBAIlPwUXIugfaKBR
-	 r5SDfobPA9abzIoOHDwe/IK8ij6u00p+1zZhwomcp2mH3KrJJ7ndysxl3p2Py04UQPmdy
-	 iBHG1kGQcn5kUeExT2uXPVWjCB4TE2rZAr8SDGk5VcChwxUfQ7LhN6N8agOfeJl49MA==
+	t=1797024310;
+	b=zwxgb91Lk0Va75TQ4ML2Os6JP0kMZiEOPGosftBboV9wl6EOMQbFNOluUAZ7Ih0SJDce
+	 07cjNi07+YNo3dBpF+X2nwDJyCxTq1Ci2ca2vDqidXR4Cys6nFIyxtNgUc4Wk5ByS3E6B
+	 AKGDjNuYI46VCedBdsp7BoE3H/Ob5FGvfAUOm6BrDceRO1lzd/jy+3UVsAtsn1Vd5llfH
+	 d01M+yA0IiBblVth4L58FSr0KpVqeff+WNS3sOLQgJyg6UkSKVf5maLghNRk/Blmw4w+Z
+	 l5wKtzycvEc/zCBesXvIsKeXLhZkANIthtW9ymR8v7PDQ+aUHfqoLP16af2hPHqvanA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797024229;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=Kbj2zIP07XxjW0LrVXv0YuiZ/IuBcU6mxBJPoUDZ9Bk=;
-	b=nMhTch/BTRkijNHf8Y8MxlpDhDSjJykdYaS+QcwJJhWqgt9aIVxJ7j81DwfTBUJ8ymlv
-	 h/GDdjCmL0BxXx8qdPNNxc60giC7jPslDH0ghrEnqM7RM7YfWnQuLya5XJ8lNYUVbg3d8
-	 E5nWmCZqYd2Y7CAReLUXRf4KNe35XnPPr2Kal2j2nlfAVGgaGf50sfVsp9rn4o/HN9oQD
-	 6Zdro2yG+l8p17N4Gp50f6JFrF4HqDsqv/rqww3PirFFhOhOrNxHmC3u2pUKsrN84J+xJ
-	 tOehDcpdw55JBfb2Qw7QkKz0n8556l50p72PSzkAcClIbOIOZSdbUpKlmwBUwCpBLNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797024310;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=i7ijjvFbiQMkhJfzdPrvwpcX0Or7fyzAdQD8C+8x5GA=;
+	b=TOORwDiYNTf/Lhe0OwDNIEI3/6oGMxE6sxB8LnPyiUEA+c/SAw8BZV/jBOfQXWYoHuu2
+	 RjSVhP2sKzf0NRoHV2SJPn8szz4nxb9UWeKVCi9NvZuABehiQ2jOP7jcUqIXwA/wDOrKA
+	 e4T/U1oOqEIMnfcHA5jHY6cAHDHA59sMEjgOqBHfx4oihUljPBYKdYWz0lvN7K8iW8P9H
+	 l6p1yCfffTKo1HuMtPWhv760UwrR+rgWr1gM0rqiNUDuK6hL2ku8ehI1DWOV2UnDe+OM4
+	 IQPrvI3jULlXN/maeEHvX3ULsxwtazOjTAnjWhPc25aPqhRd7wmrC5k4EPMWbK9eGoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b="UEKBGN3/";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ttOhu10Z;
-	arc=none smtp.remote-ip=103.168.172.149
-Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="llLLD/TP";
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BD6C606A329
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 21:23:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BD6C606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DB9D606A31A;
+	Fri, 11 Dec 2026 21:25:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DB9D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=UEKBGN3/;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ttOhu10Z
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfout.phl.internal (Postfix) with ESMTP id 975FBEC0193
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:23:47 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 16:23:47 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797024216;
-	 x=1797110616; bh=Kbj2zIP07XxjW0LrVXv0YuiZ/IuBcU6mxBJPoUDZ9Bk=; b=
-	UEKBGN3/EGQJMKN+ioVwEpTtm7eptqT7y5j1MYBk8A2T7ewXxaeFIId5a+Mp3O3W
-	w9DVsewkVq4v3CtiTC1j/kQILXXNBlVoBY7V6eCF5a7ovgPq8JsLS2JbndIAtvNE
-	Th2lfWxNQsBAO3SUddCS/9MUsY3XSMgR5G66Kn24nT77TQQETqf6pXHIAaN6mILA
-	HX3NhFJDVh626V3jMdGR+BZhmfFEpxCdrPAvSMzGiC/f5Vn7veu9TdBVIJ9cSm8S
-	LqKofiFBlKdppYHDHBrD/lycUgX8xgTFRBlvgVRccFNE6dj5b8l5ki4XnmfXOhOY
-	tzBur8KLCD4+o8rPNIoqOw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797024216; x=
-	1797110616; bh=Kbj2zIP07XxjW0LrVXv0YuiZ/IuBcU6mxBJPoUDZ9Bk=; b=t
-	tOhu10Z6qTrFJ/viG4j/arJjR3IVONaXF3Ts0uRSLBegoTGepI8XksEiY+w2qXhY
-	xltetykRDyrLZszi1DbNSr72QeetZAJXx3l8HBhdP4DIc2NnZg6Zfh1W3XfmYOwc
-	vurzHmAxM2sOO4PrY3wJ1po37qX1fu2dINMBXg8gxxy/DvozxDF/9pFjsr+D4S6b
-	o4uQEQJfM5lqDfAFbbjUDk2NQpQC9ifc49iIT7AuLud061tbpa1e+FRv+3tiPmed
-	PKjb9dwHBbLYkgvhfwgzVgmFO9zVvQ7fB0GuTPNNfRCGz58XprlDwEHy7tf9gEIZ
-	6tML1cihQUH65FIPVEEWA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797024216; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:fstkEdhQYL64QXTryR+j479ORosPA/8pr6X4wvLFUmncgtR
-	ZB7CjYX5AXsFJs0Gv3z2ZlKQ70iAbH0c6XksM4ybTobWCzAFEHXDrihAmOleVjEG
-	MKAUjmjGEUBdcVftuGTIizV3/kDXCngI9RaeYG1DSYJUoPxcARYDAdcbOo+Zk6KG
-	PS/pHYD35+dBL9WDzv7Ar1pyq+GYbDrr+3fIMBElCaiT/qNFv5dVqmRc3vNTeDR6
-	6XpS7xN8t4uGTTgzhkd0rq4nRC1xqqMdiIYi/6meLgTY8BY7BkR3UE3ieLDYJh2u
-	wHtWfw5f8S5BhmsL3EWwZ9CNSYsSMiStiyD35mg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:fwtbhqBKr9oCYZdoPHBsITDkajBmmrSJ08mJujg2ekk=:3q2TQL2DmhElU6uveOVlxkhX5GMX+Jmd0LE06N/FXCM=;
-X-ME-Sender: <xms:0Gkca2ONBmMsW60oRMyf7HPRhwKvgzktz5a5uKhXH9I1fV5qg2augg>
-    <xme:0Gkca_z4oxnKgZKQdMxrd1KyE5Obw-aeESOg3vAkM1CO8wOq6EjVC0FgkfvuX4k2U
-    vmXuE_6oVXzYA7rdgivFBhuxTVGbeiEX8K5fB-vOHVuk7pDeYvo-bvY>
-X-ME-Proxy-Cause: dmFkZTFpKC4JpV6FLy+Hbsv8/AWluMMTVemb5X1jWrmzHzEuJJZgjbLDpGvgzgU+AUh2cx
-    QrHuYqKKzJ3Fo9gc5+jjYd/56PkBTIZTBtnFjov9ppbvEKFclsUrEbsBQkXSt7Bx9/MJwl
-    PjMYENIGJNZyxCwkxPYFp8jlL4pQUfiiIutlZ9p4GpbkxL3zR+uS5bLCjTVE2PpT9EeQth
-    +BzRjaCZpZOYGXxrwCnT/ojTSHrWLxd0qdbH/Ma81ytqsQLbJj8YXo99McXkzsZeCfHuyV
-    porjB7GepAdK3zcz04Ozh8EsvUl66S/cjSmNKV3xKPGf6vQwtiKr+xft0Fc6wblmbVzoXc
-    rBpwalbfCObptrjlKlZzOazIKBJI6Mf7nwEQuaHiBC+bd7mubdgJLcKk2zZopjNZyHer3n
-    o4a90R/Y3y2npWFJOZd5M65cpzn6wDc3p0YuArh049QsFalzItF7LDHnkPLKysALaoaOtK
-    rPU0P6HHqspSDDIAzheSq8tVIb8yaI+Y9CqKpoeTFyferKbMBDt51xEdv2+Y/Kpp+GPiL2
-    xSGOTgv1d6XOz83FZ1GgkVZwn30OvERorgaRkbcA5bBGOTUH9ZIaTA7+p0fvyXNghyV5Q3
-    f/U5OtICoYlcvrP+AFq8AMQBeKKEzz3tFAvdP+4afJUWLwrEnVDfZINojM+Q
-X-ME-Proxy: <xmx:1Gkca5fH_eRxUlY-vrwLe7wDtDS1MY2reb_JNG23N-Bx5h6D-tc1mw>
-    <xmx:1GkcawSbAszjjwWZHfKuoIXU2eZ9lJrAN1jXCPO61WCfkMPyrNGG4A>
-    <xmx:1Gkca7n1fZju9zoGTcxg3_g1ukBf1zKp2KHUSdkkDjOym39P5afCmg>
-    <xmx:1Gkca-tU1C1VhrBSmeSnuSC2L5ybicPs6QEyinKPOEYnCWjeQwSWpA>
-    <xmx:2Gkca7hsycw0tBeKG7BsXc1LMuGqKZOIRM9ilpGkNOApI7X1aRvUOfYn>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id B9DAC32A009C; Fri, 11 Dec 2026 16:23:28 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=llLLD/TP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797024310; x=1828560310;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=i7ijjvFbiQMkhJfzdPrvwpcX0Or7fyzAdQD8C+8x5GA=;
+  b=llLLD/TP6B6n7Sjzcq5Z9Mzxexl1jiLvrGI9Gq4BnZEiUvKtifY5x+Xx
+   L30GKkeJxfXuBXxUu6Nn6bEza12ciAii5N75wMZBO6pM0eR6IV5XlSskJ
+   3861uF/F+Lg2D1YAW+OUzdF0FPILJTDxj1snTfcoIPXtD7E9mgBCd8GQ6
+   8QneVB0WPaPd0tBZdPKpCxWFopN1O5t88q1rZ3Pry04UDxt7z378WgS79
+   nRnGJTx6qcuTmrUOduPGJGP0aX9IRQ1iWmc0FX3deMS91wV2weFfZgt5u
+   JhoGuhzpUwmnAnikhHuijmN7ZA4/z4sLhnn6ArMnfjbygmrpd7hJJbUG4
+   w==;
+X-CSE-ConnectionGUID: h6f5h51+TBiCUjAfPdlVsQ==
+X-CSE-MsgGUID: TimSHLRzTCS5qDOe7ApbvQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6066798"
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="6066798"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:25:09 -0800
+X-CSE-ConnectionGUID: 0FiT8p7GStO4qRxZcHunPw==
+X-CSE-MsgGUID: LtmsA4yeQEups395H/DeHQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="16521583"
+Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.120]) ([10.125.109.120])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:25:08 -0800
+Message-ID: <6b20fa0d-997d-44c9-925c-dfcc1e1e0188@intel.com>
+Date: Fri, 11 Dec 2026 13:25:07 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,70 +73,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: Ad96sRbd30VJ
-Date: Fri, 11 Dec 2026 22:22:28 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Catalin Marinas" <catalin.marinas@arm.com>,
- "Arnd Bergmann" <arnd@kernel.org>
-Cc: "Mark Rutland" <mark.rutland@arm.com>, "Will Deacon" <will@kernel.org>,
- apais@microsoft.com, "Christian Borntraeger" <borntraeger@linux.ibm.com>,
- "Fuad Tabba" <fuad.tabba@linux.dev>, hargar@linux.microsoft.com,
- "Joey Gouly" <joey.gouly@arm.com>, "Marc Zyngier" <maz@kernel.org>,
- "Navneet Singh" <navneetsingh@microsoft.com>,
- "Oliver Upton" <oupton@kernel.org>, rlmenge@gmail.com,
- "Siddharth Chintamaneni" <sidchintamaneni@gmail.com>,
- "Steffen Eiden" <seiden@linux.ibm.com>,
- "Suzuki K Poulose" <suzuki.poulose@arm.com>,
- "Sven Schnelle" <svens@linux.ibm.com>,
- "Yicong Yang" <yangyicong@hisilicon.com>,
- "Zenghui Yu" <yuzenghui@huawei.com>, "Zhou Wang" <wangzhou1@hisilicon.com>,
- kvmarm@lists.linux.dev, kvm@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Message-Id: <f2aab82f-c328-4488-98d5-0407e7aa0501@app.fastmail.com>
-In-Reply-To: <axxESxfh0eDz8dJZ@arm.com>
-References: <20261210145406.2786343-1-arnd@kernel.org>
- <20261210145406.2786343-3-arnd@kernel.org> <axxESxfh0eDz8dJZ@arm.com>
-Subject: Re: [PATCH v4 2/4] arm64: dynamically enable st64bv0 for SVA
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND 6.12.y 0/2] Fix ioremap of addresses above 4 GiB on
+ x86-32 PAE
+To: =?UTF-8?Q?Radek_Marci=C5=88a?= <github.unusual340@8alias.com>,
+ Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>, linux-mm@kvack.org,
+ Arnd Bergmann <arnd@arndb.de>, Michael Kelley <mhkelley58@gmail.com>,
+ linux-kernel@vger.kernel.org
+References: <179693390501.7.3488757405834672446.1850839084@8alias.com>
+ <2026-12-11-1-daily-reply-0022@kernel.org>
+ <b264c510-1bdb-4b1c-a5e3-43b6b30a4d19@intel.com>
+ <179701735704.6.3040549551865701971.1853860078@8alias.com>
+ <a32fffb6-795b-40b2-a819-0da4f70281df@intel.com>
+ <179701966063.7.4608772741601792994.1853951449@8alias.com>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <179701966063.7.4608772741601792994.1853951449@8alias.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+On 12/11/26 12:07, Radek Marciňa wrote:
+>> Why on earth would you be running a 32-bit kernel with 4GB on RAM on
+>> 64-bit hardware? Is this even consistent with the current Debian
+>> advice for running their remaining 32-bit builds?
+> I needed to compile something in a 32-bit environment for testing.
+> Incus was handy for VM setup, but always uses qemu-system-x86_64 to
+> launch it, which explains the 64-bit part. And I bumped the memory to
+> 4GB since I knew x86 supports it, an I wasn't sure how much the
+> compiler needs.
 
+There's _something_ else in that setup causing this whole mess. I have
+run 32-bit kernels under qemu with >=4GB of RAM all the time without issues.
 
-On Fri, Dec 11, 2026, at 19:43, Catalin Marinas wrote:
-> On Thu, Dec 10, 2026 at 03:54:04PM +0100, Arnd Bergmann wrote:
->> +void do_el0_other(struct pt_regs *regs, unsigned long esr)
->> +{
->> +	switch (ESR_ELx_ISS(esr)) {
->> +	case ESR_ELx_ISS_OTHER_ST64BV0:
->> +		if (!system_supports_ls64_accdata())
->> +			break;
->> +
->> +		if (try_enable_st64bv0())
->> +			return;
->> +
->> +		arm64_notify_die("st64bv0 without a valid PASID",
->> +				 regs, SIGBUS, BUS_OBJERR, regs->pc, 0);
->> +		return;
->> +
->> +	case ESR_ELx_ISS_OTHER_ST64BV:
->> +	case ESR_ELx_ISS_OTHER_LDST64B:
->> +	default:
->> +		break;
->> +	}
->> +
->> +	/* Treat all other "other" trapping instructions as illegal opcode */
->> +	force_signal_inject(SIGILL, ILL_ILLOPC, regs->pc, 0);
->
-> I think we should pass the ESR as the last argument here. Before this
-> series, an EL0 ST64BV trap went through bad_el0_sync(), so the SIGILL
-> frame included an esr_context record. Passing zero here drops that
-> record.
+> Presumably Debian should support that since they ship linux-image-686-
+> pae kernel "for modern PCs", but I didn't immediately find something
+> more explicit.
 
-Ok, got it now. I was mainly worried about being consistent between
-CPUs with and without FEAT_LS64_ACCDATA that would present a different
-EC and ISS/ISS2 value here, but you are right that we already report the
-EC=0x0A format on CPUs with FEAT_LS64_ACCDATA, and passing down
-the entire ESR means that the result is the same regardless of
-CONFIG_ARM64_LS64_ACCDATA on a given CPU.
+We can nitpick what they mean, but "i386 (32bit) is no longer supported
+as a regular architecture" is a bit telling:
 
-     Arnd
+	https://www.debian.org/ports/i386/index.en.html
+
+There should be nothing stopping you from running 32-bit userspace on a
+64-bit kernel, btw.
