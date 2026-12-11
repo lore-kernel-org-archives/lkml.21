@@ -1,61 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.38.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003484;
-	b=c++bAhcMW76oF+1Rg2A/Cuzhr5a8jQ46q0uSa0ARPxpAXPTGhP4C5/VehNy7W3Fd47xB
-	 babm4NGIO2YDB3tkTMLTHu3T9bZmgcpIYWs6jb4Y1wmjVANgGa6Aq6lSdyEobJ/pFdJIt
-	 XMBxAXS7nIcMn1Yuz9UKZEb+nfWwDjNAF8I4n52mSIf/qCrYLQFMGwUuJV0pAyTCKPAWm
-	 a6rcVMngXl9ISp4rF/criy0e+blGDGg+mXgh9jEXZMDnTnyPSnaMIap6mf1sFN+BkLNGL
-	 g1LYEePl44aMx94yR/g79XqkmeopOZVvwhEOoOaUQqWO0C+nZif066fsHpKDqkG2uuw==
+	t=1797003496;
+	b=JG/RkyVZEvQC+uHQIujvcmOmxd4JPZ7RO939So8PI+Ca78fshuPHrP/G7BxKY0bcfZxg
+	 EARngStbCLvUNA/9qYKIsNF2LpV3ZhXPq1Ui606HfXETkQ7Iismr4kYB8U40SkZv/Nwdx
+	 hghSTgI03Chkgy5XRIXoiUFNncLtBSLi4mS4F784uIaIJBmdzDpZn6KmrgK68I1CxLg5o
+	 N7XamrVtiJlFRxKuGJla85pOnOPm6N+iGpAwJNp966H4pYmfa24Q2IMF7GaaATXewj8d6
+	 V+7RTq99rMZQ+rJFgHtN57BB40zriBbF8RSsKOuELPQjFlzSUE2T5xEhsyqrVKi/ScQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003484;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=0+cH3UMl5OGO8wooDrtddFxalPJ7hkoR+rHXQ+dM2xA=;
-	b=v9XBAYXiTBfUWHB+zjhLqrcCwE2JHrOZdmMld+pXlZjUQaxQporkRRkZs3jCLvyN/yYV
-	 Ls3lXVQkm18k1ERoEvgFtJ6SF7gSGoq44XqwUExiSDcoKUxD7NFRCMjse1U1DwlmAt/oi
-	 RcJMmaDfzVVpWLYXKPED0bA65yCKGOY3s12z0lknx2rfbYorZ/vZFDTS0qfR7UuerMWHr
-	 9iGniZwH4GSqQSa2VNAkN/bgJ3uudIh+osxgQqtNb2003vmTzw0QGRT61fY7eoGM48Pdb
-	 Re6rkl/579fgVpuerF/Fs6w443UaugIcbWEAYeF12ezuoETfCdC7tRV23zZsOUrePuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003496;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type;
+	bh=F8qEb/rhZO1tteXq6ccwlE7SRp4qYPkR8nVTwoV0IBM=;
+	b=rt3aFed0LjemePDB03F+TCt6hGJX2SCQ22zJJkg7TY4rxaV87NhSd7aohqCeD8ZTT3lF
+	 7ljZpXuvhQvabFRfm3D8AzSpJvpn0DHMWI5XRvPx11KD3Ys+7bDbpIC+IbqurO4+wnhZT
+	 USpDrTVWIrZOncZIwMZmaYbOBCBkKTJIG2Pa3hxgTNx6CFIuUy39COyHrvOZYInMzmFEq
+	 XX3Qi2sD/465xgRD1wKVpJAZHhVLi4rXWsvbbgw8PTSkoG57aGb7Hb3GUVXgNn7pXl218
+	 V6iJY5VgcG/S5UMbcoIDWnsPBmczPmkCB7KMnnvTfnLKH5uinuHuNAfa96UB36WZy8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="b0D0/QYe";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=simonwunderlich.de;
+	spf=pass smtp.mailfrom=simonwunderlich.de;
+	dkim=pass header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=laFATTgd;
+	arc=none smtp.remote-ip=23.88.38.48
+Received: from mail.simonwunderlich.de (mail.simonwunderlich.de [23.88.38.48])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B162B606A31D;
-	Fri, 11 Dec 2026 15:38:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E0C3606A32D;
+	Fri, 11 Dec 2026 15:38:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E0C3606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=simonwunderlich.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=simonwunderlich.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b0D0/QYe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E8491F01D7F;
-	Fri, 11 Dec 2026 15:37:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797003484;
-	bh=0+cH3UMl5OGO8wooDrtddFxalPJ7hkoR+rHXQ+dM2xA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=b0D0/QYe4kX7Z5xuhrIgP42mTHqFVGm8BZRF71Im3n/E81a4yKzqu0XE+kqcYPVve
-	 CbgT4F/+AEHT/UVo7Y964hmf2cgkqgFtzHc4aZa6DP58PuBsdVx0hGTc0p6r0+q1aI
-	 XSmOVLSoTgY9x4SYVdFbkriQv+5FgByQKNChcT3dFW8NnUtnMNEwsNPLCDPv2sJQYj
-	 FOq241Ix3+YTQQQm6wV2VUQb0xbq3nYElkotE7Yz57ubjHOvqZvolgMKZYq22vqF4F
-	 0IbDiym1rAOCGpq2yyjboAzMFTzdwDQEqppeN6kqpIg95kdq66dNuRfnKMt5pC3jsc
-	 5OnQF6arTYe8Q==
-Date: Fri, 11 Dec 2026 23:17:32 +0800
-From: Jisheng Zhang <jszhang@kernel.org>
-To: netdev-bot+sashiko@kernel.org
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
-	davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
-	pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, sebastian.hesselbarth@gmail.com,
-	maxime.chevallier@bootlin.com, mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, richard.genoud@bootlin.com
-Subject: Re: [PATCH net-next v6 2/2] net: stmmac: Add glue layer for
- Synaptics SL2610 SoC
-Message-ID: <axwUDEC_YZz6u_HO@xhacker>
-References: <20261210004105.7311-3-jszhang@kernel.org>
- <179695103353.3148.15803601221763947710@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=laFATTgd
+Received: by mail.simonwunderlich.de (Postfix) id DB516FA039;
+	Fri, 11 Dec 2026 16:38:11 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=simonwunderlich.de;
+	s=09092022; t=1797003492;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=F8qEb/rhZO1tteXq6ccwlE7SRp4qYPkR8nVTwoV0IBM=;
+	b=laFATTgdoqmGkdDAa7tv9XOGv8VkUdWw/FSTrs0mAEmt6JsKoVnxsvBTs4uRkFsJ4LW4Uw
+	bXpY2AeZQ17NadX9faxSkKhl2gjY+BsXm586DJX41PWXR+m6kn875Sot4988SXx6jqp8m/
+	qQ0F5eRhpaZLmyUElJLJ3iGJGGMyTjcvWQbQqcLYboHe3aijxxn7T63IxR52KklPHDXEtD
+	6PM0lhsw2moh6yOFc80Xuzen+PFDTq2wQkVAkfCdggnK5G3yY26wYxMhz6RGg1mUct/UB1
+	ai8bDeew8Jv96We3olcmo2WqmF9b6wJWLg50IZXQUE2rUaIILsesVS/EFA+Xig==
+From: Sven Eckelmann <se@simonwunderlich.de>
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
+ Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>,
+ Sean Wang <sean.wang@mediatek.com>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Jeff Johnson <jjohnson@kernel.org>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Toke =?UTF-8?B?SMO4aWxhbmQtSsO4cmdlbnNlbg==?= <toke@toke.dk>,
+ Johannes Berg <johannes@sipsolutions.net>,
+ Benjamin Koerner <bk@simonwunderlich.de>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ ath10k@lists.infradead.org, ath11k@lists.infradead.org,
+ sw@simonwunderlich.de, Harshal Gohel <hg@simonwunderlich.de>,
+ Benjamin Koerner <bk@simonwunderlich.de>
+Subject:
+ Re: [PATCH RFC mt76-next v2 2/2] wifi: mt76: mt7996: implement spectrum scan
+ / IQ capture support
+Date: Fri, 11 Dec 2026 16:38:03 +0100
+Message-ID: <12009453.nUPlyArG6x@ripper>
+In-Reply-To: <20261211-spectrum-scan-v2-2-7026ec84466e@simonwunderlich.de>
+References:
+ <20261211-spectrum-scan-v2-0-7026ec84466e@simonwunderlich.de>
+ <20261211-spectrum-scan-v2-2-7026ec84466e@simonwunderlich.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,143 +79,139 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179695103353.3148.15803601221763947710@kernel.org>
+Content-Type: multipart/signed; boundary="nextPart3422832.iZASKD2KPV";
+ micalg="pgp-sha512"; protocol="application/pgp-signature"
 
-On Fri, Dec 11, 2026 at 01:03:53AM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 1
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] syna_dwmac_probe() in
->   drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c frees…
-> - [Low] CTL_PHY_INTF_SEL in drivers/net/ethernet/stmicro/stmmac/dwmac-
->   syna.c is defined as GENMASK(4, 1), a 4-bit field.
+--nextPart3422832.iZASKD2KPV
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
+From: Sven Eckelmann <se@simonwunderlich.de>
+Date: Fri, 11 Dec 2026 16:38:03 +0100
+Message-ID: <12009453.nUPlyArG6x@ripper>
+MIME-Version: 1.0
 
-Both issues should have been addressed in v7
+On Friday, 11 December 2026 13:49:05 CET Benjamin Koerner wrote:
+> +       relay_reset(dev->spectrum.relay);
 
-> 
-> --
-> 
-> net: stmmac: Add glue layer for Synaptics SL2610 SoC
-> 
-> This adds a glue driver for the DesignWare GMACs in the Synaptics SL2610
-> SoC. It configures the PHY interface mode and the routing of the shared
-> MDC/MDIO signals through the system controller. Only the MAC with an
-> enabled MDIO child node provides the shared bus, and a driver-wide atomic
-> claim rejects a second provider.
-> 
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-> > new file mode 100644
-> > index 0000000000000..29ab6286b1a6b
-> > --- /dev/null
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-> > @@ -0,0 +1,169 @@
-> 
-> [ ... ]
-> 
-> > +#include "stmmac_platform.h"
-> > +
-> > +#define CTL_PHY_INTF_SEL	GENMASK(4, 1)
-> 
-> [Severity: Low]
-> Is GENMASK(4, 1) the right width for this field? The driver only writes
-> the standard 3-bit DWMAC phy_intf_sel encodings, PHY_INTF_SEL_RGMII (1)
-> and PHY_INTF_SEL_RMII (4). After FIELD_PREP() these become 0x2 and 0x8,
-> so bit 4 (0x10) is never set.
-> 
-> syna_dwmac_set_phy_intf_sel() does a read-modify-write with this mask:
-> 
->     return regmap_update_bits(dwmac->regmap, dwmac->rgmii_ctl, CTL_PHY_INTF_SEL, phyif);
-> 
-> So bit 4 of the interface control register at 0xa18/0xa3c is cleared
-> before every MAC reset, which happens on each open and resume.
-> 
-> The SL2610 selector might really be bits [3:1], with bit 4 a separate
-> control such as a clock direction, clock enable or delay setting. Would
-> its boot or firmware value be overwritten here in that case?
-> 
-> If bit 4 is part of the selector, or reserved within it, could a comment
-> or the commit message say so?
-> 
-> > +#define CTL_PHY_INTF_RGMII	FIELD_PREP(CTL_PHY_INTF_SEL, PHY_INTF_SEL_RGMII)
-> > +#define CTL_PHY_INTF_RMII	FIELD_PREP(CTL_PHY_INTF_SEL, PHY_INTF_SEL_RMII)
-> 
-> [ ... ]
-> 
-> > +	plat = devm_stmmac_probe_config_dt(pdev, stmmac_res.mac);
-> > +	if (IS_ERR(plat))
-> > +		return dev_err_probe(&pdev->dev, PTR_ERR(plat),
-> > +				     "dt configuration failed\n");
-> > +
-> > +	/* Require an explicit, enabled MDIO child; do not scan a legacy bus. */
-> > +	if (!of_device_is_available(plat->mdio_node)) {
-> > +		devm_kfree(&pdev->dev, plat->mdio_bus_data);
-> > +		plat->mdio_bus_data = NULL;
-> > +	}
-> 
-> [Severity: Medium]
-> What happens in syna_dwmac_probe() if the MAC has no MDIO child, no
-> phy-handle and no fixed-link?
-> 
-> In that case stmmac_mdio_setup() allocates mdio_bus_data only through the
-> legacy path:
-> 
-> drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c:stmmac_mdio_setup() {
->     ...
-> 	legacy_mdio = !of_phy_is_fixed_link(np) && !plat->phy_node;
-> 	if (legacy_mdio)
-> 		dev_info(dev, "Deprecated MDIO bus assumption used\n");
-> 
-> 	if (plat->mdio_node || legacy_mdio) {
-> 		plat->mdio_bus_data = devm_kzalloc_obj(dev, ...
->     ...
-> }
-> 
-> This block then frees it. Probe still succeeds, but the MAC has no MDIO
-> bus and no PHY reference. stmmac_mdio_register() returns early, so
-> priv->mii stays NULL:
-> 
-> 	if (!mdio_bus_data)
-> 		return 0;
-> 
-> On open, stmmac_open()->stmmac_init_phy() finds no phy-handle and falls
-> back to the PHY address path.
-> 
-> With the default phy_addr of -1, open fails with "no phy found" (-ENODEV).
-> The log also still says the deprecated MDIO bus assumption is being used.
-> 
-> phy_addr can also be >= 0. The stmmac phyaddr module parameter is applied
-> to every instance in stmmac_dvr_probe(), and the deprecated snps,phy-addr
-> property sets it too. Can that lead to a NULL pointer dereference?
-> 
-> stmmac_init_phy()
->   mdiobus_get_phy(priv->mii, addr)    /* priv->mii == NULL */
->     mdiobus_find_device()
->       return bus->mdio_map[addr];
-> 
-> The core's missing priv->mii NULL check is older. This glue does seem to
-> be the first to make that path reachable from a DT-based platform.
-> 
-> The syna,sl2610-dwmac.yaml binding requires compatible, clocks,
-> clock-names, resets, reset-names, phy-mode and syna,syscon. It does not
-> require phy-handle or fixed-link. The rule that non-provider controllers
-> must use phy-handle appears only in the description text. A DT that passes
-> the schema can therefore reach this path.
-> 
-> Should probe reject the case where there is no available MDIO child and
-> neither plat->phy_node nor a fixed-link is present? The schema could also
-> require phy-handle or fixed-link when the MDIO child is absent or
-> disabled.
-> 
-> -- 
-> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210004105.7311-1-jszhang%40kernel.org
+Sashiko reported again some problems with this:
+https://sashiko.dev/#/patchset/20261211-spectrum-scan-v2-0-7026ec84466e%40simonwunderlich.de
+
+We all know that the relayfs code needs some care. But for now (as discussed 
+with you offline), it could be possible to get the inode lock:
+
+diff --git c/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.c w/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.c
+index f28c0f3431471..fc6f9efe73b5d 100644
+--- c/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.c
++++ w/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.c
+@@ -317,6 +317,25 @@ static void mt7996_spectrum_relay_close(struct mt7996_dev *dev)
+ 	dev->spectrum.relay = NULL;
+ }
+ 
++static void mt7996_spectrum_relay_reset(struct mt7996_dev *dev)
++	__must_hold(&dev->spectrum.mutex)
++{
++	struct rchan_buf *buf = *per_cpu_ptr(dev->spectrum.relay->buf, 0);
++	struct inode *inode = d_inode(buf->dentry);
++
++	/* read() updates the consumed counters under the inode lock of the
++	 * buffer file. relay_reset() clears them. Without the lock, a running
++	 * read() writes its old values back over the reset.
++	 *
++	 * The channel is global, so its only buffer is the one of CPU 0. The
++	 * channel is opened with a file name and relay_open() fails if it
++	 * cannot create the buffer file. So buf and its dentry always exist.
++	 */
++	inode_lock(inode);
++	relay_reset(dev->spectrum.relay);
++	inode_unlock(inode);
++}
++
+ static int mt7996_spectrum_alloc(struct mt7996_dev *dev)
+ 	__must_hold(&dev->spectrum.mutex)
+ {
+@@ -376,7 +395,7 @@ static int mt7996_spectrum_trigger_set(struct mt7996_dev *dev,
+ 	if (ret)
+ 		goto out;
+ 
+-	relay_reset(dev->spectrum.relay);
++	mt7996_spectrum_relay_reset(dev);
+ 
+ 	dev->spectrum.trigger = trigger;
+ 	dev->spectrum.run.seq = 0;
+
+
+Maybe it would be better to later move this inside the __relay_reset function. 
+But one step at a time - the relayfs fixes can follow later. Having relayfs 
+API changes as part of this PR is just a little bit too much.
+
+
+Just as reference the reader code (which must not run in parallel to a 
+relay_reset):
+
+static ssize_t relay_file_read(struct file *filp,
+			       char __user *buffer,
+			       size_t count,
+			       loff_t *ppos)
+{
+	struct rchan_buf *buf = filp->private_data;
+	size_t read_start, avail;
+	size_t written = 0;
+	int ret;
+
+	if (!count)
+		return 0;
+
+	inode_lock(file_inode(filp));
+	do {
+		void *from;
+
+		if (!relay_file_read_avail(buf))
+			break;
+
+		read_start = relay_file_read_start_pos(buf);
+		avail = relay_file_read_subbuf_avail(read_start, buf);
+		if (!avail)
+			break;
+
+		avail = min(count, avail);
+		from = buf->start + read_start;
+		ret = avail;
+		if (copy_to_user(buffer, from, avail))
+			break;
+
+		buffer += ret;
+		written += ret;
+		count -= ret;
+
+		relay_file_read_consume(buf, read_start, ret);
+		*ppos = relay_file_read_end_pos(buf, read_start, ret);
+	} while (count);
+	inode_unlock(file_inode(filp));
+
+	return written;
+}
+
+
+The reader is not blocking and the code which must be mutual exclusive is 
+completely inside this locked region.
+
+
+Regards,
+	Sven
+--nextPart3422832.iZASKD2KPV
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part.
+Content-Transfer-Encoding: 7Bit
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQS81G/PswftH/OW8cVND3cr0xT1ywUCaxwY2wAKCRBND3cr0xT1
+y0yKAP4lPLAEEAdrDisC1AP06mZ0l8VPZa4ObS9GYTzP6KGliQD/dled6ULknOxE
+7aBeKVQH6mz3tYlNOgQhTKE0sVlVaws=
+=7OdU
+-----END PGP SIGNATURE-----
+
+--nextPart3422832.iZASKD2KPV--
+
+
+
