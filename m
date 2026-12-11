@@ -1,84 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.0.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981850;
-	b=r28lvW47sQ/2JMYSjWikf9yeFxUg3lEJvslrRlO+UB3Grrvw2n8f/kV18IP6lpGNngns
-	 us+yHQfqlSfjaxNvkrQcWymWpm5S/O18tuutg5/h6uJqr2eO1GfQasnO/Mb9LAiAwo6W9
-	 /QzxVD0lA809RidqM8gHPjWI6XWuaWUxiKygf/CHqKopEV7m9EH1NPgCrP7NvYYCEZVDt
-	 ILwYvzhDH6iMz7sbsfnMsGWUwFom5xVbn2X0L3FhbATBcRTBJgTIPOm9fzac+4HRclQUx
-	 nbrpMPd6t0r+aqQxTCPjNpk5ycWbHe7sKrTABm5W1CZZ6ROabRyQe4+FU/CMX2wFGNg==
+	t=1796981869;
+	b=XRIz0Fv8uXWEwflLtKHklfLwffmuSX2yMrP+KvAYtTssijGmoN6a6zEX1J2E87FkyluR
+	 H0dS6mqnb06Qrhd72wMVQ1+c/1sxHWh+wRDBN1oQcQghHyUX64dG0c7IrArMsB5mwPIwJ
+	 ISUru4LQMQ8uTGW+obPhtDlreHoMINYqz1odyprPUBt2Zzt514CP9BaVud4BKv2H3TxhW
+	 nYmqMesDXMAYUcTLZwnbN5uWUh9ptRe4iSgnZ+X/sQuhKx3hYLvLITPnXHQ/Oli2mV2xg
+	 7z7sQxTaidbNyzZCi/lPDhIuiTWnbv5t29nzpbywELZrU0UNGtCAFXl+YeY0GFscumg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981850;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=0x4Wmz6pnJFOOc07SXfer7wtsRiMdNCkn/u9qMB1vhY=;
-	b=n1M6DgndB0P3ih1BcOCu2gk0qQIpqhzzBhm9twtUIl3St06z9Xz1DZRluiuRDM6tkiBA
-	 hla95Qbv+IL1CjWfvae5xpwdgRUyc41OfYxEUMJ/O2baqrDQ7lvYIBHJ7m+b17/w2Bm7j
-	 95DqzqKHavQu+AZQgKei3kzs5rUSrJayOte4YIWXvV5be87LMikuMKMm+pijyvXs3ByNs
-	 06Mm6/NGgzFIXpcA6n4rLZgIpRSsBGi2wfCkDTItHjA8Ek1wB5X8te1ZR5sfbhAOPrBWW
-	 An4clkGKIK/1hZlOLxd0mUBkzCpncWbjXhyY+rMoxErlYR1Ji3XAME1WFusyf31l+7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981869;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=FqMeCvSdmIZbEJ6G0S5/K2lh0KU7j6yGaTSY2dxHMXU=;
+	b=01zfmV+bBa78gUuQhVJyRGUn8xrnR2CUmDwYpCxrVBTU35T0Q8M2MBbpYdY7SB5z53U8
+	 pqsgOq6+j6aZI8YnFjRBClO6J4UbT9JQC1Oq2TvrMqkzQ/pKan1Z6E8z0tPk0JibSPilU
+	 aUJ+33EOYs3vALJMLgmZazSImkAoRy1fgCKNGtY+783OF63m456oobKcriectz31ZS8Y3
+	 kaaNLGc7MOFJ7ABsBLDmvhdfDVcSh2MIlh734t6qGsMe9aOTUX0kJTjw/pyee57lm+QBg
+	 88s3RSjeDNj1dXvsaliBwAvKHslSgtJW4Yr0l9eQXmm077nG9/TAWmMC9uVuyui5m2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=talkjune.com;
-	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
-	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=fXPbijyr;
-	dkim=pass header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=O34vQtpM;
-	arc=none smtp.remote-ip=104.30.0.203
-Received: from a-cad.cloudflare-email.net (a-cad.cloudflare-email.net [104.30.0.203])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fbP5IFH2;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF114606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:37:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF114606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86934606A329
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:37:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86934606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=fXPbijyr;
-	dkim=pass (2048-bit key, unprotected) header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=O34vQtpM
-DKIM2-Signature: i=1; m=1; t=1796981849; d=talkjune.com; mf=PGIxYXVqNmJ3
-	NW1lNnB1c3hjdGVybTJvNWVvaGg2cmt5aXhxc3M3NjRoNGVlbXZxMnRmeXFAY2YtYm91bmNl
-	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
-	cf-bounce:rsa-sha256:QHV0qjCG4C+16zKOibW858/k1/Gnq8VYcmqKtxzcdPw3SDDSGzTl
-	NCvfTjcheY+QPyupRxkAqPmojGdxB275JBRmDlZ/pXi7SYvxtGP6JyI54aqLmhgNMxbi/QT9
-	G7oTTzFt9LvdKM+j8fMkndX1a6H+i7vaADRTR0LuBrc3JkhahK0vml9DCXl3pD0Y5Qeshmcv
-	gfdQzoBlDCQrzkW99GKjB248Z+2ykuuxtPFEYuu+4CvyEWvZzoWaF3T6lAMzhvfM42yaSBqB
-	j7gr7OQU/ShVYknl+Pycag2r+XS0efurLdr7012xDg+LXWjbtLJuhN13nJaXivP1gv/GbmKl
-	YA==;
-Message-Instance: m=1; h=sha256:ae3M9T2wQnxxYfYMcByjISk2GnL0RwADx/zNK2Es
-	mgw=:y28m4mkjohS+D6h508v+9qDRRIO91QFcb0NKtbGr0LI=;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
-	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796981849; x=1797586649; bh=
-	0x4Wmz6pnJFOOc07SXfer7wtsRiMdNCkn/u9qMB1vhY=; b=fXPbijyrQ5DKxwBoaqVdGGrqsfZ
-	olB/mjY7EGu3zQyGzSSE3py9VVvW5pK44n9SFTHXz4KEwkkNSMajl6CkCBLR9AVNg3kE/IpHW1e
-	OeA+o1HIDk+Mfb7JOg8MR3JGyFs4ZurIfW5EZlfCqFjoLDcOO4ev8F2ZHA9pwj36TIJT8mEG0HJ
-	HiU76l/Tr/u5n19Gx/0dz++WJ/1WpRw87UDaBnapRebPmaDupztWMvt1WfWIQyt6y+x7+4GJtvl
-	hWin01MvB6xYVBoTprY3sHLsScgHDk4M2HBYTBaqVXozfOEBb6zVF52ku1SWT5BRPsuPBusDUGh
-	FdEzy5diT6oZflw==;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-email.net; c=relaxed/relaxed;
-	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796981849; x=1797586649; bh=
-	0x4Wmz6pnJFOOc07SXfer7wtsRiMdNCkn/u9qMB1vhY=; b=O34vQtpM5MCAhwzsLj/ZhuqopJI
-	G2PKI7Yi9pzuc5HfNG2tr7P1DoqfJQFibfj4uGZdtZVyfnUx7GyuwiePUjEIX1bKTVFxfVwuv3A
-	NJA1QIIAhSGSiI41RJ6ezSri6Tnd3tsgYouLP6gfcRgU4H+8TmOou2cxdrgPxUNrOYm31K/A6Pg
-	OBuEIJsLVG7eU4c9pJHSZDxgxbR46MBHGhctryPe0JiSKNPV0mFyya5uRET8Fxck4Dg2Yda50ca
-	/87wj1vaorANXut9ACRARn0HmCNTzVJQgWv/JmyCfXb4tvJwk2MBqnJlLQ066qLJRSPHFQiNwz/
-	QdtN/edV1mf2JMg==;
-Feedback-ID: talkjune.com:5:3:Cloudflare
-From: "Mar Dominguez" <mar@talkjune.com>
-Message-ID: <LcMJD6ZeWGuc53TkhYVHdx0kJUtZ8fHmVxXH@talkjune.com>
-Date: Fri, 11 Dec 2026 09:37:27 +0000
-Subject: [PATCH v3 2/5] RDMA/rtrs-srv: check that an I/O request header fits
- in its chunk
-To: "Md. Haris Iqbal" <haris.iqbal@ionos.com>, "Jack Wang" <jinpu.wang@ionos.com>, "Jason
- Gunthorpe" <jgg@ziepe.ca>, "Leon Romanovsky" <leon@kernel.org>, linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <gHnUN3E8fESRXieaRIS32bg0oviaKyD8GSyB@talkjune.com>
-References: <gHnUN3E8fESRXieaRIS32bg0oviaKyD8GSyB@talkjune.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fbP5IFH2
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5ffcf1681so981024c88.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:37:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796981867; x=1797586667; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FqMeCvSdmIZbEJ6G0S5/K2lh0KU7j6yGaTSY2dxHMXU=;
+        b=fbP5IFH2z4T7YV0S/bBiJPXD4XUk1Z31dym8kgursEpQQHxdxwi3zsmsEArSwrJQJv
+         GuafDnycWuMzTFBlzi16grnDl0zBspmxc+7Tiv92bzO/gQwWnxk72PU31JPIrh+5g8uB
+         MDYy5l7PpMwH2cDvg/JL1IlqDk/j62XVFHuJciVMFFR6CMuRN5Qtfav8Tc2UC6Jx6P81
+         Yui1ka6bG5uK9kffd+AcolJRKNC67uqffeW83opeT3QPmTfhTTxX0U40Cz3Y1cX/LCWT
+         MDxOgDSeuGkwA/t7OrH/9313ZayzvuLeKj9nEg+fIrSTMKtk0jnAt2EJlpdpPXkX7iGG
+         aqnw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796981867; x=1797586667;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FqMeCvSdmIZbEJ6G0S5/K2lh0KU7j6yGaTSY2dxHMXU=;
+        b=R0g9eqNfA5uDKJt82l2kCjHgNvTZpzf2GCp/CuzubN5v5EHUsFfWLHRsyRJdlTPcgb
+         OzruKxQjlpXe1Rgrg9ymYWXKpEBTrZvqhOr29SSJHZPItvfJQimrL/Jl6m1MSG4VznI8
+         OYSI8b/yqMTaEFinJ2jhJnuGvBASa8rSGP9aUq0bQnqZaidrsiDF6Gx7dZxs+otn1qHk
+         LPGkW19gNK/bz2i3+sQyT6+e1jY3YrExBV//BnOXImkiCd+OIwpH6BDetV1ph4t4/0sy
+         +T0offd7TfSLnAFLx8vw12ye+W21G574bvYq/4i4hjR0ufX8Fnkbd/mvQUYvKS8qpo0G
+         KLzQ==
+X-Forwarded-Encrypted: i=1; AL+hErH6qsrxT8y0SCzv1Twc+/qoNhBC1kvJP44uozxMqlrsnmVJN8hL4vJMSJOk43TSm/vwS+WqZ6/chRmJtGY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8x6l3ge8rfBv6rrcqQZzzDvX4/gnyP0TlzNafj7tTe0DUt6FKN
+	Fr26UHgSNUccjKOuvFl6UDk72z869TjImcVQXvAVTXRnH4+yR7sxgxM+
+X-Gm-Gg: AZFdTZfOh+eEdMeTcszstQLE91AubI2HPYl0IbXqKM5YvAKah54GZ5a3bXXRPQIoQ60
+	sFv1Mw7viTNb0FeylN2tC4xJhufzhI/M07vBDJ3VJqg6JWah7ezuy1fU3L/RI/IftWPMes76m/A
+	MCBdMb/ZQmACwkBzl6aIqI1/n6XGFJYckyXNoSZbgC4cvMtS1Y7A731NbAhjKXZWa5HQ5shtBCd
+	Ie4FmKux9K5bidsiF9t4AY6HDbLcfi+eEpU9WALYo3o+LzeGWr5NfUV3kQhw+cmC1G0CbTklJjo
+	wlZaQo1A9gC50XxkxAjqSElY+hmYt9MhrW8xz+FpFQ3gwUpfAKacszf3D0s/5tfDu+No9kljzf7
+	JSpIOB+udGrGJN9TxoDy2p5fjC6dCdPfp98lcHdZ44sbm442QEhR9YaeOMWBul1AiatVFZbwmH1
+	Z7nB2QoBKBQBOilgd5k+jPLSyJgF3ggA+EtDq4lfar47GNKk5olrmdOJmeyl0btvrLXDobuslTw
+	P8KZGxpfkQYBye8/BZlsCrdWtLgxKY1AS/1yv8ASvQrNyvjZAkz/Xp+W1LmCysBRBhHluFRdfbL
+	GMCBR8Ktyx00Tq8Q7+MQxiO/6kDMaTM=
+X-Received: by 2002:a05:7022:29c:20b0:184:992:c9ec with SMTP id a92af1059eb24-1b614dfad84mr1837001c88.38.1796981866525;
+        Fri, 11 Dec 2026 01:37:46 -0800 (PST)
+Received: from fedora ([2409:40f0:505e:57cb:4726:e53a:8463:cf7a])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618941205sm4266319c88.1.2026.12.11.01.37.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 01:37:46 -0800 (PST)
+From: Prabhakar Reddy K <k.prabhakarr84@gmail.com>
+X-Google-Original-From: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
+To: "Michael S . Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowang@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
+Cc: Bradley Morgan <bradley.morgan@linux.dev>,
+	Jiaming Fan <fan.jiaming@hotmail.com>,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Prabhakar Reddy K <K.Prabhakarr84@gmail.com>,
+	syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
+Subject: [PATCH v4] vhost_task: don't wait for frozen worker in vhost_task_stop()
+Date: Fri, 11 Dec 2026 15:06:39 +0530
+Message-ID: <20261211093639.74817-1-K.Prabhakarr84@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,139 +103,224 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-rtrs_srv_rdma_done() takes the offset of an I/O request header in the
-chunk from the immediate data sent by the client and only checks it
-against the chunk size:
+vhost_task_stop() currently waits for the worker thread to exit by calling
+wait_for_completion(&vtsk->exited). However, vhost_task workers run as
+PF_USER_WORKER threads and call get_signal() when a signal or freeze
+request is pending.
 
-	if (msg_id >=3D srv->queue_depth || off >=3D max_chunk_size)
+This causes an indefinite hang in the following scenario:
+1. A process holding a vhost_task worker (for example, KVM's
+   kvm-nx-lpage-recovery thread) is frozen via cgroup v1 (__refrigerator),
+   cgroup v2 (do_freezer_trap), or stopped via SIGSTOP (do_signal_stop).
+2. Another unfrozen process closes the last reference to the VM/device and
+   calls vhost_task_stop().
+3. vhost_task_stop() sets VHOST_TASK_FLAGS_STOP and wakes the worker, but
+   get_signal() immediately loops back into the freeze/stop trap without
+   returning to vhost_task_fn().
+4. complete(&vtsk->exited) is never reached, so vhost_task_stop() blocks
+   forever in D state.
 
-so the header may start in the last byte of the chunk. From there
-process_io_req() reads the 2-byte message type, process_write() the
-4-byte struct rtrs_msg_rdma_write and process_read() the 8-byte struct
-rtrs_msg_rdma_read, and for a READ with one descriptor process_read()
-copies the 16-byte desc[0] behind it. All of these reads can run past
-the end of srv->chunks[msg_id] into the page that follows it, and a
-descriptor read from there supplies the remote address, rkey and length
-of the RDMA write, or the rkey of the SEND_WITH_INV, that the server
-sends back to the client.
+Fix this strictly in the signal_pending() slow path by adding
+VHOST_TASK_FLAGS_IN_SIGNAL (serialized under the existing exit_mutex) and
+reference-counting struct vhost_task with refcount_t (similar to commit
+360395e8dbf9 ("io_uring/sqpoll: don't wait for the thread to exit")):
 
-Check that the message type fits at the offset in rtrs_srv_rdma_done(),
-that the header of that type fits in process_io_req(), and that the
-descriptor of a READ fits in process_read(), each before anything of it
-is read. A request that fails a check closes the path: with
-always_invalidate the MR of the chunk is already invalidated by the time
-process_read() runs, so no answer would follow.
+- Initialize vtsk->refcnt to 2 in vhost_task_create() (one reference for
+  vhost_task_stop() and one for vhost_task_fn()), releasing vtsk->task
+  and freeing vtsk via vhost_task_put() only when the last reference is
+  dropped.
+- Before entering get_signal(), vhost_task_fn() acquires exit_mutex. If
+  VHOST_TASK_FLAGS_STOP is already set, it breaks out without entering
+  get_signal(); otherwise it sets VHOST_TASK_FLAGS_IN_SIGNAL and unlocks.
+- When get_signal() returns (after thaw, SIGCONT, or SIGKILL),
+  vhost_task_fn() re-acquires exit_mutex, clears
+  VHOST_TASK_FLAGS_IN_SIGNAL, and checks VHOST_TASK_FLAGS_STOP. If a
+  fatal signal was received and STOP is not set, it marks
+  VHOST_TASK_FLAGS_KILLED and invokes handle_sigkill(). If either fatal
+  or STOP is set, it breaks out, calls complete(&vtsk->exited), drops its
+  reference via vhost_task_put(), and calls do_exit(0) without touching
+  vtsk->data again.
+- In vhost_task_stop(), while holding exit_mutex, check
+  VHOST_TASK_FLAGS_IN_SIGNAL. If set, set VHOST_TASK_FLAGS_STOP, skip
+  wake-up and wait_for_completion(&vtsk->exited), and drop its reference
+  via vhost_task_put() after unlocking exit_mutex.
 
-A KUnit test with a stand-in ib_device (x86_64, KASAN, the page after
-the chunk poisoned, hence "use-after-free") sends a request whose type
-starts in the last byte of the chunk (the kt_* frames are the test's):
+Keeping a reference on both sides across mutex_unlock(&vtsk->exit_mutex)
+and complete()/wait_for_completion() prevents a use-after-free if the
+worker wakes from get_signal(), contends on exit_mutex, and exits while
+vhost_task_stop() is still finishing __mutex_unlock_slowpath(). The
+!signal_pending() hot path remains completely untouched.
 
-  BUG: KASAN: use-after-free in process_io_req+0xc8/0x830
-  Read of size 2 at addr ffff88800261ffff by task kunit_try_catch/46
-
-  Call Trace:
-   <TASK>
-   dump_stack_lvl+0x3f/0x50
-   print_report+0xcd/0x620
-   kasan_report+0xd9/0x110
-   process_io_req+0xc8/0x830
-   kt_post_send+0x287/0x2f0
-   rtrs_srv_rdma_done+0x2a8/0x650
-   kt_send_io_req.constprop.0+0xbe/0x140
-   kt_hdr_tail_kasan+0x18c/0x280
-   kunit_try_run_case+0x129/0x290
-   kunit_generic_run_threadfn_adapter+0x3e/0x60
-   kthread+0x1a5/0x1f0
-   ret_from_fork+0x264/0x3a0
-   ret_from_fork_asm+0x19/0x30
-   </TASK>
-
-With the header of a READ 8 bytes before the end of the chunk, the
-RDMA write the server posts goes to remote address 0xffff888012345678
-with rkey 0xdeadbeef, values the test had put in the next page. With this
-patch both requests are rejected and the path is closed.
-
-Not tested on RDMA hardware or with rxe, and only on x86_64.
-
-Sashiko's AI reviews of two earlier rtrs-srv patches had already
-pointed out that nothing checks that the header fits in the chunk:
-
-Link: https://sashiko.dev/#/patchset/20260608134802.5019-1-aurelien@hackers=
-.camp
-Link: https://sashiko.dev/#/patchset/20260617-rtrs-srv-usr-len-underflow-v1=
--1-942e6414150a@gmail.com
-
-Found and written with an LLM coding assistant.
-
-Fixes: 9cb837480424 ("RDMA/rtrs: server: main functionality")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mar Dominguez <mar@talkjune.com>
+Reported-by: syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=f59eab881ec20d423ab0
+Fixes: f9010dbdce91 ("fork, vhost: Use CLONE_THREAD to fix freezer/ps regression")
+Suggested-by: Jiaming Fan <fan.jiaming@hotmail.com>
+Signed-off-by: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
 ---
- drivers/infiniband/ulp/rtrs/rtrs-srv.c | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+Changes in v4:
+- Rebase onto latest master (resolving context conflict with
+  resume_user_mode_work()).
+- Clarify exit_mutex comment to describe IN_SIGNAL as a state rather
+  than a call (Bradley Morgan).
+- Update comment in if (fatal && !stopped) to explain that !stopped
+  prevents touching freed vtsk->data after an early vhost_task_stop()
+  return (Bradley Morgan).
+- Add Suggested-by tag for Jiaming Fan and reference commit 360395e8dbf9.
 
-diff --git a/drivers/infiniband/ulp/rtrs/rtrs-srv.c b/drivers/infiniband/ul=
-p/rtrs/rtrs-srv.c
-index 8fdd1ec300..46d3d53169 100644
---- a/drivers/infiniband/ulp/rtrs/rtrs-srv.c
-+++ b/drivers/infiniband/ulp/rtrs/rtrs-srv.c
-@@ -1064,6 +1064,12 @@ static void process_read(struct rtrs_srv_con *con,
- 			    "Processing read request failed, invalid message\n");
- 		return;
- 	}
-+	if (struct_size(msg, desc, sg_cnt) > max_chunk_size - off) {
-+		rtrs_err_rl(s,
-+			    "Processing read request failed, descriptor does not fit in the chu=
-nk\n");
-+		close_path(srv_path);
-+		return;
+Changes in v3:
+- Add refcount_t refcnt (initialized to 2) and vhost_task_put() so struct
+  vhost_task stays alive until both vhost_task_stop() and vhost_task_fn()
+  finish mutex_unlock(&vtsk->exit_mutex), fixing a use-after-free in
+  __mutex_unlock_slowpath() when the resuming worker contends on exit_mutex.
+- Verified with KASAN + Lockdep across cgroup v1/v2 freezer, SIGSTOP/SIGCONT,
+  SIGSTOP/SIGKILL, ptrace, multi-CPU unlock contention races, and the syzbot
+  reproducer.
+
+Changes in v2:
+- Avoid locking exit_mutex on the !signal_pending() hot path by tracking
+  VHOST_TASK_FLAGS_IN_SIGNAL strictly around get_signal().
+ kernel/vhost_task.c | 68 +++++++++++++++++++++++++++++++++------------
+ 1 file changed, 50 insertions(+), 18 deletions(-)
+
+diff --git a/kernel/vhost_task.c b/kernel/vhost_task.c
+index f63ac0052..83748a429 100644
+--- a/kernel/vhost_task.c
++++ b/kernel/vhost_task.c
+@@ -4,6 +4,7 @@
+  */
+ #include <linux/slab.h>
+ #include <linux/completion.h>
++#include <linux/refcount.h>
+ #include <linux/sched/task.h>
+ #include <linux/sched/vhost_task.h>
+ #include <linux/resume_user_mode.h>
+@@ -12,6 +13,7 @@
+ enum vhost_task_flags {
+ 	VHOST_TASK_FLAGS_STOP,
+ 	VHOST_TASK_FLAGS_KILLED,
++	VHOST_TASK_FLAGS_IN_SIGNAL,
+ };
+ 
+ struct vhost_task {
+@@ -21,10 +23,19 @@ struct vhost_task {
+ 	struct completion exited;
+ 	unsigned long flags;
+ 	struct task_struct *task;
+-	/* serialize SIGKILL and vhost_task_stop calls */
++	/* serialize SIGKILL and vhost_task_stop, and guard IN_SIGNAL */
+ 	struct mutex exit_mutex;
++	refcount_t refcnt;
+ };
+ 
++static void vhost_task_put(struct vhost_task *vtsk)
++{
++	if (refcount_dec_and_test(&vtsk->refcnt)) {
++		put_task_struct(vtsk->task);
++		kfree(vtsk);
 +	}
- 	if (sg_cnt) {
- 		desc.addr =3D READ_ONCE(msg->desc[0].addr);
- 		desc.key =3D READ_ONCE(msg->desc[0].key);
-@@ -1180,9 +1186,13 @@ static void process_io_req(struct rtrs_srv_con *con,=
- void *msg,
-=20
- 	switch (type) {
- 	case RTRS_MSG_WRITE:
-+		if (max_chunk_size - off < sizeof(struct rtrs_msg_rdma_write))
-+			goto err_size;
- 		process_write(con, msg, id, off);
- 		break;
- 	case RTRS_MSG_READ:
-+		if (max_chunk_size - off < sizeof(struct rtrs_msg_rdma_read))
-+			goto err_size;
- 		process_read(con, msg, id, off);
- 		break;
- 	default:
-@@ -1194,6 +1204,10 @@ static void process_io_req(struct rtrs_srv_con *con,=
- void *msg,
-=20
- 	return;
-=20
-+err_size:
-+	rtrs_err(s,
-+		 "Processing I/O request failed, message type 0x%02x does not fit at off=
-set %u\n",
-+		 type, off);
- err:
- 	close_path(srv_path);
++}
++
+ static int vhost_task_fn(void *data)
+ {
+ 	struct vhost_task *vtsk = data;
+@@ -42,8 +53,33 @@ static int vhost_task_fn(void *data)
+ 
+ 		if (signal_pending(current)) {
+ 			struct ksignal ksig;
++			bool stopped, fatal;
++
++			mutex_lock(&vtsk->exit_mutex);
++			stopped = test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
++			if (!stopped)
++				set_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
++			mutex_unlock(&vtsk->exit_mutex);
++			if (stopped)
++				break;
+ 
+-			if (get_signal(&ksig))
++			fatal = get_signal(&ksig);
++
++			mutex_lock(&vtsk->exit_mutex);
++			clear_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
++			stopped = test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
++			if (fatal && !stopped) {
++				/*
++				 * STOP wins over SIGKILL here, and it has to.
++				 * vhost_task_stop() may already have returned
++				 * and the caller may have freed vtsk->data, so
++				 * it must not be touched after this point.
++				 */
++				set_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags);
++				vtsk->handle_sigkill(vtsk->data);
++			}
++			mutex_unlock(&vtsk->exit_mutex);
++			if (fatal || stopped)
+ 				break;
+ 		}
+ 
+@@ -60,18 +96,8 @@ static int vhost_task_fn(void *data)
+ 			schedule();
+ 	}
+ 
+-	mutex_lock(&vtsk->exit_mutex);
+-	/*
+-	 * If a vhost_task_stop and SIGKILL race, we can ignore the SIGKILL.
+-	 * When the vhost layer has called vhost_task_stop it's already stopped
+-	 * new work and flushed.
+-	 */
+-	if (!test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags)) {
+-		set_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags);
+-		vtsk->handle_sigkill(vtsk->data);
+-	}
+-	mutex_unlock(&vtsk->exit_mutex);
+ 	complete(&vtsk->exited);
++	vhost_task_put(vtsk);
+ 
+ 	do_exit(0);
  }
-@@ -1301,7 +1315,8 @@ static void rtrs_srv_rdma_done(struct ib_cq *cq, stru=
-ct ib_wc *wc)
-=20
- 			msg_id =3D imm_payload >> srv_path->mem_bits;
- 			off =3D imm_payload & ((1 << srv_path->mem_bits) - 1);
--			if (msg_id >=3D srv->queue_depth || off >=3D max_chunk_size) {
-+			if (msg_id >=3D srv->queue_depth ||
-+			    off > max_chunk_size - sizeof(struct rtrs_msg_rdma_hdr)) {
- 				rtrs_err(s, "Wrong msg_id %u, off %u\n",
- 					  msg_id, off);
- 				close_path(srv_path);
---=20
-2.53.0
+@@ -97,20 +123,25 @@ EXPORT_SYMBOL_GPL(vhost_task_wake);
+  */
+ void vhost_task_stop(struct vhost_task *vtsk)
+ {
++	bool in_signal;
++
+ 	mutex_lock(&vtsk->exit_mutex);
++	in_signal = test_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
+ 	if (!test_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags)) {
+ 		set_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
+-		vhost_task_wake(vtsk);
++		if (!in_signal)
++			vhost_task_wake(vtsk);
+ 	}
+ 	mutex_unlock(&vtsk->exit_mutex);
+ 
+ 	/*
+ 	 * Make sure vhost_task_fn is no longer accessing the vhost_task before
+-	 * freeing it below.
++	 * returning, unless it is blocked in get_signal() (e.g. frozen or
++	 * stopped), in which case it will drop its ref and exit upon resuming.
+ 	 */
+-	wait_for_completion(&vtsk->exited);
+-	put_task_struct(vtsk->task);
+-	kfree(vtsk);
++	if (!in_signal)
++		wait_for_completion(&vtsk->exited);
++	vhost_task_put(vtsk);
+ }
+ EXPORT_SYMBOL_GPL(vhost_task_stop);
+ 
+@@ -145,6 +176,7 @@ struct vhost_task *vhost_task_create(bool (*fn)(void *),
+ 		return ERR_PTR(-ENOMEM);
+ 	init_completion(&vtsk->exited);
+ 	mutex_init(&vtsk->exit_mutex);
++	refcount_set(&vtsk->refcnt, 2);
+ 	vtsk->data = arg;
+ 	vtsk->fn = fn;
+ 	vtsk->handle_sigkill = handle_sigkill;
 
+base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
+-- 
+2.56.1
 
