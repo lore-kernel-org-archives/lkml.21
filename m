@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.61
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981880;
-	b=O/5nLxf5wQ6yg6SiiAiKOVc2WOBKRDrlxgt7bJiLErZfwIGn4GyVk4HPDU9wVSQFvA5q
-	 QJd6Fjfy1xcKpB+tnovUWAbmSxQkYs2cLmqKAKDfam3hJ8Yf2t/YaL2tEWEZ5Xvxn81SJ
-	 tI/qXYeZzhdOpxKcW1+heLEhdD1B7I1N4CK7zF4BaiKaKHb0gpxVRvbL+w/Zj+vohOUis
-	 uXUj0jvLukafV1LSeQbBchBhXj/+zA4Hs4UzgHaD7FVcA+qDUM29fGJtDeGyojRax+K1v
-	 h3ScTwjENCs6xr2Tx4yiqn88BHA4tWnGeuEBaBPesg+5QwK6Jgckem7Vh3YBD+cfhJg==
+	t=1796981886;
+	b=DcZUJA4RnPZMZsRhsNFumJHELqBgA1A6F6Xmu5m23iVnVA3GHO3lF3Qte/UQNFopHvUG
+	 /HDtyxx3ijqb1Cc2xcLrtTRGN8f6+1tQGsDgssCUV2X89f2RCLYmtqRnw8OgQ89NlcDxH
+	 6KHzmupBJdQwrwZBXOs0NFS6gsK8ZVdO26L4GiUjrqw9JrzV+ChcSiO1o8lFwOU/KZzRR
+	 14Oy9dsKiibD8GlOEvem8n8yvQNJCcGtXxhxxOH5y6QPCS3dooUk3FVFtSwHruwpOuDRB
+	 o68BBuhvJcPGY934t/3RVw+h/y8JYCbzw/FJPfYwwUuqW5Oy2jjWI1CefutcSIzuD5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981880;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981886;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=cUQJ/MqAe+MXrY62rsPljHKgm64640MQ0zqZbyTyL+Q=;
-	b=jHz8vNJon0d5iSJU3Xvzwj67eRWb0PVqePzDkSXOkXsNZ452KHyXVoJjt1jvzp1FkcZ5
-	 JspTkymnwPt6w25YVt9Z8RPJAeKvtiF5AWlXsb0u9HTc18IX2pHRgfhDUOfwAu02z2HPF
-	 t2bQFXZiH8xN7mdvvFuO/j8qLYiGswaJJ+r0FkMgR4YvrdukwfZb/m9Y8wA4Zav0OZbu4
-	 4vbJNukgfkfLowJeSdSeb/c0mDGlUM5FXq5B8Ow8Igwr1XTdfYjrZYx/bTnT5W93tfDMv
-	 v+/MypCtZLiiLcxSs9DDfIYTmqpi0ktJZka9W4CL3GTnCNJK5hUgv0whEVUY+0/HFPg==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=1TbNXMBsDZ8XUwhGKcswbUYYTszih3xQIq54akzCFx4=;
+	b=4kwP7pmj0Rn8Tf9Kk4g092rnJKc7GR3m7l4Umd4inrlDInzYdzubk1PvhIPBpItZ4MkX
+	 h+h+7UB5AhEncBHY6rmdYgD6kgjbpf0uD7urT38ibkDZJh4w0aYO5kKSNrzKHmKdYBaGV
+	 Rci5WA6R9IIFQXbdpCA/4mjNLUcTfDPJuGGzTwD4CgMie1JCHWItdWVmk914BVM2QvSr/
+	 YTmPl2hdZ/POey3cs0TrWEVhAVnCPcE3nu1iScuCaTHznYP7PpwvPUA2QZ1QbLmMT0JV/
+	 dvQD6bWX/ohE+V1aKXdPZI5bQAcvDEJtGLM3xuccntBdeBUiFhkdcYJuhbY6Womxx0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=NqZoLFxL;
-	arc=none smtp.remote-ip=195.10.208.61
-Received: from mout-b-201.mailbox.org (mout-b-201.mailbox.org [195.10.208.61])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=Trh3x7Ao;
+	arc=none smtp.remote-ip=195.10.208.46
+Received: from mout-b-106.mailbox.org (mout-b-106.mailbox.org [195.10.208.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26707606A330;
-	Fri, 11 Dec 2026 09:37:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26707606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F354606A691;
+	Fri, 11 Dec 2026 09:38:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F354606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=NqZoLFxL
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=Trh3x7Ao
 Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-201.mailbox.org (Postfix) with ESMTPS id 4jm4Hm4QZBzLlpk;
-	Fri, 11 Dec 2026 10:37:56 +0100 (CET)
+	by mout-b-106.mailbox.org (Postfix) with ESMTPS id 4jm4Hs3h9BzNkSP;
+	Fri, 11 Dec 2026 10:38:01 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796981876;
+	s=MBO0001; t=1796981881;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=cUQJ/MqAe+MXrY62rsPljHKgm64640MQ0zqZbyTyL+Q=;
-	b=NqZoLFxLOwqe3pGBNOSgkfyPBX2yM7I/YW3RIVXVUudXTahLzqyNhXUutjSc4qvMTAv+V7
-	NpQLOxDVqPIVfCGkzjSz4uWQBpKE53knhZDWDbLf86e7sEoIdspi4guc0en++YuB6N0D92
-	l9bCIPWNCqb52j9bE83kwznL56twJXcHzFFCiLRz0S82Mrph3s9o1rlQ3Ke5EYubaNkNAc
-	mOZAXgIfod+lMFsc7p7lete67qvoWW87iqedE03lxErASkudKgyyJFTQy/1uP/ac+djYiy
-	pT0rakGz3wC+mRxCOpgzYzJFYi/3QItQG1cl0sw5TaCzcWY6BDdChdEHuOK4kQ==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1TbNXMBsDZ8XUwhGKcswbUYYTszih3xQIq54akzCFx4=;
+	b=Trh3x7AogP8mhqj6yQJV3eRlywuG7gUk0jQ4OKddmQYEiDTodV7Q9csw3uS9nuNy7eTqU4
+	DZryHGi3fpXNQm31bEmG5vQ3Auu6lBzQmHbMynO/1VnTX2hkemZrpDsA2sH6B6Akm7Qlhx
+	uM2WWZdLz4H/mihpg+vxZbaAG5hNAtNb5xSYeL+wdQ0g8lUo+AcyHsTfpQKOKNBo0o0jdo
+	upFL+VfWVGlD3yPr5DKRVm00X5qQYMu1kfjRPFGcHK52VDUaRtgZQI10oytsPrfGUU5ib3
+	hE+llZhqvYQqxzjFp2eQQS53CfYhfjHcF6ph8Dx1k66jo2tGOYHQu4tKo0TAGw==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
@@ -67,10 +68,12 @@ Cc: David Ahern <dsahern@kernel.org>,
 	Antonio Quartulli <antonio@mandelbit.com>,
 	David Ahern <dahern@nvidia.com>,
 	Andrea Mayer <andrea.mayer@uniroma2.it>
-Subject: [PATCH net-next v3 0/4] ipv6: move superseded pcpu dsts to the uncached list
-Date: Fri, 11 Dec 2026 10:37:40 +0100
-Message-ID: <cover.1796977900.git.ralf@mandelbit.com>
+Subject: [PATCH net-next v3 3/4] net: dst: release a bundle's route child after a grace period
+Date: Fri, 11 Dec 2026 10:37:43 +0100
+Message-ID: <05b3dfa92fc5e81e8754161b6de9376e3e42b941.1796977900.git.ralf@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796977900.git.ralf@mandelbit.com>
+References: <cover.1796977900.git.ralf@mandelbit.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,104 +84,58 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jm4Hm4QZBzLlpk
+X-Rspamd-Queue-Id: 4jm4Hs3h9BzNkSP
 
-Hi,
+dst_destroy releases the child of an xfrm_dst with
+dst_release_immediate, which frees it right away when the bundle held
+its last reference. The last child of a bundle is a route that is not
+private to it: IPv6 lookups with RT6_LOOKUP_F_DST_NOREF and IPv4 lookups
+under RCU take routes from per-CPU slots and exception tables without a
+reference, relying on RCU to keep them alive until they take one or are
+done. If the table drops its reference first, and the bundle's own grace
+period started before such a lookup, dst_destroy frees the route under
+it.
 
-When rt6_get_pcpu_route finds that the per-CPU dst of a route using a
-nexthop object is stale, it calls dst_dev_put on it, so the packets of
-holders that have not checked it again yet are dropped. IPv4 fixed the
-same problem by putting such routes on the uncached list in commits
-5018c59607a5 ("ipv4: fix race condition between route lookup and
-invalidation") and ae89f2724db1 ("ipv4: route: don't blackhole in-use
-routes when retiring fnhe routes").
+Release a child that is not an xfrm_dst with dst_release instead, so
+that it is freed after a grace period like any other dst, as
+xfrm_dst_destroy already does for the route of each transform. The
+bundle's own xfrm_dst children are still released immediately.
 
-In IPv6, membership in the uncached list also tells the callers of
-RT6_LOOKUP_F_DST_NOREF lookups whether they own a reference, so patch 1
-bases the ownership on the flag alone, as Ido suggested [1]. Patch 2
-validates nexthop-object dsts under RCU and rejects them once their
-route is gone, which also covers a stale dst flushed from the uncached
-list, and lets the lookup replace such a dst in its slot. Patch 3 makes
-dst_destroy release the route at the end of an xfrm bundle after a
-grace period, so that a lookup without a reference cannot lose a route
-that a table released right away. Patch 4, from David's series [2], then
-puts the stale dst on the uncached list.
+This covers every table that drops the reference of a route right away,
+such as the per-CPU slots of IPv6 nexthops and IPv6 exceptions, and lets
+the next patch keep doing so for a replaced per-CPU dst.
 
-These are needed by the respin of "ipv6: tie dst validation to the
-lookup that returned the dst" [3], which replaces the per-CPU dsts of
-all routes this way.
-
-These issues were found by code inspection while working on that
-series, with LLM-assisted review, and Ido pointed out the ownership
-race. The drops that patch 4 removes were reproduced in a VM on the
-equivalent eviction path of an earlier revision of [3], where a corked
-UDP datagram was lost, and IPv4 hit the same problem in production. The
-flushed dst that validates again was reproduced by Andrea [4] and is
-fixed by patch 2. The other races were not triggered at runtime.
-
-These are long-standing bugs rather than regressions. Fixes tags on
-net-next patches are for problems that only exist in net-next [5], and
-the review bot's requests for them on net-next patches should be
-ignored [6], so the series carries none.
-
-fib6_nh_release_dsts keeps detaching the per-CPU dsts of the members of
-a replaced nexthop group with dst_dev_put. Moving them to the uncached
-list there is left for a follow-up, as its teardown caller has to keep
-detaching them.
-
-[1] https://lore.kernel.org/netdev/20261202161942.GA2800642@shredder/
-[2] https://lore.kernel.org/netdev/20261201174021.7211-3-dsahern@kernel.org/
-[3] https://lore.kernel.org/netdev/cover.1795537128.git.ralf@mandelbit.com/
-[4] https://lore.kernel.org/netdev/20261208192722.f316f07c1d74f17f9424d7d8@uniroma2.it/
-[5] https://lore.kernel.org/netdev/20261202160249.GA2795090@shredder/
-[6] https://lore.kernel.org/netdev/32654b3f-76ba-4830-b351-1bfcf93cf740@redhat.com/
-
-Thanks,
-
-Ralf Lici
-Mandelbit Srl
-
+Signed-off-by: Ralf Lici <ralf@mandelbit.com>
 ---
-Changes since v2 https://lore.kernel.org/netdev/cover.1796746099.git.ralf@mandelbit.com/
-- Allocate the uncached FLOWI_FLAG_KNOWN_NH clones with DST_NOCOUNT,
-  so that they are not counted against gc_thresh. (Sashiko)
-- Check rt->from in rt6_is_valid, so that a per-CPU dst whose route is
-  gone is replaced rather than handed out again. (Sashiko)
-- Replace the deferred release in fib6_nh_release_dsts with a change to
-  dst_destroy, which releases the route at the end of a bundle after a
-  grace period. This also covers exceptions. (Sashiko)
-- In patch 4, only retire the dst found stale, release its rt->from, and
-  drop the slot's reference with dst_release as before. (Sashiko)
+New in v3, replacing v2 3/4 https://lore.kernel.org/netdev/148608961b8496c7aff84b873a3f6018b95d6d16.1796746099.git.ralf@mandelbit.com/
+(Sashiko)
 
-Changes since v1 https://lore.kernel.org/netdev/cover.1796382820.git.ralf@mandelbit.com/
-- Use call_rcu_hurry for the deferred release and mention the extra
-  callback per clone in patch 1. (Sashiko)
-- Add patch 2, which validates nexthop-object dsts under RCU and
-  requires their route. (Sashiko)
-- Add patch 3, which defers the release in fib6_nh_release_dsts.
-  (Sashiko)
-- Move David's patch last, after the patches it relies on.
+ net/core/dst.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-Changes to patch 4 since David's v3 [2]:
-- Only retire the dst found stale and release its rt->from.
-- Drop the comment and the Fixes tag. (Ido)
-
-David Ahern (1):
-  ipv6: keep a superseded pcpu dst working until its holders notice
-
-Ralf Lici (3):
-  ipv6: base dst ownership on RT6_LOOKUP_F_DST_NOREF only
-  ipv6: check nexthop-object dsts under RCU and require their route
-  net: dst: release a bundle's route child after a grace period
-
- include/net/ip6_route.h |  7 ++--
- net/core/dst.c          | 12 +++++--
- net/ipv6/route.c        | 71 ++++++++++++++++++++++++++---------------
- net/ipv6/seg6_local.c   |  2 +-
- 4 files changed, 57 insertions(+), 35 deletions(-)
-
-
-base-commit: f1c42c4dd54f1c80f9f0398af73185b2c08fb691
+diff --git a/net/core/dst.c b/net/core/dst.c
+index 092861133023..a1b58850d56f 100644
+--- a/net/core/dst.c
++++ b/net/core/dst.c
+@@ -121,9 +121,15 @@ static void dst_destroy(struct dst_entry *dst)
+ 	else
+ 		kmem_cache_free(dst->ops->kmem_cachep, dst);
+ 
+-	dst = child;
+-	if (dst)
+-		dst_release_immediate(dst);
++	if (child) {
++		/* The last child of a bundle is a route that lookups may still
++		 * use without a reference so release it after a grace period.
++		 */
++		if (dst_xfrm(child))
++			dst_release_immediate(child);
++		else
++			dst_release(child);
++	}
+ }
+ 
+ static void dst_destroy_rcu(struct rcu_head *head)
 -- 
 2.56.1
 
