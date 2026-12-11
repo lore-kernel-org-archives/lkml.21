@@ -1,51 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979053;
-	b=h+Mi0/C8zaKQMonLKandsibb7exGbbs38NXcRTAY5TfrfsR2RlfNyxTpJc9mSw44wLao
-	 MODXdS4KK2Hk9Ggvgp52DGE4bx9A55nvpnpIDUxrXaq5270eDUu2Xt20rQ0eWt2MHiEJA
-	 7+q55QP/Fl+uTZgjr4mZ1NRKRbLQ4YfE/3YdBd4X0wFghKZG+YsKWKQdTa5e8f74iNVov
-	 efHnFmlHSKeANyUnTpOnfq456zPjwixK1pDzhDtF2WIeWRCFCjQE7lRoBDmJnrSGUF6xc
-	 k13wWjnRomcQtCBeX9Yiolm8yXrcFMJXMbj3n8l90TmDGyH9+7j1jDW3hkbIK/kokaA==
+	t=1796979064;
+	b=B6kA2qt+bcukPu5QUytTN6MG1bkoBjJ0tBxEpTL5v61/HJHp8YDpzyNzqGS1we6Uy+ZR
+	 cbX2rklqg+srtZvisBfWG8UZbQ6PMuP7C0nFKeV2xvza6oObHrJbzrjIyqtBJGGkcxIi3
+	 gUb8me6T44BKntcrJVXM0obiPG+Fcu/F0gq1Rwkx4NRs3iz8oq1+2hXTk+U1aE9FFzKFF
+	 5wQ4F95eoxMBXpMwhYAyC8x46ns+xxEe3nYEktZdZZD3/3+1qtmbbpPX4Sx9dveP2Xh02
+	 Q091CweWYk9NjBPmFEvwOpiTpZ2DujeyEdA8FOzhODkAq9TuVvf8BW+yqfR3ozbbvUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979053;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=9VGKpx2EQAralMOTG7em0vktfafpL/9Dkf8YQWx8ghI=;
-	b=a21E22Xl1lWcJoYh8bH0uaEy+/jTZX8Pzwl9QnpkBp704SBSl4/fJs6fVP+a8TlDUQMa
-	 x2eoGreNW+guEX01xbT8mULtl0XUKBPkxxKfmaRWaSMMf7FOqwkgPyWzPylLQjpIYJJs7
-	 7YJbFgJyZqjkARH4KiNu1KSGR9G8cd5pVNhHqZ9ZXD0yLZ5wqtR8w10QGx9zCwRKdvtgO
-	 155In4S9CdoqkGKygX/tQxbth6PtzmX3oIAryy/ka5i38vPm6hl1DXQQUqewLxMFEirP5
-	 nL1aaKzVVTF0t7I4+39qEddOS71ODB1bh5SZz+YCtkkXX9U3S87tKubqWWt1FTz9XlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979064;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Ni7dafldh/tZQfXsy/wqGlFYi9/ztKgW9PJTAFYQKRs=;
+	b=hGvLGSohA66COiMSbzGX3Wx1mN0Vmi7CLNsoaJH+WnkGvesxEVCkSzkSy4HuKufdy84p
+	 X/jbj8PZE6sAZo3F0DfiEZcBjvcG27RXSDFrs9bx15Xse5qrLwypnyTh3AA3dXZPg9bd1
+	 ybtITXh+c6BwKkeVMsdIZxsUzSzqogSBTX4rDL1XHYOD9G2ld3w3AejQqwEY3KNlokNn+
+	 a5HQjiK8kHyPI/gY+VWtMzbJFOM0uScN58SkYIYHmmiJYb65jPzRndeGTLA0giCVY5W1L
+	 gJ9anQ8AbAeR8kCMIEz+DKjg+IOUpevlkZUVtBtpcE87XZM1xs1bB7TlFW3EMswAgnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="BDdml/v0";
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dmarc=pass header.from=cixtech.com;
+	spf=pass smtp.mailfrom=cixtech.com;
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=ZnwZKSTN;
+	arc=none smtp.remote-ip=140.207.15.114
+Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E9F6606A68B;
-	Fri, 11 Dec 2026 08:50:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E9F6606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B04A3606A31D;
+	Fri, 11 Dec 2026 08:51:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B04A3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=BDdml/v0
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7094fcf69;
-	Fri, 11 Dec 2026 16:50:48 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Vincent Shih <vincent.sunplus@gmail.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	linux-rtc@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] rtc: sunplus: fix IRQ setup ordering in sp_rtc_probe
-Date: Fri, 11 Dec 2026 16:50:46 +0800
-Message-ID: <20261211085046.453621-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=ZnwZKSTN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
+	s=smtp-int; t=1796979160;
+	bh=Ni7dafldh/tZQfXsy/wqGlFYi9/ztKgW9PJTAFYQKRs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=ZnwZKSTNRwh7HF0Y5hsxOMTU/1z8BQlwPAQY5HhE+McdfXynIGYBXX8pGf0bu0EGx
+	 0iKPzV7MMz269skwbzKRuwe0Rvt1B3L6DZwzm9Wsjy8rpikiNOWeOxEwtYT/NAVMWy
+	 0Bvu4CYS8RTzVaoS1gVAWPX58usndCbjAk1J/WvUJZ4mhrncQssUMY1a/WAbvS0ddU
+	 Ilr31Sulbz4axdOasYEOE4uvPw2yY6s6Ij3RfWVNMz5bzM/P05NPgKZ+JxPShNH4IH
+	 13uMjeagQ1ga3TV7/IcpQbEWXJFqPG6Cpfk0+z4tiJLtI2wmmd6ONAaFLQ1Z865BiQ
+	 xBK2bH8lC4Www==
+Date: Fri, 11 Dec 2026 16:50:41 +0800
+From: Jelly Jia <jelly.jia@cixtech.com>
+To: Cristian Marussi <cristian.marussi@arm.com>
+Cc: John Ogness <john.ogness@linutronix.de>, Petr Mladek <pmladek@suse.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	cix-kernel-upstream@cixtech.com,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>, printk@lists.linux.dev,
+	linux-pm@vger.kernel.org, arm-scmi@vger.kernel.org,
+	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [BUG] printk/nbcon: IRQ-side console flushing causes SCMI
+ timeouts during resume
+Message-ID: <axu5YQvZwGqTB/ef@ubuntu>
+References: <axkojoXFqfR6LI0f@ubuntu>
+ <874iclzceu.fsf@jogness.linutronix.de>
+ <axp768dsfhNBI0vf@ubuntu>
+ <87y09xxitd.fsf@jogness.linutronix.de>
+ <axuZ4Axpj/f2TeIc@ubuntu>
+ <axurDbZy_o9GOanX@pluto>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,79 +71,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2644c3e7703a1kunm4741bf45cdbb3
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHk5LVkkZTU1DSB1IShoZQ1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=BDdml/v0t0l+5V4sDf7xggKl0FgAo5dXYLb7ZKEAhlawWtXf3GYUVo5BQYZfgD0GpzDm/iPYkKBxVYTZp7UgE77FmJJwNgRNA+b41oeODWMYQLg4HeJAM4JwDHOrUQUV8dRYPe3keF8NYSMq4cmqyfHJ+PDdx8XQepldF6I3cXQ=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=9VGKpx2EQAralMOTG7em0vktfafpL/9Dkf8YQWx8ghI=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axurDbZy_o9GOanX@pluto>
 
-sp_rtc_probe() requests the RTC interrupt before the driver data and
-the RTC device are set up.  The line is live as soon as request_irq()
-returns, and sp_rtc_irq_handler() reads dev_get_drvdata() and
-dereferences sp_rtc->rtc without a NULL check, so an interrupt in the
-window oopses.
+Hi Cristian,
 
-Allocate the RTC device and store it as driver data before requesting
-the IRQ.  The allocation failure path reuses free_reset_assert; the
-clock and reset pointers are still NULL there and both release helpers
-accept NULL.
+On Fri, Dec 11, 2026 at 07:49:33AM +0000, Cristian Marussi wrote:
+> cannot you simply raise the SCMI transport timeout in your
+> test setup
 
-Fixes: fad6cbe9b2b4 ("rtc: Add driver for RTC in Sunplus SP7021")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
+Thanks for the suggestion. Yes, this is a debug setup, and we do not
+intend to use these verbose logging settings in production. We need
+console output to diagnose STR hangs before console resume, when we
+cannot retrieve the buffered messages with dmesg.
 
-Tested on v7.3 (c03c1a14507d, KASAN + lockdep, x86_64 QEMU, driver
-built out of tree against that kernel, virtual platform device with a
-named "rtc" MMIO resource and a synthetic IRQ): with the probing CPU
-held for 3 s after request_threaded_irq(), the unmodified driver hit
-BUG: KASAN: null-ptr-deref in sp_rtc_irq_handler in 3 of 3 runs; with
-this change the same trigger produced no splat in 1 of 1 run.  Builds
-without new warnings (default and W=1) and checkpatch --strict is
-clean.  Reproducer available on request.
+The affected SCMI transport already uses a 300 ms timeout, and the
+failure in our report occurred with that setting: the GPIO handler was
+still active 317 ms after its recorded entry, with the SCMI response IRQ
+pending on the same CPU.
 
- drivers/rtc/rtc-sunplus.c | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+Our concern is the duration of the continuous IRQ-off interval. A single
+printk in that handler can drain the existing console backlog. At
+115200 bps, 8N1, about 40 lines of roughly 90 bytes already take more
+than 300 ms to transmit. With offloading unavailable, the "goto again"
+loop can also pick up records added by other CPUs while flushing.
+Restoring IRQ flags between records leaves this hardirq caller's IRQs
+disabled. The flush loop therefore imposes no dependable time bound on
+this interval as the backlog and concurrent logging change.
 
-diff --git a/drivers/rtc/rtc-sunplus.c b/drivers/rtc/rtc-sunplus.c
-index aeff6f1d259f..3444a37c9206 100644
---- a/drivers/rtc/rtc-sunplus.c
-+++ b/drivers/rtc/rtc-sunplus.c
-@@ -246,6 +246,14 @@ static int sp_rtc_probe(struct platform_device *plat_dev)
- 	if (sp_rtc->irq < 0)
- 		return sp_rtc->irq;
- 
-+	sp_rtc->rtc = devm_rtc_allocate_device(&plat_dev->dev);
-+	if (IS_ERR(sp_rtc->rtc)) {
-+		ret = PTR_ERR(sp_rtc->rtc);
-+		goto free_reset_assert;
-+	}
-+
-+	dev_set_drvdata(&plat_dev->dev, sp_rtc);
-+
- 	ret = devm_request_irq(&plat_dev->dev, sp_rtc->irq, sp_rtc_irq_handler,
- 			       IRQF_TRIGGER_RISING, "rtc irq", plat_dev);
- 	if (ret)
-@@ -270,13 +278,6 @@ static int sp_rtc_probe(struct platform_device *plat_dev)
- 		goto free_reset_assert;
- 
- 	device_init_wakeup(&plat_dev->dev, true);
--	dev_set_drvdata(&plat_dev->dev, sp_rtc);
--
--	sp_rtc->rtc = devm_rtc_allocate_device(&plat_dev->dev);
--	if (IS_ERR(sp_rtc->rtc)) {
--		ret = PTR_ERR(sp_rtc->rtc);
--		goto free_reset_assert;
--	}
- 
- 	sp_rtc->rtc->range_max = U32_MAX;
- 	sp_rtc->rtc->range_min = 0;
--- 
-2.43.0
+Raising the timeout to 1 or 2 seconds could also be insufficient for a
+larger backlog. Increasing it further would delay detection of a
+genuinely unresponsive SCMI service and could hide abnormal response
+latencies. SCMI handles clock and reset operations on our platform, so
+this matters even while debugging. Also, the IRQ-off interval delays
+other maskable interrupts routed to that CPU, not just the SCMI
+response. This makes it difficult to distinguish the STR failure under
+investigation from additional failures caused by diagnostic printing.
 
+We would like to keep the console available, but allow ordinary
+IRQ-side nbcon messages to be buffered during the deep STR window and
+printed later by an IRQ-enabled task or console resume. We accept that
+those messages may appear later; fault diagnostics would retain their
+existing printing policy.
+
+Would this limited deferral be a reasonable approach, or is there a
+better way to preserve useful console diagnostics without an IRQ
+handler draining the backlog?
+
+Thanks,
+Jelly Jia
