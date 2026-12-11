@@ -1,54 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006369;
-	b=3Jmm2e+yGd3TgpiiAV3z3bDrdShqpmmzzUnfIb8e8vXtyhpJrrNBm50bw7FJavi39Vhw
-	 l2ZyGXN/fGkeqgBsnRoB8b0/XrkIDU49oDspMFVvdUDzihSYSdSZBAZfXivjZQJOxHCNU
-	 Dk/YK4UmRGW/oQY29eYgyFYBP3hcKodBDtEllwjP3HmnS/1J819A8zFuK62Lvnyurd+Ua
-	 iSZoQfYa4FQ9sB3XRj8Sja7RL6hKrbXjPzmUcdTnQ6YtKk/Fb+NBnM9ZaLeECKhoupZIG
-	 OX9Ga9N2TY9uKKRh6k/SqKJYYrvybwDubEfpYCMfK3HLsk1dgS9ziRhgiHzjO+cttyA==
+	t=1797006388;
+	b=HEWBJCq+cwNyElnW00/kNEjHJXnlv250666lLT9+LLeU5qFzG57qYOJbh1JxJx+qN6Mf
+	 61OT7x261nMj4S3gUERMY6Fh0WoVFNthzvlJQj10u0dFWKv1GlCVEqKRMVhmMtdUdHd+S
+	 kBF6q4kMvKUZ2jRat152re6srYQH0580i0FWyxRLBOHf3Yqti9k8s3SMpXBvCU4XlXGmy
+	 ksia7WJD2jB6tc0IUzQIcSUZh6KsLzy+FtY5BOS29bfjoZesVujP2IG9kdBdpEqg9RT9F
+	 zeaXUHBaCh2UzlMvfb7/5cBb6MFynrq57YBIFYDNTZbDMj+7T2S73iEzZefWOuYE0OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006369;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=YkNg2/qJZnv/ocEoM79M8xgEbdsnTQgTgnc/yYpo8lg=;
-	b=lz/jftkBraFywe2bdtDNhDc1GAD+u7AqqAQ/7/d9ArRjYxLxkOo3RP+3dX3DygWTeW1L
-	 BTE0pmwT80XQlBS6By9ONb7eB6NnPYbJi4Z6VPuyIad3D4XAg3LJBxbRkgegdd3h78kH3
-	 SV3UlM8WXJ0Nw6jRxWxpJAIdvRSLnd7h6enLjKRB/iYZ1oKtruOqM8BOM5+NKz8/4OnkJ
-	 /YpO9ZZKt5I06qHdEUcIDXeixpuzuFMK64uetXWPA5FCDIoR/AEzi1IAhDv4osPo6wVUw
-	 xYk9YtQFl7qT/5nyzXIfch/3TayRqYc8C1SERhu4VdM5Z80Lby2yF/Zb9DeRspIFGhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006388;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=ZvcwKoEvWVL5nGSUpBq5FRD1hfXugajr/pBOTloEgqE=;
+	b=mQQaX71c6eTJe9K6hF1L2FNAooe64Cm5rg/Eo8R4t8aWG3ojy5f5R0AZifro+St6Jos3
+	 bqvTcdZ/dhMolU/cRBueCCkRARKaPZbU+A/fSvYIFpg6u5TXuYy0CZS8w8OtaU7l3DA3J
+	 YRQtBGTbgvoMs1GmJpBdLcf8phbJ7kFwi841KuJOTh5XhUCRFgD5KL5vC8yooOAr6SOLa
+	 bEww6hM84Ttt0K/BoHYmNjvEwLn5Z3ldH3GyS/KhiCvP8nXZewTh/RYhGAQetK1WdlYT9
+	 ODWmd88V3NZpUdZQiveoD9PT/YG4idCCprL4XTwm6XZZX+EOWkXi940zcE7fNKMhR8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47CB2606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:26:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47CB2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4f8281066c4so1774142b6e.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:26:09 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797006368; x=1797611168;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=YkNg2/qJZnv/ocEoM79M8xgEbdsnTQgTgnc/yYpo8lg=;
-        b=LlrU1jsSZ2bxBU12C4+pm0uZVucDMx1W6EfiXIRrKE6DcDakm0Qm9zIqCxWrtbUAgv
-         MxVQhDVZIVWMH4ieFlyY3kuYBHnwe1abgm7W+K2UKaRrQUbl9rMSz0kAk2IrJTwil83S
-         fPhfj79GNCfRtJ2xsBSVlZk2ZEA8rbwKNKF6oNdzes5Yj3mXFw5JNoiMCCM/UFx3SjRu
-         6uY8Uvwin/0Aq6Cz6vrG7m4T/ja0NhHioOAq+iSrfMW5fmi7ANLMB3qFQxw9QZXgemig
-         x4/+2E68r2ipfTy9s75NXC5T0iss5qvyZ+A0b/EMTI39kQgjJDnn4fsumpD1+0SZ/kiR
-         rOHQ==
-X-Forwarded-Encrypted: i=1; AL+hErHpI+U+QcN1E1rTMLcKJWBNngZHFqgK224PdAl/pvL0MmWrIZzb/P9jjms/M7bQAUPk+5QvZdC/7ZomEuU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+HzZCyR21DVi08CA73lB5N4WNwPmliC2B7MRZWjSgAH5kmBrY8
-	OPFpqvUYoGihF7qFaSYvFDxc4AyjdWhaYRLxSZonuRcGNtLr7RPeU2QA/oB+420Tg9D1/fKldHV
-	5wtog1cS8sKoCx07fILcwRk1AU9W/qpuRXvrL0WlGy2OWFA87gSgOY23JAMA=
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=EMUP+E8o;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7C30C606A31A;
+	Fri, 11 Dec 2026 16:26:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C30C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=EMUP+E8o
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CF4C1143D;
+	Fri, 11 Dec 2026 08:26:23 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 358A93F632;
+	Fri, 11 Dec 2026 08:26:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797006386; bh=4VHU0WcYZBHfXdvmTECScsJ318tbXZs3D8S44s7hMbc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=EMUP+E8oh9qi8KreOK5eBjXoo9rPMPQuIcXwaXNGJevycz5sDfFYS8wGEljVn9hY0
+	 uLRjTT8U5EkupZMNUZW9U3usNrIPf3p40cwNY97L/IeFtrSmnerZSQHh8clrxecrzJ
+	 oKt+uF3FL3YnePVJin34xtgeCkUOXRBXmYXNQy3w=
+Date: Fri, 11 Dec 2026 16:26:24 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+	Will Deacon <will@kernel.org>, Yabin Cui <yabinc@google.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Tamas Petz <tamas.petz@arm.com>,
+	Tamas Zsoldos <tamas.zsoldos@arm.com>,
+	Michiel van Tol <michiel.vantol@arm.com>,
+	Dev Jain <dev.jain@arm.com>
+Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] perf/aux: Avoid reclaim for optional higher-order
+ allocations
+Message-ID: <20261211162624.GB7232@e132581.arm.com>
+References: <20261126-perf_aux_alloc_optimize_psi-v3-1-e06b921b276a@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,276 +71,147 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1b90:b0:572:86f8:9e73 with SMTP id
- 5614622812f47-57fc5e757d7mr3472752b6e.3.1797006368401; Fri, 11 Dec 2026
- 08:26:08 -0800 (PST)
-Date: Fri, 11 Dec 2026 08:26:08 -0800
-In-Reply-To: <6b1a778b.ee6e6ada.34095d.0012.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b1c2420.a1cee5ca.f58e.0029.GAE@google.com>
-Subject: Re: [syzbot] [usb?] [fs?] possible deadlock in uvcg_color_matching_b_matrix_coefficients_store
-From: syzbot <syzbot+bf0634f9baaa60c04f8e@syzkaller.appspotmail.com>
-To: a.hindborg@kernel.org, andrzej.p@samsung.com, bigeasy@linutronix.de, 
-	leitao@debian.org, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org, nab@linux-iscsi.org, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126-perf_aux_alloc_optimize_psi-v3-1-e06b921b276a@arm.com>
 
-syzbot has found a reproducer for the following issue on:
+On Thu, Nov 26, 2026 at 10:21:55AM +0000, Leo Yan wrote:
+> PERF_AUX_GFP includes GFP_KERNEL, which contains __GFP_RECLAIM. On
+> fragmented systems, costly AUX allocations can wake kswapd/kcompactd,
+> or worse, they can stall in direct reclaim/compaction. Yabin Cui
+> reported that the resulting memory pressure can trigger Android's lmkd
+> to kill applications.
+> 
+> For PMUs that support scatter-gather, higher-order AUX allocations are
+> optional. Clear __GFP_RECLAIM and set __GFP_NOMEMALLOC for these
+> attempts. Perf can then use contiguous pages when available and fall
+> back to smaller orders without reclaiming memory or drawing on emergency
+> reserves for the larger allocation.
+> 
+> The comparison is based on Yabin's result from an Android Pixel, a
+> production phone with 4 KiB pages, 12 GiB of RAM and 6 GiB of zram.
+> 
+>   v7.4-rc3-sim
+>     Android baseline kernel with the v7.4-rc3 perf AUX and page
+>     allocator paths, including commit 526d945ad9c0 ("Revert "perf/aux:
+>     Allocate non-contiguous AUX pages by default"") and
+>     commit 0e05a469c294 ("mm/page_alloc: avoid direct reclaim and
+>     compaction for costly __GFP_NORETRY allocations").
+> 
+>   rc3 + no-reclaim
+>     The same baseline with this patch's GFP flag changes applied only
+>     to optional higher-order AUX allocations.
+> 
+> The test allocated 4 MiB AUX buffer per CPU while running Dev Jain's
+> compact-bench [1] at 90%, 95% and 99% memory pressure. Both kernels
+> completed ten runs at each level without an AUX buffer allocation
+> failure. Across the 30 runs per kernel, system-wide memory stall time
+> (PSI some) fell by 97.7%.
+> 
+>   Totals over 30 runs        v7.4-rc3-sim   rc3 + no-reclaim
+>   Memory PSI some (ms)           1,840.29              41.78
+>   compact_stall                       522                  0
+>   allocstall                          161                  0
+>   compact_daemon_wake                  14                  0
+>   sp_kswapd_wk                         21                  1
+> 
+> In a separate test with realistic Android memory fragmentation, lmkd
+> killed an application during TRBE testing on the baseline kernel, and
+> SPE allocations stalled in direct compaction and reclaim. Neither issue
+> was observed with this patch applied. When memory was unfragmented,
+> the patched kernel allocated AUX buffer chunks at order 9 (2 MiB).
 
-HEAD commit:    b3b75d4f18c4 Merge tag 'kbuild-fixes-7.4-3' of git://git.k..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=1111556d580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=abbfde96b0c1bdc5
-dashboard link: https://syzkaller.appspot.com/bug?extid=bf0634f9baaa60c04f8e
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-userspace arch: i386
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=155c9d6d580000
-
-The issue was bisected by AI to:
-
-commit 4bb8548df632187d5db50878e71804af5f7c51ad
-Author: Andrzej Pietrasiewicz <andrzej.p@samsung.com>
-Date:   Fri Dec 11 15:06:26 2015 +0000
-
-    usb: gadget: f_tcm: add configfs support
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=18379009-8afc-4aa3-b274-cf0d6ae04d7b
-
-AI-generated root cause summary:
-Lockdep detects a 5-lock circular dependency (&p->frag_sem ->
-gadget_subsys.su_mutex -> func_lock -> tpg_instances_lock ->
-&sb->s_type->i_mutex_key -> &p->frag_sem) spanning configfs attribute writes,
-USB gadget function creation, and USB target TPG creation. In usbg_make_tpg()
-(drivers/usb/gadget/function/f_tcm.c), configfs_depend_item_unlocked() is called
-cross-subsystem while holding tpg_instances_lock, acquiring inode_lock() on the
-configfs root directory in fs/configfs/dir.c, while configfs_mkdir() ->
-function_make() -> try_get_usb_function_instance() -> tcm_alloc_inst() acquires
-tpg_instances_lock under gadget_subsys.su_mutex and uvc_configfs attribute
-stores acquire su_mutex under frag_sem. Because configfs_set_inode_lock_class()
-(fs/configfs/inode.c) only assigns separate lockdep classes for default groups
-(s_depth > 0), the configfs root inode shares the generic
-&sb->s_type->i_mutex_key class with user-created directories (s_depth == -1)
-locked during vfs_rmdir() -> configfs_rmdir(). This creates a lockdep
-class-aliasing cycle even though the configfs root inode cannot be rmdir'd and
-never nests su_mutex or frag_sem.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=bf0634f9baaa60c04f8e
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+bf0634f9baaa60c04f8e@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 4bb8548df632 ("usb: gadget: f_tcm: add configfs support")
-
-======================================================
-WARNING: possible circular locking dependency detected
-syzkaller #0 Not tainted
-------------------------------------------------------
-syz-executor314/6130 is trying to acquire lock:
-ffffffff9163e748 (gadget_subsys.su_mutex){+.+.}-{4:4}, at: uvcg_color_matching_b_matrix_coefficients_store+0x104/0x260 drivers/usb/gadget/function/uvc_configfs.c:3053
-
-but task is already holding lock:
-ffff888027d50570 (&p->frag_sem){++++}-{4:4}, at: flush_write_buffer fs/configfs/file.c:205 [inline]
-ffff888027d50570 (&p->frag_sem){++++}-{4:4}, at: configfs_write_iter+0x218/0x4e0 fs/configfs/file.c:229
-
-which lock already depends on the new lock.
+Gentle ping. thanks!
 
 
-the existing dependency chain (in reverse order) is:
-
--> #4 (&p->frag_sem){++++}-{4:4}:
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       down_write_killable+0x8e/0x240 kernel/locking/rwsem.c:1643
-       configfs_rmdir+0x3fa/0x950 fs/configfs/dir.c:1543
-       vfs_rmdir fs/namei.c:5533 [inline]
-       vfs_rmdir+0x328/0x8e0 fs/namei.c:5506
-       filename_rmdir+0x31a/0x610 fs/namei.c:5590
-       __do_sys_rmdir fs/namei.c:5613 [inline]
-       __se_sys_rmdir fs/namei.c:5610 [inline]
-       __ia32_sys_rmdir+0x45/0x60 fs/namei.c:5610
-       do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
-       __do_fast_syscall_32+0x14d/0x8e0 arch/x86/entry/syscall_32.c:286
-       do_fast_syscall_32+0x32/0x70 arch/x86/entry/syscall_32.c:311
-       entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
--> #3 (&sb->s_type->i_mutex_key#24){++++}-{4:4}:
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       down_write+0x86/0x1f0 kernel/locking/rwsem.c:1631
-       inode_lock include/linux/fs.h:1029 [inline]
-       configfs_depend_item_unlocked+0xf3/0x6a0 fs/configfs/dir.c:1268
-       usbg_make_tpg+0x251/0x610 drivers/usb/gadget/function/f_tcm.c:1701
-       target_fabric_make_tpg+0xab/0x8c0 drivers/target/target_core_fabric_configfs.c:947
-       configfs_mkdir+0x525/0xd40 fs/configfs/dir.c:1369
-       vfs_mkdir+0x36d/0x8a0 fs/namei.c:5428
-       filename_mkdirat+0x4c4/0x630 fs/namei.c:5461
-       __do_sys_mkdir fs/namei.c:5488 [inline]
-       __se_sys_mkdir fs/namei.c:5485 [inline]
-       __ia32_sys_mkdir+0x6a/0x90 fs/namei.c:5485
-       do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
-       __do_fast_syscall_32+0x14d/0x8e0 arch/x86/entry/syscall_32.c:286
-       do_fast_syscall_32+0x32/0x70 arch/x86/entry/syscall_32.c:311
-       entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
--> #2 (tpg_instances_lock){+.+.}-{4:4}:
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
-       tcm_alloc_inst+0x5f/0x1e0 drivers/usb/gadget/function/f_tcm.c:2696
-       try_get_usb_function_instance+0x136/0x1f0 drivers/usb/gadget/functions.c:28
-       usb_get_function_instance+0x16/0x70 drivers/usb/gadget/functions.c:44
-       function_make+0x18c/0x3f0 drivers/usb/gadget/configfs.c:626
-       configfs_mkdir+0x525/0xd40 fs/configfs/dir.c:1369
-       vfs_mkdir+0x36d/0x8a0 fs/namei.c:5428
-       filename_mkdirat+0x4c4/0x630 fs/namei.c:5461
-       __do_sys_mkdir fs/namei.c:5488 [inline]
-       __se_sys_mkdir fs/namei.c:5485 [inline]
-       __ia32_sys_mkdir+0x6a/0x90 fs/namei.c:5485
-       do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
-       __do_fast_syscall_32+0x14d/0x8e0 arch/x86/entry/syscall_32.c:286
-       do_fast_syscall_32+0x32/0x70 arch/x86/entry/syscall_32.c:311
-       entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
--> #1 (func_lock){+.+.}-{4:4}:
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
-       try_get_usb_function_instance+0x26/0x1f0 drivers/usb/gadget/functions.c:18
-       usb_get_function_instance+0x16/0x70 drivers/usb/gadget/functions.c:44
-       function_make+0x18c/0x3f0 drivers/usb/gadget/configfs.c:626
-       configfs_mkdir+0x525/0xd40 fs/configfs/dir.c:1369
-       vfs_mkdir+0x36d/0x8a0 fs/namei.c:5428
-       filename_mkdirat+0x4c4/0x630 fs/namei.c:5461
-       __do_sys_mkdir fs/namei.c:5488 [inline]
-       __se_sys_mkdir fs/namei.c:5485 [inline]
-       __ia32_sys_mkdir+0x6a/0x90 fs/namei.c:5485
-       do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
-       __do_fast_syscall_32+0x14d/0x8e0 arch/x86/entry/syscall_32.c:286
-       do_fast_syscall_32+0x32/0x70 arch/x86/entry/syscall_32.c:311
-       entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
--> #0 (gadget_subsys.su_mutex){+.+.}-{4:4}:
-       check_prev_add+0xeb/0xe60 kernel/locking/lockdep.c:3209
-       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-       validate_chain kernel/locking/lockdep.c:3952 [inline]
-       __lock_acquire+0x1528/0x1f40 kernel/locking/lockdep.c:5288
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
-       uvcg_color_matching_b_matrix_coefficients_store+0x104/0x260 drivers/usb/gadget/function/uvc_configfs.c:3053
-       flush_write_buffer fs/configfs/file.c:207 [inline]
-       configfs_write_iter+0x302/0x4e0 fs/configfs/file.c:229
-       new_sync_write fs/read_write.c:575 [inline]
-       vfs_write+0x6af/0x1040 fs/read_write.c:667
-       ksys_write+0x12a/0x250 fs/read_write.c:719
-       do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
-       __do_fast_syscall_32+0x14d/0x8e0 arch/x86/entry/syscall_32.c:286
-       do_fast_syscall_32+0x32/0x70 arch/x86/entry/syscall_32.c:311
-       entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
-other info that might help us debug this:
-
-Chain exists of:
-  gadget_subsys.su_mutex --> &sb->s_type->i_mutex_key#24 --> &p->frag_sem
-
- Possible unsafe locking scenario:
-
-       CPU0                    CPU1
-       ----                    ----
-  rlock(&p->frag_sem);
-                               lock(&sb->s_type->i_mutex_key#24);
-                               lock(&p->frag_sem);
-  lock(gadget_subsys.su_mutex);
-
- *** DEADLOCK ***
-
-locks held by syz-executor314/6130: 3, on CPU#1:
- #0: ffff888023c30478 (sb_writers#12){.+.+}-{0:0}, at: ksys_write+0x12a/0x250 fs/read_write.c:719
- #1: ffff888014d5aa80 (&buffer->mutex){+.+.}-{4:4}, at: configfs_write_iter+0x76/0x4e0 fs/configfs/file.c:226
- #2: ffff888027d50570 (&p->frag_sem){++++}-{4:4}, at: flush_write_buffer fs/configfs/file.c:205 [inline]
- #2: ffff888027d50570 (&p->frag_sem){++++}-{4:4}, at: configfs_write_iter+0x218/0x4e0 fs/configfs/file.c:229
-
-stack backtrace:
-CPU: 1 UID: 0 PID: 6130 Comm: syz-executor314 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-Call Trace:
- <TASK>
- __dump_stack lib/dump_stack.c:94 [inline]
- dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
- print_circular_bug.cold+0x178/0x1be kernel/locking/lockdep.c:2087
- check_noncircular+0x146/0x160 kernel/locking/lockdep.c:2219
- check_prev_add+0xeb/0xe60 kernel/locking/lockdep.c:3209
- check_prevs_add kernel/locking/lockdep.c:3328 [inline]
- validate_chain kernel/locking/lockdep.c:3952 [inline]
- __lock_acquire+0x1528/0x1f40 kernel/locking/lockdep.c:5288
- lock_acquire kernel/locking/lockdep.c:5942 [inline]
- lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
- __mutex_lock_common kernel/locking/mutex.c:646 [inline]
- __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
- uvcg_color_matching_b_matrix_coefficients_store+0x104/0x260 drivers/usb/gadget/function/uvc_configfs.c:3053
- flush_write_buffer fs/configfs/file.c:207 [inline]
- configfs_write_iter+0x302/0x4e0 fs/configfs/file.c:229
- new_sync_write fs/read_write.c:575 [inline]
- vfs_write+0x6af/0x1040 fs/read_write.c:667
- ksys_write+0x12a/0x250 fs/read_write.c:719
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x14d/0x8e0 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x32/0x70 arch/x86/entry/syscall_32.c:311
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-RIP: 0023:0xf7edffbc
-Code: d2 74 05 c1 e8 0c 89 02 8b 5d fc 31 c0 c9 c3 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 0f 1f 00 51 52 55 89 e5 0f 34 cd 80 <5d> 5a 59 c3 90 2e 8d b4 26 00 00 00 00 8d b4 26 00 00 00 00 58 b8
-RSP: 002b:00000000ff917c30 EFLAGS: 00000246 ORIG_RAX: 0000000000000004
-RAX: ffffffffffffffda RBX: 0000000000000003 RCX: 00000000f7f5479c
-RDX: 0000000000000002 RSI: 0000000000000000 RDI: 0000000000000000
-RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
- </TASK>
-----------------
-Code disassembly (best guess):
-   0:	d2 74 05 c1          	shlb   %cl,-0x3f(%rbp,%rax,1)
-   4:	e8 0c 89 02 8b       	call   0x8b028915
-   9:	5d                   	pop    %rbp
-   a:	fc                   	cld
-   b:	31 c0                	xor    %eax,%eax
-   d:	c9                   	leave
-   e:	c3                   	ret
-   f:	90                   	nop
-  10:	90                   	nop
-  11:	90                   	nop
-  12:	90                   	nop
-  13:	90                   	nop
-  14:	90                   	nop
-  15:	90                   	nop
-  16:	90                   	nop
-  17:	90                   	nop
-  18:	90                   	nop
-  19:	90                   	nop
-  1a:	90                   	nop
-  1b:	90                   	nop
-  1c:	90                   	nop
-  1d:	90                   	nop
-  1e:	0f 1f 00             	nopl   (%rax)
-  21:	51                   	push   %rcx
-  22:	52                   	push   %rdx
-  23:	55                   	push   %rbp
-  24:	89 e5                	mov    %esp,%ebp
-  26:	0f 34                	sysenter
-  28:	cd 80                	int    $0x80
-* 2a:	5d                   	pop    %rbp <-- trapping instruction
-  2b:	5a                   	pop    %rdx
-  2c:	59                   	pop    %rcx
-  2d:	c3                   	ret
-  2e:	90                   	nop
-  2f:	2e 8d b4 26 00 00 00 	cs lea 0x0(%rsi,%riz,1),%esi
-  36:	00
-  37:	8d b4 26 00 00 00 00 	lea    0x0(%rsi,%riz,1),%esi
-  3e:	58                   	pop    %rax
-  3f:	b8                   	.byte 0xb8
+> [1] https://lore.kernel.org/all/d2b8edf0-39ab-4a44-bd0d-58230dee2fad@arm.com/
+> 
+> Reported-by: Yabin Cui <yabinc@google.com>
+> Link: https://lore.kernel.org/lkml/CALJ9ZPO9XxF-kz5K67Jg8RtpiEmK7XFU3e+xDak6LyV_We7yBQ@mail.gmail.com/
+> Suggested-by: Yabin Cui <yabinc@google.com>
+> Reviewed-by: Dev Jain <dev.jain@arm.com>
+> Tested-by: Yabin Cui <yabinc@google.com>
+> Signed-off-by: Leo Yan <leo.yan@arm.com>
+> ---
+> Changes in v3:
+> - Updated commit log to clarify the cause on fragmented systems (Dev).
+> - Added review and test tags (Yabin and Dev).
+> - Link to v2: https://lore.kernel.org/r/20261125-perf_aux_alloc_optimize_psi-v2-1-b2ac7ed12849@arm.com
+> 
+> Changes in v2:
+> - Dropped __GFP_RETRY_MAYFAIL and kept __GFP_NORETRY, as no allocation
+>   failures were observed in Android testing. (Dev/Yabin)
+> - Updated the commit log based on Yabin's test results to reflect the
+>   benefits on Android. (Yabin)
+> - Link to v1: https://lore.kernel.org/r/20261109-perf_aux_alloc_optimize_psi-v1-1-d56ac4bf3ef5@arm.com
+> ---
+>  kernel/events/ring_buffer.c | 19 ++++++++++++++-----
+>  1 file changed, 14 insertions(+), 5 deletions(-)
+> 
+> diff --git a/kernel/events/ring_buffer.c b/kernel/events/ring_buffer.c
+> index 95f4fbdfd2764de5b72d901d778c46302f525fad..317a0454be8b26d60a14a5790a15625868836257 100644
+> --- a/kernel/events/ring_buffer.c
+> +++ b/kernel/events/ring_buffer.c
+> @@ -619,7 +619,7 @@ long perf_output_copy_aux(struct perf_output_handle *aux_handle,
+>  
+>  #define PERF_AUX_GFP	(GFP_KERNEL | __GFP_ZERO | __GFP_NOWARN | __GFP_NORETRY)
+>  
+> -static struct page *rb_alloc_aux_page(int node, int order)
+> +static struct page *rb_alloc_aux_page(int node, int order, bool no_sg)
+>  {
+>  	struct page *page;
+>  
+> @@ -627,7 +627,16 @@ static struct page *rb_alloc_aux_page(int node, int order)
+>  		order = MAX_PAGE_ORDER;
+>  
+>  	do {
+> -		page = alloc_pages_node(node, PERF_AUX_GFP, order);
+> +		gfp_t gfp = PERF_AUX_GFP;
+> +
+> +		/*
+> +		 * Don't reclaim or use emergency reserves for optional
+> +		 * higher-order allocations.
+> +		 */
+> +		if (order && !no_sg)
+> +			gfp = (gfp | __GFP_NOMEMALLOC) & ~__GFP_RECLAIM;
+> +
+> +		page = alloc_pages_node(node, gfp, order);
+>  	} while (!page && order--);
+>  
+>  	if (page && order) {
+> @@ -683,6 +692,7 @@ int rb_alloc_aux(struct perf_buffer *rb, struct perf_event *event,
+>  		 pgoff_t pgoff, int nr_pages, long watermark, int flags)
+>  {
+>  	bool overwrite = !(flags & RING_BUFFER_WRITABLE);
+> +	bool no_sg = event->pmu->capabilities & PERF_PMU_CAP_AUX_NO_SG;
+>  	int node = (event->cpu == -1) ? -1 : cpu_to_node(event->cpu);
+>  	int ret = -ENOMEM, max_order;
+>  
+> @@ -733,7 +743,7 @@ int rb_alloc_aux(struct perf_buffer *rb, struct perf_event *event,
+>  		int last, order;
+>  
+>  		order = min(max_order, ilog2(nr_pages - rb->aux_nr_pages));
+> -		page = rb_alloc_aux_page(node, order);
+> +		page = rb_alloc_aux_page(node, order, no_sg);
+>  		if (!page)
+>  			goto out;
+>  
+> @@ -748,8 +758,7 @@ int rb_alloc_aux(struct perf_buffer *rb, struct perf_event *event,
+>  	 * buffering. In this case, the entire buffer has to be one contiguous
+>  	 * chunk.
+>  	 */
+> -	if ((event->pmu->capabilities & PERF_PMU_CAP_AUX_NO_SG) &&
+> -	    overwrite) {
+> +	if (no_sg && overwrite) {
+>  		struct page *page = virt_to_page(rb->aux_pages[0]);
+>  
+>  		if (page_private(page) != max_order)
+> 
+> ---
+> base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+> change-id: 20261109-perf_aux_alloc_optimize_psi-c2f8ce2e9a0c
+> 
+> Best regards,
+> -- 
+> Leo Yan <leo.yan@arm.com>
+> 
