@@ -1,102 +1,193 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796974860;
-	b=qEwu3TtY13KAHGjl7ynccsvJb7LSMUEjJec8H4OYo5ElipAPWnLJC41MoeFF2YFyweHP
-	 gMS9su92DcsasRpoq/gxo+FP2nlfhmgSOyQD2pK2T4sl2CkHGYuTHhn95t8Q6hROOoMHR
-	 Lzd+NcrC22WtVVUD6WdW2XJ7O2ycLNv6yVVAnpa+D8m452Vvdvcc3JtWX1Zg9U+39J68U
-	 fd7t/1s3XXsN18NG5AHkZXezyBr0K2YxUlgOQlU34ATlE7UwuYkxxiredBcsmIQezVBzV
-	 oQLgfELjFR28vG2T0yADos9xp5Blb78RilBb8euBM/vjNaSszxM2VuBFQzng8UY08Ew==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796974860;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=9SEhi5Ndf28qJ0ridi9IUXG1eDx+8kURmELpuAt/vDo=;
-	b=oNfGP4msuiIcZpRptHmiCFQV9nHhs+2ieKaEmMW1qQcGgCgAQ+nxVLiM4MCv51PUJGhq
-	 nRnD/P1bppO8W7DNCfT6GsAOBylL6xC64MqKYu/uqjgQKOVXs8o52z9P3uj+/XEwhKVn5
-	 lFHTZfx459jIUUPqe0GWeawDQ+szyqTRI2PEPqC8fndXExQgwAXb5pIXU5EJV/ccb0eE+
-	 IVidnT0Ok5RnFq+G7ZssaX3vAmbM7SEZp84Os6oJCL2w4uiHo4yOn61PVH/zP5df8wSZU
-	 VxnlbVxEHk+aG2P4E3kS1S+ODj8P3DeC16WIXVc0L7pcgW9xJQmhVDqyeCVtQtepV4Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ONCHnE+y;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796974934;
+	b=C+2VS8AnAqy1lU4/smVDQ+mZfjaDhSLy3eZDrRrlyCdXuyHAxtYIo0Eba3ck3FMLPaVh
+	 9/SjcTJ+LoceoDSSV6fk5+JwNLjMih9wXeXX/wf6vqAiCmDxCeuiEt3GG9CjtcW5XUM1C
+	 TaVZW1NsuBa20rg4f6tHLVUEskzX6rV80ReOU+8e3J0bp1fkHjChQlvIRALP1OUy42qav
+	 ABj11aGXZvUQ5QvN8tIYIxNeLyVbyANsxCamy/40aNaMrtp+M1Q8P2Qsu1EcFJ54GPaqL
+	 Ok1zxo3IiNG1MMqUK38kDyc1pg3ZOSCeLYjoh20W58impANSe4g8p56wCx0mBqnLEkA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796974934;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=CeHU4KHgklilB1r6tWzTPrBYEiqP0FdV6oi4oNPadCA=;
+	b=N31teg5OJKFLWl4LmtsFCgmwN9MJaJHEmc9UGuasWnSAPiIVoJvmcVbm65ip7vNS4j8P
+	 cJ8Lm1b2TcFilVyXBa1ADq5LBA3HGz9+5TtpLTV76kGS8jXTJsU6W9yBKCcIRtwlhm2j5
+	 wMY/GSDkGA411pAwnw6hNSxuByxoezkydStBg62AZ5HOI+OQg+w4GwsdLrLtIhcUJE4Nb
+	 75LP2jcwVdnf1LJv4NlLq5ePGrGAYcoLlVD67AgnnSWWAzHeZvIWzl5Jbzth9mHH7muks
+	 iC8dahbMja9IG8bNq85hHCZJzQMcz3BWhjGqha5skM6LJOi3xNfXJDv5FamriU04QDA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e41ywicC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA9F7606A329
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:40:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA9F7606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B29C606A31D;
+	Fri, 11 Dec 2026 07:42:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B29C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ONCHnE+y
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-491846221ffso254994f8f.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:40:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e41ywicC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796974858; x=1797579658; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9SEhi5Ndf28qJ0ridi9IUXG1eDx+8kURmELpuAt/vDo=;
-        b=ONCHnE+ylPfaiEgZ4z9PAFgeFmIAjbP3JKBdP7IIiTgATJHalvEuO0lKKhN2k/B9NZ
-         2bCbLKCbSOkPfBQsq5IUk2qYbke2nYAwCrZ61FnPFYkXgJHr06hixHwZXz76LxJAtggP
-         m0NDcIkpDmA0oIsiKS2ThAbxlEelLXBYWawW0Foe4UziroV1laMbK0Om3AiugSiXdj/i
-         gSYavVmor60WBO0kNwDl0r49Rmi88B8IQrW1VZ8GXZf1TC7gIb1HsBn3w78TVRDwMBMg
-         kfqeY+qxKZEHaP9Tb+uJlGV3+jQqEeoBSoLBv0k53Yk06UmLxbJ7Dw57ERREc+46lr7W
-         XsdA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796974858; x=1797579658;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9SEhi5Ndf28qJ0ridi9IUXG1eDx+8kURmELpuAt/vDo=;
-        b=sl+mNQ5x8s1wqjF7+8+4KgEbGOyRTJ8HHKJlR64cHcMDHq3rFOop/m0sH94t3Vixx/
-         4bN7mTErrD3jjeAdKdH/e9Rr4EZaEeDHXliENyimZLSEeDo0BDA3qHTskFl4ZDahv2fr
-         KGQPdD+21q8bn4Wf7ZQmH6B1wCPn36OQ1hxrPaVSIj2vSBzNQPDEdnH/wsn3/4JEGxE4
-         zhLam/95awUU4+jv0UYGJrtW799arqbusvdit0VJB8S+GJzjjUlQvjLVZ+RQfwUKZJrG
-         UIFb9dOJUK+Rnoy6Ld1xRvgIRf0OXQhbVfSCCQS48CgOMmwzhBmP5Wphwq2dkU0U5/Fw
-         FNmQ==
-X-Forwarded-Encrypted: i=1; AL+hErGtXr25nN4M6rk9fJS/C72KPI5AkfSYwovJ4OJNkckkbJY1FrE0X5ehf1QiWag2KMW2DQ1/64DQ8pfeFe4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGrGDa53aFtFi8qWYeVWmzsmi1bvCmOjzcrrDHXToqUcpu4KMAN
-	6PEGTKTVcJjHt2YM8r7dHU3ha8DfjgXV/Vk79Qwvjnoxy8NW9UfyXvkW
-X-Gm-Gg: AZFdTZcL64JOFAuESSakb54Byj9LHsyeIKg+DGYrIh8hmL75y5DEoN837aiPEM9MVLm
-	WAoVSO0WXNVmIdduEIB2kBMxjXs9hE5i0j2sQxUM0MbFEJaP2M1Wo52zY01HqJSiSBt4X12Udae
-	m3oVg1SMhKtliBXnD+hnROjrKOmk7880fYuXaUxw/+OmoIqjYejYL+zZdW6RzYzJZXuQh+YyN5l
-	I1O7QuqbDKfb5t4JROJ7wYU0cMshWZ2jnrMPMPPC/NBrYaVzGSs7wRymyV6WY5cOWkLNJR3nwA2
-	NLE4Ix4zIauRRmHPeVvr1SotmBsAXL4AgqUE42hcyx53BtLpEPjNpYZJ2cxGy+IPum4UKMdTHBG
-	FMnE4tzJO5wlBsDAur2zCJi31/M51EXFXUE+Lew74Gjr2jFJsiSezB6mmwr89z+uj+Bt1zbk6Uh
-	E06b+wZU0HrmVw1XGvBTM1KJYaTmBvwl0BfbErGIPw8aW7xaNFRPqVlDGeXv3XeYVXTBuuNgU5y
-	mw0FnJA2hh5PxttLfEyyHJRGw3aA8x+oavBemTdWLyneNyHmogDqt/0UEPLofulhljazi1x5Vfs
-	+1QZhWY7IJn+0rP/Wyo6Ik5d5fxJBNYJXKAFC+2+4Yvuk2ZOfyDXZXrDFw==
-X-Received: by 2002:a05:6000:4b15:b0:4c3:5e14:c4 with SMTP id ffacd0b85a97d-4e33cc9ca7cmr2718299f8f.11.1796974857970;
-        Thu, 10 Dec 2026 23:40:57 -0800 (PST)
-Received: from PWS-DIONISIO-SW.powersoft.it ([151.40.37.34])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b1d99sm3678172f8f.11.2026.12.10.23.40.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 23:40:57 -0800 (PST)
-From: Michele Dionisio <michele.dionisio@gmail.com>
-To: netdev@vger.kernel.org
-Cc: Sowmini Varadhan <sowmini.varadhan@oracle.com>,
-	Michele Dionisio <michele.dionisio@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [RFC net-next 3/4] selftests: net: add test for arp_link_answer_broadcast
-Date: Fri, 11 Dec 2026 08:40:45 +0100
-Message-ID: <20261211074049.10123-4-michele.dionisio@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211074049.10123-1-michele.dionisio@gmail.com>
-References: <20261211074049.10123-1-michele.dionisio@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796974934; x=1828510934;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=CeHU4KHgklilB1r6tWzTPrBYEiqP0FdV6oi4oNPadCA=;
+  b=e41ywicCBmtnVzFZGgqzm3ZylhI9Fj//uBMFMCOkyDVFTkL+LUAHQuyO
+   YgI1RMwOgGxeGD7f9DalXajKk1tcEOn4XMI1BC2CJVLrLTUjuv2oe1jFC
+   mHd/o6F4Gu4obsRc5cBWffU1S467EibmkZGt/z/2MqG/B2opc3hNw250q
+   UHadz5c82Cmgej9bJ3+QcNFlTBsNw3PBFnjt09tIM8G+l2lwfkElOvTme
+   1tJAMAHaOW1JDnoZMH2tzLc2JUdN92SWKxyyWkoaLfGIyJ0oYPgSru0e7
+   CcWT5ByIKyEpMlElbs9xGx88Eo9r3HL3bYi83oLNzfMCpD6U3vfk+wt5U
+   w==;
+X-CSE-ConnectionGUID: NL9JCxQ7TrGWOegNKs6h9g==
+X-CSE-MsgGUID: q598s3XNRiC6IsAa3OCk2w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5916010"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="5916010"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 23:42:13 -0800
+X-CSE-ConnectionGUID: Tt/OIsLCQCq96RZPJ23Nyg==
+X-CSE-MsgGUID: 3h5nTqOoSVGozd9mwk/h+g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="15715201"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+  by fmviesa003.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 23:42:14 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 10 Dec 2026 23:42:12 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 23:42:12 -0800
+Received: from BN8PR05CU002.outbound.protection.outlook.com (52.101.57.34) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 10 Dec 2026 23:42:12 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=YIEmYJU4AGlMJ2GJ+sgcVSPD940xlXiTO6Iq2JsGp4qSU3kpEgjuBtiBC5vDlzuwmtHD406t8t4aREAOgEbpEoH+1GXsGC7jF5KArHBB06J7wsbr/AeAlGY4aiYo3MnA3U8gezRwMfA3GsejDF0yvf0cPUxnrlk4HfaJDtYgYeFxJEEFTxWR2o/xeFkVT5T15Qkak6CavnWa/kFWE70ILeeYuCrpLtMz/9dFXEk0ZztV1DRUjF2Pvrddq3nVSePx+D860HFz+JZEVWVzkXXqPUr6KSmDbpzOXgR/7SikfTOWl+z0Ti4HHtvxGZtnxtEdxouSO/lndzNDUHvnpLtUBQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=CeHU4KHgklilB1r6tWzTPrBYEiqP0FdV6oi4oNPadCA=;
+ b=a0BNPpxhRs233VPP5bM6ULGRBGxfZ66LyPbF0AXOBps0942Ge3hkdxlv2iw4E8hTbmMc2kaipp0w9fuFl2EsFUhxQRL5xT94RO44Wi/+ZJE/8nqiE2OJNfE/8FkddNUJNymXpKQ9xBqOx5a5ACQN+XNseCfowrNhJGpWLiO0jmnP+O2DsS7DpRCabsY43iX9we/5bjoMTCua6BkafBPAGPU5WixqUOZdiyrgbiIJRxdrrs0D4Vy80/YazF08ac0TnCRgAONaKTIPS3f8cHnOi/72pgbVd95/0FZBC6A4uICk0COfHLSFp1sN3UHzMRXVYcOUezeVdnUQIWgmap5H6g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from CO1PR11MB4835.namprd11.prod.outlook.com (2603:10b6:303:9e::22)
+ by IA1PR11MB8197.namprd11.prod.outlook.com (2603:10b6:208:446::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Fri, 11 Dec
+ 2026 07:42:03 +0000
+Received: from CO1PR11MB4835.namprd11.prod.outlook.com
+ ([fe80::d051:d948:c209:9225]) by CO1PR11MB4835.namprd11.prod.outlook.com
+ ([fe80::d051:d948:c209:9225%6]) with mapi id 15.21.0688.009; Fri, 11 Dec 2026
+ 07:42:03 +0000
+From: "Tian, Kevin" <kevin.tian@intel.com>
+To: David Matlack <dmatlack@google.com>, Jason Gunthorpe <jgg@nvidia.com>
+CC: Pranjal Shrivastava <praan@google.com>, Danny Gonzalez
+	<digonzal@google.com>, Bjorn Helgaas <bhelgaas@google.com>, Joerg Roedel
+	<joro@8bytes.org>, Will Deacon <will@kernel.org>, Robin Murphy
+	<robin.murphy@arm.com>, "Rafael J . Wysocki" <rafael@kernel.org>, Len Brown
+	<lenb@kernel.org>, Nicolin Chen <nicolinc@nvidia.com>, Lu Baolu
+	<baolu.lu@linux.intel.com>, "decot@google.com" <decot@google.com>,
+	"sheenamo@google.com" <sheenamo@google.com>, "linux-pci@vger.kernel.org"
+	<linux-pci@vger.kernel.org>, "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+	"linux-acpi@vger.kernel.org" <linux-acpi@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"skhawaja@google.com" <skhawaja@google.com>
+Subject: RE: [PATCH v3 0/2] PCI/ATS: Disable ATS when ACS TB is set upstream
+Thread-Topic: [PATCH v3 0/2] PCI/ATS: Disable ATS when ACS TB is set upstream
+Thread-Index: AQHdeIVfiM4uPUnaH0u8QyOVGVY6CbdGvhmAgABbuQCAAdb6AIALdaOggAKHX4CAAKWmcA==
+Date: Fri, 11 Dec 2026 07:42:03 +0000
+Message-ID: <CO1PR11MB48351BDA53C683E040C550628C532@CO1PR11MB4835.namprd11.prod.outlook.com>
+References: <20261120002311.394649-1-digonzal@google.com>
+ <aw2I5deMbjmUbs2G@google.com> <20261130200022.GX114472@nvidia.com>
+ <CALzav=fu3gb+rZvFR3vUxL2+OTS=U-AKMPytwUg9i9qh9WD5Hw@mail.gmail.com>
+ <CO1PR11MB483573877552E8BA44DAF9AE8C552@CO1PR11MB4835.namprd11.prod.outlook.com>
+ <DNHDPF0LE3U4.LPD4QTS68T0T@google.com>
+In-Reply-To: <DNHDPF0LE3U4.LPD4QTS68T0T@google.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CO1PR11MB4835:EE_|IA1PR11MB8197:EE_
+x-ms-office365-filtering-correlation-id: 6a8510fe-684d-46b5-ea71-08df575a3f4b
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|22082099003|18002099003|261026121527099003|38070700021|261028144727099003|261022105027099003|261021121427099003|261009223027099003|261102123227099003|261021135927099003|10067099003|261026140227099003|5023799004|11063799006|56012099006|4143699003|6133799003|3023799007;
+x-microsoft-antispam-message-info: cYZkIhn4JIm7N3c6XpEcjufyBUpBw0astbQ3Kly/E7QdHFNRUUpMKu2AQsYeM9riBX6Tj1qXN3gNYAY2zmNP9i4Z69Ac80+HWnqm4hHomgpG3LSLx/CK0AceIzXZW/VVSQ8OnzfhG5Z19mSYTn87YDgcVqHe18CMHBpTHdM603T4nm2yyHdbHxgJYgdTOzyD40AhYlF5tW6zKYmF+6flQ4ZSdFFsBsvArUTF6cYKjfNdP0GDiwVKsK0oKjFowov7ShtLAsPC+nNhKfhq1DUobWLIHcCKzjkCMuZDu2HN39g2gqXQeSwP5EH2aEsnpZL43IVIJmi7rpoulIsbzAJtA4qQZENHT0/mQagZvLdRL/AnLUQvEYFxNpJ3ethWFsvc647EGchkWmIIX7yUZaRNkupnWgjng1TV102Of0I4j4PEqR4tY4qa4s7z6A+ttdB92/uDONtFOnb3s9An8+ATpZ1TkLSponNlo50wETBmEx0RcLpTY0SEvnZkYxlkCUcWN2F8oqUJN6lkDU8UWrzWfrqPegaL9gEWsEaWCUI3D5LdHBMzHSuliUh0YyGJpnv57iIyOdjsnpEkyPTwfiPyQHY26GmPcHWT5iairWGQubaawABkARqvx6UhcyDme0UQC1GDiUEpoRKyEawM/GAQ/9rO3HRSIiGf9+9+Ze3VWJ4=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4835.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(22082099003)(18002099003)(261026121527099003)(38070700021)(261028144727099003)(261022105027099003)(261021121427099003)(261009223027099003)(261102123227099003)(261021135927099003)(10067099003)(261026140227099003)(5023799004)(11063799006)(56012099006)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?NTNHeXgydVRGTlNFZHUwTGxDTmVkbGZJUDQvY3VyM1hmYjh3MXIvR2ZkaGs0?=
+ =?utf-8?B?MFduaDBlL2tKY2pCVWZwV1Zva3kwK2xUNk1NMEFpNTNqSmg3WVROUjlBRURj?=
+ =?utf-8?B?eTc5Q2NmYytKVVYzeGg0LzdRalN4Y3VUZ2JjdEJqUU0zZDVoejluSTcyVFVo?=
+ =?utf-8?B?UHAzUUdQWGhLZzBjNVFxUHU0OVdQNUJ0b1pZWmswVkxUZTlualN2M2Y3NUpt?=
+ =?utf-8?B?eTlZMnpYR1dVZExBekNKT0F0eTRDbnVkekJiOGRxRzNYSkZSWkYwOW5QY2Fx?=
+ =?utf-8?B?bnE4U3JKNW5xRC9aeG1SYUp3WXVuVDNMMTAvcE5IN1RDb1M5cFMyeXNvcHhy?=
+ =?utf-8?B?RnJva1ZCS0lWVlU0anFJcWdtOGNpNmczdS9xVUNOK2k1blVYcVBuWWZpa0l2?=
+ =?utf-8?B?UDZQcXpKYlRtWHNWRzNYV1RWeXhaem1iWG5zWjFMN1dZSmU3VjJrSm8yN3pj?=
+ =?utf-8?B?ZTFLb2VGWFQzMFo4aGpScFBNWXpuc1U1MUFMWVp3Y08zSWpSeWZzZUtXOTZz?=
+ =?utf-8?B?WXE2WGpzTlBqc0FlYkJlZzJQOWNFeWMrS0dicVZwdDhHRW14UGFuWXlWakZk?=
+ =?utf-8?B?RXNHZWZJdGRrSzFpcnFsK2pkekpCb3R0cHYrWmdyVjRkQWpyQjNQVnYyMER4?=
+ =?utf-8?B?WFFnUXJMYld5NmtNb1dibThoYnN0aFA2dEhKNGpaby9KUmdqRjZCMEx0aS9Y?=
+ =?utf-8?B?S1VBenVKTTVLWWJ6M2ozdnNTQzM5cjQ4SkgzQ0dCdnZXWGVTcDMvcVRSM3VK?=
+ =?utf-8?B?MlUyVkE2dDlJaUFyRC81eEYxbXNzYk5XdTNyNEdId1BFRDZhUW5IY04xN0hL?=
+ =?utf-8?B?c1I5TU1nYzVSWkN5KzI4ZU1ySEkrTzZCSGU3dHZNU1RiYVZNNzhLN0RlTmZu?=
+ =?utf-8?B?Szk4Q2ZZdkdzaXZiVUVwRGVaRmFYZ3MyL25DN2orbnc1MkV6NDZncXQ2S1ZB?=
+ =?utf-8?B?ZzNnMWF0amcvMHNWRXRRMEVKeFRDSjBLMEY3K2lSNXdsb3FhZlNLWWd4NlpI?=
+ =?utf-8?B?VGhSNjdrQXNsQXZWNjkydjMwNzZWbDFYY0dWYTRYVXZBL1RncThoU0VvS0w4?=
+ =?utf-8?B?am81QUFzTjYwWG0vanVJdC9PZ0xSdVMrNnU4KzFscDA4MnJLOG5FVFhTVUtm?=
+ =?utf-8?B?MXoxTVFYZ2FXbVVGVE9ZTG9jRmtPQTdrMUtDeW5PUU9SNXpKVytWV3QrbzBo?=
+ =?utf-8?B?dXhmcHNUUjFFN3U0d3E3VTZBSU5BblRRWnhLWHVCaFRQdzlXQk9qWTV4emcz?=
+ =?utf-8?B?c09MVmIrT1VIN1ZHRGlpKzN2Q1gwaGEyUWV3TWVkNlV4aWl6SWNYTzN6M1BU?=
+ =?utf-8?B?cHdkWEJYQklJUXhDN0o0a0JEdHhtTVBtUmhvWS81Z0Zodk5FelZXWm1CZ20x?=
+ =?utf-8?B?eFZNLzc5VTd6YVUwbHcyblVVeGRSTXdpV1dnbVpkeFM3UFpUWDBRNHhMcGpl?=
+ =?utf-8?B?a3ZYaFBPbjJQM3VPaGtZd09zTTNNRzhhS0t0N0I4elhCRHAzYzd4NkQzL0JK?=
+ =?utf-8?B?STRpa3JRSEZqNFdWNU5XMnpQbG1wOWJuQUw3NnhsQlF3N3EwNkx3N3c3RnFB?=
+ =?utf-8?B?bjRYWGQ3TExtSFgwaDYzVXVXS3BENFM0bktjdjJDYzhreVJpbjhhemxGRHBx?=
+ =?utf-8?B?M0xxQVpOalFvYjE4L0tzaGR4RFZZcXlkSzNyRFBlWENuTURNTjBNRTU3YWJn?=
+ =?utf-8?B?R0o3UFdYekcvMXJvWEFDYXRMZzVMMDhKQXRzOTdRd2RrQW9XbDRXSWhZMVdM?=
+ =?utf-8?B?ZXJ6RGtzL21aNEFWSDJhZzF3Y0pINFVVcWNiQ0sremtXVEZRUUJYU3hiMUpU?=
+ =?utf-8?B?WVVnb1Q2SFZYMXE3aUNGL1RIQm5nbWJJeGhWbjlNdHBmaGU4eHhtSGpoakJM?=
+ =?utf-8?B?eVZ4UmRHMUE5T3NVSGRIMk50V2dsR1hUeUhXR2h0aUNqVFRFeWp6T0ZwdnhT?=
+ =?utf-8?B?R0FsWFZ3YUE4THpMTSs4SHp4VWdKSWZKeW8zdkZJRzlQY1pkVzB5VjZ6NHBr?=
+ =?utf-8?B?aTU2VS9IcU1ES0NVR3VmbFVNTGhtOE5tWTRMbUl6aUNmUllHMUk2dWR0SHdq?=
+ =?utf-8?B?UEFWYWVTa0Z6VmZ0Y0VJSm4vbUFpenpSYUFrcFpoU21SSDdzaVYrUG1OSUNP?=
+ =?utf-8?B?QmdSeGF0UFF4eXRLVW9XaS96UmxwbmpoZGdSZ1IzUFFyNjJQMjZxVGl2WmxB?=
+ =?utf-8?B?UlZwOWdzZnRpUGI3S2F0U1NPQ016VGlaWnF3QmZQUEI1SldsakJ0bWdFbEoz?=
+ =?utf-8?B?WXZrNFpEaXh6d05FQUFjdllwc2d2U3VLVFlYeXM1WTIvaWxMTmJjc0dpZGM3?=
+ =?utf-8?B?UktaVU5xcHAxS0Fra256bFNWUGw3ZjJLcWpDMjJoNGcwNFN0VzJVUT09?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,267 +197,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Exchange-RoutingPolicyChecked: izcvPBXIE3cTySylf4Dx5al4VUC9W6QQA6yRrhDuXJjSDPybgyMN1FoQ9cqemmm2RkX3a02eu3iVsmZ6H2v4xqrvDBtE8Q3FPKHcSkuppMAAQ4bFovVIFONyD6kMUV2HdhsfhbjwtT6NPxi6kIzcGdMtxMDuviHrbfTt+WdhvKTKaWyvavBpKNRg8qPppsCk/uqmU7zVqCtMAnHAlrVVlpj0fPQOydi6ALyhqzofwj02fWIevRDwQHnzt+WKYjRyBez+BrPfqtBiMT//01t3DMg1pGHqlPsTfGoViZ8QREA40Rvjtkgxsj6dmNhuvGjk1BMMDNjjAGoLUsQ0IUjXrg==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4835.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6a8510fe-684d-46b5-ea71-08df575a3f4b
+X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 07:42:03.0282
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 5naRRNewtoIe8I2kZ+Kc0ug/prbKI5/ZmQafKlE5ri4yPcthhLmCmYzRwTkrD5AYtqlV/uhlhnXqqsb2eL3dXA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB8197
+X-OriginatorOrg: intel.com
 
-Add a selftest for the new net.ipv4.conf.*.arp_link_answer_broadcast
-sysctl.  A device under test with a link-local address (scope link) and
-a global address is connected to a peer through a veth pair.  The peer
-resolves each address and the destination MAC of the ARP reply is
-captured with tcpdump.
-
-The test checks that:
- - with the sysctl off (default), the reply is unicast;
- - with the sysctl on the interface, the reply for the scope link
-   address is broadcast;
- - with the sysctl on the interface, the reply for the global address is
-   still unicast;
- - with the sysctl set on "all", the reply for the scope link address is
-   broadcast;
- - the peer takes the broadcast reply to its own request as a
-   confirmation of reachability: its neighbour entry for the DUT is
-   REACHABLE after the ping.
-
-The test is skipped if the sysctl is not available.
-
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Michele Dionisio <michele.dionisio@gmail.com>
----
- tools/testing/selftests/net/Makefile          |   1 +
- .../net/arp_link_answer_broadcast.sh          | 216 ++++++++++++++++++
- 2 files changed, 217 insertions(+)
- create mode 100755 tools/testing/selftests/net/arp_link_answer_broadcast.sh
-
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index 875ce04438149..c253eed9f462c 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -9,6 +9,7 @@ CFLAGS += -I../
- TEST_PROGS := \
- 	altnames.sh \
- 	amt.sh \
-+	arp_link_answer_broadcast.sh \
- 	arp_ndisc_evict_nocarrier.sh \
- 	arp_ndisc_untracked_subnets.sh \
- 	bareudp.sh \
-diff --git a/tools/testing/selftests/net/arp_link_answer_broadcast.sh b/tools/testing/selftests/net/arp_link_answer_broadcast.sh
-new file mode 100755
-index 0000000000000..620d01e062bd8
---- /dev/null
-+++ b/tools/testing/selftests/net/arp_link_answer_broadcast.sh
-@@ -0,0 +1,216 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Test sysctl net.ipv4.conf.*.arp_link_answer_broadcast.
-+#
-+# Two namespaces are connected by a veth pair. The device under test (DUT)
-+# has a link-local address (169.254.0.0/16, scope link) and a global address
-+# on the veth. The peer sends ARP requests for each of them (triggered by a
-+# ping) and the destination MAC of the ARP reply is captured on the peer:
-+#
-+#   arp_link_answer_broadcast=0: replies are unicast to the requester
-+#   arp_link_answer_broadcast=1: the reply for the scope link address is
-+#                                sent to the broadcast address (RFC 3927
-+#                                section 2.5), the reply for the global
-+#                                address is still unicast
-+#
-+# The peer must also take a broadcast reply to its own request as a
-+# confirmation of reachability: its neighbour entry for the DUT must be
-+# REACHABLE after the ping, not STALE/DELAY.
-+
-+source lib.sh
-+
-+ALL_TESTS="
-+	test_default_unicast
-+	test_enabled_link_broadcast
-+	test_enabled_global_unicast
-+	test_enabled_via_all
-+	test_bcast_reply_confirms_reachability
-+"
-+
-+DUT_IF=veth-dut
-+PEER_IF=veth-peer
-+DUT_LL_ADDR=169.254.1.1
-+PEER_LL_ADDR=169.254.1.2
-+DUT_GL_ADDR=10.0.10.1
-+PEER_GL_ADDR=10.0.10.2
-+BCAST_MAC=ff:ff:ff:ff:ff:ff
-+
-+TCPDUMP_OUT=
-+TCPDUMP_ERR=
-+
-+cleanup()
-+{
-+	cleanup_all_ns
-+	rm -f "$TCPDUMP_OUT" "$TCPDUMP_ERR"
-+}
-+
-+setup()
-+{
-+	setup_ns DUT_NS PEER_NS
-+
-+	ip -n "$DUT_NS" link add name "$DUT_IF" type veth \
-+		peer name "$PEER_IF" netns "$PEER_NS"
-+
-+	ip -n "$DUT_NS" addr add "$DUT_LL_ADDR"/16 dev "$DUT_IF" scope link
-+	ip -n "$DUT_NS" addr add "$DUT_GL_ADDR"/24 dev "$DUT_IF"
-+	ip -n "$PEER_NS" addr add "$PEER_LL_ADDR"/16 dev "$PEER_IF" scope link
-+	ip -n "$PEER_NS" addr add "$PEER_GL_ADDR"/24 dev "$PEER_IF"
-+
-+	ip -n "$DUT_NS" link set dev "$DUT_IF" up
-+	ip -n "$PEER_NS" link set dev "$PEER_IF" up
-+
-+	TCPDUMP_OUT=$(mktemp)
-+	TCPDUMP_ERR=$(mktemp)
-+}
-+
-+dut_sysctl()
-+{
-+	ip netns exec "$DUT_NS" \
-+		sysctl -qw "net.ipv4.conf.$1.arp_link_answer_broadcast=$2"
-+	check_err $? "failed to set arp_link_answer_broadcast=$2 on $1"
-+}
-+
-+# Make the peer resolve $1 and print the destination MAC of the first $2
-+# ARP replies it received from the DUT, one per line.
-+arp_reply_dst_macs()
-+{
-+	local addr=$1
-+	local count=$2
-+	local pid
-+
-+	ip -n "$PEER_NS" neigh flush dev "$PEER_IF"
-+	ip -n "$DUT_NS" neigh flush dev "$DUT_IF"
-+
-+	: > "$TCPDUMP_OUT"
-+	: > "$TCPDUMP_ERR"
-+	ip netns exec "$PEER_NS" tcpdump -nelt -c "$count" -i "$PEER_IF" \
-+		"arp and arp[7] == 2 and src host $addr" \
-+		> "$TCPDUMP_OUT" 2> "$TCPDUMP_ERR" &
-+	pid=$!
-+
-+	if ! busywait "$BUSYWAIT_TIMEOUT" grep -q listening "$TCPDUMP_ERR"; then
-+		kill "$pid" 2>/dev/null
-+		return 1
-+	fi
-+
-+	ip netns exec "$PEER_NS" ping -c 1 -W 1 "$addr" &> /dev/null
-+
-+	if ! busywait "$BUSYWAIT_TIMEOUT" \
-+		bash -c "! kill -0 $pid 2>/dev/null"; then
-+		kill "$pid" 2>/dev/null
-+		return 1
-+	fi
-+	wait "$pid" 2>/dev/null
-+
-+	# with -t: "<src mac> > <dst mac>, ethertype ARP ..."
-+	awk '{ sub(",", "", $3); print $3 }' "$TCPDUMP_OUT"
-+}
-+
-+check_reply_dst()
-+{
-+	local addr=$1
-+	local expect=$2
-+	local peer_mac dst
-+
-+	peer_mac=$(ip -n "$PEER_NS" link show dev "$PEER_IF" | \
-+		   awk '/link\/ether/ { print $2 }')
-+
-+	dst=$(arp_reply_dst_macs "$addr" 1)
-+	check_err $? "no ARP reply captured for $addr"
-+
-+	case "$expect" in
-+	broadcast)
-+		[[ "$dst" == "$BCAST_MAC" ]]
-+		check_err $? "ARP reply for $addr sent to $dst, expected broadcast"
-+		;;
-+	unicast)
-+		[[ "$dst" == "$peer_mac" ]]
-+		check_err $? "ARP reply for $addr sent to $dst, expected $peer_mac"
-+		;;
-+	esac
-+}
-+
-+test_default_unicast()
-+{
-+	RET=0
-+
-+	dut_sysctl "$DUT_IF" 0
-+	dut_sysctl all 0
-+
-+	check_reply_dst "$DUT_LL_ADDR" unicast
-+
-+	log_test "arp_link_answer_broadcast=0: link-local reply is unicast"
-+}
-+
-+test_enabled_link_broadcast()
-+{
-+	RET=0
-+
-+	dut_sysctl "$DUT_IF" 1
-+	dut_sysctl all 0
-+
-+	check_reply_dst "$DUT_LL_ADDR" broadcast
-+
-+	log_test "arp_link_answer_broadcast=1: link-local reply is broadcast"
-+}
-+
-+test_enabled_global_unicast()
-+{
-+	RET=0
-+
-+	dut_sysctl "$DUT_IF" 1
-+	dut_sysctl all 0
-+
-+	check_reply_dst "$DUT_GL_ADDR" unicast
-+
-+	log_test "arp_link_answer_broadcast=1: global address reply is unicast"
-+}
-+
-+test_enabled_via_all()
-+{
-+	RET=0
-+
-+	dut_sysctl "$DUT_IF" 0
-+	dut_sysctl all 1
-+
-+	check_reply_dst "$DUT_LL_ADDR" broadcast
-+
-+	log_test "arp_link_answer_broadcast=1 on all: link-local reply is broadcast"
-+}
-+
-+test_bcast_reply_confirms_reachability()
-+{
-+	local state
-+
-+	RET=0
-+
-+	dut_sysctl "$DUT_IF" 1
-+	dut_sysctl all 0
-+
-+	check_reply_dst "$DUT_LL_ADDR" broadcast
-+
-+	# without confirmation the entry would be STALE, or DELAY once the
-+	# ping has used it
-+	state=$(ip -n "$PEER_NS" neigh show "$DUT_LL_ADDR" dev "$PEER_IF" | \
-+		awk '{ print $NF }')
-+	[[ "$state" == REACHABLE ]]
-+	check_err $? "neighbour $DUT_LL_ADDR is $state on the peer, expected REACHABLE"
-+
-+	log_test "broadcast reply to our request confirms reachability"
-+}
-+
-+require_command tcpdump
-+
-+if [[ ! -e /proc/sys/net/ipv4/conf/all/arp_link_answer_broadcast ]]; then
-+	echo "SKIP: net.ipv4.conf.all.arp_link_answer_broadcast not available"
-+	exit "$ksft_skip"
-+fi
-+
-+trap cleanup EXIT
-+
-+setup
-+
-+tests_run
-+
-+exit "$EXIT_STATUS"
+PiBGcm9tOiBEYXZpZCBNYXRsYWNrIDxkbWF0bGFja0Bnb29nbGUuY29tPg0KPiBTZW50OiBGcmlk
+YXksIERlY2VtYmVyIDExLCAyMDI2IDU6NDMgQU0NCj4gDQo+IE9uIFR1ZSBEZWMgOCwgMjAyNiBh
+dCAxMTowNyBQTSBQU1QsIEtldmluIFRpYW4gd3JvdGU6DQo+ID4+IEZyb206IERhdmlkIE1hdGxh
+Y2sgPGRtYXRsYWNrQGdvb2dsZS5jb20+DQo+ID4+IFNlbnQ6IFdlZG5lc2RheSwgRGVjZW1iZXIg
+MiwgMjAyNiA4OjA2IEFNDQo+ID4+DQo+ID4+IE9uIE1vbiwgTm92IDMwLCAyMDI2IGF0IDEyOjAw
+4oCvUE0gSmFzb24gR3VudGhvcnBlIDxqZ2dAbnZpZGlhLmNvbT4NCj4gPj4gd3JvdGU6DQo+ID4+
+ID4NCj4gPj4gPiBPbiBNb24sIE5vdiAzMCwgMjAyNiBhdCAwMjozMjowNVBNICswMDAwLCBQcmFu
+amFsIFNocml2YXN0YXZhIHdyb3RlOg0KPiA+PiA+ID4gT24gRnJpLCBOb3YgMjAsIDIwMjYgYXQg
+MTI6MjM6MDlBTSArMDAwMCwgRGFubnkgR29uemFsZXogd3JvdGU6DQo+ID4+ID4gPg0KPiA+PiA+
+ID4gSGkgRGFubnksDQo+ID4+ID4gPg0KPiA+PiA+ID4gPiBUaGlzIHNlcmllcyBkaXNhYmxlcyBB
+VFMgb24gZW5kcG9pbnRzIHdoZW4gYW4gdXBzdHJlYW0gYnJpZGdlIGhhcw0KPiBBQ1MNCj4gPj4g
+PiA+ID4gVHJhbnNsYXRpb24gQmxvY2tpbmcgKFBDSV9BQ1NfVEIpIGVuYWJsZWQsIHByZXZlbnRp
+bmcgQUNTDQo+IFZpb2xhdGlvbnMNCj4gPj4gb24NCj4gPj4gPiA+ID4gdHJhbnNsYXRlZCBETUEg
+cmVxdWVzdHMuDQo+ID4+ID4gPiA+DQo+ID4+ID4gPg0KPiA+PiA+ID4gK0RhdmlkLCBTYW1pDQo+
+ID4+ID4gPg0KPiA+PiA+ID4gSSdkIGxpa2UgdG8gZGlzY3VzcyBhIHRhbmdlbnRpYWwgcHJvYmxl
+bSBoZXJlLg0KPiA+PiA+ID4NCj4gPj4gPiA+IEFGQUlVLCB0b2RheSBub3RoaW5nIGNoZWNrcyB0
+aGUgdXBzdHJlYW0gcG9ydHMnIFRCIGJlZm9yZSBlbmFibGluZw0KPiBBVFMsDQo+ID4+ID4gPiBz
+byBvbmNlIFRCIGlzIHNldCwgZXZlcnkgVHJhbnNsYXRpb24gUmVxdWVzdCBhbmQgVHJhbnNsYXRl
+ZCBUTFAgZnJvbQ0KPiB0aGUNCj4gPj4gPiA+IGVuZHBvaW50IGlzIGJsb2NrZWQgYXMgYW4gQUNT
+IFZpb2xhdGlvbi4gVEIgY2FuIGxlZ2l0aW1hdGVseSBiZSBzZXQgYnkNCj4gPj4gPiA+IGZpcm13
+YXJlIG9yIGJ5ICJwY2k9Y29uZmlnX2Fjcz0iIGluIHRoZSBjdXJyZW50IGtlcm5lbCwgaGVuY2Ug
+QVRTDQo+ID4+ID4gPiBlbmFibGVtZW50IGhhcyB0byByZXNwZWN0IGl0IHJlZ2FyZGxlc3MsIGFu
+ZCBJIGFncmVlIHdpdGggY2hlY2tpbmcgaXQuDQo+ID4+ID4gPg0KPiA+PiA+ID4gSG93ZXZlciwg
+YSBjYXNlIHdoZXJlIHdlIGtleGVjIChub3QgTGl2ZSBVcGRhdGUpIGludG8gYSBuZXcga2VybmVs
+DQo+ID4+IGxvb2tzDQo+ID4+ID4gPiBsaWtlIGEgc2VwYXJhdGUgcHJvYmxlbSB0aG91Z2g6IHRo
+ZSBwcmV2aW91cyBrZXJuZWwgc2V0IFRCIChlLmcuIGl0DQo+ID4+ID4gPiBib290ZWQgd2l0aCBw
+Y2k9bm9hdHMsIHdoaWNoIG1ha2VzIHBjaV9zdGRfZW5hYmxlX2FjcygpIHNldCBpdCksDQo+ID4+
+ID4gPiBhbmQgc2luY2UgcGNpX2VuYWJsZV9hY3MoKSBrZWVwcyBleGlzdGluZyBiaXRzLCB0aGUg
+bmV4dCBrZXJuZWwgaW5oZXJpdHMNCj4gPj4gPiA+IGl0IGFuZCBjYW4ndCB0ZWxsIGl0IGFwYXJ0
+IGZyb20gYSBmaXJtd2FyZSBzZXR0aW5nLiBJIGRvbid0IHRoaW5rIGENCj4gPj4gPiA+IHBsYWlu
+IChub24gTGl2ZSBVcGRhdGUpIGtleGVjIHNob3VsZCBoYW5kIGl0cyBBQ1MgcG9saWN5IHRvIHRo
+ZSBuZXh0DQo+ID4+ID4gPiBrZXJuZWwuDQo+ID4+ID4gPg0KPiA+PiA+ID4gSSdtIHdvbmRlcmlu
+ZyBpdCB0aGUgb3V0Z29pbmcga2VybmVsIHNob3VsZCByZXN0b3JlIHRoZSBBQ1MgY29udHJvbCBp
+dA0KPiA+PiA+ID4gZm91bmQgYXQgYm9vdCB3aGVuIHNodXR0aW5nIGRvd24gZm9yIGtleGVjPyBU
+aGF0IG1pZ2h0IG5lZWQNCj4gPj4gPiA+IHBjaV9lbmFibGVfYWNzKCkgdG8gcmVtZW1iZXIgdGhl
+IHZhbHVlIGl0IGZvdW5kLCBidXQgdGhlbiB0aGUgbmV4dA0KPiA+PiA+ID4ga2VybmVsIHdvdWxk
+IHN0YXJ0IGZyb20gdGhlIGZpcm13YXJlJ3Mgc2V0dGluZ3MsIGFzIG9uIGEgY29sZCBib290Lg0K
+PiA+PiA+DQo+ID4+ID4gSSB0aGluayBrZXhlYyB3aXRob3V0IGxpdmUgdXBkYXRlIGlzIGZpbmUg
+dG8gY29uc2lkZXIgdGhlIHByZWRlY2Vzc29yDQo+ID4+ID4ga2VybmVsICJmaXJ3bWFyZSIgYW5k
+IGluaGVyZW50IHRoZSBBQ1Mgc2V0dGluZ3MuLiBUaGlzIHNlZW1zIHNvIG5pY2hlDQo+ID4+ID4g
+SSB3b3VsZG4ndCBpbnZlc3QgYW55IGNvZGUgaW4gdHJ5aW5nIHRvIGRvIGFueXRoaW5nIGFib3V0
+IGl0IGF0IGxlYXN0Lg0KPiA+Pg0KPiA+PiBJIGFncmVlIHdpdGggSmFzb24uIEkgdGhpbmsgaXQn
+cyBvayBpbmhlcml0IHNldHRpbmdzIGFjcm9zcyBhIGtleGVjDQo+ID4+IHdoZW4gdGhlcmUgaXNu
+J3QgYSBzcGVjaWZpYyBvdmVycmlkZSBsaWtlIHBjaT1ub2F0cy4NCj4gPg0KPiA+IGN1cmlvdXMg
+LSBob3cgaXMgQUNTIGNvbmZpZ3VyZWQgd2l0aCBsaXZlIHVwZGF0ZT8NCj4gDQo+IEhpIEtldmlu
+LA0KPiANCj4gRGV2aWNlcyB0aGF0IGFyZSBwcmVzZXJ2ZWQgYWNyb3NzIGEgTGl2ZSBVcGRhdGUg
+YWRvcHQgdGhlIEFDUyBjb250cm9scw0KPiB0aGF0IHRoZSBwcmV2aW91cyBrZXJuZWwgcHJvZ3Jh
+bW1lZCwgaW5zdGVhZCBvZiB0aGUgbmV3IGtlcm5lbA0KPiBjb25maWd1cmluZyBBQ1MgZnJvbSBz
+Y3JhdGNoLiBUaGlzIGFwcGxpZXMgdG8gcHJlc2VydmVkIGVuZHBvaW50cyBhbmQgdG8NCj4gZXZl
+cnkgYnJpZGdlIGJldHdlZW4gdGhlbSBhbmQgdGhlIHJvb3QgcG9ydC4NCg0KdGhpcyBpcyBjbGVh
+ciwgdGhhbmtzIQ0KDQplYXJsaWVyIGRpc2N1c3Npb24gc2VlbXMgdG8gYWdyZWUgdGhhdCBrZXhl
+YyB3aXRob3V0IGxpdmUgdXBkYXRlIGlzIG9rDQp0byBpbmhlcml0IGFjcyBzZXR0aW5nIGZyb20g
+b2xkIGtlcm5lbCwgd2hpY2ggbWFrZXMgbWUgd29uZGVyIGhvdyBpdA0KaXMgZGlmZmVyZW50IGZy
+b20gdGhlIHBvbGljeSBmb3Iga2V4ZWMgd2l0aCBsaXZlIHVwZGF0ZS4NCg0Kbm93IHdpdGggeW91
+ciBleHBsYW5hdGlvbiBpdCdzIGNsZWFyIHRoYXQgd2UgZGlkIHRyeSB0byBpbmhlcml0IGFsbCBB
+Q1MNCnNldHRpbmdzIGZyb20gdGhlIG9sZCBrZXJuZWwgaW4gbGl2ZSB1cGRhdGUuIEluc3RlYWQg
+Zm9yIGtleGVjIHdpdGhvdXQNCmxpdmUgdXBkYXRlIHRoZSBuZXcga2VybmVsIHJlLWluaXRpYWxp
+emVzIEFDUyB1c2luZyBwY2lfZW5hYmxlX2FjcygpLg0KSnVzdCBmb3IgdGhpcyBzcGVjaWZpYyBU
+QiBiaXQgaXQncyBpbmhlcml0ZWQgYXMgcGNpX2VuYWJsZV9hY3MoKSBkb2Vzbid0DQp0b3VjaCBp
+dCBidXQgd2UgdGhpbmsgaXQncyBvay4gQ2lyY2xlIGNsb3NlZC4gOikNCg0KPiANCj4gU3BlY2lm
+aWNhbGx5OiBwY2lfZW5hYmxlX2FjcygpIHJldHVybnMgZWFybHkgZm9yIHByZXNlcnZlZCBkZXZp
+Y2VzLCBzbw0KPiB0aGUgbmV3IGtlcm5lbCBkb2VzIG5vdCBhcHBseSBpdHMgZGVmYXVsdCBBQ1Mg
+cG9saWN5LCBkZXZpY2Utc3BlY2lmaWMNCj4gQUNTIHF1aXJrcywgb3IgY29tbWFuZCBsaW5lIG92
+ZXJyaWRlcy4gQSBkZXZpY2Uga2VlcHMgaXRzIGFkb3B0ZWQgQUNTDQo+IGNvbnRyb2xzIGZvciB0
+aGUgbGlmZXRpbWUgb2YgaXRzIHN0cnVjdCBwY2lfZGV2LCBpLmUuIGV2ZW4gYWZ0ZXIgaXQNCj4g
+ZmluaXNoZXMgcGFydGljaXBhdGluZyBpbiB0aGUgTGl2ZSBVcGRhdGUuDQo+IA0KPiBUbyBtYWtl
+IHRoYXQgaG9sZCBhY3Jvc3MgZGV2aWNlIHJlc2V0cywgdGhlIHNlcmllcyBhbHNvIHNhdmVzIHRo
+ZSBBQ1MNCj4gQ29udHJvbCByZWdpc3RlciBpbiBwY2lfc2F2ZV9zdGF0ZSgpIGFuZCB3cml0ZXMg
+aXQgYmFjayBpbg0KPiBwY2lfcmVzdG9yZV9zdGF0ZSgpLCByYXRoZXIgdGhhbiByZWNvbXB1dGlu
+ZyBBQ1Mgd2l0aCBwY2lfZW5hYmxlX2FjcygpDQo+IGFmdGVyIGEgcmVzZXQuIFRoYXQgY2hhbmdl
+IGFwcGxpZXMgdG8gYWxsIGRldmljZXMsIG5vdCBqdXN0IHByZXNlcnZlZA0KPiBvbmVzLg0KPiAN
+Cj4gRGV2aWNlcyB0aGF0IHJlbHkgb24gZGV2aWNlLXNwZWNpZmljIHF1aXJrcyB0byBlbmFibGUg
+QUNTIGNhbm5vdCBiZQ0KPiBwcmVzZXJ2ZWQgYWNyb3NzIExpdmUgVXBkYXRlLg0KPiANCj4gRGV2
+aWNlcyB0aGF0IGFyZSBub3QgcHJlc2VydmVkIGFyZSBoYW5kbGVkIHRoZSBzYW1lIGFzIG9uIGEg
+cmVndWxhcg0KPiBrZXhlYy4NCj4gDQo+IFRoZSBzZXJpZXMgaXMgaGVyZToNCj4gDQo+ICAgaHR0
+cHM6Ly9sb3JlLmtlcm5lbC5vcmcvbGludXgtcGNpLzIwMjYxMTE4MjIzNzA0LjMyODYwODUtMS0N
+Cj4gZG1hdGxhY2tAZ29vZ2xlLmNvbS8NCj4gDQo+IFRoZSBwYXRjaGVzIHRoYXQgaW1wbGVtZW50
+IHRoaXMgYXJlICJQQ0k6IFNhdmUgYW5kIHJlc3RvcmUgdGhlIEFDUw0KPiBDb250cm9sIHJlZ2lz
+dGVyIGFuZCBFZ3Jlc3MgQ29udHJvbCBWZWN0b3IiIGFuZCAiUENJOiBsaXZldXBkYXRlOiBBZG9w
+dA0KPiBBQ1MgY29udHJvbHMgaW4gaW5jb21pbmcgcHJlc2VydmVkIGRldmljZXMiLg0KDQo=
