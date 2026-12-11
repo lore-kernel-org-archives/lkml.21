@@ -1,76 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797016122;
-	b=IW0SNpO3C3PslLfOuLqW1jZBxMUPf8hY9WjNo7B8AFeRgwGZcIARZeGwVE7o4dGaF7um
-	 WOu7Ce4/YMwtCMRWgRPNGaKQAvS8XVcn3HaKaS+cSHe5UUtN/b2RUT3RyIUrbE2tZkKVj
-	 +qrEU7LPPlqHvO+/42SUat0pIMBLsl1RgvgvrWOq2B23FU81x7j+Gy8xJ4XWgsEzN9GWD
-	 r4P4hbdXONbLpR6+4xhWLyDg1pJb5xZLTpBDwYFGgfGwv3iVJj37SPTZ07CwsUFj7VcRY
-	 itRPT67a1kqIOqgA1GWaBqAw4qIZUV28TIEo1SxSdtCZR42NRQfyyAEHmVtnPbEQU7w==
+	t=1797016170;
+	b=a0JG6dEnKFnVmFV9oXCol4t0x4KzxDhKes7ZBSIlMjZgdArjyQHqNFzzYL6v+vVNudeR
+	 CO5Atpy9B5FARkwIu+b9xqOT0aW69NeS8ncwBjR0gYpHivw0cEKZMukb6aXb4ocZ1Ewvh
+	 nGR7nrRv4c0ReFyHrwAmPUTYeF9PJ97uIahOI2R83Jr0WabRwHmAY2FbMs8XJv9WLynWB
+	 4wWC5eDbiQNdqTPo2vUsuxklhjpy51XYYZ8IhJprLd3XIaL5xjg+LYJjOIjVtq0crEszQ
+	 imVocs5q2Vy6DfWBLxjMPReEdSk73TCRNcEGKaI/HCOQDYfn9UEKDctgZmaYmdTrwqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797016122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797016170;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=gT+3GAHEWt3UI9VPmmYSqY5Y54wURIdgziYLKl8tqbk=;
-	b=5c+XYGqG7VffzQV9m0/iYvasShvekuvn472t5tglGO9dUuXjyIOCvdII0m+6l1Ayx2Aj
-	 PArUKXh6OpDZZV/rFv+m/+b1p7eb7yfL9Lb1WxpD0dEMZgYVGEkCt7ZNBu/5Oq87BhbBo
-	 orzxiUDIohq6H6liENGg23dzw2rxxspc20sUYlZpMiKVI7/XcfbklLIFWqdkaDmhoCVKN
-	 hf8Qmwj3uCn2VISR7JXnu8TwV/CFii+S58UxOJ9rcSCfeHkOa0byfswO+bYO53WPpsWUB
-	 taq+oRceRtOjELnAO2q/K0AyBgYAqJl51BlCpOQWzjhBR0QdGCnA2OBnsWViOu3aseA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=tIHkEeirtFPxVvj4jgw834vgHXNrd9qfBCqqhbXkpMc=;
+	b=zisma9WxuR/dMKfitCjF8z4uU4RjUb0TugYzdKJ6iGXHZ3BUF82u4BzdP72eI3gQFOAE
+	 ouwhXtsK5p/rMq5O8n4Lk1UGfJP227CEusBiX3CHmR/YGItxO+adH4mR47RHi8a1MNTQE
+	 NgmH2N4J8Z2FGuFBjwjWbX302LJXAPHLd1T9G3+kPt8BbVdLM5de2OYkw2AAbg9O2zHYe
+	 MYwo45VEG3y239XNcsfBIP1GDO0W21wcUz15xb4srFXSWAVgpB7lw62UYcDjL5jyvqdek
+	 pTRi6UIr7bsdpSYNnCISrfsBYc3kAFP/ut8X5tJgkEeMhJv2UVPv0ZOyFZ6DqsA0tbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=m3PLxuTl;
-	arc=none smtp.remote-ip=209.85.208.71
-Received: from mail-ed1-f71.google.com (mail-ed1-f71.google.com [209.85.208.71])
+	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VKMLnDvS;
+	arc=none smtp.remote-ip=209.85.221.69
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com [209.85.221.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 239BF606A33F
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:08:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 239BF606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17FA1606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:09:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17FA1606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=m3PLxuTl
-Received: by mail-ed1-f71.google.com with SMTP id 4fb4d7f45d1cf-6bd7b85773fso1341550a12.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:08:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VKMLnDvS
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4cb2e59c263so694537f8f.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:09:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797016120; x=1797620920; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=gT+3GAHEWt3UI9VPmmYSqY5Y54wURIdgziYLKl8tqbk=;
-        b=m3PLxuTlG0EaFZ3mDbmRECm8PeM8yC+4PSWeDzYImGR76rr0KVHQX4xz6m04yXoqno
-         YFWmm+Gs3L9iao3fR9OzSXG6C1hALGPGz59SpsTCbP4yaG2Tw1QZ9x6bZL37nesAqrvx
-         sEssLQ2pvjfXQY2CwYnj5eo85Pf0tzzCoBwXaHu3/FGq70uek/p301uTpiIR3vroxdlg
-         ngNNqGIctNlUsKAYr9xQw3zDAn/M8Uo+dtje3vLaNjUifRuK8pGNbO/cBcpDh4Ba9i+q
-         g6JV7jqMfCNwhfrYe7LnfunRYPRQFTyLDgHAPn4IceHkzIGMkfum/AE88kPSd2uA8d4Z
-         puqA==
+        d=google.com; s=20260707; t=1797016168; x=1797620968; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tIHkEeirtFPxVvj4jgw834vgHXNrd9qfBCqqhbXkpMc=;
+        b=VKMLnDvSV8Q7aQ3TBFvC7I79CDaxFWPR8uevzLHOMZmcBKm9+SfDzgF4fbK44AuHcb
+         Nfox06ySvQj75573yGiZBT++q8j3cQ2NcfVK9X+kOCcrX50veWDxwvrmlDMobiPWM7Wq
+         vNgv/Det58JYnM8b8F6p5eDOFebWUB9LBzI8jD7VwB5vcoMSlqHMd497xmwmieKmjS0a
+         25s7ikoc01ZwmZ3DfNnS2x5lHZqnas2KAPQUHX0yzquQsRvMBbJAzRC7j/GYaVaUs3GW
+         wG17DalzG98/mz9jUnCk6juxJ15fknzrkj3/lUqW1IXv+ovw1u/NKHTGLxGcWV+/zki4
+         vzSg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797016120; x=1797620920;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
+        d=1e100.net; s=20260707; t=1797016168; x=1797620968;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gT+3GAHEWt3UI9VPmmYSqY5Y54wURIdgziYLKl8tqbk=;
-        b=H4eGjk9WfvjP5K4ts00g9Se8b5m2U60uvdbOocQZ3bd0IdWx54KiFzfgj+8yGeR8sr
-         CRjzA4bWAVrFszK4j0S8a5JJc6x+hgb+0oPJwWew4wEUzi6oN5WO0hwsx6eHPmMLCUbN
-         x1Ha84ff8WsHgoIMSWleSV4/qlmPYJyod7KWy3Q6sEdN8e35C6DcuDTD5kE3LCJIYS6k
-         kPOxvTa3MsxjNCrCXwwKs2YT3df7LeTghW7Vtu8iVqBySvzs+dUpBOIEaOdjDwGxFiG+
-         Nv7/I1VcotzW0ddhW/eXdpQPJ1dJW3/sHBd/927Up3TCcFZku5VGogg89tw5GHs/XhE6
-         AAXg==
-X-Forwarded-Encrypted: i=1; AL+hErHxUbVjS/wEygSFOyIbHHcglnBJfJT76TCJX68e+0hT43yLjtwfjElYxwjEoOXnA5xpENfo3hLOh0SZvVg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEmxodnjEcBMTFSGSFwOEMkipj8zL2JXtU3OtJyLM0OAFK+b9xf
-	Jy066q86BTuErnT8cCjx9QeGH5kACsNPUrJQp+NA5DUkt8aoYQU0SZiQgbTwtVHJ7Zm+gDOkE/D
-	Y9g==
-X-Received: from edyc21.prod.google.com ([2002:aa7:df15:0:b0:6b7:b7c1:d2db])
- (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6402:548b:b0:6ac:bd53:d29a
- with SMTP id 4fb4d7f45d1cf-6c169a09613mr2311278a12.3.1797016120453; Fri, 11
- Dec 2026 11:08:40 -0800 (PST)
-Date: Fri, 11 Dec 2026 20:08:22 +0100
-In-Reply-To: <20261211-kasan-optim-vrealloc-v1-0-68e5ef371b1c@google.com>
+        bh=tIHkEeirtFPxVvj4jgw834vgHXNrd9qfBCqqhbXkpMc=;
+        b=sw4Z+WnXPMdVjIHCVrBgaiuy9Ng/e7mzBd/JakilhM8SvmJm9A/IGAQQxdxod+rpkP
+         0rP/SgtWMZ+RjCjbZn4hmdHGvOaO4PijD/+maeNmILiXadKn57D1ez69Ejiik1rJPqKL
+         fCpkJvO3m0Fr0dI7wZ+mJdOeAWIxT2IureeSDraamJqYQEaa0PI5j9SqTU/VFrGv6tKz
+         YVMusSF3YhlM/vWEteT0rksLxGz2wG3AgjshTLdDUc8jLS9gPtPHKRLzVrWkaWbGbYsG
+         QOOeXO2zEyTvRXw+jUKtIqjVBgXT2b27HdED7XEEojiTRcN0Ijxi/JtmInSAG0wuLOmy
+         qXqQ==
+X-Forwarded-Encrypted: i=1; AL+hErF7frP44Y04UwNi+JopEoXv2eQdvZyRI3k2UBg4NzTEri4Ipdlkytae9iRa/xExjfonqd2HUafLNiX9Rmk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+H1CwgepHXWj7cEBFVRidXMZY0qPIdQsP4Zvz2VDTetv+ly+9D
+	oVlLVWezEkqbpRR5x9dZqaOYUZfn6F9Qs41TMitd+xhULWqsCHYpqbeOWA15ZpSkjQOmY/KZxSe
+	UPLM3DWLhEF7eGg==
+X-Received: from wrpy12.prod.google.com ([2002:adf:f6cc:0:b0:48e:8481:c6ad])
+ (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:600c:870e:b0:4bb:e7b4:31e8 with SMTP id 5b1f17b1804b1-4bc277eef4amr80956715e9.0.1797016167853;
+ Fri, 11 Dec 2026 11:09:27 -0800 (PST)
+Date: Fri, 11 Dec 2026 19:09:23 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,80 +76,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261211-kasan-optim-vrealloc-v1-0-68e5ef371b1c@google.com>
-X-Mailer: b4 0.14.3
-Message-ID: <20261211-kasan-optim-vrealloc-v1-4-68e5ef371b1c@google.com>
-Subject: [PATCH 4/4] kasan: hw_tags: flatten __kasan_vrealloc()
-From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
-To: Andrey Ryabinin <ryabinin.a.a@gmail.com>, Alexander Potapenko <glider@google.com>, 
-	Andrey Konovalov <andreyknvl@gmail.com>, Dmitry Vyukov <dvyukov@google.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Uladzislau Rezki <urezki@gmail.com>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Jeff Xu <jeffxu@chromium.org>, Ryan Roberts <ryan.roberts@arm.com>, kasan-dev@googlegroups.com, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	"=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261211190756.2674089-1-jpiecuch@google.com>
+Subject: [PATCHSET sched_ext/for-7.4-fixes] sched_ext: Don't lose kicks
+ arriving during dispatch_one()
+From: Kuba Piecuch <jpiecuch@google.com>
+To: Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
+	Changwoo Min <changwoo@igalia.com>
+Cc: Kuba Piecuch <jpiecuch@google.com>, sched-ext@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Simplify the computation, with the aim of more straightforward and
-maintainable code; no functional change.
+dispatch_one() can drop rq->lock, for example to pull a task from a remote
+runqueue or process an ecaps sync. Two issues cause kicks arriving during
+that lock drop to be lost:
 
-Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
----
- mm/kasan/hw_tags.c | 29 ++++++++++++-----------------
- 1 file changed, 12 insertions(+), 17 deletions(-)
+1) In __schedule(), rq->donor still points to the outgoing @prev task
+throughout pick_next_task() and dispatch_one(). If dispatch_one() drops
+rq->lock while switching out a higher-class task or during
+ext_server_pick_task(), kick_one_cpu() sees
+sched_class_above(rq->donor->sched_class, &ext_sched_class) and drops
+non-idle kicks. By contrast, idle kicks are allowed regardless of donor
+class if SCX_RQ_IN_DISPATCH is set.
 
-diff --git a/mm/kasan/hw_tags.c b/mm/kasan/hw_tags.c
-index 90c0ece6b482..93d1959b0f19 100644
---- a/mm/kasan/hw_tags.c
-+++ b/mm/kasan/hw_tags.c
-@@ -380,7 +380,8 @@ void __kasan_poison_vmalloc(const void *start, unsigned=
- long size)
- void __kasan_vrealloc(const void *addr, const struct vm_struct *vm,
- 		      unsigned long new_size)
- {
--	unsigned long old_size =3D vm->requested_size;
-+	const bool init =3D false;
-+	unsigned long old_size, rem_size;
-=20
- 	if (!(vm->flags & VM_ALLOC))
- 		return;
-@@ -388,22 +389,16 @@ void __kasan_vrealloc(const void *addr, const struct =
-vm_struct *vm,
- 	if (get_tag(addr) =3D=3D KASAN_TAG_KERNEL)
- 		return;
-=20
--	if (new_size < old_size) {
--		unsigned long poison_start, poison_end;
--
--		poison_start =3D round_up(new_size, KASAN_GRANULE_SIZE);
--		poison_end =3D min(round_up(old_size, KASAN_GRANULE_SIZE),
--				 vm->nr_pages << PAGE_SHIFT);
--		if (poison_start < poison_end)
--			kasan_poison(addr + poison_start,
--				     poison_end - poison_start,
--				     KASAN_TAG_INVALID, false);
--	} else if (new_size > old_size) {
--		old_size =3D round_up(old_size, KASAN_GRANULE_SIZE);
--		if (new_size <=3D old_size)
--			return;
--		kasan_unpoison(addr + old_size, new_size - old_size, false);
--	}
-+	old_size =3D round_up(vm->requested_size, KASAN_GRANULE_SIZE);
-+	new_size =3D round_up(new_size, KASAN_GRANULE_SIZE);
-+	/* Skip poisoning what page_alloc already poisons on free. */
-+	rem_size =3D min(old_size, vm->nr_pages << PAGE_SHIFT);
-+
-+	if (new_size > old_size)
-+		kasan_unpoison(addr + old_size, new_size - old_size, init);
-+	else if (new_size < rem_size)
-+		kasan_poison(addr + new_size, rem_size - new_size,
-+			     KASAN_TAG_INVALID, init);
- }
-=20
- #endif
+2) On the non-core-sched dispatch_pick() path, nothing retries dispatch
+when a kick lands during a lock drop. Once pick_next_task() returns,
+__schedule() clears need-resched on @prev:
 
---=20
+  CPU A (target)                       CPU B (kicker)
+  -----------------------------        -----------------------------
+  do_pick_task_scx()
+    dispatch_one()
+      SCX_RQ_IN_DISPATCH = 1
+      ops.dispatch() drops rq_A->lock
+                                       enqueue(victim) -> user DSQ
+                                       kick_one_cpu[_if_idle](A)
+                                         resched_curr(rq_A)
+      reacquires rq_A->lock
+      returns SCX_DSP_NONE / PREV
+  do_pick_task_scx() refills @prev
+    slice (if keep-last) or returns NULL
+  __schedule()
+    clear_tsk_need_resched(prev)       <-- kick lost
+
+Depending on the kick type and the dispatch outcome, losing the kick can
+cause one of three failures:
+
+- SCX_KICK_IDLE or a plain kick: if the CPU goes idle, it strands tasks
+  queued on non-local DSQs.
+- SCX_KICK_PREEMPT[_LAZY]: if dispatch keeps @prev, keep-last refills
+  @prev's zeroed slice or scx_rescue_keep() restores a rescuee's remaining
+  slice. Either path undoes the preemption.
+- SCX_KICK_WAIT: if dispatch keeps @prev, put_prev_task_scx() does not run
+  and the waiter stalls.
+
+Patch 1 allows kick_one_cpu() to kick a runqueue with SCX_RQ_IN_DISPATCH
+set even when rq->donor belongs to a higher class. Slice zeroing and
+kick_sync waiting remain gated on cur_class == &ext_sched_class.
+
+Patch 2 factors __dispatch_one() out of dispatch_one() so that
+dispatch_one() owns the SCX_RQ_* dispatch flags and post-dispatch epilogue
+in one place, with no functional change. This makes adding the new dispatch
+flags in patch 3 cleaner.
+
+Patch 3 adds SCX_RQ_DISPATCH_KICKED and SCX_RQ_DISPATCH_PREEMPTED to
+record kicks arriving while SCX_RQ_IN_DISPATCH is set and restarts the
+pick via SCX_DSP_RETRY instead of keeping @prev or going idle. When a
+preempt kick arrives during the lock drop, it also clears any stale slice
+refill on @prev so the restarted pick honors the preemption.
+
+Patch 4 adds the dispatch_kick selftest covering SCX_KICK_IDLE,
+SCX_KICK_PREEMPT (both keep-last and ops.dispatch() slice refill), and
+SCX_KICK_WAIT arriving while the target CPU has dropped rq->lock inside
+dispatch_one(). Without patch 3, the selftest fails with:
+
+  ERR: dispatch_kick.c:445
+  SCX_KICK_IDLE trial 0: victim stranded (enq=1)
+
+The patches were written with the help of an AI coding assistant. I have
+reviewed the patches and verified the tests run by the tool.
+
+Kuba Piecuch (4):
+  sched_ext: Allow kick_one_cpu() during dispatch_one() regardless of
+    donor class
+  sched_ext: Factor out __dispatch_one() from dispatch_one()
+  sched_ext: Don't lose kicks arriving during dispatch_one()
+  selftests/sched_ext: Add dispatch_kick test for kicks during
+    dispatch_one()
+
+ kernel/sched/ext/ext.c                        | 105 ++-
+ kernel/sched/sched.h                          |   2 +
+ tools/testing/selftests/sched_ext/Makefile    |   1 +
+ .../selftests/sched_ext/dispatch_kick.bpf.c   | 295 +++++++++
+ .../selftests/sched_ext/dispatch_kick.c       | 601 ++++++++++++++++++
+ 5 files changed, 969 insertions(+), 35 deletions(-)
+ create mode 100644 tools/testing/selftests/sched_ext/dispatch_kick.bpf.c
+ create mode 100644 tools/testing/selftests/sched_ext/dispatch_kick.c
+
+
+base-commit: 0919f8bea37e7e354b342c2dff52dd8f5b958d6a
+-- 
 2.56.1.987.g2ec0ab4260-goog
 
