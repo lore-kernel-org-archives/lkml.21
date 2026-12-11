@@ -1,95 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999122;
-	b=wWdhZtbCYaMiYrWLZwxNkmS7zWyISxCNszHqoRqynLUuqoxHWvtGEalx7+ooji3whoV0
-	 KT41v7aTXzj9mzCT4CLlZPfIvUPSCof605pSkPpfd2+QZaMhN9cK1ls5i4HEtxwoCcJVZ
-	 H1SJhQ2gKLVlUcEtzeS5yFxrQemi53Ez3L6PPDvnxyUPBjnEtSIW3sbeuTqRV1MiD/mkj
-	 8MPkpyp5XAiyV1Mr+Rv5xq++S1QH/B1upFt+JHdZkhydNnlHzb4YiRy1RUlT7D+QkDInL
-	 eQBfl2BONSZnIsRrTDH3XboNVkFbrE9ltPZ7wpR3uOgSWAU6uZK+Ha5us5X7IE0vP1w==
+	t=1796999118;
+	b=zLquQVk397YxAQx6YHPL3DmgKxwxFVgNZA2ib++0KQp8Mwhb0Jk2mBSxD8ib38GIVm5E
+	 cxpq6g3zeJXxSJROfVf9PIW4rlgVTYgEaW7E/4IkxJcATpfmCvuJSrcsTkgAZB5Vv9CJF
+	 UvkwTYehbLV4eJ81wXlXciN7YSHsXR/xQFEHbCYuzIBrMeD0OEM9WosSrR3kuk5a42zuX
+	 UEGC/YG2uWuoI6KZ6iRMy1410+t3W3TckOxm8JpNzV6FVBBPZphwTuKSG3gbR/M/gbdJ/
+	 hhX8hN3R/Swvr30gQ0L+VTQOXqifcLJt6qOG/PS5O1yfbeb0bgHjLGjVMIsYXF4dE7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999118;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=n8tjdclN2fR4yoNV5OayJSk6RqFL9Sv8wIn0uMYt8sc=;
-	b=jW0mdPXdf+omzFCJr3JXIZabJSGpd4bINeja4y1MCrf82LLrU7BRWigLFq5XDnDLhXxR
-	 tSm4tYbCc4U8zVBrA2qvsVylFIcOU1KZBjXCsGTpNty5cHAMV4KB0EZNRs4hNFhUHYwTz
-	 IQ4ZmcInjXl8TgXRjiKpOJnjBjMcnkgOLY39zuSD8xFTLDlSqj3TN/pKvl+8LsOsPowcE
-	 ZqPQ/zIMj9n6AY25Zsl0x0svF1yS6+1J53Xe83QqVQls92tAqQyWnFHdHRqY2O51Xm/5n
-	 a1w7+zd/f9WVqZEYBbPGu7SJeZ3b+2wqWC8ASP34s0OuoFQySRTyVu0AA1ZY6sgRnLA==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=BIVYV0qtyNGaSj/2lKB30ddrTDpFUcAj2/3+znZ6jw0=;
+	b=aShLuNSUbazvVJFkXvtNdWxdCbzcSLQf6Jtsyw+amcTy0hkxk+nDGy3MxS/n8ZDjF7dN
+	 CVKpXb6OlqeSW+GR3arn9gBWw1NU8h9VcXh6m3cai7yInvf8dj9r50WDftopcYQiiI03S
+	 /OjS8SqGUbXbm8au1sEyQp30WZQQHYam7Q4F2OoK/BFc6c58itWreloPjfDcp8r1cOPgw
+	 hZf/1/apzF1hECc4uPpZ9k2XvO5YvCz3qYnVcIgM8ZTyQU/UZL+hDqoyAJtRvgKG17kTL
+	 LTtL6G6AlXl1JuHXm1bjt/7u8/HWReoBQb48RiHPnMjKHkt+d8k2t4Q7Xh4biqo/wOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tO0qtp6j;
-	arc=none smtp.remote-ip=209.85.160.182
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=weRqqDYK;
+	arc=none smtp.remote-ip=209.85.210.45
+Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D16F8606A33C
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:25:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D16F8606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 406AF606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:25:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 406AF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tO0qtp6j
-Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-5364042eecfso12667941cf.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:25:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=weRqqDYK
+Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-8643d4fae53so500526a34.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:25:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796999121; x=1797603921; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=n8tjdclN2fR4yoNV5OayJSk6RqFL9Sv8wIn0uMYt8sc=;
-        b=tO0qtp6j5MfNlOfR9Id/qtrJBt4ZaFG2UuC2PQs1+unTY9A55jlw7KDYDc8v7rvw4Y
-         CN9ZimkbOCQbGmWItDOyaejH05lGdQregTomRs6yNvtPTXYBDhq7FBq6Mgz9Lg22zQS7
-         nslQXOKmVArcdkzEnlAzh3bAz9B+0QPrRZ+UZoCB7t2npr5iwetKFrf2LmNGcR2GFQrb
-         cFmlIi7rswckPUF13WEoRB+bfskvSOGgnFlyUUbzq1+TLXNOKsmWAum/D2e3MYtByjsR
-         Ub4z9LkL/heN5P3wC5bLil0PSYzkEzGn1Je6dXWQrbRApjdAlpXxUX+cFolNXDNOqE9+
-         P56Q==
+        d=gmail.com; s=20260707; t=1796999117; x=1797603917; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=BIVYV0qtyNGaSj/2lKB30ddrTDpFUcAj2/3+znZ6jw0=;
+        b=weRqqDYKRiVmIN58eqfs3jGOjmyY1C91jHfMPCr4SGt5tQcsPFsMnZ4xL666KMlafw
+         QDQUwxv0Llo7E9hRJDSNtWCuiu70G9HH2iOhB27u99+JKZGQASkSEHMTDygnej+7vTKt
+         V+JV+JilDCjzpxY+s0cAcW3SBA+EEnSlhIxf3zJnGEp2ovBWJbhubOZRsd/XRvFhpyYw
+         eoQGOoOj8kffSQuAfORBqGsSWa57TbRKiV0YnWMLClf1SgEKnEZ5ybDI3RovhwxtIuv6
+         0X0UXwS6h1vAztxnl/PXUAK7F+2LSiUJZ0UCeXkkoGanz512dNP+PKfO3SQv4XtNiPoY
+         mXMg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796999121; x=1797603921;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=n8tjdclN2fR4yoNV5OayJSk6RqFL9Sv8wIn0uMYt8sc=;
-        b=BUNGzaEJSa99/x4h+Jfv1mubGFfF53KW3l9Gcp2xoofABOey+XDyp/ONO8qWiEdCBA
-         lDFZnxZNt75UnTW61JNrarI9T0YVsPte/sDStw6xjNiz8eNKUC3b+gys+XYAzV2DRt9d
-         p1axkfV/h02mm7NmqYl3fvr55sFMqhMnPOjwDlEnI0a8SvwX8BPsHueJxtii8ZyCht9Y
-         EEnz5hajVMDP/MjLoJOA0mrEREcbo6jen5NtSAxfuUaQLYMAsnpHv3DbTDxp3ZpCzYD3
-         GfU4mZE4iPUYRNHmp/wGeBqhnfaM55cqEJNfLHZw6fChLimge7FaDKr4N0/z2ci3Vhqx
-         I2sg==
-X-Forwarded-Encrypted: i=1; AL+hErGtomfVJYdqz8vIa0gkLsSQfL6XPyenKaJ8nKoOcuq+W6oi1Hb7lpxIPnD/mOrOCUlcBA+3yAGeDSdqe8w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9z8yzxpf6O0ox/vxmm0ypU/2/T7Yqb0ORkMdZ2cK3oxFfLBY/n
-	aR3+2rs5gI20KGyngF0CLRBVrL81fP+G+yKZylD097BkCoskleKoxPPEVmP5/SLHATbCOX2d0ms
-	6EiH/EaY=
-X-Gm-Gg: AZFdTZcM1dorXR/9e9btrkC9fVrTtyFUrGw5D256RHU8hSidEEUtN9gM0FQcXRomF4h
-	j3ocNL0CjAGUD7cZuzQW/aOXDLfxJT36PSoNTuCZJla8eQ+pc6QjY6PrmHuMoG3Hgm5zI76tagp
-	lTd2PgFtKB3FzET68QVt37zEpfpIWIiClSW/rnQ0tMnzvYf/C3v8JjziejfbM8BPaI3AFaArGmz
-	ZPDN9KfKv4pECT07pIsloRBWHutbGrSnxK5Bg+F9pAQM7hzSwEcaL2SDmKxowES1NwpHjOw6gPU
-	A+WdKcXAmblWC8rQXBNLO3zMoweqvWzGNQ+uD5c0yH6OP+cASZC1BIASIO9A4lUzmrlGfAkC0r4
-	7w620IlFOh6c/Ovo9hUuWQu0Pzd5tIbDntaZuJkJdJivKqePLndeOAO8Fcjb46QqefkBU0oHEnu
-	AxVhhe+UL+p0rJXXqYbAVD8nnB5nSDEqkRfubdMBeGDHpNlSoxK7OPC7z2r/91+zigevqMGtMXH
-	WBmaOFYlbyXFi+Nc9pmX8mzPAecl6+6BCKSh5+OWCIWVBNz1rJ0z3EIxwwS5fCUFlVmpd6hKx1M
-	bvB63kumOdtUKreMxL+BcLK9fo13UQJgS10cPttjUTDXechbjvDrY6XQ//o3dS4bIZElFivy
-X-Received: by 2002:a05:622a:164f:b0:537:b9f5:cd69 with SMTP id d75a77b69052e-55e9913a0d4mr53422481cf.75.1796999120607;
-        Fri, 11 Dec 2026 06:25:20 -0800 (PST)
-Received: from localhost.localdomain ([2600:4041:5c28:200:c579:420e:c171:2146])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3efcd95sm22146616d6.36.2026.12.11.06.25.19
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 06:25:20 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
-Cc: kvm@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] vhost: log all IOTLB segments of used-ring writes
-Date: Fri, 11 Dec 2026 09:25:19 -0500
-Message-ID: <20261211142519.94248-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1796999117; x=1797603917;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BIVYV0qtyNGaSj/2lKB30ddrTDpFUcAj2/3+znZ6jw0=;
+        b=u3xIejA3U/EI/wFMqRPD7MZS5BVRW8ht9lr+giDJq+dl6wpKS2BZICartqL5vR2/qe
+         mnvGEZBingkrWcdpYFMqRA+dPK6D+wosZidEKJ4CEuNDNyByEgaP2EMcU2ZnICCrS14M
+         ADHvBGMbeZBoVwGWrDeW9GwvxjKMDwf5bS+Ts8Poa4nAkwWIDR4s+sULP468/KmcVsCY
+         erzCartdQW3GGimgb3GDwXhP2FhnKqhn7lVQRgNV4oF3jSHdLx7oV0q0MPQz5++bJvTD
+         apt46kZhGd0kxen/HPA8ZT/SieKVLnWGqTt2RQbIp9pWmNaGeuISxMq/RJiIb9eHYVew
+         GM7w==
+X-Forwarded-Encrypted: i=1; AL+hErH+23bciiljQlftZLFzeuHpxqE34JLxTESMX2y2tFfPmL4XHEh56zNFjSZMMZ6D5mqAKKRs8PV8TRk/AFs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9kyMHRuAh4qOYCMIL3nAy7SmSuci7f/YNztet5n8ql35Aopbgr
+	wA4EEt/aeiRbtFnyPj14GaQWEnDocAvaYx/poo/oFUtV4Riv+RSYvb5j
+X-Gm-Gg: AZFdTZcQRUwfYaVwZjfusqZhC2P7koOqhI3WMBZECIoFLGPRrj0OlpgTEfOS/1D+R0D
+	8iu21TnO0gfQCMBSi4lWfv5nRP4sX7Ci7UzgeuHuxMCRkVnl56bxcjmekL6eUa5Z4vV1IRvv8Ze
+	Mndl/ebIyAqjmGac4V//0SZzOwgTEudjJpZLUBV5f4psSTEFw0oEYn8o74Oqguz6NLctAWHlOv9
+	TfLti+w34LI1t4ohCPOPOAvMY7SkmRMRcJg3yOCly3OeIF0wTlmWVPCIdT3+4KCVm2GNNx0giOL
+	oZ9ocrC7Cbw+XzTuye2u/vtVYf6TUyLdQFiiI9G5GJou5Oar/hq9H4q226j74mY//c3e1goMsw3
+	UI/2oC/tvxpml1U40inPdymGEEZcTaanQEe0JfMFfM5O0rGhDC4PGxpXIiORDDpU4+RhN0wQS65
+	nV9PmgBzUGdBNcHj4KoRE1U5/nGxeU8MmhevO+ASsmtouw+lQS6DuOT1EdIYE0baWA5vVakx3m9
+	e31qRnZFTGERugSCddwnKQPD+lPb1kJCCY+yQh7M6KgzpBVp9LZbXhrDDZQVQDttmo82ZsOzXYO
+	bvKlskIsnIiqcUj/IQl0uzeQTUkhLTTXeFJ/0nHJIWiGEnX/zlaegKcnjZ8YfUrp7EnoeTFHH8z
+	70S+PVg==
+X-Received: by 2002:a05:6830:3150:b0:862:a391:3261 with SMTP id 46e09a7af769-8645bef95d7mr3520102a34.8.1796999116802;
+        Fri, 11 Dec 2026 06:25:16 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:16::])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86460d577a5sm1626368a34.17.2026.12.11.06.25.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 06:25:16 -0800 (PST)
+Date: Fri, 11 Dec 2026 06:25:15 -0800
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Michal Hocko <mhocko@kernel.org>, 
+	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	Kuniyuki Iwashima <kuniyu@google.com>, Harry Yoo <harry@kernel.org>, 
+	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Maarten Lankhorst <dev@lankhorst.se>, Maxime Ripard <mripard@kernel.org>, 
+	Natalie Vock <nat@pixelcluster.dev>, Tejun Heo <tj@kernel.org>, Oscar Salvador <osalvador@suse.de>, 
+	Balbir Singh <balbirs@nvidia.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v9 RESEND 5/7] mm/memcontrol: move memory stock to page
+ counters
+Message-ID: <20261211142453.3155944-19-joshua.hahnjy@gmail.com>
+References: <20261207141943.3506310-1-joshua.hahnjy@gmail.com>
+ <20261207141943.3506310-6-joshua.hahnjy@gmail.com>
+ <axuImGBdCaML7BMY@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,65 +110,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axuImGBdCaML7BMY@chrisdown.name>
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+On Fri, Dec 11, 2026 at 12:22:32AM -0500, Chris Down wrote:
+> Hi Joshua,
+> 
+> Joshua Hahn writes:
+> >+	/*
+> >+	 * With separate stocks, raw memory can exceed raw memsw, so memory can
+> >+	 * fail first even when equal limits leave no room for swap. Don't swap
+> >+	 * in that case, as if memsw had failed.
+> >+	 */
+> >+	if (READ_ONCE(memcg->memory.max) >= READ_ONCE(memcg->memsw.max))
+> >+		return 0;
+> 
+> Not that we care much about cgroup v1 any more, but this is another user
+> visible v1 change from the separate stocks, so it's probably worth
+> mentioning in the commit message next to the usage_in_bytes one.
 
-With a device IOTLB, log_used() stores the segment count from
-translate_desc() in ret and then reuses ret for each log_write_hva()
-result. The first successful call sets ret to 0 and ends the loop, so
-when dirty logging is on and a used-ring write spans more than one
-device-IOTLB mapping, only the first segment is marked in the dirty log.
+Hey Chris, that makes sense. I'll note this in the next version!
 
-Keep the segment count in a separate variable.
+> But other than that looks good to me, so:
+> 
+> Reviewed-by: Chris Down <chris@chrisdown.name>
 
-The issue was found by Claude Opus 5.5, Claude Sonnet 5.5 and Claude
-Haiku 5.5 running Quality Playbook, an LLM-driven code review tool:
-https://github.com/andrewstellman/quality-playbook
-The fix was drafted with OpenAI GPT-6 (Codex), and this changelog with
-OpenAI GPT-6 (Codex) and Claude Sonnet 5.5; both were reviewed by me.
+Thanks a lot for the review!! : -)
 
-Fixes: cc5e71075947 ("vhost: log dirty page correctly")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
----
-Tested on mainline b3b75d4f18c4 (after 7.4-rc6) in arm64 QEMU with
-KASAN: with dirty logging on and a used-ring write split across two
-IOTLB mappings, the second page was written but its dirty bit stayed
-clear before the change and was set after it.
-
-A reproducer is available on request.
-
- drivers/vhost/vhost.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
-index 241a2e2a6e24..2fa4e8a46a41 100644
---- a/drivers/vhost/vhost.c
-+++ b/drivers/vhost/vhost.c
-@@ -2625,17 +2625,17 @@ static int log_write_hva(struct vhost_virtqueue *vq, u64 hva, u64 len)
- static int log_used(struct vhost_virtqueue *vq, u64 used_offset, u64 len)
- {
- 	struct iovec *iov = vq->log_iov;
--	int i, ret;
-+	int i, n, ret;
- 
- 	if (!vq->iotlb)
- 		return log_write(vq->log_base, vq->log_addr + used_offset, len);
- 
--	ret = translate_desc(vq, (uintptr_t)vq->used + used_offset,
--			     len, iov, 64, VHOST_ACCESS_WO);
--	if (ret < 0)
--		return ret;
-+	n = translate_desc(vq, (uintptr_t)vq->used + used_offset,
-+			   len, iov, 64, VHOST_ACCESS_WO);
-+	if (n < 0)
-+		return n;
- 
--	for (i = 0; i < ret; i++) {
-+	for (i = 0; i < n; i++) {
- 		ret = log_write_hva(vq,	(uintptr_t)iov[i].iov_base,
- 				    iov[i].iov_len);
- 		if (ret)
--- 
-2.53.0
-
+> Thanks!
+> 
+> Chris
