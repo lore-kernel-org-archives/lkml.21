@@ -1,62 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796957638;
-	b=Ejw2BmTDRkMTON3Zv4nnMMaySnrH6pPDrm94F65nSeqvPPv8VBBSeizf8ctDPnpySoDz
-	 zgFbuoW4UAVp+d1JySV3tVu4HfHDF56R+pCSpC3ZpV6U6DloYaO1tzoqAaeXYa/NGbRzi
-	 /tYNKqIhKx3EGDUkQZfkCRChehxflLLI+xIoDaV7pV3jJaJvlKWLbqCqZmRQZ8YFr+wRD
-	 T1nF2foGXT1qorIhXdRw5kv2B/1QwTphm8lMw79ZoAKq8rpoEOG5z5RKCWy0Kzdpjl1IC
-	 r9DPSa6IYwPhwuWbjFK3T+y7PIPWslRWALx4wZ9cFIsxI5aEGpLR37RQF1OHoPozrWA==
+	t=1796957680;
+	b=h+Lx43FpFiOlkOAI2AiGZKYZzWRsv/Df4wxW6ArALrZnqu+yJE2NZhbz44oDFk3sgc+0
+	 e0au7SDLEUeQkH2/BY3g+GvxqiQA48HGIfM6vOKUpY6t3zxrwJWaH1aWz2Gw6VtN1Qj1l
+	 f4VPu5JuaCY1VSn8B/lSxLQkQ0VTADfXuSt0Hk3Jh4LdAVbwyAiIbYbL383pFTtaq6ySB
+	 ZHrkhDb8h4IEn5oNIRzQdWt0q2S7vsIlDwuevvdudvzBR5J4ycQfOkPCobOxntzDn2Fky
+	 Me3XHFp6FTpV2OfNbbhfZbXOnQ+2oBCd8ngIRXJJJbKSwFWDcfMJzO0O6T2BLmatTmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796957638;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=XdXrZgZhCi6zOUoWAStB9B0T2PHeQ5UYDnea/QDu1Sg=;
-	b=RIgU72EdOw9Ejc8DqDZAf0pOUnrMEWzIFgvbHbVjinT8gNB+bMVx16e8veSN+EDi1reO
-	 KgdQ1k4j2o9+q8/inoBCAbfaiyJ9xF4htmU+ChexMrYcU5MZGpZBvCMABi4q4VVFS2F8E
-	 sJiP8ImhVIk29pp+YI4CEi/7qsI6QlKx3HyQSlYPX2d3JnngGuLO86QEleMs/w91e/XQ/
-	 HWm1D9JE4KsyHMW7TWq/ILylBWOuM1uG9qSCcn9ZLsxbRMqGxUd6V+V3SjOYSLv47eDLO
-	 mOBvWAhHv88v3Ft3u1ODsIKDEDvJ98sL+jcKgX3TpiXNQoXq9IxHimlVUlwT9j0M0jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796957680;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=j5+cNqKZDi3+0szvZEcxICmloIDZPHIKlBGal5XS3bQ=;
+	b=Xgvf5W/Ri8fU+etIsRHd1fF0J+o3OKoWmIL9CmveQicUej8SqUgVGIrKRUVaVOnl68Ye
+	 OG5qG/UsBHXJDqz0m355R1graKauvYXTUll9Wu9lt3Jy8WFq9nsRCac97MH/WRaHArvcI
+	 2jjUFyDcJ9pVOlkwRvwA1s9iFZDlzwECkAuUG0qdqV/xbZa1YpOz8v0aV08w6VVLU8Y5z
+	 pH5r731ro7dXvmD4XWum3Knv/BO45sJuO3ka0no0NQsUrBBoXMURjCZ33Yd02hYO1dpI5
+	 EGq+UR+1tyrbeeO+9UnRl4YS+Tb1LdcXpM1kI9wYqkmK9HSAmWxRM+ivCVQyROjdHHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WhdiQtTi;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B1CC5606A31A;
-	Fri, 11 Dec 2026 02:53:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1CC5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dyqgpglA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 918CF606A31A;
+	Fri, 11 Dec 2026 02:54:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WhdiQtTi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=XdXrZgZhCi6zOUoWAStB9
-	B0T2PHeQ5UYDnea/QDu1Sg=; b=WhdiQtTie7nRw5nc+hew7j3uPcbvjXMVdLW04
-	y8c8pxhgHIDGrCTkw3cIkIEudK97mbecmp9fw1ayarmjVOm6elgQY+QB788kkpuH
-	BUrhm8RNir3+xPi8A27BiazZJ5BqLcoYw12OKlNzvjlBuIPriogqkxdpCAaZlAvf
-	ux2bI4=
-Received: from [127.0.1.1] (unknown [114.214.195.61])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgDXTTK3ZRtrI0ZPAQ--.197S2;
-	Fri, 11 Dec 2026 10:53:43 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Marco Giunta <marco_giunta@outlook.it>
-Cc: alsa-devel@alsa-project.org, broonie@kernel.org, conor+dt@kernel.org,
- devicetree@vger.kernel.org, krzk+dt@kernel.org, lgirdwood@gmail.com,
- linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org, perex@perex.cz,
- robh@kernel.org, tiwai@suse.com
-Subject: Re: [PATCH v3 2/2] ASoC: codecs: aw88461: add the Awinic AW88461
- speaker amplifier driver
-Date: Fri, 11 Dec 2026 10:53:43 +0800
-Message-ID: <179695762304.3297925.17879816920864771428@mail.ustc.edu.cn>
-In-Reply-To: <SN6PR19MB230366BD51EE222BE992EB45FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
-References: <179688834419.884897.12892276800127849329@mail.ustc.edu.cn> <SN6PR19MB2303BE70EF56956DF8D4BC70FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
- <730ae763.93068.1a25fb7e213.Coremail.xiaqinghuan@mail.ustc.edu.cn> <SN6PR19MB230366BD51EE222BE992EB45FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dyqgpglA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1350D1F0092B;
+	Fri, 11 Dec 2026 02:54:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796957680;
+	bh=j5+cNqKZDi3+0szvZEcxICmloIDZPHIKlBGal5XS3bQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dyqgpglA0f2ci+7vVEZQkZwsu1vMN7AArsZz8q+xVn1bs4SN7zXWTLGnHtqSbfP9/
+	 1DapXCXrIs7Nvpsybj57Q5d+akjuOxmhKYzNIlU8r2L+m6To353wX7qju94JgpaMZe
+	 ncbzJDwGqQ1/kYgpIlbV1ZuC/JxEXCBELBgPnYSeB2oiabKD9g77L0gqATiFXmCvWx
+	 JNf/rjdXAmfBRJecXdX0InZI2Wug3tNjV5AHNG08ETPWhNk7/cdcFDSjp7N4dp77FY
+	 Tf+UTKLiPdWaISTB1aXKB8DcNVruOdbI89bJTjqEK9/xZxsTtKlUvHOmNhCvNlJ8yU
+	 c2cGPFZduMhyQ==
+Message-ID: <sashiko-outbox-262402@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] pinctrl: ingenic: Use raw spinlock for regmap
+Reply-To: sashiko-reviews@lists.linux.dev
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: linux-gpio@vger.kernel.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261211024602.514080-1-shanshanzhang711@gmail.com>
+References: <20261210100914.417267-1-shanshanzhang711@gmail.com>
+ <20261211024602.514080-1-shanshanzhang711@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,34 +60,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:3pYKCgDXTTK3ZRtrI0ZPAQ--.197S2
-X-Coremail-Antispam: 1UD129KBjvdXoW7Jr1DJw1fXw4UJF45WFy7trb_yoW3Awc_u3
-	4ktryUGws3GFZ5JrsxJr42vasrW34xGry7Wr4ku3s2gryUCryUZr9xKrsFy343Xay8JFWD
-	Jwn7uw17Xa4Y9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbakYjsxI4VW3JwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
-	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0
-	cI8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
-	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j6r4UMc
-	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY
-	1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_Gr1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
-	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
-	WwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
-	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
-	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
-	IYCTnIWIevJa73UjIFyTuYvjxU7dbbDUUUU
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARERB2sbNiQAUgA8sK
+Date: Fri, 11 Dec 2026 02:54:39 +0000
 
-Playback regression: none on this board (SM8750 AudioReach, 7.4-rc6). Suspending and
-reopening the speaker sink reproduces the window you describe - DAPM powered and the
-PCM in PREPARED while the trigger has not run - and the amplifier stays fully powered
-down through it, PWDN kept, because the work item gates the whole start on running,
-which only the trigger sets. Both a cold start and playback through the running stream
-complete with rc=0, and dmesg has no start failure, PLL lock failure or amplifier fault
-for the whole boot. So the split point is equivalent here by construction: the lock
-poll cannot run before the trigger. No incremental patch needed.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] pinctrl: ingenic: Cc stable v4.20+ tag predates regmap
+  use_raw_spinlock
+--
 
-This reply was drafted with an AI assistant; the state sampling and the dmesg counts
-above are from that device run.
+commit 28683c68f1d54596a387184c8bf162fdb7090627
+Author: ShanShanZhang <shanshanzhang711@gmail.com>
 
+> pinctrl: ingenic: Use raw spinlock for regmap
+>
+> The Ingenic GPIO irqchip callbacks run in atomic context: irq_mask(),
+> irq_unmask(), irq_enable(), irq_disable(), irq_ack() and irq_set_type()
+> are invoked by genirq with the raw interrupt descriptor lock held, and
+> the chained parent handler enters the same raw context before calling
+> the GPIO domain.
+>
+> These callbacks reach the MMIO regmap through ingenic_gpio_set_bit()
+> and ingenic_gpio_read_reg().  On PREEMPT_RT, the default regmap
+> spinlock_t is sleeping, so regmap_write(), regmap_update_bits() and
+> regmap_read() can sleep in this raw atomic context.
+>
+> Because the MMIO bus uses fast I/O, setting .use_raw_spinlock makes
+> regmap use a raw spinlock.  The protected sections only perform short
+> MMIO accesses; behavior on non-RT builds is unchanged.
+>
+> Fixes: e72394e2ea19 ("pinctrl: ingenic: Merge GPIO functionality")
+> Cc: <stable@vger.kernel.org> # v4.20+
+> Reviewed-by: Paul Cercueil <paul@crapouillou.net>
+> Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+
+[Severity: Low]
+Should the stable tag be # v5.15+ instead of # v4.20+?
+
+struct regmap_config gained use_raw_spinlock in v5.15 via 67021f25d952
+("regmap: teach regmap to use raw spinlocks if requested in the config").
+Cherry-picking this patch onto older stable trees like v5.10.y will fail
+to build unless that commit is also listed as a prerequisite.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211024602.5140=
+80-1-shanshanzhang711@gmail.com?part=3D1
