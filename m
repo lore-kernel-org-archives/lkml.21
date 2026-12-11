@@ -1,67 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.0.229
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796982142;
-	b=RkuUpfiMnpWZ63Z61VR3p2gsUczrbJIiYS5OZF67hApvH601WpwmzRq3sPXFjz6Tu/5F
-	 78qtRuiResuhR/gCdXN6MFHfUGMMxCB0iyIpHPOO8x3juqglSs1EJXLAue3oMsZSJW7Hd
-	 Z3qXvqtRcW+XrRW/ejaTnokUq1zvz/VgKM6pJUWbYjlNPCgltlduKWV9yTzDbu7/UNGbL
-	 +dCKVCGNw7BbtC6v763C0bcl+FVuQtISXMHXgf+oB+FAU1qj4BELeeeo3z+MTRtQZXZ2M
-	 H9LNFgvmsq0wDi6gnKkZ3m+pV4QryEYNjx0hS+aGuGhSiKhughTv8f0fJ5UhY6iFZcg==
+	t=1796982159;
+	b=bJiVl+paHtOovJSnBGqxVQ2LXP6KsWG9uX1FG+2APTWky0vt7i+kU8zoAF9hsnwavJ6c
+	 VBRgmbwsVmBANcznQzosVVMM7iIOS0EORldIJSYU3XXjAfLvLjkCeO5D2MekYpW0+g1MO
+	 I2lMVjTMrTNQrLbZfeYXHUvpej9dcHkHhUn+F773JM+mlan1KnyWN0yM8tLrTomvkk6DA
+	 FypprlOAdsctc78y/n+1zAPYXa9sG3JUxIANQGEMI71MGI4S0s2VifV5y00gSPZuKTX+C
+	 bza+IYndu2HMJs/H1H48Py0nB53wWDft/n7l4ct+YlkCdb6Z0gAdRLaQuXZ52biP7KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796982142;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-ID:Subject:CC:
-	 From:To:X-Mailer:References:In-Reply-To;
-	bh=aEJfNFKW9Rk/UvWoT+AreyAKAuHzkoDQl7NI3C5GUQY=;
-	b=fP0a4oPwjKLnW3Pl0KVOegF+kGBaxqUtBTcD+SSZWmNUIHlgW4lylwFjqeBZW0QvlHqZ
-	 tMPxPtOl7hPNlkuKwdweAkL3mP0lzrKZeJcRAC+dTcu5qN6SbJoUBYB4C2zlZ584OBnTU
-	 lkimRqya6rsgmO8dngJyMNA2gdk/bgDkFc55vdx88Up8UGafmKlKRbUWLfShvuQlg3zWp
-	 Ch/gZJlQX9QsQHP0tSJrTNaWSfzwBmVJMnxUSBjXWtWUQydZrevA3nNat9u0n9NPbBYqU
-	 Bs4P04vn4zugObzjwp9Ndz5E7rDjN3IYB8MriWe2MEwvPdAyMkCZ91jFN+SZjZvrWSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796982159;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ZHvOu7nIumAwKLgSIH5/3UaFZ2EJNSMxqPMxc3Cw/zM=;
+	b=o7g/tvJmCZN9pSNKvc13EGLWpOaaPWtAuhfdpGEEp9ojsHFt1Q/HfKKadbyxZVnWlAKc
+	 rLcyuI+nua3isKKzimMMcwRzJPjsC+aHjB4QemEjXWk0nd873/59D+y6sUsNp7CDtXjbH
+	 DmsFS1E3mIl4/BCMq0SebvArstaG83gr0SDuqx6pCfLPHtvZieC8AuX3QccG2zwqgQO2Q
+	 SYF5X718w+ZMgm3jMxvepo18Yn03DZwPWNMalHNJIIJh0rXig5cgFzzETCZwvs7Nnd9J3
+	 MKPk3D7q2nbSdHGZ1s/v+8ySjmTM0nbXEnIi092x6g4sx4qN17evmBSox/qlKWhoNAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=QoTAEUwu;
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=talkjune.com;
+	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
+	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=Agw0sWyA;
+	dkim=pass header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=IXUNinVH;
+	arc=none smtp.remote-ip=104.30.0.229
+Received: from a-ccj.cloudflare-email.net (a-ccj.cloudflare-email.net [104.30.0.229])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D2CC606A6AC;
-	Fri, 11 Dec 2026 09:42:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D2CC606A6AC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EBE0606A682
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:42:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EBE0606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=QoTAEUwu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796982139; x=1828518139;
-  h=mime-version:content-transfer-encoding:date:message-id:
-   subject:cc:from:to:references:in-reply-to;
-  bh=T2V1Y6S5FES2aQx9HpQrw6F4Uo7DmPKF72/pIhD9k8c=;
-  b=QoTAEUwuh0EqvPaJSnq1r3wdolENPCdZl21KGxOyjMW7elzSWN/tkGQR
-   WBlEbkrtIfjstoODyoIpd2yh+xvmLpfvXhUpprko4XKkhXAvCY5Pqk1eU
-   2tdRmSscKrUp/PEMprfrNHBvOuIqauVroe2r3HANsvza7KPrLoyKii3Wa
-   FY6nrcCqAdZXDij2NTN+Pk/jJIOlyA9i75b4JETQeWxwsVzVuum8UsOCP
-   zvHeKT+Lv+FoPXmXP3+dKxGtTVUgozQNShxf4aMn41mYlfjzdLM7yk8Ef
-   j7HogHPLV0MJ/x/yllWkCIiouPz5QeBSDuPjzzGHj6KiPfqlG0tjr09M+
-   Q==;
-X-CSE-ConnectionGUID: ne0N4gh0SSCIu4dlv16sjw==
-X-CSE-MsgGUID: zdUGya80RpCfTiadEHfshw==
-X-IronPort-AV: E=Sophos;i="6.29,91,1794898800"; 
-   d="scan'208";a="66769807"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 11 Dec 2026 02:42:18 -0700
-Received: from chn-vm-ex02.mchp-main.com (10.10.85.144) by
- chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Fri, 11 Dec 2026 02:42:18 -0700
-Received: from localhost (10.10.85.11) by chn-vm-ex02.mchp-main.com
- (10.10.85.144) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Fri, 11 Dec 2026 02:42:17 -0700
+	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=Agw0sWyA;
+	dkim=pass (2048-bit key) header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=IXUNinVH
+DKIM2-Signature: i=1; m=1; t=1796982148; d=talkjune.com; mf=PGIxYXVqNm9o
+	ZXBlMnZtcG5qMnhxcGkya25qYzR2d3ZpdmwzbGJ0cG91bnpkcGlpd2F5bmFAY2YtYm91bmNl
+	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
+	cf-bounce:rsa-sha256:HOV9n11YGxQPrz/+Db9XEcPE4wVlg4RUa+TERvbR96DwYWdt6Gam
+	Lc8CINJIzmy8i0uxLUIsSEbifxdtMbzwqt8QEtn8q+ed0GquSx9sFcbhW/xISRZ8+DbIlBC8
+	6Igjl5vaigieoXuf7uhXpLUe5pX60qf06/WkXPNzgmjUBql+5iENZbetuivK5VginKTmdkOi
+	4kaz8gbJTP6KZ4HyIacz+VGm7KJ+41c14gcAbR6qDBREKPg0ilj1BpLF0QrxXrns28HrAtKt
+	XYKUHwFqa5Zpnt4/Wy2T9zRzEPNJCLS8vs8vqiet3OWRq1LTPk5KNpW00wrlvXvaNGmhcqEm
+	iw==;
+Message-Instance: m=1; h=sha256:6c0HPx89VSFRHO/Kg/e9j6Wv2KY+MFYT+E5iQ1qI
+	Ut4=:SQujMCFBY1gTJcOc1JDXt2sihbZEMdPf7kcLs/k9zIc=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
+	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796982148; x=1797586948; bh=
+	ZHvOu7nIumAwKLgSIH5/3UaFZ2EJNSMxqPMxc3Cw/zM=; b=Agw0sWyAfhTQUti+uUixLNO4uUp
+	PE1vhTpeDTr/PMjj046fbwyyCzv8kJ1uFWwIBs4uQsu2gIKptmft06/riIMZsvU9eQ29twYWSUK
+	64cCoDanhTRM+bl34i/f+CuP/+5jHYOTinAZagrlP+ZamQrJolL2mPj2bZCcNfat1tgsckmqQqX
+	XLDMeK+YzhgbNrNtKmRBvC1cMWzZn7oaH52wOJlSq5HLX/SDOM0HNfL4qf89o4KczmDNgNhoSrU
+	svoJpsJkfTS+ZXb4PJrxZ0UGSWAyBjEgq7GM6xUkg4FY36g2V6aSAOuVjLHc9C4ywFXNo88K4Xr
+	rgxFnCcqvMLCs7g==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-email.net; c=relaxed/relaxed;
+	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796982148; x=1797586948; bh=
+	ZHvOu7nIumAwKLgSIH5/3UaFZ2EJNSMxqPMxc3Cw/zM=; b=IXUNinVH1Onj6nj43U4sVyBi44C
+	Rxil5ualihliEnzgZi7IyEF4GyVFEoBZpXweDge+MWRiPwi75fr4858IzWilr3Kxs9QvAALlIKd
+	dUi7OUCERFqwgxh1Udlz7oMGKbRZpE+Kgd5QQY3bYwCvRxLAs/t/9g6XotFtKVAppDoynaVSLCn
+	D8XYSmQ0nMNtO0IOtXKPRbuRbGpFZVCtnHpBir/Nenm89O5LWL+WGVj9kCvkvs5CeRUCE1Y24hy
+	gJqirNKtjrDO5pULaxvgYpHlFNShqljKg0xdoEpbq9BJigCZ7A9IZfa9rls5rEmvWWVoil2NZa3
+	ic7JFfaryZ8LN5Q==;
+Feedback-ID: talkjune.com:5:3:Cloudflare
+From: "Mar Dominguez" <mar@talkjune.com>
+Message-ID: <31FYvLTao1cy7yLgk932kOVwgx9viTRp4VnM@talkjune.com>
+Date: Fri, 11 Dec 2026 09:42:23 +0000
+Subject: [PATCH v3 4/5] RDMA/rtrs-srv: do not send more than the read data
+ to the client
+To: "Md. Haris Iqbal" <haris.iqbal@ionos.com>, "Jack Wang" <jinpu.wang@ionos.com>, "Jason
+ Gunthorpe" <jgg@ziepe.ca>, "Leon Romanovsky" <leon@kernel.org>, linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <gHnUN3E8fESRXieaRIS32bg0oviaKyD8GSyB@talkjune.com>
+References: <gHnUN3E8fESRXieaRIS32bg0oviaKyD8GSyB@talkjune.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,119 +88,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="UTF-8"
-Date: Fri, 11 Dec 2026 10:42:07 +0100
-Message-ID: <DNHT00RGJTME.FHTKVSWNLOAZ@microchip.com>
-Subject: Re: [PATCH net-next] net: dsa: lan9645x: add port statistics
-CC: <UNGLinuxDriver@microchip.com>, <andrew@lunn.ch>, <olteanv@gmail.com>,
-	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
-	<pabeni@redhat.com>, <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>
-From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-To: <netdev-bot+sashiko@kernel.org>, <jensemil.schulzostergaard@microchip.com>
-X-Mailer: aerc 0.21.0
-References: <20261208-lan9645x-add-port-stats-v1-1-5986379a9777@microchip.com> <179695586425.3148.1640331466077112637@kernel.org>
-In-Reply-To: <179695586425.3148.1640331466077112637@kernel.org>
 
-On Fri Dec 11, 2026 at 3:24 AM CET, netdev-bot+sashiko wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] In `__lan9645x_stats_view_idx_hw_read()`
->   (drivers/net/dsa/microchip/lan9645x/lan9645x_stats.c:280), the per-=E2=
-=80=A6
-> - [Low] The ordered workqueue allocated in `lan9645x_stats_alloc()`
->   (lan9645x_stats.c:781, `alloc_ordered_workqueue("%s-stats", ...)`) is=
-=E2=80=A6
->
-> --
->
-> net: dsa: lan9645x: add port statistics
->
-> This adds port counter support to the lan9645x DSA driver. The 32 bit
-> hardware counters are polled every 3 seconds by a delayed work into a
-> 64 bit software copy. They are reported through the standard ethtool
-> MAC, PHY, ctrl, pause and RMON stats, through get_stats64, and through
-> ethtool -S for the counters that have no standard place.
->
->> diff --git a/drivers/net/dsa/microchip/lan9645x/lan9645x_stats.c b/drive=
-rs/net/dsa/microchip/lan9645x/lan9645x_stats.c
->> new file mode 100644
->> index 0000000000000..a21afb4d98532
->> --- /dev/null
->> +++ b/drivers/net/dsa/microchip/lan9645x/lan9645x_stats.c
->> @@ -0,0 +1,854 @@
->
-> [ ... ]
->
->> +static int __lan9645x_stats_view_idx_hw_read(struct lan9645x *lan9645x,
->> +					     enum lan9645x_view_stat_type vtype,
->> +					     int idx)
->> +{
->> +	struct lan9645x_stat_region region;
->> +	struct lan9645x_view_stats *vstats;
->> +	int err;
->> +
->> +	lockdep_assert_held(&lan9645x->stats->hw_lock);
->> +
->> +	vstats =3D lan9645x_get_vstats(lan9645x, vtype);
->> +	if (idx < 0 || idx >=3D vstats->num_indexes)
->> +		return -EINVAL;
->> +
->> +	lan_wr(SYS_STAT_CFG_STAT_VIEW_SET(idx), lan9645x, SYS_STAT_CFG);
->
-> [Severity: Medium]
-> What happens here if the STAT_VIEW write fails but the bulk reads after
-> it succeed?
->
-> lan_wr() returns void and only does this:
->
->     WARN_ON_ONCE(regmap_write(lan_tgt2rmap(lan9645x, t, tinst), addr, val=
-));
->
-> In that case __lan9645x_stats_view_idx_hw_read() returns 0, but
-> vstats->buf holds the counters of the port that was selected before.
-> That is usually the last port polled.
->
-> __lan9645x_stats_view_idx_update() then copies those values into the
-> shadow counters for port idx through lan9645x_stats_update_counter():
->
->     if (hw < (*sw & U32_MAX))
->         *sw +=3D (u64)1 << 32; /* value has wrapped */
->
->     *sw =3D (*sw & ~(u64)U32_MAX) + hw;
->
-> The other port's low half replaces this port's. The next correct read of
-> port idx is likely lower than it, so it looks like a wrap and adds 2^32.
->
-> The software counters only move forward, so wouldn't this permanently
-> inflate rx_bytes, tx_bytes and the frame counters? That affects
-> get_stats64 and all of the ethtool paths.
->
-> A bulk read error already skips the transfer. Could the view select call
-> regmap_write() directly and return its error the same way?
+process_read() reads data_len =3D off - usr_len bytes into the start of
+the chunk, and rdma_write_sg() then writes desc[0].len bytes from the
+start of the chunk to the client. desc[0].len is only checked against
+max_chunk_size, so a READ that asks for a few bytes but gives a long
+descriptor gets back the rest of the chunk as well: its own request
+headers and whatever earlier requests of the session left there.
 
-I think the scenario with a write failing and subsequent reads
-succeeding is speculative and improbable. On the SPI attached chip a
-register access only fails when the SPI controller fails, for example on
-a transfer timeout, and such a failure does not go away between the view
-select and the counter reads that follow it.
+A client sets desc[0].len to the length of the buffer it registered for
+the data, which is data_len (rtrs_clt_read_req()). Reject a READ whose
+descriptor is longer than the data the server reads for it. The length
+checked is the one in the copy of the descriptor that process_read()
+keeps, which is the one the answer is built from.
 
-The register helpers in this driver report a failed access with
-WARN_ON_ONCE and do not propagate it. ocelot_write() ignores the
-regmap_write() return value, and ocelot_port_update_stats() selects the
-view the same way. The MAC table select and command sequences in this
-driver have the same shape.
+A rejected READ closes the path. That is what already happened to a
+descriptor longer than max_chunk_size, which rdma_write_sg() refused and
+rtrs_srv_resp_rdma() answered by closing the path; and with
+always_invalidate the MR of the chunk has been invalidated by now, so no
+answer would follow a bare return.
 
-[...]
+Tested with a KUnit test (x86_64, stand-in ib_device): a 512-byte READ
+with desc[0].len 131072 made the server post an RDMA write of 131072
+bytes, 130520 of them a marker the test had left in the chunk before
+the request. With this patch the request is rejected and the path is
+closed. Not tested on RDMA hardware or with rxe.
+
+Sashiko's AI review of an earlier rtrs-srv patch had already described
+this case:
+
+Link: https://sashiko.dev/#/patchset/20260612-master-v1-1-70cde5c6fdc9@gmai=
+l.com
+
+Found and written with an LLM coding assistant.
+
+Fixes: 9cb837480424 ("RDMA/rtrs: server: main functionality")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mar Dominguez <mar@talkjune.com>
+---
+ drivers/infiniband/ulp/rtrs/rtrs-srv.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/infiniband/ulp/rtrs/rtrs-srv.c b/drivers/infiniband/ul=
+p/rtrs/rtrs-srv.c
+index e4c7bb101b..0980682cfa 100644
+--- a/drivers/infiniband/ulp/rtrs/rtrs-srv.c
++++ b/drivers/infiniband/ulp/rtrs/rtrs-srv.c
+@@ -1080,6 +1080,14 @@ static void process_read(struct rtrs_srv_con *con,
+ 		pr_debug("rtrs-srv: Invalid usr_len %zu > off %u\n", usr_len, off);
+ 		return;
+ 	}
++	data_len =3D off - usr_len;
++	if (sg_cnt && le32_to_cpu(desc.len) > data_len) {
++		rtrs_err_rl(s,
++			    "Processing read request failed, descriptor length %u exceeds data =
+length %zu\n",
++			    le32_to_cpu(desc.len), data_len);
++		close_path(srv_path);
++		return;
++	}
+ 	rtrs_srv_get_ops_ids(srv_path);
+ 	rtrs_srv_update_rdma_stats(srv_path->stats, off, READ);
+ 	id =3D srv_path->ops_ids[buf_id];
+@@ -1089,7 +1097,6 @@ static void process_read(struct rtrs_srv_con *con,
+ 	id->sg_cnt	=3D sg_cnt;
+ 	id->need_inval	=3D need_inval;
+ 	id->desc	=3D desc;
+-	data_len =3D off - usr_len;
+ 	data =3D page_address(srv->chunks[buf_id]);
+ 	ret =3D ctx->ops.rdma_ev(srv->priv, id, data, data_len,
+ 			   data + data_len, usr_len);
+--=20
+2.53.0
+
+
