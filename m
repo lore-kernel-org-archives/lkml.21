@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796956087;
-	b=DshyzF4IKTzf0Iu9zeWT3Rfiwf0BbdPbZTQXPIifuNLaqNfUsXR3hKboGxEXeFZxmw6Q
-	 XS8cYRTei9jpoAqFuvzwj774M/WYHitygPD4i9UoZc2L2rLP502FJ4RQ3mXk3gXYdNTBG
-	 P9MqbI25mv4yii7XQNrkpbNsy2Tk5AsRfE+aunNcnex/2E96nQ4SAneM9/oD2rlBjisNJ
-	 mMsuEHZGZfFEvuU7GMVQ9VK02MGaYxxN2rrNLFBnnQj7Doi8stHks2cglzYLJfqZLzb2G
-	 Ch0ahoFEDyhGsq79jac96rw5csUjVRskucOOfLnZtRUXsf+3Ra/Ofaxtfl86WNbbNBw==
+	t=1796956131;
+	b=HcrNamepK4Qkdmc2dqkQi8gsnIhOez3PyZI2YQsbkaDSpVdfHB72UHsP+0ejWQRFLqsO
+	 qNla8zH4XRskGwGe1+RiAx+2HNT5ZqGwzV9hNa6WUo6lzMO7GiYm2Fve04Q8WcIQYpRyB
+	 YB3LaIS68rrKXBIjFIbywyaI2MRU9HhSiGYZWtZavM61E3tqClxHgD6eus7ySRpXROB43
+	 m2BBjRxpCiaUtH4xTE+NiboLGbD35jKQsnIDmdpjWOliyU9KBLFXwshv8iQ37hXLL/A7z
+	 u2KhJ+vMI6DcghHoJPpH5mNbIm77oFTl3TWCbld147mtUcUB0cuG7mTImEeskAagJ4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796956087;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:In-Reply-To:Subject:From:To:X-Mailer:
-	 References;
-	bh=68OLgqvk6extGiyDmn7a2hiFL4fxKZ0jU2j2XPje7Rg=;
-	b=I4Feub82c80+r1Q3iGn6ftsSoOzg/Y9XTTW6C5ovVZoCcTp1vVoPpUGbz0oTvDgrd/JA
-	 hDL4o0RKJgR8ARCAv5sPMeDT3PX2XdO6ul3xCzcmgxkfTaPgnhFoN4cokCNHCDU3xqRs9
-	 I7w1naKiHw6bLe3vVcRBep3D7wyJyQJhArn7/g5JiwifXIcgg/1eNqdzUf+WHlpl2dNKi
-	 fTZ1Ob55Su1jfb1QdbUfjKuMVYN4bjno/IaM6AenQ0M3bNK84nKeCH7TYxLAbQaUYF0dI
-	 HL4MU1RIQfaaA3dcDfup+b+rApkEoarT1QULg0KL3M46JFxCEcdfE+r8WejnYP8fCVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796956131;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=O5B9dfE1qEMx/egWLktYbeRjTlkjOx4rtaUn8XUMh/g=;
+	b=Yh3hcTrJWPpOxfGni/kiQS8wOR256xnxsDxkRGPj2uaUguH5HAKd4nvvFyQ/B/EuTVM6
+	 ybxG/BEKKzrpBGQ1exL9wB6oHTz4MmqhEidz8CZ1Ou4rAoDuTkwC2iw/mUAb80KknuMwS
+	 IlzhwKf8fJsfSGBZQgfJFWGLzgG0tWLW4KVmcXxUG+iH/tlYYE33pe955MT4JnrbRpCoB
+	 WhcdlT29EUZaOQv+VwEGO8rJKZHMuBFbmP4o2YSrlBOEJUpV/hjYRCqmXGoqZwThD9deT
+	 QeZpB5ajAeQ/j6PTDHL3/8lQvajgFTsmhO882Qhew2VnkZ/71CR+LvvJUhfCiTOFnOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=maxwelld.cc;
-	spf=pass smtp.mailfrom=maxwelld.cc;
-	dkim=pass header.d=maxwelld.cc header.i=@maxwelld.cc header.a=rsa-sha256 header.s=purelymail2 header.b=JNsFG15Z;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=wIDZoica;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Mv13cLwF;
+	arc=none smtp.remote-ip=95.215.58.66
+Received: from mta1.migadu.com (out-66.mta1.migadu.com [95.215.58.66])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CBC6606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:28:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CBC6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=maxwelld.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=maxwelld.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDC10606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:28:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDC10606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=maxwelld.cc header.i=@maxwelld.cc header.a=rsa-sha256 header.s=purelymail2 header.b=JNsFG15Z;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=wIDZoica
-DKIM-Signature: a=rsa-sha256; b=JNsFG15ZWwFkKh/7tp22bP7HnuwGv+Nf3A5d1FJI3v0qeu8xg+fji9ATUO8yakLMIJhHbvhoiJ9kTDTsCuEE8ZjbzSH+7QmQ9pFQrcIhvfq0C7jXO6CA9rcIXBd9JiHlZHLBPWvTlM7xGr/I9geCkTswNuQ4nDVnJytSq3dnZDZN4CJs74E9U3uDEw3SgRcelYYJvmruYKRHVKH3p91yxY1zi60HFl76ixtoqDb+uMGhDaYRlB86D6eWAo3DL8bj0fon8p2x7wgrY1kw4/C5AkGEzv8fHGvDAhgdecoEJoIOItwT0B4qOXTLmm+PKRxAI9kcXo13zRSaO9j9kUJliA==; s=purelymail2; d=maxwelld.cc; v=1; bh=68OLgqvk6extGiyDmn7a2hiFL4fxKZ0jU2j2XPje7Rg=; h=Received:Date:Message-Id:Subject:From:To;
-DKIM-Signature: a=rsa-sha256; b=wIDZoicasVn8dUn32wE0opilHVyeHLbsYkvBJV91SPRp3W9OQu2FrWoydclhBFPjPtINXLaD7efP022RmyYp/2FBD+w35hOek4NqpQI5WrwEKxLFfYre3i4Z3r6xx87gUmGRQRC1g5oJFZqhPVfYVTLfLeL7uZzbtXVwlrgRWTqCYwzFuO5M9GZ5cKMBaDz12ni6A9o+HiMNWHOrA0kdTh4ViqwNK1Yr/x+xJW5NvQ/Rpaf4CUcZizqCjWNyQLol7l0ZworJEqE5oks+06Caia3K8fMVO2tjU7MQdVNq/jMDHgRwEjopMSV8HM6ylQybJ+yHbpLn7obEh4nU2S5xTg==; s=purelymail2; d=purelymail.com; v=1; bh=68OLgqvk6extGiyDmn7a2hiFL4fxKZ0jU2j2XPje7Rg=; h=Feedback-ID:Received:Date:Message-Id:Subject:From:To;
-Feedback-ID: 1013395:40550:null:purelymail
-X-Pm-Original-To: linux-kernel@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 812241777;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Fri, 11 Dec 2026 02:27:32 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Mv13cLwF
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=O5B9dfE1qEMx/egWLktYbeRjTlkjOx4rtaUn8XUMh/g=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796956128; v=1; x=1797560928;
+ b=Mv13cLwF2Wb2+Tz5fgCEy0BCag4Y/LDveKFcL2sWi7s70BLzAyFFHPJCCEC+rL5Sy1Iv1GG1
+ JDip6cCJ9jU2wTiUJdEY9Mbf0QFH+BKXf3kYjyKPGUVMqFgRv2PT5JCwAKvdbTAeH14HYp0mu3a
+ t7ylbzH5uh9e3IpXFUtaOnWw=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 5ab44e42de28c92c;
+	Fri, 11 Dec 2026 02:28:48 +0000
+X-Mizu-Trace-ID: 5ab44e42de28c92c
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,67 +57,56 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2 2/4] selftests: cgroup: stop sending uninitialized
+ stack memory in tcp_server()
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261211-for-selftests-cgroup-v2-2-2b322c75c4d8@kylinos.cn>
+Date: Fri, 11 Dec 2026 10:28:20 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Tejun Heo <tj@kernel.org>,
+ =?utf-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
+ Shuah Khan <shuah@kernel.org>,
+ Mike Rapoport <rppt@linux.vnet.ibm.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Haifeng Xu <haifeng.xu@shopee.com>,
+ cgroups@vger.kernel.org,
+ linux-mm@kvack.org,
+ linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ Hongfu Li <lihongfu@kylinos.cn>
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 20:27:31 -0600
-Message-Id: <DNHJR9WACMLN.3M4CPHTUNQF8L@maxwelld.cc>
-Cc: "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
- <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Aurelien
- Jarno" <aurelien@aurel32.net>, <linux-hwmon@vger.kernel.org>,
- <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Jonathan
- Cameron" <jic23@kernel.org>, <linux-iio@vger.kernel.org>
-In-Reply-To: <947c659e-f88a-49ba-8d65-cfab70f16378@roeck-us.net>
-Subject: Re: [PATCH 1/2] hwmon: (pcf8591) convert to
- hwmon_device_register_with_info()
-From: "Maxwell Doose" <maxwell@maxwelld.cc>
-To: "Guenter Roeck" <linux@roeck-us.net>, "Miao Tianzhong"
- <3514767322@qq.com>
-X-Mailer: aerc 0.21.0-0-g5549850facc2
-References: <20261210-hwmon-pcf8591-v1-v1-0-c68a0f3b769b@qq.com>
- <20261210-hwmon-pcf8591-v1-v1-1-c68a0f3b769b@qq.com>
- <947c659e-f88a-49ba-8d65-cfab70f16378@roeck-us.net>
+Message-Id: <5C18E107-AE57-4BF7-89A2-CFB4DF8FCAB0@linux.dev>
+References: <20261211-for-selftests-cgroup-v2-0-2b322c75c4d8@kylinos.cn>
+ <20261211-for-selftests-cgroup-v2-2-2b322c75c4d8@kylinos.cn>
+To: Hongfu Li <hongfu.li@linux.dev>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-Hi Guenter,
 
-On Thu Dec 10, 2026 at 11:04 AM CST
-Guenter Roeck <linux@roeck-us.net> wrote:
 
-> Hi,
->
-> On Thu, Dec 10, 2026 at 08:24:21PM +0800, Miao Tianzhong wrote:
->> From: Miao Tianzhong <3514767322@qq.com>
->>=20
->> The pcf8591 driver registers its hwmon device with
->> hwmon_device_register() and creates the in*_input attributes by hand on
->> the i2c client device, so the attributes are not available in the
->> standard /sys/class/hwmon directory.
->>=20
->> Convert the driver to devm_hwmon_device_register_with_info(). The ADC
->> channels are described with HWMON_CHANNEL_INFO() and their attributes
->> are created by the hwmon core. is_visible() is used to keep the number
->> of exposed channels in sync with the input_mode module parameter. The
->> custom out0_enable and out0_output attributes are kept as an extra
->> attribute group on the hwmon device.
->>=20
->> While converting, check the return value of the initial control byte
->> write and of the SMBus helpers. A chip which does not answer now makes
->> probe fail instead of registering an unusable device.
->
-> Do you have a hardware monitoring use case for this chip ? It is a pure
-> A/D converter which should really reside in iio. The only reason for it
-> to exist as hwmon driver is that the IIO subsystem did not exist when the
-> driver was written.
->
-> I would very much prefer a rewrite as IIO driver if that is possible,
-> and declare the hwmon driver as deprecated / to be removed.
->
-> Thanks,
-> Guenter
->
+> On Dec 11, 2026, at 09:24, Hongfu Li <hongfu.li@linux.dev> wrote:
+>=20
+> From: Hongfu Li <lihongfu@kylinos.cn>
+>=20
+> tcp_server() declares a 1 MiB stack buffer inside its write loop and
+> hands it to write() without initializing it. tcp_client() throws the
+> received data away, but write() still copies the whole buffer to the
+> socket, so whatever the process left on its stack is sent to the peer,
+> and Valgrind reports the write() as using uninitialized memory.
+>=20
+> The payload is irrelevant; use a zero filled buffer instead, which =
+also
+> moves the 1 MiB buffer out of the function's stack frame.
+>=20
+> Fixes: 5f8f019380b8 ("selftests: cgroup/memcontrol: add basic test for =
+socket accounting")
+> Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
 
-I would be up for rewriting this for IIO. Anything to note about this
-specific driver that might make this complicated?
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-Thanks,
-Max
+Thanks.
+
