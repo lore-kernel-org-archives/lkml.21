@@ -1,97 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999079;
-	b=Eye7cRN8ULRjrA2buYEBMxYuW3ZP0WNzbq3LZHWsMfwOk3l7M2hqay45iIye29JUeBFl
-	 bo7/2gXq/mSxjHcwe/bp3ddZQBTVCeiBKuZ+MtzlChvbq4R04wot6VBj3C6JEM/Jl3Nap
-	 OuufwLdiqL4zb2sGnnM63cjHkj/353FDsEht4CK3iOltk65a6TG9q7rOih695lYq5bwlz
-	 TwTVXoH4hexJCbKJvqtL64pWw5HhDaV9EhUBVVFnLG+YfkrazDBQHUMBe3ju/DVUtTx1i
-	 QRjxC8BaN7vR31u9FV5dkwLTX4VwZ8Si/OH7yh322PdIbztmd9L239JRrwmauej1syQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999079;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796999085;
+	b=eaYrE/9h7/khEQUDx+86fe5clg6ao0llpX2QY84cilbL3JVtvA8vVt+YAkBqBbimy0vS
+	 G/KolINq35bT5/g4dVOCfrrXWDAB4CG2vsq2ZmNgSMhjMX/75N+36rkJzJdO7OOm+1u1g
+	 llql0Hkzi/QthiORB8TZlDUTyNDYzSdmXU3x8R7Ze6XCP+gjyIuO394PBPIY1G6p0YanL
+	 j1tQt2dp8K5ogKYT0/fEoX1h7EMzfmkeV0F7coy0UGBkVIjTdwoaaGnieM+5KPe+1sZrB
+	 0OZKcLSz5BFDCgG5sJ+B1ttQMd0BjeB4x7YPlHf9ySHwmYBTF+j4aiv4PDbibB0VnmQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999085;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=GT8ZZt0zwYQMmflsLtzqQ5Xg/Wzq9Ex/LeyZMOeZC9k=;
-	b=KfQ3SElw3yELBxarfIyN5airEcd66/PatTF1lIhPLFvUc4VPl6DxzlnHV6jmlf/BktMb
-	 AH5b1NQJ1nc2CpxmGM7/kzfLbMkvJAjGjowvI1jWMrjYJZX2erZeMOmC1+miwjFxM77c7
-	 6ivMd0vUT/saTp5QUwHrJTeQVDegMlI84Y/kbzgqnguZ0BLKfiqcR+cWOtIdUr9ZQQGdY
-	 BvUmZI8e+0f1ME2zgqseNcrVoULpd1mHh2aelHAALyfqjssbnRI+IdT49XA21NnYrhrCn
-	 5Q6r0QG5cQyL2YlJS7Ry4nFGwUIO/mgAW6XWjzUMQFkW4ta8Cd+NOgGEcOiEbN5sI0Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=TZIqp68b;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ZLfBgWJUVYzuc5h4HxwhXssOa+4T/y0AAoBeFjOsYT8=;
+	b=m/DMke+BGKGLS1TfNuROlVxtQxahLS2eaQ/jMLi+v5kzVgNiMMsRRauHZk7JMEujoGSQ
+	 OkgzBcYnVCWBfs37KjN78wYp6v7a8mrC3h2qtO0hhGT+DqD8IS/rBlLx/HDbK8pZ8I6zr
+	 UYqTyDWvVAo5YUVHW4GvZJLN3LackQ3hFgMmJW1xYEh//usuApT33MsuatT3JSL5a3weI
+	 DZ7ymmGY99h++cUeIJAotik0YKjAxgIGBiVhsHpDmN1wWcbAi/qhsvZLoJ1SX6im0x4yQ
+	 5rISikMXkJX/FThe3Qiysyd9vYUHLAIzjD1briSfSCMHUqgJh8k8Ph8W5s5CLn3vs0Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=037Z98Ei;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.51
+Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com [209.85.210.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C740D606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:24:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C740D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FFB6606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:24:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FFB6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=TZIqp68b
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e8253e8cc1so525628b3a.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:24:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=037Z98Ei
+Received: by mail-ot1-f51.google.com with SMTP id 46e09a7af769-7f421638271so115767a34.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:24:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796999084; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cMJZGSf+bxSwEWm9+MXycyvLXcfJk11CnykQGUf+vUhjrlwSQPutJvrjlkIet5YnIS
+         gMMSeiJ1+0rweQ4hTJbxk9zMtRANs5UU/eCzgugo826/Im4Q6EVykuxJuaEaQwKBb3xt
+         SJoWQPPvHpJrJGSwbf3IuG3O7FI8rX7VqtdUWEeRmlYjhbAAV5QU6nd2kommGq2Cqgtk
+         LDfZ/YflQhhM/AoidT+sNzI8LawS93CSeFb0iTHm8FZE8zRXpMF7bkA84vNLYG6sZ2gj
+         eTAP3pUCnGRoJP0LOdoiZ+Q7I0Nz/OOzhVGTreINPGzlzpLZtsBHPs+H4EWgbTBb/jdi
+         eIlw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ZLfBgWJUVYzuc5h4HxwhXssOa+4T/y0AAoBeFjOsYT8=;
+        fh=73liKK2myZDxrLWgLcjGn/uxeB2RMeGNKyqI1gnzOhI=;
+        b=WetxaaFDBHhZaqAcRHnCwpj03VzB5AqXvED3Clye6n+qhCd4FIGQvwDZvpjxHXCYj5
+         CkL85sjL9nAGiw8M0OCQA7Sb+NydUZlLlzwigOb1Irkji/ItRJPSCxz3N5jxe0kzhI/k
+         0aRIg4dy0NS+7emnpzrXGNJVySLPf6lmKpiTz3E9Y5nSA9mVpTFoYzIapsDNF+L1viQw
+         5EPrVmMt/zwzhkXMYQyWBZf6Zl4JMJM7pDGW6vYNGKdciJI7Psd/eh1e2tYLW6LgBL9z
+         OvNlozXjtwDI3zWasojinmTZSNdUZbNa/DcqZOJAJRIw1RpTr2qE0c5bZ/nVkDOb3usR
+         kA9w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796999078; x=1797603878; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796999084; x=1797603884; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=GT8ZZt0zwYQMmflsLtzqQ5Xg/Wzq9Ex/LeyZMOeZC9k=;
-        b=TZIqp68b80C8LjRICyrcmPtMuliTIzKL7OM9G/NDbpewKAh8i2IFJ4s8NA85kXgMBM
-         0FCB/OpsuzsU8ylAp+Bs7q0RppcHX1UxtuMdZFObcnajJLj/QMua7PisIYWbo2AF8Knp
-         B4PI2URsvBLkL+A3HsbqVOOPwFsTuQnPtXhcxxgmPs5J9oykNOMPnMKg2JBsiEDmmD4e
-         UjjaYhXVLMa/e3I/jEVyv0y0QWjf6MUZBxQEj6ISXfYMd1WYu1yNn30wFZqKjIEOXdRZ
-         5XtJQIG2BSanKjf/sywvmpC1w3Sa1YIUNK3PyDBWpMSNxt+q7gf7yDR6daaJRjzHGxLo
-         izMw==
+        bh=ZLfBgWJUVYzuc5h4HxwhXssOa+4T/y0AAoBeFjOsYT8=;
+        b=037Z98EicFJoxVh6gBh9QcBp09FejgzX8uVwB0Mt+IkGRj1ItMu6e/I4K9eHBiF4f4
+         EpJ6TNxDcEVOHgBgHbiVigMvohp7tD9sfQ6khJyrZBG6MMKtFvB5bl94WMMLIpQwcPeM
+         kSxHdT9KfaEJ92AhNszvyCnAllYGEtqaMWVmcUBrNkwd2wn827ps6HoIaQEHDgER86DX
+         X+atttzLeWq54GoVnCYKjh26jpEhX3FobO0b7932cUWMEgZWNzfq82ZRJs5K6I48eVj8
+         L+SgEfSKD42j1D81bqOJQgeG0gaBK8ywQvazsa740V9HnE94dMeZeJctxej6twAVjc8Z
+         VpTw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796999078; x=1797603878;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796999084; x=1797603884;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GT8ZZt0zwYQMmflsLtzqQ5Xg/Wzq9Ex/LeyZMOeZC9k=;
-        b=TJo5wSmmJ7s5+WDDmqr8uFwV+F7LF2yP8+FXOhoKKxKr98SJB5x2JDHgVK3Iax1S9+
-         qI6GWbHVMzewZWpi6l6CFyQMRcRVt1g5JbrteGt/SgZEbu9E6bJQkWz0Vk15sSa2dza+
-         qgVCto4R2W48+coDR//LSIVkx3gTUSPgHKlXx0cZZM5xrI74JRXvx5D2Asl7WIE90UWS
-         hesa8AnXctpINOJrfmxQ2tjD8jzgoMJSKSbrrH5HRG3XvxueOJ8pwHfIFcX4IXC+mIRA
-         +fWOWrQUboTPHlOhe1kH5x2N5hisSQVbJkaBQ5AVNLi3/97wA2n6lEZsivgK3e5Q0Hig
-         YcZQ==
-X-Forwarded-Encrypted: i=1; AL+hErGydgLm9rnHby/HCd4EMi7qLeIjupxplMf81UXzV3Ifckvzaggw+gmMUg7ygNMoRKut2McQaoyp/zL5hjk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGrEo8OIuk33slKLh455ZE7y8lzravf22kGOZ3A5UBF/BImR+vO
-	7+/XirklRlBnXb9H5vF7qx5Eryv2qq3Bib4cCEn3CZ2nb8YhIZpup6oUAqIuGAe2dzI=
-X-Gm-Gg: AZFdTZeJkf7PykE1L4zYCM9/TvIFB2bvU27Oz1yXyfnsPp1GzLiihpXvjWCBO4wQf00
-	1QiVSHrQPaMaSrTjjKV/s6dDjzvA99KjPIHdsDYOs9XZ4HtV+3LAo0EouquWb5hOUm2Z5ORnUlx
-	cpAuTceb9Gru423H+/tSEOyCEostEi4fRJUuvnnzR3kneN3Nf5G4jogW9aXOJLQg1kr8g2SUyok
-	ZIjwSOnvY5L8w9CfnAjTTXk1zuoO3w6vER3ozATQIuisYMAoC/eoXh4JWPPq43rCBwBIff9ClzN
-	CDihdNgVx9NLD5niYUU6sGpEr9hJE/1ViRcUmf+6FfA8603LAIgfghP8UlZpzezKqV82Iw0wHA+
-	jWpclQdbRfjJI0mWTI+E/TjHexJ5SdhjLFazDsHProa5K+kQBTxpnU32LVFpDfMEHMYawFv5O1l
-	JTlbSvOgq1ulpp+CPmAFX0kaLzfYrhsHbtiQn4LlQkBW6w5SG1DNKHa8NHbn/JRg1anyLtf8RtN
-	f4LZa4yHeLI0r4BQAY8DVjJ5GS4P7ludAAfz8PJLqLVFJv6OlBhFWBiyA+88rkUQEFW2O956ksu
-	ZEexvTHB/Ed/7/+sNLriNIDzj5NHtEki
-X-Received: by 2002:a17:90b:4b8d:b0:3b5:29e:11a1 with SMTP id 98e67ed59e1d1-3b8ba803ab0mr2594594a91.53.1796999077873;
-        Fri, 11 Dec 2026 06:24:37 -0800 (PST)
-Received: from p14s ([2604:3d09:148c:c800:c1ac:e3f3:c7f9:52c0])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b90e89a9sm2614336a91.0.2026.12.11.06.24.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 06:24:37 -0800 (PST)
-Date: Fri, 11 Dec 2026 08:24:34 -0600
-From: Mathieu Poirier <mathieu.poirier@linaro.org>
-To: Bhargav Joshi <j.bhargav.u@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Suman Anna <s-anna@ti.com>,
-	linux-remoteproc@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, goledhruva@gmail.com,
-	m-chawdhry@ti.com, daniel.baluta@gmail.com, simona.toaca@nxp.com
-Subject: Re: [PATCH v3] dt-bindings: remoteproc: ti,keystone-rproc: Convert
- to DT schema
-Message-ID: <axwHokvRLzM7Rpwq@p14s>
-References: <20261211-ti-keystone-rproc-v3-1-79a2d54db07c@gmail.com>
+        bh=ZLfBgWJUVYzuc5h4HxwhXssOa+4T/y0AAoBeFjOsYT8=;
+        b=uUelqXrNneZ/wBROjuyrpC7KpS+nHma65hafYeAEcnwtkDjjDTWDlFd/otYZNauGX0
+         eNZBlWIh77isSjBoW3+V2v6urYOtm08SeKW9ChsLFZlUgBd1kfZU25YEBv1KTrRIXjb/
+         uJkMn3VMdbOAEgSrG5m6JULESPjjnGekFVNbbcjLe2fX9NypjxT3jacHzHxWqnjGZhPK
+         V7SWoBtuKA1P6eKCRiMB4OwfMv7d1IQc0rXb3avKMKZ3SxZTQv1BZ4wsQCGJfHf9/jVY
+         ItGM2kL/iM9EsimsbOlIthZ3AGSWJGzd9ejBV/URHuIilWQ09fMuKAi/vBllAzB9DEjH
+         BT9Q==
+X-Forwarded-Encrypted: i=1; AL+hErGny5SakqihbCd9ZJ6Yu+m60pl/Iio+1VACLnh9crpLOgtGV1hBZINg2t+3zvLkjyi5G+naFOWpI61o4Dw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8DpoIVUpgdA1hUvtV8PVwSoJRBgB04CUJ6z+kXjAQ4y3IQs8ym
+	xO1TJ1iefuOHrWumLnfi1T8QVhM8JQhbiFjB7QiKJmMjC4JwyO+osE9pxJ45JxmSy+EURuDsTia
+	pEoIjwe+ZC4/Td8b1X1xwgo2jVgzHBJ8=
+X-Gm-Gg: AZFdTZcQ/Arzl9rY2ZlCAgLH6lJzTWqbaLO+3QklOLWoQ9eJIJgkf4dqYWKQER7rFFH
+	gxBBmZDzDz/QsfVLwnYCNqBCwgzUS/OKLk9zlW5KqlkQ+fGqsAFzdGe4WVHR0jzfYpgYOL75iis
+	QVRRVQUEelskwOggnlwREw+7xF2Y2gGO6xy7U0RDuJCUe+gfjMOJuxvLQxFO7F5EjNzk0QTfnUp
+	qULjfBT8h6K9M3C/VMWc3UcINpkCisGLkhtMp8qLEYwelPGrff6pcZZF4BIQ102t3UUxieKwHk8
+	FBfrqBhFAm2uYYclzbdeXD/XNAc4RyMgDtthhlwj1f2WHr6WyLfIvn+JE46DvJHHE6OKcDNaSOw
+	N6LsMHmZFScifAXfk5KO5fTwTxGuxE/XCG49XihiQ9ofR3MJtjmq9gL/0jSaaE5Sg44JVmyCQ+q
+	0QbSJ9EpYy0UxZ2+TZvUjCKJ8iFsnE+4/wfxSj9+I5iLIihO7tKKMuiebD5nw=
+X-Received: by 2002:a05:6820:c0c9:10b0:6d4:d6ba:c744 with SMTP id
+ 006d021491bc7-71c4cc272d1mr2359167eaf.0.1796999084124; Fri, 11 Dec 2026
+ 06:24:44 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,362 +105,129 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211-ti-keystone-rproc-v3-1-79a2d54db07c@gmail.com>
+References: <20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com>
+ <20261209-amd-staging-drm-next-v2-1-8d301401c16b@amd.com> <6e446e3e-1cde-4121-a6f2-2582b00b94ec@amd.com>
+ <27e4d10c-992d-4c61-b690-b46d9d44269a@kernel.org> <06304278-540e-4326-8475-0fa0ecb51ef2@amd.com>
+ <179691164619.136079.9426672205250245524@jlahtine-mobl> <1edd47f1-2d0c-4905-afd3-04c518d64d67@amd.com>
+ <179697451416.14906.4974993424935964073@jlahtine-mobl>
+In-Reply-To: <179697451416.14906.4974993424935964073@jlahtine-mobl>
+From: Alex Deucher <alexdeucher@gmail.com>
+Date: Fri, 11 Dec 2026 09:24:32 -0500
+X-Gm-Features: Aa3M54pG0UsfqISctzZ27a9yDSWYnof6YC4v0IQ54FF8dQVETl0vXnHH0hYeRkE
+Message-ID: <CADnq5_Pdj1Drw_r3==SRQmdig4BsZfS+Ax+rW+RTQgvmwE9hng@mail.gmail.com>
+Subject: Re: [PATCH v2 1/6] drm/sysfs: add a gpu_type attribute
+To: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Cc: "Lazar, Lijo" <lijo.lazar@amd.com>, Alex Deucher <alexander.deucher@amd.com>, 
+	=?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+	Danilo Krummrich <dakr@kernel.org>, David Airlie <airlied@gmail.com>, 
+	Jani Nikula <jani.nikula@linux.intel.com>, Lyude Paul <lyude@redhat.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Mario Limonciello <mario.limonciello@amd.com>, Mario Limonciello <superm1@kernel.org>, 
+	Matthew Brost <matthew.brost@intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Rodrigo Vivi <rodrigo.vivi@intel.com>, Simona Vetter <simona@ffwll.ch>, 
+	=?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, Tvrtko Ursulin <tursulin@ursulin.net>, 
+	amd-gfx@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
+	intel-xe@lists.freedesktop.org, nouveau@lists.freedesktop.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 02:48:03AM +0530, Bhargav Joshi wrote:
-> Convert TI Keystone DSP remoteproc binding from legacy text format to DT
-> schema. No functional changes are introduced during conversion.
-> 
-> Signed-off-by: Bhargav Joshi <j.bhargav.u@gmail.com>
-> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-> ---
-> Changes in v3:
-> - Rebased to latest rproc-next branch 
-> - Link to v2: https://lore.kernel.org/r/20261029-ti-keystone-rproc-v2-1-7fac1d72f4b3@gmail.com
-> 
-> Changes in v2:
-> - Removed unnecessary refferences.
-> - Rebased to latest mainline.
-> - Link to v1: https://lore.kernel.org/r/20261006-ti-keystone-rproc-v1-1-41f7f078b44e@gmail.com
-> ---
->  .../bindings/remoteproc/ti,keystone-rproc.txt      | 182 ---------------------
->  .../bindings/remoteproc/ti,keystone-rproc.yaml     | 126 ++++++++++++++
->  2 files changed, 126 insertions(+), 182 deletions(-)
-> 
+On Fri, Dec 11, 2026 at 2:51=E2=80=AFAM Joonas Lahtinen
+<joonas.lahtinen@linux.intel.com> wrote:
+>
+> Quoting Mario Limonciello (2026-12-10 16:25:43)
+> >
+> >
+> > On 12/10/26 08:07, Joonas Lahtinen wrote:
+> > > Quoting Lazar, Lijo (2026-12-10 08:06:45)
+> > >>
+> > >>
+> > >> On 10-Dec-26 11:07 AM, Mario Limonciello wrote:
+> > >>>
+> > >>>
+> > >>> On 12/9/26 11:28 PM, Lazar, Lijo wrote:
+> > >>>>
+> > >>>>
+> > >>>> On 10-Dec-26 2:15 AM, Mario Limonciello wrote:
+> > >>>>> Userspace has no generic way to tell whether a DRM device is a
+> > >>>>> discrete or an integrated GPU.  A sysfs file can be read directly=
+ by
+> > >>>>> scripts and udev rules, while an IOCTL needs a program to open th=
+e
+> > >>>>> device and issue it.
+> > >>>>>
+> > >>>>> Add a gpu_type enum to struct drm_device that drivers can set bef=
+ore
+> > >>>>> registering the device, and expose it as a read-only gpu_type fil=
+e on
+> > >>>>> the card and render nodes.  It reads "integrated" or "discrete".
+> > >>>>>
+> > >>>>> The file is only present when a driver sets the type, so a driver=
+ that
+> > >>>>> has not been converted does not report a wrong answer.
+> > >>>>>
+> > >>>>> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+> > >>>>> ---
+> > >>>>>    Documentation/ABI/testing/sysfs-class-drm |  9 ++++++++
+> > >>>>>    drivers/gpu/drm/drm_sysfs.c               | 38 +++++++++++++++=
++++++
+> > >>>>> + ++++++++++
+> > >>>>>    include/drm/drm_device.h                  | 25 +++++++++++++++=
++++++
+> > >>>>>    3 files changed, 72 insertions(+)
+> > >>>>>
+> > >>>>> diff --git a/Documentation/ABI/testing/sysfs-class-drm b/
+> > >>>>> Documentation/ABI/testing/sysfs-class-drm
+> > >>>>> index d23fed5e29a74..fc28b32357293 100644
+> > >>>>> --- a/Documentation/ABI/testing/sysfs-class-drm
+> > >>>>> +++ b/Documentation/ABI/testing/sysfs-class-drm
+> > >>>>> @@ -6,3 +6,12 @@ Description:
+> > >>>>>            used to display the boot sequence.  If a display conne=
+cted to
+> > >>>>>            the device was used to display the boot sequence the f=
+ile will
+> > >>>>>            be present and contain "1".
+> > >>>>> +
+> > >>>>> +What:        /sys/class/drm/.../gpu_type
+> > >>>>
+> > >>>> Can this be made as a generic dev_type?
+> > >>>>
+> > >>>> Thanks,
+> > >>>> Lijo
+> > >>>>
+> > >>>
+> > >>> Yeah of course.  Where are you going with this?  I wonder is the en=
+um
+> > >>> sufficient enough when making this generic?
+> > >>
+> > >> I thought accel type (+ any variants) could use the same.
+> > >
+> > > dev_type with "iGPU" or "dGPU" returns for integrated and discrete
+> > > GPUs respectively might make this easier to consume, indeed.
+> > >
+> >
+> > As we have other types of accelerators besides GPUs, I'm cautious to us=
+e
+> > GPU in the name.
+>
+> But that'd be only returned for the GPU devices? I'd assume you would
+> then return "iNPU", "dTPU" or whatever for other class of devices.
+>
+> > That's why I intentionally picked 'integrated' and 'discrete'.
+>
+> I'm not sure the classification of integrated vs. discrete is that
+> clear cut outside of GPUs, or even within GPUs.
+>
+> Is it memory access over PCIe vs UMA? Is it presence of VRAM? What
+> about accelerator without UMA but no VRAM? Being on same SoC as CPU?
+>
+> If it's about UMA or not, then wouldn't it make more sense to call
+> it "is_uma" or something along those lines.
+>
 
-Applied.
+Maybe instead of type, the attribute should be local_memory or
+dev_memory or something like that?  I think the presence of local
+memory is what we are trying to convey here?
 
-Thanks,
-Mathieu
-
-> diff --git a/Documentation/devicetree/bindings/remoteproc/ti,keystone-rproc.txt b/Documentation/devicetree/bindings/remoteproc/ti,keystone-rproc.txt
-> deleted file mode 100644
-> index 94f4508c8b0c5..0000000000000
-> --- a/Documentation/devicetree/bindings/remoteproc/ti,keystone-rproc.txt
-> +++ /dev/null
-> @@ -1,182 +0,0 @@
-> -TI Keystone DSP devices
-> -=======================
-> -
-> -The TI Keystone 2 family of SoCs usually have one or more (upto 8) TI DSP Core
-> -sub-systems that are used to offload some of the processor-intensive tasks or
-> -algorithms, for achieving various system level goals.
-> -
-> -These processor sub-systems usually contain additional sub-modules like L1
-> -and/or L2 caches/SRAMs, an Interrupt Controller, an external memory controller,
-> -a dedicated local power/sleep controller etc. The DSP processor core in
-> -Keystone 2 SoCs is usually a TMS320C66x CorePac processor.
-> -
-> -DSP Device Node:
-> -================
-> -Each DSP Core sub-system is represented as a single DT node, and should also
-> -have an alias with the stem 'rproc' defined. Each node has a number of required
-> -or optional properties that enable the OS running on the host processor (ARM
-> -CorePac) to perform the device management of the remote processor and to
-> -communicate with the remote processor.
-> -
-> -Required properties:
-> ---------------------
-> -The following are the mandatory properties:
-> -
-> -- compatible:		Should be one of the following,
-> -			    "ti,k2hk-dsp" for DSPs on Keystone 2 66AK2H/K SoCs
-> -			    "ti,k2l-dsp" for DSPs on Keystone 2 66AK2L SoCs
-> -			    "ti,k2e-dsp" for DSPs on Keystone 2 66AK2E SoCs
-> -			    "ti,k2g-dsp" for DSPs on Keystone 2 66AK2G SoCs
-> -
-> -- reg:			Should contain an entry for each value in 'reg-names'.
-> -			Each entry should have the memory region's start address
-> -			and the size of the region, the representation matching
-> -			the parent node's '#address-cells' and '#size-cells' values.
-> -
-> -- reg-names:		Should contain strings with the following names, each
-> -			representing a specific internal memory region, and
-> -			should be defined in this order,
-> -			     "l2sram", "l1pram", "l1dram"
-> -
-> -- ti,syscon-dev:	Should be a pair of the phandle to the Keystone Device
-> -			State Control node, and the register offset of the DSP
-> -			boot address register within that node's address space.
-> -
-> -- resets:		Should contain the phandle to the reset controller node
-> -			managing the resets for this device, and a reset
-> -			specifier. Please refer to either of the following reset
-> -			bindings for the reset argument specifier as per SoC,
-> -			Documentation/devicetree/bindings/reset/ti,syscon-reset.yaml
-> -			    for 66AK2HK/66AK2L/66AK2E SoCs or,
-> -			Documentation/devicetree/bindings/reset/ti,sci-reset.yaml
-> -			    for 66AK2G SoCs
-> -
-> -- interrupts: 		Should contain an entry for each value in 'interrupt-names'.
-> -			Each entry should have the interrupt source number used by
-> -			the remote processor to the host processor. The values should
-> -			follow the interrupt-specifier format as dictated by the
-> -			'interrupt-parent' node. The purpose of each is as per the
-> -			description in the 'interrupt-names' property.
-> -
-> -- interrupt-names:	Should contain strings with the following names, each
-> -			representing a specific interrupt,
-> -			    "vring" - interrupt for virtio based IPC
-> -			    "exception" - interrupt for exception notification
-> -
-> -- kick-gpios: 		Should specify the gpio device needed for the virtio IPC
-> -			stack. This will be used to interrupt the remote processor.
-> -			The gpio device to be used is as per the bindings in,
-> -			Documentation/devicetree/bindings/gpio/ti,keystone-dsp-gpio.yaml
-> -
-> -SoC-specific Required properties:
-> ----------------------------------
-> -The following are mandatory properties for Keystone 2 66AK2HK, 66AK2L and 66AK2E
-> -SoCs only:
-> -
-> -- clocks: 		Should contain the device's input clock, and should be
-> -			defined as per the bindings in,
-> -			Documentation/devicetree/bindings/clock/ti,keystone,psc-clock.yaml
-> -
-> -The following are mandatory properties for Keystone 2 66AK2G SoCs only:
-> -
-> -- power-domains:	Should contain a phandle to a PM domain provider node
-> -			and an args specifier containing the DSP device id
-> -			value. This property is as per the binding,
-> -			Documentation/devicetree/bindings/soc/ti/sci-pm-domain.yaml
-> -
-> -Optional properties:
-> ---------------------
-> -
-> -- memory-region:	phandle to the reserved memory node to be associated
-> -			with the remoteproc device. The reserved memory node
-> -			can be a CMA memory node, and should be defined as
-> -			per the bindings in
-> -			Documentation/devicetree/bindings/reserved-memory/reserved-memory.txt
-> -
-> -
-> -Examples:
-> ----------
-> -
-> -1.
-> -	/* 66AK2H/K DSP aliases */
-> -	aliases {
-> -		rproc0 = &dsp0;
-> -		rproc1 = &dsp1;
-> -		rproc2 = &dsp2;
-> -		rproc3 = &dsp3;
-> -		rproc4 = &dsp4;
-> -		rproc5 = &dsp5;
-> -		rproc6 = &dsp6;
-> -		rproc7 = &dsp7;
-> -	};
-> -
-> -	/* 66AK2H/K DSP memory node */
-> -	reserved-memory {
-> -		#address-cells = <2>;
-> -		#size-cells = <2>;
-> -		ranges;
-> -
-> -		dsp_common_memory: dsp-common-memory@81f800000 {
-> -			compatible = "shared-dma-pool";
-> -			reg = <0x00000008 0x1f800000 0x00000000 0x800000>;
-> -			reusable;
-> -		};
-> -	};
-> -
-> -	/* 66AK2H/K DSP node */
-> -	soc {
-> -		dsp0: dsp@10800000 {
-> -			compatible = "ti,k2hk-dsp";
-> -			reg = <0x10800000 0x00100000>,
-> -			      <0x10e00000 0x00008000>,
-> -			      <0x10f00000 0x00008000>;
-> -			reg-names = "l2sram", "l1pram", "l1dram";
-> -			clocks = <&clkgem0>;
-> -			ti,syscon-dev = <&devctrl 0x40>;
-> -			resets = <&pscrst 0>;
-> -			interrupt-parent = <&kirq0>;
-> -			interrupts = <0 8>;
-> -			interrupt-names = "vring", "exception";
-> -			kick-gpios = <&dspgpio0 27 0>;
-> -			memory-region = <&dsp_common_memory>;
-> -		};
-> -
-> -	};
-> -
-> -2.
-> -	/* 66AK2G DSP alias */
-> -	aliases {
-> -		rproc0 = &dsp0;
-> -	};
-> -
-> -	/* 66AK2G DSP memory node */
-> -	reserved-memory {
-> -		#address-cells = <2>;
-> -		#size-cells = <2>;
-> -		ranges;
-> -
-> -		dsp_common_memory: dsp-common-memory@81f800000 {
-> -			compatible = "shared-dma-pool";
-> -			reg = <0x00000008 0x1f800000 0x00000000 0x800000>;
-> -			reusable;
-> -		};
-> -	};
-> -
-> -	/* 66AK2G DSP node */
-> -	soc {
-> -		dsp0: dsp@10800000 {
-> -			compatible = "ti,k2g-dsp";
-> -			reg = <0x10800000 0x00100000>,
-> -			      <0x10e00000 0x00008000>,
-> -			      <0x10f00000 0x00008000>;
-> -			reg-names = "l2sram", "l1pram", "l1dram";
-> -			power-domains = <&k2g_pds 0x0046>;
-> -			ti,syscon-dev = <&devctrl 0x40>;
-> -			resets = <&k2g_reset 0x0046 0x1>;
-> -			interrupt-parent = <&kirq0>;
-> -			interrupts = <0 8>;
-> -			interrupt-names = "vring", "exception";
-> -			kick-gpios = <&dspgpio0 27 0>;
-> -			memory-region = <&dsp_common_memory>;
-> -		};
-> -	};
-> diff --git a/Documentation/devicetree/bindings/remoteproc/ti,keystone-rproc.yaml b/Documentation/devicetree/bindings/remoteproc/ti,keystone-rproc.yaml
-> new file mode 100644
-> index 0000000000000..79510abae8ea7
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/remoteproc/ti,keystone-rproc.yaml
-> @@ -0,0 +1,126 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/remoteproc/ti,keystone-rproc.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: TI Keystone DSP devices
-> +
-> +maintainers:
-> +  - Suman Anna <s-anna@ti.com>
-> +
-> +description: >
-> +  The TI Keystone 2 family of SoCs usually have one or more (up to 8) TI DSP
-> +  Core sub-systems that are used to offload some of the processor-intensive
-> +  tasks or algorithms, for achieving various system level goals.
-> +
-> +  These processor sub-systems usually contain additional sub-modules like L1
-> +  and/or L2 caches/SRAMs, an Interrupt Controller, an external memory
-> +  controller, a dedicated local power/sleep controller etc. The DSP processor
-> +  core in Keystone 2 SoCs is usually a TMS320C66x CorePac processor.
-> +
-> +  Each DSP Core sub-system is represented as a single DT node, and should also
-> +  have an alias with the stem 'rproc' defined. Each node has a number of
-> +  required or optional properties that enable the OS running on the host
-> +  processor (ARM CorePac) to perform the device management of the remote
-> +  processor and to communicate with the remote processor.
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - ti,k2hk-dsp
-> +      - ti,k2l-dsp
-> +      - ti,k2e-dsp
-> +      - ti,k2g-dsp
-> +
-> +  reg:
-> +    minItems: 3
-> +    maxItems: 3
-> +
-> +  reg-names:
-> +    items:
-> +      - const: l2sram
-> +      - const: l1pram
-> +      - const: l1dram
-> +
-> +  interrupts:
-> +    minItems: 2
-> +    maxItems: 2
-> +
-> +  interrupt-names:
-> +    items:
-> +      - const: vring
-> +      - const: exception
-> +
-> +  ti,syscon-dev:
-> +    description: Phandle and offset to syscon device
-> +    $ref: /schemas/types.yaml#/definitions/phandle-array
-> +    items:
-> +      - items:
-> +          - description: Phandle to Keystone Device State Control node
-> +          - description: offset of the DSP boot address register
-> +
-> +  resets:
-> +    maxItems: 1
-> +
-> +  kick-gpios:
-> +    maxItems: 1
-> +    description:
-> +      GPIO used by the virtio IPC stack to interrupt the remote processor.
-> +
-> +  memory-region:
-> +    maxItems: 1
-> +    description:
-> +      Reserved memory node can be CMA memory node.
-> +
-> +  clocks:
-> +    maxItems: 1
-> +
-> +  power-domains:
-> +    maxItems: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - reg-names
-> +  - interrupts
-> +  - interrupt-names
-> +  - ti,syscon-dev
-> +  - resets
-> +  - kick-gpios
-> +
-> +allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: ti,k2g-dsp
-> +    then:
-> +      properties:
-> +        clocks: false
-> +      required:
-> +        - power-domains
-> +    else:
-> +      properties:
-> +        power-domains: false
-> +      required:
-> +        - clocks
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    dsp@10800000 {
-> +      compatible = "ti,k2g-dsp";
-> +      reg = <0x10800000 0x00100000>,
-> +            <0x10e00000 0x00008000>,
-> +            <0x10f00000 0x00008000>;
-> +      reg-names = "l2sram", "l1pram", "l1dram";
-> +      power-domains = <&k2g_pds 0x0046>;
-> +      ti,syscon-dev = <&devctrl 0x844>;
-> +      resets = <&k2g_reset 0x0046 0x1>;
-> +      interrupts = <0>, <8>;
-> +      interrupt-names = "vring", "exception";
-> +      kick-gpios = <&dspgpio0 27 0>;
-> +      memory-region = <&dsp_common_memory>;
-> +    };
-> 
-> ---
-> base-commit: c99cabea3293fbd873eeaafbd6d9dad9bc6eabb7
-> change-id: 20261006-ti-keystone-rproc-4e3b8f328662
-> 
-> Best regards,
-> --  
-> Bhargav
-> 
+Alex
