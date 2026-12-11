@@ -1,69 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991723;
-	b=3eKsjxPFRYNdyslDmq+/iMDHlUGM4HOUb9sxgnH0lgyvlTTWq2oazPYmdbHxrCfsKoiS
-	 ALu2BFuoM4aif1rlLuy7HHZiXRuS43c1NVYTrJ2PrWyvwXBQ2zC6tyZR9MUjOg/xW1sZ6
-	 nBpVPRm/+HTf9ecuSWL1HcuEB2/euGXDZJ/2yNp+29LlRZeiUO3NnHlekm8R9zE62PyFg
-	 1wLumwEwhNYgO3+cFq7PTS3dHNlpD8JGvUFNrMGPz8fH0EkZfHaEpEV8M36TavRCmQl/T
-	 7pozY157hdgUXubNY87K8D2HqUYfJjJAwsoOYNbFk5nLvivf1VWgeCwNFMvlYVSlQ9A==
+	t=1796991777;
+	b=4CZX/4Il1l7IT3KEPxo/vykv8tAdNW5vrLvhl4x+ZHltBZ+n6A1AfZH+pw9F3fKEz/i2
+	 5OtPOqpz1ZOz4lc/5qyZPgdHxnA/+TV5sl8upuFyMLy+nmMFcNwdnl9lPnbko8olKJkCe
+	 oEiNmIygOakFwwRBeO/57LPz5QQDh653jng4MyINvy2tMCLN0NE0FEq0bki/rt1rLJMML
+	 zT8517ano3KZ02yzxnrRwDOSkkyZ7QKY37DjFJfWUFNdN5xP0breA+eBCfrmTllsmjL5l
+	 wXaS5KpcTsBe8lhE3jRvswCE0ki1XR5oxlBmsXGU5GJdlOUC6kHxfBwWZgbssMc525Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991723;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
-	bh=zotSfzKh/QSKY85pxIXYMjpDGr7lRCg23d4kcwq50OA=;
-	b=cvqIylON33uLISDozryXnVyAttL3i9EIcuRqa0pk3Fw7GHhUl5j0u/G+Vpt3FKzmZaE1
-	 L6OSUjgiR6NsgJJ1qBpDNX6A0YBxv1TLDxzLcdB6M/5PpsWDFeHyyEZ/6WOFZ8OH350M3
-	 GS/Ius0yUOxiG5LvJJJ7QkM5+8cLephUvFiNfdV6bq4LrzJe3SqcX+kaBBgrjCpzxlFOi
-	 YSgViyJBa/sSSsWYFiE1D4fGHfL5gtXhXxWCSrtnQeFaEZ8HqiPjzdmnMwbUhqfVgpxD6
-	 chNgGqCKNtEArcOnpzjAKVP4YoG9H0NDYjBztIO+gcNz+X00FHLhYP7ZcWzf4EwLWjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991777;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=KOzPV0X18PLIh7OLktvQwehDv21aX3HihnS9wY/ljGc=;
+	b=h2BlHQgae4GWVboEMkg/flY87fbxSabd/y9BSVl/ZFtIJFx9761EpsCjYRTgj0DKT4cU
+	 9KLAP3IVg6mr5oZaXbKLji76yh4FaE5+N75XoNlQCLmbSFBMINNX9Sddlr5tk1vqab5MR
+	 pfEqyFwTFZNEBb/XhrRkEBkMyzn3o9dbnolrUm9Wpww9YSx0AgN0yybb97x7HfO7H51C0
+	 G2npNzfI/+1nj5OcTDNnp28LzXE6H0DjY+ox2by3VlztB0rVmhD4R60bFnThL4aphxY2J
+	 fQNaQ2Kt06zGp2Mjt33vEM4vShOq53qJ829bVn9Oyg8V+/8UIPh/nF3/W5u7zu6urug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=RykYl0jz;
-	arc=none smtp.remote-ip=188.68.63.102
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=smail.nju.edu.cn;
+	spf=pass smtp.mailfrom=smail.nju.edu.cn;
+	dkim=pass header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b="Es6PAc/a";
+	arc=none smtp.remote-ip=54.92.39.34
+Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E887F606A31D;
-	Fri, 11 Dec 2026 12:22:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E887F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03A4B606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:22:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03A4B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=smail.nju.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=smail.nju.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=RykYl0jz
-Received: from mors-relay-2502.netcup.net (localhost [127.0.0.1])
-	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jm7wx5nlvz6QVM;
-	Fri, 11 Dec 2026 13:21:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796991713;
-	bh=NIARvfK3irzZEpNxrFVTF5RpB92nM53d6kMHUVBQxx4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=RykYl0jznrgFW2xtgZT0Apnwifo+N+4AjWrXbGGd7okbZaX+YwmSkaLc+9/7X4ZO8
-	 NC6PaF0gymPARorxNqsGLgVHr/nDTnL32Uht3QGguXMjcN+VJGU2xu1/U8qftM0w4g
-	 tCtTc1H7WRuqZNQjdhJA15DYF6viT/MbsYyzMtXHIOxYYN4ZCPW3+HtWH0pKb1sWZH
-	 qg1mvUPNhUvLB/K3K6Jmaj1Le9zYxGY97zIM91mx5Byosoq9/OzH5x91Jnvey9IxKE
-	 DsQwmPfBVl/oUt1VmqaY4FgvG7AiFZD3O2fe/1vGX3UhmOE4mwWcRPA1kRQLqihoZ1
-	 B0hEHTVI6UPPg==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jm7wx4xxKz4y0M;
-	Fri, 11 Dec 2026 13:21:53 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jm7wv6ZPpz8svJ;
-	Fri, 11 Dec 2026 13:21:51 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 663265F791;
-	Fri, 11 Dec 2026 13:21:26 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <3f537a73-0167-4343-a000-24eeb77c2890@leemhuis.info>
-Date: Fri, 11 Dec 2026 13:21:24 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=Es6PAc/a
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=smail.nju.edu.cn;
+	s=iohv2404; t=1796991753;
+	bh=KOzPV0X18PLIh7OLktvQwehDv21aX3HihnS9wY/ljGc=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=Es6PAc/ayfQ//rdAyRKdCEIt2EvunF0BPdKeZdGWGw+YeapWWpulXLcHUYR2YB7Zw
+	 62L7laIjeeaYnwyrZasXYMyk0Bms8+jY2raMPcZBbbJENG4w7Ic8F1CnGfwwheug5i
+	 1xsKcQfSh+wUyTrCkUMkPVM82cFuqmvYyGDp6i0c=
+X-QQ-mid: zesmtpsz4t1796991740t1d19bce1
+X-QQ-Originating-IP: jrE0NYnnU6g/F/NWFih2s1BFsFBWj7bK3/kDog4+gvU=
+Received: from hepeiyang-vm.wu.lxd ( [114.212.83.113])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Fri, 11 Dec 2026 20:22:17 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 6595846395876144666
+EX-QQ-RecipientCnt: 14
+From: Peiyang He <peiyang_he@smail.nju.edu.cn>
+To: Lyude Paul <lyude.paul@maintainer.cc>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Mary Guillemard <mary@mary.zone>,
+	Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>,
+	James Jones <jajones@nvidia.com>,
+	nouveau@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Peiyang He <peiyang_he@smail.nju.edu.cn>
+Subject: [RFC PATCH] drm/nouveau/uvmm: use valid_domains in select_page_shift
+Date: Fri, 11 Dec 2026 20:22:01 +0800
+Message-ID: <A12FB3660A114EBE+20261211122201.2892447-1-peiyang_he@smail.nju.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,78 +78,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] mfd: rk8xx: Pinebook Pro (RK3399/RK808) fails to
- power off completely since v7.3.6
-To: "Sally A.haj" <sallysocial-int@yahoo.com>,
- Eric Anderson <ejona86@gmail.com>, Lee Jones <lee@kernel.org>,
- Heiko Stuebner <heiko@sntech.de>
-Cc: Sasha Levin <sashal@kernel.org>, linux-rockchip@lists.infradead.org,
- stable@vger.kernel.org, regressions@lists.linux.dev,
- linux-kernel@vger.kernel.org, Pavel Skripkin <paskripkin@gmail.com>
-References: <065715c1d0a40709680e50b84bb62803a34da4fb.camel.ref@yahoo.com>
- <065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: 
- <179699168688.2547393.11830410467236300912@mxe9fb.netcup.net>
-X-NC-CID: byNtbafttdMX0f+M1DgNTKSiBSQ8kGRBxgGGzKHi8ql4aARXzf8=
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpsz:smail.nju.edu.cn:qybglogicsvrsz:qybglogicsvrsz4b-0
+X-QQ-XMAILINFO: MeFNLUIt+GJ0Hqqmf+mruVXnqjFKWeqHbNEKNSq06V7Z9QZkvF1jwRiX
+	tVubGoA2LhI/UoaHvlVGAUGDDa2dVTuvWBMHi0lJXQPZX/ZqgbUaPjjB2SW4hO7Fm/QfuZN
+	nNYwVK18RPlirAzzI56aY4WMY4uded1hPNKFGFR8zdo8pfvUnHt9O2+NEJYHVnTU+PykD50
+	m/21ykt6CbC4NpJEhIrYM8rx6MUS+c6DpX7V4sA9gdLxKmQeTx5tlzCrPWgc959/XKqSs6q
+	uItTU3iXvgjYFTgUWK/DDYQlzbypp8TtMNv/+O/yJg+jI+zwFa1AKDhWxbep0SLQggvmsj6
+	Na5uQp4BNFGbX0lbnFYwW10KAS4kBmI4ay0HUCB1V6WGUqdGbEgcRmAYHx9iyJhoESsGI+Z
+	am7t8RGMHeLcT8sLvBz6ln9Ygyet3ZMLd4Cs54rdns79Yf0CnRMdBDmnndobpEJq+v/kmzF
+	yhfKswZjFGavqlmE1i6ZnsPp9cbDaYnFB3uoFTbrHtTZngTfbNsrHeSeBTCNj/cBLul6wNm
+	hGaoWtayM2801WLXxqwFUbIzCkF+qbCnzWFnQMCnfMNpN3TgIq8grRY+5DokmiXR5JcmYyO
+	e44aZp6dDVzYaUA6Lb2sRgmzutAOuyB2kZWJncTAOgMNg1fuhZScfDlTJOlSuedo90LweAy
+	YZnu31JVeGDk/CM/c7lsaM1yfLOGUpXrkuhB2Wf09KDGQeaJ4yJ88G509CpaFCP87yh5a8F
+	r3mt0IT1nCnDafmy3B8bFI4Iu2X8RJj+tgkxEYkBLhvKAiFO2F7Rq9oSMU6o9OO8ps+1/4M
+	H6uIbQ0q+fopihUk5CgE6wWCRbcXXwg+8u9IaQWaoJKBhNyVEDmZPCd0DkN6rLU/ZSM9SNn
+	Ho/0YiKijiJqHRj3+VbMsC+TXvxTYYlN0LUD9J1piZ53qLRuWQEdMp5/Selgz76q2J0ZcUP
+	sLZfZn5Wxnafx5PF+uFpLMeeNTFXKiwNmCMSWFudllMHHh4c6GW6dXF2jSOCrYNKX2t8j+X
+	fkLg8tEysgqWlIkiSk2S+VH+HPXsjTEVgKsAMQp/+0I2jX8UdERId0PuFMy4w=
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+X-QQ-RECHKSPAM: 0
 
-On 12/11/26 07:21, Sally A.haj wrote:
-> 
-> After upgrading from Linux 7.3.5 to 7.3.6 on a Pine64 Pinebook Pro
-> (RK3399 + RK808 PMIC), `poweroff` no longer powers the hardware off
-> completely.
-> 
-> Symptoms:
-> - Userspace shutdown (systemd) completes cleanly in ~4 seconds and the
->   display turns off.
-> - However, the board remains partially powered: faint electrical/coil
->   noise is audible from the underside of the laptop, and leaving the
->   laptop powered off for 2-3 days drains the battery to 0% (observed
->   twice: 33% -> 0% over 72h, and 22% -> 0% over 64h).
-> - Booting back into 7.3.5 and running `poweroff` powers the laptop off
->   completely (completely silent).
-> 
-> Hardware & environment:
-> - Device: Pine64 Pinebook Pro (rk3399-pinebook-pro.dtb)
-> - PMIC: Rockchip RK808 on i2c0 (i2c@ff3c0000/pmic@1b, system-power-
-> controller)
-> - Storage: NVMe SSD (BIWIN CE430T5D100-512G on RK3399 PCIe)
-> - Boot: UEFI + GRUB (Debian forky/sid arm64)
-> - Last known good: 7.3.5 (Debian linux-image-7.3.5+deb14-arm64 7.3.5-1)
-> - First known bad: 7.3.6 (Debian linux-image-7.3.6+deb14-arm64 7.3.6-1)
-> 
-> Suspected commit:
-> Between 7.3.5 and 7.3.6, the only rk8xx / rk3399 poweroff change is:
->   128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic
-> phase")
->   (backported to 7.3.6 as 725b4ba6e592)
+select_page_shift() runs during VM_BIND prepare/unwind before
+bind_lock_validate() locks the BO's dma_resv or validates its placement.
+When the mapping alignment does not fit nvbo->page, it casts
+nvbo->bo.resource via nouveau_mem() and reads mem->mem.type. This
+exposes two UAF paths (see the Link tag for logs):
 
-Not my area of expertise, but FWIW: Pavel (now CCed) submitted a fix for
-128115b520c6, but that was not applied yet anywhere afaics -- and I'm
-wondering if it might be related.
+1. Type confusion on TTM_PL_SYSTEM resources: a BO currently in
+   TTM_PL_SYSTEM (e.g. created without VRAM/GART domains or evicted to
+   system memory) is backed by a plain struct ttm_resource rather than
+   struct nouveau_mem. Reading mem->mem.type reads past the end of the
+   ttm_resource allocation and can hit an adjacent freed slab object.
+   This path shares the same root cause as CVE-2026-98517. But that fix
+   covers only the asynchronous op_map() path, not this earlier
+   prepare/unwind path.
 
-[PATCH] mfd/rk8xx: fix sleep during RCU read side critical section
-https://lore.kernel.org/all/20261029192223.462367-1-paskripkin@gmail.com/
+2. Race with concurrent migration: since dma_resv is not held here, a
+   concurrent nouveau_bo_move() can replace and free the struct
+   nouveau_mem behind bo.resource while select_page_shift() reads it.
 
-Ciao, Thorsten
+Using bo.resource here may be semantically wrong. uvma->page_shift is
+chosen once during prepare to pre-allocate page tables via
+nouveau_uvmm_vmm_get() and persists across later migrations. bo.resource
+only reflects the BO's transient current placement (which may not be a
+nouveau_mem and may change before dma_resv is held), not the domains the
+BO may reside in over its lifetime. For a BO allowed in both VRAM and
+GART, inspecting only the current resource can pick a page shift
+incompatible with the other domain after migration, and can even differ
+between prepare and unwind if the BO moves in between.
 
-> In 7.3.5, rk808_power_off() was registered in
-> SYS_OFF_MODE_POWER_OFF_PREPARE (before syscore_shutdown() and
-> local_irq_disable()), and cut power cleanly on this RK3399/RK808 board.
-> In 7.3.6, registering it in SYS_OFF_MODE_POWER_OFF (atomic phase, using
-> i2c-rk3x polling after syscore_shutdown() / local_irq_disable()) fails
-> to power off the RK808 rails on Pinebook Pro.
-> 
-> #regzbot introduced: 128115b520c6b61afbffd01809cfc3e8cbb78516
-> 
-> Happy to test patches or collect additional debug output (e.g. console
-> logs with `quiet` removed) if helpful.
-> 
-> Thanks,
-> Sally
+Checking nvbo->valid_domains instead may be better. It is set once
+at BO creation (in nouveau_gem_new() or
+nouveau_gem_prime_import_sg_table()) to the *immutable* bitmask of
+permitted GPU-mappable domains (VRAM and/or GART). This matches how
+nouveau_bo_alloc() selects nvbo->page up front, ensuring the downgraded
+page shift remains compatible with all allowed domains across migrations
+and deterministic between prepare and unwind.
 
+Replacing bo.resource with nvbo->valid_domains fixes both UAF paths at
+once. select_page_shift() no longer touches bo.resource or
+nouveau_mem(), and only reads an immutable field inside struct
+nouveau_bo (pinned by the op's GEM reference). Thus a TTM_PL_SYSTEM BO
+cannot cause a ttm_resource-to-nouveau_mem OOB read (while
+bind_lock_validate() still rejects non-VRAM/GART BOs with -EINVAL), and
+concurrent nouveau_bo_move() can no longer cause a UAF in
+select_page_shift().
+
+Fixes: c488a94e7e14 ("drm/nouveau/uvmm: Allow larger pages")
+Link: https://lore.kernel.org/all/B4383D47831D6091+9872b3fc-abcd-427f-a6b4-665fcc52bef6@smail.nju.edu.cn/
+Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
+---
+
+ drivers/gpu/drm/nouveau/nouveau_uvmm.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/gpu/drm/nouveau/nouveau_uvmm.c b/drivers/gpu/drm/nouveau/nouveau_uvmm.c
+index 2026fe6b48c6..9b1138c9d130 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_uvmm.c
++++ b/drivers/gpu/drm/nouveau/nouveau_uvmm.c
+@@ -480,7 +480,6 @@ select_page_shift(struct nouveau_uvmm *uvmm, struct drm_gpuva_op_map *op)
+ 	if (op_map_aligned_to_page_shift(op, nvbo->page))
+ 		return nvbo->page;
+ 
+-	struct nouveau_mem *mem = nouveau_mem(nvbo->bo.resource);
+ 	struct nvif_vmm *vmm = &uvmm->vmm.vmm;
+ 	int i;
+ 
+@@ -491,9 +490,10 @@ select_page_shift(struct nouveau_uvmm *uvmm, struct drm_gpuva_op_map *op)
+ 			continue;
+ 
+ 		/* Skip incompatible domains. */
+-		if ((mem->mem.type & NVIF_MEM_VRAM) && !vmm->page[i].vram)
++		if ((nvbo->valid_domains & NOUVEAU_GEM_DOMAIN_VRAM) &&
++		    !vmm->page[i].vram)
+ 			continue;
+-		if ((mem->mem.type & NVIF_MEM_HOST) &&
++		if ((nvbo->valid_domains & NOUVEAU_GEM_DOMAIN_GART) &&
+ 		    (!vmm->page[i].host || vmm->page[i].shift > PAGE_SHIFT))
+ 			continue;
+ 
+-- 
+2.43.0
