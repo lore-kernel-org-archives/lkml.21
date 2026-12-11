@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797013665;
-	b=E1wn9pIjYE7y2wDb2hwGeboElT+QzqwUna5JLRnPdtsLwNjo9a/jJZ8cioh7YePyUedh
-	 InVCYnNlvG4zkJc1C4N29fsgJPH+8W3CmFLhewZXRig3W5WkVsGlcudd5l694xriQNk4r
-	 mPP5LoZVUpipMCsZELI+EAFxHvhNWWa2lmBf5OoRz5DTPbU4KJXzGnSexI7lsF23Y/ek+
-	 vAeu9qWD4p5JIOgAJ0HQqowCnuHN519dIKb4+W+lVm+0pV/mFzYIsIWtsCUxdWOsi2C3T
-	 z4624sLGSMTsYxS0n3HW4hEPIAWU6vzQ4HpEyu5Zcfm3dCDdNCtDej87GEF2H1wm8JQ==
+	t=1797013681;
+	b=BHWWz5bu67QI8Am6OrSzpwuk2HtS7TgDLGku2gynu3iSBQ7sWR9ath4xkTPj4TlhkraX
+	 qylTxjgAyqlYgw1Fyr6B1MYaV/9b0d+wqwHQO0bfVYyQ/sIBQ20EMj7AoS6UJgcYZ64Ra
+	 IsbFoKuWmabqgXx5yLmsKeDQYeCWpS5qy+8rxLRNi6X1nZPb5WfE/UVokeV6MGYsQxVV9
+	 7UtYmCUFkprUPKyT4MKPq2VBV8/3tEgLlptVHMnKapCW1HQcL2IGdZgMBJ8rLaVWMY3FR
+	 qHA94B+ZHeT0Alfi/aakfvbEd6kKdfRroYyp5jl+8StInF0tP6HnshZ/IXGkPwNBbxA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013665;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IodGmahmUuwoi+NNcq9sqzNSMhophr7vDrwIGMy00UM=;
-	b=rrcK7gjN8ZeQ1QgL6hRmggutdskbtExOe89FbhhewELhWU7GtzLP9MUCb0xdt890LwD0
-	 xEql0OBe1PlVJ/PpaQqzzBQGkWeGBcWviUQhhZ5b3ZCx0lSODMkRh81I8xCdKcqS8oY4J
-	 03pxNXRPL/jD9kUY+3Z/HWJdP1CkneO1SvW1mgPbZyiJPsjhV03REm0qmaPhuz3ZxTTFh
-	 EVukvGpc9WyjcPCJarVguQ1B7VDXaqSz+LM1q9u3IZjKT+X/a+/Qo4tO2JGCDxp7prlIq
-	 DLmfAPXwU2j2jcenACjwh5OASjJ78drbcdyhFDjPxhsC+YlBgRLt5r46gUEXCr0JLHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013681;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=w9BYgrihUs8b1L5k0r5FgMdeoLbHEQwdq4dxIBpKzlo=;
+	b=MEkY1VdrxJXqTLge06j3kmVSX3aTyDR89ve2Fx8WsQPa8b9lTc/sVa3DfwL6Hm0T/A2M
+	 vMAjsE6XWfMeWo19CujgAMeTd6Lei+be0jjoY7j9fSJ6kryX1UcSIvC5yfQW7UaUg1/Rd
+	 +cP5J9/73+n9Qg3s8H5e3EpTiG4mkzqLnICCoJ2ac+pl2qIer37S9KcOgC1F7Tvuq+eg2
+	 wgoFvmiUAedXTW2Fx74U+JYWYhLzGAnv6gdCkCGAQotdfGPl55p0N80fMDpmovhLJcj+U
+	 OpGEmxlRISlaGjpz4lXLiUQA/e749qU++iZ4N/dN2sNfFzyzGPPmxOchYGIPbIPNiWA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=scS1LXpI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RK+sN6Qm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56056606A335;
+	Fri, 11 Dec 2026 18:28:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RK+sN6Qm
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797013681;
+	b=Dxflr0hCVdFJu96f4Egg1kG66iWOaCNQldFJGnJxoClXDmrL6Q5hQMftUVVxGGfOz52Q
+	 2AQSmt+Ypv3m2smbItfYiAwzX9BY3pa0OOeStptIivvjm9OAIFJbc46VIGZSDdqTRhIsq
+	 VUuXLZORrYUFxSekdot9KHQ+BVtazu2cDuVdiK8R87zfrgU9TMpNge6DGdEB2v3GYcUuU
+	 CdcE3x16w0zn/RhSbRT014BSBnztEmf1wYlaHatOQGLyH2I/Tg0wwI4LAWkSRvuvZ3Pop
+	 iE9CfbEU6vC34QR6U7kp2u+fiXNHebhz3ocR9K1U3S0bUhuNrgTYGmmDD0U086LqzNA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797013681;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=w9BYgrihUs8b1L5k0r5FgMdeoLbHEQwdq4dxIBpKzlo=;
+	b=QYsBqc9DM5z0Lh9UwAT7ny4poNc33DPKYH5Km1H8BEhKzzhDjGCzPQ1+C3xHqLK3SaV7
+	 tcWX+DkapOvzuAqntaTSDTYMs23zlAG3n9H3D+2DqfzHEq1iD8ibdJ7vPVcrwGdOyrJiQ
+	 Z10ojBpkzDmI7eyxozJl7RJ8pOpySmH48uvPJ6XwRTkKmsIiFy/ER0lvE6O3f6WFdp0mD
+	 Pll/Qs9xrLJ6PEK1aFu7npvMYq7ZyDIVnIyhxwDCcXR0ZEx5dW6JSJGrq9pzW2edK+V2j
+	 RtLZm8fhyxj3wqmRDfnDutxZLcF6nLb7JGoVYAwhs/NKBxUhEJTIDsCZcEodNzFUZxA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53246606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:27:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53246606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=scS1LXpI
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so7495185e9.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:27:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797013664; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WzHvTnGybd4DE3AtFdpG5ynpiBRKivjqJdrle3UEtLUn8Udzg0NpEJTESGAvRUY5Vd
-         aaGWIFRExtFI2nO4Rdf4wlbAqf/ZESz6hbwLkwKNMHupQV3pr8giou8PL9Ez2UV/Mx8D
-         Ng/la8Ou0zJo0laE+s8kQcPn2DyAbd0gyiZqzYqVjraumH37Dt4BlGWRBG6mKuKueRs5
-         umfl3SLORgRHXZFQZDhJNSIijAL/c+JQ51WOSZxMkcn1RjBKprpyLrs38dCmUfqR9j29
-         VuTfh84/iHVa/VLtNtASa8NVJ9v3GF8oU1SOy8mDgptCX3UIDI5kwGUQte0hEI2DhqKx
-         uT+g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=IodGmahmUuwoi+NNcq9sqzNSMhophr7vDrwIGMy00UM=;
-        fh=V6VfeUzj9YDQsmCDHYtw18o9QocMKL8XT4X36fYkXRU=;
-        b=UJtsjhGmxEYvfWIPNYg9ml1iU7PuApfturNkfQxrx69uapvFq5Q0X8Io93vv4xJrt5
-         l4IAdlA3I1Vx+4dFlyZVrffYeY4HcoAJvHEzhmZo6F59yTMHQW92sGFFZSc4RLHnqwVv
-         aeWA92jn0QGuGLehMOPwhiBdZR1a05HPAAg0EP03BXbhIb10+6qQVC5FVZwBUQni1CdJ
-         E/tbwHOrlg99OXUqVM+SLsmGCmhbCq1nPgf5wLjamfeKNeL4vlrY+/a+4sIdxRDkT67i
-         dtoumhsByBeYXmZEJqwmBjjxgY3sUzmKEl9gipVBkFatF1jGtOm3YJ0OWHidNq/dhtpL
-         PQSQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797013664; x=1797618464; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=IodGmahmUuwoi+NNcq9sqzNSMhophr7vDrwIGMy00UM=;
-        b=scS1LXpIVvkRf2J1OrLz7Ita5zuLHSi5c/iiFdfyUNCfCykD0xd1i3f4H/dWdYihS4
-         mgSr1BfsBnYpKyJkW8nBhXWMMdh9nl0AL0ey7/OURBUDFto/cO2rGXksr7dnDS6hhIpn
-         b9eq8Mp9nnqlYRoRA3eH/5hNDKeNEg7YC7zMTud2JhteGHGnF9ZMThbbQ/NvJLG9ltId
-         g0wN2DEf2Yl9iLsnQDrKdMNoxyopi5un2Q47zRozbGVDwM/OMUNmOGovW1ae7Iup41BJ
-         smIYX4Hcx1qJ3k6GXaaM7XJJo/TJ3JIP8Iicm27CT20mWoOpQSRgy5Pbp+RyjC8q3D6c
-         WfwQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797013664; x=1797618464;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IodGmahmUuwoi+NNcq9sqzNSMhophr7vDrwIGMy00UM=;
-        b=pte6ZX65o/wv1PfZaoEsdW7LlVCtLeRbborJhuqAqRl5L/7am6GSSIWbOtVSiZNdyD
-         LhkT5DOfr5ncPqBWJDmvBxc4pHzsG5ooLpgsleWTVlVqL/VAqRIwYLVtAEpBtAt0z+QV
-         2H3papNmTrNZgJvyRejuB2b+Pwi2H6YYuEFwxiXDCdheZrthGemVqbXyN01xduzLsSlv
-         3yRdgE+WdY1OF7VG2FOYTqZzN7fwsFOE31rS2KwrDB2Wg9n+mcFCp23uahV52lLiwh/r
-         6BBqSbCJnHYCWR2Jopfc0qs09Qj+ik1ayTo1MAOdw7unlk3qAQI6RS6wWds1E/nuF7Z9
-         oZ6g==
-X-Forwarded-Encrypted: i=1; AL+hErHsQDhuDNDg6tAXWgt5tXfjCkyEB6gNqh3tFBxSBj4oxRg+h4FII34fYCbHLMH+33PtWe73sSiuPJJ3zwc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z89OcBRlPMErkDtC5H5HQWLA3rJJR+yH6GgUZYWaVblaD2qpgQK
-	CwPyunxDqES8z256WoRKwQwI6OPd1l0u6qCZheOrZRTZVwyRuB+5sDIwZZXqnr1R+KJfNWSmG+z
-	XHNCFWFrxzmSyU/vy+k4A0KM3s7N+jhs=
-X-Gm-Gg: AZFdTZfbAr7oTFRtRbQkVHavMao6k5EI4Xn5u5H3QdJlxaUaq4g+PmUpduyjoUN+1K+
-	N5+Ge1/r2DNbEoLPzAQT09xs775W75sxUYvtPouY3x+I3AkSOyRJ1PDCLBQsj8xOJxxvk9dnhkp
-	KGgdrcsEe5byqlG7jH42PywNfhJOt82koDZ/FOJw6wVYuKSW9EzuvfNEW5f0WjKb/z4tJpdOt58
-	zazdGgrOEGUC5FGOJyQjgWivh44/3t9+LTjwYaLk0KUA3h6RHBGScnqhSetqfbeeNztyrdJxio1
-	MDvxZfqVAm3UEUNuNhBvYwOCFmigc+MS5rMLp5ZWR8S2L/Cs1BViU3D5U0CQBkPhIC5N16bvMJl
-	vdzkpxM+7wB9J2ugZBtLXM/z8tctVLIt8jm9j8FKIAmLxr7RiTcAfSPe19Ez1KgO6J/RijmZUGi
-	o1pb0Yei8lAUDJRe2ZFfC2x9I0Tgu2Ao4fIKnHInY6M2ICCtJTMbXlSSZofoNB
-X-Received: by 2002:a05:600c:8010:b0:4bc:2553:87af with SMTP id
- 5b1f17b1804b1-4bc27a4d92amr68946435e9.33.1797013663689; Fri, 11 Dec 2026
- 10:27:43 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 613091F01563;
+	Fri, 11 Dec 2026 18:28:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797013680;
+	bh=w9BYgrihUs8b1L5k0r5FgMdeoLbHEQwdq4dxIBpKzlo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=RK+sN6QmYw37F6DyVZXMr2/x17LnO6k0VYc+wPeLB0UjMCmpWYxVHEG6QN6T3fOVM
+	 bn0QTPNVz063a2bEwZwEUYIF4tOPJkF6+/mOdUm1oYMNNzFNgAJK+t+6x37corHzfP
+	 MB91A9PVAaH6zBYcPGUfGqXzCzemsJR/IF6MhKfOljLK2cqF7v6G3K5EHUAs2AMsk8
+	 hE5MEnDogaDKyxYAj/APNZmPz1wKIkka5FcWYrnxgMgFkwgJZZnxU/ljWNWS8mvhr4
+	 GjmRGbzVLqWtCBn8bftgk3pInzmzGhPpUK2fi+wIIyJGSGU4/dBCpfEeOj+RPpTe0r
+	 8V/jqQmbYYkQA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DF8BE529A1;
+	Fri, 11 Dec 2026 18:27:59 +0000 (UTC)
+From: Brien Oberstein via B4 Relay <devnull+coderbri.gmail.com@kernel.org>
+Date: Fri, 11 Dec 2026 13:28:00 -0500
+Subject: [PATCH net-next 1/2] net: ethernet: mtk_eth_soc: enable the PPE
+ MIB cache
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,59 +83,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202001344.2721429-12-wusamuel@google.com>
- <CAEf4BzZKN-dtQ1xzByrDY9HUwWzkcLTQ5MKk9kUAS9r3Y1WtfA@mail.gmail.com>
- <CAG2Kctpx=dB6SvS812Ex+u20MhYqExMHu=jAb+0ix14L3=8HMw@mail.gmail.com> <20261210-unbeschadet-vagabunden-trugbild-319ad196026e@brauner>
-In-Reply-To: <20261210-unbeschadet-vagabunden-trugbild-319ad196026e@brauner>
-From: Andrii Nakryiko <andrii.nakryiko@gmail.com>
-Date: Fri, 11 Dec 2026 10:27:32 -0800
-X-Gm-Features: Aa3M54p__EgNFNCAsHF2U11xt8-pkK9VikJwdJMFLnCFsEB1SIxgQHjE-QY2Z0I
-Message-ID: <CAEf4BzbVhQRvc4B8CWjnKKrnRf=vVy2ANmSgsCoA471Ha_2gwA@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v4 00/10] kallsyms: Add KALLSYMS_QUERY_BY_NAME
- and KALLSYMS_QUERY_BY_ADDR ioctls
-To: Christian Brauner <brauner@kernel.org>
-Cc: Samuel Wu <wusamuel@google.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, John Fastabend <john.fastabend@gmail.com>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
-	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
-	Aaron Tomlin <atomlin@atomlin.com>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
-	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, david.laight.linux@gmail.com, 
-	pmladek@suse.com, kernel-team@android.com, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-doc@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-modules@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	llvm@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-mtk-ppe-mib-counting-v1-1-ed2b00f6ffc3@gmail.com>
+References: <20261211-mtk-ppe-mib-counting-v1-0-ed2b00f6ffc3@gmail.com>
+In-Reply-To: <20261211-mtk-ppe-mib-counting-v1-0-ed2b00f6ffc3@gmail.com>
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Daniel Golle <daniel@makrotopia.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Brien Oberstein <coderbri@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797013679; l=2587;
+ i=coderbri@gmail.com; h=from:subject:message-id;
+ bh=xUMWevq7lwxHi4T/6i3Bolylf3jKA3lFAp0w4hUGSEk=;
+ b=IF3vUsUuWxi8G6/2iN+FmpACGXjXaS58Pcg2dT5MV+YzAWfvHfWQnyH5ak4apK/vVTPj9rc4n
+ asOSQ1tEF7EBH6ZNPZttXbtn55S/nKp3+SrmosukR+6849kld9EJgXq
+X-Developer-Key: i=coderbri@gmail.com; a=ed25519;
+ pk=21O24+mkya41Nqc3fL/I1otkl/+rxkd8PN7Bikxqfh0=
+X-Endpoint-Received: by B4 Relay for coderbri@gmail.com/default with
+ auth_id=1844
+X-Original-From: Brien Oberstein <coderbri@gmail.com>
+Reply-To: coderbri@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 10, 2026 at 2:35=E2=80=AFPM Christian Brauner <brauner@kernel.o=
-rg> wrote:
->
-> On Wed, Dec 09, 2026 at 05:56:35PM -0800, Samuel Wu wrote:
-> > Christian, Andrew: with Reviewed-by from Randy on patch 1 and Petr on
-> > patch 2, would you be okay with the remaining non-bpf patches (patches
-> > 4-6, 8; fs.h, kallsyms.c, selftests/proc) going through bpf-next with
-> > your ack?
->
-> That won't work. vfs-7.5.procfs gives /proc/kallsyms its own
-> file_operations for exactly these ioctls and drops ->proc_ioctl() and
-> ->proc_compat_ioctl() completely:
->
->   7627a0f7e81b ("kallsyms: give /proc/kallsyms its own file_operations")
->   340f92d82f0f ("proc: drop ->proc_ioctl() and ->proc_compat_ioctl()")
->
-> So 4 and 5 don't build on top of it. Both commits are in the middle of
-> the procfs conversion so there's no small stable branch I could hand
-> out either.
->
-> Let's split it instead. Please rebase 1-6 and 8 onto vfs-7.5.procfs and
-> I'll take them through the vfs tree. The rest can go via bpf-next once
-> the kernel side is in mainline.
+From: Brien Oberstein <coderbri@gmail.com>
 
-yeah, works for me, thanks!
+mtk_ppe_start() means to enable the MIB counter cache, but it passes
+MTK_PPE_MIB_CFG_RD_CLR, bit 1 of MIB_CFG, as the value to set in
+MIB_CACHE_CTL under the mask of bit 0, its enable bit. The update clears
+the enable bit, and bit 1 does not stay set, so the cache has been off
+on every SoC with flow accounting since accounting was added.
+
+With the cache off, each packet the PPE forwards takes about 150 ns
+longer. On MT7986, a UDP flow routed through the PPE and timed with the
+receiving NIC's hardware timestamps took a median 34.262 us with the
+cache off and 34.109 us with it on, and every percentile from p10 to p99
+moved by 125 to 300 ns. The forwarding rate (tested up to 0.7 Mpps) did
+not change, and a flow's packet count stayed exact with the cache on.
+
+Set MTK_PPE_MIB_CACHE_CTL_EN, as intended. MediaTek's own SDK driver
+sets bit 0 of this register on every SoC where it counts flows. That
+does not include MT7629, where this driver counts flows and MediaTek's
+does not, so on MT7629 this enables a cache the vendor driver has not
+been seen to use. It is untested there.
+
+The bug was found by an AI coding assistant (Claude) comparing this
+driver with MediaTek's SDK driver. It was confirmed by reading the
+register back with a loadable module: MIB_CACHE_CTL read 0 on both of
+MT7986's PPEs. The latency above was measured by setting and clearing
+bit 0 at run time from the same module. With this patch applied,
+MIB_CACHE_CTL reads 0x3 on both PPEs (bit 1 is set by the hardware while
+the cache runs).
+
+Tested on MT7986 with OpenWrt's 6.12 kernel, where this patch has run
+with other fixes to this driver; build-tested on net-next (arm64, W=1,
+no new warnings). No kernel selftest covers this hardware. The patch and
+this message were written with Claude.
+
+Fixes: 3fbe4d8c0e53 ("net: ethernet: mtk_eth_soc: ppe: add support for flow accounting")
+Signed-off-by: Brien Oberstein <coderbri@gmail.com>
+---
+ drivers/net/ethernet/mediatek/mtk_ppe.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/net/ethernet/mediatek/mtk_ppe.c b/drivers/net/ethernet/mediatek/mtk_ppe.c
+index 244522cb93d1..962d8ab2b216 100644
+--- a/drivers/net/ethernet/mediatek/mtk_ppe.c
++++ b/drivers/net/ethernet/mediatek/mtk_ppe.c
+@@ -1098,7 +1098,7 @@ void mtk_ppe_start(struct mtk_ppe *ppe)
+ 		ppe_m32(ppe, MTK_PPE_MIB_CFG, MTK_PPE_MIB_CFG_RD_CLR,
+ 			MTK_PPE_MIB_CFG_RD_CLR);
+ 		ppe_m32(ppe, MTK_PPE_MIB_CACHE_CTL, MTK_PPE_MIB_CACHE_CTL_EN,
+-			MTK_PPE_MIB_CFG_RD_CLR);
++			MTK_PPE_MIB_CACHE_CTL_EN);
+ 	}
+ }
+ 
+
+-- 
+2.53.0
+
+
