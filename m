@@ -1,95 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796985291;
-	b=U5ot0YjTSrn0yHh0TVmF+Lo43ZEoJwc1zzn+BFLWmphJuDuxcR4WvnrUlmKPqg8Z2dW1
-	 cPqbjgnCuFgfoxrJrwxOrmeoiinJjp3MaCvASzv76+oTlHxBDELQfRPZq2cWuZG13yefx
-	 PVBMHg8XpC/qFyvGFy6K092ycPCGIR2L1bdCwecsUkUx3zrH8drUMgImjwPolhuk+AgRp
-	 FEbRVh2RK+iFba8eZDTCPPfzMeaBabxqhm3ogdSj6xobOV5HIDFRXRlN7Yr1idVdN8H09
-	 6u9LsfXFDd88XR9AI9tARF2c01QjWaaeNItdztnjxGqg+ewTlkkJ0jZBGmYfkHBjq7A==
+	t=1796985296;
+	b=KePS0ANG6jZz425TUMYIhxOlj7aASyuBvWuJKxhOCcGNkXZ2YIrwvp0QE7h99LOM/DPJ
+	 EwfTFj1QDZt395iRDl2CT2GGue1mcjF6gdgtwFn5hARuT4IqTih7orG2CqjV73Mvxhywg
+	 mQbudLWgcV0QZ0nAHhD5pWuSIDmndqGFMBJsYppvV3BmtnLj5Ei2w/o9HNnJFnSYedgBr
+	 ElSfy5/+pKUKjdnDF2F1IFCSUMUA4vm77VO5UrgCM/AHuKgGeHV3yIpKnza58dwnm/HLl
+	 GTKE7ufK6ny3ldY1zE82MX/rQRTkLArYquapWyOFvTur8LcC9eFLDiRK0KhynKHCpYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985291;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=tuIb4VVoqWBCc9aSFzRfX1PJsZSje8bwbavJRX8af9Y=;
-	b=Lv0PMMUjZCLZCLBD/ExVghOEQcRmHQXdJqWk94smOSbs/9EhIx+FGL5pdtwSEcYNVobf
-	 XZBOvRewxTG0ThGFMCudh/zE87j4Df0lC3D6dU/BhpvmUb6c8tOs1Tvo03y9CdO5tjlK6
-	 tx6XaDk/aZ/Wk53hsL4o/3EY2eG0PlOAUtlpe6tqPgojKderc5TY+2yEC5bWZepie3DRK
-	 kucfn2BN+Su3Y7Mzfzt03r+E3iGFrRyZe5aACloJRfzsJWSIIqKYQBV+e7xBQjHeiRLlN
-	 HYiScgwcQPyw0LYuY9BRKOIxJkuVL7l4jDEeZJISZLcAtYECQA373z/xQKW7CFms9wQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985296;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=HD+VDBRWdVFraQetUl7NxiMAb43b9sfk9IDv+ZPLpRk=;
+	b=1coOuDbciLyR/mPEVCJHzDWoa5EIYxIq/OzU+YfLcUjLDi/qwQarYNY3AxExlnmW5Pay
+	 jTsoEBfEBFNU38rXsDvaGrhZC6RDz1+57XSjcM/wiI2E2GMmwsDxhqEYwhxvl+TXnG292
+	 V9Zqf4ETpGTLYS6jboGrmSDzYmRo+LuDQPfbdl98lonk3k7WCPtQZC4+0qAP6e0T1pEwf
+	 eaShcVp2RJbwZQ9m8hdFWdx+mW8azwhCHkgnjWhlCJGyEKyZfmLkGUxaZCinl0BySzI9D
+	 akYg+M+4q6bhFiVGVJoZDFfhqe48+oawmhORE6lUDa5+lTnW7KCWtirdUkvKjb2VnLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pZGDCZZf;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mJpxUpf6;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dllsTKah;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F3A8606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:34:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F3A8606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F167606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:34:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F167606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pZGDCZZf
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so3031745e9.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:34:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mJpxUpf6;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dllsTKah
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8p4Ta1473624
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:34:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=HD+VDBRWdVFraQetUl7NxiMAb43b9sfk9ID
+	v+ZPLpRk=; b=mJpxUpf6CntTApi+Y9KTXJl1DvsfNsV2lf0oEzIhq5Cu7FdMWY7
+	nASJ3MO8pQpnA4+qqFfshSRaoBAQ7D+DH0CWgpLtysMDnomVzj3FipzeiPfF8aZ3
+	Rpl1SUJw0JndW1tB6Q9rnSpobhtzsFZlzx7RS/NgurpctwnRGvYPi6XlZYDIl6fm
+	3muSvSeiC9Etj3VHRs6VmJqgxbzbBbhhnEnDJZ//Lm6N8zqltVEXhbEU6lMWhmLN
+	3LpDcEcaZwevJGVrR74oxMm1bBgLJnJlYhjJwF1sOc1DIiRuMmMN8cu5lFnrQmeW
+	4kvad6RmOrC1YB3OlHkmGZvRcLCYgHi55Bw==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbtf0w2r-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:34:54 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-536720195ebso9798731cf.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:34:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796985289; x=1797590089; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tuIb4VVoqWBCc9aSFzRfX1PJsZSje8bwbavJRX8af9Y=;
-        b=pZGDCZZfg2l3lH76EmtHeUpxxn/JYEt5ijfBKbduX4iJoficSU8Ce/9/j8QU4e/ecH
-         9Z1tUlap+qmj0DNiPigt0TVsGJzjcrz5eeccuYTDeonituj9x2r/ozVw3VXmdIK/LDNz
-         URx8KQOlDI4n1NT6R1MJTc3ag8MwbP4uKTqb7IGYulMcgfID8U5XkYr9hVmS2xN+IT2j
-         33oSEomZrC6udtURiQ56QRRp92aVV97AVwXROcBr4unNoD4cEWDesitjiB5N9gKl0Bx4
-         5ZFOqwU93UzHmf/ku9rNQQcpHs1VTyLcTQEDsSg9jGxBvod7KxB4VyLHVifwcxkqKjDy
-         sqZA==
+        d=oss.qualcomm.com; s=google; t=1796985293; x=1797590093; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HD+VDBRWdVFraQetUl7NxiMAb43b9sfk9IDv+ZPLpRk=;
+        b=dllsTKahkuk3YYIozy2YoO5m4GpaEVfi2UzLTjVfPgKaBwIYgX5T/t0zF6vIqtEY4s
+         pwiBHN2/DGe4ROnnfJIYEgBDkvK2gRh3z55k+Sp6+zuveLx3hzgWI2cEtMLypnhayPj0
+         CD7rRbyEV0Sn5n/F/j0Um+0VeNSkFEWfgKN8h1WPSBWz4mpNUfcl7QnyASQ5YMv9nimO
+         c0hdSM4B1dWN9MnyA7VsLHzh5pLC+ifV3K1Eo7WHVz8HT26ba6muQju8BBNPiVwA9TsS
+         SVClpF1bvC7o0fWcW1WWeJu8+7IW0zHs051LjgeVAfbt5hav3LyhTM2z5NTDIybsmyyu
+         fTXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796985289; x=1797590089;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tuIb4VVoqWBCc9aSFzRfX1PJsZSje8bwbavJRX8af9Y=;
-        b=proMdVPXa1u6XqEDX7Ycp2ctBqtVLwk5K1y15xM3fyLFyGPbCB8kHmOAVh3DoN7HeR
-         LvHhocjT4u7XsB1A4IIfq8kwPiXL5Nf5k+LnB20G0bFlFrDnIdIALcWleEjxb6oGeLnJ
-         g9iLlaJ7dmPN5X2LZsoLgbjDoZu4VoW6Pc9YJZcF+mkvZIycQJhbDvxIbuSrVsQZQBIt
-         qzkUaCkhyivZ+B3wT8Pao+qPVRxmi5ohAhFCQeOimhyl3G9yFi5pRxu5+lM3HYNhDrb1
-         4i3l/vNWJuKU1jdusltVqdPK6WoUXbHEdYvYaWg4OkR7h5JtqD8jJupGLHEcaw2n0NJh
-         xzZw==
-X-Forwarded-Encrypted: i=1; AL+hErGaGd5EUVjIjjor7RM64kGauerMw/Kq4lgsVpQC312S10grMcKD1U4dXLLPds3DB2otYQixC0RcxF89AEo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+kkdyxrUR+LGJUPgSCRMeIcdTOytfV4HQeTghIlcJwkGxfMuBb
-	q4iGadLpkmkUGNnGKe9rhJ6O6koC5+lXI72ZuxVbvjarfLuu1R/mxHfY
-X-Gm-Gg: AZFdTZc776HKiSsgn1QQst4Lb+PeztLDd/M5zTxNqGvoEZDAaIckaJ2oTvQB/Scw5ff
-	u+NoRk2y2m/o2nIWbMZKNgRjdvqr1XaagCA2M7uiBnnXi9/lCvZvjjLk7O2CQ/3dE0wtIEI14Ms
-	TQgxnx5y/fBXDItlYLO/WWQm286B+Fgc/f46GoJNb5EiTbFqnf4VizFhLDzmiXmvjrvZkmZTgES
-	qut+z+zBD0XEhtMsNLCv0lPOv/8J0LAI1oitWs+TEFfm3iaLd42n2qKwPI39MQBEaYrOerIZ4gE
-	Uf+in3jSELEspExPiUzGNtbGsrrXFlS0f3LzewtRvJyRLlMQz8pMx1I1SoE2IYmU0EQumUUK7r5
-	ijIE9QEC0I8nNQKgPJxDLhehwPMRxcDvk3CR07SmTBxGPOLM83/0HJCwhJEGRQo2JbYEhWTC0z2
-	MChDSx2Y0YEuvQIvWOPdJAKKS19bs3bebTEVumgo0zAjoRgI8uLMlisgKp2iKe84SXKAw6UosSz
-	FzQ5bjLCnON8DPjuaUhJue3d+muiP+L7+gY+XU1jgqZ0wr4z6q8eZDxow908oVWlD6hXTuCYFKT
-	+oIWCKKffLJd4DNAEmyWG8DHOdFtObx+kS8E285XBvEomiNzGczF6y/KhSpko3QMnA==
-X-Received: by 2002:a05:600c:548e:b0:4bc:2986:a8c0 with SMTP id 5b1f17b1804b1-4bc2c077a88mr21640335e9.0.1796985288939;
-        Fri, 11 Dec 2026 02:34:48 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28af86f5sm19751135e9.3.2026.12.11.02.34.48
+        d=1e100.net; s=20260707; t=1796985293; x=1797590093;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HD+VDBRWdVFraQetUl7NxiMAb43b9sfk9IDv+ZPLpRk=;
+        b=MZRoMwWIwnb4wN3sbHYFuwDNnCmHxWo52UJFst+jnffmq+h4kM30mZnMkJB413xo26
+         c6h7ARlNU3AddHeA1ONXKrp4w6mRSJilp1Gv+9PGXtPO16pcTmSQwCbwf4PfHOHPKRBn
+         2xA0tPluYkd9hQTxq2kFDo0MAF93qTyjNklx2QhoXw4tiTS9J3jC4gWFNL3KZy6RbtYc
+         aoCVZmM1feZtNQihrK/JTLApDdHAsbKXP8WhjWv9hZg1x44qh0pDOuo5UPMbxtieMBmI
+         1j+MHOkzu8hejbTUldhI97H9gt93MFQmdL9lnlhhn+tY7UW+kNhI61RI9vdEToUaG3g9
+         cAdw==
+X-Forwarded-Encrypted: i=1; AL+hErGNC+5l4cyTBVND3jhLqBhGLvOJaVNfIXxwUsJzVnb/kZ8IstSZuXvno8DrKDwrNUs7MC1Q4i0wZy6IA9k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/LQhj0Rj7Jj1a1ELPLfEI6U8pZp7sJ6QxhTf2aaLEOo23r/EUq
+	WOpKUJ9SOTLjz3Gsv1OMGqtdyw34abiWuLqpXkTLBHjxqZEeHGwaAB8iLL3+Y7myIoP9BKpZIuC
+	eubEAeS0MOCeIBJVZCM6XZkavu3e608tSa2dq9KEDB4bcpmjw8y1DwNgcvmBNw5+mT0I=
+X-Gm-Gg: AZFdTZeMhBGzSJVTOnFkvbFwYctdZj8QSBw54i4EIiV+Xj0qcMQF7A4CC+3FIbXHOky
+	y4zpaZPXFGzO/QkvTbMUQJgmvIuhhqyPq4j+rZi3JyhzM/x3H1kDRsVrOhukQtzaCqr+qJ5k8Po
+	ECF2pg+FNaeNl4630akH4lRe5KlThSkLznZ94KMm3dxUpR4Xg6Dv1WU48thgz87arp+Sb7ylC8v
+	s9jcXr6yj8Pq6VxW4YzesN2/T7OI2UwRIfGiS2k8TbzyM4AtvRC7vkyaJ7uCWtJRJQa4Y6dkAcr
+	KQHpNJnjfDDTJrkAdHLvvhxkGf2sAxVH3P3yMbzIt1OW/QDZMWQ2/SYF8qyXrUYOl/yL4EyRwMI
+	trrdkRg9xnO8nNROyRmwb8B1edffCiqD5+0/OCqlMp5GR7mOs7GMGFdEj5OuPBsutEguRA5iX6K
+	9sCPyWixUSRjMcGioB/YvtFToKO3Z1+uW17xRuQxnmZw0f3qpjmRbgbby8JiBPmfPF1vf3sX95
+X-Received: by 2002:a05:622a:454:b0:536:69d:9cd3 with SMTP id d75a77b69052e-55e99218d61mr37522101cf.77.1796985293355;
+        Fri, 11 Dec 2026 02:34:53 -0800 (PST)
+X-Received: by 2002:a05:622a:454:b0:536:69d:9cd3 with SMTP id d75a77b69052e-55e99218d61mr37521661cf.77.1796985292712;
+        Fri, 11 Dec 2026 02:34:52 -0800 (PST)
+Received: from brgl-qcom.home (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b3450sm4922357f8f.12.2026.12.11.02.34.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 02:34:48 -0800 (PST)
-Date: Fri, 11 Dec 2026 10:34:47 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Jisheng Zhang <jszhang@kernel.org>
-Cc: Linus Walleij <linusw@kernel.org>, linux-kernel@vger.kernel.org,
- linux-gpio@vger.kernel.org
-Subject: Re: [PATCH 3/5] pinctrl: berlin: add optional pinconf support
-Message-ID: <20261211103447.794636e6@pumpkin>
-In-Reply-To: <20261210170630.7887-4-jszhang@kernel.org>
-References: <20261210170630.7887-1-jszhang@kernel.org>
-	<20261210170630.7887-4-jszhang@kernel.org>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        Fri, 11 Dec 2026 02:34:51 -0800 (PST)
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org,
+        linux-kernel@vger.kernel.org, brgl@kernel.org,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [GIT PULL] gpio fixes for v7.4-rc7
+Date: Fri, 11 Dec 2026 11:34:46 +0100
+Message-ID: <20261211103446.40016-1-bartosz.golaszewski@oss.qualcomm.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,439 +118,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0MSBTYWx0ZWRfX0y7b9UrGcNM6
+ 0BNjXTk8A8VsXOui0Y6Rqk7d0+TM3aEt8aWalz9fiNuWAeNBPW2PKFzHJmk4ULA9/Z1q/F/VOHk
+ zCQdBweOtHt3uZSeNnFa0H8FPYXh5ig=
+X-Proofpoint-ORIG-GUID: EBipYYO9BVc2795u8BUhZK80-j7OmP_L
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0MSBTYWx0ZWRfX40mWqEkTrxjN
+ ep2sOJuzeWW4DYa+MXr8jTiubMez5wAyqzXjjYx/PD0j48hQfaGNmf943bR70zEs8SioKyBar6g
+ OM2XfyMzfUerlG452Y7eJukl34u6V97OR2h5A5X7wq+dR9fitOcr8BLvzcNvn4Y8BDXAW+HmM/Y
+ MRswQ6k4IfOXQeKR9ju5VibMCu7XDBOa+jAKLKEFUKSj1rNsc1F4iwnirkIBdpYizbZT+m+IOic
+ Y1vRDVuHUcmdjfT7fB0qBCSfzrkRaNNi2tk7buYfp1BwuuSMBXsBpym9sLc1upcnGTZVwT3O+O3
+ 7w15eo+oBxRXA6cX0N8z1Ss00aZNTvI+GObD5RI2LRC9CaxBtYId4aN5uds5w69kOJbOnCk0Ypn
+ zwOv+QnzxfH+4z/Wh2QSRg8n+jbq4bMqgfeduMePNW11fDZDPg8XRce7kcm+gzMa6jdmSAd33ps
+ MF8GxrW9nzRAkH1rBqg==
+X-Proofpoint-GUID: EBipYYO9BVc2795u8BUhZK80-j7OmP_L
+X-Authority-Analysis: v=2.4 cv=AOscPQt4 c=1 sm=1 tr=0 ts=6b1bd1ce cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=DJpcGTmdVt4CTyJn9g5Z:22 a=VwQbUJbxAAAA:8 a=fqCbev0KhgtKaC9-K_wA:9
+ a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 spamscore=0 phishscore=0 priorityscore=1501 impostorscore=0
+ lowpriorityscore=0 malwarescore=0 adultscore=0 clxscore=1015 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110041
 
-On Fri, 11 Dec 2026 01:06:24 +0800
-Jisheng Zhang <jszhang@kernel.org> wrote:
+Linus,
 
-I spotted an odd return value, then found a few more things.
+Please pull the following set of GPIO fixes for the next RC.
 
-> Add pin configuration support for newer Synaptics SoCs.
->=20
-> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
-> ---
->  drivers/pinctrl/berlin/Kconfig  |   1 +
->  drivers/pinctrl/berlin/berlin.c | 270 ++++++++++++++++++++++++++------
->  drivers/pinctrl/berlin/berlin.h |  18 +++
->  3 files changed, 237 insertions(+), 52 deletions(-)
->=20
-> diff --git a/drivers/pinctrl/berlin/Kconfig b/drivers/pinctrl/berlin/Kcon=
-fig
-> index 548b9005d3cc..70458def2f00 100644
-> --- a/drivers/pinctrl/berlin/Kconfig
-> +++ b/drivers/pinctrl/berlin/Kconfig
-> @@ -3,6 +3,7 @@ if (ARCH_BERLIN || COMPILE_TEST)
-> =20
->  config PINCTRL_BERLIN
->  	tristate
-> +	select GENERIC_PINCONF
->  	select PINMUX
->  	select REGMAP_MMIO
-> =20
-> diff --git a/drivers/pinctrl/berlin/berlin.c b/drivers/pinctrl/berlin/ber=
-lin.c
-> index 9337de1973af..e6fd2092b29b 100644
-> --- a/drivers/pinctrl/berlin/berlin.c
-> +++ b/drivers/pinctrl/berlin/berlin.c
-> @@ -7,22 +7,38 @@
->   * Antoine T=C3=A9nart <antoine.tenart@free-electrons.com>
->   */
-> =20
-> +#include <linux/bitfield.h>
->  #include <linux/io.h>
->  #include <linux/mfd/syscon.h>
-> +#include <linux/minmax.h>
->  #include <linux/module.h>
->  #include <linux/of.h>
->  #include <linux/of_address.h>
->  #include <linux/of_device.h>
-> +#include <linux/pinctrl/pinconf-generic.h>
-> +#include <linux/pinctrl/pinconf.h>
->  #include <linux/pinctrl/pinctrl.h>
->  #include <linux/pinctrl/pinmux.h>
->  #include <linux/platform_device.h>
->  #include <linux/regmap.h>
->  #include <linux/slab.h>
-> =20
-> -#include "../core.h"
-> -#include "../pinctrl-utils.h"
->  #include "berlin.h"
-> =20
-> +#define PINCFG_DS_10BIT		GENMASK(3, 0)
-> +#define PINCFG_IE_10BIT		BIT(4)
-> +#define PINCFG_PE_10BIT		BIT(5)
-> +#define PINCFG_PS_10BIT		BIT(6)
-> +#define PINCFG_SL_10BIT		BIT(7)
-> +#define PINCFG_SPU_10BIT	BIT(8)
-> +#define PINCFG_ST_10BIT		BIT(9)
-> +#define PINCFG_DS_8BIT		GENMASK(2, 0)
-> +#define PINCFG_IE_8BIT		BIT(3)
-> +#define PINCFG_PD_8BIT		BIT(4)
-> +#define PINCFG_PU_8BIT		BIT(5)
-> +#define PINCFG_SL_8BIT		BIT(6)
-> +#define PINCFG_ST_8BIT		BIT(7)
+Thanks,
+Bartosz
 
-I'd reduce the common part of those names and expand the two
-characters that describe the bits.
-There isn't a namespace issue since they are in a .c file (or
-a pretty private .h file if they need to be shared.
-=20
-> +
->  struct berlin_pinctrl {
->  	struct regmap *regmap;
->  	struct device *dev;
-> @@ -47,59 +63,11 @@ static const char *berlin_pinctrl_get_group_name(stru=
-ct pinctrl_dev *pctrl_dev,
->  	return pctrl->desc->groups[group].name;
->  }
-> =20
-> -static int berlin_pinctrl_dt_node_to_map(struct pinctrl_dev *pctrl_dev,
-> -					 struct device_node *node,
-> -					 struct pinctrl_map **map,
-> -					 unsigned *num_maps)
-> -{
-> -	struct berlin_pinctrl *pctrl =3D pinctrl_dev_get_drvdata(pctrl_dev);
-> -	struct property *prop;
-> -	const char *function_name, *group_name;
-> -	unsigned reserved_maps =3D 0;
-> -	int ret, ngroups;
-> -
-> -	*map =3D NULL;
-> -	*num_maps =3D 0;
-> -
-> -	ret =3D of_property_read_string(node, "function", &function_name);
-> -	if (ret) {
-> -		dev_err(pctrl->dev,
-> -			"missing function property in node %pOFn\n", node);
-> -		return -EINVAL;
-> -	}
-> -
-> -	ngroups =3D of_property_count_strings(node, "groups");
-> -	if (ngroups < 0) {
-> -		dev_err(pctrl->dev,
-> -			"missing groups property in node %pOFn\n", node);
-> -		return -EINVAL;
-> -	}
-> -
-> -	ret =3D pinctrl_utils_reserve_map(pctrl_dev, map, &reserved_maps,
-> -					num_maps, ngroups);
-> -	if (ret) {
-> -		dev_err(pctrl->dev, "can't reserve map: %d\n", ret);
-> -		return ret;
-> -	}
-> -
-> -	of_property_for_each_string(node, "groups", prop, group_name) {
-> -		ret =3D pinctrl_utils_add_map_mux(pctrl_dev, map, &reserved_maps,
-> -						num_maps, group_name,
-> -						function_name);
-> -		if (ret) {
-> -			dev_err(pctrl->dev, "can't add map: %d\n", ret);
-> -			return ret;
-> -		}
-> -	}
-> -
-> -	return 0;
-> -}
-> -
->  static const struct pinctrl_ops berlin_pinctrl_ops =3D {
->  	.get_groups_count	=3D berlin_pinctrl_get_group_count,
->  	.get_group_name		=3D berlin_pinctrl_get_group_name,
-> -	.dt_node_to_map		=3D berlin_pinctrl_dt_node_to_map,
-> -	.dt_free_map		=3D pinctrl_utils_free_map,
-> +	.dt_node_to_map		=3D pinconf_generic_dt_node_to_map_group,
-> +	.dt_free_map		=3D pinconf_generic_dt_free_map,
->  };
-> =20
->  static int berlin_pinmux_get_functions_count(struct pinctrl_dev *pctrl_d=
-ev)
-> @@ -177,6 +145,203 @@ static const struct pinmux_ops berlin_pinmux_ops =
-=3D {
->  	.set_mux		=3D &berlin_pinmux_set,
->  };
-> =20
-> +static int berlin_pinconf_group_get(struct pinctrl_dev *pctrl_dev,
-> +				    unsigned int group, unsigned long *configs)
-> +{
-> +	enum pin_config_param param =3D pinconf_to_config_param(*configs);
-> +	struct berlin_pinctrl *pctrl =3D pinctrl_dev_get_drvdata(pctrl_dev);
-> +	const struct berlin_desc_group *group_desc =3D pctrl->desc->groups + gr=
-oup;
-> +	bool enabled;
-> +	u32 val;
-> +	int ret;
-> +	u8 conf_bits =3D group_desc->conf_bits;
-> +
-> +	if (!conf_bits)
-> +		return -ENOTSUPP;
-> +
-> +	ret =3D regmap_read(pctrl->regmap, group_desc->conf_offset, &val);
-> +	if (ret)
-> +		return ret;
-> +
-> +	switch (param) {
-> +	case PIN_CONFIG_BIAS_DISABLE:
-> +		if (conf_bits =3D=3D 10)
-> +			enabled =3D !(val & PINCFG_PE_10BIT);
-> +		else
-> +			enabled =3D !(val & (PINCFG_PD_8BIT | PINCFG_PU_8BIT));
-> +		val =3D 0;
-> +		break;
-> +	case PIN_CONFIG_BIAS_PULL_DOWN:
-> +		if (conf_bits =3D=3D 10)
-> +			enabled =3D (val & (PINCFG_PE_10BIT | PINCFG_PS_10BIT)) =3D=3D PINCFG=
-_PE_10BIT;
-> +		else
-> +			enabled =3D val & PINCFG_PD_8BIT;
-> +		val =3D enabled ? 1 : 0;
-> +		break;
-> +	case PIN_CONFIG_BIAS_PULL_UP:
-> +		if (conf_bits =3D=3D 10)
-> +			enabled =3D (val & (PINCFG_PE_10BIT | PINCFG_PS_10BIT)) =3D=3D
-> +				  (PINCFG_PE_10BIT | PINCFG_PS_10BIT);
-> +		else
-> +			enabled =3D val & PINCFG_PU_8BIT;
-> +		val =3D enabled ? 1 : 0;
-> +		break;
-> +	case PIN_CONFIG_DRIVE_STRENGTH_UA:
-> +		if (!pctrl->desc->drive_strengths_ua)
-> +			return -ENOTSUPP;
-> +		enabled =3D true;
-> +		if (conf_bits =3D=3D 10)
-> +			val =3D FIELD_GET(PINCFG_DS_10BIT, val);
-> +		else
-> +			val =3D FIELD_GET(PINCFG_DS_8BIT, val);
-> +		if (val >=3D pctrl->desc->num_drive_strengths)
-> +			return -EINVAL;
-> +		val =3D pctrl->desc->drive_strengths_ua[val];
-> +		break;
-> +	case PIN_CONFIG_INPUT_ENABLE:
-> +		if (conf_bits =3D=3D 10)
-> +			enabled =3D val & PINCFG_IE_10BIT;
-> +		else
-> +			enabled =3D val & PINCFG_IE_8BIT;
-> +		val =3D enabled ? 1 : 0;
-> +		break;
-> +	case PIN_CONFIG_INPUT_SCHMITT_ENABLE:
-> +		if (conf_bits =3D=3D 10)
-> +			enabled =3D val & PINCFG_ST_10BIT;
-> +		else
-> +			enabled =3D val & PINCFG_ST_8BIT;
-> +		val =3D enabled ? 1 : 0;
-> +		break;
-> +	case PIN_CONFIG_SLEW_RATE:
-> +		if (conf_bits =3D=3D 10)
-> +			enabled =3D val & PINCFG_SL_10BIT;
-> +		else
-> +			enabled =3D val & PINCFG_SL_8BIT;
-> +		val =3D enabled ? 1 : 0;
-> +		break;
-> +	default:
-> +		return -ENOTSUPP;
-> +	}
-> +
-> +	*configs =3D pinconf_to_config_packed(param, val);
-> +	return enabled ? 0 : -EINVAL;
+The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
 
-That pair looks strange to me.
-Why save the parameter value and then return an error (mostly) if the
-parameter is zero.
+  Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
 
-All the (conf_bits =3D=3D 10) conditionals are a pain as well.
-Someone shoot the hardware designers for adding bits in the middle.
+are available in the Git repository at:
 
-Did you try converting the 8 bit form to the 10 bit one before
-processing (and after for set below).
+  git://git.kernel.org/pub/scm/linux/kernel/git/brgl/linux.git gpio-fixes-for-v7.4-rc7
 
-> +}
-> +
-> +static int berlin_pinconf_group_set(struct pinctrl_dev *pctrl_dev,
-> +				    unsigned int group, unsigned long *configs,
-> +				    unsigned int nconfigs)
-> +{
-> +	struct berlin_pinctrl *pctrl =3D pinctrl_dev_get_drvdata(pctrl_dev);
-> +	const struct berlin_desc_group *group_desc =3D pctrl->desc->groups + gr=
-oup;
-> +	u8 conf_bits =3D group_desc->conf_bits;
-> +	unsigned int num_strengths;
-> +	u32 mask =3D 0, val =3D 0;
-> +	unsigned int i, j;
-> +
-> +	if (!conf_bits)
-> +		return -ENOTSUPP;
-> +
-> +	for (i =3D 0; i < nconfigs; i++) {
-> +		enum pin_config_param param =3D
-> +					pinconf_to_config_param(configs[i]);
+for you to fetch changes up to e78236a3cada1e34587aa9bc6e31130b91827ef5:
 
-No need to split.
+  gpio: cadence: Restore irqsave locking for the generic chip lock (2026-12-09 15:23:01 +0100)
 
-> +		u32 arg =3D pinconf_to_config_argument(configs[i]);
-> +
-> +		switch (param) {
-> +		case PIN_CONFIG_BIAS_DISABLE:
-> +		case PIN_CONFIG_BIAS_PULL_DOWN:
-> +		case PIN_CONFIG_BIAS_PULL_UP:
-> +			if (param !=3D PIN_CONFIG_BIAS_DISABLE && arg > 1)
-> +				return -EINVAL;
-> +
-> +			if (conf_bits =3D=3D 10) {
-> +				mask |=3D PINCFG_PE_10BIT | PINCFG_PS_10BIT |
-> +					PINCFG_SPU_10BIT;
-> +				val &=3D ~(PINCFG_PE_10BIT | PINCFG_PS_10BIT |
-> +					 PINCFG_SPU_10BIT);
-> +				if (param !=3D PIN_CONFIG_BIAS_DISABLE && arg) {
-> +					val |=3D PINCFG_PE_10BIT;
-> +					if (param =3D=3D PIN_CONFIG_BIAS_PULL_UP)
-> +						val |=3D PINCFG_PS_10BIT;
-> +				}
-> +			} else {
-> +				mask |=3D PINCFG_PU_8BIT | PINCFG_PD_8BIT;
-> +				val &=3D ~(PINCFG_PU_8BIT | PINCFG_PD_8BIT);
-> +				if (param !=3D PIN_CONFIG_BIAS_DISABLE && arg)
-> +					val |=3D param =3D=3D PIN_CONFIG_BIAS_PULL_UP ?
-> +						PINCFG_PU_8BIT : PINCFG_PD_8BIT;
-> +			}
-> +			break;
-> +		case PIN_CONFIG_DRIVE_STRENGTH_UA:
-> +			if (!pctrl->desc->drive_strengths_ua)
-> +				return -ENOTSUPP;
-> +			num_strengths =3D min_t(unsigned int,
-> +					      pctrl->desc->num_drive_strengths,
-> +					      conf_bits =3D=3D 10 ?
-> +					      FIELD_MAX(PINCFG_DS_10BIT) + 1 :
-> +					      FIELD_MAX(PINCFG_DS_8BIT) + 1);
+----------------------------------------------------------------
+gpio fixes for v7.4-rc7
 
-Rather than bound the count, adjust the error test below.
-I'd have thought that test shouldn't fail since the drive strengths
-are (probably) hardware dependant as is the 8/10 bit config flag.
-It there are more than 16 there is definitely a bug somewhere.
+- Fix firmware node reference count underflows in several GPIO drivers
+- Fix a memory leak in GPIO character device code
+- Fix the list of accepted direction values for gpio-virtuser in docs
+- Revert to irqsave locking in gpio-cadence
+- Fix a dtbs_check warning by adding a missing Ambaeralla CV75 variant
+- Return -ENODEV when the USB interface is gone in gpio-mpsse
+- Don't call kfree() on an IS_ERR() pointer in
+  for_each_hwgpio_in_range()
+- Fix irq state handler setup order in gpio-mxs
+- Fix several locking and interrupt handling bugs in gpio-mvebu
 
-> +			for (j =3D 0; j < num_strengths; j++)
-> +				if (pctrl->desc->drive_strengths_ua[j] =3D=3D arg)
+----------------------------------------------------------------
+Dmitry Torokhov (6):
+      gpio: arizona: Fix firmware node reference count underflow
+      gpio: tps6586x: Fix firmware node reference count underflow
+      gpio: tps65910: Fix firmware node reference count underflow
+      gpio: twl6040: Fix firmware node reference count underflow
+      gpio: wm831x: Fix firmware node reference count underflow
+      gpio: cros-ec: Fix firmware node reference count underflow
 
-Would it be better to use an ordered compare?
-(Assuming the hardware values are increasing - which I'd expect.)
+Haocheng Yu (1):
+      gpio: cdev: fix memory leak in lineinfo_changed_notify
 
-> +					break;
-> +			if (j =3D=3D num_strengths)
-> +				return -EINVAL;
-> +
-> +			if (conf_bits =3D=3D 10) {
-> +				mask |=3D PINCFG_DS_10BIT;
-> +				val &=3D ~PINCFG_DS_10BIT;
-> +				val |=3D FIELD_PREP(PINCFG_DS_10BIT, j);
-> +			} else {
+Hiroki Nakajima (1):
+      gpio: cadence: Restore irqsave locking for the generic chip lock
 
-You could check for j > 8 here.
+Lin Tzu Yang (1):
+      Documentation: gpio: virtuser: list the accepted direction values
 
-> +				mask |=3D PINCFG_DS_8BIT;
-> +				val &=3D ~PINCFG_DS_8BIT;
-> +				val |=3D FIELD_PREP(PINCFG_DS_8BIT, j);
-> +			}
-> +			break;
-> +		case PIN_CONFIG_INPUT_ENABLE:
-> +			if (conf_bits =3D=3D 10) {
-> +				mask |=3D PINCFG_IE_10BIT;
-> +				if (arg)
-> +					val |=3D PINCFG_IE_10BIT;
-> +			} else {
-> +				mask |=3D PINCFG_IE_8BIT;
-> +				if (arg)
-> +					val |=3D PINCFG_IE_8BIT;
-> +			}
-> +			break;
-> +		case PIN_CONFIG_INPUT_SCHMITT_ENABLE:
-> +			if (conf_bits =3D=3D 10) {
-> +				mask |=3D PINCFG_ST_10BIT;
-> +				if (arg)
-> +					val |=3D PINCFG_ST_10BIT;
-> +			} else {
-> +				mask |=3D PINCFG_ST_8BIT;
-> +				if (arg)
-> +					val |=3D PINCFG_ST_8BIT;
-> +			}
-> +			break;
-> +		case PIN_CONFIG_SLEW_RATE:
-> +			if (conf_bits =3D=3D 10) {
-> +				mask |=3D PINCFG_SL_10BIT;
-> +				if (arg)
-> +					val |=3D PINCFG_SL_10BIT;
-> +			} else {
-> +				mask |=3D PINCFG_SL_8BIT;
-> +				if (arg)
-> +					val |=3D PINCFG_SL_8BIT;
-> +			}
-> +			break;
-> +		default:
-> +			return -ENOTSUPP;
-> +		}
-> +	}
-> +
-> +	return regmap_update_bits(pctrl->regmap, group_desc->conf_offset, mask,=
- val);
-> +}
-> +
-> +static const struct pinconf_ops berlin_confops =3D {
-> +	.is_generic =3D true,
-> +	.pin_config_group_get =3D berlin_pinconf_group_get,
-> +	.pin_config_group_set =3D berlin_pinconf_group_set,
-> +};
-> +
->  static int berlin_pinctrl_add_function(struct berlin_pinctrl *pctrl,
->  				       const char *name)
->  {
-> @@ -286,6 +451,7 @@ static const struct pinctrl_desc berlin_pctrl_desc =
-=3D {
->  	.name		=3D "berlin-pinctrl",
->  	.pctlops	=3D &berlin_pinctrl_ops,
->  	.pmxops		=3D &berlin_pinmux_ops,
-> +	.confops	=3D &berlin_confops,
->  	.owner		=3D THIS_MODULE,
->  };
-> =20
-> diff --git a/drivers/pinctrl/berlin/berlin.h b/drivers/pinctrl/berlin/ber=
-lin.h
-> index 7e7096842eda..6d9af5ea4cb8 100644
-> --- a/drivers/pinctrl/berlin/berlin.h
-> +++ b/drivers/pinctrl/berlin/berlin.h
-> @@ -20,14 +20,32 @@ struct berlin_desc_group {
->  	u16				offset;
->  	u8				bit_width;
->  	u8				lsb;
-> +	u16				conf_offset;
-> +	u8				conf_bits;
->  	struct berlin_desc_function	*functions;
->  };
-> =20
->  struct berlin_pinctrl_desc {
->  	const struct berlin_desc_group	*groups;
->  	unsigned			ngroups;
-> +	/* Drive current in microamps, indexed by the hardware selector. */
-> +	const u32			*drive_strengths_ua;
-> +	unsigned int			num_drive_strengths;
+Long Zhao (1):
+      dt-bindings: gpio: pl061: add Ambarella CV75 variant
 
-If you swap those over you lose two 32bit pads.
-Probably doesn't make much difference but it is good practise.
+Maxin B. John (1):
+      gpiolib: fix kfree() of an error pointer in for_each_hwgpio_in_range()
 
-David
+Rosen Penev (5):
+      gpio: mvebu: use a raw-locked regmap on Armada 7K/8K too
+      gpio: mvebu: restore suspend-time irq masks under gc->lock
+      gpio: mvebu: don't re-mask irqs unmasked during early resume
+      gpio: mvebu: don't request the PWM GPIO under a spinlock
+      gpio: mvebu: report the PWM line's own enable bit
 
->  };
-> =20
-> +#define BERLIN_PINCTRLCONF_GROUP(_name, _offset, _width, _lsb,		\
-> +		_conf_offset, _conf_bits, ...)				\
-> +	{								\
-> +		.name =3D _name,						\
-> +		.offset =3D _offset,					\
-> +		.bit_width =3D _width,					\
-> +		.lsb =3D _lsb,						\
-> +		.conf_offset =3D _conf_offset,				\
-> +		.conf_bits =3D _conf_bits,				\
-> +		.functions =3D (struct berlin_desc_function[]){		\
-> +			__VA_ARGS__, { } },				\
-> +	}
-> +
->  #define BERLIN_PINCTRL_GROUP(_name, _offset, _width, _lsb, ...)		\
->  	{								\
->  		.name =3D _name,						\
+Tian Xuechen (1):
+      gpio: mxs: Fix potential stale handler on probe failure
 
+YuanZhe Liu (1):
+      gpio: mpsse: return -ENODEV when the USB interface is gone
+
+ Documentation/admin-guide/gpio/gpio-virtuser.rst   |   5 +-
+ .../devicetree/bindings/gpio/pl061-gpio.yaml       |  25 ++-
+ drivers/gpio/gpio-arizona.c                        |   3 +-
+ drivers/gpio/gpio-cadence.c                        |   6 +-
+ drivers/gpio/gpio-cros-ec.c                        |  26 ++-
+ drivers/gpio/gpio-mpsse.c                          |  33 +++-
+ drivers/gpio/gpio-mvebu.c                          | 178 +++++++++++++--------
+ drivers/gpio/gpio-mxs.c                            |   8 +-
+ drivers/gpio/gpio-tps6586x.c                       |   3 +-
+ drivers/gpio/gpio-tps65910.c                       |   3 +-
+ drivers/gpio/gpio-twl6040.c                        |   3 +-
+ drivers/gpio/gpio-wm831x.c                         |   3 +-
+ drivers/gpio/gpiolib-cdev.c                        |   1 +
+ include/linux/gpio/driver.h                        |   2 +-
+ 14 files changed, 198 insertions(+), 101 deletions(-)
