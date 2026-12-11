@@ -1,53 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011760;
-	b=QbJ0C7MK8qE9hGJJ5G8wNqrembz51dc81k06J9HOHLA2D5XDPTSrc05eWlQJ1bjyBFt4
-	 LHMdvIRrkSa7f+BKlwBHpr4WfvWekxZHk1NlmneRQjEHPiHEW84JxfnCOUsqmmHyj3eTR
-	 1F+/nBXlsNGx729uaEkhmHDgiQnfVPtQpKcui3pyYnAtWmFu4Skwx/r55XbldL8GEB8FY
-	 uvUD40IKVZH30jCFV1gVi23ZpwGlR8Shhpuf1s3JVst4dLkSYXts4duJV9TBS+y3V+dQQ
-	 fh2KrP+8iLsgKtkb41rchJjuRM3mlYpKcP9x0HyO31yTzlBGm9Y4lI8Fz1RUaqn+BCQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011760;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3TjBS6FPgkCSQx5aqDxNscOK56oDxnxpv79DEntJdVs=;
-	b=aF8/1dqS74QXJ3KA9d1guFhl1r6+gbzYpM7sbkzRa0xScaICNED9PLwzDC0GeCjdLgaC
-	 Lht2BRa2UUIAKsyZE6jE7+JK50QGZhd6jFDG5Rv/QUkd8Q5IhuTVoRM3OxL+LK4U/hAxV
-	 13LfGAcNExjrBmaM/r5RGerZOGo5uZUXYfefLeb59C8inpv11azgLDTxkhprKzIJO2rJ3
-	 QgmV0GdB5kE51/7QnJ4GS5HzPe+sOa6ABKErL4hmqy/0JMLcaqb05V8cjnt9Y9y7DPzb+
-	 dHyRttOVn0cioDfO851gUyQFU6ar72R77YIEygXxw6o06Ec9iQcBqRXvTp5TV/lCxJQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V09leNJU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.58
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797011776;
+	b=T5nJ5/aU9L2HyTNSM6g1hJurO5TXhzyoMjdI4gYeul8ZTFUbsKKkufqOVp2NljhZXX3M
+	 Y0uZKN4W5UPc3SnZ1FWv4JgCR+/eZTpNEsX3W8S2HWqfvg8ldX20DxPgW3eRq18u4knQv
+	 GDyOsmx4qfQCw4x6Vu0XSShnLoIH3gdGmRb97h4SZjs+kyglHEGlRdkRWZ6tcnjP5TqZm
+	 bs7Ii9utz5ZpBIHFaDDIRwWiDlOvDojM6mT/OWRSDqH5cuL58r7nxpPJgFEdWTo5Yn8Ir
+	 AD6qO2/nmvcQMYdwVFbkvbf14nTPoZZEgzgvETBAeHPG5muTDtlK7nkuWwBI6dL4pMA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011776;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Vzix0txsnFBL8OE61JZ0jLFJET0cpiaTvhuQWJY8+lE=;
+	b=1EolOsYn0/HO8e9XM3eBrE25eLLmKl+1WYZOVBp0uaeKMEg8XviRA1rvxXmaNmMIzaTm
+	 OXoH4BCWlvzEf70Vz64Ebvy9jXvbeOnP9eB+DaCbh9RIY6r1WwOq355JmI+2fSVHW4Xcu
+	 4DROV5k3yC/lnFluNOtN/vCcpwg0PsKKaVNbqBmnD/j9P6Knl/8Hru2KOKedC++YEC2z3
+	 VtpwDJotshhDT9ZkxX1TO8KTQvEjj5iJDptRWMiifyakP2shcxtaeyNN4KyAEhy8c/PMh
+	 t4zsOp/i9CUbygeZ3AnFVofoSwK4RcinrP0Gg1PHJV5i99VKowsqDPD5jjU94/ke6fw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=yzN5kWLE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.58
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011058.outbound.protection.outlook.com [52.101.57.58])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28039606A31A;
-	Fri, 11 Dec 2026 17:55:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22525606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:56:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22525606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V09leNJU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 392EE1F01562;
-	Fri, 11 Dec 2026 17:55:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797011759;
-	bh=3TjBS6FPgkCSQx5aqDxNscOK56oDxnxpv79DEntJdVs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=V09leNJUH4B/EPYOjwUN8k3kkE3B3L1bhfWDKcTzojNkTEgcaNttSTXoRQ3JAvaR5
-	 eFdIna/VwhMegYcp85Qw1hWAii75xNj1QlFVEGU+wiKq1hBVWAjjYGBhGXv5vECwVm
-	 bLigYs6hYDMm4YX8vZEBx29iYcku+VzVncBHZrr8PD6WYusQcbBttegxG4KQR6Gm99
-	 pCKQCI78eHQRTVktUstoKzmqTkIw8Nhn8Aia26hHRiNLm2WBEIceqW31nzU9J4nEor
-	 a+htiXJg6cqVBjFTt5Df1f5RugbshPGpp067zPidGky+CbGKG96NJclmiUaXd7o9aI
-	 RD9Fjr4Lw0TMw==
-Date: Fri, 11 Dec 2026 18:55:57 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: shyckless@gmail.com
-Cc: m.wilczynski@samsung.com, linux-pwm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] pwm: Drop the module reference before the chip in
- __pwm_put()
-Message-ID: <axw4N9dR4CE2KnI7@monoceros>
-References: <20261119-pwm-v2-1-fe761df4f272@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=yzN5kWLE
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=AF1NcePq4Ke3FKz4LlDVxaKjDBjaRR/T04NpdsfxGAzPw1wFCrl3aHJ8XlwSaKfBIUaZCpQK2XDIb2EKvQUtzAmQn14fhYCq5/k+3RTpzoNkB8l40mcMaeufsDt88JMgXHbI0M16jLv7rEIr4ZVBKojIZpijpiwlTB7YcpflpMKeV9EtwK5HurvMnwjqhYY8bqxe3S+XMbkAFtmDSNMGpoUlXf+0+n6kc9pDTDoNg5MfCIsNcRt6pM8erXyFiL4TtGRauDlxHKEhOqELZJQDdu+O3zjoiL1UZLZ8NBA3qlcUMTaVGHJkBwLeNNjDSzjoKY6/1C/548H11Lf4IPQpKA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Vzix0txsnFBL8OE61JZ0jLFJET0cpiaTvhuQWJY8+lE=;
+ b=iR/yLlWtyq7ylhQu0o600Yl7Q+RrSckk4nA6uNfwnKA1LQCRogL/992qzs+9RK23SfQ0EkR51N/vbAMxu0sneVLOGhcqTivN+Ob00SdXMOBfaMIgFk7Uaz7KwXdI3yl5v5Z4bCYSTCHkpEm+9dt+ilDEhbsW6CIY9kHHlO58HhW7b+/K4zJmfitHV8GAfgvYE8Tbe/lMo0PCU1kdGre0EcSXvrSYca1R5N4C/73f+AKUji9iDr1Fhjutkck1kH8CTF+T8Pi7+EJtw7RomUAE725B4Or9wZsTsotjLh9HxRUp4MDK3o9SjU93Un3y2IW74LUJSNgn776PVOaMRICQAw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Vzix0txsnFBL8OE61JZ0jLFJET0cpiaTvhuQWJY8+lE=;
+ b=yzN5kWLE4aKSUYoojVIHjF9/5f+W0EqFnqkVTKsOmQHOjgp9DiqgYDTIxyB9+uga/WJURyLwRV3yxFIVf4wsBW6IQNuxD/GIDu54f2k7eSePqYWqc/v75jQ2rGxJYjY/O/JBAEMOToHhCUgbmoUG4JabfRyQIbY2hZTe4EP3eJA=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from BL1PR12MB5852.namprd12.prod.outlook.com (2603:10b6:208:397::21)
+ by CY8PR12MB7539.namprd12.prod.outlook.com (2603:10b6:930:96::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
+ 2026 17:56:11 +0000
+Received: from BL1PR12MB5852.namprd12.prod.outlook.com
+ ([fe80::411e:64fb:ad4c:b41b]) by BL1PR12MB5852.namprd12.prod.outlook.com
+ ([fe80::411e:64fb:ad4c:b41b%5]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
+ 17:56:11 +0000
+Message-ID: <b9908881-b3cc-4204-a3da-abe859711fa4@amd.com>
+Date: Fri, 11 Dec 2026 11:56:07 -0600
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/6] drm/sysfs: add a gpu_type attribute
+Content-Language: en-US
+To: Alex Deucher <alexdeucher@gmail.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Cc: "Lazar, Lijo" <lijo.lazar@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Danilo Krummrich <dakr@kernel.org>, David Airlie <airlied@gmail.com>,
+ Jani Nikula <jani.nikula@linux.intel.com>, Lyude Paul <lyude@redhat.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Mario Limonciello <superm1@kernel.org>,
+ Matthew Brost <matthew.brost@intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, Simona Vetter <simona@ffwll.ch>,
+ =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Tvrtko Ursulin <tursulin@ursulin.net>, amd-gfx@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ nouveau@lists.freedesktop.org
+References: <20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com>
+ <20261209-amd-staging-drm-next-v2-1-8d301401c16b@amd.com>
+ <6e446e3e-1cde-4121-a6f2-2582b00b94ec@amd.com>
+ <27e4d10c-992d-4c61-b690-b46d9d44269a@kernel.org>
+ <06304278-540e-4326-8475-0fa0ecb51ef2@amd.com>
+ <179691164619.136079.9426672205250245524@jlahtine-mobl>
+ <1edd47f1-2d0c-4905-afd3-04c518d64d67@amd.com>
+ <179697451416.14906.4974993424935964073@jlahtine-mobl>
+ <CADnq5_Pdj1Drw_r3==SRQmdig4BsZfS+Ax+rW+RTQgvmwE9hng@mail.gmail.com>
+From: Mario Limonciello <mario.limonciello@amd.com>
+In-Reply-To: <CADnq5_Pdj1Drw_r3==SRQmdig4BsZfS+Ax+rW+RTQgvmwE9hng@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SA0PR12CA0023.namprd12.prod.outlook.com
+ (2603:10b6:806:6f::28) To BL1PR12MB5852.namprd12.prod.outlook.com
+ (2603:10b6:208:397::21)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,119 +118,166 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="j5oo5w3cptszvc3j"
-Content-Disposition: inline
-In-Reply-To: <20261119-pwm-v2-1-fe761df4f272@gmail.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5852:EE_|CY8PR12MB7539:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6626ffd0-6cc7-43fc-9f80-08df57b00a66
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|7416014|376014|4143699003|11063799006|56012099006|6133799003|18002099003|22082099003|261022105027099003|261102123227099003|261021121427099003|261026140227099003|10067099003|261009223027099003|261022075727099003|261028144727099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	E+u3MmrJnosqgbozQCKEC6qpmRiPUJDnYE3NsjQWbwwco0nxN2xAqaI05X8UQXoNHNO6IhHrFiIiCK7QQMPnxez2coWWEH1gTu1O4fUumG6i17ZhMHkUy7XOyeyuRaOBAwcR5tHTGVhIMEmss4p+kPD4+8n0KfBPHd6t0Q/G4X/GwWRrA89gCYcJAfC9XB0sZluQK37yZh4KD3hhfBS3syIJOwLMfCZBNaHl9/SKsTpylt5lX5RXEGdGNJYfbQU4UmgjGLfdrvPOUc0inld9C5BvYaPg1dOTXBvlT8CqvLNqKtIiQHi5BXQy2W8ECAb2hdGE02pPaICWJiqTGB53XMRknstehGj7wJ0lC+k3OuI+5eYVozFmgIkx86AA6HlcxdP+JM7oQUPKnA5UmZ4MtEdmWRbYKXNt5/msFc3UwzwZCcnBViRGDgfG2ZAInRi/1KeEAu9DtSfglRZvtI71UKcG+DuR7ez20ZReGQvT7b78O58C4gi3FpsxbZsKZxJtkMbhxlL5UbulF5UoCRVUjm7JjaVzEpi9mUjR5+YGAKqAK41HHir87kn1QcL7U6dODzXBCnGgFm/r/3uJVCgLdCheFhKr85SKe2LAMKHvxVFo5tJNgR3CIm9HuTecWU25nckBt/rb+U9/abO/MOaxASY1WmXXWdF0M1eqJJbYMI4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5852.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(7416014)(376014)(4143699003)(11063799006)(56012099006)(6133799003)(18002099003)(22082099003)(261022105027099003)(261102123227099003)(261021121427099003)(261026140227099003)(10067099003)(261009223027099003)(261022075727099003)(261028144727099003)(261026121527099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?SWNsYzFwMms3cnVQRmRPYzdaZ056eEJhUFJrYzE5Vzh2YVpiVVBva2tUSlIy?=
+ =?utf-8?B?bktmNXBvaThDTzVVMXNRUDFtWm42cUE3L3BWb3pXQzRCMnpPUHBBSWdLSXdy?=
+ =?utf-8?B?QTJwQkk2Tnl3dFhGcWtNR0wyUHZ2V3RlWUZHRmhTZStBc0dLZDQ0bnJ1TDE1?=
+ =?utf-8?B?MHh6azdDc25kNTNGbnVLS2VtZFZXd2pjSVhFZnQ3dFFpa2s4amx6Ujl2K0ZX?=
+ =?utf-8?B?YkxMVm5xU2pJeTJlQklicHB1VDdTWWZGRW1FdGlvd0h4b1M2ak42ZWZNVnIx?=
+ =?utf-8?B?TE5GdEhySW9IY2tLbHViTE4vSDJNdEUxZFBRWHR0VmVOc0dJVXFoWEplVHp2?=
+ =?utf-8?B?Zko0ZHVTRVVNNDM5Z0dsSmhKRFR4cGUyQVhsalVDSmtacUxUQ3JTcXdzeUdt?=
+ =?utf-8?B?MnVGVXZMRVUyTXJsL3VQNWZZQVQzZWVDcEx2N3BXOHlDbXVIVGU3aytOdkc2?=
+ =?utf-8?B?ZXNaTHVSWlo0eEgyc0M3RnIxelJuY3RkUlR5ZWlMcEhiemxzSE8wZndGZHJY?=
+ =?utf-8?B?bTEzUWVPZXhRL2U1NWREUkpVZmxvY09YSjB1Q0FUU0JNbEtvK0d6TnJCNTVT?=
+ =?utf-8?B?VkNGMzl2Vi84MjhpdUpnY3hCbzF5S1FOdlFObFpTSWd3UFNmWXF5UE5RRk9F?=
+ =?utf-8?B?dUN2T1ZVdHY3Rzh4bHVUNDk5bmVLUVQxaXNHaUVjZGU0U2NTdXV5VHlCZW9s?=
+ =?utf-8?B?RmhDdTRQWm1yVmtwQ3UycHhLL3JTRG9RQVgzUlc5SXhMNzc5R1FOamZDdHNT?=
+ =?utf-8?B?STI0QVlXNzU5UHJTYjhOS0J2Y1o0WHJTRGt6VzFZNkxwU3pOc3dseHdRNm5n?=
+ =?utf-8?B?R1dmMDU0VUJmYU5xOHhJZTJrQnZrZzJSRVZrVzdlVEpSR2FjYzdFTUR6NThu?=
+ =?utf-8?B?R3lhTUIrRmJrUW0xMzJZdTdtakt3MEU5NXNucEJSbkJISkNjWGp2ZzcrVDBi?=
+ =?utf-8?B?alViTlN4RndVSThRR2F0VmhzLzBNbWhicWI0VFJpTmJyT2c4d0lIbzVueTIw?=
+ =?utf-8?B?Zy91RzlXZ0FtK3F4MnVSZkRBODhkUTFIUTBkYU9MTDZZZHN3L29BbXhsOVpY?=
+ =?utf-8?B?YjBmN1NIRlFlOUoyd3lqYVVjVVBaREZPVCtocno0VWErelExZDA0WDVxdis1?=
+ =?utf-8?B?aTExZGVHeDhaZUpEaENWc0phdytPMmxiWXRwZjhXVDNkWnZLMHlPUEJuQmNQ?=
+ =?utf-8?B?bnAxMDBJRS95NS8vT2hVdndodkl6a1pCLzg5eGx4aEZyQVNyNGRNeXMrUDRr?=
+ =?utf-8?B?Z21LVkRqSW1SVnBmVWl1WEhreWNpbnlMMjRoVmdEZEhEWnZ3UHkyYnRhL3l6?=
+ =?utf-8?B?akJQVUd0aHdsUHAvcHRoVHFZZ0M0Y0xKeGdCUHlodERDNkNDOWdraU1YaDZ4?=
+ =?utf-8?B?QWFwVVAwWUhFZ2U5UFZWWTNNZ1lLNEdTUC83RXdsL0dIZHJ5UFlKcjZVdGZE?=
+ =?utf-8?B?M2cycTkxdzg4MEJGRmUreExTOEhNNHNRRExhU3ZQSXlDNm5wcG5EUEJYL28r?=
+ =?utf-8?B?aXVHVTV1T3FpcEg3eXBuSzJzS0FPZlBDMldVSDNXb3VRRnJyLy96cEhHQWxw?=
+ =?utf-8?B?NTJvR2RGVG54S1RJclhva21pb3Mzc3JSeEVaVHV5VW9xUmlWNFNiemFBbG5y?=
+ =?utf-8?B?Q3pKdFdBMW9DKzZ3MFlyR3BKU0NDQTVjVnFyMFlDbEEvV2xBYU1iZ0N3YVZs?=
+ =?utf-8?B?R0dNOExtcFJNUnA4WEhscUc1UGQyL2VDS0lzcjhrYTdQa0tpdy9MbjU0Yjhk?=
+ =?utf-8?B?Wm5pQ1R3cWNaMUo3VGFkNHFMYVFCcXFLZWwwR2Nkb2ZORGU4ZWdPYk1zY0c4?=
+ =?utf-8?B?V0I0djU3eCtpSEVSZ0pjVzhCN1hWWmMxNzZCVnF0YmgwWEZQb0gxOTU4Ulkx?=
+ =?utf-8?B?L2pLNkZ4UmJwSTUxanRNbm5yUHFPZ2plTDl5VCsvSDJwR1AwNVcxNWhXbFNL?=
+ =?utf-8?B?clRSZ2tYWUtZZzV0QTRHRHlnSnV1cHQ0Zno4ODlsS0RZNW93aUE2NHdMbXFr?=
+ =?utf-8?B?Wm1WM21BNXVYYUlGQ1Eyd0laeTYzc3NHMmlteEZYcHlMS042WjRPNkZMampV?=
+ =?utf-8?B?WVhPSmVReU5uMTZhMTdsZG5rM3F1Wldranh0NDhjVVFkOTZZV2k4am9aU2E4?=
+ =?utf-8?B?NWU3OG0vdjZsTWlXVDJ0WDJPSDZrOTNwb21FbjFaZlo4K3FkVHhVSDR2eDd4?=
+ =?utf-8?B?ckRYYm44RFVMUDZOcXc0SE5BZVZCK2FBRjJyb0hEYmJhcTd6NWRpNkc1aDlG?=
+ =?utf-8?B?UTR2T3g1eThuSkY1cisxdlYxM0FTYlFSYkxwc21KRzUzYUFqeDZNU2prRFJN?=
+ =?utf-8?B?UXBNNHNka0IvZm5pdDVyUzZRL0tNR1owRWtMRXUwYzBJRklGcjI2dz09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6626ffd0-6cc7-43fc-9f80-08df57b00a66
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5852.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 17:56:11.2839
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: tki+BlsqTXAkNSEietrEDwkVFfswqYDabMaHoxRWC+t0kRnK6X69Zs0GeMg9swvA9BMUbTOPV7DxexlRoaaOmg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7539
 
 
---j5oo5w3cptszvc3j
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v2] pwm: Drop the module reference before the chip in
- __pwm_put()
-MIME-Version: 1.0
 
-Hello,
+On 12/11/26 08:24, Alex Deucher wrote:
+> On Fri, Dec 11, 2026 at 2:51 AM Joonas Lahtinen
+> <joonas.lahtinen@linux.intel.com> wrote:
+>>
+>> Quoting Mario Limonciello (2026-12-10 16:25:43)
+>>>
+>>>
+>>> On 12/10/26 08:07, Joonas Lahtinen wrote:
+>>>> Quoting Lazar, Lijo (2026-12-10 08:06:45)
+>>>>>
+>>>>>
+>>>>> On 10-Dec-26 11:07 AM, Mario Limonciello wrote:
+>>>>>>
+>>>>>>
+>>>>>> On 12/9/26 11:28 PM, Lazar, Lijo wrote:
+>>>>>>>
+>>>>>>>
+>>>>>>> On 10-Dec-26 2:15 AM, Mario Limonciello wrote:
+>>>>>>>> Userspace has no generic way to tell whether a DRM device is a
+>>>>>>>> discrete or an integrated GPU.  A sysfs file can be read directly by
+>>>>>>>> scripts and udev rules, while an IOCTL needs a program to open the
+>>>>>>>> device and issue it.
+>>>>>>>>
+>>>>>>>> Add a gpu_type enum to struct drm_device that drivers can set before
+>>>>>>>> registering the device, and expose it as a read-only gpu_type file on
+>>>>>>>> the card and render nodes.  It reads "integrated" or "discrete".
+>>>>>>>>
+>>>>>>>> The file is only present when a driver sets the type, so a driver that
+>>>>>>>> has not been converted does not report a wrong answer.
+>>>>>>>>
+>>>>>>>> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+>>>>>>>> ---
+>>>>>>>>     Documentation/ABI/testing/sysfs-class-drm |  9 ++++++++
+>>>>>>>>     drivers/gpu/drm/drm_sysfs.c               | 38 ++++++++++++++++++++
+>>>>>>>> + ++++++++++
+>>>>>>>>     include/drm/drm_device.h                  | 25 ++++++++++++++++++++
+>>>>>>>>     3 files changed, 72 insertions(+)
+>>>>>>>>
+>>>>>>>> diff --git a/Documentation/ABI/testing/sysfs-class-drm b/
+>>>>>>>> Documentation/ABI/testing/sysfs-class-drm
+>>>>>>>> index d23fed5e29a74..fc28b32357293 100644
+>>>>>>>> --- a/Documentation/ABI/testing/sysfs-class-drm
+>>>>>>>> +++ b/Documentation/ABI/testing/sysfs-class-drm
+>>>>>>>> @@ -6,3 +6,12 @@ Description:
+>>>>>>>>             used to display the boot sequence.  If a display connected to
+>>>>>>>>             the device was used to display the boot sequence the file will
+>>>>>>>>             be present and contain "1".
+>>>>>>>> +
+>>>>>>>> +What:        /sys/class/drm/.../gpu_type
+>>>>>>>
+>>>>>>> Can this be made as a generic dev_type?
+>>>>>>>
+>>>>>>> Thanks,
+>>>>>>> Lijo
+>>>>>>>
+>>>>>>
+>>>>>> Yeah of course.  Where are you going with this?  I wonder is the enum
+>>>>>> sufficient enough when making this generic?
+>>>>>
+>>>>> I thought accel type (+ any variants) could use the same.
+>>>>
+>>>> dev_type with "iGPU" or "dGPU" returns for integrated and discrete
+>>>> GPUs respectively might make this easier to consume, indeed.
+>>>>
+>>>
+>>> As we have other types of accelerators besides GPUs, I'm cautious to use
+>>> GPU in the name.
+>>
+>> But that'd be only returned for the GPU devices? I'd assume you would
+>> then return "iNPU", "dTPU" or whatever for other class of devices.
+>>
+>>> That's why I intentionally picked 'integrated' and 'discrete'.
+>>
+>> I'm not sure the classification of integrated vs. discrete is that
+>> clear cut outside of GPUs, or even within GPUs.
+>>
+>> Is it memory access over PCIe vs UMA? Is it presence of VRAM? What
+>> about accelerator without UMA but no VRAM? Being on same SoC as CPU?
+>>
+>> If it's about UMA or not, then wouldn't it make more sense to call
+>> it "is_uma" or something along those lines.
+>>
+> 
+> Maybe instead of type, the attribute should be local_memory or
+> dev_memory or something like that?  I think the presence of local
+> memory is what we are trying to convey here?
+> 
+> Alex
 
-On Thu, Nov 19, 2026 at 07:28:02PM +0000, Suyuan Wang via B4 Relay wrote:
-> From: Suyuan Wang <stevewong@hust.edu.cn>
->=20
-> __pwm_put() drops the chip reference the consumer took and then reads the
-> chip to drop the module reference:
->=20
-> 	put_device(&chip->dev);
-> 	module_put(chip->owner);
->=20
-> A consumer takes both references in pwm_device_request()
-> (try_module_get(chip->owner) and get_device(&chip->dev)). The chip's base
-> reference is released by pwmchip_put(), not by pwmchip_remove(), so a
-> consumer can still hold a pwm after the provider has removed and put the
-> chip. When that consumer finally calls pwm_put(), the put_device() here
-> drops the last reference, pwmchip_release() frees the chip, and
-> module_put(chip->owner) then reads the freed chip.
->=20
-> Call module_put() before put_device(). This is safe because the chip is
-> released by pwmchip_release() in the PWM core, not by code in the
-> provider module.
->=20
-> Found with a static analysis tool and checked by hand.
->=20
-> Fixes: 4c56b1434b81 ("pwm: Add a struct device to struct pwm_chip")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-> ---
-> Changes in v2:
-> - Call module_put() before put_device() instead of reading chip->owner
->   into a local first (Uwe).
->=20
-> Compile tested on x86_64 (W=3D1 and sparse, no new warnings). I don't have
-> the hardware.
+Various people have had different reasons they want to know whether the 
+GPU is integrated to the host SoC or not.  I don't really want to over 
+index by saying one aspect of it (like local memory, or carveout, or 
+dedicared memory).
 
-Heads up: I tried to trigger the issue and failed up to now. I added
-printks to the relevant functions (i.e.:
-
-diff --git a/drivers/pwm/core.c b/drivers/pwm/core.c
-index 4c6d716e5fde..abebc5196fc5 100644
---- a/drivers/pwm/core.c
-+++ b/drivers/pwm/core.c
-@@ -1612,6 +1612,8 @@ void pwmchip_release(struct device *pwmchip_dev)
- {
- 	struct pwm_chip *chip =3D pwmchip_from_dev(pwmchip_dev);
-=20
-+	printk("%s: dev=3D%px\n", __func__, pwmchip_dev);
-+
- 	kfree(chip);
- }
- EXPORT_SYMBOL_GPL(pwmchip_release);
-@@ -2036,8 +2038,12 @@ static void __pwm_put(struct pwm_device *pwm)
-=20
- 	pwm->label =3D NULL;
-=20
-+	pr_warn("%s: call put_device(%px)\n", __func__, &chip->dev);
-+
- 	put_device(&chip->dev);
-=20
-+	pr_warn("%s: call module_put\n", __func__);
-+
- 	module_put(chip->owner);
- }
-=20
-) and when I run
-
-pwmset -s 5000000000 & sleep 1; echo 40001000.timer:pwm > /sys/bus/platform=
-/drivers/stm32-pwm/unbind
-
-I get:
-
-	[ 1404.953584] pwm pwmchip0: Freeing requested PWM #0
-	[ 1408.959739] __pwm_put: call put_device(c2878000)
-	[ 1408.963200] __pwm_put: call module_put
-	[ 1408.968766] pwmchip_release: dev=3Dc2878000
-
-I suspect that using /dev/pwmchipX takes another reference. Will test
-using an ordinary kernel driver, but given the time that has to wait
-till Monday.
-
-Best regards
-Uwe
-
---j5oo5w3cptszvc3j
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmscOSoACgkQj4D7WH0S
-/k5Nnwf9Hi6fh9cEDtkWfVs2byyXEQgTgfWKhGcgq+5sWn588h9SsGwh5BCjDHGw
-YnvaQybxndjUjC9oYeCJwECVJ8nnN2PSb40AvluLZt0k9cjrfPJx2aQIE+nHnaAq
-4k3F6gTcgPjDoRlFiN9/eeTvMhz8AE6n22BiT5/+08gzZGzpgb87H47AP+l4eskC
-ZQsZyhwTATj/RU4pbd+vtSiysJqBAcT9Wc9p4Ok7ScbRFpkBxQOWe2ut5aoCl/vY
-pyBb5/r8UVz2/sN3vJVsrq906ZM0qlxh5tZv0UhiMJlsNDkhkZrSw2T2kNHqYmf1
-r9RRyfxxfQcODTu0OM5MfmFFiYWF2w==
-=i3SY
------END PGP SIGNATURE-----
-
---j5oo5w3cptszvc3j--
+For a generic interface I was hoping we could convey minimal amount of 
+locality (integrated to host SoC or discrete from host SoC).  Then any 
+inference from that could be product dependent.
