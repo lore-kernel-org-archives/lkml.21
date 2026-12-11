@@ -1,134 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797022314;
-	b=kMiPuEKzi1/kmOmtx7aAOjChOdjrGm4vFeoCn0dH89+ICFjBSgyUJYCOkVSvrf0BJmRF
-	 1RP/KkS3WfQzxKDENYzDgL3ChX1dH4K5QGD4/gG+sUodo6Synz+KOMISV1Xg8AcBJwatL
-	 9WCFCFoh3AiL0sNl3JQvHBn3e1zSeX+mjTIRLDjX3WB0ByWHVeXsD1TU9D5tBhiUUabi2
-	 PF4CJT46K3l8Shk+Z1B0AcXXOzyMiSyRBnfs5sSIOunmBrLutDb5hVQfW07GwBXLZ9icr
-	 Xt69/e+j1N53nOgCgX0GEPbCVlAH2xOjzU//SfmDPzwbSOKbZI4jSFDugh6r69hhtuw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797022314;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=0crGrh5i5KygHMhj1LcGfIXqM5pFryKULyALnj69nKc=;
-	b=k8/mCx131wg65jlmW4Mu5ftqXaDtrFxPw5ZDr6IRiyyOJVDpstG9ab4BUiBkOUeTXOFl
-	 geuZlv0WJljyOnBHu781y7MgKhOESNIH0tfMzNc+7r+z9tqKknT7Abyql0BwqgTzCJeQ+
-	 9aIul8fccW7HJdM8F1Hj2cVQ/UX6ERIiiyvUWB9zO0FnVAx6BRb/nonZIGQ41fzjiPvof
-	 xbfa+bVz3VCrre4UzLJ3me/Krub0/ab7rA+Yx34ev8tgnERzv5WWpcZTNdXgOy0wGYEU8
-	 3qpjSIdU/+G+E1Yih9JOuMlaMHUDZEfiME/6xIADBZPwY4qKDhOMfQmaZcC76dmVodA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gyWIKgO8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.217.244.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797022313;
+	b=cq9YmDUdyQqdee4fCNeHYd9/WX8qi3nT35mYF3lVtQl/nLKkDRK0zCDy1vzzWu9cpjEx
+	 NrVGLI0I1bqLtbKKJ5E//3IIUj5wq/AMZeWVCfWnG5dzAkuYj9r+VrLMkOnFeCFciRbHO
+	 EC7XBN2cUWyHUJIpuUmy80YWrq7bdxv4dx005DsmHNTpfeF5/NJP9jWt/AEFEjFLiMXY+
+	 2U3BqB0kRHkbwrbd+VtGc8QibY4aIkpVbYKLnTPoyeUV8XVUAnwEYe9YRUTskggb9uWPK
+	 TQ15IjpbeBhmDPw8X8BEP4DDVhDOGhJErPPvjH5IGov/EOenwPtmZhkK2cdOfB05iCQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797022313;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=5C26Sz9VEyol5/37ijP5RpVulAOOEmZ4nKkBlqHeNvc=;
+	b=pGRe+hL/DqnMNe5tD4YGe/l1Y2/YpKZCvZd1vZxC4FAjnGEZIFKIXA447ysqjbLGtBhW
+	 Vo4SU7c7w5ijwd2BVn2rNQJzthWSLbS5c+v6sKZZi3xZ868F+htVSsXwYuiJ3MxA5EyF6
+	 DnVMbad2TY8OoPE4RbhRRkdgKqYCLSzoM6JtKAPhNe+55QzLfTFyiXPWSix3R3rj+zPxi
+	 CXKax6y6gSH9+MQB4HTgGUjCR/5PJLElr1RgNJtaKncj3N/s4MTHRnih7qAUgcK9x68fP
+	 BGX6VIRVczGOzdBHN3jqQuq99/QFp+PbTrtoOUwZvli9P9/xakZl6yrPckgbR/9JHfQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=true.cz;
+	spf=pass smtp.mailfrom=true.cz;
+	arc=none smtp.remote-ip=178.217.244.18
+Received: from smtp-out.xnet.cz (smtp-out.xnet.cz [178.217.244.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFD29606A327
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:51:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFD29606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gyWIKgO8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797022314; x=1828558314;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=0crGrh5i5KygHMhj1LcGfIXqM5pFryKULyALnj69nKc=;
-  b=gyWIKgO8WeqXueCTWsUaMKIVi31bx82Me08XuDXY4lkwVDtXP6FLIbr/
-   T+xoZ+fAUMtf7O8J1/2v0DLl1GfMAp8KhZCVniAcL1kQCBJUpBywP/V8h
-   q57x6OzoozHgzURFQgwe3P2x29GWCPEtthEuP6qL1kZS6js6rdm7EsUXz
-   5VqptWgjO4Ksi01VUASKF+fV3Qh+x4lSTl3WHROEG0F+TN3nzBVnvXLPk
-   Xmxpxez+srjyhxQL4gkHVIeXWpDIdVzVOcwzDinwkTJSJVXG0qFHRlvVN
-   3+3GAVuPNJLPQqDnWY+SuPQ0DzeRLLrYL6kKp1Ig0PDYE/PtvV3MuFMNi
-   A==;
-X-CSE-ConnectionGUID: 8j/pxLltRVWSj2cMMMQ9cQ==
-X-CSE-MsgGUID: BM1OMAuRRseWxkZ5C7TJUg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5975058"
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="5975058"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 12:51:53 -0800
-X-CSE-ConnectionGUID: SXvjIh4XTyu0WBJdJJByQQ==
-X-CSE-MsgGUID: 8TAhoxFAR7mYni8jKhJY8w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="16370004"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
-  by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 12:51:53 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 11 Dec 2026 12:51:52 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Fri, 11 Dec 2026 12:51:52 -0800
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (52.101.43.12) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 11 Dec 2026 12:51:51 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Bt7iX+k6nb22hovN8//m55SI7ejcq0DQ9CYuPTLJF3YIpfORB0OHQkcQNvh0mUODt8dqgcbWdP66jJsYYwNkbvCdOIDWlozXEBM1rq94Uin0XUAIOWp4Ji6l8UW691iep+UekI/DoidFXohvGbi2vT2SHMwpinFqOa86HwRU2lx1LCMmosKXTN7NXrMSJBwcRUit61ByG5rlJuZncgDkVHkhxfnhDl2E4zZvaPW3O23WSVdOgnGlwvscaBRuB1ahxxkqYym1ZZA6sn7eCqztY1APyfeQArqEucPFesYJCElh3keMc7yE7mCG6R+dqsihuSUyYOHfksWWbfBpeBaBGg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0crGrh5i5KygHMhj1LcGfIXqM5pFryKULyALnj69nKc=;
- b=im61sY3QyNsBKUjtGAQAxrqM/eECszOuOydeLmui6/k0WD52ubuCCJrqAQstwryKNDlVtOYupIjfEodl5ZytTB/ujOCoUOZQRhBEhd/BwFBxLdFYyY8keXGOF7NuN3N2HgxATofrmjvl5wBXATN0ZwmrML5mu/ehKSPIyogAEQ2rZDENL/XyYDZdVFBA+fQbvqGWf33jwIO25z/sJ9vscxaN5m2T1HRf5kEC1f3nSEpqAajbxvV0wugVI8oThkl7F/ifH6bcQvmb1pX6NC65eWMfBXL0TR/CrEUX9y+WeeiOH7GsSeHZgRUsSS7GV+s0IqUyNK0oTtgHQugSPcVZvw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by CY8PR11MB6962.namprd11.prod.outlook.com (2603:10b6:930:59::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 11 Dec
- 2026 20:51:47 +0000
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 20:51:47 +0000
-Date: Fri, 11 Dec 2026 12:51:44 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: Baoli Zhang <baoli.zhang@linux.intel.com>
-CC: <intel-xe@lists.freedesktop.org>, <intel-gfx@lists.freedesktop.org>,
-	<dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>,
-	<thomas.hellstrom@linux.intel.com>, <matthew.auld@intel.com>,
-	<rodrigo.vivi@intel.com>, <himal.prasad.ghimiray@intel.com>,
-	<honghuan@amd.com>, <maarten.lankhorst@linux.intel.com>,
-	<mripard@kernel.org>, <tzimmermann@suse.de>, <airlied@gmail.com>,
-	<simona@ffwll.ch>
-Subject: Re: [PATCH 3/4] drm/gpusvm: Do not WARN when a user-sized pages
- array cannot be allocated
-Message-ID: <axxiYKeIWDPgQEly@gsse-cloud1.jf.intel.com>
-References: <20261211032536.115470-1-baoli.zhang@linux.intel.com>
- <20261211032536.115470-4-baoli.zhang@linux.intel.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211032536.115470-4-baoli.zhang@linux.intel.com>
-X-ClientProxiedBy: MW3PR05CA0022.namprd05.prod.outlook.com
- (2603:10b6:303:2b::27) To CO1PR11MB4787.namprd11.prod.outlook.com
- (2603:10b6:303:95::23)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D75606A31D;
+	Fri, 11 Dec 2026 20:51:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51D75606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=true.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=true.cz
+Received: from meh.true.cz (meh.true.cz [108.61.167.218])
+	(Authenticated sender: petr@true.cz)
+	by smtp-out.xnet.cz (Postfix) with ESMTPSA id 93B4B18344;
+	Fri, 11 Dec 2026 21:51:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=true.cz; s=xnet;
+	t=1797022302; bh=sGlhWk4gJF9aY+l/69S8dZU3Ij5XzWOAbSjKSq/eccM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=IqNNRUURFfnJ7Sy9JE5A6KomAsFdEGqfKHbvDlfY1JpZmGhWFCqOVsVhhxtHKImrf
+	 +es3RCIRX28icHj1F+nZRajitAo7B0Ri7NhDtVHmSZwpwMNOIS/533nb0QZbWu2lz2
+	 nJyiy7PGN2vswDHNclr+WSpeil6MiYQXefvREKuI=
+Received: 
+	by meh.true.cz (OpenSMTPD) with ESMTP id 83348a3c;
+	Fri, 11 Dec 2026 21:34:23 +0100 (CET)
+From: =?utf-8?q?Petr_=C5=A0tetiar?= <ynezz@true.cz>
+Date: Fri, 11 Dec 2026 21:51:36 +0100
+Subject: [PATCH v3 1/2] dt-bindings: iio: pressure: add InvenSense
+ ICP-20100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -138,112 +56,159 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|CY8PR11MB6962:EE_
-X-MS-Office365-Filtering-Correlation-Id: 375e1fc5-5c6f-414c-62b5-08df57c8923d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|7416014|376014|11063799006|4143699003|261009223027099003|261009221227099003|260925021311599003|18002099003|22082099003|261021121427099003|260925022911599003|56012099006|260925021911599003|261022105027099003|261021123027099003|261026140227099003|261028144727099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: 7K0biW8v/tMaPw3O/mmYR46qq09hK7S92u0TbLmA4OgRdrXB2t2MIQCmK84fYEsPUo1k3ilsCsv7+T7Bd38WAc7WSZoDe7dMic6/d2msDLLo3NnkPrXs0RV6zPD6AO19DLIgta26jUxTuMocdgjxrEV4UG5eksttP6/D+w+Y+DYweqkZ5bOY7M458aiND6jfF7yxZ34z27CyTDC8bFUdfOriSfLXyR885dNsW1LEZEYuYFOsCcY0bSqu1hXudxO7QiCOnaalI2dq4aW5DvmEwnxrHbe6//rc0MO9qjZnJ9tKCCt9hSQGIXnZUcj2/egS8qXsYfmVRoFgzL5lByL4E1GWhw1Q/jKUxci+NRovyOMFKouqqbZ5/Xfw0HJVmLmxF7W0St93ls/FSU3QdCO5tVpyGIyNpEOvc5pCqrE7BQXo6F4yjd6E5XmHeHzsQ4Mz6UQeCliLiLDscQhpqkh5WW1qpMVmdgVY0JwOZ7zZWTkFVqcYWRfXsfuiSrx7t7DFVRVeoynu3IJ1yTLuW+3DYEDDWn+yyvvXQ9yIHeUr2lXZWSF7AcH6btxOAgEcGF1fd4XFVd3WrADzC4fofIgGR+mA7hw8pYVjSIXSiiOzeQ4xN+kXRkEIYy4rPbiNS0xFE9OL14YmF2C31+820vouAvZQjz3IwPQfjdvq3Od20ig=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4787.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(7416014)(376014)(11063799006)(4143699003)(261009223027099003)(261009221227099003)(260925021311599003)(18002099003)(22082099003)(261021121427099003)(260925022911599003)(56012099006)(260925021911599003)(261022105027099003)(261021123027099003)(261026140227099003)(261028144727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?/aSthpwHYIa4XTY/Zbh7HkvUAEw77ssnp2AvtKPZt5WqETXfX6jEE6ji2CXL?=
- =?us-ascii?Q?E8NkeCsQDk1P7apt19OZcEZGgnrzxmq6+OVsZX96ouvFXmmjgXFlwI4+/oOU?=
- =?us-ascii?Q?Qh17UhsnYxN7ABEoKVqEx9zIa3eWjY4C6TpzczTjqk5uZCZdzzjvcH92YNnN?=
- =?us-ascii?Q?tKZw1b6LGx4SoSV83+oHW3wvbAp0Y0+rJX6oy6hv2PFdb/Dnf0UYMaiAGxZW?=
- =?us-ascii?Q?qpLxw9Gn3RKXoEjDOqV8ejoGPGCp9FX4PNmx3Woz63NfnoAU8gIVxF4inHZ9?=
- =?us-ascii?Q?R2POkHgXKB9K0LQcReJh66rxJhZZaox8UDY90+l/UgITxyy8VQp9tmyXF2Ki?=
- =?us-ascii?Q?mMKupoL7SmiOVSRnG9vJf/5iiV6hVLFSm0aEQkQL/FAHOGTMPVg8zfpl4MLX?=
- =?us-ascii?Q?z+yNRGKAxIXA2QJi0/SNLLUDjfqgf1FDk0KinbpxnfkTJeu+wKvdcX/NPDo3?=
- =?us-ascii?Q?Ql5T2pWcg9clYjIrWESKUEIl5NgcdEVzgbVH5tDSa3ULySkCdzSrxeL3v5u4?=
- =?us-ascii?Q?4rGtg/ck/dLYaCL7dwZm2pLBQ6Qw9yC+M5pnCtaiEAzrYaUH34aLNa6E9OiN?=
- =?us-ascii?Q?xwCBz/hTt7QhHgSTru9XBXSg1tJpup/0YfMJ1w5rv+NKUbMYyjW0DSZ9A3v2?=
- =?us-ascii?Q?8hL38luAwnRd0tnXYRD+MpAquUFN4r5tgf/rIfXgZfdTGflwwYy1wB7TxAeN?=
- =?us-ascii?Q?ytXUJ8lUxU2uu2BYJ4LAksOPCnA9Umqb3iWY+oTk0jURIJaWkclcXqBbRvpc?=
- =?us-ascii?Q?n3JnrXOONIYnv0tdx5hmBrGB5RTLIHZ92snL7bUUYSm0iaB7b6C+WhQktUtG?=
- =?us-ascii?Q?0rRyEvCcEyZYZsNll1/65lP2j/7AtaFNyuOgWGApf8uWnawCpmTBUawRKALz?=
- =?us-ascii?Q?Z/ihl2RmbuCD0bLqz/nbyN8r0emRGT4hK4qHtF57/eNnl03pYYFqlIKiOZmV?=
- =?us-ascii?Q?Z0M4EDm6W9+LseDNIAeCfVKrCazByl1BIkBUptFlrFgApIMXTy+QoYq5qiqI?=
- =?us-ascii?Q?Jigxnu80OChibn/DyDku+/j5P88sAWEh5+tQDIxN1CTEFsUMK0Z4aUWSK21y?=
- =?us-ascii?Q?LUr6lH1Ct3DmTEKZhTBb6Pxm+VxKORCvJEJsuHM0gJ68UtgBKYBb6S07s+wx?=
- =?us-ascii?Q?4b+KgMdAMjnsZSajdk/omzPCtIJpw7K/NcfKm6kHTsE9f9zVcfZnM2CrvqOW?=
- =?us-ascii?Q?DktPHeXnYNL+ve5hRViKwqVT7CsW54Vse2dQ9oVCDcBFr0vnwE+0BP3Wx++q?=
- =?us-ascii?Q?SNuUX3RliBWZ+3IQIWwJRhbFpMqeePyZl+WBy3zWhU4oqQ6AzRd7YUoGhPkt?=
- =?us-ascii?Q?/4dkqfjKdasTz4d2XItoFCOUSji34B0suQBCwYJrkf6vunZcyPJjDVdx6w9L?=
- =?us-ascii?Q?b5v0DfKb4UGOlTvozYmw1/P3QU88LaoZGTYrox7p19ZbZlxJv24MtdqZs2ZA?=
- =?us-ascii?Q?R6nYcClyMUuX/Qpt3AUCHslEhPmt3zIVyzKJaPH1LuKwC/aAFSl7xU4/pDBG?=
- =?us-ascii?Q?yF3xaWnBbraHLjodTHOrfo/YQMxlGaoXHFnorZRKSlWT8U+WjM8q9g0kvgq/?=
- =?us-ascii?Q?IMJxjxWb28v5A4iSQKBU2HjA1IcTeKJ7n7GxkVTgSLC8M87bEhV/JnhBP1K/?=
- =?us-ascii?Q?tcOnX+0iJN+jjJkvAgpkYpd8RuZARsRzbtYAA4+Z/TlBl2S4wxQ/Wij7IXsI?=
- =?us-ascii?Q?STcAvzyp6j+wsZSd6zsVJJugdI/fvb8bGtLnM/O3084QG3+jhwqr0J7Iinp1?=
- =?us-ascii?Q?UdAaAO1jAQ+JxqJmf88rVPhstA8mUNM=3D?=
-X-Exchange-RoutingPolicyChecked: FCWTZ+UBffpXxDQ1jti3RD+BjJPb7EcEwrRNYQRsHxMBhT9V4QiQuvTeKFybrlBjE7xSOa54LmtQGHIFYoXyRvxuIFmWUcsP0lgMixwkffHojMKXu1f8n+4mRGUWPH8X13WvF+iyRGwU+vuEBcDFU/3jgn2moaYHI4z935QGvp7SpiRa+vT0YCmlBk76+sjCfZk/vAc4QUeaewaSZJE8FT2q4ZmkG2j2fpEXUj3T8is63ylq5MLRSdft1kZaM8HcJXBheMfdJjxrH/ygKR09IrfDopPgklosIDKMJPClwMj0mOarI/YjHe/nmHBs24xibhYOCmRbf3q/Aic/apweMQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 375e1fc5-5c6f-414c-62b5-08df57c8923d
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 20:51:47.0381
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: bUv6wUbDI3wP/Kb5EnRo4q0WSxsE5hYlxQ8hqAmjIBTM1diCBqVLV6ZXX9txFGiggaLxnYSLRTN2d0J/8DlDhA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR11MB6962
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261211-submit-iio-testing-icp20100-v3-1-c4491aab3628@true.cz>
+References: <20261211-submit-iio-testing-icp20100-v3-0-c4491aab3628@true.cz>
+In-Reply-To: <20261211-submit-iio-testing-icp20100-v3-0-c4491aab3628@true.cz>
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Petr_=C5=A0tetiar?= <petr.stetiar@prplfoundation.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3354; i=ynezz@true.cz;
+ h=from:subject:message-id; bh=pnvakhim9eeOCs52IJRK4fpnLeqeYdTujolZdj+e24U=;
+ b=owJ4nAFtApL9kA0DAAoBWO4SDzDMAtMByyZiAGscYlrlGuw6DKhsPJnt9bYnt3rbkqUKAJMN1
+ 373AmjUMdt3HYkCMwQAAQoAHRYhBDwHo9tHpGGQibaN9ljuEg8wzALTBQJrHGJaAAoJEFjuEg8w
+ zALTv6EP/25zu98huu6NPy6n5jwo/1FKQ9Rnpv9Lv+XcqNO+9NgayqeaYRJTIdMV9bylQASRyXt
+ 5SkGKavl0LMWEsgirZ5sMU1CTNvRTwpN0aqpUSkkovf+s6Gl82itgpYlrPgUEkVk8y18ajV2sV9
+ PI3NvpL2FgIe/jYq5wUZQ+fiOB3yZIt/4C4rmWARZeUoMSSd/D5LLlmaV07TfNQ7NYh+4eyy2b6
+ aQrdc9f1S1BFEiKpzrfobplJ0ywQ1+daF0lk8kQqhZOsoNEeX7IOfn0+H3JHWDFbA9q9gNJOO9t
+ z+vckK8I9fJL5Ui5PpvPhcgpHkaTUCf/AHrjXuq4Yf4kKotLWa0rIxnMpAKXZ9iS6ZYhu2maLb7
+ 7q7Y58K79PqqQuV7xz6sOGgH3d1TuzYzDzALprhNBHx7tPIcYKk7z/ZFU7lGBMGbNal0ZKWnAA/
+ dsLrEiqNrZLjIP6y6mnJY5WPd4sNYdc+/aWw2YdeBQNP6IoBUwO4VPJzDJ9pf/hgNHmQ4OKvzG2
+ A8UJP+WwPGETazkopH/fwJ3oTRXHll1neF1Py7EE+AXy7LxlVuLpgRJarubFcgcMHN2XU4CT+RV
+ WlmT/edFR9rG98bj2pYBtjAqkMfh5d3uJoMtHVROONqqHM5GJ/GW2+T3eEZLTDjoNt03PdVriBL
+ XqHnBWW1/HPmeZAoCLUEqrQ==
+X-Developer-Key: i=ynezz@true.cz; a=openpgp;
+ fpr=78B6D91CC0955D007EC740AC1F2152094BA2692F
 
-On Fri, Dec 11, 2026 at 11:25:35AM +0800, Baoli Zhang wrote:
-> Syzkaller hit a warning in kvmalloc() while binding a userptr in xe:
-> 
->   WARNING: mm/slub.c:7023 at __kvmalloc_node_noprof+0x743/0xa40 mm/slub.c:7023, CPU#9: syz.3.4/2783
->   Call Trace:
->    _kvmalloc_array_node_noprof include/linux/slab.h:1374 [inline]
->    drm_gpusvm_get_pages+0x55b/0x1df0 drivers/gpu/drm/drm_gpusvm.c:1504
->    xe_vma_userptr_pin_pages+0x25e/0x370 drivers/gpu/drm/xe/xe_userptr.c:77 [xe]
->    new_vma+0x84f/0xa30 drivers/gpu/drm/xe/xe_vm.c:2662 [xe]
->    vm_bind_ioctl_ops_parse+0xe7c/0x24b0 drivers/gpu/drm/xe/xe_vm.c:2840 [xe]
->    xe_vm_bind_ioctl+0xd29/0x2440 drivers/gpu/drm/xe/xe_vm.c:4077 [xe]
-> 
-> drm_gpusvm_get_pages() allocates the pfns and dma_addr arrays with one
-> entry per page of the range. For SVM ranges the size is bounded by the
-> chunk size, but xe passes the whole userptr VMA, whose size userspace
-> chooses and which is only checked against the size of the VM. A large
-> enough userptr makes the allocation exceed INT_MAX, which kvmalloc()
-> refuses with a warning unless __GFP_NOWARN is given.
-> 
-> Fix this by passing __GFP_NOWARN to both allocations. The bind still
-> fails with -ENOMEM.
-> 
-> Fixes: 9e9787414882 ("drm/xe/userptr: replace xe_hmm with gpusvm")
-> Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
+From: Petr Štetiar <petr.stetiar@prplfoundation.org>
 
-Reviewed-by: Matthew Brost <matthew.brost@intel.com>
+The ICP-20100 measures barometric pressure and temperature. Describe
+its I2C and SPI connections, SPI peripheral properties, and optional
+interrupt. Require both supplies because VDD powers the sensor core
+and VDDIO powers its digital interface.
 
-> ---
->  drivers/gpu/drm/drm_gpusvm.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/drm_gpusvm.c b/drivers/gpu/drm/drm_gpusvm.c
-> index de2fa2684e846..461fac8291cd7 100644
-> --- a/drivers/gpu/drm/drm_gpusvm.c
-> +++ b/drivers/gpu/drm/drm_gpusvm.c
-> @@ -1829,7 +1829,7 @@ int drm_gpusvm_get_pages(struct drm_gpusvm *gpusvm,
->  			goto set_seqno;
->  	}
->  
-> -	pfns = kvmalloc_objs(*pfns, npages);
-> +	pfns = kvmalloc_objs(*pfns, npages, GFP_KERNEL | __GFP_NOWARN);
->  	if (!pfns)
->  		return -ENOMEM;
->  
-> @@ -1849,7 +1849,8 @@ int drm_gpusvm_get_pages(struct drm_gpusvm *gpusvm,
->  			if (drm_gpusvm_pages_first_dma(&svm_pages[p], NULL))
->  				continue;
->  			svm_pages[p].dma_addr =
-> -				kvzalloc_objs(*svm_pages[p].dma_addr, npages);
-> +				kvzalloc_objs(*svm_pages[p].dma_addr, npages,
-> +					      GFP_KERNEL | __GFP_NOWARN);
->  			if (!svm_pages[p].dma_addr) {
->  				err = -ENOMEM;
->  				goto err_free;
-> -- 
-> 2.43.0
-> 
+Signed-off-by: Petr Štetiar <petr.stetiar@prplfoundation.org>
+---
+ .../bindings/iio/pressure/invensense,icp20100.yaml | 84 ++++++++++++++++++++++
+ MAINTAINERS                                        |  6 ++
+ 2 files changed, 90 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.yaml b/Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.yaml
+new file mode 100644
+index 000000000000..2f42b6028a38
+--- /dev/null
++++ b/Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.yaml
+@@ -0,0 +1,84 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/iio/pressure/invensense,icp20100.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: InvenSense ICP-20100 Barometric Pressure Sensor
++
++maintainers:
++  - Petr Štetiar <ynezz@true.cz>
++
++description: |
++  The InvenSense ICP-20100 barometric pressure and temperature sensor
++  supports I2C, I3C and SPI.
++  Datasheet:
++    https://product.tdk.com/system/files/dam/doc/product/sensor/pressure/capacitive-pressure/data_sheet/ds-000416-icp-20100.pdf
++
++properties:
++  compatible:
++    const: invensense,icp20100
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    description: The INT pin is open-drain, active-low.
++    maxItems: 1
++
++  vdd-supply:
++    description: Sensor core power supply.
++
++  vddio-supply:
++    description: Digital interface power supply.
++
++  spi-max-frequency:
++    maximum: 12000000
++
++  spi-3wire: true
++
++  spi-cpol: true
++
++  spi-cpha: true
++
++required:
++  - compatible
++  - reg
++  - vdd-supply
++  - vddio-supply
++
++dependencies:
++  spi-cpol: [ spi-cpha ]
++  spi-cpha: [ spi-cpol ]
++
++allOf:
++  - $ref: /schemas/spi/spi-peripheral-props.yaml#
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        pressure@63 {
++            compatible = "invensense,icp20100";
++            reg = <0x63>;
++            vdd-supply = <&vdd>;
++            vddio-supply = <&vddio>;
++        };
++    };
++  - |
++    spi {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        pressure@0 {
++            compatible = "invensense,icp20100";
++            reg = <0>;
++            vdd-supply = <&vdd>;
++            vddio-supply = <&vddio>;
++            spi-max-frequency = <12000000>;
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index d748974b429f..84441e8f7807 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -14020,6 +14020,12 @@ W:	https://invensense.tdk.com/
+ F:	Documentation/devicetree/bindings/iio/imu/invensense,icm45600.yaml
+ F:	drivers/iio/imu/inv_icm45600/
+ 
++INVENSENSE ICP-20100 PRESSURE SENSOR DRIVER
++M:	Petr Štetiar <ynezz@true.cz>
++L:	linux-iio@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.yaml
++
+ INVENSENSE MPU-3050 GYROSCOPE DRIVER
+ M:	Linus Walleij <linusw@kernel.org>
+ L:	linux-iio@vger.kernel.org
+
+-- 
+2.56.1
+
