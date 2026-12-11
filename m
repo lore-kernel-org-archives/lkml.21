@@ -1,60 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796952292;
-	b=glo9Mawvy4Zle9gN/2K4+oQH99+KpDaDagJxMJbQwSp+xnAo3UtgIHGcALCJHsRuym67
-	 S8fH7Uzh/lEcB04liikBq52nvywS6pH0xfzD3uGME0V6479RlBKOR+FwYtpxgd2p2Qj7G
-	 U/oXV4cWspi/AZioCH3twtBvpaazIWFI8HrbahjSfr54AQuiOtG9n919u28DdLxY+jrS3
-	 galk84eYvYo7iP/ohG9R+sbRVbqKCLxDwSfGwxTRHd21Mxgbc9XIOYw7Wbm+Hv4eF6cLh
-	 qvnzc/2wnnCjcIxTRJqftXqUQ3qlHCuTkYZwLaO5SDAMDNPNrGCGy9SDc91eUxIwRBg==
+	t=1796952293;
+	b=abScwgcEJE71vKuiAPvjenunHtyDn0CDbEwfXGYde2V1UDVtL/kyJcPEVmBXuhZaZ2pd
+	 6ZQTesUSAWqOjtfX6jYpttx9fFZg2uA5KCXG4UXG1RP7fiwhzLhurDGT5VlteUlp91BH+
+	 JbYdmdm79l6gXjkiOXjzqyZ6jcc7fz/F1rMTWoyBQhSPzlSMuIvryHGGEt/2HAfKwHrVr
+	 7ft2wytA6htVNrMsU+1HMUpnl7rBhDu69belr4KsL/NEiANS2RSxi1CLGCpFV9hqb202N
+	 ePFA95aeBDZF6gpsi4hNMFXWnx87SfkmWajCZx4JpCoNx52JTDtKwZ+TSui+ckz2gxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796952292;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=1dughUo8xt+Sx9rMLwCBNoDwB5MWug+c5UVO/Q1WXXU=;
-	b=YkzvmEJ7plfYlzclTUHZN+Uxw2s37XTfR8/udaTnjgmbL4rfRqxhiuVog+p+EZkHMlfL
-	 vmBtdkDkLrMCf2El21tGnLHcy7TmZ+yP/MWYrBbS2L1zmFgQNWjmSwW/TnIr48YeIaKPX
-	 1qIh4vAlGnSjJSs9ZX4BotQFUmD5YPJmXVyJ/GwSZdye9e8pHuBd44pxLg5bFTyjh6Ofv
-	 PpVzZK5YUBHh/SriLCusG8m3qLO/BQ5rit/JKP4LFby83SQKjgYdHqdT7cW6jT26HMtCP
-	 59D2yix4EMcAl5Sg9Etozxt1nIL/2WRHnjPpL364YyiGJXM9Pd0oJzJXnK/kjHYLr3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796952293;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=EHh+EcYKCi1nuNZXZGQtikJjbOu2Dts16uJleTNavuU=;
+	b=A6IurLJzwTob8bopSJMRlp70wEvsiDTptYMvKGXzk+UbYFm++qtiBZhsrqrmdV0wqieo
+	 52NfQNTHr6O4BMR+J0fSo8F8HVs3LHX0dvvdKqrJ/J58UwhBJr9GoNwAsBHITXBL7uhb+
+	 nwWmy5OkXGXWPQh89xbgDa35APGSR19Qz27zMW4kriagjN9Ya6XEAFLm1cZAoJRYLYFrv
+	 /ZDx6mzODGDV5Gllfp9HmRotvfjHPhxzTgSPKb3thdQnjReswV+jm/Pdu6QlNWKzarog2
+	 TTGpoeX2H9Bwz+Z/OSDdLfjA0NAn9YcfhnvtEQBHoN0RqnPtcaiqs2iD8yH2V0EwkRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="N/22vyR2";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=AclSCpim;
+	arc=none smtp.remote-ip=113.46.200.226
+Received: from canpmsgout11.his.huawei.com (canpmsgout11.his.huawei.com [113.46.200.226])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6636F606A331
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:24:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B4C8606A32D;
+	Fri, 11 Dec 2026 01:24:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B4C8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N/22vyR2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C0711F00A06;
-	Fri, 11 Dec 2026 01:24:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796952292;
-	bh=1dughUo8xt+Sx9rMLwCBNoDwB5MWug+c5UVO/Q1WXXU=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=N/22vyR2UtuDJT29mgU2db5E0TtdeZkTiCNAdCeHOYMzHNFtrohTtDjI0bpJp3Cp8
-	 4uj99IXDCWrWRDkr/hNVvMODu/X5NiQewRS9RVRZrt/GJp1gPMRdi1HbHrQXW8ASuq
-	 dk68N6yGXPSF2cd4aCdhVGKe7dlgam/zsaV6AZmjSacECbdlbJ9pr+qszAp7MkQmvB
-	 +Dmv05yqj6FR/G/md87AOEBa1iQVt7vuf6e1PQ/teGZHi6Ii1PioQqbhWYBnthlYb7
-	 qz/FSibU4iePublkKkJWdZWt+yfW6syyuPYSiPaCSWjNuyDrvSRSZ6xMJnW6G4MoDn
-	 dMN2+AVhk1B1Q==
-Date: Thu, 10 Dec 2026 18:24:50 -0700 (MST)
-From: Paul Walmsley <pjw@kernel.org>
-To: Karl Mehltretter <kmehltretter@gmail.com>
-cc: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
-    Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
-    Aleksa Paunovic <aleksa.paunovic@htecgroup.com>, 
-    Djordje Todorovic <djordje.todorovic@htecgroup.com>, 
-    Michael Neuling <mikey@neuling.org>, 
-    Raj Vishwanathan4 <rvishwanathan@mips.com>, 
-    Aleksandar Rikalo <arikalo@gmail.com>, linux-riscv@lists.infradead.org, 
-    linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] riscv: errata: mips: Skip vendor extension lookup during
- early alternatives
-In-Reply-To: <20261119024310.37980-1-kmehltretter@gmail.com>
-Message-ID: <aa2fa7fc-41b2-cfd5-6656-688e10bcba0a@kernel.org>
-References: <20261119024310.37980-1-kmehltretter@gmail.com>
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=AclSCpim
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=EHh+EcYKCi1nuNZXZGQtikJjbOu2Dts16uJleTNavuU=;
+	b=AclSCpimjakEjTatXGChEXFFOJfOoJCkKLpTHVt9HUNCKH8MmTP1DGSCla610yrRwlzfAFOl4
+	IlEzkM1ovyGWP0LS6m+8XOc173CpNUk/Ys9kAkM/PZJl/mt3OlcBxjEcgBd/GPNuY/Jx2NP/8QL
+	jL6+M+FUeYLy96waCHP45rw=
+Received: from mail.maildlp.com (unknown [172.19.163.163])
+	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jlsK310mMzKm4B;
+	Fri, 11 Dec 2026 09:23:19 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 9034640563;
+	Fri, 11 Dec 2026 09:24:49 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Fri, 11 Dec
+ 2026 09:24:48 +0800
+Message-ID: <a34d3acd-93b4-448f-917c-14cf6130ba43@huawei.com>
+Date: Fri, 11 Dec 2026 09:24:47 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,32 +62,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 8/8] fs/resctrl: Recreate the dirty RMIDs when the CDP
+ state changes
+To: Reinette Chatre <reinette.chatre@intel.com>, <tony.luck@intel.com>,
+	<ben.horgan@arm.com>, <Dave.Martin@arm.com>, <james.morse@arm.com>,
+	<babu.moger@amd.com>, <fustini@kernel.org>, <corbet@lwn.net>,
+	<skhan@linuxfoundation.org>, <rdunlap@infradead.org>, <bp@alien8.de>,
+	<tan.shaopeng@fujitsu.com>, <gshan@redhat.com>, <jic23@kernel.org>,
+	<fenghuay@nvidia.com>, <will@kernel.org>, <zengheng4@huawei.com>,
+	<x86@kernel.org>, <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>
+References: <20261208120853.4042454-1-ruanjinjie@huawei.com>
+ <20261208120853.4042454-9-ruanjinjie@huawei.com>
+ <2561b791-4f54-4b99-8bf4-c9252fe78b01@intel.com>
+ <f1f777aa-7bc5-4824-8a78-495c469f0bdc@huawei.com>
+ <560debdb-10e5-4d4a-b657-978d8708353a@intel.com>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <560debdb-10e5-4d4a-b657-978d8708353a@intel.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
-On Thu, 19 Nov 2026, Karl Mehltretter wrote:
 
-> When an enabled erratum selects RISCV_ALTERNATIVE_EARLY,
-> apply_early_boot_alternatives() calls the MIPS errata callback from
-> setup_vm() with the MMU disabled. Each enabled P8700 probe calls
-> riscv_isa_vendor_extension_available() before rejecting
-> RISCV_ALTERNATIVES_EARLY_BOOT, although neither workaround is applied in
-> that stage.
+
+在 2026/12/11 0:10, Reinette Chatre 写道:
+> Hi Jinjie,
+
+Hi Reinette,
+
 > 
-> KASAN instrumentation in __riscv_isa_vendor_extension_available() reads
-> shadow memory with satp=0. On QEMU's mips-p8700 model and on a Boston
-> board with a MIPS P8700 CPU under KASAN_INLINE, this faults during early
-> boot before console output starts.
+> On 12/9/26 7:47 PM, Jinjie Ruan wrote:
+>> 在 2026/12/9 9:19, Reinette Chatre 写道:
 > 
-> Move the existing early-stage rejection before the extension lookup in both
-> probes. All later stages retain their existing lookup and patch selection.
+>>>
+>>> - setup_rmid_lru_list() rebuilds when the flag is set (on the first
+>>>   mount as well as on later ones). It records the CDP state the
+>>>   architecture reports in limbo_cdp_enabled, and clears the flag.
+>>
+>> After setup_rmid_lru_list(), mount can also fail, so we could rebuild in
+>> cqm_resume_limbo_handler() before cqm_setup_limbo_handler()? And the
+>> setup_rmid_lru_list() order patch is not needed.
 > 
-> Fixes: 0b0ca959d206 ("riscv: errata: Fix the PAUSE Opcode for MIPS P8700")
-> Fixes: 2cf0b2992203 ("riscv: Add ERRATA_MIPS_P8700_WFI to replace WFI with mips.pause")
-> Tested-by: Aleksa Paunovic <aleksa.paunovic@htecgroup.com>
-> Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+> Now that resctrl needs to support systems where the RMID depends on CLOSID
+> the correct thing to do is to work on RMIDs with CLOSIDs set up. 
+> 
+> While technically possible to rebuild the list from either location the
+> names of the function should reflect what the function does. Containing
+> manipulation of RMID management within aptly named setup_rmid_lru_list()
+> is much easier to follow that splitting this management between it and
+> a function with an unrelated name. Hiding some RMID management in a function
+> that claims to do single job of resuming the handler ("cqm_resume_limbo_handler()")
+> sounds confusing to follow.
 
-Thanks, queued for v7.5.
+I got it. we rebuild in setup_rmid_lru_list() because performing these
+actions within this function aligns with the meaning of the function name.
 
+> 
+> On logistics: You asked me a question but left me _no_ time to respond since the
+> next version of the series arrived with same timestamp as the question :(
+> Sending new versions before completing discussion results in unnecessary churn.
+> I do not plan to look at v9. Let's finish this discussion before you send the
+> next version. 
 
-- Paul
+I will discuss it clearly before releasing the next version.
+
+Thanks,
+Jinjie
+
+> 
+> Reinette
 
