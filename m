@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796957132;
-	b=msZW5s5NMBzLXvQNfJYPXpai7lZRaWFJnkyXnl1jQI2hhi5S/d8nOyYI91QiyX9rpBYR
-	 kFT2O92cIcXEfpIGunE3ALcDyMu/81FZFRKrhFZ6JFJavQn45rPe1QoHHFbMcC+fPLxOd
-	 lXAXlBzphqjrAWbgeyn5PPSSny7Dpnnc925BftdTWtqOhUB+GiB//O7iDb7WKulDNiIPM
-	 CtsUJ8+dvnWcA06/wgrN9SA8FxnaWT0Elv2wS67EeL2DVIZcejlLg4Y1Qcc6bPHRVOHGg
-	 gUzkJ1WYHic/wpaWz1kRNxkbg5QDiF7+sbP8+mztx46HWXVBqJgLCUlmPj0tGqxMaoQ==
+	t=1796957139;
+	b=k3JYoKAg9dma2zbmxRRmZ6fBFBmy9ZVM0WdmajhUk4dKL44G37LiEu7d/qrJ2x68wdIo
+	 txp2uY8tBtkfSOj1bOV2KiSoBic/tuM079JAwyAGAqHnuHWMcF39PxWKhmPya00I2DHvK
+	 M1DVGXtApq0fZktPE50Yq3ngxwj5tCyncwHN2QiaSygsk4ZUG709Qw89z4SFPTSqlzB+S
+	 4afAy1rtFbbmfdV6gQCQYptiXsIT6Q5Ju+zMTrvTy9fzcCHdZJPuk3WUpqghwM/91fG3x
+	 VaRh1OABxlH3tsBXGEJ8/PBfUHVuCUf3uOlo4BajhBK5n7txmY6wAUNANn0KfbAfHrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796957132;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=0u4uijjyqsCfTG7Le150Z+BcBkjXHCqU8SZti2H/d+Y=;
-	b=z4sgQGwBI+ceA/RoyIvmBU3c6Z6Tbdvyq39UXUX3KV9x/1blD8186X3IoMrmxopxbiR4
-	 C0ezIl3aofGo8ytbJ9Ko5kKtTstnjEo9FSM9H9BU/x7B4RvmtzOPdPk73X7emGPQFi4aU
-	 iB2nfyi4rh3NRnbr5mVqJ7FAoGKAGFKXjDZi9OM0l5nD6qM8hu96/Zo7R9NEOQsgWmKoH
-	 4sVb+a7pBOR0Ergd/RY4wL8VBNUq6IUwzFuSMgOEwKKtk6tEon2yRMm5LMGFTF4xpzfwS
-	 S5yNh9O6h0Flvr8YJAQ4eSYPigiwAPWUcjUNaxR/YkWGrIrTyg9/Y0hKfu4VCpJNHBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796957139;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=s+Ncqtb7z7Oqo1Of1dKW6pVocj4dqLfQE3ahPi0dsFw=;
+	b=JIyO6Xw0yvcYfqJu1cs+v8/YfNY8dNR7US8polhV3y+aOZT4VSW4QbhAOrER96MrJwUs
+	 gNg5qyMJZZD+6vHWLVTfx+5UPOFe7U81TP7XoiEEBFRVaP95Io8u7qHhbQJ15+WGZ24x9
+	 iUO2ZLnx8/TSc2p1jtwcxRVYhyQ5f22xYgjqHU02EStjFmgvT0Jh0AcwNZvp8abGtqOWY
+	 bCocb1FeUotQrkKSUUfyEIljlC1oH2kVUWjuE/4XCVMAPqlmcQHNWNutVEIHubHNSbwaB
+	 e+j58UtNPJN6s9gelncRmveZtz3pmq96gIhsgYBC57kQ3/SdUheOB/ZPnMCmfprPWoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="YAY0v/6T";
-	arc=none smtp.remote-ip=91.218.175.217
-Received: from mta0.migadu.com (out-217.mta0.migadu.com [91.218.175.217])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09F28606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:45:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09F28606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=noHHU6pS;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 01EDC606A31D;
+	Fri, 11 Dec 2026 02:45:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01EDC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YAY0v/6T
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=0u4uijjyqsCfTG7Le150Z+BcBkjXHCqU8SZti2H/d+Y=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796957128; v=1; x=1797561928;
- b=YAY0v/6TF3+XiN9BHoRlZJdEHK1ZnW3pxj4GA6faKuGwX8/oSKNuzT4zAH307fWjbxT34kwc
- 9SZ8YjB+Xn52J2folLVwXVeBQdsSvs7T3fvSJP/bXjvbfEySRKf8CzsG/94jU5N8bJwlI9LNzc9
- k58ESZz+rnbFCwCp6mM48VMo=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id fedc50542f9b7d62;
-	Fri, 11 Dec 2026 02:45:23 +0000
-X-Mizu-Trace-ID: fedc50542f9b7d62
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=noHHU6pS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=s+Ncqtb7z7Oqo1Of1dKW6
+	pVocj4dqLfQE3ahPi0dsFw=; b=noHHU6pS7y6jH07ImQJJJqCW3Fzb4efGCy3XK
+	jXuQYwhwFENrxOeFlRXrsrg9t5tnW+F5F35eZb/W3m5wKsMKvwsmHtZH9ePg6RMS
+	G+BWquq4bAEqHMs4UJDki4x4ZHHHbkCrV9J/dwvLfN6o9qz3xYMXzETrJrExXk+j
+	Xjvn1w=
+Received: from [127.0.1.1] (unknown [114.214.195.61])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgC3Ki_HYxtrnztPAQ--.3419S2;
+	Fri, 11 Dec 2026 10:45:28 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+Cc: linux-remoteproc@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>,
+ Mathieu Poirier <mathieu.poirier@linaro.org>, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject:
+ Re: [PATCH] remoteproc: qcom_q6v5_pas: Release DTB firmware after loading it
+Date: Fri, 11 Dec 2026 10:45:27 +0800
+Message-ID: <179695712781.3183154.10711971775184402960@mail.ustc.edu.cn>
+In-Reply-To: <c9cb6609-0064-4b6b-b559-838c7c8ea3c8@oss.qualcomm.com>
+References: <20261127064025.1948456-1-gopikrishna.garmidi@oss.qualcomm.com>
+ <179630942234.3310566.12465022023187939621@mail.ustc.edu.cn>
+ <c9cb6609-0064-4b6b-b559-838c7c8ea3c8@oss.qualcomm.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,48 +65,25 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2 1/2] mm/shrinker: keep the per-memcg shrinker units in
- an xarray
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261103-b4-prep-vstor-144717-per-memcg-shrinker-units-on-demand-xarray-v2-1-cf9b836859c5@virtuozzo.com>
-Date: Fri, 11 Dec 2026 10:45:08 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- Dave Chinner <david@fromorbit.com>,
- Qi Zheng <qi.zheng@linux.dev>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Harry Yoo <harry@kernel.org>,
- linux-mm@kvack.org,
- linux-kernel@vger.kernel.org,
- cgroups@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <299DF8E1-3DA7-460B-A6BF-0A227919B88A@linux.dev>
-References: <20261103-b4-prep-vstor-144717-per-memcg-shrinker-units-on-demand-xarray-v2-0-cf9b836859c5@virtuozzo.com>
- <20261103-b4-prep-vstor-144717-per-memcg-shrinker-units-on-demand-xarray-v2-1-cf9b836859c5@virtuozzo.com>
-To: Konstantin Khorenko <khorenko@virtuozzo.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+X-CM-TRANSID:3pYKCgC3Ki_HYxtrnztPAQ--.3419S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYV7k0a2IF6F4UM7kC6x804xWl14x267AK
+	xVWUJVW8JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
+	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26F1j
+	6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIE14v26r
+	xl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv
+	0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z2
+	80aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVAF
+	wVW8JwCF04k20xvY0x0EwIxGrwCF54CYxVCY1x0262kKe7AKxVWUAVWUtwCFx2IqxVCFs4
+	IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1r
+	MI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJV
+	WUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j
+	6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYx
+	BIdaVFxhVjvjDU0xZFpf9x07j5wIDUUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARERB2sbNiQAUgA7sN
 
+Ours is withdrawn (<179636582424.1319810.274845245692270149@mail.ustc.edu.cn>); your series stands.
 
-
-> On Nov 3, 2026, at 07:13, Konstantin Khorenko <khorenko@virtuozzo.com> =
-wrote:
->=20
-> Every memory cgroup keeps, per NUMA node, an array of pointers to its
-> shrinker_info_units, sized for shrinker_nr_max ids. shrinker_nr_max is
-> the highest memcg-aware shrinker id ever handed out; every superblock
-> takes one, and it never comes down.
->=20
-> Keep the units in an xarray per memcg and node instead. Every memcg
-> then holds just the units it has, not an array sized for the host,
-> and growing shrinker_nr_max touches nothing that already exists.
->=20
-> The units are still allocated for every memcg up front.
->=20
-> Signed-off-by: Konstantin Khorenko <khorenko@virtuozzo.com>
-
-Hello, do you have time to respin a new version?
+Prepared with AI assistance; reviewed and edited by me.
 
