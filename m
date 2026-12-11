@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796989597;
-	b=3CzWssbTr4yCfYzDTqwerNaZjZcpN+tPTLbQVLLJIYMbynGEzkBTwsRJtItMdwp5MFQd
-	 ji2dTeGcS00RjsmjYgEP979WbfNuh4INyCDj89vr/cVfR8z2ry+DuPLV2gZvLtK4869eO
-	 vGgu4yyH5rSLl3sCut2n3WxWTcs0p1E6pbWfnjvPZvgaDb+uJVnGAlJAXhFKCXaUn5ZBZ
-	 pv6yHjuz3TziIysIS8fbGrPOkSCqlYvKMHRzFqi8v6QR95aR5R0qlBIjpajXRbzCyJCzF
-	 yqN7mbr54Koq/bngXdR0L21R2fFHZWyJZCNH+KfiTOImjdlFoq6qklC3ZYxKb/ry+Vw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989597;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=rUOwBIWqQu5p9d632fCuEalzP7QdbmXtsL5CUN3yeFA=;
-	b=haA6IZeg/UyFjvbuqYebEORdZtR8yL3L6q9roxIX8H4FLPLxT0Fsnl+LTttS3gUCuq1c
-	 W1KLquytyTwOxuNG5BGeHHBjozy223hgrl6iN0cpEnce58hB47Lv2/0Zf7s/9BnPKAg/M
-	 eNTRdlSBTMV0kvf9ffLZkMUeM80fzODdO/LbQ0fSMKu+TBbGZEkMh3hzP0o7wM2cGOS/s
-	 3NqY8jEVGQXKEHj3Q5iQB9v4osOPwDPkSX+MyOWOZQ9TBqmzlDTzgFpTNe6NCw5a3edPW
-	 XOzWe+E7zs6GpavAiY0IGdCaaDeH777w7FN5QCJ2Ifuhi0M4zXx8C1Ec4XIWOBgWOwA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=futuring-girl.com;
-	spf=pass smtp.mailfrom=futuring-girl.com;
-	dkim=pass header.d=futuring-girl.com header.i=@futuring-girl.com header.a=rsa-sha256 header.s=google header.b=KQbF9kyh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796989622;
+	b=cM7W4KidJDzOLzdLwcQRph2sy3nI6twrMse7H8XfgPmf77WHfNi4DtVqQ1/2j/IXFNfb
+	 lw6oFIINgtJYUklSpmK09/gOb5RHRIaiG1i1wNpTfpiqn1EKtjqJY7jXrjf7MBkDiMf0R
+	 pmSyDAS7QE2TDJzaH839QNY5rydF6rtBZR/6RhjkGzpWvJync+8Y9yF3zh5qrYN65l39e
+	 Zapr2+wJJljSU0UaliXewr8A9hDXMU4WSDQHNtQD5O8kUtHEVzMCbb3TVC+SFTX69U7nY
+	 AfNwSxOVBtNojZzIXy0d7nPK9Cw8JHZGuUmHgQwkO5XxavIOXaAE9EhPt30Ye/mWERA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989622;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ffisaq3QOAZElY+G0/JM9Vr2hGyCkQULN1CvzY6/Wc0=;
+	b=kFoNbdm0P5MYLU5Z1ZQdxhWQQTOO+5YhSfwHWmBhMOqyWxUYz1YC7dYGSMjNME57WrWV
+	 4pDCrvAFy6eD6iD+w+dzmzUBVjflBWm5qWOrAxIp9EP2HhWx9Ngp8aKzS352H6rqUC8hS
+	 woWf9GJZ4E5XVTwjT4t9eI0HoDnsNSBw5HxBCF+pAGNofvJseBKZ6S7mcNl8zUkte9Gk/
+	 inkc9EghCt01riW1EgFpMpL+PMjo71+9zTv7N9b1qDZn0JWB3HN4orDCGO4mCi2ZekNhg
+	 JSIL/c6PMpnbV1DOelRKJ8x8G5yx8naFKT06aTat+rKsUb1rQOHtvepJVfv3Sknc9HQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LChO+6Bx;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A697C606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:46:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A697C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=futuring-girl.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=futuring-girl.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D62E8606A31D;
+	Fri, 11 Dec 2026 11:47:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D62E8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=futuring-girl.com header.i=@futuring-girl.com header.a=rsa-sha256 header.s=google header.b=KQbF9kyh
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c5336a723adso108226466b.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:46:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796989595; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Us6yFHP30EUgXp+x+S3XQTyf0riUeuqE33rWh6yyeGQpwkA8XAjZFGqNbtTd3ZPvmy
-         oPw9wapgGyGcC8gnGOviEYJ08zsPaY7lSncvZ2JkXzaxMgga1zyDnsWelt/kPSHfPDhn
-         D2xXlQBozpKGNccuKfjDYCnHVglFLM5u2MBx58DrVKxmr+47JWq6UZSGDmtYJ3c8KPi3
-         hzgC4P1i68kWs6AAroI/ZtA7wV975g4FyqMef0eA86h4GBTsYeHoJQrqpJUEQzsoaItI
-         7BZxH0pfLvfcjoTfwz8Bj71KqvFnRlrifwdu7riHX3AZiXoJpsSKAJ7zcfEC/cIRq1F1
-         qXGw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=rUOwBIWqQu5p9d632fCuEalzP7QdbmXtsL5CUN3yeFA=;
-        fh=Qon6LJxK2P5RafBr/QK7COUJXEHWAkpFtVa/0PVEK3s=;
-        b=lcQlhAIxwXm2/LgGTL6LRSWujevBP7H9hHPF7CuPV/QymI6tv4P785RHqcQ8KyGq6Z
-         33tyNRjfUKpZF71mX/zt4ESk6PNphqCcev9yB3x6VrWKPL9T52TsNNksBCSclMkT6GAT
-         jojD71b4TGTaqulS6oMPakNcnBDCEEBxNjLztavVQdzyM+tZdLCMoM4yGGjLOOSj8VYq
-         xNsJj8/YnF2YPzXApIXC7y+sRi9mG4zSQZ++IXWibrxJt/dpcgomvBrt+IqPyghXOv+Q
-         OVR1FRwgl75gHTte1qlK54l6SGzmy4lr0UvZAS7hNmPU8AORBTBR0ApcShsRgsSp87BW
-         92tQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LChO+6Bx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=futuring-girl.com; s=google; t=1796989595; x=1797594395; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rUOwBIWqQu5p9d632fCuEalzP7QdbmXtsL5CUN3yeFA=;
-        b=KQbF9kyhF5lG4TPUnpB9M+GGB8Ot7FuDT7q9vB2W+4v0t+bfCTiis3ITsGCMBgocQd
-         xoTG1LjdjXzQrYlHBP460Zbl1MP16VbNeNIE4IEuEDufGy5m84qL0WQtL3wmknzjDVzh
-         TTIhYKt1LCPa/QQwBteJI0mPxVNi/sqHuP4YIr0Slwdl3UeyPChgQTPbAiF8HWXq/Oce
-         IlbnkMLpJ5U6pQgzfCMkjIEDOmtU5LZTVCpWqY55znfcR1mCNHCeXV7wDpX6pEwbhZBs
-         ZQ8oTd6XikT/2u2bY6JZwWVyGH2HERqHzRpdDTr8W8Mcu+t7tEe8ndzD3SmN9L8eWRjc
-         P8wA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796989595; x=1797594395;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rUOwBIWqQu5p9d632fCuEalzP7QdbmXtsL5CUN3yeFA=;
-        b=w84jppxZ481ogD5OTO21ahWKkY5MvTR+lM358swL16zmkGClJ0vkqji9EblDhoU4j+
-         SYXcHtw82VKkMZ5pKKU1uQpp17R/SEDXUEF5VcOvTIuuP6LJmOW7OkWYanXqymA8SLsY
-         VPxaCUeHz53to4kBMplh+rnWlNCEcO9wwjSFQ8aUTPuzrYRC+EwJUxlffwjSuCN8Q8SU
-         yQhRtYm9AEXTvQe7BHadynu55hJy2ChJTZ3oSnyrVAGOkUEJUDEP4uw6dnL2ISUqoiKQ
-         ozox7QRHrqiO3h7b3UYhn0d2PaA27FJDtyRzNyUO7jHc4O8lTKG5mdR8UUCCsVw1k5vx
-         4uuw==
-X-Forwarded-Encrypted: i=1; AL+hErHugcDuNvSFauYxw6n+qLbhVoyxhI5RdHhzIDOl6v9TBGSNfCfpkzqKZ3+va74BtJEQVoswK46dil9hbHw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH/4H/Pc6J0OqRO+76nuUS3sGd1+10A58xOgYGL9z+v/ZsWI5zV
-	c+SAIfC0WLc2KzRs9SYIbMoBMqImHiB70QtCxpAhfCn366JZuKBRrrOzMQ7vYRiC7Mk0cnur7IH
-	L0wUs10HzhkETEUKyxeBiNQ4kUUzMPQTep4+yLTAySQ==
-X-Gm-Gg: AZFdTZe03HlOe1Vy1IUK+vmPk44KAncPEjfYL3opIQvRDYWB+XefSonk27xdfB+vXIA
-	qgX2DmXUS7Z31GgURxyjiDEjZ+b/YGSRXRYIz4OwQqPXIQYgB7qB2WO5zyh9qGO6f3N5UFw9PkN
-	7yY9ohatxOSwy0zAXpAgNyd9S+pm93yM1pJ4GycSBJcpvHUBLvL+bblk11edtILSJ00mLcKxsSi
-	fOD7Nti3BwvDAri/U7Bn46hk8tZIvLYAkco84UyeOTfkK2jHFkEYSN+RQndp+uDkgKRcrMD4EiK
-	jCTxndfl6xUbTiVDU7GzQMbt0y7ThECDStuemKWs5wTMdTjJEHgNV03KTQGg95H/HPY0Gafa4b8
-	yu7ytgizHTgov41VgQVQmwL1SNhdQ+m7pfITz
-X-Received: by 2002:a17:907:cd0d:b0:c55:7261:595f with SMTP id
- a640c23a62f3a-c55d150c6b1mr151767166b.41.1796989594810; Fri, 11 Dec 2026
- 03:46:34 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796989622; x=1828525622;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=ffisaq3QOAZElY+G0/JM9Vr2hGyCkQULN1CvzY6/Wc0=;
+  b=LChO+6Bx+0owDbPwcwwnKo80Y8PsBRvct7QRSZCn+I/G1LwzPVK/vOZg
+   V1eF0Je7USYEHPjSVa0hlmf/E+MRUhuoacQgH9OorluphgyLEALr2Sl31
+   zmWIaU98seUtAmaC18Sb1Zd99LB4vC5yZ8hrZM7Q9eeBR2bnSN3WaXEWN
+   M3McWeIaR4hpdKpwH0muRKl+RH7nZsFpqhXs9kyH0aPCxdH/975UZojMO
+   LPEoP6FpiWA16P8/fI6byJrCREq437OqhcvnU2P8SJrf7f+MauNnO5Y80
+   9CyU2jBOewc3oRE+nVK31Al6VPFxc/IMhFrQ/9XzD/LzvGKzISTiws1ZO
+   w==;
+X-CSE-ConnectionGUID: /870wsoaR22xLJxuzDRG4w==
+X-CSE-MsgGUID: YXS+e/CeSeyKMB2vQtRliw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6080925"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="6080925"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 03:47:01 -0800
+X-CSE-ConnectionGUID: XCZC9UHyRg29nUGEF1mUCA==
+X-CSE-MsgGUID: +QfVKTqsRpamQSSURRPoMA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="17542063"
+Received: from jsowinsk-dev.igk.intel.com ([10.91.49.233])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 03:46:58 -0800
+From: Oleksandr Shulzhenko <oleksandr.shulzhenko@linux.intel.com>
+To: alexandre.belloni@bootlin.com
+Cc: Frank.Li@nxp.com,
+	linux-i3c@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-api@vger.kernel.org,
+	dawid.glazik@linux.intel.com,
+	maciej.lawniczak@intel.com,
+	iwona.winiarska@intel.com,
+	Oleksandr Shulzhenko <oleksandr.shulzhenko@linux.intel.com>
+Subject: [PATCH 0/2] i3c: Expose GETSTATUS through sysfs
+Date: Fri, 11 Dec 2026 12:56:00 +0100
+Message-Id: <20261211115602.3334952-1-oleksandr.shulzhenko@linux.intel.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,62 +83,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210134023.226654407@linuxfoundation.org>
-In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
-From: Takeshi Ogasawara <takeshi.ogasawara@futuring-girl.com>
-Date: Fri, 11 Dec 2026 20:46:17 +0900
-X-Gm-Features: Aa3M54qVOraRAvpi34tALJ7YZH82ddo5k9iLV398F8aaN5l1Rq4rgN57VFDSnFM
-Message-ID: <CAKL4bV7OJ1TuQuAhiY1LxJpqgWaEDEEDnvioFAC7vFppnagh0w@mail.gmail.com>
-Subject: Re: [PATCH 7.3 000/509] 7.3.9-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: stable@vger.kernel.org, patches@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org, 
-	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org, 
-	patches@kernelci.org, lkft-triage@lists.linaro.org, pavel@nabladev.com, 
-	jonathanh@nvidia.com, f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, 
-	rwarsow@gmx.de, conor@kernel.org, hargar@microsoft.com, broonie@kernel.org, 
-	achill@achill.org, sr@sladewatkins.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Greg
+This series exposes the I3C GETSTATUS CCC through a read-only sysfs
+attribute, allowing userspace to check whether a target responds.
 
-On Thu, Dec 10, 2026 at 10:42=E2=80=AFPM Greg Kroah-Hartman
-<gregkh@linuxfoundation.org> wrote:
->
-> This is the start of the stable review cycle for the 7.3.9 release.
-> There are 509 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
->
-> Responses should be made by Sat, 12 Dec 2026 13:39:21 +0000.
-> Anything received after that time might be too late.
->
-> The whole patch series can be found in one patch at:
->         https://www.kernel.org/pub/linux/kernel/v7.x/stable-review/patch-=
-7.3.9-rc1.gz
-> or in the git tree and branch at:
->         git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable=
--rc.git linux-7.3.y
-> and the diffstat can be found below.
->
-> thanks,
->
-> greg k-h
->
+Together with the existing do_daa attribute, this helps userspace
+manage discovery of I3C devices that do not support Hot-Join.
 
-Linux version 7.3.9-rc1 tested.
+The first patch adds GETSTATUS helpers; the second adds the sysfs
+attribute.
 
-Build successfully completed.
-Boot successfully completed.
-No dmesg regressions.
-Video output normal.
-Sound output normal.
+Tested on the Intel JNCRP BMC platform with an Intel host CPU and an
+ASPEED AST2600 BMC. Reading the attribute returned a status value
+when the target was available.
 
-Lenovo ThinkPad X1 Carbon Gen10(Intel i7-1260P(x86_64) arch linux)
+Oleksandr Shulzhenko (2):
+  i3c: Add i3c_device_getstatus()
+  i3c: master: Expose GETSTATUS CCC via sysfs
 
-[    0.000000] [      T0] Linux version 7.3.9-rc1rv-g3bb2a594139b
-(takeshi@ThinkPadX1Gen10J0764) (gcc (GCC) 16.2.1 20260810, GNU ld (GNU
-Binutils) 2.47) #1 SMP PREEMPT_DYNAMIC Fri Dec 11 19:24:54 JST 2026
+ Documentation/ABI/testing/sysfs-bus-i3c | 18 +++++++++++++++++
+ drivers/i3c/device.c                    | 27 +++++++++++++++++++++++++
+ drivers/i3c/internals.h                 |  2 ++
+ drivers/i3c/master.c                    | 23 +++++++++++++++++++++
+ 4 files changed, 70 insertions(+)
 
-Tested-by: Takeshi Ogasawara <takeshi.ogasawara@futuring-girl.com>
+-- 
+2.34.1
+
