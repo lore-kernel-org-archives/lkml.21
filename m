@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996328;
-	b=TT6x4rYjiwRzjMpRsIF8eqwjpl7LKQRho35kUaJcS+XXztcSIOSQSqHIkacCw8e8SjQr
-	 gV/yd+EvLOt//ylE38AhzDQtPe1rbTYYmQJxA8TjgYShocoLjpfoXPsFkiF6zOZgHrf8D
-	 ttobuO5H5MvYXPRfIK6KqCD9bFBsmJ3ehuJY33Si+Pg4+mbT+75q27xvDt5JOpSwwkUuF
-	 yALDnJAn6i36vN6Jl5Z6El8Cxnkcb0MkiUi9Ehb040yIjEKWwKvUg3BPySY/xi5MglW0Y
-	 FLrYc0v7prqyOYNONCfCx0JIbRRMRhmyZKyKqR0MsyjeWshTu6hBQCCAg1n22+hH+Uw==
+	t=1796996335;
+	b=yk+hjhNP2rglnJYJKGhi0V7FWh2ZJbLRaNTfEKidEHa3qd1/96GNOzya2T/q27yn9n4+
+	 igPfqNoejp2gRLj1gxHx4GFfRcp7OerdGKmGRRAIfC0cirjh4p9KdAMVhCdoqt2afJ9ME
+	 2W9AxClRBBxq8DR/kpoxvpvoxh8DklT1Sw1wL9rT4yQ3MUJTazbM1aCZa80FHYknmf3tv
+	 mBy3r4v0MwpdQDA6QmPFELuRdH4iLtd0Wr1jGOYmClQrn4+YDzhOzk8TnrGVGfvc/STD9
+	 ClMmEpkMUnnxSrniozt+9ihSLdM0SGd/xsT5XrXCuf6DmUzXpUSCATtE5mk40psJusA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996328;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996335;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+joWwJ84erhvxqhJRTb+ITXGnsNcWCE+z1bRgpSBuEs=;
-	b=D9g0IAzyvSok2cKV565+wDzUS5NUVgTJMcacRs7wKE/55JAwKvZBGwpTeGf1/7Qy0od/
-	 dNpNt+YiJ0zKTRoJ7GE3hAMLEhzCGa/TBvwhv6XdzlbuHMb95FcBpfqgaiuGb6mxi+VcN
-	 gR3CoHT0Dwb3i0Fa6op1WRqf7aw6rmR9YbyuisD55187MFFeCnSr+MQYhnwi4SbW2IPFT
-	 TNRPRbdMR+vsRepsJJDDPm0e7I3MyuqsxZn/8gYMfJESNMm2jneUm2Hi+8S+rs2n2PgC7
-	 YZNJoTrDQqopMjorwBZmrwrbFCycI3hPC4tJo1wMVIuL0DE5kW5EVNUekxe/N/+diJA==
+	bh=ev8d3+xo3xhDELRSOvURnSYyDkv05Teh5t0TRLg5EnA=;
+	b=2wUq1/KQa5cK2fUcPdMCVWyZU8r7usQNeX5EwqzZX9i5JC2sPDMfTu928EOkAR2yeJc/
+	 V7yw+RvP/09msS0nSm4VMi2fP/WYeiuiN+tMZWgLyThbTmSCzB5u1clnFInRPk646TAUA
+	 ptbUdNQVpF63dqN2p1XKSxRifOBmFs7DCZ4mBNZbi8jJnHh/E0Gijjnqbqw6CJMEdulG7
+	 XQ9omkB+4XXf38Dq3U0o9fhkswnnjTJ6YPpJ96URuyKlwxMD6HJMaiclNwI8hAaawa3jh
+	 rWl4ed1XAksZXTXkTEUAHzW/nWoXIsm/ni5yJcnuDuGLzmkZvXnVJf6jLz/wA/Q8HoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OLp2o6Fx;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gJv3qHYT;
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4F43606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:38:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4F43606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60B2C606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:38:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60B2C606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OLp2o6Fx
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cc751eddf25so639769a12.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:38:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gJv3qHYT
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cde0daf3a2aso242710a12.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:38:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796996327; x=1797601127; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796996335; x=1797601135; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+joWwJ84erhvxqhJRTb+ITXGnsNcWCE+z1bRgpSBuEs=;
-        b=OLp2o6FxNmBB7w3M2kWVkKPLD0UkFrVPbssSLJi9sKDgrtf6d14NTWMgpM5IGGLZO1
-         RDodCkVrmFTKpj1Px/utsDfwHnZKjx7KKGcwVB5PJJ/15cGf8kBqh9pvcqnFcflZHWpn
-         aQAj4+hnO0CzO7SdVzARfY/SHbfqdn+WEKsmQYt5OAHAkOffuzbbWvfxoUTH6Ef/32xp
-         koguC4vzQzHhF4egwhtBFQV+HIkITEs6TiZ981IngArZo+FQkZfFzne/DUcwXWSf0NT6
-         nDS+ehWy/hpNewBz7xirOxmUqcWb9NjNbvEl2EA6W0tVABCcrX9DxqGcrxXtNnucDcTG
-         Rkgg==
+        bh=ev8d3+xo3xhDELRSOvURnSYyDkv05Teh5t0TRLg5EnA=;
+        b=gJv3qHYTrGvhUjaGrDSNArAll2QUYU4gpbF5uedtt63yqhE2sM+w1/jTkDddzuxAym
+         39lUECyI9AMvieMB6vqc6ZpY3+mUZMuSDw6TtjwhY8oH/WvYo7Er9xFJqtQBTY2vzfID
+         L8juHKYt3rGGV5ShhBJ3ckCxJ9Hb+mAOGrkAkBf048Sq00O2VG+Lo38R3hWmWxAAFfYE
+         nlnOv06S41fW573UdsHGlqqf9CdqlOOkJ4P3QyilYDdbFxnjixGVXPn4ryff4fKFiaXz
+         4uxYrdincOupKNOwYKFf/UtItXyuvx97GjQIez/Iz/S1CnU7wz/GQPwy1f6oB0IMr3i3
+         g9wg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796996327; x=1797601127;
+        d=1e100.net; s=20260707; t=1796996335; x=1797601135;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+joWwJ84erhvxqhJRTb+ITXGnsNcWCE+z1bRgpSBuEs=;
-        b=TCEEcHf0ryZtAsw83QRMvdNk+8pCleo69xAx8MRyOE32E42ukaqpnUUHifd68PZNho
-         Iyr9lCcdEkK/vogH8L7a4kaJuBdVZQv3xD8IyRAYC7J7Z/Xp2iLEOUzzhnCvMkKKdcps
-         yZPqMB9zW1eKt4/7RTcgA1RR2cq3J0COh3eFaX223AynWARKxfDffWH9MYZXJVjpBr0N
-         6in+jWWYR+u1Kj9B6b4gE0fQhirRmcxN9LDuZzYiDHsykdo2yfrY7c6YRxGwv8H0ilsf
-         VPXCW8ItDZQI87oYM2u3S0ThgJvIQoT/U62Tcgt+wCFFR0qvZ6IH4wKWGmnEGgn9NYJB
-         6r6A==
-X-Forwarded-Encrypted: i=1; AL+hErHDP6ic2F41Cq8b7lGzxnqMnCtNq6YypbBveWvezfLQ+43PcJf2NXiXmRKsUlypqWdr7af+fWrHFowN/GM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/cY9mhL1Gk+DZuWiN40X1bYsgOOdFbaiSHmGm3ZzjpSTD6fbxJ
-	71FjzYSv9E2g0/o0Vi8UW6/hQ5aUP0yPBlhBiwFuD8GeIWF0nCqkit8C
-X-Gm-Gg: AZFdTZc0BhlVIh4CC3I69EmTBkI5raW5xm7GnYL+vltNz92jQXG41qEkK42OQ3q+wGm
-	h0JxJ/nRoxhzdkmQs20ONr64poeTNgStgzKunFvpvN75663oi7OtUZFN3A94crJ9rRNXVZIurxu
-	k4B6ZlBp84jPLmxP+XeD5wVpdYxlxFICZmAC8x18CzbZ+pSq8hGWz2V9cdsw4mH33+qtLkBrpco
-	lfTfSU2PG8QQDECQb4W86QSxHy/Ndex8B+hRzWNGvoOkjyURC+qDnm5AfHSnkjSdhCwFooIAenX
-	UsqzffuwJPKuMPlah7tKFyJHAHFZDiyyeNu9dtXkCF8SO6g6zeK3bP/plyL8ux5sFJWiamJbGk9
-	INhi6T+9RaBVvXqcIBaxgEVnwG3XdGiEqZQXEMpbgC5aykaP16oldg6xdQu2eCnu3XOJ6+iXdkN
-	E57/QNx+OQlytYeYLxTA5VwPZtGG/F24V36mAHTxqL4NfCKaYqk24Z4EPYrzohBoCj2Rq9aGf8N
-	nuV4VhmTvFVbybadVC4EX5RFSCaPzRBpXicWU1ouS+g0g3tAnhMpTfQtxcqX1KguSOE8cAY9tOw
-	Waxdi/At3DSW/GaNJeJpSOR8D7chGPxHWDpgRBcNqQ81BUkqV8atzacuJqYV6hfROCCCkhK8jHP
-	NIJDShK7uejXv4+wCMqXhJqVEb+rH
-X-Received: by 2002:a05:6a21:8289:b0:41d:33eb:c515 with SMTP id adf61e73a8af0-41f31f87159mr2918776637.38.1796996326678;
-        Fri, 11 Dec 2026 05:38:46 -0800 (PST)
+        bh=ev8d3+xo3xhDELRSOvURnSYyDkv05Teh5t0TRLg5EnA=;
+        b=BTEFUmvP1kyBn5BxU2MuqUAcVV3Jt/axq57hUcLnz9QSdrxIBsj7iv3AmERcO8XzPH
+         PXcr2sNZFeG9lWSENYxiFtoAHqzcnl7ZmZKytYFjUkYtL2T/eItCEBOR4YVHLEiDncU3
+         MqUvPqiTqG5sNm82We4Os7QQDjKRErzCYsvaLxUkdbrReXyryG+69nDJ1wXHjvnevXSs
+         /3RgwNz8RKOW+KTGLiD32E3Xm/OuhKlFAJZr3BB/GsK+mW2F5aKq/6HkxibSehahyKkl
+         X/rvdmkGrrcqoGu/Tik75ZixUw61ewooBeSFQsf4TnCUW8MXpbVhi7dtAieQor/QWwJe
+         OP7w==
+X-Forwarded-Encrypted: i=1; AL+hErH7Rt2TV9Yk4C+WmYu2x3Q2NzYOOFlp9vU1q88cuflsPpCWmYu1j+h4rOgfDhrnD7nHP6768BmvRG5GjLQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/QJ8scTUd5I3YQkvTobMEUSz2b52q6llCmYuxV7+sSPf/+T37l
+	Bl7EDkRkyw39yT1DKm5015w8h2cWKsuGtL597u1PBlx8a0D8jE80d0Dv
+X-Gm-Gg: AZFdTZdAnmeEYis9lZcA7LL7Bb48GQh2ORnJquwgdPgC23S1IkALu6SNgHiKXCyUoGp
+	Pti+M+xXEXLFznDmm2vduQQMk1Vmp9iiEiR4ISY8jfwio6YAtm4M1X2zacMKVyBNPAx92XdvCvN
+	3SzO7HHf4XY5VOqlz5tGiBXdI8f5fv5sk5QeU+bzQCVychjizrbTT1P5BgBYGa9hR5TusPh5BH+
+	Y2+uGf6gVPk5cSwWICc5HUsmV0Th28cbAadNjbFBoeO7YTMsqlZ2gMh7CzAFMpIdliCIwcKV7iu
+	Sw2puvcPaa6SjRrvDMQ5ojeNedFVWzv3NWRGgeFYs6lyfJ/B31gz4Q1J8/Dij2taYAk9oZa8m0L
+	UubgHrsTwQ2giuarJGyr5gWKUJ3JwoSywuk4tV603ZWqA7wd5d4+dlW2yP68dWER0YomSJqabqe
+	F2RNAzxPfVpW2IC1ONjGF4EXJh6XKml8pXdCHgcpUKcsIO0Bhr4beWMLo/CoUTKTVG+pJGFLwji
+	T8bEGwITmMYQn9dHKdLr/Da2l4WVPXaUURqqbFD2IpO2/9krKS/IpWxIdE+OhqARG0dhiBO50uQ
+	MoiYxd1cKVejfC0FKwo/lIAtEnNOdEHKKslHx+l/JmqUBFC4GP8ILbIqlKTLZGni5TTGBmRtDwm
+	53HC59Fg2Z7VlutQ0EDGDu5Otnq5+CBAbCzgBP3sT8cUlFK6oww==
+X-Received: by 2002:a05:6a20:7d9f:b0:3d3:adbf:7781 with SMTP id adf61e73a8af0-41f31272710mr2946246637.22.1796996334663;
+        Fri, 11 Dec 2026 05:38:54 -0800 (PST)
 Received: from localhost.localdomain ([2405:201:301c:f8cd:2945:4431:52dc:4728])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195cab41esm1684170a12.27.2026.12.11.05.38.40
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195cab41esm1684170a12.27.2026.12.11.05.38.48
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 05:38:46 -0800 (PST)
+        Fri, 11 Dec 2026 05:38:54 -0800 (PST)
 From: Aryan Sinha <sinha.aryan03@gmail.com>
 To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
 	Matthias Brugger <matthias.bgg@gmail.com>,
@@ -96,9 +96,9 @@ Cc: Sean Wang <sean.wang@mediatek.com>,
 	chrome-platform@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Aryan Sinha <sinha.aryan03@gmail.com>
-Subject: [PATCH v2 2/3] arm64: dts: mediatek: Add MT8189 Skywalker platform based Tarkin
-Date: Fri, 11 Dec 2026 19:07:42 +0530
-Message-ID: <20261211133756.18950-3-sinha.aryan03@gmail.com>
+Subject: [PATCH v2 3/3] platform/chrome: of_hw_prober: Support trackpad probing on Tarkin
+Date: Fri, 11 Dec 2026 19:07:43 +0530
+Message-ID: <20261211133756.18950-4-sinha.aryan03@gmail.com>
 X-Mailer: git-send-email 2.46.0
 In-Reply-To: <20261211133756.18950-1-sinha.aryan03@gmail.com>
 References: <20261211133756.18950-1-sinha.aryan03@gmail.com>
@@ -113,567 +113,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Tarkin is ASUS Chromebook based on Google MT8189 Skywalker platform, this change
-adds common skywalker dtsi and board file for tarkin.
-
-This change covers what the MT8189 bindings support today: debug UART, eMMC, Sd Slot,
-PMICm EC on SPI0 KB, battery, the gsc tpm, trackpad & Type-c. Tarkin has HID over
-I2C trackpad at 0x15 or an Elan one at 0x2c, hence both are marked fail-needs-probe dependent to ChromeOS hardware prober.
-
-The EC resets the PMIC on these boards, so the watchdog external reset
-is disabled, like the other MediaTek Chromebooks.
-
-Display, GPU, audio, USB, UFS and PCIe are left out until the SoC side
-for them is upstream.
+Tarkin ships with either a Pixart or an Elan trackpad on the same bus.
+Both are always powered and expose no reset or enable line, so the dumb
+prober can pick whichever one answers, as it does on the Corsola boards.
 
 Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
 ---
- arch/arm64/boot/dts/mediatek/Makefile         |   1 +
- .../dts/mediatek/mt8189-skywalker-tarkin.dts  |  62 +++
- .../boot/dts/mediatek/mt8189-skywalker.dtsi   | 453 ++++++++++++++++++
- 3 files changed, 516 insertions(+)
- create mode 100644 arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dts
- create mode 100644 arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi
+ drivers/platform/chrome/chromeos_of_hw_prober.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/mediatek/Makefile b/arch/arm64/boot/dts/mediatek/Makefile
-index e6a8109ff..cb8c01ea8 100644
---- a/arch/arm64/boot/dts/mediatek/Makefile
-+++ b/arch/arm64/boot/dts/mediatek/Makefile
-@@ -155,6 +155,7 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8188-geralt-ciri-sku4.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt8188-geralt-ciri-sku5.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt8188-geralt-ciri-sku6.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt8188-geralt-ciri-sku7.dtb
-+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-tarkin.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt8192-asurada-hayato-r1.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt8192-asurada-spherion-r0.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt8192-evb.dtb
-diff --git a/arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dts b/arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dts
-new file mode 100644
-index 000000000..5b76d0ca9
---- /dev/null
-+++ b/arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dts
-@@ -0,0 +1,62 @@
-+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-+/*
-+ * Copyright (C) 2025 Google Inc.
-+ */
-+
-+/dts-v1/;
-+#include "mt8189-skywalker.dtsi"
-+
-+/ {
-+	model = "Google Tarkin board";
-+	chassis-type = "laptop";
-+	compatible = "google,tarkin", "mediatek,mt8189";
-+};
-+
-+&i2c7 {
-+	trackpad@2c {
-+		compatible = "elan,ekth3000";
-+		reg = <0x2c>;
-+		interrupts-extended = <&pio 125 IRQ_TYPE_LEVEL_LOW>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&trackpad_pins>;
-+		vcc-supply = <&pp3300_s3>;
-+		wakeup-source;
-+
-+		status = "fail-needs-probe";
-+	};
-+};
-+
-+&i2c_tunnel {
-+	/delete-node/ sbs-battery@b;
-+
-+	battery: sbs-battery@f {
-+		compatible = "sbs,sbs-battery";
-+		reg = <0xf>;
-+		sbs,i2c-retry-count = <2>;
-+		sbs,poll-retry-count = <10>;
-+	};
-+};
-+
-+&mmc0 {
-+	vmmc-supply = <&mt6359_vemc_1_ldo_reg>;
-+	vqmmc-supply = <&mt6359_vufs_ldo_reg>;
-+
-+	status = "okay";
-+};
-+
-+&mmc1 {
-+	status = "disabled";
-+};
-+
-+&mt6359_vpa_buck_reg {
-+	regulator-min-microvolt = <1000000>;
-+	regulator-max-microvolt = <1000000>;
-+};
-+
-+&mt6359_vufs_ldo_reg {
-+	regulator-always-on;
-+};
-+
-+&trackpad {
-+	status = "fail-needs-probe";
-+};
-diff --git a/arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi b/arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi
-new file mode 100644
-index 000000000..f0c5a0da7
---- /dev/null
-+++ b/arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi
-@@ -0,0 +1,453 @@
-+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-+/*
-+ * Copyright (C) 2025 Google Inc.
-+ */
-+
-+#include "mt8189.dtsi"
-+#include "mt6359.dtsi"
-+#include "mt8189-pinfunc.h"
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/input.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
-+
-+/ {
-+	aliases {
-+		i2c3 = &i2c3;
-+		i2c7 = &i2c7;
-+		mmc0 = &mmc0;
-+		mmc1 = &mmc1;
-+		serial0 = &uart0;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	ppvar_sys: regulator-ppvar-sys {
-+		compatible = "regulator-fixed";
-+		regulator-name = "ppvar_sys";
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+
-+	/* system wide 3.3V rail, controlled by the EC */
-+	pp3300_z1: regulator-pp3300-z1 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "pp3300_z1";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		vin-supply = <&ppvar_sys>;
-+	};
-+
-+	/* separately switched 3.3V rail, controlled by the PMIC */
-+	pp3300_s3: regulator-pp3300-s3 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "pp3300_s3";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		vin-supply = <&pp3300_z1>;
-+	};
-+};
-+
-+&i2c3 {
-+	clock-frequency = <400000>;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&i2c3_pins>;
-+
-+	status = "okay";
-+
-+	tpm@50 {
-+		compatible = "google,cr50";
-+		reg = <0x50>;
-+		interrupts-extended = <&pio 138 IRQ_TYPE_EDGE_RISING>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&gsc_int_pin>;
-+	};
-+};
-+
-+&i2c7 {
-+	clock-frequency = <400000>;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&i2c7_pins>;
-+
-+	status = "okay";
-+
-+	trackpad: trackpad@15 {
-+		compatible = "hid-over-i2c";
-+		reg = <0x15>;
-+		hid-descr-addr = <0x0001>;
-+		interrupts-extended = <&pio 125 IRQ_TYPE_LEVEL_LOW>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&trackpad_pins>;
-+		post-power-on-delay-ms = <10>;
-+		vdd-supply = <&pp3300_s3>;
-+		wakeup-source;
-+	};
-+};
-+
-+&mmc0 {
-+	bus-width = <8>;
-+	cap-mmc-highspeed;
-+	cap-mmc-hw-reset;
-+	hs400-ds-delay = <0x1481b>;
-+	max-frequency = <200000000>;
-+	mmc-hs200-1_8v;
-+	mmc-hs400-1_8v;
-+	mmc-hs400-enhanced-strobe;
-+	no-sd;
-+	no-sdio;
-+	non-removable;
-+	pinctrl-names = "default", "state_uhs";
-+	pinctrl-0 = <&mmc0_pins_default>;
-+	pinctrl-1 = <&mmc0_pins_uhs>;
-+	supports-cqe;
-+};
-+
-+&mmc1 {
-+	bus-width = <4>;
-+	cap-sd-highspeed;
-+	cd-gpios = <&pio 136 GPIO_ACTIVE_LOW>;
-+	max-frequency = <200000000>;
-+	no-mmc;
-+	no-sdio;
-+	pinctrl-names = "default", "state_uhs";
-+	pinctrl-0 = <&mmc1_pins_default>;
-+	pinctrl-1 = <&mmc1_pins_uhs>;
-+	sd-uhs-sdr50;
-+	sd-uhs-sdr104;
-+	vmmc-supply = <&mt6359_vpa_buck_reg>;
-+	vqmmc-supply = <&mt6359_vsim1_ldo_reg>;
-+	mediatek,tuning-step = <64>;
-+
-+	status = "okay";
-+};
-+
-+/*
-+ * Rails the bootloader turns on that no driver here claims. Keep them on
-+ * so they survive the regulator core disabling unused supplies.
-+ */
-+&mt6359_va09_ldo_reg {
-+	regulator-always-on;
-+};
-+
-+&mt6359_vaux18_ldo_reg {
-+	regulator-always-on;
-+};
-+
-+&mt6359_vbbck_ldo_reg {
-+	regulator-always-on;
-+};
-+
-+&mt6359_vgpu11_buck_reg {
-+	regulator-always-on;
-+};
-+
-+&mt6359_vmodem_buck_reg {
-+	regulator-always-on;
-+};
-+
-+&mt6359_vpa_buck_reg {
-+	regulator-min-microvolt = <3000000>;
-+	regulator-max-microvolt = <3000000>;
-+};
-+
-+&mt6359_vproc2_buck_reg {
-+	regulator-always-on;
-+};
-+
-+&mt6359_vpu_buck_reg {
-+	regulator-always-on;
-+};
-+
-+&mt6359_vrf12_ldo_reg {
-+	regulator-always-on;
-+};
-+
-+&mt6359_vrfck_ldo_reg {
-+	regulator-always-on;
-+};
-+
-+&mt6359_vsram_md_ldo_reg {
-+	regulator-always-on;
-+};
-+
-+&mt6359_vsram_proc2_ldo_reg {
-+	regulator-always-on;
-+};
-+
-+&pio {
-+	uart0_pins: uart0-pins {
-+		pins-bus {
-+			pinmux = <PINMUX_GPIO31__FUNC_UTXD0>,
-+				 <PINMUX_GPIO32__FUNC_URXD0>;
-+			bias-pull-up;
-+		};
-+	};
-+
-+	i2c3_pins: i2c3-pins {
-+		pins-bus {
-+			pinmux = <PINMUX_GPIO57__FUNC_SCL3>,
-+				 <PINMUX_GPIO58__FUNC_SDA3>;
-+			bias-disable;
-+		};
-+	};
-+
-+	i2c7_pins: i2c7-pins {
-+		pins-bus {
-+			pinmux = <PINMUX_GPIO65__FUNC_SCL7>,
-+				 <PINMUX_GPIO66__FUNC_SDA7>;
-+			bias-disable;
-+			drive-strength = <4>;
-+		};
-+	};
-+
-+	spi0_pins: spi0-pins {
-+		pins-bus {
-+			pinmux = <PINMUX_GPIO69__FUNC_SPIM0_CSB>,
-+				 <PINMUX_GPIO70__FUNC_SPIM0_CLK>,
-+				 <PINMUX_GPIO71__FUNC_SPIM0_MO>,
-+				 <PINMUX_GPIO72__FUNC_SPIM0_MI>;
-+		};
-+	};
-+
-+	ec_int_pins: ec-int-pins {
-+		pins-int {
-+			pinmux = <PINMUX_GPIO132__FUNC_GPIO132>;
-+			bias-disable;
-+			input-enable;
-+		};
-+	};
-+
-+	gsc_int_pin: gsc-int-pins {
-+		pins-int {
-+			pinmux = <PINMUX_GPIO138__FUNC_GPIO138>;
-+			input-enable;
-+		};
-+	};
-+
-+	trackpad_pins: trackpad-pins {
-+		pins-int {
-+			pinmux = <PINMUX_GPIO125__FUNC_GPIO125>;
-+			bias-disable;
-+			input-enable;
-+		};
-+	};
-+
-+	mmc0_pins_default: mmc0-default-pins {
-+		pins-cmd-dat {
-+			pinmux = <PINMUX_GPIO156__FUNC_MSDC0_DAT7>,
-+				 <PINMUX_GPIO157__FUNC_MSDC0_DAT6>,
-+				 <PINMUX_GPIO158__FUNC_MSDC0_DAT5>,
-+				 <PINMUX_GPIO159__FUNC_MSDC0_DAT4>,
-+				 <PINMUX_GPIO161__FUNC_MSDC0_CMD>,
-+				 <PINMUX_GPIO163__FUNC_MSDC0_DAT3>,
-+				 <PINMUX_GPIO164__FUNC_MSDC0_DAT2>,
-+				 <PINMUX_GPIO165__FUNC_MSDC0_DAT1>,
-+				 <PINMUX_GPIO166__FUNC_MSDC0_DAT0>;
-+			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
-+			drive-strength = <6>;
-+			input-enable;
-+		};
-+		pins-clk {
-+			pinmux = <PINMUX_GPIO162__FUNC_MSDC0_CLK>;
-+			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
-+			drive-strength = <6>;
-+		};
-+		pins-rst {
-+			pinmux = <PINMUX_GPIO160__FUNC_MSDC0_RSTB>;
-+			bias-pull-up = <MTK_PUPD_SET_R1R0_00>;
-+			drive-strength = <6>;
-+		};
-+	};
-+
-+	mmc0_pins_uhs: mmc0-uhs-pins {
-+		pins-cmd-dat {
-+			pinmux = <PINMUX_GPIO156__FUNC_MSDC0_DAT7>,
-+				 <PINMUX_GPIO157__FUNC_MSDC0_DAT6>,
-+				 <PINMUX_GPIO158__FUNC_MSDC0_DAT5>,
-+				 <PINMUX_GPIO159__FUNC_MSDC0_DAT4>,
-+				 <PINMUX_GPIO161__FUNC_MSDC0_CMD>,
-+				 <PINMUX_GPIO163__FUNC_MSDC0_DAT3>,
-+				 <PINMUX_GPIO164__FUNC_MSDC0_DAT2>,
-+				 <PINMUX_GPIO165__FUNC_MSDC0_DAT1>,
-+				 <PINMUX_GPIO166__FUNC_MSDC0_DAT0>;
-+			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
-+			drive-strength = <8>;
-+			input-enable;
-+		};
-+		pins-clk {
-+			pinmux = <PINMUX_GPIO162__FUNC_MSDC0_CLK>;
-+			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
-+			drive-strength = <8>;
-+		};
-+		pins-ds {
-+			pinmux = <PINMUX_GPIO167__FUNC_MSDC0_DSL>;
-+			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
-+			drive-strength = <8>;
-+		};
-+		pins-rst {
-+			pinmux = <PINMUX_GPIO160__FUNC_MSDC0_RSTB>;
-+			bias-pull-up = <MTK_PUPD_SET_R1R0_00>;
-+		};
-+	};
-+
-+	mmc1_pins_default: mmc1-default-pins {
-+		pins-cmd-dat {
-+			pinmux = <PINMUX_GPIO168__FUNC_MSDC1_CMD>,
-+				 <PINMUX_GPIO170__FUNC_MSDC1_DAT0>,
-+				 <PINMUX_GPIO171__FUNC_MSDC1_DAT1>,
-+				 <PINMUX_GPIO172__FUNC_MSDC1_DAT2>,
-+				 <PINMUX_GPIO173__FUNC_MSDC1_DAT3>;
-+			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
-+			drive-strength = <8>;
-+			input-enable;
-+		};
-+
-+		pins-clk {
-+			pinmux = <PINMUX_GPIO169__FUNC_MSDC1_CLK>;
-+			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
-+			drive-strength = <8>;
-+		};
-+
-+		pins-insert {
-+			pinmux = <PINMUX_GPIO136__FUNC_GPIO136>;
-+			bias-pull-up;
-+			input-enable;
-+		};
-+	};
-+
-+	mmc1_pins_uhs: mmc1-uhs-pins{
-+		pins-cmd-dat {
-+			pinmux = <PINMUX_GPIO168__FUNC_MSDC1_CMD>,
-+				 <PINMUX_GPIO170__FUNC_MSDC1_DAT0>,
-+				 <PINMUX_GPIO171__FUNC_MSDC1_DAT1>,
-+				 <PINMUX_GPIO172__FUNC_MSDC1_DAT2>,
-+				 <PINMUX_GPIO173__FUNC_MSDC1_DAT3>;
-+			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
-+			drive-strength = <8>;
-+			input-enable;
-+		};
-+
-+		pins-clk {
-+			pinmux = <PINMUX_GPIO169__FUNC_MSDC1_CLK>;
-+			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
-+			drive-strength = <8>;
-+		};
-+	};
-+
-+};
-+
-+&pmic {
-+	interrupts-extended = <&pio 194 IRQ_TYPE_LEVEL_HIGH>;
-+};
-+
-+&spi0 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&spi0_pins>;
-+	mediatek,pad-select = <0>;
-+
-+	status = "okay";
-+
-+	cros_ec: ec@0 {
-+		compatible = "google,cros-ec-spi";
-+		reg = <0>;
-+		#gpio-cells = <2>;
-+		gpio-controller;
-+		interrupts-extended = <&pio 132 IRQ_TYPE_LEVEL_LOW>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&ec_int_pins>;
-+		spi-max-frequency = <3000000>;
-+
-+		i2c_tunnel: i2c-tunnel {
-+			compatible = "google,cros-ec-i2c-tunnel";
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			google,remote-bus = <4>;
-+		};
-+
-+		typec {
-+			compatible = "google,cros-ec-ucsi";
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			usb_c0: connector@0 {
-+				compatible = "usb-c-connector";
-+				reg = <0>;
-+				data-role = "host";
-+				label = "left";
-+				power-role = "dual";
-+				try-power-role = "source";
-+			};
-+
-+			usb_c1: connector@1 {
-+				compatible = "usb-c-connector";
-+				reg = <1>;
-+				data-role = "host";
-+				label = "right";
-+				power-role = "dual";
-+				try-power-role = "source";
-+			};
-+		};
-+	};
-+};
-+
-+&uart0 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&uart0_pins>;
-+
-+	status = "okay";
-+};
-+
-+&watchdog {
-+	mediatek,disable-extrst;
-+};
-+
-+#include <arm/cros-ec-keyboard.dtsi>
-+#include <arm/cros-ec-sbs.dtsi>
-+
-+&keyboard_controller {
-+	keypad,num-columns = <15>;
-+
-+	function-row-physmap = <
-+		MATRIX_KEY(0x00, 0x02, 0)	/* T1 */
-+		MATRIX_KEY(0x03, 0x02, 0)	/* T2 */
-+		MATRIX_KEY(0x02, 0x02, 0)	/* T3 */
-+		MATRIX_KEY(0x01, 0x02, 0)	/* T4 */
-+		MATRIX_KEY(0x03, 0x04, 0)	/* T5 */
-+		MATRIX_KEY(0x02, 0x04, 0)	/* T6 */
-+		MATRIX_KEY(0x01, 0x04, 0)	/* T7 */
-+		MATRIX_KEY(0x02, 0x09, 0)	/* T8 */
-+		MATRIX_KEY(0x01, 0x09, 0)	/* T9 */
-+		MATRIX_KEY(0x00, 0x04, 0)	/* T10 */
-+		MATRIX_KEY(0x00, 0x01, 0)	/* T11 */
-+		MATRIX_KEY(0x01, 0x05, 0)	/* T12 */
-+	>;
-+
-+	linux,keymap = <
-+		CROS_STD_MAIN_KEYMAP
-+		MATRIX_KEY(0x00, 0x02, KEY_BACK)		/* T1 */
-+		MATRIX_KEY(0x03, 0x02, KEY_REFRESH)		/* T2 */
-+		MATRIX_KEY(0x02, 0x02, KEY_ZOOM)		/* T3 */
-+		MATRIX_KEY(0x01, 0x02, KEY_SCALE)		/* T4 */
-+		MATRIX_KEY(0x03, 0x04, KEY_SYSRQ)		/* T5 */
-+		MATRIX_KEY(0x02, 0x04, KEY_BRIGHTNESSDOWN)	/* T6 */
-+		MATRIX_KEY(0x01, 0x04, KEY_BRIGHTNESSUP)	/* T7 */
-+		MATRIX_KEY(0x02, 0x09, KEY_MUTE)		/* T8 */
-+		MATRIX_KEY(0x01, 0x09, KEY_VOLUMEDOWN)		/* T9 */
-+		MATRIX_KEY(0x00, 0x04, KEY_VOLUMEUP)		/* T10 */
-+		MATRIX_KEY(0x00, 0x01, KEY_MICMUTE)		/* T11 */
-+		MATRIX_KEY(0x01, 0x05, KEY_CONTROLPANEL)	/* T12 */
-+		MATRIX_KEY(0x03, 0x05, KEY_PREVIOUSSONG)	/* T13 */
-+		MATRIX_KEY(0x00, 0x09, KEY_PLAYPAUSE)		/* T14 */
-+		MATRIX_KEY(0x00, 0x0b, KEY_NEXTSONG)		/* T15 */
-+		MATRIX_KEY(0x03, 0x00, KEY_LEFTMETA)		/* Search */
-+		MATRIX_KEY(0x01, 0x0e, KEY_LEFTCTRL)		/* Left Control */
-+		MATRIX_KEY(0x06, 0x0d, KEY_LEFTALT)		/* Left Alt */
-+		MATRIX_KEY(0x03, 0x0e, KEY_RIGHTCTRL)		/* Right Control */
-+		MATRIX_KEY(0x06, 0x0a, KEY_BACKSLASH)		/* Backslash */
-+	>;
-+};
+diff --git a/drivers/platform/chrome/chromeos_of_hw_prober.c b/drivers/platform/chrome/chromeos_of_hw_prober.c
+index 54d894161..215fa9adc 100644
+--- a/drivers/platform/chrome/chromeos_of_hw_prober.c
++++ b/drivers/platform/chrome/chromeos_of_hw_prober.c
+@@ -111,6 +111,10 @@ static const struct hw_prober_entry hw_prober_platforms[] = {
+ 		.compatible = "google,steelix",
+ 		.prober = chromeos_i2c_component_prober,
+ 		.data = &chromeos_i2c_probe_dumb_trackpad,
++	}, {
++		.compatible = "google,tarkin",
++		.prober = chromeos_i2c_component_prober,
++		.data = &chromeos_i2c_probe_dumb_trackpad,
+ 	}, {
+ 		.compatible = "google,voltorb",
+ 		.prober = chromeos_i2c_component_prober,
 -- 
 2.46.0
 
