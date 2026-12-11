@@ -1,74 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797031352;
-	b=JoqZeJE1i+aKZa6kKFXZqa5X7e8Ve3zShQkHNKjactwybv/qKLPTeccN3wNjKzIpgIuK
-	 hXZdklEY7RzTj4KisFghFN4/kJTzZjkMddpVsUP4tthypLSeopADhgmoW1fuDy9Tqef3B
-	 EbiIf6+nsDu9PkQVmNrYBmMJMcVdjzHZDApuhCnCwpGSftPayrbSCgD1bGM8VuHSGzL0Q
-	 CIJSKf2E56OJO6JThCgIyDOrqUdUbtBauVbjmcOG7Ctoobe4oqUT8giW+82izmh2UFQJp
-	 Gj73G/eB2rZ8+Tr/C6y1oVHI2N/ueDE8FzfBmKd2aeZNWfbdZ5CsxtYa9yxi9ngbeZA==
+	t=1797031691;
+	b=Baz67eLL06LqzHgqaw/Imo65dIggMV+8dKlb6tqDAVNzbzgTma4zvd4HF0QoSsSRBhGC
+	 IT3ylkU1RhTnXkfRIdEjhqy/nZMpj/hSv6c1qLfk3QXPbAgJXmbGhQULJ9WiTnrdBtgv1
+	 TIUi9c3ZC7DsaJsx/wgsBOoAaSqbwZpGdmbaPpuxTMnu6zJiw37LC+2nGOzNIs0Ptsfri
+	 PwM9n90l6T0fv2w3eiRSgpPeCtC9xJ88gcKwETp9/WN2vYYuPjSPr8iDcNnf8nFe3OVVm
+	 /kTLYhdpv/M2CifYNoPG/SQKc55vFEw/OQgbqtUt4fC+Uh5OKiAsxn/90uqGGvJ9sgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797031352;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=oru4jDh8MTLsW4g9eVQYrXYIeMqd0xq3buBpLiXlweg=;
-	b=SPDg1TUV9QpKwye7nCxG+Ry9BxWZVp6sUgn+SdlIWLzdJPEnutRlxqvw83ahf+4dys74
-	 BI4NY0sBNaijgZK3kdfz+tfQQzPZBI8NC2V+eN+Yo3VuogOz2wdAp5JrdXHfQSGNAIhpS
-	 aH6/c/kawpc8vpDWykpScn9NWsw1+x5SkOFeXsxfbZmmxFAmmRvhbCAi5ZggEFHan2V8i
-	 sHHadHzJCgwguuPJtgxB1LLJ1jIF2vIjtqzbPrGbT9BM9WGcGnCYt4qNYg58gIaiYWoln
-	 c3MdJ8L+Mg9gXEYe9v2L1SW/57tH3aVH6lSB3NZvkV/TMOHkSduTxgQa5fBUQ+nkwKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797031691;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=9ZHrsrOrLuGUbAosDq4puoiU1CD4BD/Ju8HlYxgLos8=;
+	b=SOD6LGR4QXa8YhwrfsXMY0/Y09/hyc18Y+nMpXVQv+JLMNb6nONhF4PQHs5GOz29V0/z
+	 XHxpVmNyHwfzFmGUYzjEIhaK+GO0zWFxJrZ6YJB3T+w36JZ0ZWxeudJppgDlZjibhdR1C
+	 fwlxiejY4+EGKUTg2l4yQyFUEVq2bGBQCtM5y8Gq9kdAHExqoI4u/rYWShA/9RbfXRC7S
+	 LbjxLh9Stik0fJ2JCmKPmalZ+J/faV0Q87+a+Dq7ytxSFdj9R5NYe2lLCMR1fuPQlss0m
+	 8QKjTD9ZLnsuD5ariKwUq1Z0CnLVYPeKi6rXPV3WR5H/BDq5shh3zR1YOHGo/xE7sJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=bQ9r41hO;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNl2kBk4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65612606A329;
-	Fri, 11 Dec 2026 23:22:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65612606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 974F9606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 23:28:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=bQ9r41hO
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=oru4jDh8MTLsW4g9eVQYrXYIeMqd0xq3buBpLiXlweg=; b=bQ9r41hOns+qwHla+sRL6EkRiT
-	ZMq2ad9ahlkWyrcMzgEiRLRGvQs4qUkdufBTWltB5sOcm8XtHq9R7N0P9kQth5OX7bcLMcIBzUnr4
-	fIN4y+NA8w8OEvqwFaqqGNXJDagr2XTPaxUZi0fgIYqjNsDUVJoJP1+mgADiCyXuu4j4=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xc9wO-004h3c-M2; Sat, 12 Dec 2026 00:22:16 +0100
-Date: Sat, 12 Dec 2026 00:22:16 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: "Loktionov, Aleksandr" <aleksandr.loktionov@intel.com>
-Cc: Joseph Telaak <joseph@telaak.dev>,
-	"Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
-	"Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	"intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>
-Subject: Re: [PATCH iwl-next v3 3/4] e1000: attach a CE4100 PHY through
- phylink
-Message-ID: <e9718c7b-56f7-4cef-adcd-982bad7eec1a@lunn.ch>
-References: <20261207-e1000-phylink-v3-0-c9976c2047b7@telaak.dev>
- <20261207-e1000-phylink-v3-3-c9976c2047b7@telaak.dev>
- <CH3PR11MB5668955961397114D2AD64E567E5542@CH3PR11MB566895.namprd11.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNl2kBk4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44C211F01565
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 23:28:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797031691;
+	bh=9ZHrsrOrLuGUbAosDq4puoiU1CD4BD/Ju8HlYxgLos8=;
+	h=From:Date:Subject:To:Cc;
+	b=NNl2kBk46NRV5kYSqQtpOFuOvLQPdLZT0FIoniB5xswWyh9jFyyEzNetvtyp9VpId
+	 yuATivSjkmwZ8OyDAOH6YLexy4cZnPUFu7t5kigm74FZJuB6sMRNZv5WD6pJS1dlri
+	 w5opmwkdpyUZGL+SntVC/DhZlmlj1tsOkdYX6QfWEj67+GDocmiDz/I8WCP9exJzOi
+	 Tu8O7E9FNRXn/jJMz2jbBn4Mv4johfHF5vZQeolZ7S2kEhWQZmCAvt4+JX9gD3jiBa
+	 MQMnypGrZNyIWU6ORAW6X/l+ZKOpQT4zGvM2ff3z8iHrbptTh0x5xvWzErDlPPv+UE
+	 s2UMRU7eET36w==
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c5198302d38so205845266b.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:28:11 -0800 (PST)
+X-Gm-Message-State: AB4q+uFGQYzHNLIy1quKoIM3j36jhRQT3tphWOqFPQ+REMLzRotjA7qk
+	kHQa1pKbDjn4a4iL6sQg3D8kW0r9/16ZQCOnfx8xM8wyxT5YWk1G45jdx2SBQRM0QjSsbnZ0k57
+	wLFjnt3tKAVipFNE3jXbTQGDUqiRHoNg=
+X-Received: by 2002:a17:907:d649:b0:c31:8cfe:9a25 with SMTP id
+ a640c23a62f3a-c55ed9e6e71mr9314466b.9.1797031689899; Fri, 11 Dec 2026
+ 15:28:09 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,25 +57,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CH3PR11MB5668955961397114D2AD64E567E5542@CH3PR11MB566895.namprd11.prod.outlook.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Sat, 12 Dec 2026 08:27:57 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd8SY9tO-ncFr+ESU_cf-Vre9qmUUNH==iQgc24gOcSJ3w@mail.gmail.com>
+X-Gm-Features: Aa3M54oFXpv3k4ZZkv9U8-wgFLPvby4AbKUltTTgRTmLm7q2rq9qvm8mwvBlISY
+Message-ID: <CAKYAXd8SY9tO-ncFr+ESU_cf-Vre9qmUUNH==iQgc24gOcSJ3w@mail.gmail.com>
+Subject: [GIT PULL] ksmbd server fixes for 7.4-rc7
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, CIFS <linux-cifs@vger.kernel.org>, 
+	Stefan Metzmacher <metze@samba.org>
+Content-Type: text/plain; charset="UTF-8"
 
-> > +int e1000_ce4100_mdio_read(struct e1000_hw *hw, int addr, int reg) {
-> Shifting signed integer value is UB in C.
-> Please fix.
+Hi Linus,
 
-The API states that addr is in the range 0-31. Reg has to be
-0-65535.
+This is ksmbd server fixes pull request for v7.4-rc7. I add a description of
+this pull request below. Please pull ksmbd with following ones.
 
-> > +	ret = e1000_ce4100_mdio_cmd(hw, (reg << E1000_MDIC_REG_SHIFT) |
-> > +				    (addr << E1000_MDIC_PHY_SHIFT) |
-> > +				    INTEL_CE_GBE_MDIC_OP_READ);
+Thanks!
 
-Given the range of these values, none of these shifts will overflow.
-So i don't see anything to worry about. You don't see any other MDIO
-driver first casting to unsigned before shifting.
+The following changes since commit e844957d87c06463e4a63eae5a2544b9fec88b31:
 
-FIELD_PREP could be used here.
+  Merge tag 'nfsd-7.4-3' of
+git://git.kernel.org/pub/scm/linux/kernel/git/cel/linux (2026-12-09
+13:55:52 -0800)
 
-	Andrew
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/smb.git
+tags/ksmbd-for-7.4-rc7
+
+for you to fetch changes up to 0d62f9f0148dc449ca1ef41cfd48d47f7329f6c8:
+
+  smb: smbdirect: don't warn if a teardown races with the connection
+setup (2026-12-10 07:13:41 +0900)
+
+----------------------------------------------------------------
+- Serialize connection setup and teardown status changes, and prevent
+  work initialization from re-enabling work disabled by teardown.
+- Stop accepting new connections once listener teardown starts, and
+  initialize the backlog before rdma_listen() so early connection
+  requests are accounted for and cleaned up correctly.
+- Protect sends and MR operations against teardown, ensure MR work
+  requests are covered by the QP drain, and wait for registration
+  completions before deregistering MRs.
+- Separate MR registration and invalidation completion entries, track
+  actual remote invalidations, and handle scatterlist construction errors.
+- Randomize MR IOVAs to avoid exposing DMA addresses and prevent address
+  wraparound errors with irdma.
+- Abort failed send batches to avoid incomplete PDUs, wait for posted
+  sends before releasing caller buffers, restore credits on failure,
+  and wake credit waiters.
+- Avoid spurious warnings caused by concurrent teardown and use the
+  correct socket argument in the status-check logging macro.
+
+----------------------------------------------------------------
+Stefan Metzmacher (20):
+      smb: smbdirect: don't register MRs on a torn-down connection
+      smb: smbdirect: don't post sends on a torn-down connection
+      smb: smbdirect: handle errors from smbdirect_iter_to_sgt()
+      smb: smbdirect: give back the send credit if waiting for a recv
+credit fails
+      smb: smbdirect: don't post a partial PDU after a send error
+      smb: smbdirect: introduce smbdirect_connection_invalidate_rkey()
+and its logic
+      smb: smbdirect: use separate cqes for MR registration and invalidation
+      smb: smbdirect: don't let INIT_[DELAYED_]WORK() undo a disable
+from the teardown
+      smb: smbdirect: don't warn about a status changed by a concurrent teardown
+      smb: smbdirect: don't expose DMA addresses as iova of our MRs
+      smb: smbdirect: don't let MR work requests miss the QP drain
+      smb: smbdirect: wake up the credit waiters after a failed send
+      smb: smbdirect: give back granted receive credits if a send fails
+      smb: smbdirect: don't let the connection setup overwrite a teardown status
+      smb: smbdirect: use the socket argument in __SMBDIRECT_CHECK_STATUS_WARN()
+      smb: smbdirect: don't accept new connections on a listener being torn down
+      smb: smbdirect: don't deregister an MR before its registration completed
+      smb: smbdirect: set the listen backlog before calling rdma_listen()
+      smb: smbdirect: don't let concurrent teardowns move the status backwards
+      smb: smbdirect: don't warn if a teardown races with the connection setup
+
+ fs/smb/client/smbdirect.c     |  14 +-
+ fs/smb/smbdirect/accept.c     |  90 ++++++++---
+ fs/smb/smbdirect/connect.c    |  74 +++++++--
+ fs/smb/smbdirect/connection.c | 217 ++++++++++++++++++++++----
+ fs/smb/smbdirect/internal.h   |  12 ++
+ fs/smb/smbdirect/listen.c     |  66 ++++++--
+ fs/smb/smbdirect/mr.c         | 296 ++++++++++++++++++++++++++++++++---
+ fs/smb/smbdirect/socket.c     | 355 ++++++++++++++++++++++++++++++------------
+ fs/smb/smbdirect/socket.h     |  62 +++++++-
+ include/linux/smbdirect.h     |   5 +-
+ 10 files changed, 973 insertions(+), 218 deletions(-)
