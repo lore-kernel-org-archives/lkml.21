@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797026568;
-	b=gX+KawnKToyl4jH978o+lm2kB70vStf95UbK0bt6f2bteR/4e3QKEKaCCqxlahMU97yE
-	 y77XzgT7nt1crrFovftyWztnTj2ZDNJbK0WP7kX3IKgO6S7Lgv7fXnl6WhgLmMm5FZ2dF
-	 gUxyhGN3tM0bbaVVZIb6DmXP7KDSBcfZzzxOyLilQapCUWx8D1KmNREynMWDukbE+9w5T
-	 75EdT4e3mFjF4M/eLyBf/tfup1Uflt6IJ4fKz0uMg6/YjFlGu8S8x3orO8yhk/acqxNcV
-	 J+2ReOjN+hzvP+sT/DqgvAJIfOud+LbokRBzGemcDDn5VvyS4MPEzBX3t3e+l+8hlPg==
+	t=1797026571;
+	b=HfVIgLT4t8wCuUvm4BNu0MctQhDnureXfzeJknGuzuyfNC6Xaxut+fQIc2o52chCEn2m
+	 GbPB/Vf2aLdu+R1NFfEDn0shv4s7uGQjpLLwySvBZPpOvPDaX7tt8gOX4NUrKSDb22W70
+	 ZQ8AwcpxmS443MJjBFqr58KcnCRwMPuJo8XhnzHksIRf8eCwuJ0I/NzxyxYdJFAz5HWrf
+	 9Eg4JYATThH0xwnEnUlwPhUr77/ur/TZt4zOwGebFmgdk3o2LvNvusH3+jkX8L87NyVJF
+	 8kmdhE0XFggj0BDwUvWVdKJt29+Eip52I9RTRfGuSffWn6jMfr6L27lulku3lUZdfYw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797026568;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797026571;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=neVGwe824qE9vZ0T+mfhYhI4PXqpxgLjq/F8VBsHqHs=;
-	b=ouQ5tO1H+3IWq+kuqZpw5tN3WiG4sDOJwc/j1ENxGPXqLfTEoj5WTOshA1k+VdMqnnwU
-	 Pz7uxcyfXyl7/7PI/o6TtG1QQdxgh9bOz2SZpnyKmn4Cn3iWO5VmSs9WuMeHgXTWcIvZb
-	 iPA8vNxY7BLte/TgQqQNyMLvsaFQtg4Dtg7a6wDykD1DZPxdjPDEx2QCD8C6HfqSWYP2g
-	 P8+4GBlCn2obmHfSOnbvTNk516QsRY1nkBR90a9HkpFwq/r1dUd/MvISQO+9kaWkQUt6X
-	 5O1rzVTa0lQZMhNLYbiitWGerN66Jn1FV8z5eGSvs7Upjst5ELrxfvog/yJ410fjbnQ==
+	bh=T57iheQU+Rj0AJMRIIU6ff2fD6Kr9vHNLzpsMgKCe9s=;
+	b=hCg6I9Bo4+MCV3TZ9rSQMGshOTHQReQWfuAb2kzYHEoh7qKkYkhTuD3o9IYg9MXcxfHh
+	 0lvTgmh5F/NpgDzpEEoOjGW86vmdNtkb9w0CcJqGTzhga0vIiFNCSS+8CG8d4kdSnhBwZ
+	 cjc/T4p5sDsxl2CIeHOkOgO22TC5YUT4Fgg71jP4As1A345HJe4DKSIO0CQZ2EO0LjXBF
+	 F6qZawE4paS2YHxdX8ggke6dAOOZHpAU3dhwkG0hfe7f9YDmyCWVkLKpNZBpMpBTg6+w+
+	 KVSOfSuC8kE73j/QqxcsHXo14s2IUBUsPmy/bmnuRveMQr5qfBMjd7b/4bZMflm8aFA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GUZ08+fB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMpRLsJs;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4533606A6B6;
-	Fri, 11 Dec 2026 22:02:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A89B960A2639;
+	Fri, 11 Dec 2026 22:02:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GUZ08+fB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMpRLsJs
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797026568;
-	b=dLv8hcRp3qP32PUbdLi5pFBoeJzUWXYg1qX0RMQP1g7ZJRaGE46dVefXRJBGy2mYTozT
-	 3h7ooXssrZXZcoQ+IJ+E3EDbcKp1AoZvYZuebPgl9kNivHFrIPVfW85YFeHRwvvPBx+Cr
-	 jdobbpzWiykk+3v/vn7johXNXyiVkWzCfjdFrcM4QJXzOdQhzWGOX0OMFaqBQKCsd58oR
-	 EJ7pgnNS3vyd4tT1xLCR922ONtUO9zW2LUCQ863fyl9xVvLpzdjvBNcYiFHSrXfryaQgb
-	 9O/xf6g9hIwmxBwsWpb1uZHnVJSfK+sJhqW1hT2D6bNkoXnL35cpUhsAm9WI1rjPXPg==
+	t=1797026571;
+	b=BnU2f1PpJcxVHRrxMfaeJ4yotNgK7zG/I61ZZIrdCyqFB/rMigrT+wBf6G/yl98Cri4A
+	 sl3DoQkRgSfQe70c22yaXeRCbfdrRlaMNLIDwMpRdwvA+2hZQfqrInL0sop3R9IvK1YBj
+	 BbY55Wq+wYrDOdybe1NCLymepw6WiUs0JdZm4/tw+BQ8v+Ptq/QYhPB2ULE3eJMGCJgui
+	 0Rn+D4FwK6RP+UxXWQGTOozHqnpT6SRIeOEKUxzCv4JTaG2pjbErmKp9KwsVzJPQ4i9TH
+	 xqYF/9Wy/w0k0nEIhzL+u7RSHPZs/5/siDYcr3LBO7euwpjbE0BeykniVM5v7VeWJhQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797026568;
+	c=relaxed/relaxed; t=1797026571;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=neVGwe824qE9vZ0T+mfhYhI4PXqpxgLjq/F8VBsHqHs=;
-	b=0q/rqa8jX7qeNdumYfrzxFWL/qdMAY5w8mTReFob8xAfkqdkDGgBlfKz3KVu2SwxJoeo
-	 f2e9LOszn/PvBxXx/Dht3ZCg+sm+nISrC1VcxLFhjQBB2nwq/AMUUa0+mL1HFYrx8OfSS
-	 n1Yq0N438ZY72Ztkrnporj/IiQDBClhOiW2B+5LqVp2up56FmtcdL0S0RGV1EN5q0DzTM
-	 N0biHkgbyTwkwW8wv8X1mLKa6XlElD4d//5yWCnxrRsJIo8FVt3EaLW8Tk5cMvis0Vss4
-	 TmI+HjhYUbh0ewg2YJEu/t3JLZGUyCBC77yDbk0sPJqPeOrPjfpB6m8MmUSW1t6rRXQ==
+	bh=T57iheQU+Rj0AJMRIIU6ff2fD6Kr9vHNLzpsMgKCe9s=;
+	b=nQKVzUCpE5tkavDsAuwAqrp50ytgcQzV3XLgWqbysE1fjvlYbTSn1cZFpwqUCJuI2NYV
+	 1WBmNzA0n1xSBZsbrM8ak7od2q5+2z/POn2LAAJ05Ma+7fH+ec/fy5q/h4gip2bBJC2Lp
+	 7Tr9GA1E/I6UdmnBe3iRXZJRJF/ataqfDoHMYqx6BxbAJIREmE4aY7lP7g6WVmF0jit/B
+	 Txkz7gcmeoBB7ISox4ybYmIA6VxYr64DnBaLCVo1B+UrhizuKMwOgOSbSeIqEcRn8ahLU
+	 FYPjPo2D0nvGwfmAVxwIenb+1p6kP9ASKYO/nSVLOZiOhqN81YAIw85TUWdnXpartkQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 050701F01568;
+	by smtp.kernel.org (Postfix) with ESMTPS id 81D701F0156B;
 	Fri, 11 Dec 2026 22:02:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797026568;
-	bh=neVGwe824qE9vZ0T+mfhYhI4PXqpxgLjq/F8VBsHqHs=;
+	s=k20260515; t=1797026571;
+	bh=T57iheQU+Rj0AJMRIIU6ff2fD6Kr9vHNLzpsMgKCe9s=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=GUZ08+fB+bEB3ECkbi+FiU94xfM8eXoFSYTwhFPDTobyVFX0W5A9vdW0zc2eh0stt
-	 dRZsj/YMW5MMiYKPpzdwW15PD2BN0M96Wkm2TFkV1JRPZKsX0NQv9KgosqYL//ck/j
-	 jQPjVCQiErfESHm+qg+tS0nCL4gzSUC2ckAWItod7QlNy4ryO41NXhqKSHAi9paF3h
-	 Xpy3hY7hWnNZ4rwnATBkbxepIWBE7K0ClUJrSqPJLE7zgT8jeC7UuijYI7Y6txuu8m
-	 mNkfEjJGocoEIAZDJjxQjJ5C0cnzin/f3uMerPq+zT8a3gTOQZaDFyCTulGyFBVNYC
-	 JGvQIGJ3LRNKw==
+	b=jMpRLsJsTq3IichRgFmjE1n3t3SfV8S2yulkBYInbqeAmYEYureGWZRiC1SJLGNVX
+	 KTojFNAoHYYB50lgccQ1v+U6R6U5jEkHkXvm7J+Ck2pTdJpsXWRq8cDhKJA853iPHk
+	 aNLikIH0uV3aNy2JtHRzNE1pfBHJ5rXIHvEQaf5QACcdL7XuwN97xaas3lseAXxSiU
+	 CRaZdcGRRjKwqxW/Dq2R0ae7iT15pnbsTW7+xOysO0lp0Wk7SWULKvYPxG3A7uNdrs
+	 IukGnf722EldWSrK7UVNtyVc8aZ67wsdVobVnUJBNeayFcRikFtIZvdWCkuOfthSOL
+	 zyKj9Fl+/yFFQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4E24B52B02;
+	by lkml.kernel.org (Postfix) with ESMTP id B142A52B0A;
 	Fri, 11 Dec 2026 22:02:46 +0000 (UTC)
 From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Fri, 11 Dec 2026 23:02:45 +0100
-Subject: [PATCH v9 06/18] ntfs: release the delalloc reservations of an
- evicted inode
+Date: Fri, 11 Dec 2026 23:02:47 +0100
+Subject: [PATCH v9 08/18] ntfs: punch out the delalloc reservation of a
+ failed buffered write
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-b4-ntfs-delalloc-fixes-v9-6-989a44664d2d@proton.me>
+Message-Id: <20261211-b4-ntfs-delalloc-fixes-v9-8-989a44664d2d@proton.me>
 References: <20261211-b4-ntfs-delalloc-fixes-v9-0-989a44664d2d@proton.me>
 In-Reply-To: <20261211-b4-ntfs-delalloc-fixes-v9-0-989a44664d2d@proton.me>
 To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
@@ -95,13 +95,13 @@ Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>,
  linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
  stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6006;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=15756;
  i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=5sNQhDjAgoLGttcp3SzaQJYXBJgIbOTz/rKavIHDIv4=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyZYsbJaW9CDF3ef5cQuGjnqb3z+YnlB6/umn9nJ+/h+
- ctXF5Vt7ChlYRDjYpAVU2Tp+H8jxCfk26dlcVp9MHNYmUCGMHBxCsBEepkZ/ntmeBtFlUmv0dvS
- MS/UMiUgR0mcTWmNdqNpd6T6E1vPUwx/Revnb5SRNtZ9mHzyiqaKwZcfj21n3Y42OzHZUuHbtex
- 5nAA=
+ bh=BUW1zNIQXjCIb0Aae2Cj9Vzqidhw4iAa6Y7PVLRhzsk=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyZYqYX4h1hwXnPd30xbfdXKtbd8qXhnVDdxRfvJkQdD
+ N07yeV+RykLgxgXg6yYIkvH/xshPiHfPi2L0+qDmcPKBDKEgYtTACZy0ofhr1DLfGaV0M9iZRcc
+ /11+d+Hv/gs/D971Ltr9bFbGtwX7I18zMsxd/7DGwXzXf6m9mnWXhHffnj6b81Qlx5fJb0srbP6
+ XfeUBAA==
 X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
  fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
 X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
@@ -112,138 +112,386 @@ Content-Transfer-Encoding: 7bit
 
 From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-When an inode is evicted with LCN_DELALLOC runs left in its runlist,
-truncate_inode_pages_final() drops their dirty folios and the clusters
-reserved for them in vol->dirty_clusters are never given back. Only
-the deletion of a base inode released anything, using the per-inode
-i_dealloc_clusters counter. This leaks free space until unmount when
-a named stream with delayed data is removed (ntfs_stream_finish_remove()
-truncates the page cache and ntfs_attr_rm() frees only real clusters),
-when a file is unlinked while one of its named streams has delayed data
-(ntfs_cleanup_deleted_inode() drops the stream inode, whose reservation
-is not covered by the base inode's counter), and when an inode that
-keeps a delalloc run no dirty folio covers (see the next patches)
-is evicted.
+ntfs_write_simple_iomap_begin_non_resident() turns the holes a buffered
+write covers into LCN_DELALLOC runs and reserves their clusters before
+any data is copied. If the copy then fails or comes up short (EFAULT
+from the user buffer, a fatal signal), the clusters that no dirty folio
+covers stay delalloc. Writeback never allocates them, so the reservation
+is kept until the inode is evicted, and the stale runs survive
+the writeback that fallocate() relies on before it edits the runlist.
 
-Reproducer: mount with streams_interface=windows, write 1 MiB to f:s,
-rm f:s (or rm f), sync: statfs() reports 256 (4 KiB) clusters less free
-space than after a remount.
+Reproducer: a pwrite() of 512 KiB from an unmapped address into a hole
+of a 1 MiB sparse file fails with EFAULT and leaves 128 (4 KiB) clusters
+reserved after sync. A FALLOC_FL_PUNCH_HOLE or COLLAPSE_RANGE through
+the range then hits the run splitting bug fixed by the previous patch.
 
-Release the reservations of whatever delalloc runs are left
-in the runlist when any ntfs inode is evicted, and drop
-the counter-based release from the deletion path, which would release
-them twice.
+Do what XFS does: in ->iomap_end() of a delalloc mapping that
+was not written completely, let iomap_write_delalloc_release() find
+the ranges without dirty data and turn the clusters entirely inside them
+back into holes, releasing their reservation. Clusters that still hold
+dirty data stay delalloc, including the partial first and last clusters
+of an unaligned write that ->iomap_begin() zeroed in the page cache;
+those are written back as zeros, as before. Delalloc runs are holes
+on disk, so the mapping pairs do not change. Only a mapping that
+->iomap_begin() made out of a hole is marked IOMAP_F_NEW,
+so ->iomap_end() punches out only clusters that the write itself made
+delalloc.
 
-No other thread can reach the inode during eviction, so this release
-does not take the runlist lock. Eviction can run from memory reclaim,
-and mapping a runlist under that lock can allocate memory. Taking
-the lock here would make lockdep report a circular dependency.
+The error path of ->iomap_begin() itself, taken when zeroing the edges
+of the new run fails, only subtracted the reservation and left the run
+and i_dealloc_clusters in place, so a later truncate or eviction would
+release it a second time. Use the same release there.
+
+A failed write that moved the file size is then rolled back
+by ntfs_write_rollback(), which drops the folios past the old size and
+truncates the attribute back to the old allocation, so a delalloc
+cluster that ->iomap_end() kept for its dirty folio is released by that
+truncate. A FALLOC_FL_KEEP_SIZE preallocation past a hole keeps
+the allocation, so a zeroed edge cluster in that hole stayed reserved.
+Punch out the delalloc clusters of the write that the rollback leaves
+wholly past the new size and below what the truncate keeps.
+
+If the zeroing of the rollback fails, or the initialized size cannot
+be restored, the rollback drops the folios past the new initialized
+size. The punch above starts at the new data size, which can lie above
+the new initialized size, and it does not run at all when
+the initialized size could not be restored, so the write's delalloc
+clusters wholly past the new initialized size stayed reserved.
+An injected failure in ntfs_attr_set_initialized_size() during a failed
+write past the end of a file left one cluster reserved. Punch out those
+clusters right after dropping the folios.
 
 Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 ---
- fs/ntfs/attrib.c | 32 +++++++++++++++++++++++++-------
- fs/ntfs/attrib.h |  2 ++
- fs/ntfs/inode.c  |  9 ++++++++-
- 3 files changed, 35 insertions(+), 8 deletions(-)
+ fs/ntfs/attrib.c |  65 ++++++++++++++++++++++++++++++++
+ fs/ntfs/attrib.h |   1 +
+ fs/ntfs/file.c   |  42 ++++++++++++++++++++-
+ fs/ntfs/iomap.c  | 111 +++++++++++++++++++++++++++++++++++++++++++++++++------
+ 4 files changed, 207 insertions(+), 12 deletions(-)
 
 diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index 7ea8ae09c3d..3f42d1cb788 100644
+index 3f42d1cb788..6afce8bea8a 100644
 --- a/fs/ntfs/attrib.c
 +++ b/fs/ntfs/attrib.c
-@@ -4460,19 +4460,20 @@ static int ntfs_attr_make_resident(struct ntfs_inode *ni, struct ntfs_attr_searc
-  *
-  * Delayed allocation reserves vol->dirty_clusters for every LCN_DELALLOC
-  * cluster when the buffered write is done and only gives it back when
-- * writeback allocates the clusters.  Runs cut off by a truncate never reach
-- * writeback (their dirty folios are dropped from the page cache), so their
-- * reservation has to be released here or it is lost until unmount.
-+ * writeback allocates the clusters.  Runs cut off by a truncate, or left in
-+ * the runlist of an inode that is evicted, never reach writeback (their dirty
-+ * folios are dropped from the page cache), so their reservation has to be
-+ * released here or it is lost until unmount.
-  *
-- * The runlist must be mapped completely and locked for writing.
-+ * The runlist must be locked for writing, except at eviction (see
-+ * ntfs_release_delalloc_evicted()).  It need not be mapped completely:
-+ * delalloc runs only exist in fragments of the runlist that are mapped.
-  */
--static void ntfs_release_delalloc_from(struct ntfs_inode *ni, s64 start_vcn)
-+static void __ntfs_release_delalloc_from(struct ntfs_inode *ni, s64 start_vcn)
- {
- 	struct runlist_element *rl = ni->runlist.rl;
- 	s64 nr = 0;
- 
--	lockdep_assert_held_write(&ni->runlist.lock);
--
- 	for (; rl && rl->length; rl++) {
- 		if (rl->lcn != LCN_DELALLOC || rl->vcn + rl->length <= start_vcn)
- 			continue;
-@@ -4484,6 +4485,23 @@ static void ntfs_release_delalloc_from(struct ntfs_inode *ni, s64 start_vcn)
- 	ni->i_dealloc_clusters -= min_t(s64, nr, ni->i_dealloc_clusters);
+@@ -4502,6 +4502,71 @@ void ntfs_release_delalloc_evicted(struct ntfs_inode *ni)
+ 	__ntfs_release_delalloc_from(ni, 0);
  }
  
-+void ntfs_release_delalloc_from(struct ntfs_inode *ni, s64 start_vcn)
-+{
-+	lockdep_assert_held_write(&ni->runlist.lock);
-+	__ntfs_release_delalloc_from(ni, start_vcn);
-+}
-+
 +/*
-+ * The inode is being evicted, so nobody else can reach its runlist.  Release
-+ * without the runlist lock: eviction runs from memory reclaim, and taking the
-+ * lock there would make lockdep see reclaim -> runlist lock, while runlist
-+ * mapping under the lock can allocate memory.
++ * ntfs_attr_punch_delalloc - turn delalloc runs back into holes
++ * @ni:		non-resident ntfs attribute
++ * @start_vcn:	first vcn of the range
++ * @len:	number of clusters in the range
++ *
++ * Turn the LCN_DELALLOC parts of [@start_vcn, @start_vcn + @len) into holes
++ * and give back their reservation.  Used when a buffered write that reserved
++ * them failed before it dirtied any folio over them, so that writeback will
++ * never allocate them.  Runs that are not delalloc (anymore) are left alone.
++ * Delalloc runs are stored as holes on disk, so the mapping pairs need no
++ * update.
++ *
++ * The caller holds the mrec_lock of the base inode and the runlist lock for
++ * writing.
 + */
-+void ntfs_release_delalloc_evicted(struct ntfs_inode *ni)
++void ntfs_attr_punch_delalloc(struct ntfs_inode *ni, s64 start_vcn, s64 len)
 +{
-+	__ntfs_release_delalloc_from(ni, 0);
++	struct runlist_element *rl, *new_rl, *punch_rl;
++	s64 vcn = start_vcn, end_vcn = start_vcn + len, run_end;
++	size_t new_rl_count;
++	int err;
++
++	lockdep_assert_held_write(&ni->runlist.lock);
++
++	err = ntfs_attr_map_whole_runlist(ni);
++	if (err) {
++		ntfs_error(ni->vol->sb,
++			   "Failed to map the runlist to drop delalloc runs: %d", err);
++		return;
++	}
++
++	rl = ntfs_rl_find_vcn_nolock(ni->runlist.rl, vcn);
++	while (vcn < end_vcn && rl && rl->length) {
++		run_end = min(rl->vcn + rl->length, end_vcn);
++		if (rl->lcn != LCN_DELALLOC) {
++			/* runs are contiguous: the next one starts at run_end */
++			vcn = run_end;
++			rl++;
++			continue;
++		}
++
++		new_rl = ntfs_rl_punch_hole(ni->runlist.rl,
++					    (int)ni->runlist.count, vcn,
++					    run_end - vcn, &punch_rl,
++					    &new_rl_count);
++		if (IS_ERR(new_rl)) {
++			ntfs_error(ni->vol->sb,
++				   "Failed to drop delalloc run at vcn 0x%llx: %ld",
++				   vcn, PTR_ERR(new_rl));
++			break;
++		}
++		kvfree(punch_rl);
++		ni->runlist.rl = new_rl;
++		ni->runlist.count = new_rl_count;
++
++		ntfs_release_dirty_clusters(ni->vol, run_end - vcn);
++		ni->i_dealloc_clusters -= min_t(s64, run_end - vcn,
++						ni->i_dealloc_clusters);
++		vcn = run_end;
++		/* the punch gave the runlist a new array */
++		rl = ntfs_rl_find_vcn_nolock(ni->runlist.rl, vcn);
++	}
 +}
 +
  /*
   * ntfs_non_resident_attr_shrink - shrink a non-resident, open ntfs attribute
   * @ni:		non-resident ntfs attribute to shrink
 diff --git a/fs/ntfs/attrib.h b/fs/ntfs/attrib.h
-index 0415f817dcf..c151345effc 100644
+index c151345effc..f7bb397b5b1 100644
 --- a/fs/ntfs/attrib.h
 +++ b/fs/ntfs/attrib.h
-@@ -110,6 +110,8 @@ int ntfs_attr_fallocate(struct ntfs_inode *ni, loff_t start, loff_t byte_len, bo
- int ntfs_non_resident_attr_insert_range(struct ntfs_inode *ni, s64 start_vcn, s64 len);
- int ntfs_non_resident_attr_collapse_range(struct ntfs_inode *ni, s64 start_vcn, s64 len);
+@@ -112,6 +112,7 @@ int ntfs_non_resident_attr_collapse_range(struct ntfs_inode *ni, s64 start_vcn,
  int ntfs_non_resident_attr_punch_hole(struct ntfs_inode *ni, s64 start_vcn, s64 len);
-+void ntfs_release_delalloc_from(struct ntfs_inode *ni, s64 start_vcn);
-+void ntfs_release_delalloc_evicted(struct ntfs_inode *ni);
+ void ntfs_release_delalloc_from(struct ntfs_inode *ni, s64 start_vcn);
+ void ntfs_release_delalloc_evicted(struct ntfs_inode *ni);
++void ntfs_attr_punch_delalloc(struct ntfs_inode *ni, s64 start_vcn, s64 len);
  int __ntfs_attr_truncate_vfs(struct ntfs_inode *ni, const s64 newsize,
  		const s64 i_size);
  int ntfs_attr_expand(struct ntfs_inode *ni, const s64 newsize, const s64 prealloc_size);
-diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-index 9ce6d028ebe..a3a114d8542 100644
---- a/fs/ntfs/inode.c
-+++ b/fs/ntfs/inode.c
-@@ -430,7 +430,6 @@ static int ntfs_non_resident_dealloc_clusters(struct ntfs_inode *ni)
- 		}
- 	}
- 
--	ntfs_release_dirty_clusters(ni->vol, ni->i_dealloc_clusters);
- 	ntfs_attr_put_search_ctx(actx);
- 	return err;
+diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+index 5a041108cec..49bf3886221 100644
+--- a/fs/ntfs/file.c
++++ b/fs/ntfs/file.c
+@@ -947,6 +947,34 @@ static int ntfs_zero_range_unkillable(struct inode *inode, loff_t pos,
+ 	return zw.err;
  }
-@@ -2484,6 +2483,14 @@ void ntfs_evict_big_inode(struct inode *vi)
  
- 	truncate_inode_pages_final(&vi->i_data);
- 
-+	/*
-+	 * The dirty folios dropped above never reach writeback.  Give back
-+	 * the reservations of the delalloc runs they had, for named streams
-+	 * and attribute inodes as well as for base inodes.
-+	 */
-+	if (NInoNonResident(ni) && ni->runlist.rl)
-+		ntfs_release_delalloc_evicted(ni);
++/*
++ * ->iomap_end() punches out the delalloc clusters of a failed write that no
++ * dirty folio covers, and keeps those that do, such as a cluster that
++ * ->iomap_begin() zeroed in part.  The rollback then drops such a folio along
++ * with the size, and its cluster, wholly past the new size, would stay
++ * reserved: writeback never allocates it.  __ntfs_attr_truncate_vfs()
++ * releases what lies past @keep, so punch out the clusters of [@pos, @end)
++ * between the new size and @keep, where a FALLOC_FL_KEEP_SIZE preallocation
++ * keeps the attribute allocated.  The caller holds the invalidate lock and
++ * the base inode's mrec_lock, and has truncated the page cache to @new_size.
++ */
++static void ntfs_write_punch_past_eof(struct ntfs_inode *ni, loff_t pos,
++				      loff_t end, loff_t new_size, loff_t keep)
++{
++	struct ntfs_volume *vol = ni->vol;
++	loff_t start = max(round_up(new_size, vol->cluster_size),
++			   round_down(pos, vol->cluster_size));
++	loff_t stop = min(round_up(keep, vol->cluster_size),
++			  round_up(end, vol->cluster_size));
 +
- 	if (!vi->i_nlink) {
- 		if (!NInoAttr(ni)) {
- 			/* Never called with extent inodes */
++	if (start >= stop)
++		return;
++	down_write(&ni->runlist.lock);
++	ntfs_attr_punch_delalloc(ni, ntfs_bytes_to_cluster(vol, start),
++				 ntfs_bytes_to_cluster(vol, stop - start));
++	up_write(&ni->runlist.lock);
++}
++
+ /*
+  * Both sizes were moved to the end of the write before the copy, so a short
+  * write, like a failed one, must take back what it did not write.  @written
+@@ -1013,17 +1041,27 @@ static void ntfs_write_rollback(struct kiocb *iocb, ssize_t written,
+ 	if (ni->initialized_size != new_init_size &&
+ 	    NInoNonResident(ni)) {
+ 		struct ntfs_inode *mrec_ni = ntfs_base_inode(ni);
++		bool dropped = ni->initialized_size > new_init_size;
+ 
+ 		/*
+ 		 * Only reached when the zeroing above failed or did not apply.
+ 		 * Drop what was cached past the new initialized size, as
+ 		 * __ntfs_extend_initialized_size() does.
+ 		 */
+-		if (ni->initialized_size > new_init_size)
++		if (dropped)
+ 			truncate_pagecache_range(vi, new_init_size,
+ 					max_t(loff_t, i_size_read(vi),
+ 					      ni->initialized_size) - 1);
+ 		mutex_lock(&mrec_ni->mrec_lock);
++		/*
++		 * The write's delalloc clusters wholly past the new initialized
++		 * size lost their folios, so writeback would never allocate
++		 * them.  The punch after the data size update below starts at
++		 * the new data size and misses those under it.
++		 */
++		if (dropped && !NInoCompressed(ni))
++			ntfs_write_punch_past_eof(ni, pos, end, new_init_size,
++						  end);
+ 		init_err = ntfs_attr_set_initialized_size(ni,
+ 				new_init_size);
+ 		mutex_unlock(&mrec_ni->mrec_lock);
+@@ -1047,6 +1085,8 @@ static void ntfs_write_rollback(struct kiocb *iocb, ssize_t written,
+ 			loff_t keep = max(new_data_size,
+ 					  old_alloc_size);
+ 
++			ntfs_write_punch_past_eof(ni, pos, end, new_data_size,
++						  keep);
+ 			if (ni->allocated_size > keep)
+ 				data_err = __ntfs_attr_truncate_vfs(ni,
+ 						keep, keep);
+diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+index 616a40a7925..8cb1524779e 100644
+--- a/fs/ntfs/iomap.c
++++ b/fs/ntfs/iomap.c
+@@ -377,6 +377,10 @@ static int ntfs_zero_range(struct inode *inode, loff_t offset, loff_t length)
+ 				NULL);
+ }
+ 
++static void ntfs_write_delalloc_release(struct inode *inode, loff_t pos,
++					loff_t length, ssize_t written,
++					unsigned int flags, struct iomap *iomap);
++
+ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_t offset,
+ 						      loff_t length, struct iomap *iomap)
+ {
+@@ -513,10 +517,17 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
+ 		else
+ 			iomap->length = length;
+ 
+-		iomap->flags = IOMAP_F_NEW;
++		iomap->flags = 0;
+ 		if (lcn <= LCN_HOLE) {
+ 			loff_t end = offset + length;
+ 
++			/*
++			 * The whole mapping was a hole before this write.  Only
++			 * then are its delalloc clusters new: ->iomap_end()
++			 * punches out what such a write did not copy.
++			 */
++			iomap->flags |= IOMAP_F_NEW;
++
+ 			if (vcn_ofs || ((vol->cluster_size > iomap->length) &&
+ 					end < ni->initialized_size)) {
+ 				loff_t z_start, z_end;
+@@ -548,7 +559,13 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
+ 			if (err == -EPERM)
+ 				err = 0;
+ 			if (err) {
+-				ntfs_release_dirty_clusters(vol, max_clu_count);
++				/*
++				 * Nothing will be copied: drop the delalloc
++				 * clusters that no zeroed folio covers.
++				 */
++				ntfs_write_delalloc_release(inode, offset,
++							    iomap->length, 0,
++							    IOMAP_WRITE, iomap);
+ 				return err;
+ 			}
+ 		}
+@@ -805,18 +822,75 @@ static int ntfs_write_iomap_begin(struct inode *inode, loff_t offset,
+ 			NTFS_IOMAP_FLAGS_BEGIN);
+ }
+ 
+-static DEFINE_IOMAP_ITER_NEXT(ntfs_write_iomap_next, ntfs_write_iomap_begin);
++static void ntfs_write_delalloc_punch(struct inode *inode, loff_t offset,
++				      loff_t length, struct iomap *iomap)
++{
++	struct ntfs_inode *ni = NTFS_I(inode);
++	struct ntfs_inode *mrec_ni = ntfs_inode_is_named_stream(ni) ?
++			ntfs_base_inode(ni) : ni;
++	struct ntfs_volume *vol = ni->vol;
++	/* Clusters that still hold some dirty data stay delalloc. */
++	loff_t start = round_up(offset, vol->cluster_size);
++	loff_t end = round_down(offset + length, vol->cluster_size);
++
++	if (start >= end)
++		return;
+ 
+-ssize_t ntfs_file_buffered_write(struct kiocb *iocb, struct iov_iter *from)
++	mutex_lock(&mrec_ni->mrec_lock);
++	down_write(&ni->runlist.lock);
++	ntfs_attr_punch_delalloc(ni, ntfs_bytes_to_cluster(vol, start),
++				 ntfs_bytes_to_cluster(vol, end - start));
++	up_write(&ni->runlist.lock);
++	mutex_unlock(&mrec_ni->mrec_lock);
++}
++
++/*
++ * A buffered write that failed or copied less than it mapped leaves delalloc
++ * clusters that no dirty folio covers: writeback never allocates them, so
++ * their reservation would stay until the inode is evicted, and the stale
++ * delalloc runs would outlive the flush done by fallocate() and friends.
++ * Punch them out again, keeping every cluster that has dirty data in the
++ * page cache.
++ */
++static void ntfs_write_delalloc_release(struct inode *inode, loff_t pos,
++					loff_t length, ssize_t written,
++					unsigned int flags, struct iomap *iomap)
+ {
+-	const struct iomap_write_ops *ops = &ntfs_iomap_folio_ops;
+-	struct inode *inode = file_inode(iocb->ki_filp);
++	struct ntfs_volume *vol = NTFS_I(inode)->vol;
++	loff_t start_byte, end_byte;
+ 
+-	/* The inode lock serializes changes to residency. */
+-	if (!NInoNonResident(NTFS_I(inode)))
+-		ops = &ntfs_resident_write_ops;
+-	return iomap_file_buffered_write(iocb, from, ntfs_write_iomap_next, ops,
+-					 NULL);
++	/*
++	 * Delalloc is reserved per cluster, which can be larger than the
++	 * block size iomap_last_written_block() would round to.
++	 */
++	if (written)
++		start_byte = round_up(pos + written, vol->cluster_size);
++	else
++		start_byte = round_down(pos, vol->cluster_size);
++	end_byte = round_up(pos + length, vol->cluster_size);
++	if (start_byte >= end_byte)
++		return;
++
++	filemap_invalidate_lock(inode->i_mapping);
++	iomap_write_delalloc_release(inode, start_byte, end_byte, flags, iomap,
++				     ntfs_write_delalloc_punch);
++	filemap_invalidate_unlock(inode->i_mapping);
++}
++
++/*
++ * ->iomap_end of a buffered write.  A resident write maps its record in
++ * ->get_folio() and drops mrec_lock in ->put_folio(), so there is nothing
++ * to unlock here.
++ */
++static int ntfs_buffered_write_iomap_end(struct inode *inode, loff_t pos,
++					 loff_t length, ssize_t written,
++					 unsigned int flags, struct iomap *iomap)
++{
++	if (iomap->type == IOMAP_DELALLOC && iomap->flags & IOMAP_F_NEW &&
++	    !(flags & IOMAP_FAULT) && written < length)
++		ntfs_write_delalloc_release(inode, pos, length, written, flags,
++					    iomap);
++	return written;
+ }
+ 
+ static int ntfs_write_iomap_end(struct inode *inode, loff_t pos, loff_t length,
+@@ -831,6 +905,21 @@ static int ntfs_write_iomap_end(struct inode *inode, loff_t pos, loff_t length,
+ 	return written;
+ }
+ 
++static DEFINE_IOMAP_ITER_NEXT_END(ntfs_write_iomap_next, ntfs_write_iomap_begin,
++		ntfs_buffered_write_iomap_end);
++
++ssize_t ntfs_file_buffered_write(struct kiocb *iocb, struct iov_iter *from)
++{
++	const struct iomap_write_ops *ops = &ntfs_iomap_folio_ops;
++	struct inode *inode = file_inode(iocb->ki_filp);
++
++	/* The inode lock serializes changes to residency. */
++	if (!NInoNonResident(NTFS_I(inode)))
++		ops = &ntfs_resident_write_ops;
++	return iomap_file_buffered_write(iocb, from, ntfs_write_iomap_next, ops,
++					 NULL);
++}
++
+ static int ntfs_page_mkwrite_iomap_begin(struct inode *inode, loff_t offset,
+ 				  loff_t length, unsigned int flags,
+ 				  struct iomap *iomap, struct iomap *srcmap)
 
 -- 
 2.56.1
