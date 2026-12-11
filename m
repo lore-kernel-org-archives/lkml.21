@@ -1,88 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979689;
-	b=XogLgceEvWhQwnDNKJnG5jiSUEtmrCS9ebtZRc3KXn/Cupuy4ufO/9b0hDruGLbR8byK
-	 7Kghaxtj/0j8PLddZdbwVCppz5M7OcwwQlYdIEInVp/rabNCtpk5Rggqrn6RAkreZmm9G
-	 NRr3umwu5TpQuH/tv4LO3q3OmbE3L4uJIXHk/gt5iAbajwAuvKn2ebEJvvjFp/czrjzDB
-	 H7a35VkfQriGLG6Bp2AND7eQ2JjpFKEDOkm817YSAB3ozW0/A7/rhDo4lOwaGzfug48C2
-	 fWcR6r2+7lqoKOOwXYOVKTBSl0XViqBOApXdyLkuIrEnYrdnNTbjwv4eb38Yp0tG9fw==
+	t=1796979792;
+	b=Dz4mGVGwfFJ8v3eLyhRY8NVGfrAQAr1gz65kqCNBuRmvmetT8LU3GMNCrsEsEqtzpGmu
+	 wyU5I6/eq6fCtlufn/c9cIAutQL6m97EYqPHh6+3UlE+IRQUbIGh+QgHVCG8juCadOAfo
+	 a/Vxu0d6cUO9kssmZ0QQhz51R0etDBe1w3r4D8AsXgYYGPbQ6z2PS8u1aKPcRmGD6cgWe
+	 TzuPLdxKpvIkggSx6pDuBDth9Iglyf6RADrzdiwK7DRAzJN5/RtlEVb1oMpKg079lbYup
+	 Ubq1/k7KuPH3fhbO29mYncujR565x8SpkOff12gTsc+OAElQdneBiTaSn4MUMiw3lpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979689;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=soo+uQeuYJ69K8Pn6RGnmCgd50sEQ15VuI+/lw00iE8=;
-	b=n8J9Z7mmNIRPLYx32oxOvpZxDcbgIWH5Zz/jMhwFmPh9nYzlevJx3dwTEsOfKtPgxiKu
-	 XlkTkV55V0GtXYIilVdGzqPWWwI1IGykubslo87BP2vnI46efHUsRaJaCvumWaddOUuyy
-	 pQ3kgDErZtj/rNzd96rjzAWSVC9cctpZsRs1/iwMitM8W9MeiRvmGhZ93OffBdz6m8NTJ
-	 EB0D+EoTwcALXVwR4eFpM9kpKpZjwTEfkrNSLVK1dv6Cs4xiQfm+TW1ngAIt46SBaLYJ9
-	 HW6MY0mq6qj+qZdQdPxMg6Xr28BqhUFNwsR2CTn+PrrCVTn6o1EFgALScCx3tyedMiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979792;
+	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=41ezqo8T2ww4d9E/UgGEzyfJyy4f0d7iSwA/soWmtEw=;
+	b=zSTkeM1b68Dq7OHyua6fBxGyUZFO6AqKRD9OQNE+hLA3qjWSDrMM8frkwxc90nUKaZnw
+	 vZ9ick4FBzS43WQBeFs0JsFJhMbF8Luqd+fZ/O7kvjLySTOXNfNagbfWa2BmBQu/M9827
+	 xlMW5CnCh/cOPoEznVa2i+OI0a+eIe021u7j3TCtF03ZohJiaIQ//xeBplzlNP/i2u+Qk
+	 f5RWnyHy/uhVjIXoSSUC2H3GWYCfeoe5Ov21NCkiQUR3z3BZx7H/KVdD8/dxL7r+bm+AL
+	 3PNS+rWLZ1k1oRAUIN+OhFJkrb/xPFQnP7xkc54SGI36CVzroRX8s/jKxz7qzXyYDdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Y+QXZhNa;
-	arc=none smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=C2cssDcL;
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4824606A682
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:01:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4824606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5360F606A697;
+	Fri, 11 Dec 2026 09:03:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5360F606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Y+QXZhNa
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b87a92c17eso786020a12.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:01:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796979685; x=1797584485; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=soo+uQeuYJ69K8Pn6RGnmCgd50sEQ15VuI+/lw00iE8=;
-        b=Y+QXZhNaqxDjegX/wYobmYtS7qKq4Gzjrt+jNE43OHReruSIQx33KGswUAUKdcnNYx
-         7mEiIZyX3dsGrS9OOvn1mafLJVXhrKSBkjh4hJ+WFFBhrspysFF8+gw/9PdYyRRvzpAp
-         Z2QMJiqKg9Up4Gk0MP0RJR9qcxgdGk2na1kINEevExKxngFYi+37ZK7ESFv3EhNkjeZo
-         NtqihQpqBuXFoxYfHCjgnN3aMqPOwIVptaFjG2dshQzVfe7HI2UuEwgtuN0XLFzMbsvU
-         +mOlTSRC3tNWEBTgKcnti8X6ib3N+d/RHHOC+m9mE/MCXRTMcoRM+EryQtyKTkZz2AwQ
-         QCuQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796979685; x=1797584485;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=soo+uQeuYJ69K8Pn6RGnmCgd50sEQ15VuI+/lw00iE8=;
-        b=cPs7PkjwdpuouFK+WyMlcO0J6wkXO/+JGEZ262tA3FMzZEl06gIVjpg0GL09uhhEaY
-         Pdr35DgktJ4rbAj4jXWyI42gsoKR4/pTyrxZIoOpZOsLN0SPb40oH018yjNm7G735+sv
-         p4ceCU3SzfwLtEveIsG0BEtBHWX7FYEqfetWYV1SexECy0z2wAfaKEszosVfj1aUjsAA
-         GtTvacETS4gH/UeyIFskuwdXwzf/b21S01pUzE2Q7HlMk1B6BlbLkLQj4cHqe8ilxiyd
-         n1jnMDWaKN0cNuzurf0eI76jqW1Nx96WTa0jEx5i88r6wmsIzCDgwA/cEo0Q6NY3kCIJ
-         UkRA==
-X-Forwarded-Encrypted: i=1; AL+hErGynfxZqNOJIp4o676a3eEEQWKUdBgLbF8IJhpVvh3acslE7j415YtQDXw8+IjHmJSwREPP8vYy/HIBjtA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFca+R2HWO07EsrTZb06v82NsjTk451gQasNk61UMsGj8m//qo6
-	MHQdZXXZAUtURkFJXrEui+TboS04eiRzLqvjTS6zhjdXsLfYD60pRR3jLY43nR8+FSo=
-X-Gm-Gg: AZFdTZfFBTXWxaFYS9bAIbbVdZFtWZgF43Im6F8/Ln1q9imKpUJ2hpO2JEzVDuOzyVL
-	7oZhLsVWdLZhdntMZnBvSuaxwekG6f0iyZmz+ldV5veb92aJU9Ao99rrr84SBU+NKbkVJhS1V0P
-	9OBsfcEXbdkozDOdSUeosXXsD2c336KLf+J6xQBnogt9NzGmBLoNo3suCKCFGyG7KH3D/w0cFRc
-	Pudk60vbMOrB9YZirpH/3fgM3zr4uThgfOT4rGnGeetIs84a0+F1xMTqUhoHRgGnp5N8qnAMiBa
-	wYuDIC1wSgdwfUewIMLgnR5S7QyjFkxI0HIVblSv9C6e1Gp6phpUgSGOYkgV7yt30Qyi0oYuLnT
-	1lISVk7dLKSK4RZihHlS2wQOnLH8zwvNzsjzi2yt+o/vSh9+GAmfyLvxabe9g0yQL/ubg1ysXhe
-	pQCNjhJb067hOb5caXbjW3rMukrcSB1UEB2cLUrFPszUPcMMllnMZyFxqq4OxnS+2fg7n4l+am8
-	MJGUzK5v84Twf1amdK96JHZBOVR6F+3OllJgXYNVs5NR5U3VqKgkRYI4z98VhEwt7mFmTKhZv4C
-	mluMu4mL0AwvdfEo6peDm+Q6TR9aXu49pwx2/Vly1iEU8gdjh0/dKB2PIQT7hU5j2pvrQw==
-X-Received: by 2002:a17:906:9fd0:b0:c55:47e4:686f with SMTP id a640c23a62f3a-c55d10f3623mr118337366b.12.1796979685081;
-        Fri, 11 Dec 2026 01:01:25 -0800 (PST)
-Received: from ?IPV6:2001:a61:13af:5e01:a8c9:ea37:9a79:710? ([2001:a61:13af:5e01:a8c9:ea37:9a79:710])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b3450sm4365246f8f.12.2026.12.11.01.01.24
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 01:01:24 -0800 (PST)
-Message-ID: <dc60ce79-976f-49f7-8e96-288df8296b27@suse.com>
-Date: Fri, 11 Dec 2026 10:01:24 +0100
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=C2cssDcL
+Received: from Hawking.lan (hawking.lan [10.0.1.4])
+	by www.nmnhosting.com (Postfix) with ESMTP id B788D4015B;
+	Fri, 11 Dec 2026 20:02:57 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796979777;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=41ezqo8T2ww4d9E/UgGEzyfJyy4f0d7iSwA/soWmtEw=;
+	b=C2cssDcLbronQEoFlEUDzAKPMyhz1blQNQvOOT+agyD/eP+Tudu8xtCLe3n4ZgszRnTOwn
+	d5gxC730a5sElUYzhhZCOaJlKxJ9H60ZWxhvFDfkdizibrk9fVShnb141U10j3oKAN7wEu
+	KhsEMva3SI4L8sdaRolZD2FIFOdo0cY2gW7q8oP6jWYdTCyZc9bqcrEed/JByYC1BzPDaw
+	fniiPbbmJIrp6IZCeN5dxgDI7V5KHHZ0tC6NqWAUt5mcJ43dU48sX2RfpGAwRxeh2Jr5q8
+	lVzW7jrIzQCgie9R57AxOfJA7Hbk8F8FM/5hRqsSH5v48Mo0F4g2FOmt7h8HIQ==
+X-GPT-Reason: legitimate; the email is a technical software patch
+	submission containing a code diff for a Linux kernel driver (sunxi
+	pinctrl); the sender (alastair@d-silva.org) matches the personal
+	address list provided in the context; the content is highly specific
+	to hardware engineering (OrangePi 4 Pro, Allwinner A733, register
+	layouts) and contains no marketing, urgency, or phishing indicators;
+	no external URLs are present, and the "Signed-off-by" line confirms
+	a standard developer workflow.
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Linus Walleij <linusw@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>
+Cc: Andre Przywara <andre.przywara@arm.com>,
+	linux-gpio@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Alastair D'Silva <alastair@d-silva.org>
+Subject: [PATCH] pinctrl: sunxi: use new disabled mux value on NCAT3 controllers
+Date: Fri, 11 Dec 2026 20:02:57 +1100
+Message-ID: <20261211090257.3110337-1-alastair@d-silva.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,89 +78,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] USB: cdc-acm: do not delay TTY write wakeups behind RX
- error cooldown
-To: Chinmay Singhania <chinmay.singhania@gmail.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261210164524.16269-1-chinmay.singhania@gmail.com>
-Content-Language: en-US
-From: Oliver Neukum <oneukum@suse.com>
-In-Reply-To: <20261210164524.16269-1-chinmay.singhania@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+NCAT3 pin controllers (such as Allwinner A733) use 0xf
+(SUN4I_FUNC_DISABLED_NEW) as the reset pin mux value, matching NCAT2.
 
+sunxi_pinctrl_irq_request_resources() only checks
+SUNXI_PINCTRL_NCAT2_REG_LAYOUT when selecting disabled_mux. On NCAT3,
+it compares against SUN4I_FUNC_DISABLED_OLD (0x7), leaves reset pins
+disabled, and fails gpiochip_lock_as_irq() with -ENODEV.
 
-On 10.12.26 17:45, Chinmay Singhania wrote:
+Check SUNXI_PINCTRL_NCAT3_REG_LAYOUT alongside
+SUNXI_PINCTRL_NCAT2_REG_LAYOUT so reset pins switch to GPIO input
+before locking as IRQs.
 
-Hi,
+Fixes: 3fa025dfe1e7 ("pinctrl: sunxi: support A733 generation MMIO register layout")
+Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+---
+Discovery & testing:
+Discovered on OrangePi 4 Pro V1.3.2 (Allwinner A733) when requesting an
+IRQ on reset-muxed PD9 (HW IRQ 73, PD_CFG1 reset mux 0xf) for the
+HYM8563 RTC.
 
-I appreciate what you are doing. But I am sorry, a few issues
-remaining. Let me comment inline.
-  
-> diff --git a/drivers/usb/class/cdc-acm.c b/drivers/usb/class/cdc-acm.c
-> index 6281b18..ce81a0a 100644
-> --- a/drivers/usb/class/cdc-acm.c
-> +++ b/drivers/usb/class/cdc-acm.c
-> @@ -606,10 +606,26 @@ static void acm_write_bulk(struct urb *urb)
->   			status);
->   
->   	spin_lock_irqsave(&acm->write_lock, flags);
-> -	acm_write_done(acm, wb);
-> +	wb->use = false;
-> +	acm->transmitting--;
-> +	/*
-> +	 * Transfer the write URB's autopm reference to EVENT_TTY_WAKEUP so the
-> +	 * device cannot autosuspend before acm_wakeup_work() runs.
-> +	 */
-> +	if (test_and_set_bit(EVENT_TTY_WAKEUP, &acm->flags))
-> +		usb_autopm_put_interface_async(acm->control);
+Before:
+  gpio gpiochip1: (2000000.pinctrl): gpiochip_lock_as_irq: cannot get GPIO direction
+  sun60i-a733-pinctrl 2000000.pinctrl: unable to lock HW IRQ 73 for IRQ
+  rtc-hym8563 1-0051: irq 195 request failed, -19
 
-This will either block autosuspend ...
+After (arm64 build on OrangePi 4 Pro V1.3.2):
+  PD9 switches from reset mux 0xf to GPIO input, locks as IRQ 195
+  (sunxi_pio_level, HW IRQ 73), muxes to EINT (0xe), and rtc-hym8563
+  probes cleanly.
 
->   	spin_unlock_irqrestore(&acm->write_lock, flags);
-> -	set_bit(EVENT_TTY_WAKEUP, &acm->flags);
-> -	schedule_delayed_work(&acm->dwork, 0);
-> +	schedule_work(&acm->wakeup_work);
-> +}
-> +
+ drivers/pinctrl/sunxi/pinctrl-sunxi.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-[..]
+diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.c b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+index 44495de02573..b33503ebf063 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-sunxi.c
++++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+@@ -1137,7 +1137,8 @@ static int sunxi_pinctrl_irq_request_resources(struct irq_data *d)
+ 	muxval = (readl(pctl->membase + reg) & mask) >> shift;
+ 
+ 	/* Change muxing to GPIO INPUT mode if at reset value */
+-	if (pctl->flags & SUNXI_PINCTRL_NCAT2_REG_LAYOUT)
++	if (pctl->flags & (SUNXI_PINCTRL_NCAT2_REG_LAYOUT |
++			   SUNXI_PINCTRL_NCAT3_REG_LAYOUT))
+ 		disabled_mux = SUN4I_FUNC_DISABLED_NEW;
+ 	else
+ 		disabled_mux = SUN4I_FUNC_DISABLED_OLD;
 
->   
-> @@ -1679,7 +1696,7 @@ static int acm_suspend(struct usb_interface *intf, pm_message_t message)
->   
->   	spin_lock_irq(&acm->write_lock);
->   	if (PMSG_IS_AUTO(message)) {
-> -		if (acm->transmitting) {
-> +		if (acm->transmitting || test_bit(EVENT_TTY_WAKEUP, &acm->flags)) {
-
-... or this test can ever trigger.
-I like caution, but we need to be consistent.
-
->   			spin_unlock_irq(&acm->write_lock);
->   			return -EBUSY;
->   		}
-
-> @@ -1710,6 +1728,13 @@ static int acm_resume(struct usb_interface *intf)
->   
->   	acm_unpoison_urbs(acm);
->   
-> +	if (tty_port_initialized(&acm->port)) {
-> +		if (test_bit(EVENT_TTY_WAKEUP, &acm->flags))
-> +			schedule_work(&acm->wakeup_work);
-> +	} else if (test_and_clear_bit(EVENT_TTY_WAKEUP, &acm->flags)) {
-> +		usb_autopm_put_interface_async(acm->control);
-> +	}
-
-This would be much less complicated, if we handled just the autosuspend
-case with -EBUSY and forewent the manipulation of the PM counters.
-The race should be rare. It needs to be handled correctly, not
-efficiently.
-
-	Regards
-		Oliver
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+-- 
+2.53.0
 
