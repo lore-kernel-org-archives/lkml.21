@@ -1,110 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005995;
-	b=eV0v2NeXql46fjJrJznE57hU7HjHdPdcuwLwJoJOnGIfrEnocj6UuqLJxxmQGd4SNWhC
-	 bo8RmRo9EoWF6F+hd3UdKDIF5mcYlxcRE9rYkTFhIivDmJuw5NhTu42iqFyqdhWF1xF/3
-	 aTTINqUbF2rBQpSL0LfDHJJC3QElTF+UDJrs3MABCgo+W/GXF9Jmqag8nL75Zy9DBwodY
-	 u1+VbWBXgXKui/7CuhKJT5vFh7aydJtAzb3TqUc+8d6qkNgyyHLpZ36QeRe+ohpQvyLEc
-	 PrPRIrRpvfWmbf0uxeWNmjAIvvWxs/qinh1FG6fwth3Wd+xRIfjGKW+zIg9v9QKAYqw==
+	t=1797006006;
+	b=lyOKIBSBkJZu+o1Cxj0J3Nmq6MtS7TQzXGHqfltvtViLxaba+yYlLED7zrxdKz+ync9w
+	 XvSJXn4d5ZtOZlZITyHdnCbtcwilT7cpuhx965uqYu0goQh5XpUxOhHGVsPVXeOw8IA8h
+	 vjZGlVVzHtXIN7QLwUaFd3bO2nIbWHM1TKsCSeEuZPilUj8vGFifm6fnz/X3Gm4l32DTz
+	 w+Z0N45BBllI/J6+Ka9AiwsKT+t9NV7vbPN+1u2QwkUKB9IkY1oZTppXRkBd+VkQUAn+x
+	 dksVXwyKyzw/RLvGKxI0fK9Jig/X5kb4y+f1ShVHsW/7wXUhbA46wqBICkQHihn8T1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005995;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=mb3n4ReS6VsBSan+H9CSnoiqGdEI1NVNhjaF5xxQH0A=;
-	b=sqL2Ujh8vQROHLY3tufN8X5WkiKD00nHSCtpNOPlxjCxr7UJij1m+Hz8QCdVSG8YlAM+
-	 NiXWKi01pmht4GJS+WOUsMdSCfThgf4tabKdcO74JM7AQLgWrAvIudp8qF905GXADrwSc
-	 IFieeSnXRLoz4XCh1Y3+o+tc6VkwPUZU+aL2zu6xXWDIo3zVix1nPgXlPr5ct+Q8VG0Ck
-	 JmT5SijrSeabAsA0ofmA2M1IN4MIfGL4E2YUZQq1drsKdA+ZttHR6RGfy01CWgnD8GOPT
-	 cZr0FU6UieE89xCFlIODgDm0IPS6MPeD5yVJcIkzncCWgv6AFzNOE7j3YufYWKMKXZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006006;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=A2c8fQQkvEp9k4f5lN31Zqn73FN1S04czgB2K1RTAhE=;
+	b=T1Q6j5aaId9CZb0mUwSdWVUyQY7z/LnJ2gvdwTgqlJTPlcVF2+GoMCOWOlCWT/kAEJ53
+	 iM8fM0LOkNXlspIOOnjm5OHmbze4Xr3I4zF9PgWK+G3kx2YCwHGuivT5HFKU3fmgDwHOP
+	 cZDKL7K0LARnX3Gu1FJBvOgiqr3A/JVTScvfZgdN5UOnezc3LkJy/7+oLiexxwnF+RzdA
+	 JajQt8+1QXS4gZKXkk+TlNEEuEsnEAdFrBU4vMFuHt9gDGDUycIAY/Z1nOA5UjdMTnZZP
+	 A7CdkD3IKAw+radrY7Kz9lVQaUH9wfGx9ULVRLJvHqtEElMY8z/qPeXHvkpVJ1+/OOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=IGMYMeEl;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2yHyiYoJ;
-	arc=none smtp.remote-ip=202.12.124.136
-Received: from flow-b1-smtp.messagingengine.com (flow-b1-smtp.messagingengine.com [202.12.124.136])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Mlrp/R1O";
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A7D606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:19:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37A7D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19B78606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:20:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19B78606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=IGMYMeEl;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2yHyiYoJ
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id BC7761301F6E
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:19:54 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Fri, 11 Dec 2026 11:19:54 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1797005993; x=1797009593; bh=mb
-	3n4ReS6VsBSan+H9CSnoiqGdEI1NVNhjaF5xxQH0A=; b=IGMYMeElKSIyBUJF1G
-	0kKR6qF5OFKRAGxMoeqW3G3Mm3LcVZKanjhrjwMSzoEQm/afLqjx+nV11MdlUyCl
-	UC//CGFnYoxeIv1gdAECXFf5Me++kLmuixg9tdOzQG7290m3BgN/9y2c+BPFmc0b
-	lLl+0ynwFhCnVxqztbZQ4rQl6gbu9Bs6o+LnHPxrTh+tJp3p/98apE/bYZ7qvdAr
-	IIaOhaIVBKBa/QYw1lqvo8qjWw9J22ijHL79mS94bV4XDZ+p1hycCm+UVp+TOBum
-	VyK6vWMvkRAl9TUBb86MIzb/eH/wgfKHYm7UfAv59WBRcCd9MWw0eTgcKX4NBhco
-	ipyw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1797005993; x=1797009593; bh=mb3n4ReS6VsBSan+H9CSnoiqGdEI
-	1NVNhjaF5xxQH0A=; b=2yHyiYoJBGjiRQo+RQli4pv7UjhSmnIMbnCWfKm+mRQh
-	dW3Y5XnC3IM8L4AIOaHO1JM3qH9XxFaJSa9gMdLmykQYmAkgzNHPvWEwIymEeSZL
-	UAbKn4uSGMGz0xHTcvhUwAmGsGT2bfRhpu2opYBQ5euTUMvppqj4LkjecV5LWpcS
-	LxdPpXjH8bzOy/FlZDBk/F/lEd/F0wDtr3wNP7TLYrbyHgl4OBoY0mnYxbPleSy7
-	nKWiw2uyn+IJvo+2JMrrtKqm5kC6S5jabYSRyVTmsPYmyKn4s1Clp0FoUlff6mDi
-	iG3cZ4tcvVnyC4RtIEz7cbIpSf/zTrnk6Pf02WH1ug==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797005993; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:Th2D9qND14pY6JDdV9mhM5A15Fley1Dg/qFCO42cL3kSZYf
-	rOBlYgghpqJs0VK+PQ+rtukOBID6pBZUqauAsOHgGZH5AQHxYteGILHuvCNpuamr
-	8YGimkATEZcJVN/wpIDH7uNSF9Pb5IVkIgTYTzWoSXtA67W39OSNu4NfLy73avBC
-	Bn5/sqjZQXcJrb9R6Me8C0cXdYH+S00x2DWolvj2rn08oX1YeNp3CRsV6SIkbbG5
-	pP861lJYx4k0bBYbnoj8x3yHTJ4W/v3d2qsgfDULpEhvbXsNIKrrVzJlQqJdFjXq
-	6/mhEFMYM0IqyyA7WC9NbGy0vKfmffV577dLxeA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:DsJW8j1D99ZwJ4QhDylUa1Z3Zlp4syWADO7EnH/j7E8=:e3IAhciR62O+fyGn9OJGh++ou8/WMrLD0EjJHEpIdO8=;
-X-ME-Sender: <xms:qSIca74rJJ_gO_n8fanozLQOVAYk6xdx0nBO-ZVAbMa9Q3rYllYOgg>
-    <xme:qSIca7snajQGXQxWE0yVueuIFJZNuZg-M2UE8TuJKBTmMSJ4yGWA0b60Hsdf8UmMI
-    FVOY870QVmkz_eJFFDLDAVQRpDAePfBSXBVjXFM7V29ReQ2tQ9neRVr>
-X-ME-Proxy-Cause: dmFkZTGB6qmlS/iAUuriVL2j8NXtlaI1AFfUh73G10kq1VAl2u5wGPXJRy/X6RwQ+Cf9eU
-    oDhuobhDfmRkbB3kZ4dfteW1uubuJ8T/U8iQFqM8DL2Qk6EpZwsl4S9aBHW9DfN8QA+3yQ
-    dUHF9vpqBH1VXO5euch9o1da9S94Zrz0q7c9ZCGaCm3LZb/sJ4Kc57mrAARyoCxuMmg2/X
-    LEzpv0FSyiEJdQYA+j06uH5O2LoMmIV6rItJFNhXTPiBUk+iFJ46WnSR/OjWSIHbH3ooJK
-    CZg9mFXIfiXvnWvrfMgGBcL5whgkYh/3USmdhYQzGIMuWuX+b8mgxPg31oweMwZPB9eVVd
-    mElzjcZhq5Mgzyefkdv8M57pX3Nk6FZiADJN32XEZlctGj58eGQgrGjEBk+ewxIt8uvK+v
-    RErmcRTPa2//cVLvSxSv17RrcwPIE3yKf5hACNfEJXKuFwRuTaaLqmP9fj6POqhOV6ZCMO
-    lt70IvU8ZSRprsYCmzwN1oxFVYq95v+cwfcIjuU5J2Y3Bodz0VrHCAvT3RRzB25J0U1FPa
-    JU/3BDHEW7A6zbpn3BNO4/Jh9XieBxgJ9TxAR749zA2wY5KpJZ3bThnZDgXD6/tjh/i3cT
-    A59g6u0ycLA9PTTKl7m3Lh7ugDzd2vh05VyClqJHZki5DeLgkv9QDrGFKSqQ
-X-ME-Proxy: <xmx:qSIcaxzjHCYxdA8RTbbOzMjw4-hWDbXnBn54iZYsbm1lI-yIAjV0KQ>
-    <xmx:qSIcax9J12ILu5f4wRyQ_bSbnlmtMr9VMORjRk5Yi0UuXWN8Zi1_iA>
-    <xmx:qSIca5jQpBPK6jFHG5bGWgUjN5J0f6nQVl-Ov-vx72Vd697k66Rzag>
-    <xmx:qSIca4HAAt_7aM1KjqynhsPtgp-ChyO8JcyprLOevAWnPhQpJPvwVg>
-    <xmx:qSIca16TbTrI9-NpPp2dcdFbs0GSl_eLQoryomSGQUcYu_WSLamAuqEd>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 7A090B6006E; Fri, 11 Dec 2026 11:19:53 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mlrp/R1O
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-498f5fa5103so659067f8f.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:20:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797006004; x=1797610804; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=A2c8fQQkvEp9k4f5lN31Zqn73FN1S04czgB2K1RTAhE=;
+        b=Mlrp/R1OfT22+FjabU5pldVMq1HAxQCXk3lEtp79qgaZ8vO9SViHJEG3cXQ4nNLGDl
+         I4aoueeaswUG9OeUbKtnhP4JCKt6oxzXmqaMBY6G+8zWAymkWuIAS72wYPqY5FCrJcx8
+         2OgYWlYXzvUOCwQ4UQ8gLzSayoD1gMh3PRfnbjMkPJI9LAhKWKbBG+ju8svVvwc0jC3u
+         hDlUBIbqDCmLoxkSCf8ilxFvbnbmX8Fr0njkbVpDg7bFW3f+eIzBqKfhcoTETMucT1mO
+         zD6Td41Otz9iogkEF+0tucpbdQFP86iWY4sPGekD6+wZy6o6Mba4Q97hh876do3HHWLq
+         tqKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797006004; x=1797610804;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=A2c8fQQkvEp9k4f5lN31Zqn73FN1S04czgB2K1RTAhE=;
+        b=YKtKSQmP9/4KY1ktY+iXR11GdBOzJQ1S0ZMNbxcxCnu9JGwKUXy3nGWWfCFdqts0yB
+         DyATlzXed+vlhzmNfmPvt5y9PpJnESdEONP11JwCwqjllnGoTX3Mf469cDNbm/niMn96
+         43s8iCgWzFioAgYAn1HMuF3gkerI0U/47CaOAnb7lUS3u8poQYLr/dX2aI4mvw4Yr373
+         Tb6Yh7JZunh+j0/dSwTygVHkhJqJxDEzLNsjDWlFJvVwywJ4/leoYd0f2G/bZDMNM0xd
+         Ga67Dpx4k9Nw4QYLPOtVHr3IEmmJpB0wi46B4baBQh/N1vbgXF5OpyiVRUqBuluvq+q5
+         UCNA==
+X-Forwarded-Encrypted: i=1; AL+hErFiEYdaKrFw6Vs2EB5jxQ4UNN6GwUrf/2eD6zXmCKZB241Q3JqetAxIvcBUKLe0t5XPm5Q97M8q3QeSrxU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHDP8IvZPOdqDGzaXyZLOIK30jxD1qaEi78layEaa3rQ2wbtQQF
+	yFDy662f9pCnNkaST/YzQIykL9G2M1ekog0vQUSftzcSCPW/T1ihyqZm
+X-Gm-Gg: AZFdTZexl/GirP7yfrHZEi2BbA+0+L5Y85AxeZ+toBgQGNPxr7/FJybnu3OYCWD4UxI
+	qZu072rNTDRfhyRJWBI71VqILM6J7r+IDDvV++3YwnZPABgQevQmet8C0XKe4UVH/EnatBkdDID
+	OzDoyo5CQsLjZ552QHxtqyEIgTXU6L1+baehcuB7XLyutPNetr0+b7/vDo3UDTq7b4ssCvM5ede
+	0KlKzLCn/DuPkIDIm6p4BANFqKHJ4KCwa2QEdV+UgXXTa0wLqYoEs7u0s3CESWPM0N7wwK3GY5n
+	xxdeyXDcJR1ggOd7+KrhFPTKNhYHsYp7JD0nRM9tTJDeMU/jRuqH3yfNQLPluhWrWf+K9cC8x74
+	yS70FyF35cal9JuMAbAoqVGg3D5qbBhpuWfDEWf837DLS+7ShJMRMahTkTiupFZ43TDPOd4yQ1/
+	qd6CFmQ+j6D25qngBAndaBsqgHgi/UFKDptudPgm6CLwoZ+E8Oz3Xe7rOriigsVyVqGmhyfsKXx
+	lVo2ub1nrWOxXI+osa38fNx6AYSejsHxF0r/w5KliTUqHJwzYDXhymQhbazKW2P+iQIeoi4JXxd
+	rVW4sK/636dW7WKqj3lyLCaO7Ow+F6MRiUEG5CiHVQbhXsvHz9UJw6rKaVeW/7x/skg7NgbPOA=
+	=
+X-Received: by 2002:a5d:5955:0:b0:4b8:6c3e:95e9 with SMTP id ffacd0b85a97d-4e33f502058mr4044701f8f.28.1797006004323;
+        Fri, 11 Dec 2026 08:20:04 -0800 (PST)
+Received: from andrewsalko.domain.foss.kharkov.ua ([188.190.249.216])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e33f5f8b90sm6388213f8f.1.2026.12.11.08.20.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 08:20:04 -0800 (PST)
+From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Sebastian Reichel <sre@kernel.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>,
+	Joonhoe Kim <26rote@gmail.com>,
+	Zhendong Liu <yzddmr6@gmail.com>,
+	Jameson Thies <jthies@google.com>,
+	Ivan Ezequiel Rodriguez <ivanrwcm25@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 7/7] power: supply: qcom_battmgr: Allow charger changes to wake up the system
+Date: Fri, 11 Dec 2026 18:16:08 +0200
+Message-ID: <20261211161608.1773-8-tvlad744@gmail.com>
+X-Mailer: git-send-email 2.45.1.windows.1
+In-Reply-To: <20261211161608.1773-1-tvlad744@gmail.com>
+References: <20261211161608.1773-1-tvlad744@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,62 +112,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: Az5FsSUsKCKw
-Date: Fri, 11 Dec 2026 11:19:33 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Jens Axboe" <axboe@kernel.dk>
-Cc: "Tejun Heo" <tj@kernel.org>, linux-block@vger.kernel.org,
- cgroups@vger.kernel.org, nbd@other.debian.org, linux-kernel@vger.kernel.org
-Message-Id: <20261210-maintainers-address-v1-1-61449d9ed66e@bacik.io>
-Subject: [PATCH] MAINTAINERS: update my email address
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-I use josef@bacik.io for upstream work now.  Change the entries for NBD and
-the block I/O controller, and map my old addresses to it.
+Most notifications of the battery manager report battery status, which
+is not worth a wakeup. Changes of the USB and wireless charger, like
+plugging one in, can be.
 
-Signed-off-by: Josef Bacik <josef@bacik.io>
+Make the device wakeup capable, with a filter for the charger
+notifications. Leave wakeup disabled by default, it is up to user space
+through power/wakeup.
+
+Do not do this for the SC8280XP and X1E80100 variants, as their
+firmware sends no notification when a charger changes.
+
+Tested-by: Joonhoe Kim <26rote@gmail.com> # Lenovo Y700 Gen 5 (TB323FU)
+Signed-off-by: Vladyslav Tymoshchuk <tvlad744@gmail.com>
 ---
- .mailmap    | 6 ++++++
- MAINTAINERS | 4 ++--
- 2 files changed, 8 insertions(+), 2 deletions(-)
+ drivers/power/supply/qcom_battmgr.c | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/.mailmap b/.mailmap
-index 21af998382714..29eae1bfe0a4d 100644
---- a/.mailmap
-+++ b/.mailmap
-@@ -497,6 +497,12 @@ Jonas Gorski <jonas.gorski@gmail.com> <jogo@openwrt.org>
- Jonathan Cameron <jic23@kernel.org> <jonathan.cameron@huawei.com>
- Jordan Crouse <jordan@cosmicpenguin.net> <jcrouse@codeaurora.org>
- Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com> <jorge.ramirez-ortiz@linaro.org>
-+Josef Bacik <josef@bacik.io> <jbacik@fb.com>
-+Josef Bacik <josef@bacik.io> <jbacik@fusionio.com>
-+Josef Bacik <josef@bacik.io> <jbacik@redhat.com>
-+Josef Bacik <josef@bacik.io> <josef@redhat.com>
-+Josef Bacik <josef@bacik.io> <josef@toxicpanda.com>
-+Josef Bacik <josef@bacik.io> <jwhiter@redhat.com>
- <josh@joshtriplett.org> <josh@freedesktop.org>
- <josh@joshtriplett.org> <josh@kernel.org>
- <josh@joshtriplett.org> <josht@linux.vnet.ibm.com>
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 9b8568961409c..aef65a6740ef7 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -6822,7 +6822,7 @@ F:	tools/testing/selftests/cgroup/
+diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
+index 69473ea753f6..146cbdd88280 100644
+--- a/drivers/power/supply/qcom_battmgr.c
++++ b/drivers/power/supply/qcom_battmgr.c
+@@ -9,6 +9,7 @@
+ #include <linux/mutex.h>
+ #include <linux/nvmem-consumer.h>
+ #include <linux/of_device.h>
++#include <linux/pm_wakeup.h>
+ #include <linux/power_supply.h>
+ #include <linux/property.h>
+ #include <linux/soc/qcom/pdr.h>
+@@ -1723,6 +1724,20 @@ static void qcom_battmgr_sm8350_callback(struct qcom_battmgr *battmgr,
+ 	complete(&battmgr->ack);
+ }
  
- CONTROL GROUP - BLOCK IO CONTROLLER (BLKIO)
- M:	Tejun Heo <tj@kernel.org>
--M:	Josef Bacik <josef@toxicpanda.com>
-+M:	Josef Bacik <josef@bacik.io>
- M:	Jens Axboe <axboe@kernel.dk>
- L:	cgroups@vger.kernel.org
- L:	linux-block@vger.kernel.org
-@@ -19370,7 +19370,7 @@ S:	Odd Fixes
- F:	drivers/net/ethernet/netronome/
++static bool qcom_battmgr_is_charger_notification(const void *data, size_t len, void *priv)
++{
++	const struct qcom_battmgr_message *msg = data;
++	unsigned int notification;
++
++	if (le32_to_cpu(msg->hdr.opcode) != BATTMGR_NOTIFICATION ||
++	    len != sizeof(msg->hdr) + sizeof(msg->notification))
++		return false;
++
++	notification = le32_to_cpu(msg->notification) & 0xff;
++
++	return notification == NOTIF_USB_PROPERTY || notification == NOTIF_WLS_PROPERTY;
++}
++
+ static void qcom_battmgr_callback(const void *data, size_t len, void *priv)
+ {
+ 	const struct pmic_glink_hdr *hdr = data;
+@@ -1896,6 +1911,13 @@ static int qcom_battmgr_probe(struct auxiliary_device *adev,
+ 	if (ret)
+ 		return ret;
  
- NETWORK BLOCK DEVICE (NBD)
--M:	Josef Bacik <josef@toxicpanda.com>
-+M:	Josef Bacik <josef@bacik.io>
- L:	linux-block@vger.kernel.org
- L:	nbd@other.debian.org
- S:	Maintained
++	if (battmgr->variant != QCOM_BATTMGR_SC8280XP &&
++	    battmgr->variant != QCOM_BATTMGR_X1E80100) {
++		device_set_wakeup_capable(dev, true);
++		pmic_glink_client_set_wakeup_filter(battmgr->client,
++						    qcom_battmgr_is_charger_notification);
++	}
++
+ 	pmic_glink_client_register(battmgr->client);
+ 
+ 	return 0;
+-- 
+2.43.0
+
