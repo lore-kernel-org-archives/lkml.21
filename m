@@ -1,67 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796961623;
-	b=GlVkyfHgK/NUHP1yANkxjrU50txgD0pupq3ti9doXmYGy0NG1krcvl9zgIJlj8DZ8W7k
-	 1ggaWf/vaNGh9nK8LsuoGrWwNnrSI6aj0u6KU9l6aVq/5nBqtrQZ5PxpuTl+FT1zxAExw
-	 QlyCgrx3AxhQgb4mBqXDLeJGUP3J5gdQdNc9C6G8fLZEXi2sV6LaMO2dBOm6UYY5QDQfj
-	 wV8V7R8/1bwylCnjjfnKBUZEzme/n8KILmXKEYAxiXcDKwYgqDl+HDByW8q2nqHT7MtDr
-	 3P84kaUOcJ0iKc1x7GRE88IEQfRdPxrdtqeEod6qtcOp+If23A0Aw/sSP2RY2SRrPCg==
+	t=1796961627;
+	b=F3g3xFZp8OAbwHi9hdCM3HoqlSmjz8ZkEqGj39RJsnf1zeIcD9PLoxo6QSQGvK7qkPJf
+	 W1gKbdQGOV0iPwrMOJThjjw7o6l8IImYOTnSjigk7uSqcxQgJA57gsfhFZASoN0/iElDK
+	 CseLNBnwGRysWRzkz6r+/ek/MJ6DzktgPd30mLlnbfNGvsbJQKma6WWcdLZ5ZdCwKWrX2
+	 cE00N8VGjNbFGDdrugAxRg/1suOWjwlojRjOrtYZA/RkRX11t6IgjMJWERs3Ja+cHmgLR
+	 5F8BCR01oTnuT2c5UYtn5cg3WCYrVgzRp56khkib3DNaWx/Ic2KWVF+PMfy59WATGyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796961623;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=q+KeK3fEJM2fCoWB81kC/69eZ/2LE9Bj/1vpvyILRg0=;
-	b=ZNPTu/4ncK95rdNa/nh0Xlzhgg9m2+gqnXxpeiD6suLqLIzYxqnH4wG2EOxKouIX2hEr
-	 1XRD2oSv74isjdqXuaNfsH71urAkJM6H397b/qUNzC6AGmA20d8U+QpKvbAHsV7mebFtZ
-	 YHLQG41BjbTQeWFl0iHBnxKgB0KfkPZTdWh7BXJXyfYNTFAfyi4uBVJQLzaUAII80IPI3
-	 Mn9SCA1mcrWfDr8aeLCfYPziSEZZpaFO961T7c2xhyIJafLKtuaAUGtxFdJnyiBF9rwNm
-	 jWNIyKgoHO0U8raDYoZDr8Ox0ejIpB0jacrYpWDTYiVjttaEsCH5CTMY/bkvIUuflBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796961627;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=83fUppe3JmhLnRG89nY9zf2DcrcxP1lcFBRyxkbAbPg=;
+	b=DKzcPDbodEpeBregdOi8uEw/RiOZwkLyPXBePS8lt7xmLmcSh6wi0zu9j4XTw9daS5PO
+	 iZ+wVucGMI4Pau6IGm/5jCir2APF0DGn2lzb9Fv/eRxE9cvg5J61UsLLFCHCzms9gYWQu
+	 WCzgDgEGO8DR/gcWeqQcidJA1612olgQbQnfJ4X73OuPNeUWPr7hW9MLJLfzYp90AigE7
+	 f1ewTLVjTbPl76SNb4fu5+4LmV3MLcvVFu2c9m7TqIIXgFu0/SSVZDWbUXxZr+EAFjAi6
+	 VFHepl+DnPaZIWeUipAJcRqogtVAm94ao7aQ8FTzGb5mvsxjFSIh5K+Lj9RwDvu5twA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=my99G3JE;
-	arc=none smtp.remote-ip=91.218.175.152
-Received: from mta0.migadu.com (out-152.mta0.migadu.com [91.218.175.152])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=PWEWx68l;
+	arc=none smtp.remote-ip=209.85.128.174
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 281AF606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:00:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 281AF606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E5A7606A339
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:00:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E5A7606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=my99G3JE
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=vpHeYaAOS/xa2HgVnEZ4+zd+Nx4RmbzVm09kAUaIlNQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796961620; v=1; x=1797566420;
- b=my99G3JEM0LMa2qd11qHsf/T8u4UKyEPOSuCoDl7x7yRLTIsj9yU+JvVd4QDrIZEergfoc26
- RIhEvzmIwhGjnKbgsi2kEx1Qv6D8b7N78xLVmJYojYPY4CaCnctYi22/DdNy4Mt1pigcbfcoiVF
- zKoOgRcs7WwowUUJpC9ewdJc=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 55e603c4698a34cd;
-	Fri, 11 Dec 2026 04:00:18 +0000
-X-Mizu-Trace-ID: 55e603c4698a34cd
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 11 Dec 2026 04:00:12 +0000
-From: Akhilesh Patil <akhilesh.patil@linux.dev>
-To: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
-	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
-	joshua.crofts1@gmail.com, maxwell@maxwelld.cc,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
-	akhilesh@ee.iitb.ac.in
-Subject: Re: [PATCH v2 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
- sensor
-Message-ID: <20261211040012.GB486261@u5ce4748bae3b54.ant.amazon.com>
-References: <cover.1796211342.git.akhilesh.patil@linux.dev>
- <8aad2c61de154bd9ffc82aa94747da6fa8333687.1796211342.git.akhilesh.patil@linux.dev>
- <axEt2HAgqaBG5SC-@monoceros>
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=PWEWx68l
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b4f4095a7aso2504557b3.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:00:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796961626; x=1797566426; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=83fUppe3JmhLnRG89nY9zf2DcrcxP1lcFBRyxkbAbPg=;
+        b=PWEWx68lTIJHzry08gJq2kOqb223axBlckJUwkJSHQDkPZVFf9EMYxPYTHYihF2hEN
+         WiAkF+IZg8FQkbmHXUrnl97vsLYZzFZDS2/hYLjzsJ08hN3xyXRvehR57cXXvHVTTXYX
+         PCb1U1IWPnmWo3y6IxVXh2Qrf/TbMZvTS/zrI=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796961626; x=1797566426;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=83fUppe3JmhLnRG89nY9zf2DcrcxP1lcFBRyxkbAbPg=;
+        b=HrrcIfwwvToZPWH8VxeWVZaSRoKsOV64BKQohA7m9SezEfdBWhmN/TO8hOq9SU6B9u
+         ZsTDJTpxlo4v5GV1Uh7SsDqVbjAt8XOJcGX2002BmelZ3MWEgXCTrpap9ZRx2akcO+tp
+         xXWfBaNckoi8rH6E+FpP2bzvCf3RyQ5Ykj8RZVTc8fO/Z3gllvVJT2qFB55657yMTTAB
+         4DtLblEjB2S+pgbgDQq0NCPj+kwX9E950w305+uDUPMcXal8tun8ITQVFcLFQI0KDNFg
+         rnOnw3FStMwUCU7NEYskUVHgn54IN5BbPM4pDkc21nA5IJghBYeVctoe2Uj/wnU2trdj
+         PpFA==
+X-Forwarded-Encrypted: i=1; AL+hErGv73cgmOisE9Lc6ynM2l+DOTQbmG7YZq4yiCyEa/EKRJHC877U/y4h0TJYH/ia8bUDObMaV6djNUL5Qik=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/d6qmThmwYT+bDL74NDNE6MxTdv4GqsiBrqMd6j5uiuwrB90r2
+	bBpTxxNPz9+i0KfxPpd+Ghp4f1hphK1lIclvTdjYD/GjIV5i7Uc78clVWbSTiOnYLcM=
+X-Gm-Gg: AZFdTZdeI/BOfTGrhEZ60Y501s7pq0XfoqybitVGG02QclcFHErza+h/shccIIJIj3K
+	7EJxPrcS8v79DWi6lSXODISA55fMWpZk1giiITkELQcMmzBJ1II6pJZeBcsI31vU8sKCiGd1BM2
+	3ckBW6G9u6uLRxBXPmgEMmsTumPgCo+hnTXBdanH6hNsTGnjlK3yyOQiur8Q3a9j9kE0tJSqlW3
+	6TSBptRk8WBodZlJ22I3zQIjrl6Hm+TZYmDXLpyq1WArxQ4d0xs5UaU09Yvl0lr6lWFDd4A6cCP
+	fy48mKCOrersqvTGIK8xIUUE/65S7wK7lVb0pZDoiJlv4JKJ/glJJRR7cuOlk15vXfAS1YB2UGt
+	2lVRaUls7x8kRAPG/z2hNZAWog6xdpb+/H/SzM6KfNVyzFRRIDQOFLtsRBRPFSmGLiyYVXl+FXI
+	DH3CKl90EwnBECKef/UNbyk6gVZMAbpMUeqxJuBA20WGY/UfwGIFN4czjZeSz2jufxDYx7H2/Zs
+	YaHcWw6o3TBj8zopHL1is4aBcIBlbJCsNpdJJnfK6/TY+0nydnTC1iVG+F6f9pMqccK3jB1SmaX
+	c6Vfu/SRlFkModGbIGCC3YQa0ALs8oYlo6fwHmGqK2E5ZRUWfcAo5yOtz2FofifknJzd3etXFdE
+	lV56UFFpz1nlJOBRAoqs/jIUFbKjdabsRTDZN6POD3+JloFVCdLRuoyCKWBFSEuD1iiRHY7nKbF
+	MlFktDFYiGiWd/4EoGQgfk0WIVacgYUSd4HVXYBW8ET0GAU/H3kYQWUTHIlEKrzVKnUB5yKavbl
+	n3EWj1hS4SFQ7Pkklo=
+X-Received: by 2002:a05:690c:e650:20b0:8b3:47fd:a020 with SMTP id 00721157ae682-8b75ead2f8emr6705007b3.35.1796961625796;
+        Thu, 10 Dec 2026 20:00:25 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75eb8af31sm5408497b3.19.2026.12.10.20.00.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 20:00:24 -0800 (PST)
+Date: Thu, 10 Dec 2026 23:00:21 -0500
+From: Chris Down <chris@chrisdown.name>
+To: Baoquan He <baoquan.he@linux.dev>
+Cc: Mike Rapoport <rppt@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Pratyush Yadav <pratyush@kernel.org>, Dave Young <ruirui.yang@linux.dev>,
+ kexec@lists.infradead.org, linux-kernel@vger.kernel.org, vschneid@redhat.com,
+ sourabhjain@linux.ibm.com, srikar@linux.ibm.com, kernel-team@meta.com
+Subject: Re: [PATCH] kexec: avoid losing kdump when panicking during a kexec
+ reboot
+In-Reply-To: <axpkSs_EJASEZmI6@fedora>
+References: <82aad498df79af288947b49d4f4d4a99ae1dd3a7.1796800197.git.chris@chrisdown.name>
+ <axpkSs_EJASEZmI6@fedora>
+Message-ID: <axt1VfnyAg5a-4x-@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,153 +103,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <axEt2HAgqaBG5SC-@monoceros>
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Thu, Dec 03, 2026 at 09:56:44AM +0100, Uwe Kleine-König wrote:
-> Hello,
-> 
-> On Wed, Dec 02, 2026 at 12:25:22PM +0000, Akhilesh Patil wrote:
-> > Add driver for Aosong ASAIR ACD10 carbon dioxide sensor.
-> > Use serdev interface to communicate with sensor over UART.
-> > Implement read co2, get software revision, get instrument number
-> > commands.
-> > 
-> > Tested on TI am62x sk board on UART5 with 1200 baud rate.
-> > 
-> > Signed-off-by: Akhilesh Patil <akhilesh.patil@linux.dev>
-> > ---
-> >  MAINTAINERS                   |   7 +
-> >  drivers/iio/chemical/Kconfig  |  10 +
-> >  drivers/iio/chemical/Makefile |   3 +
-> >  drivers/iio/chemical/acd10.c  | 389 ++++++++++++++++++++++++++++++++++
-> >  4 files changed, 409 insertions(+)
-> >  create mode 100644 drivers/iio/chemical/acd10.c
-> > 
-> > diff --git a/MAINTAINERS b/MAINTAINERS
-> > index e8f06145fb54..a5d70cd11dda 100644
-> > --- a/MAINTAINERS
-> > +++ b/MAINTAINERS
-> > @@ -3743,6 +3743,13 @@ S:	Supported
-> >  W:	http://www.akm.com/
-> >  F:	drivers/iio/magnetometer/ak8974.c
-> >  
-> > +AOSONG ACD10 CARBON DIOXIDE SENSOR DRIVER
-> > +M:	Akhilesh Patil <akhilesh.patil@linux.dev>
-> > +L:	linux-iio@vger.kernel.org
-> > +S:	Maintained
-> > +F:	Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
-> > +F:	drivers/iio/chemical/acd10.c
-> > +
-> >  AOSONG AGS02MA TVOC SENSOR DRIVER
-> >  M:	Anshul Dalal <anshulusr@gmail.com>
-> >  L:	linux-iio@vger.kernel.org
-> > diff --git a/drivers/iio/chemical/Kconfig b/drivers/iio/chemical/Kconfig
-> > index b22afa1f6d59..2bbf49135997 100644
-> > --- a/drivers/iio/chemical/Kconfig
-> > +++ b/drivers/iio/chemical/Kconfig
-> > @@ -5,6 +5,16 @@
-> >  
-> >  menu "Chemical Sensors"
-> >  
-> > +config ACD10
-> > +	tristate "Aosong ACD10 CO2 gas sensor"
-> > +	depends on SERIAL_DEV_BUS
-> > +	help
-> > +	  Say Y here to build Aosong ASAIR ACD10 CO2 (carbon dioxide)
-> > +	  sensor driver.
-> > +
-> > +	  To compile this ACD10 driver as a loadable kernel module,
-> > +	  choose M here: the module will be called acd10
-> > +
-> >  config AOSONG_AGS02MA
-> >  	tristate "Aosong AGS02MA TVOC sensor driver"
-> >  	depends on I2C
-> > diff --git a/drivers/iio/chemical/Makefile b/drivers/iio/chemical/Makefile
-> > index 2287a00a6b75..2187f596728c 100644
-> > --- a/drivers/iio/chemical/Makefile
-> > +++ b/drivers/iio/chemical/Makefile
-> > @@ -3,7 +3,10 @@
-> >  # Makefile for IIO chemical sensors
-> >  #
-> >  
-> > +CONTEXT_ANALYSIS_acd10.o := y
-> > +
-> >  # When adding new entries keep the list in alphabetical order
-> > +obj-$(CONFIG_ACD10)	+= acd10.o
-> >  obj-$(CONFIG_AOSONG_AGS02MA)	+= ags02ma.o
-> >  obj-$(CONFIG_ATLAS_PH_SENSOR)	+= atlas-sensor.o
-> >  obj-$(CONFIG_ATLAS_EZO_SENSOR)	+= atlas-ezo-sensor.o
-> > diff --git a/drivers/iio/chemical/acd10.c b/drivers/iio/chemical/acd10.c
-> > new file mode 100644
-> > index 000000000000..a77dde636ea7
-> > --- /dev/null
-> > +++ b/drivers/iio/chemical/acd10.c
-> > @@ -0,0 +1,389 @@
-> > +// SPDX-License-Identifier: GPL-2.0
-> > +/*
-> > + * ACD10 CO2 gas sensor driver
-> > + *
-> > + * Copyright (c) 2026 Akhilesh Patil <akhilesh.patil@linux.dev>
-> > + *
-> > + * Datasheet:
-> > + * https://www.es.co.th/Schemetic/PDF/ACD10.PDF
-> > + *
-> > + * TODO additional features:
-> > + *	1) single-point calibration feature.
-> > + *	2) Sensor preheat wait feature.
-> > + */
-> > +
-> > +#include <linux/array_size.h>
-> > +#include <linux/bits.h>
-> > +#include <linux/cleanup.h>
-> > +#include <linux/completion.h>
-> > +#include <linux/dev_printk.h>
-> > +#include <linux/errno.h>
-> > +#include <linux/iio/iio.h>
-> > +#include <linux/iio/sysfs.h>
-> > +#include <linux/iio/types.h>
-> > +#include <linux/jiffies.h>
-> > +#include <linux/mod_devicetable.h>
-> 
-> In his review of v1
-> (https://lore.kernel.org/linux-iio/20261122192823.6a3430e6@jic23-hlaptop/)
-> Jonathan wrote about <linux/mod_devicetable.h>:
-> 
-> 	Not needed any more unless something is wrong in the serdev
-> 	header. These are now assumed to always come from the bus header.
-> 
-> With "These" refering to *_device_id 
-> I confirm that <linux/serdev.h> indeed provides of_device_id (which is
-> the only one used in your driver). As I'm working on removing that
-> header, please drop it.
+Hi Baoquan,
 
-Understood. Thanks for clarification. Removed it.
-Compiles clean on latest master.
+Baoquan He writes:
+>I understand this can be reproduced with some steps. BUT I don't think
+>dumping vmcore during kexec reboot is an expected functionality, I never
+>heard people use it, never heard people complain about it. I am happy
+>with one lock to only allow one to do the loading, jumping at one time.
+>I am not fan of being for a rarely used case while introducing a new lock
+>to make it perfect. If this blocks your work, or you did see a crash during
+>kexec reboot and try to debug it with vmcore dumping, please let us know.
 
-With this -> 
-https://lore.kernel.org/all/199ba71b4ac73f4b4d9f5d2be635c96eec73c70e.1782808461.git.u.kleine-koenig@baylibre.com/
+I should be more explicit that yes, we've seen this in practice, and it is
+relatively problematic for future debugging :-)
 
-device.h and effectively serdev.h gets *_device_id
+Just as one example, since 8bd2fa086a04 ("virtio: break and reset virtio
+devices on device_shutdown()") in v6.15, virtio_balloon's free page
+reporting can run after device_shutdown() has broken its virtqueues, and
+can then hit the WARN_ON_ONCE() in virtballoon_free_page_report().
 
-> 
-> > +static const struct of_device_id acd10_of_match_table[] = {
-> > +	{ .compatible = "aosong,acd10", },
-> > +	{ }
-> > +};
-> > +MODULE_DEVICE_TABLE(of, acd10_of_match_table);
-> 
-> Please also drop the , just before the closing }.
+Now, that was fixed in v7.3 [0]. But you can see the general class of issue
+that we lose kdump support for. This is not the only kind where we have
+trouble on shutdown, driver shutdown ops are also a common cause of issues,
+given we run so many types of hardware in the fleet, and this loses us a
+lot of debugging visibility for that.
 
-ACK.
+Re: the lock, I think this can be done without a second one. kernel_kexec()
+doesn't touch the crash image, so it can hold kexec_lock in a state that a
+panic is allowed to take it from, up until machine_shutdown(). Loading,
+unloading and hotplug could then be left as they are today.
 
-Regards,
-Akhilesh
+Would that be more acceptable to you?
 
-> 
-> Best regards
-> Uwe
+Thanks again for your thoughts!
 
+Chris
 
+[0]: https://lore.kernel.org/r/20260624140846.2616797-1-den@openvz.org
