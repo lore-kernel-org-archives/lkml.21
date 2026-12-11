@@ -1,77 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796957319;
-	b=nqYGgD6yDEgnzJfnDRE1IQ/Qe97RBaIM6m2zM9kH7q7CA6voaqncVTUpHdgUjQTQc4ga
-	 j421RYN1fT/o5+usTUPsA19EZM5Oqcqn5wNOzeDRgDKuccl+O7EGfmcGLo90qsDMZLa2V
-	 +N/iCrSI2O0Ks7bKXVBVIvOiuVOp1HZnpBt+Ae8NryZuA03GX2GTuso25SU5zehjigTuo
-	 EDYBpJsm1DsDgJ93blQ5sEH/VwulfSsURskZV2qklJ19sk5npJLr7vfTiETCa/Cuw7YVM
-	 KL2m5K8nbtaJnjiHfUld5scd/sGePOm6jOIt9shVay2qRQSbytnfs0C34Ko+xLyLOng==
+	t=1796957329;
+	b=RtuUaY+40cjy1lAdqDhqKqwxoZUMcz9gD2E6BjN3qyBRYkQt73fvcZX6K3i6Bta+B2m0
+	 guTq2UFx14bGDkNqAxGqwkgeiqUeQm2M0oV0+mbMdBb+hPDQbIoOUz9C57dvm6Ba3S3iF
+	 oWbK+ccPafH1jVLeERWaAoaIZ5DHGHdqU9tQ5butLUlfsCuztviWjubNnWL9LqYUZKbUD
+	 wT6Psl1dess9/nF7UUS59VKnzKOtrNoow1toeoGNefymPR37uI/V55JV8fNwTTidDqxSu
+	 Nc6nHZCtJNIBvwwQ9tN5awW2CqqM67dRB6GZTXL0smD7jX76zI7HYoVB5maIkDy53zQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796957319;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796957329;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=1anXenp+oM2bPAnPlL2h4rWM1jgfmVYJwzuJvmsMqog=;
-	b=GVGYDMI8UWe/OlAw4ixbP9IwOn8gtViHUqsgI2u4m0Qw9itnnjEDi5O7m8HRuJ5PvFoi
-	 uW2rjn5KsbC208nmVVT8DD2Q6oufZaa9yaWt74gEedrxEpvuvbTbtgeFhpyI6LZGeQxP+
-	 jd+4UzC97WJ8Sij1zvSJ5SC2O73BORXkKd7uZ/0/3UfQTsiQhAuBpj66lueL499SfQ1KW
-	 KeRnMsGZ9KtLzrEBqRAWe1d5rUvM+QVPrnTNs8auYgPZILWuyWblhB3kl+dYtnYYrgvd4
-	 +cR4QVCKl508cxuQpTkwtTU42OeFr5schtTK2Bf5jzSt4LKZlLcWuK+suYCIXJYMiaw==
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=oxiz9iLUruaH5BcOrh6ATUbk2cS7GIrLDQLQAI0m/BA=;
+	b=4tOFqBNbOqyhUbozOwnQkE/APZgtcYuUbVls8Ym7Du8c276D3N9zWLS8855gS+9lGlK4
+	 jhVwqWFE4DAkkMTjKpo30v7nhAmj+K/2oK7dJlEB4NgBsOpcDT3vyCrTO1fC5TyR+9ix3
+	 y+qSmqx60hNniX2pbakmOf6ZHT8+BgGiDsIe+RGmHaNB+wFjC+jg18/MeG/NBvey4aA4y
+	 iNI0/vnH8G8fD9w2UAD2HfbV+CEJ9/wMLtZr+8fXwpk0k5dbFtsHXzDM4CnLqZ7yOHnBJ
+	 TWRh0NOk7syf5Cm33YmBfmS9V0BiC96s9rxnx7s4Wx1Twz/GJVJvK4Y6KSnxxfejgvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=microchip.com;
 	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Y8IYPIUv;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=ZzANYe9h;
 	arc=none smtp.remote-ip=68.232.154.123
 Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E02F5606A31D;
-	Fri, 11 Dec 2026 02:48:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E02F5606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8BBC606A31D;
+	Fri, 11 Dec 2026 02:48:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8BBC606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Y8IYPIUv
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=ZzANYe9h
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796957318; x=1828493318;
+  t=1796957328; x=1828493328;
   h=from:to:cc:subject:date:message-id:mime-version:
    content-transfer-encoding;
-  bh=yIOpyK9oGriXbRoAfXiidv8mICQcACJEqs39/9Xm9+A=;
-  b=Y8IYPIUv0HGsa70Rx7wHZmIaPfFuOrW03YmYREwjUvKxxoQZVXWh9/aD
-   bf7pBgMSXiWiNlCPHoRx/kxPyYF9xcAtzbCrNLrNwbju228mocTn2vpOa
-   1C4QGdljkF9zGIgwrpyL6rvmhoh1nHWD0mb10j/rBaoEgjQYx+zwcvrqK
-   NQ2KYWHoCYHVe+FHrWlTxk+OX+oJyUE1XfY+8g4UiCP5T83Y8PT4EJmFS
-   GrulIqbWGFM6nhP+l/pV8CW+oe04EEVhiDsblkTghQRco4jz621QsdlDJ
-   AK+VhDseKj6d/Qjr5pAqs7E5H8yJX1yojMqUkPyW354CVIczgfyahr9H8
-   A==;
-X-CSE-ConnectionGUID: +iLusCL9QhSO/X7X+TSZAw==
-X-CSE-MsgGUID: tguUAoPRQyik+N4baQJyzg==
+  bh=6l4xY8T3op3PFkyQ/hfZzwrKI3l5SGGF67Oy1S/Lb8M=;
+  b=ZzANYe9hMnd2+VOI8cHYTGxEdWmwGC7kHvQsM8TMbx4IqsSufgejYcER
+   +q5vuKckFqDzuBhKKfWzrPadXv5Fb7vznrHA1rhvuQYmL0Mt5hurIBPIn
+   X9dnD/cL37luz/K0yHAqnYrf6Z0yS2UEWvW0X4p42fC6JPwCv2tmsNafc
+   wAYoGKVgPQU9fbrX5ctf+vETGHycrFdf7nuhKR4QvJ22wyYmtO0vhqkS2
+   LABZb0w9XZuX84yCfUe9057ioTY7pBuWMU0D47q0Z5R3CUg8H+UsiUWYF
+   xQXzGvTfTQuKhecmFNyr8VPH9kZWrZ+rNcJdE9RbzmoVN6qJQqA/9aY3Q
+   g==;
+X-CSE-ConnectionGUID: zSJ0x07MS7mGE3eRQrlq9A==
+X-CSE-MsgGUID: yzRRGPdwQ/Ck1P5hrD7Z5w==
 X-IronPort-AV: E=Sophos;i="6.29,91,1794898800"; 
-   d="scan'208";a="234779378"
+   d="scan'208";a="234779388"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 19:48:38 -0700
-Received: from chn-vm-ex03.mchp-main.com (10.10.87.152) by
- chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
+  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 10 Dec 2026 19:48:48 -0700
+Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Thu, 10 Dec 2026 19:48:37 -0700
-Received: from pop-os.microchip.com (10.10.85.11) by chn-vm-ex03.mchp-main.com
- (10.10.85.151) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
- Transport; Thu, 10 Dec 2026 19:48:37 -0700
+ 15.1.2507.58; Thu, 10 Dec 2026 19:48:47 -0700
+Received: from pop-os.microchip.com (10.10.85.11) by chn-vm-ex01.mchp-main.com
+ (10.10.85.143) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
+ Transport; Thu, 10 Dec 2026 19:48:47 -0700
 From: <Tristram.Ha@microchip.com>
 To: Woojung Huh <woojung.huh@microchip.com>, Andrew Lunn <andrew@lunn.ch>,
 	Vladimir Oltean <olteanv@gmail.com>
-CC: Arun Ramadoss <arun.ramadoss@microchip.com>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	<UNGLinuxDriver@microchip.com>, <netdev@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, Tristram Ha <tristram.ha@microchip.com>
-Subject: [PATCH net] net: dsa: microchip: Fix kernel panic when driver is removed
-Date: Thu, 10 Dec 2026 18:50:02 -0800
-Message-ID: <20261211025002.12718-1-Tristram.Ha@microchip.com>
+CC: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, <UNGLinuxDriver@microchip.com>,
+	<netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Tristram Ha
+	<tristram.ha@microchip.com>
+Subject: [PATCH net] net: dsa: microchip: Fix PHY interrupt issue during suspend
+Date: Thu, 10 Dec 2026 18:50:12 -0800
+Message-ID: <20261211025012.12739-1-Tristram.Ha@microchip.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -82,77 +82,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
 From: Tristram Ha <tristram.ha@microchip.com>
 
-When MDIO devices are declared in the device tree the switch driver will
-create its own MDIO bus.  The core DSA driver then does not create that
-bus.  When the DSA driver is unregistered the core DSA driver will free
-this resource and when the driver is removed it will trigger a kernel
-panic about freeing the resource again.  This problem can be fixed inside
-the core DSA driver if other switch drivers behave that way.
+When interrupt is used and MDIO devices are declared in the device tree
+the switch driver will enable PHY interrupt for link up/down indication.
+During system suspend the PHY will be turned off and may trigger a link
+down interrupt if it is connected.  However the core PHY driver will
+skip interrupt processing during that state.  This causes the interrupt
+to be unacknowledged and hang the system.  The switch driver needs to
+acknowledge that interrupt when the port interrupt is turned off.
 
-This code was implemented first in lan937x_main.c and later moved to
-ksz_common.c to be shared by all KSZ switches.
-
-Fixes: a50b35366c64 ("net: dsa: microchip: lan937x: register mdio-bus")
+Fixes: 3fc87cb94f5f ("net: dsa: microchip: Add suspend/resume support to KSZ DSA driver")
 Signed-off-by: Tristram Ha <tristram.ha@microchip.com>
 ---
- drivers/net/dsa/microchip/ksz_common.c | 12 ++++++++++++
- drivers/net/dsa/microchip/ksz_common.h |  1 +
- 2 files changed, 13 insertions(+)
+ drivers/net/dsa/microchip/ksz_common.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/dsa/microchip/ksz_common.c b/drivers/net/dsa/microchip/ksz_common.c
-index 78af51c182b9..04bc934f8966 100644
+index 78af51c182b9..25b830299b9d 100644
 --- a/drivers/net/dsa/microchip/ksz_common.c
 +++ b/drivers/net/dsa/microchip/ksz_common.c
-@@ -2468,6 +2468,8 @@ int ksz_mdio_register(struct ksz_device *dev)
- 	ds->phys_mii_mask = bus->phy_mask;
- 	bus->parent = ds->dev;
+@@ -2516,8 +2516,22 @@ void ksz_irq_bus_sync_unlock(struct irq_data *d)
+ {
+ 	struct ksz_irq *kirq  = irq_data_get_irq_chip_data(d);
+ 	struct ksz_device *dev = kirq->dev;
+-	int ret;
++	int port, ret;
++
++	port = (kirq->reg_mask & 0xf000) >> 12;
++	if (port > 0 && (kirq->reg_mask & 0xff) == REG_PORT_INT_MASK &&
++	    !(kirq->masked & BIT(PORT_SRC_PHY_INT))) {
++		u8 data;
  
-+	/* Indicate the bus is allocated by this driver. */
-+	dev->user_mii_bus = bus;
- 	ds->user_mii_bus = bus;
- 
- 	if (dev->irq > 0) {
-@@ -2485,6 +2487,9 @@ int ksz_mdio_register(struct ksz_device *dev)
- 	}
- 
- put_mdio_node:
-+	/* Remove the pointer if there is error. */
-+	if (ret)
-+		ds->user_mii_bus = NULL;
- 	of_node_put(mdio_np);
- 	of_node_put(parent_bus_node);
- 
-@@ -4168,6 +4173,13 @@ void ksz_switch_remove(struct ksz_device *dev)
- 		cancel_delayed_work_sync(&dev->mib_read);
- 	}
- 
-+	/* If the bus is allocated by this driver because MDIO devices are
-+	 * defined in the device tree then remove the bus pointer as the DSA
-+	 * DSA core driver will free it if existed.  This will trigger a
-+	 * kernel panic as the bus is later freed during driver removal.
-+	 */
-+	if (dev->user_mii_bus)
-+		dev->ds->user_mii_bus = NULL;
- 	dsa_unregister_switch(dev->ds);
- }
- EXPORT_SYMBOL(ksz_switch_remove);
-diff --git a/drivers/net/dsa/microchip/ksz_common.h b/drivers/net/dsa/microchip/ksz_common.h
-index 8819670cbb05..7508a4386ede 100644
---- a/drivers/net/dsa/microchip/ksz_common.h
-+++ b/drivers/net/dsa/microchip/ksz_common.h
-@@ -266,6 +266,7 @@ struct ksz_device {
- 	 * the switch’s internal PHYs, bypassing the main SPI interface.
- 	 */
- 	struct mii_bus *parent_mdio_bus;
-+	struct mii_bus *user_mii_bus;
- 
- 	/* KSZ87xx low-loss tuning state */
- 	u8 lpf_bw;		/* KSZ87XX_PHY_LPF_* */
++		/* Need to read PHY interrupt status to acknowledge the
++		 * PHY interrupt during suspend as the core PHY driver skips
++		 * the interrupt handling.
++		 */
++		ret = ksz_read8(dev, kirq->reg_status, &data);
++		if (!ret && (data & BIT(PORT_SRC_PHY_INT)))
++			ret = dev->ds->ops->phy_read(dev->ds, port - 1,
++						     MII_TPISTATUS);
++	}
+ 	ret = ksz_write8(dev, kirq->reg_mask, kirq->masked);
+ 	if (ret)
+ 		dev_err(dev->dev, "failed to change IRQ mask\n");
 -- 
 2.34.1
 
