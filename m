@@ -1,57 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797012815;
-	b=IE1hv6eZghk3DWPToaNSI8H7+aVT3y7xoIzU8QNPvDElZPv3VCpWK+yAVZJRdrnDpn5n
-	 6SWZNz/9QWDWKW+de5Lk29A3nlfcPKCmSBXEvAceknqp36mb5MRPSCVpr6KFFkeOvr63l
-	 BVvJrSjFz4XXEEMX3WvI4okJRbZ2C8kdopBQEWdoGxSf1WUwbxLE84FDQeRxIpVcJVCB3
-	 2gzFtv4IX5UU3myrO83oOcoExyXrm1+dSAywFQgrbFmBDSNfxIoGAdVyNqIB7dKuj76Ik
-	 KWKfi4PP9tY9URZwsdrtHCguOlXplrQZ6rLqGY5ClMwrytgQYRJq0WA3t/XrstOll1A==
+	t=1797012842;
+	b=dmhz3xzP04HltehJr9VB7bn3I1AtPjFx3aZ0j5xR1WynCnqqyQu8H+rWprxrnS/z7zTx
+	 9TViqp9kGCbySnL2iHnpfdyKjIQVhMa9S/HESsdtpza6Vs6mPFx65BB5NdODuQ2J7M0WJ
+	 jTUjA1DDBJqBsf3RWVTBNsZpl2ZzHCBZpbNGD9SLXIK1qxj7/OuMJKcETjZx4LfyU1exy
+	 M53zWr4NNOtilIxp6fIq7PXvXV0+b1bujKjjkP6IncdGecxjICTmqPAuOE5uA7jt3wCLi
+	 BGukqa74KBCL1GIam4nsOOirtpX0HXQen0O/irCdX0Etf1Btmp5ynogVf+jUdX6shwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797012815;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=X24kt6TJQ3JhwlDNrJq2ipmLkXdPONde55w95tfoQEo=;
-	b=XC2QW8oxfd2zy0h05JLHbiFq+PIFAduXX1vCwQOy4CjIgHBz/rwxoPj9uc11KpLOk9Qz
-	 PZrYE+tRsc4LqOxrMF9Mj3MIJDx3JMKpOeYo+W9LyYiNSHaclevefT7YPwOCRjjVrjrwC
-	 NZdlh15zjvX//GNXQY4n1xMhinsZi+GAs+gn5MbEA/xgq/5UROdHzYjs7jnj8oP1OdKhw
-	 IPlkV0v/yu9NKfvVnlOYDIBfAtlHdglPqLLfjV8YeiBLV23C+nVnQ5KsL0sjWMWMY/AEj
-	 ATz+skLjdZk+G1Vmwn8kpMXMxJxVjaluBSqZTW+Yn0/SlfjKrhdJ8x3zd3dGmqLehDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797012842;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=h455VmrYPHDGQovywH2Gnw1WKe60gr0/c+G4AEzcuaY=;
+	b=N/gWZxjChhrLsUCot4VeGMZcURVHejKROFO18OkCP9URBN7zClgnhGibRnFrKbylcIcx
+	 cqEN2Jk49wC7lqWo0UnrgPn596pRIV1ppuFON1+AU30do5BIM1xJp/Yqsae0djV4ycWdv
+	 6bNOxQ0qgo4wh0W+n6zkBu1pOiv6NARaHMHF8Doi21jsaAs5ONd8i2h29HMeeRfIL5J5Z
+	 y+u7niXUAdcYtAiRLcX9U3lxcdXWkhtz6FQo787qP461oYvO+BWbhKDNetHkXed6XxwTk
+	 I9poNHSEFhtoETl0KFk5kklyktd04EipDZ9ilgoCJ8HwlKzsoPCDxPXqfiZsLrAgVEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igaBuu0C;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ux/XHTWz";
+	arc=none smtp.remote-ip=209.85.210.54
+Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D389606A31A;
-	Fri, 11 Dec 2026 18:13:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11CE8606A327
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:14:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11CE8606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igaBuu0C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 780A31F01562;
-	Fri, 11 Dec 2026 18:13:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797012814;
-	bh=X24kt6TJQ3JhwlDNrJq2ipmLkXdPONde55w95tfoQEo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=igaBuu0CNkMtmWGTsMlV45WVcewHV9spI9TVfBF/GD2KoV9DBm8noj3+x7NfTE60z
-	 ZVhzybvdbsct0JAtYQW9tM0/1lrSQjLTxQeVM6ywfMz0ogSeZhwrT0sC9nLrLDii+N
-	 IwGOgAssY8ZVP169M/kbkak5nBFfcl4aYj2h/5nLvBfDDcFOzdozPiVfhk0aQfXce9
-	 nSKpZNBpIV1NssBpje4zJFmOAK9BIXvz9wmULqrtySHj+Nb0gVPD9M0W8jN4c9HCsb
-	 UdpqtEtMKErWUEAKqgFW111OlXTqdRvRLThSHT1UyIgUyV+72Nhv7jpWz/aarfLtd3
-	 4hGLdkox3Hu5A==
-Message-ID: <sashiko-outbox-264251@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 49/58] selftests/sched: Test parameter changes in
- deadline_bw_test
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
-Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <5190288ea0263eb20345fb2553721f7ea1a3ca7b.1797008330.git.mathieu.desnoyers@efficios.com>
-References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
- <5190288ea0263eb20345fb2553721f7ea1a3ca7b.1797008330.git.mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ux/XHTWz
+Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-8633b750a19so713255a34.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:14:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797012840; x=1797617640; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=h455VmrYPHDGQovywH2Gnw1WKe60gr0/c+G4AEzcuaY=;
+        b=ux/XHTWzYGUBvwW77GZ8tAauBAos8qSPiItL4tws/a22HQ13w2wrYJlPXx53cWhFBZ
+         CIXkCBZcMuNgkg6kWT+CqnG3+aycxW1jjsoqutARg2XBM0SLW/zyewiF1RfZlh9uC3oO
+         zNk49SusG4dZMyp/Fl9Nj8SbQ1qiUW1S3nNUNuEdjZ5c2JnEPOqYufxJ1aBLge0XOtUy
+         Et6CX3zrC8dWqof973CzA7qHQ0Ocz8WLCh4/LevsMmV/LuASnM9aK420F16OhnyGofj6
+         PB0du+l81i81PCJ7x+svh/GxcoKmBzQAQMODcFrgjH2ex4bUDRsHg5DyFKloGALNZ1Ku
+         IaVg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797012840; x=1797617640;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=h455VmrYPHDGQovywH2Gnw1WKe60gr0/c+G4AEzcuaY=;
+        b=yoaxNyKR17OE06fcijnKDgMAduPlg5wRv3dKTseqYnnnF0gnFmCt8p32Th1NXzdrXp
+         yUYu3MNRuo0/pPVBvu0CwuKQq2JW5M1BclmB+4Fzs04w1pMU2/jhi33/Z0JpYBn4KGkv
+         logFVgGrqi9+WkjpF/LPgbCPigZ+CH9LBqj+08ch/Cc/PIofUuysWH4f2i7hrXNaBFB8
+         9VRCsqcibWmBfOkFOqPOnEk8/rXrCOMnd3BIyZslRrvgU8sYS/GoAJUDnr9BiPUGpKb1
+         fY8Y171tZhRDQYm8rF+I4s0/axQGAxYRCE0Rh87GVN2Vz8fvqEF/VfqcmcPB1PovK/KF
+         FIQg==
+X-Gm-Message-State: APuU4Z/KvpzLgMGbNvxVjSk+8rSsFKVs267pM1SrfwbZ69gHwKhEGmLZ
+	OLxw953wi9WQW/HCxM77WwwskZKPRqsAPafOAEmIy5t1i9ma8v99S0xs
+X-Gm-Gg: AZFdTZdlFd0X19zF6IE1xLaiyFRYhv+InseKniBRqi7Qy+kvfi/bclZXeoKfrATnTvj
+	vmjwO8HgUJRmavCKH615L8lh4Mz3+bsBlxTjVG/AhTmqlYEZ6wZnaJJVVCEsGaddCppCaPUl+iI
+	dWm0FlbT+a1lbs3BEQTPooPXCZvhNM6KCJ9DbinxwIr9ZDVqafgPghJ6ObLuuf4E4W+l2nxuuFJ
+	7/AIKn4NkFpHtP6TKCL5AAD+dJxb+v5JApzQk7CBlbpdxhg+NqplHMnuQ7IyioOFaI8Q65sYFyS
+	ooONj/IiAekBm4M9y98dtK8eAL8SUuVASwxNpS1XaYqoAXUA8ugebrZQVPzttpLe6YZ2vsyKNlk
+	cMLG4C9cTt8NCH1mAjiPDhbwsXuMoXgu9MziTHEfb1OckUecPi6v+4Tn4jsofk4etuq+dTP1BVo
+	e01Zy+Z6RjdyCgtGcyyxvGO9esbGGZbhFlOv1SS/8LlCb6XQ6K0SVxOF2niMUy4FhVb0vHJ14WA
+	F4gkl0xE7cJzI0HXs7+hdGbjlMXxAu7tcUGtWVIT7ar8Ed+IGtjob5xFPM+q7U6cLLFYXYdoBZH
+	jNoud8qXtCtw/Zu4y6cDwjXlCNorQNxaw+iEMhaCKwm41+AwkdxKORU/XdJWm0+7sezU6Vx8ZFX
+	OwpO7iKS1itHOfSGNgKKJJRJtdmjKhaZcTQ3BhSSOaXTqxDI5WND/oMuT2q5BfE0ztxJg0grIca
+	+cc3rR4c2BYDuhBBYy7tZBec65XHAnh+qYpY9b/ArhVpj+KagY8EGo8PJnqP6djDiMOdoZjbj+B
+	6Y=
+X-Received: by 2002:a05:6830:2682:b0:863:fb93:e5ff with SMTP id 46e09a7af769-8645bf4da63mr3678147a34.12.1797012839830;
+        Fri, 11 Dec 2026 10:13:59 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646bf3dcfcsm14214a34.7.2026.12.11.10.13.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 10:13:59 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Subject: [PATCH v12 00/11] serial: 8250_dw: share RX trigger setup and
+ describe Allwinner UARTs
+Date: Fri, 11 Dec 2026 11:13:51 -0700
+Message-Id: <20261211-submit-h616-uart-fifo-v1-v12-0-baf5da5c300f@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,241 +94,266 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 18:13:34 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43U247bIBAA0F+J/Fxi7gY/9T+qfeAyOHRzKyZpV
+ qv9944Trdb1bq1KliwMHMwww2szQskwNv3mtSlwzWM+HbHB+LdNE3buOADJET80nHLNKOdkvPh
+ DrmSnmSYXVypJOZ3IlZGgXAoxgQqeNjj9XCDl293+8fRo49yfEOrkTSN2eayn8nJf/Mqmce/Li
+ H8vgw8lIJ3wDjh4Z74PB5f323A6NNMyV/6/EEfIJaqsUFRqoZaQmENyBRIIcaNTYN4EEdgSknO
+ oW4EkQlF0QJlJkTq9hNQcsiuQQkgJL4Vw4H36FCP9AaG0Aulpa9PBeiG1p2EJdXNoLdgdQsECl
+ yZqoz7HyMwhtQIZhJjEA4ncMyP9ErJzaC1GFiGRqLCaRQfGLSFGPyRO186f0emfnE1eps5+kUl
+ sltwcR69QU3YnEDEIL1T3d8DfHlVU4NcFC7U+SqvxbgSC/Sj2G5oCF9FEG70Bwbi0nVKus0oqq
+ TuK6cC5N929QO8TawHoN7taz2PftkOu22coR9hvT2VozxffjuHQ7vPxcmsfHdOYdigwPO/aWl+
+ 22NzgmxzhVpv5rdFvljU43TVuTwxXmOa/Scx435zKtG+VmDYWIlXO9JjmXzryK6fcaskD2ecEN
+ R9gwmRyFhOEdg5Uj1X89L5XX9wx7Kbb5xHF9tMBsObt7Q/uIS/tFAUAAA==
+X-Change-ID: 20261022-submit-h616-uart-fifo-v1-c5afcdfe5cb0
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, James Hilliard <james.hilliard1@gmail.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.17-dev
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] selftests/sched: sub-tick throttling margins fail without
-  HRTICK_DL
-- [Low] selftests/sched: redundant monolithic sched/debug scans in
-  run_p_cases()
-- [Low] selftests/sched: reenter_pi_blocked_in_gap() fails on
-  !CONFIG_FUTEX_PI
-- [Low] selftests/sched: missing bandwidth capacity check causes
-  KSFT_FAIL
---
+DesignWare UART receive thresholds are one byte, one quarter full, one
+half full and two bytes below full. Describe this mapping in dwlib so
+CPR-described DW and LPSS ports use their actual FIFO depth when reporting
+or setting rx_trig_bytes. Widen the 8250 threshold tables, setter byte
+counts and sysfs parser to 16 bits to support larger DW FIFOs, including
+the 2 KiB configuration.
 
-commit 7f530c83845af9d1a5e17b398e0bf798a37c42fd
-Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Enable the same interface for Octeon using its fixed 64-byte FIFO depth.
+Expose rx_trig_bytes for ports supplying both trigger callbacks, including
+port types without a static trigger table. Retain Octeon's special register
+accessors, optional-register probe bypass and existing DMA selection.
 
-selftests/sched: Test parameter changes in deadline_bw_test
+Reuse the same trigger setup for the Allwinner integrations. H616 has
+fixed 256-byte FIFOs without a readable FIFO-depth register. A523, A527
+and T527 have different depths across their UARTs and report each port's
+depth in the FIFO Clock Control register. Select the fixed platform-data
+depth when provided, otherwise read FCC, and validate the depth before
+building the threshold table.
 
-This commit adds 26 parameter-change test cases to deadline_bw_test and
-waits in run_p_cases() for total_bw and this_bw to settle after each
-case.
+Dedicated compatibles select the Allwinner configuration without probing
+overlapping optional DesignWare registers. Keep PORT_16550A, configure
+automatic flow control, preserve BUSY-safe integer divisor programming
+and keep the UART clock gate enabled during termios changes. The sunxi
+setup uses PIO.
 
-> diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/=
-tools/testing/selftests/sched/deadline/deadline_bw_test.c
-> index 4b87e799cedfb..f5542a8e1753c 100644
-> --- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-> +++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+The series first prepares setup error propagation and platform callbacks,
+then widens and shares the 8250 trigger conversion, enables callback-based
+sysfs controls, and adds common DW setup and Allwinner bindings and driver
+support. The SoC DTS changes are deferred for a separate submission through
+the platform tree.
 
-[ ... ]
+This series applies to tty-next at 0fc23d8d9db8 with the DesignWare
+BUSY-safe divisor fix v5 [2] and the RX trigger callback-lifetime fix
+v3 [3].
 
-> @@ -1909,130 +2012,1883 @@ static int deboost_keeps_own_runtime(void)
+[2] https://lore.kernel.org/r/20261204-submit-serial-8250-dw-divisor-v1-v5-1-722389dea6aa@gmail.com/
+[3] https://lore.kernel.org/r/20261210-submit-serial-8250-rxtrig-lifetime-v1-v3-1-967a51d48f23@gmail.com/
 
-[ ... ]
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+---
+Changes in v12:
+- Reject DW RX trigger writes after the serial core has released the port,
+  before taking a runtime PM reference or touching the FIFO control register.
+- Link to v11: https://patch.msgid.link/20261210-submit-h616-uart-fifo-v1-v11-0-fe3dc3b3570c@gmail.com
 
-> +	if (widen_used_us >=3D 5000) {
-> +		ksft_print_msg("T got %lld us before its deadline, with 2ms left\n",
-> +			       (long long)widen_used_us);
-> +		goto out;
-> +	}
+Changes in v11:
+- Rebase on tty-next with v3 of the RX trigger callback-lifetime fix.
+- Bound Moxa RX trigger writes by the physical 128-byte FIFO as well as
+  the configured FIFO size.
+- Enable runtime PM before publishing the DW port and hold it active
+  through registration so the first sysfs write can program the trigger.
+- Explain why the Allwinner UART setup keeps using PIO.
+- Link to v10: https://patch.msgid.link/20261204-submit-h616-uart-fifo-v1-v10-0-1a9fb4f79635@gmail.com
 
-[Severity: Medium]
-Can deadline_widened_asleep() and five other new cases fail spuriously
-when HRTICK_DL is disabled?
+Changes in v10:
+- Rebase on current tty-next and the rebased BUSY-safe divisor fix.
+- Kryštof Černý tested the CPR-derived thresholds on RK3328 with v8 [0].
+  Arun Iyengar tested v6 patches 1–7 on H616 [1].
+- Link to v9: https://patch.msgid.link/20261109-submit-h616-uart-fifo-v1-v9-0-3f03961dae8a@gmail.com
 
-In kernel/sched/features.h, HRTICK_DL defaults to false whenever
-CONFIG_HRTIMER_REARM_DEFERRED is not enabled, which is the default on
-arm64, arm, and powerpc.  Without HRTICK_DL, a running SCHED_DEADLINE
-task is only throttled on scheduler_tick() (every 4ms at HZ=3D250 or 10ms
-at HZ=3D100).
+[0] https://lore.kernel.org/r/873c22a2-fd3f-4927-a06f-16a73c30de86@gmail.com/
+[1] https://lore.kernel.org/r/179534023971.231108.3039673113639895699@gmail.com/
 
-Here T wakes with 2ms of runtime left, so a one-tick overrun lets it run
-about 6ms at HZ=3D250 (or 12ms at HZ=3D100) and trip the 5000us threshold.
-The same sub-tick margin affects pr_t() in period_shrunk_running(),
-period_grown_running(), period_grown_untouched(), and
-runtime_raised_waited() (1.5ms to 4ms overshoot), as well as
-constrained_after_job() (where A's overrun at HZ=3D100 pushes B past the
-172ms threshold).
+Changes in v9:
+- Keep the conditional setup call and place its error check outside the
+  conditional in the preparatory patch, following Andy's review.
+- Use FIELD_MODIFY() to update the RX trigger field, converting the FCR
+  encoding back to its field value first.
+- Collect Andy's Reviewed-by for setup error propagation.
+- Link to v8: https://patch.msgid.link/20261105-submit-h616-uart-fifo-v1-v8-0-14024d2b184b@gmail.com
 
-Scaling these periods and margins above a tick, or skipping when
-HRTICK_DL is off, would avoid false failures on those kernels.
+Changes in v8:
+- Defer the H616 and A523 DTS changes for separate submission through the
+  platform tree, following Krzysztof's review.
+- Separate the dw8250_setup_port() return-type conversion and caller error
+  handling into a preparatory patch before the platform setup refactor,
+  following Andy's review.
+- Place the RX trigger table first in the hardware-configuration members
+  of dw8250_port_data, following Andy's review.
+- Group and comment the fixed-depth/FCC selection, and use the conditional
+  operator for Octeon's default FIFO depth, following Andy's review.
+- Carry Andy's Reviewed-by for the H616 driver configuration.
+- Link to v7: https://patch.msgid.link/20261103-submit-h616-uart-fifo-v1-v7-0-c9e248d685c1@gmail.com
 
-[ ... ]
+Changes in v7:
+- Rebase onto tty-next at 6628e7d4c6b2 (7.4-rc1), keeping the latest
+  posted DW divisor v4 and RX trigger lifetime prerequisites.
+- Keep the shared conversion internal to 8250_base now that both callers
+  are linked there.
+- Move callback-based sysfs exposure ahead of the common DW trigger setup.
+- Expose rx_trig_bytes when a port supplies both trigger callbacks, even
+  when its port type has no static threshold table.
+- Initialize Octeon's FIFO-relative thresholds from its fixed depth while
+  preserving register access and DMA selection.
+- Widen the 8250 RX trigger tables, setter callback and sysfs parser to
+  16-bit byte counts for the larger FIFO depths supported by DesignWare.
+- Move FIFO-relative threshold construction and the trigger callbacks
+  into dwlib, and use them for CPR-described DW and LPSS ports as well
+  as the Allwinner integrations, following Andy's review.
+- Share FIFO-depth validation and propagate setup failures through the
+  DW and LPSS probe paths before registering a port.
+- Keep the existing integer loop in the extracted conversion helper,
+  following Andy's review.
+- Use explicit fixed-depth and FCC-discovery branches in sunxi setup,
+  following Andy's review.
+- Clarify that FIFO-relative RX triggers are shared DesignWare behavior;
+  describe Allwinner FIFO discovery and register-layout details separately.
+- Link to v6: https://patch.msgid.link/20261102-submit-h616-uart-fifo-v1-v6-0-25afcb346b0c@gmail.com
 
-> +	if (sem_wait_for(&cmix_b_ready, 5000) || cmix_b_err) {
-> +		cmix_stop =3D 1;
-> +		sem_post(&cmix_go);
-> +		join(b);
-> +		/*
-> +		 * A and B take 90% of P's CPU. The default limits leave
-> +		 * just that: 95% for deadline tasks, less 5% for the fair
-> +		 * server. On EBUSY, the case still fails and does not
-> +		 * skip: a leak of bandwidth by an earlier case also causes
-> +		 * EBUSY.
-> +		 */
-> +		goto out;	/* B said why */
-> +	}
+Changes in v6:
+- Export the shared RX trigger conversion in the SERIAL_8250 namespace
+  and explain how driver callbacks avoid new legacy port types.
+- Lead the H616 trigger description with the FIFO-relative mapping
+  and include array_size.h explicitly.
+- Name the trigger divisors and full-FIFO margin, reusing them for
+  FCC depth validation. Explain that the upper bound follows the
+  current byte-sized 8250 interface and can be widened with it.
+- Describe the fixed-depth platform-data field independently of sunxi.
+- Carry Ilpo's setup/helper review tags and Krzysztof's A523 binding ack.
+- Link to v5: https://patch.msgid.link/20261029-submit-h616-uart-fifo-v1-v5-0-53b433aebbf8@gmail.com
 
-[Severity: Low]
-Should constrained_after_job() and params_swap_overload() check the
-configured bandwidth headroom up front and skip when the host leaves too
-little room?
+Changes in v5:
+- Reject FIFO depths that cannot produce positive, byte-sized RX trigger
+  thresholds, report the invalid size and propagate setup errors to probe.
+- Add the A523 UART compatible and use it for the shared CPUX UART nodes,
+  including those inherited by the A527 and T527 boards.
+- Read the FIFO depth from FCC when sunxi platform data has no fixed
+  depth, preserving the fixed H616 configuration and FCC clock controls.
+- Explain why the per-port trigger table is derived from the FIFO depth;
+  use the same sunxi helper for the FCC-discovered A523-family ports.
+- Move the shared RX trigger conversion helper into 8250_port.c and
+  export it, following Ilpo's review; retain Andy's review tags.
+- Use FIELD_PREP() and an intermediate trigger value when building the
+  sunxi table, following Ilpo's review.
+- Select the DMA setup helper directly for the 64-bit-only Octeon
+  platform and match the single-line comment style, following Andy's review.
+- Carry Krzysztof's Acked-by for the unchanged H616 binding addition.
+- Link to v4: https://patch.msgid.link/20261027-submit-h616-uart-fifo-v1-v4-0-d37e018fd0a6@gmail.com
 
-main() only checks that sched_rt_runtime_us is non-negative, while
-constrained_after_job() needs 90% of P's CPU and params_swap_overload()
-needs 71%.  With a partial sched_ext scheduler loaded
-(SCX_OPS_SWITCH_PARTIAL), both fair_server and ext_server stay attached
-at 5% each, leaving only 85% free on default limits so cmix_a() gets
--EBUSY and reports KSFT_FAIL instead of KSFT_SKIP.
+Changes in v4:
+- Introduce common Allwinner setup helpers with the fixed FIFO depth
+  supplied by compatible-specific platform data.
+- Rebase onto tty-next at 6b4b543fa187 and the posted DW divisor v4 fix,
+  installing the BUSY-safe setter after platform setup.
+- Use an early return for FIFO-less DMA setup, following Andy's review.
+- Default to generic setup when platform data has no setup callback.
+- Select Octeon's optional-register discovery with IS_ENABLED() in its
+  setup helper, preserving the existing 32-bit and 64-bit behavior.
+- Extract the shared 8250 bytes-to-FCR conversion, including the
+  unsupported-table check, into a preparatory patch and use it for
+  H616, following Andy's review.
+- Set the fixed 256-byte FIFO depth in H616 platform data and omit
+  fifo-size from its binding and DTS, following Krzysztof's review.
+- Precompute the Allwinner RX thresholds during setup and retain the
+  sunxi FIFO-depth helper for filling the table. Use named FCR encodings
+  in the helper, following Jiri's review.
+- Share threshold-table initialization and callback assignment through
+  a sunxi RX trigger setup helper.
+- Group and comment the H616 trigger and RS485 setup.
+- Link to v3: https://patch.msgid.link/20261024-submit-h616-uart-fifo-v1-v3-0-286fc1b8c3c1@gmail.com
 
-Checking sched_rt_runtime_us, sched_rt_period_us, and the configured
-server bandwidths before starting the tasks would skip on unmet host
-configuration while still failing if -EBUSY is hit due to an earlier
-leak.
+Changes in v3:
+- Introduce a platform-data setup callback in a preparatory patch,
+  replacing skip_autocfg and preserving the existing Octeon setup.
+- Describe each H616 UART's FIFO capacity with the standard fifo-size DT
+  property and use the value already read by uart_read_port_properties().
+- Derive the Allwinner RX trigger thresholds from the FIFO depth.
+- Use an unsigned trigger index and conditional runtime PM guard,
+  preserving error propagation when the device cannot resume.
+- Rebase onto tty-next, replacing the earlier DMA prerequisites with the
+  posted RX trigger callback-lifetime fix.
+- Separate DMA enablement into follow-up work, retaining PIO operation
+  for the H616 FIFO configuration.
+- Link to v2: https://lore.kernel.org/r/20261023-submit-h616-uart-fifo-v1-v2-0-af0593504635@gmail.com
 
-[ ... ]
+Changes in v2:
+- Keep PORT_16550A and set the FIFO size, transmit load and capabilities
+  during setup, following Andy's review.
+- Select H616 setup through the matched platform-data pointer and remove
+  the type and DMA burst-size platform-data members.
+- Use get_rxtrig/set_rxtrig for the 1/64/128/254-byte receive thresholds,
+  with port locking and runtime PM around register updates. Keep the
+  standard half-full FCR default, selecting 128 bytes on H616.
+- Advertise UART_CAP_AFE so CRTSCTS enables hardware automatic flow control.
+- Rebase onto next-20261023 and declare the posted sun6i pause/lifetime
+  fixes and their prerequisites for DMA enablement.
+- Link to v1: https://lore.kernel.org/r/20261023-submit-h616-uart-fifo-v1-v1-0-e4a3bae2eba8@gmail.com
 
-> +	rb2_t_locking =3D 1;
-> +	if (syscall(SYS_futex, &rb2_pi, FUTEX_LOCK_PI | FUTEX_PRIVATE_FLAG,
-> +		    0, NULL, NULL, 0)) {
-> +		ksft_print_msg("FUTEX_LOCK_PI: %s\n", strerror(errno));
-> +		set_other(0);
-> +		return (void *)1;
-> +	}
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Jiri Slaby <jirislaby@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-serial@vger.kernel.org
+Cc: devicetree@vger.kernel.org
 
-[ ... ]
+---
+James Hilliard (11):
+      serial: 8250_dw: allow port setup to report errors
+      serial: 8250_dw: select port setup through platform data
+      serial: 8250: widen RX trigger byte counts to 16 bits
+      serial: 8250: share the RX trigger conversion helper
+      serial: 8250: expose RX trigger controls for custom callbacks
+      serial: 8250_dw: derive RX trigger thresholds from the FIFO depth
+      dt-bindings: serial: snps-dw-apb-uart: add Allwinner H616
+      serial: 8250_dw: configure the Allwinner H616 UART
+      dt-bindings: serial: snps-dw-apb-uart: add Allwinner A523
+      serial: 8250_dw: discover Allwinner A523 FIFO depths through FCC
+      serial: 8250_dw: configure RX trigger thresholds for Octeon
 
-> +	err =3D pthread_mutexattr_init(&a);
-> +	if (!err) {
-> +		err =3D pthread_mutexattr_setprotocol(&a, PTHREAD_PRIO_INHERIT);
-> +		if (!err)
-> +			err =3D pthread_mutex_init(&m, &a);
-> +		if (!err)
-> +			pthread_mutex_destroy(&m);
-> +		pthread_mutexattr_destroy(&a);
-> +	}
-> +	if (err) {
-> +		ksft_print_msg("no priority inheritance mutex: %s\n", strerror(err));
-> +		return KSFT_SKIP;
-> +	}
+ .../bindings/serial/snps-dw-apb-uart.yaml          |   2 +
+ drivers/tty/serial/8250/8250.h                     |   4 +-
+ drivers/tty/serial/8250/8250_dw.c                  | 128 ++++++++++++++++++---
+ drivers/tty/serial/8250/8250_dwlib.c               |  96 +++++++++++++++-
+ drivers/tty/serial/8250/8250_dwlib.h               |   4 +-
+ drivers/tty/serial/8250/8250_lpss.c                |   4 +-
+ drivers/tty/serial/8250/8250_mxpcie.c              |   5 +-
+ drivers/tty/serial/8250/8250_port.c                |  27 +++--
+ include/linux/serial_core.h                        |   2 +-
+ 9 files changed, 238 insertions(+), 34 deletions(-)
+---
+base-commit: 0fc23d8d9db8e31249755a7954546703ae22b870
+base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-next
+change-id: 20261022-submit-h616-uart-fifo-v1-c5afcdfe5cb0
+prerequisite-change-id: 20261023-submit-serial-8250-dw-divisor-v1-5f1689ed05a8:v5
+prerequisite-patch-id: 17e55383e9d50a46fc5f93a8df2be4a8c7d0d067
+prerequisite-change-id: 20261024-submit-serial-8250-rxtrig-lifetime-v1-4fa940207ae5:v3
+prerequisite-patch-id: 11d3ff7d8296c899d88f7a9d810399040a2c9374
 
-[Severity: Low]
-Does this pthread_mutex_init() probe fail to detect !CONFIG_FUTEX_PI on
-glibc?
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
 
-On glibc, pthread_mutex_init() with PTHREAD_PRIO_INHERIT runs purely in
-userspace without issuing FUTEX_LOCK_PI, so it returns 0 even when
-CONFIG_FUTEX_PI is disabled.  rb2_t() then hits -ENOSYS on FUTEX_LOCK_PI
-and exits without setting rb2_t_locking negative, so
-reenter_pi_blocked_in_gap() stalls for the full 1000ms wait_for()
-timeout and reports KSFT_FAIL instead of KSFT_SKIP.
-
-Probing FUTEX_LOCK_PI directly and setting rb2_t_locking negative on
-error in rb2_t() would avoid both the 1s stall and the false failure.
-
-[ ... ]
-
-> @@ -12177,6 +14352,35 @@ static const struct hp_case {
-> =20
->  #define N_HP_CASES	((int)ARRAY_SIZE(hp_cases))
-> =20
-> +/*
-> + * Return the this_bw of the runqueue of @cpu, or -1 if sched_debug does
-> + * not show it.
-> + */
-> +static long this_bw_of(int cpu)
-> +{
-> +	long this_bw, running_bw;
-> +
-> +	return rq_bw_of(cpu, &this_bw, &running_bw) ? -1 : this_bw;
-> +}
-> +
-> +/*
-> + * Return 1 if total_bw, and the this_bw of the three CPUs that
-> + * random_mix() checks, are at @bw0 and @this0[] or lower. Return 0 if
-> + * not. Skip a value of -1: sched_debug does not show it.
-> + */
-> +static int bw_settled(long long bw0, const long this0[3])
-> +{
-> +	int k;
-> +
-> +	if (bw0 >=3D 0 && total_bw_of(top_cpu(1)) > bw0)
-> +		return 0;
-> +	for (k =3D 0; k < 3; k++) {
-> +		if (this0[k] >=3D 0 && this_bw_of(top_cpu(k + 1)) > this0[k])
-> +			return 0;
-> +	}
-> +	return 1;
-> +}
-> +
->  /* Run the cases of p_cases[], each with a P made anew. */
->  static void run_p_cases(void)
->  {
-> @@ -12201,6 +14405,13 @@ static void run_p_cases(void)
->  	}
->  	for (i =3D 0; i < N_P_CASES; i++) {
->  		const struct p_case *c =3D &p_cases[i];
-> +		/* Read sched_debug only for a case that runs: it is slow. */
-> +		long long bw0 =3D ok ? total_bw_of(top_cpu(1)) : -1;
-> +		long this0[3];
-> +		int k, late;
-> +
-> +		for (k =3D 0; k < 3; k++)
-> +			this0[k] =3D ok ? this_bw_of(top_cpu(k + 1)) : -1;
-> =20
->  		if (ok && make_p()) {
->  			remove_p();
-> @@ -12220,6 +14431,32 @@ static void run_p_cases(void)
->  			ret =3D c->fn();
->  		remove_p();
->  		server_restore();
-> +		/*
-> +		 * A task of the case can keep its bandwidth counted after
-> +		 * it exits, until its 0-lag time. A debt puts that time
-> +		 * later. Wait for that time, so that the next case starts
-> +		 * from the same total_bw. The wait ends at a lower total_bw
-> +		 * too. A case that dropped a bandwidth leaves total_bw lower
-> +		 * until the next rebuild. Waiting for the old value would
-> +		 * then take the whole 10s.
-> +		 *
-> +		 * this_bw can keep a bandwidth that total_bw no longer
-> +		 * counts. A task moved to another cpuset while it sleeps
-> +		 * leaves its bandwidth in the this_bw of its old CPU until
-> +		 * it wakes up or dies. So the same wait also checks the
-> +		 * this_bw of the three CPUs that random_mix() checks.
-> +		 */
-> +		late =3D wait_for_step(10000, 10 * NSEC_PER_MSEC, bw_settled(bw0, this=
-0));
-> +		if (late && bw0 >=3D 0 && total_bw_of(top_cpu(1)) > bw0)
-> +			ksft_print_msg("%s: total_bw %lld after the case, %lld before\n",
-> +				       c->name, total_bw_of(top_cpu(1)), bw0);
-> +		for (k =3D 0; late && k < 3; k++) {
-> +			int cpu =3D top_cpu(k + 1);
-> +
-> +			if (this0[k] >=3D 0 && this_bw_of(cpu) > this0[k])
-> +				ksft_print_msg("%s: this_bw of CPU %d %ld after the case, %ld before=
-\n",
-> +					       c->name, cpu, this_bw_of(cpu), this0[k]);
-> +		}
-
-[Severity: Low]
-Can these repeated full scans of /sys/kernel/debug/sched/debug inflate
-test runtime on large SMP systems?
-
-Both total_bw_of() and rq_bw_of() open the monolithic sched/debug file
-and scan from CPU 0 through top_cpu(1..3), where print_rq() walks
-for_each_process_thread() per CPU.  run_p_cases() does four separate
-scans before every case, up to four scans every 10ms in bw_settled(),
-and up to eight more on timeout, which can threaten the 600s kselftest
-timeout on systems with many CPUs and threads.
-
-Reading the per-CPU /sys/kernel/debug/sched/cpu/cpuN/debug files (or
-collecting all four values in a single pass and reusing them for the
-timeout messages) would avoid the redundant scans.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797008330.gi=
-t.mathieu.desnoyers@efficios.com?part=3D49
