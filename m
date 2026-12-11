@@ -1,80 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.55
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980974;
-	b=dIoJRRVLlUWH9HwljLn4uYIDhwZhZ4zEQaWvchGB8/KiKNKtauTmEWV4kYjL+0JQ2bCw
-	 7PiMeC9skZK2i8754m25AIqoHneTZjyfzsQ+TIFojsuGiuSEz8TgkSl/7kpSOEtwbkYGN
-	 YnZz8kfMkoyr0e+bnb33Ot17RdxoS9MCne9gDTJkJIXT1k1wocwhBIjVg98i1epxsbm/B
-	 AGd+4CttusCco6RkPUrxPuvdSmYJ6Rqvj+3lMxYxL4NGTJ2hWtsSro41C3YZWZBI4qQ3U
-	 foWlX05VnjsbphpAtkcCP/f/826efgDnd1rM5aerXkPZqxYB3lg92joJxIt4xK/oMEg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980974;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=lfpRmAu9J7O4yM2qp9tvLFKZ1IEmshev9nWW8ByHFsQ=;
-	b=cqZn3SoUdcFLyfAiV/RGWPW/6jlhNcEHfHsNOHPGOk9dmoiyn3581PVFuVQifZAQR6Uv
-	 6tK2WUzLSlTgkFBRkWak6hMdAY9B3ceaXCQT3m+w3X4Kub5l4rxjSyUEviUD7MPnGe5ho
-	 F4vcarr5d9INqAtLJag1OEib6t+/rQfMxmq/Ytsqoer+0rNsz55RDKqWhofSUCpRwxHTt
-	 xJHeCA6dEFsCYIZHvx8oYVQXhpItny4P30G4VTMAxTbgSWJD7y87M+dxyi8nab7r/ESg4
-	 F88hxqpiJu5tdW9gVA9qxpi8CIimp5snM+m06/Jg/UsBHHIVTgRWXkxCMlfm6kkKG/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=Chx5jfMS;
-	arc=none smtp.remote-ip=195.10.208.55
-Received: from mout-b-110.mailbox.org (mout-b-110.mailbox.org [195.10.208.55])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.56
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796980977;
+	b=kbbaL9AUcoUzXzVcFVucG+jpuTzjAthJd5FBVTNVZQhsvCSP+Twj1hoaINmE7Pw5R6yK
+	 c/62dA+3D2JnfKOGLEEMLz6NwsdCl9Pe4D1SZqBZE+72voh48XKaJLqYC6uqjqfWrQO6h
+	 wXcXNZrBqU580oZty6HZl5ty6sOJ9saCukDs+uUl8hfEqbd34nfkYAbX23i6RMMlyOAH5
+	 MhFjGRYDkQx/R2UDn8U1Ab4yVhc9yLKq4fXIgF0XWYMY1MHPulPMqEUjQ1pRWCKL4eShK
+	 zm7tpWODc1mVpPJuaezG5t3cOGFTwB2aSFJPDtlN7iKBLnq9jVERSG5t0aoIRD5jRqA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980977;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=SoWGkpycguIjsvdo7fFvHdWlA7gxR5BzAQWc3yXUF5U=;
+	b=OJ54w+wuUergKZOrC82cu/Aco/rzYmfz69rH/WYKW7pYS3S8+wOmeELIF8z0+ot57WPD
+	 nONNrafuImvkrFVG/6GnlluxzIV0c7Cr/NPW6xuZt25GSSDJ/xSlbzCHgAKeVNFpsaDEg
+	 GHk2ktPfg471LdtbBaTRweBEoctOORdLoxjfdhJkMZtW0AkxchNzDj6j55dXO7RU92ZHK
+	 Sju5Lk43Abke+NGeRUZFdJ+kpekP9aE7X8fwQOqD1ks+1vEZuwSxaPhdaTpyAZ7CUDNKV
+	 FlMhAvJWINGOrXqKztRGP6M3jKoC+XBK/JOBZ6eA/RuXog3cQgaVPm0Ad0Kc2l3bw1w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VpzwDAdy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.56
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010056.outbound.protection.outlook.com [52.101.61.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC65B606A336;
-	Fri, 11 Dec 2026 09:22:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC65B606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36E97606A69A;
+	Fri, 11 Dec 2026 09:22:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36E97606A69A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=Chx5jfMS
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jm3yL6hXfzNlbQ;
-	Fri, 11 Dec 2026 10:22:50 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796980970;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=lfpRmAu9J7O4yM2qp9tvLFKZ1IEmshev9nWW8ByHFsQ=;
-	b=Chx5jfMSdKSRnFO9MKkplA+itchzwISI8A0IYRCC2MmDln1SHzslfD27NDy4NVTUTA1TPV
-	CbEE7m4EI3FAj0nIl+HW7lT2i1jWn1sDup1W+hsXYhPwiw0jWPvImeXxpY7iFDj4YUOdcK
-	ajnhHyB2zWvcFOVrnDYtjkHs6wcxLbUUZQvQU6w1S5mccSUTSO/ZP2SxV6QQ2XfbA6iNbM
-	HN1cxZAntUwGAF6BYutoTbqcA/X8Vf00da3ANvIwewNRg0ceX5OKgIvnV6+ZKy9KYgBLp0
-	HjSkF7x6Mzao+RFbMHMPk3ZdeFDkBUUh7q5kVFNDlCiDQ3isxVNEuGL2LGANwA==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org,
-	dsahern@kernel.org,
-	idosch@nvidia.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	linux-kernel@vger.kernel.org,
-	antonio@mandelbit.com,
-	dahern@nvidia.com,
-	andrea.mayer@uniroma2.it
-Subject: Re: [PATCH net-next v2 3/4] ipv6: drop the per-CPU dst references of a nexthop after a grace period
-Date: Fri, 11 Dec 2026 10:22:37 +0100
-Message-ID: <20261211092239.155099-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179691919501.3148.12429746874602844270@kernel.org>
-References: <148608961b8496c7aff84b873a3f6018b95d6d16.1796746099.git.ralf@mandelbit.com> <179691919501.3148.12429746874602844270@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VpzwDAdy
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=cLLIqHS6YX1E0wlcJ4unwP/5DHOafP26CPvKcvBuCQuF1vozM0EtPQYPhMlPoQL5bU6mFNJPQEB7JV49l0+zzq2puDi4ZJDfqMgGR/rtVhrrdtHKyTOpj42sD9MNxlI/LSB8n6knWwkv6Vhnf1ySs/qU75rmpwuPJ0vXMvXd8oGCEXDYqJHPos6APrIRwpfWyiW7ec1sXlU9tl4S6fw5SwavjMoC013MyWu6OjTkx9hI3NoNnbHQ6cgYfpEK9debdWW2nOTf272uKlQSR3TFTjOguXSCknam7jcxY7bosw7cXFGR7uSHxz0K+i/mj6x0ZoF9dcrGGPV1E0sKcE4wjw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=SoWGkpycguIjsvdo7fFvHdWlA7gxR5BzAQWc3yXUF5U=;
+ b=OHWboRnF+h2lZKAw+iGCL+6Z82PLw/QS1BXtwTZuuxv7SVZTzPNuALVhLa7pHgncoYV0gQLz/kgeR1fhrsGpkK/t2mX/RG4+6ZF5eUHPf2/AMO6lErxso/7J52v0eJs/Oe16+laitMDJCpJ7CUxmlAiAowg9WehNzC8FufiIs2776jl3MCJpABKaFP0lZCBlFcPlZPS/xzavwFadKFk8bXk8VhaO6oaJRuNicSeiVHyL52ZpPSUWkCMO6vqx3tc9KvtOpwyuJf5UiCesv+05gxu4f053joZs7+DzLFP/ZoFuBuREfPbYb9OjB3qszRtxkHRfsvd7CdErU4nx6dg7Sg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=ziepe.ca smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=SoWGkpycguIjsvdo7fFvHdWlA7gxR5BzAQWc3yXUF5U=;
+ b=VpzwDAdy9WZ1q5FREk5qzVbmjMvl6BptMu/pdZDLrk8MxHAYqVnMAlktijoL7kZD1EfLTmF2MHrryZ3Jb/Q2/XhYeByhdosAMmeEemYdZ6kxZaxMl/RJCspJvQcnmtuMrRqwHVjpb+BchbYol4CU8DjmxVoOGyg2b4iNEUpDFLg=
+Received: from BN8PR04CA0045.namprd04.prod.outlook.com (2603:10b6:408:d4::19)
+ by DS0PR12MB6415.namprd12.prod.outlook.com (2603:10b6:8:cc::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
+ 2026 09:22:52 +0000
+Received: from BN3PEPF00022BBB.namprd04.prod.outlook.com
+ (2603:10b6:408:d4:cafe::7a) by BN8PR04CA0045.outlook.office365.com
+ (2603:10b6:408:d4::19) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Fri, 11
+ Dec 2026 09:22:52 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ BN3PEPF00022BBB.mail.protection.outlook.com (10.167.248.122) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 11 Dec 2026 09:22:52 +0000
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 11 Dec
+ 2026 03:22:51 -0600
+Received: from xhdipdslab46.xilinx.com (10.180.168.240) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Fri, 11 Dec 2026 03:22:49 -0600
+From: Abhijit Gangurde <abhijit.gangurde@amd.com>
+To: <jgg@ziepe.ca>, <leon@kernel.org>
+CC: <allen.hubbe@amd.com>, <nikhil.agarwal@amd.com>,
+	<linux-rdma@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Abhijit
+ Gangurde" <abhijit.gangurde@amd.com>
+Subject: [for-next v6 2/5] RDMA/ionic: Use ib_umem_find_best_pgoff() for user ring page tables
+Date: Fri, 11 Dec 2026 14:52:31 +0530
+Message-ID: <20261211092234.1169845-3-abhijit.gangurde@amd.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211092234.1169845-1-abhijit.gangurde@amd.com>
+References: <20261211092234.1169845-1-abhijit.gangurde@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,82 +111,123 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jm3yL6hXfzNlbQ
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN3PEPF00022BBB:EE_|DS0PR12MB6415:EE_
+X-MS-Office365-Filtering-Correlation-Id: 64467dc5-95fd-4745-b00c-08df576854dd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|1800799024|23010399003|376014|36860700016|11063799006|6133799003|22082099003|10067099003|18002099003|261021121427099003|56012099006|261021123027099003|261021135927099003|261102123227099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	9AaWG50pCMNz1yXfoguLGkluQ1RAsOi1t1qtgrKn23KVtYsAwkkfFiQprRQQv4vgBbIMafSZUWeJOGpI0aas3YzJACFVLyn7OUwURT6LYFv1qkozRWJRb2NGPbYxQGln0XVqgwykp6lwOFmHEabXlxNXK7glj2V2jAcgRdlQTvpfwsgLag4ecUVYhmB7zKrStQ1k9/k4RqEsVbM+sjzjHPLGPUPor4HyK0VBj6hUc54WtrTduyP6cqrOB1DisBGdXU/J4K9usrLhYnlTS8/yQfSmEHDrt6YrK1+q6YdwQayNlD70YLnKChPQzJLSm7NlPtn9HZR5IXstTJwJ5m307+Ad75MN1r0y6MimM60n9AFx+ayKMHAUgNT4MyPG7JYxiiTS2S9TJlkFbKiurNMvxTZwLHGvcoNXr3YhodhrW0OXK0wXZp+WHO2pBi6ZvQMRzyWTwEpYszSvpGIF22WohtKb2xqdlgzRZzjYH6blx+TBf/ppSn+OVKm3VrQWk150Gqmse51zHcaRJYsK9f0r8/KSiIKrwW6XRZW6lkfrkEiklTpUUcBcqmTm4Z4yBNIVV+CCK5tFImsqz19g3ZEexXhZo1dZNYX/3MUY2OC7DauKNKwMfcB/s0jg2111ZODg5IUWInSinHI354JRgMtjADbqlluYYAjg6Ks4lhZlWZgEHHfg+P3vwMQNLiG5nD8qey1cRUN2aEbGvT9b1qdd6A==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(1800799024)(23010399003)(376014)(36860700016)(11063799006)(6133799003)(22082099003)(10067099003)(18002099003)(261021121427099003)(56012099006)(261021123027099003)(261021135927099003)(261102123227099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	eeRr47MkJPF6aB+p0M9O9yHdoWw9Mwhpd5m3ROIqoLHe5/UgPZPxWBGu2so0v5HOtFybxWf6ryo4eDUB+63sCWOiOpj9S7pfDvMOhezhd7vnL7iYkYbPSi0SIh3z6g+FxAQUiXEo1NWrq+N078wpfqEpPymjRL5L3iTENuEObbEqHcW+9azKNpWYKBHbiycL5k/0yhqbADueodP7Mk/aJ7/Q2nFKVMAx2PFzdxsY8p+v/0Hyomu5lMBTz5Z1oZncocDOWi0OS6rU2KRbiw3+V22xpQX17ACR5LMrfXoVe+q/3HIMfi6RvV+9SjYjX3vv3uwE3vQ7aYRFnNnjaaMTHDcFcr9gAzbOesjKsSHTWn36/W0Nv4Jmsj5ybDmFWZFCNcGWeNGpxRqhakpklOPy2itdsPtUJypirmvv5OyHX8FdCfi5/SjVLQVnsOiaxGmY
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 09:22:52.1504
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 64467dc5-95fd-4745-b00c-08df576854dd
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN3PEPF00022BBB.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB6415
 
-On Thu, 10 Dec 2026 16:13:15 +0000, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: High]
-> Does this fully close the window the commit message describes for the
-> nexthop group replace case?
-[...]
-> Should rt6_remove_exception() also defer its dst_release() with
-> rt6_dst_release_deferred()?
+The device takes a user CQ, SQ or RQ ring as a list of pages and has
+no field for an offset into the first page, so a ring must start on a
+page boundary. Today this is enforced by rejecting a request address
+that is not page aligned, and the page table is then built with a
+fixed PAGE_SIZE.
 
-v3 fixes this by replacing the deferred release in fib6_nh_release_dsts
-with a change to dst_destroy, which releases the route at the end of a
-bundle after a grace period. This also covers exceptions.
+Add ionic_pgtbl_init_ring(), which calls ib_umem_find_best_pgoff() with a
+page offset mask of zero on the pinned umem and builds the page table
+with the page size it returns. A ring that cannot be mapped this way
+is rejected with -EINVAL, as before.
 
-> [Severity: Medium]
-> The deferral now happens every time, including when
-> fib6_nh_release_dsts() is itself called from an RCU callback:
->
->   fib6_info_destroy_rcu()->fib6_nh_release()->fib6_nh_release_dsts()
->   nexthop_free_rcu()->nexthop_free_single()->fib6_nh_release()
->     ->fib6_nh_release_dsts()
->
-> On those paths the fib6_nh has already been unreachable for a grace
-> period, so the extra deferral protects no reader. It does add one more
-> level of chained callbacks before dst_destroy_rcu.
->
-> Could this let a per-CPU dst outlive its struct net during netns
-> teardown?
->
-> dst->ops is &net->ipv6.ip6_dst_ops. struct net is freed after a fixed
-> number of rcu_barrier() calls:
->
->   the one in dev_change_net_namespace() for each migrated device
->   the one in netdev_run_todo()
->   the one in cleanup_net()
->   the next cleanup_net() round's barrier before net_complete_free()
->
-> Here is one chain that used to fit inside those barriers. It needs a
-> nexthop-object route on a migratable physical device with a PMTU
-> exception, torn down by nexthop_net_exit_rtnl()->flush_all_nexthops():
->
->   rt6_remove_exception()
->     dst_release(exception)                [L0 dst_destroy_rcu]
->       ip6_dst_destroy()
->         fib6_info_release(from)           [L1 fib6_info_destroy_rcu]
->           nexthop_put()                   [L2 nexthop_free_rcu]
->             fib6_nh_release()
->               fib6_nh_release_dsts()
->                 rt6_dst_release_deferred() [L3 rt6_dst_release_rcu, new]
->                   dst_release()           [L4 dst_destroy_rcu]
+Only PAGE_SIZE is offered, so the device is given the same page list
+as before. The check on the request address in ionic_validate_qdesc()
+is removed.
 
-rt6_remove_exception calls dst_dev_put before dropping the table
-reference. That invokes ip6_dst_ifdown, which clears and releases
-rt->from immediately. By the time the exception's ip6_dst_destroy runs,
-its from is already NULL. The FIB release therefore happens earlier than
-this chain assumes.
+Signed-off-by: Abhijit Gangurde <abhijit.gangurde@amd.com>
+---
+ .../infiniband/hw/ionic/ionic_controlpath.c   | 30 ++++++++++++++-----
+ 1 file changed, 22 insertions(+), 8 deletions(-)
 
-> Before this patch the chain ended with dst_destroy_rcu at L3, which the
-> next cleanup_net() round's barrier waits for. With the extra level, L4
-> can be queued after that barrier's callback.
->
-> In that case net_complete_free() would free struct net first. dst_destroy()
-> would then read dst->ops->destroy and dst->ops->kmem_cachep from freed
-> memory.
->
-> This assumes no other pernet exit handler adds an rcu_barrier() between
-> these points. It also assumes callback invocation lags, for example with
-> rcu_nocbs offloading. So the window is narrow.
->
-> Would it be better to defer only from the process-context
-> nh_rt_cache_flush() caller? fib6_nh_release() could then keep the direct
-> dst_release() when it runs from an RCU callback.
-
-This issue is gone in v3 since it no longer defers in
-fib6_nh_release_dsts.
-
+diff --git a/drivers/infiniband/hw/ionic/ionic_controlpath.c b/drivers/infiniband/hw/ionic/ionic_controlpath.c
+index f1d88f52c6d5..fd4af41a1d0c 100644
+--- a/drivers/infiniband/hw/ionic/ionic_controlpath.c
++++ b/drivers/infiniband/hw/ionic/ionic_controlpath.c
+@@ -20,9 +20,6 @@ static int ionic_validate_qdesc(struct ionic_qdesc *q)
+ 	    !q->depth_log2 || !q->stride_log2)
+ 		return -EINVAL;
+ 
+-	if (q->addr & (PAGE_SIZE - 1))
+-		return -EINVAL;
+-
+ 	/* Keep the shift counts below within the width of their types */
+ 	if (q->depth_log2 > order_base_2(IONIC_MAX_DEPTH))
+ 		return -EINVAL;
+@@ -80,6 +77,25 @@ static void ionic_put_cqid(struct ionic_ibdev *dev, u32 cqid)
+ 	ionic_resid_put(&dev->inuse_cqid, bitid);
+ }
+ 
++/*
++ * The device takes a user ring as a list of pages, with no offset into the
++ * first page, so the ring has to start on a page boundary.
++ */
++static int ionic_pgtbl_init_ring(struct ionic_ibdev *dev,
++				 struct ionic_tbl_buf *buf,
++				 struct ib_umem *umem, dma_addr_t dma)
++{
++	unsigned long pg_sz = PAGE_SIZE;
++
++	if (umem) {
++		pg_sz = ib_umem_find_best_pgoff(umem, PAGE_SIZE, 0);
++		if (!pg_sz)
++			return -EINVAL;
++	}
++
++	return ionic_pgtbl_init(dev, buf, umem, dma, 1, pg_sz);
++}
++
+ int ionic_create_cq_common(struct ionic_vcq *vcq,
+ 			   struct ionic_tbl_buf *buf,
+ 			   const struct ib_cq_init_attr *attr,
+@@ -141,7 +157,7 @@ int ionic_create_cq_common(struct ionic_vcq *vcq,
+ 		cq->credit = cq->q.mask;
+ 	}
+ 
+-	rc = ionic_pgtbl_init(dev, buf, cq->umem, cq->q.dma, 1, PAGE_SIZE);
++	rc = ionic_pgtbl_init_ring(dev, buf, cq->umem, cq->q.dma);
+ 	if (rc)
+ 		goto err_pgtbl_init;
+ 
+@@ -2079,8 +2095,7 @@ static int ionic_qp_sq_init(struct ionic_ibdev *dev, struct ionic_ctx *ctx,
+ 				      (u64)qp->sq_cmb_pgid << PAGE_SHIFT,
+ 				      1, PAGE_SIZE);
+ 	else
+-		rc = ionic_pgtbl_init(dev, buf,
+-				      qp->sq_umem, qp->sq.dma, 1, PAGE_SIZE);
++		rc = ionic_pgtbl_init_ring(dev, buf, qp->sq_umem, qp->sq.dma);
+ 	if (rc)
+ 		goto err_sq_tbl;
+ 
+@@ -2308,8 +2323,7 @@ static int ionic_rq_init(struct ionic_ibdev *dev, struct ionic_ctx *ctx,
+ 				      (u64)rq->cmb_pgid << PAGE_SHIFT,
+ 				      1, PAGE_SIZE);
+ 	else
+-		rc = ionic_pgtbl_init(dev, buf, rq->umem,
+-				      rq->q.dma, 1, PAGE_SIZE);
++		rc = ionic_pgtbl_init_ring(dev, buf, rq->umem, rq->q.dma);
+ 	if (rc)
+ 		goto err_rq_tbl;
+ 
 -- 
-Ralf Lici
-Mandelbit Srl
+2.43.0
+
