@@ -1,78 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797015513;
-	b=TfYRNdsCHT5029VvMLixg4+sQvDBphJTVnYPQcBT9G5awQrY50ERydxNtyKrPjA/0LHK
-	 4uinazNB17+vicGrXVoLkyRK087V3uHcIghMQOMvABm3eqws9faHstk+K05sNjjvBlC4G
-	 O2UOjTaui4flt5sM2uhaUBjP/4wYB14PN2fAHCA6QeynCPMAEovDbENo43D+ZQQ+hUzAn
-	 xZTOtz2fQJ3tJ6xIm+Ahxv6Ke/yJGvlOdh9nQDWVymnK9IR7jcUhT583gA79n7ZLD4jMZ
-	 uUu5j0Yv+zhTTwDHg6dnOEJIWwPHJY1eGt7usDVuhZ079Cl8j5fYp7/TdJaIBHqyqoA==
+	t=1797015651;
+	b=z9c0Y7ySVf2TFeGqt14cCn8xYSHTYlKkC1l05iZFYdab6aq3VfznOVOBC6ORDfqPnJS/
+	 ebwhsA7sQ+9AriMSgv/Osvg7hTePRklu/Z55jmEdJmSIR/8wQ4vt3N+ZvO/MSNSjuACxk
+	 f86fwxAsGeeTGO5J7yDgLsVaYEuevg698JtBbh7tktK8Y6aWLqOB93hv1UZlCkQgT7bco
+	 0iFrRJ6PbJlzNpd/owB7U38Av7fEc+i75e8fa0pFwc4uWrzbIR2Tz4bY2yj6aKDMRieui
+	 1NI3Tg4+t7iTMWqupeS1fPzYJGYDbrbHh92VMssMhy3SSfv7xwXHPgEjXY9Wg3hiibw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797015513;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Ol+4Tk+lhgTI2WtSQ8xUuxcQmt2IPc17gPee0qzha+8=;
-	b=a9yDLZXngbsg8Wbh2Swi462EqyYuA8RRNYmjdAf0VAq4Ki2yJHfi3hVCJXPvmGDkEqBf
-	 RPNxZCBh93PF/INIeCtzvDE21RYhDNsxq4l2mq7mkZ1Hi/odOAr+szMOxeB76r1dB9UpZ
-	 hYKMKEVvaLaSWOo5p2u0gP0HqB36qEs+d4YBAHJkQpl9nNRKfeL3ToGtoPBJXLIdr6V+x
-	 CdpwwqXr9zclXM+CzPvmXngX/ToCGKL7D+bhMksQiE3vKdW39OqTv2KeEy1ix3rx+QwNG
-	 qYuM52Vl5lQWCOeQAKNaNmtFq1UggR6kuYR/u1A1RazviCyQgG5DL10X6sMn2jrPcMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797015651;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=NgKyobVX6x0HL9C6IYFZOAkh0NEKnjXINTSN2y6JtO0=;
+	b=eXI+1TLC2qr+3DgNKUjAgohnx+6Ia/YlpbYprZJhEzaNDAb51CwlpUd8kzWUN7FBXdCh
+	 jw+dFY4PBVv4Ys3Evwua9199EOY8geV81hwEq8ADuKRrQa9hNJrreOe9NO040ht44g8sx
+	 12T0Inp/4Bg5adMn5gIpowcP98LxbcXyDyDVQVzje0IVTUAb9/r1dYo0G6UXck9A6sDjx
+	 lOqOy158aZuHfMxAVg+E8aczfN+XOcUZYHHbe93kp6cf5vuWD8iiFnJhWRCut+PSlZJ2d
+	 eEq+viH+WogFAm7A6g4glasAYChr3P9/jkTqh5oCqGhmelHv3omRjnLQUBvOyB3b6Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mtTtf5Uw;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PicyoWMH;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E45A3606A327;
-	Fri, 11 Dec 2026 18:58:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E45A3606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4415A606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:00:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4415A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mtTtf5Uw
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PicyoWMH
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-33713e5e6daso1233360eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:00:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797015513; x=1828551513;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=Ol+4Tk+lhgTI2WtSQ8xUuxcQmt2IPc17gPee0qzha+8=;
-  b=mtTtf5Uw4gSPehREfh8gXxTAjEgFCGokbclZV90PJTP3UGHRLPKxhHvi
-   INSnPelux88J4vmV5Wjkqf4Kq+5hVWtodXu1JHXZK4x8qmLZxnOA9i5Wg
-   tIYaFKI+IKqSQwt/KaRF7sg7m/w3C1SrR2AWawjm3Jg8al0qbPXYzNDNB
-   s6TmUv1NRNPMHmDgWZBeRnLaeYeHXhm541QLjkGchDzhEEz4xE3QjgCbr
-   YFElK6QOgxeMDgdFYXCTqph9QG/Dq6S78uYfXlEIhobhaA9an2L8Pyw25
-   cpG8XdjA4ZXBzl4KiazvyNEebIRs/5+Xj1Anwu94lIVVoAT0jWiEFcnvv
-   w==;
-X-CSE-ConnectionGUID: RYfD+v6tTn6QXNQLv2YRSg==
-X-CSE-MsgGUID: o4eK218UTdmV01SPZM4/aQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6050673"
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="6050673"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 10:58:32 -0800
-X-CSE-ConnectionGUID: Cz+abVFzSkiD5zxkR1LzUA==
-X-CSE-MsgGUID: slWb+/+UT5KFmb7RggCrgw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="16135464"
-Received: from spandruv-desk.jf.intel.com ([10.54.55.20])
-  by orviesa001.jf.intel.com with ESMTP; 11 Dec 2026 10:58:32 -0800
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-To: jic23@kernel.org,
-	andy@kernel.org,
-	dlechner@baylibre.com,
-	nuno.sa@analog.com
-Cc: linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	Shan Rizvi <shan@rizvi.nu>
-Subject: [PATCH] iio: hid-sensors: Limit the poll interval when powering on
-Date: Fri, 11 Dec 2026 10:58:10 -0800
-Message-ID: <20261211185810.1284103-1-srinivas.pandruvada@linux.intel.com>
-X-Mailer: git-send-email 2.55.0
+        d=google.com; s=20260707; t=1797015650; x=1797620450; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NgKyobVX6x0HL9C6IYFZOAkh0NEKnjXINTSN2y6JtO0=;
+        b=PicyoWMHEYCGT9+ACJ0spbiaUYdwqvMbFYxFNxIkUzBKSVPZSehzHKqGrVL8YrI4mW
+         fx6LJTBi/6mATZ4izxFSDFW0hOikpzE7hv0mfCUBIG1RMlipksEX1cKj8cQdeBHg8N2h
+         OKSRH86Zs2GhP90M8BuIssrRRriuIikwxmR3u2UcpOTJUn+dz9HHcvwknLO45+IMkczI
+         +BH03thdkir0FKVq1w0iarvt3DMlWbwWL69dKFqP1/8j2EzW8JZfftQutpKKiJtJn1ey
+         KQMxbNAv67Q+5R+bcCIfhWLJjIdph8e3RyCNH5efDionKCtchpxjIK8GmMnPrXSmDRys
+         sk+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797015650; x=1797620450;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NgKyobVX6x0HL9C6IYFZOAkh0NEKnjXINTSN2y6JtO0=;
+        b=cXOLlp5HRlyLPHk3f/NLWFZ2zITrWZr+9dURtmPnJHyxDxsYaKztbFv5d2rqOsPtJz
+         +zjpGmJL4PNUaLZDxwjVXoZEehJEJZHfyxVWBHLa2867Kl3HfoTt6KFJf7x97YkIf8oo
+         bNLLQeqftZzc0HzqFeVf2/smufog1DKmgX01ZVml0/C3P+JKZLmru0sXi9l+nnwgSL90
+         /cv2qB1LmLO4/rBptHu85HyVUN9P6V89kUSmCgLJKSm88YJi8VUDqqYkFyhanPRxwTzX
+         XvuoEB7EUDnxBUk6BK6LC9GU+TYrfraBn1yppiZ7Mh6ZfIWf5nUv2m0uHxnqvhFOkXre
+         dG7A==
+X-Forwarded-Encrypted: i=1; AL+hErF8bpNYuXmXSWRwqXTO1IDDxTaWphV3WsvKSze7Ug7dZRfS5KetB0v33Y3PRa0h2w4U4Pdz87DN5sDzVH8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGzaSkuagwS0s+msUtnk6+m+AQuUQW9yj7PiHoGev178aA+/du9
+	02frDAga+ZQuo5oM+vBLPTOt3nZVRTapoBhwagxEBxIE1mKcMSFAVoH94HoGLJI3G3Nw9xWKWwx
+	BB0I8Ens6Rv97Wq+dIWRdmAi4sA==
+X-Received: from dlgw2-n1.prod.google.com ([2002:a05:701a:cc82:10b0:19a:9ffd:b30e])
+ (user=almasrymina job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:7300:6d03:b0:387:5b70:dd40 with SMTP id 5a478bee46e88-389e36219ccmr3299674eec.15.1797015649970;
+ Fri, 11 Dec 2026 11:00:49 -0800 (PST)
+Date: Fri, 11 Dec 2026 19:00:46 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,84 +75,80 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261211190049.1029532-1-almasrymina@google.com>
+Subject: [PATCH v4 0/3] vfio/pci: fix huge_fault write handling and add selftest
+From: Mina Almasry <almasrymina@google.com>
+To: Alex Williamson <alex@shazbot.org>, Peter Xu <peterx@redhat.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Cc: Mina Almasry <almasrymina@google.com>, David Matlack <dmatlack@google.com>, 
+	Shuah Khan <shuah@kernel.org>, James Houghton <jthoughton@google.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	Raghavendra Rao Ananta <rananta@google.com>, Simon Song <xinmengs@nvidia.com>
+Content-Type: text/plain; charset="UTF-8"
 
-When a sensor is powered on, _hid_sensor_power_state() waits for twice
-the poll interval read from the sensor, so that the first sample is
-available. On some platforms the poll interval is not initialized and
-has a very large value. This results in a very long sleep in
-msleep_interruptible(), and the user space process reading the sensor
-appears to hang.
+Fix vfio_pci_vmf_insert_pfn() passing write=false to
+vmf_insert_pfn_pmd() and vmf_insert_pfn_pud(), which causes an infinite
+write page-fault loop when vma->vm_page_prot starts read-only (such as
+after soft-dirty clearing via /proc/<pid>/clear_refs in CRIU or live
+migration), and add a companion VFIO PCI selftest covering both
+read-then-write upgrade and initial write faults after clear_refs.
 
-Raw sample reads time out after 5 seconds in
-sensor_hub_input_attr_get_raw_value(), so there is no point in waiting
-longer than that. When the poll interval is more than 2 seconds, set
-the poll interval to 2 seconds, which limits the wait to 4 seconds.
+Changes in v4:
+- Rebase onto latest vfio/next (1b9f56d5675f).
+- Patch 1/3: Clarify arm64 without hardware DBM impact in commit log
+  (avoids an extra minor fault rather than livelocking); collect
+  Reviewed-by from James Houghton; no code changes.
+- Patch 2/3: Validate in vfio_pci_find_mem_bar() that the matched BAR is
+  actually backed by memory via complementary pattern write/read-back
+  while temporarily enabling and restoring PCI_COMMAND_MEMORY, per Alex
+  Williamson and David Matlack.
+- Patch 3/3: Check /proc/self/smaps on the BAR VMA for "sd" in VmFlags
+  (present before clear_refs and cleared afterward) instead of checking
+  clear_refs write() for -EINVAL, preventing false passes when
+  CONFIG_MEM_SOFT_DIRTY is disabled, per Alex Williamson. Also read
+  runtime hpage_pmd_size from sysfs and check THPeligible in smaps, and
+  verify write/read-back of inverted and restored values on both
+  sub-tests.
+- Drop David Matlack's Reviewed-by tags on Patches 2/3 and 3/3 due to
+  the v4 changes.
+- Link to v3: https://lore.kernel.org/kvm/20261102230445.3993629-1-almasrymina@google.com/
 
-Also when reading the poll interval fails, hid_sensor_read_poll_value()
-returns -EINVAL, which is passed to msleep_interruptible() as a huge
-unsigned value. Don't wait in this case.
+Changes in v3:
+- Add Patch 2/3 introducing vfio_pci_find_mem_bar() in libvfio to locate
+  a memory-backed BAR (or range within a BAR) from a table of known
+  devices (starting with QEMU's pci-testdev 1b36:0005 BAR 2), per David
+  Matlack.
+- Update Patch 3/3 (bar_write_fault_after_clear_refs) to require a known
+  memory-backed BAR >= SZ_2M via vfio_pci_find_mem_bar(), zap BAR
+  mappings via PCI_COMMAND_MEMORY before both sub-tests instead of
+  re-mmapping (addressing both David Matlack's and Sashiko's feedback),
+  and leave PCI_COMMAND_MEMORY enabled afterward.
+- Link to v2: https://lore.kernel.org/all/20261101062049.998160-1-almasrymina@google.com/
 
-Fixes: 2b89635e9a9e ("iio: hid_sensor_hub: Common PM functions")
-Reported-by: Shan Rizvi <shan@rizvi.nu>
-Closes: https://lore.kernel.org/all/179591783777.39.15448655394533903125@rizvi.nu/
-Tested-by: Shan Rizvi <shan@rizvi.nu>
-Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
----
- .../common/hid-sensors/hid-sensor-trigger.c   | 32 ++++++++++++++++++-
- 1 file changed, 31 insertions(+), 1 deletion(-)
+Changes in v2:
+- Expand Patch 1/2 commit log with practical trigger scenarios (CRIU /
+  clear_refs soft-dirty clearing) for stable backport evaluation, per
+  Alex Williamson.
+- Drop the Assisted-by tag from Patch 1/2.
+- Add Patch 2/2 selftest in vfio_pci_device_test
+  (bar_write_fault_after_clear_refs), as suggested by Alex Williamson.
+- Link to v1: https://lore.kernel.org/all/20261024015540.538758-1-almasrymina@google.com/
 
-diff --git a/drivers/iio/common/hid-sensors/hid-sensor-trigger.c b/drivers/iio/common/hid-sensors/hid-sensor-trigger.c
-index 60808e2430ca..33d38ea7b308 100644
---- a/drivers/iio/common/hid-sensors/hid-sensor-trigger.c
-+++ b/drivers/iio/common/hid-sensors/hid-sensor-trigger.c
-@@ -82,6 +82,36 @@ static const struct iio_dev_attr *hid_sensor_fifo_attributes[] = {
- 	NULL,
- };
- 
-+/*
-+ * Raw sample reads time out after 5 seconds, and the power on path waits for
-+ * twice the poll interval. Limit the poll interval, so that the wait is within
-+ * the timeout.
-+ */
-+#define HID_SENSOR_MAX_POLL_INTERVAL_MS	2000
-+
-+static s32 hid_sensor_limit_poll_value(struct hid_sensor_common *st)
-+{
-+	s32 poll_value, value;
-+
-+	poll_value = hid_sensor_read_poll_value(st);
-+	if (poll_value < 0)
-+		return 0;
-+
-+	if (poll_value <= HID_SENSOR_MAX_POLL_INTERVAL_MS)
-+		return poll_value;
-+
-+	if (st->poll.units == HID_USAGE_SENSOR_UNITS_SECOND)
-+		value = HID_SENSOR_MAX_POLL_INTERVAL_MS / MSEC_PER_SEC;
-+	else
-+		value = HID_SENSOR_MAX_POLL_INTERVAL_MS;
-+
-+	if (!sensor_hub_set_feature(st->hsdev, st->poll.report_id,
-+				    st->poll.index, sizeof(value), &value))
-+		st->poll_interval = value;
-+
-+	return HID_SENSOR_MAX_POLL_INTERVAL_MS;
-+}
-+
- static int _hid_sensor_power_state(struct hid_sensor_common *st, bool state)
- {
- 	int state_val;
-@@ -103,7 +133,7 @@ static int _hid_sensor_power_state(struct hid_sensor_common *st, bool state)
- 			st->report_state.index,
- 			HID_USAGE_SENSOR_PROP_REPORTING_STATE_ALL_EVENTS_ENUM);
- 
--		poll_value = hid_sensor_read_poll_value(st);
-+		poll_value = hid_sensor_limit_poll_value(st);
- 	} else {
- 		int val;
- 
+Mina Almasry (3):
+  vfio/pci: pass FAULT_FLAG_WRITE to vmf_insert_pfn_pmd/pud()
+  vfio: selftests: Add vfio_pci_find_mem_bar() helper
+  vfio: selftests: Test BAR write faults after clear_refs
+
+ drivers/vfio/pci/vfio_pci_core.c              |   6 +-
+ .../lib/include/libvfio/vfio_pci_device.h     |  10 ++
+ .../selftests/vfio/lib/vfio_pci_device.c      | 129 +++++++++++++++
+ .../selftests/vfio/vfio_pci_device_test.c     | 152 ++++++++++++++++++
+ 4 files changed, 295 insertions(+), 2 deletions(-)
+
+
+base-commit: 1b9f56d5675fb1118f75bdb6d0f58d2d3aefe5c0
 -- 
-2.56.0
+2.56.1.987.g2ec0ab4260-goog
 
