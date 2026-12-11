@@ -1,108 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009398;
-	b=lEDUOBVHrKmhUIFKkculONYldYTR+9NRmyvu2oj0miqK2ZmPu6yCamZ8vFTmlZ/QFjds
-	 TnAT6D3VooR54+5/9sGhr66qgosqkyUq0xznezHFujF1V8ScyVcTA+KBJUsYIVF1q8qEc
-	 PA03FxzXflaVFa3bYqnBctdsDEHvF+lgzB4nYlxhJkgn/G4FTNWC0jSZgqTb9QdPa4fjD
-	 RCcQuG+qKQmZMIjrmK3ciinlgXBBexM+LoWP/KvFWq5pQxQP7Pm+xZo05PGUWqtJtn0Za
-	 K4QSMQ9tQeTM12fAAAD7RB9z8wQOemLEXcDjiD11nTWo8S8qxDIokodKaF0hlRYQSag==
+	t=1797009399;
+	b=r2dAOIcdX/O9Qx/cQAIbCQ8gThBNGiO5buPd4SBrg2dWIuAXJI3BwqKQzVAdfTuzF4xc
+	 4mMWjc7+3OXW4lG7LZXmhFh0BM+C3hokM847oH3/0Q/0jSs6VRWUyFdDdimBgQyYBsOby
+	 2HHahE/WuCi9+V0MdDoT3EsS0c+F+aNKlRxwzluduQFZwO3HsEPyNmooOJaRl3LJRR0pZ
+	 m+31nqYBnVGH3/6+qpQY4/lFjdJX/yi1aZhOA3ttGlCvemy473gBIL1jFEyOXxGXMe36x
+	 b1fIMxRgW99f2g9v7bxz5T87JOQnOoVDq3CZM1bZfF0yxmslMnb58cLEuo2iZ1lLgFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009398;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=DZHtRBGwqO/O7vIQP3f3r9JxDlA4IiKUbyz6bKktUW0=;
-	b=VKOfR8HwM3r0lPkvtaKPAvx5xA0j96zlF2IMiFuYROotvlI1j2sw+Z52gm+TgdIJOsFD
-	 CCwvefeI000MgykWI9sIV1ZMUWl6g6ZT0ehZTRp4nlmXYBXRrlVXgtD6K9wynwmHIvPBz
-	 oUTLqyqjnfm93PNn9xnEzhlb6pUAjxWXoniOeJsVSwYhUWOt2A62IALDR+px83G1NlPyb
-	 Uy35anYJCJwzMGHsU5GI3eUvbMozs4d5ecn4zgVJjvGm141LoY7PGKzC+n1tQwRCtQAGG
-	 8QYBc5KEPJpFAUCefu/TdULCM8Q1psSh5FpLDZEwtTY4kDjtJkXgTEej7HEdpdL142Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009399;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=e/87GrPA8c4M/F46+oyO38vFp6sj2tDgkvdTVrhQ1cY=;
+	b=LqQ0QLPIPcT+aavXTFi9Vr/kOcGJ25jqMYEgs52bZx+Cd73Qm++CZ94b9VTX8YLa7TC6
+	 0nJ+MW8dtkZwSkl4hLvwS/IPWBCn204WyrwGgNDuuVsdG0zkb1Ew9lRscSjIFj4HYsocG
+	 5oCr2iOEov43gsyLn1aRF1dGkBtyJ/bj6u9vPecnqeGH+UiA3x4FWo6Y/ciID440Kjbyl
+	 DQzquf/yBFSdQnjWR9kFKrDVPc2+yTjHJ155gyrfSzn4mh1xNbE3LF5c0Ps7Kcq3DW2KN
+	 3H/6/yptoH6xwTCZrDqgqSa+5hLVnM4em0UE6t8L61GeXMqn3WNrhxsolIhdxfAx+hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Yw6oB+AT;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=PXnHY6Mb;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fh3YM8JZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ECF9606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:16:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ECF9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77905606A325;
+	Fri, 11 Dec 2026 17:16:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Yw6oB+AT;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=PXnHY6Mb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797009397;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=DZHtRBGwqO/O7vIQP3f3r9JxDlA4IiKUbyz6bKktUW0=;
-	b=Yw6oB+ATCXEhzBk1WFkgs0ihOYiw16NpRzJ3noZP1yzr/oQOC/+IY1R/JxP88QVFcTBzT3
-	DKtd3QwmOVlo11JfqKZSIKWgLqx19miAAAPgvL2ziA3L1X3e/1xL5yOevGBId8Z4ZK0rRF
-	GiseKs+CAY7optwYDxyj1UJbLh5tpu8=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-295-qm_-tTaQOei15TO-uAc9xQ-1; Fri, 11 Dec 2026 17:16:25 +0000
-X-MC-Unique: qm_-tTaQOei15TO-uAc9xQ-1
-X-Mimecast-MFC-AGG-ID: qm_-tTaQOei15TO-uAc9xQ_1797009384
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-49d70f45b22so719120f8f.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:16:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797009384; x=1797614184; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DZHtRBGwqO/O7vIQP3f3r9JxDlA4IiKUbyz6bKktUW0=;
-        b=PXnHY6MbiESmJxM3DIqTCNMsWulexnGcwzJEZu2H/L6JpsnQn7BeFtqiE+tkdOOHtT
-         bMaI232p4caGfWG6vXSdliOIUpxDG2QDNmTxUVeAwiC53DJvrlPDBdJKwFAa/AdmESGz
-         jahQyQttNYbDymbmKZOx340QxSWPDzqMUo8UbhKCCc4qIbFYMRAsQEDJ5kfvgYnTCBRU
-         TFSPVporrp960p9sKP/pDv8EgYQLWKjf1Q8cPAr5cKMlRrS1g1H+SZwqFHU1008T5IPB
-         UmBIaqrx2Ze+ZtcKs7N081+zcL38QYAJCKKhX5b78pQjzuHAQGL0jbOwhtS6kDVLe8es
-         KWYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797009384; x=1797614184;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DZHtRBGwqO/O7vIQP3f3r9JxDlA4IiKUbyz6bKktUW0=;
-        b=GuKrT7VNNhpAvSsuqZ0O7SFwrUy7xyG2kuhF+p5AsoFyr6q4ngkBmIHnrEcXBF6KG2
-         4HUFCh5jpL/wJMHf96bMjYW0vee79NvoAtV6PVYzUPry2jCK3qE7+JH+zY3oLuSkkpUp
-         8/hpMksc51h/szUeIK1IuLL1EmOnw4ZnZCgQB4FcjgAht+YX+3dSM6KtMSZHlSyletTs
-         ri8ER8WfIN7dynFR9GVmWUcfkEL0J35k4sCscCNQYX64UxRAVx0Lw0x6KfceZS+fF8L7
-         eqxz86+By2blc1lB7FzGraWa8ovDnNj0YQ94tDjNHor30QcQ4cYRBtD9BLt5EvGEk7fW
-         W55A==
-X-Forwarded-Encrypted: i=1; AL+hErEFO103fA7XWWsht/npyrNWc+PqXUntu4+vlZLG5GkSFVFyRCZhwUKj4IB4WYN927e9tXzyx8BrfO0KA1A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFrm7m7nonrqKt2Tu83rzAN3s2ZzWsWjtoIrTNp9vpCdk5HzwuO
-	eqya/QcmMjozRR+U0LQomP3wDHNsU7A3J5NSvtk3W0DlnNKJ3Fmq4+i1VjueopV4HXY3Bet1vME
-	6TPTD91Oj97mCxouQEqugU09GunbvymV6rZSe0NRfLvZ+ukpf+Gmrh2wCPXRKQ3GJ9w==
-X-Gm-Gg: AZFdTZfDpLHEEFiF7MuIg+aNAutAkDDRvVZF9mhY6yEwHcWkOgKkXzkfVck5KgpWnug
-	l0NQdXNA44Ffn6sY6GebGmKVyim3/n/7LrnJ/U0k5byxr4zrn629RXyUCD3jh0e4svXjTpihcug
-	HEC6n7m9A+JNLOd07kg47f5NoYQOU1PL+F40Woyf7/eu+os9K3gFujBLZPwidX8vI3kT3pRxyFh
-	24U7YfmNqjfG1y1GDEvtqvzgz57ANB4dQTIMy/I9RFu7KU5OuxzIBQP86XE45KWaPiC2No7jgxQ
-	pg/lykMfeiLBGExjKMLAorMaINqIXdtlisBvsb3e/TCFi61NhWo1H/nz/0E8FMpfjc4R0MebZHQ
-	k9cCJngu8DkV1UnFGZDePJv/qvcHpgyA9n70yz3/Vi9F8u6go7xYMvEOTtqz/wQbIn1ZTwE0e/z
-	1uGB1x2RJFHxgsTNg078og1/Xz+6eAEyzgBQLyhy2R8jGx
-X-Received: by 2002:adf:e010:0:10b0:4a7:5873:c65b with SMTP id ffacd0b85a97d-4e33f40c946mr4593157f8f.47.1797009384017;
-        Fri, 11 Dec 2026 09:16:24 -0800 (PST)
-X-Received: by 2002:adf:e010:0:10b0:4a7:5873:c65b with SMTP id ffacd0b85a97d-4e33f40c946mr4593090f8f.47.1797009383592;
-        Fri, 11 Dec 2026 09:16:23 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34253313bsm6033726f8f.40.2026.12.11.09.16.22
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 09:16:23 -0800 (PST)
-Message-ID: <f841ff10-27cf-4e61-bd3d-24e66f40e8f4@redhat.com>
-Date: Fri, 11 Dec 2026 18:16:21 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fh3YM8JZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A64FF1F01564;
+	Fri, 11 Dec 2026 17:16:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797009399;
+	bh=e/87GrPA8c4M/F46+oyO38vFp6sj2tDgkvdTVrhQ1cY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Fh3YM8JZL90K5UlVnkCvm7xm5m4HMToyXyPVshTWoJdh5oshmfXpno6L6nux0EVf3
+	 lwYkCWXEGBSQsW7jCMNjgZ2nLXXhKU/IJ5rZZeUbiWHyeS0+xJm50ft/sUHMg0Lyq0
+	 HDshKUmZlKSaWD96LHC+/4w5om6LF2QQVyuqFC9SCcU7g2sxvW36fbbLfc7jq2P9/R
+	 5YHgsOmecht9ao39ciV/iu5swTAcrVB1/1IwWIDFUqYFJuB9HssriFSseR+LLuheCs
+	 2q6LvxrY5ET0kk/A7Vi0L4jxGQv+3t5WiSO/ROef56QStvXTzTsgxmd3+kq+QI5RET
+	 ZXTHZp3myyZmw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Paul Louvel <paul.louvel@bootlin.com>,
+	Evgeniy Polyakov <johnpol@2ka.mipt.ru>,
+	Kim Phillips <kim.phillips@freescale.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	linux-crypto@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 09/12] crypto: talitos - Check dma_mapping_error() in AEAD setkey handlers
+Date: Fri, 11 Dec 2026 17:14:16 +0000
+Message-ID: <20261211171522.144882-10-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261211171522.144882-1-lee@kernel.org>
+References: <20261211171522.144882-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,57 +65,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3] net/mlx5e: Prefetch the packet a few strides
- ahead in the linear MPWQE path
-To: patchwork-bot+netdevbpf@kernel.org,
- Antonio Quartulli <antonio@mandelbit.com>
-Cc: netdev@vger.kernel.org, saeedm@nvidia.com, tariqt@nvidia.com,
- mbloch@nvidia.com, leon@kernel.org, dtatulea@nvidia.com, cratiu@nvidia.com,
- joe@dama.to, acassen@corp.free.fr, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me, linux-rdma@vger.kernel.org, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261211103028.119482-1-antonio@mandelbit.com>
- <179700900466.821363.5041826887526800463.git-patchwork-notify@kernel.org>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <179700900466.821363.5041826887526800463.git-patchwork-notify@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/11/26 18:10, patchwork-bot+netdevbpf@kernel.org wrote:
-> This patch was applied to netdev/net-next.git (main)
-> by Paolo Abeni <pabeni@redhat.com>:
-> 
-> On Fri, 11 Dec 2026 11:30:28 +0100 you wrote:
->> Without cache injection (DDIO/SDCI), the first accesses to a received
->> packet's headers and skb_shared_info are DRAM misses, and the
->> net_prefetch() in mlx5e_skb_from_cqe_mpwrq_linear() is too late to hide
->> them. This caps the packet rate of a queue.
->>
->> In the linear striding RQ path a packet takes one stride and the device
->> fills the strides in order, so the packet MLX5E_RX_PREFETCH_DIST (4)
->> strides ahead is known without its CQE: prefetch its headers and page,
->> and the line its skb_shared_info will use if it has the length of the
->> current packet, as in bulk flows. That line matters when every packet
->> becomes its own skb: TCP inside an ovpn UDP tunnel gains 34% with it and
->> 4% without.
->>
->> [...]
-> 
-> Here is the summary with links:
->    - [net-next,v3] net/mlx5e: Prefetch the packet a few strides ahead in the linear MPWQE path
->      https://git.kernel.org/netdev/net-next/c/c8324f589658
-> 
-> You are awesome, thank you!
+aead_setkey() and aead_des3_setkey() store the return value of
+dma_map_single() in ctx->dma_key without calling dma_mapping_error().
+If mapping fails, ctx->keylen remains non-zero while ctx->dma_key holds
+DMA_MAPPING_ERROR, causing hardware DMA failures and invalid unmaps.
 
-FTR, what really happened here is that I applied the v2, posted long ago
-before noticing (the identical) v3 on the ML.
+Check dma_mapping_error(), reset ctx->keylen to 0, and return -ENOMEM
+on failure.
 
-The bot got confused and assumed v3 has been applied (way too early).
+Fixes: 2e13ce0812c6 ("crypto: talitos - DMA map key in setkey()")
+Closes: https://sashiko.dev/#/bug/linux-073ed984-987f-4960-b325-a787c4119f2a
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/crypto/talitos.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Hopefully not a big issue in the end.
+diff --git a/drivers/crypto/talitos.c b/drivers/crypto/talitos.c
+index 8623628f8f0a..e68addffc269 100644
+--- a/drivers/crypto/talitos.c
++++ b/drivers/crypto/talitos.c
+@@ -987,6 +987,11 @@ static int aead_setkey(struct crypto_aead *authenc,
+ 	ctx->authkeylen = keys.authkeylen;
+ 	ctx->dma_key = dma_map_single(dev, ctx->key, ctx->keylen,
+ 				      DMA_TO_DEVICE);
++	if (dma_mapping_error(dev, ctx->dma_key)) {
++		ctx->keylen = 0;
++		memzero_explicit(&keys, sizeof(keys));
++		return -ENOMEM;
++	}
+ 
+ 	memzero_explicit(&keys, sizeof(keys));
+ 	return 0;
+@@ -1027,6 +1032,10 @@ static int aead_des3_setkey(struct crypto_aead *authenc,
+ 	ctx->authkeylen = keys.authkeylen;
+ 	ctx->dma_key = dma_map_single(dev, ctx->key, ctx->keylen,
+ 				      DMA_TO_DEVICE);
++	if (dma_mapping_error(dev, ctx->dma_key)) {
++		ctx->keylen = 0;
++		err = -ENOMEM;
++	}
+ 
+ out:
+ 	memzero_explicit(&keys, sizeof(keys));
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-/P
