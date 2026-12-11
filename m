@@ -1,68 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003880;
-	b=PGGHKpMcRLAvLPPAl3hWPopXkVS3u6bXEfi5XtKvRSxCc/pSBQXOo6x1J2xsUSZoezru
-	 mI15cvSAfWFLO+qp04MzXkhr9AlbkVbz+gQdjHuNJjGNH7AgegpSoy74kV1wILUhvjRmp
-	 AINCiuGB3iDf9ylbQ76pjQlRLGtO3kw7HlBH+TBkDc6ylFsjHwIj0Qf/BT1wFNtCgNWFG
-	 21O2n6inOyIpsZOk/RosTs+vYBpBDxtc0+QRD3Ok7sZFa2Klwb0Mr5AWZcwnLSje4P5iI
-	 eoYHSdVNH5k6TbeVEhfuKlHtRXZd8bnhki7KW+YDEHv4Fytxi90ms+Ta9ESIQQzkngw==
+	t=1797003895;
+	b=I9/D3oqnqUNoQ8arhvL2XHkXnGWVw7EwNpsi9Ss0J8wtVMV0QpVU2RtyX3lnuI2tdJSv
+	 CdZSd1LDr3jGXnNy4cbtPlHU4Mmdddvm3+RXY/1cqsUwQaXa9g3Wl1LG7RatDQHe/7x9/
+	 tXCnISaqr1ly2S4vCpaqSDgov14shGF3sQqEldm7ELZml0OqX66Hn9PiKY+zOPNt2lzWM
+	 r6aoMDsAT3t16cKJ5Q5SmDWSIUTGcYvYuCSivbV1TbOpY+hdgP50UJrLfy4T8pXj66Lbw
+	 3hnB8W3z4MdAkQm4JGiCNUjNK2OGhz/9IWytnkPVMgJJXS7Ewl9s2LaKDIgvjlgsNVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003880;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:Date:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=YhOjr16tppq2w4cvAPydhdQAb6PLlWVvsGYshihffv8=;
-	b=Lk20hOL2OjDeIBJpLxJyjWrWUjLouEb5t8HptZD/VdBouuAq0S1jbwyZt/JbvmUBjyB+
-	 hZ2lPyDpaOik8gTrqbdSIddvLM/a7KNe33MzXSmttqa8J41LpnAGa52VZpez+2E+7Ctsz
-	 ka7Ne5/0w7Pzl3PeNi9CXkRhLY0ICswlik9HloaEeVmR5T+1w6iDgcymDKau5iLSoUSq1
-	 1pRCwSdreSrxlWDoUaJnOIrbf7jxl0iXdnYEpDHiwl2obJNvyLQF6ex3gsb8oSqSFaU7b
-	 2M6h+1yNSPBpNMhJk71csevvejOzstCP31LJTAr7QeJ2bmFvypVmH8tvEehOnb1Awfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003895;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=k4PODutta/WlRBg4JGVRqkqlfPDq41ytPrGN5kIu+Pc=;
+	b=q2DSI/Yl31yXwgpG9tJO5Xh6YZ9R7N3K1Lsxs+FTc6AlBp6nVPZSDwJ8Y0j9/2V+Uh4o
+	 SnYJtxW5ImT2p9KjSgByz9IIilu1jvsX+XGZ7w/SqBd50PNsN5+gMCdfZ3NoUT2Rflr66
+	 0sdyaWTWgQvt7aiNXcmPRmEowX2HKyaB55hfkqGT1aORefybyILnh/tH+UaM0Efh+D54a
+	 9hQOH5EGawzHuMjZXPFLFJ0pNxZLUpue7dNDf0y9Tv0Ykx6ESRbcyJ/maaYVpcDvO3MO4
+	 8MQK+IWrARpWWBEaBnx/XKFEBGuiLCAPeoDnEeGAVH2Iar9kBylakMZjYcb5vTQ2jzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Whc1BkdR;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VGB22iYP;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD3A606A329
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:44:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DD3A606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA285606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:44:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA285606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Whc1BkdR
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 77197C000A4;
-	Fri, 11 Dec 2026 15:44:52 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 5599C60223;
-	Fri, 11 Dec 2026 15:44:37 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 849FF11ED0BBD;
-	Fri, 11 Dec 2026 16:44:30 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797003872; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=YhOjr16tppq2w4cvAPydhdQAb6PLlWVvsGYshihffv8=;
-	b=Whc1BkdR69nqJP8nuymzBqIIUNgr7B5ntPJFJT9S48+ARsKaIrtRIHXG7+K4yRniGozoVm
-	i63LO8WumkO5P6Js3RZmBlTPZFqIglt4GN5RuYbaA+Uq2TvPJt42XMm6NAJpwaAqj6rX4+
-	EdpYozR2fwiqAgeNiUom4naSpWzsWasAGvjjonfV7CgTe9Hibl0/03C6bZ8ZyYgXn9l444
-	ka5vJ3MTgFgxWxVqrhC3RUh3CWmQ5ER8bZLkGjL6nowcwfKo7SHla0237RbuaJzetCaoPC
-	Rk28pTD9eVi3pcjJaGhgOTSABP8kEA52o2DCeI7GjK/CBc0RiLYr6ik2qhfk4w==
-From: Gregory CLEMENT <gregory.clement@bootlin.com>
-To: Michele Salerno <mikysal78@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
- Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, linux-arm-kernel@lists.infradead.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, Michele Salerno
- <mikysal78@gmail.com>
-Subject: Re: [PATCH] ARM: dts: marvell: armada-385-linksys-rango: fix wifi
- card resets described as LEDs
-In-Reply-To: <20261023175302.2102555-1-mikysal78@gmail.com>
-References: <20261023175302.2102555-1-mikysal78@gmail.com>
-Date: Fri, 11 Dec 2026 16:44:29 +0100
-Message-ID: <874icj3jqa.fsf@BLaptop.bootlin.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VGB22iYP
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8e3ec810d05so150967b3a.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:44:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797003894; x=1797608694; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=k4PODutta/WlRBg4JGVRqkqlfPDq41ytPrGN5kIu+Pc=;
+        b=VGB22iYPqWNA7zB09cX4WgbuIGFEHWfxpVTNvo00oa+skueKTh9HZ7x8GGssDulMsG
+         +UBNMsOI0CiNE2UxJuYkqZErGEDvIICM6/BJV8kle7hJtCoH4s7zp8GWPUCaWOCvxVVG
+         brMmAPicBnXUxVq5UOKm5C/2tdXzs3pEBa2Z3DL38N8adBl0Wd/5hb6i1P3Z6mf1a/Po
+         MaMp2GWT7RZvkk6Et5z+IXp+I5l7IhZow9IFQuZfFgfWkNGtTOnDdOfQsHeVx7G1jIps
+         8Nil1e5x7u9jDC8UMaiBkQWZ/v8UdkAHjIHOfxZJUzYYljuQVBhm5Jnrjg6T4m2Grwpu
+         zHdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797003894; x=1797608694;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=k4PODutta/WlRBg4JGVRqkqlfPDq41ytPrGN5kIu+Pc=;
+        b=2guKrvQjNuO15nVJpslkG9IBnY+yC7FRLKtHFDsrDxpN0xl7GwmcG2nJXqmf2CcPzH
+         HzkbwFhD2K9KfK332m7Q6RogPlPc7Px1wjptueN+E5xRaorMykBHZwTu3XnRwUNptGDO
+         wUFOiqJshG2HZ0UQCQ1q7l2i1fY8A6sHjFaFBDtq7zFOthpeEruv3dPf+R0HSS5jKoKf
+         +e1lyG4g78HJTb1y5XyYXXJEpobg08hIa0/XSr6tl060hOvGwMbmvCjGDUPUGimdQgwn
+         WLrrYQDSyETaxM1WRM/3rkbW8nYQzpnnliXAqs9Gj+RaEgzWMB71xaH/hSI8jU2lNZ8c
+         j2YQ==
+X-Forwarded-Encrypted: i=1; AL+hErE57PQ2AzMlRM8L96cT7st3yrGBhK3MRguxZkXlR3bWgm7tAULMmsjV98gFp/tIhO9UxJcA0bOIABocD+k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFHbQxf+2WM/vF/4JFtZktb3t6sqkMJ+1E0DsvULrnNrgZUznmN
+	9yEiT818xBu46av7ZTdJlPx1Pl9DVmuJn3uZNOP+WqIJSBILp443XxSF6uSWwY8Kt/M=
+X-Gm-Gg: AZFdTZe4Ncvo4+rMmg70Hq9WkXE/bW+jQPa4sRHtGftAAAHwUa34GpBQnIZTPBGrJj0
+	oizYFaqGiOwDD1YqmQ7UhiOw+3+qvzLL3fKN/7pu2Wgy5W3n2EQyS5BDmheKrm1zDkvViGXrEk1
+	yNPLrvV9nLn5QMQ1xzKm8tHQ/HOq89ts2Xwm7+RfKnQi7RN+cixSfEXHTRYMTgehAotQkd01vyC
+	XEZ8ymbuhFzbgwG7SDAWzzdPvlyBI2gpXlW+a3Iyq/pVisBXq6IF0c71yn4H+3ds+7UpQiK1/o1
+	9nuZCFiFzw//PbGim7F8jSnqSC17zxlES6SNs7MCuCJFsX4wtrtt2p2ijp1BFuEbIaRjIy4sZJy
+	3dAq6zQdy4DGGuuhWPPyFT5tm3dkkhLrq7YA8w4YOz4wg6tW97ikr32tA0bgDxAIasf1F1gHJEO
+	gBXSxB+8mrdz2sFtuacWm6VjZG6CfeiLygtjK+fSv8Vdf2697eHXqEz9kSqFXATUGODEsm2nI2z
+	L06atVnj5EyYEGSM5SD3fRf/JLO47JyBnvc1DnxyDOcrqJaDpPedn0fNxKlblzYoVnVpWVBWJmV
+	HB2rLpVNL991tXRk9Fp1qudQ6g==
+X-Received: by 2002:a17:90b:46:b0:3b4:f23:43f6 with SMTP id 98e67ed59e1d1-3b8ba8a0c8emr3816124a91.4.1797003894144;
+        Fri, 11 Dec 2026 07:44:54 -0800 (PST)
+Received: from WirsDesktop ([159.226.94.124])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bea50206sm4305930a91.0.2026.12.11.07.44.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 07:44:53 -0800 (PST)
+From: Li Sheng <wirsbf@gmail.com>
+To: Konstantin Sinyuk <ksinyuk@kernel.org>,
+	Koby Elbaz <elbaz.koby@gmail.com>
+Cc: Oded Gabbay <ogabbay@kernel.org>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Li Sheng <wirsbf@gmail.com>
+Subject: [PATCH] accel/habanalabs: Fix pointer wraparound in CQ and TS offset validation
+Date: Fri, 11 Dec 2026 23:44:49 +0800
+Message-ID: <20261211154449.3721432-1-wirsbf@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,90 +97,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-Michele Salerno <mikysal78@gmail.com> writes:
+validate_and_get_ts_record(), _hl_interrupt_ts_reg_ioctl(), and
+_hl_interrupt_wait_ioctl() add user-supplied 64-bit offsets (ts_offset
+and cq_offset) directly to kernel pointers before comparing against the
+end of the buffer. A large u64 offset wraps around the 64-bit address
+space and bypasses the bounds check, allowing out-of-bounds kernel memory
+reads and writes via DRM_IOCTL_HL_WAIT_CS. In addition,
+set_record_cq_info() silently truncates the u64 cq_offset to u32.
 
-> On the WRT3200ACM, mpp45 (gpio1 13) and mpp46 (gpio1 14) are described as
-> the "wlan_2g" and "wlan_5g" LEDs, but they are the PERST# lines of the
-> 2.4GHz and 5GHz 88W8964 cards: driving them low holds the card in reset.
-> With a LED trigger on them (e.g. netdev on the wifi interface, or
-> phyXradio) the card disappears from the bus, its config space reads
-> 0xffffffff, and mwlwifi logs "adapter does not exist", "buffer is NULL for
-> tx done ring" and "can't get hw specs" until the next reboot.
->
-> Drop the two LEDs and describe the lines as the reset GPIOs of the PCIe
-> ports they belong to (pcie1: 5GHz card, pcie2: 2.4GHz card).
->
-> Link: https://github.com/openwrt/openwrt/issues/9517
-> Fixes: 41c865209626 ("ARM: dts: mvebu: add support for Linksys WRT3200ACM=
- (Rango)")
-> Signed-off-by: Michele Salerno <mikysal78@gmail.com>
+Fix this by comparing the u64 offsets directly against the maximum
+element counts before any pointer arithmetic, widening
+set_record_cq_info() to take u64 cq_offset, and logging the maximum
+element count instead of the raw kernel end pointer ts_cb_last.
 
-Applied on mvebu/dt
+Fixes: 9158bf69e74f ("habanalabs: Timestamps buffers registration")
+Fixes: d64a29af120e ("habanalabs: add validity check for cq counter offset")
+Cc: stable@vger.kernel.org
+Signed-off-by: Li Sheng <wirsbf@gmail.com>
+---
+ .../habanalabs/common/command_submission.c    | 25 ++++++++-----------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
 
-Thanks,
+diff --git a/drivers/accel/habanalabs/common/command_submission.c b/drivers/accel/habanalabs/common/command_submission.c
+index ba4257bda..a6cbb3adc 100644
+--- a/drivers/accel/habanalabs/common/command_submission.c
++++ b/drivers/accel/habanalabs/common/command_submission.c
+@@ -3212,7 +3212,7 @@ static int hl_cs_wait_ioctl(struct hl_fpriv *hpriv, void *data)
+ }
+ 
+ static inline void set_record_cq_info(struct hl_user_pending_interrupt *record,
+-					struct hl_cb *cq_cb, u32 cq_offset, u32 target_value)
++					struct hl_cb *cq_cb, u64 cq_offset, u32 target_value)
+ {
+ 	record->ts_reg_info.cq_cb = cq_cb;
+ 	record->cq_kernel_addr = (u64 *) cq_cb->kernel_address + cq_offset;
+@@ -3223,20 +3223,19 @@ static int validate_and_get_ts_record(struct device *dev,
+ 					struct hl_ts_buff *ts_buff, u64 ts_offset,
+ 					struct hl_user_pending_interrupt **req_event_record)
+ {
+-	struct hl_user_pending_interrupt *ts_cb_last;
+-
+-	*req_event_record = (struct hl_user_pending_interrupt *)ts_buff->kernel_buff_address +
+-						ts_offset;
+-	ts_cb_last = (struct hl_user_pending_interrupt *)ts_buff->kernel_buff_address +
+-			(ts_buff->kernel_buff_size / sizeof(struct hl_user_pending_interrupt));
++	u64 max_ts_offset = ts_buff->kernel_buff_size /
++				sizeof(struct hl_user_pending_interrupt);
+ 
+ 	/* Validate ts_offset not exceeding last max */
+-	if (*req_event_record >= ts_cb_last) {
+-		dev_err(dev, "Ts offset(%llu) exceeds max CB offset(0x%llx)\n",
+-				ts_offset, (u64)(uintptr_t)ts_cb_last);
++	if (ts_offset >= max_ts_offset) {
++		dev_err(dev, "Ts offset(%llu) exceeds max CB offset(%llu)\n",
++			ts_offset, max_ts_offset);
+ 		return -EINVAL;
+ 	}
+ 
++	*req_event_record = (struct hl_user_pending_interrupt *)ts_buff->kernel_buff_address +
++						ts_offset;
++
+ 	return 0;
+ }
+ 
+@@ -3331,8 +3330,7 @@ static int _hl_interrupt_ts_reg_ioctl(struct hl_device *hdev, struct hl_ctx *ctx
+ 	}
+ 
+ 	/* Validate the cq offset */
+-	if (((u64 *) data->cq_cb->kernel_address + data->cq_offset) >=
+-			((u64 *) data->cq_cb->kernel_address + (data->cq_cb->size / sizeof(u64)))) {
++	if (data->cq_offset >= data->cq_cb->size / sizeof(u64)) {
+ 		rc = -EINVAL;
+ 		goto put_cq_cb;
+ 	}
+@@ -3404,8 +3402,7 @@ static int _hl_interrupt_wait_ioctl(struct hl_device *hdev, struct hl_ctx *ctx,
+ 	}
+ 
+ 	/* Validate the cq offset */
+-	if (((u64 *) data->cq_cb->kernel_address + data->cq_offset) >=
+-			((u64 *) data->cq_cb->kernel_address + (data->cq_cb->size / sizeof(u64)))) {
++	if (data->cq_offset >= data->cq_cb->size / sizeof(u64)) {
+ 		rc = -EINVAL;
+ 		goto put_cq_cb;
+ 	}
+-- 
+2.56.1
 
-Gregory
-> ---
->  .../dts/marvell/armada-385-linksys-rango.dts  | 31 +++++++++++++------
->  1 file changed, 22 insertions(+), 9 deletions(-)
->
-> diff --git a/arch/arm/boot/dts/marvell/armada-385-linksys-rango.dts b/arc=
-h/arm/boot/dts/marvell/armada-385-linksys-rango.dts
-> index 4ab45f2..5209e06 100644
-> --- a/arch/arm/boot/dts/marvell/armada-385-linksys-rango.dts
-> +++ b/arch/arm/boot/dts/marvell/armada-385-linksys-rango.dts
-> @@ -63,20 +63,33 @@
->  		gpios =3D <&gpio0 21 GPIO_ACTIVE_LOW>;
->  		label =3D "rango:white:sata";
->  	};
-> +};
->=20=20
-> -	led-wlan_2g {
-> -		gpios =3D <&gpio1 13 GPIO_ACTIVE_LOW>;
-> -		label =3D "rango:white:wlan_2g";
-> -	};
-> +&gpio_leds_pins {
-> +	marvell,pins =3D "mpp21", "mpp56";
-> +};
->=20=20
-> -	led-wlan_5g {
-> -		gpios =3D <&gpio1 14 GPIO_ACTIVE_LOW>;
-> -		label =3D "rango:white:wlan_5g";
-> +&pinctrl {
-> +	pcie_reset_pins: pcie-reset-pins {
-> +		/* mpp45: 2.4GHz card reset, mpp46: 5GHz card reset */
-> +		marvell,pins =3D "mpp45", "mpp46";
-> +		marvell,function =3D "gpio";
->  	};
->  };
->=20=20
-> -&gpio_leds_pins {
-> -	marvell,pins =3D "mpp21", "mpp45", "mpp46", "mpp56";
-> +&pciec {
-> +	pinctrl-names =3D "default";
-> +	pinctrl-0 =3D <&pcie_reset_pins>;
-> +};
-> +
-> +&pcie1 {
-> +	/* 5GHz card */
-> +	reset-gpios =3D <&gpio1 14 GPIO_ACTIVE_LOW>;
-> +};
-> +
-> +&pcie2 {
-> +	/* 2.4GHz card */
-> +	reset-gpios =3D <&gpio1 13 GPIO_ACTIVE_LOW>;
->  };
->=20=20
->  &nand {
-> --=20
-> 2.47.3
->
-
---=20
-Gr=C3=A9gory CLEMENT, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
