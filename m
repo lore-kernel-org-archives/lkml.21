@@ -1,101 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.100
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796960273;
-	b=15DWePevrphW1oW9twlTohWFZvDpYRxPK8j4VcFw7HlvF1ut50NX3hXZJZ3237hfLWqG
-	 egIoegNy2n8NVkfPeRBMsBdMtx8qWRUyvigqcpFt++5K9uhbdcreaAw/iYoSPLOs3L/l/
-	 GMhZIjGizumFLq1W4yhVvKmxwxIsaVGLmt4IDfBPWpXOivNEEZcm+bh//UgeuZHr6/pSz
-	 00wHDfQ7rtwTNHF5cIO+5Ae4HEuvbUvApt0y9eqmIb2PWFiOxRU9+fT1qhRNf0jRXKi4U
-	 coQwcRTVee2DQM9gLjtcvHSnWOI5heFsK9lGz1I9GXeUNLbQfKFvmXBQPNCbxnHeL5Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796960273;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=yUBIjiMVktuMGCX7WgWdp2KqNstiEwW2jjBueGm2lkY=;
-	b=W0EQsmGas+vki72Kj+hwcovPcJs0vMF5N/EAXPE/xccL+OeZGECXsz51A1/V52+Mnnoq
-	 czD/psNBUjEQusKl2AprZbRy4zGQ8WcMfVgTJnhMCCNOhWqEDAFYWUXoWqcZU6Pn3EZh7
-	 3wpALBduaCuaSUxC5VYOs75WEg5VlGV6QuXSI/kUzZWz4erhHPTHHkna6TFhKNW2nVlMr
-	 RW5nFn6EqNNfCk8hGiUXq3a2XNdetHvttbHaxy6beC9DG9dJdS9ET+Lwn34oIJr7bkblN
-	 zebnHZJQJ0aVcVdBO2HYAWF4WSFUfrTsdAiF2eH61VryGNYqsvMLuT47CAfDBEKYGJg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=kDy2vKma;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.100
-Received: from OS8PR02CU002.outbound.protection.outlook.com (mail-japanwestazon11022100.outbound.protection.outlook.com [40.107.75.100])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796960306;
+	b=yIBABruAolVilzegxGVViK0ZxbZE8Cc2SxjgfC2Lxb5D4Kr6o8Tq2wzEI7YrwmpOYkPg
+	 RCL3D0E785heqWRiyIMBSAoeRQqtMYYwEZcJxPSVYf6tVvx/q7ZvwzRlsdO2kERaDE3BI
+	 fVLa5d1Nz89FL1Vpd/oLyNAsoYUnd/9It8ztDtCJZCX/sNmijjwhmjp30N46tTaWG0/Pd
+	 t5/394xIh2FSWHUmSb9tsXDgXN1zKXKA+RDEvMnwwdondv2ifZ3mTwzeRU+Kp6n0fc98C
+	 0hZ2xys7LiJPqv4nTqIJt3mJLSMcEKQ/87LqvUXYIP4Irr8hX/wIEhdd5qnoANwIqBw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796960306;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=8QNT3pujxmlZLAHVSMa/HLGSjwqF73Ktb4Fg0DSuIgU=;
+	b=x5d3A6C+d3c77wmOHTby17+ExpgdykaQKM4glCkHJFGtSXcLAZINnG0bYCgEvz0QoHOH
+	 NxDAX9OUd5gjSub9OPlIvCTDiKUIG7d6G+wQ0tabk+U03clLcmQQHdlzBzWgtSBOoVrCo
+	 pInDLCH7c38r3Nf3f2e4Ob6AKJUhuNbPDDhmDGPzWG0Lx3yFvYFa/z3tAHuYA7wxD+PeX
+	 5fDamaYFbdFpN4FR4j2BMMGBW5fd/hsNcgLL6/spZCNBavnYxhuS1SUdKkcGHR3VgvAMn
+	 jevlvjoXnEZeOEqQrRxzFJvxPKnT1NMtyJ299+XRy0O6o6cgoL8yc9IDQLMjsDEWETQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=i24SGV+1;
+	arc=none smtp.remote-ip=115.124.30.132
+Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71F96606A31A;
-	Fri, 11 Dec 2026 03:37:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71F96606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE336606A31A;
+	Fri, 11 Dec 2026 03:38:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE336606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=kDy2vKma
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vTvRFmOLJ7uxSvMrNhl8vQdgOxwLcex118xcRur90ysgYe0/MExgVClktEP0eGXvOegOvas9oSWEWoeN65SdQpbSCWV4HRcWI1qkke6XqDAGPCVXLCc9t5hSt+Keex+jQ9jlaR3v1Tu/Jq32d5Tvw4DIf0prMp9FjBJ2nMKzL9mEH63uNsZuvI+V1R5gIWtLB7ykkhyRdT70z716TITYaoGqh65MucXdvsRISoZ+nwlCXDSSoeakzf179KwDtA4UtEErX5Ijr5UrEGJ0FnTUnh2tB7woUFXuteJO/z3DRyKZJzDJ9lqMQosvPcBQo5z4YzqwwQ5V4OEY3DEfzuT+PA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=yUBIjiMVktuMGCX7WgWdp2KqNstiEwW2jjBueGm2lkY=;
- b=m+N0DPYmu0y88QlFBoJx7qNQiFbLoyaDEZ76SasOH0x79r9EieQMHj4JA1tREkStYX+jguxqslBpVlUyu8CYLlR7LrTDRCu1p1wt+7sKtorVgEP8R0k7nyywaOmklDWKZU3b/ZpRVO+cmQfgbQQDX2R6+FKpHldhI/dR7EL7eyWKbzaw3KOz7xUzvQY39PPHapP/TzR5DT9sOMs4gZ9aaD+4Iz1mOW6G8TqZ3Wu+7ITT3sLXu5+uV2X99ABwhyfSpPeL49kNbwmd187xoTRaahAzIWYsKEk/kyh4e5OgFF9L8EYFYnwyvWaGyzosEwVh8g4CzPt9Mz9XnZUUleGJrg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=yUBIjiMVktuMGCX7WgWdp2KqNstiEwW2jjBueGm2lkY=;
- b=kDy2vKmaM255gVOIk5bM0wm0MMQN8FzC13YM0OIEJznguv1FYXU1IVxNj+/39PJHgq2BVzNC8QT9htb/ouOKWVX0v5kgX3KgLHWxxWvBePkM2cjI9VwslcPeaBsONpFjMtgasQWmS8vGt2ZMjOg/Q8m/q8R4eOGz1pjzouf6FcrLk9XJk3JdMNVbI2abKXxaQ/uATv3pyBzmTJQTYARYFTEdBuXeLMGnk4XFZ6+/Af7IRMJT+6pqX2ZOt/FdqIjpcpLGozo8oM0kKpuKwv7OrS35WVAsFmOEk2/X1/Ge5AUottUQ5PEsVouyLsjS/gDPwTe/ZmAv0GhSipGV6qudvw==
-Received: from TYZPR03MB6896.apcprd03.prod.outlook.com (2603:1096:400:289::14)
- by TYSPR03MB7644.apcprd03.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 03:37:49 +0000
-Received: from TYZPR03MB6896.apcprd03.prod.outlook.com
- ([fe80::78d4:9dee:2e32:d1e4]) by TYZPR03MB6896.apcprd03.prod.outlook.com
- ([fe80::78d4:9dee:2e32:d1e4%5]) with mapi id 15.21.0709.009; Fri, 11 Dec 2026
- 03:37:48 +0000
-Message-ID: <2dae9610-0b8b-402d-b7d5-bba9598ed906@amlogic.com>
-Date: Fri, 11 Dec 2026 11:37:43 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/2] dt-bindings: thermal: amlogic: Add C3 CPU thermal
- compatible
-Content-Language: en-US
-To: Conor Dooley <conor@kernel.org>
-Cc: Guillaume La Roque <glaroque@baylibre.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, linux-pm@vger.kernel.org,
- linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Liming Xue <liming.xue@amlogic.com>
-References: <20261210-c3-thermal-v4-0-ed58dd074bd0@amlogic.com>
- <20261210-c3-thermal-v4-1-ed58dd074bd0@amlogic.com>
- <20261210-transpose-preachy-279a708743c6@spud>
-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
-In-Reply-To: <20261210-transpose-preachy-279a708743c6@spud>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SL2P216CA0226.KORP216.PROD.OUTLOOK.COM
- (2603:1096:101:18::13) To TYZPR03MB6896.apcprd03.prod.outlook.com
- (2603:1096:400:289::14)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=i24SGV+1
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796960296; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=8QNT3pujxmlZLAHVSMa/HLGSjwqF73Ktb4Fg0DSuIgU=;
+	b=i24SGV+1WbylB+Y9xBO4dkl5+aw8IGyRKozv7kfWONrZFGyncRCld9S791iv5EW00MMjh2I8mDy96v3GfqYA9bC9pvxER5CJuzUMu5Anw4cktK2TRLgxj4T1R6ehW0LSx5dX7Iq+TuvvUG2K38lKRtZ+7JobKHYBzrsZU83pAtY=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=dust.li@linux.alibaba.com;NM=1;PH=DS;RN=13;SR=0;TI=SMTPD_---0XGyOBd-_1796960294;
+Received: from localhost(mailfrom:dust.li@linux.alibaba.com fp:SMTPD_---0XGyOBd-_1796960294 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Fri, 11 Dec 2026 11:38:15 +0800
+From: Dust Li <dust.li@linux.alibaba.com>
+To: stable@vger.kernel.org
+Cc: Dong Chenchen <dongchenchen2@huawei.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Harald Welte <laforge@gnumonks.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	osmocom-net-gprs@lists.osmocom.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 6.6.y] net: iptunnel: fix stale transport header during tunnel decapsulation
+Date: Fri, 11 Dec 2026 11:38:07 +0800
+Message-ID: <20261211033807.4171224-1-dust.li@linux.alibaba.com>
+X-Mailer: git-send-email 2.53.0.apsara
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,141 +69,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: TYZPR03MB6896:EE_|TYSPR03MB7644:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 4a8651c2-dae9-4a29-b969-0c5eeb7c2163
-request-id: abba6587-49ba-44c3-3a09-08df57382098
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|376014|7416014|18002099003|22082099003|261026121527099003|261021121427099003|261009223027099003|261102123227099003|261022105027099003|261026140227099003|10067099003|261028144727099003|4143699003|56012099006|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	qmY7wpqohIb2yQZjQr2IN+NN6JvPLWIlCH4zpHZgBTQtt3K+02/+TKpzBN0K5CNHKQk6yeBlucZS2a5ywxKuTwaJkvoO2jEmyyT+zaBiT9EspxkfcF96RA0/O50wGIpKvNspdqWPTyXAhiQlLAl85sq0m89/RGEzx/FUMUxEzGvRnplmx7AX9774VVDHYcaC0b3WFe7O+fubRUk3O7vzgCcCJ8uFx7Gc9g/oa7yVOWmSQowiCpkm8uOvjtiM/FLPZWPW1LL+JwmCSeA6PISCKbbUM6YyKVFTu24z/mfvW7EDivnWpzSkLJa2kN+oUGS3nvkAoiZ0I3fE4AwF05BjtWR6J6eFBDnNFhyV6aiEqKiWJT3LHuCHtDt/Q1P381aqea+9TJiqsSAbZ8fTqK53YPB+dt0me8icQrr6eO87t/HZCzXUAzKHjA38ZPxVU0gP/SXjOqgp3HW6prZ+4TrupoB2HxcvyqjliLiuwemzkaG37t2u66TDuvt/Wq9mwThoLJOOZ3EwraEU+eA11sO1hbJfGelGvtFwLfpg6U4fhn76fTCAsqQxlEQJXwJqFQLEYMtH0P8B7lYePFt+4wpfYND1BGsFzdjfy5bDDomkGveIqg9Fy290nnvjKwaK6SNnC61fV7A5M8tK3JBkFMPK2nMJeMgZEhnK1pPkMPZ+ikw=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(18002099003)(22082099003)(261026121527099003)(261021121427099003)(261009223027099003)(261102123227099003)(261022105027099003)(261026140227099003)(10067099003)(261028144727099003)(4143699003)(56012099006)(11063799006)(6133799003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MHh1L0loYXZqT2Izcld0dE13YS91aDhyck10SnBHakFTZU1zSmNRcXFzV01Y?=
- =?utf-8?B?Z0t0bStwVDBxb0U0eGdlMWlyb1dabHgyd3JnMmVLUWRGMHpZTWw5M3p1WWV2?=
- =?utf-8?B?cnZOenhRNDhrQ0hjaUowYkxBMkQ2RFJMT2hrc2I1TGlrM05OUjZPRi9UZXRD?=
- =?utf-8?B?SHBlNFRLVkthYkRhR3R0V0cyKy9FSVhxTFNKTVNjUkxFVmw2R2hsemlPbzFN?=
- =?utf-8?B?UHhVR05RUHhCemdSdjZmTlhpWk5RS2lzRmIxam83bCttSktpOStjSFVKWUsw?=
- =?utf-8?B?dVl6T0ZYOE9idm8xZjkwcmM4VzcxTlRKdi9ZU2xSbVFKbHJkVEdaNDlEYnNn?=
- =?utf-8?B?UnpDUXlPUFlSekNGZG9vb2dqTjQycnlsd0R2SS9HSklLSTk2c1E3dGsxOXZh?=
- =?utf-8?B?OWFRaWFIYkM1TzRZSXJNMXlqcFpJM3ErVnpzMHFDbUxHOEZ1TTV5NzhTaXlY?=
- =?utf-8?B?d3BmcnRob21rd1FNQStBZlUwbzArS1dMdnhMOUxsVnlNdWlud0VhbENKMU95?=
- =?utf-8?B?VU5iWmkyU2M0eXRkRThzL3NWZnhhVXRtWm1JY3RuZVh2Q2txYTdUcGxjWGVC?=
- =?utf-8?B?S3JIWkRQWHBCd0xYbDk1UmFOamlmQXBIeGN5RzZFL1Y4VnJoM2lmc2Vxa0Rp?=
- =?utf-8?B?cUtENzQ3MnE1MTY0L0V1QXBHZy8xSTloQWJPV0Jvbmw2cmpoaHk3VFd4V1FV?=
- =?utf-8?B?eit0QWdTTHY3dVNISFY4aDh3VTBDVUtVYktoTnk1d2NLcDZrbDZuZGVJaVRO?=
- =?utf-8?B?ek4wU1NobW5ueGJzZ3MwMXhjY3B0Z3IwYUN4QWNsQ2RvLzVKYmZMM2FLSlRG?=
- =?utf-8?B?WTh0UzhxUXYyNkYrb2VpZEs4eVpxanI5OWswMU1vaE9ocFhibmFLclk0bXBx?=
- =?utf-8?B?QzdGaUhCV0IzSjdERFNBNWduNkl2VE1LS3BMOThxNGVFSkJpSFlKTTBSTmk2?=
- =?utf-8?B?ZXBaUkFWUFBzSzFHNVFGcEhDYUVQWWRvK3dzNEpsWkRIL21hUXlkM0V4TllJ?=
- =?utf-8?B?aWpsQkdaTVFSVm5Xd203WnlWVlA3amNnUVo0SEkxYWdqS0J4dTluVGJoSFdl?=
- =?utf-8?B?SXkybDhWYkZaYk5IUFdnellXZWNUdWVnS0I5dGM3L05RTGE2SVNidEFvS2ZN?=
- =?utf-8?B?UVdMbjFOREV5dnhlV3ZZOW1hSUUzNmRrRzlVT1pZV1pERTVNbnVZU3JyMlhH?=
- =?utf-8?B?Ymx1TDVwQk8xeWdIakVyT2JRYXo0SFg0WFlkL0Z6amw2M01GaWVIWVl5dFJJ?=
- =?utf-8?B?alVGUmRjUkxSTVFNd3B6bWsxMTYxTEhlS2dkYms1NTJnTWRMQlVLTFJzRUE5?=
- =?utf-8?B?U05jQzk5NE9vSVVzR2xiSTJRdlN0emZCN0JzSXNMY1hTMEo0dE00LzJBdkty?=
- =?utf-8?B?aW44WTRnTEtFK1VZUmZ3cktvY3dFVWg4Qnk3eW15bEwza3VBMCs2aHI3Q3g4?=
- =?utf-8?B?WlJETUF3UkUwdzg1eCs4bDZYZVliV3I0enJxNEFyVjRJbEx6S2htanZqdUQx?=
- =?utf-8?B?S3pvRnl4eGxIZjdsT3dwdlU1WlFEckNyNm44Mk9XRklIVVg5RmJpT1RjU0NT?=
- =?utf-8?B?MW5jcTVLQ2ZZUjNmQnF1MitwMEMxUWRmWHBHWlZ2dEU2cGZxSElhU0M1V0dM?=
- =?utf-8?B?WThjaGVJQUxYK28xWDhJS2d1QkorcmRlVkpHWmI1L1JGTUlFSW9yaDdndjNN?=
- =?utf-8?B?YmI0aTljY2h1Mjl6SnZlNmlNRzdVYzgvakVlQlExRDlaTjZlOUJUbFNIRVVT?=
- =?utf-8?B?QkVjakpjMXZGY2lqUTl5NGN6ZXdQVUU2K3dDaDEzYUU4VmtCNU5qMVNRWE1m?=
- =?utf-8?B?RG9TekVNV1hHMnUwL3IrbVNMVXZBb2lvMHZYME4rNnBNK25KcEk3MDVDeHhm?=
- =?utf-8?B?K3k1ZTA2VERnYXE0N2dZRWJYYis1Wk9XTzkyRjNCKy9pUnBRejFtYTFnTFdt?=
- =?utf-8?B?Ui9QdEZiYVhWeWpxSWJsL2xRNmRjVjNpWXJhekJnbCswZ2VJTE92TzhYV2FE?=
- =?utf-8?B?SVN1MFQzN3J4dGQ2cnFTUHZRZldleDZQdVBoanQ3WWNWUDEyRkh2cjAzaHZu?=
- =?utf-8?B?ZHRWSm1rV1Y3YVdIV3p5OTd5eVlPdXFTS0ZLZUF0bmVaMkNmWjAxVmpkTFdN?=
- =?utf-8?B?cTFpaGRuUGQ4c3dsVFVZdlFEVjZxRk1PUzVZV0xDeUpzUW9NTURyeWNobnk4?=
- =?utf-8?B?T3ZzeEFEZDJDeFVJUkpJNEV5WUxYUzFVMGtIUzV6SGNZYk1zSmJkdGVGV3lI?=
- =?utf-8?B?SmZJb0RpZjFWTkVTM2NSaVh4UFpNY2FmSm5pbEhaMFdpRjZiWU9OOFpUZExa?=
- =?utf-8?B?UFNQWURkdzhsMDF2WFM0elQxYTYvYVZ5anZra1FsNFFrWTl5YU1EQT09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: abba6587-49ba-44c3-3a09-08df57382098
-X-MS-Exchange-CrossTenant-AuthSource: TYZPR03MB6896.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 03:37:48.8357
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: COl8nx2Z3fhtjODslueJFR7xVigsO0GBZHu+RcGSYvTA2eh/36aD8hSXBKzr9HsQdEFF2NDa3Hap/58HDqyjBUJSRNrYcyL/OxCVaUQ2+ow=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYSPR03MB7644
+Content-Transfer-Encoding: 8bit
 
-Hi Conor,
-    Thanks for your review.
+From: Dong Chenchen <dongchenchen2@huawei.com>
 
-On 2026/12/11 02:57, Conor Dooley wrote:
-> Subject:
-> Re: [PATCH v4 1/2] dt-bindings: thermal: amlogic: Add C3 CPU thermal 
-> compatible
-> From:
-> Conor Dooley <conor@kernel.org>
-> Date:
-> 2026/12/11 02:57
-> 
-> To:
-> xianwei.zhao@amlogic.com
-> CC:
-> Guillaume La Roque <glaroque@baylibre.com>, "Rafael J. Wysocki" 
-> <rafael@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba 
-> <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, Krzysztof 
-> Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Neil 
-> Armstrong <neil.armstrong@linaro.org>, Kevin Hilman 
-> <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, Martin 
-> Blumenstingl <martin.blumenstingl@googlemail.com>, Daniel Lezcano 
-> <daniel.lezcano@kernel.org>, linux-pm@vger.kernel.org, 
-> linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, 
-> linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-> Liming Xue <liming.xue@amlogic.com>
-> 
-> 
-> On Thu, Dec 10, 2026 at 05:59:49AM +0000, Xianwei Zhao via B4 Relay wrote:
->> From: Xianwei Zhao<xianwei.zhao@amlogic.com>
->>
->> Add amlogic,c3-cpu-thermal as a variant of amlogic,t7-thermal in the
->> thermal binding.
->>
->> C3 follows the same thermal data access method as T7, allowing it to reuse
->> the existing driver implementation without additional driver changes.
->>
->> Signed-off-by: Liming Xue<liming.xue@amlogic.com>
-> What did Liming Xue do? You're submitter and author, are you missing a
-> co-developed-by?
-> 
+commit 28a57fb2c5df4deb42a06e52fd36c14b37aa0034 upstream.
 
-Will add co-developed-by.
+Syzbot reported a crash in qdisc_pkt_len_segs_init() caused by a stale
+transport_header offset after tunnel decapsulation.
 
->> Signed-off-by: Xianwei Zhao<xianwei.zhao@amlogic.com>
->> ---
->>   Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml | 4 ++++
->>   1 file changed, 4 insertions(+)
->>
->> diff --git a/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
->> index e72cb39ac635..d125e92742a0 100644
->> --- a/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
->> +++ b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
->> @@ -21,6 +21,10 @@ properties:
->>                 - amlogic,g12a-cpu-thermal
->>                 - amlogic,g12a-ddr-thermal
->>             - const: amlogic,g12a-thermal
->> +      - items:
->> +          - enum:
->> +              - amlogic,c3-cpu-thermal
->> +          - const: amlogic,t7-thermal
->>         - enum:
->>             - amlogic,a1-cpu-thermal
->>             - amlogic,t7-thermal
-> The a1 falls back to t7 too, so please combine the entries.
-> 
+BUG: unable to handle page fault for address: ffffed102091a42e
+Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+CPU: 0 UID: 0 PID: 340 Comm: qdisc_uaf_repro Not tainted 7.2.0-rc4-00061-g248951ddc14d #256 PREEMPT(full)
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+RIP: 0010:__asan_load2
+<IRQ>
+qdisc_pkt_len_segs_init (net/core/dev.c:4145)
+__dev_queue_xmit (net/core/dev.c:4787)
+br_dev_queue_push_xmit (net/bridge/br_forward.c:53)
+br_handle_frame_finish (net/bridge/br_input.c:229)
+br_handle_frame (net/bridge/br_input.c:315)
+__netif_receive_skb_core.constprop.0 (net/core/dev.c:6099)
+__netif_receive_skb_list_core (net/core/dev.c:6287)
+netif_receive_skb_list_internal (net/core/dev.c:6445)
+napi_complete_done (net/core/dev.c:6813)
+gro_cell_poll (net/core/gro_cells.c:74)
+__napi_poll (net/core/dev.c:7735)
+net_rx_action (net/core/dev.c:7798 net/core/dev.c:7955)
+handle_softirqs (kernel/softirq.c:622)
+do_softirq (kernel/softirq.c:523  kernel/softirq.c:510 )
+__local_bh_enable_ip (kernel/softirq.c:450)
+tun_get_user (drivers/net/tun.c:1986 (discriminator 1))
+tun_chr_write_iter (drivers/net/tun.c:2032)
 
-A1 cannot obtain the temperature value via SMC. A1 is an earlier chip, 
-and BL31 does not implement this functionality, so the temperature value 
-can only be obtained via registers. Therefore, it cannot fall back to T7 
-here and must remain as is.
+The issue is completely latent until qdisc read transport header in
+commit 7fb4c1967011 ("net: pull headers in qdisc_pkt_len_segs_init()").
+The crash requires four conditions to line up:
 
-> pw-bot: changes-requested
+1. The incoming packet is encapsulated and carries GSO metadata. The outer
+   transport header offset is stored in skb->transport_header while the
+   packet is still in the outer tunnel context.
+2. The tunnel receiver strips the outer headers. skb->data is advanced to
+   the inner frame, but skb->transport_header is left pointing to the
+   now-removed outer L4 header, so it becomes a negative offset relative to
+   the new data.
+3. The inner frame is not delivered to the local IP stack. Instead, it
+   is forwarded at L2 by a bridge or HSR, so ip_rcv_core() never runs and
+   the transport header is not reset to the inner L4 offset.
+4. The forwarding path calls __dev_queue_xmit(), which enters
+   qdisc_pkt_len_segs_init(). That function computes the GSO header length
+   from skb_transport_offset(skb). Because the offset is negative, the
+   unsigned cast overflows and pskb_may_pull(skb, hdr_len +
+   sizeof(struct tcphdr)) reads past the end of the skb, triggering a
+   KASAN fault or page fault.
+
+The issue specifically requires GSO packets (shinfo->gso_size != 0), which
+are processed/aggregated through gro_cells. Fix this by clearing
+transport_header to the ~0U sentinel in gro_cell for all tunnnel driver.
+GTP does not support GRO/GSO, drop the evil GSO packets in GTP directly.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Reported-by: syzbot+83181a31faf9455499c5@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/all/69de2bee.a00a0220.475f0.0041.GAE@google.com/T/
+Suggested-by: Eric Dumazet <edumazet@google.com>
+Signed-off-by: Dong Chenchen <dongchenchen2@huawei.com>
+Reviewed-by: Eric Dumazet <edumazet@google.com>
+Link: https://patch.msgid.link/20260825123909.1463121-1-dongchenchen2@huawei.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[Dust: 6.6's gtp_rx() has no inner_proto argument; place the GSO check at the equivalent point using the existing 'err' label]
+Signed-off-by: Dust Li <dust.li@linux.alibaba.com>
+---
+ drivers/net/gtp.c      | 5 +++++
+ include/linux/skbuff.h | 5 +++++
+ net/core/gro_cells.c   | 2 ++
+ 3 files changed, 12 insertions(+)
+
+diff --git a/drivers/net/gtp.c b/drivers/net/gtp.c
+index 60c09d3b38ede..df2dc57f6de61 100644
+--- a/drivers/net/gtp.c
++++ b/drivers/net/gtp.c
+@@ -207,6 +207,11 @@ static bool gtp_check_ms(struct sk_buff *skb, struct pdp_ctx *pctx,
+ static int gtp_rx(struct pdp_ctx *pctx, struct sk_buff *skb,
+ 			unsigned int hdrlen, unsigned int role)
+ {
++	if (skb_is_gso(skb)) {
++		netdev_dbg(pctx->dev, "GSO is not supported in GTP\n");
++		goto err;
++	}
++
+ 	if (!gtp_check_ms(skb, pctx, hdrlen, role)) {
+ 		netdev_dbg(pctx->dev, "No PDP ctx for this MS\n");
+ 		return 1;
+diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+index 8e61f86133c0c..4555fac8bc1b2 100644
+--- a/include/linux/skbuff.h
++++ b/include/linux/skbuff.h
+@@ -2890,6 +2890,11 @@ static inline bool skb_transport_header_was_set(const struct sk_buff *skb)
+ 	return skb->transport_header != (typeof(skb->transport_header))~0U;
+ }
+ 
++static inline void skb_unset_transport_header(struct sk_buff *skb)
++{
++	skb->transport_header = (typeof(skb->transport_header))~0U;
++}
++
+ static inline unsigned char *skb_transport_header(const struct sk_buff *skb)
+ {
+ 	DEBUG_NET_WARN_ON_ONCE(!skb_transport_header_was_set(skb));
+diff --git a/net/core/gro_cells.c b/net/core/gro_cells.c
+index ed5ec5de47f67..2c0c5870421ff 100644
+--- a/net/core/gro_cells.c
++++ b/net/core/gro_cells.c
+@@ -19,6 +19,8 @@ int gro_cells_receive(struct gro_cells *gcells, struct sk_buff *skb)
+ 	if (unlikely(!(dev->flags & IFF_UP)))
+ 		goto drop;
+ 
++	skb_unset_transport_header(skb);
++
+ 	if (!gcells->cells || skb_cloned(skb) || netif_elide_gro(dev)) {
+ 		res = netif_rx(skb);
+ 		goto unlock;
+-- 
+2.53.0.apsara
+
