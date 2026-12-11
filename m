@@ -1,76 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797020654;
-	b=04eUV2d5lX36pBuZWoGnmZjvaCpd4QppPnSmS3ZLX2SBr3TeyOx9/9wlNowzzXVYI/6j
-	 dVbOgMbVwiazzKASSgSj6RLzY9Jc7DSF7reGCy85Je7+cZICLAIpWPFLOxoWCl/ZIJBrJ
-	 aCRBnQWqm1aIfVT1ELOG4dS3c3lu9KN0l1/Zs3mwJ/x7MIDepsa+P3Vuy7RbaW9WVW6c+
-	 SrzbdU9NEABNChABkk8wedsjF0CfOJyqMx/IuTa1w5KK6YkmaqdzfdpxueFTDDhHmZ2NX
-	 Hu+pMkDgrJnQaBOL+CR3hcVyP2VTDQISIdO9EU52otZcgam6RaaqDASqJsuOTAHJdwA==
+	t=1797020657;
+	b=rLb3o2dYUA/jrs8BIpWcgL35hPT+XPchaJnRLl+CUiSQ1bxgqj9ZG6NL3M0ME4f24LCa
+	 uvuUIj8daVvN4z3+YvIdKf3OfFMofx7iQH3gvlTkUkQ2NlCmfUZIVtdyCT5TjwQCMzKGQ
+	 wBwA5raDQvXO5KMi4O3MqYsb6LSirIlFo4UekipJdNjRnH4vdQgcA5vZzh55zYVEVLWHU
+	 lM8gpjX7/Z6JY13bHWBLhbkZ4G94JC8HRl4dtL6EH/A96D9b5joE+ZXHJU5dL3zpaGvIb
+	 COCXiezk34NCKHPT4lIfTrNQuyHKIQyBDP7dMeb9EHv32W6bz+PNxE01hslq/ClyPVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797020654;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797020657;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=nopRXL1cZnG/r9sIWSnajXn1Ak78Ur07u8k3CaK0bCI=;
-	b=D6DBL7xOJaftC25i2X7oyWa7h8vKsEELf1Jc/nsvaiSwgboZrGerZtKVoFTeJK7++FXh
-	 smEae7wiWTB+9OcfGMEZ4e3P2mfDdWJGoQRTgXumwjpBCOu9kylcU8HSWp5eXvMci2Rpa
-	 MXscjOmrgZbuYD2L3go05FrMDX8xVVGbanKD31ohPrnmN0nSGx080auW+ExUHT7A16ps/
-	 E2oSXBedtXf21PPi7jxTagrxUunXbnGBH0ofZ/1GV81lcFZuu9yWuirEgX1YpL7W9KTdu
-	 JgYJ30P1xYdcecULoe7MjHW6y8sWi7fJkl1gZIuIiOjl+xHPP0Eiueky1l6zTdV8Wyw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=p+YGQyUAA5gu8fpXfrrPYJUOnH3QIf1Y6X63Tpivn/E=;
+	b=cYl0vdOKvUPeLEJHgVl7JZfSB0A5YLmSOLMLPedRnL5/Qa8yW59GchZ6+WgrbVUBSpuk
+	 rOxS9j+CCtVmNqcFxXCmxDxJnSgr42rwLd7OfYxey6v/8Z4p3Oxw/vQcpO+KJgnDCCcok
+	 /ksJo/rTvzPwC/YDzw845DvmZ5+akTM5PrLU2PhKDHdxyx0PK5T/AGzCoMZwVBecVgrp3
+	 N+P2q7wTUet0dZAfIxyNPUSAZz/eIzXoVq7f5iuParUysmNJ72XMAr9WdA+58gQmjwKM5
+	 ppdqIuPzm8l+Gdaxgh9u0RLiVHXTcm+VY2jRDtp59oCuKXWR47aFfGD745H5+1udILQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CWL2w++9;
-	arc=none smtp.remote-ip=209.85.218.69
-Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com [209.85.218.69])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EPg3SnJ4;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE585606A68C
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:24:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE585606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B3F9606A69B
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:24:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B3F9606A69B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CWL2w++9
-Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c55867a4809so132882766b.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:24:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EPg3SnJ4
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-3874e580e2cso233869eec.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:24:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797020652; x=1797625452; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=nopRXL1cZnG/r9sIWSnajXn1Ak78Ur07u8k3CaK0bCI=;
-        b=CWL2w++9vBf5zZtZwymmzjVphhSH68AWnnJFDTZsOhRYxWWgJXG5wS+iVzsoijOtOy
-         VfhsR/ZZozGNrgbhzySL6gbDBnEO+aBGfOawA8qfvlR16cRECLR0KaQfsPdTxTIQPgx7
-         zMN1df98AlbLYCuQMWKGEiH9ZbwrHbM60SzdzCVwlbLUk2bldWxE/bqdvN+LT46mtomG
-         5PtC6t1lkKrYJ5msTEEle2A6WnKpJ26V421IMH1xSr4LW4XSWk3t7Y7qeazaFMjhrPLV
-         eUPK+NVxQDANhtS/xU1eOp1j7nMrn7nwF7qLVw1hgVEvrotTDh/V3CysRg6jibsD0B+A
-         w2jA==
+        d=gmail.com; s=20260707; t=1797020655; x=1797625455; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p+YGQyUAA5gu8fpXfrrPYJUOnH3QIf1Y6X63Tpivn/E=;
+        b=EPg3SnJ45Qs6fAXXcUBrLm2LNLfKTQ2fxtEP4C5q2GLUmFdQL4t8jr972QQLWXdIZA
+         25aNo3f5YOH1TUJmWVbofmyTnAqEyhq3gK9EJWUF6kAJ/eXVefGfcIgJL5wO2s+7JGWH
+         KvFpWy18Nu7mxBh+NINmYkafie0hnj/DPdROmSNuSIa8z8/eUPVBhT18sRUmQ5JPIadO
+         B0NFm+GYzGFJNwbyd9BKn+5lgbaxV/+NdbQZu4J4xPp1sqk6EbTKVWj7U8MR7mD9r1vX
+         aamEQEpHLxmcAuveT/wt0zPMHRyDvr7yoWyBupRA2huF5Gy/6qsmUhHGomWua4I15dgp
+         wqmw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797020652; x=1797625452;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nopRXL1cZnG/r9sIWSnajXn1Ak78Ur07u8k3CaK0bCI=;
-        b=oOJleoeRHWqKj7sdZjyo30M8Ka71Z8x1s1ntYfryQ6WZst45H5aXqPFEDSmrrsFl8c
-         adAbbZs7BvqPOKVUziJQ/D4uZ39BYSsRWu+sPHf2dvyZ3S1xZuejhCGTB8RT0XOHdOdI
-         9bkpinSvqdIJWbu6e3tYd8/6hzbl5dV5aEfgjOBJ7K4MJGK0S0V1z0QzSp6BUN2DhPUk
-         UJ5TYL6/toFEdU5EmEkW0e9Rp4hEztKfVRxcyBHfWDV+CnNJd6lPxgDM7t1De3qNF5NP
-         up5fCL5flJ/J717LGXseSxvsPp3wjBs/useQt8NNTA/GJPNWFzNP0Z2STF0aQI8PSZog
-         pOcQ==
-X-Forwarded-Encrypted: i=1; AL+hErHJcU21/AvF7ZGBsAyNd+PC7OHOPOJJI4sUnuN1C2HIwoF6HH+FH78AcldNa0cV81kubhbkBqakcEzAkHY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ZewgDiZle85ZC0lHMU29x6iMbP1ysKEwBxH9/jN0B0Ay23hB4
-	UUxwZs2HZiiL+zB600GMdGFLYG40Zi9+aECiuno7hwPM/uIizRHFcRH0B/BWjJIYH9v1/0U951f
-	W9Q==
-X-Received: from ejrn22.prod.google.com ([2002:a17:906:6896:b0:c55:6451:a0bd])
- (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:906:9f8b:b0:c52:5dca:6417
- with SMTP id a640c23a62f3a-c55d113e270mr274228866b.23.1797020651901; Fri, 11
- Dec 2026 12:24:11 -0800 (PST)
-Date: Fri, 11 Dec 2026 21:20:47 +0100
-In-Reply-To: <20261211-mte-batch-thp-alloc-v1-0-96b812f08912@google.com>
+        d=1e100.net; s=20260707; t=1797020655; x=1797625455;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=p+YGQyUAA5gu8fpXfrrPYJUOnH3QIf1Y6X63Tpivn/E=;
+        b=RgxSULjJ6Uplo5r+pfXEta8WoCZfALo6+Sh7Gl4ndaeCKIU7OcJFsdCSIQEziCcfvv
+         QaNPJt8CYvv//Egk3NoTKLk8BWQ046xs0gJw407JQdqcwcUdjrKUoHVqcg8fCBJtE12+
+         gUUp810CLHkOcAePbeCGA/TS8Kv2l7hyyriA7PIUCrV6bD2NHv4l51HPbwixYWioRpoE
+         zm0VYAzTqloe1t82XtO+22nm4Al8MOYhMpnYh94jfi8fIC7NrrYzShZDZzE8Q3LAW54w
+         bVqNsn0f4Vu3LoiNAKTOVddNyAT25bQ6DNcSyKyOkNHlAiL9rXMni8SlkEaAKSFaRHkg
+         H6bA==
+X-Forwarded-Encrypted: i=1; AL+hErGukncxrjrKL9TWNqRuTXoJCScDXHS+/9Y1ORerYLQJhEBlwhdlajH4JCjq0kugPY8f6GJHXDMh2Lw4St0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ToQ5lfmxRhltjjW3esT16W8/KFx+tICQKpqIUMmnULR3cMB0F
+	qd/U1TBYdRBwGd5nP1f1/Njl1/KohJ6S8jHeobDmJN9b9VPvrrXvkbTRISFotxOvtrk=
+X-Gm-Gg: AZFdTZdO4f/07yyullZ9JVIDgQ5uYiv/1PKejVi/JvANY9VGTRVfFqJNW8MXv3Jya0k
+	nE0yA+hqkx2+h6yehBFUKCmlaDWQUwcMriCM6SF9HikjU9UE9ndHh47QuwxZM6IdthiLhz+v5E2
+	pVgw3lxMNDdwyrFDLGOmvgot1z61OUlpU4NCRSzd6LOXXJl2XbHgmXIVt6+B01TBkr57YBX8q5T
+	ndn+79igFkcdYGxDVBo73o6t9QcG5JcanOyKYF0PWR6xXp6uevuf4dS4F4FvmQOj3yqX6/Q5Fhd
+	Dm6UWtjvl8OKpmH+zV3ixizstoH7zeomVI7TgU6IbEPAlQZHWI5DATVlTaHYugEtcxJc+10QELp
+	QrVtXucHl3f0w7iNukxGx3CtyhkH+OLdLcIDfFQ4aDBr5zAauLRPCZqAZ6l4doG9zwCS6YL88UX
+	F0ZZkIGVZ9t5TM6aSDcKZFnW2rGdAAziLj7JWDzLZaGE0T9BuN/Nu9ij9bRuRnSXX0mn8d304nc
+	UzpJ1STzfeubAcnk1KBfSuz8PC4mM1Abh3kG/QG1HmNX0EoqfZZn1n8eBAK6gRuyZb0monyFZMp
+	46M3NJPwsJJ9dYpUSdx77N9kG5gR/chU/27k/2YX9fs6qY9QAv/tRquOCeO40Vl3YdithWmVQn3
+	geGuG+7nZO+7llGE4QF6HajDmPYRRbw+AII53YYlvZwMvj5BF5/IEeWbpXZakUP6boE17u692zV
+	JnHusr8HBJP0vOzTBV4EPHRziltEsCkBQ=
+X-Received: by 2002:a05:7301:f02:b0:387:556f:93a6 with SMTP id 5a478bee46e88-389ea6230bdmr2752029eec.1.1797020655052;
+        Fri, 11 Dec 2026 12:24:15 -0800 (PST)
+Received: from localhost.localdomain ([2409:40c4:5c:8fde:4ca4:e194:67b3:5556])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f39137a0sm678826eec.11.2026.12.11.12.24.11
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 11 Dec 2026 12:24:14 -0800 (PST)
+From: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+To: jic23@kernel.org
+Cc: dlechner@baylibre.com,
+	nuno.sa@analog.com,
+	andy@kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ayush Kumar <ayushkumar2.0ds@gmail.com>
+Subject: [PATCH 1/2] iio: temperature: tmp006: fix out-of-bounds read of sampling_frequency
+Date: Sat, 12 Dec 2026 01:53:26 +0530
+Message-ID: <20261211202328.70660-1-ayushkumar2.0ds@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,67 +99,53 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261211-mte-batch-thp-alloc-v1-0-96b812f08912@google.com>
-X-Mailer: b4 0.14.3
-Message-ID: <20261211-mte-batch-thp-alloc-v1-2-96b812f08912@google.com>
-Subject: [PATCH 2/2] arm64: Batch tagging in tag_clear_highpages()
-From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
-To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>, David Hildenbrand <david@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>
-Cc: Mark Rutland <mark.rutland@arm.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, 
-	Andrey Konovalov <andreyknvl@gmail.com>, Steven Price <steven.price@arm.com>, 
-	Anshuman Khandual <anshuman.khandual@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-mm@kvack.org, "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-tag_clear_highpages() currently iterates page-by-page, locking each
-page, tagging, and immediately marking it tagged with an smp_wmb().
-These per-page barriers and repeated sweep interruptions affect
-performance noticeably.
+tmp006_read_raw() takes the conversion-rate field CR (bits 11:9 of the
+configuration register, which probe reads from the chip) and uses it to
+index tmp006_freqs[], a table of five rows. The field is three bits
+wide, and the datasheet (SBOS518E, section 8.3.3) names CR settings 101,
+110 and 111 as low-power modes, so a chip left in one of them, for
+example by firmware before the driver probed, sends a read of
+sampling_frequency past the end of the table:
 
-Since tag_clear_highpages() operates on newly allocated pages that are
-not yet shared, batch the operations by locking all pages first,
-tagging them in one single pass (better use of write-streaming mode),
-and marking them all tagged with one single barrier.
+  UBSAN: array-index-out-of-bounds in drivers/iio/temperature/tmp006.c:114:22
+  index 7 is out of range for type 'int [5][2]'
 
-Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
+and sysfs reports whatever follows the table.
+
+Return -EINVAL for a rate the table does not describe.
+
+Found by running the driver against random register contents with
+UBSAN enabled.
+
+Tested on Linux 6.8 with a simulated chip, with and without the fix: the
+file now fails with -EINVAL and UBSAN stays quiet. Not tested on hardware.
+
+The patch was written with the help of an AI coding assistant (Claude),
+which also found the bug with a test harness that runs the driver's
+own source against simulated chips.
+
+Fixes: e5a639421821 ("iio: Add tmp006 IR temperature sensor")
+Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
 ---
- arch/arm64/mm/fault.c | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ drivers/iio/temperature/tmp006.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/arch/arm64/mm/fault.c b/arch/arm64/mm/fault.c
-index 73320c11de64..ae17b9e52d46 100644
---- a/arch/arm64/mm/fault.c
-+++ b/arch/arm64/mm/fault.c
-@@ -1069,13 +1069,15 @@ bool tag_clear_highpages(struct page *page, int num=
-pages, bool clear_pages)
- 		return clear_pages;
-=20
- 	/* Newly allocated pages, shouldn't have been tagged yet */
--	for (int i =3D 0; i < numpages; i++, page++) {
--		WARN_ON_ONCE(!try_page_mte_tagging(page));
--		if (clear_pages)
--			mte_clear_highpage(page);
--		else
--			mte_tag_highpage(page, 0);
--		set_page_mte_tagged(page);
--	}
-+	for (int i =3D 0; i < numpages; i++)
-+		WARN_ON_ONCE(!try_page_mte_tagging(page + i));
-+
-+	if (clear_pages)
-+		mte_clear_highpages(page, numpages);
-+	else
-+		mte_tag_highpages(page, numpages, 0);
-+
-+	mte_finalize_pages(page, numpages);
-+
- 	return false;
- }
-
---=20
-2.56.1.987.g2ec0ab4260-goog
+diff --git a/drivers/iio/temperature/tmp006.c b/drivers/iio/temperature/tmp006.c
+index d9f6449ec..d9ba83f40 100644
+--- a/drivers/iio/temperature/tmp006.c
++++ b/drivers/iio/temperature/tmp006.c
+@@ -122,6 +122,8 @@ static int tmp006_read_raw(struct iio_dev *indio_dev,
+ 	case IIO_CHAN_INFO_SAMP_FREQ:
+ 		cr = (data->config & TMP006_CONFIG_CR_MASK)
+ 			>> TMP006_CONFIG_CR_SHIFT;
++		if (cr >= ARRAY_SIZE(tmp006_freqs))
++			return -EINVAL;
+ 		*val = tmp006_freqs[cr][0];
+ 		*val2 = tmp006_freqs[cr][1];
+ 		return IIO_VAL_INT_PLUS_MICRO;
+-- 
+2.55.0
 
