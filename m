@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796975102;
-	b=cqF24urIzrV+HasSWoAImT7dEuFBQV3tr2IETmgrV0p3mCLG7Wwnq/dZ1p2+lH6Aah+t
-	 EFO3sEC+r9edHwqhDnDvet71PPIVKbK0PE9MKBXl6ZlgoYFLSCECmvFtqBVNOcsG07fu2
-	 QywyODZTu26FFFTzlWCpm3R9Rbm+THRPHMq5RcFzhBpUMPZa6wsrFddb8Vhul4kzJx9a1
-	 LxMhC3KMYSbN3Li1pBX91KUXAecypAcT49x5meEbcuCSIOhwh1SCOrFjYx4v9/hhraevG
-	 MxUPvcXYt0CnP/QDQsnRc4t3uhKgf+1xzR5J0gChDVHserEWUQuJSmID9WDmaaYjjyg==
+	t=1796975104;
+	b=xw5DsVInHe2w38PyV6dhRcpHPXCSZLDpyT3c8vAp+ADGDfriC+ARcsZ1x0FEMAgTYii7
+	 b/3EghU+sp3KBM5XBpa5kdJMaMxxsT9UiBKR4t6bQCsa/hkXri6+tlmASJEycNGXUfdJj
+	 268QZ85kmsXc1kMKT4H+rYMRxxe6Ho8AVY8Nvh7T5qdaiQC9CNE39xUVdCCwhy9IEBjws
+	 q2HGF7rVqjt+2gFV+LKsPAvOGDf0Y3unwyVgT9jA+60duRuV3Ik2hr0YjrqQc+fGbTnnA
+	 V8gdBYGQlnYx9FdYP9BIk5QmAgyXsQ9SNKHZWD31TUjWW9fav+qt8uK41frZNx5yCQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796975102;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796975104;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=DyUSgQg+y+xqtcBTVJjeh0VFrFQaspzlk10c9vPUBO0=;
-	b=O7ubiKnKeiILLVLSZ4RPQsbwlrAl8VzK2AmGSExtFnJ1Zj7ODGR/0PNW8RXDwf93eKtc
-	 EjckGyhvaossMib9KfLm/9WasOsvo40LAU8c+zP7gbh81ZETCShl53yzaJb6CXzLYOIoR
-	 smpvoaXNRhst0ysDaUvbLhKWYjlwmKffJbfnzibBFz1wSbVA38l8ul2sH0W9T4lzFNKnQ
-	 Y7toC1z8qpli4cmUvbEhN66q9KeoE9xZWVyIjjxklUfPcv002RY6PolWLij+UpnVPy3Ih
-	 bd2MFAr8ruCfc+xGAf6Q9pzrlHzCBMzGtzgqwOTUz+JKlyRvDoJ0fBtsOKrMwZOwkIg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=hs/iFLlaVKB1OgO+xdwxtA77MDSV4t7dmK3KfIU/DEo=;
+	b=IvwuJ92imZyy3aI9NPxp+qL3l5zo+xGRIlJu5Sc4Urp2HRuWj88WtZl/WSrG5L4RvXFP
+	 KrHHFvuNO2aEcLomYcWsm1ZA+EuqLEAEpESsESC3Oq1R62tIjNksaAHTqQvhNdQeIGXXH
+	 eJPH9izTfuUvQSYd9J07BeDPT6YaXYyk7JPXzgTcLttVPjeM3ZviO587uBaAlSjMY3Bny
+	 YswTecSu+WzbsmRDGC5U09SVUL5InHA3qkOM07tdpteaKGTGn6FUA5PFB+fxBAcFXecWs
+	 2roxr3vQzetxWq1cwFVZdc0exiQVKZndsm8E4Hxy1435ibdVyGwxOipGzCsE1iOZuig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=phrozen.org;
 	spf=pass smtp.mailfrom=phrozen.org;
@@ -24,17 +24,17 @@ Received: from nbd.name (nbd.name [46.4.11.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E532C606A327;
-	Fri, 11 Dec 2026 07:45:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E532C606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35106606A339;
+	Fri, 11 Dec 2026 07:45:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35106606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
 Received: from [2a04:4540:1402:71fc:9235:72b9:7188:4cc5] (helo=bertha10..)
 	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <john@phrozen.org>)
-	id 1xbvJB-000iU9-19;
-	Fri, 11 Dec 2026 08:44:49 +0100
+	id 1xbvJE-000iU9-0L;
+	Fri, 11 Dec 2026 08:44:52 +0100
 From: John Crispin <john@phrozen.org>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -57,10 +57,12 @@ Cc: Daniel Lezcano <daniel.lezcano@kernel.org>,
 	upstream@airoha.com,
 	Weifeng.xu@airoha.com,
 	zhengping.zhang@airoha.com
-Subject: [PATCH v3 0/6] clk: en7523: add support for Airoha AN7589
-Date: Fri, 11 Dec 2026 08:44:38 +0100
-Message-Id: <20261211074444.1685895-1-john@phrozen.org>
+Subject: [PATCH v3 5/6] dt-bindings: clock: airoha: allow MDIO controllers under the SCU
+Date: Fri, 11 Dec 2026 08:44:43 +0100
+Message-Id: <20261211074444.1685895-6-john@phrozen.org>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261211074444.1685895-1-john@phrozen.org>
+References: <20261211074444.1685895-1-john@phrozen.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,60 +74,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This adds the clocks and resets of the Airoha AN7589 to the en7523
-driver. The SCU is close to the EN7581 one, with wider mux fields,
-different base rates, a few new clocks and a third reset bank.
+The AN7583 and AN7589 MDIO controllers live in the SCU register space
+and take their registers as offsets into the SCU node. Allow them as
+children of the clock controller on these two SoCs. The other SoCs
+have no such controller, so the child nodes stay forbidden there.
 
-Patches 1 and 2 are the bindings. Patch 3 moves the clock registration
-of the AN7583 into a helper and patch 4 is the AN7589 driver side,
-which uses it. Patches 5 and 6 are for the MDIO controllers, which sit
-inside the SCU register space as children of the clock controller: 5
-allows the child nodes and 6 creates the devices. The AN7583 needs the
-same.
+Signed-off-by: John Crispin <john@phrozen.org>
+---
+v3:
+- forbid the child nodes and the cells properties on the SoCs that
+  have no MDIO controller in the SCU
+- dropped the Reviewed-by of Rob as the schema changed
+v2: rebased, no other change
 
-This is based on clk-pile (25716b8a2178).
+ .../bindings/clock/airoha,en7523-scu.yaml       | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-Tested on the AN7589 EVB.
-
-Changes in v3:
-- new patch 3/6, an7583_register_clocks() holds the steps that the
-  AN7583 and the AN7589 share (Brian)
-- the AN7589 uses the helper and num_clocks has a comment (4/6, Brian)
-- the MDIO child nodes are limited to the AN7583 and AN7589 (5/6,
-  Brian). Dropped the Reviewed-by of Rob on this patch as the schema
-  changed.
-- added the tags of Rob on 1/6 and 2/6
-- v2: https://lore.kernel.org/r/20261201193657.3072138-1-john@phrozen.org
-
-Changes in v2:
-- rebased on the applied AN7583 series, which made "decouple base clock
-  count from clock ID count" obsolete, so that patch is gone
-- reworked the reset header, a few names and bits changed
-- the AN7589 gets its own rule forbidding #phy-cells
-- MDIO2 reset is bit 12, not 13
-- dropped the SSTR/PCIC writes at probe
-- fixed the commit messages, the chip SCU has the clock source and
-  divider registers, not the PCIe ones
-- v1: https://lore.kernel.org/r/20261124101220.3888170-1-john@phrozen.org
-
-John Crispin (6):
-  dt-bindings: arm: airoha: add AN7589 chip SCU
-  dt-bindings: clock: airoha: add AN7589
-  clk: en7523: factor out the AN7583 clock registration
-  clk: en7523: add support for Airoha AN7589
-  dt-bindings: clock: airoha: allow MDIO controllers under the SCU
-  clk: en7523: populate SCU child devices
-
- .../bindings/arm/airoha,en7581-chip-scu.yaml  |   1 +
- .../bindings/clock/airoha,en7523-scu.yaml     |  39 +-
- drivers/clk/clk-en7523.c                      | 366 +++++++++++++++++-
- include/dt-bindings/clock/en7523-clk.h        |   9 +
- .../dt-bindings/reset/airoha,an7589-reset.h   |  88 +++++
- 5 files changed, 485 insertions(+), 18 deletions(-)
- create mode 100644 include/dt-bindings/reset/airoha,an7589-reset.h
-
-
-base-commit: 25716b8a2178093b15071a0989e9c3afbf1e1ece
+diff --git a/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml b/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml
+index 7dc929f8586a..072833923837 100644
+--- a/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml
++++ b/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml
+@@ -65,6 +65,18 @@ properties:
+       for configuring and read the base clock sources, dividers  and
+       clock gates.
+ 
++  '#address-cells':
++    const: 1
++
++  '#size-cells':
++    const: 0
++
++patternProperties:
++  '^mdio-bus@[0-9a-f]+$':
++    type: object
++    $ref: /schemas/net/airoha,an7583-mdio.yaml#
++    description: MDIO controller living in the SCU register space.
++
+ required:
+   - compatible
+   - reg
+@@ -90,6 +102,11 @@ allOf:
+     else:
+       properties:
+         airoha,chip-scu: false
++        '#address-cells': false
++        '#size-cells': false
++
++      patternProperties:
++        '^mdio-bus@[0-9a-f]+$': false
+ 
+   - if:
+       properties:
 -- 
 2.34.1
 
