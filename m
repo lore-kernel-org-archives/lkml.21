@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796958005;
-	b=EDcfVRdKWzE9ob7HjVS3U0BvuC4VHfUMnyWYY33fcHnuAqKhJBPmr183lm2FrC9t+ti/
-	 Wemab81rA5Hw5CUiWLxcJHydwAWqQbepUyUiIzk0MowtGMJMHI/ri1ZcqqGBC7ueAXkDp
-	 hLaO2QNibiHU2prWmDK+SaWBvMH9IK/v5oaWBCDSCfnXX8Bp6Hr0jOPd/Yib+k6rHH2t1
-	 rKnqug5am4DsdkZVr4zLIpQZypnOkPAh/sD3/sPdR9GNyOLly7V9ME8LfF9casrGLAl4Y
-	 unNs6zFpQi7NgxB8KIzsRplRYf+5OIhw1Ax5JDA8f/74ChAkgP86U6zlKH2BXo1BiBg==
+	t=1796958000;
+	b=PZF9s7M5AF9INMRLSWyyPAkGEDfVIEErKlyxZ6bZEOAGtIM4QKGjbZWDRq63xpAGqJgT
+	 JLxL1UQqIwmG+ROQzDB1JGRlnxP3ZifpKeH+Zd51CiMgjaaFRapxgVNIZyoGjAMNQtcJ2
+	 PFtREIgGtkxYsxJiEFUoScksxSwkPbwrgNAaMcj1reQw3312ekAHKE5rAAtMKbBaifDY0
+	 f9MiBZ3Lc76auuRr/NQQ3Lidk1WEpmnNVQU6T3l0NlZOYohTdJiBkVlOkvbQ1sMyt4Z1T
+	 hvNf2HQBxX3lgLM31xhzZX5K8AQy8DdOvoCm0pPNkkO72e9wfEx3CblHlKCLSMTueXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796958005;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796958000;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=rs/HYdym0gy7uZQtc3CLi9R6zareHjCOfulRpsMRrKI=;
-	b=hRmH+AqRjenmuz7RicqaFgVLjgOj+POVervI2ALaKvZ9W8pL01s6rNDVrmtu3qflLnz6
-	 suKcxdpziq8t2fIA2UEsVR0szRS0sXzfdA8R+aOjA9QlA0CpFnwHsJmsvsYEzSb2oQ+Vk
-	 X1JAVtOF9nqbTui+RmjF+AzZwEomidtOLIqfxNsN/qbydIMRChaV4N5sTydzwCf3av6oG
-	 BXvTaOoG6JuSDeUiY+wAr4JzPFj4M5p9NhCdXQddAC/5I1cDqXOLcNJKMw79gMv8KXKPT
-	 fVgI+7iQrNaJ6Cp/QfA/mtElSP8dmPZHJbBPWsYW5g3DJSWW41gGV6TMBAl2OSonUMQ==
+	bh=lyNZ6AGZcOBK4+FvAn2h7m18sX5lv9A11pvoBAHnGS4=;
+	b=cQRwlHYTu9WroJ4NLLfSyetceQTTIfRtz9TLNGD5qYf+0RIJ+zQE0UgDK/7oPPPczirB
+	 b7ssqn2EgCH1vb37JCoabg292FwAvPeYjgfWz2WieoZA2lT+Ozi3HhpMe3xIKc/o0JbZN
+	 4vNFljZOcOXBLp1LuraQ8xq9Zhnx/afPlyGkDtM7M1q7kLu/gbZJrdrEesF3tVGgwrDjL
+	 qTiC9LcR6NtYz3ZDE4mNmLyiDez0axhWLMes0h2s+kd3/9MSV2JAknEuHssRxzOiLYLTn
+	 rxxinK1hsIn/+GkZ2igxAZmuEgv5whMiXwpII6pMv0cLLNPqKQR4Y9bu7P6Qi+/IAsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l5zqkOFc;
-	arc=none smtp.remote-ip=209.85.208.47
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VKzaaUO3;
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C81BE60A6F5F
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:00:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C81BE60A6F5F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8078560A5BD7
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:00:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8078560A5BD7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l5zqkOFc
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b89399d92cso50344a12.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:00:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VKzaaUO3
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c5571d448b2so5819166b.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:00:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796958003; x=1797562803; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796957999; x=1797562799; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=rs/HYdym0gy7uZQtc3CLi9R6zareHjCOfulRpsMRrKI=;
-        b=l5zqkOFcNXuU2/Yj5LyYI7lK1iBydopVPfhgJ8U0LrOLNc9GtA2b7iyil0mqV4Knkd
-         RiAblS+4umevooCVRhDjO/PVDdM4Vss781Zo9X3OM9yF4hwAYtIuUeKfCfPj7dh5Qefz
-         Mg4s5UiNbBghEMFmTWU8bYRUg8heCxmgWwFe6d0DPiIz7qYBhlKi/ToAVnVmeqej6rRY
-         6KRrBvUTki0P/uwxRQv4CHD6gHfNYtAMvGs3Ur1HcvxAenV9tQctD+g1E+pKcY3h6RgK
-         rsRHLWbH4feMulc2jZU2hMf2kaf67xJmgZHcY5ef7nG97lerrxZcTj7NLPu6uaRaS9+v
-         w3mg==
+        bh=lyNZ6AGZcOBK4+FvAn2h7m18sX5lv9A11pvoBAHnGS4=;
+        b=VKzaaUO3W3Sam2rGNGXWnBQNPWZjNnLQ9CvKyCLhTq9Gq0XW58g8tlIx5feQvAhtBg
+         Aa1aWrDHYaCkKrVdd1XninZnrV/NwTCFbtRxn2UDGgy0IO9YZHEsOIWQnMLtBoGBWMbX
+         iOHEu8ZgVtXVSYBoqdNAxM5MQRC8NXwLQZla69mhdpBaPR/n1p9G5B+7Egr5FjtAIKRg
+         TOcNLdtmRM8Ty7qHlnvo4pBEcLY9PuGi3/o+CC/dvLq93rnl0HZVBYRCWCKDCVJ6PsL+
+         WH/uz8j/UWdUNAm1CwTf9tg+/wAhh0N6y3cFgxGk/zAY5k6YRBh3MaFwDqkV/CawbKsH
+         xrkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796958003; x=1797562803;
+        d=1e100.net; s=20260707; t=1796957999; x=1797562799;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rs/HYdym0gy7uZQtc3CLi9R6zareHjCOfulRpsMRrKI=;
-        b=hiyVQrpHKKW79Htal7qhXe0/PxOotpsCLDk21CaexfqdtOvVUzLjBC7pmk/UzfZm/g
-         9DPUpi9Xb8P0yR9fCvr4y8Jxe5KF6scbAexknNj3pgp/ZPpvAloVfGIOAMd+/4B+N8jE
-         pngjz8kLdw5qZgzHbZb4slzwLX164aMXsJdPF77hxEJGbQIZXux9Wx8/2uYhBWyjI2xs
-         xAGbPxBHcHv83CsoBicDt2WxXh/HhRIyOa8zmwirruwrCFebXE8feMpqqpm9Gabc8ncZ
-         MCVJvQI6r2aEgOs3/0EwzNAko86rpJB4MSHcYqnBLKTbk3i4ImMsmDKPbLePt8tcvbM/
-         NyQA==
-X-Forwarded-Encrypted: i=1; AL+hErHteQIzthmMWklCMvvP2qu/1nIseXXVDscYp1xxbnNeFhLhjB3gtHu9GwXdZnQ50QbmmIWSiMXW1KGon70=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEuzQz+ckCL7kyOjqq5voa381hFa1tvIon2DSdD1lpZaoJ+XAbF
-	F5Mxar33JVMQhSWCWguqJX29G6rk+zTdw/wT2Whv4sQHEdhNTSSl2n+q
-X-Gm-Gg: AZFdTZdrG297Ks2ePNyzAaFNetrnj9QChbFXrzN2zOf4WVhITktSWuQlkPqkPgs9ab1
-	SP2++mTRgSCJGu2+QjUkQRWn4vgy3YVaVRXOCRH9onUlHJmI0ac0mJbb2pu3iw1hLMLH4k2dt+c
-	adaOxa2lwedXe8+tcSIBv/HpI4fwmh2Caall6PHrBOmIS0Fv8wsVa3LgedgxXxtJ8ARqTbiRX7+
-	WiWeShVOabnxNS+CBQPhHXWipUBlw2McFNIxsbig4XUL4Oe6eFlabKRl7ioOzU/kn9UMJaqTRQs
-	idqFpmOSJgPeIP/A5rPeNVxCSP0Z2Xibz1S8n/YmNSiRkbME5NusQLUoTVjr5jUNlsThvC2Vzzc
-	akEX47QLzHCgR/TJgsO//Ln85M0ZE0CK/yrRLOurS+ohOS7g4kvXQXosEihW4LHYxxL25JsHwqw
-	bB8PxiasQ31dHIH1B6+z64Ynmf7FdFGXFm/ap1hOpsgmgIgzN+hmOmbuhNskCbm83OSCx8rw+an
-	QFxnsrpodUlZqPxjNbW63r8kdLkKbMrrjWcEfnp+1WhhLBthz5ifRAjngFfrVTReyl5jXY8t1Pu
-	6we1g0HzknmUTEatMX1imZ2fctJuETZgHYRrmno91BhlEdZzwKx8WKiHy/PgYpJpWvsnCjocXQ0
-	N+Aiidq8=
-X-Received: by 2002:a17:906:85a:b0:c55:738e:ef08 with SMTP id a640c23a62f3a-c55d0a9d050mr66035366b.0.1796958003159;
-        Thu, 10 Dec 2026 19:00:03 -0800 (PST)
+        bh=lyNZ6AGZcOBK4+FvAn2h7m18sX5lv9A11pvoBAHnGS4=;
+        b=PDNA31p+m26XLEut0jXlz5nYCB4BFCZKVim1G8znW475KkdZYiMS6fWBzQw79UHE4z
+         B4va2AF+P7nSkjZ4cbHqPo0VoGCrds/BSDrpuPr78ohz3GyD2n3SpJUAbAlOxIxooThs
+         +ZcZLNC8TQzvPZ9X9G4KwsEjbIA7cgRfVnrDnPESQDRegxk+8hBXNGzOOn8NTqLRZokZ
+         wQ8nr9P8hUcil8GXCCnWH15OZ+P5R8no1Fo8Ruq/Kn36CQHhCSn9qNF3w8Oo+/+ivqYe
+         RZ/+ViBmHZKAGvLpnKAEYTFXrq1ILJlAQtMPpXEv2YfDJhVqVPHV2Ln45GVmzGeFg5hQ
+         TPdQ==
+X-Forwarded-Encrypted: i=1; AL+hErGDBCsH+K8h7Eki/SffC7TeY1Mqjbm+7nqOo9EspamRanq2OGemimvP5nJU9fL/JQVOgSrgadHG3lS1HwA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFN50Cqlan3U9qKRrXZ7CK/wwFRYcvzuN1Ek3f/UjkTDsLdO06F
+	0bIigLYkbIF9sRhXSCHv2rSgl8tzi10GB40DGwPEP1SOjWNTh8cRD9Fb
+X-Gm-Gg: AZFdTZdKP/pKoKa1oiKxZJJykMwcOlneryKsBAYJIRWzHl65Q/NsV+wX0tLxggCNF2D
+	WKcyg4lghcloWEfANVgPH17cVt9vVJ+cYpC92q8nZsZ+noi+hQnwDFh3jXIb/4FuIO0yxXRNVWs
+	hkdNZwg0qmTu3xcJp6yrRyyzHfElxt9lu0VI66NoVTcKE6d3RbU1aBDJkraqffX2jvxtOuPnc9E
+	20gw6TSdIsihYdUv7uqBJfakYOaKEQZ+4PovTPgp0Wxioeyv+/Ow5QLYNRaXmTGvQiP3RBVaIue
+	9uoYQ6FEXaEgdIqsiTFoXSQChEL3UukqQ2aEnNtQy3dwBEkXCRD7RLYvwvFamwwePyZy9lWIHox
+	WmdjOS0xlVtyT4WE3DsKj8hMKYciWyOKYtCt75o7r8L8S541ae9TlLWQEcb0ueFzDlfpPJEn3Ep
+	Q7GMy37mILgSweCphv+bev0wcLaZd3D8PwQjXDkdJJRSkoyds3jbOkXBbJNAwttm2Jv69Ex+vQH
+	zzSi5LibkwFEOpZNC8JFf8mmaQUiXXSOYgcdgv8XrxcrPseDp2/uHG8IfNMtc+4V50ARe4KVpi/
+	In+m9qiSu5/p2A+dkMg9LlqqfiBbbjzL7RacnvdyaghlM1iYvedZy4Kol2N9L01jW6FiCQltLd/
+	WKYzjXL8=
+X-Received: by 2002:a17:906:b749:b0:c40:5ee3:8694 with SMTP id a640c23a62f3a-c55d2205a45mr49543066b.4.1796957998787;
+        Thu, 10 Dec 2026 18:59:58 -0800 (PST)
 Received: from laptok.lan (87-205-5-123.static.ip.netia.com.pl. [87.205.5.123])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0aa4e47sm36767766b.49.2026.12.10.19.00.02
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0aa4e47sm36767766b.49.2026.12.10.18.59.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 19:00:02 -0800 (PST)
+        Thu, 10 Dec 2026 18:59:58 -0800 (PST)
 From: =?UTF-8?q?Tomasz=20Paku=C5=82a?= <tomasz.pakula.oficjalny@gmail.com>
 To: jikos@kernel.org
 Cc: oleg@makarenk.ooo,
@@ -91,9 +91,9 @@ Cc: oleg@makarenk.ooo,
 	info@w-valzelli.dev,
 	alessandroturnaturi@libero.it,
 	lemon.xah@gmail.com
-Subject: [PATCH 33/44] HID: pidff: Factor out request_effect_upload status check
-Date: Fri, 11 Dec 2026 03:59:06 +0100
-Message-ID: <20261211025917.2662277-34-tomasz.pakula.oficjalny@gmail.com>
+Subject: [PATCH 29/44] HID: pidff: Refactor set_ramp_report and set_gain_report
+Date: Fri, 11 Dec 2026 03:59:02 +0100
+Message-ID: <20261211025917.2662277-30-tomasz.pakula.oficjalny@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
 References: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
@@ -109,116 +109,65 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move it to a separate pidff_request_block_load. This logically
-separates effect upload request and checking it's status.
+Use helpers to clean up the code. No functional changes.
 
-No functional changes.
+Small functions so I did them both in one go.
 
 Signed-off-by: Tomasz Pakuła <tomasz.pakula.oficjalny@gmail.com>
 ---
- drivers/hid/usbhid/hid-pidff.c | 72 +++++++++++++++++++++-------------
- 1 file changed, 44 insertions(+), 28 deletions(-)
+ drivers/hid/usbhid/hid-pidff.c | 22 ++++++++++------------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
 
 diff --git a/drivers/hid/usbhid/hid-pidff.c b/drivers/hid/usbhid/hid-pidff.c
-index 0e892d4426a3..1cb21bb3d7ff 100644
+index 84c1f7f53471..6c88a89863d6 100644
 --- a/drivers/hid/usbhid/hid-pidff.c
 +++ b/drivers/hid/usbhid/hid-pidff.c
-@@ -945,51 +945,67 @@ static void pidff_fetch_pool(struct pidff_device *pidff)
- 		 pidff_get_safe(psm, 0));
+@@ -847,14 +847,13 @@ static bool pidff_needs_set_condition(struct ff_effect *effect,
+ static void pidff_set_ramp_report(struct pidff_device *pidff,
+ 				  struct ff_effect *effect)
+ {
+-	pidff->set_ramp[PID_EFFECT_BLOCK_INDEX].value[0] =
+-		pidff->block_load[PID_EFFECT_BLOCK_INDEX].value[0];
+-	pidff_set_signed(&pidff->set_ramp[PID_RAMP_START],
+-			 effect->u.ramp.start_level);
+-	pidff_set_signed(&pidff->set_ramp[PID_RAMP_END],
+-			 effect->u.ramp.end_level);
+-	hid_hw_request(pidff->hid, pidff->reports[PID_SET_RAMP],
+-		       HID_REQ_SET_REPORT);
++	struct pidff_usage *sr = pidff->set_ramp;
++
++	pidff_copy_effect_block_index(pidff, sr);
++	pidff_set_signed(&sr[PID_RAMP_START], effect->u.ramp.start_level);
++	pidff_set_signed(&sr[PID_RAMP_END], effect->u.ramp.end_level);
++
++	pidff_hw_set(pidff, PID_SET_RAMP, false);
  }
  
-+/*
-+ * Request BLOCK_LOAD and return status.
-+
-+ * Returns 0 if device reported success, -ENOSPC if the device
-+ * reported memory is full.
-+ *
-+ * Returns -EIO for unknown response.
-+ */
-+static int pidff_request_block_load(struct pidff_device *pidff)
-+{
-+	struct pidff_usage *bl = pidff->block_load;
-+	s32 status;
-+
-+	pidff_hw_get(pidff, PID_BLOCK_LOAD, true);
-+	status = pidff_get(&pidff->block_load_status);
-+
-+	if (status == pidff->status_id[PID_BLOCK_LOAD_SUCCESS]) {
-+		hid_dbg(pidff->hid, "device reported free memory: %d bytes\n",
-+			pidff_get_safe(&bl[PID_RAM_POOL_AVAILABLE], -1));
-+		return 0;
-+	}
-+
-+	if (status == pidff->status_id[PID_BLOCK_LOAD_FULL]) {
-+		hid_dbg(pidff->hid, "not enough memory, free: %d bytes\n",
-+			pidff_get_safe(&bl[PID_RAM_POOL_AVAILABLE], -1));
-+		return -ENOSPC;
-+	}
-+
-+	if (status == pidff->status_id[PID_BLOCK_LOAD_ERROR]) {
-+		hid_dbg(pidff->hid, "device error during effect creation\n");
-+		return -EREMOTEIO;
-+	}
-+
-+	return -EIO;
-+}
-+
  /*
-  * Send a request for effect upload to the device
-+ * Returns status from pidff_request_block_load()
-  *
-- * Reset and enable actuators if no effects were present on the device
-- *
-- * Returns 0 if device reported success, -ENOSPC if the device reported memory
-- * is full. Upon unknown response the function will retry for
-- * PIDFF_BLOCK_LOAD_RETRIES times. If still unsuccessful -EIO is returned.
-+ * Upon unknown response the function will retry for PIDFF_BLOCK_LOAD_RETRIES
-+ * times. If still unsuccessful -EIO is returned.
-  */
- static int pidff_request_effect_upload(struct pidff_device *pidff, int efnum)
+@@ -863,7 +862,7 @@ static void pidff_set_ramp_report(struct pidff_device *pidff,
+ static bool pidff_needs_set_ramp(struct ff_effect *effect, struct ff_effect *old)
  {
--	struct pidff_usage *bl = pidff->block_load;
--	s32 status = 0;
--
- 	pidff_set(&pidff->create_new_effect_type, efnum);
- 	pidff_hw_set(pidff, PID_CREATE_NEW_EFFECT, false);
- 	hid_dbg(pidff->hid, "create_new_effect sent, type: %d\n", efnum);
+ 	return effect->u.ramp.start_level != old->u.ramp.start_level ||
+-	       effect->u.ramp.end_level != old->u.ramp.end_level;
++	       effect->u.ramp.end_level   != old->u.ramp.end_level;
+ }
  
--	pidff_set(&bl[PID_EFFECT_BLOCK_INDEX], 0);
-+	pidff_set(&pidff->block_load[PID_EFFECT_BLOCK_INDEX], 0);
- 	pidff_set(&pidff->block_load_status, 0);
- 	hid_hw_wait(pidff->hid);
+ /*
+@@ -871,12 +870,11 @@ static bool pidff_needs_set_ramp(struct ff_effect *effect, struct ff_effect *old
+  */
+ static void pidff_set_gain_report(struct pidff_device *pidff, u16 gain)
+ {
+-	if (!pidff->device_gain[PID_DEVICE_GAIN_FIELD].field)
++	if (!pidff_check(&pidff->device_gain[PID_DEVICE_GAIN_FIELD]))
+ 		return;
  
- 	for (int i = 0; i < PIDFF_BLOCK_LOAD_RETRIES; i++) {
--		hid_dbg(pidff->hid, "pid_block_load requested %d/%u\n", i + 1,
-+		hid_dbg(pidff->hid, "pid_block_load request: %d/%u\n", i + 1,
- 			PIDFF_BLOCK_LOAD_RETRIES);
+ 	pidff_set_scaled(&pidff->device_gain[PID_DEVICE_GAIN_FIELD], gain);
+-	hid_hw_request(pidff->hid, pidff->reports[PID_DEVICE_GAIN],
+-		       HID_REQ_SET_REPORT);
++	pidff_hw_set(pidff, PID_DEVICE_GAIN, false);
+ }
  
--		pidff_hw_get(pidff, PID_BLOCK_LOAD, true);
--		status = pidff_get(&pidff->block_load_status);
-+		s32 status = pidff_request_block_load(pidff);
- 
--		if (status == pidff->status_id[PID_BLOCK_LOAD_SUCCESS]) {
--			hid_dbg(pidff->hid, "device reported free memory: %d bytes\n",
--				pidff_get_safe(&bl[PID_RAM_POOL_AVAILABLE], -1));
--			return 0;
--		}
--
--		if (status == pidff->status_id[PID_BLOCK_LOAD_FULL]) {
--			hid_dbg(pidff->hid, "not enough memory, free: %d bytes\n",
--				pidff_get_safe(&bl[PID_RAM_POOL_AVAILABLE], -1));
--			return -ENOSPC;
--		}
--
--		if (status == pidff->status_id[PID_BLOCK_LOAD_ERROR]) {
--			hid_dbg(pidff->hid, "device error during effect creation\n");
--			return -EREMOTEIO;
--		}
-+		if (status != -EIO)
-+			return status;
- 	}
- 
- 	hid_err(pidff->hid, "pid_block_load failed %u times\n", PIDFF_BLOCK_LOAD_RETRIES);
+ /*
 -- 
 2.56.1
 
