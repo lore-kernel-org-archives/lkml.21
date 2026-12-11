@@ -1,89 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008093;
-	b=OLlCId4q1ozc0rR3pjpH6ZomKC0XODYxDIP7xhi2aoBGkb47jHh04jFC70rDhmr2VyGm
-	 trnRMexn2fNub2dUf9w3gPH8fWYZj7lPpsIetaYqn0NJR8uryX6Qus9a8ba62v3v7h9eb
-	 af0XLZcpBSScoSAdC8cqO1d5moqyNBYSZkx+lSgTz/D7BBa+te0M0RSlXEX7HKhB7kRbX
-	 xalX1WzRAmU/RCTdr9G640Co5XKFehGQxc9bdC+lc12gY77dlqIxEkN3n6liypRH0PyKx
-	 GfluBzAcTFuo1aNymOug5qKfMyeRaMtc7vp7eo6ClbU/Oka1FDoIbBCcY/bLhrXF/uw==
+	t=1797008121;
+	b=wloiCdVtcHoZg3sJxGZpw7sw6kEpzsANneMuU7rhzJilt/q/DWLr8hcKh4uWGQqca1Ua
+	 wzj4IQEduALoeDb0viUPq3EXecJz1fXeJ503DbbWbg2noVjSVYC9oNASgzNA5qiZs0esX
+	 OE2JDUeBDz1oxskPWbxvXMq/6irSNthftmiZTd8eTgFInhExVp29FbWFUww6xybX0TiCv
+	 cEw0fY4Nm9Ahc9c5izk7uTxzhdRYTC8ErB2LjAnChnzesCDo/qiLH1SkEeHp4+gvSo5rD
+	 j0iICVn2xYRe75r8qWnbLHGP5DgVxrOA1abPuTapWM+YcckDN8B/d/SFIyrcAVTHtlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008093;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=lTr23pHMxl7Rglc1r5bhYbHWbQKLhyX1V5xW/88lSgc=;
-	b=F1UWSRtDCqFitdDCQogvSEOgiS0+ckgMTqYx9NMwaDDBcezbv/J+pOOUmR7AlXggGsBe
-	 zV0AkGFjoFbJRAQQmdNP6TCBww/L/9zUm7N62lo8RVa95Zc4FXX8zTQtIye38ECmiPE2I
-	 XlWTV+8gRWOnku1IskUlFiy7Zw9r1fre7chgpSpt6eQb1MsH7D5oLSoaI2Eoi8gfnE/IK
-	 aqhShyivy4lwHIYP8mbhIpQbX9hm6/StjMK4sAoreDIqE0MgK8rahP7DEelsYOkYAsMOr
-	 aDAxeAiwptUgyL8lRC5FWLGN6pwypA+kmJ21Bn6Bm3wBvlFkvu5M2FRmbMsDj9o/bDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008121;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=dQKpw6Jr5676weqTjzb25pHzPZSA10HMbTvmFAvsSY4=;
+	b=y5cSMn0FLyotDfzTtH3vx9EH9Hz+zplIgzrDmwQM5aILkOQrwKzPMFq1/IO1SGmhv1G1
+	 TLLMO53XMz8NTOL5TXVY2WGVY4DIf+VV4VLn+4qFbh18ESoqdj5Cz6bX1U/MBoC/3XmWC
+	 /VZuWjF4T9qiHpmF7VfpqUaFKReCvqSS+RfbYVJ3O0DpJgXLJG4uQ5GJDC+OLuWJvFQQO
+	 sbEMktL3Q0Cdz44GqD6XSGd2tQsc8jbcHWGLiR1NT0H7kIdX5odsZN0XaPlSy43jkvA3/
+	 zMHl2viOWuSl226Driut22no1JAOtv4JH2kZrELGq3ztp4VZx+0j7ZJJbLlgKWkZrQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=googlemail.com;
-	spf=pass smtp.mailfrom=googlemail.com;
-	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=M6qgMmhx;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ew1X69c8;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94BA7606A338
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:54:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94BA7606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D621606A31A;
+	Fri, 11 Dec 2026 16:55:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D621606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=M6qgMmhx
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so748088f8f.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:54:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ew1X69c8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=googlemail.com; s=20260707; t=1797008092; x=1797612892; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lTr23pHMxl7Rglc1r5bhYbHWbQKLhyX1V5xW/88lSgc=;
-        b=M6qgMmhxrWADYpSz1yiud0rTiSNDQA7/X+JPhpkctOUQ1HA9HbKADRfBrWS5e515bq
-         K5tQbJM7CtY4PneJ+WvmvjN7OpJpuXDJmKwonEI8oQGEWROucWSzAozJq0ZwFsIAxrIp
-         fu+5Adcnm6I+2Jyse64ZVWl/sGags0Rwm1B5o8yy8yAQQTTO4nyX9tvy2B8/CfMe0Oh7
-         mwdfQMR1gT8FV7FK1tTmQYa2knUSPPje0yr5SEP1OHyp3Hg8TA+Qz53KNiNkfcLXQczH
-         D6g3bL+QGqMI3Fmf42UuPi1bGTYOpbuCvVi7QiPkMPfe/rBNVc9DaWszALfxCk2T6uLo
-         tUUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797008092; x=1797612892;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lTr23pHMxl7Rglc1r5bhYbHWbQKLhyX1V5xW/88lSgc=;
-        b=OXRKcfh48pdCqkJiLhjwi3E4uEl1Mg98wXjiZ6tZDeSl4xL4l97W0nTRiZTpIDa+qS
-         W5V3+jsE9JfXv9TBPQPi1u3FDjPwU7PhQFLgu5PAhDOyA6Y4p888XGeiH+fZOwzHDSoF
-         jHhuabzF1DGyz/DhkuvOu8s/a4bOtAhL99BpQFfulXaGFEjWWK+Wxp+gkWcX2y8wZV59
-         X1TzfLxhEzeCvP/b4HEOP8OCSmbx06cxFozcX91dB3iEh0Gki8JGRsnoXwBKPeCzJKx3
-         kZu+eVftyifVurKOz8V5YcOaG7sPocyRpiC/16cBrAO6iX7JQAKbOe95x/lp2rz35jxr
-         pG4A==
-X-Forwarded-Encrypted: i=1; AL+hErFkK8NSS4/jOm592q4L6RFijCXw4j+9Z0H++CU9p13eQUY3Tjn65/oBfPLiGudErPc8ZQbfpzCckFn4Ws8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGPh9LL0MoIGSqLpDNTJBLcD6mPZKnGv6nsvUntQLvCzae9KWbJ
-	U88gip2YbCEaKLIAbitNoKAaGVLTipM0cT4YzyUHS7dWlEm3FxeJgwM=
-X-Gm-Gg: AZFdTZc61XniVVHa9n7GplfUBZhiVLrOrlMNzTbIUcHCQkw5LSgK9q89vTjjoYXUG1r
-	FuMQIQ7XnrJ0luHuH1JYApiOf9+KlE4YgF2oUUULDl/M6P6SLsfVf21bOs1AVIFaTqRCGgrpPTf
-	woq1gqiX3Y2MR9xVbznh98eRkXjpTkCalEPHLkqAcdTM/7T6Sbi6XfQYT5s6DEdCkViNpk6fDi6
-	5+VPuv+86Go+Eqq1c6YH6GipZR0h7K1aih0VSKjk9r05Rso/a9eSOVztfb77dQkhqE0nOwadvr8
-	S65X2SFfuf+KnaxJXUMjingVWpXIsrVFGAu5uE0BBj9qCdx2xo3yiPn7fSzbXF4O4TBRjFhzJc7
-	D8uAp1gdhZwGhQawmmIWYNyPsKqUOytsU4yNtD6S0ld32DtazetFqfVHMVT6p51IZpHhS2Ts3VK
-	J1dRI1sqpGr0u4A7W7L1C66bOJzTCXDmPWOfJVBWfGa4Ted2CABaWM4KGqnRzaW62jvsZIpf3OQ
-	481jyHg89XFunsANHdxAgbfg6Dk/3V9M6T7aoUTquQXazJ9dramHpj0mOjiX8CFCgmu7lUTOB2G
-	btZDEOlBtEI2E7q4nBWSgw2SHjXoHIQVsWgQd2qsuupM/1HgTLSAXTt6lCSfSjDKSSzpDtxsWga
-	KGW32
-X-Received: by 2002:a05:6000:984:b0:485:8cc8:1f5f with SMTP id ffacd0b85a97d-4e33f031f82mr6067906f8f.42.1797008091859;
-        Fri, 11 Dec 2026 08:54:51 -0800 (PST)
-Received: from [192.168.1.3] (p5b2b42d7.dip0.t-ipconnect.de. [91.43.66.215])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342fc23f8sm7198762f8f.51.2026.12.11.08.54.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 08:54:51 -0800 (PST)
-Message-ID: <ef364fcf-0f0a-43d7-a140-02a19ec73be0@googlemail.com>
-Date: Fri, 11 Dec 2026 17:54:50 +0100
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797008121; x=1828544121;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=dQKpw6Jr5676weqTjzb25pHzPZSA10HMbTvmFAvsSY4=;
+  b=ew1X69c8tCyxbBc2/yqX93R/bGddMfeLVBdLKqp1SwC/Y28aQZW70QuU
+   8m2CZWm/s/Kw9v/q2nFduansgN5GEk8aFAgieRudagn0FTPBI5VK9F7VY
+   D3qXD5aPX57GnLh3URkynSj/H64ulRAtJgnRO4O4OOTQtasC3ltIWsvtC
+   yzR9PDEfwVzmWrVvgcicBF1+BTUhxCiNXeUkTUXjzZW8F7yq2lByNzrXX
+   2ZveP8NeDv6+0EwSU4IMQHl+C0xSnOyBjKuLQ5HDmgEy/af75cqxLjmzF
+   +OiOprgitVYHLabPBvpz8TFeaYw8834HErAfL9r5EHM08RRFxilQ46JQO
+   A==;
+X-CSE-ConnectionGUID: XFJ2FuJ9T4GjgzIV6o5SZQ==
+X-CSE-MsgGUID: liqbRE5dRSC7wgJhPm/7dQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6079599"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="6079599"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:55:20 -0800
+X-CSE-ConnectionGUID: 4u/iF5LcRmaZmn1QbCfphA==
+X-CSE-MsgGUID: 7SJEjQFISS2fTVON/QRL4Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="15914947"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa007.jf.intel.com with ESMTP; 11 Dec 2026 08:55:19 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xc3ts-00000000AFP-1ceX;
+	Fri, 11 Dec 2026 16:55:16 +0000
+Date: Sat, 12 Dec 2026 00:54:48 +0800
+From: kernel test robot <lkp@intel.com>
+To: Yu Kuai <yukuai@kernel.org>, Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>, Li Nan <magiclinan@didiglobal.com>,
+	Ni Xiao <nixiao@fygo.io>
+Cc: oe-kbuild-all@lists.linux.dev, linux-raid@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] md/raid1: use core discard handling
+Message-ID: <20261212004300.fMiEs0Sm-lkp@intel.com>
+References: <20261210085356.413116-21-yukuai@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,43 +84,161 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH 7.3 000/509] 7.3.9-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261210134023.226654407@linuxfoundation.org>
-Content-Language: de-DE
-From: Peter Schneider <pschneider1968@googlemail.com>
-In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210085356.413116-21-yukuai@kernel.org>
 
-Am 10.12.2026 um 14:32 schrieb Greg Kroah-Hartman:
-> This is the start of the stable review cycle for the 7.3.9 release.
-> There are 509 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+Hi Yu,
 
-Builds, boots and works on my 2-socket Ivy Bridge Xeon E5-2697v2 server. No dmesg oddities or regressions found.
+kernel test robot noticed the following build errors:
 
-Tested-by: Peter Schneider <pschneider1968@googlemail.com>
+[auto build test ERROR on linus/master]
+[also build test ERROR on song-md/md-next v7.4-rc6 next-20261210]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Yu-Kuai/md-raid1-use-core-discard-handling/20261210-165351
+base:   linus/master
+patch link:    https://lore.kernel.org/r/20261210085356.413116-21-yukuai%40kernel.org
+patch subject: [PATCH] md/raid1: use core discard handling
+config: x86_64-rhel-9.4-bpf (https://download.01.org/0day-ci/archive/20261212/20261212004300.fMiEs0Sm-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261212/20261212004300.fMiEs0Sm-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261212004300.fMiEs0Sm-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   In file included from include/linux/bitmap.h:8,
+                    from include/linux/cpumask.h:11,
+                    from arch/x86/include/asm/paravirt.h:19,
+                    from arch/x86/include/asm/irqflags.h:100,
+                    from include/linux/irqflags.h:18,
+                    from include/linux/spinlock.h:59,
+                    from include/linux/mmzone.h:8,
+                    from include/linux/gfp.h:7,
+                    from include/linux/slab.h:17,
+                    from drivers/md/raid1.c:26:
+   drivers/md/raid1.c: In function 'raid1_run':
+>> drivers/md/raid1.c:3228:20: error: 'MD_FAST_DISCARD' undeclared (first use in this function); did you mean 'STAT_DISCARD'?
+    3228 |         assign_bit(MD_FAST_DISCARD, &mddev->flags,
+         |                    ^~~~~~~~~~~~~~~
+   include/linux/bitops.h:307:29: note: in definition of macro 'assign_bit'
+     307 |         ((value) ? set_bit((nr), (addr)) : clear_bit((nr), (addr)))
+         |                             ^~
+   drivers/md/raid1.c:3228:20: note: each undeclared identifier is reported only once for each function it appears in
+    3228 |         assign_bit(MD_FAST_DISCARD, &mddev->flags,
+         |                    ^~~~~~~~~~~~~~~
+   include/linux/bitops.h:307:29: note: in definition of macro 'assign_bit'
+     307 |         ((value) ? set_bit((nr), (addr)) : clear_bit((nr), (addr)))
+         |                             ^~
+   drivers/md/raid1.c: At top level:
+   drivers/md/raid1.c:3429:10: error: 'struct md_personality' has no member named 'map_sector'; did you mean 'bitmap_sector'?
+    3429 |         .map_sector     = raid1_map_sector,
+         |          ^~~~~~~~~~
+         |          bitmap_sector
+   drivers/md/raid1.c:3429:27: error: initialization of 'int (*)(struct mddev *)' from incompatible pointer type 'sector_t (*)(struct mddev *, struct md_rdev *, sector_t)' {aka 'long long unsigned int (*)(struct mddev *, struct md_rdev *, long long unsigned int)'} [-Wincompatible-pointer-types]
+    3429 |         .map_sector     = raid1_map_sector,
+         |                           ^~~~~~~~~~~~~~~~
+   drivers/md/raid1.c:3429:27: note: (near initialization for 'raid1_personality.run')
+   drivers/md/raid1.c:3430:27: warning: initialized field overwritten [-Woverride-init]
+    3430 |         .run            = raid1_run,
+         |                           ^~~~~~~~~
+   drivers/md/raid1.c:3430:27: note: (near initialization for 'raid1_personality.run')
 
 
-Beste Grüße,
-Peter Schneider
+vim +3228 drivers/md/raid1.c
+
+  3154	
+  3155	static int raid1_run(struct mddev *mddev)
+  3156	{
+  3157		struct r1conf *conf;
+  3158		int i;
+  3159		int ret;
+  3160	
+  3161		if (mddev->level != 1) {
+  3162			pr_warn("md/raid1:%s: raid level not set to mirroring (%d)\n",
+  3163				mdname(mddev), mddev->level);
+  3164			return -EIO;
+  3165		}
+  3166		if (mddev->reshape_position != MaxSector) {
+  3167			pr_warn("md/raid1:%s: reshape_position set but not supported\n",
+  3168				mdname(mddev));
+  3169			return -EIO;
+  3170		}
+  3171	
+  3172		/*
+  3173		 * copy the already verified devices into our private RAID1
+  3174		 * bookkeeping area. [whatever we allocate in run(),
+  3175		 * should be freed in raid1_free()]
+  3176		 */
+  3177		if (mddev->private == NULL)
+  3178			conf = setup_conf(mddev);
+  3179		else
+  3180			conf = mddev->private;
+  3181	
+  3182		if (IS_ERR(conf))
+  3183			return PTR_ERR(conf);
+  3184	
+  3185		if (!mddev_is_dm(mddev)) {
+  3186			ret = raid1_set_limits(mddev);
+  3187			if (ret) {
+  3188				md_unregister_thread(mddev, &conf->thread);
+  3189				if (!mddev->private)
+  3190					raid1_free(mddev, conf);
+  3191				return ret;
+  3192			}
+  3193		}
+  3194	
+  3195		mddev->degraded = 0;
+  3196		for (i = 0; i < conf->raid_disks; i++)
+  3197			if (conf->mirrors[i].rdev == NULL ||
+  3198			    !test_bit(In_sync, &conf->mirrors[i].rdev->flags) ||
+  3199			    test_bit(Faulty, &conf->mirrors[i].rdev->flags))
+  3200				mddev->degraded++;
+  3201		/*
+  3202		 * RAID1 needs at least one disk in active
+  3203		 */
+  3204		if (conf->raid_disks - mddev->degraded < 1) {
+  3205			md_unregister_thread(mddev, &conf->thread);
+  3206			if (!mddev->private)
+  3207				raid1_free(mddev, conf);
+  3208			return -EINVAL;
+  3209		}
+  3210	
+  3211		if (conf->raid_disks - mddev->degraded == 1)
+  3212			mddev->resync_offset = MaxSector;
+  3213	
+  3214		if (mddev->resync_offset != MaxSector)
+  3215			pr_info("md/raid1:%s: not clean -- starting background reconstruction\n",
+  3216				mdname(mddev));
+  3217		pr_info("md/raid1:%s: active with %d out of %d mirrors\n",
+  3218			mdname(mddev), mddev->raid_disks - mddev->degraded,
+  3219			mddev->raid_disks);
+  3220	
+  3221		/*
+  3222		 * Ok, everything is just fine now
+  3223		 */
+  3224		rcu_assign_pointer(mddev->thread, conf->thread);
+  3225		rcu_assign_pointer(conf->thread, NULL);
+  3226		mddev->private = conf;
+  3227		set_bit(MD_FAILFAST_SUPPORTED, &mddev->flags);
+> 3228		assign_bit(MD_FAST_DISCARD, &mddev->flags,
+  3229			   !mddev_is_clustered(mddev));
+  3230	
+  3231		md_set_array_sectors(mddev, raid1_size(mddev, 0, 0));
+  3232	
+  3233		ret = md_integrity_register(mddev);
+  3234		if (ret)
+  3235			md_unregister_thread(mddev, &mddev->thread);
+  3236		return ret;
+  3237	}
+  3238	
 
 -- 
-Climb the mountain not to plant your flag, but to embrace the challenge,
-enjoy the air and behold the view. Climb it so you can see the world,
-not so the world can see you.                    -- David McCullough Jr.
-
-OpenPGP:  0xA3828BD796CCE11A8CADE8866E3A92C92C3FF244
-Download: https://www.peters-netzplatz.de/download/pschneider1968_pub.asc
-https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@googlemail.com
-https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@gmail.com
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
