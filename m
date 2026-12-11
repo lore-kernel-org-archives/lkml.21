@@ -1,113 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008037;
-	b=A1Rcl4OWZ1G8DVAVH0qKYAFKMYNAJn/ovBAECe7mzeNugDxxDu38yeuWXllO/tlDBzMh
-	 ahT11cqDqbWeUJJxmhplK/QUK1F9PHv1f5DvGLOisJ+Cm3MOgM84QaziEE6c+IiqFb7+n
-	 C1v6CLVS4yAT54Gie/584hwA4nxTmx0JYD8VEVL0Bbh6MOd7XeDBixU76FApY2BJXqXhh
-	 fGK1tNB+Xh4wp8Dp2dH5xzievNqFWhLw3pOykDWSPLaFZLY4mnPX5sObxwDQDpiVrVBjF
-	 xsedybUXXX3CIYdm6lYVfwRKQTpsUVlmiRit8oHLGV4M5fruRRYnFxYsOUtltt4I5zQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008037;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=wq7mauBlQkO4ksJlhK5t4T21fUwzJZikFwECS+K4R30=;
-	b=xWiirrKFptwQisNTY8m+Cm+Jo5vUok3iX+om9BhsYp4PTCpgk/RtzhhU1k8XB3rsbhEF
-	 DseML7ENDTAJ5/sg7MlkXpWzc4CqUYNYkTyXXuWLpGkYP3hvj6Ukagcawr+NT/IEv9XYZ
-	 gJhUOb9lwaxJLumNEXCLuAO9MD0fLLYcDNzypriKCKFpfLhZJtuOXRy/OCvMGhps03kEc
-	 Ly4E/6BKgKsppCLrj3JTaImB19GRd7kglK3F0DEcX3+kshkwbWbhrOev0NLjcsElu3gPx
-	 KS1AnJj29tlirurvmDlVF9xFeuh7+i1zdl2Ssngnuk2SJDO3sVWFrFn5+cHr94OHfVQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="Y/7SchLu";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Gv3jKe4s;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797008032;
+	b=VDnlgqP5OhHBdzi9BBtyd5Y6BK6FBpD8UDClcMfRGHb0wrYmDxsiFaKgBbOXbO7KDNTV
+	 6hOiWUuLYDI48XBucEqzMeF08K6IbyCRJDZUXa6rqR/vxDp0+9xDend3kWJ4sh+YUj+iA
+	 vLSz0IBjbpabygDrcJLiVxHt0X/FGOCOCBuCu28IKxaH8Dz9Bf2jD4vi79u5f1Tw6esh3
+	 4Ar5P+cMH3RN4yoR/qYJzevWwT4EkhwHXoFlwgnLL6dsLbAPS+xScOQN6M9pFZljf1r63
+	 EONhYRWkYs4A8p2xBA5P2P31myHdVpUWVGHJSCtrkAELl6nFv8sNYo9leizWWJPbBig==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008032;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=00w3RI+Y1kz3Q0NwyLQVHx6+yuH2RClyjeQloZ7k6Kk=;
+	b=CHe/yXeaH4h4SrADB2cpy9kpcOmaoEKJScMVoOOdT/D7GUyFD9mTFVJWxU6qhZ9lrbYF
+	 iQuBBtpE97SBddUbDwoWG9SK5fsn0uGmmOc5Uv89kWOLZguPMWfoBqAjoA3454DMbbWb3
+	 T5KL9YogZKYdy67yDrjft4mNEpH8FfXwpldand0NZ6kb9QHAI8UCb0H40fEDBihLOgIsw
+	 hJ+IRQ8iSYUq/JW9gGJ3lhUnDfcuwAbHM8JNDo5rb1ETGSc67wHubg7eaWPWj34yoNg5B
+	 ywxCSvn2BJeASL0E0oqYijVbswWgwMC7bdJbu9We4IdeBuYZoZV81cVuFgO/r1Kxqog==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jkgzGRZN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.14
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011014.outbound.protection.outlook.com [40.93.194.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F2E4606A692
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:53:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F2E4606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6690F606A684;
+	Fri, 11 Dec 2026 16:53:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6690F606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Y/7SchLu;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Gv3jKe4s
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBEvFb1946286
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:53:55 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	wq7mauBlQkO4ksJlhK5t4T21fUwzJZikFwECS+K4R30=; b=Y/7SchLudtmLuvUN
-	yCCxhGlu3CbvSJv4Y+Kix4CclRa6e55I5NfLI9t/4puuk66SkXnVWVi/BKPeARzr
-	DWEKOD+uiKVIT15MNAnv7F6YGQVxlC5aYAzfVQlm3hMUB53xDQmSrNt4jhYeFE++
-	UwlDIGIbdoR53XMJtmAZxCpIzeyTsgE0wZwrrxw7SaYTa07egig+7gV053r5nxgW
-	5l6BvfgEsnjGSGqYlB9X2/kgFurCpuGRP7oPfQlXsuQd9Atond7KdZYrXuPq+N1D
-	tG/XBTfhvyc+GP+mxW9OV8zRsbQ5BuntHuzYcbjXvTyjQ9D7DjGqHet0HBjR6R7v
-	BeKG3w==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbt8jc1b-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:53:55 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b8b92e8480so1568997a91.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:53:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797008035; x=1797612835; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wq7mauBlQkO4ksJlhK5t4T21fUwzJZikFwECS+K4R30=;
-        b=Gv3jKe4sBHPm5NCVJpu9yYlQ1GbcNxtC9/lA/7mxtqeuVmeR3HhRQ3hWrF4GoWmqnV
-         zuXF254I2BCyYlLC9PzmFp/S1bM1fUHiqJlqWuiBp9sXZlz/r4VhMbYUVfuV5ckEXLDi
-         ld5IgWy7JXzpe6gC9Yd/c3j2abM8x+caSNzxnW5c+BYEfqt3AJP4Lgc74C5gzprN7mnE
-         h85v91CKEdTA4+RpvS9R8oMm530iK23/h8ehfTs0j5d00NyMjr+Oy34jFJzZijVe4CWM
-         rX7/gxGRge+7Y8vPZWIdo/hC+rz2tYAYHZWbWx7/gHLjDuhM/jhlve8nfmfugKr/GJRZ
-         acuw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797008035; x=1797612835;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wq7mauBlQkO4ksJlhK5t4T21fUwzJZikFwECS+K4R30=;
-        b=w4418wILDsW+V2s+ADKs2a0yVHJSmoh3SzZ/lObDwNrPxIUOZsTDoiaRdnF39QwKLy
-         7Q91mFUjoQS/BNE9CQ5/DMqhb+aHfULTsEnYkB2MCQOl2GWB77CEP4HEYeZYP+KeERuW
-         qU4Qn7DBFETRPOmMbEvSJy2HxKrE6ELHkxxEsQ7jCIrfKA/dJX4TDb3guBQcnWkY3RbO
-         Rc1kgVf8jtm8JuCDY0IKPU4iMtZChw0rlcyh67lt9ubEefb5Hv7Wyf7rTrozL7guZGQy
-         ECzn7dczGbDmcKCvi/RpX8N0Qoq90uTTuLXjLlPBoxTbWxrp8t4IZYK7Ov8mR+Jge4p4
-         93Ig==
-X-Forwarded-Encrypted: i=1; AL+hErEVgv6QGt0WG5ct2YY8teVixfOa59JdEKR0TTzc3OWNWHxUm5zICLSRBWqxO8Dl/dw/g41Eccy4rnpbXrk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uESfq8ec8ixe6VNhqWZjVFDU4Fbe2GKk1FMiRYrak7GCev0ZG5y
-	8UFTNWli3eL+w4MKvZHrg9Yy1naZ+8YsANoSpqV2Kryg5NVgyXGFNkFuz7YgaTUPTHbe2yllHtR
-	cutK0j4ctHzLXX+5IlCTsPipT6wnDqk49bBbkDF48hJHfbjVKtHOtTkrZDiBN/VW4juY=
-X-Gm-Gg: AZFdTZdeMA/Y6ao/0TGXAl6aVJTsyPFS3H27TaZ/+Z9lNx5U3Vrd9suLVsUM30jiSAX
-	U0qfJFDJMntksli4REPKJFPekv3tQxWqLj3fptSLSoO+8CClzololSDVuOwGeCB4XlghyvHa8lA
-	fvoCH2h0+sa0eFWWPkSlrSe9fRYqpZ5Bxp4Lq2wParp3HQmggM7GivYYWN4dXqj4OtfGWMSFV+F
-	Q/8n+fs2BQlv2iQK+eme9tOzpBJYZF3R2LZ2YTDnHesIlsAkflKGMI0C2Idy7onmlxfYQYQZjcB
-	aXao9GILH6XFT2VdYOrdItrHaE6+He7p2J5QEBrI+IAi2vu0vl/P8oSmUqOh3ZAVq41jCeI/Zrr
-	D2MvB8Eb+0MvS6oa7rFNzbFgtHOU4UDBgVBM5Wm5WjNWsFFfvE+w0pJmTnIenD0qN3OZYFWZ6cF
-	54Vt+V7+A=
-X-Received: by 2002:a17:90a:1188:b0:3b8:bab0:86da with SMTP id 98e67ed59e1d1-3b8bab08766mr1867098a91.8.1797008034778;
-        Fri, 11 Dec 2026 08:53:54 -0800 (PST)
-X-Received: by 2002:a17:90a:1188:b0:3b8:bab0:86da with SMTP id 98e67ed59e1d1-3b8bab08766mr1867075a91.8.1797008034177;
-        Fri, 11 Dec 2026 08:53:54 -0800 (PST)
-Received: from hu-ptalari-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf05b685sm4648412a91.9.2026.12.11.08.53.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:53:53 -0800 (PST)
-From: Praveen Talari <praveen.talari@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 22:23:20 +0530
-Subject: [PATCH v5 2/2] dmaengine: qcom: gpi: Convert dev_dbg() calls to
- tracepoints
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jkgzGRZN
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=sxJHFZvWW7Im7xHqfGyuOrEex0Y/i105RdrupcVrfjOKZ7wcuwlUl00t017fvF7CgqbMS55fKdBKmKutah/nrVo/98FO0pykre0THvuayB5wO4tllabsr27ju316IVJkLH6Dgzc1xerC5lcF0I5whbAAXCTokC9XZsh31XlahJgg5Xmzub9xGuczhZ2y4V3HbEhk1jVEpX6hzbxTm/4FNdOFqeHvpkkSjgeklReVo/yU4ENlkCw1IxgKGK7Eu4Sv8fSZpqElLTG/HH4z4+6DBjKPoqZEByte5GX02o3OdTFZgq03DHy+N8lbvlxj0RQoKDJ6s1LBj+mDb0oyc3zeJQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=00w3RI+Y1kz3Q0NwyLQVHx6+yuH2RClyjeQloZ7k6Kk=;
+ b=xkrGAC87x2So3rrCNOHHTOMuNP85D6YlGLTTc4svhnTV+viWOiv2NzofsBMikQ23JEBiU8LdQ137A/zHNydF9trMic3TNGmE5u7ZpnnnzXsyJF/ijPuSpHZTABrl8oeuUlEIOo1yvX1ImmjPYcdaIu1rZ52NhOt3Um34m8Opvzw4jEALupgOhLhWYlibNX01YAqnv+k73zZGg5cCgzWCMVg+dXFt8U+jj4BowbZFBZXk3jR6r5dKfPDuidLzi8x4H+AX73yU5utLCY5lwnP1Wd8PsN5XQP/5SLvIB7CNs6XFWuGpWeyE5LLgTYhDn08pRfLWw4kSdAp3Du7IAhP2HA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=shazbot.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=00w3RI+Y1kz3Q0NwyLQVHx6+yuH2RClyjeQloZ7k6Kk=;
+ b=jkgzGRZNHwm/VReYCXf95XD1EMfrLp/+qqWVaAC4mpaUGr6YMy94/+DRamFtyoJcUyJ1RMHeFdFPdkwW5fSBg5peNJeAlhkcUfk4K6YN/m1srLXcr1z3jNat8pmnlL+afyw0dlZzKtyF7ABPDYsmQhmdoDNtMi8WtTwctQF0m+C86mvwRJJcCK5Pokat6n/m1ck7qWx/nUSiSmwEEadsop7eRn6ukupXsOaQRukbUuetyEb3bw37yQntxC6fqqA6oSlsKv6wu3/MVCLava5j/B9sgJRi0IM2w3J00p+HFRwhYRb9ae74mEJx0+kpGB4keQocOxD2v5L6eFXvV8WpRQ==
+Received: from CH2PR10CA0017.namprd10.prod.outlook.com (2603:10b6:610:4c::27)
+ by SN7PR12MB8147.namprd12.prod.outlook.com (2603:10b6:806:32e::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.17; Fri, 11 Dec
+ 2026 16:53:46 +0000
+Received: from CH7PEPF0000001C.namprd21.prod.outlook.com
+ (2603:10b6:610:4c:cafe::37) by CH2PR10CA0017.outlook.office365.com
+ (2603:10b6:610:4c::27) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Fri, 11
+ Dec 2026 16:53:45 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ CH7PEPF0000001C.mail.protection.outlook.com (10.167.244.171) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.0 via Frontend Transport; Fri, 11 Dec 2026 16:53:45 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Fri, 11 Dec
+ 2026 08:53:20 -0800
+Received: from xinmengs-dev-vm-linux.nvidia.com (10.126.230.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 11 Dec 2026 08:53:19 -0800
+From: Simon Song <xinmengs@nvidia.com>
+To: Alex Williamson <alex@shazbot.org>
+CC: Simon Song <xinmengs@nvidia.com>, Jason Gunthorpe <jgg@ziepe.ca>, "Kevin
+ Tian" <kevin.tian@intel.com>, <kvm@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Longfang Liu <liulongfang@huawei.com>,
+	Shameer Kolothum <skolothumtho@nvidia.com>, Yishai Hadas
+	<yishaih@nvidia.com>, Danilo Krummrich <dakr@kernel.org>, Zhi Wang
+	<zhiw@nvidia.com>, Alok Kumar <alkumar@nvidia.com>, Manish Honap
+	<mhonap@nvidia.com>, Ankit Agrawal <ankita@nvidia.com>, Aniket Agashe
+	<aniketa@nvidia.com>, Neo Jia <cjia@nvidia.com>, Kirti Wankhede
+	<kwankhede@nvidia.com>, Surath Mitra <smitra@nvidia.com>, Krishnakant Jaju
+	<kjaju@nvidia.com>, Alexandre Courbot <acourbot@nvidia.com>, John Hubbard
+	<jhubbard@nvidia.com>
+Subject: [PATCH v2 2/2] hisi_acc_vfio_pci: report the size of BAR2 through get_bar_len()
+Date: Fri, 11 Dec 2026 08:52:58 -0800
+Message-ID: <20261211165300.3649359-3-xinmengs@nvidia.com>
+X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261211165300.3649359-1-xinmengs@nvidia.com>
+References: <20261211165300.3649359-1-xinmengs@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,248 +120,229 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-add-trace-support-gpio-v5-2-31625ab8bd10@oss.qualcomm.com>
-References: <20261211-add-trace-support-gpio-v5-0-31625ab8bd10@oss.qualcomm.com>
-In-Reply-To: <20261211-add-trace-support-gpio-v5-0-31625ab8bd10@oss.qualcomm.com>
-To: konrad.dybcio@oss.qualcomm.com, Steven Rostedt <rostedt@goodmis.org>,
-        Masami Hiramatsu <mhiramat@kernel.org>,
-        Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-        Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>
-Cc: chandana.chiluveru@oss.qualcomm.com, mukesh.savaliya@oss.qualcomm.com,
-        linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org,
-        Praveen Talari <praveen.talari@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797008021; l=7514;
- i=praveen.talari@oss.qualcomm.com; s=20251114; h=from:subject:message-id;
- bh=HipDGJBrOhgOZeYukfmhHQw8quBEYzHspB2xVfI7gz0=;
- b=ViQQG1oPtmzm6nu3TxHUTJJyAY7LHpgqXmblulK2uiiLbzD3jFa8wZJPXVLgxuojcAVoTMoJz
- LHAy7ZjOPMvDoU/rr9UUsxIUqDLxSEu4Hg9MCuiyLqxt4MOwfaLlfly
-X-Developer-Key: i=praveen.talari@oss.qualcomm.com; a=ed25519;
- pk=NGK/88fjyHXgfhIKwag7+uIytOmyOypvZ/hDFaYPEss=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA2NyBTYWx0ZWRfXyfqHxDX2dQDF
- sbMvXrqF2qS0uFUyM6X0Y/7TXPIqatuUGDZB5h/VvPmyn2YuvXEDBq74pIUr7Cxx0nQxwb5PRtz
- LIFX5lAl3Ye7OzswsJKXJ1XDMjZShVKmPNWyxXRwhtxSn/fZiRXMufvfzkGNNeqjtKJz7fGagGW
- SO/CaYFXdvzuHPVRAken1zlANw6iEnkmF9KUlzXB19kym3yMBU+AVHnwcb8jEGEfIRBtA/cp9KU
- pAmReyurfAzJt7OTV89Ah+27PPdCIYXbCAhOQF5lDksGNRFLbHit7wLNtaERQ08WOw0MXYXcDIK
- K6HUXuezZWndmjpc8s3471qIFz6evaTe/Dfbs4Y/4iZhcxP6ts0QSnUwAq4uWqhdfguZcijmlxn
- 2l4EoRJ2N7ZafcLnPxLIIpcbW5dAZTA21av9RAzA6YCt+7QjRdAgQRhuJ3I1OQPZMoFVYjpV3YR
- ZtQ9jjnYj+U0xEvPalg==
-X-Proofpoint-ORIG-GUID: mqLe5tTtr_hfOgIrKLAI5ZGLul0tuCgf
-X-Proofpoint-GUID: mqLe5tTtr_hfOgIrKLAI5ZGLul0tuCgf
-X-Authority-Analysis: v=2.4 cv=LfOpeTfi c=1 sm=1 tr=0 ts=6b1c2aa3 cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=aSNI5RSwOxee8bqK_isA:9 a=QEXdDO2ut3YA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA2NyBTYWx0ZWRfX0oBCxiIAKNUU
- YY0tehvJaOp8cfcKpkzxj03D3YcWhcBeqzSo1bTpAGmbBbAJjXzvJIp/BSMAxZAMraGgT9sPYdi
- dk+dOgS35PWPp3HPjii2L6JkKqQzMpc=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-11_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
- priorityscore=1501 malwarescore=0 bulkscore=0 spamscore=0 impostorscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612110067
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH7PEPF0000001C:EE_|SN7PR12MB8147:EE_
+X-MS-Office365-Filtering-Correlation-Id: c02a6545-ec4c-44f3-78a3-08df57a7520e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|23010399003|36860700016|376014|82310400026|22082099003|18002099003|261102123227099003|10067099003|56012099006|261028144727099003|261026140227099003|261021123027099003|261021121427099003|261022113327099003|261022105027099003|261009223027099003|261022075727099003|6133799003|5023799004|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	/3APiWt2qgjtDbqy2sq8GR9ho28JuJ3LkbMvefs/avY65jflp/VFsPOlM4yyj+Q+MMqhR/Jwo2afgobAHTypN6NBgsBOsIMvHyuQZb/oeFvMhy3FcWpFMI7oR6vmLrcAz4GooxE29sAMcCPyVWxzxVD/CFY4jSDUAjEau0ti6zZOjar0o4z3T9neLec4NpFM0Poo8UOUjCX1hTqrKzF9SSylBOP5PBY2accApl433rRcftx25bqNd+doODrwC/x1tGht5h+aEL+jEkUnHjFxKUGN++Ic3lRzvF2ZgBwor3s7WJ3eM/NakUtabsJXST9DpxFZ5fX7P1SotD5AeNT7sZbxNzR4tkLJHYPj/3XhrqsHGYkffo09GToXAn3GL7Ovx4G3ApJ5DAzVzU7lWiYwn88dWsTDxsQf1Z6DTrYQ+2gYzissDXP9pB4ZJLsIawv5GzvYJRwXcF7iSdu2HPtAghoMdNtsPxZv5K72HhyKZeQ6lNLRMcKYqwIr3/pLcs4i1sHmVOsrN+5pUEWr69X1ityPcUcUn+ENAvtJqP6y2+lldN+PdOPypSISMldU9biwEclUuLjImc4AevYlqzFxSSN8KPmVqjovAIojjjsakHQvbn+ORgVK4InQEXm4JZA2pR43rjGw58WNZfk5K9J0kQo13mboFI+6cnNoZmUYM2n9N6s9XodPlW2N8VOVwC0b2yKgXnhNZjRKveouvD9JGw==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(36860700016)(376014)(82310400026)(22082099003)(18002099003)(261102123227099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022113327099003)(261022105027099003)(261009223027099003)(261022075727099003)(6133799003)(5023799004)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	Xq3ejj97oNuFYwLZwHGqspsob2yWqVkHyquxJs4ijU3aOZerlhdfTN8PtkK0L96SZwFeuGxQVH2x5O9NG6XifwSrZOiSFLkr9dCWMRt8kxNLYs+v6NsUT3zYuR6jSOclRTAG3kLaSiDnP0S/QhL3Zye7eJzFDdOlppRv/dTjjxFtkCLHYzszWaz8Rg7OX4bQTPZOvdOjeWlHBxdb3s/7Jf0d5SA3GWGdr4uFPLwykb3NwdZKTI6MFyq/tJMGcTOXzGP+DHWax9QH9lgY76lh+izbYlzzL/YmiR5Xkljl16+l8zRXAzERqBl5sJFRWeDlhK9z0O2gnspjv/T9kw1tx8qO6luA642Qt0XdBnYjLYE9MaEt30m1fYfWhElzKfSRHr2pe5Nn6XrZyn4SJSQJwYyaiXMSK6m5t7XzqCVJB5BSp7r+GIEDnSSqCcCZaXTT
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 16:53:45.6328
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: c02a6545-ec4c-44f3-78a3-08df57a7520e
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH7PEPF0000001C.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB8147
 
-Replace the remaining dev_dbg() based debug logging in the GPI DMA
-driver with the qcom_gpi tracepoints, providing structured runtime
-visibility into GPI DMA behavior without requiring invasive debug
-patches. dev_err() calls are left untouched.
+In VF-control migration mode the upper half of BAR2 holds the
+migration control registers. The driver limits the region info, read,
+write and mmap to the lower half itself, but the BAR sizing that VFIO
+shows in the configuration space still uses the physical size, and an
+ioeventfd is accepted in the hidden half.
 
-Signed-off-by: Praveen Talari <praveen.talari@oss.qualcomm.com>
+Report the size with get_bar_len(), so that the VFIO PCI core applies
+it on these paths too, and remove the driver's own handlers. The
+region flags and capabilities of BAR2 then follow the core's normal
+BAR handling.
+
+Fixes: 6abdce51af1a ("hisi_acc_vfio_pci: Restrict access to VF dev BAR2 migration region")
+Suggested-by: Alex Williamson <alex@shazbot.org>
+Signed-off-by: Simon Song <xinmengs@nvidia.com>
 ---
- drivers/dma/qcom/gpi.c | 60 ++++++++++++++------------------------------------
- 1 file changed, 17 insertions(+), 43 deletions(-)
+ .../vfio/pci/hisilicon/hisi_acc_vfio_pci.c    | 126 +++---------------
+ 1 file changed, 20 insertions(+), 106 deletions(-)
 
-diff --git a/drivers/dma/qcom/gpi.c b/drivers/dma/qcom/gpi.c
-index 3bd1e556a317..7124e4886586 100644
---- a/drivers/dma/qcom/gpi.c
-+++ b/drivers/dma/qcom/gpi.c
-@@ -684,8 +684,6 @@ static int gpi_send_cmd(struct gpii *gpii, struct gchan *gchan,
- 	if (IS_CHAN_CMD(gpi_cmd))
- 		chid = gchan->chid;
- 
--	dev_dbg(gpii->gpi_dev->dev,
--		"sending cmd: %s:%u\n", TO_GPI_CMD_STR(gpi_cmd), chid);
- 	trace_gpi_send_cmd(gpii->gpi_dev->dev, chid, gpi_cmd, TO_GPI_CMD_STR(gpi_cmd));
- 
- 	/* send opcode and wait for completion */
-@@ -797,7 +795,7 @@ static void gpi_process_gen_err_irq(struct gpii *gpii)
- 	u32 irq_stts = gpi_read_reg(gpii, gpii->regs + offset);
- 
- 	/* clear the status */
--	dev_dbg(gpii->gpi_dev->dev, "irq_stts:0x%x\n", irq_stts);
-+	trace_gpi_gen_err_irq(gpii->gpi_dev->dev, gpii_id, irq_stts);
- 
- 	/* Clear the register */
- 	offset = GPII_n_CNTXT_GPII_IRQ_CLR_OFFS(gpii_id);
-@@ -866,8 +864,6 @@ static irqreturn_t gpi_handle_irq(int irq, void *data)
- 			u32 ev_state;
- 			u32 ev_ch_irq;
- 
--			dev_dbg(gpii->gpi_dev->dev,
--				"processing EV CTRL interrupt\n");
- 			offset = GPII_n_CNTXT_SRC_EV_CH_IRQ_OFFS(gpii_id);
- 			ev_ch_irq = gpi_read_reg(gpii, gpii->regs + offset);
- 
-@@ -887,15 +883,15 @@ static irqreturn_t gpi_handle_irq(int irq, void *data)
- 				ev_state = DEFAULT_EV_CH_STATE;
- 
- 			gpii->ev_state = ev_state;
--			dev_dbg(gpii->gpi_dev->dev, "setting EV state to %s\n",
--				TO_GPI_EV_STATE_STR(gpii->ev_state));
-+			trace_gpi_ev_ctrl_irq(gpii->gpi_dev->dev, gpii_id, ev_ch_irq,
-+					      gpii->ev_state,
-+					      TO_GPI_EV_STATE_STR(gpii->ev_state));
- 			complete_all(&gpii->cmd_completion);
- 			type &= ~(GPII_n_CNTXT_TYPE_IRQ_MSK_EV_CTRL);
- 		}
- 
- 		/* channel control irq */
- 		if (type & GPII_n_CNTXT_TYPE_IRQ_MSK_CH_CTRL) {
--			dev_dbg(gpii->gpi_dev->dev, "process CH CTRL interrupts\n");
- 			gpi_process_ch_ctrl_irq(gpii);
- 			type &= ~(GPII_n_CNTXT_TYPE_IRQ_MSK_CH_CTRL);
- 		}
-@@ -945,17 +941,10 @@ static void gpi_process_imed_data_event(struct gchan *gchan,
- 		struct gpi_tre *gpi_tre;
- 
- 		spin_unlock_irqrestore(&gchan->vc.lock, flags);
--		dev_dbg(gpii->gpi_dev->dev, "event without a pending descriptor!\n");
- 		gpi_ere = (struct gpi_ere *)imed_event;
--		dev_dbg(gpii->gpi_dev->dev,
--			"Event: %08x %08x %08x %08x\n",
--			gpi_ere->dword[0], gpi_ere->dword[1],
--			gpi_ere->dword[2], gpi_ere->dword[3]);
- 		gpi_tre = tre;
--		dev_dbg(gpii->gpi_dev->dev,
--			"Pending TRE: %08x %08x %08x %08x\n",
--			gpi_tre->dword[0], gpi_tre->dword[1],
--			gpi_tre->dword[2], gpi_tre->dword[3]);
-+		trace_gpi_ev_no_desc(gpii->gpi_dev->dev, imed_event->chid,
-+				     gpi_ere->dword, gpi_tre->dword);
- 		return;
- 	}
- 	gpi_desc = to_gpi_desc(vd);
-@@ -1071,11 +1060,10 @@ static void gpi_process_xfer_compl_event(struct gchan *gchan,
- 		dev_err(gpii->gpi_dev->dev, "Error in Transaction\n");
- 		result.result = DMA_TRANS_ABORTED;
- 	} else {
--		dev_dbg(gpii->gpi_dev->dev, "Transaction Success\n");
- 		result.result = DMA_TRANS_NOERROR;
- 	}
- 	result.residue = gpi_desc->len - compl_event->length;
--	dev_dbg(gpii->gpi_dev->dev, "Residue %d\n", result.residue);
-+	trace_gpi_xfer_result(gpii->gpi_dev->dev, chid, result.result, result.residue);
- 
- 	dma_cookie_complete(&vd->tx);
- 	dmaengine_desc_get_callback_invoke(&vd->tx, &result);
-@@ -1107,11 +1095,8 @@ static void gpi_process_events(struct gpii *gpii)
- 			chid = gpi_event->xfer_compl_event.chid;
- 			type = gpi_event->xfer_compl_event.type;
- 
--			dev_dbg(gpii->gpi_dev->dev,
--				"Event: CHID:%u, type:%x %08x %08x %08x %08x\n",
--				chid, type, gpi_event->gpi_ere.dword[0],
--				gpi_event->gpi_ere.dword[1], gpi_event->gpi_ere.dword[2],
--				gpi_event->gpi_ere.dword[3]);
-+			trace_gpi_process_event(gpii->gpi_dev->dev, chid, type,
-+						gpi_event->gpi_ere.dword);
- 
- 			switch (type) {
- 			case XFER_COMPLETE_EV_TYPE:
-@@ -1120,7 +1105,6 @@ static void gpi_process_events(struct gpii *gpii)
- 							     &gpi_event->xfer_compl_event);
- 				break;
- 			case STALE_EV_TYPE:
--				dev_dbg(gpii->gpi_dev->dev, "stale event, not processing\n");
- 				break;
- 			case IMMEDIATE_DATA_EV_TYPE:
- 				gchan = &gpii->gchan[chid];
-@@ -1128,11 +1112,7 @@ static void gpi_process_events(struct gpii *gpii)
- 							    &gpi_event->immediate_data_event);
- 				break;
- 			case QUP_NOTIF_EV_TYPE:
--				dev_dbg(gpii->gpi_dev->dev, "QUP_NOTIF_EV_TYPE\n");
- 				break;
--			default:
--				dev_dbg(gpii->gpi_dev->dev,
--					"not supported event type:0x%x\n", type);
- 			}
- 			gpi_ring_recycle_ev_element(ev_ring);
- 		}
-@@ -1416,10 +1396,8 @@ static int gpi_alloc_ring(struct gpi_ring *ring, u32 elements,
- 		bit++;
- 	len = 1 << bit;
- 	ring->alloc_size = (len + (len - 1));
--	dev_dbg(gpii->gpi_dev->dev,
--		"#el:%u el_size:%u len:%u actual_len:%llu alloc_size:%zu\n",
--		  elements, el_size, (elements * el_size), len,
--		  ring->alloc_size);
-+	trace_gpi_alloc_ring(gpii->gpi_dev->dev, elements, el_size,
-+			     (elements * el_size), len, ring->alloc_size);
- 
- 	ring->pre_aligned = dma_alloc_coherent(gpii->gpi_dev->dev,
- 					       ring->alloc_size,
-@@ -1444,10 +1422,8 @@ static int gpi_alloc_ring(struct gpi_ring *ring, u32 elements,
- 	/* update to other cores */
- 	smp_wmb();
- 
--	dev_dbg(gpii->gpi_dev->dev,
--		"phy_pre:%pad phy_alig:%pa len:%u el_size:%u elements:%u\n",
--		&ring->dma_handle, &ring->phys_addr, ring->len,
--		ring->el_size, ring->elements);
-+	trace_gpi_ring_info(gpii->gpi_dev->dev, ring->dma_handle, ring->phys_addr,
-+			    ring->len, ring->el_size, ring->elements);
- 
- 	return 0;
+diff --git a/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c b/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
+index c82c59246a3f..dbb500a754c7 100644
+--- a/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
++++ b/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
+@@ -1212,7 +1212,7 @@ static int hisi_acc_vf_qm_init(struct hisi_acc_vf_core_device *hisi_acc_vdev)
+ 		 * But unnecessarily exposing the migration BAR region to the Guest
+ 		 * has the potential to prevent/corrupt the Guest migration. Hence,
+ 		 * we restrict access to the migration control space from
+-		 * Guest(Please see mmap/ioctl/read/write override functions).
++		 * Guest (please see hisi_acc_get_bar_len()).
+ 		 *
+ 		 * Please note that it is OK to expose the entire VF BAR if migration
+ 		 * is not supported or required as this cannot affect the ACC PF
+@@ -1268,122 +1268,33 @@ static struct hisi_qm *hisi_acc_get_pf_qm(struct pci_dev *pdev)
+ 	return !IS_ERR(pf_qm) ? pf_qm : NULL;
  }
-@@ -1549,7 +1525,7 @@ static int gpi_pause(struct dma_chan *chan)
- 	 * client needs to call pause only once
+ 
+-static size_t hisi_acc_get_resource_len(struct vfio_pci_core_device *vdev,
+-					unsigned int index)
++static resource_size_t hisi_acc_get_bar_len(struct vfio_pci_core_device *vdev,
++					    int bar)
+ {
+ 	struct hisi_acc_vf_core_device *hisi_acc_vdev =
+-			hisi_acc_drvdata(vdev->pdev);
++		container_of(vdev, struct hisi_acc_vf_core_device, core_device);
++	resource_size_t len = pci_resource_len(vdev->pdev, bar);
+ 
+ 	/*
+ 	 * On the old HW_ACC_MIG_VF_CTRL mode device, the ACC VF device
+ 	 * BAR2 region encompasses both functional register space
+ 	 * and migration control register space.
+ 	 * only the functional region should be report to Guest.
+-	 */
+-	if (hisi_acc_vdev->drv_mode == HW_ACC_MIG_VF_CTRL)
+-		return (pci_resource_len(vdev->pdev, index) >> 1);
+-	/*
++	 *
+ 	 * On the new HW device, the migration control register
+ 	 * has been moved to the PF device BAR2 region.
+ 	 * The VF device BAR2 is entirely functional register space.
  	 */
- 	if (gpii->pm_state == PAUSE_STATE) {
--		dev_dbg(gpii->gpi_dev->dev, "channel is already paused\n");
-+		trace_gpi_already_state(gpii->gpi_dev->dev, gpii->gpii_id, gpii->pm_state);
- 		mutex_unlock(&gpii->ctrl_lock);
- 		return 0;
- 	}
-@@ -1585,7 +1561,7 @@ static int gpi_resume(struct dma_chan *chan)
+-	return pci_resource_len(vdev->pdev, index);
+-}
+-
+-static int hisi_acc_pci_rw_access_check(struct vfio_device *core_vdev,
+-					size_t count, loff_t *ppos,
+-					size_t *new_count)
+-{
+-	unsigned int index = VFIO_PCI_OFFSET_TO_INDEX(*ppos);
+-	struct vfio_pci_core_device *vdev =
+-		container_of(core_vdev, struct vfio_pci_core_device, vdev);
+-
+-	if (index == VFIO_PCI_BAR2_REGION_INDEX) {
+-		loff_t pos = *ppos & VFIO_PCI_OFFSET_MASK;
+-		resource_size_t end;
+-
+-		end = hisi_acc_get_resource_len(vdev, index);
+-		/* Check if access is for migration control region */
+-		if (pos >= end)
+-			return -EINVAL;
+-
+-		*new_count = min(count, (size_t)(end - pos));
+-	}
+-
+-	return 0;
+-}
+-
+-static int hisi_acc_vfio_pci_mmap(struct vfio_device *core_vdev,
+-				  struct vm_area_struct *vma)
+-{
+-	struct vfio_pci_core_device *vdev =
+-		container_of(core_vdev, struct vfio_pci_core_device, vdev);
+-	unsigned int index;
+-
+-	index = vma->vm_pgoff >> (VFIO_PCI_OFFSET_SHIFT - PAGE_SHIFT);
+-	if (index == VFIO_PCI_BAR2_REGION_INDEX) {
+-		u64 req_len, pgoff, req_start;
+-		resource_size_t end;
+-
+-		end = hisi_acc_get_resource_len(vdev, index);
+-		req_len = vma->vm_end - vma->vm_start;
+-		pgoff = vma->vm_pgoff &
+-			((1U << (VFIO_PCI_OFFSET_SHIFT - PAGE_SHIFT)) - 1);
+-		req_start = pgoff << PAGE_SHIFT;
+-
+-		if (req_start + req_len > end)
+-			return -EINVAL;
+-	}
+-
+-	return vfio_pci_core_mmap(core_vdev, vma);
+-}
+-
+-static ssize_t hisi_acc_vfio_pci_write(struct vfio_device *core_vdev,
+-				       const char __user *buf, size_t count,
+-				       loff_t *ppos)
+-{
+-	size_t new_count = count;
+-	int ret;
++	if (bar == VFIO_PCI_BAR2_REGION_INDEX &&
++	    hisi_acc_vdev->drv_mode == HW_ACC_MIG_VF_CTRL)
++		return len >> 1;
  
- 	mutex_lock(&gpii->ctrl_lock);
- 	if (gpii->pm_state == ACTIVE_STATE) {
--		dev_dbg(gpii->gpi_dev->dev, "channel is already active\n");
-+		trace_gpi_already_state(gpii->gpi_dev->dev, gpii->gpii_id, gpii->pm_state);
- 		mutex_unlock(&gpii->ctrl_lock);
- 		return 0;
- 	}
-@@ -1712,8 +1688,7 @@ static int gpi_create_i2c_tre(struct gchan *chan, struct gpi_desc *desc,
- 	}
- 
- 	for (i = 0; i < tre_idx; i++)
--		dev_dbg(dev, "TRE:%d %x:%x:%x:%x\n", i, desc->tre[i].dword[0],
--			desc->tre[i].dword[1], desc->tre[i].dword[2], desc->tre[i].dword[3]);
-+		trace_gpi_tre(dev, chan->chid, i, desc->tre[i].dword);
- 
- 	return tre_idx;
+-	ret = hisi_acc_pci_rw_access_check(core_vdev, count, ppos, &new_count);
+-	if (ret)
+-		return ret;
+-
+-	return vfio_pci_core_write(core_vdev, buf, new_count, ppos);
+-}
+-
+-static ssize_t hisi_acc_vfio_pci_read(struct vfio_device *core_vdev,
+-				      char __user *buf, size_t count,
+-				      loff_t *ppos)
+-{
+-	size_t new_count = count;
+-	int ret;
+-
+-	ret = hisi_acc_pci_rw_access_check(core_vdev, count, ppos, &new_count);
+-	if (ret)
+-		return ret;
+-
+-	return vfio_pci_core_read(core_vdev, buf, new_count, ppos);
++	return len;
  }
-@@ -1806,8 +1781,7 @@ static int gpi_create_spi_tre(struct gchan *chan, struct gpi_desc *desc,
- 					 TRE_FLAGS_IEOT);
  
- 	for (i = 0; i < tre_idx; i++)
--		dev_dbg(dev, "TRE:%d %x:%x:%x:%x\n", i, desc->tre[i].dword[0],
--			desc->tre[i].dword[1], desc->tre[i].dword[2], desc->tre[i].dword[3]);
-+		trace_gpi_tre(dev, chan->chid, i, desc->tre[i].dword);
+-static int hisi_acc_vfio_ioctl_get_region(struct vfio_device *core_vdev,
+-					  struct vfio_region_info *info,
+-					  struct vfio_info_cap *caps)
+-{
+-	struct vfio_pci_core_device *vdev =
+-		container_of(core_vdev, struct vfio_pci_core_device, vdev);
+-
+-	if (info->index != VFIO_PCI_BAR2_REGION_INDEX)
+-		return vfio_pci_ioctl_get_region_info(core_vdev, info, caps);
+-
+-	info->offset = VFIO_PCI_INDEX_TO_OFFSET(info->index);
+-
+-	info->size = hisi_acc_get_resource_len(vdev, info->index);
+-
+-	info->flags = VFIO_REGION_INFO_FLAG_READ | VFIO_REGION_INFO_FLAG_WRITE |
+-		     VFIO_REGION_INFO_FLAG_MMAP;
+-	return 0;
+-}
++static const struct vfio_pci_device_ops hisi_acc_vfio_pci_dev_ops = {
++	.get_bar_len = hisi_acc_get_bar_len,
++};
  
- 	return tre_idx;
- }
-
+ static int hisi_acc_vf_debug_check(struct seq_file *seq, struct vfio_device *vdev)
+ {
+@@ -1578,11 +1489,11 @@ static const struct vfio_device_ops hisi_acc_vfio_pci_migrn_ops = {
+ 	.open_device = hisi_acc_vfio_pci_open_device,
+ 	.close_device = hisi_acc_vfio_pci_close_device,
+ 	.ioctl = vfio_pci_core_ioctl,
+-	.get_region_info_caps = hisi_acc_vfio_ioctl_get_region,
++	.get_region_info_caps = vfio_pci_ioctl_get_region_info,
+ 	.device_feature = vfio_pci_core_ioctl_feature,
+-	.read = hisi_acc_vfio_pci_read,
+-	.write = hisi_acc_vfio_pci_write,
+-	.mmap = hisi_acc_vfio_pci_mmap,
++	.read = vfio_pci_core_read,
++	.write = vfio_pci_core_write,
++	.mmap = vfio_pci_core_mmap,
+ 	.request = vfio_pci_core_request,
+ 	.match = vfio_pci_core_match,
+ 	.match_token_uuid = vfio_pci_core_match_token_uuid,
+@@ -1694,6 +1605,9 @@ static int hisi_acc_vfio_pci_probe(struct pci_dev *pdev, const struct pci_device
+ 		return PTR_ERR(hisi_acc_vdev);
+ 
+ 	hisi_acc_vdev->drv_mode = drv_mode;
++	/* Only the migration ops hide the migration control registers */
++	if (ops == &hisi_acc_vfio_pci_migrn_ops)
++		hisi_acc_vdev->core_device.pci_ops = &hisi_acc_vfio_pci_dev_ops;
+ 
+ 	dev_set_drvdata(&pdev->dev, hisi_acc_vdev);
+ 	ret = vfio_pci_core_register_device(&hisi_acc_vdev->core_device);
 -- 
-2.34.1
+2.43.7
 
