@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.86
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797020898;
-	b=UCTFqgCkQsk4qyKTGMrUxLUG3cZwhPEs/L9zLv+IrCL7OD8Ta44LuajCvnD5DhweU+yk
-	 zAxWq6jl7gbUTpA40YSleRu9H8vU1G5JxvKTeu1VC2f3jrCJn+JhX645bztVKu7RSeoi3
-	 b7I2tfbkKjzBbVeiCN1ZE9lPxip4y4U7nVUgHGCm4oIdHOWvGPdzm4HXvSRCjXTdenDYo
-	 ZKnLB5P1tah3jSIdqvesVfNRySWkB38j9qp2mrL0uY2QNTzEFQSJLedbpBpwyCFpui7wr
-	 OV/7HnCJMxZhgAfsSrSxOTBMzQmra5PMyLNXqZiIkIT9nvJ3cnO9pmNUcHUCy75cPiQ==
+	t=1797020903;
+	b=O2AfJm4qvsRXk60qNl6u+c78NIWpOOVg9+0oTf+3KNOS9M0r3T2MZPktQjLdT0UnLj48
+	 U0I2TW7PXJ5kfH2OgI99azri2hmdp5NGGvV/QYuzh2w+8ygBSrjyjEnZCuKhkMHL6vdFG
+	 z+pe7u3CldQpEBnT+Hc4PvHDq8quoViTY6ert5ESaY9uRUpVHRVlsyxTnuSmRrOeujTUY
+	 j8WYdoxUDF4Bl5le8BtZ8s+CHa6jqwHrBRv12JvhoZDof3YQfRObVs4HZXv4gRZY2XQo0
+	 8iDxx4FRSKvtYubUKLPKEs3J9JBgYLO1bgQTg/hWpaROES6+FpVTdSb28lLf27tv0DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797020898;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=VXqxMFaRtwmHKMibeZvEIIXGqvNS1zPMjgzmGq8XE7o=;
-	b=az2VO96o2XaaRExjsNFmHTHEitIEpOO2uq5XDlenNYYsKsbGnLEjZ5AsCsyBs7YpxtEn
-	 /AY2vIzkH0WX7thGr8gdDyMLHdGrcODQ7g0Ap+V6ntp4vZwP8EEcAiHq+v891s5JTiTzX
-	 1C+eI6CCVEzK9xw4N2qkaCeqPOQJJuDAUwNpSqydl8sasnoXdVbtV1LGdksy6enx6h/59
-	 pEVoKoO8w4FpEokOg8NgDUwwanOw9bXmU4x+kLibW1VG2jknxnxXLKW/rjkE1V6O4FBQJ
-	 s2xPHUcmt89Tt6Nc060MRZoudF/ptDaJyjrhFUEryBroaXPnS9En4D8NbEdMcPKwnKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797020903;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=t6jlLr4GAerzSBqZc1ZtJCw75/HDiEDF79UXtjOpsc4=;
+	b=UmmF5sPlWnwOIq7dqemh/Fo//lPJdlFMsw3vI4/cboXwTFh5KLCYuFBvePC5zrturvOC
+	 XiimLoNUVIownxBu1T0MVs0YDnYEc+TDiRfKuP3zVmCVQLbD5zrCnQxBJx3ILB15JPlWk
+	 aRsqPcxGVS1Hib/psUZUKTY6Ap/3+iR8f5mdQqvfHoHYB5iJZaUd6CbpEekqW1ybsfnlX
+	 59xLAuOoYEoZlKDiAsh5AKszN3/GEqke80z+tEPzJlFUVgTLbblsSagybPX2TMsS8Gx+6
+	 KuAW2cdsalMjtQrGqKuQLBavDb4X2hpZrL3mKQSbcwpII38ULmfL0LknbEHc0wYm9Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PLzBMGyx;
-	arc=none smtp.remote-ip=95.215.58.86
-Received: from mta1.migadu.com (out-86.mta1.migadu.com [95.215.58.86])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8s3prx0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F0F5606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:28:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F0F5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D17C8606A31A;
+	Fri, 11 Dec 2026 20:28:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PLzBMGyx
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=QrevDcruU9A95B9hd7zO4cbmMPLdEr60cCK+6z1ZgYs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797020895; v=1; x=1797625695;
- b=PLzBMGyxHq+B+94g3IFxCpVz7OWEtF6e597L7eKYYLMnwG9vrpCq1oPmX5KNm3yAz5/a1+Wj
- bzhgMyk7/7SA7lyuOC5UANGCPBoQTHSD48ve3teYKqY1Fp1dkKaahRLkWexW8tvypbVGMpFe405
- +8Q9h4zwpTnDA+WXk/r9ZfCc=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5ef29b24e742771d;
-	Fri, 11 Dec 2026 20:28:14 +0000
-X-Mizu-Trace-ID: 5ef29b24e742771d
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <55054a10-30fb-4867-befa-595afc32b8fc@linux.dev>
-Date: Fri, 11 Dec 2026 15:28:10 -0500
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8s3prx0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 698D11F01564;
+	Fri, 11 Dec 2026 20:28:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797020903;
+	bh=t6jlLr4GAerzSBqZc1ZtJCw75/HDiEDF79UXtjOpsc4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=n8s3prx0/DpLWrKyM/QYl34wnpdM0sTy2Ckfo/iLco4W/WixVpvhEr20IUewFnnF4
+	 4sc+fSUc40Gli1d5b1CwcQxqg7CP4v76EDzxleDKnKQ1RPamUiWTfBqR586a226gek
+	 wSjKGpm6V77JGw9bZ0TTc1Q+RsvFVdM7gUQEmOFwt/+n2YkLwVzwMb2WxwAByaPSSb
+	 hp8/jve+ngBV03cv6zh/AxzhAjVMx/lgqxmptqaINRlvcZsTXIlNVJ5PYk1OVLyfAp
+	 6xfBPOJSRJIuErS8UQUR8DvUwCTw9Km4zPmSRlBV3rRda4HrfZ1aNaNpvspWOBv9b+
+	 jLenMtpL1bxqQ==
+From: Imre Kaloz <kaloz@kernel.org>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4] MIPS: SGI-IP27: find the xbow board by midplane class
+Date: Fri, 11 Dec 2026 21:28:19 +0100
+Message-ID: <20261211202819.6310-1-kaloz@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <axwSV8RZ_QdsOyhJ@alpha.franken.de>
+References: <axwSV8RZ_QdsOyhJ@alpha.franken.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,81 +58,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/7] mm/hugetlb_vmemmap: Add page table update hooks
- and re-enable HVO on s390
-To: Heiko Carstens <hca@linux.ibm.com>, Muchun Song <muchun.song@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Oscar Salvador <osalvador@suse.de>, David Hildenbrand <david@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
- <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Arnd Bergmann <arnd@arndb.de>, kasan-dev@googlegroups.com,
- linux-mm@kvack.org, linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261210115613.2684136-1-hca@linux.ibm.com>
- <51dec564-71eb-46c9-991d-f207dca83630@linux.dev>
- <1F395698-F5F1-4194-A4C9-5496C4845A2B@linux.dev>
- <20261211193500.17564Bed-hca@linux.ibm.com>
-Content-Language: en-US
-From: "Luiz Capitulino (Red Hat)" <luiz.capitulino@linux.dev>
-In-Reply-To: <20261211193500.17564Bed-hca@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+An IP35-family chassis records its crossbar board as
+KLTYPE_PBRICK_XBOW rather than the KLTYPE_MIDPLANE8 of an Origin
+200/2000 midplane, so xbow_probe() found no board record and never set
+up the crossbar. Both types are in KLCLASS_MIDPLANE; look the board up
+by class.
 
+Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+---
+Changes in v4:
+- Use find_lboard_class(..., KLCLASS_MIDPLANE) as suggested by Thomas,
+  drop the fallback and the warning, and retitle the patch to match.
 
-On 12/11/26 2:35 PM, Heiko Carstens wrote:
-> On Fri, Dec 11, 2026 at 01:39:32PM +0800, Muchun Song wrote:
->>> On Dec 11, 2026, at 11:58, Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev> wrote:
->>>> Tested with 1M and 2G hugetlb pages, including boot-time cases, using
->>>> mm selftests. Everything seems to work as expected.
->>>> /sys/kernel/debug/kernel_page_tables also shows the expected 4k vmemmap
->>>> mappings.
->>>
->>> I performed similar tests:
->>>
->>> - 1M run-time all mm selftests (HVO enabled & disabled)
->>> - 2 GiB boot-time (Muchun's command-line) only ran hugetlb-mmap for this
->>
->> Thanks for your testing.
->>
->>>
->>> All passed now, with the exception that I'm getting this new WARNING
->>> even when HVO is disabled. It doesn't happen on mm-new w/o this series.
->>
->> The warning comes from patch 4 ("s390/vmemmap: Use the generic vmemmap
->> population").
-> 
-> ...
-> 
->> It is unrelated to HVO, which is why it also shows up with HVO
->> disabled.
->>
->> Minimal fix is to restore the check in vmemmap_populate():
->>
->> int __meminit vmemmap_populate(unsigned long start, unsigned long end, int node,
->>                                 struct vmem_altmap *altmap)
->> {
->> +       /* The vmemmap area ends below the absolute lowcore. */
->> +       if (WARN_ON_ONCE(end > __abs_lowcore))
->> +               return -EINVAL;
->> +
->>
->> This keeps populate and free in sync and restores the previous
->> behavior (the out-of-range chunk is rejected at memremap time).
->>
->> Please note that this will still trigger a warning, now at memremap
->> time instead of memunmap time.
-> 
-> I believe this needs to be revisited when I'm back from vacation -
-> initially I though this would be just a trivial patch set, but.. :)
-> 
-> Thanks a lot to both of you for helping.
-> This is highly appreciated!
+v3: https://lore.kernel.org/r/aa381e5f1cdc0c99d15d59657632dbf40ae14757.1796598827.git.kaloz@kernel.org
+v2: https://lore.kernel.org/r/052c08ad27b1b882b27b3ced51f56194ed670637.1791890466.git.kaloz@kernel.org
+v1: https://lore.kernel.org/r/ffd72498aac1c0da37e569952ccfb219880d0860.1790857966.git.kaloz@kernel.org
 
-Nothing is ever easy, we can only hope it's fun :)
+ arch/mips/sgi-ip27/ip27-xtalk.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Enjoy your time off!
+diff --git a/arch/mips/sgi-ip27/ip27-xtalk.c b/arch/mips/sgi-ip27/ip27-xtalk.c
+index c215bc7363c3..7d7809c61d07 100644
+--- a/arch/mips/sgi-ip27/ip27-xtalk.c
++++ b/arch/mips/sgi-ip27/ip27-xtalk.c
+@@ -197,7 +197,8 @@ static int xbow_probe(nasid_t nasid)
+ 	 * found xbow, so may have multiple bridges
+ 	 * need to probe xbow
+ 	 */
+-	brd = find_lboard((lboard_t *)KL_CONFIG_INFO(nasid), KLTYPE_MIDPLANE8);
++	brd = find_lboard_class((lboard_t *)KL_CONFIG_INFO(nasid),
++				KLCLASS_MIDPLANE);
+ 	if (!brd)
+ 		return -ENODEV;
+ 
+
+base-commit: 6db33d71bbb2f4c6e379c2291ae7640bf58ef09a
+-- 
+2.47.3
+
