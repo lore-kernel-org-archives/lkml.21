@@ -1,64 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011155;
-	b=cjVw6bjiTHOY+Y5QLUr1pG+2mjvvVOl8j6fPPDg2XaxYdi4zF8ZZd8ASeXYF3MF4SM8M
-	 12fq9lUo+8Wh+yyqr+zlU0KvBvpJmLWW2egjlEY/MVi8gz7Ua6v6Sisdiu7asPveHTOKt
-	 +njQEadlxpCiSUn8vl7xTV6mHrLXZgYGQ+pHnMbm7E502J/si4s7KNCeHx8cRboTnHppN
-	 Dp+Qf1JFJwHdrWL0eroBnCTsmeM4idtn7L2K0+NYidS6tH2ZgdzEnhFMssWoM6eTXcmya
-	 eBiZjFYyLKct1QLiEurn7eb8oBD348+g1AL5ZPu1nfOPbcBYj1cket8L0XeINwaR4ow==
+	t=1797011167;
+	b=R9N33aJX0oTAkkaGCwS6+0LmIace6I4l/RoI980YHik8EzutbAn8oK3yB3yxYuAAu1kS
+	 oJ8UGyJaM5q53GU5912jA2JxihbdTAWRtMo5xhK7p8yX97cqd0c0JEXleAq6ZeV6vKfC+
+	 FTLS5kMqO8DjnI5oPsyiiQ9fMslEriKErXqLxLTuib83DecpZqtr1Klkl/3rznY5687Nw
+	 LaMbBKFKn5a3ZUqx6cVWJFgb72rHOlcaQjYiWOdZFBCMCFi7VIvQRDY+FcMsYsn2m1ZZa
+	 +e6YgSfizVrkRTcMxyKwvl5uS9KfUIOEfDmpC2jgvH0Lqpqmwj0Y0va/J15UMGfcAYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011155;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=0QeBA/wbcGKxx0ls+EN6KutCi94oYH+AZLMWbt0DbIo=;
-	b=swa1IxMyz3GFKNpF+Xilo9YDLzfm2n4JggicEeMBrlsVZo1gybaSL6QQbQLRQTnIT20t
-	 DL6xdZ4pSJ0Bom402b12yEF4uUrYZAkVpALojOkAbB+SEepW9dM+NkcGZMH5UHiztXsaT
-	 XYUxx2VPaLtVvRkALE4k+65XPhu1GDpBwgzlomqItNZLSm5z0la9LvBn+2sb1PdyP/10k
-	 lF2Fvitq8P83WLjA3KTcTzSZzbhYAY5IOZHfPneSZoa97PlxxWNgyaH1GoDDj18M0EgLO
-	 Og+clMJAIFF1Xue/X4KC9w0MckbIadFA836CXQRpVN1M3ji7jS6Id9PSNKE8s8535eQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011167;
+	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
+	bh=9XMAolitSVusuyI2KezouRPGxv/DqywgcswnZ2xQIQM=;
+	b=Co2x8oPMXfNrac632RtOqx8pwiBXS3frMEa2CS1Qbtk4qc4KeNoTrs6nO2MmZW4dMmaW
+	 b/D0bq/puDgUxWlivaE5dLjErJXfmcH+NEAVKLv55nrFgumAeGxQQ5bQvz6OHsSGbqsst
+	 dvOLlTSFxvBb4teY90jOP0FLjc05Py4RoIBxKxYwtNyU/M/z8Lzt+iIf4stcXktBhaYMk
+	 b3GYHITMwyBTen6b42ggNYwkEFYvDVvY4iom9M5yjXRu1Ft4Hx0LBGvhaUoGBZr4i1PAu
+	 /PxRGiMQXawqs73oEytMC9ZIskFpeqw22WNTyTq+fXCwAFzjnwkC5Jb4H5L+1QPrDsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="G9/8Ub4f";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IBZEcIyA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14E82606A325;
-	Fri, 11 Dec 2026 17:45:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A67606A325;
+	Fri, 11 Dec 2026 17:46:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G9/8Ub4f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAC131F01564;
-	Fri, 11 Dec 2026 17:45:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IBZEcIyA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA4E41F01563;
+	Fri, 11 Dec 2026 17:46:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797011154;
-	bh=0QeBA/wbcGKxx0ls+EN6KutCi94oYH+AZLMWbt0DbIo=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=G9/8Ub4f0xLynBnX4xgn7A8aY790/gsuyWSa4jNB7RPToW8JjzQWA3bh12WlnrYkD
-	 7B1wK0Vl93v/9YqOO8RStG+SuPx67U+Mj+A0g3q7zTZrN3wynzA8WZqvYsvAtX8ma/
-	 MsLx8Ix+RkKgbf/qG/RhlESWmNL6VSC/Z/raa3ZWL+l1Axudh6ESOKI7HFqReura7w
-	 AFA/ysnIoejOT/U0tS8YP4/bTLdm6XPdSWaAn2kmPA4OfZ5MNUQQge6miZCW9Puwk4
-	 24qIcaAH4PRmiAnwSWBAP2Y2D8MXO21MRlkc/2XJ2ksNwSSDbRX8vVmWvfOxRRy+Uh
-	 P83ImwWoc+MJw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96D92391B071;
-	Fri, 11 Dec 2026 17:45:54 +0000 (UTC)
-Subject: Re: [GIT PULL] fuse fixes for 7.4-rc7
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <CAJfpeguQh+SULGR+6UxsTPmr2Q9R7HDjZS59xo8_0=e8mpj-UQ@mail.gmail.com>
-References: <CAJfpeguQh+SULGR+6UxsTPmr2Q9R7HDjZS59xo8_0=e8mpj-UQ@mail.gmail.com>
-X-PR-Tracked-List-Id: <fuse-devel.lists.linux.dev>
-X-PR-Tracked-Message-Id: <CAJfpeguQh+SULGR+6UxsTPmr2Q9R7HDjZS59xo8_0=e8mpj-UQ@mail.gmail.com>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/mszeredi/fuse.git tags/fuse-fixes-7.4-rc7
-X-PR-Tracked-Commit-Id: a316cba8eb36442d3a7a9d077cae2ff0d23d5942
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 0ddb4dbd5ec9ca6bb74d2b820531c14dcd40dbf0
-Message-Id: <179701115315.843299.4671901900530573518.pr-tracker-bot@kernel.org>
-Date: Fri, 11 Dec 2026 17:45:53 +0000
-To: Miklos Szeredi <miklos@szeredi.hu>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, fuse-devel <fuse-devel@lists.linux.dev>, linux-kernel@vger.kernel.org
+	s=k20260515; t=1797011167;
+	bh=9XMAolitSVusuyI2KezouRPGxv/DqywgcswnZ2xQIQM=;
+	h=Date:From:Cc:To:In-Reply-To:References:Subject;
+	b=IBZEcIyAMb5AV1EIMdrxfv0yjB8VUolh6sG7D09eNJIYFQKecqfU2M0HvPUGTi3VD
+	 hnOQ6HofWVIZlBqFnsFa77xIOOo9dhn18ER0A2RrnQx2/0/poURfmJM6O7h1DeeSVS
+	 qTM9AC/1kMAfp4T7TlmKp7to1xwNQis0xpubJg0LjvFOmm+7q7hRjoD1O4hKZXrVZS
+	 9vDwe7eClqQBHshBzsWJazpJfxtO241rVAE6U9+e49eAU4LAF8Ioj8QW10R6XdGxfH
+	 i+pj0Fx2BqmdJfRmERH81G/3UGm20vhAYTWVL8IjOnOYnX2Q76b1gqjCjnIObhq55l
+	 2Kh+T5DKgejAg==
+Date: Fri, 11 Dec 2026 11:46:05 -0600
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,16 +50,72 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+From: "Rob Herring (Arm)" <robh@kernel.org>
+Cc: "David S. Miller" <davem@davemloft.net>, 
+ Woojung Huh <woojung.huh@microchip.com>, devicetree@vger.kernel.org, 
+ Vladimir Oltean <olteanv@gmail.com>, 
+ Dipinder Chhabra <dipinder_chhabra@dell.com>, Andrew Lunn <andrew@lunn.ch>, 
+ Jakub Kicinski <kuba@kernel.org>, UNGLinuxDriver@microchip.com, 
+ Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ linux-kernel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
+ netdev@vger.kernel.org, Tristram Ha <tristram.ha@microchip.com>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Tristram.Ha@microchip.com
+In-Reply-To: <20261211024928.12686-2-Tristram.Ha@microchip.com>
+References: <20261211024928.12686-1-Tristram.Ha@microchip.com>
+ <20261211024928.12686-2-Tristram.Ha@microchip.com>
+Message-Id: <179700962551.16511.8722667922117648238.robh@kernel.org>
+Subject: Re: [PATCH net-next 01/11] dt-bindings: net: dsa: add Microchip
+ KSZ IBA transport
 
-The pull request you sent on Fri, 11 Dec 2026 17:38:37 +0100:
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/mszeredi/fuse.git tags/fuse-fixes-7.4-rc7
+On Thu, 10 Dec 2026 18:49:18 -0800, Tristram.Ha@microchip.com wrote:
+> From: Tristram Ha <tristram.ha@microchip.com>
+> 
+> Describe a KSZ9897 managed through Microchip in-band access frames on
+> its DSA CPU-port Ethernet conduit.  Require a single CPU-port phandle and
+> document the optional management destination address and security
+> constraints.
+> 
+> Assisted-by: Codex:gpt-5
+> Signed-off-by: Dipinder Chhabra <dipinder_chhabra@dell.com>
+> Signed-off-by: Tristram Ha <tristram.ha@microchip.com>
+> ---
+>  .../bindings/net/dsa/microchip,ksz-iba.yaml   | 100 ++++++++++++++++++
+>  MAINTAINERS                                   |   1 +
+>  2 files changed, 101 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
+> 
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/0ddb4dbd5ec9ca6bb74d2b820531c14dcd40dbf0
+My bot found errors running 'make dt_binding_check' on your patch:
 
-Thank you!
+yamllint warnings/errors:
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+dtschema/dtc warnings/errors:
+Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.example.dtb: usb-ethernet (usb424,7801): "reg" is a required property
+	from schema $id: http://devicetree.org/schemas/net/microchip,lan7800.yaml
+Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.example.dtb: usb-ethernet (usb424,7801): "reg" is a required property
+	from schema $id: http://devicetree.org/schemas/net/microchip,lan7800.yaml
+Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.example.dtb: usb-ethernet (usb424,7801): $nodename:0: "usb-ethernet" does not match "^ethernet(@.+|-[0-9]+)?$"
+	from schema $id: http://devicetree.org/schemas/net/microchip,lan7800.yaml
+Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.example.dtb: usb-ethernet (usb424,7801): Unevaluated properties are not allowed ('fixed-link' was unexpected)
+	from schema $id: http://devicetree.org/schemas/net/microchip,lan7800.yaml
+
+doc reference errors (make refcheckdocs):
+
+See https://patchwork.kernel.org/project/devicetree/patch/20261211024928.12686-2-Tristram.Ha@microchip.com
+
+The base for the series is generally the latest rc1. A different dependency
+should be noted in *this* patch.
+
+If you already ran 'make dt_binding_check' and didn't see the above
+error(s), then make sure 'yamllint' is installed and dt-schema is up to
+date:
+
+pip3 install dtschema --upgrade
+
+Please check and re-submit after running the above command yourself. Note
+that DT_SCHEMA_FILES can be set to your schema file to speed up checking
+your schema. However, it must be unset to test all examples with your schema.
+
