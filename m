@@ -1,57 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984223;
-	b=aPyYY5kpo8/G/dOQNHOOFyTh8vn2y0pzR5KgPjGmtKaiXgZ82eADRvEA2VZ6nXVZnTm6
-	 4x6fT5B788M8AB7Z7SBxygByA1wptGjz3PrgmHqgsKiV+efycAAFr/r3X4VMElvoCoFVp
-	 ka+OMGxCHYzBGXaqAiD14qD4wOfmuBH+ondve1ZtE5RtTO/gpAJ58zr+HLQbz4xfcoHJz
-	 DWx4e/y5xRgferGpHs1q5QhAdUl/M598uwDjN+HtRdFLa6XDeVDD4WHwuDigCRdihqC+u
-	 m2/+0p3UvIpBlNZ3sRiWG1982ZbtaxOjC30EhcOtQRjKJJMjGP70SpjJg1K06BN5i0g==
+	t=1796984230;
+	b=zFMEdTqAX2E77xHlQPiiHcHvFXL/7usIq8iiYKBP+k36yeMG6CPvJkdrgUVEciTF2vOE
+	 T56crSBzQiL3VIpWVif719XfxXd8cZyNs8N7CTrMmcGGlJdEhaIv10VuwA1IPUJGH63eP
+	 KibHP9+sntt1YvvmM79Q1ixDd1d15iLJEB/xCjY/nWRNiPbGBj7SZji8h4z6E3CIIA1SV
+	 V91OPQbclXgOpdHs82bF/mV24LcZOjAu0KdSuiNFVjOjBAIiBIsLDqsgAYVn6lUSaIoyv
+	 uAXrpvrjHGUcq7EJ2ugm9oM/XBNxzQSbWoURCmJg+QjQ7PfA6NH35jWBDHIbVdiBWyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984223;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984230;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3by/qY7f1dylzJTz2mM2zouNgeHSAxrfEsRDQlirvQ8=;
-	b=GVn4vsj7Y+L+r3Mdjo4oMgJ6stOyAJhznH0CVEL/nNQVNUGUXVPf4hJqSJ5cuyXv+qKO
-	 qeNYbEEpHsX+deUjF4KvBsv15xxL020OjNjN+pdQbNsIf7cYJxNT3syws2vGb24cHbdj6
-	 z1nVlFEJ9QqYOITHXpuceaeLF+QczQ/Y7qbYcgBePxmAtxXLdP9LycKGPIfoCOWhKhOf/
-	 NxMUc7sjiRG5twczskR/9KqYVSp947zDUkfYD/kdbBIBkDYLAtwm5DZ7TtHfGYG0i+H66
-	 lM2uleQC9QZVpfKX5z2Gr4pvysN0XkLj6oy1m2ALvzCgTBUyYl+U9ZsgtIMsCgwup+A==
+	bh=HK9Rk0yMV7PbiXMVRyAi9SgkOp4dgSEgsmfAQUCcxCo=;
+	b=oZGVecVDvwCCgcvYWgTvmgUdkBKxTzrIX9aGpYAxkGipc6uEKWw+hy7Ug/Vsjh+pFxxw
+	 H3Qo409ZW79BbuBG5p+4Y+z/rgMnsbShz8lhGI+5MWyTzKEIy50U7/hd9PojKMybElp+K
+	 KDxxKP8DHTSmReNKCHxCHvbDuoSvwwu84in/Jm3YM38k3kZDrsSpveXCUodslDR9vzgau
+	 +RenJ0/hainRcQK41FaA6zdbhhorhVXX+j7tbKGr1VXYHKHuF8s3VTRt73QHYle/BhX/P
+	 +l+LQIMgbD099zXFGvTI368BIirvTuFmjTaJofRONg04CPJvcIGuVp3GGLN9GGwDjWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=DhJrNssF;
-	arc=none smtp.remote-ip=115.124.28.3
-Received: from out28-3.mail.aliyun.com (out28-3.mail.aliyun.com [115.124.28.3])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=kT5nVTaH;
+	arc=none smtp.remote-ip=115.124.28.169
+Received: from out28-169.mail.aliyun.com (out28-169.mail.aliyun.com [115.124.28.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB083606A690;
-	Fri, 11 Dec 2026 10:17:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB083606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 041E8606A33A;
+	Fri, 11 Dec 2026 10:17:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 041E8606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=DhJrNssF
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=kT5nVTaH
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1796984215; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=3by/qY7f1dylzJTz2mM2zouNgeHSAxrfEsRDQlirvQ8=;
-	b=DhJrNssFkBuKUTgkHypNUkrRnSQAvCH1riMdy4yvceSQN7+g19wdCUg05fxwKUoOYJDQIXYaPma1I96sTcsxqlpj8IGGc5vAQLmgQ7+k1iIXMetSSDc+kyzUemlvr1Cv73tPG/Rci+WN7lZ5XW0V9jh6TWE+bT1xizdVemJz+jU=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08416548|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0125296-0.000815197-0.986655;FP=10901029086307126439|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037032112;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kLg4qm4_1796984214;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLg4qm4_1796984214 cluster:ay29)
+	t=1796984221; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=HK9Rk0yMV7PbiXMVRyAi9SgkOp4dgSEgsmfAQUCcxCo=;
+	b=kT5nVTaHdxEbM9cYMngjOpSg+ocGoFb899+1q+V+QKFlhTMhClczV/e7SC3s4BHcUaF+QJR+TD9oYzExUXot40TEELdOq/yZILe2xoxe6GRJDxIL8hVCWaqwqQy5Fdbv5vqHZNvZAQrfpiiX1lu79Qcnjqc5bEVwKjz1QkxWNWo=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1602897|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00216107-0.000267309-0.997572;FP=12162173926058478788|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037033194;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kLWT6Kg_1796984219;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLWT6Kg_1796984219 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Fri, 11 Dec 2026 18:16:54 +0800
+          Fri, 11 Dec 2026 18:17:00 +0800
 From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: alexandre.belloni@bootlin.com
+To: wim@linux-watchdog.org,
+	linux@roeck-us.net
 Cc: guozh23@xiaopeng.com,
-	linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	jim.cromie@gmail.com,
 	linux-kernel@vger.kernel.org,
 	Liu Chao <liuc63@xiaopeng.com>,
 	Guanglei Zhu <zhugl3@xiaopeng.com>
-Subject: [PATCH] rtc: rx8581: reject a set_time call with an invalid day of the week
-Date: Fri, 11 Dec 2026 18:16:54 +0800
-Message-ID: <20261211101654.1859852-1-zhugl3@xiaopeng.com>
+Subject: [PATCH] watchdog: scx200: bound the margin to what the counter can hold
+Date: Fri, 11 Dec 2026 18:16:59 +0800
+Message-ID: <20261211101659.1859966-1-zhugl3@xiaopeng.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -66,40 +68,39 @@ Content-Transfer-Encoding: 8bit
 
 From: Liu Chao <liuc63@xiaopeng.com>
 
-The day of the week is stored as a bit position:
+The margin selected from user space is stored in a 16 bit restart value:
 
-    buf[RX8581_REG_DW] = (0x1 << tm->tm_wday);
+    wdto_restart = margin * W_SCALE;
 
-The RTC core validates the seconds, minutes, hours, day, month and year of
-a struct rtc_time, but not the day of the week, so the value that
-userspace passes to RTC_SET_TIME reaches the shift unchanged and a day
-above 31 shifts by more than the width of the operand.
+Only the lower bound of the margin is validated, so a larger value is
+truncated when the product is assigned to wdto_restart and the watchdog is
+reloaded too early, resetting the machine before the timeout the user asked
+for.
 
-Refuse a day that does not name a day.
+Reject a margin that cannot be represented in the counter.
 
 Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
 Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
 ---
- drivers/rtc/rtc-rx8581.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/watchdog/scx200_wdt.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 Verified by compiling an x86-64 allmodconfig kernel with this
 change applied (zero warnings).
-Requires the real RTC hardware; not exercised at runtime.
-diff --git a/drivers/rtc/rtc-rx8581.c b/drivers/rtc/rtc-rx8581.c
-index cf4dab94c337..4c3bc6d98557 100644
---- a/drivers/rtc/rtc-rx8581.c
-+++ b/drivers/rtc/rtc-rx8581.c
-@@ -140,6 +140,9 @@ static int rx8581_rtc_set_time(struct device *dev, struct rtc_time *tm)
- 		tm->tm_sec, tm->tm_min, tm->tm_hour,
- 		tm->tm_mday, tm->tm_mon, tm->tm_year, tm->tm_wday);
- 
-+	if (tm->tm_wday < 0 || tm->tm_wday > 6)
-+		return -EINVAL;
-+
- 	/* hours, minutes and seconds */
- 	buf[RX8581_REG_SC] = bin2bcd(tm->tm_sec);
- 	buf[RX8581_REG_MN] = bin2bcd(tm->tm_min);
+Requires the AMD Geode SCx200 platform; not exercised at runtime.
+diff --git a/drivers/watchdog/scx200_wdt.c b/drivers/watchdog/scx200_wdt.c
+index 4dd8549e3674..7b7e17dc39f4 100644
+--- a/drivers/watchdog/scx200_wdt.c
++++ b/drivers/watchdog/scx200_wdt.c
+@@ -181,7 +181,7 @@ static long scx200_wdt_ioctl(struct file *file, unsigned int cmd,
+ 	case WDIOC_SETTIMEOUT:
+ 		if (get_user(new_margin, p))
+ 			return -EFAULT;
+-		if (new_margin < 1)
++		if (new_margin < 1 || new_margin > 0xffff / W_SCALE)
+ 			return -EINVAL;
+ 		margin = new_margin;
+ 		scx200_wdt_update_margin();
 -- 
 2.50.1
 
