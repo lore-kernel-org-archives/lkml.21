@@ -1,49 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796973644;
-	b=U1SyMtoPwouNiHClcRDLfmFyTINBsgUuNWzI0qRCxG8DblKyGMAQTG71Ivw8KEu1HXh6
-	 KZOm8VmZuq2sJTvtkdr+VWGjw/4C/wDvNyViXklqnVoBV7wOC5Jjg2BaDnAyVwKGJKh7Q
-	 AhoLYAcircw16Nt3JY+PZPwNeVlt5cgU/+Trp8aB9Ia7rhK68xsd415WN82a8I2VmxBM2
-	 vHT8Rnk3pSd8Xz5OixaVZC7z5ite9+LNiJ1xso9rPUsRp38ugZPYhkYeSI1o22xkVHIjR
-	 ZQmphuHYKsRGEMZLKB52RFdf2IH5dX5r2h6+of1RCoKiaWsn0dD3Xm6aUR5/CLZ2WEQ==
+	t=1796973661;
+	b=4RL7Q7gZiRWyh8s5vs3KBchFRJ0ApsnZL198NPv/wHc9ppERU7H4Pc+5Ps5Y9OZcpuCJ
+	 oI/HloD5l85FSvSG9D3nOFqwl1+iHSAPex78J/raRP6wjIIUoQ1VyAXZH6ffq0jyO1GR1
+	 X8ouquGzQ+S/wxDjgS9BY3v8A0WI/QuxF0W9puWqCLLzOu8z2QHmzj7glLqq9cB6n62L5
+	 0MVnz8rnsFq/NL9FWbWq3LQ3HU+aLI3B6hpb18zv8aOOYKOTL3Sx99rpWDYY0QtbgBuMP
+	 X9MrYjWNlf5CJKJtLQxk7KlBbvs8R3Il4z8AZzeCSxEGaV/cwUANAzxB0qPqTRvwmxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796973644;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=liv3vLGFpghmgZhX9IkKz3UaLqjweZpmsicSj7O3dBE=;
-	b=EfbBM7y1MeV25sOhvRGUPW1MCqGP3N/3Asl+WrUsj9RxXpR3Dv5dAgSUmoodt5rXrxep
-	 +pIQ3lIROtFcwmcTbvu0EfAi1l0UK6Z+uaOLLWXNCnT8Yofvs8zmXXh646+MkH3EelB+V
-	 +bpJm+rzAfcsvI1EqP/Pq5YVUEejjsff50+4fO4MGD0OQK2P4l9mzjjDBlGMabckwF4xS
-	 mE9vTSTMBwsO3pDF5DuXAr79+Z1ikDCD11C2jF3XpcfbclOlGXdZixhWL9HV/DdZAkeOa
-	 gsER88bc+NXKJU4jh/CBFhcDkGrHDaZaldiPQNf2MisUzSdkAs8vl3WPnr6rjMOoBYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796973661;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/8vdbKfkEiSP+bl+11bxxtrHDNg4nUewcU1r/oTY+lE=;
+	b=iFs1cfMGLv3H3Mnve17otBMdMktI3SbEjBCxqf+psEPiUT7qxuMci0Ocmpi/qZFBJ6Cc
+	 MkrIagreXQZeSaIdluaQ9I/0Xg8o6qqmuajdZKOTIty0Y6dS3cp+vqCAWzqr1VLQmpSxF
+	 133qgr6JvEnS1h+rgPJC1Hwpg7NcTERT8kW6bznYDWS1SA5mLurXg3hbB5DmnGBwzyOFp
+	 1sErNq69ePZy7DwyFs9eNZOGaUubr3/PphhbAnrZOHM+nKI3QY5XE1vZv3jMG3fd1S2qV
+	 cuIZBBoFNZDekP2wyzm+mX5TF3+0IX56Mj62HyBgf/L914JxRP/+XYPG9L6aDYZ/k4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bK1gYxr6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j02lPBIR;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A3EC606A33B
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:20:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3D89606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:21:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3D89606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bK1gYxr6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 649191F00A11;
-	Fri, 11 Dec 2026 07:20:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796973644;
-	bh=liv3vLGFpghmgZhX9IkKz3UaLqjweZpmsicSj7O3dBE=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=bK1gYxr69DWojpttWgWRVoviL90lyKBnqcRF/VKy5/be9vnynF9Fd/YPtLiDIiNo4
-	 KpWVeHsVSox/cDkZUBt/LdzIUPOyrWFQlRcu8yqGyJvhTg67oj6umTtjQrZj6KwtLs
-	 B5cTwAOaeb3r9qenao0Z8TkrqvYTfCe/XO+G4l+o+XOQAVt+c30Sjj/8rvwVgMlb6G
-	 geeCjcNcKWtmPSP8qCjoZ/5xvyAlzjRwO4VFzFaZC+WRIvJhCHmxI85c8eM8gaXDAN
-	 5f2RfPAo1llRyLLAWZa/k1QcTBkoWghfuhSea63aFuCJhIHketvfwIHtOsMGFctzLh
-	 6vRopys6XchDw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 599A7380044D;
-	Fri, 11 Dec 2026 07:20:44 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j02lPBIR
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so388005b3a.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:21:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796973660; x=1797578460; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/8vdbKfkEiSP+bl+11bxxtrHDNg4nUewcU1r/oTY+lE=;
+        b=j02lPBIRGSiEWOtyyZ+c/J29bLF6c5TwmdLr3TA841HSo14YYRDGcl6g2S2pHCbCN5
+         hqIyTF4t0pzn7iPN711lRxgswDSoVm7Nnnz/ueAnMXMdRBHfELf/OmswFik4giSZDvjn
+         f9x2tUtne8Mv+tRrNDSjIGSQB+1iptkayV1J4+UPog2QFVU/fWb9WRhuWxzdrduCby63
+         VRykZFs/rZVHyPNSDSzFdUI9sQ5tyiZehnf7ncU9fVSMYSCVRYQr2t+DdFeMCaCffECa
+         aQJIXgYUqotopVc2STycLuoEaI4utj35kOiBevvEW5L6VVaMwoSWxQSPQNIR12ILu23r
+         XSGQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796973660; x=1797578460;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/8vdbKfkEiSP+bl+11bxxtrHDNg4nUewcU1r/oTY+lE=;
+        b=vkjvLTUVSpd+JGkvHPXakba5z7+HFioF5zIEX42YmzTzo0V4kIYVzj1JtWOS5oxW3M
+         D9FBTdkZq+onLcZ8uCVBScyWnuoGJQ0OLZWSBRAoHv+mf+4tySWM1/o0VM46BwJoqT/z
+         cUvhoVVpPigHB36riZDRKhZJL/CQ5foMtgRZLoNxHCh0JL9i7ZXX3rBv+3T5veaSD7Rd
+         yyX88dZ07v/I2M/1aQR/aL1Cbs1bjF5ft2TGDR9jQAGpgErZkof1qJNA9euWs+2G/28S
+         T7Eq5iGBaKPa00oTa2xBz6NuEuVkwCWIf3D3ANnHIYSaGHipEgtkJgWmKnFzlM4nu3k4
+         8O2g==
+X-Forwarded-Encrypted: i=1; AL+hErEGgACO9Ob6ws55D4Z/PtxdGH4HjuGSoKR7SWOzDrWtd4es+vyrB64xiQLheMiIYhCvWUgM/Slar+h/Q3o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF70fzPaOwq6jk4YLnsJU0XQPzpM8K+VYa32oeSo1g50ZrcWIbR
+	UR2IWc1dy5w8iSDzdK/GvMIUolJHlTLw7B9JrEr6N90dDoMFL1v8z6no
+X-Gm-Gg: AZFdTZc41loXL1KLyVkK99gGRfVOLzgFlh1+XNn1wTe3NDQdaivpgqOsBYVAXODE/H+
+	WqhGUgC2CyE+IPjDTKrtBanOdiHiUojFJVrJtuK/ctcMqwxID54PPC+t0pmFRNXv34j8iMn0aZY
+	Ujy80LFx0eOswCN3aqHh6wTYwYT/TxL6d2V0m00IrJRa3NU8E7WJG4zDw9/mJgq7wTNwCxQaYTS
+	lF0v8JqeA+DGB63K+piQXmDhwlOBpmhbQpWxvPqmQVNfTv2bFYiCvIN/K/lgisChlaKHYD5LKBg
+	hiIhJCuzz1/BA6LXu7IPIRVcEQw6ZsNKt/RSR4cOH2lwkQ/JZLZcMCfdME56JCWsPs116SGHwv5
+	1OWd+gIsQsQWfeOJYYsokDkXdbuxIzUphL+BE2C+h+jfPS81ZXcF/wWKIIxJEvL4MkhvVBndKVQ
+	Pft6C0H2xk5FFlZ9P5Q7XBVplAwNR6SADCs+7Z9MDetMQm/dn0c8VSKXsTxd6n8umOfgos2K0nT
+	y3Yj69AryX7pTHMpoU0o74bNLUN0xsiy5n9MasNldWJBCbFcyXXxUQOixcT1n+9TZWuLFUhTrZp
+	neIOHQWBuD6puAwS0pVla1W8ukyVA33WXs2HvTIJU4W0fLv93g==
+X-Received: by 2002:a05:6a00:94d3:b0:8e2:a5ee:b3b8 with SMTP id d2e1a72fcca58-8e7c7f9cec8mr1978853b3a.22.1796973660154;
+        Thu, 10 Dec 2026 23:21:00 -0800 (PST)
+Received: from hongfeng.mioffice.cn ([43.224.245.240])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e86bea4a9fsm523171b3a.8.2026.12.10.23.20.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 23:20:59 -0800 (PST)
+From: Hongfeng Chen <chenhongfeng0212@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Barry Song <baohua@kernel.org>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	Jens Axboe <axboe@kernel.dk>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Minchan Kim <minchan@kernel.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Yosry Ahmed <yosry@kernel.org>,
+	Wenchao Hao <haowenchao@xiaomi.com>,
+	Wenchao Hao <haowenchao22@gmail.com>
+Cc: Hongfeng Chen <hongfengchen@xiaomi.com>,
+	Chris Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Youngjun Park <youngjun.park@lge.com>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	linux-arm-kernel@lists.infradead.org
+Subject: [RFC PATCH 0/4] mm/zsmalloc, zram: free swapped-out slots in batches
+Date: Fri, 11 Dec 2026 15:20:42 +0800
+Message-ID: <20261211072047.1868714-1-chenhongfeng0212@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,44 +115,209 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [f2fs-dev] [PATCH v3] f2fs: migrate all curseg types when
- reserving
- device alias
-From: patchwork-bot+f2fs@kernel.org
-Message-Id: 
- <179697364289.4142832.2224810845015487730.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 07:20:42 +0000
-References: <179641229992.1685598.5751326774683414900@skku.edu>
-In-Reply-To: <179641229992.1685598.5751326774683414900@skku.edu>
-To: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: jaegeuk@kernel.org, chao@kernel.org, linux-kernel@vger.kernel.org,
- daehojeong@google.com, linux-f2fs-devel@lists.sourceforge.net
 
-Hello:
+From: Hongfeng Chen <hongfengchen@xiaomi.com>
 
-This patch was applied to jaegeuk/f2fs.git (dev)
-by Jaegeuk Kim <jaegeuk@kernel.org>:
+Freeing swap entries is expensive when unmapping a VMA that holds many of
+them. swap_range_free() already has the freed slots as one contiguous
+range, but it notifies zram one slot at a time, and zram calls zs_free()
+for each slot. Every zs_free() takes the class lock, frees an emptied
+zspage on its own, and updates pool->pages_allocated, and zram updates
+its statistics per slot as well.
 
-On Sat,  5 Dec 2026 04:49:54 +0900 you wrote:
-> F2FS_IOC_RESERVE_DEV_ALIAS moves persistent current segments out of the
-> target range before garbage-collecting and reserving it, but leaves the
-> ATGC current segment in place.
-> 
-> f2fs_gc_range() skips a section containing a current segment.  Valid
-> blocks in the ATGC current segment can therefore remain in the alias
-> range.  f2fs_reserve_device_alias() then adds the whole range to the SIT,
-> and update_sit_entry() sees more valid blocks than the segment can hold.
-> This triggers f2fs_bug_on() from the reserve ioctl itself.
-> 
-> [...]
+This series frees a range of slots together, so the unmapping path does
+less work.
 
-Here is the summary with links:
-  - [f2fs-dev,v3] f2fs: migrate all curseg types when reserving device alias
-    https://git.kernel.org/jaegeuk/f2fs/c/7f8dbb0e7e23
+Patch1 adds zs_free_batch(), which frees up to ZS_FREE_BATCH_MAX (64)
+handles in one call, frees the emptied zspages after the last class
+lock is dropped, and updates pool->pages_allocated once.
 
-You are awesome, thank you!
+Patch2 passes the freed slot range to swap_slot_free_notify(), and zram
+frees the handles of the range with zs_free_batch().
+
+Patch3 makes zram update its statistics once per range instead of once
+per slot.
+
+Patch4 does the same for the MTE tags on arm64: swap_range_free() erases
+the tags of a range in one walk instead of one xa_erase() per slot.
+
+Using the following microbenchmark:
+
+#include <signal.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mman.h>
+#include <time.h>
+#include <unistd.h>
+
+#ifndef MADV_PAGEOUT
+#define MADV_PAGEOUT 21
+#endif
+
+static void die(const char *what)
+{
+	perror(what);
+	exit(1);
+}
+
+static double now_ms(void)
+{
+	struct timespec ts;
+
+	clock_gettime(CLOCK_MONOTONIC, &ts);
+	return ts.tv_sec * 1e3 + ts.tv_nsec / 1e6;
+}
+
+/* About 2.8:1 under lzo-rle, objects in 16 size classes. */
+static void fill_data(char *p, size_t bytes)
+{
+	size_t i, k, n;
+
+	memset(p, 0, bytes);
+	for (i = 0; i < bytes; i += 4096) {
+		long *q = (long *)(p + i);
+
+		n = 106 + i / 4096 % 16 * 8;
+		for (k = 0; k < n; k++)
+			q[k] = k * 8 * 2654435761UL;
+	}
+}
+
+int main(int argc, char **argv)
+{
+	size_t bytes = (argc > 1 ? strtoul(argv[1], NULL, 10) : 256) << 20;
+	volatile char *p;
+	double t0, t1;
+	size_t i, pages, holes = 0;
+
+	p = mmap(NULL, bytes, PROT_READ | PROT_WRITE,
+		 MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+	if (p == MAP_FAILED)
+		die("mmap");
+	fill_data((char *)p, bytes);
+	if (madvise((void *)p, bytes, MADV_PAGEOUT))
+		die("madvise");
+
+	if (argc > 2) {
+		pages = 1UL << strtoul(argv[2], NULL, 10);
+		/* fault in one page after every 2^order pages */
+		for (i = pages * 4096; i < bytes; i += (pages + 1) * 4096) {
+			p[i] = 1;
+			holes++;
+		}
+	}
+
+	raise(SIGSTOP);	/* ready */
+	t0 = now_ms();
+	munmap((void *)p, bytes);
+	t1 = now_ms();
+	printf("%.6f %.6f %.6f holes=%zu runs=%zu\n", t0, t1, t1 - t0,
+	       holes, holes + 1);
+	return 0;
+}
+
+Performance results:
+
+ROCK 5B+ (RK3588: 4x Cortex-A55 at 1.8GHz, 4x Cortex-A76 at 2.4GHz,
+performance governor), single process munmap of 256MB on A55:
+
+  times in ms, speedups over base
+                Base     Patch1+2       Patch1+2+3
+                time    time speedup    time speedup
+  order 0     177.84  177.85   1.00x  177.45   1.00x
+  order 2     108.14  100.20   1.08x   96.00   1.13x
+  order 4      68.97   55.34   1.25x   49.47   1.39x
+  order 6      54.34   39.47   1.38x   33.57   1.62x
+  full         47.92   33.53   1.43x   27.63   1.73x
+
+1-4 process munmap of 256MB each on A55:
+
+  times in ms, speedups over base
+                Base     Patch1+2       Patch1+2+3
+  mode          time    time speedup    time speedup
+  1p           47.53   33.52   1.42x   27.30   1.74x
+  2p           64.52   47.57   1.36x   41.53   1.55x
+  3p           80.22   61.48   1.30x   55.29   1.45x
+  4p           95.92   76.39   1.26x   69.69   1.38x
+
+Same machine, single process munmap of 256MB on A76:
+
+  times in ms, speedups over base
+                Base     Patch1+2       Patch1+2+3
+                time    time speedup    time speedup
+  order 0      57.39   55.97   1.03x   57.22   1.00x
+  order 2      39.59   37.57   1.05x   33.48   1.18x
+  order 4      29.87   25.76   1.16x   21.09   1.42x
+  order 6      25.08   19.95   1.26x   15.30   1.64x
+  full         23.24   17.94   1.30x   13.05   1.78x
+
+1-4 process munmap of 256MB each on A76:
+
+  times in ms, speedups over base
+                Base     Patch1+2       Patch1+2+3
+  mode          time    time speedup    time speedup
+  1p           23.05   17.95   1.28x   13.00   1.77x
+  2p           28.18   23.00   1.23x   18.17   1.55x
+  3p           33.92   28.49   1.19x   23.93   1.42x
+  4p           40.15   34.69   1.16x   29.87   1.34x
+
+x86 (Intel Core i7-14700HX, P-cores locked at 2.1GHz with turbo off),
+single process munmap of 256MB:
+
+  times in ms, speedups over base
+                Base     Patch1+2       Patch1+2+3
+                time    time speedup    time speedup
+  order 0      16.32   16.29   1.00x   16.26   1.00x
+  order 2      13.46   12.21   1.10x   12.25   1.10x
+  order 4      11.72   10.42   1.12x   10.55   1.11x
+  order 6      10.87    9.58   1.13x    9.54   1.14x
+  full         10.36    8.79   1.18x    8.84   1.17x
+
+1-4 process munmap of 256MB each:
+
+  times in ms, speedups over base
+                Base     Patch1+2       Patch1+2+3
+  mode          time    time speedup    time speedup
+  1p           10.34    8.78   1.18x    8.83   1.17x
+  2p           18.05   15.09   1.20x   15.18   1.19x
+  3p           24.50   21.96   1.12x   22.12   1.11x
+  4p           30.42   27.80   1.09x   28.09   1.08x
+
+The speedup drops with more processes because they contend on the
+zsmalloc class locks.
+
+I do not have a device with MTE, so patch 4 was measured in QEMU (TCG,
+virt with mte=on) by counting the kernel instructions of a single
+process munmap of 256MB:
+
+  PROT_MTE, kernel instructions in millions
+               P1-3  Patch1-4  change
+  order 0    108.90    108.50   -0.4%
+  order 2     91.96     86.65   -5.8%
+  order 4     79.45     70.75  -11.0%
+  order 6     75.45     65.21  -13.6%
+  full        74.26     63.86  -14.0%
+
+Hongfeng Chen (4):
+  mm/zsmalloc: add zs_free_batch()
+  mm/swap, zram: pass the freed slot range to swap_slot_free_notify()
+  zram: batch statistics updates when freeing slots
+  mm/swap, arm64/mte: add arch_swap_invalidate_range()
+
+ arch/arm64/include/asm/mte.h     |   1 +
+ arch/arm64/include/asm/pgtable.h |   9 ++-
+ arch/arm64/mm/mteswap.c          |  15 ++++
+ drivers/block/zram/zram_drv.c    | 124 ++++++++++++++++++++++++-------
+ include/linux/blkdev.h           |   3 +-
+ include/linux/pgtable.h          |   3 +-
+ include/linux/zsmalloc.h         |   4 +
+ mm/swapfile.c                    |  13 ++--
+ mm/zsmalloc.c                    |  96 ++++++++++++++++++++----
+ 9 files changed, 216 insertions(+), 52 deletions(-)
+
+
+base-commit: 12a7412dbd244ebc4324469c231cf0153513c009
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.55.0
 
