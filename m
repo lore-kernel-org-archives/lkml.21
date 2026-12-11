@@ -1,86 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986035;
-	b=xymssLX7d3OaTqJnjvsnhUGg6hLEzAqUCtQY7jIKEOZxtumm7ofCL9vzoJct2I8qc15j
-	 eIdIbbwbBp/BjC+6PU4uGetCpHBnztY1PP0XU8PvNHOD5IG8gHrHibH1MCDkaywbATmcL
-	 6dED13euj1N4n8K0wxxIL3UwgeglCXhfScQTqH5Odq2A5ca//L068e7jZnnnl3+kuwNT5
-	 Q3VXK40kPAFX0sBiNOthvEz5Mtt/GIf3AjAXp0NI0YV7EGy97bi1McUPKzCY0covL73Kp
-	 kDp1wUByYJQf7u1gJQjJ6psOIB4aqgFh5x5D+Ly5Im1i47+kHNY6MV82AEcwWv65pEA==
+	t=1796986100;
+	b=UO4INmetNTOrfBPsW7lY93KibST+zcOhssTLPJz25n2gUF8kw3Vo911N6R2zaP3Owg5h
+	 QWW1WB5utsBWK7RiqQp+ufepet3p/JpfPydJgzbDIwWRpBiiw34o/cliP7JQyWneGLQTo
+	 aDwrmcC0nQx7pRkRoXDAFouF8K1At1sawVPkHa5+t7mD0iOZKtonn+uNvka+bXXpA4vta
+	 VBoyjnozdx7wVA24eWUDL4v9mNLeIaWmrZdmPymLfiCHjgWtlC8BHbmI2mCtg8vzD+VQl
+	 GWXNJbCuW5C0RtinTlxDLrdOqMEOThXPLb5xJerojYu3Ycy/14tBCEZp+hT4XUnWosg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986035;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
-	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=+3NvDTySbuGm6OJ9lv3yHyFjAGXGFZCC7GHmk+6mjeo=;
-	b=REJmeb87TGGTtLiDGIjGBYFE9IZjYwMbQ7W20gJIBffQPMe0oWu5AsGmXAdJzHXrx3OT
-	 DVA/KQ2dKQYTfI8z87NJS+hcQnFL+p5g9pfybDlD1JcYv/FB4PYS+wF+VVkOS9BN8nVTQ
-	 k2dxJxdslQ10iYpBuY8CMiMrSXePpPz6e7p5ApfZjSOJftfvj/PdpY4ZumiJgY8nVHdZq
-	 K96xu6FGJer9GtCx90H0X9Beir9+J3NKgVVOBdGe6N/x1axJ/xK2JRdNmBJRE2jL8u/uN
-	 8jYZY98CbA2p4j/JVlcVY06sD0mkG3qrP/O75ksSlz/tqtjPB+VXRWBiIU+fBkfCCqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796986100;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Action:
+	 X-Rspamd-Server:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:
+	 X-Spam-Flag;
+	bh=03QZLZmMDxxL82g1OQgsQylgiy1F4B8YrHDoqIwSVjo=;
+	b=kJ9vPJN8UWvwGp9NVrSKBIm2pJWGD3jg6YH4Lc4AKCXMLUVUpR5JeMWTa+UTF4HD/FiU
+	 aNoMYge4X1RcTaivIaAh7GjcrwDGbGFXvjIk/fpKZciJxXlzGpIwRnxnchmlA8db+6a6O
+	 bOvYjY7kXRHw7pcwvy6y0brmUTp9TROcXl1k0AQvfKfDPAlKNYtZaVCXD6Gkc7hCREoNb
+	 eBJsaGxXg37Z7D53S2KzTAJD7s1aa9Z4gH4jM7JTSwJGySKL5FvEcaxFrne+bdH36MRZj
+	 YzKsoHegAeX4nqyWjhJHU3yUMs01b3yc3ucSkqeL5jYj5+uUgq2h+n/wtS9VyCXHGJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bBGKmBKb;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=jkNeL7nz;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/8csavR6";
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=jkNeL7nz;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/8csavR6";
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2049606A31A;
-	Fri, 11 Dec 2026 10:47:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2049606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 986C3606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:48:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 986C3606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bBGKmBKb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796986036; x=1828522036;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=+3NvDTySbuGm6OJ9lv3yHyFjAGXGFZCC7GHmk+6mjeo=;
-  b=bBGKmBKb2Wsbk/rt6IletPF7CA8OVWlbEGXD79V3L4k+uxqE4vuchtTQ
-   BTBU2fA9OEXWu+jsyWLAwI3Ww7Lexpc5vJkJwfaWh43nUQfWtnRQC5r5G
-   lD6nrS6X8Sx6ahvWrG+KVSnjP/flgdLyZlc9sCZR34ytIjV8qerlGAuHa
-   2ZC/t96rWvoYO2dRjIXpk1x5MMz6K39Nc+zve3bObA+V0I+LeSyHNnh2o
-   RTjDiKoS3z2hzC9ZojE0ChvgRjQcNNfTAm0/2eCxw50pqPUIjia2IiXDl
-   V4ZceG1MqbWvg6R9MjAyQJzkZQktUSgJU5SN79NNRNoIFJ1TdSSwFV2Ti
-   A==;
-X-CSE-ConnectionGUID: eZ3F9vXWRmOgr9yehhYBFw==
-X-CSE-MsgGUID: bz4Tx5eyQm29ipAjNns9Yg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6020419"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="6020419"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 02:47:15 -0800
-X-CSE-ConnectionGUID: QS7nE1B4QmWVuiaNlTk0cA==
-X-CSE-MsgGUID: YIIJiJ44RzWqib60PnBJbA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15719652"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.244.180])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 02:47:12 -0800
-Received: from kekkonen.localdomain (localhost [IPv6:::1])
-	by kekkonen.fi.intel.com (Postfix) with SMTP id 10E7812073A;
-	Fri, 11 Dec 2026 12:47:06 +0200 (EET)
-Date: Fri, 11 Dec 2026 12:47:06 +0200
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
-From: Sakari Ailus <sakari.ailus@linux.intel.com>
-To: Mattijs Korpershoek <mkorpershoek@kernel.org>
-Cc: Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Michael Riesch <michael.riesch@collabora.com>,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Kieran Bingham <kieran.bingham@ideasonboard.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	Maxime Ripard <mripard@kernel.org>, linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC v3] media: Fault-Tolerant V4L2
-Message-ID: <axvUqiyrE5Est5mZ@kekkonen.localdomain>
-References: <xhkdbpkv9ntdx.fsf@mkorpers-koolstof.csb>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=jkNeL7nz;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/8csavR6;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=jkNeL7nz;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/8csavR6
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 1007121D11;
+	Fri, 11 Dec 2026 10:48:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796986097; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=03QZLZmMDxxL82g1OQgsQylgiy1F4B8YrHDoqIwSVjo=;
+	b=jkNeL7nzvU3TGt0aK4UxEp4nULZgyezX8kBJRsNXqYxNtYBd2OJu3gH/wNEbjqYMB9JWU0
+	3z0+FowI+Vhz/0CXTMy3o4zHO2GLXq8GiUGyjWL0aBx0ejprY7aLRnBjRM6b7RfyvQNbXs
+	0WetO/Zv0EeqGRkkUAPJ40hVhrOaSas=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796986097;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=03QZLZmMDxxL82g1OQgsQylgiy1F4B8YrHDoqIwSVjo=;
+	b=/8csavR62zDEWD0TWTeKuPum010KeUFu3dbcT8I+6Kg9j+1lsiM1IAuElU2jaYgV87uwcb
+	E6qMD14azsAvfvCA==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=jkNeL7nz;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b="/8csavR6"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796986097; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=03QZLZmMDxxL82g1OQgsQylgiy1F4B8YrHDoqIwSVjo=;
+	b=jkNeL7nzvU3TGt0aK4UxEp4nULZgyezX8kBJRsNXqYxNtYBd2OJu3gH/wNEbjqYMB9JWU0
+	3z0+FowI+Vhz/0CXTMy3o4zHO2GLXq8GiUGyjWL0aBx0ejprY7aLRnBjRM6b7RfyvQNbXs
+	0WetO/Zv0EeqGRkkUAPJ40hVhrOaSas=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796986097;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=03QZLZmMDxxL82g1OQgsQylgiy1F4B8YrHDoqIwSVjo=;
+	b=/8csavR62zDEWD0TWTeKuPum010KeUFu3dbcT8I+6Kg9j+1lsiM1IAuElU2jaYgV87uwcb
+	E6qMD14azsAvfvCA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id AC27F134B2;
+	Fri, 11 Dec 2026 10:48:16 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id lKYNI/DUG2tIFAAAD6G6ig
+	(envelope-from <hare@suse.de>); Fri, 11 Dec 2026 10:48:16 +0000
+Message-ID: <4025a21a-c22c-4146-9dc8-e8f9e3e4dcf0@suse.de>
+Date: Fri, 11 Dec 2026 11:48:16 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,263 +108,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <xhkdbpkv9ntdx.fsf@mkorpers-koolstof.csb>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] nvme-tcp: don't splice the header of a PDU with data
+To: Chris Mason <mason@kernel.org>, Keith Busch <kbusch@kernel.org>,
+ Sagi Grimberg <sagi@grimberg.me>, Christoph Hellwig <hch@lst.de>,
+ Jens Axboe <axboe@kernel.dk>, linux-nvme@lists.infradead.org
+Cc: David Hildenbrand <david@kernel.org>, Josef Bacik <josef@bacik.io>,
+ Hannes Reinecke <hare@kernel.org>, linux-kernel@vger.kernel.org
+References: <20261210192717.31744-1-mason@kernel.org>
+ <20261210192717.31744-3-mason@kernel.org>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <20261210192717.31744-3-mason@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-13.50 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	MX_GOOD(-0.01)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[10];
+	RCVD_TLS_ALL(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,suse.de:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -13.50
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 1007121D11
+X-Spam-Flag: NO
 
-Hi Mattijs,
+On 12/10/26 8:43 PM, Chris Mason wrote:
+> nvme-tcp sends a corrupted PDU header if sending the PDU's data fails.
+> 
+> The header is spliced, so TCP sends it straight from req->pdu. But if
+> sending the data fails, the request gets reused, which overwrites the
+> header before TCP has sent it:
+> 
+>      nvme_tcp_try_send()             /* 8 KB write */
+>        nvme_tcp_try_send_cmd_pdu()   /* TCP references req->pdu */
+>        nvme_tcp_try_send_data()      /* fails after 4 KB */
+>        nvme_tcp_fail_request()
+>      nvme_tcp_queue_rq()             /* reuses the request for a read */
+>        nvme_tcp_setup_cmd_pdu()      /* overwrites req->pdu */
+> 
+> The controller then parses the write's data as PDUs.
+> 
+> The fix used here is to let TCP copy the header if data follows it.
+> 
+> Fixes: 3f2304f8c6d6 ("nvme-tcp: add NVMe over TCP host driver")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> ---
+>   drivers/nvme/host/tcp.c | 10 +++++++---
+>   1 file changed, 7 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
+> index 0d5b75b992bce..4db4b8040c527 100644
+> --- a/drivers/nvme/host/tcp.c
+> +++ b/drivers/nvme/host/tcp.c
+> @@ -1315,6 +1315,13 @@ static int nvme_tcp_try_send_cmd_pdu(struct nvme_tcp_request *req)
+>   	else
+>   		msg.msg_flags |= MSG_EOR;
+>   
+> +	/*
+> +	 * If the data can't be sent, another command reuses this memory while
+> +	 * TCP may still hold the header, so let TCP copy it.
+> +	 */
+> +	if (inline_data)
+> +		msg.msg_flags &= ~MSG_SPLICE_PAGES;
+> +
+>   	if (queue->hdr_digest && !req->offset)
+>   		nvme_tcp_set_hdgst(pdu, sizeof(*pdu));
+>   
+> @@ -1353,9 +1360,6 @@ static int nvme_tcp_try_send_data_pdu(struct nvme_tcp_request *req)
+>   	if (queue->hdr_digest && !req->offset)
+>   		nvme_tcp_set_hdgst(pdu, sizeof(*pdu));
+>   
+> -	if (!req->h2cdata_left)
+> -		msg.msg_flags |= MSG_SPLICE_PAGES;
+> -
+>   	bvec_set_virt(&bvec, (void *)pdu + req->offset, len);
+>   	iov_iter_bvec(&msg.msg_iter, ITER_SOURCE, &bvec, 1, len);
+>   	ret = sock_sendmsg(queue->sock, &msg);
+> 
+But that would disable splicing for all data transfers, no?
+Is that what we want?
 
-Thank you for working on this.
+Cheers,
 
-On Thu, Dec 10, 2026 at 02:43:22PM +0100, Mattijs Korpershoek wrote:
-> Hi everyone,
-> 
-> Here is the RFC for Fault-Tolerant V4l2
-> 
-> # The problem
-> 
-> On media-centric camera pipelines, every entity is known at boot time
-> and described statically (for example via device-tree).
-> 
-> The V4L2 framework assumes that every entity of the camera
-> pipeline is always present. This is a reasonable assumption for
-> integrated cameras in laptops or phones. However, in automotive systems,
-> cameras (e.g. rear-view or surround-view) can be damaged or disconnected.
-> When the framework assumes all sensors are present, a single missing
-> camera can prevent the entire pipeline from operating.
-> 
-> This is a known problem and has been discussed at various conferences:
-> * https://www.linuxtv.org/downloads/presentations/media_summit_2026/Michael%20-%20The%20Butterfly%20Effect.pdf
-> * https://www.linuxtv.org/news.php?entry=2022-11-14-0.hverkuil
-> * https://lore.kernel.org/linux-media/20261021224119.GA383235@killaraus.ideasonboard.com/T/#u
-> 
-> For example, in the following pipeline:
-> """
->   imx219  9-0010 -> ds90ub953 7-0044 -> ds90ub960 pad0 -+
->                                                         |-- pad4 -> cdns_csi2rx -> ticsi2rx
->   imx219 10-0010 -> ds90ub953 7-0045 -> ds90ub960 pad1 -+
-> """
-> 
-> If imx219 9-0010 fails to probe, media-ctl -p will show:
-> """
->                     ds90ub953 7-0044 -> ds90ub960 pad0 -+
->                                                         |-- pad4 -> cdns_csi2rx    ticsi2rx
->   imx219 10-0010 -> ds90ub953 7-0045 -> ds90ub960 pad1 -+
-> """
-> 
-> But we would expect to see:
-> """
->                     ds90ub953 7-0044 -> ds90ub960 pad0 -+
->                                                         |-- pad4 -> cdns_csi2rx -> ticsi2rx
->   imx219 10-0010 -> ds90ub953 7-0045 -> ds90ub960 pad1 -+
-> """
-> Notice the missing link between cdns_csi2rx and ticsi2rx.
-> This happens because v4l2-async has not called all notifiers.
-> 
-> Now, if ds90ub953 7-0044 fails to probe(), media-ctl -p will only show the
-> following topology:
-> """
->                                                                     cdns_csi2rx -> ticsi2rx
-> """
-> Whereas we would expect the following:
-> """
-> 
->                                                         +-- pad4 -> cdns_csi2rx -> ticsi2rx
->   imx219 10-0010 -> ds90ub953 7-0045 -> ds90ub960 pad1 -+
-> """
-> 
-> ## The scope
-> 
-> There are related challenges. For example, by loading/unloading a kernel
-> module, or by binding/unbinding a device, media entities could
-> appear/disappear any time, resulting in a completely dynamic graph. Same
-> holds in principle for any hotpluggable hardware, if any. This is beyond
-> the scope of this RFC.
-> 
-> In this RFC, let us consider hardware that is static and well-known
-> (based on information from e.g., device tree) but may or may not be
-> available/functional/ready-to-use. There is no limitation w.r.t.
-> hardware type. Any camera sensor, camera flash chip, lens driver, video
-> converter hardware, ... driver can support fault-tolerant operation.
-> 
-> ## Related work
-> 
-> An (only remotely) related issue is currently discussed in the scope of
-> the shared media graph RFC
-> (https://lore.kernel.org/all/20260619052637.1110672-1-paul.elder@ideasonboard.com/#r).
-> For a long time, the assumption has been that there is exactly one
-> top-level device in every media pipeline.
-> This assumption does not hold anymore in modern camera/video capture
-> hardware.
-> 
-> There are at least two ways to solve this:
-> 
-> 1. One could imagine a single media device for the complete system.
->    This would require a completely dynamic graph.
-> 
-> 2. Alternatively, there could be one media device that covers all hardware
->    that is connected together with hardware paths. This is what the shared
->    media graph RFC covers. If there is a decision to follow the latter
->    concept, the approach described in the RFC at hand can be considered to
->    be completely orthogonal and can be readily implemented.
-> 
-> 
-> # The envisaged solution
-> 
-> To solve this, let us go for a simple solution inspired by DRM
-> connectors. We envisage an ioctl for media entities to report their
-> current status (connected, available, ready to use, ...).
-> 
-> This allows applications to discover an entity state when discovering
-> the graph (using media-ctl -p, for example). The entity status is then cached.
-> 
-> When applications start streaming, the status is polled on a regular
-> basis and reported as a media event every time it changes.
-> This mandates that the driver can probe even when the device is not
-> connected. And that the driver reports the initial status to the media
-> core.
-> 
-> With the many use cases that recent hardware offers, only userspace can
-> know which hardware is relevant. It is the responsibility of the
-> userspace application or library to decide this and keep track of the
-> status of the relevant hardware. To that end, userspace can query the
-> status of any media entity, and is notified about any changes. The
-> userspace then decides what the reasonable reaction to any status change
-> is.
-> 
-> The job of the kernel is only to monitor the hardware and report its
-> status to the userspace. The media controller framework provides the
-> generic means to communicate this information and a component that polls
-> the hardware. The individual driver provide the hardware specific means
-> to derive the entity status from any hardware information (e.g., I2C
-> timeout, hardware interrupt, ...).
-> 
-> ## Examples
-> 
-> Here are a couple of examples:
-> 
-> 1. When a driver probes and the device does not come up, the probe()
->    function will mark the entity as disconnected. It's up to each driver to
->    decide how to check for a missing device. For example, we could try to
->    read over I2C. The media core reports the status (disconnected) to
->    userspace.
-
-Currently, no entity is registered before probe() is successful and the
-async sub-device is bound. Is there a need to do something else? A
-sub-device cannot be used in any case before its initialisation is
-complete, an in any case, assuming the above, an entity wouldn't be created
-until the driver is probed, which always has some amount of uncertainty. So
-this wouldn't appear to fully solve the problem either.
-
-> 
-> 2. If a device breaks after bring up, the entity status can be updated via
->    multiple paths:
->    - Userspace queries explicitely for entity status: driver calls
->      .detect() and reports new status
->    - Userspace starts streaming: media core will call .detect() to report
->      new status and will refuse streaming if that entity is disconnected
->      and is part of the video pipeline.
-
-In general, if a device goes a way, its resources should also be released.
-Right now sub-devices cannot be removed safely, so in the meantime having a
-mechanism to somehow mark the device inactive could be doable. But in the
-long run the sub-device should just go away.
-
-Another question is how this is detected. I'd expect this to be somehow
-use case dependent. Possibly even to such a degree that the user space
-might be in a better position to determine this might be the case, but
-obviously the kernel does need to provide interfaces for this.
-
-> 
-> 3. If a device breaks while streaming is ongoing, the media core will
->    detect this. On the start of streaming, the core starts a poll worker
->    which calls .detect() on each entity that has registered itself as part
->    of the streaming pipeline.
->    If an entity transitions state (connected -> disconnected), userspace
->    is notified and can act upon the change (e.g., by interrupting the stream).
-
-One obvious way to detect this is that the userspace isn't getting images
-when it is expecting them. That provides much better certainty something
-has gone wrong than poking invididual devices -- so do you need something
-else?
-
-> 
-> ## What does the userspace API (uAPI) look like?
-> 
-> ### Entity status
-> 
-> - media_v2_entity gets a "status" field which can be set to CONNECTED (default) or DISCONNECTED
-> - status is populated by driver at probe time
-> - status is updated when userspace calls MEDIA_IOC_G_ENTITY_STATUS
-> - status is updated when userspace starts streaming. If streaming fails, -ENOLINK is returned.
-> 
-> ### Media Controller notifications
-> 
-> - userspace can subscribe to events at media device level (similarly to v4l2 events but via /dev/media*)
-> - userspace can retrieve events via MEDIA_IOC_DQEVENT
-> - uerspace gets MEDIA_EVENT_ENTITY_STATUS_CHANGE with (unique) entity ID when an entity's status change
-> 
-> We believe that this UAPI was the consensus of a discussion we had at
-> Linux Plumbers in Prague (See:
-> https://lore.kernel.org/linux-media/20261021224119.GA383235@killaraus.ideasonboard.com/T/#u)
-> 
-> 
-> ## Compatibility considerations
-> 
-> As of today, applications expects that hardware is fully operational
-> once the device node is available in the user space (See:
-> https://lore.kernel.org/all/5bb26065-d876-4ed9-bb80-a9567a369b5c@kernel.org/).
-> This promise does not hold anymore, but any attempt start a pipeline
-> that contains disconnected entities will return an error code.
-> Applications should be prepared for that eventuality, and nothing bad
-> should happen in the case of old user space using new kernel space.
-
-I'd like to contest this ever was a real issue: if an application doesn't
-have access to all the device nodes (nor devices) it needs, presumably it
-will fail. But is such a failure significantly different in nature compared
-to the case where application has none of the required device nodes? Can
-someone provide an example of this?
-
-> 
-> We acknowledge that the behavior may not be desired in all cases, and
-> thus users can opt-in via a module parameter for the media controller
-> called mc.fault_tolerance.
-> 
-> mc.fault_tolerance defaults to false and can only be enabled at module
-> load time. It cannot be changed at run-time because that would lead to
-> additional (complex) questions such as:
-> - When mc.fault_tolerance=true, drivers can probe without a device. What
->   happens to the driver when a user sets fault_tolerance to false later?
->   And what happens to the media graph? Do we need to update/rebuild it?
-> 
-> - When mc.fault_tolerant=false and userspace enables it, we need to look
->   for a list of drivers that fail to probe and retry probing.
-> 
-> Additionally, we considered it is possible to disable the fault tolerant
-> behavior with a kernel config option, which could also be implemented at
-> a later stage.
-> 
-> We picked a MC module level parameter because we believe that the
-> top-level bridge is a concept that does not hold with modern hardware
-> (see:
-> https://lore.kernel.org/all/3c7168d4-db76-4b51-867a-3ffff99be5e0@collabora.com/)
-> 
-> 
-> # The rationale
-> 
-> This approach has the following benefits:
-> - being fairly simple to implement, understand and support in drivers.
->   It is not too invasive, and provides a solution for the exact problem
->   (considering the scope above).
-> - Keeping the media graph links static makes it simple. Entities will
->   always be there (and thus reflect the hardware description from DT).
->   This keeps the code much simpler than doing dynamic graph updates.
-> - No policy decisions in the kernel. Userspace can decide how to handle
->   missing entities
-> 
-> Please let us know what you think.
-
+Hannes
 -- 
-Kind regards,
-
-Sakari Ailus
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
