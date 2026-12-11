@@ -1,80 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972610;
-	b=5HFOx0WDxgp6ameLun0VCPWfA38hcEKY04O3bR9Mrbwx5C39ZypqmXHFxXdXL+FC94ZI
-	 fRLdC2c9Fa4xuFMijNk5AazMrfcAW2ggySDMCk/s1UcshLdizby95j+eWzn+hRgNn9Fyv
-	 rVz4jnyjW3c8M4NRG7ftTmCgvb4IXrSZjphCmya47gIrlfGYQnwaqt/Nsmo/3JpOLqbej
-	 Awc80vpmQWerA5ieGzB2+/PUpCjghmLoTz2k0wmS1B5bLt6cPW9GC4iUOcCOvmqpmt4Nb
-	 1EtEI40YxV/+Rgyo8NgG9rEmu7ps28QHKx7HgsHFmojKHvDX7/b5HlrhMxgVj3VWC8g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972610;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=jYe+nK3s34oi9UPnTAB5ERH3Y0UG5MW7EDyy2m741jw=;
-	b=jpDkK7whtXOcjwfYfMloLGMuLPsSwx5vnQZexAM9XAL5iWXiPbAVnphNXYvkTdsXiMMs
-	 TPyB83gogF76TlKZ5paf1x7jWYtiKLsvCaFXACXXAlhtD3YKg77DeUNO0o95alLQkANcb
-	 +tGBlPWIc2SJriXoZ/oAxF/AMLewV66smtYls+MrSPB0WFs5Ue3DVEyBCDWh19B04R1oE
-	 vc/WJE6Uc2jrTmPThZ7tX9vO4rGbqE6kzuiThCkCs7ok0x90cKx21DewsPOcaYcCtA+xs
-	 76M9vTU/Xd7jJyfiP1IUCzKRh4h2Vs7+DdAbw/ojUKUDxn/zEmrNlxfzpRhyjxFFb0Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fx7Ay7g5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796972684;
+	b=YDttTW5VQsgNofSrN8jH46RH6SkEvPN73QY5lFGRYMTsEUmEh0lBpimMiIxsJCzTNb2l
+	 vqxvyO7R4mr0F5hw456xCRVXP5hJhy6QRZfao8D8MWyQLXrMIh888oQxPNWbftfW7FcHx
+	 Y8lMuwgDCw2/BW7qGiOpJpoTcrBrOWWwM9vdqk2sj/ApX1w3sxt4Qy05cjnZR87q59Miw
+	 6rlOUe4fBbVeBfwkzbtrHdKjKWvJdleMBJ1K2l529Y0CQLx5AKoTU7Zafbvj/KxoPEdpF
+	 Tyfauaq6a7hO0EK8IXfMfbvabsQIYXXI7K0kLIxAS4KqQrOX4AlnbwXvIWZ0s9Yi6Sg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972684;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version;
+	bh=0iON1EX8LXDTu+dg87JkateyDMWmGghp6QsysNOWwAM=;
+	b=1jG4kOjpyOkmKNpysahDVYwZfetvttXEFtKwrFq4MXPQ80/k5Qr30+Y0j8YU/M+HZYd9
+	 Lqwzn13RY0pjL5Pdxozs139PCl9MUDihcixzWApmeBXWBZApWJ6g+sKCGaM0slgmr1Oux
+	 s8Fe/As+WJWkXyzw1AE0qD4asp/7TlY4tL44nnje5osMynTbfRj6mulPosr4jxM4p2IHd
+	 cmLLuhPTZy7t/5hpMXlgj904gmXJslXIXz44rbd/YjYkWs/jHPLf4B2o0rgp+mltuMWrb
+	 JyUSpqSGL4zW5CSQ00ap9etU8iqTmjl1A6QwvQs2dRsHApGLuBwmLcavIZXwAPcNsMg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=X6Tq0AZz;
+	arc=none smtp.remote-ip=203.205.221.173
+Received: from out203-205-221-173.mail.qq.com (out203-205-221-173.mail.qq.com [203.205.221.173])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE400606A32E;
-	Fri, 11 Dec 2026 07:03:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AE6E606A327
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:04:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AE6E606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fx7Ay7g5
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972610;
-	b=fMsahAmWXE6sWwKI9tcJ1qHYO1V3eBgkBcn8xcxoclmTg61A932ydWsA/x43dzXoQtd1
-	 lWqhxmMOeiq3RlUsBUP/5P8qcNFtptyxr4+Mz7HZP0LbTiO7R/5SbEGrHhTGTvK3x/kcZ
-	 Y3To4MWBSGCRhDmiRMNRjgnl4m4jgfe2CjzkblFK5fCKsY03x8XHhfg92Y5a9dQDzPk6a
-	 NUowgYbMTZ1hYILa+1fgJFfkmVTAu+8kDWMHEEIB3GPVTxN43Y/7H5XXm4XScuWAXMq/f
-	 kRd2gNqEcXfLejv/I7rgjtm9EwAoTkFwfj7bIwcGmrp5VwjCfpeo0T3vu7zIFzzifxQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972610;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=jYe+nK3s34oi9UPnTAB5ERH3Y0UG5MW7EDyy2m741jw=;
-	b=wv4zRx/E5jTpV5aW2cmr3NaGPYP7rR9MeRlCWvWsOt5IKBxOIhZVtg22epohYrlV+8VH
-	 cowwHs+baAITQOISJZ4PAFvJxRrF1m9hfRSOBswAoBq3Fc4edAC3Sr1RTtjh+IVv/Dsc/
-	 cDz4y+vE9WH+XJ0YS8e2bxihRmWFWhczxTS5IhWBL9G4fgYxr3ZwmyYZswZe6xz2XXa8K
-	 cLfUZX3GRqlum1jlusrXwQIhjzGiR61p8B7sHATaFU6QTlVni78MOY3lSZJcjSh24iik0
-	 CpoyNK3F8+LujcMyo5b5EDZ0F7YhKHjXGDJ54KXm/tEEygjnnx6kVLTcnaiVfLG52HA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6D0551F00A10;
-	Fri, 11 Dec 2026 07:03:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972610;
-	bh=jYe+nK3s34oi9UPnTAB5ERH3Y0UG5MW7EDyy2m741jw=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=fx7Ay7g5ovNCyK6j2wwQgV0N6orbvmfsHLUfv/SMuoPklaykuIwDWGP1RhGIy4JG+
-	 44+tB92CQHMR49M6Eew4kolj0RkGAOkg5N6nZ7unum4T2qDCK3weMovwOzPArAD4m6
-	 3Aukb5Bfq1+PLwrDMjO6KuBCUUdJdMMxqcph4Hk/AmpfkzGPPDpttRXwho2JIM9Rfj
-	 yXy/PRdMz5yG8UPL1t9RBSsEnWznbJOUralYbyAdR5T2Jp4mmfWdfBvIzihGY29Llh
-	 CKIJY505BkcaXjW1usEj4N/rSQahktkhJtGc+EahJg8Pnbqc5taiFvOyziAL+TDXRz
-	 0b/0GBVwO/E9A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id F230F525BD;
-	Fri, 11 Dec 2026 07:03:28 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Subject: [PATCH v2 0/4] ceph: don't block the monitor dispatch on s_mutex
- in check_new_map()
-Date: Fri, 11 Dec 2026 08:03:13 +0100
-Message-Id: <20261211-ceph-mdsmap-dispatch-stall-v2-0-34a0793914af@clyso.com>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=X6Tq0AZz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796972679; bh=0iON1EX8LXDTu+dg87JkateyDMWmGghp6QsysNOWwAM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=X6Tq0AZzKKsN4ru8Viu4uxvvVtlvFdnLAwYWYUzGQ3RcwpnajwwRut6Fh8/UoMfMt
+	 v8h8Xq6Cuq+21MwEGtmh73Ij81gHI7HgtUM+2h15Hzb7QNIEbya0vPabK9WuDPuOER
+	 EgnXrTxpx0VOzgNzSEfjON0YA6k7Xx5gJdfTOScQ=
+Received: from [127.0.0.1] ([14.103.216.145])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id 125982AE; Fri, 11 Dec 2026 15:04:37 +0800
+X-QQ-mid: xmsmtpt1796972677ts17jj6mn
+Message-ID: <tencent_6852A2A61E0840C5171B8F679712B6AED805@qq.com>
+X-QQ-XMAILINFO: NTROUgtLnrF72eN0hf+kqrSBPWmcmDZ2l+vcmMyu7C03Yce/FJElcQ/WTnuOUi
+	 XdPXZCMO6pj/UFNGYyCTz9rFPGjY/Y/+2ktLu7+mBTe931T7WUT+urk7xZL66cKYtZ0yrCNaBL1k
+	 A12EcZBBRxmT/iwgT2UjM8wMHG5gwrJuq8D4pO8HOEi2QQgjCgr9Yo/hr9Xfk4HkVZntcy/XSJ3I
+	 /pFD3UUIaBW4SH//XuVY3ss1PbaZoUEwlmnvG0YtVqXRs1DFJQGwWrcZw2Fimvsu89mO4gSs4MLO
+	 rLu9hqP5OINyUiIK3uEW3fIDj5VyxyUsO7XCjr/BNCk6kHcwmj/Vyv4NR8nSIF8mmecdZxJ8PzZu
+	 bQVTZ2yhRWydglHPp+/x9hTaU/GcG3SihAy7p2IcC7wswlTrS9M42RB2DD/P1uVXSM8ej4F4AwiP
+	 eCMAeR6OQOu9Vo4v+pCEE9+Es+7CyBqOF1y9Nuod5Ni1jkv9JhM7Wj0iVGDKW3jNEWQhxwISkw8E
+	 U3VVBx5oJcRXEOMPylNpCuWP/RtLT9hV7Ht8QaG5v29KrjVZpxDZ4kNqARCuqj8e+1iNFZundSp7
+	 bJc1R58vM/L8nS/z1sxpSUX3sUcaPeoFPqmf8Rn6jgKIrLvFmlDWm/WpcThPUnbMoGBaOIkNZ8Rf
+	 AczwKuEAMwvFuCBn/ZhySU7BQ5SWlNGEj0v4KkPCSPxglcULNS+FCXLIQPCkyS7fYrRPLKbKe9wb
+	 i5+PG6mzjsKXcsqMxmt/EmMjfc2hIwwNoHqn2O1M/aie7msDvYA5CbmsQiv8xEWlnrQArVDxhU4T
+	 rSI5L5LkGu43Aya4pRvPj5Ri2Gk3AHDe11c1UjE768RYp4VtWEIwPOf9Fv0/BdzH+XQKGOPD/7/V
+	 gpPGiTcUPk833hsrsvid/6HCaB0A5DIpGr18u+hufZuNctM9YB3QG4LNwOegLF6MAKLLkccGacbW
+	 8QssiijmNGVLzmSRbZCN9ir+l/izNPKP+rOy+dFbYsiR9jxDtJoDbwLIr464OqKJN1Ya+eQkFaz2
+	 nkSQyADQ==
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+From: kkU1444 <1691565877@qq.com>
+To: Willy Tarreau <w@1wt.eu>
+Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+ ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: ntfs3: SetIndexEntryVcnAllocation OOB write -- new issue or
+ CVE-2026-64532 follow-up?
+Date: Fri, 11 Dec 2026 15:04:37 +0800
+X-OQ-MSGID: <1796972677.4976.0x12@qq.com>
+In-Reply-To: <axuCZ6w03QVddtH4@1wt.eu>
+References: <tencent_20F04476A561298B6D2460EA01009A7C1109@qq.com>
+ <axuCZ6w03QVddtH4@1wt.eu>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,78 +82,131 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NSw6CMBQAr0K69hnaKH5W3MOwaB+vtgZo01eJh
- HB3AS/gcpLJzCyYkicW92IWiUbPPgwrqEMh0OnhSeDblYUqVSVVeQWk6KBvudcRWs9RZ3TAWXc
- dXOhkCc25uikj1kBMZP1njz+aH/PbvAjzVtwM5zmHNO33UW7eX6NRggStpDVojVQaa+wmDkcMv
- WiWZfkC2xgzjtYAAAA=
-X-Change-ID: 20261208-ceph-mdsmap-dispatch-stall-7e4fecb5692b
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972606; l=2332;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=OON6ic4pyvT9XkRMp5SUzHZS+opgq9vdpxjOo4n8090=;
- b=vcapnd32BqoWkSHc2Ch9JmAa9hNj4xF5d4CBziNUDk1J46cdH8umlAYsK2xbDza7Eb0WizmDF
- W0JkYwR7GR9DBlQ5vPX8vjsox/nnC2aNL/Ce7goeafwO4wp/EEi2WKq
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
 
-check_new_map() takes s_mutex from the monitor client's dispatch; a
-long s_mutex holder then stalls every monitor message, and the client
-can miss the up:reconnect map and get blocklisted (tracker 84003).
-Patch 4 moves that work to a per-session work.  Patch 1 lets it drop
-messages from a connection closed for a reconnect.  Patches 2 and 3
-fix older bugs found on the way; patch 2 is for stable.
+Konstantin, all,
 
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+You are right on every point. I have now read Documentation/process/security-bugs.rst
+and Documentation/process/cve.rst. The report should have gone to the security team
+first, as plain text, without a binary image and with a patch that actually applies.
+Requesting a CVE myself was wrong as well; that is the kernel CNA's call. The public
+posting was my mistake and I will not repeat it.
+
+Below is a proper patch against current mainline. It also applies to the 7.3.7
+snapshot I used (offset +2), and it compiles cleanly against a 6.12.120 tree
+(fs/ntfs3/fslog.o, no new warnings).
+
+What it does: check_if_alloc_index() accepts attr_off == end of the used region,
+because AddIndexEntryAllocation() needs that offset for an insert. The two update
+actions then dereference an entry that does not exist. The new helper requires a
+complete NTFS_DE that fits inside used, so the record goes to dirty_vol instead of
+de_set_vbn_le() storing to e + e->size - 8.
+
+The same predicate was already run against the reproducer image in a 7.3.7 guest:
+the cross-object run went from SKB_HITS=1 with the 8-byte store at victim+8 to
+SKB_HITS=0 with mount rc 0. This submission only factors that predicate into a
+helper and applies it to UpdateFileNameAllocation as well, which has the same
+pattern (e + 1).
+
+I am not asking for a CVE here. If this should be tracked separately from
+CVE-2026-64532, that is your and the CNA's decision and I will follow it. If you
+want it as a formal [PATCH] to ntfs3/linux-fsdevel rather than inside this thread,
+say so and I will send it that way.
+
+Patch follows.
+
+From: kkU1444 <1691565877@qq.com>
+Date: Fri, 11 Dec 2026 15:03:40 +0800
+Subject: [PATCH] ntfs3: validate index entry bounds before updating VCN
+
+When a log record replays SetIndexEntryVcnAllocation or
+UpdateFileNameAllocation, do_action() takes attr_off from the record,
+checks with check_if_alloc_index() that it is a boundary of the entry
+chain, and dereferences the entry at that offset.
+
+check_if_alloc_index() walks the entries and returns true when the walk
+ends exactly on attr_off.  That includes the end of the used region,
+which is the offset AddIndexEntryAllocation() uses to insert a new
+entry.  For the two update actions there is no entry at that offset:
+de_set_vbn_le() reads e->size from outside the used region and stores to
+e + e->size - 8, and UpdateFileNameAllocation() writes the duplicated
+information at e + 1.
+
+With attr_off at the end of a 4096-byte index buffer and e->size left at
+0x20, the store in de_set_vbn_le() lands 8 bytes past the allocation:
+
+  BUG: KASAN: slab-out-of-bounds in do_action.isra.0
+  Write of size 8 at addr ffff88800b2e3008 by task mount/758
+  The buggy address is located 8 bytes to the right of
+    allocated 4096-byte region
+
+Reject attr_off unless it addresses a complete NTFS_DE that fits in the
+used region, and route such a record to dirty_vol.
+
+Link: https://lore.kernel.org/lkml/tencent_20F04476A561298B6D2460EA01009A7C1109@qq.com/
+Signed-off-by: kkU1444 <1691565877@qq.com>
 ---
-Changes in v2:
-- Track an owed reconnect with a NEED_RECONNECT bit under mdsc->mutex
-  instead of s_state, so a stale OPEN can't cancel it; drop messages
-  received on the closed connection (patch 1) (Alex)
-- Keep deferring the reconnect while the rank is in up:replay (Alex)
-- Retry a failed reconnect build for maps that came in meanwhile, and
-  from delayed_work() while the rank is in up:reconnect (Alex)
-- Wake session caps with s_mutex held in the work (Alex)
-- Clean up a stopped rank in the work; requests and cap exports to it
-  wait until that is done
-- Reconnect, rather than open, an export target in up:reconnect
-- Don't let a REJECT in flight override a reconnect a newer map asked for
-- Don't queue work once ceph_mdsc_destroy() starts; flush it at umount
-- New patches 1-3
-- Link to v1: https://patch.msgid.link/20261208-ceph-mdsmap-dispatch-stall-v1-1-a21fbcfb12ac@clyso.com
+ fs/ntfs3/fslog.c | 36 ++++++++++++++++++++++++++++++++++--
+ 1 file changed, 34 insertions(+), 2 deletions(-)
 
----
-Xiubo Li (4):
-      libceph: let a dispatcher tell whether its connection was closed since
-      ceph: don't read the mdsmap without mdsc->mutex on an MDS peer reset
-      ceph: don't bounce an async request back once it was submitted
-      ceph: don't block the monitor dispatch on s_mutex in check_new_map()
-
- fs/ceph/caps.c                 |  46 ++-
- fs/ceph/file.c                 |   4 +-
- fs/ceph/mds_client.c           | 824 +++++++++++++++++++++++++++++++++++------
- fs/ceph/mds_client.h           |  32 ++
- fs/ceph/super.c                |  13 +-
- include/linux/ceph/messenger.h |  19 +
- net/ceph/messenger.c           |   2 +
- net/ceph/messenger_v1.c        |   1 +
- net/ceph/messenger_v2.c        |   1 +
- 9 files changed, 828 insertions(+), 114 deletions(-)
----
-base-commit: 27102e1331bc102fb241ecd79091024b605a566d
-change-id: 20261208-ceph-mdsmap-dispatch-stall-7e4fecb5692b
-
-Best regards,
---  
-Xiubo Li <xiubo.li@clyso.com>
-
+diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
+index bb8d40b..0657399 100644
+--- a/fs/ntfs3/fslog.c
++++ b/fs/ntfs3/fslog.c
+@@ -2997,6 +2997,36 @@ static inline bool check_if_alloc_index(const struct INDEX_HDR *hdr,
+ 	return o == attr_off;
+ }
+ 
++/*
++ * check_existing_alloc_index - Check that attr_off addresses a complete
++ * NTFS_DE inside the used region of an allocation index buffer.
++ *
++ * check_if_alloc_index() accepts the offset of the end of the entry chain
++ * as well, which is what AddIndexEntryAllocation() needs for an insert.
++ * The actions that update an existing entry must not accept it: there is
++ * no NTFS_DE at that offset, so e->size and the destination computed from
++ * it point past the used region.
++ */
++static inline bool check_existing_alloc_index(const struct INDEX_BUFFER *ib,
++					      const struct INDEX_HDR *hdr,
++					      u32 attr_off)
++{
++	u32 off = offsetof(struct INDEX_BUFFER, ihdr);
++	u32 used = le32_to_cpu(hdr->used);
++	const struct NTFS_DE *e;
++	u32 esize;
++
++	if (attr_off < off || attr_off - off > used ||
++	    used - (attr_off - off) < sizeof(struct NTFS_DE))
++		return false;
++
++	e = Add2Ptr(ib, attr_off);
++	esize = le16_to_cpu(e->size);
++
++	return esize >= sizeof(struct NTFS_DE) &&
++	       esize <= used - (attr_off - off);
++}
++
+ static inline void change_attr_size(struct MFT_REC *rec, struct ATTRIB *attr,
+ 				    u32 nsize)
+ {
+@@ -3727,7 +3757,8 @@ move_data:
+ 		if (!check_lsn(&ib->rhdr, rlsn))
+ 			goto out;
+ 		if (!check_index_buffer(ib, bytes) ||
+-		    !check_if_alloc_index(hdr, aoff)) {
++		    !check_if_alloc_index(hdr, aoff) ||
++		    !check_existing_alloc_index(ib, hdr, aoff)) {
+ 			goto dirty_vol;
+ 		}
+ 
+@@ -3748,7 +3779,8 @@ move_data:
+ 		if (!check_lsn(&ib->rhdr, rlsn))
+ 			goto out;
+ 		if (!check_index_buffer(ib, bytes) ||
+-		    !check_if_alloc_index(hdr, aoff)) {
++		    !check_if_alloc_index(hdr, aoff) ||
++		    !check_existing_alloc_index(ib, hdr, aoff)) {
+ 			goto dirty_vol;
+ 		}
+ 
 
