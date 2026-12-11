@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796985393;
-	b=Dex+uPxcjUbtqb+Muvpylonnbs/2O2m1iOdswsPGwM3baBBzNfHJPXantMBkcC1n5igM
-	 +IO/ktNe+mteq4az52ifLu0nc4js+EHcW2tx+PSt5jas5TmSHFyhK7T3aAgKgTx0rWWjx
-	 47Xx7J7OfKadbo9SoXNuOfz9hO/0JeNviZQqCEb/WhXH+n76/AMa6lPiyfTd1ITi4x7gY
-	 Hx6/t3sOASHcrzXeexYSB7qXpHDDjpe7sgxVtmd5v9Q0ZXg2MUOBDquzKwtDw6jo/068v
-	 sX5ZL871dgR1dpahd23suwKdVQ/yzLEol2mAUdLz3xdiio2AozQr4ArwxSP0le5a8vQ==
+	t=1796985394;
+	b=Lm6qdcVh6WoCoNj2eT678VldbFqieVfATbxXf0XTF8qiW57QFgMDG7YFmOEUm/gEfAZY
+	 XrnADmxXaCkWXEDcTYMzId7LvSGZR+tl7+305Ez1nPqfANQCmQkFwNqkxsKPRWrt3kDyP
+	 W/CNUroFsd7Lyt9BV3DxA8OjacYT4OHFoHiVxtXk2UQ1pp0RXNYoEQlqOr4x/wPNCM8QR
+	 nRb7YtE2xu2M5i+Y2ddDoEonK+/UQx20O2sN5imHH3y+H+lvteYRX2TsDuYTtdWfM4+FN
+	 Htw5yF1ns4lGhxXh9IGrgdkwHxpoOGmwpNH8lllAu3Bd3MZZJvvakdTvoH2EivYcrOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985393;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985394;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=KG5TXcAqv44Ci29FQ8oD4bEm9ME+awI8ZksvAKIS4Sg=;
-	b=zqpgHxz+NERzHf5nC+2Z41PAv+Fha8xsnJRoLJoyxjbs+a3wolcvsaqiCqzEOAzfpJtX
-	 4UocfbieH1H3u8+FQGmmlB0HHyFFivWT25IhQEyxbv8l0f9Bk8TajCyIoJ/Cqj11JacN4
-	 1u5ytlb5v1MfL0i52X83sT/6SJvucwZly1/RYOQoq7o3flcFRWY/XRhKFrnRt0+Esgc+d
-	 xH1RlJvqRxQDmh5Y5PZ5b33vN2g3ZiNtLSZugYqVS5Vo1zkixo0hDvaVioZPCNa90H1IG
-	 3ftW9dRL8ydwuUaOTigvXeDpmLEoua7ftdcnTOa3h8cJ410+uFfwLhbZc/hyK1yX6RQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=xIkrw37AO6X4i9L1cWHhFvVKC6pdjLKgzl1HqoFk9dw=;
+	b=wYj5ff81OsUSVnSx8OmUlHQXliIxwKHyUnFb9OfEB0ENd+2JJFN9ASYxY+B4/lz70Coo
+	 kSadPLCcEKhPr7xOuR/gXmkvMCLDVsC5IKRaljD17Za7f7Y6QkJgudR7oplbYkkeSOEat
+	 8icaaFPDKFud9jl0ymuZUpN8R7HYS29288+yZxN08EIVqi3KDtgj0wCAxhqvs5PO/XMSh
+	 xJfABOy3AbjczDbOuaYRZBxjfQQJVR3ApsT+lrfuCYWPJ6zfZkjsRLvG9kcpussIbduYb
+	 8q38hPnGydSsuGKmNuwa9QzZ9Q0zawsaNLNKOSyYIqwn4v/16VEXEZ9wCL1wNRFj40Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u7tN3+DX;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=be3ciUMw;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71745606A327
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:36:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71745606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94769606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:36:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94769606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u7tN3+DX
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so6998625e9.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:36:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=be3ciUMw
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so6250605e9.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:36:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796985392; x=1797590192; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KG5TXcAqv44Ci29FQ8oD4bEm9ME+awI8ZksvAKIS4Sg=;
-        b=u7tN3+DX7e3YYilD55Vp7j+3pMESlNMuPzpOlTfqTH0KdN981Mf/TcjNKE1VFa9x0L
-         aLvyC2+UPY1e7tTUN3AH4/l8kJrTNceqX3c1ZaPwFVqA3nurDssWnleEWy14wZPi4UHq
-         5LKxfyMcQV5F9yWbppLw1AgpSYzFmNYSlEh8skymZxwMRoqLJoCUpysSQisNTN+AQjL7
-         7Yp8Y+uZX7FnJKOG+j5gCqtkBeMxlZWo7t5Qg7qYhr7VpgdRRyGMOwK5HJqgoaXNXYVJ
-         Kw9om/mSx0IGFlWPN8LxguJoUtGFq/NABr44qRn/4vIVoFTyqrCG008isyaUauC0yOhC
-         ENQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796985392; x=1797590192;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796985393; x=1797590193; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KG5TXcAqv44Ci29FQ8oD4bEm9ME+awI8ZksvAKIS4Sg=;
-        b=UK9MMhDnORqKhAlC+UmBGu8zrsR9ppQdgOzRp1Wpjjf04MFudKrQWY32v4LIR6lKL/
-         /FcnFyJxURKXIW5l5vPj0ALelUlQzfxnKcbAZLc12daIyNJjDPrtz7fVm5xsz4tN0jaf
-         1WX4pJtgacgtrkTRh47ElUH23X8wiRiXt9168be1hRKAvfq1gMDdwXlq4DEukhJhW1y8
-         LZmOCOr/NaKveKXJlZVPwbFboz0KZTIWiYVJDCQ/HK5i6xZrOuQp80XcEO1mnvV8fm0U
-         fJ3grK1hbbYrlexK62r6EwnHa+xQ2vA1Oth/PcVZtRh4Wd/rLkjOngD3IK1fHzHobCuf
-         vqVw==
-X-Forwarded-Encrypted: i=1; AL+hErGdllC1a9Q7X7nRAD76ga21FQI20NKFTDo9CiqeaNB/1Cpy42Yu47epZXU8Vm2A3sM30+4Uo+g4/uMzGxg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8bqgkYTzYqJ9OMy14lEd0+z/fVzY6powd/Fzg8K56Y1g2+z6Bd
-	Wn0Ae+X0JWCATxzR90mzglrIx85D8vBE43mEkuARCcAokyY5QEZRDjSr
-X-Gm-Gg: AZFdTZcFEmQUBpNNQGYlfjPzUkylulZR5ZWrWJMCPoGWH5SLdE2WMegkjVTMR5ijqdc
-	4jPZIBqze7qua3rLpVq5n3QJ6jOlQX+WPVxtISyEOjQgF92j2H2ML26TMSySZQNFKc97GkBWPnL
-	g5sm03yi7a+JMK1hVzPsZUeswuymaWw1jjKNof2Lyv1gaPO+sGTxI/1AnvIxOP7/QPzJdASMsCt
-	D9e5R1VHDXtaGw8D5z6c9iXUhgESor0WVcebYxUo23RXlwdRa8LXZvDfXCXB2apAAFMJ3vZ04BD
-	A1u8A2eQPVWuffEwX7D+hEnmKSvhHOLInmnGcIkK9ioDVI1p/iiClthLfpZagx+/K35jNtqe8YR
-	mx00bCMV/yGUkiUgCrPkQ69P2sfHCLu5WwNfkuKoRp9khmV4Y6/Owg8G220qAfARSIx9jheUwTp
-	EkDWENk5AYmLzAj9JvN0klqH0YObO0w8zfZ+zXjBO071JLkQvxNW2MhKQLhVAu5pZ4RVB/OuFCk
-	qJrodySvPN7+S+JJvMYVsVC9qYXx3aNCxAX36uiBeIS6+elH9hqhWqTS21xRLgzrDTc0aws/f7s
-	78SmQWWowMwj4S+tlzO0FbruqapFo7SiiEkvSnwZu8g7xoovQdo=
-X-Received: by 2002:a05:600c:3490:b0:4bb:5de1:e90f with SMTP id 5b1f17b1804b1-4bc27a49b61mr42319665e9.31.1796985391653;
-        Fri, 11 Dec 2026 02:36:31 -0800 (PST)
+        bh=xIkrw37AO6X4i9L1cWHhFvVKC6pdjLKgzl1HqoFk9dw=;
+        b=be3ciUMwm6fdIa3rI7St90caARZfQvzEr7vF5N+gGMpkUD35gSqD4k/aDmLdpFe6J4
+         JD7VlLAIEdeGHTck/xZfWyj8Jygdd/GxwBw67xSbU0EUim2c5xJIlCLAlZ+AoKgPrvEL
+         u32cb1kyrsqnMymSMIJZX99EDMuz4AOOXXUXJ/KUAwWjdWew2CmAyH5qVaILjQ6TXgXT
+         XY0vPrg728CByekPMo3S1T8F86YF8ZQT5LKWH0OO8YaC8Oe7Obc0x/AusflM5Z3O770V
+         v3I/XDb6/IOBrnlXzF9NekZmsKoWliyfvl74SMYZh1kjxouk5YDDyouO0VY0Kx4D0St7
+         fqOw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796985393; x=1797590193;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xIkrw37AO6X4i9L1cWHhFvVKC6pdjLKgzl1HqoFk9dw=;
+        b=UXeVxYKgjvLiDrtnV79AGbMkYMlaru8dBam0xg/9QP+cBJiZ/1YBgaaIwauEWLXqA8
+         8k0A9GoN4lDgJitqVLnM5tzbGyCgIo1ft7SuvOyRm07VAUnuNP7BR9DYNPE6Nb6uHqLq
+         DAzxSQS1D6pZiTunMfs4k5NMQNsVP8vQihRY5g8Q0spKvxmPUuxcyXVu0qxU8D/J4DQc
+         fnKUo5eY0wAOxWA8GoJSOdgPsLDiVpz2Pf8U0zgN8GeZFWCg4JEgfRxbinlXmtnT3RO2
+         yZIz5LKiJFkh/XRThs0TG2/dcUATARkd73/TmI8Mv0YGVXByRi8eis233ynE1ZuXTaro
+         4LIw==
+X-Forwarded-Encrypted: i=1; AL+hErHEFKFD/BzCGnwU5r3rTgs/35wtJCWRDq11ydwFcqhBb9xko/J8cXUoG0W3O5ypdEYWnvJvuvOfz9tpw/k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9RnihhGQ6RZVId+4ZckGGtPI+7Uh1i6+XcYkN7zXOyruACM9yk
+	j1G7wh6YsNFIpcqGeLFYZ+LXKI3xUjJRy+wrWB7p3cRiOnXoxML+2CCjOqWYdwz8Vcs=
+X-Gm-Gg: AZFdTZf3FWPz/4UgXF9fiUXFKTSN+/2V5B7VBX2cZYDlwAz8itIJ9hE9dgrrYM8zkFh
+	lwTMV4D/ywnIUwCyjulXgqn7vsFdnN8sxLxpkScU5NQ0kgriYcPATfsB/n3FvU+oiH5VWicGSAd
+	omcDO0vLHi1bwLwfkcxkb+yX3UJte8izaW+ctt+MMyP3LPTjFktpGem9ThK5W+6Z2V9STgQrkYX
+	nscHEPEBI6GipiTBT6L+La7XcUma0650OjCI5kUElzCTB/DeIz3d9LYJpcjM+eFkYVzF69zs9Qs
+	azKJ3wfsJwgUqiTxvayefzIgZ6zAl0mcs5Q94x8yIGBjBOzBlh/lALphXljjJSbOjbAkh1BCDSJ
+	Wo1lWPprU/n9vfFQnQe/+BUsej0iturqeofe/YyeBZdOw25z3ah3htNCSApY8zQW2Gnl0qRlBbD
+	sPauy3Y4t4wruI0T2mKzthCA7xeJ02B++geRTp8Dxk8Nv+5UvIM4HglivxvEKwHRNTuoF99h2rv
+	b8ifBEda4MkXNUeRKMDC1+nqge9/0Xz69aARgAkQ0j9Cz5MIge4ziuS3o6CM2s13J+RVabs88tL
+	d57zYs55tbDpqnjifbpFOH8tRRPJSb+0aUZX/lApY+Jxi0IgsP0=
+X-Received: by 2002:a05:600c:1d9c:b0:4bb:a5e1:720a with SMTP id 5b1f17b1804b1-4bc27a200e0mr42276835e9.15.1796985392915;
+        Fri, 11 Dec 2026 02:36:32 -0800 (PST)
 Received: from angelo-Precision-7550 ([2.58.136.216])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28ae4e83sm60217675e9.3.2026.12.11.02.36.30
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28ae4e83sm60217675e9.3.2026.12.11.02.36.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 02:36:31 -0800 (PST)
+        Fri, 11 Dec 2026 02:36:32 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: Miquel Raynal <miquel.raynal@bootlin.com>,
 	linux-mtd@lists.infradead.org
@@ -86,10 +87,12 @@ Cc: Richard Weinberger <richard@nod.at>,
 	Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>,
 	linux-kernel@vger.kernel.org,
 	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH 0/2] mtd: spinand: foresee: FS35ND01G-S1Y2 fix, FS35ND02G-S3Y2
-Date: Fri, 11 Dec 2026 11:36:27 +0100
-Message-ID: <20261211103629.353092-1-angelo.compagnucci@gmail.com>
+Subject: [PATCH 1/2] mtd: spinand: foresee: Drop QE bit of FS35ND01G-S1Y2
+Date: Fri, 11 Dec 2026 11:36:28 +0100
+Message-ID: <20261211103629.353092-2-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261211103629.353092-1-angelo.compagnucci@gmail.com>
+References: <20261211103629.353092-1-angelo.compagnucci@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,34 +104,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Two patches for the Foresee FS35ND family, on top of nand/next.
+The FS35ND01G-S1Y2 has no QE bit. In the datasheet (Rev 1.4,
+figure 3-26b), bit 0 of the configuration register (B0h) is reserved.
+Section 2.1.3 says that the quad commands need a QE bit, but no
+register has one.
 
-Patch 1 drops SPINAND_HAS_QE_BIT from the FS35ND01G-S1Y2 entry that
-was just applied. The chip has no QE bit: bit 0 of its configuration
-register is reserved.
+The quad commands are disabled only by WP-E in the protection
+register (A0h), see note 10 of table 4. The core leaves WP-E at 0,
+so the quad commands work with no setup.
 
-Patch 2 adds the FS35ND02G-S3Y2, the 2 Gbit part of the same family.
-It is the flash of the SigmaStar SSD202D boards.
+The FS35ND02G-S3Y2, the 2 Gbit part of the same family, was tested in
+quad mode without setting any QE bit: the 6Bh and EBh reads work with
+bit 0 of B0h left clear.
 
-I tested patch 2 on an Industio Purple Pi R1 (SSD202D):
+With SPINAND_HAS_QE_BIT, the core sets the reserved bit when it picks
+a quad op. Drop the flag.
 
- - mtd_readtest, mtd_pagetest, mtd_speedtest, mtd_stresstest and
-   mtd_torturetest pass;
- - UBIFS with 40 MiB of data passes;
- - the quad reads (6Bh and EBh) work with bit 0 of B0h left clear.
+Link: https://datasheet.lcsc.com/datasheet/pdf/675207bf902e7778b52e6f0f18fb2d89.pdf?productCode=C719495
+Fixes: b239bcea9269 ("mtd: spinand: foresee: Add support for FS35ND01G-S1Y2")
+Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+---
+ drivers/mtd/nand/spi/foresee.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-I have no FS35ND01G-S1Y2, so patch 1 is based on its datasheet and on
-the quad tests of the FS35ND02G-S3Y2.
-
-Angelo Compagnucci (2):
-  mtd: spinand: foresee: Drop QE bit of FS35ND01G-S1Y2
-  mtd: spinand: foresee: Add support for FS35ND02G-S3Y2
-
- drivers/mtd/nand/spi/foresee.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-
-base-commit: 91d67e9cb907c85ad19e23bbb5657f467833c532
+diff --git a/drivers/mtd/nand/spi/foresee.c b/drivers/mtd/nand/spi/foresee.c
+index c12591395a300..b06e3b15fd198 100644
+--- a/drivers/mtd/nand/spi/foresee.c
++++ b/drivers/mtd/nand/spi/foresee.c
+@@ -140,7 +140,7 @@ static const struct spinand_info foresee_spinand_table[] = {
+ 		     SPINAND_INFO_OP_VARIANTS(&fs35nd01g_read_cache_variants,
+ 					      &write_cache_variants,
+ 					      &update_cache_variants),
+-		     SPINAND_HAS_QE_BIT, SPINAND_ECCINFO(NULL, NULL)),
++		     0, SPINAND_ECCINFO(NULL, NULL)),
+ };
+ 
+ static const struct spinand_manufacturer_ops foresee_spinand_manuf_ops = {
 -- 
 2.53.0
 
