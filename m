@@ -1,78 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796957385;
-	b=plJ9pQAupSkkdluXDQh0VIPRHCEl6DICGKFQlyu/IBG2BwfL/XDxuezdIVZ/q+XnGtDk
-	 lulPeioGT0ofO/qGzZwqfNq25pxMqFzGCVOq+FIGsSPJsXYFAbGlBRozZ064w9+DXw2xt
-	 yxTja2lNLvCVj5rgpg7XjoaqXNN+CYehT5bBCCvOkUNUP+KTS01AZ+wdhHu6bvBGN6upR
-	 pC9m9rveejYOWXhJ55e4sj1GqAiWNTjry2SA9na+ynXvVTuu7A5+a6VvnKAnpf59y/6us
-	 2JiU0Mz+DXF/EyzNbdOWtaV3Nu4kmdvgBuAFJMqq2ZBvjh0W7cJae6OYqqMumq2zr/w==
+	t=1796957394;
+	b=RhQ7lmneh3ANZGjstfGixMSd4h3mV2tsdY44S50zYuYBtT9UqIsmG/klFFODQ4jp4CAs
+	 J90SghIm7oMiACPeO4pKinW7SdVylFOQa7TlpcnsCGy1+0DvdJY1NIFvbPMP2s+Cj/oN3
+	 9U7sJmPgNI0vzEfKAqjpqCN3UbtevTd88Lj9+YW9mkXsgPcauBuXYgyowhvTWC5F+Rn02
+	 ziCvWZ51pYJY0OxNYD+Jjs6d7dMQjjW+fp9OpdZ6rpxJzXkld3WaYNDXoJz/UxlXFn5qf
+	 q+sOaqZOao3ui8t4mMTbCWxKWW7CIRg7/gGFfxqfxZ/bD1ox7KQptgB+wRZ90HzH/HQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796957385;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796957394;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type;
-	bh=w6kHfQ7pavserO2WsCeK686ahaOyC7xw7o7Vz0pXZBQ=;
-	b=5QCfItmQnOTNE/t7xKIBFst9ylHOCvtgLgYC3XoodobGGmw8SBC9yTzaJgG7Zbw6sQ7E
-	 P9D/ErEdF60iiKvUOxGAqmYNQHu78nzxWWnu5zOYDDNYmaVAeuyGtcLcfhd5D6CDEmv9L
-	 dYzy5XYKBjbaGkc4snG6biSFldhl8tQKq9FsDE1oz+O+5dJaFIS0DGdZCAgEC6hlrNUqS
-	 IHfIMQfWahF8w5DYAl5UBd8Xa9EoIBxiLviWD5XpLt/K2mj00xGST/D5R22LRh5PLB59R
-	 y1slh1LJCktHVz1DX+BFgG8a+R/t9meIFoUsxkcSJBvkzwSu8XCSmfcAxaJbOmwog1Q==
+	bh=/A5nOG7f0XLorYhusF7mvU0XkznW1XPUlzNpcqYRbLU=;
+	b=VZ6NdzxsHwxTpNf62PvTGdnXfEbKESuOO7P1MJtwspRJJEkvhtN1oCGwjb2APlFAoff3
+	 5w8zf8lKbdMP+Zv1CZD7BHHkl792V19Lgi23Y5Q8C3jyZ3HeGCc2dxEh9jtp/CYaqFWTz
+	 oOXnF0F+YGxU7YKuRrS6VGS6qdfNFRhB4QXQTVznMROm/Ys3iFTzfG712OSrmjlEPISt6
+	 2FnM0trM3Pv1wYinzFSpCifRmqxTyscZddcljLwm5VZS3JC2wsxz+bEzyNyGThZglLSF3
+	 JCL5/uwAVrJJKHl/y+D43v91rqo1P6n0RduAccQI/4lE/Jkl8tG9U5kXMQlQPqfyLvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=microchip.com;
 	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=EOfjLnud;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=XVL4mV1Q;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8725606A325;
-	Fri, 11 Dec 2026 02:49:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8725606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B741606A325;
+	Fri, 11 Dec 2026 02:49:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B741606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=EOfjLnud
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=XVL4mV1Q
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
   t=1796957394; x=1828493394;
   h=from:to:cc:subject:date:message-id:mime-version:
    content-transfer-encoding;
-  bh=fENUQddYOYgUjJNIWfOdJF5JlNcIno4fTyMNJCvfH6c=;
-  b=EOfjLnudpiv4At0jAosqJ/Xc9VrRsZvQyPlNatZv74z/aYiv+W+c17ic
-   xjA+CAOnJwEas+r7CW9rpq4nelAvmk8agIsHyy46xgrvnSu41xJEr78MH
-   uOlpiK+mIl352tgPnCsJHJwDt5MTAVWyAx/oY1YMJtAB6mzPJBM6gG9fs
-   N/y7OJmbWCb4QN1XGufvftV84aDeM95f6Wnh+PP/6v/jzdq1keyzdiPwT
-   n+rkaHjBI5KNzTCvhGVNm2f93PEqZ6mIdUqoDwh0WUd2oguxxg690JuQ+
-   T/qWweugOomKsJfLi8wZ73iRmyLsQQ1tUnCBHUK7PKklA4JU9rjAPAbVP
-   Q==;
-X-CSE-ConnectionGUID: 2eyIKXGuRCulW7cFv0eNoQ==
-X-CSE-MsgGUID: uitan4oTS36qWd/h+bfizw==
+  bh=H7ZykL0uVeom9W5zXuEp3XnLHsEyWxVtVzVY1I5U2eQ=;
+  b=XVL4mV1Q37WRfEPoXgrIVoKtOt+6Pjt0nuxOOb9/OMwEyey+PgDSz5ss
+   zLEbzOmcAKS+TfmY4AmSS5bYXESMerfCT2T8cmhkuTbxNDAi55BGzhthz
+   u2Ftlhz0fXyGz9biVv1oVvdJ45Z2kHI15S1Ut+8vRgYMwCoF0KxL33qbZ
+   uWKlA4KwO3oEOmyaS9WkroNO9KiqJNnnDxPrVg3CQ6Z72qxzibjKreIUR
+   Nfu7nAdKzLknh/zP/GFyt9ZRHpUpe2lDFeruTkqE0fgEQOsnHkd63Trbu
+   +6qSII+rQ3umC6FBWtf/XXKFZqpzenYm8nCAErEyEj+pBKq/lxCTDfk0+
+   A==;
+X-CSE-ConnectionGUID: 46IAYI6ARZiMrJx+pPhC8g==
+X-CSE-MsgGUID: VFky4yaeQx+gifd3GbeqxA==
 X-IronPort-AV: E=Sophos;i="6.29,91,1794898800"; 
-   d="scan'208";a="299174652"
+   d="scan'208";a="67967084"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 10 Dec 2026 19:49:53 -0700
-Received: from chn-vm-ex02.mchp-main.com (10.10.85.144) by
- chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
+  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 19:49:53 -0700
+Received: from chn-vm-ex02.mchp-main.com (10.10.87.72) by
+ chn-vm-ex2.mchp-main.com (10.10.87.31) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Thu, 10 Dec 2026 19:49:43 -0700
+ 15.2.2562.57; Thu, 10 Dec 2026 19:49:52 -0700
 Received: from pop-os.microchip.com (10.10.85.11) by chn-vm-ex02.mchp-main.com
  (10.10.85.144) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
- Transport; Thu, 10 Dec 2026 19:49:43 -0700
+ Transport; Thu, 10 Dec 2026 19:49:52 -0700
 From: <Tristram.Ha@microchip.com>
-To: Thangaraj Samynathan <Thangaraj.S@microchip.com>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>
-CC: Oleksij Rempel <o.rempel@pengutronix.de>, Duoming Zhou
-	<duoming@zju.edu.cn>, <UNGLinuxDriver@microchip.com>,
-	<netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Tristram Ha
-	<tristram.ha@microchip.com>
-Subject: [PATCH net] net: usb: lan78xx: Avoid error message when device is forcefully disconnected
-Date: Thu, 10 Dec 2026 18:51:08 -0800
-Message-ID: <20261211025108.12798-1-Tristram.Ha@microchip.com>
+To: Thangaraj Samynathan <Thangaraj.S@microchip.com>, Oleksij Rempel
+	<o.rempel@pengutronix.de>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Jakub
+ Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+CC: <UNGLinuxDriver@microchip.com>, <netdev@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Tristram Ha <tristram.ha@microchip.com>
+Subject: [PATCH net] net: usb: lan78xx: Start statistics monitoring when link up
+Date: Thu, 10 Dec 2026 18:51:17 -0800
+Message-ID: <20261211025117.12812-1-Tristram.Ha@microchip.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -88,42 +86,40 @@ Content-Type: text/plain
 
 From: Tristram Ha <tristram.ha@microchip.com>
 
-When device is forcefully disconnected lan78xx_disconnect() is called.  As
-the device is not properly shutdown lan78xx_stop() will be called when
-unregister_netdev() is executed.  The hardware programming done inside
-lan78xx_stop() will trigger error message from lan78xx_read_reg().  That
-function checks EVENT_DEV_DISCONNECT, which was set at the beginning of
-lan78xx_disconnect() in previous code but moved after
-timer_shutdown_sync because of race condition.  The fix is to move both
-lines before unregister_netdev().
+Before the move to phylink model the lan78xx_link_reset() will start
+the monitoring when link is up and stop it when link is down.  After
+the new code this task is never started.
 
-Fixes: 1e7417c188d0 ("net: usb: lan78xx: reorder cleanup operations to avoid UAF bugs")
+Fixes: e110bc825897 ("net: usb: lan78xx: Convert to PHYLINK for improved PHY and MAC management")
 Signed-off-by: Tristram Ha <tristram.ha@microchip.com>
 ---
- drivers/net/usb/lan78xx.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/net/usb/lan78xx.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/drivers/net/usb/lan78xx.c b/drivers/net/usb/lan78xx.c
-index f7126d802b4b..bcf417ff1401 100644
+index f7126d802b4b..f7b2384f0de8 100644
 --- a/drivers/net/usb/lan78xx.c
 +++ b/drivers/net/usb/lan78xx.c
-@@ -4593,14 +4593,14 @@ static void lan78xx_disconnect(struct usb_interface *intf)
+@@ -2323,6 +2323,7 @@ static void lan78xx_mac_link_down(struct phylink_config *config,
+ 	int ret;
  
- 	net = dev->net;
+ 	netif_stop_queue(net);
++	timer_delete(&dev->stat_monitor);
  
-+	timer_shutdown_sync(&dev->stat_monitor);
-+	set_bit(EVENT_DEV_DISCONNECT, &dev->flags);
- 	unregister_netdev(net);
+ 	/* MAC reset will not de-assert TXEN/RXEN, we need to stop them
+ 	 * manually before reset. TX and RX should be disabled before running
+@@ -2558,6 +2559,11 @@ static void lan78xx_mac_link_up(struct phylink_config *config,
+ 	if (ret < 0)
+ 		goto link_up_fail;
  
- 	rtnl_lock();
- 	phylink_disconnect_phy(dev->phylink);
- 	rtnl_unlock();
++	if (!timer_pending(&dev->stat_monitor)) {
++		dev->delta = 1;
++		mod_timer(&dev->stat_monitor,
++			  jiffies + STAT_UPDATE_TIMER);
++	}
+ 	netif_start_queue(net);
  
--	timer_shutdown_sync(&dev->stat_monitor);
--	set_bit(EVENT_DEV_DISCONNECT, &dev->flags);
- 	cancel_delayed_work_sync(&dev->wq);
- 
- 	phylink_destroy(dev->phylink);
+ 	return;
 -- 
 2.34.1
 
