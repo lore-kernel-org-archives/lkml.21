@@ -1,102 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797009666;
-	b=EezCYuYWYMEzmuF4NIvIxp/0TxBPS0Ts5iyp6e+uex6VwfRa/5GIPcO7n3HcbMu46DJD
-	 FQtFdDCAKE9UNgbZqwIz0Nlkf8xzrEo8C7Wh+dDNGek5Vpol5dldLJ3DBnKYYULYd9t2x
-	 LL0B1iOrISGgn0+XGjh3RLE8LlOVx3gjyQ2NBqNooL4x7nNC+fI3ZKrRVbPI2JN4DU/d2
-	 2wkAjZoP6/YrUOcoUpPRIcqjIMGpsUBh4Eur1r8mdo/X7yidvUVUPFoSxvvTUMa++vWUF
-	 8XKFdipOLyvrl8NMbLg/uJrY/Geug2cQTSrpU2sFvHwU6VELhx0+C/atN//NL9prUjg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009666;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=CPP30yqTW+1ffRHvXRR18JjpBIwisJfuJXd62cKqk0Q=;
-	b=wTGRYs4zzc/GJvus8cxcvQOOu/HXIgxfw93Pc3Q8fAEbWsPZ87djmSJPeX/FV/g9rsf2
-	 VoKyeuCDk8pB+v7GkCfeQZBR4MEaaVvjzJSzlsgcruYg6mqByfnzQXqFrHVevh6Dn+dzj
-	 pbcgiup8xc1WfvZfBQ+BNOOtZ2U0+gmgNpcE6XAabVsnIT6aiMB8QzZrxcWAydF2XiKTd
-	 eZ7ZPbNrK/5DNFO9F+avA+s0hQKbYOHZREdtEkKzwDkR+2LSBeGBrwl05b0ATXK5jG/5T
-	 eJgFmE3+5ATTkaSgNQNNuWnYSDkllLHOh6pBcB8PWZdEKNoLMKjHmlAucgvwteQBnZw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nVPyvtLZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797009679;
+	b=adPpp+5TcdAUddfu+tgZXN4PckGDfEF9Q0ZwZ3RN5kjmlVmBllXGJtYJJXfC90HitoZp
+	 DoQpr5abvv3QHVeqHfpO+M+EOAtwk9YBQ/DTtsyWixTM9XlZg8Hl1n849/VPr6AvwaHEV
+	 ZLv6Bm1w1h0nTCk5kC6veD57Qb6a919EntZjNs5PvCDbHq3QU1PYTxUqD8jyU33cXFT9u
+	 wHA17OHajqwtllCZmbLn+6PV6p63rec5Qe/JLgkwOj2mrMiFr5mvzdll4hkjvziXeCT81
+	 UiVWxOv9PzUpPWxh9RI4f9pMZlHowPqLJbUdrKzHP/fPUvq4guGnBZfa550Qlio5Y0A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009679;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=j9hEza5dim0F7nt3wc4IMYnDZHIqejcPCMog/hyzmn8=;
+	b=qwOrR3ELK0HuwJM8SX9orA0XNqS/sOpIapigq2653lxRpTUJsqWy4tN4du1WMpDfIJ4g
+	 szeWRk3P88oi1H+0iO/3HU0Xyvv5RDF4cS0BR+hPQAZKJXTGCmQgcFDlDxL3ijKfZgXSc
+	 QzL7lc1nPCjhRmgColTlgGczcJqkk5sGlQCLxzwSdAiAW6budbtnbpQoixzQYMWiZMT+W
+	 bTHLJQHOwS74bXUJALVvTrvIVrGINWUiq697i5FxuTA5MlL5g2nZw5aFIRKGN5BE9gXa9
+	 lWHMmUx9NYhWrj594ROPB6WsCyiPU1w8p2lg0EwBDhV/2xueB4NT2Y+J95cfg3p/X+Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ragnatech.se;
+	spf=pass smtp.mailfrom=ragnatech.se;
+	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=HPbb59CC;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DSjHYVs8;
+	arc=none smtp.remote-ip=103.168.172.144
+Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB288606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:21:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB288606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC14E606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:21:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC14E606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nVPyvtLZ
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c559cc3d4a9so190053166b.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:21:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797009664; cv=none;
-        d=google.com; s=arc-20260327;
-        b=J1w8uhK2lwFrRSS0BjHYiDt19N5UhckeRJ7tLUWI48sWYBDnjeK3nzG7RE+oVNrvZt
-         pKQk7jKxs+7+dIFHMRg5eGpZoERA2YB46GBYjYZwm+Zp0NdwgwL9J/YYCEkxtAUw35h7
-         hfr/Scy6k+7B07VHMrHKMUyGpbr0KRgRFKHymZjn35XOxfzoN6JhGGwfrgh+rVAeDePY
-         GBSztMT08qxG+iT1qhpNG1zVC6Z23eJXqhElArWIMdnJ7cQFogrY1bWaYBozIyfd2X30
-         ykUIBSudAto5uEZPddaJCSyii/GBLRYVqcbSVNZbm2+YdH597eNjJ/TwUWj3RgWsaDLr
-         msmQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=CPP30yqTW+1ffRHvXRR18JjpBIwisJfuJXd62cKqk0Q=;
-        fh=XmGYIlsb6s8ukv/xl25+WcmXHenDsfdHoy8t36NXpSU=;
-        b=IHri6Q/C0SCSuoQ93rjybqKpklIjVDASX3Ab8apK3820AVqXktvirqwNwLh/DqM70i
-         w1eTyy2Yf0HyfpL1WctkySoPggw92FCbzmlXmpF6FwktZQIfXtu+UIzWL5TO/Xz+N/m3
-         N3CufL8xDglqmm1/iNrloqyF2Y1EzQvg09dx3Efs+9+moosyhQ0p62c0zXub0xAmHzZj
-         54Bn6vET/uDQgIbqKi3+EGLCFw9CpdhuGp2owcsvv0rGyTXUhzAcQ0cyx0Xy6M5P4izi
-         FyTf7R/UQ+Yu/eJ4yIQdTokadgh48f1EJRtexQfr3AvqeMSw+XnxnGGh+Xe/0CZsHjkt
-         hGKw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797009664; x=1797614464; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CPP30yqTW+1ffRHvXRR18JjpBIwisJfuJXd62cKqk0Q=;
-        b=nVPyvtLZwdidl3yU9FTvZPZSrVTx8GyReQ0r85GRohFbyfgcCQWX/6sorhOdRVBUuM
-         fHaU+lKbaM24W6AuXcMeU114WDlHGuMlWu8tep/PGyXRuC753b7ADCbLtd4zP4jpMGAr
-         UW9hyzJKxtp0FA62997qGVpxAO6vJmWWgj/zJvpShHm2E4EElRNGxNxeH/x7lwi34Zvv
-         QKZ+2ceKt/UpvaGS/RoqFiGaUaJ8J1vyyOWwYVBNJxytG8pwgV5XcEmXo+4urRFJZSQe
-         HXAbXe90/G3cOk2s9DADQLqATEMuiE7TnxGK0ASYC3/RQuOIqo85WzrIW3eza+U6zMl1
-         nn+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797009664; x=1797614464;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CPP30yqTW+1ffRHvXRR18JjpBIwisJfuJXd62cKqk0Q=;
-        b=QZTCr9VpfXiny3ocYDwvgte0tyVFgwasQ4W/yNd+2SXFfCysa4pLOWgZC/g/9DUPNr
-         jDxhRRvdqlyLr63MOHtFT7Ov22sCM45/oSd9BGwWmMe3WvIcyyT0XbFMtMXVxQ0JMPks
-         d/g6ANdKElkNbTQXZu+eWYdr1XNbFk5WR7VhgoYHYqr4dkSQNR9Jo6AB4TzwoOVGoHTP
-         aK/QWoz2lsTbEH5VYWz5Bd1RzawuXMq3C8eYqcmc7W7nOt7K/MTJ+fZkdbXgvZ2wjUdX
-         JKCjEJR/FCnmWFoBC7mFxV+tA/2WdqWKqkTeRBsVrM8yJoMIzT6JO/er8IPvHUauj+pf
-         4aPg==
-X-Forwarded-Encrypted: i=1; AL+hErHyNFfA95ecDmiY8mBWuo4sbrTSZf6eQC1yw0OWOwVUVFmo0GDTLLd3ghDPZJ0vlB39pl10bENlPnm5pb4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFq9uNT6JU0gUCevsoPdeWWjYVj9VRsrSAuLbhlYQiq1c1rEHCa
-	bqv7/BcHyze0lMZc5Z42q24FuK/6A2VkPEXZDGvwwMPUttioqquXL3X2NWgpOgqk4GtHWAB9b0B
-	6PHYpZCIqR4VnsXIz1TDh5864OWPuZEIAbUHU+bQW
-X-Gm-Gg: AZFdTZdYj+vJYqsU/2RNlWrY4adzOZAjTnixg+PlnXxpfUpQJiRXyT6yNAldAwt7qKN
-	jasdn4lfvl3+iqJwGwYij9nO7H/Y2MFnWfhu1NcYTBjq2W1qHe+IFKDSVbVRFbnwvc6j4rfDLzn
-	cmm/C4zcxbLrKX/qA4Ze2fVmvk973dhoX36HsW2Ae00FOqLEGP27caJkjpm9X2WUfwfVSXwkXtu
-	UMsSO2vDqNaFF/LYbZfm3jlIbt7zxnzVreSlSYfJj1utPWD3jmnQf6Tcy5f7jLY8PxN20E1tRJc
-	KMbyXfXTvK5kte4GQd9vxxI83BiPFmzGC+1Ljzf+WtCHYfrwrEn20zT80UWKMUlA5dCvjDBesIk
-	XatnHjGVo1T437LJ0S7NfRaHOOO8xj0ViLfkrpfwjkzOyHLeo0kEnYoB/ZMlBuUQ9JBG9N9YZ1t
-	qzvko42RLea34AFCcP1RmxoixXg34X3T3yldHMxqTqO8KIIkk/ckxQHZ+0H4HxTfnflSQT+8Azj
-	tCwICxQt+rgiuak6AZTF2o8PgY6WMnEXA==
-X-Received: by 2002:a17:907:3f96:b0:c55:85f4:842f with SMTP id
- a640c23a62f3a-c55d11fe36dmr222304966b.30.1797009663642; Fri, 11 Dec 2026
- 09:21:03 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=HPbb59CC;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DSjHYVs8
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfout.phl.internal (Postfix) with ESMTP id 3394EEC0438
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:21:18 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-10.internal (MEProxy); Fri, 11 Dec 2026 12:21:18 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797009678;
+	 x=1797096078; bh=j9hEza5dim0F7nt3wc4IMYnDZHIqejcPCMog/hyzmn8=; b=
+	HPbb59CCZ/3lsRSCCMq22POSvf5MEM1qQu4tnNrqva5T8e5IyuSMPa39eTzXcF40
+	4bMDvyJR4fBwSM+Fc3YPs6LtrWNdotDZVRknGe8BoG8xY48WgGNen0Us9Qryt3Ja
+	074UvMiu24ImB3mxFLbmMjX8Lm8Rwz3umvm8/C2W+fCRDDLD6cqJ4dluLUIowgBV
+	rIQ69Yf3Cc7CPO8dfN6HKEbb9QA13raAPs1fgjo66iXt1czF6mifjfc0btIvxyna
+	0vqAfdsIwl5wZMP7k/QxpVVgeAa1EoAPtIoCZhdtMc1J6vmbSRYzsS78OSGUp00F
+	fsc8ue3EuKqFz9A68svO3g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797009678; x=
+	1797096078; bh=j9hEza5dim0F7nt3wc4IMYnDZHIqejcPCMog/hyzmn8=; b=D
+	SjHYVs8H25+DgZ+wENx5s44vrbS0t1A/Hahx5E5Z0R7rZrxzqRjtIP7WtZW+pCWo
+	gVJkZhplx2TisR+x5mqfVWstL2SOS/v5WgTY3LXl9BNaf9GnTI6CxzgtTzRd6oox
+	AnvVU82RcWj7I1ZGIDpsepvDJAttuS3iKYh0OlMHFY+ZEFQrjrkSJTF9HaTFkxwC
+	XZAr0oS7gzHzWbxlOwS+x2+0SzCySW2Hu4VJ+at/pRPXdSTIgNhEy/6StoIqpiI8
+	4Qv4sb7e37t28QygA3DuXwDXQRduJaNpG+Mx6p7R0W/rgNmhbnVARgLDB43drHBw
+	gGSVTLsxQlslBibFegYeA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ragnatech.se a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797009678; d=ragnatech.se;
+	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:0IBcjG3YtFH/FmBPsQ1i6rciFMSkHjWXp7z+HJHkl2Y8+s5
+	XXtgd7WlCky2QUv/YEvKqA3xHdBfMDFjrXCjXhH/6R1n1LWG/iGg6Rz40QxpEsRo
+	k6T8nWlwWipLzGz8GhmY8vqwpFFJbuQOS3xahV43MF/0JEX8wFSYWuXZhUrly2i+
+	bwud9qZfUy0N6vHds7oyi8X/36BOJfxBxpy6xwKM0cqrKD3nKc9s8bo/fETV7ZQd
+	Gi/In7jHxG0KJZt0kGx9ojaDB64zqG6G8lBCxeKSbuoDEALiA4IR0fjqqskdepZm
+	Wy+S44uTdBxkLfOgvJdUPeW2efrYtLM3ZVBtblw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:Xck6XDnTFsFCdUMF/uos5XMPEZFGi47jO6a+OOdZuis=:FJmmovSam8d1mUT+MRHkpv3G70jIZJcQ1UKbW1y6zvc=;
+X-ME-Sender: <xms:DTEca3lfBufJcABA1bBR2vz9T-cGW3upUx4ugGlkfyTt48wsZR8CNg>
+    <xme:DTEcaw3UC-KOgPk4Csc0SeG6ssJrVfDUcLe7Q7k4MgtgueYKRwTqjqyYcSJoGGUmd
+    c7jGdKiLlvCX-15nIszzcg6-7pCEoEdrFHVJfP9P1KndqIjOd9GAZk>
+X-ME-Received: <xmr:DTEca4dgSTX_fpDq1QYBPjzVoemYJ-72kmeB63RPanL84JxqQdA6QFDEnFdDuYZaB0Opu9xShV1acAIFw9AghUGzlIRULHg>
+X-ME-Proxy-Cause: dmFkZTGfVJ04ERF9biHXDYXH7bfc9DmPu7MoAEKuBHIm8SqBeF8NJCHFCNUbgieeaAquVU
+    oLMDdXdg4gY3tF2QzDYm5pkhKwkph2buKPVasVIqdaF+5tu4oCvc4P+ICNMgIEIrvnf9bc
+    ounDxrutFxX1KmLEViiVawESXPhSup/TB2aNFYAgF8ucVSGgjV4IYVPY35vXB0NeWeEIqn
+    vjXcMe9x9a58O2SYUO73diH3gVdA/In10VtwArzDoxPUyvRdRV6TiasjAkejzfie9olA09
+    xBZlo12C9DmtFtk7svbKpODOFOBHca1baxCMxWdqCDCn8j+PxkbyL/NHFKZM+aw6P+p4fr
+    PVUGj8TyozCl4m1ex3L/Q3PU+GmiRrLsgDb5fSg9KkAuDghjot+VdU7Ke/k4g0rx5UOvOf
+    3bq+9nf2hwEpkOIzbOl2A9gBC5xRBteUisgJS03X9QsD1bzI752KhuWxorzT5CyqiLFJy3
+    yWgTxv3I14K1QE1/T3IUd668UqfulzV19FnXPnvT/0Jr7PnOgiiJfgq2XhiCIKxuUuUGoS
+    gSVrlvgRXR93oSrRx6tjGKIyZZ0tALFFCTvHJkIezk6Rhiyiv9iOCFzBr32NWRjMdf1wox
+    TXIe3/wUosQ6ZgcE6GoAgEecEZHovAvFC7qF90ie6FCXvdS/5I42xOQbnWeQ
+X-ME-Proxy: <xmx:DTEcayZ03W1VNUhMIxv0BRTu_sPp2XnkqaeIJcu8ECetCmy0frng8w>
+    <xmx:DTEca1FaJ04I-daxj5OEhOYs6Tb6o8hQjhVJblxzYGhylB31n6-keg>
+    <xmx:DTEca4nACoWh8vL0qBkYzhXvQgiK7DaewMF0SkQ_eeQzBUSj1n0Ktw>
+    <xmx:DTEcawdUKZI3KiT5RSS2HeCK66_d9GZaT_E2YHnsn7DOdTQ1HUrcmw>
+    <xmx:DjEca-wpjA2ZUxOkMY-uUW3iiT1D8Nh_8EC0x742ts-W6c9-7rSgzhEy>
+Feedback-ID: i80c9496c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 11 Dec 2026 12:21:17 -0500 (EST)
+Date: Fri, 11 Dec 2026 18:21:14 +0100
+From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+To: Wang Haoran <haoranwangsec@gmail.com>
+Cc: Lukasz Luba <lukasz.luba@arm.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] thermal/drivers/rcar_thermal: fail probe when no
+ sensors are probed
+Message-ID: <20261211172114.GB2981378@ragnatech.se>
+References: <179663162752.24100.13035726939700918674@gmail.com>
+ <73b992f0-dac4-4d43-a939-d9ffa4b1372b@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,91 +133,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209163830.476066-1-jthoughton@google.com>
- <20261209163830.476066-8-jthoughton@google.com> <20261210100636.08ecfdc4@pumpkin>
- <CADrL8HWkjKOL7W5s-Psk4YGYGOmJBS-m9fa0PCKHyOAO0V9JYw@mail.gmail.com>
- <a8b39a5e-485a-4c7d-ba32-fb2c04408b44@app.fastmail.com> <CADrL8HV0hqxHxeVo8iq9OyMu40omNUBMwdW3-smjaZDzttZBxg@mail.gmail.com>
- <20261211163818.108a6263@pumpkin>
-In-Reply-To: <20261211163818.108a6263@pumpkin>
-From: James Houghton <jthoughton@google.com>
-Date: Fri, 11 Dec 2026 12:20:25 -0500
-X-Gm-Features: Aa3M54qsjHjxTqzYDoAfcbGz-mGBEzhz0uwi-ren1SKLZ8ymQQYO8R77pdsZHUk
-Message-ID: <CADrL8HVhn9aTT4v9-QuAfbRbyo6M_iAqBAym0xDwUEtsrUHfSA@mail.gmail.com>
-Subject: Re: [PATCH v3 7/9] uaccess: Refuse and warn on user copies when
- current->mm is NULL
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Sean Christopherson <seanjc@google.com>, 
-	Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
-	Christophe Leroy <chleroy@kernel.org>, "David Hildenbrand (Red Hat)" <david@kernel.org>, Chris Zankel <chris@zankel.net>, 
-	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
-	"schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
-	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org, 
-	linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <73b992f0-dac4-4d43-a939-d9ffa4b1372b@arm.com>
 
-On Fri, Dec 11, 2026 at 11:38=E2=80=AFAM David Laight
-<david.laight.linux@gmail.com> wrote:
->
-> On Fri, 11 Dec 2026 10:32:26 -0500
-> James Houghton <jthoughton@google.com> wrote:
->
-> > On Fri, Dec 11, 2026 at 6:00=E2=80=AFAM Arnd Bergmann <arnd@arndb.de> w=
-rote:
-> > >
-> > > On Thu, Dec 10, 2026, at 18:00, James Houghton wrote:
-> > > >
-> > > > If we could make "runnable without an mm" compile-time enforceable,
-> > > > then I could get behind the static analysis argument. might_sleep()=
- is
-> > > > a useful preexisting analogue. If might_sleep() could be made
-> > > > compile-time-enforceable, then we could make the current->mm check
-> > > > compile-time-enforceable too.
-> > >
-> > > I think I'd also prefer a compile time option here, but perhaps
-> > > one that is default-enabled. CONFIG_DEBUG_ATOMIC_SLEEP is usually
-> > > turned off in distros and mostly used for debugging, while
-> > > CONFIG_HARDENED_USERCOPY is already turned on by a lot of distros
-> > > and by kernel/configs/hardening.config, though the default is off.
-> > >
-> > > I'd also be fine with making it part of CONFIG_HARDENED_USERCOPY
-> > > itself, as both the current->mm check and the object size check
-> > > deal with runtime detection of usercopy bugs that can lead
-> > > to data corruption.
-> >
-> > Putting the new check behind a Kconfig (that generally =3Dy) makes sens=
-e.
-> >
-> > CONFIG_HARDENED_USERCOPY would be a good fit conceptually, but it BUGs
-> > on failure (and its checks are more expensive). I think many
-> > production kernels will leave CONFIG_HARDENED_USERCOPY off but would
-> > want the new check.
-> >
-> > So I think something like USERCOPY_CHECK_CONTEXT (bool "...." if
-> > EXPERT, default y, in security/Kconfig.hardening) is probably best.
->
-> Hiding it behind EXPERT doesn't seem right.
-> Isn't that usually used for options that are likely to break things.
+Hi Wang,
 
-I hid it behind EXPERT because the new option would just be an
-unnecessary extra decision for most kernel builders. It's a pretty
-obscure safety feature that kernel builders won't know if it's okay to
-disable.
+Thanks for your work.
 
-But if you really feel strongly, I could remove the `if EXPERT`.
+I agree with Lukasz comment.
 
-> Can't you just make options like HARDENED_USERCOPY enable it.
+On 2026-12-10 09:23:03 +0000, Lukasz Luba wrote:
+> Hi Wang,
+> 
+> On 12/7/26 08:20, Wang Haoran wrote:
+> > rcar_thermal_probe() returns success even when no sensor was probed,
+> > leaving common->head empty. suspend and resume then call
+> > list_first_entry() on the empty list, which returns a wild pointer into
+> > struct rcar_thermal_common rather than NULL and crashes on every
+> > suspend/resume cycle for a malformed DT node with no MEM resource.
+> > 
+> > Fail probe with -ENODEV when common->head is empty, and count the
+> > sensors with list_count_nodes() instead of the loop variable.
+> > 
+> > This was found by static analysis and is compile-tested only.
+> > 
+> > Fixes: 1969d9dc2079e ("thermal: rcar_thermal: add r8a77995 support")
+> > Signed-off-by: Wang Haoran <haoranwangsec@gmail.com>
+> > ---
+> > v1: https://lore.kernel.org/r/20261026115018.3227372-1-lixicaicai@gmail.com
+> > v2: completely rework the fix per Niklas Söderlund's review: fail probe
+> > with -ENODEV when no sensors are probed instead of guarding
+> > suspend/resume.
+> > v3: check common->head with list_empty() and count the sensors with
+> > list_count_nodes() instead of the loop variable.
+> > 
+> >   drivers/thermal/renesas/rcar_thermal.c | 8 +++++++-
+> >   1 file changed, 7 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/drivers/thermal/renesas/rcar_thermal.c b/drivers/thermal/renesas/rcar_thermal.c
+> > index af6d09a75bb6..d0695325703f 100644
+> > --- a/drivers/thermal/renesas/rcar_thermal.c
+> > +++ b/drivers/thermal/renesas/rcar_thermal.c
+> > @@ -517,7 +517,13 @@ static int rcar_thermal_probe(struct platform_device *pdev)
+> 
+> I would put this list_empty() check before this
+> write function. There is no point to poke
+> those registers in such case and should also be avoided
+> when there are no sensors.
+> 
+> For chip->irq_per_ch, enr_bits is set in the IRQ loop, so
+> would enter that if condition.
+> In the goto error_unregister calling rcar_thermal_remove()
+> we won't clean that register bits, since the list is empty.
+> 
+> 
+> >   	if (common->base && enr_bits)
+> >   		rcar_thermal_common_write(common, ENR, enr_bits);
+> > 
+> > -	dev_info(dev, "%d sensor probed\n", i);
+> > +	if (list_empty(&common->head)) {
+> > +		dev_err(dev, "no thermal sensor probed\n");
+> > +		ret = -ENODEV;
+> > +		goto error_unregister;
+> > +	}
+> > +
+> > +	dev_info(dev, "%zu sensor probed\n", list_count_nodes(&common->head));
+> 
+> The rest is fine in this code. Just call it earlier.
+> 
+> Regards,
+> Lukasz
 
-I suppose I could make it `default HARDENED_USERCOPY || DEBUG_VM`
-instead of `default y`, but I quite strongly prefer `default y`.
-
-James
+-- 
+Kind Regards,
+Niklas Söderlund
