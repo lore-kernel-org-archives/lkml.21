@@ -1,116 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992201;
-	b=LE0jDl5QTlX5Aa76E+p7XSGKw594n+4HqItoWGxSBdLJkDFz6BA1sbdnkD8TjopyQ/R0
-	 GrTAZYEALQNulictlDvCFNZhlF1paFYFipgZiCEv1JOBXHdV7A1yeosf/G6m2QXfZYQ7U
-	 jCZ92e2hl6bqvKe953J7D8Kzhe7oHE+d3LTCj7QopVWvheem62qbY+TB9oKu94274eo4p
-	 LAVknsyhfGlbwb2nzWkUwt1Lawg0hVoaN/k4GQg6p6vrnf9BFUacuSW4YoLkLXgrFAwqy
-	 5QBQ/yB9iznJdGJ6xs7VTeOfUDRgB2wElnXuJunz2p+9kQ1eR/HkeNeXkOgbTGfA9UA==
+	t=1796992213;
+	b=twHojMeMALwmwmcSoaBRzGdKT8ucY/2c7jR+8npJeKyIUH7VbH6LAW6ij2Dvb50SgW1h
+	 luf6CGcoym07EvazEm0qWxGbKRRqMlliApSVKmg0bGRE5AHtZXBqyh0RvMqrWjB5yi/9N
+	 rtvR4M4tC5SeZjjQuLPveRnRt3v9JNzKS2orC+qcvER3WlNLqN2dCO+fO7WHrOXTV+YzD
+	 0qOM3CV4P0hZKmtO3/ziOlnuQEMHm79LJU3hPJmwjI0c+FF3V/UCqOfb1S+LcPcKiiEH8
+	 15NfEjiip0vfcRsOFPhLpVX2+1KVSfOOLyfmBXm2tJQAI1WraqSvdhl84djds8p6tlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992201;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9TQrhWwXaP3b6BbWjaYbDe8ylV/fJqg8XgZYW8VS874=;
-	b=wjUUthiovQ//mGCeDEut+39Sv0jQkla/ArMoAz8FFjepw8MmgCRo+4Pe4ksizSxlxUqv
-	 Nq8GrpOqda0x04V29QjrFKYslw3r9RAtY0+oeql+ihvTNIP4PEmbrZ9VP8knaZhE0Ah7O
-	 uoNAl+atXZinQQ7yagJuEd1wgqJZAN36VLYsyKQVqv+uC99mFARvuSpBmkemSLXjhQLgX
-	 s6R7Kh3UzSvUhkckdLXE9it2YGE3sS5E3cE+w6g/rQpnpOPca2j1JFLX6x7y/Wjx5LbLA
-	 3iTwc8Q/ZrN8wS3UJzTuK9TTVhT+o6j/vugJMUtw1d+2owYHucQk03MiRcf47n/Voww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992213;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=Do4w+wW0Zfoi8jvOsneLAYlARq5HuziVCvDTiwskxBk=;
+	b=os4nUsg/jqJBSHTLV2QV8aiqHcU+5uiFeFekhxwZOXts2jg6g4FS9bkcUg33zLv7+l30
+	 cvkvOnIG1hSoxp1sKelpsLrwM/9NENMa2wJBGEs9m7hmBEzdEVZIIMGCiaPehGRq2aXs2
+	 fbMqLJdQzhecE5PWGNBUos6CoUEPcPJEC2Vh5c1bV9ZwbrWlSUt0lvdpinZ0uXfM+BTwl
+	 K+A6XxZUxkqQoZZMFKIdwazWW3LL8K5CnJSwaUw2QRYJhUwvxRBkA/ZyRHRV6LqPlfuXg
+	 Hs2/RiDVkzKehkR6EIQQ9Rj1Zqi0h2OZBTbmFqtLs5724UDQiy+T2dS6y+CvumWmUzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YGwY1yRy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NpFs5BRf;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C15C4606A32E;
-	Fri, 11 Dec 2026 12:30:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29624606A329;
+	Fri, 11 Dec 2026 12:30:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29624606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YGwY1yRy
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B96EC1F0093B;
-	Fri, 11 Dec 2026 12:30:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796992201;
-	bh=9TQrhWwXaP3b6BbWjaYbDe8ylV/fJqg8XgZYW8VS874=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YGwY1yRyq3k2+5vcgmfODNQ7SY/Ubl/wKgdVGWeuN0vTe4afDShmPHPRwFQ2zgwSB
-	 r+jhhmmv2/PTazqDcd82ZyGmbsIJYJ8vB5G06H3G0HRFR/mmPcNiiWVc2mjtkNVM8c
-	 L0OUfjE/fEa1n8FEJn7kpU48nBKIH5trSFtRGpFKjpqD8ZPiPs/Kh8J3yGJHAptMBP
-	 SzCwM5zzi8sWLeam+amJKbyTL7uRiwcTSruLETQcrTbrvguAr8Yd9nnuL7jb9CXazX
-	 9OAt5hAPb+XN/haWXValbNyCvGDZ3tMX13w8VVZTLKdg5J2jfxBnkQlhxZoKuCpy6/
-	 v1qmtYR5K0isA==
-Date: Fri, 11 Dec 2026 14:29:57 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Christian Brauner <brauner@kernel.org>
-Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
-	containers@lists.linux.dev, linux-api@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
-Message-ID: <axvsxUYFC5hmWSwa@kernel.org>
-References: <20261208144501.1176622-1-jarkko@kernel.org>
- <20261210-navigieren-gondel-sitzgelegenheit-0c14e6f83929@brauner>
- <axr0NyxXtY4UpjH1@kernel.org>
- <axr1IIQ1PW3blocC@kernel.org>
- <axr7BcCcQtp38e02@kernel.org>
- <axvoeawj1Ct2MGaF@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NpFs5BRf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796992213; x=1828528213;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=Do4w+wW0Zfoi8jvOsneLAYlARq5HuziVCvDTiwskxBk=;
+  b=NpFs5BRfgBlKhCyTqtiE5J/DfWdZIBl7CAwBfHS0WiAVUjPoV0uhScnp
+   n2pAnM7foUSx5XiLdTEhj+SDgeT1aghMvDRrNFu3xo+bmGy1DXqAZl4rL
+   OJqDdIZpLNO/BmRrsiCuX/JPAGgH98sA4S2bJqrb2MB6d3AJeB/5bRWzZ
+   aTgPaKH0588cIH0+VsrJs9H2WHLsgQ71d44bqmJ58ZgtuxjP7fGJ6l7nB
+   OEjKcIxTijq4AE1HI/ziDFyikaiIpuDJsbepye+MsOmpWkncYpgf9tc9Q
+   rT07ChEAzulsOz/cmpw3aRDi1fgAA0gW2TJFUNVEhVg283Iv+CmvcSm1T
+   Q==;
+X-CSE-ConnectionGUID: h0ENbluoTxqGJhhuhWltug==
+X-CSE-MsgGUID: pRFUKlyQQ+Ws246VlvevhQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5991156"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="5991156"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 04:30:13 -0800
+X-CSE-ConnectionGUID: 4Y8ZKQ3jQSiu7SfyB33OBA==
+X-CSE-MsgGUID: Z/kjImhBS02UZnDDbN3Viw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="15735327"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.215])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 04:30:10 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Fri, 11 Dec 2026 14:30:06 +0200 (EET)
+To: "David E. Box" <david.e.box@linux.intel.com>
+cc: Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, 
+    LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 5/6] platform/x86/intel/pmt/discovery: Validate feature
+ table against the BAR
+In-Reply-To: <20261031012939.377995-6-david.e.box@linux.intel.com>
+Message-ID: <ceb93286-170a-393e-3df8-c83a0b6a5ced@linux.intel.com>
+References: <20261031012939.377995-1-david.e.box@linux.intel.com> <20261031012939.377995-6-david.e.box@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,63 +79,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axvoeawj1Ct2MGaF@kernel.org>
+Content-Type: text/plain; charset=US-ASCII
 
-On Fri, Dec 11, 2026 at 02:11:41PM +0200, Jarkko Sakkinen wrote:
-> On Thu, Dec 10, 2026 at 09:18:29PM +0200, Jarkko Sakkinen wrote:
-> > > Or browsing source code while going to through call graph of successful
-> > > runs to be exact. Not a merit of the test since I just by chance found
-> > > it but good reference point for improving the concurrent version, like
-> > > are all the remarks you made.
-> > 
-> > It would require more time to fully agree or disagree on everything, and
-> > when I do that I use testing route rather than this route. The only part
-> > that I disagree without proper investigation at first is that no effort
-> > was done but it is not relevant and I'm fine for you think to have an
-> > opposite opinion on that. However, I don't think this is 100% true
-> > fact, that's all.
-> 
-> I'll do something harmless to work as progress meter that can be checked
-> or ignored that I'll retain in 'runfd' branch and update when there is
-> need to add an entry, or fix an existing entry:
-> 
-> 1. validate.c: this will have deterministic tests for review comments
->    starting from 2017 up to your response. It exposes couple of aspects:
-> 
->    1. If the test captures the review issue, then it is evidence
->       (note: not using the word 'proof') that review comment having
->       been addressed.
->    2. If the test does not capture the review issue, then it is
->       evidence that I've failed to capture the gist of an issue.
-> 
->    This way the effort is exposed and open for critique. It can be
->    always checked from tools/testing/selftests/runfd/validate.c at
->    'runfd' branch.
-> 2. stress.c: the stress test which I'll. I'm working on improving the
->    state graph model, and making it progressively more concurrent,
->    and doing more dynamic stuff like live mounts etc.
-> 
->    The approach is to try to do recovery on expected failure like it
->    was real software instead of unit test alike assert style. This
->    provides more interesting data from expected failures.
-> 
->    I'm right now uppgrading the test to have runfdless containers,
->    so that I can run it with a mainline or distribution kernel.
-> 
-> This way I can occasionally revisit this branch, and if someone wants
-> re-use or upgrade  e.g., NS_SET_IDMAP, then validation.c can be
-> referenced to check its status.
-> 
-> I'd believe these are for common good and fairplay goals that cannot
-> cause any harm whatsoever. This is what I'll do and submit bug fixes
-> if found during the process.
+On Fri, 30 Oct 2026, David E. Box wrote:
 
-And it is even formally a good faith approach because if there is a
-mainline race bug or anything, and I'm able to fix it, that formally
-makes runfd *less useful*, and that is exactly my target here. I.e.,
-in order to be critical, you have to find a way to be offensive
-against your own feature.
+> For ACCESS_LOCAL features, the feature table resource is built from the
+> discovery table's offset and size fields, which are both read from the
+> device. The offset is a 32-bit value applied past the end of the discovery
+> region and the size is a 16-bit dword count, yet the resulting range is
+> never checked against the BAR the discovery table lives in. A malicious or
+> broken device can therefore direct the driver to map and read MMIO outside
+> of its BAR.
+> 
+> Use intel_vsec_check_bar_resource() to reject feature tables that do not
+> fit within the discovery BAR recorded by the vsec driver before mapping
+> them.
+> 
+> Fixes: d9a078809356 ("platform/x86/intel/pmt: Add PMT Discovery driver")
+> Signed-off-by: David E. Box <david.e.box@linux.intel.com>
+> ---
+>  drivers/platform/x86/intel/pmt/discovery.c | 8 +++++++-
+>  1 file changed, 7 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/platform/x86/intel/pmt/discovery.c b/drivers/platform/x86/intel/pmt/discovery.c
+> index 24ba7211e59d..6717121dc6f2 100644
+> --- a/drivers/platform/x86/intel/pmt/discovery.c
+> +++ b/drivers/platform/x86/intel/pmt/discovery.c
+> @@ -376,6 +376,7 @@ static int
+>  pmt_feature_get_feature_table(struct pmt_features_priv *priv,
+>  			      struct feature *feature,
+>  			      struct feature_discovery_table *disc_tbl,
+> +			      struct intel_vsec_device *ivdev,
+>  			      struct resource *disc_res)
+>  {
+>  	struct feature_table *feat_tbl = &feature->table;
+> @@ -404,6 +405,10 @@ pmt_feature_get_feature_table(struct pmt_features_priv *priv,
+>  		 */
+>  		res = DEFINE_RES_MEM(disc_res->end + disc_tbl->offset + 1,
+>  				     disc_tbl->size * sizeof(u32));
+> +
+> +		if (intel_vsec_check_bar_resource(ivdev, ivdev->tbir, &res))
+> +			return dev_err_probe(priv->dev, -EINVAL,
+> +					     "Feature table %pR outside of BAR\n", &res);
 
-Br, Jarkko
+Braces.
+
+>  		break;
+>  
+>  	default:
+> @@ -494,7 +499,7 @@ static int pmt_features_discovery(struct pmt_features_priv *priv,
+>  	if (ret)
+>  		return ret;
+>  
+> -	ret = pmt_feature_get_feature_table(priv, feature, &disc_tbl, disc_res);
+> +	ret = pmt_feature_get_feature_table(priv, feature, &disc_tbl, ivdev, disc_res);
+>  	if (ret)
+>  		return ret;
+>  
+> @@ -653,3 +658,4 @@ MODULE_AUTHOR("David E. Box <david.e.box@linux.intel.com>");
+>  MODULE_DESCRIPTION("Intel PMT Discovery driver");
+>  MODULE_LICENSE("GPL");
+>  MODULE_IMPORT_NS("INTEL_PMT");
+> +MODULE_IMPORT_NS("INTEL_VSEC");
+> 
+
+-- 
+ i.
+
