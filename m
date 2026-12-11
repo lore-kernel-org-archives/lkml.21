@@ -1,59 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998706;
-	b=I4ph8LRXuk681AXTyTYmnRQcfSr2EL311cOZwmuk+PVM1rl04t9/BGt96xOMhHQaFybb
-	 R5kxpdklYrqLHAloxD8FcuDGVdhqXQfTHrDB0pUrOBc+xXiUmY6DqRKvXno2cMKg9vwAL
-	 bYXTVtpJbC2XRE5F59G3cv5OQZJJzG0O8nymh91Zk6D+2BggQuzSyw9OtRS7s+lp070J5
-	 nw1i6E5cxRURE3Qh0sc7oIGKJGrxVEjEZKGE9BNe9yJZLZpGE5gIdY13iAuW4FczPoOrz
-	 0eBofDHdjfNgwQmOeBF80xsm+uhyFSfbZSHxG7Gav99XTnSNewKoq02RAIMtsUjCG+g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998706;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer;
-	bh=L8J+7vwY3xiReFLLDAHJS/WV7C7pWYLO8MdjwkEn+rc=;
-	b=thI7iTMEht403n5LxEu9mGvYLHAhk62KrisaB8YXLAjBNvCJIpviG/p8REbNx4mNbsPy
-	 6Gp7ke1g4ncC2rFcw3STnef5Uxz6lltviXx7gk64YQGSgC9Qg3SsIphTkNb6fvbzho8DT
-	 E9Amt05QNaXFeP8No+KXi8curVP1w+2C1xwt/iRawU6rSOANXIy8iibeV8v36DMlbfHhA
-	 yyfQkgbWHWr7/VV6jUrBqO+4PZVfJ8fdbBZeO8NmCFt4RTj24KLl/QU5lxUR6fsKlFMZQ
-	 HVNPsej4eL4sOI3AlnHsd/+YYdXUbTRVIqb1T1wQqCb1UgdkXHePatcVPVUpg8uul3w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b="c//7fPsQ";
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796998718;
+	b=lyNOE1FfUp+8ZVvJoNm79fP/lLi12/LzcFb6lNCuKKLBIY0euBIzXgjboQwBha8FAoim
+	 cSNzGmBjwrZDwY6YRJdvCZ7YO7YSNBtqQDO+KA7fV6jt3ZpKxz8ejdm/svXjKZ2ULwrn2
+	 1TNH+XXjo4xqhcBsFx8WbFeH5AUHDdXZavwPJ8hcPKOHXtyP2bAe9cYdAYyV4M3ir3Syc
+	 fP7MYA1kt8tHVJ6psW5nf4KUSALWgGnV7M+3mWE4kqb5d5GYKch0UIAcO9Ge/iBVFheDC
+	 HWX7e9Q3TN2XaAKOSOE/XhYz0Bq2mFyrc2Cka6I8ox2BzomEtYd6kJe48qe/PF4X7YA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998718;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=t0jO40U5t7b0V67kdwZFeYLBaON/E8ard7oOwnNshao=;
+	b=ameU81UIy/8lPrKl8p1uqM9qo9nBCS0hjK/ejD2aMBJtiAp/R8wtgEVp6KTb70ocdgWF
+	 vgK5S35hOXwRgBJiC+fT9vvbFc7gCMRr8hGEfw4fMfzBuFlMbHEnLWJL5rhCAHVorLANE
+	 DR32qt7c1gTXeneOX4dlgdn79U2Cu4XKALF/IswqYvMF80lN5pP43nO+/E29/n5aGtE94
+	 TldhtTPJox/OuGqpnxaDxt/1nERxTZQ+SjzckB27OmKAqNw58QdBTwmE5y7ad9Fuz5ewG
+	 B/Iu1uX2acJEQH88KA28DzkfVplv+LECw+EycJ0GXadUVV0DjynSkqcUfeW6sRtM4gg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KjNty1Ex;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECC6A606A325;
-	Fri, 11 Dec 2026 14:18:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECC6A606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED7F606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:18:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BED7F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=c//7fPsQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796998704;
-	bh=PzUilypL1F1Y1YJ3GxrueKQ0xDAPzXhuAPLJ7dd8BRA=;
-	h=From:Subject:Date:To:Cc:From;
-	b=c//7fPsQiAQL5HXa+d7eNG7VRLgH6LEdpzoc2bEvcJjs+2WflYoRtj5o6UzcEMQBA
-	 OnZZ2hPgJ0CrPf9tXo/OKgxt35tMX/Jr62Iasvu8o3l/uSlahUzipQa2RukYrI3+Qf
-	 VVcWGMliS/jTiRlsJ9F1tgjK/aDFUL1dLN/3pIThY9vYuayY5qvP3nO/fmOSmv2yPn
-	 0xOZ4sb71ZO70SpWYm+vPenALkkeQXrbMaoV2f+2p70SZiVM7dDMtQTEmf3pp7LUPD
-	 2b01xFR2jXjjx94kjvEWA5atWks3EG0JNMZcY1SJxdXiQ1NyCrEA7C61ItBatJL1WN
-	 rpWXS3/AoDoaw==
-Received: from laura.lan (unknown [100.64.0.215])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: laura.nao)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 5D76217E03A6;
-	Fri, 11 Dec 2026 15:18:23 +0100 (CET)
-From: Laura Nao <laura.nao@collabora.com>
-Subject: [PATCH v8 0/3] drm/tyr: add Job IRQ handling
-Date: Fri, 11 Dec 2026 15:18:11 +0100
-Message-Id: <20261211-tyr-irq-v2-v8-0-ceb70490314b@collabora.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KjNty1Ex
+Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67be9601f31so819027d50.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:18:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796998717; cv=none;
+        d=google.com; s=arc-20260327;
+        b=k0B3RR4Gjd2MwWpZT79UHth8J/FA6cHcy0SxYn7fq+wsEb5/4PdwmP2pY9gZpYtzJj
+         9pAJLeLzsWXnTghltX+Hg0emQDcvg2QD+9zRGi66Mc43Tc2cdHuaXZ0jd2jv9bYfPa/b
+         8d/ODdFJS0gceYOti0hIK5b5h1UEFIKXGbSfmkEyXdgrkjGtO8LUpcIaZ5Bqfh6mM0fk
+         pSgec4nUohhqnl3dz6/P3XBkVfoqr/RODpYlI0On8u6tGYJ3Diw3QAQBUrknjDXcvn97
+         6UdUpgnPXOsxk4cUxDqolzPLEB1si631OiEFfappXmzD47bUAB2gHu3P38xxc9l9kJWX
+         IbPg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=t0jO40U5t7b0V67kdwZFeYLBaON/E8ard7oOwnNshao=;
+        fh=7yTPRZ6Q0/nok+qpfyiT01H5EmGN+R3nR4zaBpAtcGE=;
+        b=DroHh8uh/hEiwU7sJRB3EKAAK8v1Bi2d/esRtxMKJ+0iAttdRX4bs/vy0AK6mmOufI
+         6bl91sjKs3480hkhOvGL/KCda20l8f/lk5ygjbZyCMNCYOC0eX0hQS7H6B5LahfRk2dW
+         mapnePsSxZwtQ4M986vT1bvOPnuMd91Nw1M02HF3P2lWQj1DnlSWj8vgmKeZ3dGYI334
+         5Dx+5bMq1YxhgJY0CR9yQYV9MYfM3CkpVcBszCtQcjlO+FOvNAKoFA2gr79+Gta7JVnX
+         3Wax+lDir5deer0KXkFbq/T3iS7XtITqD7UXVorRSGsbngYVPT1lBbxwFNKlw1JzGNQp
+         dj5g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796998717; x=1797603517; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=t0jO40U5t7b0V67kdwZFeYLBaON/E8ard7oOwnNshao=;
+        b=KjNty1ExSTSOgjuC7LHDW0dtpLENaCH1+7vbP67Cze6HN/SESw7tM6PB5TqfR3mog5
+         7aqb5StvCxgAk/NR2OCicd0BLw7TUx2hev7e3fi0Md+JERvIqNdyD3n/ellyfiED1OJ5
+         YEScVz+ZSduW7s+HOQ9Cm6GK2Ui073DkDURQkfKvFjxXY5zZ2g3wUxnhcv8N1zdRgneH
+         GDR5rD1OSqzEe0HFvPl1J/CZIZ7HcJTjb0SlzlbgQNJafjOtx1uSr3mAuQE3uFniciGJ
+         yu1Qa0M8PqcKeg+2yrhD2yumWmwKi2utNlxwP6aLszKDh4I4Z1Fj/nbbdd8/v8cJYGnC
+         BGiw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796998717; x=1797603517;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=t0jO40U5t7b0V67kdwZFeYLBaON/E8ard7oOwnNshao=;
+        b=2DGkJ+KegKmUoV6JTPbO7/s5AK6JvIfbdoaD1miwgX2icu/ugcSHG1yhRVxd/U0f6x
+         POiHLCl5G0tvVriE8UZNt3CbBk/uFhVfstRSH0KeTW4KkLcwfTxvT2aKwQOhxZ1sMSgw
+         VinEAYsgrQ1Vxz2/WB1zLTOIB0BfwMH1g0egVzTszHbDGdbF20xpZ5e22VRqx6EHu28x
+         sIOpjTQt7ZUOS5J1enlsCJ6vsoHgyqJ9dOYHYbGUqcqrTuoLWrEe2s9/F/kBUFz+3Znj
+         Qsho9MOQARSxwr7sOszA/OCYXooKVlKQyRfPO0muh57Rakjgpb8GuDTpwLxgNzqoR1rM
+         OioA==
+X-Forwarded-Encrypted: i=1; AL+hErGvSl5icd81gkILlj/2ntEfe/9sPHa/q5QmtbqVZgDIOgHyA06dbwHrl+f1E31cy78bIPDvQV/hA+ypqmk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGDMTF6rQZt+QpAWkEg0+Rs2aKmlGR0X6L8HeL8hl5oXsmyt6XF
+	Xb9VSyr45qNGX5LTUsSAEorOMAFgY5T/LLAcrz92o0iFh5xUn3amQVA/p13DK55aTFQDres/q8h
+	l1OEYrhQEqRNXPTEGi3QB/kJVtp5HEqU=
+X-Gm-Gg: AZFdTZeFjZChlDybJhc5CqyPLZaHTh+7iwQb7qNrfsUuiwrnbyHw4DDoqLjGxBnM/vb
+	HEg0tEYNmfXiEmV8hK2gxiFuuPFz1OU8JsDevvRvLiFpUEE3rAxHeh4+npoe3lRpfrDvhMthttu
+	8nXkA0j4PeH7SRbozvDCXaFc5jwWfs62iQaf8omYxf/0ch56RtQui4DpZ+UhjuDNcXp0DFu6sfO
+	fK2W1Ng4AjtzeOi3vc7Y3HkuUTf6/BFXbUfFlI0OjJn6eifguzvhN9j/N72w6FHfEpqAV7dIPTM
+	VeZdI+yRLy3mScuDyqP+bo6h5KbfMpCh7wT7cBJZpxFwPRQt4cF/iQD6CQfUhhCJZ4FkqP5PwSg
+	B6ewxLGyEVJQUWVR/DAqUbfeK/NGB74FlNt968aF8caEqKMYfkw/pSKGqrctB7LoOlUcx1hynKp
+	zmyYROWxAIe9F+Of4CvEnjFHtgF0clrPOGs/sMpEHfWkMHnTw=
+X-Received: by 2002:a05:690e:1917:b0:67c:58f1:80b0 with SMTP id
+ 956f58d0204a3-680500c070cmr1474173d50.80.1796998716437; Fri, 11 Dec 2026
+ 06:18:36 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,149 +105,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIACQGHGsC/3XPwWrDMAwG4FcpPs9DVqLY3mnvMXpwFGU1dHXnF
- NNS8u5zC2PtSMCX3/D9kq5qkhxlUm+bq8pS4hTToQb3slG8C4dP0XGoWSFgBxadPl2yjvlbF9T
- QN0yA2EvTqAqOWcZ4vpd9bGvexemU8uXeXfD2+1vjH2vqM5rREoxszED+ndN+H/qUwyunL3WrK
- s0jf9qiNJV79j0TA3qmJd7+cQf0xNvKnQmtBdMZw7DEaX06VU5+HPwgwROGJd6t806DNsQe+iC
- Dbxdvt+vcVt6KsSjkBB3/5/M8/wDaoWfy4wEAAA==
-X-Change-ID: 20260728-tyr-irq-v2-0b3c5022be33
-To: Daniel Almeida <daniel.almeida@collabora.com>, 
- Alice Ryhl <aliceryhl@google.com>, Danilo Krummrich <dakr@kernel.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Trevor Gross <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
-Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- rust-for-linux@vger.kernel.org, kernel@collabora.com, 
- Laura Nao <laura.nao@collabora.com>, 
- Deborah Brouwer <deborah.brouwer@collabora.com>
-X-Mailer: b4 0.14.3
+References: <20261201165256.1286791-1-ekffu200098@gmail.com>
+ <20261201165256.1286791-4-ekffu200098@gmail.com> <axvmBRqFQdi6CKmu@minisforum>
+In-Reply-To: <axvmBRqFQdi6CKmu@minisforum>
+From: Sang-Heon Jeon <ekffu200098@gmail.com>
+Date: Fri, 11 Dec 2026 23:18:23 +0900
+X-Gm-Features: Aa3M54qhoEsFMrGOmeqKgQTBTDzYgSCf6ML5UEHRQOjUMHApiO9Hq2WJlt0bY34
+Message-ID: <CABFDxMHqJp+0=iGGhuNg6ZqoOw8o_HOt2f8oX1mGExCjv6=FrQ@mail.gmail.com>
+Subject: Re: [PATCH 3/3] mm/slub: copy only the requested size in kvrealloc()
+To: Harry Yoo <harry@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Christoph Lameter <cl@gentwo.org>, Danilo Krummrich <dakr@kernel.org>, David Rientjes <rientjes@google.com>, 
+	Hao Li <hao.li@linux.dev>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	Michal Hocko <mhocko@suse.com>, Roman Gushchin <roman.gushchin@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Changes in v8:
-- Minor cleanups from v7 review, fixed formatting
-- Moved IrqState inside SpinLockIrq
-- Updated TyrIrq::request/TyrIrqRegistration::request to take separate
-  irq_name: &'a CStr and name: &'static CStr params
-- Updated TyrIrq::request/TyrIrqRegistration::request to return pin
-  initializers
-- Updated JobIrqEvents::new to return impl PinInit<Self> instead of an
-  Arc. Updated JobIrq to borrow events instead of owning an Arc.
-- Dropped job_irq_init for a TyrIrqRegistration<'a, JobIrq>
-  constructor
-- Link to v7: https://lore.kernel.org/r/20260728-tyr-irq-v2-v7-0-4e172e58e28c@collabora.com
+2026=EB=85=84 12=EC=9B=94 11=EC=9D=BC (=EA=B8=88) =EC=98=A4=ED=9B=84 9:23, =
+Harry Yoo <harry@kernel.org>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
+>
+> On Wed, Dec 02, 2026 at 01:52:51AM +0900, Sang-Heon Jeon wrote:
+> > If SLAB_STORE_USER is enabled, the requested size is tracked and
+> > kzalloc() zeroes only the requested size.
+> >
+> > But if kvrealloc() falls back to kvmalloc(), it copies the bytes beyond
+> > the requested size up to ksize(p), which might be non-zero even if
+> > __GFP_ZERO is set.
+> >
+> > So copy only the requested size instead, like krealloc() already does.
+>
+> We'd need Cc: stable I think...
+>
+> But looks like backporting this automatically would cause quite some
+> pain though :)
+>
+> > Fixes: 590b9d576cae ("mm: kvmalloc: align kvrealloc() with krealloc()")
+> > Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
+> > ---
+>
+> FWIW,
+> Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+>
+> with some comments below.
+>
+> >  mm/slub.c | 12 ++++++++++--
+> >  1 file changed, 10 insertions(+), 2 deletions(-)
+> >
+> > diff --git a/mm/slub.c b/mm/slub.c
+> > index 8e6e900fc39b..9742c2825a06 100644
+> > --- a/mm/slub.c
+> > +++ b/mm/slub.c
+> > @@ -7272,10 +7272,18 @@ void *kvrealloc_node_align_noprof(const void *p=
+, DECL_TOKEN_PARAMS(size, token),
+> >               if (!n)
+> >                       return NULL;
+> >
+> > -             if (p) {
+> > +             if (!ZERO_OR_NULL_PTR(p)) {
+>
+> Ok, this is to skip ZERO_SIZE_PTR as virt_to_slab() doesn't work for it.
+>
+> > +                     struct slab *slab =3D virt_to_slab(p);
+>
+> Slab objects and kfence objects will return their slab here.
+> (and NULL for large kmalloc)
+>
+> > +                     size_t old_size;
+> > +
+> > +                     if (!slab)
+> > +                             old_size =3D ksize(p);
+>
+> so this is for large kmalloc.
+>
+> Hmm perhaps page_size() (or large_kmalloc_size()) would be better?
+> (It's hard to think about all the things that ksize() do and we don't
+>  need that)
 
-Changes in v7:
-- Rebased on top of drm-rust-next
-- Added spinlock to serialize mask register writes with state 
-  transitions, matching panthor's behavior.
-- Added IrqState to track an interrupt state and coordinate
-  primary/threaded handlers and teardown.
-- Replaced JobIrqMaskGuard with new TyrIrqRegistration struct, which 
-  wraps a ThreadedRegistration. Its drop implementation ensures 
-  interrupts are masked and status is updated before free_irq() is 
-  called, preventing racing with threaded handlers running concurrently 
-  on another CPU and a possible IRQ storm.
-- Updated job_irq_init to resolve the IRQ registration into a 
-  Pin<KBox<TyrIrqRegistration<...>>>, so it's fully initialized before 
-  returning.
-- Rebased on top of "drm/tyr: GPU reset infrastructure"[3]. Updated
-  code to leverage HwGate for IO operations.
-- Added "drm/tyr: add HwGate::try_access_atomic()"
-- Link to v6: https://lore.kernel.org/r/20260728-tyr-irq-v2-v6-0-15c90baed949@collabora.com
+I don't think there is much difference, at least for the issue that we foun=
+d.
 
-Changes in v6:
-- Split changes into two separate commits: the first one creates a new 
-  file with TyrIrq/TyrIrqTrait and their related impls, the second 
-  commit imports and uses TyrIrq/TyrIrqTrait from crate::irq instead of
-  crate::driver
-- Removed irq() accessor, unmasking the interrupts in TyrIrq::request() 
-  by accessing the private irq field directly instead
-- Add JobIrqMaskGuard to mask the Job IRQ before free_irq() runs, fixing 
-  incorrect drop order in the IRQ teardown path 
-- Combined fw_ready/job_irq_wait into a separate JobIrqEvents type
-- Store firmware-ready state only once and always wake waiters 
-  unconditionally
-- Clear the status once the handler has been successfully registered
-- Use mask() in reenable_mask() to reduce code duplication
-- Reworded commit messages to reflect the changes
-- Link to v5: https://lore.kernel.org/r/20260728-tyr-irq-v2-v5-1-59fd9dea952a@collabora.com
+> so what about amending below:
+>
+> diff --git a/mm/slub.c b/mm/slub.c
+> index 947cdc1f6b4f..7f37bb7464e5 100644
+> --- a/mm/slub.c
+> +++ b/mm/slub.c
+> @@ -7305,11 +7305,12 @@ void *kvrealloc_node_align_noprof(const void *p, =
+DECL_TOKEN_PARAMS(size, token),
+>                         return NULL;
+>
+>                 if (!ZERO_OR_NULL_PTR(p)) {
+> -                       struct slab *slab =3D virt_to_slab(p);
+> +                       struct page *page =3D virt_to_page(p);
+> +                       struct slab *slab =3D page_slab(page);
+>                         size_t old_size;
+>
+>                         if (!slab)
+> -                               old_size =3D ksize(p);
+> +                               old_size =3D page_size(page);
+>                         else
+>                                 old_size =3D get_orig_size(slab->slab_cac=
+he, (void *)p);
+>
+>
+> > +                     else
+> > +                             old_size =3D get_orig_size(slab->slab_cac=
+he, (void *)p);
+>
+> Slab and kfence objects will return orig_size here.
+> (My previous comment was wrong, get_orig_size() handles kfence objects)
+>
+> > +
+> >                       /* We already know that `p` is not a vmalloc addr=
+ess. */
+> >                       kasan_disable_current();
+> > -                     memcpy(n, kasan_reset_tag(p), min(size, ksize(p))=
+);
+> > +                     memcpy(n, kasan_reset_tag(p), min(size, old_size)=
+);
+> >                       kasan_enable_current();
+> >
+> >                       kfree(p);
+> > --
 
-Changes in v5:
-- Implement PinnedDrop on TyrIrq to clear the interrupt mask on teardown 
-- Link to v4: https://lore.kernel.org/r/20260805-tyr-irq-v2-v4-1-81a4701611c0@collabora.com
+Looks okay to me as well. I'll address it and send another v2 patch
+which only includes this single patch.
 
-Changes in v4:
-- Replaced c_str! with C-String in irq.rs
-- Moved clear_status() before handle() in handle_threaded(), to avoid 
-  losing events if hw re-asserts the bit while handle() is running.
-- Only unmask interrupt sources in job_irq_init() when the handler is 
-  correctly registered.
-- Link to v3: https://lore.kernel.org/r/20260728-tyr-irq-v2-v3-1-9c9bc5c029c5@collabora.com
-
-Changes in v3:
-- Propagated request_threaded_irq_by_name safety requirement up the
-  call chain, made TyrIrq::request() and job_irq_init() unsafe
-- Dropped CSG bits masking, added TODO comment to note this will be
-  handled at a later stage. Reworded commit message to reflect the
-  change.
-- Added documentation for TyrIrqTrait, TyrIrq, JobIrq and job_irq_init()
-- Link to v2: https://lore.kernel.org/r/20260729-tyr-irq-v2-v2-1-c2750fc11d59@collabora.com
-
-Changes in v2:
-- Dropped Wait custom type in favor of WaitQueue
-- Renamed JobIrq lifetime to generic 'a
-
-This series follows up to [1], which adds support for firmware loading
-and MCU booting to the Tyr driver. The changes included here were
-originally introduced in its v4[2], then dropped to reduce the scope of
-the series, and have been adjusted to work with the HRT (Higher-Ranked
-Lifetime Types) driver architecture recently introduced.
-
-The series adds a threaded IRQ wrapper for the firmware Job interrupts,
-used to signal events from the global CSF (GLB) and Command Stream Group
-(CSG) interfaces.
-
-These changes will be later used to wait for global CSF interface
-readiness after firmware boot, as part of the CSF firmware interfaces
-support that will be submitted as a separate series.
-
-This series is based on drm-rust-next and depends on:
-- [PATCH v9 0/2] drm/tyr: GPU reset infrastructure[3] and its
-  dependencies
-
-Note: A branch with all the changes is available here: 
-https://gitlab.freedesktop.org/laura.nao/linux/-/commits/b4/tyr-irq-v8
-
-[1] https://lore.kernel.org/all/20260728-fw-boot-b4-v10-0-9187aefa3f2f@collabora.com/ 
-[2] https://lore.kernel.org/rust-for-linux/20260424-b4-fw-boot-v4-v4-15-a5d91050789d@collabora.com/
-[3] https://lore.kernel.org/all/20261122-tyr-reset-impl-v9-0-ed42d8f513ec@onurozkan.dev/ 
-
-Signed-off-by: Laura Nao <laura.nao@collabora.com>
----
-Daniel Almeida (1):
-      drm/tyr: add HwGate::try_access_atomic()
-
-Laura Nao (2):
-      drm/tyr: add TyrIrq threaded IRQ wrapper
-      drm/tyr: add Job IRQ handling
-
- drivers/gpu/drm/tyr/fw.rs            |   1 +
- drivers/gpu/drm/tyr/fw/irq.rs        | 146 +++++++++++++++++++++
- drivers/gpu/drm/tyr/irq.rs           | 239 +++++++++++++++++++++++++++++++++++
- drivers/gpu/drm/tyr/reset/hw_gate.rs |  54 +++++++-
- drivers/gpu/drm/tyr/tyr.rs           |   1 +
- 5 files changed, 439 insertions(+), 2 deletions(-)
----
-base-commit: 746918a0c6c0c1738e74d5e198ee06c848e2ddd2
-change-id: 20260728-tyr-irq-v2-0b3c5022be33
+> --
+> Cheers,
+> Harry / Hyeonggon
 
 Best regards,
--- 
-Laura Nao <laura.nao@collabora.com>
-
+Sang-Heon Jeon
