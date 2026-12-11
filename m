@@ -1,66 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.37.160.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006948;
-	b=voH4kaOi4unT5asLw4scImsxhFCyFRhLd9n8q0gKDhtedmecMOnPBYtTJcrkLkoh0MYB
-	 vhrU9D771d8AAi88929Qb2uPXhho1G+oKj3OXXVES29gmUhZ02mU6GPyrkVw95wj7aO5e
-	 kUMphvY6vtSELc1hQv2hDsvroTlZpkve6iSfI1K/YIlEeR8/M+6R4B9CSz9q3jlLVz2g4
-	 xGziA0ANjriWPweXd9JASXfg0MRN/MkxahwW+lbt3Tc8DWi8zX3zA5F3GlP4nnZE2t4s2
-	 pLBHWPsR8aFraS0eRmXkoZez89cosCGcYLAvM5oWI8id34gDTDgbI5nokMpUAih4J3A==
+	t=1797006970;
+	b=B+frpWHHzlvRPFN1v9WsLdxIGumTx+/DMI6xiGQmf28Hmn9ekm394wIR0RsVPJdrcndN
+	 27TLOdeYNCGsEkfMVxnyHwuu1cWsCxXFRr+GByU4r8yQVunxRBCFQFzMiCdRKUiEr8TYr
+	 xdrEbXSEle8ly7r7vOY5VcYf4U8We/9+SimtW684mUmvK27k7bZfVFpRSF7Qm8VcqyeTN
+	 T+9GiZlEy+Zjs1jisawZ/aB0v8skl5ikefFchGlGlEiIzkDUH8RA9wc8rlWIpv9bJ1mu0
+	 5xVYE4aLOAdx3J+Jjf9zrvfxdUPxDGkyZBY2sUy26DZymgytStGAxJ8kzLTWJWpDxmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006948;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=oAZgkWTGsqP9xwjhSj1gOV4W0UYLd9pgyayRZeyiJtI=;
-	b=pcMov8VbT/V+UEsIHosbegrHmUIRAJfT3f1smMeaBUS1g8a61ATQpoAkk+1VU1S8bQMd
-	 IbeXQOczF+yhN+z5nyYisVhPnAZrK+UktYztzjYVMblqFyTufj/KonVbuPLCan0aIsRC1
-	 f2FQwvoxdhy/GlGPIYh7AOTWp1LGLwUAW3BmeKJDFQsI7i5fpPc5FxeBPFshD1tw6NM0i
-	 2h4uBX24YWmiljvjwBBt4UQDh12V+jaBjosyvNLZdxKRtOdqnAgfxyknynTyUYZMXXlzp
-	 n5mWbSXl4fDZanJzFkv+D329zHDL93jckTmtHE+2r3jIF0Zi4rblzfW57qGpl7C7aIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006970;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:References:Content-Language:From:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:Sender;
+	bh=8KUPlE41t6u/30gHDwnFjDrqr6dvAa+C9d6iiwseMQc=;
+	b=FQOwlTqCJJELmyOkrezWhuhZcm0JOQ5nwek0vO5jdTsIoQcK+s0p3L/iwiy5N/uQI800
+	 oPMNeianRmoo7iwo70W0iCKXKdPSbs0xgpveHYCgkKvQS85e9eV3SmdkOoUpyTG1adlS6
+	 6JiU6NjC0iFww+m3cxm6f0J94XPsbFWR/5TDCBcb1epJZPURXtXoPaCT/wHm5md3xbeXU
+	 cj5OsF74K1f3YgcRK2a58aqs3BtuN8QWu+H2dn53SG+rK1PWEll/jkLSAO54r8LteEdMN
+	 sMbN3/kayJZUWgO6HmlkFLWsFLkKXCAJua+LbMQgDdsMypmksqkjrSRD7kuKnu8LTSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=nPde5i1q;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
+	dmarc=pass header.from=codethink.co.uk;
+	spf=pass smtp.mailfrom=codethink.co.uk;
+	dkim=pass header.d=codethink.co.uk header.i=@codethink.co.uk header.a=rsa-sha256 header.s=imap6-20260915 header.b=zuQDTlVT;
+	arc=none smtp.remote-ip=46.37.160.117
+Received: from imap6.mcr3.codethink.co.uk (imap6.mcr3.codethink.co.uk [46.37.160.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4918B606A31A;
-	Fri, 11 Dec 2026 16:35:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4918B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8229606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:36:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8229606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=codethink.co.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codethink.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=nPde5i1q
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jmFYv4SXGzlfdf8;
-	Fri, 11 Dec 2026 16:35:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1797006944; x=1799598945; bh=oAZgkWTGsqP9xwjhSj1gOV4W
-	0UYLd9pgyayRZeyiJtI=; b=nPde5i1qlX1TzsYWiUrnJG1GZTfOaJjUz7Rk1q/S
-	ZKJXtTvL+p0DyPQffrojF1yIFNErUPdRFQLAplPiU5frB2ZKhUlMaCkcj0TiDJkU
-	aON7zha0LpaiH/81pbxcuOt2p8BA8ysvn8OOwmLXveeaHC8Qw8BHgQvwHf+3zKoq
-	XQjmooR37J811nb09mGsdTT8odG66CrP1DtasGE9q5B9sRqf01yZAQJW8WU1yzn8
-	pBvt0Ci24ezyr9M4Z/6+097Xno6+K/NdaiD4i0ItTBgUxgHG+0pdzahci2Oq5eXZ
-	GlSuKo9rfZWoeUDMXMt8BLMnWwCYQTlmIPv1rJXGzTnJkA==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id 3FhB0gLTJOwp; Fri, 11 Dec 2026 16:35:44 +0000 (UTC)
-Received: from [100.80.227.187] (unknown [104.135.182.43])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jmFYq5B2WzlfhPd;
-	Fri, 11 Dec 2026 16:35:43 +0000 (UTC)
-Message-ID: <a90df54d-07a5-497e-9b34-0d2975fcb7f7@acm.org>
-Date: Fri, 11 Dec 2026 08:35:43 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=codethink.co.uk header.i=@codethink.co.uk header.a=rsa-sha256 header.s=imap6-20260915 header.b=zuQDTlVT
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=codethink.co.uk; s=imap6-20260915; h=Sender:Content-Transfer-Encoding:
+	In-Reply-To:From:References:To:Subject:MIME-Version:Date:Message-ID:Reply-To:
+	Cc; bh=8KUPlE41t6u/30gHDwnFjDrqr6dvAa+C9d6iiwseMQc=; b=zuQDTlVTj/NZ0V5J2vZWh8
+	5hyue0N+jTMR+2nxriiebotQbOZzaDoShemGQNgy4PzwP9HTkZQFrgdKxQd4KeCwHR8a0eGUeg1/h
+	zVJPRW9hMJBTtymLqdyuAOhAWW5gCeSR3LWSn2ILUSCzyDHcAgZ0Z4j9GciKMgzK0ou6DMzdfyjUe
+	aB6RvKLjGAapOSpxQ33oeLEvGfHWXvg0Y4v8BY7Mt9apLyuRxeVsXTiEuHV+BLoWodTco5pJUHWfp
+	mLSG2agJ/+gpOX2DeVLNUEoh6Mn4w5mussbAmtM6IOx7gebnwU54t0tTFIUlAq4MgIbzUpohU/UG/
+	NU27hI++sfUQ==;
+Received: from [167.98.27.226] (helo=[10.35.5.163])
+	by imap6.mcr3.codethink.co.uk with esmtpsa  (Exim 4.94.2 #2 (Debian))
+	id 1xc3bF-00C8Qf-Ku; Fri, 11 Dec 2026 16:36:01 +0000
+Message-ID: <60c8678c-8945-481e-9b98-39decf449b33@codethink.co.uk>
+Date: Fri, 11 Dec 2026 16:36:01 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,30 +57,58 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] scsi: ufs: Constify struct ufs_hba_variant_ops
-To: Christophe JAILLET <christophe.jaillet@wanadoo.fr>,
- Pedro Sousa <pedrom.sousa@synopsys.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>,
- Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>,
- Ajay Neeli <ajay.neeli@amd.com>, Alim Akhtar <alim.akhtar@samsung.com>,
- Peter Griffin <peter.griffin@linaro.org>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Minda Chen <minda.chen@starfivetech.com>
-Cc: linux-kernel@vger.kernel.org, kernel-janitors@vger.kernel.org,
- linux-scsi@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
-References: <490c9f6e5b3838237265d476dbdfe65bf4fdf0d3.1797004524.git.christophe.jaillet@wanadoo.fr>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <490c9f6e5b3838237265d476dbdfe65bf4fdf0d3.1797004524.git.christophe.jaillet@wanadoo.fr>
+Subject: Re: [PATCH] fs: fix sparse warnings in fs/filesystems.c
+To: Bart Van Assche <bvanassche@acm.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <20261206214429.50817-1-mjguzik@gmail.com>
+ <axwZuFe_PVDj22yi@infradead.org>
+ <8a2c69ff-3133-42b9-a03c-1ab4ec1bebed@acm.org>
+Content-Language: en-GB
+From: Ben Dooks <ben.dooks@codethink.co.uk>
+Organization: Codethink Limited.
+In-Reply-To: <8a2c69ff-3133-42b9-a03c-1ab4ec1bebed@acm.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Sender: ben.dooks@codethink.co.uk
 
-On 12/11/26 7:55 AM, Christophe JAILLET wrote:
-> 'struct ufs_hba_variant_ops' is not modified in these drivers.
-> 
-> Constifying these structures moves some data to a read-only section, so
-> increases overall security, especially when the structure holds some
-> function pointers.
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+On 11/12/2026 16:34, Bart Van Assche wrote:
+> On 12/11/26 7:41 AM, Christoph Hellwig wrote:
+>> On Sun, Dec 06, 2026 at 10:44:28PM +0100, Mateusz Guzik wrote:
+>>> Fixes: 36b3306779ea ("fs: cache the string generated by reading / 
+>>> proc/filesystems")
+>>> Reported-by: kernel test robot <lkp@intel.com>
+>>> Closes: https://lore.kernel.org/oe-kbuild- 
+>>> all/20261205021350.CpVtXk0E-lkp@intel.com/
+>>> Signed-off-by: Mateusz Guzik <mjguzik@gmail.com>
+>>> ---
+>>>   fs/filesystems.c | 5 +++--
+>>>   1 file changed, 3 insertions(+), 2 deletions(-)
+>>>
+>>> diff --git a/fs/filesystems.c b/fs/filesystems.c
+>>> index a09f4fd95ac0..319fd02e1667 100644
+>>> --- a/fs/filesystems.c
+>>> +++ b/fs/filesystems.c
+>>> @@ -247,7 +247,7 @@ static void invalidate_filesystems_string(void)
+>>>       lockdep_assert_held_write(&file_systems_lock);
+>>>       file_systems_gen++;
+>>> -    old = rcu_replace_pointer(file_systems_string, NULL,
+>>> +    old = rcu_replace_pointer(file_systems_string, (struct 
+>>> file_systems_string *)NULL,
+>>
+>> What version of sparse warns here?  I've got v0.6.5-rc1 here, and it
+>> does not while it sees the other one.  And casting NULL pointers is
+>> so nonsensical that even if sparse warned, we should rather fix sparse.
+> The Linux kernel test robot uses the sparse master branch and that
+> branch is ahead of v0.6.5-rc1. While adding C23 support in sparse a
+> regression was introduced - sparse no longer handles typeof((void *)0)
+> correctly. I have a fix ready and plan to publish it later today.
+
+Is this where dev is currently working? I was wondering if I could
+submit the va-arg work I was doing here?
+
+-- 
+Ben Dooks				http://www.codethink.co.uk/
+Senior Engineer				Codethink - Providing Genius
+
+https://www.codethink.co.uk/privacy.html
