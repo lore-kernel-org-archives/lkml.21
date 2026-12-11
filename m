@@ -1,111 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006207;
-	b=RfMMTk+BnLfKTPA6xIcz6tDM6PsIz9yyWgSF0gnlvctUWMiraR2Mid6bfJUS2HuFmc0D
-	 bU/WwzniV2C5Yep6UvdDKnjSNRVOPm2HcGzJ2aoSmkKFVvcLPuoyz/nco/3XNgCJ8nsyM
-	 8CuGeOb0Ilt86dcQo4KLSYCx2JI0HW7lIoxBqL+0KP/jOh8KY0xkgMRgfOQybSjnUD5zy
-	 Nmxf8/T35XybmM6gY+GO1XWF4FJyZv1YSQI0E3KtMEUysKjo9t/BdB/H02+0WMrphu2lt
-	 bH1QHCkQkfclZBHp1PJXMoRxBmpgnqIIheWlhxnBxv6kagLTLve/HUVFNXGMuDjILNA==
+	t=1797006247;
+	b=uHdTKJ512FzUcAoVWAnauYVpe+U8uz5jdZF8JJbR6v6mGNrTJmWDx5dveobRuesHU29Z
+	 UfaaOYi+RdYOrzOukt0k2TcV+5s9WVHYBohfRLYjCggKHDagWchUiQEzCZmkwDWsCfvTw
+	 6ur3i7WcUCFJaHdVYzVUH+IlzkHoq/yLWELdJpwAp534zYd2vBbEBBrhq8oPkhnoL+1JO
+	 hVlOuYfDQZkqBGgg+piD2/tShONkWUADf9Gt7Vev5vg+b5c6uQd9so/tlK+rnTqUTm/tW
+	 YgDaV/3oY/lamWqbbUuT1IJsV1OOuU7RYWSxUTdOO9uB7qg/ROgOTWmWgUS8P4QjpAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006207;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=fwi3hi1PW85JJAruiuJoDqN1CXMxCQkdUBiF/cVS3a4=;
-	b=lPqz+kazNQnkDJ+HEfl4BkrfeKNv5gTxtbbmzTiRvU2z8D8oYQr2zxU37LX8WqVWjLtX
-	 aAgtJrKZtptX2sNrJzU8GxgrnJ+zH1/rizckm/qDI1XiR4awhwCl784kKBjkqGI+uVp0n
-	 I1TETNzzfhxUcgMOeBSbZj8NS8URhe1zPEEGf5pPhehFKvweHw3fiCP0WO1IoApT4I0Xb
-	 zkg8GyH0VrIfIJ+6JA8A8u+GRfuUMRJTu/RkuzcRzhhFqdlybVtGS3y2PuP6+OauhUSCK
-	 gFmGUpXSoEHo/9hkdWTeqoJaoacy0eZFva7iduw87k+pH2iEDJRXJ/qEpYNhMWwgfHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006247;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:X-Amp-Original-Verdict:Received:Received:
+	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=GYztWXuqheRNiXuHDZNsC6EfcbT4zlg5g/cKsz0TRbo=;
+	b=e33kOJ29uhvBPseTNuh6lmA/BkI1ELH7CM+OEoI6z08ilhs+PpKsWeAonIsQKV0n1/D3
+	 +3mG+0SxHGaHhJynvMcMJ/loLQI1ZjGko4frXW58mPhWfO6w0slO1nG+6mqlKrp5c/fZp
+	 1vj74FZQPsMdi7dtkYoBqAv7qDSzzuXdjpruCBq/eZ/DndWhnmBraxBPezfVOSacuuQTY
+	 9qe2XBIIs1AXo3EFYWwKpqbP7iVepnUF4YfhWNK4HPy8ffBbgeGLrwPkdcujOi9KeGyCv
+	 nPYB2KxEMNsPCN77o7gIzI37HRzpljj9m1LnXBFEwBoMQPTuOTotEHYAzXZYc1mkUxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ZjBxTKIX;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DK28Qr5I;
-	arc=none smtp.remote-ip=202.12.124.140
-Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=2aOj9i+y;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BF56606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:23:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BF56606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63515606A31A;
+	Fri, 11 Dec 2026 16:24:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63515606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ZjBxTKIX;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DK28Qr5I
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id E61E313019C2
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:23:26 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Fri, 11 Dec 2026 11:23:26 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797006206;
-	 x=1797009806; bh=fwi3hi1PW85JJAruiuJoDqN1CXMxCQkdUBiF/cVS3a4=; b=
-	ZjBxTKIXm8qQXyDdSaeHO/iY3aNnKRWE6970hudMuXnLSzVFCcc5KJEy9L8a6tLZ
-	yBeycIhryWKdo2uGyOYo0BTPLfzQ//k1PVV3JwhqWznxtJvekrxa3hBESsnWedRW
-	n+695vTc1AAaBnc8cxkyvFEfVK4sVR/Xy99RDjLfTx0G0URq6gaiUq9RoFJTBRc4
-	O3atmDtDI1i7mlJUovEHoF9fJIiqyNqCCjVUp2t5OZ4nsQisE4xXE5jMnYLzoH/u
-	fCOLrmNKf+zZgi+T6qLxE7hz6ZHF11ZlD9NqHOeL+R1VqxYzESdsrRCSvEIDWCQo
-	iy9xII98i2gzOUxROEcZ+g==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797006206; x=
-	1797009806; bh=fwi3hi1PW85JJAruiuJoDqN1CXMxCQkdUBiF/cVS3a4=; b=D
-	K28Qr5IOkin59a98m5sCEKmZAB/+KxWhbKrm3njmSRYFD4t5o9G0zqlntU5a6aNx
-	v5rct48IXrsS5rj/7DGhr8Satw5G3uIAPozBpvRaM1IM1yLUoCIA8K+nJxNBVAyU
-	fX09oXlh1ScQXCQBsNmLBz+IAiZzgyBXK1xB8A1H8aKHFwWdtzoIncflew9sxiPu
-	EkeLCQuLpsvk0HJqyxulq1jpCCYiXKsIrzsMUra/1w9TaY/GWe1jualNJAZYNOWO
-	iq5n08m2KwldyZEX4Jj/rC3MK0hOyt0SUO7fu3kVkQ2dC+Kq7TpGIUqzFv0OovbV
-	FvUjNcfkRIIg4zn7T8rTw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797006206; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:NFInSJNCXpVv1yXbbQKAbF4i0nplK/KN2A/s3nipUDyNQ2u
-	KX5ODawdZFSZ3JgRRPpdYG1FzHym7yYoTcRVyrD1N8SNYtw9zErY6G3wFEv+uuh8
-	79JHBQAE3u78E5dDmeIFJo25YMes6bnDhoQpgAG3P1e1cpWldE/vEDyq8ZXd/LaK
-	WtqQverWlBKoyOU6wCZTK8Smuu/MclyASh5gtvX2PNIwxzVpFaEXycOvd4WTp61e
-	S7GRD+l4yL1qugH2u96Mlgs96YWtq9uVOPVW6jQ1PlJ4d1ypZxIm+DlnX38NGy9a
-	XRr/E0M9o/3dJt7rmRlL7SiPVSA/cp4vlsagcQA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:9PnyGgjwGftm0NeNxT33l8C+p+7imvXk7lUjgM3EN8Q=:K9biPXc1hTmL7jKDmJFD5DwN6BVkZvEyPfJEu/p65Vc=;
-X-ME-Sender: <xms:fSMca0MsXkM9Ay596PcgMv3wX4HQEa0Vl8X3q_YxZKVKUDGUV24p6w>
-    <xme:fSMca1zeLw4EJkSF_nU-M4dBdk86NO16_eqijxxgPb-HL3neOsyAiG1QXXEhMlhNW
-    F02QS9snuZ826Ig6Yf35gwZnjgzH2_gQv2x4aYB5dtURRN7-3EVzyVS>
-X-ME-Proxy-Cause: dmFkZTFuAwdgVpaKTU38PP559x2QoAQeBE8fbMZC984H4qOidRbc/ipk9CIGRD63ESx4j9
-    Z7qEbYDNaDVO9qnwJyjXYdaCljbRIFT0fGqWuuIimIsj4P5FI/u8gkG9uQnndOfWJ7J126
-    W4kHBKOrtPudR7dLB8OG8dqyvI1Wke7u6rUVdehLE+GZs1f2pcY2FfcZXdZG7p1qbdJI2s
-    PqVlEqfmfTQmqkGtUy13m8buB7awNQmNeYB0ZMgfw4fOwJh14zbcUHXna7e83UX9mVMGYm
-    9l8DkKRlvK8sO+Lrdat0SvKB9ZJKGB42u7cOPkQIb7vU8z04xD6X8Zg+ezU3ExCStBoNjO
-    VeMQjpNbqkCYTwoJ70ksbah3ndbTD/PmALAYFTIECgG9ateMLxAPtQ0n5pP8DYSLQl1zxN
-    kIBJurz8pgG8iPqN2NEyjBfw4t0hmMiT20/ryPKv0JpE6xn3e3PCNJTNNQwJml9QLvtEQW
-    GEDp6RNPOesfIn+u0CHNTuavLkeRJr3KmUakY9D/HgJkZuXLVN/4VKDw2ffJh+pYo7VBbX
-    4OLy47RODPGTokR7dHA/x970F4BjAzUQJI8NDVOwcyOdh3q1Gs5Pue4P8OIqx+Vzu5Qxzl
-    xYqhE8m5QYDTz5z8K62sQkbNz9vvV63eAVZjAmk85XQMYQCDK8skHFgY1MYA
-X-ME-Proxy: <xmx:fSMca9ye4wpTFEgdAbfjO-Hdl-IvUOeaS1YvBWWpaZkKaGrt1suipw>
-    <xmx:fSMca_hPQl25uVxSEVyG6v72ydvRBV9jla74r5ZFqsLh5Wu9EqgvQw>
-    <xmx:fSMca5m4-PwCLw3hyCLdKPs8u6Jqwq_flP4nutLiy--uj59yr5cRDQ>
-    <xmx:fSMca1h9e5XvDFhIMeBqs3YS2imIz-Y5Y9RQZilXx-Oy5FhYXxU60A>
-    <xmx:fSMca5lSDLl5RHljyM_7p-k1WDk-D99qmA1vzAOzi3984p5Ilr0IOQi3>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id CEFFDB6006E; Fri, 11 Dec 2026 11:23:25 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=2aOj9i+y
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1797006256; x=1828542256;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=GYztWXuqheRNiXuHDZNsC6EfcbT4zlg5g/cKsz0TRbo=;
+  b=2aOj9i+yP+fH4mv53KJZtvqtzI/LsoP/tp2D1CG7z/xeA5llB8FyEIWb
+   dFp6uBDwWhFJNnu3Ss42O01G3wxpMvEi5frleuv6w58bo1vl+GRYiWOhx
+   CyFoZVp8giSshlRfYyVdImcVJy5Rh6KJ9FVg7otPaX5qwnjzv45WwTuez
+   jDboha54SAcX01RtXlgdBXIE8G/9nLWjczD7e39CzI65x1N5U6EBiAtGX
+   XQzroqX+YBzDao99I0bD5pnN+207mTSLbbBv3KnS524mw1s0s5qKbEatY
+   pWB8BKWlPR/oo0SDOYz7pkuLb/tYpmmmh9NZyr9s3rGneFhWtP3xDItqc
+   w==;
+X-CSE-ConnectionGUID: Y8tjWFbdSb++gzjewOOZgA==
+X-CSE-MsgGUID: or2gCJhwSxaBInMfeMcgDw==
+X-IronPort-AV: E=Sophos;i="6.29,93,1794898800"; 
+   d="asc'?scan'208";a="78771398"
+X-Amp-Result: UNKNOWN
+X-Amp-Original-Verdict: FILE UNKNOWN
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 09:24:15 -0700
+Received: from chn-vm-ex03.mchp-main.com (10.10.87.152) by
+ chn-vm-ex3.mchp-main.com (10.10.87.32) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Fri, 11 Dec 2026 09:24:06 -0700
+Received: from wendy (10.10.85.11) by chn-vm-ex03.mchp-main.com (10.10.85.151)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
+ Transport; Fri, 11 Dec 2026 09:24:04 -0700
+Date: Fri, 11 Dec 2026 16:23:55 +0000
+From: Conor Dooley <conor.dooley@microchip.com>
+To: Linus Walleij <linusw@kernel.org>
+CC: Conor Dooley <conor@kernel.org>, <Jamie.Gibbons@microchip.com>, "Valentina
+ Fernandez" <valentina.fernandezalanis@microchip.com>, Daire McNamara
+	<daire.mcnamara@microchip.com>, <linux-riscv@lists.infradead.org>,
+	<linux-gpio@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v1 0/3] more mpfs-mssio pinctrl fixes
+Message-ID: <20261211-showoff-whiny-eb1339f566f5@wendy>
+References: <20261209165355.3775544-6-conor@kernel.org>
+ <CAD++jLn0p+6w-x3jXxqP0MRYqsBcYRyKr5taywFS2OC1DMhzkg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,32 +83,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A6NM61NuJPDN
-Date: Fri, 11 Dec 2026 11:23:05 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Bin Luo" <luob87709@gmail.com>
-Cc: "Jens Axboe" <axboe@kernel.dk>, "Ming Lei" <ming.lei@redhat.com>,
- linux-block@vger.kernel.org, nbd@other.debian.org,
- linux-kernel@vger.kernel.org
-Message-Id: <179695501233.2414.7350918264471905386@bacik.io>
-In-Reply-To: <20261210074922.526-1-luob87709@gmail.com>
-References: <20261210074922.526-1-luob87709@gmail.com>
-Subject: Re: [PATCH] nbd: serialize nbd_start_device() across config_lock unlock
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha256;
+	protocol="application/pgp-signature"; boundary="eOTg0YwxSKNl5yTP"
+Content-Disposition: inline
+In-Reply-To: <CAD++jLn0p+6w-x3jXxqP0MRYqsBcYRyKr5taywFS2OC1DMhzkg@mail.gmail.com>
 
-On Thu, Dec 10, 2026 at 03:49:22PM +0800, Bin Luo via B4 Relay wrote:
-> +	if (num_connections > 1 &&
-> +	    !(config->flags & NBD_FLAG_CAN_MULTI_CONN)) {
-> +		dev_err(disk_to_dev(nbd->disk),
-> +			"server does not support multiple connections per device.\n");
-> +		return -EINVAL;
->  	}
+--eOTg0YwxSKNl5yTP
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-You don't need this second check.  NBD_SET_FLAGS works on a running device
-too, so it can clear the flag right after the start and we're in the same
-spot.  Drop it, and leave the first dev_err() the way it was.
+On Fri, Dec 11, 2026 at 12:02:14AM +0100, Linus Walleij wrote:
+> Hi Conor,
+>=20
+> On Wed, Dec 9, 2026 at 5:54=E2=80=AFPM Conor Dooley <conor@kernel.org> wr=
+ote:
+>=20
+> > From: Conor Dooley <conor.dooley@microchip.com>
+> >
+> > Hey Linus,
+> >
+> > Some more things that were spotted while reviewing the u-boot port of
+> > the driver. Only one of them I think has any potential for impact on
+> > any actual user (the array size, although it'd require a non-compliant
+> > dt), but I don't think any of these have a significant priority.
+>=20
+> Patches applied!
 
-The rest looks good to me.  Thanks,
+Hmm, there's some plausible stuff from Sashiko, want to drop and I'll
+clean them up or is it a follow-on job?
 
-Josef
+Cheers,
+Conor.
+
+--eOTg0YwxSKNl5yTP
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYIAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxwjmwAKCRB4tDGHoIJi
+0uvsAP93ACCfq03Whw1Qit9RVPUXff9fZdh+8T4blxzK/kFmTgD/VB80fztEoFdr
+KIcLFLSqUbFe4rZGTxA151GvndPHuw4=
+=82BD
+-----END PGP SIGNATURE-----
+
+--eOTg0YwxSKNl5yTP--
