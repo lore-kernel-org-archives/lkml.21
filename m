@@ -1,113 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011114;
-	b=fAiRxlkowIH/aX8/57HIjPvkHU1kRpRchgL9qQDmNVQ8NeiHTi4bTw7JJn2Nvsf2Bpl4
-	 KtxSnkHlp1UX9reEL2Bv32p5g2PXLlHXrNQtPGwgNoxGvdtqK1/ya99Eh5MPzGTtCXVE2
-	 ETR243/P7EZc2JjLw99OTtv991ggUigZnp1gS/fcFWm5KBjN2mI3Y6hMgRgx5unctsgI7
-	 CacplzewdQ6IwkIWI+AzLdDc3svzGF0eru29574yRSBznX6cNjIueLvAQTjW+1sekK7f+
-	 I6UfH2goApYH5RSA+dNxV4v3nsS0VWOd5eZ9+pgeKzC2GWtgHgEX1JBJs9Jpb6ZH5yQ==
+	t=1797011121;
+	b=up5rDxar/EZDsvZvQ94KwuugNC0AgF6EC6Os6KhglY6OHEXdMisKntEdXP+YV7au6Phn
+	 yhoTg0547CHAgrgfsIrSgCz2gOh/J1u3lmJmQ1u9bG1pU9qDdIMqmIZrfCYD3Zf0H77BD
+	 zrjlLk1iywQdURFR4Ps8h6EslSMCBWBINxH9+fijVHUZgZNAv7OxdZV+ILhhM0guh720G
+	 MKNHQactao7wNV6kaSVTe+E/SmryPyy7mINBQuBQc01IZ0sXRn4LO21vZ8MZxQ09WfkP0
+	 iaLcD+W0TNpMNGCRt5W2l6bT1n4smKEaBEePwZkg63YFFL6PAFNd/6NwPjx6ZakiMLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011114;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011121;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Shut1tF73MqongtA7SKUprYaiuBAiVktangeCDd3srY=;
-	b=kAD3JJcI6OedRer9fV09ave+8raUkmg7xhmKoDtz/stZx3R6/v/p9Y2xMP5YFQ/zSkgV
-	 NBHF0R26KebqV1BejEUdfO9PKnwSpdHpfn7pKWw/+NRT3e/R0m+BveQ/3WrN84b8JV0xx
-	 8MlY53XehWT+sjUnhsfvh0h02TCxtHsLvayuLVq9q5roz/QRu3tBXkMWIbIkxli2lnv1X
-	 UpsLvAcE/IAJ7OlZGELs2xyc3sztr+NhalfXOfmFjCfB1LDX4MFKLdhzlvny/7x8jF0sN
-	 JiEsBlQjfMmsaPauPKa7vtOtCPFN50ALLprXjXmgmOWNHtS/H9sR7RjqN115EddU5kg==
+	bh=w8JMvYCU2ukJ7gtBYngZJXFi/3zA7vYOWxBEjUcLI4A=;
+	b=ennybHbAZaa/kIAVUvVerOgDUt2bvgHCtJNMcoaPk4jSq8B30poUZLY3QJr1Ra6yMbUG
+	 cXHoWHOTmKwIP4Qh8j+q1qnwNh+VOA6Wm4HXP0Ikohr8BueNkbCXJ0oBr7ALLLalJ/LNO
+	 bTxqAinTNTbZpTPRujUFHlbahhUDcawyxkXgK6+H6nbN4egh4LH+Ev/ctzxNg7ghcbgqg
+	 XmUp+SMJRu+lBnAe7ijBWnhHw1HhvHjXyouldgCBa2sdKfrMP0KI7HzG3kw+3DyxooD6a
+	 x4TUFp7n8vpHd32117758gJqBPoiueOQkjIP31ipwR/WLnesbJ7JT/ClaMzJPKSwM9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HuycsI8P;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=keVwJ675;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T8xwpIpS;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=brHBGdP1;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A88D460A261A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:45:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A88D460A261A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78CEE606A685
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:45:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78CEE606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HuycsI8P;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=keVwJ675
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBGuBZe787127
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:45:13 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T8xwpIpS;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=brHBGdP1
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBGuRlw418215
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:45:19 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Shut1tF73MqongtA7SKUprYaiuBAiVktangeCDd3srY=; b=HuycsI8Pf3xBWJxH
-	ha+CNtBGs+U8FX7wEqFYpe+AMRWxgqTNBw8HjcqlPw0J5ONpKQ2auhHdpiuVj/0O
-	T60p6Mxib1/Rj5bSUTTwLGt8jbzjdFLI7UqkV5k3BaEqrXZJdfZx3e7nIgNSgNqm
-	yyVn8vZt8nBb1V3YOEic4/O6KPiZmCAwF6y/4Rf3naRnnl0nHEZGLv/xlyo9vjBw
-	4xx9G1QwHIiukn5gLdObcYHkILosXzK9lN0Ss5GggSkDR/tespz4rhiD2mNo5Tfh
-	K9xXcVZqWpjGkKtIJtnC2hkq72TgGd1v22TZb+jmKrGMb/vVWfgGzfGpR0668hGT
-	ZHgOsA==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbsv2mw0-1
+	w8JMvYCU2ukJ7gtBYngZJXFi/3zA7vYOWxBEjUcLI4A=; b=T8xwpIpSgoe1Y029
+	gZv24YurarmLhk+SVvpi/4pgmVAA4D2rwTyNRey7RwfvsRnoey9OjPGUB8RZF5Kj
+	Aa/ZG52BScHHNA7rYNJzEu2FSLn+39mAJ/bI4i1JbWKPL7dXN3MdGv2+Ap8A05C6
+	oBFB70Vcui9yqzNW7OnxM7JzE6uRzSkAPR9An8PhlZRi7eZ27RqMu+gDC+r91CyG
+	Hybv1FtZgelKZDiyuUVPwvqvSu9XaaTmQyhxkEwC4KSt2iq7gStBMJY1wJcphDaG
+	6mysSDc1+QlgJyp0gQxV4fCN/eY5/tJpg21T+6N5IjYXQoDE7svnSlO6M5Bjq8oR
+	2zintQ==
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg2hdchsr-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:45:12 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8b5e3b5daffso1881678b3a.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:45:12 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:45:19 +0000 (GMT)
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8dfc23cde93so1083237b3a.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:45:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797011112; x=1797615912; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797011118; x=1797615918; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Shut1tF73MqongtA7SKUprYaiuBAiVktangeCDd3srY=;
-        b=keVwJ675sdeKi5/25UDr1FzZ+Nt4+UdjLSVfcIEqFPzX7NysHs3y6+vq85f0FJ+PX4
-         duco8mON368Uu20SHDwUQ0gczHW/fbq4UJzv5RGT6rYN38r/j8DKYH4lK1ip5MgQdERC
-         FnPyhFn0ZMGWLp0Bs2CZRUBoQh/RQLBG9TFNoqIMzptvA46EXZR0l/0pSTI+CnBs0dIk
-         /ewtf8q6396WzjGtNQFGpsQRMwTyRslhVTqXQAJ/VSKVqeBi+h0pXxqfJwbCcoh9L//g
-         2+9U0Z2uKMAdaRPqNB9sLT7VpdQm0ftwLh1H1Tgq46e5jpHXY0Eav4oFx5CIaqFbaxbw
-         qOSw==
+        bh=w8JMvYCU2ukJ7gtBYngZJXFi/3zA7vYOWxBEjUcLI4A=;
+        b=brHBGdP1Cs8IqYc7NBSxG3o8G5PB6Kr6vQWceKhroBR/YivnIYxFHhosab3DvYy5XB
+         ledr8oSjrJV7L/VAdDKvt3qRluoh6VoSMuFpiN2PX/c4aG07fuZJCKnldyf+/5xQS0hK
+         F36WmDsKvrt2YVfkCws2G4nAsWBofUV7vmaCtGDjwA5nTn8bdg1HQvhvRqffq6rTv3p3
+         2C/BuEMcDfukQVOVc6hPXW5G7/QVJAUXv5L/Ag7GDrMk/bgKSGYzpLv1uqUHrFsPexs0
+         uT6T+zYN4AYVmL9ie+4nyb7GHNJJjmFQow+AYO3jxoA0pIPuj+PN9o0jNe8InL7YXY1Q
+         wcqA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797011112; x=1797615912;
+        d=1e100.net; s=20260707; t=1797011118; x=1797615918;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Shut1tF73MqongtA7SKUprYaiuBAiVktangeCDd3srY=;
-        b=bYfMHWZPRfcdk9//gw4+PBJOTRhBCOMFGPIDjHNMTtbxV3DSOUkDf8/qYqkmNjCI47
-         ja9aPhabYUvLWsARknNO/Vgnj16Zy+bfektSG/zTpYpp648OsX9F3eJPl+6KlOG8Qq9+
-         +Zfzor1gAzoAygL9W3BOBDRvoTWZB1dbdWaNukzORP4yV0cDChuilPlNhQWX39BX19t7
-         o7DVT8iBGNHLhm7dT2M0hH65QJmqenUg8RrI6EORhFftR2J3Bj76AwHRRG+xsSC42LGj
-         Cb0XO68kaRz+oh0yhe+2EleJRlteS7QHjykdcGPL4UcgMN4Tk3hnbGnOtgyAyp8qk1M1
-         Xzxg==
-X-Forwarded-Encrypted: i=1; AL+hErEXt5dFXC+6NZXb56IkYEVGIH778bmzfjAApf9JC07cuuD3T+3Jz6Fix5QxboTxzPl4aaLf+n6KG6tVlDU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH6aO2tDpzo9Cm3PNUF2J8o2A/0ve4tr7++EdEE8MUvQFjy2Cg7
-	GSRGw1+n/+s/wRI3rgvO6x+P4duxzSxGCn/6uxTjCYsX5hVNUTDrcvVnpEOcbDOuk5lQ/mNbjif
-	J3an/dzf1yLnki9zDEQYPUvtlAcBSS6WJuXMNNAsKNNU7bAltdCV3KQZpXwzDcMkFzes=
-X-Gm-Gg: AZFdTZeebmKgdM+KU3LhlHFx82emNIM0kG4OHFs4bsNLTGuj4+ZSv6leoVQ9MRJgRLy
-	SfimIwSpmA+Zwunmzqz6eW0AgAvGFRFcocHIm6yMZnw4QoWIUVmFxGxJsOW+yDJxYSIkDP8kljn
-	Q8bqwBOLQyDcOmFmDezsUHrrQCQQpB+bBkQy/WDk9+efPm8HkKHhn/J+5WaepnryltRDKF3tDfD
-	KKylDYarxhsuubL5qVaSn2l24m0RZuvOP+VWNrYNRKPUiibeXYnvBaOL626J5guEWvWjHTDgtqe
-	Sld4HUS1UHw0uflEQAi+l0Y05jynlmLmHry9ke/3UkFMN73prUNkSroWpgnld07iIcJvlEVtx94
-	20qSmNCnhhFs+pyLqJvo3hJyVxUj99GjgvrTZe7WMiANAH+Ss2A+F4rlIVmDLq673kS/3JeKe16
-	mQIB8opVc=
-X-Received: by 2002:a05:6a00:39a3:b0:8e0:5ce4:8088 with SMTP id d2e1a72fcca58-8e7c469c2a3mr3456163b3a.6.1797011112159;
-        Fri, 11 Dec 2026 09:45:12 -0800 (PST)
-X-Received: by 2002:a05:6a00:39a3:b0:8e0:5ce4:8088 with SMTP id d2e1a72fcca58-8e7c469c2a3mr3456118b3a.6.1797011111548;
-        Fri, 11 Dec 2026 09:45:11 -0800 (PST)
+        bh=w8JMvYCU2ukJ7gtBYngZJXFi/3zA7vYOWxBEjUcLI4A=;
+        b=NARWMoYOKA1TW4QRY7fLdRNceI3OCnkLIOj+1Bu338b5chrMMc+Xv+MYA6qUpMUcEU
+         1PPgYO4r2cakobgVRbdgWJf6aVv/sdNp7NZj/A9oAs/mMCyS0nvx/Q9BAwW+Ptb08HcT
+         zNnQ+1hTOufQHs0dyX0dFaK6NFO4VwDtMMtFJBGrYZVNNCcOxlmsda/4vNSEh1Fmmj7J
+         HTndCK0bOK/mPI6bzj592dM8mP4Dy35ozgI4RTPPTaeEuKW3xstOLNUfJWkcKYyTKqpB
+         OwLMabQJ5C3dSzU/ZteHm2WDU03AdrDlWSAPFLvQWWp727Y4pZWn+dNEUhpAYc4v+2hv
+         DWaQ==
+X-Forwarded-Encrypted: i=1; AL+hErGY0ZRGZS2TLJs7uwAdXjz+YTO/S6SQAy+7dWPWXehqGG/ZWqkQFymxbkx0ZWLIUx+W6Cvk2LEyg+rRJGg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEr1ZvXianffJWd6gSzU0dmapVbpVMydjfeQ3y5FGGjo71uq84z
+	cXeSDeiqBQsltq1S4PBZ2038UIv4HlhTouPO2sgslyqM4K4RoitVuCu6v+ZSVQxPtE4MhGP0MIY
+	JxypKaKPYPGi4PTt+j9Aj3Vldz8jX79vj++/mAAPMlrJO0JyOXvK4W+wmrYy8k4LTXiw=
+X-Gm-Gg: AZFdTZf+oaDp3ddA62C0JiAr42PJQxheBmpuuHC53H2Yfbp8mLXwRf98QF0uC9O8pWu
+	3p6FgQUXFGkmkIRYOYh4peUQWJxs1EhNWVkNLndouwrporgWTovp8AcNoeIFn+aDR5LTOPwEenF
+	E7+WHgeViEZKLBOkvfMg17B2fkfySRNlr9DUwrRcFd7t+qmS4Hb9ZEsurWKrS2zlGzOe736ObJi
+	jUGC9XdOwpyAOmPnsWVPLMyMS+MuL3xPwT2DhdJLcyxs9YFCFqfh5ra2i8+ICfb9eeeUuX7CEt2
+	VuAs91y+0vfr5TyRXZdEQrell6UWgsDbxwB7HoVBn/wdfAYaD0maad2S4WsqTxyjRv3crWxJaeT
+	d9uCO+n7ytlrlPCjoHUgaSyXHcHnQuVrmEHBBLZ49UEZaQiO6JHiZfyS6Oyg75yCS8t3BlorQXy
+	VPU8+akCE=
+X-Received: by 2002:a05:6a00:1d92:b0:8e1:2adb:6357 with SMTP id d2e1a72fcca58-8e7c8a5609emr3349411b3a.46.1797011118339;
+        Fri, 11 Dec 2026 09:45:18 -0800 (PST)
+X-Received: by 2002:a05:6a00:1d92:b0:8e1:2adb:6357 with SMTP id d2e1a72fcca58-8e7c8a5609emr3349374b3a.46.1797011117708;
+        Fri, 11 Dec 2026 09:45:17 -0800 (PST)
 Received: from hu-ptalari-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f25506c7sm2236549b3a.42.2026.12.11.09.45.05
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f25506c7sm2236549b3a.42.2026.12.11.09.45.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 09:45:11 -0800 (PST)
+        Fri, 11 Dec 2026 09:45:17 -0800 (PST)
 From: Praveen Talari <praveen.talari@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 23:14:33 +0530
-Subject: [PATCH v4 5/8] spi: qcom-geni: Use geni_se_set_rate() for setting
- source clock frequency
+Date: Fri, 11 Dec 2026 23:14:34 +0530
+Subject: [PATCH v4 6/8] i2c: qcom-geni: Vote for SE clock rate using OPP
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-derive_clk_perf_tbl_from_perf_domain_opp_table-v4-5-7b44d4c13aec@oss.qualcomm.com>
+Message-Id: <20261211-derive_clk_perf_tbl_from_perf_domain_opp_table-v4-6-7b44d4c13aec@oss.qualcomm.com>
 References: <20261211-derive_clk_perf_tbl_from_perf_domain_opp_table-v4-0-7b44d4c13aec@oss.qualcomm.com>
 In-Reply-To: <20261211-derive_clk_perf_tbl_from_perf_domain_opp_table-v4-0-7b44d4c13aec@oss.qualcomm.com>
 To: konrad.dybcio@oss.qualcomm.com, Sudeep Holla <sudeep.holla@kernel.org>,
@@ -137,149 +136,137 @@ Cc: mukesh.savaliya@oss.qualcomm.com, chandana.chiluveru@oss.qualcomm.com,
         linux-spi@vger.kernel.org, linux-i2c@vger.kernel.org,
         Praveen Talari <praveen.talari@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797011074; l=3817;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797011074; l=3052;
  i=praveen.talari@oss.qualcomm.com; s=20251114; h=from:subject:message-id;
- bh=JpKjngGfYUvqJpPghdrgR9KC884PF1opbL6Kf96wPf0=;
- b=Y2QX4GofCBwXBdDa8US+twDlc5yOgKH+foIv6QDi9F9X60hNqgtROKNoqpw4+y+9u6OAJLKL1
- fjDsDnenriwD4awN7XkQjkmTs3tTVwMvqXL41VwJrbTHJJx2iiXlYER
+ bh=12O4bJJdw0yPtXKMd4F/BrDpuN7GyWFI3kOdbRjW0o8=;
+ b=hE4wqIlJWB9dQGlOpRRZf0HlZuBXBuU/stmr97nYjya9YwZLR8sdw7xfLYGKeeBKDqI5mkZts
+ uXifqLB/64sAGlS+tGes2mLyzPfkrbno8K3a/l/WallGUPuwsS7Khir
 X-Developer-Key: i=praveen.talari@oss.qualcomm.com; a=ed25519;
  pk=NGK/88fjyHXgfhIKwag7+uIytOmyOypvZ/hDFaYPEss=
-X-Proofpoint-GUID: 0ti-k3u_Oi6czdZvktBLViD-ucd8StTU
-X-Authority-Analysis: v=2.4 cv=EttHPicA c=1 sm=1 tr=0 ts=6b1c36a9 cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-GUID: O7eL22bNnI76R1mnkT1nVaCKtyxBBvcq
+X-Authority-Analysis: v=2.4 cv=RYUFmFtv c=1 sm=1 tr=0 ts=6b1c36af cx=c_pps
+ a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=V8jFpX-JU2fdHFI84kkA:9 a=QEXdDO2ut3YA:10
- a=zc0IvFSfCIW2DFIPzwfm:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA3MCBTYWx0ZWRfXw5o4bpSuroRs
- 1k610DWLmScpJmIvqfmfSu3QYkGCuLHC6myXQQiAaLs+Z6xEKL5s1q/yscDY7qyvFkvBsJJWSeZ
- EdO1bBnohK2Y81YGtmmYpq9/iGuQhC8TW07Kf/s6ZFBc0u0+B37odz7pv5ydyZSZ5ftaw02b9KJ
- Svm3WVyCYy+CZ5JJ4US7iPPQN0NM80dYScjy3pGeJIG/qr+KYx1wFzTnL5jMgmIJ1UIDSkiIt8w
- 8SHugelc0erMcVU12fxJkmqPFhvKxJggqt4ArimNUGW2scjKAkQCqcKHERyg5bd5e11rXVIpPGf
- ymyHKSBmpblj8Wbw+pLoBkr47vb+ewoGgzrtGiiuuNAd1nHot+ZXyt4xQa5w81wVTKXHDbPPoKy
- XauirMYPtPH9Jcs+qMQK/EbjB52jWrP1ZSVizAK3tmu5V3Yp42n4OgBHt7wIBDwLXLcuyeD0+yv
- U1Bwk16kT9jHf1E0tsw==
-X-Proofpoint-ORIG-GUID: 0ti-k3u_Oi6czdZvktBLViD-ucd8StTU
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA3MCBTYWx0ZWRfXzknq+o9evQ3p
- YWPYTdsiXvGMhuGRTQsiAqb6XsOR6TvZDs4FFnz29tnUPj8JjY6bZ7A+AVW7JmrgJPX+Op3YYtu
- oJOXcor4wHu9CqBx5w/fydPItTgBLcI=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=EUspDBNiAAAA:8 a=naqKnnrhZPCzqLgBruQA:9 a=QEXdDO2ut3YA:10
+ a=2VI0MkxyNR6bbpdq8BZq:22
+X-Proofpoint-ORIG-GUID: O7eL22bNnI76R1mnkT1nVaCKtyxBBvcq
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA3MCBTYWx0ZWRfX1TwMzsj7f2PF
+ XYt0JympQY1n+30/eMFf/+ccKRGSXBeKYFATKDbfWt1MAI5qiNGrFWjvjkdghGJF1ABAk8T7FYo
+ vQw9TQLR5t6quTcoEKTzLwLw62w+YfEbmFZ8IbCYAKYM2Y8j2LIG2GYSqPx+M7DsHFF1k3Fz46y
+ TTN5UyD+lSHVVrJQM0PlCPvKROlLPJSFbenb++oyNsWYMbDS+n3jjZu7NggVYImpAe3N53Ss0E0
+ a34XyaGtc6CTLszOZRpkCzLeOqnZ/lvFYLvb6gFoLdPQU6PGzYAeK00eDBUY5pO79B3bV9WzE6y
+ nesmmUcSDVoGP2iTm5T70gAcezMfz9GtnTPhsmhpBmH1FJU6nzxzZJawG4oYdU6h9dP5q6AFC/T
+ GlLp2NC7C1ze3QOCtwUQvWNUXYWkXoZLo5FhILhZH4LdlbaYcJ4chj0PxUh8Ne5m1kMU287K9eT
+ hizYk5iseAdG5yYXe7Q==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA3MCBTYWx0ZWRfX+HGy5NTXOltL
+ knluS6K1T3zrlq3vlBdPcmaRB5Y06pTasrdiUHZtMdY4q/Huoe1XTpc/Y1RKtog+QUGBXiY/hNJ
+ /fRAQYeGQzmA/HKid7Skm39K2tBcxDo=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_04,2026-12-11_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 phishscore=0 adultscore=0 impostorscore=0 suspectscore=0
- lowpriorityscore=0 malwarescore=0 clxscore=1015 priorityscore=1501
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612110070
+ phishscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0 clxscore=1015
+ impostorscore=0 adultscore=0 suspectscore=0 priorityscore=1501 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110070
 
-On the SA8255P platform there is no Linux clock handler for the SE
-source clock, so the driver has no way to look up the source clock
-index and divider needed to fill the GSI CONFIG0 TRE for a requested
-transfer frequency. To work around this, firmware instead exposes the
-SE HW supported source clock frequencies as OPPs on the perf domain
-device.
+The GENI I2C driver selects a source clock based on the requested bus
+frequency and programs the corresponding clock selector. However, it
+does not request the selected source clock rate when OPP-based clock
+scaling is used.
 
-geni_se_domain_attach() now populates clk_perf_tbl from
-the performance-domain OPP table, allowing firmware-managed
-platforms to use geni_se_clk_freq_match().
+Store the matched source clock frequency and vote for it through
+dev_pm_opp_set_rate() before programming the clock selector. Also remove
+and restore the vote during runtime suspend and resume.
 
-Use geni_se_set_rate() instead of dev_pm_opp_set_rate()
-so clock programming is handled centrally by the GENI core,
-independent of the underlying clock-control mechanism.
-
-Acked-by: Mark Brown <broonie@kernel.org>
 Reviewed-by: Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>
 Signed-off-by: Praveen Talari <praveen.talari@oss.qualcomm.com>
 ---
- drivers/spi/spi-geni-qcom.c | 24 +++++++++++-------------
- 1 file changed, 11 insertions(+), 13 deletions(-)
+ drivers/i2c/busses/i2c-qcom-geni.c | 23 ++++++++++++++++++-----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/spi/spi-geni-qcom.c b/drivers/spi/spi-geni-qcom.c
-index 6dcaa31b3304..66885cfc6e27 100644
---- a/drivers/spi/spi-geni-qcom.c
-+++ b/drivers/spi/spi-geni-qcom.c
-@@ -17,7 +17,6 @@
+diff --git a/drivers/i2c/busses/i2c-qcom-geni.c b/drivers/i2c/busses/i2c-qcom-geni.c
+index 6779719bbefa..e678507438ef 100644
+--- a/drivers/i2c/busses/i2c-qcom-geni.c
++++ b/drivers/i2c/busses/i2c-qcom-geni.c
+@@ -16,6 +16,7 @@
  #include <linux/module.h>
- #include <linux/panic_notifier.h>
+ #include <linux/of.h>
  #include <linux/platform_device.h>
--#include <linux/pm_opp.h>
++#include <linux/pm_opp.h>
  #include <linux/pm_runtime.h>
- #include <linux/property.h>
  #include <linux/soc/qcom/geni-se.h>
-@@ -84,7 +83,6 @@
+ #include <linux/spinlock.h>
+@@ -136,6 +137,7 @@ struct geni_i2c_dev {
+ 	u32 clk_freq_out;
+ 	const struct geni_i2c_clk_fld *clk_fld;
+ 	u32 clk_idx;
++	unsigned long src_freq;
+ 	void *dma_buf;
+ 	size_t xfer_len;
+ 	dma_addr_t dma_addr;
+@@ -206,7 +208,7 @@ static const struct geni_i2c_clk_fld geni_i2c_clk_map_32mhz[] = {
+ static int geni_i2c_clk_map_idx(struct geni_i2c_dev *gi2c)
+ {
+ 	const struct geni_i2c_clk_fld *itr;
+-	unsigned long req_freq, res_freq;
++	unsigned long req_freq;
+ 	int ret;
  
- struct geni_spi_desc {
- 	int (*resources_init)(struct geni_se *se);
--	int (*set_rate)(struct geni_se *se, unsigned long clk_freq);
- 	int (*power_on)(struct geni_se *se);
- 	int (*power_off)(struct geni_se *se);
- };
-@@ -154,9 +152,9 @@ static int get_spi_clk_cfg(unsigned int speed_hz,
- 
- 	dev_dbg(mas->dev, "req %u=>%u sclk %lu, idx %d, div %d\n", speed_hz,
- 				actual_hz, sclk_freq, *clk_idx, *clk_div);
--	ret = dev_pm_opp_set_rate(mas->dev, sclk_freq);
-+	ret = geni_se_set_rate(&mas->se, sclk_freq);
- 	if (ret)
--		dev_err(mas->dev, "dev_pm_opp_set_rate failed %d\n", ret);
-+		dev_err(mas->dev, "geni_se_set_rate failed %d\n", ret);
- 	else
- 		mas->cur_sclk_hz = sclk_freq;
- 
-@@ -836,7 +834,7 @@ static int setup_se_xfer(struct spi_transfer *xfer,
+ 	/*
+@@ -223,14 +225,14 @@ static int geni_i2c_clk_map_idx(struct geni_i2c_dev *gi2c)
  	}
  
- 	/* Speed and bits per word can be overridden per transfer */
--	ret = mas->dev_data->set_rate(&mas->se, xfer->speed_hz);
-+	ret = geni_spi_set_clock_and_bw(&mas->se, xfer->speed_hz);
+ 	ret = geni_se_clk_freq_match(&gi2c->se, req_freq, &gi2c->clk_idx,
+-				     &res_freq, true);
++				     &gi2c->src_freq, true);
  	if (ret)
- 		return ret;
+ 		return dev_err_probe(gi2c->se.dev, ret,
+ 				     "Failed to find SE source clock %lu Hz\n",
+ 				     req_freq);
+-	if (res_freq != req_freq) {
++	if (gi2c->src_freq != req_freq) {
+ 		dev_err(gi2c->se.dev, "Unsupported SE source clock %lu Hz\n",
+-			res_freq);
++			gi2c->src_freq);
+ 		return -EINVAL;
+ 	}
  
-@@ -1234,9 +1232,14 @@ static int spi_geni_runtime_suspend(struct device *dev)
- {
- 	struct spi_controller *spi = dev_get_drvdata(dev);
- 	struct spi_geni_master *mas = spi_controller_get_devdata(spi);
+@@ -255,6 +257,11 @@ static int qcom_geni_i2c_conf(struct geni_se *se, unsigned long freq)
+ 	struct geni_i2c_dev *gi2c = dev_get_drvdata(se->dev);
+ 	const struct geni_i2c_clk_fld *itr = gi2c->clk_fld;
+ 	u32 val;
 +	int ret;
 +
-+	ret = mas->dev_data->power_off ?
-+	      mas->dev_data->power_off(&mas->se) : 0;
++	ret = dev_pm_opp_set_rate(se->dev, gi2c->src_freq);
 +	if (ret)
 +		return ret;
  
--	return mas->dev_data->power_off ?
--	       mas->dev_data->power_off(&mas->se) : 0;
-+	return geni_se_set_rate(&mas->se, 0);
+ 	writel_relaxed(gi2c->clk_idx, gi2c->se.base + SE_GENI_CLK_SEL);
+ 
+@@ -1290,7 +1297,7 @@ static int geni_i2c_runtime_suspend(struct device *dev)
+ 		}
+ 	}
+ 
+-	return 0;
++	return dev_pm_opp_set_rate(dev, 0);
  }
  
- static int spi_geni_runtime_resume(struct device *dev)
-@@ -1251,10 +1254,7 @@ static int spi_geni_runtime_resume(struct device *dev)
+ static int geni_i2c_runtime_resume(struct device *dev)
+@@ -1304,6 +1311,12 @@ static int geni_i2c_runtime_resume(struct device *dev)
  			return ret;
  	}
  
--	if (mas->se.has_opp)
--		return dev_pm_opp_set_rate(mas->dev, mas->cur_sclk_hz);
--
--	return 0;
-+	return geni_se_set_rate(&mas->se, mas->cur_sclk_hz);
- }
++	if (gi2c->src_freq) {
++		ret = dev_pm_opp_set_rate(dev, gi2c->src_freq);
++		if (ret)
++			return ret;
++	}
++
+ 	enable_irq(gi2c->irq);
  
- static int spi_geni_suspend(struct device *dev)
-@@ -1296,14 +1296,12 @@ static const struct dev_pm_ops spi_geni_pm_ops = {
- 
- static const struct geni_spi_desc geni_spi = {
- 	.resources_init = geni_se_resources_init,
--	.set_rate = geni_spi_set_clock_and_bw,
- 	.power_on = geni_se_resources_activate,
- 	.power_off = geni_se_resources_deactivate,
- };
- 
- static const struct geni_spi_desc sa8255p_geni_spi = {
- 	.resources_init = geni_se_domain_attach,
--	.set_rate = geni_se_set_perf_opp,
- };
- 
- static const struct of_device_id spi_geni_dt_match[] = {
+ 	return 0;
 
 -- 
 2.34.1
