@@ -1,67 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009560;
-	b=O2bRuMody1Oi6cS/gU8mZoGf9MQC7wcsniktdCEKJNMSFFJNQX+FVDA1QmEMWf2z4qmN
-	 T8q8htba0/4DqV/agPCXlh7YktkmkNojbnsXma2Zxtw9QHnpszGaJp0lPNAE5IgYIUEpS
-	 gs/ttpl2IhAF9NoLOUxWupuGjOCyuqCyFBcZe0cdsa+syA35tnNp8FlQAFEGIZXoB0iiI
-	 zTn162Bk8+SMQyXQMz57mfJ8VF4bnFkGZJl93iJ5o/m7GeHNnb2bcOqNm9SowAkcP/rQR
-	 oHTq2Ae0WDu9bqyv/4VVTdaxAyH7Gs2tDb+hQogY0mcKVFhZ8cP4v3fBfKRX2FKicgg==
+	t=1797009574;
+	b=tsg7l04M3YfzJGqckCLnXDNEDQbD4Pvo0UrJpgQJrsBF3E9F0GBEqHLBNIndDFSa+0v6
+	 6T0ssJALTPNRPN+/n4UGuEMVIV5K8iytN9XSGm1dc8y9SXF4S6mXgKdDSR2ma1tZBRZvg
+	 nFLG4jXXecz1ksu4UWMBhNsT5R5cDxMsdHUMLdElZWnKT4qfP2F952b2/3fnx4bRHVZQo
+	 7xfCP5PUYHXGq+1ek8WlxKjerJiv6trrdfT35sVrIJ2HN6Oz0kJqMhzZWBflM609SqODB
+	 xutVE8jZH4VGSPayIkWbUzVP7oQsihOC1kql12yAJTMQDvl08qcV+JwVj7xscj3W9og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009560;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=f4+hPPcYw1DcN3lRJyc1slzSOmemJmYChxh5xTWQJaM=;
-	b=XbVMBqn/TKWGAr3dRa/3QuFClzW1vZgOIym5C5whE+3InWUFU+v5ybaR/VNOfMqLWmLB
-	 jvAe3LdzutVf4jBalKUF69klYsX6iQLcYD0XGv7XLQZ7h6qgYmkqTPiMKq3XbOMUGWekh
-	 jwG0gxgoBcInvJ1jQzQLDiSiTreijN0LCwgd4NIibP2hDAyUSz9T6w8jpyGdVZB3E/P/N
-	 zYWZpRW+SsPNXffFNbgJPnDRcRtIwyJNRnt0q0dNOt8qZIqMKf/ClxatYtLq4v90x/f7r
-	 AdOz1gBE7/aUZOxlO3arbOOoWV49FxcrSfResO/x49hii07fuAxoF6f8jNe4vR3nIZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009574;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ScN9IqYDDTYJHzsgQ7WP2Hw3Fc0H7azX0lFXfujxisk=;
+	b=O0qsyI1YIXZo7dymH04gJvYMFZh6ARFyBKXXkXF2V4003MUd3gb4QwbQUUT/GT4N6z7U
+	 QrJiFTQTQ2/TKyMY9SqZysf62lwP6XTCXWSncnhnmnY0J2T0ayq3vOfvqvxtKRCPmjbrF
+	 ut+iJzACFg42pIY4ddfwu5NSd/rB/wYwT9N7jXblz+MHEsprfT0URkmVP33aziohFK4X8
+	 sseTy9M+aK4uKYlXJcxHsTXbwxvz5wbmoU6BdiaGsfu+KPP5W6K0TJ4a0kK1LqGzAKQbx
+	 56JCRSiKabpdd84liZbXliuPm1nqynFV66KFtN8Tppq62dQ0u7nIeA6yeKcsd5Pg8lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dolcini.it;
-	spf=pass smtp.mailfrom=dolcini.it;
-	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=NMIXyo7+;
-	arc=none smtp.remote-ip=217.194.8.81
-Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="An/vPzuX";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDB7F606A325;
-	Fri, 11 Dec 2026 17:19:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDB7F606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F4DF606A33F;
+	Fri, 11 Dec 2026 17:19:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=NMIXyo7+
-Received: from francesco-nb.. (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
-	by mail11.truemail.it (Postfix) with ESMTPA id A2082234C9;
-	Fri, 11 Dec 2026 18:19:17 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1797009558;
-	bh=f4+hPPcYw1DcN3lRJyc1slzSOmemJmYChxh5xTWQJaM=; h=From:To:Subject;
-	b=NMIXyo7+O4u74b95l92irlVYCe58dSqZcbJOVn5Vi/v5iwJklioLxps42oTSZRmQX
-	 e0WZBKbtjS3PVGPY7bFlprrMlob3jb6GQ24nTxXR+fJCxQS/7IRXoJ/Touchkt3k+n
-	 OxUHvhex2sZamVFb/qyBfqlHizfc8sJmy8cdcSoExeci1rFu1XJiqHytkz4tSJiPS/
-	 Jf8AWUS2YhaZPtrZSCbil68s+kuGh89l0TkePR+JFIefF56WkNufKWYi4heRSP1DvB
-	 3fMeboQyGs0vjlEx41dpZ0bs5EhCC6aSkjyS6bSthuWN4ijJTwJXTb8l+imXs/4Ff8
-	 lUdwX/nSSKzXA==
-From: Francesco Dolcini <francesco@dolcini.it>
-To: Nishanth Menon <nm@ti.com>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Tero Kristo <kristo@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Francesco Dolcini <francesco.dolcini@toradex.com>,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v1 2/8] arm64: dts: ti: k3-am62-verdin: Fix carrier board pin comments
-Date: Fri, 11 Dec 2026 18:17:37 +0100
-Message-ID: <20261211171745.213077-3-francesco@dolcini.it>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261211171745.213077-1-francesco@dolcini.it>
-References: <20261211171745.213077-1-francesco@dolcini.it>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=An/vPzuX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27E071F0156F;
+	Fri, 11 Dec 2026 17:19:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797009574;
+	bh=ScN9IqYDDTYJHzsgQ7WP2Hw3Fc0H7azX0lFXfujxisk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=An/vPzuXIIQz0fPqR6PZm7r34fTMMQjDPORJy2cdDZu8PSGB8fk/pvXguLV319HdM
+	 6NkWEOZp9bIuDH6XG0BlMogs1T5Juw7S9ushbIpMeZNp4n3TB+hG/tVldFWbdx5/YQ
+	 SfDrZ4hwqLY+dTmhkSkxiHQ+oHEz77dfWqgrQX4ZT334+fyNF4uEtwDN+aRqyOBjqB
+	 9etHOKU7y4MsJDAk+Y0xNKz5h6gRSVn6IopGB0pzH32NfCsV7mVIP7RNQkZJUxJ/qK
+	 XTjev85z5+5+JXyRNoSG6ozzwtvlu5pTRU0quNIu6xaq5cZRekOlZRj8y84qIZmcz4
+	 Nf+ks3gq3h6cA==
+Message-ID: <14f85d20-f813-4351-b1eb-4645fc635dc3@kernel.org>
+Date: Fri, 11 Dec 2026 18:19:25 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,72 +51,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] mm: shmem: don't expose 'deny' and 'force' via the
+ kernel command line
+To: Baolin Wang <baolin.wang@linux.alibaba.com>, hughd@google.com,
+ ziy@nvidia.com
+Cc: liam@infradead.org, nico.pache@linux.dev, ryan.roberts@arm.com,
+ dev.jain@arm.com, baohua@kernel.org, lance.yang@linux.dev,
+ usama.arif@linux.dev, kas@kernel.org, ljs@kernel.org, linux-mm@kvack.org,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <786656ca9f7d56905c1fd5c959c511fe27394d8e.1796980847.git.baolin.wang@linux.alibaba.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <786656ca9f7d56905c1fd5c959c511fe27394d8e.1796980847.git.baolin.wang@linux.alibaba.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-From: Francesco Dolcini <francesco.dolcini@toradex.com>
+On 12/11/26 10:24, Baolin Wang wrote:
+> Based on the previous discussion with Lorenzo[1], the 'deny' and 'force'
+> options are testing-only configurations and shouldn't be exposed via the
+> shmem kernel command line.
+> 
+> Additionally, these boot-time settings were already broken: 'deny' was
+> reset to 'never' by shmem_init(), while 'force' normally failed validation
+> because huge_shmem_orders_inherit had not yet been initialized.
+> 
+> So drop these debug options from the shmem kernel command line and update
+> the documentation accordingly. They remain available through the
+> top-level 'shmem_enabled' interface.
+> 
+> On parsing failure, fall back to 'never' rather than the configured
+> default, so rejecting 'deny' does not unexpectedly enable huge pages.
+> Update the documentation to reflect this fallback behavior.
+> 
+> [1] https://lore.kernel.org/all/6e4aae7b-2c71-4109-945c-6481efde3636@linux.alibaba.com/
+> Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Reviewed-by: Barry Song <baohua@kernel.org>
+> Signed-off-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+> ---
 
-On Ivy and Zinnia, five LED pin comments carry the wrong ball name:
-pads 0x1a0, 0x1a4, 0x1a8, 0x088 and 0x098 are balls E18, B20, D20, L24
-and U23. On Zinnia, the SODIMM 143 pad in GPIO mode is MCU_GPIO0_11,
-not GPIO0_11, which is the main domain GPIO on SODIMM 54.
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
----
- arch/arm64/boot/dts/ti/k3-am62-verdin-ivy.dtsi    | 10 +++++-----
- arch/arm64/boot/dts/ti/k3-am62-verdin-zinnia.dtsi | 12 ++++++------
- 2 files changed, 11 insertions(+), 11 deletions(-)
-
-diff --git a/arch/arm64/boot/dts/ti/k3-am62-verdin-ivy.dtsi b/arch/arm64/boot/dts/ti/k3-am62-verdin-ivy.dtsi
-index 5f248da99545..1995b69a63d5 100644
---- a/arch/arm64/boot/dts/ti/k3-am62-verdin-ivy.dtsi
-+++ b/arch/arm64/boot/dts/ti/k3-am62-verdin-ivy.dtsi
-@@ -231,11 +231,11 @@ &main_pmx0 {
- 	pinctrl_ivy_leds: ivy-leds-default-pins {
- 		pinctrl-single,pins = <
- 			AM62X_IOPAD(0x019c, PIN_INPUT, 7) /* (B18) MCASP0_AXR1.GPIO1_9    */ /* SODIMM 36 */
--			AM62X_IOPAD(0x01a0, PIN_INPUT, 7) /* (B20) MCASP0_AXR0.GPIO1_10   */ /* SODIMM 34 */
--			AM62X_IOPAD(0x01a4, PIN_INPUT, 7) /* (A19) MCASP0_ACLKX.GPIO1_11  */ /* SODIMM 30 */
--			AM62X_IOPAD(0x01a8, PIN_INPUT, 7) /* (A20) MCASP0_AFSX.GPIO1_12   */ /* SODIMM 32 */
--			AM62X_IOPAD(0x0088, PIN_INPUT, 7) /* (L17) GPMC0_OEn_REn.GPIO0_33 */ /* SODIMM 48 */
--			AM62X_IOPAD(0x0098, PIN_INPUT, 7) /* (R18) GPMC0_WAIT0.GPIO0_37   */ /* SODIMM 44 */
-+			AM62X_IOPAD(0x01a0, PIN_INPUT, 7) /* (E18) MCASP0_AXR0.GPIO1_10   */ /* SODIMM 34 */
-+			AM62X_IOPAD(0x01a4, PIN_INPUT, 7) /* (B20) MCASP0_ACLKX.GPIO1_11  */ /* SODIMM 30 */
-+			AM62X_IOPAD(0x01a8, PIN_INPUT, 7) /* (D20) MCASP0_AFSX.GPIO1_12   */ /* SODIMM 32 */
-+			AM62X_IOPAD(0x0088, PIN_INPUT, 7) /* (L24) GPMC0_OEn_REn.GPIO0_33 */ /* SODIMM 48 */
-+			AM62X_IOPAD(0x0098, PIN_INPUT, 7) /* (U23) GPMC0_WAIT0.GPIO0_37   */ /* SODIMM 44 */
- 			AM62X_IOPAD(0x008c, PIN_INPUT, 7) /* (L25) GPMC0_WEn.GPIO0_34     */ /* SODIMM 46 */
- 			AM62X_IOPAD(0x002c, PIN_INPUT, 7) /* (F23) OSPI0_CSn0.GPIO0_11    */ /* SODIMM 54 */
- 		>;
-diff --git a/arch/arm64/boot/dts/ti/k3-am62-verdin-zinnia.dtsi b/arch/arm64/boot/dts/ti/k3-am62-verdin-zinnia.dtsi
-index f399764b05cf..560513920afc 100644
---- a/arch/arm64/boot/dts/ti/k3-am62-verdin-zinnia.dtsi
-+++ b/arch/arm64/boot/dts/ti/k3-am62-verdin-zinnia.dtsi
-@@ -128,11 +128,11 @@ &main_pmx0 {
- 	pinctrl_zinnia_leds: zinnia-leds-default-pins {
- 		pinctrl-single,pins = <
- 			AM62X_IOPAD(0x019c, PIN_INPUT, 7) /* (B18) MCASP0_AXR1.GPIO1_9    */ /* SODIMM 36 */
--			AM62X_IOPAD(0x01a0, PIN_INPUT, 7) /* (B20) MCASP0_AXR0.GPIO1_10   */ /* SODIMM 34 */
--			AM62X_IOPAD(0x01a4, PIN_INPUT, 7) /* (A19) MCASP0_ACLKX.GPIO1_11  */ /* SODIMM 30 */
--			AM62X_IOPAD(0x01a8, PIN_INPUT, 7) /* (A20) MCASP0_AFSX.GPIO1_12   */ /* SODIMM 32 */
--			AM62X_IOPAD(0x0088, PIN_INPUT, 7) /* (L17) GPMC0_OEn_REn.GPIO0_33 */ /* SODIMM 48 */
--			AM62X_IOPAD(0x0098, PIN_INPUT, 7) /* (R18) GPMC0_WAIT0.GPIO0_37   */ /* SODIMM 44 */
-+			AM62X_IOPAD(0x01a0, PIN_INPUT, 7) /* (E18) MCASP0_AXR0.GPIO1_10   */ /* SODIMM 34 */
-+			AM62X_IOPAD(0x01a4, PIN_INPUT, 7) /* (B20) MCASP0_ACLKX.GPIO1_11  */ /* SODIMM 30 */
-+			AM62X_IOPAD(0x01a8, PIN_INPUT, 7) /* (D20) MCASP0_AFSX.GPIO1_12   */ /* SODIMM 32 */
-+			AM62X_IOPAD(0x0088, PIN_INPUT, 7) /* (L24) GPMC0_OEn_REn.GPIO0_33 */ /* SODIMM 48 */
-+			AM62X_IOPAD(0x0098, PIN_INPUT, 7) /* (U23) GPMC0_WAIT0.GPIO0_37   */ /* SODIMM 44 */
- 			AM62X_IOPAD(0x008c, PIN_INPUT, 7) /* (L25) GPMC0_WEn.GPIO0_34     */ /* SODIMM 46 */
- 			AM62X_IOPAD(0x002c, PIN_INPUT, 7) /* (F23) OSPI0_CSn0.GPIO0_11    */ /* SODIMM 54 */
- 		>;
-@@ -142,7 +142,7 @@ AM62X_IOPAD(0x002c, PIN_INPUT, 7) /* (F23) OSPI0_CSn0.GPIO0_11    */ /* SODIMM 5
- &mcu_pmx0 {
- 	pinctrl_zinnia_spi1_cs0_gpio: mcu-gpio0-11-default-pins {
- 		pinctrl-single,pins = <
--			AM62X_MCU_IOPAD(0x002c, PIN_INPUT, 7) /* (C6) WKUP_UART0_CTSn.GPIO0_11 */ /* SODIMM 143 */
-+			AM62X_MCU_IOPAD(0x002c, PIN_INPUT, 7) /* (C6) WKUP_UART0_CTSn.MCU_GPIO0_11 */ /* SODIMM 143 */
- 		>;
- 	};
- };
 -- 
-2.47.3
+Cheers,
 
+David
