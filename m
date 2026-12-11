@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007852;
-	b=czzrlp06mAnVefa1avJCRSLzzuYdBy2hY1aRT12xHT6jBwpnPAPii8A3QcfJMqYhcqfj
-	 FiNxCuJBrdveygktTFqHtzErlCZroX/1vgHXV9iDkCSZUWtbSAW9Qqxxpuzm/rII9iZYU
-	 xLfEx2R++bY3xJbWQe5VIGMuLje8/iwHIUf98PhgLUc3wd/KnNymbM8Grj+wIEEK9AA8d
-	 G/2cckl2khrB9VFoimyu3HrNtpfZx9lv1qYVUtI9GxAqr5pQ8naKz4rzCIw0gDiAaZo7L
-	 o85gD9+Yn0xAWrjpKOM9UYW4hNMNMueaJlZCezqpnOjHjmxLojKnPhj/uoIFQX90ajw==
+	t=1797007967;
+	b=BpwpTNrZJuGrsN5sTKbQDnH0yy5UO6q08znkqoGNiFuIw+MgtqeEsfYUmKJOvAocCp9E
+	 1gsYT29jMF+beuuXxhDc0+SX74VugdnsVB82QlMaJNE//F8iecNPvQPOnWzn45S1KMQje
+	 hoZx9RM0+HShFbZkL17sLG+RdVv0fxksrOTD5MSnROOKCQknDpD6GCT78dvqEDLO+B6mg
+	 ZIgdbh3pCZYGNCBXs7QnUcFdOrCl88kAmqrV7e9OplbxJiZ/9/0RJSH2JLEyngxuA8hPu
+	 ui86dvYhO056xXI1sS6hQMzkZ+NlDoUJZFq+9UMUKiDupj81APCF79DRIxPjP0A7wVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007852;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=bjub5WArEhdGAkPlTlymFsib4QkRJUnuCmQjA2RGZ8s=;
-	b=TQ38Ku4GQSh8M4oT0G6UlGEyA8slPEE0GlxbzBiAWVVPQ6kMRBkBLfdGSnQjanaJh0bt
-	 vnQ3oglalZMhspvbOCMVVDtlNrC30v2pJ2pJTuYvNGcwtPG4gCAcmWEU2VxEn0M9zL0Hi
-	 45E1l2M469Rw1/c8KOBgEYSMQW6g5RmPuBf0hYlNntDmngXF1n8s6r1OOU+zWsXL8wNgq
-	 xOI8EiF+C1LUaLT9/kLwSjb/QmIDWairbOBBFc44ddCvBLVKZYeXpMVI1n4UcmK9AIbqs
-	 994gnjAR4bGjtXPR2tCqgR/KPZ40a+Iw1UpA+Xd0TDhyfhKtMJQKHZheGDjwyDQvd9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007967;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=pwcbkBlVWHteWj+U8ozcjbdLisktbS9PiuvfMCNYPwE=;
+	b=c1aB02k8XGW6EG/hhuWErdYBK6yIBhvi3dH9k+CjdarIq0qIG7idD5zsnqrzPlX+6FHq
+	 cdHYMxNKx1epSUmHH73LqTVAnf9E4TDF/atE7RSE3ULZpXP6QITXb48R4S/gYMn8r41qS
+	 GLMqa6UNMEVehRK3C7Y6Y2oDqsdgEIxam1ViptBgT+LaIiRzYJm+qamRNaJGYTESfLZqb
+	 sj6bGkkQ7HVFnAyPiaBQYZhBv6I0D6zesQ5OfmQf2/cpzx1BY5lE0TRnBJGpczVnPE05r
+	 E50TdkHS4xTF1PJNypcmZijh/SWD2vwTzuFD2EWAPsGj97WSKoL71EQqMD5xJiSCyRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ffNidWf/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MTgQ9Yw5;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30F30606A31A;
-	Fri, 11 Dec 2026 16:50:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0AA5606A31D;
+	Fri, 11 Dec 2026 16:52:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0AA5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ffNidWf/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BE491F01562;
-	Fri, 11 Dec 2026 16:50:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007852;
-	bh=bjub5WArEhdGAkPlTlymFsib4QkRJUnuCmQjA2RGZ8s=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=ffNidWf/PiyQlN6ASsHIlEwn1lsU2vatDTR0Ipq0wZ7npZ8lI8ZA85cAoWSVeWdVA
-	 kutq4pF11XK94Oa8FpfaJPhB+Mvk3Q7GwUnYSRn18IrhxOkT4Y4L6QijXnW5D4Lo2/
-	 yOvJ5WXb906tJV+HSXCDuSoWKtd889KaO8Iy+nH6sGmd9XtRyK1CwTHaa/kGqdoLu0
-	 03L+75Vh2HMHNOXDmP0CjPaMM+erTXnC3rvm3/qmfnpLSkhmSmX7Io9MGXSpl12EUZ
-	 z3/rVuU2A21ANGlJX1QrUogtVcfXOI1+ksT4jgh6SsJFJrurQyD16O15UCAX7h8YLc
-	 NaD8ym1NtanVA==
-Date: Fri, 11 Dec 2026 17:50:49 +0100 (CET)
-From: Jiri Kosina <jikos@kernel.org>
-To: MareDevi <me@maredevi.moe>
-cc: Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
-    linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] HID: quirks: add ALWAYS_POLL quirk for Beiying 8K Wireless
- Receiver
-In-Reply-To: <20261208151726.146069-1-me@maredevi.moe>
-Message-ID: <pp1srs95-86rr-3r07-97r3-o0qo14q1p58q@xreary.bet>
-References: <20261208151726.146069-1-me@maredevi.moe>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MTgQ9Yw5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=pw
+	cbkBlVWHteWj+U8ozcjbdLisktbS9PiuvfMCNYPwE=; b=MTgQ9Yw5jHYmXYY2w3
+	14tvaNzuhNkrxBaO+T5PNIKRVzVFLs6opWkODyZq4HG/OjME5tWWRTHIKOG6EIgb
+	8neDxXUNl99tq9D6ABYR9g3oU1D987/02G3Ou9lbbR+UL45NFupNBOdqOZpSBXcL
+	A0uNlQ7AQGP1BqbPxO5b85hG4=
+Received: from 151-fedora (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD338VBKhxrkZ12PA--.46386S2;
+	Sat, 12 Dec 2026 00:52:18 +0800 (CST)
+From: Zongqi Liu <13343032355@163.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Andy Shevchenko <andy@kernel.org>,
+	linux-staging@lists.linux.dev,
+	linux-fbdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Zongqi Liu <13343032355@163.com>
+Subject: [PATCH v2] staging: fbtft: fix unaligned access in define_fbtft_write_reg
+Date: Sat, 12 Dec 2026 00:52:08 +0800
+Message-ID: <20261211165208.492117-1-13343032355@163.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,31 +62,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD338VBKhxrkZ12PA--.46386S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ArW7Gr4UuF4Dtw4DuF4kZwb_yoW8CF4DpF
+	WqkryqgrZ5Ga1jkwsF9F47ZFy3u39rJFyUGrWfJ3s0vr9FgFZ3XrWkKrykKwnYk397ur43
+	CF1avr1UW3ykAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0p_qXHDUUUUU=
+X-CM-SenderInfo: jprtjkqtqtjjivv6il2tof0z/xtbCzwJ8kWscKkIFigAA3w
 
-On Tue, 8 Dec 2026, MareDevi wrote:
+When 'startbyte' is enabled, the buffer pointer is advanced by one byte
+(buf = par->buf + 1). For 16-bit data types (e.g., u16), this results in
+an unaligned memory access when dereferencing the pointer.
 
-> The Beiying Tech 8K Wireless Receiver (372e:106c, used by the AULA
-> HERO 68 XS and related wireless keyboards) exposes a vendor-defined HID
-> configuration interface (interface 2, usage page 0xff60, EP 0x83 IN,
-> wMaxPacketSize=20).
-> 
-> Without HID_QUIRK_ALWAYS_POLL, usbhid stops polling EP 0x83 while the
-> hidraw node is closed. Unsolicited receiver events accumulate in the
-> endpoint FIFO and subsequent configuration requests fail with repeated
-> "input irq status -75 received" (-EOVERFLOW) errors, causing hidraw /
-> WebHID clients to time out without receiving ACKs.
-> 
-> Adding HID_QUIRK_ALWAYS_POLL keeps EP 0x83 continuously polled,
-> eliminating the -EOVERFLOW errors and restoring reliable hidraw
-> communication.
-> 
-> Cc: stable@vger.kernel.org
-> Signed-off-by: MareDevi <me@maredevi.moe>
+On architectures with strict alignment requirements (such as ARM),
+this causes an alignment fault and a kernel panic.
 
-Applied, thanks.
+Use put_unaligned() to safely write the data regardless of the pointer's
+alignment. The pointer arithmetic itself is left unchanged.
+---
+Changes in v1:
+  - Use put_unaligned() instead of direct pointer dereference for
+    potentially unaligned addresses.
 
+Signed-off-by: Zongqi Liu <13343032355@163.com>
+---
+ drivers/staging/fbtft/fbtft-bus.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/staging/fbtft/fbtft-bus.c b/drivers/staging/fbtft/fbtft-bus.c
+index 30e436ff19e4..4e1d7ba58d01 100644
+--- a/drivers/staging/fbtft/fbtft-bus.c
++++ b/drivers/staging/fbtft/fbtft-bus.c
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0
+ #include <linux/export.h>
+ #include <linux/errno.h>
++#include <linux/unaligned.h>
+ #include <linux/gpio/consumer.h>
+ #include <linux/spi/spi.h>
+ #include "fbtft.h"
+@@ -39,7 +40,7 @@ void func(struct fbtft_par *par, int len, ...)                                \
+ 		offset = 1;                                                   \
+ 	}                                                                     \
+ 									      \
+-	*buf = modifier((data_type)va_arg(args, unsigned int));               \
++	put_unaligned(modifier((data_type)va_arg(args, unsigned int)), buf);  \
+ 	ret = fbtft_write_buf_dc(par, par->buf, sizeof(data_type) + offset,   \
+ 				 0);                                          \
+ 	if (ret < 0)							      \
+@@ -52,8 +53,9 @@ void func(struct fbtft_par *par, int len, ...)                                \
+ 	if (len) {                                                            \
+ 		i = len;                                                      \
+ 		while (i--)						      \
+-			*buf++ = modifier((data_type)va_arg(args,             \
+-							    unsigned int));   \
++			put_unaligned(modifier((data_type)va_arg(args,        \
++						unsigned int)), buf);         \
++			buf++;						      \
+ 		fbtft_write_buf_dc(par, par->buf,			      \
+ 				   len * (sizeof(data_type) + offset), 1);    \
+ 	}                                                                     \
 -- 
-Jiri Kosina
-SUSE Labs
+2.56.1
 
