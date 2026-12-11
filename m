@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.193
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984212;
-	b=LKiqSdxf/aLPIJpMnl6ayQ9FlMqkVEY9ArhQ0PaYDPpWkykMP+t1y5J1xDp503J/tyfa
-	 31vQC/KKkfmc6nkRRN/s10Mhd7ujvJOwbFdNDbQFbaXqXRWW7/tKCEqN4G0JQRd/fks/C
-	 ftTAQzHSTRYvYkhAFQ4AhCrNpkgb9SkLjtOhKg2NhnaDtmkHu5FXZeFI37lFX0/ZI96KM
-	 UAxb1WKRxG9AMAZ0pV40iBUnDT7j/B3fIyjaDlCL8VwtGVDbI0Q0SKaZmvuXPXFOo5epx
-	 dd0T0zWAkBd5K18JoBA+xVjjNar94LJMZG6B/OTBWU6A9ZSkwxdFf4C9eJr3+ZCxA7g==
+	t=1796984216;
+	b=dXe8yZmSz/W36kQuoxOKavfKD5kEPMhZdDKN4yMECjuDyc4gu+oSL95kGgnASQ/pMqTm
+	 L2ssCIO/pQTgSKsXt5AgLOeJkL4kb+e602KSZdl8A7z5TlMLm8A5IFXUaU9wLPtFAnTyR
+	 b6aNE6wmZEs4B/ZhswJc3D1iFflkEIThqhQI5tpYukTJ76C/yGYUPOSEuRn8ooU4c3enG
+	 oHZWhjTceIFLUlCxQqYepyisL4PCdSWtU+aOEbEc9SWTQGAM0DH5lobleoJXO4lO3RsAV
+	 vA6LaDj50/1BY4ZS5rKoxSt1LXHMtRX/RY0rwIAwyd0M+o0JEwkTZ/k/vE6/0/OYSUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984216;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=FbrZ2aL1QErZMhE8ZDDa/HEzH1NTgeSoIa7DC9tScFM=;
-	b=IIWCLL2XfRvO1k7OVJYXh+9OFHyVGTKNjQXS+wvegGxepTH29B6VKvRCDfbyiKbX5cBb
-	 r0OEsbFFuT0I0UYoNKxRwFhhBNoWg90Bk3PGF6T8WzhNRCpxWBmBoauqxpKV0vFi0rMN6
-	 PsdXStTfnZfNMnr4aluTDg95mOS4rtt06UDnaGtOTIXKrVN7S0z8HseE9o0emxKZNQBdO
-	 uMXiW+8ZXTXNrUfX0c+GjpblvEileNtRlPyVVAOusLWtEopStG2c2fKg//sa36IcPuwtw
-	 mq7z+uNs24e0i3e+LwuSK1yxk83aLja6+YRoyO212BFHeqBQmyCwzybmivm/gEdqULg==
+	bh=zDmwpHwB7nNAQkV6Crodmr0iOw+3WKWYkTZ6+0eORNE=;
+	b=fBC9q39rBhIuvsf3bjiSErS/EbX+Zp0BxQxe6//yBztAfgrh02hW3Acepul5Edq6kQgD
+	 BKcgZ+vweRstwBAJjwOPw5Na3aI6LlanU0o7RBHNAd9/zuS5ZTWOGruEq3eQ8eH0vW3VM
+	 VIXcPUrzmXgDThBLQzjib2PQ+fSkCQa7ijnEws6Wmr8K4+cT7ZwqOarkGHcbgtgL4qSrd
+	 W2C8GkYrR6cPBfsDejChF0gbP/FactDV9zwfTOPnciilXVBexxXLFp+cnHmHkD6/54yiC
+	 uDChWSy+vbfWqBsnIal+bjk0MsLYGX6Fsi2Y/PB3gWTVFNIpUfcj8GGMroMLL/yslHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=UCBkamiS;
-	arc=none smtp.remote-ip=115.124.28.217
-Received: from out28-217.mail.aliyun.com (out28-217.mail.aliyun.com [115.124.28.217])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b="hfQI/QWX";
+	arc=none smtp.remote-ip=115.124.28.193
+Received: from out28-193.mail.aliyun.com (out28-193.mail.aliyun.com [115.124.28.193])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E63D606A331;
-	Fri, 11 Dec 2026 10:16:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E63D606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3698606A32D;
+	Fri, 11 Dec 2026 10:16:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3698606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=UCBkamiS
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=hfQI/QWX
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1796984203; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=FbrZ2aL1QErZMhE8ZDDa/HEzH1NTgeSoIa7DC9tScFM=;
-	b=UCBkamiSC6cKIMvaIDdwf5df1TrM1ZSCNJmCW0w8KpjuDtYA2Zp96tmIfLnkIsTIkxyX16xxRI5ZVCTlnbjQCZMS+GhSxKOaDOz7PWl5smXItRQIPCEpRRupmGezL45hHjIeTAVq02XA+ttHvCq+YEd40LP+qSTicapotrXhtIw=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07983882|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0140077-0.00253553-0.983457;FP=12116189435455508171|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034020;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kLbD2Kt_1796984202;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLbD2Kt_1796984202 cluster:ay29)
+	t=1796984206; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=zDmwpHwB7nNAQkV6Crodmr0iOw+3WKWYkTZ6+0eORNE=;
+	b=hfQI/QWXw76IUC2zUZIuy3B/5/64p1q3dM1vNZxmloBrNKEUmpOAjNIFWThf4455RcvtiyCKrRELFSKFrdf0Wq++ITkjYxu8NKCvoU012wNRzF/OWEWVzSldXOytI9IPJG8hsq5N21X4PZaN2o2NMl3LntAEMstMHou8oC9l57k=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436329|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.165291-0.00642883-0.82828;FP=16593311274627617652|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kLYQ7N8_1796984205;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLYQ7N8_1796984205 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Fri, 11 Dec 2026 18:16:42 +0800
+          Fri, 11 Dec 2026 18:16:46 +0800
 From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: sudeep.holla@arm.com
+To: ardb@kernel.org
 Cc: guozh23@xiaopeng.com,
-	arm-scmi@vger.kernel.org,
+	linux-efi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Liu Chao <liuc63@xiaopeng.com>,
 	Guanglei Zhu <zhugl3@xiaopeng.com>
-Subject: [PATCH] firmware: arm_scmi: check the number of update intervals of a sensor
-Date: Fri, 11 Dec 2026 18:16:42 +0800
-Message-ID: <20261211101642.1859582-1-zhugl3@xiaopeng.com>
+Subject: [PATCH] efi/cper: check the context information record before its size is used
+Date: Fri, 11 Dec 2026 18:16:45 +0800
+Message-ID: <20261211101645.1859675-1-zhugl3@xiaopeng.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -66,47 +66,56 @@ Content-Transfer-Encoding: 8bit
 
 From: Liu Chao <liuc63@xiaopeng.com>
 
-The reply to the update intervals request carries a count of the
-intervals it holds, and the driver walks that many entries of the reply
-to fill the interval array of the sensor.  The count is taken from the
-reply itself and is only limited by the number of intervals the sensor
-announced, not by the length of the reply, so a reply with a count larger
-than its payload makes the driver read past the data that came back.
+cper_print_proc_arm() walks the context information records of a
+processor error section and takes the size of each one from the record
+itself:
 
-Reject replies whose interval count does not fit into their payload.
+    for (i = 0; i < proc->context_info_num; i++) {
+            int size = ALIGN(sizeof(*ctx_info) + ctx_info->size, 16);
+
+            printk("%sContext info structure %d:\n", pfx, i);
+            if (len < size) {
+
+The length that is left in the section is only compared afterwards, so a
+record whose count says there is one more entry than the section holds
+makes the driver read the size field past the end of the section, and the
+size is then used to advance the pointer through the record.
+
+Check that the header of the record is inside the section, and that the
+register block it describes fits as well, before either is used.
 
 Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
 Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
 ---
- drivers/firmware/arm_scmi/sensors.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ drivers/firmware/efi/cper-arm.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
 Verified by compiling an x86-64 allmodconfig kernel with this
 change applied (zero warnings).
-Requires an SCMI platform firmware behind a mailbox transport; not exercised at runtime.
-diff --git a/drivers/firmware/arm_scmi/sensors.c b/drivers/firmware/arm_scmi/sensors.c
-index b14bb1146356..df61d63215d6 100644
---- a/drivers/firmware/arm_scmi/sensors.c
-+++ b/drivers/firmware/arm_scmi/sensors.c
-@@ -299,6 +299,18 @@ static int iter_intervals_update_state(struct scmi_iterator_state *st,
- 	st->num_returned = NUM_INTERVALS_RETURNED(flags);
- 	st->num_remaining = NUM_INTERVALS_REMAINING(flags);
+Requires a firmware-generated CPER record with a context information section; not exercised at runtime.
+diff --git a/drivers/firmware/efi/cper-arm.c b/drivers/firmware/efi/cper-arm.c
+index b21cb1232d82..42bfa4f23dd6 100644
+--- a/drivers/firmware/efi/cper-arm.c
++++ b/drivers/firmware/efi/cper-arm.c
+@@ -313,8 +313,17 @@ void cper_print_proc_arm(const char *pfx,
+ 	ctx_info = (struct cper_arm_ctx_info *)err_info;
+ 	max_ctx_type = ARRAY_SIZE(arm_reg_ctx_strs) - 1;
+ 	for (i = 0; i < proc->context_info_num; i++) {
+-		int size = ALIGN(sizeof(*ctx_info) + ctx_info->size, 16);
++		int size;
  
-+	/*
-+	 * The number of intervals is used to walk the reply, so it has
-+	 * to be covered by the length of the reply itself.
-+	 */
-+	if (st->rx_len < sizeof(*r) ||
-+	    st->num_returned >
-+			(st->rx_len - sizeof(*r)) / sizeof(r->intervals[0])) {
-+		dev_err(dev, "Sensor ID:%d advertises too many intervals\n",
-+			s->id);
-+		return -EINVAL;
-+	}
++		if (len < sizeof(*ctx_info) ||
++		    ctx_info->size > len - sizeof(*ctx_info)) {
++			pr_err("%ssection length is too small\n", newpfx);
++			pr_err("%sfirmware-generated error record is incorrect\n",
++			       pfx);
++			return;
++		}
 +
- 	/*
- 	 * Max intervals is not declared previously anywhere so we
- 	 * assume it's returned+remaining on first call.
++		size = ALIGN(sizeof(*ctx_info) + ctx_info->size, 16);
+ 		printk("%sContext info structure %d:\n", pfx, i);
+ 		if (len < size) {
+ 			printk("%ssection length is too small\n", newpfx);
 -- 
 2.50.1
 
