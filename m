@@ -1,78 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.148.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796962035;
-	b=vqFVLgxErVmyMZaVl1MITL6RxYfX6bw8gMS3hap8qacMO9DWICyfBYEQQoXIaCVazPEB
-	 soK09PG+GW6kg13y2nYTcTiAWYXQOM5lab0jP2QbwmBFny8IHr6v4cX+ZsqLOQ3gwfV0S
-	 zq3U44TVN/99HViNnRzNWOORaGIbkZgsmqiVBsaHtQ5Y9Ex682aH9FV7wx/PujwXlMz/g
-	 D4RNhqvY4DyrPoYcQfQxAp/Lyga9YH0TKyDVa9ol79sss4l2LkBZDe0iIw0oNiBisM6vO
-	 mTdFNk9Vr22Tf9r0m2dGqepyQvVIQsybXmDBh67iiSiUGSN7MBuNNBJItRN2eIa79jg==
+	t=1796962187;
+	b=pGwcW5Tt3y1+WsMfBsjeVYOrkqcs1fCTBM2c1z4RE4kQ/v1YcU2rucE1ah8LdzOp1o1t
+	 4j25VIzpdRBuad0Uwq3E4J6X/Y2qizlokLWmS2P/Eq9xcd07p9CmLBD0rDq+tewb19Z5q
+	 BE3SPrgEFfHD9zvNza01gyZ5rCqKgVTwU2BZNe/sy8jp1VMzd24RPaxJ4CvVbZsncu015
+	 SNR6zYHTeoYnk7l/HfH7l0Hl9KPt+vXAZGmm1Nd3CALu0+gTpzMewmua9T73P58lnkmLa
+	 sILvlpe7zSYuX63kJe5vi3AWSWeWOALFD2A7BsPYou6At3W+QkpI+9g6Bhf32AQNEDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796962035;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version;
-	bh=ngcs7EZGzpnoeR3oDXv9qLp5GRxtJ7yPmdW2eOC8LQU=;
-	b=tk6iySoyWwUKiDmBr0Iw+SGNeGMmOE/LQj6hAnNlEW8wUACCyv0hK5J27U5z4tx2MfeC
-	 19bYeMSvjCOvwDzPALo3Qx996Ycpf/To6qf2tOQVn43eepPYLGmxXduG7iRfmuaeTYhRq
-	 eupY46BwVUNSexIA8L6EdLTwdi0gwCUadY/ll8kwOIhQy0cw6IoHPo3hNF3+/peZmFbyj
-	 Ix4v9ut+QK/CD9BUuJoGCJBVCNjhimUGRcREjaH9fYLwZnZIgrRKlfoyt7hpUsCnI8yJN
-	 fQMVpnA8cyUdEAmaBDaJD0/lLnrAe+V/SDTIJSQ4JehIuZiTBnrYlTuDiDx5bcwBTzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796962187;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=G+15RcpF5fuJcQC66HAg9YYkftvxjRaQOo5958Rgecc=;
+	b=lnh2RXS5d3bwD3/6E1ifn3Q7BPQXjDHDExym3QOcUawo2r5OgKy/99gIjZLZXJGu1XlK
+	 jA5+KEzrpTdb4RERR4NqZrhkJaG0Ng732/k4Ok//T+PUXRUkzPzxhB5DftdqG8/rM5K1i
+	 stV+K4XNti2xvTOEgcQ3F78mQvi1mjmeXyMZWgVi9vr9zIKhjRH+kqOMDAMojfrD3Mgya
+	 wnVW/RjtjXAmhxF9z8864hEoW3HXeY2RHz5nCxct/rPKI4ajytGuP/DghGUSOM6pTJe5B
+	 AhDWdhM98tOtfSekfo2BIh7si0ybsU8vxDZDis/RSGY7+ada5J2quDZLvg5IGTwJlXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=marvell.com;
-	spf=pass smtp.mailfrom=marvell.com;
-	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=FkybRttj;
-	arc=none smtp.remote-ip=67.231.148.174
-Received: from mx0a-0016f401.pphosted.com (mx0a-0016f401.pphosted.com [67.231.148.174])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o9UlVGas;
+	arc=none smtp.remote-ip=74.125.227.134
+Received: from mail-pj2-f6.google.com (mail-pj2-f6.google.com [74.125.227.134])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0219F606A31A;
-	Fri, 11 Dec 2026 04:07:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0219F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=marvell.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marvell.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDCA6606A330
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:09:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDCA6606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=FkybRttj
-Received: from pps.filterd (m0431384.ppops.net [127.0.0.1])
-	by mx0a-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB2xdk6682327;
-	Thu, 10 Dec 2026 20:06:59 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pfpt0220; bh=ngcs7EZGzpnoeR3oDXv9qLp5G
-	RxtJ7yPmdW2eOC8LQU=; b=FkybRttjH8Gsa4aIBJXjAJXf7l0S9iKd2egWSI3wN
-	GUucDCx16/vTPuXuHeK77lZP7YU/L5yP2NxP29kVxrKfz4GnrKJeSM6BphjuBnKB
-	ErnNcCo27aCLSfEYYaIzbek5VBZONUNfwLiIsPeLnEQmkRUgctnfElm/qJ54y7KZ
-	xjRB0Vt/YXIuTuUexL0v8iMiDwmDhzpl338Wppc9Q+bTRN81Gdq5yxJ2rLxHDEVy
-	ijsarmPP7JL6vCBhBuyTXnzPz2W3cnpFYsVBUNQJgNSoVdIGmxeGozaQgzKEKiqi
-	sOe7CoVUVQ0z8x/b877OMHvWpuRT1V4+or9Qi3udMSBjA==
-Received: from dc5-exch05.marvell.com ([199.233.59.128])
-	by mx0a-0016f401.pphosted.com (PPS) with ESMTPS id 4jfrsc5a5s-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 20:06:59 -0800 (PST)
-Received: from DC5-EXCH05.marvell.com (10.69.176.209) by
- DC5-EXCH05.marvell.com (10.69.176.209) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.17; Thu, 10 Dec 2026 20:06:58 -0800
-Received: from maili.marvell.com (10.69.176.80) by DC5-EXCH05.marvell.com
- (10.69.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
- Transport; Thu, 10 Dec 2026 20:06:58 -0800
-Received: from rkannoth-OptiPlex-7090 (unknown [10.28.36.165])
-	by maili.marvell.com (Postfix) with SMTP id 476CB3F708F;
-	Thu, 10 Dec 2026 20:06:54 -0800 (PST)
-Date: Fri, 11 Dec 2026 09:36:53 +0530
-From: Ratheesh Kannoth <rkannoth@marvell.com>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-CC: <sgoutham@marvell.com>, <gakula@marvell.com>, <sbhatta@marvell.com>,
-        <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
-        <kuba@kernel.org>, <pabeni@redhat.com>, <jerinj@marvell.com>,
-        <george.cherian@marvell.com>, <netdev@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH net] net: octeontx2-af: Fix potential NULL access during
- reporter cleanup
-Message-ID: <axt23f8ER1RxtNa0@rkannoth-OptiPlex-7090>
-References: <20261210151734.429482-1-liguangshuo@mail.sdu.edu.cn>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o9UlVGas
+Received: by mail-pj2-f6.google.com with SMTP id d9443c01a7336-2f08b80a840so2367915ad.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:09:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796962186; x=1797566986; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G+15RcpF5fuJcQC66HAg9YYkftvxjRaQOo5958Rgecc=;
+        b=o9UlVGas9CIxNUy4TzY1NZ+QQie4JFk3kzGg07FPoNJPuBPJ1XW5/i9dzKRPmB0mC8
+         1QTsLyJmMbc51uu12jSadZl5oqJ2EAHfOcEj0KIWSNNXA4UYhgpZQ/e9USSEdnCYTXgN
+         XuawxjdmfaKyn3Lsk4XjPH4ZK4YIVRCjQdWN5mgXTwTYr2GUgJS00+GiMtP5bXo128xt
+         +PpQnmVplCKLkmEETh6ERF6MQy1NFCUvLdrmq5gUP0agrxyOuD3TiSECJ42IbeIg1oxf
+         pQM1BVI3c3pGLP76qWJ/BK8fi70ewjFXRZwdR1t0r/AcGj0NKSi7ANReyb1xB9xOJ4rZ
+         ABWw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796962186; x=1797566986;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=G+15RcpF5fuJcQC66HAg9YYkftvxjRaQOo5958Rgecc=;
+        b=mTqOB7MtVv3HPpD3cKZP+4xI+npZ0yyiOgt+x8MyTkZw9O4Tidq3CgaCMLHgys9K5K
+         L3EttmcJPiNVaN0J77Hc+fgsHzsuzXXSaJEK+4KBf4VjtvhQIzSe+k2liqjMJVrZe4H1
+         idsG35DObiqmA1/NsgSQnu6soJORxO8QsjpNAbuX40olpu/s7pJBhE1kn+pVOE8u4jGU
+         Nlr5NXHc/gausl9w6KbwP++weKng/5E4zEm0s2R6hk4XMlMM4Fb57m4z5AwojoYHKz9+
+         QhZdv80Q1GL93HGfLpAD/M9/7XAcwuKw4GYU2hD6hAlZZZe8lQMAl9TXNdK6ouVx3c9m
+         7zYw==
+X-Forwarded-Encrypted: i=1; AL+hErG2u4ruYJ9WwVyTlnPy3+Hgq4dgvBolwOkhANZZ0mYIQarzDHPPixEtxGa3RiqmdUIA8R/8t/9NLoW9SK0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z86HkmCP39NFy5Rg2eUW0rMiDB7aYCahCX8ihKE0oB30WfpTGxD
+	NgEaVVQFnUdHGF0Jmpdu2ZlYfI8pHcdDzllXfvuAeRHsjaXU1BHtSPxZ
+X-Gm-Gg: AZFdTZcQKHHxGzMuzu+BqR2RLyRCjqtgu4hRVDhhEJiZiZSDQWIh/6X2HqCv68J+Jp/
+	vw3yld0zrTXggMjPfDvnMrUo8aKvcdtyaCJELKnmSC3/uQsZabvZImWsQZRL/rFzbXqlSZGDuHA
+	f8m8xeLwPYwassSgRply6/naeIZsyGdEWqiMa5HbfA/1VybfLEj55Ae9nbw8V4qVmZZyDvEAVET
+	mmoYlNVvLBIp5L35vmnPCrNF3Ed5ClnO+9p9pVVbDacV9WL42C4E2vc1H3TSKCQH/BmEuSy2J6m
+	/HTABcRsrxhmZ+yNj8XwtrqOso6DDF+7KsgOSkBXlE/bvtz0d83c7Wx7FzjbV9qRbczHTSmc0Hh
+	HuAGwqJL5di+gNPPU0m9r6H+jQH9uK3W5qyUclK9Son4rNiZ4oE00ck5gm1Ka6sqTbkFIGgJS6B
+	8OrCwV7GLhpoC6rcqCLds8rRtYbFis79mQm2+2UPOs70JpE6jO0zpT6u2SThirmHeg1Sc82i7qq
+	sRtPF59AOTXz5XUIWkRrGo7gtDnTnaY00lE8D7FTyG9uW6XMEH3hxuBbeADwUNNyxWgXcsD3NZP
+	TFWl4ScN8eTDAVUDzPuaIDII55EYw7Q11e8S49qn8HEz17NY+H+1ZKjVuuDAM1hafmnLqYKqKtk
+	cg6MWjVyJUWwaitxXz5UM67VUvZ4+AK/BKvzgYvllmdQc6CkASUZtUZjFkGfVi8MnaaI9Arc1i7
+	s=
+X-Received: by 2002:a05:6a21:3285:b0:3e2:278c:297a with SMTP id adf61e73a8af0-41f2ea8202fmr1500874637.6.1796962186218;
+        Thu, 10 Dec 2026 20:09:46 -0800 (PST)
+Received: from localhost.localdomain ([2001:d08:c2:ead1:bb8d:b848:d7b6:f391])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195ca7ea6sm545534a12.25.2026.12.10.20.09.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 20:09:45 -0800 (PST)
+From: Isaac Furqan <isaacfurqan27@gmail.com>
+To: Diogo Sousa <diogogsousa@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>
+Cc: Mario Limonciello <superm1@kernel.org>,
+	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
+	David Glushkov <david.glushkov@sntiq.com>,
+	linux-pci@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] PCI: Disable async suspend for AMD rev 0x62 ACP and HD Audio
+Date: Fri, 11 Dec 2026 12:09:35 +0800
+Message-ID: <20261211040935.8840-1-isaacfurqan27@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261016135042.44914-1-diogogsousa@gmail.com>
+References: <20261016135042.44914-1-diogogsousa@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,72 +104,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261210151734.429482-1-liguangshuo@mail.sdu.edu.cn>
-X-Proofpoint-ORIG-GUID: GR-yCo-EEXsfVQIm1TQdC3s7yqNYe8lN
-X-Authority-Analysis: v=2.4 cv=LK7z05W9 c=1 sm=1 tr=0 ts=6b1b76e3 cx=c_pps
- a=rEv8fa4AjpPjGxpoe8rlIQ==:117 a=rEv8fa4AjpPjGxpoe8rlIQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=l0iWHRpgs5sLHlkKQ1IR:22 a=TtqV-g6YmW1Jfm2GSLaY:22 a=M5GUcnROAAAA:8
- a=VYVOWbzEQ0IPR_AQIEIA:9 a=CjuIK1q_8ugA:10 a=OBjm3rFKGHvpk9ecZwUJ:22
-X-Proofpoint-GUID: GR-yCo-EEXsfVQIm1TQdC3s7yqNYe8lN
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAxNSBTYWx0ZWRfX9UHQvljbh57a
- EDlx632kEE9i6lSTdmAaE9iuFoSDZfaAQKBt1FWkyaqVs+QFEc7UT3GrK9fhJEimXhv+Yxs6xKv
- wGr4m/+z3lO25rzpLePY4hvW3WRYQmW1Vg9ZibKc7zlghJelxKd6Giv0n5M5iA3Y0g6G0h8QqvR
- BSmlHBISEZgaQmFHfv+7FNnqkUR3IlH2o5iatbqIziQNqE2rMC9C6oWOGgYxdhZwvUXbTS75kXq
- 7SPsLPPPa//Zdb3vYW7oKvLtyykLdEXcpbHCo5gIzk9On6Jlv4gf/jQbfiFBWgQ6zmeULoDevF9
- 0oTVgxqO+dm886fcMgJhXV4sBMZPGLSchUv+pvZjrrvdasiAYnWAUx0gaXoumLuLj+q5xIejzsC
- 6dnRC4QmiY6sJsiZcLLWGBgHVVa+9kQoeSOvPKsjhW8BZm76cUvNVOy30QG4m7A1hfLAT0RkUzH
- C+SXCM1L4KkNdzxTy4w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAxNSBTYWx0ZWRfX5gnnL7Tc+xtr
- THcqX7Q0tqKNIlkUNhPv8RgVenM40wtSGW+6rAKIeqru35X1KWExjAAHIYXxVa3RmkFS/LlQA0d
- W4ntlkqO60d00Kq72bikJXJgNTc60pc=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_01,2026-12-09_01,2025-10-01_01
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-10 at 20:47:34, Guangshuo Li (liguangshuo@mail.sdu.edu.cn) wrote:
-> Reporter setup can fail before allocating either reporter container.
-> The shared error path still destroys both containers and dereferences
-> their RAS reporter pointers.
->
-> Check each container before accessing its reporter fields.
->
-> Fixes: f1168d1e207c ("octeontx2-af: Add devlink health reporters for NPA")
-> Fixes: 5ed66306eab6 ("octeontx2-af: Add devlink health reporters for NIX")
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-> ---
->  drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c
-> index c7c7230dc588..246d0d544e01 100644
-> --- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c
-> +++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c
-> @@ -581,7 +581,7 @@ static void rvu_nix_health_reporters_destroy(struct rvu_devlink *rvu_dl)
->
->  	nix_reporters = rvu_dl->rvu_nix_health_reporter;
->
-> -	if (!nix_reporters->rvu_hw_nix_ras_reporter)
-> +	if (!nix_reporters || !nix_reporters->rvu_hw_nix_ras_reporter)
->  		return;
->
->  	rvu_nix_unregister_interrupts(rvu);
-> @@ -1142,7 +1142,7 @@ static void rvu_npa_health_reporters_destroy(struct rvu_devlink *rvu_dl)
->
->  	npa_reporters = rvu_dl->rvu_npa_health_reporter;
->
-> -	if (!npa_reporters->rvu_hw_npa_ras_reporter)
-> +	if (!npa_reporters || !npa_reporters->rvu_hw_npa_ras_reporter)
->  		return;
+On Fri, 16 Oct 2026 14:50:35 +0100, Diogo Sousa wrote:
+> Disable async suspend for both functions, so that the PM core never
+> suspends or resumes them at the same time.
 
-Reviewed-by: Ratheesh Kannoth <rkannoth@marvell.com>
+Same failure on an HP OMEN 16-ap0xxx (Ryzen 9 8945HX, board 8E35,
+ACP 1022:15e2 rev 62 at 07:00.5, HDA 1022:15e3 at 07:00.6, Realtek
+ALC245 codec, s2idle only), CachyOS 7.3.8, pm_async=1:
 
->
->  	rvu_npa_unregister_interrupts(rvu);
->
-> base-commit: b6c8f45ed340f00bf2004d407cf7316fe3e24c48
-> --
-> 2.43.0
->
+  BIOS F.06, without the patch:  16/16 resumes broke HD Audio
+                                 (CORB reset timeout#2, CORBRP = 65535)
+  BIOS F.06, with the patch:     0/7 resumes broke it (5 manual, 2 idle
+                                 auto-suspends, one of them overnight);
+                                 the quirk message is printed for both
+                                 functions
+  BIOS F.13, without the patch:  3/3 resumes broke it
+  BIOS F.13, with the patch:     0/3 resumes broke it
+
+On Mario's BIOS question: F.13 (2026-05-22) is the latest BIOS HP offers
+for this model and it doesn't fix it either, so that's a third vendor
+on its latest firmware. The patch fixes it on both BIOS versions.
+
+Tested-by: Isaac Furqan <isaacfurqan27@gmail.com>
