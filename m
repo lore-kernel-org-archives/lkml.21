@@ -1,57 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011109;
-	b=f/EgporSnSoLAl55mcljbuL2paHDIB2Q89TJUVYokU0cZiSMTb3qWASzJCQU8yhJlRQs
-	 fULES3qTebVJA/XrsboXtqmAuaRqXnauWaw4QXVLugZC8rE6GT03kEoC5pu1Rbc+GrtGY
-	 deYweZSXeLcOESb4LIJpiO3tOxA0MD+87iOJZ35nZXU699fNam6gkWQi7a45bHIoLursV
-	 f13xTKHByvntHAUIiv9IRJAOduKMh9h1WMCPTSp/9UqHEbLyi834zKh5slPRmpjPrazMK
-	 LSKcITAkvFmhvmEgKn/2zkMzu5he1bBzKB1jb4qmV3Y/Gl3kHXGVEMO6eAUeZO0PawQ==
+	t=1797011114;
+	b=fAiRxlkowIH/aX8/57HIjPvkHU1kRpRchgL9qQDmNVQ8NeiHTi4bTw7JJn2Nvsf2Bpl4
+	 KtxSnkHlp1UX9reEL2Bv32p5g2PXLlHXrNQtPGwgNoxGvdtqK1/ya99Eh5MPzGTtCXVE2
+	 ETR243/P7EZc2JjLw99OTtv991ggUigZnp1gS/fcFWm5KBjN2mI3Y6hMgRgx5unctsgI7
+	 CacplzewdQ6IwkIWI+AzLdDc3svzGF0eru29574yRSBznX6cNjIueLvAQTjW+1sekK7f+
+	 I6UfH2goApYH5RSA+dNxV4v3nsS0VWOd5eZ9+pgeKzC2GWtgHgEX1JBJs9Jpb6ZH5yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011109;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=+5ZXYpunjhs+csgdW4JFrn5hisyFO3RCdj026iqZk2Q=;
-	b=c5ZVAuaCtZ5g9UOvEb3M0jHMcMmz/Fl2rjphZdOICJC8BUw48YM9e5SwNg38ZElfidbK
-	 LnGVBOS/8BHm+kKuSk7zko3PmLXZKXpu0qAZm7jYRRSGthRlmguXGyFJ2iPaXAyyxRYnG
-	 nu89qwcn23XCo7pN5qhKGjIuLeMGTdVVPtlXTCu7x7kwfV3DdC3y3fErN3rDGTtfb5NAT
-	 4nCm7+ARXWsPUwzGggcpXKH8StIaKAGz/kRl9lM+7Fd9GDkmV7WgNtyNeKSARf0mrTeH5
-	 XMqeZMi+7bmSO3IBod8vN3BBv29LZ9nXqIYaCl9wS07bGy53YnYZ/ON49rQbwUqkxdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011114;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=Shut1tF73MqongtA7SKUprYaiuBAiVktangeCDd3srY=;
+	b=kAD3JJcI6OedRer9fV09ave+8raUkmg7xhmKoDtz/stZx3R6/v/p9Y2xMP5YFQ/zSkgV
+	 NBHF0R26KebqV1BejEUdfO9PKnwSpdHpfn7pKWw/+NRT3e/R0m+BveQ/3WrN84b8JV0xx
+	 8MlY53XehWT+sjUnhsfvh0h02TCxtHsLvayuLVq9q5roz/QRu3tBXkMWIbIkxli2lnv1X
+	 UpsLvAcE/IAJ7OlZGELs2xyc3sztr+NhalfXOfmFjCfB1LDX4MFKLdhzlvny/7x8jF0sN
+	 JiEsBlQjfMmsaPauPKa7vtOtCPFN50ALLprXjXmgmOWNHtS/H9sR7RjqN115EddU5kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTJulcKJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HuycsI8P;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=keVwJ675;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A497606A680;
-	Fri, 11 Dec 2026 17:45:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A88D460A261A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:45:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A88D460A261A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTJulcKJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CD561F01564;
-	Fri, 11 Dec 2026 17:45:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797011108;
-	bh=+5ZXYpunjhs+csgdW4JFrn5hisyFO3RCdj026iqZk2Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iTJulcKJ2Tkxoion9Vy++fQFezFjj1f8QhlI/AhAMEXXg6Z8wp4DLxzBOYiuEr8im
-	 T+JiP8edvILUziRgXGd8eFvR7wyNqwdPBets9jvNwIZ3r7az8Xr4UpJlrIgU7It5KP
-	 70mPBUgjGtFMUABFLndCBI2Jh6HudiMaPZ3D3GQIA8eU6I7FIAh6IRsKWXhNYC+GG0
-	 C6D4mbL+BsmQLMAcGC0FnqCyiSxjggCKYeWlS0terSQwY0o9XX7pPK0W9B81taoKHB
-	 R3SNsonEhe/I3Rq2IMMHBVwJlVyG8KnMjEy5/u3IxnV2j9wsAiXBw4eMn3h4/kzbcA
-	 9KLTXmkUR2TPQ==
-Message-ID: <sashiko-outbox-264163@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 29/58] selftests/sched: Test cpuset moves in
- deadline_bw_test
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
-Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <14545f6a89de5e760658e92838f428dbceef7bf1.1797008330.git.mathieu.desnoyers@efficios.com>
-References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
- <14545f6a89de5e760658e92838f428dbceef7bf1.1797008330.git.mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HuycsI8P;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=keVwJ675
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBGuBZe787127
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:45:13 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	Shut1tF73MqongtA7SKUprYaiuBAiVktangeCDd3srY=; b=HuycsI8Pf3xBWJxH
+	ha+CNtBGs+U8FX7wEqFYpe+AMRWxgqTNBw8HjcqlPw0J5ONpKQ2auhHdpiuVj/0O
+	T60p6Mxib1/Rj5bSUTTwLGt8jbzjdFLI7UqkV5k3BaEqrXZJdfZx3e7nIgNSgNqm
+	yyVn8vZt8nBb1V3YOEic4/O6KPiZmCAwF6y/4Rf3naRnnl0nHEZGLv/xlyo9vjBw
+	4xx9G1QwHIiukn5gLdObcYHkILosXzK9lN0Ss5GggSkDR/tespz4rhiD2mNo5Tfh
+	K9xXcVZqWpjGkKtIJtnC2hkq72TgGd1v22TZb+jmKrGMb/vVWfgGzfGpR0668hGT
+	ZHgOsA==
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbsv2mw0-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:45:12 +0000 (GMT)
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8b5e3b5daffso1881678b3a.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:45:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797011112; x=1797615912; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Shut1tF73MqongtA7SKUprYaiuBAiVktangeCDd3srY=;
+        b=keVwJ675sdeKi5/25UDr1FzZ+Nt4+UdjLSVfcIEqFPzX7NysHs3y6+vq85f0FJ+PX4
+         duco8mON368Uu20SHDwUQ0gczHW/fbq4UJzv5RGT6rYN38r/j8DKYH4lK1ip5MgQdERC
+         FnPyhFn0ZMGWLp0Bs2CZRUBoQh/RQLBG9TFNoqIMzptvA46EXZR0l/0pSTI+CnBs0dIk
+         /ewtf8q6396WzjGtNQFGpsQRMwTyRslhVTqXQAJ/VSKVqeBi+h0pXxqfJwbCcoh9L//g
+         2+9U0Z2uKMAdaRPqNB9sLT7VpdQm0ftwLh1H1Tgq46e5jpHXY0Eav4oFx5CIaqFbaxbw
+         qOSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797011112; x=1797615912;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Shut1tF73MqongtA7SKUprYaiuBAiVktangeCDd3srY=;
+        b=bYfMHWZPRfcdk9//gw4+PBJOTRhBCOMFGPIDjHNMTtbxV3DSOUkDf8/qYqkmNjCI47
+         ja9aPhabYUvLWsARknNO/Vgnj16Zy+bfektSG/zTpYpp648OsX9F3eJPl+6KlOG8Qq9+
+         +Zfzor1gAzoAygL9W3BOBDRvoTWZB1dbdWaNukzORP4yV0cDChuilPlNhQWX39BX19t7
+         o7DVT8iBGNHLhm7dT2M0hH65QJmqenUg8RrI6EORhFftR2J3Bj76AwHRRG+xsSC42LGj
+         Cb0XO68kaRz+oh0yhe+2EleJRlteS7QHjykdcGPL4UcgMN4Tk3hnbGnOtgyAyp8qk1M1
+         Xzxg==
+X-Forwarded-Encrypted: i=1; AL+hErEXt5dFXC+6NZXb56IkYEVGIH778bmzfjAApf9JC07cuuD3T+3Jz6Fix5QxboTxzPl4aaLf+n6KG6tVlDU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH6aO2tDpzo9Cm3PNUF2J8o2A/0ve4tr7++EdEE8MUvQFjy2Cg7
+	GSRGw1+n/+s/wRI3rgvO6x+P4duxzSxGCn/6uxTjCYsX5hVNUTDrcvVnpEOcbDOuk5lQ/mNbjif
+	J3an/dzf1yLnki9zDEQYPUvtlAcBSS6WJuXMNNAsKNNU7bAltdCV3KQZpXwzDcMkFzes=
+X-Gm-Gg: AZFdTZeebmKgdM+KU3LhlHFx82emNIM0kG4OHFs4bsNLTGuj4+ZSv6leoVQ9MRJgRLy
+	SfimIwSpmA+Zwunmzqz6eW0AgAvGFRFcocHIm6yMZnw4QoWIUVmFxGxJsOW+yDJxYSIkDP8kljn
+	Q8bqwBOLQyDcOmFmDezsUHrrQCQQpB+bBkQy/WDk9+efPm8HkKHhn/J+5WaepnryltRDKF3tDfD
+	KKylDYarxhsuubL5qVaSn2l24m0RZuvOP+VWNrYNRKPUiibeXYnvBaOL626J5guEWvWjHTDgtqe
+	Sld4HUS1UHw0uflEQAi+l0Y05jynlmLmHry9ke/3UkFMN73prUNkSroWpgnld07iIcJvlEVtx94
+	20qSmNCnhhFs+pyLqJvo3hJyVxUj99GjgvrTZe7WMiANAH+Ss2A+F4rlIVmDLq673kS/3JeKe16
+	mQIB8opVc=
+X-Received: by 2002:a05:6a00:39a3:b0:8e0:5ce4:8088 with SMTP id d2e1a72fcca58-8e7c469c2a3mr3456163b3a.6.1797011112159;
+        Fri, 11 Dec 2026 09:45:12 -0800 (PST)
+X-Received: by 2002:a05:6a00:39a3:b0:8e0:5ce4:8088 with SMTP id d2e1a72fcca58-8e7c469c2a3mr3456118b3a.6.1797011111548;
+        Fri, 11 Dec 2026 09:45:11 -0800 (PST)
+Received: from hu-ptalari-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f25506c7sm2236549b3a.42.2026.12.11.09.45.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 09:45:11 -0800 (PST)
+From: Praveen Talari <praveen.talari@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 23:14:33 +0530
+Subject: [PATCH v4 5/8] spi: qcom-geni: Use geni_se_set_rate() for setting
+ source clock frequency
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,200 +117,170 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 17:45:08 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-derive_clk_perf_tbl_from_perf_domain_opp_table-v4-5-7b44d4c13aec@oss.qualcomm.com>
+References: <20261211-derive_clk_perf_tbl_from_perf_domain_opp_table-v4-0-7b44d4c13aec@oss.qualcomm.com>
+In-Reply-To: <20261211-derive_clk_perf_tbl_from_perf_domain_opp_table-v4-0-7b44d4c13aec@oss.qualcomm.com>
+To: konrad.dybcio@oss.qualcomm.com, Sudeep Holla <sudeep.holla@kernel.org>,
+        Cristian Marussi <cristian.marussi@arm.com>,
+        Ulf Hansson <ulfh@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Jiri Slaby <jirislaby@kernel.org>, Mark Brown <broonie@kernel.org>,
+        Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>,
+        Andi Shyti <andi.shyti@kernel.org>
+Cc: mukesh.savaliya@oss.qualcomm.com, chandana.chiluveru@oss.qualcomm.com,
+        arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-serial@vger.kernel.org,
+        linux-spi@vger.kernel.org, linux-i2c@vger.kernel.org,
+        Praveen Talari <praveen.talari@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797011074; l=3817;
+ i=praveen.talari@oss.qualcomm.com; s=20251114; h=from:subject:message-id;
+ bh=JpKjngGfYUvqJpPghdrgR9KC884PF1opbL6Kf96wPf0=;
+ b=Y2QX4GofCBwXBdDa8US+twDlc5yOgKH+foIv6QDi9F9X60hNqgtROKNoqpw4+y+9u6OAJLKL1
+ fjDsDnenriwD4awN7XkQjkmTs3tTVwMvqXL41VwJrbTHJJx2iiXlYER
+X-Developer-Key: i=praveen.talari@oss.qualcomm.com; a=ed25519;
+ pk=NGK/88fjyHXgfhIKwag7+uIytOmyOypvZ/hDFaYPEss=
+X-Proofpoint-GUID: 0ti-k3u_Oi6czdZvktBLViD-ucd8StTU
+X-Authority-Analysis: v=2.4 cv=EttHPicA c=1 sm=1 tr=0 ts=6b1c36a9 cx=c_pps
+ a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=V8jFpX-JU2fdHFI84kkA:9 a=QEXdDO2ut3YA:10
+ a=zc0IvFSfCIW2DFIPzwfm:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA3MCBTYWx0ZWRfXw5o4bpSuroRs
+ 1k610DWLmScpJmIvqfmfSu3QYkGCuLHC6myXQQiAaLs+Z6xEKL5s1q/yscDY7qyvFkvBsJJWSeZ
+ EdO1bBnohK2Y81YGtmmYpq9/iGuQhC8TW07Kf/s6ZFBc0u0+B37odz7pv5ydyZSZ5ftaw02b9KJ
+ Svm3WVyCYy+CZ5JJ4US7iPPQN0NM80dYScjy3pGeJIG/qr+KYx1wFzTnL5jMgmIJ1UIDSkiIt8w
+ 8SHugelc0erMcVU12fxJkmqPFhvKxJggqt4ArimNUGW2scjKAkQCqcKHERyg5bd5e11rXVIpPGf
+ ymyHKSBmpblj8Wbw+pLoBkr47vb+ewoGgzrtGiiuuNAd1nHot+ZXyt4xQa5w81wVTKXHDbPPoKy
+ XauirMYPtPH9Jcs+qMQK/EbjB52jWrP1ZSVizAK3tmu5V3Yp42n4OgBHt7wIBDwLXLcuyeD0+yv
+ U1Bwk16kT9jHf1E0tsw==
+X-Proofpoint-ORIG-GUID: 0ti-k3u_Oi6czdZvktBLViD-ucd8StTU
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA3MCBTYWx0ZWRfXzknq+o9evQ3p
+ YWPYTdsiXvGMhuGRTQsiAqb6XsOR6TvZDs4FFnz29tnUPj8JjY6bZ7A+AVW7JmrgJPX+Op3YYtu
+ oJOXcor4wHu9CqBx5w/fydPItTgBLcI=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_04,2026-12-11_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 phishscore=0 adultscore=0 impostorscore=0 suspectscore=0
+ lowpriorityscore=0 malwarescore=0 clxscore=1015 priorityscore=1501
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612110070
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] selftests/sched: unchecked negative probe() returns cause
-  silent false passes
-- [Low] selftests/sched: random_mix() aliases mix_state[0] onto
-  shm_lock_init() flag
-- [Low] selftests/sched: move_normalized() triggers sysrq-n for
-  DEADLINE_TEST_SYSRQ=3D0
-- [Low] selftests/sched: ignored sysctl write errors and exit status in
-  rebuilder()
-- [Low] selftests/sched: repeated O(ncpus) probe() loops risk 600s
-  kselftest timeout
---
+On the SA8255P platform there is no Linux clock handler for the SE
+source clock, so the driver has no way to look up the source clock
+index and divider needed to fill the GSI CONFIG0 TRE for a requested
+transfer frequency. To work around this, firmware instead exposes the
+SE HW supported source clock frequencies as OPPs on the perf domain
+device.
 
-commit 43ba5af1674c4686b51d81206d41ea37a092a827
-Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+geni_se_domain_attach() now populates clk_perf_tbl from
+the performance-domain OPP table, allowing firmware-managed
+platforms to use geni_se_clk_freq_match().
 
-selftests/sched: Test cpuset moves in deadline_bw_test
+Use geni_se_set_rate() instead of dev_pm_opp_set_rate()
+so clock programming is handled centrally by the GENI core,
+independent of the underlying clock-control mechanism.
 
-This commit adds 26 test cases to deadline_bw_test covering cpuset moves
-of SCHED_DEADLINE tasks (including moves concurrent with sched domain
-rebuilds, policy or affinity changes, wakeups, exits, and sysrq-n, as well
-as isolated CPUs), plus concurrent fair server writes and
-sched_setaffinity() against domain rebuilds.
+Acked-by: Mark Brown <broonie@kernel.org>
+Reviewed-by: Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>
+Signed-off-by: Praveen Talari <praveen.talari@oss.qualcomm.com>
+---
+ drivers/spi/spi-geni-qcom.c | 24 +++++++++++-------------
+ 1 file changed, 11 insertions(+), 13 deletions(-)
 
-> diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/=
-tools/testing/selftests/sched/deadline/deadline_bw_test.c
-> index 662907c6d1550..be4a0b7193a90 100644
-> --- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-> +++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+diff --git a/drivers/spi/spi-geni-qcom.c b/drivers/spi/spi-geni-qcom.c
+index 6dcaa31b3304..66885cfc6e27 100644
+--- a/drivers/spi/spi-geni-qcom.c
++++ b/drivers/spi/spi-geni-qcom.c
+@@ -17,7 +17,6 @@
+ #include <linux/module.h>
+ #include <linux/panic_notifier.h>
+ #include <linux/platform_device.h>
+-#include <linux/pm_opp.h>
+ #include <linux/pm_runtime.h>
+ #include <linux/property.h>
+ #include <linux/soc/qcom/geni-se.h>
+@@ -84,7 +83,6 @@
+ 
+ struct geni_spi_desc {
+ 	int (*resources_init)(struct geni_se *se);
+-	int (*set_rate)(struct geni_se *se, unsigned long clk_freq);
+ 	int (*power_on)(struct geni_se *se);
+ 	int (*power_off)(struct geni_se *se);
+ };
+@@ -154,9 +152,9 @@ static int get_spi_clk_cfg(unsigned int speed_hz,
+ 
+ 	dev_dbg(mas->dev, "req %u=>%u sclk %lu, idx %d, div %d\n", speed_hz,
+ 				actual_hz, sclk_freq, *clk_idx, *clk_div);
+-	ret = dev_pm_opp_set_rate(mas->dev, sclk_freq);
++	ret = geni_se_set_rate(&mas->se, sclk_freq);
+ 	if (ret)
+-		dev_err(mas->dev, "dev_pm_opp_set_rate failed %d\n", ret);
++		dev_err(mas->dev, "geni_se_set_rate failed %d\n", ret);
+ 	else
+ 		mas->cur_sclk_hz = sclk_freq;
+ 
+@@ -836,7 +834,7 @@ static int setup_se_xfer(struct spi_transfer *xfer,
+ 	}
+ 
+ 	/* Speed and bits per word can be overridden per transfer */
+-	ret = mas->dev_data->set_rate(&mas->se, xfer->speed_hz);
++	ret = geni_spi_set_clock_and_bw(&mas->se, xfer->speed_hz);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -1234,9 +1232,14 @@ static int spi_geni_runtime_suspend(struct device *dev)
+ {
+ 	struct spi_controller *spi = dev_get_drvdata(dev);
+ 	struct spi_geni_master *mas = spi_controller_get_devdata(spi);
++	int ret;
++
++	ret = mas->dev_data->power_off ?
++	      mas->dev_data->power_off(&mas->se) : 0;
++	if (ret)
++		return ret;
+ 
+-	return mas->dev_data->power_off ?
+-	       mas->dev_data->power_off(&mas->se) : 0;
++	return geni_se_set_rate(&mas->se, 0);
+ }
+ 
+ static int spi_geni_runtime_resume(struct device *dev)
+@@ -1251,10 +1254,7 @@ static int spi_geni_runtime_resume(struct device *dev)
+ 			return ret;
+ 	}
+ 
+-	if (mas->se.has_opp)
+-		return dev_pm_opp_set_rate(mas->dev, mas->cur_sclk_hz);
+-
+-	return 0;
++	return geni_se_set_rate(&mas->se, mas->cur_sclk_hz);
+ }
+ 
+ static int spi_geni_suspend(struct device *dev)
+@@ -1296,14 +1296,12 @@ static const struct dev_pm_ops spi_geni_pm_ops = {
+ 
+ static const struct geni_spi_desc geni_spi = {
+ 	.resources_init = geni_se_resources_init,
+-	.set_rate = geni_spi_set_clock_and_bw,
+ 	.power_on = geni_se_resources_activate,
+ 	.power_off = geni_se_resources_deactivate,
+ };
+ 
+ static const struct geni_spi_desc sa8255p_geni_spi = {
+ 	.resources_init = geni_se_domain_attach,
+-	.set_rate = geni_se_set_perf_opp,
+ };
+ 
+ static const struct of_device_id spi_geni_dt_match[] = {
 
-[ ... ]
+-- 
+2.34.1
 
-> @@ -2585,6 +2599,69 @@ static pid_t mover(enum mv_mode mode, uint64_t run=
-time)
-> +static int moves(enum mv_mode mode, const char *name)
-> +{
-> +	int base_p, base_r, after_p, after_r, ret =3D KSFT_PASS;
-> +	pid_t pid;
-> +
-> +	base_p =3D probe(cg_p);
-> +	base_r =3D probe(root);
-
-[ ... ]
-
-> +	after_p =3D probe(cg_p);
-> +	after_r =3D probe(root);
-> +	if (ret =3D=3D KSFT_PASS && (after_p !=3D base_p || after_r !=3D base_r=
-)) {
-
-[Severity: Medium]
-Can unchecked negative returns from probe() turn persistent probe failures
-into silent KSFT_PASS results here?
-
-probe() returns -1 on errors such as thread creation failure or a timeout.
-When both the baseline and post-test calls return -1, after_p !=3D base_p
-and after_r !=3D base_r evaluate to false.  The same omission appears in
-move_vs_rebuild(), became_deadline(), move_affinity_changed(),
-move_affinity_became_deadline(), move_died(), move_normalized(), woken(),
-frozen_moved_switched(), and reclaim_moved().
-
-In addition, admits_in() only compares n !=3D want without rejecting n < 0,
-and became_deadline() and woken() classify a -1 baseline as KSFT_SKIP
-instead of failing.  Checking base_p < 0 || base_r < 0 up front and
-rejecting n < 0 in admits_in() would prevent silent false passes.
-
-[ ... ]
-
-> @@ -2726,76 +2933,63 @@ static int move_zero_bw(void)
-
-[ ... ]
-
-> +static pid_t rebuilder(int n)
-> +{
-> +	pid_t pid =3D fork_child("a sysctl writer");
-> +
-> +	if (!pid) {
-> +		char buf[64];
-> +
-> +		if (read_file("/proc/sys/kernel/sched_rt_runtime_us", buf, sizeof(buf)=
-))
-> +			_exit(1);
-> +		while (n-- > 0) {
-> +			write_file("/proc/sys/kernel", "sched_rt_runtime_us", buf);
-> +			sleep_ns(5 * NSEC_PER_MSEC);
-> +		}
-> +		_exit(0);
-> +	}
-> +	return pid;
-> +}
-
-[ ... ]
-
-> @@ -2839,2262 +3029,4512 @@ static pid_t pinned_mover(int threads, int fi=
-fo)
-
-[ ... ]
-
-> +		while (!err && waitpid(writer, &status, WNOHANG) =3D=3D 0) {
-> +			err =3D enter(cg_p, pid);
-> +			if (!err)
-> +				err =3D enter(root, pid);
-> +		}
-
-[Severity: Low]
-Can move_vs_rebuild() silently report KSFT_PASS without triggering any
-sched domain rebuilds?
-
-rebuilder() ignores the return value of write_file(), so if writing
-sched_rt_runtime_us fails before reaching the sysctl handler (for example
-EROFS in a container with read-only /proc/sys), the child still exits 0.
-move_vs_rebuild() also never inspects status after waitpid() reaps writer,
-so even a non-zero exit from rebuilder() goes unnoticed.
-
-[ ... ]
-
-> +	for (i =3D 0; i < 30 && ret =3D=3D KSFT_PASS; i++) {
-
-[ ... ]
-
-> +		} else if (!err && !late.ret) {
-> +			raced++;
-> +			if (admits_in(cg_p, base_p - need, "P, with the three tasks") ||
-> +			    admits_in(root, base_r, "the root domain the tasks left"))
-> +				ret =3D KSFT_FAIL;
-
-[Severity: Low]
-Could calling admits_in(root, ...) inside these multi-iteration loops push
-the suite past the 600-second timeout in settings on high-CPU hosts?
-
-Each probe(root) serially creates, admits, and joins roughly 9 * (ncpus - 1)
-deadline threads plus a 300ms sleep.  Placing it inside the loops of
-became_deadline(), move_affinity_changed(), move_died(), move_normalized(),
-woken(), and move_vs_rebuild() raises full-machine probe(root) calls to
-over 100 per run, which scales poorly on 128-256 CPU systems.
-
-Two smaller contributors in the same patch: move_affinity_became_deadline()
-spawns pinned_mover(2048, 0) even though its steps are sequential with no
-concurrent racer, and server_write_vs_rebuild() runs 300 count-bounded
-partition toggles without a time bound.  Probing root once after each loop
-(or reading total_bw_of()), using pinned_mover(0, 0) in
-move_affinity_became_deadline(), and time-bounding server_write_vs_rebuild()
-would keep runtime predictable.
-
-[ ... ]
-
-> +static int move_normalized(void)
-> +{
-> +	int base_p, base_r, ret =3D KSFT_PASS, i;
-> +	const char *name =3D "move_normalized";
-> +	uint64_t len =3D 0;
-> +
-> +	if (!getenv("DEADLINE_TEST_SYSRQ")) {
-> +		ksft_print_msg("sysrq-n changes the whole system: set DEADLINE_TEST_SY=
-SRQ=3D1\n");
-> +		return KSFT_SKIP;
-> +	}
-
-[Severity: Low]
-Will setting DEADLINE_TEST_SYSRQ=3D0 or an empty string still run sysrq-n?
-
-getenv() returns a non-NULL pointer for any defined variable, so passing
-DEADLINE_TEST_SYSRQ=3D0 to opt out will still write 'n' to
-/proc/sysrq-trigger and demote all non-kernel real-time and deadline tasks
-on the system to SCHED_OTHER.  Comparing the value against "1" would match
-the documented DEADLINE_TEST_SYSRQ=3D1 opt-in.
-
-[ ... ]
-
-> +	if (shm_lock_init()) {
-> +		remove_partition(cg_q);
-> +		return KSFT_SKIP;	/* no shared mutex for the workers */
-> +	}
-
-[ ... ]
-
-> +	mix_state =3D mv_state + 16;
-> +	for (i =3D 0; i <=3D MIX_WORKERS; i++)
-> +		mix_state[i] =3D 0;
-
-[Severity: Low]
-Does mix_state =3D mv_state + 16 alias onto the initialization flag owned by
-shm_lock_init()?
-
-shm_lock_init() stores whether shm_lock is initialized in mv_state[16],
-setting it to 1 just before random_mix() zeroes mix_state[0..MIX_WORKERS].
-While out: currently restores mix_state[0] =3D 1 and random_mix() runs after
-other shm_lock_init() callers, a different test ordering or an early exit
-would cause a later shm_lock_init() to skip recovering and destroying an
-active robust mutex.  Using a non-overlapping offset such as mv_state + 24
-avoids the collision.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797008330.gi=
-t.mathieu.desnoyers@efficios.com?part=3D29
