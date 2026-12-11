@@ -1,47 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009801;
-	b=DVZf8niUrjqT6Zf1jL1Q/9Yvlr9dQb4aIWxvJogX5pcSIUiGUSZxAI5b8tRu/eKLVPKJ
-	 DO4AlsALPd7wKRoY7Y1EHQwzLuAFwmh4x7ynEmslBSZ7v4rEPl3l+LkfszZdtpA/kAT5d
-	 a1jznsuj8vZWs4TZlvZWpntBuyguYGn7PA86KM1eMqy+BpoF6mTJGF2huLMV3N/s5mvs8
-	 5Uh6gXbnzt57G3JRr4O9GnZuYLPrSnng43b+nUiaoatbn36rDMHE/PeoWgvNpLEENRaop
-	 xhK9FCj8jLybvxTW+RDvXulc+4pNjL5sIhtt3JOGv6jukQv5dg4eN2yYLNmd2tvf4dw==
+	t=1797009816;
+	b=bUgw261ReXUq+zAyFXbL1EIlp9ducvEOhE14dduZ/cG8YYKOFHEAE/ztwSsTCLcnWct4
+	 Qky9Ohak7g31OhfYBgzCReXJT/iN9bmfOPxClbPiTnnkVqznmEjPOFHvVGVP1zjmlBpIG
+	 Btji2cUyia1NIdXoDx6FDvoyki1+aF48YbhorroWS89pujHrlpPccGPkodBT4oAzZXXTH
+	 lxQjk5JvVrvXUnXyVgnBvUUZ5cofjKDj3RJpAdEIo9IownlmKGrf/5CUkXXj2Di1Yfe8B
+	 RpKg1sVtHfg9v0VG6u6wFGB5+UhDGF5mv1KPV8Bw9BFTc0yFBk8F/PZ2uXnAwzK8qgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009801;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ScEU1zYR2oOLLNfKBcR48jPgFcMPdJRuOm3yEeKxmoc=;
-	b=ldJJbTcfljxkUkWcJvrpQImtocKYCblk3surH4AD3+4fZcQ2i3hnyvJ24b+pvne0zqB6
-	 4bd6oc/hgh0U1q6H1vrAjD68HoUWRTSlQekKgYz4XhHO8h9SyZOmmPMu0IeNq4VWwImYO
-	 soBs6x8Q52Xm1x8fAx713qJCPShaKJsMpVbS3lQ65EL2KwDWOkA2RTq93wffO3OtVK2Dr
-	 dlbziKAAYxRl60cYWgGiaxift1bJtIoQRko1BcRQfT6yLjUe1gRfg5C8tfy5fpEF+bw4v
-	 SHc75Te2sVu5+qAEJR7fw5Nkc0SzqMD2knevgsvcDZTDPM4MtdGvxRvXsPK/vsm8HcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009816;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=M7ZKSW09ACIShEK/vdzkjmhhyFw/WqfV82bLk+KRmek=;
+	b=16aE4Mdzk/cgNVTGEnL7EBsfrQIWuSHbq3JhiqzgFoIr2S3rF52zqsJOU8W2kjG33sQ+
+	 Y4zNGtTUJkEPKEiU5gMzxYyYHy7tAWAI78TpdZzLhruwiWKcVuR1ZtPc8V5ngfpzpgLCV
+	 mWSDMHmRl4Sw4CEvlmTtIjje/0vtcadvmKlcH9cBAa+v3kqHubh3Kk4OOniu1oteB0sx6
+	 O53oa9Vxz4CikV4ABAJ1E6rf0htDRPFSjq1OGlbdZlGyUkF4xMhyGIO4soU4FItd/uZaX
+	 w2yzgAUnSiAmAjZdYsXoTEEX59mJA2tJvrRWajgdX0cUT12/T7f60YKdYQY2E58U+hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mod9A3dC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--ericchancf.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Imffp6uQ;
+	arc=none smtp.remote-ip=209.85.214.198
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3954606A31A;
-	Fri, 11 Dec 2026 17:23:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A83F606A327
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:23:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A83F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ericchancf.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mod9A3dC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D7A51F01562;
-	Fri, 11 Dec 2026 17:22:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797009801;
-	bh=ScEU1zYR2oOLLNfKBcR48jPgFcMPdJRuOm3yEeKxmoc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=mod9A3dCThRFBcXRleEWVtJLGGqDBFr8ekZINCuW5RfKixmk5U1lTnoGi526AlNk7
-	 VAkw4KXt50qj5agreQlsYdwIAwac0Rfrl+ZcBnpQYPy7neOYtih+rnbnDk3wssp6UQ
-	 jAD7PkkgSKCnWFyih2k+Ekvj37D2Nfe0sooKjk7e0OUMAyBY7JIuEpDnsNuN/zCFHL
-	 WMupl+YoHj54mIJIogkkq0W02VjnkXvqpBwz2JXKlya/NQd4vLVEEkWqJwAqgnANxr
-	 pGIzGItQwet568ItleC6BEyG9GofSsjSCKbq4DcCAw/EgFeIXQyQLHvy4UJHbVMopR
-	 kP+vmpiNIfrbQ==
-Message-ID: <8868c88a-c326-44a9-a53c-193c0966a05d@kernel.org>
-Date: Fri, 11 Dec 2026 18:22:53 +0100
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Imffp6uQ
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f3fd180b58so16077655ad.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:23:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797009815; x=1797614615; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=M7ZKSW09ACIShEK/vdzkjmhhyFw/WqfV82bLk+KRmek=;
+        b=Imffp6uQA0MrcqkAZRsCRBq/4grHGA3kMM7t3iFv37COaxLhOuMyPB2TTnJIFYB+I6
+         +bv/2e5kzkeUu+N4eSR3bEhBSLjJHGnHPEQ3p1odL6J2CvHjR+gDjftx/mwusVPwlxiA
+         PlJvOdxXJZLo86bNah4wRxdMRGhhybDDxpNUPtw2iqvxR2AeWJy0LVpBOJTUTYnQcuL/
+         ZeyzgbfMbGRg3iaoW5OtCsx/8cu0PwOlzSH4j5Gcs3QufirdmytBMeB3vZ842sdWx/4B
+         2+ubn+2lXvsSCGEyV1POF8bB9hoGQxV99XAVApsg1/zdUgISArG8QfUuuCH9H2FAy8UW
+         uYiQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797009815; x=1797614615;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=M7ZKSW09ACIShEK/vdzkjmhhyFw/WqfV82bLk+KRmek=;
+        b=OW8s4hzt6QbLMoT6cPruS8Y5lxgD3t6wkKsl3YE8t+NZcHiVzqwgBgciMAYbeX2KS+
+         QVqtBM0abNGV0xQuecGYN1v7jmm9UGMT625eFxeANgnPCPzMAE1MiRwlxeD2F0M5I8dJ
+         wpFAQQ10kDNlhnm2ALilR8RGqXMZIdDrnyHS8r9uF3zIO/5njsiNeldB4RyHvPRa970j
+         j8KyHVvjt7OE4qJbsK79RkhgshnMwz42xDaaLcI7g3Y4mv8yZ4sD9UdmbVq+LKqkkmOO
+         gVWST1ruLHbNHo0PnZVe/Cih1OQqj10/Ni+SMzH+SGsFhuEuMgSARZQnwq/g14GnP/eQ
+         jmUA==
+X-Forwarded-Encrypted: i=1; AL+hErGXrc4r76ER+eAOWdjMlJevsj11wIJNDjUGUSwMKzz7fFxG49e7w8/dHcgz8dIWNSHgVQJ+Sjljm41moKU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF5m2rgw8pgccf8WACCLDDlKoHLJQemTQz2q7xvdUXf12FyqEMu
+	Ox2ReprR2RPN188Z/TLlNqS/TvjwfHFqWMZFPwK1ub5wa2ETw/4wVdCXaroZS5oERZk5/12e0Xi
+	4DQljoHTNt4sd+B9/Ge08Hg==
+X-Received: from pll17.prod.google.com ([2002:a17:902:c211:b0:2f4:e6:f52d])
+ (user=ericchancf job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:902:c94d:b0:2ee:1fab:158f with SMTP id d9443c01a7336-2f47b9ff6c3mr36098755ad.43.1797009815232;
+ Fri, 11 Dec 2026 09:23:35 -0800 (PST)
+Date: Fri, 11 Dec 2026 17:23:30 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,98 +75,52 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/2] mm: kasan: skip KASAN for GFP_HIGHUSER
-To: Jeff Xu <jeffxu@chromium.org>, Andrew Morton <akpm@linux-foundation.org>,
- Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
- Andrey Ryabinin <ryabinin.a.a@gmail.com>
-Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R . Howlett"
- <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
- Alexander Potapenko <glider@google.com>,
- Andrey Konovalov <andreyknvl@gmail.com>, Dmitry Vyukov <dvyukov@google.com>,
- Vincenzo Frascino <vincenzo.frascino@arm.com>, Marco Elver
- <elver@google.com>, Boris Brezillon <boris.brezillon@collabora.com>,
- Catalin Marinas <catalin.marinas@arm.com>, Chia-I Wu <olvaffe@gmail.com>,
- Dev Jain <dev.jain@arm.com>, Ian Rickards <ian.rickards@arm.com>,
- Jann Horn <jannh@google.com>, Jeff Vander Stoep <jeffv@google.com>,
- Jeff Xu <jeffxu@google.com>, Kees Cook <kees@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>, Peter Collingbourne <peter@pcc.me.uk>,
- =?UTF-8?Q?Pierre-Cl=C3=A9ment_Tosi?= <ptosi@google.com>,
- Ryan Roberts <ryan.roberts@arm.com>, Tomasz Figa <tfiga@chromium.org>,
- Will Deacon <will@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>,
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
- Miklos Szeredi <miklos@szeredi.hu>, Baoquan He <baoquan.he@linux.dev>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pratyush Yadav <pratyush@kernel.org>, Allison Henderson
- <achender@kernel.org>, "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- linux-mm@kvack.org, kasan-dev@googlegroups.com,
- linux-arm-kernel@lists.infradead.org, linux-fsdevel@vger.kernel.org,
- fuse-devel@lists.linux.dev, kexec@lists.infradead.org,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- rds-devel@oss.oracle.com, linux-kernel@vger.kernel.org
-References: <20261211002027.1385448-1-jeffxu@chromium.org>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261211002027.1385448-1-jeffxu@chromium.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261211172333.888319-1-ericchancf@google.com>
+Subject: [PATCH v3 0/3] coresight: Add missing dev_pm_ops to AMBA drivers
+From: Eric Chan <ericchancf@google.com>
+To: Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@linaro.org>, 
+	James Clark <james.clark@linaro.org>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>
+Cc: Leo Yan <leo.yan@arm.com>, Anshuman Khandual <anshuman.khandual@arm.com>, 
+	Sudeep Holla <sudeep.holla@kernel.org>, coresight@lists.linaro.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Eric Chan <ericchancf@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/11/26 01:20, Jeff Xu wrote:
-> Hi all,
-> 
+This series hooks up the missing dev_pm_ops pointers on the TMC, CATU,
+and ETM4x AMBA drivers. When these devices are probed via the AMBA bus,
+the AMBA bus already disables/enables apb_pclk during runtime PM, but
+atclk is left enabled because the AMBA drivers do not set .pm.
 
-Just a note that this is something for after the upcoming merge windows.
+Changes since v2 [1]:
+- Split into 3 separate patches (one per driver) to simplify stable
+  backports (Leo Yan, James Clark).
+- Updated Fixes tags to the corresponding "Support atclk" commits and
+  focused commit messages on atclk, since the AMBA bus already manages
+  apb_pclk (James Clark).
+- Added James Clark's Reviewed-by to all 3 patches.
+- Audited all remaining AMBA drivers under drivers/hwtracing/coresight/
+  (Leo Yan): coresight-cpu-debug and coresight-tnoc only call
+  coresight_get_enable_clocks(dev, &drvdata->pclk, NULL) (no atclk), and
+  coresight_get_enable_clocks() skips pclk when dev_is_amba(dev), so
+  their runtime PM callbacks would be no-ops on AMBA devices. All other
+  AMBA drivers with atclk (etb10, etm3x, funnel, replicator, stm, tpiu)
+  already set .pm.
+
+[1] https://lore.kernel.org/all/20261211155614.730489-1-ericchancf@google.com/
+
+Eric Chan (3):
+  coresight: tmc: Add missing dev_pm_ops to AMBA driver
+  coresight: catu: Add missing dev_pm_ops to AMBA driver
+  coresight: etm4x: Add missing dev_pm_ops to AMBA driver
+
+ drivers/hwtracing/coresight/coresight-catu.c  | 21 +++++++++--------
+ .../coresight/coresight-etm4x-core.c          | 21 +++++++++--------
+ .../hwtracing/coresight/coresight-tmc-core.c  | 23 ++++++++++---------
+ 3 files changed, 34 insertions(+), 31 deletions(-)
 
 -- 
-Cheers,
+2.56.1.987.g2ec0ab4260-goog
 
-David
