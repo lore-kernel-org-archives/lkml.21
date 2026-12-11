@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972597;
-	b=W/tjl3P9HGcDvwOiaE7Ruc+xvWjg3Z8VvI2MbwxBTN/c+IFP2NYAU4TwwNITsBixGUvI
-	 rW1ni3+h+kaLFEKIBbyA2ocXCwam65qO0vjVQ8uMWg8VD3CaraMyC4MC8PuNVekSfuVVP
-	 GSIVIMx1jCCXPXo+sXMQtzvEcIa5JUt/dGf5MxJ6YTmX32Q3+BT5iAWdwAv3U+bOJ5or9
-	 kleB932xGRr5XCNal0swcctct6MJ2TvIfA5V7vFPqOYA83ZqC0wAp2IjQZ6WDF+nB0YkG
-	 YT5HIC73FTbhMTO86q0IiEk6FqjL6F6kZWKS41HBD1y+brKGbNCB+ILk5sObSM6HX5w==
+	t=1796972611;
+	b=40lNlPo9oH1ohpG8Jmwu7Ri7XWJbR/0rJffTE/8WumHueP39ZqijDoYLwJ0DNvs9PSRW
+	 /FC1RnK+2dlu7nDByZ0Q/e8kB1U3X62ZBbTFBJiiO/eySkzzNGw8pj2GQGkJYNIQSp/Xy
+	 jMllvcvk5Bu0norBKcAwvyNRE3a0xTVp15+cXKfzHjboDDYG5Y7wdiFXTluPdPbjcg6sK
+	 VT9gpiBFl3DFhh9JoImeUjVGN7N1WcBcp0V0FozbJEEpyiwPpcv0PXMCeei5sE+W8Zjei
+	 3Gd0zwlse08/R9v3AglKbKIGXW2wcC7CZGO7O+5/cFCOHmTfonaGZqdlykcVmoscQhw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972611;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DeNaqff+sb/0xhQ/ObBG8N5xcg3ShCkwphA9PQ4T0hc=;
-	b=dX3SbnDyy6XVdyFuJixXXnchtyMsnpHn/cS0vrjuWcuyYOThA7hjUiqkivDo/YEWqMte
-	 9lkPQibFCu+JnR4Rkr+9ck0SdHz8L5MYgtA0E4vQatHGGjl41aVFqLTt6FWVWq6Tg/3jM
-	 uoW/50EjjjGqYIeSmodH2DvQ0tVmPRm9kU/wzkd0DkJwDRkeydgQs5bavA4us9VsvxSDp
-	 dLpnq8l6kxJp5xBDW5ZGCcZkzX9eGlaQpW6tjVW/Uga2JJKNfsXKullPOjYkBLlY0bfNP
-	 aD2HQc3GC1c1X9vJVV+ifrEvVeyGKf8QTzGKu7bncBednNlsH41x6DEf3/4/8b19zgQ==
+	bh=dIygrazM8A7VRVeBNr7j5shvL7jYg+28k9hfJUjjfhw=;
+	b=CptMPzU012zfOG1aDccdaSw2sn2ZTENxmwpwfRGGrkuZNwqCgMuTCrP4+8FFzLWHaDeG
+	 C1O6a5xOxF5q4GI7JKED3Es0zy+Umt4J4RYfwPFZP8/WAhwQUwY3J22c5JK5FV9boY7H4
+	 aBGI5TrA6ylZ9PUW9LWDmxHCdYibPBsmTWkoU6d933APgzixUHOPsJqTZZOUEyHscFs3X
+	 /7AW7auprF+SY6rFZ2lH/cAhdrRqNCa5HUTP5FlJYf+k//pj1cgzQqNm77+KA+/6hYFQL
+	 TxlKxW1aqzp/yMDfQwsc11JFHvA6rRF94WWirKQT9uquikb4xOWMLQ81y7DWVsXL1nA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZB7aptPN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KYt1If+5;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B74E9606A334;
-	Fri, 11 Dec 2026 07:03:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 529B2606A33F;
+	Fri, 11 Dec 2026 07:03:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZB7aptPN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KYt1If+5
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972597;
-	b=XahIiCm+ssToS39wH90nILSk3IdVhlTHEyluZZ8MR62JLkJSiBHuV4r7UaxrwlShunbk
-	 tqXLdxW3nYSYDFWfjYYbW5BUk8SNZ73Dkq0Dha3dUup4hCq58cHKbMvHtU6Xl3TZpJdTY
-	 QBQrrbuYiO0CSo6bvnmTVopOpGcolYj0j+nswDMrRFVngJD/fZ97RmqqD/iwJrQamreor
-	 gLL7uYD0CoR5/PO6uGtzxs6+tv69OU84aOi4nXavIf5IokpQOUxaGMGsGQx3bfQdUVP2r
-	 uR9bLzssBEmipIMFoKAqNArsemlLBRG5Cx6qNkzg/jqTx5cg4F8Xq1s+9XASEGeIxqw==
+	t=1796972610;
+	b=jJ4iGISZsfffY9zBPoGRAS0jJP2GM4a56VMb8wResYsV63kyCNjS8zvosrukQ+gj2zox
+	 T7seUXHe5Wjcesim6t/aCyr3C6XWszh5WBQZFvAbYh2CJQ/fymiV+N9sLvIFzDleHbRF9
+	 onEmHjbKk+PdrTyN91juWyJSi94qWFsUP6P6UZHd6svRakVG2+3PoXZIaldBciTBq8c7F
+	 iv9LC1Kjeyi/+DZEwzqkYYgFcMO4vxuphYVQ9oUcatCsUSJT6dQW3i6IEskYbTuDtWMiZ
+	 NE1RpiXR4pYxAjBufv0D3bb7OTa1umvu9gxEfJzxGSq04myyELjiXJna3vglUFa3YcA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972597;
+	c=relaxed/relaxed; t=1796972610;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DeNaqff+sb/0xhQ/ObBG8N5xcg3ShCkwphA9PQ4T0hc=;
-	b=X+2oOJznHo6Ga9oCJayxXErmUZdSDKGkC7u6epQUeiOBeZsOfYCr+BExpcayBFAw8byM
-	 /JN8j+QnTPO0cZljGsggMDyTOAnZ9iKqGaYtn2CZEBkEaZrE2IY6WmnSdOgH0CS1ObC1W
-	 W+z5Ws4hilD7d0vUC7c34rzVzEIEMZvF/4OhxltvlajEfgTmOsdgDcvkPs2Q5L/2X5wy6
-	 ZcvsTdJmKesO7CQ7IEzw8pUTjqIT2KmJetBCEh2KhSeENViEUKeRevgkjAW0FEqj9vs69
-	 qUaUIBurHMGEkWw/Y1tylDsGB2qQ+LO4nv5LDQsnpzUkd3FF0QsCcRjQnWICXAo5jvg==
+	bh=dIygrazM8A7VRVeBNr7j5shvL7jYg+28k9hfJUjjfhw=;
+	b=zQ/+hnr3+mu/hrIMONgzJHT0bmIcc+96GVvesWTSCbukSUr6U74KYAB/o0uuY4pgaU4I
+	 rsXKHkVNtJzi4uZwuwv7K+yQk7DU5VNg0TIJoseeHkmL5BSPw2tbyHzzGJRVsFBjoyyAd
+	 MxhWBW6jsXJo11iA8A0LYrqoUBepcs6Z4S2rI1LBxI+2yIw1Nlqejx0yeXvadhHFIl8r2
+	 YQD1bBYzjry6HOecKt4Wp9zPMM9FxjzZ7bkzIO9oyRe7rjF40Rj2OqMOAkkUbA2C3Vlnp
+	 ndSlUsl0uBlMxX88Hfe3liIFtuaaDv1ODtMKeft6xjQ7nKB950YuK/oYJ8eBMHiyJZA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 019801F00A04;
-	Fri, 11 Dec 2026 07:03:17 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id C9CC01F00A04;
+	Fri, 11 Dec 2026 07:03:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972597;
-	bh=DeNaqff+sb/0xhQ/ObBG8N5xcg3ShCkwphA9PQ4T0hc=;
+	s=k20260515; t=1796972610;
+	bh=dIygrazM8A7VRVeBNr7j5shvL7jYg+28k9hfJUjjfhw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZB7aptPNvEOM77nOS4WH0Hcal8pbrnJgN545eQ7x8c9N8q89ifersl6hMSaw7ohUR
-	 PQGwGgO6fqIlaQ3Culfd8D0pZyZAcG2jawJ/1ydbXv8WcwKJJTR5ccvPZjjPiW0DKB
-	 dB7VEN3Vh6KW0sT1ab4EXxOblC83a+m9Nx0IaR9OHtNrfwjdbsZIJFp6yBKM4Wlhie
-	 jtJV65Sn8LmsEXlRCd8SarWKDaezmilpF3gKfHGc9Ll35drNY8UWbhhW+8BP5uSRNl
-	 Q+e3RAKVb76YSswGF26RNf1oAJGA72+Hrg/0tN3F6mN8HnY6XyemVXrLnBjvjydvYV
-	 tYBe+wt7Vh1Lw==
+	b=KYt1If+5qJc02gnDos6uK5hffytKd0x6DN8ga+BtbsXtiJHFu4iVlfri1QvfN+USi
+	 XQAcfSTWxoylGjTDyl9ZUvweaNPCmdHu2NSy2NpQDWwmKiLiSgOQYS0cA+jExMoCkd
+	 fx6wvbGxTZ+Q9Gwo3tt01436Pd2LQoDx2KLHIltq/Q++3tR8kjOn57XdddWVS4cAFJ
+	 ZOSvNkZrQjNleL6NHOrNZemJU4mHB5S8rUXKcHJbawjENvdq72pKhgfqfEahv5PIGu
+	 yEksLm/GMV/N/VN3b4o2pb3oCz+gXW0OX/TsI3AfY6WOL/kOwpLn8/exkgiMIakOZk
+	 0xIQ5EQ5ia7bQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8202F525C6;
-	Fri, 11 Dec 2026 07:03:16 +0000 (UTC)
-From: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>
-Date: Fri, 11 Dec 2026 02:03:14 -0500
-Subject: [PATCH 2/2] usb: dwc2: Keep the PHY on for host suspend on the
- SF19A2890
+	by lkml.kernel.org (Postfix) with ESMTP id 5C75B525CF;
+	Fri, 11 Dec 2026 07:03:29 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Fri, 11 Dec 2026 08:03:15 +0100
+Subject: [PATCH v2 2/4] ceph: don't read the mdsmap without mdsc->mutex on
+ an MDS peer reset
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,125 +84,115 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-dwc2-suspend-irq-v1-2-f1ef86da4a7d@telaak.dev>
-References: <20261211-dwc2-suspend-irq-v1-0-f1ef86da4a7d@telaak.dev>
-In-Reply-To: <20261211-dwc2-suspend-irq-v1-0-f1ef86da4a7d@telaak.dev>
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Chuanhong Guo <gch981213@gmail.com>, linux-usb@vger.kernel.org, 
- linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Joseph Telaak <joseph@telaak.dev>
+Message-Id: <20261211-ceph-mdsmap-dispatch-stall-v2-2-34a0793914af@clyso.com>
+References: <20261211-ceph-mdsmap-dispatch-stall-v2-0-34a0793914af@clyso.com>
+In-Reply-To: <20261211-ceph-mdsmap-dispatch-stall-v2-0-34a0793914af@clyso.com>
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972595; l=3794;
- i=joseph@telaak.dev; s=20261104; h=from:subject:message-id;
- bh=pJcQi2JbCmDWqVJNRf4/fDIwDKMOtOJPJ9nnzTbkxfY=;
- b=FBb4RUL9mq4qKgA1ptgZNKd3X2FyjOq2atqgS17kQTyBUXAqKrRQ9hqHFM3DLujFdcj71OsRL
- 8+fY2mMpsaACWaViQpZOqD/QEEgqhvVmpYdOalxyMPBaa2ZYBnXFXJ1
-X-Developer-Key: i=joseph@telaak.dev; a=ed25519;
- pk=oQI+UfddlZ0wK2ac4WKOGNjUl1ZEN8j9ZVFSqEDoNP0=
-X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with
- auth_id=1404
-X-Original-From: Joseph Telaak <joseph@telaak.dev>
-Reply-To: joseph@telaak.dev
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972606; l=3252;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=gTSms1rg9kK2iiTvxlYbGCKld5yECc5uDaamd7MLWpI=;
+ b=eCQsHOAV61GmfKCBGAjExKsMW4raOlj/y2iInXcdcDZKXo+2ScCU2+PioMen9qvz90Y4quCD2
+ ZTs6aU9aIw4DWdLV7jmrsziIL1aBtNC8mQYlCUQrRl1NaXxguYMuqzd
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
 Content-Transfer-Encoding: 7bit
 
-From: Joseph Telaak <joseph@telaak.dev>
+From: Xiubo Li <xiubo.li@clyso.com>
 
-When the system suspends in host mode, dwc2_suspend() powers the PHY
-off unless a device below the root hub may wake the system. Powering
-the SF19A2890's PHY off resets it, and the device on the port is lost:
-after resume the port reads disconnected and at full speed. The USB
-core then resets the device, and the first transfer after that fails
-with -EPROTO until the PHY is power cycled again.
+mds_peer_reset() runs from the MDS connection's worker.  It reads
+mdsc->mdsmap without mdsc->mutex, and so does the send_mds_reconnect()
+it calls, for the address it reopens the connection to.
+ceph_mdsc_handle_mdsmap() replaces and frees the map under that mutex,
+so a peer reset racing with a new mdsmap can read a freed map.
 
-The PHY has to be reset whenever the core is, though. If the PHY stays
-out of reset across a dwc2 unbind and bind, the core soft reset in
-probe times out. The PHY driver cannot tell the two apart: suspend and
-remove both go through __dwc2_lowlevel_hw_disable(), which powers the
-PHY off and exits it.
+Read the MDS state under mdsc->mutex in mds_peer_reset(), and copy the
+address in send_mds_reconnect() while it holds mdsc->mutex to check
+the session.  A rank that is no longer in the map is skipped like an
+unregistered session, instead of passing a NULL address to
+ceph_con_open().
 
-Add a host_keep_phy_on parameter that keeps the PHY, and with it the
-core clock, on in host-mode suspend, and set it for the SF19A2890.
-
-On a GL.iNet GL-SFT1200 with a USB stick attached, the stick read back
-the same after each of four suspends and after two unbinds and binds of
-dwc2, where before it was lost after every suspend. With nothing
-attached, five suspends and two unbinds and binds were clean as well.
-
-Fixes: 53150bee132c ("usb: dwc2: Add Siflower SF19A2890 support")
-Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+Fixes: 7e70f0ed9f3e ("ceph: attempt mds reconnect if mds closes our session")
+Fixes: cbcb358b744b ("ceph: skip reconnecting if MDS is not ready")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- drivers/usb/dwc2/core.h    | 7 +++++++
- drivers/usb/dwc2/debugfs.c | 1 +
- drivers/usb/dwc2/hcd.c     | 3 +++
- drivers/usb/dwc2/params.c  | 1 +
- 4 files changed, 12 insertions(+)
+ fs/ceph/mds_client.c | 27 ++++++++++++++++++++++-----
+ 1 file changed, 22 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/usb/dwc2/core.h b/drivers/usb/dwc2/core.h
-index 1495bc75447d..55a342fa2711 100644
---- a/drivers/usb/dwc2/core.h
-+++ b/drivers/usb/dwc2/core.h
-@@ -372,6 +372,12 @@ enum dwc2_ep0_state {
-  *			has to be checked on every interrupt.
-  *			0 - No
-  *			1 - Yes
-+ * @host_keep_phy_on:	Specifies whether to keep the PHY powered when the
-+ *			system suspends in host mode, for PHYs whose power
-+ *			off drops the device on the port.
-+ *			0 - No (power it off unless a device may wake the
-+ *			    system)
-+ *			1 - Yes
-  * @lpm:		Enable LPM support.
-  *			0 - No
-  *			1 - Yes
-@@ -472,6 +478,7 @@ struct dwc2_core_params {
- #define DWC2_POWER_DOWN_PARAM_HIBERNATION	2
- 	bool no_clock_gating;
- 	bool otg_int_unflagged;
-+	bool host_keep_phy_on;
- 
- 	bool lpm;
- 	bool lpm_clock_gating;
-diff --git a/drivers/usb/dwc2/debugfs.c b/drivers/usb/dwc2/debugfs.c
-index 198d92d50f65..9a5a546fd812 100644
---- a/drivers/usb/dwc2/debugfs.c
-+++ b/drivers/usb/dwc2/debugfs.c
-@@ -704,6 +704,7 @@ static int params_show(struct seq_file *seq, void *v)
- 	print_param(seq, p, external_id_pin_ctl);
- 	print_param(seq, p, power_down);
- 	print_param(seq, p, no_clock_gating);
-+	print_param(seq, p, host_keep_phy_on);
- 	print_param(seq, p, lpm);
- 	print_param(seq, p, lpm_clock_gating);
- 	print_param(seq, p, besl);
-diff --git a/drivers/usb/dwc2/hcd.c b/drivers/usb/dwc2/hcd.c
-index 2d1ae507f0ce..05ec15aa8ba4 100644
---- a/drivers/usb/dwc2/hcd.c
-+++ b/drivers/usb/dwc2/hcd.c
-@@ -5769,6 +5769,9 @@ bool dwc2_host_can_poweroff_phy(struct dwc2_hsotg *dwc2)
+diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
+index 1f63ef0736de..f1c025b8b814 100644
+--- a/fs/ceph/mds_client.c
++++ b/fs/ceph/mds_client.c
+@@ -5264,6 +5264,8 @@ static int encode_snap_realms(struct ceph_mds_client *mdsc,
+ static int send_mds_reconnect(struct ceph_mds_client *mdsc,
+ 			      struct ceph_mds_session *session)
  {
- 	struct usb_device *root_hub = dwc2_hsotg_to_hcd(dwc2)->self.root_hub;
++	struct ceph_entity_addr addr;
++	struct ceph_entity_addr *maddr;
+ 	struct ceph_client *cl = mdsc->fsc->client;
+ 	struct ceph_msg *reply;
+ 	int mds = session->s_mds;
+@@ -5310,6 +5312,18 @@ static int send_mds_reconnect(struct ceph_mds_client *mdsc,
+ 		err = -ENOENT;
+ 		goto fail_return;
+ 	}
++	/* the map may be replaced and freed once mdsc->mutex is dropped */
++	maddr = ceph_mdsmap_get_addr(mdsc->mdsmap, mds);
++	if (!maddr) {
++		mutex_unlock(&mdsc->mutex);
++		pr_info_client(cl, "mds%d skipping reconnect, not in mdsmap\n",
++			       mds);
++		mutex_unlock(&session->s_mutex);
++		ceph_msg_put(reply);
++		err = -ENOENT;
++		goto fail_return;
++	}
++	addr = *maddr;
+ 	mutex_unlock(&mdsc->mutex);
  
-+	if (dwc2->params.host_keep_phy_on)
-+		return false;
-+
- 	/* If the controller isn't allowed to wakeup then we can power off. */
- 	if (!device_may_wakeup(dwc2->dev))
- 		return true;
-diff --git a/drivers/usb/dwc2/params.c b/drivers/usb/dwc2/params.c
-index 5d66b5d701eb..2e03ade12be0 100644
---- a/drivers/usb/dwc2/params.c
-+++ b/drivers/usb/dwc2/params.c
-@@ -247,6 +247,7 @@ static void dwc2_set_sf19a2890_params(struct dwc2_hsotg *hsotg)
- 	p->otg_int_unflagged = true;
- 	p->power_down = DWC2_POWER_DOWN_PARAM_NONE;
- 	p->no_clock_gating = true;
-+	p->host_keep_phy_on = true;
- }
+ 	pr_info_client(cl, "mds%d reconnect start\n", mds);
+@@ -5341,9 +5355,7 @@ static int send_mds_reconnect(struct ceph_mds_client *mdsc,
+ 		shrink_dcache_parent(mdsc->fsc->sb->s_root);
  
- static void dwc2_set_stm32f4x9_fsotg_params(struct dwc2_hsotg *hsotg)
+ 	ceph_con_close(&session->s_con);
+-	ceph_con_open(&session->s_con,
+-		      CEPH_ENTITY_TYPE_MDS, mds,
+-		      ceph_mdsmap_get_addr(mdsc->mdsmap, mds));
++	ceph_con_open(&session->s_con, CEPH_ENTITY_TYPE_MDS, mds, &addr);
+ 
+ 	/* replay unsafe requests */
+ 	replay_unsafe_requests(mdsc, session);
+@@ -7239,13 +7251,18 @@ static void mds_peer_reset(struct ceph_connection *con)
+ {
+ 	struct ceph_mds_session *s = con->private;
+ 	struct ceph_mds_client *mdsc = s->s_mdsc;
++	int mds_state;
+ 	int rc;
+ 
+ 	pr_warn_client(mdsc->fsc->client, "mds%d closed our session\n",
+ 		       s->s_mds);
+ 
+-	if (READ_ONCE(mdsc->fsc->mount_state) == CEPH_MOUNT_FENCE_IO ||
+-	    ceph_mdsmap_get_state(mdsc->mdsmap, s->s_mds) < CEPH_MDS_STATE_RECONNECT)
++	if (READ_ONCE(mdsc->fsc->mount_state) == CEPH_MOUNT_FENCE_IO)
++		return;
++	mutex_lock(&mdsc->mutex);
++	mds_state = ceph_mdsmap_get_state(mdsc->mdsmap, s->s_mds);
++	mutex_unlock(&mdsc->mutex);
++	if (mds_state < CEPH_MDS_STATE_RECONNECT)
+ 		return;
+ 
+ 	/*
 
 -- 
-Git-155)
+2.53.0
 
 
