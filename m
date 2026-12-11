@@ -1,80 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000224;
-	b=u1DVUg2t+TuPNdgjlIRhHQumOAie5hQjlpqhyeatUhCqdIDAyWTm7zHfDdUvfeSJifzw
-	 VgvBFXXLxWgeYjATsHRxurij25awToWV2YttFnAKOiEAnrgHNtSwekEKzC0IvNmubWX9B
-	 g6JjupXcKFuIod+jSRSMqFMwObU/wgo0Zvx9QL6evkalC8ZC21v8H7amJnobJ63bxpBD8
-	 KblosRv4/uMTGRwShM+XbVGpzId+Ux1qKKixKZyQaMzOrUsEHb0vAhQY5ycTflxuSCh+U
-	 Ornk7oNbTUKkRBfC1f3UmXVoGzrn2smJMluTiXiSM4jIK8diUH34Min0f+Tp8c0ok/Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000224;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 In-Reply-To:References:MIME-Version:X-Mailer:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=J4ctQOO82Vea8qABbhIc17J6Qgy2pEx6hHmsSrK/Roo=;
-	b=YQQB44iextFrl8PQA+i8Wvkl2FmbwleIcUtUP9a+h+xJ84P+/ZffUxMUPD+4m/obLL3Z
-	 wVHQsKG3SK5IJPry1br5M7EYZ175Iawi4Cm98QdfAgTDrULpUVrSddOUZHhfMsVwNKO9F
-	 GQbx6ZAVnKC8fJPfd9j0Jfr0gsjaYWVZQdnLzIBGZ2p2H2p9AB5J19n+fxIBquq81azwG
-	 MvOXbbXVA8uq1vgrni+edpeilk8TdQZ0GpRVoRPdknkKiawV7fhTPf7VRJY5IRNCQMIZc
-	 UTvaXQZ+lnfhs/g+awQ+aiguujFxJCJVx/7OgsVNwSOzbhZblJ/UJa6z9oU4U+uuytQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=jZm+UGqC;
-	arc=none smtp.remote-ip=162.62.57.49
-Received: from out162-62-57-49.mail.qq.com (out162-62-57-49.mail.qq.com [162.62.57.49])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797000243;
+	b=3lC+4uJli+WkdyvBcQnVR48xfdciSF12EPeTXRabVaD7hhSZFNAGvCs7qp+H7+v0HI+d
+	 KfAlXyRHWUT32tCadw3A08dbVDPnmanAwNI735IIhD0PPySXEzfK44gM3UAbRqxFO464Y
+	 AYiN+qATIcPplRjQJOO0TjaT/yvjGq6CZgVXZxZFPHonOY3rrsrVaXr/qzF7XhuH6DcTM
+	 FZ3+qUn0YOiHez1ooAwqM4D1ZnnCfAAsnbVp/0MhOlQqU6Gmxpm+PPvsTm8g3+nnawoDm
+	 43qJoB06rnR6C+o0/YYikBNLskNNZaDh9y3YIs9oDd96b0papnQoRnGPOreRPxSCK/A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000243;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=1Ke+c40SmxdfNwniUotHRP8hZ9AkzT+3Ac+zJpEmY3Y=;
+	b=AGffACvMzH10OnNwgtF1vzjGI59UoHe0Jndj/i2PQcmgix3feXEmPbvdNhHpfF5lg/ST
+	 x2FsDNJwf212VWy7G1sv76Lq4gK2bhwVIpxLx8YuzbdK6PYXaQkQcW/W3UWVvDqMcDFjG
+	 9atOm2CsypOc8vcxFy6tB/pTNpkDt3yrMfsCJO5xDbsNFBYDWQGgF9jrVT3ody/ACY78E
+	 oKMqCo1bZnMyMRwgHFjE+ZFxZRyzBOvITlNe1DqLzSUc7F9P6GYT05zJ+3BeaiksJc3ZM
+	 mkwOum8ijmSTbRGBu5T9ZaUtiMvijJAcPzz8ZHM2EXiYKbBtwwMGhFUpeO6X8xmHiSA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amarulasolutions.com;
+	spf=pass smtp.mailfrom=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=GEmDNDkX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
+Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDE8C606A31D;
-	Fri, 11 Dec 2026 14:43:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDE8C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48697606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:44:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48697606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=jZm+UGqC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797000205; bh=J4ctQOO82Vea8qABbhIc17J6Qgy2pEx6hHmsSrK/Roo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jZm+UGqCvx8BJDAyTKay29epru2ZsLNBuwfN/KZkDVO0FTtMeljC1MuVzoviXPxjT
-	 ume87wymK3sx4L8tWWAYwVfUbjKlKTgVEWgJnXPAFH3D+j2ML4GKDs2tPEMLrZhMJA
-	 Yi9ib5BJKPe/uwbekBLz/5sRrbzQKPsHn51kZ2iE=
-Received: from archlinux.localdomain ([115.205.249.148])
-	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
-	id AD62E88F; Fri, 11 Dec 2026 22:43:22 +0800
-X-QQ-mid: xmsmtpt1797000202td9g40qoq
-Message-ID: <tencent_D344E036C731354F4FD0FBB8B08E7F0BC907@qq.com>
-X-QQ-XMAILINFO: MllZffuBkEb5NYuhHuuyPL+tVoMjsNrX6AVZexf5btd7/sUDR/a0uIpn3XGZaw
-	 W2XD95WDu+fxUq96mrPbyaSDElvJ1+f3iS8caipCy0S/ivmFiTdlfS8KneKgXEShdovhO4DdtVYt
-	 KqIwweySMx4BKaKybiewfQjiMcbQmL7iS0cHr0FCRfpfGPaIb8Pi+4SmXN5BNMIpzfrWZheU977Q
-	 Y1U081PHJ0Khe9PhJo36Dzoaps/RttsBdIJD0Kx6XdF3GV7zNI5elocm7CV+6X/NcDWkrMr+tG/a
-	 GOL+uAl+8SvaNk5S+Df6BmRrjlXRz8QSb5bnB5kPMEEX9a9lrptlcyNUoH7hQyQft1rlRbdSAi5o
-	 zK3qDPAWVwkHA4bVuxltJUX8HVW1XokPwRu29/6qmfycGcVCLSvPUwdJz5ZQetg9IIrWC0UIoRFY
-	 529rLT4g3xdMbVO+tqL9jrL7/5HtpLBFRIZh4VSSURFrP/zsyD3niRRtS+XaQI0tS/LLEYnWmFLm
-	 4B75e5hRtoj+FaHcBqyMGgXK0811wC5/vOTX6YdQGVb7vE0HUyCJH/cNHZj/cPGKc1UibTDtyseS
-	 4F6PxRg3l4TniIIECgyWPH883nwsfrLIq2Ex+OkZxUJT6bkNPJ8p7u/78kruPrOHYdZd9/FXggZ4
-	 oyyCAL0Ab4w7XPvTxHwDoL8b0rVwekp+gWtsPXU5mF23YvMH44hifCMAB8/Q+H0veZulKm1zkuNT
-	 U19U2TXNwnAUFINaYZXS/mT0julajXYTF4Ko7+KdV/5Qhd92TWH98T7WxxwdBOpr6OqKTI19sW/X
-	 Zbco+GnQnzVzjfrnLRV2lRF+EWxvOJAqaXKvKZor7+klw7fPeOEN9mV7AAgXZ3t+WRVM1FfLlvKM
-	 zsolNjDKV8xtdLWP60A1dgCJbw0M/Swmpyzz0VfdA/utDO8MF1+JMumlXoWxtOlxjcgx088tnQ3M
-	 HT/rdDLayUlqDppkt7/pltVWiX9JZDU4LrnZlnzyLdX7jlNIYYtttaIFtEiqn2nBJBEK0bFwfUx0
-	 q6RIblVv3pnfOk13wfg88FfCFTjGks8Ry00TsReMSjam+2GXWjompzwJYFgpHjtW3toTpliA==
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-From: Miao Tianzhong <3514767322@qq.com>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: Maxwell Doose <maxwell@maxwelld.cc>, Joshua Crofts <crofts@kernel.org>,
- Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, Aurelien Jarno <aurelien@aurel32.net>,
- linux-kernel@vger.kernel.org, Miao Tianzhong <3514767322@qq.com>
-Subject: Re: [PATCH 2/2] iio: adc: add NXP PCF8591 driver
-Date: Fri, 11 Dec 2026 22:44:12 +0800
-X-OQ-MSGID: <179700025274.485.18241968082532312137@qq.com>
-In-Reply-To: <67692b1f-2dbb-48ba-af2c-78890abf157b@roeck-us.net>
-References: <20261211-iio-pcf8591-v1-v1-0-916dc73e6190@qq.com>
- <20261211-iio-pcf8591-v1-v1-2-916dc73e6190@qq.com>
- <bf3a5f90-cf3a-4808-a649-a0739b49356d@kernel.org>
- <DNHX28NG7AG9.221N6RRJAH8X6@maxwelld.cc>
- <67692b1f-2dbb-48ba-af2c-78890abf157b@roeck-us.net>
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=GEmDNDkX
+Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b4e2fcc300so10345107b3.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:44:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797000242; cv=none;
+        d=google.com; s=arc-20260327;
+        b=arNLti6maPJfkvHkfQLQWpbXxUhFF4W1OzbiBUPJSHGAQytaSelEE8tySFiNKRQoyl
+         /ZzDlwdhvmNeJQTLJ9NrsGkCCM3oId2nPJXhQNDuBVPyTQHanV/Pi9o3UjYd1Paf+whu
+         2bPUBWbrwqH3mhkcJkIhKgqqLeMY0tkV5LVQoI7ERSF4jJYRcO+K0lA108XXb3BnpF2a
+         Cu5DDH/e5UN44fCgub8Iigw9WZk7lIxwms8JiPb9fcO6hCF8SWf0vFGYvNJMbC9QuhAK
+         LOgE2okowCaVg4xIRIoWzQGthvb7zifnUo93VrBIfY215bJHxcqyyM8dW0fxgFykzW/W
+         waWg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=1Ke+c40SmxdfNwniUotHRP8hZ9AkzT+3Ac+zJpEmY3Y=;
+        fh=bwGnP/IKvp9iC/ts9eWmXsCYZN+3ivWprBh13hE42Ys=;
+        b=fqJSOwe/pZmjvRkcGw3kVasaue+9p3IXl8KVIIF2xo7B9MlA1BixHj9OxQ/JXpWQOi
+         i5VNPYkXTazCNyuLazfTqrvZ/kR817tnQmipNzs2wdy4c4naRlmjDZW6PROLEl4VvRKn
+         yfpVHZmyY1U8QSR3ySctwN1UD+3Jv1nBWjn8KCcP1vxuXV3KDAGl7x3HPPzlU2D68IqD
+         l5sUaWA1hk6athm6t4cxdfvVYJOGvwKYEWYGhTyksL/OJGbQln35udPkQTtiQYEqsRdD
+         otbm+gYQyjrVePTMJmcjsqc5TCQhWppETTyJeIE/Q+bDbDUo+MG0bY+WqrQAVVB+BNki
+         0HRw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amarulasolutions.com; s=google; t=1797000242; x=1797605042; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1Ke+c40SmxdfNwniUotHRP8hZ9AkzT+3Ac+zJpEmY3Y=;
+        b=GEmDNDkXbIdMctZq34iy7mf/m9JWaamNnh++enAeQf60VqaZi5FhZqRfhRbFc1Fec/
+         4QI630e9T3nQ1KIcPwk1sOQo/+2IC7j+iE3Krg8pGwEDaTBHkAx2o5Rjx5E4cXL+68bd
+         Loza/fwqUZmcYRK5RJifpPjuodzO5LQ0Fm1kY=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797000242; x=1797605042;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1Ke+c40SmxdfNwniUotHRP8hZ9AkzT+3Ac+zJpEmY3Y=;
+        b=AGzcd2MixKMt7D65FMI0G6snfYMOVt7N3Zcrlq2VJu0Ezht6U2W7ltYeTNJ1hOjby9
+         uEgFPOZoK74AIKm1n3hUEqype2RyCk7H+TUYr090+/LKd8WxsyjcpmuxgCAXTEIH0gBv
+         8Q6BeRn+nTzMhRfGxxinfJaVQWLwrXMuf88VgD/EY2FpRhg1VbBKU2B3ZEqT3byeQaFX
+         tiLUxIhRpJUrItmyBFzLqYRENKaMocNKn/1mePD3EeZRomYp7IY13aQPeM4B2AaScJ7g
+         M5rVyJfvRWOEDMfAwDkInISU1pTRlkKDmbofnFIu/+zT6Rakz9V0JuD9J126qSD7JMET
+         QkVQ==
+X-Forwarded-Encrypted: i=1; AL+hErHvJ3rw9Y3Ro8C3qLKZEwYLg9WbSam/JM8G9micGV6ltvxLDOfu6NY3aZz/AvpQ26cLsUV0zXJNhO3K3H0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwF/L/vYQkwm1EZoDwSg2zC6UmFUzW6HnbPdOanOrg36kdh+ns
+	xKwakiQr3+7hzaivTuT5xTYAGGXtlpiqkI+oKvwvRkmr4YhqmA9U59uWeDgpx/xqVNTKHHORYER
+	ifr5hiV3BYWR9OOsm5nWeDREabtYMhD//OmX+fFToyg==
+X-Gm-Gg: AZFdTZcvvvFEHeCfe0AUNNAN/4mtJlS63T9unnj8nt8pz8GqXNJZEzX2V+hR2zWMGlF
+	mYkp53e+YTBZKtqknEKtTuySOU3NpAArlgLe2AR+cfQrjb3v3zbvFxGiKA264ZYDm8Ot/tkSr8w
+	58+eXfUgv4qeBQC0HM7vn0ib7GtXo2MR6zGU7ryWkiVWUuja5/jCNBVdq2/QqYBkE55j4BZewlX
+	dsyz93KSckzf3PK+rF3tvlhLUgiyhWZACcKYDZBhj4OIudvvefQvIusMq1ig9rqfSSfuqKcIr9O
+	z+pdRRUq65XAj0rZ1bjcjJ0/1fzXf4HEJE3v/EmA3V9ulVy3UjWQHRBDZ0JOX0vkhPXCfmcS8aw
+	Af/DsUOLU8ck8Oz0+7TVF6DPsTAEqBv7t/347X+2981T0FniicA56cT68XUqELKHQNmeEjN6dH+
+	CwwrRvj94hL+Fn
+X-Received: by 2002:a05:690c:4cae:b0:8b4:d2c9:6e31 with SMTP id
+ 00721157ae682-8b75eb76669mr12523287b3.109.1797000242350; Fri, 11 Dec 2026
+ 06:44:02 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,34 +102,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: send_mail.py
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+References: <20261202103901.577431-1-dario.binacchi@amarulasolutions.com>
+ <20261202103901.577431-5-dario.binacchi@amarulasolutions.com> <axlyHTzqvNwrLoRA@houat>
+In-Reply-To: <axlyHTzqvNwrLoRA@houat>
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Date: Fri, 11 Dec 2026 15:43:49 +0100
+X-Gm-Features: Aa3M54oSvkWA0qlDwpCtrX4xZTki97himKy7AMpWjSjAdFJ_KHx8NKmS-vY_TYU
+Message-ID: <CABGWkvqoSV6c+Jc1jMxyLyGrW+DLw-3Nrm0xO8JXL_Y8y00svg@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 4/6] drm/mxsfb: Implement hw state readout
+To: Maxime Ripard <mripard@kernel.org>
+Cc: Valeriy.Yatsenko@bshg.com, simon.holesch@bshg.com, 
+	michael@amarulasolutions.com, linux-amarula@amarulasolutions.com, 
+	Leonhard Hesse <leonhard.hesse@bshg.com>, =?UTF-8?Q?M=C3=A0xim_Pedraza_Padilla?= <maximpedraza@gmail.com>, 
+	David Airlie <airlied@gmail.com>, Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Marek Vasut <marex@denx.de>, 
+	Pengutronix Kernel Team <kernel@pengutronix.de>, Sascha Hauer <s.hauer@pengutronix.de>, 
+	Simona Vetter <simona@ffwll.ch>, Stefan Agner <stefan@agner.ch>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org, imx@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Guenter,
+Hi Maxime,
 
-On Fri, Dec 11, 2026 at 06:26:37AM -0800, Guenter Roeck wrote:
-> The common approach here is to refer to the old driver in the
-> header of the new driver, using something like
+On Wed, Dec 9, 2026 at 4:24=E2=80=AFPM Maxime Ripard <mripard@kernel.org> w=
+rote:
 >
-> * Based on drivers/hwmon/pcf8591.c:
-> * Copyright (C) 2001-2004 Aurelien Jarno <aurelien@aurel32.net>
+> Hi,
 >
-> That retains the copyright without claiming authorship.
+> On Wed, Dec 02, 2026 at 11:38:52AM +0100, Dario Binacchi wrote:
+> > +     /* The clock rate is rounded and may not match the one of the mod=
+e */
+> > +     if (!drm_atomic_helper_sro_find_refresh_from_clk(mxsfb->drm, mxsf=
+b->clk,
+> > +                                                      mode->htotal,
+> > +                                                      mode->vtotal,
+> > +                                                      &pixel_clock))
+> > +             return -EINVAL;
+> > +
+> > +     mode->clock =3D DIV_ROUND_CLOSEST(pixel_clock, 1000);
+> > +
+>
+> Why do you need to round things down here? the helper above should make
+> that unnecessary?
 
-Thanks, that is already what the driver does, so I will keep that
-reference in the header and drop the MODULE_AUTHOR() entry for Aurelien.
-I did not work with him on these patches, so no Co-developed-by or
-Signed-off-by is applicable.
+You are right, a plain division is enough. Dropped in v3.
 
-For the Kconfig conflict, I will add a patch which makes
-SENSORS_PCF8591 depend on !PCF8591_ADC, and note the deprecation in the
-hwmon Kconfig help and in Documentation/hwmon/pcf8591.rst, as you
-suggested.
+Thanks and regards,
+Dario
 
-I will send a v2 with these changes and the other review comments
-addressed.
+>
+> Maxime
 
-Thanks,
-Miao Tianzhong
 
+
+--=20
+Dario Binacchi
+Senior Embedded Software Engineer
+M. +39 328 0625246
+dario.binacchi@amarulasolutions.com
+=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=
+=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95
+Amarula Solutions SRL
+ Via Felice Cavallotti 25D, 41012 Carpi, MO, IT
+info@amarulasolutions.com
+www.amarulasolutions.com
