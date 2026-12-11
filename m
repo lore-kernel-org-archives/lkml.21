@@ -1,60 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007351;
-	b=K93Md4jLVjjd45UWzeGvJMNnJbcPeyHpQGtcRncxXZia054NgYPHJLoaLiSU3dH3/Yuj
-	 ExBoqTQClA/wmUAy+Yp3AnaAjk1U4MhWDhdYibzKJkRofa0mG6e0Un4DeyF9nTbps35CJ
-	 O+yg2Yqn+iUaAodbwUbMQs8ocNZ2Jkbs2NOwqpie71/+KXKXUBjAuN4/SozEI6aQS6n1z
-	 SZ4UsP8ln+ys10IoQw67wYduCEEhAU23/n4QRmkDsvKgjQUSV34IeuxEJOHaCZ9VSKFqM
-	 SPtDAix1vmnUYcjvdP2UdXlYNOi4knhfnCncvgD9zFa8TSBfq5m7T2nrAbVkZHzT0BQ==
+	t=1797007361;
+	b=3NDppUMtkXEzvRFnYnkVDdylkITFRAZ7X7Oy5d8nokTFJJGghIsWLQW8LmeGgM36FucZ
+	 mYnuhi3wovNsz8EIh40x773mGcUyG2NCSXKq9aFXITPC8ui9HxO7LPS0BmkeUUux6uL8M
+	 Xp3hadDYBJxoMpm4ivefRxgaTwBY3ZRcneNMyo+mPanU832MCFVktI/XacG0ch4+Ahsrs
+	 YVi54QNnFY4pcxzRcihf41WqBkVLMKMxSYeBodYnvxNTiSTbY/Ha2H+PFmtyQsjR+YIpa
+	 tMYEpBPCa+l4U/2omvyB/7mViCCM4CwU2cnDHNL6LuB98Xsf3t/ETc8c711w5T9i4jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007351;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=XyrJPtveK6X+fIwXYganlA2ycGpBlT0MbijGylwilg4=;
-	b=RvSLKXuzcXC/uWijfuFf1tVFxBoaRltAwzSlW3ent6JHbqRb/JkRT8hZZvoJsoWZRHx9
-	 Eaobl+gOdxvVL1gWzpLddC0+Ciybj6QwdxlpjI4W8JZVoe6CXOpZBhWsi5EDbszSKzO87
-	 8lUZt/4kjdKBFASzYe5DubSZkFqxnvbV9dKvld11OgHVLPeJukr8fBbk2ij/x5WKO8rnp
-	 AGJiZENaSTbnFrG/uglKLHr9YsyDJUORABBBw9fVJr1Ogee2K5XSLb3OLTuK2heKfYfcp
-	 F9o7RhsaeMzhD6OIZsaGf2ImoBdqLxcj4mDwFKfZ1xqp1yGRnA/znVgrOCwCNMiA1BQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007361;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type;
+	bh=bBzmWktq+NNYf69ypFdN5nGBYnWt7idkD6gGiH9khCQ=;
+	b=aOCqCRQdymCOQgjCuGZfXOFhYqdUVHBKke9dMlSYrLNGj68B04H7khKKKl4SJ4Vg3Seh
+	 Ch0D7rUTbNLeKPqQ23wq10YZbLnJ7pfgl38btqPxDQhaqSLJGqpRJx1pRuQG5SFa8dI9H
+	 1cSN09NIJBz92nPF1xnrn0KhrVVdWvp1gn/5TUN0SVhcY3K76fkooDIhdzCrnVvb2fCV4
+	 nmAl2XLpLsvg0C3na5qlkqUddOJXmVYsf3jid/rKLfGkuhMn/xdmZlh3e0EVjScWMEVJH
+	 mV2o4LrXXK+nB2eb5ccQAlq2MK4D769UkltmxqPFGWM3Sw76Nuv4lBPM6XmxtRPghqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBLeMbhx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MGp4utCf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C7AD606A32E;
-	Fri, 11 Dec 2026 16:42:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0E1B606A31A;
+	Fri, 11 Dec 2026 16:42:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBLeMbhx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E4B71F01564;
-	Fri, 11 Dec 2026 16:42:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MGp4utCf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E16E11F01562;
+	Fri, 11 Dec 2026 16:42:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007350;
-	bh=XyrJPtveK6X+fIwXYganlA2ycGpBlT0MbijGylwilg4=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=oBLeMbhxrFP+UvkJCGOIlGrdrq4WstlctBYlwOPZZDvcLKkx0dbYk1bAgiVFq2xN7
-	 jHLv9anmhHq0FHR0NnguarLSgAL29lyNDCLnDn1QfJpKgQYrWvLFIP/dIntbxHAsb7
-	 DerIs/Pv+zM2S1DMj3yLibwbYzVpKaIYydHvIeLUeyz2xJR9rMAg6eAP/9gzsSXTDA
-	 XbvgHP4GhgaupgVItXsPr2LbswJ2UZdtjmZFacBzfQyw5Wg/cVMQBTwbDVICYM0337
-	 HikC3ee6/RHU5gNUHgKRtIYkOOr6y3p/51UeCsWp843+0RkbORxvWASlnTw6xLkYOz
-	 E4O4YbKtrST9w==
-From: Thomas Gleixner <tglx@kernel.org>
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, Jonathan Corbet
- <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Radu Rendec <radu@rendec.net>, Sebastian Andrzej
- Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Paul Burton <paulburton@kernel.org>,
- Paul Cercueil <paul@crapouillou.net>, Marc Zyngier <maz@kernel.org>,
- linux-mips@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH v4] irqchip/ingenic-tcu: Use direct MMIO access in IRQ path
-In-Reply-To: <20261211020457.496198-1-shanshanzhang711@gmail.com>
-References: <8733s5hyeh.ffs@fw13>
- <20261211020457.496198-1-shanshanzhang711@gmail.com>
-Date: Fri, 11 Dec 2026 17:42:27 +0100
-Message-ID: <877bhfhiq4.ffs@fw13>
+	s=k20260515; t=1797007361;
+	bh=bBzmWktq+NNYf69ypFdN5nGBYnWt7idkD6gGiH9khCQ=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=MGp4utCf18cyoqeKlkssbOEIH13t/Nf+TePGcU7d1SzWsD2Vozlx6sOsamyHDFpod
+	 a9QaJCL3cr6+TxvFatv5a4jCB52KUNCQXwFGATC/jFwX8Yu6s45Y1pWW3xNII3S986
+	 u+NZgC6mxz80UsxVcf0TW/qJNJumIfBCQKCbvLbtwF7b7BnDNZOrJ5RwEptyqZcBk6
+	 KjM+19FB/reE7e5r4wVClWTY+dg1Aqwd9Vp88wzTheVJIjcutEwk2puRAiGatcvy9s
+	 gcnRhcwlJLEUEn/mPcSJee3DOR/9BgTgC/ljolvITYxg0HP7CsoqSLTCva5lOCZl+I
+	 Kss+Z4Zhzu+Yw==
+Date: Fri, 11 Dec 2026 17:42:38 +0100 (CET)
+From: Jiri Kosina <jikos@kernel.org>
+To: Ziheng Wei <zihengw03@163.com>
+cc: Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
+    linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] HID: cougar: do not resurrect a zeroed shared object
+In-Reply-To: <20261115080219.910186-1-zihengw03@163.com>
+Message-ID: <018n8s7n-3q27-r550-srro-7598p8r7q82q@xreary.bet>
+References: <20261115080219.910186-1-zihengw03@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,28 +57,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=US-ASCII
 
-On Fri, Dec 11 2026 at 10:04, ShanShanZhang wrote:
-> Changes in v4:
-> - Use the generic irq_gc_mask_disable_reg() callback.
-> - Drop the now-unused select MFD_SYSCON.
-> - Update Documentation/arch/mips/ingenic-tcu.rst.
-> - Correct the commit message hardirq and shared-regmap description.
+On Sun, 15 Nov 2026, Ziheng Wei wrote:
 
-First of all. This does not apply to the irq/drivers branch of the tip tree.
+> cougar_get_shared_data() calls kref_get() on any entry it finds on
+> cougar_udev_list.  The entry itself is removed only from the kref
+> release callback, which runs after the refcount has already reached
+> zero:
+> 
+> 	cougar_remove_shared_data()
+> 	    kref_put(&shared->kref, cougar_release_shared_data)
+> 	        /* refcount is now 0, entry still linked */
+> 	        cougar_release_shared_data()
+> 	            mutex_lock(&cougar_udev_list_lock)
+> 	            list_del(&shared->list)
+> 	            kfree(shared)
+> 
+> A concurrent cougar_get_shared_data() that already holds
+> cougar_udev_list_lock still finds the entry and increments a zero
+> refcount.  refcount_t reports "addition on 0; use-after-free", the
+> release callback then frees the object, and the reviving probe's devres
+> action writes into freed memory.
+> 
+> This was triggered by binding and unbinding two interfaces of the same
+> emulated (uhid) device concurrently through
+> /sys/bus/hid/drivers/cougar/{bind,unbind}.  hid_bus_type does not set
+> bus_type.need_parent_lock, so the two sysfs writes run in parallel on
+> separate CPUs.  KASAN on v7.3.1:
+> 
+> 	refcount_t: addition on 0; use-after-free.
+> 	 cougar_bind_shared_data+0x53b <- cougar_probe <- __hid_device_probe
+> 
+> 	BUG: KASAN: slab-use-after-free in cougar_remove_shared_data+0x5e
+> 	Write of size 4 at addr ffff888013723550
+> 	Allocated by task 534: cougar_bind_shared_data+0x2fb
+> 	Freed by task 176: kfree <- cougar_remove_shared_data+0xba
+> 
+> Use kref_get_unless_zero() and skip an entry that is already being
+> released, as Documentation/core-api/kref.rst describes for lookups,
+> so the probing interface allocates a fresh shared object instead of
+> resurrecting the dying one.
+> 
+> Found by LLM-assisted static analysis, then reproduced with uhid as
+> described above. Not tested with a real Cougar device.
+> 
+> Fixes: b8e759b8f6da ("HID: cougar: Add support for the Cougar 500k Gaming Keyboard")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ziheng Wei <zihengw03@163.com>
 
-> - Reorder the new base declaration per tip-tree rules.
+Applied, thanks.
 
-Secondly I fail to see how this is according to the tip tree rules:
+-- 
+Jiri Kosina
+SUSE Labs
 
->  static int __init ingenic_tcu_irq_init(struct device_node *np,
->  				       struct device_node *parent)
->  {
-> +	void __iomem *base;
->  	struct irq_chip_generic *gc;
->  	struct irq_chip_type *ct;
->  	struct ingenic_tcu *tcu;
-> -	struct regmap *map;
->  	unsigned int i;
->  	int ret, irqs;
