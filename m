@@ -1,82 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003980;
-	b=t4bS82Y5luNASGBJg27P4Oz05Vj+5bw9ImF2lRw1YWr80HlDy0q/deGpg+zUy6tfIVgl
-	 GdUA3DR1Uzfgv912SO9QABwwj6Ks13cnddueP5cgX6QgR3mrPtOOKTsYHnjOHumFVYYa1
-	 AXgc4OjgeYABLZ9JKRVZ8i+k8jVqZUAePXEVnk/oo1NP7cXnQhj+WUfvdZeRoXuJZ6T9l
-	 Zv6GkoEMeAsUM5tSzk84QnhFQkggPKxxJASmYcNRi7WUwOJyWdUa7BNAN2ViJ/+ESIppQ
-	 PzWA/COG5unYLObVqKcsVX3Og0JcarDWBZ2lgSxKfPCc8gHoQk6qY9Rtz76mmfeujVw==
+	t=1797003987;
+	b=21k/oa0QZQToBtuT7IMIPLHFOVzQ49cLOzQZI/FphP/3MPB+t9XoiD5dqB6UEQh6vBqO
+	 o1putDIv1DOB3bh92r0lzfz31uAh3QHYtb14ASek2pPugy83IGJlWQn+CsuyvrTz81wpX
+	 ZT0xdklcDS2V3m88xQT+7bHy4wxvZZ52hH0KjqHLBbY5RkL9Vbbk+6a8x+dJ5gpc5VLav
+	 CkYJeK2jxp4hVCN0TCxNgOn2x6gF6786FHuDYQh3mYEsMHsS4JDUxatdgN6IUvdku7uAT
+	 Nj60wItMYfbgrMQzIzSvLbMv4Fwcoy6rCvfRR4adZVrQk8Cobda6RhioFSZMfRshFow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003980;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=cj3/53HlBWH1ZkWsRn06syxTXbZUtrTyjNksZCl2olk=;
-	b=Kr0QBn3I1xyvtO5flpJNpBoKKqDz4H/c+JjrOlVQOSUNa5cmXkK9hQNxNLFbVTAxtYIA
-	 QDFc5xfkQkSvIhhM8u/v3UGhz2BAtoZAltIGngv2xpRApDUb9xI27/FJmDQ1YX9dnTh4L
-	 0fpJh8GYuv6UYS4eYYHdqS5V6dVBBi6Qy41xgoW0saO/ExzPwrrd2iwLY+BvkuNyzqog5
-	 u01Nl/aQXKHyGB0IOJqcHENx9wNiXRBbQrpHB8t7dGsjHMDQi36aPf6PQDcfVpyblXtvd
-	 wDzlFenhSEVI54kwYCwzw5ibfsBf1JCwJpVKKjrCsoA3niboVk1YATo6wW/CjVdqISw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003987;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=re2zDmahqskgdfBKIzWfILP8giAupDxNTW1heGGgKDs=;
+	b=hVk5ya2rybeU2TQMQ1zAx6KhwLf8ujqIDYWuqnjRyYcCm22caUYhtiuSK5BdP5mdmTYB
+	 XrMYRXTL/w8BEaoKpF63X1ELoVDuBBkWt5nBB+8u8i0k97xQbLb8pfNMasxxcljWsNT3M
+	 AuDCPsEwIvCNiPu4JHTSwbsSuL+wbZj8v5UEh/UgMBrgb+IaH3vxYpRhJm+BDnRde7plH
+	 cDSthRVpNiupAM9HZqnDdQN9MJ2hD5H41PhdS3JXjlaBFiPJCBK9fFWqlVTjJV6ACfd0W
+	 TeS18hWvdff7UrOCZB7EWyDZYj9QNQFQpjENy1mIHXK8GhltGPDSn7tduNYahN9px3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Y1Lcui/b";
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPeR+1E9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89473606A6AF;
-	Fri, 11 Dec 2026 15:46:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89473606A6AF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB630606A6BD;
+	Fri, 11 Dec 2026 15:46:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Y1Lcui/b
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797003980; x=1828539980;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=cj3/53HlBWH1ZkWsRn06syxTXbZUtrTyjNksZCl2olk=;
-  b=Y1Lcui/bm1gsd9U6FPwXLiMu9q9R+KbwA4pZG03ebK7xaHJLQ1ZZlWah
-   tdkGAuje9xpn8WKYUqsNLh5Mp+SCxJnvKtdhuchZ1zvjNuek3oF334EEJ
-   2AdV6esM8xAr7oHL1ttfM6Z6dw/Ucv0hNyNeffpP90P4B3Wa9R6DFZFRU
-   GE1g5ZcuM4Gr3YKVIr2yh3XMq15Hmb15XRURjVCnGuv4dMzHpTNty9eQh
-   0PSNLwYu1HU2FIMY2sJEYvWBvBL3zZ6XqOd/4Gtf8f27gBDHmd90YDuFE
-   hGSReJGQL6TVRW3jAvt9FJx6mOssVe/sAefw9DAsu+RjM1JhNm64OBPV5
-   g==;
-X-CSE-ConnectionGUID: 0XNInQi5Q32H5Nsybm6Fzw==
-X-CSE-MsgGUID: RjQiKUAqS8e0yJ1kAeTXpQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6005777"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="6005777"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:46:17 -0800
-X-CSE-ConnectionGUID: dkjHdzXnTzuO8bzOvIArFw==
-X-CSE-MsgGUID: oTlPV7zoSsCADnO5Ck60vQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="16009965"
-Received: from jf5300-15a101203tc.jf.intel.com (HELO meta-crater2c.jf.intel.com) ([10.54.113.49])
-  by fmviesa008.fm.intel.com with ESMTP; 11 Dec 2026 07:27:04 -0800
-From: Daniel Byrne <daniel1.byrne@intel.com>
-To: Vinod Koul <vkoul@kernel.org>,
-	dmaengine@vger.kernel.org
-Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Frank Li <Frank.Li@kernel.org>,
-	Fenghua Yu <fenghuay@nvidia.com>,
-	linux-kernel@vger.kernel.org,
-	Daniel Byrne <daniel1.byrne@intel.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 09/10] dmaengine: idxd: free the queue interrupt when the percpu_ref setup fails
-Date: Fri, 11 Dec 2026 07:21:12 -0800
-Message-ID: <20261211152113.597556-10-daniel1.byrne@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211152113.597556-1-daniel1.byrne@intel.com>
-References: <20261211152113.597556-1-daniel1.byrne@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPeR+1E9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9A6F1F01568;
+	Fri, 11 Dec 2026 15:46:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797003987;
+	bh=re2zDmahqskgdfBKIzWfILP8giAupDxNTW1heGGgKDs=;
+	h=From:To:Cc:Subject:Date;
+	b=kPeR+1E9huZHFDz1/X+vmvAB1+sGN7XgAZ7/GEmDiXtYQoGGABIc7WQJL50cChkvF
+	 7+YLVSvTHIeOHo5XD9R2GLzTSC+i1AKW9ZnZj32g+meYP7sfMQ03Gydnuz0oF5cl8R
+	 EHIzoxLGMMlxw1PubnmhRrGhedZ/+Hlb5k4yuFLia1Z8o3PrmjrTK2bzvawc23/2XO
+	 89l6a1J7TV+zXr96q2gQ8bqiXrgOPU5GakmyIWj0rfK6VfdOVjE5VbB/+RIq1G/bFE
+	 rC21DKtSHLSARulHqkfBqfickNUR/4k/sWPHrlbEKSEKpno25zSRBlBbx6PbKy0NIv
+	 kQ0t3KVS5gpbA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Naveen N Rao <naveen@kernel.org>, "David S. Miller" <davem@davemloft.net>, linux-trace-kernel@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, x86@kernel.org, "Steven Rostedt" <rostedt@goodmis.org>, linux-arch@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
+Subject: [PATCH v5 0/5] kprobes: Fix optprobe cooling, reuse, and enable_kprobe() when disarmed
+Date: Sat, 12 Dec 2026 00:46:24 +0900
+Message-ID: <20261211154039.55657-1-mhiramat@kernel.org>
+X-Mailer: UndineD 0.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,88 +55,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-When idxd_wq_init_percpu_ref() fails, idxd_drv_enable_wq() unwinds
-through idxd_wq_free_resources() and then idxd_wq_free_irq(). Since
-commit d9cfb5193a04 ("dmaengine: idxd: Fix memory leak when a wq is
-reset") the first clears the queue's type, and the second returns at
-once for a queue whose type is not kernel. The interrupt stays
-requested with the queue's interrupt entry as its cookie, and on a
-device that uses interrupt handles the handle is not released. The next
-enable of the queue fails to request the vector.
+Hi,
 
-Allocate the resources before the interrupt is requested. The unwind
-then frees the interrupt first and the resources after it, in the order
-of idxd_drv_disable_wq(), and runs straight through its labels. The two
-steps do not depend on each other. A failed interrupt request now goes
-through idxd_wq_free_resources() as well, which clears the queue's
-type. The dmaengine and iaa_crypto probes clear it themselves after
-any failed enable, so nothing changes for them.
+This series fixes three corner-case state-transition bugs in kprobes and
+optprobe (kernel/kprobes.c), followed by O(1) optprobe queue-state
+tracking and inlining of dummy arch_trampoline_kprobe() definitions.
+These issues were found while formally modeling and verifying the
+kprobes/optprobe state machine in Lean 4.
 
-Fixes: d9cfb5193a04 ("dmaengine: idxd: Fix memory leak when a wq is reset")
-Cc: stable@vger.kernel.org # 7.0+
-Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
----
-v3: no goto between the error labels (Frank Li). The resources are
-allocated before the interrupt is requested, and the unwind runs
-straight through. The error path was run with fail_function at each of
-its three steps, see the cover letter.
+Here is the previous version:
+ https://lore.kernel.org/all/20261210225710.74479-1-mhiramat@kernel.org/
 
-New in v2.
+Changes in v5:
+ - Patch 3/5: call synchronize_rcu_tasks() in disarm_all_kprobes() right
+   after flush_unoptimizing_kprobes() while kprobe_mutex is held.
+ - Tighten commit descriptions across all patches.
 
- drivers/dma/idxd/device.c | 22 +++++++++++++---------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+Patches 1-3 are bugfixes (tagged for stable), and patches 4-5 are
+follow-up cleanups/optimizations.
 
-diff --git a/drivers/dma/idxd/device.c b/drivers/dma/idxd/device.c
-index c187ef12a5e9..d56a4671635b 100644
---- a/drivers/dma/idxd/device.c
-+++ b/drivers/dma/idxd/device.c
-@@ -1508,13 +1508,6 @@ int idxd_drv_enable_wq(struct idxd_wq *wq)
- 
- 	wq->client_count = 0;
- 
--	rc = idxd_wq_request_irq(wq);
--	if (rc < 0) {
--		idxd->cmd_status = IDXD_SCMD_WQ_IRQ_ERR;
--		dev_dbg(dev, "WQ %d irq setup failed: %d\n", wq->id, rc);
--		goto err_irq;
--	}
--
- 	rc = idxd_wq_alloc_resources(wq);
- 	if (rc < 0) {
- 		idxd->cmd_status = IDXD_SCMD_WQ_RES_ALLOC_ERR;
-@@ -1522,6 +1515,13 @@ int idxd_drv_enable_wq(struct idxd_wq *wq)
- 		goto err_res_alloc;
- 	}
- 
-+	rc = idxd_wq_request_irq(wq);
-+	if (rc < 0) {
-+		idxd->cmd_status = IDXD_SCMD_WQ_IRQ_ERR;
-+		dev_dbg(dev, "WQ %d irq setup failed: %d\n", wq->id, rc);
-+		goto err_irq;
-+	}
-+
- 	rc = idxd_wq_init_percpu_ref(wq);
- 	if (rc < 0) {
- 		idxd->cmd_status = IDXD_SCMD_PERCPU_ERR;
-@@ -1532,10 +1532,14 @@ int idxd_drv_enable_wq(struct idxd_wq *wq)
- 	return 0;
- 
- err_ref:
--	idxd_wq_free_resources(wq);
--err_res_alloc:
-+	/*
-+	 * Free the interrupt before the resources. idxd_wq_free_irq() returns
-+	 * at once for a queue whose type idxd_wq_free_resources() has cleared.
-+	 */
- 	idxd_wq_free_irq(wq);
- err_irq:
-+	idxd_wq_free_resources(wq);
-+err_res_alloc:
- 	idxd_wq_unmap_portal(wq);
- err_map_portal:
- 	if (idxd_wq_disable(wq, false))
+Thank you,
+
+Masami Hiramatsu (Google) (5):
+      kprobes: Cool optprobe when dequeuing from optimizing_list
+      kprobes: Fix reuse_unused_kprobe() and unoptimization when disarmed
+      kprobes: Clear KPROBE_FLAG_DISABLED in enable_kprobe() when disarmed
+      kprobes: Track optprobe queue state in struct optimized_kprobe
+      kprobes: Inline dummy arch_trampoline_kprobe() implementations
+
+
+ arch/Kconfig                       |   6 +
+ arch/arc/Kconfig                   |   1 +
+ arch/arm/probes/kprobes/core.c     |   5 -
+ arch/arm64/kernel/probes/kprobes.c |   5 -
+ arch/csky/kernel/probes/kprobes.c  |   5 -
+ arch/loongarch/kernel/kprobes.c    |   6 -
+ arch/mips/Kconfig                  |   1 +
+ arch/parisc/Kconfig                |   1 +
+ arch/powerpc/Kconfig               |   1 +
+ arch/riscv/kernel/probes/kprobes.c |   5 -
+ arch/s390/kernel/kprobes.c         |   6 -
+ arch/sh/Kconfig                    |   1 +
+ arch/sparc/Kconfig                 |   1 +
+ arch/x86/kernel/kprobes/core.c     |   5 -
+ include/linux/kprobes.h            |  23 ++-
+ kernel/kprobes.c                   | 287 +++++++++++++++++++++++++++----------
+ 16 files changed, 238 insertions(+), 121 deletions(-)
+
+
+base-commit: be4c8222d931dc63b69d242b843b44b46fa0b193
 -- 
-2.43.0
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
