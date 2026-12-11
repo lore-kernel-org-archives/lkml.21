@@ -1,100 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796948282;
-	b=bD84fOgIcmslHggLiqk6Tf0TkHcqteJPgWz/SqT2s+uNSIMV6AsKr9NgeAk8U+2nXTeQ
-	 8Usa9Wfb3uumw7ZHQf9CcnFvYabZmOHTUz2eB5RVhAK/G5M3AGdN8g4t1HLyfaVn5Im/f
-	 vY2FyMvtwKRiyZb17AQM8jwR1AKqPh3UDVTeh/fnArOGs0X/7U7XSAoGAlJJoSNZvWTBV
-	 i2wI8VdHgWrWdj1B62dYBMB2wVDRJQlLqoMldlJ0N9DhpSk5L8NGfu8HQ/pFEngzsmBXN
-	 vvjjEHUYGlCv/WMlP8asAdFlHnMKvaktNpcnaIvSUnsiHcfUdUS6CuvS9yNUvlwrlBw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796948282;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=hxDyeoEFXuwqMls9I3qpMchFsZstXTGay8GHefVATY0=;
-	b=d/OkB7nhkG33yM6mtmAKV64B2SkRdAfnKW9UTSZ01pozLyHkTyuZ2vvwNSbbtgKAGzM5
-	 H9PUdX4vy6aAvkJe12KDq3NqSuVzbPWxtjKaYxepFPn0/Tra9FPRBPjyYXpz9vVi//eUs
-	 hu3DcaIMhKTb1ESbU4QcKO6xSh+Wr06g3i9DMJkMYP+Oo8jPiCwkNMAB7d12u23oLZgBl
-	 /X6XASbS6d1PYT9M735UzFHXNQIOEiuKwe4zgB2SnEypVzChHi9XJUT/fqiHljvYfXRyS
-	 W8fUPt9i6Zzj7tTiZrdV4ggu4rUCF2YByQq/XiRjSi/y1UFEkObCPwQI0MSBfzaEdqg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paul-moore.com;
-	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=QrO+UjLK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796948317;
+	b=YyMjhjZt07ZjhaEVlD7f4h2a3J+f6kzRBAb8Epv/4+9Hwyr5xKfGxJUINrTN29higuyS
+	 yGiapow9+zoUIfBXXtrK9Sj+aWQnWRALLt26FQWkQ1TOFRmisND4yHQUpDVcE02oyPyVQ
+	 MXzwyZr1O1URJcTppG/3bFHk21j5ZyIZZgFiKVHQtmtE5DGoqoktebRvJwHsORh8dZum6
+	 BkQiIHUwH/Lc4hYaOvf30THMYASHNn/zQwtK1SOxyjXFKnSkcRwXMTk7lCusTtVZSibzx
+	 FEmn9WfAtoJ9KAYf1DiaQJ8pkyHh/feCUfgLLYakt9lFXyLIJsEDfV/My0iksA1aqIQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796948317;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=YCOIhQyTq7E2lPMz5HR62slxEwN4Yr7vig7yu/ipez0=;
+	b=l9LHHbRMjZ9IVUaadQqG4RXzOpQZ14alGbjHJ6VfvQ4QkJNoTkdP1p27O5G/FjyNHq2r
+	 jx80r5pasu1iRMNluL3GnjvU7VDQJSQtkHbUTYSM9VFmwfvd2DD+GNSZbVV7rwqqgvdYd
+	 cHTPsnO/nWTiYsYhKhPx0Dxjk9gh1i7oo5Ss3ZZPXjxtO9aIRjnrM5sKOQCXg4p4fteO3
+	 CxN1DIGCWQNfY54d3Dpgw7LmxZDueGdxLtEaxJ65cV0AeNwX4ot80oPFJ4lZzghGIHDFk
+	 gU35rkq5JbxV6TYJNODQYdRXI0+HuX97hd3U3NscwPp8w95WaxtaH7dm9c6ZOr+97Pw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2eMdYHF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7225606A327
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 00:18:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7225606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB2CF606A329;
+	Fri, 11 Dec 2026 00:18:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=QrO+UjLK
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b5e015ce05so234622a91.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:18:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796948281; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KY2I4cRk1zfc0u4pykhRjj/KNZtUXmX3VUPWhzXIojysOLRQVO4zvMledIrKtaHYeH
-         dHvRYP6gS5xZ5WTC8H1UFR9YB5lsK55JGf7RbpIDmd2L+6PzguQnPhavDU/4MpIgEK1u
-         +UGmPKPZ+5n0wP+PVWFj8E0QVKRz38SMVgnrRJJcFtMArFl5MkhYZ8STPvkW28/nDo0k
-         ZXfVMa+7EFvwoPATnmUeImxBVf9o0+nJzDkpVbaH7DD0N011h16YqVsKp+x7tYHIwpNw
-         kmXKYz0h5QPBUC9rpY0Mhz1A1zAFFZm7j3I38D5TfhBV94ouwHYYI0LY4uD72BgvIyIS
-         XivA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=hxDyeoEFXuwqMls9I3qpMchFsZstXTGay8GHefVATY0=;
-        fh=UVX0dva/SxcBi7MnyvsRP410sBSDv2oK3i7xzXoOPoU=;
-        b=XT6jdO8FmJrKe+5me2T5xACLQYh6iYPNnLsEn0BkiNFZZHmAb3iA9Br00LRci12XWG
-         XkChxyMe57nkekXxduPB7cNB/K0a7zVW6q7sJeC7kce26r6jgIJj+7Uj1SeORDiiJ3Tn
-         HdxKbqDaAssgqqUhj6pBRyRstNO1Z//FDDsXMjtKh6sJVS7nWMjz70otA8AzVfTjheMc
-         xTP+uuCmnji4GKbUUA/OOCj+C5KbZ/1y9lGEkQCPfIG77OoYsGO3LaKHTmge5/JBt/ER
-         YnzDoU9LQpC5nkZZd2ZbOpkDefDNF6NE4r9kvpHRnuz7d8KydxBaqMP8tTzLlD7NewHN
-         /K7A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1796948281; x=1797553081; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hxDyeoEFXuwqMls9I3qpMchFsZstXTGay8GHefVATY0=;
-        b=QrO+UjLKlAnU8GsdwcRRF/wAqezC5qxK/DHuCUHcZbupl8YkNNltIb7KmQhrjkSK8/
-         8+cNJUq1K7ACmIjo6ICz85B0nX3PqyWU21TL/JCaoyQFsDxKQk6hsWD4Jcrfi/IWt22U
-         P3BLm6d6LTN2Mlet+7svg9nKkntvcu0zVf1Y0n6cDmUslTtpPJahEG7TYA0jCp82/uwy
-         3qh9acSRc1ObYWAUliaXukQwfrov2V4uPoh9W5P1k8Lv4KtibuDzoJK8mwHUlNja58mv
-         ZeL+34xp8DhR7rKOtQIQdzGHyYzYvhgiUzXRG4vm3ffuSV5wb9EpRgEIrkHf1m0LyMy0
-         QBow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796948281; x=1797553081;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hxDyeoEFXuwqMls9I3qpMchFsZstXTGay8GHefVATY0=;
-        b=waEGFmQALKn3cnWuRoWKMr5ulLcmvr1wkCaK73s0X142N1QRIlK8dMAsHPi3nBQmuL
-         nJBXrj5QvDmmXWIlCODR6Ffy7rhtAgMSI94Un+QNtTIT56ol3shcD1F7OE0fquIed40f
-         dH27gpcbXEqbDiXhc50lDfX2ftJhW4LQYgaHLg5g0esGZp9AwI3rkqSTAUbK8tqJZu85
-         5PDMuSYl4zUHjNMHiCgKtX3b44VCifVVY83TNnlxbGhsAQx/dk6hWMcn+AxAedx9nyFI
-         RyGoLXWLBNb7ijgkKBRxUw+j19EkvsWt2zmT0mP1mR7Eyn7FERPt5MzIkLe5Czfi1QRQ
-         9U0g==
-X-Forwarded-Encrypted: i=1; AL+hErFuPOwJtUd1GP/eU3LMUJhj2X8dyo/9Yf44pMmApoVEylrT8+gO69cj1odBtgPn5nCpfduz2Dl/XK5gE38=@vger.kernel.org
-X-Gm-Message-State: AB4q+uED9Bah2JxwpzHLfopxlt1i9SVG+RV5qLnAcgUphjPpnbroJy0N
-	varuZPLlKwION9od/HV21yXDRtchAhJRJV9LX6kYnJpmxHFGkKA1D+sNLtoW1if2l0XsJ+DEVXK
-	cyDVbFbSqtwP6IFLAdDPTKUtN4Cc+zuzjvQU3OdDn
-X-Gm-Gg: AZFdTZdbZSgRWZHIGmauvXyqH9qO0Z8jbjpwol6j2tgLVYQJY1y9lnXFZpv8yy6jb0R
-	zQ15bIFHn2Z2bDaF3pS1958Y+EY+wyZrY/8LE28EArqYfigAYDMyLyCHmMUK6RmoIWZajW5WS5R
-	Ua1HWUhLKXoNfg8Kk9muJ231Z6iR3mFhW1kzGn9cJGBMGjosTC+yQbWawdpYpUT+UC6aHkzU7u6
-	mAYLRJkTQgtGRn896oC+mgYHeGlvYHN+sZAO6kHqMWoj+S+QHI8lRRgUCd/hgScqozY+DuMzCdh
-	Em81+WdjGV0I/kbEsM9luK26Bk7ifq3D1UtWiOsg1p1kgsXJwtWq6syk+euk9t2TtkATJwbX1DO
-	qBjRzY3e0ygLtBasEFc2NcPcj5QMWVbHXieSd+PmmD0Y0ovgkXAcKxS+dgsOOQy6xD9sC
-X-Received: by 2002:a17:90b:1c02:b0:3b1:bdc8:c32b with SMTP id
- 98e67ed59e1d1-3b8ba8089eemr650923a91.53.1796948280711; Thu, 10 Dec 2026
- 16:18:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2eMdYHF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D59E1F0093B;
+	Fri, 11 Dec 2026 00:18:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796948317;
+	bh=YCOIhQyTq7E2lPMz5HR62slxEwN4Yr7vig7yu/ipez0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Q2eMdYHFMdSOKgRG4i8dhRW2IpJheJQshqNThc5bYJJu+KNfYb5Kc1gv0e8/2D/KJ
+	 zxc5pdKjwzJQG/UKwU3ZJ6FBylTKf4cIG9C2M/JYDVLwDO0Gv0zr1cJbn4D36mJqTu
+	 4ty/CTO0cBjlZ2H3zMQvRVWWdvRvkurNDIF5cjujnYdRyP87JTi3fmVEoE2DvK3YHu
+	 8Xfu4wjDEFKauNi7qLUgYVq7fVPXSCSmpCDVZRx/b9mrffjkltaTvm06Qq3rnh/KC7
+	 /gBh1nUP8MGuHDDnCPi0nkOJQpHExR5OVFLLMIp9N3p40m4nGsjTjS2zIZ9yhpvEbH
+	 TJ8EpgX7n7Zuw==
+Message-ID: <3d6e5cfd-fb7f-4ed5-9f1e-9475e44c65f8@kernel.org>
+Date: Fri, 11 Dec 2026 00:18:32 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,361 +51,130 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260902220150.18586-1-casey@schaufler-ca.com>
- <2cbf5103ef61858be287b4320a02dd15@paul-moore.com> <72852dad-f35c-4fb3-9205-040c0560a723@schaufler-ca.com>
-In-Reply-To: <72852dad-f35c-4fb3-9205-040c0560a723@schaufler-ca.com>
-From: Paul Moore <paul@paul-moore.com>
-Date: Thu, 10 Dec 2026 19:17:48 -0500
-X-Gm-Features: Aa3M54oc4LQYRByjOVtwxlRTfR9PAyhx61p_7_O-m5PJI6wbMofi1GBji5ImLx4
-Message-ID: <CAHC9VhRrdGecz68ehS2Cv8XA08YTPEaU0NDevA9q1-hWoUuZHQ@mail.gmail.com>
-Subject: Re: [PATCH v2 0/7] Change skb secmarks to x-array indexes
-To: Casey Schaufler <casey@schaufler-ca.com>
-Cc: linux-security-module@vger.kernel.org, pablo@netfilter.org, fw@strlen.de, 
-	phil@nwl.cc, linux-kernel@vger.kernel.org, netfilter-devel@vger.kernel.org, 
-	coreteam@netfilter.org, jmorris@namei.org, serge@hallyn.com, 
-	keescook@chromium.org, john.johansen@canonical.com, 
-	penguin-kernel@i-love.sakura.ne.jp, stephen.smalley.work@gmail.com, 
-	selinux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/4] media: iris: Tear the core down when the firmware
+ does not become ready
+To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Gourav Kumar <gourav.kumar@oss.qualcomm.com>,
+ Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Stefan Schmidt <stefan.schmidt@linaro.org>,
+ Hans Verkuil <hverkuil@kernel.org>, Vedang Nagar <quic_vnagar@quicinc.com>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261203-iris-core-open-error-fixes-v1-0-c932ddcee73a@oss.qualcomm.com>
+ <20261203-iris-core-open-error-fixes-v1-1-c932ddcee73a@oss.qualcomm.com>
+ <gSh1kbsZwIGr2fp7eyoTNMaJ_1x_E7goIopFXymQ2mudgDmmA5EVxars6GLNhnDvXFXTMbXZw1z9zUOuk8eRVw==@protonmail.internalid>
+ <496fadab-9751-4134-bfcc-d5ca1fcff655@linaro.org>
+From: Bryan O'Donoghue <bod@kernel.org>
+Content-Language: en-GB
+Autocrypt: addr=bod@kernel.org; keydata=
+ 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
+In-Reply-To: <496fadab-9751-4134-bfcc-d5ca1fcff655@linaro.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 9, 2026 at 10:00=E2=80=AFPM Casey Schaufler <casey@schaufler-ca=
-.com> wrote:
-> On 12/9/2026 5:27 PM, Paul Moore wrote:
-> > On Sep  2, 2026 Casey Schaufler <casey@schaufler-ca.com> wrote:
-> >> When security secmarks were added to the Linux network stack there was
-> >> only one Linux Security Module (LSM), SELinux.  SELinux already used t=
-he
-> >> concept of a security ID (secid) as the representation of the security
-> >> information about a system subject (active entity) or object (passive
-> >> entity). Adding a container for a secid, the secmark, to the sk_buff
-> >> structure allowed for efficient transmission of the SELinux secid for
-> >> socket based access controls.
-> >>
-> >> Subsequent LSMs have chosen to represent security information more
-> >> directly. Smack and AppArmor use pointers to structures containing
-> >> relevant information. Alas, these pointers do not fit in the u32 secma=
-rk
-> >> on most modern architectures. These LSMs are required to provide a sec=
-id
-> >> mapping to use secmarks.
-> >>
-> >> Even with all LSMs that use secmarks having a secid to reference the
-> >> security information the mechanism is imperfect. A system that wants
-> >> to use multiple LSMs that use secmarks is constrained by the size
-> >> of the secmark. There is no rational way to fit multiple secids in a
-> >> secmark. While it would be possible to allow one LSM to use the secmar=
-k
-> >> and any others to be told it is unavailable, this has been deemed an
-> >> unacceptable limitation.
-> >>
-> >> There is a lsm_prop structure available that contains security informa=
-tion
-> >> for any LSM that maintains it. The secmark cannot, unfortunately,
-> >> contain one. Instead, an x-array of lsm_prop structures is maintained,
-> >> and the index (secxa) is used in the secmark instead of the single LSM
-> >> restricted secid.
-> >>
-> >> Uses of security_secctx_to_secid() have been changed to
-> >> security_secctx_to_lsmprop() in the netfilter and iptables code.
-> >> The security_secmark_relabel_packet() function has been updated to acc=
-ept
-> >> an lsm_prop pointer rather than a secid.
-> >> To support multiple LSMs using a secmark it is necessary to re-evaluat=
-e
-> >> which lsm_prop structure represents the current security information
-> >> at each step where the secmark can be set. Smack sets the secmark for
-> >> every packet.  Netfilter, used by SELinux, Smack and AppArmor, will se=
-t
-> >> the secmark on selected packets at a later time. If Smack and AppArmor
-> >> are active on a system Smack will set the secmark initially, and AppAr=
-mor
-> >> may reset it by netfilter rule.
-> >>
-> >> v2: Address issues raised by Sashiko
-> >>  - Configuration option insufficiencies
-> >>  - Locking issues
-> >>
-> >> https://github.com/cschaufler/lsm-stacking#secmark-xa-7.2-rc7-v2
-> >>
-> >> Casey Schaufler (7):
-> >>   net, smack: Create a function to set secmarks
-> >>   LSM: Implement x array functions for secmarks
-> >>   LSM: Two hooks for manipulating struct lsm_prop
-> >>   SELinux: hooks for secctx_to_lsmprop and update_lsmprop
-> >>   Smack: hooks for secctx_to_lsmprop and update_lsmprop
-> >>   Apparmor: hooks for secctx_to_lsmprop and update_lsmprop
-> >>   net, lsm: Change skb secmarks to x-array indexes
-> >>
-> >>  include/linux/lsm_hook_defs.h     |   6 +-
-> >>  include/linux/lsm_secxa.h         |  33 ++++++++
-> >>  include/linux/security.h          |  20 ++++-
-> >>  net/netfilter/nfnetlink_queue.c   |  12 ++-
-> >>  net/netfilter/nft_meta.c          |  20 +++--
-> >>  net/netfilter/xt_CONNSECMARK.c    |   3 +-
-> >>  net/netfilter/xt_SECMARK.c        |  19 +++--
-> >>  security/Makefile                 |   1 +
-> >>  security/apparmor/include/secid.h |   4 +
-> >>  security/apparmor/lsm.c           |   2 +
-> >>  security/apparmor/net.c           |   8 +-
-> >>  security/apparmor/secid.c         |  21 +++++
-> >>  security/lsm_secxa.c              | 127 +++++++++++++++++++++++++++++=
-+
-> >>  security/security.c               |  38 ++++++++-
-> >>  security/selinux/hooks.c          |  87 +++++++++++++++++---
-> >>  security/smack/smack_lsm.c        |  43 +++++++++-
-> >>  security/smack/smack_netfilter.c  |  11 ++-
-> >>  17 files changed, 417 insertions(+), 38 deletions(-)
-> >>  create mode 100644 include/linux/lsm_secxa.h
-> >>  create mode 100644 security/lsm_secxa.c
-> >>
-> >> --
-> >> 2.54.0
-> > I probably did a poor job explaining myself when we've talked about thi=
-s
-> > in the past, but I've always envisioned this as a more generic mechanis=
-m
-> > rather than something dedicated to just secmarks.
->
-> The secxa mechanisms I've presented will work for UDS and other secid
-> constrained mechanisms as well. OK, netlabel will continue to haunt us
-> because of the CIPSO/CALIPSO packet labeling requirements, but otherwise
-> secxa should extend just fine.
+On 11/12/2026 00:13, Bryan O'Donoghue wrote:
+> BTW it looks extremely dodgy to unlock the mutex resume and get lock the
+> mutex and then deinit.
 
-Unless I missed something, the secxa mechanism as proposed in this
-patchset uses the xarray mechanism to hold a lsm_prop struct, I
-believe we want it to hold a generic security blob just like the 'void
-*security' fields in many kernel data structures.  While the lsm_prop
-struct does support LSM properties, e.g. secid vs secctx vs something
-else, for multiple LSMs, it doesn't really have provisions for
-additional state, labels, etc.  As an example, compare Smack's
-lsm_prop_smack struct vs Smack's inode_smack struct; you can something
-similar with SELinux and the lsm_prop_selinux and
-inode_security_struct structs.
+Ah I mean this has to be wrong
 
-The goal should be to have a mechanism that would allow us to have a
-security blob attached to a sk_buff, just as we have a security blob
-attached to an inode.
+{
+         int ret;
 
-> > As we all know, the
-> > netdev folks are very strongly against adding a security blob pointer t=
-o
-> > the sk_buff struct, which bring a number of challenges not only for LSM
-> > stacking, but even traditional single-LSM use cases that rely heavily o=
-n
-> > explicit packet labeling.  My thinking was that we could allocate and
-> > manage a security blob for packets, just as we do for other kernel
-> > entities, but instead of linking it directly to the sk_buff via a void
-> > pointer, we would like to the sk_buff via an xarray index that we would
-> > store in the existing secmark field.
->
-> This is what secxa does. Alas, the lifecycle of a secmark resembles the
-> lifecycle of a secid more than that of an ip packet. There is no way to
-> determine in the LSM infrastructure when the secmark is no longer used.
-> There is no security_release_secmark(), nor, as you've pointed out, likel=
-y
-> to ever be one.
+         ret = pm_runtime_resume_and_get(core->dev);
 
-If we go down the xarray route, this is more than just secmarks (see
-above).  While a secmark would be something that would need to be
-located in the LSM's sk_buff state, there is the potential for much
-more than just a secmark; at the absolute least SELinux would want to
-store both a secmark and a network peer label in it's per-skb LSM
-state.
+         mutex_lock(&core->lock);
+         if (core->state != IRIS_CORE_DEINIT) {
+                 iris_fw_unload(core);
 
-> > but I'm somewhat hopeful we could follow
-> > in the skb_ext footsteps as I believe both behave similarly.  In fact,
-> > it may be worth checking to see if netdev is now open to the idea of
-> > using a skb_ext entry as a security blob; they haven't been willing to
-> > do that in the past, but it has been a few years, maybe things are
-> > different now?  We may be able to sweeten the deal by offering to hand
-> > the secmark's 32-bits back over to them in trade (assuming we are able
-> > to make secmarks work inside the new skb_ext security blob idea).
->
-> I have very little interest in spending another painfully long review cyc=
-le
-> on the unrealistic possibility that netdev might have changed their attit=
-ude
-> just because time has passed, and they may have forgotten why they reject=
-ed
-> the option back then.
+                 if (!ret)
+                         iris_vpu_power_off(core);
 
-For those who might not remember, the skb extension rejection wasn't
-based on anything tangible, it was more of a "we may need all of the
-skb_ext slots for some unknown thing in the future" type of rejection.
+                 iris_hfi_queues_deinit(core);
+                 core->state = IRIS_CORE_DEINIT;
+         }
+         mutex_unlock(&core->lock);
 
-However, if you don't want to spend time on that discussion, I get it
-(I was the one who did it in the first place), feel free to go ahead
-with an xarray based approach.  However, please understand I'm not
-really interested in the xarray storing a lsm_prop struct until you
-convince me that it is *impossible* to have the xarray store a general
-security blob.
+         if (!ret)
+                 pm_runtime_put_sync(core->dev);
+}
 
-> > I don't think the LSM framework code would be too awful.  I imagine one
-> > would need a security/lsm_skb.c file implementing these four basic
-> > functions (and probably some additional fluff):
->
-> These functions assume that netdev has suddenly decided that LSM hooks in
-> the network stack are acceptable.
+static int iris_wait_for_system_response(struct iris_core *core)
+{
+         int ret;
 
-Previous discussions with netdev has indicated that LSM hooks in the
-network stack are acceptable, the issue has primarily been around
-space in the sk_buff struct.  Now, I don't think they are going to
-wants hooks scattered carelessly in the stack, but I believe if we
-explain what we are trying to accomplish (store an xarray index in
-sk_buff->secmark which we can use to reference a security blob) I
-think we can find a way to get the minimum necessary hooks in the key
-places in the sk_buff's lifecycle.
+         if (core->state == IRIS_CORE_ERROR)
+                 return -EIO;
 
-> They also do not address the case where
-> Smack assigns a secmark and SELinux adds its information in netfilter.
-> That's the tricky bit.
+         ret = wait_for_completion_timeout(&core->core_init_done,
+  
+msecs_to_jiffies(HW_RESPONSE_TIMEOUT_VALUE));
+         if (!ret) {
+                 core->state = IRIS_CORE_ERROR;
+                 return -ETIMEDOUT;
+         }
 
-I think you are misunderstanding how the SELinux packet level access
-controls work.
+         return 0;
+}
 
-SELinux assigns secmarks to packets using the normal network stack
-netfiler/nft mechanisms, just as Smack does.  Where SELinux differs is
-that it doesn't intermingle secmarks with other labeling mechanisms,
-e.g. CIPSO.  In the case of SELinux, network peer labels are not
-stored in a skb (there is no place to put them currently), instead
-they are generated as needed using the packet's own information, e.g.
-CIPSO/CALIPSO/IPsec.
+struct iris_core {
+         enum iris_core_state                    state;
+<snip>
+         struct mutex                            lock; /* lock for core 
+related operations */
+};
 
-> > /**
-> >  * security_skb_alloc_blob - allocate a packet's security blob
-> >  * @skb: the packet
-> >  * @gfp: allocation flags
-> >  *
-> >  * Ensure that @skb has a security blob allocated and assigned to it,
-> >  * if a blob has already been assigned to the packet it will remain
-> >  * unchanged.
-> >  *
-> >  * Return: Returns 0 if successful or a blob was already assigned,
-> >  *         otherwise a negative error code is returned.
-> >  */
-> > int security_skb_alloc_blob(struct sk_buff *skb, gfp_t gfp);
-> >
-> > /**
-> >  * security_skb_free_blob - free a packet's security blob
-> >  * @skb: the packet
-> >  *
-> >  * Free a packet's security blob and release any associated LSM state.
-> >  */
-> > void security_skb_free_blob(struct sk_buff *skb)
-> >
-> > /**
-> >  * security_skb_clone_blob - clone a packet's security blob
-> >  * @dst: destination packet
-> >  * @src: source packet
-> >  * @gfp: allocation flags
-> >  *
-> >  * Clone the security blob in @src to @dst.
-> >  *
-> >  * Return: Returns 0 if successful, otherwise a negative error code is
-> >  *         returned.
-> >  */
-> > int security_skb_clone_blob(struct sk_buff *dst, struct sk_buff *src,
-> >                             gfp_t gfp);
-> >
-> > /**
-> >  * security_skb_get_blob - get a LSM's share of a packet's security blo=
-b
-> >  * @skb: the packet
-> >  * @lsm_id: the LSM
-> >  *
-> >  * Looks up the security blob associated with @skb and return a pointer
-> >  * to the start of the buffer assigned to the LSM specified by @lsm_id.
-> >  *
-> >  * Return: Pointer to the security blob buffer assigned to @lsm_id, NUL=
-L
-> >  *         on error.
-> >  */
-> > void *security_skb_get_blob(struct sk_buff *skb, int lsm_id);
-> >
-> > ... beyond that, I would expect that individual LSMs would interoperate
-> > with the new skb security blobs similar to how they interoperate with
-> > other security blobs today.  The only significant difference is that
-> > instead of fetching the blob via adding an offset to a void security
-> > pointer, they would fetch the blob via a call to security_skb_get_blob(=
-).
->
-> That's a complete re-architecture of how LSMs deal with networking.
+So... is core->state, the literal state variable for the whole core 
+protected by this mutex or not ?
 
-I disagree.  The concepts remain the same, it's only where the data is
-stored that changes, and even that is minor.  As an example, we move
-from:
+This code looks pretty racy to me right now.
 
-  struct smack_known *smack_from_skb(struct sk_buff *skb)
-  {
-    if (skb =3D=3D NULL || skb->secmark =3D=3D 0)
-      return NULL;
-
-    return smack_from_secid(skb->secmark);
-  }
-
-... to:
-
-  struct smack_known *smack_from_skb(struct sk_buff *skb)
-  {
-    struct skbuff_smack *skbs;
-
-    if (skb =3D=3D NULL)
-      return NULL;
-
-    skbs =3D security_skb_get_blob(skb, LSM_ID_SMACK);
-    if (skbs =3D=3D NULL || skbs->secmark =3D=3D 0)
-      return NULL;
-
-    return smack_from_secid(skbs->secmark);
-  }
-
-While a LSM could of course leverage the sk_buff security blob for
-other things, there is not requirement to do so, the only requirement
-is that the LSMs which currently leverage secmarks change their code
-similarly to what has been done above.
-
-> I have been working hard to create solutions that are viable in the exist=
-ing
-> reality.
-
-Last I checked we all have.
-
-> I have been listening really, really hard to the constraints and
-> suggestions you've been making. I believe that what I've presented here i=
-s
-> *exactly* what you suggested the last time around, and it has not been ea=
-sy.
->
-> I have created code that (seems to) work. I had hoped for a review of tha=
-t code,
-> and instead gotten a suggested set of pseudo code that we all know won't =
-fly.
-> Can I at least get a serious review of what I submitted? I understand tha=
-t it
-> doesn't look like what you might have expected, but there are reasons for=
- how
-> it was done, that I've tried to explain in the commit message.
-
-Perhaps I didn't explain myself well, perhaps you didn't understand,
-or perhaps you heard what you wanted to hear; I don't know.  What I do
-know is that a limited lsm_prop based approach is neither interesting
-or what I've been suggesting.  However, a general security blob is
-very interesting as it would let us treat a sk_buff like many other
-kernel objects, it would let us treat packets as if we had
-"skb->security".
-
-> Or, if it comes down to that you just don't want a general stacking solut=
-ion maybe
-> you should say that, out loud, in public.
-
-Just stop Casey, that's not the case and you know it.  If anything,
-the security blob approach I've been advocating for is far more
-general than what you've proposed.
-
-> DISCLAIMER: Beckerovka assisted in this response.
-
-Next time leave the drinking until after you've written your responses.
-
---=20
-paul-moore.com
+---
+bod
