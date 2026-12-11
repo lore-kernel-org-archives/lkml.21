@@ -1,72 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002111;
-	b=u1Ip92FXVSJOJAxcJApF2vacTcyhwYI99DwjWkp/ek6N/jqADKzf0wbmrcnsKSWmuY24
-	 Zxqmpl39lrYfoN6G/Gti3PdXlFZfPbO/4ZdEMuwVrSYqq+VEEJgnw8VUTkzn34876wtuU
-	 EHh2Q5R2TvNHIJmP2hqd5r4mWb9xGgnfHOiLoTRr9VMGRRcziwdc80/Lb6upVsxJYLhxM
-	 wl195G8MRwxzYdv/gJwC20vQd90hpgM3swyGFCwl2zRMD36oHFxKRUGa0yjJd9XKeLZt7
-	 GVu29J1HD6LZqvnjVRy9HMJ7lQZfzEGoctZQyr/Lyv2faCph5M1pYV9mBCMoB8bhc0A==
+	t=1797002144;
+	b=EHJf7pLmaMRvGE28TcpO8wYuQnEVmoDNtElBUnwSaWaFOIun5zG2jHxOtSZ8joL48JxJ
+	 p1I62FUVzXXahVo/zcJfa0+SAQaaSkpjzaeot5GNmii9GxgYI7aeehWEAin/n6SIdXt/0
+	 9gVsWDfQKKuSWMj4NUb7jX2g5Pajm+mn/af8ZmgquT1CYO+lC69yymw5i5DDlV5TU5v7t
+	 zrVaKo4NpcqSZ8OLONRoQwPJNHPZ+NSLaxjAo6Y/DN2jPB+en23UxyopohF3aQMRYoeMp
+	 VJ1w9185JonAZ/O1956haYfmTE9m13acwXtX/8ef4mXC675EFP54HlVBuU7IEwhz9Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002111;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5lfLIur7dfT226ckubOwqMfoqo8N5A6Ab2MCz9eGe2w=;
-	b=TRuBE8ouTqzF1Rlx3xym7/lpvh9lynDJ+ZOdybUr0GdlnP09MseHuA8fRpIWtqNHd/wf
-	 qhppgbc9vMW9fh5hDjhO1TvkZKmZzZcCrdJ4U3hLgYM0Mj8GHAENRI8wvOxICnEqD8mq8
-	 1rAM2EqUf/qO5F3pG5zV143BwMwb/F1cU6EXvIGE3tlr3SE7P44zat3usL53+Ci7cnX3r
-	 pbjLjxm7w76JEoA+XTR4ws9IDxKgv9+P6LP4pdhUad9ghE0S175t+eX/HeARR/ihtUeEZ
-	 xWa9+uY8FAUlzmBfScqrip3UkYZvkSIR9KLkTIkUREAfpZXDB69K/XRtLXhNOvR8S2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002144;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=NhUxQsix2PBDwShZkQZ3o4NNmMSz1krQJ7M923gMgO4=;
+	b=xzOUmkLyugkbNTYTk1LJ7gGdy9uzkiAiw9sCbICGxKXr37vySIhOvC0lS0pinR9sFYLf
+	 0Jkz0hLX1BMhsWcPKa911aA02kWg/JV22PxOSCkkovPno2ADk/FwLPvgVKcxbo3K1eeEM
+	 OxvcslUfpsfoJDV3PDV5HUrIx/GMPOOunlMZyYvLgZwBhsvnXw8bdWib7qgTcFGnkhHER
+	 Q4oAixG7aO6UibR2NbN61j5Eg+HZm+tlinYmQPlTOZwK2Xf0V5E6/k76L11j6OEItT2tq
+	 M2NcPQ7zNCZIFzlMiM1UezivEeOqioIYpm/Mgp88qYyilBphlhkNaSr7gSQ8YOjDIbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x1T5SivI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=cao+kFVx;
+	arc=none smtp.remote-ip=79.135.106.99
+Received: from mail-10699.protonmail.ch (mail-10699.protonmail.ch [79.135.106.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A64A7606A327;
-	Fri, 11 Dec 2026 15:15:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0F54606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:15:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0F54606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x1T5SivI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 925281F01562;
-	Fri, 11 Dec 2026 15:15:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797002111;
-	bh=5lfLIur7dfT226ckubOwqMfoqo8N5A6Ab2MCz9eGe2w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=x1T5SivIITF+3wviomKIeayLKkBtxMWig+bX/4tGsxmOZVq/UpruvuaIpTZNIyNRk
-	 XvAD8O1iLm6fu0i3uSunNdqdxNmt9lInRsgiSMaI8IAA5eftRWhdfPxC4vqstGutX3
-	 9NglD3xuMEhNLjAMtZdf4f9uI0yljr6lL//iLX1Q=
-Date: Fri, 11 Dec 2026 16:15:08 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Poil Zero <poilandgginchi@gmail.com>
-Cc: Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
-	Todd Kjos <tkjos@android.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Carlos Llamas <cmllamas@google.com>,
-	Alice Ryhl <aliceryhl@google.com>, Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Matt Gilbride <mattgilbride@google.com>,
-	Wedson Almeida Filho <wedsonaf@gmail.com>,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	llvm@lists.linux.dev, stable@vger.kernel.org
-Subject: Re: [PATCH] rust_binderfs: use the UAPI BINDERFS_SUPER_MAGIC
-Message-ID: <2026121102-deserve-employer-210f@gregkh>
-References: <20261211-binder-review-13-v1-1-46874d536171@gmail.com>
- <2026121152-glamour-hunger-82ae@gregkh>
- <CAGdLfDcP8H4T=RYLyHWfJHCyLccAPrT5G2=0Tp8iKduvkE=PEw@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=cao+kFVx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797002131; x=1797261331;
+	bh=NhUxQsix2PBDwShZkQZ3o4NNmMSz1krQJ7M923gMgO4=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=cao+kFVxD+/Yj+EZxT1k6mrPAg4VTM9ELCYiIDmsfbOmSAgXi5TA+Djo0J5wUHHfN
+	 lR1bNLSUS41fZdzs+lGvf509BK3kV9JKdsMIMk6ug3EYDTSI2peI9fvaQhRlXF0chu
+	 BRRd0x6/zBGEMEVxE7eX1Sq8B06mt6+jGtp5+PP2WBw95zglsmDI9BWGrPvj1UcJV+
+	 OnJrISktQzxQ+OwTNrCEJtVKI5qayPV8hI8KqXDDByahrKUW7k1MQgl3zx46p9XMal
+	 EHP4XDZsmYGPysd/yZx6xcOT0alcbdc46X3DWJ1Rh8iO2g4V/9lvvZT4fgpZTHnNsL
+	 lloDZ7j54ULXQ==
+Date: Fri, 11 Dec 2026 15:15:25 +0000
+To: "axboe@kernel.dk" <axboe@kernel.dk>
+From: contectforbusiness@proton.me
+Cc: "linux-block@vger.kernel.org" <linux-block@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: [PATCH 1/2] sbitmap: fix batch allocation skipping last-bit-free word
+Message-ID: <RX5VRjFQZGaX5pnCb-T-AaXRs0hut5gIw2CV_vV0xOltEpCf4C9wcpgw9dwolIRyJ5Rt5cQwQkXXieNhoA9oVXKId_0feMhK0p2mMLWQ6jg=@proton.me>
+Feedback-ID: 147676893:user:proton
+X-Pm-Message-ID: 7e83d1ce455230c5e0a87bc8c8310751f0c674e8
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,53 +61,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAGdLfDcP8H4T=RYLyHWfJHCyLccAPrT5G2=0Tp8iKduvkE=PEw@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-
-A: http://en.wikipedia.org/wiki/Top_post
-Q: Were do I find info about this thing called top-posting?
-A: Because it messes up the order in which people normally read text.
-Q: Why is top-posting such a bad thing?
-A: Top-posting.
-Q: What is the most annoying thing in e-mail?
-
-A: No.
-Q: Should I include quotations after my reply?
-
-
-http://daringfireball.net/2007/07/on_top
-
-On Fri, Dec 11, 2026 at 10:44:56PM +0800, Poil Zero wrote:
-> Hi Greg,
-> 
-> Thank you for your feedback. We are sorry for the confusing submission
-> and the extra work it has caused you and the other reviewers.
-> 
-> We're a university research team studying Linux kernel drivers written
-> in Rust. Our research builds on the work that has gone into Rust for
-> Linux, especially the reusable kernel abstractions that make it
-> practical to write drivers in Rust.
-> 
-> Rust Binder has been particularly valuable to us. It shows how Rust's
-> memory-safety guarantees can benefit a driver that handles much of
-> Android's interprocess communication while preserving the existing
-> userspace interface. Thank you for helping bring the driver into
-> mainline and for taking the time to give us feedback.
-> 
-> We have limited experience contributing kernel patches, and our patch
-> management and submission were poorly organized. We will read the
-> submission guidelines and b4 documentation, organize the patches into a
-> single series, and resubmit as you requested.
-
-
-Please take the time to read our documentation and get some experience
-submitting "simple" patches before attempting to do real stuff with lots
-of different commits.  Otherwise you will just make everyone grumpy and
-have them ignore your future contributions, much like you would do if
-you were in our situation.
-
-thanks,
-
-greg "drowning in llm-generated patches" k-h
+    __sbitmap_queue_get_batch() skips a word when
+    val =3D=3D (1UL << (map_depth - 1)) - 1, i.e. when every bit except the
+    last is set. That is wrong for nr_tags =3D=3D 1: the last free bit shou=
+ld
+    be allocated (mask 1 at offset map_depth - 1, after the existing
+    >> nr normalisation). An empty depth=3D1 bitmap therefore always
+    returns 0, and a bitmap whose words are all in that state does too.
+    Delete the skip entirely; find_first_zero_bit() plus the existing
+    nr + nr_tags <=3D map_depth test already reject words that cannot
+    satisfy the request, so semantics for nr_tags > 1 are unchanged.
+   =20
+    The same function computes ((1UL << nr_tags) - 1) << nr, which is
+    undefined behaviour when nr_tags =3D=3D BITS_PER_LONG (reachable when
+    nr =3D=3D 0 in a full-width empty word) and for nr_tags <=3D 0. Guard
+    1 <=3D nr_tags <=3D BITS_PER_LONG up front (returning 0 otherwise, whic=
+h
+    matches the previous outcome for nr_tags > BITS_PER_LONG since no
+    single word can hold such a run) and build the mask as
+    (~0UL >> (BITS_PER_LONG - nr_tags)) << nr, whose shift is always
+    in range; nr_tags =3D=3D BITS_PER_LONG then correctly yields ~0UL.
+   =20
+    __map_depth_with_shallow() distributes a whole-bitmap shallow_depth
+    over the words, but its per-word remainder test
+    (reminder >=3D (index + 1) * word_depth) loses one bit for many uneven
+    geometries: e.g. depth=3D7, shift=3D2, shallow=3D4 gives allowances
+    [2, 1] instead of summing to 4, and depth=3D100, shift=3D6,
+    shallow=3D10 gives [6, 3] instead of summing to 10. Replace it with
+    differences of floor(cumulative_bits * shallow_depth / depth) at
+    the word boundaries, which telescope to exactly shallow_depth for
+    every geometry. Only the distribution of remainder bits changes;
+    the whole-bitmap total documented since commit 42e6c6ce03fd becomes
+    exact.
+   =20
+    In-tree impact today is limited because blk-mq falls back to the
+    single-tag path when batch allocation returns 0, and affected
+    elevators are at most one request stricter than configured. The
+    API contracts themselves are nevertheless violated, and a direct
+    caller has no such fallback.
+   =20
+    Testing: new KUnit suite in [PATCH 2/2]: test-only kernel reports
+    '# sbitmap: pass:2 fail:5 total:7'; with this fix
+    '# sbitmap: pass:7 fail:0 total:7' (QEMU run
+    https://github.com/thisisforlearn/kproof/actions/runs/48776777043).
+    checkpatch --strict: 0 errors.
+   =20
+    Fixes: 9672b0d43782 ("sbitmap: add __sbitmap_queue_get_batch()")
+    Fixes: 42e6c6ce03fd ("lib/sbitmap: convert shallow_depth from one word =
+to the whole sbitmap")
+    Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
+    ---
+   =20
+    diff --git a/lib/sbitmap.c b/lib/sbitmap.c
+    index 4d188d0..2e647b1 100644
+    --- a/lib/sbitmap.c
+    +++ b/lib/sbitmap.c
+    @@ -212,20 +212,27 @@ static unsigned int __map_depth_with_shallow(cons=
+t struct sbitmap *sb,
+    =09=09=09=09=09 =C2=A0 =C2=A0 int index,
+    =09=09=09=09=09 =C2=A0 =C2=A0 unsigned int shallow_depth)
+    =C2=A0{
+    -=09u64 shallow_word_depth;
+    -=09unsigned int word_depth, reminder;
+    +=09unsigned int word_depth;
+    +=09u64 start, end;
+    =C2=A0
+    =C2=A0=09word_depth =3D __map_depth(sb, index);
+    =C2=A0=09if (shallow_depth >=3D sb->depth)
+    =C2=A0=09=09return word_depth;
+    =C2=A0
+    -=09shallow_word_depth =3D word_depth * shallow_depth;
+    -=09reminder =3D do_div(shallow_word_depth, sb->depth);
+    -
+    -=09if (reminder >=3D (index + 1) * word_depth)
+    -=09=09shallow_word_depth++;
+    +=09/*
+    +=09 * The allowance for this word is the difference between the
+    +=09 * cumulative proportional boundaries at the end and the start
+    +=09 * of the word, so the per-word allowances telescope to exactly
+    +=09 * shallow_depth over the whole bitmap.
+    +=09 */
+    +=09start =3D (u64)index << sb->shift;
+    +=09end =3D start + word_depth;
+    +=09end *=3D shallow_depth;
+    +=09do_div(end, sb->depth);
+    +=09start *=3D shallow_depth;
+    +=09do_div(start, sb->depth);
+    =C2=A0
+    -=09return (unsigned int)shallow_word_depth;
+    +=09return end - start;
+    =C2=A0}
+    =C2=A0
+    =C2=A0static int sbitmap_find_bit(struct sbitmap *sb,
+    @@ -522,6 +529,8 @@ unsigned long __sbitmap_queue_get_batch(struct sbit=
+map_queue *sbq, int nr_tags,
+    =C2=A0
+    =C2=A0=09if (unlikely(sb->round_robin))
+    =C2=A0=09=09return 0;
+    +=09if (nr_tags <=3D 0 || nr_tags > BITS_PER_LONG)
+    +=09=09return 0;
+    =C2=A0
+    =C2=A0=09depth =3D READ_ONCE(sb->depth);
+    =C2=A0=09hint =3D update_alloc_hint_before_get(sb, depth);
+    @@ -536,14 +545,12 @@ unsigned long __sbitmap_queue_get_batch(struct sb=
+itmap_queue *sbq, int nr_tags,
+    =C2=A0
+    =C2=A0=09=09sbitmap_deferred_clear(map, 0, 0, 0);
+    =C2=A0=09=09val =3D READ_ONCE(map->word);
+    -=09=09if (val =3D=3D (1UL << (map_depth - 1)) - 1)
+    -=09=09=09goto next;
+    =C2=A0
+    =C2=A0=09=09nr =3D find_first_zero_bit(&val, map_depth);
+    =C2=A0=09=09if (nr + nr_tags <=3D map_depth) {
+    =C2=A0=09=09=09atomic_long_t *ptr =3D (atomic_long_t *) &map->word;
+    =C2=A0
+    -=09=09=09get_mask =3D ((1UL << nr_tags) - 1) << nr;
+    +=09=09=09get_mask =3D (~0UL >> (BITS_PER_LONG - nr_tags)) << nr;
+    =C2=A0=09=09=09while (!atomic_long_try_cmpxchg(ptr, &val,
+    =C2=A0=09=09=09=09=09=09=09 =C2=A0get_mask | val))
+    =C2=A0=09=09=09=09;
+    @@ -555,7 +562,6 @@ unsigned long __sbitmap_queue_get_batch(struct sbit=
+map_queue *sbq, int nr_tags,
+    =C2=A0=09=09=09=09return get_mask;
+    =C2=A0=09=09=09}
+    =C2=A0=09=09}
+    -next:
+    =C2=A0=09=09/* Jump to next index. */
+    =C2=A0=09=09if (++index >=3D sb->map_nr)
+    =C2=A0=09=09=09index =3D 0;
