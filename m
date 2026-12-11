@@ -1,73 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995654;
-	b=tlz/NOGm+HLOr4inrmH1mMoKhZTQCD3R/QXqDq4aJufOFhtVjzZ28XA09hBZpG6NfsDK
-	 fNlQP6Qc3simWtjFOd6I3BJD2lPLoh73CAo2k+m8MbQ76lPfwd5qgwZeOx9xHRXUY/fSC
-	 taOPGHBivzdkpyTd0U/rd1N8Cpd6WOTQeuGIm7PDN74yHqQOEXgPhnVS45lQupfwe0oag
-	 JVNd8t7yYDTqBE1bHCgMpzU0ptX/SaIFmosZ0ggU3GKPFtprFfYQkNsNdCajFX6hmYmi5
-	 8OkaS9w/Zn8GBFcw7PWfprnKcoUlFZ9DFGL7WPx565lQs/qC68vvksM9CfBkU6/KECw==
+	t=1796995678;
+	b=VApcUufkAyyhY362VHOX1FswN6t3JwZBdCu9S4GCRD1wMrSayrB7HrnAoB5DaCOWJ9HN
+	 l3XIbXRgyrewlXeh7aQ1RafNRe99ns3I1+ks0fggBWh61zxe35K6CkT5Wd3rOIdx1u5b5
+	 KjA80qmzbsQv9tFn4hbjlFDxY/zoAvEL3lDSTr8dP09Z5JpKiD/J+bciT7oFLW46eQHXj
+	 ER/01fcQb9H8DplYbeBOlhVEfeuPdpdNoXqJD84uNS4jJIJbfnXBq3XXa5CmBmBcZ3H5X
+	 Hn7pQH55iJ3HOl8FyJO9BQSlSMzQOZgE6nXedw3nw9h8btb45dJagtXwHvEFcE2Va1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995654;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-B4-Tracking:X-Change-Id:X-Developer-Key:X-Developer-Signature:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=f8YZS1jMAjy2K1i/jkDTrYTOhtFG+d7d7p5DfyuV3rQ=;
-	b=pMNRvzWe0Hkq+1ux7FilnHF+j2aPvGy2tMVY9i91mdBJoTiyiZq9LHVvn2ZwP1ZhdTu4
-	 LZ4vKNh6OsR9CQpHJw3jPsAdp1S+tsssjNltcIEZfQDuEd3zxaTyZVzdAuhrZyEQ8Eikt
-	 u1/wTtqO1thxtMhBIfLcZk0iCsk07iecCFGgGQ2WHRTUBEPuzuiILksUWRpKiD0Xf3waU
-	 iAPmxUNz3XNd4R8zOfyyqImqL/y+jFdIp2fxpf/0aEOz2fsWtCLILDcw0gbV67OgFvROD
-	 DXMkrrp7/8rBi4taFRU2ReUKNyxsFeZ86NbihKoihVvgB6Kwv7uY7ortnoMkvfUdCVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995678;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=5tvhNJ84kjtpz4z9q0Gz3Rp94ZcL2v35CRfYpddPFoI=;
+	b=fhyeu+1vRjdDJZyV8N8Ehtl9ZG0M2XElvmo//bPyTGuvXmc0ick5fCyO9FYxzA5oCTw6
+	 8O4ziYscj44fttRLo7B6rcjGC5IrpMaMuTpespFtgp1h/3Iuwfy4+PECJMyxQQAOeLJGa
+	 K95CDLTH7dtVy5fQChIYQgEXRaJ1FkR+xVdE96sbzcD606NzLCEInnltMDJcpweYGm1Gw
+	 8/53hjBrGOEuZneaUul0Km9E0Z2EGZCrnp34Od9pAR7RyXkH9Cgc+44gO0NaTrt8GCEtj
+	 c6PKfRTnh58hQ3GOg9Z3M8M6SyUTRO13lPpjKkaC4zBOHX2WfnEWevqJtMdCl2A787g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Az02rFAp;
-	arc=none smtp.remote-ip=209.85.128.71
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com [209.85.128.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="Ab/ZCSaq";
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8FA5606A33C
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:27:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8FA5606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC80606A695;
+	Fri, 11 Dec 2026 13:27:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBC80606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Az02rFAp
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bba5f21b85so4682765e9.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:27:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796995650; x=1797600450; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=f8YZS1jMAjy2K1i/jkDTrYTOhtFG+d7d7p5DfyuV3rQ=;
-        b=Az02rFApFhUwJZ4NZEpbjj1AIlkij5qkDAOB78kM2I4ST+AS4eyiYgopiJoWZjyuRN
-         J/b7Rg8F0f4pc+5VFVJD4adXYRp25VopTWGZxIBhfBxGWxwreqfGWtPTBI/S9PszQONg
-         sq8GTllyWGFZjM4chDS1tzW4r6LXiouqd84x5CLE9viy0/PkQEQ1dHzB92ZxcgGda5sr
-         u7e+M4iiyuD5g4M2LtCmLV/AgEF/5zC7j/MqwLck8abFJW9XYensgR25RtJNXNyz6OpH
-         TrOFKustTI0/w8vCVpxkPRkaDpZpa3Z/7XFOWZekmI+qDs9Y5VlAUi9Zsnve/cXB4TAl
-         W/Ww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796995650; x=1797600450;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=f8YZS1jMAjy2K1i/jkDTrYTOhtFG+d7d7p5DfyuV3rQ=;
-        b=oxYeTB1vK3UF/Sj3k+La7+k7j2pbONZVBQ8AIq7XiP007PxITnBH8CKixsdxWo0Ffs
-         XWEVoQokSFWbGrzFecIjejEZs8Go964+coNC1Tx4co4787TU3UyG5aRY04dap6CVDKOg
-         iSwk464ftVt7rjP1mlhSfv//AZiqDeAPYrZZmo5RHA58RFHoZ3C5GbW1DRQY5wz3CYA8
-         o573ZgaUhV0C7LvdlUFKA5FJYyzsQ9e26rq4cF37pCHM319toFoix/+wJ6rywEhoo5KO
-         GMzXvmsxIPdK008d9S/J0B4/OPLs2YqzncthPJ9jhe5hYV7jjK0ODD0G1ZVfZ8Brm7wb
-         V+OQ==
-X-Forwarded-Encrypted: i=1; AL+hErE3zjNEm9+XYT3WM3iShoLWqA+GyAH4q+1ikQipcr/VBVLKO++Kgx/Y4R/9uQFY8QB9gTr9K8T95WNa6g0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8aV8gTZTEX1XJ1fr65KU2mARPgWOjqSE+Wg1kQyTCqRSrgkw3p
-	By9X9d35kmCl/zIptj2fgTNOTqUwjAyGqWC/Wn/ThHdAHfNbhioXuTRuI5IflQLzKpcgYpge1YQ
-	7ecEJP9PEdNcxkbEOfg==
-X-Received: from wmpo38.prod.google.com ([2002:a05:600c:33a6:b0:4a3:9bdc:d7e4])
- (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:3b08:b0:4bc:1aec:987d with SMTP id 5b1f17b1804b1-4bc2c946dacmr30133385e9.14.1796995649935;
- Fri, 11 Dec 2026 05:27:29 -0800 (PST)
-Date: Fri, 11 Dec 2026 13:27:18 +0000
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Ab/ZCSaq
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709d029bb;
+	Fri, 11 Dec 2026 21:27:50 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	linux-gpio@vger.kernel.org
+Cc: Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] gpio: mt7621: install chained handler after probing the banks
+Date: Fri, 11 Dec 2026 21:27:48 +0800
+Message-ID: <20261211132749.1379614-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,148 +58,81 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIADf6G2sC/2WOy07DMBBFf6XyGkdjx8+u+h+IRXAmiZU2hnGSF
- lX5d5wKgYDl1dU5OneWkSJmdjzcGeEac0xTGfrpwMLQTD3y2JbNJEgjQEhOS575NdH4vuCC3Gg
- XWuhe0VpgBXoj7OLtIXx+KbujdOHzQNh8a8CBFUZLLavaKe+s5oK3zUinEWnCc5Wo31VDzHOij
- 0faWu/CrwoJfyvWmgPHxgar2nIbd+pT6s9YhXRhe8aqfngh/D9eFd6CDcZ5r7yCX/y2bZ960bk rKAEAAA==
-X-Change-Id: 20261012-rust-workqueue-658cd0fbe770
-X-Developer-Key: i=aliceryhl@google.com; a=openpgp; fpr=49F6C1FAA74960F43A5B86A1EE7A392FDE96209F
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5452; i=aliceryhl@google.com;
- h=from:subject:message-id; bh=WKYUGdLjLhZ+Tc3cpjp0pZYpKJHJYvozfOiYr2NMlBA=;
- b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrG/o7MnxqoGpCQnGE3Y+vecHB1Ze3iCd5khm6Z
- Me3TH014peJAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCaxv6OwAKCRAEWL7uWMY5
- RksWD/422kyzOM6/TWubIfuG6YwREQ2WL1JB+64Zt2t5HkXmNe0BIfIr6EAa/6H6yqCvj0UvOxn
- VAu3k9wRu/2YxJrhRGSJm22meMpUWyGcUWSNiOuyPX8nNAsm9G03U0WeIpxCWqS3wQ3KUoAvs0o
- Q3WzitGK9kysQ7x28azPuVsQhdYQ1If5tHZhmvNINz6gQM81WIMaXvDSuqKp5LduGSnqjWRnzI3
- w8egbOY8rCc+B3xpbBqEm+kj7G4KFi8zU6ooA/aYwfGloQw07hDD/HE2ATENEAcAW3poRJENiSt
- /gc/V/QS6na5m4erP/QywzmFx/rNvRKBV2J3VPz9Yutf0lf3BsSF7NdoZd0en6SM1ETYF9rZtQ1
- MyO6YgEKhdVkdrFMey5sJgXFvkMf3I7mXWdCV/VyfD4Qwze5XjULuVLKoOsMhLVChE5iehfIbi1
- BXLKMtaewA+4MKIKfkff803zU4Zg+U5jsYMe/7dJkKMJS568sqcgEI6g8Zj3Qi2RhSwKf9Ezae9
- 4jkZsr17cewyEB2uVIPlbsBWm9i2D1ZzWmcZA8BrONIAteA8GPoKGtTKoTbkM3tkwhK/qtXQjTU
- +UQvvfw7bhfZNf+p/Bhw+pdVcbbfbsP26jZw+fxgAHs33lLQ0c08igtTnXgRuyXx2v3b8p/m8BD mT/Em/v6fSRAtZQ==
-X-Mailer: b4 0.14.3
-Message-ID: <20261211-rust-workqueue-v5-0-c9f03cb01d5b@google.com>
-Subject: [PATCH v5 0/5] workqueue: OwnedQueue and ScopedWork
-From: Alice Ryhl <aliceryhl@google.com>
-To: Tejun Heo <tj@kernel.org>, Lai Jiangshan <jiangshanlai@gmail.com>, 
-	Danilo Krummrich <dakr@kernel.org>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	"=?utf-8?q?Bj=C3=B6rn_Roy_Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
-	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, "=?utf-8?q?Onur_=C3=96zkan?=" <work@onurozkan.dev>, 
-	John Hubbard <jhubbard@nvidia.com>, Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev, 
-	Alice Ryhl <aliceryhl@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26549e33203a1kunm9bbb8584def0e
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSh8ZVhoYTBpNGkNJTEoaTlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=Ab/ZCSaq3Cfn8oe0SRCYbip1y+I3j2IlrNqagn9mfmRLJ/Cpah1VgGN7nmpRFU/7RWd0VrRT1/binTtaNRpECBHLH+BSCFeHlM4/s78SqGZq6ausj3IrljmEwR6HY8Qd5KCeOjQKHZo0JOO/sKHVU8GWrNW9x4EHEPp+xWGkLIU=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=5tvhNJ84kjtpz4z9q0Gz3Rp94ZcL2v35CRfYpddPFoI=;
+	h=date:mime-version:subject:message-id:from;
 
-This series extends the Rust workqueue bindings with the ability to create
-custom workqueues (OwnedQueue), and introduces ScopedWork, a work item
-type that cancels synchronously on drop, allowing drivers to use
-workqueues with lifetime-bound data.
+mt7621_gpio_probe() installs mt7621_gpio_irq_handler as the chained
+handler of the parent interrupt before mt7621_gpio_bank_probe() fills
+in bank->parent_priv for the three banks. If the parent interrupt
+fires in that window, mt7621_gpio_irq_bank_handler() dereferences the
+NULL parent_priv and the kernel crashes in hardirq context.
 
-This is a continuation of Danilo's v2 [4], which picked up my earlier
-series [1] and Onur's ScopedQueue work [2].
+Keep creating the IRQ domain before the GPIO chips are registered,
+but install the chained handler only after all banks have been
+initialized.
 
-Patch 1/6 of v2, "rust: workqueue: replace deprecated system_wq with
-system_{percpu,dfl}_wq", is a fix that was sent separately [3] and
-landed upstream in v7.4-rc1. The ordered workqueue cancellation fix
-series [5] also landed upstream in v7.4-rc6.
+The crash seen when the parent interrupt arrives during the window:
 
-[1] https://lore.kernel.org/all/20260312-create-workqueue-v4-0-ea39c351c38f@google.com
-[2] https://lore.kernel.org/all/20260617144645.253444-1-work@onurozkan.dev
-[3] https://lore.kernel.org/all/20261014-rust-workqueue-system-fix-v2-1-c018b8f870f9@google.com
-[4] https://lore.kernel.org/all/20260807165252.3849875-1-dakr@kernel.org
-[5] https://lore.kernel.org/r/20261118-ordered-wq-cancel-v1-0-916e01f9affe@google.com
+ BUG: KASAN: null-ptr-deref in mt7621_gpio_irq_handler+0x95/0x2a0
+ Read of size 8 at addr 0000000000000010 by task swapper/1
+ Call Trace:
+  <IRQ>
+  kasan_report+0x96/0xd0
+  mt7621_gpio_irq_handler+0x95/0x2a0 [gpio_mt7621_ev]
+  handle_irq_desc+0x60/0x80
+  irq_work_single+0x94/0x110
 
-Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+Fixes: 0e024f58291d ("gpio: mt7621: be sure IRQ domain is created before exposing GPIO chips")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Changes in v5:
-  - Rebase on v7.4-rc6 (which includes the ordered workqueue cancellation
-    fix [5])
-  - Patch 1: Guard __init_work(work, object_is_on_stack(work)) with
-    IS_ENABLED(CONFIG_DEBUG_OBJECTS_WORK) and guard destroy_work_on_stack()
-    calls with #[cfg(CONFIG_DEBUG_OBJECTS_WORK)], dropping
-    rust_helper_destroy_work_on_stack()
-  - Patch 4: Annotate rust_helper_alloc_workqueue() with __printf(1, 0) to
-    fix -Wmissing-format-attribute warning reported by kernel test robot
-  - Patch 5: Replace the 'wq lifetime on ScopedWork<'wq, T> with a raw
-    *const Queue pointer and take &Queue in ScopedWork::enqueue(), checking
-    pointer equality with warn_on!() (removing ScopedWork::queue() and the
-    drop-order requirement between ScopedWork and OwnedQueue)
-  - Pick up Reviewed-by tags from Gary Guo on patches 1, 3, and 4
-  - Link to v4: https://lore.kernel.org/r/20261119-rust-workqueue-v4-0-707c68994940@google.com
+ drivers/gpio/gpio-mt7621.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Changes in v4:
-  - Rebase on v7.4-rc3
-  - ScopedWork: bind ScopedWork<'wq, T> to &'wq Queue at construction and
-    replace Queue::enqueue_scoped() with ScopedWork::enqueue() so a work
-    item cannot be migrated across workqueues
-  - Add patch to pass object_is_on_stack() in init_work_with_key() and
-    call destroy_work_on_stack() when Work is dropped
-  - ScopedWork: call destroy_work_on_stack() on drop for
-    CONFIG_DEBUG_OBJECTS_WORK support
-  - ScopedWork: initialize data before work_struct in ScopedWork::new() so
-    init_work_with_key() is not called if the data initializer fails
-  - ScopedWork: add INVARIANT comments in ScopedWork::new()
-  - ScopedWork: require Sync on ScopedWorkItem
-  - Add Queue::as_raw()
-  - Pick up Reviewed-by tag from Philipp
-  - Link to v3: https://lore.kernel.org/r/20261020-rust-workqueue-v3-0-ea7c74d02068@google.com
+Tested on a v7.3 kernel (x86_64, KASAN + LOCKDEP) with the unmodified
+driver built as a module and bound to a stub platform device (virtual
+parent IRQ, memmap register page). Injecting the parent interrupt
+between irq_set_chained_handler_and_data() and the bank setup
+dereferences the NULL parent_priv in mt7621_gpio_irq_bank_handler()
+(3/3 runs); with this change applied all three banks are initialized
+before the handler is installed and the same PoC produces no warning.
+Both builds are clean with W=1; checkpatch --strict passes.
 
-Changes in v3:
-  - Rebase on v7.3-rc7
-  - Split out the system_wq patch and send it separately as a fix [3];
-    this series no longer depends on it
-  - Drop ScopedQueue: with the ScopedWork changes below it is no longer
-    needed to enqueue non-'static work items, and it has no other user
-  - ScopedWork: make ScopedWork::new() unsafe instead of
-    Queue::enqueue_scoped(), which is now a safe method accepting
-    &ScopedWork<T> on any queue
-  - ScopedWork: drop the WorkItem/WorkItemPointer/HasWork impls and the
-    public ScopedWorkRef type; embed the work_struct directly with a
-    dedicated callback, and keep the Opaque-wrapped payload private
-  - ScopedWork: drop T on drop (Opaque does not run destructors)
-  - ScopedWork: propagate the initializer's error type from new()
-  - Builder: new_power_efficient() uses WQ_PERCPU | WQ_POWER_EFFICIENT;
-    remove the now pointless percpu() modifier
-  - Pick up Reviewed-by tags from Daniel
-  - Link to v2: https://lore.kernel.org/all/20260807165252.3849875-1-dakr@kernel.org
-
-Changes in v2:
-  - Merge scoped_work.rs and scoped_queue.rs into scoped.rs
-  - Introduce ScopedWorkRef<T> and wrap it in Opaque inside ScopedWork to avoid
-    &mut aliasing in drop
-  - Pass &ScopedWorkRef<Self> to ScopedWorkItem::run to enable self-re-enqueue
-  - Add Deref<Target = Queue> for ScopedQueue; remove duplicate enqueue_scoped()
-  - Add Send + Sync for OwnedQueue
-  - Fix stale workqueue::system() references in docs
-  - Drop Work::cancel_work_sync()
-  - Make sysfs() available on ordered workqueues
-  - Add #[inline] annotations throughout
-
----
-Alice Ryhl (4):
-      rust: workqueue: support stack-allocated work items
-      rust: workqueue: restrict delayed work to global wqs
-      rust: workqueue: create workqueue subdirectory
-      rust: workqueue: add creation of workqueues
-
-Danilo Krummrich (1):
-      rust: workqueue: add ScopedWork for non-'static work items
-
- MAINTAINERS                                    |   1 +
- rust/helpers/workqueue.c                       |  12 +-
- rust/kernel/workqueue/builder.rs               | 370 +++++++++++++++++++++
- rust/kernel/{workqueue.rs => workqueue/mod.rs} |  90 +++++-
- rust/kernel/workqueue/scoped.rs                | 429 +++++++++++++++++++++++++
- 5 files changed, 893 insertions(+), 9 deletions(-)
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261012-rust-workqueue-658cd0fbe770
-
-Best regards,
--- 
-Alice Ryhl <aliceryhl@google.com>
-
+diff --git a/drivers/gpio/gpio-mt7621.c b/drivers/gpio/gpio-mt7621.c
+index e6a7f98656c8..2220649a7c18 100644
+--- a/drivers/gpio/gpio-mt7621.c
++++ b/drivers/gpio/gpio-mt7621.c
+@@ -359,10 +359,6 @@ mt7621_gpio_irq_setup(struct platform_device *pdev,
+ 		return -ENXIO;
+ 	}
+ 
+-	irq_set_chained_handler_and_data(priv->gpio_irq,
+-					 mt7621_gpio_irq_handler, priv);
+-	irq_set_status_flags(priv->gpio_irq, IRQ_DISABLE_UNLAZY);
+-
+ 	return 0;
+ }
+ 
+@@ -482,6 +478,12 @@ mt7621_gpio_probe(struct platform_device *pdev)
+ 			return ret;
+ 	}
+ 
++	if (mtk->gpio_irq > 0) {
++		irq_set_chained_handler_and_data(mtk->gpio_irq,
++						 mt7621_gpio_irq_handler, mtk);
++		irq_set_status_flags(mtk->gpio_irq, IRQ_DISABLE_UNLAZY);
++	}
++
+ 	return 0;
+ }
+ 
