@@ -1,81 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796977304;
-	b=KuY6LKDv55QYtDLqhDZQ/nhvUEfB7jNmIJWUejXXcI15FOOWDWQNcyxny4hU4FEmyiw5
-	 ZFrC+GDqg0JuTs3JDHokQ0DO4ECXHJdW1pjG2aM249ds/o0rqgpytgt0YnH0WKhsMeCMG
-	 4Lmz09K+lxVmT+b44vaJKe2NGW33L1D94y+HwPNAoa0rRVnHb9ZJhAHLrql27szZWqJc/
-	 fHg6Pa0FtHpvI3e8Y7PzTk9n+EqJp+awaPYD+msyYIneFSKPR6A5jKz4r+RzqRBs6lOE+
-	 1mo8w91/IbCTlHYWFFZVln4zoB8mTP4G5NfecRn+ZHgC3gvj55vAX+tK5spZzvZPgOw==
+	t=1796977315;
+	b=0lUZK1nBOnxg8TW+FvWKYUjJ98zq4lWw4NL1Qh8NVAY3ucfBEpugBfy0N+eV7VamBvJm
+	 BPj19LtsG7uYtZbcT9VqVW4d2vV56UGPlvnmuGK5hZT0hi2Ord5ZJLMSp0x7ML6fXVJ+P
+	 lbBZIePpqhEVRdqi2ZiR71187/yzA+CjLcaQZMNiO1Sl6OugxOa03zqX76IEgsgm+SP/x
+	 fe7fKG87kDsb8n7tI3z+fh9Zv5d/kI0Ypie0wWwdvyiM+XnLKkPZm8/gq+Gvq8QDZwhvl
+	 +6UBHTziI8TolsJUNcC5fgp71nXcGp2zSaq1PwFraZ4w2byaIPNpBvZSs10872WLFnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796977304;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
-	 To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:X-Proofpoint-Reinject:
-	 X-QCInternal:X-QCInternal:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=eKaNVSwyRwm4kGpEqhP4lwTA2nVIMfi753weml0UrV4=;
-	b=zwh9uLJ79d4CSGo6e1RwfFridn+JeceNqzFJYICq8GJC0m4mx/hOAQ/qtDQQ6y30b71k
-	 5y5VubAQ6nrk+wE9md9cLBdk3cNg2Nx9by/GMqo4AHTfhOgkvNWyJpYbpdtbXhru92jkX
-	 un0mujWM1zCpivxf8g/Uhm0udVCwnhzR1CSmXECgzZroFeVUsNrFS3+mE8hlEyWTO88N2
-	 rVH05rfO+tKfSb4Bd9d8A+eY3Va9JeMNCqUYgGYMhv+njXnXEXVH6EenNrsE+e7ML24WP
-	 QGL7WlNx1ZTgot+FGU/nCHoOonIoWujx/5xANwhyEUhf95UgK5qp9/DCFta/nY7Sqcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796977315;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:From:
+	 To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=XEkLZeHBBQgmMU1fvHEfxMe860DCQzh8wpF3PkfWzyo=;
+	b=Z5jA2fLzVoB3NqP50j43q3Jt9ujlhXso4PR3k78FKTjhe56xIefHemQbMDJOOmgfNB0E
+	 d8c8lCYiZcAlA6cfjZMlG1Q9yGMSeLFG3+IO9a4+BawYPK90qEl2fiPx/IjajukSSxJd7
+	 EuYSIDgf7/M/IojszxLi7Z33GJHMmzU5yRlvtnm8ESEFbJ+Mh7cyfgsGr2sa2FYk01zhy
+	 qtb40cDhZLfimRlBeB4bbzKokAS+cFaCx6GRhFPlWxRwxJrilJLmCwFyMgaFjw6byJaDf
+	 vlz+ER+HNLzW8iUe1Nqf76EVzcGpsNJPCQCc9mgeaXmB0N+I7iurQoh92h+HKp9AqyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JQXxqJiX;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=FgMTi3BF;
+	arc=none smtp.remote-ip=113.46.200.217
+Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86E1F606A680;
-	Fri, 11 Dec 2026 08:21:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86E1F606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B459B60A383C;
+	Fri, 11 Dec 2026 08:21:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B459B60A383C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JQXxqJiX
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB4u7kg1847452;
-	Fri, 11 Dec 2026 08:21:32 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=eKaNVSwyRwm
-	4kGpEqhP4lwTA2nVIMfi753weml0UrV4=; b=JQXxqJiXRFH7SYXtznhTSNu7KQf
-	TqkisOJK3F5gKz9AV4c7Y/TSTkUQyB0BRuJZLeFlOv5Z3WFd4F9WMvnCCUTm3YZg
-	KbRACjhFzye9X2jzizYTug3qQ8M8Q/72f1yjBkHw7ZKS0Gca4pdQH92vQesz70KB
-	VdOtZQCg+A8WjD+wRQ0vBF6t9JXsBmgjwX8EXDnQps2MljqEyBFnvukk4Kr8nscF
-	OnG4RPENN1956knDrYupgspgxqWp417FzvYdLukwa3mn80kYttBeP54QePEaAQ+N
-	1Bk1+XW1/Im3tyZ3nJs+gpjMAJLOzEDsqtr7blP+sDz0toQGgqH1mHSNqCw==
-Received: from aptaippmta02.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg6fb9h0k-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 08:21:31 +0000 (GMT)
-Received: from pps.filterd (aptaippmta02.qualcomm.com [127.0.0.1])
-	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8LMf33911076;
-	Fri, 11 Dec 2026 08:21:29 GMT
-Received: from ap-cloud-sh02-lnx.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
-	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BB8LLWg3911064
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 08:21:29 +0000 (GMT)
-From: Songwei Chai <songwei.chai@oss.qualcomm.com>
-To: andersson@kernel.org, alexander.shishkin@linux.intel.com,
-        mike.leach@linaro.org, konrad.dybcio@oss.qualcomm.com,
-        suzuki.poulose@arm.com, james.clark@arm.com, krzk+dt@kernel.org,
-        conor+dt@kernel.org
-Cc: Songwei Chai <songwei.chai@oss.qualcomm.com>, linux-kernel@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-        coresight@lists.linaro.org, devicetree@vger.kernel.org,
-        gregkh@linuxfoundation.org, songchai@qti.qualcomm.com,
-        Jie Gan <jie.gan@oss.qualcomm.com>
-Subject: [PATCH v21 6/8] qcom-tgu: Add support to configure next action
-Date: Fri, 11 Dec 2026 16:21:12 +0800
-Message-Id: <20261211082115.3718471-7-songwei.chai@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261211082115.3718471-1-songwei.chai@oss.qualcomm.com>
-References: <20261211082115.3718471-1-songwei.chai@oss.qualcomm.com>
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=FgMTi3BF
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=XEkLZeHBBQgmMU1fvHEfxMe860DCQzh8wpF3PkfWzyo=;
+	b=FgMTi3BFllFknfvGbr1rbzRkVkLtMdHT85qfqR8VXKSelffnI8aLuXFVnjKQkoTYMrsmdlzvz
+	hbeUZBpVfxf9vVSOdqNKVBfUoR9A9T777k2ZrfP70wwp3IdHm/DBz2cJMeAXLWGRDgpfsx2mTyE
+	50xtI103JqGLJtm9dVz5hPE=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jm2Z371RxzcZyV;
+	Fri, 11 Dec 2026 16:20:11 +0800 (CST)
+Received: from dggpemr100005.china.huawei.com (unknown [7.185.36.162])
+	by mail.maildlp.com (Postfix) with ESMTPS id DBDB640575;
+	Fri, 11 Dec 2026 16:21:46 +0800 (CST)
+Received: from whupemq100015.china.huawei.com (7.152.185.230) by
+ dggpemr100005.china.huawei.com (7.185.36.162) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Fri, 11 Dec 2026 16:21:46 +0800
+Received: from DESKTOP-62GVMTR.china.huawei.com (10.174.174.76) by
+ whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Fri, 11 Dec 2026 16:21:44 +0800
+From: Fan Gong <gongfan1@huawei.com>
+To: Fan Gong <gongfan1@huawei.com>, Wu Di <wudi234@huawei.com>, Teng Peisen
+	<tengpeisen@huawei.com>, <netdev@vger.kernel.org>, "David S. Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, Jakub Kicinski
+	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
+	<horms@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, Ioana Ciornei
+	<ioana.ciornei@nxp.com>, Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Mohsin Bashir <mohsin.bashr@gmail.com>, Dimitri Daskalakis
+	<dimitri.daskalakis1@gmail.com>, Harshitha Ramamurthy
+	<hramamurthy@google.com>, Larysa Zaremba <larysa.zaremba@intel.com>, "Vadim
+ Fedorenko" <vadim.fedorenko@linux.dev>
+CC: <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>, Zhou Shuai
+	<zhoushuai28@huawei.com>, Wu Like <wulike1@huawei.com>
+Subject: [PATCH net-next v21 4/4] hinic3: Add ethtool pause param ops
+Date: Fri, 11 Dec 2026 16:21:29 +0800
+Message-ID: <374e19dec39adf7cb9674a5bd213bef3c03998c7.1796977631.git.gongfan1@huawei.com>
+X-Mailer: git-send-email 2.50.1.windows.1
+In-Reply-To: <cover.1796977631.git.gongfan1@huawei.com>
+References: <cover.1796977631.git.gongfan1@huawei.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,334 +84,247 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAzMyBTYWx0ZWRfX468eB8WIw4Fq
- 2Jv/eQYN0KjAW/WxG6+TMkLwEBpP6KOSVwymF2k168uaQFkxLp5NEEpx34IehxYLGEBy+0bDf8S
- kt0u+EqXfL/LYq4wxDJONSD8VEZ+d4s=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAzMyBTYWx0ZWRfX7rhe/4Z/VNR8
- XQwhKBKVkcK61RQCm3+gmdSfP7JqKxwmJPi9PtIbBHp0nJgweLij8Cx+LOmnvO1DBE6s4WKH7s6
- bGvmN3EgGWF9Yo8kW0zir3fiqzYqU85v6jdvv08r+eF4NmetewOTSr8DsL0GCl2iaTqjr0BUQmo
- SzjBbsOhX4O4YXnkTS1nCNcTHYBwJznZZTKlLxPYE59yYY2rCmhF2rLkTTCYMno7YzkLLQ0SA0S
- +uiKXvHsncZzhMziv9FZk1iGROkM6bKpqudcWZV9d1Qnq/CVWRvqazQjDwzrocOGg77YQror6Gf
- BzppHqaWvQ8txzj4lVLoE4BRP7f6kLDALM18ULHPHZ7SU3oMQkcGag4EesGTl0xS9rgHVs3wX41
- t0KZfGJd++aIvcOGdqdNmsmh/+Js4Cv2hwHLRN/z/uOi4AL/mqNQYno1AiAqYfij/8s/3OQSdST
- EWWlZ1di9BQ8M+bneVg==
-X-Proofpoint-ORIG-GUID: uCGoQp_ZmIEddVPE8K1ObYz7T5svPyS2
-X-Proofpoint-GUID: uCGoQp_ZmIEddVPE8K1ObYz7T5svPyS2
-X-Authority-Analysis: v=2.4 cv=BvoIUoX5 c=1 sm=1 tr=0 ts=6b1bb28c cx=c_pps
- a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8 a=7CQSdrXTAAAA:8
- a=Kr544KC8-TckwPajLNgA:9 a=a-qgeE7W1pNrGK8U0ZQC:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_02,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 impostorscore=0 lowpriorityscore=0 adultscore=0
- malwarescore=0 suspectscore=0 clxscore=1015 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110033
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ whupemq100015.china.huawei.com (7.152.185.230)
 
-Add "select" node for each step to determine if another step is taken,
-trigger(s) are generated, counters/timers incremented/decremented, etc.
+Add .get_pauseparam and .set_pauseparam callbacks to support reading and
+configuring port pause parameters.
 
-Reviewed-by: Jie Gan <jie.gan@oss.qualcomm.com>
-Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
-Signed-off-by: Songwei Chai <songwei.chai@oss.qualcomm.com>
+Cache the last configured pause state in struct hinic3_nic_cfg and
+protect it with cfg_mutex.  The getter reports the firmware values
+until an explicit set has happened or pause autoneg is off, and then
+uses the cached configured state so a partial "ethtool -A" does not
+write a firmware value for the unchanged direction.  The setter
+compares the requested autoneg with the link autoneg state, writes that
+state to firmware, and rejects an explicit mismatch with -EOPNOTSUPP.
+
+The initial PF pause query runs during hinic3_sw_init(); an error there
+is logged and the cache stays zeroed.  VFs skip the query.
+
+Mailbox errors are propagated and a non-zero firmware status is
+reported as -EIO instead of -EFAULT.
+
+The patch also keeps struct hinic3_nic_cfg with only the cached pause
+state and pause_set, and drops the unused pfc fields.
+
+Co-developed-by: Wu Di <wudi234@huawei.com>
+Signed-off-by: Wu Di <wudi234@huawei.com>
+Co-developed-by: Teng Peisen <tengpeisen@huawei.com>
+Signed-off-by: Teng Peisen <tengpeisen@huawei.com>
+Co-developed-by: Mingfa Kang <kangmingfa1@huawei.com>
+Signed-off-by: Mingfa Kang <kangmingfa1@huawei.com>
+Signed-off-by: Fan Gong <gongfan1@huawei.com>
 ---
- .../ABI/testing/sysfs-bus-amba-devices-tgu    | 16 +++
- drivers/hwtracing/qcom/tgu.c                  | 98 ++++++++++++++++++-
- drivers/hwtracing/qcom/tgu.h                  | 21 +++-
- 3 files changed, 133 insertions(+), 2 deletions(-)
+ .../ethernet/huawei/hinic3/hinic3_ethtool.c   | 71 +++++++++++++++++++
+ .../net/ethernet/huawei/hinic3/hinic3_main.c  |  9 +++
+ .../ethernet/huawei/hinic3/hinic3_nic_cfg.c   | 17 ++++-
+ .../ethernet/huawei/hinic3/hinic3_nic_cfg.h   | 10 ++-
+ .../ethernet/huawei/hinic3/hinic3_nic_dev.h   |  3 +
+ 5 files changed, 102 insertions(+), 8 deletions(-)
 
-diff --git a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
-index 9060f6ba46c1..c7a8a4438a3b 100644
---- a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
-+++ b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
-@@ -21,3 +21,19 @@ KernelVersion:	7.5
- Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>, Songwei Chai <songwei.chai@oss.qualcomm.com>
- Description:
- 		(RW) Set/Get the decode mode with specific step for TGU.
-+
-+What:		/sys/bus/amba/devices/<tgu-name>/step[0:7]_condition_select/reg[0:3]
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>, Songwei Chai <songwei.chai@oss.qualcomm.com>
-+Description:
-+		(RW) Set/Get the next action with specific step for TGU.
-+
-+What:		/sys/bus/amba/devices/<tgu-name>/step[0:7]_condition_select/default
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>, Songwei Chai <songwei.chai@oss.qualcomm.com>
-+Description:
-+		(RW) Set/Get the default next action for a specific step of the
-+		TGU. This is the last register of the condition select region
-+		and is applied when none of the numbered select registers match.
-diff --git a/drivers/hwtracing/qcom/tgu.c b/drivers/hwtracing/qcom/tgu.c
-index 2adb709875ad..520d1fd3f26a 100644
---- a/drivers/hwtracing/qcom/tgu.c
-+++ b/drivers/hwtracing/qcom/tgu.c
-@@ -23,6 +23,18 @@ struct tgu_attribute {
- 	u8 reg_num;
- };
- 
-+/*
-+ * The last register of the 'condition select' region is the next-action
-+ * ('default') register. Its position depends on the runtime value of
-+ * num_condition_select, so it is exposed as a dedicated statically named
-+ * "default" attribute carrying a sentinel reg number, rather than renaming
-+ * a shared static attribute at runtime.
-+ *
-+ * Must fit in struct tgu_attribute.reg_num (u8) while staying outside every
-+ * legitimate reg_num range (0..23 across priority/decode/select).
-+ */
-+#define TGU_SELECT_DEFAULT_REG 0xff
-+
- /*
-  * drvdata->priority is a flat [priority][step][reg] array.
-  */
-@@ -41,6 +53,16 @@ static int calculate_array_location(struct tgu_drvdata *drvdata,
- 	case TGU_CONDITION_DECODE:
- 		return step_index * (drvdata->num_condition_decode) +
- 			reg_index;
-+	case TGU_CONDITION_SELECT:
-+		/*
-+		 * The 'default' register is the last one in the select region;
-+		 * it is exposed with a sentinel reg number, translated here to
-+		 * its actual position.
-+		 */
-+		if (reg_index == TGU_SELECT_DEFAULT_REG)
-+			reg_index = drvdata->num_condition_select - 1;
-+		return step_index * (drvdata->num_condition_select) +
-+			reg_index;
- 	default:
- 		break;
- 	}
-@@ -80,6 +102,9 @@ static ssize_t tgu_dataset_show(struct device *dev,
- 	case TGU_CONDITION_DECODE:
- 		return sysfs_emit(buf, "0x%x\n",
- 				drvdata->condition_decode[index]);
-+	case TGU_CONDITION_SELECT:
-+		return sysfs_emit(buf, "0x%x\n",
-+				drvdata->condition_select[index]);
- 	default:
- 		break;
- 	}
-@@ -121,6 +146,10 @@ static ssize_t tgu_dataset_store(struct device *dev,
- 		tgu_drvdata->condition_decode[index] = val;
- 		ret = size;
- 		break;
-+	case TGU_CONDITION_SELECT:
-+		tgu_drvdata->condition_select[index] = val;
-+		ret = size;
-+		break;
- 	default:
- 		ret = -EINVAL;
- 		break;
-@@ -159,6 +188,17 @@ static umode_t tgu_node_visible(struct kobject *kobject,
- 		if (tgu_attr->reg_num < drvdata->num_condition_decode)
- 			return attr->mode;
- 		break;
-+	case TGU_CONDITION_SELECT:
-+		/*
-+		 * The next-action ('default') register is exposed as its own
-+		 * statically named attribute and is always present. The numbered
-+		 * data registers occupy the positions before it.
-+		 */
-+		if (tgu_attr->reg_num == TGU_SELECT_DEFAULT_REG)
-+			return attr->mode;
-+		if (tgu_attr->reg_num < drvdata->num_condition_select - 1)
-+			return attr->mode;
-+		break;
- 	default:
- 		break;
- 	}
-@@ -197,6 +237,18 @@ static ssize_t tgu_write_all_hw_regs(struct tgu_drvdata *drvdata)
- 				drvdata->base + CONDITION_DECODE_OFFSET(step, reg));
- 		}
- 	}
-+
-+	for (step = 0; step < drvdata->num_step; step++) {
-+		for (reg = 0; reg < drvdata->num_condition_select; reg++) {
-+			index = calculate_array_location(drvdata, step,
-+						TGU_CONDITION_SELECT, reg);
-+			if (index == -EINVAL)
-+				goto exit;
-+
-+			writel(drvdata->condition_select[index],
-+				drvdata->base + CONDITION_SELECT_OFFSET(step, reg));
-+		}
-+	}
- 	/* Enable TGU to program the triggers */
- 	writel(1, drvdata->base + TGU_CONTROL);
- exit:
-@@ -206,7 +258,8 @@ static ssize_t tgu_write_all_hw_regs(struct tgu_drvdata *drvdata)
- 
- static void tgu_set_dev_caps(struct tgu_drvdata *drvdata)
- {
--	int num_sense_input, num_prio_regs, num_step, num_condition_decode;
-+	int num_sense_input, num_prio_regs, num_step;
-+	int num_condition_decode, num_condition_select;
- 	u32 devid;
- 
- 	devid = readl(drvdata->base + CORESIGHT_DEVID);
-@@ -244,6 +297,17 @@ static void tgu_set_dev_caps(struct tgu_drvdata *drvdata)
- 		num_condition_decode = TGU_MAX_CONDITION_DECODE;
- 	}
- 	drvdata->num_condition_decode = num_condition_decode;
-+
-+	/* The select region has an additional 'default' register. */
-+	num_condition_select = TGU_DEVID_CONDITIONS(devid) + 1;
-+
-+	if (num_condition_select > TGU_MAX_CONDITION_SELECT) {
-+		dev_warn(drvdata->dev,
-+			"DEVID reports %d condition select regs, clamping to %d\n",
-+			num_condition_select, TGU_MAX_CONDITION_SELECT);
-+		num_condition_select = TGU_MAX_CONDITION_SELECT;
-+	}
-+	drvdata->num_condition_select = num_condition_select;
+diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c b/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
+index 7d877eedb556..6cfab7096b81 100644
+--- a/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
++++ b/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
+@@ -812,6 +812,75 @@ static void hinic3_get_pause_stats(struct net_device *netdev,
+ 	pause_stats->rx_pause_frames = le64_to_cpu(ps->mac_rx_pause_pkts);
  }
  
- static int tgu_enable(struct tgu_drvdata *drvdata)
-@@ -412,6 +476,30 @@ static const struct attribute_group tgu_common_grp = {
- 		.name = "step" #step "_condition_decode" \
- 	})
- 
-+#define STEP_SELECT(step_index, reg_num) \
-+	tgu_dataset_rw(reg##reg_num, step_index, TGU_CONDITION_SELECT, reg_num)
++static void hinic3_get_pauseparam(struct net_device *netdev,
++				  struct ethtool_pauseparam *pause)
++{
++	struct hinic3_nic_dev *nic_dev = netdev_priv(netdev);
++	struct hinic3_nic_pause_config nic_pause = {};
++	int err;
 +
-+#define STEP_SELECT_DEFAULT(step_index) \
-+	tgu_dataset_rw(default, step_index, TGU_CONDITION_SELECT, \
-+			TGU_SELECT_DEFAULT_REG)
++	mutex_lock(&nic_dev->nic_cfg.cfg_mutex);
++	err = hinic3_get_pause_info(nic_dev, &nic_pause);
++	if (!err) {
++		if (nic_dev->nic_cfg.pause_set || !nic_pause.auto_neg) {
++			pause->autoneg  = !!nic_dev->nic_cfg.nic_pause.auto_neg;
++			pause->rx_pause = nic_dev->nic_cfg.nic_pause.rx_pause;
++			pause->tx_pause = nic_dev->nic_cfg.nic_pause.tx_pause;
++		} else {
++			nic_dev->nic_cfg.nic_pause = nic_pause;
++			pause->autoneg  = !!nic_pause.auto_neg;
++			pause->rx_pause = nic_pause.rx_pause;
++			pause->tx_pause = nic_pause.tx_pause;
++		}
++	} else {
++		pause->autoneg  = !!nic_dev->nic_cfg.nic_pause.auto_neg;
++		pause->rx_pause = nic_dev->nic_cfg.nic_pause.rx_pause;
++		pause->tx_pause = nic_dev->nic_cfg.nic_pause.tx_pause;
++	}
++	mutex_unlock(&nic_dev->nic_cfg.cfg_mutex);
++}
 +
-+#define STEP_SELECT_LIST(step_index) \
-+	(struct attribute *[]) {          \
-+	 STEP_SELECT(step_index, 0), \
-+	 STEP_SELECT(step_index, 1), \
-+	 STEP_SELECT(step_index, 2), \
-+	 STEP_SELECT(step_index, 3), \
-+	 STEP_SELECT_DEFAULT(step_index), \
-+	 NULL                             \
++static int hinic3_set_pauseparam(struct net_device *netdev,
++				 struct ethtool_pauseparam *pause)
++{
++	struct hinic3_nic_dev *nic_dev = netdev_priv(netdev);
++	struct hinic3_nic_pause_config nic_pause = {};
++	struct hinic3_nic_port_info port_info = {};
++	bool link_autoneg;
++	int err;
++
++	nic_pause.rx_pause = !!pause->rx_pause;
++	nic_pause.tx_pause = !!pause->tx_pause;
++
++	mutex_lock(&nic_dev->nic_cfg.cfg_mutex);
++
++	err = hinic3_get_port_info(nic_dev->hwdev, &port_info);
++	if (err)
++		goto out_unlock;
++
++	link_autoneg = port_info.autoneg_state == PORT_CFG_AN_ON;
++	/* Pause autoneg follows the link autoneg state.  Reject an
++	 * explicit mismatch instead of silently ignoring it.
++	 */
++	if (!!pause->autoneg != link_autoneg) {
++		err = -EOPNOTSUPP;
++		goto out_unlock;
 +	}
 +
-+#define CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(step)\
-+	(&(const struct attribute_group){\
-+		.attrs = STEP_SELECT_LIST(step),\
-+		.is_visible = tgu_node_visible,\
-+		.name = "step" #step "_condition_select" \
-+	})
++	nic_pause.auto_neg = link_autoneg;
++	err = hinic3_set_pause_info(nic_dev, &nic_pause);
++	if (err) {
++		netdev_err_once(netdev, "Failed to set pauseparam\n");
++	} else {
++		nic_dev->nic_cfg.nic_pause = nic_pause;
++		nic_dev->nic_cfg.pause_set = true;
++	}
 +
- static const struct attribute_group *tgu_attr_groups[] = {
- 	&tgu_common_grp,
- 	PRIORITY_ATTRIBUTE_GROUP_INIT(0, 0),
-@@ -454,6 +542,14 @@ static const struct attribute_group *tgu_attr_groups[] = {
- 	CONDITION_DECODE_ATTRIBUTE_GROUP_INIT(5),
- 	CONDITION_DECODE_ATTRIBUTE_GROUP_INIT(6),
- 	CONDITION_DECODE_ATTRIBUTE_GROUP_INIT(7),
-+	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(0),
-+	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(1),
-+	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(2),
-+	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(3),
-+	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(4),
-+	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(5),
-+	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(6),
-+	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(7),
- 	NULL,
++out_unlock:
++	mutex_unlock(&nic_dev->nic_cfg.cfg_mutex);
++	return err;
++}
++
+ static const struct ethtool_ops hinic3_ethtool_ops = {
+ 	.supported_coalesce_params      = ETHTOOL_COALESCE_USECS |
+ 					  ETHTOOL_COALESCE_PKT_RATE_RX_USECS,
+@@ -828,6 +897,8 @@ static const struct ethtool_ops hinic3_ethtool_ops = {
+ 	.get_eth_ctrl_stats             = hinic3_get_eth_ctrl_stats,
+ 	.get_rmon_stats                 = hinic3_get_rmon_stats,
+ 	.get_pause_stats                = hinic3_get_pause_stats,
++	.get_pauseparam                 = hinic3_get_pauseparam,
++	.set_pauseparam                 = hinic3_set_pauseparam,
  };
  
-diff --git a/drivers/hwtracing/qcom/tgu.h b/drivers/hwtracing/qcom/tgu.h
-index 1dd99db09f39..b51bc47637e5 100644
---- a/drivers/hwtracing/qcom/tgu.h
-+++ b/drivers/hwtracing/qcom/tgu.h
-@@ -54,6 +54,8 @@
+ static const struct ethtool_ops hinic3vf_ethtool_ops = {
+diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_main.c b/drivers/net/ethernet/huawei/hinic3/hinic3_main.c
+index a288957a9412..e0d7e59d246f 100644
+--- a/drivers/net/ethernet/huawei/hinic3/hinic3_main.c
++++ b/drivers/net/ethernet/huawei/hinic3/hinic3_main.c
+@@ -240,10 +240,19 @@ static int hinic3_sw_init(struct net_device *netdev)
+ 	int err;
  
- #define CONDITION_DECODE_BASE	0x0010
+ 	mutex_init(&nic_dev->port_state_mutex);
++	mutex_init(&nic_dev->nic_cfg.cfg_mutex);
  
-+#define CONDITION_SELECT_BASE	0x0020
+ 	nic_dev->q_params.sq_depth = HINIC3_SQ_DEPTH;
+ 	nic_dev->q_params.rq_depth = HINIC3_RQ_DEPTH;
+ 
++	if (!HINIC3_IS_VF(hwdev)) {
++		err = hinic3_get_pause_info(nic_dev,
++					    &nic_dev->nic_cfg.nic_pause);
++		if (err)
++			dev_warn(hwdev->dev,
++				 "Failed to get pause info, using defaults\n");
++	}
 +
- #define REG_SIZE		0x4
+ 	hinic3_try_to_enable_rss(netdev);
  
- #define STEP_OFFSET(s)		(STEP0_BASE + STEP_SIZE * (s))
-@@ -67,6 +69,8 @@
-  *   TGU_MAX_STEPS         matches the static step0..step7 sysfs tables.
-  *   TGU_MAX_PRIORITY_REGS matches the static reg0..reg23 sysfs tables.
-  *   TGU_MAX_CONDITION_DECODE decode region 0x50..0x5F holds 4 u32 registers
-+ *   TGU_MAX_CONDITION_SELECT select region 0x60..0x73 holds 5 u32 registers
-+ *                            (the last one being the 'default' next-action)
-  *
-  * Each priority level's block spans a full PRIORITY_SIZE (0x60 bytes),
-  * i.e. PRIORITY_SIZE / REG_SIZE = 24 registers, all of them implemented.
-@@ -75,6 +79,7 @@
- #define TGU_MAX_STEPS                  8
- #define TGU_MAX_PRIORITY_REGS          24
- #define TGU_MAX_CONDITION_DECODE       4
-+#define TGU_MAX_CONDITION_SELECT       5
+ 	if (HINIC3_IS_VF(hwdev)) {
+diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.c b/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.c
+index e4a3fa6fb8db..27ee7eee2561 100644
+--- a/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.c
++++ b/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.c
+@@ -716,11 +716,17 @@ static int hinic3_cfg_hw_pause(struct hinic3_hwdev *hwdev, u8 opcode,
+ 	err = hinic3_send_mbox_to_mgmt(hwdev, MGMT_MOD_L2NIC,
+ 				       L2NIC_CMD_CFG_PAUSE_INFO, &msg_params);
  
- /* Maximum priority that TGU supports */
- #define TGU_MAX_PRIORITY               4
-@@ -85,10 +90,14 @@
- #define TGU_MAX_CONDITION_DECODE_SIZE \
- 	(TGU_MAX_STEPS * TGU_MAX_CONDITION_DECODE)
+-	if (err || pause_info.msg_head.status) {
++	if (err) {
+ 		dev_err(hwdev->dev, "Failed to %s pause info, err: %d, status: 0x%x\n",
+ 			opcode == MGMT_MSG_CMD_OP_SET ? "set" : "get",
+ 			err, pause_info.msg_head.status);
+-		return -EFAULT;
++		return err;
++	}
++	if (pause_info.msg_head.status) {
++		dev_err(hwdev->dev, "Failed to %s pause info, err: %d, status: 0x%x\n",
++			opcode == MGMT_MSG_CMD_OP_SET ? "set" : "get",
++			err, pause_info.msg_head.status);
++		return -EIO;
+ 	}
  
-+#define TGU_MAX_CONDITION_SELECT_SIZE \
-+	(TGU_MAX_STEPS * TGU_MAX_CONDITION_SELECT)
+ 	if (opcode == MGMT_MSG_CMD_OP_GET) {
+@@ -739,6 +745,13 @@ int hinic3_get_pause_info(struct hinic3_nic_dev *nic_dev,
+ 				   nic_pause);
+ }
+ 
++int hinic3_set_pause_info(struct hinic3_nic_dev *nic_dev,
++			  struct hinic3_nic_pause_config *nic_pause)
++{
++	return hinic3_cfg_hw_pause(nic_dev->hwdev, MGMT_MSG_CMD_OP_SET,
++				   nic_pause);
++}
 +
- /*
-  * Values for struct tgu_attribute.operation_index: TGU_PRIORITY0..
-  * TGU_PRIORITY3 select a priority level, TGU_CONDITION_DECODE selects the
-- * condition decode registers instead.
-+ * condition decode registers, and TGU_CONDITION_SELECT selects the
-+ * condition select registers.
-  */
- enum operation_index {
- 	TGU_PRIORITY0,
-@@ -96,6 +105,7 @@ enum operation_index {
- 	TGU_PRIORITY2,
- 	TGU_PRIORITY3,
- 	TGU_CONDITION_DECODE,
-+	TGU_CONDITION_SELECT,
+ int hinic3_get_vport_stats(struct hinic3_hwdev *hwdev, u16 func_id,
+ 			   struct l2nic_vport_stats *stats)
+ {
+diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.h b/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.h
+index bcfdc8c7367d..e1cbdd8c54f4 100644
+--- a/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.h
++++ b/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.h
+@@ -268,14 +268,10 @@ struct hinic3_nic_pause_config {
  };
  
- /* Calculate compare step addresses */
-@@ -105,6 +115,9 @@ enum operation_index {
- #define CONDITION_DECODE_OFFSET(step, decode) \
- 	(STEP_OFFSET(step) + CONDITION_DECODE_BASE + REG_SIZE * (decode))
- 
-+#define CONDITION_SELECT_OFFSET(step, select) \
-+	(STEP_OFFSET(step) + CONDITION_SELECT_BASE + REG_SIZE * (select))
-+
- /*
-  * Neutral ('NOT') value for the condition decode registers. This is the
-  * driver's default so that, before userspace programs a real decode, an
-@@ -124,9 +137,13 @@ enum operation_index {
-  *            sysfs writes and flushed to hardware by tgu_enable()
-  * @condition_decode: Per-step, per-register decode values staged by sysfs
-  *                     writes and flushed to hardware by tgu_enable()
-+ * @condition_select: Per-step, per-register select values (including the
-+ *                     trailing 'default' next-action register) staged by
-+ *                     sysfs writes and flushed to hardware by tgu_enable()
-  * @num_prio_regs: Number of priority registers implemented per priority level
-  * @num_step: Number of steps implemented
-  * @num_condition_decode: Maximum number of condition_decode
-+ * @num_condition_select: Maximum number of condition_select
-  *
-  * This structure defines the data associated with a TGU device,
-  * including its base address, device pointer, the lock serialising
-@@ -139,9 +156,11 @@ struct tgu_drvdata {
- 	bool enabled;
- 	unsigned int priority[TGU_MAX_PRIORITY_REG_SIZE];
- 	unsigned int condition_decode[TGU_MAX_CONDITION_DECODE_SIZE];
-+	unsigned int condition_select[TGU_MAX_CONDITION_SELECT_SIZE];
- 	int num_prio_regs;
- 	int num_step;
- 	int num_condition_decode;
-+	int num_condition_select;
+ struct hinic3_nic_cfg {
+-	/* Valid when pfc is disabled */
++	/* protects the cached pause state and serializes pause updates */
++	struct mutex                   cfg_mutex;
+ 	bool                           pause_set;
+ 	struct hinic3_nic_pause_config nic_pause;
+-
+-	u8                             pfc_en;
+-	u8                             pfc_bitmap;
+-
+-	struct hinic3_nic_port_info    port_info;
  };
  
- #endif
+ int hinic3_get_nic_feature_from_hw(struct hinic3_nic_dev *nic_dev);
+@@ -318,6 +314,8 @@ int hinic3_del_vlan(struct hinic3_hwdev *hwdev, u16 vlan_id, u16 func_id);
+ 
+ int hinic3_get_pause_info(struct hinic3_nic_dev *nic_dev,
+ 			  struct hinic3_nic_pause_config *nic_pause);
++int hinic3_set_pause_info(struct hinic3_nic_dev *nic_dev,
++			  struct hinic3_nic_pause_config *nic_pause);
+ 
+ int hinic3_get_vport_stats(struct hinic3_hwdev *hwdev, u16 func_id,
+ 			   struct l2nic_vport_stats *stats);
+diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_nic_dev.h b/drivers/net/ethernet/huawei/hinic3/hinic3_nic_dev.h
+index 5d6710f13b2c..55bad30cc34f 100644
+--- a/drivers/net/ethernet/huawei/hinic3/hinic3_nic_dev.h
++++ b/drivers/net/ethernet/huawei/hinic3/hinic3_nic_dev.h
+@@ -10,6 +10,7 @@
+ #include "hinic3_hw_cfg.h"
+ #include "hinic3_hwdev.h"
+ #include "hinic3_mgmt_interface.h"
++#include "hinic3_nic_cfg.h"
+ 
+ #define HINIC3_VLAN_BITMAP_BYTE_SIZE(nic_dev)  (sizeof(*(nic_dev)->vlan_bitmap))
+ #define HINIC3_VLAN_BITMAP_SIZE(nic_dev)  \
+@@ -141,6 +142,8 @@ struct hinic3_nic_dev {
+ 	/* flag bits defined by hinic3_event_work_flags */
+ 	unsigned long                   event_flag;
+ 	bool                            link_status_up;
++
++	struct hinic3_nic_cfg           nic_cfg;
+ };
+ 
+ void hinic3_set_netdev_ops(struct net_device *netdev);
 -- 
-2.34.1
+2.43.0
 
