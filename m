@@ -1,67 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796955093;
-	b=01aVMfSWdTGfcQUQM9ekC5MZQ2FWH587R2wn4zO6uKlLx6fvHbOJsvs2SaCQEDZomu+f
-	 dK0BJ1IobDqfSawiqt4usxENq6IWMsGrEOL+eAZ9NSVy1HaZ3HOPHy8LrjVYy77q79NXF
-	 oG8m3PlRKP2mJnxP0YgOOkpSM5Hy6GXbbKGMy1b6nUftOoctSDZ7yumC3vzDaz+XczvDQ
-	 0EFyP5fL2N+ErukulMZGJyRDAHSGEozWn6UGfu3p62QIC4EISij/ar8QnlJ2zC5LtjyE/
-	 2FYtmBh7MKHgVvNry4ZrO8GXgxbjvuAQ+LK00/Z5+qZPsTUxaMD5bLfxuuksQo81Rzw==
+	t=1796955095;
+	b=MBg2Y0wpzEDYLd+dTpJc82idF7iHFPAHmt281mihb2OGUltbMU7lx02EDJ9lfJA7X/ii
+	 vgyyVVqEOqzzy37aoRhcFwJQJ7ufQSjIZq6lGowLtGbkb+ZiAmHNBkj0o8wd4RvHvQc3N
+	 uLlwGwm96hkMKamRM6si1TFROzE6U/9hjl5kWBDumwEVS5DX9sQkqzxoEnQzR6WgEkFQK
+	 4P1GPv0GwqLAnswSIeSaFqpuQcF1UqM4NcG/uVHWVkRb0eLPioYHe1Hgn9RcdFMn73szv
+	 /5jnVb6uOcQCeRazIUtMpRwkK/i8WsZyBzmquhJ45mOWirofK9RbcUvNrMHU4d4r85Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796955093;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Scanned-By;
-	bh=PWRA1gs/VoroAPBsbs6hyzMPAkUvlmzD/fFqQtuGng4=;
-	b=NCx7kdq28fL7hPe19AwRzoQaC2RurNFq2SoZQnaWyJeamYHwGo1mGHHsNegAji5DBWvJ
-	 HQ8l76Sj4h9wNwE9mz4krzZ+2XW2dyhv9Ld9MmnfGzDfRx5WcXofo0RxBu+z89U261NT/
-	 YkifwW4Rooj4E7tIni7KAPSu1jq5sVhE9w8oddSAAuJOS9+95BexklZbUYdaRzzPZ92+6
-	 cbvNJNq56di0oa66ZsRq9IjNHZ4qzkUgY++j22QdL4mGQtmos5HuucChFIp/LdHcVOHja
-	 XR1+AJBa0LzSX0JUl32+ecISARpdNES7J+yonu+OkARRh2My9L7b4Qv/reByKncFSeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796955095;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
+	 X-QCInternal:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=UUwwga+NQ0Nmg+6hja/RB2qVOdR4QWOVvBiqdfBdyYQ=;
+	b=iEJ8o/Q3S5oDbdV8XxaXhC2MEEJGsRcIrG3TfSPsWubE9G0LEOjKhViZuwLLR870QMhL
+	 sVNgs5cF92oTgyl2vHuHVl0j4X2QrO1Xbf0HGqlAaKGcZrUjNz9w9Mkfq6AzvkS1PsPM0
+	 GXWdUm2EDJ/N4ANi+Ox3cs/WqXnAhSK+J12U19n9JoprRxJAsc0IYF5PMf09m5VeOQcf3
+	 rf27wli7lBhlyBl08+V+YZhEnEBdnt4kAO5OMeZGY+IQ10qdRzmH+Q+dgrMpStCRBEcak
+	 9V1ASVGao0ZJOWeCZQJbhWzCyK9f/7UQ9/b7EkOVBpX9jZobegIYBLWogvVlsW6v8QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=d+gSA0h9;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=qti.qualcomm.com;
+	spf=pass smtp.mailfrom=qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=etsvejh+;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A83606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:11:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21A83606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07BCD606A335;
+	Fri, 11 Dec 2026 02:11:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07BCD606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=qti.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=d+gSA0h9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796955093;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PWRA1gs/VoroAPBsbs6hyzMPAkUvlmzD/fFqQtuGng4=;
-	b=d+gSA0h9gFs9tyyxvy/R0jfYQwvUtYxKXF8bOlnlRys9tI7xhnKvyiohxx4njg5gCJnPHO
-	n6HwtJ8EmldT2pRWS22OLyb3rQcBEQe1Obqf4ACadBlGkXyqr87iBgX/qOlBiciisA2v77
-	NaK75GNIjeGwSS2tv8ZJ7Mdl4RE+kog=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-553-aTHBfbhuMd2uaqEJSkX6mA-1; Fri,
- 11 Dec 2026 02:11:28 +0000
-X-MC-Unique: aTHBfbhuMd2uaqEJSkX6mA-1
-X-Mimecast-MFC-AGG-ID: aTHBfbhuMd2uaqEJSkX6mA_1796955087
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 66816180049F;
-	Fri, 11 Dec 2026 02:11:26 +0000 (UTC)
-Received: from [100.91.18.181] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id EAB091956086;
-	Fri, 11 Dec 2026 02:11:24 +0000 (UTC)
-Message-ID: <bf3ab743-e282-4cf8-80a1-cad5c1da45ca@redhat.com>
-Date: Thu, 10 Dec 2026 21:11:24 -0500
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=etsvejh+
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAKtTGx1376164;
+	Fri, 11 Dec 2026 02:11:29 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=UUwwga+NQ0Nmg+6hja/RB2qVOdR4QWOVvBi
+	qdfBdyYQ=; b=etsvejh+nmmSooWiW+dWv3yyfFVzOcCoD5OFOUnNDWB2+1JOlAm
+	8R1l0TSp/8aTxnmPb448UTdj2uV2Mdai/LhWKhDmmV4SRXlAvJ1R91wOioazEkG9
+	e/zcgEUGoNbcPxeTVIemg1CF/sRIOdP7iXyiFPMC08YrckOK5RGhen0rk8psGffF
+	gomg3idbCcSsMVD2Qo4Jp6HuyLOKXA3dYSu4fZzJv+at5Hf5Sm1IK6WKUjemZ/Q0
+	FXZanBh9ygPFJr4D6Bi/IrO8UddEdRjFe8s/CNr26qT4xtAivklrolD3mSVUmGIx
+	gjArOTw/adXMD5W/u7By+h5dd3v4HDy9B4Q==
+Received: from aptaippmta02.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg3hw0wmn-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 02:11:29 +0000 (GMT)
+Received: from pps.filterd (aptaippmta02.qualcomm.com [127.0.0.1])
+	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB2BQ403483130;
+	Fri, 11 Dec 2026 02:11:26 GMT
+Received: from wenwfu2-gv.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
+	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BB2BQWd3483119
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 02:11:26 +0000 (GMT)
+Received: by wenwfu2-gv.qualcomm.com (Postfix, from userid 3975139)
+	id 1D5863F2; Fri, 11 Dec 2026 10:11:26 +0800 (CST)
+From: Wenwen Fu <wenwfu@qti.qualcomm.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        "Rafael J . Wysocki" <rafael@kernel.org>,
+        Danilo Krummrich <dakr@kernel.org>
+Cc: Wenwen Fu <wenwfu@qti.qualcomm.com>, driver-core@lists.linux.dev,
+        linux-kernel@vger.kernel.org, Johan Hovold <johan@kernel.org>,
+        Peter Ujfalusi <peter.ujfalusi@ti.com>, stable@vger.kernel.org
+Subject: [PATCH v2] driver core: Don't advance the trigger count on deferred probe retries
+Date: Fri, 11 Dec 2026 10:07:39 +0800
+Message-ID: <20261211021123.476483-1-wenwfu@qti.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,249 +81,164 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] cgroup/cpuset: Separate v1 and v2 sibling
- exclusivity checks
-To: Chuyi Zhou <zhouchuyi@bytedance.com>, tj@kernel.org, hannes@cmpxchg.org,
- mkoutny@suse.com, ridong.chen@linux.dev
-Cc: linux-kernel@vger.kernel.org
-References: <cover.1796886868.git.zhouchuyi@bytedance.com>
- <a0c119bb5efc26662fd0c13116d4834553992278.1796886868.git.zhouchuyi@bytedance.com>
-Content-Language: en-US
-From: Waiman Long <longman@redhat.com>
-In-Reply-To: <a0c119bb5efc26662fd0c13116d4834553992278.1796886868.git.zhouchuyi@bytedance.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAwOCBTYWx0ZWRfX06HxUOdkSLb6
+ 4wRpOUS/qTPeAbWEmHOw4+MTm6cPXL4gX9Kn2lrrGFygg3tZJIAx3dwTCjeu9OERjyz7M+mc/hU
+ KbNVRw8IxDol/TSogpaA9P5VW48ZaFSzHj2ewCXPCodTx3bCwToUEaIrkipFG46j7V6mgq/+Ubn
+ 9Er9XKqTXi/EZh1xpkSmnJFBqEUXPVYDfI9zzHL50c29yhR6DndH+7hQK4pTKkrdVWJH8U15F5w
+ /likBUBgNlR/qtmpWM12yCOJMimv9yVCkF3xg19lno3IDsG3wpbBANN6CLArKqMd/Z8BZu7ZTwM
+ tpV92DLlEFc31b9gVVYSsCtSNsOFgxh/eXkhLrQ5ZKy2M2j4XojaNyk6tRbxrG7NvNgoP9/5s4B
+ JEgvCv35U+1YgPyHNlWydavlxdRBrjyv5TxHY5SoPFE1D3TcWoLeuH4SgnLcRr6JY7uMtulMuCx
+ Q7WKS6WVwsxVVJTVzag==
+X-Authority-Analysis: v=2.4 cv=ecCo7LEH c=1 sm=1 tr=0 ts=6b1b5bd1 cx=c_pps
+ a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=yx91gb_oNiZeI1HMLzn7:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
+ a=SrIfNUaLtTJDoGMNPhEA:9
+X-Proofpoint-ORIG-GUID: w5ecXjY4xZ8pk3EmiI8QNqPxKeCzDc_S
+X-Proofpoint-GUID: w5ecXjY4xZ8pk3EmiI8QNqPxKeCzDc_S
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAwOCBTYWx0ZWRfX9vFzB9ru7yWh
+ Ml+pCaJrpcQaehK+sC5wHY0ke+Ef7pmnjZqVUeeAUuFelvp0eQv7/ut/I1TPR8SKI9V5viL1ZQR
+ irqVfMc+yvYqDum3t/RYRQ2aNO0kPko=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 impostorscore=0 bulkscore=0 clxscore=1011 spamscore=0
+ malwarescore=0 priorityscore=1501 phishscore=0 adultscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110008
 
-On 12/10/26 7:39 AM, Chuyi Zhou wrote:
-> validate_change() selects the CPU exclusivity rules for each sibling
-> and checks memory exclusivity on both hierarchies. On v1, exclusivity
-> depends on flags and the allowed CPU and memory masks. On v2, the
-> proposed exclusive CPU mask must be disjoint from each sibling's
-> exclusive CPU mask. If the proposed mask changes, it must also leave at
-> least one allowed CPU for each sibling with a nonempty allowed CPU mask.
->
-> Select the hierarchy once before walking the siblings. Move the v1
-> CPU and memory checks into cpuset-v1.c and keep the v2 CPU checks
-> together in cpuset.c. Use cpuset_v2() so v1 mounts with the
-> cpuset_v2_mode option retain their v1 exclusivity rules.
->
-> Suggested-by: Ridong Chen <ridong.chen@linux.dev>
-> Link: https://lore.kernel.org/r/825c0c94-8565-4c4c-82c7-9c0f5872e6a9@linux.dev
-> Signed-off-by: Chuyi Zhou <zhouchuyi@bytedance.com>
-> ---
->   kernel/cgroup/cpuset-internal.h |  6 +--
->   kernel/cgroup/cpuset-v1.c       | 36 +++++++++----
->   kernel/cgroup/cpuset.c          | 92 +++++++++++++--------------------
->   3 files changed, 64 insertions(+), 70 deletions(-)
->
-> diff --git a/kernel/cgroup/cpuset-internal.h b/kernel/cgroup/cpuset-internal.h
-> index b1c8f8fc2edf..84a67bfeae5b 100644
-> --- a/kernel/cgroup/cpuset-internal.h
-> +++ b/kernel/cgroup/cpuset-internal.h
-> @@ -322,7 +322,7 @@ void cpuset1_hotplug_update_tasks(struct cpuset *cs,
->   			    struct cpumask *new_cpus, nodemask_t *new_mems,
->   			    bool cpus_updated, bool mems_updated);
->   int cpuset1_validate_change(struct cpuset *cur, struct cpuset *trial);
-> -bool cpuset1_cpus_excl_conflict(struct cpuset *cs1, struct cpuset *cs2);
-> +bool cpuset1_siblings_excl_conflict(struct cpuset *cur, struct cpuset *trial);
->   void cpuset1_init(struct cpuset *cs);
->   void cpuset1_online_css(struct cgroup_subsys_state *css);
->   int cpuset1_generate_sched_domains(cpumask_var_t **domains,
-> @@ -337,8 +337,8 @@ static inline void cpuset1_hotplug_update_tasks(struct cpuset *cs,
->   			    bool cpus_updated, bool mems_updated) {}
->   static inline int cpuset1_validate_change(struct cpuset *cur,
->   				struct cpuset *trial) { return 0; }
-> -static inline bool cpuset1_cpus_excl_conflict(struct cpuset *cs1,
-> -					struct cpuset *cs2) { return false; }
-> +static inline bool cpuset1_siblings_excl_conflict(struct cpuset *cur,
-> +						  struct cpuset *trial) { return false; }
->   static inline void cpuset1_init(struct cpuset *cs) {}
->   static inline void cpuset1_online_css(struct cgroup_subsys_state *css) {}
->   static inline int cpuset1_generate_sched_domains(cpumask_var_t **domains,
-> diff --git a/kernel/cgroup/cpuset-v1.c b/kernel/cgroup/cpuset-v1.c
-> index e64bbf181faf..babea80f3927 100644
-> --- a/kernel/cgroup/cpuset-v1.c
-> +++ b/kernel/cgroup/cpuset-v1.c
-> @@ -382,21 +382,35 @@ int cpuset1_validate_change(struct cpuset *cur, struct cpuset *trial)
->   	return ret;
->   }
->   
-> -/*
-> - * cpuset1_cpus_excl_conflict() - Check if two cpusets have exclusive CPU conflicts
-> - *                                to legacy (v1)
-> - * @cs1: first cpuset to check
-> - * @cs2: second cpuset to check
-> +/**
-> + * cpuset1_siblings_excl_conflict - Check v1 sibling CPU and memory exclusivity
-> + * @cur:	Cpuset being updated, which must have a parent
-> + * @trial:	Copy of @cur with the proposed changes
->    *
-> - * Returns: true if CPU exclusivity conflict exists, false otherwise
-> + * If either cpuset is CPU-exclusive, their allowed CPU masks must be
-> + * disjoint. If either is memory-exclusive, their allowed memory nodes
-> + * must be disjoint.
->    *
-> - * If either cpuset is CPU exclusive, their allowed CPUs cannot intersect.
-> + * Context: Caller holds cpuset_mutex and rcu_read_lock().
-> + * Return: %true if @trial conflicts with an online sibling, %false otherwise.
->    */
-> -bool cpuset1_cpus_excl_conflict(struct cpuset *cs1, struct cpuset *cs2)
-> +bool cpuset1_siblings_excl_conflict(struct cpuset *cur, struct cpuset *trial)
->   {
-> -	if (is_cpu_exclusive(cs1) || is_cpu_exclusive(cs2))
-> -		return cpumask_intersects(cs1->cpus_allowed,
-> -					  cs2->cpus_allowed);
-> +	struct cgroup_subsys_state *css;
-> +	struct cpuset *sibling;
-> +
-> +	cpuset_for_each_child(sibling, css, parent_cs(cur)) {
-> +		if (sibling == cur)
-> +			continue;
-> +
-> +		if ((is_cpu_exclusive(trial) || is_cpu_exclusive(sibling)) &&
-> +		    cpumask_intersects(trial->cpus_allowed, sibling->cpus_allowed))
-> +			return true;
-> +
-> +		if ((is_mem_exclusive(trial) || is_mem_exclusive(sibling)) &&
-> +		    nodes_intersects(trial->mems_allowed, sibling->mems_allowed))
-> +			return true;
-> +	}
->   
->   	return false;
->   }
-> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-> index 2a34edc4ae13..8dd92b2be967 100644
-> --- a/kernel/cgroup/cpuset.c
-> +++ b/kernel/cgroup/cpuset.c
-> @@ -706,39 +706,49 @@ static inline bool cpusets_are_exclusive(struct cpuset *cs1, struct cpuset *cs2)
->   }
->   
->   /**
-> - * cpus_excl_conflict - Check if two cpusets have exclusive CPU conflicts
-> - * @trial:	the trial cpuset to be checked
-> - * @sibling:	a sibling cpuset to be checked against
-> - * @xcpus_changed: set if exclusive_cpus has been set
-> + * siblings_excl_conflict - Check a cpuset change for sibling conflicts
-> + * @cur:	Cpuset being updated, which must have a parent
-> + * @trial:	Copy of @cur with the proposed changes
->    *
-> - * Returns: true if CPU exclusivity conflict exists, false otherwise
-> + * On v2, siblings' explicit exclusive CPU masks must be disjoint. A change
-> + * to the exclusive mask must also leave at least one allowed CPU for each
-> + * sibling with a nonempty allowed CPU mask.
->    *
-> - * Conflict detection rules:
-> - *  o cgroup v1
-> - *    See cpuset1_cpus_excl_conflict()
-> - *  o cgroup v2
-> - *    - The exclusive_cpus values cannot overlap.
-> - *    - New exclusive_cpus cannot be a superset of a sibling's cpus_allowed.
-> + * Context: Caller holds cpuset_mutex and rcu_read_lock().
-> + * Return: %true if @trial conflicts with an online sibling, %false otherwise.
->    */
-> -static inline bool cpus_excl_conflict(struct cpuset *trial, struct cpuset *sibling,
-> -				      bool xcpus_changed)
-> +static bool siblings_excl_conflict(struct cpuset *cur, struct cpuset *trial)
->   {
-> +	struct cgroup_subsys_state *css;
-> +	struct cpuset *sibling;
-> +	bool xcpus_changed;
-> +
->   	if (!cpuset_v2())
-> -		return cpuset1_cpus_excl_conflict(trial, sibling);
-> +		return cpuset1_siblings_excl_conflict(cur, trial);
->   
-> -	/* The cpus_allowed of a sibling cpuset cannot be a subset of the new exclusive_cpus */
-> -	if (xcpus_changed && !cpumask_empty(sibling->cpus_allowed) &&
-> -	    cpumask_subset(sibling->cpus_allowed, trial->exclusive_cpus))
-> -		return true;
-> +	xcpus_changed = !cpumask_equal(cur->exclusive_cpus, trial->exclusive_cpus);
->   
-> -	/* Exclusive_cpus cannot intersect */
-> -	return cpumask_intersects(trial->exclusive_cpus, sibling->exclusive_cpus);
-> -}
-> +	/*
-> +	 * On v2 an unchanged, empty exclusive CPU mask cannot conflict with
-> +	 * a sibling's CPU masks. Only the top cpuset is memory-exclusive.
-> +	 */
-> +	if (cs_is_member(cur) && !xcpus_changed &&
-> +	    cpumask_empty(trial->exclusive_cpus))
-> +		return false;
-> +
-> +	cpuset_for_each_child(sibling, css, parent_cs(cur)) {
-> +		if (sibling == cur)
-> +			continue;
-> +
-> +		/* New exclusive CPUs must leave siblings with allowed CPUs. */
-> +		if (xcpus_changed && !cpumask_empty(sibling->cpus_allowed) &&
-> +		    cpumask_subset(sibling->cpus_allowed, trial->exclusive_cpus))
-> +			return true;
-> +
-> +		if (cpumask_intersects(trial->exclusive_cpus, sibling->exclusive_cpus))
-> +			return true;
-> +	}
->   
-> -static inline bool mems_excl_conflict(struct cpuset *cs1, struct cpuset *cs2)
-> -{
-> -	if ((is_mem_exclusive(cs1) || is_mem_exclusive(cs2)))
-> -		return nodes_intersects(cs1->mems_allowed, cs2->mems_allowed);
->   	return false;
->   }
->   
-> @@ -764,9 +774,6 @@ static inline bool mems_excl_conflict(struct cpuset *cs1, struct cpuset *cs2)
->   
->   int validate_change(struct cpuset *cur, struct cpuset *trial)
->   {
-> -	struct cgroup_subsys_state *css;
-> -	struct cpuset *c, *par;
-> -	bool xcpus_changed;
->   	int ret = 0;
->   
->   	rcu_read_lock();
-> @@ -780,8 +787,6 @@ int validate_change(struct cpuset *cur, struct cpuset *trial)
->   	if (cur == &top_cpuset)
->   		goto out;
->   
-> -	par = parent_cs(cur);
-> -
->   	/*
->   	 * We can't shrink if we won't have enough room for SCHED_DEADLINE
->   	 * tasks. This check is not done when scheduling is disabled as the
-> @@ -805,32 +810,7 @@ int validate_change(struct cpuset *cur, struct cpuset *trial)
->   	    !cpuset_cpumask_can_shrink(cur->effective_cpus, user_xcpus(trial)))
->   		goto out;
->   
-> -	xcpus_changed = !cpumask_equal(cur->exclusive_cpus, trial->exclusive_cpus);
-> -
-> -	/*
-> -	 * On v2 an unchanged, empty exclusive CPU mask cannot conflict with
-> -	 * a sibling's CPU masks. Only the top cpuset is memory-exclusive.
-> -	 */
-> -	if (cpuset_v2() && cs_is_member(cur) && !xcpus_changed &&
-> -	    cpumask_empty(trial->exclusive_cpus))
-> -		goto valid;
-> -
-> -	/*
-> -	 * If either I or some sibling (!= me) is exclusive, we can't
-> -	 * overlap. exclusive_cpus cannot overlap with each other if set.
-> -	 */
-> -	ret = -EINVAL;
-> -	cpuset_for_each_child(c, css, par) {
-> -		if (c == cur)
-> -			continue;
-> -		if (cpus_excl_conflict(trial, c, xcpus_changed))
-> -			goto out;
-> -		if (mems_excl_conflict(trial, c))
-> -			goto out;
-> -	}
-> -
-> -valid:
-> -	ret = 0;
-> +	ret = siblings_excl_conflict(cur, trial) ? -EINVAL : 0;
->   out:
->   	rcu_read_unlock();
->   	return ret;
-Reviewed-by: Waiman Long <longman@redhat.com>
+Concurrent probes that return -EPROBE_DEFER can keep retriggering each
+other. driver_probe_device() detects a changed deferred_trigger_count
+and calls driver_deferred_probe_trigger(), which increments that same
+counter. The retry therefore looks like a new event to any other
+in-flight probe, even though no supplier has become ready. This can
+keep asynchronous probe work running and delay async_synchronize_full()
+before /init.
+
+This was observed on a Qualcomm QCS8300 board running 6.18.63 after the
+geni i2c driver switched to PROBE_PREFER_ASYNCHRONOUS. geni i2c defers
+while its firmware is unavailable, and unrelated pending devices are
+retried together with it in a steady ~41 ms cycle with no device being
+bound in between:
+
+  [   60.615831] geni_i2c 980000.i2c: Direct firmware load for qcom/qcs8300/qupv3fw.elf failed with error -2
+  [   60.626237] qcom-pcie 1c00000.pci: supply vddpe-3v3 not found, using dummy regulator
+  [   60.639600] geni_i2c 980000.i2c: Bus frequency not specified, default to 100kHz.
+  [   60.639781] qcom-pcie 1c10000.pci: supply vdda not found, using dummy regulator
+  [   60.657319] geni_i2c 980000.i2c: Direct firmware load for qcom/qcs8300/qupv3fw.elf failed with error -2
+  [   60.667757] qcom-pcie 1c10000.pci: supply vddpe-3v3 not found, using dummy regulator
+  [   60.698837] geni_i2c 980000.i2c: Direct firmware load for qcom/qcs8300/qupv3fw.elf failed with error -2
+  [   60.709263] qcom-pcie 1c00000.pci: supply vddpe-3v3 not found, using dummy regulator
+
+The firmware request fails hundreds of times before /init, which is
+reached much later than on boots where the retries stop early. The
+retrigger logic involved is unchanged in mainline, and the same pattern
+can occur with any asynchronously probed drivers that defer
+concurrently.
+
+Advance the trigger count only for genuine trigger events, and re-kick
+the deferred probe work without incrementing it when a trigger was
+missed during probe.
+
+Fixes: 58b116bce136 ("drivercore: deferral race condition fix")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wenwen Fu <wenwfu@qti.qualcomm.com>
+---
+Changes in v2:
+- Replace the harness and implementation paragraphs with a brief note
+  on the fix in imperative mood (Danilo)
+- Add Cc: stable (Danilo)
+- Drop the Assisted-by tag (Danilo)
+- Link to v1: https://lore.kernel.org/all/20261210093729.4052540-1-wenwfu@qti.qualcomm.com/
+
+ drivers/base/dd.c | 52 ++++++++++++++++++++++++++++-------------------
+ 1 file changed, 31 insertions(+), 21 deletions(-)
+
+diff --git a/drivers/base/dd.c b/drivers/base/dd.c
+index 52123251965de..e19ab4124b3be 100644
+--- a/drivers/base/dd.c
++++ b/drivers/base/dd.c
+@@ -156,6 +156,31 @@ void driver_deferred_probe_del(struct device *dev)
+ }
+ 
+ static bool driver_deferred_probe_enable;
++
++static void __driver_deferred_probe_trigger(bool new_event)
++{
++	if (!driver_deferred_probe_enable)
++		return;
++
++	/*
++	 * A successful probe means that all the devices in the pending list
++	 * should be triggered to be reprobed.  Move all the deferred devices
++	 * into the active list so they can be retried by the workqueue
++	 */
++	mutex_lock(&deferred_probe_mutex);
++	if (new_event)
++		atomic_inc(&deferred_trigger_count);
++	list_splice_tail_init(&deferred_probe_pending_list,
++			      &deferred_probe_active_list);
++	mutex_unlock(&deferred_probe_mutex);
++
++	/*
++	 * Kick the re-probe thread.  It may already be scheduled, but it is
++	 * safe to kick it again.
++	 */
++	queue_work(system_dfl_wq, &deferred_probe_work);
++}
++
+ /**
+  * driver_deferred_probe_trigger() - Kick off re-probing deferred devices
+  *
+@@ -176,25 +201,7 @@ static bool driver_deferred_probe_enable;
+  */
+ void driver_deferred_probe_trigger(void)
+ {
+-	if (!driver_deferred_probe_enable)
+-		return;
+-
+-	/*
+-	 * A successful probe means that all the devices in the pending list
+-	 * should be triggered to be reprobed.  Move all the deferred devices
+-	 * into the active list so they can be retried by the workqueue
+-	 */
+-	mutex_lock(&deferred_probe_mutex);
+-	atomic_inc(&deferred_trigger_count);
+-	list_splice_tail_init(&deferred_probe_pending_list,
+-			      &deferred_probe_active_list);
+-	mutex_unlock(&deferred_probe_mutex);
+-
+-	/*
+-	 * Kick the re-probe thread.  It may already be scheduled, but it is
+-	 * safe to kick it again.
+-	 */
+-	queue_work(system_dfl_wq, &deferred_probe_work);
++	__driver_deferred_probe_trigger(true);
+ }
+ 
+ /**
+@@ -901,11 +908,14 @@ static int driver_probe_device(const struct device_driver *drv, struct device *d
+ 		driver_deferred_probe_add(dev);
+ 
+ 		/*
+-		 * Did a trigger occur while probing? Need to re-trigger if yes
++		 * Did a trigger occur while probing? Need to re-trigger if yes.
++		 * Don't advance the trigger count: this retry is not a new
++		 * event, and doing so would make other in-flight probes
++		 * retrigger in turn.
+ 		 */
+ 		if (trigger_count != atomic_read(&deferred_trigger_count) &&
+ 		    !defer_all_probes)
+-			driver_deferred_probe_trigger();
++			__driver_deferred_probe_trigger(false);
+ 	}
+ 	atomic_dec(&probe_count);
+ 	wake_up_all(&probe_waitqueue);
+-- 
+2.43.0
 
