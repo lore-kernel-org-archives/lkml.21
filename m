@@ -1,104 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796993646;
-	b=qshxcsITl9XCp08TeqcuKW6TsOmh2NER2x+7TRTFqZ/L63cr/hXnh2nDH4QtOD3iIjnV
-	 OvxL55evhma3qQUuTdopUkM2DrmPpT4R+G+wot8e+40k8OsfaXELRHvmhAlBb8fAucLel
-	 77dBEgQpiO1uv40nIZVxLV1x4Muc+GGYg8WhXg2pu/d7/oehvP7KfCQHTrnbunUWNeBvF
-	 7vEBERNp1NJCCResrZIv0x9R0FsRY9e/svUGyi54S9H8XpX6mR8uWBJOXiR9KiNwawGTo
-	 HROIM81lKSlA59S80djoR2uMNJuwPEC8ou+kaolmc3H5EgEP7IDONyg8LYZKnDSD5Iw==
+	t=1796993669;
+	b=a21e1qSHFdS5Nbw7Fbt7BRZQGMLaeUSVh9EREvBdXdizoA4HqUhPNB+ISa9paw9Y5aGN
+	 VzXiA/B03l9VBXwKeqeSRjUcP3vL+/BDBh0dqV58UVSZF1jp5a1EJqPNj/QA95DqcYEK6
+	 6CFGmqX/Tfc5x0U4cEsolewvjUOQ2aBnQnZUWcEfVNAS8VsRTXRbv1AZNWQqa413DiRDg
+	 ItD4UgSrwd/okeTm//xTp6bFIw3dPUiKkgWXkanidL1HaeuqYVouWNI64nHmyY1FUSORU
+	 lh1YaSRJSnAXpNeif5Gumd4AdpNRCL8v/gUWZ4WbIKCAuzEx+g3ajHSAndAy9G3fPzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796993646;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=DXvwMt/jisPxr50KQRL32b2fHV3CJg05+fVg8TL4iyk=;
-	b=FJOnyeHVSZltZ92p+km3AMyxIggaRT5fxnoYJhu4VilLWViasIeNmwl7QlHPRQZQYGRx
-	 1zpmuKBtVgQkLdt+dKPLVwG4KVT+cwp196jFtzTsqhSw1JcEakMd7YpkxSFKgNuJLQEmR
-	 rIvFj/G9Bd2WSLvGifsBHT7u95LbgZSIHFIlVk9qE5+qoWVonqifSysoCx3MNKPaKweqD
-	 y+hJ7L3ntv3CKqqtIFA2ZHrEonKWl+MERKHTDSgaEQxy8Nm2Y9P7kRUGszBhHjFsffdRv
-	 N8OxpOzKxzDqs/eu7Cm1ceKgHgGahdXz/PvxIobvPbOWCcGJvU8YJFidhYs/5WJOhZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796993669;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Rspamd-Queue-Id;
+	bh=0z0h8hS7vOmCjjA0x2Jn3SEJFA9YHhE0Bfr1vEgF+4w=;
+	b=3GvjKxJofiBQBhBVOTkHzoP2aA/ZVXIskGp2LGnB96PLazNzZj1CTSm4XDC8h6wEDCle
+	 ZnNEAGHPLG5IEI5Tnv0TAp8F3lAXTgW72fA1jl+fvOcexF45VI/iQLiTZJ7isZv2LH+YG
+	 vwUH5DflZiYqi7rohoMCnFLjPdNIFwD7+cvmbyLps4Yg4dccCNvzGCZMigDUO7SqsdV7p
+	 acftkepAbFyELOJoAQ64eT8j0RW0p9ppS0wGNb3Z+hqrX2iDOQGke5oHfFudWmSpXnajM
+	 fqF6+9HWMS594gXB6IVeTrnIfSwsoVoVYSd11lRCibyCq0VVmend73xYavDdqynsJkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ti57uv+H;
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pablofraile.net;
+	spf=pass smtp.mailfrom=pablofraile.net;
+	dkim=pass header.d=pablofraile.net header.i=@pablofraile.net header.a=rsa-sha256 header.s=MBO0001 header.b="X/0vleAg";
+	arc=none smtp.remote-ip=80.241.56.172
+Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEBBA606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:54:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEBBA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E26DA606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:54:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E26DA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pablofraile.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pablofraile.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ti57uv+H
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c55ca0025c1so168429966b.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:54:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796993644; x=1797598444; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DXvwMt/jisPxr50KQRL32b2fHV3CJg05+fVg8TL4iyk=;
-        b=ti57uv+H8lVXWm+qYzL6sx1RVl655xfIx7Cvn8hee2IomMj2yYSyAypdrWEPwenR2x
-         NCuNRXkKTbL0Bhm1owWtrcxcCboVOtceySH/Pzz10wuc2R7Hd7Ma3Nqn8kzLPUOEMpFp
-         snQPdKu6eS5oPDZpKkwrZXRU6fPkA1WKaDrEI+eZ7nk2pYNALCvltTSXeHdnFteRKYUy
-         6bTmRHKq9yWuLPUn0SGRwnqc4Cq0M/ZC+4CNbNscOrRNUO9Klz++oR2WedZ0tG1zd/7a
-         0IBnoD1aLkfKnk89MEK9m0qlzsScFRrGeXAhMIE6Hkh1rGt8C22ocI5enDjGUd8mB6DJ
-         gUOg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796993644; x=1797598444;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DXvwMt/jisPxr50KQRL32b2fHV3CJg05+fVg8TL4iyk=;
-        b=U/5dXEjI4VWXuGhSbWyMrxTxB39gCoT1H4yo0Ukz7mzz02cKAq95u4i6supmEZtKhV
-         7mXwpXOowPS05lEoeo8lTSlTPBMyxQpgpjhbl+0uWGd7w3eGjRnP/SNp23uLMkz34RGz
-         Ou5c0JXSUeONt19dal9kAnzm3XkeykPpiE9xEZkQZfRC6Ey9twT5i0ZiIfi8MApHFbqD
-         T2A6/N+yUAkAp2SStowqyX3uIWH1Jd7yJDHvZ0gu0VdAmGO+yV50CUALWjpSChriFFz+
-         bhh9fnU/k79xVMzTbVK2sMyKlKDoEdfp/Swh+ylzIgGvv023z6VcnvcRiC/+3WozkQG2
-         XxJg==
-X-Forwarded-Encrypted: i=1; AL+hErEIJw07D6U8r3CumhVYXfHE9wy7t/vB5zLJMqFYj2jDwhhqVEyLXW8cQHe/coSCn9ldE0MHias3u7Mz84s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHuUAuVX1X9+BHMG1eyETSejAFNPA7GeZl1SUEZ/GWg29RDir3Y
-	Tu7/bMedZWryi1FjTnsSOTrsAj+0YGxnXSnWeNicKQIJGHDjuiT3N3Sn
-X-Gm-Gg: AZFdTZet5x7gbFpcpa7HmoSZM2BN+tM4NdPGmZDEDDPuj3FO6PbAPcCeLpK2z/kwv8N
-	cwBGgFWEMzdMIYa/657v8qI8U54FyiJRJk5HkaKj9jgKJZKejEBifMcKnVuIvYgYB7MPT3/siXq
-	cZSbyg4JcTxQLv+qGgN4nvZh9bgWzasszWP4dVUylH6tVR2UbSRSMJPPEC7EvDq+Uftten/6Vb+
-	TLh4W+se1NE2cUq+mQHOJ3IYuFrZfOFyBq84rSKjR0N36psDtck5Ule+x9PqfRZgRMcy8Auxwy8
-	UaAJq9w3F7ieEQPF0Bpgr+6ycblo5ELMulxsdYZpTbohpIilJkkKw6YCsLkPMWSdIhZpRL/KqaN
-	qjgVAW1VR8U6dgZ9p8ZcbGcN2yCxI+5+yBfgloEXuMs0YgPMlwzHpYNJn0U3SUqVIHbhCIRNbBt
-	BFu47e3/fUqNnHw0Str4dz4Wt5uuEK+otb+B3dHEch7dqfZ1b0xHHYNe40j7EomQq5iDKYggmLD
-	XgECq+2ftaJDWC9urlw4kQ/37f9etS3+MQ2FLbMsyq8EYqeE1sPlkVtmvEPGCghQwSLpl+VlDyU
-	F3AZL2y1fvtXdoDd5Ut7K0xFgFmkJf6yPxOOYteEcX6aKaIl21uBS5Zj1l7p3wVuJGGuXzJcpdH
-	XSHsOvJVA3by9A/Iu6MIo7jbZnXyZ6vrqIampeWUJF/fClPC3kxNb+WALBxUgCeTsHsa6vkNtJO
-	JDQOgUsGHofkSPJvUIT5IWTw0kysvmHbXNQL03VYcFuZaXBcsIo/onjA==
-X-Received: by 2002:a17:907:944b:b0:c55:4409:71b8 with SMTP id a640c23a62f3a-c55d1116703mr179741566b.20.1796993644015;
-        Fri, 11 Dec 2026 04:54:04 -0800 (PST)
-Received: from Ubuntu.lan (87-205-15-91.static.ip.netia.com.pl. [87.205.15.91])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d094f9bcsm78248066b.13.2026.12.11.04.54.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 04:54:03 -0800 (PST)
-From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-To: netdev-bot+sinfo@kernel.org
-Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] net/sched: taprio: fix race between taprio_change() and advance_sched()
-Date: Fri, 11 Dec 2026 13:53:59 +0100
-Message-ID: <20261211125359.1125315-1-krystianmkaniewski@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <179699055065.3307.2322898148962065747@kernel.org>
-References: <20261211120117.1091586-1-krystianmkaniewski@gmail.com> <179699055065.3307.2322898148962065747@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=pablofraile.net header.i=@pablofraile.net header.a=rsa-sha256 header.s=MBO0001 header.b=X/0vleAg
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jm8fT57bTzMlGh;
+	Fri, 11 Dec 2026 13:54:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pablofraile.net;
+	s=MBO0001; t=1796993665;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=0z0h8hS7vOmCjjA0x2Jn3SEJFA9YHhE0Bfr1vEgF+4w=;
+	b=X/0vleAgwJmSwX9qZ8iyveC03sVgUc93inI/MTpvNDDsrJdJsJ7td6ZMSeZ+D9KUlLg0vw
+	YOIvMac3XqDdW4pGmJGkeZ2xfCbnJM3ils07PRqst3aphD28CVGS2p+Txmdbhr5nswLOYU
+	9Sxrx36FwI+s/MCK/fqAU9pn99mvOtBUAY12zrxkLguLlYmX+22BD/aAZnGOiDiqfXz2zO
+	z3KkEkKml4iOuJ8J3HmeN/KLrUpeQP7aVV1LnhgKfz1dQDg0foq4jgb/ecgAdW6WryCUUB
+	9yRHAmq4+gH8I/1gAMsABAfrClTFbGxcKMAjzd1AQxRMyumvcp/CKKpe2bFiUQ==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of pablo@pablofraile.net designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=pablo@pablofraile.net
+From: Pablo Fraile Alonso <pablo@pablofraile.net>
+Date: Fri, 11 Dec 2026 13:54:12 +0100
+Subject: [PATCH] userns: Remove obsolete init_user_ns refcount comment
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,45 +66,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-rm-init-user-ns-comment-v1-1-ca9d004d0e1a@pablofraile.net>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMAyA4VcZORtYAhviqwwPbZdphGbSdCKMv
+ btVj9/h/3dwKSoOl26HIi91Xa2BTh2ke7CboM7NwD2PxERYMqppxa2FaI5pzVms4hCZx5DovIQ
+ IrX4WWfT9O0/Xv32LD0n1u4Pj+ACHIrJHewAAAA==
+X-Change-ID: 20261211-rm-init-user-ns-comment-5b226ac18fab
+To: Christian Brauner <brauner@kernel.org>
+Cc: Jori Koolstra <jkoolstra@xs4all.nl>, linux-kernel@vger.kernel.org, 
+ Pablo Fraile Alonso <pablo@pablofraile.net>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1009; i=pablo@pablofraile.net;
+ h=from:subject:message-id; bh=rKpeQL8atHIAH2Af3AHzgIqwhqCSbJRFtsLRME8mY3A=;
+ b=owJ4nJvAy8zAJbZmdbncrUW3dBhPqyUxZEt/qp90c7ZPtH3e1K+tDHxb9n/0+f1nuiY3y/ZTJ
+ lJ75608tXthRykLgxgXg6yYIov9z3gmBdu9i89ND/sIM4eVCWQIAxenAEwkVJThf6bOAQn9taK+
+ 9uH2/WwRe2ZoGAb9V9+gt8EjzNbtpX7DM0aGlwvjpl3WXBqs3qTTtTQoh4GxceOjg1NmvEie4j2
+ 918yTFQDCq0kJ
+X-Developer-Key: i=pablo@pablofraile.net; a=openpgp;
+ fpr=8F6EE99CF702CAF8A8333DF5A6FFF50CA3F27559
+X-Rspamd-Queue-Id: 4jm8fT57bTzMlGh
 
-On Fri, Dec 11, 2026 at 12:02:30PM +0000, netdev-bot+sinfo@kernel.org wrote:
->  - How the issue was discovered, [...]
+Since commit c2bbd2db521b ("ns: drop custom reference count
+initialization for initial namespaces"), the reference count of
+init_user_ns is initialized to one and remains constant.
 
-I was reviewing syzbot report [1] to check whether it was a duplicate of
-syzbot report [2], the replay of missed entries in advance_sched() that
-my commit 7a48731e43e3 ("net/sched: taprio: do not replay missed entries
-in advance_sched()") in net-next fixes. It was, and the report is now
-closed as a duplicate. Together with AI, I found this interleaving in
-that review. It is a separate problem that the reproducer of the report
-does not reach. I also used AI to check the corner cases of this patch.
+Remove the obsolete comment describing its former initial reference
+count of three.
 
-I did not send the patch on the strength of the review alone. The
-interleaving was checked against the hrtimer code and reproduced at
-runtime before sending, see below. It was not hit in production.
+Signed-off-by: Pablo Fraile Alonso <pablo@pablofraile.net>
+---
+ kernel/user.c | 4 ----
+ 1 file changed, 4 deletions(-)
 
->  - Whether the issue was actually triggered, [...]
+diff --git a/kernel/user.c b/kernel/user.c
+index 21bafdc11379..8dfee49443b0 100644
+--- a/kernel/user.c
++++ b/kernel/user.c
+@@ -30,10 +30,6 @@ struct binfmt_misc init_binfmt_misc = {
+ EXPORT_SYMBOL_GPL(init_binfmt_misc);
+ #endif
+ 
+-/*
+- * userns count is 1 for root user, 1 for init_uts_ns,
+- * and 1 for... ?
+- */
+ struct user_namespace init_user_ns = {
+ 	.ns = NS_COMMON_INIT(init_user_ns),
+ 	.uid_map = {
 
-It was triggered at runtime, in a QEMU/KVM guest with 2 vCPUs. Two tc
-processes pinned to different CPUs replaced a running software schedule
-(two 500 us entries) as fast as they could while a ping ran. There is no
-splat. The symptom is the hang path of hrtimer_interrupt(): on
-unmodified net 08d0d57c8b4e3 the nr_hangs counters in /proc/timer_list
-went up by 298 and 292 in two 60 s runs, and they stayed at 0 with this
-patch. The taprio tests of tdc give the same results with and without
-the patch.
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261211-rm-init-user-ns-comment-5b226ac18fab
 
-On net-next, with a test-only delay at the start of advance_sched() and
-single schedule changes timed at an entry end, /proc/timer_list showed
-the advance timer at the head of the CLOCK_MONOTONIC queue of its CPU
-with the new expiry. The tick and a SCHED_FIFO sleeper with earlier
-expiries were still waiting behind it more than 100 ms after the entry
-end (100 ms entries). When the entry end was not on a tick, each hit
-also added 862 to 992 interrupts that ended in the hang path. Neither
-happened with the patch applied.
+Best regards,
+--  
+Pablo Fraile Alonso <pablo@pablofraile.net>
 
-[1] https://syzkaller.appspot.com/bug?extid=f8ccdac0a7eede0e1ae5
-[2] https://syzkaller.appspot.com/bug?extid=e044a9b6370ed8ca9737
-
-Thanks,
-Krystian
