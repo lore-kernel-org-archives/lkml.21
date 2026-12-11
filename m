@@ -1,89 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984531;
-	b=4/g2b3bZAg6pujzcBuhsI7gyAXS35cfuwYXuQBLnRnss6rn5ESUo8fO0IztEPDRLXX/8
-	 B3ArGjorS3LHNVbnllqjKT4SFKrPwL8WsPa5VZnE6qKV23nBPXuiSpEEuUMRrvX/PaA5p
-	 B/Ci5Khgf82d7vYkEKkj0LjjhM9BRBcLuwM5tlsgCpXUwVSb32PpX4Da/emf5m27efVRA
-	 TG+TUcybAjQUT+3fwGJfCZbZ91wMmPWcRn0ruVkgtvnQbhO4vzfNSZAAK8yUOhWCsqWMF
-	 9rn74L0SvXnMoBHpjTXkQ7u95PDXwL5bgbzRQXjUD6T4sOoPiD2zl/P7ewA1T0D2IiA==
+	t=1796984557;
+	b=0016/4ZwoEDfJQQKMv+WMWp1kD9p/llDIS1XvHb0OFt4hFf/iz4QDl0MMym6kmnIEHnO
+	 JQfOPmdXP8NZtCVbJLkXYcNL1DUsKLSREpuBwUveyRsKf7kMNHImcmekN7kty8CglDWf4
+	 XMjftwKATZ61dgL9emUgfJonKvZzc0vG2f5rNxYHBjES9GUNsGEn9irRdzuopR1la6j0Y
+	 YkIjRgj9vEP95cppEP7Yn9cWLQWjRXQEjikr3kATPx1GLw4wZxG8j4jXBKqIZTNCoNcDX
+	 1xJ5A7jSZQ0XqDHFKFEjolwTwGfWXcaZgRRWvSCMJQrKfKgBhqpvVkTTcLo8Agstayg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984531;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=3rX1NCeWdLEtpaXs0SiOvzCTu2DybkSfc9DfJcytthY=;
-	b=QtlNxkyEXEaPETFfRKKjJrloBGr0abS1+5cT61rqVfPvthmxjzbIB2WQz+p2p7VawXR0
-	 iunKSwRHRm9UEgsA852mavaD9FBvgXA4l3PJSw4254aBSaLPUgEaB7OHywvLUqMSoZ4wV
-	 kU0KXPuXSgWs7agwNf9I4xKuRH5jLgccWgZo4CPrqdMkU38YUSOJNmLSdHr2CdBROJNln
-	 i42WeNxB8xJIM62yE+63kMGr5uYSa4O410LwH+QhzG7pC+Ss771iAHTHMUkDUxKg9SGY5
-	 8JLyNmvkqtEeHB2T3ggfz1mSFF91GkA9oEdA+XO1mBJ08KcFh2EASp4d/MkyBHEhfQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984557;
+	h=DMARC-Filter:DKIM-Signature:X-Lms-Return-Path:Subject:In-Reply-To:
+	 X-Original-From:Date:Content-Type:Content-Transfer-Encoding:Cc:From:
+	 X-Mailer:References:To:Message-Id:Mime-Version;
+	bh=ln3BEUcoWFu91BI79Plbp/PPYX+43+eifygARTLjVsc=;
+	b=i1K/cWZP0OtyVINsUrkz44ZM6gCuQkf7fgscH/fuwzK+qJ73Odk+9F5ZYMDhEYNZ2jnx
+	 oQi33/VyokXOEDTn4UJswieNmgcIIG7rePBq145ffggkllk7ydpt5PrkNAI02xR7YLG00
+	 DS8SITVGQC9y8yiuPESeOp/euJ2q2g9fTiv5l+sRAW6zZwMmbZO/+k7nS7sCW3DS188wl
+	 fT4sDVdUr9rZPqIw8bHrr5JoWNUs7sODL0SrIMKz7zYKUrXmKaFMXZTs3gDd611hYLQaF
+	 y7hKpnOSY9II3S9m7oyaLXzG2aUE49XQxiA77kMmZksM3cR88vhoKoKUhkNEtCpip5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cr91Ui75;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=lAK5KyEh;
+	arc=none smtp.remote-ip=209.127.230.113
+Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2655606A327;
-	Fri, 11 Dec 2026 10:22:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2655606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31B17606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:22:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31B17606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cr91Ui75
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796984531; x=1828520531;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=3rX1NCeWdLEtpaXs0SiOvzCTu2DybkSfc9DfJcytthY=;
-  b=cr91Ui75qe6+XudnVOUeDLjSIbhszEeawsEmq+ku3GUaa2TfVFoaw9XJ
-   TBW4vPWaruvB7e4jPrdnp9J7K2bCFxESGL4WOYToY3lqQGHs5brQ6HL4J
-   qnyMlI7C4o2Vn19gPJouUZBBFSJBLYfpa/Lx8Uq6oOdzvpqIr1w/HSnbl
-   G5eZb4gxI0wfoDTQXUetZPkgFIIgChF4BGXUbT3rDkVT0usx5YVUYKSxg
-   8o2DKq/6CsxdDZKOdWhUS+Y13kPHuBfwGmA4bNkbT1yoi5XvCFlZkiom0
-   BXYKRRvpRfrTT/xJzQcloE9RWYV3BNDKe2ksVkk9mvp/wuUhUysPL1bi8
-   w==;
-X-CSE-ConnectionGUID: 6JfmvglXSV6SYoNQkYbbaA==
-X-CSE-MsgGUID: LBVd02vmQ9Wmu0sZil6PRg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5892272"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5892272"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 02:22:08 -0800
-X-CSE-ConnectionGUID: gqOZ0UtjQaS9oKaoqrTAug==
-X-CSE-MsgGUID: gvaKb7FsS/GfxBuKTPO5BQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15839938"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa002.jf.intel.com with ESMTP; 11 Dec 2026 02:22:03 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xbxlI-0000000090Z-3Y9S;
-	Fri, 11 Dec 2026 10:22:00 +0000
-Date: Fri, 11 Dec 2026 18:21:30 +0800
-From: kernel test robot <lkp@intel.com>
-To: Justin Yeh <justin.yeh@mediatek.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-media@vger.kernel.org,
-	Fish Wu <fish.wu@mediatek.com>, Bo Kong <bo.kong@mediatek.com>,
-	Project_Global_Chrome_Upstream_Group@mediatek.com,
-	linux-mediatek@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Justin Yeh <justin.yeh@mediatek.com>
-Subject: Re: [PATCH v7 4/5] media: platform: mediatek: Add MT8188 AIE facial
- landmark support
-Message-ID: <20261211180548.flcRjBK0-lkp@intel.com>
-References: <20261209130227.1089985-5-justin.yeh@mediatek.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=lAK5KyEh
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796984551; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=ln3BEUcoWFu91BI79Plbp/PPYX+43+eifygARTLjVsc=;
+ b=lAK5KyEhLwG9AG6jCcip6lJcwhcZgCxZoJ/8jKz7bJjEQuO/7DLRtcshTjCF84NWsPWxYl
+ pld+4+tObYPZt7oIsMl2iZZSbIyNk8zQXtreTmrcB7fBdSZpnYu2yAIzVHwm+WjqC9jpSQ
+ yT/AIEks/hPF5A/ZmkRl+HQNzf1KtfMu8UvprP/vJHazDA3FR8EzV+N4zEcuh809254fmq
+ nsHlgW6rSmTib87ZMuI7rQ65EXjfNzwhPkIMWZScJFMOdyFPhwel2Gt+YuSFJUC9QyqvUG
+ 4OBHLXP7Ols/Ds2C2TDT89nrgGyYXrBU7CATUdu9PpdVLv5andEUiRxBxUZ6tQ==
+X-Lms-Return-Path: <lba+26b1bcee5+aca8c9+vger.kernel.org+zhujia.zj@bytedance.com>
+Subject: Re: [PATCH 2/2] hung_task: honor the default kernel_sys_info mask
+In-Reply-To: <20261211100238.87777-1-lance.yang@linux.dev>
+X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
+Date: Fri, 11 Dec 2026 18:22:25 +0800
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Cc: "Andrew Morton" <akpm@linux-foundation.org>, 
+	"Feng Tang" <feng.tang@linux.alibaba.com>, 
+	"Petr Mladek" <pmladek@suse.com>, 
+	"Masami Hiramatsu" <mhiramat@kernel.org>, 
+	"Leon Hwang" <leon.hwang@linux.dev>, <linux-kernel@vger.kernel.org>, 
+	"Jia Zhu" <zhujia.zj@bytedance.com>
+From: "Jia Zhu" <zhujia.zj@bytedance.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+References: <20261211100238.87777-1-lance.yang@linux.dev>
+To: "Lance Yang" <lance.yang@linux.dev>
+Message-Id: <20261211102225.96577-1-zhujia.zj@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,76 +69,20 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209130227.1089985-5-justin.yeh@mediatek.com>
+Mime-Version: 1.0
 
-Hi Justin,
+On Fri, Dec 11, 2026 at 06:02:38PM +0800, Lance Yang wrote:
+> I'd prefer to keep the default mask handling in sys_info and let callers
+> pass in the extra bits :D as shown in the diff below. wdyt?
+>
+> Also, could you add Paul and Steven to Cc?
+>
+>     Paul E. McKenney <paulmck@kernel.org>
+>     Steven Rostedt <rostedt@goodmis.org>
+>
+> They were on the original patch.
 
-kernel test robot noticed the following build warnings:
+Sure, I'll switch to sys_info_with_extra() and add Paul and Steven to
+Cc in v2.
 
-[auto build test WARNING on 9506959bd8b31926e29de94eb4edadf4ff2b1653]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Justin-Yeh/dt-bindings-media-mediatek-Add-MT8188-AIE/20261209-210203
-base:   9506959bd8b31926e29de94eb4edadf4ff2b1653
-patch link:    https://lore.kernel.org/r/20261209130227.1089985-5-justin.yeh%40mediatek.com
-patch subject: [PATCH v7 4/5] media: platform: mediatek: Add MT8188 AIE facial landmark support
-config: sh-allyesconfig (https://download.01.org/0day-ci/archive/20261211/20261211180548.flcRjBK0-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211180548.flcRjBK0-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261211180548.flcRjBK0-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
-   drivers/media/platform/mediatek/aie/mtk_aie_drv.c: In function 'aie_get_fld_result':
->> drivers/media/platform/mediatek/aie/mtk_aie_drv.c:3581:1: warning: the frame size of 1692 bytes is larger than 1280 bytes [-Wframe-larger-than=]
-    3581 | }
-         | ^
-
-
-vim +3581 drivers/media/platform/mediatek/aie/mtk_aie_drv.c
-
-  3547	
-  3548	void aie_get_fld_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg,
-  3549				struct v4l2_mtk_aie_result *res)
-  3550	{
-  3551		int i = 0, j = 0;
-  3552		u16 *out_parsing = NULL;
-  3553		u8 fld_rlt[FLD_MAX_FRAME][FLD_OUTPUT_SIZE];
-  3554	
-  3555		memcpy(fld_rlt, fd->fld_para->fld_output_va, sizeof(fld_rlt));
-  3556	
-  3557		for (j = 0; j < aie_cfg->fld_face_num; j++) {
-  3558			out_parsing = (unsigned short *)&fld_rlt[j][0];
-  3559			for (i = 0; i < FLD_CUR_LANDMARK; i++) {
-  3560				res->fld[j].landmark[i].x = *out_parsing;
-  3561				res->fld[j].landmark[i].y =
-  3562					*(out_parsing + 1);
-  3563	
-  3564				if (i % 2)
-  3565					out_parsing = out_parsing + 6;
-  3566				else
-  3567					out_parsing = out_parsing + 2;
-  3568			}
-  3569			out_parsing = (unsigned short *)&fld_rlt[j][0];
-  3570			if (FLD_CUR_LANDMARK % 2)
-  3571				out_parsing =
-  3572					out_parsing + ((FLD_CUR_LANDMARK + 1) / 2) * 8;
-  3573			else
-  3574				out_parsing = out_parsing + (FLD_CUR_LANDMARK / 2) * 8;
-  3575	
-  3576			res->fld[j].rop = *out_parsing;
-  3577			res->fld[j].rip = *(out_parsing + 1);
-  3578			res->fld[j].confidence = *(out_parsing + 2);
-  3579			res->fld[j].blink_score = *(out_parsing + 3);
-  3580		}
-> 3581	}
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Thanks for the review!
