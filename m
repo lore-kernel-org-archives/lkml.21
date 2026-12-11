@@ -1,79 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796964494;
-	b=GDcrK2f1q/3DUuKgalnnmzxtNfFDK6eRXi19DCy/rx/9nAAxFcsAsdp4ia5V4Zb3foMW
-	 DOXsnVGlnyCyODhWeTbJL6G/NYtBtBUPiq10rfV/+hK5YRJBsDkCl2H+YWyUqO8LkW5jQ
-	 j+mC4855ya+WsDH29Ev2NtsBwpOVZOxJL53NIUVE4dACr5UaUs3/cX+mOFn0PTSKeufV1
-	 X4zBS8xouwULdv6Aq5vWIFNmW8Tmpl0fkDHkOrWm9B7ZgnRB7VLLyEqoGvWVfogiX6+RD
-	 3L3AmM3rNTYhiI4nk2WvwwmBbsvGBux0U2wEwzAwDkKgQK34DHCkH/S1oQ4zeF6buSQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796964494;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=O5myOevqnF47mWlkNBydfX76c1ixCh+yun7aAA+cpY4=;
-	b=PZIybLGAlIETv+eyRxvzgqqAENWCCuUW7InID7h0QjE9WBbETglIAxou64Id6fcjxE4x
-	 pqeexiNWZnlZiw1tfW/vmg0Xv5zPQv+2tNvUrxme/3tzKKZMg0WW8466wCtNk7WtOZncm
-	 3WO+nLCu4gIzWcnMNgBbmuSjGq3inzvfi5n465rOxjLm+YCaGCOrNuTmmoB81yVRQrX/U
-	 HX43xXlQ9Q59pnspn1fxSbFURAEgMV4R2DVQwXlulZkTIA0cKbfVglfepIHDWF1GbSUMT
-	 8XbdiZSDcyifT248EMLeGP7ax7YC01ah20PMQQPm3FvaOLBVjib7msBOj9rotUMoQZA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFl06dbm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.171.160.6
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796964516;
+	b=edYiLGxa98cjn552uuIQEviaUuTHPsDqyhvnJJH64KhzTVDmhZuoo8JAkkfszlqkkjPI
+	 SzGGFu7i2BLvgMYCUZJ8YkrsxlIr2VttyYlEzDGPDLxlcFoMYu2JzTlRx9LL7a94z8BKn
+	 TpcqRXSqyeS+i6jj2AcrZaRM0mjj+c7NEy8MPR/n43MrHvQeSTIjvDQ14w8fTJqUzu+gU
+	 gDP0LQ+RmUI1VfT0Tr08mR4ntfkfgsVoQtdb0eCry8GYenZG1isU4ekJ7JH7h5Ry/z+1M
+	 PiuA/UdciLRbv07POxA9d+ZNWyAjP1FefxrHMz1AzHzsc4xURZJQ0p/rLMde4eqwdIA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796964516;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=ayCUEp7133IFVrV06s/TbN/pI0+0yg2aoeqYvx7AH60=;
+	b=LovjJgucU2AmzDgCtNgyotwp3FjgkfqZFzxHjsY8Q3+ib5fvKOvOuXc0ovSJ365TTNWt
+	 ZfF6I32ufOsEq+u4jJMXRAHcBQv4+XSUXZfLN7Nn0qBNA0iYyjwL+JtukGu2c3YaNcA5h
+	 Y4BOWQp31TUjqgk6t6GvvOswtZxFFlhHi6EJ99mDHuVkkk5VOeWMrkUeCgYqbl8ifhf3f
+	 IZIuHX576U2GWfQ0XIR01YelJq5BkgyusJDvQPjOHKImRtIkdGBHIA/SyyaZnvqukMhkZ
+	 x2oB1R/OLMRRco4/62dZmjDoR3ovwnNvO8ursgBmWctgZVUQMG2kJbrrpxw6gUKiVfA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mail.parknet.co.jp;
+	spf=pass smtp.mailfrom=parknet.co.jp;
+	dkim=pass header.d=parknet.co.jp header.i=@parknet.co.jp header.a=rsa-sha256 header.s=20250114 header.b=JskYCiFA;
+	dkim=pass header.d=parknet.co.jp header.i=@parknet.co.jp header.a=ed25519-sha256 header.s=20250114-ed25519 header.b=xdfS7YiE;
+	arc=none smtp.remote-ip=210.171.160.6
+Received: from mail.parknet.co.jp (mail.parknet.co.jp [210.171.160.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D662D606A334;
-	Fri, 11 Dec 2026 04:48:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39E03606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:48:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39E03606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.parknet.co.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=parknet.co.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFl06dbm
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796964494;
-	b=CLNWF9hv6oApHEoGzohODzfJw6tHysiG7mCgG5CKjaLkAN4xRF9QX1ukANEWXGzlwZKS
-	 1oCClZAk8UoZcoNU9+nGG/3Ub6RL7bUjcf+6XX+S1mLlEyHTIdUd6VVnNZ3kHEerHp7sU
-	 ItDgO4bAZBZ6Y8UFYV7btCr1xzZPNdwDHOjR1W37x1XFfvf2gboXu4vkQdWs7ALW9b32b
-	 /p90tSQYk6Taq1qromMe44bmw3Ly5qLQvyM595lwf+ONWgKIRvEqAHB0ciw3h037HbRi5
-	 /LhpoIK+xoarl6U+qmex5+IDL0v/SldkIiUNtKELn9wrYVgseoHsaKj6q4RoP9kF3Yw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796964494;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=O5myOevqnF47mWlkNBydfX76c1ixCh+yun7aAA+cpY4=;
-	b=aKlYs/aFT/avcc56oU2iUiXLnH4OpPcI0zul0NiJwQk8YuvF+oACEinAXOpVBs9ItwzM
-	 IeHBuR3/qI69ZbIj1TBbHEKtdQhxfwN0JD/kTtDG5ygrMxw1yS5oM82GqHqdkxmCWrFuN
-	 RIrGC0BDLZ34e3lFCe9VTF0JhVSLRolTGQIta4fvk50017oCAnpRacEDUNJ/hTo23T2xT
-	 vlQFoMB7VhbjlhzbbJLuUCByX2E05ainVihv21fqdABJdfsvbzhyDzxWeST/Hjb9HDBBv
-	 DFKm81vjDiXoGelYVaRXnTU28sG2WVPdi+in38JIdYIaypgyRr5GN5odKUV/PolcuLw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 07E6D1F00A06;
-	Fri, 11 Dec 2026 04:48:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796964494;
-	bh=O5myOevqnF47mWlkNBydfX76c1ixCh+yun7aAA+cpY4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=LFl06dbmyU1+ubLGDHvC82ZI0QEDuaImClgRhzkK2YSbwseCZ5nlKX90cMkWtnH8U
-	 hkJWFTSZbThHpDRvHbmaZdHDMFxjRRAv/f8UgZBH9Hah1NxUhC5DbCd4mzFyT25oAp
-	 8yeONoebm/wIPlBXjh3jLqCJI8bcsFJigrDrl3K7/L9o4PLB6hM7TtGFEXSWLn019L
-	 jLjLED+mJ1d/K8e+p9itETBt7+dejF4KBBUgVJhyzpvM+/dEm5l2STWnnZTI/GIK9f
-	 p8/xpyDsnJgeTCnddH8SJlGNzqVGeFmD4MLxIFQISTd3T3pGEjlofNCkqtC9RaK797
-	 oegScF44eVnuQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 88273524F2;
-	Fri, 11 Dec 2026 04:48:13 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Fri, 11 Dec 2026 04:48:13 +0000
-Subject: [PATCH v4 2/2] arm64: dts: allwinner: orangepi-zero2: Enable GPU
- DVFS
+	dkim=pass (2048-bit key, unprotected) header.d=parknet.co.jp header.i=@parknet.co.jp header.a=rsa-sha256 header.s=20250114 header.b=JskYCiFA;
+	dkim=pass header.d=parknet.co.jp header.i=@parknet.co.jp header.a=ed25519-sha256 header.s=20250114-ed25519 header.b=xdfS7YiE
+Received: from ibmpc.myhome.or.jp (server.parknet.ne.jp [210.171.168.39])
+	by mail.parknet.co.jp (Postfix) with ESMTPSA id AB28D20BD28C;
+	Fri, 11 Dec 2026 13:48:26 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=parknet.co.jp;
+	s=20250114; t=1796964507;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ayCUEp7133IFVrV06s/TbN/pI0+0yg2aoeqYvx7AH60=;
+	b=JskYCiFAjLlwnIH4nSYOSHQBQC2sH4m3RFNJI942fsqy+C86DY8DBcRJRtfeWkhu+Qt1qd
+	TUD06iNjOLLe57d/2E+AtzwdCGvVz7WGkpK5vaMGae7pWeStVjohy9UALxqzVv8HaILpCM
+	Bc3Z3St1v7yC5Y5pI4BPuenzY23MDcHVc/ttVjrHIxWpe8cBwTF231PG2IyhnCFHu3Uudk
+	mXchA5YHRiIDKWz2YZDcl3V1ns9sgZ9rT6Th1vV3oW/OJQQJC+gtZpmdtytet2URIDS1Pq
+	0JEjn9rAYEzMwqhp3PfRFfeQdAp4FVkhPz8lMikR/jGF0hGpQikiNCEhDwgCMA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=parknet.co.jp;
+	s=20250114-ed25519; t=1796964507;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ayCUEp7133IFVrV06s/TbN/pI0+0yg2aoeqYvx7AH60=;
+	b=xdfS7YiEQYK78RruKPziwanzGvO9ekvkVLKpO7wNv3SosaeOWLmO/cEl9aDK0J/qs02dLD
+	ubk7a5KcPe+rZTBg==
+Received: from devron.myhome.or.jp (devron.myhome.or.jp [192.168.0.3])
+	by ibmpc.myhome.or.jp (Postfix) with ESMTPS id 2DF80E0008B;
+	Fri, 11 Dec 2026 13:48:26 +0900 (JST)
+Received: by devron.myhome.or.jp (Postfix, from userid 1000)
+	id 2519922000A4; Fri, 11 Dec 2026 13:48:26 +0900 (JST)
+From: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
+To: Shawn Shao <shawnq1@163.com>
+Cc: linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] fat: zero the unwritten tail after an EOF-crossing write
+In-Reply-To: <20261210151312.577309-1-shawnq1@163.com>
+References: <20261210151312.577309-1-shawnq1@163.com>
+Date: Fri, 11 Dec 2026 13:48:26 +0900
+Message-ID: <87v750mnhh.fsf@mail.parknet.co.jp>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,58 +79,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-h616-zero2-dt-v4-2-51730d5bcd90@gmail.com>
-References: <20261211-h616-zero2-dt-v4-0-51730d5bcd90@gmail.com>
-In-Reply-To: <20261211-h616-zero2-dt-v4-0-51730d5bcd90@gmail.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Ryan Walklin <ryan@testtoast.com>, 
- Andre Przywara <andre.przywara@arm.com>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
- Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796964492; l=943;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=2VPQ89LdbQIbYeJKcI9d/UV/x0hgMKQXQJH7Qt7dD5E=;
- b=gRWfMbVPEr8Wz+Dd836E6DWm+Og4VlmT7CV1a68g+umcGYz7SCRrNOw9V1jtxD2Sf8pw1F6JO
- nzoRBoXOGY3D7ej/jTlc3poH/GFeLIlikXkvKxI2pbOWO9T18E2SKDj
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+Shawn Shao <shawnq1@163.com> writes:
 
-The Mali-G31 on the Orange Pi Zero2 runs at a fixed clock. Include the
-H616 GPU OPP table so that the GPU can be scaled between 306 and
-600 MHz with load. The voltage window of every operating point overlaps
-the 900 to 990 mV range of the GPU supply (AXP305 DCDCC).
+> An EOF-crossing buffered write can leave stale bytes in the rest of its last
+> block. A later file-size extension then makes those bytes readable. FAT's
+> cont_write_begin() can advance mmu_private to the block boundary, but the
+> current fat_write_end() only commits the bytes copied by the write.
+>
+> Zero and commit the remainder of the partially written block before
+> generic_write_end() publishes the new file size. This preserves the
+> zero-fill semantics of file extension.
+>
+> Fixes: d7777a25a07e ("fat: convert to new aops")
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
+> ---
+> Tested on Linux 7.4.0-rc6 commit 07aa4b02beee4a457f4d96b3a26d1a51faa2538f.
+> The unpatched positive case returned 300/300 stale bytes; the same-block
+> control returned 0/312 nonzero bytes. With this patch, the positive case
+> returned 0/300 stale bytes and the control remained zero-filled. The full
+> x86-64 bzImage build, checkpatch, git apply --check, and git diff --check
+> passed.
+>
+> The source reproducer and image builder are available for private review.
+>
+>  fs/fat/inode.c | 17 +++++++++++++++++
+>  1 file changed, 17 insertions(+)
+> diff --git a/fs/fat/inode.c b/fs/fat/inode.c
+> index 642e690632d83..ac62c21cc860d 100644
+> --- a/fs/fat/inode.c
+> +++ b/fs/fat/inode.c
+> @@ -244,7 +244,24 @@ static int fat_write_end(const struct kiocb *iocb,
+>  			 struct folio *folio, void *fsdata)
+>  {
+>  	struct inode *inode = mapping->host;
+> +	loff_t new_size = pos + copied;
+>  	int err;
+> +
+> +	/*
+> +	 * cont_write_begin() can round mmu_private up to a block boundary
+> +	 * when a write extends the file. Zero the rest of that block so a
+> +	 * later truncate extension cannot expose data beyond the write.
+> +	 */
+> +	if (copied && new_size > i_size_read(inode)) {
+> +		size_t tail_start = offset_in_folio(folio, new_size);
+> +		size_t tail_end = round_up(tail_start, i_blocksize(inode));
+> +
+> +		if (tail_end > tail_start) {
+> +			folio_zero_range(folio, tail_start, tail_end - tail_start);
+> +			block_commit_write(folio, tail_start, tail_end);
+> +		}
+> +	}
 
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
- arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts | 1 +
- 1 file changed, 1 insertion(+)
+Hm, this zeroing same range repeatedly for each extending 1 byte size?
+Anyway, this area doesn't zero by write_begin? How to reproduce the
+issue?
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts b/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts
-index 7053b725e3b9..cb096817c461 100644
---- a/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts
-@@ -7,6 +7,7 @@
- 
- #include "sun50i-h616-orangepi-zero.dtsi"
- #include "sun50i-h616-cpu-opp.dtsi"
-+#include "sun50i-h616-gpu-opp.dtsi"
- 
- / {
- 	model = "OrangePi Zero2";
+Thanks.
+
+>  	err = generic_write_end(iocb, mapping, pos, len, copied, folio, fsdata);
+>  	if (err < len)
+>  		fat_write_failed(mapping, pos + len);
 
 -- 
-2.55.0
-
-
+OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
