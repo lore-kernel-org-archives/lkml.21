@@ -1,93 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003895;
-	b=I9/D3oqnqUNoQ8arhvL2XHkXnGWVw7EwNpsi9Ss0J8wtVMV0QpVU2RtyX3lnuI2tdJSv
-	 CdZSd1LDr3jGXnNy4cbtPlHU4Mmdddvm3+RXY/1cqsUwQaXa9g3Wl1LG7RatDQHe/7x9/
-	 tXCnISaqr1ly2S4vCpaqSDgov14shGF3sQqEldm7ELZml0OqX66Hn9PiKY+zOPNt2lzWM
-	 r6aoMDsAT3t16cKJ5Q5SmDWSIUTGcYvYuCSivbV1TbOpY+hdgP50UJrLfy4T8pXj66Lbw
-	 3hnB8W3z4MdAkQm4JGiCNUjNK2OGhz/9IWytnkPVMgJJXS7Ewl9s2LaKDIgvjlgsNVA==
+	t=1797003911;
+	b=PJ5/D1g357qedDubEr2/cwUeTQZKRiyS7GEsdDXGFWHdxk24fs8XSeeCdURtcJZETdxa
+	 nA1bgTBdIaYmvU9D+PrjmsXUqENdpWm0tWHx15WQvHe7KYjxeci+WEMw4oxnVhuH4QpQW
+	 ctVN4vKfM8tI1g229EGjwYQrYgJE+zEBWXtM5RnF6RclNz90PLV4f2tN7cOd0v4cQ7Dnc
+	 kTNLKLgCPZSxGDxvgeUwspKfoMt8g71WnYBPbfOiIpqj5EMGNHx6NKpvJKPcgRrkBezHW
+	 HwIjZm1JUJRyjDWUAGMVUHyy7QAQpR3THc5ZH7lafvI3o+1BhbNd6s4d/wrLkoAaJpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003895;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=k4PODutta/WlRBg4JGVRqkqlfPDq41ytPrGN5kIu+Pc=;
-	b=q2DSI/Yl31yXwgpG9tJO5Xh6YZ9R7N3K1Lsxs+FTc6AlBp6nVPZSDwJ8Y0j9/2V+Uh4o
-	 SnYJtxW5ImT2p9KjSgByz9IIilu1jvsX+XGZ7w/SqBd50PNsN5+gMCdfZ3NoUT2Rflr66
-	 0sdyaWTWgQvt7aiNXcmPRmEowX2HKyaB55hfkqGT1aORefybyILnh/tH+UaM0Efh+D54a
-	 9hQOH5EGawzHuMjZXPFLFJ0pNxZLUpue7dNDf0y9Tv0Ykx6ESRbcyJ/maaYVpcDvO3MO4
-	 8MQK+IWrARpWWBEaBnx/XKFEBGuiLCAPeoDnEeGAVH2Iar9kBylakMZjYcb5vTQ2jzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003911;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=J46PPegR4mVpgAQrANFUPvg/KXdBmoT6jLa0iH2ULjo=;
+	b=Z8oUpuqyGj3CPwbZnbvsSI8iRU7XGbGCJV98MP061zXegdRpsha6F/Ib6XmPdJYKfjyr
+	 ZilZhm6Xhk4dR0Lvg+bAlXhmhmG+nlq3HajNJdQiy8QkcVUgnPpQsGONjwH3HAH0J84mY
+	 sXhbLWt3MDDUvdKYKQ9Df1HqXkfzrd33IGefvzEwUvlzqSHs3EceSq1wMuaG2GjrWrdWz
+	 ALy9iN7Qztrndv0k5pIFmayD/cXRoNQwqy4AzHyD2Q9tsQCrRXG3uCR+a4/+TzXKJgy0a
+	 6u32VOmixEIiBk62ulEip6rqLFGeSyhVCSVQ4i3lS1u2NWVYR04XCX3M4tsH5PXbXlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VGB22iYP;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Sp4KYsr/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA285606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:44:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA285606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2928606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:45:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VGB22iYP
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8e3ec810d05so150967b3a.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:44:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797003894; x=1797608694; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=k4PODutta/WlRBg4JGVRqkqlfPDq41ytPrGN5kIu+Pc=;
-        b=VGB22iYPqWNA7zB09cX4WgbuIGFEHWfxpVTNvo00oa+skueKTh9HZ7x8GGssDulMsG
-         +UBNMsOI0CiNE2UxJuYkqZErGEDvIICM6/BJV8kle7hJtCoH4s7zp8GWPUCaWOCvxVVG
-         brMmAPicBnXUxVq5UOKm5C/2tdXzs3pEBa2Z3DL38N8adBl0Wd/5hb6i1P3Z6mf1a/Po
-         MaMp2GWT7RZvkk6Et5z+IXp+I5l7IhZow9IFQuZfFgfWkNGtTOnDdOfQsHeVx7G1jIps
-         8Nil1e5x7u9jDC8UMaiBkQWZ/v8UdkAHjIHOfxZJUzYYljuQVBhm5Jnrjg6T4m2Grwpu
-         zHdw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797003894; x=1797608694;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=k4PODutta/WlRBg4JGVRqkqlfPDq41ytPrGN5kIu+Pc=;
-        b=2guKrvQjNuO15nVJpslkG9IBnY+yC7FRLKtHFDsrDxpN0xl7GwmcG2nJXqmf2CcPzH
-         HzkbwFhD2K9KfK332m7Q6RogPlPc7Px1wjptueN+E5xRaorMykBHZwTu3XnRwUNptGDO
-         wUFOiqJshG2HZ0UQCQ1q7l2i1fY8A6sHjFaFBDtq7zFOthpeEruv3dPf+R0HSS5jKoKf
-         +e1lyG4g78HJTb1y5XyYXXJEpobg08hIa0/XSr6tl060hOvGwMbmvCjGDUPUGimdQgwn
-         WLrrYQDSyETaxM1WRM/3rkbW8nYQzpnnliXAqs9Gj+RaEgzWMB71xaH/hSI8jU2lNZ8c
-         j2YQ==
-X-Forwarded-Encrypted: i=1; AL+hErE57PQ2AzMlRM8L96cT7st3yrGBhK3MRguxZkXlR3bWgm7tAULMmsjV98gFp/tIhO9UxJcA0bOIABocD+k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFHbQxf+2WM/vF/4JFtZktb3t6sqkMJ+1E0DsvULrnNrgZUznmN
-	9yEiT818xBu46av7ZTdJlPx1Pl9DVmuJn3uZNOP+WqIJSBILp443XxSF6uSWwY8Kt/M=
-X-Gm-Gg: AZFdTZe4Ncvo4+rMmg70Hq9WkXE/bW+jQPa4sRHtGftAAAHwUa34GpBQnIZTPBGrJj0
-	oizYFaqGiOwDD1YqmQ7UhiOw+3+qvzLL3fKN/7pu2Wgy5W3n2EQyS5BDmheKrm1zDkvViGXrEk1
-	yNPLrvV9nLn5QMQ1xzKm8tHQ/HOq89ts2Xwm7+RfKnQi7RN+cixSfEXHTRYMTgehAotQkd01vyC
-	XEZ8ymbuhFzbgwG7SDAWzzdPvlyBI2gpXlW+a3Iyq/pVisBXq6IF0c71yn4H+3ds+7UpQiK1/o1
-	9nuZCFiFzw//PbGim7F8jSnqSC17zxlES6SNs7MCuCJFsX4wtrtt2p2ijp1BFuEbIaRjIy4sZJy
-	3dAq6zQdy4DGGuuhWPPyFT5tm3dkkhLrq7YA8w4YOz4wg6tW97ikr32tA0bgDxAIasf1F1gHJEO
-	gBXSxB+8mrdz2sFtuacWm6VjZG6CfeiLygtjK+fSv8Vdf2697eHXqEz9kSqFXATUGODEsm2nI2z
-	L06atVnj5EyYEGSM5SD3fRf/JLO47JyBnvc1DnxyDOcrqJaDpPedn0fNxKlblzYoVnVpWVBWJmV
-	HB2rLpVNL991tXRk9Fp1qudQ6g==
-X-Received: by 2002:a17:90b:46:b0:3b4:f23:43f6 with SMTP id 98e67ed59e1d1-3b8ba8a0c8emr3816124a91.4.1797003894144;
-        Fri, 11 Dec 2026 07:44:54 -0800 (PST)
-Received: from WirsDesktop ([159.226.94.124])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bea50206sm4305930a91.0.2026.12.11.07.44.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 07:44:53 -0800 (PST)
-From: Li Sheng <wirsbf@gmail.com>
-To: Konstantin Sinyuk <ksinyuk@kernel.org>,
-	Koby Elbaz <elbaz.koby@gmail.com>
-Cc: Oded Gabbay <ogabbay@kernel.org>,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Li Sheng <wirsbf@gmail.com>
-Subject: [PATCH] accel/habanalabs: Fix pointer wraparound in CQ and TS offset validation
-Date: Fri, 11 Dec 2026 23:44:49 +0800
-Message-ID: <20261211154449.3721432-1-wirsbf@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sp4KYsr/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85E051F01563
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:45:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797003910;
+	bh=J46PPegR4mVpgAQrANFUPvg/KXdBmoT6jLa0iH2ULjo=;
+	h=From:Date:Subject:To:Cc;
+	b=Sp4KYsr/K0fXh1EK2w7/ULPjeWMloql0JkoCCtTuB2Zyz8L9Bb/+mm/O8vhDPOg+z
+	 XOZhhIcpW/vn61HoE/NX63j+hz6iLTJjFlhvISV7RdXqgvbua8b6cVaTZ3GWsmWeyA
+	 oWqC1G1IK+DOkUgxu+uO0f6mzyvE+u0LKmmMMOE99h+le0O3qLVDSAFRlfz6D+NOSN
+	 bkUXM+fkUnAYLjlCuvzRalYBvNZ9THPfQKxHFlYH6l91Uh8gflh3e0U26P/Se+msc3
+	 /hvD4TlsaPYjVepRhHh3YEuVW0/BC/BbLZDG8CFn+vGL1YZod7wwUPZs+8zg0HToW2
+	 lYO0jDf5pPz9g==
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c3a13bd8d7so636857e87.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:45:10 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGsVTLuaC+MZgTsPK7Z5x5lD9pK9iDjifovJbf5Ya8ylKkDV7x9QE8CJhmHlL21+g0RY1kGtdlslbZ09pI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFAz8eC9dnltNn6AnnShURcNG/2yudHo2e9e3Gkg58aowJHJp8Y
+	qo4NYcZ3vEGoYo+hDfplmRbQ2m2ZrdqyB5WD4NiodGFldijBZ8xooicDjHT2QahlrIJQ2Lky5m2
+	65gDSRH015/1T6dHSVVXXhEGDFin8UG8=
+X-Received: by 2002:a05:6512:3a82:b0:5c1:4e2d:58ea with SMTP id
+ 2adb3069b0e04-5c5055c31e0mr647866e87.53.1797003908992; Fri, 11 Dec 2026
+ 07:45:08 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,91 +59,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Fri, 11 Dec 2026 16:44:56 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0hbH6Xs3vANWrbsvHUsvWy-Xq_f3rcQEiF8GWnnqAtoUg@mail.gmail.com>
+X-Gm-Features: Aa3M54oOOH_X-p5CNszI6Jfa-pV19WCgIsCKa369aFPR1FuDgacxYC2iYL2FKr4
+Message-ID: <CAJZ5v0hbH6Xs3vANWrbsvHUsvWy-Xq_f3rcQEiF8GWnnqAtoUg@mail.gmail.com>
+Subject: [GIT PULL] Thermal control fixes for 7.4-rc7
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Linux PM <linux-pm@vger.kernel.org>, 
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, Lukasz Luba <lukasz.luba@arm.com>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-validate_and_get_ts_record(), _hl_interrupt_ts_reg_ioctl(), and
-_hl_interrupt_wait_ioctl() add user-supplied 64-bit offsets (ts_offset
-and cq_offset) directly to kernel pointers before comparing against the
-end of the buffer. A large u64 offset wraps around the 64-bit address
-space and bypasses the bounds check, allowing out-of-bounds kernel memory
-reads and writes via DRM_IOCTL_HL_WAIT_CS. In addition,
-set_record_cq_info() silently truncates the u64 cq_offset to u32.
+Hi Linus,
 
-Fix this by comparing the u64 offsets directly against the maximum
-element counts before any pointer arithmetic, widening
-set_record_cq_info() to take u64 cq_offset, and logging the maximum
-element count instead of the raw kernel end pointer ts_cb_last.
+Please pull from the tag
 
-Fixes: 9158bf69e74f ("habanalabs: Timestamps buffers registration")
-Fixes: d64a29af120e ("habanalabs: add validity check for cq counter offset")
-Cc: stable@vger.kernel.org
-Signed-off-by: Li Sheng <wirsbf@gmail.com>
----
- .../habanalabs/common/command_submission.c    | 25 ++++++++-----------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm.git \
+ thermal-7.4-rc7
 
-diff --git a/drivers/accel/habanalabs/common/command_submission.c b/drivers/accel/habanalabs/common/command_submission.c
-index ba4257bda..a6cbb3adc 100644
---- a/drivers/accel/habanalabs/common/command_submission.c
-+++ b/drivers/accel/habanalabs/common/command_submission.c
-@@ -3212,7 +3212,7 @@ static int hl_cs_wait_ioctl(struct hl_fpriv *hpriv, void *data)
- }
- 
- static inline void set_record_cq_info(struct hl_user_pending_interrupt *record,
--					struct hl_cb *cq_cb, u32 cq_offset, u32 target_value)
-+					struct hl_cb *cq_cb, u64 cq_offset, u32 target_value)
- {
- 	record->ts_reg_info.cq_cb = cq_cb;
- 	record->cq_kernel_addr = (u64 *) cq_cb->kernel_address + cq_offset;
-@@ -3223,20 +3223,19 @@ static int validate_and_get_ts_record(struct device *dev,
- 					struct hl_ts_buff *ts_buff, u64 ts_offset,
- 					struct hl_user_pending_interrupt **req_event_record)
- {
--	struct hl_user_pending_interrupt *ts_cb_last;
--
--	*req_event_record = (struct hl_user_pending_interrupt *)ts_buff->kernel_buff_address +
--						ts_offset;
--	ts_cb_last = (struct hl_user_pending_interrupt *)ts_buff->kernel_buff_address +
--			(ts_buff->kernel_buff_size / sizeof(struct hl_user_pending_interrupt));
-+	u64 max_ts_offset = ts_buff->kernel_buff_size /
-+				sizeof(struct hl_user_pending_interrupt);
- 
- 	/* Validate ts_offset not exceeding last max */
--	if (*req_event_record >= ts_cb_last) {
--		dev_err(dev, "Ts offset(%llu) exceeds max CB offset(0x%llx)\n",
--				ts_offset, (u64)(uintptr_t)ts_cb_last);
-+	if (ts_offset >= max_ts_offset) {
-+		dev_err(dev, "Ts offset(%llu) exceeds max CB offset(%llu)\n",
-+			ts_offset, max_ts_offset);
- 		return -EINVAL;
- 	}
- 
-+	*req_event_record = (struct hl_user_pending_interrupt *)ts_buff->kernel_buff_address +
-+						ts_offset;
-+
- 	return 0;
- }
- 
-@@ -3331,8 +3330,7 @@ static int _hl_interrupt_ts_reg_ioctl(struct hl_device *hdev, struct hl_ctx *ctx
- 	}
- 
- 	/* Validate the cq offset */
--	if (((u64 *) data->cq_cb->kernel_address + data->cq_offset) >=
--			((u64 *) data->cq_cb->kernel_address + (data->cq_cb->size / sizeof(u64)))) {
-+	if (data->cq_offset >= data->cq_cb->size / sizeof(u64)) {
- 		rc = -EINVAL;
- 		goto put_cq_cb;
- 	}
-@@ -3404,8 +3402,7 @@ static int _hl_interrupt_wait_ioctl(struct hl_device *hdev, struct hl_ctx *ctx,
- 	}
- 
- 	/* Validate the cq offset */
--	if (((u64 *) data->cq_cb->kernel_address + data->cq_offset) >=
--			((u64 *) data->cq_cb->kernel_address + (data->cq_cb->size / sizeof(u64)))) {
-+	if (data->cq_offset >= data->cq_cb->size / sizeof(u64)) {
- 		rc = -EINVAL;
- 		goto put_cq_cb;
- 	}
--- 
-2.56.1
+with top-most commit 8a578fc474fc74d3934a67ecbaaf81e22b2554f4
 
+ thermal: intel: hfi: Guard against uninitialised hfi_instance on
+allocation failure
+
+on top of commit fe6ff8d5d675c01793b9f051d16055dd4aa75244
+
+ Linux 7.4-rc5
+
+to receive thermal control fixes for 7.4-rc7.
+
+These fix 3 issues found by Sashiko in Intel thermal drivers:
+
+ - Pass byte size to alloc_pages_exact() and free_pages_exact() in the
+   Intel HFI thermal driver to avoid out-of-bounds accesses (Lee Jones)
+
+ - Prevent intel_hfi_process_event() and hfi_syscore_resume() from
+   dereferencing NULL or operating on uninitialised locks if memory
+   allocation fails during driver initialization (Lee Jones)
+
+ - Clean up ODVP attributes after unregistering thermal zone in the
+   int3400 thermal driver to prevent a possible use-after-free in
+   odvp_show() if sysfs attributes are accessed during thermal zone
+   removal (Lee Jones)
+
+Thanks!
+
+
+---------------
+
+Lee Jones (3):
+      thermal: intel: hfi: Pass byte size to alloc_pages_exact() and
+free_pages_exact()
+      thermal: int3400: Clean up ODVP attributes after unregistering
+thermal zone
+      thermal: intel: hfi: Guard against uninitialised hfi_instance on
+allocation failure
+
+---------------
+
+ .../intel/int340x_thermal/int3400_thermal.c        |  3 +--
+ drivers/thermal/intel/intel_hfi.c                  | 27 ++++++++++++++--------
+ 2 files changed, 18 insertions(+), 12 deletions(-)
