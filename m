@@ -1,49 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981515;
-	b=ChO/qT9c0Yd5J0SlchXZQJ6h8G3T/ZJfl9Bs2uB/GimhLRCtGY4t7Vq246H17z/SD0/k
-	 DIbF1QJuYORJAPYu08l6oHg7yeERO+b164UpdEk4sTd+ZGjwzWjGvitmr/6Pf4KY3tGaK
-	 GpJVtABxOB9xj/wHhG1VWuaQB42NZe5IRSxM2NYeOGFrZ9A7A2rMUMUBdV0NmTRHL06Us
-	 LXq16q3BnttOKFbeE5b0vFlPzjYM0duav5dSpoWoqrp4c+2a5C7l2RWiupS1BP2zayC90
-	 BrOkCP+SzehP0oWXdjt0P/EulzvrIi6ZjZTCvgjKwx5sE++b2wWNZS2cJP4eqhgOAyg==
+	t=1796981541;
+	b=uexdrZlBH1gTK9oN4yeoA/NHNbkPZoGUi1KOCzrOmXGww6kBJ15sXELEXyxTgkoAulVW
+	 WatiE9XLUP+H/Rb4qmKjCq+xoMm2J06D9ciLbiRPZu1+Uw6EfWpAnjH/QDIJ6Feidz1Th
+	 EIRJSBw8/PN+U4ATeTYWczprSGUpte1JsREJ3OULwDGu75mDzBR+0rNMLz6khabajuXgv
+	 aK+IKkpFjroAnhUMi4h6jS6c5LBCherd6NqZeCvkWD4DnkLSU9ncRzCrDZktboDjBHshj
+	 /V1p8Bk2FPmLu/HL5SK5BJw99I6luiLVI28XRlD7RS+ugZk5kiwVh2CMRIqrBdoiMsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981515;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Buoc+nymLQXJU9UHDOV1H5WT1wUIAFMQ393s0SarZ28=;
-	b=38eqZU9iqvChkQrDJYoxnvi4+XDOK9gwMHX7JygfVpT/fyPAMma/tTsYX/7IIUTeCZJw
-	 Ns9NsWKU+3uBfTcgFfjSenhmDIqCp2LCikbyoYX5TbW6o67yj64WaZYD7trMXUsKLgAeu
-	 Mn6B1uLXceaF+FXOxtG9xK9ALI6p+1ymH3vkkI46/W+Nt0rY3o2e2pDkj8cXrC2yYDZcx
-	 RT1QmV1T7/AJQDeuWEdYjnnWphfc1M/SOCKM/xPT8xUQHPmNGQSkoCMQJg+/NBfTj5b4k
-	 sWlwma2ozgLJ7UmMRmYuNlxnfWuGfdU25DhRXOZ8Rhx58vtK9kj8nS/oR2M5GEF1/VA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981541;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=E3a8fZahTlssNDaBuVQh8yOZIaZpG5qK3qEnQGT3NoM=;
+	b=NXCdrO+XcJ9JoGBJ9Meyl4eWaW475jBWph2+Z7wipkJQnr6g6mllXHBCcUUsbUS0tqin
+	 rxLibwLvrfkKtOhWJIKR339nGm72vYYH5+CdFxK+HP57/1pjLlbn6J4tPU/P7mInC20Tb
+	 CjIJkSncfaOmGEmDyfx9mTVTxZO36/FX3hvn5EfajRi1hU1brpVv59OPn/h2MMVZNDl5K
+	 p89nhUznUGjRSH09FqxY80UEF5hrGaEHNSyrIZuPIAYr0kmwvNHfXntr+F+PmXe/M8geN
+	 vUy9C2CAF6HLgAeEu2Zmxxt5ME/9Xx/fZTivchfa3f9n+iXEE8X2/NqzJIHZyClgFRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ILMbqnZ3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=aWk9gkDY;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03ECA606A31A;
-	Fri, 11 Dec 2026 09:31:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18F76606A31D;
+	Fri, 11 Dec 2026 09:32:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18F76606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ILMbqnZ3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B7DF1F0093B;
-	Fri, 11 Dec 2026 09:31:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796981514;
-	bh=Buoc+nymLQXJU9UHDOV1H5WT1wUIAFMQ393s0SarZ28=;
-	h=From:Date:Subject:To:Cc;
-	b=ILMbqnZ3tBimXn1eKdtRYoi9JOEYSqks8taE0p6TI/a1pBG5zpDF9s8GT/JDw5f2I
-	 hta819Wq1p2btlkJjwAD6jPpfbtT1l39jmTXL4/FGJ/c+siZoQkI4JHCdwkyavV9uD
-	 srBnwshhxX1DqbKP3eijgbg8UG27oy+yf+4kdFGMTwtDMMCYf18mQ42BVYD27MUpjO
-	 PDIdisfcnhkbNdscDpjZxJ3QIw0QAIrkrbwpOq5sdBQzSwkd30opg22XA1gZ0c36NR
-	 oH/Z9e2B8BZirqe4OGIhwL7D3WnZJo6XEcQsVP0WmlViXOwz/63co0mDCBQP8/tz37
-	 tZdjCSKn2xM4g==
-From: Andreas Hindborg <a.hindborg@kernel.org>
-Date: Fri, 11 Dec 2026 10:31:02 +0100
-Subject: [PATCH v2] null_blk: unlock cache pages when flushing a batch
- fails
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=aWk9gkDY
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7096e4e10;
+	Fri, 11 Dec 2026 17:32:16 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] ALSA: korg1212: request the shared IRQ after initializing the MMIO pointers
+Date: Fri, 11 Dec 2026 17:32:14 +0800
+Message-ID: <20261211093215.592052-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,112 +55,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-null_blk-cache-flush-unlock-v2-1-fd9f2c9de08b@kernel.org>
-X-B4-Tracking: v=1; b=H4sIANXCG2sC/32NSwqDMBQAryJZ9xWTgmJXvUeRks+LSQ2JJEZax
- Ls32q67HBhmVpIwWkzkWq0k4mKTDb4AO1VEGu4HBKsKE1azhrK6A5+dewg3guTSIGiXk4HsXZA
- jqBZZxy4t540gpTBF1PZ11O/9l1MWT5TzntwNY9Mc4vvYL3T3fida/z0tFCig1kIh02WrbiNGj
- +4c4kD6bds+g4cuMNkAAAA=
-X-Change-ID: 20261209-null_blk-cache-flush-unlock-d7e29237aa6b
-To: Jens Axboe <axboe@kernel.dk>, Shaohua Li <shli@fb.com>, 
- Kyungchan Koh <kkc6196@fb.com>
-Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Andreas Hindborg <a.hindborg@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2787; i=a.hindborg@kernel.org;
- h=from:subject:message-id; bh=dQwwI8ntcPblMj1WlVcMGRK7xcCc1WoJwNr8l+Z/oRw=;
- b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrG8L8BZ/NsMQzA/unW3CL6mWDgFJgOdxkGS74i
- qNKTez6NFWJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCaxvC/AAKCRD6UCkIqsW9
- 0CC8D/0ZgNODlrNvvwrn3aFZ2dDjvt8uAnJvo7vJ2UlRuy+s9YUHTZ5oAYgrrPy/Md/WqCYe000
- pIz2XetO7/DmbjE8Y1B+XKwDGuBpKsPnaoPLZcbKbhDDKN07Akbn8Nbv6s+QWXPGpZJhPZocVWq
- gYVRawHSd7Yox01upMfsUpuBBZLwTkPMCQEgFLOt4U7Ea4A9wFmDLFElFHx11clXkT8bXYywFeV
- 9jptqrYbtuY9EpJwtDxzvLP7xYMkUjJgs7EVYg8tjlhQ5wFmOv3tBIOSv4n0oD6EabsWcpfeCGN
- jiGDCBXNH0VG6PW/nhjETArFNQcynsOaFhX74QCmFcROkGjz7th34JxM65bfTjwTrsL49zS4yYx
- 6zNPisKdV+PIolAhSsnY/GqFJ03D4MjlbSwpHaye5StNjG9joYe9kepvs2I2ISwZyQRlJLO9RsU
- dIVz4dP+gmBMydIQIbBzuEtW8X6hkIgulrnc4kcfVZCOATN8/MlMcGWF7JLzD5Qi+AF0vfmKwJE
- +rS7sJUPLJrhboPF0KjXoM1kkGZMHv8Xk6SZ5hKxzBFQpltme9/xsFwEjLbvQfOGDJjdaRjecBw
- 0X9O1GjQYUJA1O4in+xyZhTVy1PX3UgadMAp359Zz4lCN6KJjj/Uuz1E88pTV6x55NNKgG2vY4z
- K2W0AnjdhUQ9tlQ==
-X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
- fpr=3108C10F46872E248D1FB221376EB100563EF7A7
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26472368a03a1kunm017df869d0cd3
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSR9JVk8dT0NDHx9NSk4fSFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=aWk9gkDYK10enuFomPtuTRMWlPcsBhFs/+r0QR5F5L7L+iJ2GrjQmGHVjse7/XCcZjgtMJMk/9YFEQ+nPqKGyrnqSYAJ5SYirffvi+6RXxRNexn5ADp9zVqUfIfbx7cKrhgcAQHCZrQbr1otDA/FSdy7BOm6x+uX64QfSpOyAow=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=E3a8fZahTlssNDaBuVQh8yOZIaZpG5qK3qEnQGT3NoM=;
+	h=date:mime-version:subject:message-id:from;
 
-null_make_cache_space() locks a batch of cache pages with
-NULLB_PAGE_LOCK and then flushes them one by one with
-null_flush_cache_page(), which unlocks the page it is passed. If
-null_flush_cache_page() fails because the page in the data store cannot
-be allocated, null_make_cache_space() returns without unlocking the
-remaining pages of the batch.
+snd_korg1212_create() requests the shared interrupt before the MMIO
+register pointers and the shared DMA buffer are set up.  The interrupt is
+enabled when request_irq() returns, and snd_korg1212_interrupt() reads
+korg1212->inDoorbellPtr unconditionally; a shared interrupt in that window
+dereferences NULL.  korg1212->sharedBufferPtr, used by two doorbell
+commands, is assigned even later.
 
-Nothing unlocks these pages later. null_make_cache_space() skips locked
-pages, as it expects another thread to be flushing them, so the pages
-stay in the cache. The next flush request then loops forever in
-null_make_cache_space(), waiting for the cache to become empty. If the
-device is removed instead, the pages are leaked, as null_free_page()
-does not free a locked page.
+Move the IRQ request after both initializations.
 
-Unlock the remaining pages of the batch when flushing a page fails. Free
-the pages that were removed from the cache while they were locked, like
-null_flush_cache_page() does.
+The crash seen when the interrupt arrives during the window:
 
-Fixes: deb78b419dfd ("nullb: emulate cache")
-Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+ BUG: kernel NULL pointer dereference, address: 0000000000000000
+ #PF: supervisor read access in kernel mode
+ RIP: 0010:snd_korg1212_interrupt+0x2a/0x320 [snd_korg1212]
+ Call Trace:
+  <IRQ>
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+  handle_fasteoi_irq+0x15f/0x3d0
+  __common_interrupt+0x58/0x120
+  common_interrupt+0x79/0x90
+  </IRQ>
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Changes in v2:
-- Rebased on for-7.5/block.
-- Link to v1: https://msgid.link/20261210-null_blk-cache-flush-unlock-v1-1-effbde2fd7ed@kernel.org
----
- drivers/block/null_blk/main.c | 22 +++++++++++++++++++++-
- 1 file changed, 21 insertions(+), 1 deletion(-)
+Tested on a Linux 7.3 debug kernel (KASAN and LOCKDEP): with the unmodified
+module bound to QEMU's edu device (1234:11e8) through new_id, raising its INTx
+while the request_irq() return path is delayed produced "BUG: kernel NULL
+pointer dereference" at RIP snd_korg1212_interrupt in 3/3 runs.  With the
+reorder applied, the same init.sh raises the interrupt inside the window, the
+handler reads the mapped register, and probe continues without any report
+(firmware load then fails as expected).  W=1 and default builds show no new
+warnings; checkpatch --strict is clean.
+ sound/pci/korg1212/korg1212.c | 23 ++++++++++-------------
+ 1 file changed, 10 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/block/null_blk/main.c b/drivers/block/null_blk/main.c
-index d3eef8d3bc46..ac922a3bd787 100644
---- a/drivers/block/null_blk/main.c
-+++ b/drivers/block/null_blk/main.c
-@@ -1069,6 +1069,23 @@ static int null_flush_cache_page(struct nullb *nullb, struct nullb_page *c_page,
- 	return 0;
- }
+diff --git a/sound/pci/korg1212/korg1212.c b/sound/pci/korg1212/korg1212.c
+index bb442b556158..091ab9cf0e91 100644
+--- a/sound/pci/korg1212/korg1212.c
++++ b/sound/pci/korg1212/korg1212.c
+@@ -2041,15 +2041,2 @@ static int snd_korg1212_create(struct snd_card *card, struct pci_dev *pci)
  
-+/*
-+ * Unlock cache pages that null_make_cache_space() locked but did not flush.
-+ * Free the pages that were removed from the cache while they were locked.
-+ */
-+static void null_unlock_cache_pages(struct nullb_page **c_pages, int nr_pages)
-+{
-+	int i;
-+
-+	for (i = 0; i < nr_pages; i++) {
-+		if (!c_pages[i])
-+			continue;
-+		__clear_bit(NULLB_PAGE_LOCK, c_pages[i]->bitmap);
-+		if (test_bit(NULLB_PAGE_FREE, c_pages[i]->bitmap))
-+			null_free_page(c_pages[i]);
+-	err = devm_request_irq(&pci->dev, pci->irq, snd_korg1212_interrupt,
+-                          IRQF_SHARED,
+-                          KBUILD_MODNAME, korg1212);
+-
+-        if (err) {
+-		dev_err(&pci->dev, "korg1212: unable to grab IRQ %d\n", pci->irq);
+-                return -EBUSY;
+-        }
+-
+-        korg1212->irq = pci->irq;
+-	card->sync_irq = korg1212->irq;
+-	card->private_free = snd_korg1212_free;
+-
+ 	pci_set_master(korg1212->pci);
+@@ -2098,2 +2085,12 @@ static int snd_korg1212_create(struct snd_card *card, struct pci_dev *pci)
+ 	korg1212->sharedBufferPhy = korg1212->dma_shared->addr;
++	err = devm_request_irq(&pci->dev, pci->irq, snd_korg1212_interrupt,
++			       IRQF_SHARED, KBUILD_MODNAME, korg1212);
++	if (err) {
++		dev_err(&pci->dev, "korg1212: unable to grab IRQ %d\n", pci->irq);
++		return -EBUSY;
 +	}
-+}
 +
- static int null_make_cache_space(struct nullb *nullb, unsigned long n)
- {
- 	XA_STATE(xas, &nullb->dev->cache, 0);
-@@ -1115,8 +1132,11 @@ static int null_make_cache_space(struct nullb *nullb, unsigned long n)
- 		if (c_pages[i] == NULL)
- 			continue;
- 		err = null_flush_cache_page(nullb, c_pages[i], c_idx[i]);
--		if (err)
-+		if (err) {
-+			null_unlock_cache_pages(&c_pages[i + 1],
-+						nr_pages - i - 1);
- 			return err;
-+		}
- 		one_round++;
- 	}
- 	flushed += one_round << PAGE_SHIFT;
++	korg1212->irq = pci->irq;
++	card->sync_irq = korg1212->irq;
++	card->private_free = snd_korg1212_free;
+ 
 
----
-base-commit: fe225321b902907bc112577b33b0defd255844f2
-change-id: 20261209-null_blk-cache-flush-unlock-d7e29237aa6b
-
-Best regards,
---  
-Andreas Hindborg <a.hindborg@kernel.org>
-
+-- 
+2.43.0
 
