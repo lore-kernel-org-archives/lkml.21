@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984214;
-	b=CkcJhEJkEXX6fc5zDEsLrTPqlKITRKSJwjEPUhqxjEdjQlCcqa/lhgXFCbtqJdDsSGi6
-	 mt+N0MBqPtvsmJ8dcT2v+WMuzseJ//sOEluFr59rf59PlO8rQ4PpwBgMxK4++oex/1J2P
-	 CfOyQhf88jIuwDsvrFyLRiw9qJuVUzKtUTmKBvSk5GBmkWx7pDxFVjNBL/qIHlg/SsWOf
-	 y5y81uTDEHzX6DhQCd3ituEDoqX6sVYdyqMtj7g4W9ZILVrqq+9q7VIyunhNG3dhfjEzo
-	 CYzqG/pCAJ8pzbdj8DvtS4Y0JnWMO+7HKABSFeRMY3npM9Ymyr1/WsnRpaRHNPwnE5Q==
+	t=1796984216;
+	b=k9O+vXWXe/8UjYHXyxpvIQLj2dsSwAh6vF5fE6WGgtFgm8OLwmrlT83Vq886M3oimq39
+	 KP6s5dwnytpYXjPEIMl0KuhXJGroXv2PgmfOwV1RwI8Ex6p3aMy+C1vJgcBW4fSEqgzT8
+	 OMDpKJDLPcf8R5AQZBKq8PXmEjsIhG3cp1jU121ws/vtrnywHS6Cr6HIui8lxB8p9JrFu
+	 PKre36EL7SvfNjeg+xnKheWpWcuf+5zfBL2akYJZ0a/eVEGKaNXpq5hUWaAHNZ9YikHWg
+	 H99tWqF1DjIkqEcbOK16tD/UD8pI9h5apzyNdFAdHlwzzhjmc0RBoewLu0Gg3I1wVBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984216;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=WgPUd8yeLnX0bhoAlzNyCsz4g/a2iz1Y2YLP7qNPEXw=;
-	b=jtMyhE/10lSQFXuxox1awiBwkkA/rbVsmeuCNJJp4lonOwam+WNxGAKVckX7qvtiEZ0K
-	 PDF4Wz5PENHUMq8+wIwCzGF/Oq3UR253qwSe8ph3k5HlWfXe+ZnhRhk89JBCymemqh9m0
-	 MLXSx40Szeqa5YlMhq8xxNW6A40YQFzFQDvcmrNS/G647OC+MkjU93YXRzj09VyielJhz
-	 ixkiM/XFUMM0+8/G6bJdjiwCQWnFxnmzs3f61GrJT7yVSN3CgOfciNuh2KU8lP7twKeXY
-	 nZIGMAK7UGS2WONTBGrRsbUeaBT6vxU3rkBSJgodTHuQml57AYiY6TSdmZcRH8QrkEw==
+	bh=YTni+U3JwOHvPqTaErd1+PKwSqnJxzhbzokRRpT4XyQ=;
+	b=D6y8s5cYiT17OS58RJG4mVMQNA36PZTcF+8k42R7ZkweKT9y1lnczcx5JSP1fQBKq3Va
+	 gmMG7HqyOQsbnRlY6OG9aZluMN4PbHjrHEH/p/RCI403n4dBbP7YBKNwsy3kxXHdJSxhf
+	 DxyK+HrD0JIZRsPb4Ia7yGzW48jR0mhtV14vFNm1PFVEknqJe9qCb6ZxhRXYCjxqn7eRA
+	 OmKhDlhxc32s19hTE2cN/Oil+pvKKyPFZwsGNaKKKrQoZs7NTgFcb87EKFqrmo0TjrsQh
+	 7eiFJxTs2wdtb6zzFklWgNn+9aiVr6WvMPVD2AlMlFzpFHlkIhzp0PAnddaG3wL1mzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=o3m0M2AV;
-	arc=none smtp.remote-ip=115.124.28.195
-Received: from out28-195.mail.aliyun.com (out28-195.mail.aliyun.com [115.124.28.195])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=tYEgIIGz;
+	arc=none smtp.remote-ip=115.124.28.218
+Received: from out28-218.mail.aliyun.com (out28-218.mail.aliyun.com [115.124.28.218])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E542606A338;
-	Fri, 11 Dec 2026 10:16:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E542606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87785606A334;
+	Fri, 11 Dec 2026 10:16:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87785606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=o3m0M2AV
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=tYEgIIGz
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1796984205; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=WgPUd8yeLnX0bhoAlzNyCsz4g/a2iz1Y2YLP7qNPEXw=;
-	b=o3m0M2AVyZ8VSmMJH2nwHGi052f5jNBZ7KxnV+G182w7MrqiwvXmr9W+ayzXWIQDelv27Do661GZ6HnzeoH9RDknQS6d2mYemd+1G8uMUoGPHtCeWiVTgdj2faoM8AhrEF4Q1MNPlmsRqH8EJajxLuEw5/zofFIpWcuMKCPXXpk=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_enroll_verification|0.00723854-0.000738199-0.992023;FP=9181831047864194163|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024159255;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kLVQunz_1796984204;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLVQunz_1796984204 cluster:ay29)
+	t=1796984212; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=YTni+U3JwOHvPqTaErd1+PKwSqnJxzhbzokRRpT4XyQ=;
+	b=tYEgIIGzUBtC1mb3ALbCvfr2vheTKBrbREXN8yPtzyOiy2XMwPp96eNHo5GxRODNrzrSXlza5NntF+Tg3Z1ZLONm5W1OnuP7z5vIM9SRLQppt9VsFldGdkfqmd6/2U974vZHiGNnO5cMBiZ8c9GVd9GZbKCGs8HumTb34+0cyTc=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07652946|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00174985-0.000186077-0.998064;FP=18282894785168360154|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032106048;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kLYi.fC_1796984210;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLYi.fC_1796984210 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Fri, 11 Dec 2026 18:16:44 +0800
+          Fri, 11 Dec 2026 18:16:51 +0800
 From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: ardb@kernel.org
+To: syniurge@gmail.com,
+	shyam-sundar.s-k@amd.com,
+	andi.shyti@kernel.org
 Cc: guozh23@xiaopeng.com,
-	linux-efi@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Liu Chao <liuc63@xiaopeng.com>,
+	stable@vger.kernel.org,
 	Guanglei Zhu <zhugl3@xiaopeng.com>
-Subject: [PATCH] efi/cper: bound the CXL protocol error dump by the section length
-Date: Fri, 11 Dec 2026 18:16:44 +0800
-Message-ID: <20261211101644.1859654-1-zhugl3@xiaopeng.com>
+Subject: [PATCH] i2c: amd-mp2: verify the read length reported by the firmware
+Date: Fri, 11 Dec 2026 18:16:50 +0800
+Message-ID: <20261211101650.1859783-1-zhugl3@xiaopeng.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -66,100 +69,48 @@ Content-Transfer-Encoding: 8bit
 
 From: Liu Chao <liuc63@xiaopeng.com>
 
-cxl_cper_print_prot_err() dumps the DVSEC and the error log of a CXL
-protocol error section, taking both sizes from the section itself:
+amd_mp2_process_event() copies the received payload out of the C2P message
+window when the firmware reports a successful read:
 
-    print_hex_dump(pfx, "", DUMP_PREFIX_OFFSET, 16, 4, (prot_err + 1),
-                   prot_err->dvsec_len, 0);
+    int len = i2c_common->eventval.r.length;
     ...
-    size_t size = sizeof(*prot_err) + prot_err->dvsec_len;
-    cxl_ras = (struct cxl_ras_capability_regs *)((long)prot_err + size);
+    if (len <= 32)
+            memcpy_fromio(i2c_common->msg->buf,
+                          privdata->mmio + AMD_C2P_MSG2,
+                          len);
 
-The caller only checks that the section holds the fixed part of the
-record, and the function is not told how long the section is, so a record
-that declares a DVSEC longer than the section makes the log dump read past
-the end of the section, and the error log is then read through a pointer
-that is outside of it as well.
+len comes from the firmware response and is only checked against the size
+of the message window. The destination is the buffer of the message being
+processed, which has msg->len bytes, and a short read is legal, so a
+firmware response with len larger than msg->len writes past the end of the
+buffer.
 
-Pass the length of the section to the printer, as the ARM printer already
-gets, and refuse to dump either part when it does not fit.
+Only copy when the reported length fits both the window and the buffer.
 
+Fixes: 529766e0a0114438887382a68d97341fbf8349fb ("i2c: Add drivers for the AMD PCIe MP2 I2C controller")
+Cc: stable@vger.kernel.org
 Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
 Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
 ---
- drivers/firmware/efi/cper.c     |  3 ++-
- drivers/firmware/efi/cper_cxl.c | 13 ++++++++++++-
- include/linux/cper.h            |  3 ++-
- 3 files changed, 16 insertions(+), 3 deletions(-)
+ drivers/i2c/busses/i2c-amd-mp2-pci.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 Verified by compiling an x86-64 allmodconfig kernel with this
 change applied (zero warnings).
-Requires a firmware-generated CPER record with a CXL protocol error section; not exercised at runtime.
-diff --git a/drivers/firmware/efi/cper.c b/drivers/firmware/efi/cper.c
-index 13b3e72c3b62..b303afa37abc 100644
---- a/drivers/firmware/efi/cper.c
-+++ b/drivers/firmware/efi/cper.c
-@@ -712,7 +712,8 @@ cper_estatus_print_section(const char *pfx, struct acpi_hest_generic_data *gdata
- 
- 		printk("%ssection_type: CXL Protocol Error\n", newpfx);
- 		if (gdata->error_data_length >= sizeof(*prot_err))
--			cxl_cper_print_prot_err(newpfx, prot_err);
-+			cxl_cper_print_prot_err(newpfx, prot_err,
-+						gdata->error_data_length);
- 		else
- 			goto err_section_too_small;
- 	} else {
-diff --git a/drivers/firmware/efi/cper_cxl.c b/drivers/firmware/efi/cper_cxl.c
-index 8a7667faf953..1b2ca7417df6 100644
---- a/drivers/firmware/efi/cper_cxl.c
-+++ b/drivers/firmware/efi/cper_cxl.c
-@@ -22,7 +22,8 @@ static const char * const prot_err_agent_type_strs[] = {
- };
- 
- void cxl_cper_print_prot_err(const char *pfx,
--			     const struct cxl_cper_sec_prot_err *prot_err)
-+			     const struct cxl_cper_sec_prot_err *prot_err,
-+			     u32 length)
- {
- 	if (prot_err->valid_bits & PROT_ERR_VALID_AGENT_TYPE)
- 		pr_info("%s agent_type: %d, %s\n", pfx, prot_err->agent_type,
-@@ -124,6 +125,11 @@ void cxl_cper_print_prot_err(const char *pfx,
- 	if (prot_err->valid_bits & PROT_ERR_VALID_DVSEC) {
- 		pr_info("%s DVSEC length: 0x%04x\n", pfx, prot_err->dvsec_len);
- 
-+		if (prot_err->dvsec_len > length - sizeof(*prot_err)) {
-+			pr_info("%ssection length is too small\n", pfx);
-+			return;
-+		}
-+
- 		pr_info("%s CXL DVSEC:\n", pfx);
- 		print_hex_dump(pfx, "", DUMP_PREFIX_OFFSET, 16, 4, (prot_err + 1),
- 			       prot_err->dvsec_len, 0);
-@@ -133,6 +139,11 @@ void cxl_cper_print_prot_err(const char *pfx,
- 		size_t size = sizeof(*prot_err) + prot_err->dvsec_len;
- 		struct cxl_ras_capability_regs *cxl_ras;
- 
-+		if (size > length || length - size < sizeof(*cxl_ras)) {
-+			pr_info("%ssection length is too small\n", pfx);
-+			return;
-+		}
-+
- 		pr_info("%s Error log length: 0x%04x\n", pfx, prot_err->err_len);
- 
- 		pr_info("%s CXL Error Log:\n", pfx);
-diff --git a/include/linux/cper.h b/include/linux/cper.h
-index 440b35e459e5..8665620f0b6a 100644
---- a/include/linux/cper.h
-+++ b/include/linux/cper.h
-@@ -610,6 +610,7 @@ int cper_estatus_check(const struct acpi_hest_generic_status *estatus);
- 
- struct cxl_cper_sec_prot_err;
- void cxl_cper_print_prot_err(const char *pfx,
--			     const struct cxl_cper_sec_prot_err *prot_err);
-+			     const struct cxl_cper_sec_prot_err *prot_err,
-+			     u32 length);
- 
- #endif
+Requires the AMD PCIe MP2 I2C controller; not exercised at runtime.
+diff --git a/drivers/i2c/busses/i2c-amd-mp2-pci.c b/drivers/i2c/busses/i2c-amd-mp2-pci.c
+index 5b41d18b62d3..364dcb5425dc 100644
+--- a/drivers/i2c/busses/i2c-amd-mp2-pci.c
++++ b/drivers/i2c/busses/i2c-amd-mp2-pci.c
+@@ -149,7 +149,7 @@ static void __amd_mp2_process_event(struct amd_i2c_common *i2c_common)
+ 	case i2c_read:
+ 		if (sts == i2c_readcomplete_event) {
+ 			amd_mp2_pci_check_rw_event(i2c_common);
+-			if (len <= 32)
++			if (len <= 32 && len <= i2c_common->msg->len)
+ 				memcpy_fromio(i2c_common->msg->buf,
+ 					      privdata->mmio + AMD_C2P_MSG2,
+ 					      len);
 -- 
 2.50.1
 
