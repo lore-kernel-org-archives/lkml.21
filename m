@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009562;
-	b=Jk9Mg/eis85OSL9qMQA/4O9AqHaa+VJUCh/QVYF1/+Y4CqzvwOrifZkAy7xLTDC7j6n2
-	 GrUfl4LKLh7fOdP2yBpsxHvrpLGYDmrM7WZC0G45t/v6hCE+N+Eg+jCGnoVojrUrUuyr7
-	 myYlHgcy6AiBEqz/qDuyBVxrPITVE2j6KcwkP+iyrtziu9WwhMit/QfoygdbG7+0AJ+Bc
-	 DtjtrMbHeKNdyok0I02z9rN7rfpj7mpNdQvN4JHnuEOGuknTKs7QUWDJEIezL7I6W5s70
-	 0z7vYVNQ0SJmZ+KlKYUmMlLIsMmXo5O1CiKI94j2Bi10Lidpyn0STK9POAnTs5u1kBQ==
+	t=1797009563;
+	b=CWC0Ck/WXRK3d5LFD3951pBer0rCkLYTe2sfwOiYdweWi7kLprir60vcTRq36xZcplg+
+	 JXSUcaVOhl31rZ/T4PyQnap0uCPnJ7GREucflXROb8YKAOinroVKC6AyvG0TcM3aClBgk
+	 NHYhWX/qgO1lAvGaAwxDSgiTAEdAtfzbFvs8udR0N/TkK/gAiifl+opy8qClWyWweQT4X
+	 3EL+Ofe5EGtZ/p0V1K/IQqG8iGoSX6nNdcyuToKs7YL/DIPZVNC1sLm6LM06fhPs3eBjK
+	 qZVDgKayR28evcrbRPy6Y4MOPC/Id2CehHbja5iFdi9mdp/pBdJ8qUAUe+p8WXIR6eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009562;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009563;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=SLwnqo6i6ektxaUE+fVINP17Km4A+T2a9FW3d6hAoBE=;
-	b=n/akEaJf0ZlhRs3+9gkUIfoyQGdFJPkc4hn1bHD1aWshnxJtnsMA63Qrh67FcsR28d/T
-	 71xEZWXPjyrNgK+uiLWyMjSzsyd7fo2fsbX/d3tvmag+fDVAlwiK9Tl9egt4EHE6a2yHr
-	 XRDj9UlrIxMrPuXTKPleaFro+TTIDDB79L92UXCditCyg6NujUqA8WTV47owO8qzXVKmM
-	 koNLBHrfHPR6mv3Gq/ArhpLnvFUZeuYG1WYPjdGOw7PCYf6UUNFa/X/5bDVMV2ube8LkA
-	 Bo2w79k/9B+xrESKo0gdt3wSJmtWyLroemiPIE5gsDAkds6VHmQqat909mgxsZn2g8g==
+	bh=T1tkAgDKGg84kPskfHPt8XkACt8zIoc6LaNGVmC7xqA=;
+	b=a/nsVBXjYoMIBPb3uHLs+Pgyt1ZfF/dxR9+DVyKVK/Sb4z6NB/NmmDtmRRB/FfOiezSK
+	 uhrIE/l6WeXuX3n/siWIWzFtDUcip1xokiyFZvITRmh6vTIPPXQWQ695JJWA4PeS4rW4m
+	 Q+GwH6NbDy1OHv7xfGby7jxGAHxV+6YqZnxA0zhtw2XlbokNuOuW6rcHKUUhd7253xE6S
+	 9Qlv/rrwToweoMVA/72WfdHuGBQy6nHEYTuHIZw/b1L0FDqjjNSxgxni3h1JKaIv4BBOf
+	 3ysCKjx5WW5V1oDTzYL+mJCmlBE66+CaF0CWKEQ4n3APNMLai+BPcFVgcMBIgUYG19Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=dolcini.it;
 	spf=pass smtp.mailfrom=dolcini.it;
-	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=Sad3dosL;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=UqLiA8qd;
 	arc=none smtp.remote-ip=217.194.8.81
 Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52178606A686;
-	Fri, 11 Dec 2026 17:19:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52178606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 841A7606A697;
+	Fri, 11 Dec 2026 17:19:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 841A7606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=Sad3dosL
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=UqLiA8qd
 Received: from francesco-nb.. (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
-	by mail11.truemail.it (Postfix) with ESMTPA id 11487234CD;
-	Fri, 11 Dec 2026 18:19:19 +0100 (CET)
+	by mail11.truemail.it (Postfix) with ESMTPA id 6D7FD234CF;
+	Fri, 11 Dec 2026 18:19:20 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1797009559;
-	bh=SLwnqo6i6ektxaUE+fVINP17Km4A+T2a9FW3d6hAoBE=; h=From:To:Subject;
-	b=Sad3dosLmUxryItE0rSm3Zn4Nj7P1KiXHfcVAD/xGVxY3bs1uQ3YDsNrYCtDbUOzM
-	 PPmAdOEL+PzLSrBIke1xQVOZFjkaCZVdkQb6fhi6BcUDxUQtlgdc9Siq4rWikwBVRn
-	 HIxPS9VU8rujfLGpGnIsOT3dgd/eBmF6ziXSLJPwREzYXYjsVTZC9vyEqJ6aa1uFiW
-	 lgarudWQXs+mWmQRGqYbqc/0/kyeY1rnZs7x4y8yVRgZyuENoVVtzTWU8alzCfMstJ
-	 1fkt65EU2TUc4Bs5d7xugvSj4Ip6b3fbgYyFpLv+TEmShafgBUiDZPChnQYijkEAtf
-	 b4yhPC51PL5uQ==
+	s=default; t=1797009560;
+	bh=T1tkAgDKGg84kPskfHPt8XkACt8zIoc6LaNGVmC7xqA=; h=From:To:Subject;
+	b=UqLiA8qdjBRpXSChDm1yVfI+/qV+lQ4PL+xtCUUdoVx+K9VTCIHVxRvihHeAcY5XD
+	 5Ynfe9OR92B/MU3wDQJ6TNKj3rhkWcTu8E91YsH4FmIrHz32wSOpxpaEtCDF9q+yoD
+	 k+A7plIdjp8iBtIcr2BXctfRaDnoXXokOI3JPhuXjTKWFCUoGr/YHqhWY9hPurAueM
+	 l29slMI87k2GPLCq1Gx4ogiB2pLKrJNjp0NhDt3e2PdLqrkuC1hYVxlcxwvkbjAv2r
+	 CfWkmrMWlUSxbjTG+4ffWrX6Abxs3AgRhOyJrBjh2ggK4htv1x0Ft7CWbN2QEgFmDG
+	 dxFCRmHyGA22g==
 From: Francesco Dolcini <francesco@dolcini.it>
 To: Nishanth Menon <nm@ti.com>,
 	Vignesh Raghavendra <vigneshr@ti.com>,
@@ -56,9 +56,9 @@ Cc: Francesco Dolcini <francesco.dolcini@toradex.com>,
 	linux-arm-kernel@lists.infradead.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v1 4/8] arm64: dts: ti: k3-am62p-verdin: Fix pin group name typos
-Date: Fri, 11 Dec 2026 18:17:39 +0100
-Message-ID: <20261211171745.213077-5-francesco@dolcini.it>
+Subject: [PATCH v1 6/8] arm64: dts: ti: k3-am62-verdin: Fix pin group node names
+Date: Fri, 11 Dec 2026 18:17:41 +0100
+Message-ID: <20261211171745.213077-7-francesco@dolcini.it>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261211171745.213077-1-francesco@dolcini.it>
 References: <20261211171745.213077-1-francesco@dolcini.it>
@@ -75,38 +75,37 @@ Content-Transfer-Encoding: 8bit
 
 From: Francesco Dolcini <francesco.dolcini@toradex.com>
 
-The label pinctl_msp29_gpio is misspelled, every other pin group label
-uses the pinctrl_ prefix. The label has no user, so renaming it is
-safe. The AUDIO_EXT_REFCLK0 pin group node name is misspelled as
-reflock0.
+The AUDIO_EXT_REFCLK1 pin group node name is misspelled as reflock1,
+and the MDIO pin group is named after MDIO1 while it muxes the MDIO0
+pads.
 
 Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
 ---
- arch/arm64/boot/dts/ti/k3-am62p-verdin.dtsi | 4 ++--
+ arch/arm64/boot/dts/ti/k3-am62-verdin.dtsi | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/ti/k3-am62p-verdin.dtsi b/arch/arm64/boot/dts/ti/k3-am62p-verdin.dtsi
-index e125e1ac0724..10e1227ff873 100644
---- a/arch/arm64/boot/dts/ti/k3-am62p-verdin.dtsi
-+++ b/arch/arm64/boot/dts/ti/k3-am62p-verdin.dtsi
-@@ -477,7 +477,7 @@ AM62PX_IOPAD(0x0240, PIN_INPUT_PULLUP, 7) /* (D23) MMC1_SDCD.GPIO1_48 */ /* SODI
+diff --git a/arch/arm64/boot/dts/ti/k3-am62-verdin.dtsi b/arch/arm64/boot/dts/ti/k3-am62-verdin.dtsi
+index 3317da6c8457..8388a4d1c54e 100644
+--- a/arch/arm64/boot/dts/ti/k3-am62-verdin.dtsi
++++ b/arch/arm64/boot/dts/ti/k3-am62-verdin.dtsi
+@@ -528,7 +528,7 @@ AM62X_IOPAD(0x01d4, PIN_INPUT_PULLUP, 2) /* (B15) UART0_RTSn.I2C3_SDA */ /* SODI
  	};
  
- 	/* Verdin MSP_29 as GPIO */
--	pinctl_msp29_gpio: main-gpio1-49-default-pins {
-+	pinctrl_msp29_gpio: main-gpio1-49-default-pins {
+ 	/* I2S_1_MCLK */
+-	pinctrl_i2s1_mclk: main-system-audio-ext-reflock1-default-pins {
++	pinctrl_i2s1_mclk: main-system-audio-ext-refclk1-default-pins {
  		pinctrl-single,pins = <
- 			AM62PX_IOPAD(0x0244, PIN_INPUT, 7) /* (D24) MMC1_SDWP.GPIO1_49 */ /* SODIMM 154 */
+ 			AM62X_IOPAD(0x00a0, PIN_OUTPUT, 1) /* (K25) GPMC0_WPn.AUDIO_EXT_REFCLK1 */ /* SODIMM 38 */
  		>;
-@@ -632,7 +632,7 @@ AM62PX_IOPAD(0x001c, PIN_OUTPUT, 1) /* (N21) OSPI0_D4.SPI1_CS0 */ /* SODIMM 202
+@@ -563,7 +563,7 @@ AM62X_IOPAD(0x01d8, PIN_OUTPUT, 0) /* (C15) MCAN0_TX */ /* SODIMM 20 */
  	};
  
- 	/* Verdin I2S_1 MCLK */
--	pinctrl_i2s1_mclk: main-system-audio-ext-reflock0-default-pins {
-+	pinctrl_i2s1_mclk: main-system-audio-ext-refclk0-default-pins {
+ 	/* MDIO, shared by Verdin ETH_1 (On-module PHY) and Verdin ETH_2_RGMII */
+-	pinctrl_mdio: main-mdio1-default-pins {
++	pinctrl_mdio: main-mdio0-default-pins {
  		pinctrl-single,pins = <
- 			AM62PX_IOPAD(0x00c4, PIN_OUTPUT, 5) /* (Y23) VOUT0_DATA3.AUDIO_EXT_REFCLK0 */ /* SODIMM 38 */
- 		>;
+ 			AM62X_IOPAD(0x160, PIN_OUTPUT, 0) /* (AD24) MDIO0_MDC  */ /* ETH_1_MDC,  SODIMM 193 */
+ 			AM62X_IOPAD(0x15c, PIN_INPUT, 0)  /* (AB22) MDIO0_MDIO */ /* ETH_1_MDIO, SODIMM 191 */
 -- 
 2.47.3
 
