@@ -1,83 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003979;
-	b=SmWIBEaDf8kgHHJsdkJpgi5iacuG0XgCtsmjWFOEJlfIiCW/B1h8+O+J4RnBi5U+Ze20
-	 d7PlKohSwMc719AgyedBjBKamG+/VDvmzaddJUK3aTh/N+2KnsZb7qqKwL1UlIa+P5Qk4
-	 jxLvyM8yWU1A7Vd5Br4VugeKRtrCP2id96GQJmWacPH+k2NXxzB5ObaenVyBRwjV8NxGj
-	 WC6K4iJh1ZI/a3oYkfGPSfTUOixOkRyY6omUYN9T3oDfOZjALbX80XRgSCvFzL6ZzTIik
-	 t7vAcIhmo6AlWTZKkJWwuJm6ROtwS4zNFtGjKY2c9zt9WTxQ4LRhZYyLRuU6vbGNfHg==
+	t=1797003993;
+	b=QYLpDQ1af0bgEgpamk4nX9ivWVP+EH5znCK652lCp4Fzh17DLNHCnhSsm8j/lY9varZg
+	 EWR7u8OQ16wnHRZwL9dSyjZDo+ZAaWouH6CyWQIOHcjCuvt5l24FEYp6mz0cOUKT44yh6
+	 hY20tvFDEzdmzS2pldOQzkw+uFZV2VNK0gjX6oVuoed+FXLT8ARpAM5BCVCvBAFI0qznL
+	 /SeEQx3g8iY5Cb+oRxK02J9+bqKn5QnE4JwzSn6UANfpWbA6KpuEHfMOOi9Cnv4gsc1bA
+	 lieJX7ehiYZH16MksBexXnIrzv9B7UNISqnGnrREt9T0N3XhmARlJCpEkpEMF3Ghoaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003979;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003993;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=9Pu2oainG9xGbh3a7zmz3GmhsPrGnfpj4nByzXcrAFA=;
-	b=YC4Ux19dIwoAkfi9wimdbA7WhzXtgGJfGLzg1BO027h0GG9eYCSQEPjbCA+f8XHpTHsQ
-	 YCRBrJQ2Qv/mZ6jcoOrFVKYPPt4NJYASf7wEusKBGRjmy0KGdVqap+64smXyWRKky6yOM
-	 TTNnFPbD810AZQL7MK2CfpKQBOyW5UYfoR1fHthgfewwLIDG1hLcY9utkgSbgwGLrkpzp
-	 7eL/kdTvhNxeLHewMXN731Fk/R3pImvm4aONkq1ju/7pu1hxtmww3nN4SETxrIw3Tgbbu
-	 WIiAO5XcIrgvdNbdgunBrzlEDNx9qpWTyTullbMVLWLQfMF1FzPf/CUI/6Fv1r4u/uQ==
+	bh=Un62WIy1VUQPoXJr9nF27Af5BRKoyr0ELH4ghStfbVo=;
+	b=trWTBlH5XZrHk0qTFjel4Z8O/0T79qCfHnC52xYTYzkFSZoCe2v2gRSB60FW9NfhOOS3
+	 aoCk2lvIqqMy6rsRq1p4LiLDWpQ015n7nsyZP2UBaUBgEYu+UHn3Da0248Y9P8cOuFzrj
+	 EzH4mcDj9bro+wQPtt4cCDKJZF7YuS5AvEZaMP5mgTpvkeNzxdxBSQVPl5qxuutUwFtoE
+	 x0Rx1hpVKlrOylg5f0yJkGSmYvP7C7lAX5CrL1BVCTwXwx2OjMvSwxIzxeLuxlo786Rsq
+	 BOi48HHIyr02QqfH29Pm0k/qu6HCdcJTjZCI/aj4V+Qnq1uGwQE0dWRKHgg7Md9W6SA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FeOUbwIa;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Jj/TpNB4";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E72D5606A687;
-	Fri, 11 Dec 2026 15:46:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E72D5606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F66F606A339;
+	Fri, 11 Dec 2026 15:46:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FeOUbwIa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797003979; x=1828539979;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=9Pu2oainG9xGbh3a7zmz3GmhsPrGnfpj4nByzXcrAFA=;
-  b=FeOUbwIapQCO9x2FZPe3zjeYVXyohTD8J0sCstHePuhAHvHBrF+1AOV6
-   J1gp/38CfAGiXh3JZAhxawPZK2quLYL0/zZ2vN8OjOMo419UYHdIcH7YB
-   H5Mu832gzlXukl/A+rcYxyoOswdIlu1P3tSgmqkPZoq0zOaG2cEVXGVH2
-   PcqKXPyHJy+bLvad1Cm3vIk9+VCd2P+zYslgZ0/R3paBy9394XPOWPsd8
-   5Ssc3nIDfEiBuX1OLLCycxEGnLsq0yxru4ivU9JcHj+1tjvFghPBtNgyv
-   5/wsOaeOBd1kPhoYCR0X7zWtlQ11mdR/FyzaSC2em6rN+RP50qjizKhMf
-   w==;
-X-CSE-ConnectionGUID: Of+zVfq6TbC7iBwVWQ3rcg==
-X-CSE-MsgGUID: kZfon/86T0e522RT0O327Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6005766"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="6005766"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:46:17 -0800
-X-CSE-ConnectionGUID: 1ZtigKqZSaiFajT/gxtO3Q==
-X-CSE-MsgGUID: WH0N3gOHTvi5UcksSAtWcg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="16009954"
-Received: from jf5300-15a101203tc.jf.intel.com (HELO meta-crater2c.jf.intel.com) ([10.54.113.49])
-  by fmviesa008.fm.intel.com with ESMTP; 11 Dec 2026 07:27:02 -0800
-From: Daniel Byrne <daniel1.byrne@intel.com>
-To: Vinod Koul <vkoul@kernel.org>,
-	dmaengine@vger.kernel.org
-Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Frank Li <Frank.Li@kernel.org>,
-	Fenghua Yu <fenghuay@nvidia.com>,
-	linux-kernel@vger.kernel.org,
-	Daniel Byrne <daniel1.byrne@intel.com>,
-	stable@vger.kernel.org,
-	Frank Li <Frank.Li@nxp.com>
-Subject: [PATCH v3 04/10] dmaengine: idxd: refuse a memcpy longer than the WQ max transfer size
-Date: Fri, 11 Dec 2026 07:21:07 -0800
-Message-ID: <20261211152113.597556-5-daniel1.byrne@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211152113.597556-1-daniel1.byrne@intel.com>
-References: <20261211152113.597556-1-daniel1.byrne@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jj/TpNB4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 882831F01564;
+	Fri, 11 Dec 2026 15:46:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797003992;
+	bh=Un62WIy1VUQPoXJr9nF27Af5BRKoyr0ELH4ghStfbVo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Jj/TpNB4JDDPgkft9DzKvmDupC1K7sCCT8IhLZKHAZULJ8Pk7z6llthEJtnTJoMtZ
+	 A9pwPjVcc0xsi8d+FMXm6Ulf1TZ5YbGt0R7hZqrToVGEJjXcvoQFsL3ob5CFZA4xqb
+	 a6YBjJ3uDK78yw2n5vPjWBpduCZMkZWGNdgD6oGbXUKaR882nVwPlVV3KLImAivnGq
+	 03Avkx6fepvyZjazp4QhtBZdHrC7T60Qvn4c4D3ZDb+acGwluSdrM84HiVdzF2ajIA
+	 U37urOjPl0URGcDiqS8IW6WFhXAsedePJzrbFIXiyth/etIIw/qAOYNK57PhcyFnIl
+	 1R7YhleKWGHhA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Naveen N Rao <naveen@kernel.org>, "David S. Miller" <davem@davemloft.net>, linux-trace-kernel@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, x86@kernel.org, "Steven Rostedt" <rostedt@goodmis.org>
+Subject: [PATCH v5 1/5] kprobes: Cool optprobe when dequeuing from optimizing_list
+Date: Sat, 12 Dec 2026 00:46:29 +0900
+Message-ID: <20261211154039.55657-2-mhiramat@kernel.org>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261211154039.55657-1-mhiramat@kernel.org>
+References: <20261211154039.55657-1-mhiramat@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,54 +58,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-idxd_dma_submit_memcpy() checks the length only against the device limit
-from GENCAP. Since commit d7aad5550eca ("dmaengine: idxd: add support
-for configurable max wq xfer size"), WQCFG is programmed with the work
-queue's own max_transfer_size instead, and that is the limit the
-hardware enforces. Since commit 92452a72ebdf ("dmaengine: idxd: set
-defaults for wq configs"), that limit defaults to 2 MiB.
+On x86, setup_detour_execution() redirects INT3 hits to op->optinsn.insn
+as soon as KPROBE_FLAG_OPTIMIZED is set in optimize_kprobe(), before
+arch_optimize_kprobes() patches the jump. A task can therefore be
+preempted inside op->optinsn.insn while the probe is still on
+optimizing_list.
 
-A copy longer than the work queue's limit is therefore accepted at prep
-time and then fails in hardware with DSA_COMP_XFER_ERANGE. A client that
-sets only tx->callback cannot see that error, so the copy looks
-complete. Also check the work queue's limit, so that prep returns NULL
-and the caller can fall back.
+However, unoptimize_kprobe() dequeues an optprobe from optimizing_list
+directly with list_del_init(&op->list). If the last child kprobe is then
+unregistered, kprobe_disarmed() becomes true and
+__unregister_kprobe_bottom() can free op->optinsn.insn after only
+synchronize_rcu(), causing a use-after-free when the preempted task
+resumes.
 
-On Granite Rapids DSA 2.0 with the default 2 MiB work queue limit and a
-device limit of 2 GiB, dmatest with norandom=1 and test_buf_size=4194304
-reports a data error for every copy on v7.2. The destination is never
-written, yet each copy completes. With this change the same test fails
-at prep, and copies of 1 MiB and 2 MiB pass as before.
+Move the probe to cur->cooling_list instead so it waits for a Tasks RCU
+grace period, and promote already-unused cooling_list entries to
+freeing_list in optprobe_dispatch_generation() to reclaim them in a
+single grace period.
 
-Fixes: d7aad5550eca ("dmaengine: idxd: add support for configurable max wq xfer size")
-Cc: stable@vger.kernel.org # 5.10+
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
+Fixes: 6274de4984a6 ("kprobes: Support delayed unoptimizing")
+Cc: stable@vger.kernel.org
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 ---
-v3: my Signed-off-by is the last tag (Frank Li). No other change.
+Changes in v5:
+ - Tighten the commit description.
 
-v2: code unchanged; Reviewed-by from Frank Li added; the message names
-the test device as Granite Rapids DSA 2.0.
+Changes in v2:
+ - Promote already-unused gen->cooling_list entries to gen->freeing_list
+   in optprobe_dispatch_generation() for single-GP reclamation.
 
- drivers/dma/idxd/dma.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ kernel/kprobes.c | 28 +++++++++++++++++++++++++---
+ 1 file changed, 25 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/dma/idxd/dma.c b/drivers/dma/idxd/dma.c
-index 9937b671f637..c116416e10e5 100644
---- a/drivers/dma/idxd/dma.c
-+++ b/drivers/dma/idxd/dma.c
-@@ -115,7 +115,8 @@ idxd_dma_submit_memcpy(struct dma_chan *c, dma_addr_t dma_dest,
- 	if (wq->state != IDXD_WQ_ENABLED)
- 		return NULL;
+diff --git a/kernel/kprobes.c b/kernel/kprobes.c
+index f14f7ff45961..722ea604165c 100644
+--- a/kernel/kprobes.c
++++ b/kernel/kprobes.c
+@@ -750,6 +750,7 @@ static void optprobe_finalize_generation(struct optprobe_generation *gen)
+ static bool optprobe_dispatch_generation(void)
+ {
+ 	struct optprobe_generation *gen;
++	struct optimized_kprobe *op, *tmp;
  
--	if (len > idxd->max_xfer_bytes)
-+	/* The work queue's configured limit is what the hardware enforces. */
-+	if (len > idxd->max_xfer_bytes || len > wq->max_xfer_bytes)
- 		return NULL;
+ 	lockdep_assert_held(&kprobe_mutex);
  
- 	op_flag_setup(flags, &desc_flags);
+@@ -769,6 +770,19 @@ static bool optprobe_dispatch_generation(void)
+ 				      &gen->cooling_list);
+ 	}
+ 
++	/*
++	 * Any probe on cooling_list that is already unused (e.g. unregistered
++	 * right after moving off optimizing_list) is already disarmed. Unhash
++	 * and move it to freeing_list now so it is reclaimed in one Tasks RCU
++	 * grace period instead of two.
++	 */
++	list_for_each_entry_safe(op, tmp, &gen->cooling_list, list) {
++		if (kprobe_unused(&op->kp)) {
++			hlist_del_init_rcu(&op->kp.hlist);
++			list_move(&op->list, &gen->freeing_list);
++		}
++	}
++
+ 	/* Advance cur_gen to the next generation slot */
+ 	optprobe_cur_gen = (optprobe_cur_gen + 1) % OPTPROBE_GEN_MAX;
+ 
+@@ -1036,10 +1050,18 @@ static void unoptimize_kprobe(struct kprobe *p, bool force)
+ 				list_move(&op->list, &cur->freeing_list);
+ 				kick_kprobe_optimizer();
+ 			}
+-		} else {
+-			/* Dequeue from the optimizing queue */
+-			list_del_init(&op->list);
++		} else if (!optprobe_queued_freeing(op)) {
++			/*
++			 * Dequeue from the optimizing queue. Because
++			 * KPROBE_FLAG_OPTIMIZED was already set, tasks may
++			 * have been redirected to the detour buffer via
++			 * setup_detour_execution(). Move to cooling_list so
++			 * the detour buffer is not freed before a Tasks RCU
++			 * grace period completes.
++			 */
+ 			op->kp.flags &= ~KPROBE_FLAG_OPTIMIZED;
++			list_move(&op->list, &cur->cooling_list);
++			kick_kprobe_optimizer();
+ 		}
+ 		return;
+ 	}
 -- 
 2.43.0
 
