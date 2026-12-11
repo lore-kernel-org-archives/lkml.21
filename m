@@ -1,103 +1,108 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796954098;
-	b=o3/Vjb+DkA2nrTPA1h6LAmR1Sl9U65oFJtt8Wv1MU8ensUof6I5YLRy1YSKVWrhJXopT
-	 R7GHeKQm002AgI8egDpRlzbk3GArwsvV6cuGXhY3KFlafLFlBDrj6FSJqix1Aw9Gw1rwO
-	 nNkoPYO3cIlL0KpGljwn9ssPVUx/HGD7+KiM3XESMTHHjN9oBMA/InaFzYWD1DkpOVwyL
-	 ASrvvB31h2rYZPnF1slkNReRTs+B+DbjhDPTsu0d5niwDga+sjnqy9ZZ52QdCuP+RAYhN
-	 grS9852ksVH9vCn02CP5i0+ytd/TWz/hzg6i0Ndd6Dfa51/7qGPQOpSYH6Q0IqV4pIA==
+	t=1796954111;
+	b=CXn30TYYcm7lxCVVWMiPyz58nMOImJErwFZYg28OQdimUPlg1UexVoclFfb2lFiKA7PQ
+	 JaoHz97qzPoqIvWU4Izb/T8FCPAn8zTVGY5me5PXGdEaCgJn9sNhOIWgY293d9gCLunu0
+	 2gvhnL8JvDSGsycAET73fquNKDRXl0c8Zi+oojjbds77U5Bqywx2OAmc6a//8F5YfnSgu
+	 mhOu0vrREj3d8ywMdnr2GzWIl4+W4FSXtePbSPMkcvFpc6R33RSUF9YlTxLnlKUn2mBU2
+	 qMNYTVV5IVUAD9353bSdG7JGeXXvvofLIvuM/sxFr09gzVcWvQJNJ3eFURvRvGX+Yzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796954098;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796954111;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0HaLbpyP8jFYsvd6zFYygKEeUdA8iH1yHx4wNszXxn0=;
-	b=r2C56nn/cGwGTKa1XNBYl1No8NB3FJXLAznVlQVb3NqwuHUKdG7YQYjAuoIBFrOklZnM
-	 695tDp1m+PmX3TxgcIsh+gefLpwdVo3SIfaFE01Y6OS7DX1b+iNV6bf0kfKQXRIbXLo4e
-	 nu/0nSRhRp+kc8XITWZpFlEXd6cbomcnI+nJxd8fXLga6rMJbsUvv9pRMKGnCHDIvL7iZ
-	 9hUPi4Nu/rb5XSU9x2tXCw2XvSN8UN6EOFySqiMjwlCSYOpyQFF6lrcPadU4+NO06PZiN
-	 07VSz4lE/wFpdzuqnGanxy2bL0JfMYlqQ8SPY3+EJafXN/Zsvi4sQOhr/WPPPP6Xw1A==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PRanIbnR3hDKXDqF2sjaTsV+z06KtG7Egr5U+ihPVUE=;
+	b=mMdXrQKw5D9b2wrc0W3nFxlBdA9dXSs/vPkxPr9EZZFLX+xH1MknZQ+h3g8uksdMN2UQ
+	 Et3ytCoFYWGWmKq+QcJ5iEWjIaF0/ryfoSwTZmhlZy8d9QlDksq83Iau//ypjEPwIcKv6
+	 6dca0Ij7XjDRsBd6wXinqqzm/ShgSygd/xIjJdWzlrAjKAjb44s8+cWlJQv9TL6AAqkHe
+	 TMZMKWfaBy5RD0c0oajVTE4Sbcm/SBSuwQ2fh3ugq4R/J6QrsBB6qQcOdYt/iWZMsJL/l
+	 htNl8fJxhVLuIHBzXQSKxQxcTW2aXdXSdb7p6ifbNXiOsfzBMHaMjpyRYPqTmf6LVnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IH72wEEE;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yOODiDzH;
 	arc=none smtp.remote-ip=209.85.222.173
 Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00B2B606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:54:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00B2B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20776606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:55:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20776606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IH72wEEE
-Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-949657a20d7so41296385a.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:54:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yOODiDzH
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-949589c1495so35841385a.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:55:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796954097; x=1797558897; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0HaLbpyP8jFYsvd6zFYygKEeUdA8iH1yHx4wNszXxn0=;
-        b=IH72wEEEba6l3yZCfxwrzLs+6SQLWEqMLUBTSlLZkKBrHDDpBUxZvZEJ+PpeCJ/Lti
-         PJr06r6gytYFjJGzKUufwMYCqi+o4Vh2gPJqlp3ru3BrMgLghJiF4QM/yMPpdiHDGtAh
-         ERwUlr9H1uU8cxzsY28a3i8ohaNU/1yBBwhPW8WBoENFtSlI1ykqHbO5bQ8lMfzJwyGX
-         fq02QbvO5oVcF097vFmSCGcpZ5a96ws7Yv0z+Wks3rszmm68tLUOIdbJfEYSkdDRZx+1
-         ptS4ReaBdNst/Urfljf9F+cWwQ5AtxFrTK5xa3UCg9lTtXTMcWLPNOLEOct+7tqF6Ws6
-         JN1g==
+        d=gmail.com; s=20260707; t=1796954109; x=1797558909; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PRanIbnR3hDKXDqF2sjaTsV+z06KtG7Egr5U+ihPVUE=;
+        b=yOODiDzHR79ZmlT6QbikbtXUST4xqMGF5oH4TRbO/3KkeYSCkigg/6CRB0i2T2ZrpG
+         cSRHE0Kdt7Y7oJ5D9Yd2U4wrstOlw/V/uBAV9IuaX2GuWyiZpHPfxaF9CnaVEKtvKbUr
+         SeBYlDyQ+jMNEPiGj3migbzAV3g/73RSTLniPUBEguqZQMXgOVhfVkz7Oy0HfaP2N4es
+         zbG3cg03hY5zs9KBeBH2UGfrYwXzhcD2lemGF1KKD5tOUqsaB9JAUgTUwliXsKz0NRCJ
+         zJ6kmuP2uyB8lOd5zQhc32s10i2SIMeQakK3mb55dS/lZgnj+JHK3Ks1yMp7RPXPq1OG
+         GRzg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796954097; x=1797558897;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0HaLbpyP8jFYsvd6zFYygKEeUdA8iH1yHx4wNszXxn0=;
-        b=UM1uw2OiC7jB27RglBm8aUOE4k5os3w79EIf42FWzLgYXTn7BuJgJ210/vRP66zu9f
-         xrt+3f9DX4M33U149/0uSnADffqpHBaOk2xZMxZcSFpimXlpBM8ZCymLmt41mHyrGecv
-         zMa8Z/dtMJ1ofFu0IgbAL198avdReVXqCOh72/bflAQEjGaK2Q9hIEVXKSVcnSx4HNX1
-         L802zr8vsxzGjnaF5pIz+PSTZMSNz5QJn+xRh3Qt55pISYBkY8QEr2aCc6vPxb0iV+e3
-         Enbkt5x1B/PvW/5xkBDFY/8rqt+NM28J3Qzys6DVSkbYIMmLCEK48ir6KtAgZyP5P4vl
-         H8Gg==
-X-Forwarded-Encrypted: i=1; AL+hErFhdi8t4Cb/fjrAyBekA5qyrZJPT9oYg6YooTxrqAgfAd+2uon7/9KPH8Fv6421GpCKy02d1/6KoFR/LFs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8qI6CezDTfbIMhwsiTUPkB7GNCQtmHRmULZ+LZTv6BFgcf3eVm
-	qxC0NgRGLBcktqwiAMasVxYHPqx8gT4Jrc1IqNv/d2hzS30+qoddcuaA
-X-Gm-Gg: AZFdTZfwm+aRyLa1HKH7IfUkEITnrH1evxZKFUvo9DwvXyPDZ6pY8IucnnpG4A0vTB1
-	YaMwdHYB1fz2wcWjwK0xUBE1+qv88GaI39sXbKsokTK5VVUdU/pZw3crrN2TlQOouLVWKYUgqNZ
-	36BCPyUdU0Ld2Ciyb+bi/KIi5auBpCXaakxb9b/HqTBR/4tub9Qhku4+k4JpG9X80cFPd93ECAg
-	OIc3Ra0HFdgEcx/U0wvSwCtDNgXkTKFhvze1BS6YGvCuT/y0Rwr9D4O8fCD0UEkAJR5zNp5C4gk
-	p4sDYoL91A2kTKUdM0/F2MJ3rQnKaISXQxAy0y24lODgVdKgaEh5hn9kwJwV1nurQNZSK4AUnKm
-	w74pPddiSWV4F+RddyCV8R+zDYjzBYYz9d1uev+gtzKBHyiM27xhDJMU3coAKFPcMwEyxy9rxYg
-	OwlQs78rSZH/AqImAp8ngjFW61+NMzOSjPiAs/Kds/gJxOtEhOd72HS7sRdZjoMTrYyyXxU9v9a
-	PMXJ0BmFwhJVEhD9FdJMpBaiioGEwuRIU5Phbbq004cqbfibQxsbXSuY6sDQBYSvcVIWvkRkpqA
-	VSV5X/BW/srOFAWPP7dT7/xMxilsf9SesRTi/5nSbZdL173EYttkCqlIxEnDMGvMwseIK/hK6Wl
-	2u8H+YH+fTo06E0hsOQRrbBm6DeGYthx6bg==
-X-Received: by 2002:a05:620a:45a5:b0:949:bed0:b895 with SMTP id af79cd13be357-94ae6f0b917mr150188185a.72.1796954096766;
-        Thu, 10 Dec 2026 17:54:56 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796954109; x=1797558909;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PRanIbnR3hDKXDqF2sjaTsV+z06KtG7Egr5U+ihPVUE=;
+        b=ENWopsK9+xYc0FMKKL0ve5LFl84EAieKlWZBqOo4bUXzzf2qDIwvwgHnDic1WB/Piq
+         3kcMiwN52tu4JbyxfWDIzg9sm+MkDQ6g9vkffkUKi4hh4I3Gev8e08BtWC7yCYVHmkyq
+         gOeBUo1QT/0zMyndLfmf9BzBlhbroNdEGx/IxQHj5OcOmMwYtqn02hRonvvVfd8W8WrD
+         7YFHRRejSFBa8cmCaOo7UmIAu/9KVPMxLkdxFnxObqtxlxzsBS0+SEIVF5VpxHAnEDZh
+         mfUKZeAT1eGcjlhaSM72cZh1vXt1zj667FmdzR6JEm0B7AdqKIuI/eWudzJv8Om8JwAi
+         1Lzw==
+X-Forwarded-Encrypted: i=1; AL+hErGxMO3EufjHagZen79s3dIMeFqtXOxuFKvlHFivtKEIb8io9JllQN7jVx4EPOru0bHgfdzd47JX1vBziLY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+XO+ExE9ZxLb/0FDS3CobvDt7sXrwzXzX/cbgaLKgcnWqDjpQe
+	8HZxnQZ5EQEb5DDLb7/kQaGaZ4j4Rd3AeBDB2M733qcV5kz64eZ3al6s
+X-Gm-Gg: AZFdTZemylRKCnDdCYvH5MWjE2Nh9tA+Tk6ef9X2wu2Wu+0sp9pJYectkwKBuC+9Ha/
+	lP643BLDZYGlLVg874aTxonLboxGIBoTGHYEwH02wMxROuRjW7UOR0FxQROATBH3Joj78lMkdeT
+	bt9tYnwkM9FPOhwcV5IAf+Y5nt1PNlrIFGi9bOdtqqzzmMp1nUabIr8AocAHOO8vuhgC/MDzz4o
+	xsUPqphmaQZkYTW0JwQs4keM+t51FFdUHoR4pO9IO1ogJXnUsnJO9KGzt6JaRvsC2X6KVwTc5BY
+	cCo8mTVjwLmlJSyKPfZ8oSIjjFl0okKtCvviXW3OjAKjfL4VscUsrCT4GEdpn1rkw9Z1TFfY0CJ
+	ZRl8KqDa3gf2CnIsJEtnGn499E5oo4nfbgrrLiaoOuc3raygbYDrtNswn8m37eenBsZOoVl59t1
+	uYrvE8lmsxTzthGxN7BRA0dXCkhGz8dSJZqOdewbtGnWb/My1wSAfbNeZax70pLewLwlINui81C
+	MxN1fuSpQxeOwzl13ZlKNU8LXbQuB+aVPWNjquY1hsII7YfSR7nXjKUWGPDEPpgyJGnJFgMizES
+	IUme3fyUrSLqJ8JDDi+kQvMUr2NPiNuYEF8bLgXFNundG/MFyL3QUD9bK5TPfqPqtO3+YR19JnR
+	9ShREtGkh1bw3PJ1tJnc1dBESBN5TQYj07rdvkCDNAFsvVO1Jt/Aj10A=
+X-Received: by 2002:a05:620a:7084:b0:947:90cc:f151 with SMTP id af79cd13be357-94ae6b0c64emr156422785a.7.1796954109158;
+        Thu, 10 Dec 2026 17:55:09 -0800 (PST)
 Received: from FKXX2DL94F.bytedance.net ([71.18.96.12])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae50f0892sm104742185a.35.2026.12.10.17.54.54
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4c01c65sm106127685a.24.2026.12.10.17.55.06
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 17:54:56 -0800 (PST)
+        Thu, 10 Dec 2026 17:55:08 -0800 (PST)
 From: Yifan Feng <evanfengff@gmail.com>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Josh Poimboeuf <jpoimboe@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
+To: Masami Hiramatsu <mhiramat@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
 	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] x86/unwind: Recover the fgraph return address behind a rethook
-Date: Thu, 10 Dec 2026 17:54:50 -0800
-Message-Id: <20261211015450.54854-1-evanfengff@gmail.com>
+	linuxppc-dev@lists.ozlabs.org,
+	linux-riscv@lists.infradead.org,
+	linux-s390@vger.kernel.org,
+	loongarch@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH v3 0/2] rethook: link the node before replacing the return address
+Date: Thu, 10 Dec 2026 17:55:00 -0800
+Message-Id: <20261211015502.55084-1-evanfengff@gmail.com>
 X-Mailer: git-send-email 2.39.3 (Apple Git-146)
-In-Reply-To: <20261207101214.GJ2668564@noisy.programming.kicks-ass.net>
-References: <20261202001852.71375-1-evanfengff@gmail.com> <20261207101214.GJ2668564@noisy.programming.kicks-ass.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,60 +114,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Mon, 7 Dec 2026 11:12:14 +0100 Peter Zijlstra <peterz@infradead.org> wrote:
+rethook_hook() replaces the return address of the probed function with
+arch_rethook_trampoline before the node that holds the real address is
+on current->rethooks.  A stack unwinder that runs in between, from an
+interrupt or an NMI, finds the trampoline address but no node for it,
+and the stack trace ends at the probed function.
 
-> So what is the point of unwind_recover_ret_addr() at this point?
+The fix follows the order that Masami Hiramatsu asked for [1]: save the
+real return address in the node, link the node with ordered stores, and
+only then replace the return address.
 
-Not much.  With this patch it is one ftrace_graph_ret_addr() call in
-front of unwind_recover_rethook(), which then does both lookups.  The
-two can be one function.
+  Patch 1 adds __llist_add_local() to llist.h.
+  Patch 2 is the fix.  It moves the store of the trampoline address out
+          of arch_rethook_prepare() into a new arch_rethook_set_return(),
+          on the five architectures that have rethook, and links the
+          node between the two calls.
 
-> And if the unwinder is supposed to handle all this, why is there a
-> 'naked' ftrace_graph_ret_addr() in dumpstack.c ?
+Testing, on v7.4-rc5 without and with the series:
 
-show_trace_log_lvl() reads every word of the stack itself, to print the
-'?' entries, and translates what it reads on its own.  It does that for
-fgraph only (since e18bcccd1a4e), so a stack dump is wrong for a frame
-with a kretprobe.  v7.4-rc5, kretprobe on hrtimer_nanosleep(), a task
-sleeping in it, sysrq-t:
+x86-64 (KVM guest): return probes on 44 functions, call chains sampled
+by a cycles perf event for 60 seconds.  Chains cut short in
+rethook_hook(): 415 of 120527 without the series, 0 of 121677 with it.
+The kprobes KUnit test and the kprobe, dynevent and ftrace selftests
+give the same results without and with the series.  A KASAN and lockdep
+kernel with the series reports nothing under the same load.
 
-   do_nanosleep+0x72/0x130
-   ? srso_alias_return_thunk+0x5/0xfbef5
-   hrtimer_nanosleep+0x73/0x100
-   ? __pfx_hrtimer_wakeup+0x10/0x10
-   trace_clock_x86_tsc+0x20/0x20
-   do_syscall_64+0xe7/0x4c0
+riscv64, s390x, ppc64le: cross-built with gcc 12 and booted in QEMU
+(TCG).  The kprobes KUnit test passes without and with the series.
+riscv64 and ppc64le were booted with v2; kernel/trace/rethook.o,
+kprobes.o and the arch rethook.o compile to the same code with v3
+there.
 
-trace_clock_x86_tsc+0x20 is arch_rethook_trampoline().  /proc/<pid>/stack
-has __x64_sys_nanosleep+0xa3/0xe0 in that place.
+loongarch64: build-tested only (gcc 14.2).  I could not boot it in the
+QEMU that I have.
 
-> Thirdly, since this is all conditional on is_rethook_trampoline(), I
-> find it very odd we need to go call ftrace_graph_ret_addr(), rather than
-> rethook_find_ret_addr() doing it all.
+Changes in v3:
+- Patch 1: the helper is renamed to __llist_add_local(), has a
+  kernel-doc comment that states its rules, and returns bool like
+  __llist_add() (Steven Rostedt, Masami Hiramatsu, Sashiko).
+- Patches 2 and 3 of v2 are one patch (Masami Hiramatsu).
+- __rethook_find_ret_addr() reads the list pointers with READ_ONCE(),
+  which the comment of the helper asks of a reader.
 
-ftrace_graph_ret_addr() needs the address of the return address on the
-stack and the fgraph index of the unwind state.  rethook_find_ret_addr()
-has neither.  It gets the frame value that the arch code stored in the
-node, and only on x86 is that the address of the return address (it is
-r1 on powerpc, s0 on riscv, r15 on s390 and 0 on loongarch).  So it
-would need both as new arguments, and the s390 unwinder calls it as
-well.
+Changes in v2:
+- New approach, as suggested by Masami Hiramatsu.  The placeholder
+  values of v1 are gone, and the stores are ordered with WRITE_ONCE()
+  and barrier(), which the Sashiko review of v1 had asked for.
 
-> IOW, its a sodding mess, please clean up.
+v2: https://lore.kernel.org/r/20261207195038.15302-1-evanfengff@gmail.com
+v1: https://lore.kernel.org/r/20261127184037.71903-1-evanfengff@gmail.com
+[1] https://lore.kernel.org/r/undine-1796530688909648146-b5c7d6691b4b3d6f@undined.local
 
-Would this be the right clean-up for v3?
+Found and written with the help of an AI coding assistant.
 
- 1. A single unwind_recover_ret_addr(), which asks fgraph and rethook in
-    turn until the address is neither of the two trampolines.
-    unwind_recover_rethook() goes away, and the two pt_regs cases in
-    unwind_orc.c call unwind_recover_ret_addr() as well.
+Yifan Feng (2):
+  llist: add __llist_add_local()
+  rethook: link the node before replacing the return address
 
- 2. show_trace_log_lvl() prints the address that the unwinder recovered
-    for the entries that the unwinder reports, and keeps its own fgraph
-    lookup for the '?' entries only.
+ arch/loongarch/kernel/rethook.c    |  8 ++++++--
+ arch/powerpc/kernel/rethook.c      |  8 ++++++--
+ arch/riscv/kernel/probes/rethook.c |  9 +++++++--
+ arch/s390/kernel/rethook.c         |  8 ++++++--
+ arch/x86/kernel/rethook.c          | 10 ++++++++--
+ include/linux/llist.h              | 22 ++++++++++++++++++++++
+ include/linux/rethook.h            |  1 +
+ kernel/trace/rethook.c             |  9 +++++----
+ 8 files changed, 61 insertions(+), 14 deletions(-)
 
-If you prefer the lookup of 1. inside rethook_find_ret_addr(), with the
-two extra arguments, I can do that instead.
 
-Thanks,
-Yifan
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.39.3 (Apple Git-146)
+
