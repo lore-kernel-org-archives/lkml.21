@@ -1,47 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011167;
-	b=R9N33aJX0oTAkkaGCwS6+0LmIace6I4l/RoI980YHik8EzutbAn8oK3yB3yxYuAAu1kS
-	 oJ8UGyJaM5q53GU5912jA2JxihbdTAWRtMo5xhK7p8yX97cqd0c0JEXleAq6ZeV6vKfC+
-	 FTLS5kMqO8DjnI5oPsyiiQ9fMslEriKErXqLxLTuib83DecpZqtr1Klkl/3rznY5687Nw
-	 LaMbBKFKn5a3ZUqx6cVWJFgb72rHOlcaQjYiWOdZFBCMCFi7VIvQRDY+FcMsYsn2m1ZZa
-	 +e6YgSfizVrkRTcMxyKwvl5uS9KfUIOEfDmpC2jgvH0Lqpqmwj0Y0va/J15UMGfcAYw==
+	t=1797011187;
+	b=46zMD9ClmemfJK0NEy4aPtfrv4/IG61GoLtu4BVrNGLRMXCWhRTXdM2j4AVydqnqar7K
+	 vM8py7f5q/4eNK8TSHEQUnl2vP+/f8+KXZDWDCMkTnZO8PmyY6+9pC2USNMO4U8xOjBaQ
+	 yffL2p9A7rwgbbrR+Z/E+dMqTyAzqrHTkwMK0nq2Le3ca8ZpCXSd82cw5KeoeLooeMDp/
+	 UFVcB26FyFS82gX+ivUmP/CugmWWnkPOmwqX30fEa8uujwcMhAWBvxdApqBkb3gISdHk0
+	 5+AhJPI2N9aQ/vikiq0VsL2+UtbUsHs7ND6lqDN1lOiORaNnKc7UyMcqvO08pmo9lhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011167;
-	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
-	bh=9XMAolitSVusuyI2KezouRPGxv/DqywgcswnZ2xQIQM=;
-	b=Co2x8oPMXfNrac632RtOqx8pwiBXS3frMEa2CS1Qbtk4qc4KeNoTrs6nO2MmZW4dMmaW
-	 b/D0bq/puDgUxWlivaE5dLjErJXfmcH+NEAVKLv55nrFgumAeGxQQ5bQvz6OHsSGbqsst
-	 dvOLlTSFxvBb4teY90jOP0FLjc05Py4RoIBxKxYwtNyU/M/z8Lzt+iIf4stcXktBhaYMk
-	 b3GYHITMwyBTen6b42ggNYwkEFYvDVvY4iom9M5yjXRu1Ft4Hx0LBGvhaUoGBZr4i1PAu
-	 /PxRGiMQXawqs73oEytMC9ZIskFpeqw22WNTyTq+fXCwAFzjnwkC5Jb4H5L+1QPrDsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011187;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=pkrgs42TQ8dt0jFrlmrJ2abIYlx68Y7IvVEmXrzX8cs=;
+	b=fqxroDelMwXVtYIQWdvgVtEQYZQZ5DSH3GsCiTBeq1W068hgrT0bWaJZqcXhULi8odeb
+	 2Ap6iAyIXVfwo4WiDOsvMaG89lV5a/NTwtbasVIISVrjXbN30C1G/meGfWoavGPXKYm0w
+	 56wrmcRmIMI6qDPBouqbMG/YBYBj2CRwSrfsjodfD4ypiSLrfzXE1AjUVaVLaNUgXNojD
+	 0XQREFpZ4qfKVCh0ieki6ndhF5HNvQ4HIuUmbhMlqQbJps8lrz1VUuYWTlMCmh7BY92f8
+	 42j1CJhgahAEG0o/bmBURCTRqDxYG9Y5Khjz62caAegGK3PpXy+ACK9IaKfdzcdKrtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IBZEcIyA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fr8WNmQo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A67606A325;
-	Fri, 11 Dec 2026 17:46:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6A4C606A31D;
+	Fri, 11 Dec 2026 17:46:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IBZEcIyA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA4E41F01563;
-	Fri, 11 Dec 2026 17:46:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fr8WNmQo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64E751F01564;
+	Fri, 11 Dec 2026 17:46:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797011167;
-	bh=9XMAolitSVusuyI2KezouRPGxv/DqywgcswnZ2xQIQM=;
-	h=Date:From:Cc:To:In-Reply-To:References:Subject;
-	b=IBZEcIyAMb5AV1EIMdrxfv0yjB8VUolh6sG7D09eNJIYFQKecqfU2M0HvPUGTi3VD
-	 hnOQ6HofWVIZlBqFnsFa77xIOOo9dhn18ER0A2RrnQx2/0/poURfmJM6O7h1DeeSVS
-	 qTM9AC/1kMAfp4T7TlmKp7to1xwNQis0xpubJg0LjvFOmm+7q7hRjoD1O4hKZXrVZS
-	 9vDwe7eClqQBHshBzsWJazpJfxtO241rVAE6U9+e49eAU4LAF8Ioj8QW10R6XdGxfH
-	 i+pj0Fx2BqmdJfRmERH81G/3UGm20vhAYTWVL8IjOnOYnX2Q76b1gqjCjnIObhq55l
-	 2Kh+T5DKgejAg==
-Date: Fri, 11 Dec 2026 11:46:05 -0600
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797011187;
+	bh=pkrgs42TQ8dt0jFrlmrJ2abIYlx68Y7IvVEmXrzX8cs=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=fr8WNmQoFUSHHFyFf5mG1lA0DSKXtOqtWkpCgRRJ+UkHvo1RSabtdBHx7Px8PiA1D
+	 E+oFqLBtBsDEAVk6Wrp9S2Dbc5PFxSSu+nOD9C7lik+ZBasLnOoO9DknpGTemWiPj8
+	 6t3hEiFZOVTJOFNm4U9ZmnzbUE9GXUy5RQAQILiFhbDlVqsbjktRtxcri8aNnIikUr
+	 hgplOjwmQh8I1c8w9SmvlEh3tN1TvNGkSGsQSUN8bV5cPHOyNBitmCF1nEqIAYEzkB
+	 v5E2nthEUJRdoVLf3tkkrf7sitiqCTnvykBHuNhcpZDYgNY1gCjiGI4Duqs+IBxd3E
+	 +5zTBddCdciHw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59C85391B071;
+	Fri, 11 Dec 2026 17:46:27 +0000 (UTC)
+Subject: Re: [GIT PULL] Thermal control fixes for 7.4-rc7
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <CAJZ5v0hbH6Xs3vANWrbsvHUsvWy-Xq_f3rcQEiF8GWnnqAtoUg@mail.gmail.com>
+References: <CAJZ5v0hbH6Xs3vANWrbsvHUsvWy-Xq_f3rcQEiF8GWnnqAtoUg@mail.gmail.com>
+X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
+X-PR-Tracked-Message-Id: <CAJZ5v0hbH6Xs3vANWrbsvHUsvWy-Xq_f3rcQEiF8GWnnqAtoUg@mail.gmail.com>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm.git thermal-7.4-rc7
+X-PR-Tracked-Commit-Id: 8a578fc474fc74d3934a67ecbaaf81e22b2554f4
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 2e364d6ea4d3597b9c4220cc8b2728ff8a04f189
+Message-Id: <179701118603.843299.17363924983873435584.pr-tracker-bot@kernel.org>
+Date: Fri, 11 Dec 2026 17:46:26 +0000
+To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, Linux PM <linux-pm@vger.kernel.org>, Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, Lukasz Luba <lukasz.luba@arm.com>, Daniel Lezcano <daniel.lezcano@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,72 +67,16 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-From: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>, 
- Woojung Huh <woojung.huh@microchip.com>, devicetree@vger.kernel.org, 
- Vladimir Oltean <olteanv@gmail.com>, 
- Dipinder Chhabra <dipinder_chhabra@dell.com>, Andrew Lunn <andrew@lunn.ch>, 
- Jakub Kicinski <kuba@kernel.org>, UNGLinuxDriver@microchip.com, 
- Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- linux-kernel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
- netdev@vger.kernel.org, Tristram Ha <tristram.ha@microchip.com>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Tristram.Ha@microchip.com
-In-Reply-To: <20261211024928.12686-2-Tristram.Ha@microchip.com>
-References: <20261211024928.12686-1-Tristram.Ha@microchip.com>
- <20261211024928.12686-2-Tristram.Ha@microchip.com>
-Message-Id: <179700962551.16511.8722667922117648238.robh@kernel.org>
-Subject: Re: [PATCH net-next 01/11] dt-bindings: net: dsa: add Microchip
- KSZ IBA transport
 
+The pull request you sent on Fri, 11 Dec 2026 16:44:56 +0100:
 
-On Thu, 10 Dec 2026 18:49:18 -0800, Tristram.Ha@microchip.com wrote:
-> From: Tristram Ha <tristram.ha@microchip.com>
-> 
-> Describe a KSZ9897 managed through Microchip in-band access frames on
-> its DSA CPU-port Ethernet conduit.  Require a single CPU-port phandle and
-> document the optional management destination address and security
-> constraints.
-> 
-> Assisted-by: Codex:gpt-5
-> Signed-off-by: Dipinder Chhabra <dipinder_chhabra@dell.com>
-> Signed-off-by: Tristram Ha <tristram.ha@microchip.com>
-> ---
->  .../bindings/net/dsa/microchip,ksz-iba.yaml   | 100 ++++++++++++++++++
->  MAINTAINERS                                   |   1 +
->  2 files changed, 101 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
-> 
+> git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm.git thermal-7.4-rc7
 
-My bot found errors running 'make dt_binding_check' on your patch:
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/2e364d6ea4d3597b9c4220cc8b2728ff8a04f189
 
-yamllint warnings/errors:
+Thank you!
 
-dtschema/dtc warnings/errors:
-Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.example.dtb: usb-ethernet (usb424,7801): "reg" is a required property
-	from schema $id: http://devicetree.org/schemas/net/microchip,lan7800.yaml
-Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.example.dtb: usb-ethernet (usb424,7801): "reg" is a required property
-	from schema $id: http://devicetree.org/schemas/net/microchip,lan7800.yaml
-Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.example.dtb: usb-ethernet (usb424,7801): $nodename:0: "usb-ethernet" does not match "^ethernet(@.+|-[0-9]+)?$"
-	from schema $id: http://devicetree.org/schemas/net/microchip,lan7800.yaml
-Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.example.dtb: usb-ethernet (usb424,7801): Unevaluated properties are not allowed ('fixed-link' was unexpected)
-	from schema $id: http://devicetree.org/schemas/net/microchip,lan7800.yaml
-
-doc reference errors (make refcheckdocs):
-
-See https://patchwork.kernel.org/project/devicetree/patch/20261211024928.12686-2-Tristram.Ha@microchip.com
-
-The base for the series is generally the latest rc1. A different dependency
-should be noted in *this* patch.
-
-If you already ran 'make dt_binding_check' and didn't see the above
-error(s), then make sure 'yamllint' is installed and dt-schema is up to
-date:
-
-pip3 install dtschema --upgrade
-
-Please check and re-submit after running the above command yourself. Note
-that DT_SCHEMA_FILES can be set to your schema file to speed up checking
-your schema. However, it must be unset to test all examples with your schema.
-
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
