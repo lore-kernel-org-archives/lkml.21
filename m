@@ -1,57 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.29
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002374;
-	b=HIE8p67KYebCN9QUm0KerfQydBQppnTip2nGlasIHWhrwRbelxp6qdJADvrA+b4NLNbI
-	 DjvJQcqks7g75iq94yNKIzVdXhyJ/eo7wxHXBY+Fix+hIu3u10OcQmF78H9sMDwSmuG+4
-	 Kcpr78DgWWmM1SrK1Pl0K2GUQnGNoAHq0avlOeaPMh1CfKRpbLnWqcC8UtwcdN0X26Fe1
-	 RXRGFQUjlORH1VSLyjStOD4vPY+nXGxWa9n3o52B4AeFua9lXngSMz1vogBgydajtNWtS
-	 kznPbPL1Dg6l8RbbbVtnr4el7MVf0LC7AAM5ss4zDD4M8JdNFNK0BGPUQIt4G/LhGiQ==
+	t=1797002391;
+	b=saI3rQlsrvGlKEgJC54pLv8JcduDRf+9QxqLB6G2Tn9NYkUsfYhPqRGzeh2gqh0o2y2U
+	 BthXbZxDSYT9inQcSPRtkT7uvtg8QYJGuWgzAr4sL40fUhuMOawdENhCWxv86NtODAB/+
+	 tuG66ue+ZATzo123D1Rmsd1Uz2iemgILaw667z6xbkFWGMLK+SeRXKrF9TyiNdAartFS7
+	 8W3dk4vryQ07dSYbR7fcGtFnpdoBA5mGDROuAvG/L4ShAGI9PrA/snzTO0a0SKpluJGF/
+	 cgIGez7PKvNMl+sUVcUJglaZBHugbnlsqnyo7DmLzpmY15WRom2dDFeC3TNXb2f550Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002374;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=UkNDITDvcDlsDkRK5uAwE18drUqTwxpUi5WaoV3VzqQ=;
-	b=oU+yIjKALbcvzU8UvHiajQStuKSWN0WBgjxq/3kpkCEMV5aVD2fD5vJzhUM57kRL08PV
-	 M+CJbhyaBX3zSla8aEFzbvuOEWG5toj8K2S03wl178ihsQwYi8f6daTAXWU1bERhEOQN7
-	 awK7p/fcE3wv/eDhUBfUniGZecHYpOVHjn9OrKriXYH2rdtFeZVR2L8FrSXh2YyOxjPUi
-	 ClxszG31LbpgXJL9Nb7253u4hci6SDW3D2Db2Dgo7JFvrWsPwJ6LVmDxcQ5me/Xz621pq
-	 WBGtdkJrUAoabICXCupQzG9xbivnIqYtqW5KNv7tKKKVcAeypFSDF4jhMIY3neJ6d1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002391;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Qo+dGi2RUjmgAadymSbWV9dIee4zv1s7q/cahennMWQ=;
+	b=hyWz7CNxki+8Qh6dXCJXDaMYkTheYjhbt//7dNshHvyngzqBxrc8iCSLuXOHWep6ZeMK
+	 bwH4Y9AF4oxTKtXBv+XxieyVYYDePTBrOU/10Xuw54U4hFs+oQWZja9S3jtSoh4KJtArZ
+	 RfJ2h4srV3vdeHI9prSUViKYSBPlpGAJB0v5V9fKQg7+w+sF9+2H634BcM6z1shWaKgH7
+	 w017c18nQEhEvwx1tUFvu/7UDOUsONNdYFNTBVrlhxK5Parr1TCaN/NOLHvxYRzkwI9Ll
+	 l4ZIV9iLQsB+OnTsnzC4qbVfJSLSQpaQneTBJWc2A2+V4s8zGIq/TrVzWC6t+Ppc+Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b="R/ig7VA5";
-	arc=none smtp.remote-ip=109.224.244.29
-Received: from mail-24429.protonmail.ch (mail-24429.protonmail.ch [109.224.244.29])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=fHyGe56z;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA17606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:19:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DA17606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E639E606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:19:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E639E606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=R/ig7VA5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797002361; x=1797261561;
-	bh=UkNDITDvcDlsDkRK5uAwE18drUqTwxpUi5WaoV3VzqQ=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=R/ig7VA5/4AIXkATbSMKIWL7VS4/R2t4dc0il0QL+lh7YYRaOMnVGCuuVvzTl7tyC
-	 KGsglNWRtbP22U+BxkDNf23hwUfRO/BNbLPsUqN7cBiV+Rqb2wBSxCktV2NwMDRmaC
-	 ji77hq8cEM51fylIFU0IvFJE1q70kQvzA7tYPrzWsMzAoBilTeNQkellRCyHUUKKuQ
-	 +n/7MT0ypRmx0RE8wuYI6YGpFWcXAu9tpAx/GxdzXGMQnC5Q6pYQ5eww8uh75P++cB
-	 yDOVI9UHyOOEe25ymVn73X2MyLdpOTsNr/YRgnfPYusiePcU3pNQEc9+kRFx0cULfl
-	 oU2nySS3WAAUQ==
-Date: Fri, 11 Dec 2026 15:19:15 +0000
-To: "agruenba@redhat.com" <agruenba@redhat.com>
-From: contectforbusiness@proton.me
-Cc: "gfs2@lists.linux.dev" <gfs2@lists.linux.dev>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [PATCH] gfs2: validate lf_depth against inode depth in get_leaf()
-Message-ID: <dDIXfrdZh-y7n5R7OFObc94Q4BgjSbQsAM4sU1NE7TrnVDTgwqPwfBnlrHhzB5BbzuPp1jG1f3SAsXizIY7hPTrvXiEjho5Vils6q_BXO6U=@proton.me>
-Feedback-ID: 147676893:user:proton
-X-Pm-Message-ID: 101e3296d635a40bc9fb1ddaf806cdcbbcf430f1
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=fHyGe56z
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc254f61cdso7133095e9.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:19:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797002389; x=1797607189; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Qo+dGi2RUjmgAadymSbWV9dIee4zv1s7q/cahennMWQ=;
+        b=fHyGe56z3X6M/fT/hngjb8v6scI9LV1+dETbGYjQz2BOlSB5d59tWqIOBS1YV2vjYi
+         ciC98GplfT1TAEruIuR2ES+noZ4guupV4DDpJgry509CVW+8vKfC9xR50XUFujQ04Cqc
+         od0U8nPld7LaeXkhFbwMNFbzsJonIgMRg8JkDNbe3EutGVAxRj/y9sxv9E5POW4hnFbH
+         IeA6RoYMow4xWgpPRIBecG3wqIRscGeYghDc69T3dfZq0rDendJRRrfog4g9iFI9H6Bm
+         LFJjbtT97p0WGh7AbJG02FXkEjCvQxL7UvzvLXU20I0z9P/loVuZhLXslWAZEAra18aI
+         lqkQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797002389; x=1797607189;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Qo+dGi2RUjmgAadymSbWV9dIee4zv1s7q/cahennMWQ=;
+        b=TR0IbjRbjHLm6GLnwZmvpSJR2evsoXKYnHk8dAnggIMANJxPTOnY9S/VJ3QpOH/Nj/
+         Dk1996ZoPnCVFx86aO891ZnZTnM2KHd8xHen138/s9+vW1x0mo2nPVefVeZLO41f2V+U
+         grHTb38eU01o2YxaVADBe22YM6JVR+sOl86El6SUDEzeX0PYxyvN4BbOyCqE5T5aEr40
+         GqYNPjI07vEgzW79w5frGtGT94reR5ALGDVYWY4r6w3kohFkwA/cZepZbTNSwZAPoVSA
+         SUXRmoBK8YwfINt+QqL1YC5TY9hUDShrk3bX6z8jQ9XBWqHFFJPFSswgAURffIjX/Nxx
+         LWXw==
+X-Forwarded-Encrypted: i=1; AL+hErFcol+eFt55Akb0iV/6fkrsp6QnGPnip1Kscz/YEG3QAZ6B1Zaun8vFvcHhX/ls6N5RbmOYzJcFKxNOzkY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/WtxJVqTzGAAiyheFVzRMc1piTOeT/dRilmN7TBsV9wyXNsI+u
+	Qmss7CAho9JfxwrPiiEmGaIwpsmNTeoLqETjBq8edizmMwRV4AJT03OVn/VhGiRM2/zHbHWrd35
+	pJgDX0Vk=
+X-Gm-Gg: AZFdTZd5avQaAQj82bCpCaWL25lbp33DxgGpvMJSkAXkxbCGsZ17PrfHdlnURMuTBLo
+	J2GncWCKMe6J21194JgEP6ZbyY4nAZPXaqdO9/QkJAvIkuQyfgZVjPyXTE0PhVOrRL1Z2ino+L1
+	970zyeETGP5TthH5wSBr1teVg8fnv+PFl8nqKYjfDaToZ9RfhAfRi/OCO0ySluEIibW6rAHHdpg
+	tfnq8UqGNr1hHeIAoEtrIyiKJzBsLKZm+rFhEhIg01TUwngtEvazWVpuWKqmr28+z1rwiTPY2Xc
+	HVxqMdWTQlQ2NJcme6vd1ZYFwAiXBqzRejuzEIFKt4SH70Hbe/65D4HKH9Oncqb8Va+czgqMCI6
+	WFfzhuSDu0gYK2VeZpvMDxdq7TnDcqXh+jLxLGHSkEDgWPzex4P41lZWKOdIabj7+Qq7Xp1OqVh
+	BgYqhW1ZIIQ55XfkrOIl3WIny4Iu1H9Ky10Ddq6+mJ6KoZHrg++9LZa+RPc6INAl9zoCJEnfR/N
+	ONM3l8T0oRV72U3G2E6uKWy8ujw0gJWROR6mGumgj1/9U28iSa/lbcRshICi/Vrg6qy8MzSgZr5
+	KJHMHo4WOPLI/xQ+zTcWKujD5WEwLvDZWdEMxAHgGyaPJKQDQLUr3zdCkGuWjScE9oQIng3kV2u
+	QYMsgPTDQaA76tsS7JMYax0BvfRpmjQe4ELUl6NRj40LkRbbHYIDu3jrlNQ==
+X-Received: by 2002:a05:600c:1d06:b0:4bb:5f95:c014 with SMTP id 5b1f17b1804b1-4bc27b66887mr60062775e9.19.1797002389269;
+        Fri, 11 Dec 2026 07:19:49 -0800 (PST)
+Received: from localhost (p200300f65f125a08f20b099b6d8c11bb.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:f20b:99b:6d8c:11bb])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27c0cb9dsm67297845e9.2.2026.12.11.07.19.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 07:19:48 -0800 (PST)
+Date: Fri, 11 Dec 2026 16:19:45 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Maxwell Doose <maxwell@maxwelld.cc>
+Cc: Guenter Roeck <linux@roeck-us.net>, Miao Tianzhong <3514767322@qq.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Aurelien Jarno <aurelien@aurel32.net>, 
+	linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org
+Subject: Re: [PATCH 1/2] hwmon: (pcf8591) convert to
+ hwmon_device_register_with_info()
+Message-ID: <axwUDVkSVeEq5LAk@monoceros>
+References: <20261210-hwmon-pcf8591-v1-v1-0-c68a0f3b769b@qq.com>
+ <20261210-hwmon-pcf8591-v1-v1-1-c68a0f3b769b@qq.com>
+ <947c659e-f88a-49ba-8d65-cfab70f16378@roeck-us.net>
+ <DNHJR9WACMLN.3M4CPHTUNQF8L@maxwelld.cc>
+ <0e1281f9-4c58-40d3-99af-37bd49d0cf27@roeck-us.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,82 +106,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="rxz7rizhol7gh62y"
+Content-Disposition: inline
+In-Reply-To: <0e1281f9-4c58-40d3-99af-37bd49d0cf27@roeck-us.net>
 
-    i_depth is validated when the dinode is loaded
-    (fs/gfs2/glops.c:453-463: gfs2_consist_inode() + -EIO for
-    di_depth out of range), but lf_depth read from a leaf block on
-    disk is never compared against it.
-   =20
-    With a crafted or corrupted leaf carrying lf_depth > i_depth,
-    BIT(dip->i_depth - lf_depth) underflows to a huge shift count.
-    The shift is undefined behavior, and on x86-64 the masked count
-    truncates to len =3D=3D 0 in the u32 destination, so dir_e_read()
-    never advances its hash index and readdir spins in-kernel.
-    gfs2_dir_exhash_dealloc() likewise never advances and repeatedly
-    processes the same leaf. dir_split_leaf() performs the same
-    shift, and its !half_len guard runs only after that shift and
-    after new_leaf() has allocated a block; a larger depth delta can
-    mask to a non-zero wrong len and bypass the guard entirely.
-   =20
-    Validate lf_depth centrally in get_leaf(), which already takes
-    the dinode (dip) and through which every lf_depth reader obtains
-    its leaf buffer: dir_e_read() via gfs2_dir_read_leaf(),
-    gfs2_dir_exhash_dealloc(), and dir_split_leaf() (get_leaf() at
-    fs/gfs2/dir.c:1030, before its BIT() use). Reject
-    lf_depth > i_depth with gfs2_consist_inode() and -EIO, following
-    the di_depth validation in gfs2_get_inode() and the existing
-    depth-inconsistency handling in dir_split_leaf()
-    (fs/gfs2/dir.c:1053-1056).
-   =20
-    Legitimate images are unaffected: kernel-written leaves always
-    satisfy lf_depth <=3D i_depth (dir_make_exhash() starts at depth
-    0, dir_split_leaf() returns "can't split" when lf_depth =3D=3D
-    i_depth, and chained leaves inherit the head leaf's depth), and
-    lf_depth =3D=3D i_depth remains allowed. No Fixes tag is included:
-    no introducing commit is proven.
-   =20
-    Testing: reproduced in QEMU (GitHub Actions run
-    https://github.com/thisisforlearn/kproof/actions/runs/48776777043):
-    guest-created exhash directory with one leaf byte patched to
-    lf_depth=3D9 (i_depth+1), mounted read-only -- the unpatched
-    kernel reports a UBSAN shift-out-of-bounds at dir.c:1569 in
-    dir_e_read() and readdir spins; with this patch the lookup
-    fails fast with -EIO and no UBSAN report. checkpatch --strict:
-    0 errors. Harness: https://github.com/thisisforlearn/kproof
-   =20
-    Reported-by: Guikun Yang <yangguikun19@qq.com>
-    Link: https://lore.kernel.org/all/tencent_B367A2067C2EA3845289BED747449=
-C264D09@qq.com/
-    Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
-    ---
-    =C2=A0fs/gfs2/dir.c | 7 +++++++
-    =C2=A01 file changed, 7 insertions(+)
-   =20
-    diff --git a/fs/gfs2/dir.c b/fs/gfs2/dir.c
-    index 52248d7..2375aab 100644
-    --- a/fs/gfs2/dir.c
-    +++ b/fs/gfs2/dir.c
-    @@ -768,12 +768,19 @@ static int get_leaf(struct gfs2_inode *dip, u64 l=
-eaf_no,
-    =C2=A0=09struct inode *inode =3D &dip->i_inode;
-    =C2=A0=09struct gfs2_glock *gl =3D gfs2_inode_glock(inode);
-    =C2=A0=09struct gfs2_sbd *sdp =3D GFS2_SB(inode);
-    +=09struct gfs2_leaf *leaf;
-    =C2=A0=09int error;
-    =C2=A0
-    =C2=A0=09error =3D gfs2_meta_read(gl, leaf_no, DIO_WAIT, 0, bhp);
-    =C2=A0=09if (!error && gfs2_metatype_check(sdp, *bhp, GFS2_METATYPE_LF)=
-) {
-    =C2=A0=09=09/* pr_info("block num=3D%llu\n", leaf_no); */
-    =C2=A0=09=09error =3D -EIO;
-    +=09} else if (!error) {
-    +=09=09leaf =3D (struct gfs2_leaf *)(*bhp)->b_data;
-    +=09=09if (be16_to_cpu(leaf->lf_depth) > dip->i_depth) {
-    +=09=09=09gfs2_consist_inode(dip);
-    +=09=09=09error =3D -EIO;
-    +=09=09}
-    =C2=A0=09}
-    =C2=A0
-    =C2=A0=09return error;
+
+--rxz7rizhol7gh62y
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH 1/2] hwmon: (pcf8591) convert to
+ hwmon_device_register_with_info()
+MIME-Version: 1.0
+
+On Thu, Dec 10, 2026 at 07:45:23PM -0800, Guenter Roeck wrote:
+> Actually, just for fun, I asked Gemini (using neon-high) to convert
+> the driver to an iio driver. A few minutes later I had the code below.
+> Feel free to use it (or not) as starting point.
+> [...]
+> +#include <linux/i2c.h>
+> [...]
+> +#include <linux/mod_devicetable.h>
+
+<linux/mod_devicetable.h> is not supposed to be included here. So if you
+pick up this driver, drop <linux/mod_devicetable.h>. <linux/i2c.h>
+already provides you with both of_device_id and i2c_device_id.
+
+Best regards
+Uwe
+
+--rxz7rizhol7gh62y
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmscFI4ACgkQj4D7WH0S
+/k51IAgAsxCtaGfgXNt3ZpdG44lhCX+gtqbk1dRUTDcYUtELwZctY/OLrB1U2sOu
+0NcsbIIJeM08/q6kwtnvh3Y4Rx2xXC/tQFR9/AyquRwmTgZl6OFfll/ZEPBIBya1
+Nnp5XWowDFXoPGlZ0qulOIGK+jF8M8VD4xHrOublZE2qXcnkndA0Xd5113yjtPj2
+fcYY3Wo1cZXF7LeXj+PGIUyip/5geASlfwH8mJIQY86oQvG7S3y0Pwn69YkCfrxT
+A2uM1Y7XQM69BMQbtthKDRyvXzFcPrcIFTClXoNo5DvjsmYhCy31HN+Jb/Xp5dFi
+SFKMUeYg6TSi/8vNxfOeuFJHU2In0w==
+=qC4F
+-----END PGP SIGNATURE-----
+
+--rxz7rizhol7gh62y--
