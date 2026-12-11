@@ -1,54 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979291;
-	b=jTRtzjW9sm1OMbMkeJy55tCmHP2QH5uuoLtJaEe9matBLZG+Pcj0lqFMYKS641g97Y9O
-	 mcbWMF4laWt7o2DWY7CMq14pepUpLTdh4Nv30oKkPB6ud7opO8m//kP9nozR1Cb/OuXB1
-	 KvB2Hua9UVPALyZtmhd3A8K/nlblk+TkuCB+qPjNPMaAnqe3O0wlyFxUdHnS12eoFEkO8
-	 cFOGTAV5y8HjVsMCUUKWx1cemCWRz9ric0QUK4hwcLpmAJhQ+kJj0tUtbt2F8YqR6K1iv
-	 fttzfe4ljXAwbE8M/3vyykAhXdqID5cIbFDNfN/HkAY0hMuFj8ReH3fTTszR2Je3SVQ==
+	t=1796979292;
+	b=i64lbhIMBwbix6BpA476QkfkLX31uoiIQ9f5SM4uCalbCWU470yjfKXvmD/Fo26gi8Xs
+	 rVb5MeebNRxzpnuibA+F2BeHEd29K8RR3ufo6H368evCRIXJj3eRtUxCmqD37mBJVcFK1
+	 7tN821yQu1wQoFc6qSCP+ktKpGruGRqagNccFEdNlNC26zLx1CIgRue+eSFOt6n7KTBgi
+	 /Z6pzZcKJm1NrbIDJ6ttcqcLX8J/lGB8/cvaqsi6rZ5Ec0ABU947hgGLXShDRBDThZ9Mj
+	 yRm9UUVcitwOcFlVCT8R8bKne/LpVdQUPfSKLC7UE2dicZf1Qhm7J/vcpld3qUOEXgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979291;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=MlWOim4W/WZvLIaLiHQZ2D0rHelQk5FEvhq1zsLn6FE=;
-	b=JURH6qU4zwTkNDkfmPceNc+h2pILfBdtcOoQALGUXjBVeJFhW4P8ccC4GLe1gpIFcjdG
-	 uP+9YpNLhIZ25caoHmjRajXSTxaMLYzlLaxsrbbZc5GjBMLMsslyUNQAx4mAAwK7PwnN+
-	 UatroF+hbzTLa67Pjv/Yp7s5Pcw2aZ9798UwBTN9Qsk/rssrzRO3+Ah0RZm5Q2m3zHDjU
-	 JXWv2X+gOIqg83kDq6WIPCT4a4JYzOM7Cg+fi3sZ+/ckAUBK2Odk7oDD0eH+e+xCMCg+x
-	 gbjJ0jW4biU/AXjr3C7G0+Z9foVVbnNh/oQDDpr/boaRQGJo3EiZ8n/ho3F2Igm3hTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979292;
+	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=RFjpvsBEQDrRhT7gUE4rg7DrkzWnfAjZYItoYj+zLq8=;
+	b=gVhAY//VU53yY9Jxmsf+4FJHE5LxEOYbDiU85QNaI7INDT9pDdFgbxc0FC9rj765BYwM
+	 gNXnXBPOVyafUAphusVlDmoyJ2QINOuKaTIqiUEw0fZjSa+PXTKO4xnPF50LMziJbTAuo
+	 0GjQIEV4DCHtpm4NRPgxsx5XuX4rwBQQ9NoGP9avm4Ck1dLYw4tXKlRtQKu9qd8DjP8cu
+	 Qpdy2VSri84usmY86wXDuk05zlQy5z11OEo4veNkgIqnDaWaQiKSsxyCIeyJFPT1jldbZ
+	 n4xibhML2pXGlqLjykRUeCMJVEu7Smx8KKbuJanYExW2AhE8vVpwAc3hMbjeOYZFdRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=K6Age8PS;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=rET4Uw6R;
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34364606A68F;
-	Fri, 11 Dec 2026 08:54:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34364606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52EE3606A69A;
+	Fri, 11 Dec 2026 08:54:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52EE3606A69A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=K6Age8PS
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70952b9ac;
-	Fri, 11 Dec 2026 16:54:44 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org
-Cc: Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=rET4Uw6R
+Received: from Hawking.lan (hawking.lan [10.0.1.4])
+	by www.nmnhosting.com (Postfix) with ESMTP id CF9AF4015B;
+	Fri, 11 Dec 2026 19:54:30 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796979270;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=RFjpvsBEQDrRhT7gUE4rg7DrkzWnfAjZYItoYj+zLq8=;
+	b=rET4Uw6Rt+O7RsYdFYb0rSzOc2jyosn3tmmd3tCfucbnyBhn+zu3BK20cWCrIyaxtE4Ok8
+	4WGL6ya6256/4u7yJsH7qudjzaQm7cBZE7WvPFo4dFpSet1Yke2gmRvY66PgbyrK+/DvYw
+	za2t0dg8M4kxKdFHEXh1iOzquKjh257OAo+S+kdMBOuLS6vetS8Cna22tbEoZGuqeHFNpx
+	y4VSWe3o4jsgxkoacvCf86sJBgOtAZ2B85mZ9zFBn4+thcJUjgoIeSfWAlp/2dWdob9lEq
+	C/Va9jjwfSfgUDZykYSqZdxQcyUHUyNU+o+B7PNVqo3couk9co2q/BJk5HTTaA==
+X-GPT-Reason: legitimate. The email is a technical kernel patch
+	submission (Linux kernel development) which perfectly aligns with
+	the personal/professional context of the recipient (alastair@d-silva.org).
+	It contains highly specific technical data (device tree bindings,
+	SoC registers, and commit hashes) and links to the authoritative
+	kernel.org domain, which is consistent with the sender's identity
+	and the content of the message, showing no signs of marketing, phishing,
+	or scam tactics.
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ALSA: atmel: ac97c: request IRQ after chip state initialization
-Date: Fri, 11 Dec 2026 16:54:41 +0800
-Message-ID: <20261211085442.462684-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Andre Przywara <andre.przywara@arm.com>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Alastair D'Silva <alastair@d-silva.org>
+Subject: [PATCH v4 0/2] arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro support
+Date: Fri, 11 Dec 2026 19:54:28 +1100
+Message-ID: <20261211085430.3084217-1-alastair@d-silva.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,80 +83,82 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2644fd87803a1kunm40c5236ecdf5b
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQkgaVhlCTE1OGRlLQktKSlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=K6Age8PSEa/l++pvFfKfnMwLww4qdnrXvmHWyBVUlnsjgPIh4BKS8Ku7Q+p+yp9wO3Lv7U6+WK5w9f4a62KEYCH7Rxi5MtwKuu7dNpvbz0XtGwuHTneN9ajlXMey1ZA+Iia1qc9ChCI9Bg20Ab1hg/W1HatbW4Xwg91RrV4+WHU=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=MlWOim4W/WZvLIaLiHQZ2D0rHelQk5FEvhq1zsLn6FE=;
-	h=date:mime-version:subject:message-id:from;
 
-atmel_ac97c_probe() calls devm_request_irq() before chip->pdev,
-chip->card and chip->regs are assigned. devm_request_irq() enables the
-interrupt line immediately, and atmel_ac97c_interrupt() starts with
-ac97c_readl(chip, SR), so an interrupt delivered in that window
-dereferences a NULL chip->regs and oopses in hardirq context.
+Add initial devicetree support for the Xunlong OrangePi 4 Pro board
+(Allwinner A733 / sun60i-a733).
 
-The peripheral clock is enabled before the request, interrupts are not
-masked before it, and the controller reset is only issued after it, so a
-pending interrupt left by the firmware or by a previous user of the
-controller reaches the handler right away.
+This series enables the UART0 serial console, SD card (MMC0), the
+AXP318W PMIC on R-I2C0 with all regulators and pin bank supplies, the
+external HYM8563 RTC on R-I2C2, the 32.768 kHz RTC clock, and the
+status LED. Audio, WiFi, USB, and Ethernet are omitted for follow-on
+series.
 
-Initialize the fields used by the interrupt handler and reset the
-controller before publishing the handler.
+This series is rebased on linux-next (next-20261209) and builds on the
+following unmerged prerequisite series:
+- [PATCH v2] clk: sunxi-ng: a733: Keep SCP firmware bus clocks enabled
+  https://lore.kernel.org/r/20261112-a733-fwclk-v2@gmail.com
+- [PATCH v4 0/3] pinctrl: sunxi: number the IRQ banks from the first one that has IRQs
+  https://lore.kernel.org/r/20261203024338.13729-1-pmazzini@gmail.com
+- [PATCH v9 5/5] regulator: axp20x: add support for the AXP318W
+  https://lore.kernel.org/r/20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com
+- [PATCH v2 0/4] serial: 8250_dw: Allwinner A733 UART support
+  https://lore.kernel.org/r/cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com
+- [PATCH v3] dt-bindings: serial: snps-dw-apb-uart: Add Allwinner A733
+  https://lore.kernel.org/r/20261201105034.19895-1-vinicius.eduardo.pedrosa@gmail.com
+- [PATCH v7 0/5] arm64: dts: allwinner: add A733 and Radxa Cubie A7 support
+  https://lore.kernel.org/r/20261203-a733-cubie-a7s-dt-v7-0@gmail.com
 
-Fixes: df163587eab1 ("ALSA: snd-atmel-ac97c: enable interrupts to catch events for error reporting")
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- sound/atmel/ac97c.c | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Tested on OrangePi 4 Pro V1.3.2:
+- make dt_binding_check and make CHECK_DTBS=y pass with zero warnings.
+- Boots cleanly to /bin/sh over UART0 (ttyS0 base_baud = 1500000) with
+  internal sun6i-rtc (rtc0), external HYM8563 RTC on R-I2C2 (rtc1,
+  verified time set/readback via hwclock), pinctrl (all pin bank
+  supplies resolved), AXP318W PMIC, green status LED (heartbeat on PB6),
+  and PMUs initialized.
+- MMC0 hotplugs and reads cleanly in 4-bit SD High Speed mode (50 MHz).
 
-Tested on v7.3 (KASAN + LOCKDEP) in QEMU. The unmodified driver was built
-out-of-tree (its Kconfig symbol depends on ARCH_AT91), bound to a virtual
-platform device, and one interrupt was injected in the window after
-devm_request_irq(). Before the patch the guest oopses with "BUG: kernel
-NULL pointer dereference, address: 0x50" in atmel_ac97c_interrupt()
-(3/3 runs); with the patch the same run produces no splat. Builds with
-W=1 and default options are warning-free.
+Changes in v4:
+- Rebase onto linux-next (next-20261209) and A733 SoC DTSI v7; drop
+  merged pinctrl voltage-mode v4 and AXP318W MFD/binding prerequisites.
+- Collect Acked-by: Rob Herring (Arm) <robh@kernel.org> on patch 1/2.
+- Address Chen-Yu Tsai's review on patch 2/2:
+  - Add &pio and &r_pio pin bank power supplies.
+  - Switch AXP318W to interrupts-extended and list all input supplies.
+  - Fix dcdc2 to 0.8 V (vdd-sys), rename swout2 to vcc-3v3 (without
+    always-on), add dcdc1, and describe all remaining AXP318W
+    regulators (with empty nodes for unused ones).
+  - Add CPU supplies, 32.768 kHz RTC clock (&osc32k / &rtc), green
+    status LED (PB6), and external HYM8563 RTC on R-I2C2 (without
+    interrupt, matching the vendor DT).
+  - Enable cap-sd-highspeed and cap-mmc-highspeed on &mmc0.
+- Link to v3: https://lore.kernel.org/r/20261130052956.216825-1-alastair@d-silva.org
+
+Alastair D'Silva (2):
+  dt-bindings: arm: sunxi: Add Xunlong OrangePi 4 Pro
+  arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro board
+
+ .../devicetree/bindings/arm/sunxi.yaml        |   5 +
+ arch/arm64/boot/dts/allwinner/Makefile        |   1 +
+ .../allwinner/sun60i-a733-orangepi-4-pro.dts  | 371 ++++++++++++++++++
+ 3 files changed, 377 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
 
 
-diff --git a/sound/atmel/ac97c.c b/sound/atmel/ac97c.c
-index 234549e17351..3f660c09472c 100644
---- a/sound/atmel/ac97c.c
-+++ b/sound/atmel/ac97c.c
-@@ -726,14 +726,6 @@ static int atmel_ac97c_probe(struct platform_device *pdev)
- 
- 	chip = get_chip(card);
- 
--	retval = devm_request_irq(&pdev->dev, irq, atmel_ac97c_interrupt, 0, "AC97C", chip);
--	if (retval)
--		return retval;
--
--	chip->irq = irq;
--
--	spin_lock_init(&chip->lock);
--
- 	strscpy(card->driver, "Atmel AC97C");
- 	strscpy(card->shortname, "Atmel AC97C");
- 	strscpy(card->longname, "Atmel AC97 controller");
-@@ -749,6 +741,14 @@ static int atmel_ac97c_probe(struct platform_device *pdev)
- 
- 	atmel_ac97c_reset(chip);
- 
-+	retval = devm_request_irq(&pdev->dev, irq, atmel_ac97c_interrupt, 0, "AC97C", chip);
-+	if (retval)
-+		return retval;
-+
-+	chip->irq = irq;
-+
-+	spin_lock_init(&chip->lock);
-+
- 	/* Enable overrun interrupt from codec channel */
- 	ac97c_writel(chip, COMR, AC97C_CSR_OVRUN);
- 	ac97c_writel(chip, IER, ac97c_readl(chip, IMR) | AC97C_SR_COEVT);
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+prerequisite-patch-id: 19691099774bd3dc41f56585c03ddefb7bdc6f9c
+prerequisite-patch-id: 192b542778975589c1f14253d7c8e231e2d107b2
+prerequisite-patch-id: 02639240b498c48b74ca3e93d51adee8a026d9ae
+prerequisite-patch-id: c6889699a6dc13c336ce4cf4659e21b551e9a9fc
+prerequisite-patch-id: 090c5ff78d4e2150804aa8d294581cd338b1e971
+prerequisite-patch-id: af0aebcae7c38d58354925119c412178b5821b5e
+prerequisite-patch-id: beb8a098ba14724e316ff243bdf8e00e729243c1
+prerequisite-patch-id: 63342c5ec38e8eb9e55c8c74d3c5a81a630d5f69
+prerequisite-patch-id: 1dc8d70f80674c98b2b15d09556dd27f643b20da
+prerequisite-patch-id: 80a1590722e9c90f88ebd4ff32bfd011536ec27f
+prerequisite-patch-id: 129550332baee9791b32a09885add2ddd776ee69
+prerequisite-patch-id: 6b539b0c08c83ce3a1cf46772e85e6ce35f1e21b
+prerequisite-patch-id: 308f6e6258700e6e4bfd2b2073003d1e2485768f
+prerequisite-patch-id: ff5cb9843a5ccff53d0b074c7b7bc9b53e08b22e
 -- 
-2.43.0
+2.53.0
 
