@@ -1,71 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797023787;
-	b=gsxA1NOT/kNFBU3JKPE0u8gaG5f0V00AGJou/txxJFyIAh04/VlWnFYKrTpehcW3E/xg
-	 4vA81yVfDxG5mSeS9qU4GUBsV6zL/pWBHpnfyL1VpPvB9JInBmOGbWnP6fzLhMENI8poZ
-	 YnjG1pj/K0QOSWZ791PGWgq6dbFWFaxOrYYBFNki9COL45VLgFPPPPj7gvfZmvIeQJxHj
-	 TGs8ZJzmJ877u0PZCaGJ06wQgr4a+ii36iFXPcAWz/h3aRkMBHOnmcp07y1L71LTg4xyu
-	 FHCYzFYoWaMiGxjVZtX8SiV0/HuJqon56rw75/y87wCk/D4yNWg8Gm/5QQV8019Q1LA==
+	t=1797023790;
+	b=nkgnjywS6uVeptg4syaokKq6xHGCHKKP5LXk4mQ/KxBA2CiN+PMCJVj5qsFDfNUi8Dc7
+	 gUJDzHs14lBRfvA8vAIWML/CHYD6NcBQPc/6DgP4v9f/oMK8Loi09/YY6TN6GKDg0Uk2d
+	 PaIlCG5QHcmjKuR6qtuyMv5nKmrOol9kGfRdq56px0f05zSl3adTWfX5IchRgy9xGtZq0
+	 EzW7GZmSuwPRlQ1ZdaGFbZO1+bppO7Ki1xCrGeHoayAeDY+FolRfZJHd7d+n1jmC6WKzb
+	 CVfDq5BoCMgCfcHar3aT2AT6By6idqBeJRnuxZr1uMgnyjwCtJO83NkaV4TD2NzSkQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797023787;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=PxYvuBBpN+GLVGxbRN/8VjCPJcRpy8kLXO1t1OkYiAY=;
-	b=5Z+4pdc2vChg+3UCFtAUuGrpw42docpXLSvYCDKh0E7svDjb+eabQ3FczNPRyttUggT3
-	 oo+5GwiptOEfuE9lP4Ffh1cH2h/C6OLneTFIJbqW100eY18AYMJkYLaCOFjZPG73ucrtW
-	 gk7QBq7AuaedS4qJLbe1SHB3//V58DiDmuEpwKu1MzPRFzNB/Ra4qFJOw76ibq9bc7r3p
-	 UDFBnM9s/wL9fkGsc/dRwMEep4mihUr2kQCKr05Q/t2nZ8mStvPOKShocW4CRBnzK6Qgs
-	 U829ffGWfghwGIXZZEB/1rYibGbgzMsTUkdGDznSGS1lZkZNrzVnxcgw4mr4537imTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797023790;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=qskFByXSFmjb4WeA3czfNicDxd3v/Jg3non74DTBEs0=;
+	b=XYC7beScrtK2lu1ATgq4Diw6zOCD3PIDP7MwDe8u57WRGYPLk0HfLDRiYoKnLd2UL6Y7
+	 +9z2UuL56b9rOaOidZhHXl7BnMY9VKKOsviHOltC0/W1ZXCKy1yQ4otbiy4d4bfI0N4by
+	 uyC7gA6U1svV52w+uu6U/Y6PfxqwBzZMlgPMaTe2LRQ8TlmjM7T7+r+/L7B+XNaOCFK8c
+	 VDPfr475pwW7tQYsRlPYqpnbPsx4vKC1Ee2t4bvpi6rUhTyPHIrVeQv8HbFHLPYTLJVCh
+	 3yROLtGCybbIZUAq7jiY0SLzxf/1ziitorxtnwacfQ2FyxwDjkScn/rsMffGlMgPE6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niJXyf71;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=lr92gxQU;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87864606A327;
-	Fri, 11 Dec 2026 21:16:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0746606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 21:16:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0746606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niJXyf71
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40DD21F01563;
-	Fri, 11 Dec 2026 21:16:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797023787;
-	bh=PxYvuBBpN+GLVGxbRN/8VjCPJcRpy8kLXO1t1OkYiAY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=niJXyf71A4wZFQRYKapAVxCdU3SkEiz3wi5TK3KI8ylnV3H0hc7u/kwL/QQEot3QV
-	 NrfXd9iYcE2nT4PLyEpAORzAtvJwNJInzl3FOU3CY9OhsscXtnwlkZPMRw/gQ3z/44
-	 tnY4f8NomcjK7yl56v5EY05Lpqmsax8BH9h9aBaR1m3JCSe586HWsz05kd36z2z7gS
-	 PrcDw4L9nDNJP2HXEWHwD42wdfcbpZYXAIjn/3BbdM3B8jrhZ+/MQrorX71O+q415c
-	 CAR2cYR6AHJuu9iP8ti8kI1mA2lKqXdgU0DwmD1jEn0gVxb7sLfHOAMKWENLGTdKL7
-	 N+bLK3iEORgPA==
-From: Miguel Ojeda <ojeda@kernel.org>
-To: gregkh@linuxfoundation.org
-Cc: achill@achill.org,
-	akpm@linux-foundation.org,
-	broonie@kernel.org,
-	conor@kernel.org,
-	f.fainelli@gmail.com,
-	hargar@microsoft.com,
-	jonathanh@nvidia.com,
-	linux-kernel@vger.kernel.org,
-	linux@roeck-us.net,
-	lkft-triage@lists.linaro.org,
-	patches@kernelci.org,
-	patches@lists.linux.dev,
-	pavel@nabladev.com,
-	rwarsow@gmx.de,
-	shuah@kernel.org,
-	sr@sladewatkins.com,
-	stable@vger.kernel.org,
-	sudipm.mukherjee@gmail.com,
-	torvalds@linux-foundation.org,
-	Miguel Ojeda <ojeda@kernel.org>
-Subject: Re: [PATCH 6.18 000/583] 6.18.68-rc2 review
-Date: Fri, 11 Dec 2026 22:16:15 +0100
-Message-ID: <20261211211615.84871-1-ojeda@kernel.org>
-In-Reply-To: <20261211105211.123655142@linuxfoundation.org>
-References: <20261211105211.123655142@linuxfoundation.org>
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=lr92gxQU
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso2685244c88.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:16:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797023789; x=1797628589; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qskFByXSFmjb4WeA3czfNicDxd3v/Jg3non74DTBEs0=;
+        b=lr92gxQUP/G94Ri2Bms1MiUOfsJCDw3xX4mvdUv81DSdcH4ouy8YpLdzZIBoTHMiBb
+         Rh8rkdRjcoEq85woXDnjE6+DDwfCrK4STXrVO5uuUIb/M31au7QvhB3xqa0YR07JpcpF
+         isbpxfn263Xx1C33jLkBAchYd2optVj/EdmWq6kZkDt8SiT+q/gskG31TRiRCEtBdH/R
+         milMrfSGv4e5kRaiAcKpELdy2EkMa8XsuJtrll2BDahXTCqkpnCsk48gu9x3zbaJFhbT
+         3kzk8Fs+8rMQRoSPMrKvEA0DvIsvYiLURp3qOsRs54pTvO58Vzt7X5Jz19uw9HUo8xGs
+         8jKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797023789; x=1797628589;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qskFByXSFmjb4WeA3czfNicDxd3v/Jg3non74DTBEs0=;
+        b=aHBTUXoRRwNV2Zb4hBM0aJ+eIymNvbxjvDsJHHTPyHu/H+O1eNrN7s0RAX1sX1NIL+
+         FINN4peAApbgxYHKVoC9WD+OtOHlFdGWn7EOSAEQGxN0jfCnan1BadnzzIbM6yTTK3FR
+         HyJX8+suSJ7C3ar0OSRGUZXKQj275EJXGNA7cxEl01tYpF0iI8bZUdBs8lwp7VymEB8J
+         A0w2bf3t/dGu5kfHP794RrGGyBddZMyilX4MjKifrCLvzQ2HitNvC2b4aGXLEAcIgjq0
+         qfHWX9n9xeDi88o1YeQyIsoVhpaCy4Ry3MvRTdar/diN7HWZiCMPIuPnv0JUMrT3Rtpm
+         rvQQ==
+X-Forwarded-Encrypted: i=1; AL+hErEQseUsOjznLEuW2K2D+SMuKtHilO06iK50hYyY/NJrhU1o/NkhrVVb6CNMFNueYhKKBkCrNsTW1jmN8jk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8zRxakFAoiNbbnt89Xh+tR/do43A0Nw/+QXDIiB7BoVIKnmnN+
+	KHl/F2zNFLptaI/aVa+XyJtUeQuzcMQrRmDlNXpp7YxAHwdXTYJC/cpvo8dWpEthKyg=
+X-Gm-Gg: AZFdTZfMj9qlBrCmGaxgerIkW6SVIst2BnkhYdG27bcCYshUiY37q8JLHHdkXqCIzHU
+	45GfUu+CxV/5/+6fEpv9VfBURjo7RupeJOefFCPbQkaQmkzdgh6iN5bRjnY423o0PNFAr73RxPn
+	XKWKN0jIsoWT90y8fGxFcqMf0OJCj3aqIZOOapvS7Myp6Irb+tJIizo6bosn+vgpAr6pGBRlgyN
+	6DNDf7EHh0ijX0tGKjx6hWu3rkHxLzzRqTGZN/SCtZxNDGvW1FGmLWnVR1k2ux7qsaMJxZyK8XO
+	mUQ3v5eRDZRstqOKuZ96eGWDkPw1yQRnJdlu3T6iFdnP8hy5RdxTx7VkGnI6voIHpZApxI6GnE+
+	K+KKsxX/0TAoVwCghz6awph2MqRYt1grFxskdQhIWAlYI/MI4WGlwk2vfJQTfn4kl91KxJGXjyC
+	H10uuBhVjeOry7ZfBH77c5Ryh+LH8p3MwnyKNr1T/eG8AmhjT5enGzfSNVUQnj0/JtAJODucm+X
+	gDps6ON1a1IIfIxtx7faOBFchfPFNVyNnEzTCXCZxGBBvvr7CwzQfmIOzLe2MZ+bxQYAmofSfEE
+	F0XA7Vl3QemA7CVXrr7UUkFDdTIUSBxk/FUK0WoJkeMkS49Ka3gv9vs3S2Ydoz10r4ZhibbQqA5
+	H4C9fe3pzamK/Sln0yfw6ke/0fFh92MsA4hOFlyYsBT0DWGM5
+X-Received: by 2002:a05:701b:4206:10b0:1b2:559b:67ed with SMTP id a92af1059eb24-1b614dd9ef9mr3137215c88.26.1797023788839;
+        Fri, 11 Dec 2026 13:16:28 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b6204e5279sm874808c88.10.2026.12.11.13.16.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 13:16:26 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Tejun Heo <tj@kernel.org>, Fengnan Chang <changfengnan@bytedance.com>
+Cc: Yu Kuai <yukuai@fygo.io>, Christoph Hellwig <hch@lst.de>, 
+ Christian Brauner <brauner@kernel.org>, Nilay Shroff <nilay@linux.ibm.com>, 
+ "Paul E. McKenney" <paulmck@kernel.org>, linux-block@vger.kernel.org, 
+ cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Josef Bacik <josef@bacik.io>
+In-Reply-To: <cover.1796907506.git.changfengnan@bytedance.com>
+References: <cover.1796907506.git.changfengnan@bytedance.com>
+Subject: Re: [PATCH v2 0/4] blk-cgroup: reduce the per-bio cost of
+ BLK_CGROUP=y
+Message-Id: <179702378616.371922.491548391777059267.b4-ty@b4>
+Date: Fri, 11 Dec 2026 14:16:26 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,26 +102,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-On Fri, 11 Dec 2026 12:06:14 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
->
-> This is the start of the stable review cycle for the 6.18.68 release.
-> There are 583 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
->
-> Responses should be made by Sun, 13 Dec 2026 10:51:03 +0000.
-> Anything received after that time might be too late.
 
-Boot-tested under QEMU for Rust x86_64, arm64 and riscv64; built-tested
-for loongarch64 and arm32:
+On Thu, 10 Dec 2026 13:18:14 +0000, Fengnan Chang wrote:
+> Since commit 7693e1350b06 ("memcg: make MEMCG select BLK_CGROUP"),
+> BLK_CGROUP=y is on in every MEMCG=y build with BLOCK=y.  On single-CPU
+> io_uring 4K random reads, BLK_CGROUP=n gets up to ~12% more IOPS in a
+> non-root cgroup and up to ~7% more in the root cgroup (root-only;
+> 2.4-5.9% with active cgroups) than BLK_CGROUP=y.  This series reduces
+> that overhead both when only the root blkcg exists and when non-root
+> blkcgs are active.
+> 
+> [...]
 
-Tested-by: Miguel Ojeda <ojeda@kernel.org>
+Applied, thanks!
 
-The `nfs4proc` x86_64 errors are gone now -- like for the others.
+[1/4] blk-cgroup: skip bio association until a non-root blkcg is created
+      commit: f35d17334448869148db62e8dbd78220698416f5
+[2/4] blk-cgroup: unify bio blkg lookup into a single RCU path
+      commit: a1d4406472c248afebf01b8c12ac2451a1c1f930
+[3/4] blk-cgroup: update the blkg lookup hint from the I/O path
+      commit: f3fa588da2a2f773ae5e37490fd6d013b0912512
+[4/4] block: check request adjacency before blk_rq_merge_ok()
+      commit: 5705367ccee679a30c5b85e9981766afb08f82fa
 
-Thanks!
+Best regards,
+-- 
+Jens Axboe
 
-Cheers,
-Miguel
+
+
