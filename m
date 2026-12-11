@@ -1,63 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797014158;
-	b=RfsB3AJV/3rXAJA0zLjLcUOn70FsCcx2JwOlvuulamgSbZ80dDLDNZJjtYZLn1mIXZkd
-	 Y+5JWzhSC7pQxsRtnUWNr78FUoDzRLr02K9sXN96Oy5bw1vfxMKBPse4Hrk77QYk9ZPmz
-	 8LJ+9McVmI03TpNCUoZn3IS3YwqgSkrfZBdUbtm8EttmPCiZh7mX47bpISQMxWRTvsW6K
-	 h5tjh17gCmgs8gvIEqkx68/DxTLIPc4MJhBYaEJ0U6idEFyGkFSYI6K9CbYyKbfllhHE/
-	 TfnSb6QDUt3s5JT1wWBT23FzD3B7kfKPFahuYbmSQ7Rkd86jirHN3LZR/A4qqUGxvNw==
+	t=1797014229;
+	b=TOivrkdLnXMnTNLX98jx+pwjCSbUKLCZK2gDK2K5AgoJCjZiexsAg5vjnaSEFZajKG+/
+	 2xwMZvl4Q5qra8Wqzse52Lw75YKPqYewZ4qkFAgjlZ/fCM/2ZN3cDSUEEBqoUNXEWU4ZT
+	 V4lpZN8pSY7w38E0XWC670W65LWOczmm2twPHJpqPCZaJW1E5aKIE7Szil3mB0d7pMFMN
+	 md5JYhB7pJzdTpzhBNmLECihKwxSELUfhob8cJhY8tH62e8yac7VADkQE2P/e1qw/CPGi
+	 1EANTgAJKuxaj2fuD4291SHYvzELtlyJwE4/G2RluTZX/Tv0zax6C1vjADejVvlST+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797014158;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=jiqHYHeWpEJt1Adb16aePHdzrx/+7zRvYXB42H77eYw=;
-	b=xGXWtUb1WzqyGBy7j0skaITHo8iKRtvR9u8e+RMKXiY5EQFFp1YasdnvMzKlt021VdJ2
-	 gNkWx6vemIuzL2QoBzL3FdgJgP1ghlCe2uY4e7Kgd15xjcxLdP7B8mQIx16EyZ6B5OpO7
-	 nm4wKaziyiS9iDdHHvbVGlWctKn7NL+8++08Ftyfax2JQoQzxUAiAAmsu9VOmbBvKoKVZ
-	 K2rIfcuH2Rcwet4GwboeAeXdFW589/YiB2aup/vZZus+jKSV2c8O17zpQ6uMcSKHb7vb0
-	 Mizx1zVRn3n99vT1i4Mm0axZcmwlu28kk1SH73olKWI2x7HoUsFEchP1YHq8ukbrepQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797014229;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=F/CcHd9vOp+kq60H3/0B0Aan5XkbchXfDufxwPuUJSs=;
+	b=M5NeSG89mjdQQ5C8Fq6GtBxHElW+fwPjkqYlBJmXGA7g3eO2sAe8WUlvllI9Sq7dwWqk
+	 wiqNYvQH870n0pyepIGpE4Kn6d466O0qkfUrQjNl1M+GnDTXeC9cSzMLj3Od6JhnDnql9
+	 EP/nU9WXSL7zPZHnHEpWMpCYEMkWAGt3XtU/0BO4OLk59baLOrC2t7iFG1QkBxCC2w6/T
+	 imaxZwCpkj3mjGT6POcT5z57TogBmLoCSMSqIFS8QbRjwStriHx8Lk3JXn6P4JKfzrlP5
+	 RkToHNCX0nwa3IxYVHYOSOIFsqn07f49j8FHm1dYy5JeLbDo7+lxl//4iEV6ZsdYkng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3l0BLo2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dMHqtuL+;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 827F1606A331;
-	Fri, 11 Dec 2026 18:35:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F3BD606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:37:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F3BD606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3l0BLo2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6EF01F01562;
-	Fri, 11 Dec 2026 18:35:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797014158;
-	bh=jiqHYHeWpEJt1Adb16aePHdzrx/+7zRvYXB42H77eYw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=f3l0BLo2jUQT5Ovxo2GB3CQ6NlCYaVe0cEF2z4f0XJ54xXURp+G4u3cAtmsw2bzld
-	 G8Bk+NlolFRrjipxdKSg8yj4UZMVWVk1c1DXWk5lC40K9TNL//xUNT94BxAW3P4pHn
-	 NPiyw0e1tdRIgjrA8GXSOIpsHVcAbMAi56BpFH6dun7dDUzwXla8tAwABwAHpbAjWi
-	 UcFQ8NhT6Nb84Iq7K+V5vvLPPmrPWAR9pOlFh83YdDZTa2rmmmQCVv2uH72rZwywch
-	 2d+vwGdIQRIyae2bFkhHTPEhFyVkv+al+O9t4rUmThGhCa1tG/hnZD8PeHElL9ZYXQ
-	 jqohY3KS37utg==
-Date: Fri, 11 Dec 2026 10:35:56 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: Ian Rogers <irogers@google.com>
-Cc: James Clark <james.clark@linaro.org>, Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>
-Subject: Re: [PATCH v4 02/11] perf pmu-events: Ignore backup and non-event
- JSON files in metric.py
-Message-ID: <axxCjPTuwT8F7Cee@google.com>
-References: <20261211022943.4144106-1-irogers@google.com>
- <20261211022943.4144106-3-irogers@google.com>
- <039d27d9-4385-43eb-ae07-3e903770b198@linaro.org>
- <CAP-5=fUSb+z0m3_OYt=1GfeiYOo6+Q7J-K5RgcsxnuxGd7Nn9w@mail.gmail.com>
- <38653315-6ee5-4737-95a7-c89722dac5f1@linaro.org>
- <CAP-5=fVFFJdb2wcmgQzwAbigE1D71xOf67sJjYc6Nthawk5_JQ@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dMHqtuL+
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f052ae3c86so7665035ad.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:37:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797014229; x=1797619029; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=F/CcHd9vOp+kq60H3/0B0Aan5XkbchXfDufxwPuUJSs=;
+        b=dMHqtuL+nt0MWwZelkm6W5fQiJ7SqpleFIj9x+511QkQggftbxMQld4Sp0G4nPWtZV
+         USP7VBzlTT00cOkSnSVmPWiFMaKJuNN7SIzcHzbp5GpSXh9UGCZ+SIj4ufgPpUXCaGgx
+         6zO4Rvw97fxo2rTmdW4HHuDEH8TUKhWgMqr3a1ZKAfCVNZewsc/jbxu/FROfOSREcOGR
+         ORt18VaEx8kgSsV+2Y1VjF+JsdZdxwbyjyJtSUPr2C0yaEQ+4UE24Gmb8pnJzPccx9iD
+         dESPqoYHhasoFmXJpDCLSUqX6k6W2/7VtgEwicL0Ty0/qiKu9H2CWBNpALL6f4g4ect8
+         PTpg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797014229; x=1797619029;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=F/CcHd9vOp+kq60H3/0B0Aan5XkbchXfDufxwPuUJSs=;
+        b=I0a2Km1kMdt6JyLXcAD51sTaMHvLGyOhPtTjpBt8D34nHoAdHPbjTPW8vsvVshO1Xl
+         JVqjsLk9XBCRSyotd2hbVLvSFIfHe0tQLkRtxokQvUM+Gv4PSzRjVg4XwL54wiNkwPmy
+         SwqbvicIOSwgcpCH6bw1vANJcX6LzbkEbdFCXsyUD0R8wGSTy+GXOLZa8gdACyqNQ38T
+         2aFBjKqw8JtzNJLrEVg+NTQ9YkVpBgrR8GC+rFdhdLFaOHDywJDbmVNq4/0H7kjpnauj
+         OrN5V6+AKYD0CwVL3JkL9+AVkMutkZMedm9rP7VWGateXjZrp2nIpVU6+VN1L4yn16cM
+         5Z3A==
+X-Forwarded-Encrypted: i=1; AL+hErEaHPo/g50RxIUearYOwzwr++YYw99jOr4h2tlq02U+CX3xIJ61/IDHQzKhBs9BvNvhxgEiABv+fqG5lnU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGbAXGAwl7UMEChFON/SINMvH8S1idd4U0dVYEPoHD4uzf5vJZk
+	QtJjqqCS8sqArwP2hUJlnQWyxZug3FcLm3zniz8rRmwDAK0/JKr3nrEmZd9Cx9UvejNW1w==
+X-Gm-Gg: AZFdTZeJHzA0mo6Vq0NdCd34NLAb7gwRjjMC8PnecweWWZA5x9tDxL7DRgeGUzaJBBb
+	uVdJm+Z9iO2WjWUvggWK2ZVU89g42qZpt9pZbC343rKIxz3s1AdxMYBe8+Qiz8V6JPOaj/T/UfZ
+	3pzWBsMMJVVvz7zQNR5fk5btIsLpitUBmdc9G4LA0LL9NjsgCUPcSCSFi5IQJ72mbz/tKf9BZZd
+	5mcp0cVHRixK2EDeqTuA/x/bvNYDrNvb3nXxMcFUwB4oUDp7QeYwYY+3RTaT+oiWwinpJ8XXi9G
+	urzXl51QdmsjsZhH2b8uhk0yvf6zGMCL8ocfKb3s6wXzRdsrfR1p/9xqFxqoecOpyKu3ReNj6tg
+	q+thIlV14UA6JGz3TQi04t/CESSuGyQScXYwYmJmQ5IdW4qj1S4a3VYxIj/HRSGjX4FUnfrf+za
+	5UPk8jJ8q73FbmGHSo40KHNAjzGBGJeoeLgY4aMG6n4Opv7PU3rNKp7jdcU3xUu2ziHLV8ylAjy
+	fMPo68ZbD4S38+HTCCppc6bbpjU6B/BYcgyoHTND+Fg2sbrB7gUpYgCfKls12IoxT3LOEKz+eVs
+	xSq7HD8ddSVTiSM+G5USWE2AatvRgvHuV+ntWGB9pquKrEw=
+X-Received: by 2002:a17:903:190:b0:2f0:30ad:b9e4 with SMTP id d9443c01a7336-2f47bb09c77mr41603735ad.53.1797014228705;
+        Fri, 11 Dec 2026 10:37:08 -0800 (PST)
+Received: from penguine-hp-laptop15 ([157.15.88.34])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a364dsm23910895ad.49.2026.12.11.10.37.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 10:37:08 -0800 (PST)
+From: Swapnil Shinde <shindeswapnil028@gmail.com>
+To: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Swapnil Shinde <shindeswapnil028@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH bluetooth-next v5] Bluetooth: btusb: Fix RTL8723DE warm reboot
+Date: Sat, 12 Dec 2026 00:06:46 +0530
+Message-ID: <20261211183646.15826-1-shindeswapnil028@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261211091324.10309-1-shindeswapnil028@gmail.com>
+References: <20261211091324.10309-1-shindeswapnil028@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,151 +100,147 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAP-5=fVFFJdb2wcmgQzwAbigE1D71xOf67sJjYc6Nthawk5_JQ@mail.gmail.com>
 
-Hello,
+On Realtek RTL8723DE combo adapters (0bda:b009 / 10ec:d723), enabling
+USB runtime autosuspend puts the USB Bluetooth interface into L2/D2
+suspend while the PCIe Wi-Fi MAC remains active, wedging the shared
+power rail across a warm reboot when Bluetooth is toggled off mid-session.
+Additionally, btusb_driver omits a .shutdown callback, leaving Realtek
+firmware active across kernel_restart().
 
-On Fri, Dec 11, 2026 at 09:44:54AM -0800, Ian Rogers wrote:
-> On Fri, Dec 11, 2026 at 9:35 AM James Clark <james.clark@linaro.org> wrote:
-> >
-> > On 11/12/2026 16:40, Ian Rogers wrote:
-> > > On Fri, Dec 11, 2026 at 7:07 AM James Clark <james.clark@linaro.org> wrote:
-> > >>
-> > >> On 11/12/2026 02:29, Ian Rogers wrote:
-> > >>> LoadEvents() in metric.py scans model directories and their parent
-> > >>> architecture tree for any filename ending in ".json". Editor lockfiles
-> > >>> and backup files ending in ".json", such as Emacs dangling symlinks
-> > >>> (".#cache.json"), hidden files (".cache.json"), multi-dot backups
-> > >>> ("cache.bak.json"), or git mergetool backups ("cache_BACKUP_*.json"),
-> > >>> can crash LoadEvents() with FileNotFoundError or pollute the loaded
-> > >>> event set. Likewise, metricgroups.json files contain JSON objects
-> > >>> rather than event arrays, and leftover generated files
-> > >>> (extra-metrics.json, extra-metricgroups.json, legacy-cache.json) do not
-> > >>> define raw PMU events.
-> > >>>
-> > >>> Add reusable IsValidDirName() and IsValidJsonFilename() helpers along
-> > >>> with _iter_event_dicts() to filter filenames, check os.path.isfile()
-> > >>> before opening, verify parsed JSON is a list of dicts before reading
-> > >>> event keys, and prune empty or dotted/hidden subdirectories during
-> > >>> os.walk().
-> > >>>
-> > >>> Fixes: 6bd6c5ef6c7a ("perf jevents: Add load event JSON to verify and allow fallbacks")
-> > >>> Fixes: e205952db771 ("perf jevents: Validate that all names given an Event")
-> > >>> Signed-off-by: Ian Rogers <irogers@google.com>
-> > >>> ---
-> > >>>    tools/perf/pmu-events/metric.py | 105 ++++++++++++++++++++++----------
-> > >>>    1 file changed, 74 insertions(+), 31 deletions(-)
-> > >>>
-> > >>> diff --git a/tools/perf/pmu-events/metric.py b/tools/perf/pmu-events/metric.py
-> > >>> index 5a8418347fcb..c62d0f10948f 100644
-> > >>> --- a/tools/perf/pmu-events/metric.py
-> > >>> +++ b/tools/perf/pmu-events/metric.py
-> > >>> @@ -6,13 +6,70 @@ import json
-> > >>>    import os
-> > >>>    import re
-> > >>>    from enum import Enum
-> > >>> -from typing import Dict, List, Optional, Sequence, Set, Tuple, Union
-> > >>> +from typing import Any, Dict, Iterator, List, Optional, Sequence, Set, Tuple, Union
-> > >>>
-> > >>>    all_pmus: Set[str] = set()
-> > >>>    all_events: Set[str] = set()
-> > >>>    experimental_events: Set[str] = set()
-> > >>>    all_events_all_models: Set[str] = set()
-> > >>>
-> > >>> +# Generated JSON filenames written into the output tree rather than checked in.
-> > >>> +GENERATED_JSON_NAMES = frozenset({
-> > >>> +    'legacy-cache.json',
-> > >>> +    'extra-metrics.json',
-> > >>> +    'extra-metricgroups.json',
-> > >>> +})
-> > >>> +
-> > >>> +# Backup files created by git mergetool end in .json and would otherwise look
-> > >>> +# like valid topic tables.
-> > >>> +_MERGETOOL_BACKUP_RE = re.compile(r'_(?:BACKUP|BASE|LOCAL|REMOTE)_\d+\.json$')
-> > >>
-> > >> This is probably ok, but does seem slightly fragile and potentially
-> > >> incomplete. Could we not use git to report if the json folder tree is
-> > >> dirty? As far as I know we already pretty much require git as part of
-> > >> the build.
-> > >>
-> > >> Practically, I'm sure someone won't add any real metrics like
-> > >> "_BASE1...json", but at the same time other things like shell test
-> > >> discovery is vulnerable to the same problem, so fixing it here with a
-> > >> hard coded list doesn't feel right.
-> > >
-> > > Good point — a hardcoded pattern can't catch every possible stray file.
-> > > Two constraints keep us from relying purely on git:
-> > >
-> > > 1. Tarball/distro builds (including `make tarpkg`) and standalone runs
-> > >     like `tests/shell/jevents_bad_key.sh` don't have a `.git` directory
-> > >     (similar to how `util/PERF-VERSION-GEN` falls back when `.git` isn't
-> > >     present).
-> >
-> > Isn't it ok to do a bad build in a tarball build where someone has a
-> > dirty checkout? Seems like an unlikely scenario. I imagine files dropped
-> > in the tree would be mostly from development which implies presence of
-> > git. It doesn't have to be perfect.
-> >
-> > > 2. Filtering strictly to tracked files (`git ls-files`) would silently
-> > >     skip a newly added untracked `.json` file while developing new PMU
-> > >     events before `git add`, and we still need the structural/generated
-> > >     checks (`os.path.isfile()`, `isinstance(data, list)`, dotfiles, and
-> > >     `GENERATED_JSON_NAMES` for old->new in-tree bisects).
-> >
-> > Yeah that could be annoying, I didn't think of that.
-> >
-> > I don't know how obvious it would be if we added something like a readme
-> > in the json root to say "Only checked in files are considered for the
-> > build"? It's not such a different requirement than for source files, for
-> > those only ones manually added to the Makefiles are actually compiled. I
-> > suppose the nuclear option is to have a hardcoded list of json files in
-> > a Makefile that's passed to the generator script? That would match the C
-> > build rules, and could be less annoying than some of the obvious
-> > problems we've had with json file discovery. I don't think agents would
-> > have an issue with keeping it up to date. And that also solves a lot of
-> > stale build issues when there are deleted files, because you have to
-> > explicitly remove them from the list.
-> >
-> > >
-> > > How about a compromise: when inside a git worktree, have `jevents.py`
-> > > check `git ls-files --others --exclude-standard` under the arch
-> > > directory (only when `pmu-events.c` is actually regenerated, so zero
-> > > overhead on incremental builds) and emit a warning if untracked files
-> > > are present, while keeping the filename check as the fallback for
-> > > non-git builds / dangling lockfiles / bisect leftovers? Or if you and
-> > > Namhyung prefer keeping v4 as-is (or dropping `_MERGETOOL_BACKUP_RE`
-> > > and relying on the git warning), I'm happy to go either way.
-> >
-> > I would say a warning for git worktrees and no fallback at all for
-> > non-git. I'd prefer simplicity over other things like speed and
-> > completeness, but I'm also not that set on anything in particular.
-> 
-> Thanks for the review and the Reviewed-by! That makes a lot of sense -
-> simplifying this is definitely better.
-> 
-> For v5 I'll drop the backup-filename regex (`_MERGETOOL_BACKUP_RE`) and
-> multi-dot backup heuristics from `metric.py` and `pmu-events/Build`,
-> keeping only the minimal structural/bisect checks (dotfiles,
-> `os.path.isfile()`, `isinstance(data, list)`, `metricgroups.json`, and
-> `GENERATED_JSON_NAMES` so old->new in-tree bisects without `make clean`
-> keep working), and add a simple git worktree warning in `jevents.py`
-> when untracked JSON/CSV files are present under `pmu-events/arch/` (with
-> no fallback outside git).
-> 
-> An explicit Makefile list of JSONs is an interesting thought too, though
-> with ~1,015 files and the write-if-changed source manifest in patch 5
-> already handling deleted files, keeping discovery + the git warning
-> avoids extra churn here.
-> 
-> I'll carry your Reviewed-by on the unchanged patches in v5 and let you
-> take a quick look at the simplified patches (2, 3, 5) once posted.
+Disable USB autosuspend per-device for 0x0bda:0xb009 during probe (and
+skip the generic enable_autosuspend call at the end of probe), set
+HCI_QUIRK_NON_PERSISTENT_SETUP so turning Bluetooth off and back on
+mid-session reloads firmware cleanly, and add a .shutdown callback for
+0x0bda:0xb009 to clear remote wakeup, reset the controller, and stop
+USB URBs cleanly on reboot.
 
-Actually I've added this (v4) to the tmp branch.  It'd be easier if I
-merge it with James' tag and follow up separately.
+Cc: stable@vger.kernel.org
+Signed-off-by: Swapnil Shinde <shindeswapnil028@gmail.com>
+---
+Changes in v5:
+- Rebase onto current bluetooth-next master.
 
-Thanks,
-Namhyung
+Changes in v4:
+- Scope btusb_shutdown() to 0x0bda:0xb009 so Intel, MediaTek, QCA, and
+  Broadcom controllers are unaffected; leave untested 2ff8:b011 unchanged.
+- Skip usb_enable_autosuspend() at the end of btusb_probe() for
+  0x0bda:0xb009 so probe does not undo usb_disable_autosuspend().
+- Drop usb_enable_autosuspend() from btusb_disconnect() so unbinding
+  does not switch the device into runtime "auto" mode.
+- Drop udev->do_remote_wakeup = 0 from btusb_shutdown() to avoid
+  unlocked bitfield writes and USB-core wakeup bookkeeping drift.
+- Keep calling hdev->shutdown() via BTUSB_NEEDS_SHUTDOWN_RESET even after
+  userspace closes hci0: gating on HCI_UP or omitting the late reset
+  reproduced the -71 / -EBUSY warm-reboot failure on 0x0bda:0xb009.
+- Verified system suspend/resume (S3/s2idle) alongside cold boots and
+  consecutive warm reboots on 7.3.6.
+- Add Cc: stable@vger.kernel.org.
 
+Changes in v3:
+- Shorten commit title to satisfy the 80-character gitlint limit.
+
+Changes in v2:
+- Use per-device usb_disable_autosuspend() in btusb_probe() instead of
+  mutating module-global enable_autosuspend.
+- Set HCI_QUIRK_NON_PERSISTENT_SETUP for 0x0bda:0xb009 so firmware is
+  reloaded cleanly across userspace Bluetooth off -> on toggles.
+- Guard hdev->shutdown() with if (!err) after usb_autopm_get_interface()
+  in btusb_shutdown().
+- Confirmed across cold boots, consecutive warm reboots, and runtime
+  radio toggles on RTL8723DE with stock rtw88 (no rtw88 changes needed).
+
+Full dmesg logs and reboot state test matrix:
+https://github.com
+
+diff --git i/drivers/bluetooth/btusb_main.c w/drivers/bluetooth/btusb_main.c
+index c18844e..8275e59 100644
+--- i/drivers/bluetooth/btusb_main.c
++++ w/drivers/bluetooth/btusb_main.c
+@@ -1018,6 +1018,7 @@ struct btqca_data {
+ #define BTUSB_HW_SSR_ACTIVE	17
+ #define BTUSB_WAKEUP_BROKEN	18
+ #define BTUSB_RESET		19
++#define BTUSB_NEEDS_SHUTDOWN_RESET	20
+ 
+ #define BTUSB_PROTO_LEGACY	0x00
+ #define BTUSB_PROTO_H4		0x01
+@@ -2157,6 +2158,7 @@ static int btusb_open(struct hci_dev *hdev)
+ 	}
+ 
+ 	data->intf->needs_remote_wakeup = 1;
++	set_bit(BTUSB_NEEDS_SHUTDOWN_RESET, &data->flags);
+ 
+ 	if (data->proto == BTUSB_PROTO_LEGACY) {
+ 		if (test_and_set_bit(BTUSB_INTR_RUNNING, &data->flags))
+@@ -4740,8 +4742,14 @@ static int btusb_probe(struct usb_interface *intf,
+ 		hdev->reset = btusb_rtl_reset;
+ 		hdev->hw_error = btusb_rtl_hw_error;
+ 
+-		/* Realtek devices need to set remote wakeup on auto-suspend */
+-		set_bit(BTUSB_WAKEUP_AUTOSUSPEND, &data->flags);
++		if (le16_to_cpu(data->udev->descriptor.idVendor) == 0x0bda &&
++		    le16_to_cpu(data->udev->descriptor.idProduct) == 0xb009) {
++			usb_disable_autosuspend(data->udev);
++			hci_set_quirk(hdev, HCI_QUIRK_NON_PERSISTENT_SETUP);
++		} else {
++			/* Realtek devices need to set remote wakeup on auto-suspend */
++			set_bit(BTUSB_WAKEUP_AUTOSUSPEND, &data->flags);
++		}
+ 		set_bit(BTUSB_USE_ALT3_FOR_WBS, &data->flags);
+ 	}
+ 
+@@ -4829,7 +4837,9 @@ static int btusb_probe(struct usb_interface *intf,
+ 			data->diag = NULL;
+ 	}
+ 
+-	if (enable_autosuspend)
++	if (enable_autosuspend &&
++	    !(le16_to_cpu(data->udev->descriptor.idVendor) == 0x0bda &&
++	      le16_to_cpu(data->udev->descriptor.idProduct) == 0xb009))
+ 		usb_enable_autosuspend(data->udev);
+ 
+ 	if (data->proto == BTUSB_PROTO_LEGACY)
+@@ -5110,10 +5120,41 @@ static void btusb_coredump(struct device *dev)
+ }
+ #endif
+ 
++static void btusb_shutdown(struct usb_interface *intf)
++{
++	struct btusb_data *data = usb_get_intfdata(intf);
++	struct hci_dev *hdev;
++	int err = -1;
++
++	if (!data || intf != data->intf)
++		return;
++
++	if (le16_to_cpu(data->udev->descriptor.idVendor) != 0x0bda ||
++	    le16_to_cpu(data->udev->descriptor.idProduct) != 0xb009)
++		return;
++
++	hdev = data->hdev;
++	data->intf->needs_remote_wakeup = 0;
++
++	if (test_and_clear_bit(BTUSB_NEEDS_SHUTDOWN_RESET, &data->flags) &&
++	    hdev->shutdown) {
++		err = usb_autopm_get_interface(data->intf);
++		if (!err)
++			hdev->shutdown(hdev);
++	}
++
++	btusb_stop_traffic(data);
++	usb_kill_anchored_urbs(&data->tx_anchor);
++
++	if (!err)
++		usb_autopm_put_interface(data->intf);
++}
++
+ static struct usb_driver btusb_driver = {
+ 	.name		= "btusb",
+ 	.probe		= btusb_probe,
+ 	.disconnect	= btusb_disconnect,
++	.shutdown	= btusb_shutdown,
+ 	.suspend	= pm_ptr(btusb_suspend),
+ 	.resume		= pm_ptr(btusb_resume),
+ 	.id_table	= btusb_table,
