@@ -1,110 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981269;
-	b=pONQk+q3bO4pBuC08FK8AA9X4RFgmfbWYVsW3himZbGFlf0DJi4RQGXiTgPj6rDdRTNL
-	 TO/A28vBbj0MdNVvRA0OMDX7Z1dhlym//Mm7VuuxAo9r2iW/HZix6zNdFSTnMYv7t4hvV
-	 kV05WUvAxbF+GjOTS0qAFgKvfI7AYvjMPAw6oS3nX0EWnKi/7/ZKA8ljcs43ETPc/tm8K
-	 uDv57ytOuGFqvL7meZXkxe9TgFIDltUWPhhxG2guYF8Fk7vBeQ9+XIm6VWXeqln0L5Pm3
-	 HBFcwyUWCW/ggnlHFvMiuZFqQocrDqAhA2B8zn3rpslJ0+2DgrwzRHUBNuj3HJc7Hwg==
+	t=1796981313;
+	b=E9nmROCNdgYmBxQSQQ24xDDXhm5blpXkRhijIxKEihIcP0aFugB97nrGqqNW+elYL+/j
+	 Fy/2TUWn4pKlVh9pfE9jOr1jRYFzK3Qu2l5SNoH75L6isWMGqneRNyL05ME63Mzk/ppLS
+	 JSdAw8tISyGaToknHxHJPwam/pLL9WA9B7PGqg+9rLanNEri8JMYIqLcMOSlOD/b0okHv
+	 0BmF3OLsBlL6BM0HmNiQpkOufNfcm7ju7eUYUX0PjcRw6QzFLeQP0at0FojQFLB14UkiT
+	 8Zhp3fafQNZ+Mr3Y4vVR+fzXmDG3GjMJI/zOVDxngTybtyOFK1zfbMlZcqJNVZB0m5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981269;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=KndW1PI3t+PZwLEmxDUZovGnQP6gX084phiR/0zV8I0=;
-	b=EHj0DuQJg353QnAYSmU0YRNXSF12U5oX/kmZJKEV5ioLQ1hyQE7t9lnI7xzoTZfrVbYD
-	 ss9RfmZNnV/YpKqWM4WKK5canWBa6zDW0HFzzYZnpL63neyfd3e7wKx2yfMioqCgoHKhf
-	 BjFOL8hB7xldPewRc6fxH1eqniIukbQLbtrqRbjyczu99p3rVhxWyipNHhQLAgjEZcoZn
-	 67uVq333472h7bWnPnA+fBr9y14TlMszmaMTcl8G8md4+DEPAuKN+jSiEuNUJvXvKQocd
-	 Z9BOH1OUUu20UZYWVxGwyQXbDLeZrCopCinoDBUjbREeFgiiNenINJFgiAlFbMndACA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981313;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=qH9HbK5KpMGkJJFCRGaRAqJawbiB7rVwTy9LSJ/Z9sE=;
+	b=EYiUzQ+PR9p4S3OVN1yH333TzTuLyJNHqbgKsZdmrCDlMcmMwRo8W6udmJY7YYgTY5Iq
+	 PHSZO6F5TYFNWuFLKAynqwyh+otgVgOy/pQo3SLpGkSxPUfZ35jz9xGLoIKmCFBwqCCHP
+	 Uvi2jh8j37tS9vEuu2qGSr+8Ww8yyaVoRxtkakw20H3eNXk12KcCHsCSC6Ne7jpegJeZd
+	 4xv/6aECbPOGeyau3BKnVrEXy1ywboAq78CFPAdr94sCfNcxu+YU42r0/ma6cj3znUAmC
+	 cz9ScDe0G/VeMGI/keDe0L8epTZi7yzJVV5gZs8qlAmbp1t6nY8nq/QhzoJOyTgqTsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BMYAMnRJ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AV66S471;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mSrkxZNN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF139606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:27:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF139606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E4F3606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:28:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BMYAMnRJ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AV66S471
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pUQp3513016
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:27:48 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	KndW1PI3t+PZwLEmxDUZovGnQP6gX084phiR/0zV8I0=; b=BMYAMnRJOz+P9gbW
-	T4P//WAW5nWZWdM3SLqty5iPlsPKw8/F3CoUxgNvugKkEgKUtsWtwbrMMflzLAL0
-	1hQLMFuAkpGce9R9zFkRk0k/7ED6BZcAy4zyd2o4hvMopZ/x+nAnWuZzG5WB+v/F
-	q7YOlnDm3I7bmJ3v4v4rxsKQKNUlZn9piqzPDbnfwkyu84JpBX/A5kO4sfuSmoCA
-	GWALrxEC/PqJxH0VbgrPX4jjatx98dfHslAnhRyiPOmAyykAQ/kgGSzrenU50pOv
-	SeAY7zRSYDlvh4rVShnGvJwa4/gX4BXccPLuDZdXUsQ7vct87DTBMK3oqfCe9kRs
-	mogWSQ==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg2hdana5-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:27:47 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b7f8421792so563897a91.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:27:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796981267; x=1797586067; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KndW1PI3t+PZwLEmxDUZovGnQP6gX084phiR/0zV8I0=;
-        b=AV66S471dNcSA/Lt8bpIbZJkJxYsDyy7BrcoLEmlIvWB2XZK49S9Ethy8vA+GJbeyM
-         tX96GxEmOzdP1tgznUT6WEwvO+3H1tJ6aMX6qGHoDUGi14RApGFKYffMxbHg47W7wyU+
-         fNKMzKbjcg8RVx3GkYbxmLrZwuX3g9reVAXnmswzVlmfmFLWv5pstgUsLlWIjdqA0QUM
-         tOjJYerXZmowx3YU7SR/dYbsvyfwBCGebugkPhdGfAUqrh86byMYeQl5/LCwOf54GW/c
-         GjIU4SI/OzLeQkoIHrPXwqrERIiBvNZLEFZDu0zU1TdZlqXK5NwCW1axcPp38Zr6QSVR
-         QR0w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796981267; x=1797586067;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KndW1PI3t+PZwLEmxDUZovGnQP6gX084phiR/0zV8I0=;
-        b=RCeKvrGtzlIgABYz6i6NPGMyScLcL2dVk76vNSr9Hym9mEke+8L4AC4oEdklFWsLAX
-         uRnQ1oBnav6m3wHG3Xo0xSVt9NnpowfHCknSWmYyHC42rFrq6r7EQN4Xib3tKJ6DOf2u
-         RdDaobzetiEX+V4wesrI1JhGyvZThGEGmV4AuYeqoreXGjyZk7HnVkj6UPquy8DEFVx6
-         SX8Z/wNuL4koKwAtlTtTtOwsj1MNt67ANSpBCDh4nG2GlBrfOVP2b8lP4d8ybuS0moG4
-         Oa0IaumMjocuXwg/XkAjcWozgSGagug7xWqJ2/f58tjRtqeWTXCYU58cJA7Wa+nOFTAo
-         LBqg==
-X-Forwarded-Encrypted: i=1; AL+hErF7TxkGcYu9LFIFf3sjJKl+FGGYdy1pd3w5YaTQ54q/kVX+V4kRPR7VHhq61KDqHKFd6Qk1DHllbGkFS3g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGw1HKv0SU8TfU6HUgumDjjEUMvTBQhdCiInfVvltwKjijbZ9jV
-	LxHDdFfM4M3SeOzpJjNuwzbrSO5t7EjdIWO9pukWpSMB/6Knwpy3GY1DUZZVFafUEVwWTfIpY4S
-	sccyo8BYE5kr8rz7aRzNnJVincfh0IRw4GvWCQAnwTVp1O5wkPAR0bU595B9ZKnysiPg=
-X-Gm-Gg: AZFdTZd3ZNyJGJnggUiWpyKyY/octrcPuZ8cTSKIjF6OFA1BBK0RHIKVwE/uJAgExnn
-	Qi42Lzk63HnmuFvV4KwmhzTC3atW4JfjCzP7OYQTGmhaQwJOX9ipVG9GxwAg/LYXfx5M10eOobO
-	i7WA/D63OZbpwEtOal9O/5i4RHQSl6rPaCvSHwSYQ4ntXnKcdFFc6m4c8P/Aziy3TA03T9Cateb
-	sRVKJNnyzkoJ8VNTTEt0zZ6qQsjmdxxGBIXKdvZpHKzJze+X9tuzXSTe3BpWuqTsb+IghlaPQlu
-	W02J4A9JTjz/TjC1Ol4dHRzzU4Lc9c16g937CrbYZeE0SYKfCithoGl11CGhnpn7tiHcOKHUYZv
-	6XtTJzaHtgfcWTwOHjB1BcR95aQi5obEqb2QHpD/Dhyd1ggUMEDi9gGsoYmzLRnHwni7x/Y8t/c
-	flOA==
-X-Received: by 2002:a17:90b:4d83:b0:3b5:d3fc:20ef with SMTP id 98e67ed59e1d1-3b8ba41fcf4mr1666311a91.6.1796981266730;
-        Fri, 11 Dec 2026 01:27:46 -0800 (PST)
-X-Received: by 2002:a17:90b:4d83:b0:3b5:d3fc:20ef with SMTP id 98e67ed59e1d1-3b8ba41fcf4mr1666293a91.6.1796981266291;
-        Fri, 11 Dec 2026 01:27:46 -0800 (PST)
-Received: from [10.218.18.30] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f24575b4sm1307346b3a.36.2026.12.11.01.27.42
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 01:27:45 -0800 (PST)
-Message-ID: <a2eb7bb0-7e45-4492-8621-2ed7aba4177d@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 14:57:07 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mSrkxZNN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29C5E1F0093B
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:28:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796981313;
+	bh=qH9HbK5KpMGkJJFCRGaRAqJawbiB7rVwTy9LSJ/Z9sE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=mSrkxZNNxpJqa9Fe5mHbx2JieJFFo3AvFULZTqor7OgApOZe3DwazoNHyauHNi7rA
+	 emJohFNCCB0q5CcGDBbOpJcqNm1XuARGI/myDA5n/LCAKMO7ipWst7EFsav2ZFLIoc
+	 S9amYuZxplF5um3/E1UMogwBg3B847tT+iJhIS+dkgiE54xYIC3vpG2OdK/QHI60Tf
+	 +8DwYmofbHW8vJtpOnmRUL+YeI+6lGmIvxxVJXgynmt8VQgWkAGRVUn2ooTSuAMa8O
+	 bdQ7ZLlHxXXQQzBNDefhvOA37KJ/aLbeHvjUTZhvAws9eT++w0gRmJY1aJoccJoviQ
+	 p1Z656QAU9vyw==
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6bc91681ccbso744558a12.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:28:33 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFkeBskV4ynaJEI+mZtAbIQjUxqU6M5bc9xt7ysPdsV0XAfB3mNUflQfsaDVnmR1nNOM99ZlH0f1pTYGrU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFXT1iNl2LT6ufDw+3clULvCVsqqwWlB/LrM6FOkw7PxhfY9pV/
+	wEYl4hvygB1I59GNimme2oOwCJY2XijrxclMEGDuiz+znyRPjDE/sfA6/O3ODmNSotw0QandoYm
+	EaLMSSEUFNKY+iufkIgboW3/cpppizYg=
+X-Received: by 2002:a05:6402:13cb:b0:6bc:4863:5704 with SMTP id
+ 4fb4d7f45d1cf-6c16d360ec2mr1315974a12.31.1796981311761; Fri, 11 Dec 2026
+ 01:28:31 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,100 +59,158 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] amba: Fix driver_managed_dma check
-From: Ketan Kishore <ketan.kishore@oss.qualcomm.com>
-To: Robin Murphy <robin.murphy@arm.com>, joro@8bytes.org, will@kernel.org,
-        Russell King <linux@armlinux.org.uk>, gregkh@linuxfoundation.org,
-        rafael@kernel.org
-Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
-        Will McVicker <willmcvicker@google.com>, driver-core@lists.linux.dev
-References: <20250425133929.646493-1-robin.murphy@arm.com>
- <5798db8e-4c26-4208-ab65-16ff3ad4d446@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <5798db8e-4c26-4208-ab65-16ff3ad4d446@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: Mqf8d3r4cfQRyzUtqLTJkUPn4SuCXtym
-X-Authority-Analysis: v=2.4 cv=RYUFmFtv c=1 sm=1 tr=0 ts=6b1bc213 cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=NDX_3o54rcHsfE9-pOYA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-ORIG-GUID: Mqf8d3r4cfQRyzUtqLTJkUPn4SuCXtym
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAzNyBTYWx0ZWRfX2caClTuCpb9z
- WfBAGTqzXOwX2do/P+S6S+hre2/jZJNb5ZRq/RoUTYe8NbIw6vCnu4v9tl5ygqx/fC6kn8XcSgx
- HFQsSxg1np2nfXICe0tGZ6AgsybSHnlfF8OZpiZBsVvmDmFvLL9zbnhkTJUIkWn4UrRy4K9t3XM
- uHuM2w216NTfeFBj1KLytxZLiED18iCeyuCVPIMeK34G9F9ChSqPUTI7d1U6/G67AV/66B7Ot5C
- Lo13WDSpqZGWBCwKhNL7kAyIZ6HrQlnNF038g7HYah1XWnLgUoZVojwQ13vyuXvlQwZL0d5pRPA
- pC3gPTZztLtBzmOknWqdNGAsVa8yoMNlcDek89jh/t9Odx21Vmyxn8srG4Ji3sIZ5pdykqFEPCt
- 81IgNe+TNe0x0cK6irQGnohzr0XrvyIyE/gtKA0FFR0zYk7c8VcMzfxwZwHa8DDnSqevYRrJyDl
- LWdNkbbCie0OgYrFYVg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAzNyBTYWx0ZWRfX5PlPkFYW1WSQ
- yWim1zKglTEraNLj8kOsxSkpnJZS8HTJv7WHqyXdf1pinO0T485xKpPpnX1WqciOqe09G0XGdLr
- B39zVaNWZw3XOy2ynTFlsSYsCliEm40=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0 clxscore=1015
- impostorscore=0 adultscore=0 suspectscore=0 priorityscore=1501 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110037
+References: <20261203025641.2002830-1-chenhuacai@loongson.cn>
+ <77279163261f17aff1ced93152c4ca5d68102c85.camel@xry111.site>
+ <CAAhV-H6=h-7bi=t9AqOyVK0xbuOY66qXYazWiPqWLpnc-S_6Eg@mail.gmail.com>
+ <cd076e4f-5bdf-98ee-3074-3c0f51d1dd64@loongson.cn> <091ad7fd9efa362f0983d69096212c6509b0e9f9.camel@xry111.site>
+In-Reply-To: <091ad7fd9efa362f0983d69096212c6509b0e9f9.camel@xry111.site>
+From: Huacai Chen <chenhuacai@kernel.org>
+Date: Fri, 11 Dec 2026 17:28:18 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H7Ddf3dQUra33BPsckHEGvzbe-G4V9AMoZrSGMpXQOyQg@mail.gmail.com>
+X-Gm-Features: Aa3M54q4DPRodeB83cwstB6l2-8ISvHY_iDsMb-SkbjzKQ76qUFj6J4aWW6gqGU
+Message-ID: <CAAhV-H7Ddf3dQUra33BPsckHEGvzbe-G4V9AMoZrSGMpXQOyQg@mail.gmail.com>
+Subject: Re: [PATCH] LoongArch: Detect WriteCombine (WUC) instead of config
+To: Xi Ruoyao <xry111@xry111.site>
+Cc: zhangtianyang <zhangtianyang@loongson.cn>, Huacai Chen <chenhuacai@loongson.cn>, 
+	loongarch@lists.linux.dev, Xuefeng Li <lixuefeng@loongson.cn>, 
+	Guo Ren <guoren@kernel.org>, Xuerui Wang <kernel@xen0n.name>, 
+	Jiaxun Yang <jiaxun.yang@flygoat.com>, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+Hi, Ruoyao,
 
+On Sun, Dec 6, 2026 at 1:49=E2=80=AFPM Xi Ruoyao <xry111@xry111.site> wrote=
+:
+>
+> On Fri, 2026-12-04 at 09:42 +0800, zhangtianyang wrote:
+> > HI, Ruoyao
+> >
+> > =E5=9C=A8 2026/12/3 =E4=B8=8A=E5=8D=8811:09, Huacai Chen =E5=86=99=E9=
+=81=93:
+> > > On Thu, Dec 3, 2026 at 11:08=E2=80=AFAM Xi Ruoyao <xry111@xry111.site=
+> wrote:
+> > > > On Thu, 2026-12-03 at 10:56 +0800, Huacai Chen wrote:
+> > > > > PCIe host controller from Loongson-3B6000/3C6000 and newer revisi=
+ons
+> > > > > of LS7A2000 supports WriteCombine (WUC) now.
+> > > > We've accidentally enabled WriteCombine in AOSC OS kernel configura=
+tion
+> > > > and we still observed display artifacts with AMD GPUs and crashes w=
+ith
+> > > > Intel GPUs on 3B6000/3C6000.  I don't think this is real.
+> > Thanks for the report. The symptoms you observed with WriteCombine enab=
+led
+> > are real =E2=80=94 but they are not evidence that WC is broken on Loong=
+Arch. We have
+> > root-caused this class of issues on 3C/D6000.
+> >
+> > x86 write-combining (PAT WC type) comes with architecturally documented
+> > drain events (Intel SDM vol.3A =C2=A711.3.1): LOCK-prefixed instruction=
+s, reads/
+> > writes to uncached memory, interrupts, SFENCE/MFENCE =E2=80=94 all flus=
+h the core's
+> > WC buffers. Note that every atomic RMW on x86 is LOCK-prefixed (lock xa=
+dd/
+> > cmpxchg, or implicitly-locked xchg) =E2=80=94 there is no un-locked ato=
+mic RMW on
+> > x86 at all. So every mutex/atomic handoff in userspace incidentally dra=
+ins
+> > WC buffers, and the kernel doorbell MMIO write (a UC access) drains the
+> > submitting core before ringing. Mesa therefore never needed explicit fe=
+nces
+> > except in tight same-function windows (e.g. the mfence in the amdgpu
+> > user-queue submit path).
+> >
+> > LoongArch expresses WC via the page-table MAT field as WUC (weakly-orde=
+red
+> > uncached). Now, the hardware implements the fine-grained dbar
+> > hints, so ordering-class barriers do what they say =E2=80=94 and nothin=
+g more:
+> >
+> >    - C11 release/acquire compile to ordering-class "dbar 0x12/0x14";
+> >    - atomic RMW lowers to amadd_db / LL=C2=B7SC with "dbar 0x700" (LL/S=
+C
+> >      same-address barrier);
+> >    - none of these drain the WUC write-merge buffers;
+> >    - completion-class barriers (like dbar 0, i.e. kernel mb(); or wmb()=
+ =3D
+> >      dbar 0x0a) guarantee the buffered writes are pushed out.
+> >
+> > For the issue you observed, the cause is that CPU writes to WC-mapped
+> > VRAM/GTT (command buffers, shader code, batch buffers) may still be sit=
+ting
+> > in the core's WUC merge buffer when the GPU is signalled =E2=80=94 eith=
+er by a
+> > doorbell/userq ring, or by another CPU whose release/acquire handoff do=
+es
+> > not drain the writer's buffer. The GPU then reads stale data: exactly t=
+he
+> > display corruption you saw on AMD, and the same structural failure appl=
+ies
+> > to the Intel driver stack. (Kernel-side LoongArch is mostly fine becaus=
+e
+> > device-facing wmb()/mb() are completion-class on LoongArch; the risk
+> > concentrates in userspace UMDs.)
+> >
+> > We prepared Mesa patches that add a completion barrier ("dbar 0", guard=
+ed
+> > by DETECT_ARCH_LOONGARCH64) at every CPU=E2=86=92GPU-visibility boundar=
+y.
+> >
+> > This kernel change is a forerunner and does not force WC on. The platfo=
+rm
+> > will carry one firmware bit indicating whether WC is supported/validate=
+d on
+> > that machine; actual enablement is deferred until the ecosystem
+> > (userspace fixes
+> > like the above, validation on 3B6000/3C6000) is mature; and it remains
+> > user-tunable
+> > =E2=80=94 LoongArch already supports the "writecombine=3D" kernel comma=
+nd-line option
+> > and CONFIG_ARCH_WRITECOMBINE, so distros and end users keep final say.
+> >
+> > So there is no forced behaviour change: default stays conservative, the
+> > firmware bit only opens the door when the platform is ready, and anyone=
+ can
+> > override it locally.
+> >
+> > We believe WC is worth having on LoongArch =E2=80=94 the GPU performanc=
+e gap
+> > between cached-UC and WC mappings is significant =E2=80=94 and the righ=
+t path is
+> > to fix userspace, not to keep WC off forever. Other feedback and testin=
+g
+> > is very welcome.
+>
+> I agree but the general policy of kernel is not to break the userspace
+> (even if the userspace only "happens to work").  IMO it's better to
+> change the CONFIG_ARCH_WRITECOMBINE option to tri-state (off,on,auto)
+> and explicit state "auto" can be only used if the userspace is fixed,
+> and "on" can be used if the userspace is fixed and the hardware is new
+> enough.
+Three kconfig values with three cmdline values produce nine
+combinations, I think this is too complex and unnecessary, so I remove
+the kconfig options and keep the cmdline.
 
-On 8/27/2026 3:43 PM, Ketan Kishore wrote:
+For "not break the userspace",  as far as I know, the IOCSR bit is
+written by BIOS, it will keep as 0 for a very long time even if
+userspace is fixed.
 
-> Hello Robin
-> 
-> We faced this issue with amba_dma_configure race internally as well:
-> Call trace:
->    amba_dma_configure
->    __iommu_probe_device
->    probe_iommu_group
->    bus_for_each_dev
->    iommu_device_register
->    arm_smmu_device_probe
->    platform_probe
->    really_probe
->    __driver_probe_device
->    driver_probe_device
->    __device_attach_driver
->    bus_for_each_drv
->    __device_attach
->    device_initial_probe
->    bus_probe_device
->    deferred_probe_work_func
->    process_scheduled_works
->    worker_thread
->    kthread
->    ret_from_fork
-> 
-> We raised change for this based on already merged changes that fixed the 
-> same TOCTOU race for the platform bus in
-> commit 95deee37a123 ("platform: Fix race condition during DMA
-> configure at IOMMU probe time") and for fsl-mc in commit 152f33ee30ee
-> ("bus: fsl_mc: Fix driver_managed_dma check").
-> Link: https://lore.kernel.org/all/20260825-iommu_races- 
-> v2-1-49de6de71357@oss.qualcomm.com/
-> 
-> We later found this change you raised which was never merged.
-> Can you please help to revive and take this change forward for merge.
-Hello Robin
+Huacai
 
-Can you please help check this or provide some insight on this.
-We are able to reproduce this quite often on internal devices.
-Would appreciate any comments or feedback in case any improvements
-are needed for this patch.
-
-Regards
-Ketan
-
-> 
-> Reviewed-by: Ketan Kishore <ketan.kishore@oss.qualcomm.com>
-> 
-> Regards
-> Ketan
-
+>
+> There's also a possible subtle issue even with the barriers fixed: in
+> Mesa we have:
+>
+> #define p_atomic_cmpxchg(v, old, _new) \
+>    __sync_val_compare_and_swap((v), (old), (_new))
+>
+> This will be compiled to LL-SC (unless -mamcas).  I hope Mesa does not
+> use p_atomic_cmpxchg on device memory because our LL instruction has
+> unpredictable result with WUC (anything other than CC per the manual).
+>
+>
+> --
+> Xi Ruoyao <xry111@xry111.site>
