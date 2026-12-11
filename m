@@ -1,78 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.108
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797016343;
-	b=tv1N764s4ijQgNSuxLkuEgwWKCi7Z2pW5mIELje3E2myvSS8uJLGQyECXWdwsLQWyPSY
-	 Py0HCU/+f/Yuh5MzJRZublBlnMOo0ZW904nPwADZ78+pxdmfc0T0wWMVar0jHyqzK/Y34
-	 4fAVVDNvoPtwjlqRAbQ0oeQv9VgOp0Hh+X/shVwlrw9F9Jil3FkqdjrZIR3UjKpw7yinq
-	 UcewNyuEx7IZqiVGYjliQXs7LzvsS82IwVN7c1p0jX5K47skZ/y1dQCn2dyBKmBhxCNxA
-	 a8OBFdkihjXiXjyGWhFMGiGMq4OKq/3kru3cQCV70LzNVi+S9z3WhUjtXBB8tstrAbQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797016343;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=3NK+EdsHme0fKMbB0Soa0ZE5pInrZEANbXTS+Vr3isc=;
-	b=3A3NAoG/SoIIe4z17N8oClFL0WePE6wQ6G6qrgQkyDJ6huszG1icDt1KSUJWkp4M19VV
-	 XhS+WaM/B25Be7LQaXTHKZ11IugGG2Ql7RQCgG50NJTxAo/mkqJ1yF0Mycq1aPxVWo+Sm
-	 dMiW3I7+f5sybOUeEou/uByOMGWM/lylYTDkowKXN9Dsvf03eWX3ixd4a+a1n5KvcXMiD
-	 0HWSgxy0XTJkxLJpy0HsxasdY2QxfOp7qFhofTcRBBkjrhb+olRzkhTzkn1iGNu5EOfMV
-	 hSkJ+dqjkhMWePPtze9f2s5rQd5pnIaXA7j7Xgkn4X97Blqg1QnAbcI+c1Hx20YOVuA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=onurozkan.dev;
-	spf=pass smtp.mailfrom=onurozkan.dev;
-	dkim=pass header.d=onurozkan.dev header.i=@onurozkan.dev header.a=rsa-sha256 header.s=protonmail2 header.b=qfHWa10U;
-	arc=none smtp.remote-ip=109.224.244.108
-Received: from mail-244108.protonmail.ch (mail-244108.protonmail.ch [109.224.244.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797016364;
+	b=mGtGvqRNANpTmcSI4+sb986WI9qHwUq2lvcnWLXvlqlRMCZ3olVS/IjKgUQuK1EvTP7n
+	 n18holbOtaYLaEJT8sIH3CZjOoxOc3a+NOJvvBqv9lAGAfU1NA7Lirmhv3zJKM5psr1uW
+	 6ycVK+UO4KkQxwQlHyQIeKyzv+JgQALKPR7JJC3DFtUHwPNrS1DvRBbBRNAzYTeMljHvC
+	 OOOtqimbiFyzLVPmw5W4EkkfT/yX/XbcWRoau9GdksEId+gHaafflQSqjqmdnyktE5pLw
+	 o+lKiKt29Q4VOEi3os6zZao7C6S07Bizb+y1F0eyKEQk6NrYEVdllZ80vzX45c506rQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797016364;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=RPj7TvzOnqkc1juXfTxiC/kjxufVZz9gQobhfFx4RiY=;
+	b=T8QeM7RF2PFeH+XxJYjX0QYVX/5rLcXTLHm2Keqor3N5illVW9NnBQ8c8I5at8oVo9s1
+	 uT/ApVGyCSHiPJKgM9YDaGETMZCYAWKLPaxnr46b/xjIZ8AlaoH2og+m1rx6tgZWiz6tB
+	 y/NoWC1VpOVRipn3HCYDRi39ivPQQNGtnkVipOyZuJ+yrXbzyEKvPQwVbLsRs6XAFzDH/
+	 0nsGr6QJ5Bjs9yXXIUUD5Dp5Q0st+mH3ZgF7Q0jyrQND1XJ8qTYKAQU/xWGn7EZbfwIUz
+	 cGC7OhuFJdoYRGCpnouJ7VnQBHhAvqYIxLVo91qkyAOvF7TPjX8E9sX4p704cmO+hqQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EsDjZjpv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB4EF606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:12:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB4EF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=onurozkan.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=onurozkan.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CFE0606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:12:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CFE0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=onurozkan.dev header.i=@onurozkan.dev header.a=rsa-sha256 header.s=protonmail2 header.b=qfHWa10U
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=onurozkan.dev;
-	s=protonmail2; t=1797016339; x=1797275539;
-	bh=3NK+EdsHme0fKMbB0Soa0ZE5pInrZEANbXTS+Vr3isc=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=qfHWa10U197gfkViABR6yclHz94NUuH/62gJ+KH73G8N4pWpN96c9HYw2JYjoFsTf
-	 ezft8S4NSk3Kje5lxO1qgjpD8D11zT3ZclrVTKQO+CGiSDEZ4IetVtiJme/9Gu6sVj
-	 8MHTzIw271+03EeHepfXRMwRVTbB7WzRpTmNwbLaypBTUwGyOt632Gqcja81rzWCKs
-	 sZjXR/MUWk7JnEyRBDYPqkWyEUyhpSqmhiskFg8H4dO5HHqNOuxDpk2jnJ5SAl6OdA
-	 L37tG17H6F90jllCYjXFR6L5bFn4gvFXhMMTvs2A+Q2M6fo9xLt/z2Jq8OokMsDOP2
-	 fYrXpvRpzYsJw==
-X-Pm-Submission-Id: 4jmK2Q5QK4z1DDrM
-From: =?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>
-To: Alice Ryhl <aliceryhl@google.com>
-Cc: Tejun Heo <tj@kernel.org>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	John Hubbard <jhubbard@nvidia.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	stable@vger.kernel.org,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>
-Subject: Re: [PATCH v5 0/5] workqueue: OwnedQueue and ScopedWork
-Date: Fri, 11 Dec 2026 22:12:10 +0300
-Message-ID: <20261211191212.27752-1-work@onurozkan.dev>
-X-Mailer: git-send-email 2.51.2
-In-Reply-To: <20261211-rust-workqueue-v5-0-c9f03cb01d5b@google.com>
-References: <20261211-rust-workqueue-v5-0-c9f03cb01d5b@google.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EsDjZjpv
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-54492d8a988so63491cf.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:12:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797016363; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bb7733IMpyvsK/OqwESg/hcJEw89nLKqGshYaCsAdaWp3/eZT2Cus4nCP0haDyAMqn
+         6plFsRr8YMc9LsLfsMg6gOP04isVMfeIbCsA6QYVKCUE+4PJMxeZwTQPrw4iChOqJXvh
+         a/VHXKMnSJ0ZNG+SloJjm/eP8UsIjJv9mK+9bnZ/A2NdpumB3vlxwKWKUlfbUbdWnKS1
+         lnksbvgii2MAdpbaMhVsWbwXvggN8Yh9IUlj1BPwuh5JNfILmrJDN3vEQqfDey3ATXgI
+         L5HGGge4Q+h0CVYy55jExY57xoIXxOsv5wVfworOZ9C/n8+ELL0YMenTDkPSH05XUFhl
+         xqPA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=RPj7TvzOnqkc1juXfTxiC/kjxufVZz9gQobhfFx4RiY=;
+        fh=CyAR8+RzLTWo9/HoJREjBsOZHSvNCgEwqaCr00AcuEQ=;
+        b=m9vfDlEuKKCxoinLq6uCya0exP5YWkntXu2x5Am1V9/TTYkQmr4e4LlOKpnEFOgL0E
+         VYVCxRhsDp6jyCayYX4XMIN8MhwwuBNaLXylkJMQJP509DnrtPlc4uJpEwCAXDWC0AP5
+         AL3qWWKYxhw5Tg3W1CMlzc9VcTTWKv35OQQxb7yE/gdx2I4wK2+3sYv9PKVyiVs20fnL
+         gxIwt01BQ5blFBqdM5B12wE4NIjAJL4R3mdIb/Nc73UBnQqyno9IYQSBegqn0FRplBrA
+         5xyI4Cyk0P1ZFJz/RMsf4HHA6oT6IjB7SGWHu1EZIFDWEGf9Dvb5lySN7LtFLf21E2om
+         pxVw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797016363; x=1797621163; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RPj7TvzOnqkc1juXfTxiC/kjxufVZz9gQobhfFx4RiY=;
+        b=EsDjZjpvCRQOCFAhoOkYKDQC/qxz/X7/MazraCNCufRV0nkJt4hgTEN8NHF6uTkppR
+         s+U9Iy2S5EGccL6n+1PckRBDRvBmtbRqOq4RxXBz5WyrY/7tcHshKrVpjl1JiZNBN/eO
+         X5d86oc1TKewRewXOTZocr8J3HRfb6ac0w/oQnZKFJvFe15/1g0ZvrJcOICl/rGvIE/9
+         L/2DkEgdNIHD64b2pdx2G9gBj7pGbdy4lngqeHSzV3XyI3Yqki8AjXVhJK7O1mF4sjgk
+         vNaX6oz1clr3XF82NZmemv0VyIJQOHwDZ5UkwGid3aHoux6UyZ1Cfl9OSztZMtHGHkpz
+         k2aw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797016363; x=1797621163;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RPj7TvzOnqkc1juXfTxiC/kjxufVZz9gQobhfFx4RiY=;
+        b=g2r82dotH4OvF0cqFQMY6W0z6yDzV7mOLjbq1DK4218PSghNR5288MdxXa5SrczPkG
+         7qkbRCdRrjcEQuD9M1D6bYZX9W8mA9hHVbmzy8JgxWKmuUmWQsquMRhLYq4YuJPxYeYq
+         sX6uQ92ixfaetftcS04mElgp1xd2OpbMAL/1QV6y1rxm9D1MLRzQe5LBnlKz5jQRvjTh
+         DBpIm9Jd0zWiSQ3BUpdantbNv8s06neKd6Jl0ncndoimKIoSYBmL+pwukr4655ZbJxuh
+         WTYni5Rop8GTSbx9AmeWeGYueBIqAMUwiONHXoCYmkhflnIGOKj68LL9N8EI2jD39FC/
+         AdEA==
+X-Forwarded-Encrypted: i=1; AL+hErHhHThc18DdZ5k1fMQN/kvhnf7hN5ze0HfGYZxk37RudwZkWTZisKh/q51MzWFeJm6FWyBJhjkI/EBWBQI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z863/WT+g7dQpeqoFlXUnTHgY9XZhYvFEnChCj2rV9TlV0vG/L+
+	rcam17b1oTaoLOVTyoIdm70GynCwtzbog1TrhxWzlrJX+i/YQ9PgE+mwnGAGJBSidXeY18opc2f
+	06ExsED10TeKTCzmUVo0MWOkpelozT1oQmZtQNwcKXaLu7f93fkk3uqHd
+X-Gm-Gg: AZFdTZdfamGN94N+OLBkUJJDH2Ml1B3hIUrW7k2ag/nSyIGKEmBdnUXXlHXSHyUtLxz
+	N2vmHwY86r8LzTvgL5PGE4uSlhUYm2GnxCWulz7bV3m96oVK9vWACVV2d5n/nCZIM8wLOOj5XW8
+	Osgh9ocEkJHBu3hcinoK+zlu/Vf5dNEBMxN7aXJSj3CVdiZcDFrT8SaNqza002pC0+NxQYZxUb7
+	O1ezHfzaNis5MliT1XcnzXl0DbN/CaP7GFTCKk1F6/DTeIR2BvG+/H2PoZiOvLlVhB8fFO680on
+	Rq7cjfZ4Q/vfQqdDRsrg+/k9lANo8SM9py3GqScDh1UtFkNYDYNRbhVoqZihJ0mAFQPbAzccbGQ
+	pmOEK7OHm921oRERjsTGQL1UNdbYrE+E/vhzEHNINpmhwztWqvs4ptTQtK2B/OfXjVOZi/WXZMW
+	7bLYKoPU7XQ64=
+X-Received: by 2002:a05:622a:aa0d:20b0:531:282:6560 with SMTP id
+ d75a77b69052e-55ea6c539c9mr800981cf.15.1797016362404; Fri, 11 Dec 2026
+ 11:12:42 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,146 +105,221 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+References: <20261211022943.4144106-1-irogers@google.com> <20261211022943.4144106-3-irogers@google.com>
+ <039d27d9-4385-43eb-ae07-3e903770b198@linaro.org> <CAP-5=fUSb+z0m3_OYt=1GfeiYOo6+Q7J-K5RgcsxnuxGd7Nn9w@mail.gmail.com>
+ <38653315-6ee5-4737-95a7-c89722dac5f1@linaro.org> <CAP-5=fVFFJdb2wcmgQzwAbigE1D71xOf67sJjYc6Nthawk5_JQ@mail.gmail.com>
+ <axxCjPTuwT8F7Cee@google.com>
+In-Reply-To: <axxCjPTuwT8F7Cee@google.com>
+From: Ian Rogers <irogers@google.com>
+Date: Fri, 11 Dec 2026 11:12:29 -0800
+X-Gm-Features: Aa3M54pn_UK1iLoCjypnw1YaBciQorfPtKqIBPuco_f3HXCmV2EuyNh2jytw1pw
+Message-ID: <CAP-5=fXdMQz3vC90YRMhQDQLCTHbPY+GEzpHFDnarFs2T6r=mA@mail.gmail.com>
+Subject: Re: [PATCH v4 02/11] perf pmu-events: Ignore backup and non-event
+ JSON files in metric.py
+To: Namhyung Kim <namhyung@kernel.org>
+Cc: James Clark <james.clark@linaro.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, 11 Dec 2026 13:27:18 +0000=0D
-Alice Ryhl <aliceryhl@google.com> wrote:=0D
-=0D
-> This series extends the Rust workqueue bindings with the ability to creat=
-e=0D
-> custom workqueues (OwnedQueue), and introduces ScopedWork, a work item=0D
-> type that cancels synchronously on drop, allowing drivers to use=0D
-> workqueues with lifetime-bound data.=0D
-> =0D
-> This is a continuation of Danilo's v2 [4], which picked up my earlier=0D
-> series [1] and Onur's ScopedQueue work [2].=0D
-> =0D
-> Patch 1/6 of v2, "rust: workqueue: replace deprecated system_wq with=0D
-> system_{percpu,dfl}_wq", is a fix that was sent separately [3] and=0D
-> landed upstream in v7.4-rc1. The ordered workqueue cancellation fix=0D
-> series [5] also landed upstream in v7.4-rc6.=0D
-> =0D
-> [1] https://lore.kernel.org/all/20260312-create-workqueue-v4-0-ea39c351c3=
-8f@google.com=0D
-> [2] https://lore.kernel.org/all/20260617144645.253444-1-work@onurozkan.de=
-v=0D
-> [3] https://lore.kernel.org/all/20261014-rust-workqueue-system-fix-v2-1-c=
-018b8f870f9@google.com=0D
-> [4] https://lore.kernel.org/all/20260807165252.3849875-1-dakr@kernel.org=
-=0D
-> [5] https://lore.kernel.org/r/20261118-ordered-wq-cancel-v1-0-916e01f9aff=
-e@google.com=0D
-> =0D
-> Signed-off-by: Alice Ryhl <aliceryhl@google.com>=0D
-=0D
-The whole series LGTM, thanks.=0D
-=0D
-Reviewed-by: Onur =C3=96zkan <work@onurozkan.dev>=0D
-=0D
-> ---=0D
-> Changes in v5:=0D
->   - Rebase on v7.4-rc6 (which includes the ordered workqueue cancellation=
-=0D
->     fix [5])=0D
->   - Patch 1: Guard __init_work(work, object_is_on_stack(work)) with=0D
->     IS_ENABLED(CONFIG_DEBUG_OBJECTS_WORK) and guard destroy_work_on_stack=
-()=0D
->     calls with #[cfg(CONFIG_DEBUG_OBJECTS_WORK)], dropping=0D
->     rust_helper_destroy_work_on_stack()=0D
->   - Patch 4: Annotate rust_helper_alloc_workqueue() with __printf(1, 0) t=
-o=0D
->     fix -Wmissing-format-attribute warning reported by kernel test robot=
-=0D
->   - Patch 5: Replace the 'wq lifetime on ScopedWork<'wq, T> with a raw=0D
->     *const Queue pointer and take &Queue in ScopedWork::enqueue(), checki=
-ng=0D
->     pointer equality with warn_on!() (removing ScopedWork::queue() and th=
-e=0D
->     drop-order requirement between ScopedWork and OwnedQueue)=0D
->   - Pick up Reviewed-by tags from Gary Guo on patches 1, 3, and 4=0D
->   - Link to v4: https://lore.kernel.org/r/20261119-rust-workqueue-v4-0-70=
-7c68994940@google.com=0D
-> =0D
-> Changes in v4:=0D
->   - Rebase on v7.4-rc3=0D
->   - ScopedWork: bind ScopedWork<'wq, T> to &'wq Queue at construction and=
-=0D
->     replace Queue::enqueue_scoped() with ScopedWork::enqueue() so a work=
-=0D
->     item cannot be migrated across workqueues=0D
->   - Add patch to pass object_is_on_stack() in init_work_with_key() and=0D
->     call destroy_work_on_stack() when Work is dropped=0D
->   - ScopedWork: call destroy_work_on_stack() on drop for=0D
->     CONFIG_DEBUG_OBJECTS_WORK support=0D
->   - ScopedWork: initialize data before work_struct in ScopedWork::new() s=
-o=0D
->     init_work_with_key() is not called if the data initializer fails=0D
->   - ScopedWork: add INVARIANT comments in ScopedWork::new()=0D
->   - ScopedWork: require Sync on ScopedWorkItem=0D
->   - Add Queue::as_raw()=0D
->   - Pick up Reviewed-by tag from Philipp=0D
->   - Link to v3: https://lore.kernel.org/r/20261020-rust-workqueue-v3-0-ea=
-7c74d02068@google.com=0D
-> =0D
-> Changes in v3:=0D
->   - Rebase on v7.3-rc7=0D
->   - Split out the system_wq patch and send it separately as a fix [3];=0D
->     this series no longer depends on it=0D
->   - Drop ScopedQueue: with the ScopedWork changes below it is no longer=0D
->     needed to enqueue non-'static work items, and it has no other user=0D
->   - ScopedWork: make ScopedWork::new() unsafe instead of=0D
->     Queue::enqueue_scoped(), which is now a safe method accepting=0D
->     &ScopedWork<T> on any queue=0D
->   - ScopedWork: drop the WorkItem/WorkItemPointer/HasWork impls and the=0D
->     public ScopedWorkRef type; embed the work_struct directly with a=0D
->     dedicated callback, and keep the Opaque-wrapped payload private=0D
->   - ScopedWork: drop T on drop (Opaque does not run destructors)=0D
->   - ScopedWork: propagate the initializer's error type from new()=0D
->   - Builder: new_power_efficient() uses WQ_PERCPU | WQ_POWER_EFFICIENT;=0D
->     remove the now pointless percpu() modifier=0D
->   - Pick up Reviewed-by tags from Daniel=0D
->   - Link to v2: https://lore.kernel.org/all/20260807165252.3849875-1-dakr=
-@kernel.org=0D
-> =0D
-> Changes in v2:=0D
->   - Merge scoped_work.rs and scoped_queue.rs into scoped.rs=0D
->   - Introduce ScopedWorkRef<T> and wrap it in Opaque inside ScopedWork to=
- avoid=0D
->     &mut aliasing in drop=0D
->   - Pass &ScopedWorkRef<Self> to ScopedWorkItem::run to enable self-re-en=
-queue=0D
->   - Add Deref<Target =3D Queue> for ScopedQueue; remove duplicate enqueue=
-_scoped()=0D
->   - Add Send + Sync for OwnedQueue=0D
->   - Fix stale workqueue::system() references in docs=0D
->   - Drop Work::cancel_work_sync()=0D
->   - Make sysfs() available on ordered workqueues=0D
->   - Add #[inline] annotations throughout=0D
-> =0D
-> ---=0D
-> Alice Ryhl (4):=0D
->       rust: workqueue: support stack-allocated work items=0D
->       rust: workqueue: restrict delayed work to global wqs=0D
->       rust: workqueue: create workqueue subdirectory=0D
->       rust: workqueue: add creation of workqueues=0D
-> =0D
-> Danilo Krummrich (1):=0D
->       rust: workqueue: add ScopedWork for non-'static work items=0D
-> =0D
->  MAINTAINERS                                    |   1 +=0D
->  rust/helpers/workqueue.c                       |  12 +-=0D
->  rust/kernel/workqueue/builder.rs               | 370 +++++++++++++++++++=
-++=0D
->  rust/kernel/{workqueue.rs =3D> workqueue/mod.rs} |  90 +++++-=0D
->  rust/kernel/workqueue/scoped.rs                | 429 +++++++++++++++++++=
-++++++=0D
->  5 files changed, 893 insertions(+), 9 deletions(-)=0D
-> ---=0D
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364=0D
-> change-id: 20261012-rust-workqueue-658cd0fbe770=0D
-> =0D
-> Best regards,=0D
-> -- =0D
-> Alice Ryhl <aliceryhl@google.com>=0D
-> =0D
+On Fri, Dec 11, 2026 at 10:35=E2=80=AFAM Namhyung Kim <namhyung@kernel.org>=
+ wrote:
+>
+> Hello,
+>
+> On Fri, Dec 11, 2026 at 09:44:54AM -0800, Ian Rogers wrote:
+> > On Fri, Dec 11, 2026 at 9:35=E2=80=AFAM James Clark <james.clark@linaro=
+.org> wrote:
+> > >
+> > > On 11/12/2026 16:40, Ian Rogers wrote:
+> > > > On Fri, Dec 11, 2026 at 7:07=E2=80=AFAM James Clark <james.clark@li=
+naro.org> wrote:
+> > > >>
+> > > >> On 11/12/2026 02:29, Ian Rogers wrote:
+> > > >>> LoadEvents() in metric.py scans model directories and their paren=
+t
+> > > >>> architecture tree for any filename ending in ".json". Editor lock=
+files
+> > > >>> and backup files ending in ".json", such as Emacs dangling symlin=
+ks
+> > > >>> (".#cache.json"), hidden files (".cache.json"), multi-dot backups
+> > > >>> ("cache.bak.json"), or git mergetool backups ("cache_BACKUP_*.jso=
+n"),
+> > > >>> can crash LoadEvents() with FileNotFoundError or pollute the load=
+ed
+> > > >>> event set. Likewise, metricgroups.json files contain JSON objects
+> > > >>> rather than event arrays, and leftover generated files
+> > > >>> (extra-metrics.json, extra-metricgroups.json, legacy-cache.json) =
+do not
+> > > >>> define raw PMU events.
+> > > >>>
+> > > >>> Add reusable IsValidDirName() and IsValidJsonFilename() helpers a=
+long
+> > > >>> with _iter_event_dicts() to filter filenames, check os.path.isfil=
+e()
+> > > >>> before opening, verify parsed JSON is a list of dicts before read=
+ing
+> > > >>> event keys, and prune empty or dotted/hidden subdirectories durin=
+g
+> > > >>> os.walk().
+> > > >>>
+> > > >>> Fixes: 6bd6c5ef6c7a ("perf jevents: Add load event JSON to verify=
+ and allow fallbacks")
+> > > >>> Fixes: e205952db771 ("perf jevents: Validate that all names given=
+ an Event")
+> > > >>> Signed-off-by: Ian Rogers <irogers@google.com>
+> > > >>> ---
+> > > >>>    tools/perf/pmu-events/metric.py | 105 ++++++++++++++++++++++--=
+--------
+> > > >>>    1 file changed, 74 insertions(+), 31 deletions(-)
+> > > >>>
+> > > >>> diff --git a/tools/perf/pmu-events/metric.py b/tools/perf/pmu-eve=
+nts/metric.py
+> > > >>> index 5a8418347fcb..c62d0f10948f 100644
+> > > >>> --- a/tools/perf/pmu-events/metric.py
+> > > >>> +++ b/tools/perf/pmu-events/metric.py
+> > > >>> @@ -6,13 +6,70 @@ import json
+> > > >>>    import os
+> > > >>>    import re
+> > > >>>    from enum import Enum
+> > > >>> -from typing import Dict, List, Optional, Sequence, Set, Tuple, U=
+nion
+> > > >>> +from typing import Any, Dict, Iterator, List, Optional, Sequence=
+, Set, Tuple, Union
+> > > >>>
+> > > >>>    all_pmus: Set[str] =3D set()
+> > > >>>    all_events: Set[str] =3D set()
+> > > >>>    experimental_events: Set[str] =3D set()
+> > > >>>    all_events_all_models: Set[str] =3D set()
+> > > >>>
+> > > >>> +# Generated JSON filenames written into the output tree rather t=
+han checked in.
+> > > >>> +GENERATED_JSON_NAMES =3D frozenset({
+> > > >>> +    'legacy-cache.json',
+> > > >>> +    'extra-metrics.json',
+> > > >>> +    'extra-metricgroups.json',
+> > > >>> +})
+> > > >>> +
+> > > >>> +# Backup files created by git mergetool end in .json and would o=
+therwise look
+> > > >>> +# like valid topic tables.
+> > > >>> +_MERGETOOL_BACKUP_RE =3D re.compile(r'_(?:BACKUP|BASE|LOCAL|REMO=
+TE)_\d+\.json$')
+> > > >>
+> > > >> This is probably ok, but does seem slightly fragile and potentiall=
+y
+> > > >> incomplete. Could we not use git to report if the json folder tree=
+ is
+> > > >> dirty? As far as I know we already pretty much require git as part=
+ of
+> > > >> the build.
+> > > >>
+> > > >> Practically, I'm sure someone won't add any real metrics like
+> > > >> "_BASE1...json", but at the same time other things like shell test
+> > > >> discovery is vulnerable to the same problem, so fixing it here wit=
+h a
+> > > >> hard coded list doesn't feel right.
+> > > >
+> > > > Good point =E2=80=94 a hardcoded pattern can't catch every possible=
+ stray file.
+> > > > Two constraints keep us from relying purely on git:
+> > > >
+> > > > 1. Tarball/distro builds (including `make tarpkg`) and standalone r=
+uns
+> > > >     like `tests/shell/jevents_bad_key.sh` don't have a `.git` direc=
+tory
+> > > >     (similar to how `util/PERF-VERSION-GEN` falls back when `.git` =
+isn't
+> > > >     present).
+> > >
+> > > Isn't it ok to do a bad build in a tarball build where someone has a
+> > > dirty checkout? Seems like an unlikely scenario. I imagine files drop=
+ped
+> > > in the tree would be mostly from development which implies presence o=
+f
+> > > git. It doesn't have to be perfect.
+> > >
+> > > > 2. Filtering strictly to tracked files (`git ls-files`) would silen=
+tly
+> > > >     skip a newly added untracked `.json` file while developing new =
+PMU
+> > > >     events before `git add`, and we still need the structural/gener=
+ated
+> > > >     checks (`os.path.isfile()`, `isinstance(data, list)`, dotfiles,=
+ and
+> > > >     `GENERATED_JSON_NAMES` for old->new in-tree bisects).
+> > >
+> > > Yeah that could be annoying, I didn't think of that.
+> > >
+> > > I don't know how obvious it would be if we added something like a rea=
+dme
+> > > in the json root to say "Only checked in files are considered for the
+> > > build"? It's not such a different requirement than for source files, =
+for
+> > > those only ones manually added to the Makefiles are actually compiled=
+. I
+> > > suppose the nuclear option is to have a hardcoded list of json files =
+in
+> > > a Makefile that's passed to the generator script? That would match th=
+e C
+> > > build rules, and could be less annoying than some of the obvious
+> > > problems we've had with json file discovery. I don't think agents wou=
+ld
+> > > have an issue with keeping it up to date. And that also solves a lot =
+of
+> > > stale build issues when there are deleted files, because you have to
+> > > explicitly remove them from the list.
+> > >
+> > > >
+> > > > How about a compromise: when inside a git worktree, have `jevents.p=
+y`
+> > > > check `git ls-files --others --exclude-standard` under the arch
+> > > > directory (only when `pmu-events.c` is actually regenerated, so zer=
+o
+> > > > overhead on incremental builds) and emit a warning if untracked fil=
+es
+> > > > are present, while keeping the filename check as the fallback for
+> > > > non-git builds / dangling lockfiles / bisect leftovers? Or if you a=
+nd
+> > > > Namhyung prefer keeping v4 as-is (or dropping `_MERGETOOL_BACKUP_RE=
+`
+> > > > and relying on the git warning), I'm happy to go either way.
+> > >
+> > > I would say a warning for git worktrees and no fallback at all for
+> > > non-git. I'd prefer simplicity over other things like speed and
+> > > completeness, but I'm also not that set on anything in particular.
+> >
+> > Thanks for the review and the Reviewed-by! That makes a lot of sense -
+> > simplifying this is definitely better.
+> >
+> > For v5 I'll drop the backup-filename regex (`_MERGETOOL_BACKUP_RE`) and
+> > multi-dot backup heuristics from `metric.py` and `pmu-events/Build`,
+> > keeping only the minimal structural/bisect checks (dotfiles,
+> > `os.path.isfile()`, `isinstance(data, list)`, `metricgroups.json`, and
+> > `GENERATED_JSON_NAMES` so old->new in-tree bisects without `make clean`
+> > keep working), and add a simple git worktree warning in `jevents.py`
+> > when untracked JSON/CSV files are present under `pmu-events/arch/` (wit=
+h
+> > no fallback outside git).
+> >
+> > An explicit Makefile list of JSONs is an interesting thought too, thoug=
+h
+> > with ~1,015 files and the write-if-changed source manifest in patch 5
+> > already handling deleted files, keeping discovery + the git warning
+> > avoids extra churn here.
+> >
+> > I'll carry your Reviewed-by on the unchanged patches in v5 and let you
+> > take a quick look at the simplified patches (2, 3, 5) once posted.
+>
+> Actually I've added this (v4) to the tmp branch.  It'd be easier if I
+> merge it with James' tag and follow up separately.
+
+Thanks James and Namhyung! I'll prepare the follow up.
+
+Ian
+
+> Thanks,
+> Namhyung
+>
