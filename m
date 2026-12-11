@@ -1,73 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007046;
-	b=F9RIxus2zrdkGQW0ao/O4R5foRpA6l0PPV5AJQ22QmMmFcZP9qq0hkRwdUAh6i2PJLBc
-	 Raf1p5bUBrCxRHGuiEs/M06lv7+WxgEZ/77SdvSUFuNuZTb3VNhZUdQZfrLVXYDNFZwPz
-	 32AY+WUUgOfu/MSXHW1WvndelSR7dgBYueL2rySTsHD4IiQXygD6s8uISFuYmKlT7GA5m
-	 aZOadMwAN/hJCgKbATvDGQgXooQ03mRn3vAv8ZWQRqxo6+u1dd2ztiMiuULb8CrhnsWnK
-	 C5InGVTIZmB3N6vpavFVbEWEAf+uoycSwhM1QMHL7BHcioxQcD3Mi1uGc/ze5v/NfyQ==
+	t=1797007070;
+	b=GCixNKDvT+UxJf1fcjJLBKwWv+1seC9mHunYB44hu07q42Rhk6zF2YDXV1zbDtRDisf6
+	 jjGNb+KydljRsOhioSm+yzXNPb/2joY0ZlwIqyHbzNaB+Z5tEtuvqtVPSuzJPRxRIImG5
+	 bm1OlkQEfbobpDkGTUUlUlTtneOpMbFfpr//doLDcnxADomuV2n8XK8+XQMQ5rRv913OT
+	 sbkXTQME1OBCihFnA8KADsOz2vYcFAy7c4ok4G3/53bXQOiSmehy5+NTyjDAvAJ13o+y6
+	 +hXl6RmW34FmaSwvY5/fjH5HvOqugpSdw7R7gZBeKIeKOmThq7rYb3vkyjCjqyCbnvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007046;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Ldrxc846qHWr7eUUdzf+E49d4l3A1XCG1+ftmlhTzZs=;
-	b=aqDv3lB43ijUU7YAjdCr5p+7C48hKF1GbqWtrqjfCJ+/hy0p2HmwcETFzlfhbpGIK/Rc
-	 86xGnC1OgUjCqn6is3cKAvIyx4LYdr9fvfoOQju+UVmmm8faOjF4Y2sdIVjMVyk4pj95a
-	 itYqZmOvFQQnJPxvz4RK3hwOzh0/axboSW5axxYsA7n1Gqzz/SQWjhH3jg2lj82mDjeB+
-	 P+h9tkgHc0FGz2OI/SCwpNCP9ajlYnEL0/qzNdwoXQ9lDF8x4pX/8vp3uNVYjAtDDDt8y
-	 g8nD3subRDREOb1LDzdIz5k4rY64alyMDn+o2u1zSLvxpzFdJ4kYAgdcQJctux8J0kg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007070;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=GvGI15SrgM/lwMrAGTQlhNZKtwm2auFwh4NUfi//6YE=;
+	b=AgqEmYjDn/bSu32ridfXahCjhy7xHa5yb12MgOQXZtt/TL4/rP0JqUmL2at71NRTJF2T
+	 Xm5T3L7f4V0cvtdjq7k42AmvJnU5GJZoOLbGBNTfAlkzTi6NXsVTbr3eR60555fKt4Lf4
+	 +g4+hxQ7uV6DvlLR0tu8jvaAHO+QLSy4ANZtXZUTNRUUh2ZjDuzkg4yR188cuIp6i9+bY
+	 BeM6kxfgX9/PItmkqU3BjP4FQrav2zaaQJjZ/SiAstOOMHLaR8Ay3aGr7oqFCvDiSoAtc
+	 M/IUejS0SfWB35EfVUKvQUCdNHH9KUjuHruaRaSHYDce+hXKqnCdXL2W7Ow/2vxKUaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=RZ3w51da;
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="swbqe/mE";
+	arc=none smtp.remote-ip=35.89.44.37
+Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BBF7606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:37:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BBF7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE9B2606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:37:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE9B2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=RZ3w51da
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=swbqe/mE
+Received: from eig-obgw-5002b.ext.cloudfilter.net ([10.0.29.226])
+	by cmsmtp with ESMTPS
+	id bo3PxTijNVK9Uc3czxUyG2; Fri, 11 Dec 2026 16:37:49 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id c3cyxNK9z2M28c3cyxWQyA; Fri, 11 Dec 2026 16:37:49 +0000
+X-Authority-Analysis: v=2.4 cv=ff+ty1QF c=1 sm=1 tr=0 ts=6b1c26dd
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=gAnH3GRIAAAA:8 a=_jlGtV7tAAAA:8
+ a=VwQbUJbxAAAA:8 a=xIEnxEUKAAAA:8 a=P1BnusSwAAAA:8 a=02jLcEg26UWwcPCzHaAA:9
+ a=nlm17XC03S6CtCLSeiRr:22 a=JpDqF-G6Ufas406PgLIE:22 a=D0XLA9XvdZm18NrgonBM:22
+ a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=Ldrxc846qHWr7eUUdzf+E49d4l3A1XCG1+ftmlhTzZs=; b=RZ3w51daYPS7jOV2eJ5YEbi4rH
-	+gvoycnY6i2AGIT/+nR41Yc64zYKY3Yf1SmvnIJjRMxpCczX3jU1DStYT4U7J+mTEUnBQK5wrU4ml
-	DvUNQOCT/It8sO57KkmfUYddAyWckWDF/RqDWFRNWgJwfNohoCwktjO1OSUlvXnhpIBJsxLMg/bgZ
-	mWdqpCvGI7bVQLqg6dPKVEsrS4OfYKUFFTBrl3hpisCZV193YSiQs/5edaYgNRTpoDPssEGS7JcZ+
-	4YZia7gR3BYPeylSiEpD+mAwRlR3Uja3eRisyqF2pK/OsccOL20naVEEybIK1PXGBPV6eKKBKhIP0
-	QIbR9Zdw==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc3cQ-00000002qLg-1nTI;
-	Fri, 11 Dec 2026 16:37:14 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id E20E0300454; Fri, 11 Dec 2026 17:37:12 +0100 (CET)
-Date: Fri, 11 Dec 2026 17:37:12 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Zhan Xusheng <zhanxusheng1024@gmail.com>
-Cc: jstultz@google.com, mingo@redhat.com, kprateek.nayak@amd.com,
-	tglx@linutronix.de, juri.lelli@redhat.com,
-	vincent.guittot@linaro.org, vschneid@redhat.com,
-	suleiman@google.com, arighi@nvidia.com, hannes@cmpxchg.org,
-	Metin.Kaya@arm.com, dietmar.eggemann@arm.com, rostedt@goodmis.org,
-	zezeozue@google.com, longman@redhat.com, boqun.feng@gmail.com,
-	paulmck@kernel.org, joelagnelf@nvidia.com, qyousef@layalina.io,
-	xuewen.yan94@gmail.com, kuyo.chang@mediatek.com, hupu.gm@gmail.com,
-	soolaugust@gmail.com, sh_def@163.com, sh@gentwo.org,
-	kernel-team@android.com, linux-kernel@vger.kernel.org,
-	zhanxusheng@xiaomi.com
-Subject: Re: [PATCH v34 14/14] sched/proxy: Add deactivated (sleeping) owner
- handling to find_proxy_task()
-Message-ID: <20261211163712.GG2668804@noisy.programming.kicks-ass.net>
-References: <20261202035248.1210026-15-jstultz@google.com>
- <20261202083057.2073247-1-zhanxusheng1024@gmail.com>
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:MIME-Version:
+	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=GvGI15SrgM/lwMrAGTQlhNZKtwm2auFwh4NUfi//6YE=; b=swbqe/mEE+MkIpmBj4r7c2N2Rk
+	ctckzvINNkmIswli1m16EYkP80nU7gNd8ZHYHPL4SnJHylop7ho8sajreVgdWzTVUV+A0bxoIs3nJ
+	6OkIUBlUnhqyszfHioF8U5K6SuA5jhZ7Re8FHTopW+Hd30U8r4PbX8N0XJQy2QMa0NeVPLRG2e4JN
+	2b6LnI9/te85d+j0IMcbOeCHQQNfyN1doFjZaar1HUApEYcJCgkOekbj6Ili6PtieQ1/9i3nOwcvI
+	wkN7d0izwdkJ1ozbeuFmm2r0T/ctn97FgwsPUkC8742JmRZU37EFOVg5D8uV7jyBMyzyVi2kSYKCU
+	9Hh0i8DA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:50066 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xc3cy-00000002dOV-1WWg;
+	Fri, 11 Dec 2026 22:07:48 +0530
+From: Guenter Roeck <linux@roeck-us.net>
+To: Hardware Monitoring <linux-hwmon@vger.kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH] MAINTAINERS: Drop explicit entry for MAX6650
+Date: Fri, 11 Dec 2026 08:37:46 -0800
+Message-ID: <20261211163746.673577-1-linux@roeck-us.net>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,40 +82,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202083057.2073247-1-zhanxusheng1024@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xc3cy-00000002dOV-1WWg
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:50066
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 1
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfCb6jxgexGg9RPToInHNiXN0+bwLfEEkDxvLsh+7gtoApkNBlAL58KLOKR/N0zevafkeXkGH3WozQluvVRXSbtbG3v+huQs8gGwJACL1iPvNzkTYrSU/
+ AhAXGr8XpRu2NqC8Mv1TiPfUt/mey9OlEtkg7aWFqjyrzjjiAGAvsl8deTNQ3V4BBA+fgpNtNwxcJCmkuZlPh3wVCpmHeiE5hjtLPlU98aG8U+MNujEN0lZa
 
-On Wed, Dec 02, 2026 at 04:30:57PM +0800, Zhan Xusheng wrote:
-> Hi John,
-> 
-> On Wed, Dec 02, 2026 at 03:52:42AM +0000, John Stultz wrote:
-> >  		ttwu_queue(p, cpu, wake_flags);
-> >  	}
-> >  out:
-> > +	if (woken)
-> > +		activate_blocked_waiters(cpu_rq(task_cpu(p)), p, wake_flags);
-> 
-> When the owner goes through the wakelist, this can run before the
-> owner is activated, and a donor can then be queued on the owner after
-> the list was taken:
-> 
->   CPU0: ttwu(owner)             CPU1: find_proxy_task(donor)
->     ttwu_queue_wakelist(owner)
->     activate_blocked_waiters()
->       blocked_head is empty
->                                   !owner->on_rq
->                                   lock owner->blocked_lock
->                                   !owner->on_rq
->                                   proxy_enqueue_on_owner()
->   CPU2: sched_ttwu_pending()
->     activate_task(owner)
+The max6650 hardware monitoring driver has its own MAINTAINERS entry and
+is marked as Orphan.
 
-Yes, I found the same.
+There is no such thing as an orphaned hardware monitoring driver: All
+hardware monitoring drivers with no explicit maintainer are maintained
+by the subsystem maintainer. Drop the explicit MAINTAINERS entry for
+MAX6650 to reflect this.
 
-I have tried very hard to ensure:
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+---
+ MAINTAINERS | 6 ------
+ 1 file changed, 6 deletions(-)
 
- - we first enqueue the 'real' task (owner in the above)
- - we enqueue all waiters in the same rq->lock section.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 55b138375991..7a91924d8da3 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -16406,12 +16406,6 @@ W:	https://ez.analog.com/linux-software-drivers
+ F:	Documentation/devicetree/bindings/rtc/adi,max31335.yaml
+ F:	drivers/rtc/rtc-max31335.c
+ 
+-MAX6650 HARDWARE MONITOR AND FAN CONTROLLER DRIVER
+-L:	linux-hwmon@vger.kernel.org
+-S:	Orphan
+-F:	Documentation/hwmon/max6650.rst
+-F:	drivers/hwmon/max6650.c
+-
+ MAX9286 QUAD GMSL DESERIALIZER DRIVER
+ M:	Jacopo Mondi <jacopo+renesas@jmondi.org>
+ M:	Kieran Bingham <kieran.bingham+renesas@ideasonboard.com>
+-- 
+2.45.2
 
-Not sure how well I succeeded, but it boots.
