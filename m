@@ -1,73 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994294;
-	b=BSoStLUsuwccrNU+QEiud+YapVKVO+1ilECxAXcTNtip0GWHP33gW0X8SriOb7oWsYN3
-	 A6ygaThj9r7Fsj6cR5TKsHfCSM8JzwEUACEKSxiC8ttWPE7Nm0rM7Mnqeqm+CqPxfAmod
-	 XBNT4AXfCXJi61F7c36yoEmWV84ki12sM5zN+2iWLkFKKr0gMQynM/Oqb1e4sY/yabq7i
-	 9pQWTI5DGNaGI+jZYacf2TIZ3DjY6a/lhzIcR815sWWQ9wAxKHN6HkcjZdwYkbKyTI76a
-	 ZhgLEluTfEdBbr++36o9cVp5tQcOM7TqVsgqrAHVusVwEb0RTZgL8j3SrclM/JAKL9g==
+	t=1796994320;
+	b=YP3DT1VKKZ0WwVPudNGzT5x3P7BSSdWPUoyh7IDlVWNAgcdHJWMyxRu8qKHFt98+xw5U
+	 D3wQZkVQiEpOnQ4EOIaSC/yTvsEv4Ai+CGX93t/TXunNVFEfUvXu0Ck+KD+7KO3pyVb2z
+	 j6bNi7kvamM6B96pxArHYsH6RDR1UBHv3oW9AJdzKNvLw1UsHB6ykBYqzUN5H0pNYjvIh
+	 Y3ez5fq9mXLmcrD9Bu+Q3InIgS37b1ctbWIPodcGJb92N/N+upOYeO8tIXyMinIDTHk7u
+	 OlPU1uTVuQASPxaVjDWCUXY/2Qdy56klsC6Qc3MCLtAEftM37UWCWJOKgY4hQN+0Y3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994294;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=t3cz7lSs82oGsMpHA4+aPz1tK4ZRqAnFUoqePNJXIgw=;
-	b=yaL2cCUjwKTW5Qe90VphKgUVyUjscAr3q1W/8jx7QgXAoP+1yUsYP7tqh5dUvhxDLnqh
-	 s912teW3K5tNTbxxG0axLyG4DuyKsYR/Ua7sHj8jYjXmCdwri3KCQL32fK3rcXCstEOA2
-	 ApMdS4iuEAQDRqD5nFMzuHX1yCSUYYJ2YsNqbWVhs63t6FzwyyNoagoRBBmlke86vHU+E
-	 xBSSfwzabxDrXYTrEqFl3gQj7Z3FtWI2KjXTenVsztTNXKYjVCweAbIKF4E0bN9i2aqjx
-	 RmTF6OW6QHPSwDNrLHcAsNWdDTEgHAKLw65u10N1GG39hxo/JBckh+0JPiUN5IzCnDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796994320;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=oxMo/sNyQk5n67WIQxEsemyRKo9eXqp3RUI97mChb4M=;
+	b=VSBELiZkzOT3yiEW/trORuMnxJ/kzSNH+EeqpmrjJyiSWqYbfpW6a6qu4PVDHnRCXnWP
+	 9rgjMh8OyvVmNO48pDmUvLI2Tac6Zn6D0+4FDPrKLrqYeI8t3OZMPxgTta4iQqsqhKsLJ
+	 q5V4vzNnuZmcsPhj75CtGiuMrzbkkwv9AyNW3c+vKXocFgHB9oiBn/zCSq5+5kJphuoQl
+	 hQ43GvNpE5WxjWzIR5md8QROx5IwPPEEBZ4jwUt0gBP/tEwj9894KbSkjbAhg5OVN+Pge
+	 ErZu2XozhhjdUm0Wn8AkT+pNo4TjHGHIZiCn4V4qAJwFk3qig6z1zyB8yq0RJ25zVLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQ9vXO68;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PkMZQJAe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A146B606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:04:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0937606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:05:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQ9vXO68
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFE3F1F00A04;
-	Fri, 11 Dec 2026 13:04:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PkMZQJAe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B58D1F00A10
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:05:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796994294;
-	bh=t3cz7lSs82oGsMpHA4+aPz1tK4ZRqAnFUoqePNJXIgw=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=UQ9vXO682jxEGBMZQU5dOF4zv9LswoSdygPFF6oQ5fjRpVUa/8/N2tIWqgARz7mZD
-	 /h2ejY7ILjYlIg84EdHlrU3UBYfGLD3bujvHFyLXK8XD4hEn/NBzS3916jq19e3CAo
-	 q+DlYX9kO18TT0K5ekXc2NQGqJaW/TYVSXbU9RQKFC47XFRWdrg8PFNGQ+/Dynew22
-	 N/VufvBzEOgWqV8T8tO5fnbZeim44AWbNfKadkae50y2QTYghc5rzlB4OLs9wVeLn6
-	 xGiiSaehdiQ55PfxZ//W5a+p7xy+CLtYXyHF0SQpA2JfGDRU+OBnKd67ZFb0uuUO8M
-	 /M2oDaHuf/20A==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 05AE1198004A;
-	Fri, 11 Dec 2026 08:04:51 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 08:04:51 -0500
-X-ME-Sender: <xms:7_Qba4G4XDw8Vz4cDwUCtZxqE8vqoLQ27bBBfLS37oQUTJDGBtH3gA>
-    <xme:7_Qba8JIudGTpi1ZQuLQBf9sw4xmtfXrfpY8kRe4IuqWwZNkOAwApiluAZAOzulSg
-    W7L9Kj--YN9Q17qon3NbIfN8GHx54N1aGoJttsMgYbAeLQgB3KMdErB>
-X-ME-Proxy-Cause: dmFkZTGPONz4nBngXFeyYjopJ8reZ+u10nITkfehySXP7DPBOuJyI3kvK00zDTIITu9GkA
-    1NZ3QI5Ge2dsa+VQE1exN5k4sfu/oxcu8Jqn2Ibq5lNMe5nNH7+UYiZJBnyScFsK8Ve2u9
-    SkeFfyhKLJ8PANe3vdp/pxGGcjQZ9gPn6SqE6nc6C395kZzMHlxDKmpP4fs22BlzA4+ZUK
-    AcQnBb/36G04KCwfp4a7nzZhAwVcdezLQe2bBCUUxFVOXfJjGEid+JklSKY5FW9+36vGGf
-    kRzLGL4zx5OkT5qTTY0H2M25Munhz8Ba1/nMfja9Pm99cQydt73mKba7JUw60tscuyaYnv
-    UWJZ4IIFC4VyWQAyZKvOfZ4taUl2A9maAgtxi8BhRvJ5TAYZXeQ91TpPK737KU9+57Xiey
-    5vUsQI0BX6HgKDakE+MEJ3ZxsZlejL+AohLDT4X2BPj5qd9ut/iCYqwwJCMlxUwJixa4J+
-    cjY9HPCiHOnsY9YArY+pQqoyajuJle7/lxay86B+L7HFh/Zp7+8GcxaiOy4zxts6oKnLFt
-    gBehjywD2m1t2G2UzfthVmMGK4btu6+5dSqzizChv4Z/p48888ZOvNciYWFnzRoAh6zaLX
-    qGZ9oShE56SqhGJAsHB1BUi+GkM3h0v+uX6yTTt9UwfPW/Mbc8MU+YQZ7ojQ
-X-ME-Proxy: <xmx:8vQba9PJIEQ2B5KjSnKJ6v3_Zqxt0omui0GE2-C5vuAdFhjz0oJcjQ>
-    <xmx:8vQba6uR-dfg4A4MYJyE2luyFdncmq5BbRwsr-IjruHqO3tbv5dGgA>
-    <xmx:8vQba7J3ac70WUU9dVRG0xA6XyDoiuzbCRBSmmJVGaR_1oE8cGtCWg>
-    <xmx:8vQbawc80vTZzEFzdC_X8noUo984qt8X8LnQijeC4GMjd6fq5O9UEA>
-    <xmx:8vQba2IgEFaliMLrre4rQlPa-njA8cMUjOw0l8GZ-awYaWuiWGbLnz8S>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id EA39EF80093; Fri, 11 Dec 2026 08:04:46 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1796994320;
+	bh=oxMo/sNyQk5n67WIQxEsemyRKo9eXqp3RUI97mChb4M=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=PkMZQJAeDCTKOqN/lHFKZPAsTcRkkPIJeaF8OSxyPmuQNUbzrY0gAHdTwGoXitUKT
+	 N8gPWfcFeEsNAw+AbgARQIkxT4i5Ovlr+rBHxk5Fn9Lj6nCSKL5oXhFp1KExZSEazD
+	 qKq9Rrg5+HNe4oVXkFFuXKd7iYOK6aAEEc2m06Q9y7OcAcQFbkdI4qEVxpiqu1BGQJ
+	 g4vry7duuXWcMmOQdIa3ZImF8P+B+f13d7ZLF3TvJWbnZorPanUtgjA8zWRgab4U5c
+	 rbYEc2TGlqIV1Yjw4yeONw5izm5EATqb7wGIvR99OVODlvbRSwV/DysaZKl/m2BYaK
+	 KT1Z3yoBqJ/pw==
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3ae7d1ce1bfso8423661fa.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:05:20 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEgqVKTbgPH7RPWx0xnwHt7dzxjiqyffSm38+3gLwegioPxcJTQaJs8EzAS0DnnhuRLS+c+bwVf7qQhxFU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGMSbJtYOOlEMVSvzxydMNn967nQc1DYjrEUvKv3ZVakizgGgHZ
+	ZccEte/uQIpE5XFDVuEpi3KJlQRcKbzUxFhs2/00n1WBGga+qVO6qLJKnNgQ64vr6HEeDl8QgD4
+	Z+2Dt3mPs6a96I49Q1QaoJR4DDVswTKI=
+X-Received: by 2002:a05:6512:3e08:b0:5c3:a778:9d06 with SMTP id
+ 2adb3069b0e04-5c505561c6fmr690327e87.64.1796994319286; Fri, 11 Dec 2026
+ 05:05:19 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,81 +59,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 14:04:26 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Saurabh Singh Sengar" <ssengar@linux.microsoft.com>
-Cc: "Borislav Petkov" <bp@alien8.de>, "Eric Biggers" <ebiggers@kernel.org>,
- "Jason A . Donenfeld" <Jason@zx2c4.com>, linux-crypto@vger.kernel.org,
- "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H . Peter Anvin" <hpa@zytor.com>, "Luis Chamberlain" <mcgrof@kernel.org>,
- "Petr Pavlu" <petr.pavlu@suse.com>, "Daniel Gomez" <da.gomez@kernel.org>,
- "Sami Tolvanen" <samitolvanen@google.com>,
- "Aaron Tomlin" <atomlin@atomlin.com>, linux-modules@vger.kernel.org,
- "Peter Zijlstra" <peterz@infradead.org>,
- "Mark Rutland" <mark.rutland@arm.com>, linux-kernel@vger.kernel.org,
- ssengar@microsoft.com, srivatsa@csail.mit.edu, jloeser@linux.microsoft.com
-Message-Id: <3bcfc65b-3313-4bce-b95b-845fa777275f@app.fastmail.com>
-In-Reply-To: 
- <axvuB7bxqZ+nIfMp@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-References: <20261210163806.1246348-2-ssengar@linux.microsoft.com>
- <20261210205228.GCaxsRDNMBTiH0nrga@fat_crate.local>
- <20261210230426.GB1957487@google.com>
- <20261210232437.GDaxs0teJz2rz796Yc@fat_crate.local>
- <axt+nTj2GWI49arU@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
- <029aeef2-a7dc-4d6b-933b-59d4ec271a89@app.fastmail.com>
- <axvuB7bxqZ+nIfMp@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-Subject: Re: [RFC PATCH] lib/crypto, lib/crc: Select optimized code before SMP bringup
- on x86
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+References: <20261210182619.377618-1-pmazzini@gmail.com> <CAD++jL=C5ygECzaQ=VK8OTpnDt+dtjvw=FnzpOP0YuzDn6jvTw@mail.gmail.com>
+In-Reply-To: <CAD++jL=C5ygECzaQ=VK8OTpnDt+dtjvw=FnzpOP0YuzDn6jvTw@mail.gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Fri, 11 Dec 2026 14:05:05 +0100
+X-Gmail-Original-Message-ID: <CAD++jLn=iwGBV9OJiU485FzdpzQbuOEf8hu6A85NzEwWnwjqYw@mail.gmail.com>
+X-Gm-Features: Aa3M54oxQWYdoPswsyPquOOkWIERfI8zfpYicTrpzfZlAirMKZJch8xHmBuDg48
+Message-ID: <CAD++jLn=iwGBV9OJiU485FzdpzQbuOEf8hu6A85NzEwWnwjqYw@mail.gmail.com>
+Subject: Re: [PATCH RESEND v5 0/3] pinctrl: sunxi: number the IRQ banks from
+ the first one that has IRQs
+To: Pablo Mazzini <pmazzini@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	Andre Przywara <andre.przywara@arm.com>, "Alastair D'Silva" <alastair@d-silva.org>, 
+	Norman Herms <dockseed@proton.me>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-
-
-On Fri, 11 Dec 2026, at 13:35, Saurabh Singh Sengar wrote:
-> On Fri, Dec 11, 2026 at 10:35:53AM +0100, Ard Biesheuvel wrote:
->> On Fri, 11 Dec 2026, at 05:39, Saurabh Singh Sengar wrote:
->> > On Thu, Dec 10, 2026 at 03:24:37PM -0800, Borislav Petkov wrote:
->> >> On Thu, Dec 10, 2026 at 11:04:26PM +0000, Eric Biggers wrote:
->> >> > Speeding up boot is valuable, even if it's only by a little bit (and
->> >> > mainly affecting systems with huge number of CPUs).
->> >> 
->> >> I don't mind at all when one is speeding up the boot, as long as it is not
->> >> a hack.
->> >> 
->> >> -- 
->> >> Regards/Gruss,
->> >>     Boris.
->> >> 
->> >> https://people.kernel.org/tglx/notes-about-netiquette
->> >
->> >
->> > Thanks everyone for the feedback. I'll drop this approach.
->> >
->> > Ard, if you post your cpu_features_enabled() work, or convert the
->> > x86 glue along those lines, I'm happy to test it on a 640-vCPU
->> > Hyper-V guest and report the boot time impact.
->> >
->> 
->> I pushed the PoC branch here:
->> https://git.kernel.org/pub/scm/linux/kernel/git/ardb/linux.git/commit/?h=x86-crypto-alternatives
+On Fri, Dec 11, 2026 at 2:03=E2=80=AFPM Linus Walleij <linusw@kernel.org> w=
+rote:
+> On Thu, Dec 10, 2026 at 7:26=E2=80=AFPM Pablo Mazzini <pmazzini@gmail.com=
+> wrote:
 >
-> Thanks. I tested all 9 commits on next-20261210 in a 640-vCPU Hyper-V
-> guest (AMD EPYC 9965), with the crypto libraries built in.
-
-Thanks.
-
-> I see improvement of 80 ms.
+> > The DT pinctrl helper numbers the first IRQ bank 1 on SoCs without
+> > PortA. The A523 got a DT interrupt for its unimplemented PA bank to wor=
+k
+> > around that, the A733 would need the same, and on both PK is written
+> > past the end of irq_array.
+> >
+> > Number the IRQ banks from the first one that has IRQs, map them to the
+> > hardware with irq_bank_map on the A523 and A733, and drop the PA
+> > interrupt from the binding and the A523 DT. The B288 (IRQ banks on PB,
+> > PD, PF and PG) then needs no made-up interrupt.
+> >
+> > v5 RESEND:
+> > - rebased on the pinctrl fixes branch (Andre), so 1/3 and 2/3 no longer
+> >   carry the V861 context
+> > - add Chen-Yu's ack on 3/3
 >
+> This v5 version applied for fixes!
 
-How does that compare to your results? Where are the remaining cases?
+BTW I queued patch 3/3 with the DTS fix as well, I suppose this is what
+you want and means less trouble for anyone as well as long as there
+are no conflicts.
 
-> I understand this POC is only first draft and we can improve alot further,
-> extending this to other crypto initcalls, optmizing more static_call_update.
->
-
-I don't think there is consensus that overhauling how initcalls are organized
-is the right approach here. Using CPU features directly is an obvious win, as
-it gets rid of some redundancy. Beyond that, we are entering diminishing return
-territory and adding substantial complexity for microscopic improvements.
-
+Yours,
+Linus Walleij
