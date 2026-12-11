@@ -1,108 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009243;
-	b=lowBwRHLSWlq6dnZZW12HaxovARiqMqQ/avXRS53kXbVHuXvSOrpFxGUFofOzEHEMFXc
-	 upqMnpQaGjnhaznItqwyqomnxe/mOqxNxI8jk5I5u73Kkvby/3xByZ8L1eO+06TrcEOyu
-	 XmE/e3GZP+8IcMTMZeO0PQrW1N56D2fy4L53IzjZQnomptOeL/41XP49bnsVTTLCc5upI
-	 +Zx2cdVdCjAjDalRjTrhUB48SDJi85rhEpQqIXglzfie+T95kRDSeVmn5seAAU16cIT2G
-	 kPy3FD3Ga7H+Xohmnr4NWlBro2idre8oP13ipFS9nlHUqat2R51i0Ch/Pr51FDAUGFw==
+	t=1797009248;
+	b=d/YAoFja6UVl4WPirBeo0j2TtEVZ1Z5znjRsQdT9xd8Kp2a8nr6BHtAEVGmgh/3iTERw
+	 X9tsJZCKVFEUA2T55UlYx3WZ6vFQFzIORkeOcxaql1mCHczCT+r8DVG8xYirAt0HW4/Er
+	 Liu1g3GLFL/++vd2PfQHlcWDUBf392DCcxZXYI/LVacDWSEQUwcEgASQnCFNY0uuDxOUF
+	 v0hv/s174F3k6ZQBJaPZaAtxK/dPeYOC2KJbzeUDSNyhvP5xhB1QyUwxcgu0DDof0IrPS
+	 dkmH+AWP7lx44f0Ow8awfZKN8qVALhS+kLEa4ecwi3sp2HomT7KI8+4HPlbrX1u6JPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009243;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=sJJTbuPOptdVmjDBQNV2uxhl/4W09pTmQhsbOrNC7Ow=;
-	b=VnKZl/wZdVqk0yXNZAvWK86OZIvvhXoQZjx0/CQZjHrzGTABHeBUKk6iA5/DAtsXLJZo
-	 nskAFLsNWZN+pGkYoxNIH6uQ1yl0WQMJNlvohnmZ/SDd93WPyEEGL6EcpYqP/PNKlbe/m
-	 SiocUqR/GADznDlMD5XFKP0kPk8gpbEY34ZpN4a92fPMR+EFrToCrqJ3pwXjc8cJH1aJ+
-	 D5FfHqRp/BjtZ/JF8an0kxJFnAhWB7W4yJ4AaFB4eTknWT3e1vBbKanh5AjVS+3L7ldho
-	 6HtrXOBcKm/xa8EOunKOrQ3Crpf0TKTMv3YjHblj4bOCWaOA6hV4RB9fGSotybOVwmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009248;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=mZrYgvu3S2BnumnD8FJsJmFWlzFod5H5nM/GehkwzDk=;
+	b=zLod/3CiIJjFxbf+lEecKNnNwkLgDHsuLGL1OnvzMsY7G58tlv1TCGNsbudw8Dbs8vP0
+	 7t5u4Zss5wK+5n89aZtceyBonqmFfklQOTlpIvo4skDM/I2NB0ht9nTe9yrkvC12bQ1sf
+	 AIATy2n20f9Noo+dSTI7bpaNkSTiPoEBRxcn6ImPWC7twtQmRLNU2kk0/o7oAKIEyuFzc
+	 yXAvaVbggQYzEiYwawSO6OzrVhcP78CnbtqwZgPJAvDWouHN4dCTNb2k5wsACHav5kjZu
+	 hhqzlJroYnoNuzXFQVxTsi9NdG3DV05SDKHnI+V3E3dvM15xv2ZyaxiuVyS+BJ5Rdgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="PqUe//t0";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Yhukxnbg;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=R+fdma1y;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=udAGslg8;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ifoFhd7p;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70DCD606A334;
-	Fri, 11 Dec 2026 17:14:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70DCD606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43F4A606A685
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:14:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43F4A606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=PqUe//t0;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Yhukxnbg;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=R+fdma1y;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=udAGslg8
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 6D19A21C12;
-	Fri, 11 Dec 2026 17:13:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797009240; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sJJTbuPOptdVmjDBQNV2uxhl/4W09pTmQhsbOrNC7Ow=;
-	b=PqUe//t0SDGF5yrGR8MgdNloTTuKlQI3a563tygDYysp0nYHe/qI2M62CLjE1JB0x45E08
-	KTtJ4wnXqpeWIuT8pERCyMMrIfT3VgAg0RPzb8fAvzyECBjIhGRJ0k19dTx1jaHxAMqhzx
-	wWEMuf8L8kiZJIyEagcTaEI/+8vPK+E=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797009240;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sJJTbuPOptdVmjDBQNV2uxhl/4W09pTmQhsbOrNC7Ow=;
-	b=Yhukxnbg3TNcklY+9qsDPdI3UH3AbbVPQiwq2ik1zNA0tmkRe0Rfx0x7MRYY9PXNFnafqb
-	CyWKeJo6RWx4b0DQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797009238; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sJJTbuPOptdVmjDBQNV2uxhl/4W09pTmQhsbOrNC7Ow=;
-	b=R+fdma1yqBH+BkhSCahCLCR3X4WwPGluSMUncvk3ReDuI+1gQ/lS/dIj2iCeAcb6MRwK3c
-	kVMkJYGLpVgWileuOHPx+H6FXcags6xPt70gGuE+7SglaUqL/4KD72dhfnm89xZVGRbzC+
-	s3MRlja+WpOnVDH9pVkN7ZLyBQyDoiA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797009238;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sJJTbuPOptdVmjDBQNV2uxhl/4W09pTmQhsbOrNC7Ow=;
-	b=udAGslg8vrSsHJ2IkBh2w7tfpRFy7WaYUKW1zYkWYXiUtqdxybWirzk+K4B+q3YBVEZVuV
-	uwetRDD1Jw+WvWBQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 0DAD313316;
-	Fri, 11 Dec 2026 17:13:58 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id V8tJNVUvHGujZwAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Fri, 11 Dec 2026 17:13:58 +0000
-Date: Fri, 11 Dec 2026 18:13:57 +0100
-Message-ID: <877bhfyc2y.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] ALSA: korg1212: request the shared IRQ after initializing the MMIO pointers
-In-Reply-To: <20261211093215.592052-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261211093215.592052-1-yuanfuxie@stu.pku.edu.cn>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ifoFhd7p
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b43d6c3485so130462a91.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:14:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797009247; x=1797614047; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=mZrYgvu3S2BnumnD8FJsJmFWlzFod5H5nM/GehkwzDk=;
+        b=ifoFhd7ptjq8vAvjXGuwA1pxQO2YgD6Da+coujFQEYlgwYyHNKZ28IOeKy0ZjHeJzz
+         PtKBIgaD6JYcawo9y2O4Z25tuqwA2iN0oWX0fhAl+pVuefFFZ5hd9BChtd8yPV0ChhYA
+         hn2BkW6kvndR5Euj7POEa5NOD0Sc5+cUkB3jXXng2AfOOrH6vkKrF/i1vWCkSf8wgSzx
+         3HOoQGSnlc/k9KJLvf+kalaqFH88V8DNg4VspMmz5Pu5vEOoUZ6hIMm7MnkpzTKs7igN
+         BZIhabTLiQlcINnvBvVr7Bi2CsnBUzhL1uvMvISJyigIy8d7yUMIssgAw8LHdJM7COO6
+         zI+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797009248; x=1797614048;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=mZrYgvu3S2BnumnD8FJsJmFWlzFod5H5nM/GehkwzDk=;
+        b=1i/J94CB9iEvVg93wMskMSZ86BnrGpsFz+Rp7Of5lNtsVITNtA8LN8JXjabJGP34Ae
+         suAhtHArqFqNMwAEgdq1B+nGvKXthgotYTs7iniq+UogXYpbu4AKMfVTR8dis5t4ntF+
+         fYGQfuRlvpW7BZTC+IS2WVf0T5NF9hpv+xlAuJvkZ6o3+vi6FaOkev+Ezm1OiAwzdsl+
+         wL02Fv84N5PkS3bxe7NPLe6xqcmPDes68bKN9S5AEv1RBhrh/gf2UEk539amaFJcu8yN
+         btVY00+yZySWA88pcxU2AB6o8Z9uPGPWZg6G+O7Imr43+F83Gtn+hM2C9FjqSb76Rm7s
+         Ee8A==
+X-Forwarded-Encrypted: i=1; AL+hErF9PcBjofgJ8p+eVclM5RckH9r03aeSEcOzqo5pvN7suD9+0qcU10+Y9aHIIuC7Besw7fQFkCPJAH6v81k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZSGZHOaQ7zPGa1fhDECuUL8IkRPwwziM7Zv5JbmyzfarOlg8D
+	afKMiOR4r4D4FTwGWNxeJEHLkocXGSmymWQn15I1TYAbZIgwkiGWk49hfQmJyQ==
+X-Gm-Gg: AZFdTZes7+93gu0ge1X3i9BU21UxKfJ47AcSqVMgDOw132pbomvc1kGs9MYRqtuhPjB
+	qSpAfbpiTbL+ucAJJUbOoHOaUZlw+hHYQ1x8QdLNYjmtweU63GEvlh90Zom6yhTinDMan8h1azf
+	mh//5PSJ+wS5WkR+5LFIo1K+Uto9DKBgCwQ35ZRYDb/vRFm9tI/U4cZ5T/19HEiNMmRZgmw7eAN
+	5D3kbnRfKa447Mx5NoZnf8VO32QYjZ1a2QKjSsHC6Ew12YgPKBh1GDFEW3CkMdVD6syX2zPXCtX
+	k8hyka8WrN7WN3tAgORhUyqLBHPa0zLlEtfskcYKfT/AABdldNEk42bogIT3PsTXqWaofkWopDv
+	LNQseLWuBqXQA5ppQ/idUPiFdIgp+10PZOKvIf+7ZWmnzd2u475YCgGFDiKWluZ4Br0npSz25T0
+	JwjsmigZuWPQ2abNUDOlzwhosVxvjUt6L18HL/ioHFywNh3KMgfLBEP1DQm7m/EjToPAyf2YNzk
+	aW4hGPbc0+x+2gAdSSDblqIKutlQevFzPA05P/At7YcnAmLhDbwmBWZxT2VoU8w6KAWjidwMQD7
+	vqv7dQMEQuM0NShz3i5IZNAikupce1TS3Ujv
+X-Received: by 2002:a17:90b:46:b0:3b4:f23:43f6 with SMTP id 98e67ed59e1d1-3b8ba8a0c8emr4117996a91.4.1797009247513;
+        Fri, 11 Dec 2026 09:14:07 -0800 (PST)
+Received: from [192.168.20.112] ([2400:4050:d860:9700:75bf:9e2e:8ac9:3001])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bededf1fsm4673894a91.1.2026.12.11.09.14.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 09:14:07 -0800 (PST)
+From: Masaharu Noguchi <nogunix@gmail.com>
+Date: Sat, 12 Dec 2026 02:13:46 +0900
+Subject: [PATCH] media: dvb-core: clear feed->ts on error in
+ dvb_dmxdev_start_feed()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,62 +91,87 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spam-Flag: NO
-X-Spam-Score: -12.30
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[6];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,pku.edu.cn:email]
-X-Spam-Level: 
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261212-dvb-dmxdev-ts-feed-null-v1-1-a46e2acc1168@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MUQqDMAwG4KuEPBtYAxPtVcYeVvOrAdeNdiuCe
+ PfBvgN8B1cUR+VIBxc0r/7KHCl0xNP6yAvEjSOxXrQPGlSsJbHnbmjyqTIDJvm7bTJYStpfxwH
+ TyB3xu2D2/T/f7uf5A9IqA85pAAAA
+X-Change-ID: 20261212-dvb-dmxdev-ts-feed-null-8dbb26598ec9
+To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Andreas Oberritter <obi@linuxtv.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ syzbot+504c8fb32a90d697fc6a@syzkaller.appspotmail.com, 
+ Masaharu Noguchi <nogunix@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797009246; l=2462;
+ i=nogunix@gmail.com; s=20261202; h=from:subject:message-id;
+ bh=6qGQSvP+qdsfPKS9UdfXdC03pJ+XKSCwUQKyGVkBr5o=;
+ b=OB7m/HLx78gjJeRrkuFIRR3p3IxyTS7gD1UQY7tW1cSLCoodFcVgJlSBSsfAqX5fqQ16Binya
+ WfSJpuwumaiClvWqx9WcBR2504WtoqGfl3cQEsLcvTzNM35sKiI6hht
+X-Developer-Key: i=nogunix@gmail.com; a=ed25519;
+ pk=NgtNsZ+zeVmdqlocewi1nv2/pD3VYxk5S++pnPHKDf8=
 
-On Fri, 11 Dec 2026 10:32:14 +0100,
-Yuanfu Xie wrote:
-> 
-> snd_korg1212_create() requests the shared interrupt before the MMIO
-> register pointers and the shared DMA buffer are set up.  The interrupt is
-> enabled when request_irq() returns, and snd_korg1212_interrupt() reads
-> korg1212->inDoorbellPtr unconditionally; a shared interrupt in that window
-> dereferences NULL.  korg1212->sharedBufferPtr, used by two doorbell
-> commands, is assigned even later.
-> 
-> Move the IRQ request after both initializations.
-> 
-> The crash seen when the interrupt arrives during the window:
-> 
->  BUG: kernel NULL pointer dereference, address: 0000000000000000
->  #PF: supervisor read access in kernel mode
->  RIP: 0010:snd_korg1212_interrupt+0x2a/0x320 [snd_korg1212]
->  Call Trace:
->   <IRQ>
->   __handle_irq_event_percpu+0x115/0x430
->   handle_irq_event+0x59/0xc0
->   handle_fasteoi_irq+0x15f/0x3d0
->   __common_interrupt+0x58/0x120
->   common_interrupt+0x79/0x90
->   </IRQ>
-> 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+In dvb_dmxdev_start_feed(), allocate_ts_feed() stores the allocated feed
+pointer in feed->ts. If the subsequent tsfeed->set() or
+tsfeed->start_filtering() call fails, release_ts_feed() releases the
+feed without resetting feed->ts to NULL.
 
-Applied to for-next branch.  Thanks.
+When called from dvb_dmxdev_filter_start(), filter->state is still
+DMXDEV_STATE_SET (< DMXDEV_STATE_GO), so dvb_dmxdev_filter_stop()
+returns early without clearing feed->ts. The dangling feed->ts pointer
+remains on filter->feed.ts; once another handle reuses the freed feed
+slot, a later DMX_REMOVE_PID (dvb_dmxdev_remove_pid()) sees
+feed->ts != NULL and stops/releases the active feed belonging to the
+other handle, leading to a general protection fault in
+dmx_section_feed_release_filter().
 
+Reset feed->ts to NULL right after release_ts_feed() in both error
+paths, matching dvb_dmxdev_filter_stop().
 
-Takashi
+Verified under ARCH=um with CONFIG_DVB_VIDTV=y: a minimal reproducer
+triggers the same NULL dereference (addr 0x70) in
+dmx_section_feed_release_filter() before this patch and completes
+cleanly without crashing after applying it.
+
+Reported-by: syzbot+504c8fb32a90d697fc6a@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=504c8fb32a90d697fc6a
+Fixes: 1cb662a31449 ("V4L/DVB (12275): Add two new ioctls: DMX_ADD_PID and DMX_REMOVE_PID")
+Signed-off-by: Masaharu Noguchi <nogunix@gmail.com>
+---
+Note: An LLM (Gemini) was used to help analyze the report and draft the
+    reproducer and commit message; all changes were reviewed, verified, and
+    signed off by the submitter.
+---
+ drivers/media/dvb-core/dmxdev.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/media/dvb-core/dmxdev.c b/drivers/media/dvb-core/dmxdev.c
+index 6a825d9bae43..1ccbaa1c233b 100644
+--- a/drivers/media/dvb-core/dmxdev.c
++++ b/drivers/media/dvb-core/dmxdev.c
+@@ -652,12 +652,14 @@ static int dvb_dmxdev_start_feed(struct dmxdev *dmxdev,
+ 	ret = tsfeed->set(tsfeed, feed->pid, ts_type, ts_pes, timeout);
+ 	if (ret < 0) {
+ 		dmxdev->demux->release_ts_feed(dmxdev->demux, tsfeed);
++		feed->ts = NULL;
+ 		return ret;
+ 	}
+ 
+ 	ret = tsfeed->start_filtering(tsfeed);
+ 	if (ret < 0) {
+ 		dmxdev->demux->release_ts_feed(dmxdev->demux, tsfeed);
++		feed->ts = NULL;
+ 		return ret;
+ 	}
+ 
+
+---
+base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+change-id: 20261212-dvb-dmxdev-ts-feed-null-8dbb26598ec9
+
+Best regards,
+-- 
+Masaharu Noguchi <nogunix@gmail.com>
+
