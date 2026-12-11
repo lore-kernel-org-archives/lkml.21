@@ -1,70 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006530;
-	b=Ad9eN9+pMu1F3y8RjAPMGKSwdMlD65wznaYgunoDcu4nmhZjXw0MqIu20oHH0ITtLqgL
-	 UWH2bn08XxOhQ8z03P7/aWGtyaZJSOANmZq6BlBnCYy2QWqEp5UYx+tZls/y25v2XJyDw
-	 bCBRShzRnbC0RNYV8blCCKLRbNv26EM3ut+6eeXVW5+WzGPrzkgxm/KsaT5Euwi8i3Grq
-	 fvJvuU3/uF5nLKieKrb4B/R6B5w9KkXqCal3PnIn3yiz6olfUMAm1QY79Kc+yxTrMz9TY
-	 0mtL24VgJDBhzYPR0BkGBqr7L27GxELBB5LmwooT/3BW5EgfwZUFI47pdWVjLlEaEgw==
+	t=1797006535;
+	b=ix0nQsoLJsT7KQVQZiu54bu9f0/rYji9fQa4BBtl7NuCUg7mcQtbSo/UYxq4ma5SuCFa
+	 YJS96gbQOq5748JXvyq72TN+41aOPFodr3rfz655XqAsXesuEJ4vd8NfwLYoiYbE2Eded
+	 Nchws72Bh8+pU2Q54dWXbf1e51RDusatzmaQCAR/UBZObaUa2qNbtqHGdyHVRP9jYn292
+	 UrjChMKPtc2OI8mJVXjnAQ/zqLZQcpRC/NETO2+SFsDwesrZb6ibtZVZY4JO2Qr/D0/ZL
+	 GTrB8rAtnvWttT3M2Y/bHkxWNK7x3pdrPZ8n6QRZDEO3/rG0IBIct00DaI5k4MLIOwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006530;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=W4yA3UFOf2ROIMbVRYFu4ZRsm9dboUXXViVuidm+1Ig=;
-	b=ULGODAGtREaY6ectSUEJxDKJsXTl3VW+fCkkK74iaLgz++g+WJ+afYdYyxQRDo2h263g
-	 bcbzgFTd6Ea2/gk6wQbIRSwZw2RB8BLjP0LMrR8DX8Ch49GmZ53w0IKm/GPDrLQquanXZ
-	 2KW9Whm/4KqIGlTAoYLuvE9/rOFzJ+SWaTaAWAbWfBJIbgobXHXCG+Gt37YaITDEqTBxc
-	 SOfG6k5nvwQN+4auacYdj5X+6Iv8PvQEBot2Mzj4+F4jWZewxQ5ZrXWFTWTXBBnY1retU
-	 LXeGqGjUg5G0dXhBXoJkw4vJ6dFOCVLnw+JwiZIvEVwLFygfdZ/VbmGk5ERHqdLfqUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006535;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=rL4C0HMKMVw4uuQDX2QVQ2t2KKuWY6DOVi/JaEeT8KY=;
+	b=gE6dPKbgucXdgkn+seN0VgFN4TT9ZpKYMafjTY+VP7vhQnxRDuyv3mYvPXAy4obPLrXD
+	 NJ9ibEv+o4nXjtvcBB64EqUqL4GXOgwKQn2F2uOsgAyP+ZRw8YSWZyK3zyVprijRYRSQP
+	 9iqxogWffXztBSfs56wmLhytdniAaL9JMWLWQISDqBpJM2ASwgqFcxiYDsVOuJ5hNSEEO
+	 cJmwJf2G+zopWlM3MycBg7lRlRn8+j8BXaxv2SjHxGQ6lUXI8mU0xOq2F9BPAjivc4Nl5
+	 0C7zVwZ1S/nboFzWoTWP13LTkJvsAbtMbGfRr81dvWJKeaCrcje9tcfSt5sE25JisLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fo7VrT2J;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 337B0606A684;
-	Fri, 11 Dec 2026 16:28:50 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hEKNGwdB;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CACCC606A33B;
+	Fri, 11 Dec 2026 16:28:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CACCC606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fo7VrT2J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2504A1F01563;
-	Fri, 11 Dec 2026 16:28:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797006530;
-	bh=W4yA3UFOf2ROIMbVRYFu4ZRsm9dboUXXViVuidm+1Ig=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fo7VrT2JdpyssfDCkYu4SEnJZ3MZzH7XAJGklmwAFOYfhYVlRrJMrADsBE/KXafR+
-	 pzbr8rCeZkDKMwlbfMeHXSyxxsXWe9fkXhnFN9eCn0WFWtooEf9na0PjH1NV6hg5cH
-	 RfPGApm0hJGCp13g4/hmDUq/vb6wW3DBftCtKrK5bvA2hHlEuHmUYBgTSIgSg90mDL
-	 lxgQfvUXj2p29M2Nf/Q7klBomgm+BipmYSQhEMVAHHEs6aUGZL58SRnm2hvA2gxOJM
-	 mpOkfS7VTvOqv21GUeeuWLnHIkwhNYcY7DG7NijUtn5bFpB/O1/w4OBvRp7vHiF/S7
-	 kMgkpj7UTCf6w==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Minghuan Lian <minghuan.Lian@nxp.com>,
-	Mingkai Hu <mingkai.hu@nxp.com>,
-	Roy Zang <roy.zang@nxp.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Jeff Barnes <jeffbarnes@linux.microsoft.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-pci@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	imx@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 07/12] PCI: layerscape: Read populated phandle argument instead of uninitialised stack slot
-Date: Fri, 11 Dec 2026 16:26:16 +0000
-Message-ID: <20261211162734.32596-8-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261211162734.32596-1-lee@kernel.org>
-References: <20261211162734.32596-1-lee@kernel.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hEKNGwdB
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 719E91476;
+	Fri, 11 Dec 2026 08:28:51 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id CA1F03F632;
+	Fri, 11 Dec 2026 08:28:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797006534; bh=HRJ4zOZGshKlsNHG8aSvmRnXIKNeSrXFhkollBbMSOA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=hEKNGwdBybREbRz6d96q4OoIyof+2TzRqinuUlaJ3gYmcmZgVjrg2sRc2lmQaoSxW
+	 7AwVyGKhQxCYcg23E+OlFD1eFjOWSOAUZy+JN8G3/lw6sxPYvt08cBqOROnudqlmSd
+	 gGNJGbA7igpP4/FTXWNMp1M2J0uXMjBZVYWv/vLI=
+Date: Fri, 11 Dec 2026 16:28:51 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>
+Cc: Ingo Molnar <mingo@kernel.org>, linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] perf/aux: Fix a memory leak on AUX allocation failure
+Message-ID: <20261211162851.GC7232@e132581.arm.com>
+References: <20261109-perf_fix_aux_page_memleak-v1-1-aae781d6749c@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,53 +66,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261109-perf_fix_aux_page_memleak-v1-1-aae781d6749c@arm.com>
 
-ls_pcie_probe() passes arg_count == 1 to
-syscon_regmap_lookup_by_phandle_args(), which populates only index[0],
-and then assigns pcie->index from the uninitialised stack element
-index[1].
+On Mon, Nov 09, 2026 at 11:31:53AM +0000, Leo Yan wrote:
+> rb_alloc_aux() allocates rb->aux_pages before allocating the AUX data
+> pages. If the first rb_alloc_aux_page() call fails, rb->aux_nr_pages is
+> still zero, so __rb_free_aux() skips freeing the pointer array.
+> 
+> Commit ee9397a6fb9bc ("perf: Fix double-free of the AUX buffer") added
+> the aux_nr_pages guard because AUX cleanup and main ring buffer release
+> shared an IRQ-work callback that could call __rb_free_aux() twice.
+> 
+> Since commit 95ff4ca26c49 ("perf/core: Free AUX pages in unmap path")
+> removed that shared cleanup path, main ring buffer release no longer
+> invokes AUX cleanup. The earlier double-free race is therefore gone, so
+> the guard is no longer needed for freeing the pointer array.
+> 
+> Free rb->aux_pages unconditionally to cover the zero-page failure case.
+> 
+> Fixes: 95ff4ca26c49 ("perf/core: Free AUX pages in unmap path")
+> Closes: https://sashiko.dev/#/bug/linux-c1a2bb3b-5d2a-4fca-a697-ce07992a5cc1
+> Signed-off-by: Leo Yan <leo.yan@arm.com>
 
-Replace u32 index[2] with a single u32 index and assign pcie->index
-from it.
+Gentle ping. Thanks!
 
-Fixes: 149fc35734e5 ("PCI: layerscape: Use syscon_regmap_lookup_by_phandle_args")
-Closes: https://sashiko.dev/#/bug/linux-8ffdafa5-5a21-45d2-be37-1b51f2bf47a8
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- drivers/pci/controller/dwc/pci-layerscape.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/pci/controller/dwc/pci-layerscape.c b/drivers/pci/controller/dwc/pci-layerscape.c
-index b3ffd6a765d3..d1b905b10a00 100644
---- a/drivers/pci/controller/dwc/pci-layerscape.c
-+++ b/drivers/pci/controller/dwc/pci-layerscape.c
-@@ -317,7 +317,7 @@ static int ls_pcie_probe(struct platform_device *pdev)
- 	struct dw_pcie *pci;
- 	struct ls_pcie *pcie;
- 	struct resource *dbi_base;
--	u32 index[2];
-+	u32 index;
- 
- 	pcie = devm_kzalloc_obj(dev, *pcie);
- 	if (!pcie)
-@@ -346,13 +346,13 @@ static int ls_pcie_probe(struct platform_device *pdev)
- 		pcie->scfg =
- 			syscon_regmap_lookup_by_phandle_args(dev->of_node,
- 							     "fsl,pcie-scfg", 1,
--							     index);
-+							     &index);
- 		if (IS_ERR(pcie->scfg)) {
- 			dev_err(dev, "No syscfg phandle specified\n");
- 			return PTR_ERR(pcie->scfg);
- 		}
- 
--		pcie->index = index[1];
-+		pcie->index = index;
- 	}
- 
- 	if (!ls_pcie_is_bridge(pcie))
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+> ---
+>  kernel/events/ring_buffer.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/kernel/events/ring_buffer.c b/kernel/events/ring_buffer.c
+> index 95f4fbdfd2764de5b72d901d778c46302f525fad..687d89c1fd5fe06963ba2a9563887d5f0d693e93 100644
+> --- a/kernel/events/ring_buffer.c
+> +++ b/kernel/events/ring_buffer.c
+> @@ -674,9 +674,10 @@ static void __rb_free_aux(struct perf_buffer *rb)
+>  		for (pg = 0; pg < rb->aux_nr_pages; pg++)
+>  			rb_free_aux_page(rb, pg);
+>  
+> -		kfree(rb->aux_pages);
+>  		rb->aux_nr_pages = 0;
+>  	}
+> +
+> +	kfree(rb->aux_pages);
+>  }
+>  
+>  int rb_alloc_aux(struct perf_buffer *rb, struct perf_event *event,
+> 
+> ---
+> base-commit: 2651f6deb3326129a052897df193052dc28ea94f
+> change-id: 20261109-perf_fix_aux_page_memleak-9dc37fcb8433
+> 
+> Best regards,
+> -- 
+> Leo Yan <leo.yan@arm.com>
+> 
