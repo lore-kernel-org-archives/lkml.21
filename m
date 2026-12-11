@@ -1,66 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796961680;
-	b=RfBiTuT5/pGsPHW+/ha5bFBh21kODLJaFrNnU6xAvZVrWScjTHS6+wniauSZ0BFjWy0h
-	 uJEXDnPJUfqij1/KTd/Q9+e8sE5rbXKn/VWScvfAKHQEFXivFD5kAura88tX8QF6Ao5Wz
-	 1p8sY9jX6jGzqS6Gilee0EEt1dvZB2MNtoKClcwbJRQq0aVSxasbP7UlUjGW/bCiib7kf
-	 KVsbKOZ2KgsgV3srfqLVs7/g5ZFOk0gotIZyHViLMfDgTxCpfMdbiFu9dKjau07PxeQ7F
-	 Uj3PA7kxFrT7qC8jUILBi8uBUD187FarSwLzuOcq9DPkBQYUURGUw2NzkMfVCKSXq/w==
+	t=1796961678;
+	b=re+eE9J63TrvIsy5e3FICGH30zlsMpYhzDopOmQjudg3iKLS6nUHIKOXe2ZnOpCo4n06
+	 63mws59v9BVRvIquw8JjPWthWq378xoDweem9Oqj6Xsp4VfV0FepumozdqVX70jNRbksJ
+	 fm7SlGy8T9prRUv4sWUz5Ksxx8rN/pDYs40yItVMgI3dkhpEuoNBgTCyFYQOStizxPGPR
+	 P6lgubqResj/eza0JV4+RXC0OMHE+19w7ebq+wEAfcOpdZQvlVycIdlBCuYoTUGH1AO2i
+	 73ALXeuhDjNJKrFgLtXFDReRhicN9RI1unTpKdnUTBsPjQJd9f8hGmaowoWvWXmmHxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796961680;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=zNTnJxv9ShU93bycwT1vQs32bwTOY6nYJ3kO5X0x8C4=;
-	b=iJ/i0lIDJBI+ZAYaP/LUsWG5DFuqHP5lyGkbnBEiC80Qt7rFC3e/zywkrJQR0vrfZxod
-	 E3fZ4kD2UbvOqAS3QGUeziYipC3y8j2O6OO1PMduN920GF2qW14I/3pfLRH7SOtqTJXqd
-	 YJ2BfGDAf/aiqKoM4vmxFu0lRThH6MBY17ARWfgtxOhJhO0HliLzIzWk4DqEYx3u/SD8y
-	 R2S0OMtMQYEQdS+vukRuVpQZKx379UHVKcrGmMzW22rxMLHyyLsARRvU/boXl/PLnZZuy
-	 8/RY0VuKvzNRC1uGJVLDnr3Dfy4BVnkyzqH3908VgzN9K1XnWiBfdTZSKjoTWfUWEPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796961678;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding;
+	bh=+u4UUiRtvxpkFD+9LupXHTP6j8LkcrWNkreywcrLkxU=;
+	b=0rBwzkASthDE5Rw6fV9yjo4b3LmnDMMByEBuJKZxM1EUrL+SgkRbKjitzpzjeDYgNnlr
+	 MhVk8Zxz9vIuahOsN5/ZobuPw7uCARcwDO9lprz9auvpVSgFo0RaZfj8s/IUXkTxYXYi6
+	 XgfNmg7YHSDgSdJ4MAWde4MOxQUI6/xwtNsXKxIO1Wmn9hcF/awvHmayORfCM2MrjE7yB
+	 /HPOgOZh+BY0UFTIQYsLAB1lfg+px8HQd5kpHV0lRilV5qeWfGY4i2cB4fnG8+F/sk/cY
+	 iNQ3PrTZC3nXOpAX4hTMdfnR1l9tF19pclDzQd3kkQD7Pk3bDpGCe2pejI0B7PVkmVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=m8YKISxX;
-	arc=none smtp.remote-ip=91.218.175.166
-Received: from mta0.migadu.com (out-166.mta0.migadu.com [91.218.175.166])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zNrr+2sf;
+	arc=none smtp.remote-ip=209.85.167.52
+Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 432C0606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:01:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 432C0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EC7D606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:01:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EC7D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=m8YKISxX
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=RLWyva8o3C6aF9hyTj6kGYf8Quk95hYKOaYa9NMTbDI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796961678; v=1; x=1797566478;
- b=m8YKISxXuUjLFkcs7RIOqt1Dy7jazpFqHg8jKCvdQUlnj6M3kiiBB8tkdYhoZNAr1+NQEoqr
- sjr7PJP8++kkF3eJI3kHzS/MVxzf2/VpUYX6zE77EjflP0vQGPGuGGNfm2S1ud0INA2817dYUaL
- wfcOsmRzaejKUdwCXfL4FpPw=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 6db545ca79774929;
-	Fri, 11 Dec 2026 04:01:18 +0000
-X-Mizu-Trace-ID: 6db545ca79774929
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 11 Dec 2026 04:01:08 +0000
-From: Akhilesh Patil <akhilesh.patil@linux.dev>
-To: Siratul Islam <siratul.islam@linux.dev>
-Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
-	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
-	joshua.crofts1@gmail.com, maxwell@maxwelld.cc,
-	u.kleine-koenig@baylibre.com, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	akhileshpatilvnit@gmail.com, akhilesh@ee.iitb.ac.in
-Subject: Re: [PATCH v2 1/2] dt-bindings: iio: chemical: Add aosong acd10
-Message-ID: <20261211040108.GC486261@u5ce4748bae3b54.ant.amazon.com>
-References: <cover.1796211342.git.akhilesh.patil@linux.dev>
- <45372cd111b6f23539227e6b568fd807a0b7cd91.1796211342.git.akhilesh.patil@linux.dev>
- <21A173A6-B3D6-45B2-9210-0ECD8CC8C992@linux.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zNrr+2sf
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3a2facce9so301126e87.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:01:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796961676; x=1797566476; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+u4UUiRtvxpkFD+9LupXHTP6j8LkcrWNkreywcrLkxU=;
+        b=zNrr+2sfbHg3AKJAgzE0nfZRs1JZde5xDSnwwLGaNkhAcAEnJrsTgjlsY148wnSo1h
+         rf/bQ+p4AGbI2rfOU2ccLPjzihhpj+sO6yrN3+TPEnZh+XgDoGSVQT1gsrQuDLJB8v4M
+         u61kNRYAt+UQpR22uxUkgQEZEf0uHovXtYxiYF2/bcz8tgSXbqhRjv9Anhavei32yu1E
+         VlR8E4s+ggO4hwgqCQ60xyEhxDJG1oZ1MmAKKXB0g3lNZ8zm3FoL17CPulONkaXZ+br6
+         BKnYXFaG6I/rzKk8slTAQItodHHpKduWiYaaulOEkCuMO3LGGH32ZkfI819W75C3BbRu
+         Nb8w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796961676; x=1797566476;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+u4UUiRtvxpkFD+9LupXHTP6j8LkcrWNkreywcrLkxU=;
+        b=dTIOuvR9GpsMk2Hucg0Ul+LH82mhN6i85To1oHr8DGrPBdv5ekSMSwZdbErjAQSRzf
+         /lPHzVbPWf32MJxk+SZWA01YZ3oas2sk3c3KQKICzNvrKUhEoEAT3Bl2eIhptMazLLdj
+         PpIwz/aDVoxRgPU9lCHF34O+hSMYf0fE1IObAAm9tNSgVP0CLReZAuITCUMy/IXn4KQe
+         JdAc6jL1nK5BR10w/IXkPSS0hPkiO85fEsR4Qmit/e4MW72rfjAC0Q3mVOBTWioN47GH
+         DUGEsWuWAns+RELt5gqUN2dSk+sorYkv7SjnedNIttaBm9g6In1HK7pDl1C01Z47l6+e
+         YkXg==
+X-Forwarded-Encrypted: i=1; AL+hErHLkkqiWTeVKXLqKD/H8gdddlCMo9zIq8IkxzQANUmCuKrwePDoBSI2ekS9TKUzEjosP9evyiYh70B6opA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEoGB7YSf5hj6d5BoXEFN6W2LinMUMYR3gLw4CZhvNRrEYdL2rX
+	3Fr/Iy4kNB9ZCdavCSPley5tzBOl9ZBnMl3f2JA7mEsr0NEQPXgLW2Xr
+X-Gm-Gg: AZFdTZcRkzoX8KjaStLkhR+023i35G/y6gnljW7aH1ZHIybc4i84c3mjxUrxBhONDyr
+	Y727TTtMTBWuxCXooTZY3abo5Q391+tRRh0aHh4tNszIvA3nVMoWz03DMKgTF7Vj1Zrs+G9QPI+
+	rFCfBSrfN0KgLavRCU3l2jx5bagBeo7GVuAZeHyPOqCAJqzzLLBEb+jN2NR33L34pGMT8x2HHcD
+	DqLLtiYZ93mZ/3UXOODZSE30juGlnp29FNYyssSFFxVf7tEabHoXQsJ3r+jmptUeKmuOvxzhShw
+	gWXufKi3eKFXJO4IY6NKsFhmymohiogutPBfE9w46GdRwOV/nE8LE0ywoex6X5Z002YbB9TKws2
+	NwkaAC4WqfSr9HfpCurLg3/nTd9nB4QFoYutfm9FbCh3lQE8TTA0gZCHLoJHJumLXJo/tfz9LCP
+	iR1IY9/yu/G6kI1tcuHEkvpbq6XO9sv8A7juhv6ixRV2uSB8mGATOGS3ApE0f04soLwESKn6nXi
+	mmQ82n+5hP8K50fUBj2FR6RtD/DoeJISewwzxJR3SyDsm8Kjn2a8aFnIxzPbCfOPQf8kqyO+W+4
+	loRPvA33SRmQt9HZ5POPsiP++I9SVs0iqsIddNBeuYQE9z3bDvnt1/ONtPLRoRXHwSn5gAG75A=
+	=
+X-Received: by 2002:a05:6512:3da9:b0:5c3:a4ef:df25 with SMTP id 2adb3069b0e04-5c5055012e0mr271311e87.32.1796961676260;
+        Thu, 10 Dec 2026 20:01:16 -0800 (PST)
+Received: from dau-home-pc.. ([212.35.185.226])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c504a38400sm265921e87.47.2026.12.10.20.01.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 20:01:15 -0800 (PST)
+From: Anton Danilov <littlesmilingcloud@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	davem@davemloft.net,
+	horms@kernel.org,
+	dsahern@kernel.org,
+	willemb@google.com,
+	idosch@nvidia.com,
+	fw@strlen.de,
+	u9012063@gmail.com,
+	matthias.may@westermo.com,
+	mazin@getstate.dev,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v9 5/5] selftests: net: extend l2_tos_ttl_inherit to cover ERSPAN and keyed ip6gretap
+Date: Fri, 11 Dec 2026 07:01:12 +0300
+Message-ID: <20261211040113.667418-1-littlesmilingcloud@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <179688482825.3148.4206522565918019949@kernel.org>
+References: <20261208033824.215908-6-littlesmilingcloud@gmail.com> <179688482825.3148.4206522565918019949@kernel.org>
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,95 +114,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <21A173A6-B3D6-45B2-9210-0ECD8CC8C992@linux.dev>
 
-On Mon, Dec 07, 2026 at 09:01:49PM +0600, Siratul Islam wrote:
-> 
-> 
-> > On Dec 2, 2026, at 6:24 PM, Akhilesh Patil <akhilesh.patil@linux.dev> wrote:
-> > 
-> > Add bindings for acd10 CO2 sensor. This sensor has UART serial interface
-> > with 1200 baudrate and can measure CO2 concentrations in the range of 400
-> > to 5000 ppm.
-> > 
-> > Signed-off-by: Akhilesh Patil <akhilesh.patil@linux.dev>
-> > ---
-> ...
-> > +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-> > +%YAML 1.2
-> > +---
-> > +$id: http://devicetree.org/schemas/iio/chemical/aosong,acd10.yaml#
-> > +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> > +
-> > +title: aosong acd10 carbon dioxide sensor
-> > +
-> > +maintainers:
-> > +  - Akhilesh Patil <akhilesh.patil@linux.dev>
-> > +
-> > +description:
-> > +  aosong acd10 is NDIR CO2 sensor with measurement range of 400 to 5000 ppm.
-> > +  It provides serial interface over UART communication with fixed baud rate of 1200.
-> > +
-> > +properties:
-> > +  compatible:
-> > +    const: aosong,acd10
-> > +
-> > +  vcc-supply: true
-> > +
-> > +required:
-> > +  - compatible
-> Shouldn't vcc-supply be required as well?
+Hi,
 
-Referring to my previous reply on v1:
-https://lore.kernel.org/linux-iio/20261202121706.GA698171@u5ce4748bae3b54.ant.amazon.com/#t
+Thanks for the review. I've reworked patch 5/5 for the next revision,
+using Matthias's attached version as the starting point. It keeps
+the existing matrix and table layout, extends them to keyed GRE
+and ERSPAN v1/v2, and adds a separate COS result column.
 
-===
-    2) Missing regulator support in driver --> applicable
+> Does this change the exit code when the environment lacks a needed
+> driver?
 
-    I use fixed 5v supply for sensor on my board, so regulator support is 
-    not needed, I have kept that property not mandatory in DT bindings.
-    But there is no harm adding devm_regulator_get_enabled() to support 
-    driver for boards with power controlled over regulator. Added this in v2 
-    patch.
-===
+Yes, the early ERR=1 in v9 changed that behavior. The reworked patch
+keeps ERR=4 during setup and preserves the original interrupt
+handling. It also preserves the original exit 0 when all cases
+are skipped. I checked the setup-failure, interrupt-handler and
+empty-run exit codes with fault injection in a VM.
 
-But I agree to your point - as bindings describe hardware, this sensor 
-does have vcc pin and requires external power, so we should make this 
-property mandatory. Boards with fixed supply can use fixed regulator 
-here. I will update this in v3.
+> Could the version-specific test results go below
+> the --- line or into the cover letter?
 
-> > +
-> > +additionalProperties: false
-> > +
-> > +examples:
-> > +  - |
-> > +    serial {
-> > +        co2-sensor {
-> > +            compatible = "aosong,acd10";
-> Should also specify the supply here in that case.
+Moved the revision-specific results below the --- line. The commit
+message now names the COS and inner-protocol fixes exercised by
+the new checks.
 
-Yes.
+> Can a tcpdump read failure here abort the whole script?
 
-> > +        };
-> > +    };
-> > +...
-> > -- 
-> > 2.47.3
-> > 
-> Also, the MAINTAINERS entry for this file should be introduced with this commit, 
-> not the driver commit, as per convention.
+The capture and pcap reads now have explicit error handling. A failed
+capture or read produces failed checks for that row and the matrix
+continues. The capture also has a timeout. I checked the error paths
+with fault injection.
 
-In that case, I will split MAINTAINERS update in 2 commits in v3.
+> Could the cos variant also check the fixed outer fields, or could the
+> header comment be narrowed?
 
-Thanks for the review !
+Every ERSPAN case now checks both the outer TOS/TTL and COS from the
+same captured packet. For fixed outer fields and an IP payload, the
+inner DS field is 0xb8 and the configured outer TOS has its top three
+bits different from 5. The capture filter is independent of these
+expected values. I checked that incorrect COS fails with correct
+outer fields, and incorrect fixed outer TOS fails with correct COS.
 
-Regards,
-Akhilesh
+The expanded matrix covers both outer families, fixed and inherited
+fields, IPv4, IPv6 and ARP payloads, and tagged and untagged frames.
+ARP expects COS zero. For ip6erspan, encaplimit is disabled so that
+the capture offsets are the same for IP and ARP payloads.
 
-> > 
-> Best regards,
-> Sirat
-> 
+I ran the reworked test in QEMU on net-next d61ae230f2f0 and on the
+same base with the v9 kernel changes. Each run covered 144 cases,
+with 144 outer-field checks and 48 additional ERSPAN COS checks.
+
+                           Base       With v9
+  Original cases           72/72      72/72
+  Outer-field checks      124/144    134/144
+  ERSPAN COS checks        32/48      48/48
+
+The ten remaining outer-field failures also occur on the base.
+Two are keyed IPv4 GRE with VLAN and inheritance, four are IPv4
+ERSPAN with VLAN and inheritance, and four are ip6erspan ARP with
+fixed traffic class. The test retains the configured values as
+its expectations, so both runs return failure for these existing
+bugs. The ARP traffic-class issue is on our follow-up list.
+
+Thanks,
+Anton
+
+pw-bot: cr
