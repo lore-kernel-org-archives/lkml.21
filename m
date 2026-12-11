@@ -1,108 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005973;
-	b=RR8+Q7WDtZ+AAnW3F63LDOyQ2W57OUCE/GgM7hSwpSmDgsairx8If/NL5s4xr298DOm2
-	 YkAbme7qLeZvlNIfAANFu+c8LT3XYJFCryhQMCZXM/5RSiYeqhWe10NJsvdJGShhu+CIU
-	 EV2kT5Gb3beOIEWUnBlwddOXpP+F+3UaIoqCILRs2HY9EDT76OOzBVS49U8lfm7hj4Udy
-	 JjCDNdJ2T3WRjnv/mC6C2JNjvSAhkl+FiBaDeUdkoP3PYYj/XMPqe7+ZcpZlrISzb6+Ae
-	 hVIJk9SJbNhmRktmWzsoPZ2nKRbp4ULX+u/B3/YOeFq7bUOYpdZx8lauBfcDDYNBrWA==
+	t=1797005974;
+	b=G0snr9NcxJyPuIsjf9LXI4/Om3DZ3PHhC6ul7B8+fT/tPw1wgQsbDUUd4RO5rUqeInbo
+	 brfEo+UrjZXoumYa9Dk6lU+bIyZafMZQxgWp/GFTC5F6Ogn/fvWP2xnvx+246sZ04QSG6
+	 9Cu6/KvOhOU9NLaL3FEkEGLSV3ziLlUYiTGUaELdOHd8hy3gZsSDUgqghd/3SbX+3ng7/
+	 d3OoNYKySrN31gzzDK85qlAPMx5UfT4ARfIwqHHRL6C4XmTOKuogdSZ+kI4wbnSK5l45D
+	 vPzzEBRgy9GDs00BwFofAHIFXq6UR4i30xDH/YEMPYaaxsvsABYNKXcNt8X76GBXmLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005973;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=cNHXOb0/yjhRf8rqXQ7hWdmMmGaBOTnX9G2CEvPvQBk=;
-	b=O2aBwAMm6JC8AuovFLQxCZyMAZvgpA8bbj+BlgDNNbl69Revac2pQ9W1dyUSQGhc+Tg4
-	 YuHJVZh/JJrVh/121yDyXQ3lQKIX8M1QFQHhEzC/dbmwm7gfVpOE+8+ApA9njfrxe7Y8i
-	 14M+l0jJPp/gA3bv9/Kwc988fO8tzVspDym0tsGlIeSSVbkxhIeFDGoP/o/fBQTHCkrCQ
-	 TFotaSxiv3ihS/TgfSldgYtlIz5NX0at4O5JwB2N1DG0i/Bh+UQlSSnaO7bpV13Jg/+X1
-	 e4BO4ljtRq6nNicytz4KSeUeXFxpHu2cN+qi/S/yDbvQrvZpUUaA4jLwVzbPD6Iar+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005974;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=HgFADCyBc64I34yumJnoRaC/9Lan8M80gkh7z/cUO70=;
+	b=l2QTVhVhaWVjO7bf1Msn8QKISjzUIHBvA7S3FsvXg8wbDgkgM4LaTSqLp4dz1l16AiqQ
+	 C/jfrqzxhr6eTJm9/dy2DB0/BFbvJYmJvyhlSp5MqEIMU0AWGCXoViJReK1p0aWiLc3bw
+	 8npgg64Qp1jqwN9osSckBgfeTofHeUqaSaLMP1Of9yKoLsDEqNgRUWsOHwLYYHKcVOKPd
+	 TblQIp2VfjjYFnLmLryQ9LeYZjnyRdZ651MRuntaKosTWr+MRUi2UxU/vbHI0wzD2+u5f
+	 1+4buNCwTdQYRYAZeHYvRWjhmyHEvBZlVQaPUwMe76i0JYZLfIHRMwc5IR6nLfqVYAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="D9roaGg/";
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=jAoT0yTg;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DI86Rib8;
+	arc=none smtp.remote-ip=202.12.124.136
+Received: from flow-b1-smtp.messagingengine.com (flow-b1-smtp.messagingengine.com [202.12.124.136])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94616606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 308BE606A327
 	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:19:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94616606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 308BE606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D9roaGg/
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-48e09aa5264so596937f8f.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:19:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797005972; x=1797610772; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cNHXOb0/yjhRf8rqXQ7hWdmMmGaBOTnX9G2CEvPvQBk=;
-        b=D9roaGg/sPxqsPYImcsQhtguU8+/2PWJPxK3rr0FZSJjsIqhWs7RjSRaSaskurc0c3
-         Kd6z/h1bq+NkHamdRTETmZvOrFeYiCilwAazpf1mWxwlYZiZneZmxNirnRI+hhdK3c2+
-         TTiKe0MDTp2p9WviB7+UDfvL18JoiJzS/s39HPPZrbTtO4I7zlhX3Nw8BNxSf98GFt/l
-         D4hEyad4qGWVb6wAZ+Lxjj2kuMPKlgbilKLqW4wYlLARJWH7sA5D/bd3YmPnW4pTa27u
-         hG2kmLd7+K7tq22vFJkknZ1bU/mhN8IXfrrxZB/1ok7Tt19kswXGZo1FFunOW7rZj5pZ
-         FrAA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797005972; x=1797610772;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cNHXOb0/yjhRf8rqXQ7hWdmMmGaBOTnX9G2CEvPvQBk=;
-        b=KMVkkAxW3OZUNV4Ksc1+wpWhuSsgZH32/bsw4tpkwF8Acq60xnPLzSltIOJL6Z3KHH
-         iURPu+RsIWnW3OHHK+ERLU8BC8DmKxaMfFQuP/h9gy8BTMe2UF0J3AsZ0wkijhV6dVcB
-         akbrWAFuhy990u84dom3dxYJDIuQvPkdrmAj1jCWsM5sSqvTa6y7nEWtWLx5rm2bkRfu
-         kw9oBstv3aNreG8N1Qb0lD+cATTGYPYdXsM+SpMhWBy9oaO64mCyWsyVVuZIT4sV/eU3
-         4mTaw++ETYNfXvn5K2fMPtAyP+9bwlWjdbXRl/Z6YFTHKHgmEz+BwSl7BXYfuBoYMuy2
-         kJoA==
-X-Forwarded-Encrypted: i=1; AL+hErHRXRaCRCM/uHBW598QpeDogxRxKijDdfiI6P2vbpVdrwNZbecwE+bGYWr+vXUh38fX5UVryWP7ya3Ruh8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8QZJrZ5TCpUIWP6oimP+7mSGsG1XEWlsFQ5xqisNSFUy7xs9Ht
-	iE2OSeuYyycDprSeNBGhyw9z20bQblVdwxTS9Ws0c6yEedpw9DnK3DD7
-X-Gm-Gg: AZFdTZcFZwFhJYEoYqSZkr/Q9DDXXkRDjcgySHCa4O9pvftbGD5W2HjGLuITV/kVPmp
-	yW4ag6FZdjOtRVcd7oM+xfx+FcprzxFSo7674Xowh10u9GntDvfc7urQPEB9Niz6WvM7WiEjMTx
-	Q7K3BViZziYtW+3jTueol44wEnSrlj0rHTglB03+Iqie2vHhE343mBgpypjmfbRSbLsiwIPsdLw
-	sd3A97mvyzKl3CdP4cKzQlLYd0+gWfRs6Nu9T7cQxAjFuiooNgR7KcuFqR/mk/l1Y79ueRyal5w
-	p9CuJJfCB8ho6uy3opKIylIsRxmitcbHzO525Ph0T/sKpzhVrGEn7go702PteumiMMX7BwgXmUp
-	Ou76R1nO9WhGL4UkzN+MKcQXt74z87a04YlPc/t91tHyOzsUkffnwYpoKwl0H+wZyH61pmGJIrU
-	npd6A66GYiC2rWHoJObgV0cSzGyh4N1QSdx+1WhHePikvZwxMhPOt7nCr3gV1wSMqKP77F+9VO9
-	coj3Kb5iJNeYTkF7dVttRp+RPeDpje2H/lqyxEsu179Sp4j7bilwat7k70SeDbSgy7bf7e64vRB
-	jutxsi+FDbLoFbBnH6FKqunb4x/n7krnA6BFy5rgFWyOsYv8QBytW50GGdXdCkLwHY4UjmgCDg=
-	=
-X-Received: by 2002:a05:600c:19d4:b0:4bc:25d4:b8d7 with SMTP id 5b1f17b1804b1-4bc27be0f8emr61709395e9.29.1797005971855;
-        Fri, 11 Dec 2026 08:19:31 -0800 (PST)
-Received: from andrewsalko.domain.foss.kharkov.ua ([188.190.249.216])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28ae4e83sm83398405e9.3.2026.12.11.08.19.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:19:31 -0800 (PST)
-From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>,
-	Joonhoe Kim <26rote@gmail.com>,
-	Zhendong Liu <yzddmr6@gmail.com>,
-	Jameson Thies <jthies@google.com>,
-	Ivan Ezequiel Rodriguez <ivanrwcm25@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 6/7] usb: typec: ucsi: glink: Wake up the system on connector changes
-Date: Fri, 11 Dec 2026 18:16:07 +0200
-Message-ID: <20261211161608.1773-7-tvlad744@gmail.com>
-X-Mailer: git-send-email 2.45.1.windows.1
-In-Reply-To: <20261211161608.1773-1-tvlad744@gmail.com>
-References: <20261211161608.1773-1-tvlad744@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=jAoT0yTg;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DI86Rib8
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id 900DB1301F82
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:19:32 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Fri, 11 Dec 2026 11:19:32 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1797005968; x=1797009568; bh=Hg
+	FADCyBc64I34yumJnoRaC/9Lan8M80gkh7z/cUO70=; b=jAoT0yTgQPhKszm+6D
+	mWAH0ggQvi3RgO0D9t3di8QmbLccx3XbUl7tSk6fl6f7kYR3FXawCPw4UXrMBW9n
+	Q8pcq6Jh3RDBWYOhGqb8obOVaXqS+gvMsTnQ1U3PTodWhacQlSdS13yB6ss1LDJN
+	sCdmjC9nPYt+Vq/Jx1nEv7waJ2cbornAt3XI9vwpReBFZ30gaMgx/sh8y2HRhTlE
+	IwtTFUH0Thl8ARFKHDWAYP6qL/TZIRY7QxcJnS7P8Q8YK9+UqHCJG7bCi9qBmK+D
+	TiG/UHvxILGXXQyDNeLDAHWLKfSAcxoreMrpNMHTMbZ7QkohFfbeKONOeSpfHKM7
+	TjiA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797005968; x=1797009568; bh=HgFADCyBc64I34yumJnoRaC/9Lan
+	8M80gkh7z/cUO70=; b=DI86Rib8lshccnnFF34Hyk+DgJcFwzeo/Axe/7AfFZel
+	Loto0EM/+2fGj+8vNbuF0WbfFG4A9FeZE44w6+3tIl4KL/g4BIr3dffUH9eZtAKL
+	WxbXkM4NbZO7LA7DnuJRtRiHV1KnjujyiIoCSUIVjDrpRYDnH3drfT6CZjORvPvW
+	Mg92/sa+Mxr2hJ9ZnDcBtBssplcsXw7xyXlPV1JMBhJdLlrUl+5NjQM261gYWcmr
+	CSLIvb/BWEI9OgpqcB9IOVj7Takc5Rr71HAKV2ZjXt7U8+h7AYlTQ4ts9WFjdHR1
+	C/0ppvVW8iF+sbvsamqkarAvcJiHnQHMegvNWvBo6A==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797005968; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:BAWB6RqbSeRHSqqtzJ8FUGfRuD5Zm62mhxUtG1e1WoDULBU
+	N6VstpF4BAe1xAtxdLSgd94eSdn0/+ydvnrVUNNE3TK3+zXggRRwookci5TPlBkA
+	/TQiqeNKJQWeAfsicG9NnpZVghgxayFIn+YWiljCR1RSY4baSPspl2Nzh+JIR9na
+	sKyMWXQaeXX0XlQm83Q4oFtepVQ4p8CTxrTBYqXJsvN1oxSzO5Uqls3pMnZXvs7U
+	lI8RHPWzEEVrDRnQi/yrXghNGWx7P2CQt1ZONNcyR0J9RXL+7wSojugzyhaDmPui
+	ONu66OlrgaYev8UDI/CRQLGyC9NowpnYly0DJ7w==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:mXphdaNPSxiaYIftrGQDKfQkjWUW6x1EFoXe2onh6xM=:LP9RrtVMlTaHYarq6EkOWyI8/tGpzJ3WdrdBokI4/wY=;
+X-ME-Sender: <xms:kCIca6En6SPCkc2ursMSM6H40SO_JE3Xh5dm3_BQDsy2sCj2k6loXA>
+    <xme:kCIca2JZ28UYdFzxsBzT8x3VEVCslhHyCcYWDjhUybGW_sfOVI7fr_bDscxGHAaux
+    lvxnPVkZLn8toZb1oRtPeCpbHrGlazeZX6FYCCvqNQAZn8Dqh3f4Nip>
+X-ME-Proxy-Cause: dmFkZTF+55qbNS0N/yHIns4G0lMfnY/3w2FnZ+Vbk2Uz41HAAznfF2u5ATEf4CgutkytqQ
+    ickJqZXqnEEe7P4y+pTMtPVBMaJxO0lJdiMBljP5mwVSx/JhqodU7PJ8b30MXGhyqAgImD
+    7vAyVPhNKk0wJ2U9tBAZEyN1vdFcA6Xk+0yMCHsyUZxg6P8ma8Xck06wGPrsky7ci37M6A
+    AtbTvxzXOF4PdX8KKpKKia0xNpNg5SI2Z9/tYSJB9Lc8Ve6oYvVV8rj0VXG9LN6c5M0XKv
+    V/oab1q3ULYjVwGM+gZ5tC1/Zc1kKLhNjen3VOSkF9z43uWEay5GIp9/POnJtDWIuCtcIz
+    fHswMlwXqHMaYFl1WLhda7ho3e92Bz8VzEh8H6OtTELssTuGiRVIICNSCYA2lTpZYM1yFW
+    QkfxV16mSPM1WJUSkHuoDxnU+uPV06t4YYyw9LptmGzg/6Y4DOedIapAR0SOa8ycIPwLGS
+    sGhdShmmB39Nd0H9Hgvi6sHhLGyPI4/4KEVlvPZTwHZbit98n7XGWiK9fPCQEdtEbdCZXX
+    rWoI8nSStKYFwYCCi77GsDXckuGxiaabujowNekd++5L1nOGWxTSZ4cal5Rvdr0BnThmQb
+    SM5QlaQA30q/1Y6OmYM1n7Dlq0ix2x9TBr9mQ+ZkWfD302iT/tIbPM4k0wKw
+X-ME-Proxy: <xmx:kCIca9GCZgxq_BhYb2CtvWCxpYPUexWDoV27AKojOKhDPypEBA5jBg>
+    <xmx:kCIca3NsKjrYDz4eCBWLzBmsDZTXdvA4pl6M3aPTj-bmnKz5304N5g>
+    <xmx:kCIca8uPr-3IWVIf1He_kVHeeBpuut_jF5wPn-Slz1306_wb_-nfeA>
+    <xmx:kCIca1Jrt5TApXfnJa1jyBYXVa0FMPLf-gnLgBJ05zWz8jWsW1tO5A>
+    <xmx:kCIcaz5A4dSDhCUoZh6QDc-PmBtq8Mqd5HbKRtO0p6WFeBE5hFUshi11>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id E9F44B6006E; Fri, 11 Dec 2026 11:19:27 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,47 +114,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: AEW-PY8GiuFN
+Date: Fri, 11 Dec 2026 11:19:07 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Alexei Starovoitov" <ast@kernel.org>,
+ "Daniel Borkmann" <daniel@iogearbox.net>,
+ "Andrii Nakryiko" <andrii@kernel.org>,
+ "Eduard Zingerman" <eddyz87@gmail.com>,
+ "Kumar Kartikeya Dwivedi" <memxor@gmail.com>
+Cc: "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>,
+ "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
+ "Emil Tsalapatis" <emil@etsalapatis.com>,
+ "Ihor Solodrai" <ihor.solodrai@linux.dev>,
+ "Mykyta Yatsenko" <yatsenko@meta.com>,
+ "Shakeel Butt" <shakeel.butt@linux.dev>,
+ "Christoph Hellwig" <hch@infradead.org>,
+ "Matthew Wilcox" <willy@infradead.org>,
+ "Darrick J. Wong" <djwong@kernel.org>,
+ "Christian Brauner" <brauner@kernel.org>, "Jan Kara" <jack@suse.cz>,
+ "Shuah Khan" <shuah@kernel.org>, bpf@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <20261210-b4-bpf-file-readahead-v1-0-16e5cdd35dfd@bacik.io>
+Subject: [PATCH bpf-next 0/2] bpf: add a kfunc that starts readahead
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Enable wakeup on the device, so that pmic_glink reports the UCSI
-notifications as wakeup events: plugging a cable in or out brings the
-system out of suspend-to-idle. User space can change it through
-power/wakeup.
+Hello,
 
-Jishnu Prakash proposed the same [1], with the event reported from the
-callback, which now runs only after the system has resumed.
+I want systing [1] to run without root.  It can't open the programs of
+other users then, so it has to read their symbols from BPF, with
+bpf_dynptr_from_file().  If a sleepable program does that, it waits for
+the file system under rcu_read_lock_trace(), and everybody who wants to
+detach a kprobe waits with it.  If the file is on FUSE and the server
+doesn't answer, that's forever.
 
-Link: https://lore.kernel.org/all/20260722-ucsi_glink_wakeup-v2-1-b43dee56df24@oss.qualcomm.com/ [1]
-Tested-by: Joonhoe Kim <26rote@gmail.com> # Lenovo Y700 Gen 5 (TB323FU)
-Signed-off-by: Vladyslav Tymoshchuk <tvlad744@gmail.com>
+The program can also create the dynptr under bpf_rcu_read_lock().  Then it
+only reads what's in the page cache, so it never waits, but with a cold
+cache we only had symbols for about 30% of the user space frames.
+
+So add bpf_file_readahead(), which has a worker start readahead, just like
+readahead(2), and let the program try again later.  With this we have
+symbols for 98% of the frames.
+
+IOCB_NOWAIT would be simpler, but it doesn't guarantee that we never wait
+[2], and FUSE doesn't support it.  A bpf_wq doesn't help either, because
+its callback runs under rcu_read_lock_trace() as well.
+
+The file_reader selftests pass on ext4 and xfs.
+
+[1] https://github.com/josefbacik/systing
+[2] https://lore.kernel.org/all/aRxunCkc4VomEUdo@infradead.org/
+
+This is against bpf-next.  Thanks,
+
+Josef
+
 ---
- drivers/usb/typec/ucsi/ucsi_glink.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+Josef Bacik (2):
+      bpf: add bpf_file_readahead()
+      selftests/bpf: test bpf_file_readahead()
 
-diff --git a/drivers/usb/typec/ucsi/ucsi_glink.c b/drivers/usb/typec/ucsi/ucsi_glink.c
-index 74b7babe5d73..3205e5d53c10 100644
---- a/drivers/usb/typec/ucsi/ucsi_glink.c
-+++ b/drivers/usb/typec/ucsi/ucsi_glink.c
-@@ -7,6 +7,7 @@
- #include <linux/module.h>
- #include <linux/mutex.h>
- #include <linux/of_device.h>
-+#include <linux/pm_wakeup.h>
- #include <linux/property.h>
- #include <linux/soc/qcom/pdr.h>
- #include <linux/usb/typec_mux.h>
-@@ -472,6 +473,11 @@ static int pmic_glink_ucsi_probe(struct auxiliary_device *adev,
- 		ucsi->port_orientation[port] = desc;
- 	}
- 
-+	/* pmic_glink reports the notifications as wakeup events */
-+	ret = devm_device_init_wakeup(dev);
-+	if (ret)
-+		return ret;
-+
- 	ucsi->client = devm_pmic_glink_client_alloc(dev, PMIC_GLINK_OWNER_USBC,
- 						    pmic_glink_ucsi_callback,
- 						    pmic_glink_ucsi_pdr_notify,
--- 
-2.43.0
-
+ kernel/bpf/helpers.c                               | 190 +++++++++++++++++++++
+ .../testing/selftests/bpf/prog_tests/file_reader.c | 169 ++++++++++++++++++
+ tools/testing/selftests/bpf/progs/file_reader.c    |  63 +++++++
+ .../testing/selftests/bpf/progs/file_reader_fail.c |  39 +++++
+ 4 files changed, 461 insertions(+)
+---
+base-commit: b44c1fbc3808f72bebf59bad1cc1a00594b7d715
+change-id: 20261210-b4-bpf-file-readahead-6fa464647987
