@@ -1,73 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.160.73.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797023560;
-	b=N8RD+ad4aX30LlSXkSfWzuH8muARWr7fgPTwDjpAx+1PCRiwvC6PnkLqoF+j73YNXB7s
-	 CsUIi4pl84NdGEDUiF64GxHiF9L/wNPHk982Y8WIuH/nji6+7EK3PlSzF6LXP8ikwAXcA
-	 MjJjgmLiTQfQUBPeTtpWzUNQIrNoOnNnJjd9aBJrFK4mZ2tH31klaruO06aAWG3UCmIMJ
-	 9UOaVn/TCY7ZdZrqPyr/dDjwK57v3uW4v6l5UA6eUz4wttfmeo54ykDr/s0/p3br3hVrr
-	 xhIJrKPwo53Acw0wzZJFBejSV1zvROGnjg4QQKrFNEuWfDFqA6bXKq2lpeoMlpcd8wA==
+	t=1797023565;
+	b=YjaBW4+j+Zr5AOxDhzYrnZp2VeTCNyAF9+sys2Nc3HkUKeC4H2AgjYROysz+BbqwLtpc
+	 qACAjJChcDiDSc6jGNJpvu/ofYG0zAUa5CBTowejmQO6LnU1Xb9Q16pr7bjX5j0/a1NT0
+	 PWxpVDMOScy3FQMsBKs85jsA8G78xU1MxTy/KfYx+TIqLRjtTL4natTVe3OOHgNwLy+Bi
+	 UVHeOk6sILTsAPOgdwPCYcTR8w7Vad0YjUCZ6HFrLCiDW43x8jAVRjveMU27txBp9Von8
+	 9rSlPxJUCaktjRbk2kRST/deXPnYXJjbTWu64YONfseS61pxEzKqzH1p+ZdZCi02PdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797023560;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type;
-	bh=seuA2WB6BL19fLnITlXZhAIVPUUKOfjb+zaNfYkdxuI=;
-	b=lb500e8LjJeNgbYlH6ufjg5Owxj2foeTix9bNT8mUfHk6RmjLBfk/8F100srco3NxA/F
-	 vzoKbOZHqSf2FBDGPLG86ApPX7rNQBoV2vcZX/xcop1BJFUTHaURwfcxDSZEj73Pazt/v
-	 0pxBE7aAM00fivIc5fagACziNUvTdmvrWJ19QeKAqSxNMH/R9YSwCthKHkuEV8DVlQbLz
-	 hOF6BKnxaIZ8hyN/Go6/Mcp39jehCCIGyZItCHagxrf93Uw/O0aaQOFMRo9mpuBM4PHLi
-	 P1SxEZJL/+qf+ENv6kddLgQZ2x8NjNrgct1rJubT4/+8T0Pv+/gO+w1gwredFiyQ88A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797023565;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=soHj0tqr8qdp1EQY3FztH3IJhV6xU1wspUiztohr1us=;
+	b=StWK5kRCFkDrQxR14p3FXaO+opD4Qc7EbxoP0+lm1zo69R1s9ZqZeKDyHajpa6dSOGqV
+	 8OQ7zFsyQSD5eAslNjm3TQ5gW6anE59L196Lb9RRBbyPccpN+tfFNMoA4Opi/BIc3nckv
+	 t3TbpxmCJPfXu81HKIni219LSPK59oIN2BPNdF3UWcQAQzUeav1snbYgpBEUEStBzG7GG
+	 4paOPAV8+MOIwDAH2b/oH/hqXRj7DuoD3/kk1+6IKkXzRUgtow8U8Zn0S7J/8nJYsvyGH
+	 jAo1luXKir22P3SdLLtKHdvuOGuvjIX8oVFU/pgkPkfHEeh9OWy2I7sQfgwzn5OJ+tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=narfation.org;
-	spf=pass smtp.mailfrom=narfation.org;
-	dkim=pass header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b="pJ3/Half";
-	arc=none smtp.remote-ip=213.160.73.56
-Received: from dvalin.narfation.org (dvalin.narfation.org [213.160.73.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWn9BHAM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C69606A31A;
-	Fri, 11 Dec 2026 21:12:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5C69606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=narfation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=narfation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84EED606A325;
+	Fri, 11 Dec 2026 21:12:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=pJ3/Half
-Received: by dvalin.narfation.org (Postfix) id A3FE32003E;
-	Fri, 11 Dec 2026 21:12:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=narfation.org;
-	s=20121; t=1797023557;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=seuA2WB6BL19fLnITlXZhAIVPUUKOfjb+zaNfYkdxuI=;
-	b=pJ3/HalfO1fz2dbe9FF6+9aRzn7cea6Ospk//YX/aGQfMQvCcCN7R0jZm/zHv3FxWvJN/n
-	C3jK50gLq6a5GDbAnDfbp/7tdDqbaZmdNIkorGugoYE0PAa8G+djUAUZcYIFNGQF/lrf1q
-	xqQXv38oeTPZvGrwYEY5aOLU53hDXYE=
-From: Sven Eckelmann <sven@narfation.org>
-To: Benjamin Koerner <bk@simonwunderlich.de>
-Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>,
- Sean Wang <sean.wang@mediatek.com>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Jeff Johnson <jjohnson@kernel.org>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Toke =?UTF-8?B?SMO4aWxhbmQtSsO4cmdlbnNlbg==?= <toke@toke.dk>,
- Johannes Berg <johannes@sipsolutions.net>, linux-wireless@vger.kernel.org,
- linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- ath10k@lists.infradead.org, ath11k@lists.infradead.org,
- sw@simonwunderlich.de, se@simonwunderlich.de,
- Benjamin Koerner <bk@simonwunderlich.de>
-Subject:
- Re: [PATCH RFC mt76-next v2 1/2] wifi: make ath spectrum capture format
- reusable
-Date: Fri, 11 Dec 2026 22:12:28 +0100
-Message-ID: <14627869.RDIVbhacDa@sven-desktop>
-In-Reply-To: <20261211-spectrum-scan-v2-1-7026ec84466e@simonwunderlich.de>
-References:
- <20261211-spectrum-scan-v2-0-7026ec84466e@simonwunderlich.de>
- <20261211-spectrum-scan-v2-1-7026ec84466e@simonwunderlich.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWn9BHAM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7AA71F01563;
+	Fri, 11 Dec 2026 21:12:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797023565;
+	bh=soHj0tqr8qdp1EQY3FztH3IJhV6xU1wspUiztohr1us=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=KWn9BHAMDA6lFseyb6cfzxUtbNzGHgQhlpf1zgYX8K4bfQG+ki11wsYBayFu3cNP7
+	 rp5VhheXVcmZlFk/Gw/L2yk+pygGzwMXwpTJwBLBcCM1fWa0Y7ZGpFN70wnaHC3+Fb
+	 2lhapOvw6w3Xf9iFglXyOrFkrgZvMpKfHEgkeN19fwoJoYOK0mameWMQtDj5liBEon
+	 E5HJvdipCEwNSAv1GTGBJ3SWzyKYgGlIqyc1zDdnhOwREehZnukZe8oMVc++QU0Rwe
+	 ZT5rFhfCPeiDrEgQm3Bc2RF6GuleCoH3klqlYZ2Jk5dt/8j+8v20ZYreaqSy1SjrZk
+	 qrBCzmWsHHQOQ==
+From: Miguel Ojeda <ojeda@kernel.org>
+To: gregkh@linuxfoundation.org
+Cc: achill@achill.org,
+	akpm@linux-foundation.org,
+	broonie@kernel.org,
+	conor@kernel.org,
+	f.fainelli@gmail.com,
+	hargar@microsoft.com,
+	jonathanh@nvidia.com,
+	linux-kernel@vger.kernel.org,
+	linux@roeck-us.net,
+	lkft-triage@lists.linaro.org,
+	patches@kernelci.org,
+	patches@lists.linux.dev,
+	pavel@nabladev.com,
+	rwarsow@gmx.de,
+	shuah@kernel.org,
+	sr@sladewatkins.com,
+	stable@vger.kernel.org,
+	sudipm.mukherjee@gmail.com,
+	torvalds@linux-foundation.org,
+	Miguel Ojeda <ojeda@kernel.org>
+Subject: Re: [PATCH 6.12 000/588] 6.12.122-rc2 review
+Date: Fri, 11 Dec 2026 22:12:33 +0100
+Message-ID: <20261211211234.84315-1-ojeda@kernel.org>
+In-Reply-To: <20261211105209.181041834@linuxfoundation.org>
+References: <20261211105209.181041834@linuxfoundation.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,115 +75,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart14167713.dW097sEU6C";
- micalg="pgp-sha512"; protocol="application/pgp-signature"
+Content-Transfer-Encoding: 8bit
 
---nextPart14167713.dW097sEU6C
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
-From: Sven Eckelmann <sven@narfation.org>
-To: Benjamin Koerner <bk@simonwunderlich.de>
-Date: Fri, 11 Dec 2026 22:12:28 +0100
-Message-ID: <14627869.RDIVbhacDa@sven-desktop>
-MIME-Version: 1.0
+On Fri, 11 Dec 2026 12:06:06 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
+>
+> This is the start of the stable review cycle for the 6.12.122 release.
+> There are 588 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+>
+> Responses should be made by Sun, 13 Dec 2026 10:51:03 +0000.
+> Anything received after that time might be too late.
 
-On Friday, 11 December 2026 13:49:04 CET Benjamin Koerner wrote:
-> To be able to reuse the TLV-based spectrum capture format used for the
-> spectral scan feature of ath wifi driver family, move definitions to a
-> common header file and replace ath-specific naming.
+Boot-tested under QEMU for Rust x86_64, arm64 and riscv64; built-tested
+for loongarch64:
 
-As already mentioned in the reply to Toke's answer mail to the cover
-letter:
+Tested-by: Miguel Ojeda <ojeda@kernel.org>
 
-...
-common header file and replace the ath-specific naming with the
-following Coccinelle semantic patch:
+The `nfs4proc` x86_64 errors are gone now -- like for the others.
 
-    @@
-    @@
-    - struct fft_sample_tlv
-    + struct spectrum_capture_tlv
+Thanks!
 
-[...]
-> diff --git a/drivers/net/wireless/ath/spectral_common.h b/drivers/net/wireless/ath/spectral_common.h
-> index fe187c1fbeb0..6b66ecf746df 100644
-> --- a/drivers/net/wireless/ath/spectral_common.h
-> +++ b/drivers/net/wireless/ath/spectral_common.h
-> @@ -14,6 +14,8 @@
->   * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
->   */
->  
-> +#include <net/spectrum.h>
-> +
->  #ifndef SPECTRAL_COMMON_H
->  #define SPECTRAL_COMMON_H
-
-
- #ifndef SPECTRAL_COMMON_H
- #define SPECTRAL_COMMON_H
-+
-+#include <net/spectrum.h>
-
-> diff --git a/include/net/spectrum.h b/include/net/spectrum.h
-> new file mode 100644
-> index 000000000000..0ef47d9aa119
-> --- /dev/null
-> +++ b/include/net/spectrum.h
-> @@ -0,0 +1,24 @@
-[...]
-
-> +#include <linux/types.h>
-> +
-> +/* Spectrum capture format given to userspace via debugfs.
-> + *
-> + * Please keep the type/length at the front position and change
-> + * other fields after adding another sample type
-> + *
-> + * TODO: this might need rework when switching to nl80211-based
-> + * interface.
-> + */
-> +enum spectrum_capture_type {
-> +	ATH_FFT_SAMPLE_HT20 = 1,
-> +	ATH_FFT_SAMPLE_HT20_40,
-> +	ATH_FFT_SAMPLE_ATH10K,
-> +	ATH_FFT_SAMPLE_ATH11K,
-> +};
-> +
-> +struct spectrum_capture_tlv {
-> +	u8 type;	/* see spectrum_capture_type */
-> +	__be16 length;
-> +	/* type dependent data follows */
-> +} __packed;
-
-Please use an include guard and the correct includes.
-
-#ifndef __NET_SPECTRUM_H
-#define __NET_SPECTRUM_H
-
-#include <linux/compiler_attributes.h>
-#include <linux/types.h>
-
-...
-
-#endif /* __NET_SPECTRUM_H */
-
-
-Regards,
-	Sven
---nextPart14167713.dW097sEU6C
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part.
-Content-Transfer-Encoding: 7Bit
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQS81G/PswftH/OW8cVND3cr0xT1ywUCaxxnPAAKCRBND3cr0xT1
-y2w+AP9o4vIXknpBgBno4Y77XazxVRvWr6Uugq5eZnePkRaZQwEAqRMEXH4rnu3h
-EJKqyw5pSCTzFc9cYVQVj1xOX4DvRQk=
-=NDYI
------END PGP SIGNATURE-----
-
---nextPart14167713.dW097sEU6C--
-
-
-
+Cheers,
+Miguel
