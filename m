@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.118
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797012867;
-	b=czl9YR9Y1Q7vMotKoiL8zeDYWR1i9Xa1DBUhn9uj6G7SGmrrWQh4YOczObFOczjsDMkR
-	 SJU9ZQHIT+zfMhrfhw9cn5MXnWhgpDF1p6SFHmKqJix9otLj+YadxNsXm3AIntV/VBBnq
-	 bkx63braRCjbvCgGmgTfILyzcLPRfw9sa/09BPKgW6C4uL8tb2h9WY2JB2oNwOwusTrYK
-	 AM5qk2JUgm1ONgIvJiQqQSy9/9dqlElcCpOgGASgDs1VzgV3cbvca4hQmYV1ED1RNyvnf
-	 6W+GQnSHzRu4HLdb4UQxZvOXj/jCCJVmehkfJ9PkyDsJcegva1TUtlPaG29UHjgO6kQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797012867;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=h7DVBAbooWoZJBMoPO6aW6Zr+vD1xkJ0scgr6cnSqYg=;
-	b=SmMkTXbgCTKYI/jqwsQvhvi4cEnL7nxOqX2s+IsmI580bj6VrHMioBzUhaIXaGiUIW7j
-	 2Q8fn9kCVgAlBv+za5qsdOPK0+eGQQvDiYrC6QIXBGGOXE+lwp+qYubvnOyvhJSqm2Hnt
-	 6dldu5ZMAuMdHxOR+iA1mW+btO102hTl6p17O6CXWxwFZUE2qSc5JtHieKzNs0kycRC6a
-	 ngayKaQyqAD5vzLaX07jpqzExeV8RsBPQQoFlenCOY6AsFDCDnx4pfnOmxIc0xvomci/y
-	 ernSg/nKgLzpkNw8nf4S6H7qXRj/NTXUga5/F4/oCJEXCBo1jJGQr0jbxYsHNO7Q90Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=hVhsYdGU;
-	arc=none smtp.remote-ip=79.135.106.118
-Received: from mail-106118.protonmail.ch (mail-106118.protonmail.ch [79.135.106.118])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797012896;
+	b=cvdYuJslAu1qOhZ5oJZf89oQSdHVEnAIKeZgQ289QqkuWu4uhn3F2FT7arWn98Aoa5Xb
+	 D3ne3tf/3k6M2HJIEjPgYQNvDk3qcsgP98uDAmDiKnNVvuHct/OTvSTqFJjk/f7zVT0O9
+	 9rGs+6SZOuTlfuSJhsonRuxSRimk/MyX8X7A9hGS1AZc03yB2tLcjbOeKY9k+uTQsYyLn
+	 qd463kIdTSQNxAbrnN/r6IWCpaClgDjmoeECXUycB3wNnN8BfuDh60LBo8nagebZaykJH
+	 55h1S/KuAppngQ6At/6NB2fDMMWrT/zjWGyoo/WSVcNg42LNZVvExevacS9daYA4dGw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797012896;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=1c4oXmTascYUjQo5iUiBi3YWbz52GP6CAFdaxWf0KnM=;
+	b=5W5+pH1rbxWIzVW69LU5x++UouAIxk2nb7snrZBasxYZPwDjh/+WlJuVnOGABXhpj5NB
+	 RkndKKdeteZEiY910g6DbgHB+mZmZdiHg0inDEuJhU7/34xM1cEvoGL+aGvmK5ujJxA+q
+	 Rd+jZNeAqu04li6fJXHzMBr+jkmqN1/PGqe8IKNEliGiutVABr4IqQ6aKimr8e4N+oJsH
+	 WgYNfuzOW7fh7KfwQLtHFJ/bU1EQGjRUwI3RerUfwGzlm5fk2ABn8XzjPaPyg9CIbWaYS
+	 tJt8Ewpy6A+DQJV04Vcb9LuIjXyZGn/cW26ob88TfUEg8CUgAmiHjklnz0Qg2HjigQQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z39fiESd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3580A606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:14:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3580A606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACF23606A327;
+	Fri, 11 Dec 2026 18:14:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=hVhsYdGU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797012860; x=1797272060;
-	bh=h7DVBAbooWoZJBMoPO6aW6Zr+vD1xkJ0scgr6cnSqYg=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=hVhsYdGUTvr1GwdhrWsxZ8608LTm+HHPYLagauxR1VgCFWvVTGiJhBvKIZRW8f8Kw
-	 JRN3aArJuLSvuqmoaGk9ClKs68dukZMDuD+g+4o0ITeKL+7Eq/IzSAmwO527IWYjIm
-	 pP1tHK0KrLdK1ZaH01Rq1BiKxc9C01ZTYcif4V6Zj4beaQCkdMYszTMwH9b85iJdYC
-	 js1aRyZP4CpasIlS9+SFbw6wLJ+aQjDpnSkBwigVp4Hkd6D26xiFGeANsrpTVVFhAY
-	 Ed2KMDLiGad77mZj8SwhpUHNdBUbvPO+shqqvcet/ZLZQPuOjS/iRfjAquEpmaJhAv
-	 iLCv450kLJJ8A==
-Date: Fri, 11 Dec 2026 18:14:13 +0000
-To: "j@gnu.org" <j@gnu.org>
-From: Scott Wells <gscottwells@protonmail.com>
-Cc: "tzimmermann@suse.de" <tzimmermann@suse.de>, "maarten.lankhorst@linux.intel.com" <maarten.lankhorst@linux.intel.com>, "mripard@kernel.org" <mripard@kernel.org>, "airlied@gmail.com" <airlied@gmail.com>, "simona@ffwll.ch" <simona@ffwll.ch>, "robin.clark@oss.qualcomm.com" <robin.clark@oss.qualcomm.com>, "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v4] drm/fb-helper: Keep blanked outputs off across restore, hotplug and pan
-Message-ID: <jxSZB-mm5RDRBSJ5T_QZQ8fpytL0-9CGfU5YvGulxWrGAzaMem1KF_NacZXs49bsxONzoAZYNecuH4CEno9hFmQ3iqXnT1CCN4gs0vVUv_Q=@protonmail.com>
-In-Reply-To: <yKgOejz9xMMf4TSFg4JImQjsWZbEaXTD2H6DhBrxN0reUgwPgdG7c5FTt6kfmxbFhK7uNmRKsl7Kc7OavS-LQAxkqv7c6wEpXXpOQ5sb2mM=@protonmail.com>
-References: <CV2Njm3wqTLeAsIZWEetxayGjYbUTDFRF7lE3IvQHY03GT9XP763niFFa6-N-3YbDrH-Z5i3Vb_eQ-eg4UKhwwWArayW_cenGEs_e_grLQU=@protonmail.com> <yKgOejz9xMMf4TSFg4JImQjsWZbEaXTD2H6DhBrxN0reUgwPgdG7c5FTt6kfmxbFhK7uNmRKsl7Kc7OavS-LQAxkqv7c6wEpXXpOQ5sb2mM=@protonmail.com>
-Feedback-ID: 4313314:user:proton
-X-Pm-Message-ID: 7db607c19c160ab4cfb531963081419a0571d58f
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z39fiESd
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797012896;
+	b=UFspzYAsD3WI25uOkVjZRkJLKKzZ0FI5GwC8QDiDhjeaZClKSYIdD+Jb02GtRo3E6lW/
+	 Jq/e5gndU4wXA5nbDaLKp4TB3I3DH61s1XBlnXuquB0TXMgLfuRcGudUZkd1dVDrv1snL
+	 okcfQSPiLeQbElsscvOGtHIPuhI0+6kbpVXY/ELc9hO2kgjbMjxoeRjSO5Heb6degza8N
+	 wH8a/v+39WoAFq3dQCZFCpYm40zMtB2bUZED3JfTifW/Ck5vf0ujCk2l5PHEesyK/Z+gj
+	 MLXtFZ4doUV0Sy47kGLltKS52Zinh/qm9+FyeBJQF6sgjJNsPaQwqurSx5KiLNC/0dw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797012896;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=1c4oXmTascYUjQo5iUiBi3YWbz52GP6CAFdaxWf0KnM=;
+	b=20iGkCizSD6SCOD5iIbaWeDu+X30QSLMzqlXwroLNSi3GEZTH1+ktRqb83Ue6nA2aMgD
+	 jIE9t4JHM2XAgkJqNFQtwea/fwNlOiq27tpksOYfy3tmcqfFn10aGb0355FsDsSOjljp7
+	 H8yR/qGqwww5JqXFJYmAUirvbn3a0B4F+fFg8CzzomRvSH9KfSTtUbT8B5MfgYVi38cXL
+	 BwqmwBTv+xIoQQ4PaFVfHoCMZ7j115BKEmlFyVJf18NEnfKyvI+wMpVQqxmgaCvUO+qGP
+	 wZTs5DyqlSpa3fTbltwmX8lOZhSrNqcGvIsk5tm7MvHjKOd2N0oCWZ6Qgk7mQzbe0TA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id EF3E31F01563;
+	Fri, 11 Dec 2026 18:14:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797012896;
+	bh=1c4oXmTascYUjQo5iUiBi3YWbz52GP6CAFdaxWf0KnM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Z39fiESdl4wxCkA/kF0In3tgTPzsEGSXMGnbFHr8cJOgozmvvqq61pRiSSkK5nGb9
+	 A1bkCk0rH+n1sziZZ2sO37oGNcfv/w54ZCqRPE7YxhpnwhRPWblYEVR/qTyAfJbNUq
+	 DwNx/JlR0EtBXQvXv8H18J33kGsEsoxjkClBTRYHEeh5SPJ+VtQ4S29RKSndF9dej8
+	 3RDBuq51t6jmTCtfcAK2KKLSuAn6Aradi+PN+Uw+YbyXRPp4rEUtPfuKMIBIgP+ORU
+	 QAFgq11BjLvtDi6cIr28Fk4rM+kB6buRqghvtepj17F6hq2bsuCNfeOp5dPkopPTDq
+	 2urrqmiB7LCxg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7654052993;
+	Fri, 11 Dec 2026 18:14:55 +0000 (UTC)
+From: Will Martindale via B4 Relay <devnull+wmartindale.gmail.com@kernel.org>
+Date: Fri, 11 Dec 2026 10:14:49 -0800
+Subject: [PATCH 1/2] arm64: dts: broadcom: bcm2712: rpi-5: Add wifi0 alias
+ and local-mac-address
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,241 +83,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-rpi5-wifi-bt-address-v1-1-63c92e781bb8@gmail.com>
+References: <20261211-rpi5-wifi-bt-address-v1-0-63c92e781bb8@gmail.com>
+In-Reply-To: <20261211-rpi5-wifi-bt-address-v1-0-63c92e781bb8@gmail.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
+Cc: devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, Stefan Wahren <wahrenst@gmx.net>, 
+ "Ivan T. Ivanov" <iivanov@suse.de>, 
+ Andrea della Porta <andrea.porta@suse.com>, 
+ Stanimir Varbanov <svarbanov@suse.de>, 
+ Peter Robinson <pbrobinson@gmail.com>, Phil Elwell <phil@raspberrypi.com>, 
+ Dave Stevenson <dave.stevenson@raspberrypi.com>, 
+ linux-kernel@vger.kernel.org, Will Martindale <wmartindale@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797012894; l=2128;
+ i=wmartindale@gmail.com; s=20261211; h=from:subject:message-id;
+ bh=W1FMSVD5iP1ekM7NSr+dYMwUOXPfqkIu//uimgUc5wM=;
+ b=PDgscJK9qZeiRQNx5jqa05V4BgVMEqVgy9wpXr28fzGXi+D6xRiiDp9d9OVjXe4IPma55tHxx
+ 7oeerSujZYiCzl3KktlRdgeTnV/9aLgFqyZFzGCnjencfvM6ikHXwjp
+X-Developer-Key: i=wmartindale@gmail.com; a=ed25519;
+ pk=9AYVTFwIAYubaIQFzHClG/JF10FmJwR8KY7CJ9qkaFs=
+X-Endpoint-Received: by B4 Relay for wmartindale@gmail.com/20261211 with
+ auth_id=1846
+X-Original-From: Will Martindale <wmartindale@gmail.com>
+Reply-To: wmartindale@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hello Anush and DRM maintainers,
+From: Will Martindale <wmartindale@gmail.com>
 
-On December 11, System76's package repositories supplied a kernel update fr=
-om revision ed6a3da to 85665d8:
+The Raspberry Pi bootloader passes the board's Wi-Fi address to the
+kernel in the local-mac-address property of the node that the wifi0
+alias points to, as it does for ethernet0. It fills in a property that
+is already there and does not create one. The Raspberry Pi 5 device
+tree has neither the alias nor the property, so no address is passed.
 
-Previous:
-7.2.15-76070215.202611011338~1794956642~26.04~ed6a3da
+brcmfmac then falls back to the macaddr= line of the NVRAM file that
+linux-firmware provides for this board
+(brcmfmac43455-sdio.raspberrypi,4-model-b.txt), and every Raspberry
+Pi 5 comes up with the same Wi-Fi address, b8:27:eb:74:f2:6c.
 
-Updated:
-7.2.15-76070215.202611011338~1796324496~26.04~85665d8
+Add the alias, and an all-zero local-mac-address for the bootloader to
+fill in, as rp1-common.dtsi already has for the Ethernet controller.
+The interface then comes up with the board's own address. An all-zero
+address is ignored, so nothing changes when the property is left as it
+is.
 
-I installed the update through the normal APT package upgrade process. The =
-NVIDIA kernel modules were successfully rebuilt through DKMS, and I reboote=
-d into the newly installed kernel, verifying the running build through /pro=
-c/version.
+The all-zero property was part of the first posting of this node [1]
+and was dropped when a review comment asked to. It turns out to be
+needed: with the alias alone, the bootloader (2025-05-08) adds no
+address and the interface keeps b8:27:eb:74:f2:6c. The Raspberry Pi
+kernel tree (rpi-6.12.y) has both the alias and the property.
 
-The proprietary NVIDIA driver remains at 580.178.04. The COSMIC compositor =
-was also updated from revision 0681eaf to aef7e8b.
+Link: https://lore.kernel.org/all/20240731062814.215833-7-iivanov@suse.de/ [1]
+Fixes: 55ec7b1b9726 ("arm64: dts: broadcom: bcm2712: Add second SDHCI controller node")
+Signed-off-by: Will Martindale <wmartindale@gmail.com>
+---
+ arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi | 2 ++
+ 1 file changed, 2 insertions(+)
 
-As predicted by my previous source-code inspection of 85665d8, the framebuf=
-fer reactivation defect remains reproducible on the updated kernel.
+diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
+index d81498fd5..14cbdaa89 100644
+--- a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
++++ b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
+@@ -12,6 +12,7 @@ / {
+ 
+ 	aliases {
+ 		serial10 = &uart10;
++		wifi0 = &wifi;
+ 	};
+ 
+ 	chosen: chosen {
+@@ -225,6 +226,7 @@ &sdio2 {
+ 	wifi: wifi@1 {
+ 		reg = <1>;
+ 		compatible = "brcm,bcm4329-fmac";
++		local-mac-address = [00 00 00 00 00 00];
+ 	};
+ };
+ 
 
-The reproduction occurred following a fresh boot, without preceding experim=
-ental hardware reassignment or NVIDIA module reloading. COSMIC was running =
-exclusively on Intel integrated graphics, and all 63 virtual consoles were =
-mapped to Intel.
-
-With modeset=3DY and fbdev=3DY, I repeated the explicit sysfs framebuffer p=
-owerdown procedure, sampling debugfs DRM state before, during and after ope=
-ning /dev/dri/card1 with O_RDWR and closing the descriptor.
-
-| Measurement | Initial | Powerdown | Open | Closed |
-|---|---:|---:|---:|---:|
-| fb0/blank | 4 | 4 | 4 | 4 |
-| CRTC 59 enable/active | 1/1 | 1/0 | 1/0 | 1/1 |
-| CRTC 69 enable/active | 1/1 | 1/0 | 1/0 | 1/1 |
-
-The other two CRTCs remained disabled and inactive throughout. No explicit =
-modesetting ioctl was issued. Kernel taint remained unchanged at 12289.
-
-These results match those obtained on ed6a3da and establish that prior expe=
-rimental hardware reassignment and NVIDIA module reloading are not necessar=
-y prerequisites for reproduction.
-
-The observations remain consistent with the suspected last-close framebuffe=
-r restoration mechanism. However, I have not directly traced the kernel cal=
-l sequence or conclusively excluded concurrent device activity. My explicit=
- sysfs blanking procedure also remains distinct from the automatic fbcon bl=
-anking procedure described in the upstream discussion.
-
-I subsequently reloaded only nvidia_drm with modeset=3D1 fbdev=3D0 and repe=
-ated the descriptor-open and descriptor-close experiment.
-
-All four NVIDIA display controllers remained disabled and inactive througho=
-ut.
-
-The runtime mitigation also produced the following changes in sampled NVIDI=
-A telemetry:
-
-| Measurement | fbdev=3D1 | fbdev=3D0 |
-|---|---:|---:|
-| Display activity | On | Off |
-| Performance state | P0 | P8 |
-| Power consumption | 26 W | 9 W |
-| Graphics memory | 35 MiB | 3 MiB |
-| Active display controllers | 2 | 0 |
-
-These are individual graphics card telemetry samples, rather than sustained=
- or whole-system power measurements.
-
-I subsequently completed additional regression testing on the updated kerne=
-l with framebuffer emulation disabled:
-
-- NVIDIA computation and computation context release.
-- Native NVIDIA graphics and audio hardware detachment and restoration.
-- Successful computation following hardware restoration.
-- Hardware-accelerated NVIDIA-exclusive dual-monitor operation at 3840x2160=
- on both monitors.
-- Graceful return to Intel-exclusive desktop operation.
-- Preservation of all 63 Intel virtual console mappings.
-- No additional kernel taint.
-
-The independent Intel emergency console and recovery shortcut were also suc=
-cessfully tested following the reboot, including authentication through the=
- recovery console.
-
-The runtime mitigation therefore remains effective on both tested System76 =
-kernel revisions without preventing normal accelerated NVIDIA desktop opera=
-tion or computation on this hardware.
-
-This is additional physical-hardware evidence on an unpatched kernel, not a=
- Tested-by result for the proposed upstream correction. Persistent framebuf=
-fer configuration and the proposed patch itself have not yet been tested.
-
-I remain available to test a revised or backported correction and provide a=
-dditional diagnostics if useful.
-
-System76 issue:
-https://github.com/pop-os/linux/issues/494
-
-Thank you,
-
-G. Scott Wells
+-- 
+2.56.1
 
 
-Sent with Proton Mail secure email.
-
-
-
-
-On Thursday, December 10th, 2026 at 9:53 PM, Scott Wells <gscottwells@proto=
-nmail.com> wrote:
-
-> Hello Anush and DRM maintainers,
->=20
-> A follow-up to my earlier GTX 1060 reproduction on Pop!_OS
-> 7.2.15-76070215-generic with NVIDIA 580.178.04: I restored
-> modeset=3D1 fbdev=3D1 by reloading nvidia_drm and sampled DRM state
-> while the device descriptor remained open, as well as after close.
-> The desktop remained on Intel during the test.
->=20
-> After explicit sysfs framebuffer powerdown (blank=3D4), the two
-> configured CRTCs remained enable=3D1 active=3D0. Opening card1 with
-> os.open(..., os.O_RDWR) did not change that state at the open
-> snapshot. After os.close(fd), both were enable=3D1 active=3D1; the
-> sysfs blank value remained 4 throughout. No explicit modesetting
-> ioctl was issued. The other CRTCs remained disabled/inactive.
-> Kernel taint was 12289 throughout.
->=20
-> This is consistent with the last-close restore mechanism discussed
-> in the thread. It is not a runtime call trace; concurrent events
-> have not been excluded. My explicit sysfs blanking procedure is
-> still distinct from the automatic fbcon blanking experiment.
->=20
-> Three ordinary application launch sequences (Proton Mail, Heroic,
-> and Noita through Heroic/Proton) also reactivated the outputs after
-> explicit blanking. Actual app device access has not been traced.
-> Explicit blanking with Proton Mail still running reduced sampled
-> NVIDIA power from 27 W/P0 to 9 W/P8 (35 MiB unchanged), and the
-> monitor reported no signal.
->=20
-> With nvidia_drm reloaded using modeset=3D1 fbdev=3D0, all CRTCs stayed
-> disabled/inactive through the same open/close test and application
-> launches. The Intel console, NVIDIA-exclusive dual-monitor desktop
-> and a CUDA smoke test worked with this runtime workaround.
->=20
-> The earlier visual corruption did not recur after module reload,
-> even with fbdev=3D1; I am treating that symptom separately. There
-> has been no intervening fresh boot, candidate kernel runtime test,
-> patch test or kernel call tracing. This is corroborating evidence,
-> not a Tested-by result.
->=20
-> System76 issue: https://github.com/pop-os/linux/issues/494
->=20
-> Thank you,
->=20
-> G. Scott Wells
->=20
->=20
-> Sent with Proton Mail secure email.
->=20
-> On Thursday, December 10th, 2026 at 2:31 PM, Scott Wells <gscottwells@pro=
-tonmail.com> wrote:
->=20
-> > Hello Anush and DRM maintainers,
-> >
-> > I reproduced the blanked-output reactivation behavior on physical
-> > NVIDIA hardware. This is a corroborating observation on an unpatched
-> > kernel, not a test of your proposed correction.
-> >
-> > Environment:
-> > - Pop!_OS 26.04, kernel 7.2.15-76070215-generic
-> > - Proprietary NVIDIA driver 580.178.04, GTX 1060 6GB (10de:1c03)
-> > - Intel UHD 770 (8086:a780), Core i7-14700K, MSI MPG Z790 Carbon WiFi
-> > - nvidia_drm modeset=3DY, fbdev=3DY
-> > - Two NVIDIA DisplayPort outputs, 3840x2160 at approximately 60 Hz
-> > - COSMIC exclusively on Intel; all virtual consoles mapped to Intel
-> > - No NVIDIA DRM clients or checked device consumers reported before
-> >   the controlled test
-> >
-> > After verifying that fb0 and card1 belonged to the NVIDIA device, I
-> > requested framebuffer power-down:
-> >
-> >     echo 4 | sudo tee /sys/class/graphics/fb0/blank
-> >
-> > Both enabled CRTCs became inactive. I then opened and closed the DRM
-> > primary device without issuing explicit modesetting requests:
-> >
-> >     python3 -c 'import os; fd =3D os.open("/dev/dri/card1", os.O_RDWR);=
- os.close(fd)'
-> >
-> > Debugfs state (/sys/kernel/debug/dri/1/state):
-> >
-> >                         before open/close    after open/close
-> >     crtc-0 enable              1                    1
-> >     crtc-0 active              0                    1
-> >     crtc-1 enable              1                    1
-> >     crtc-1 active              0                    1
-> >
-> > The framebuffer sysfs blank value remained 4. Kernel taint remained
-> > 12289. The outputs became active without an explicit unblank request.
-> > The sysfs blank value is not an independent TIOCL_BLANKEDSCREEN
-> > measurement; my test differs from the automatic fbcon blanking test.
-> > State was sampled before and after the open/close pair, not between
-> > those operations.
-> >
-> > The NVIDIA device had previously been detached and reattached during
-> > this boot. I have not yet repeated the test following a fresh boot,
-> > traced the kernel call path, or tested the proposed patch.
-> >
-> > The available System76 candidate (85665d8) still uses the older
-> > DRM helper layout. Its unforced framebuffer restore calls the ordinary
-> > modeset commit, which passes active=3Dtrue on atomic drivers, without
-> > checking the previous blanking request. The candidate has not been
-> > booted or runtime-tested.
-> >
-> > I would be interested in testing a revised correction on this hardware.
-> > Please let me know if additional measurements would be useful.
-> >
-> > Regards,
-> >
-> > G. Scott Wells, Security+, A+
-> > Senior Systems Engineer =E2=80=94 Enterprise Endpoint & Directory Servi=
-ces
-> >
-> > Savvy Mac Systems, LLC
-> > Cross-platform systems engineering (Windows =C2=B7 macOS =C2=B7 Linux)
-> >
-> > Website: https://savvymacsystems.com
-> > GitHub: https://github.com/SavvyMac
-> > LinkedIn: https://linkedin.com/in/scott-wells-7b4b615
-> >
-> >
-> >
-> > Sent with Proton Mail secure email.
