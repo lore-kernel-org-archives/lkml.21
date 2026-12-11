@@ -1,59 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984218;
-	b=dqGg5m6gQVdir5IaUvCermmmXfDblFCENWoH64FBNIwKrRevZQRubckIVAGZxtqJDoV1
-	 dc6RgvnRrKqPEVHjvtZcqiXNVO9vCtqxyQPtGuPGsqopwSqpR32uWIED/lJca8HVbrnYo
-	 XPFHRivXI/4Hwk5q4wH2Zdi4cyBaGypMaFu0jhekXNeiuXOW4UVmRVEC91o8DS3/aKchi
-	 j2rs7Vh5zmTco0qnkcr5+HELmW8RPlxHxekX56813P+Tg1aRBOcWHFnRPyxBJNBnFOqVw
-	 JtIWbxEsFNZSz77j2VYeCBeGB6CTR67izW6OmWINXdjMFDOjeoM/wS2sPqytTik3XHQ==
+	t=1796984214;
+	b=CkcJhEJkEXX6fc5zDEsLrTPqlKITRKSJwjEPUhqxjEdjQlCcqa/lhgXFCbtqJdDsSGi6
+	 mt+N0MBqPtvsmJ8dcT2v+WMuzseJ//sOEluFr59rf59PlO8rQ4PpwBgMxK4++oex/1J2P
+	 CfOyQhf88jIuwDsvrFyLRiw9qJuVUzKtUTmKBvSk5GBmkWx7pDxFVjNBL/qIHlg/SsWOf
+	 y5y81uTDEHzX6DhQCd3ituEDoqX6sVYdyqMtj7g4W9ZILVrqq+9q7VIyunhNG3dhfjEzo
+	 CYzqG/pCAJ8pzbdj8DvtS4Y0JnWMO+7HKABSFeRMY3npM9Ymyr1/WsnRpaRHNPwnE5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984214;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=1jFbdiN0VJHXDeW5Du0vAbTjUuJm/5W3GOOgMzsP0VA=;
-	b=ZeDPiRWVdOTe8Al1BUXUcea/f4Bd5KYwL06vNBhnuPlp1EQoSeftdmP8XqcVt4ahN+qQ
-	 ArloIEmwGur9DWlNPAr6CJn99Eew5FgjfE1g6aaXh3GlYerkarz5Iou8wPvUhp9QuqoSO
-	 GJN8FomJKco7VHtNQDzJZOUk8rmt9HLOdx/shVxlLZxQ9cjl6ae6ddGQt7siXZETzvttN
-	 TSUIts02s5Z5PIPWotr3jV2g6UQuyvsDF2YJ0GN/RsDkaJsLQmkX3euxrpe/BcZ8qZa5w
-	 n191AG0mPkSbVdYslybomo0s2Npf/kyVjjqmZqfIPrH+CMatWtgqfmjyPQWuVmBgZNQ==
+	bh=WgPUd8yeLnX0bhoAlzNyCsz4g/a2iz1Y2YLP7qNPEXw=;
+	b=jtMyhE/10lSQFXuxox1awiBwkkA/rbVsmeuCNJJp4lonOwam+WNxGAKVckX7qvtiEZ0K
+	 PDF4Wz5PENHUMq8+wIwCzGF/Oq3UR253qwSe8ph3k5HlWfXe+ZnhRhk89JBCymemqh9m0
+	 MLXSx40Szeqa5YlMhq8xxNW6A40YQFzFQDvcmrNS/G647OC+MkjU93YXRzj09VyielJhz
+	 ixkiM/XFUMM0+8/G6bJdjiwCQWnFxnmzs3f61GrJT7yVSN3CgOfciNuh2KU8lP7twKeXY
+	 nZIGMAK7UGS2WONTBGrRsbUeaBT6vxU3rkBSJgodTHuQml57AYiY6TSdmZcRH8QrkEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=I79ah+nY;
-	arc=none smtp.remote-ip=115.124.28.100
-Received: from out28-100.mail.aliyun.com (out28-100.mail.aliyun.com [115.124.28.100])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=o3m0M2AV;
+	arc=none smtp.remote-ip=115.124.28.195
+Received: from out28-195.mail.aliyun.com (out28-195.mail.aliyun.com [115.124.28.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DFE7606A329;
-	Fri, 11 Dec 2026 10:16:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DFE7606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E542606A338;
+	Fri, 11 Dec 2026 10:16:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E542606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=I79ah+nY
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=o3m0M2AV
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1796984210; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=1jFbdiN0VJHXDeW5Du0vAbTjUuJm/5W3GOOgMzsP0VA=;
-	b=I79ah+nYi8T5CLBIRlfgYZjM9iWFDfgH8U2VGfa1otPX2cRCikaAJtJx09tHWX43K6lAGMxOD1g2YwGyPBNpcPYn5CNlo88QYvuz0GOfAXZn1t6oNbcKgVzLP/ig54nXjvNvwafN6Beg8Oh8HfvBH5kk3aDnKZaAO2hLJ4LJ6dA=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07655135|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.012581-0.00508193-0.982337;FP=16237790082615527135|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kLbD2RS_1796984209;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLbD2RS_1796984209 cluster:ay29)
+	t=1796984205; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=WgPUd8yeLnX0bhoAlzNyCsz4g/a2iz1Y2YLP7qNPEXw=;
+	b=o3m0M2AVyZ8VSmMJH2nwHGi052f5jNBZ7KxnV+G182w7MrqiwvXmr9W+ayzXWIQDelv27Do661GZ6HnzeoH9RDknQS6d2mYemd+1G8uMUoGPHtCeWiVTgdj2faoM8AhrEF4Q1MNPlmsRqH8EJajxLuEw5/zofFIpWcuMKCPXXpk=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_enroll_verification|0.00723854-0.000738199-0.992023;FP=9181831047864194163|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024159255;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kLVQunz_1796984204;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLVQunz_1796984204 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Fri, 11 Dec 2026 18:16:49 +0800
+          Fri, 11 Dec 2026 18:16:44 +0800
 From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: akpm@linux-foundation.org,
-	bhe@redhat.com
+To: ardb@kernel.org
 Cc: guozh23@xiaopeng.com,
-	kexec@lists.infradead.org,
+	linux-efi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Liu Chao <liuc63@xiaopeng.com>,
-	stable@vger.kernel.org,
 	Guanglei Zhu <zhugl3@xiaopeng.com>
-Subject: [PATCH] fs/proc/vmcore: refresh elfcorebuf pointers after realloc
-Date: Fri, 11 Dec 2026 18:16:49 +0800
-Message-ID: <20261211101649.1859747-1-zhugl3@xiaopeng.com>
+Subject: [PATCH] efi/cper: bound the CXL protocol error dump by the section length
+Date: Fri, 11 Dec 2026 18:16:44 +0800
+Message-ID: <20261211101644.1859654-1-zhugl3@xiaopeng.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -68,45 +66,100 @@ Content-Transfer-Encoding: 8bit
 
 From: Liu Chao <liuc63@xiaopeng.com>
 
-vmcore_add_device_ram_elf64() caches the ELF header and the first program
-header in local variables before resizing the buffer.
-vmcore_realloc_elfcore_buffer_elf64() may then free the old buffer and
-allocate a new one, which happens whenever the rounded up size crosses a
-page order boundary. Both cached pointers still refer to the freed buffer
-and are dereferenced afterwards: e_phnum is read from the header to locate
-the new entries and the program header pointer is written with the PT_LOAD
-data of every device RAM range, so the new entries end up in freed memory.
+cxl_cper_print_prot_err() dumps the DVSEC and the error log of a CXL
+protocol error section, taking both sizes from the section itself:
 
-Recompute both pointers from the current elfcorebuf once the reallocation
-succeeded. The header contents are copied over by the reallocation, so
-e_phnum is still valid, and the new size was calculated while the old
-buffer was still alive.
+    print_hex_dump(pfx, "", DUMP_PREFIX_OFFSET, 16, 4, (prot_err + 1),
+                   prot_err->dvsec_len, 0);
+    ...
+    size_t size = sizeof(*prot_err) + prot_err->dvsec_len;
+    cxl_ras = (struct cxl_ras_capability_regs *)((long)prot_err + size);
 
-Fixes: 7ad4d1f6e6ef ("fs/proc/vmcore: introduce PROC_VMCORE_DEVICE_RAM to detect device RAM ranges in 2nd kernel")
-Cc: stable@vger.kernel.org
+The caller only checks that the section holds the fixed part of the
+record, and the function is not told how long the section is, so a record
+that declares a DVSEC longer than the section makes the log dump read past
+the end of the section, and the error log is then read through a pointer
+that is outside of it as well.
+
+Pass the length of the section to the printer, as the ARM printer already
+gets, and refuse to dump either part when it does not fit.
+
 Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
 Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
 ---
- fs/proc/vmcore.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/firmware/efi/cper.c     |  3 ++-
+ drivers/firmware/efi/cper_cxl.c | 13 ++++++++++++-
+ include/linux/cper.h            |  3 ++-
+ 3 files changed, 16 insertions(+), 3 deletions(-)
 
 Verified by compiling an x86-64 allmodconfig kernel with this
 change applied (zero warnings).
-Requires a kdump second kernel with device RAM ranges; not exercised at runtime.
-diff --git a/fs/proc/vmcore.c b/fs/proc/vmcore.c
-index 1fe70c4ecc54..68638f533f46 100644
---- a/fs/proc/vmcore.c
-+++ b/fs/proc/vmcore.c
-@@ -1623,6 +1623,9 @@ static int vmcore_add_device_ram_elf64(struct list_head *list, size_t count)
- 	/* Modify our used elfcore buffer size to cover the new entries. */
- 	elfcorebuf_sz = new_size;
+Requires a firmware-generated CPER record with a CXL protocol error section; not exercised at runtime.
+diff --git a/drivers/firmware/efi/cper.c b/drivers/firmware/efi/cper.c
+index 13b3e72c3b62..b303afa37abc 100644
+--- a/drivers/firmware/efi/cper.c
++++ b/drivers/firmware/efi/cper.c
+@@ -712,7 +712,8 @@ cper_estatus_print_section(const char *pfx, struct acpi_hest_generic_data *gdata
  
-+	ehdr = (void *)elfcorebuf;
-+	phdr_start = (void *)(elfcorebuf + sizeof(*ehdr));
+ 		printk("%ssection_type: CXL Protocol Error\n", newpfx);
+ 		if (gdata->error_data_length >= sizeof(*prot_err))
+-			cxl_cper_print_prot_err(newpfx, prot_err);
++			cxl_cper_print_prot_err(newpfx, prot_err,
++						gdata->error_data_length);
+ 		else
+ 			goto err_section_too_small;
+ 	} else {
+diff --git a/drivers/firmware/efi/cper_cxl.c b/drivers/firmware/efi/cper_cxl.c
+index 8a7667faf953..1b2ca7417df6 100644
+--- a/drivers/firmware/efi/cper_cxl.c
++++ b/drivers/firmware/efi/cper_cxl.c
+@@ -22,7 +22,8 @@ static const char * const prot_err_agent_type_strs[] = {
+ };
+ 
+ void cxl_cper_print_prot_err(const char *pfx,
+-			     const struct cxl_cper_sec_prot_err *prot_err)
++			     const struct cxl_cper_sec_prot_err *prot_err,
++			     u32 length)
+ {
+ 	if (prot_err->valid_bits & PROT_ERR_VALID_AGENT_TYPE)
+ 		pr_info("%s agent_type: %d, %s\n", pfx, prot_err->agent_type,
+@@ -124,6 +125,11 @@ void cxl_cper_print_prot_err(const char *pfx,
+ 	if (prot_err->valid_bits & PROT_ERR_VALID_DVSEC) {
+ 		pr_info("%s DVSEC length: 0x%04x\n", pfx, prot_err->dvsec_len);
+ 
++		if (prot_err->dvsec_len > length - sizeof(*prot_err)) {
++			pr_info("%ssection length is too small\n", pfx);
++			return;
++		}
 +
- 	/* Fill the added PT_LOAD entries. */
- 	phdr = phdr_start + ehdr->e_phnum;
- 	list_for_each_entry(cur, list, list) {
+ 		pr_info("%s CXL DVSEC:\n", pfx);
+ 		print_hex_dump(pfx, "", DUMP_PREFIX_OFFSET, 16, 4, (prot_err + 1),
+ 			       prot_err->dvsec_len, 0);
+@@ -133,6 +139,11 @@ void cxl_cper_print_prot_err(const char *pfx,
+ 		size_t size = sizeof(*prot_err) + prot_err->dvsec_len;
+ 		struct cxl_ras_capability_regs *cxl_ras;
+ 
++		if (size > length || length - size < sizeof(*cxl_ras)) {
++			pr_info("%ssection length is too small\n", pfx);
++			return;
++		}
++
+ 		pr_info("%s Error log length: 0x%04x\n", pfx, prot_err->err_len);
+ 
+ 		pr_info("%s CXL Error Log:\n", pfx);
+diff --git a/include/linux/cper.h b/include/linux/cper.h
+index 440b35e459e5..8665620f0b6a 100644
+--- a/include/linux/cper.h
++++ b/include/linux/cper.h
+@@ -610,6 +610,7 @@ int cper_estatus_check(const struct acpi_hest_generic_status *estatus);
+ 
+ struct cxl_cper_sec_prot_err;
+ void cxl_cper_print_prot_err(const char *pfx,
+-			     const struct cxl_cper_sec_prot_err *prot_err);
++			     const struct cxl_cper_sec_prot_err *prot_err,
++			     u32 length);
+ 
+ #endif
 -- 
 2.50.1
 
