@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.193
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796979883;
-	b=D+KUD7fY6/bqdR+NOTQ6c3/dWYdRWatcNw1cpLms96ukAOqbg+FaZ8ggzZEljlv9UPJ0
-	 2qxNyVcBHQ6k9v5y4a+a2qmh2JZe5Tt7E1F+rOIjX7sKu3OlZK9RNHS3QlNMSNFV0c2X2
-	 RRX0ymuIJn61aRqQItpV4hXnWobVwjOPF8qzqA93zi2E4nFB8tI6GejBKQIiwe2rmyBxC
-	 8tfMltZxmcMM8uusxvJOlNEsjo56fuWv+fcNy/k8Z+v48uDleeG7x6ad5/aDJoBy9B5RF
-	 W/P9TIp7eUCkJtIDT2xK/oKr74BPJaSxecQwBjXqQ7b6VXAgSILXl3uo8ZojGzdpj3g==
+	t=1796979906;
+	b=U20bvD7uv2boeLudIz+wQV1lrDFIxfmZpcDpj/YuHoJVA02Umowmam8JaGUzQIGECbFg
+	 wcV3HVfCykP6q3wXq8KlvVXvrKA8QfzTW+pUf52tHo0WP3GFTMLQ/Z9oTqi128greF47Z
+	 i8JUnL5z2yEzBJcywWb5S+GW/MmoNXV+8x9Fod9NGnSP66lqBEhAc9kfMTLRsQq5CGzo1
+	 uewaA8vkiPJgAuJQIYSAgcCG4SADJrQX5VAVEMgF428pi5IKiuKr1indintp/db5MnQcM
+	 lDp54OU5mED8z6EHgoAxNSM1OFi2/ltRI8ZLRPJUC1C1O1ZOPb+VeDGLgxjytsMHnNg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979883;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979906;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=F3aLCjEOZTEoekO9E4YK2xqtz6926t5qFa+XtcYL9V0=;
-	b=2SGp0iJeTtQKHKE1zgPnD7rnPf5MN1LZHeQpwN0ELOafn/8VLaQAN7mtCzzRtG18+fxa
-	 QnPXGr1K6bdOibVbksmTOBV5848gEmml3yoTCicTz8/i6RVmWM4KpiCmcsYh+l8Ybg6Mc
-	 mbYDNhtKYk/+vDjSJYamk7SYWJh6UOtexUKcBiYG9/GFOdntRRbAPf+Lyo5wYaWseeKSR
-	 m87HgQEKN8pXxNza+iJYFCVOCXePZe7H/qlcd5VftjeDpfGyFZSD5zrsplw4wPBBgFgP8
-	 bxjvJhsPWFhwue6PzgZos8N5SVKK/VTZel4u520tXOBib89RyTTMrJKey3hkp8Eu62w==
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=uF1itCAYwKQEI9XABvb6Cjns8P8JkPSI/nLzykZiT9M=;
+	b=tvtRDkSXjz/DjcjW1pfZOC3RZUo674Cr1KXQf1RO6n4I40rqMfrjJ4OXhzKKPDz23YUl
+	 CUUeYC4ISNLDu7QufupusvCS5p14NHflnaiVy6oXQjHQvKLHGCVArIa9A80mIUYZfYvhg
+	 6eo6VgaTDOX3THOvUObxyxpaQ0uNPYZ9VijHe7lss+n5lbneblB22b2AaOjOrtup0e+KP
+	 wEJM/ZnQ1BwBkWg0xiAiLioy6hoS2ZhJxZao7FtU7g+gH85HVuIsHu6i/SSbhpzBgrGqU
+	 m1tKUPmpf09aC7LMsDDO+YUC86Kn57oPnkGP+HMmnFYEnB1o/nRgafepnVqszhS3iUg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ljVk4ptT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.193
-Received: from mail-oi2-f1.google.com (mail-oi2-f1.google.com [74.125.231.193])
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=kxCcAgwP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EDD2606A681
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:04:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EDD2606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5889E606A33F
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:05:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5889E606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ljVk4ptT
-Received: by mail-oi2-f1.google.com with SMTP id 5614622812f47-539d2baa897so281533b6e.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:04:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796979882; cv=none;
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=kxCcAgwP
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b8786bb305so816796a12.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:05:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796979904; cv=none;
         d=google.com; s=arc-20260327;
-        b=OQSoMUVqPGfYYRzh/Jk8yo7FDOOgTlNzr/9oJEh8v0Q4+hNaue0T4eGYCCjd7snBfS
-         0xKQR9MeEq9Xu7QsDVr/LDRlSCkfrGOHOZjfUZiIEqVUtbpFK6Uj7jrBSkYoNJrUgfnz
-         mMguKe+0hrw00hLeXDekmRmOWNxzqFVJego9E21mLASblBZW8+yD9T5ljskN1RpnENwk
-         E/E9fOPfldQCEdS+beWL494K0RsCbcofI3aKVTLywLxdLU3thhrCf9kzj3wstBLVCw+Z
-         z8FyBJOgetwdimUJh08UZPFNqLax0+MdEaCbYOEEnkbcymmCNh3hrNI3WJG/4XWMUgU+
-         9tNQ==
+        b=ecp3Kq7X1f027oxtgldDy9J9sGzIhhrKbFHM3YDWcOUJtGLatEFvDDiBsrPLIG9YB+
+         61lYUQgrTcIVspQ80HkbXuZxXdB+tPb9biNj9wb0zieqslxV4klvZNbfmQNGQ32idD1A
+         gH89hlzJ0RG5oZJ19gAtl3bgMrDiKooEX/XEyzuVynZ8/h4VjQ0v7wMY6sR36OFVZV2y
+         jYWTtC4AJEf4KQQmdspZtCnwOyPrGMj5AB9afDlvyuNhnptFzly9zOs/Nl4X2fJgwtlP
+         S4920xnGNbyiuGbh38McZhTsso0z1nYV+IuL57HySttUU0KTNl8kmsv14XHfcuonobtj
+         WVZw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=F3aLCjEOZTEoekO9E4YK2xqtz6926t5qFa+XtcYL9V0=;
-        fh=wmpjAMh3rF9pfSHUXEepPAaeQgTjU7f6tO3y4+rKSrQ=;
-        b=UOorkUWVAHXpDELS8jiiT4aIOA8xltJQfTTxfep+d2vFVZjLkeCrHA85BMJZ5wgjEn
-         WAvTwDGuMb5ljyoA4yT65dSCK/0/I+JinjkizCPflsdxxyeaL/+H2Z4qKxM+y7EkNMRN
-         s38Gs9qcgVwpfFKIGBs4S9Dam0ZV5KW58mrHf2mr5ineHz1xMekFKHmyTHLSxifOXcKr
-         tRH4zbcssER9UWjHnpERNU6iq9CGOPygi7whlBYPTaQr8JKGiGyt90zzSoVYnUrnqalZ
-         4PQnxQQ0zsczUGM29jN00D5Q0crc8c+hRO0DbtgTLw2GcoWZ9SeFm22GgXVE8XMfXXTr
-         Yy1A==;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=uF1itCAYwKQEI9XABvb6Cjns8P8JkPSI/nLzykZiT9M=;
+        fh=JZawskeQ00M0kVB2Kqov5rmaSS9hM18hKCG1zwxovq0=;
+        b=a3zJz0h2is0eBSUMtjlnhCLgkBQfxYHet2dlTM1FaxmEcMAnHSxfRGSQhqOUKRzdjN
+         kg+SlhXF/FyIZQX3C5PX7NkWKXaIiS/PsDa7+GDDN77U51IZ9fCaIwoT6VjY06Bhn63J
+         2a8c/iyvIY2O2e1bZHjnyaTFl+jPZf080zxSo4HMqnAmSqfF2gbBG1HGUKfK1iqN83BD
+         LKmTfgOHZjWblkgt8SK4w7gA8uS/yIkXIbGRPwv2V4TboQ2S20OKjVOXpe0jtR/uZWNA
+         nOCXmfchsybauvvUSI1q0TriwZXGYeJoMey2JcNr/QunbRV0W1X+k+FwTwHA14qxcZOQ
+         Ep8A==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796979882; x=1797584682; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=F3aLCjEOZTEoekO9E4YK2xqtz6926t5qFa+XtcYL9V0=;
-        b=ljVk4ptTTuurZa+AH3RnoDG5Vxv7kh0A0ISrqKQLwRMwujLIsVoS8EJTyKmYZX1Fzh
-         Wg/fFIgafGFGjjHXDSgFEt/eaviTkoC/i0qvx79pTBs4e+NWcskgw7PrFs4fWkYU3nid
-         xeNV5iSbANfzNeY0ciyfXzFIW89NjNXc2YOiDGDWyI9Jv3vVj4a79ONiAcUfA0sdtpif
-         C7q4MUxk14QjNGDtohZ60yYuEBznQr7AeZAru1Fq4CduiBfxUjEDzjySPsmDxo/4JIa5
-         uPI9HQHty98H/68c+4yrS018Z2kCOhRNYH+5GoV19dkQVlguxykjC9Gq1cMptrllBrYB
-         oKFQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796979882; x=1797584682;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=clyso.com; s=google; t=1796979904; x=1797584704; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=F3aLCjEOZTEoekO9E4YK2xqtz6926t5qFa+XtcYL9V0=;
-        b=dKe0jP9Dtik5WzDmDvlkahlUUAz881O+2eYfhthL7yxTn03Bz//J743QaDrtGWyj3E
-         Agj3S9tU2mJC99JfcYwXaTuejTuLpT8CHotcch9WWxc8Ypqf5e9lndVXiO9rSToxv31h
-         yBlLb+vqa3/5wfFNp0fX7rwPBtQrMTzraXCYMqXjhE6fujFg4lV4VZlKz+bQHzYPJBax
-         ldEnRftZ8N5Dt+KSgLa9mAnaeWibWaCzdKbtB/C5DIEH1DCICNhgPhNFyTBVttPE77w1
-         ro8+t0usSjjNumiBBmSox/b5zePK2NAzGSvHw1/mrj/RQ8cw1H4LcINnxmIj28BRvQZb
-         bFGw==
-X-Forwarded-Encrypted: i=1; AL+hErH303hVdjKDEimmk1o5XTz0N4BqFkVVyS/ln9hGt641DQ3sz4vPTvWa7n/QYl1OSzzY6l7WGFzYqo71/Yg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+dMK1bztZlzYhVYkItId/UKE1Sj1xYxUvibuPqyhVrbyKZUUMt
-	CkbqkSpwcR22BKKUr3wI2t6Gk307N5bz4yX011aRKB9v3UDLuo04/q4wXbbcj6FIInJoK7SXYJT
-	up+a147zJ5Hff3P70oiUkvVMoCNV5cfk=
-X-Gm-Gg: AZFdTZenXmM4iBgybtjrfkJHxyK2aatCjWCtCz+6121QgbAieRq4Ks6gWbtvSRqIwM7
-	qXhCMOEHh8M25CsKmfPe0nFx6MUb0ZSb3mj1PfHYEJLazNg23rw48SUkHCCFPvvsoV9LyaNr3J6
-	cs/6Ts+t5RoAGJCx72f8km0reno8gMroQhWlz6KrWPAtw8uZ3h7gncNLucf2Ou9K9DtDN8H4Vtu
-	7yoPjtyGKE+2blgbJWAJ43tVIor7crcG751i+k+93c6KuQW1MSiYqGP63k4W4MJODc30s3iha0r
-	x7hoJDMSgBf0cKxa5tO1Jz5sbuHNbyy1SOwF7VZdGsQw7TqwTTH72aHf1GO6iMJR5i3BK2G2INX
-	fK+RL8/AWcT1pmfnnhIQOBDmmwRaMxbGK10eBk8f5GtVf6unP9WT0VgEOL5EqnAamuq2qCs1378
-	SExWJppCd1UqEVBvQ6K+3wgiIy3ZY=
-X-Received: by 2002:a05:6808:50ab:b0:564:5fe0:dd76 with SMTP id
- 5614622812f47-57fc6284b72mr2163774b6e.18.1796979882187; Fri, 11 Dec 2026
- 01:04:42 -0800 (PST)
+        bh=uF1itCAYwKQEI9XABvb6Cjns8P8JkPSI/nLzykZiT9M=;
+        b=kxCcAgwPRLSldjQdOnAyBre1fUugouahqX2LgKwqIDA2kFLJEA+JyFdCJXNwcKGmzX
+         SYhEHXxopXKjemC9HYUM7zZZeVWHltNU7IguH+A+yOOX5L47BO0lnvbq3KGqOirUImv4
+         VyXzZkYq0xhFIWdwEkabBbYyByiWIEA2S9tPG2rPZSdLtvBuCsR28IAyTMHrk8rFvLU4
+         rryNbq1cz/PXpzFxb9gUj/hUGvEf/7Uonh2yLXRPuttG0dZ3MOBg9Al1wdcX8tSqrYBC
+         e2+p2oMb6+raH+n9Es7F42AWtMZyHx/yB33VVfN4Nnwrof35GPwuQjwnGEXXELZeq/LG
+         +AKA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796979904; x=1797584704;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=uF1itCAYwKQEI9XABvb6Cjns8P8JkPSI/nLzykZiT9M=;
+        b=RLsXihWWeo5w2z3L3B8G5lOsdcqaeA21Q10xbmxa59rkcNi0ewyyoPWCi3TrmfLV6L
+         f/KumPbWytIiL1+M5Xbezc/lqsF1mK72v/OuMN3k43miGpVdwNHdr+hACggtPK0i05e/
+         dmuwuH5Bab+Yj7VLDEMxQy9i2ocGdDOBC2ujipRJHLeXb9dV2GFxgvx5fRWhdvrU4Pzx
+         5sPLe6RUD2VKfLvJQIxTrQ591D0MtkWUuk3+IkbNkPntIq+Og4GgHVVx682Zt812wA9E
+         XHej49DzhORWOSUXBVPsxcIjqoX/vcrWdKKoiaP9sD7WnE1LG4cRXd0Ss7qRDZ1LzGdF
+         2pUA==
+X-Forwarded-Encrypted: i=1; AL+hErGMwvcQE0D9J17xDrPZ8L3aiMpusZZOGOtfpPX/Blc7exSb03SytRgE11a4bMvbUH5hFRjM33dlAbOlf3E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGwEwMmv3k9onmPYO3Ci1TCmeEIOiBgJNWBIMvobMX/OdEG9/iU
+	0cl3lQV8yScUa5FuL+50ULcy8suYpMxid5jiTxTo1VKuv/5QW671FRdVoJSi3278xorQiaOz3ss
+	yDnWvirGir1KwlQ2kxj6eUTUIklhsX1dwHYltoGN+YQ==
+X-Gm-Gg: AZFdTZfEJVeJT/BiqlwkdtYLExeHB6K2fxDufNU8IC6K4t3Vd0LpBFPwCNu+cjYmdxG
+	+GdUxBn0kbeLgiun9JcJ4/eIdSIL9BqVVpDquPqotIwolBqzbs2vlhKYwBkJJlJHF4M4ExdENcd
+	JyIK/t3SVTJvhvGXuiKB4+RxZ7iHmzfDGIA3xmFLerc0rQ/7RX14Z7Rut7Vs34p5WchuHCjdmWI
+	WlfKLyMkCLUNwj40UhiP901xhTiP0h+yF5iVGQkydm7JigCOpVGBOAksmX1aNT8le2YFLMMfxpB
+	/5UR/+5JUegXHV+L+bGf1fbctIRXOFM9/tbiExm0K2PoVsTolkPpvNsubt7HMIt9JTur2qg/XRe
+	eu7GPJJ+7jrqamkZ1J3T4sFsXh8y95I6DVzUfNkWZRrV6Nj9sDX5fv/0E8+mdKwOnEH2La8fKLN
+	dF2oOsfv3NEr9mHjtU8XqU7kbj/oc=
+X-Received: by 2002:a05:6402:1f4f:b0:6b8:8146:a115 with SMTP id
+ 4fb4d7f45d1cf-6c168f55625mr1199296a12.2.1796979903628; Fri, 11 Dec 2026
+ 01:05:03 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,39 +104,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261112-mglru-memcg-attach-fix-20261112-v1-1-4c3c707ba922@gmail.com>
- <179697482851.480236.883600760611251350.b4-reply@b4>
-In-Reply-To: <179697482851.480236.883600760611251350.b4-reply@b4>
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Fri, 11 Dec 2026 20:04:30 +1100
-X-Gm-Features: Aa3M54oqpMTqrXLWWe7c3vpsgY65-FQznn8MESswrREPAW3g6J5ndhAEazZNYoE
-Message-ID: <CANOyQmEJyc3apGJZqaqRukjAKjPMUsUK0_EAM7SrkER2DWQkSg@mail.gmail.com>
-Subject: Re: [PATCH] mm: multi-gen LRU: migrate every mm owner on memcg attach
-To: Xueyuan Chen <xueyuan.chen21@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
-	Yu Zhao <yuzhao@google.com>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Brian Geffon <bgeffon@google.com>, 
-	"Jan Alexander Steffens (heftig)" <heftig@archlinux.org>, Oleksandr Natalenko <oleksandr@natalenko.name>, 
-	Steven Barrett <steven@liquorix.net>, Suleiman Souhlal <suleiman@google.com>, cgroups@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+References: <20261210134637.2780469-1-max.kellermann@ionos.com> <20261210134637.2780469-2-max.kellermann@ionos.com>
+In-Reply-To: <20261210134637.2780469-2-max.kellermann@ionos.com>
+From: Xiubo Li <xiubo.li@clyso.com>
+Date: Fri, 11 Dec 2026 10:04:52 +0100
+X-Gm-Features: Aa3M54rs2_MKagKt0KM4OjxA7aZpn1fnJ06n9_zTG71kcp_JLdTCTD7LoGNVH4I
+Message-ID: <CAOJNxRLfeyhTgjYXpM8xDhDupO5uFQ6P8AaFeJdLY+acQ35YnA@mail.gmail.com>
+Subject: Re: [PATCH 2/2] ceph: look up split inodes before taking snap_rwsem
+To: Max Kellermann <max.kellermann@ionos.com>
+Cc: idryomov@gmail.com, amarkuze@redhat.com, ceph-devel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Xueyuan,
+Hi Max,
 
-On Fri, Dec 11, 2026 at 6:40=E2=80=AFPM Xueyuan Chen <xueyuan.chen21@gmail.=
-com> wrote:
+On Thu, Dec 10, 2026 at 02:46:37PM +0100, Max Kellermann wrote:
+> ceph_handle_snap() looks up the inodes listed in a realm split while
+> holding snap_rwsem for writing, and ceph_find_inode() waits for I_NEW
+> to clear.  If a split from one MDS names an inode that a reply from
+> another MDS is instantiating, both workers deadlock:
 
-> I have an idea to reduce the overhead of your patch. Since threads in the
-> same thread group share the same mm, could we cache the last successfully
-> processed thread group to avoid unnecessary task_lock() calls?
+Reproduced, and the patch fixes it.  I held the I_NEW inode of a lookup
+reply from mds1 for 15 s before mutex_lock(&session->s_mutex) and let a
+SPLIT from mds0 name that inode:
 
-LGTM :) Will do in v2 later.
+  without the patch: ceph_handle_snap() sits in wait_on_new_inode()
+    under snap_rwsem, handle_reply() of mds1 in down_write(), hung task
+    reports, the mount is dead;
+  with the patch: ceph_handle_snap() waits outside the lock, the inode
+    is moved to the split realm once I_NEW clears, the snapshot has the
+    right content.
 
-Thanks,
-Aveline
+One problem that the patch introduces:
+
+The lookup is now done before the lock, so an inode of the split list
+that is instantiated between its lookup and down_write() is skipped and
+stays in its old realm.  The window is not only the few instructions
+before down_write(): the loop sleeps in wait_on_new_inode() for every
+I_NEW entry.  With split_inos = { Y, X }, X held I_NEW for 15 s by a
+reply from mds1 and Y instantiated by a reply from mds2 during that
+time (nothing delayed in ceph_handle_snap() itself):
+
+  will move ... X ... to split realm
+  (nothing for Y)
+
+The unpatched kernel moves an inode that shows up in the same place
+(tested with a delay before down_write(), as it deadlocks on X).
+
+Looking up the NULL entries once more under the lock, without waiting
+for I_NEW, closes it.  With the change below Y is moved in the test
+above, an inode that is still I_NEW at that point is skipped without
+waiting (no deadlock), and your deadlock test and regular snapshots
+still pass:
+
+                for (i = 0; i < num_split_inos; i++) {
+                        struct inode *inode = inodes[i];
+                        struct ceph_inode_info *ci;
+
+-                       if (!inode)
+-                               continue;
++                       if (!inode) {
++                               struct ceph_vino vino = {
++                                       .ino = le64_to_cpu(split_inos[i]),
++                                       .snap = CEPH_NOSNAP,
++                               };
++                               bool isnew = false;
++
++                               if (!ceph_vino_is_reserved(vino))
++                                       inode = ilookup5_nowait(sb,
++                                                       (unsigned long)vino.ino,
++                                                       ceph_ino_compare, &vino,
++                                                       &isnew);
++                               inodes[i] = inode;
++                               if (!inode || isnew)
++                                       continue;
++                       }
+                        ci = ceph_inode(inode);
+
+Also, when kvzalloc_objs() fails (simulated here) the SPLIT is dropped
+and nothing is logged: mksnap succeeds and a later write to an open
+file shows up in the snapshot.
+
+Thanks
+Xiubo
