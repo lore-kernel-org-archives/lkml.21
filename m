@@ -1,75 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796983876;
-	b=fHezjU2krWdwIE5IB2NYjMRD6WwdDvDS4xP94fpjp3qYu9X0WU0nmLu0crvtTEdI2NSf
-	 ubbEDu3ICCGPAdzWqhHDIxnlZX1jFWVP/yzs1xsZywaSMXqmKk57v3oHPt6RdC/f3wIf2
-	 wNh6PJjeggygPf6gXt3sU7pZNLw26GJIqDgt7/3akNWUN4Jd293yq2zqbQ+gg3WatZJ4d
-	 qxwI3K1Mdx1UHRFtxp10O0sjc+M7H/IDCFZDpR3zMxzwF1MI5fcv3dVdAqA9BiZK6X9MR
-	 Qp5MUHx3ilX2YkDTAdJzsDNpxLqKBmEPX9TB8Ovgg+VAs2iW81cHjhbMXtRq+huziyQ==
+	t=1796983956;
+	b=H6o0d+VThh+ZBg4ACHPwtUi4wLXtTijPxTM3EElhEnc2uKQBYAznZ78yL6QkWR+bVGb8
+	 V/4S01s2alt8aG59/LARefzdeWLSssFpR3SzYjAU0uWTWDbiJwU3aST+ZGzZQmTAtNGKw
+	 HR8GLejVLBUjymHWWgwdwX8vGYbqBzhNoq9a0gqfQ1ypZntBA3XDU9XYsFk1s3AFQhKPU
+	 g+a7Cgq7NcryvjjXc1OzlL+exPDBCvjmyFHdK0FVtVZW4HeAM9K5PATfHGjD3FcAgHUjD
+	 T5F52aP8ScRajVqNRnjIcG+tf41jdpswe1nl0NQvmH4TPzcsH4RbovpSoE1tg3nLKYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796983876;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=CMXlGlvtjNHzV0ucTiubjGJJYJa9jOZsGAAwiAQ8CQM=;
-	b=2whkPiPR7tbyvfOWrH/u2DLnvRD3O3vyo72qRVHu2c/ba+kslgqrdf8lTFNee3tJ37pc
-	 uNy7MIbWko9JOvF+n0ZewU56rt/JMjye3xt4O6JiALRra6ILeTXmLpPE0utCiywS33txr
-	 AFCUyuSU/e8ZC6RW/Dxc/eg2H0zLNPSmTrfctb53QqVi+Cz/9KSKPhZl+p0EhFg73I09Y
-	 Ai9mZylt/R9PhIoC0+YBZ2njR5eoEfAsHYp0fU5aNKQan1P6BUZav8MWmwuWxzTceV7jR
-	 es0HjVdBBWz6opNbeifyLYqdrzTSqlKHQXJBMNwdrjP6mcsoYxRWDupG4TzKMJ6H+TQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796983956;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=DZVyXcQfbSqWO1u4Op8C+hszUrs/UELENiKdwW312VQ=;
+	b=wRgPncqlRdiybCbmvWcTQ3yL/U9+B6QMmHc9aQpAmIE0slBHBrmcaODJYTtdwzngwf6d
+	 YZHurt7fqi9gs4Xp/UG8vGYKN5vf1QigskC1sntUgvVBHM7VA+Zz1ZIxjj5b4sbX1k/c7
+	 jYcKchPOx9LkK1w7BQKw61eLCnrBf31qWCB43R1aQiqEJ6McijklgyTAiQc94Q5Uho1WO
+	 3UDAcaysT+2Oo6YUY8rfgjWj4wjvqI7syraa+8qtakX/SMMKYBCIEa33KaheHIKCKDftB
+	 vPxgbvjnvU8clLUn+6mb9mSZK7TDRz5s5lDruC4hbO1ZtiXbiJBNRY0dOqsuYrb1SCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+oyFgg8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=QBo7GsLm;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCD7D606A31A;
-	Fri, 11 Dec 2026 10:11:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32ECC606A31A;
+	Fri, 11 Dec 2026 10:12:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32ECC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+oyFgg8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 524861F0092B;
-	Fri, 11 Dec 2026 10:11:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796983876;
-	bh=CMXlGlvtjNHzV0ucTiubjGJJYJa9jOZsGAAwiAQ8CQM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=f+oyFgg8EXxyAn7BEx6GnxCuczqAmOY4QNFwv0jENUW6U2SKDsbzdzZpdIiOFUoye
-	 /AJAif84hWC4/jgazUqX6R8vldzSGJrMXk40Ei6nSvc65b1sWV61F1q8ZYD1+7AJmV
-	 yKsNDneFWhJdrKhEGHAX2BxQJKfKLuNoqT0b2zjVyHLUmlEWyw1HOdnC6GzcrA42Ft
-	 YMFeokNHbdTsDVwhJOjHmNduDA4f8PFOcYqWbcSqcOGBnhIy1zFfMF0gkkfTuGDiFp
-	 kaX2X9LKCLDwG6tLSyIG+kGy/Lc7A+oVquTpC19dMTbOHlvA5mdY3Tmb726VD5nBwE
-	 /yQeaQIXnaguQ==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xbxas-0000000A3Q8-1sX8;
-	Fri, 11 Dec 2026 10:11:14 +0000
-Date: Fri, 11 Dec 2026 10:11:14 +0000
-Message-ID: <86pkv8uny5.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Zenghui Yu <yuzenghui@huawei.com>
-Cc: <linux-arm-kernel@lists.infradead.org>,
-	<kvmarm@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>,
-	<lpieralisi@kernel.org>,
-	<tglx@kernel.org>,
-	<radu@rendec.net>,
-	<sascha.bischoff@arm.com>,
-	<oupton@kernel.org>,
-	<fuad.tabba@linux.dev>,
-	<joey.gouly@arm.com>,
-	<seiden@linux.ibm.com>,
-	<suzuki.poulose@arm.com>,
-	<wangzhigang17@huawei.com>
-Subject: Re: [PATCH v4 0/2] irqchip/gic-v5: Replace the dead linear IST ID cap with a build-time check
-In-Reply-To: <20261211040141.213-1-yuzenghui@huawei.com>
-References: <20261211040141.213-1-yuzenghui@huawei.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=QBo7GsLm
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70986b78c;
+	Fri, 11 Dec 2026 18:12:29 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Vincent Shih <vincent.sunplus@gmail.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	linux-rtc@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] rtc: sunplus: fix IRQ setup ordering in sp_rtc_probe
+Date: Fri, 11 Dec 2026 18:12:26 +0800
+Message-ID: <20261211101227.687542-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-262948@kernel.org>
+References: <sashiko-outbox-262948@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,41 +56,83 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: yuzenghui@huawei.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, lpieralisi@kernel.org, tglx@kernel.org, radu@rendec.net, sascha.bischoff@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, wangzhigang17@huawei.com
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26497095003a1kunm4bacae37d4b38
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQ08aVkkYSktNHx4aTE0YTVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+	VKS0tVSkJLQlkG
+DKIM-Signature: a=rsa-sha256;
+	b=QBo7GsLmL0OMHw7gKy5pO08V5U+0HqXznGfSRjR7OB2E2mTC1dP9YcpX2XzLnXLGv+hppEy39+UhudFDE6hpfh8W7yS1jIac0nfXCWXUMpsesv5Lwsm+82SUjUI/XBNiSglic2HsRR79OAc7XX8vocUDg75dlnWriVrJ6zgmKKo=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=DZVyXcQfbSqWO1u4Op8C+hszUrs/UELENiKdwW312VQ=;
+	h=date:mime-version:subject:message-id:from;
 
-On Fri, 11 Dec 2026 04:01:39 +0000,
-Zenghui Yu <yuzenghui@huawei.com> wrote:
-> 
-> The linear IST size cap in gicv5_irs_init_ist_linear() is dead code: the
-> table is at most 256KB, well below KMALLOC_MAX_SIZE. Remove the cap and
-> enforce the maximum possible size at build time instead. Patch #1 moves the
-> ISTE/IST size helpers to the shared header so the driver can use them.
-> 
-> * From v3 [1]:
->   - fix a comment typo
->   - make the comment generic
->   - (hopefully) this is the final version
-> 
-> [1] https://lore.kernel.org/20261208130904.643-1-yuzenghui@huawei.com
-> 
-> Zenghui Yu (2):
->   irqchip/gic-v5: Move the ISTE/IST size helpers to the shared header
->   irqchip/gic-v5: Replace the dead linear IST ID cap with a build-time
->     check
-> 
->  arch/arm64/kvm/vgic/vgic-v5-tables.c |  4 ---
->  drivers/irqchip/irq-gic-v5-irs.c     | 39 +++++++++++++---------------
->  include/linux/irqchip/arm-gic-v5.h   |  5 ++++
->  3 files changed, 23 insertions(+), 25 deletions(-)
+sp_rtc_probe() requests the RTC interrupt before the clock and reset
+are enabled, before device_init_wakeup() and sp_rtc->rtc->ops are set,
+and before the RTC device is registered.  The line is live as soon as
+request_irq() returns, so an interrupt in that window enters
+sp_rtc_irq_handler() with the driver data still NULL and oopses.  With
+rtc->ops still NULL, rtc_timer_do_work() also returns early without
+calling pm_relax(), leaving the wakeup source active.
 
-Reviewed-by: Marc Zyngier <maz@kernel.org>
+Move devm_request_irq() after devm_rtc_register_device() so the
+interrupt is only enabled once the device is fully initialized.
 
-	M.
+Fixes: fad6cbe9b2b4 ("rtc: Add driver for RTC in Sunplus SP7021")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/rtc/rtc-sunplus.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
+
+V1 -> V2: Move devm_request_irq() after devm_rtc_register_device(), as
+    suggested by the sashiko review, so the interrupt is only enabled once
+    the clock, reset, wakeup and rtc->ops are initialized and the RTC
+    device is registered.
+
+Link: https://lore.kernel.org/r/20261211085046.453621-1-yuanfuxie@stu.pku.edu.cn
+
+Builds are warning-free with W=1 and default options on v7.3 and
+checkpatch --strict is clean.  On 7.4.0-rc6 (292ac9b693fa, KASAN +
+lockdep), where the reordered probe can reach the new request_irq()
+site with a test reset controller and a fixed clock: with the probing
+CPU held for 3 s after request_threaded_irq(), the unmodified driver
+oopsed in sp_rtc_irq_handler() in the window (1/1); this version
+produced no report with the same trigger (1/1) and the RTC device
+registered.  The unmodified driver oopsed in the same window 3/3 on
+v7.3 as well.  Reproducer available on request.
+
+diff --git a/drivers/rtc/rtc-sunplus.c b/drivers/rtc/rtc-sunplus.c
+index aeff6f1d259f..0a02bb169aa0 100644
+--- a/drivers/rtc/rtc-sunplus.c
++++ b/drivers/rtc/rtc-sunplus.c
+@@ -246,11 +246,6 @@ static int sp_rtc_probe(struct platform_device *plat_dev)
+ 	if (sp_rtc->irq < 0)
+ 		return sp_rtc->irq;
+ 
+-	ret = devm_request_irq(&plat_dev->dev, sp_rtc->irq, sp_rtc_irq_handler,
+-			       IRQF_TRIGGER_RISING, "rtc irq", plat_dev);
+-	if (ret)
+-		return dev_err_probe(&plat_dev->dev, ret, "devm_request_irq failed:\n");
+-
+ 	sp_rtc->rtcclk = devm_clk_get(&plat_dev->dev, NULL);
+ 	if (IS_ERR(sp_rtc->rtcclk))
+ 		return dev_err_probe(&plat_dev->dev, PTR_ERR(sp_rtc->rtcclk),
+@@ -286,6 +281,11 @@ static int sp_rtc_probe(struct platform_device *plat_dev)
+ 	if (ret)
+ 		goto free_reset_assert;
+ 
++	ret = devm_request_irq(&plat_dev->dev, sp_rtc->irq, sp_rtc_irq_handler,
++			       IRQF_TRIGGER_RISING, "rtc irq", plat_dev);
++	if (ret)
++		goto free_reset_assert;
++
+ 	/* Setup trickle charger */
+ 	if (plat_dev->dev.of_node)
+ 		sp_rtc_set_trickle_charger(plat_dev->dev);
 -- 
-Without deviation from the norm, progress is not possible.
+2.43.0
+
