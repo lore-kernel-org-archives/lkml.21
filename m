@@ -1,62 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797019195;
-	b=SXizNB/wGpoCM12eU6oqMlLzY2KZcbYj/1wdycFpVpREbcOucLhiah83ANKSC79+lm9B
-	 wyyAnVocgjXi4y3RecX5W+I31TRy78mI09xdVyE5MrzlJfOan2Akx0U8sMHqVXF6FaDqK
-	 n97TgL2iXu7wB6FFEgbVxg8LYBkZxnbm9g1AAEAIwXjFnEBM6ZanlPH0FYd+76Jw+rT5Y
-	 fW9PqMY93HUfHhAR4xIwtURR//FLgofuRcjSOlOxgLcFhesMcy88LNVMiriKJU7x6+O/V
-	 IBTOs9jF70boiAAhVNJEBJUExo49/p6ajWIwaa7EIySsbqR2teEnmSAvqX1nG9VZIgQ==
+	t=1797019224;
+	b=rEkqvfWqPAlwBY4lD5/k8KSRLgvOs61Jx5SgJi8SZRYDyNCOGdzkH17j+Jr//smp8xX8
+	 +qRBE72PWuQ3aupopwE+R31maF31XH3hpK8A6slPtipfXxnNFZSgkhQhQAZU7Ksqpzdoc
+	 JwwiptspkkdPCp0acfJouqZ+Un30Sv1juspgEn9I9Zi8yRiSPhP/JOKFW6A9Z9aHNVHwF
+	 zg4WJ5cPe8izJqOU0QkwSVKYFk4/ODvDvZ1Ca9TzXejkf+3OVCQ8Nudw+8vo9UQrZ5B7z
+	 66RkpptRUdu2c9yoHEe6bQtOC4n4BlyHrx5Oe9B3Cmf4dHrYQPEn9IECaoxhcwSO3qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797019195;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797019224;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=5lllSdQ69fiWST8nsVzSfVwx/yvdEeRxgiIoEFXMWRI=;
-	b=l/FKnNfYdlWzI82NVVHqEFKKHMJHZzEBk8JuDO6i0PWx6vBRcF109x46QrpPb0+M1A7K
-	 GaSXMAGvqsoE/dtpt56HDc6ArKk/rnyabQKBTuj06UyaKU83Gdn6Eduf9XNEZfr2J6XYA
-	 /W8hZ2yBX2Uzmlcuz+5mcaEdJgeqtkFH/DLOUhyBgP2lN+hGzpBIG58vDAYz1lsNAa/ns
-	 5s7NU8pr6nlQB8tJPXaADRw5ae4hJsPKx0afNGaz77aiMltXzgwtMPGDwcWN0TpaqOHn1
-	 3uZY6rJtbR6DIJAJxdwRncaab1aO51Z85sOXEBa3alY6vR8jaxouarqTvDopE79SD1w==
+	bh=zQ249i17jCtZBo5eWYnc6xyXUzKqCdZT08DLUVx3BOg=;
+	b=orcwCN1TkaE9prePkY8lqWNvkuPXPp7wm8AolyzSgPkdTXzsFg3I7lmnlmrFhVWraIpC
+	 ITuq+5l0AiNTWQm5MV1Cib606cN7qDFwhmpIcRVLPUf9aYe7i0/i5l14yDj2vqQoFde5O
+	 MEHkaoRZHZKXNBNOjq2Db65YJaBK8lsPHmOzD946vCipuz8GTYFgOZYwQ1Oky78k/mNIm
+	 EW8/J7/CU1QoMMIOXggm6CKa3Uqhtas6tPcDoAe1LiHUvZgFbKynymifJUbkG0hI29Bwi
+	 i0lhR5fRNUN/Xhw+Niue/s/gWc8+Wz+6FBYqL1fiS8VLWSFWYQnbg5zHJrfHI5M+cUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rbox.co;
-	spf=pass smtp.mailfrom=rbox.co;
-	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=og7BQNRV;
-	arc=none smtp.remote-ip=185.226.149.37
-Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6627B606A325;
-	Fri, 11 Dec 2026 19:59:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6627B606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AcbcsFvo;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A374A606A327
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:00:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A374A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=og7BQNRV
-Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
-	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.93)
-	(envelope-from <mhal@rbox.co>)
-	id 1xc6mC-00962t-Jp; Fri, 11 Dec 2026 20:59:32 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
-	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
-	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
-	bh=5lllSdQ69fiWST8nsVzSfVwx/yvdEeRxgiIoEFXMWRI=; b=og7BQNRVwCvX1Ve+1UHVn4mkxi
-	lC+qhypUkNHzPbxB2DH7kTRa6h+gQrpfUU750KWcX+4yw220KE9/ye0fCvG5ittXp5cJMf7eD5+lA
-	LfGcdntMxlspvqcIVKVFNX3dyR8nkMv8wBvPed7AvvpNA6kg3OQDGu7Kag8Y5DKyU+YHn7k59fO1k
-	BpERqj6Z5s/44RNPc7JdonTxl+qtTDVPR3QI90P97hivAE6J4Kw9y3uJDgFgVQKJ5t66YJYTpjbn0
-	GRFezaoXCMkIBgkvqYpLHwXV4waRYnlGa00KsKbbatU2WfdMasDkkfG7aHKFU6/SfD7xn8ksQxFpr
-	8cRiQvew==;
-Received: from [10.9.9.73] (helo=submission02.runbox)
-	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
-	(envelope-from <mhal@rbox.co>)
-	id 1xc6lz-0002Dw-IP; Fri, 11 Dec 2026 20:59:19 +0100
-Received: by submission02.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.95)
-	id 1xc6ly-008tyO-Qp;
-	Fri, 11 Dec 2026 20:59:18 +0100
-Message-ID: <e82ded87-cb80-40be-9898-a543af721df7@rbox.co>
-Date: Fri, 11 Dec 2026 20:59:15 +0100
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AcbcsFvo
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id ECEB01476;
+	Fri, 11 Dec 2026 12:00:19 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4D2053F7B4;
+	Fri, 11 Dec 2026 12:00:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797019222; bh=z4l++JNGYTOVXkXredrk9GrmOqHV2n6K7v4u/Kvf0pI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=AcbcsFvo+UKsICniF4LQn1Xce5O5CKx6/5Rwb8ddJU+xq48LLxYIh570V7mYr+2H/
+	 7sFJl1vwuwqpomcHuT7BmePNe1c469GtcKyIi6WrNyReG/OlTfHvCc2XeKANlgievf
+	 wwzmVspKD9bsX/VZymun23LmgqNwoaMu4JYEhQ88=
+Message-ID: <13fb5b58-1945-4c4d-9b68-0dd6d048405e@arm.com>
+Date: Fri, 11 Dec 2026 20:00:16 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,82 +54,106 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-From: Michal Luczaj <mhal@rbox.co>
-Subject: Re: [PATCH net-next v8 5/7] vsock/virtio: support guest device
- network namespace
-To: Bobby Eshleman <bobbyeshleman@meta.com>
-Cc: Stefano Garzarella <sgarzare@redhat.com>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
- <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
- <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
- <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
- George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
- Dmitry Torokhov <dtor@vmware.com>, Willem de Bruijn <willemb@google.com>,
- virtualization@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
- jlinbox@meta.com
-References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
- <20261130-vsock-guest-ns-v8-5-5fff852d325b@meta.com>
- <170b397a-0ccb-43d0-9405-a496f873309d@rbox.co>
- <axrwqczsNnEiEUuK@devvm29614.prn0.facebook.com>
-Content-Language: pl-PL, en-GB
-In-Reply-To: <axrwqczsNnEiEUuK@devvm29614.prn0.facebook.com>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH v4 5/6] iommu: Use the blocking domain for a bypassed
+ confidential vIOMMU
+To: Jason Gunthorpe <jgg@nvidia.com>, Nicolin Chen <nicolinc@nvidia.com>
+Cc: joro@8bytes.org, Will Deacon <will@kernel.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, rafael@kernel.org,
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+ Marek Szyprowski <m.szyprowski@samsung.com>, aneesh.kumar@kernel.org,
+ Mark Rutland <mark.rutland@arm.com>, Pranjal Shrivastava <praan@google.com>,
+ Mostafa Saleh <smostafa@google.com>, linux-kernel@vger.kernel.org,
+ iommu@lists.linux.dev, driver-core@lists.linux.dev,
+ Sonang Patel <sonangp@nvidia.com>, Ankit Agrawal <ankita@nvidia.com>,
+ shameerali.kolothum.thodi@huawei.com
+References: <cover.1796069375.git.nicolinc@nvidia.com>
+ <940a7b791a0dd92686f885e0ade80cc75f9a9a58.1796069375.git.nicolinc@nvidia.com>
+ <179675319894.947151.6138163221081549696.b4-review@b4>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <179675319894.947151.6138163221081549696.b4-review@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/10/26 19:34, Bobby Eshleman wrote:
-> On Fri, Dec 04, 2026 at 08:06:36PM +0100, Michal Luczaj wrote:
->> On 12/1/26 02:06, Bobby Eshleman wrote:
+On 08/12/2026 6:06 pm, Jason Gunthorpe wrote:
+>> [ ... 14 lines skipped ... ]
+>> Linux's model requires a device to either use T=0 or T=1. Aside from MSI,
+>> it cannot use T=0 for normal DMA once moved into T=1 mode, since the device
+>> will have IOVA's that are not valid in T=0.
 >>
->>>  bool virtio_transport_stream_allow(struct vsock_sock *vsk, u32 cid, u32 port)
->>>  {
->>> -	return vsock_net_mode_global(vsk);
->>> +	return vsock_g2h_net_reachable(sock_net(sk_vsock(vsk)));
->>>  }
->>
->>> @@ -616,7 +619,7 @@ virtio_transport_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
->>>  	struct virtio_vsock *vsock;
->>>  	bool seqpacket_allow;
->>>  
->>> -	if (!vsock_net_mode_global(vsk))
->>> +	if (!vsock_g2h_net_reachable(sock_net(sk_vsock(vsk))))
->>>  		return false;
->>
->> I was comparing this with other transports and noticed
->>
->> static bool vsock_loopback_stream_allow(struct vsock_sock *vsk, u32 cid,
->> 					u32 port)
->> {
->> 	return true;
->> }
->>
->> static bool
->> vsock_loopback_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
->> {
->> 	return vsock_net_mode_global(vsk);
->> }
->>
->> If I'm not mistaken, local-mode same-ns loopback stream is allowed, but
->> seqpacket is not. Just checking, was this the intention?
->>
->> thanks,
->> Michal
+>> A strict IOMMU_RESV_DIRECT region sets require_direct for the device. One
+>> such region is the MSI doorbell RMR that the VMM creates for an accelerated
+>> vSMMU. The core then refuses the blocking domain for that device, and the
+>> IOMMU fails to register. At release, the core also moves such a device to
+>> an identity domain. Skip both for a device behind a bypassed vIOMMU. This
+>> vIOMMU is not in the DMA path of the device, so it needs no 1:1 mappings.
+>> Keep require_direct as reported by firmware, for a future paging domain.
 > 
-> Hey Michal,
+> This argument gets a bit lost.
 > 
-> Totally thought I responded here but appears I did not, sorry for the
-> delay.
+> We need to decide what RMR even means for a CC device. IMHO RMR is
+> supposed to mean a translation that is continuously in effect from
+> boot and into the OS. The only translations that could possibly meet
+> that have to be T=0, so implicitly a RMR must be describing a T=0 DMA
+> as well.
 > 
-> Yes this is not right... both should return true. This should be a fix
-> for the original host/loopback ns series... would you like to submit it
-> or would you prefer that I do?
+> It has to be this way because the T=1 translation MUST be blocked
+> during the period of LOCKED -> RUN, so it is nonsense to ask for a RMR
+> on the T=1 space.
+> 
+> Thus if RMR only applies to T=0 traffic, by our definition, then we
+> should ignore it in the vIOMMU driver that handles only T=1 traffic.
 
-No problem, I'm on it.
+At least in Arm CCA terms, I would go as far as loudly rejecting any 
+RMRs associated with a Realm SMMU at all as a firmware bug. If the 
+physical device does have some pre-existing dependency on some 
+Non-Secure memory reservation then we're clearly never going to give 
+that memory to a Realm anyway, so there's not even anything meaningful 
+to describe. And while boot firmware _within_ a Realm (e.g. EDK2) might 
+choose to trust a device and do DMA for itself prior to starting Linux, 
+once Linux takes over ownership of memory, I don't think it has any 
+obligation to agree with EDK2's decision until it has been able to make 
+its own attestation, therefore it should be free to stop and reset any 
+device if that wasn't done already. Especially when there _isn't_ a 
+stage 1 SMMU to offer any intra-Realm isolation.
 
-Michal
+Thanks,
+Robin.
+
+> With that explanation your prior approach to just fully ignore it
+> (don't read it, don't set require_direct) looks better. When I looked
+> at the last version I was thinking we'd want to set the RMR back up on
+> the T=1 flow.. But I can't defend anyone doing that..
+> 
+>> Reject sysfs domain changes, driver-managed group attachment, and any PASID
+>> attachments that would install a translating domain. The state is uniform
+>> across each group, since all devices on a confidential IOMMU bypass it now.
+> 
+> I think this will not last, we need a way to set the target domain
+> policy before we set the trust level and bind a driver. That should be
+> done through this sysfs.
+> 
+> But, I think that can wait for another series which should more
+> broadly make it so the iommu domain is left at blocking until a driver
+> is bound. The default domain would still be allocated and can still be
+> manipulated.
+> 
+>> [ ... 155 lines skipped ... ]
+>> @@ -4268,8 +4315,9 @@ int iommu_dma_prepare_msi(struct msi_desc *desc, phys_addr_t msi_addr)
+>>   		return ret;
+>>   
+>>   	mutex_lock(&group->mutex);
+>> -	/* An IDENTITY domain must pass through */
+>> -	if (group->domain && group->domain->type != IOMMU_DOMAIN_IDENTITY) {
+>> +	/* An IDENTITY domain or a confidential vIOMMU passes MSI through */
+>> +	if (group->domain && group->domain->type != IOMMU_DOMAIN_IDENTITY &&
+>> +	    !dev->iommu->iommu_dev->cc_private) {
+> 
+> I would reword this comment
+> 
+> An IDENTITY domain must pass through. A device in a CC VM must always
+> use T=0 for MSI, and T=0 is always identity if a private IOMMU is
+> present.
+> 
+
