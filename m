@@ -1,108 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995775;
-	b=Es/b5DnUmptArnv388NCnoZ/ENhrJuOJsBAFx/NJpngAbXDYZwdZHIpG8U2lkTM+cyWo
-	 gA2WRtheJmEJ44kGX6FQUj5m/PMxidNN1bCFlG2v7zZd0lo3ltU6Hf9GjEHmrgoWAc+D+
-	 ZNVONqVVtyfpLtmVpEA4/etkEPJ0pUVx4R1Azf0FM21BXrDa0PLvyBAuMb6lszWWv36pb
-	 ZpceaAbgN6FszjRjDy/x84MZRTUmV54zPrj/hKuApbGS2tnKAeiJGuN4l8G7NODz1w8Jj
-	 jsa2C83PTLCQokzsNLdT8HliWNdt2+fAN5mi/8cXRDtnZvdtV+RWqn9mtJLxQSPpa3Q==
+	t=1796995793;
+	b=2zcO+vfTCnwlgq+YZ7+eIWYAQPYOpHxf7KAnyvt4fyKYFU8+pCFtCBA21CDEEjaFPyPA
+	 oitDBFPRHOIhN1dfU1zKDXIN8Q2KizznYnRxOUwHuyY1ulsz1xXmJadwyOqbfA4OBXZgh
+	 H8RKaaUFqs++7o0mjDsGX2GXrvUME62aCpw+bQoKcYBttclSYGF5PNB3+5TxPvGZLxfbn
+	 QxjYZ3Pr0v3cvD4UFa/gSm954tN+/5PQfKmk3srHl3lNHeU3TO50i2C40urR1eWSFqLRV
+	 QZ4dfqvHuhOY7rtZeK3fPkLOLGw9vUBzMC9ElVT4QUmkeqCE2zxCT2VTfjraF3QQNkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995775;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Qf6vgNIkMSOXIMmVgXRvQI7SDGDaDfbPrqgoVfqjBgI=;
-	b=WS6jIe8DgJXDl+8PGIpEppsREMnpRd2mhyDR+RQeK5clhzMYK4fBwFD3DjZeQz5lz+Yb
-	 ek8caPGLFROGR9cAp/+HvUB/in3dT9rdHYRWj0CT0SeLrtDqszQ0P1UH2QC5fSkQK6eqT
-	 n5MIlNSOoNIU+pZkh3bPh8I2l3SbMFbovmKAKrD2CdXpYQYyA53fb0iDtCLdDjrQ7iYHw
-	 65nNR6uCCkPxrrqIKk9fXV/K3T1QbdRnpGUdAwNkYPJ4Q65jZ3tI2nWcxhx/lDHxltUMY
-	 nrmsJB4Po6NR0wLCCndS6dksQXEazWkQqL7c9Z/GAj/3QpMpXeCLnR+6UhkcjuuG8Lw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995793;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=bMX6X5x+EK0ovyDdy330INH3uw/YjXbfxQ2jj5v45bM=;
+	b=GsGRJAMWast62oXyNZRPpgb181v5yCpJRLHgYLDG7Ov1w3TuvitO9Hy/6ClQ1giabOuJ
+	 jRK5X/EPy9azESHZJcI8f7K/dDcei4LBi0PWqhc40yrZe2PT/RPLgSnqUNdgfSRR/f923
+	 auovkjD2A/yn5bJSplWuo/lpfd7T3OEsr75uFy1fu9sJtC78ExyyfGs3X5bahjCBulptS
+	 T6f91xHS2h0b5+gmrS11LlMHxksRRm3pB4jpLULIOZgs1IMmrbqU0Xv0qcRR8AuKMV3JP
+	 I/PE5DVkhtRVWFduj2pgU0O1mL/x6Yv8MSr6viyr8nvpy0iuVQV/McT71dFZawamHcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Gh1rZXwp;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=G8DeP5se;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkvjcMqH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EDCA606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:29:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EDCA606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDB69606A33A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:29:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Gh1rZXwp;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=G8DeP5se
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796995773;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Qf6vgNIkMSOXIMmVgXRvQI7SDGDaDfbPrqgoVfqjBgI=;
-	b=Gh1rZXwpIYVdsSjPgmLyT131bvIRbF9i5sNJSEYCgmujvmy7oo2GtOK3zhLegs8kaIxaEq
-	k8/yinNiylfD06rkHozJD+Goi1Qt/jtXRRgJA5STElN2MEJ9s78dIUR6pOyPn/WuqdPDOD
-	rZonpC0TTI+sAC4B+noNjJTGcEoNSW4=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-569-rdHnhIYfNSKRioRJU0SdOQ-1; Fri, 11 Dec 2026 13:29:31 +0000
-X-MC-Unique: rdHnhIYfNSKRioRJU0SdOQ-1
-X-Mimecast-MFC-AGG-ID: rdHnhIYfNSKRioRJU0SdOQ_1796995770
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4b764ffc014so7728995e9.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:29:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796995770; x=1797600570; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Qf6vgNIkMSOXIMmVgXRvQI7SDGDaDfbPrqgoVfqjBgI=;
-        b=G8DeP5se0EHyEwAtqOEOvFfVe9wYwJHmlzMrftfEwdoNojjjTl/GcWwMfFPoxCHhwA
-         apCNOqtYhwlh1pdNl65mm6pkoN9JhOo81oax+5dwTlHlU35YR3SdhN2+stXzeUBoO8bN
-         w6MtKi/2eRnBwTXn+cj751+NKObuNKNaV+6T/pfZ/imfjukDybxLsoY/KsCG9z0jjfSq
-         +qmKMHuldKZwk747AZBhkfClMglQMqEU7psH5b8Gep3QFBJFImwi9PmngbZeJjFHxb05
-         Essh6YBkwk3Y4MCyw59TmD1v6zSJKCWuhDEEvE7RRcv6pKPkfQB7HL8BxJGQT1SuSFH/
-         VlWA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796995770; x=1797600570;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Qf6vgNIkMSOXIMmVgXRvQI7SDGDaDfbPrqgoVfqjBgI=;
-        b=v2K9k7krQTzJftNvl/H89OnCzhSurjsl26MWde65cxhb3wt8b82gFLDhnu3+dGpROQ
-         pNlyEUeEw9P5HTGs5jSr14s6fR7wccyrPDNO69P5Br+KYQMbAKwp0IawQSLntyusN0mz
-         r+fQx7/rrIhIx+uyG2qFvmvUF8cb+gYscQipcwiyDcsrmryycRGYlgsqt+u5XyDs7mhf
-         jrglB7tx+F84D9zWLcVSfReFqwzPHVdOyJeCb0Ipkldmhie5JPh9Pu6p363oMbzU0MwQ
-         Ydoy1oz2fSmdQ0VJKDsdyyQ7bFUftgJR4uHWhJWaxvU5S+1Nfya79sQBClUKLePKuyAr
-         XLAA==
-X-Forwarded-Encrypted: i=1; AL+hErFvQ3Rnt8RaUKBNiXuiGHKt2dvcwV4CNsjE5bL8lBdBh8+wbaYTxIVlHUyxYaawtdSueBCr1/RxVDsDmuo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+I8B/zglVsCEyAqfSJvYwN+Mc4cVb5diohf9CEZOY9YYWCtwEM
-	qCy7mhwYuvyZUlPon0oIf4ev4YWcarENyn9QR89ugKRxCB47Fb3xLl8PM0Hmyovz7OtcL0lB2eQ
-	QWK3ZYt6fKlFP9HLFar56yvlVojeuh7lf6jCO/6ud4CYE69ouEVyTG07R6ri/1XJPOw==
-X-Gm-Gg: AZFdTZf+KF52AT+Bd/R738ajINA5HoqtAbQq9Sxap114iAA+dWtA4WWMlVJvDPyqOFx
-	Mo6l4gT+JH8wcnwQ+DSCEHFMZvUgomgBEyZ24tYFZlracqySlIGXtyy0hWVqNpOR4/iHT1NcdsA
-	+0ioRLedy6VjhI2nru3jlWZo1x8gQ2t6c3teIbZIwg5pzfh5hd3I0mYObg1suQSZ6TkQdRkPbPu
-	5e/Z90wcOXgk+hUzdtD6E8AnVH+7b/b1xcKmu5wJ8r3Tqys5WgPAHM2FoKPoQUaz+mOXKb96LKl
-	ywoOguMmLRm2u/hwF20HH9ZESeV2VTahv5t7uGoqI2K/3xIan+PmEmJ5TeJHqRxh3nij7vKwc7g
-	4YBIBHdZfMIDQP4dWLd4U6aHRcUNr6CQxRyXIirtEj67QfrEVkrmMwID06PMxBdXxj5L8wdPF05
-	U/ZAyg/viZMRC/bNOb37pW
-X-Received: by 2002:a05:600c:5486:b0:4bb:81b2:c801 with SMTP id 5b1f17b1804b1-4bc27a34021mr51137725e9.20.1796995769989;
-        Fri, 11 Dec 2026 05:29:29 -0800 (PST)
-X-Received: by 2002:a05:600c:5486:b0:4bb:81b2:c801 with SMTP id 5b1f17b1804b1-4bc27a34021mr51137235e9.20.1796995769538;
-        Fri, 11 Dec 2026 05:29:29 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:11aa:87f0:ea69:b2b0:2dae:5ef9? ([2a01:e0a:11aa:87f0:ea69:b2b0:2dae:5ef9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a70df31sm70857385e9.2.2026.12.11.05.29.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 05:29:29 -0800 (PST)
-Message-ID: <7f5f78f0-2d3e-4220-948e-34d99dde0c92@redhat.com>
-Date: Fri, 11 Dec 2026 14:29:23 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkvjcMqH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 609F31F00A17
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:29:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796995793;
+	bh=bMX6X5x+EK0ovyDdy330INH3uw/YjXbfxQ2jj5v45bM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=MkvjcMqH/Q87kLYRxVQW2T4VZd4pX5PuSSwBPXb/eowHKSAQEnRNHUcYDEOOJsilQ
+	 5S/0PmEJf6SNDHrJGEVvC6MsrJ7TstehNzuy9TcZzSkkhnUp78GGgVO/cXZTFMKB5M
+	 IW8A6kt6uuMiA6VoLgGlDBfNKQ8UlMgVljWuOxfib34JuLjzVSYf+XFU2EASHsc5Sb
+	 SujkKOafsHlYUfRIgz3EM+hnkafdwClM3zBObaV6nXkaF2Fk/AHIffrPzdHa4QhaRR
+	 Zi/tPh2n62+3amYc2YS4qvPa4tCv8EXS16/s31ZMt+lDxe1zxPmO09n1WXc1f3hUlU
+	 3zYXJADl5QGeA==
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c3a86bdcc4so623160e87.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:29:53 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHb5PrHemH/9SNqXpz8Vhse9sZSCreU8PkViyGGU7MxSEjg3i/fLSit16ooudDzCQ90tBEDzWkZfLyMPAA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGrXXD9vwFG9RwjD3KV5AMccAFaAZ/02fG2LvxtY4ViAFtxmXl/
+	D+1W+j5tCmuF9F50M6L7AGKSmDGk2bwtsyLE73Hef/EyzwIUOBhIxXjKMtIox0Y8/2Kc0Htrekw
+	SWauS59vSiUDKwjJCfXNc6qyPu0pyRIc=
+X-Received: by 2002:a05:6512:6d5:b0:5c3:9f96:93b5 with SMTP id
+ 2adb3069b0e04-5c505525756mr662185e87.49.1796995792124; Fri, 11 Dec 2026
+ 05:29:52 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,140 +59,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/log: Give each drm_log console a unique name
-To: Chris Down <chris@chrisdown.name>, Dave Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Javier Martinez Canillas <javierm@redhat.com>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Petr Mladek <pmladek@suse.com>, John Ogness <john.ogness@linutronix.de>,
- kernel-team@meta.com
-References: <4392a1898f282679524976034d9d66ad5dd26812.1796960450.git.chris@chrisdown.name>
-Content-Language: en-US, fr
-From: Jocelyn Falempe <jfalempe@redhat.com>
-In-Reply-To: <4392a1898f282679524976034d9d66ad5dd26812.1796960450.git.chris@chrisdown.name>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261210-lan9303-leds-feature-v1-0-9919377d2b93@bootlin.com> <20261210-lan9303-leds-feature-v1-3-9919377d2b93@bootlin.com>
+In-Reply-To: <20261210-lan9303-leds-feature-v1-3-9919377d2b93@bootlin.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Fri, 11 Dec 2026 14:29:39 +0100
+X-Gmail-Original-Message-ID: <CAD++jLn7SW3LkAnn1_QdQz-hO+zU+OtGKKKUnzLLdAL8=fh_kQ@mail.gmail.com>
+X-Gm-Features: Aa3M54o1fIdRk3Wx4vsE7g1ZHbaPTMWtl1DsSoIZ6tqEkqkcsgJ9xmSf5_csPCE
+Message-ID: <CAD++jLn7SW3LkAnn1_QdQz-hO+zU+OtGKKKUnzLLdAL8=fh_kQ@mail.gmail.com>
+Subject: Re: [PATCH net-next 3/4] net: dsa: lan9303: add LED support
+To: Paul Louvel <paul.louvel@bootlin.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+	Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+	Griffin Kroah-Hartman <griffin@kroah.com>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Woojung Huh <woojung.huh@microchip.com>, UNGLinuxDriver@microchip.com, 
+	Maxime Chevalier <maxime.chevallier@bootlin.com>, Miquel Raynal <miquel.raynal@bootlin.com>, 
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Pascal Eberhard <pascal.eberhard@se.com>, 
+	netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-gpio@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/11/26 04:41, Chris Down wrote:
-> drm_log_register() registers a console for each DRM device.
-> Unfortunately, all of them are called drm_log with index -1. printk then
-> gives each one the index of the console= option it matches, or 0 when
-> it's enabled by default, so with three GPUs and console=drm_log0,
-> /proc/consoles shows:
-> 
->      drm_log0             -W- (E  Np  )
->      drm_log0             -W- (E  Np  )
->      drm_log0             -W- (E  Np  )
-> 
-> Their printing threads are all called pr/drm_log-1 as well, since
-> nbcon_alloc() names the thread before printk has chosen the index. As
-> console= goes by the name and index, it also can't enable the console
-> of one GPU without the others.
-> 
-> This gets worse with the per-console loglevel series [0]. This series
-> adds /sys/class/console/<name><index> for each console. With it applied,
-> the second and third console above each print
-> 
->      sysfs: cannot create duplicate filename '/devices/virtual/console/drm_log0'
-> 
-> and get no directory, so there is no way to set their loglevel.
-> 
-> Let's fix this by giving each console a unique index.
+Hi Paul,
 
-Thanks a lot, it looks good to me.
+thanks for your patch!
 
-Reviewed-by: Jocelyn Falempe <jfalempe@redhat.com>
-> 
-> Link: https://lore.kernel.org/r/cover.1796617059.git.chris@chrisdown.name [0]
-> Link: https://lore.kernel.org/r/axrdlRWteFEe_aDw@pathway [1]
-> Fixes: f7b42442c4ac ("drm/log: Introduce a new boot logger to draw the kmsg on the screen")
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
->   drivers/gpu/drm/clients/drm_log.c | 21 ++++++++++++++++-----
->   1 file changed, 16 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/clients/drm_log.c b/drivers/gpu/drm/clients/drm_log.c
-> index 9df4217dc322..c9f145249e8b 100644
-> --- a/drivers/gpu/drm/clients/drm_log.c
-> +++ b/drivers/gpu/drm/clients/drm_log.c
-> @@ -6,6 +6,7 @@
->   
->   #include <linux/console.h>
->   #include <linux/font.h>
-> +#include <linux/idr.h>
->   #include <linux/init.h>
->   #include <linux/iosys-map.h>
->   #include <linux/module.h>
-> @@ -29,6 +30,8 @@ static unsigned int scale;
->   module_param(scale, uint, 0444);
->   MODULE_PARM_DESC(scale, "Integer scaling factor for drm_log, default is 0 (auto)");
->   
-> +static DEFINE_IDA(drm_log_ida);
+On Thu, Dec 10, 2026 at 5:55=E2=80=AFPM Paul Louvel <paul.louvel@bootlin.co=
+m> wrote:
+
+>  struct lan9303;
+> +struct lan9303_led;
+> +struct lan9303_led_variant;
 > +
->   /**
->    * DOC: overview
->    *
-> @@ -348,6 +351,7 @@ static void drm_log_client_unregister(struct drm_client_dev *client)
->   	struct drm_log *dlog = client_to_drm_log(client);
->   
->   	unregister_console(&dlog->con);
-> +	ida_free(&drm_log_ida, dlog->con.index);
->   
->   	mutex_lock(&dlog->lock);
->   	drm_log_free_scanout(client);
-> @@ -439,14 +443,14 @@ static void drm_log_unlock(struct console *con, unsigned long flags)
->   	mutex_unlock(&dlog->lock);
->   }
->   
-> -static void drm_log_register_console(struct console *con)
-> +static void drm_log_register_console(struct console *con, int index)
->   {
->   	strscpy(con->name, "drm_log");
->   	con->write_thread = drm_log_write_thread;
->   	con->device_lock = drm_log_lock;
->   	con->device_unlock = drm_log_unlock;
->   	con->flags = CON_PRINTBUFFER | CON_NBCON;
-> -	con->index = -1;
-> +	con->index = index;
->   
->   	register_console(con);
->   }
-> @@ -458,22 +462,29 @@ static void drm_log_register_console(struct console *con)
->   void drm_log_register(struct drm_device *dev)
->   {
->   	struct drm_log *new;
-> +	int index;
->   
->   	new = kzalloc_obj(*new);
->   	if (!new)
->   		goto err_warn;
->   
-> +	index = ida_alloc_max(&drm_log_ida, SHRT_MAX, GFP_KERNEL);
-> +	if (index < 0)
-> +		goto err_free;
-> +
->   	mutex_init(&new->lock);
->   	if (drm_client_init(dev, &new->client, "drm_log", &drm_log_client_funcs))
-> -		goto err_free;
-> +		goto err_free_index;
->   
->   	drm_client_register(&new->client);
->   
-> -	drm_log_register_console(&new->con);
-> +	drm_log_register_console(&new->con, index);
->   
-> -	drm_dbg(dev, "Registered with drm log as %s\n", new->con.name);
-> +	drm_dbg(dev, "Registered with drm log as %s%d\n", new->con.name, new->con.index);
->   	return;
->   
-> +err_free_index:
-> +	ida_free(&drm_log_ida, index);
->   err_free:
->   	kfree(new);
->   err_warn:
-> 
-> base-commit: b95aec41b479cc5e22b450e4fd516e6cb64ee9aa
+> +enum lan9303_chip_kind {
+> +       LAN9303_KIND_UNKNOWN,
+> +       LAN9303_KIND_9303,
+> +       LAN9303_KIND_9354,
+> +};
 
+This naming is really a big confusion for my head, can you use
+the infix _TYPE_ or _VARIANT_ instead of _KIND_? I think
+"kind" in anglo-saxon denotes something non-technical.
+
+The word "kind" in german also means "child" and while I'm not even
+german this still confuses me, like "was it someones germlish
+version of child chip?"
+
+Yours,
+Linus Walleij
