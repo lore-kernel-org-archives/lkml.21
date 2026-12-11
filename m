@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796948797;
-	b=h+4WU5D5ptYP7zkeTOsp2PMlY93i+3JV64hKlk86m1+jvKZIo11hAnxJNhvF9dGj/lhc
-	 eanekU4RSNIZo2NJSaGsrgtCmE5+rm3nuFFw6zlA+DkkTL8XpO7+5jFTY8WgTbPNE/RtT
-	 w76jbTPuNkbELpUm0Z55lINwE8X1sItRQ/K869JE3+bODXdtbaf8r7N8Ce8YRmIqdeF7X
-	 /bcow/hoVaxx3swXuZH2yHVYb9LxBbhP0mvg3XvsDmUu2UxGQFjgKaNGEMrqli1QN3Ei7
-	 q6olMEMcaqqjxL3UkuzZ4rgaEKUGzGIpbuFdVm9LmDQtwC0rkBUrQ+QaEY33fKtT1pQ==
+	t=1796948808;
+	b=jf/mSWXWVJCz12EcIoaIxdSLIpHp12fjZr0gfFhba2wZ5sV0NGC/rczngyvUGjElT4wA
+	 w5Ayk79vv6UyFv2LGC+LQUHVGBwEKqBX4H5R2adN/eLKVFesD59fqUX1QLvG7RGFxkZL/
+	 uM3pCQakZc4lF1AuZQSHg2WUAHnVAkXc6vNV9fVLAmuoDeY22kuuC4uIMo7CcsBqqMpwp
+	 lfcJWlRm4NIMnizW1Hxaqt+DU0PNXBlXJ3ZVVMLTLQvplxEUokMKl+HjyKwNl0Yl8eWDs
+	 XeSqJcfbTFt4HdnWnSnF4u41kNT5xtmLHsWQPvJu4hguLe3+5LzFStw0bkX2/zWhUTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796948797;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=SLSe23vjPLP/G5X5R5VVuOcO7zBGwNYoV3qYuNQHwuQ=;
-	b=IekbxhnI8z8ogb2Hc/1M7L3SGjWdvXYlWRYPizW2vV4lLEXwxn67ihtvpmeg0LyaR+F1
-	 iZEvqZ4I0rY48eCQNSMoqGH4AGnp2Th6Ljk0TmMr/8ZJoRGfnFKiVAOEhUI9UmZ5M5GBt
-	 4hpFZfdGCNcEdNuE3b2lbJDCGsrWzGR9/8vPAFLFpUIveeNJV3FdQV/Okoid7YPGfcAsx
-	 q8ImjNBIWkTv+J5tkQY3zbiTzBwCnMlMBZklfk2U/KnEfrXs4GW4UO/KZFDbYRntaNcCq
-	 6mVlwO91Gvf9e5ERREkT58ya3xwAjGar7fRzuqdar0kw0Q3592+q7czluCQjaGdTqwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796948808;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mwP/tdIkTZeCzw8a+fp+w92YpsCw0BB9YrmGZpiPe2k=;
+	b=fSYb7DOFVxneKnp9J2hw2OMQJ2swkyZlugMDgu4Rd6icv8mKLNI01j2deKILAS8mcfo+
+	 MnMO72hGJQOcySZccBSZnsgN90G0boWPweUECC8eNcpxAAjmOHDVrHJyek5itPOn44gwm
+	 MJTnEGK9i81cPmzEK/BuC0vqAvJRaO7hZlt3Ov+WRKtRkSPv2gLNFbwU43NeEiZddUlT/
+	 K1gofTsfLMU14ju6yBi4kcKfYrb2XqDd26TJFhG1dnHxakC5of3kMjTmUB/hFm3kyhq9T
+	 PsqyBCbzo7Q6HGQyHZ5/1upgi7fGmAiPJHJWPvrY7hFKdFrX5l4w6bqm8qmQUPfPgNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohhoqTiD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nxsw.ie;
+	spf=pass smtp.mailfrom=nxsw.ie;
+	dkim=pass header.d=nxsw.ie header.i=@nxsw.ie header.a=rsa-sha256 header.s=protonmail2 header.b=rUxHTPE8;
+	arc=none smtp.remote-ip=79.135.106.116
+Received: from mail-106116.protonmail.ch (mail-106116.protonmail.ch [79.135.106.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 470A0606A31A;
-	Fri, 11 Dec 2026 00:26:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE753606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 00:26:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE753606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nxsw.ie
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxsw.ie
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohhoqTiD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AF6B1F0093B;
-	Fri, 11 Dec 2026 00:26:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796948796;
-	bh=SLSe23vjPLP/G5X5R5VVuOcO7zBGwNYoV3qYuNQHwuQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ohhoqTiDf6TMtf4aPmh/ulQTRHl8yg/y9zB7dRv7fExUA5ILauhX3W13nGP3cAEmf
-	 1m3E0cHj5JWgRD8oJFQ+AdImKUK+99OB++BaTDR64eryUKE7YWcALFm2sdZ/x147AW
-	 BzTymvml2zApy531GPK2TnpvjO/HPQyNpCvK04tOGMUVRsV472JLbmVaX48EhfkWh0
-	 t2MMqk68xhF8yKlsz2/o9jp1jH1QykrY0F8e3OMacWEOIbA9fh2BiMH5iYsny1ihgD
-	 bgpa83NXt//IBrw0KCUJBBtC+4KSN29VbpXbUtFUyOK5XF/9yyAaHp1eiorAcdTuIL
-	 XOo7WgB8UlEpQ==
-Date: Fri, 11 Dec 2026 01:26:33 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	peda@lysator.liu.se, linux-i2c@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, vikash.bansal@nxp.com, priyanka.jain@nxp.com
-Subject: Re: [PATCH v3 2/2] i2c: mux: Add NXP PCA9641 I2C bus master arbiter
- driver
-Message-ID: <axtBr8CjsZxN4G4O@zenone.zhora.eu>
-References: <20261127093013.2857245-1-shivprakash.gupta@nxp.com>
- <20261127093013.2857245-3-shivprakash.gupta@nxp.com>
+	dkim=pass (2048-bit key, unprotected) header.d=nxsw.ie header.i=@nxsw.ie header.a=rsa-sha256 header.s=protonmail2 header.b=rUxHTPE8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxsw.ie;
+	s=protonmail2; t=1796948804; x=1797208004;
+	bh=mwP/tdIkTZeCzw8a+fp+w92YpsCw0BB9YrmGZpiPe2k=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=rUxHTPE8lKdTrfEZgIiTdIkr2bbGhL90XC2GKdzaCes63WxdG49Xc56mLWZPe60Fa
+	 fZS06Dw74csseFjF38qrIsEuxrQojOsGBfoN0YACLqgxAFgoUMtrFiWNFvELZNGC9R
+	 4SrP7ncku9RwVfhSKFiK3Z29fSzeV6mYM465DzO/49KceLSXJwOQ20WKoqCUGoHxTX
+	 MuPjvG9WLAsgkD7e/VI5N39LaV4GkyLk390IWj+H1Xx5MtAN8I+KsX5qihTW8xbwTP
+	 mkkcjKDtdTAgGpynjC7V1GXldVcfYVM1cwvxjxEKinS7TS4Fa0tLCSt+sJ8kbIQY9I
+	 RYgQk37f16XNQ==
+Date: Fri, 11 Dec 2026 00:26:36 +0000
+To: Bryan O'Donoghue <bod@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Gourav Kumar <gourav.kumar@oss.qualcomm.com>, Vikash Garodia <vikash.garodia@oss.qualcomm.com>, Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, Abhinav Kumar <abhinav.kumar@linux.dev>, Mauro Carvalho Chehab <mchehab@kernel.org>, Stefan Schmidt <stefan.schmidt@linaro.org>, Hans Verkuil <hverkuil@kernel.org>, Vedang Nagar <quic_vnagar@quicinc.com>, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+From: Bryan O'Donoghue <bod@nxsw.ie>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 1/4] media: iris: Tear the core down when the firmware does not become ready
+Message-ID: <cbb2db67-457d-4c38-b200-b45c810d79f0@nxsw.ie>
+In-Reply-To: <496fadab-9751-4134-bfcc-d5ca1fcff655@linaro.org>
+References: <20261203-iris-core-open-error-fixes-v1-0-c932ddcee73a@oss.qualcomm.com> <20261203-iris-core-open-error-fixes-v1-1-c932ddcee73a@oss.qualcomm.com> <496fadab-9751-4134-bfcc-d5ca1fcff655@linaro.org>
+Feedback-ID: 54899767:user:proton
+X-Pm-Message-ID: ae9505a9cc386cfbd72cac29347b0d1dfe9f884e
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,74 +64,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127093013.2857245-3-shivprakash.gupta@nxp.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Shiv,
+On 11/12/2026 00:18, Bryan O'Donoghue wrote:
+> On 11/12/2026 00:13, Bryan O'Donoghue wrote:
+>> BTW it looks extremely dodgy to unlock the mutex resume and get lock the
+>> mutex and then deinit.
+>=20
+> Ah I mean this has to be wrong
+>=20
+> {
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 int ret;
+>=20
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ret =3D pm_runtime_resume_and=
+_get(core->dev);
+>=20
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 mutex_lock(&core->lock);
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (core->state !=3D IRIS_COR=
+E_DEINIT) {
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 iris_fw_unload(core);
+>=20
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 if (!ret)
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 iris_=
+vpu_power_off(core);
+>=20
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 iris_hfi_queues_deinit(core);
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 core->state =3D IRIS_CORE_DEINIT;
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 mutex_unlock(&core->lock);
+>=20
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (!ret)
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 pm_runtime_put_sync(core->dev);
+> }
+>=20
+> static int iris_wait_for_system_response(struct iris_core *core)
+> {
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 int ret;
+>=20
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (core->state =3D=3D IRIS_C=
+ORE_ERROR)
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 return -EIO;
+>=20
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ret =3D wait_for_completion_t=
+imeout(&core->core_init_done,
+>=20
+> msecs_to_jiffies(HW_RESPONSE_TIMEOUT_VALUE));
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (!ret) {
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 core->state =3D IRIS_CORE_ERROR;
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 return -ETIMEDOUT;
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
+>=20
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return 0;
+> }
+>=20
+> struct iris_core {
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 enum iris_core_state=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 state;
+> <snip>
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct mutex=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0 lock; /* lock for core=20
+> related operations */
+> };
+>=20
+> So... is core->state, the literal state variable for the whole core=20
+> protected by this mutex or not ?
+>=20
+> This code looks pretty racy to me right now.
+>=20
+> ---
+> bod
 
-looks good, just a few things.
+There should be _one_ state transition function whose job it is in life=20
+is to own the state transition and it should _require_ holding the lock.
 
-> +#define PCA9641_INTS_BUS_LOST	BIT(1)
-> +#define PCA9641_INTS_LOCK_GRANT	BIT(2)
-> +#define PCA9641_INTS_ARB	(PCA9641_INTS_BUS_LOST | PCA9641_INTS_LOCK_GRANT)
-> +#define PCA9641_MSK_ALL		0x7f
+I realising I'm ranting but nonetheless we have
 
-GENMASK(6, 0)
+- mutex_unlock(&core->mutex);
+- wait_for_system_response()
+   modifies the state for the system, no locking
+- deinit();
+   Takes the lock again, modifies the state
 
-> +#define PCA9641_MSK_GRANT_ONLY	(PCA9641_MSK_ALL & ~PCA9641_INTS_LOCK_GRANT)
+?
 
-...
+I realise its not specifically the bug you're fixing but it highlights=20
+some pretty broken locking here, your patch highlights it.
 
-> +	if (data->irq > 0) {
-> +		pca9641_irq_start(data);
-> +		irq_armed = true;
-> +		/* Arm before requesting ownership; BUS_LOST remains masked. */
-> +		data->irq_cleanup_pending = true;
-> +		ret = pca9641_reg_write(client, PCA9641_INT_MSK,
-> +					PCA9641_MSK_GRANT_ONLY);
-> +		if (ret)
-> +			goto stop_irq;
-> +	}
-> +
+---
+bod
 
-Please, put from here...
-
-> +	deadline = ktime_add_ms(ktime_get(),
-> +				jiffies_to_msecs(max(1, client->adapter->timeout)));
-> +	/* Clear optional disconnect, priority and initialization controls. */
-> +	data->release_pending = true;
-> +	ret = pca9641_reg_write(client, PCA9641_CONTR, PCA9641_CTL_LOCK_REQ);
-> +	if (!ret)
-> +		ret = pca9641_wait_grant(data, deadline, irq_armed);
-
-... to here under "if (!ret)" and get rid of...
-
-> +
-> +stop_irq:
-
-... this ugly "stop_irq:" label.
-
-> +	if (irq_armed) {
-> +		pca9641_irq_stop(data);
-> +		cleanup_ret = pca9641_mask_irqs(data);
-> +		if (cleanup_ret) {
-
-...
-
-> +static int pca9641_probe(struct i2c_client *client)
-> +{
-> +	struct i2c_adapter *adap = client->adapter;
-> +	struct i2c_mux_core *muxc;
-> +	int id, ret, release_ret;
-> +	struct pca9641 *data;
-> +
-> +	if (client->irq == -EPROBE_DEFER)
-> +		return -EPROBE_DEFER;
-
-This is not necessary, the core already handles this.
-
-Thanks,
-Andi
-
-> +
