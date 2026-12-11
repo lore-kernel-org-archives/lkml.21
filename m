@@ -1,53 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.232.102
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003164;
-	b=G2G7W4aQUjN1GYQP/YaCqml9119JNu08pMeZhurCCgSgB/d6ALWPArYpPfL9PmKdD5kR
-	 DB2b/V9mvoNCr86Xtq7vxWuyQgTAHq/1Y2dtQbE32b/O9eL8+nIjGi5OlMzGgjX21er8/
-	 N4ZiKGygoBhh/5XqIUZziFW9ZWiaafGp/W7wAWU7Tad5mKVRoVkI2ABGjWUm/FVuq4Cr9
-	 zktb+7nTPIpKZcpENeW7rA/7Kc0eDp7FlLCeguX/iJp4dE/MujJ/Awtn2JRHGED8NtvLA
-	 tQl6jN+3hlXlhTJrEvQ5JlTT6UTq9XtvARsOgwDWl+8H5eCyaeWEGDA+h7mJG2TOTVw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003164;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:
-	 X-Enigmail-Draft-Status:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=uOnlWTCsrNeuIeuhZCgfVGoY7Iut8VYqMtqspVLkJgE=;
-	b=UkmDGMrZ0e+NZ7/Q8klDrfClGUe4fOeVdw1vc0sEO68sYhEdkqCQ9q+1Y3Ug8/NOgEXX
-	 jrMFZ0+06hNQXZ3ET6KIgE9IDnwo86A4V9odVPXcqW3sackp9hytYK/rsJBj7nLbm13Uf
-	 CpGYxMgMoFED7ppuyQF9tHnSRyPYwaKx39cU6FuAu1tNzEjq+C5CXmyajnnh2uNKwg8Ok
-	 6mbUEvGhu6ruHP9vwYoUde8tm/kTJ3tPevu63ehOgPKJTufkiJKWTMJOvSEJLcSXwwC8N
-	 Ishil7asU5Y5P9MxpuTHLwH/SOheadV5/O5HU5Ey9dzfFTn7aPri9DltVBjEE/erQkQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=enpas.org;
-	spf=pass smtp.mailfrom=enpas.org;
-	dkim=pass header.d=enpas.org header.i=@enpas.org header.a=rsa-sha256 header.s=mail header.b=OYjrF3mz;
-	arc=none smtp.remote-ip=46.38.232.102
-Received: from mail.enpas.org (lighthouse.enpas.org [46.38.232.102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797003186;
+	b=QO0BV5Zdm6D6lKO5x2d3J7vYaeRn1C5UaOOft182sG+gpS0zH0ON4Ez05CQn+8eqhIXc
+	 sJpNJh8D9Ur0UWf/vggudt4lS44DAjcPSFTdnOQxxiFmE/ewH72Eiig8b1KyANVmp8ezY
+	 RH81PcDVqC68Ks8SiAbMy4cIUAmdLYJzGQVR+fVIJxcQDyqPKnOCLOSPpE1uxc2ZGvhzI
+	 YrWwGn1Pj0/l4JFV2Xuzej6lq2AbxbGQ2fyxIiyHKMxs/eGQ3govQJtms+F1pLjzh8vzx
+	 3dgNuoI38vH00LBLsu4SaDPg5BEp8YbcWLDXoe70MiJzDY8uTb1hZvdxmNJu4UDIp6A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003186;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=9XlZAHyylIGN1OSfYZGOOnYteMr2vmqi7rbbwkKnrhw=;
+	b=osmDl1CfHFEnPSNHHN8VfJUV7uzon0ViDaNCwM602GZTuEza6pyGIXXkmJESrfm0ocp+
+	 SkNmdv9Qc3kigjElEfclf11lT+E29z6MP7RD9CnVFc0C8Fx5NGTfv7YT7jhT9wnFAnB2f
+	 1qaskSzMDp46MWs+PcyvOBoqd2gMc8JOlZ9HpnP+FKIJUdAWeV2mEqQbpYniKM9DnLQxt
+	 y0ZUFpk9y7vHr0vdRW0Ee/mp/1CkZ+bo0FUWQ9j0MpvMxA+R7ghpH4rWheDyvxLUMp7Zy
+	 83ULhtJge1Z+g7PJ1/dJdOhq557S28Bj1EZmcgk/D8tTguqvum3grjcA0QsfNgGBNBQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F1Blg80i;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 914AD606A31D;
-	Fri, 11 Dec 2026 15:32:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 914AD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=enpas.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=enpas.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9A7A606A327
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:33:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9A7A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=enpas.org header.i=@enpas.org header.a=rsa-sha256 header.s=mail header.b=OYjrF3mz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=enpas.org; s=mail;
-	t=1797003161; bh=uOnlWTCsrNeuIeuhZCgfVGoY7Iut8VYqMtqspVLkJgE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=OYjrF3mzIyimQ6SkEXikQ+CUhkYLJsuADa3bUJBbfiOk+2U+y9bNkoBzxqTt9vEES
-	 J5WT6hzfD0HXriU1SKJcyCuPaWLFhizJNvslHeETVthuXjmTBNUTthw820IdQE//Vg
-	 ZjOTrIEnJsakYzyB+UZlPRFGtCnNRBnUub8FcZOmLypjApxryivDBjmuDXLzg4YZ3n
-	 a3ASqPDjzXl0F3sSlAwqRziefExTcqUPxh4weB8jeD2G9HEvI9FDcLWV4A55F1iuLm
-	 0CnpbCkHUI/RGLYpbXcbxj75vwhkXoTUkZC0s9Vb9wYClEkoQavBH7bxl7rU9xMvPT
-	 +zPIabmX7T8Lg==
-Received: from [127.0.0.1] (localhost [127.0.0.1])
-	by mail.enpas.org (Postfix) with ESMTPSA id F19E21052FC;
-	Fri, 11 Dec 2026 15:32:37 +0000 (UTC)
-Message-ID: <b51ec0cf-e56d-4e26-9f95-4cc558ccb2b1@enpas.org>
-Date: Sat, 12 Dec 2026 00:32:34 +0900
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F1Blg80i
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c55b2b09e44so174634466b.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:33:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797003184; cv=none;
+        d=google.com; s=arc-20260327;
+        b=L0BpV0RAt+W7Vi8FllcKJk6L+dYhkHS9CDPStZWiRc2gEkTf8HMZpXH30JocretM+C
+         Ghf5orhx6Df0CrwKnnvMkVybw30VqVy1Tq2xgcYVscmjJF3EKRWjNvLKCFvtuv7LHO1j
+         5M6uM6/7vhwdU7PsdkRmdJRwJ9IYiIE0V9/zy5P7jdk2h5t2g/6AQ7ww0Ek4CWu7cwpR
+         K2DMUvYFQ/bnZLpUfC+WngU6FOfH+Bu1cK9pbPYZEJ7BwOkAqFn+RvsoOjELM0Yd6WFQ
+         wrbJFP6zSXZQFvC9BKMAYkpuzlkagaCuaoYnu3vygmUjrB+GudElticGuN1PBWF8y9ta
+         51Dg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=9XlZAHyylIGN1OSfYZGOOnYteMr2vmqi7rbbwkKnrhw=;
+        fh=k1d03oPPvdQj8BdXd6IyfSEKfw6kwF/I2HcokGzw8Eg=;
+        b=cHlviasIBAjs+4EHV3zD/WWmKMBtAR8L0DkUkRapt8rBAdjksy564o9KhTRWZOpP8S
+         8tF6+qa4TGEkKXYZhPSdbTVDVYIamGtxnA6GoFHRtlf1hWLeU3EzLKMQ7tbZOZgNtDG7
+         S+1dnhi6wGjW0lOKfrVMMEE9bDO26brtIgP7+jEhAseHEr309HumTfmvNDflFqnzEVbs
+         lwWi/KTI3o6Zf+LPoVnlF2x4rj6E7nx+EgwQ0UTSZW9O5nVMv3aEBQKiPGkPdQx6TZ/v
+         2+CdKRSQzA9fcrZjMTvAs1giKvU2j7xCOkwEJyjzZYmJuQl7eGQ6db6Loh1+TJ1MeMCi
+         LYVg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797003184; x=1797607984; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9XlZAHyylIGN1OSfYZGOOnYteMr2vmqi7rbbwkKnrhw=;
+        b=F1Blg80iZFR8pzuqWYTeyOja/RJafKBOt/ibgM6YLtZWOc02R247H6vKj5Fk9tzEtW
+         CHTUVmTAcpMhB1XGdBPulmC+Qe9zJfZAKKd2sq3rVd35i84ZbqTVArIKpKUHUQuPYHo1
+         r/zHNMNITXaZ/RX3im7f51v8L5V/e95Z/10vYykXLsHdNVzMOraBOPFU3wnlrIPY2GGo
+         K4c0REyVy+Dg7DdEQfwqc5i+NUiZgauLZx/9kypA2dpSr/ZSZAjwp4MYPcC0m473GWzl
+         /+F6FkgBC97eA1jETPRJ/340eTF0+tgKDz2q2tPg2GBhfx9OWZD2JzZ0A5WQvOqU4zxQ
+         cbww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797003184; x=1797607984;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9XlZAHyylIGN1OSfYZGOOnYteMr2vmqi7rbbwkKnrhw=;
+        b=Vp1xovOVppkXHtFroV+C41j8RHcY40HRV1/YBvECyfw9unfjrmY3jYR1t+tIGVxzGW
+         Hiz0L3LqSl5YuGEJMxr7mmsXD9OFdPxwFqG0LpVlJUkgCT7KWGrth6+HceKOG9G18vJl
+         ulBrBnLAkwK6a8tHUt2YjbFYLJA8k6VsgoAQz9VqBPNjHgodMNTL0xWM9x3pugCt5E2Q
+         g1eQYEANJNyJxS5bcLa7/vtwYN2tIK/0RSaUPY+V8xXbul98Ppnw5aTFwsATCLVw2CUu
+         BMn5rFCMFVXGnDjMMP4sxGtJkDIVT/dc4PEhyxZLmK/BqDOVlFWMv1jEu2FYmDE4eDmp
+         M0rg==
+X-Forwarded-Encrypted: i=1; AL+hErHEej3NGpRqKvpHwdMAb9afS1/RYl1sNDESlKcKProyN2yKAMbQSh9phF5HXbziNUxuaQbKPn/sNSdgMbc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8rLBh6FwmPcGEQP8tNIzocdiY61YV4tMD9rUNNpsrUw+WL4S2H
+	agDwETGfqx3DCvMUPzsG1r58XzmaPLPDB0PfoUUzGuXz2bJSn/U4ovaU7Aqm7+eOQk5CGB0Ruq/
+	TgeORJh2GJWO2OE8zSfmp/WDFTjIHpZNhhUMaxQ+k
+X-Gm-Gg: AZFdTZeP6WLJF1p6IhdoOkSkR2GeSO1Q+R/qfv4Zzmf0+yvARHEVHOdE5D/9X/IyAr1
+	r8X6Up7QrH6urq0+FuZ/VhhmL/R2y9ggITfq1WrJrw8SAl+gW4H9OK6ksIVAaZDI+QyjpRjigUZ
+	eWl3U4frOIGh2rROG5kfkquchIjWcsWvI80CZj6kx9hm5gWH2NFqGINbYqxDD46oxhw2gbTg2vm
+	QE2gF+wVM424QdH+T9kjhZ095/s0rABqnT/fX9KxP1Q6BQu6Swtn2QjAWB6zJl6+b0DLjPJyHV7
+	CS+IOyUumXo2EWDMgYqtf6iZI5Z2d6CKo2W3+keT+OB+jqw8NSrtfQr4/xpvh2iCsRgWPKRv7K9
+	bljRVAj9DsykKaSB6bHX077Rf6Eb//0xHZC/nMQKtn3mfcpxP/B597Q0VfTUAlVYnFAN+weAu/y
+	QQz3VfLdaoa9WFUIsxEUvEbZN6Fvqjm8L37XVusLJN3QEslv0dw2EulROMQNgQzkWxa6U16LDr7
+	4RrCmbPVabQdIwNGMCBYj0Rzj0CIdKcZtQOCuEvxlVnq2aZDYlCR5ta
+X-Received: by 2002:a17:907:1a91:b0:c4d:2f6b:435 with SMTP id
+ a640c23a62f3a-c55d1145e06mr243311166b.18.1797003183654; Fri, 11 Dec 2026
+ 07:33:03 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,142 +106,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 02/10] can: can327: Validate DLC and skip payload copy on
- RTR frames
-Content-Language: en-US
-To: Andy Shevchenko <andriy.shevchenko@intel.com>, Lee Jones <lee@kernel.org>
-Cc: Marc Kleine-Budde <mkl@pengutronix.de>,
- Vincent Mailhol <mailhol@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Oliver Hartkopp <socketcan@hartkopp.net>,
- "N. van Kempen" <waltje@uwalt.nl.mugnet.org>, linux-can@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261211134857.3855305-1-lee@kernel.org>
- <20261211134857.3855305-3-lee@kernel.org>
- <axwNBH5cO91KjnaU@ashevche-desk.local>
-From: Max Staudt <max@enpas.org>
-X-Enigmail-Draft-Status: N11222
-Autocrypt: addr=max@enpas.org; keydata=
- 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
- 1Nk4wgjdif6n69chAwuDQyOfWdz/dQ==
-In-Reply-To: <axwNBH5cO91KjnaU@ashevche-desk.local>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261209163830.476066-1-jthoughton@google.com>
+ <20261209163830.476066-8-jthoughton@google.com> <20261210100636.08ecfdc4@pumpkin>
+ <CADrL8HWkjKOL7W5s-Psk4YGYGOmJBS-m9fa0PCKHyOAO0V9JYw@mail.gmail.com> <a8b39a5e-485a-4c7d-ba32-fb2c04408b44@app.fastmail.com>
+In-Reply-To: <a8b39a5e-485a-4c7d-ba32-fb2c04408b44@app.fastmail.com>
+From: James Houghton <jthoughton@google.com>
+Date: Fri, 11 Dec 2026 10:32:26 -0500
+X-Gm-Features: Aa3M54rLwQmb2uP-F6HoUOIM-gJLZPjvobrJ2xVT-fVDfcC_IBYqb-kTx2tAHuE
+Message-ID: <CADrL8HV0hqxHxeVo8iq9OyMu40omNUBMwdW3-smjaZDzttZBxg@mail.gmail.com>
+Subject: Re: [PATCH v3 7/9] uaccess: Refuse and warn on user copies when
+ current->mm is NULL
+To: Arnd Bergmann <arnd@arndb.de>
+Cc: David Laight <david.laight.linux@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Sean Christopherson <seanjc@google.com>, 
+	Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
+	Christophe Leroy <chleroy@kernel.org>, "David Hildenbrand (Red Hat)" <david@kernel.org>, Chris Zankel <chris@zankel.net>, 
+	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
+	"schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
+	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
+	linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org, 
+	linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/11/26 11:47 PM, Andy Shevchenko wrote:
-> On Fri, Dec 11, 2026 at 01:47:45PM +0000, Lee Jones wrote:
->> -	for (i = 0; i < frame->len; i++) {
->> -		frame->data[i] =
->> -			(hex_to_bin(elm->rxbuf[datastart + 3 * i]) << 4) |
->> -			(hex_to_bin(elm->rxbuf[datastart + 3 * i + 1]));
->> +	if (!(frame->can_id & CAN_RTR_FLAG)) {
->> +		for (i = 0; i < frame->len; i++) {
->> +			frame->data[i] =
->> +				(hex_to_bin(elm->rxbuf[datastart + 3 * i]) << 4) |
->> +				(hex_to_bin(elm->rxbuf[datastart + 3 * i + 1]));
->> +		}
->>   	}
-> 
-> We have hex2bin() for this
-> 
-> 			... hex2bin(&frame->data[i], &elm->rxbuf[datastart + 3 * i], 1);
-> 
-> which also checks for the input correctness.
+On Fri, Dec 11, 2026 at 6:00=E2=80=AFAM Arnd Bergmann <arnd@arndb.de> wrote=
+:
+>
+> On Thu, Dec 10, 2026, at 18:00, James Houghton wrote:
+> >
+> > If we could make "runnable without an mm" compile-time enforceable,
+> > then I could get behind the static analysis argument. might_sleep() is
+> > a useful preexisting analogue. If might_sleep() could be made
+> > compile-time-enforceable, then we could make the current->mm check
+> > compile-time-enforceable too.
+>
+> I think I'd also prefer a compile time option here, but perhaps
+> one that is default-enabled. CONFIG_DEBUG_ATOMIC_SLEEP is usually
+> turned off in distros and mostly used for debugging, while
+> CONFIG_HARDENED_USERCOPY is already turned on by a lot of distros
+> and by kernel/configs/hardening.config, though the default is off.
+>
+> I'd also be fine with making it part of CONFIG_HARDENED_USERCOPY
+> itself, as both the current->mm check and the object size check
+> deal with runtime detection of usercopy bugs that can lead
+> to data corruption.
 
-Okay, okay, you should go fill a lottery ticket, because after all these 
-years, you've made me concede to hex2bin. You're far from the first to 
-raise this, but maybe you can be the last :)
+Putting the new check behind a Kconfig (that generally =3Dy) makes sense.
 
+CONFIG_HARDENED_USERCOPY would be a good fit conceptually, but it BUGs
+on failure (and its checks are more expensive). I think many
+production kernels will leave CONFIG_HARDENED_USERCOPY off but would
+want the new check.
 
-For the record, here's my previous explanation why I refused to use 
-hex2bin(), for readability:
+So I think something like USERCOPY_CHECK_CONTEXT (bool "...." if
+EXPERT, default y, in security/Kconfig.hardening) is probably best.
 
-   https://lore.kernel.org/linux-can/20220317211822.7d74b49c.max@enpas.org/
+(To be clear: this Kconfig only applies to patches 7-9, *not* patch 6,
+which adds the current->mm check to the nofault helpers. The nofault
+helpers are meant to be callable in any context, including without an
+mm. So the check must be there.)
 
-I still think that calling hex2bin( , , 1) for every single byte of 
-payload is unnecessary overhead, and it breaks with the code pattern of 
-showing exactly how many ASCII bytes it looks at, because the "1" 
-actually means that hex2bin parses 2 bytes. But if there was a clear 
-comment saying that this parses *two* ASCII bytes, then I think that's okay.
+>
+> > +static __always_inline bool uaccess_should_fail(void)
+> > +{
+> > +     return uaccess_without_mm() || should_fail_usercopy();
+> > +}
+>
+> I'm not a huge fan of mixing these two concepts here and think
+> keeping that in the caller is more readable:
+>
+> @@ -114,7 +145,7 @@ __copy_from_user(void *to, const void __user *from, u=
+nsigned long n)
+>
+>         might_fault();
+>         instrument_copy_from_user_before(to, from, n);
+> -       if (should_fail_usercopy())
+> +       if (uaccess_without_mm() || should_fail_usercopy())
+>                 return n;
+>         check_object_size(to, n, false);
+>         res =3D raw_copy_from_user(to, from, n);
 
+I agree. I'll fix this.
 
-Lee: Feel free to include this change in a v2 of your patch, and I'll 
-review it. Please don't forget to add a comment that states clearly that 
-hex2bin( , , 1) will consume two ASCII bytes received from the ELM327.
+Thanks, Arnd!
 
-
-If you do this, then please don't touch any other uses of hex_to_bin(), 
-only the payload parsing that Andy highlighted.
-
-
-Max
-
+James
