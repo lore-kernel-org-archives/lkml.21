@@ -1,58 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796987029;
-	b=k4T5fAsgqLGH5AROvCiXK85io+XZF1UOqmjLUBzcXmJzCnldxvfaMVLSZTupTNCr4Wke
-	 MjR16P81MQTvY1PwrTI6o1IC5zql6L9oidBY9+wlYkzuWpEH6+6QGJ+xYsti9C5Bo/SnF
-	 4XVgql0sF8c+/DHpXoHVig1cRtwcKOIGEoCOUfPvIEpeFKCWX0hDDMro9ETxjxj8gr/XU
-	 xNdm/BGH94jZxgNcNSFMel5+yf5qE/2f6OawwjKv720/+YG4pZfBYP6un/KJpaX3w1cnV
-	 ruMjpsvXJH7iAcuPgGCKQjrkrFrHfC8Ulid6R2zG5vLQS9TkjbmfS3FCHFZWB6+1RxA==
+	t=1796987034;
+	b=e/EYSa9FdUu2zGcnup7Q/0/L/jamUp6WFwH4OnV9XDm9NWpgRUj8ZdDP2We0D+EqDnn6
+	 jszQF1+Vc/n0s/DVgU9C7iLvzh+t5zRyRuZKumWzIAJ0dEhYQ80WrnOjlUCtKc3e1HsZf
+	 8/vhpzD0udL6LQ0VBgIcCZ20SXoaLxIKoLrCD7VS5gHc4uqFOQOSX517osIOEEa/g/KZY
+	 Xi9Q72Z1MgpzPi6uJcDn4H0PXcoQf8u1bnU/Zly43Dmma0al1rvy8ZmDUjtTDe6v6esfv
+	 EV31u7tjVeYf2fALgD6eiF+TzLqJyFTi0woNb5SRq6l3cja3UxLJsOjW9pSVre2pJzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796987029;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=3X0c9QPFhVxyUIDQYgP/p9HAXzxeZgp6qWnVfpQvvmM=;
-	b=vSievC0WOjnGUScTwc7w6E05n0oFrRbzN1ZXmcHXM2xLqSEImMaojAXYNJbchulM4ZlL
-	 FZ5eh+SoDuvzihT9quIOjO6pP0FNfQwvpXisbR1YKnZiPBNOyRoL5W5Xz7eYr4qArRquj
-	 Qy6CCMYOHtC1jKeg2GrhbZ2OOCAFkmIq1B9g0QPu0hy4dTIKwjRaIEbCJHJlwwgnK5V0H
-	 Z7noC21LNHWMwncwN1tOk9lVRnOLE8dHnHb03gtSKO95Txooq29JlJvcrtNnRSS1aTzmu
-	 B4ppZ4uDt4v8fDJA82CYmAcJOwn0YX/2iVCz+vLsB2HWx+Yp6lkORxT5Pzaj6i0bOrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796987034;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=OtHY6VLvBidh7WCiDjBQ6ki+h3fj+R7AmS+LWpVQhv8=;
+	b=ziEfcBCpycYjo8/kYEahww3RZq37DQvwW//cgIMzOJ/A3LGKfzj9I3rvDoWuxC965jB8
+	 w4+T+8AWYCcsTA13D3RTA+ptYOLr+NuoUxmO/Q7lakAeqOGNLHJ1FELqMAmKTBUUWCxqN
+	 nboMhZbxYyJlr4ezN8hyn8E1pt/QySVTYezhYZT2Js2Dz2LQCmyd1B8FRNELJFK2Hqi5U
+	 DXUp4r/BaFz4VBjHlfLqfMR3aHbVxEUZDrQeQkTKTCqSG7yMyxkyl5rbpUc8PFtsQ/5Pu
+	 TLgFjlwK9nnKQJIjCjVJEaqjIisxjnqkXtb/C74AC70E0pxXpB2m9aqTJSLAC5osFOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CQLlX8lt;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C3E606A31A;
-	Fri, 11 Dec 2026 11:03:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7C3E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=VcCk0WF6;
+	arc=none smtp.remote-ip=111.22.67.151
+Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 82AB5606A31D;
+	Fri, 11 Dec 2026 11:03:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82AB5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CQLlX8lt
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 2FD4D4E41968;
-	Fri, 11 Dec 2026 11:03:47 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 00C4160223;
-	Fri, 11 Dec 2026 11:03:47 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1648111ED1046;
-	Fri, 11 Dec 2026 12:03:36 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796987021; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=3X0c9QPFhVxyUIDQYgP/p9HAXzxeZgp6qWnVfpQvvmM=;
-	b=CQLlX8ltedC01k275oNllSb8TMofudnBEWLC8BAk3uUSFGqamCs22dw8FQVKpecdsimK6z
-	4i5SShMGbNtlsdvAgjZjdbRA+Vr0+Gt8gmhkcDv9mtRp+yc/uCrrh1Zl3fpZvqtkRAnFMg
-	Cgg87VRKUCPvVZW4yCQ4u9R0twIOIhm+q/dskRZcEUN/LiIRRUSgr74gw+j9Ssa01qbhRY
-	2XFNxsEckwB/L1zanKUA0cFuCUah/SsBCKfDoMOe2vQWywFYL7IwUKa3Zb6wBOnfrNmV73
-	+/u9onj03t23RBXOkaY3jNwYAL/YSF38cPoJajks1DmZOV/Nu5um2auzRq1WWA==
-Message-ID: <03a1d1e8-374b-4ba1-97e8-29c01f9024c7@bootlin.com>
-Date: Fri, 11 Dec 2026 12:03:36 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=VcCk0WF6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=VcCk0WF6T/e3OH/S3P84KtSc7a+yGR5Rl/BOCS2SQEtRERcFQTXUj62p77EmAJFcrEaQZDMLgVNuB
+	 6lLCyqni18kjnGb4hLRcr+vSa8yfMgqtWpMX88mXeslt6DVfAoQNtG6v8Yve5YWIrq0Ao1sE3ezm/f
+	 rJ5hYTSlxUnrj1Ew=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app06-12006 (RichMail) with SMTP id 2ee66b1bd88c4c4-b3582;
+	Fri, 11 Dec 2026 19:03:43 +0800 (CST)
+X-RM-TRANSID:2ee66b1bd88c4c4-b3582
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from openEuler-24.03.03 (unknown[104.224.130.48])
+	by rmsmtp-syy-appsvr01-12001 (RichMail) with SMTP id 2ee16b1bd8844d3-b1f03;
+	Fri, 11 Dec 2026 19:03:43 +0800 (CST)
+X-RM-TRANSID:2ee16b1bd8844d3-b1f03
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: Eugenio Perez Martin <eperezma@redhat.com>
+Cc: netdev@vger.kernel.org,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net 2/2] virtio_net: restore the VLAN filter table on resume
+Date: Fri, 11 Dec 2026 03:03:28 -0800
+Message-ID: <20261211110331.16382-1-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <CAJaqyWcGyM5kdX+CMGRTc8LLABMy7g=aSHupYc8nmrCNMyyKQQ@mail.gmail.com>
+References: <20261211045934.3948-1-yanhaishuang@cmss.chinamobile.com> <20261211045934.3948-3-yanhaishuang@cmss.chinamobile.com> <CAJaqyWcGyM5kdX+CMGRTc8LLABMy7g=aSHupYc8nmrCNMyyKQQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,86 +78,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: stmmac: dwmac-tegra: Disable clocks if reset
- deassert fails in resume
-To: shyckless@gmail.com, edumazet@kernel.org, andrew+netdev@lunn.ch,
- p.zabel@pengutronix.de, pabeni@redhat.com, mcoquelin.stm32@gmail.com,
- kuba@kernel.org, jonathanh@nvidia.com, thierry.reding@kernel.org,
- davem@davemloft.net, alexandre.torgue@foss.st.com
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-tegra@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- james.hilliard1@gmail.com, netdev@vger.kernel.org
-References: <20261210-dwmac-tegra-v1-1-59cafddab58b@gmail.com>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261210-dwmac-tegra-v1-1-59cafddab58b@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-Hi,
+On Fri, Dec 11, 2026 at 08:57:19AM +0100, Eugenio Perez Martin wrote:
+> > +static int virtnet_restore_vid(struct net_device *vdev, int vid, void *arg)
+> > +{
+> > +       struct virtnet_info *vi = arg;
+> > +
+> > +       return virtnet_vlan_rx_add_vid(vi->dev, htons(ETH_P_8021Q), vid);
+> > +}
+> > +
+>
+> Why not call virtnet_vlan_rx_add_vid directly in virtnet_restore_up?
 
-On 12/10/26 15:14, Suyuan Wang via B4 Relay wrote:
-> From: Suyuan Wang <stevewong@hust.edu.cn>
-> 
-> tegra_mgbe_resume() enables the MGBE clocks first and then deasserts
-> the MAC reset. If reset_control_deassert() fails, the function returns
-> without disabling the clocks again:
-> 
-> 	err = reset_control_deassert(mgbe->rst_mac);
-> 	if (err < 0)
-> 		return err;
-> 
-> The later error paths in the same function (the TX lane timeout and a
-> failed stmmac_resume()) already call clk_bulk_disable_unprepare(), so
-> the clocks stay enabled only on this one path.
-> 
-> Disable the clocks on this error path too.
-> 
-> Found with a static analysis tool and checked by hand.
-> 
-> Fixes: d8ca113724e7 ("net: stmmac: tegra: Add MGBE support")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-> ---
-> The same reset-deassert cleanup is part of a larger change in James
-> Hilliard's stmmac series, which is deferred in net-next:
-> https://lore.kernel.org/all/20260927-submit-stmmac-reset-fixes-v1-v5-13-feec6c14dd06@gmail.com/
-> 
-> This patch sends just this cleanup separately for net.
-> 
-> Compile tested on arm64 (W=1). I don't have the hardware.
+The driver doesn't keep the VLAN IDs itself, so it has to walk the list
+in the 8021q core with vlan_for_each(). The callback has a different
+prototype, (dev, vid, arg) instead of (dev, proto, vid), and its dev is
+the VLAN device, not the virtio_net one, so it needs the small wrapper.
 
-Thanks for the patch
+> The code explains itself, I'd remove this comment.
 
-This isn't a bug that's been seen, reproduced or reported, this needs
-to go to net-next then.
+Will remove the comments in both patches in v2.
 
-Thanks,
+> With that,
+>
+> Acked-by: Eugenio Pérez <eperezma@redhat.com>
 
-Maxime
+Thanks for the review!
 
-> ---
->  drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
-> index f786b6ce4480..102faa960d0c 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
-> @@ -79,8 +79,10 @@ static int __maybe_unused tegra_mgbe_resume(struct device *dev)
->  		return err;
->  
->  	err = reset_control_deassert(mgbe->rst_mac);
-> -	if (err < 0)
-> +	if (err < 0) {
-> +		clk_bulk_disable_unprepare(ARRAY_SIZE(mgbe_clks), mgbe->clks);
->  		return err;
-> +	}
->  
->  	/* Enable common interrupt at wrapper level */
->  	writel(MAC_SBD_INTR, mgbe->regs + MGBE_WRAP_COMMON_INTR_ENABLE);
 
