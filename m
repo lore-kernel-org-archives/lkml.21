@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796978407;
-	b=IRZqeorEAQb/LnlgtcD93ux6LTpLaJlyj3sFtDJLvHoWoyPE21ljTU8uRr9zdv1llpQ4
-	 TuNitEKvD9PMjgDVTi9o55LfsS6vEFHhTORGZmTEErJFAIzE75eyJEN8ESR23btWRmufF
-	 gF2lQBV6VI6fcPI54cqX3j1wvPF3nW7H3TKDsx5t2UHZ/bnqwOZLVIsGcVQYJH6UN3k+3
-	 /N7KkgeUkJjJ6kkK7hwxpZvz80XRz/olgNLGCUDj9Yvs6g1JOQ1qEpNEsC18CIqXCHLsR
-	 vit8Ms8zEWxzsXpUA4+VL5UPFFrF5PbVe2Ue7aN2eO57B8MD/bk6nrFEy8mk9iX1BMQ==
+	t=1796978408;
+	b=r+R9doIU+oykIonS/rZIxGTu5yn9lvhz66qeA7C8jcQutaY55BZEDIu+O2/baZ0Z5eu3
+	 AWU//UqL7AfJvxBlzdlUUrRaEMbcrs8ZOD2kVK6zQCUYsJT6Lck94Jp5LXC/ubsw7F6rS
+	 CwhTMgp8GkWNBlLFO5kc/4P01jb903rvQkilmmj4h9UT062vysXkrn35si8XZaxWxbDxs
+	 pULgyiZQuexTT5J3LuZ74hhuzFXEyBh9u/lsQ63bZGNlaViAiUjQOXSSgx/zwKRizC83C
+	 kyPl88ndRb8zXHilflITeNi/zbkLuiyhOg7l6b/HHo7+xIrwZ8AV2nULzGuvAXmhCcg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796978407;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=LO1QN0jQYEDXIBxjfzez89VoqKAua4cPYleS+XxMkDs=;
-	b=tcD1ZOg306r+NEA5gUD8L2ZvenEyzzmxZYtlGUaFSYXtyi9szDOs0Y20CW2RKifxxEZv
-	 KFacj+IOQiMFxYmAABf4VpbB/tLr5MDyFTxxHEBDg0n1aFgvR+arcgEn8lerLFsRIEX1U
-	 lfOdA8q3VmzvUn4aS0sMc54a0jKl7H1adweAFIzEPH82+EZM3Lsm3D8KQPTSg9FBKjtss
-	 5ghDVeefofCuYsj/baSogIvKslXH4gYzBhWr+APgWAGjThqeoa4LrGQnS6SrBfhC9uA0G
-	 xc1pQ6yzeBH1HV3GPxq41ZmZ59ijlCwHkDbwunOtmbW2muiuf/vKfxbeBpSlpt2qy6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796978408;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=IM1bxS07liL3/aLzOxUtJnOrNFnW+EHVDwiwO7/DOUA=;
+	b=xqlBqq7h9HXh072fF5Kg9TK7HCzt0ACFDm6aGKlWFHBn6mF1m8mRodLDFWkX5OWJhRx9
+	 D4DJr41GKjscY+cF/RRFnb+HdXmapjPoVJI1phWK0WH3LhrnX7argUHTHm919PvaeJQy4
+	 vFUetXwXKDWLiajP1DChBq8rcZzzlDIL+1bFIqMzlboFLc5nqKTzPZU1Pxd8c2CetUNOl
+	 LN92D1pt1nNG5GHLtYUBAcUtWucuL7onHMcAlSfqQcpunZcY3+2JD5UN7gprahYUX9aRL
+	 g2yAsBuXG9U0kBqyl2FmBlloPU1xUPFPlLG9NCOg3cUBv2WHcoSe61iTpdBDIc6GBdA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMDBH6Nq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1sshySM;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0198606A33A;
-	Fri, 11 Dec 2026 08:40:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B59606A691;
+	Fri, 11 Dec 2026 08:40:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMDBH6Nq
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1sshySM
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796978406;
-	b=UvOswI1/vUHBOe1SbKBtJtRu9IBme1CvI7En+aYr23Cg3r046QQ1mE3XiF18mS5ahTd1
-	 QtuJTA3pR4LnC6LAi4Xi4cZuwPIEurmnlNOqVsDRy1/ZN1x8w2lswr/5/aaD8da9kRGw7
-	 A0n6WWyfXpPz2KVSA9qsKZx2V8LwjJ7naNX4lShr7+adtEd4xnM5W1IWrtoLJoHwQPrP9
-	 93zp6zV46W5fXUCtZom0gW4ifFutePUOabFwXDsnjHRrrfDFRo5cU+ljOIOvGP7A3NcBa
-	 K+hHhIyfEjCcC10SwVyIWsz1abvSOcD8tmVCsXOieVf71Mfu2bMotAwMaz+TXnHNy3A==
+	t=1796978408;
+	b=oaY0m9Jvn6Q4OrDWGndAuo53BEaO/r3qdTSrBxFU4Q5yb1Iva0tMkP11WerRxliSq6Ve
+	 Q9oiQGcAOzu8vjl6eVsDr+tH9INxskMKoFZ7ACAJk+ewfuFva2I5N3WQ/Xi9f8kJm0OVx
+	 c5teZ+SqnHb39WXYpoZ9ufKuP/2v4CIJvZq6ru9ypGfp50aB/baZJvMBrigKLQYIj6noO
+	 90d1q6GH00OMCzNKJg0Mn5iUn8EcUg1D59MwtxPpa7lAC4jvFI0BhPaw8EPAQuO+WMvHN
+	 FCZr8Edpil8HiQ6btas4PUZxULpO2+e7+wvDlh/nuqLBYAjmKKwm1jFoGWLRLDoEUUQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796978406;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=LO1QN0jQYEDXIBxjfzez89VoqKAua4cPYleS+XxMkDs=;
-	b=g/sA1xQLtk9nqUi4Ug+c2MDq0oAdZemT8fTrIfioZoE9EzGbDDGG1zOzLpTCSHZKmBYE
-	 6IrhU6/GzBgVZ9I3ZcpibqhhlxM4p6prxCowaXSh7NrLMlyFzJE/3QCxZq+kb3LQz8Gp3
-	 nRys3F7eycPVfoVEDFmaDBE7B9uhonqMTw3oI2cc7kq+b8/37Wrc3k1na1uOSoJcgL6rE
-	 cC3YOQaqNlKAN0BxSikzyZX7pH6GUJsdQwSyGyiqnOq+cYK9TI18R1YadDg9GfKEiOrFj
-	 m0e4tRwujO8QV9lJE1R6HkFsH2MXm/dxPPtSPCnnYddknvDveCFhn8VWx4/p0NKnZng==
+	c=relaxed/relaxed; t=1796978408;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=IM1bxS07liL3/aLzOxUtJnOrNFnW+EHVDwiwO7/DOUA=;
+	b=EBu7XbovHP+5ozF9w6ckITxp2rxL9fYYiR40BtUt/aXTFXvrXRLNbEOT8EPIDWVXHUlT
+	 tYVp6a/AoV9hDRnfXJsVpWGztNBZl0Y9C1RKxKcAjs8cvu0m0eSzNZNfNSunURPG6G0m0
+	 9lLcubZKyafR4iRfL/ullcjlSHKQ4ljq1Y2AEhLYF8o6CWNA+Ldmpl8NQT7DNcYYBRxLI
+	 JkseQpYBZK7tKYRAbcLDIQrA5p0W0f8dY/6TocTOFNIsv26/0y6aPQSCEq9d+dMdGTpm/
+	 RXhCyQjws+e7lhrW6DxPhHjsfzWQeBFJ1P9K9UUAMT+e1qJSIvabj/yWqpTNd/MDMMQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0367A1F00A06;
+	by smtp.kernel.org (Postfix) with ESMTPS id CEB2F1F00A11;
 	Fri, 11 Dec 2026 08:40:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796978406;
-	bh=LO1QN0jQYEDXIBxjfzez89VoqKAua4cPYleS+XxMkDs=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=lMDBH6NqHmk8T37ZCkO0H9lC3CF3ClnHt/D9QfNAklwDJCGaCo3y6nfIjt+6r5Loi
-	 K3vnG3Dt69lq7c1P4J/FtvEfpyTy0jLhORE/OUJ9g1vavuIgSk85L0eKNvOwxN9Ch7
-	 ClYhpG53jVZVPVOc3BH8Lp0vvFAju/rvYqf8L6H6wwH3HjAUix1rkK7BwcDXM8m+k6
-	 Ehrm0QEGbYLChv1ih8YMvvdxygNwqyR8M5Mo1G+FjU/nTC4vCcD8gIeUcjr6/GeE+j
-	 wjcSxlriFgsz94GIYUiojTKoRHKmGAxkdzPETTQn9Gn40cQM8gjwRJVIT6R0+yf2Qa
-	 D3mFc2YrPPxlw==
+	s=k20260515; t=1796978408;
+	bh=IM1bxS07liL3/aLzOxUtJnOrNFnW+EHVDwiwO7/DOUA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=J1sshySM7XdlomkHqJ/KyetmiekVjFqZgdRqVBY58LjLXCWHLgghuQKjFv3KTg02I
+	 Ce5BKlC2Oe5SLeKybujnXfuf0DFE2yr6uIY0ckLqNBjocqCuNDgMzZYt2B4WuOsP7a
+	 5jnyOi8am7arWLiZH7G0Fp0YY4TQzVJ279GBNuj//aRZMVwfn3f3sbHISiVyKXL+IM
+	 jnNCz3dMJFE2adJi6KWBIpKyuEZF+O2HCZnqJjwAwiizMyc1STggR448DjmDu4h3+v
+	 RSGX3CPI43Ot0Io6E0xDqnwrZ4Dn+qGe27lIEM2tdc6GeR93AJutq1YZjAunlBmAq8
+	 0/rud/OevWxcA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4F7E85270A;
-	Fri, 11 Dec 2026 08:40:05 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 554A852734;
+	Fri, 11 Dec 2026 08:40:06 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Subject: [PATCH 0/4] ceph: fixes for session teardown and request resend
-Date: Fri, 11 Dec 2026 09:39:52 +0100
-Message-Id: <20261211-ceph-session-reset-fixes-v1-0-63caba1e7917@clyso.com>
+Date: Fri, 11 Dec 2026 09:39:56 +0100
+Subject: [PATCH 4/4] ceph: resend a request to the MDS it was sent to after
+ a session reset
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,88 +84,100 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQqDMBBFryKzdqAJ1VKvIi7S5EenC5WMloJ4d
- 6MuH++/v5EiCZSaYqOEn6hMYwZTFuQHN/ZgCZnJPmxtrDHsMQ+s0HPICYqFo/yh/HKxeiJULr4
- D5XxOuESu2+5mXT9f+OX8o30/AEqsZsp8AAAA
-X-Change-ID: 20261211-ceph-session-reset-fixes-7af54ed5af9d
+Message-Id: <20261211-ceph-session-reset-fixes-v1-4-63caba1e7917@clyso.com>
+References: <20261211-ceph-session-reset-fixes-v1-0-63caba1e7917@clyso.com>
+In-Reply-To: <20261211-ceph-session-reset-fixes-v1-0-63caba1e7917@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
  Viacheslav Dubeyko <slava@dubeyko.com>
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org
+ Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796978402; l=2756;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796978402; l=3279;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=NPovz64UFnj4bzoLTg+ksJAPEaTLNmrDTTKm1ci4JB0=;
- b=g+ie1IfiZd6znuqxnWrtApsIYUZjbaBBHBcaqw9A83v6gQs5gGXfHCaOj4o3Wu2A4NEe+iSbc
- RotxwzsNudmAjmf/BAbA4N/FGLYAr6dcfLJvQGId0VTYfvlUOkNncZD
+ bh=cbXXWzBuaHo+ql+hkGiOv6Nu47f9Nk/hjb2quLaxb6g=;
+ b=02Vbu3rKkOYkTNuRI9pcbwJJWUlux+u+fqxkyU4lsLLBN+Yx169MDjKj4qXcbte7vilFafcLs
+ feBXtuDSFrWChz5Am178qN7xFhpbGFxhADWMli0yk8gPHUHYpQvKboZ
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
  auth_id=840
 X-Original-From: Xiubo Li <xiubo.li@clyso.com>
 Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 7bit
 
-These fix problems found by stress testing the kernel client against
-two active MDSs, with MDS failovers, dir pin flips, manual session
-resets and fsstress.
+From: Xiubo Li <xiubo.li@clyso.com>
 
-Patch 1 keeps cap messages and replies from adding a cap to, or
-queueing a cap release on, a session that another thread tore down
-while they waited for its s_mutex.  The cap was leaked, or, when the
-session was freed first, used after free.
+A session reset tears down our side of the session and kicks its
+requests, and __choose_mds() may now pick another rank for them, for
+example because the reset dropped the caps that pointed at the old one.
+The old MDS may still run the request: it may not have processed our
+close, so it kept the session and its requests.  Both ranks then hold
+the same reqid.  When the new rank sends a peer request for it to the
+old one, the old rank ignores it ("local request ... not peer to
+mds.0"), so the new rank waits for that peer forever.  Later resends to
+the new rank are dropped as duplicates of the request it is still
+running, and the request never completes:
 
-Patch 2 encodes num_retry from a count of attempts that is never
-reset, so that the MDS answers a resent request from its completed
-requests instead of running it a second time.
+  mds.1  client_request(client.4143:36684 getattr ...)  acquire_locks
+  (client resets its sessions, resends to mds0)
+  mds.0  client_request(client.4143:36684 getattr ... RETRY=1)
+  mds.1  handle_peer_request client.4143:36684 from mds.0
+  mds.1  local request request(client.4143:36684 ...) not peer to mds.0
+  mds.0  request_kill ... -- waiting for peer reply, delaying
+  mds.0  handle_client_request ... RETRY=2
+  mds.0  request_start already processing ..., dropping new msg
 
-Patch 3 keeps a reply or forward that comes on a new session before
-its open, and handles it once the session is open, instead of
-decoding it without the session features and failing the request with
--EIO.
+The fsstress process stays in ceph_mdsc_wait_request() and the unmount
+fails with EBUSY.
 
-Patch 4 resends a request to the MDS it was sent to after a session
-reset, so that it does not end up running on two ranks at once and
-never complete.
+When a session is cleaned up, resend each request already sent on it to
+the same rank.  There a resend of a request that is still running is
+dropped as a duplicate and the first copy replies, on the reopened
+connection if the MDS kept the session.  If the inode has moved, the
+MDS cleans up its copy before it forwards the request.  __choose_mds()
+ignores the hint for a rank that is not up.  A session the MDS rejected
+gets no hint: the MDS has dropped it with its requests.
 
-The series is tested on top of "ceph: remove a closed session's caps
-before unregistering it" [1]; without that patch the same stress run
-hits the BUG_ON() it fixes within minutes.  Testing was done on a
-KASAN + lockdep kernel with 8 minute runs (two mounts, two active MDSs
-and a standby, MDS failovers, dir pin flips, manual session resets,
-flock interrupts and fsstress), and for patch 1 also with bursts of
-manual resets, max_mds 2 -> 1 -> 2 shrinks and a delay injected before
-s_mutex is taken.  Without patch 1 that run shows caps added to and
-cap releases queued on unregistered sessions and a KASAN
-slab-use-after-free in __ceph_remove_cap(); with it, none, and no
-ceph_cap left at rmmod.
-
-Not addressed here: a manual reset can tear down a session whose MDS
-is in up:replay or up:resolve, or gets there while the reset drains;
-the MDS then gets no reconnect from the client and evicts it.  This
-was seen twice in these runs.
-
-[1] https://lore.kernel.org/ceph-devel/20261210-b4-ceph-capfix-session-close-v1-1-d7b52853cf3e@clyso.com/
+If the MDS did close the session, a request it could not kill yet (one
+waiting for a peer or a commit) never replies, and the MDS needs to
+retry the resend once that request is gone; that is an MDS change.
 
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
-Xiubo Li (4):
-      ceph: don't add caps to a session that has been torn down
-      ceph: send a resent request as a retry
-      ceph: handle replies that come before the session open after it
-      ceph: resend a request to the MDS it was sent to after a session reset
+ fs/ceph/mds_client.c | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
- fs/ceph/caps.c       |  14 +++
- fs/ceph/inode.c      |  14 +++
- fs/ceph/mds_client.c | 244 +++++++++++++++++++++++++++++++++++++++++++++++----
- fs/ceph/mds_client.h |   9 ++
- 4 files changed, 266 insertions(+), 15 deletions(-)
----
-base-commit: 27102e1331bc102fb241ecd79091024b605a566d
-change-id: 20261211-ceph-session-reset-fixes-7af54ed5af9d
+diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
+index 4fb630aa39bb..11086bb44fcd 100644
+--- a/fs/ceph/mds_client.c
++++ b/fs/ceph/mds_client.c
+@@ -1945,8 +1945,23 @@ static void cleanup_session_requests(struct ceph_mds_client *mdsc,
+ 		req = rb_entry(p, struct ceph_mds_request, r_node);
+ 		p = rb_next(p);
+ 		if (req->r_session &&
+-		    req->r_session->s_mds == session->s_mds)
++		    req->r_session->s_mds == session->s_mds) {
++			/*
++			 * A sent request may still run on that MDS: it may
++			 * have missed our close, or be unable to kill the
++			 * request yet.  Resend it there, where a duplicate of
++			 * a running request is not run again.  Another MDS
++			 * would run it a second time, and could wait forever
++			 * on a peer request that this one ignores for a
++			 * reqid it already has.  Not when the MDS rejected
++			 * the session: it has dropped the session and its
++			 * requests, and would fail the resend.
++			 */
++			if (req->r_attempts &&
++			    session->s_state != CEPH_MDS_SESSION_REJECTED)
++				req->r_resend_mds = session->s_mds;
+ 			req->r_attempts = 0;
++		}
+ 	}
+ 	mutex_unlock(&mdsc->mutex);
+ }
 
-Best regards,
---  
-Xiubo Li <xiubo.li@clyso.com>
+-- 
+2.53.0
 
 
