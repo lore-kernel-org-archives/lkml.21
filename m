@@ -1,78 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796959426;
-	b=dtvLPatvUjBpoNje5UZu+Cb4REiwEUGKo9YJpkRQ6bwD+vl4JoFGzqdhIUsrgG1WlfKn
-	 jA84YWlOP+sfmyVVinaIDiHah8ALi1+yXWbPxSS1UifUYZNwGHylfoK4oOZzSGA+U8Pv2
-	 9TBLczKiFIgl0miHpxlUSUc4q8hclvv0YqlDY0Xh7mD/BnwjtD/NTh8ktdrmWmbJPicdT
-	 BFzJz1rVMYro0AV/q9Vwgdt8eL9mpAfxbgI0GIHinDaLzprF5w8lVs2CRGIKrNlg6EP7Z
-	 6TpJxubgASZVYy5qheWW2pVk5vEzhJ7yG/8HsJT50zdbzSQ48z2ITq5TUC0ENlP/wFw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796959426;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zhqVKW78IsVSo/xxxITMweMjOylvGKZBxUx2VVamPk0=;
-	b=jziutcGOpdaVyx9wei9GKJE1GR1OT7tGbY3i73VKGF0oe+0KIRw8Urfu85aaCOwBvfdA
-	 fOeaxCJ/zRVob1OdvTNGQHwGEmu8JS8q6A0toNJwKFcWdHfEOsMWJvS0WjT+oe6E05Y0I
-	 EFs4CMzshpLNA252LdMk8fNUiyNLtZaR7QRceBOz5h6DaWhd9IctxLAiFtidw8UNoedH4
-	 EsDVnbOccyYGrkGpiiJT6BE0HMxV+nAxfqGs/huG/agzgduxRStKUT/xERu1Pi6H80m5Z
-	 E5IfyQ2UhaJuQiDuvp/a992TyDiUIaiEwNEHmO6wrPOG75w6Li0CUXXPZ/iKQqYHh7Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAHq1+b1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CF6C606A31A;
-	Fri, 11 Dec 2026 03:23:45 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAHq1+b1
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796959425;
-	b=2PUlLARqzvj4LajyebOutbVkbEMwgpPSd4vWxMufvxUkSWZ8LiS6Xc/9M0gLQVx8jgCC
-	 nTPt7692gCWym+lENTSe3kkDnwWMSsFLqngtuBkS57M29XiVkkv1Muq+n40QjsZKnbEXo
-	 vMlCSgvswBjQNGnfHmOv5PngXq/XeY+buHV6nP43B8dOOxSK7xoqo4qkJ33JPqK/B0OsZ
-	 SJCIzRLtg0AM6qL7xBD9r7CKYHEUcXt0BZsgyDFdICSpvccNAoWCi+drdskPZmB+11tiE
-	 00Wak+EnlK0uS6Gj+kI8OeLoOEnG3e2GvSWyZ+W0yom/RRNeTw0s9/AXKpjVNRaTOCA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796959425;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zhqVKW78IsVSo/xxxITMweMjOylvGKZBxUx2VVamPk0=;
-	b=yWsejbbMcBIjmuwPBxMLCtV+5oZMig1Pa3iTE2IYXvshi43KKrofNu1EBTl0VhX0t2uH
-	 eEhMJyE8CWfNSBhi0mtACd06ezc5DlZu/XI5fmFskvL3/tQOvVhEScXGBAjr9CUAEtVk2
-	 4bYm+9yv0zuUzoCudEttp9wUWpz8WuHW2W15U8gCZj04Z47kPhCKmHbzSiQcxinzEkSfM
-	 omRXmBZXlxw7IfuJl0+3T8eWX9x23t5mYCmZNAbRGzsxK6J+hjnLA5c9J5SkUB8afCQsa
-	 6PiMW1Ad/3fg1v3KJmh+BJWhWR5rtmhUBzLtn2Ookn2+6ksx46V9ED/e1YBlqDG0RJQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.191
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796959475;
+	b=0qyxgGQju/8YgDJFSwVlFYty0ItgSkqZh7HjkO/rXVybGR39pBFFkUl3LnMh4+m42j0G
+	 wxN5u3GfYKK1ZgVuYVgCUdFTE9mjHhKSRZxzSHoEymYjvkwztlfFsWc+6CivyqMURt0Eo
+	 OcODcnmQvdcIf4HlnSHKGQJoFWOJYcPoRjAV3q+fUzEwhW/Hgd9qAhwah93ySg5cjNGf+
+	 pJUUTpdqs5r0ZAFWQB8UzxjgNrH9F4oQ3zk3s+i1fkBTyY6L+DpCjVZrp7Mlkor8GcqoA
+	 u8BZ3GCiUCJqfmT0FWmw7wmwWgLebc8xX/RDSlreCRukz64Ip2ModHpWVAGYwXc7I1Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796959475;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=J/v6wmn45LmTsVVjaaajvoIc0i34l3keUW4aqKQLf2A=;
+	b=UZCr3zSH1XVrHpT8Av4R15iQpRmodmnkmx84tXFoEhchczN3aaojdOvUsr3U5Gk7BBhK
+	 xOJIb2ZKpi4aGIGA7e8ysi7ijzGN8eGWOfFXDADelzv1ZL+D64w1bAdXw25LoKdmrOOX4
+	 k4CA8rPECEMw2K3yd9PPpP2lg0wqiypnYpy+YhPDnLRmNQF8VBGnE4lEtxiJcmW4Caj/T
+	 8+ikHTr+PdwsVNUtEmmUGjnqHSRg5Et1r/5W6UpEawUCX4JTCNA6cCLXq+fIOUApEDsjs
+	 Hnd7Ra2ALoc+WLX4Kp1xMQmwoshcjWsCYUqry4at9WmrNNCaDiPQxdv/dcTarWachLg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kmLRykcW;
+	arc=none smtp.remote-ip=91.218.175.191
+Received: from mta0.migadu.com (out-191.mta0.migadu.com [91.218.175.191])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 24C6D1F0093B;
-	Fri, 11 Dec 2026 03:23:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796959425;
-	bh=zhqVKW78IsVSo/xxxITMweMjOylvGKZBxUx2VVamPk0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=BAHq1+b1Obkv/p1okenag0If7/Qpf4ycvgqTEAe47K8K6bqWdqQUrbLV0nT1lPCdC
-	 9nnao0gwgzWvj3UQld/m9p9PQof442jnSaMpnnyxnU6BOqbO/beG+1FUEnETVs9Odp
-	 /Nj1QsjjMK3JSFf5KiJ2kK2sMY2eFOm96En2XV8ZmK6vQo8ehJ+fmXqPQUmvSYeA9H
-	 S7A9tmRwAOWbtbxXghwrrT4ofdxCaAymRN0VTK8XV751nKj7+/Au+tA/BxaXGRojsv
-	 0XcnGTTIp5Nzyiz3PYYjAeNsFjGxlxz8hPlDLEi5hoCsAyL6rZ1racv1nBJDD14JZ+
-	 jA4OuHrID6Qpg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9D49D52477;
-	Fri, 11 Dec 2026 03:23:44 +0000 (UTC)
-From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
-Date: Fri, 11 Dec 2026 03:23:31 +0000
-Subject: [PATCH v14 1/2] dt-bindings: i2c: add Amlogic A9 I2C controller
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 386A2606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:24:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 386A2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kmLRykcW
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=DMbxwl9P2rNAIkYtLzXfJzXgStA+SDRxzeSqCmektfM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796959471; v=1; x=1797564271;
+ b=kmLRykcWxvCl9R83zujMyuKvTBOvWXfmF/NbD1sgg2GLNzUUQsa+x1ikwMxVI4B9CMCQckgF
+ 4AKGodEcBYF2PpjFEK2ExvgL1qfyqawN/Qq/WSe4aCQVdAgRVGVlx4QH+sVZH3aFZWr1X7sjDaZ
+ 66boEMKsEytvgcpHXTl7HNwM=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 178e9abf7c551ed7;
+	Fri, 11 Dec 2026 03:24:31 +0000
+X-Mizu-Trace-ID: 178e9abf7c551ed7
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <2efc76f8-ebd0-477a-a144-b8f4ed0013f8@linux.dev>
+Date: Fri, 11 Dec 2026 11:24:23 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,108 +58,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-a9-i2c-v14-1-bcb1047581a3@amlogic.com>
-References: <20261211-a9-i2c-v14-0-bcb1047581a3@amlogic.com>
-In-Reply-To: <20261211-a9-i2c-v14-0-bcb1047581a3@amlogic.com>
-To: Junyi Zhao <junyi.zhao@amlogic.com>, Andi Shyti <andi.shyti@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Xianwei Zhao <xianwei.zhaol@amlogic.com>
-Cc: Junyi Zhao <junyi.zhaol@amlogic.com>, 
- Markus Elfring <Markus.Elfring@web.de>, linux-i2c@vger.kernel.org, 
- linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Xianwei Zhao <xianwei.zhao@amlogic.com>, 
- Conor Dooley <conor.dooley@microchip.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796959422; l=1771;
- i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
- bh=esNib6Pd+qDIMo/qiM5L3Tv0lFF6FFp/SPxb1xx3C/8=;
- b=9XKJxngv2DOzB5zWNVilWo9MkiRMMjrDMBnot8W4T3K0/sPH17Wnog8aPrmpSTSig4VkaHbu9
- H25ymPUemKvAiQwG27qejJNOktBxPPHrQjHoCFiYXqvVA6ICbmFdsLK
-X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
- pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
-X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
- auth_id=578
-X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
-Reply-To: xianwei.zhao@amlogic.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v1 1/2] tcp: do not queue post-FIN segments in
+ tcp_rcv_state_process()
+To: Xuanqiang Luo <xuanqiang.luo@linux.dev>, netdev@vger.kernel.org
+Cc: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>, "David S . Miller"
+ <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+References: <20261208085242.826100-1-xuanqiang.luo@linux.dev>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+In-Reply-To: <20261208085242.826100-1-xuanqiang.luo@linux.dev>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
 
-Add a Devicetree binding for the I2C controller found on the
-Amlogic A9 SoC.
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
----
- .../devicetree/bindings/i2c/amlogic,a9-i2c.yaml    | 56 ++++++++++++++++++++++
- 1 file changed, 56 insertions(+)
+On 12/8/26 4:52 PM, Xuanqiang Luo wrote:
+> From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+> 
+> In TCP_CLOSE_WAIT, TCP_CLOSING, and TCP_LAST_ACK, a FIN has already been
+> received in order, so RCV_SHUTDOWN is set and tp->rcv_nxt has advanced
+> past it.
+> 
+> tcp_rcv_state_process() currently only ignores segments with
+> !before(seq, tp->rcv_nxt) in these states and falls through to the
+> TCP_FIN_WAIT1/TCP_FIN_WAIT2 check:
+> 
+>   after(end_seq - th->fin, tp->rcv_nxt)
+> 
+> An overlapping segment with seq < tp->rcv_nxt whose payload ends at
+> tp->rcv_nxt and carries FIN (e.g. seq == tp->rcv_nxt - 1, 1 byte of
+> payload and FIN, so end_seq == tp->rcv_nxt + 1) bypasses both checks.
+> tcp_data_queue() then treats it as a partial overlap, queues it after
+> the FIN on sk->sk_receive_queue, and advances tp->rcv_nxt.
+> 
+> Repeated segments keep queueing post-FIN skbs, leaving SIOCINQ/tcp_inq()
+> non-zero after EOF and causing __tcp_close() to see unread data and send
+> an RST (LINUX_MIB_TCPABORTONCLOSE).
+> 
+> Per RFC 9293 section 3.10.7.4, also ignore segments with
+> after(end_seq, tp->rcv_nxt) in these states. Call tcp_data_queue()
+> directly when seq < tp->rcv_nxt && end_seq <= tp->rcv_nxt so pure
+> retransmissions (such as retransmitted FINs) still trigger D-SACK and an
+> immediate ACK, without falling through to TCP_FIN_WAIT1/TCP_FIN_WAIT2
+> (where subtracting th->fin is still needed for the peer's initial FIN).
+> 
+> Note that overlapping segments carrying new payload past tp->rcv_nxt in
+> these three states previously fell through to the TCP_FIN_WAIT1/2 reset
+> path (LINUX_MIB_TCPABORTONDATA + RST), and are now ignored just like
+> seq >= tp->rcv_nxt segments.
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/all/sashiko-outbox-233462@kernel.org/
+> Closes: https://sashiko.dev/#/bug/linux-ddef83cf-eb5a-48d6-b4ef-687a557a5260
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+> ---
+> This issue was flagged by Sashiko as a pre-existing bug when reviewing
+> an earlier posting ("tcp: avoid a stack canary in tcp_rcv_established()"):
+> https://lore.kernel.org/netdev/20261124130631.1886963-6-xuanqiang.luo@linux.dev/
+> 
+> Reproduced on an unmodified kernel and verified fixed with the packetdrill
+> selftest in patch 2.
+> 
+>  net/ipv4/tcp_input.c | 10 ++++++++--
+>  1 file changed, 8 insertions(+), 2 deletions(-)
+> 
+> diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+> index 50c0da17923e..5215d99a5e54 100644
+> --- a/net/ipv4/tcp_input.c
+> +++ b/net/ipv4/tcp_input.c
+> @@ -7485,7 +7485,11 @@ tcp_rcv_state_process(struct sock *sk, struct sk_buff *skb)
+>  	case TCP_CLOSE_WAIT:
+>  	case TCP_CLOSING:
+>  	case TCP_LAST_ACK:
+> -		if (!before(TCP_SKB_CB(skb)->seq, tp->rcv_nxt)) {
+> +		/* A FIN has already been received; ignore segments at or
+> +		 * extending past tp->rcv_nxt.
+> +		 */
+> +		if (!before(TCP_SKB_CB(skb)->seq, tp->rcv_nxt) ||
+> +		    after(TCP_SKB_CB(skb)->end_seq, tp->rcv_nxt)) {
+>  			/* If a subflow has been reset, the packet should not
+>  			 * continue to be processed, drop the packet.
+>  			 */
+> @@ -7493,7 +7497,9 @@ tcp_rcv_state_process(struct sock *sk, struct sk_buff *skb)
+>  				goto discard;
+>  			break;
+>  		}
+> -		fallthrough;
+> +		tcp_data_queue(sk, skb);
+> +		queued = 1;
+> +		break;
 
-diff --git a/Documentation/devicetree/bindings/i2c/amlogic,a9-i2c.yaml b/Documentation/devicetree/bindings/i2c/amlogic,a9-i2c.yaml
-new file mode 100644
-index 000000000000..e9a4f188aa6d
---- /dev/null
-+++ b/Documentation/devicetree/bindings/i2c/amlogic,a9-i2c.yaml
-@@ -0,0 +1,56 @@
-+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/i2c/amlogic,a9-i2c.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Amlogic A9 I2C Controller
-+
-+maintainers:
-+  - Xianwei Zhao <xianwei.zhao@amlogic.com>
-+  - Junyi Zhao <junyi.zhao@amlogic.com>
-+
-+allOf:
-+  - $ref: /schemas/i2c/i2c-controller.yaml#
-+
-+properties:
-+  compatible:
-+    const: amlogic,a9-i2c
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  clocks:
-+    maxItems: 1
-+
-+  dmas:
-+    items:
-+      - description: DMA controller phandle and request line for RX
-+      - description: DMA controller phandle and request line for TX
-+
-+  dma-names:
-+    items:
-+      - const: rx
-+      - const: tx
-+
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
-+  - clocks
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    i2c@3a4400 {
-+        compatible = "amlogic,a9-i2c";
-+        reg = <0x3a4400 0x3c>;
-+        interrupts = <0 164 4>;
-+        clocks = <&clkc_periphs 11>;
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+    };
+I think this hunk is redundant.
 
--- 
-2.52.0
+With the new condition, a segment that gets here must have
+seq < rcv_nxt && end_seq <= rcv_nxt, so in TCP_FIN_WAIT1/TCP_FIN_WAIT2
 
+	  after(TCP_SKB_CB(skb)->end_seq - th->fin, tp->rcv_nxt)
+
+is always false, and it ends up in tcp_data_queue() anyway.
+
+So we can keep the fallthrough, right?
+
+>  	case TCP_FIN_WAIT1:
+>  	case TCP_FIN_WAIT2:
+>  		/* RFC 793 says to queue data in these states,
+> 
+> base-commit: 39920e20d7e3adea0ae70955bd7984d7f54c9c16
 
