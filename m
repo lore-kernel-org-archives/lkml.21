@@ -1,99 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797014062;
-	b=QclCPSUM4vDjRWOkhG4mV719utDlG6T2zCZ+rLzpTQ5cWFOftjl9l0W6Q9rjcSREORtC
-	 UJoLrBx2E4fUi1x7yiaQlvbM8dqPYOggYTFMyR6x5evRRUF7d50zKfUTFs88Qc0MRn7xq
-	 V3XZV+I62yV4D77DLOJNrLXA1BmbNTV9Cy7heP/vDwAkSZMrypipwp0DQf14Wg0ffMNpC
-	 4nwsfQBpNdMdDQ4XsPYr6JCSrBJlUKGIKNXIVo4UNC9QTnwsVKVhMxQZgULq2PyQey5sS
-	 nbjF8AYqPtHmxzCfzmCULesX6Mqj9P88joFvZ6NPy8jZaeZPD3vBDOA7icRXX4OsTMg==
+	t=1797014056;
+	b=d7c/orxQQ9OVmaZZi6UQxWuuIaWHaq4IgHmhPYFiKuXvkWEUZJLKIjrxnaszuVFaiPVK
+	 JuqxC+WezIkh1ZFGUD68z1EU0mbOw6u5FIayZQalguD94E0KI0mgvhBqp8/bUiL0xHyJN
+	 zGy9IuIuBpRnhN9MFqOSZiS2PPdGcgGECleREZdchQsXU6GEZJbrPmiAzF8qEqegTHthV
+	 2i+E8qh+fbkBe8BLA1blsiPjPJIDr4KV1hm2mHDPbkxkF6oUGu7tjvRULwQEXuRDwhM3V
+	 R/KtoLl7lxsb6K0sIW+MSyfi2G3Hb3vDJF5XrVQ1nsYq9WLWkKI3iCzXZdHI03799Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797014062;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=KvN4rHbRPIjHCEqiaZhfN86/BtNb+lTsDWICX47nHuA=;
-	b=JX+4LQNch/oT2E+W63mY/ecr5IPBw+YAvULrxozdSWr73x1fI/iecPHlNE02aiFrGPTC
-	 GO0nv5tgytdihEafeJFLvGxDz31ynkxWexXnzvcmWmQ3wc9lbPu4CK967NIfVqm9/XgYD
-	 3mgIGdQ55QvoNpg7IsfzWYlhzIIVCk3gCcc5tXgFzft2eIkt/VeBDOrNP/rEf78J1kcvi
-	 VCv4QHxkbOkp6mgQrAH4lP7gcANniE5rYK1SA1HeZnvpB4v8OLiAXdUh2XlMXAvZESUGw
-	 NOK5UxWNzlm5+h03qxKhd2mr1ok0t9cUXC5slhbAKfnIevKBV97fqESFzADgu/Psgxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797014056;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=bHzuXQ/JVjJoYgEEVFJHj6qKIUzbRPl9dJXNt1WFqmA=;
+	b=Q67gLDOogdwQptLMZuphnuAseHKyavy+uYxEIUGNjwuAFHLFh98NDTCQe/YZzeZevjOv
+	 bj/pzHfZ4Kxc6wI9k81MSh1QXkCQELUZo0F9zI0aD8JzfaSRFo/tSGA17lVoZ994wRo0e
+	 Qz3USW7AeC4IyYtQPopmw4ui39I7adZ2YdGbpuOfyC4cKIUZyEnckMWXMq260dCt3OAtY
+	 mIxS5R3V19aF60vXDjq+rV+2zis6Zx1n6UQeyDsl7xL1Xc7dnr5+7Ov/xXkEBNx17FWIR
+	 Q0hKSpPryQUefzT9h9dPBH7fwGKCs4amGyK2j3locFWmYt7HpOCGoQIwGHMDax8Z3WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=v+8CRjmu;
-	arc=none smtp.remote-ip=74.125.224.44
-Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WDcYI9gA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14ABD606A6B6
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:34:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14ABD606A6B6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B0F83606A31A;
+	Fri, 11 Dec 2026 18:34:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=v+8CRjmu
-Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-67dc7eb1442so1096586d50.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:34:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797014061; x=1797618861; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KvN4rHbRPIjHCEqiaZhfN86/BtNb+lTsDWICX47nHuA=;
-        b=v+8CRjmunVNnrvlYB/aC3SaRJAK3VejvIwYhsktazPUEz2uoZFD6VfghLAhsFqZMVe
-         BembqlHdoKl6//R2y+aKb0Ku4gnGE0skSwqR72jQvMQDpLIQ/Arxo+msCveXm+ZpocWq
-         6shDV7JywWmw615ElWAejJyPQt+BiGM4e/PJU=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797014061; x=1797618861;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KvN4rHbRPIjHCEqiaZhfN86/BtNb+lTsDWICX47nHuA=;
-        b=r9zGRJjjxOzAYRr6WRC5Xsj5X9aNORlDKMWca6FJpNlD+fM6J20wLHF0Q8nV+HvWd2
-         UjCWigvCWuTVvPR1W9POv/UjB0EOBGbTTNVbUtLHj9AG/OgxGEppvfwMjYfA6c2JaR/2
-         wCqYf3/5keC0MGZmqrmuA75CxLRlqDvyjfnxojFLBO0m3TuKGz65C8CNofaTY7HD83nN
-         +GuFL4t+ZunJJ7IMTvbj0iLvVmJ6cbR4K7SLH0UZnc+sDPAu02NWj+QpimBINzQYtvvk
-         8a1Fr+0sYq5duERd5nK7qhH2cHnMPXz+sQi98orNbrIYcMMKx3SB53gBjYMoJrsp6mdX
-         6CPw==
-X-Forwarded-Encrypted: i=1; AL+hErH4+v+rtorWMZO9mjLuyDK+s6bLSmo3RZdN77hEeU5h56sdJ8GvzJbcCgWLEQdc9T/p0MBoUYHQpwsi6Cg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFn3zECrCvZi6/ECL+RPIc5667txRc71gvjaooGbKgRUi5mA8Wj
-	Pvd1YEWmbi5w0wF2HwDTB4aY9eGqHkjHmEYTrWBXF2t2kae8rj3pUoMvB2/7piiX2L0=
-X-Gm-Gg: AZFdTZdhNVeUhuxTNp7pFToDvprzygtWgwHjo1bRmE65NE//4bcOJE0eUgFsh3T5W//
-	x/M538GgXMto2MX6GNymzOA8C7B9kjbpkaBdO7i/u2Z2e2SSrxwLyCO4VCd5Fb3JmydaYFc809K
-	bU0BxhLCTiMTSKXvKRLrt3SXXZs7uVGKTP9McXcta4oq0Ea6Tk/z99ww9a1hBqK3eHrizrVFpVk
-	DlcaZAt7UnKwdcHG1J7YolPjs7xPT22VxkQsFcIBdyJqCh5JqX0EswN+0gpv9/CVMoDCxxOOxnt
-	kp4z/+RhRAuuqZStnFgq5ZLt8hNgwqMrj4SO2PxR5oUkNY3l6OApEzoeGW289Tl8BIYrO+dofvX
-	iGPH+LYk9GWHjgMq8cLHObjPoz+QK6MTIKIYRJyyjtM0sOKXwynMTAiT54cMkBekotZucdDs20e
-	kgjCBX/6lRLdIr3sfBkfIHQ0gXdAQAOp30rW2T9K/cwnoD4cH4Fy7TlowkxA3uQOYjArA4/RDRE
-	JUlSpGRGXVpLCNU+DNmqkrq+WYyosPK0WZbDs3dY5t6da1KoTVXcQjCUUvh7kIJfwMkDB93zyE7
-	EH27hYuRnhOf3t5Ftw6e3CAgNEU6Sc22hRkBkLIi/FQIMiwpOTyksSA1oH5OgFF78nq3m85DpMJ
-	DHVZn8hkYk/szTN/uoQEUvfX04y2qJPBx5e6zlOSr1w0THmuBEIbiy5t9w7ZFD7KtstssYbmBYu
-	vw8fCUWlOP1+aO3z5eJ/NRjPM3RXOaVuCMnAzy04MMMaciObEfOrMqjEX8XRY9RmdoV7LXSfc83
-	W5d94dOgCYt97jJXM4=
-X-Received: by 2002:a05:690e:191d:b0:680:39ea:8d15 with SMTP id 956f58d0204a3-680500aa12amr2330104d50.23.1797014061118;
-        Fri, 11 Dec 2026 10:34:21 -0800 (PST)
-Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68050b98dc3sm1573599d50.22.2026.12.11.10.34.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 10:34:20 -0800 (PST)
-Date: Fri, 11 Dec 2026 13:34:18 -0500
-From: Chris Down <chris@chrisdown.name>
-To: John Ogness <john.ogness@linutronix.de>
-Cc: Randy Dunlap <rdunlap@infradead.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- Petr Mladek <pmladek@suse.com>, printk@lists.linux.dev, kernel-team@meta.com
-Subject: Re: [PATCH] docs: filesystems: proc: Document the nbcon flag in
- /proc/consoles
-In-Reply-To: <87o6asw4dr.fsf@jogness.linutronix.de>
-References: <5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name>
- <871p7pzbn8.fsf@jogness.linutronix.de>
- <6acc98a8-c73e-4a76-923f-8f6dc4a7bbe9@infradead.org>
- <87o6asw4dr.fsf@jogness.linutronix.de>
-Message-ID: <axxCKnYrJEtQwOHe@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WDcYI9gA
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B1ECE1F01562;
+	Fri, 11 Dec 2026 18:34:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797014056;
+	bh=bHzuXQ/JVjJoYgEEVFJHj6qKIUzbRPl9dJXNt1WFqmA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WDcYI9gAiXP7oRVcq3zcGzCr9zjwALFrHtJT4NkPBcfu/9t6jxSJjYMBf1sO3W42V
+	 rkNf2Cmls8rUzl6VwLMQ8JRtF8N+sAn8+c3PY0H0INF5QcLhEHUHmeMewACrf2hwyJ
+	 F6qRkwxkYik6lgeptKkRH8UpFH3k+4fkfTwv3e2UYB9ucBmr5lOCDe5ajb/PVU0MFt
+	 /R7AbuQoipHOmL3/EMzdXCrflA9asgy+sGgw2R25pk6jhtup3WGAOBxqQXisQIfETU
+	 SKqmJlrK4SoVvP7qDR3CwiQMKnkW3mGSgNWpTBc9fQe6J4Mw5CuszyuivngDJpv3lP
+	 Y0/IjeDiJ6CdQ==
+Date: Fri, 11 Dec 2026 20:30:41 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>, James Morris <jmorris@namei.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Paul Moore <paul@paul-moore.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: Re: [PATCH] KEYS: keyctl: Decouple public key operations
+Message-ID: <axxBUapqAnwZnfp7@kernel.org>
+References: <20261211181216.963169-1-jarkko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,15 +67,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+In-Reply-To: <20261211181216.963169-1-jarkko@kernel.org>
 
-Hi John,
+On Fri, Dec 11, 2026 at 08:12:16PM +0200, Jarkko Sakkinen wrote:
+> Turris Omnia routers can have an ECDSA-P256 key burned into MCU's flash.
+> The private key has been by the physical construction made  unreadable by
+> the CPU. The board provides operations for signing and public key retrieval
+> through I2C bus, which are in turn enabled by Turris Omnia MCU driver to be
+> keyctl accessible.
+> 
+> Asymmetric keys and Turris Omnia MCU driver have kconfig-tie only for the
+> sake of providing keyctl pkey operations but have otherwise very little to
+> do with each other. Therefore, it makes sense cut this tie with a kconfig
+> flag, to which both subsystems can then depend on.
+> 
+> Introduce a hidden kconfig flag CONFIG_KEYCTL_PKEY controlling the
+> inclusion of public key operations:
+> 
+> 	-obj-$(CONFIG_ASYMMETRIC_KEY_TYPE) += keyctl_pkey.o
+> 	+obj-$(CONFIG_KEYCTL_PKEY) += keyctl_pkey.o
+> 
+> Introduce also a kconfig flag CONFIG_ASYMMETRIC_KEY_PKEY, which gates
+> keyctl pkey operations from asymmetric keys, and is off-by-default.
+> 
+> On the other side, CONFIG_TURRIS_SIGNING_KEY selects CONFIG_KEYCTL_KEY
+> i.e., it'll be on-by-default.
 
-John Ogness writes:
->I would appreciate it if you could also fix this.
+The previous explanation was quite bad to do any cross-checking. I hope
+this makes it clear how kconfig behaves after applying this patch.
 
-Sounds good, I will send v2 now with this and no earlyconsole.
+The risk of inclusion is lowered by the fact that I've already sent my v7.5
+[1] pull request. Thus, this would be at earliest v7.6 change, and there is
+a chance to affect the final behavior for the full release cycle, if there
+is anything.
 
-Thanks!
+Before switching gears to TPMKey policy blob, I think it makes sense to
+also replace TCG_TPM_HMAC with a kernel-command line select because this
+functionality must be made easily reachable by QA, while being harmless
+when it is not select during the boot time. It can by-default-off.
 
-Chris
+That helps with the goal of preparing kernel for lockdown hibernate,
+attestation driver and TPMKey policies because they likely have at
+least some intersection points with the pre-existing TPM2 session
+code.
+
+[1] https://lore.kernel.org/keyrings/axoI7TZWv5_FeiV2@kernel.org/T/#u
+
+Br, Jarkko
