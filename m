@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796957293;
-	b=YravlWODAyklh50cyS5og76y1d1NGs+FDzGnsfHGqmbIqFcpclRCQn6Mee/kxDDvyq2k
-	 8UFd2pB+bz3Ul7I/ZZoNMgQ4EZxs0QPllnPKyB39zHbzRB27dInXXS/PE1QQ1X5l5Oj1Y
-	 g9FB/HIUk0DjjFik2LsXmQTLP8PyEKD9BlTlfu7SfTD75R6bC7F2VNGpu/I/ZXB43f58s
-	 YgIEQ+PpMJ30oHAvxmnpP8EqR9K6/sEzN/0uQmd+n/mHD4g6gPXwaxvr8pJoYFaiJG3xG
-	 pwE1PdsSz+UejD+vju9rgGoJWlbzYCHpKLBXnPeBxwqCXZM+cnyXby6QrwgmdgCKlnQ==
+	b=k5whi+ZaSiXtycRAulIJiiiejJwVj+M3DGHurpBamB0e8/De1FV0vuzcKiC4ceoIcRTl
+	 /raFXnJhFcBAaUFYs24Rz0R/kr6MgE6s82ehZsnFc2xoyvOWUXVqioFULXgdA3jl0VwGB
+	 AbRaKZ9guOaz0Pe975+9B6dPLDbujnYYGytoYxIb2YWXAtmiJ0TpHvdvuS9n/IKAloGXx
+	 vEHlc1Rw25Cp0gG/eZCj1VoGkzHwY12eXX2A/1CKV/9btM+ZPMNgY1b6Kx2o+nxvQ/Q81
+	 IaxnP72T3XIWy1Zoz6vy20H0Ls5/An4sqjlrnOGrpxSvKLW7ySxts9ou/FxNBTC241w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796957293;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type;
-	bh=e0WUcVZ/nlYAz7Y+UFYBnH42xAJlNaLnMBddNeAIDSw=;
-	b=f9GxdfSE3T9JpDrpPwFR6X3WQn3gvsKs4qC4RVQKck2uRbQyPy8iHdiFC6XOxFUdS+CV
-	 aOYxG/PAaOVWMZKLf9pp9XlSIYJZSjKJMmAtYV4aAyAyCzxMyASdbb5GepjltsnHpp1Lu
-	 ZuP/4QyChrpcrLM1VIMT0pN8yn9/SQo66GspnIkhzc7LusBkWaK9KMhzNNCB2qmRbZGZB
-	 vuC9nK7T0jdt7+BXDdNtitq8zrtXefjf9HDVhSiA14kM2BEV8YiFvNJFEijeN5/ewnZUs
-	 FXunA1Ix6GW1GNnms6vQwIy8+bjdpH7gqCkcLHcxb/PGpIPTapgib7k7tybRWKDUpkg==
+	bh=sIwH5G1y6RRZH/gMuGBqSIbLAA4fSFRkpGNrfigX5n0=;
+	b=ch5tWWJvns8iwhpCEW6K0DWX184AhvfYgKs+Rya+MNiafRnIlX4fvtuNWP0wrWtb+KYC
+	 2pQrVSPZtWiKf/MU9yZSTRp0ZoqNZfYV3Y/3Apay+WuBSwkRTHMDYuSqPLeVK8oFsw2Lb
+	 rKzYj7ZnyVwwmRt2dh/MarQeuKlB5CB2cic3SyU6GAnVWpJ7bXlZqrIlMeQfqdTxRFwVe
+	 nUpJ8r3tH6hjvEYUUkaVHuF6sIbo2YcYzoyCyHRLvEvL3jMsNCu1EKXCvkNmrGFDdCC82
+	 J3Ga50jajttuX0l2SMJYev3QSoTv50ty8pPqT5r9bkT3g1a2pJ1x5XPbtct4Lufmrwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=microchip.com;
 	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=wUaVQ+5k;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=p5UaztsM;
 	arc=none smtp.remote-ip=68.232.153.233
 Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05156606A334;
-	Fri, 11 Dec 2026 02:48:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05156606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B6B1606A33F;
+	Fri, 11 Dec 2026 02:48:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B6B1606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=wUaVQ+5k
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=p5UaztsM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796957302; x=1828493302;
+  t=1796957303; x=1828493303;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=GGSUCabyIzQyR1AqG84X5pjeKDsazB1PCOlRV50CBcQ=;
-  b=wUaVQ+5kYV2ztNMQfZTtjqZO4QKPnVunC1xZfe0mJ05XCTDjF/rAb7Vb
-   mCEDFImSnqIeMhhWB29V3BaIBG32f3JlMi3/XTDbvqkfaZ0koH4GNx89e
-   Zb8wzqBsdr8tFfG2/okjfpCAKF8/31kaUTubDUxL5OIpfZSQWvFe+kExP
-   sO8vtzhXpe/EPZ2wVGOL2lF7deJz3VHYtt2zbHxotS4lZM7BLVFluQlDY
-   pjvvBBLfu5dtNMdjYidEMzZmPArosAwqoVtA60evIAZgHG2zJMWPUtIZY
-   Hk1xbZ3hX7w8h5JtvaE+AIgcmFaqDEBwhaOX5Uq5uZBBWVx3VP/po8ZKu
-   Q==;
-X-CSE-ConnectionGUID: OB3y6F/PRrquZepqvUDxwA==
-X-CSE-MsgGUID: qR1gZKqBR86/Xc/sdD24hQ==
+  bh=bdfoAtYnRT3FHAmuWodRkmaZVvoY9dxekyDSi2+2T8o=;
+  b=p5UaztsMXSl93gw7DoEHteB7iqb6An7sPsPspJCkQ9JR7g3ylry9QLBM
+   U65EOoBnKwD19aA4uISirfZiJZKCLILCqUADMpKJDFgqOxeNGSPzf4JjW
+   VHQW7SvPlHrxS2Ze/urvIa192FhAst9nlQ1eC8RVSMKQJk6WQnGsjBy3/
+   Cxzpl7JuW/vq1qzD7Ggu7YtfGsBh22yzv6qpaqZKZKSWGzPeYLMUie2Wp
+   0RzdDOBusakXo7NSAVBCkm5a4fUju89VNvzi5Ef34rsQASPbEJxOYJnbe
+   r2j2wbum9lF8YQViE6nt4ErsFxnMqOtRobUqVBFPRBqBN6XZe8RrL44Xe
+   g==;
+X-CSE-ConnectionGUID: z9FbXxe5Thq2q4BRN12CBQ==
+X-CSE-MsgGUID: jy9aLjcyRzusz/EoOXy+aA==
 X-IronPort-AV: E=Sophos;i="6.29,91,1794898800"; 
-   d="scan'208";a="299174558"
+   d="scan'208";a="67764757"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 19:48:15 -0700
+  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 19:48:16 -0700
 Received: from chn-vm-ex01.mchp-main.com (10.10.87.71) by
  chn-vm-ex4.mchp-main.com (10.10.87.33) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Thu, 10 Dec 2026 19:48:05 -0700
+ 15.2.2562.57; Thu, 10 Dec 2026 19:48:06 -0700
 Received: from pop-os.microchip.com (10.10.85.11) by chn-vm-ex01.mchp-main.com
  (10.10.85.143) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
  Transport; Thu, 10 Dec 2026 19:48:05 -0700
@@ -72,9 +72,9 @@ CC: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
 	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
 	<conor+dt@kernel.org>, <devicetree@vger.kernel.org>, Tristram Ha
 	<tristram.ha@microchip.com>
-Subject: [PATCH net-next 02/11] net: dsa: microchip: support Ethernet register transport
-Date: Thu, 10 Dec 2026 18:49:19 -0800
-Message-ID: <20261211024928.12686-3-Tristram.Ha@microchip.com>
+Subject: [PATCH net-next 03/11] net: dsa: microchip: prepare common code to work with IBA transport
+Date: Thu, 10 Dec 2026 18:49:20 -0800
+Message-ID: <20261211024928.12686-4-Tristram.Ha@microchip.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261211024928.12686-1-Tristram.Ha@microchip.com>
 References: <20261211024928.12686-1-Tristram.Ha@microchip.com>
@@ -92,111 +92,266 @@ Content-Type: text/plain
 
 From: Tristram Ha <tristram.ha@microchip.com>
 
-An in-band register transport must receive management replies before the
-KSZ tail tag is decoded.  Add per-switch setup and receive hooks for that
-transport model.
+An in-band register transport cannot survive a switch software reset and
+so that step is skipped.  If the conduit is down there is no point to
+continue accessing registers as error messages will be returned.
+
+Upon resuming from suspend it may be necessary to wait for the conduit to
+be ready as the switch driver may be asked to provide register values.
 
 Assisted-by: Codex:gpt-5
 Signed-off-by: Dipinder Chhabra <dipinder_chhabra@dell.com>
 Signed-off-by: Tristram Ha <tristram.ha@microchip.com>
 ---
- drivers/net/dsa/microchip/ksz9477.c    | 4 +++-
- drivers/net/dsa/microchip/ksz_common.h | 6 +++++-
- include/linux/dsa/ksz_common.h         | 2 ++
- net/dsa/tag_ksz.c                      | 7 +++++++
- 4 files changed, 17 insertions(+), 2 deletions(-)
+ drivers/net/dsa/microchip/ksz9477.c    | 48 +++++++++++++++++++++++---
+ drivers/net/dsa/microchip/ksz_common.c | 43 +++++++++++++++++++++--
+ drivers/net/dsa/microchip/ksz_common.h |  3 ++
+ 3 files changed, 88 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/net/dsa/microchip/ksz9477.c b/drivers/net/dsa/microchip/ksz9477.c
-index 17c55e4311ea..43f86b134c48 100644
+index 43f86b134c48..aa36c0edf13c 100644
 --- a/drivers/net/dsa/microchip/ksz9477.c
 +++ b/drivers/net/dsa/microchip/ksz9477.c
+@@ -200,6 +200,10 @@ static int ksz9477_pcs_read(struct mii_bus *bus, int phy, int mmd, int reg)
+ 	int port = ksz_get_sgmii_port(dev);
+ 	u16 val;
+ 
++	/* If IBA is used and is off then access cannot be done. */
++	if (dev->iba_off)
++		return 0;
++
+ 	port_sgmii_r(dev, port, mmd, reg, &val);
+ 
+ 	/* Simulate a value to activate special code in the XPCS driver if
+@@ -266,6 +270,10 @@ static int ksz9477_pcs_write(struct mii_bus *bus, int phy, int mmd, int reg,
+ 	struct ksz_device *dev = bus->priv;
+ 	int port = ksz_get_sgmii_port(dev);
+ 
++	/* If IBA is used and is off then access cannot be done. */
++	if (dev->iba_off)
++		return 0;
++
+ 	if (mmd == MDIO_MMD_VEND2) {
+ 		struct ksz_port *p = &dev->ports[port];
+ 
+@@ -357,11 +365,14 @@ static int ksz9477_reset_switch(struct ksz_device *dev)
+ 	u32 data32;
+ 
+ 	/* reset switch */
+-	ksz_cfg(dev, REG_SW_OPERATION, SW_RESET, true);
++	if (!dev->no_reset) {
++		ksz_cfg(dev, REG_SW_OPERATION, SW_RESET, true);
+ 
+-	/* turn off SPI DO Edge select */
+-	regmap_update_bits(ksz_regmap_8(dev), REG_SW_GLOBAL_SERIAL_CTRL_0,
+-			   SPI_AUTO_EDGE_DETECTION, 0);
++		/* turn off SPI DO Edge select */
++		regmap_update_bits(ksz_regmap_8(dev),
++				   REG_SW_GLOBAL_SERIAL_CTRL_0,
++				   SPI_AUTO_EDGE_DETECTION, 0);
++	}
+ 
+ 	/* default configuration */
+ 	ksz_write8(dev, REG_SW_LUE_CTRL_1,
+@@ -588,6 +599,11 @@ static int ksz9477_r_phy(struct ksz_device *dev, u16 addr, u16 reg, u16 *data)
+ 			break;
+ 		}
+ 	} else {
++		/* If IBA is used and is off then access cannot be done. */
++		if (dev->iba_off) {
++			*data = 0;
++			return 0;
++		}
+ 		ret = ksz_pread16(dev, addr, 0x100 + (reg << 1), &val);
+ 		if (ret)
+ 			return ret;
+@@ -621,6 +637,10 @@ static int ksz9477_w_phy(struct ksz_device *dev, u16 addr, u16 reg, u16 val)
+ 	if (!dev->info->internal_phy[addr])
+ 		return 0;
+ 
++	/* If IBA is used and is off then access cannot be done. */
++	if (dev->iba_off)
++		return 0;
++
+ 	if (reg < 0x10)
+ 		return ksz_pwrite16(dev, addr, 0x100 + (reg << 1), val);
+ 
+@@ -661,6 +681,10 @@ void ksz9477_flush_dyn_mac_table(struct dsa_switch *ds, int port)
+ 	const u16 *regs = dev->info->regs;
+ 	u8 data;
+ 
++	/* If IBA is used and is off then access cannot be done. */
++	if (dev->iba_off)
++		return;
++
+ 	regmap_update_bits(ksz_regmap_8(dev), REG_SW_LUE_CTRL_2,
+ 			   SW_FLUSH_OPTION_M << SW_FLUSH_OPTION_S,
+ 			   SW_FLUSH_OPTION_DYN_MAC << SW_FLUSH_OPTION_S);
+@@ -860,6 +884,10 @@ int ksz9477_fdb_del(struct dsa_switch *ds, int port,
+ 	if (ksz9477_link_local_is_trapped(dev, addr))
+ 		return 0;
+ 
++	/* If IBA is used and is off then access cannot be done. */
++	if (dev->iba_off)
++		return 0;
++
+ 	mutex_lock(&dev->alu_mutex);
+ 
+ 	/* read any entry with mac & vid */
+@@ -1096,6 +1124,10 @@ int ksz9477_mdb_del(struct dsa_switch *ds, int port,
+ 	if (ksz9477_link_local_is_trapped(dev, mdb->addr))
+ 		return 0;
+ 
++	/* If IBA is used and is off then access cannot be done. */
++	if (dev->iba_off)
++		return 0;
++
+ 	shifts = dev->info->shifts;
+ 	masks = dev->info->masks;
+ 
+@@ -2214,6 +2246,10 @@ static void ksz9477_port_teardown(struct dsa_switch *ds, int port)
+ {
+ 	struct ksz_device *dev = ds->priv;
+ 
++	/* If IBA is used and is off then access cannot be done. */
++	if (dev->iba_off)
++		return;
++
+ 	if (dsa_is_user_port(ds, port))
+ 		ksz9477_port_acl_free(dev, port);
+ }
+@@ -2238,6 +2274,10 @@ void ksz9477_phylink_mac_link_up(struct phylink_config *config,
+ 
+ 	p->speed = speed;
+ 
++	/* No need to change for IBA. */
++	if ((dev->no_reset && port == dev->cpu_port) || dev->iba_off)
++		return;
++
+ 	ksz9477_port_set_xmii_speed(dev, port, speed);
+ 
+ 	ksz9477_duplex_flowctrl(dev, port, duplex, tx_pause, rx_pause);
+diff --git a/drivers/net/dsa/microchip/ksz_common.c b/drivers/net/dsa/microchip/ksz_common.c
+index 86959d5ac16e..67697922f8dc 100644
+--- a/drivers/net/dsa/microchip/ksz_common.c
++++ b/drivers/net/dsa/microchip/ksz_common.c
 @@ -2,7 +2,7 @@
  /*
-  * Microchip KSZ9477 switch driver main logic
+  * Microchip switch driver main logic
   *
 - * Copyright (C) 2017-2025 Microchip Technology Inc.
 + * Copyright (C) 2017-2026 Microchip Technology Inc.
   */
  
- #include <linux/dsa/ksz_common.h>
-@@ -2121,12 +2121,14 @@ static int ksz9477_connect_tag_protocol(struct dsa_switch *ds,
- 					enum dsa_tag_protocol proto)
+ #include <linux/delay.h>
+@@ -2518,10 +2518,15 @@ void ksz_irq_bus_sync_unlock(struct irq_data *d)
+ 	struct ksz_device *dev = kirq->dev;
+ 	int ret;
+ 
++	/* If IBA is used and is off then access cannot be done. */
++	if (dev->iba_off)
++		goto done;
++
+ 	ret = ksz_write8(dev, kirq->reg_mask, kirq->masked);
+ 	if (ret)
+ 		dev_err(dev->dev, "failed to change IRQ mask\n");
+ 
++done:
+ 	mutex_unlock(&dev->lock_irq);
+ }
+ 
+@@ -2758,6 +2763,13 @@ void ksz_phylink_mac_link_down(struct phylink_config *config,
+ 	struct dsa_port *dp = dsa_phylink_to_port(config);
+ 	struct ksz_device *dev = dp->ds->priv;
+ 
++	/* This is called during system suspend where mib_read_interval is not
++	 * empty.  Even though the subsequent call will cancel the task, it is
++	 * better not to start it here.
++	 */
++	if (dev->suspending)
++		return;
++
+ 	/* Read all MIB counters when the link is going down. */
+ 	dev->ports[dp->index].read = true;
+ 	/* timer started */
+@@ -2829,6 +2841,10 @@ void ksz_port_stp_state_set(struct dsa_switch *ds, int port, u8 state)
+ 	const u16 *regs;
+ 	u8 data;
+ 
++	/* If IBA is used and is off then access cannot be done. */
++	if (dev->iba_off)
++		return;
++
+ 	regs = dev->info->regs;
+ 
+ 	ksz_pread8(dev, port, regs[P_STP_CTRL], &data);
+@@ -2982,6 +2998,10 @@ bool ksz_phylink_need_config(struct phylink_config *config,
+ 	if (ksz_is_sgmii_port(dev, port))
+ 		return false;
+ 
++	/* No need to change for IBA. */
++	if ((dev->no_reset && port == dev->cpu_port) || dev->iba_off)
++		return false;
++
+ 	if (phylink_autoneg_inband(mode)) {
+ 		dev_err(dev->dev, "In-band AN not supported!\n");
+ 		return false;
+@@ -3759,7 +3779,24 @@ int ksz_resume(struct dsa_switch *ds)
  {
- 	struct ksz_tagger_data *tagger_data;
-+	struct ksz_device *dev = ds->priv;
+ 	struct ksz_device *dev = ds->priv;
  
- 	if (proto != DSA_TAG_PROTO_KSZ9893 && proto != DSA_TAG_PROTO_KSZ9477)
- 		return -EPROTONOSUPPORT;
- 
- 	tagger_data = ksz_tagger_data(ds);
- 	tagger_data->xmit_work_fn = ksz_port_deferred_xmit;
-+	tagger_data->management_rcv = dev->management_rcv;
- 	ksz_tagger_set_link_local_to_cpu(ds);
- 
+-	if (dev->mib_read_interval)
++	/* IBA needs to wait for link up and tx queue ready to be able to
++	 * send.  Note the suspending indication is false in normal suspend
++	 * but is true when called by IBA driver as waiting is already done to
++	 * get the variable iba_off to turn off.
++	 */
++	if (dev->management_rcv && !dev->iba_off && !dev->suspending) {
++		struct dsa_port *dp = dsa_to_port(ds, dev->cpu_port);
++		int timeout = 200;
++
++		/* For USB MAC driver like LAN78XX using old PHY model there
++		 * is no wait to get transmit queue ready, but for new driver
++		 * using phylink model the wait can be up to 200 ms.
++		 */
++		while ((!netif_carrier_ok(dp->conduit) ||
++			qdisc_tx_is_noop(dp->conduit)) && timeout--)
++			usleep_range(1000, 1100);
++	}
++	if (dev->mib_read_interval && !dev->iba_off)
+ 		schedule_delayed_work(&dev->mib_read, dev->mib_read_interval);
  	return 0;
+ }
+@@ -4186,6 +4223,7 @@ int ksz_switch_suspend(struct device *dev)
+ {
+ 	struct ksz_device *priv = dev_get_drvdata(dev);
+ 
++	priv->suspending = true;
+ 	return dsa_switch_suspend(priv->ds);
+ }
+ EXPORT_SYMBOL(ksz_switch_suspend);
+@@ -4194,6 +4232,7 @@ int ksz_switch_resume(struct device *dev)
+ {
+ 	struct ksz_device *priv = dev_get_drvdata(dev);
+ 
++	priv->suspending = false;
+ 	return dsa_switch_resume(priv->ds);
+ }
+ EXPORT_SYMBOL(ksz_switch_resume);
 diff --git a/drivers/net/dsa/microchip/ksz_common.h b/drivers/net/dsa/microchip/ksz_common.h
-index 76f08e4dd923..d50d5ca55e0e 100644
+index d50d5ca55e0e..02ddce993c26 100644
 --- a/drivers/net/dsa/microchip/ksz_common.h
 +++ b/drivers/net/dsa/microchip/ksz_common.h
-@@ -1,7 +1,7 @@
- /* SPDX-License-Identifier: GPL-2.0 */
- /* Microchip switch driver common header
-  *
-- * Copyright (C) 2017-2025 Microchip Technology Inc.
-+ * Copyright (C) 2017-2026 Microchip Technology Inc.
-  */
- 
- #ifndef __KSZ_COMMON_H
-@@ -235,6 +235,10 @@ struct ksz_device {
+@@ -235,6 +235,9 @@ struct ksz_device {
  	bool synclko_disable;
  	bool wakeup_source;
  	bool pme_active_high;
-+	/* Optional sleepable transport setup before switch configuration. */
-+	int (*prepare_setup)(struct ksz_device *dev);
-+	/* Optional softirq handler that consumes recognised management skbs. */
-+	bool (*management_rcv)(struct dsa_switch *ds, struct sk_buff *skb);
- 
- 	struct vlan_table *vlan_cache;
- 
-diff --git a/include/linux/dsa/ksz_common.h b/include/linux/dsa/ksz_common.h
-index cef71188a6c6..0412c3d53b11 100644
---- a/include/linux/dsa/ksz_common.h
-+++ b/include/linux/dsa/ksz_common.h
-@@ -32,6 +32,8 @@ struct ksz_deferred_xmit_work {
- struct ksz_tagger_data {
- 	void (*xmit_work_fn)(struct kthread_work *work);
- 	void (*hwtstamp_set_state)(struct dsa_switch *ds, bool on);
-+	/* Return true if the callback recognised and consumed the skb. */
-+	bool (*management_rcv)(struct dsa_switch *ds, struct sk_buff *skb);
- 	/* Bit N: the switch traps frames to 01:80:C2:00:00:0N to the CPU.
- 	 * A switch driver that traps link-local groups sets it in
- 	 * .connect_tag_protocol, before the tagger receives any frame.
-diff --git a/net/dsa/tag_ksz.c b/net/dsa/tag_ksz.c
-index 413794e97e15..e2718224fc0c 100644
---- a/net/dsa/tag_ksz.c
-+++ b/net/dsa/tag_ksz.c
-@@ -300,7 +300,9 @@ static struct sk_buff *ksz9477_xmit(struct sk_buff *skb,
- 
- static struct sk_buff *ksz9477_rcv(struct sk_buff *skb, struct net_device *dev)
- {
-+	struct dsa_port *cpu_dp = dev->dsa_ptr;
- 	unsigned int len = KSZ_EGRESS_TAG_LEN;
-+	struct ksz_tagger_data *tagger_data;
- 	unsigned int port;
- 	u8 *tag;
- 
-@@ -309,6 +311,11 @@ static struct sk_buff *ksz9477_rcv(struct sk_buff *skb, struct net_device *dev)
- 		return NULL;
- 	}
- 
-+	tagger_data = ksz_tagger_data(cpu_dp->ds);
-+	if (unlikely(tagger_data->management_rcv) &&
-+	    tagger_data->management_rcv(cpu_dp->ds, skb))
-+		return NULL;
-+
- 	/* Tag decoding */
- 	tag = skb_tail_pointer(skb) - KSZ_EGRESS_TAG_LEN;
- 	port = tag[0] & KSZ9477_TAIL_TAG_EG_PORT_M;
++	bool iba_off;
++	bool no_reset;
++	bool suspending;
+ 	/* Optional sleepable transport setup before switch configuration. */
+ 	int (*prepare_setup)(struct ksz_device *dev);
+ 	/* Optional softirq handler that consumes recognised management skbs. */
 -- 
 2.34.1
 
