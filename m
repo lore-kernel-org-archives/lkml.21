@@ -1,55 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796958350;
-	b=PwdvZQfE62torma0bhY+2P7pwsA5tKiF5tchicggY7xiXAWv5NJ+sxqIv79I2UXYVTwj
-	 L+dlOsNmLw0/jfJntKW28TmPLUaV/mT66FWPMvnN0njG05wp1p2svDrMEoTNDu1rsDR79
-	 aemvpFA2urfIYb4otdTH+OS8jgEWNmnbJg75dZVhJPx46Mr5YDFdOBzpRm9OFCTvRG02A
-	 UYk0IGI+ywt8flSIC3VmSRtAg0wh+l6ZjVg1VfRIZEzxOUdZ+Jr0VBC+Plcz0BExvGgy7
-	 ztpRjZ6yLfC2tEqk7UuJXDne619QVXAK01+/wtllH1eFf20hjNaAECV0wIEhQPqA2hw==
+	t=1796958378;
+	b=ZEhuDlwXUKz+Pyz9lSPEsB/DYQ1TTr8jOfZk5QRxsjcIslpjYr4U40L10XP/r41hQktd
+	 Wy61SflDh8L6908ArDnkPcEOVNzE4566bjZjn4lAvt7aFwf52tFCqixETPZz+FuPxFPkb
+	 SbRqrmNqEA5gEdhYwn1v39vZ15u11Zo9hkHu44LkTX+tXOwuNe4M1AA/iV8Gj7KVyQzbd
+	 lX0l0OFmm3WJEScYcKheRwYPos19M+XxKo+ru9z5jkq8IBewRWjfuWOTUaoUvDqoRLX3X
+	 Z0zsO7q7X3F8vRnahtiHjEt/PDuyvJ5NbZF9DTYE+ZnTh0ZvmVUn03a2guX4+WG6ATg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796958350;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=pJbuZBtLlGWuXyvkytoZplC6xUIsIAyVm7S5klvyqEM=;
-	b=iC4HkguFtakxkvsSpVZsu86K/dYgmhgvAIOHngR6X1w+ki2loxhd0q/B+SbCmstkic6/
-	 hKdQY2Fv7e22EBZEkhVTM+II8s4WwMPkX4iwN+5pMPV0rsQUoGvi8HZkVncfx8bFLFsCO
-	 WeJWQ4WwjiHhODUknvKNivvzKJ+cWb255BNYrhkNUPHmOaWPox1Bz8Bi/tKTG3D0Q1TyZ
-	 g34bpswAeIefwsc08n9tmRy4Qk+Fkbcg/QqQf2ppxqJ3IyntnB/oP8/5XRNUaflbjtp2P
-	 XF6mIqA3pIAe72ERFe5uU+62YWa089OE5FcucNKFdaMFHjPJWRkhGIFNLSs6W+Ogphw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796958378;
+	h=DMARC-Filter:Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
+	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=BA2osu/nC6MBi5iAZ9AOrH/QllGnw2kI+Tpi2ZWo8/s=;
+	b=WZF595iLaQJk/vjPlD0/kebLah6YTwHA4bXLyo1NUoxeezT6zjn/3tja5X6ozB8b0m9c
+	 fSgf4AblQJ28SAoymjWfmwkiDnu8F8Q2sCokh8hmRIsaPsQWDDXw5d2d8bFTG6C0aR6Oz
+	 9JX6imVxfB7C5ZMCl2djGhdWId5JIJ2OCjpFPyrz+LIUXuF8i99FmnMTqCww8w3vAEZ2W
+	 mjjPejCIkoWokXDk/wG9VaeA9HBNqHCIbCvioRKTAlvUgmagLP2+95kYg3K+zm7zJfxNV
+	 BHI4Ed4kdhvBN5N0Yq5KhYl+pNBLR0NdS/ZFp4C/HbZ6sf8aLJJ01TTqzOPjj25cB1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C46AA606A31A;
-	Fri, 11 Dec 2026 03:05:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C46AA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=pJbuZBtLlG
-	WuXyvkytoZplC6xUIsIAyVm7S5klvyqEM=; b=R5YlrSocuTSYD1RYO9KXLYsjIK
-	njNxWfFPyNYqPqdKJjnAZXedNuCxqsDFVtSd0+8xWDWFfGVF0xi/ZuAzhSfW3xi1
-	eTH0Hy9FxqjFIHNbvh/sUWeekwWd4tKGrweLKrTr0HQFd9pjRczgOdDIV1eUT6/2
-	YTW5qZxMS6UQVameQ=
-Received: from q.localdomain (unknown [113.200.174.35])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkDGj8lwaBtrrLYiAA--.31937S2;
-	Fri, 11 Dec 2026 11:05:30 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Tom Lendacky <thomas.lendacky@amd.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH] crypto: ccp - Reject PCI BARs that do not cover the register window
-Date: Fri, 11 Dec 2026 11:05:19 +0800
-Message-Id: <20261211030519.22853-1-23159100078@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dmarc=pass header.from=aspeedtech.com;
+	spf=pass smtp.mailfrom=aspeedtech.com;
+	arc=none smtp.remote-ip=211.20.114.72
+Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67883606A32E;
+	Fri, 11 Dec 2026 03:06:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67883606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
+Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Fri, 11 Dec
+ 2026 11:06:14 +0800
+Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Fri, 11 Dec 2026 11:06:14 +0800
+From: Ryan Chen <ryan_chen@aspeedtech.com>
+Date: Fri, 11 Dec 2026 11:06:13 +0800
+Subject: [PATCH v9 01/10] EDAC/aspeed: Add a driver private struct
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,135 +48,199 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkDGj8lwaBtrrLYiAA--.31937S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxAryxur4UXr47XFy7Kry8Zrb_yoWrCw1rpa
-	ykAaySyry8trs8Wa1Iyw1Uua4Fg39a934SkFWUJ3s8Zwn3XFW8KrWakFy7CFn8tFWkAry3
-	tFWY9Fy7Wwn7JaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9ab7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I
-	8E87Iv6xkF7I0E14v26r4j6r4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x0
-	82IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGw
-	Av7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48J
-	MxkF7I0En4kS14v26r126r1DMxkIecxEwVAFwVW8GwCF04k20xvY0x0EwIxGrwCFx2IqxV
-	CFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r10
-	6r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxV
-	WUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG
-	6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_Gr
-	UvcSsGvfC2KfnxnUUI43ZEXa7IU8ivttUUUUU==
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUECWsau39NnwAAsu
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261211-edac-v9-1-c8fa9101bb42@aspeedtech.com>
+References: <20261211-edac-v9-0-c8fa9101bb42@aspeedtech.com>
+In-Reply-To: <20261211-edac-v9-0-c8fa9101bb42@aspeedtech.com>
+To: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>, Billy Tsai
+	<billy_tsai@aspeedtech.com>
+CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
+	<linux-edac@vger.kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796958374; l=6066;
+ i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
+ bh=fGcVKOKjeA28vONap/H5Qna5HH/gq+U15U5azuc32ok=;
+ b=fyh+dljkyfnyyhbgZAkWQtEnUrmr5dnIjLSIuxKzNFlBSzVIEiEVSGoe21UdSUQWLbAQBzy19
+ K+nFldXkUhyAxzFW202vbInIJdrFgQNbGTgWgLdzbQwAHvJ0cuFhn/c
+X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
+ pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
 
-The devres conversion removed the PCI BAR length check from the CCP
-probe. Mapping a BAR can succeed even if it ends before the registers
-used by the driver. For PCI CCPv3, the register window starts at offset
-0x20000, so a short BAR can leave the first queue mask read outside the
-mapping.
+Collect all driver-specific variables in a private driver structure,
+like it is usually done for EDAC drivers.
 
-Record the required register span in each CCP version descriptor,
-including the last queue or configuration register and its access width.
-Check that the PCI BAR covers the span at the version's register offset
-before mapping it. Return -ENODEV if the BAR is too short for CCP.
-
-Fixes: 970e8303cb8d ("crypto: ccp - Use devres interface to allocate PCI/iomap and cleanup")
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
 ---
- drivers/crypto/ccp/ccp-dev-v3.c |  4 ++++
- drivers/crypto/ccp/ccp-dev-v5.c |  3 +++
- drivers/crypto/ccp/sp-dev.h     |  1 +
- drivers/crypto/ccp/sp-pci.c     | 14 ++++++++++++++
- 4 files changed, 22 insertions(+)
+ drivers/edac/aspeed_edac.c | 50 ++++++++++++++++++++++++++++------------------
+ 1 file changed, 31 insertions(+), 19 deletions(-)
 
-diff --git a/drivers/crypto/ccp/ccp-dev-v3.c b/drivers/crypto/ccp/ccp-dev-v3.c
-index 60a133e23e5f5c0597ed8430caec6f760881351d..3fb8c067f33ecbd47e63833e4e3b0d05eb63e7c6 100644
---- a/drivers/crypto/ccp/ccp-dev-v3.c
-+++ b/drivers/crypto/ccp/ccp-dev-v3.c
-@@ -585,6 +585,8 @@ const struct ccp_vdata ccpv3_platform = {
- 	.setup = NULL,
- 	.perform = &ccp3_actions,
- 	.offset = 0,
-+	.io_regs_size = CMD_Q_CACHE_BASE +
-+			CMD_Q_CACHE_INC * (MAX_HW_QUEUES - 1) + sizeof(u32),
- 	.rsamax = CCP_RSA_MAX_WIDTH,
- };
+diff --git a/drivers/edac/aspeed_edac.c b/drivers/edac/aspeed_edac.c
+index 610da8aa2a22..3a1dfe114d36 100644
+--- a/drivers/edac/aspeed_edac.c
++++ b/drivers/edac/aspeed_edac.c
+@@ -30,8 +30,10 @@
+ #define ASPEED_MCR_INTR_CTRL_CNT_UNREC  GENMASK(15, 12)
+ #define ASPEED_MCR_INTR_CTRL_ENABLE     (BIT(0) | BIT(1))
  
-@@ -593,5 +595,7 @@ const struct ccp_vdata ccpv3 = {
- 	.setup = NULL,
- 	.perform = &ccp3_actions,
- 	.offset = 0x20000,
-+	.io_regs_size = CMD_Q_CACHE_BASE +
-+			CMD_Q_CACHE_INC * (MAX_HW_QUEUES - 1) + sizeof(u32),
- 	.rsamax = CCP_RSA_MAX_WIDTH,
- };
-diff --git a/drivers/crypto/ccp/ccp-dev-v5.c b/drivers/crypto/ccp/ccp-dev-v5.c
-index dcd6aab51e4767fca9e36c80d26155303ec1b722..e155d3e5a093d7dfbeca2d476319620b37a5d11f 100644
---- a/drivers/crypto/ccp/ccp-dev-v5.c
-+++ b/drivers/crypto/ccp/ccp-dev-v5.c
-@@ -1115,6 +1115,8 @@ const struct ccp_vdata ccpv5a = {
- 	.setup = ccp5_config,
- 	.perform = &ccp5_actions,
- 	.offset = 0x0,
-+	.io_regs_size = CMD5_Q_STATUS_INCR * MAX_HW_QUEUES +
-+			CMD5_Q_AX_CACHE_BASE + sizeof(u32),
- 	.rsamax = CCP5_RSA_MAX_WIDTH,
- };
+-static struct regmap *aspeed_regmap;
+-static int aspeed_irq;
++struct driver_priv {
++	struct regmap *regmap;
++	int irq;
++};
  
-@@ -1124,5 +1126,6 @@ const struct ccp_vdata ccpv5b = {
- 	.setup = ccp5other_config,
- 	.perform = &ccp5_actions,
- 	.offset = 0x0,
-+	.io_regs_size = CMD5_CLK_GATE_CTL_OFFSET + sizeof(u32),
- 	.rsamax = CCP5_RSA_MAX_WIDTH,
- };
-diff --git a/drivers/crypto/ccp/sp-dev.h b/drivers/crypto/ccp/sp-dev.h
-index a83751cfd00603c609ce037d83bbad39d7e87387..4bf7d6281a43d6aaf3933445ac85011a454ac783 100644
---- a/drivers/crypto/ccp/sp-dev.h
-+++ b/drivers/crypto/ccp/sp-dev.h
-@@ -41,6 +41,7 @@ struct ccp_vdata {
- 	void (*setup)(struct ccp_device *);
- 	const struct ccp_actions *perform;
- 	const unsigned int offset;
-+	const unsigned int io_regs_size;
- 	const unsigned int rsamax;
- };
- 
-diff --git a/drivers/crypto/ccp/sp-pci.c b/drivers/crypto/ccp/sp-pci.c
-index ede6ff9ad0c24e3207df0f8aa449d6b7b8ec5744..7cfbe69b5667b638f608b6139c42617cf0d43fcd 100644
---- a/drivers/crypto/ccp/sp-pci.c
-+++ b/drivers/crypto/ccp/sp-pci.c
-@@ -232,6 +232,8 @@ static int sp_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ static int regmap_reg_write(void *context, unsigned int reg, unsigned int val)
  {
- 	struct sp_device *sp;
- 	struct sp_pci *sp_pci;
-+	const struct ccp_vdata *ccp_vdata;
-+	resource_size_t min_size;
- 	struct device *dev = &pdev->dev;
- 	void __iomem * const *iomap_table;
- 	int bar_mask;
-@@ -260,6 +262,18 @@ static int sp_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 		goto e_err;
- 	}
+@@ -147,11 +149,12 @@ static void count_un_rec(struct mem_ctl_info *mci, u8 un_rec_cnt,
+ static irqreturn_t mcr_isr(int irq, void *arg)
+ {
+ 	struct mem_ctl_info *mci = arg;
++	struct driver_priv *priv = mci->pvt_info;
+ 	u32 rec_addr, un_rec_addr;
+ 	u32 reg50, reg5c, reg58;
+ 	u8  rec_cnt, un_rec_cnt;
  
-+	ccp_vdata = sp->dev_vdata->ccp_vdata;
-+	if (ccp_vdata) {
-+		min_size = (resource_size_t)ccp_vdata->offset +
-+			   ccp_vdata->io_regs_size;
-+		if (pci_resource_len(pdev, sp->dev_vdata->bar) < min_size) {
-+			dev_err(dev, "BAR %u is too small for CCP registers\n",
-+				sp->dev_vdata->bar);
-+			ret = -ENODEV;
-+			goto e_err;
-+		}
-+	}
+-	regmap_read(aspeed_regmap, ASPEED_MCR_INTR_CTRL, &reg50);
++	regmap_read(priv->regmap, ASPEED_MCR_INTR_CTRL, &reg50);
+ 	dev_dbg(mci->pdev, "received edac interrupt w/ mcr register 50: 0x%x\n",
+ 		reg50);
+ 
+@@ -162,18 +165,18 @@ static irqreturn_t mcr_isr(int irq, void *arg)
+ 	dev_dbg(mci->pdev, "%d recoverable interrupts and %d unrecoverable interrupts\n",
+ 		rec_cnt, un_rec_cnt);
+ 
+-	regmap_read(aspeed_regmap, ASPEED_MCR_ADDR_UNREC, &reg58);
++	regmap_read(priv->regmap, ASPEED_MCR_ADDR_UNREC, &reg58);
+ 	un_rec_addr = reg58;
+ 
+-	regmap_read(aspeed_regmap, ASPEED_MCR_ADDR_REC, &reg5c);
++	regmap_read(priv->regmap, ASPEED_MCR_ADDR_REC, &reg5c);
+ 	rec_addr = reg5c;
+ 
+ 	/* clear interrupt flags and error counters: */
+-	regmap_update_bits(aspeed_regmap, ASPEED_MCR_INTR_CTRL,
++	regmap_update_bits(priv->regmap, ASPEED_MCR_INTR_CTRL,
+ 			   ASPEED_MCR_INTR_CTRL_CLEAR,
+ 			   ASPEED_MCR_INTR_CTRL_CLEAR);
+ 
+-	regmap_update_bits(aspeed_regmap, ASPEED_MCR_INTR_CTRL,
++	regmap_update_bits(priv->regmap, ASPEED_MCR_INTR_CTRL,
+ 			   ASPEED_MCR_INTR_CTRL_CLEAR, 0);
+ 
+ 	/* process recoverable and unrecoverable errors */
+@@ -183,7 +186,7 @@ static irqreturn_t mcr_isr(int irq, void *arg)
+ 	if (!rec_cnt && !un_rec_cnt)
+ 		dev_dbg(mci->pdev, "received edac interrupt, but did not find any ECC counters\n");
+ 
+-	regmap_read(aspeed_regmap, ASPEED_MCR_INTR_CTRL, &reg50);
++	regmap_read(priv->regmap, ASPEED_MCR_INTR_CTRL, &reg50);
+ 	dev_dbg(mci->pdev, "edac interrupt handled. mcr reg 50 is now: 0x%x\n",
+ 		reg50);
+ 
+@@ -192,6 +195,8 @@ static irqreturn_t mcr_isr(int irq, void *arg)
+ 
+ static int config_irq(void *ctx, struct platform_device *pdev)
+ {
++	struct mem_ctl_info *mci = ctx;
++	struct driver_priv *priv = mci->pvt_info;
+ 	int irq;
+ 	int rc;
+ 
+@@ -205,10 +210,10 @@ static int config_irq(void *ctx, struct platform_device *pdev)
+ 	if (rc)
+ 		return rc;
+ 
+-	aspeed_irq = irq;
++	priv->irq = irq;
+ 
+ 	/* enable interrupts */
+-	regmap_update_bits(aspeed_regmap, ASPEED_MCR_INTR_CTRL,
++	regmap_update_bits(priv->regmap, ASPEED_MCR_INTR_CTRL,
+ 			   ASPEED_MCR_INTR_CTRL_ENABLE,
+ 			   ASPEED_MCR_INTR_CTRL_ENABLE);
+ 
+@@ -217,6 +222,7 @@ static int config_irq(void *ctx, struct platform_device *pdev)
+ 
+ static int init_csrows(struct mem_ctl_info *mci)
+ {
++	struct driver_priv *priv = mci->pvt_info;
+ 	struct csrow_info *csrow = mci->csrows[0];
+ 	u32 nr_pages, dram_type;
+ 	struct dimm_info *dimm;
+@@ -248,7 +254,7 @@ static int init_csrows(struct mem_ctl_info *mci)
+ 	nr_pages = resource_size(&r) >> PAGE_SHIFT;
+ 	csrow->last_page = csrow->first_page + nr_pages - 1;
+ 
+-	regmap_read(aspeed_regmap, ASPEED_MCR_CONF, &reg04);
++	regmap_read(priv->regmap, ASPEED_MCR_CONF, &reg04);
+ 	dram_type = (reg04 & ASPEED_MCR_CONF_DRAM_TYPE) ? MEM_DDR4 : MEM_DDR3;
+ 
+ 	dimm = csrow->channels[0]->dimm;
+@@ -267,7 +273,9 @@ static int aspeed_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+ 	struct edac_mc_layer layers[2];
++	struct driver_priv *priv;
+ 	struct mem_ctl_info *mci;
++	struct regmap *regmap;
+ 	void __iomem *regs;
+ 	u32 reg04;
+ 	int rc;
+@@ -276,13 +284,13 @@ static int aspeed_probe(struct platform_device *pdev)
+ 	if (IS_ERR(regs))
+ 		return PTR_ERR(regs);
+ 
+-	aspeed_regmap = devm_regmap_init(dev, NULL, (__force void *)regs,
+-					 &aspeed_regmap_config);
+-	if (IS_ERR(aspeed_regmap))
+-		return PTR_ERR(aspeed_regmap);
++	regmap = devm_regmap_init(dev, NULL, (__force void *)regs,
++				  &aspeed_regmap_config);
++	if (IS_ERR(regmap))
++		return PTR_ERR(regmap);
+ 
+ 	/* bail out if ECC mode is not configured */
+-	regmap_read(aspeed_regmap, ASPEED_MCR_CONF, &reg04);
++	regmap_read(regmap, ASPEED_MCR_CONF, &reg04);
+ 	if (!(reg04 & ASPEED_MCR_CONF_ECC)) {
+ 		dev_err(&pdev->dev, "ECC mode is not configured in u-boot\n");
+ 		return -EPERM;
+@@ -298,10 +306,13 @@ static int aspeed_probe(struct platform_device *pdev)
+ 	layers[1].size = 1;
+ 	layers[1].is_virt_csrow = false;
+ 
+-	mci = edac_mc_alloc(0, ARRAY_SIZE(layers), layers, 0);
++	mci = edac_mc_alloc(0, ARRAY_SIZE(layers), layers, sizeof(*priv));
+ 	if (!mci)
+ 		return -ENOMEM;
+ 
++	priv = mci->pvt_info;
++	priv->regmap = regmap;
 +
- 	bar_mask = pci_select_bars(pdev, IORESOURCE_MEM);
- 	ret = pcim_iomap_regions(pdev, bar_mask, "ccp");
- 	if (ret) {
+ 	mci->pdev = &pdev->dev;
+ 	mci->mtype_cap = MEM_FLAG_DDR3 | MEM_FLAG_DDR4;
+ 	mci->edac_ctl_cap = EDAC_FLAG_SECDED;
+@@ -346,12 +357,13 @@ static int aspeed_probe(struct platform_device *pdev)
+ static void aspeed_remove(struct platform_device *pdev)
+ {
+ 	struct mem_ctl_info *mci = platform_get_drvdata(pdev);
++	struct driver_priv *priv = mci->pvt_info;
+ 
+ 	/* disable interrupts */
+-	regmap_update_bits(aspeed_regmap, ASPEED_MCR_INTR_CTRL,
++	regmap_update_bits(priv->regmap, ASPEED_MCR_INTR_CTRL,
+ 			   ASPEED_MCR_INTR_CTRL_ENABLE, 0);
+ 
+-	free_irq(aspeed_irq, mci);
++	free_irq(priv->irq, mci);
+ 
+ 	/* free resources */
+ 	edac_mc_del_mc(&pdev->dev);
+
 -- 
 2.34.1
 
