@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.115
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.247
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980439;
-	b=wqbOvHfzElveX6xvrPWaupZN6aO37ofqzf9AKdORtTnguX1ans3HwS7Ql+IgoNeCIKIn
-	 Exh0OwZg4uyXi0g0c2SUw7r6zxyLl1ZNS95NA6cgG2HHgA1RbKiR+Zd46C37eSsSWWzyk
-	 sGavXdgQDcJvILWLsNDNgDe9LJlalDv8w09uUZg0uU8wMss+3IV36u+Wji8kRXijf9u4b
-	 mKNJypjjnfpNTcTtQ3/jTOU4JEppFUy234xLU9pmTuxrCQYlui9HFTIUQcs/ppXYHi1hj
-	 OWtiFbpjM4KygL8ukznBZQs9wuqMuIzWrPErh437DO1C0bDxHEFuwI/veNlE54EdhIw==
+	t=1796980463;
+	b=5MuD4JRqSYmvhoz+PlsoM0VjIEsZ6IXJF9RX96L/MyJDFJ3JERlo4QC3HO2pEYuvyv45
+	 77xuPHjwpMkbgUm4t4CZM7adr2Y9Worb3aUMrKVzpsZ2NrIk1ncPX1sS6Ks/ug9ks2NlU
+	 f8WXAgwzSwzIkLCoLMW6bIHbfXoyOYPhk31B8TuKv6HEBR5jRDAO48rOesZ6LTRVCwOLY
+	 5iboj+ihMJwe57p46HTSa2Ncrk384Eje2cJSHXEkWsn+SDuHRj9CXu4NP5bq5J+M9cfx5
+	 qnxLHTLhzRjdTxC7CS6uzzP5Bc3VeaR9ncEDeWlLkvGVmrLoFC2K88eTSCAkUZwvkzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980439;
-	h=DMARC-Filter:DKIM-Signature:Content-Transfer-Encoding:Mime-Version:
-	 X-Original-From:Cc:Subject:Date:Message-Id:X-Lms-Return-Path:
-	 References:In-Reply-To:To:From:X-Mailer:Content-Type;
-	bh=eJRf3LTygZQRzrFfQorm2nwn08SofO0/R4KrrYeN9qk=;
-	b=0AAPqCSJuY7GVW+A1BxdCXxdmX4hYJn4gnnLNJ2MT3i3nIPYk6/626zuxRSjyMUvXOia
-	 l3DoSXob3aR6uHzHCkvxOt6w3bfhCL2+YvE5+VjsMgnBEDp5C7J1iSqhKyFS8JhIShIwz
-	 fiyplUb9oZABkulvI84/s7MT+l4eA9e3asH9NZFi8gQLsCL3sDl8otSbhgPVbvTloYjrD
-	 oq6RBlETooTu9y0l6RIHcEABk2sjiuxBBQG689i0cAGcXLZtyZnxD9mEl0yXwL5JGa1c3
-	 ZP+YM6ZyOxHnxjZAEqIb7CoFCR2GwQQFf6Iu817BCRmAUgzNXXIkep/0FNaUsgd4NPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980463;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=pDx5zTfhMDRovP+AUpDkoKbbj2kSCIDxdI0z7BRUT1U=;
+	b=M6lciuwtJ3B3IXM6DFSXR1GdrBayeLVCNGFx4FUtVXaMvEW00Jh9f8m0hJHzxdNokLtd
+	 pMfvMBojIWNfLfLMs8ck+4Z4KgWlBcElGkbGd48HGT0ampbm1Yv58RUWqn2f0DT/+QNxo
+	 MNGqTncvhZ+az/HDx3wZph46qsgLv6bs7uDVaH6pc6GgX45DSNz9FXB2JNFLe7VlCjVTT
+	 toKV4wp2GO5GOGSbAPkvwaJdifFfWzKfqk1Yf9hEE7Z2LAM1yndMpdX9TNL5h7NEXsXDG
+	 09FEcgPrdxSgmRb+d3hfxYzWrKAqrBhRxA+nY5CiFYfl5Weo4vabe9v6GZrEU6pvhMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=MYre6PWV;
-	arc=none smtp.remote-ip=209.127.230.115
-Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZwGk8PEQ;
+	arc=none smtp.remote-ip=91.218.175.247
+Received: from mta0.migadu.com (out-247.mta0.migadu.com [91.218.175.247])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55715606A329
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:13:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55715606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A338D606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:14:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A338D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=MYre6PWV
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796980437; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=eJRf3LTygZQRzrFfQorm2nwn08SofO0/R4KrrYeN9qk=;
- b=MYre6PWV1j2K+Sqx0povOpxpLvo/oIBPmtVU9adpLqfNTEGHxvVfyvYgcHggLwLLDY9xBV
- YNGJ9BXwyS1OkZqZ2KkUAgH0XiWakSHe+5mWaluz1KHXm2yUvkMbA1Rq4D5rPTKsZbB9Ku
- uwO6XNZO6fDFsMEgivEKFpmoEooV4MZLH7ZFuNQBOg3CXLzkbOBfvQOPQeSCg4HGECcJJd
- VGCscrEGcf5EFXbPma7S2ZUz9cWb6HD1eBa5CB/ekqEVAdDaEoH5hc+dHiWqQeNB4pQdie
- guir5edlnQv94dsX+tWUtQsRdwGZppCqxD0jeg+LCDNaAzmdptfFMN+1mPrB0w==
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZwGk8PEQ
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=kV7lUnCPg6NTbUnKYyPTRaDInk//4QR3uGlzvzB/HVw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796980459; v=1; x=1797585259;
+ b=ZwGk8PEQrDH48sPurGO8CikKH42kBoB41iEPtcR50Tmkl4J1CEoJlJzdY6lr+IX2T2jmhM6M
+ y6BivGTH1NjDmdrU0h8J7zpsdFkrd0+YfdG21yqYc4sTcK2MQSclMfPK7qFCS6jAm7PF6xyIFSC
+ S2DBP7XXvaJuoVjgbxdR9RY4=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 9ccadfe464ea8e47;
+	Fri, 11 Dec 2026 09:14:19 +0000
+X-Mizu-Trace-ID: 9ccadfe464ea8e47
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <1a89bc07-b216-4a0b-90cb-2d3275d8a451@linux.dev>
+Date: Fri, 11 Dec 2026 01:14:08 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,91 +57,97 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
-Cc: "Feng Tang" <feng.tang@linux.alibaba.com>, 
-	"Petr Mladek" <pmladek@suse.com>, 
-	"Masami Hiramatsu" <mhiramat@kernel.org>, 
-	"Leon Hwang" <leon.hwang@linux.dev>, <linux-kernel@vger.kernel.org>, 
-	"Jia Zhu" <zhujia.zj@bytedance.com>
-Subject: [PATCH 2/2] hung_task: honor the default kernel_sys_info mask
-Date: Fri, 11 Dec 2026 17:13:41 +0800
-Message-Id: <20261211091341.34346-3-zhujia.zj@bytedance.com>
-X-Lms-Return-Path: <lba+26b1bbed1+3a6033+vger.kernel.org+zhujia.zj@bytedance.com>
-References: <20261211091341.34346-1-zhujia.zj@bytedance.com>
-In-Reply-To: <20261211091341.34346-1-zhujia.zj@bytedance.com>
-To: "Andrew Morton" <akpm@linux-foundation.org>, 
-	"Lance Yang" <lance.yang@linux.dev>
-From: "Jia Zhu" <zhujia.zj@bytedance.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-Content-Type: text/plain; charset=UTF-8
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 00/20] Add Counter delegation ISA extension support
+To: patchwork-bot+linux-riscv@kernel.org, pjw@kernel.org
+Cc: linux-riscv@lists.infradead.org, will@kernel.org, acme@kernel.org,
+ anup@brainfault.org, irogers@google.com, robh@kernel.org,
+ mark.rutland@arm.com, jolsa@kernel.org, krzk+dt@kernel.org,
+ james.clark@linaro.org, namhyung@kernel.org,
+ linux-arm-kernel@lists.infradead.org, conor@kernel.org,
+ linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ devicetree@vger.kernel.org
+References: <20260807-counter_delegation-v9-0-58658104e487@meta.com>
+ <179680500590.1711737.8437743032289997375.git-patchwork-notify@kernel.org>
+Content-Language: en-US
+From: Atish Patra <atish.patra@linux.dev>
+In-Reply-To: <179680500590.1711737.8437743032289997375.git-patchwork-notify@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-When hung_task_sys_info is unset, check_hung_uninterruptible_tasks()
-adds SYS_INFO_LOCKS before calling sys_info(). The nonzero mask bypasses
-the sys_info(0) fallback, so kernel_sys_info is ignored on hung task
-reports and before panic().
 
-Expose sys_info_get_mask() and resolve the default mask before adding
-the legacy bits.
+On 12/9/26 12:30 AM, patchwork-bot+linux-riscv@kernel.org wrote:
+> Hello:
+>
+> This series was applied to riscv/linux.git (for-next)
+> by Paul Walmsley <pjw@kernel.org>:
+>
+> On Fri, 07 Aug 2026 01:08:55 -0700 you wrote:
+>> This series adds the counter delegation extension support. It is based on
+>> very early PoC work done by Kevin Xue and mostly rewritten after that.
+>> The counter delegation ISA extension(Smcdeleg/Ssccfg) actually depends
+>> on multiple ISA extensions.
+>>
+>> 1. S[m|s]csrind : The indirect CSR extension[1] which defines additional
+>>     5 ([M|S|VS]IREG2-[M|S|VS]IREG6) register to address size limitation of
+>>     RISC-V CSR address space.
+>> 2. Smstateen: The stateen bit[60] controls the access to the registers
+>>     indirectly via the above indirect registers.
+>> 3. Smcdeleg/Ssccfg: The counter delegation extensions[2]
+>>
+>> [...]
+> Here is the summary with links:
+>    - [v9,01/20] RISC-V: perf: fix resource cleanup on driver probe failure
+>      (no matching commit)
+>    - [v9,02/20] RISC-V: Add Smcsrind and Sscsrind ISA extension CSR definitions
+>      (no matching commit)
+>    - [v9,03/20] RISC-V: Add Smcsrind and Sscsrind ISA extension definition and parsing
+>      (no matching commit)
+>    - [v9,04/20] dt-bindings: riscv: add Smcsrind and Sscsrind ISA extension descriptions
+>      (no matching commit)
+>    - [v9,05/20] RISC-V: Define indirect CSR access helpers
+>      (no matching commit)
+>    - [v9,06/20] RISC-V: Add Smcntrpmf extension parsing
+>      (no matching commit)
+>    - [v9,07/20] dt-bindings: riscv: add Smcntrpmf ISA extension description
+>      (no matching commit)
+>    - [v9,08/20] RISC-V: Add Ssccfg extension CSR definition
+>      (no matching commit)
+>    - [v9,09/20] RISC-V: Add Ssccfg/Smcdeleg ISA extension definition and parsing
+>      (no matching commit)
+>    - [v9,10/20] dt-bindings: riscv: add Counter delegation ISA extensions description
+>      (no matching commit)
+>    - [v9,11/20] RISC-V: perf: Restructure the SBI PMU code
+>      https://git.kernel.org/riscv/c/2d54bac9e935
+>    - [v9,12/20] RISC-V: perf: Modify the counter discovery mechanism
+>      https://git.kernel.org/riscv/c/d03059d2681d
+>    - [v9,13/20] RISC-V: perf: Add a mechanism to defined legacy event encoding
+>      https://git.kernel.org/riscv/c/e0cbd78868fe
+>    - [v9,14/20] RISC-V: perf: Implement supervisor counter delegation support
+>      https://git.kernel.org/riscv/c/14e7a76e9638
+>    - [v9,15/20] RISC-V: perf: Skip PMU SBI extension when not implemented
+>      https://git.kernel.org/riscv/c/0a44572cfe1f
+>    - [v9,16/20] RISC-V: perf: Use config2/vendor table for event to counter mapping
+>      https://git.kernel.org/riscv/c/9ef0496c5dfe
+>    - [v9,17/20] RISC-V: perf: Add legacy event encodings via sysfs
+>      https://git.kernel.org/riscv/c/b2fb86c9da47
+>    - [v9,18/20] RISC-V: perf: Add Qemu virt machine events
+>      https://git.kernel.org/riscv/c/8aed2e9fc76e
+>    - [v9,19/20] tools/perf: Support event code for arch standard events
+>      https://git.kernel.org/riscv/c/13c07cf38645
+>    - [v9,20/20] tools/perf: Add RISC-V CounterIDMask event field
+>      https://git.kernel.org/riscv/c/b06114f8e746
+>
+> You are awesome, thank you!
 
-Fixes: 03ef32d665e8 ("sys_info: add a default kernel sys_info mask")
-Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
----
- include/linux/sys_info.h | 1 +
- kernel/hung_task.c       | 3 ++-
- lib/sys_info.c           | 7 ++++++-
- 3 files changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/include/linux/sys_info.h b/include/linux/sys_info.h
-index a5bc3ea3d44b3..1876d92a7efea 100644
---- a/include/linux/sys_info.h
-+++ b/include/linux/sys_info.h
-@@ -17,6 +17,7 @@
- #define SYS_INFO_ALL_BT			0x00000040
- #define SYS_INFO_BLOCKED_TASKS		0x00000080
- 
-+unsigned long sys_info_get_mask(unsigned long si_mask);
- void sys_info(unsigned long si_mask);
- unsigned long sys_info_parse_param(char *str);
- 
-diff --git a/kernel/hung_task.c b/kernel/hung_task.c
-index 701abcd0e6e90..74b504bc1e542 100644
---- a/kernel/hung_task.c
-+++ b/kernel/hung_task.c
-@@ -317,7 +317,6 @@ static void check_hung_uninterruptible_tasks(unsigned long timeout)
- 	struct task_struct *g, *t;
- 	unsigned long this_round_count;
- 	int need_warning;
--	unsigned long si_mask = hung_task_si_mask;
- 
- 	/*
- 	 * If the system crashed already then all bets are off,
-@@ -368,6 +367,8 @@ static void check_hung_uninterruptible_tasks(unsigned long timeout)
- 			this_round_count);
- 
- 	if (need_warning || hung_task_call_panic) {
-+		unsigned long si_mask = sys_info_get_mask(READ_ONCE(hung_task_si_mask));
-+
- 		si_mask |= SYS_INFO_LOCKS;
- 
- 		if (sysctl_hung_task_all_cpu_backtrace)
-diff --git a/lib/sys_info.c b/lib/sys_info.c
-index f32a06ec9ed41..9e154dad3c132 100644
---- a/lib/sys_info.c
-+++ b/lib/sys_info.c
-@@ -160,7 +160,12 @@ static void __sys_info(unsigned long si_mask)
- 		show_state_filter(TASK_UNINTERRUPTIBLE);
- }
- 
-+unsigned long sys_info_get_mask(unsigned long si_mask)
-+{
-+	return si_mask ? : READ_ONCE(kernel_si_mask);
-+}
-+
- void sys_info(unsigned long si_mask)
- {
--	__sys_info(si_mask ? : kernel_si_mask);
-+	__sys_info(sys_info_get_mask(si_mask));
- }
--- 
-2.39.5 (Apple Git-154)
+Hi Paul,
+I have sent a v10 based on riscv/for-next that you can apply directly 
+after dropping the existing patches.
+If it is too much hassle, please let me know. I can send the fix commits 
+for appropriate original commits that
+you can squash as well. Please let me know whatever you prefer.
+
+Thanks for rebase and queuing the patches!
+
