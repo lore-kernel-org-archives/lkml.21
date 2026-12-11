@@ -1,54 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996277;
-	b=fbHzYmcBElzZKVJTqQDs1O/XP0SFlhwkdQhe5PPwVq4d0JDs08GGsUWM0OPZ87OT9UZm
-	 qJ5mUCxOj62QjxyaUHJ1eOWpWooRfySnS/bSX6Wymm+7O0KKmz1LsIx6FQ7X9IJibaOe3
-	 fxvBH30nFYrq/ECAZvJG0EbER+sNitz+jJo7XM2SjZ4xAmMEKH6r2b+PeJHnqplrCIxXG
-	 nvf3KBTqGTMAsYhH+3O+nxzN1WNVfocMtptNMfO1MBptYhWZkPb0xJ3+kkDkaW5y5Tw1v
-	 NGSFVGaAwel0vUX1oa/C203J+YA2azDW3jp34Z0qABhmesWpbgnVqehcLxE/o5ClLxw==
+	t=1796996289;
+	b=FFVCVPAq5b57Yuz1gZ+W3D2IsQUfUy4KcfwMa5F857SYWC84a58fWjbhvNelMRoNgN+9
+	 fxUzV7nu9JmCPE2B0tnmzgO5yuuvhm+DtVxFx8EphVOlC8FKlZt0GQGfpYalVsx/eomox
+	 a3WGFjB9f5Dc0hu+2PuYW5gDWvnOufLD//+Bn8ApYgNv0fE4koJAFHzO/hitWJA6h8NGq
+	 ItSpoBUXWzzGGa62TkwLhzaeqrQFnx3pw+3af70eoS27cQsyIibMv/zX0auWNzsJto/p2
+	 1tCeydPWi8aww0HiLm9OXbd/zGx23LIJ24pJLkphE9VHMk9oQJkSLy03MkLnOZBA+PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996277;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Stat-Signature:X-Spam-Status:
-	 X-Session-Marker:X-Session-ID:DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=BK+xC10CvNZ4tsyF9JOBVevFB4JMLcg6bBvvAUyxYRg=;
-	b=BBmIGo63vHYFJAtOlclJtIf3lgn6vYwddVA/If1+UxC5a2cc2RrRUyRJ952P6oznPGyf
-	 wUd2p5mXda3HrFehrQCLe3ok+HT5T0+FEbm4kpz8YuYmlrFQLBdRzR9Ls8AlxB6Wk8EPP
-	 q4CDXI8hu0+Q7eVs4x3Vw4EMPV7tlBrkSrCkzpYu3t4mlvdCA5WLjDS+gNNSP233BnPMY
-	 98kFT8fks8ojIt0skboRb0Sdac5RlbcybFTdH+6rKO/gq5+9ogSSTOfm3vHMcRhd9PVvi
-	 UyxdWpsMVfi5R+v+Mi3wWuDIyCAt3SXz+S6LpPY0Q/o9BbOcENrdSynjbBQ22kRfWQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996289;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=WjxI2KCbdgrtz4vKUO6DnYTLw/+uxyKTCuE+CFNL9Bc=;
+	b=o3PZ3su31sN0p0ZdHv175dQM/4AdaQgvd9kRunvUdm6RwYXdnI7FhXtaBpezieqZe6Py
+	 rDz1RccBSp2iSoStuDZhEukJq7vq7gutdswwwt7+6otfkknvnebmVQls01RSGh0u63JIq
+	 tKbAW+ZBDh7pCcEmnUtOZm6Z30xDUPQn1YqPIENc1AqYCb/5GMeH6WbfrCOJh0nlioUFL
+	 QnKcWq73FATSlNUIYB03mMAPwLHNCyPMtOtBFIyw+8RWZ8TTWOgNktmBuKHGKHoJwhr6n
+	 k3PlNyMbS6aTvEadhVAAaiqOZ+IZJwk/sxJZVN3yN4Iw4sCn1cyxuoM4km+6x2isrmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=XrdEtPb6;
-	arc=none smtp.remote-ip=216.40.44.16
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sNvoE89W;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C49A606A327
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:37:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C49A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81301606A329
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:38:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81301606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=XrdEtPb6
-Received: from omf05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id D325DC0A09;
-	Fri, 11 Dec 2026 13:37:48 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf05.hostedemail.com (Postfix) with ESMTPA id 209C620011;
-	Fri, 11 Dec 2026 13:37:47 +0000 (UTC)
-Date: Fri, 11 Dec 2026 08:37:45 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: LKML <linux-kernel@vger.kernel.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Mark Rutland <mark.rutland@arm.com>, Karl
- Mehltretter <kmehltretter@gmail.com>
-Subject: [for-next][PATCH] tracing: Keep preemption disabled until the
- recursion bit is cleared
-Message-ID: <20261211083745.539aa8df@gandalf.local.home>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sNvoE89W
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cdece95eca4so346472a12.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:38:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796996288; x=1797601088; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WjxI2KCbdgrtz4vKUO6DnYTLw/+uxyKTCuE+CFNL9Bc=;
+        b=sNvoE89WzZsunfWWqc2ZrPNS4ucMJpZ+N/bvaT1VIC474qf2poZ3kxANUCBd+y2v0y
+         z8x4peDHHhFgcX5U+aT0kadRr0JFpj6ONG40vsFsuCKxjy2ht4YiRA2LUvl60LkLKFpV
+         MwFMjm6c8fp3d8vyXvepJZDkOyaHVGo9miMsOME2OHAbMuuku+O7mvqMfqZENl9pws1+
+         ez5Naq9vXkz5aGGXzctlm1GGf8NdtoHwQLJks45uoWLigMUq//JB2OX4kQoWAPMHX5Xx
+         Ta0GvyuZ4+GKJ+urBsfMKnLOBFw2szPxPhar53lrGDJHPw33dQh+hW6z72mVoTyGD+ct
+         Sf1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796996288; x=1797601088;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WjxI2KCbdgrtz4vKUO6DnYTLw/+uxyKTCuE+CFNL9Bc=;
+        b=TkuGuKl5GM4FtRLjir2xq4pkbVnubqCdj/zMTxou/e/dgBMhRFquMYOC1BhZ08Hjxk
+         IQiQtnLHgHp30BXeiPUaSTVNs+LHBnWASJ0A93/daY3slHY3YSXdoRoReg6N0KrTmhvg
+         V6qMvu5TFPAIyZpVFS6l/VmnpzOykUcWBQzJnV7+32VrJvM/0yRQCT3yAAPn9aSmlMwX
+         SQ+7gJlV7xgGiDGw7oU4h2F94X0D2RHA1BJDE+rT8N42hsNeEFMbSlxIZpzFH07hRaQa
+         Qm2EDrYxLBhv0jafILx+NWhp7MBkzSnee7tIJV6SJmyXDWmt5PsW8NHPcJx/MbE0+IOg
+         tlKQ==
+X-Forwarded-Encrypted: i=1; AL+hErEZzCTCqOaMTmSVJim8uCRbwMHbMVwYnxTJNYJEwi9gAVoQrylNc2YLDN5Tqf0qJFpuBIpnDW7JZ5ssB5k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Ohl8F49qazUUt+KEqZZ9mRuZUk+4t4DK7yaBc8aSGRvfbvINm
+	k0aLNMeqetaWk3R+TU6q3X8b4WMvIVaX+c2qb5jHixLz6BOTj2/HtFUi
+X-Gm-Gg: AZFdTZcxwnXsk3vFoGiuBAKFlwA9ZdNvEvuNp7KIgiZplizqcSh2kq7vCriKz4lJfor
+	cwA7s0lOrhnxdHnw/pIateClbggMnMetIsY+iI273n5UU3P3/SoJWjs+vFMyKRuhAwmTaNqe9VN
+	bPuVqqoxfthpQvQjNAVGiAZoYVveWqUFxtbEbAc6e/sEqYDkdTxanriZLRZAtx5cRCBrWL9VDAS
+	RLGxUFzWl0aO6kzl9hflfUpzh9egVnNA+sxjeH9KQWRzVf/5sqWv0MqhbV7/dkU55G7JG7JpYt5
+	jtVGNR90hqf4Ggt1GYgKxEc3AHPl9GtAEFu51IVlq/kctb2+cVzXTJM0mEJOj0GkZI51vgPTqSy
+	WDaEwKGl8QOqljAI4KaGKMCVJ+jxAoWDcmcqh7RnEbjUFDCQ08NTBIvqLKdjh8Rrx55tZMFqPxs
+	ixD+J+cns3t/gAcXSwVaMJTxH4aEVAqvhmSbBqV4MUwtzT0ktn8utDHmMBE4eSGJSW1kv/+DwrA
+	ZMjQN/WVM+8EOSteeG3X3JMteLsejYkp0t0vt7vLNZXFwDkDlIAt6jx+GsNvjPHBVQYZo1GbS5L
+	DXjG/sZ7iR5WxG0HSA0S9pRu/Bjlq76RxigtC9FL4G2TXL/968Rk6tKF89kpHepYgHwZ3uwQGlP
+	fQ/eAsabysqFS49phvNkPYBNSFVMu
+X-Received: by 2002:a05:6a21:328c:b0:3e2:7030:9080 with SMTP id adf61e73a8af0-41f31e89eb7mr2742867637.47.1796996287687;
+        Fri, 11 Dec 2026 05:38:07 -0800 (PST)
+Received: from localhost.localdomain ([2405:201:301c:f8cd:2945:4431:52dc:4728])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195cab41esm1684170a12.27.2026.12.11.05.38.01
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 11 Dec 2026 05:38:07 -0800 (PST)
+From: Aryan Sinha <sinha.aryan03@gmail.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Tzung-Bi Shih <tzungbi@kernel.org>,
+	Benson Leung <bleung@chromium.org>
+Cc: Sean Wang <sean.wang@mediatek.com>,
+	Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>,
+	Chen-Yu Tsai <wenst@chromium.org>,
+	devicetree@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	chrome-platform@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Aryan Sinha <sinha.aryan03@gmail.com>
+Subject: [PATCH v2 0/3] arm64: dts: mediatek: Add MT8189 Skywalker based Tarkin Chromebook
+Date: Fri, 11 Dec 2026 19:07:40 +0530
+Message-ID: <20261211133756.18950-1-sinha.aryan03@gmail.com>
+X-Mailer: git-send-email 2.46.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,87 +108,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout04
-X-Rspamd-Queue-Id: 209C620011
-X-Stat-Signature: 19qr9cbz37ae39i8h86c7qucy1e6rs93
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+z0UDhIKotF1gDlQG9zN5YY03gl9sCPKk=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=BK+xC10CvNZ4tsyF9JOBVevFB4JMLcg6bBvvAUyxYRg=; b=XrdEtPb6XoOwN1zlRYRqzrP4c6wlZPIEa4IggKAJjJuBn4ghOH6gxp+f7yb29jtt1gxBm4zrAAvnPunH0I9q5dc6QEEbHDjLmjuMKEsukNbpfyH6NZd+tpDIGVt/DD4l+OzBAuQBFiFNfaWqs6bJqtBih/dccFSqSCqDKz632AI=
-X-HE-Tag: 1796996267-508945
-X-HE-Meta: U2FsdGVkX1/MEgrd5yQSoCYy3hDjPevF13v9qtMoEex1VJIPJDMroiCmmsjdH/YzztkucgG4bnyeZxtuvFawZ7NV6oq6DAncYC2jqLE3Z24LLleK0vo0XUCbOqnG3uXOIxLAMKy/3RXYlwklKV3SF625R7O+oPsnmcfZ6l52orhsE+WpZTHkmcZNzoyebSX1Pf7e0tP4C8gzWJxGGA8O9wmAOw3r2jFF6nM2K4a9QyCMda3wjv25VzPoOQHV1Ls/Etm9C84c3Cop48LoWXpvDYxyoHb0jrqD4MFkpVMMdfZl5q3aW+z7tBeq6lTd75YyPjOGx2AK8KJzPosP5OvlBicRqUSBTlTjoPRXRmmIIDguqkSNGC7b1CAHOzD5cU7b8ij7od5YSElSRW7+OEHNCGTT/w/VqiGSbfepJM5V1N/Bhrc+iI5n2zOR2rbf2bivyIY9jFwT4zfDpwlXlGsXff6gVQcSAcIAzw5inav48jBOeoo67/mjD+06EiCh8u0a
+Content-Transfer-Encoding: 8bit
 
+This series adds initial support for Google Tarkin Chromebook, which is
+ an ASUS Chromebook (CM1405,CM1406) based on Google's MT8189 (Kompanio 540) Skywalker platform.
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace.git
-ftrace/for-next
+This series adds Skywalker platform dtsi and tarkin board dts, and ChromeOS hardware prober for its
+second source trackpad.
 
-Head SHA1: 2b0ed53e8e7a48087cbe93f6689162039f24de4c
+Tested on an ASUS Chromebook CM1405
 
+This series is based on next-20261210 and depends on the Genio
+520/720-EVK series v4 [1] and its prerequisites.
 
-Karl Mehltretter (1):
-      tracing: Keep preemption disabled until the recursion bit is cleared
+Changes in v2:
+- Rebased on the Genio 520/720-EVK v4 series, which now has the SPI
+  nodes and the watchdog label, so those two patches are dropped
+  (Louis-Alexis)
+- The SPI binding was sent on its own and is now applied (Mark)
+- Picked up Rob's Acked-by on the Tarkin binding
+- Link to v1: https://lore.kernel.org/r/20261128141443.13065-1-sinha.aryan03@gmail.com
 
-----
- include/linux/trace_recursion.h | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
----------------------------
-commit 2b0ed53e8e7a48087cbe93f6689162039f24de4c
-Author: Karl Mehltretter <kmehltretter@gmail.com>
-Date:   Thu Dec 3 02:38:24 2026 +0100
+Aryan Sinha (3):
+  dt-bindings: arm: mediatek: Add Google Tarkin
+  arm64: dts: mediatek: Add MT8189 Skywalker platform based Tarkin
+  platform/chrome: of_hw_prober: Support trackpad probing on Tarkin
 
-    tracing: Keep preemption disabled until the recursion bit is cleared
-    
-    Function tracing can falsely reject callbacks for interrupt entry and
-    exit functions, such as irq_enter_rcu(), as recursive.
-    
-    trace_test_and_set_recursion() sets the recursion bit before disabling
-    preemption, and trace_clear_recursion() enables preemption before
-    clearing the bit. If the task is preempted in either window, a traced
-    scheduler function sees the bit set and uses the transition bit.
-    Tracing in an interrupt arriving during that callback then finds both
-    bits set and rejects the callback.
-    
-    Disable preemption right before setting the bit and re-enable it after
-    clearing the bit. Leaving the RCU and recursion checks before
-    preempt_disable_notrace() avoids touching the preempt count on rejected
-    calls.
-    
-    The preempt count helpers then run outside the recursion guard. They
-    must remain untraced, as preempt_schedule_notrace() already requires.
-    
-    Link: https://patch.msgid.link/20261203013824.72197-1-kmehltretter@gmail.com
-    Suggested-by: Steven Rostedt <rostedt@goodmis.org>
-    Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-    Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+ .../devicetree/bindings/arm/mediatek.yaml     |   4 +
+ arch/arm64/boot/dts/mediatek/Makefile         |   1 +
+ .../dts/mediatek/mt8189-skywalker-tarkin.dts  |  62 +++
+ .../boot/dts/mediatek/mt8189-skywalker.dtsi   | 453 ++++++++++++++++++
+ .../platform/chrome/chromeos_of_hw_prober.c   |   4 +
+ 5 files changed, 524 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dts
+ create mode 100644 arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi
 
-diff --git a/include/linux/trace_recursion.h b/include/linux/trace_recursion.h
-index e6ca052b2a85..95c3a066dab7 100644
---- a/include/linux/trace_recursion.h
-+++ b/include/linux/trace_recursion.h
-@@ -149,12 +149,12 @@ static __always_inline int trace_test_and_set_recursion(unsigned long ip, unsign
- 		}
- 	}
- 
-+	preempt_disable_notrace();
-+
- 	val |= 1 << bit;
- 	current->trace_recursion = val;
- 	barrier();
- 
--	preempt_disable_notrace();
--
- 	return bit;
- }
- 
-@@ -163,9 +163,9 @@ static __always_inline int trace_test_and_set_recursion(unsigned long ip, unsign
-  */
- static __always_inline void trace_clear_recursion(int bit)
- {
--	preempt_enable_notrace();
- 	barrier();
- 	trace_recursion_clear(bit);
-+	preempt_enable_notrace();
- }
- 
- /**
+-- 
+2.46.0
+
