@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981313;
-	b=E9nmROCNdgYmBxQSQQ24xDDXhm5blpXkRhijIxKEihIcP0aFugB97nrGqqNW+elYL+/j
-	 Fy/2TUWn4pKlVh9pfE9jOr1jRYFzK3Qu2l5SNoH75L6isWMGqneRNyL05ME63Mzk/ppLS
-	 JSdAw8tISyGaToknHxHJPwam/pLL9WA9B7PGqg+9rLanNEri8JMYIqLcMOSlOD/b0okHv
-	 0BmF3OLsBlL6BM0HmNiQpkOufNfcm7ju7eUYUX0PjcRw6QzFLeQP0at0FojQFLB14UkiT
-	 8Zhp3fafQNZ+Mr3Y4vVR+fzXmDG3GjMJI/zOVDxngTybtyOFK1zfbMlZcqJNVZB0m5A==
+	t=1796981320;
+	b=Figa038KMuGi7vB1gFbdi/+/tVfhVSosxyPo4zhkYejUJAbA7U9dgdUQs0JUlMs4KSvu
+	 +gNvBiZnFP/FqrFYudUaALhWw/nxzqvisoJilvTytLNtQZTUe6tcvOpZJh9uUNUa7CFXd
+	 1LkSvuI4clZmghcZLnXNRHiQnRCfT685btM7dCPMDmbVZI3qeMqEOr5B50jS4uO0M2GrX
+	 zr+cPL31eU3IEUy91tpXJQC1vjf/1BD4jSee7ACMxKnjLrQLCnnHPZgG6lvlRPj/CeQl2
+	 HFKvgnj+PdVK93vjmm/bGgH9PSiYtTNKa/wLlCZlVLxNXWMstRMXxpNVD6j51eW+61Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981313;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=qH9HbK5KpMGkJJFCRGaRAqJawbiB7rVwTy9LSJ/Z9sE=;
-	b=EYiUzQ+PR9p4S3OVN1yH333TzTuLyJNHqbgKsZdmrCDlMcmMwRo8W6udmJY7YYgTY5Iq
-	 PHSZO6F5TYFNWuFLKAynqwyh+otgVgOy/pQo3SLpGkSxPUfZ35jz9xGLoIKmCFBwqCCHP
-	 Uvi2jh8j37tS9vEuu2qGSr+8Ww8yyaVoRxtkakw20H3eNXk12KcCHsCSC6Ne7jpegJeZd
-	 4xv/6aECbPOGeyau3BKnVrEXy1ywboAq78CFPAdr94sCfNcxu+YU42r0/ma6cj3znUAmC
-	 cz9ScDe0G/VeMGI/keDe0L8epTZi7yzJVV5gZs8qlAmbp1t6nY8nq/QhzoJOyTgqTsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981320;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=D12wOb3NlCoZutL9lPt46FyKeEu6TwWZd1/nKM+QUk8=;
+	b=292dTFuLfYw5R4sy0tSApAGoDQlueZrX+VA8usOpj6/aCp1yddz6usXEW0BndMCem2pJ
+	 qLaqCx6dc8amAIn7E0Lez48bUW/XIQA7ccda1XXSm48wybF8aOqhNb2A/8Ozxdwu8+i3E
+	 BeaM5fMyP/OoRTDB9Lpvla8gHdmtej/z3naqYlfq64k7N0e1Wp6Xbx3zYxuHgwOl9jDvw
+	 Xjhfb5Qz9MobTBg7esPvNJOrzmn/7KfLegIqtoe1+vZM88mc4yjD7LQn4Wq9VC3qssY6H
+	 4HPbGHYIjvObsBoP9dvZM51a9e+l1vdIbjnN+6ThX6IF+7sorfPZ64NXf/PnZNOiuZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mSrkxZNN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pjY5gekX;
+	arc=none smtp.remote-ip=95.215.58.6
+Received: from mta1.migadu.com (out-6.mta1.migadu.com [95.215.58.6])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E4F3606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:28:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 503DC606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:28:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 503DC606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mSrkxZNN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29C5E1F0093B
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:28:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796981313;
-	bh=qH9HbK5KpMGkJJFCRGaRAqJawbiB7rVwTy9LSJ/Z9sE=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=mSrkxZNNxpJqa9Fe5mHbx2JieJFFo3AvFULZTqor7OgApOZe3DwazoNHyauHNi7rA
-	 emJohFNCCB0q5CcGDBbOpJcqNm1XuARGI/myDA5n/LCAKMO7ipWst7EFsav2ZFLIoc
-	 S9amYuZxplF5um3/E1UMogwBg3B847tT+iJhIS+dkgiE54xYIC3vpG2OdK/QHI60Tf
-	 +8DwYmofbHW8vJtpOnmRUL+YeI+6lGmIvxxVJXgynmt8VQgWkAGRVUn2ooTSuAMa8O
-	 bdQ7ZLlHxXXQQzBNDefhvOA37KJ/aLbeHvjUTZhvAws9eT++w0gRmJY1aJoccJoviQ
-	 p1Z656QAU9vyw==
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6bc91681ccbso744558a12.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:28:33 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFkeBskV4ynaJEI+mZtAbIQjUxqU6M5bc9xt7ysPdsV0XAfB3mNUflQfsaDVnmR1nNOM99ZlH0f1pTYGrU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFXT1iNl2LT6ufDw+3clULvCVsqqwWlB/LrM6FOkw7PxhfY9pV/
-	wEYl4hvygB1I59GNimme2oOwCJY2XijrxclMEGDuiz+znyRPjDE/sfA6/O3ODmNSotw0QandoYm
-	EaLMSSEUFNKY+iufkIgboW3/cpppizYg=
-X-Received: by 2002:a05:6402:13cb:b0:6bc:4863:5704 with SMTP id
- 4fb4d7f45d1cf-6c16d360ec2mr1315974a12.31.1796981311761; Fri, 11 Dec 2026
- 01:28:31 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pjY5gekX
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=hFk2aLj9Hu6MO6sKgFeWhNuqsLfXAIOpfeGpD4RxAMc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796981317; v=1; x=1797586117;
+ b=pjY5gekXOIHPKO8VP3YZ6/55ZBQrRNi32/mYa+JUT4et3re4TjgaOV8z6VTiagkmVbj7QxO1
+ RZNU1T6GkvkG7WPMMbv+byuQ1kHjou211q8pAlms28+Bpdl1yLQTGpy9HED4L2HnCJf3PAWbcRq
+ jmPofddizcjlA2ibjsJnWsBY=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 68036b9430307d9e;
+	Fri, 11 Dec 2026 09:28:36 +0000
+X-Mizu-Trace-ID: 68036b9430307d9e
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <1ff6f4f1-3fbb-48be-a319-c013416cb572@linux.dev>
+Date: Fri, 11 Dec 2026 17:28:26 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,158 +58,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203025641.2002830-1-chenhuacai@loongson.cn>
- <77279163261f17aff1ced93152c4ca5d68102c85.camel@xry111.site>
- <CAAhV-H6=h-7bi=t9AqOyVK0xbuOY66qXYazWiPqWLpnc-S_6Eg@mail.gmail.com>
- <cd076e4f-5bdf-98ee-3074-3c0f51d1dd64@loongson.cn> <091ad7fd9efa362f0983d69096212c6509b0e9f9.camel@xry111.site>
-In-Reply-To: <091ad7fd9efa362f0983d69096212c6509b0e9f9.camel@xry111.site>
-From: Huacai Chen <chenhuacai@kernel.org>
-Date: Fri, 11 Dec 2026 17:28:18 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H7Ddf3dQUra33BPsckHEGvzbe-G4V9AMoZrSGMpXQOyQg@mail.gmail.com>
-X-Gm-Features: Aa3M54q4DPRodeB83cwstB6l2-8ISvHY_iDsMb-SkbjzKQ76qUFj6J4aWW6gqGU
-Message-ID: <CAAhV-H7Ddf3dQUra33BPsckHEGvzbe-G4V9AMoZrSGMpXQOyQg@mail.gmail.com>
-Subject: Re: [PATCH] LoongArch: Detect WriteCombine (WUC) instead of config
-To: Xi Ruoyao <xry111@xry111.site>
-Cc: zhangtianyang <zhangtianyang@loongson.cn>, Huacai Chen <chenhuacai@loongson.cn>, 
-	loongarch@lists.linux.dev, Xuefeng Li <lixuefeng@loongson.cn>, 
-	Guo Ren <guoren@kernel.org>, Xuerui Wang <kernel@xen0n.name>, 
-	Jiaxun Yang <jiaxun.yang@flygoat.com>, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/memcontrol: migrate lru_gen mm for every task in the
+ taskset
+To: Andrew Morton <akpm@linux-foundation.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Tejun Heo <tj@kernel.org>,
+ =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: Muchun Song <muchun.song@linux.dev>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Barry Song <baohua@kernel.org>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Yu Zhao <yuzhao@google.com>,
+ Miguel Ojeda <ojeda@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Steven Barrett <steven@liquorix.net>, Suleiman Souhlal
+ <suleiman@google.com>, "Jan Alexander Steffens (heftig)"
+ <heftig@archlinux.org>, Brian Geffon <bgeffon@google.com>,
+ linux-mm@kvack.org, cgroups@vger.kernel.org, llvm@lists.linux.dev,
+ linux-kernel@vger.kernel.org, Ridong Chen <chenridong@xiaomi.com>
+References: <20261211071357.3145640-1-ridong.chen@linux.dev>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <20261211071357.3145640-1-ridong.chen@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi, Ruoyao,
 
-On Sun, Dec 6, 2026 at 1:49=E2=80=AFPM Xi Ruoyao <xry111@xry111.site> wrote=
-:
->
-> On Fri, 2026-12-04 at 09:42 +0800, zhangtianyang wrote:
-> > HI, Ruoyao
-> >
-> > =E5=9C=A8 2026/12/3 =E4=B8=8A=E5=8D=8811:09, Huacai Chen =E5=86=99=E9=
-=81=93:
-> > > On Thu, Dec 3, 2026 at 11:08=E2=80=AFAM Xi Ruoyao <xry111@xry111.site=
-> wrote:
-> > > > On Thu, 2026-12-03 at 10:56 +0800, Huacai Chen wrote:
-> > > > > PCIe host controller from Loongson-3B6000/3C6000 and newer revisi=
-ons
-> > > > > of LS7A2000 supports WriteCombine (WUC) now.
-> > > > We've accidentally enabled WriteCombine in AOSC OS kernel configura=
-tion
-> > > > and we still observed display artifacts with AMD GPUs and crashes w=
-ith
-> > > > Intel GPUs on 3B6000/3C6000.  I don't think this is real.
-> > Thanks for the report. The symptoms you observed with WriteCombine enab=
-led
-> > are real =E2=80=94 but they are not evidence that WC is broken on Loong=
-Arch. We have
-> > root-caused this class of issues on 3C/D6000.
-> >
-> > x86 write-combining (PAT WC type) comes with architecturally documented
-> > drain events (Intel SDM vol.3A =C2=A711.3.1): LOCK-prefixed instruction=
-s, reads/
-> > writes to uncached memory, interrupts, SFENCE/MFENCE =E2=80=94 all flus=
-h the core's
-> > WC buffers. Note that every atomic RMW on x86 is LOCK-prefixed (lock xa=
-dd/
-> > cmpxchg, or implicitly-locked xchg) =E2=80=94 there is no un-locked ato=
-mic RMW on
-> > x86 at all. So every mutex/atomic handoff in userspace incidentally dra=
-ins
-> > WC buffers, and the kernel doorbell MMIO write (a UC access) drains the
-> > submitting core before ringing. Mesa therefore never needed explicit fe=
-nces
-> > except in tight same-function windows (e.g. the mfence in the amdgpu
-> > user-queue submit path).
-> >
-> > LoongArch expresses WC via the page-table MAT field as WUC (weakly-orde=
-red
-> > uncached). Now, the hardware implements the fine-grained dbar
-> > hints, so ordering-class barriers do what they say =E2=80=94 and nothin=
-g more:
-> >
-> >    - C11 release/acquire compile to ordering-class "dbar 0x12/0x14";
-> >    - atomic RMW lowers to amadd_db / LL=C2=B7SC with "dbar 0x700" (LL/S=
-C
-> >      same-address barrier);
-> >    - none of these drain the WUC write-merge buffers;
-> >    - completion-class barriers (like dbar 0, i.e. kernel mb(); or wmb()=
- =3D
-> >      dbar 0x0a) guarantee the buffered writes are pushed out.
-> >
-> > For the issue you observed, the cause is that CPU writes to WC-mapped
-> > VRAM/GTT (command buffers, shader code, batch buffers) may still be sit=
-ting
-> > in the core's WUC merge buffer when the GPU is signalled =E2=80=94 eith=
-er by a
-> > doorbell/userq ring, or by another CPU whose release/acquire handoff do=
-es
-> > not drain the writer's buffer. The GPU then reads stale data: exactly t=
-he
-> > display corruption you saw on AMD, and the same structural failure appl=
-ies
-> > to the Intel driver stack. (Kernel-side LoongArch is mostly fine becaus=
-e
-> > device-facing wmb()/mb() are completion-class on LoongArch; the risk
-> > concentrates in userspace UMDs.)
-> >
-> > We prepared Mesa patches that add a completion barrier ("dbar 0", guard=
-ed
-> > by DETECT_ARCH_LOONGARCH64) at every CPU=E2=86=92GPU-visibility boundar=
-y.
-> >
-> > This kernel change is a forerunner and does not force WC on. The platfo=
-rm
-> > will carry one firmware bit indicating whether WC is supported/validate=
-d on
-> > that machine; actual enablement is deferred until the ecosystem
-> > (userspace fixes
-> > like the above, validation on 3B6000/3C6000) is mature; and it remains
-> > user-tunable
-> > =E2=80=94 LoongArch already supports the "writecombine=3D" kernel comma=
-nd-line option
-> > and CONFIG_ARCH_WRITECOMBINE, so distros and end users keep final say.
-> >
-> > So there is no forced behaviour change: default stays conservative, the
-> > firmware bit only opens the door when the platform is ready, and anyone=
- can
-> > override it locally.
-> >
-> > We believe WC is worth having on LoongArch =E2=80=94 the GPU performanc=
-e gap
-> > between cached-UC and WC mappings is significant =E2=80=94 and the righ=
-t path is
-> > to fix userspace, not to keep WC off forever. Other feedback and testin=
-g
-> > is very welcome.
->
-> I agree but the general policy of kernel is not to break the userspace
-> (even if the userspace only "happens to work").  IMO it's better to
-> change the CONFIG_ARCH_WRITECOMBINE option to tri-state (off,on,auto)
-> and explicit state "auto" can be only used if the userspace is fixed,
-> and "on" can be used if the userspace is fixed and the hardware is new
-> enough.
-Three kconfig values with three cmdline values produce nine
-combinations, I think this is too complex and unnecessary, so I remove
-the kconfig options and keep the cmdline.
 
-For "not break the userspace",  as far as I know, the IOCSR bit is
-written by BIOS, it will keep as 0 for a very long time even if
-userspace is fixed.
+On 12/11/2026 3:13 PM, Ridong Chen wrote:
+> From: Ridong Chen<chenridong@xiaomi.com>
+> 
+> mem_cgroup_lru_gen_attach() only looks at the first thread group leader
+> in the taskset and moves its mm to the destination memcg's lru_gen
+> mm_list.  This assumes a taskset contains a single process, which holds
+> for writes to cgroup.procs but not for writes to cgroup.subtree_control
+> on cgroup v2: cgroup_update_dfl_csses() migrates every process in the
+> subtree with a single taskset.
+> 
+> The other mms stay on the old memcg's mm_list, and mm->lru_gen.memcg
+> keeps holding a css reference to it:
+> 
+>   - "echo -memory > cgroup.subtree_control" offlines the child memcgs,
+>     but all of them except the one of the first leader remain dying
+>     until their processes exit.
+> 
+>   - "echo +memory > cgroup.subtree_control" leaves the new child memcgs
+>     with empty mm_lists, so their aging never walks the page tables of
+>     the processes they own.
+> 
+> Reproduce with 8 children of a cgroup, each running one sleeping
+> process:
+> 
+>    # echo -memory > p/cgroup.subtree_control
+>    # grep dying_subsys_memory p/cgroup.stat
+>    nr_dying_subsys_memory 7
+> 
+> and after "echo +memory", aging through debugfs lru_gen walks page
+> tables for only one of the 8 new children.
+> 
+> The mm owner is not necessarily the thread group leader either, e.g.
+> after the leader exits mm_update_next_owner() hands the mm to another
+> thread.  Visit all tasks in the taskset and let the mm owner migrate the
+> mm, so the check against mm->owner keeps each mm migrated once.
+> 
+> This was the only user of cgroup_taskset_for_each_leader(), remove it.
+> 
+> Fixes: bd74fdaea146 ("mm: multi-gen LRU: support page table walks")
+> Signed-off-by: Ridong Chen<chenridong@xiaomi.com>
 
-Huacai
+Hi all,
 
->
-> There's also a possible subtle issue even with the barriers fixed: in
-> Mesa we have:
->
-> #define p_atomic_cmpxchg(v, old, _new) \
->    __sync_val_compare_and_swap((v), (old), (_new))
->
-> This will be compiled to LL-SC (unless -mamcas).  I hope Mesa does not
-> use p_atomic_cmpxchg on device memory because our LL instruction has
-> unpredictable result with WUC (anything other than CC per the manual).
->
->
-> --
-> Xi Ruoyao <xry111@xry111.site>
+Sorry, this duplicates a patch Aveline Noir sent earlier for the same
+issue, which I didn't notice:
+https://lore.kernel.org/linux-mm/20261112-mglru-memcg-attach-fix-20261112-v1-1-4c3c707ba922@gmail.com/
+
+Please review that one instead.
+
+-- 
+Best regards
+Ridong
+
