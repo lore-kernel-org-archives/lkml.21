@@ -1,90 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796958170;
-	b=WkS867kbQvzDR7n/hfPqTf3V22Rsnqn8IMImM7dFli+yD+EFTgnw45GH+E5eycInkpua
-	 lW9YS65xArujf6/USgDtyBu7lRxi7/6K0xuehNs4E+Tv1UxZCbfTqid535JmM6swmlIrj
-	 zkxJu34kF78N3QAlQd8Kz59F1CIZpyht3I/TQ8LCYIPDCU28ofh1uM21RL27Hqn3TCbIx
-	 E8CVMsuHs4+dhOtkfqket58Lw7PIiueM2oJoXgKscpBthKqTOnApId2Ll5a72ono6UUol
-	 ItKc0CGLAsQQyMtatSsWTWFIIPvom0mfdi6ZHTWnaNJade2pQA13NRAWvkRwPEUFO2A==
+	t=1796958350;
+	b=PwdvZQfE62torma0bhY+2P7pwsA5tKiF5tchicggY7xiXAWv5NJ+sxqIv79I2UXYVTwj
+	 L+dlOsNmLw0/jfJntKW28TmPLUaV/mT66FWPMvnN0njG05wp1p2svDrMEoTNDu1rsDR79
+	 aemvpFA2urfIYb4otdTH+OS8jgEWNmnbJg75dZVhJPx46Mr5YDFdOBzpRm9OFCTvRG02A
+	 UYk0IGI+ywt8flSIC3VmSRtAg0wh+l6ZjVg1VfRIZEzxOUdZ+Jr0VBC+Plcz0BExvGgy7
+	 ztpRjZ6yLfC2tEqk7UuJXDne619QVXAK01+/wtllH1eFf20hjNaAECV0wIEhQPqA2hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796958170;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=/478DFGIQKR3mGUPKHmH7FR+X8TOw6d54XdkFI4eBNo=;
-	b=n6kO/aF3CoItxBDA9yHpX1ueeZsZsTklqubhEYHMRnrXeMjVVId/iEd0D9T38ZYOEKtP
-	 vyMjrQrhdFbAHQrkRjM7navmheP8CPJScScg0SmnYiwa1FAUMwcsCflloN6ni65TjobQ+
-	 7m2v5Q0hjNCK0ALbs80WzUrWbUq3qOLt9kuMAwsN71G1FdjkLjzc5fiB6w0Db+neIR+t6
-	 d+yjyzpi3IZHEs1v6fjUYqMKfExo2e5BUK97iwjxq0aLpjKIUMDJ+ojKrP2RZSx+nnfkF
-	 e3xjW0301aB7Ms0RZN0QghtfutlPqdN1bQxoWpE5CQGIuTaKxDjG6DqfLKiA5gigRcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796958350;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=pJbuZBtLlGWuXyvkytoZplC6xUIsIAyVm7S5klvyqEM=;
+	b=iC4HkguFtakxkvsSpVZsu86K/dYgmhgvAIOHngR6X1w+ki2loxhd0q/B+SbCmstkic6/
+	 hKdQY2Fv7e22EBZEkhVTM+II8s4WwMPkX4iwN+5pMPV0rsQUoGvi8HZkVncfx8bFLFsCO
+	 WeJWQ4WwjiHhODUknvKNivvzKJ+cWb255BNYrhkNUPHmOaWPox1Bz8Bi/tKTG3D0Q1TyZ
+	 g34bpswAeIefwsc08n9tmRy4Qk+Fkbcg/QqQf2ppxqJ3IyntnB/oP8/5XRNUaflbjtp2P
+	 XF6mIqA3pIAe72ERFe5uU+62YWa089OE5FcucNKFdaMFHjPJWRkhGIFNLSs6W+Ogphw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Pv1rmJqY;
-	arc=none smtp.remote-ip=209.85.167.41
-Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAC28606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:02:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAC28606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Pv1rmJqY
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c3a381c84eso278437e87.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:02:49 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C46AA606A31A;
+	Fri, 11 Dec 2026 03:05:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C46AA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796958168; x=1797562968; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/478DFGIQKR3mGUPKHmH7FR+X8TOw6d54XdkFI4eBNo=;
-        b=Pv1rmJqYNzC1vYGM+fa9nr1+xu0sUX8lm/uk7NFCmGzxdO0D+JWXcQSs6csBMrVSBQ
-         7NapjzIxtSJJI0Cb80fo49PFTuEBZh6rojg4+xLZRLGpa8LiWl4/8TDFi9mAdM29msMf
-         3y/kN5ouMIMWoeSkkE2/bANhAY21OmRXttSeE=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796958168; x=1797562968;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=/478DFGIQKR3mGUPKHmH7FR+X8TOw6d54XdkFI4eBNo=;
-        b=Lhs6NwDGs9e78l4GHuPJTKRkFVJKLZwZ8fAid2Luk+brgXPp4QGM8LqrnYFawqjxDN
-         A/yWX2uJAvxCMGVDwnsq6QaWrh3fQ02nCCpajwTmOM6Wv/v5YL+fK9ZfFgIPTUzMmbPv
-         nV3gmPuc4SvSbAJ2g0ToflO2ahC3GE6YIQW4UmQjh/pQ8Fq+t/X3qz+MZUQAajiGGC7B
-         6ME14aDLWcS0R3KmzL4n6v2zSEyd0Aqk1EcFwMAgXS88VACC7DK93ntRNVuKmeKU70he
-         V4xDnUnetvnppFY6t3vEpnVv3ORBm6VcBXNW90Vb2l+NLQ1Gh8OnUuYb4YJsYFFA3HbA
-         HN+Q==
-X-Forwarded-Encrypted: i=1; AL+hErFMT0bSXZ21wV+V72KWLfLKLsT/vg3jymwd1r8QTGBStNBSu+jxvbIqSp4S/9zuunWW1h3zrW0t1Ug1Cc8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGHPr42ejGuHKlIWRjuxavF0k635r6pcgQXSfUNjOy1gs3KQx8I
-	wFqVeABVJQEjhcU3jnfoDiDXmecgI4mUAWKjVN0ZHnNBf83bprrWe2dqdYkhWaF/2YZj0INc8+I
-	plwSemiGB
-X-Gm-Gg: AZFdTZdd9qAzRMMaSKCrCzaLoAZUb8offKYT+OuziDmSjLafri0DKJ5QxYU1GtV0wCP
-	UzqlN6PMTLasDIaSKgEPhDeaFrMXu3kvudp818WVPGOzzTJxVENOMYUSo0uWZzAcI+Ji3zjNRIk
-	aOOPd6ZD6Yqe6PqruhfFkINnOtR2z0up+A9oefHRv1JKGTUpzXYCkrnHZOxNTksxZPJ9Jw0hwEX
-	IQAidRKRrngzCuqYfsjNOQeSdTGJ4/N4lJDphgkVj/4IdBz51E3rDd1RjOqUBEMaQCcrZNd8y1N
-	bPfAouFpRQFA0rchgeZrB6s/Sao1gq1f5dbIeOyxwojNeVJEj7mrwFkfrqwlx7u+3cyBKnT55r6
-	GW24GP8n+cOLpO4OT2bZt6cKOHf06xFwl+z78myQkLt8rV/I/8tvtA1Yq/5rfDed/oflcIji7Rh
-	p4mvS7Z10A67A2x8cDK+GqCze4PsrsdUswj7aAct96SNt/mS4E6+RKnBxkGLpz3UAFJznGsoWki
-	SZZoYtg4KxH6QZ2eRXl450MrtYnq9XMj3d/QOTJ6OJpyE+ialn92Z2Jtva0wuS5c5PSMAMbE4ZS
-	Ruw1qrtq1s/J80x3f1UatcDhZs6AXFbSc3uuNS1Vl7x1AbsssWMngwJGIEcYf6Tcp4m/AKLPDTB
-	Xn53vrWY4E9t3ExT+yA==
-X-Received: by 2002:a05:6512:2343:b0:5c1:513b:5729 with SMTP id 2adb3069b0e04-5c505535774mr208790e87.51.1796958167549;
-        Thu, 10 Dec 2026 19:02:47 -0800 (PST)
-Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com. [209.85.208.173])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c504754476sm252955e87.4.2026.12.10.19.02.47
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 19:02:47 -0800 (PST)
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b02ef6d3fbso5231191fa.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:02:47 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFGiRrGPmaZhkwFh4hdEzfplNzwxXCU0Fa9x0ua+TyH59LW+BEqqhiJhGaFvHtKh9aTfaYyt4mYconfXD4=@vger.kernel.org
-X-Received: by 2002:a05:6000:481d:b0:4ac:f79a:28ab with SMTP id
- ffacd0b85a97d-4e33a13d530mr1891441f8f.8.1796957751525; Thu, 10 Dec 2026
- 18:55:51 -0800 (PST)
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=pJbuZBtLlG
+	WuXyvkytoZplC6xUIsIAyVm7S5klvyqEM=; b=R5YlrSocuTSYD1RYO9KXLYsjIK
+	njNxWfFPyNYqPqdKJjnAZXedNuCxqsDFVtSd0+8xWDWFfGVF0xi/ZuAzhSfW3xi1
+	eTH0Hy9FxqjFIHNbvh/sUWeekwWd4tKGrweLKrTr0HQFd9pjRczgOdDIV1eUT6/2
+	YTW5qZxMS6UQVameQ=
+Received: from q.localdomain (unknown [113.200.174.35])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkDGj8lwaBtrrLYiAA--.31937S2;
+	Fri, 11 Dec 2026 11:05:30 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: Tom Lendacky <thomas.lendacky@amd.com>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Subject: [PATCH] crypto: ccp - Reject PCI BARs that do not cover the register window
+Date: Fri, 11 Dec 2026 11:05:19 +0800
+Message-Id: <20261211030519.22853-1-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,414 +59,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207221902.1761867-1-dianders@chromium.org>
- <20261207141749.v3.4.I5cef580a62c86ba6c3465ad336fa509afbdf1476@changeid> <ebf9f2e6-31f0-4386-8ef0-dac028d82266@linaro.org>
-In-Reply-To: <ebf9f2e6-31f0-4386-8ef0-dac028d82266@linaro.org>
-From: Doug Anderson <dianders@chromium.org>
-Date: Thu, 10 Dec 2026 18:55:40 -0800
-X-Gmail-Original-Message-ID: <CAD=FV=WbuO4YEGARPcAKgEtjzRN8jvSwiB32h2ZeGNSbW3kL9A@mail.gmail.com>
-X-Gm-Features: Aa3M54qEOFDriIzEVf4EiAyiG5UUy6rXq0pK-pCyKDT2Gy9JhgL-tc1HxtsiRPc
-Message-ID: <CAD=FV=WbuO4YEGARPcAKgEtjzRN8jvSwiB32h2ZeGNSbW3kL9A@mail.gmail.com>
-Subject: Re: [PATCH v3 4/4] mailbox: goog-mba: Introduce the goog-mba mailbox driver
-To: Tudor Ambarus <tudor.ambarus@linaro.org>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, Lucas Wei <lucaswei@google.com>, 
-	Joonwon Kang <joonwonkang@google.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
-	Subhash Jadavani <sjadavani@google.com>, Peter Griffin <peter.griffin@linaro.org>, 
-	=?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
-	Brian Norris <briannorris@chromium.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
-	Kees Cook <kees@kernel.org>, linux-arm-kernel@lists.infradead.org, 
-	linux-hardening@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-samsung-soc@vger.kernel.org, Juan Yescas <jyescas@google.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BrQMCkDGj8lwaBtrrLYiAA--.31937S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxAryxur4UXr47XFy7Kry8Zrb_yoWrCw1rpa
+	ykAaySyry8trs8Wa1Iyw1Uua4Fg39a934SkFWUJ3s8Zwn3XFW8KrWakFy7CFn8tFWkAry3
+	tFWY9Fy7Wwn7JaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9ab7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26r4j6r4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x0
+	82IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGw
+	Av7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48J
+	MxkF7I0En4kS14v26r126r1DMxkIecxEwVAFwVW8GwCF04k20xvY0x0EwIxGrwCFx2IqxV
+	CFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r10
+	6r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxV
+	WUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG
+	6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_Gr
+	UvcSsGvfC2KfnxnUUI43ZEXa7IU8ivttUUUUU==
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUECWsau39NnwAAsu
+
+The devres conversion removed the PCI BAR length check from the CCP
+probe. Mapping a BAR can succeed even if it ends before the registers
+used by the driver. For PCI CCPv3, the register window starts at offset
+0x20000, so a short BAR can leave the first queue mask read outside the
+mapping.
+
+Record the required register span in each CCP version descriptor,
+including the last queue or configuration register and its access width.
+Check that the PCI BAR covers the span at the version's register offset
+before mapping it. Return -ENODEV if the BAR is too short for CCP.
+
+Fixes: 970e8303cb8d ("crypto: ccp - Use devres interface to allocate PCI/iomap and cleanup")
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+---
+ drivers/crypto/ccp/ccp-dev-v3.c |  4 ++++
+ drivers/crypto/ccp/ccp-dev-v5.c |  3 +++
+ drivers/crypto/ccp/sp-dev.h     |  1 +
+ drivers/crypto/ccp/sp-pci.c     | 14 ++++++++++++++
+ 4 files changed, 22 insertions(+)
+
+diff --git a/drivers/crypto/ccp/ccp-dev-v3.c b/drivers/crypto/ccp/ccp-dev-v3.c
+index 60a133e23e5f5c0597ed8430caec6f760881351d..3fb8c067f33ecbd47e63833e4e3b0d05eb63e7c6 100644
+--- a/drivers/crypto/ccp/ccp-dev-v3.c
++++ b/drivers/crypto/ccp/ccp-dev-v3.c
+@@ -585,6 +585,8 @@ const struct ccp_vdata ccpv3_platform = {
+ 	.setup = NULL,
+ 	.perform = &ccp3_actions,
+ 	.offset = 0,
++	.io_regs_size = CMD_Q_CACHE_BASE +
++			CMD_Q_CACHE_INC * (MAX_HW_QUEUES - 1) + sizeof(u32),
+ 	.rsamax = CCP_RSA_MAX_WIDTH,
+ };
+ 
+@@ -593,5 +595,7 @@ const struct ccp_vdata ccpv3 = {
+ 	.setup = NULL,
+ 	.perform = &ccp3_actions,
+ 	.offset = 0x20000,
++	.io_regs_size = CMD_Q_CACHE_BASE +
++			CMD_Q_CACHE_INC * (MAX_HW_QUEUES - 1) + sizeof(u32),
+ 	.rsamax = CCP_RSA_MAX_WIDTH,
+ };
+diff --git a/drivers/crypto/ccp/ccp-dev-v5.c b/drivers/crypto/ccp/ccp-dev-v5.c
+index dcd6aab51e4767fca9e36c80d26155303ec1b722..e155d3e5a093d7dfbeca2d476319620b37a5d11f 100644
+--- a/drivers/crypto/ccp/ccp-dev-v5.c
++++ b/drivers/crypto/ccp/ccp-dev-v5.c
+@@ -1115,6 +1115,8 @@ const struct ccp_vdata ccpv5a = {
+ 	.setup = ccp5_config,
+ 	.perform = &ccp5_actions,
+ 	.offset = 0x0,
++	.io_regs_size = CMD5_Q_STATUS_INCR * MAX_HW_QUEUES +
++			CMD5_Q_AX_CACHE_BASE + sizeof(u32),
+ 	.rsamax = CCP5_RSA_MAX_WIDTH,
+ };
+ 
+@@ -1124,5 +1126,6 @@ const struct ccp_vdata ccpv5b = {
+ 	.setup = ccp5other_config,
+ 	.perform = &ccp5_actions,
+ 	.offset = 0x0,
++	.io_regs_size = CMD5_CLK_GATE_CTL_OFFSET + sizeof(u32),
+ 	.rsamax = CCP5_RSA_MAX_WIDTH,
+ };
+diff --git a/drivers/crypto/ccp/sp-dev.h b/drivers/crypto/ccp/sp-dev.h
+index a83751cfd00603c609ce037d83bbad39d7e87387..4bf7d6281a43d6aaf3933445ac85011a454ac783 100644
+--- a/drivers/crypto/ccp/sp-dev.h
++++ b/drivers/crypto/ccp/sp-dev.h
+@@ -41,6 +41,7 @@ struct ccp_vdata {
+ 	void (*setup)(struct ccp_device *);
+ 	const struct ccp_actions *perform;
+ 	const unsigned int offset;
++	const unsigned int io_regs_size;
+ 	const unsigned int rsamax;
+ };
+ 
+diff --git a/drivers/crypto/ccp/sp-pci.c b/drivers/crypto/ccp/sp-pci.c
+index ede6ff9ad0c24e3207df0f8aa449d6b7b8ec5744..7cfbe69b5667b638f608b6139c42617cf0d43fcd 100644
+--- a/drivers/crypto/ccp/sp-pci.c
++++ b/drivers/crypto/ccp/sp-pci.c
+@@ -232,6 +232,8 @@ static int sp_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ {
+ 	struct sp_device *sp;
+ 	struct sp_pci *sp_pci;
++	const struct ccp_vdata *ccp_vdata;
++	resource_size_t min_size;
+ 	struct device *dev = &pdev->dev;
+ 	void __iomem * const *iomap_table;
+ 	int bar_mask;
+@@ -260,6 +262,18 @@ static int sp_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 		goto e_err;
+ 	}
+ 
++	ccp_vdata = sp->dev_vdata->ccp_vdata;
++	if (ccp_vdata) {
++		min_size = (resource_size_t)ccp_vdata->offset +
++			   ccp_vdata->io_regs_size;
++		if (pci_resource_len(pdev, sp->dev_vdata->bar) < min_size) {
++			dev_err(dev, "BAR %u is too small for CCP registers\n",
++				sp->dev_vdata->bar);
++			ret = -ENODEV;
++			goto e_err;
++		}
++	}
++
+ 	bar_mask = pci_select_bars(pdev, IORESOURCE_MEM);
+ 	ret = pcim_iomap_regions(pdev, bar_mask, "ccp");
+ 	if (ret) {
+-- 
+2.34.1
 
-Hi Tudor,
-
-On Thu, Dec 10, 2026 at 9:20 AM Tudor Ambarus <tudor.ambarus@linaro.org> wrote:
->
-> Hi, Douglas,
->
-> There are some things sashiko found for v3 that you may want to check.
-
-Thanks, I picked up the Sashiko findings on the DT bindings patch
-(subject cleanup and ordering `reg` before `ranges` in `required`) for
-v4 as well.
-
-
-> > The goog-mba hardware and conventions used to communicate to remote
-> > processors is described in detail in the bindings file. See the
-> > bindings patch ("dt-bindings: mailbox: goog-mba: Add goog-mba mailbox
-> > bindings").
->
-> this paragraph is redundant with the first
-
-Dropped in v4.
-
-
-> > +config GOOG_MBA_MBOX
->
-> nit: I guess "goog" instead of "google" is okay, as it's also the
-> Alphabet's stock ticker. But "goog" is inconsistent with the rest of
-> already upstreamed google drivers.
->
-> MBA already contains mailbox in it, shall we drop MBOX?
-
-Makes sense. Renamed to `GOOGLE_MBA` in v4 (matching `PHY_GOOGLE_USB`,
-`USB_DWC3_GOOGLE`, etc. and dropping the redundant `_MBOX`).
-
-Folks using v4 will need to make sure to update KConfigs.
-
-
-> > diff --git a/drivers/mailbox/goog-mba-priv.h b/drivers/mailbox/goog-mba-priv.h
->
-> This header seems to exist only so the tracepoints can dereference
-> struct goog_mbox_info. If the events took plain values instead (name,
-> channel, index, payload, length; see my trace comments below), the trace
-> header wouldn't need the driver's types and the structs, e.g. the layout
-> sketched here, could live in goog-mba.c, dropping this header. A
-> per-mailbox name string (devm_kasprintf("%pOFP")) would serve both the
-> tracepoints and the IRQ name.
-
-Done in v4. I moved the private structs into `goog-mba.c`, dropped
-`goog-mba-priv.h`, and allocated a per-mailbox `name`
-(`devm_kasprintf(..., "%s:%pOFP", dev_name(dev), np)`) shared by
-`devm_request_irq()` and the tracepoints. For runtime `dev_*()` logs I
-used `%pfwP` with `mbox.fwnode` so the device name isn't printed twice;
-that also let me drop `goog_mbox->np` and `of_node_put_void()`
-completely.
-
-
-> > + * Copyright (c) 2025 Google LLC
->
-> (c) is redundant. 2026?
-
-Updated the copyright headers across the series to
-`Copyright 2025-2026 Google LLC` without `(c)`.
-
-
-> > +struct device;
-> > +struct device_node;
-> > +struct goog_mba_info;
->
-> nit: <linux/mailbox_controller.h> already brings in device.h and of.h, so
-> the first two aren't needed, and defining struct goog_mba_info before
-> struct goog_mbox_info would drop the third.
-
-Gone along with `goog-mba-priv.h`, and `struct goog_mba_info` is now
-defined before `struct goog_mbox_info` in `goog-mba.c`.
-
-
-> > +struct goog_mbox_info {
-> > + /** @mbox: Mailbox controller structure. */
-> > + struct mbox_controller mbox;
->
-> nit:  the in-line member docs make the struct hard to follow.
-> A kernel-doc block above the struct would be easier to read.
->
-> I'd group members by who writes them and under which lock.
-
-FWIW this is definitely a matter of preference. I remember at one
-point I was requested to do the exact opposite in panel-simple and
-move the kernel docs to _be_ inline. ;-) That being said, I don't
-really care all that much, so sure I'll move them.
-
-Adopted your suggested layout in v4: top-of-struct kernel-doc blocks,
-fields grouped by ownership/lock, and `struct goog_mba_mode_desc`
-selecting per-mode ops, ISR, setup hook, and IRQ configuration.
-
-
-> > +TRACE_EVENT(
-> > + goog_mba_process_nq_txdone,
->
-> the q/nq pairs differ only by an index. We can have one event per
-> operation (send/rx/txdone) with an idx field.
->
-> > + __string(name, goog_mbox->np->full_name)
->
-> of_node_full_name()?
->
-> Would it help to record the channel index and the init flag on send,
-> and which tx fifo entries a txdone completed?
->
-> > +#define TRACE_INCLUDE_PATH ../../drivers/mailbox
->
-> the usual convention is #define TRACE_INCLUDE_PATH .
-> plus, in the Makefile:
-> CFLAGS_goog-mba.o := -I$(src)
-
-Unified into three plain-value events (`goog_mba_send_data`,
-`goog_mba_rx`, and `goog_mba_txdone`) taking the per-mailbox `name`
-string (so `goog_mbox->np->full_name` is gone), recording `chan_idx`,
-`tx_idx`, and `is_init` on send, and recording the array of completed
-channel indices on `txdone` (storing `u16` channel indices instead of
-`struct mbox_chan *` in `struct goog_mba_txq` so `txq->done` can be
-passed straight to the tracepoint). Also switched to
-`TRACE_INCLUDE_PATH .` with `CFLAGS_goog-mba.o := -I$(src)` in the
-Makefile.
-
-NOTE: this does mean that the "non-queue" trace messages have a
-bunch of dummy data in them, but I guess it doesn't really hurt.
-
-
-> > +#define CLIENT_IRQ_TRIG_OFFSET 0x0
->
-> would it worth getting the definitions a driver prefix?
->
-> maybe drop _OFFSET from reg names, or use it consitently
-> (CLIENT_OUTSTANDING_MSG lacks it)
->
-> > +#define CLIENT_IRQ_MASK_MSG_INT BIT(16)
-> > +#define CLIENT_IRQ_MASK_ACK_INT BIT(24)
-> these are set in irq_config to enable the interrupts, so they read
-> as enabled rather than masks. Is that the hardware naming?
-> otherwise *_EN?
-
-Prefixed all register and constant macros with `GOOG_MBA_` and dropped
-`_OFFSET` consistently. The hardware documentation does call those
-"mask" bits with 1 meaning enabled, which is confusing; I renamed them
-to `GOOG_MBA_CLIENT_IRQ_EN_MSG_INT` and `GOOG_MBA_CLIENT_IRQ_EN_ACK_INT`
-with a short comment noting the hardware naming.
-
-
-> > + reqs_completed = goog_mbox->outstanding_msgs - outstanding_msgs;
->
-> The hardware only reports a count, so completing the oldest tx_fifo
-> entries relies on the remote consuming slots in order. Could this be
-> stated here and the expected client usage documented?
-
-Added a comment in `goog_mba_txq_isr()` and documented the FIFO
-in-order completion requirement and client usage in
-`include/linux/mailbox/goog-mba-message.h`.
-
-
-> > + for (i = 0; i < goog_mbox->rx_payload_words; i++)
-> > + goog_mbox->rx_buffer[i] = readl(goog_mbox->iomem +
-> > + MSG_OFFSET(goog_mbox->rx_idx + i));
->
-> __ioread32_copy()? Relaxed reads are still ordered before the ack
-> writel() to the same device, and it saves a barrier per word.
-
-Switched both RX and TX payload copies to `__ioread32_copy()` and
-`__iowrite32_copy()` (guarded when payload size is 0 for doorbells).
-I also checked that arm64's implementation emits strictly 32-bit
-accesses, which matches the MBA APB register requirement.
-
-
-> > + if (payload_words && !payload) {
-> > + dev_err(dev, "%pOFP: Missing payload for %u words\n",
->
-> the dev_err()s in send_data() can be replaced with dev_err_ratelimited()
-> since the mbox core keeps a rejected message at the head of the queue and
-> retries it in every later send/tx_tick.
-
-Switched all validation `dev_err()` calls in `send_data()` to
-`dev_err_ratelimited()`.
-
-
-> > + if (goog_mbox->init_in_flight) {
-> > + dev_err(dev, "%pOFP: Cannot send while init msg is in flight\n",
-> > + goog_mbox->np);
->
-> this and the next error are client programming errors. WARN_ON_ONCE()
-> would point at the offending caller
-
-Switched both checks to `dev_WARN_ONCE()` so we get both the device and
-mailbox context plus a stack trace pointing at the caller.
-
-
-> > + goog_mbox->rx_idx = 0;
->
-> This assumes the remote restarts its RX ring together with our channel
-> startup. With the CPM client, the RX channel is started before the init
-> message goes out on the TX mailbox and as far as I can tell the remote
-> resets its rings on that init. Anything it sends in between would be
-> read at the wrong slot. Should the RX reset be tied to the protocol
-> rather than the channel startup?
-
-Because TX and RX are separate `mbox_controller` instances and Linux's
-`mbox_chan_ops` has no reset callback, the RX controller can't directly
-observe the TX init handshake. Resetting `rx_idx = 0` in `startup()` is
-needed so a rebinding client doesn't inherit a stale slot index from a
-previous session when the remote resets its ring to slot 0.
-
-You're right about the window in the CPM client if the remote sends an
-unsolicited message between requesting the RX channel and sending TX
-init, though. Resetting `rx_idx = 0` doesn't actually solve that. It's
-just better than leaving the stale state there. In the CPM client,
-requesting TX and completing the TX init handshake before requesting
-the RX channel closes that gap; during an active session,
-`rx_msg->reset_queue` handles remote-initiated resets.
-
-FWIW: the `rx_msg->reset_queue` concept was added in v3 when I did
-some unbind/bind tests and found that it was needed in order to
-get things synced up again. I've sent Brian the 1-line patch to
-the CPM driver to hook this up properly, but he hasn't sent a new
-version since then.
-
-
-> > + writel(goog_mbox->irq_config,
-> > +       goog_mbox->iomem + CLIENT_IRQ_CONFIG_OFFSET);
->
-> is the block always-on? if an MBA instance can lose state in system
-> suspend its interrupt enable is never restored.
-
-On Laguna, the MBA instances using this driver (CPM, GDMC, GSA, AOC)
-sit in always-on power domains and retain state across system suspend,
-which is also why the IRQ uses `IRQF_NO_SUSPEND`. If a power-gated MBA
-instance is wired up with `power-domains` in DT in the future, we would
-need runtime PM support (and to re-write `CLIENT_IRQ_CONFIG` on resume
-if channels stay open across a power-down).
-
-
-> > +static const struct mbox_chan_ops goog_mba_chan_ops = {
-> > + .send_data = goog_mba_send_data,
-> > + .startup = goog_mba_startup,
-> > + .shutdown = goog_mba_shutdown,
-> > +};
->
-> see my goog_mba_mbox_init() comment below. send_data(), startup(),
-> shutdown() and the ISR all branch on the mode. Per-mode ops and ISRs
-> chosen at init would drop those branches and the runtime
-> "init only in queue mode" / "can't TX on RX-only queue" checks.
-
-Split ops, ISRs, and setup hooks per mode (`simple`, `rxq`, and `txq`)
-via `goog_mba_modes[]`.
-
-Two small caveats on dropping those two runtime checks:
-1. `drivers/mailbox/mailbox.c` calls `chan->mbox->ops->send_data()`
-   without a NULL check, so `goog_mba_rxq_ops.send_data` still needs a
-   small stub returning `-EINVAL`.
-2. `goog_mba_simple_send_data()` still rejects `mba_msg->init == true`
-   with `-EINVAL` rather than silently ignoring the flag.
-
-
-> > + if (of_n_addr_cells(np) != 1 ||
-> > +    of_property_read_u32_index(np, "reg", 0, &reg_offset))
->
-> of_property_read_reg()?
-
-Switched `goog_mba_get_msg_buf_words()` to `of_property_read_reg()` and
-`IS_ALIGNED()`.
-
-
-> > + } else {
-> > + goog_mbox->irq_config = ENABLE_HOST_AUTO_ACK |
-> > + CLIENT_IRQ_MASK_MSG_INT |
-> > + CLIENT_IRQ_MASK_ACK_INT;
-> > + goog_mbox->irq_status_mask = CLIENT_IRQ_STATUS_MSG_INT |
-> > +     CLIENT_IRQ_STATUS_ACK_INT;
->
-> were all 3 modes tested with this driver?
-
-Yes, all three modes have been hardware-tested on Pixel 10 Pro XL
-(Mustang). TX queue and RX queue modes were tested both upstream (with
-work-in-progress Laguna CPM, pinctrl, PCIe, and RTC drivers) and in our
-downstream 6.18 Android kernel (including multi-threaded CPM ping stress
-tests). Simple (non-queued) mode was tested in our downstream 6.18
-Android kernel against GDMC (multi-threaded 4-word half-duplex TX/RX and
-oneway ping tests) and AOC (doorbell-only 0-word TX/RX plus 1-word
-coredump trigger, using a local downstream `google,no-txdone` patch that
-I plan to follow up on separately).
-
-
-> > + of_node_get(np);
-> > + ret = devm_add_action_or_reset(dev, of_node_put_void, np);
->
-> we shall introduce a devm_of_node_get(), I can look into this.
->
-> Until then goog_mba_of_node_put()? The unprefixed name looks like an
-> OF core helper
-
-No longer needed in v4 once `goog_mbox->np` was replaced by
-`goog_mbox->name` (for IRQ/traces) and `mbox.fwnode` (for `%pfwP`
-logs), so both `of_node_get()` and `of_node_put_void()` are gone.
-
-
-> > + ret = devm_request_irq(dev, goog_mbox->irq, goog_mba_isr,
-> > +       IRQF_NO_SUSPEND | IRQF_NO_AUTOEN,
-> > +       NULL, goog_mbox);
-> > + if (ret)
-> > + return dev_err_probe(dev, ret, "%pOFP: Failed to request interrupt\n", np);
->
-> devm_request_irq() already reports failures with dev_err_probe(), so
-> this can just return ret. Also, with a NULL devname every mailbox
-> shows up under the same name in /proc/interrupts. A per-child name
-> would tell them apart.
-
-Dropped the redundant `dev_err_probe()` wrapper and passed
-`goog_mbox->name` (`"<dev>:<of_node>"`) as `devname` so each mailbox
-across all MBA instances has a distinct name in `/proc/interrupts`.
-
-
-> This is ~165 lines mixing parsing, validation, mode specific setup and
-> common registration. With the v4 properties, splitting it by phase might
-> read better. ...
-> With a per-mode table holding those plus a setup hook for the
-> mode-specific allocations, goog_mba_mbox_init() wouldn't need the switch
-> I suggested at all: parse the mode, pick &modes[mode], call its setup,
-> then do the common registration.
-
-Restructured `goog_mba_mbox_init()` this way in v4: it maps the child
-window, calls `goog_mba_parse_conv()`, picks
-`&goog_mba_modes[conv.mode]`, calls `desc->setup(goog_mbox)`, and
-completes common controller and IRQ registration. It's much easier to
-follow now.
-
-
-> > + mba->global_iomem = devm_platform_get_and_ioremap_resource(pdev, 1, &global_res);
-> > + if (IS_ERR(mba->global_iomem))
-> > + return dev_err_probe(dev, PTR_ERR(mba->global_iomem),
-> > +     "Failed to iomap global region\n");
->
-> devm_platform_get_and_ioremap_resource() already reports every failure
-> with dev_err_probe(), so this can just return PTR_ERR().
-
-Dropped the redundant `dev_err_probe()` wrapper (and updated the index
-from 1 to 0 to match dropping the host region from `reg` in the v4
-bindings).
-
-
-> > +struct goog_mba_tx_msg {
->
-> could the lifetime be documented here? A short overview of how each mode
-> is used would also fit at the top of this header, since it's what client
-> drivers use.
->
-> > + * Callers must ensure no other TX messages are in flight when sending
-> > + * an init message and must wait for its TX completion before sending
-> > + * regular messages.
-> > + */
->
-> worth saying what happens if ordering is violated
->
-> > + * Passed as the @mssg pointer to the client's rx_callback() when a message
-> > + * is received on a goog-mba mailbox.
->
-> maybe worth mentioning it is valid only during rx_callback, which runs in atomic
-> context
-
-Added a top-of-header overview of all three modes, documented
-`struct goog_mba_tx_msg` lifetime (valid until `tx_done()` or blocking
-`mbox_send_message()` return), noted that `@init` ordering violations
-trigger a one-time warning and return `-EBUSY` (and `-EINVAL` in simple
-mode), and documented that `struct goog_mba_rx_msg` and its payload are
-only valid during `rx_callback()` in atomic (hard-IRQ) context.
-
-
-> > + bool reset_queue;
->
-> is this used somewhere?
-
-Yes, but not in code that's been released. ;-) As per above, when testing
-v3 I tested the unbind/bind path and found that we needed this to make
-everything recover. Even though unbind/bind isn't a terribly realistic
-use case (the queue-mode user in LGA is so core that the system would
-generally grind to a halt if it is unbound), there could still be
-conceivable cases where we needed to reset the state. I sent the one-line
-patch to Brian where the CPM client sets `rx_msg->reset_queue = true` when
-it receives a remote reset/init header from CPM firmware (which writes the
-reset header at slot 0 without advancing its write pointer, so the next
-regular message also arrives at slot 0).
-
-Thanks for the thorough review!
-
--Doug
