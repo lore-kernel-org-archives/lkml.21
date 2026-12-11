@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980099;
-	b=m6lMwPhQVtXQ4XcYSk7d8Kf1K9Mq5ZvyA8XaoYo5mz5rIfh6pJqfafDrjFqM4XCkxUko
-	 VbtretuK1T3ywX4o4C28CNKgcd4d7g4mSBo57n+9nXGtUe6tVT4qYckasvXM6IEwD7oRG
-	 n/ktJl8DzDw7gyHyEQ+/xxqYp+wjSEC8AfhHJLsJw5/lLWKSrg9Lo/nzJswh+pcsmXFnm
-	 ZKlXMbIjPTrebiTieAFJIUi+iOAO+G8VYBy49jtCNzdUZ0+uQeOE8o5VXu2t9TkYPjGsY
-	 K+3FYIZa+SWO8fdhNOybQDWcIQKwZeDyCOIGY6zn9n8pfwXn6suApIOvOQOuPITsegw==
+	t=1796980148;
+	b=cyhbIKnf1RNHbWtBiYlHUb5rpy11uxHDFo4Zt2ZiUOj5Tyzre04CQE1dbfVkhPjsYu6Z
+	 dHo+Bm3bfEhGSPjLntMaKWCe56+bV8HLTg2esbaOYG9yBqdkUKDNcvUuzpMS8Bqj0OB9m
+	 qOEv3i98gBW2uU51VO0q35h9z2mWVOiuezmvHLI4tmynFw/nYrD7pd1MrtNIoIC5CspxY
+	 2kCEn/8LddZxjcVvNy6dVczFw+oD2vPdTAGsb45EbjPgcE2PA8Fp0zN+htorsF/UD4MX5
+	 nR9qPtNoSEkBY/NWL0kBTYNgDt/8ta4cTrVkuzAvopAtqo2NZfTFaJBLEypYlNnRWXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980099;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=VCKflTVl4enqerfmpQ7HiE36OI4aQ2cx4fpOUgLX8M4=;
-	b=AWh/OYwcOqw/s4ryac4l7XN1qGdKeNdVRp8lEJOp/oiz57tujHOLFZVE52Iktl6TEbF/
-	 4pg6kiAjE+ej53Z6ayI1tpN9iK6g0qacvurMmEscyANKJAa3Ud4NsJ4lL1vWBug0+nV14
-	 aIT62kTmqFFc5dVZ0LB5CmsqemKWfdurnoy1IQXKY4yT2DpxJCDezccBDzxvhkv/463K/
-	 3em5O6bVpZ9e8Ata7HawNtu+SQe/QJUCZXkSxRmUt9H3Oztv7MBakwYSDmck5F4TDWPjq
-	 YpIPzxHKVZ/yjOq9bPJ4XsivOogrC3QJMQZ63SAIoj34ubRwf8YAU0ihszTUR/Lz0oQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980148;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=85R76d1WvrKqrQvMqeVRodLzcDrJcLRM3p/0oPdic9I=;
+	b=dHvyiq/ajG6QKkRunfpovF2o76uEn05440vabHhryOfX5F+JchibeJhoUmAg9H5eC2wu
+	 hTHEM2zohK2hFxBB59xvAc6lZ8weZumUIjFBtmZgoxl3Qtqw4+y0mTg23iT2M8hzKQO3c
+	 7JLc4WRno86Rn87rxZjZOYTUO19Ow8Nmy4A9XaMsWZ0y0BRXAZKWIN+GPIahD12nERwab
+	 XYk4vHmpG9oDYiZsOdipQuTwCwYwJx8tWYVRQftqfCuyE/mWUl8UbZBsFjm4QLUZ8T/Em
+	 8VVfkLcRIyNrBGrJPgJ1nHMKUyZZy+9HLn0YBKWgyZR9uOtZ5xBgnkHEaOD2LjK0vHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=S6nCNtml;
-	arc=none smtp.remote-ip=113.46.200.221
-Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=dyw3g2YB;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE56606A31A;
-	Fri, 11 Dec 2026 09:08:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AE56606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A199606A325;
+	Fri, 11 Dec 2026 09:09:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A199606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=S6nCNtml
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=VCKflTVl4enqerfmpQ7HiE36OI4aQ2cx4fpOUgLX8M4=;
-	b=S6nCNtmlGPfS7jGpbFhZafmMy56Cpt+o+oB60mlHu8/YD+NGLGXWNVg/5EsoPBDtlcpnogrBS
-	qBlBwW+vtOQL8HRB3dSrLwE4T+e0IiNJKRcTH0IcVA4HHL+/nXd8+s93mGzW5AZRPL1d+xAd0JO
-	nTs9pGoxryW9k9P58F/ohDc=
-Received: from mail.maildlp.com (unknown [172.19.162.144])
-	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jm3bg2CZ8zRhR7;
-	Fri, 11 Dec 2026 17:06:39 +0800 (CST)
-Received: from kwepemr200004.china.huawei.com (unknown [7.202.195.241])
-	by mail.maildlp.com (Postfix) with ESMTPS id 6BD444056E;
-	Fri, 11 Dec 2026 17:08:09 +0800 (CST)
-Received: from [10.67.121.62] (10.67.121.62) by kwepemr200004.china.huawei.com
- (7.202.195.241) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Fri, 11 Dec
- 2026 17:08:08 +0800
-Message-ID: <f4f29549-3da8-4e67-8147-5c044b441c72@huawei.com>
-Date: Fri, 11 Dec 2026 17:08:07 +0800
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=dyw3g2YB
+Received: from PKU.. (unknown [223.104.3.225])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7095dab75;
+	Fri, 11 Dec 2026 17:09:03 +0800 (GMT+08:00)
+From: Hao Jiang <haojiang@stu.pku.edu.cn>
+To: Philipp Zabel <p.zabel@pengutronix.de>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Hao Jiang <haojiang@stu.pku.edu.cn>,
+	linux-media@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] media: imx-pxp: free the IRQ before releasing m2m_dev
+Date: Fri, 11 Dec 2026 17:09:02 +0800
+Message-Id: <20261211090902.2074639-1-haojiang@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,174 +62,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ACPI: processor: Add acpi_processor_start() back to parse
- _CPC tables before CPU online
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-CC: Lifeng Zheng <zhenglifeng1@huawei.com>, <catalin.marinas@arm.com>,
-	<Jonathan.Cameron@huawei.com>, <lenb@kernel.org>,
-	<linux-acpi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linuxarm@huawei.com>, <gshan@redhat.com>, <miguel.luis@oracle.com>,
-	<guohanjun@huawei.com>, <zhanjie9@hisilicon.com>, <lihuisong@huawei.com>,
-	<yubowen8@huawei.com>, <wangzhi12@huawei.com>, <linhongye@h-partners.com>
-References: <20260120113242.3843463-1-zhenglifeng1@huawei.com>
- <e83096fc-d6f8-46bf-91e6-2922ac35b751@huawei.com>
- <CAJZ5v0gyQvmyS4gXS-b6HT7arkO0sqt8EgjWBTrWDJ8L-Tp=rA@mail.gmail.com>
-From: Pengjie Zhang <zhangpengjie2@huawei.com>
-In-Reply-To: <CAJZ5v0gyQvmyS4gXS-b6HT7arkO0sqt8EgjWBTrWDJ8L-Tp=rA@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- kwepemr200004.china.huawei.com (7.202.195.241)
+X-HM-Tid: 0aa2645cf58c03a1kunmfcab6bf2ceeda
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQxhIVh5MHkMZGRhPGU1MTFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSktPVUhVSUlOWVdZFhoPEhUdFFlBWU9LSFVKS0hKT0
+	hMVUpLS1VKQktLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=dyw3g2YBD0AamEnE/Vp6iAnu32oBTs+isWVfpN0gcq3Tcg0R/S7iJ6mGnjPFqhaZIqS0IQiB3fJRcIpWJABN4h0Osa9x1QmkT1td8Q0eZGX/PW0Khak87qSy20jVK9UXpu3WDS8Y6agICi1ixjGaZ7ndZezFol7dnRjUeaLQ9uY=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=85R76d1WvrKqrQvMqeVRodLzcDrJcLRM3p/0oPdic9I=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Rafael,
+pxp_remove() frees dev->m2m_dev with v4l2_m2m_release() while the
+interrupt handler registered by pxp_probe() is still installed.  Probe
+requests the IRQ with devm_request_irq() before the clock and the m2m
+device are set up, so the action is only removed by devres_release_all()
+after pxp_remove() returns; the remove path never calls devm_free_irq().
+An interrupt delivered in that window enters pxp_irq_handler(), which
+calls pxp_job_finish() and then v4l2_m2m_get_curr_priv(); the latter takes
+job_spinlock in the m2m_dev that v4l2_m2m_release() has already freed.
+The window is short in normal operation, which is why it has not been
+seen without widening it in the test environment.
 
-On 8/26/2026 6:31 PM, Rafael J. Wysocki (Intel) wrote:
-> On Wed, Aug 26, 2026 at 10:00 AM Pengjie Zhang <zhangpengjie2@huawei.com> wrote:
->> Hi Lifeng,
->>
->> On 1/20/2026 7:32 PM, Lifeng Zheng wrote:
->>> Currently, if boot with maxcpus less than NR_CPUS, the cppc_cpufreq driver
->>> will fail to register. Because it requires the domain information of all
->>> possible CPUs to construct shared_cpu_map, which shows the CPUs that share
->>> the same domain.
->>>
->>> Commit c1385c1f0ba3 ("ACPI: processor: Simplify initial onlining to use
->>> same path for cold and hotplug") removes probe() of acpi_processor_driver
->>> and makes acpi_cppc_processor_probe() only being called the first time CPU
->>> goes online. This means that CPUs that haven't yet gone online will not
->>> have pre-parsed _CPC objects and causes cppc_cpufreq driver register fail.
->>>
->>> Add acpi_processor_start() back as the probe() callback of
->>> acpi_processor_driver and call acpi_cppc_processor_probe() in it to make
->>> sure all _CPC tables will be parsed when acpi_processor_driver registered.
->>>
->>> Fixes: c1385c1f0ba3 ("ACPI: processor: Simplify initial onlining to use same path for cold and hotplug")
->>> Signed-off-by: Lifeng Zheng <zhenglifeng1@huawei.com>
->>> ---
->>>    drivers/acpi/processor_driver.c | 30 ++++++++++++++++++++++++++----
->>>    1 file changed, 26 insertions(+), 4 deletions(-)
->>>
->>> diff --git a/drivers/acpi/processor_driver.c b/drivers/acpi/processor_driver.c
->>> index 65e779be64ff..c8b4daf580b0 100644
->>> --- a/drivers/acpi/processor_driver.c
->>> +++ b/drivers/acpi/processor_driver.c
->>> @@ -33,6 +33,7 @@ MODULE_AUTHOR("Paul Diefenbaugh");
->>>    MODULE_DESCRIPTION("ACPI Processor Driver");
->>>    MODULE_LICENSE("GPL");
->>>
->>> +static int acpi_processor_start(struct device *dev);
->>>    static int acpi_processor_stop(struct device *dev);
->>>
->>>    static const struct acpi_device_id processor_device_ids[] = {
->>> @@ -46,6 +47,7 @@ static struct device_driver acpi_processor_driver = {
->>>        .name = "processor",
->>>        .bus = &cpu_subsys,
->>>        .acpi_match_table = processor_device_ids,
->>> +     .probe = acpi_processor_start,
->>>        .remove = acpi_processor_stop,
->>>    };
->>>
->>> @@ -162,10 +164,6 @@ static int __acpi_processor_start(struct acpi_device *device)
->>>        if (!pr)
->>>                return -ENODEV;
->>>
->>> -     result = acpi_cppc_processor_probe(pr);
->>> -     if (result && !IS_ENABLED(CONFIG_ACPI_CPU_FREQ_PSS))
->>> -             dev_dbg(&device->dev, "CPPC data invalid or not present\n");
->>> -
->>>        if (!cpuidle_get_driver() || cpuidle_get_driver() == &acpi_idle_driver)
->>>                acpi_processor_power_init(pr);
->>>
->>> @@ -192,6 +190,30 @@ static int __acpi_processor_start(struct acpi_device *device)
->>>        return result;
->>>    }
->>>
->>> +static int acpi_processor_start(struct device *dev)
->>> +{
->>> +     struct acpi_device *device = ACPI_COMPANION(dev);
->>> +     struct acpi_processor *pr;
->>> +     int result;
->>> +
->>> +     if (!device)
->>> +             return -ENODEV;
->>> +
->>> +     pr = acpi_driver_data(device);
->>> +     if (!pr)
->>> +             return -ENODEV;
->>> +
->>> +     /* Protect against concurrent CPU hotplug operations */
->>> +     cpu_hotplug_disable();
->>> +     result = acpi_cppc_processor_probe(pr);
->>> +     cpu_hotplug_enable();
->>> +
->>> +     if (result && !IS_ENABLED(CONFIG_ACPI_CPU_FREQ_PSS))
->>> +             dev_dbg(&device->dev, "CPPC data invalid or not present\n");
->>> +
->>> +     return 0;
->>> +}
->>> +
->>>    static int acpi_processor_stop(struct device *dev)
->>>    {
->>>        struct acpi_device *device = ACPI_COMPANION(dev);
->> I reproduced the issue described by this patch on the latest kernel at
->> commit 45c13f3f9e3bb15f.
->>
->> On my system, CPU0 and CPU1 belong to the same software-coordinated
->> frequency domain. After booting with maxcpus=1, CPU1 is present but
->> offline, and its CPC descriptor is not parsed.
->>
->> Consequently, acpi_get_psd_map() skips CPU1 and constructs an
->> incomplete shared_cpu_map containing only CPU0.
->>
->> When CPU1 is subsequently brought online:
->>
->> echo 1 > /sys/devices/system/cpu/cpu1/online
->>
->> the cpufreq core creates an overlapping policy and attempts to create
->> the existing cpu0/cpufreq symbolic link again, resulting in the
->> following warnings:
->> ...
->> sysfs_warn_dup
->> sysfs_do_create_link_sd
->> sysfs_create_link
->> add_cpu_dev_symlink
->> cpufreq_policy_online
->> cpufreq_online
->> cpuhp_cpufreq_online
->> ...
->> processor cpu0: cpufreq symlink creation failed
->>
->> freq_qos_add_request() called for active request
->> WARNING: kernel/power/qos.c:658 at freq_qos_add_request
->>
->> The affected CPU masks are also inconsistent:
->>
->> $ cat /sys/devices/system/cpu/cpu0/cpufreq/affected_cpus
->> 0
->>
->> $ cat /sys/devices/system/cpu/cpu1/cpufreq/affected_cpus
->> 0 1
->>
->> After applying this patch on top of commit 45c13f3f9e3bb15f, the CPC
->> descriptors are parsed before the CPUs are brought online. The
->> shared_cpu_map is constructed correctly, and CPU1 can be brought
->> online without triggering the duplicate sysfs link or active QoS
->> request warnings.
->>
->> This patch fixes the issue in my testing. so，
->>
->> Tested-by: Pengjie Zhang <zhangpengjie2@huawei.com>
->> Reviewed-by: Pengjie Zhang <zhangpengjie2@huawei.com>
-> Thanks for this information!
->
-> I'll consider queuing up the patch as a fix for 7.3-rc next week.
-I noticed that this patch has not made it into mainline or your
-linux-next branch yet.
+On 7.4-rc6 (292ac9b693fa) and on current mainline (07aa4b02beee) with the
+unmodified imx-pxp module, unbinding the driver while an interrupt is
+pending gives the KASAN report below: slab-use-after-free in
+_raw_spin_lock_irqsave(), reading the lockdep map inside job_spinlock of
+the m2m_dev that v4l2_m2m_init() allocated in pxp_probe() and
+v4l2_m2m_release() freed in pxp_remove().  An excerpt is included below
+the --- line.
 
-The issue I reported in August still appears to be present in
-the current code. CPUs that have never been online are skipped
-by acpi_get_psd_map(), which can lead to overlapping cpufreq
-policies when they are brought online later.
+Free the interrupt before the object it uses: call devm_free_irq() in
+pxp_remove() before clk_disable_unprepare() and v4l2_m2m_release(), and
+add the same call to the probe error path at err_clk.  devm_free_irq()
+matches the same device, irq and dev_id that devm_request_irq() installed,
+and free_irq() waits for a running handler to finish, so pxp_irq_handler()
+cannot run or be delivered after it returns.  It also drops the devres
+entry, so the later devres_release_all() does not free the IRQ a second
+time.  The change is one call in each path and takes no lock that the
+driver holds at this point.
 
-Is there anything still blocking this patch?
+Fixes: 51abcf7fdb70 ("media: imx-pxp: add i.MX Pixel Pipeline driver")
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+---
+Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y) with the
+unmodified imx-pxp module and a stub platform device that supplies MMIO, a
+fake virq, a fake OF node and a fake clock; only the test environment was
+modified.  The remove() window was widened with a kretprobe in the test
+environment only; the driver source and the module under test were not
+changed.  Unbinding the driver produces the report below in 3 of 3 boots
+without this patch.  With the patch applied the same unbind gives no KASAN
+report and no warning in 2 of 2 boots, while the window was still widened
+and the fake interrupt was still injected.  A reproducer is available
+privately on request.
+
+[   10.885267] kprobe_widen: [1] widening window after v4l2_m2m_release() by 2000 ms on CPU 0
+[   10.885363] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
+[   10.885385] Read of size 1 at addr ffff88800c2ae230 by task sh/93
+[   10.885450]  <IRQ>
+[   10.885697]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
+[   10.885742]  pxp_irq_handler+0xdc/0x2f0 [imx_pxp]
+[   10.885959]  </IRQ>
+[   10.886694] Allocated by task 81:
+[   10.886748]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
+[   10.886790]  pxp_probe+0x55e/0x7d0 [imx_pxp]
+[   10.886989] Freed by task 93:
+[   10.887040]  kfree+0x31f/0x500
+[   10.887051]  pxp_remove+0xda/0xf0 [imx_pxp]
+[   10.887163]  which belongs to the cache kmalloc-1k of size 1024
+[   10.887172]  freed 1024-byte region [ffff88800c2ae000, ffff88800c2ae400)
+
+ drivers/media/platform/nxp/imx-pxp.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/media/platform/nxp/imx-pxp.c b/drivers/media/platform/nxp/imx-pxp.c
+index abad39d74..9d03311f1 100644
+--- a/drivers/media/platform/nxp/imx-pxp.c
++++ b/drivers/media/platform/nxp/imx-pxp.c
+@@ -1891,6 +1891,7 @@ static int pxp_probe(struct platform_device *pdev)
+ err_v4l2:
+ 	v4l2_device_unregister(&dev->v4l2_dev);
+ err_clk:
++	devm_free_irq(&pdev->dev, platform_get_irq(pdev, 0), dev);
+ 	clk_disable_unprepare(dev->clk);
+ 
+ 	return ret;
+@@ -1903,6 +1904,7 @@ static void pxp_remove(struct platform_device *pdev)
+ 	pxp_write(dev, HW_PXP_CTRL_SET, BM_PXP_CTRL_CLKGATE);
+ 	pxp_write(dev, HW_PXP_CTRL_SET, BM_PXP_CTRL_SFTRST);
+ 
++	devm_free_irq(&pdev->dev, platform_get_irq(pdev, 0), dev);
+ 	clk_disable_unprepare(dev->clk);
+ 
+ 	v4l2_info(&dev->v4l2_dev, "Removing " MEM2MEM_NAME);
+-- 
+2.34.1
