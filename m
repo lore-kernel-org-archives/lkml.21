@@ -1,60 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.168
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797026947;
-	b=IAH2WqCit68rQahWmJhiDnT1uHymup4J2whnfaFi733LATMkxY8xKfSf3h0sJsBeRbXC
-	 ZWsOS2eG9Jvf1W+i/K7TEpsDfGDIdTPId/FRGA3SjG118t72hW4zPiQctVUerapDUbWBV
-	 hLwmZhSbRxPfEqC7gBMNeqv665guiTUd2euR0k50HnhmO17hrT5qjzgJJ4nPpF04e4kW9
-	 P5UdzagIt12RlMHTQHvm6jw1lkgu4e1Nl0xS8lZOatpfzKijBNhHkfFtSUSXMjYGJez67
-	 qCsmNglg1qlb9AlC3v64LKsoHdRw3CkVoPfZpyYthUs8NA/LQDw7SovK/7Cp2ZdVFUQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797026947;
-	h=DMARC-Filter:DKIM-Signature:Date:Subject:In-Reply-To:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:From:To:Cc:Message-ID:
-	 References:X-SimpleLogin-Type:X-SimpleLogin-EmailLog-ID:
-	 X-SimpleLogin-Want-Signing;
-	bh=0byPACD8eB8+OTpoZmggNx+ohsoZuY8Sa04I3qzWT1s=;
-	b=F0KENu0zQZHK3WCxAMft9zEbu3RNuo8pvfrdo+ZC9PkaooPY5ssQxsg5/OQTAxLoYZ2g
-	 ZPL4n/MvI1ZRLjWtjYKqumghdZ2cdBymnc4F9EGPZpAoEcq9+h9eOWNaDoPUQKGzF4g0d
-	 uExxLkDWy2+iDTqkG7KlqAQtXs7hjhYuN+X/4V48PWOHbMdL0NK3SAk7UTnrAhraOc7kj
-	 e/nJ74SdimcnSdqC8/dKP5WYviTE5UaTbtdciPuX0vk4eqweLCUABl9xhpe3Fbvd1KNpE
-	 v1/ADn1L016cf+gC9yzAa/NiH5ofMrjLaAuJ1eXVN9Lj7EN27DKtgTgrU+xwx4ueDAA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=8alias.com;
-	spf=pass smtp.mailfrom=8alias.com;
-	dkim=pass header.d=8alias.com header.i=@8alias.com header.a=rsa-sha256 header.s=dkim header.b=wDYTCvFu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.168
-Received: from mail-200168.simplelogin.co (mail-200168.simplelogin.co [176.119.200.168])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797027012;
+	b=F+LndnsRP+or8xa8laz5nXbYyEqQ8AIsMKDm8E+/afDyAlcvq+GnMMZnh//5yenAxVyr
+	 N+9nJKSFfoAumsipmnon+ivDoL33knF7xTiSIGQY8XviIzax1Xhc4fBNGzh9pDaaOGgez
+	 xAHHZZrigTpdufYPWaEp4DiEF8PDdqu+G0MRgQNBI1ZBgwm3Z3OhAq+n0vaQcb58v+OMx
+	 GjpZPq4WC4/9h2mLfLxguweFW1Y7DFJA4OsOXTLpE42e4PovXh8lKOnpfEPsGFycqhIzo
+	 yR5xSdvYh/HXTeEP+nBvVl85QN6kYF2OyLTKAEsfDglF1Mf4OZsf+VyHEL6aUCjqfZA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797027012;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=YWNVKWVPftU1jfIhEiCk4pWqCHU2oXKkC7/6GbdhNJo=;
+	b=kStbxfdXxDzAX+Hj0xs9SN1K2NJ8eVWsgeKfKBjR+1Nxkjb7/wj/j7wd3xLcnpfb48CP
+	 DbL73enjysSXE0x05VP4xLIR4F1apA8JUkSJfVJvIQW90M3BK7HXZkV/fkuLmo529xebh
+	 L/EagIjiM5eEvKmhyD+79CW4BnQX5Ybx4GXnoIpnk/2gEPs548Q4qEV9TlYNZBCoz3TQu
+	 DILlR8l9ki4AecbJYwbK0PjS+YrohDlEVoiw1XK7nVb31P6JD2O46oupVrqZvZ5Bj7EP2
+	 fvRl8OtJWhSavxT4LrpoD7Y/yidkGAutWkTg9OJX08NEyjxyzkW7NPVLg132aldu6NQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=icpC89cQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0D67606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 22:09:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0D67606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=8alias.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8alias.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64334606A31A;
+	Fri, 11 Dec 2026 22:10:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=8alias.com header.i=@8alias.com header.a=rsa-sha256 header.s=dkim header.b=wDYTCvFu
-ARC-Seal: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626; t=1797026939;
-	cv=none; b=f7dj4MuH4nIhUwGUqCmcpuovEOyjY0RvPM0J6JIiI7bpasHKV0lX9UtPXdlzgIRzgK0JOEPQxoaiX2LBHWEB/UPJ03dOSrC79WqIyud448rjzSYMjk2jbcx/yOn5RifHNupO5ntFeJK725vLsNiwLKrkoTS3xg9z1P6WzrOb7GS41nznK2bkzXZ00TssWvxJbI7haDSENhqXnTLY7EzkojoaEPuqanufbysOS0MlPqK4m9aEP5TpR7wOP7QIrDBjazkoUuWLxxnlod9ZU68xynM8gnXU9p3t2D1nIhnsDJJGpWM/86+9gzcP9ceUbQSUvrl8NGmuyPKKE++P9CTMsw==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626;
-	t=1797026939; c=relaxed/simple;
-	bh=0byPACD8eB8+OTpoZmggNx+ohsoZuY8Sa04I3qzWT1s=;
-	h=Date:Subject:In-Reply-To:From:To:Cc:References; b=u31+Lja7tZSdSF6QShcnYqPS8PQyUrRTJmVn5wxqFDeP/toFxc6I8zIGR/EULU5jg7oGzj13l4Y/f6l3HJD6LUTDm79tjIyNLVnxaxpza/opYrdVs+z7QhvyKKnlZr2Yp1hMstIfbr1c8U8WwHQ3f3EVur2CSnSDAf2SNiwzU7gHsWoDackYlTz2P8qcR5vny/47bCoU3C0ABFyRcqpYZ2Nie8ZLD9eevLXaeWxDI5mOrBhJvPhRYTs7szrWC4jzAxCk32DdJyr7miIdlAaDaEXcLeh55sVK/CJJ5+Q6voGOVrWTgS4woKnId2JoAlomDHMkxPCw3StBQr2iwCP/Dg==
-ARC-Authentication-Results: i=1; mail.protonmail.ch
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=8alias.com; s=dkim;
-	t=1797026939;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=0byPACD8eB8+OTpoZmggNx+ohsoZuY8Sa04I3qzWT1s=;
-	b=wDYTCvFulg4lu/93/ioNpq8Dn3g1ZJnJYYFEhI643/9yW93M0kNjTXgCgG2r87JUvJikmf
-	f+WHIqnz2WIREOLEYu7SY2uit0aHa4XnxB/LppG52LY67cZryIGd54aMibBGMiFhQD13vv
-	oiocEJ5NYMmDjR7Niu8gXg/GE0K7WtA=
-Date: Fri, 11 Dec 2026 22:08:48 +0000
-Subject: Re: [PATCH RESEND 6.12.y 0/2] Fix ioremap of addresses above 4 GiB on
- x86-32 PAE
-In-Reply-To: <6b20fa0d-997d-44c9-925c-dfcc1e1e0188@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=icpC89cQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0F471F01567;
+	Fri, 11 Dec 2026 22:10:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797027012;
+	bh=YWNVKWVPftU1jfIhEiCk4pWqCHU2oXKkC7/6GbdhNJo=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=icpC89cQRqtEwdogS2nPJ/yRbTsxLnt3oeBXEGNU7kVZYX4J8UVwyk7TmRvzkOKVt
+	 NGZQzDVSnIGxnkktZ3WZty0j3J2lYnpWcKfrYBCSJpNi/I/qGiNiCLdhmhV9WDNErP
+	 4dtYfQwkSC/K+gq4ddYnUD3ckKEtfsdV/wnETfWsCL3VWVPJOrj8bcae1mL0IgCF/3
+	 IoPwBFvX8xBvdSZ0u+VsyhSmhdQbDpEJZAHJlesBdmZWDjQANgSmvuYQJscTqr8/8D
+	 SDJkAzSWwTns633ZYsvbKwB3W8IxTfaaS6+8f6mXCUX9/nxUfP9TBDqk0xeZxBKbeB
+	 OLl4I7HtQLxug==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C503808236;
+	Fri, 11 Dec 2026 22:10:11 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,60 +53,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: =?utf-8?q?Radek_Marci=C5=88a?= <github.unusual340@8alias.com>
-To: Dave Hansen <dave.hansen@intel.com>,Sasha Levin
- <sashal@kernel.org>,stable@vger.kernel.org
-Cc: Thomas Gleixner <tglx@kernel.org>,Ingo Molnar <mingo@redhat.com>,Borislav
- Petkov <bp@alien8.de>,Dave Hansen
- <dave.hansen@linux.intel.com>,x86@kernel.org,Andrew Morton
- <akpm@linux-foundation.org>,"David Hildenbrand (Red Hat)"
- <david@kernel.org>,linux-mm@kvack.org,Arnd Bergmann <arnd@arndb.de>,Michael
- Kelley <mhkelley58@gmail.com>,linux-kernel@vger.kernel.org
-Message-ID: <179702693895.7.17627505963965946384.1854226271@8alias.com>
-References: <179693390501.7.3488757405834672446.1850839084@8alias.com>
- <2026-12-11-1-daily-reply-0022@kernel.org>
- <b264c510-1bdb-4b1c-a5e3-43b6b30a4d19@intel.com>
- <179701735704.6.3040549551865701971.1853860078@8alias.com>
- <a32fffb6-795b-40b2-a819-0da4f70281df@intel.com>
- <179701966063.7.4608772741601792994.1853951449@8alias.com>
- <6b20fa0d-997d-44c9-925c-dfcc1e1e0188@intel.com>
-X-SimpleLogin-Type: Reply
-X-SimpleLogin-EmailLog-ID: 1854226285
-X-SimpleLogin-Want-Signing: yes
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v2] net: mctp: Reject duplicate wildcard-peer binds
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179702701041.976783.9731452638032932143.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 22:10:10 +0000
+References: <20261204184302.70865-1-bugs@stellman-greene.com>
+In-Reply-To: <20261204184302.70865-1-bugs@stellman-greene.com>
+To: Andrew Stellman <bugs@stellman-greene.com>
+Cc: jk@codeconstruct.com.au, matt@codeconstruct.com.au, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
-> There's _something_ else in that setup causing this whole mess. I
-> have run 32-bit kernels under qemu with >=3D4GB of RAM all the time
-> without issues.
+Hello:
 
-Incus adds a bunch of virtio devices like virtio_net and virtio_scsi,
-which got mapped above the 4GB range causing them to fail, and the disk
-device not being present on the first boot after install.
+This patch was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-By the way, the installer worked fine since it boots the non-PAE kernel
-(but installs the PAE one).
+On Fri,  4 Dec 2026 13:43:02 -0500 you wrote:
+> From: Andrew Stellman <astellman@stellman-greene.com>
+> 
+> mctp_sk_hash() hashes an unconnected socket and one connected to
+> MCTP_ADDR_ANY into the same bucket, and mctp_lookup_bind_details()
+> matches both against any source EID. The duplicate check treats them
+> as different peers, so a second bind() with the same net, local EID
+> and type succeeds when only one socket is connected to ANY.
+> 
+> [...]
 
-> We can nitpick what they mean, but "i386 (32bit) is no longer
-> supported as a regular architecture" is a bit telling:
->=20
-> =C2=A0https://www.debian.org/ports/i386/index.en.html
+Here is the summary with links:
+  - [net,v2] net: mctp: Reject duplicate wildcard-peer binds
+    https://git.kernel.org/netdev/net-next/c/c10eb8383b63
 
-I meant Debian 12 which is still supported until 2028, "The LTS is
-limited to i386, amd64, ..."
-
-https://www.debian.org/releases/bookworm/
-
-But yes, Debian 13 dropped that from the official list.
-
-> There should be nothing stopping you from running 32-bit userspace on
-> a 64-bit kernel, btw.
-
-Right, I probably could have used a container instead of a VM, or just
-used less memory, there's probably a lot of workarounds.
-
-But the bug was pretty mysterious and hard to debug, and I traced it to
-this address cast, so I thought I would submit a patch in case anyone
-else hits it (even if rare).
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
