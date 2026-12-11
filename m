@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008349;
-	b=n9fclqMgTatpJ0CGvmv/R+9jhmrmmZTbaULGTw5iCyUtuPNGUnOe3NSsztBjgMnuZb7z
-	 kLWTYZgiUZjh0ht+myJtuo27MMXS60R6HqPYEV6RwPo2zYZv6D8476u6K7E5JMoHqBmFj
-	 KLiJhg0+z8J4XjdH6nUPFvLtwOvzblSgvBMJiGj2PNXPQvjgWTNPPET3nonLobKUVmXcO
-	 5PiP6rAt6TfQlSWkmxnvLoOejhpA9d1CpDGDFxq8++M0YI9QHKXA2E4BYMtt+fXCIa7rj
-	 KYlHUgFoyI/mIEFpMx3LXgCfZ/Rdi/UIp8E3AKysRiA2YVzgJOGAlce/aYI6ww9fkzA==
+	t=1797008351;
+	b=P0bO82F6nRicXWyc89s+aF8SLzvhE/EdCMCIkO1VxyFl8NHQffCwoXtk/IDWUQZ3fRT3
+	 bjJ4f/sHjggs9KaFJifRrwx93n5QiLp2pLRApDnWDGfXYAeUisf1hFAZl4BD8GcSaFB6z
+	 otIT+xK7sKgLWQHzK6b6jfrj0d+kut/uIf9kbGvz4bEh5d39F81+K9DHl3hn4VFdHvCYN
+	 y2AclbLAoZhmLz0m82zRjLaVC27CPyXD4YuGOFeNGNCmTaSr20LR5KMeZH8sAA7hx1qvK
+	 FKETDllTKbwuUAKSMMkT2Sy3qsTcHFqOGfUUUeQn0gY3ppLyrflOIt08QqTXjozXTbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008349;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008351;
 	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
 	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
 	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
 	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=Y/xp6teez4IUGF0njlFIDBDlCDe7iNxZyxI75GDA5no=;
-	b=4lMNppQ+Mt/eckKVJJCxwizGqk5D7bixr9yZhLX9mVkQotX9VdEIolaqgKbsl34qgRIS
-	 In1FaILKe5lODYU/ubCw/egoOFmYEnihRHNFKwLWyX9sxxgGlallN6HCD8Opb2V2sPR1K
-	 jz3gy7wg5mwWxSbkPc3LGN1GYy3CyKaLe59g7AJgU3ChX16XWvLo3m1Xv3m/UdP0MIgRr
-	 QzX3wXU2cEs2taGzvtXfHHhTyEAw+Tfr3EqrLaxd5/lbFuk7xKShALrMkwJcd4gBDcAqL
-	 jL/cOBxXq4Qmfy5+fkodgtoFIv2SnvGqBEyG3YN46FatGYyDETPeOOxqodLbrGxYd9g==
+	bh=hD1gDWHYTOR9OPBfW+gW9eL1VW9Vy7vakEMCPmF0KdQ=;
+	b=WrJXLhR1+LiQGJC6jwzdxXXnG/08AQCYtuIDE3Wa17Cgf3ODHDTD/AIFFJ6KsAVKHs3F
+	 vycGoq1+ByQCVvmQAaK8H4tM7mFUoKypM7B1LOvwkVUIsA5C7bNBIXLKJMC2R73SX4PGv
+	 HxFCQnUHdD8llehOfGiQAg3yB5B7f0pzZOXF24SJ6oC5vGlZkqlyMIfo3chT8uQayZg8e
+	 FZbV5spv+Y14SfmihUAOZX+hPjm5sbNRF/JrizqYZ7LrUlM0xyTKFLvX94UBXN3amU2kN
+	 M942U+6+bcbKyAPjdS2VnD5iUduMhVbmZNjXoOZuLiXuUaD6KYpqffdyxj3Ye/nvTwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDjyyg8j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJM1Alet;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15450606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:59:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E559606A32F;
+	Fri, 11 Dec 2026 16:59:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDjyyg8j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE8CB1F01564;
-	Fri, 11 Dec 2026 16:59:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJM1Alet
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE80B1F01564;
+	Fri, 11 Dec 2026 16:59:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797008348;
-	bh=Y/xp6teez4IUGF0njlFIDBDlCDe7iNxZyxI75GDA5no=;
+	s=k20260515; t=1797008350;
+	bh=hD1gDWHYTOR9OPBfW+gW9eL1VW9Vy7vakEMCPmF0KdQ=;
 	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=gDjyyg8jNZFAx14/62ILqboabza68XJXV3zACanYetiw40vCqREwfr7I0DSiqTriF
-	 Ii4TZN3UlJKrgpKc6Y0UVFI9uQpcWEl4wcCHoeo+rKsSR9LdW/+wU2bVi74JncydUX
-	 5o3GBF1b2po03n5HX3F2BGS+SKHbv0uNuvqM4Wnehr05NpRpMjfVSUy8EtzcoqOWPP
-	 Myckzo9wWzdfK4w+KW11JaTQ4SZjwTfqLk5wMdVXsms4kJuIwmZXJKIYSsRQ6e3Thr
-	 lI5RM0CqpuBFj90YXHGyhWzUpKv5k+BX9wqlKVWMo09oBPrca1nxYE43/6PoyIHLbC
-	 AF3BGfGno+Eig==
+	b=mJM1Aletciv0DhdHr/R7hOjYYjj5moiYBa5Vs1p5tZkAvdGOg2M8wesKmvLllRYCQ
+	 6mFtJGwIcOgi4TSbEVrGNfxw3NXouYIZmzAmw/K+t7cw99shq3t53W1eO3ejQFUxYc
+	 WSdRZer7cJyIcqy+xaO5hVGlqziMRV947Ku3RAcfJHXRODbYtPnaihkbpajjEDf1xi
+	 KKNZS9vN6g5Xb06Zn6kSyqcSRBtz2EzD6LfqJ7jArdgctlRnnsNr7HLQ7w++Jimu3k
+	 Y7T58l2t2fJ0ASz4aI35Fr3+YxbPkRhVqY4NoJ8EPHty7DyMp1bUl19TSlkPvnLZ+5
+	 47vMjM+TnM45w==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C13391B056;
-	Fri, 11 Dec 2026 16:59:08 +0000 (UTC)
-Subject: Re: [GIT PULL] tracing: Fixes for v7.4
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3B39391B056;
+	Fri, 11 Dec 2026 16:59:10 +0000 (UTC)
+Subject: Re: [GIT PULL] USB driver fixes for 7.4-rc7
 From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261211094600.1851bf87@gandalf.local.home>
-References: <20261211094600.1851bf87@gandalf.local.home>
+In-Reply-To: <axwZwB3U7cR7fsnL@kroah.com>
+References: <axwZwB3U7cR7fsnL@kroah.com>
 X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261211094600.1851bf87@gandalf.local.home>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace.git trace-v7.4-rc6
-X-PR-Tracked-Commit-Id: a7d4471f85bf2a01dc6f1c21c6eef79014b7c75d
+X-PR-Tracked-Message-Id: <axwZwB3U7cR7fsnL@kroah.com>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb.git tags/usb-7.4-rc7
+X-PR-Tracked-Commit-Id: 31c91301ab1b102861bc7e7ee422d88fa246b483
 X-PR-Merge-Tree: torvalds/linux.git
 X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: dca8b0f27b470ee69dce16b85489cc47de721865
-Message-Id: <179700834732.812748.3830027117240037868.pr-tracker-bot@kernel.org>
-Date: Fri, 11 Dec 2026 16:59:07 +0000
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, LKML <linux-kernel@vger.kernel.org>, Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Andrea Parri <parri.andrea@gmail.com>, Antoine Tenart <atenart@kernel.org>, Bin Luo <luob87709@gmail.com>, David Carlier <devnexen@gmail.com>, Vincent Donnefort <vdonnefort@google.com>, Zhenwen Liang <zhenwenliang@google.com>
+X-PR-Merge-Commit-Id: 3f761cd67111a493baad50186d4661134858afe9
+Message-Id: <179700834949.812748.14983327544970890929.pr-tracker-bot@kernel.org>
+Date: Fri, 11 Dec 2026 16:59:09 +0000
+To: Greg KH <gregkh@linuxfoundation.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,12 +68,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 
-The pull request you sent on Fri, 11 Dec 2026 09:46:00 -0500:
+The pull request you sent on Fri, 11 Dec 2026 16:41:52 +0100:
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace.git trace-v7.4-rc6
+> git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb.git tags/usb-7.4-rc7
 
 has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/dca8b0f27b470ee69dce16b85489cc47de721865
+https://git.kernel.org/torvalds/c/3f761cd67111a493baad50186d4661134858afe9
 
 Thank you!
 
