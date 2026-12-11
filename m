@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797007981;
-	b=rxG+T7E5rmrDPk46to9b9Nsg7+oxIJ2sR368iwvlMVaxZ+NYXKJpOZHlPECM7wrUfZ+u
-	 F+w/As44lnbJvxk1OjdTIbHhxNYw6MDyhFxJkBQBZ2D6Wz6xmGbaDMx/qIYG6XutjqK2A
-	 C/0KY/n1+enL1ruacCDkBC7mqL4N/OXmm4wTQHuozFEXZTuZf2nM6O8dvztjSqhLLuWxS
-	 Kolngn8trxlRwftM4n9Df9ObOe52uLMVBgMk9Negz1tmdvFN2xIVDIChjbwd+RRxRsLH/
-	 Dq9JKY0ks3D5oFaIV4L9qWdR6BaSSkjJ7MrvE/EUXNG/BncITyOyJJ0scOO9//nhAQA==
+	b=q1HTtnObmQebtbbInTtrTHd0rf1kAhq1zJ9JuLnFHHBSeDIIPskN5qDKw3eTzeo/imwY
+	 uB7l3KR3kW6i8AdB1OqR1tuk79Cxi9tKBo9BTkBfRiVRjw+LwT2oYI8OYIqsivxy/dKI8
+	 tl1mJ4Nxn+vqA0/Z/cz1fuZ3yQse+UUnWFBKGvGJQkNuyxkQtsehooc4r5keS8oiAYpQ7
+	 dFJtw1H5Oti13+Gq5fOoi8T7Vepo4MazVqpijCZBwNbhtZx7SupQ5rxsXQWCinLK1mddB
+	 eHvp17KIgDKM3XySnVWKYiJsLPWIuQy4rNxH8pLBiC0y0jMLQ8Py4ec3wyaoYjTQ7gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797007981;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Wm5H5qb+3ezyoWStJ2DzIStUiTZzSpUDuc6MDDagZSQ=;
-	b=MEf66GL+dNu8lm6KYynfWYRk0FFYVAgDdBuGl8xqv4XimWc+o4TkK1QEhsAttZejoY66
-	 Y6vwimAwA62w4Zx4TeTI5SZEwVKWVDmwmLb5JrEWSCqDGUOHNLVTDP4vv3zruneeqpPWx
-	 /i3g/FqKRPrxZZ6GbfY9FOMm6UIjuyxwuNaU0pwl1Jnc+l4hZ4dXmQWX0AD2vWKUESgXm
-	 j4H7opEhIkFpcH8RFthJc+zsHyXU1B+p6DX/j54wwuIdQSE2wTe1neEIFPqKfoT6hmSfT
-	 TXavDvFArP66H/OXjHHW2bUYHsiKlB6Y74Nziw5A3BdFA4TNEG8isGrZ82L5Ncq50Fw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Mqtb9cX5hnfLafI8d4O1LSab9JBlyG4TyNSTPPDANGk=;
+	b=fCSda7AY5rC/5ObLZsUS75MXekWyWA5b47OUl9tHm1GDhdtMg4zv4OaDEKQnevmmLQBH
+	 DMvvaeguT0smjhxnE92cG2if20CSiT/QGe5r1De46By+B3tudp7mBOgoAAVm7NvYO/w8R
+	 KgW8dXex+INm+UBrMAMjVkg3DtWOMMq4e9+X46qgS3VhaSPMs/UHJPMQd335neNQzFPmG
+	 8ReevHtc5zT5rYFkqPDGDOn7J5GX542so/XgGZdnBHOR54ZKRlG8jO+kTTW197o/8UkF9
+	 /bcpliqx2IoaReJRm3uYKf5PDLNabCi6GBbDeLupJ62atO23mcXybijHsca6odl0hCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=riscstar.com;
 	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=bhkQ+wgB;
-	arc=none smtp.remote-ip=209.85.161.47
-Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=mAdDItFb;
+	arc=none smtp.remote-ip=209.85.210.53
+Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E962606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:53:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E962606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89BD8606A331
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:53:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89BD8606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=bhkQ+wgB
-Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-6e560e00a86so612796eaf.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:53:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=mAdDItFb
+Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-8629c7cc36eso518930a34.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:53:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1797007979; x=1797612779; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Wm5H5qb+3ezyoWStJ2DzIStUiTZzSpUDuc6MDDagZSQ=;
-        b=bhkQ+wgBa0EopnrTByalSeJX90ZwVkHnzjnb+dlFFcfIn3L5mVDWhkwP1k/KYFFxMs
-         ocz3U2nRq+DggSXoQwbKdOxO8zka7V/pu1fNBc1OipR7hmvR4DnWrXUF9skQ7qG/zLTP
-         6fol6l1JozbOgTb/+AG5CV7Taz8Sd7meQylFjK+JnF8bF3dTOf2KDTvdlXljd1qMHsOu
-         dIRwoqwAyws5XEcUg/S0MTHsYl7GaB9OU1fEH+iA6rGOtmEaazP9/95zowOoAEDTMwmZ
-         bhKbifzdB1SvFNH6rN/xBKw/8J6K3iTF/rZDrK5UHekAfMPvfJ7VewOZ1cEyU6IxNdm8
-         5dIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797007979; x=1797612779;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=riscstar.com; s=google; t=1797007980; x=1797612780; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Wm5H5qb+3ezyoWStJ2DzIStUiTZzSpUDuc6MDDagZSQ=;
-        b=eQdlOSTShZaYkDUWkNaZukHunF/ykChkmxhvUcVtJjbKOzURVoUbyP3761SUl6m2iu
-         dxqGFh+lMNBuqY91OKtasf2pxknD4tQaqfTltUj8EEiMyMgH69jLxndl352WtXxe7bZz
-         nB6Egsd05QvBb15YzTgOVQ3KFYXrxnqvQsya1U5sSBwh8PlhFXFYMst0IUlduyQGhLiY
-         7xWb/KQwQrLeBHTEZR/cDFCBUIBX66ZU8BsshCpDmVRHowwwt2oLIVIcmkY1/X4l4s4G
-         oCakHTefdozGbR9LrBgPU0AH0hqcyG8kiPGlpPzKDYZfhLWvuujV5i3ZT5SNxtjkCpVy
-         ZYeQ==
-X-Forwarded-Encrypted: i=1; AL+hErERAQ7gmDZSZNEJYOBVj1IpZkjm1TMoy+hgI1MRqTr83r79KT9z1GvK4h66Yq7zrcW6vW65aFGNpU6I5uc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+q3izu20QLhWDFejBw5PuJTmhfTGPoED/ZrTzkYLGJL3b8M1gz
-	7CQhJeb4d9cWV5lIxJO4UMP54Y5zPha+HIXD+VMVDSNbKrKGg7pP0vQy5ds3i1/Dx00=
-X-Gm-Gg: AZFdTZeIqwS/GS6XOZqIcvf89H002/nPTBvzWu4Xefjh+TzmTXRQzhy2UfKNb3TCTUp
-	5csg/uL6TpNc35LzyIjeitVG7TFrdXfzjL3+QPLpT1aLS55d+1q8pxlPuhMTQwUroLZn7OtTSV3
-	E/emHbao1NAKLE7WxjOX8V+lynxKApFhivoKBI2vuEnfv3urHrJFzgsldbOOTZdFU7R0NO1mY5M
-	0zUWg8iDk+Jd7RZSQ4hR5bE3w2qHtnOZUfSHRiEy1g0a0knj7df0jZ7KjikWL0oEwa7myaNtbgV
-	7MN8vZMFQJWV6IGXwW9qj06o9GPwS8QZ0xICUEq0QY8AXVUL/WSWkW7sYqQinCBEH/OorHTW9z+
-	327CbdL1Q2nCznynDATR4Bvr20f8bOQSNTkp/50vlvuQDT7jqEEDJZnJgDos9CnAlmjKMs6BaRx
-	4CBQN1dJg2kS/GXnh1JNCCh5Ds70wh/b6BcduG1m6UAvUix1TWtg6X4lEh7eY8Q63tdZMpl1/6S
-	eFtpAXJ9kX2wxeeCE8HEwXUmbnahl06Z8lWaF6rTCixMIV7ryK9VWEJZ7PDp7yShFdRRpb3GyG+
-	W0pHequ2QMomUMiae2JNOVl2iTfpbJo5rIJ14ABvK/LY/71iQqGAvo1S6A==
-X-Received: by 2002:a05:6820:81e:b0:71a:f082:3c88 with SMTP id 006d021491bc7-71c4cf038c1mr2514208eaf.15.1797007979307;
-        Fri, 11 Dec 2026 08:52:59 -0800 (PST)
+        bh=Mqtb9cX5hnfLafI8d4O1LSab9JBlyG4TyNSTPPDANGk=;
+        b=mAdDItFb3/oVd1IoMflnA6cxsd4JcliOMTe+4XkwHfO7EDkBLETab2QZ/4G46YAntX
+         2upt+4t0+iKn3Xpmcj8geAsCWxM6stC9w3OOHGHVLPN/EWZpPWywqsMCTa5EZtc2178Q
+         NWrVosp2c5Dn2Debax0rzhINlDrOMSJPsjI3QuF+MHUodbPZPhs0XJVy1tCkryQ1YhD7
+         aDFOulZfpuq65mz7Ea7AXWYfKAez+q87V3xllWhh6FBhQXuxpeIaJnnzhZbejGMm+mey
+         0xqp3eBKL5Hb9Iscj1xs9efY3uP+eIslMJQ2T0+cVe4oGoBc8jhiN/hq9+E0cCEwZEtg
+         gFyw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797007980; x=1797612780;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Mqtb9cX5hnfLafI8d4O1LSab9JBlyG4TyNSTPPDANGk=;
+        b=BvlvXbw5t12petlrB0qGMC3pE5/u7qPEbte9eTP8GSE7Lp9/QKC3vjeZf32WmhjIlx
+         xeVKK0CAJuXMTWoeT7LfVkx6tQq3+iLq87KYJ+XPmnKc3q0sp0KUpXqvREK3rzqbxLgY
+         n/5fUXGztDiGGkilkWH76wDPPZ7SJuX3XfzDaLNSP43kbpbvSReomuJWkIZsJD6qUcy4
+         8rKVmG/VpS3E0E8zdprFr2I3TNaJ7NeZIHRhP1Z4y3j6/TEHLvC3TP9RlBLOWXz6/Zbg
+         Wwf1OWQAB4csdadT5JY+5mHb29I2WTIqd7CjZND6YwQcvJVwwXXAB/se3qzY7AmSDGDF
+         a4Gw==
+X-Forwarded-Encrypted: i=1; AL+hErEimQyu088WqsXbTmRYfxJxTlt3FsLFU28fIGC9UBODNSeYWMVVyECm6w6ZRC0NInklUqPmK8eTr91Dl0k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9mrx5kn96ALsmG7YZjoGM4uzpZxxaXos9UIvBvlIwcROZuKX1G
+	Jb/joGK6AnEtIDzBy3yYuaOgALBmNW5xIJwK7asfZRJe/+M9GXXAihvhe+8ZsfNkSJU=
+X-Gm-Gg: AZFdTZfzXEpGU2x3VKdXFZd+kVSHHWw0RRxVXNph4fO/yZzIsikdaMUNek1vwhyJANA
+	xXVPwIViUwzC+KYhIwBs9uL/jM2uIGX7hFsbeHtKGHAP7hQMc+sFEdDoWb8JQ8zd95q11eOFAcF
+	fQIDxQA+6N5e91a6pXJ359cdqNXLA5g/sevLcygMvnQwhAqr4Nd0P4Q9HJ6A0SKNOMVnrB0Ip89
+	lNVdxbD99KFgDuzDc6TiM9BFjZfNLUNJqONfNZrn6Y/qv1CIbJagHAW2oKmjK4M75IXScmYLetT
+	KzZBh53f7iNInMJH970WSh592RuyNNDN2j6PGTq01Ai/NXsIuaybdgbb8obmDjMskvBysLEXQT0
+	N66be1+nWpkzyv8G6uxGj6AIQJDcSa9XFA//pecR+Tyvo5xANp7Ccb2uMJH/f/HQDf3HxjOm1D7
+	wnOAX8LTslbCRGpTt2bayPOESUdJKO1Nx2fegBUGTOSMsbg1ojBhHOc27TSDSe35lJLv4netSNf
+	moZyLu0KxWeLtRT2jOJLCqMxK7RDP/z/mmVom/fZ/KGQKSsHzc1vgtJrIZ66Q5JnrnqTEpiyRZG
+	ok21DiZyvkoO4O7K2z0o/ENsVIFWLssLOneyO15EYl8xc2Sm2t3zrv0d+Gs=
+X-Received: by 2002:a05:6830:905:b0:864:5046:a402 with SMTP id 46e09a7af769-8645bf08a23mr3950824a34.9.1797007980389;
+        Fri, 11 Dec 2026 08:53:00 -0800 (PST)
 Received: from zippy.localdomain ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86460d577e0sm1824447a34.18.2026.12.11.08.52.58
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86460d577e0sm1824447a34.18.2026.12.11.08.52.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:52:58 -0800 (PST)
+        Fri, 11 Dec 2026 08:53:00 -0800 (PST)
 From: Alex Elder <elder@riscstar.com>
 To: tglx@kernel.org,
 	radu@rendec.net,
@@ -88,11 +89,15 @@ Cc: p.zabel@pengutronix.de,
 	lorenzo.bianconi@oss.qualcomm.com,
 	danielt@kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 0/2] irqchip: add TC9564 MSIGEN support
-Date: Fri, 11 Dec 2026 10:52:53 -0600
-Message-ID: <20261211165256.3050979-1-elder@riscstar.com>
+	linux-kernel@vger.kernel.org,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Daniel Thompson <daniel@riscstar.com>
+Subject: [PATCH v3 1/2] dt-bindings: interrupt-controller: introduce toshiba,tc9564-msigen.yaml
+Date: Fri, 11 Dec 2026 10:52:54 -0600
+Message-ID: <20261211165256.3050979-2-elder@riscstar.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261211165256.3050979-1-elder@riscstar.com>
+References: <20261211165256.3050979-1-elder@riscstar.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,102 +109,115 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds support for the "MSIGEN" (MSI generator) interrupt
-controller present within the Toshiba TC9564 SoC.  This device
-collects interrupts generated within the TC9564 and forwards them
-to the host as MSIs.
+Define the binding for the MSIGEN interrupt controller present in the
+Toshiba TC9564 SoC.
 
-The TC9564 attaches to a host system via PCIe.  It includes a PCIe
-switch with three downstream ports.  An embedded PCIe endpoint is
-attached to one of these ports, and it implements two PCI functions.
-Each PCI function implements an MSIGEN unit.  Access to the registers
-used by an MSIGEN is provided by a PCI endpoint bus, which exposes
-BAR4 of the PCI function it is associated with.  
-
-This version of the series now uses a hard IRQ handler rather than
-the chained handler implemented previously.  The new code is based
-primarily on code provided by Thomas Gleixner.
-
-					-Alex
-
-Note:  This series will have a minor merge conflict in misc/Kconfig
-with a clock/reset series currently out for upstream review:
-  https://lore.kernel.org/all/20261209141839.1235590-1-elder@riscstar.com/
-
-Version 2 is available here:
-  https://lore.kernel.org/all/20261209202354.2239914-1-elder@riscstar.com/
-
-Between version 2 and version 3:
-- The driver now uses a simple hard IRQ handler rather than having
-  the handler rely on the chained IRQ infrastructure.  This means
-  rather than including <linux/irqchip/chained_irq.h>, we now include
-  <linux/interrupt.h>.
-- To support the new model, we now keep track of both the PCI device
-  and IRQ domain pointers in the tc9564_msigen structure.
-- The IRQ handler now uses readl()/writel() rather than the generic
-  controller functions to access registers.
-- The IRQ handler returns IRQ_NONE if no interrupt events were foun
-  to need processing when it is called.  (Note that we still need to
-  signal EOI on the MSI interrupt even if there were no events.)
-- Initializing the IRQ domain and IRQ is now done in the domain's init
-  callback function.  The reverse activity is now done in the domains
-  exit callback.
-- A few comments have been tweaked, and a few hunks of code have been 
-  rearranged.
-- Added Lorenzo's Reviewed-by and Conor's Acked-by tags on the first
-  patch.
-
-Version 1 is available here:
-  https://lore.kernel.org/all/20261012190245.3988619-1-elder@riscstar.com/
-
-Between version 1 and version 2:
-  Devicetree binding
-  - Added clocks and resets as required properties
-  - Reworded the description a bit
-  - No longer use symbolic values for clock and reset IDs in the example
-  - Added Lorenzo as maintainer
-
-  Kconfig
-  - Added a missing dependency on PCI_MSI
-  - No longer depend on TC9564_PCI; instead that Kconfig option
-    *implies* TC9564_MSIGEN
-  - Added a comment explaning why the GENERIC_IRQ_CHIP dependency
-    is depended on rather than selected in the Kconfig.
-
-  Driver
-  - Now use generic_handle_demux_domain_irq() to handle interrupts
-    rather than generic_handle_domain_irq()
-  - Now define a irq_pre_redirect callback, masking interrupts
-    before they are dispatched to a (possibly remote) handler
-  - Now use guard_chained_irq(chip, desc) in the handler
-  - Added explanations in the code about the device being accessed
-    via PCI, through a PCI endpoint bus.
-  - Initialize two struct variables in the probe function statically
-  - Added a MSIGEN prefix to the names of some register offset symbols
-  - Aligned struct field names and static initializers as requested
-  - Re-wrapped the whole file to use 100 columns rather than 80 as the
-    approximate line width limit
-  - Added Lorenzo as maintainer
-
-Alex Elder (1):
-  dt-bindings: interrupt-controller: introduce
-    toshiba,tc9564-msigen.yaml
-
-Daniel Thompson (1):
-  irqchip: introduce TC9564 SoC MSIGEN support
-
- .../toshiba,tc9564-msigen.yaml                |  71 ++++++
- MAINTAINERS                                   |   8 +
- drivers/irqchip/Kconfig                       |  11 +
- drivers/irqchip/Makefile                      |   1 +
- drivers/irqchip/irq-tc9564-msigen.c           | 239 ++++++++++++++++++
- drivers/misc/Kconfig                          |   1 +
- 6 files changed, 331 insertions(+)
+Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Co-developed-by: Daniel Thompson <daniel@riscstar.com>
+Signed-off-by: Daniel Thompson <daniel@riscstar.com>
+Signed-off-by: Alex Elder <elder@riscstar.com>
+---
+ .../toshiba,tc9564-msigen.yaml                | 71 +++++++++++++++++++
+ MAINTAINERS                                   |  7 ++
+ 2 files changed, 78 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/interrupt-controller/toshiba,tc9564-msigen.yaml
- create mode 100644 drivers/irqchip/irq-tc9564-msigen.c
 
-
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+diff --git a/Documentation/devicetree/bindings/interrupt-controller/toshiba,tc9564-msigen.yaml b/Documentation/devicetree/bindings/interrupt-controller/toshiba,tc9564-msigen.yaml
+new file mode 100644
+index 0000000000000..fa427a5b46709
+--- /dev/null
++++ b/Documentation/devicetree/bindings/interrupt-controller/toshiba,tc9564-msigen.yaml
+@@ -0,0 +1,71 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/interrupt-controller/toshiba,tc9564-msigen.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Toshiba TC9564 MSIGEN Interrupt Controller
++
++maintainers:
++  - Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
++  - Daniel Thompson < <danielt@kernel.org>
++  - Alex Elder <elder@kernel.org>
++
++description: >
++  The Toshiba TC9564 is an SoC accessed by a host system through the
++  upstream PCIe port on the PCIe switch it implements.  The chip includes
++  an embedded PCIe endpoint with two PCI functions that provide access
++  to various peripherals within the SoC via their BARs.  The peripherals
++  include an interrupt controller associated with each PCI function.
++
++  The TC9564 MSIGEN (MSI Generator) implements an interrupt controller
++  with 23 hardware interrupt lines.  It aggregates these internal
++  interrupt signals and delivers them as PCIe MSIs to the host.  Each
++  PCIe function has an MSIGEN instance.
++
++  Each MSIGEN uses a gated clock and reset line.  These are provided
++  by the clock and reset controllers internal to the TC9564.
++
++allOf:
++  - $ref: /schemas/interrupt-controller.yaml#
++
++properties:
++  compatible:
++    const: toshiba,tc9564-msigen
++
++  reg:
++    maxItems: 1
++
++  interrupt-controller: true
++
++  '#interrupt-cells':
++    const: 1
++
++  clocks:
++    maxItems: 1
++    description: Gated clock from the TC9564 clock controller
++
++  resets:
++    maxItems: 1
++    description: Reset signal from the TC9564 reset controller
++
++required:
++  - compatible
++  - reg
++  - interrupt-controller
++  - '#interrupt-cells'
++  - clocks
++  - resets
++
++additionalProperties: false
++
++examples:
++  - |
++    interrupt-controller@f000 {
++        compatible = "toshiba,tc9564-msigen";
++        reg = <0xf000 0x100>;
++        interrupt-controller;
++        #interrupt-cells = <1>;
++        clocks = <&tc9564_clock0 2>;
++        resets = <&tc9564_clock0 0>;
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index a6474e59d1e5b..5be3b76190aea 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -28946,6 +28946,13 @@ F:	Documentation/devicetree/bindings/media/i2c/toshiba,tc358743.yaml
+ F:	drivers/media/i2c/tc358743*
+ F:	include/media/i2c/tc358743.h
+ 
++TOSHIBA TC9564 MSIGEN DRIVER
++M:	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
++M:	Daniel Thompson <danielt@kernel.org>
++M:	Alex Elder <elder@kernel.org>
++S:	Maintained
++F:	Documentation/devicetree/bindings/interrupt-controller/toshiba,tc9564-msigen.yaml
++
+ TOSHIBA TC9564 PCI DRIVER
+ M:	Alex Elder <elder@kernel.org>
+ M:	Daniel Thompson <danielt@kernel.org>
 -- 
 2.53.0
 
