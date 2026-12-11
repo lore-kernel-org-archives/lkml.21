@@ -1,72 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992524;
-	b=PDdxq6JCKBPY13XT2Mhmo39tGzcx5TS4GVeG09NdpHGo9jz+Ax/2uvGs1YszNu1PGcUC
-	 XEonTlsmqhpcBs9srHDJ9bjanRdZErdBVOAU33DUiUn1xM0F5p8RlKVlZrNYhkEqCeKU6
-	 +MyLGEGEVxTzWZZBIfu3/RtXP4wKOd/xdo08kmaCAiPWOWL9aTpbAQkwRP5GEcGFsRuRZ
-	 gkVuh3otAAAhVJGAIZuAEuCZankD/6W9pZ+3W42doe+JPzmQ6wpxI7ZUXYNo7gXpqlUV+
-	 vzQMsNckg3HhaHoqg5eQP1BgyJzQEu56MYjkJGSPnkwmw0yPp5vBog0bE6PvmD3yNcA==
+	t=1796992547;
+	b=BjQ0fo3V7B/DQ6SHE6fEbL6rc+ul9MkJX3gDo432VVHqaEE24mmAo5kEPf+cM4VtCwrZ
+	 uOkNUFyQEpTXRhM+PplHO1wKjv8R771G9/zu1P1fe7ip9f/knf4IsBtUWEUCCQ4dojjq+
+	 jM/z7bOyJQkiaU01tO8GxEBoJ9xCN/8qhmJUmi/mNaOCeCyNvoEnx1w/H0msVmF9v5QVm
+	 lZu1tW9x8RpkLhtJkeAfQISjOPwPO5p5bQvELkEi0nxlGcElUqVx0QW9ndjSQAT7Lzq6q
+	 EEDr7uyhtERrMcUv6Qqghy1FCr26XH3uaeAnZIoDCklkA6o+5ONBjGn9MixDDUwfy1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992524;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=PcvOWJzStYGs6hF4/EtbXUGhoBwKG06g3VekNuz+oWA=;
-	b=PU2Png/rq9TZqPwCm6Dv+AxrhTd1epJUS+5pTx6b7aPjUb2SQ8EuelC2gLhkBX+RSmbd
-	 GbsQlDRQKQNJIFGC/NKCwJ5eWZzPQWgsMDzkW9Lc8wiqi718clIAh2Wilg6f5OCTU4YJK
-	 ChX/sEVh67sml3VzGzSLQ3bHlqJ4b5u3AIDz3GfF/frMTDHxpHBWUAzis26xkPdzGOP+R
-	 qhkwEH/6CEwHVl2UV2BIP2HGibvzGHMkTMDR88mZe6nEb2aErTPFgsD93xi9Vl4X0twbW
-	 62FqaUXrxZeJmMIGJ0o7FyITg8ZqQrfr4SrdO6rVrU7u6gdXwY3lS1qRTbd1HzW5FCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992547;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=McjPhg6PxC5Yv+oV72oxiGMIIAs1dhxiNDuexgBJ/Wg=;
+	b=EkQIBLxQplBFwoRyWZ0PMU1e4Gwet5QMnUSvZNNYwfxPNTAy+mC9c4HMftPxd4dCTto7
+	 KN8P03HKXS0/UFJ4NvIexuP2GulsXds7qOzS9wCf7gb7AaEARouF7lgJD5lEzVSwopBw0
+	 u8qe9JGkd3QoWxXl8c+9kgsO1rV6LxVKAgsGGURj5NlDre7OhP2s6qaAeGOIZeh3gc+NP
+	 QxTEXdbK4xhaWvmC8ohBDwVaPBSwYB24R0N75s0xCQ9kZulB8D+aWG5vEXmFAa46rzT0A
+	 KMx0y0r90KXBLowd7WM9zK3zR73W4lVF1h+yc5dtdpX48GhE8FXyddNONhCShusjtQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=LiAyR5ou;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EB683606A6A7;
-	Fri, 11 Dec 2026 12:35:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB683606A6A7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=LiAyR5ou
-Received: by linux.microsoft.com (Postfix, from userid 1127)
-	id 6ECC020B7167; Fri, 11 Dec 2026 04:35:19 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 6ECC020B7167
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796992519;
-	bh=PcvOWJzStYGs6hF4/EtbXUGhoBwKG06g3VekNuz+oWA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=LiAyR5ou5zXrcGTtise5i0NSX7E8j4vzCEOOIJZMEttEtRJND2Zhjigo+VDpF2Dzt
-	 5gUpxqmrqq2OvRMxWKjqkPEJw3RYcdYZ+6E94DwCHbbSFi3ziM+2cPgC0xPTaDt6KK
-	 XWJ0a58wAVV91sgZRp8rNTebjms2+9PjIiUn+888=
-Date: Fri, 11 Dec 2026 04:35:19 -0800
-From: Saurabh Singh Sengar <ssengar@linux.microsoft.com>
-To: Ard Biesheuvel <ardb@kernel.org>
-Cc: Borislav Petkov <bp@alien8.de>, Eric Biggers <ebiggers@kernel.org>,
-	"Jason A . Donenfeld" <Jason@zx2c4.com>,
-	linux-crypto@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Aaron Tomlin <atomlin@atomlin.com>, linux-modules@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Mark Rutland <mark.rutland@arm.com>, linux-kernel@vger.kernel.org,
-	ssengar@microsoft.com, srivatsa@csail.mit.edu,
-	jloeser@linux.microsoft.com
-Subject: Re: [RFC PATCH] lib/crypto, lib/crc: Select optimized code before
- SMP bringup on x86
-Message-ID: <axvuB7bxqZ+nIfMp@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-References: <20261210163806.1246348-2-ssengar@linux.microsoft.com>
- <20261210205228.GCaxsRDNMBTiH0nrga@fat_crate.local>
- <20261210230426.GB1957487@google.com>
- <20261210232437.GDaxs0teJz2rz796Yc@fat_crate.local>
- <axt+nTj2GWI49arU@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
- <029aeef2-a7dc-4d6b-933b-59d4ec271a89@app.fastmail.com>
+	dmarc=none header.from=alpha.franken.de;
+	spf=pass smtp.mailfrom=alpha.franken.de;
+	arc=none smtp.remote-ip=193.175.24.41
+Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CA92606A327;
+	Fri, 11 Dec 2026 12:35:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CA92606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
+Received: by elvis.franken.de (Postfix, from userid 10)
+	id EF59C100493; Fri, 11 Dec 2026 13:35:43 +0100 (CET)
+Received: by alpha.franken.de (Postfix, from userid 1000)
+	id 4E52DC11DA; Fri, 11 Dec 2026 13:31:40 +0100 (CET)
+Date: Fri, 11 Dec 2026 13:31:40 +0100
+From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+To: Rong Zhang <rongrong@oss.cipunited.com>
+Cc: Markos Chandras <markos.chandras@imgtec.com>,
+	Paul Burton <paulburton@kernel.org>,
+	John Crispin <john@phrozen.org>,
+	Leonid Yegoshin <Leonid.Yegoshin@imgtec.com>,
+	James Hogan <jhogan@kernel.org>, Rong Zhang <i@rong.moe>,
+	Yao Zi <me@ziyao.cc>, Icenowy Zheng <uwu@icenowy.me>,
+	Jiaxun Yang <jiaxun.yang@flygoat.com>, linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] MIPS: tlb-r4k: Only apply 'ntlb' option to VTLB
+Message-ID: <axvtLJM_unP4yh96@alpha.franken.de>
+References: <20261110-mips-ntlb-only-vtlb-v1-1-41a40980f072@oss.cipunited.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,64 +56,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature"; boundary="SVWdSPTiRY9LCWV+"
-Content-Disposition: inline
-In-Reply-To: <029aeef2-a7dc-4d6b-933b-59d4ec271a89@app.fastmail.com>
-
-
---SVWdSPTiRY9LCWV+
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261110-mips-ntlb-only-vtlb-v1-1-41a40980f072@oss.cipunited.com>
 
-On Fri, Dec 11, 2026 at 10:35:53AM +0100, Ard Biesheuvel wrote:
-> On Fri, 11 Dec 2026, at 05:39, Saurabh Singh Sengar wrote:
-> > On Thu, Dec 10, 2026 at 03:24:37PM -0800, Borislav Petkov wrote:
-> >> On Thu, Dec 10, 2026 at 11:04:26PM +0000, Eric Biggers wrote:
-> >> > Speeding up boot is valuable, even if it's only by a little bit (and
-> >> > mainly affecting systems with huge number of CPUs).
-> >>=20
-> >> I don't mind at all when one is speeding up the boot, as long as it is=
- not
-> >> a hack.
-> >>=20
-> >> --=20
-> >> Regards/Gruss,
-> >>     Boris.
-> >>=20
-> >> https://people.kernel.org/tglx/notes-about-netiquette
-> >
-> >
-> > Thanks everyone for the feedback. I'll drop this approach.
-> >
-> > Ard, if you post your cpu_features_enabled() work, or convert the
-> > x86 glue along those lines, I'm happy to test it on a 640-vCPU
-> > Hyper-V guest and report the boot time impact.
-> >
->=20
-> I pushed the PoC branch here:
-> https://git.kernel.org/pub/scm/linux/kernel/git/ardb/linux.git/commit/?h=
-=3Dx86-crypto-alternatives
+On Tue, Nov 10, 2026 at 11:36:01AM +0800, Rong Zhang wrote:
+> FTLB entries cannot be wired and thus are inapplicable to the 'ntlb'
+> option.
+> 
+> Print a notice message when FTLB is enabled, and ignore any ntlb value
+> larger than the size of VTLB.
+> 
+> Fixes: 75b5b5e0a262 ("MIPS: Add support for FTLBs")
+> Signed-off-by: Rong Zhang <rongrong@oss.cipunited.com>
+> ---
+>  arch/mips/mm/tlb-r4k.c | 13 +++++++++++--
+>  1 file changed, 11 insertions(+), 2 deletions(-)
+> 
+> diff --git a/arch/mips/mm/tlb-r4k.c b/arch/mips/mm/tlb-r4k.c
+> index 78bafa317fa6..288fcfb8990a 100644
+> --- a/arch/mips/mm/tlb-r4k.c
+> +++ b/arch/mips/mm/tlb-r4k.c
+> @@ -839,8 +839,17 @@ void tlb_init(void)
+>  	r4k_tlb_configure();
+>  
+>  	if (ntlb) {
+> -		if (ntlb > 1 && ntlb <= current_cpu_data.tlbsize) {
+> -			int wired = current_cpu_data.tlbsize - ntlb;
+> +		int tlbsize = current_cpu_data.tlbsize;
+> +
+> +		/* Disabling FTLB will suppress the message. */
+> +		if (current_cpu_data.tlbsizeftlbways && current_cpu_data.tlbsizeftlbsets) {
+> +			pr_notice("FTLB is enabled. The 'ntlb' option will only apply to VTLB\n");
+> +			pr_notice("Consult 'noftlb' to disable FTLB when desired\n");
+> +			tlbsize = current_cpu_data.tlbsizevtlb;
+> +		}
+> +
+> +		if (ntlb > 1 && ntlb <= tlbsize) {
+> +			int wired = tlbsize - ntlb;
+>  			write_c0_wired(wired);
+>  			write_c0_index(wired-1);
+>  			printk("Restricting TLB to %d entries\n", ntlb);
+> 
+> ---
+> base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
+> change-id: f0ec6aac-mips-ntlb-only-vtlb-e1d248e397f7
 
-Thanks. I tested all 9 commits on next-20261210 in a 640-vCPU Hyper-V
-guest (AMD EPYC 9965), with the crypto libraries built in. I see improvement
-of 80 ms.
+applied to mips-next
 
-I understand this POC is only first draft and we can improve alot further,
-extending this to other crypto initcalls, optmizing more static_call_update.
+Thomas.
 
-- Saurabh
-
---SVWdSPTiRY9LCWV+
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYIAB0WIQSOqWrMiH3/c1LKmklbHLbp+maJpgUCaxvuAAAKCRBbHLbp+maJ
-plybAP0V4sU7eR4e7flvF2zu1qXZJNcL9RtDmXmBcFBQbXj5PwD/XJyUtdH0Yw65
-SY3V29DLXWfXEnWrJgVd7ddsdJxCAAs=
-=dTiC
------END PGP SIGNATURE-----
-
---SVWdSPTiRY9LCWV+--
+-- 
+Crap can work. Given enough thrust pigs will fly, but it's not necessarily a
+good idea.                                                [ RFC1925, 2.3 ]
