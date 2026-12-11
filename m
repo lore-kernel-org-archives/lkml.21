@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796951218;
-	b=nQUgSwTJys1AC+tDDQXB7qGIF6udC/r6crDeG8cprEl9mivd2wxc6lhNUP2VKaijXJOO
-	 j/XqTkX/l9X5xMS84+QYP8+41s2NkP5aIE+wrRRivHznZ51mZPw5mvsEfeOoTOg2a7iBY
-	 +o60PWaVRXDSr6RUjjHmoJJwvv7PZCApOYi0hXZBaZNWSTU4TSbCxGVsSx6w58uLW9I/v
-	 xgkRybxP5y6cJ7C5O4022HBSUBWS2Go/FX38i8eV8gKXDD9GsYSmGQgUshZOOwdqypWOx
-	 Z0Jl6VHj+BRNf62QGE/zojLvbAwbHr1+MQdPWQQdgdYHhEtbNAR2Wt+qfUGBHiIgGyA==
+	t=1796951219;
+	b=poxcApGULpUoaon/6u7ZL/A6nyDQX+r4b/sEPL1a+pqlH9IuE7IQJWN7GIZ92J7k6wMC
+	 eqif7+BBgVNRiZFypSRYN1ksHTDKiF4VeVr/4qsLTw5JFUlXhfiVJVITGOVR3V9gZJIlZ
+	 1lQIe4X5V+b3tYg/fdojtDTcf7dh442enI1e65zcg7qzXk19G7B3BaJMHioszY0ypwL1a
+	 ERHll2Flr8O9KAkreJ3R7moZXgB/Hu08teV7V8ENf861A1g8oVl1GBwn5w6A5XAnvI9lR
+	 +7PhqB3jJ6ASEUKq939t/CWjyWIx3fSmFQCGwY5xs/0pD0FuwrLnfIB92a8us9NTDMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796951218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796951219;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wNeWkKJ5CsyUpUoqyo2clJWBoDMNPPaxe7wPypvrFic=;
-	b=i0TRTC1nb39buqsr6utSSKK4cPfw36SpHZY1qqR3VDIJeBPaWqK8qVnC+rX77Do9Mngn
-	 qjB2xVCDlks7T7jrMVrVZ5IozRMlj6Avn9PtKMlu2Zlw23Dh/g2U0plHd5t9cf+kvqJ8O
-	 7tsIB0ayiu+6a+/ZrpguLbQEYD+UlvY/tm3kRk7MZ4n6FMC3dfKguN4nWel/dwiZoPDnq
-	 +pMWGpC/rrLlYGa6PkqohHAwmYMf+ZY0P3VYVRDYXzTDDMyME4lQNM81Jp3TTS9tZZi14
-	 LWqg0/u2BXsn3QFUSE2Zn5Pk+MWtMlA5p+ZhWdKls2wJwEfQFSIGSH6JMEKbWRKxa3A==
+	bh=3+7RYTTVeHXQ7xattJic/tsrYop9AxmlJHYD0bPGRKU=;
+	b=sUsqGfeIQlDnq70awMSNeyNT78Tk5iJajk1h3DNsHY8wp+QGylqh08BY1iFUNzRRJ/TL
+	 vXTQ5oyU/zN1RGEE+PAOBJFdxwTVFaemkjZqaKFYxApeO+JGzbP0kmTcFj0Bk1GZxoaOj
+	 EIn3ZJyLp6x4soWhs3CUX1ngJBeF72yLY2XTt/m8D7TpPT37GeRyxYSmzlf0Pgct6GbBZ
+	 nfqxNWCa+/CvgR59BNP6TOdN7T4UcTmgDX8Kn7Ou19R7dtv3i8gqJc5YyU5eQofQxTW7w
+	 i9JJ3F/Fl7Q/FH6c9KgZMuZf06oHxhZlE4+vO+BV0c7Y5HU9C6cyRz2qej4DBnouoNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=dubeyko.com;
 	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=L4r9nJrU;
-	arc=none smtp.remote-ip=209.85.128.174
-Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nsTjCaLY;
+	arc=none smtp.remote-ip=209.85.128.175
+Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7369606A334
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:06:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7369606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CC56606A6B4
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:06:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CC56606A6B4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=L4r9nJrU
-Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b4cd576f2aso3359777b3.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:06:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nsTjCaLY
+Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b4efdc8c20so2584647b3.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:06:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796951216; x=1797556016; darn=vger.kernel.org;
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796951218; x=1797556018; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wNeWkKJ5CsyUpUoqyo2clJWBoDMNPPaxe7wPypvrFic=;
-        b=L4r9nJrU5A1R+ugRBKlMcfECNWSua3kOpHqwNp6PHqyLaPBw9Ddkj3nt9s4pofhLxp
-         oIVMmPnlzrEOVbjHjY4Kvc/kTA+wseVE7VPGtgRukizMevQjNMqN78oIFffa7RRbE1Mi
-         5aGDXC0bMog2ehro3EqmhTwnS1yYazivpvhLQknDPvH9VkLfJNnXxrzMhT0j3D4s0lDL
-         YAkKS/I4ymGe8x5hxhbfTgJgbcwJ5ZmOP8Ait89W9qGPCdXt3rlZGCViRV23Q4rptU9P
-         JB7IcvqLN7rAzOQLZjHdiTBb4JC7E4k9PrKZJZbQG1NZA16JEpGWCvD4PdcHDPPqmF0h
-         hN+Q==
+        bh=3+7RYTTVeHXQ7xattJic/tsrYop9AxmlJHYD0bPGRKU=;
+        b=nsTjCaLYCZOdakhcjBVjf2NwKlQuxVA1NTY2kxXH28QmdmOQP63w2C+Z8k7oQ47+Pq
+         GCaAZu+utrQREm0b5mkZx/URcUtTBn/FU7T6+eGsmpv/rVbrc7yqUkYCetD4PhVBGOrG
+         Z4CQ028iAuQJkXORNuK/6GNLPcsVEYYX2EaaDD6QDuUnVdk5GFI3H3ib697j+uUDVK1O
+         ieKruU464t+oFb8fsihK2Lixw4SXrzrMv4SAiGnNHl1b4gVoV/wytSw1aoi1232FxNER
+         zinMylJfsxdeeEwklZMcsYrZHBk+WHd9vSLlvCo41/D0hXYCZnxS3m3Sc/DyF59n8sMT
+         gUJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796951216; x=1797556016;
+        d=1e100.net; s=20260707; t=1796951218; x=1797556018;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wNeWkKJ5CsyUpUoqyo2clJWBoDMNPPaxe7wPypvrFic=;
-        b=z8RmoUAj/dTQ3HJWXNULM/hhl6pP16x4e4SX0EB28ROa4U6eOFRZthWKI+oNFRGdpj
-         xG6AOQM9e3PGrYYl7088sorRaK+Mn/td8euYN7ATE9d6vNwlzU8xjt6I+JeHPtoEZ6ZL
-         u57q0tpzarvsGQiFUZCT8sBgCrRB7KYOhpHzARWXE5lbvQoPh/L0VmTyS14uYtzv1Ycz
-         1sWtP2z8GlPZtuuT0DvgoO7M1pBDIaF49N2mWyVbXsrCyD4xdcc/d/oEZH1NNd7wU86k
-         8Ks6Zyn5gLnoU7uZkNjsxCSpi1w6F0Y8YCLJUSDNH6RPTZch8SVsdgC7x1ixOinhb3KT
-         hx/A==
-X-Forwarded-Encrypted: i=1; AL+hErFZiagHDq5kpgK3esQHwKDKQkdd4EogG5wQoJY0Ey/Q2oypbu3V7tfDmUMS9oLL23y5PJr+/FCpwXmh8uw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8y8lVc1MmZ9zeCZF44uK6981567b5HRGOse+UeLHMc5JgTt0S1
-	FogBJ++5JEZce8edqlnYrMcdY1vPuI9y+McgfpoQzdUNgnyXF2IiZcz4+LooMs3/ouQ=
-X-Gm-Gg: AZFdTZffeKMyzbaCL74G6+MOHzE5A441w6yDKBv+KIXI718ViPoVIjRFwub7WEDImW/
-	6/ILqJ6rOrEh63gg+B7FEHCoy8EmAo1lnnPxgMuzk1IxdCXCkleghf9XsAWi4sUPuCXGDoQK1cI
-	FNonfNKvDa/WO79nA2YjpPLyQ7+hNN93r6UjnFp3P84r3dDwFq9uzEWqTMClEF6KgDrGcbLejx/
-	6d9fD2gUTybNoSjmt3z4GAkGvam6KJDBW87EiRWNiMKHN9vOp1S4X7ddFPH1K7zwQM4iO9y9G44
-	vlCbKbfmp+8OVVJcvzY21gjjK++SbXdl57DOrjgrMDR8aaZa8N1LudN0PoVXLwPKLLr4WR/tMiH
-	7y8Lq+DVAhQbZW33E0LkalR9zvmb3XZR0d9SjBh+7Ek8im0buY4mGAs1YTM/+2hYTsCw/VdVzGa
-	rL3ftIZ/QXb2qeq1yr85JoE8qTjS4sblji4EwMzd2RXzYpfZVsZnMenb9MyQB19hLLGAPlJhoEw
-	YnMUIigROAFz1eWHoDIooWyRYDRt1MoETe22tUefl8KaZ30rs/5dtxgE8zeuKbSUDYOXTw6Mw1T
-	jIiaU6mltX5+eWN6EY3DkqlP0zihzK8vDOHYFw49KrZzGHPtYw+6hhbst3cPTvUB5UtVU3CeUBA
-	153RNe74HOLZAfRxsDlABOgf6z+hNfpXYHEcQhe0j6G9pB60xijTZaPQ6p0TDeMvGXfifSHI=
-X-Received: by 2002:a05:690c:3512:b0:8b4:dba5:f101 with SMTP id 00721157ae682-8b75eb32cd2mr5896097b3.52.1796951216686;
-        Thu, 10 Dec 2026 17:06:56 -0800 (PST)
+        bh=3+7RYTTVeHXQ7xattJic/tsrYop9AxmlJHYD0bPGRKU=;
+        b=fUSvDbUQMJuNUNSYsc2Vk1xfayVHD0nTLEu2mcv+E+xQSrJK5+Uxgs+nTUANPT71pt
+         4E7p2/+21DMLz1hMe383U5UUp12JTectzuFh8m/qWn1bOom9ERnQaKZH/FAC23rLfP3g
+         GWQcWUnkihnWIv5g0eSwMoM4mKmGvMNMXqTwDkMR1b8eUA2Krhp5rRDL9pViWU2ssouc
+         XNv6GpPiGKHkTGNTFGZs8akbR8Q1ctG0PgL6LZDpzcudU8n5x7b4GbUQIIgp0geFLeVc
+         SZz+uHugOnMN2azdhbrq/BCV+Al7nIdZvjOibfhgoORrqysgcgJfJpTGa/3hP+HvXn6s
+         0bMw==
+X-Forwarded-Encrypted: i=1; AL+hErFxo8YwxK2w/5JTxbKB7+LzuatL+oGJm/O/be1DUEYuz+h++5CdTWsKQwREQYGgnAWdJasC/snnlNwn3EU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z99TqgNjUAE0RKyPDMzrfCw1I2BeAehXaPxYOpYBmc+GrhfInr8
+	qI7rXvpFd/lDiTXp5rfvZg8NaNXtBTgnTQSnNt9ML/TYXdNy9ukpsoaexLi6FgbV0rk=
+X-Gm-Gg: AZFdTZf0V2x9CysCk4b8OWpM1/q+d9jUUsqLfvEVoFdDeE0wRC1lF6cBcqcWvuTrnQm
+	1oCNKkxCANhlK3g1JmPvPl/J8kBLh59UQsJ+UdNXjHyKS2X2J00Vuxib32WdR0b65Y7VUqK/aAm
+	rAyK3tSlHiVcdjLbm8AYyhBL2AOEcNIXnaA+GSIrKahIPYXSGbb1i9H3B4pjy2hAdAgMzbDFHVw
+	bX1eh6ENQU4MGl4qO2p9QZt4UsqDsPoLx9sVhHBKKms2d0xLhIQjX14Dqy2cMTvr8CUqEoIKyn3
+	yiwTe0QxsfY48T+N+IcdJcfD1nw8Dewndh5u64EjXukGx0JC6VvRtD0bFNMDUqw3dC+y5O97LR9
+	pyg9ZxWq7AV7qRCQhjt1qH0+EYBEqj5a+dhWxMOMgAs6C7aEysbcSBoWJkqc3iN0TR4mNzjF21V
+	yJWvvJUFQCvXvRVxScPIXr0et+9cQ+vCAQsyGaviEQFxuE7aGgsX6zAQeT2+2I8or7GqE182hA7
+	byYVk8aINQOnLK0QsKBwq9lwRNfk/ebdCnimp89cNps+7k/kYnPH6+cpzGNCAcgnL+BMgxBhx+E
+	GIhIfNsznBDDhw1oH2SU/jXS5JcIOrl/vK04I/hG2lAGTvlN7kvvt2z+7T4FLST1Um+ar+0xtvf
+	NuYRpNFrl2X/s3g1oYGUTy0r59wCrk6tvYQZ3fw2T1GyXFmKtiG6ZaKElglhIxMllWABY5gxXc9
+	aO9ZODdGwLFGHz0mhh
+X-Received: by 2002:a05:690c:102:b0:8b5:8ce1:2321 with SMTP id 00721157ae682-8b75eab6943mr5649957b3.32.1796951218277;
+        Thu, 10 Dec 2026 17:06:58 -0800 (PST)
 Received: from system76-laptop.attlocal.net ([2600:1700:6476:1430:83bb:3d9c:7968:6970])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ec101cesm3744427b3.40.2026.12.10.17.06.55
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ec101cesm3744427b3.40.2026.12.10.17.06.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 17:06:56 -0800 (PST)
+        Thu, 10 Dec 2026 17:06:57 -0800 (PST)
 From: Viacheslav Dubeyko <slava@dubeyko.com>
 To: glaubitz@physik.fu-berlin.de,
 	frank.li@vivo.com,
@@ -89,9 +90,9 @@ Cc: linux-fsdevel@vger.kernel.org,
 	brauner@kernel.org,
 	linux-xfs@vger.kernel.org,
 	Viacheslav Dubeyko <slava@dubeyko.com>
-Subject: [PATCH v6 07/11] hfs: don't flush mdb_work from hfs_file_fsync()
-Date: Thu, 10 Dec 2026 17:06:29 -0800
-Message-ID: <20261211010633.502503-8-slava@dubeyko.com>
+Subject: [PATCH v6 08/11] hfs: move file related operations to file.c
+Date: Thu, 10 Dec 2026 17:06:30 -0800
+Message-ID: <20261211010633.502503-9-slava@dubeyko.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211010633.502503-1-slava@dubeyko.com>
 References: <20261211010633.502503-1-slava@dubeyko.com>
@@ -106,53 +107,98 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The xfstests' test-case generic/113 triggers the warning:
+Introduce fs/hfs/file.c and moves file related operations
+(hfs_file_open(), hfs_file_release(), hfs_file_fsync() and
+hfs_file_operations) from fs/hfs/inode.c into the new file,
+without functional changes. It prepares the place for
+the iomap-based file operations.
 
-workqueue: WQ_MEM_RECLAIM dio/vdb:iomap_dio_complete_work is flushing
-!WQ_MEM_RECLAIM events_dfl_long:flush_mdb
-WARNING: kernel/workqueue.c:4043 at check_flush_dependency.part.0+0x1e3/0x4a0
-Workqueue: dio/vdb iomap_dio_complete_work
-Call Trace:
- __flush_work
- flush_delayed_work
- hfs_file_fsync
- vfs_fsync_range
- iomap_dio_complete
- iomap_dio_complete_work
- process_one_work
- worker_thread
-
-The completion of an asynchronous O_DSYNC direct write is deferred
-to the superblock's s_dio_done_wq, which is a WQ_MEM_RECLAIM
-workqueue. It calls generic_write_sync() and, as a result,
-hfs_file_fsync(). The hfs_file_fsync() calls flush_delayed_work() for
-mdb_work, which is queued on system_dfl_long_wq (!WQ_MEM_RECLAIM).
-A WQ_MEM_RECLAIM worker must not wait for a !WQ_MEM_RECLAIM work,
-since that work may never get a worker under memory pressure.
-
-Make hfs_file_fsync() commit the MDB directly under mdb_lock,
-in the same way as hfs_sync_fs() does, instead of flushing
-mdb_work. If mdb_work is still queued, it runs later and finds
-nothing to commit, since hfs_mdb_commit() tests and clears the dirty
-flags.
-
+cc: Christoph Hellwig <hch@lst.de>
 cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 cc: Yangtao Li <frank.li@vivo.com>
 cc: linux-fsdevel@vger.kernel.org
 Signed-off-by: Viacheslav Dubeyko <slava@dubeyko.com>
 ---
- fs/hfs/inode.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ fs/hfs/Makefile |  2 +-
+ fs/hfs/file.c   | 87 +++++++++++++++++++++++++++++++++++++++++++++++++
+ fs/hfs/hfs_fs.h |  5 +++
+ fs/hfs/inode.c  | 75 ------------------------------------------
+ 4 files changed, 93 insertions(+), 76 deletions(-)
+ create mode 100644 fs/hfs/file.c
 
-diff --git a/fs/hfs/inode.c b/fs/hfs/inode.c
-index 388fe24bf093..d0a404f05fb9 100644
---- a/fs/hfs/inode.c
-+++ b/fs/hfs/inode.c
-@@ -855,9 +855,21 @@ static int hfs_file_fsync(struct file *filp, loff_t start, loff_t end,
- 	/* sync the inode to buffers */
- 	ret = write_inode_now(inode, 0);
+diff --git a/fs/hfs/Makefile b/fs/hfs/Makefile
+index 3e57d9f269b2..b23b007655c6 100644
+--- a/fs/hfs/Makefile
++++ b/fs/hfs/Makefile
+@@ -6,7 +6,7 @@
+ obj-$(CONFIG_HFS_FS) += hfs.o
  
--	/* sync the superblock to buffers */
+ hfs-objs := bitmap.o bfind.o bnode.o brec.o btree.o \
+-	    catalog.o dir.o extent.o inode.o attr.o mdb.o \
++	    catalog.o dir.o extent.o file.o inode.o attr.o mdb.o \
+             part_tbl.o string.o super.o sysdep.o trans.o
+ 
+ # KUnit tests
+diff --git a/fs/hfs/file.c b/fs/hfs/file.c
+new file mode 100644
+index 000000000000..0017e4425fad
+--- /dev/null
++++ b/fs/hfs/file.c
+@@ -0,0 +1,87 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright (C) 1995-1997  Paul H. Hargrove
++ * (C) 2003 Ardis Technologies <roman@ardistech.com>
++ *
++ * This file contains the file related operations.
++ */
++
++#include <linux/fs.h>
++#include <linux/uio.h>
++#include <linux/blkdev.h>
++
++#include "hfs_fs.h"
++
++static int hfs_file_open(struct inode *inode, struct file *file)
++{
++	if (HFS_IS_RSRC(inode))
++		inode = HFS_I(inode)->rsrc_inode;
++	atomic_inc(&HFS_I(inode)->opencnt);
++	return 0;
++}
++
++static int hfs_file_release(struct inode *inode, struct file *file)
++{
++	//struct super_block *sb = inode->i_sb;
++
++	if (HFS_IS_RSRC(inode))
++		inode = HFS_I(inode)->rsrc_inode;
++	if (atomic_dec_and_test(&HFS_I(inode)->opencnt)) {
++		inode_lock(inode);
++		hfs_file_truncate(inode);
++		//if (inode->i_flags & S_DEAD) {
++		//	hfs_delete_cat(inode->i_ino, HFSPLUS_SB(sb).hidden_dir, NULL);
++		//	hfs_delete_inode(inode);
++		//}
++		inode_unlock(inode);
++	}
++	return 0;
++}
++
++int hfs_file_fsync(struct file *filp, loff_t start, loff_t end,
++		   int datasync)
++{
++	struct inode *inode = filp->f_mapping->host;
++	struct super_block *sb;
++	int ret, err;
++
++	ret = file_write_and_wait_range(filp, start, end);
++	if (ret)
++		return ret;
++
++	/* sync the inode to buffers */
++	ret = write_inode_now(inode, 0);
++
 +	/*
 +	 * Sync the superblock to buffers. Commit the MDB directly instead of
 +	 * flushing mdb_work: fsync can be called from a WQ_MEM_RECLAIM
@@ -160,8 +206,7 @@ index 388fe24bf093..d0a404f05fb9 100644
 +	 * which must not flush the !WQ_MEM_RECLAIM work. If mdb_work is still
 +	 * queued, it will find nothing to commit.
 +	 */
- 	sb = inode->i_sb;
--	flush_delayed_work(&HFS_SB(sb)->mdb_work);
++	sb = inode->i_sb;
 +	mutex_lock(&HFS_SB(sb)->mdb_lock);
 +	is_hfs_cnid_counts_valid(sb);
 +	err = hfs_mdb_commit(sb);
@@ -169,9 +214,147 @@ index 388fe24bf093..d0a404f05fb9 100644
 +	if (!ret)
 +		ret = err;
 +
- 	/* .. finally sync the buffers to disk */
- 	err = sync_blockdev(sb->s_bdev);
- 	if (!ret)
++	/* .. finally sync the buffers to disk */
++	err = sync_blockdev(sb->s_bdev);
++	if (!ret)
++		ret = err;
++	return ret;
++}
++
++const struct file_operations hfs_file_operations = {
++	.llseek		= generic_file_llseek,
++	.read_iter	= generic_file_read_iter,
++	.write_iter	= generic_file_write_iter,
++	.mmap_prepare	= generic_file_mmap_prepare,
++	.splice_read	= filemap_splice_read,
++	.splice_write	= iter_file_splice_write,
++	.fsync		= hfs_file_fsync,
++	.open		= hfs_file_open,
++	.release	= hfs_file_release,
++};
+diff --git a/fs/hfs/hfs_fs.h b/fs/hfs/hfs_fs.h
+index a07675e29fe6..3173043a6135 100644
+--- a/fs/hfs/hfs_fs.h
++++ b/fs/hfs/hfs_fs.h
+@@ -191,6 +191,11 @@ static inline bool hfs_is_valid_cnid(u32 cnid, u8 type)
+ extern const struct file_operations hfs_dir_operations;
+ extern const struct inode_operations hfs_dir_inode_operations;
+ 
++/* file.c */
++extern const struct file_operations hfs_file_operations;
++int hfs_file_fsync(struct file *filp, loff_t start, loff_t end,
++		   int datasync);
++
+ /* extent.c */
+ extern int hfs_ext_keycmp(const btree_key *key1, const btree_key *key2);
+ extern u16 hfs_ext_find_block(struct hfs_extent *ext, u16 off);
+diff --git a/fs/hfs/inode.c b/fs/hfs/inode.c
+index d0a404f05fb9..af2896c64587 100644
+--- a/fs/hfs/inode.c
++++ b/fs/hfs/inode.c
+@@ -25,7 +25,6 @@
+ #include "hfs_fs.h"
+ #include "btree.h"
+ 
+-static const struct file_operations hfs_file_operations;
+ static const struct inode_operations hfs_file_inode_operations;
+ 
+ /*================ Variable-like macros ================*/
+@@ -758,32 +757,6 @@ void hfs_evict_inode(struct inode *inode)
+ 	}
+ }
+ 
+-static int hfs_file_open(struct inode *inode, struct file *file)
+-{
+-	if (HFS_IS_RSRC(inode))
+-		inode = HFS_I(inode)->rsrc_inode;
+-	atomic_inc(&HFS_I(inode)->opencnt);
+-	return 0;
+-}
+-
+-static int hfs_file_release(struct inode *inode, struct file *file)
+-{
+-	//struct super_block *sb = inode->i_sb;
+-
+-	if (HFS_IS_RSRC(inode))
+-		inode = HFS_I(inode)->rsrc_inode;
+-	if (atomic_dec_and_test(&HFS_I(inode)->opencnt)) {
+-		inode_lock(inode);
+-		hfs_file_truncate(inode);
+-		//if (inode->i_flags & S_DEAD) {
+-		//	hfs_delete_cat(inode->i_ino, HFSPLUS_SB(sb).hidden_dir, NULL);
+-		//	hfs_delete_inode(inode);
+-		//}
+-		inode_unlock(inode);
+-	}
+-	return 0;
+-}
+-
+ int hfs_inode_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 		      struct iattr *attr)
+ {
+@@ -841,42 +814,6 @@ int hfs_inode_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 	return 0;
+ }
+ 
+-static int hfs_file_fsync(struct file *filp, loff_t start, loff_t end,
+-			  int datasync)
+-{
+-	struct inode *inode = filp->f_mapping->host;
+-	struct super_block * sb;
+-	int ret, err;
+-
+-	ret = file_write_and_wait_range(filp, start, end);
+-	if (ret)
+-		return ret;
+-
+-	/* sync the inode to buffers */
+-	ret = write_inode_now(inode, 0);
+-
+-	/*
+-	 * Sync the superblock to buffers. Commit the MDB directly instead of
+-	 * flushing mdb_work: fsync can be called from a WQ_MEM_RECLAIM
+-	 * workqueue (e.g. the direct I/O completion of an O_DSYNC AIO write),
+-	 * which must not flush the !WQ_MEM_RECLAIM work. If mdb_work is still
+-	 * queued, it will find nothing to commit.
+-	 */
+-	sb = inode->i_sb;
+-	mutex_lock(&HFS_SB(sb)->mdb_lock);
+-	is_hfs_cnid_counts_valid(sb);
+-	err = hfs_mdb_commit(sb);
+-	mutex_unlock(&HFS_SB(sb)->mdb_lock);
+-	if (!ret)
+-		ret = err;
+-
+-	/* .. finally sync the buffers to disk */
+-	err = sync_blockdev(sb->s_bdev);
+-	if (!ret)
+-		ret = err;
+-	return ret;
+-}
+-
+ int hfs_fileattr_get(struct dentry *dentry, struct file_kattr *fa)
+ {
+ 	/*
+@@ -889,18 +826,6 @@ int hfs_fileattr_get(struct dentry *dentry, struct file_kattr *fa)
+ 	return 0;
+ }
+ 
+-static const struct file_operations hfs_file_operations = {
+-	.llseek		= generic_file_llseek,
+-	.read_iter	= generic_file_read_iter,
+-	.write_iter	= generic_file_write_iter,
+-	.mmap_prepare	= generic_file_mmap_prepare,
+-	.splice_read	= filemap_splice_read,
+-	.splice_write	= iter_file_splice_write,
+-	.fsync		= hfs_file_fsync,
+-	.open		= hfs_file_open,
+-	.release	= hfs_file_release,
+-};
+-
+ static const struct inode_operations hfs_file_inode_operations = {
+ 	.lookup		= hfs_file_lookup,
+ 	.setattr	= hfs_inode_setattr,
 -- 
 2.53.0
 
