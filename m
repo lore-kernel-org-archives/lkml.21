@@ -1,104 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017334;
-	b=Icqm3gANIFjNptTA3DSjWX98h4GXwHD/p2iQDzZ4aSykI2guXPGHHfE2Cuo6WALat5M+
-	 rAJvqjgFXYRIdQoLFoLjtFm6apnm0iYNXNunfvEdxwyhF+n27GT2DgdMsdFBsgZdzPaVU
-	 lQvlvAbF7E+BqsthKcAVT+4y1ZguMSzOx9zssBMCeg2WDaEuJcggD9mGbY7zEzyscl5SJ
-	 gUX6B8W+bEvRh3p1phYuQ5nZYA29uR3kKzbS97X+u7nWHcnpoO5g/3T1TUPePP03q0koR
-	 3U/bAlx58g0kg+I8EIzf6C2Zcucv/NIXlIVb4BYVVFSM1VoFIF94DRHUd4jj/1S2CmQ==
+	t=1797017339;
+	b=cklbzmBQkmowcVi7eT9bF5ridlfYR3DJdqXaZdBTylK51h5s/2xqu2l628dobvph44e8
+	 wZ85OvD+iKxXZdOtTqLa6GXqG9nfjXxRvyYlUJKy9m8RLV2Cmizt/FZyH5k8DWxDJkOes
+	 XmvbDMBecEIIbRpBXsvJ//01VNve7PCMXW4ekRtJmF4scTmvC2IHppe9md1mMcrmxssXZ
+	 tMn83MhpQowXgisBIE/LVpQja/rM9gIO/Vl3jLDGEnjSQiByaDnGlS27T1JfCAocgY5yw
+	 wAwIOeuZlQAea9UBbtO60/T7b8qY7l9NGjl3LD1atFhDHxyfc35BqB7FaomQIgNfudw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017334;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=htE/mxzxTvAaudy19TEL4wkhJbczZiLEq9vGhwQg5pM=;
-	b=FazhYwhVEyGIweh9qd+awrukbYY7Sel6NKxFmYeCCfTD9yGbSRrIOCm4vuHPrjybMonC
-	 X8eJQ+c/Y2AArTaYdJkYMDNNfzLdd0uSj0CDh+bX7c20WICyjHC2Xo8OQJ4t0Q4ew+yDn
-	 ABRMVCpcBXmxGwMNphBTDmt7EHY2PYayDw3nmnuZOb/67RsLFshxae1K2DcMRq+7eWgyf
-	 JWTL/dC7TffY6/MvZ+SjlaDmY1tE85BRvykcZc3BUwK2w/y5WsSdtp+DVI9JQ2sAkxFDr
-	 jZqUp4z49zWITqqfno4Ubljky8M+MsHR6YbeujSAx7TK9X9jImsdUeNFTCboxiE+Zfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017339;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=r9iMb1R5Qy6PgNYtCbCmD5IYXz6yXYxguAvIjxF6GeQ=;
+	b=4OrRCAhp/pT5QkcD2ZMF9AW4XQN17gF8ue4V4KbEHDpd0MOth3ZX4Y9DCzL3gF6s7jjo
+	 JfjpdN0nhcEOiEhHSHE+WDalAQPLrqMxETi+ySszBjgEeNXTU3Zc+T6b8HOBJcA89Pnfn
+	 DFE7j9H5/ugm0Nq8RKiqnODKEas/a3HuJtYIn2RdFjws8RAPG/hTAKna5/YeZpyaJR9/r
+	 IQ1qKE+hzcdtqfnE+NlViO5LrnLGB9VB9FqAM1IS0/tV5N4VNqV7yr6uUJlIK3qhSrsaK
+	 dc09Ga3r3HMrTuMqPtBdSa3mYlD8YW1pGjk7bAtbPNGI2lQqWDAxBxIK6s2Tu/8n4Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SRwnRh78;
-	arc=none smtp.remote-ip=209.85.208.173
-Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="Yg/UqGfN";
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 265A2606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:28:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 265A2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23223606A325;
+	Fri, 11 Dec 2026 19:28:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23223606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SRwnRh78
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b04277e6f6so12287851fa.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:28:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797017332; x=1797622132; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=htE/mxzxTvAaudy19TEL4wkhJbczZiLEq9vGhwQg5pM=;
-        b=SRwnRh78QKp1Tm5AzOdMK5Obfvwel3DJC5C6ChDNawhEmhbzN+RgwiafuquUfqP1pO
-         e0p/U+IsxUi+F1g4t9FdqShHaf7CfhO24NPz5x9nvFe37YeXH61sycLNjRfHzrqnmtmR
-         L5NV8j2KjiQbkEQWseGh+AV053Ho0Empkvmvu6Io8HjR4p7l6jVeiXxVB8RdjxDEa+r9
-         nv5KOoXgrZbHspGeANFjDMG2vhASymnGq1hmFuZKtY1ni7ZZD5znWLsnzg43Amy2aDpK
-         nD+YxCdZc/DVzS9pKM9RKA7j0qghYrZen1SozR3NdFMhVimXfFK+EQWmRxxorQU3rANU
-         S7Wg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797017332; x=1797622132;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=htE/mxzxTvAaudy19TEL4wkhJbczZiLEq9vGhwQg5pM=;
-        b=jOj84eBNsbEq+935IVaYH3rb961n0/X2zsG6jypPdFzGntI/mcCp0tMi+AiH/qtdQm
-         vFlT7q9+QcajlMxNst0y+xu/ATUUvyEcWOn8p+TjyLHUSYsKC8NmGWNfER4Rqb5cn5+5
-         lWLzdj3bsYUuxaQMQcC1i7naJf4Lu+h1hAs/cIMia8oOgihINjyMpjuw2ElT2GwYwlUD
-         or1pJUm2Pe30gkNevMTIjY8/G5gaqDOux+0m+96IxZK5UoWoi87nHN2YsJTnr8cs7vrk
-         avvVGIddWirE83Fy6gxp/gYK6RgD7QgrWGSwnvDlDoRkpN1wC3uZikB3forU/YFVMENT
-         EGzw==
-X-Forwarded-Encrypted: i=1; AL+hErG9EqqDm/Cs3GZWfHlLqCpbEsBHs3/IjkBlZZUX0QVKlMi5OmH6eb8VtKhwB3ySWzj1/lAhw2Hz/cm/ZuM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFaZDkS9ytmLR4l00wSwEdwIVFlm4jOF3wdpQddALclwpA8cX02
-	w6mVfTDnl+pu8lX+M4ceXyqwQy3/LQohlU0wwC3+gEswgK+ISJGx6ohK
-X-Gm-Gg: AZFdTZfsCIsrZycD8wX94pxzCJBNJHbQ61WEPlDHCqp5/W8TbToOs4nuLMN0F8XKIVr
-	bXOgAQfsPoeltauZSNDn0ovAnAsBhsg6zds9aHbjirSHLfqRaJERUw2mk7gQoiqmidF7GNodP/O
-	85sv0EDM6aLKHydOWO5eflXhMBglGw+EF3ulPVJTr8W1YgbChoRanHW2AFNaROpAsyNKyDIexe/
-	ZImpFfdZiZkbWeLHn6AwNlGLPLe/dl6rQ8fBEZDW+CuY02+AjMTrWS+zBArV0BMh7p+msvTEncz
-	+p2R0j+4km1UFomgbiGRlY/l7eShzhB4T7cSB65csPr59bOcAFXX9pqx6jM7V0EPwrI6A8nBjKE
-	YL0XOtYEdvYWQhKsN4ZFpnV1M+WWvZa42kxAAlv1yX09eL5f5uLm609px4nuU6d2EfqGDmSZwaC
-	hVvZ3J74or3EvPukcqbql5g0OF3gn1a9C1VVdods5R7GYk3rXitNt9CDRjORjxsafWMILaLSjs0
-	jjea+6RIDbbeDkMGxU1hBC/jJhR35xRYJtR5hOJSruxGVsJApm7Ehs+9YtsPGihklS5fq/rwU7x
-	hnX1Cp4F9OS4S15mYt1M5E6aImjVSCFSO4eGhvMPB0ElU68WmKsK71ocV1EkKEsL0RBAsg1THj4
-	VfxGKBeoeFS/L1e6cBxXP1ycZKwBnx9Di9jVQBcEwBw1V23m20Xr+W4dHV4j35LDnUlnJw9/yyl
-	R5LLbMgsD+fLDIhRi+IrurAtOVFMFT+Pd0OztMYLlGkOyRC0cI73eK
-X-Received: by 2002:a2e:a54b:0:b0:3ae:6450:ba8a with SMTP id 38308e7fff4ca-3b2ad3c5894mr7703981fa.10.1797017332023;
-        Fri, 11 Dec 2026 11:28:52 -0800 (PST)
-Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b292ef0cb0sm6921521fa.33.2026.12.11.11.28.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 11:28:51 -0800 (PST)
-From: Andrey Derkach <gabin278@gmail.com>
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
-	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Kumari Pallavi <kumari.pallavi@oss.qualcomm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] misc: fastrpc: fix use-after-free of fastrpc_user in dma-buf ops
-Date: Fri, 11 Dec 2026 21:28:40 +0200
-Message-ID: <20261211192840.1105221-1-gabin278@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130045227.4150363-1-shengchao.guo@oss.qualcomm.com>
-References: <20261130045227.4150363-1-shengchao.guo@oss.qualcomm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Yg/UqGfN
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBH0FrJ1933747;
+	Fri, 11 Dec 2026 19:28:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=r9iMb1R5Qy6PgNYtCbCmD5IYXz6yXY
+	xguAvIjxF6GeQ=; b=Yg/UqGfNc33Ne4ae6FwFY9EuMOwDKGKTQqk/ryr7Fepm6U
+	wG5ZkQX4vYaUJAqLWOc9Jj85cI7FQEjLxRTMROf/EP+DN+5xeR3b5df2LzAG9tII
+	R6BKChKsPofnbRNlKHn+CsM6yi/DiSOH9bknYHGwss6dpW2PCrGapEGAMePhN1N2
+	eXSIz+l2eiElHkYs0MUzFD4Rxt6WQbxDwQg/zuBQmZpxGexjyKlNdV51A5aWII57
+	VsHiU2mGWHGJ0iLbUWi5vkd1nzhrIzL20b4GEgAX5kAJQsGKlUnWAVZJrWVxva0O
+	ncEQd1RS0Q3FfXVisJWiXRi/OAODjnR5LBOF9eCg==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qvyt2-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 19:28:54 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBH4I8m1902479;
+	Fri, 11 Dec 2026 19:28:53 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jfjxv08rs-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 19:28:53 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BBJRxX721430976
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 11 Dec 2026 19:27:59 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 97D4458054;
+	Fri, 11 Dec 2026 19:28:52 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id E19ED5805A;
+	Fri, 11 Dec 2026 19:28:50 +0000 (GMT)
+Received: from osiris (unknown [9.111.53.232])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
+	Fri, 11 Dec 2026 19:28:50 +0000 (GMT)
+Date: Fri, 11 Dec 2026 20:28:48 +0100
+From: Heiko Carstens <hca@linux.ibm.com>
+To: Mike Rapoport <rppt@kernel.org>
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+        linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org
+Subject: Re: [PATCH v3 17/19] s390/execmem: Add EXECMEM_KPROBES range
+Message-ID: <20261211192848.17564Ac0-hca@linux.ibm.com>
+References: <20261207150127.1701117-1-hca@linux.ibm.com>
+ <20261207150127.1701117-18-hca@linux.ibm.com>
+ <179692144863.4191794.1669971877083894381.b4-review@b4>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,31 +95,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179692144863.4191794.1669971877083894381.b4-review@b4>
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: W00p5vLdLekvLxWY_3FMqCBOCEjg8WNm
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA3NSBTYWx0ZWRfX0b5cEzcvEed4
+ rUwS6iHnUuTfnug4LHKqC5yM7rOiadeZJNXbZxu1svlKnYfvfUngHJvmAKBp7ccMOq3N/2Yz/ny
+ nj0L0kTLwb22VSa5pvA6wH3fguI3G7BxhLssx/qL+aQz6LdqzETRjFhR2jOQj8IkIYaFvG6giKt
+ sISu1RShuzUKi4qNTV5U8UaHey6tyi0GzcXtGjVWs4DvCvUDnefuUXZ4IUz/DpXQKUkQLtGwZCx
+ qtp7Mh2EZxtn1tvoXkbJNec2my//8le6HaxdsBty+3MM9iUlh6SUhf0Ii24BVw0s1b+19/14Ihc
+ sal7I0GYKPTcRyPQJbXf1hyzGGXW5SIbM9OfwHUIJnofWnv2CJnhG9Dhho3D9+I/KFHrweSuNSN
+ 3ewkVwRRQVM5Ec9SnAZdVJL/HPl8Q7rHHjQ/ZM7TGPV8NXmS2wSErPX3vemji329BR7cFClRGrK
+ ha/c3T6xawLnIZ/1ONA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA3NSBTYWx0ZWRfX+d/P5jHsaYF2
+ lqSdRG5stRAQ3mGhE3M8yAPUTXJvON9qxNhhlQpPSsm5ZJlzj3W9YQT+/rJLVPEGrbfru0pYweH
+ k8wT9GffLxEUkBCZClWiOLanZZ3W4Jo=
+X-Proofpoint-GUID: W00p5vLdLekvLxWY_3FMqCBOCEjg8WNm
+X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b1c4ef6 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
+ a=emnlQE_A-X6lJ3RsaYsA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_04,2026-12-11_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 clxscore=1015 suspectscore=0 spamscore=0
+ impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612110075
 
-On Mon, Nov 30, 2026 at 12:52:27PM +0800, Shawn Guo wrote:
-> Taking a reference on fastrpc_user from the dma-buf would create a
-> cycle, as fl->maps can hold the same dma-buf and is only released when
-> fastrpc_user is freed. Instead, save the handle returned by
-> dma_alloc_coherent() in the buffer and use it in the DMA API calls, so
-> that the dma-buf ops no longer need fastrpc_user.
+On Thu, Dec 10, 2026 at 06:50:48PM +0200, Mike Rapoport wrote:
+> Hi Heiko,
+> 
+> > Add an EXECMEM_KPROBES range with PAGE_KERNEL_ROX protection, so that
+> > execmem_alloc(EXECMEM_KPROBES, ...) returns ROX memory. This makes the
+> > s390 specific alloc_insn_page(), which calls set_memory_rox(),
+> > obsolete. Remove it in favor of the generic implementation.
+> > 
+> > All supported machines support EDAT1. For hypervisors which do not
+> > pass through EDAT1, EXECMEM_ROX_CACHE is disabled, and the direct-map
+> > alias is left writable for the sake of simplicity.
+> > 
+> > This needs to be addressed probably in common code execmem.
+> 
+> I'm not sure I follow what exactly needs to be addressed in the common
+> code.
+...
+> > -void *alloc_insn_page(void)
+> > -{
+> > -	void *page;
+> > -
+> > -	page = execmem_alloc(EXECMEM_KPROBES, PAGE_SIZE);
+> > -	if (!page)
+> > -		return NULL;
+> > -	if (set_memory_rox((unsigned long)page, 1)) {
+> > -		execmem_free(page);
+> > -		return NULL;
+> > -	}
+> > -	return page;
+> > -}
+...
+> > +			[EXECMEM_KPROBES] = {
+> > +				.pgprot	= PAGE_KERNEL_ROX,
 
-Tested on an SDM712 phone (Xiaomi Mi 9 SE), in place of the local fix
-from my report in Loic's thread [1]: 7.3.7 with the v7.4 fixes, the
-compute-cb rework and "misc: fastrpc: Keep compute-cb devices across
-channel removal" backported, plus this patch, which applies with
-offsets only.
+The "problem" is that with EXECMEM_ROX_CACHE disabled, a call to
+execmem_alloc(EXECMEM_KPROBES, ...) does not result in an implicit
+set_memory_rox() call in execmem core code.
 
-Stopping the ADSP twice while a FastCV client waits in an invoke with
-exported dma-bufs no longer oopses in fastrpc_release(), as the same
-tree did without this patch. The ADSP and its fastrpc daemons come
-back, and FastCV zero-copy afterwards gives the same output as the
-copy path. Four CDSP user-PD runs leave MemAvailable flat (-5, 0, -6
-and -5 MB), so the per-PD leak doesn't come back.
+That set_memory_rox() call would change the direct map alias as a side
+effect. Now the alias stays writable and non-executable. With
+set_memory_rox() the alias would be read-only and non-executable.
 
-Tested-by: Andrey Derkach <gabin278@gmail.com> # Xiaomi Mi 9 SE (SDM712), backport to 7.3.7
+Reason is that execmem_alloc() calls execmem_vmalloc() and then
+__vmalloc_node_range(), which creates the PTEs with the requested pgprot.
+But there is no set_memory_rox() call, so the direct map stays unchanged.
 
-[1] https://lore.kernel.org/all/20261209215855.4142856-1-gabin278@gmail.com/
+With EXECMEM_ROX_CACHE enabled however there is such a call in
+execmem_vmalloc_rox(), which makes the alias read-only.
 
-Thanks,
-Andrey
+Just trying to say that there is an additional non-obvious change with this
+patch, which I think should/could be addressed in commmon code. It probably
+doesn't matter at all for s390, since all machines / hypervisors support
+large mappings, and therefore EXECMEM_ROX_CACHE is enabled.
+
+Hope that makes sense (and wasn't obvious anyway).
+
+> Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+
+Thank you for taking the time to look at this series!
