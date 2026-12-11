@@ -1,94 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.187.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797013341;
-	b=PGe4pHeAqbxAAZromB3FGAvjzGiibA2vU4UVNFENpdU+8rbvhRvDEKuSC1zgBNTxGgkO
-	 xcbX9lnGpJgzGaWHlTjamm5+kNopodcZl4XvlSlxpMtxddzlNtuCcH1Og3sWk4Q+v7CJ5
-	 8SJ5Fmk59tas9YP5pspQKKitKUyzD/n/C/Pc4RlWYPMfI4VxP3lezP78aJpVdp7BqiMBZ
-	 SJjJLs63pcIQ2lhzwUEe9e2Bk4b3/3Yb5aiFaWc8kIP5gq7tu7AIyK/354zsZOVH69VuL
-	 iGRV9qKGZvNNQJX8jb61YNgMCY1xMBt+VpdTZoxGTlg6tci7u9+oD5ecS1AMwE4enIQ==
+	t=1797013361;
+	b=ne5KcEA2K0zeuyGSGGgIg/P1CCAYPxkA+GfXmKgVaMYgV8rUb2EEvEOmVl5F03jCfYYe
+	 +MojueygPGFo/O/Au2Xv8aQgTqolfKWevkY7AW6SJbYO2aHspx49FAOkJcE1F3eN1t0j7
+	 TrcbzA2SukeXVcSu9DlpOyvwIc1aVEJa7XvuBAcKGt1jroHwY2NiGfnvQvWuefnRzo7aB
+	 kZPdEyF6pml3MHdYJWaCklzrMvcOFg8FwDrrLMjXmhvsfw3IcmPLSlbNq3D6FDIM63xZK
+	 MDf5Zg9YvuPWtLs1MUZbdp3CC6daNDwFak7uBrNc4PpbGwY5wmiIsjrCCymAEUosuZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013341;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=yino9OMDaGKa31EYrzIym2qAUDrO6QGA3K03qsdMJro=;
-	b=amNp2FpUOBUXz1VtG3FuADNKegtvU+ucr4rfLdQyojARbQzfj+4AAgifi6+jAsfI6VUE
-	 M8Lm4f9gFovIk3vxGEsTd214DVN4d7tpq9dqQMDIUPSIXh83w2OA7VNicZl7sAg5A15oI
-	 S7vV910icaGGLBq212E343knw1OMC7qsjYCVNI6FVHHDfKhNIBH3qIxBljclOGC9UVVIx
-	 dyAGsmDePbRRutsvtBlrfZJdhm6nARn0MeP7V61pc8Evx3qOEfRN1vCx8hipiuCu++AMN
-	 NTfSxA7M3g7abbxpaXYwvP56LS231M/B0xwqMqKu4KTIEROvG8tbQNaT6bZMl+5tPpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013361;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=ZENbOQJMLSRlrpO444p6HoYx2O5oMQKTPZDhpQqb52Q=;
+	b=R4ozqKEZHLsa7vCWpyt/SASVV+M55FE837awLu2ImrQORekG5zJB7DcSDj+dm5+MxNBb
+	 feoxzHyQokMnWeUTdXgwlpUp4L3hP15jhvp4ed5Tw8zZyXOOf+dN9+/2eLXF4JLnIPQ3B
+	 Ix1LUDEZJCFxcNev/TYjfjE2DRBxdkqp9GZUU6tF0HUHrDFHLLhxtpjcB/1i7blPl/h9Q
+	 bIoB1Ex1vf3wCS8/2VHWmh3CTPR5UNGFPl0j0rO3e+ZUlJSrEh5sqOWnYMu9gJOy7Mwon
+	 XmStkTCl9GU0BfX2EW3gpNF5VaRhBgzfmOoEaoYFLQGgXvysCN7RElfhVWnhFzzCphg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=schaufler-ca.com;
-	spf=pass smtp.mailfrom=schaufler-ca.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=hqCdvCXy;
-	arc=none smtp.remote-ip=66.163.187.38
-Received: from sonic308-15.consmr.mail.ne1.yahoo.com (sonic308-15.consmr.mail.ne1.yahoo.com [66.163.187.38])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iJyaBwy5;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41B33606A327
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:22:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41B33606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=schaufler-ca.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schaufler-ca.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20A86606A329
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:22:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20A86606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=hqCdvCXy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797013339; bh=yino9OMDaGKa31EYrzIym2qAUDrO6QGA3K03qsdMJro=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
- b=hqCdvCXydJE4RbsSjgQQCQlHtfr2Sa6J5x+uYS4BVrdqoAjRdrItucZxH0EI7keFUPCFtBdFIYE
- KVdfEVfOM0QT7ZKbRM+Y6TlRQlLHUj65d2uWLsHGkSBgvWwhwdjt/Hm0a6JIrrL4l7ydBfpYXQl8l
- DgNjinwgdNFmH9cpbEHb2DhUrQQU2Hm4JqZNWq0Y6JO2Q5s+mBs4cplYg7vTe4NeHlxXyNOuSJpLH
- KhWJjT4nDnndy15DzRl/myB09DuSwn05elZAh5aMwuT+BCHJDOLEWhA1N2QLtc7Rm5slu6QYsOp0u
- lhJVsqaOi7tS5TV5nh+9q3ZseuWBBu8Vqa4g==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797013339; bh=TqqIpHQujV2E7UOduSSUtJ3bvacr6AVLXI3G256OUB6=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=aVBcelka5GG5VLrza32R6wsZHL1
- kAX41sn48NxVZPF6PmCcCEQFzKvawVOa/vOCyk06xOZJ7QtDPHv3ADJ7vFNXQtBezSWq11e6EY/mQ
- f2bD9R2y2YDj7qkc8qYTPq7jgIZXYOk2foKDbyaR375mRM0r6Q25HI/PhJKWiDHMUiUErfl2YWfZ3
- IsnZYHjxW/CiClHBaGLKa4CbQFayGJmxEZ1AUVNIspD+xGeBqXTqaQu4oCDoTE9E9R0+S0PR1L2xe
- XxHrpaY7QVCJtMqXLgVJk9kzegAZFmbTO7YL2i2MgBAWJ4ecpl5xkw5k2zWfgG2buV7c4lflvBqUs
- PsZqShQ==
-X-YMail-OSG: C46GM6kVM1lKolL29Fez61QmFjQbGdC5QDp7pbPCUnI8uOWgmwzsKb_r7z8JBQs
- kgqKlnJETs87cdAF7_qK1rPjyuTLd0AGPZusf0n8VLSnBBhB7vPCzhglrAtCBWmzvMTs4PH3DEzu
- 8XD6nScxKX1SC7OmyHGf6P8W2a.yzkec2wEqaaGHJf8PrxN_jJskH1KB4a8UuMVtbeESZbcTkIMr
- I.tEqwDeN7GVOc23fGgiVbY1X4cOZYlEBHE7amKTB1Fw_G8em3xB0Hz_VGAoVCIneYXOlnEVaibD
- 7xeMX7OF.UcFtY9qSL15Y7YctIvmqKwYE7DLHTy5WIig4BP_JXvSoM_dj2MMVsPZwmn8kPiRrFa6
- mi79bbKCHJ_2H.M9bfEw1i_Ah9KkrH_5FuOTuyaI8j7ok0Yes5yvsVMpTvTF_K_db43DnDW9l3ig
- ipWyBY6FkhK_7FilYKoqiWwKDtdquYaAAbFB3v_ffGmDJYyRwJTu2l0DHg6.tv.xISPLLr7Xx7jJ
- ZEr7YFAh_3jfk7PZWZqbrMmN71F.cn0.0ZdNg4jXQv3wE4apM9y6C3.GGw9oM3IXdjbP9DKvgI8O
- dDTNzGvOTsARXam3pLSW3M4uCqYPqW9ELKQ5cxkpE9ojOXjTSWwXhvBuXwzXAvPYyofBmmYw.rm0
- 9zQeSWI..2gcQJMi6Yx5m7iKOGN9AIjpstkNQQi2LbInoTRnEWxhJj8JJeaZwPLP8fbxJsr__W5I
- cSX4V27dH3h9f0IJToPoHYi_1VzkJzEWJIXrIQN1CPzdFmZZRLDQDEhsneCxx2xzTg9vGr1gec69
- 5SnATziTg.1V3aVgNq0YntdxRjfyKLTKDLIsnSJuf__KGB4t0o5vabZxxKUJ9W5zIgl.i1pWOvHH
- BODFKuKWgVJIl6F0HnzeDR35ZMpROSeIX1PJKO1GKrjAEdYPH0zuyxxh5AOxiINx0HmHG3aOddmD
- mMFQJzKXig95_QuASrzIyBCmyZjdcCyR9E63pD9.1zpGQK9F.R3rt2yp8wIxTuZMoeoVkuDFgdUw
- OZ2j91b.1CxJsS6E.2QLdnjj4mevOAnAnaRV_Noh2O6GBQ11ShIlU3IToy9J0xZbCShrbVPGelZc
- Z2kxStPkzJKcWeBflkb.lJY34FZtI8ojgmbmucMBZiOqy.1Gl4cK8WDK8M_8_d4T9vVbUWkIX._E
- 9kc.NybyN0Hqxr7fUTL0uhjjPq8WrF71T0Ji2.kMFbdzpwJ1IJnJQbeTO2CIkGv2OOM_N5a4RXnr
- Wdb7Mpb2Ttn8vBGMoGX02Dxp1FiW0GvZPWjafS4C9OT4wp61sqQT8oDQN.BVPK5.n.R0ihhmuSgO
- YGjQ7uyRYa7.CK2B4aBKMYDMDRod1ejvooQkz2jVG_nEfjNGUF_Ya.xuWD4rOxQZ8L_oC1v2YCyB
- dwzodP2dFpj8zR_f7.mHEes0xzKNqKB1zanXNjDgNnIw.a0iU9XOBAkM5ISfqyUGWQ0_0yPAQQxD
- oRwW2agLuoMczlKvXbh9VhZcmYclGFmRffKYjAHgC376Q5AlNrnhJdLQwp9j99ZLvcjsr7ZW9JkB
- y9dgV9aBS.YwtjpP2eaWD7e80xuackxIzEZaHie6ghu5pjsZhE7fNKH9c.WnTpkqGDExIoR0Ger3
- yHgy3FJnnmtgtHO4TrHvLYUfsUrEh7HuuQTorv9zxVurn83xpOUW6Nb.KdoAEWuMlkVmD0u9XhMD
- I5YK3JeE2qC_4boY.0eBn86hsnELj0AqXWneEfJxHvAI_Q0z0ST5uNgPNTUhdTldagUWqZ9oOVy6
- 8G7Wv2BmpLsJuLmN8L6Ly8iCoMiX9zyG9YVGfirOpI0omEcXou18pvkuS7rO2CFGguvuKW4WI9HK
- ixuxL6LFGJD_O1iERPtqMog8g14ER4F1pT9wMnEehj3.eRy9SeiOD11ln4nlDufZGQMvtsIZxmQI
- YnzvIIZSs.9M.ElKxkFmeTV8jHvpm5FpWf7JxY.t4l9.SjSbFVkHtvZZsfm4LHnWpOjhGHSUYx41
- FE9vLGRgXcIMyIHScBJ00LGE16TN5vPS9os9uDyLno39sV1N8HS4oMqdaUemoOI7GiWEjPP.ldi.
- h4Miu65e1cKygeUgy0zoag88NvlVwJ_cm2mwH97hI6elc_dJyqKbF_Wd7yzUb2bIuL176fDYxCqU
- YncbHkZIS91374tW_KOpqUy0TmScNv8juMXrPcEbFP8_IzDTk48c4PgIcWmxiCkccm3cHBguRZ99
- eoLn3rYUHpsArRcNXm.lbTVEVhyuOi6nMwXD6yvtyR5nm1y83H.Mjr8XwO0rWcy0KqUxkat5iXEF
- gkP1WTpJAM_EKldo-
-X-Sonic-MF: <casey@schaufler-ca.com>
-X-Sonic-ID: d2ed30d1-8f91-4ac6-b725-c3429beb63fe
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic308.consmr.mail.ne1.yahoo.com with HTTP; Fri, 11 Dec 2026 18:22:19 +0000
-Received: by hermes--production-gq1-7c58b65db6-g75bw (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 4556ec91869229a84bf176f33bf0af79;
-          Fri, 11 Dec 2026 18:22:14 +0000 (UTC)
-Message-ID: <d9c60e02-6a43-4cd6-8187-0ca643f39778@schaufler-ca.com>
-Date: Fri, 11 Dec 2026 10:22:10 -0800
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iJyaBwy5
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4c7f887ac6bso2408803b6e.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:22:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797013360; x=1797618160; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZENbOQJMLSRlrpO444p6HoYx2O5oMQKTPZDhpQqb52Q=;
+        b=iJyaBwy554eAYA0BoP1W/rCjEfGv0CNmmqetm+0uyB1CXFgvWLi+fxCq+ER9OoZq9N
+         xU89rJpoCocwCsZLun4pNYm+A/HZAU8+vygINo/Muiew5hgp+1BmtdzmthONM3KkFpLq
+         ZgUANizD/IE5Cwr4nlkSqT2w0n1/dY74HzSBLlICEUIHoOUcovOIM/JbnNaZMN74Fnfn
+         v+90V1FwgmasdXRKxWokdmChNFDkYKhT0tO0yT1zFwa3mrRi4DLRmgHwGsvkwqQcin4Y
+         hq00gSsFEW0CljJU4VzW+JB71Wk9pR1G+YbbBbYKHwznsLcPPQDRlWUoxVh5CxR/UY3n
+         oQHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797013360; x=1797618160;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZENbOQJMLSRlrpO444p6HoYx2O5oMQKTPZDhpQqb52Q=;
+        b=WLc+VT3/wDk87idNNEIlmagxKdp9GdBMkZjGBuARLaR8enSwkBuGRLqjRXKouK6vge
+         Rz6VtyxW/ppATituAhABVqYI4d+qt3S8XIcm9NiNVnbYzp8ApIp7MJGSqW7KIvbMOyzv
+         weGm3BnuU8keMxL5AlIDBLld/lJAIvZZdhKZ9Uv5ZUBm2jlEQofrtxNCbxXK8lvkVixW
+         efNu8QlEHiavhNxa66j3oBueq+9fF1iByLv5oSnv1UUJhdZVMC21dD63u8wzIUqKP8km
+         AHne49aTPIHJpGvrPWmGdEzSmyRLHV6yZJVONZh/73QBB3QuGl6ZZbDKvYFj7qcZHVe9
+         zT1g==
+X-Forwarded-Encrypted: i=1; AL+hErG6k3tYqnJ+hB83s1rU+1exPUw13V65105gJJQD0gObk5xygWMw/vaIHsJ+xtWQdD3UFRKnzKjW+no7rNk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ZPMcMAtrdNXvtM+lI5Y7Bwc9d2Y80bUoTNV1sK91b9bNTB5oU
+	QXEpXncLtsACqp5aBu4IK7aXPxm73UCAWjJW0i1SSrdUJRFxy2kXCuhtb7TFss5xF8R7nPOWxgi
+	3X5a8PGqsTbZXmnDEp49zgywLfw==
+X-Received: from ilki12.prod.google.com ([2002:a05:6e02:ecc:b0:53b:f4ad:c50b])
+ (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:1b94:b0:4f5:1cd4:d2be with SMTP id 5614622812f47-57fc5c97c65mr3949880b6e.0.1797013359826;
+ Fri, 11 Dec 2026 10:22:39 -0800 (PST)
+Date: Fri, 11 Dec 2026 18:22:07 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,226 +75,201 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/7] Change skb secmarks to x-array indexes
-To: Paul Moore <paul@paul-moore.com>
-Cc: linux-security-module@vger.kernel.org, pablo@netfilter.org, fw@strlen.de,
- phil@nwl.cc, linux-kernel@vger.kernel.org, netfilter-devel@vger.kernel.org,
- coreteam@netfilter.org, jmorris@namei.org, serge@hallyn.com,
- keescook@chromium.org, john.johansen@canonical.com,
- penguin-kernel@i-love.sakura.ne.jp, stephen.smalley.work@gmail.com,
- selinux@vger.kernel.org, Casey Schaufler <casey@schaufler-ca.com>
-References: <20260902220150.18586-1-casey@schaufler-ca.com>
- <2cbf5103ef61858be287b4320a02dd15@paul-moore.com>
- <72852dad-f35c-4fb3-9205-040c0560a723@schaufler-ca.com>
- <CAHC9VhRrdGecz68ehS2Cv8XA08YTPEaU0NDevA9q1-hWoUuZHQ@mail.gmail.com>
-Content-Language: en-US
-From: Casey Schaufler <casey@schaufler-ca.com>
-In-Reply-To: <CAHC9VhRrdGecz68ehS2Cv8XA08YTPEaU0NDevA9q1-hWoUuZHQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Mailer: WebService/1.1.27199 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261211182238.2460233-1-coltonlewis@google.com>
+Subject: [PATCH v11 00/31] ARM64 PMU Partitioning
+From: Colton Lewis <coltonlewis@google.com>
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Russell King <linux@armlinux.org.uk>, Jonathan Corbet <corbet@lwn.net>, 
+	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, James Clark <james.clark@linaro.org>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Mingwei Zhang <mizhang@google.com>, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Colton Lewis <coltonlewis@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/10/2026 4:17 PM, Paul Moore wrote:
-> On Wed, Dec 9, 2026 at 10:00 PM Casey Schaufler <casey@schaufler-ca.com> wrote:
->> On 12/9/2026 5:27 PM, Paul Moore wrote:
->>> On Sep  2, 2026 Casey Schaufler <casey@schaufler-ca.com> wrote:
->>>> When security secmarks were added to the Linux network stack there was
->>>> only one Linux Security Module (LSM), SELinux.  SELinux already used the
->>>> concept of a security ID (secid) as the representation of the security
->>>> information about a system subject (active entity) or object (passive
->>>> entity). Adding a container for a secid, the secmark, to the sk_buff
->>>> structure allowed for efficient transmission of the SELinux secid for
->>>> socket based access controls.
->>>>
->>>> Subsequent LSMs have chosen to represent security information more
->>>> directly. Smack and AppArmor use pointers to structures containing
->>>> relevant information. Alas, these pointers do not fit in the u32 secmark
->>>> on most modern architectures. These LSMs are required to provide a secid
->>>> mapping to use secmarks.
->>>>
->>>> Even with all LSMs that use secmarks having a secid to reference the
->>>> security information the mechanism is imperfect. A system that wants
->>>> to use multiple LSMs that use secmarks is constrained by the size
->>>> of the secmark. There is no rational way to fit multiple secids in a
->>>> secmark. While it would be possible to allow one LSM to use the secmark
->>>> and any others to be told it is unavailable, this has been deemed an
->>>> unacceptable limitation.
->>>>
->>>> There is a lsm_prop structure available that contains security information
->>>> for any LSM that maintains it. The secmark cannot, unfortunately,
->>>> contain one. Instead, an x-array of lsm_prop structures is maintained,
->>>> and the index (secxa) is used in the secmark instead of the single LSM
->>>> restricted secid.
->>>>
->>>> Uses of security_secctx_to_secid() have been changed to
->>>> security_secctx_to_lsmprop() in the netfilter and iptables code.
->>>> The security_secmark_relabel_packet() function has been updated to accept
->>>> an lsm_prop pointer rather than a secid.
->>>> To support multiple LSMs using a secmark it is necessary to re-evaluate
->>>> which lsm_prop structure represents the current security information
->>>> at each step where the secmark can be set. Smack sets the secmark for
->>>> every packet.  Netfilter, used by SELinux, Smack and AppArmor, will set
->>>> the secmark on selected packets at a later time. If Smack and AppArmor
->>>> are active on a system Smack will set the secmark initially, and AppArmor
->>>> may reset it by netfilter rule.
->>>>
->>>> v2: Address issues raised by Sashiko
->>>>  - Configuration option insufficiencies
->>>>  - Locking issues
->>>>
->>>> https://github.com/cschaufler/lsm-stacking#secmark-xa-7.2-rc7-v2
->>>>
->>>> Casey Schaufler (7):
->>>>   net, smack: Create a function to set secmarks
->>>>   LSM: Implement x array functions for secmarks
->>>>   LSM: Two hooks for manipulating struct lsm_prop
->>>>   SELinux: hooks for secctx_to_lsmprop and update_lsmprop
->>>>   Smack: hooks for secctx_to_lsmprop and update_lsmprop
->>>>   Apparmor: hooks for secctx_to_lsmprop and update_lsmprop
->>>>   net, lsm: Change skb secmarks to x-array indexes
->>>>
->>>>  include/linux/lsm_hook_defs.h     |   6 +-
->>>>  include/linux/lsm_secxa.h         |  33 ++++++++
->>>>  include/linux/security.h          |  20 ++++-
->>>>  net/netfilter/nfnetlink_queue.c   |  12 ++-
->>>>  net/netfilter/nft_meta.c          |  20 +++--
->>>>  net/netfilter/xt_CONNSECMARK.c    |   3 +-
->>>>  net/netfilter/xt_SECMARK.c        |  19 +++--
->>>>  security/Makefile                 |   1 +
->>>>  security/apparmor/include/secid.h |   4 +
->>>>  security/apparmor/lsm.c           |   2 +
->>>>  security/apparmor/net.c           |   8 +-
->>>>  security/apparmor/secid.c         |  21 +++++
->>>>  security/lsm_secxa.c              | 127 ++++++++++++++++++++++++++++++
->>>>  security/security.c               |  38 ++++++++-
->>>>  security/selinux/hooks.c          |  87 +++++++++++++++++---
->>>>  security/smack/smack_lsm.c        |  43 +++++++++-
->>>>  security/smack/smack_netfilter.c  |  11 ++-
->>>>  17 files changed, 417 insertions(+), 38 deletions(-)
->>>>  create mode 100644 include/linux/lsm_secxa.h
->>>>  create mode 100644 security/lsm_secxa.c
->>>>
->>>> --
->>>> 2.54.0
->>> I probably did a poor job explaining myself when we've talked about this
->>> in the past, but I've always envisioned this as a more generic mechanism
->>> rather than something dedicated to just secmarks.
->> The secxa mechanisms I've presented will work for UDS and other secid
->> constrained mechanisms as well. OK, netlabel will continue to haunt us
->> because of the CIPSO/CALIPSO packet labeling requirements, but otherwise
->> secxa should extend just fine.
-> Unless I missed something, the secxa mechanism as proposed in this
-> patchset uses the xarray mechanism to hold a lsm_prop struct, I
-> believe we want it to hold a generic security blob just like the 'void
-> *security' fields in many kernel data structures.
+This series creates a new PMU scheme on ARM, a partitioned PMU that
+allows reserving a subset of counters for more direct guest access,
+significantly reducing overhead. More details, including performance
+benchmarks, can be read in the v1 cover letter linked below.
 
-That's disappointing, as I prefer the notion of using thing->security.selinux over
-thing->security + selinux_blob_sizes.lbs_thing. There is value in typing. I have
-seriously considered replacing all of the dynamic blob sizing with structures
-built the same way as lsm_prop. Nonetheless, it's doable.
+PMU partitioning is controlled via the KVM API using
+`KVM_ARM_VCPU_PMU_V3_ENABLE_PARTITION` and
+`KVM_ARM_VCPU_PMU_V3_SET_NR_COUNTERS` vCPU device attributes. When
+partitioning is enabled for a VM, userspace must explicitly configure a
+guest event counter count strictly less than the maximum general-purpose
+counters implemented by the PMU (leaving at least one general-purpose
+counter for the host) prior to calling `KVM_ARM_VCPU_PMU_V3_INIT`. The
+number of general-purpose counters implemented by each host PMU is
+exposed in sysfs at
+`/sys/bus/event_source/devices/<pmu>/caps/num_counters`. A QEMU patch
+demonstrating how to use the uAPI was sent separately alongside v10 [3].
 
->   While the lsm_prop
-> struct does support LSM properties, e.g. secid vs secctx vs something
-> else, for multiple LSMs, it doesn't really have provisions for
-> additional state, labels, etc.  As an example, compare Smack's
-> lsm_prop_smack struct vs Smack's inode_smack struct; you can something
-> similar with SELinux and the lsm_prop_selinux and
-> inode_security_struct structs.
->
-> The goal should be to have a mechanism that would allow us to have a
-> security blob attached to a sk_buff, just as we have a security blob
-> attached to an inode.
+An overview of what this series accomplishes was presented at KVM
+Forum 2025. Slides [1] and video [2] are linked below.
 
-That's a significant departure from the existing secmark and scm (UDS)
-approaches, which completely avoid blob management issues using secids
-and counting on the LSMs to do any required management.
+I recognize it may be a while before maintainers have time for this, so
+no rush and thanks for all your hard work.
 
->>> As we all know, the
->>> netdev folks are very strongly against adding a security blob pointer to
->>> the sk_buff struct, which bring a number of challenges not only for LSM
->>> stacking, but even traditional single-LSM use cases that rely heavily on
->>> explicit packet labeling.  My thinking was that we could allocate and
->>> manage a security blob for packets, just as we do for other kernel
->>> entities, but instead of linking it directly to the sk_buff via a void
->>> pointer, we would like to the sk_buff via an xarray index that we would
->>> store in the existing secmark field.
->> This is what secxa does. Alas, the lifecycle of a secmark resembles the
->> lifecycle of a secid more than that of an ip packet. There is no way to
->> determine in the LSM infrastructure when the secmark is no longer used.
->> There is no security_release_secmark(), nor, as you've pointed out, likely
->> to ever be one.
-> If we go down the xarray route, this is more than just secmarks (see
-> above).  While a secmark would be something that would need to be
-> located in the LSM's sk_buff state, there is the potential for much
-> more than just a secmark; at the absolute least SELinux would want to
-> store both a secmark and a network peer label in it's per-skb LSM
-> state.
+v11:
 
-Understandable. I was not thinking beyond supporting the current behavior.
+* Rebase on top of v7.4-rc5 (0810bd27d7bbc).
 
->>> but I'm somewhat hopeful we could follow
->>> in the skb_ext footsteps as I believe both behave similarly.  In fact,
->>> it may be worth checking to see if netdev is now open to the idea of
->>> using a skb_ext entry as a security blob; they haven't been willing to
->>> do that in the past, but it has been a few years, maybe things are
->>> different now?  We may be able to sweeten the deal by offering to hand
->>> the secmark's 32-bits back over to them in trade (assuming we are able
->>> to make secmarks work inside the new skb_ext security blob idea).
->> I have very little interest in spending another painfully long review cycle
->> on the unrealistic possibility that netdev might have changed their attitude
->> just because time has passed, and they may have forgotten why they rejected
->> the option back then.
-> For those who might not remember, the skb extension rejection wasn't
-> based on anything tangible, it was more of a "we may need all of the
-> skb_ext slots for some unknown thing in the future" type of rejection.
->
-> However, if you don't want to spend time on that discussion, I get it
-> (I was the one who did it in the first place), feel free to go ahead
-> with an xarray based approach.  However, please understand I'm not
-> really interested in the xarray storing a lsm_prop struct until you
-> convince me that it is *impossible* to have the xarray store a general
-> security blob.
+* Drop atomic __vcpu_rmw_sys_reg() (v10 13/33) and accumulate guest
+  overflow flags from IRQ/pseudo-NMI context in an atomic64_t on
+  struct kvm_pmu, draining them into PMOVSSET_EL0 outside interrupt
+  context (Oliver Upton).
 
-Okey Dokey. The xarray can hold a blob as easily as a lsm_prop.
-You lose the typing and add pointer math, but gain dynamic sizing.
+* Drop the local mdcr variable refactor in kvm_arm_setup_mdcr_el2()
+  (v10 15/33), as local_daif_save() already serializes updates to
+  vcpu->arch.mdcr_el2 (Oliver Upton).
 
->>> I don't think the LSM framework code would be too awful.  I imagine one
->>> would need a security/lsm_skb.c file implementing these four basic
->>> functions (and probably some additional fluff):
->> These functions assume that netdev has suddenly decided that LSM hooks in
->> the network stack are acceptable.
-> Previous discussions with netdev has indicated that LSM hooks in the
-> network stack are acceptable, the issue has primarily been around
-> space in the sk_buff struct.  Now, I don't think they are going to
-> wants hooks scattered carelessly in the stack, but I believe if we
-> explain what we are trying to accomplish (store an xarray index in
-> sk_buff->secmark which we can use to reference a security blob) I
-> think we can find a way to get the minimum necessary hooks in the key
-> places in the sk_buff's lifecycle.
+* Clean up kvm_arm_setup_mdcr_el2() and kvm_nested_setup_mdcr_el2():
+  replace the guest counter bound branch with KVM_BUG_ON(), publish
+  per-CPU host PMU enablement state from armv8pmu_start()/stop() into
+  KVM instead of decoding hardware MDCR_EL2/PMCR_EL0, cache HAS_PMUV3P5
+  in kvm_init_host_debug_data() to avoid per-load read_pmuver() traps
+  under nested virt, and add comments explaining nested HPMN and
+  hyp-context PMUSERENR_EL0 trapping (Oliver Upton).
 
-I have some ideas on how that might be done, but will have to whack
-on the code a bit to see if it is viable.
+* Clean up kvm_pmu_apply_single_event_filter(): turn the out-of-range
+  counter check into KVM_BUG_ON(), expose and reuse
+  kvm_pmc_counts_at_el{0,1,2}() (including MDCR_EL2_HCCD on the cycle
+  counter), and drop unlikely() on is_hyp_ctxt() (Oliver Upton).
 
->> They also do not address the case where
->> Smack assigns a secmark and SELinux adds its information in netfilter.
->> That's the tricky bit.
-> I think you are misunderstanding how the SELinux packet level access
-> controls work.
->
-> SELinux assigns secmarks to packets using the normal network stack
-> netfiler/nft mechanisms, just as Smack does.  Where SELinux differs is
-> that it doesn't intermingle secmarks with other labeling mechanisms,
-> e.g. CIPSO.  In the case of SELinux, network peer labels are not
-> stored in a skb (there is no place to put them currently), instead
-> they are generated as needed using the packet's own information, e.g.
-> CIPSO/CALIPSO/IPsec.
+* Drop redundant hdfg{r,w}tr_masks.res0 and hdfg{r,w}tr2_masks.res1
+  masking in arch/arm64/kvm/config.c (Oliver Upton).
 
-Yes, I understand that. Each of these mechanisms needs to be addressed.
-They are orthogonal. Netlabel has a different set of constraints than
-secmarks and UDS data.
+* Replace vEL1/vEL0 with EL1/EL0 in commit messages (Oliver Upton).
 
-I'll stop here. I'll switch to a "traditional" blob, and see where that
-takes it. Thank you for the clarification.
+* Collect Tested-by from James Clark across the series.
+
+Tool-assisted development note (generated-content.rst):
+The v11 review revisions and cover letter text were drafted and verified
+with AI coding assistance (Gemini) and pre-reviewed with Sashiko AI
+Review. All patches were built (arm64, CONFIG_ARM_PMU=n, 32-bit arm) and
+tested across 3-level nested runs on bare-metal Neoverse V2 and
+AmpereOne hosts.
+
+v10:
+https://lore.kernel.org/kvmarm/20261119185215.632334-1-coltonlewis@google.com/
+
+v9:
+https://lore.kernel.org/kvmarm/20260924172928.2110956-1-coltonlewis@google.com/
+
+v8:
+https://lore.kernel.org/kvmarm/20260612192909.1153907-1-coltonlewis@google.com/
+
+v7:
+https://lore.kernel.org/kvmarm/20260504211813.1804997-1-coltonlewis@google.com/
+
+v6:
+https://lore.kernel.org/kvmarm/20260209221414.2169465-1-coltonlewis@google.com/
+
+v5:
+https://lore.kernel.org/kvmarm/20251209205121.1871534-1-coltonlewis@google.com/
+
+v4:
+https://lore.kernel.org/kvmarm/20250714225917.1396543-1-coltonlewis@google.com/
+
+v3:
+https://lore.kernel.org/kvm/20250626200459.1153955-1-coltonlewis@google.com/
+
+v2:
+https://lore.kernel.org/kvm/20250620221326.1261128-1-coltonlewis@google.com/
+
+v1:
+https://lore.kernel.org/kvm/20250602192702.2125115-1-coltonlewis@google.com/
+
+[1] https://gitlab.com/qemu-project/kvm-forum/-/raw/main/_attachments/2025/Optimizing__itvHkhc.pdf
+[2] https://www.youtube.com/watch?v=YRzZ8jMIA6M&list=PLW3ep1uCIRfxwmllXTOA2txfDWN6vUOHp&index=9
+[3] https://lore.kernel.org/kvmarm/20261119185251.638036-1-coltonlewis@google.com/
+
+Colton Lewis (30):
+  arm64: cpufeature: Add cpucap for HPMN0
+  KVM: arm64: Reorganize PMU functions
+  KVM: arm64: Use nr_pmu_counters in kvm_pmu_implemented_counter_mask()
+  KVM: arm64: Ignore HPMN for userspace PMU register access
+  perf: arm_pmuv3: Generalize counter bitmasks
+  perf: arm_pmuv3: Move counter allocation mask to per-CPU struct
+    pmu_hw_events
+  perf: arm_pmuv3: Check cntr_mask before using pmccntr
+  perf: arm_pmuv3: Allocate counter indices from high to low
+  perf: arm_pmuv3: Expose number of general-purpose counters in sysfs
+  KVM: arm64: Add initial scaffolding for Partitioned PMU
+  KVM: arm64: Set up FGT for Partitioned PMU
+  KVM: arm64: Add Partitioned PMU register trap handlers
+  KVM: arm64: Set up MDCR_EL2 to handle a Partitioned PMU
+  KVM: arm64: Context swap Partitioned PMU guest registers
+  KVM: arm64: Enforce PMU event filter at vcpu_load()
+  perf: Add perf_pmu_resched_update()
+  perf/core: Prioritize kernel-owned pinned events when scheduling
+    groups
+  KVM: arm64: Allow kvm_vcpu_pmu_resync_el0() to resync filters in
+    process context
+  KVM: arm64: Apply dynamic guest counter reservations
+  KVM: arm64: Implement lazy PMU context swaps
+  perf: arm_pmuv3: Handle IRQs for Partitioned PMU guest counters
+  KVM: arm64: Detect overflows for the Partitioned PMU
+  KVM: arm64: Multiplex PMCR_EL0.E and MDCR_EL2.HPME for sub-partitioned
+    L1
+  KVM: arm64: Emulate mismatched LP and HLP overflow widths for
+    sub-partitioned L1
+  KVM: arm64: Emulate trapped PMSWINC_EL0 writes for Partitioned PMU
+  KVM: arm64: Forward FGT traps for PMXEVTYPER_EL0 and PMXEVCNTR_EL0
+  KVM: arm64: Support zero event counters on Partitioned PMU without
+    HPMN0
+  KVM: arm64: Add vCPU device attr to partition the PMU
+  KVM: selftests: Add find_bit to KVM library
+  KVM: arm64: selftests: Add test case for Partitioned PMU
+
+Marc Zyngier (1):
+  KVM: arm64: Reorganize PMU includes
+
+ Documentation/virt/kvm/devices/vcpu.rst       |   57 +-
+ arch/arm/include/asm/arm_pmuv3.h              |   13 +
+ arch/arm64/include/asm/arm_pmuv3.h            |    7 +-
+ arch/arm64/include/asm/kvm_host.h             |   20 +-
+ arch/arm64/include/asm/kvm_types.h            |    6 +-
+ arch/arm64/include/uapi/asm/kvm.h             |    2 +
+ arch/arm64/kernel/cpufeature.c                |   11 +-
+ arch/arm64/kvm/Makefile                       |    2 +-
+ arch/arm64/kvm/arm.c                          |    4 +-
+ arch/arm64/kvm/config.c                       |   76 +-
+ arch/arm64/kvm/debug.c                        |   62 +-
+ arch/arm64/kvm/emulate-nested.c               |   25 +-
+ arch/arm64/kvm/nested.c                       |   57 +-
+ arch/arm64/kvm/pmu-direct.c                   | 1296 +++++++++++++++++
+ arch/arm64/kvm/pmu-emul.c                     |  827 +----------
+ arch/arm64/kvm/pmu.c                          |  883 ++++++++++-
+ arch/arm64/kvm/sys_regs.c                     |  202 ++-
+ arch/arm64/tools/cpucaps                      |    1 +
+ arch/arm64/tools/sysreg                       |    6 +-
+ drivers/perf/arm_pmu.c                        |   18 +-
+ drivers/perf/arm_pmuv3.c                      |  123 +-
+ include/kvm/arm_pmu.h                         |  131 ++
+ include/linux/perf/arm_pmu.h                  |    2 +
+ include/linux/perf/arm_pmuv3.h                |   14 +-
+ include/linux/perf_event.h                    |    3 +
+ kernel/events/core.c                          |   79 +-
+ tools/include/perf/arm_pmuv3.h                |   12 +-
+ tools/testing/selftests/kvm/Makefile.kvm      |    1 +
+ .../selftests/kvm/arm64/vpmu_counter_access.c |  217 ++-
+ tools/testing/selftests/kvm/lib/find_bit.c    |    2 +
+ 30 files changed, 3165 insertions(+), 994 deletions(-)
+ create mode 100644 arch/arm64/kvm/pmu-direct.c
+ create mode 100644 tools/testing/selftests/kvm/lib/find_bit.c
+
+
+base-commit: 0810bd27d7bbccb4f579f1fbb1afc98687c4c7c3
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
