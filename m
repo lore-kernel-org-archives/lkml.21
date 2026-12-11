@@ -1,72 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797020863;
-	b=tghfj1BMkFPGtk5wb73idsDVR+M/HHTGYiu1joiI7+H+XY9rSH4LCAETa+MKPsS6BHDo
-	 qr/xy60IagmwnA2d2Mr5mj7GJYkj9BfvK4WKJuo+4p16/xt+8aloAYUaNrxrrFmsEbDdU
-	 1fOYXBGC3LanhYysjpIBOh1VCGQjE4Aa7MwWZO64JS/XFLEzar4F4WxzvNo1HA9vBt0kQ
-	 Y0GvGBcxLpUUvvgyCFZ3AXsD6so3ENdWETLjOln758tA7EIJIQdLqHjXbSfFUS+JkY52c
-	 MKItDfivewPPFwaUAy2W9yUrRef2I12tLaA1NHe3GXnBcj5Hxrn/zE7oBfJ/9jJW7+Q==
+	t=1797020864;
+	b=4sSeUufHdZn2tUCdWWRgeB5/vbc/4+W8ChdbF5NVYTksSiTTgVqkm2/dhJnc5NpnCQF2
+	 b1GRyw6lFIOfiWxUAKkXJmmv7RQ7/MGGDAI5e7hnS1QYwlU4pFdYUFQ+DjbrUd8m0WeZY
+	 QdCGENjGaYrnQc7AN1oxSI9r+hsRpRknNdIqfuqv/IzGNrma63/YiuIqYMIdE10g22RS5
+	 i7NgTM9r9rbFnTFwpXd95CvkVULUgardgQXrm9zlAo6ioVXG8NhtrQIPW8BTkHoce3wwY
+	 oATWj/9xmU92oQjyP5SNXv7gBN9/0+jOXHkaId82fsPV8LBcpaIA3Y28EWL1KYOq6ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797020863;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797020864;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=5+wlTkQbFjZjl1hlbP4arhMNaFxtorUNKE/y7Q8S9d0=;
-	b=hsyanVMrmyGLnTVfsmO5Zr0Wbd8VcpOmCOteOr3PjtFMPul5Xp/UWTuEYpT3+EPo1TBW
-	 uWkXbHuoXmV8pRPKT4OvkWUXvEB44jvCi+35zzDSHtpC5KYueH9th0g++iQv1z5X17TcR
-	 GlB1neQj2vaRpffUlGD3xE+U7fg9hyr1MtDn+EkOrDUaVMP0gENwV/ZXLyT5CjfabqYQK
-	 Ocwfu7PEZ9+bkMIqsbBjrhue/Q9S6tA0vLiNyTXei/+0Us6uz4au+QUvHA2Exb1nmQqTp
-	 gPxEuv4JH6WzaoPiV3ko9pUI59bk3bRF3ALR0v4tzwnhe/8JWTDc2/tJWz5VkrYZS+A==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wd07Twuv2Hyu/WUCBu79k4RgXOmfpsFkzf7v3xWHTCo=;
+	b=vAEwGGupj2NBBniTiBX1owZAeaaA5tE5Qugs1Y7/gHPOwbexzn7fUKCBgLed2aa2d2si
+	 +XfLDYWH40q36D7coil+LLRwNhJZMs17EfAyPG8H6LBLvRq+gAOu6ETGd4fa13kGHBBVF
+	 ZwOHHK32m0foCjrFGrQPEy/EyzM5mOzEGi68GaFgadPkzoNGPqMgW4Mo/dyCKlsi5Pr1G
+	 VoqxFYE8+uOyNgA1a2Ch/mAVq9yBNLOQjystI++T2wl86emFScAioCJgXx/nozb7RyC7n
+	 OQoHROVS0QZPzRIycZEeQELNlrZFdqbdbvj+o9PkGdY3basSw1+N+N53nq8F+xV7sOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ca6plpoy;
-	arc=none smtp.remote-ip=209.85.210.71
-Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CUDaBBV+;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E661606A329
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:27:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E661606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71C38606A339
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:27:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71C38606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ca6plpoy
-Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-8643f333126so1205208a34.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:27:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CUDaBBV+
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-386a2dc17adso146586eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:27:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797020862; x=1797625662; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5+wlTkQbFjZjl1hlbP4arhMNaFxtorUNKE/y7Q8S9d0=;
-        b=ca6plpoy6sD2PGo4j/QIQs99gazeTMVeC7SS2odQ9OrfvsYoevBuuW3rpmsprVfuoP
-         xapdFmGFsmLOsrx+SQ0uVWjYfLOP9mBmX1gIIK/4ei58wM/UHDO7ZX2rLBFQQqatStv9
-         2KXwF3sfvXamVW+TOHZka0OesoknE0rhPDW17aa+GHBcAvHuHL7uq8wMtJSqnFmpcmf9
-         2OsW2bcXQVLF66l3FN1HOmWYlwygiy5YDXA+GyBT/xpbCNbS8R1LxuBa7Ld5rxUqC8J6
-         L8e/8znKIh5xw5eO77rLevbDS4k26rMV15tdlcE5kQ4mW0dEYWgQXp7SqTJKjjXP58Xa
-         l6Zg==
+        d=gmail.com; s=20260707; t=1797020863; x=1797625663; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wd07Twuv2Hyu/WUCBu79k4RgXOmfpsFkzf7v3xWHTCo=;
+        b=CUDaBBV+dfaWipWlGs4qhy4kzXUbazcryMVCnFEjJgqhj7sPhAIIFz6lmqUjmNl37o
+         WMMex34uIWqN8fzRtgvfep7fHTafDeVaYOgSu6YdEuZdiSLRZjZ1SSO1V1UCKWHHT91D
+         GlBkYQMNf6yodnEiEKk7Pon8aGqkSp7wV/oV/NNksiO3x1+2wYhxFagr4fQEX6ORLRyt
+         s6H/T96FyR86OhnVDKfKgZW5pr0MPet4jxjVlvFMtCpobCU+05zmGUwwoX8gSPm0PgTO
+         pqeTrv02ddX5ZB4YhpvFCXN2sLYA/PQVTEUa4Bej8CzGYw4FG7XUa8bY/WKTFhKz/8DO
+         BFtg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797020862; x=1797625662;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5+wlTkQbFjZjl1hlbP4arhMNaFxtorUNKE/y7Q8S9d0=;
-        b=yB4/Q9nEzUVy+3ZjQ57YYDsMJn+b1kzJuJCpTsAPRAt0wet3ymYgJqTW+6ngkQZmH5
-         rLHwp6veAUe5327Cc58SBMVNIzeeYJnOCOBJE2c7akvmjw0EQz5tVrGo/maoAmfUjLZw
-         gQp3TOhBI0XLvxstAwcbk93pc5mbJ/I8FsnjzP6SnuMUCCHfAVP0gAsE0w1B0X7V5f7x
-         r1scuZf1W4P7SCnS4y5uQc21WAnd1UtUNuPQWVhFm0/dOJUUTJhEmFXu8eQQU8owmcC5
-         rPTJr2WQZSZMJVdYNwIcFFaw/+XtwrXvarzevE2kBMTivStNnRbHrljOZ9kc0lsbOuJL
-         XGdw==
-X-Forwarded-Encrypted: i=1; AL+hErGCt0/yaiOOrHGAfa5E5hgYpheHEs3ex8bgigZdevBe0MrUrc8KRaZ/H2rZg1/bpcjqmK2SOTtKmSEvmAo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9YpfehK1VPYn6fGbNSX20Wf6AtCFnOwVQDGEMm4SJe2p9xhd1n
-	wvgQx01wbRpK0o8gm3RdR4hzLpJd10I1zcg6I2eijcYCSqNx0u5fW+ynUhIJoo630W58JjoAmyS
-	FKVduNF7yOA==
-X-Received: from oagx9.prod.google.com ([2002:a05:6871:ac29:b0:4a8:57aa:3e44])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:6904:b0:4f5:e13:95e2
- with SMTP id 5614622812f47-57fc5e7839amr4285886b6e.9.1797020861847; Fri, 11
- Dec 2026 12:27:41 -0800 (PST)
-Date: Fri, 11 Dec 2026 12:27:39 -0800
+        d=1e100.net; s=20260707; t=1797020863; x=1797625663;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wd07Twuv2Hyu/WUCBu79k4RgXOmfpsFkzf7v3xWHTCo=;
+        b=iAx3VrD+HBhhki5q2ZgLpquI/J+RN9yqhZ0x/UN0ubGOvXyBC/CTx+7tkyrH0uv0Oy
+         rXtFU5XyfaCDES0RKtPUFyqys13lyWi7U4gcGiVwD4AxThlgrcwVFXHCXTmPt89U8TzJ
+         E7oNzDtph+Mk3Gt7LZGFFvN9pfAKtZqbh9QYOax8gdygt8WVjIMxSrhoyhOUl69d+i0p
+         7FHOwfHVT2/0CfirqfAShs5CZ3cTXtgUxB2Ls+jYiZTPRcw7N/r7GmkVbk31muFJc9yC
+         kADLWNFliyYgcoiyWEJNVr7ns+onHvavApVNXM2a9S4dlr6uWdAVOfbOv628xlZkKLw3
+         n3CQ==
+X-Forwarded-Encrypted: i=1; AL+hErGC8W+7t9I7C2cchYYgU0wWmNL25DP+HeMNR9UbQ/blLhTBEnb/GLTUkvBY40ZMlt1dgr98M50PyvbOtAs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE8PcJIid/pBQpEyhZv8s/KBYNGbPfVnvwePUpJ5wMMnhyJEYmn
+	ZaErt+I8dSLix2Lgs6HZByS8eLnqVLz4bVCTLDrgUflwO0+c7cJcHjGU
+X-Gm-Gg: AZFdTZc1csAWKe+yMLFnaERzSeX7T3WmMNhxJgoOEb7Xi1PAkRUf+bFNQZSk6SGJ2jU
+	cu53iOisXMRSgfe5+eIScszIBSMRFX4v3jGFB8mFE0ih1Mre1kx0RnZ/44kuKUvIBSNDxDapghA
+	9KX/FEH361vYt4rY9/u3ewoj1H+nbl7LjsjslCOqqckrKiWPaaoBjy66Xw0HcxZSjxjd0RWh3Jv
+	TJ3Yq2jT6Gkv0wls8QdMrVwEg2pJi2VOAGjG/xyz1kj2GmWvRoOw3wuqvfdqolkYQSKLsU2Jpik
+	6cz5D8ttuJVGc6bwJqflQtkAkEcu2rjQJTOYW9ioUFFoBKOP+pQQwgGJvm44g/axoKP3B19JPd8
+	MmDy3vJ5TQKcjGxL9ZR7075+AcG2MMnu4VaGuMUh3/nsfUQrvaoONB3LP3Nas18+lOZmGBwOjH7
+	n0/gTnhIwztKAGVbpIltwKSzYqstulXKDAYAxLG+5U6UA1ECGlCckmy9LhG8lZSemrNrofGQsqM
+	etrUbNFVooiicy+2sWJ9+14HNz5xW8YdLDMcdz6u3avEsnHJI/eotU/Xrzya1/Whug1xAXbpu/Z
+	KHzC/5QpFAidhLd3yd4xv1ZsL6GHEfyEGlR/x9UYS6mMLaO6f83cAhkk9srlyI03Z1aKyxy1+Iy
+	hWkfHdNHZS0Bz4rxGlmfMCEmdjjpkVTL9ZB7/uR9cIE5kDEvE0CJi1mnjIbdu7OmrA/+9KV0Flb
+	+q7K34pV5h5w0=
+X-Received: by 2002:a05:693c:8804:20b0:386:a698:6755 with SMTP id 5a478bee46e88-389f455a065mr169127eec.0.1797020863315;
+        Fri, 11 Dec 2026 12:27:43 -0800 (PST)
+Received: from localhost.localdomain ([2409:40c4:5c:8fde:4ca4:e194:67b3:5556])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f38e86f6sm1062482eec.6.2026.12.11.12.27.40
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 11 Dec 2026 12:27:42 -0800 (PST)
+From: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+To: jic23@kernel.org
+Cc: dlechner@baylibre.com,
+	nuno.sa@analog.com,
+	andy@kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ayush Kumar <ayushkumar2.0ds@gmail.com>
+Subject: [PATCH] iio: magnetometer: hmc5843: fix out-of-bounds read of sampling_frequency
+Date: Sat, 12 Dec 2026 01:57:37 +0530
+Message-ID: <20261211202737.72111-1-ayushkumar2.0ds@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,55 +99,60 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211202740.3666088-1-irogers@google.com>
-Subject: [PATCH] perf/core: Account perf_event slab allocations to memcg
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
-Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-perf_event_init() creates perf_event_cache without the SLAB_ACCOUNT
-flag, and perf_event_alloc() allocates from it using GFP_KERNEL. As a
-result, struct perf_event slab allocations are not charged to the
-allocating task's memory cgroup.
+hmc5843_read_raw() reads CONFIG_REG_A and shifts it right by
+HMC5843_RATE_OFFSET to index regval_to_samp_freq[], without masking
+the rate field (HMC5843_RATE_MASK, bits 4:2) first, so bits 7:5 of the
+register stay in the index. On HMC5883L and HMC5983 bits 6:5 set the
+number of samples averaged, and on HMC5983 bit 7 enables temperature
+compensation. With any of them set, for example by firmware before the
+driver probed, the index is 8 or more, past the end of the table, and
+sysfs reports whatever follows it. A rate field of 7, which HMC5843 and
+HMC5883L do not use, also reads one row past their 7-row tables.
 
-Because unprivileged tasks can allocate struct perf_event objects via
-perf_event_open() and multiply them across child tasks via event
-inheritance, leaving perf_event_cache unaccounted allows a task inside
-a memcg-limited container to bypass its memory limit and exhaust host
-kernel memory.
+The table is reached through a pointer in struct hmc5843_chip_info, so
+UBSAN does not see the access.
 
-Pass SLAB_ACCOUNT when creating perf_event_cache in perf_event_init()
-so all struct perf_event allocations from the cache are automatically
-charged to the allocating task's memcg.
+Mask the rate field, and return -EINVAL for a rate the table does not
+describe.
 
-Fixes: bdacfaf26da1 ("perf core: Add a kmem_cache for struct perf_event")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-83d96148-5109-41b8-9975-d17680148a68
-Cc: stable@vger.kernel.org
-Signed-off-by: Ian Rogers <irogers@google.com>
+Found by running the driver's unmodified source on Linux and, as a
+user-space process, on another OS against the same random register
+contents, and comparing the two: the values read past the table
+differed.
+
+Tested on Linux 6.8 with a simulated chip, with and without the fix:
+with bits 7:5 of CONFIG_REG_A set, sampling_frequency read values such
+as -1461469528.020621, and now reads the 10 Hz the driver set at probe.
+Not tested on hardware.
+
+The patch was written with the help of an AI coding assistant (Claude),
+which also found the bug with a test harness that runs the driver's
+own source against simulated chips.
+
+Fixes: f326a5250611 ("staging:iio:hmc5843: Added regmap support")
+Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
 ---
- kernel/events/core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/iio/magnetometer/hmc5843_core.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 7a517bf3151f..182f950ba6a7 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -15590,7 +15590,7 @@ void __init perf_event_init(void)
- 	ret = init_hw_breakpoint();
- 	WARN(ret, "hw_breakpoint initialization failed with: %d", ret);
- 
--	perf_event_cache = KMEM_CACHE(perf_event, SLAB_PANIC);
-+	perf_event_cache = KMEM_CACHE(perf_event, SLAB_PANIC | SLAB_ACCOUNT);
- 
- 	/*
- 	 * Build time assertion that we keep the data_head at the intended
+diff --git a/drivers/iio/magnetometer/hmc5843_core.c b/drivers/iio/magnetometer/hmc5843_core.c
+index fc16ebd31..537ef25ba 100644
+--- a/drivers/iio/magnetometer/hmc5843_core.c
++++ b/drivers/iio/magnetometer/hmc5843_core.c
+@@ -384,7 +384,9 @@ static int hmc5843_read_raw(struct iio_dev *indio_dev,
+ 		ret = regmap_read(data->regmap, HMC5843_CONFIG_REG_A, &rval);
+ 		if (ret < 0)
+ 			return ret;
+-		rval >>= HMC5843_RATE_OFFSET;
++		rval = (rval & HMC5843_RATE_MASK) >> HMC5843_RATE_OFFSET;
++		if (rval >= data->variant->n_regval_to_samp_freq)
++			return -EINVAL;
+ 		*val = data->variant->regval_to_samp_freq[rval][0];
+ 		*val2 = data->variant->regval_to_samp_freq[rval][1];
+ 		return IIO_VAL_INT_PLUS_MICRO;
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.55.0
 
