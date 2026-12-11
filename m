@@ -1,85 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984258;
-	b=Eeh4msHlN/uLxYZU5FBbuoarG1OTwBy6yiv+hDFKtijnlK9JLgHEn+8jUE3MpOH1SHgL
-	 wA0dFNxRIP3zlwa5g71+1rjN+Xb0HA5+aK3a/WOcqQeBtO7IkWznIRoBsAEdjQmkZbzX3
-	 oVt611NUd2TO5xNfnxp0m+ZAwcgcHcq5VI26XXyEa60kP3dtWehKKMUnwu3jSuecZ6hNT
-	 TkXYzbciZgJA3yjB8Pv388+tdPtDhrVyoxuS6ZIoehVG898T1uUf2FFWi5o1H1g8WzLR8
-	 VQzNCK6LZs6EsywH8V5OcR2ItgotsuQq/0t7kDZUFqM8CwkaC2wtkv+9EMvU39LsCiw==
+	t=1796984264;
+	b=gua8u27bRsNpzPfLH07V13uaIzbGV2p1cxr2V2SvFEhVf0iT8uw15VlaMt7ow/AXQhYW
+	 2fUm6Qv1CJu2JRgvcX22RtSujidhl+sIqLPLDJ46qHcK5m31Dtqfdo9WBhlATQ56JSp2t
+	 h9zmHQLt1S7MDOJypRpwgVTVSV8FQkSXpyQ1J2eGdv81F1y1u/2QNUK/ihYN60BcMIdWV
+	 gzMFdq4plKksYwHSJ+YP3dR6lojwLrtBQU19sfuBzXHFHKMqyBYLdfbVH6LnjT5RmQhyu
+	 25umr/c7te0gceyJexihv+mrrd0kyGqKpNvholi0cUbmHKfwgUOnjn8TGnLGRV+sgxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984258;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=URweuwLVOXIqN/SNZSSyL+AcBN3nh/kxfDNg1NJB9rM=;
-	b=xxQgpl9Fcufl1gbq862Islxs77QSO4Wjrzbi8KDWpnXOIsf66oxAfmEafTa+TmT5xaX3
-	 vuxwrduiNWcIl2JguVGvTLD87BkKyeOcxxzO1YvXeawtgsHoCpyzGMdqmENfPyNTe62Jy
-	 4XyFSxOArWHvFLPsCHKDoutPrzrYdCZDmiVuV93PI7eIW7+eAKnIDeycZRk8vIZ2IvBOM
-	 +DSUxTC2XQHFKkCtijJWwQ6Nx2qvN/H1Kz3TxRYkgOtlf9+SF5FGp9Whg35Wk0GhSCxmI
-	 fi6+1OptJuj4+i9pOqToWQjUZk6FQWmmR19AJ/28fSgTG09hRKjLof9LaDx5w1lOuxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984264;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=APSi5G7ZXjrleO3Q5Sjb4lKLyPPmuj1RI3LMdwJTplM=;
+	b=zD/eqlRWyxRsvfdXKnEA0YfSEKavWx5tk/u0UO+SbNAwuVKXSoEdNGsiTQ9EVshM/87S
+	 BZH2bVJm5nRggyAu6TyFTPryOEl1aR1a/ZpwNZ9JacCMGDKfusRTMRJf61Az9wq+HfrPG
+	 Lg53N0cjeD0WMY21xlXSRxXebgva6/VEXxbpGaEhyrQc5gqaeKGh5G9TfpYXC3QYwPapy
+	 H1DfQoSog3IOv75DUIs2z1IjmMNkeE9XyFmNs9XoLJiw3nDPu53WuIrSn2glgrD76Mh1N
+	 1WBA+0n84vfO9xBueSL/IPRdOp7EONwaAgcpXtl5CEMa3yJC6wmQpdRXB8oZLLg8dvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cweCZwmg;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ndiGsieR;
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF8BD606A327;
-	Fri, 11 Dec 2026 10:17:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF8BD606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 850D0606A31A;
+	Fri, 11 Dec 2026 10:17:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 850D0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cweCZwmg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796984258; x=1828520258;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=URweuwLVOXIqN/SNZSSyL+AcBN3nh/kxfDNg1NJB9rM=;
-  b=cweCZwmgr+vKjjUrQ/p6MfnxhkEWta8IDSbGsguh3CNpoUS0YfQvrFMF
-   4ytEHfaRi71btBP4KFwBgcnIGjCcMYAinDXuS25l7RGCfaojIlB/7sd2p
-   4hQL6dMnqziZi32vBXgVXZn8LD46jPkGtizgQ+n5Ccic2ZUGPIeDevzDX
-   TnCHU7LvNM78DRohcvFpdI8atcSYynM3EWiguigzzFZSkc11fWHbEjrav
-   sHAkhc/zyTMR8AptsI8mgGxngANunCAksYVykORoFcsPMXc0JJ70bVVOU
-   vsC+i3dDXxbWaono62zqEooWQCjo32fN8B4L0ZPF5Gi2UDWDGimfhSxCE
-   w==;
-X-CSE-ConnectionGUID: 8mW2x0z6RJGRrtHDSbKixg==
-X-CSE-MsgGUID: NZosMh+iSrKPXeSO0YnxYA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5891867"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5891867"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 02:17:38 -0800
-X-CSE-ConnectionGUID: Ge+2golXTZKhODaEMYNZwQ==
-X-CSE-MsgGUID: aS7nLSRaSdOgZNmNb1ehYw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15630227"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by orviesa004.jf.intel.com with ESMTP; 11 Dec 2026 02:17:33 -0800
-Date: Fri, 11 Dec 2026 18:05:22 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: Binbin Wu <binbin.wu@linux.intel.com>
-Cc: x86@kernel.org, linux-coco@lists.linux.dev,
-	linux-kernel@vger.kernel.org, Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>, dave.hansen@intel.com,
-	kvm@vger.kernel.org, yilun.xu@intel.com, xiaoyao.li@intel.com,
-	sohil.mehta@intel.com, adrian.hunter@intel.com,
-	kishen.maloor@intel.com, tony.lindgren@linux.intel.com,
-	peter.fang@intel.com, baolu.lu@linux.intel.com,
-	zhenzhong.duan@intel.com, chao.gao@intel.com,
-	artem.bityutskiy@linux.intel.com, nik.borisov@suse.com
-Subject: Re: [PATCH v6 3/6] x86/virt/tdx: Add extra memory to TDX module for
- the extensions
-Message-ID: <axvK4pE/9PK1os48@yilunxu-OptiPlex-7050>
-References: <20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com>
- <20261202-tdx-module-ext-v6-3-f6d8510fe498@linux.intel.com>
- <8ba6d7c1-6ff7-4f00-b320-988afe8f35a1@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ndiGsieR
+Received: from hawking.lan (ntp.lan [10.0.1.1])
+	by www.nmnhosting.com (Postfix) with ESMTPSA id 50B064015B;
+	Fri, 11 Dec 2026 21:17:38 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796984258;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=APSi5G7ZXjrleO3Q5Sjb4lKLyPPmuj1RI3LMdwJTplM=;
+	b=ndiGsieRlLiQP0edi/6kLDcRCo8mGmxUXm2f7PU/xkhkMHnS3keWsgGu+mAlP+T9G80azK
+	EE1wyjVjYeGqzT84UU+v6jQGyo3Q5+zt7ZL0XorcjSjknk5sXzINWko7CkyZAlX+SzbFji
+	iMLanbIukQ/Tx3wH43a/TQhKOjKyvxF2pRf1Uvpe1HkXNUKa7Q0aqRWhDmK/ty53ZEL8Ex
+	g1xtrwBY0d2+Dbpa90psnSkriWe2ea972fpLSZw25VA65lgLRfZpixYj/xkI/Z0+DASUTa
+	lytaH82aw3tpbGbxxtAZBiz0fzT7Z648iUpuls41x93b3/xu09fOetlqulDRUw==
+Message-ID: <e742e4760755db9c321051f55e5f40b90699c7ef.camel@d-silva.org>
+Subject: Re: [PATCH v2 5/9] arm64: dts: allwinner: sun60i-a733: Add USB 2.0
+ host nodes
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
+ <neil.armstrong@linaro.org>,  Manivannan Sadhasivam	 <mani@kernel.org>, Rob
+ Herring <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor
+ Dooley <conor+dt@kernel.org>, Greg Kroah-Hartman	
+ <gregkh@linuxfoundation.org>, Alan Stern <stern@rowland.harvard.edu>, 
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland	 <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>,
+ Andre Przywara	 <andre.przywara@arm.com>, Daniel Golle
+ <daniel@makrotopia.org>, Enzo Adriano	 <enzo.adriano.code@gmail.com>,
+ linux-phy@lists.infradead.org, 	devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, 	linux-sunxi@lists.linux.dev,
+ linux-usb@vger.kernel.org, 	linux-kernel@vger.kernel.org
+Date: Fri, 11 Dec 2026 21:17:38 +1100
+In-Reply-To: <20261210111542.31781-1-vinicius.eduardo.pedrosa@gmail.com>
+References: <20261130011623.3475209-1-alastair@d-silva.org>
+	 <20261130011623.3475209-6-alastair@d-silva.org>
+	 <20261210111542.31781-1-vinicius.eduardo.pedrosa@gmail.com>
+Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
+ keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
+ VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
+ Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
+ KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
+ muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
+ fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
+ 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
+ QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
+ duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
+ KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
+ EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
+ DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
+ ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
+ N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
+ ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
+ MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
+ hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
+ SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
+ 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
+ uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
+ mPNRYYcR0u2mNy1EJII04w==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,42 +104,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <8ba6d7c1-6ff7-4f00-b320-988afe8f35a1@linux.intel.com>
 
-> > +#define HPA_LIST_INFO_FIRST_ENTRY	GENMASK_U64(11, 3)
-> > +#define HPA_LIST_INFO_PFN		GENMASK_U64(51, 12)
-> > +#define HPA_LIST_INFO_LAST_ENTRY	GENMASK_U64(63, 55)
-> > +
-> > +static __init u64 to_hpa_list_info(struct tdx_hpa_list *hpa_list,
-> > +				   unsigned int nr_pages)
-> > +{
-> > +	return FIELD_PREP(HPA_LIST_INFO_FIRST_ENTRY, 0) |
-> > +	       FIELD_PREP(HPA_LIST_INFO_PFN, PFN_DOWN(__pa(hpa_list))) |
-> 
-> Nit:
-> To me, PFN_DOWN() read as "round down" to a PFN.
-> Since hpa_list is guaranteed to be page-aligned by the static assert on the
-> size and kzalloc_obj(), is it slightly better to use PHYS_PFN() instead of
-> PFN_DOWN()?
+On Thu, 2026-12-10 at 08:15 -0300, Vinicius Pedrosa wrote:
+> Hi Alastair,
+>=20
+> On Mon, Nov 30, 2026 at 12:16:19PM +1100, Alastair D'Silva wrote:
+> > + usbphy: phy@4100400 {
+> > + compatible =3D "allwinner,sun60i-a733-usb-phy";
+>=20
+> As I said in my reply to Krzysztof, I've prepared a v4 of the
+> binding without the D1 fallback. This compatible is already what it
+> needs, so please don't add the fallback I asked for earlier. The
+> three clocks are fine as they are.
+>=20
+> I checked the A7Z and A7S DTBs against the revised USB PHY binding,
+> on top of Enzo's A733 tree and your 5/9, and both pass dtbs_check.
+> This was a host check only.
+>=20
+> The bus clock part of the binding follows your 1/9 and is
+> unchanged, so I've kept your Co-developed-by and Signed-off-by.
+>=20
+> Separately, dtc warns about the four EHCI/OHCI nodes when building
+> the DTBs:
+>=20
+> > + interrupts =3D <GIC_SPI 157 IRQ_TYPE_LEVEL_HIGH 0>;
+>=20
+> =C2=A0=C2=A0=C2=A0 Warning (interrupts_property): size is (16), expected =
+multiple of 12
+>=20
+> They have four interrupt cells, while the GIC has
+> #interrupt-cells =3D <3>. Could you check them?
+>=20
+> Thanks,
+> Vinicius
 
-Good point, I'll change it.
+Hi Vinicius,
 
-> 
-> > +	       FIELD_PREP(HPA_LIST_INFO_LAST_ENTRY, nr_pages - 1);
-> > +}
-> > +
-> 
-> [...]
-> 
-> > +
-> > +	/*
-> > +	 * Allocate the container page for the HPA_LIST. tdx_hpa_list is
-> > +	 * guaranteed to be page-sized by static_assert(), so kzalloc()
-> > +	 * guarantees the page alignment.
-> > +	 */
-> > +	hpa_list = kzalloc_obj(*hpa_list);
-> > +	if (!hpa_list)
-> > +		return -ENOMEM;
-> > +
+Thanks, I have rebased v3 onto your v4 PHY series and kept the
+standalone "allwinner,sun60i-a733-usb-phy" compatible with the three
+clocks.
+
+On the interrupt cells warning: Enzo's v7 A733 dtsi [1] sets
+#interrupt-cells =3D <4> on the GICv3 node and uses four cells
+(<GIC_SPI ... IRQ_TYPE_LEVEL_HIGH 0>) for all peripherals. You may have
+tested against an earlier revision of Enzo's tree that used three cells.
+Building all four A733 DTBs against Enzo's v7 with CHECK_DTBS=3Dy passes
+with no warnings.
+
+[1] https://lore.kernel.org/r/20261203-a733-cubie-a7s-dt-v7-2@gmail.com
+
+
+Cheers,
+
+--=20
+Alastair D'Silva
