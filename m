@@ -1,102 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796994245;
-	b=lZYhGsDTpBtHDzbiDAj0gAMuAfCjd5csncvqq6P/7hZPHXLyCL5J2uHcwIkRaRtfXHex
-	 wo+Hd8q+0vslqx9w+37dxG94LsTWZ3fvLcV9vmVvlOR7LDrFBtIfxh83jUZkYbElwaJB8
-	 ZL4tC4jleITAh+54L3ajKyU25CESNmtoTSe3a09HODjh9O0SwQJfBI5Ab2l020D9gW1vQ
-	 fALifIJJUKAoCQKb1jC8zD2g/5Gh3yMSvwRX2iTTUN0AzHrEKXIw/iCvArDSaslbXqrap
-	 uoUcNJf+FpFPHmKX6K8ZSJhNs4XWuCMyUsAC4qD1n5nIeAbg8LJ21dWveeb3Xn7aXbg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994245;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=fMXRkToFN5Wi2nz+AlCy/VGmflEO6QYmXT9csWrezHg=;
-	b=ZYlF+s8AjZCp9AGqtHznbT6a4O2ssKHR7toKtka1Yy0t+OE93zp/u+w8NfuKTfkxzsYb
-	 kJpXMpc5MiVs29Q2ILLkcVfX+x4KRpaSocrte6ZqpyH/zTwavQROsZn1a+pdGexxS7Wrf
-	 HsyUI0awYfA9MLi6Mj0qyo8lQ5C0v60Cn4fT8h8okim0nIREvwzkP2BD1tHrTBpObZhnk
-	 mfMtH+LdUdY1xKoKjaadl3Znb+hgOty4NQ45WVCAN70pmWiPfejMvT4PfrX6VH2fkjDpY
-	 PcsvnNQ1cyUvMISA3BuuAkwKOBCBhIYQIWIGOB8l0T2i+lB3GjddRnw2iwEfJdzNZmw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IdJt7BYN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.178
-Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.20
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796994259;
+	b=ZUXdAbPFkl+7/3Mr9IkefN5CE1Kr1b+14mgGan+wOUqFdLvUjyMurOURGAVbLHnx+l1N
+	 VpVMhlzdJrMwY4fy28ptdzLlL++qZzBi1BknuMsgvm8VrOmjAw71YXrEdpdJKXeAgDJ6Y
+	 Kfnoj26BrcvUT8Qepl0+hwCx8fW6hQuz2GxAcxBFsizp4IYfi0i9pAwW8Q5bDNDwMTOfJ
+	 XM/GifLWM9D2ss3qq3UmEYO1ig+hmQr7qh5AHMbeaaK5odCCcieRYoEbgPg5eIUdwJ0lz
+	 6UfeTCPQSW0t0jaADMvjn13Loonpiph5cbLqBYItEN+XPxwtadOraSV0AixIky2fY4g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796994259;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=HgGRZ9fHbdTyNVEo8+ALarrB8dKUCIvNc+MDpSezboA=;
+	b=y8QxoBwBVO2omlUueJ/DycKuzcaRlzSMiz2+a4dX9utXREMW45p9zKHI6yMxQ9hybGlz
+	 EalehUgh0Tlyf1kxpByxvcfBljS9xlm7Ht2f2V9htbg1kUIau23f7SShvTTBlBLzS6zpN
+	 2IQ/2Iru9poLv7hNts1sa5RbQPGBsFGQA2LkG6Zbkja5ZkTtLuxBqIV0WPSicTRY468EK
+	 4mQ02QOQJfAuulZhWgPvw3OGhmN+ahPwMpDSm4dvTf4yBO455JF8YWHUEcxXC0xzcV6gn
+	 IBU6vQbVB5pS9G3djPhAXLNecl7ESzeModv/Y+vOma6+qn4r7xxaBGBfaf7bTeJDQ5Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b="I/gpHkym";
+	arc=none smtp.remote-ip=185.70.43.20
+Received: from mail-4320.protonmail.ch (mail-4320.protonmail.ch [185.70.43.20])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E93C606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:04:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E93C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3F0C606A31D;
+	Fri, 11 Dec 2026 13:04:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3F0C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IdJt7BYN
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3b03d37ab97so1312221fa.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:04:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796994243; cv=none;
-        d=google.com; s=arc-20260327;
-        b=d0WeUPueYkBnKWM9/Y6+fTHTmwBSM3TED/IPRey0aMQHiRSlq594LiujTZoUM53XR2
-         dCBFkBn5lf8Rfz4aGUoOLBuQOr4KbF6LEBskAQd8aj6r98dME5PBzl4opIyqzBdUsaN6
-         s0V49v+b23zcqmAfhFTp68yqqkbF5AgF+G66S5AXDavvcbJOqSqpztZmR424yXJ547Do
-         LWIxUzpsa7Fgr5mg7N9TOVMxwgH7jJcR2xWhTQCnmBCrWfJDA6a7yvGBVs1WBIS+Ng1e
-         V3RgEVuyedRELbjdfpeYPocx2+FIDIXgx8Sp0uN48U30lJjT92nRiJkfwpYQ7OjIt5As
-         m3Cg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=fMXRkToFN5Wi2nz+AlCy/VGmflEO6QYmXT9csWrezHg=;
-        fh=584TVqMqGJ7D4ghy17K8c3I1wOgXi8fD4X0hMHFHIcI=;
-        b=bZUetbeQRz5MGGrvJGCfeIOkg710X6X3SPCZ0G725Anlz54Hxrg5/Bip0qYFNGtEkC
-         wFDXPbbXgE7LkfNwAeCkhLARe/py22ler8gKb6vTkXCUMkm0NNJP4zLQsdfQqQUa+0A2
-         +mIqY5W4atHJ5HZm4dN4ELsHk0aOhSkjbr1joYrJc+F+ZSxwBUCUv67hZh5EBNxzZfDt
-         479B3HCiTf7KGS0upFIKEH0j3zV2v3J8reCB54DCME4BN69efmcomRewKeDVXje5u5jH
-         //QwE9+CXlm1BaLU9b4gYRsWFcLKb8GcxZPSiKJXe+Tmy/PChgh/b5fwh4SRmfYnVciX
-         rTJg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796994243; x=1797599043; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fMXRkToFN5Wi2nz+AlCy/VGmflEO6QYmXT9csWrezHg=;
-        b=IdJt7BYNnNC/jCQviTj4J+O3gZeSXHCD/bmGpjz3eGhaTzsftDdfNO1/5lz5qZBXbx
-         lhNgan/l1q2qcIRsH9MwWswcICisU52EfB8QlnklnKhlitXr0ZmYDOeGKyt351bzWVWi
-         AknDutjYwuvi0tFMVRdyZaFGNSosKSJjGL4DrH9kW6rtn8kcBpwbPNKEWyudQAd7AQ4j
-         sYpdTvUl8amVCioAFudZAiwO45CmPywErqwUnm2NoYJr+oktdjvWxkCV5FPn1RmKZ2hg
-         4PQ/By9WDFEBu6ZyezgpKznm+MfFgXSqjEZ9gyoHm6CQAju635uteCkBy9aUyZQ4+74x
-         rFpQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796994243; x=1797599043;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fMXRkToFN5Wi2nz+AlCy/VGmflEO6QYmXT9csWrezHg=;
-        b=U7dKVcK5PJeewJlSBSzvhEUFewETgnmfuZfSgUhbclv1K0K4Co2ckdh4hBzYE3OQiM
-         YVh3WGUxKevCWB4ka2dmJkoCdNLVR5i79Rca8jhEFtNEf+6oy9vrsyN2xn//FfUKAdOz
-         85aqQsG6HfmGCL2FkvxrLZmzNw8cUlZHzLwFE1kSZdak1yLdQz7GF23nTiy8egKm6eW7
-         nDSXLeXJRQTm5EgswU6zjuwXIcchJSpscG1PWaZku7R8ARnb5Hq+J/fK+82TkLPF/nhb
-         p7TagSY2K0pWTgkpKKByYHM4rWLmOZLaa+OCtoASQo2uwF3kkIXKNKwATJXvfmxEAG/2
-         M9QA==
-X-Forwarded-Encrypted: i=1; AL+hErFg/oJ98jfAEREyZh1coiOr23dp8JE+DTPJLYIlwQWZLJ38KAXuA3BOSXM8FVMPGOEx/Xr2pWy5e0x5AR0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFD7iKZPHHZ2JXswjudwAnD2S3kXEyXC0kZ6qYX+QlG56QQQa+T
-	TDB/kusz6CW6LZrnPBlsdoHCua/aEU+pcAs6SzhOuYx9w1Zbs01tHuObyhKGXbcDoZdQKAsld/y
-	nRP8VAyUTBMMBWenmvQIEshTc+s3frLA=
-X-Gm-Gg: AZFdTZcdpbQmUh205cIOb/DNFDB0dj07ZQwZHV1uAmu3wUs6Vv5zDoGcxzPhnK3icE0
-	K16NTdr8qGrRX9dYtAs0TtXnIDF0wcN2PZX9oX0KBqfF7yRfUmu9OVrjeV8b+L6XozQI5PlIFOH
-	X5aI5yymG/wLm+Nm4lYnts2vjXmdTulcDW/iJZmsPP9kwAqhLZz8hbMGHnMmOkN6R966bn6Gy4Z
-	ugX8RcqxgAILqd50L4VWVip1GzlGNDd//BoUR148UQrwkezdeTqQiCbXCOXxT7vTrzIRO2Mmoil
-	82eZ6iwouxDOgXjv+vyV6LQ3m3I9/WIdu+TaHEuvjIvpaHvTi833BntQL1J3laC0usQtwBeamNw
-	g+HGovhMTJbKVis0IpOkQILncrYXj3wBWs0PNPbKiRVTEBrelKJ0g+omDAFHNetr4Q3gadu3i+P
-	0YZ23qSpO4EoH7Tm+vDtN8mKEtgk27/PdOle5De2iXDRabeD7w5+1wRo05z1U6kCHV4sCk5MfvJ
-	HKstLxD4h9wSKX9qG1fJ/wsWUwUPaHqiIxBQ6itZBxVzZ65ERPjOXt/nEsy/5tn/YLtx9YmhQ==
-X-Received: by 2002:a05:6512:671c:b0:5c5:1094:9139 with SMTP id
- 2adb3069b0e04-5c5109493a3mr72561e87.0.1796994243331; Fri, 11 Dec 2026
- 05:04:03 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=I/gpHkym
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1796994240; x=1797253440;
+	bh=HgGRZ9fHbdTyNVEo8+ALarrB8dKUCIvNc+MDpSezboA=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=I/gpHkymUSksJD4NxZy+4WkQlKHZ0k7ESuo2V9OIbJktECs3s2geH9LobPVP7AyJy
+	 Sh3/j5vxv3sZH/cIMMn96aS6S1sbIuJR+o5ovUG2DtVlPCOwuwfapm6IZyt2cWFa+r
+	 HLNcHcsKGD6jW0k+SpajN9VP2h7nzk2UKIONORVBbIN1PN6GGxvukkSHJEzoPnH3OE
+	 wJFtBkiGusqMivVlGOC1xPhX7qryebbw9gb9O6J17cV0ZzDXsBde54rHgyTRocSw5f
+	 c9x8d7FpVcH2k9TkDz8nNYrxSe5GgbUnp+boQwOXQItarHJY13wVLnkSwbrddKDFSn
+	 3gD2wkYTgne2Q==
+Date: Fri, 11 Dec 2026 13:03:51 +0000
+To: Zizhi Wo <wozizhi@huaweicloud.com>
+From: Yun Wang <arsenova@a7snv.com>
+Cc: Carlos Maiolino <cem@kernel.org>, brauner@kernel.org, dgc@kernel.org, jack@suse.com, djwong@kernel.org, hch@lst.de, linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, yangerkun@huawei.com, chengzhihao1@huawei.com, houtao1@huawei.com, yi.zhang@huawei.com, Mengmeng Zhao <mengmeng.zhao@linux.dev>, Anuj Gupta <anuj20.g@samsung.com>
+Subject: Re: [PATCH] iomap: cap DIO reads at the last block of the file
+Message-ID: <kYFLZfyVQ-aqQLrD-jr9-7funsfj-XrzWjXIxP--wEa5YQsMaRUTRvLahvBxrGDI412Wsvh22cMyjj15S4vWhEm2gyO9U1enaKCaHoBnjUE=@a7snv.com>
+In-Reply-To: <cda28297-1e40-4c25-b41b-acbda5562058@huaweicloud.com>
+References: <20261205011151.3117141-1-wozizhi@huaweicloud.com> <axpeL7ftRbqG0GzY@cronus.toxiclabs.cc> <cda28297-1e40-4c25-b41b-acbda5562058@huaweicloud.com>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: c1918cd55bfc09d2549dbbfbff08e576570acf19
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,43 +64,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261030-num-cpus-v4-1-6b59d5470da2@kernel.org>
-In-Reply-To: <20261030-num-cpus-v4-1-6b59d5470da2@kernel.org>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Fri, 11 Dec 2026 14:03:51 +0100
-X-Gm-Features: Aa3M54qsV_ioGekQwqF6DgJJwGNCGHiooEQTmFTnzg5dvlP_wEqY_vLO05_y__k
-Message-ID: <CANiq72nY0jXfbQUH5d1jTTxMSmavwB=nkG4P+h6PLZZwFV7tSA@mail.gmail.com>
-Subject: Re: [PATCH v4] rust: add a wrapper for the `num_possible_cpus` C function
-To: Andreas Hindborg <a.hindborg@kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	Thomas Gleixner <tglx@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Yury Norov <yury.norov@gmail.com>, Dirk Behme <dirk.behme@de.bosch.com>, 
-	Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Oct 30, 2026 at 5:08=E2=80=AFPM Andreas Hindborg <a.hindborg@kernel=
-.org> wrote:
+
+On Thursday, December 10th, 2026 at 5:24 PM, Zizhi Wo <wozizhi@huaweicloud.=
+com> wrote:
+> Interestingly, the dma-buf DIO series ran into essentially the same EOF
+> edge case and dealt with it in iomap_dio_hole_iter() as well =E2=80=94 Yu=
+n Wang
+> reported that reads straddling EOF into a registered dma-buf failed as a
+> whole, and fixed it by detecting iter->pos >=3D dio->i_size in
+> iomap_dio_hole_iter() and stepping over the tail hole instead of calling
+> iov_iter_zero():
 >
-> This function returns the maximum number of CPUs that can be online.
+> https://lore.kernel.org/all/20261125171600.4053585-1-arsenova@a7snv.com/
 >
-> Reviewed-by: Alice Ryhl <aliceryhl@google.com>
-> Reviewed-by: Gary Guo <gary@garyguo.net>
-> Assisted-by: LLM
-> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+> That said, I think the real root cause is that iomap is doing
+> unnecessary hole processing past EOF in the first place, which is what
+> this patch addresses.
 
-Applied to `rust-next` -- thanks everyone!
+Agreed, capping the length is the better fix, and it covers the dma-buf
+case as well.  I tested it against that case.
 
-Viresh: I am not sure if you wanted me to pick this up given the
-Acked-by (normally you commit these, I believe), but I thought perhaps
-it was due to this coming from a bigger series in earlier versions (?)
--- please let me know if you prefer that I drop it, thanks!
+Setup: v7.4-rc2 with the ext4 dma-buf RFC (2/8 from v3, the rest from
+v2), ext4 with 4 KiB and 1 KiB blocks on an emulated NVMe namespace in
+QEMU, reading with IORING_OP_READ_FIXED into a udmabuf registered
+against the file, and comparing with an O_DIRECT pread() of the same
+range.  I applied your patch with the EOF step-over from v3 2/8
+reverted, so that only your patch handles the tail:
 
-Cheers,
-Miguel
+                                            without     with your patch
+  5000-byte file, [4096, 12288)             -EOPNOTSUPP 904
+    (first read, inline, and IOSQE_ASYNC)
+  same file, 1 KiB blocks, [4096, 8192)     -EOPNOTSUPP 904
+  8192-byte file, [4096, 12288)             -EOPNOTSUPP 4096
+
+With your patch every read returns what pread() returns, and the data
+matches.  A hole that starts before EOF still fails with -EOPNOTSUPP,
+as it should, since its zeroes would be returned to the caller.
+
+I also left the step-over from v3 2/8 in place and added a printk to
+it.  With your patch applied it was never taken, neither in the cases
+above nor in our dma-buf test suite (without your patch it is taken on
+every read that crosses the last block), because the length is already
+capped before the loop: for the 5000-byte file, 8192 becomes 4096 with
+4 KiB blocks and 1024 with 1 KiB blocks.  So once this lands, that
+branch can be dropped from the dma-buf series; adding Mengmeng and Anuj
+for that.
+
+Tested-by: Yun Wang <arsenova@a7snv.com>
+
+Thanks,
+Yun
