@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797014484;
-	b=vkNgRhYiTc2uWa/RExkPH2AHe1h/kR1oanNNFphXujufpShKXG6vcJK9Yefn2KBzjQzW
-	 5TGjH/Mk5/gUQmPghafbR9ydsDjMQmU1nQ+xg3aKt7q7Ps3YBVRqlECHmpJKLdY+0Ks+f
-	 lEruRx9HHQrWIUnRsb/a8Z73O+u+AWdqzmy9gq0WzYLFu/viCYqjpyQ8EuJA7kEhyKrT3
-	 pp9MLKPKZAH/i+cT2WIf5zeWcJKhjbg+dRrreEfasyhZJ6EwCoAI4NLCfiuKkuvEKdVT3
-	 8lJpIK8Bhv9X9BxpqsC6kReFYVPDVR0Pkf8I3sSglUCs9TgU9w1/yDG8OuRw070iWZA==
+	t=1797014487;
+	b=l4hkNCT9nGlrUDqKWusr5008tqxx/zCXO4dYuju4BRZFjOXF69jG3ZHu3MJ0gb7V0sgA
+	 KT4EStFtBN4pXtyAmigon+8wZEuRhntVg0gtoU9MYTyW4UVtqJhili1VHnNKPIqDiTlej
+	 c0Xju07J+Q67rECyKV/HgjLNsuKPFNusGr6aWPkJikw4uYfvc9oUFAfV1d47IoZSvVCaM
+	 V+5p1cG488gtP/apADj8RgGtCX4038CbbERur1jKTfxY7OM6eymL74oQ+69IC1ghME1+4
+	 PDwhinzr7VXhNvkBW8IaSqBXpAw38T7CAw9ViNzXmsrxtkpzmclC54Odn4Hhb/sRYzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797014484;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797014487;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=nfzYA/+xdMhoMhSvB8DzWRm+By/DLG3g8zEAeHLkjzA=;
-	b=ZlJQTDOQPBnMxmIZc5ybFOPcvVJx1a0Bm2cCSeRrZkMtF8xgKTSxL/2ysKP6Exrvxkbu
-	 JTZ52V+7WBoqD/+1lfFdnRukj2zKuqIlP89uWUnT97eNKYENYl7CI2pmI6EU+ZEvyOx6P
-	 x9vst377QTccBLeIUmwp6QII+17hKhvgxYG7uYrlyv2ANfdIo9JtASp4My9bcpvtePEY6
-	 KSCwnqmA29RU8yiPrLMoXx0oNcF3M3+EfIG2yVseq4D4NpRrG7QhmRc7J5KpOttgkfMTn
-	 65ekW98j8+jk6uDrcpc09bpaBrbUUe4synW7qI2EgrDtBZdp2ZcNb9Fs6nmhOsB/Zkw==
+	bh=quFUWZuz9P16XzS4RCxGNzEZL9674tfdSkJuxtdguJU=;
+	b=5WGUAENnFMEJi5hxKuTXl2zKxoBk04zOgU6BKm7AJ2Ht+hN4rndr0fk0zWADgIiPMz/9
+	 EhRXkLxA4uz2UgbHyvGyOn5xIs9u8ldQ6ITrvRtgNCfo4l2sOG34qtKQliub6ZRnqr/+v
+	 UK+0MiFSpLCR3W5u+kqJ8FkDdJEd/Ofca9P0gX0iZdFPGWHirykSkVSKkvpoCFTrehyKI
+	 byQgvJlOlScB96TGnlLtQFueBgBhhTp0cK2SUR+U54oRu0ywZZ/INPFKfWLPY+srGppVI
+	 Iicb0foIc6zZX2TeKh4OatO5ktdP/DF9/akLebEz5THIjvYf/eVtMCdBD3JhSpu9uYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=riscstar.com;
 	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=LhKbh6MD;
-	arc=none smtp.remote-ip=209.85.161.46
-Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b="qnw/IEiU";
+	arc=none smtp.remote-ip=209.85.210.53
+Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D684C606A686
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:41:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D684C606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24C9F606A68F
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:41:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24C9F606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=LhKbh6MD
-Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-71af0656bedso700332eaf.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:41:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=qnw/IEiU
+Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-862b3a39d0dso702265a34.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:41:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1797014483; x=1797619283; darn=vger.kernel.org;
+        d=riscstar.com; s=google; t=1797014485; x=1797619285; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nfzYA/+xdMhoMhSvB8DzWRm+By/DLG3g8zEAeHLkjzA=;
-        b=LhKbh6MDxa1722Y6QwEU2ZD4jQI+xYa9QkLk5z8hqNn0oUrHzbQxIurj8BufWG8KfY
-         hI5328DqLM/XKEJ3ctjtVM4N7nMzU/g/pAMMNsWLqW8egkxhXM5sb/z+K9hALeMXP23K
-         pFPj64mYTWj8vjbZVJWbmDgKDye7RG9HQkAlUBr6InqSkGgqIe/kqg3TJKd18Wr0YEtQ
-         RglCZ0fXlfXO33QaWyJdE/66W3Y868DAyRlKZAvet547QqYsPAkOYnqKoRScYwjfy9BN
-         C2Hrr7K1jKjN94sgVH/SsL6KMjrOc43n2+QheaMW72StrlMMmipv5l7ZsMUJYUZZJSqh
-         XJ+A==
+        bh=quFUWZuz9P16XzS4RCxGNzEZL9674tfdSkJuxtdguJU=;
+        b=qnw/IEiUkBXZEzRUyCuIcN5lRc0puUQKNxWN/slY7XFsIckvZRrjEfH/GT9/a3/IvS
+         4biyjBhwdcXOFR25/Sa2MJrduoyBn4BHHc3QQm1F5Zwo2Q4oxCFapUgxeuwv06sT9LFm
+         fV3L5Nn0x0C1CzRO8iXUXUmoptwJUKCC4aJcGzV6tuQpwhvFes/uTZK269AVtQCdIe7K
+         rOqWRld5ovK365YY88m+B+3LdDy1FlcvGTMtOYT/H9W29C1XYwn/qZPmqx5yoy5xoSup
+         +jqt++6b+VKtTocRTR1soL6htMwLKp5LbT9KMVjUI0wzftpA/n40bU5KQr8yO3UCHI/p
+         zfEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797014483; x=1797619283;
+        d=1e100.net; s=20260707; t=1797014485; x=1797619285;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nfzYA/+xdMhoMhSvB8DzWRm+By/DLG3g8zEAeHLkjzA=;
-        b=vOEKbry70qiYB+fSxAdv2oA44RJ4kI3i939uqMwyZsBqdiOoY6N5PTcL4j3dCVYvpZ
-         YCV8+29Iz7SSfN1WDSvJjes7kw2QMcCFfd1Q0Zt477bFuCn6gXe6/fZBmzNc1Uv+3faI
-         hNddRZUicyu5CR23cqtBriVmzHhqfBrOapF5+i28G9s0C8+3HW/LtrZvXKy7Kf0yL3Bv
-         lk+WBAViYJa8NyPkvv7EbAPkgBM/5BwlDP0PDwxwoeo4+k69XDVpzteIp/5MHIynwWlc
-         46AHFu/hURSvlEQlLAxTGsWy65CMYXnVa2esbNS78B2ErOoVvNTPBi3sJRSofxGKMJwc
-         31pg==
-X-Forwarded-Encrypted: i=1; AL+hErHwOVje6svN3gSDfnoL0lQh3Yvfv6m6l2f6a2/V/pWrul9El6jU1avraKb2Xudrbpm2oG+rWIoCdyQrPns=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+tQR6ken2wxsM9/1sK5rSJ1PWdad3rhNElHwBWdutgXiKaDqZh
-	Qn6K9RlVimzb5b3msYhRQYEVOApfZU9H/p66YKoxA6gIPhLUtOziCwxywzG7Qk5jSHI=
-X-Gm-Gg: AZFdTZezymjqdCY/24HZfFWiUgGojrizDATr4uOfK4XPE6WxwIDK0otHEQhjVTSIm2Y
-	u9JkPsnj5wXwf8/w7oVSLctAKgZhzusfVbY7PbwpjtaKAyCKWx+Yr0UkxpIxV1JjkdE6cFBfU9f
-	krOUU4Mn3Q3mI0RMRJwEyv4j1z1Q7Abwli3S+ynR4wDxxN0KXnrlgRLmhbjq3U0PdRrgptWZteK
-	VPXOAyWFC55EyRk92uvr67RilR+K6pI2Nv3fOTczTOeH9VXp7r69SvncuJrW9hYbGxSZIKJlTzq
-	2YNoZ9cG8JQxJr4+t/UyOYOkiPpqDXRSW36H2VbfEI312C0fr1LkEgT9Uu7Fj8Wej1esW9ssf0y
-	9kvu4vXNr7LpUbCNHvqmN6+lzPHjkzoSfBYfG0gY3cr5RZG2LfmhFVshsZw04/E5YaWOkRxRzGr
-	1ombptVp8vaBHzokUFjqFnDQKDaHyqEiQEfIRQd6Aig2nAO3Udx8tSbOvPDEnXKqenC5pUkCgab
-	vzCI7+DL8UmAV7KDqQ1t8Okrqf4UFLqm4T2Mz71+yMZC6TnZ36MMnLWQ0kfLm7+gubKg70DT0zW
-	U+3kbYzgUN+e6DX1SB3wcidu0s3fNZ/YzSSwDcVVVMaHq2w1H/ZFEiU=
-X-Received: by 2002:a05:6820:1693:b0:715:10ef:5792 with SMTP id 006d021491bc7-71c4cf1bd93mr2910929eaf.14.1797014482721;
-        Fri, 11 Dec 2026 10:41:22 -0800 (PST)
+        bh=quFUWZuz9P16XzS4RCxGNzEZL9674tfdSkJuxtdguJU=;
+        b=bc7WiTHLIIHmTlte7/jyGD5pQBHh+wDYjkx3c31cd+WNSMK3GqYHGZMQyupHgcY3dr
+         542gd2pDrrqeGMw1hza3zgm/bdpNPd75e4+LzLtn+pGIGpVQFoGmsnwPVgs6L9SKudeF
+         QhUm+4TPFlvUlz8Bom189t0SVMvBZ7LAwp2WxcOQbDpGCPQPjkeZIULI89rPj/mKi764
+         3EVIz4PEJxgV7R81cAoYl7lkrsYofRYFOBtQh1k1MVAUv/V3IXF1XRgMKNswufm6Q6L2
+         Rl/p+FCZprtyy7ZhsBm5En5ZOxRFBSyE8u0J1S3blRLg1Wip9ERv9iigxCiYYi9v/U2a
+         /APw==
+X-Forwarded-Encrypted: i=1; AL+hErGDRi9BEIhRPjARIjmERZnSwv8kxp0mmzPD+4qX0AQBIyWJ5E8AoSvFMNlsVitz3Pw3ABjedO5keFXWOWQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z862sNfSDAt6d7WV0OCg6kjUvu2BNNPWBAT/io8/xG9bDak3acI
+	2mn3PNU/FTkeOXWiJNeGMWT6v21INATDeLqSZo4UD+5l+u5vyOdhwt7B5u1jjQmkAY4=
+X-Gm-Gg: AZFdTZemuMV76v1i9QpUivqkCoGwTeQ1t9HKIIZG9zFeu6bqkQGw9vgi6E9lgL/GuoK
+	J7Q+0LTDXcJTx4k+DzwFIct6xehAmXi5WSdS1ewuD5S7Vo+Fgzzt53KJ/GIdznWiZvcy3uI2tYG
+	g455Ke1DGG+BfDH+7zIjO9dFMq0yAsbXMIDbmC0XqyXbGNBt/4BvFqHR3U9/kDxMDt1laZ//gHv
+	J+cCoEj6VSYmpjX0mUjVsxWSLLWFdUT/89GBOvlhlvWhCRczKEkou4/kkrPiBPM9AZt1gHLJ747
+	xPyP/IGHc/3Er/6wGYCB26kfnLKcX6f/RDAW+3VJyx6bRvoi184cJN3f571OrnkO41ypobbsly5
+	Fdl5o8njM2t3bW+0P6TmimHWl2vzUwlLmOUMhfBFm1y+dqHlKfQSq+5RuMdAw3QVUvgb/yHW49I
+	gGF9Hi0E9g2M2nW8K6OHODNJStZUTDkFnzPZ0IMqLBfI8pTYFR3tcg6h8xj9wr/t5j/+Rq8A1k+
+	QRHcEya/DSZ8aflV8IldbkMPuq3ua2Qo0nGh58j94aMfJE9TK05M/nAXw7TlOWDwzgm87G/qfrh
+	GbjaoYAMhyl0zb7QIELcqIIBts1p3RmL
+X-Received: by 2002:a05:6830:4414:b0:862:c089:d895 with SMTP id 46e09a7af769-8645babbe60mr4233955a34.0.1797014485105;
+        Fri, 11 Dec 2026 10:41:25 -0800 (PST)
 Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646bf91f81sm50048a34.14.2026.12.11.10.41.21
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646bf91f81sm50048a34.14.2026.12.11.10.41.23
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 10:41:22 -0800 (PST)
-Message-ID: <0bff7b97-27fb-468c-8940-1d5e47316394@riscstar.com>
-Date: Fri, 11 Dec 2026 12:41:21 -0600
+        Fri, 11 Dec 2026 10:41:24 -0800 (PST)
+Message-ID: <e7525dab-d4e3-4c2f-8b60-bd4e67d7312d@riscstar.com>
+Date: Fri, 11 Dec 2026 12:41:23 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,8 +93,8 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [patch 3/5] genirq/irqdomain: Document serialization of
- map(),unmap(),alloc() and free() callbacks
+Subject: Re: [patch 4/5] Documentation: irq/irq-domains: Document
+ setup/teardown ordering
 To: Thomas Gleixner <tglx@kernel.org>, LKML <linux-kernel@vger.kernel.org>
 Cc: Marc Zyngier <maz@kernel.org>,
  Gregory Clement <gregory.clement@bootlin.com>, Radu Rendec
@@ -107,80 +107,254 @@ Cc: Marc Zyngier <maz@kernel.org>,
  Jiri Slaby <jirislaby@kernel.org>, linux-arch@vger.kernel.org,
  Jonathan Corbet <corbet@lwn.net>, linux-doc@vger.kernel.org
 References: <20261211162752.390735087@kernel.org>
- <20261211163655.872885687@kernel.org>
+ <20261211163655.911058663@kernel.org>
 Content-Language: en-US
 From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <20261211163655.872885687@kernel.org>
+In-Reply-To: <20261211163655.911058663@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 12/11/26 10:38 AM, Thomas Gleixner wrote:
-> Quite some drivers have internal locks to protect domain local data,
-> e.g. allocation bitmaps. That's not required because the core code provides
-> the required serialization as it holds domain::root::mutex across those
-> calls. domain::root::mutex locks the full hierarchy to which a domain is
-> connected. So all these operations are safe throughout the hierarchy walk.
-> 
-> Document this in the kernel doc of struct irq_domain_ops and the irqdomain
-> documentation.
-> 
 > Signed-off-by: Thomas Gleixner <tglx@kernel.org>
 
-I comment below that I'm not sure what this is based on.
-Otherwise, I don't have anything to offer here.
-
-					-Alex
+One comment below but this looks OK to me.	-Alex
 
 > ---
->   Documentation/core-api/irq/irq-domain.rst |   12 ++++++++++++
->   include/linux/irqdomain.h                 |    8 +++++++-
->   2 files changed, 19 insertions(+), 1 deletion(-)
+>   Documentation/core-api/irq/irq-domain.rst |  211 +++++++++++++++++++++++++++++-
+>   1 file changed, 205 insertions(+), 6 deletions(-)
 > 
 > --- a/Documentation/core-api/irq/irq-domain.rst
 > +++ b/Documentation/core-api/irq/irq-domain.rst
-> @@ -277,6 +277,12 @@ For an interrupt controller driver to su
->   4) There is no need to implement irq_domain_ops.map() and
->      irq_domain_ops.unmap(). They are unused with hierarchy irq_domain.
->   
-> +The irq_domain_ops.alloc() and irq_domain_ops.free() callbacks are fully
-> +serialized in the core code. The core code acquires the mutex of the root
-> +domain for such operations so that the hierarchy walk is fully protected.
-> +Drivers can rely on that serialization when accessing domain local data,
-> +e.g. allocation bitmaps.
+> @@ -1,3 +1,5 @@
+> +.. SPDX-License-Identifier: GPL-2.0
 > +
->   Note the hierarchy irq_domain is in no way x86-specific, and is
->   heavily used to support other architectures, such as ARM, ARM64 etc.
+>   ===============================================
+>   The irq_domain Interrupt Number Mapping Library
+>   ===============================================
+> @@ -299,6 +301,209 @@ with the hardware managed by itself and
+>   parent irq_chip when needed. So we could achieve a much cleaner
+>   software architecture.
 >   
-> @@ -318,3 +324,9 @@ functions.
+> +Domain creation and removal ordering
+> +====================================
+> +
+> +On domain creation all resources, which are required to publish the
+> +interrupt domain must be allocated and initialized before the domain is
+> +created because the domain is published immediately when the irqdomain core
+> +code successfully allocated and initialized it.
+> +
+> +On teardown the reverse ordering of the setup has to be maintained.
+> +
+> +That can be easily achieved by using devm_*() functions to allocate the
+> +resources before the domain is created with a `devm_` prefixed variant. Then
+> +the driver and irq_domain core will take care of the ordering.
+> +
+> +But in some cases domain creation and teardown requires extra steps
+> +specific to the domain, which can't be handled by core code. To aid with
+> +that irq_domains provide init() and exit() callbacks at certain points in
+> +the setup and teardown flow.
+> +
+> +Domains with Generic interrupt chips
+> +------------------------------------
+> +
+> +That's in particular required when using generic interrupt chips in a
+> +irq_domain as the chips need to be operational before the point where the
+> +domain is published.
+> +
+> +So an initialization order like this::
+> +
+> +	struct irq_domain_chip_generic_info dgc_info = {
+> +		.name		= "chip",
+> +		...
+> +	};
+> +	struct irq_domain_info d_info = {
+> +		...
+> +		.ops		= &irq_generic_chip_ops,
+> +		.dgc_info	= &dgc_info,
+> +	};
+> +
+> +	domain = devm_irq_domain_instantiate(dev, &d_info);
+> +	initialize_generic_chip_data(domain);
+> +
+> +is wrong because drivers can allocate an interrupt in the newly published
+> +domain before the chip is initialized, which means any related chip
+> +operation will access uninitialized data.
+> +
+> +That can be avoided by providing init() and exit() callbacks in
+> +struct irq_domain_chip_generic_info::
+> +
+> +	struct irq_domain_chip_generic_info dgc_info = {
+> +		.name		= "chip",
+> +		...
+> +		.init		= chip_init,
+> +		.exit		= chip_exit,
+> +	};
+> +	struct irq_domain_info d_info = {
+> +		...
+> +		.ops		= &irq_generic_chip_ops,
+> +		.dgc_info	= &dgc_info,
+> +	};
+> +
+> +	d_info.init_data = ...; // Optional
+> +	d_info.host_data = ...;
+> +	domain = devm_irq_domain_instantiate(dev, &d_info);
+> +
+> +The init() callback takes care of initializing the chip. The domain
+
+I think you should rephrase this so it's clearer that the driver
+writer must *ensure* the init callback initializes the chip
+so that everything's ready before the interrupt handler is
+invoked.
+
+> +specific data which is required to do so, is available through the domain
+> +pointer in the generic chip. The init() callback is allowed to fail.
+> +
+> +The exit() callback can be used to reset the chip into a default state. It
+> +is copied into the generic chip from gc_info. The only information
+> +available in the exit() callback is domain->host_data.
+> +
+> +The ordering on domain creation is:
+> +
+> +1) Allocate domain
+> +2) Allocate generic chip if irq_domain_info->dgc_info not NULL
+> +3) Invoke irq_domain_info->dgc_info.init() if not NULL
+> +4) Publish domain
+> +
+> +The ordering on domain removal is
+> +
+> +1) Unpublish domain
+> +2) Invoke irq_domain->gc->exit() if not NULL
+> +3) Remove generic chip if not NULL
+> +4) Free domain
+> +
+> +.. _init_exit_data:
+> +
+> +Data for init() and exit() callbacks
+> +~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+> +
+> +There are two sources of information:
+> +
+> +1) irq_domain->host_data
+> +
+> +   The domain specific data, which is available throughout the life time of
+> +   the domain.
+> +
+> +2) irq_domain->init_data
+> +
+> +   Init time specific data. The pointer is copied from
+> +   irq_domain_info->init_data and cleared when the domain is successfully
+> +   initialized. irq_domain_info->init_data can point to stack memory or
+> +   other init time only memory, so the init() callback must not cache the
+> +   pointer.
+> +
+> +
+> +Domain level init() and exit() callbacks
+> +----------------------------------------
+> +
+> +If the domain requires to initialize data or resources before publishing
+> +and teardown before removal then init() and or exit() callbacks can be
+> +provided in struct irq_domain_info.
+> +
+> +The init() callback is invoked after all previous initializations including
+> +the generic chip have been successful and it is guaranteed to be the last
+> +step before the domain is published and available for allocations. The
+> +init() callback is allowed to fail.
+> +
+> +On teardown the exit() callback is invoked first. It's not allowed to
+> +fail. The exit() callback pointer is copied from struct irq_domain_info
+> +into the domain.
+> +
+> +The following example illustrates the usage::
+> +
+> +  	struct irq_domain_info d_info = {
+> +		...
+> +		.ops		= &irq_generic_chip_ops,
+> +		.dgc_info	= &dgc_info,
+> +		.init		= domain_init,
+> +		.exit		= domain_exit,
+> +	};
+> +	...
+> +	d_info.init_data = ...; // Optional
+> +	d_info.host_data = ...;
+> +
+> +	domain = devm_irq_domain_instantiate(dev, &d_info);
+> +
+> +The ordering on domain creation is:
+> +
+> +1) Allocate domain
+> +2) Allocate generic chip if irq_domain_info->dgc_info not NULL
+> +3) Invoke irq_domain_info->dgc_info.init() if not NULL
+> +4) Invoke irq_domain_info->init() if not NULL
+> +5) Publish domain
+> +
+> +The ordering on domain removal is
+> +
+> +1) Unpublish domain
+> +2) Invoke irqdomain->exit() if not NULL
+> +3) Invoke irq_domain->gc->exit() if not NULL
+> +4) Remove generic chip if not NULL
+> +5) Free domain
+> +
+> +For information about init() and exit() data see :ref:`init_exit_data`.
+> +
+> +Domain pointer hen and egg problem
+> +~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+> +
+> +Many interrupt domain implementations require that the domain pointer is
+> +available in the domain specific host_data structure, which is used in
+> +interrupt chip callbacks and other places to get access to the domain
+> +specific information.
+> +
+> +This creates a hen and egg problem because the domain pointer can only be
+> +stored in the domain data after the domain was created and published. Which
+> +violates the ordering and consistency requirements.
+> +
+> +There are two options to solve this problem:
+> +
+> +1) Provide a storage pointer in struct irq_domain_info::
+> +
+> +  	struct irq_domain_info d_info = {
+> +		...
+> +	};
+> +	...
+> +	d_info.store_domain = &domdata->domain;
+> +
+> +    If the pointer is not NULL irq_domain_instantiate() stores the domain
+> +    pointer into it right before publishing the domain.
+> +
+> +2) Use the domain init() callback
+> +
+> +   When the domain has the requirement to have the domain pointer already
+> +   stored for domain specific initialization then the init() callback then
+> +   it can do that carefully::
+> +
+> +     static int domain_init(struct irq_domain *d)
+> +     {
+> +     	struct domdata *data = d->host_data;
+> +
+> +	int ret = __domain_init_start(data);
+> +	if (ret)
+> +		return ret;
+> +
+> +	data->domain = d;
+> +	return __domain_init_final(data);
+> +     }
+> +
+> +    The driver has to ensure that the data and the contained domain pointer
+> +    are not propagated or leaked when __domain_init_careful() fails.
+> +
+> +
+>   Debugging
+>   =========
+>   
+> @@ -324,9 +529,3 @@ functions.
 >   
 >   .. kernel-doc:: kernel/irq/irqdomain.c
 >      :internal:
-
-I see ":export:" for the line above, so it seems I don't know
-what this based on.  (That's not a surprise, I don't typically
-work on the latest IRQ code.)
-
-> +
-> +Related data structures
-> +=======================
-> +
-> +.. kernel-doc:: include/linux/irqdomain.h
-> +   :identifiers: irq_domain_ops
-> --- a/include/linux/irqdomain.h
-> +++ b/include/linux/irqdomain.h
-> @@ -94,7 +94,13 @@ void of_phandle_args_to_fwspec(struct de
->    * Functions below are provided by the driver and called whenever a new mapping
->    * is created or an old mapping is disposed. The driver can then proceed to
->    * whatever internal data structures management is required. It also needs
-> - * to setup the irq_desc when returning from map().
-> + * to setup the interrupt_descriptor before returning from map().
-> + *
-> + * The callbacks @map(), @unmap(), @alloc() and @free() callbacks are fully
-> + * serialized against concurrent allocations from a domain. That's even true for
-> + * hierarchical interrupt domains because the root of the hierarchy is locked
-> + * for them. So drivers can rely on that serialization when accessing driver
-> + * local data, e.g. allocation bitmaps.
->    */
->   struct irq_domain_ops {
->   	int	(*match)(struct irq_domain *d, struct device_node *node,
+> -
+> -Related data structures
+> -=======================
+> -
+> -.. kernel-doc:: include/linux/irqdomain.h
+> -   :identifiers: irq_domain_ops
 
