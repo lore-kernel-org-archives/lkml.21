@@ -1,55 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017174;
-	b=GsDJbJWfpbKDjT4jS/RdPnLh5aC7mYe6yFuPVJD0uiESh6RvGHF0FSojL/9hWVWFFwST
-	 EU+qF8yujylwPaIifzAWMw6vVvoKd2aaEtYfKMsRfzapkEjmiwwLAytDuftZB0z2vMbQP
-	 A85xH4ZbYABgTtw9hf2afBnnYBH+4FCyiOrNK2LLPuCZuO75T7xPEOm9v6GVh50MT7Owy
-	 lHvtaeiUwjE8Nbsh8ToxD7XKo+Y1M/Z2NGORmXYFZedErc8wEftaLtZZ4Z5gTvCx/f9hB
-	 KTNxmlKVjAp+PZdZ+HlFWIqSfZ7QFE4r5ur34LDXMOy2+GVURKg57dvrRrMQ/nWodgw==
+	t=1797017190;
+	b=I1CUzb5lRLqFBUFQyRxFYbxzYy3r8D8siGiyPDWugVyIPoxxNSezx9ug7bRgGKBM3bLX
+	 erStfnoMXNg0pBNJvSW0KYyuffxXqHDf+P8gz0V2fuiyhGdS76M/HyUjoZ7FIYtStYdyX
+	 huQSg1CEqNP3HqvgH7OojVhIyV4RXhiG0gj5A16lZ53rgPXw165z6n9CJErfxLmhVyCO7
+	 JwQc7YneJPWY2Ex8Sx9nkAVhfUhw0ThuAflvGxtwaKSLmsgDw9viYroG/JW+Ooo6Apfwr
+	 9I/xokCIxUmykyCQt46ypw7OGMxo4Xg3agtv0HSDShJqem44+67RL6YU1ovvSkgOqiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017174;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=enptkCBbgaYuQGBeCz4kHur9aTPUhPKoRsmfxI4zJY0=;
-	b=41k6xmaxhH3KkJqzQxmBunNuReCXwweIm+3Z0WoU+kWGNLIM4Km9kcrBZm+/vKB0kbEl
-	 WoV2PCF5LwjwcZu/YmAB+nldCsZAc1Lzl/02B3UDbugATl4iTUDuA7S3q4XHRKF0mp5Ew
-	 qVSZpkTXdMuUHaDVFJXXy/kEUs+BxIpamwYMKp+PEKzlcFZVRB31ZnfdOhc4/rYhxeB3q
-	 Oiz/9+MShuLLLdBkqNkBSqHoq9+ptPJoaupxmebC3aue/KGOtS7gi7967z2cTbTo6WUAB
-	 tJmpaxoVpB6mVgZRkdUosjfYEtAkSByx4j+ERKCqdoWKFb0Erwca0szMc0VOPYsX07g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017190;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=nNmZ4GbGF6roJ6dhLJK/8GGU4qG447jzZVHpj/XNeIw=;
+	b=frTuGz3DlvQ/qnHy21RmE928hkds/m+e9Z29k9Kjf3culb8SlLzCX1p2Mu//Al7xuVVn
+	 Nryza6qmIu1IzDH1/yv+6MPqID3gDWdctha+kABFC9XL2ugiZs7gKryLmUGjIWP8oUGxS
+	 1LtH8fqli5mVBgfbdhW9RP1fDfE2+zdqRJGcHpTmFk0yrAW2BB3NXXu8Dllx4S2YNYye1
+	 mACXPvZxExQVMK0OgUx1yM8yGObLN5g5voDldOIN0rfJ6HSyA2eMaE39SExejr0rMX6z0
+	 zJB8mLnEFFYJVWcDXUMiAStsYPMR3sghvnkT0gm+UKmxPQe4gPq4AkJWz45ZL6y35nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=UU2LjSlS;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mR9T3Qvn;
+	arc=none smtp.remote-ip=95.215.58.138
+Received: from mta1.migadu.com (out-138.mta1.migadu.com [95.215.58.138])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C32606A31A;
-	Fri, 11 Dec 2026 19:26:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2C32606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2B4E606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:26:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2B4E606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=UU2LjSlS
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a2d33db;
-	Sat, 12 Dec 2026 03:26:08 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Jassi Brar <jassisinghbrar@gmail.com>,
-	linux-kernel@vger.kernel.org
-Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
-	Ray Jui <ray.jui@broadcom.com>,
-	Scott Branden <scott.branden@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: [PATCH] mailbox: bcm2835: fix NULL deref in IRQ handler during probe
-Date: Sat, 12 Dec 2026 03:26:05 +0800
-Message-ID: <20261211192607.2249341-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mR9T3Qvn
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=7bOVhcvdUORzAK8qYl31VcHDl/x56qV/vUlG0emsTPI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797017188; v=1; x=1797621988;
+ b=mR9T3QvnZNbKlJ40Mrs94CqBm62NMFG2N7PAATprtCEtuEIJ0LWYHdwvVdUQ58x4PJvVyw0/
+ 1s/kQFB6fIUw+wILNtC7r4iwN1LcAYasu77h5/jrSMtfNm50K29KkNK/zRFvqavUBnkj/CoqAtl
+ WEH3DPEhZdcgLBCReYbcLnqc=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id db82484b9e6077f2;
+	Fri, 11 Dec 2026 19:26:27 +0000
+X-Mizu-Trace-ID: db82484b9e6077f2
+X-Migadu-Flow: FLOW_OUT
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: Oleg Nesterov <oleg@redhat.com>,
+	Christian Brauner <brauner@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	linux-api@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Bradley Morgan <bradley.morgan@linux.dev>
+Subject: [RFC PATCH 0/8] exit: Add NANA - Notification Aggregator for Nested Activity
+Date: Fri, 11 Dec 2026 19:26:13 +0000
+Message-ID: <20261211192621.1056520-1-bradley.morgan@linux.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,116 +67,207 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26691e9e703a1kunm14a3a567eca7e
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZS0gYVh8dHh0aS0xCQxpOQlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=UU2LjSlSscQbC7leEbPiis/lzwbNhkJ83l3G3eqwvWz0aHHiZiewtSoBn5RvY6FigHnYMth8wlVI+rY2GtI8J1OuumZJDp4y0V9qxld5Wys9vX/wuN9CZ9CEGgv+sULju0/HRpdVpduX+6+tX7Hm5zIs5wlHfC/GGE9nWmSxa4k=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=enptkCBbgaYuQGBeCz4kHur9aTPUhPKoRsmfxI4zJY0=;
-	h=date:mime-version:subject:message-id:from;
 
-bcm2835_mbox_probe() calls devm_request_irq() at
-drivers/mailbox/bcm2835-mailbox.c:159 and allocates
-mbox->controller.chans at :170 (master b3b75d4f18c4).  The request passes
-IRQF_NO_SUSPEND but not IRQF_NO_AUTOEN, so __setup_irq()
-(kernel/irq/manage.c:1771) starts the line before devm_request_irq()
-returns and the handler can run while probe is still between the two
-statements.
+Oleg, Christian,
 
-bcm2835_mbox_irq() takes &mbox->controller.chans[0] (:70) and hands it
-to mbox_chan_received_data() (:75), which dereferences chan->cl
-(drivers/mailbox/mailbox.c:152).  chans is NULL in that window, so the
-first access is a read of struct mbox_chan.cl at offset 16 of a NULL
-pointer:
+waitid() is one child per call and thats just silly if
+you spawn thousands of the things. Say a build system,
+or an init, or a container runtime, you pay a syscall
+entry, a waitqueue round trip, and a scan of the
+children list from the head, every single child. The
+reaping is cheap, its the round trip that costs you.
 
- BUG: KASAN: null-ptr-deref in mbox_chan_received_data+0x1c/0x50
- Read of size 8 at addr 0000000000000010 by task repro/85
- Call Trace:
-  <TASK>
-  mbox_chan_received_data+0x1c/0x50
-  bcm2835_mbox_irq+0x8b/0xe0 [bcm2835_mailbox]
-  __handle_irq_event_percpu+0x115/0x430
-  handle_irq_event+0x59/0xc0
-  handle_level_irq+0x120/0x250
-  handle_irq_desc+0x60/0x80
-  ...
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 0000000000000010
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+So NANA, waitid_batch(), one call, up to 128 children
+back, pid, uid, status, cause, and that childs own
+rusage each. Same which and upid as waitid(), P_ALL,
+P_PID, P_PGID, P_PIDFD, all of it. Same options too,
+WEXITED, WSTOPPED, WCONTINUED, WNOWAIT, WNOHANG,
+__WALL, __WCLONE, __WNOTHREAD, nothing cut. No
+WNOHANG, it sleeps till at least one matching event
+is there, then drains whats already there. It does
+not wait till the batch is full, e.g. 3 dead children
+and a cap of 128, you would just sit there forever.
+WNOHANG and nothing ready, 0 back at once. Pidfd
+opened O_NONBLOCK and nothing ready, EAGAIN, same as
+waitid(). No children, ECHILD.
 
-The interrupt is level-triggered and probe neither clears the pending
-message nor the receive enable bit, so the window is reached when the
-firmware or a previous kernel (kexec) leaves MAIL0_CNF bit0 set and a
-message in the FIFO before the driver binds.  Nothing on the path checks
-chans, the controller registration or chan->cl; the MAIL0_STA
-FIFO-not-empty test (:72) is the condition that lets the handler
-proceed, not a guard, and probe and the handler share no lock.  A driver
-binding is required, so an unprivileged user cannot reach this.
+Like this, say 10,000 dead children waiting on you:
 
-Moving the allocation earlier is not enough on its own: chan->cl is set
-only by __mbox_bind_client() (drivers/mailbox/mailbox.c:367), and no
-client can bind before devm_mbox_controller_register() at :174, so cl is
-NULL for the whole window wherever chans is allocated.  Clear MAIL0_CNF,
-which gates the receive interrupt, before the handler is installed - the
-write bcm2835_shutdown() already does at :106 - and move the chans
-allocation and the rest of the controller setup ahead of
-devm_request_irq().  bcm2835_startup() (:97) enables the interrupt again
-once a client is bound, and by then cl is set.
+  today, loop waitid(), one at a time:
 
-Fixes: 0bae6af6d704 ("mailbox: Enable BCM2835 mailbox support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+    +----------+    call    +----------+
+    |  parent  | ---------> | 1 child  |
+    |          | <--------- |          |
+    +----------+   status   +----------+
+         ^         rusage
+         |
+         +---- ... x 10,000 calls, scan from
+                   the head every single time
+
+  NANA, waitid_batch(), bulk:
+
+    +----------+  waitid_batch()  +-------------------+
+    |  parent  | ----------------> | kernel            |
+    |          |                   |  sleep till first |
+    |          |                   |  event is ready   |
+    |          |                   |  then claim up to |
+    |          |                   |  128 in one scan, |
+    |          |                   |  finish after,    |
+    |          |                   |  release in batch |
+    |          |  up to 128 back   |                   |
+    |          | <---------------- | [child][child]... |
+    +----------+  status, rusage   +-------------------+
+         ^        each, one entry
+         |
+         +---- ... x 79 calls, same 10,000
+
+WNOWAIT was the fiddly bit. It leaves the event where
+it found it, zombie stays, stopped code stays,
+continued flag stays, so a naive drain hands you the
+same child over and over. Batch claims in one scan
+under one tasklist_lock read hold, one entry per child
+per call, then finishes after the lock is dropped.
+Next call you get them again, thats WNOWAIT. Stopped
+and continued both pending on one child, one now,
+other next call.
+
+Claim and finish are shared with the single wait path,
+the zombie, stopped and continued helpers only claim,
+accounting, rusage and release happen in finish. Batch
+accounting goes to the parent under stats_lock once,
+thread group cputime is worked out once and rusage
+reuses it, dead children are released under one
+tasklist_lock write hold, pids freed under one
+pidmap_lock hold. Single path is a batch of one, no
+duplicated accounting logic anywhere.
+
+Compat is in there too, compat entry, compat rusage,
+built in the kernel and copied out once, x32 native
+copy like compat waitid. Series is split so the
+refactor is reviewable on its own, patches 1 to 5
+stand alone, patch 6 is NANA itself, arch tables
+patch 7, selftest patch 8. Mapped off
+fchroot, last syscall in, next number checked free in
+each table:
+
+  arch                    number   compat
+  asm generic             473      riscv, loongarch, rest
+  x86 64 and 32           473      yes
+  powerpc                 473      yes
+  arm64 64 and 32         473      yes
+  arm                     473      native 32
+  alpha                   583      native 64
+  mips n64, n32, o32      473      yes
+  parisc, sparc           473      yes
+  s390                    473      no compat layer
+  m68k, microblaze        473      native 32
+  sh, xtensa              473      native 32
+
+Tell me if I missed one, easy? right?
+
+You would be wondering why not just loop waitid(),
+thats what killed waitfd in 2009, fair. So numbers,
+not a paragraph. KVM guest on a Power10 box, one core
+SMT8, loop against batch on the same patched kernel,
+fork them all first, let them die, time reaping only:
+
+  children   loop       batch      change   calls
+  10,000     34.43 ms   27.05 ms   -21%     10000 -> 79
+  100,000    481.06 ms  342.25 ms  -29%     100000 -> 782
+
+128x fewer calls, wall time is about 20% or so at
+10,000, not 2x, wont pretend otherwise. Means of 10
+runs at 10,000 and 6 at 100,000, guest is noisy, I
+can share the raw runs. Profiled first btw, function
+profiler on reaping only, release_task was about 60
+percent of wait_consider_task time, thread group
+cputime got worked out twice per child, and every
+child took the tasklist, stats and pidmap locks on
+its own. Thats what the batching above is aimed at.
+Selftest passes 8 of 8 in the guest, twice per boot,
+two boots.
+
+Guest numbers btw, not bare metal, host never got
+rebooted. Stock guest looped about the same, loop
+didnt regress or anything. Numbers are exited
+children, stopped and continued go through the same
+drain, I dont have separate numbers for those.
+
+CLONE_AUTOREAP is not this, that throws the status
+away, fire and forget. This is if you need the status
+and rusage of every child, fast. Liveness only, you
+already have autoreap and PIDFD_GET_INFO.
+
+io_uring then, IORING_OP_WAITID is one wait per
+request, same as waitid just async. Batch op on top
+of that is the other shape, tell me if you would
+rather have that. systemd, crun, build systems, they
+arent setting up a ring just to reap children, so a
+plain syscall has a case. Or something.
+
+Entry is four plain fields, not a siginfo_t, no uapi
+header uses siginfo_t as a field type and those four
+are all waitid() actually reports anyway. Want
+siginfo_t per entry, I will change it.
+
+So.. syscall or io_uring op? Plain fields or
+siginfo_t? 128 the right cap? And holding
+tasklist_lock for writing across releasing up to 128
+dead children, is that too long a hold, or fine
+since each release is the same work the loop did
+under the lock one at a time anyway?
+
+Selftest in patch 8, 8 tests, exited, stopped,
+continued, WNOWAIT, mixed, bad arguments, the lot.
+
+Bradley Morgan (8):
+  pid: add free_pids_batch()
+  sys: add getrusage_cputime()
+  compat: split compat_rusage_convert() out of put_compat_rusage()
+  exit: split release_task() into pre, locked and post
+  exit: split wait helpers into claim and finish
+  exit: Add NANA - Notification Aggregator for Nested Activity
+  exit: implement waitid_batch() on every arch
+  selftests: add a waitid_batch() selftest
+
+ Documentation/userspace-api/index.rst         |   1 +
+ Documentation/userspace-api/waitid_batch.rst  | 112 +++
+ arch/alpha/kernel/syscalls/syscall.tbl        |   1 +
+ arch/arm/tools/syscall.tbl                    |   1 +
+ arch/arm64/tools/syscall_32.tbl               |   1 +
+ arch/m68k/kernel/syscalls/syscall.tbl         |   1 +
+ arch/microblaze/kernel/syscalls/syscall.tbl   |   1 +
+ arch/mips/kernel/syscalls/syscall_n32.tbl     |   1 +
+ arch/mips/kernel/syscalls/syscall_n64.tbl     |   1 +
+ arch/mips/kernel/syscalls/syscall_o32.tbl     |   1 +
+ arch/parisc/kernel/syscalls/syscall.tbl       |   1 +
+ arch/powerpc/kernel/syscalls/syscall.tbl      |   1 +
+ arch/s390/kernel/syscalls/syscall.tbl         |   1 +
+ arch/sh/kernel/syscalls/syscall.tbl           |   1 +
+ arch/sparc/kernel/syscalls/syscall.tbl        |   1 +
+ arch/x86/entry/syscalls/syscall_32.tbl        |   1 +
+ arch/x86/entry/syscalls/syscall_64.tbl        |   1 +
+ arch/xtensa/kernel/syscalls/syscall.tbl       |   1 +
+ include/linux/compat.h                        |  13 +
+ include/linux/pid.h                           |   1 +
+ include/linux/resource.h                      |   2 +
+ include/linux/syscalls.h                      |   3 +
+ include/uapi/asm-generic/unistd.h             |   5 +-
+ include/uapi/linux/wait.h                     |  15 +
+ kernel/compat.c                               |  45 +-
+ kernel/exit.c                                 | 770 +++++++++++++-----
+ kernel/exit.h                                 |   5 +
+ kernel/pid.c                                  |  49 +-
+ kernel/sys.c                                  |  19 +-
+ scripts/syscall.tbl                           |   1 +
+ tools/testing/selftests/Makefile              |   1 +
+ tools/testing/selftests/wait_batch/Makefile   |   6 +
+ .../selftests/wait_batch/wait_batch_test.c    | 327 ++++++++
+ 33 files changed, 1126 insertions(+), 265 deletions(-)
+ create mode 100644 Documentation/userspace-api/waitid_batch.rst
+ create mode 100644 tools/testing/selftests/wait_batch/Makefile
+ create mode 100644 tools/testing/selftests/wait_batch/wait_batch_test.c
+
 ---
- drivers/mailbox/bcm2835-mailbox.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Thanks!
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-bcm2835-mailbox module built out of tree from an unmodified v7.3 source
-and bound to a stub platform device.  A kretprobe held the probe for 3 s
-right after request_threaded_irq(); inside that window a stub kernel
-thread called generic_handle_irq() on the line, the same path into the
-driver as a hard interrupt (handle_level_irq -> handle_irq_event ->
-__handle_irq_event_percpu -> action->handler).  The report above appeared
-in 4/4 runs.  With this patch the same test gave no report in 2/2 runs
-(the stub observed MAIL0_CNF cleared by the driver and did not deliver).
-The two failure returns left in probe (the chans allocation and
-devm_request_irq) both unwind through devm; no new resource needs to be
-released by hand.  checkpatch --strict reports 0 errors, 0 warnings and
-1 check (the alignment of the moved devm_request_irq() continuation
-line), the same check checkpatch reports on the unmodified file.  The
-order is the same on master b3b75d4f18c4, where the patch applies.
-
-A reproducer is available privately on request.
-
-diff --git a/drivers/mailbox/bcm2835-mailbox.c b/drivers/mailbox/bcm2835-mailbox.c
-index 0ca75c378a60..8098371e1545 100644
---- a/drivers/mailbox/bcm2835-mailbox.c
-+++ b/drivers/mailbox/bcm2835-mailbox.c
-@@ -155,11 +155,7 @@ static int bcm2835_mbox_probe(struct platform_device *pdev)
- 
- 	spin_lock_init(&mbox->lock);
- 	mbox->regs = regs;
--
--	ret = devm_request_irq(dev, irq, bcm2835_mbox_irq,
--			IRQF_NO_SUSPEND, dev_name(dev), mbox);
--	if (ret)
--		return ret;
-+	writel(0, mbox->regs + MAIL0_CNF);
- 
- 	mbox->controller.txdone_poll = true;
- 	mbox->controller.txpoll_period = 5;
-@@ -172,6 +168,11 @@ static int bcm2835_mbox_probe(struct platform_device *pdev)
- 	if (!mbox->controller.chans)
- 		return -ENOMEM;
- 
-+	ret = devm_request_irq(dev, irq, bcm2835_mbox_irq,
-+			IRQF_NO_SUSPEND, dev_name(dev), mbox);
-+	if (ret)
-+		return ret;
-+
- 	return devm_mbox_controller_register(dev, &mbox->controller);
- }
- 
