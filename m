@@ -1,70 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009910;
-	b=pyZOFIsPKEV4XgujI5I8ERlSVPtLcAMxS5kubByQqYD0pi7tb0d+1E0sMqWvqMAnmMNp
-	 TtbtH9RKqFFr8WzhPj8KErMltazNAvSCyGtlmIJby+5u1NaqwJvGbtnayrUswHmi8vdKm
-	 F2RL644Ns4NbSaSDYuLE7PyAbivrCNsr+jFv3/DsWhBmqXTj96gw3QksoWiwlVgs99/ge
-	 kmg52E7kHr/gFFetteUGNBC0QdXMTUowqwJdR3mHMamjMzGz1qMU6+jWTQZF+jH/tQgmv
-	 ldrMeP16DZ22O+P/LmbGX+PSur31Qs9IOwaibKu8b2KFqalKFHHNGxyD/5PaLIVqcSg==
+	t=1797009911;
+	b=3OmDloLEMIauSCsZGyBkHPnMrNopnhmLc4xO3kXBY5sjcKPLido2YiAi4xSeLgcswZz+
+	 tIBz9xny6CXIe+2i5naEicN5s6CVxDluouWLTBfNZqD1/IU8AfgWauKmHlJwLglCgTflI
+	 Ge4gbLSDgTf//Draqt+xU2MUKkTc8ZgKlcnWLUz8fXWEz4DL1voByMeGkZ12OW0A1YLpx
+	 FRS1G5EjLpJEhEYE7Sa8aQuM+lTJJsfAMaprKKNjUPJKB8o8Nsr0LXtTWO57U7FatDDxz
+	 sow+ajHan3vl6+a7wbiXbcd8bcTdSXBsh2mkI2nrsvtHcVr6cPIKVqEe5fbRiPzXgMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009910;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5Dq8Y+NtojVV/SeIJM/lDi9jE4YTvUNITYESeoxBzB8=;
-	b=Z+KktODq3M1XpNkZvcGyrfz2kHjfG0T/mc1kbY16jZR26mutNHfshBYnEnd2YeDoKkMh
-	 kM0P1FUsojAFGFVpyFKcSOjt0/7x4dGRNWmI8C3jbV7g04A0l0yiYU4V59iet/K0suoie
-	 PWgGsLYDu+hW0UpZL7C0GCcs/t002HLxtQSU25ftCJ1gCC2iG5pvyLCOyTUh5BmbuScS4
-	 xW4705cDFeFMr+FdzmNWQrO+fi0Lp0j8fnkEXMcnUNe+kXEn2gI2cc3wc7ZQkdUBq9kQt
-	 Nw6yMFbM1VqyjaE4Rp2JOpZ8PkvOsKoHVT6MOEoWe/zEuTQNI/Cb+iIheSmpzWkVfig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009911;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=oOTEs++MIyyqwCBsf5wR3pN7ETxX9R4+j/ecaS/3wAY=;
+	b=rkHheEqXJzLSzq5Ll5VAISKC0vxHWoVgc5GFovADe5K9gqnd+2Nl25A6pwcg6tk8R9wT
+	 Ra/w3GeP2UnnccJ40g/f3o/40fCeWdfgWOqSf1C/YbN15msgHKcfcjpJHDDBOXGt9ehQU
+	 srZH2hbLR4VpdgSzfM9mLlh4nwytvboICU4ku60lSbp/uQd1j1nSch4Z/ImDfDlvxJ24R
+	 EfLDFOfXSiaGfK6A5F/1mwSpdhKH6aivV3lGviafKnYga0xFEPqcNRyvc7wxU8v2uwgKx
+	 yiFKpP9npI7kCaWW2iS5I6e8+05sDIqUL7ai52n2PcsdT3UcuWBTx6Z5g2D1tPHWR3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dolcini.it;
-	spf=pass smtp.mailfrom=dolcini.it;
-	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=XyfmesQM;
-	arc=none smtp.remote-ip=217.194.8.81
-Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QI6Nir85;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6AF8606A68D;
-	Fri, 11 Dec 2026 17:25:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6AF8606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22AF460A2618;
+	Fri, 11 Dec 2026 17:25:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=XyfmesQM
-Received: from francesco-nb.. (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
-	by mail11.truemail.it (Postfix) with ESMTPA id 94251234CE;
-	Fri, 11 Dec 2026 18:25:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1797009908;
-	bh=5Dq8Y+NtojVV/SeIJM/lDi9jE4YTvUNITYESeoxBzB8=; h=From:To:Subject;
-	b=XyfmesQM0+vHKqOWzMadaTmVsUeU4stuQBK00wImnv9rpKN6wq9ZsMllp3x/p1Ng+
-	 RrPFNOaAyhWGIrEKhZzNZ3pDdVPEHKvz0xSMBsutwzeXvC7qHn9kk83uY5W9fUkKjx
-	 F/VTbndrcuOgb/WVmsMfk80NF5ihAENUC/IkkZqygAx0Q7UYi2pyaTegGAl0NuhSkC
-	 lVMRoMewk7Qjc6PqDjy5x7nLYjhBbiWYcmW1EhjZTs2jwqKugvKCwQld23RLkOCAdM
-	 S6oIgEMlGxjSNzwVB/WRLgPT0dpaX5M6FVkUtxTi8VbtudCbMhevZkuGt1SEMTFqzC
-	 QNH5g069KvoSw==
-From: Francesco Dolcini <francesco@dolcini.it>
-To: Francesco Dolcini <francesco.dolcini@toradex.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>
-Cc: linux-bsp@toradex.com,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v1 6/6] arm64: dts: imx8mm/imx8mp/imx95-verdin-ivy: Drop unused mux.h include
-Date: Fri, 11 Dec 2026 18:24:54 +0100
-Message-ID: <20261211172456.218207-7-francesco@dolcini.it>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261211172456.218207-1-francesco@dolcini.it>
-References: <20261211172456.218207-1-francesco@dolcini.it>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QI6Nir85
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49DE41F01563;
+	Fri, 11 Dec 2026 17:25:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797009911;
+	bh=oOTEs++MIyyqwCBsf5wR3pN7ETxX9R4+j/ecaS/3wAY=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=QI6Nir8545GRSG5auPMKWsSjQ+5H6kwbMiGPe6u/JCqc7VzFyBA/H/FhEaXUDMXMK
+	 Y2p7ig6K2TJKpf9Hy9pdwlq3DWdSGnvuIetzuTvgsEaFq4TlvEH5aBKrCihxrPixRc
+	 GgdxA9cgyf1piAPfJf2qVU8g01+0aE9CPvdkxEBxJhIbka4D+GwAt8J9UL5oRdjrma
+	 4h68woF3f0n18rrAxp6MVEJQLMJpsO319pQoWt3kDHMVQnMbqsKJCcu3pzBOxhGTmR
+	 V7n6izDOKRx+uzrumRMPGBDqT3B7bwxYmDjll5bj1JcIsF70ZjFydH2khuTFYjCtJn
+	 I0VGmjsjF9D0w==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,56 +49,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 3/7] drm/gem: Use cleanup helpers
+From: Daniel Almeida <daniel.almeida@kernel.org>
+To: Rob Clark <robin.clark@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
+ linux-arm-msm@vger.kernel.org, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261210234218.19900-4-robin.clark@oss.qualcomm.com>
+References: <20261210234218.19900-1-robin.clark@oss.qualcomm.com>
+ <20261210234218.19900-4-robin.clark@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 14:24:34 -0300
+Message-Id: <179700987446.429129.2938569858781126105.b4-review@b4>
+X-Mailer: b4 0.15.2
 
-From: Francesco Dolcini <francesco.dolcini@toradex.com>
+On Thu, 10 Dec 2026 15:42:10 -0800, Rob Clark <robin.clark@oss.qualcomm.com> wrote:
+> Use gem and other existing cleanup helpers to simplify the core
+> gem code.
 
-None of the Ivy carrier files uses the MUX_IDLE_* constants from
-dt-bindings/mux/mux.h.
+Reviewed-by: Daniel Almeida <daniel.almeida@kernel.org>
 
-Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
----
- arch/arm64/boot/dts/freescale/imx8mm-verdin-ivy.dtsi | 1 -
- arch/arm64/boot/dts/freescale/imx8mp-verdin-ivy.dtsi | 1 -
- arch/arm64/boot/dts/freescale/imx95-verdin-ivy.dtsi  | 1 -
- 3 files changed, 3 deletions(-)
-
-diff --git a/arch/arm64/boot/dts/freescale/imx8mm-verdin-ivy.dtsi b/arch/arm64/boot/dts/freescale/imx8mm-verdin-ivy.dtsi
-index b64751aa31d5..aa637065ed3f 100644
---- a/arch/arm64/boot/dts/freescale/imx8mm-verdin-ivy.dtsi
-+++ b/arch/arm64/boot/dts/freescale/imx8mm-verdin-ivy.dtsi
-@@ -8,7 +8,6 @@
-  * https://www.toradex.com/products/carrier-board/ivy-carrier-board
-  */
- 
--#include <dt-bindings/mux/mux.h>
- #include <dt-bindings/leds/common.h>
- 
- / {
-diff --git a/arch/arm64/boot/dts/freescale/imx8mp-verdin-ivy.dtsi b/arch/arm64/boot/dts/freescale/imx8mp-verdin-ivy.dtsi
-index bf021e85cfc9..4fb3bdb76c08 100644
---- a/arch/arm64/boot/dts/freescale/imx8mp-verdin-ivy.dtsi
-+++ b/arch/arm64/boot/dts/freescale/imx8mp-verdin-ivy.dtsi
-@@ -8,7 +8,6 @@
-  * https://www.toradex.com/products/carrier-board/ivy-carrier-board
-  */
- 
--#include <dt-bindings/mux/mux.h>
- #include <dt-bindings/leds/common.h>
- #include <dt-bindings/net/ti-dp83867.h>
- 
-diff --git a/arch/arm64/boot/dts/freescale/imx95-verdin-ivy.dtsi b/arch/arm64/boot/dts/freescale/imx95-verdin-ivy.dtsi
-index ff31f7c48cfb..8793dae41eda 100644
---- a/arch/arm64/boot/dts/freescale/imx95-verdin-ivy.dtsi
-+++ b/arch/arm64/boot/dts/freescale/imx95-verdin-ivy.dtsi
-@@ -8,7 +8,6 @@
-  * https://www.toradex.com/products/carrier-board/ivy-carrier-board
-  */
- 
--#include <dt-bindings/mux/mux.h>
- #include <dt-bindings/leds/common.h>
- #include <dt-bindings/net/ti-dp83867.h>
- 
 -- 
-2.47.3
+Best,
+Daniel
 
