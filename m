@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796954260;
-	b=uiaDDl0mvT9dpDqSZrxVyzky0v9qliWLXzhVLrIJgvWMdf+7GfLt2Jc+X/3btdCdLfw+
-	 /NrrD4T3JM7VB2OaIAjgL3dF6XiSEdSJ4K0hhysAEHjknAFs95LgpXwSlqJFpXMaEPgcl
-	 YWtM8TxVEHj7mQr+wKz5LDFpsd83w3uB8Uysyz0qb//NbkJvg9EGvdK+E7g5KfpLinIcO
-	 Pej3GBLo22jf4CzHbSM7cBs+PVP8O1NPU4evjovhjiOGD7sWJ0S7VqmgQZugYKFA7mr5M
-	 Yq0QDWdBhlv+Nf6K9QFcshaK4BPqayFEhVUpdX69RDWXV15RJlHuXsvuoQnHQQ7WxEw==
+	t=1796954262;
+	b=G1cnGQmxkJuGnV03+gU4D6d+m6r0N7rKr6f4x4IFOCAYisVxWI/AOw9gmQo77v8eFacP
+	 9k3jwmj0R3EDu2maE/s4aD3X7zg+dOIuWCfjCwwz7zNNr6vdiKLEP8UKHISA+VH3pLtMS
+	 AM/HjhC99chUI/Rv/51YThWTkCiqsgPVYY84QYrb+4kZOPQHYRIBSz9/k6BzuQo1Po7mX
+	 iY4p5XeVO0r+A0EDEM83AveGjza22QxIS9V+KK4TTmJZkyjSvFHs7wr4MmLAUDF04kS3n
+	 71mHeJqr+Q8w9U7N4S157f1XT6htyNpkF1OMnLcxFjf4INEvfETaRv7Invjg7ltCu/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796954260;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796954262;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=vP1C1e1cGIvYP0dKVEe/d5Z9DKRNQ9EzTVJi3sLU0cc=;
-	b=ZQnuDg6/P8EI+lNE9nxo5fE5XlX73hgwGJITXfqQNL4R3LnFQZPa0TOVzcaBo1LdU2WE
-	 brm56Tw4wcNSgocySTQOG9k7dUXfwI8AbIx+vZY3kIN2YwtFBsTb8J+h86/uhH6r+Uk5Q
-	 64Ef0b1OEaACYsKEJawKJDppIJy7nlD9LkhYeVheH6phPNM7LhFr1JNQqDnegjzT87D+6
-	 y8tUCiP+lw+N+C7UTUoM8kR7FV3krxnRhgqSU50J1MaEJHHLJ5ujvxTeI3jMHa916QgOm
-	 k6rMRq9SunUsJ9RItm5JOS1AnimS5ih5Vb5GSGdjc6Pne3NUG5wDgeNPk0bzDiLnWPA==
+	bh=m1OQJrwWJyCDoSCfXjrejb75SOUDfXq2TeMmLZs0KtQ=;
+	b=ZE94PM0oXo8AQb4i6ATtLu41NhebA+tYu097+cePKJq4vd/354+W7c3CezZKVSTWczY7
+	 VcZKUfovQAu4PltedfBVGJ88ou0GmWDL0oJHOQBOPXccDGPPA+JJVoB+zBveiqtWhb4nk
+	 Iaw7zKxC3jW+uQ5JIkfpPGQi8S19C0EcFtN/JFYSWGE/hJ+fbRvpz4gibTtErHvI4S7Wb
+	 BKbKpN6VCbWBpEPbu7l3QTSMKdJaPoyfDIDUOe8X2nSEBlu/hD4O+d5GMT8OBxIwfDvM7
+	 bQY0xBG2dbl6Zj+GXX7P1NzO68pHHAYkiTEDZyX40jFC4CAAIf4HGOopsttO/Yr9DKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f8GfuMif;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HJcoT0Pj;
 	arc=none smtp.remote-ip=192.198.163.14
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A010B606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:57:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A010B606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 010B260A381C
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:57:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 010B260A381C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f8GfuMif
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HJcoT0Pj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796954260; x=1828490260;
+  t=1796954263; x=1828490263;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=vP1C1e1cGIvYP0dKVEe/d5Z9DKRNQ9EzTVJi3sLU0cc=;
-  b=f8GfuMifUgm/ujhxxR5g9jIfWkmHUo7u6rkBAh9nz7xh/TUKr/RXuNab
-   z/U1bJ3RvtNdej2fTdZ9k2GX0pDkcQZ+DcNeSNUv1CmDI8aJJg5cOmJPD
-   v1ZN41Kih36sw8OVSCazXdfBvf29oQxnfEgUynPN8B/7+nMbRh7JQYoT3
-   65qqXMMccjZSIB9NF05hZe+3Xa3dKruMeOftX5lXreST+mtn32gE7M9mt
-   +WHgNsQr9TPuviFEUiuz0WPdEGXATI+25KzgbGV/nbT6Z/jZN+3Y2Dkit
-   DbBH+YBTYwMF2x7X5s7HTUyfiBEIpLSiCiuB3M1OR7uuCz4xJZZ43w9UX
-   Q==;
-X-CSE-ConnectionGUID: wloPuE2DSRmhmgi5OlCx5A==
-X-CSE-MsgGUID: yKGlrI5FTF2dJb5SOh9j8Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5958221"
+  bh=m1OQJrwWJyCDoSCfXjrejb75SOUDfXq2TeMmLZs0KtQ=;
+  b=HJcoT0PjrdKlDQTkaGTjobZ9ii/nEqAPdDwkZ+UfjFKLf548RIMUZPD9
+   Pvi2RDeLobpOHeG686o4MghisasMmKcfZbABBwJbPmoZl7nzOB/F0Eh5c
+   1TTJ73yLpkntp0j5P+G2xno3Pf4uq4OIHCbkCQTnTwTl88a5YK5fO2Qhl
+   Wcx6Bw+bHOrx4ufBvZOrxS6wR/Kr++u0QZpFSB5omcaI66OTYxWoWFQPF
+   Lv5gVk/zTrORYNzxD6CKC4S9hpK73yT27u71CJMgGbZrnwxYvBjytRx7e
+   SwL8U3bA32Rut1SS9gdx7oIqIFwJspP9cvN5ZSjK1KzJ2zcrg0v5qsHtx
+   g==;
+X-CSE-ConnectionGUID: 9A3/Ruz6Sm2885sZNdozzg==
+X-CSE-MsgGUID: zbCZu+BWSUqPZ7Woj/RLNQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5958307"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5958221"
+   d="scan'208";a="5958307"
 Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 17:57:37 -0800
-X-CSE-ConnectionGUID: Boyq34z0RHuSMfasfuHBPw==
-X-CSE-MsgGUID: T2JWp3ydRGqUyFmTI1FkWQ==
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 17:57:38 -0800
+X-CSE-ConnectionGUID: gCkomY5bSqqfIzQeNTb1/g==
+X-CSE-MsgGUID: HgJZwIn5QSWdiq1WdJf6Nw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="7228843"
+   d="scan'208";a="7228873"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
   by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 17:57:35 -0800
 From: Matthew Brost <matthew.brost@intel.com>
@@ -77,9 +77,9 @@ Cc: Carlos Santa <carlos.santa@intel.com>,
 	linux-kernel@vger.kernel.org,
 	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
 	Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: [PATCH v7 17/30] drm/xe: Add Kconfig.profile options for BO defrag configuration
-Date: Thu, 10 Dec 2026 17:57:15 -0800
-Message-Id: <20261211015728.724000-18-matthew.brost@intel.com>
+Subject: [PATCH v7 27/30] drm/xe: Finalize defrag-IOVA copies with post-copy job
+Date: Thu, 10 Dec 2026 17:57:25 -0800
+Message-Id: <20261211015728.724000-28-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261211015728.724000-1-matthew.brost@intel.com>
 References: <20261211015728.724000-1-matthew.brost@intel.com>
@@ -95,27 +95,43 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add Kconfig.profile options to make XE_BO_DEFRAG_* defines configurable:
-- DRM_XE_BO_DEFRAG_SIZE_LIMIT: Maximum number of bytes to defrag per
-  work run
-- DRM_XE_BO_DEFRAG_INTERVAL_MS: Default delay before defrag worker runs
-- DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS: Upper bound for defrag worker
-  interval
+Wire up end-to-end defrag for IOVA-mapped BOs. A defrag
+is eligible whenever the destination TT is IOVA mapped. The
+packed-copy step moves only changed pages; the IOVA reservation
+is transferred to the new backing so device-visible addresses
+are preserved, avoiding GPU rebind overhead.
 
-Update xe_bo.c to use these Kconfig options as defaults via #ifdef
-guards, maintaining backward compatibility with hardcoded values when
-not configured.
+Add xe_bo_defrag_use_iova() to select the IOVA defrag path.
+Add xe_bo_defrag_iova_copy() to drive the copy: diff new vs
+stashed old TT, link changed pages packed, blit them, then
+queue a post-copy finalize job.
 
-Additionally, disable defrag completely when XE_BO_DEFRAG_SIZE_LIMIT is
-set less than 2M by returning early from xe_bo_defrag_update() (and
-xe_bo_defrag_remove()) so BOs are never added to the defrag list or the
-worker kicked; xe_bo_defrag_add() and xe_bo_defrag_schedule() assert the
-limit is at least 2M. A limit of 2M or more must be 2M aligned, which
-is enforced with a BUILD_BUG_ON.
+The finalize job tears down the temporary packed mapping,
+transfers the full old TT reservation to the new one, and
+relinks the copied pages at natural offsets.
 
-v4:
- - Drop DRM_XE_BO_DEFRAG_RECLAIM_BACKOFF_THRESHOLD
- - Add BUILD_BUG_ON for a bad Kconfig (Niranjana)
+Borrowed pages skip the copy and simply adopt the old
+reservation.
+
+Since reservation transfer preserves device-visible addresses,
+xe_bo_trigger_rebind() skips drm_gpuvm_bo_evict() marking for
+dma-fence mode VMs; GPU PTEs stay valid, and exec already waits
+on the kernel fences of all external BOs.
+
+Preempt-fence mode VMs are still marked evicted. For an external
+BO the move's kernel fence lands in the BO's own dma-resv, and
+only the rebind chains it into the VM's dma-resv, which is what
+the preempt rebind worker and xe_vm_add_compute_exec_queue()
+wait on. Defrag targets 3D (dma-fence mode) workloads, so the
+needless rebind of compute VMs is accepted rather than teaching
+the preempt paths to wait on external BO kernel fences.
+
+v5:
+ - Assert of move always happens (Sashiko)
+ - All call drm_gpuvm_bo_evict a preempt VMs (Sashiko)
+v7:
+ - Pass the old tt to xe_bo_defrag_use_iova() (Natalie)
+ - Hook into the ttm_device_funcs.defrag callback
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
@@ -133,153 +149,538 @@ Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 ---
- drivers/gpu/drm/xe/Kconfig.profile | 31 ++++++++++++++++++++++++++++
- drivers/gpu/drm/xe/xe_bo.c         | 33 +++++++++++++++++++++++++++++-
- 2 files changed, 63 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/xe/xe_bo.c | 359 ++++++++++++++++++++++++++++++++++---
+ 1 file changed, 338 insertions(+), 21 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/Kconfig.profile b/drivers/gpu/drm/xe/Kconfig.profile
-index dd3985e502b8..32bc358e6968 100644
---- a/drivers/gpu/drm/xe/Kconfig.profile
-+++ b/drivers/gpu/drm/xe/Kconfig.profile
-@@ -101,3 +101,34 @@ config DRM_XE_SHRINKER_MIN_AGE_MS
- 	  set kept younger than this is never backed up and can cause OOM.
- 	  Only set if that risk is preferred over thrashing a hot working
- 	  set. 0 disables.
-+
-+config DRM_XE_BO_DEFRAG_SIZE_LIMIT
-+	int "Maximum bytes to defrag per work run"
-+	default 33554432
-+	range 0 1073741824
-+	help
-+	  Maximum number of bytes the defrag worker will process in a single run
-+	  before yielding and rescheduling itself. Set to less than large page
-+	  size (2M) to disable defrag, otherwise it must be 2M aligned. A
-+	  defrag move synchronously reallocates and re-copies a BO's backing
-+	  store, which is not free. If a large
-+	  number of BOs become eligible at once, processing them all in one
-+	  worker run would hold things up for a long, unbounded stretch.
-+	  Instead, cap the work done per run and requeue, spreading the defrag
-+	  effort out over time.
-+
-+config DRM_XE_BO_DEFRAG_INTERVAL_MS
-+	int "Default delay before defrag worker run (ms)"
-+	default 25
-+	range 1 1000
-+	help
-+	  Default delay before (re)running the defrag worker, in milliseconds.
-+
-+config DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS
-+	int "Upper bound for defrag worker interval (ms)"
-+	default 15000
-+	range 100 1000000
-+	help
-+	  Upper bound for the (exponentially backed off) defrag worker interval,
-+	  in milliseconds, so repeated failures don't push the retry arbitrarily
-+	  far out. 15000 ms = 15 seconds.
 diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 434167275f16..4f7f81ff3997 100644
+index 3d70c32feada..7deac9b3a6cb 100644
 --- a/drivers/gpu/drm/xe/xe_bo.c
 +++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -61,17 +61,34 @@
-  * Only pages a move truly reallocates are charged; pages harvested from the old
-  * backing are free, so an object larger than the budget is upgraded in
-  * budget-sized slices across runs.
-+ *
-+ * Set to 0 to disable defrag completely, otherwise must be 2M aligned.
+@@ -16,6 +16,7 @@
+ #include <drm/drm_gem_ttm_helper.h>
+ #include <drm/drm_managed.h>
+ #include <drm/drm_print.h>
++#include <drm/gpu_scheduler.h>
+ #include <drm/ttm/ttm_backup.h>
+ #include <drm/ttm/ttm_device.h>
+ #include <drm/ttm/ttm_placement.h>
+@@ -28,6 +29,7 @@
+ #include <trace/events/gpu_mem.h>
+ 
+ #include "xe_device.h"
++#include "xe_dep_job_types.h"
+ #include "xe_dep_scheduler.h"
+ #include "xe_dma_buf.h"
+ #include "xe_drm_client.h"
+@@ -572,7 +574,6 @@ static void xe_tt_unaccount_iova(struct xe_device *xe,
+  * @xe_tt->iova_dma_pages[]. Used to (re)derive accounting that exactly matches
+  * the pages a tt is actually mapped with.
   */
-+#ifdef CONFIG_DRM_XE_BO_DEFRAG_SIZE_LIMIT
-+#define XE_BO_DEFRAG_SIZE_LIMIT			CONFIG_DRM_XE_BO_DEFRAG_SIZE_LIMIT
-+#else
- #define XE_BO_DEFRAG_SIZE_LIMIT			SZ_32M
-+#endif
-+
-+/* Defrag is compiled in only with a size limit of at least 2M. */
-+#define XE_BO_DEFRAG_ENABLED		(XE_BO_DEFRAG_SIZE_LIMIT >= SZ_2M)
- 
- /* Default delay before (re)running the defrag worker, in milliseconds. */
-+#ifdef CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MS
-+#define XE_BO_DEFRAG_INTERVAL_MS		CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MS
-+#else
- #define XE_BO_DEFRAG_INTERVAL_MS		25
-+#endif
- 
- /*
-  * Upper bound for the (exponentially backed off) defrag worker interval, in
-  * milliseconds, so repeated failures don't push the retry arbitrarily far out.
-  */
-+#ifdef CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS
-+#define XE_BO_DEFRAG_INTERVAL_MAX_MS		CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS
-+#else
- #define XE_BO_DEFRAG_INTERVAL_MAX_MS		15000	/* 15 seconds */
-+#endif
- 
- static void xe_bo_defrag_worker(struct work_struct *w);
- 
-@@ -1257,6 +1274,10 @@ static void xe_bo_defrag_fini(void *arg)
-  */
- int xe_bo_defrag_init_early(struct xe_device *xe)
+-__maybe_unused
+ static void xe_tt_account_iova_pages(struct xe_device *xe,
+ 				     struct xe_ttm_tt *xe_tt)
  {
-+	BUILD_BUG_ON(XE_BO_DEFRAG_INTERVAL_MS > XE_BO_DEFRAG_INTERVAL_MAX_MS);
-+	BUILD_BUG_ON(XE_BO_DEFRAG_ENABLED &&
-+		     !IS_ALIGNED(XE_BO_DEFRAG_SIZE_LIMIT, SZ_2M));
-+
- 	spin_lock_init(&xe->mem.defrag.lock);
- 	INIT_LIST_HEAD(&xe->mem.defrag.list);
- 	xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
-@@ -1294,6 +1315,7 @@ static void xe_bo_defrag_schedule_locked(struct xe_device *xe, bool kick)
- 	unsigned long delay;
- 
- 	lockdep_assert_held(&xe->mem.defrag.lock);
-+	xe_assert(xe, XE_BO_DEFRAG_ENABLED);
- 
- 	if (xe->mem.defrag.suspended)
- 		return;
-@@ -1372,6 +1394,8 @@ void xe_bo_defrag_kick(struct xe_device *xe)
-  * xe_bo_defrag_supported() - Whether background defragmentation is usable
-  * @xe: xe device instance
-  *
-+ * Defragmentation is not supported if XE_BO_DEFRAG_SIZE_LIMIT is less than 2M.
-+ *
-  * Defragmentation forces TTM moves that reallocate a BO's backing. On a VF
-  * platform that requires CCS save/restore this interacts badly with CCS
-  * metadata migration (which is currently broken for VF migration), so disable
-@@ -1382,7 +1406,7 @@ void xe_bo_defrag_kick(struct xe_device *xe)
-  */
- static bool xe_bo_defrag_supported(struct xe_device *xe)
+@@ -597,7 +598,6 @@ static void xe_tt_unaccount_iova(struct xe_device *xe,
  {
--	return !IS_VF_CCS_NEEDED(xe);
-+	return XE_BO_DEFRAG_ENABLED && !IS_VF_CCS_NEEDED(xe);
  }
  
- static bool xe_bo_needs_defrag(struct xe_bo *bo)
-@@ -1415,6 +1439,7 @@ static void xe_bo_defrag_add(struct xe_bo *bo)
- 
- 	xe_bo_assert_held(bo);
- 	xe_assert(xe, xe_bo_needs_defrag(bo));
-+	xe_assert(xe, XE_BO_DEFRAG_ENABLED);
- 
- 	/*
- 	 * Under the dma-resv lock only the dying-BO path in the worker can
-@@ -1454,6 +1479,9 @@ static void xe_bo_defrag_remove(struct xe_bo *bo)
+-__maybe_unused
+ static void xe_tt_account_iova_pages(struct xe_device *xe,
+ 				     struct xe_ttm_tt *xe_tt)
  {
- 	xe_bo_assert_held(bo);
+@@ -904,7 +904,6 @@ struct xe_tt_iova_copy {
+  * differ. Coalesce contiguous changed folios into runs and, for each run,
+  * invoke @fn. Returns the total number of changed pages.
+  */
+-__maybe_unused
+ static pgoff_t xe_tt_iova_walk_changed(struct ttm_tt *new_tt,
+ 				       struct ttm_tt *old_tt,
+ 				       void (*fn)(pgoff_t start, pgoff_t count,
+@@ -953,7 +952,6 @@ struct xe_tt_iova_run_collect {
+ };
  
-+	if (!xe_bo_defrag_supported(xe_bo_device(bo)))
-+		return;
-+
- 	if (list_empty(&bo->defrag_link))
- 		return;
- 
-@@ -1473,6 +1501,9 @@ static void xe_bo_defrag_update(struct xe_bo *bo)
+ /* Geometrically grow @arr (element size @elem) to hold at least @need slots. */
+-__maybe_unused
+ static int xe_tt_iova_grow(void **arr, unsigned int *cap, unsigned int need,
+ 			   size_t elem)
  {
- 	xe_bo_assert_held(bo);
+@@ -976,7 +974,6 @@ static int xe_tt_iova_grow(void **arr, unsigned int *cap, unsigned int need,
+ 	return 0;
+ }
  
-+	if (!xe_bo_defrag_supported(xe_bo_device(bo)))
-+		return;
+-__maybe_unused
+ static void xe_tt_iova_store_run(pgoff_t start, pgoff_t count, void *arg)
+ {
+ 	struct xe_tt_iova_run_collect *c = arg;
+@@ -1015,7 +1012,7 @@ static void xe_tt_iova_store_run(pgoff_t start, pgoff_t count, void *arg)
+ /**
+  * xe_tt_iova_copy_init() - Compute the changed-page subset of a defrag move
+  * @new_tt: The freshly (re)allocated destination tt.
+- * @old_tt: The stashed source tt (ctx->defrag_old_tt).
++ * @old_tt: The source tt being defragmented.
+  * @copy: Output description of the changed pages.
+  *
+  * Diff @new_tt against @old_tt and record the runs of changed (non-borrowed)
+@@ -1031,7 +1028,6 @@ static void xe_tt_iova_store_run(pgoff_t start, pgoff_t count, void *arg)
+  *
+  * Return: 0 on success, -ENOMEM on allocation failure.
+  */
+-__maybe_unused
+ static int xe_tt_iova_copy_init(struct ttm_tt *new_tt, struct ttm_tt *old_tt,
+ 				struct xe_tt_iova_copy *copy)
+ {
+@@ -1067,7 +1063,6 @@ static int xe_tt_iova_copy_init(struct ttm_tt *new_tt, struct ttm_tt *old_tt,
+  * xe_tt_iova_copy_fini() - Release a struct xe_tt_iova_copy
+  * @copy: The copy description to release.
+  */
+-__maybe_unused
+ static void xe_tt_iova_copy_fini(struct xe_tt_iova_copy *copy)
+ {
+ 	kfree(copy->runs);
+@@ -1098,7 +1093,6 @@ static void xe_tt_iova_copy_fini(struct xe_tt_iova_copy *copy)
+  * Return: 0 on success, negative error code on failure (any partial linkage is
+  * unwound).
+  */
+-__maybe_unused
+ static int xe_tt_map_iova_copy(struct xe_device *xe, struct ttm_tt *new_tt,
+ 			       const struct xe_tt_iova_copy *copy)
+ {
+@@ -1151,6 +1145,130 @@ static int xe_tt_map_iova_copy(struct xe_device *xe, struct ttm_tt *new_tt,
+ 	return ret;
+ }
+ 
++/**
++ * struct xe_iova_defrag_job - Post-copy finalize job for an IOVA defrag move.
++ *
++ * After the GPU defrag copy into the packed copy-step mapping completes, this
++ * dependency job runs the CPU-side IOMMU fixups at the point of no failure:
++ * tear down the temporary packed mapping, then per changed run unlink the old
++ * pages and link the new pages into the (transferred) reservation at their
++ * natural offset.
++ */
++struct xe_iova_defrag_job {
++	/** @dep: base generic dependency Xe job. */
++	struct xe_dep_job dep;
++	/** @xe: The xe device. */
++	struct xe_device *xe;
++	/** @new_tt: The destination tt being finalized (owns the reservation). */
++	struct ttm_tt *new_tt;
++	/**
++	 * @copy_iova: Snapshot of the new tt's temporary IOVA reservation that
++	 * held the packed copy-step mapping. Destroyed by the job (the new tt
++	 * itself adopts the old tt's reservation at job creation).
++	 */
++	struct dma_iova_state copy_iova;
++	/** @copy_bytes: Byte length of the packed copy-step mapping. */
++	size_t copy_bytes;
++	/** @copy: Changed-page description; the job owns and frees @copy.runs. */
++	struct xe_tt_iova_copy copy;
++};
 +
- 	if (xe_bo_needs_defrag(bo))
- 		xe_bo_defrag_add(bo);
++static struct dma_fence *xe_iova_defrag_job_run(struct xe_dep_job *dep_job)
++{
++	struct xe_iova_defrag_job *job =
++		container_of(dep_job, typeof(*job), dep);
++	struct xe_device *xe = job->xe;
++	struct device *dev = xe->drm.dev;
++	struct xe_ttm_tt *xe_tt =
++		container_of(job->new_tt, struct xe_ttm_tt, ttm);
++	unsigned int r, l;
++
++	/*
++	 * Tear down the temporary packed copy-step mapping and free its
++	 * reservation. The new tt has already adopted the old tt's full
++	 * reservation (transferred at job creation), so this only touches the
++	 * snapshot taken before the transfer.
++	 *
++	 * This mapping was the GPU blit's write destination, so tear it down
++	 * with attrs 0 (not DMA_ATTR_SKIP_CPU_SYNC): for non-coherent or
++	 * bounced (SWIOTLB) mappings the device->CPU copy-back / cache sync of
++	 * the freshly copied data happens during unlink, exactly as
++	 * xe_tt_unmap_iova() does. Skipping it would silently drop the
++	 * defragmented data on those configs.
++	 */
++	dma_iova_destroy(dev, &job->copy_iova, job->copy_bytes,
++			 DMA_BIDIRECTIONAL, 0);
++
++	/*
++	 * For each changed run, unlink the old pages (still linked from the
++	 * adopted reservation).
++	 */
++	for (r = 0; r < job->copy.nr_runs; r++) {
++		size_t off = (size_t)job->copy.runs[r].start << PAGE_SHIFT;
++		size_t len = (size_t)job->copy.runs[r].count << PAGE_SHIFT;
++
++		dma_iova_unlink(dev, &xe_tt->iova, off, len,
++				DMA_BIDIRECTIONAL, DMA_ATTR_SKIP_CPU_SYNC);
++	}
++
++	/*
++	 * Relink the freshly copied new pages from the snapshot captured at job
++	 * creation. The destination tt's page array may have been mutated (or
++	 * torn down) by TTM since then, so it is never dereferenced here.
++	 * Borrowed pages are shared with the old tt and stay correctly linked
++	 * for free, so the snapshot only covers the changed runs.
++	 */
++	for (l = 0; l < job->copy.nr_links; l++) {
++		int ret = dma_iova_link(dev, &xe_tt->iova,
++					job->copy.links[l].phys,
++					job->copy.links[l].offset,
++					job->copy.links[l].len,
++					DMA_BIDIRECTIONAL,
++					DMA_ATTR_SKIP_CPU_SYNC);
++		/*
++		 * Point of no failure: the data is already copied and the
++		 * reservation ownership has been transferred. A relink failure
++		 * leaves a hole in the mapping; there is no safe recovery, so
++		 * just warn.
++		 */
++		drm_WARN_ON(&xe->drm, ret);
++	}
++
++	/* Sync the relinked changed runs into the device's view. */
++	for (r = 0; r < job->copy.nr_runs; r++) {
++		size_t off = (size_t)job->copy.runs[r].start << PAGE_SHIFT;
++		size_t len = (size_t)job->copy.runs[r].count << PAGE_SHIFT;
++
++		/*
++		 * Point of no failure (as with the relink above): warn on a
++		 * sync error so a stale IOMMU cache does not fail silently.
++		 */
++		drm_WARN_ON(&xe->drm, dma_iova_sync(dev, &xe_tt->iova, off, len));
++	}
++
++	/*
++	 * All work is synchronous CPU-side IOMMU fixup, so there is no hardware
++	 * fence to wait on; returning NULL makes the scheduler signal the job's
++	 * finished fence immediately.
++	 */
++	return NULL;
++}
++
++static void xe_iova_defrag_job_free(struct xe_dep_job *dep_job)
++{
++	struct xe_iova_defrag_job *job =
++		container_of(dep_job, typeof(*job), dep);
++
++	xe_tt_iova_copy_fini(&job->copy);
++	drm_sched_job_cleanup(&job->dep.drm);
++	kfree(job);
++}
++
++static const struct xe_dep_job_ops xe_iova_defrag_job_ops = {
++	.run_job = xe_iova_defrag_job_run,
++	.free_job = xe_iova_defrag_job_free,
++};
++
+ /*
+  * xe_tt_iova_transfer - Transfer a full IOVA reservation old_tt -> new_tt.
+  *
+@@ -1167,7 +1285,6 @@ static int xe_tt_map_iova_copy(struct xe_device *xe, struct ttm_tt *new_tt,
+  * folio walk of the new tt keeps xe->mem.dma_mapped_pages[] exact while the new
+  * mapping lives, rather than carrying the old tt's stale distribution.
+  */
+-__maybe_unused
+ static void xe_tt_iova_transfer(struct xe_device *xe,
+ 				struct xe_ttm_tt *new_tt,
+ 				struct xe_ttm_tt *old_tt)
+@@ -1183,6 +1300,158 @@ static void xe_tt_iova_transfer(struct xe_device *xe,
+ 	old_tt->use_iova = false;
+ }
+ 
++/*
++ * xe_bo_defrag_iova_copy - Run an IOVA defrag move with a packed copy mapping.
++ *
++ * Only the changed (non-borrowed) pages of @new_tt are DMA mapped, packed
++ * contiguously into the front of its reservation, the GPU copy blits them from
++ * the old tt at natural offsets, and a post-copy finalize job adopts the old
++ * tt's full reservation and relinks the changed runs. Returns the finalize
++ * job's finished fence (the fence the move waits on), or an ERR_PTR on failure
++ * with all partial state unwound.
++ */
++static struct dma_fence *
++xe_bo_defrag_iova_copy(struct xe_device *xe, struct xe_migrate *migrate,
++		       struct xe_bo *bo, struct ttm_resource *old_mem,
++		       struct ttm_resource *new_mem, struct ttm_tt *old_tt,
++		       bool handle_system_ccs)
++{
++	struct ttm_tt *new_tt = bo->ttm.ttm;
++	struct xe_ttm_tt *new_xe_tt = container_of(new_tt, struct xe_ttm_tt, ttm);
++	struct xe_ttm_tt *old_xe_tt = container_of(old_tt, struct xe_ttm_tt, ttm);
++	struct drm_sched_entity *entity =
++		xe_dep_scheduler_entity(xe->mem.defrag.iova_sched);
++	struct xe_iova_defrag_job *job;
++	struct dma_fence *copy_fence;
++	struct dma_fence *fence;
++	struct xe_tt_iova_copy copy;
++	int err;
++
++	xe_assert(xe, new_xe_tt->iova_eligible && !new_xe_tt->use_iova);
++	xe_assert(xe, old_xe_tt->use_iova && old_xe_tt->iova_linked);
++
++	err = xe_tt_iova_copy_init(new_tt, old_tt, &copy);
++	if (err)
++		return ERR_PTR(err);
++
++	/*
++	 * TTM fails a defrag move that (re)allocates no chunk, so at least one
++	 * page always differs from the old tt.
++	 */
++	if (XE_WARN_ON(!copy.nr_changed)) {
++		err = -EINVAL;
++		goto err_copy;
++	}
++
++	err = xe_tt_map_iova_copy(xe, new_tt, &copy);
++	if (err)
++		goto err_copy;
++
++	copy_fence = xe_migrate_copy_defrag_iova(migrate, bo, old_mem, new_mem,
++						 old_tt, copy.nr_changed,
++						 handle_system_ccs);
++	if (IS_ERR(copy_fence)) {
++		err = PTR_ERR(copy_fence);
++		goto err_unmap;
++	}
++
++	job = kzalloc(sizeof(*job), GFP_KERNEL);
++	if (!job) {
++		err = -ENOMEM;
++		goto err_fence;
++	}
++
++	job->dep.ops = &xe_iova_defrag_job_ops;
++	job->xe = xe;
++	job->new_tt = new_tt;
++	job->copy_iova = new_xe_tt->iova;
++	job->copy_bytes = (size_t)copy.nr_changed << PAGE_SHIFT;
++	job->copy = copy;
++
++	err = drm_sched_job_init(&job->dep.drm, entity, 1, NULL, 0);
++	if (err)
++		goto err_job;
++
++	err = drm_sched_job_add_dependency(&job->dep.drm,
++					   dma_fence_get(copy_fence));
++	if (err)
++		goto err_job_init;
++
++	/*
++	 * Point of no failure: transfer the old tt's full reservation to the
++	 * new tt. The finalize job (already armed below) destroys the packed
++	 * copy mapping snapshot and relinks the changed runs.
++	 */
++	xe_tt_iova_transfer(xe, new_xe_tt, old_xe_tt);
++	memset(&copy, 0, sizeof(copy)); /* ownership moved to the job */
++
++	drm_sched_job_arm(&job->dep.drm);
++	fence = dma_fence_get(&job->dep.drm.s_fence->finished);
++	drm_sched_entity_push_job(&job->dep.drm);
++
++	dma_fence_put(copy_fence);
++
++	return fence;
++
++err_job_init:
++	drm_sched_job_cleanup(&job->dep.drm);
++err_job:
++	kfree(job);
++err_fence:
++	/*
++	 * The GPU copy into the packed destination mapping was already
++	 * submitted; it must finish before we tear that mapping down below,
++	 * otherwise the blit would fault or scribble on unmapped IOVA. (Reached
++	 * only with a valid, submitted copy_fence; the IS_ERR(copy_fence) case
++	 * jumps straight to err_unmap with no GPU work in flight.)
++	 */
++	dma_fence_wait(copy_fence, false);
++	dma_fence_put(copy_fence);
++err_unmap:
++	dma_iova_unlink(xe->drm.dev, &new_xe_tt->iova, 0,
++			(size_t)copy.nr_changed << PAGE_SHIFT,
++			DMA_BIDIRECTIONAL, DMA_ATTR_SKIP_CPU_SYNC);
++	dma_iova_free(xe->drm.dev, &new_xe_tt->iova);
++	new_xe_tt->use_iova = false;
++err_copy:
++	xe_tt_iova_copy_fini(&copy);
++	return ERR_PTR(err);
++}
++
++/*
++ * xe_bo_defrag_use_iova - Whether a defrag move should use the packed IOVA path.
++ *
++ * Eligible when the move is a defrag (stashed old tt) and the destination tt is
++ * IOVA mapped. The IOVA reservation is transferred to the new backing, so the
++ * device-visible addresses are preserved and no GPU rebind is needed (see
++ * xe_bo_trigger_rebind()); this makes the path worthwhile regardless of BO
++ * size. A flat-CCS aux pass, if needed, is migrated packed alongside the data
++ * (changed pages only), so it does not disqualify the path. Otherwise the
++ * full-mapping defrag path is used.
++ */
++static bool xe_bo_defrag_use_iova(struct ttm_buffer_object *ttm_bo,
++				  struct ttm_tt *old_tt)
++{
++	struct xe_ttm_tt *xe_tt, *old_xe_tt;
++
++	if (!old_tt || !ttm_bo->ttm)
++		return false;
++
++	xe_tt = container_of(ttm_bo->ttm, struct xe_ttm_tt, ttm);
++	old_xe_tt = container_of(old_tt, struct xe_ttm_tt, ttm);
++
++	/*
++	 * The old tt must hold a live IOVA mapping (the packed copy reads its
++	 * IOVA and the finalize job transfers its reservation to the new tt),
++	 * and the new tt must be eligible to take the temporary copy-step
++	 * reservation. Eligibility is a deterministic per-device decision taken
++	 * at tt creation, so for a given BO the old and new tt always agree;
++	 * the explicit old-tt check guards against ever routing a sg-fallback
++	 * old tt into xe_tt_iova_transfer() (which would copy an invalid iova).
++	 */
++	return xe_tt->iova_eligible && old_xe_tt->use_iova;
++}
++
+ /*
+  * Account ttm pages against the device shrinker's shrinkable and
+  * purgeable counts.
+@@ -1546,7 +1815,8 @@ static int xe_ttm_io_mem_reserve(struct ttm_device *bdev,
+ }
+ 
+ static int xe_bo_trigger_rebind(struct xe_device *xe, struct xe_bo *bo,
+-				const struct ttm_operation_ctx *ctx)
++				const struct ttm_operation_ctx *ctx,
++				bool defrag_iova)
+ {
+ 	struct dma_resv_iter cursor;
+ 	struct dma_fence *fence;
+@@ -1565,18 +1835,46 @@ static int xe_bo_trigger_rebind(struct xe_device *xe, struct xe_bo *bo,
+ 		dma_resv_iter_end(&cursor);
+ 	}
+ 
++	/*
++	 * A defrag (@defrag_iova) of IOVA-mapped backing preserves the
++	 * device-visible addresses: the IOVA reservation is transferred from
++	 * the old to the new tt, so the existing GPU PTEs stay valid and the
++	 * BO must not be marked evicted (the rebind paths in xe_exec_ioctl()
++	 * and preempt_rebind_work_func() would otherwise needlessly rebind).
++	 * Preempt fences still need to be triggered, and fault-mode / L2
++	 * flush-optimized configs still need a TLB invalidation below, so only
++	 * the eviction marking is skipped (except on L2 flush-optimized HW,
++	 * where that invalidation zaps the PTEs of a dma-resv VM).
++	 *
++	 * Preempt-fence mode VMs are still marked evicted: for an external BO
++	 * the move's kernel fence lands in the BO's own dma-resv, which only
++	 * the rebind (chaining it into the VM's dma-resv) makes
++	 * preempt_rebind_work_func() and xe_vm_add_compute_exec_queue() wait
++	 * for. Defrag targets 3D (dma-fence mode) workloads, whose exec waits
++	 * on the kernel fences of all external BOs, so the needless rebind of
++	 * compute VMs is accepted rather than teaching the preempt paths to
++	 * wait as well.
++	 */
+ 	drm_gem_for_each_gpuvm_bo(vm_bo, obj) {
+ 		struct xe_vm *vm = gpuvm_to_vm(vm_bo->vm);
+ 		struct drm_gpuva *gpuva;
+ 
+ 		if (!xe_vm_in_fault_mode(vm)) {
+-			drm_gpuvm_bo_evict(vm_bo, true);
++			if (!defrag_iova || xe_vm_in_preempt_fence_mode(vm))
++				drm_gpuvm_bo_evict(vm_bo, true);
+ 			/*
+ 			 * L2 cache may not be flushed, so ensure that is done in
+ 			 * xe_vm_invalidate_vma() below
+ 			 */
+ 			if (!xe_device_is_l2_flush_optimized(xe))
+ 				continue;
++
++			/*
++			 * The invalidation below zaps the PTEs, so a defrag-IOVA
++			 * BO must be rebound after all.
++			 */
++			if (defrag_iova && !xe_vm_in_preempt_fence_mode(vm))
++				drm_gpuvm_bo_evict(vm_bo, true);
+ 		}
+ 
+ 		if (!idle) {
+@@ -1681,8 +1979,9 @@ static int xe_bo_move_dmabuf(struct ttm_buffer_object *ttm_bo,
+  * Return: 0 on success, -EINTR or -ERESTARTSYS if interrupted in fault mode,
+  * negative error code on error.
+  */
+-static int xe_bo_move_notify(struct xe_bo *bo,
+-			     const struct ttm_operation_ctx *ctx)
++static int __xe_bo_move_notify(struct xe_bo *bo,
++			       const struct ttm_operation_ctx *ctx,
++			       bool defrag_iova)
+ {
+ 	struct ttm_buffer_object *ttm_bo = &bo->ttm;
+ 	struct xe_device *xe = ttm_to_xe_device(ttm_bo->bdev);
+@@ -1699,7 +1998,7 @@ static int xe_bo_move_notify(struct xe_bo *bo,
+ 		return -EINVAL;
+ 
+ 	xe_bo_vunmap(bo);
+-	ret = xe_bo_trigger_rebind(xe, bo, ctx);
++	ret = xe_bo_trigger_rebind(xe, bo, ctx, defrag_iova);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -1722,6 +2021,12 @@ static int xe_bo_move_notify(struct xe_bo *bo,
+ 	return 0;
+ }
+ 
++static int xe_bo_move_notify(struct xe_bo *bo,
++			     const struct ttm_operation_ctx *ctx)
++{
++	return __xe_bo_move_notify(bo, ctx, false);
++}
++
+ /**
+  * xe_bo_set_purgeable_shrinker() - Update shrinker accounting for purgeable state
+  * @bo: Buffer object
+@@ -2742,6 +3047,7 @@ static int xe_bo_defrag(struct ttm_buffer_object *ttm_bo,
+ 	struct xe_bo *bo = ttm_to_xe_bo(ttm_bo);
+ 	struct ttm_resource *res = ttm_bo->resource;
+ 	bool need_ccs = !IS_DGFX(xe) && xe_bo_needs_ccs_pages(bo);
++	bool defrag_iova = xe_bo_defrag_use_iova(ttm_bo, old_tt);
+ 	struct xe_migrate *migrate;
+ 	struct dma_fence *fence;
+ 	int ret;
+@@ -2767,12 +3073,18 @@ static int xe_bo_defrag(struct ttm_buffer_object *ttm_bo,
+ 	if (ret)
+ 		return ret;
+ 
+-	/* TTM unmaps the new tt when it unpopulates it on failure. */
+-	ret = xe_tt_map(xe, ttm_bo->ttm);
+-	if (ret)
+-		return ret;
++	/*
++	 * TTM unmaps the new tt when it unpopulates it on failure. On the
++	 * packed IOVA path only the changed pages are mapped, for the copy,
++	 * and the finalize job establishes the full mapping.
++	 */
++	if (!defrag_iova) {
++		ret = xe_tt_map(xe, ttm_bo->ttm);
++		if (ret)
++			return ret;
++	}
+ 
+-	ret = xe_bo_move_notify(bo, ctx);
++	ret = __xe_bo_move_notify(bo, ctx, defrag_iova);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -2785,7 +3097,12 @@ static int xe_bo_defrag(struct ttm_buffer_object *ttm_bo,
  	else
+ 		xe_pm_runtime_get_noresume(xe);
+ 
+-	fence = xe_migrate_copy_defrag(migrate, bo, res, res, old_tt, need_ccs);
++	if (defrag_iova)
++		fence = xe_bo_defrag_iova_copy(xe, migrate, bo, res, res, old_tt,
++					       need_ccs);
++	else
++		fence = xe_migrate_copy_defrag(migrate, bo, res, res, old_tt,
++					       need_ccs);
+ 	xe_pm_runtime_put(xe);
+ 	if (IS_ERR(fence))
+ 		return PTR_ERR(fence);
 -- 
 2.34.1
 
