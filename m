@@ -1,76 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796985360;
-	b=ytKLfQUP8UCRMzTlRW6TOS/gbWdY4Ij3m1yCSpn3z4bgsoFgOXm3bfeqeI3SKcElF0Ba
-	 crxd3NApzQHUW1yiOPJanUigmU2EKb0x5GiPqByigN47wi3SSy8I6CJAaQdpQwpK8bHp/
-	 VxYAU2P3bXU1Pip3KUHctrXfVql8jZXwv6L7omy5HO+wdXIAX7SU5HoN2mCvywwYWRGjB
-	 6V67Fr/+b6qCL0wcOaJTBAdeZ17M88/EJJZH7eH/p01/Fw/eDgRY6KKa5bCorMLkUcEyL
-	 JULMeMzzpNKCZ19ANqzeVevo1oTyA9Y/5gfvRhB9HHFbFtlnREOY3u3xzc3qCLdX3Vg==
+	t=1796985393;
+	b=Dex+uPxcjUbtqb+Muvpylonnbs/2O2m1iOdswsPGwM3baBBzNfHJPXantMBkcC1n5igM
+	 +IO/ktNe+mteq4az52ifLu0nc4js+EHcW2tx+PSt5jas5TmSHFyhK7T3aAgKgTx0rWWjx
+	 47Xx7J7OfKadbo9SoXNuOfz9hO/0JeNviZQqCEb/WhXH+n76/AMa6lPiyfTd1ITi4x7gY
+	 Hx6/t3sOASHcrzXeexYSB7qXpHDDjpe7sgxVtmd5v9Q0ZXg2MUOBDquzKwtDw6jo/068v
+	 sX5ZL871dgR1dpahd23suwKdVQ/yzLEol2mAUdLz3xdiio2AozQr4ArwxSP0le5a8vQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985360;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=WvMPZgdao5SvqueOrLJ9f/kMnzJFVTKdIuhGoMrXbcM=;
-	b=PjBdPVdl6mjImS6nnFebvndLqaFQTAg4AW95oAOnQsyiIEURNCbwE8CkR6Gb2kqWQp/g
-	 AkkjkkSglFycYrC8XX8FiLj+AaBp2YhVHPZwPfSYwSa6bDvCUnvePDrN63mJ2WwR22xIn
-	 i3KwfJEBa0l62vWvlBnWpChmBXuo4f9wMjEApuPqo0lbVdvZbvYaKLxWYYMpEWZwpzirP
-	 r1BFthYxzLp7c/jJTLjfZfuLHBgCopKqcHIaaZt/L9gOCESeh/T9ZkvJVL6UrM51ZVJts
-	 UQoSyM4vmgdQyK01B13etrv/xDOdnTcm4bjiVVEoX1dYISwktIEzxJ+/jW9r0JqITdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985393;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=KG5TXcAqv44Ci29FQ8oD4bEm9ME+awI8ZksvAKIS4Sg=;
+	b=zqpgHxz+NERzHf5nC+2Z41PAv+Fha8xsnJRoLJoyxjbs+a3wolcvsaqiCqzEOAzfpJtX
+	 4UocfbieH1H3u8+FQGmmlB0HHyFFivWT25IhQEyxbv8l0f9Bk8TajCyIoJ/Cqj11JacN4
+	 1u5ytlb5v1MfL0i52X83sT/6SJvucwZly1/RYOQoq7o3flcFRWY/XRhKFrnRt0+Esgc+d
+	 xH1RlJvqRxQDmh5Y5PZ5b33vN2g3ZiNtLSZugYqVS5Vo1zkixo0hDvaVioZPCNa90H1IG
+	 3ftW9dRL8ydwuUaOTigvXeDpmLEoua7ftdcnTOa3h8cJ410+uFfwLhbZc/hyK1yX6RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=oKWi1ch7;
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u7tN3+DX;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E16CF606A31A;
-	Fri, 11 Dec 2026 10:35:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E16CF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71745606A327
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:36:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71745606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=oKWi1ch7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796985368; x=1828521368;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=5gv/tzJyMNsCmFi0M2Q/yspf9oSNUPb0Kgr5F9Ov72Y=;
-  b=oKWi1ch7/28KldvSJ93QVHy2g2rh14AGqZJcKLSiBjA5v4wVCqt+DHIw
-   V0wdtnGf9t1yzq85OutrF+CxWf/0blWoshwU53M1TRUGzAJkvdeXZvInF
-   CsyeIV0kyKVIK0lUstbVZOPM96ni//fEOME6M4Mjds3mkvLf+Qa8lCvrH
-   YDFjjnm7vgWP6CO7qSRHZZB5jesO91Gn+5raDLeBYzxOQYBWylfCq7Rhn
-   iYP9T6fGnnEA41HBFaUQyAwb+VoJgrKFtpeL3x5i6URDdAuAE8IGomXeQ
-   pnA1SzMAtuxV+0mQ7W+utV8rKL8BAnQ3yKn5XIV4qPbefS0giUnh65L72
-   A==;
-X-CSE-ConnectionGUID: bz1MOKctRi2gM062Ry1FFQ==
-X-CSE-MsgGUID: 1o9UBUcVRR+uH6GvAeYgog==
-X-IronPort-AV: E=Sophos;i="6.29,91,1794898800"; 
-   d="scan'208";a="234793393"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 03:36:07 -0700
-Received: from chn-vm-ex02.mchp-main.com (10.10.87.72) by
- chn-vm-ex3.mchp-main.com (10.10.87.32) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Fri, 11 Dec 2026 03:35:58 -0700
-Received: from DEN-DL-M70577.microsemi.net (10.10.85.11) by
- chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Fri, 11 Dec 2026 03:35:56 -0700
-Date: Fri, 11 Dec 2026 11:35:55 +0100
-From: Daniel Machon <daniel.machon@microchip.com>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-CC: <andrew@lunn.ch>, <olteanv@gmail.com>, <davem@davemloft.net>,
-	<edumazet@kernel.org>, <kuba@kernel.org>, <pabeni@redhat.com>,
-	<netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH net-next v2] net: dsa: mv88e6xxx: Fix potential IRQ
- domain leak in polling setup
-Message-ID: <20261211103555.kkdcfkr7nto6zdhx@DEN-DL-M70577.microsemi.net>
-References: <20261207072536.2457908-1-liguangshuo@mail.sdu.edu.cn>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u7tN3+DX
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so6998625e9.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:36:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796985392; x=1797590192; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KG5TXcAqv44Ci29FQ8oD4bEm9ME+awI8ZksvAKIS4Sg=;
+        b=u7tN3+DX7e3YYilD55Vp7j+3pMESlNMuPzpOlTfqTH0KdN981Mf/TcjNKE1VFa9x0L
+         aLvyC2+UPY1e7tTUN3AH4/l8kJrTNceqX3c1ZaPwFVqA3nurDssWnleEWy14wZPi4UHq
+         5LKxfyMcQV5F9yWbppLw1AgpSYzFmNYSlEh8skymZxwMRoqLJoCUpysSQisNTN+AQjL7
+         7Yp8Y+uZX7FnJKOG+j5gCqtkBeMxlZWo7t5Qg7qYhr7VpgdRRyGMOwK5HJqgoaXNXYVJ
+         Kw9om/mSx0IGFlWPN8LxguJoUtGFq/NABr44qRn/4vIVoFTyqrCG008isyaUauC0yOhC
+         ENQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796985392; x=1797590192;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KG5TXcAqv44Ci29FQ8oD4bEm9ME+awI8ZksvAKIS4Sg=;
+        b=UK9MMhDnORqKhAlC+UmBGu8zrsR9ppQdgOzRp1Wpjjf04MFudKrQWY32v4LIR6lKL/
+         /FcnFyJxURKXIW5l5vPj0ALelUlQzfxnKcbAZLc12daIyNJjDPrtz7fVm5xsz4tN0jaf
+         1WX4pJtgacgtrkTRh47ElUH23X8wiRiXt9168be1hRKAvfq1gMDdwXlq4DEukhJhW1y8
+         LZmOCOr/NaKveKXJlZVPwbFboz0KZTIWiYVJDCQ/HK5i6xZrOuQp80XcEO1mnvV8fm0U
+         fJ3grK1hbbYrlexK62r6EwnHa+xQ2vA1Oth/PcVZtRh4Wd/rLkjOngD3IK1fHzHobCuf
+         vqVw==
+X-Forwarded-Encrypted: i=1; AL+hErGdllC1a9Q7X7nRAD76ga21FQI20NKFTDo9CiqeaNB/1Cpy42Yu47epZXU8Vm2A3sM30+4Uo+g4/uMzGxg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8bqgkYTzYqJ9OMy14lEd0+z/fVzY6powd/Fzg8K56Y1g2+z6Bd
+	Wn0Ae+X0JWCATxzR90mzglrIx85D8vBE43mEkuARCcAokyY5QEZRDjSr
+X-Gm-Gg: AZFdTZcFEmQUBpNNQGYlfjPzUkylulZR5ZWrWJMCPoGWH5SLdE2WMegkjVTMR5ijqdc
+	4jPZIBqze7qua3rLpVq5n3QJ6jOlQX+WPVxtISyEOjQgF92j2H2ML26TMSySZQNFKc97GkBWPnL
+	g5sm03yi7a+JMK1hVzPsZUeswuymaWw1jjKNof2Lyv1gaPO+sGTxI/1AnvIxOP7/QPzJdASMsCt
+	D9e5R1VHDXtaGw8D5z6c9iXUhgESor0WVcebYxUo23RXlwdRa8LXZvDfXCXB2apAAFMJ3vZ04BD
+	A1u8A2eQPVWuffEwX7D+hEnmKSvhHOLInmnGcIkK9ioDVI1p/iiClthLfpZagx+/K35jNtqe8YR
+	mx00bCMV/yGUkiUgCrPkQ69P2sfHCLu5WwNfkuKoRp9khmV4Y6/Owg8G220qAfARSIx9jheUwTp
+	EkDWENk5AYmLzAj9JvN0klqH0YObO0w8zfZ+zXjBO071JLkQvxNW2MhKQLhVAu5pZ4RVB/OuFCk
+	qJrodySvPN7+S+JJvMYVsVC9qYXx3aNCxAX36uiBeIS6+elH9hqhWqTS21xRLgzrDTc0aws/f7s
+	78SmQWWowMwj4S+tlzO0FbruqapFo7SiiEkvSnwZu8g7xoovQdo=
+X-Received: by 2002:a05:600c:3490:b0:4bb:5de1:e90f with SMTP id 5b1f17b1804b1-4bc27a49b61mr42319665e9.31.1796985391653;
+        Fri, 11 Dec 2026 02:36:31 -0800 (PST)
+Received: from angelo-Precision-7550 ([2.58.136.216])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28ae4e83sm60217675e9.3.2026.12.11.02.36.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 02:36:31 -0800 (PST)
+From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+	linux-mtd@lists.infradead.org
+Cc: Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Pengji Li <wjjsn@qq.com>,
+	Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>,
+	linux-kernel@vger.kernel.org,
+	Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Subject: [PATCH 0/2] mtd: spinand: foresee: FS35ND01G-S1Y2 fix, FS35ND02G-S3Y2
+Date: Fri, 11 Dec 2026 11:36:27 +0100
+Message-ID: <20261211103629.353092-1-angelo.compagnucci@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,18 +99,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261207072536.2457908-1-liguangshuo@mail.sdu.edu.cn>
+Content-Transfer-Encoding: 8bit
 
-> Polling setup creates the common IRQ resources before starting its
-> worker. If worker creation fails, probe skips the IRQ cleanup path.
-> 
-> Release the common IRQ resources before returning the worker error.
-> 
-> This issue was found by our static analysis tool under development.
-> 
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Two patches for the Foresee FS35ND family, on top of nand/next.
 
-Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
+Patch 1 drops SPINAND_HAS_QE_BIT from the FS35ND01G-S1Y2 entry that
+was just applied. The chip has no QE bit: bit 0 of its configuration
+register is reserved.
+
+Patch 2 adds the FS35ND02G-S3Y2, the 2 Gbit part of the same family.
+It is the flash of the SigmaStar SSD202D boards.
+
+I tested patch 2 on an Industio Purple Pi R1 (SSD202D):
+
+ - mtd_readtest, mtd_pagetest, mtd_speedtest, mtd_stresstest and
+   mtd_torturetest pass;
+ - UBIFS with 40 MiB of data passes;
+ - the quad reads (6Bh and EBh) work with bit 0 of B0h left clear.
+
+I have no FS35ND01G-S1Y2, so patch 1 is based on its datasheet and on
+the quad tests of the FS35ND02G-S3Y2.
+
+Angelo Compagnucci (2):
+  mtd: spinand: foresee: Drop QE bit of FS35ND01G-S1Y2
+  mtd: spinand: foresee: Add support for FS35ND02G-S3Y2
+
+ drivers/mtd/nand/spi/foresee.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+
+base-commit: 91d67e9cb907c85ad19e23bbb5657f467833c532
+-- 
+2.53.0
 
