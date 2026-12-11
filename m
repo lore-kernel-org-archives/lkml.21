@@ -1,59 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796985841;
-	b=fqaEAhzcSaZCdg9+6LSh07iEvCFvTCgTglHtLQ264I5MNzZdSlzxJVSOth/zKJ1Cxs/c
-	 iTEjYphHDc5825p5g81CV+v6ljxC61Adb1isL4VA1vIZdHRrCdzf9fkp/Xe2W0jmoIoJE
-	 TeI5TDHkemb+CPRmMUwFGZib7cB6rGVb6uG/dSHQ5UmZpZTPUf4aBCydObkRVgcD4F/FP
-	 ijbvKVLDAgtANrDJqT8r/cIly2AFzuefVqGxu7PgcZt29EglVU3AFYDfRCWjxqP3PYK04
-	 dZ+CIEDCr62I9Rc9xvZ3GhWvDYjHQ23MnAckPlaD600wYyDdFSlRz1AA0RoXJSZx2cQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985841;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=KIqWWoi7hbr+FbnqkEWQv4GzHZX2uC9+6NsQJ6+mh0w=;
-	b=0TUrUyjZLPXpfBV4Wo+Svgt8M24sTqaQQXtit+7ZCevZE0pc+4U/en/RoY3yLhH38L+X
-	 +fm6czTEQsQUIkBlfsPGUyjhd3qEpFELUcttUos3AGphVSrX6ncae0wZK4h9ZuUlcPDWU
-	 uTmf10AV51K+vS4tYxlIYlj3UEgT7RWwW+SPJjdQfRpPQBAc8wrlDjMWgS3SGEHrBTIyV
-	 wEL9TEOEHkKL6i2Lqh+hx4f62rXYtbvLdLGZxkcECIKOfbLdDvUg99MieqRSpuXi5K0xm
-	 w0v1QBZJK0TAO0HUdj5I0Sn66SRvEhb7nQhSHAOuW2349J/RBkx3GBb+SDNen+w5tUQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LubYXtWX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796985864;
+	b=Czyy6aLd1Thvc+x8KkR7cAgg1zOinxgn0EUR5V/VXugrN5Mr5hmJpbRYWBO4UotQFv51
+	 ha8m2nFYSyKPtN/LvBkRMq1lekrFtD+O4bHYzDw+WtzEfDIsHnO15ojVj37IBzK90EZ2Z
+	 YvCJOfKyQ8dcLSRANnKXeC7iXaDe4nbbNUAZECgUaYOLxAD2OHoW/PkJP9X+dQRIfYl4V
+	 rme2VFt32GGiuxGj6CmzLprnO9zONT9X4nv0kEQeNsrupV1d0iLYHy2ac28xsNWibNx3c
+	 8CWMYi0J7I3CE2PqGA7gMUZHjCXWoxXYc80tReE+ZP+PSiOlDPZkh+AMtzGFXrcglPA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985864;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=eychHEzjlUOZqKKde3nAtK7AzrMNJv7sEE9siu/LXFY=;
+	b=jEx4xiuv4oAago3bRQHYgsi7Zc8QlDvMRsWrKzrOjYQhJeS9zZaV2AA6sSsL3KF04T23
+	 v82P+4lkMB2w0iixDlnJ4bx8foi2e55wpTU96EewOdzVYrTRy+w+Y6RV/OHoDWlcyq9tq
+	 4fKH7KY2yBcNGpMSMWktOYqrimzaQOlp/WYm9wwtiw+Y9iXAs0gwkIZzLIDabCm/4iYCX
+	 A3D1Zli7p313WPw7C6VFf1uc6JSy4rtrSU55XtjS6JmvkeG2Ck3mI3I5/876mYyo/tcVI
+	 uWXLlLn1F71gpa/vDqYzTiTsVM9bihOETPvfUxBX6NMmC4bSufxBZIqK4/NwSOL7ENg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ot+0Y1XB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B71EE606A31D;
-	Fri, 11 Dec 2026 10:44:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 816B1606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:44:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 816B1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LubYXtWX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BB6D1F00A04;
-	Fri, 11 Dec 2026 10:44:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796985841;
-	bh=KIqWWoi7hbr+FbnqkEWQv4GzHZX2uC9+6NsQJ6+mh0w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LubYXtWXzctLYfVUqELtuR6jcfNj8xKZ+nUgbiYdYqUj5D3iedgqkfsm8zWijLtlt
-	 KHCWKyjoY9Se+j+Os0vmgOr/hsOR03Q18baHccWOq0lsh9vgMNY0dSYwI+Aw2MfSiL
-	 JTmxaiddF5KqcG3tQJybFxK7nw8kdCrqfMBtnsUg=
-Date: Fri, 11 Dec 2026 11:43:58 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Brett A C Sheffield <bacs@librecast.net>
-Cc: stable@vger.kernel.org, patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
-	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
-	patches@kernelci.org, lkft-triage@lists.linaro.org,
-	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
-	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
-	sr@sladewatkins.com
-Subject: Re: [PATCH 6.1 000/443] 6.1.195-rc1 review
-Message-ID: <2026121142-flashcard-shortlist-c416@gregkh>
-References: <20261210134019.829754986@linuxfoundation.org>
- <axqzBHb25p6Tev8v@karahi.librecast.net>
- <2026121002-automatic-undocked-c98c@gregkh>
- <axq--3OK4tVnUPDd@karahi.librecast.net>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ot+0Y1XB
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-3874cf7625cso748418eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:44:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796985864; cv=none;
+        d=google.com; s=arc-20260327;
+        b=API4YOfYVLrR8fNUWqVaKLTKwkoJomMuwqr0vZSWoW8H0n6L2J1u+UGLjZ6cJfoyZ6
+         wMfeOeHFivejM0lgTKIhqr2R6FtQz+YiqACsWIO5bwedX/Ove23CvaBTC/gLe6B6KP/g
+         HX6eMy0jNvF8n/JbGKm1AGs/G91m8mCaCDtJbuHDnuBHnlvbIFue74J9qQq5RN4i+RZj
+         cIcthf45zD3oCUqLeGFE4mKsLr38FS3osU3GVHyoSO1kbnei9XQZOm6s+emOnotzq3AQ
+         hRPQ9W7VHKFxJIcJJG2k2xpKOJTPsXXB02rUJG/IjU+dl4EpFrA5p6zRgmVNEOLBZpcf
+         2snw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=eychHEzjlUOZqKKde3nAtK7AzrMNJv7sEE9siu/LXFY=;
+        fh=Z7+JIgbSb5YAYrQLPnnLIp3DgxniGUvgC2o4/MFRfOo=;
+        b=hOzH1o6vtE8IozPnWCg5c4kSSo80Zfl5aniaakYz0ssKo/drBmmCia9es1OeVfH4Pz
+         LyMUJ5HqjyMhrtIyAl/3XponNqeW7wgDHpPaV184n8qUNOXtQRb10t5yYrV3gpyB9Pnv
+         SOqCOKre+rfWKbQgnzFrhtZ0edx7HocfqBCwKUE55UBXCfVc9v+Qgm1FMDegs8RIO7pt
+         4ZoZMuWJKnnKMeVGZhuEfix1JbJOQbJ6JlCtnfHUXNQ6GjNIVOfz7xXwpJAr3WStyBTB
+         qH6zSaWpuXvIRHHXbbwRp6AhUV5fRMPJa3ambU/tfLJKFmIr6NZhrFE4TXTSpNVk0/hU
+         lOzg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796985864; x=1797590664; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eychHEzjlUOZqKKde3nAtK7AzrMNJv7sEE9siu/LXFY=;
+        b=Ot+0Y1XBW6AWAAChs2wW5QVnfHCddiqfHzZDqSlhNQ4are//8x2KEHvDRAbEWfon8g
+         NkJJPBTxjbtr87tbwfgrKY+eLE0pDd+3vuGpU3QlnkH8sQDbhIFTXOB/AJmsaCBWSTxx
+         jwoLVLp+IMBLWMEeEJ/o8B5lSBpEq+boB5NEAZWQWFpzrmWAZgMJHjnhXrDQEyHVYbZP
+         e0zMgHo43en6ZCwOywHVuZloBrNS2bDfhbn+LgDHhOTfrAbkaRhGvevmgL4/FF9qK478
+         Y+MUwmmNcdm5J6AWEjZ9aBKKsHDrtOrkIGHTX3AVe9JpsiQFDmOHKMdjt3Q2ni0Hp4eQ
+         doQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796985864; x=1797590664;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=eychHEzjlUOZqKKde3nAtK7AzrMNJv7sEE9siu/LXFY=;
+        b=1SbpWT3GV8YjPQ+0ztnikmmiNRJzXGJo4aBUlmVgGMEbHP2m1nI09PNNCleO+Iq4Io
+         j+nR7Ax8A6VcRNvMzkXTXz6R07/ILDYrHuvlljWNRt5MGR9emY2/TxQfqLQdkidhOhTP
+         fhiDj4Kr5ok5sGGkw4ePKCRh2Z3Xs1yohoM1jSbW+bn7xgIU8heBySz930e/ZmOEmYD8
+         QnAWCS0f6Vv0++idAdV/CfFyi4lY7Mr+WfJPLwB+65ZkLTYEBiQLC2V17laEwJ4rlyI1
+         P4xeH6Cd+OWoPi72oRpydmijkxqoOG6CUZJkqU9MKGd3KgUW8h6XB5VdrDOCqTJG38sM
+         vTjA==
+X-Forwarded-Encrypted: i=1; AL+hErG49K2BtL/8AgVHKRzDfX3zg3ZOOt6dXPhoympVkmhThr0tL7yCndvd+0coPxrgzYCi33NFDyx4U/9WwGU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHxuFlzMlOS2LMUOHG/CBNPRJFFCOOIL8nTZn0bw9TcXclRwJK/
+	3BJht8Dn2K6BZZcStUqIt7LcjOaJsXqSJA4jb9+BEf3h+uq3Vf5eI9uwm8VQhKNUt7bE1T9OeDt
+	GbH15kwtIdph6IcYdZ9ZFfQnXJ+1Tp1A=
+X-Gm-Gg: AZFdTZfhE2bow3OwZSH4CzWSHjaYYE7D7WLLRwMCtI05EqNscROlLd5eBUHihlwCNjC
+	TKs0SWyaPNoF92PKVVEf2cyOfPVwW7FN/M7TfW24UovwJxxgGtr901Li5LkJO7gpfD7sgn+RJJw
+	KK0lv5UbJZnKS2S5LPRwm7OZczkTyL0ZSLgEnbtu7iMkR0Rxy99GWYTvwQosYNuhH29P3sKMNj+
+	I9Y9vBkg2fPORsBR0TrUCKoJkQ2jqwfOydgWaK/30fURv5Z+NSZs8mgo9M7M5CNtlVFD2IZBR25
+	eIBbZ/l3eVJSojXK98wHiEypVBBLY6UWEwpPzpzSXay8XZj6y2gLVOPFR5iOXNKQ0Rf3/0f7xDU
+	EZ216pvwuSPGTPFLrAsr8ZOac+dBx5T0yrkFOPOk9vP4e6x7fJF6Lvtr/Yd9xAY1Awl5F6g==
+X-Received: by 2002:a05:7300:4312:b0:386:c6e4:5732 with SMTP id
+ 5a478bee46e88-389e34ca652mr2237667eec.3.1796985863436; Fri, 11 Dec 2026
+ 02:44:23 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,149 +103,155 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <axq--3OK4tVnUPDd@karahi.librecast.net>
+References: <20261120-etnaviv-gpu-freq-trace-v1-0-445fc6eacddf@igalia.com>
+ <20261120-etnaviv-gpu-freq-trace-v1-4-445fc6eacddf@igalia.com> <7ab4bc55cf16d34f76c7a4c8757e9a76aa0124ec.camel@pengutronix.de>
+In-Reply-To: <7ab4bc55cf16d34f76c7a4c8757e9a76aa0124ec.camel@pengutronix.de>
+From: Christian Gmeiner <christian.gmeiner@gmail.com>
+Date: Fri, 11 Dec 2026 11:44:11 +0100
+X-Gm-Features: Aa3M54pJ5SgGB63VQeSb1RBPLmRY3zQLhoS2bvbJ_nZroxIOQBXovhu7kcWyRGw
+Message-ID: <CAH9NwWcJ=8HcK59L+gCq6RmKH3K=vTSrZuXoh4NdRiFBD=NU4A@mail.gmail.com>
+Subject: Re: [PATCH 4/7] drm/etnaviv: Don't change the clock of a suspended GPU
+To: Lucas Stach <l.stach@pengutronix.de>
+Cc: Russell King <linux+etnaviv@armlinux.org.uk>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, kernel-dev@igalia.com, 
+	etnaviv@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org, Christian Gmeiner <cgmeiner@igalia.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, Dec 10, 2026 at 04:02:19PM +0100, Brett A C Sheffield wrote:
-> On 2026-12-10 15:30, Greg Kroah-Hartman wrote:
-> > On Thu, Dec 10, 2026 at 03:11:16PM +0100, Brett A C Sheffield wrote:
-> > > On 2026-12-10 14:33, Greg Kroah-Hartman wrote:
-> > > > This is the start of the stable review cycle for the 6.1.195 release.
-> > > > There are 443 patches in this series, all will be posted as a response
-> > > > to this one.  If anyone has any issues with these being applied, please
-> > > > let me know.
-> > > > 
-> > > > Responses should be made by Sat, 12 Dec 2026 13:39:30 +0000.
-> > > > Anything received after that time might be too late.
-> > > > 
-> > > > The whole patch series can be found in one patch at:
-> > > > 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.1.195-rc1.gz
-> > > > or in the git tree and branch at:
-> > > > 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.1.y
-> > > > and the diffstat can be found below.
-> > > 
-> > >   CALL    scripts/checksyscalls.sh
-> > >   DESCEND objtool
-> > >   CC      init/version.o
-> > >   CC      init/do_mounts_rd.o
-> > > init/do_mounts_rd.c: In function ‘rd_load_image’:
-> > > init/do_mounts_rd.c:277:9: error: implicit declaration of function ‘init_flush_fput’ [-Wimplicit-function-declaration]
-> > >   277 |         init_flush_fput();
-> > >       |         ^~~~~~~~~~~~~~~
-> > > make[2]: *** [scripts/Makefile.build:250: init/do_mounts_rd.o] Error 1
-> > > make[1]: *** [scripts/Makefile.build:503: init] Error 2
-> > > make: *** [Makefile:2040: .] Error 2
-> > > 
-> > > git bisect start
-> > > # status: waiting for both 'good' and 'bad' commits
-> > > # bad: [d4daf846945b7d1ca7ed85939d5a0ecc163723f7] Linux 6.1.195-rc1
-> > > git bisect bad d4daf846945b7d1ca7ed85939d5a0ecc163723f7
-> > > # status: waiting for 'good' commit(s), 'bad' commit known
-> > > # good: [4560fa720c48d7341a248bbd0d722db71ba6b421] Linux 6.1.194
-> > > git bisect good 4560fa720c48d7341a248bbd0d722db71ba6b421
-> > > # good: [c9d91c9568ba5e7ea12ef9f0cf79a9a86f74b9c9] Bluetooth: validate retained LE Create CIS command length
-> > > git bisect good c9d91c9568ba5e7ea12ef9f0cf79a9a86f74b9c9
-> > > # bad: [08fa167bb8f642524f384895c5d03add4cf677eb] Bluetooth: L2CAP: Hold incoming data until encryption key size is known
-> > > git bisect bad 08fa167bb8f642524f384895c5d03add4cf677eb
-> > > # bad: [36dd0276b06501c56a36a18cdadd62c9955ac8a3] wifi: cfg80211: preserve mesh A-MSDU lengths when adding mesh headers
-> > > git bisect bad 36dd0276b06501c56a36a18cdadd62c9955ac8a3
-> > > # bad: [50410f46dc28f298e56799824431a3e17bdde867] gpiolib: fix fast-path cancellation in gpiod_get_array()
-> > > git bisect bad 50410f46dc28f298e56799824431a3e17bdde867
-> > > # good: [cb950f67a18c7a8e59b1de0cb208bfb09aed3d5d] ASoC: rockchip_spdif: select REGMAP_MMIO
-> > > git bisect good cb950f67a18c7a8e59b1de0cb208bfb09aed3d5d
-> > > # bad: [beddc986431fec8af0e9e5f12f06e6e563c4e5a4] fs: reject negative offsets for SEEK_DATA and SEEK_HOLE in default_llseek()
-> > > git bisect bad beddc986431fec8af0e9e5f12f06e6e563c4e5a4
-> > > # good: [be88fa7e23df0f2d8f26aec9dd31a26cf3321e4d] bonding: fix missing down path on speed/duplex failure after FAIL->UP
-> > > git bisect good be88fa7e23df0f2d8f26aec9dd31a26cf3321e4d
-> > > # bad: [467159a5151455b82ad7deeb2cafdb33a405fc8f] initrd: flush deferred fput() before mounting root
-> > > git bisect bad 467159a5151455b82ad7deeb2cafdb33a405fc8f
-> > > # good: [71fbf1484bf0addc066bc58478099deeaf7628c2] tcp: initialize send sequence numbers before deferring TFO
-> > > git bisect good 71fbf1484bf0addc066bc58478099deeaf7628c2
-> > > # first 'bad' commit: [467159a5151455b82ad7deeb2cafdb33a405fc8f] initrd: flush deferred fput() before mounting root
-> > > 
-> > 
-> > Ugh, why doesn't that show up in my builds?
-> > 
-> > Anyway, now dropped.  Need me to push out a -rc2?
-> 
-> I suppose lets see what others find.
-> 
-> Hmmm. Dropping that commit manually, I get new and exciting errors:
-> 
->   CALL    scripts/checksyscalls.sh
->   DESCEND objtool
->   CC      fs/nfs/nfs4proc.o
-> fs/nfs/nfs4proc.c: In function ‘nfs4_proc_unlck’:
-> fs/nfs/nfs4proc.c:7115:24: error: variable ‘cbnl’ has initializer but incomplete type
->  7115 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
->       |                        ^~~~~~~~~~~~~~~~~~~
-> fs/nfs/nfs4proc.c:7115:54: error: ‘struct cb_notify_lock_args’ has no member named ‘cbnl_valid’
->  7115 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
->       |                                                      ^~~~~~~~~~
-> fs/nfs/nfs4proc.c:7115:67: warning: excess elements in struct initializer
->  7115 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
->       |                                                                   ^~~~~
-> fs/nfs/nfs4proc.c:7115:67: note: (near initialization for ‘cbnl’)
-> fs/nfs/nfs4proc.c:7115:44: error: storage size of ‘cbnl’ isn’t known
->  7115 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
->       |                                            ^~~~
-> fs/nfs/nfs4proc.c:7119:33: error: ‘struct nfs_client’ has no member named ‘cl_lock_waitq’; did you mean ‘cl_rpcwaitq’?
->  7119 |                 __wake_up(&clp->cl_lock_waitq, TASK_NORMAL, 0, &cbnl);
->       |                                 ^~~~~~~~~~~~~
->       |                                 cl_rpcwaitq
-> fs/nfs/nfs4proc.c:7115:44: warning: unused variable ‘cbnl’ [-Wunused-variable]
->  7115 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
->       |                                            ^~~~
-> make[3]: *** [scripts/Makefile.build:250: fs/nfs/nfs4proc.o] Error 1
-> make[2]: *** [scripts/Makefile.build:503: fs/nfs] Error 2
-> make[1]: *** [scripts/Makefile.build:503: fs] Error 2
-> make: *** [Makefile:2040: .] Error 2
-> 
-> Bisecting kernels is how we keep warm in these parts :-) ...
-> 
-> with 467159a5151455b82ad7deeb2cafdb33a405fc8f dropped:
-> 
-> git bisect start
-> # status: waiting for both 'good' and 'bad' commits
-> # bad: [7bad9cc80482fd89a85803ed6495fe36220d0b18] Linux 6.1.195-rc1
-> git bisect bad 7bad9cc80482fd89a85803ed6495fe36220d0b18
-> # status: waiting for 'good' commit(s), 'bad' commit known
-> # good: [71fbf1484bf0addc066bc58478099deeaf7628c2] tcp: initialize send sequence numbers before deferring TFO
-> git bisect good 71fbf1484bf0addc066bc58478099deeaf7628c2
-> # bad: [17ef000a1a08f2515176cfdd51528ffc4d498b8c] smb: client: don't write back through O_DIRECT handles
-> git bisect bad 17ef000a1a08f2515176cfdd51528ffc4d498b8c
-> # bad: [aad6b8e4e8f19647a9c464fec7ed8bb694e96689] scsi: ch: Remove the minor from ch_index_idr after device_destroy()
-> git bisect bad aad6b8e4e8f19647a9c464fec7ed8bb694e96689
-> # good: [ce258b208a0906a39616c6cb7228af206eb77626] net/mlx5e: Fix false WARN_ON_ONCE in flow steering cleanup on RX init failure
-> git bisect good ce258b208a0906a39616c6cb7228af206eb77626
-> # good: [79456c8195f6fd01526f432b3aa086e1de4b9f94] smb: client: don't block dying tasks waiting for writeback on fsync
-> git bisect good 79456c8195f6fd01526f432b3aa086e1de4b9f94
-> # good: [ca273d2298b1cd492174f092faa8f168b682365a] mm/page_alloc: cleanup flag vars in alloc_pages_bulk_noprof()
-> git bisect good ca273d2298b1cd492174f092faa8f168b682365a
-> # bad: [97b30bbdbd669e71b5f349eda07151485f002e4b] NFSv4: wake blocking lock waiters when a delegated lock is released
-> git bisect bad 97b30bbdbd669e71b5f349eda07151485f002e4b
-> # good: [abdec0b4f671a3b7ac7f60c9219e19f485aab469] NFS: avoid spurious warning of lost lock that is being unlocked.
-> git bisect good abdec0b4f671a3b7ac7f60c9219e19f485aab469
-> # first 'bad' commit: [97b30bbdbd669e71b5f349eda07151485f002e4b] NFSv4: wake blocking lock waiters when a delegated lock is released
-> 
-> With that dropped too, the build is fine, and tests pass:
-> 
-> # Librecast Test Results
-> 
-> 044/044 [ OK ] liblcrq
-> 010/010 [ OK ] libmld
-> 120/120 [ OK ] liblibrecast
-> 
-> CPU/kernel: Linux auntie 6.1.195-rc1-04314-gf19ed14af27d #1 SMP PREEMPT_DYNAMIC Thu Dec 10 14:59:46 -00 2026 x86_64 AMD Ryzen 9 9950X 16-Core Processor AuthenticAMD GNU/Linux
-> 
-> Tested-by: Brett A C Sheffield <bacs@librecast.net>
-> 
+>
+> Am Freitag, dem 20.11.2026 um 11:40 +0100 schrieb Christian Gmeiner:
+> > From: Christian Gmeiner <cgmeiner@igalia.com>
+> >
+> > pm_runtime_suspended(..) only looks at the runtime PM status and takes
+> > no reference. It returns false while a suspend or resume is in flight,
+> > and nothing stops a suspend from starting right after the check. So the
+> > cooling device can write the clock while the GPU turns its clocks off.
+> >
+> > Check gpu->state under gpu->lock instead. The state is RESET or higher
+> > only after the runtime resume or the init reset has programmed the
+> > clock. A GPU that is suspended or not reset yet only stores the new
+> > scale, and the next resume or the init reset applies it.
+> >
+> > Take gpu->lock in every place that sets the state below RESET:
+> > etnaviv_gpu_rpm_suspend(..), etnaviv_gpu_unbind(..) and the failure
+> > path of etnaviv_gpu_init(..). etnaviv_gpu_init(..) also keeps
+> > the lock from its state change until the init reset is done. Otherwise
+> > a cooling request during the reset is not applied until the next
+> > resume.
+> >
+> > Fixes: bcdfb5e56dc5 ("drm/etnaviv: add etnaviv cooling device")
+> > Cc: stable@vger.kernel.org # 6.6+
+> > Signed-off-by: Christian Gmeiner <cgmeiner@igalia.com>
+> > ---
+> >  drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 14 ++++++++++++--
+> >  1 file changed, 12 insertions(+), 2 deletions(-)
+> >
+> > diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+> > index 0a28e21feb8b..c819f5fc4418 100644
+> > --- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+> > +++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+> > @@ -886,9 +886,12 @@ int etnaviv_gpu_init(struct etnaviv_gpu *gpu)
+> >           (gpu->identity.minor_features10 & chipMinorFeatures10_SECURITY_AHB))
+> >               gpu->sec_mode = ETNA_SEC_KERNEL;
+> >
+> > +     /* the cooling device may change the clock from here on */
+>
+> Again, this comment describes one specific issue that is fixed by this
+> commit, but really the implications are much broader: The GPU state
+> should only be manipulated under the GPU lock to avoid all places that
+> check the GPU state to race against the state manipulation.
+>
 
-Ok, looks like sasha fixed this up now, will push out some -rc2 with the
-fix in it.
+Agreed. I will drop the comment here and document the rule at the
+state field instead.
 
-thanks,
+> The code change is very much correct, but the comment make the
+> implications seem a lot smaller than they really are.
+>
+> > +     mutex_lock(&gpu->lock);
+> >       gpu->state = ETNA_GPU_STATE_IDENTIFIED;
+> > -
+> >       ret = etnaviv_hw_reset(gpu);
+> > +     mutex_unlock(&gpu->lock);
+> > +
+> >       if (ret) {
+> >               dev_err(gpu->dev, "GPU reset failed\n");
+> >               goto fail;
+> > @@ -952,7 +955,9 @@ int etnaviv_gpu_init(struct etnaviv_gpu *gpu)
+> >
+> >  fail:
+> >       /* the GPU is not used, a resume must not set it up */
+> > +     mutex_lock(&gpu->lock);
+> >       gpu->state = ETNA_GPU_STATE_UNKNOWN;
+> > +     mutex_unlock(&gpu->lock);
+>
+> This doesn't do anything. A single value update is always atomic and
+> can not race. If we really fear a race of something against the init
+> path, which I do not see right now, the mutex scope must be much
+> broader to cover the identify and reset stages of the init, as they
+> mutate the GPU state.
+>
 
-greg k-h
+The lock is not there to make the store atomic. The cooling path
+checks gpu->state and writes the clock under gpu->lock. Taking the lock
+for the store makes it wait for a cooling request that has already
+passed the check. Without it, that request can still write
+VIVS_HI_CLOCK_CONTROL after the state went down.
+
+But you are right that the scope is too small. In v2 the lock will
+cover the identify and reset stages in etnaviv_gpu_init(..), and
+etnaviv_gpu_hw_suspend(..) in etnaviv_gpu_rpm_suspend(..).
+
+> >       pm_runtime_mark_last_busy(gpu->dev);
+> >  pm_put:
+> >       pm_runtime_put_autosuspend(gpu->dev);
+> > @@ -1792,7 +1797,8 @@ etnaviv_gpu_cooling_set_cur_state(struct thermal_cooling_device *cdev,
+> >       }
+> >
+> >       gpu->freq_scale = state;
+> > -     if (!pm_runtime_suspended(gpu->dev))
+> > +     /* a suspended or not yet reset GPU picks up freq_scale later */
+> > +     if (gpu->state >= ETNA_GPU_STATE_RESET)
+> >               etnaviv_gpu_update_clock(gpu);
+> >       mutex_unlock(&gpu->lock);
+> >
+> > @@ -1888,7 +1894,9 @@ static void etnaviv_gpu_unbind(struct device *dev, struct device *master,
+> >       }
+> >
+> >       /* the GPU is not initialized any more, a resume must not set it up */
+> > +     mutex_lock(&gpu->lock);
+> >       gpu->state = ETNA_GPU_STATE_UNKNOWN;
+> > +     mutex_unlock(&gpu->lock);
+>
+> Same, single value updates can not race with anything. On unbind there
+> is a very real possibility that there are still things in flight which
+> might check the GPU state, so the mutex scope should probably just
+> cover the whole function.
+>
+
+Will do.
+
+> >
+> >       if (gpu->mmu_context)
+> >               etnaviv_iommu_context_put(gpu->mmu_context);
+> > @@ -2031,8 +2039,10 @@ static int etnaviv_gpu_rpm_suspend(struct device *dev)
+> >
+> >       etnaviv_gpu_hw_suspend(gpu);
+> >
+> > +     mutex_lock(&gpu->lock);
+> >       if (gpu->state != ETNA_GPU_STATE_UNKNOWN)
+> >               gpu->state = ETNA_GPU_STATE_IDENTIFIED;
+> > +     mutex_unlock(&gpu->lock);
+> >
+> >       return etnaviv_gpu_clk_disable(gpu);
+> >  }
+
+
+
+-- 
+greets
+--
+Christian Gmeiner, MSc
+
+https://christian-gmeiner.info/privacypolicy
