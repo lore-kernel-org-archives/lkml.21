@@ -1,57 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797012137;
-	b=a4GjMgVottpkFyxsLvzMrG8MyxyFlM/s9MRpj2I87dNygV5gCHPOSMX/zA5YBx/iWaXU
-	 ySGiu+t8rTPUViUtRHQmT6KVvzjCr+jPDC/TPKnFMuDZFkl2zuuEKEwQm0CJHSconG/NR
-	 nzxEHG/aK3mhgY7QQsH/A2gdDr3PxPzFVqOFsD2vRQs8kNi6wssC/w0vfk1ThQOCMYmG9
-	 BLpRWnZA9YU+4pNOppR0Fye0qcTqvgmrrB6+H1/f+M7Q21Nr+9SiL04/ioCTwrn818QvL
-	 vHavzjhAXuPa2BG79Ivo2C13HO8DhGfnAts6XoSVh0vKanWg5gW/xowGDGFD/648JmQ==
+	t=1797012188;
+	b=Vg2wGxVo9U6TcAOBUkS8z5zTtAcDWoJLy8cAQIXGN6xvvAtm67oaDWOAeeQI7r6ie2MK
+	 a9K4x2yXX0PqJwTUeVzofHNsxHwsoVwVzFHvSwptSnr1i/vpTpjbty7EuBToOY77GCu4d
+	 tDT7ubxmkDK2HNK2fmXHbLUDrTyv+cWIPopkBdIS7wA5/9BnSKokTpuoOplk6nGs47D80
+	 p4B7xZRqA14L9imRfMHhtZ4H5KSZqH7ZShzBkk72vkk7VFqgJKilSSFxcqT/jB0YVajFE
+	 /PZKS21xhXgrhrCKs/Phg/dCmhlvklkbq56ITOxZAFSn2wckRAP9cdE+15GdgXYRatw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797012137;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=2dqPrNA55xnWFoBFNdtP2np6DYxawusOYd48G2ye2t8=;
-	b=RaZ0RvikHULdkF4c5IzuGbAN/HU6IObNoezyzRRfp+ezjt0bE+Diy7b4dACnyMpepdNj
-	 a/e2j4+Ywh0tuM0NjmQzxz3sLmnAHE5wumbEUSN1k+RQPCGgY3Ao5veS5zc5hjRMj3fey
-	 PyYpw1DL06xw/S7wzsbiiVd5Shaug3aNjqB21D5vv3Vuap4P00RGwMOrX1deh2lFfEGAS
-	 nOzScvgGUP2hx/k2Lrze1RaxWwkZjW7paZMTaUXmk0rVA7CIduNOVefGosU4TSGWNfdfo
-	 FGxTDTcCg3LQg7IhrWXmFCzPt4gTVfhgPgSym0f1/RF11C9nQYQh8vPGBhzdN8gbPnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797012188;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=60IQ5weLf3hJAi90zzmc0m5b8zgSDQ9Ubl7kvAG8fLA=;
+	b=nKc0JWbV/mAl3N0hbbPbaMGNgMEwifzW+YhxIq/CuFhK46oE146cUhrwXUerC8Zksles
+	 LTuwlWRxTQX4zhfCRgq3FDfAFfk4zpXveA/AZTMUnJoBBN+V4np5wPH9Y1JfuFcdR83Az
+	 JQJWNhl1UIyME8rxRpoqk8CPuhww/R+yuTfeWSxDlKLymy8aSjDDpBpo3sxT3WUs4V3BV
+	 Jm5zRhUj/20WpJdb1GPTVHj0UCBdvGBraKX3rHrydG+3Xv7OusEMb2/YG0wnEqTrlmkBl
+	 nr60b35KKIvgJfpsgwb4xJ2jD+UcyV46cJ3CMPst9HVhioEVQgK6vEuqwYxK8G1ndZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SMJI9d7c;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=gmx.net;
+	spf=pass smtp.mailfrom=gmx.net;
+	dkim=pass header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=cLbjhqdr;
+	arc=none smtp.remote-ip=212.227.15.19
+Received: from mout.gmx.net (mout.gmx.net [212.227.15.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A03606A31D;
-	Fri, 11 Dec 2026 18:02:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7E3A606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:03:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7E3A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SMJI9d7c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 277691F01562;
-	Fri, 11 Dec 2026 18:02:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797012137;
-	bh=2dqPrNA55xnWFoBFNdtP2np6DYxawusOYd48G2ye2t8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SMJI9d7c5I2B6LYu/NoL6n91VFXVAYDfk7wwIW/SbzFNL7t/HflgMqQDkxEaZ/T+T
-	 AvPoE2Dv5vE6/e6Cn6Potcc4dNf7QVkhbXS2dxlhHlZWy1/HDby6WkQKNhkgF+33gJ
-	 kMJGgf2+qG7/QdEovwfZmMNTrgGD79cO7hb+fSdpkuvO/ciXjMldXCi7up9hTcV5d2
-	 Qx4AdYyTxIUfNv7I79YG/RfRk/NGiwe7uAKRIEeg6AMBy0LWwXgDbLZIAXSNyihPZ5
-	 LZqR6WYtvKVTbbFGJg6CrXc14B/j15/oIarK2e9LnSy6mjALijMXUogAq520kSQu+k
-	 nb7JuJa0pibAw==
-Message-ID: <sashiko-outbox-264205@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 38/58] cgroup/cpuset: Refuse a partition change that
- moves a deadline task
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
-Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <3780fc85db5f7de134271a458c5d5cea71c80964.1797008330.git.mathieu.desnoyers@efficios.com>
-References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
- <3780fc85db5f7de134271a458c5d5cea71c80964.1797008330.git.mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=cLbjhqdr
+DKIM2-Signature:  i=1; m=1; t=1797012185;
+ mf=PHdhaHJlbnN0QGdteC5uZXQ+;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.net;
+ s=s31663417:rsa-sha256:qyP0iAyXVm6OGFh4hlCG3dsyakWz
+   dwGTz20iWNzCfRr2EEipWk1RIxOc5BIR76DiQt5MUgmggwIjI8cW2IIvcy/boJkFXKt+GKZ9NO2
+   pB12o+OEgDgsVwhbdfDMg7mFlAeFqb4tXU23dOMQXrg1DYuJRgqscUPAcjhbA769wSmbPnV8+R1
+   l6UMxmDthYNBimBxGaijCdVciBsGkEkj6U8FotWQfdTcRtcMd6vBPGfkPQlhlKQjmgNam4Qkn6k
+   26jfiAHTWg8eT7R+LePs8E57EPH1YUvwGVD/+wfXT6b3IGIs09TQgKOLZHIW8g+v5APegBsEWKj
+   IPfD13I5TXo3jA==;
+Message-Instance:  m=1;
+ h=sha256:
+   DgikKlJXYNXKBemxPAO3zVhgZRXGj4XrFKt+EPBQQzU=:
+   htfKN54v1pP8NqFZTlC1LdlRcUHnr/tdebeYpyuIG8A=,
+  sha512:
+   AbaCX4FDV1b+A/qIR9wTBv6rML9g5AU8Nxs9biZ3FhrKfD561xJP+aavPG+p+X4azZD4p27OcFMIruFq2ygt4g==:
+   ixN93Kd6YYyksOqYZ8HQmadiIu6qRjj2xFZtzsyA8liLHgBkQuNv6NgL47zP52XPi0jCdcaWo45O+r6Anx0ClQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
+	s=s31663417; t=1797012175; x=1797616975; i=wahrenst@gmx.net;
+	bh=60IQ5weLf3hJAi90zzmc0m5b8zgSDQ9Ubl7kvAG8fLA=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=cLbjhqdrTymrUY9Vt/RhWpqeE/yQ+Gq/jjglE0oL6e2mQtzF1+VaLJ+cjbm0rGpJ
+	 QrMwl6b1kj7P7dO9dzxL0Xr10SwijoEJSUPldpTFKCIExTm3jR+kEbhChyctFHBbR
+	 cUiR930PYnZOYQW7bUXOmBRDzhWnC0syeQQ/Jn/etfSf9+qudvDI93f9AjLXgQxHr
+	 leAPqRy0KGvzmrxGgUysZ4wjbCkyhAEHGH3sfCUSDw28owCxtonpsfjdgudevuGjV
+	 egbQg1MYJRa1TYMyB9fDlPkDpnUnbOBuUhICzgOANVHZXzHTgvWNlmSCnj/bxz8C4
+	 EWTbUVUbU8BmF8qBpw==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1MtfNl-1yQbJ336id-00v9WB; Fri, 11
+ Dec 2026 19:02:54 +0100
+Message-ID: <6547dce8-ab5c-4163-b54c-172f75da375c@gmx.net>
+Date: Fri, 11 Dec 2026 19:02:53 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,373 +81,191 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 18:02:16 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 20/28] dmaengine: bcm2835: Support channel subsets in a
+ controller instance
+To: Andrea della Porta <andrea.porta@suse.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+ dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+ Florian Fainelli <florian.fainelli@broadcom.com>, Ray Jui
+ <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Saenz Julienne <nsaenz@kernel.org>,
+ Dave Stevenson <dave.stevenson@raspberrypi.com>,
+ Phil Elwell <phil@raspberrypi.com>, Dom Cobley <popcornmix@gmail.com>,
+ Maxime Ripard <mripard@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+ linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20261127122236.4976-1-andrea.porta@suse.com>
+ <20261127122236.4976-21-andrea.porta@suse.com>
+ <fbb80edd-66d2-46d6-9819-b9a218c4f711@gmx.net> <axlGTCowjV_hYpHy@apocalypse>
+Content-Language: en-US
+From: Stefan Wahren <wahrenst@gmx.net>
+Autocrypt: addr=wahrenst@gmx.net; keydata=
+ xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
+ IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
+ NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
+ JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
+ TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
+ f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
+ V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
+ aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
+In-Reply-To: <axlGTCowjV_hYpHy@apocalypse>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:bCn1Stp6KNRRiR1HSav+Q8uZHAveJHIxMJVYpluzxGaL4RGUtUH
+ CBGexmfHPw+M54/fL/URqlHZOjPxIdlrvJscIg0je9ddCYnb4C+PEdPtULVgX73iZ3NXN7k
+ jCuPYV+r3z9Dqx8VjxsxmE1lSfpZS+0LMcu/ostIK4b6cMMrCdQnNUdfrZu8FoteSEzk8sQ
+ Xx+jzCCu9Ayx5xFSvv4sg==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:Pc02993g7g8=;0a7pvSkYuou2uoBRC/e4F/MI86v
+ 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
+ QaE=
 
-Thank you for your contribution! Sashiko AI review found 10 potential
-issues to consider:
-- [Medium] cgroup/cpuset: wrong offer mask in
-  dl_tasks_keep_parts_below()
-- [Medium] cgroup/cpuset: missing ancestor masks in
-  dl_tasks_keep_valid()
-- [Medium] cgroup/cpuset: missing cpu_active_mask in
-  dl_tasks_keep_parts_below()
-- [Medium] cgroup/cpuset: missed nested invalidations in
-  dl_tasks_keep_parts_below()
-- [Medium] cgroup/cpuset: spurious EBUSY from
-  dl_tasks_keep_parts_below() on invalidation
-- [Medium] cgroup/cpuset: dl_tasks_keep_without() misses child isolated
-  CPUs in gives
-- [Medium] cgroup/cpuset: dl_tasks_keep_without() misclassifies newly
-  onlined CPUs
-- [Medium] cgroup/cpuset: dl_tasks_keep_without() omits early
-  dl_tasks_hold_bw() check
-- [Medium] cgroup/cpuset: dl_tasks_keep_without() leaves xcpus in
-  pending for PRS_ROOT
-- [Low] cgroup/cpuset: redundant dl_tasks_keep_without() scans on
-  partition updates
---
+Hi Andrea,
 
-commit 390f8bb011373b08786814b617f0206552db3392
-Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Am 09.12.26 um 13:15 schrieb Andrea della Porta:
+> Hi Stefan,
+>
+> On 22:03 Mon 30 Nov     , Stefan Wahren wrote:
+>> Hi Andrea,
+>>
+>> Am 27.11.26 um 13:22 schrieb Andrea della Porta:
+>>> On BCM2711 the last four channels of the DMA block use a different, 40=
+-bit
+>>> programming model, and are going to be described by a separate DT node
+>>> whose reg property only covers those channels. The driver however
+>>> assumes that the register range always starts with channel 0.
+>>>
+>>> Derive the index of the first channel from the physical address of the
+>>> register range, which is possible since the DMA block is 4 KiB aligned=
+,
+>>> and only consider the channels covered by it. Channel numbers, and thu=
+s
+>>> the dma-channel-mask and interrupt-names properties, keep referring to
+>>> the whole DMA block.
+>>>
+>>> Also describe in the platform data which channels of the block use its
+>>> programming model, and ignore the other ones: some device trees, e.g. =
+the
+>>> downstream BCM2712 one, describe channels with different programming
+>>> models using the same compatible, and driving them with the wrong one
+>>> could corrupt memory.
+>> Is this a real issue with upstream BCM2712 DT including this series?
+> Upstream DT has currently no issue with this, that check has been
+> added to avoid memory corruption in case someone is trying to use
+> the downstream DT with upstream kernel, which could likely happen in
+> practice.
+during my time as BCM2835 maintainer, I didn't spend any effort in=20
+downstream DT compability. I understand the benefits, but this isn't=20
+something we want to support/maintain.
 
-cgroup/cpuset: Refuse a partition change that moves a deadline task
+Best regards
+>
+> Many thanks,
+> Andrea
+>
+>> Best regards
 
-This commit adds deadline root-domain checks to cpuset v2 partition
-updates, invalidating a partition with PERR_DLTASK or returning -EBUSY on
-cpuset.cpus and cpuset.cpus.exclusive writes when a partition change would
-move a deadline task out of the root domain accounting its bandwidth.
-
-> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-> index 1a19b39530f2b..7cc8577179958 100644
-> --- a/kernel/cgroup/cpuset.c
-> +++ b/kernel/cgroup/cpuset.c
-
-[ ... ]
-
-> @@ -1199,6 +1200,128 @@ static void effective_cpus_below(struct cpuset *c=
-p, struct cpuset *from,
->  	}
->  }
-> =20
-> +static bool dl_tasks_keep_without(struct cpuset *root, struct cpuset *pa=
-rt,
-> +				  const struct cpumask *xcpus,
-> +				  const struct cpumask *gives, bool enable)
-> +{
-> +	struct cpumask *new_cpus =3D dl_keep_cpus, *pending =3D NULL, *leaving =
-=3D NULL;
-> +	struct cgroup_subsys_state *pos_css;
-> +	struct cpuset *cp;
-> +	bool keep =3D true;
-> +
-> +	lockdep_assert_cpuset_lock_held();
-
-[Severity: Medium]
-Should dl_tasks_keep_without() return true immediately when
-!dl_tasks_hold_bw()?
-
-Unlike dl_tasks_keep_invalid(), dl_tasks_keep_valid(), and
-dl_tasks_keep_parts_below(), it walks all non-partition descendants of
-root (often top_cpuset) and runs effective_cpus_below() under a continuous
-rcu_read_lock() before dl_tasks_keep_cpus() checks dl_tasks_hold_bw().
-During CPU hotplug (cpuset_handle_hotplug() ->
-cpuset_hotplug_update_tasks()) or update_cpumasks_hier(), each invalid or
-remote partition repeats that full hierarchy walk even when no deadline
-tasks exist or admission control is disabled.
-
-[ ... ]
-
-> +	if (root->partition_root_state =3D=3D PRS_ROOT ||
-> +	    root->partition_root_state =3D=3D PRS_ISOLATED) {
-> +		pending =3D dl_pending_cpus;
-> +		cpumask_copy(pending, root->effective_cpus);
-> +		/*
-> +		 * The CPUs that @part gives back join the root domain of
-> +		 * @root too. If @part is isolated, leave them out of
-> +		 * @pending: they are in def_root_domain now, and leave it at
-> +		 * the rebuild. With them in @pending, a task counted in
-> +		 * def_root_domain would be kept by them.
-> +		 */
-> +		if (gives && part->partition_root_state !=3D PRS_ISOLATED) {
-> +			cpumask_or(pending, pending, gives);
-> +			cpumask_and(pending, pending, cpu_active_mask);
-> +		}
-> +		if (root =3D=3D &top_cpuset)
-> +			cpumask_and(pending, pending,
-> +				    housekeeping_cpumask(HK_TYPE_DOMAIN_BOOT));
-> +	}
-
-[Severity: Medium]
-Should xcpus be subtracted from pending when root->partition_root_state is
-PRS_ROOT?
-
-dl_task_keeps_root_domain() expects pending to hold only the CPUs remaining
-in root's root domain after the change.  Keeping xcpus in pending lets
-cpumask_intersects(span, pending) succeed even when xcpus removes every CPU
-of a deadline task's current root domain.
-
-For example, if a valid PRS_ROOT partition R on CPUs 1-2 (holding 140%
-deadline bandwidth) grows to CPUs 1-3 while having an invalid child
-partition P on CPUs 1-2, update_cpumasks_hier() re-enables P via
-dl_tasks_keep_without(R, P, {1, 2}, NULL, true).  Because {1, 2} remains
-in pending, R shrinks to CPU 3 and its 140% bandwidth is placed into a
-1-CPU root domain without an admission check.
-
-Subtracting xcpus from pending when root->partition_root_state =3D=3D PRS_R=
-OOT
-fixes this while keeping the same-write parent-growth case working when
-xcpus is a proper subset of root's old CPUs.
-
-> +	/*
-> +	 * An isolated partition can give CPUs back to a parent that is not
-> +	 * isolated. The rebuild then takes them out of the default root
-> +	 * domain, except those that isolcpus=3D"domain" isolates. A task
-> +	 * counted in the default root domain must keep a CPU of its new
-> +	 * mask that stays there.
-> +	 */
-> +	if (gives && part->partition_root_state =3D=3D PRS_ISOLATED &&
-> +	    root->partition_root_state !=3D PRS_ISOLATED) {
-> +		leaving =3D dl_leaving_cpus;
-> +		cpumask_and(leaving, gives,
-> +			    housekeeping_cpumask(HK_TYPE_DOMAIN_BOOT));
-> +	}
-
-[Severity: Medium]
-Does checking only part->partition_root_state =3D=3D PRS_ISOLATED miss CPUs=
- in
-gives that belong to an isolated child partition?
-
-A valid PRS_ROOT partition can have a PRS_ISOLATED child whose CPUs are in
-isolated_cpus and def_root_domain.  When part returns those CPUs to a
-non-isolated parent root, partition_xcpus_del() un-isolates them via
-isolated_cpus_update(), so they leave def_root_domain at rebuild.
-
-Because part->partition_root_state is PRS_ROOT, dl_tasks_keep_without()
-adds gives to pending and keeps leaving NULL, allowing a deadline task in a
-sibling cpuset under root to be moved out of def_root_domain without
-admission control.  Filtering gives against isolated_cpus (excluding it
-from pending and setting leaving to gives & isolated_cpus &
-housekeeping_cpumask(HK_TYPE_DOMAIN_BOOT) when root is not isolated) would
-cover isolated descendants too.
-
-[ ... ]
-
-> @@ -2171,10 +2318,13 @@ static int update_parent_effective_cpumask(struct=
- cpuset *cs, int cmd,
->  				}
->  				rcu_read_unlock();
->  			}
-> -			if (exclusive)
-> -				deleting =3D !cpumask_empty(tmp->delmask);
-> -			else
-> +			if (!exclusive)
->  				part_error =3D PERR_NOTEXCL;
-> +			else if (!dl_tasks_keep_without(parent, cs, tmp->delmask,
-> +							NULL, true))
-> +				part_error =3D PERR_DLTASK;
-> +			else
-> +				deleting =3D !cpumask_empty(tmp->delmask);
->  		}
->  	}
-
-[Severity: Medium]
-Can a CPU hotplug online still move a deadline task out of def_root_domain
-through this path?
-
-Offline CPUs remain attached to def_root_domain (with their bits set in
-def_root_domain.span via rq_attach_root()) until
-rebuild_sched_domains_cpuslocked() runs at the end of
-cpuset_handle_hotplug().  When a housekeeping CPU comes online,
-cpuset_handle_hotplug() adds it to top_cpuset.effective_cpus and calls
-cpuset_hotplug_update_tasks() -> dl_tasks_keep_without() before that
-rebuild.
-
-Because gives is NULL, leaving is NULL and the newly onlined CPU is placed
-in pending.  If an invalid partition becomes valid on top_cpuset's old CPUs
-and pushes a deadline task counted in def_root_domain onto the newly
-onlined CPU, dl_task_keeps_root_domain() sees that CPU in
-def_root_domain.span, allows the partition to activate, and the rebuild
-then moves the CPU into top_cpuset's root domain without an admission
-check.
-
-[ ... ]
-
-> @@ -2594,6 +2747,261 @@ static bool dl_tasks_keep_root_domain(struct cpus=
-et *cs, struct cpuset *trialcs,
->  	return keep;
->  }
-> =20
-
-[ ... ]
-
-> +static bool dl_tasks_keep_valid(struct cpuset *cs, struct cpuset *trialc=
-s,
-> +				struct tmpmasks *tmp)
-> +{
-> +	struct cpuset *parent =3D is_remote_partition(cs) ? &top_cpuset : paren=
-t_cs(cs);
-> +
-> +	if (!is_partition_valid(cs) || !dl_tasks_hold_bw() ||
-> +	    !dl_partition_write_invalidates(cs, trialcs, tmp))
-> +		return true;
-> +	cpumask_or(tmp->new_cpus, parent->effective_cpus, cs->effective_xcpus);
-> +	cpumask_and(tmp->new_cpus, tmp->new_cpus, cpu_active_mask);
-> +	return dl_tasks_keep_invalid(cs, trialcs->cpus_allowed, tmp->new_cpus);
-> +}
-
-[Severity: Medium]
-For a remote partition, does dl_tasks_keep_valid() miss intermediate
-ancestors' cpus_allowed masks when computing parent_cpus?
-
-A remote partition always has at least one non-partition ancestor between
-top_cpuset and cs, and on invalidation reset_partition_data() and
-update_cpumasks_hier() compute cs->effective_cpus from
-parent_cs(cs)->effective_cpus rather than top_cpuset.effective_cpus.
-
-With isolcpus=3Ddomain,1, if member ancestor A has cpus_allowed =3D 0 and c=
-hild
-remote PRS_ISOLATED partition cs (holding a deadline task in
-def_root_domain) has cpus_allowed =3D 1,2, an invalidating write to cs pass=
-es
-top_cpuset's CPUs as parent_cpus.  dl_tasks_keep_invalid() sees CPU 1
-staying in def_root_domain and allows the write, even though cs inherits
-CPU 0 from A and moves the task into top_cpuset's root domain without
-admission control.
-
-Applying effective_cpus_below(parent_cs(cs), &top_cpuset, tmp->new_cpus)
-for remote partitions would reflect the actual post-invalidation parent
-mask.
-
-[ ... ]
-
-> +static bool dl_tasks_keep_parts_below(struct cpuset *cs, struct cpuset *=
-trialcs,
-> +				      struct tmpmasks *tmp)
-> +{
-> +	const struct cpumask *offer =3D is_partition_valid(cs) ?
-> +				      trialcs->effective_xcpus : trialcs->cpus_allowed;
-
-[Severity: Medium]
-Is trialcs->cpus_allowed the right offer mask when cs is not a valid
-partition?
-
-Any valid partition below a member or invalid partition is a remote
-partition, which derives its exclusive CPUs from parent->effective_xcpus
-via compute_excpus(), not from cpus_allowed.  Using trialcs->cpus_allowed
-allows a cpuset.cpus.exclusive write on member cs to invalidate a child
-remote partition without checking its deadline tasks (bypassing admission
-control), and causes spurious -EBUSY errors on unrelated cpuset.cpus writes
-when cs->cpus_allowed is empty or disjoint from the remote partition.
-
-Two related issues remain on this remote-partition path: tmp->new_cpus
-passed as parent_cpus to dl_tasks_keep_invalid() is derived from offer
-rather than parent_cs(cp)->effective_cpus after cp returns its CPUs to
-top_cpuset, and shrinking cs->effective_xcpus so a remote PRS_ISOLATED
-child gives housekeeping CPUs back to top_cpuset without becoming invalid
-is not checked against top_cpuset's deadline tasks.
-
-> +	struct cgroup_subsys_state *pos_css;
-> +	bool keep =3D true, nocpu =3D false;
-> +	struct cpuset *cp;
-> +
-> +	if (!dl_tasks_hold_bw())
-> +		return true;
-> +	/* Would the child partitions of @cs take all its CPUs? */
-> +	if (is_partition_valid(cs) && partition_is_populated(cs, NULL)) {
-> +		cpumask_clear(tmp->delmask);
-> +		rcu_read_lock();
-> +		cpuset_for_each_child(cp, pos_css, cs) {
-> +			if (is_partition_valid(cp))
-> +				cpumask_or(tmp->delmask, tmp->delmask, user_xcpus(cp));
-> +		}
-> +		rcu_read_unlock();
-> +		cpumask_and(tmp->new_cpus, offer, cpu_active_mask);
-> +		nocpu =3D cpumask_subset(tmp->new_cpus, tmp->delmask);
-> +	}
-> +	rcu_read_lock();
-> +	cpuset_for_each_descendant_pre(cp, pos_css, cs) {
-> +		bool gone, child =3D parent_cs(cp) =3D=3D cs;
-> +
-> +		if (cp =3D=3D cs || !is_partition_valid(cp))
-> +			continue;
-> +		gone =3D !cpumask_intersects(cp->effective_xcpus, offer);
-
-[Severity: Medium]
-Should gone also intersect with cpu_active_mask?
-
-effective_xcpus can include offline CPUs.  If shrinking cs leaves a
-populated descendant partition cp with only an offline CPU in offer, gone
-is false and cp is skipped, but update_cpumasks_hier() ->
-tasks_nocpu_error() then invalidates cp with PERR_NOCPUS and moves its
-deadline tasks into the parent's root domain without admission control.
-
-> +		if (!gone && !child)
-> +			continue;
-
-[Severity: Medium]
-Can a write to cs invalidate a grandchild or deeper partition even when
-gone is false?
-
-nocpu and dl_part_hk_conflict() are only evaluated for immediate children
-of cs, and this check skips deeper valid partitions whenever !gone.  In a
-three-level hierarchy cs -> P1 -> P2 where P1 and P2 both hold deadline
-tasks, shrinking cs so P1 has no CPUs left outside P2 causes
-compute_partition_effective_cpumask() to invalidate P2 with PERR_NOCPUS,
-merging P2's deadline tasks into P1's root domain without an admission
-check.
-
-The same gap misses nested PERR_HKEEPING invalidations on a grandchild
-isolated partition, and misses a descendant remote partition invalidated by
-remote_cpus_update() when expanding its effective_xcpus fails.
-
-> +		cpumask_and(tmp->new_cpus, offer, cpu_active_mask);
-> +		if (!child)
-> +			cpumask_and(tmp->new_cpus, tmp->new_cpus,
-> +				    parent_cs(cp)->effective_cpus);
-
-[Severity: Medium]
-Does running dl_tasks_keep_parts_below() when cs itself is being
-invalidated cause spurious -EBUSY errors?
-
-When an empty cpumask is written to a PRS_ISOLATED partition P sitting
-between a PRS_ISOLATED parent GP and a PRS_ISOLATED child C (holding a
-deadline task in def_root_domain), dl_tasks_keep_valid() already checks P
-and its subtree against GP's CPUs and returns true because the task stays
-in def_root_domain.  update_cpumask() and update_exclusive_cpumask() then
-still call dl_tasks_keep_parts_below(), which sees an empty offer, passes
-an empty tmp->new_cpus as parent_cpus to dl_tasks_keep_invalid(C, ...),
-and rejects the write with -EBUSY.
-
-[ ... ]
-
-> @@ -2626,7 +3034,10 @@ static int update_cpumask(struct cpuset *cs, struc=
-t cpuset *trialcs,
->  	if (alloc_tmpmasks(&tmp))
->  		return -ENOMEM;
-> =20
-> -	if (!dl_tasks_keep_root_domain(cs, trialcs, tmp.new_cpus)) {
-> +	if (!dl_tasks_keep_root_domain(cs, trialcs, tmp.new_cpus) ||
-> +	    !dl_tasks_keep_given_back(cs, trialcs, &tmp) ||
-> +	    !dl_tasks_keep_valid(cs, trialcs, &tmp) ||
-> +	    !dl_tasks_keep_parts_below(cs, trialcs, &tmp)) {
->  		free_tmpmasks(&tmp);
->  		return -EBUSY;
->  	}
-
-[Severity: Low]
-Can the partition validation and dl_tasks_keep_without() checks be computed
-once per write instead of repeating them up to three times?
-
-On a valid partition update that adds and removes CPUs in update_cpumask()
-or update_exclusive_cpumask(), dl_tasks_keep_given_back(),
-dl_tasks_keep_valid() -> dl_partition_write_invalidates(), and
-partition_cpus_change() -> remote_cpus_update() /
-update_parent_effective_cpumask() run dl_tasks_keep_without() three times
-with the same arguments (and validate_partition() twice).  When deadline
-tasks exist, each scan walks all non-partition descendants of the parent
-and acquires css_set_lock per task in css_task_iter_next() while holding
-cpuset_mutex and cpus_read_lock().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797008330.gi=
-t.mathieu.desnoyers@efficios.com?part=3D38
