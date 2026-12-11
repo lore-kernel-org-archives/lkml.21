@@ -1,75 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797016401;
-	b=brHoLgfzX3HNqvui3+cbYovFqKwAwOfn3p/u9Ekz/bVMVC9VWPBRA7KAxM+DC2OcYTGd
-	 tprkMcclPBBSb6NundmwGrtu8w/wxsXFsnWbm2lVxiYgvyVIggjKW+Ew6xOQb+Hz1GJNN
-	 XYMlUMkDxYrVji6dOu/dq+6gXDYY2ppPf40HNuTygT2n092Mybg+y4o8iwEezVKZZ3VG2
-	 DURGbVWGtrmshc1eBcGjs6Xl5kqVQeimVcLsVyfWq+pwBFYqbe1foXQSRKcGotxb2N5g8
-	 OY2CIKISZmXoh4whkxNGZXTtjWA2m4/zVnMsxnC6LqZtH03BzY1/B1rIKiWf7mM1mkw==
+	t=1797016483;
+	b=uCseOn/HiklMAPAUx55bsJn5B8lwg6UtHwv4cGTi2z61cwd5BPLxOMkm6UKBg2l9DxOD
+	 4o9GMN0nndZwXbinvJfe0S3IOZOnjbNSIh3o8es1+zXHbq5F6Hz/uC9pnkD0XxD0n3dge
+	 LE2zvKbHcNG1gWe4aAlOy06+hYOBvk9DKpXtOSHtmURQETij8iM9lWWY7CSvhSVdbboJ/
+	 IspJUp6HCET03QY19a4t0xATVK/yavTt2A+g3WK6hQHIoEQ9Gpk1Z5MgvwSptQjv9UEvL
+	 adTcUx6/V+++DkEtIrobRLrN3O55SJQE3ucTUC7gHtNhttg8fnzTXUC1ThU0vI0Lr0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797016401;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797016483;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=JpHU9Uot7FP81ah8BZ4cjm+vwJcgyzPIOwDfapgUMxQ=;
-	b=uiCtl7t3BtpwAF4KSfmHDujM69kRhsL3YDu57/xkw7KVBIjZXK7IiNcMk4S0e+/nW5C8
-	 8S3bmZzyK6s19IF1AhJj3XVMOgTTPhfkMujl6nje5RqqjzU35lke6LFwC1/ReDQ6gYrY8
-	 n7qCbIKLVPJuxhbdFswLgh2H8gGn+pwEilIwZOpzNzxuJQPGbqkSTavSZDNX7WslSOyX8
-	 CEnqHB0xE9fcFYZYVdAt/gVkaIdWYOXnoOp06ZdY+po/PQlAlsjlEjK3/nbEnzwrn/q86
-	 XGxpw39W4mDHFf8gAZ8KmG+1JY+T/axtofdVeWuzyQy8msZOR1jdOHPW4+WWqrQUXBA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-B4-Tracking:X-Change-Id:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Yefqb8nzn77navGspQej3rBj1uIcYJ9N2P5NVOCMOrk=;
+	b=EUcKNmJDjVq7tey0sYsOmYdBuzy9i3VF+bqX4VlDIRh0OXt648XlWeLNvYzV2+lH5MWN
+	 6JThKa3mCatLvJRm5uO21V96sWg2vGhEQxPepfoh6+9CcHaKAITQtHihcp8rrcpVa4b/p
+	 aFL4xIiixILfXjbYdtWRuv6W0bm2Ejuwya/Rky1QDkJUENPdGy02OHcvtKoakd6ZDFbba
+	 tcb2RiyE4maUCZOyLQZmIiRqSInLZqXamu91AngncO3P3WN5qxflxOrbvbXarl3kFHn63
+	 HKO3fPxFDFc8VoTOG0e6YQri3bxU31NBV3Yr63kkK4ORAUOgfVdxatMB3Iq2m1EzXKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--ericchancf.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CnQvtuKN;
-	arc=none smtp.remote-ip=209.85.216.71
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="p/BfwG9t";
+	arc=none smtp.remote-ip=209.85.218.70
+Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com [209.85.218.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E399E606A684
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:13:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E399E606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D4BC606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:14:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D4BC606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ericchancf.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CnQvtuKN
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b626b43b1dso1067805a91.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:13:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p/BfwG9t
+Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c505f26e9e1so84661266b.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:14:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797016400; x=1797621200; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JpHU9Uot7FP81ah8BZ4cjm+vwJcgyzPIOwDfapgUMxQ=;
-        b=CnQvtuKNXVifcmBAW2jfuyBbqLTpOAMDExHQ4ctg2q14GVJAJnO3KHNMlQC5LFEKyZ
-         T2zCyyLNE1Arx/qSVDspSLb2SPbIPieXA+qZRWrvGlHrZVFeO8I/5fCEwDhjTOC4ZXqa
-         bhFOjqM939FjgDSGJoj17Kd/2okYlGx995LCfRzpAvVvHkmayLePpObslgmmk8Ub4aKc
-         xgKF2UG20YGP1WR7vXuphKxYUmRL5zMe787EL4oEexu6/nGKMaPJNKlPbKTYsmOPrB++
-         aGM4ICFPw6CY3n406/RSYjtIVzlauhnHjUP7FahxaMhzGgRt+CpXWH6CTWr4SHpj38LO
-         +pVg==
+        d=google.com; s=20260707; t=1797016482; x=1797621282; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Yefqb8nzn77navGspQej3rBj1uIcYJ9N2P5NVOCMOrk=;
+        b=p/BfwG9tG8DNNZZPxBnISKTgYLt1dRHQjwKHoZhippyIzB9ZoS2yaNu55jcWb7giCw
+         3MjAIpi0Hn6Lcf72u37YT0QUjbM2D8JnzelLlvzatHlY/jIx56cWg446FwzonNe0SJkM
+         Dw8vXizqnBDiQpnJSvFpot+eTioB/I7uPoB3dM9/aC1MR55w3JFQ8lQVfVA1z9p6uI9s
+         CPrAmJjdCpoffWn1PpZlA+SM4L2Vc7hi0T4G2hpSHsj/GoGCDVhONEICrpHWCfO/zLR0
+         XSz64d65WeZDdJkRBRsVEd5qeo3YDBrjxPn5N1whznonKNE0CLHUtwgBbH7i9gW8478o
+         EHWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797016400; x=1797621200;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JpHU9Uot7FP81ah8BZ4cjm+vwJcgyzPIOwDfapgUMxQ=;
-        b=h0iLejpjccbiccA8974rheXdNk+OQ3b/0kOB4mJaYd7MsnMyR8zN2IGd3ggRbzLfJF
-         ZtC/+Biu5xhUPLyvDIMhV4D1S6SPND5caO9JxR2ZtWINmB3id7bWG8+6u5cniL2SsAin
-         FCREiPllqorXm1sifbCvnz4aU1/Wq3DgisTrgNPRAWXty8umvpX5CDpW13RqX4pBaV7V
-         oJzxwa4pdOD226PXwMKDDL0rMtuf72gqGEOZhNO+DOG0KTQYaSYcP0LjnbmtN++s5uDv
-         idmdotu24xKQRSW5xQ7Kgcu1GS+fCvAGDwhuPEJB77KxooqGtCYQumNCiSxgmaALSI/0
-         lrlg==
-X-Forwarded-Encrypted: i=1; AL+hErF8nMpFF5fwAVYDbFobKnRHWxBAWdys2bg7bNjbUKCuc1FM4rppQpbNS0ejwsrzrB7JBM0na2dgwrgieBk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHUOVM47vmnnyro1Zn5Vj2rfmzZzasnGMELuScKHCYAHf9yBuPL
-	d3ZS4w6zuKtNMjBkJpGM1ujdgouV3nBMo2nCQevvzjFb3LZf8GiiOX/UJPxtes8MUxkib6Gmc6u
-	R9gVocmZjBSn62I43sPds1g==
-X-Received: from pfbgo14.prod.google.com ([2002:a05:6a00:3b0e:b0:88f:9775:7fcd])
- (user=ericchancf job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:3843:b0:3ac:9669:8461 with SMTP id 98e67ed59e1d1-3b8c27fd982mr1848239a91.15.1797016400000;
- Fri, 11 Dec 2026 11:13:20 -0800 (PST)
-Date: Fri, 11 Dec 2026 19:13:15 +0000
-In-Reply-To: <20261211191316.1122535-1-ericchancf@google.com>
+        d=1e100.net; s=20260707; t=1797016482; x=1797621282;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Yefqb8nzn77navGspQej3rBj1uIcYJ9N2P5NVOCMOrk=;
+        b=MJu79anEMxpXdcUzxA9I0grhWnDKjtv/eYqxKqudpdHRKTasPTS9nGsqCSerfzZBnW
+         BApYn4ylWWsDNBtVZm/g0VMp7KZOAkYE1XPLsrgVKbQYyyZ0aWN6MeJQHu2fN7PVLtag
+         pyX7f8rNn81VI52v6b2eNOvDo8ZNidZg8HIZdd1lKP7+ZkwPmnFi5qxbo5Qs2494TT2g
+         d33Y5oiyR3a9LApYHdAbWW1y7u2K3ghXY7sn0rhAYxMYdVCmNgplkR4ed7YL3KcXkEA/
+         6MPoNwwF/bwtoVHtX/S1cYeyIlbQUDOJxmED639YitqqGQ07fAZcqlSvNnKuzLV/o1/q
+         Atdw==
+X-Forwarded-Encrypted: i=1; AL+hErEnR+OBg5IsQGcu+ShgE92UYSownhT2i5N6RfQuMSLXYbVWaC41psoXxuERmixIfkAYyr/CUHhuzqR/d7U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHW/R7abvYwkBO8x56X6fcwNH2wtzalg2Aaqj/ZIsBldBvFYEcN
+	/Y8I6Zh86sL/L6PBwAhMHPh7lX3cMio4uwg9rhrrxUUt/mz73PuvBSuL9SGEvcWA8dK/GAmSWmY
+	KBg==
+X-Received: from ejbcw3.prod.google.com ([2002:a17:906:c783:b0:c55:865d:94c9])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:86a2:b0:c52:1643:f81c
+ with SMTP id a640c23a62f3a-c55e9da1603mr21105566b.5.1797016481448; Fri, 11
+ Dec 2026 11:14:41 -0800 (PST)
+Date: Fri, 11 Dec 2026 20:14:18 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,46 +78,171 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261211191316.1122535-1-ericchancf@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211191316.1122535-2-ericchancf@google.com>
-Subject: [PATCH 1/2] dt-bindings: arm: coresight-tmc: Document ETS configuration
-From: Eric Chan <ericchancf@google.com>
-To: Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: Mike Leach <mike.leach@arm.com>, James Clark <james.clark@linaro.org>, 
-	Leo Yan <leo.yan@arm.com>, coresight@lists.linaro.org, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Eric Chan <ericchancf@google.com>
-Content-Type: text/plain; charset="UTF-8"
+X-B4-Tracking: v=1; b=H4sIAItLHGsC/4WRTW7DIBBGrxKxLhUzBmyy6j2qLACPXVTbuOBYr
+ aLcvSRxlSxadYUG6b1vfk4sUwqU2X53YonWkEOcSoFPO+bf7NQTD22pGQrUAFjzd5vtxOcYciy
+ P7Slz30nXKO9qITUr4JyoC59X6evhVif6OBb3cvu8q0vSj7ggfKRxjnHgibId54E4WaXBWdKau
+ v0K7LGtjUXRbE1dDGsiOwzRc2gdeYHYClB/kSAeyOO0DbWON4OUle7a2hmr4F9DnJcw3tPRgEX
+ lQXWaNtbZTNzHcQzLfqdJNA1UoEGZClsjK9mWPGdq8mhEI50io71il/29hbzE9HW9UXFdFrhND r+dYwUuuHao0QJJj91LH2M/0HMJZ4fz+fwN13tGf/UBAAA=
+X-Change-Id: 20261127-kasan-poison-pages-cf4b85cb7046
+X-Mailer: b4 0.14.3
+Message-ID: <20261211-kasan-poison-pages-v2-0-8f41913b6705@google.com>
+Subject: [PATCH v2 0/4] kasan: introduce page-granularity poisoning API
+From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+To: Andrey Ryabinin <ryabinin.a.a@gmail.com>, Alexander Potapenko <glider@google.com>, 
+	Andrey Konovalov <andreyknvl@gmail.com>, Dmitry Vyukov <dvyukov@google.com>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>, 
+	Harry Yoo <harry@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Jeff Xu <jeffxu@chromium.org>, Ryan Roberts <ryan.roberts@arm.com>, kasan-dev@googlegroups.com, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	"=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-Document the Embedded Trace Streamer (ETS) configuration alongside ETB,
-ETF, and ETR in the Arm CoreSight TMC binding description. Like the
-other TMC configurations, ETS uses the existing arm,coresight-tmc
-compatible and is discovered from DEVID at probe time.
+(Based on the mempool fix [1] and the __kasan_vrealloc() refactor [4],
+ itself dependent on other fixes [5] [6])
 
-Signed-off-by: Eric Chan <ericchancf@google.com>
+This series aims to improve the performance of KASAN_HW_TAGS by taking
+advantage of page-granularity tagging routines which arm64 must support
+to service userspace MTE. It introduces the kasan_[un]poison_pages() API
+analogous to the existing kasan_[un]poison() but which operates on page
+aligned ranges, a common use-case in KASAN.
+
+As *_pages() calls are backed by the pre-existing poisoning API when not
+supported by the architecture (or outside of HW_TAGS), no functional
+changes are expected outside of HW_TAGS+arm64 i.e. MTE.
+
+For now, this series adds all of the necessary piping to enable KASAN to
+use the MTE page tagging routines, but does not yet connect the two, as
+the routines are being simultaneously introduced [2] and optimized [3] on
+the arm64 side. A later commit will bridge this gap.
+
+To motivate this change, here are the speedups I measure (see [3] for
+methodology) when comparing tagging (and clearing) one warm page with
+the optimized page tagging routines, compared to hw_set_mem_tag_range():
+
+ (cache=3Dwarm)    kasan_poison*(init=3Dfalse)    kasan_poison*(init=3Dtrue=
+)
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D =3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+[SoC:CPU]Model      DZP=3D0         DZP=3D1         DZP=3D0         DZP=3D1
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+[G3:3]A510       1.17-1.22x      1.33x         1.14x          1.33x
+[G4:3]A520         1.16x         1.58x         1.15x          1.40x
+[G5:1]A520       1.12-1.15x    1.21-1.22x    1.08-1.13x     1.36-1.37x
+[G3:7]A715       1.25-1.28x      4.17x       1.22-1.37x       4.17x
+[G4:6]A720       1.29-1.37x      4.32x       1.36-1.57x       4.32x
+[G5:4]A725       1.33-1.52x    4.27-4.31x    1.42-1.56x     4.26-4.30x
+[G5:6]A725       1.42-1.57x    4.21-4.27x    1.43-1.49x     4.22-4.26x
+[G6:1]C1-Pro     1.14-1.22x    3.63-3.93x    1.14-1.21x     3.79-3.95x
+[G6:5]C1-Pro     1.21-1.24x    3.89-3.91x    1.13-1.20x     3.90-3.91x
+[G3:8]X3         1.23-1.24x    4.20-4.25x    1.24-1.25x     4.20-4.22x
+[G4:7]X4         1.26-1.30x      4.25x       1.36-1.37x       7.74x
+[G5:7]X4         1.27-1.32x    4.23-4.25x    1.36-1.37x     7.73-7.74x
+[G6:6]C1-Ultra   1.49-1.50x     26.66x       1.49-1.59x    26.65-26.66x
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+As the page functions are out-of-line (a branch being likely negligible
+when poisoning a page or more), this also has the added side-effect of
+shrinking the callers. Using bloat-o-meter on defconfig + KASAN_HW_TAGS:
+
+  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+         Function                        Clang 21          GCC 15
+  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+  __kasan_poison_pages                 204->104 -49%    252->128  -49%
+  __kasan_poison_slab                  304->208 -32%    348->196  -44%
+  __kasan_mempool_poison_pages         368->264 -28%    432->336  -22%
+  __kasan_mempool_poison_object        368->380  +3%    616->512  -17%
+  unpoison_page_alloc                  332->280 -16%    416->280  -33%
+  __kasan_unpoison_vmalloc             772->920 +19%    916->1016 +11%
+  __kasan_unpoison_new_object                    +0%    156->172  +10%
+  __kasan_mempool_unpoison_object              =3D +0%    680->688   +1%
+  kasan_poison                           (inlined)              -
+  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+and unpoison_page_alloc gets inlined into __kasan_mempool_unpoison_pages
+by Clang. The increase in *_vmalloc() is the result of the last commit
+of this series, which splits whole pages to kasan_unpoison_pages() while
+leaving any sub-page tail to kasan_unpoison().
+
+[1]: https://lore.kernel.org/linux-mm/20261201-fix-mempool-resample-v1-1-79=
+bdf0278f68@google.com
+[2]: https://lore.kernel.org/linux-arm-kernel/20261201-mte-page-api-v1-0-5e=
+38d19462ea@google.com
+[3]: https://lore.kernel.org/linux-arm-kernel/20261201-mte-page-optim-v1-0-=
+322b9e4096c7@google.com
+[4]: https://lore.kernel.org/all/20261211-kasan-optim-vrealloc-v1-0-68e5ef3=
+71b1c@google.com
+[5]: https://lore.kernel.org/all/20261211-kasan-fix-unpoison-vmalloc-v1-0-e=
+d7a0adbd1cd@google.com
+[6]: https://lore.kernel.org/all/20261211-kasan-fix-vrealloc-v1-0-609635090=
+743@google.com
+
 ---
- Documentation/devicetree/bindings/arm/arm,coresight-tmc.yaml | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Changes in v2:
+- Rename the helper to poison_page_redzone(), as Andrey recommended
+- Drop the PAGE_ALIGNED() check in __kasan_unpoison_vmalloc() since the
+  parent series [4] now removes the only non-page-aligned caller.
+- Link to v1: https://lore.kernel.org/r/20261201-kasan-poison-pages-v1-0-6b=
+262a1e4c2f@google.com
 
-diff --git a/Documentation/devicetree/bindings/arm/arm,coresight-tmc.yaml b/Documentation/devicetree/bindings/arm/arm,coresight-tmc.yaml
-index 9dc096698c65..90946d07d99a 100644
---- a/Documentation/devicetree/bindings/arm/arm,coresight-tmc.yaml
-+++ b/Documentation/devicetree/bindings/arm/arm,coresight-tmc.yaml
-@@ -21,8 +21,9 @@ description: |
-   sink.
- 
-   Trace Memory Controller is used for Embedded Trace Buffer(ETB), Embedded Trace
--  FIFO(ETF) and Embedded Trace Router(ETR) configurations. The configuration
--  mode (ETB, ETF, ETR) is discovered at boot time when the device is probed.
-+  FIFO(ETF), Embedded Trace Router(ETR) and Embedded Trace Streamer(ETS)
-+  configurations. The configuration mode (ETB, ETF, ETR, ETS) is discovered at
-+  boot time when the device is probed.
- 
- # Need a custom select here or 'arm,primecell' will match on lots of nodes
- select:
--- 
-2.56.1.987.g2ec0ab4260-goog
+---
+Pierre-Cl=C3=A9ment Tosi (4):
+      kasan: rename kasan_[un]poison_pages() as hooks
+      kasan: add page-granularity (un)poison helpers
+      kasan: factor out __kasan_unpoison_vmalloc redzone
+      kasan: unpoison vmalloc with page-granularity
+
+ include/linux/kasan.h | 24 +++++++++++-----------
+ mm/kasan/common.c     | 27 +++++++++++++------------
+ mm/kasan/hw_tags.c    | 32 ++++++++++++++++++++---------
+ mm/kasan/kasan.h      | 56 +++++++++++++++++++++++++++++++++++++++++++++++=
+++++
+ mm/page_alloc.c       |  6 +++---
+ 5 files changed, 108 insertions(+), 37 deletions(-)
+---
+base-commit: 6e088131615932d9434d443b97ec29084b5e96c5
+change-id: 20261127-kasan-poison-pages-cf4b85cb7046
+prerequisite-change-id: 20261127-fix-mempool-resample-ea561bae66ef:v1
+prerequisite-patch-id: 8a69d42122d2f974d453d4c71dca7859b4a41c7c
+prerequisite-change-id: 20261208-kasan-fix-vrealloc-1dbec022d015:v1
+prerequisite-patch-id: 82fec4ea623d82ebcf877c56270a2d5107b65508
+prerequisite-patch-id: 06285ba09968d5a396a8fdbdd011b07c4b9e7d2d
+prerequisite-change-id: 20261210-kasan-fix-unpoison-vmalloc-4436fd7b9a51:v1
+prerequisite-patch-id: 82fec4ea623d82ebcf877c56270a2d5107b65508
+prerequisite-patch-id: 06285ba09968d5a396a8fdbdd011b07c4b9e7d2d
+prerequisite-patch-id: 86731ab96f62280cb6679499dcb9d1faf28ee7be
+prerequisite-patch-id: 954ac20083eb325bf20db6781b808859321b95ef
+prerequisite-patch-id: e262535378b888c696b738dc90125a805300c61f
+prerequisite-patch-id: 8759d9b27c7f09d2b354ba73ec7dfba1eb91d4d3
+prerequisite-patch-id: f095873f0c94dda30c3c6275d94ccae244194b4d
+prerequisite-change-id: 20261210-kasan-optim-vrealloc-291a25c15f6e:v1
+prerequisite-patch-id: 82fec4ea623d82ebcf877c56270a2d5107b65508
+prerequisite-patch-id: 06285ba09968d5a396a8fdbdd011b07c4b9e7d2d
+prerequisite-patch-id: 86731ab96f62280cb6679499dcb9d1faf28ee7be
+prerequisite-patch-id: 954ac20083eb325bf20db6781b808859321b95ef
+prerequisite-patch-id: e262535378b888c696b738dc90125a805300c61f
+prerequisite-patch-id: 8759d9b27c7f09d2b354ba73ec7dfba1eb91d4d3
+prerequisite-patch-id: f095873f0c94dda30c3c6275d94ccae244194b4d
+prerequisite-patch-id: a3eccb84020f9ed35d64c16a58cab5a87a6575ff
+prerequisite-patch-id: 343c72dbbb6e017f0d7507fb95086c357f38e0ff
+prerequisite-patch-id: c239de57dc2c455a956d030df69de55ab1afa9c1
+prerequisite-patch-id: bb7c09a5c1cae5cf5ca766bdd1dcd16e0c2cbb8c
+
+Best regards,
+--=20
+Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
 
