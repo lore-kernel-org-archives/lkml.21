@@ -1,110 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.24
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796995019;
-	b=0s+dExrKM00MO1X/p3Dtx1zLqF0kNGi8BIKuCup9YCD2Px1ap3PlbqVxCDykz/2UVIkp
-	 Q+MInRfoJ7+pRaXpbMLGfYFtL4fNgKtl9NLoABGPynRoFA8NgVi2ka2++8ORnCv2oGUlI
-	 CrqR50mAmMLND76byAXDw+HlWdKAoL14zLsmoLUVLA/ZIJJuJGqkAiI+kBORyQ7mUEkEa
-	 Ghwr8264ZhEAFDHEUiUFZaRFzaNMnSrMx8CR+xEm8uy1DBK6xN3oPNUj3xSHCnTUzhuQs
-	 XIu1G8q8abrbrw40Ytgb18Zpu1wjx0Oa9clTz/pQ9VhlT0WKw71w8Uh01k5OaRhf+Iw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995019;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=0SruwUIo9TfAwGG8C3ASIvGdvB2aJgNc8jUwz+VNhdg=;
-	b=ixQMOXU5dIuxiLEfSYi7O2VyZ557BSYjKyThE0xS3UW5sTdSb4vOQIP3uKkDd2TsXQBV
-	 7bTgQkhkn99CSLWoJ5acLDRCGiLHw6hudhm7nY5N9VHtCq2ITsr3SncblTJPnVKtd2MBc
-	 3dGSxX7xMx7kTKceYrNlUPNk5loX1w47171jNvMX0EOzs37q20sHCOW+05fsVFPiPtD/0
-	 x3XtXewORSB64Ed+MeYKAIHHFgza70xPE2+1GuHD1j9Q+AWVRdqJR1j2rcPMJA+oGgbZd
-	 +c0St/fBQ3wfieQtrAwmzituQ7gvPtMo3ZApMgGDF4j7bWXJYJ0JfZB8eJSCtPzGwwA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="A7EzlK/V";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.24
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012024.outbound.protection.outlook.com [52.101.43.24])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796995042;
+	b=ZIVZ6mZsq9lcUSrCyWlRXDvbGXp4/75nW14lh9R+QgX13xUJAEWGQiPgtuBX+RKNe9C3
+	 fB9ZLKfRwO0FBdFsf2dEVSpZAMA6kd/rCHCmT/HzOctMg8fPdti5s+tTvx4p50AjvIInP
+	 y+o/rTVr3ATVsTN8J1rcpIN908EuWgXLPel+u0uKPl+UelO0Ueegm2gIyO9D8twLbekJN
+	 ayiPo2kSMqDiNtOhpxa/SEPlvGKWk3vMSr7zpC0qdeSMtYdPcOjHKuvmyoIobFREgUaaI
+	 71cjcmNsF4jsjLye/j4VR8tzmeAy1G4/ttm6d98nUrV6DPmFqDJnZJkmL5gcUsJw6YQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995042;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=k5DYAN3t293ngJWbt1IpXSdu1YQ/3FCaWMVTscDCzLY=;
+	b=p7OfhZeWXnWU9ILbJrXbS7CjW1oHga+0LeyJII8msSUmP1W5cXLyXqwgJmfMy2G1tYCg
+	 TmQBlbjYIIfCp6CrIjTWFamWdeW/Jk1ETAmwt3CFDI+e16L0XoxfskUg7YEsy2F1zS+Kj
+	 5hf2Pck4PryBq6k1PV3rlYZAab+HhiILDAWdKTqmSwViB6YFDX4KH2+V/ljRgVSknjPA5
+	 O5Q18xwnZ5Vi9dR8TVf1yGJlYNTMrskcSXm1xxSxiuDi176BfE2AKdtHhDtkydzZdHosL
+	 eL+R0EzFQGudau7hS/SfpJLMZZIbayGKYEQLioBEpNnh0FIqSrzbcdGuQPBaskQe+ZQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CMmCNuDu;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dz5xDPyv;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42272606A681
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:16:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42272606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB1B3606A680
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:17:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB1B3606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=A7EzlK/V
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=yRAIM19W9cpdOj3RgNEvPzVBQJEKi3dd7Sw1qYUw+JDpOcwlm6QULDcSxJCpKR6qQKotbDiirtN9eI9GzrwCkiUFEz9zEbNwZggNZnFLgbZRApnmhSyl3qtjnT33DM4/Ric1EXCClwKtplSvM9OsVZyODrgYd+QWsFnG1VIFvPYkuQdBGxiuf6AABbrYnmJVVs4+7uJ/eS6QnhZqCIWuLzcPKCh1tAPFVwCVaK/LLnXxO455wwENuNeQxjmWgzB1WHRMLg80irlbEHpClJLrJRXbNccCnmQmXkOzF+zHeJjQgGBOPuaJKh1CBXcgpzMoF8JhRSkQ7g9XrK+z8q9J4Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0SruwUIo9TfAwGG8C3ASIvGdvB2aJgNc8jUwz+VNhdg=;
- b=fb6CX8ymbqWMiakIyDoADlln4MM6SzOXDMEAmE7thuB07GJpDwRKSYj9l/96Dp5i0tHRPejAZUU9Ajr74wznXquSWOMdqGZ0S8QOUCBOuLCm1oocqiyc7N1oz6XFOUV4lSa1CnMB9kCqtLv2FKZIXPdfRfGxUfB662T0XSq+Vka++9UM/pmUQtF282bV5kK3Pt+NznrscRDLl7XBBCoQ5Rf/aLBo5jFbM1XokbNPGMVLOXLfbkMH+eUcJQ3EfBBJp7E2HjB02zS5c0ijBCJr5hnJ3q6n9TYF9y768GKDdLxJhEfbAD2IByVGm8jUgRqQCqLgivcB9fuAluW9RpuOVA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=linux-foundation.org smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0SruwUIo9TfAwGG8C3ASIvGdvB2aJgNc8jUwz+VNhdg=;
- b=A7EzlK/VbOWsz4QDRqJliTElKiOFVgG0fhBFXoddk45wdcT1b7ykEfId7fInKdKyLvTEZka888ZXfBDPs7CH2392j0bqSih6hTMkbtNjHrBKcTJPNQVIbgZ8qFRCCjo9IlXgZUUmeqK4/A/+pDGKHIsEF4vCN1lBJKdzNalF88s=
-Received: from CH0PR03CA0234.namprd03.prod.outlook.com (2603:10b6:610:e7::29)
- by PH9PR12MB677494.namprd12.prod.outlook.com (2603:10b6:510:412::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 13:16:53 +0000
-Received: from LV8PEPF0000005A.namprd02.prod.outlook.com
- (2603:10b6:610:e7:cafe::5d) by CH0PR03CA0234.outlook.office365.com
- (2603:10b6:610:e7::29) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Fri,
- 11 Dec 2026 13:16:52 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- LV8PEPF0000005A.mail.protection.outlook.com (10.167.245.135) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 11 Dec 2026 13:16:52 +0000
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 11 Dec
- 2026 07:16:51 -0600
-Received: from pankaj-M75q.amd.com (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Fri, 11 Dec 2026 07:16:50 -0600
-From: Pankaj Gupta <pankaj.gupta@amd.com>
-To: Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka
-	<vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>
-CC: Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
-	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, "Kiryl
- Shutsemau" <kas@kernel.org>, Tom Lendacky <thomas.lendacky@amd.com>, "Farrah
- Chen" <farrah.chen@intel.com>, <linux-mm@kvack.org>,
-	<linux-kernel@vger.kernel.org>, <pankaj.gupta.linux@gmail.com>, Pankaj Gupta
-	<pankaj.gupta@amd.com>
-Subject: [PATCH v2 2/2] mm/page_alloc: do not accept memory proactively before watermarks are set
-Date: Fri, 11 Dec 2026 07:16:48 -0600
-Message-ID: <20261211131648.280549-3-pankaj.gupta@amd.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261211131648.280549-1-pankaj.gupta@amd.com>
-References: <20261211131648.280549-1-pankaj.gupta@amd.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CMmCNuDu;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dz5xDPyv
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pA901473768
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:17:19 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=k5DYAN3t293ngJWbt1IpXS
+	du1YQ/3FCaWMVTscDCzLY=; b=CMmCNuDub9AqSomW4i5EduXCSG7EUij9ETkr8I
+	uMrINtT9KMiIno7o4mdciacYpRDIRgYyYKVhGFwslK+WbnKu5ZGGbxctmAoJuX5D
+	XWkDZRCbjAbNoujKSP7rd0+kQodatE5/KPnm0R6RmwXJLhOCFjUcrqny+RKpB8c/
+	ZKCW5T4M724p+XBhFdu3M1hJr0/5BUJS6jNKHPs6m1YRw0swL+D2brxrYkdm7O7u
+	n1wZaY7gqH4OOSuSAy8JOhbg/7v3ON04H8fVRV+OGrWHlRhj2AN3/zTIq7V52mLA
+	X/4coM1NwKv84MwFippQPxFA9N1weAw2a+z9S4LCHCIVRW+Q==
+Received: from mail-ua1-f71.google.com (mail-ua1-f71.google.com [209.85.222.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbtf1cmd-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:17:19 +0000 (GMT)
+Received: by mail-ua1-f71.google.com with SMTP id a1e0cc1a2514c-990ca9607c3so517111241.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:17:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796995038; x=1797599838; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=k5DYAN3t293ngJWbt1IpXSdu1YQ/3FCaWMVTscDCzLY=;
+        b=dz5xDPyvsZHP0f50n8gsXRZGg6FSP3h4PuTh6/T/lhqN6Fx7Z1IunL7gYF3QCOt/Nh
+         mnQYjG/Vd/cfKHrefRxGeMcra23+9kN6WHIjWhY0PItA2WhCBli2ThZGU/F8uliXGIzE
+         WyYP5GA0HhmAgWbIhS9ccRMpnY2N4L3933Hl6EIZ3e7t3Rad1r1kR1Nj2ocTeTp2dZZj
+         Giwn01jOxSM/J7JqGUqJUmwajf/PeTZGCE8XwHcphPXrCFjmjarPds46os1DipBbjA+y
+         6Ys2fKOP6QnWnhyysExBcGkdInNonibr85aGbc1zRGtgmsdQ6GdiH3lW2XO1TK7i3ahI
+         zwZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796995038; x=1797599838;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=k5DYAN3t293ngJWbt1IpXSdu1YQ/3FCaWMVTscDCzLY=;
+        b=YQM8hUSUkkGt9KO/tPOzB57c57p5LUDCgCC4msqxvqH4gOzH5/TB1vHUiwv2QoRCA8
+         XD1HnvTF95sjvCVOWNExwMY38PE9QJ1iWwYa64RpFBW7H2/a2cb2nUG4nVdzycQzQ/Y6
+         Tpn22JpGzknQVDv9ONSoU4PnzVMBckSY7W6TDnH+lWBejuYXgGQzTm0wpP2wUo5/LEUO
+         4QFAzi9n8T+iJsI5zkv3emi6YNn8rbrZ3FDhcDlBnjyYzXgG+/WhLd562H+EmzGNoU18
+         yVPP8lzkZpc0S2edfF/PjKcXZ225vInX19pNQ64ufgXINM4PhJZjsf8cy/uerC6vCfG7
+         0DGw==
+X-Forwarded-Encrypted: i=1; AL+hErGDH7ptIbPCl7HnrMKJWMwgLkK2oqAGILarrbg2q50AEBh3naizIvfI0CQdz//DUvkcLth3FJGonRDguD8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEnxW7OSUFYJc/cPxaSE53VN+gnVHMJb66UZ53Wvm1ppkhJOSl6
+	eS6nVasGUUr7BLcXkiu8qwSzSPTktP1DVZJSZyTMJsDmUIxTLKNmaFeB7syqcqHt9N5vcDqnENo
+	nVnMFnyy1tW6RB7mDNoNpaCeABip9KUPWAzTyQRxzR/W3fD8zp/AGGC5EOg9Vh1fcwsA=
+X-Gm-Gg: AZFdTZezd9ktEYdpDDOUOgF+YUEjCqowrSHUFVaV0V/ehisyz9uLQsLf5GjEzdtJkxn
+	SMIr0GTzCvHd98AjRPJp9csykiWPiF20YCFrJX+tk5OdelTAk9RzNvZI+ClDkNgRSXZYM/KQc2z
+	2PxmDS3KXBW2PD3pB5u5o9o2i0prdj+gEWFfeDw13pgZfLGIJT81v/UuYA/XpgmCFRnVYPkxMcv
+	xhpS+HEPo6ycMEIVzjzPXi/BBGvUypl8821jg7nZrTY55/o5qAxEQ/02bWqBQ5prScUqbndPJy/
+	vF2r2msLCCozCl4t+pj04WciO0ldHjy9OBFqkekkHrWHVq2De/4Vi7qV/SUqeM+dReyAW2m4yX5
+	VBJe9stiCewiTgCucw2W/jhkt7tcJ+AEdguLyN48QDKVMg9KROqhL234+6rwcpxLTeq0gRmnOU4
+	YoHevyZ8W9XVio
+X-Received: by 2002:a05:6102:6a85:b0:7c3:a1c6:7a13 with SMTP id ada2fe7eead31-7db731c229amr2135206137.16.1796995038037;
+        Fri, 11 Dec 2026 05:17:18 -0800 (PST)
+X-Received: by 2002:a05:6102:6a85:b0:7c3:a1c6:7a13 with SMTP id ada2fe7eead31-7db731c229amr2135163137.16.1796995037546;
+        Fri, 11 Dec 2026 05:17:17 -0800 (PST)
+Received: from brgl-qcom.local ([2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c504a14987sm524992e87.13.2026.12.11.05.17.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 05:17:16 -0800 (PST)
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 14:17:13 +0100
+Subject: [PATCH] gpio: shared-proxy: make the module built-in if building
+ the onboard USB hub
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,172 +115,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PEPF0000005A:EE_|PH9PR12MB677494:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3f3cb1d1-7b45-4f98-3834-08df578905c8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|82310400026|23010399003|376014|7416014|22082099003|18002099003|10067099003|261028144727099003|56012099006|261102123227099003|261021121427099003|261022105027099003|261022075727099003|261021123027099003|261026121527099003|261026140227099003|261009223027099003|5023799004|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	qaYwEQs9+dhIIEwlsS9inCA0yQMhJ3m1y9wParDM44iqh1tgGSzjr7FTz98vzmH/YgSoRjbUz48pqyPMSIJETdbHEeslS+zvZ7Ngs2ucqgviy2gBlpHH0Y5FMla8YAP4rZ5RWVL4yPI62S28C1ZoIRVDSOLlM7mleP1LJ0EHJUaaicz3YT1qoLD9jeYXtDc3zV30fpA2CJxZpKeZ7soBcfkMCmNl4vs2xZhYa4I1FWQ08hekYOFJLRcYLCVq8JatWQBrNkweryQynXDDZGrQXO0F9z/HaN95Ty8ZFXEyKm7YtAQO3hzIgNDXEE7oD+eJx1ceZ+E2XnVUwtT6OWJjdypvlN4UoJFAi56nWLGTVWSSlyS7m2ZXrIkkOiAs5HIdle1GgyDwGVSLUuLZXy4RhEYcXSQSEgIeTw2rfghEHg1XOM2MmyE+Sgu85o0sEJ0AXV2Qd2/LQvXkOB8FfZTYlL35IQKlwZ459KZ8qd94SZkkll3HJjUy6uP+Crro1xWZk9jAi4MizGn5rcEDUIIWgi6fAVRv++ZfOwlzC5sRMadkAy+NSyRpCE5e/+B/DhIRCrEz37h8anGcM76z2z0G+mHklNsy+npE/LE+Umjz75Gg/OwDIgUc9x/YJcks1Yz95AYVCxgVjfjvfZvxiLJupDgWlflwPNC3LU57wt9Tu1oW2D/ZMquO6Fj/qEFRY/Eyu2DhfifAyAgwPwQnlltDwg==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(82310400026)(23010399003)(376014)(7416014)(22082099003)(18002099003)(10067099003)(261028144727099003)(56012099006)(261102123227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261021123027099003)(261026121527099003)(261026140227099003)(261009223027099003)(5023799004)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	5E5GFjLkCFuvLN5FtVznAhHeudODSfNZEPVgDUbUtp9AAMrzA0iQqmS+sCDTQIi9q6I8aP6F+Ti4EeU+Jgf2VBmht3iMOuqhL8xF7vkKlsV0+xK4HCgX/HFqiOP7ltpa6eAeszy0EpnxSwik/OLlAI44N31+577vT93Ks3HO1m6sg80ODcWHH39e4Rpgy4zmm8EnBHLuPvHvTnOsEx/yUWwupVIZC+TJYnvynHl1wqntoIKL9tpWor+f6cH8XOxPxErgENKTuH1OS0JJdbV+pc1bWKN2LASjESRp+Xna7ElotJenYitRwcYW3nl5QIYhfEqQf07ado2GCY1K6xvEEN7t8jaNsFeakjMnZtmaBkcKMnjpIK8k7Xl0W2NVeLCCAK7gtgnBzpoyCPcHWlWNXXmK/R9aegJIyXPTy1Z52CZqGDfCg9sWtKny+qHzBTDB
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 13:16:52.8589
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3f3cb1d1-7b45-4f98-3834-08df578905c8
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	LV8PEPF0000005A.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH9PR12MB677494
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-gpio-shared-proxy-kconfig-usb-onboard-v1-1-32a31f744ddf@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIANj3G2sC/x3NwQqDMAyA4VeRnBew1W2yVxk7VJvWMGhKwoZDf
+ HfLjt/l/3cwUiaDR7eD0peNpTS4SwfLGkom5NgMvvc3553DXFnQ1qAUsapsP3wvUhJn/NiMUmY
+ JGrEfhqubkp/uY4TWqkqJt//n+TqOE3lrTx53AAAA
+X-Change-ID: 20261211-gpio-shared-proxy-kconfig-usb-onboard-033518f2874d
+To: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
+        Chen-Yu Tsai <wenst@chromium.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, James Clark <jjc@jclark.com>,
+        Arnd Bergmann <arnd@arndb.de>, Will Deacon <will@kernel.org>,
+        Thorsten Leemhuis <regressions@leemhuis.info>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+        linux-gpio@vger.kernel.org, stable@vger.kernel.org,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1578;
+ i=bartosz.golaszewski@oss.qualcomm.com; h=from:subject:message-id;
+ bh=3nxlWCxLooUTmKwl27xsDnzatdOztsWrhQNrjKbT/fU=;
+ b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrG/fbfh3OZoSMHIK2XP2XxWgg5MqanN53Vk66T
+ wZIWdDGNL+JAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCaxv32wAKCRAFnS7L/zaE
+ wzhcD/0ZfQeIwj9rle1adqI6T/+lUc0gn/aZPMNsa7y9+h/cNDrEveDVBQSxMoDhi8o1e7EcTvC
+ pOq3OmVwJTMVyBH3wJikq7H3JYEYxGpOxg71yjeypybf2C4B2pGM+phuuu5PUjujzJb4J4JgBLg
+ LpMm/MQ/Swk/Zmbz1RXcmYf9+LABADglS8NHXc7nz4I1+WSCz1DQdGgu0R3u8fPa6W3SP2ma3fB
+ npA6KOHXynpXWDPMgFZEkEkMgtChj9A5kPL1qG6Y6QCL658VRVPw/RiLirAZkGjzCGZB1ZrsjVF
+ iLUQ9sHbjXOYd2zjN2x0rlEjBlhCKvKmjvE4fmqpNUHLIOsuW8nC6hEKAQSD7GWfaQXyYNG6V57
+ MzR2VDo2YqsQFXJK+I//RXbUYR0D7y+TRJp8DgJUpaFsmNaVhFULDWMH29veveiGXzOFxHFbAAt
+ ozs/6VsczdDi03r8xSV+yHeFuT4pUePk61jH9uItdtdAoni6QuozStCdfgpuhB//c+pOETPo9Pj
+ tqn1rtUd9a1RTygZOUFs3BS3fq2S4+ehjSPfiG0o+cvkg5PNNEju/ITtdqYkNFZYY+Z0EoIedha
+ iqf0rFT+UtodrSWey2zomglv8ldeGMOdo94srQYjbH2l8j8AavCU4GvuHjB8dgEikBUPJ4tGc2f
+ HqBIKW1N+C0omLQ==
+X-Developer-Key: i=bartosz.golaszewski@oss.qualcomm.com; a=openpgp;
+ fpr=169DEB6C0BC3C46013D2C79F11A72EA01471D772
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1MiBTYWx0ZWRfX5Qv6qDIHbKPV
+ gAD5RueFY30+eF1LVZVBOD8btp69926ZQPjATUvhFSCsUc9OuzNaxsYC9NSVuX/8nVr2YCYBakW
+ y16yEz3AaDzuEFqNWxwtti0G8CN2Nig=
+X-Proofpoint-ORIG-GUID: bTxue-a6z6dGp7oNS-VlEGUZ87EBYRdF
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1MiBTYWx0ZWRfXz0q0pitQTB1p
+ WhxkZ+2r4OFQzqQTVERV0hQwebHVvRWouotNSNAqSHbTfZ40WvPKvihfcChE+Xq9A2Hr5BfybhF
+ 7B4LLpOzJCLV7XXMALdPfmtRWc3qLJ9wp6i/34Cvq9ywvs/P7cO4Akxp6TwjfH+k/h0dCOsOANM
+ Y9pNmf6L978zwZIg3ho+m+fnIFxv6Ibo1wxUQGUJ7o8/TtoNwoOMRTJUn1pVRwH3TcwIzVOihho
+ 2koysZzkn+rjXzBMvvc4KaVfe3Kp7uj75LlFFCam24kbSwfa448kNK7deBL3ufpDyJy+DLyehyk
+ fAeixn/PK8NUxeU2bvx8cjTqVZqNOIWexkNUS67DLqcIFXPLwrmmtTJQLcAoX3WuTcdVb+nxroZ
+ Tsry/EW07ZaOgJsXWUv1UEHx5BA5bg3y97kjIV4y6VCTH5SDiFmZ/64O7EiGvxHgk08QdRJAg+c
+ 9Wqi5HqFmqHcUJ46k3g==
+X-Proofpoint-GUID: bTxue-a6z6dGp7oNS-VlEGUZ87EBYRdF
+X-Authority-Analysis: v=2.4 cv=AOscPQt4 c=1 sm=1 tr=0 ts=6b1bf7df cx=c_pps
+ a=KB4UBwrhAZV1kjiGHFQexw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=VwQbUJbxAAAA:8
+ a=pGLkceISAAAA:8 a=cm27Pg_UAAAA:8 a=EUspDBNiAAAA:8 a=bSWYRtQkPsN6Q-GNILYA:9
+ a=QEXdDO2ut3YA:10 a=o1xkdb1NAhiiM49bd1HK:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 spamscore=0 phishscore=0 priorityscore=1501 impostorscore=0
+ lowpriorityscore=0 malwarescore=0 adultscore=0 clxscore=1015 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110052
 
-Zone watermarks are set in init_per_zone_wmark_min(), a postcore
-initcall. Until then accept_memory_to_wmark() accepts one
-MAX_PAGE_ORDER page (4 MiB) on every call, and it is called before
-every page allocation. So early page allocations accept memory that is
-not needed, which defeats lazy acceptance.
+If the onboard hub platform device driver needs to request a shared GPIO
+manaded by gpio-shared-proxy as its reset pin and the shared-proxy
+driver is a loadable module, the hub driver will enter an endless
+deferred probe loop.
 
-Make accept_memory_to_wmark() do nothing while the watermarks are 0.
-Add accept_memory_for_alloc(), which accepts one MAX_PAGE_ORDER page in
-that case, and call it only where an allocation cannot be satisfied.
+Configure gpio-shared-proxy built-in if the onboard USB hub is enabled.
 
-alloc_pages_bulk() no longer accepts memory and retries after a failed
-watermark check while the watermarks are 0. Accepting memory does not
-change NR_FREE_PAGES, so the retry could not succeed.
-
-Memory accepted before the watermarks are set, SEV-SNP guest with
-19 GiB of memory, before and after this change:
-
-                                      4 possible CPUs    255 possible CPUs
-                                      before   after     before    after
-  CONFIG_DEFERRED_STRUCT_PAGE_INIT=n  3.0 GiB  20 MiB    13.6 GiB  48 MiB
-  CONFIG_DEFERRED_STRUCT_PAGE_INIT=y  1.0 GiB  16 MiB    2.3 GiB   44 MiB
-
-Fixes: 800f1059c99e ("mm/page_alloc: fix memory accept before watermarks gets initialized")
-Signed-off-by: Pankaj Gupta <pankaj.gupta@amd.com>
+Cc: stable@vger.kernel.org
+Fixes: e992d54c6f97 ("gpio: shared-proxy: implement the shared GPIO proxy driver")
+Reported-by: Chen-Yu Tsai <wenst@chromium.org>
+Closes: https://lore.kernel.org/all/CAGXv+5GFRCvWf7ahXyGcQHhth2yyOfGuknV1MM5-L2HjEQ4-Ew@mail.gmail.com/
+Tested-by: Chen-Yu Tsai <wenst@chromium.org>
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 ---
- mm/page_alloc.c | 48 ++++++++++++++++++++++++++++++++++++++++--------
- 1 file changed, 40 insertions(+), 8 deletions(-)
+FWIW this could work as the alternative to reverting "arm64: enable
+HAVE_SHARED_GPIOS for all ARM64 platforms" but that ship seems to have
+sailed...
+---
+ drivers/gpio/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index adba323ba894..524c5c27bc22 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -301,6 +301,8 @@ static unsigned long alloc_stall_warn_jiffies = INITIAL_JIFFIES;
- static bool page_contains_unaccepted(struct page *page, unsigned int order);
- static bool accept_memory_to_wmark(struct zone *zone, unsigned int order,
- 				   int alloc_flags);
-+static bool accept_memory_for_alloc(struct zone *zone, unsigned int order,
-+				    int alloc_flags);
- static bool __free_unaccepted(struct page *page);
+diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
+index 221f48e6c27681e7c750fd8dd60f0b72240feac1..b9fc4c1891268c2704159da30cbe27ca268b7260 100644
+--- a/drivers/gpio/Kconfig
++++ b/drivers/gpio/Kconfig
+@@ -2224,6 +2224,7 @@ config GPIO_SIM
  
- int page_group_by_mobility_disabled __read_mostly;
-@@ -3927,7 +3929,7 @@ check_alloc_wmark:
- 		if (!zone_watermark_fast(zone, order, mark,
- 				       ac->highest_zoneidx, alloc_flags,
- 				       gfp_mask)) {
--			if (accept_memory_to_wmark(zone, order, alloc_flags))
-+			if (accept_memory_for_alloc(zone, order, alloc_flags))
- 				goto try_this_zone;
- 
- 			/*
-@@ -3964,7 +3966,7 @@ try_this_zone:
- 
- 			return page;
- 		} else {
--			if (accept_memory_to_wmark(zone, order, alloc_flags))
-+			if (accept_memory_for_alloc(zone, order, alloc_flags))
- 				goto try_this_zone;
- 
- 			/* Try again if zone has deferred pages */
-@@ -5316,6 +5318,7 @@ retry_this_zone:
- 	if (unlikely(check_retry_zonelist(zonelist_iter_cookie)))
- 		goto failed;
- 
-+retry_pcp:
- 	/* spin_trylock may fail due to a parallel drain or IRQ reentrancy. */
- 	pcp = pcp_spin_trylock(zone->per_cpu_pageset);
- 	if (!pcp)
-@@ -5337,6 +5340,12 @@ retry_this_zone:
- 			/* Try and allocate at least one page */
- 			if (!nr_account) {
- 				pcp_spin_unlock(pcp);
-+				/*
-+				 * Unaccepted memory counts as free in the
-+				 * watermark check, but cannot be allocated.
-+				 */
-+				if (accept_memory_for_alloc(zone, 0, alloc_flags))
-+					goto retry_pcp;
- 				goto failed;
- 			}
- 			break;
-@@ -8052,13 +8061,8 @@ static bool accept_memory_to_wmark(struct zone *zone, unsigned int order,
- 
- 	wmark = promo_wmark_pages(zone);
- 
--	/*
--	 * Watermarks have not been initialized yet.
--	 *
--	 * Accepting one MAX_PAGE_ORDER page to ensure progress.
--	 */
- 	if (!wmark)
--		return try_to_accept_memory_one(zone);
-+		return false;
- 
- 	/* How much to accept to get to promo watermark? */
- 	to_accept = wmark -
-@@ -8076,6 +8080,28 @@ static bool accept_memory_to_wmark(struct zone *zone, unsigned int order,
- 	return ret;
- }
- 
-+/*
-+ * Accept memory after the watermark check or the allocation itself has failed
-+ * for @zone.
-+ *
-+ * Returns true if memory was accepted and the allocation should be retried.
-+ */
-+static bool accept_memory_for_alloc(struct zone *zone, unsigned int order,
-+				    int alloc_flags)
-+{
-+	if (list_empty(&zone->unaccepted_pages))
-+		return false;
-+
-+	/* Bailout, since try_to_accept_memory_one() needs to take a lock */
-+	if (alloc_flags & ALLOC_NOLOCK)
-+		return false;
-+
-+	if (!promo_wmark_pages(zone))
-+		return try_to_accept_memory_one(zone);
-+
-+	return accept_memory_to_wmark(zone, order, alloc_flags);
-+}
-+
- static bool __free_unaccepted(struct page *page)
- {
- 	struct zone *zone = page_zone(page);
-@@ -8107,6 +8133,12 @@ static bool accept_memory_to_wmark(struct zone *zone, unsigned int order,
- 	return false;
- }
- 
-+static bool accept_memory_for_alloc(struct zone *zone, unsigned int order,
-+				    int alloc_flags)
-+{
-+	return false;
-+}
-+
- static bool __free_unaccepted(struct page *page)
- {
- 	BUILD_BUG();
+ config GPIO_SHARED_PROXY
+ 	tristate "Proxy driver for non-exclusive GPIOs"
++	default y if USB_ONBOARD_DEV
+ 	default m
+ 	depends on GPIO_SHARED || COMPILE_TEST
+ 	select AUXILIARY_BUS
+
+---
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+change-id: 20261211-gpio-shared-proxy-kconfig-usb-onboard-033518f2874d
+
+Best regards,
 -- 
-2.34.1
+Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
