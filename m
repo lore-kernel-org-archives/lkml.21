@@ -1,100 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796951225;
-	b=IWBcbYTh55w2t3FvUbd9pVNL2EMuxnuqyKVljBxjEhhyG6nPL/U9gHpqNlE4CYwBndQI
-	 XXRrogPPdvFaaP2nBzmx71g3V7Sj4raA6KUxMPocXhQ6lpCROOTBq9yY89dgIdBNPXzGI
-	 BXvbkvO8N+kZas4sExGLe5qZUZgxXAmhQDv3pQJJ0IWzFEKWQNQeERjBHeKCvhAeOsZCe
-	 m7+SQ0o69RKNUIaxKeiL2RsulYFs8tUGmpQ4kt8XXTppQe5gMzg20w2GYaP3dGFynBaGO
-	 jnwtFQvYf58Jv7iRcJMehbjSLWfJ6iLnG0XwK6HmcISKL7x04AcUnbjV6TBCN7uY2GQ==
+	t=1796951274;
+	b=TTbCj7RTKJQTGd/MSfa+Os7Vd+pVUTbRJBjsdNThCuZIcuZLvlXRECviCbDKTVrOeZKw
+	 MpCKpEiYqU8h1nSxhEcrYuiKQJKCYemf80vvbyn7QIhtQlBUqIN0lMpjNCz/TcLeme00r
+	 hCGnX5zjvVvOKmMajPMg7BROWO3qTjQSmcbUinweklNwHZCgI2aJTW+aofcZH/8+Wur1q
+	 brrC9uLe+EaIvcuBPqN2NMKwYgd9vwcLL//eoYD00wdAOAowT5k/MYUFX/uB28NTXLrRs
+	 lhJMPmiMLbJWbqhDjTNob0dzc63xNSjCBS7KdWqboyJ4YgL8BgxKlAMo7JVfJeSMBMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796951225;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=4ODKe/vg7aoDAUsg7V5HLDBZ5ly10egehI/UdaNxbUo=;
-	b=rubNfMMMuNZJDKR3tbC4gdr4eRn/iin96myxXJuGfPfFkqHa28CBbpPc0Fa8dTYv+QbW
-	 GQbjcvygELnagyJ2F3X23NR2MT27MJJujbWW3ubgplruoWZhTI1Rg/lmRcG0Wskb29zHD
-	 yxCh6fv6p+eYcT8twkDnRly8aQHokX6il3ksqKEByw4z94QfUnuAKKF/NQfnEeCD1iFIM
-	 UdrxHZWmld0ZbjkeGzGQI5XlDl1g9vdRXXjtVbMPMg6I19oT7kQc+ExKnfd+/n6i/VbpG
-	 pFNQB4hNCDF/eW/PVgYhCD7RNV/u8kBGjeNRl4WuV7/PpVxbFs9R4O2JfPyXSnMmFaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796951274;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer;
+	bh=dCHUPYLJN1+pApv0wak+OCccmrLGQelBLXfMtc/AAEk=;
+	b=irwvu3hFn1PbTp01pEeFPnn4AxCvz2SCTjOcxYGtrmPwI4/12m8JaVRcxj5d6vU2Je/2
+	 8bHNmviw75U2gMdMhjI6aMYnwQQEASZiuPqpulZWjj8xqZrL30r4uXV47aBx6tnxFFHth
+	 2w+9ysKPgSJW2SDjyGwPCJ2PZ/hicG3j+swBv2V5p3WjDkIaVh0/15ST9jmf1AF2HuoaT
+	 4tolnUwkPzk9udrFFNbNLBa5Iq4NTbNtIACFc2B+KlOur2H1yUf0r5zbcnEL5ss6HUNeb
+	 mdmv1MXi35hIBdAMwyrMrfZT+ZoWoW0V5jQmz/3M2mEifikRBklYiKL8mXvq1J5m8qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=uWuY1G3G;
-	arc=none smtp.remote-ip=209.85.128.172
-Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
+	dmarc=none header.from=telaak.dev;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.128.175
+Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B152606A6A2
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:07:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B152606A6A2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=uWuY1G3G
-Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b4cd576f2aso3360287b3.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:07:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796951223; x=1797556023; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4ODKe/vg7aoDAUsg7V5HLDBZ5ly10egehI/UdaNxbUo=;
-        b=uWuY1G3GclKwQPOcdOAhsZMzFyT/JYv2pdWKca3ip4KvlF/DPhd+miv0dEa03W/Jvf
-         Cd1DrA37Jks1lu0HiTriIvB0OfG+T43jYmVycNUATh/Gk3luRBBNjkNRPYYmsImX0sAd
-         Hn7MCoDCh0aWSO7KiHToO/y3XSyYkSk5Qrgw5QzFkIksWp3yYnkJzT552GbzhPEFOpRW
-         3kbL+RihFY1zoAzBH5nXyw2d8gd+T6r5hPOOPBrdmkAwqAR4O/XgesAOu6hhI6SQ9KEK
-         bk/wuVBs9sI+0LT0XFHBPB4oHrdRQUCspuZeqnKJVMU0DXwMXuXheLW0Hjw27SXU72ok
-         0/aw==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08FB6606A335
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:07:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08FB6606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b32daac9d7so1111167b3.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:07:53 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796951223; x=1797556023;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4ODKe/vg7aoDAUsg7V5HLDBZ5ly10egehI/UdaNxbUo=;
-        b=q/aL4dBaYLGcGKijX+yIdKq015hVO0acQ4pM1vlfAoOTn7jhZReUblo2Puva05Mhfk
-         fimHucN6zHD9u/vK7ACmt7oeMPdhLdtw0js3U8UukefoZTqa2aaCyVytFBpm+Dt6Npz+
-         +obFCwOt/sW49ruAIEG6FkT20Yew2AA+Wb7VcZyzcHPREVJ5yYbxZB/68CQQwuRH9M4B
-         nGPUevEI/63wHJ+o3ioUTbt/l6r0r5n7DXiviFNiYszYJyBDihJG/D2dc7VwXjsUjiye
-         Gnf+WU45lKT2GxLMs/y+ES4lz1vnPQcaOrlSUFbkDgeUGwjZDoRPqWZkT5VrxaP9sIIt
-         Mf4g==
-X-Forwarded-Encrypted: i=1; AL+hErFCRegPSe4gUv0Uj6Umqu+zm+ZOgjxKgmtyuOTFX4Z5mFhyKBnSlax8VFyQJh+D0GnuMg/YoohTUHDJgfA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9DIn1ABkXBQq+ZxS9bZKnNG6lgnFT21s8vuFeci8DGbCq65sAr
-	IM9Qjit/4hyqnZow37rnmXQZCEfgVVg22eVjACQ1gSvR5c4pnYci+kQI83hnADxT53s=
-X-Gm-Gg: AZFdTZcv3ekhhzamokUvc3DNqM06LqzbHhDhJ49wkRKqWcN+J102HQIm+nFyXRCclMb
-	aerVnGz6lTCCGBEddrD25AOLE6bac/UOlK4TtfmIVaMg0llM5RJjfYGDdQ1H6sWj1NSJls4cFvI
-	0sWSZ6ZZ7QMDyad9Tm2FLm7vMIbmVPCflDd8DczkHKjx1d9EAl8xgUoEhCdwBiHudpeuAABuMdn
-	5S9sdDv0NgxoLyg5VZdz83fHL7QyMSE2WhbFRcSokv/5jih0ej3B/J6/zGmvYLvbrMWV8nLd9uV
-	ydQrF577jC46n5q7PzYEzSd1SxZHGB+MNWeHziOp+oC+rcaZTMmoCB6LtKROaQYg0RoIRKaE/wh
-	71JspxhNI5DtW4wkTQwkhKdfyz9jZSJdV1fepJeVkLpPwEJHWYvMWyihP9aDHwEfy7kK0R9jmKR
-	z7i6eeRdo3NOW3/z+0nucaL4uGg6OZGYS0MGyv7cF//odp+SacccDvgW+Phrj/uk/Atx4ADRHmo
-	5gGQsvw9FApThXWq31MLdMIpXKcngaVF1DKudB7WuOhgPFXcjhcjaoitQjMUxCFW9RVF0NQQPYE
-	nfZ0CocW5kq8iWdadZ15lReIwWLDirqqEMVFDgtfe+mLIcz+O1tSMwjIZZY/Q58M5YxGtavUFNq
-	zAB+3O+LV0iOZ4yvL5XxvMbDYy1kTch7O5ytJej0b/sXDekOMlD1sWE5OXdY9CM0tQ4bTnMA=
-X-Received: by 2002:a05:690c:e3eb:b0:8b4:f24d:b702 with SMTP id 00721157ae682-8b75ead0a01mr6634657b3.10.1796951223206;
-        Thu, 10 Dec 2026 17:07:03 -0800 (PST)
-Received: from system76-laptop.attlocal.net ([2600:1700:6476:1430:83bb:3d9c:7968:6970])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ec101cesm3744427b3.40.2026.12.10.17.07.01
+        d=1e100.net; s=20260707; t=1796951273; x=1797556073;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dCHUPYLJN1+pApv0wak+OCccmrLGQelBLXfMtc/AAEk=;
+        b=QjM0L/CpM89gzQK9RV2GHeTcVISbG/vbZ5JITSU0J48Sq+0cEX/v07QzUbjizOXerq
+         Iv4lW1JXo7+O8k9CkTATIxJ52zb9Z3z6oTZMurfDI6NJ2jbauUkqdQF8VtFlEKKWmmKh
+         MUZL4o+csMRIQP30nIdPwU3rHvYfGxxt+YiRTaxGocITO5BS89XVS4aRt8VqDczXYmYt
+         ksnx532Y+tvcJMXZiz6Bm/6l0b9ucYh/wsG10CIo2KE8oJCDy1mGIsDJDPYfCzmCKIf3
+         gD+mjmQcjGRdtIUZgYZoRJX9jM9MylNL2SpnRRDPrOXn8PpYAXjkotHiA6nTvTYds3DI
+         5UjA==
+X-Forwarded-Encrypted: i=1; AL+hErGZ3deVFKCnqWMmG4A0qkR/+Zh/gAFyhVl7zjYdQ+R6RkBzXJHJwG9RsEZ13iCvufURFVB0OMr3wmGQwtM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+isIQ62GIbfoGnpQTnkQZRuRGZ/myMKiLB8q8uA85Qb+XpqbIi
+	eRiusp74bRObipP1szANGXWR4YE9FQkMX685gLKAsZ5jATDIAfu+Jw9K
+X-Gm-Gg: AZFdTZeuPEt2XBrhUk151O/ELJPwEsliXFtnQyQlk4t7mf+lpiuBDd0gY3pGGV8ysFd
+	iJ0fCm/UwKG0maxaMylgchEyskJt7sg4Vgzuc55iP5jfda22Jk/gW9cIfJ6UcC3f0O86ReMtoJO
+	y2pyEM2jZq6RkamTb/d+/VSrEuvUQvUajTGSpFXiyvmV5y9Dbeft0JvASRDqi4SKWiFT6ObxK8s
+	Rk+mUlvSqLDZi/RT7NhQ0qYY2fn3U//4VJGtvr5vVGq0bHJTIReDT1h3DrX6nixKILMhd1PcZKE
+	Mpf8ECm93AyUc31UBh4OiisZ9h+Zqk8Lx0zeguBII7GZ1anu1bbrJP7ZatfjB1DSWEsTwJABHQs
+	IFNcJtXCW9Z64tCHpqH9tcjnQ0isy2cHhapdgifSuTC5KRNS+6SDY2MySs0BXrvAlYIZwuGgI/C
+	KSxj18gqGNugEKPqWzyMiYeCwQjd7ImbrBPaqly6u+3d/kXtTFuvJs/hBvBwbWlPxWqTmD4Zrx8
+	qeKE3WHHqIVRSvHJxzqWbQpOgiAQmwYeiQLoTa3ZfFlA3uVYZ0QNbkB6l8c3SQYRjqWeVVj//aW
+	yMaQ8hdV/IIAzqZBHXgX1G1YiTS7pIC0XBu3DPwg9a6dL7kA0uWQiFFIUei9T1Q7RHyHyqfcPU8
+	HwDA16DsLV8PeJd5nASFB7art4e6ncQc2JTZKDvnLQbgm9TYO7KE7B4a5YhbELEd33tgDrqoAhA
+	ON6/GxPNI+ZKADazYfSFGnnCPp
+X-Received: by 2002:a05:690c:7103:b0:8b7:5558:1aa5 with SMTP id 00721157ae682-8b7626ad3e0mr494787b3.17.1796951272989;
+        Thu, 10 Dec 2026 17:07:52 -0800 (PST)
+Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([71.68.170.161])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ea60483sm3904717b3.6.2026.12.10.17.07.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 17:07:02 -0800 (PST)
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: glaubitz@physik.fu-berlin.de,
-	frank.li@vivo.com,
-	hch@lst.de
-Cc: linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	vdubeyko@coreweave.com,
-	brauner@kernel.org,
-	linux-xfs@vger.kernel.org,
-	Viacheslav Dubeyko <slava@dubeyko.com>
-Subject: [PATCH v6 11/11] hfs: convert regular file I/O to iomap
-Date: Thu, 10 Dec 2026 17:06:33 -0800
-Message-ID: <20261211010633.502503-12-slava@dubeyko.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211010633.502503-1-slava@dubeyko.com>
-References: <20261211010633.502503-1-slava@dubeyko.com>
+        Thu, 10 Dec 2026 17:07:52 -0800 (PST)
+From: Joseph Telaak <joseph@telaak.dev>
+Date: Thu, 10 Dec 2026 20:07:47 -0500
+Subject: [PATCH iwl-next v4 1/4] dt-bindings: net: add the Intel CE4100 GbE
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,831 +78,156 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-e1000-phylink-v4-1-849aa0a0bf52@telaak.dev>
+References: <20261210-e1000-phylink-v4-0-849aa0a0bf52@telaak.dev>
+In-Reply-To: <20261210-e1000-phylink-v4-0-849aa0a0bf52@telaak.dev>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>
+Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Aleksandr Loktionov <aleksandr.loktionov@intel.com>, 
+ Joseph Telaak <joseph@telaak.dev>
+X-Mailer: b4 0.16.0
 
-Switch the HFS regular file data path from buffer heads and
-blockdev_direct_IO() to iomap, in the same way as it was done
-for HFS+.
+The Gigabit Ethernet MAC of the Intel CE4100 family (CE4100, CE4200,
+CE5300) is a PCI function, 8086:2e6e, driven by e1000. It has an RGMII
+interface, which can also run as RMII, and its own MDIO controller.
+Boards put a PHY on that bus or wire the MAC straight to a switch port,
+which the device tree describes on the PCI device's node with phy-mode
+and a phy-handle or a fixed-link. An mdio child node describes the MAC's
+MDIO bus. Document the node so those properties have a schema.
 
-Add iomap.h and iomap.c with hfs_iomap_ops, hfs_write_iomap_ops,
-hfs_writeback_ops and hfs_write_dio_ops. iomap.c implements
-__hfs_iomap_begin(), hfs_write_iomap_end(), hfs_iomap_cont_expand()
-and hfs_writeback_range(), which are the basis of the HFS iomap
-operations. Direct write completion uses the generic
-iomap_dio_end_io() helper, and the part of a direct write that
-iomap_dio_rw() could not perform directly is written by means of
-the generic iomap_dio_fallback_buffered_write() helper.
+The existing falconfalls CE4100 tree lists the full PCI bus binding set
+in compatible ("pci8086,2e6e.2", "pci8086,2e6e", "pciclass020000",
+"pciclass0200"); only the vendor/device form is documented here, and its
+IOAPIC interrupts do not fit the INTx pin pci-device.yaml allows either.
 
-The HFS allocation block size is a multiple of 512 bytes, but not
-necessarily a power of two. So, __hfs_iomap_begin() converts the file
-offset into the allocation block number and the offset inside it by
-division, and hfs_ablock_to_phys_bytes() calculates the physical
-offset from fs_start and fs_div, which are in logical blocks.
-The allocation block numbers are 16-bit; s_maxbytes keeps any valid
-offset below that limit.
-
-Implement iomap-based hfs_file_llseek(), hfs_file_read_iter() and
-hfs_file_write_iter(). The volume capacity limit for writes is
-enforced by generic_write_checks(), since s_maxbytes is set from the
-volume capacity. hfs_file_open() sets FMODE_CAN_ODIRECT, since
-hfs_aops has no ->direct_IO method anymore.
-
-Redefine hfs_aops as iomap-based operations for regular files (data
-and resource forks). As a result, hfs_direct_IO() is removed as a
-user of blockdev_direct_IO(), and the LEGACY_DIRECT_IO dependency is
-dropped from Kconfig. The B-tree files keep the buffer_head-based
-hfs_btree_aops. hfs_file_truncate() extends regular files by means of
-hfs_iomap_cont_expand(), while the B-tree files (which are S_IFREG
-too, so they are distinguished by CNID) still use the
-write_begin/write_end path.
-
-HFS does not support holes, so a write or truncate that extends a
-file first zero-fills the range between the old end-of-file and the
-new one by means of hfs_iomap_cont_expand(). Introduce
-hfs_iomap_extend_size() that grows i_size, zero-fills the gap and
-rolls back on failure, and use it in hfs_file_write_iter() and
-hfs_inode_setattr(). Introduce hfs_iomap_size_rollback() that waits
-for in-flight direct I/O, sets i_size, truncates the page cache beyond
-it and calls hfs_file_truncate() to release the blocks allocated
-past it. It is not called when phys_size is below the new size, since
-hfs_file_truncate() would zero-fill again in that case.
-
-In hfs_file_write_iter(), roll back after the data write if fewer
-bytes than requested were written: to the original size if nothing
-was written, or to the current i_size after a short write. Queued
-asynchronous direct I/O is skipped, because direct I/O beyond
-i_size is forced to be synchronous, so a queued request never
-extends the file. Waiting for such I/O also keeps the i_size update
-in iomap_dio_end_io() under inode_lock().
-
-cc: Christoph Hellwig <hch@lst.de>
-cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-cc: Yangtao Li <frank.li@vivo.com>
-cc: linux-fsdevel@vger.kernel.org
-Signed-off-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Signed-off-by: Joseph Telaak <joseph@telaak.dev>
 ---
- fs/hfs/Kconfig  |   2 +-
- fs/hfs/Makefile |   2 +-
- fs/hfs/extent.c |  41 +++++---
- fs/hfs/file.c   | 159 ++++++++++++++++++++++++++++-
- fs/hfs/hfs_fs.h |  19 ++++
- fs/hfs/inode.c  |  98 ++++++++++--------
- fs/hfs/iomap.c  | 265 ++++++++++++++++++++++++++++++++++++++++++++++++
- fs/hfs/iomap.h  |  17 ++++
- 8 files changed, 544 insertions(+), 59 deletions(-)
- create mode 100644 fs/hfs/iomap.c
- create mode 100644 fs/hfs/iomap.h
+ .../devicetree/bindings/net/intel,ce4100-gbe.yaml  | 90 ++++++++++++++++++++++
+ MAINTAINERS                                        |  1 +
+ 2 files changed, 91 insertions(+)
 
-diff --git a/fs/hfs/Kconfig b/fs/hfs/Kconfig
-index 7f3cbe43b4b7..841c151fd4b2 100644
---- a/fs/hfs/Kconfig
-+++ b/fs/hfs/Kconfig
-@@ -4,7 +4,7 @@ config HFS_FS
- 	depends on BLOCK
- 	select BUFFER_HEAD
- 	select NLS
--	select LEGACY_DIRECT_IO
-+	select FS_IOMAP
- 	help
- 	  If you say Y here, you will be able to mount Macintosh-formatted
- 	  floppy disks and hard drive partitions with full read-write access.
-diff --git a/fs/hfs/Makefile b/fs/hfs/Makefile
-index b23b007655c6..c6042c1f724e 100644
---- a/fs/hfs/Makefile
-+++ b/fs/hfs/Makefile
-@@ -6,7 +6,7 @@
- obj-$(CONFIG_HFS_FS) += hfs.o
- 
- hfs-objs := bitmap.o bfind.o bnode.o brec.o btree.o \
--	    catalog.o dir.o extent.o file.o inode.o attr.o mdb.o \
-+	    catalog.o dir.o extent.o file.o iomap.o inode.o attr.o mdb.o \
-             part_tbl.o string.o super.o sysdep.o trans.o
- 
- # KUnit tests
-diff --git a/fs/hfs/extent.c b/fs/hfs/extent.c
-index be99f4e27fde..c1819a6b0a55 100644
---- a/fs/hfs/extent.c
-+++ b/fs/hfs/extent.c
-@@ -12,6 +12,7 @@
- 
- #include "hfs_fs.h"
- #include "btree.h"
-+#include "iomap.h"
- 
- /*================ File-local functions ================*/
- 
-@@ -539,20 +540,34 @@ void hfs_file_truncate(struct inode *inode)
- 		inode->i_ino, (long long)HFS_I(inode)->phys_size,
- 		inode->i_size);
- 	if (inode->i_size > HFS_I(inode)->phys_size) {
--		struct address_space *mapping = inode->i_mapping;
--		void *fsdata = NULL;
--		struct folio *folio;
--
--		/* XXX: Can use generic_cont_expand? */
--		size = inode->i_size - 1;
--		res = hfs_write_begin(NULL, mapping, size + 1, 0, &folio,
--				&fsdata);
--		if (!res) {
--			res = generic_write_end(NULL, mapping, size + 1, 0, 0,
--					folio, fsdata);
-+		/*
-+		 * The B-tree files are S_IFREG too, but they still use
-+		 * the buffer_head based hfs_btree_aops.
-+		 */
-+		if (inode->i_ino >= HFS_FIRSTUSER_CNID) {
-+			res = hfs_iomap_cont_expand(inode,
-+						    HFS_I(inode)->phys_size,
-+						    inode->i_size);
-+			if (res)
-+				inode->i_size = HFS_I(inode)->phys_size;
-+			else
-+				mark_inode_dirty(inode);
-+		} else {
-+			struct address_space *mapping = inode->i_mapping;
-+			void *fsdata = NULL;
-+			struct folio *folio;
-+
-+			size = inode->i_size - 1;
-+			res = hfs_write_begin(NULL, mapping, size + 1, 0,
-+					      &folio, &fsdata);
-+			if (!res) {
-+				res = generic_write_end(NULL, mapping,
-+							size + 1, 0, 0,
-+							folio, fsdata);
-+			}
-+			if (res)
-+				inode->i_size = HFS_I(inode)->phys_size;
- 		}
--		if (res)
--			inode->i_size = HFS_I(inode)->phys_size;
- 		return;
- 	}
- 
-diff --git a/fs/hfs/file.c b/fs/hfs/file.c
-index 0017e4425fad..b7c98409f2d8 100644
---- a/fs/hfs/file.c
-+++ b/fs/hfs/file.c
-@@ -9,14 +9,17 @@
- #include <linux/fs.h>
- #include <linux/uio.h>
- #include <linux/blkdev.h>
-+#include <linux/iomap.h>
- 
- #include "hfs_fs.h"
-+#include "iomap.h"
- 
- static int hfs_file_open(struct inode *inode, struct file *file)
- {
- 	if (HFS_IS_RSRC(inode))
- 		inode = HFS_I(inode)->rsrc_inode;
- 	atomic_inc(&HFS_I(inode)->opencnt);
-+	file->f_mode |= FMODE_CAN_ODIRECT;
- 	return 0;
- }
- 
-@@ -74,10 +77,160 @@ int hfs_file_fsync(struct file *filp, loff_t start, loff_t end,
- 	return ret;
- }
- 
-+static ssize_t hfs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
-+				  unsigned int dio_flags)
-+{
-+	ssize_t ret;
-+
-+	ret = iomap_dio_rw(iocb, from, &hfs_write_iomap_ops,
-+			   &hfs_write_dio_ops, dio_flags, NULL, 0);
-+	if (ret == -ENOTBLK)
-+		ret = 0;
-+	else if (ret < 0)
-+		return ret;
-+
-+	if (iov_iter_count(from)) {
-+		ssize_t written;
-+
-+		written = iomap_dio_fallback_buffered_write(iocb, from,
-+							    &hfs_write_iomap_ops,
-+							    NULL, NULL);
-+		if (written < 0)
-+			return written;
-+		ret += written;
-+	}
-+
-+	return ret;
-+}
-+
-+static ssize_t hfs_file_write_iter(struct kiocb *iocb, struct iov_iter *iter)
-+{
-+	struct file *file = iocb->ki_filp;
-+	struct inode *inode = file_inode(file);
-+	loff_t old_size;
-+	ssize_t count;
-+	ssize_t ret;
-+	int err;
-+
-+	inode_lock(inode);
-+
-+	ret = generic_write_checks(iocb, iter);
-+	if (ret <= 0)
-+		goto unlock;
-+
-+	count = ret;
-+	old_size = i_size_read(inode);
-+
-+	err = file_modified(file);
-+	if (err) {
-+		ret = err;
-+		goto unlock;
-+	}
-+
-+	if (iocb->ki_pos > i_size_read(inode)) {
-+		err = hfs_iomap_extend_size(inode, iocb->ki_pos);
-+		if (err) {
-+			ret = err;
-+			goto unlock;
-+		}
-+		mark_inode_dirty(inode);
-+	}
-+
-+	if (iocb->ki_flags & IOCB_DIRECT) {
-+		unsigned int dio_flags = 0;
-+
-+		/*
-+		 * A direct write that ends beyond i_size extends the file in
-+		 * ->end_io (iomap_dio_end_io()), which updates i_size without
-+		 * locking of its own and relies on running under inode_lock().
-+		 * Without waiting, the completion of an async write would run
-+		 * from a workqueue after inode_unlock(). Also, if the write
-+		 * goes beyond phys_size, it allocates new blocks, and the
-+		 * rollback below needs the final result of the write to
-+		 * release them on failure. So, wait for the completion here.
-+		 */
-+		if (iocb->ki_pos + iov_iter_count(iter) > i_size_read(inode))
-+			dio_flags |= IOMAP_DIO_FORCE_WAIT;
-+
-+		ret = hfs_dio_write_iter(iocb, iter, dio_flags);
-+	} else {
-+		ret = iomap_file_buffered_write(iocb, iter,
-+						&hfs_write_iomap_ops,
-+						NULL, NULL);
-+	}
-+
-+	/*
-+	 * On a failed write, undo the zero-filled extension so that the
-+	 * file keeps its original size. On a short write, keep what was
-+	 * written. Either way, release the blocks allocated beyond the
-+	 * resulting end-of-file. Queued async direct I/O never extends
-+	 * the file (it is forced synchronous beyond i_size), so there
-+	 * is nothing to undo for it.
-+	 */
-+	if (ret != -EIOCBQUEUED && ret < count) {
-+		hfs_iomap_size_rollback(inode,
-+					ret > 0 ? i_size_read(inode) :
-+						  old_size);
-+	}
-+
-+unlock:
-+	inode_unlock(inode);
-+
-+	if (ret > 0)
-+		ret = generic_write_sync(iocb, ret);
-+
-+	return ret;
-+}
-+
-+static ssize_t hfs_file_read_iter(struct kiocb *iocb, struct iov_iter *iter)
-+{
-+	struct inode *inode = file_inode(iocb->ki_filp);
-+	ssize_t ret;
-+
-+	inode_lock_shared(inode);
-+
-+	if (iocb->ki_flags & IOCB_DIRECT) {
-+		file_accessed(iocb->ki_filp);
-+		ret = iomap_dio_rw(iocb, iter,
-+				   &hfs_iomap_ops,
-+				   NULL, 0, NULL, 0);
-+	} else
-+		ret = generic_file_read_iter(iocb, iter);
-+
-+	inode_unlock_shared(inode);
-+
-+	return ret;
-+}
-+
-+static loff_t hfs_file_llseek(struct file *file, loff_t offset, int whence)
-+{
-+	struct inode *inode = file->f_mapping->host;
-+
-+	switch (whence) {
-+	case SEEK_HOLE:
-+		inode_lock_shared(inode);
-+		offset = iomap_seek_hole(inode, offset, &hfs_iomap_ops);
-+		inode_unlock_shared(inode);
-+		break;
-+	case SEEK_DATA:
-+		inode_lock_shared(inode);
-+		offset = iomap_seek_data(inode, offset, &hfs_iomap_ops);
-+		inode_unlock_shared(inode);
-+		break;
-+	default:
-+		return generic_file_llseek(file, offset, whence);
-+	}
-+
-+	if (offset < 0)
-+		return offset;
-+
-+	return vfs_setpos(file, offset, inode->i_sb->s_maxbytes);
-+}
-+
- const struct file_operations hfs_file_operations = {
--	.llseek		= generic_file_llseek,
--	.read_iter	= generic_file_read_iter,
--	.write_iter	= generic_file_write_iter,
-+	.llseek		= hfs_file_llseek,
-+	.read_iter	= hfs_file_read_iter,
-+	.write_iter	= hfs_file_write_iter,
- 	.mmap_prepare	= generic_file_mmap_prepare,
- 	.splice_read	= filemap_splice_read,
- 	.splice_write	= iter_file_splice_write,
-diff --git a/fs/hfs/hfs_fs.h b/fs/hfs/hfs_fs.h
-index ec40cad86291..47905c49c7e6 100644
---- a/fs/hfs/hfs_fs.h
-+++ b/fs/hfs/hfs_fs.h
-@@ -365,6 +365,25 @@ static inline void hfs_bitmap_dirty(struct super_block *sb)
- 	hfs_mark_mdb_dirty(sb);
- }
- 
-+/*
-+ * Physical byte offset of allocation block 'dblock' on the volume.
-+ * The allocation block size is not necessarily a power of two, but it
-+ * is a multiple of the logical block size (fs_div blocks), and fs_start
-+ * is the first allocation block's position in logical blocks.
-+ */
-+static inline loff_t hfs_ablock_to_phys_bytes(struct super_block *sb,
-+					      u16 dblock)
-+{
-+	struct hfs_sb_info *sbi = HFS_SB(sb);
-+	loff_t phys_bytes;
-+
-+	phys_bytes = (loff_t)dblock * sbi->fs_div;
-+	phys_bytes += sbi->fs_start;
-+	phys_bytes <<= sb->s_blocksize_bits;
-+
-+	return phys_bytes;
-+}
-+
- #define sb_bread512(sb, sec, data) ({			\
- 	struct buffer_head *__bh;			\
- 	sector_t __block;				\
-diff --git a/fs/hfs/inode.c b/fs/hfs/inode.c
-index af2896c64587..470595bd19e1 100644
---- a/fs/hfs/inode.c
-+++ b/fs/hfs/inode.c
-@@ -21,9 +21,11 @@
- #include <linux/fileattr.h>
- #include <linux/unaligned.h>
- #include <kunit/visibility.h>
-+#include <linux/iomap.h>
- 
- #include "hfs_fs.h"
- #include "btree.h"
-+#include "iomap.h"
- 
- static const struct inode_operations hfs_file_inode_operations;
- 
-@@ -31,11 +33,6 @@ static const struct inode_operations hfs_file_inode_operations;
- 
- #define HFS_VALID_MODE_BITS  (S_IFREG | S_IFDIR | S_IRWXUGO)
- 
--static int hfs_read_folio(struct file *file, struct folio *folio)
--{
--	return block_read_full_folio(folio, hfs_get_block);
--}
--
- static void hfs_write_failed(struct address_space *mapping, loff_t to)
- {
- 	struct inode *inode = mapping->host;
-@@ -125,33 +122,13 @@ static bool hfs_release_folio(struct folio *folio, gfp_t mask)
- 	return res ? try_to_free_buffers(folio) : false;
- }
- 
--static ssize_t hfs_direct_IO(struct kiocb *iocb, struct iov_iter *iter)
-+static int hfs_btree_read_folio(struct file *file, struct folio *folio)
- {
--	struct file *file = iocb->ki_filp;
--	struct address_space *mapping = file->f_mapping;
--	struct inode *inode = mapping->host;
--	size_t count = iov_iter_count(iter);
--	ssize_t ret;
--
--	ret = blockdev_direct_IO(iocb, inode, iter, hfs_get_block);
--
--	/*
--	 * In case of error extending write may have instantiated a few
--	 * blocks outside i_size. Trim these off again.
--	 */
--	if (unlikely(iov_iter_rw(iter) == WRITE && ret < 0)) {
--		loff_t isize = i_size_read(inode);
--		loff_t end = iocb->ki_pos + count;
--
--		if (end > isize)
--			hfs_write_failed(mapping, end);
--	}
--
--	return ret;
-+	return block_read_full_folio(folio, hfs_get_block);
- }
- 
--static int hfs_writepages(struct address_space *mapping,
--			  struct writeback_control *wbc)
-+static int hfs_btree_writepages(struct address_space *mapping,
-+				struct writeback_control *wbc)
- {
- 	return mpage_writepages(mapping, wbc, hfs_get_block);
- }
-@@ -159,8 +136,8 @@ static int hfs_writepages(struct address_space *mapping,
- const struct address_space_operations hfs_btree_aops = {
- 	.dirty_folio	= block_dirty_folio,
- 	.invalidate_folio = block_invalidate_folio,
--	.read_folio	= hfs_read_folio,
--	.writepages	= hfs_writepages,
-+	.read_folio	= hfs_btree_read_folio,
-+	.writepages	= hfs_btree_writepages,
- 	.write_begin	= hfs_write_begin,
- 	.write_end	= generic_write_end,
- 	.migrate_folio	= buffer_migrate_folio,
-@@ -168,16 +145,46 @@ const struct address_space_operations hfs_btree_aops = {
- 	.release_folio	= hfs_release_folio,
- };
- 
-+static int hfs_read_folio(struct file *file, struct folio *folio)
-+{
-+	iomap_bio_read_folio(folio, &hfs_iomap_ops);
-+	return 0;
-+}
-+
-+static void hfs_readahead(struct readahead_control *rac)
-+{
-+	iomap_bio_readahead(rac, &hfs_iomap_ops);
-+}
-+
-+static int hfs_writepages(struct address_space *mapping,
-+			  struct writeback_control *wbc)
-+{
-+	struct iomap_writepage_ctx wpc = {
-+		.inode	= mapping->host,
-+		.wbc	= wbc,
-+		.ops	= &hfs_writeback_ops,
-+	};
-+
-+	return iomap_writepages(&wpc);
-+}
-+
-+static sector_t hfs_aop_bmap(struct address_space *mapping, sector_t block)
-+{
-+	return iomap_bmap(mapping, block, &hfs_iomap_ops);
-+}
-+
- const struct address_space_operations hfs_aops = {
--	.dirty_folio	= block_dirty_folio,
--	.invalidate_folio = block_invalidate_folio,
--	.read_folio	= hfs_read_folio,
--	.write_begin	= hfs_write_begin,
--	.write_end	= generic_write_end,
--	.bmap		= hfs_bmap,
--	.direct_IO	= hfs_direct_IO,
--	.writepages	= hfs_writepages,
--	.migrate_folio	= buffer_migrate_folio,
-+	.read_folio		= hfs_read_folio,
-+	.readahead		= hfs_readahead,
-+	.writepages		= hfs_writepages,
-+	.dirty_folio		= iomap_dirty_folio,
-+	.bmap			= hfs_aop_bmap,
-+	.migrate_folio		= filemap_migrate_folio,
-+	.is_partially_uptodate	= iomap_is_partially_uptodate,
-+	.error_remove_folio	= generic_error_remove_folio,
-+	.release_folio		= iomap_release_folio,
-+	.invalidate_folio	= iomap_invalidate_folio,
-+	.swap_activate		= hfs_iomap_swap_activate,
- };
- 
- /*
-@@ -799,10 +806,19 @@ int hfs_inode_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 			return error;
- 
- 		if (attr->ia_size > inode->i_size) {
--			error = generic_cont_expand_simple(inode, attr->ia_size);
-+			error = hfs_iomap_extend_size(inode, attr->ia_size);
- 			if (error)
- 				return error;
-+			truncate_setsize(inode, attr->ia_size);
- 		} else {
-+			bool did_zero = false;
-+
-+			error = iomap_truncate_page(inode, attr->ia_size,
-+						    &did_zero,
-+						    &hfs_write_iomap_ops,
-+						    NULL, NULL);
-+			if (error)
-+				return error;
- 			truncate_setsize(inode, attr->ia_size);
- 			hfs_file_truncate(inode);
- 		}
-diff --git a/fs/hfs/iomap.c b/fs/hfs/iomap.c
+diff --git a/Documentation/devicetree/bindings/net/intel,ce4100-gbe.yaml b/Documentation/devicetree/bindings/net/intel,ce4100-gbe.yaml
 new file mode 100644
-index 000000000000..f5b8c8acc7ff
+index 000000000000..d7a7a4d0f8d0
 --- /dev/null
-+++ b/fs/hfs/iomap.c
-@@ -0,0 +1,265 @@
-+// SPDX-License-Identifier: GPL-2.0
++++ b/Documentation/devicetree/bindings/net/intel,ce4100-gbe.yaml
+@@ -0,0 +1,90 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/intel,ce4100-gbe.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+#include <linux/iomap.h>
-+#include <linux/pagemap.h>
-+#include <linux/math64.h>
++title: Intel CE4100 family Gigabit Ethernet MAC
 +
-+#include "hfs_fs.h"
-+#include "iomap.h"
++maintainers:
++  - Joseph Telaak <joseph@telaak.dev>
 +
-+enum hfs_iomap_alloc {
-+	HFS_IOMAP_NO_ALLOC,	/* look up an existing mapping only */
-+	HFS_IOMAP_MAY_ALLOC,	/* allocate blocks as needed */
-+};
++description:
++  The Gigabit Ethernet MAC built into the Intel CE4100 family of media SoCs
++  (CE4100, CE4200, CE5300), a PCI function on the SoC's internal bus. It has
++  an RGMII interface, which can also run as RMII, and its own MDIO
++  controller. A board either puts a PHY on that MDIO bus or wires the MAC
++  straight to a switch port.
 +
-+static int __hfs_iomap_begin(struct inode *inode, loff_t offset,
-+			     loff_t length, unsigned int flags,
-+			     struct iomap *iomap,
-+			     enum hfs_iomap_alloc may_alloc)
-+{
-+	struct super_block *sb = inode->i_sb;
-+	struct hfs_sb_info *sbi = HFS_SB(sb);
-+	struct hfs_inode_info *hip = HFS_I(inode);
-+	u16 dblock, max_blocks;
-+	u32 ablock_offset;
-+	u64 ablock;
-+	loff_t ablock_bytes;
-+	loff_t block_start;
-+	bool is_new;
-+	int err;
++allOf:
++  - $ref: /schemas/pci/pci-device.yaml#
++  - $ref: ethernet-controller.yaml#
 +
-+	if (!may_alloc) {
-+		/* Completely beyond EOF. Treat as hole */
-+		if (i_size_read(inode) <= offset) {
-+			iomap->type = IOMAP_HOLE;
-+			iomap->addr = IOMAP_NULL_ADDR;
-+			iomap->offset = offset;
-+			iomap->length = length;
-+			return 0;
-+		}
++properties:
++  compatible:
++    const: pci8086,2e6e
 +
-+		/* Clamp length if the requested range goes beyond i_size */
-+		if (offset + length > i_size_read(inode)) {
-+			loff_t i_size = i_size_read(inode);
-+			unsigned int blocksize = i_blocksize(inode);
++  reg:
++    maxItems: 1
 +
-+			length = round_up(i_size, blocksize) - offset;
-+		}
-+	}
++  phy-mode:
++    enum:
++      - rgmii
++      - rgmii-id
++      - rgmii-rxid
++      - rgmii-txid
++      - rmii
 +
-+	/*
-+	 * The HFS allocation block size is a multiple of 512 bytes,
-+	 * but not necessarily a power of two.
-+	 */
-+	ablock = div_u64_rem(offset, sbi->alloc_blksz, &ablock_offset);
++  mdio:
++    $ref: mdio.yaml#
++    unevaluatedProperties: false
 +
-+	/*
-+	 * The allocation block numbers are 16-bit. s_maxbytes keeps
-+	 * any valid offset below that limit.
-+	 */
-+	if (ablock > U16_MAX)
-+		return -EFBIG;
++required:
++  - compatible
++  - reg
 +
-+	err = hfs_map_extent(inode, ablock, may_alloc, &dblock,
-+			     &max_blocks, NULL);
-+	if (err)
-+		return err;
++dependencies:
++  fixed-link: [ phy-mode ]
++  phy-handle: [ phy-mode ]
 +
-+	ablock_bytes = (loff_t)max_blocks * sbi->alloc_blksz;
++unevaluatedProperties: false
 +
-+	length = min_t(loff_t, length, ablock_bytes - ablock_offset);
-+	block_start = round_down(offset, i_blocksize(inode));
-+	is_new = may_alloc && block_start >= hip->phys_size;
++examples:
++  - |
++    pci {
++        #address-cells = <3>;
++        #size-cells = <2>;
 +
-+	/*
-+	 * End a mapping of already initialized blocks at the first block
-+	 * boundary at or above phys_size, so that the blocks past it start
-+	 * a new mapping flagged IOMAP_F_NEW. The block holding an unaligned
-+	 * phys_size (e.g. after the inode is read from disk or truncated)
-+	 * stays in this mapping: ending it at phys_size itself would give
-+	 * a length that is not a multiple of the logical block size, which
-+	 * iomap direct I/O rejects with -EINVAL.
-+	 */
-+	if (may_alloc && !is_new)
-+		length = min_t(loff_t, length,
-+			       round_up(hip->phys_size, i_blocksize(inode)) -
-+			       offset);
++        ethernet@c,0 {
++            compatible = "pci8086,2e6e";
++            reg = <0x6000 0 0 0 0>;
++            phy-mode = "rgmii-id";
++            phy-handle = <&phy1>;
 +
-+	iomap->bdev = sb->s_bdev;
-+	iomap->offset = offset;
-+	iomap->length = length;
-+	iomap->addr = hfs_ablock_to_phys_bytes(sb, dblock) + ablock_offset;
-+	iomap->type = IOMAP_MAPPED;
-+	iomap->flags = IOMAP_F_MERGED;
++            mdio {
++                #address-cells = <1>;
++                #size-cells = <0>;
 +
-+	if (is_new)
-+		iomap->flags |= IOMAP_F_NEW;
++                phy1: ethernet-phy@1 {
++                    reg = <1>;
++                };
++            };
++        };
++    };
++  - |
++    pci {
++        #address-cells = <3>;
++        #size-cells = <2>;
 +
-+	return 0;
-+}
++        ethernet@c,0 {
++            compatible = "pci8086,2e6e";
++            reg = <0x6000 0 0 0 0>;
++            /* MAC to MAC: the switch port adds the RGMII delays */
++            phy-mode = "rgmii";
 +
-+static int hfs_iomap_begin(struct inode *inode, loff_t offset,
-+			   loff_t length, unsigned int flags,
-+			   struct iomap *iomap, struct iomap *srcmap)
-+{
-+	return __hfs_iomap_begin(inode, offset, length, flags, iomap,
-+				 HFS_IOMAP_NO_ALLOC);
-+}
-+
-+static int hfs_write_iomap_begin(struct inode *inode, loff_t offset,
-+				 loff_t length, unsigned int flags,
-+				 struct iomap *iomap, struct iomap *srcmap)
-+{
-+	return __hfs_iomap_begin(inode, offset, length, flags, iomap,
-+				 HFS_IOMAP_MAY_ALLOC);
-+}
-+
-+static DEFINE_IOMAP_ITER_NEXT(hfs_iomap_next, hfs_iomap_begin);
-+
-+const struct iomap_ops hfs_iomap_ops = {
-+	.iomap_next = hfs_iomap_next,
-+};
-+
-+/*
-+ * Advance the allocated-and-zeroed high-water mark (hip->phys_size)
-+ * to cover the newly written range.
-+ *
-+ * phys_size stays byte-granular when the written block was not newly
-+ * allocated, because the rest of that block was never zeroed on disk.
-+ * The block accounting is kept as hfs_inode_read_fork() and
-+ * hfs_file_truncate() set it up: fs_blocks is phys_size rounded up
-+ * to whole blocks, and the inode's byte count changes in whole blocks.
-+ */
-+static int hfs_write_iomap_end(struct inode *inode, loff_t pos,
-+			       loff_t length, ssize_t written,
-+			       unsigned int flags, struct iomap *iomap)
-+{
-+	struct hfs_inode_info *hip = HFS_I(inode);
-+	struct super_block *sb = inode->i_sb;
-+	sector_t fs_blocks;
-+	loff_t end;
-+
-+	if (!written)
-+		return 0;
-+
-+	end = pos + written;
-+
-+	if (iomap->flags & IOMAP_F_NEW)
-+		end = round_up(end, sb->s_blocksize);
-+
-+	if (hip->phys_size >= end)
-+		return written;
-+
-+	fs_blocks = DIV_ROUND_UP_ULL(end, sb->s_blocksize);
-+	if (fs_blocks > hip->fs_blocks) {
-+		inode_add_bytes(inode, (loff_t)(fs_blocks - hip->fs_blocks) <<
-+				       sb->s_blocksize_bits);
-+		hip->fs_blocks = fs_blocks;
-+	}
-+	hip->phys_size = end;
-+	mark_inode_dirty(inode);
-+
-+	return written;
-+}
-+
-+static DEFINE_IOMAP_ITER_NEXT_END(hfs_write_iomap_next,
-+				  hfs_write_iomap_begin,
-+				  hfs_write_iomap_end);
-+
-+const struct iomap_ops hfs_write_iomap_ops = {
-+	.iomap_next	= hfs_write_iomap_next,
-+};
-+
-+/*
-+ * Zero the byte range [from, to) of a file that is being extended, where
-+ * 'from' is the old end-of-file and 'to' the new one. Used by the extending
-+ * write path, hfs_inode_setattr() (truncate up) and hfs_file_truncate().
-+ */
-+int hfs_iomap_cont_expand(struct inode *inode, loff_t from, loff_t to)
-+{
-+	if (to <= from)
-+		return 0;
-+
-+	return iomap_zero_range(inode, from, to - from, NULL,
-+				&hfs_write_iomap_ops, NULL, NULL);
-+}
-+
-+/*
-+ * Undo a failed or short extending operation: set i_size to @size, drop
-+ * the page cache beyond it and release the blocks allocated past it
-+ * (including any clump preallocation made by hfs_extend_file()).
-+ *
-+ * Must be called with the inode lock held exclusively.
-+ */
-+void hfs_iomap_size_rollback(struct inode *inode, loff_t size)
-+{
-+	inode_dio_wait(inode);
-+
-+	i_size_write(inode, size);
-+	truncate_pagecache(inode, size);
-+
-+	/*
-+	 * hfs_file_truncate() would try to zero-fill again if
-+	 * phys_size were below i_size, which is not what we want here.
-+	 */
-+	if (HFS_I(inode)->phys_size >= size)
-+		hfs_file_truncate(inode);
-+}
-+
-+/*
-+ * Grow i_size to @new_size and zero-fill the gap from the old end-of-file,
-+ * since HFS cannot represent holes. If zeroing fails part way (typically
-+ * with -ENOSPC), roll back to the old i_size and release the blocks that
-+ * were allocated for the partially zeroed range.
-+ *
-+ * Must be called with the inode lock held exclusively.
-+ */
-+int hfs_iomap_extend_size(struct inode *inode, loff_t new_size)
-+{
-+	loff_t old_size = i_size_read(inode);
-+	int err;
-+
-+	i_size_write(inode, new_size);
-+
-+	err = hfs_iomap_cont_expand(inode, old_size, new_size);
-+	if (err)
-+		hfs_iomap_size_rollback(inode, old_size);
-+
-+	return err;
-+}
-+
-+/*
-+ * Called for each folio during writeback. If the folio falls outside
-+ * the current iomap, remaps by calling __hfs_iomap_begin() again.
-+ */
-+static ssize_t hfs_writeback_range(struct iomap_writepage_ctx *wpc,
-+				   struct folio *folio, u64 offset,
-+				   unsigned int len, u64 end_pos)
-+{
-+	int err;
-+
-+	if (offset < wpc->iomap.offset ||
-+	    offset >= wpc->iomap.offset + wpc->iomap.length) {
-+		err = __hfs_iomap_begin(wpc->inode, offset, len, 0,
-+					&wpc->iomap, HFS_IOMAP_NO_ALLOC);
-+		if (err)
-+			return err;
-+	}
-+
-+	return iomap_add_to_ioend(wpc, folio, offset, end_pos, len);
-+}
-+
-+const struct iomap_writeback_ops hfs_writeback_ops = {
-+	.writeback_range	= hfs_writeback_range,
-+	.writeback_submit	= iomap_ioend_writeback_submit,
-+};
-+
-+const struct iomap_dio_ops hfs_write_dio_ops = {
-+	.end_io		= iomap_dio_end_io,
-+};
-+
-+int hfs_iomap_swap_activate(struct swap_info_struct *sis,
-+			    struct file *file, sector_t *span)
-+{
-+	return iomap_swapfile_activate(sis, file, span, &hfs_iomap_ops);
-+}
-diff --git a/fs/hfs/iomap.h b/fs/hfs/iomap.h
-new file mode 100644
-index 000000000000..723f00c6d814
---- /dev/null
-+++ b/fs/hfs/iomap.h
-@@ -0,0 +1,17 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+
-+#ifndef _LINUX_HFS_IOMAP_H
-+#define _LINUX_HFS_IOMAP_H
-+
-+extern const struct iomap_ops hfs_iomap_ops;
-+extern const struct iomap_ops hfs_write_iomap_ops;
-+extern const struct iomap_writeback_ops hfs_writeback_ops;
-+extern const struct iomap_dio_ops hfs_write_dio_ops;
-+
-+int hfs_iomap_cont_expand(struct inode *inode, loff_t from, loff_t to);
-+void hfs_iomap_size_rollback(struct inode *inode, loff_t size);
-+int hfs_iomap_extend_size(struct inode *inode, loff_t new_size);
-+int hfs_iomap_swap_activate(struct swap_info_struct *sis,
-+			    struct file *file, sector_t *span);
-+
-+#endif /* _LINUX_HFS_IOMAP_H */
++            fixed-link {
++                speed = <1000>;
++                full-duplex;
++            };
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 70be821a1bb3..a4994ccd072a 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -13425,6 +13425,7 @@ W:	https://www.intel.com/content/www/us/en/support.html
+ Q:	https://patchwork.ozlabs.org/project/intel-wired-lan/list/
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/tnguy/net-queue.git
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/tnguy/next-queue.git
++F:	Documentation/devicetree/bindings/net/intel,ce4100-gbe.yaml
+ F:	Documentation/networking/device_drivers/ethernet/intel/
+ F:	drivers/net/ethernet/intel/
+ F:	drivers/net/ethernet/intel/*/
+
 -- 
-2.53.0
+Git-155)
 
