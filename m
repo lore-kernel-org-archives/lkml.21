@@ -1,57 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011666;
-	b=g5UMX3P0sSnDnL9aRIGHAvijWhqTS+Vh77kA13N4AawYpEkr3Y1HLN42wPalJCh4bh/b
-	 3nAXCpQCWMK5rFPzybmxIXPa6ezr87x3vxXfDjnOwtgV0zE63qJBmA2wUaMZ1h/JiP7D9
-	 xVmMQkX+CWrZk8wnrI7MUxLjidpeW1oEMXDj746/dLKmMSKx4RbSIaqm/0WlEp9ya2E6k
-	 BW3TG9dv/p9gr19Ci1iiwN7lMmVn5nNkUsY6kSA7t+JX9JhC1vq9AufQXs+LvJEK06p3r
-	 WvBPvXo381/5rxY/lmVunV5wkH/Ol3Vo7SrDBcaTTaaVViba0fzS5fs8aBRYeHkwmLg==
+	t=1797011760;
+	b=QbJ0C7MK8qE9hGJJ5G8wNqrembz51dc81k06J9HOHLA2D5XDPTSrc05eWlQJ1bjyBFt4
+	 LHMdvIRrkSa7f+BKlwBHpr4WfvWekxZHk1NlmneRQjEHPiHEW84JxfnCOUsqmmHyj3eTR
+	 1F+/nBXlsNGx729uaEkhmHDgiQnfVPtQpKcui3pyYnAtWmFu4Skwx/r55XbldL8GEB8FY
+	 uvUD40IKVZH30jCFV1gVi23ZpwGlR8Shhpuf1s3JVst4dLkSYXts4duJV9TBS+y3V+dQQ
+	 fh2KrP+8iLsgKtkb41rchJjuRM3mlYpKcP9x0HyO31yTzlBGm9Y4lI8Fz1RUaqn+BCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011666;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=W5aT03YVQIIdvM8Z5NmX9Sb1X4Yea4/QD6vE3QRG0TA=;
-	b=A7zt2ICru/VkD8mKreincNon1ybS7btdzhU1rS3rdIXRaCTspJbhyLVxfxTZ/Rbza9LU
-	 IbqAVqqTsH9fgfAqX7LuqY4ZPffNP2PQZgtbysBaE2PWad+YUz/CHsFIdJZXjqlH3z49F
-	 WWSt9LpnfDRU0je9fuFORKZaNPM5IzCBugpvn5Qytb/qjdCJgKaqk18MVJWU8+KEsCozF
-	 3lt1so35mwUGdr4EagzvDCLTCyXPYjKi64aJQCORjNB3a2hDo4zTS3RGA5cdWTyZKfkJS
-	 S30wZy7c/A+HSiie9tb1iAYTkFwYpjJF339dsl93zDh80ex+BhyCfFghl13tEYqh31w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011760;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3TjBS6FPgkCSQx5aqDxNscOK56oDxnxpv79DEntJdVs=;
+	b=aF8/1dqS74QXJ3KA9d1guFhl1r6+gbzYpM7sbkzRa0xScaICNED9PLwzDC0GeCjdLgaC
+	 Lht2BRa2UUIAKsyZE6jE7+JK50QGZhd6jFDG5Rv/QUkd8Q5IhuTVoRM3OxL+LK4U/hAxV
+	 13LfGAcNExjrBmaM/r5RGerZOGo5uZUXYfefLeb59C8inpv11azgLDTxkhprKzIJO2rJ3
+	 QgmV0GdB5kE51/7QnJ4GS5HzPe+sOa6ABKErL4hmqy/0JMLcaqb05V8cjnt9Y9y7DPzb+
+	 dHyRttOVn0cioDfO851gUyQFU6ar72R77YIEygXxw6o06Ec9iQcBqRXvTp5TV/lCxJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZs0iBk4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V09leNJU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC593606A31A;
-	Fri, 11 Dec 2026 17:54:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28039606A31A;
+	Fri, 11 Dec 2026 17:55:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZs0iBk4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31A4E1F01563;
-	Fri, 11 Dec 2026 17:54:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V09leNJU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 392EE1F01562;
+	Fri, 11 Dec 2026 17:55:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797011666;
-	bh=W5aT03YVQIIdvM8Z5NmX9Sb1X4Yea4/QD6vE3QRG0TA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BZs0iBk4i1HSAbcE0JI+iheqfqryXwYeXKU5zMMFxtwhk+gLu22aC3O8ALcOTBi03
-	 QhISVD+zQoDHpFkeF90pFBVlU4JAr8Pf3vR3zHbSSAihCmDVvEN2hIMi0uCpaoQTUJ
-	 UtjC+Tm7hhOkhDRxI0FBvD9wiU5AonFgVC6iQXQ6OswkVCtzr6+PQkzOqj/oGabCII
-	 4KNppBLcC4iqimUi7gUdWqNZ2Wd5bcRIA3DpgJRB389oOzegGqiPCFjY90SSwnYYw6
-	 roJx9CP4IfyTBCW7DmfX+qt3V1C1bgbco1D1SVk4lyjPtGJOfuMe3gDWa1R0yFvnOc
-	 wtinssy0WrPuw==
-Message-ID: <sashiko-outbox-264185@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 36/58] sched/deadline: Add
- dl_task_keeps_root_domain()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
-Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <b6069acb61593bfe22793fe558ca8f977f78f7a3.1797008330.git.mathieu.desnoyers@efficios.com>
-References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
- <b6069acb61593bfe22793fe558ca8f977f78f7a3.1797008330.git.mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797011759;
+	bh=3TjBS6FPgkCSQx5aqDxNscOK56oDxnxpv79DEntJdVs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=V09leNJUH4B/EPYOjwUN8k3kkE3B3L1bhfWDKcTzojNkTEgcaNttSTXoRQ3JAvaR5
+	 eFdIna/VwhMegYcp85Qw1hWAii75xNj1QlFVEGU+wiKq1hBVWAjjYGBhGXv5vECwVm
+	 bLigYs6hYDMm4YX8vZEBx29iYcku+VzVncBHZrr8PD6WYusQcbBttegxG4KQR6Gm99
+	 pCKQCI78eHQRTVktUstoKzmqTkIw8Nhn8Aia26hHRiNLm2WBEIceqW31nzU9J4nEor
+	 a+htiXJg6cqVBjFTt5Df1f5RugbshPGpp067zPidGky+CbGKG96NJclmiUaXd7o9aI
+	 RD9Fjr4Lw0TMw==
+Date: Fri, 11 Dec 2026 18:55:57 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: shyckless@gmail.com
+Cc: m.wilczynski@samsung.com, linux-pwm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] pwm: Drop the module reference before the chip in
+ __pwm_put()
+Message-ID: <axw4N9dR4CE2KnI7@monoceros>
+References: <20261119-pwm-v2-1-fe761df4f272@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,102 +57,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 17:54:25 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="j5oo5w3cptszvc3j"
+Content-Disposition: inline
+In-Reply-To: <20261119-pwm-v2-1-fe761df4f272@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] sched/deadline: dl_task_keeps_root_domain() omits
-  cpu_active_mask check
-- [Low] sched/deadline: TASK_DEAD check before pi_lock in
-  dl_task_keeps_root_domain()
---
 
-commit 8e9af53d5cedcfccd8bf8420b26dcba0f35821b8
-Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+--j5oo5w3cptszvc3j
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v2] pwm: Drop the module reference before the chip in
+ __pwm_put()
+MIME-Version: 1.0
 
-sched/deadline: Add dl_task_keeps_root_domain()
+Hello,
 
-This commit adds dl_task_keeps_root_domain() and dl_tasks_hold_bw() so
-cpuset changes can check whether a new CPU mask or domain rebuild would
-take a deadline task out of the root domain counting its bandwidth.
+On Thu, Nov 19, 2026 at 07:28:02PM +0000, Suyuan Wang via B4 Relay wrote:
+> From: Suyuan Wang <stevewong@hust.edu.cn>
+>=20
+> __pwm_put() drops the chip reference the consumer took and then reads the
+> chip to drop the module reference:
+>=20
+> 	put_device(&chip->dev);
+> 	module_put(chip->owner);
+>=20
+> A consumer takes both references in pwm_device_request()
+> (try_module_get(chip->owner) and get_device(&chip->dev)). The chip's base
+> reference is released by pwmchip_put(), not by pwmchip_remove(), so a
+> consumer can still hold a pwm after the provider has removed and put the
+> chip. When that consumer finally calls pwm_put(), the put_device() here
+> drops the last reference, pwmchip_release() frees the chip, and
+> module_put(chip->owner) then reads the freed chip.
+>=20
+> Call module_put() before put_device(). This is safe because the chip is
+> released by pwmchip_release() in the PWM core, not by code in the
+> provider module.
+>=20
+> Found with a static analysis tool and checked by hand.
+>=20
+> Fixes: 4c56b1434b81 ("pwm: Add a struct device to struct pwm_chip")
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+> ---
+> Changes in v2:
+> - Call module_put() before put_device() instead of reading chip->owner
+>   into a local first (Uwe).
+>=20
+> Compile tested on x86_64 (W=3D1 and sparse, no new warnings). I don't have
+> the hardware.
 
-> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-> index 6493a6b52ed70..7659666848aa6 100644
-> --- a/kernel/sched/deadline.c
-> +++ b/kernel/sched/deadline.c
-> @@ -5522,6 +5522,75 @@ int dl_bw_deactivate(int cpu)
+Heads up: I tried to trigger the issue and failed up to now. I added
+printks to the relevant functions (i.e.:
 
-[ ... ]
+diff --git a/drivers/pwm/core.c b/drivers/pwm/core.c
+index 4c6d716e5fde..abebc5196fc5 100644
+--- a/drivers/pwm/core.c
++++ b/drivers/pwm/core.c
+@@ -1612,6 +1612,8 @@ void pwmchip_release(struct device *pwmchip_dev)
+ {
+ 	struct pwm_chip *chip =3D pwmchip_from_dev(pwmchip_dev);
+=20
++	printk("%s: dev=3D%px\n", __func__, pwmchip_dev);
++
+ 	kfree(chip);
+ }
+ EXPORT_SYMBOL_GPL(pwmchip_release);
+@@ -2036,8 +2038,12 @@ static void __pwm_put(struct pwm_device *pwm)
+=20
+ 	pwm->label =3D NULL;
+=20
++	pr_warn("%s: call put_device(%px)\n", __func__, &chip->dev);
++
+ 	put_device(&chip->dev);
+=20
++	pr_warn("%s: call module_put\n", __func__);
++
+ 	module_put(chip->owner);
+ }
+=20
+) and when I run
 
-> +bool dl_task_keeps_root_domain(struct task_struct *p,
-> +			       const struct cpumask *new_mask,
-> +			       const struct cpumask *pending,
-> +			       const struct cpumask *leaving)
-> +{
-> +	const struct cpumask *span, *user =3D cpu_possible_mask;
-> +
-> +	if (!dl_bandwidth_enabled() || !task_has_dl_policy(p))
-> +		return true;
-> +	/* A dead task does not run again, so its mask does not matter. */
-> +	if (READ_ONCE(p->__state) =3D=3D TASK_DEAD)
-> +		return true;
-> +	/* pi_lock also protects p->user_cpus_ptr. */
-> +	guard(raw_spinlock_irqsave)(&p->pi_lock);
-> +	guard(rcu)();
-> +	span =3D dl_task_bw_span(p);
+pwmset -s 5000000000 & sleep 1; echo 40001000.timer:pwm > /sys/bus/platform=
+/drivers/stm32-pwm/unbind
 
-[Severity: Low]
-Can checking TASK_DEAD before taking p->pi_lock race with an exiting
-deadline task clearing its parameters?
+I get:
 
-do_task_dead() sets TASK_DEAD under p->pi_lock, then __schedule() runs
-dequeue_task_dl() -> task_non_contending() -> __dl_clear_params() under
-rq->__lock without p->pi_lock:
+	[ 1404.953584] pwm pwmchip0: Freeing requested PWM #0
+	[ 1408.959739] __pwm_put: call put_device(c2878000)
+	[ 1408.963200] __pwm_put: call module_put
+	[ 1408.968766] pwmchip_release: dev=3Dc2878000
 
-CPU0                                CPU1
-dl_task_keeps_root_domain(p)
-  READ_ONCE(p->__state) !=3D TASK_DEAD
-                                    do_task_dead()
-                                      set_special_state(TASK_DEAD)
-                                      __schedule()
-                                        lock(rq->__lock)
-                                        ... -> task_non_contending()
-                                          __dl_clear_params()
-                                            dl_se->flags =3D 0
-                                            WRITE_ONCE(dl_se->dl_bw, 0)
-  lock(&p->pi_lock)
-  dl_task_bw_span(p)
-    dl_task_bw_rd(p)
-      read p->dl.flags, dl_bw       <-- data race
+I suspect that using /dev/pwmchipX takes another reference. Will test
+using an ordinary kernel driver, but given the time that has to wait
+till Monday.
 
-This causes a data race on p->dl.flags (via dl_entity_is_special()) and
-p->dl.dl_bw, and can spuriously fail a concurrent cpuset write with
--EBUSY.  Moving the TASK_DEAD check under p->pi_lock, as
-dl_task_leaves_span() does, serializes against set_special_state().
+Best regards
+Uwe
 
-> +	/*
-> +	 * Already out of that root domain, or counted nowhere: this change
-> +	 * takes nothing out. Test cpus_mask: in a migrate_disable() section,
-> +	 * cpus_ptr holds one CPU.
-> +	 */
-> +	if (!span || !cpumask_intersects(span, &p->cpus_mask))
-> +		return true;
+--j5oo5w3cptszvc3j
+Content-Type: application/pgp-signature; name="signature.asc"
 
-[Severity: Medium]
-Should this intersection also mask with cpu_active_mask?
+-----BEGIN PGP SIGNATURE-----
 
-Offline CPUs stay in def_root_domain.span (via rq_attach_root()) and in
-p->cpus_mask for top_cpuset tasks.  If a sleeping deadline task counted
-in def_root_domain was already moved off its active CPUs (e.g. via
-sched_setaffinity() with admission control off), an offline CPU matches.
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmscOSoACgkQj4D7WH0S
+/k5Nnwf9Hi6fh9cEDtkWfVs2byyXEQgTgfWKhGcgq+5sWn588h9SsGwh5BCjDHGw
+YnvaQybxndjUjC9oYeCJwECVJ8nnN2PSb40AvluLZt0k9cjrfPJx2aQIE+nHnaAq
+4k3F6gTcgPjDoRlFiN9/eeTvMhz8AE6n22BiT5/+08gzZGzpgb87H47AP+l4eskC
+ZQsZyhwTATj/RU4pbd+vtSiysJqBAcT9Wc9p4Ok7ScbRFpkBxQOWe2ut5aoCl/vY
+pyBb5/r8UVz2/sN3vJVsrq906ZM0qlxh5tZv0UhiMJlsNDkhkZrSw2T2kNHqYmf1
+r9RRyfxxfQcODTu0OM5MfmFFiYWF2w==
+=i3SY
+-----END PGP SIGNATURE-----
 
-Because cpuset callers pass active-only masks for new_mask and pending,
-dl_task_keeps_root_domain() then returns false and spuriously rejects
-cpuset partition or cpuset.cpus changes until the task wakes up.
-
-Using cpumask_intersects_and(span, &p->cpus_mask, cpu_active_mask), as
-__dl_task_bw_move_cpu() does, avoids matching offline CPUs.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797008330.gi=
-t.mathieu.desnoyers@efficios.com?part=3D36
+--j5oo5w3cptszvc3j--
