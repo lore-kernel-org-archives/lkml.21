@@ -1,65 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796977299;
-	b=k86R3dbucjLOQKynb+SILn0K2vO6uFY7M3FFPU5UvZyxpOCAFhCBhf04EdcNNzVeuR+k
-	 HX52FP75cXxJfhSAimQYoZy8Yktp2oZ+usGK6c8hDfGFJLhBmOC8PUy2ABTM2ZcUUVOVo
-	 600uwGzL0Gu5K0K9yYDZ9U0fFpIUmjeLgefWw2TvSKaXx3A1JRKKkj80v9k8zk7ygyzv1
-	 4VibBp/REibzJ6owAoI6JnwZF1C4BShKR6kRd6J7VrMgPBveLRbAleC2Z3XGoDyx7DALn
-	 7t3iuCjcoQEKWZC3VMmQus48TAo9uYTHmLQEaJMDmxDKN/AFjCuDwmdj4ejYXo1WkNw==
+	t=1796977300;
+	b=Ey3fREUtA1PZ2Hcxcz3Y9ApqZTQIMzFXwI4fJS3aNkOhbPxKpOQ2P3m6Of67K+WvtQKS
+	 /0oZUsEbGu1ys8X7j42MwMM/NBDjSZPoxwcrRMThZmA4gokVgw/VAyMAvx++gBwCI4bZK
+	 Sh0Zrzz9zVU8qFWWqsXsXpZRCt4en3OI9LeR5HB1tCxDNd14oAM0KpdRR/inijy9c7d7l
+	 TZ5uYa36nBD5/TFWiGQdYu4tPHLI0TGcvZkABRFSoCAuZKAb/mYCBbnsupmDJjVRbW3Bz
+	 I0LBU86dEopjQCMTsNcWUZG6fjXycKi/Pp4ezMSk9fEGuzectfxOLoJD+Ufjx3YSQwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796977299;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796977300;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
-	 To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
-	 X-QCInternal:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:X-Proofpoint-Reinject:
+	 X-QCInternal:X-QCInternal:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=oqHcP83hnrrrVTKJrlMCqBlWzaUydXUWNQikyy0erxY=;
-	b=AQRnLg3Qa4owHO9m074s5+3rwoZAOZnYTdtSu/Pql/WW8GTkhxJIzJn7KrRjyYt94foB
-	 vfDSXMzpDpTdPqtP8K6I38ndl/0Ehk0GlttfE40JvTq6oFLOSTc4zIlqsQviCJbEExuQg
-	 9txQgAfQlgJTJsw2gjsEiwAqDMsQSCvF44MPbJYeTzlUurmeTZwPybN9TU/JDmrGKQpxk
-	 vK3FXBMY/CP7QvM2gDZJqyoPVNFvGcU0f+m6wD8sk5i70BqkZ2NTawK0MxlaPRMSVmfTS
-	 kiyCMqy5OJcps+QE9FauXtmk2VtyyTz/pYn4V1MIM9RSarV+cUXXKTPID6y/FLlZltw==
+	bh=SYI28gpp54ULgzA011Ul+FFKTs+QcB7NBZQPCiXSxOw=;
+	b=0tGd4K9wsd0r/fUCxgzoWacIv726DGXUTEriOMlagW1kmYxPZkqpzOTQKsdfNC3D5+Cf
+	 hIk4Yr8K3sIibMzPKUV1R7kpfJUbGNwtrVA616jXNhlqRh8swjMKMdaR3l8lNamGckf83
+	 QtWYkrQZRhUthsaV+41Dg/dP4ECyJvRTW0uRCRrBi62ufomU6nW4DcXB4nyjLVRkr2zhm
+	 G9jOF7FCfHa21qAFqmu2BSSwfsz2CoHqef0ZBfBP6XpGZCwQZIl/SPqufAEsAwbvvgzlZ
+	 TRE/KIxGtOJX2WkGWQaoP3KDRY57XN4UU6ubh5+4MSOGpOynQ0ms7b1oknZIn1zjvQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=baXnsOVm;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fR1uECPO;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 333CA606A31A;
-	Fri, 11 Dec 2026 08:21:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 333CA606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C46BD606A31D;
+	Fri, 11 Dec 2026 08:21:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C46BD606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=baXnsOVm
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB6IaWQ3532949;
-	Fri, 11 Dec 2026 08:21:25 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fR1uECPO
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB4uJmD1486172;
+	Fri, 11 Dec 2026 08:21:28 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=oqHcP83hnrrrVTKJrlMCqB
-	lWzaUydXUWNQikyy0erxY=; b=baXnsOVmg5zfs1gH+tiwUj059CAaurQ4kXHTvA
-	AdxnvL9DgbS93vImfsVYrsRq2vNuV612/feqES6VVVe+3kggVXW6IzDayOz5FQ3R
-	GKO8ImdIwS2xDhDz3UXwMGmGN/jXcZ74+10Mo9oAj/EIzoaXyfrK+D4HbKnkWzTJ
-	ZCo9IMqXyOL35bJAfgT9iv4fCNY5lDDF9zlYM2Eo6XNbN5be5O+MArH02k5Sn/JC
-	f1wdh9PXoaPspKubwkbpRNefIdHNMWvvop/TyxhZCNF1rISa3xtC98uFr17R/HpH
-	WGLJgRf2X8mvdeJIDYCzt78Uq9bkzXUt+JCkk/AcKkvtBaZw==
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=SYI28gpp54U
+	LgzA011Ul+FFKTs+QcB7NBZQPCiXSxOw=; b=fR1uECPOBHd2kF+UonA78LWUO0r
+	GSMZN0TfS1iDCBmkmKhrdEckQqBF4FPs+1Mu/bUWyvYhPCpbkohGFi/lZAwM1m22
+	7+Cv1DODABJ0OMAtCPVyJR9QsqOP14onLOgOy6VNPpPfgMItuZDf2ovyR8C5Gi+K
+	iWVdQgwHWXZkAdBR/Nug14ucz49qVjxJhbEo0qdNGg7duuW91J1wE2+Ca6ff9UUj
+	PMKJe4wyYmfhF8E9PSvmqI+9NIE7KinDGzwt4b84KANBDKhh99feqjAeQWkeWij8
+	80nBtla+v09atMDEaYSxzUouyEJsu7LfzivYjd6s1SdVNw7pcYzMd57Btaw==
 Received: from aptaippmta02.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbsv0e3s-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg2h1teh8-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 08:21:24 +0000 (GMT)
+	Fri, 11 Dec 2026 08:21:27 +0000 (GMT)
 Received: from pps.filterd (aptaippmta02.qualcomm.com [127.0.0.1])
-	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8LMf13911076;
-	Fri, 11 Dec 2026 08:21:22 GMT
+	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8LPWW3911136;
+	Fri, 11 Dec 2026 08:21:25 GMT
 Received: from ap-cloud-sh02-lnx.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
-	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BB8LLWa3911064
+	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BB8LLWc3911064
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 08:21:22 +0000 (GMT)
+	Fri, 11 Dec 2026 08:21:25 +0000 (GMT)
 From: Songwei Chai <songwei.chai@oss.qualcomm.com>
 To: andersson@kernel.org, alexander.shishkin@linux.intel.com,
         mike.leach@linaro.org, konrad.dybcio@oss.qualcomm.com,
@@ -69,10 +69,12 @@ Cc: Songwei Chai <songwei.chai@oss.qualcomm.com>, linux-kernel@vger.kernel.org,
         linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
         coresight@lists.linaro.org, devicetree@vger.kernel.org,
         gregkh@linuxfoundation.org, songchai@qti.qualcomm.com
-Subject: [PATCH v21 0/8] Provide support for Trigger Generation Unit
-Date: Fri, 11 Dec 2026 16:21:06 +0800
-Message-Id: <20261211082115.3718471-1-songwei.chai@oss.qualcomm.com>
+Subject: [PATCH v21 2/8] coresight: Move CoreSight management register defs to linux/coresight.h
+Date: Fri, 11 Dec 2026 16:21:08 +0800
+Message-Id: <20261211082115.3718471-3-songwei.chai@oss.qualcomm.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261211082115.3718471-1-songwei.chai@oss.qualcomm.com>
+References: <20261211082115.3718471-1-songwei.chai@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,548 +84,172 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Proofpoint-Reinject: loops=2 maxloops=12
 X-QCInternal: smtphost
 X-QCInternal: smtphost
-X-Proofpoint-GUID: b2lJ6UMhw2GCClxdABtsmaYaTgkO0YmO
-X-Authority-Analysis: v=2.4 cv=EttHPicA c=1 sm=1 tr=0 ts=6b1bb284 cx=c_pps
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAzMyBTYWx0ZWRfXw6xXszazhmQ2
+ fms+nUOPU0EroQnUzQbMm4TzSxviw/E+pPCnTq+CwaD+Hm4tG0LDnrxX+HoiPAzBUg97/iztIab
+ RcmFSLWifY5AsJc2339CXAnSIQNvytBz8iI1UBu5joJAhZavwngpkNQENkP9GDDF+g5WQ0WbupP
+ x1OsJbyXbHiMXGts/zLxO7KNmJ75VWeqQMs6JQ1BgnZpTSPAxCw7lzN98sEYI/io1puK01NkoRY
+ eWpV96ND7F3rtI8uIDXaTDnW+8+uhpOeMC4cXpY55dJqsGPWpl69f+ClUM8ceaCSLO5yXFxPw78
+ JcJ6xRM7rugZi22PuVp/tbWUrJ7ChiDqDB4u7+xwqX53nqZBEro6kEpf4uEsP9bcP3MtFE5dp01
+ AUwFPLxtqRo+jbC/uvTVfAvKmY96Xy+u7ynmxnxQGO597tvYRuQtkyVtCizUuiWZCozqrc6V8bY
+ JBeSXEYEugRE+8xzn1w==
+X-Proofpoint-GUID: VTfAg7m-L0pFPprAYPjbslo940SlyHi-
+X-Proofpoint-ORIG-GUID: VTfAg7m-L0pFPprAYPjbslo940SlyHi-
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAzMyBTYWx0ZWRfX8e5uhR1m67U6
+ hA6fEA9mSqjVQR+UpDv+oIqMqgbUjD8IT7mv9UMIkp+ka4JqwogsYts1aXLp08UrXWW1xuOuRt+
+ TKFPe6BWInG6KWt0LhhtebaTFSnfZCo=
+X-Authority-Analysis: v=2.4 cv=MoLHeGae c=1 sm=1 tr=0 ts=6b1bb288 cx=c_pps
  a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=VwQbUJbxAAAA:8
- a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=COk6AnOGAAAA:8 a=Qhht6Gd65TIhSj429coA:9
- a=WR4gTBlboLxS-wOB:21 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=TjNXssC_j7lpFel5tvFf:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAzMyBTYWx0ZWRfX1Tu78FySy0Ic
- 9qWwxBEwNFaQZ/ZVL6nj+GHr4vY4LUskEqHGQePT2nYHlnUlcOUyvP8ROpc+3gyHzW/0viQonuh
- s+aJRdZAyBWSjOCXWkBAyKUMU5eXdrA05iMe8slKLJOHG54mF2p5O48rINj0LuLfLT98hJR5hgI
- JdjZJoL5KG/D4sarOTAXyEZv9gHDmEs0CjAXlpyjZAEhrk93UNGHk4S6Fciqu1JKFOQkqkT6++n
- maK5EXTSwtdgQ97+4O9WD1WIgvBezlOuDp3QlVZhPSkhpfmcuabTR1We2CxvWoirYCI62OTWG5D
- 3AZwUj7eGFKEXl1sHMY2utzOBBnGx/4R5sjHiQh3VBN77ON4o5PqndwDwdEknwl4zIBS9fpbpNg
- EbMTm8aB2i0wFYs9fohwxPlTNDZaS/RqvadBjbEP+yJk0V/a8udDBw/05rxe2wbyIwunSxPSRCl
- 9/wHFORkb9lVP8Y1VZg==
-X-Proofpoint-ORIG-GUID: b2lJ6UMhw2GCClxdABtsmaYaTgkO0YmO
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAzMyBTYWx0ZWRfXyXSRUUqOQPx5
- icTnypPdIFgJ5D43gDU8Sobn+BW8KdHX/tvaJov/1hOb1O/jn6KHaOBtR8GX6kXLgF2h7nU4LNp
- e5TYz2d5/smR5piOl3VmZlMA6LvNVMk=
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=_K5XuSEh1TEqbUxoQ0s3:22 a=7CQSdrXTAAAA:8 a=EUspDBNiAAAA:8
+ a=37ODTpUNugoFd_DpGuUA:9 a=a-qgeE7W1pNrGK8U0ZQC:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_02,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 phishscore=0 adultscore=0 impostorscore=0 suspectscore=0
- lowpriorityscore=0 malwarescore=0 clxscore=1015 priorityscore=1501
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612110033
+ phishscore=0 clxscore=1015 priorityscore=1501 impostorscore=0 bulkscore=0
+ lowpriorityscore=0 malwarescore=0 suspectscore=0 spamscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110033
 
-We propose creating a new qcom directory under drivers/hwtracing
-to host this TGU driver, as well as additional Qualcomm-specific
-hwtracing drivers that we plan to submit in the coming months.
-This structure will help organize vendor-specific implementations
-and facilitate future development and maintenance.
+CORESIGHT_LAR and the CS_LOCK()/CS_UNLOCK() helpers implement the
+generic ARM CoreSight Software Lock Access Register sequence, which
+is also present on non-CoreSight-labelled components that follow the
+same architecture (e.g. the Qualcomm TGU). Keeping them private to
+coresight-priv.h forces such drivers to duplicate the exact same
+definitions instead of reusing them.
 
-Feedback from the community on this proposal is highly appreciated.
+Move CORESIGHT_LAR, CS_LOCK() and CS_UNLOCK() into the public
+include/linux/coresight.h so they can be shared outside of
+drivers/hwtracing/coresight/ as well.
 
-- Why we are proposing this:
+The remaining CoreSight management register offsets (CORESIGHT_ITCTRL,
+CORESIGHT_CLAIMSET, CORESIGHT_CLAIMCLR, CORESIGHT_LSR,
+CORESIGHT_DEVARCH, CORESIGHT_AUTHSTATUS, CORESIGHT_DEVID and
+CORESIGHT_DEVTYPE) were still defined in coresight-priv.h, splitting
+the 0xf00-0xfcc management register block across two headers for no
+good reason. Move them into linux/coresight.h too, next to
+CORESIGHT_LAR, so all of them live in one central place.
 
-TGU has the ability to monitor signal conditions and trigger debug-related
-actions, serving as a programmable hardware component that enhances system
-trace and debug capabilities. Placing it under drivers/hwtracing aligns
-with its function as a trace generation utility.
+Also add CORESIGHT_DEVID2 (0xfc0), which is part of the same register
+block but was missing; it will be used by the upcoming Qualcomm TGU
+driver to discover the number of implemented timers/counters.
 
-We previously attempted to push this driver to drivers/hwtracing/coresight,
-but did not receive support from the maintainers of the CoreSight
-subsystem. The reason provided was: “This component is primarily a part
-of the Qualcomm proprietary QPMDA subsystem, and is capable of operating
-independently from the CoreSight hardware trace generation system.”
-
-Chat history : https://lore.kernel.org/all/CAJ9a7ViKxHThyZfFFDV_FkNRimk4uo1NrMtQ-kcaj1qO4ZcGnA@mail.gmail.com/
-
-Given this, we have been considering whether it would be appropriate
-to create a dedicated drivers/hwtracing/qcom directory for
-Qualcomm-related hwtracing drivers. This would follow the precedent set
-by Intel, which maintains its own directory at drivers/hwtracing/intel_th.
-We believe this structure would significantly facilitate
-future submissions of related Qualcomm drivers.
-
-- Maintenance of drivers/hwtracing/qcom:
-
-Bjorn, who maintains linux-arm-msm, will be the maintainer of this
-directory — we’ve discussed this with him and he’s aware that his task
-list may grow accordingly. Additionally, Qualcomm engineers familiar with
-the debug hardware — such as [Tingwei Zhang, Jinlong Mao, Songwei Chai],
-will be available to review incoming patches and support ongoing
-development.
-
-- Detail for TGU:
-
-This component can be utilized to sense a plurality of signals and
-create a trigger into the CTI or generate interrupts to processors
-once the input signal meets the conditions. We can treat the TGU’s
-workflow as a flowsheet, it has some “steps” regions for customization.
-In each step region, we can set the signals that we want with priority
-in priority_group, set the conditions in each step via condition_decode,
-and set the resultant action by condition_select. Meanwhile,
-some TGUs (not all) also provide timer/counter functionality.
-Based on the characteristics described above, we consider the TGU as a
-helper in the CoreSight subsystem. Its master device is the TPDM, which
-can transmit signals from other subsystems, and we reuse the existing
-ports mechanism to link the TPDM to the connected TGU.
-
-Here is a detailed example to explain how to use the TGU:
-
-In this example, the TGU is configured to use 2 conditions, 2 steps, and
-the timer. The goal is to look for one of two patterns which are generated
-from TPDM, giving priority to one, and then generate a trigger once the
-timer reaches a certain value. In other words, two conditions are used
-for the first step to look for the two patterns, where the one with the
-highest priority is used in the first condition. Then, in the second step,
-the timer is enabled and set to be compared to the given value at each
-clock cycle. These steps are better shown below.
-    
-              |-----------------|
-              |                 |
-              |       TPDM      |
-              |                 |
-              |-----------------|
-                       |
-                       |
-    --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ------
-    |                  |                                                 |
-    |                  |                          |--------------------| |
-    |    |---- --->    |                          |  Go to next steps  | |
-    |    |             |                |--- ---> |  Enable timer      | |
-    |    |             v                |         |                    | |
-    |    |    |-----------------|       |         |--------------------| |
-    |    |    |                 |  Yes  |                    |           |
-    |    |    |   inputs==0xB   | ----->|                    | <-------- |
-    |    |    |                 |       |                    |      No | |
-    | No |    |-----------------|       |                    v         | |
-    |    |             |                |          |-----------------| | |
-    |    |             |                |          |                 | | |
-    |    |             |                |          |      timer>=3   |-- |
-    |    |             v                |          |                 |   |
-    |    |    |-----------------|       |          |-----------------|   |
-    |    |    |                 |  Yes  |                    |           |
-    |    |--- |   inputs==0xA   | ----->|                    | Yes       |
-    |         |                 |                            |           |
-    |         |-----------------|                            v           |
-    |                                              |-----------------|   |
-    |                                              |                 |   |
-    |                                              |      Trigger    |   |
-    |                                              |                 |   |
-    |                                              |-----------------|   |
-    |  TGU                                                   |           |
-    |--- --- --- --- --- --- --- --- --- --- --- --- --- --- |--- --- -- |
-                                                             |
-                                                             v
-                                                    |-----------------|
-                                                    |The controllers  |
-                                                    |which will use   |
-                                                    |triggers further |
-                                                    |-----------------|
-
-steps:
-    1. Reset TGU /*it will disable tgu and reset dataset*/
-    - echo 1 > /sys/bus/amba/devices/<tgu-name>/reset_tgu
-
-    2. Set the pattern match for priority0 to 0xA = 0b1010 and for
-       priority 1 to 0xB = 0b1011.
-    - echo 0x11113232 > /sys/bus/amba/devices/<tgu-name>/step0_priority0/reg0
-    - echo 0x11113233 > /sys/bus/amba/devices/<tgu-name>/step0_priority1/reg0
-
-    Note:
-        Bit distribution diagram for each priority register
-    |-------------------------------------------------------------------|
-    |   Bits          |       Field Nam   |    Description              |
-    |-------------------------------------------------------------------|
-    |                 |                   | 00 = bypass for OR output   |
-    |     29:28       |   SEL_BIT7_TYPE2  | 01 = bypass for AND output  |
-    |                 |                   | 10 = sense input '0' is true|
-    |                 |                   | 11 = sense input '1' is true|
-    |-------------------------------------------------------------------|
-    |                 |                   | 00 = bypass for OR output   |
-    |     25:24       |   SEL_BIT6_TYPE2  | 01 = bypass for AND output  |
-    |                 |                   | 10 = sense input '0' is true|
-    |                 |                   | 11 = sense input '1' is true|
-    |-------------------------------------------------------------------|
-    |                 |                   | 00 = bypass for OR output   |
-    |     21:20       |   SEL_BIT5_TYPE2  | 01 = bypass for AND output  |
-    |                 |                   | 10 = sense input '0' is true|
-    |                 |                   | 11 = sense input '1' is true|
-    |-------------------------------------------------------------------|
-    |                 |                   | 00 = bypass for OR output   |
-    |     17:16       |   SEL_BIT4_TYPE2  | 01 = bypass for AND output  |
-    |                 |                   | 10 = sense input '0' is true|
-    |                 |                   | 11 = sense input '1' is true|
-    |-------------------------------------------------------------------|
-    |                 |                   | 00 = bypass for OR output   |
-    |     13:12       |   SEL_BIT3_TYPE2  | 01 = bypass for AND output  |
-    |                 |                   | 10 = sense input '0' is true|
-    |                 |                   | 11 = sense input '1' is true|
-    |-------------------------------------------------------------------|
-    |                 |                   | 00 = bypass for OR output   |
-    |      9:8        |   SEL_BIT2_TYPE2  | 01 = bypass for AND output  |
-    |                 |                   | 10 = sense input '0' is true|
-    |                 |                   | 11 = sense input '1' is true|
-    |-------------------------------------------------------------------|
-    |                 |                   | 00 = bypass for OR output   |
-    |      5:4        |  SEL_BIT1_TYPE2   | 01 = bypass for AND output  |
-    |                 |                   | 10 = sense input '0' is true|
-    |                 |                   | 11 = sense input '1' is true|
-    |-------------------------------------------------------------------|
-    |                 |                   | 00 = bypass for OR output   |
-    |      1:0        |  SEL_BIT0_TYPE2   | 01 = bypass for AND output  |
-    |                 |                   | 10 = sense input '0' is true|
-    |                 |                   | 11 = sense input '1' is true|
-    |-------------------------------------------------------------------|
-    These bits are used to identify the signals we want to sense, with
-    a maximum signal number of 140. For example, to sense the signal
-    0xA (binary 1010), we set the value of bits 0 to 13 to 3232, which
-    represents 1010. The remaining bits are set to 1, as we want to use
-    AND gate to summarize all the signals we want to sense here. For
-    rising or falling edge detection of any input to the priority, set
-    the remaining bits to 0 to use an OR gate.
-
-    3. look for the pattern for priority_i i=0,1.
-    - echo 0x3 > /sys/bus/amba/devices/<tgu-name>/step0_condition_decode/reg0
-    - echo 0x30 > /sys/bus/amba/devices/<tgu-name>/step0_condition_decode/reg1
-
-    |-------------------------------------------------------------------------------|
-    |   Bits          |    Field Nam        |            Description                |
-    |-------------------------------------------------------------------------------|
-    |                 |                     |For each decoded condition, this       |
-    |      24         |       NOT           |inverts the output. If the condition   |
-    |                 |                     |decodes to true, and the NOT field     |
-    |                 |                     |is '1', then the output is NOT true.   |
-    |-------------------------------------------------------------------------------|
-    |                 |                     |When '1' the output from the associated|
-    |      21         |  BC0_COMP_ACTIVE    |comparator will be actively included in|
-    |                 |                     |the decoding of this particular        |
-    |                 |                     |condition.                             |
-    |-------------------------------------------------------------------------------|
-    |                 |                     |When '1' the output from the associated|
-    |                 |                     |comparator will need to be 1 to affect |
-    |      20         |   BC0_COMP_HIGH     |the decoding of this condition.        |
-    |                 |                     |Conversely, a '0' here requires a '0'  |
-    |                 |                     |from the comparator                    |
-    |-------------------------------------------------------------------------------|
-    |                 |                     |When '1' the output from the associated|
-    |      17         |                     |comparator will be actively included in|
-    |                 |  TC0_COMP_ACTIVE    |the decoding of this particular        |
-    |                 |                     |condition.                             |
-    |-------------------------------------------------------------------------------|
-    |                 |                     |When '1' the output from the associated|
-    |                 |                     |comparator will need to be 1 to affect |
-    |      16         |  TC0_COMP_HIGH      |the decoding of this particular        |
-    |                 |                     |condition.Conversely, a 0 here         |
-    |                 |                     |requires a '0' from the comparator     |
-    |-------------------------------------------------------------------------------|
-    |                 |                     |When '1' the output from Priority_n    |
-    |                 |                     |OR logic will be actively              |
-    |     4n+3        | Priority_n_OR_ACTIVE|included in the decoding of            |
-    |                 |    (n=0,1,2,3)      |this particular condition.             |
-    |                 |                     |                                       |
-    |-------------------------------------------------------------------------------|
-    |                 |                     |When '1' the output from Priority_n    |
-    |                 |                     |will need to be '1' to affect the      |
-    |     4n+2        |  Priority_n_OR_HIGH |decoding of this particular            |
-    |                 |    (n=0,1,2,3)      |condition. Conversely, a '0' here      |
-    |                 |                     |requires a '0' from Priority_n OR logic|
-    |-------------------------------------------------------------------------------|
-    |                 |                     |When '1' the output from Priority_n    |
-    |                 |                     |AND logic will be actively             |
-    |     4n+1        |Priority_n_AND_ACTIVE|included in the decoding of this       |
-    |                 |  (n=0,1,2,3)        |particular condition.                  |
-    |                 |                     |                                       |
-    |-------------------------------------------------------------------------------|
-    |                 |                     |When '1' the output from Priority_n    |
-    |                 |                     |AND logic will need to be '1' to       |
-    |      4n         | Priority_n_AND_HIGH |affect the decoding of this            |
-    |                 |   (n=0,1,2,3)       |particular condition. Conversely,      |
-    |                 |                     |a '0' here requires a '0' from         |
-    |                 |                     |Priority_n AND logic.                  |
-    |-------------------------------------------------------------------------------|
-    Since we use `priority_0` and `priority_1` with an AND output in step 2, we set `0x3`
-    and `0x30` here to activate them.
-
-    4. Set NEXT_STEP = 1 and TC0_ENABLE = 1 so that when the conditions
-       are met then the next step will be step 1 and the timer will be enabled.
-    - echo 0x20008 > /sys/bus/amba/devices/<tgu-name>/step0_condition_select/reg0
-    - echo 0x20008 > /sys/bus/amba/devices/<tgu-name>/step0_condition_select/reg1
-
-    |-----------------------------------------------------------------------------|
-    |   Bits          |       Field Nam   |            Description                |
-    |-----------------------------------------------------------------------------|
-    |                 |                   |This field defines the next step the   |
-    |    18:17        |     NEXT_STEP     |TGU will 'goto' for the associated     |
-    |                 |                   |Condition and Step.                    |
-    |-----------------------------------------------------------------------------|
-    |                 |                   |For each possible output trigger       |
-    |    13           |     TRIGGER       |available, set a '1' if you want       |
-    |                 |                   |the trigger to go active for the       |
-    |                 |                   |associated condition and Step.         |
-    |-----------------------------------------------------------------------------|
-    |                 |                   |This will cause BC0 to increment if the|
-    |    9            |     BC0_INC       |associated Condition is decoded for    |
-    |                 |                   |this step.                             |
-    |-----------------------------------------------------------------------------|
-    |                 |                   |This will cause BC0 to decrement if the|
-    |    8            |     BC0_DEC       |associated Condition is decoded for    |
-    |                 |                   |this step.                             |
-    |-----------------------------------------------------------------------------|
-    |                 |                   |This will clear BC0 count value to 0 if|
-    |    7            |     BC0_CLEAR     |the associated Condition is decoded    |
-    |                 |                   |for this step.                         |
-    |-----------------------------------------------------------------------------|
-    |                 |                   |This will cause TC0 to increment until |
-    |    3            |     TC0_ENABLE    |paused or cleared if the associated    |
-    |                 |                   |Condition is decoded for this step.    |
-    |-----------------------------------------------------------------------------|
-    |                 |                   |This will cause TC0 to pause until     |
-    |    2            |     TC0_PAUSE     |enabled if the associated Condition    |
-    |                 |                   |is decoded for this step.              |
-    |-----------------------------------------------------------------------------|
-    |                 |                   |This will clear TC0 count value to 0   |
-    |    1            |     TC0_CLEAR     |if the associated Condition is         |
-    |                 |                   |decoded for this step.                 |
-    |-----------------------------------------------------------------------------|
-    |                 |                   |This will set the done signal to the   |
-    |    0            |     DONE          |TGU FSM if the associated Condition    |
-    |                 |                   |is decoded for this step.              |
-    |-----------------------------------------------------------------------------|
-    Based on the distribution diagram, we set `0x20008` for `priority0` and `priority1` to
-    achieve "jump to step 1 and enable TC0" once the signal is sensed.
-
-    5. activate the timer comparison for this step.
-    -  echo 0x30000  > /sys/bus/amba/devices/<tgu-name>/step1_condition_decode/reg0
-
-    |-------------------------------------------------------------------------------|
-    |                 |                     |When '1' the output from the associated|
-    |      17         |                     |comparator will be actively included in|
-    |                 |  TC0_COMP_ACTIVE    |the decoding of this particular        |
-    |                 |                     |condition.                             |
-    |-------------------------------------------------------------------------------|
-    |                 |                     |When '1' the output from the associated|
-    |                 |                     |comparator will need to be 1 to affect |
-    |      16         |  TC0_COMP_HIGH      |the decoding of this particular        |
-    |                 |                     |condition.Conversely, a 0 here         |
-    |                 |                     |requires a '0' from the comparator     |
-    |-------------------------------------------------------------------------------|
-    Accroding to the decode distribution diagram , we give 0x30000 here to set 16th&17th bit
-    to enable timer comparison.
-
-    6. Set the NEXT_STEP = 0 and TC0_PAUSE = 1 and TC0_CLEAR = 1 once the timer
-       has reached the given value.
-    - echo 0x6 > /sys/bus/amba/devices/<tgu-name>/step1_condition_select/reg0
-
-    7. Enable Trigger 0 for TGU when the condition 0 is met in step1,
-       i.e. when the timer reaches 3.
-    - echo 0x2000 > /sys/bus/amba/devices/<tgu-name>/step1_condition_select/default
-
-    Note:
-        1. 'default' register allows for establishing the resultant action for
-        the default condition
-
-        2. Trigger:For each possible output trigger available from
-        the Design document, there are three triggers: interrupts, CTI,
-        and Cross-TGU mapping.All three triggers can occur, but
-        the choice of which trigger to use depends on the user's
-        needs.
-
-    8. Compare the timer to 3 in step 1.
-    - echo 0x3 > /sys/bus/amba/devices/<tgu-name>/step1_timer/reg0
-
-    9. enale tgu
-    - echo 1 > /sys/bus/amba/devices/<tgu-name>/enable_tgu
+Suggested-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+Signed-off-by: Songwei Chai <songwei.chai@oss.qualcomm.com>
 ---
-Link to V20: https://lore.kernel.org/all/20261210092122.288828-1-songwei.chai@oss.qualcomm.com/
+ drivers/hwtracing/coresight/coresight-priv.h | 34 --------------------
+ include/linux/coresight.h                    | 34 ++++++++++++++++++++
+ 2 files changed, 34 insertions(+), 34 deletions(-)
 
-Changes in V21:
-- Move the QUALCOMM HARDWARE TRACING DRIVER entry in MAINTAINERS into alphabetical order.
-- Re-take in tgu_remove() the PM runtime reference that tgu_probe() dropped, so amba_remove() no longer consumes an unrelated one.
-- Disable the TGU and drop its PM runtime reference when sysfs_create_groups() fails in tgu_probe(), so a concurrent "enable" write cannot leak either.
-- Parse tgu_dataset_store() input with kstrtouint() so values above 0xffffffff are rejected instead of silently truncated.
----
-Link to V19: https://lore.kernel.org/all/20261117073305.3854951-1-songwei.chai@oss.qualcomm.com/
-
-Changes in V20:
-- Embedded the attribute-array cast inside each STEP_*_LIST() macro and renamed loop variables from i/j/k to meaningful names (step/priority/reg/timer/counter/idx).
-- Renamed "reset_tgu" to "reset" and widened tgu_ids[].mask to avoid matching TPDM devices.
----
-Link to V18: https://lore.kernel.org/all/20261116074118.822731-1-songwei.chai@oss.qualcomm.com/
-
-Changes in V19:
-- Unified all register-offset macros (priority/decode/select/timer/counter) into STEP_OFFSET() + per-region _BASE form.
-- Removed the check_array_location() wrapper, folding its error log into calculate_array_location().
----
-Link to V17: https://lore.kernel.org/all/20261113024935.3173715-1-songwei.chai@oss.qualcomm.com/
-
-Changes in V18:
-- Use designated initializers in tgu_dataset_rw() instead of positional initialization.
-- Move the remaining CoreSight management register defs into linux/coresight.h.
-- Rename "enable_tgu" sysfs attribute to "enable" as per Suzuki's suggestion.
----
-Link to V16: https://lore.kernel.org/all/20260730080704.2903540-1-songwei.chai@oss.qualcomm.com/
-
-Changes in V17:
-- Reuse CS_LOCK/CS_UNLOCK/CORESIGHT_DEVID/CORESIGHT_DEVID2 from coresight.h instead of duplicating them locally.
-- Replace the dynamically allocated value_table with fixed-size arrays, dropping devm_kcalloc().
-- Add TGU_*_COUNT() macros for region sizing; remove the redundant memset() for condition_decode.
----
-Link to V15: https://lore.kernel.org/all/20260701055529.445819-1-songwei.chai@oss.qualcomm.com/
-
-Changes in V16:
-- Fixed enable/disable race and PM refcount handling.
-- Fixed sysfs exposure before driver initialization.
-- Fixed priority allocation and access races.
-- Fixed uninitialized return value in condition decode.
-- Fixed sysfs attribute naming collision issues.
-- Added ABI documentation for the default node.
----
-Link to V14: https://lore.kernel.org/all/20260417073336.2712426-1-songwei.chai@oss.qualcomm.com/
-
-Changes in V15:
-- Add a maintainer for "drivers/hwtracing/qcom" in MAINTAINERS
----
-Link to V13: https://lore.kernel.org/all/20260402092838.341295-1-songwei.chai@oss.qualcomm.com/
-
-Changes in V14:
-- Fix some typos and formatting.
----
-Link to V12: https://lore.kernel.org/all/20260317032639.2393221-1-songwei.chai@oss.qualcomm.com/
-
-Changes in V13:
-- add ":" after "KernelVersion"
-- add an enablement check in the enable function to avoid increasing the counter each time
----
-Link to V11: https://lore.kernel.org/all/ee1ca8e6-8e5f-47d8-8a24-f904ee2fc6d0@oss.qualcomm.com/
-
-Changes in V12:
-- Remove the in-ports property from the bindings, as this device is decoupled from CoreSight.
-- Update kernel version and date.
----
-Link to V10: https://lore.kernel.org/all/20c5406d-3e9f-4fdb-84ba-4cbe629c79b5@oss.qualcomm.com/
-
-Changes in V11:
-- Change the names of members in drvdata: max_xxx -> num_xxx, enable -> enabled
-- Use "FIELD_GET" to replace "BMVAL"
-- Use devm_kcalloc to replace devm_kzalloc once create members of value_table
-- Keep a consistent \n above return
-- Keep reverse-Christmas-tree style
-- Add checks so that the enable and reset nodes only accept 0 or 1
----
-Link to V9: https://lore.kernel.org/all/20251219065902.2296896-1-songwei.chai@oss.qualcomm.com/
-
-Changes in V10:
-- Modified code formatting based on Jie's feedback to improve readability.
-- Applied inverse Christmas tree order to the variables.
----
-Link to V8: https://lore.kernel.org/all/20251203090055.2432719-1-songwei.chai@oss.qualcomm.com/
-
-Changes in V9:
-- Decoupled the tgu driver from coresight header file and registered it as an amba device.
-- Retained Rob's reviewed-by tag on patch1/7 since the file remains unchanged.
-- Updated the sysfs node path in the Documentation directory.
----
-Link to V7: https://lore.kernel.org/all/20251104064043.88972-1-songwei.chai@oss.qualcomm.com/
-
-Changes in V8:
-- Add "select" section in bindings.
-- Update publish date in "sysfs-bus-coresight-devices-tgu".
----
-Link to V6: https://lore.kernel.org/all/20250709104114.22240-1-songchai@qti.qualcomm.com/
-
-Changes in V7:
-- Move the TGU code location from 'drivers/hwtracing/coresight/' to 'drivers/hwtracing/qcom/'.
-- Rename the spinlock used in the code from 'spinlock' to 'lock'.
-- Perform the 'calculate_array_location' separately, instead of doing it within the function.
-- Update the sender email address.
----
-Link to V5: https://lore.kernel.org/all/20250529081949.26493-1-quic_songchai@quicinc.com/
-
-Changes in V6:
-- Replace spinlock with guard(spinlock) in tgu_enable.
-- Remove redundant blank line.
-- Update publish date and contact member's name in "sysfs-bus-coresight-devices-tgu".
----
-Link to V4: https://patchwork.kernel.org/project/linux-arm-msm/cover/20250423101054.954066-1-quic_songchai@quicinc.com/
-
-Changes in V5:
-- Update publish date and kernel_version in "sysfs-bus-coresight-devices-tgu"
----
-Link to V3: https://lore.kernel.org/all/20250227092640.2666894-1-quic_songchai@quicinc.com/
-
-Changes in V4:
-- Add changlog in coverletter.
-- Correct 'year' in Copyright in patch1.
-- Correct port mechansim description in patch1.
-- Remove 'tgu-steps','tgu-regs','tgu-conditions','tgu-timer-counters' from dt-binding
-and set them through reading DEVID register as per Mike's suggestion.
-- Modify tgu_disable func to make it have single return point in patch2 as per
-Mike's suggestion.
-- Use sysfs_emit in enable_tgu_show func in ptach2.
-- Remove redundant judgement in enable_tgu_store in patch2.
-- Correct typo in description in patch3.
-- Set default ret as SYSFS_GROUP_INVISIBLE, and returnret at end in pacth3 as
-per Mike's suggestion.
-- Remove tgu_dataset_ro definition in patch3
-- Use #define constants with explanations of what they are rather than
-arbitrary magic numbers in patch3 and patch4.
-- Check -EINVAL before using 'calculate_array_location()' in array in patch4.
-- Add 'default' in 'tgu_dataset_show''s switch part in patch4.
-- Document the value needed to initiate the reset in pacth7.
-- Check "value" in 'reset_tgu_store' and bail out with an error code if 0 in patch7.
-- Remove dev_dbg in 'reset_tgu_store' in patch7.
----
-Link to V2: https://lore.kernel.org/all/20241010073917.16023-1-quic_songchai@quicinc.com/
-
-Changes in V3:
-- Correct typo and format in dt-binding in patch1
-- Rebase to the latest kernel version
----
-Link to V1: https://lore.kernel.org/all/20240830092311.14400-1-quic_songchai@quicinc.com/
-
-Changes in V2:
- - Use real name instead of login name,
- - Correct typo and format in dt-binding and code.
- - Bring order in tgu_prob(declarations with and without assignments) as per
-Krzysztof's suggestion.
- - Add module device table in patch2.
- - Set const for tgu_common_grp and tgu_ids in patch2.
- - Initialize 'data' in tgu_ids to fix the warning in pacth2.
----
-Songwei Chai (8):
-  dt-bindings: arm: Add support for Qualcomm TGU trace
-  coresight: Move CoreSight management register defs to
-    linux/coresight.h
-  qcom-tgu: Add TGU driver
-  qcom-tgu: Add signal priority support
-  qcom-tgu: Add TGU decode support
-  qcom-tgu: Add support to configure next action
-  qcom-tgu: Add timer/counter functionality for TGU
-  qcom-tgu: Add reset node to initialize
-
- .../ABI/testing/sysfs-bus-amba-devices-tgu    |  60 ++
- .../devicetree/bindings/arm/qcom,tgu.yaml     |  71 ++
- MAINTAINERS                                   |  11 +
- drivers/Makefile                              |   1 +
- drivers/hwtracing/Kconfig                     |   2 +
- drivers/hwtracing/coresight/coresight-priv.h  |  34 -
- drivers/hwtracing/qcom/Kconfig                |  20 +
- drivers/hwtracing/qcom/Makefile               |   3 +
- drivers/hwtracing/qcom/tgu.c                  | 856 ++++++++++++++++++
- drivers/hwtracing/qcom/tgu.h                  | 205 +++++
- include/linux/coresight.h                     |  34 +
- 11 files changed, 1263 insertions(+), 34 deletions(-)
- create mode 100644 Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
- create mode 100644 Documentation/devicetree/bindings/arm/qcom,tgu.yaml
- create mode 100644 drivers/hwtracing/qcom/Kconfig
- create mode 100644 drivers/hwtracing/qcom/Makefile
- create mode 100644 drivers/hwtracing/qcom/tgu.c
- create mode 100644 drivers/hwtracing/qcom/tgu.h
-
+diff --git a/drivers/hwtracing/coresight/coresight-priv.h b/drivers/hwtracing/coresight/coresight-priv.h
+index dddac946659f..c365cd881e4f 100644
+--- a/drivers/hwtracing/coresight/coresight-priv.h
++++ b/drivers/hwtracing/coresight/coresight-priv.h
+@@ -15,22 +15,6 @@
+ extern struct mutex coresight_mutex;
+ extern const struct device_type coresight_dev_type[];
+ 
+-/*
+- * Coresight management registers (0xf00-0xfcc)
+- * 0xfa0 - 0xfa4: Management	registers in PFTv1.0
+- *		  Trace		registers in PFTv1.1
+- */
+-#define CORESIGHT_ITCTRL	0xf00
+-#define CORESIGHT_CLAIMSET	0xfa0
+-#define CORESIGHT_CLAIMCLR	0xfa4
+-#define CORESIGHT_LAR		0xfb0
+-#define CORESIGHT_LSR		0xfb4
+-#define CORESIGHT_DEVARCH	0xfbc
+-#define CORESIGHT_AUTHSTATUS	0xfb8
+-#define CORESIGHT_DEVID		0xfc8
+-#define CORESIGHT_DEVTYPE	0xfcc
+-
+-
+ /*
+  * Coresight device CLAIM protocol.
+  * See PSCI - ARM DEN 0022D, Section: 6.8.1 Debug and Trace save and restore.
+@@ -116,24 +100,6 @@ static inline void coresight_insert_barrier_packet(void *buf)
+ 		memcpy(buf, coresight_barrier_pkt, CORESIGHT_BARRIER_PKT_SIZE);
+ }
+ 
+-static inline void CS_LOCK(void __iomem *addr)
+-{
+-	do {
+-		/* Wait for things to settle */
+-		mb();
+-		writel_relaxed(0x0, addr + CORESIGHT_LAR);
+-	} while (0);
+-}
+-
+-static inline void CS_UNLOCK(void __iomem *addr)
+-{
+-	do {
+-		writel_relaxed(CORESIGHT_UNLOCK, addr + CORESIGHT_LAR);
+-		/* Make sure everyone has seen this */
+-		mb();
+-	} while (0);
+-}
+-
+ void coresight_disable_path(struct coresight_path *path);
+ int coresight_enable_path(struct coresight_path *path, enum cs_mode mode);
+ struct coresight_device *coresight_get_sink(struct coresight_path *path);
+diff --git a/include/linux/coresight.h b/include/linux/coresight.h
+index edf2a2fc697c..1e2ce7861ce0 100644
+--- a/include/linux/coresight.h
++++ b/include/linux/coresight.h
+@@ -14,6 +14,22 @@
+ #include <linux/sched.h>
+ #include <linux/platform_device.h>
+ 
++/*
++ * Coresight management registers (0xf00-0xfcc)
++ * 0xfa0 - 0xfa4: Management	registers in PFTv1.0
++ *		  Trace		registers in PFTv1.1
++ */
++#define CORESIGHT_ITCTRL	0xf00
++#define CORESIGHT_CLAIMSET	0xfa0
++#define CORESIGHT_CLAIMCLR	0xfa4
++#define CORESIGHT_LAR		0xfb0
++#define CORESIGHT_LSR		0xfb4
++#define CORESIGHT_DEVARCH	0xfbc
++#define CORESIGHT_AUTHSTATUS	0xfb8
++#define CORESIGHT_DEVID		0xfc8
++#define CORESIGHT_DEVTYPE	0xfcc
++#define CORESIGHT_DEVID2	0xfc0
++
+ /* Peripheral id registers (0xFD0-0xFEC) */
+ #define CORESIGHT_PERIPHIDR4	0xfd0
+ #define CORESIGHT_PERIPHIDR5	0xfd4
+@@ -36,6 +52,24 @@
+ 
+ #define CORESIGHT_UNLOCK	0xc5acce55
+ 
++static inline void CS_LOCK(void __iomem *addr)
++{
++	do {
++		/* Wait for things to settle */
++		mb();
++		writel_relaxed(0x0, addr + CORESIGHT_LAR);
++	} while (0);
++}
++
++static inline void CS_UNLOCK(void __iomem *addr)
++{
++	do {
++		writel_relaxed(CORESIGHT_UNLOCK, addr + CORESIGHT_LAR);
++		/* Make sure everyone has seen this */
++		mb();
++	} while (0);
++}
++
+ extern const struct bus_type coresight_bustype;
+ 
+ enum coresight_dev_type {
 -- 
 2.34.1
 
