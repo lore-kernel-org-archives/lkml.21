@@ -1,95 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008627;
-	b=ZFSUEaNJ72rP74C+vzgjzIcCQgZPC/wySyAFpgugKEOysKA/CEbADceuJKGe4w6CyHJM
-	 3gSq69wgXq5EljA5q24MktEwJn5+HGPmU3Yd0vuLFLVgakvh4kAgZkKybS86Ex0SkR3ng
-	 DHBnVg1o2ZGLqzcLtsAckixdgpp0BFNFiPY3XQF33tR3pxDuW0imHOfbzSS5okLpIoPDn
-	 ciVHfHrEGYIxXNR9l15hAfAjszcXAah2GqLp3vbAdproUBfW0GC0qAp3zS6tWfg5QQqxP
-	 OfD9ywjyoTT+KH8wSv+o6u27Egpm36D9Uf3zgqp053nFLxTXSVDex4/Rl4cOJ+ztFZw==
+	t=1797008628;
+	b=yBV3Lgm7AQ3LsbjmGgQu8oUMiXDicinScHN4UNh07Jk0y0c92jmEGCWjPWROfEAUETrk
+	 4QdJEWA1g/QkDnIYLpnlevm7ZPpK7XcL414b+hqQb+KwFrLx62FpYy5xMUzNM5jE2c9vx
+	 SCwmNrhczKqYZ9Q75pKhmmFXkMvARr8qo6UTisvUpXnHj2hRDfv0+73iooqpeLyu4L7or
+	 KYcdGQnRQcxO/dNshhoZhqjSIl2P57JfclkTEdybzgSphartJi5fRRXFnyyvSvz4dBn0L
+	 2GR5lyhrMqp8tlrVuJi5KHWZx+K8m1eb4634LkwGo7lkDTqiEBYWj5zagpdEIjLt34A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008627;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=oOF4zVHbDhh7lGwsWDHthE5SicDSNuC/klAGwUMWoRQ=;
-	b=24tVLCFB1OAivWlWYlJ9Zh4Dhakn0hyW/mW04/5Q3s0NqtlXRdbDRdPofQgQ5Ggfwcrd
-	 55HESGvvDeGwfRZF/Ze4gVWqxXcbmqhCSr1IfBjmjNV/pGUnlISAkdr3FZ4mpPTSRoDri
-	 /XlB9y1KMzVlsoYZ0MspAAN5Fvi3LrOpMJmp/taDTaUJD1Spsm/HnyHt+L3F1/zU+BAdq
-	 VtWAI65C9vnwewBYwTgIvWLbLcGpGZNNjCapEqapzdWp91wuPS8cD/ogvCEH43XCG7+Q9
-	 JhdM3uqFl99TSZdQsvQm6001TWnIb0woFH8UScnir1R3ylJviqjdMKrS9Gs7mUE/ccw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008628;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=c0NPdsy2qh4ozCvA4DYMACBmlwmxzqZEt4SoQfDLxvM=;
+	b=VhPkLEQUA2pdN88QMcDTfinyYdb4NBd4hMYovN6DlSFSUqvaaLsQKfldBa9rTWwYOzYF
+	 idf1Q8OWB2KRpBBtTOd5e5KXwNYoQOHO2Kc4Cnaqo1TbQ/nFV/iIh3QgkAeRlvmYjvYiB
+	 370arvoY4sAhmPvG0mgCIKpFIFFFp5nhqdwGoOQRpf9+Jsd4hVilb8TtcclxV5mcgh5zd
+	 jm9rtXCsjBIgWPtUu1A8IaMk4AKwroSV5Z9t+63U9/eGjsRkrEK20UgvYBLgXNLhwJRlj
+	 ipV0X6fKDetFTCURC91X66SfILAWUgfqjbuz0m4jJzhZtVnlM846OTwdWoY6FUz/R8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=B5SWp+ba;
-	arc=none smtp.remote-ip=158.69.130.18
-Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cGlctCSJ;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BA1560A380A;
-	Fri, 11 Dec 2026 17:03:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BA1560A380A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2A6460A5BE8
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:03:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2A6460A5BE8
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=B5SWp+ba
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797008621;
-	bh=oOF4zVHbDhh7lGwsWDHthE5SicDSNuC/klAGwUMWoRQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=B5SWp+baAuDNZtlGBR90Hzkd8ceIE771LQFOcxL3bKOJ46juQcJJ9oIu6CCDrzIUw
-	 HnQfv2umFxPOU6bL565TS18d5a7OQU3X2oqh6XKWPTOJ0qnTHziI1AHW/PhFli+7Pa
-	 5C9cwrqwgI13LHwhULLVVmblVZtETcuHwyB9sOu2SJN9oD0towPotcT2KRoumHWs5X
-	 x+pEU51jD5tWCzj/2gY6a8qsAp6+hBiO5Gi7RRUArLd+3V3h+kzWos7kPW0fC+0xJV
-	 66Cy5zVi2d5fkEM83vVNGaQ37cz1yn85wrU065k83LwIQENBw4RGbF1ErMJ9hHN564
-	 ixfg5GKnOeWEQ==
-Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB46qSCzdv9;
-	Fri, 11 Dec 2026 12:03:40 -0500 (EST)
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: juri.lelli@redhat.com,
-	peterz@infradead.org,
-	mingo@redhat.com,
-	vincent.guittot@linaro.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	tglx@kernel.org,
-	anna-maria@linutronix.de,
-	frederic@kernel.org,
-	will@kernel.org,
-	boqun@kernel.org,
-	dietmar.eggemann@arm.com,
-	rostedt@goodmis.org,
-	bsegall@google.com,
-	mgorman@suse.de,
-	vschneid@redhat.com,
-	kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it,
-	tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org,
-	longman@redhat.com,
-	ridong.chen@linux.dev,
-	tj@kernel.org,
-	hannes@cmpxchg.org,
-	mkoutny@suse.com,
-	shuah@kernel.org,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	parri.andrea@gmail.com,
-	m.szyprowski@samsung.com,
-	kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com,
-	linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	oleg@redhat.com,
-	brauner@kernel.org
-Subject: [PATCH v15 25/58] sched/deadline: Add dl_task_bw_reserve_cpu()
-Date: Fri, 11 Dec 2026 12:03:00 -0500
-Message-ID: <6c71a81fd829876fe66916ebe72f8efad308e27d.1797008330.git.mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
-References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cGlctCSJ
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so10271985e9.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:03:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797008626; x=1797613426; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=c0NPdsy2qh4ozCvA4DYMACBmlwmxzqZEt4SoQfDLxvM=;
+        b=cGlctCSJe8R/Fbb9LJPr54N6ApHTGT9IDHiTPQjrD2lbcAZ+RuvfQVdxrdGbele/Um
+         u/QpezutrTx9L3uloadt8RZWDoDFhVJX6mWQho0f88ow/k1MCAmZK5CcLkrkOMYsnZ7a
+         lcTbyNQ+mrsV4BWf6pfJm/rr8iuZpVNGQPJrg1XW9m3BFNUlzDAjdKjE9QsRXbdYBEXB
+         4HiRV7qa0PDTf1g1L7cVybbpLDVUfCae2onPAH+7fL8+F9BmAcuaNxhwuyw4ceNVX5S5
+         LROexU6gqGe/SZ/Gzw7yyiJDA6HuWlGBvyvY1lndK/9sfV7a71HXjqIzaqs8vQ+7ltJt
+         gAIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797008626; x=1797613426;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=c0NPdsy2qh4ozCvA4DYMACBmlwmxzqZEt4SoQfDLxvM=;
+        b=YwajfdRwYFK7YDr35xJbzQGCUy8LnOlOs4yS1khrtrAhtxBrMQ61TyIfQ7aagRqyP/
+         WbVO91getjeiTm34Hx+NP+5isH8d4VDAQwrInGqUr8pPFIQ+N06fRB247FpbryFaEbFh
+         ZOTRyZQRk+sgJjqfDFU/uepNKlUNyUPCgbXcqxvCAG3bftQkN4gAn+oT5qJ4aDiT1obn
+         SaXWXRkFfo2Tnq0J48L23cw5yvsqGoLfpDcyX5OA3ELVtFL2rZNydw8p60b1sADiQ2Dt
+         up0+OEtsrd4zZejrofR9ZfF+u1TChJ8l7hhD6KEL9aM86FqsWF1vsJFTK0Z2sV4Hwvl2
+         /EiA==
+X-Forwarded-Encrypted: i=1; AL+hErG7Gd9pMiR7qScpThlIRjvwQQL24UedIZN7eqt5tyn7ZB8MxcHc5kbFMRMhU6QvGmW3VZ4NrX0Xls8MylA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+O313SaV5hxlEprK2E4w5Fv+Y9KzNthBCqYrikjroDT6ZFvLcG
+	z7P5E7iFaU+fBS0QASbwT6fmz9LzFKm7AxIUkExLfq1zE3F3L3ysKNCU
+X-Gm-Gg: AZFdTZffargs/d1lUbZKCpzewNffS7qGTPz0stGpdAVieFEOu0/FQfXHC/wpDLD/3jG
+	/6zI3CQP74IJJn1skY1zXCkJ68YPWLp0MzS9j9s+t5V7NzJ/VhSALn31slrrY85Z93rrc2UhoaO
+	TWT38aR8lNIFLzYg2NjZW8trAdYXe46gYhv4AHSTy8UkIaT1n04srVoA1rbjH7Bxtr4a8o44x/B
+	QHt0ciKKNssEbR5+pNQBKkZbA9HOSTTVhZkhA8yx53n9/p8pZN3cYkekeVUq25qiTyLvobRBGWX
+	UIL1177qgSZ22LnvrelGiZCbkBGEhl7lDZ6+19sgvgAZvsJu+A11qkMQ8aJB/D74qgNtF/O1zf5
+	zsvtmqkpxcIsydtDkqqdvCqC+aVZtzAp6KuOieZcgEfE82DUBRQoOQAEHoHc6HkoO1LBtAaBEYz
+	m09kiGIkufx0whq0HR86qqKyaJY08pfCsManSA1bb65l5oENTQa6F2eTdP/qPqoX8Hm2RTw2CZR
+	DNZuMx3u1+oCcXQ3BVS3ht4j3A7dgSrmXjA6huF881zfeYbs32ZuzVau/HKgK1rkNCCuxw8qTZ0
+	jhXim8smT4DQHZrQmt596QpyNTkoQEQtqS7ocJXqZrhENbl7p3xbDxmE7QcdFnibPmXOZxZolBx
+	eqBLd1bDUXkA=
+X-Received: by 2002:a05:600c:870e:b0:4bb:5c92:ce22 with SMTP id 5b1f17b1804b1-4bc28255814mr61925615e9.8.1797008625929;
+        Fri, 11 Dec 2026 09:03:45 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34243cad9sm6195431f8f.38.2026.12.11.09.03.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 09:03:45 -0800 (PST)
+Date: Fri, 11 Dec 2026 17:03:44 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Hans Lin <tsehanlin@google.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim
+ <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Alexander
+ Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa
+ <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter
+ <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>,
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH 1/3] perf/core: Clamp wakeup watermark as unsigned long
+Message-ID: <20261211170344.192f0297@pumpkin>
+In-Reply-To: <20261211035632.2181390-2-tsehanlin@google.com>
+References: <20261211035632.2181390-1-tsehanlin@google.com>
+	<20261211035632.2181390-2-tsehanlin@google.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,189 +106,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-A cpuset attach reserves the bandwidth of a moving deadline task in the
-root domain of the first active CPU of the destination cpuset. With
-isolcpus=domain, the root cpuset holds CPUs of two root domains. The
-task can then run in the other one. The next patch makes
-cpuset_can_attach() choose the CPU from each task's new mask. Add the
-functions it needs first. Nothing calls them yet: no functional change.
+On Fri, 11 Dec 2026 03:56:30 +0000
+Hans Lin <tsehanlin@google.com> wrote:
 
-dl_task_bw_reserve_cpu() returns the CPU that the move should record in
-dl_bw_cpu, the CPU whose root domain counts the task's bandwidth. It
-saves that CPU with the task. Like the move, it keeps the new mask
-within the task's user affinity, if they intersect. It takes the first
-of these that applies:
- - No CPU for a special entity, or for a task boosted into the class
-   with no bandwidth of its own. No root domain counts their bandwidth.
- - No CPU, if the new mask holds an active CPU of the root domain that
-   counts it. This test replaces dl_task_needs_bw_move(), which the
-   next patch removes.
- - The CPU the task is on, if the new mask holds it. The move leaves
-   the task there.
- - The first active housekeeping CPU of the new mask. The task then
-   stays off the CPUs of isolcpus=domain.
- - The first active CPU of the new mask.
+> In perf_mmap_rb(), event->attr.wakeup_watermark (__u32) is passed
+> unvalidated to rb_alloc(), which currently accepts a signed long
+> watermark and forwards it to ring_buffer_init().
+> 
+> On 32-bit kernels, any wakeup_watermark >= 0x80000000 converts to a
+> negative long. ring_buffer_init() then computes min(max_size, watermark)
+> as a signed comparison, storing a negative value in rb->watermark
+> instead of clamping it to max_size.
+> 
+> Change the watermark parameter of rb_alloc() and ring_buffer_init() (and
+> max_size in ring_buffer_init()) to unsigned long, and clamp rb->watermark
+> to LONG_MAX as well. This keeps the clamping unsigned and ensures
+> rb->watermark is always non-negative (<= min(max_size, LONG_MAX)) on
+> both 32-bit and 64-bit kernels.
+> 
+> Analysis and this changelog were prepared with assistance from an AI
+> coding assistant (Google Gemini).
+> 
+> Fixes: d57e34fdd60b ("perf: Simplify the ring-buffer logic: make perf_buffer_alloc() do everything needed")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hans Lin <tsehanlin@google.com>
+> ---
+>  kernel/events/internal.h    |  2 +-
+>  kernel/events/ring_buffer.c | 13 ++++++++-----
+>  2 files changed, 9 insertions(+), 6 deletions(-)
+> 
+> diff --git a/kernel/events/internal.h b/kernel/events/internal.h
+> index c03c4f2eea57..e9bddd0fea11 100644
+> --- a/kernel/events/internal.h
+> +++ b/kernel/events/internal.h
+> @@ -80,7 +80,7 @@ static inline void rb_toggle_paused(struct perf_buffer *rb, bool pause)
+>  }
+>  
+>  extern struct perf_buffer *
+> -rb_alloc(int nr_pages, long watermark, int cpu, int flags);
+> +rb_alloc(int nr_pages, unsigned long watermark, int cpu, int flags);
+>  extern void perf_event_wakeup(struct perf_event *event);
+>  extern int rb_alloc_aux(struct perf_buffer *rb, struct perf_event *event,
+>  			pgoff_t pgoff, int nr_pages, long watermark, int flags);
+> diff --git a/kernel/events/ring_buffer.c b/kernel/events/ring_buffer.c
+> index 95f4fbdfd276..39448cdf758c 100644
+> --- a/kernel/events/ring_buffer.c
+> +++ b/kernel/events/ring_buffer.c
+> @@ -311,12 +311,13 @@ void perf_output_end(struct perf_output_handle *handle)
+>  }
+>  
+>  static void
+> -ring_buffer_init(struct perf_buffer *rb, long watermark, int flags)
+> +ring_buffer_init(struct perf_buffer *rb, unsigned long watermark, int flags)
+>  {
+> -	long max_size = perf_data_size(rb);
+> +	unsigned long max_size = perf_data_size(rb);
+>  
+>  	if (watermark)
+> -		rb->watermark = min(max_size, watermark);
+> +		rb->watermark = min3(max_size, watermark,
+> +				     (unsigned long)LONG_MAX);
 
-The default root domain spans the CPUs of an isolated partition, and
-the offline CPUs. The mask of a move to the root cpuset also holds the
-offline CPUs. So the tests look at active CPUs only. Otherwise, a task
-that leaves an isolated partition for the root cpuset would stay
-counted in the default root domain. It no longer runs there.
+I don't think you need the cast.
 
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: stable@vger.kernel.org
----
- include/linux/sched.h          |  6 +++
- include/linux/sched/deadline.h | 11 +++++
- kernel/sched/deadline.c        | 83 ++++++++++++++++++++++++++++++++++
- 3 files changed, 100 insertions(+)
+David
 
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index e49975eca0d3..7c272135176a 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -755,10 +755,16 @@ struct sched_dl_entity {
- 	 * @dl_bw_gen is the value of the global rebuild counter, dl_bw_gen,
- 	 * when the bandwidth was last counted or released. If a rebuild
- 	 * dropped the bandwidth since, there is nothing to remove.
-+	 *
-+	 * @dl_bw_resv_cpu is a CPU of the root domain where a cpuset attach
-+	 * in progress reserved room for the bandwidth, or -1.
-+	 * cpuset_can_attach() sets it, and cpuset_attach_task() moves the
-+	 * bandwidth there.
- 	 */
- 	struct list_head		dl_departed_node;
- 	int				dl_bw_cpu;
- 	unsigned int			dl_bw_gen;
-+	int				dl_bw_resv_cpu;
- 
- 	/*
- 	 * Bits for DL-server functionality. Also see the comment near
-diff --git a/include/linux/sched/deadline.h b/include/linux/sched/deadline.h
-index fb0f51b29f9f..25fc04707f3f 100644
---- a/include/linux/sched/deadline.h
-+++ b/include/linux/sched/deadline.h
-@@ -56,6 +56,17 @@ extern void lockdep_assert_dl_accounting_held(void);
-  */
- extern bool dl_task_needs_bw_move(struct task_struct *p,
- 				  const struct cpumask *new_mask);
-+/*
-+ * Return the CPU that a move of DL task @p to @new_mask should store in
-+ * p->dl.dl_bw_cpu, and save it in p->dl.dl_bw_resv_cpu. Return -1 if no
-+ * bandwidth moves. Like the move, keep within the user affinity of @p.
-+ * cpuset_can_attach() reserves room in the root domain of that CPU, and
-+ * cpuset_attach_task() moves the bandwidth there.
-+ */
-+extern int dl_task_bw_reserve_cpu(struct task_struct *p,
-+				  const struct cpumask *new_mask);
-+extern int dl_task_bw_reserved_cpu(struct task_struct *p);
-+extern void dl_task_bw_unreserve(struct task_struct *p);
- 
- extern bool dl_task_clear_overrun(struct task_struct *p);
- 
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 1141cef39a05..c19dea2c1931 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -3816,6 +3816,88 @@ bool dl_task_needs_bw_move(struct task_struct *p,
- 	return !cpumask_intersects(rcu_dereference_root_domain(cpu_rq(cpu)->rd)->span, new_mask);
- }
- 
-+/*
-+ * Return the CPU that a move of @p to the CPUs of @new_mask should record
-+ * with its bandwidth. That is the CPU @p is on, if @p can stay there. Else
-+ * it is the first active CPU of @new_mask, a housekeeping one if there is
-+ * one. Return -1 if no bandwidth moves. The caller holds the rq lock of
-+ * @p.
-+ */
-+static int __dl_task_bw_move_cpu(struct task_struct *p,
-+				 const struct cpumask *new_mask)
-+{
-+	unsigned int cpu;
-+
-+	/*
-+	 * No root domain counts the bandwidth of a special entity:
-+	 * sched_dl_overflow() and dl_add_task_root_domain() leave it out.
-+	 * A task boosted into the class with no bandwidth of its own has
-+	 * nothing to move.
-+	 */
-+	if (!dl_task(p) || dl_entity_is_special(&p->dl) || !p->dl.dl_bw)
-+		return -1;
-+
-+	/*
-+	 * Test the active CPUs only. The default root domain and the mask
-+	 * of a move to the top cpuset both hold the offline CPUs. For a
-+	 * task counted in the default root domain, they would always
-+	 * intersect.
-+	 */
-+	cpu = dl_task_root_domain_cpu(p);
-+	if (cpumask_intersects_and(rcu_dereference_root_domain(cpu_rq(cpu)->rd)->span, new_mask,
-+				   cpu_active_mask))
-+		return -1;
-+	/*
-+	 * Prefer the CPU @p is on, if the new mask holds it: the move leaves
-+	 * @p there. A task moved while asleep is still on its old CPU. So that
-+	 * CPU can be outside the root domain that counts @p.
-+	 */
-+	cpu = task_cpu(p);
-+	if (cpu_active(cpu) && cpumask_test_cpu(cpu, new_mask))
-+		return cpu;
-+	cpu = cpumask_first_and_and(new_mask, cpu_active_mask,
-+				    housekeeping_cpumask(HK_TYPE_DOMAIN_BOOT));
-+	if (cpu >= nr_cpu_ids)
-+		cpu = cpumask_any_and(new_mask, cpu_active_mask);
-+	return cpu < nr_cpu_ids ? (int)cpu : -1;
-+}
-+
-+int dl_task_bw_reserve_cpu(struct task_struct *p, const struct cpumask *new_mask)
-+{
-+	struct rq_flags rf;
-+	struct rq *rq;
-+	int cpu;
-+
-+	/* Like __set_cpus_allowed_ptr(), keep within the user affinity. */
-+	rq = task_rq_lock(p, &rf);
-+	if (p->user_cpus_ptr &&
-+	    cpumask_and(rq->scratch_mask, new_mask, p->user_cpus_ptr))
-+		new_mask = rq->scratch_mask;
-+	cpu = __dl_task_bw_move_cpu(p, new_mask);
-+	WRITE_ONCE(p->dl.dl_bw_resv_cpu, cpu);
-+	task_rq_unlock(rq, p, &rf);
-+	return cpu;
-+}
-+
-+/* Return the CPU that dl_task_bw_reserve_cpu() saved with @p, or -1. */
-+int dl_task_bw_reserved_cpu(struct task_struct *p)
-+{
-+	return READ_ONCE(p->dl.dl_bw_resv_cpu);
-+}
-+
-+/* Forget the CPU that dl_task_bw_reserve_cpu() saved with @p. */
-+void dl_task_bw_unreserve(struct task_struct *p)
-+{
-+	struct rq_flags rf;
-+	struct rq *rq;
-+
-+	if (READ_ONCE(p->dl.dl_bw_resv_cpu) < 0)
-+		return;
-+	rq = task_rq_lock(p, &rf);
-+	WRITE_ONCE(p->dl.dl_bw_resv_cpu, -1);
-+	task_rq_unlock(rq, p, &rf);
-+}
-+
- /* Assumes rq->lock is held */
- static void rq_online_dl(struct rq *rq)
- {
-@@ -4754,6 +4836,7 @@ void init_dl_entity(struct sched_dl_entity *dl_se)
- 	dl_se->pi_se = dl_se;
- #endif
- 	WRITE_ONCE(dl_se->dl_bw_cpu, -1);
-+	WRITE_ONCE(dl_se->dl_bw_resv_cpu, -1);
- 	INIT_LIST_HEAD(&dl_se->dl_departed_node);
- }
- 
--- 
-2.47.3
+>  
+>  	if (!rb->watermark)
+>  		rb->watermark = max_size / 2;
+> @@ -827,7 +828,8 @@ static void perf_mmap_free_page(void *addr)
+>  	__free_page(page);
+>  }
+>  
+> -struct perf_buffer *rb_alloc(int nr_pages, long watermark, int cpu, int flags)
+> +struct perf_buffer *
+> +rb_alloc(int nr_pages, unsigned long watermark, int cpu, int flags)
+>  {
+>  	struct perf_buffer *rb;
+>  	unsigned long size;
+> @@ -909,7 +911,8 @@ void rb_free(struct perf_buffer *rb)
+>  	schedule_work(&rb->work);
+>  }
+>  
+> -struct perf_buffer *rb_alloc(int nr_pages, long watermark, int cpu, int flags)
+> +struct perf_buffer *
+> +rb_alloc(int nr_pages, unsigned long watermark, int cpu, int flags)
+>  {
+>  	struct perf_buffer *rb;
+>  	unsigned long size;
 
