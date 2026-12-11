@@ -1,99 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797028833;
-	b=kP5cbB0soFzqRpOwFlbKm5lDIAIXuV3983P57EEAQ4qqMn0ULEnOEVRTuWw6zfXoEaDK
-	 NZ6WhCeHdzBECYZip7AayLP+uPBGonODsUdgFXRYw72TwxqOum2okdICu2MPVrRQSz3Y3
-	 XhzZy0zuPpzT/MVnC8DzMpV684woclXZ2kel/bMHh/IIlijbWspJRB1YyGLjTJURg/m6r
-	 zsihrzFL4YILeKdQM5ma99z+ZsGAXHuz4qpo5A8hd5O6dQpjwDwebBj7uMatdw0cpJee9
-	 sfENksxvVEgpNSvMCEWkCGSR6bWOvTjctUJOFyk1ee16QUdQH+qJCCscIwLCk60+4Pw==
+	t=1797028845;
+	b=Accq8X0bhgIzEe46MapAetdpVks4aLBBghFTuxjc/bUUdGbTuJZL9gpvR2/dRzU/qG/T
+	 VJOs/bTyHeDiRHjdpKayOs8PzIihDCwq6KfNc+mItarOz/tvnvFWTkH1bKL9SjDQV3Klz
+	 oOoZzcHQ2yY482ObosV+McS2+6sjammmzx6iEgQg5Y6b4YvkeWarfCIl2ekRbFi5Yl5VO
+	 kIrvPLzMyq3OWeCvZDLuJXeAYKIjf14PQWFDLJ6z/wTCbpkvtKyzsTZEp3GULiLC1uvvj
+	 AR5wDURjmJmzM/xVcbZ3H3j8YqK/kmTCeWVDxg4bw33VZtLwWLqlFKBVTNVvRgkt+9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797028833;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797028845;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=5+i1t/k/upX2CJbfoGWZ61qXyJvWwbvX+xV7w5j+jDA=;
-	b=IPgZbiuO3mGpjumJHsKi9c3LUm/1dYfaHJlIsn7kkOIMKoT/J6dihmGppYw9hCtMjotE
-	 GzuqvHhwOwte4OQGZ6y/SVyVmttbWPDayQbLAyJNb5ooZfz8j4HlhuUCBfM3p2dSpwC+G
-	 sEzllAxBKdTtCFsPt0IlpvG6NFlPPgkWOXID5Kmp904luRs41ndDBVQfhifpyGN09C4S/
-	 EOR9f6+oaUBjYJ4P3s7/WyxAKY9LeWPAXOkHEEPk0PVUmwuIKs/nrnaCDeq+gMcSepcFU
-	 WqAfphI+6ig2ngCSduD4nuu9WsdR/VrbJ72oDBuPyaxo8ptiuKmK6Wu7/JLuMm6OPhg==
+	bh=zu7OPghvxDEvW1hiPFD7I73DgJWCpg4XTilAdJfOGlE=;
+	b=g9TpBsLFkJnBfSvpjywoMRB9rPIKw8lDBPYQCU49c6OZhpcnsc0VwPgToibtFEU71FUe
+	 eTEqX/ct7LX1FkGZkgUfQvzM3IUNoYb0LOY5JJdq/GB1w7Z4A84jQmPY0yGC8pBgxRg3y
+	 4/6x1+xVrmxKfl6PkaMDYUQxdiXRWOJv3W5OFJosDhtfNukscrbNDqGxpl8w+srp4eqpS
+	 5c3P02w+8TwzWpoVdm7nMVTW+5dttNdwqIbZLuiOxsevq30AyQ8mnkRs87qRslMWFEGHA
+	 e0QCZaE9fvUsYJ5g4ATR7kXCdAhQVi/841YM5KTj4vCUG4XAevoKJMYGE1yGuTmQKKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MSfIRKrJ;
-	arc=none smtp.remote-ip=209.85.219.47
-Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgd7JmYM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60496606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 22:40:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60496606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99B66606A31D;
+	Fri, 11 Dec 2026 22:40:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MSfIRKrJ
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-9214032a2fdso12192336d6.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:40:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797028832; x=1797633632; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5+i1t/k/upX2CJbfoGWZ61qXyJvWwbvX+xV7w5j+jDA=;
-        b=MSfIRKrJjCkqw1UhTEKHKCKy/YR+PpepOorFYrpwOFBwZh8eOHkD7aZB4Uq5j19hny
-         s1tWUNFMgyPAXWD03A8zX8A8ZrC8GedvtmkeR3t5ZRu7+NQEvzKI1tFWfE8rgdcx79KF
-         3IBOUygCZlDhBBOLisoGayqSy/RuZSbqXbuB5EREJWeUAwa8BO/JtKS2KNvU7ap6mHY3
-         hmDkpw2bwNau1acPw/ihZ+DmXeXcQpdlj5K7LSSxPEd71bZifnam2QDM5WKWyIDIlBNM
-         C+FGQrVCZS95VPO7IZB9xU61Yg9FcznC8yP9x6pc5lKL3Jqt+4kFZ8/FqLZ9gHqFQ3hh
-         Pz+w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797028832; x=1797633632;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5+i1t/k/upX2CJbfoGWZ61qXyJvWwbvX+xV7w5j+jDA=;
-        b=jMvW5nXgM3gJuodFH81ok0gPtCqtP1bBqSVLae/KBrDMJ1hfIO8cKKe8Pa36hoKE0K
-         R7t3dgkniUJ52Y3Q+fDRERF2aWjk7W2QoIES6X2PbQ01Y3/YE3q1ivrTYQObozZgVME3
-         2Aswx32lPyz/QeKwRkjREIM+vgS4cshCefKAxhTboaNY9fzKTyXtEm6ossA8dEdJsSDe
-         4loKbCAtPGNKy2mknT3P4cFZDf35vDo8cY/AL9sSvKPVSGonrsPW4FvKJ8OmEg2zyFer
-         8nNawe5uZMSTlEsTMVBNV0qKvc1aTg/vXgrbHBP8NbnJzwthGjDSzfzVCweLotLnPKT/
-         pBIw==
-X-Forwarded-Encrypted: i=1; AL+hErHFBkP2yeL8sfToWA2xYUqgjecHolSNcvsugL96fW+Ot4G9SeveMpL/WlOPYB4JRFYrQ9VVViM7xq1AXhI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHnxiPMNkxzGcmwaDYnHnLYHpYPz9m6uNVQgEun+25YEQkgR1jQ
-	PVkI1lswC/RH1TI7vqhsf4CWncI6jrXAdKumjSUtsw0F4/Oh9ma/tGA1
-X-Gm-Gg: AZFdTZfBonQMBb7ZdBpTgFpkT9Yx9arFbe2qUJ44XoMlVNALlnJ4prOFlrjb9THceCv
-	qsANFvYk3T1H0TzbzC2vlB065+PsJm8jIDPx8YCNnLs6Qd3W65Q9OBvW+Jfs1YnKcO+F2k1a6qg
-	JrWj9fACkmWPg1CcOOb7soGJqzZXiwzqCwKXqWrS9DP58G6Mmwvq60Gp6ZH8SCAiVS5GSK+jYC7
-	pNFCmMueXqBW/H+8FwsN5pyQa/q+jy8pM6Q3QPuXKRW4DsMOyXk37jOByoxrX6x/B+7M2Fbhu3q
-	m0BRzaVYvewv7ayRE+1+x7Jy2pewarL36bE4qfn9A5C181C1y1na5nWCg1ujCayGuVhw26e/mfu
-	9f6xg8WawJL8jd1jSwN1rXF2Ww4wwfbywOEJaybDPGQ5XuyrYo9ZawfjjfpUufCq8XE2XwkY21D
-	kO48UkyhxukVwSxrs15KL76r0ZYcwV/UlGTvZN8E1ueLYst0wA8ah15TYmSiJsF6BGNJTFRpKhK
-	NFlYfRkC5E+ft99vIDZVxHTX25OE+h72HVoAkWt4ZvBYyZU1gmJB5GMuXUBgH/FOD7FXi2La/e1
-	pudx0deOdytZKLMfpQexwqa0ZVJETKLuWsLvLkxzFdkBWKml0gC1fzLYhDh6MaUpS2DUb8+7d8B
-	qqaNP4k3YEJCeuTkENqD1grJXz6paxuCxLw==
-X-Received: by 2002:a05:6214:62cc:20b0:923:f343:a21a with SMTP id 6a1803df08f44-923f343a34fmr15005726d6.4.1797028832284;
-        Fri, 11 Dec 2026 14:40:32 -0800 (PST)
-Received: from FKXX2DL94F.bytedance.net ([71.18.96.12])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3ee5c7dsm31741656d6.32.2026.12.11.14.40.30
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 14:40:31 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Steve French <stfrench@microsoft.com>,
-	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
-	linux-kernel@vger.kernel.org,
-	Yifan Feng <evanfengff@gmail.com>
-Subject: [PATCH] smb: client: fix the inverted setuids mount option
-Date: Fri, 11 Dec 2026 14:40:26 -0800
-Message-Id: <20261211224026.66995-1-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgd7JmYM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6ACD71F01563;
+	Fri, 11 Dec 2026 22:40:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797028845;
+	bh=zu7OPghvxDEvW1hiPFD7I73DgJWCpg4XTilAdJfOGlE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=hgd7JmYMDNYWmbXbMpaaFHGy2qasUtmPpbT7fG0pPK7FeupRB+XhxsLFzIzVVQN+j
+	 esPKuQKDmnogj3HNbIS1w3FoIl3ODl+XlavMXoLMpv8yk8lEQPb30zwo/EG/rQcdha
+	 XZ9+uQ/nPRl6pwb23gaPC6+TttJCFmLGNfK8c7lb4FcaAdvfgWzDGkDP+PmVJwayEJ
+	 YQP4HvYbEjxWllBNV7TuJwCjw5WofBPI97lEU3D7HVfRW5MZDPljled4HYkxmbC+QA
+	 WKNVAUHLQ/6ZNokuv+jCwK7wUKPJSsNZ5RSZoELf0X1IEjbSfLdSKIt4MiuBYgz6wg
+	 hKmXqBBa+NPWA==
+Date: Fri, 11 Dec 2026 22:40:36 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Alison Schofield <alison.schofield@intel.com>
+Cc: <junho.cha@xcena.com>, Dave Jiang <dave.jiang@intel.com>,
+ <linux-cxl@vger.kernel.org>, "Davidlohr Bueso" <dave@stgolabs.net>, Vishal
+ Verma <vishal.l.verma@intel.com>, Ira Weiny <iweiny@kernel.org>, Li Ming
+ <ming.li@zohomail.com>, Ben Cheatham <benjamin.cheatham@amd.com>,
+ "Alejandro Lucero" <alucerop@amd.com>, Richard Cheng <icheng@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH v3] cxl/region: Fix self-deadlock when
+ cxl_memdev_attach_region() fails
+Message-ID: <20261211224036.3ce7a354@jic23-hlaptop>
+In-Reply-To: <axIwWn0VU0LX4SZ3@aschofie-mobl2.lan>
+References: <20261204-junhomax-fix-cxl-attach-region-deadlock-v3-1-8008f8f72d4a@xcena.com>
+	<axIwWn0VU0LX4SZ3@aschofie-mobl2.lan>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,50 +65,174 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-For an option declared with fsparam_flag_no, result.negated is true for
-the "no" form.  smb3_fs_context_parse_param() stores it in ctx->setuids
-as it is, so "setuids" clears CIFS_MOUNT_SET_UID and "nosetuids" sets
-it:
+On Thu, 3 Dec 2026 19:15:38 -0800
+Alison Schofield <alison.schofield@intel.com> wrote:
 
-  # mount -t cifs -o guest,setuids //10.0.2.2/share /mnt
-  # grep -c setuids /proc/mounts
-  0
-  # umount /mnt
-  # mount -t cifs -o guest,nosetuids //10.0.2.2/share /mnt
-  # grep -c setuids /proc/mounts
-  1
+> On Fri, Dec 04, 2026 at 10:53:26AM +0900, Junho Cha via B4 Relay wrote:
+> > From: Junho Cha <junho.cha@xcena.com>
+> > 
+> > A devres allocation failure during cxl_mem probe can deadlock the
+> > probing task. devm_add_action_or_reset() then runs
+> > endpoint_unregister_region(), which waits for cxl_rwsem.region for
+> > write while the task holds it for read. The wait is killable, but a
+> > fatal signal can interrupt the detach and leave the decoder attached
+> > to an unregistered region. Lockdep also reports an inversion: the
+> > cleanup takes cxlrd->regions_lock under cxl_rwsem.dpa, while
+> > cxl_add_to_region() takes it before both rwsems.
+> > 
+> > Register the action with devm_add_action() while holding both rwsems,
+> > so the region cannot be detached between validation and registration.
+> > If registration fails, release both rwsems before unregistering the
+> > region to avoid the self-deadlock and the lock order inversion. Keep
+> > the endpoint device lock held throughout.
+> > 
+> > Tested with cxl_test (type2_test=1), failing the devres allocation
+> > through failslab with the stack filter limited to
+> > cxl_memdev_attach_region(). Probe returned -ENOMEM, the region was
+> > unregistered, and lockdep reported no inversion.  
+> 
+> Thanks for the updates!
+> Reviewed-by: Alison Schofield <alison.schofield@intel.com>
+> 
+> In the future, be aware that folks will expect you to reply to the
+> review feedback in the prior revisions email thread. In this case,
+> you did add my name in the changelog and this was very fresh in my
+> mind, so I didn't gripe. However, replies are proper ettiquite, and
+> others (including me) might no be so forgiving next time, so best
+> to set a pattern of doing so.
+> 
+> Documentation/process/submitting-patches.rst, line 313. The key passage:
+> "Your patch will almost certainly get comments from reviewers on ways in
+> which the patch can be improved, in the form of a reply to your email.
+> You must respond to those comments; ignoring reviewers is a good way to
+> get ignored in return. You can simply reply to their emails to answer
+> their comments.
 
-Before the conversion to the mount API "setuids" set ctx->setuids to 1
-and "nosetuids" set it to 0.
+Hi Alison,
 
-Store the opposite of result.negated, as the options next to it do.
+I guess different people see that in different ways.
 
-Fixes: 24e0a1eff9e2 ("cifs: switch to new mount api")
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
----
-On v7.4-rc5. Tested in QEMU (arm64) against Samba 4.19 with vers=3.1.1 and vers=1.0: the text in /proc/mounts for both forms of the option, and with vers=3.1.1 the owner of a directory made by another user and the result of chown.
-Found and written with the help of an AI coding assistant.
+If the author simply accepted your suggested changes and put it in
+the change log that they had, then I'd normally take that as the ideal
+as it's one less email that a bunch of people end up scrolling through to
+see if there is any discussion.  I just emailed someone else on the list
+to stop them saying 'yes' in replies to reviewers as the only form of reply.
 
- fs/smb/client/fs_context.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I'll find that that other thread and say maybe not full agreement on this
+for CXL!
 
-diff --git a/fs/smb/client/fs_context.c b/fs/smb/client/fs_context.c
-index abc29500a664..15f4e417b116 100644
---- a/fs/smb/client/fs_context.c
-+++ b/fs/smb/client/fs_context.c
-@@ -1808,7 +1808,7 @@ static int smb3_fs_context_parse_param(struct fs_context *fc,
- 		ctx->mand_lock = 1;
- 		break;
- 	case Opt_setuids:
--		ctx->setuids = result.negated;
-+		ctx->setuids = !result.negated;
- 		break;
- 	case Opt_intr:
- 		ctx->intr = !result.negated;
+Not responding at all and ignoring feedback is a whole different thing
+of course.
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
--- 
-2.39.3 (Apple Git-146)
+Jonathan
+
+
+> 
+> > 
+> > Fixes: d8dcb0b74b04 ("cxl/region: Introduce devm_cxl_probe_mem()")
+> > Reported-by: Sashiko <sashiko-bot@kernel.org>
+> > Link: https://lore.kernel.org/all/20260805080537.7489E1F000E9@smtp.kernel.org/
+> > Signed-off-by: Junho Cha <junho.cha@xcena.com>
+> > ---
+> > Dave pointed at this reset path while reviewing the Type2 multipf
+> > series [1]. This is a standalone fix for the existing code that keeps
+> > the region teardown when registering the action fails.
+> > 
+> > [1] https://lore.kernel.org/linux-cxl/6bc33514-8bfb-44d6-8fde-28f45dff5eb9@intel.com/
+> > ---
+> > Changes in v3:
+> > - Rewrite the commit log as a short summary (Alison).
+> > - Rename the out-parameter to region_out and the caller's variable to
+> >   cxlr, and drop the comment before the call (Alison).
+> > - Link to v2: https://patch.msgid.link/20261119-junhomax-fix-cxl-attach-region-deadlock-v2-1-32ddef645e52@xcena.com
+> > 
+> > Changes in v2:
+> > - Register the action under both rwsems as before and only run the
+> >   unwind after dropping them. v1 left a window where the region could
+> >   be detached before the action was registered (Ben).
+> > - Add Reported-by/Link for Sashiko.
+> > - Drop Alejandro's Reviewed-by, since the fix changed.
+> > - Link to v1: https://patch.msgid.link/20261117-junhomax-fix-cxl-attach-region-deadlock-v1-1-f373a135edd2@xcena.com
+> > ---
+> >  drivers/cxl/core/region.c | 31 +++++++++++++++++++++++--------
+> >  1 file changed, 23 insertions(+), 8 deletions(-)
+> > 
+> > diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
+> > index 237172b33f55..e22a0e3a4590 100644
+> > --- a/drivers/cxl/core/region.c
+> > +++ b/drivers/cxl/core/region.c
+> > @@ -4437,7 +4437,8 @@ static int first_mapped_decoder(struct device *dev, const void *data)
+> >   * Runs in cxl_mem_probe context after successful endpoint probe, assumes the
+> >   * simple case of single mapped decoder per memdev.
+> >   */
+> > -int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
+> > +static int __cxl_memdev_attach_region(struct cxl_memdev *cxlmd,
+> > +				      struct cxl_region **region_out)
+> >  {
+> >  	struct cxl_attach_region *attach =
+> >  		container_of(cxlmd->attach, typeof(*attach), attach);
+> > @@ -4446,10 +4447,6 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
+> >  	struct cxl_region *cxlr;
+> >  	int rc;
+> >  
+> > -	/* hold endpoint lock to setup autoremove of the region */
+> > -	guard(device)(&endpoint->dev);
+> > -	if (!endpoint->dev.driver)
+> > -		return -ENXIO;
+> >  	guard(rwsem_read)(&cxl_rwsem.region);
+> >  	guard(rwsem_read)(&cxl_rwsem.dpa);
+> >  
+> > @@ -4484,10 +4481,11 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
+> >  
+> >  	/* Only teardown regions that pass validation, ignore the rest */
+> >  	get_device(&cxlr->dev);
+> > -	rc = devm_add_action_or_reset(&endpoint->dev,
+> > -				      endpoint_unregister_region, cxlr);
+> > -	if (rc)
+> > +	rc = devm_add_action(&endpoint->dev, endpoint_unregister_region, cxlr);
+> > +	if (rc) {
+> > +		*region_out = cxlr;
+> >  		return rc;
+> > +	}
+> >  
+> >  	attach->hpa_range = (struct range) {
+> >  		.start = cxlr->params.res->start,
+> > @@ -4495,6 +4493,23 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
+> >  	};
+> >  	return 0;
+> >  }
+> > +
+> > +int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
+> > +{
+> > +	struct cxl_port *endpoint = cxlmd->endpoint;
+> > +	struct cxl_region *cxlr = NULL;
+> > +	int rc;
+> > +
+> > +	/* hold endpoint lock to setup autoremove of the region */
+> > +	guard(device)(&endpoint->dev);
+> > +	if (!endpoint->dev.driver)
+> > +		return -ENXIO;
+> > +
+> > +	rc = __cxl_memdev_attach_region(cxlmd, &cxlr);
+> > +	if (cxlr)
+> > +		endpoint_unregister_region(cxlr);
+> > +	return rc;
+> > +}
+> >  EXPORT_SYMBOL_FOR_MODULES(cxl_memdev_attach_region, "cxl_mem");
+> >  
+> >  /*
+> > 
+> > ---
+> > base-commit: 32af7819352bae9c690ebe277a44eceb501d5c68
+> > change-id: 20261113-junhomax-fix-cxl-attach-region-deadlock-fc0a425f7265
+> > 
+> > Best regards,
+> > --  
+> > Junho Cha <junho.cha@xcena.com>
+> > 
+> >   
+> 
 
