@@ -1,52 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797032516;
-	b=iwVOOPn9venFrNKyd49J6antREFoMK5oC0/CE9QH8HOO98Zu1nUxJlWqROpB8RgEcp2V
-	 Oy1jdy91tkPfeYFpoQoHcrUZ4sKhQy743DheBIUTacKdI9mEHJNLYW5Nmr+5KShIHKOEW
-	 u9UBbKkJ/yzBgZriop3jwQsCyOcmWOIUkPPSKCgoyQdV4SrS/o3uG1n5xHJgNH2xVDcTX
-	 MWSA/WgUsEdpvQaha71WDdlPowV2f+IfSHdmYLUOp/NZb3ADL4W9d3smDVe48zc2h6TU7
-	 113A1eCEaeoec4GVS2ZvHcBMW2GpGeNgWBFHeYhEP4TGRi30A9kt/ysJ/2mQwZlAvWg==
+	t=1797032612;
+	b=Kwncp9AazMtR6AQkVUMEsngjCb1FAFv59u9Ghev00NPH5QiJ3yo+N+Fk6y5vaN+SfMU0
+	 EAIP85o2/grE7t4Cf5mT0IyVE7DXXQl7cUn4UVwoVQjw41I2QWQsLRgqVgjhxOOSZM+ez
+	 U/LgRtfxXWpHJ/ESpEh3EgXTbtuAMTOIcuF9MIq5jqSqJThQhVCD+WN0r1uOPWcqiW+Pu
+	 fBVW/FKbqqM0gu4fG6RAJ92zC5GISvbexSvYaxUM56/i91wb78UQk076E6XPrsKuy68Vj
+	 AhvuwbcZ0AYunWIGg68goYE/YTumZFwC0n76UZ0YE6+M1vggFnmKVncZrm8VUwOySlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797032516;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797032612;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=K4MkyxXzzse9fNfxQT4VPqVorF2VWgNVOn8HElYa0t8=;
-	b=osG3UUYAJ6V0Y/r86UtfkxzJ7HeiOoaGh1eCo8XDDllUfTCTNGell53FbdQNIavMS3lT
-	 KUDyWVMlJdVctj+S9152CTohFnytn6uylREBp+0+7c8WONovMru89o9hleRXzwo2QCPXr
-	 pfRv7SCaAk8LWIK6nASJ73qEZKBDKI0BV/CKW9Eq0fi5ayR4POLCyNR2kdIvzf7TSJxto
-	 tyZt6AuMYNCygnvVr+c7+k/xDXnecub08Y+1Xo6LuSNnUcLyaRa0CLOzJIua7yIMRaC+T
-	 2MJ5hVfQJmeflrlSYQRCDbZobA2rsOWgWEyo8pzKMnCLXuKgHfj6yxxFt7XGEW9nGGQ==
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=oNIoTsUXpt7nJgQoyE6/YWw6X3HM6O9eUK10Fo9R3dw=;
+	b=Um4Xfn+IDPlnKJXlN/ED81KpKi93jzQEL/8J4IiTnXWaULfFU+CDI82e7vPag3Q+XvTl
+	 Ijnb9wTSzSbpVeTWug499BUmk+S+ys5Tno8NUeMhBYpKMNObieGI86Z5LcLXLV+WJU3S7
+	 lHlO1CQeQNJ/hoYtkfAIgPDap1M/rwKfIhx3IVCBzTcNLTa2us6zFjNUBcz8t8xOqP1YV
+	 X69IHgUZsuxEU/Yq6tbKp6bobxAsCxh89KqWERKzvlMSAZSIOTzHYIsQy/Y5IJHq3Bn4r
+	 t6OHhErRy8HljEli0pxjflQIEeM8Vqk7YhSyjcj2mVIeaD6rKl+MyVm+k9lOCM1gZ4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJjhBxBm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/QBgrMp";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE560606A325;
-	Fri, 11 Dec 2026 23:41:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CB76606A31A;
+	Fri, 11 Dec 2026 23:43:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJjhBxBm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A88C1F01564;
-	Fri, 11 Dec 2026 23:41:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/QBgrMp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5927D1F01562;
+	Fri, 11 Dec 2026 23:43:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797032516;
-	bh=K4MkyxXzzse9fNfxQT4VPqVorF2VWgNVOn8HElYa0t8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lJjhBxBm9I5TJ6sMS5//AE9KfSz6joMr8fg9OrEZ5mSfy7bhMD+HTWRECtThi3n1b
-	 L5cZ0MkBZQznx1Qm3lQdwfWfDLiGWr7oRM5o0/HbqHgjUpJ/jOYKK8LUcrV79eLQbV
-	 JlsUPY+0VW/CIEI0bGygbXPcJOfHbgU8kqsDA1sEGRMjEI2EEMv4lS1p/wTVyvoglB
-	 vp8CkSpLkeVE2qyMnHMLPhx4sKmW7ZrzizgL3u+dCOTtaq0WZvwXT8TrS6YV1rEzqh
-	 709hnZ0U91yMZKqAyE191Qy0sXRUx5BD9ENJAWFj1ngTamZds56ow11E+85SJ4EcUM
-	 17pww/DhypqoQ==
-Date: Sat, 12 Dec 2026 00:41:53 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Hex Lindqvist <hex@freenixos.com>
-Cc: Ajay Gupta <ajayg@nvidia.com>, 
-	Wolfram Sang <wsa+renesas@sang-engineering.com>, linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] i2c: nvidia-gpu: Log transfer timeouts at debug level
-Message-ID: <axyKJ0CYvPV8s5hT@zenone.zhora.eu>
-References: <20261114013235.1239905-1-hex@freenixos.com>
+	s=k20260515; t=1797032611;
+	bh=oNIoTsUXpt7nJgQoyE6/YWw6X3HM6O9eUK10Fo9R3dw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=a/QBgrMpK/1e94XQsmfmPmS3vnACdeNxhuxawR1tbFxzkLeIGdbIG1zwLhxxdqf/P
+	 L4PU636itc8jcneQ3qzgM34MWuG27LHAwyAvuAxALWWIXMXzzhp/X2JyzUNdX7LhPW
+	 nQAx9eQRik/ocUUI8dOWibBB8Dtjc2bzRs/pNvv4UDYiAeDGw0RGvZ1JCEcP3J+Ov3
+	 2eT9RoPWjTRU0/g8dBfnSImp92mahWTpfIlxBT9VPdFz11dJYd0LdzVALY/XhhOI0h
+	 jbM6oM9Y/N7tN4fiO8i4z/sE4wY3YALnkZc5EL03bA7+7fYZ6oaMWOaVDAxacijf5D
+	 dsVIkBVAdjSTg==
+Date: Fri, 11 Dec 2026 23:43:24 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Petr =?UTF-8?B?xaB0ZXRpYXI=?= <ynezz@true.cz>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, Petr
+ =?UTF-8?B?xaB0ZXRpYXI=?= <petr.stetiar@prplfoundation.org>
+Subject: Re: [PATCH v3 0/2] iio: pressure: add InvenSense ICP-20100 driver
+Message-ID: <20261211234324.695f7c3c@jic23-hlaptop>
+In-Reply-To: <20261211-submit-iio-testing-icp20100-v3-0-c4491aab3628@true.cz>
+References: <20261211-submit-iio-testing-icp20100-v3-0-c4491aab3628@true.cz>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,32 +63,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261114013235.1239905-1-hex@freenixos.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Hex,
+On Fri, 11 Dec 2026 21:51:35 +0100
+Petr =C5=A0tetiar <ynezz@true.cz> wrote:
 
-On Fri, Nov 13, 2026 at 05:32:35PM -0800, Hex Lindqvist wrote:
-> GPUs without a USB Type-C port, such as the GTX 1660 Ti, have no CCGx
-> controller behind the ccgx-ucsi client, so every transfer to it times
-> out and logs:
-> 
->   nvidia-gpu 0000:01:00.3: i2c timeout error e0000000
-> 
-> The caller already gets -ETIMEDOUT and decides whether it matters. Log
-> the timeout at debug level.
-> 
-> Tested on an ASUS TUF Gaming A17 (FA706IU, GTX 1660 Ti): the error is
-> gone, and the timeout still shows up with dynamic debug.
-> 
-> Assisted by LLM.
-> 
-> Link: https://bugzilla.kernel.org/show_bug.cgi?id=206653
-> Link: https://lore.kernel.org/all/20200921180840.GA18032@ninjato/
-> Signed-off-by: Hex Lindqvist <hex@freenixos.com>
+> This series adds Device Tree bindings and an IIO driver for the TDK
+> InvenSense ICP-20100 barometric pressure and temperature sensor over I2C.
 
-pushed to i2c/i2c.
+Hi PEtr,
 
-Thanks,
-Andi
+Quick process comment first.
+
+Please slow down.  For a new driver wait at least a week between versions.
+That will let you gather up a bunch of review feedback from different
+folk and address it all at once.  Things remain very busy upstream so
+give folk time!
+
+Jonathan
+
+>=20
+> The driver exposes direct single-shot pressure and temperature reads
+> (raw, scale, and offset) using forced Mode 4 conversions.
+>=20
+> This is a separate driver rather than an extension of icp10100 because
+> the two devices differ substantially: ICP-10100 uses 16-bit commands
+> with CRC-8 over raw I2C and non-linear OTP compensation in software,
+> whereas ICP-20100 is an 8-bit register-mapped part with on-chip
+> compensation, linear 20-bit output, and a FIFO. A combined driver would
+> only share basic setup and registration while still needing separate
+> initialization, measurement, and conversion paths.
+>=20
+> Tested on a MikroE MIKROE-5153 (Pressure 20 Click, Rev B) against
+> jic23/iio testing with KASAN, lockdep, and UBSAN enabled, as well as on
+> a MaxLinear MXL25641-HDK-6 (OSPv2) board (Linux 5.15 backport with
+> Device Tree). The Rev A OTP boot path was exercised via out-of-tree
+> KUnit tests rather than Rev A silicon.
+>=20
+> Signed-off-by: Petr =C5=A0tetiar <petr.stetiar@prplfoundation.org>
+> ---
+> Changes in v3:
+> - cover letter: explain why ICP-20100 is a separate driver rather than
+>   extending icp10100 (Andy Shevchenko).
+> - dt-bindings: reference /schemas/spi/spi-peripheral-props.yaml#, switch
+>   from additionalProperties: false to unevaluatedProperties: false,
+>   constrain spi-max-frequency to 12000000 Hz per DS-000416, allow
+>   spi-3wire and SPI mode 3 (mutually dependent spi-cpol/spi-cpha), and
+>   add an SPI example (Conor Dooley).
+> - Link to v2: https://lore.kernel.org/r/20261210082543.654036-1-ynezz@tru=
+e.cz
+>=20
+> Changes in v2:
+> - Resend with the intended hardware-tested revision (v1 was sent by
+>   mistake from an older snapshot of the branch).
+> - dt-bindings: document supported buses (I2C, I3C, SPI) and INT pin
+>   electrical properties (open-drain, active-low); drop Conor's v1
+>   Acked-by due to these description changes.
+> - iio: pressure: icp20100:
+>   - Drop unneeded <linux/mod_devicetable.h> include (Uwe Kleine-K=C3=B6ni=
+g).
+>   - Retry the wake-up write up to 5 times regardless of error code
+>     (addresses Sashiko AI review remark on -EIO wake-up NACK).
+>   - Defensively wait for MODE_SYNC_STATUS after switching to Mode 4
+>     standby before flushing the FIFO (per Sashiko AI review; likely not
+>     strictly required on the normal post-probe standby path, but cheap
+>     and guards error recovery while the 8 kHz clock domain syncs).
+>   - Mark FIFO data registers (0xfa..0xff) as precious, mask and clear
+>     interrupts at init, enter standby at init exit, log unexpected
+>     DEVICE_ID/VERSION, and wait 5 ms after enabling supplies.
+> - Link to v1: https://lore.kernel.org/r/20261209165318.3819642-1-ynezz@tr=
+ue.cz
+>=20
+> ---
+> Petr =C5=A0tetiar (2):
+>       dt-bindings: iio: pressure: add InvenSense ICP-20100
+>       iio: pressure: add driver for InvenSense ICP-20100
+>=20
+>  .../bindings/iio/pressure/invensense,icp20100.yaml |  84 ++++
+>  MAINTAINERS                                        |   7 +
+>  drivers/iio/pressure/Kconfig                       |  11 +
+>  drivers/iio/pressure/Makefile                      |   1 +
+>  drivers/iio/pressure/icp20100.c                    | 551 +++++++++++++++=
+++++++
+>  5 files changed, 654 insertions(+)
+> ---
+> base-commit: b9e48c71faf371d5866a7ac3eeb7bcc2779ad95b
+> change-id: 20261210-submit-iio-testing-icp20100-eba16ea33d1b
+>=20
+> Best regards,
+
