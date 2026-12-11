@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796971859;
-	b=Uigzwu9xSlUsAaMnETiYnIGWq7YuOx580r4rszMmuvi4ylzxoSdj9vhI7zwE0flH9zOK
-	 XCBmNUspqpplfIo2TtiQORThC1hgD2LOb+agnVqBVBzOidPSFVmI5KlbtDO+WhV1erT/0
-	 kmdETjsCnXwaXQ98Dh2DZqYvTrKOK5O91869PxdlYM5Iw+aD8RM1uAPAs4Buj9NaP9Pc0
-	 A8Xxu0i3fpw82iXGx+EoeOjTVorlxmFzSrNsCkTrUGMDzVYVu/EAYc547b2CrAJOkJtEd
-	 +7pFdCX2GsSn7XAZ84Mcakx+VVc7q9DN6qjqNhZOOTJ6J5mYyHl2yXvDft3z5d2I79g==
+	t=1796971854;
+	b=B/QoC9WSy4Nn9i4iBA05w2T9xf/rblrkznc87Vpz/7EykBW8e3IFVj2a0KsIrj8SXtq6
+	 ccQoq7NuZxlszSnm+x6VVJ2fyUsf3LZiTFIloBGgmfblg/XHhCGlcCagyj2HbYD/n5DJf
+	 gs5o3NSml1eACke0pkPmGD5ntCvGdz4F9DOEt5s6S7qxmrcHN00tVgWiChIoQIHmlI6To
+	 whljh02+Ro+Q50a5aXHRnA2IQR2pPy/OKymFOV9mHcldkBNOLCroOD4vfH3WNADeduBrV
+	 BzhjNpVh8TM6x4VAhlQ2AhnUqv3lhCFS7IEhDjE80btRQKk8G99spclrU/WhXd0M4Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796971859;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796971854;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=SrC/o1AZ8G2w5QkyW5zevHxbba0yc34GOe/vSCg+eQM=;
-	b=4vJowr3T2TyWlDD8U/qlnHHS674lQY91v1lGAoT4DGXGJMtuwFUISpVjTkIl058gHvak
-	 GdChA3viJQOdAMidD6PXzOer/pDBhbCFQq8nn61KV3O8srA8BHuwSQr5pVGuTMsmfXOiW
-	 Rm9YstZn9f48zWkOnolwMeaCahXFnYrCfj/BsBZ+uTz/SZ/8MpittsMOyHHx9auB8deSb
-	 XA6OScoEKHUsjNVxnzjlBrAgfWW/pOcYlItr0kVhFR8xuW2fdOfwRyGO79nqWYbQoM0iE
-	 mLg1x1pizdonRdTTJ1p4MjqZHd/Q4safkLbpDFwWi6oytED3/2JAGXdivQacgT06bEw==
+	bh=qUEz9kMIwMfVjm8GZLRqqpR9Aj5/JwLxqH3j6LWxgQM=;
+	b=CqCyZ9d++ucDS9P15i5vLFy/J3hwZdTBXZStyKxI+OGWlx4KaXnXvk58sf6XSB3FadP0
+	 qN3QXUQ03RQyJgahtxH6eVm24fd7OBPf8DBTp9G81Saxi9phXrkLRpIQKOwNVyZD58VmX
+	 HNnsL6ef4UvgRh+FoyGvrjndEbOLbJzW6YklPPhVZgRufiK6890TR9By7Zcs9SMNuRq6B
+	 yR3Ve/ZDMcuRtWGXd/pPVuduSUkEix9jyyezvXT2zgiK+GpPVVkUvc0xe1FZ7fCfDc+SK
+	 QW+3M2zFfL/yqZ/ZPHJTDz+/FnxgCiJlni+w8PFSwTvYtAASxl0X2TvD0NkDcRBojPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RYUsLWEw;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fWbe9wi5;
 	arc=none smtp.remote-ip=198.175.65.14
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 164B3606A6A1
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:50:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 164B3606A6A1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 095D9606A329
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:50:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 095D9606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RYUsLWEw
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fWbe9wi5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796971859; x=1828507859;
+  t=1796971854; x=1828507854;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=SrC/o1AZ8G2w5QkyW5zevHxbba0yc34GOe/vSCg+eQM=;
-  b=RYUsLWEwZoxil7gd5MUCqf+2h+GhV2n7gh92zXxg9piFa2uvvfwc28PJ
-   U7wJDd6i4heCt3Zaeq3YeFeE+FdYti25ME/+ydftfemvtWqwXJ98simej
-   CCQV1sHoeYkwq098KPQIW99ST3DYFPI9Fpm/MDVcrBdDztVGTWjK8k3Hu
-   f1lKk9nY1BBX4hTdQgHcQOs9qbx3EZJT9fvKY+8bMYWbWlCQ8dYSpwUFF
-   Ny+nQ6K6x81jkvZQW+P4/A7BabKjnxR7rTN3wYYoGzhuzGZ5LYpa7efOS
-   gp327uDKCW3i/ZB/BfH+hXahrnpWI1ytpcgLTzeGRUwsfo0KccKRmnnLN
-   Q==;
-X-CSE-ConnectionGUID: QX7A/PkZSXyo31Ai1FuKtQ==
-X-CSE-MsgGUID: dy3DFKy+Q32aJHfzdkJFDQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5912864"
+  bh=qUEz9kMIwMfVjm8GZLRqqpR9Aj5/JwLxqH3j6LWxgQM=;
+  b=fWbe9wi5fdDkjZWfJiLUGwEWKHk+E0/3EGX7pgkeauQq7j3grR9psXUh
+   vfixuyrzbq1T++EKSvF1Rx53wN7bSweaddxRpJJOTt6oSAoVM/kkijDwj
+   fFIetDYHsFtK+tuXWUrLNxBDeL/yAshNerZEuSfheMrR5Q4yjJFl4E72T
+   V0oqAJYjHJ05SmfGRYQuu+tTTiPtdTnoov7fbR6Jt0Ht+Um4nLsR2gR4m
+   Rn//09nRmGiB2PXIydSQ0QbxMCFXtCE/fkpCHzyFgJuF6IzMstt4HzRQ/
+   EVfx3NPPvg+oQYsJOE/dVIZ4jbbRZk4YDv3wh/U7SMNTN6yaa8qHf7z13
+   A==;
+X-CSE-ConnectionGUID: v+I0v3byRLGbECmzxSExAg==
+X-CSE-MsgGUID: TMj5vQb1SGi00rXg3NGcmQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5912690"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5912864"
+   d="scan'208";a="5912690"
 Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 22:50:54 -0800
-X-CSE-ConnectionGUID: taITLBYvQmekWIN/fdznEA==
-X-CSE-MsgGUID: O4UJc0vDTVW1A8V9rT3UaQ==
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 22:50:52 -0800
+X-CSE-ConnectionGUID: vkPfsRXAQ1CqaX7BoAf7PA==
+X-CSE-MsgGUID: MCO3HyG/RdOqUTaOWma2Pw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="16347279"
+   d="scan'208";a="16347213"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 22:50:53 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 22:50:52 -0800
 From: Matthew Brost <matthew.brost@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org
@@ -75,10 +75,11 @@ Cc: Carlos Santa <carlos.santa@intel.com>,
 	David Airlie <airlied@gmail.com>,
 	Simona Vetter <simona@ffwll.ch>,
 	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
-Subject: [PATCH v8 25/29] drm/xe: Blit src-natural to dst-packed for defrag-IOVA copies
-Date: Thu, 10 Dec 2026 22:50:38 -0800
-Message-Id: <20261211065042.961733-26-matthew.brost@intel.com>
+	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Subject: [PATCH v8 03/29] drm/ttm: Record sub-optimal page order allocations in ttm_tt
+Date: Thu, 10 Dec 2026 22:50:16 -0800
+Message-Id: <20261211065042.961733-4-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261211065042.961733-1-matthew.brost@intel.com>
 References: <20261211065042.961733-1-matthew.brost@intel.com>
@@ -94,47 +95,36 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A defrag move with IOVA enabled only DMA-maps the changed (non-borrowed)
-pages of the new tt, packed contiguously into the front of its IOVA
-reservation (xe_tt_map_iova_copy()). The GPU copy therefore has an
-asymmetric geometry: the source is read from the old tt at its natural
-page offsets (via the old tt's full IOVA), while the destination only
-exposes the changed pages, packed.
+When __ttm_pool_alloc() fails to allocate a chunk at the device's
+beneficial order and falls back to a smaller order, the object ends up
+backed by a sub-optimal set of pages. Nothing currently records this, so
+a driver has no way to know an object would benefit from being re-backed
+with beneficial-order pages later.
 
-Teach __xe_migrate_copy() about this packed-destination mode:
+Add struct ttm_tt.nr_suboptimal_pages, the number of pages backed below
+the pool's beneficial order that could be upgraded to it. The pool
+allocator accounts each chunk as it is committed: only chunks below the
+beneficial order lying in a beneficial-order aligned region that fully
+fits in the tt are counted, as the unaligned trailing tail can never be
+backed at the beneficial order. Accounting at commit time keeps the count
+intact across an interrupted and resumed restore. The count is published
+to the tt when a populate or restore completes and reset when its pages
+are released by unpopulate or backup.
 
-- Add a @dst_packed_pages argument. When non-zero the destination tt
-  cursor walks just that many packed pages and the source (not the
-  destination) drives the chunk size, so the smaller packed prefix never
-  clamps the source walk.
+Tracking is disabled when the beneficial order exceeds MAX_PAGE_ORDER, as
+the allocator can never satisfy it.
 
-- Size the destination PTE update for each chunk from the changed-page
-  count (xe_migrate_count_changed_pages()) rather than the full chunk.
-  Leading borrowed pages of each chunk are skipped up front
-  (xe_migrate_leading_borrowed_pages()) so every emitted chunk starts
-  on a changed page and has a non-empty packed destination.
+Add ttm_tt_suboptimal_pages() to read the count, and
+ttm_tt_is_beneficial_order_failed() as a shorthand for a non-zero count.
+Drivers can use these to queue the buffer object for later
+defragmentation.
 
-- Extend emit_copy_chunks() with a @pack_dst flag so each emitted run is
-  blitted from its natural source offset into a running packed
-  destination offset that only advances for changed runs, and with a
-  @ccs flag so the same runs can be emitted as indirect -> indirect CCS
-  aux copies.
-
-Expose this via xe_migrate_copy_defrag_iova(). When the BO has flat-CCS
-state a second pass migrates the aux state of the changed runs through
-their (packed) data mappings with the compression PAT set. The aux
-state follows the physical page, and borrowed pages share the same
-physical page on both sides, so they are skipped in both passes.
-xe_migrate_copy_defrag() becomes a wrapper passing a zero packed page
-count, i.e. a fully mapped destination, and remains the path for the
-non-IOVA fallback.
-
-No users yet; xe_bo_move() is wired to this path in a later patch.
-
-v4:
- - Remove some now dead code (Niranjana)
 v8:
- - Skip leading borrowed pages on the unpacked CCS pass too (Sashiko)
+ - Drop TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED, derive it from
+   nr_suboptimal_pages and reset the count on unpopulate/backup (Sashiko)
+ - Disable tracking if the beneficial order exceeds MAX_PAGE_ORDER
+   (Sashiko)
+ - Update commit message (Sashiko)
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
@@ -150,442 +140,255 @@ Cc: dri-devel@lists.freedesktop.org
 Cc: linux-kernel@vger.kernel.org
 Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-Reviewed-by: Matthew Auld <matthew.auld@intel.com>
+Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Reviewed-by: Natalie Vock <nat@pixelcluster.dev>
 ---
- drivers/gpu/drm/xe/xe_migrate.c | 257 ++++++++++++++++++++++++++++----
- drivers/gpu/drm/xe/xe_migrate.h |   8 +
- 2 files changed, 236 insertions(+), 29 deletions(-)
+ drivers/gpu/drm/ttm/ttm_pool.c | 76 +++++++++++++++++++++++++++++++---
+ drivers/gpu/drm/ttm/ttm_tt.c   |  3 ++
+ include/drm/ttm/ttm_tt.h       | 36 ++++++++++++++++
+ 3 files changed, 110 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_migrate.c b/drivers/gpu/drm/xe/xe_migrate.c
-index 4db293414e51..0459e154ca80 100644
---- a/drivers/gpu/drm/xe/xe_migrate.c
-+++ b/drivers/gpu/drm/xe/xe_migrate.c
-@@ -1275,6 +1275,64 @@ static void emit_copy(struct xe_gt *gt, struct xe_bb *bb,
- 		emit_xy_fast_copy(gt, bb, src_ofs, dst_ofs, size, pitch);
+diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
+index c6fbcdba9bdb..1753529b9a01 100644
+--- a/drivers/gpu/drm/ttm/ttm_pool.c
++++ b/drivers/gpu/drm/ttm/ttm_pool.c
+@@ -91,6 +91,11 @@ struct ttm_pool_dma {
+  * @dma_addr: Pointer to the next tt dma_address entry to populate if any.
+  * @remaining_pages: Remaining pages to populate.
+  * @tt_caching: The requested cpu-caching for the pages allocated.
++ * @nr_suboptimal_pages: Number of pages backed below the pool's beneficial
++ * order that could be upgraded (see ttm_pool_account_chunk()).
++ * @first_page: The tt's first page pointer, to derive the current offset.
++ * @num_pages: Number of pages in the tt.
++ * @beneficial_order: The pool's beneficial order.
+  */
+ struct ttm_pool_alloc_state {
+ 	struct page **pages;
+@@ -98,6 +103,10 @@ struct ttm_pool_alloc_state {
+ 	dma_addr_t *dma_addr;
+ 	pgoff_t remaining_pages;
+ 	enum ttm_caching tt_caching;
++	pgoff_t nr_suboptimal_pages;
++	struct page **first_page;
++	pgoff_t num_pages;
++	unsigned int beneficial_order;
+ };
+ 
+ /**
+@@ -587,6 +596,45 @@ static pgoff_t ttm_pool_unmap_and_free(struct ttm_pool *pool, struct page *page,
+ 	return nr;
  }
  
 +/*
-+ * xe_migrate_count_changed_pages() - Count non-borrowed pages in a defrag chunk.
-+ * @src_tt: Source (old) tt providing the page pointers.
-+ * @dst_tt: Destination (new) tt providing the page pointers.
-+ * @start_page: Page offset of this L0 chunk within the tt page arrays.
-+ * @npages: Number of pages in the L0 chunk.
-+ *
-+ * A defragmentation move may harvest already beneficial-order chunks from the
-+ * old tt, so the new tt references (borrows) some of the same physical pages.
-+ * Count the pages that actually differ (src page != dst page) within the chunk.
-+ *
-+ * Return: The number of non-borrowed (changed) pages.
++ * The beneficial order sub-optimal pages are tracked against. Allocations are
++ * capped at MAX_PAGE_ORDER, so a larger beneficial order can never be
++ * satisfied and tracking is disabled rather than flagging every region.
 + */
-+static u32 xe_migrate_count_changed_pages(struct ttm_tt *src_tt,
-+					  struct ttm_tt *dst_tt,
-+					  pgoff_t start_page, u32 npages)
++static unsigned int ttm_pool_tracked_order(struct ttm_pool *pool)
 +{
-+	u32 i, nchg = 0;
++	unsigned int order = ttm_pool_beneficial_order(pool);
 +
-+	for (i = 0; i < npages; i++)
-+		if (src_tt->pages[start_page + i] !=
-+		    dst_tt->pages[start_page + i])
-+			nchg++;
-+
-+	return nchg;
++	return order <= MAX_PAGE_ORDER ? order : 0;
 +}
 +
 +/*
-+ * xe_migrate_leading_borrowed_pages() - Count the run of borrowed pages at the
-+ * head of the remaining copy.
-+ * @src_tt: Source (old) tt providing the page pointers.
-+ * @dst_tt: Destination (new) tt providing the page pointers.
-+ * @start_page: Page offset of the next page to copy within the tt page arrays.
-+ * @max_pages: Pages left to copy.
++ * Account a chunk of @nr pages about to be committed at the current offset.
++ * Only chunks below the beneficial order that sit in a beneficial-order aligned
++ * region fully inside the tt count as sub-optimal: the unaligned trailing tail
++ * can never be backed at the beneficial order.
 + *
-+ * A defragmentation move borrows the already beneficial-order chunks from the
-+ * old tt, so the new tt references (borrows) the same physical pages for the
-+ * unchanged majority of a large object. Those pages alias on both the source
-+ * and destination GPU mappings and need no copy. Count how many consecutive
-+ * pages starting at @start_page are borrowed so the caller can advance past the
-+ * whole run at once instead of rediscovering it one L0 chunk at a time.
-+ *
-+ * Return: The number of leading borrowed (src page == dst page) pages, capped
-+ * at @max_pages.
++ * Called from the commit step itself (before any restore snapshot is taken), so
++ * the count is never lost when an interrupted restore is resumed.
 + */
-+static u32 xe_migrate_leading_borrowed_pages(struct ttm_tt *src_tt,
-+					     struct ttm_tt *dst_tt,
-+					     pgoff_t start_page, u32 max_pages)
++static void ttm_pool_account_chunk(struct ttm_pool_alloc_state *alloc,
++				   pgoff_t nr)
 +{
-+	u32 n = 0;
++	pgoff_t bnr = 1UL << alloc->beneficial_order;
++	pgoff_t off = alloc->pages - alloc->first_page;
 +
-+	while (n < max_pages &&
-+	       src_tt->pages[start_page + n] == dst_tt->pages[start_page + n])
-+		n++;
-+
-+	return n;
++	if (alloc->beneficial_order && nr < bnr &&
++	    round_down(off, bnr) + bnr <= alloc->num_pages)
++		alloc->nr_suboptimal_pages += nr;
 +}
 +
- /*
-  * emit_copy_chunks() - Emit the data blits for one defrag chunk, skipping
-  * borrowed pages.
-@@ -1286,6 +1344,11 @@ static void emit_copy(struct xe_gt *gt, struct xe_bb *bb,
-  * @src_tt: Source (old) tt providing the page pointers.
-  * @dst_tt: Destination (new) tt providing the page pointers.
-  * @start_page: Page offset of this chunk within the tt page arrays.
-+ * @pack_dst: If true the destination only maps the changed pages packed
-+ *	      contiguously, so the destination offset advances by changed-page
-+ *	      runs instead of tracking the source page index.
-+ * @ccs: If true emit indirect -> indirect CCS aux copies instead of data
-+ *	 blits. Requires @pack_dst.
-  *
-  * A defragmentation move may harvest already beneficial-order chunks from the
-  * old tt, so the new tt references (borrows) some of the same physical pages.
-@@ -1294,16 +1357,27 @@ static void emit_copy(struct xe_gt *gt, struct xe_bb *bb,
-  * only blit runs of pages that actually differ (src page != dst page),
-  * coalescing contiguous to-copy pages into a single blit.
-  *
-- * Return: The number of blits emitted (or that would be emitted when @bb is
-+ * When @pack_dst is set the source pages are read from their natural offsets
-+ * (@src_ofs + page index) while the destination pages were packed into a
-+ * contiguous prefix, so the destination offset is a running counter that only
-+ * advances for emitted (changed) runs.
-+ *
-+ * When @ccs is set the same runs are used for the packed defrag CCS pass. The
-+ * flat-CCS aux state is migrated indirectly through the data-page mappings, so
-+ * it follows the physical page regardless of the (packed) GPU VA layout.
-+ * Borrowed pages alias the same physical page on both sides, so their aux is
-+ * already identical and is skipped as well.
-+ *
-+ * Return: The number of copies emitted (or that would be emitted when @bb is
-  * NULL).
-  */
- static u32 emit_copy_chunks(struct xe_gt *gt, struct xe_bb *bb,
- 			    u64 src_ofs, u64 dst_ofs, u32 src_bytes,
- 			    struct ttm_tt *src_tt, struct ttm_tt *dst_tt,
--			    pgoff_t start_page)
-+			    pgoff_t start_page, bool pack_dst, bool ccs)
++/* Publish the sub-optimal accounting of a completed allocation to @tt. */
++static void ttm_pool_alloc_state_finish(struct ttm_tt *tt,
++					const struct ttm_pool_alloc_state *alloc)
++{
++	tt->nr_suboptimal_pages = alloc->nr_suboptimal_pages;
++}
++
+ /* Populate the page-array using the most recent allocated multi-order page. */
+ static void ttm_pool_allocated_page_commit(struct page *allocated,
+ 					   dma_addr_t first_dma,
+@@ -595,6 +643,8 @@ static void ttm_pool_allocated_page_commit(struct page *allocated,
  {
- 	u32 npages = src_bytes >> PAGE_SHIFT;
--	u32 i = 0, nblits = 0;
-+	u32 i = 0, pack = 0, nblits = 0;
+ 	pgoff_t i;
  
- 	while (i < npages) {
- 		u32 run = 0;
-@@ -1321,11 +1395,18 @@ static u32 emit_copy_chunks(struct xe_gt *gt, struct xe_bb *bb,
- 		       dst_tt->pages[start_page + i + run])
- 			run++;
++	ttm_pool_account_chunk(alloc, nr);
++
+ 	for (i = 0; i < nr; ++i)
+ 		*alloc->pages++ = allocated++;
  
--		if (bb)
-+		if (bb && ccs)
-+			emit_copy_ccs(gt, bb,
-+				      dst_ofs + (u64)pack * PAGE_SIZE, true,
-+				      src_ofs + (u64)i * PAGE_SIZE, true,
-+				      run * PAGE_SIZE);
-+		else if (bb)
- 			emit_copy(gt, bb, src_ofs + (u64)i * PAGE_SIZE,
--				  dst_ofs + (u64)i * PAGE_SIZE,
-+				  dst_ofs +
-+				  (u64)(pack_dst ? pack : i) * PAGE_SIZE,
- 				  run * PAGE_SIZE, XE_PAGE_SIZE);
- 		nblits++;
-+		pack += run;
- 		i += run;
+@@ -787,7 +837,8 @@ static void ttm_pool_free_range(struct ttm_pool *pool, struct ttm_tt *tt,
+ 	}
+ }
+ 
+-static void ttm_pool_alloc_state_init(const struct ttm_tt *tt,
++static void ttm_pool_alloc_state_init(struct ttm_pool *pool,
++				      const struct ttm_tt *tt,
+ 				      struct ttm_pool_alloc_state *alloc)
+ {
+ 	alloc->pages = tt->pages;
+@@ -795,6 +846,10 @@ static void ttm_pool_alloc_state_init(const struct ttm_tt *tt,
+ 	alloc->dma_addr = tt->dma_address;
+ 	alloc->remaining_pages = tt->num_pages;
+ 	alloc->tt_caching = tt->caching;
++	alloc->nr_suboptimal_pages = 0;
++	alloc->first_page = tt->pages;
++	alloc->num_pages = tt->num_pages;
++	alloc->beneficial_order = ttm_pool_tracked_order(pool);
+ }
+ 
+ /*
+@@ -922,13 +977,18 @@ int ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 		   struct ttm_operation_ctx *ctx)
+ {
+ 	struct ttm_pool_alloc_state alloc;
++	int ret;
+ 
+ 	if (WARN_ON(ttm_tt_is_backed_up(tt)))
+ 		return -EINVAL;
+ 
+-	ttm_pool_alloc_state_init(tt, &alloc);
++	ttm_pool_alloc_state_init(pool, tt, &alloc);
++
++	ret = __ttm_pool_alloc(pool, tt, ctx, &alloc, NULL);
++	if (!ret)
++		ttm_pool_alloc_state_finish(tt, &alloc);
+ 
+-	return __ttm_pool_alloc(pool, tt, ctx, &alloc, NULL);
++	return ret;
+ }
+ EXPORT_SYMBOL(ttm_pool_alloc);
+ 
+@@ -958,7 +1018,7 @@ int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 	if (!restore) {
+ 		gfp_t gfp = GFP_KERNEL | __GFP_NOWARN;
+ 
+-		ttm_pool_alloc_state_init(tt, &alloc);
++		ttm_pool_alloc_state_init(pool, tt, &alloc);
+ 		if (ctx->gfp_retry_mayfail)
+ 			gfp |= __GFP_RETRY_MAYFAIL;
+ 
+@@ -973,6 +1033,7 @@ int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 		tt->restore = restore;
+ 	} else {
+ 		alloc = restore->snapshot_alloc;
++
+ 		if (ttm_pool_restore_valid(restore)) {
+ 			ret = ttm_pool_restore_commit(restore, tt->backup,
+ 						      ctx, &alloc);
+@@ -988,11 +1049,16 @@ int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 			kfree(tt->restore);
+ 			tt->restore = NULL;
+ 
++			ttm_pool_alloc_state_finish(tt, &alloc);
+ 			return 0;
+ 		}
  	}
  
-@@ -1435,6 +1516,7 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
- 					   struct ttm_resource *src,
- 					   struct ttm_resource *dst,
- 					   struct ttm_tt *src_tt,
-+					   pgoff_t dst_packed_pages,
- 					   enum xe_migrate_copy_mode mode,
- 					   bool intr)
- {
-@@ -1472,6 +1554,29 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
- 	 */
- 	struct ttm_tt *dst_tt = dst_bo->ttm.ttm;
- 	bool skip_borrowed = defrag_copy;
-+	/*
-+	 * Defrag-IOVA copy: the destination tt only maps the changed
-+	 * (non-borrowed) pages, packed contiguously into the first
-+	 * @dst_packed_pages pages of its IOVA. The source is read from the old
-+	 * tt at natural offsets and each changed run is blitted into the packed
-+	 * destination prefix.
-+	 */
-+	bool pack_dst = dst_packed_pages != 0;
-+	/*
-+	 * Packed defrag CCS pass: migrate the flat-CCS aux state of the changed
-+	 * pages only, from the source at its natural offset to the destination
-+	 * packed prefix. Borrowed pages share the physical page (and thus its
-+	 * aux) on both sides, so they are skipped exactly like the data pass.
-+	 */
-+	bool ccs_pack = defrag_ccs && pack_dst;
-+	/* Per-run, borrowed-skipping defrag emission (data or packed CCS). */
-+	bool defrag_runs = skip_borrowed || ccs_pack;
-+	/*
-+	 * Every defrag pass fast-forwards over leading borrowed pages. The
-+	 * unpacked CCS pass copies whole chunks rather than runs, so this is
-+	 * what keeps it from walking the borrowed bulk of a large object.
-+	 */
-+	bool skip_leading_borrowed = defrag_copy || defrag_ccs;
- 
- 	/*
- 	 * For decompression operation, always use the compression PAT index.
-@@ -1503,7 +1608,9 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
- 	else
- 		xe_res_first(src, 0, size, &src_it);
- 	if (!dst_is_vram && dst->mem_type != XE_PL_STOLEN)
--		xe_res_first_tt(dst_bo->ttm.ttm, 0, size, &dst_it);
-+		xe_res_first_tt(dst_bo->ttm.ttm, 0,
-+				pack_dst ? (u64)dst_packed_pages << PAGE_SHIFT :
-+				size, &dst_it);
- 	else
- 		xe_res_first(dst, 0, size, &dst_it);
- 
-@@ -1524,29 +1631,84 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
- 		u32 pte_flags;
- 		pgoff_t start_page = (xe_bo_size(src_bo) - size) >> PAGE_SHIFT;
- 		u32 ndata_blits = 1;
-+		u32 nchg = 0;
-+		u64 dst_size;
- 
- 		bool usm = xe->info.has_usm;
- 		u32 avail_pts = max_mem_transfer_per_pass(xe) / LEVEL0_PAGE_TABLE_ENCODE_SIZE;
- 
-+		/*
-+		 * Defrag fast-forward: the new (destination) tt borrows the
-+		 * unchanged beneficial-order chunks from the old tt, so for a
-+		 * large object the bulk of the copy is borrowed pages that alias
-+		 * the same memory on both sides. Skip the entire leading
-+		 * borrowed run in a single cursor stride rather than discovering
-+		 * it one (8 MB) L0 chunk at a time - each such pass would
-+		 * otherwise pay xe_migrate_res_sizes() + pte_update_size() + a
-+		 * full chunk walk only to copy nothing. The non-vram tt cursors
-+		 * are normally advanced by emit_pte(); replicate that with
-+		 * xe_res_next(). In pack_dst mode the destination only maps the
-+		 * changed pages, so its cursor must not advance for borrowed
-+		 * pages.
-+		 */
-+		if (skip_leading_borrowed) {
-+			u32 brun = xe_migrate_leading_borrowed_pages(src_tt,
-+								     dst_tt,
-+								     start_page,
-+								     size >> PAGE_SHIFT);
+-	return __ttm_pool_alloc(pool, tt, ctx, &alloc, restore);
++	ret = __ttm_pool_alloc(pool, tt, ctx, &alloc, restore);
++	if (!ret)
++		ttm_pool_alloc_state_finish(tt, &alloc);
 +
-+			if (brun) {
-+				u64 brun_bytes = (u64)brun << PAGE_SHIFT;
-+
-+				xe_res_next(&src_it, brun_bytes);
-+				if (!pack_dst)
-+					xe_res_next(&dst_it, brun_bytes);
-+				size -= brun_bytes;
-+				continue;
-+			}
-+		}
-+
- 		src_L0 = xe_migrate_res_sizes(m, &src_it);
- 		dst_L0 = xe_migrate_res_sizes(m, &dst_it);
- 
- 		drm_dbg(&xe->drm, "Pass %u, sizes: %llu & %llu\n",
- 			pass++, src_L0, dst_L0);
- 
--		src_L0 = min(src_L0, dst_L0);
-+		/*
-+		 * In pack_dst mode the destination is the (smaller) packed
-+		 * prefix, so it must not clamp the source chunk size; the
-+		 * source drives the walk and the destination is sized
-+		 * independently from the changed-page count below.
-+		 */
-+		if (!pack_dst)
-+			src_L0 = min(src_L0, dst_L0);
- 
- 		pte_flags = src_is_vram ? PTE_UPDATE_FLAG_IS_VRAM : 0;
- 		pte_flags |= use_comp_pat ? PTE_UPDATE_FLAG_IS_COMP_PTE : 0;
- 		batch_size += pte_update_size(m, pte_flags, src, &src_it, &src_L0,
- 					      &src_L0_ofs, &src_L0_pt, 0, 0,
- 					      avail_pts);
-+		/*
-+		 * The source chunk size may have been clamped above, so derive
-+		 * the packed destination size from the changed-page count of
-+		 * the final chunk.
-+		 */
-+		if (pack_dst) {
-+			nchg = xe_migrate_count_changed_pages(src_tt, dst_tt,
-+							      start_page,
-+							      src_L0 >> PAGE_SHIFT);
-+			/* Leading borrowed pages were skipped above. */
-+			xe_assert(xe, nchg);
-+			dst_size = (u64)nchg << PAGE_SHIFT;
-+		} else {
-+			dst_size = src_L0;
-+		}
- 		if (copy_only_ccs) {
- 			dst_L0_ofs = src_L0_ofs;
- 		} else {
- 			pte_flags = dst_is_vram ? PTE_UPDATE_FLAG_IS_VRAM : 0;
- 			batch_size += pte_update_size(m, pte_flags, dst,
--						      &dst_it, &src_L0,
-+						      &dst_it, &dst_size,
- 						      &dst_L0_ofs, &dst_L0_pt,
- 						      0, avail_pts, avail_pts);
- 		}
-@@ -1566,26 +1728,18 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
- 		 * is split into one command per run of non-borrowed pages, so
- 		 * size for the number of runs actually needed.
- 		 */
--		if (skip_borrowed)
-+		if (defrag_runs) {
- 			ndata_blits = emit_copy_chunks(gt, NULL, 0, 0, src_L0,
--						       src_tt, dst_tt, start_page);
--
--		/*
--		 * If every page in this chunk was borrowed there is nothing to
--		 * copy: don't build a batch or issue any GPU commands, just
--		 * advance the cursors past the chunk. The non-vram tt cursors
--		 * would otherwise be advanced by emit_pte().
--		 */
--		if (skip_borrowed && !ndata_blits) {
--			xe_res_next(&src_it, src_L0);
--			xe_res_next(&dst_it, src_L0);
--			size -= src_L0;
--			continue;
-+						       src_tt, dst_tt, start_page,
-+						       pack_dst, false);
-+			/* Leading borrowed pages were skipped above. */
-+			xe_assert(xe, ndata_blits);
- 		}
- 
- 		batch_size += ((copy_only_ccs || defrag_ccs) ? 0 :
- 			       ndata_blits * emit_copy_cmd_len(xe)) +
--			((needs_ccs_emit ? EMIT_COPY_CCS_DW : 0));
-+			(ccs_pack ? ndata_blits * EMIT_COPY_CCS_DW :
-+			 (needs_ccs_emit ? EMIT_COPY_CCS_DW : 0));
- 
- 		bb = __xe_bb_new(gt, batch_size, usm, !fence && intr);
- 		if (IS_ERR(bb)) {
-@@ -1605,7 +1759,7 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
- 		else if (!copy_only_ccs)
- 			emit_pte(m, bb, dst_L0_pt, dst_is_vram,
- 				 copy_system_ccs || defrag_ccs,
--				 &dst_it, src_L0, dst);
-+				 &dst_it, dst_size, dst);
- 
- 		if (copy_system_ccs)
- 			emit_pte(m, bb, ccs_pt, false, false, &ccs_it, ccs_size, src);
-@@ -1615,16 +1769,23 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
- 
- 		if (skip_borrowed)
- 			emit_copy_chunks(gt, bb, src_L0_ofs, dst_L0_ofs, src_L0,
--					 src_tt, dst_tt, start_page);
-+					 src_tt, dst_tt, start_page, pack_dst,
-+					 false);
- 		else if (!copy_only_ccs && !defrag_ccs)
- 			emit_copy(gt, bb, src_L0_ofs, dst_L0_ofs, src_L0, XE_PAGE_SIZE);
- 
--		if (needs_ccs_emit)
-+		if (ccs_pack) {
-+			if (emit_copy_chunks(gt, bb, src_L0_ofs, dst_L0_ofs,
-+					     src_L0, src_tt, dst_tt,
-+					     start_page, true, true))
-+				flush_flags = MI_FLUSH_DW_CCS;
-+		} else if (needs_ccs_emit) {
- 			flush_flags = xe_migrate_ccs_copy(m, bb, src_L0_ofs,
- 							  IS_DGFX(xe) ? src_is_vram : src_is_pltt,
- 							  dst_L0_ofs,
- 							  IS_DGFX(xe) ? dst_is_vram : dst_is_pltt,
- 							  src_L0, ccs_ofs, copy_ccs);
-+		}
- 
- 		job = xe_bb_create_migration_job(m->q, bb,
- 						 xe_migrate_batch_base(m, usm),
-@@ -1726,7 +1887,7 @@ struct dma_fence *xe_migrate_copy(struct xe_migrate *m,
- 				  bool copy_only_ccs,
- 				  bool intr)
- {
--	return __xe_migrate_copy(m, src_bo, dst_bo, src, dst, NULL,
-+	return __xe_migrate_copy(m, src_bo, dst_bo, src, dst, NULL, 0,
- 				 copy_only_ccs ? XE_MIGRATE_COPY_CCS_ONLY :
- 				 XE_MIGRATE_COPY_NORMAL, intr);
++	return ret;
  }
-@@ -1774,15 +1935,53 @@ struct dma_fence *xe_migrate_copy_defrag(struct xe_migrate *m,
- 					 struct ttm_resource *dst,
- 					 struct ttm_tt *src_tt,
- 					 bool need_ccs)
+ 
+ /**
+diff --git a/drivers/gpu/drm/ttm/ttm_tt.c b/drivers/gpu/drm/ttm/ttm_tt.c
+index b645a1818184..748f67995097 100644
+--- a/drivers/gpu/drm/ttm/ttm_tt.c
++++ b/drivers/gpu/drm/ttm/ttm_tt.c
+@@ -164,6 +164,7 @@ static void ttm_tt_init_fields(struct ttm_tt *ttm,
+ 	ttm->caching = caching;
+ 	ttm->restore = NULL;
+ 	ttm->backup = NULL;
++	ttm->nr_suboptimal_pages = 0;
+ }
+ 
+ int ttm_tt_init(struct ttm_tt *ttm, struct ttm_buffer_object *bo,
+@@ -290,6 +291,7 @@ long ttm_tt_backup(struct ttm_device *bdev, struct ttm_tt *tt,
+ 	if (ret > 0) {
+ 		tt->page_flags &= ~TTM_TT_FLAG_PRIV_POPULATED;
+ 		tt->page_flags |= TTM_TT_FLAG_BACKED_UP;
++		tt->nr_suboptimal_pages = 0;
+ 	}
+ 
+ 	return ret;
+@@ -447,6 +449,7 @@ void ttm_tt_unpopulate(struct ttm_device *bdev, struct ttm_tt *ttm)
+ 	}
+ 
+ 	ttm->page_flags &= ~TTM_TT_FLAG_PRIV_POPULATED;
++	ttm->nr_suboptimal_pages = 0;
+ }
+ EXPORT_SYMBOL_FOR_TESTS_ONLY(ttm_tt_unpopulate);
+ 
+diff --git a/include/drm/ttm/ttm_tt.h b/include/drm/ttm/ttm_tt.h
+index 406437ad674b..920f98315324 100644
+--- a/include/drm/ttm/ttm_tt.h
++++ b/include/drm/ttm/ttm_tt.h
+@@ -126,6 +126,13 @@ struct ttm_tt {
+ 	enum ttm_caching caching;
+ 	/** @restore: Partial restoration from backup state. TTM private */
+ 	struct ttm_pool_tt_restore *restore;
++	/**
++	 * @nr_suboptimal_pages: Number of pages backed below the pool's
++	 * beneficial order that could be upgraded to it. Recorded by the pool
++	 * allocator on populate and reset when the pages are released. Use
++	 * ttm_tt_suboptimal_pages() to access.
++	 */
++	pgoff_t nr_suboptimal_pages;
+ };
+ 
+ /**
+@@ -179,6 +186,35 @@ static inline void ttm_tt_clear_backed_up(struct ttm_tt *tt)
+ 	tt->page_flags &= ~TTM_TT_FLAG_BACKED_UP;
+ }
+ 
++/**
++ * ttm_tt_is_beneficial_order_failed() - Whether the tt is backed at a
++ * sub-optimal page order
++ * @tt: The struct ttm_tt.
++ *
++ * Return: true if the pool allocator had to fall back below the pool's
++ * beneficial order for any region of @tt that could be upgraded to it, i.e.
++ * the object may benefit from being defragmented. False otherwise, including
++ * when @tt isn't populated.
++ */
++static inline bool ttm_tt_is_beneficial_order_failed(const struct ttm_tt *tt)
 +{
-+	return xe_migrate_copy_defrag_iova(m, bo, src, dst, src_tt, 0,
-+					   need_ccs);
++	return tt->nr_suboptimal_pages;
 +}
 +
 +/**
-+ * xe_migrate_copy_defrag_iova() - Copy a defrag move into a packed IOVA dst.
-+ * @m: The migration context.
-+ * @bo: The buffer object being defragmented.
-+ * @src: The source (old) TTM resource.
-+ * @dst: The destination (new) TTM resource.
-+ * @src_tt: The stashed source (old) tt providing the page pointers, fully
-+ *	    IOVA-mapped at natural offsets.
-+ * @dst_packed_pages: Number of changed pages packed into the destination tt's
-+ *	    IOVA prefix by xe_tt_map_iova_copy(), or 0 if the destination is fully
-+ *	    mapped (see xe_migrate_copy_defrag()).
-+ * @need_ccs: Whether the BO has flat-CCS aux state that must be migrated too.
++ * ttm_tt_suboptimal_pages() - Pages backed below the pool's beneficial order
++ * @tt: The struct ttm_tt.
 + *
-+ * Defrag copy variant for IOVA-mapped BOs where the destination only maps the
-+ * changed (non-borrowed) pages, packed contiguously into the first
-+ * @dst_packed_pages of its IOVA. The source is read from the old tt at its
-+ * natural offsets and each changed run is blitted into the packed destination
-+ * prefix. When @need_ccs is set a second pass migrates the flat-CCS aux state
-+ * of the same changed pages indirectly through their (packed) data mappings;
-+ * borrowed pages share the physical page and its aux, so only the changed runs
-+ * are touched.
++ * Only chunks in a beneficial-order aligned region that fully fits in @tt are
++ * counted, i.e. pages that could be upgraded to the beneficial order.
 + *
-+ * Return: Pointer to a dma_fence representing the last copy batch, or an error
-+ * pointer on failure.
++ * Return: The number of such pages, 0 if @tt isn't populated.
 + */
-+struct dma_fence *xe_migrate_copy_defrag_iova(struct xe_migrate *m,
-+					      struct xe_bo *bo,
-+					      struct ttm_resource *src,
-+					      struct ttm_resource *dst,
-+					      struct ttm_tt *src_tt,
-+					      pgoff_t dst_packed_pages,
-+					      bool need_ccs)
- {
- 	struct dma_fence *fence2, *fence =
--		__xe_migrate_copy(m, bo, bo, src, dst, src_tt,
-+		__xe_migrate_copy(m, bo, bo, src, dst, src_tt, dst_packed_pages,
- 				  XE_MIGRATE_COPY_DEFRAG_DATA, false);
- 
- 	if (IS_ERR(fence) || !need_ccs)
- 		return fence;
- 
- 	fence2 = __xe_migrate_copy(m, bo, bo, src, dst, src_tt,
-+				   dst_packed_pages,
- 				   XE_MIGRATE_COPY_DEFRAG_CCS, false);
- 	if (IS_ERR(fence2))
- 		dma_fence_wait(fence, false);
-@@ -1806,7 +2005,7 @@ struct dma_fence *xe_migrate_resolve(struct xe_migrate *m,
- 				     struct xe_bo *bo,
- 				     struct ttm_resource *res)
- {
--	return __xe_migrate_copy(m, bo, bo, res, res, NULL,
-+	return __xe_migrate_copy(m, bo, bo, res, res, NULL, 0,
- 				 XE_MIGRATE_COPY_VRAM_RESOLVE, true);
- }
- 
-diff --git a/drivers/gpu/drm/xe/xe_migrate.h b/drivers/gpu/drm/xe/xe_migrate.h
-index c410652641f5..3a9e9276e699 100644
---- a/drivers/gpu/drm/xe/xe_migrate.h
-+++ b/drivers/gpu/drm/xe/xe_migrate.h
-@@ -68,6 +68,14 @@ struct dma_fence *xe_migrate_copy_defrag(struct xe_migrate *m,
- 					 struct ttm_tt *src_tt,
- 					 bool need_ccs);
- 
-+struct dma_fence *xe_migrate_copy_defrag_iova(struct xe_migrate *m,
-+					      struct xe_bo *bo,
-+					      struct ttm_resource *src,
-+					      struct ttm_resource *dst,
-+					      struct ttm_tt *src_tt,
-+					      pgoff_t dst_packed_pages,
-+					      bool need_ccs);
++static inline pgoff_t ttm_tt_suboptimal_pages(const struct ttm_tt *tt)
++{
++	return tt->nr_suboptimal_pages;
++}
 +
- struct dma_fence *xe_migrate_resolve(struct xe_migrate *m,
- 				     struct xe_bo *bo,
- 				     struct ttm_resource *res);
+ /**
+  * ttm_tt_create
+  *
 -- 
 2.34.1
 
