@@ -1,128 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005832;
-	b=o4WSpOvyKf/Cr8cIiNYm9gZWAHy00Eebz7PU+Imzst8hXM/FW0BU/oTx/sz1qsBk0Yfv
-	 +9rlH33GpQzKPkGIPboQFMyCA9itLvlk5+R3msdPiPz26oQmZAxGOFV72dMJiRbKBbRZT
-	 6eXa/oFerXgIjKL89L8uaX+5SDTfBdhjU+RIcKnA0XgitHfajfQLOl3VvehC9KRY2yl8D
-	 5PLYT8BQq4za92Jg2P2X+7F15mGL23r12rRgRqMRR+qthPhLKhDDo+n9fk2nXxZOcal+S
-	 xzXHYsWMVMM6qpghk7qGtwYC4Hy+O+XXFuPMHsQGGETTMRC+0H9fqxWhF+6Fh0eQ6LA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005832;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=s6/TS7QQ8qh8PQQEIQwhlikgoBspdVdL3TAt7DqmrRc=;
-	b=Nz07mnkQlwTXjYAfYM8AJJaGmfs6L/nmBbtkMjMlNm+Rs2v9xe3a2IcNJEe2SW0rNpPh
-	 0ac4QO7Ou8YRIRrGpVNsrKSF9SbeRGcVeZ9M5tEz6b8PZYXW/D+OxkqF4qYifJy7LG6CB
-	 u/QsfPhb4mWZ0ajWD4a9rvbp0yPIK3xWYGvfucFV6zPrtlPYnPSNhgwX48X27zMocNm5y
-	 8HY7uEkdWU+lJf3i+6fU5rnYj5hJja0am9XN4buSzVGn4bM5uTlSQXs8gRKhaPxIpGFit
-	 uTtguYVYeKP9UcMNCoZGVeRjg9nXe52nvPlb8B3jXb0HQ+5OUJJhErPVFdksBZSqY5w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=nBKJDwIT;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=hh0VGJlX;
-	arc=none smtp.remote-ip=103.168.172.146
-Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797005834;
+	b=3UhQMnvgWzK4WAaVbuGZPQMz82DMHM+Rjg+VfsLPsQpYVaTxXjA18423gWBXqiJV9uaw
+	 /aPI54AGKwIK5wvsPA0hnuHiRpg8hLN8mDSTZjnE5nwb3SG383/d0PfN+VJwPNw4A6miv
+	 SXFgtF10gJF7kcPH0Be3TRVDAKB4MJQHzzhnCjJ6fYJIbjsRlvNF0t1r3j8T7WI0TJhgQ
+	 p40sxpSQ3TfoJGlW6MeOBMYRtDhLFviYvMr1Z36tzwlQcxrf5MCoNeZIdBH96PVyH+pBz
+	 bo1FsFSfZlHx/mf+rixb+1jPiY/AE9QmiVlIbyx+ZQUs8pj7YLmS3QTAcE0XqkgAKwA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005834;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=WBIga33KSnvl0vzr87xugYvSTo2n6jm7VJZ/gZ4H9aY=;
+	b=JBJjHicVPXKwfPvqHU8fvz1jN8vJMv5yEP7Z10JoNGSXNq81hUFW2mKe1Vx4vJSkbWe5
+	 JJrrkIJcMvWINdWYmk+CscSKCIFYd6O3wOUzNc979EI9zFQGlrsTJhk2euNL+u5uexbCB
+	 jB584gabIDpahgwY7QhLi6nDoLhZbuI4ROCIJ5MJ2l7nRnCY+gAP41roX21unBT5hJVbO
+	 qDtU3ZDNXF9o8qTR/p2JDFPw5P6JYfb5Nkvg+d2HyZi3upiPuQgA0L8Hs0OO+sR/rda7z
+	 gy3IWxOuEhnvhKC5P+Dr0+bYGrLA96X0mqCv3MMUVH3QFHGlzhTx6T8PiXYbK8CU+UQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Vo/uhRc+";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 256B0606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:17:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 256B0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA3ED606A334
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:17:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA3ED606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=nBKJDwIT;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=hh0VGJlX
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.phl.internal (Postfix) with ESMTP id 55325EC03E9
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:17:06 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Fri, 11 Dec 2026 11:17:06 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1797005825; x=
-	1797092225; bh=s6/TS7QQ8qh8PQQEIQwhlikgoBspdVdL3TAt7DqmrRc=; b=n
-	BKJDwIT1PQlp6fqG1ofaRZpKPEMMCRsQAj+ng1j2pScsxD5aDCWceML2Y0YxwW+y
-	tCWWOd6TT1PvxGm+wq32GDORqtEgBTL5vIze2gYUE3ypyCCKG4I8SgqZy+5SRqik
-	knOAWybH8VxVwzB0Y9D0fHYNejLmsv9mlKUlOyWKt9ytuZBcb3f095+8x3MojvgC
-	d86NSG3NlQvKaZzegXT3YileBa16f/UY4Dc5zVNHQkZi39vJvbMHLKMDWzsEC6rC
-	tzxsav8UNzSYVvvbn3lKGT7lhmA28iyC9o22UuYQHb5a5q+IXx8dNsRG5FCoR9Kv
-	Ge6PO4dm7ukirCpBB9OEg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1797005825; x=1797092225; bh=s
-	6/TS7QQ8qh8PQQEIQwhlikgoBspdVdL3TAt7DqmrRc=; b=hh0VGJlXaO1B6AQqE
-	uXLLE8GHZv6ZRji3PubZ4u+NZIMCPwXG/i3EcWAKQO+h5VwOPd6Y/wMEkaeIFHdN
-	Binth2hJhpabMVQWfMtWulT7DX7PyxgtAzBlfB6iPXUfoL1DHxvq0SZ5/I/LP4w4
-	8aqJ9vGs76QH3x7Z0FTbn712PYNUz9zAC+gFqr6ueDvUuhjVitGu9HA8ZMNO8NUQ
-	iqineo94jXjiamSp0sECmnc0+eAv2L1GbHMlTSQKKRwnvKRqHQs7U1HDyh3ytiHS
-	t70M4ZpEoxA4yENzandXsNSQLRP0DdAQtRvsZ3TkQ5g+sricDl0onr6nPZVDJkl6
-	y5oWA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797005825; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:WOTK/6CBGXXgXny/mjdYUGTHKVW5hTnbAPxoA2xllcaKYCK
-	Z1AYvcZQRI3Es4ekLaJyw/OjWXNs/Fw2EwQQqr3FhWhHVEs6P2n79eADBY3Lw+Pz
-	Ymh55B8s2uI6mozUX9Sjo0lTWEYXbVMhizFvwT4dC8JejoQJvZgRIQXxW9mm3484
-	OkiACVfHm5Mrk0HLq6hl2rWJU+T+XZ15eRp2q3Oy283ZQ1u7FwZtsZGM/iyC3Hqb
-	wP9zkXoZkO4bwOlJHdw4Utf4KL0MvwIOzT86QttgEn4Xd+XF2NQ2YRXPVfnvB0RE
-	jG/fyMDcUcDIRKGx3jnGZ4X5CTFRVO30J8KEsBA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:58sqy6NnnZNtkpuK8jueCrH656K2XpxV8rRF+2mnkdk=:s6/TS7QQ8qh8PQQEIQwhlikgoBspdVdL3TAt7DqmrRc=;
-X-ME-Sender: <xms:ACIca3ST5E5KrhpzH7k_djkw3oAW0XTgW_EsClddCsjUoGIw_fns_Q>
-    <xme:ACIca70BMqveiMKMCEEoEh82eEtf60alUiMzk-hOsxJtmMg4oMhZDxMTr0FyHXfxW
-    3noxWS8ctKwVyhYihzbtLu6k05mF8fMBZEod336--BUIl_GBdy7tIig>
-X-ME-Received: <xmr:ACIca3djNK4Mx8MKqpJx4jiybzu94RXhX31lOUMSZJ0V-dlVietFA4Zb52BrF0pe>
-X-ME-Proxy-Cause: dmFkZTE0ZVpgCTjbtDaqVT7LJjewFD5s4v1cQxoz41cyaKhj4bmODj5Xhn9PK21tVgv9aq
-    Re1OXCEVZhABAPhtDwCOrHtAu0bsoxjpHkuJ5Dvlj+ldpJ6ElHpNunrRqv8vD/LBfKzvl+
-    9ziT4WmMl2z5lcoSLdD3ttAk+o0tnHZj+jlwP8tpxB7LjeIYvqso+eGt3NP/sr6D5Kwxfp
-    VsSP16PRrMSPkDPYf3ZPG1oD3hHORHxlSutQBcZB49WJKHNzGve0t6wL+5Te6D2KYg2n18
-    afOo+UWMxyu9zwAdPFZjl6Uw2Mv56RLwygJ1lTWnD4VAf05wfu0Ego2C3mNsLXeu9VQPtW
-    YwqFyWHGa/wbePbJvNyA28TL4IfYij3bLauj2RJZB/sLA80J0U/hg7Or5+c/ZPVGmEn/lz
-    MqIJwqk5RgRGRdNHirPNpWKnIuB79RdGrNzjN/dRpxyPLX30CNkZaLdGa2NkZlqg90l1QW
-    OiW3XCKxhIMI5JUp9ajMuULxOGQESnbCg397TspDkuwlFG5urQyYtsu4KHW3OTOCuxqc2J
-    j1vY3yqeOJWHWZE4z5c8eKFmI+Q3zloYGCDOPArNuY9nGCI4r+oj7vhOIoax19+Dp5xahb
-    y29KaT/OaMO313QlxHrLPd9QHMTNu0SxER3Raz8tmQfQtIwbtrWh4FBdJr1g
-X-ME-Proxy: <xmx:ACIcazO7YfqPX5WLyQruddUcrz-uSEc_B9Xgoyx7ZUB1YD5XMIOL9A>
-    <xmx:ACIca7XvkMpavOYaAKeP_2AlPTXG4a2W-DPVJo02Pj4t2x-F9tBVVQ>
-    <xmx:ACIca7y-YCopfmqaaeADkbIKvOI53gpzRqfWTNFBkOurI7egi0Usww>
-    <xmx:ACIcay_gWF1nqO6qWwAyywJQa73RqCXMlAfaxRmx-oPDIhUKqpFtdQ>
-    <xmx:ASIca4MMHlHF-jaNkT8ibBMallxTzkon9blbNY1Yyuyd7FKxsEkixAxu>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 11 Dec 2026 11:17:03 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: Hungyu Lin <dennylin0707@gmail.com>
-Cc: linkinjeon@kernel.org,
-	senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	hyc.lee@gmail.com,
-	lsahlber@redhat.com,
-	linux-cifs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>
-Subject: Re: [PATCH v5] ksmbd: refuse to open an append-only file for writing without O_APPEND
-Date: Fri, 11 Dec 2026 10:16:57 -0600
-Message-ID: <20261211161657.3582003-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <CAGEkeHfdnZ1d22QJFH2gJrD3Do2EoEKMkLd8o-jDAKDx291VSQ@mail.gmail.com>
-References: <20261207224833.16631-1-dennylin0707@gmail.com> <20261208171349.86769-1-icb@fastmail.org> <CAGEkeHfdnZ1d22QJFH2gJrD3Do2EoEKMkLd8o-jDAKDx291VSQ@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vo/uhRc+
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so1299647a12.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:17:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797005832; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dVkj3rATY6JwiIkXNFllmnqPQ5tVdJbZyGObAkIhWIJTXlWgf1Q5PBSSWfJUcLk/RK
+         Ap0ymbuX4YXUcYqnaNVFV5cqKvTUL3is4UZmNiG8bsBT3Y4rQnKKUSfpUpbF9VYDZzZf
+         c47VC0Pm5+NLNJGE1ii825OEUaEeyKab/9tNuxsTVDl24Mj6ab0+Yxf8b5gktNwoOjDQ
+         PtNu92/fpLRaC7jI0CwyTp0gbAwMw31s2dw5SihNdFdHEYy1thmsT4AQ9jx6ouBvYiw2
+         3nWa4RZlq6jDyg/L/sta4w4kqN0CJSEs60ZDtD6b4i7TVZDc145jnBzOi0dbBfc+/8r9
+         8+kQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=WBIga33KSnvl0vzr87xugYvSTo2n6jm7VJZ/gZ4H9aY=;
+        fh=ta/rIDeEYOXw7KYy8Ab3M092dZJgGK8T5b22DXEvL+8=;
+        b=p3XJxUZ4MjQEtPUzg1nD3mIP9dFzvd8NJul5YXjF9sFYtEZuiFyucQcT+ER2y4Cn0x
+         kbSTAd1PWvy6kIpr5+TOK2gKBaoeu3Xz1eTdn1tssgGaDd2p40N7hlpXHh+dycAeAulU
+         hEMarQayXaO0cR2fszPG2nfFZOFzWniAN8cFvA4HFUfCuJLD/GDonYIvvhQIbDKmkB2E
+         YtVgHAZaF1x59DwInPas0nfA52xZ5l26zwUlzsAMs2Ibdl4opOnxA7GijpSkWrUQ3GhV
+         7F0U0ruW2JFhCuMOZk+IxSAtbrTYflmHUc6o+yh5dLxziE1PrSws4XrSlnhBoPazJH5H
+         Ut2g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797005832; x=1797610632; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WBIga33KSnvl0vzr87xugYvSTo2n6jm7VJZ/gZ4H9aY=;
+        b=Vo/uhRc+VopvvnquOTDj4azMJbMMyr0S/0pnt+DJAVrH4rlI8NnHTTyfFVTRXGnqNE
+         0ilVjKvh4NAKWMKVDpCLE1QkriJ3WxfX2jqFzHFARiKpeCzUwyHmlRg3Ks6BBQ5ZE0og
+         k6ouHjwsNaEgz22+AmTKkKzEW4ftts456unRD6ly9DwAvu53u2eHiKPBSsaFqVmhBImf
+         Ex19ViTGg5H/CNtqqHHcGc4K4JiKBYLkVwbD5a7Hoj3kfiFgCS5nz+XVIEwGiXIcWHpU
+         CjGLipCH096mZ0MLHQ8kzj0nDHO7Y2NADSxvWBYu6rklz9dAn9oAWJJQvLsBTXw2ycKq
+         74UA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797005832; x=1797610632;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WBIga33KSnvl0vzr87xugYvSTo2n6jm7VJZ/gZ4H9aY=;
+        b=TJe66GFluVmehxi/3cLX9aGsGhY3CQCQJVmkqmNt+0wax4K+aHIRgQgd2vEUgiFoMR
+         eZHVXNBYpeqyHLN1uCNZM4OxIgwj40YwKdEHY3fUDwgxGxRYPRhn4U5ITTAKNW0eRL2+
+         tWKECNhMrMwRGY8CMpus0Ddlc8xJBUxq+FgZF89uOEbmzgIFpAdHXqvdqfXzMZc8CvO5
+         crki76h2tSF+WlABf/Mo/zX080XaqDTu55thjfKIehQyEfyEAyte5Oxx6IWN2wWkv+bt
+         B42mpAIU3aHQlgh6wQaV4iJ0LLhiIQGcdftIHv5cRGqtRQYpdlBXhPfEIsTsswgwvkf3
+         zmOA==
+X-Forwarded-Encrypted: i=1; AL+hErFYRQp0r6OLGFzzqNVvRWSxqeMbGo5QFPlX2L9nr3HohxWfUnBqkSRMvVqNEIyMq/hgkCiRKRJtONOHflE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGKk4rGi1UBVgw+D3nu80bJrIyrwsNgkMy+J2zjP5Shz2LEy8z4
+	Ecw+udo9OLSbmpxxP7sY1m31+4WxVHKtf6aXtnfIjFnLalGZiOUGK8iSr93yK5XTLcunm+IUQBk
+	OKEieq8sv3Z/WIRuXcx9Nt6wZIjpnNbPyQ+NzbQT/
+X-Gm-Gg: AZFdTZe3mMbiE0NENa5iCkHZw6TdOPx+COyci94va7BaUVVb673AKE1XzgeZsQnK4Jz
+	geMZAbzHPqdJrhE+zsRYYWABq3I2TzgnkySXVtRF/ve/Eizv7cVpNO0//FYJm6aBySyRD+PtYNf
+	sqnNdqfcqJywgDKF0Y3VcGveZiQOezggQA8o5MSgHV0l3IwzsVWNBqg6KT3zoYdqm3+njkcUBfP
+	2ks15cxReRChO/mzYlB5QLRuKBBw2BY4QDCQSvx1mxiESbjDMWPQ5+iZCXgohqZqfYtxVzeFnLW
+	ERyR9WQSpmeCeU840WpQ7KjnY8OLmtSebODF3IR0m4xKcmjX2YWL2cFceu844EVlOWCVgzZgZE5
+	SypeZC2U/PlC4rEQZng/Nx4ga39QS79qrpXcKxWZH/ASmtd8ZB+LkpJ6p+7gUwt/5lKhRoHMMe3
+	+YED6nrw8TPWKklV+1U5gW2KgMsiWxbLLDWo8KfNFuyieNOXWnzUmUYzjgmhX4C7eEtGmJEBr9T
+	kqqRB2cnc/byBeCqq5BovOLnhQQ4cmHyA==
+X-Received: by 2002:a17:907:3ea7:b0:c24:4128:c19f with SMTP id
+ a640c23a62f3a-c55d10fe032mr248275066b.11.1797005831673; Fri, 11 Dec 2026
+ 08:17:11 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -132,18 +106,147 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261210032427.1373164-1-jthoughton@google.com>
+ <92036D1B-FCE1-4DDC-A775-50CFD9831899@linux.dev> <1EA16D12-B744-401A-9DEF-20FD36B8CF53@linux.dev>
+In-Reply-To: <1EA16D12-B744-401A-9DEF-20FD36B8CF53@linux.dev>
+From: James Houghton <jthoughton@google.com>
+Date: Fri, 11 Dec 2026 11:16:34 -0500
+X-Gm-Features: Aa3M54oUKhjRD8ctrvtJzUnPt3ylhpe_0Kj8Sb2rd4FwoFME-NA7quVKXpRLOAI
+Message-ID: <CADrL8HWK=tHZqZb034eOYas4DEV+PRczeW0bZN2thgg262GcUQ@mail.gmail.com>
+Subject: Re: [PATCH v5 00/18] Another attempt at HVO support on arm64
+To: Muchun Song <muchun.song@linux.dev>
+Cc: Will Deacon <will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Oscar Salvador <osalvador@suse.de>, Andrew Morton <akpm@linux-foundation.org>, 
+	Kefeng Wang <wangkefeng.wang@huawei.com>, Nikos Nikoleris <nikos.nikoleris@arm.com>, 
+	Linu Cherian <linu.cherian@arm.com>, Mark Rutland <mark.rutland@arm.com>, 
+	David Hildenbrand <david@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>, 
+	Nanyong Sun <sunnanyong@huawei.com>, Yu Zhao <yuzhao@google.com>, 
+	Frank van der Linden <fvdl@google.com>, David Rientjes <rientjes@google.com>, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 09, 2026 at 03:08:43AM -0800, Hungyu Lin wrote:
-> Without the patch the READ fails. Without the block it returns the
-> data. Should the block stay for that case?
+On Fri, Dec 11, 2026 at 7:02=E2=80=AFAM Muchun Song <muchun.song@linux.dev>=
+ wrote:
+> > On Dec 11, 2026, at 17:08, Muchun Song <muchun.song@linux.dev> wrote:
+> > Hi James,
+> >
+> > I've been going through the v5 series and would like to propose a diffe=
+rent
+> > alternative for the boot-time decision on arm64. The idea is to decide
+> > once, from the boot CPU, whether HVO can be used, and to let the existi=
+ng
+> > section-based vmemmap optimization optimize bootmem gigantic pages inst=
+ead
+> > of optimizing them later with the per-folio path.
+> >
+> > Current structure:
+> >
+> > v5 disables the section-based optimization in arm64's
+> > vmemmap_populate() because arch_supports_vmemmap_remap() is only known
+> > after the cpufeature framework is initialized, which is after the vmemm=
+ap
+> > has been populated. Bootmem gigantic pages are then optimized in
+> > gather_bootmem_prealloc() with the per-folio path, which requires the
+> > dynamic "false early, true later" hook contract and the
+> > skip-already-optimized logic in hugetlb_vmemmap_optimize_folios().
+> >
+> > The BBM-through-AF capability is ARM64_CPUCAP_EARLY_LOCAL_CPU_FEATURE, =
+so
+> > a boot-time secondary CPU that lacks the feature clears the capability =
+and
+> > HVO is disabled; only CPUs onlined after the capabilities are finalized=
+ are
+> > rejected.
+> >
+> > Proposed alternative
+> >
+> > - In setup_arch(), after parse_early_param() and before
+> >  mm_core_init_early(), check the boot CPU's raw feature registers:
+> >  ID_AA64MMFR1_EL1.HAFDBS >=3D AF, BBML3, CONFIG_ARM64_HW_AFDBM, and
+> >  whether HVO was requested with hugetlb_free_vmemmap=3D.
+> >
+> > - Store the result in a stable vmemmap_remap_supported flag;
+> >  arch_supports_vmemmap_remap() returns it.
+> >
+> > - If true, hugetlb_vmemmap_optimize_bootmem_page() records the section
+> >  compound order and the generic section-based path maps bootmem giganti=
+c
+> >  pages to the shared tail page while the vmemmap is being populated.
+> >  There is no late per-folio optimization for bootmem, so the "Optimize
+> >  bootmem folios that were not pre-HVOed" patch and the skip logic in
+> >  hugetlb_vmemmap_optimize_folios() go away.
+> >
+> > - Model BBM-through-AF as ARM64_CPUCAP_BOOT_CPU_FEATURE: the boot CPU
+> >  decides, and any secondary CPU that lacks HW AF/BBML3 is rejected. If
+> >  HVO is off, or the boot CPU lacks the feature, the capability is not
+> >  enabled and no CPU is penalized.
+> >
+> > - arm64's vmemmap_populate() no longer calls
+> >  section_vmemmap_optimization_disable(); it is identical to the base.
+> >  Altmap-backed vmemmap is still disabled by the generic
+> >  __populate_section_memmap().
+> >
+> > - Device DAX does not need in-place remapping, so the hook is
+> >  HVO-specific and does not gate DAX's section-based optimization.
+> >  arm64's vmemmap_free() already drops the per-PTE references to the
+> >  shared tail page with __free_pages(), so the teardown works.
+> >
+> > Open questions
+> >
+> > - Is rejecting a secondary CPU that lacks HW AF/BBML3 acceptable when
+> >  HVO is enabled at boot?
+> >
+> >  This is the main policy question. I think rejecting the CPU is accepta=
+ble
+> >  because HVO is a boot-time opt-in, and the sysctl is read-only; the us=
+er
+> >  can boot with removing hugetlb_free_vmemmap to keep all CPUs. The kern=
+el
+> >  should log the conflict clearly. The trade-off is explicit: current ke=
+eps
+> >  the CPU and gives up pre-HVO; this proposal keeps pre-HVO and rejects =
+the
+> >  CPU. The benefit is that the section-based path never allocates the ta=
+il
+> >  vmemmap pages of bootmem gigantic pages (the late path allocates them =
+and
+> >  frees them at gather time), which lowers the boot-time memory peak and
+> >  leaves more memory available for gigantic huge page reservations; it a=
+lso
+> >  drops the late per-folio path and the dynamic hook.
+> >
+> > What is your thoughts?
 
-You are right. My earlier reply missed the guest case. The block is
-needed there only because a guest that asks for MAXIMUM_ALLOWED
-matches the Authenticated Users ACE, which it should not. An explicit
-FILE_EXECUTE open by the same guest does not match the ACE and is
-refused. So I think the block can go once smb_check_perm_dacl() stops
-matching guests against Authenticated Users, but not before.
+Muchun, thank you!! I really like this suggestion. I've applied your
+diff (with a few tweaks).
 
-Thanks,
-Ian
+> If we also make CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON unavailab=
+le
+> on architectures that select ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO,=
+ the
+> policy handling becomes simpler: HVO can then only be enabled explicitly =
+with
+> hugetlb_free_vmemmap=3Don, so the arm64 early_param handler can set the v=
+memmap-remap
+> support flag directly from the parsed value and the boot CPU's raw featur=
+e
+> registers, without a separate init step after parse_early_param(). That a=
+lso
+> makes the CPU-rejection policy an explicit opt-in: it only applies when t=
+he
+> user has asked for HVO.
+>
+> This seems like a natural fit for the boot-time-only model; I'd be intere=
+sted in
+> whether you think it's worth folding into the series.
+
+Selfishly, I'd rather keep DEFAULT_ON available. It's easier for
+me/Google to enable this in our production fleet (where we know there
+won't be mismatched HW AF support) this way.
+
+How about this: I'll make DEFAULT_ON `depends on
+!ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO || EXPERT` (with a small
+comment). Does that sound reasonable to you?
+
+James
