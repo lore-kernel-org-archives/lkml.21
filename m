@@ -1,105 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796975795;
-	b=Y7J/7Q2kXOagX4JfLgeqfuSjyl0vcqaNZkbr4z3DG7KZ5rpsiD8gb1towljKUr4o2GYN
-	 Qvn/vMgQ5J7Io2qAxHGZ5vGv+NMPcdWImz2iE7u/dxgdUDYWqblsHAvuiqGJIsFOaSB0V
-	 YpFTAequ17XM277FaDyTrBuy4nDVERBpjnKedUgjQC0PoO2Cz5GO/KlSE6fNu/bayVJS/
-	 i/M76ve8mONldj0deMYvZRku6MKAJm3DNsAlZWSSVdLE/6BN5YaiHqphUdiM1RTISk4sc
-	 GyDF5nTVIWw3OhBx70HVPZeMVJ5LoOE9t5GsR45HT9SNWCUw8fSo2G00apJr9RcuVIw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796975795;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=qF2CkRKEMxrgEY8n4/c9u3p67Rp7+ZV+hXqeHUjQ2uo=;
-	b=C5xUSIycwNRGKxokGMdOBmND6+tV4JTSfjFWgAjUtLdBcb89exfO69y/iXsNxrFfOR2G
-	 DB2h6QME3YD/kOXTopZs3YXk8+TlcEM9dpKDmkQ+uFTAGI3tdP6jnyFZ1rrmwu0WGP1R6
-	 /h6wXNpm9CMRyd09ARiPoDAXLGvqINb1U8WASam7c26QNYLRq99TGFxyelEThWQRgjqSL
-	 mKmlts4vP3Zm24OUHXv1bWBRkXRcXs4kEQpWcCLC/qJ9CqCpFtutX3B2FM+p5VDwbHt5k
-	 pNscTPTumnaZ85DAry6St8j+cMY3pW3uY7557+pqESFSDDgOZs2KKmNk7fGTiRAnTfA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WkevFLbw;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796975880;
+	b=1woimqto2Tq8BvNwQMF9NbA7o47xC7RTRpF3jI+h84XZDXh4FUm3C3AE5txD57LfomC/
+	 rFbUIALwEPbRBzaBAf1vicNa2j8ipX2e9uwtMu4yiaVB4jCjF9ZIyNhvWMaxP/OlpqC1O
+	 w20LLni5BUmVWdnNzvS92Rr87/s657NZjU0j/7AMsa+QPlIMai1DBlNUbaKH3tbBvtBA0
+	 Jqo1XE+dJFaBTSVNygYxfCvjR6mXwzU9TvgJHvqtH9NIU15XvFtuCNGk0z95+ik/xe3mm
+	 r6KB/hgfeCUHB0I+y0o1QUINPWwmGK9pnOJ+CHtLcvj1odYwbg0hyyVLJhT6ZKBEXuA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796975880;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=AKc74QCn1LjJ1l1BAEB+yXXO3AtA/UTaBaGI31TGpF4=;
+	b=suudnN9Mr/mEmkJBZrDO9fENZiPxJPakx6uB8/8VMxvmVD/HQeAHo+rBq07UNEaNo4xb
+	 LF/N6n+DjOpS5xeEy3bY2S5brLeijWxIyjNRYn3pPULKmhyNPV3TXStyAdJRMpgWmGWfC
+	 vZQpGbfuHImON6t2IlVkxYyl6nyXWFMItBfMwLIbw4Kq49S6xhrAfW6+zvjNrEWxXrB4W
+	 R+OwEGdho+BcYMp0/+rL+7ve+8FXRuTeHgM+wazz6IO3M3wqktyZt83u7xPJlKYABCiyv
+	 SwRYgBPMuNRNMP8UR+YakuzmaQH/Kde+PYT7yQ++c/hIsgRjZzZcIrncFtAKT487Jzg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VDREtMYZ;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=i2SSlX6n;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58756606A329
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:56:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58756606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E832606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:57:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E832606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WkevFLbw
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f146d5607aso49165ad.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:56:35 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VDREtMYZ;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=i2SSlX6n
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796975878;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=AKc74QCn1LjJ1l1BAEB+yXXO3AtA/UTaBaGI31TGpF4=;
+	b=VDREtMYZOjyONqHeeLBGrfBL9gbiThUDmo5KTnWT8CjeoUTgA8aiZUwFaY5Mdx+tZXCloS
+	gMxmgcbBzzMAjYCJD/jFspgThpf77sEjZGDE0PG4x37N41rMDQhUDWoC2lsdU2huCnYa9j
+	bwLacf3wCdHAyu8HZ04T2dhJA5V7iIk=
+Received: from mail-yw1-f197.google.com (mail-yw1-f197.google.com
+ [209.85.128.197]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-628-wD-W9oXnO3-Q3EwpRTY2AA-1; Fri, 11 Dec 2026 07:57:56 +0000
+X-MC-Unique: wD-W9oXnO3-Q3EwpRTY2AA-1
+X-Mimecast-MFC-AGG-ID: wD-W9oXnO3-Q3EwpRTY2AA_1796975876
+Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b4e8af48c8so6305147b3.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:57:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796975876; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hnJbdoimx+c+Bz7v5DOQjCYGyjuTCAuRGEX2akbmwxI+QEffqMwmAApEHKLK+gRN+f
+         blfd5geRP4Au//uBNSKQXmMR3gRBqOdmrWAVETyw1DfhZUUy1WyF7X1C3GtEtuibq4KS
+         OL4tnNTkkHiVtwk4kxAoH0G0pasZb0l4vptlFC8p2IaESuFvTIlRM11tGFVmv1YOwlFD
+         4lZgF3v81l84uMAKx9Ap+3M9ViuG0HVZQNDO1zsp1rzgM8TioOokzpC/EB6fPUBch7Zw
+         kDxD4deFitJm8DXl7Hw5S9+PORK5sQYSOaKwCDmYs7BqgPmMlG4UXXz039PWnGjL/Gp6
+         NmKA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=AKc74QCn1LjJ1l1BAEB+yXXO3AtA/UTaBaGI31TGpF4=;
+        fh=QEfGHuo6fQtrAcm7uqtUg/q3tmsriCiig/aW37prRcg=;
+        b=HN4y38QiRTPgFFB0PZyWDpKQER/WqEX/beb8ULnwllPCVHxDZ1XPezbm6tcB9QU5Y2
+         ilMjEHldd2ffBccSXDrcE8TeVCn9lKBDHyyyZJIvl3tze+ym+nVpNNFIOw3s/1YLhibh
+         oiijx8NQBFr1LPRbQ7rf0JdXrXiwdNFzPM/QoIfdoSSgU2MuMDjpw5NChFdDnMjzEM00
+         6zqFKI+sECIY5cXEkol6NEaX2Yh95/S7ibyOiHzv3t1qdVHswPjCp22rf6F7jHOzvWzq
+         dGVmvef8gsiXYkRsiPVS9lolc0WavBfGt50DdyFazrDqhme+X8vsBWZZWsuBXrYUISX7
+         qpcQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796975795; x=1797580595; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qF2CkRKEMxrgEY8n4/c9u3p67Rp7+ZV+hXqeHUjQ2uo=;
-        b=WkevFLbwB7XaX2FS2WX04uxdaE39IjVYWi57KJstZ8nkaou/GLatYg0Y72DFBLYeTo
-         C4Hu1ZhpHAq6Fw4omsDtVCEMHJAA37JamAv6gZrZmLOFfV2nsd4URobqj8FI/RQYIOjM
-         ZqGuo0dY/noyJZZx+DUsQM2oxN5fg23Qz1P761aRDRF1QLQ9RxlPL4L/oQ9GoBwd+q7Z
-         enf9tgxxeblSdXz2uteTkzM0XcKSC+QMA5NQWkFeyfMDKyUGF+DbrrVzevl52EBC8+sR
-         ozlF11960HY5GWzz2mzjHxBrZuIntFB8GjdjyUkYMOoFggApiiy7BzSVvMxiPpuUJioY
-         NDqA==
+        d=redhat.com; s=google; t=1796975876; x=1797580676; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=AKc74QCn1LjJ1l1BAEB+yXXO3AtA/UTaBaGI31TGpF4=;
+        b=i2SSlX6nasR9mM6IJheyNFk+b1HXnHFxedOsLkWk8G5K+DhLBFM05Wyok+TUq40rp2
+         uIOid697ZtD50S+1vrRuKRtMuUY3Hamvm+9ExsLo/IqvS7vYm8k0A4HrtQDf9xReo7H7
+         s+3XsRQ4SYNuEFF0mKfQnxOhKZikHK7+nb3HpkQTlr0CHFV5GxUHCGEXnRa9ZRQwEo8I
+         KucHFF+g+GaPqpJv/F8GX0Yn/QrKiaBEz6mj6VFFFInWxxC7J5iZ7EhPrJ81W2xb8Zz6
+         ORalLdFKrRjtWkldK45+1UZGieZqOPROZkbObZsHS3kMCOUcAOWNafegvZFmGAFcw1Ee
+         bRhA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796975795; x=1797580595;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=qF2CkRKEMxrgEY8n4/c9u3p67Rp7+ZV+hXqeHUjQ2uo=;
-        b=y2ZImXIPnkes0LYRJ/ve3w/oqrp9drEnb44B7JbafBTl0XYERp9MTHsIQp/RTdM6hr
-         tZ4XUAZap/cK7LCj09h3sx7IL/KjCC1rgUa2zeRfgTdIlC9ka6VaLhcUDIslGAZ4Ijh3
-         LTyUudQXbC+o1xneAIubdBTBtldp4uRGCdTi6X89NqpUwDtQaPQ4l2JB+1WETW7M2dm+
-         9heFcE7iJ1H02CYIPk7rc/2Mh6abrSd+Y+Lph6aUooL8JzV84l3aDVp2nck2Ss65wenS
-         QKCxm0YgiZZgL7nZGHfoViinp1iIvZ19eNrC956xWGxQCoWoYrgYPwhVflrUAJh7aBdX
-         moJg==
-X-Forwarded-Encrypted: i=1; AL+hErFY0Mq4WJvEHlM8X5j7pxda7cyMsfxU9R8Nf3ysvhZ4HtklnUD57e6OLU8NkQR/BodugX8bYzm95j2j0PU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEaWEcvNJnfjqZEnMcpD9FdTMOeNm4L14YQtGymJrdURVV5l7V3
-	uDGLoPWtXJiV9QpAAF+VGdJ8KXB5JI6ZuDsKjXhLJIzslyVV1xZI6E4BizmBVfD3pg==
-X-Gm-Gg: AZFdTZdpPd+kAKmsQ/vNd4HB/VRfSqUHEsM6GWBRkLUbdEqpyY9fEfxRYoJWrm653oo
-	do1Q70C5d5hc0eYh+nixL7FOG+Z9sGJ7QftsZxnL6TU6bVPdXgLz7SJ4mFbBYa30RL9GN6LvJF6
-	dbx3NxpG6LGk1zi+Rr2cBcff+xJjds37PMBqmHSprpKAJCYbdtbc22LbyIdd79xlaygn2TkNQmg
-	E6rhYEZZIXBwNwMYm1TAYHDpfCBd9ZphVrvisSBkW7ixeug9YZZjcEiIYemFcXpprE6p/FrT65/
-	gpJLRccw187lbUKUaidrvT8biGLVR38llTcHbw7HJUB3gDs5gQ5ZoLBGBofQsNEBCcodrX+ozs/
-	uuSpyhnPnr7MtgNIXnbjKegq9MHCDiaZIi7npd0QbEcZFrWzu9yBDGF/SX1VqqwlO25M49OX5Fn
-	fGwbF9hGXjUJbFoJz8Jmsq4CaFcvDhb6BXZTuWSa0jpYwubzMgA2S47xDGbhdaxKn+bqLENJ+Am
-	s6s6ole7gafpzwGKD3bv1BEtp1khZL0UNwm6u9b9PSRBFPUuttsUDVfDmqNtQWpBzX1vA8n4ujA
-	qtLGxTKOSmZDgAEuosx+C8IzPc52A1g776Fa7YXHkFqn9fsnIlaesSc47rGv00XZ6QLDuop/xc3
-	Kf7bWKPJkeCJT
-X-Received: by 2002:a17:902:eb8a:b0:2ec:f228:764d with SMTP id d9443c01a7336-2f48754ba1dmr425945ad.18.1796975794288;
-        Thu, 10 Dec 2026 23:56:34 -0800 (PST)
-Received: from google.com (105.211.142.34.bc.googleusercontent.com. [34.142.211.105])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b90b9cb2sm1652693a91.0.2026.12.10.23.56.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 23:56:33 -0800 (PST)
-Date: Fri, 11 Dec 2026 07:56:26 +0000
-From: Pranjal Shrivastava <praan@google.com>
-To: Danny Gonzalez <digonzal@google.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Jason Gunthorpe <jgg@nvidia.com>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Kevin Tian <kevin.tian@intel.com>, decot@google.com,
-	sheenamo@google.com, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] PCI/ATS: Disable ATS when ACS TB is set upstream
-Message-ID: <axusqtwAIAqVE2gq@google.com>
-References: <20261120002311.394649-1-digonzal@google.com>
- <20261120002311.394649-3-digonzal@google.com>
- <aw2Gvmpwj90pM5Rm@google.com>
- <CAH1CuA86jWbK+ZOX3TJHBc0jVew+Je4Pws2ZDtLofP9qQ9_=DA@mail.gmail.com>
+        d=1e100.net; s=20260707; t=1796975876; x=1797580676;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AKc74QCn1LjJ1l1BAEB+yXXO3AtA/UTaBaGI31TGpF4=;
+        b=HycWBqhvnW0bJ/pj+UO/9+hneQtNGPz0QAAwPAZOC8QJu9uIftEE7w9gDPs+XY2Y7L
+         eRn5jaSZia4DljZv7oZKyr5NpBA3ybAqBihoLQYeS0BjQr4tghd8oC1adwN8DSZ0nPpz
+         afhEqA68xg2IZeS5PocDIO10T4CfVmq4gtrQH+FgfF/b+b9UknhOVfj3HzC/5oPg7R9n
+         dA2p8A+pkB1eeMsBFUHQnIhAU/o0HyBPABw3xv3//fzsU0yt+n+fFu9/woXWILYiGWoA
+         zDu9RacWt8qpVs8XEwLCK47GxzmoFoddGLrB72382Es2c7q/YuKc/xAg9wXcJzCyUGHU
+         8KNA==
+X-Forwarded-Encrypted: i=1; AL+hErEXxfNBiE2wu2wJa7BpelEDadqr7JdnBMevFUzs1jsPue9UD6viyv4Sb0nSLwvOR7oAIvtg6NEIISxrHns=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+z8pNciwa3Yfego9e625HfOQsmB/Rh1Adl5s79DIobF90V73gh
+	ufAUCilBbVuHQNh0SBOq9Rc+WljV82A9lMEo18UmZMjTv50z17YZE6g5O4OqvkVTiOjUh9DYLbd
+	tVjpG9EaCFJyP54OzWFjtFwov5wLb3ipSFzENh2Z9Yt36u4wMQ9yMf60nCq3FoC1YEO3KXiCZH9
+	90ZcHRqmxE64biOl6k8qakOomvreGr1lmwFGqaEOhD
+X-Gm-Gg: AZFdTZf14zz5DA/Vg8D3ntGg+gVetRvg8RcRHmno5oEV74EXBwPYjnaP1zEg7Q3wW4Y
+	FsQlo0GYZcGHFJC1tAIlOf0miobjHvJPeKrdPUxbbEGCgOwihS0q8Ua4uMwyDFXOD1mezIJNsp1
+	mx4z0c3ETvHiAM+r1aZsGSbR4WqNf12oCoEqhsvUA9Cs9QUzbk06jFcKtb5lrIXm0PwtW1AzW8U
+	hzjdk/tA95ulQoohCabTPI/D4d8JuVhrZgYg82MsRfd0nbeWhMApNaPBME=
+X-Received: by 2002:a05:690c:6608:b0:8b0:f116:122c with SMTP id 00721157ae682-8b75ea7306dmr11508727b3.8.1796975876024;
+        Thu, 10 Dec 2026 23:57:56 -0800 (PST)
+X-Received: by 2002:a05:690c:6608:b0:8b0:f116:122c with SMTP id
+ 00721157ae682-8b75ea7306dmr11508397b3.8.1796975875421; Thu, 10 Dec 2026
+ 23:57:55 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,43 +125,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAH1CuA86jWbK+ZOX3TJHBc0jVew+Je4Pws2ZDtLofP9qQ9_=DA@mail.gmail.com>
+References: <20261211045934.3948-1-yanhaishuang@cmss.chinamobile.com> <20261211045934.3948-3-yanhaishuang@cmss.chinamobile.com>
+In-Reply-To: <20261211045934.3948-3-yanhaishuang@cmss.chinamobile.com>
+From: Eugenio Perez Martin <eperezma@redhat.com>
+Date: Fri, 11 Dec 2026 08:57:19 +0100
+X-Gm-Features: Aa3M54rim-0j3okRWaIBiAXc9LbaebOOEignWqjDEzLWsn1dfboBClBLQw2YFb8
+Message-ID: <CAJaqyWcGyM5kdX+CMGRTc8LLABMy7g=aSHupYc8nmrCNMyyKQQ@mail.gmail.com>
+Subject: Re: [PATCH net 2/2] virtio_net: restore the VLAN filter table on resume
+To: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+Cc: netdev@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, 
+	Jason Wang <jasowangio@gmail.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 03, 2026 at 01:14:37PM -0800, Danny Gonzalez wrote:
-> On Mon, Nov 30, 2026 at 6:23 AM Pranjal Shrivastava <praan@google.com> wrote:
-> >
-> > On Fri, Nov 20, 2026 at 12:23:11AM +0000, Danny Gonzalez wrote:
-[...]
-> >
-> > IIRC, Leon's patch [3] has a similar walk for P2P routes in p2pdma.c
-> > (see pci_p2pdma_path_blocks_translation()) which also handles the Intel
-> > SPT/UPT root ports' nonstandard ACS Control that a plain
-> > acs_cap + PCI_ACS_CTRL read misses. I think we could lift out the common
-> > logic and use it at both places?
-> >
-> 
-> Makes sense, I can work on adding a shared helper that also handles
-> the Intel SPT/UPT PCH root ports. I don't think the patch mentioned
-> has been merged into mainline yet so I don't think it is possible yet
-> for me to update the logic in pci_p2pdma_path_blocks_translation()
-> though.
-> 
- 
-It's already queued in pci/next [3], thus we could base v+1 on that and
-switch pci_p2pdma_path_blocks_translation() over to the shared helper
-in the same series (just call out the dependency in the cover letter).
+On Fri, Dec 11, 2026 at 6:00=E2=80=AFAM Haishuang Yan
+<yanhaishuang@cmss.chinamobile.com> wrote:
+>
+> Suspend resets the device, which empties its VLAN filter table.
+> virtnet_restore() doesn't add the VLAN IDs again, so once promiscuous
+> mode is off the device drops all tagged packets.
+>
+> Add the VLAN IDs again with vlan_for_each() before the queues are
+> enabled.
+>
+> Found by code review and reproduced in QEMU without kernel changes:
+>
+>   ip link set eth0 up
+>   ip link add link eth0 name eth0.100 type vlan id 100
+>   ip link set eth0.100 up
+>   rtcwake -m freeze -s 3
+>
+> After resume, ARP requests on VLAN 100 got no reply and query-rx-filter
+> showed an empty table. With the fix all are answered and the table is
+> the same as before suspend, also when eth0 is down during suspend. Also
+> tested with S3 and hibernation. The virtio_net selftest passes.
+>
+> Fixes: 0741bcb5584f ("virtio: net: Add freeze, restore handlers to suppor=
+t S4")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+> ---
+>  drivers/net/virtio_net.c | 13 ++++++++++++-
+>  1 file changed, 12 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> index da6dd52c58ed..332d2b6a0bbd 100644
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
+> @@ -4020,6 +4020,13 @@ static int virtnet_vlan_rx_kill_vid(struct net_dev=
+ice *dev,
+>         return 0;
+>  }
+>
+> +static int virtnet_restore_vid(struct net_device *vdev, int vid, void *a=
+rg)
+> +{
+> +       struct virtnet_info *vi =3D arg;
+> +
+> +       return virtnet_vlan_rx_add_vid(vi->dev, htons(ETH_P_8021Q), vid);
+> +}
+> +
 
-That said, I don't feel strongly about it. Keeping this patch
-self-contained also makes it easier to backport, so adding the helper
-here and converting p2pdma in a follow-up once both land works for me
-too. Whatever you prefer.
+Why not call virtnet_vlan_rx_add_vid directly in virtnet_restore_up?
 
-Thanks,
-Praan
+>  static void virtnet_clean_affinity(struct virtnet_info *vi)
+>  {
+>         int i;
+> @@ -5825,8 +5832,12 @@ static int virtnet_restore_up(struct virtio_device=
+ *vdev)
+>
+>         rtnl_lock();
+>
+> -       /* The reset reverted the MAC address to the device's default. */
+> +       /* The reset reverted the MAC address to the device's default and
+> +        * emptied the VLAN filter table.
+> +        */
 
-[1] https://lore.kernel.org/all/20261110003353.1824793-1-dmatlack@google.com/
-[2] https://lore.kernel.org/all/20261001233338.918408-2-praan@google.com/
-[3] https://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git/commit/?h=next&id=9469bccaa3526dc3896cd59d4f25093fa1ae9a65
+The code explains itself, I'd remove this comment.
+
+With that,
+
+Acked-by: Eugenio P=C3=A9rez <eperezma@redhat.com>
+
+Thanks!
+
+>         virtnet_send_mac_address(vi, vi->dev->dev_addr);
+> +       if (vi->dev->features & NETIF_F_HW_VLAN_CTAG_FILTER)
+> +               vlan_for_each(vi->dev, virtnet_restore_vid, vi);
+>
+>         if (netif_running(vi->dev))
+>                 err =3D virtnet_open(vi->dev);
+> --
+> 2.43.0
+>
+>
+>
