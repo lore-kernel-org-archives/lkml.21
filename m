@@ -1,66 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797027812;
-	b=217NOHG0auRUSJgLSiljnisNE79EJPZ9hX9BlGLOQs2MjBnE3oLnslAnkLhCiJc+a0u1
-	 udEvO1y9rzQr/LzjFYKpllCC0xIbc/zNw4ovy8keJsF9/lYZJqzHk/YiIuucGl1p2OXp2
-	 9YiV/3XD6FobJ/qBDUdCqmPH/sJAhM7RY+HWzQ2Pa/WB3P2BRha1juMVLMInndjlhm859
-	 nDcv96OGvy0yg/mTO6CX5W+Q4ptEyazGJDCGGsF8aMwBq+sFxpF9YKKIK3SSkkhpsMF+z
-	 hxd0LEMMRhmL8aKvFM+ORIsX+oh//2lGs9ewQVkhLybTd2oWoRHBx3jdrA7C7t84QkQ==
+	t=1797027869;
+	b=ahLjggd4cJ5kMLoRfusR9TAT+T7/jQRS4hzjliu1tdD0Xc0wXvrwC19hfENd1OSc0J4Z
+	 OYvFMeT0eVXPxbz+xhhSpLdaOkybERHmQ0YnbLX/UR5WN/xzHP015KSML/aYAScrfD75U
+	 XpsgYZO7H6CD8Ke0qCpgCv1YaP45mv38nzL6UMNFay1Cb96TVcNHABuqRM++0Oj/aKZ98
+	 WNcGSVn7QhKCEhcZB5gt2wsPDACLC07BxgndplpE0GkqqDRc90ooxOwuKtjLe9NHpTPiW
+	 LWgBbdSWleldJQ/O0H5CGrdwkFuVES1/L0sbGSF9OTEBkcnrh6P6jKIOniH3BU8lU6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797027812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797027869;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=r2p0zduIIe7KfCeMsagPwNLduk7ZSAuyQBIW3U+ID+M=;
-	b=Zq98L6Y1f8JQ6TDUauuOGc7VMm9bxakzj0s8oKb+XqklMrHzIbH7JogIbRKSDmnl6me4
-	 EVU6unYT1PAdO6Pdzk0k7MVYoTGA34qtx+juaCEtb4kREa4rM4AG8imo89BW1pmMxDHvD
-	 23HTGvxGF7cWIjMby7jWvsCwjcuQX/70Luf1jY17KpSRiYXp+dA+cG9sO3v6pNwSdWnsP
-	 B3vmMuUaSKinCiWh/AmsRozG8OIibBr6baTvpxwdLphqKSMn/avNKeLeDOTqeUJoUQQJf
-	 GhLcXzv9rFFViDY+qxIRQapBeyDsIOleLk6gIAeniDz3ZgWdu5fiGkP58gy5gY1xt2g==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=jEYIdOMvAFTloE3ts3EQ7J6dicFeRKFOM7AqN32FokM=;
+	b=KgzRaMA697Rp/JfyC/Yl39bKNIWOKjP9JVrQmpS5x8cyMf4D42AwzgYf36JOLaR4nbV/
+	 HiZysuFspxWf7AQBpD/j0hx2pZqmMHdmveNFIgbJTW5ZiVqth6pfp75YrTy9hh/JLz7He
+	 sOQbdamTndX02HKAqSDlmdvV/TedRN9//dn19XbqYe/mqvS19BGJWqz4uFwIngxB5rYFA
+	 AIrWtYf7+KVwi8EuoaN3vSIaX+W3I8yxo93OoJVfe8GIDuMSvt9wUxxbztJ/BgofKg3Zo
+	 54Wpn1EQYj9J8Zmet8NHlbeI349UInF/FPD35HxjB9oTgbh4/41jkkVeQPgQJGEYWCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jdJWaMUI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDImeCO6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25DAD606A325;
-	Fri, 11 Dec 2026 22:23:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E694606A31A;
+	Fri, 11 Dec 2026 22:24:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jdJWaMUI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C8381F01563;
-	Fri, 11 Dec 2026 22:23:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDImeCO6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FC991F01562;
+	Fri, 11 Dec 2026 22:24:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797027812;
-	bh=r2p0zduIIe7KfCeMsagPwNLduk7ZSAuyQBIW3U+ID+M=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=jdJWaMUITvJXxJqI9QIByCwFd/axei0gBgjmfsboladx0eTeGWuHMqNuNxVcel13k
-	 W42cSiivI/HlooF29iPTNxXFBJ+ZwQK4lwVg+dMDkiYwdLjlpX42yybZN4wYNcNVrI
-	 tW3pNh+jx6PfCfm/E/4szZUX39IhgJfwAlo1XPjogA2EqMsfaiFiBwltRdNCKkhfbV
-	 fNwN4AFPH9qoPWZkwfQxIXeqlWd9jhTl0gUE5sLF//e7GXaOJeO/WhcWq2vF23hrkA
-	 Vv3NLNU61oKMs3CYR7gRK3OlAyxBrXkgrryrcYNBWhobZcf55SkoqIU2tvT6wjZuuj
-	 t+mw8WfN2zl3w==
-Date: Fri, 11 Dec 2026 22:23:27 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Srirangan Madhavan <smadhavan@nvidia.com>
-Cc: Alison Schofield <alison.schofield@intel.com>, Bjorn Helgaas
- <bhelgaas@google.com>, Dave Jiang <dave.jiang@intel.com>, Davidlohr Bueso
- <dave@stgolabs.net>, Ira Weiny <iweiny@kernel.org>, Vishal Verma
- <vishal.l.verma@intel.com>, linux-cxl@vger.kernel.org,
- linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org, Li Ming
- <ming.li@zohomail.com>, Joshua Machauer <machaujo@amazon.de>, Alex
- Williamson <alex.williamson@redhat.com>, vsethi@nvidia.com,
- alwilliamson@nvidia.com, Sai Yashwanth Reddy Kancherla
- <skancherla@nvidia.com>, Vishal Aslot <vaslot@nvidia.com>, Manish Honap
- <mhonap@nvidia.com>, Jiandi An <jan@nvidia.com>, Richard Cheng
- <icheng@nvidia.com>, linux-tegra@vger.kernel.org, Alejandro Lucero Palau
- <alejandro.lucero-palau@amd.com>
-Subject: Re: [PATCH v18 08/19] cxl: Move cxl_rwsem into built-in code
-Message-ID: <20261211222327.2faf1fe4@jic23-hlaptop>
-In-Reply-To: <20261205041453.3946529-9-smadhavan@nvidia.com>
-References: <20261205041453.3946529-1-smadhavan@nvidia.com>
-	<20261205041453.3946529-9-smadhavan@nvidia.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1797027869;
+	bh=jEYIdOMvAFTloE3ts3EQ7J6dicFeRKFOM7AqN32FokM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KDImeCO6Qyq4BEUNf3/iWMlvfaeTe4vYd5ZgGToaV/lghyEkD31LTk+X3Be0nhq05
+	 pyxx3aQxbfAvJTw1MqV18aWUqVDFZYfjTzs11HKMJ6Z2PBMrjyVllfNw6tMi5aOa0T
+	 MXXRIGb+X8OHCWUT8yMyTfBB9tCWZ206+HOkAc23sPl5sJEVnwac7WL9MocEkWBiSJ
+	 AggOIiXVK+ntfst0l2EUELcgrrUboGE9KmA8ZK85Rd221HlGNNz1cCXUFo7Dh8p0/V
+	 oMJd5oJS71QuCK8grAvGGfCIWyUDFPsBSo4RuDtlFrqJxUzCqNbPAWsPfUfFofDwWj
+	 mmFx7rNCfvMpg==
+Date: Fri, 11 Dec 2026 22:24:21 +0000
+From: Will Deacon <will@kernel.org>
+To: Vincent Donnefort <vdonnefort@google.com>
+Cc: Fuad Tabba <fuad.tabba@linux.dev>, Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>, kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Quentin Perret <qperret@google.com>, Fuad Tabba <tabba@google.com>
+Subject: Re: [PATCH] KVM: arm64: Retry a long-term pin of a protected guest
+ page on -ENOMEM
+Message-ID: <axx4FRMNEwMseO3Q@willie-the-truck>
+References: <20261209082612.248647-1-fuad.tabba@linux.dev>
+ <axpsPsUK67f2h7HA@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,16 +66,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axpsPsUK67f2h7HA@google.com>
 
-On Sat,  5 Dec 2026 04:14:42 +0000
-Srirangan Madhavan <smadhavan@nvidia.com> wrote:
-
-> Keep the region and DPA locks available to built-in CXL state management
-> when cxl_core is modular.
+On Thu, Dec 10, 2026 at 09:09:18AM +0000, Vincent Donnefort wrote:
+> On Wed, Dec 09, 2026 at 08:26:12AM +0000, Fuad Tabba wrote:
+> > KVM resolves a protected VM's stage-2 fault by taking a long-term pin
+> > on the page and donating it to the guest. For a page in CMA or
+> > ZONE_MOVABLE, GUP pins it, finds that it has to migrate the folio, and
+> > drops the pin to do so. However, if another vCPU's pin_user_pages()
+> > holds its pin on the same folio, the migration fails and
+> > pin_user_pages() returns -ENOMEM to the vCPU that was migrating it.
+> > That vCPU's KVM_RUN then fails.
+> > 
+> > Rather than return to the guest to take the fault again, which would
+> > repeat for as long as something else holds a reference to the page,
+> > retry the call once under the mmap write lock. Other vCPUs make the call
+> > under the mmap read lock, so they are kept out of pin_user_pages()
+> > during the retry. A second -ENOMEM fails KVM_RUN as before.
 > 
-> Signed-off-by: Srirangan Madhavan <smadhavan@nvidia.com>
-> Reviewed-by: Richard Cheng <icheng@nvidia.com>
-> Reviewed-by: Dave Jiang <dave.jiang@intel.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+> It feels like we might as well take the write lock directly? The hypervisor
+> abort path is serialized anyway.
+
+Is it? It really shouldn't be, so I'd rather fix that than make it worse.
+Which serialisation are you referring to?
+
+> Alternatively, I am not sure I understand why return -EAGAIN isn't a good
+> solution either?
+
+Yes, I think that's a better fix. If the VMM tries to map pinned memory
+into a protected guest (e.g. Fuad's pipe example), then the vCPU is going
+to stop making progress when it tries to fault it in, but that's on the
+VMM and the system itself is fine.
+
+Will
