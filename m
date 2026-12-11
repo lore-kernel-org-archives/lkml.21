@@ -1,74 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797027575;
-	b=S4QBXMOAkpGOfSt5dNBhWW7vWGO1CezB1/D3JuWNZe40hu9E2i0r8+hzbkyHT5smdmTY
-	 vPhpWWaAhgex5It2w1MUnuzf5IgNXPn5qTmm4xaf3jl+nNuFxo2KTvP8aNEWlwHZNACvO
-	 gVLhWNp44ruV7lHt7Y49yc4pjgb694u+aoL5V9Qa9qS+sA5gjmmT8nC3Yhyl92yfi/Ny3
-	 T2kB0bF5EzMrpeRNv0nPIxiZTlXp8VNam3UXTZdNt7XF6N1wLf1a3WQarMEYr4RMX7Hhd
-	 5NjYOPJfSvNc0mdWnZGVwKKXIzPJe3204iS4ozPdaheRKJfegTPrHZOicETa+pzyCdg==
+	t=1797027594;
+	b=Zu9A6HjUd/dqKGkLRMA90BRMjNeIXSJ5OPbCBuezY4V+W3Vyuf1/N4iH+4BpcX9f6QFt
+	 3i7sW5GKRP3+GvD0iWxEsWzg9xuQyS7md5Gs9UOGQ27XRDcmfeRhVsV55X4D/J5egVw7w
+	 zYhAxVAdb98Bg+MqmSAADzJX0ovVIDONgHbCNZ9YPL16lMkxp6kM3F3HliHe7v3Xam6gl
+	 HTRi4YWV0yFWex0hI5v2Ami4S62MkAyF/3Zy4ZNXeXZkNSs9t3WNn39q0hODkkU4CPIpx
+	 kgUCfggvEbBkmgMxNUOwQmOWDJuK5K015RaMB9r0/TZDyHB2VufUL9QChov3hp4O3rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797027575;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
-	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding;
-	bh=V2jRHtVXQw3/kOwtFABFZ5mE9Yy6RitUBNncAQueA6A=;
-	b=GFXGr06siNM0b+npEDP58r7Z9NoJ/qafpe9GpL8jviC9dN/VkIk6KpEBLTAw38/oPd4m
-	 dvjdQz9M/i2f05xqGRHFZW9Mv+vwxcfhEqkXutBCz3oPuBpW6RQ5VWzoFl+Dt9duITVYV
-	 iCpydqO13iryhPJmOOacNkDN8/lSysLn40SEiYF2+FsolIBMn/H2J/fmz9z1+uy4OaWWI
-	 Tc9Fhzga4dEBctf8gG5Q6cQMxOpVm2i0zDCfkW15DU94FqC2VjXZdyaBGue1xLn9M+GKK
-	 VPNvOhjgJzAe34zP1Ceo0KdBoqaU/zHnyw3AkzbEekIc7KqOAo4dKhv1Jfm30TCROYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797027594;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=ImBPkR1KCk1PF37673a3dZF9VGCc9fTuORqObuF6JOY=;
+	b=lZWfZ2GGwgM1YarzYOf3ON4R0mBVlAQCvTS+1qswevafVPslQU6fR0+LDLUYYdYoHGHI
+	 yrFVPYl9fNkdWMDuq29RZiGaH4WgiUtAelWO6WC/CJEynXKJiJUA67HHwmOp2UaahWV5+
+	 Z1rCP3371B70Omfakm5Pj6s+D1E26xZylomdLtgKKN5//uhjjHCkwM/vPtujSIAiqJ979
+	 vo1cEX7L001llCw1Hx7RpqAnQqFqvmJzNQVTlDZrEs5KbZEVpfPW31tlux7Z87h2okE6u
+	 p0I0g017+SR0qB4ne+2W2+plJlHnbpQIUCqfm67FPXs+reBuyaYlDTrXZnmltXLsJXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vivaldi.net;
-	spf=pass smtp.mailfrom=vivaldi.net;
-	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b="kMBH/WYE";
-	arc=none smtp.remote-ip=31.209.137.12
-Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=j9j+bgd3;
+	arc=none smtp.remote-ip=209.85.210.197
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9462606A31A;
-	Fri, 11 Dec 2026 22:19:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9462606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FC71606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 22:19:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FC71606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=kMBH/WYE
-Received: from localhost (localhost [127.0.0.1])
-	by smtp.vivaldi.net (Postfix) with ESMTP id 66A94FC2C8;
-	Fri, 11 Dec 2026 22:19:32 +0000 (UTC)
-X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
-Received: from smtp.vivaldi.net ([127.0.0.1])
- by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 5Q5UBsGgc2Pl; Fri, 11 Dec 2026 22:19:30 +0000 (UTC)
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net 43517FC227
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
-	s=default; t=1797027570;
-	bh=V2jRHtVXQw3/kOwtFABFZ5mE9Yy6RitUBNncAQueA6A=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=kMBH/WYE4t96d2+pGwzj8e6EXSpwB2LxVqZKinF3/ZZepICQt6H2JBbkmIR1IdxFz
-	 naMUE0Us7nzif/zE6Ek6RbCDJfYOe+MTmeB1/zt659616fG1XH712lOg8cSFFKG2zY
-	 y1T1u0jA1+pmd3mHr5qW3g4IYZ7JVGyP0FdWjV9fea6zNMINtu3J/zzUSiK791u3Bz
-	 H/bB5qGxD6YBj1FVO/X7h9T69I34ny9J3/1ZLcuLFH1MHgcSzZgLHGPpGtzsrol5r5
-	 EUlCUE13YkqCYh5zMnreCyK6Mu6I8Zir/+d4fxJZS9uY1LWWIt6srr2aDqejXJ+wbB
-	 1EeAzMK1AqdBg==
-From: Denis Yakovlev <mfthesun@vivaldi.net>
-To: =?UTF-8?q?Eren=20=C3=96zen?= <erenozen@protonmail.com>
-Cc: Denis Yakovlev <mfthesun@vivaldi.net>,
-	Fuwei Xie <12313607@mail.sustech.edu.cn>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Ayman Bagabas <ayman.bagabas@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/5] platform/x86: huawei-wmi: HONOR MagicBook Pro 16 (DRA-XX) support
-Date: Sat, 12 Dec 2026 01:19:27 +0300
-Message-ID: <20261211221927.111452-1-mfthesun@vivaldi.net>
-In-Reply-To: <20261210184549.20798-1-mfthesun@vivaldi.net>
-References: <20261210184549.20798-1-mfthesun@vivaldi.net> <20261211201436.79072-1-mfthesun@vivaldi.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=j9j+bgd3
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e0e9e61bc9so1000740b3a.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:19:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797027593; x=1797632393; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ImBPkR1KCk1PF37673a3dZF9VGCc9fTuORqObuF6JOY=;
+        b=j9j+bgd3QO13jFh0l7fOf0d22Wu7a0nLydy8AuEIsRVAQVUHhbMt79H314iS0s7Kwf
+         pmXxpuWFXMkK0UNbcI93gu2tU6Vj7pzma1UGiZBw1r250LTw9z7XY4Vg29ze7TBrwcTc
+         UBWXNVZsJaHrqcsvYR8kR0j3eQ3AFDy252kuJaN/sqzD819J7t9nVwntpzOKCY8LWHtW
+         ygKoLG4rwLycEStTa1ZpX6yG0x4wKrUeKZsBASQIAvxJb6ami4TRMtn0SBBNQC9rwrJb
+         TuiiSmmqsY3QFAaZFqDFiVQ7Gj3+TaSbrZVJICmMz1rlPFXC6LSW3P38HNhml0bK2RyK
+         zLFQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797027593; x=1797632393;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ImBPkR1KCk1PF37673a3dZF9VGCc9fTuORqObuF6JOY=;
+        b=z1CjQaf7L8dY1jZz6UBshr/g1Z5aD5S+KizmKWsCYNnxzv1h7s99j1+BkaliLGzioB
+         cGZk1sk5xlHcwX2WT/qiypfYJUB8HRz+P8hU5onG6U5VcpNOv7qN9SDFevM58kmasG/m
+         q4uP8KzmrSogFsQ4hQx3uPoVFLBJHRBYNKipiUsqo5u9wU0LlXcfKTEuJrHTYjJV0J3V
+         9+XdDC5gu8lhM4sC8ppz+8X6Fty0owv2FolcPnmvPZE5MJhCtSYDR/WposXNXFPRW1NQ
+         IL8eW5wVQmJi3TGOChK7p5+MykHkyr9JFeY050dT1HCZ4dYWOPVrRLDwHW8kEyX0YG/O
+         M0JA==
+X-Forwarded-Encrypted: i=1; AL+hErFNfiIJgplcCl0oSlTKmWvUDdEJZYmnxuacjj/Z6FyG5AOUPPqN2j5m5VnT7RQqMrACkm+MzXQYSW3jRE8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHe57Php5yjqFshZPOHESaONrSaOWQFwc78GJKIrTuMpMX18tjw
+	wZrHxBNKDxMebi83Uib8Tn8C3cmFdnvsmMvWYZ1Q+vKng+/XC20xwzC/HtnEn8xy3kJjFsYuOSZ
+	kFuItSfo2njQ9jyp+LmShJZNFmxRgZQJ3yA==
+X-Received: from pfbhh12.prod.google.com ([2002:a05:6a00:868c:b0:8e0:d2ac:6ed6])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a00:4307:b0:8e1:8f12:314f with SMTP id d2e1a72fcca58-8e7c69f5c43mr3943155b3a.19.1797027592518;
+ Fri, 11 Dec 2026 14:19:52 -0800 (PST)
+Date: Fri, 11 Dec 2026 22:19:51 +0000
+In-Reply-To: <20261209064657.2127-1-lirongqing@baidu.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,53 +78,40 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+References: <20261209064657.2127-1-lirongqing@baidu.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261211221951.435834-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v4] PCI/ACPI: Initialize the handle in acpi_get_rc_resources()
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Li RongQing <lirongqing@baidu.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
+	Bjorn Helgaas <bhelgaas@google.com>, linux-acpi@vger.kernel.org, linux-pci@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-Hi Eren,
+On Wed, 9 Dec 2026 14:46:57 +0800, Li RongQing wrote:
+> Initialize handle to NULL so a missing match is rejected by
+> acpi_get_data_full() and cleanly turns into -ENODEV.
+>
+> Found by inspection; a zero handle is rejected by acpi_get_data_full(),
+> so builds with CONFIG_INIT_STACK_ALL_ZERO never hit this.  With the
+> default CONFIG_INIT_STACK_NONE the slot keeps its old value, and with
+> CONFIG_INIT_STACK_ALL_PATTERN the oops is deterministic on affected
+> machines.
+>
+> Fixes: 169de969c018 ("PCI/ACPI: Provide acpi_get_rc_resources() for ARM64 platform")
 
-Thank you again for pointing out the overlap and for adding Fuwei.
+Hi RongQing,
 
-I have read and tested Fuwei's v5 series on DRA-XX. The test module used
-only compatibility adjustments for the older Ubuntu 7.0 WMI length APIs;
-the profile implementation was unchanged for these tests:
+Nice catch.  I walked through acpi_ns_walk_namespace() and
+acpi_get_data_full() to double-check both sides: acpi_get_devices()
+leaves *return_value untouched when no matching _HID/_UID is found, and
+acpi_fetch_acpi_dev(NULL) returns NULL right away on AE_BAD_PARAMETER
+before acpi_ns_validate_handle(), so all callers cleanly see -ENODEV
+without any reference imbalance.
 
-- GTUB/STUB registration succeeded with balanced and performance choices;
-- balanced and performance reads/writes worked;
-- battery, Fn Lock, and Huawei WMI input worked;
-- Fn+P switched balanced -> performance -> balanced;
-- performance was preserved across s2idle suspend/resume.
+Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
 
-Fuwei, I also found one robustness issue. With a separate instrumented
-test module I forced firmware mode 3. The DRA-XX EC accepted it and a
-subsequent read returned 3. After reloading the module, v5's initial
-profile read failed with -ENODATA and platform_profile was not
-registered.
-
-This is a non-NVIDIA model, so the test does not show that mode 3 is used
-during normal Fn+P operation. Nevertheless, accepting 3 as performance,
-or otherwise handling it without losing profile registration, would make
-the implementation more robust.
-
-I have now dropped my patch 5 from the upcoming v3. If your series lands
-first, I will rebase my remaining patches onto its WMI bus and reply
-interface changes.
-
-Regarding \GFNS, the DRA-XX restriction in my patch is intended only to
-avoid overlapping with honor-fmi on FMI-XX; it is not meant to imply
-that the interface is HONOR-specific. Your MateBook 16 result is useful
-in that regard.
-
-I have also fixed the Sashiko finding where a transient -EAGAIN during
-probing could permanently hide a working fan channel. The channel now
-remains registered when probing returns -EAGAIN, allowing later reads to
-succeed.
-
-The current patch remains DRA-XX-only to avoid the FMI-XX conflict, but
-I agree that the final location should be settled with Guenter and Ilpo
-so that we can consolidate the implementations. Guidance on whether it
-should stay in huawei-wmi or move to drivers/hwmon/ or honor-fmi would be
-welcome.
-
-A MateBook 16 test would be very useful; thank you for offering.
-
-Thanks,
-Denis
+Best regards,
+Priyank
