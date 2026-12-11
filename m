@@ -1,60 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992162;
-	b=xf0MyBCKqAauWB1zI1GOlqp6wsHHphKmeJ2dqjhpPBXtDvJJ5ELFF8mB+oAtszSCa/Vt
-	 yYQc+ZGWHjbqiiXcPrK0AwVtJfD6hGkmphQLz9S1HN57PHhQcrej0H699aIetw1PvJmi5
-	 1NYiTTKHeKE1qzOfa6LKhGzDXJPzRzI6m81co1/hABP73rVohRrNeUvlBSjJ/GBRmEq0C
-	 TqEay2H8sNscCqySkJ1z5p5aCqzgthWggJFEXrbtyQaITvcnG1VC+qXyW4Gl1RH0EC2Lw
-	 PxRUz2aSTmfgqPYpZK+HUyGfygQrcbhmyFPQ7hIbgdbbdOpMQ7zEZc4co8KRiCXdIDA==
+	t=1796992171;
+	b=e+c3zMBaRQKXy1z33Mx5AzX9KI/cD6PEn5xJp7pBfNRhMlEZ2X0HDZPcRYqBeWxFCE5g
+	 40//oKcBf1EGRX0c4MVPajYz6xjn5410imaG0Bk5SXzWyus6d8s/SH/NtY6y3FsNAQzNm
+	 Nu/CvQYNQSRBu6/tUBElvbC5dCHtXHFR6c6sf7YB9pBsoettb6Yo0i0LYhre2pLQXctOJ
+	 7IoTI/atbUpDyfmlzRhIqAeQzVFHwC3yxMOIKX7NNTJ5iTJ46J1UMRYXEQYqlCiN3GvFH
+	 dS/U2wV1ATXjqvm6wYkdZUvFQ2A1LeaWXPVc8InRjfVOdySs8Eo92vTaEKGQLHl0A/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992162;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=9NNcAYcddkIdDytbHqUN72wE+LRaGjPYZyZydWlxCx4=;
-	b=ZEs2lvStwNfBv4f552ABWNj/OhM4XpgH6tPwLwgd2F4g/FN2FJkiQYt9V27n9xdpce/H
-	 Y8qFX4ozZo7rYLICI6j37jxqrabqsm7A2l1JpfBrlpJeZhsXOOswMqvWUSp5JT7QdMrk7
-	 Hx3rtUO6iDl+GfdNzJJizl6wXc5JlxpL+mz4PbuXg4dMqQsBVX2CGdeL35YJB1LS5ZQ01
-	 KdbC85HDdwe9tnQRAXSwHVWvaqX8qqCxfg3JL7G9VCZyxSzauQ2KaUw1wiRdpnps0Psw5
-	 kgpbNZUa5aPwWr2TOUjJxRQx79PDjKPws3q6Ppgq5JHhFAfeE4eQHasfULqEDpDAvzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992171;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=1rcc8kESWrb28OoQMbsj0Bj16p839+BlKkGEeT9fzS0=;
+	b=s+umdI6YpJgyPKC1X9FiU6FOeFZIY50ZdbOOkjt4dvDyESAH5V8KBzXghOYXHUckeewc
+	 ewcxtTTr/JCXMUXN90AHSeLhRU7bzU45elRK8siFt8lYG9yBOnU+7qTBX7Q/mYo9ubzko
+	 e1QlNgQvJeu2NI5K0UBt58lpkOyBi8Lt8DLcE991Twqdull8VyvgU01GR8jMJFBj2TwBw
+	 mFr5YYtLbTM3NlEJ2ES3PGtmzFjfpVyLcfJpnSLoNzy8dMjUF0TmdcVb/RnJEYh6Yk8wL
+	 OoWFwh6yDaEIp0FfDpDAtFcUfdLHsGCvp2IyD8VqHZ3Ik7mOMLe9uTFPR3xN82Up3eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=hfXqJdYf;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FdYH8tiI;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63027606A31D;
-	Fri, 11 Dec 2026 12:29:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63027606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7575D606A325;
+	Fri, 11 Dec 2026 12:29:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7575D606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=hfXqJdYf
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=9NNcAYcddkIdDytbHqUN72wE+LRaGjPYZyZydWlxCx4=; 
-	b=hfXqJdYfTBCXJtBzgNd0SKdJNBk7vJsWmN1eKYIPKF1fs520WCekpLz6eROqvot0JhmjQwdOseS
-	5Lwsmh+KOvwX/6D+fHPipy1qxT0y4C+171P0S7vdYNY6LB7/kuXYLjyR4XuzeDdzZ3NdLymHuPlqr
-	Zo9BGKLkpAhoEcWaHvLZIwbOQncNI3bsMC1gu65WehRK1/qKgX1l1LwZ/nPuULT7XwQQSDPlzzXZc
-	cJuha7VcD+QJgAi1e42yVwg+6crHCdAB/bLcWhah+NmNtN+pw3oQrJHyb5/NGnDjvZeHZntWuR3Ko
-	/hchPkHb5OGQpq4Mp7RDQa+KIjxcVuyjFabw==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xbzkU-0000000836m-45dc;
-	Fri, 11 Dec 2026 20:29:20 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 11 Dec 2026 20:29:18 +0800
-Date: Fri, 11 Dec 2026 20:29:18 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Praneeth Balasubramanian <praneethb2002@gmail.com>
-Cc: "David S. Miller" <davem@davemloft.net>, stable@vger.kernel.org,
-	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] crypto: bcm - Reject requests with too many fragments
-Message-ID: <axvsnn9qrJKnMKKy@gondor.apana.org.au>
-References: <20261205083138.2603704-1-praneethb2002@gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FdYH8tiI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796992172; x=1828528172;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=1rcc8kESWrb28OoQMbsj0Bj16p839+BlKkGEeT9fzS0=;
+  b=FdYH8tiIauVUSW0qdLs9KUNS5m2Msfx93j8evGb4eGJYV4G/SKhH5xOB
+   5pnsdRtl/EAyXhlOISSMzI2eqjMMMzuFz9NtP4/A6qdKVoB8n6X323v8R
+   5xtRpQKpJgpdCJpXnPQLo4QEyequrENyMyPsqcP24Ovp5+FrQZoLLOSEz
+   Wxi7nEaNyQuFl246kTO37RO7z1f20iU+Dy/j0GwndKgkiJy/dIG34PrNi
+   wYEIJMqyZGuuU67oL6I8kiyDnVvxEdzzeVLNStyYNaW5KlnJ0v7KZXmHH
+   sE4iP3aUWfjfRLhk6D38eeMylVfKzo4/iY/Hub+rgkEtJF2Kq0yPm+iAx
+   w==;
+X-CSE-ConnectionGUID: I1TjKbeYSgqwLO1+eCLGdw==
+X-CSE-MsgGUID: 7sH8grQ5SrmBo0qwMtoW8w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6083974"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="6083974"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 04:29:32 -0800
+X-CSE-ConnectionGUID: wRMojYLCTE2lYk6vbK1oBQ==
+X-CSE-MsgGUID: Ywp9z+/lR8yfq0GLSGabig==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="7349908"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.215])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 04:29:29 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Fri, 11 Dec 2026 14:29:24 +0200 (EET)
+To: "David E. Box" <david.e.box@linux.intel.com>
+cc: Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, 
+    LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 2/6] platform/x86/intel/pmt/discovery: Avoid WARN for
+ malformed tables
+In-Reply-To: <20261031012939.377995-3-david.e.box@linux.intel.com>
+Message-ID: <5ce955ff-63e0-b764-37f8-b85ed8b32733@linux.intel.com>
+References: <20261031012939.377995-1-david.e.box@linux.intel.com> <20261031012939.377995-3-david.e.box@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,63 +79,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261205083138.2603704-1-praneethb2002@gmail.com>
+Content-Type: text/plain; charset=US-ASCII
 
-On Sat, Dec 05, 2026 at 12:31:38AM -0800, Praneeth Balasubramanian wrote:
-> The skcipher, ahash and aead request handlers count the mailbox
-> scatterlist entries in u8 variables. They add the number of entries in the
-> request scatterlists to these counts. A request with 255 or more entries
-> makes a count wrap. The sg create helpers then allocate a short mailbox
-> scatterlist from the wrapped count. spu_msg_sg_add() still adds one entry
-> per request entry and writes past the end of the allocation.
+On Fri, 30 Oct 2026, David E. Box wrote:
+
+> The feature table contents are supplied by the device, so an invalid table
+> size is an expected probe error. WARN() is not appropriate for malformed
+> device data because systems with panic_on_warn set will panic.
 > 
-> Such requests are easy to make. A large AEAD request with one entry per
-> page, or an AF_ALG request built with splice from many small pieces, has
-> enough entries.
+> Use dev_err_probe() instead. This preserves the diagnostic and -EINVAL
+> return while being a better fit for the probe failure path.
 > 
-> Count the fragments in u32 variables and fail requests with -EINVAL when a
-> count does not fit the u8 parameter of the sg create helpers.
-> spu_aead_rx_sg_create() adds one more entry itself when the GCM or CCM
-> response needs a pad buffer, so it also fails when that entry would wrap
-> its count. A request with a wrapped count never worked, so no working
-> request is rejected.
-> 
-> This was found by an LLM-based audit that checks code against the rules
-> stated in kernel comments.
-> 
-> Fixes: 9d12ba86f818 ("crypto: brcm - Add Broadcom SPU driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+> Fixes: d9a078809356 ("platform/x86/intel/pmt: Add PMT Discovery driver")
+> Signed-off-by: David E. Box <david.e.box@linux.intel.com>
 > ---
+>  drivers/platform/x86/intel/pmt/discovery.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
 > 
-> Notes:
->     Changes in v2:
->     - Fixed an off-by-one that Sashiko found. spu_aead_rx_sg_create() adds
->       one entry for the GCM/CCM pad after the caller's check, so a count of
->       255 still wrapped to 0. The helper now checks before it adds the
->       entry.
->     
->     v1: https://lore.kernel.org/all/20261205064109.2526623-1-praneethb2002@gmail.com/
->     
->     This was found by an LLM-based audit, part of research at UCSB SecLab.
->     An LLM turned a kernel comment into a rule, and three LLM votes checked
->     the code against it. The fix and changelog were drafted with GLM-5.3,
->     then checked against the source and partly rewritten with Claude Opus
->     5.5. The v2 changes were made with Claude Opus 5.5 after it checked the
->     Sashiko review against the source. I reviewed the patch and take
->     responsibility for it.
->     
->     Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
->     clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
->     reproducer. I do not have this hardware.
-> 
->  drivers/crypto/bcm/cipher.c | 30 ++++++++++++++++++++++++------
->  1 file changed, 24 insertions(+), 6 deletions(-)
+> diff --git a/drivers/platform/x86/intel/pmt/discovery.c b/drivers/platform/x86/intel/pmt/discovery.c
+> index 47a4def6e6b9..143d2b3be562 100644
+> --- a/drivers/platform/x86/intel/pmt/discovery.c
+> +++ b/drivers/platform/x86/intel/pmt/discovery.c
+> @@ -440,8 +440,9 @@ pmt_feature_get_feature_table(struct pmt_features_priv *priv,
+>  	size = sizeof(*header) + FEAT_ATTR_SIZE(header->attr_size) +
+>  	       PMT_GUID_SIZE(header->num_guids);
+>  	res_size = resource_size(&res);
+> -	if (WARN(size > res_size, "Bad table size %zu > %pa", size, &res_size))
+> -		return -EINVAL;
+> +	if (size > res_size)
+> +		return dev_err_probe(priv->dev, -EINVAL,
+> +				     "Bad table size %zu > %pa\n", size, &res_size);
 
-Patch applied.  Thanks.
+As you need to respin this series, please add the braces here too as this 
+is multiline construct, even if it's just one statement.
+
+>  
+>  	/* Get the feature attributes, including capability fields */
+>  	tbl_offset += sizeof(*header);
+> 
+
 -- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+ i.
+
