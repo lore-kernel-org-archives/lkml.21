@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992474;
-	b=uQQJRdHfDsUKiGDmmC294ZhozzS5liyNNlVxt4soZXQwFpns740bJXkMmmzlOSMg+Hsf
-	 MngkIV5o95XTzBmVf9mcVg7jpmhd16mlaJV8WeDV0WZQ6ZGoFqD+ZsNTwwtvlwrSQz3zm
-	 jYPtQyvQ4z9scmfANo7yi7Su676YkhxhZpT9zQtkWXi/l/9aNYuIBoLRPn3uSJYS6ScFj
-	 IXy1V8mIgJUf9K6YHNByr/dTI9GNGEBqCNJpk/JXbZs5iFuNEsNy9sl6FZTCTNZSmPiye
-	 r3IOMzzeE0MDNeGjkKhsVLRNp3Gxipv8Xksysvf2FxpYjrCFoDWP4+i8Y3Aj3d4FiUw==
+	t=1796992478;
+	b=YrtM4to3Z+uIqBfzR1sz719mOtF2J2xHE0BeYP2o3oaY3EGJXTgIzmj5USxYcMVs+qRV
+	 rUi7vxQ2R9BjZ/1ZoZWKw8gjLBLuSFzaZousiwWL+OizNYpQOq0QZblqeHvdn5v/ouVZt
+	 BrMhczXmV/Ll8iyZFhnRDUSyGIQP6yd7JxUartVC6InAd2M6G4itLY4hMbplzaEKR+Wd5
+	 AEaaYH3Mb3R7k2dEdLqImN4byHy9A01o7HWxjurfe76tktN6rDEEXvaOsnDY0PDp2J5Ke
+	 cp5Esw0RW4uUqdZ9toqZRl+o9JfqvsBJHjMfX6GK0rTAv4sUnRXZLvI4cHJ0Wy/1i2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992474;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=lYKaZQoXThlFbTqJJS1cM7oTgwgl8JTIeIeRlVk8sjE=;
-	b=LtM/0+X+jcDfpBuBHe0sWWpJFW9XEZB2PU5OTAWkMnon/iaqkCBkMeBzdhT3FHssP/PW
-	 JxCUFetjejnu47E0gNj+9uwYxGmCkvz0KW91O3ovQhPFw4eiMi40KojEQVgX/P/s8aV1C
-	 /FNhoZsEQRYr/YgeNzP4pDqmiAUu6UTyPp7IMfWRc1RiTSA0hw+4ZZcv1R/tWPys7Vfyp
-	 dyrIiJ4R8S223BnsnUIAQDu1Y0MobNxuplBw79GJv6Jc6Wp8qbnUbEIvzTZKoQJFpNVyj
-	 KBsAibSIVpMA49CsGOuEAFAgeyk8TTcs2m7Wbc/zD46K+kfD3zrue8FYHf50oLhlJFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992478;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=1/ibxU31bLpan63yYX23iozs6planua2QWh/Ybt4ABg=;
+	b=yKlSFV18XJKidvLwSRGaN8A6WW89BVJ6HIYjV+QyCV0l7t+ym85YjZFq7qzRFGG3GMa0
+	 Zhr9tPaIA/acKGTPCeFxri46KC9RA/Aq0SZ1arLS67pNIVsu9JvN17vwj68rSf62aQgot
+	 vNhVoieptSXM6eoiBwEy0Y/3ur5Sxw4kvGHHSxvjGJZ2NaoPyV+k1qLwrZVfZ3gvNcEXp
+	 /6EUgXrIzpc6b2fgaenWdB4lmi7EJk6EhYdQ//nLlKzpUFDAPA9jZIO04tCtlFaDsx50u
+	 unVR43v+CYnPo1J4lCiV2NNuHS9T8d640UjIFFiVD51ddlEW8ZtXvZIxGqYpGPRJhRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dnWLt0M7;
-	arc=none smtp.remote-ip=95.215.58.69
-Received: from mta1.migadu.com (out-69.mta1.migadu.com [95.215.58.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CFjtVN96;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45716606A33F
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:34:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45716606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CA8D606A325;
+	Fri, 11 Dec 2026 12:34:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dnWLt0M7
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=kFFPtwkSt8SdReZtK4fFpgs3yqh9B9Sl21F2Mx3wDh4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796992471; v=1; x=1797597271;
- b=dnWLt0M7nBde9n//JmQ6LpKfyZ7SzYFTh6UHFaU6CzXElS1k0UaLVO0R2JgIbltZSe/59/47
- vQEzwMHfcQHvTB7ZdxG9jwV05NKQj0u/kqNvywmpxh0/M/kifrWiwitlMT6dF/iRzhEEAooRYlz
- 0u7ThiSCINgoZ1NdpAO8JdWk=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 9b8e512ba68c2ea3;
-	Fri, 11 Dec 2026 12:34:30 +0000
-X-Mizu-Trace-ID: 9b8e512ba68c2ea3
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CFjtVN96
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8ED81F0092B;
+	Fri, 11 Dec 2026 12:34:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796992478;
+	bh=1/ibxU31bLpan63yYX23iozs6planua2QWh/Ybt4ABg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CFjtVN96JP4R9sCJYR/NqXy9/BaCTYb9V8q6iSXzn0j5n/7nOk7AAjkJlaM0CI2Py
+	 KOkXIxtN959nykhlCbPrAOFVDodAo1pJmD3dmln0Hks8u0Bki//y2QAfujL8xFkVV2
+	 0KjR125y6CS8PUYQgWTbKVuZDV6yDT4pE6C4bBpb6r3fAp++XKpLHDKSHh5I6ExnH0
+	 LhgblrzVGMbRqcMwPtfkuD2sBsO4eEA9mkeSCvkQN23+s5LxZE8xwfjXqZEEojbymI
+	 6lOBvD4i1kULU5Gq5DTJkp2kU3REWb14EidaljKAi5IwcMqywy1U8Ec+/26bl3+V+b
+	 YhW4EYhfAJaNg==
+Date: Fri, 11 Dec 2026 12:34:34 +0000
+From: Mark Brown <broonie@kernel.org>
+To: zl020895 <zl020895@163.com>
+Cc: Long Zhao <longzhao@ambarella.com>, linux-spi@vger.kernel.org,
+	Serge Semin <fancer.lancer@gmail.com>, linux-kernel@vger.kernel.org
+Subject: Re: Re: [PATCH v2 2/2] spi: dw: add Ambarella CV75 quirks
+Message-ID: <03c4985a-c9d8-49b4-939c-a5e216782895@sirena.org.uk>
+References: <20261210-cv75-spi-v2-0-8a2d99a83213@ambarella.com>
+ <20261210-cv75-spi-v2-2-8a2d99a83213@ambarella.com>
+ <179690973719.176092.1864193727101773475.b4-review@b4>
+ <2b42e92c.3c89.1a2635d7b4c.Coremail.zl020895@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,114 +59,42 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v3 1/7] kmsan: encapsulate per-page metadata access
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <CAG_fn=Wu1Z9OzzNQM8EkvkZvkLSrmGt6HSaGjiFgy5G_z5kkVA@mail.gmail.com>
-Date: Fri, 11 Dec 2026 20:09:57 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Muchun Song <songmuchun@bytedance.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Marco Elver <elver@google.com>,
- Dmitry Vyukov <dvyukov@google.com>,
- Chris Down <chris@chrisdown.name>,
- David Hildenbrand <david@kernel.org>,
- "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>,
- Johannes Weiner <hannes@cmpxchg.org>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Zi Yan <ziy@nvidia.com>,
- Joerg Roedel <joerg.roedel@amd.com>,
- Lu Baolu <baolu.lu@linux.intel.com>,
- Pranjal Shrivastava <praan@google.com>,
- Ketan <ketan.kishore@oss.qualcomm.com>,
- Mostafa Saleh <smostafa@google.com>,
- Sang-Heon Jeon <ekffu200098@gmail.com>,
- Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Sashiko <sashiko-bot@kernel.org>,
- kasan-dev@googlegroups.com,
- workflows@vger.kernel.org,
- linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- linux-mm@kvack.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <BD7AE50E-F62D-477E-BF8E-F60DF311B061@linux.dev>
-References: <20261119065812.89959-1-songmuchun@bytedance.com>
- <20261119065812.89959-2-songmuchun@bytedance.com>
- <CAG_fn=Wu1Z9OzzNQM8EkvkZvkLSrmGt6HSaGjiFgy5G_z5kkVA@mail.gmail.com>
-To: Alexander Potapenko <glider@google.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="8HvfzmQ9UPbyOTzW"
+Content-Disposition: inline
+In-Reply-To: <2b42e92c.3c89.1a2635d7b4c.Coremail.zl020895@163.com>
+X-Cookie: Never trust an operating system.
 
 
+--8HvfzmQ9UPbyOTzW
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-> On Dec 11, 2026, at 19:43, Alexander Potapenko <glider@google.com> =
-wrote:
->=20
->> No functional change is intended.
->>=20
->> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
->> Reviewed-by: Chris Down <chris@chrisdown.name>
->> Tested-by: Chris Down <chris@chrisdown.name>
->=20
-> Reviewed-by: Alexander Potapenko <glider@google.com>
+On Fri, Dec 11, 2026 at 12:30:00PM +0800, zl020895 wrote:
 
-Thanks.
+> I have not found an in-tree user that relies on an IMR bit above bit 7
+> staying enabled after reset, but I also cannot claim knowledge of every
+> IMR variant. If you are fine with an absolute write of IMR to 0 in
+> dw_spi_reset_chip(), v3 will do it and the Ambarella platform_resume hook
+> goes away; otherwise I will keep the Ambarella-only clear.
 
-> (feel free to only fix the nits if you respin a v4)
+I'm fine doing it for everything, like I say I would expect that it's
+more likely other devices will need it than that it would cause problems.
 
-Will do.
+--8HvfzmQ9UPbyOTzW
+Content-Type: application/pgp-signature; name="signature.asc"
 
->=20
->>=20
->> +static __always_inline
->> +struct shadow_origin_ptr __kmsan_get_metadata(void *address, =
-unsigned int mask)
->=20
-> Nit: Can this be named kmsan_internal_get_metadata() instead?
+-----BEGIN PGP SIGNATURE-----
 
-OK.
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsb7dkACgkQJNaLcl1U
+h9A96wf/UWVnZ1OSnU43RoA2J3H9JQkaLgAAGLdwROTK+vOrNdY62ODMaIgr4FEL
+FSxRm7AUX6qNX9BjAOVuGGhueI2WNZiX+fLthM7jOQ0msFuN6C9Bw8tLCN1ICZSH
+9FvZK42uDEV43OYmbmFSeeFGN9nWvhbgAfdxVN73izd3+N8xnsXjJ34Zr6UD2Nql
+Pf7gAWvxIHeDI+dlY7UV+FfyibQXf0LpVkEj/LE951MLN/SwVKlub1momCDo9/JG
+/nvBLUsgVAyXZ+C13k9BG+b8yOkijmM5O/Xk5erQd8pTiJNCOzHNLBZHiwBAPOTH
+pSQW1POo36eDqcYVd00CNxvO6N6/YQ==
+=BDJC
+-----END PGP SIGNATURE-----
 
->=20
->> +{
->> +       struct shadow_origin_ptr ret =3D {};
->> +       struct page_metadata meta;
->> +       struct page *page;
->> +       u64 addr =3D (u64)address;
->> +       u64 origin_addr =3D ALIGN_DOWN(addr, KMSAN_ORIGIN_SIZE);
->> +
->> +       if (kmsan_internal_is_vmalloc_addr(address) ||
->> +           kmsan_internal_is_module_addr(address)) {
->> +               if (mask & KMSAN_META_MASK_SHADOW)
->> +                       ret.shadow =3D (void *)vmalloc_meta(address, =
-KMSAN_META_SHADOW);
->> +               if (mask & KMSAN_META_MASK_ORIGIN)
->> +                       ret.origin =3D (void *)vmalloc_meta((void =
-*)origin_addr,
->> +                                                         =
-KMSAN_META_ORIGIN);
->> +               return ret;
->> +       }
->> +
->> +       if (mask & KMSAN_META_MASK_SHADOW) {
->> +               ret.shadow =3D arch_kmsan_get_meta_or_null(address, =
-KMSAN_META_SHADOW);
->> +               if (!ret.shadow)
->> +                       goto lookup_page;
->=20
-> Nit: Can you please add a comment here that we assume
-> arch_kmsan_get_meta_or_null() always returns either both shadow and
-> origin or neither?
-
-No problem. Will fix it.
-
-Thanks,
-Muchun
-
->=20
-> Alex
-
+--8HvfzmQ9UPbyOTzW--
