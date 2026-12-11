@@ -1,104 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796982586;
-	b=D0ddLrrVgmufwtHG0A5F6aIpqgMlp96SJG35NS1Px/r2Rix6ya2bzcgRiHXfMX6djbSK
-	 NqUrqwnUdbA2GOQysmqBUj1YzZEHzVFEOnz0yPTSvKNT0ozeMhodNBX3F3UGwdyw6VrGJ
-	 wocsnApPmtdiTra76D05NfG1RDmK25EzK8+QPDsH89DQLkfmXixrclPYTdyBpg7VinbgA
-	 jfPvKT2yw3vnSzhYtFOZBdLaHoU8xEVvttRwAaYSTdpNiADmwer5bRm0AG6nIasJrlGmE
-	 3fqbv1DSwrQsZQtT/Ns6q4F15QtXBRJ0z/DynbOzmqkaNfxD1U8Xg9davp9UXCEPQpg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796982586;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 User-Agent:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=A6/vNmN0O3bO4VcBSsbVAe2av4J0+Fn8xvt+W2r6+KQ=;
-	b=vGFE9r/Q6q2WziFj+r11GopQ4w59rOudq2kgG2Aw5fkn8d21tXeJkki/Mqa29Mg5fsaa
-	 LkOxiv/cRsLjUk/LO8nMaKejaTOanbW2lpCCBSNLhOnhsovCD5z/1SgxffgAo8/Iix27F
-	 OFuQYyYfDGsg3UsdU025gPmgUzEKqgYcm5ETPVwMFN0OFEBpYMRy7kNeJOy18pcGnnIW3
-	 hZbQ8CscwQBM3NmY73h4hNFFfVW6lBEJUepETeRW2sRI/ZRxMoDBMWv97uDtJ0Mmha0xp
-	 N4ckNp9bFXyDSvkpmFV1bHZyvey+Dwl4XWBM8kj9TnJ2gjsoPtdCZiEJ/NBauFy4LRg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gc7Y5TRh;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="Pn+G/rXc";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gc7Y5TRh;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="Pn+G/rXc";
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796982679;
+	b=xsHZvNUN66gXC9KqAQNIUZRCSC1YVuRHCwui0o25wgqbstS4SNcAaGt+9UBdnV4zdGIO
+	 Cp4d2V1I3X6n8728tcsO7iO8beqylqOFvvprv9kHK20NKhvbZ8md1ZfAkOBCXtqt0gLT1
+	 cVi3IrTRmTsx5rGvl1KyhISs4aG/wKkC6im+m2laM2alsnM9DYRPLl0t4MhkwwDMoeqHy
+	 RIHieorSAsUU12T0swBUeN2YoMiu722SNBqNdsYz2L4MAFbRt8tfXdt0xXDGh1x9/VwNf
+	 Rd5UEAGUP+zdnMuIsiFm8aTof8CyB1HDnl5VDTFm+WrcBaM2gv4l1+l3A2xTpuDXh1Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796982679;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=FYZ7QEe35LFzrsoYaKEof/3GbvSmZCxZOJXc5R8L0G0=;
+	b=nYwnyLWGghV0X9Yk6q9j62e3HD9yv1w10yyjTNBxRmBD50n7h3qcdAupo9036s5zPUpI
+	 FwibaZ0Ji07VHHbXOdZc176Eh8bX+zUjDfzmMPZOhv8QNuCP6+lYwyPvN0dwWRsZan9d/
+	 GqCGd9adYABC7kNskkXetHTP71KJgC9qThEUOQuPALRN6ZQ90EDGmjSnk4mrwCfIKf5j2
+	 nFtnL/QejUkIixgH88cMHTrYjuqj+CaHPmVG3XNuCViDWbyk+NmMqZr02JmDWOAj3Mu04
+	 wpP04Lq/GwuSiJ1tmtqMLhE9lt05UkSEcHKileczdXDVUuD8WkxeUwIPWOgLQzOMG1w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=HhIxY9E+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E8F2606A33F;
-	Fri, 11 Dec 2026 09:49:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E8F2606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BDBA606A68A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:51:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BDBA606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gc7Y5TRh;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Pn+G/rXc;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gc7Y5TRh;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Pn+G/rXc
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id C26071FB20;
-	Fri, 11 Dec 2026 09:49:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796982583; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=A6/vNmN0O3bO4VcBSsbVAe2av4J0+Fn8xvt+W2r6+KQ=;
-	b=gc7Y5TRhi24yUjZTR4di2naGHUtzbVE13yqCvF+tEO3Zj7Apg2U6MvkQ8f/bqvqn2xViyo
-	2ByIZIg1u2EIS1VFrtAW6EvDxbdCsE+bB9ul0ye88ViNmgleFHMgInyHr8B59nkUr13vjf
-	ZDo1lHGbBQf0GoXOpoWUv2z/PP6SXc8=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796982583;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=A6/vNmN0O3bO4VcBSsbVAe2av4J0+Fn8xvt+W2r6+KQ=;
-	b=Pn+G/rXcO+6dm/ygp9KMo1UBKEVwRe0IXBruB3YwrOcMWdc/CwB+Uo0S0wgjP0qBFoC9fk
-	YsfcrjI9kaVQ4RDA==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796982583; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=A6/vNmN0O3bO4VcBSsbVAe2av4J0+Fn8xvt+W2r6+KQ=;
-	b=gc7Y5TRhi24yUjZTR4di2naGHUtzbVE13yqCvF+tEO3Zj7Apg2U6MvkQ8f/bqvqn2xViyo
-	2ByIZIg1u2EIS1VFrtAW6EvDxbdCsE+bB9ul0ye88ViNmgleFHMgInyHr8B59nkUr13vjf
-	ZDo1lHGbBQf0GoXOpoWUv2z/PP6SXc8=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796982583;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=A6/vNmN0O3bO4VcBSsbVAe2av4J0+Fn8xvt+W2r6+KQ=;
-	b=Pn+G/rXcO+6dm/ygp9KMo1UBKEVwRe0IXBruB3YwrOcMWdc/CwB+Uo0S0wgjP0qBFoC9fk
-	YsfcrjI9kaVQ4RDA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7A73E1344D;
-	Fri, 11 Dec 2026 09:49:43 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 7ZlUEzfHG2uvUwAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Fri, 11 Dec 2026 09:49:43 +0000
-Date: Fri, 11 Dec 2026 10:49:42 +0100
-Message-ID: <87jylg6tah.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
- Linux Sound Mailing List <linux-sound@vger.kernel.org>, Linux Kernel
- Mailing List <linux-kernel@vger.kernel.org>
-Subject: [GIT PULL] sound fixes for 7.4-rc7
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=HhIxY9E+
+Received: from [IPv6:::1] (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: lst@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 266A42020F7;
+	Fri, 11 Dec 2026 10:51:16 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796982676;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FYZ7QEe35LFzrsoYaKEof/3GbvSmZCxZOJXc5R8L0G0=;
+	b=HhIxY9E+BzA05bXUxSj0zuDOQ7pUFVGSVA9rY9DfNWdxciOSU6oYizPqtWpVOHH9vpNbh3
+	VE10PYgan8M9nSW57Q5zWFKoE763hVAzCXy9pER8Ov9AqLoeGmcd/xEuebt78AbQd+mvaW
+	oCdDu1E/FGEVWg72PDg/xb9AmEWoCcK1aZngmfBJnsFDvUjMpq/0W/URIGUx/Fy8LMrfHd
+	Bz8cTvK1drVRa4CzmG2q/8PNGOHQlMVH6MjYm+kLmDdI7ElbyQp9yJaiXLhhw/Ln6PXgHl
+	9QunRIbT+uyAOw8rv0Q8tq6FI0zFLt8YLRk/2VQDbuNlhVnkS8M7gUDrkGw+7w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796982676;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FYZ7QEe35LFzrsoYaKEof/3GbvSmZCxZOJXc5R8L0G0=;
+	b=FEfwoTEwDZBLF3IJJla/yhWZDZgrsaWBhm3x3z4AF4h2aj6vQcfiNGCjpDkWS1XuWQ5SAh
+	wN5AU2K8juB4aikxEsR0UTL7qbcpWNjgJLt+9/8Mw+2s7e8+G6OFRbAlUbSwZLfcgSe2Q1
+	HPOgT1kRy7yHCiZOorHQJQAuMpx8jsiC23n8w8JNJglVgedp8ZCF0sqnWuYu08D96YFqVo
+	SU+iCLLJVC9qFMm4E32ODHU40+B7pezlL6K2WkpAblThe60MQB+ZJzMi2TZPd5/A6JtQn0
+	U5RVvzjaTsTz3CbTOrUfir/gOLKQWhcoLPU0GonHOtV7t2Fob6n7SRJ2RP8zyQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=lst@pengutronix.de smtp.mailfrom=l.stach@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796982676; a=rsa-sha256;
+	cv=none;
+	b=Op89PUIV//heHgEyuKQpvjc5HrEmb4ZjESn6yQp3gyTDoQyCJDEmupQZZdjP6tAF5JY8zN
+	A9wZTxHEhrwa2gnaZPEBswum1/j3E5X6eBWdnWhlEwVt9S8uGeThDrFz5koiDiHDZ7BYYX
+	qNerHoJlowa+klNMX0zNX/s9HwLN4LRms96iTM8HQVXCDIpW2ngJ0VSLn68Ymr6CGJeStB
+	0TK4WFqHQPVRMU8qhZN4PkuIajpu6WmrdpTo+vDs5OIdEpCh8tyyAQgCjYmfciiA+s+Nuk
+	jLkFF2hOiGwEEP7Fu5707j6N4QFShRvqt5Ptr985oYmn/drzlfzq54Jm1pALAA==
+Message-ID: <0efd463c05e57955f8e5790563c155dfdd247f74.camel@pengutronix.de>
+Subject: Re: [PATCH 5/7] drm/etnaviv: Change the GPU clock between jobs
+From: Lucas Stach <l.stach@pengutronix.de>
+To: Christian Gmeiner <christian.gmeiner@gmail.com>, Russell King	
+ <linux+etnaviv@armlinux.org.uk>, David Airlie <airlied@gmail.com>, Simona
+ Vetter <simona@ffwll.ch>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard	 <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>
+Cc: kernel-dev@igalia.com, etnaviv@lists.freedesktop.org, 
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Christian
+ Gmeiner	 <cgmeiner@igalia.com>, stable+noautosel@kernel.org
+Date: Fri, 11 Dec 2026 10:51:15 +0100
+In-Reply-To: <20261120-etnaviv-gpu-freq-trace-v1-5-445fc6eacddf@igalia.com>
+References: <20261120-etnaviv-gpu-freq-trace-v1-0-445fc6eacddf@igalia.com>
+	 <20261120-etnaviv-gpu-freq-trace-v1-5-445fc6eacddf@igalia.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,141 +97,164 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Score: -12.30
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_DN_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[kernel.org,gmail.com,vger.kernel.org];
-	RCPT_COUNT_FIVE(0.00)[5];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Level: 
+MIME-Version: 1.0
 
-Linus,
+Am Freitag, dem 20.11.2026 um 11:40 +0100 schrieb Christian Gmeiner:
+> From: Christian Gmeiner <cgmeiner@igalia.com>
+>=20
+> Thermal throttling changes the core clock while a job is running. This
+> can hang the GPU. On a GC7000 rev 6009 I toggled the cooling state
+> every 200 ms during glmark2 runs and got 25 hang recoveries in 24 runs.
+> With this change I got none in 34 runs.
+>=20
+> Hold back new jobs in etnaviv_gpu_submit(..) and wait for the queued
+> ones before changing the clock. A hang recovery counts the dropped
+> jobs as completed, so it ends the wait too. If the GPU suspends while
+> we wait, the resume applies the new scale.
+>=20
+> The wait gives up after one job timeout. Then the clock changes while
+> a job is running, as it did before. The timeout is needed because a
+> hang recovery stops the scheduler, which waits for the run_job work,
+> and this work can be the job held back in etnaviv_gpu_submit(..).
+>=20
+> drm_sched_wqueue_stop(..) is no alternative. The hang recovery uses
+> the same pause_submit flag and resubmits jobs without looking at it.
+>=20
+> A cooling request now blocks until the GPU is drained, up to one job
+> timeout, and with it the thermal zone if a governor made the request.
+> The held back submit blocks the scheduler workqueue, which also cleans
+> up finished jobs. So the IRQ handler wakes the waiting clock change
+> itself.
+>=20
+Why can't this whole thing reuse the event/etnaviv_sync_point machinery
+used by the perfmon samplers, where we already have a clean way to stop
+the GPU between jobs, do some things and then restart processing?
 
-please pull sound fixes for v7.4-rc7 from:
+Regards,
+Lucas
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound.git tags/sound-7.4-rc7
-
-The topmost commit is 44a441dbb431a9a15f5ed4e6ed6f6269d66b59b4
-
-----------------------------------------------------------------
-
-sound fixes for 7.4-rc7
-
-Nothing thrilling here, just a collection of small fixes.
-There is one core fix for sequencer, and all the rest are
-device-specific ones as usual.
-
-* ALSA core
-- Fix race / potential UAF at SNDRV_SEQ_IOCTL_SET_QUEUE_TIMER ioctl
-
-* HD-audio
-- Fix incorrect fixup definitions in Realtek ALC269
-- Mute and mic-mute LED quirks for various HP laptops
-
-* USB-audio
-- Skip controls of UAC2/3 mixer units with short bitmap
-- Fix mixer index bit collision for RME Babyface Pro
-- Skip sample rate readback for Razer Kiyo X
-
-* ASoC
-- Fixes for AMD ACP70 ES9356 SoundWire support, MECHREVO WUJIE jack
-  and ACPI fixes, quirk for Acer Extensa
-- Fixes for TAS2781 firmware handling, TAS2783 SoundWire, and RT712
-  SDCA PLL2
-- Fix Qualcomm payload size calculation in AudioReach
-- DT bindings for sun4i-i2s sun50i-h6-dmic
-
-----------------------------------------------------------------
-
-Andrey Starostin (1):
-      ASoC: amd: yc: Add DMI entry for Acer Extensa 215-23
-
-Bharat Dev Burman (1):
-      ALSA: hda/realtek: Enable mute LED on HP Pavilion Gaming 15 dk-2xxx
-
-Binye Qi (weearc) (3):
-      ASoC: amd: Add ACP ACPI flag override for MECHREVO WUJIE
-      ASoC: amd: Add ES9356 SoundWire support for ACP70
-      ASoC: es9356: Fix jack detection on MECHREVO WUJIE
-
-Derin Eryilmaz (1):
-      ALSA: hda/realtek: Enable mic-mute LED on HP OmniBook X 16-bg0xxx
-
-Ismaïl Bahloul (1):
-      ALSA: usb-audio: Babyface Pro: keep the mixer value out of the index bits
-
-J Sangster (1):
-      ALSA: usb-audio: Skip controls of UAC2/3 mixer units with short bitmap
-
-Jack Yu (1):
-      ASoC: rt712-sdca: extend settling time in PLL2 clock patch
-
-Lee Mann (2):
-      ASoC: tas2783-sdw: restore the stereo split when no SDCA function data
-      ASoC: tas2783-sdw: only split the stereo stream when the amps share a link
-
-Lorenzo Golluscio (1):
-      ASoC: qcom: audioreach: Fix payload_size in audioreach_shmem_set_media_format()
-
-Nguyen Minh Tien (2):
-      ASoC: dt-bindings: sun4i-i2s: Add Allwinner A733 compatible
-      ASoC: dt-bindings: sun50i-h6-dmic: Add Allwinner A733 compatible
-
-Roman Popov (1):
-      ALSA: hda/realtek: Add quirk for HP ProBook 455 G8 mute LED
-
-Seyediman Seyedarab (1):
-      ALSA: usb-audio: Add QUIRK_FLAG_GET_SAMPLE_RATE for Razer Kiyo X
-
-Shenghao Ding (1):
-      ASoC: tas2781: Fix wrong config count used in fw header parsing
-
-Sungwoo Kim (1):
-      ALSA: hda/realtek: Fix incorrect fixup definitions in alc269
-
-Takashi Iwai (1):
-      ALSA: core: seq: Fix race at SNDRV_SEQ_IOCTL_SET_QUEUE_TIMER ioctl
-
-Zhang Heng (1):
-      ALSA: hda/realtek: Fix mute LEDs on HP 255 G10 Notebook PC
-
----
- .../bindings/sound/allwinner,sun4i-a10-i2s.yaml    |  1 +
- .../bindings/sound/allwinner,sun50i-h6-dmic.yaml   |  1 +
- sound/core/seq/seq_clientmgr.c                     |  4 +--
- sound/core/seq/seq_queue.c                         |  8 ++----
- sound/core/seq/seq_queue.h                         |  4 +--
- sound/hda/codecs/realtek/alc269.c                  | 12 ++++++---
- sound/soc/amd/acp-config.c                         |  6 +++++
- sound/soc/amd/acp/amd-acp70-acpi-match.c           | 30 ++++++++++++++++++++++
- sound/soc/amd/yc/acp6x-mach.c                      |  7 +++++
- sound/soc/codecs/es9356.c                          |  8 +++++-
- sound/soc/codecs/rt712-sdca.c                      |  9 ++++---
- sound/soc/codecs/tas2781-fmwlib.c                  |  4 +--
- sound/soc/codecs/tas2783-sdw.c                     | 27 +++++++++++++++++++
- sound/soc/qcom/qdsp6/audioreach.c                  |  8 +++---
- sound/usb/mixer.c                                  | 20 ++++++++++++---
- sound/usb/mixer_quirks.c                           |  2 +-
- sound/usb/quirks.c                                 |  2 ++
- 17 files changed, 124 insertions(+), 29 deletions(-)
-
+> Fixes: bcdfb5e56dc5 ("drm/etnaviv: add etnaviv cooling device")
+> Cc: <stable+noautosel@kernel.org> # needs store_release_wake_up(..)
+> Signed-off-by: Christian Gmeiner <cgmeiner@igalia.com>
+> ---
+>  drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 51 +++++++++++++++++++++++++++++=
++++++-
+>  drivers/gpu/drm/etnaviv/etnaviv_gpu.h |  1 +
+>  2 files changed, 51 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etna=
+viv/etnaviv_gpu.c
+> index c819f5fc4418..9b112d053abd 100644
+> --- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+> +++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+> @@ -1452,6 +1452,14 @@ struct dma_fence *etnaviv_gpu_submit(struct etnavi=
+v_gem_submit *submit)
+> =20
+>  	mutex_lock(&gpu->lock);
+> =20
+> +	/* a clock change waits for the queued jobs, don't add new ones */
+> +	while (gpu->clock_change_pending) {
+> +		mutex_unlock(&gpu->lock);
+> +		wait_var_event(&gpu->clock_change_pending,
+> +			       !READ_ONCE(gpu->clock_change_pending));
+> +		mutex_lock(&gpu->lock);
+> +	}
+> +
+>  	gpu_fence =3D etnaviv_gpu_fence_alloc(gpu);
+>  	if (!gpu_fence) {
+>  		for (i =3D 0; i < nr_events; i++)
+> @@ -1542,6 +1550,13 @@ void etnaviv_gpu_recover_hang(struct etnaviv_gem_s=
+ubmit *submit)
+>  		event_free(gpu, i);
+>  	spin_unlock(&gpu->event_spinlock);
+> =20
+> +	/*
+> +	 * The dropped jobs never complete, count them as completed so a clock
+> +	 * change does not wait for them. Resubmitted jobs get new fences.
+> +	 */
+> +	WRITE_ONCE(gpu->completed_fence, gpu->next_fence);
+> +	wake_up_all(&gpu->fence_event);
+> +
+>  	etnaviv_gpu_hw_init(gpu);
+> =20
+>  	mutex_unlock(&gpu->lock);
+> @@ -1652,12 +1667,20 @@ static irqreturn_t irq_handler(int irq, void *dat=
+a)
+>  			 * we can end up processing event 0 first, then 1.
+>  			 */
+>  			if (fence_after(fence->seqno, gpu->completed_fence))
+> -				gpu->completed_fence =3D fence->seqno;
+> +				WRITE_ONCE(gpu->completed_fence, fence->seqno);
+>  			dma_fence_signal_timestamp(fence, now);
+> =20
+>  			event_free(gpu, event);
+>  		}
+> =20
+> +		/*
+> +		 * A clock change waits on fence_event for the queued jobs.
+> +		 * Job cleanup wakes it, but a submit held back for the clock
+> +		 * change blocks the ordered scheduler workqueue and with it
+> +		 * the cleanup. So wake it from here as well.
+> +		 */
+> +		wake_up_all(&gpu->fence_event);
+> +
+>  		ret =3D IRQ_HANDLED;
+>  	}
+> =20
+> @@ -1789,6 +1812,7 @@ etnaviv_gpu_cooling_set_cur_state(struct thermal_co=
+oling_device *cdev,
+>  				  unsigned long state)
+>  {
+>  	struct etnaviv_gpu *gpu =3D cdev->devdata;
+> +	u32 fence;
+> =20
+>  	mutex_lock(&gpu->lock);
+>  	if (state =3D=3D gpu->freq_scale) {
+> @@ -1798,8 +1822,33 @@ etnaviv_gpu_cooling_set_cur_state(struct thermal_c=
+ooling_device *cdev,
+> =20
+>  	gpu->freq_scale =3D state;
+>  	/* a suspended or not yet reset GPU picks up freq_scale later */
+> +	if (gpu->state < ETNA_GPU_STATE_RESET) {
+> +		mutex_unlock(&gpu->lock);
+> +		return 0;
+> +	}
+> +
+> +	/*
+> +	 * Change the clock between jobs: hold back new jobs and wait for the
+> +	 * queued ones, as a job that runs across a clock change can hang the
+> +	 * GPU. The wait must be bounded: a hang recovery stops the scheduler,
+> +	 * which waits for the job held back in etnaviv_gpu_submit(), and that
+> +	 * job waits for the clock change. So give up after one job timeout and
+> +	 * change the clock anyway.
+> +	 */
+> +	WRITE_ONCE(gpu->clock_change_pending, true);
+> +	fence =3D gpu->next_fence;
+> +	mutex_unlock(&gpu->lock);
+> +
+> +	if (!wait_event_timeout(gpu->fence_event,
+> +				!fence_after(fence, READ_ONCE(gpu->completed_fence)),
+> +				gpu->sched.timeout))
+> +		dev_dbg(gpu->dev, "clock change while jobs are running\n");
+> +
+> +	mutex_lock(&gpu->lock);
+> +	/* the GPU may have suspended while waiting, the resume applies it */
+>  	if (gpu->state >=3D ETNA_GPU_STATE_RESET)
+>  		etnaviv_gpu_update_clock(gpu);
+> +	store_release_wake_up(&gpu->clock_change_pending, false);
+>  	mutex_unlock(&gpu->lock);
+> =20
+>  	return 0;
+> diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.h b/drivers/gpu/drm/etna=
+viv/etnaviv_gpu.h
+> index e89d591d7404..dddeabce6eb4 100644
+> --- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.h
+> +++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.h
+> @@ -136,6 +136,7 @@ struct etnaviv_gpu {
+>  	u32 next_fence;
+>  	u32 completed_fence;
+>  	wait_queue_head_t fence_event;
+> +	bool clock_change_pending;
+>  	u64 fence_context;
+>  	spinlock_t fence_spinlock;
+> =20
