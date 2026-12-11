@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796959490;
-	b=CtRSNqIauHsSDpXfTqMYsEFujbZJl1+42NojVp3wyE/OWts/+KSGKKZ8Hr/T9k5ElXmb
-	 maEQ862AEx9+ehfZH0uc1XqXk7pE++emEcVRjUe8vH32/tboJV1C9oXAyoRAFAv1bsIVf
-	 xiJofjCFscFOPrxzDSB+BHZN1SyKzgqQ+HoA9XBnoKritzaqqGX90TvuJVSYi3KC1G49f
-	 H/C3I1y9T6Li71vJuGzoea6b7I53tPlOi0Sh21bz5CI8wWAnwNDzFIsFsJ+VlihWQf834
-	 4fGsvXAiyoMXFbjgdeRaRcJQ88fOgtuDFmIaTMxXfZ1JyjJoboxK4JLlKXISpoxfZ2g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796959490;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=N+YZhqzQFNIoKhGU5DEPvdiAkAYFPWyjo2VGtAQu49U=;
-	b=pfZb/LIFEV2w+Wh80AU25CFBCMXtWTRUbLaQAM3KSKCLNXxa//yayL8W2+AqnwHO413E
-	 qyyxWKwemx4X+KplkUZZGZox+JilsTwPd+rv6/5OZU7YFonXCDeroUUTuBQM1YPzXw76j
-	 JWNlJVDq1KCJOYOFroU3nYlYcAA27IWChjja8DhFyGcfAxArogpRM80XWSomBO37CN6i7
-	 Qdewc573VriMHb8w02uMXhExbATwsG9T+lWun2UCRJmg2m+hKZW+YI1h7MDsLpqZYK5rW
-	 Xj/07oAqXrr6e/4AVavjeDuK75w6TJeTm9gwfxWcPMwtSB54vKhvQoI0kf7EUVcdVKg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="Ivaf4/hp";
-	arc=none smtp.remote-ip=43.163.128.52
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.52])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.222.178
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796959491;
+	b=LGBZfiQoBYXzNpRqq3Kd0R0YCgA0RLanWwlo/YAgctE0VMRTILKKpFcwmrGZA8bjJ1Kx
+	 WbeSZGu02GKw5uIjfTa/bw/ei6KuTUm9Ubd6VTTs6OiY7UKEZEhNlyyUfXx91XMMD5vS9
+	 ig8oB7VUiMqT63/b/hMXhOQDF/dg2h41bWvoMaEw31eMVQZ2+L/2IArclDoiaXcZmfayz
+	 sXTLXC9Br3O7G0a8t7ThDFT+G0q7SHtA3naZncbojbWJrxL+13ebzWZExvFCLhq4a4fxk
+	 z5riKnqmgvIS/DovW5ocmpkObGxALqdfwd3c/EG6GclrxjJYOVapxuGRZtUoO8/rmHA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796959491;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=RDGM7GFJVGl5cUMVfRL2evgwx1hR7HEl+rFd9/IMJ/U=;
+	b=sE0BWTeY5V11UAkQ1DegHpOro5JPdWVMTRAt5JEde/pZC3f8MmjFD/fDdH6G3ClyDPaM
+	 eMpSXHO1xvUlw0yRM6NBBPneKFNJaGXA6057f/MtUJb3ZDTEVAlYM3M+tGaCWk8tNqVmy
+	 HWMD1HdjAjaCdZMX03MstEa6C25zMNEyls9dFWZJ7hjJYiJWma+lS+EFZZKTN7vG1C2i9
+	 /dmwnkvhvD67RNetD6HLjUputZXlHB2Sy4u1FRzjxltOTFae9aCp1M9u/a1XGcLkanvlV
+	 6dwoKw/AE71lu3dg6PCbUU6ycnQ7PpRdsErPc88BH1UIdhf2WhwJdqax/ZEPEzvZxdQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DKCfFOkq;
+	arc=fail smtp.remote-ip=209.85.222.178
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 723B9606A33C;
-	Fri, 11 Dec 2026 03:24:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 723B9606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 685BF606A691
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:24:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 685BF606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Ivaf4/hp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796959480; bh=N+YZhqzQFNIoKhGU5DEPvdiAkAYFPWyjo2VGtAQu49U=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ivaf4/hp6UbvdSYqxYB2iJy8sBb38gS0u1yD0px2q7MNS27emqncjtHkFACzXjHz3
-	 OnGv542p6224H8UsW55W+eyKTYPdar3s/pFUdhxZ+PEPd8iMsJRZ4uRBv7ASClnyYl
-	 OFl46wX2fMNVUGvNEyYJb3KjpXFZ8EMNc3M2ehqw=
-Received: from HF ([183.15.201.1])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id 620234AE; Fri, 11 Dec 2026 11:24:32 +0800
-X-QQ-mid: xmsmtpt1796959475tccg4hfsx
-Message-ID: <tencent_5D0711763EDDFFF2A1E28C577DF859497F0A@qq.com>
-X-QQ-XMAILINFO: NGZp1yYNf7Y+wDIPPzpoFjv2rP+I+2GQl4Yk6RoI4jEDXqtLmIjFkRPrbtpePx
-	 RP7Uo2q8I5t0RtIv4SYM++FrH8jQuGM0klzGrdg61MmldcLagKGrhhWMts3mVtt9TtJWMS5mOEHL
-	 TuFlpFHRPn6bY7kkVLlhOKkC5BsdPAwbOyzSG1N/MtgsKPZQAkc4PakKRhlol1GCPM0CZovs1Jtg
-	 b8Z4CTYuBUxaz1Uwj3kbT3tLLyHSwIo+YqdoZXY2AYagbtE3H0H6FTM5Kpon627NZFiHPe9znZ51
-	 13DO9d+weFnVvsi1zYWckVbtk9g2z5LMtLa5bdreqcLmCBaRX8o2rCog7oz77KAHpStH6ZHb6a3o
-	 K3Ky0w+aqTqe3pTie8yev3FrJ7bg45KnwilXFhCWS3Ga5R7TzT6d23vcv2sTDuJOQHm67nGV22sz
-	 aFm+qZH4/TZ35hPTrrJzllI2VHrti9zgx07nlBrpSbHYiqdcWaifCrC1H6xm1adxe0Z8hSZD+niL
-	 u+I1dJbiJbDXtL2RelT6iyZnDYHO+QqvTS3rFuh+Rt2F6WE82XP23Qh9RIYVjsOsRUOy/1HsZdpD
-	 AqD24BSdSub/fHoUwD4Wu0moizx1P4MX/1ZL09gRum4cyCoRKVcNBU6p4Hji16Mz/hAuqCkNSQL+
-	 hdjcDpW4yPS+kAsvkDEt1RhF7s6aZ97G5jLBSipUn3LmK8W4TQbOb3Pou085u5ce58RzSynNk5qH
-	 OjPDA0oaiNIeVZ2ZjxLzV0hjAxnBZy9XlElHazotOy1rZF14B5hWU1UCIGqAZ5pJbLDwtgo0V1XK
-	 hhETiSHTberH8dqQFVufnZ6h9B+oFrBzkC4w0s5Ciqe5KljraPzxzkdSE+qd47OQlNQO3d8yoeV8
-	 h6l9Iycy0zktkt3kM6fadkR8UC2PV0XcFxmFoYBoMDThMW8P6bt2jE2xtQwcgqPomYgiqv6/qpSR
-	 BgfGZ2Hl7TDQU50Vf6WO4CnR2i6O5VwKUgQtA5oPJK/JRluLYc6uxQrjzrmYU1g74sZzWlPLJxN6
-	 2eF49XOk5acs2o+bJcIiMNLg8Ys2rA8Qkfd/OKZ7YGxMdahVBh7ojVKobpwa9P2mSUUSZC3pJToz
-	 R5mffspzLHgHXMlOZOFoCP7S8b2Q==
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: Hefei <3066883572@qq.com>
-To: dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	linux-fbdev@vger.kernel.org
-Cc: neil.armstrong@linaro.org,
-	jesszhan0024@gmail.com,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	dmitry.torokhov@gmail.com,
-	lee@kernel.org,
-	danielt@kernel.org,
-	jingoohan1@gmail.com,
-	pavel@kernel.org,
-	griffin@kroah.com,
-	rydberg@bitmath.org,
-	deller@gmx.de,
-	3066883572@qq.com
-Subject: [PATCH v7 2/6] dt-bindings: input: add Jadard JD9365TX touchscreen
-Date: Fri, 11 Dec 2026 11:24:27 +0800
-X-OQ-MSGID: <20261211032431.586-2-3066883572@qq.com>
-X-Mailer: git-send-email 2.55.0.windows.5
-In-Reply-To: <20261211032431.586-1-3066883572@qq.com>
-References: <tencent_C93E80ACC0BEB9083D9EE87E575073C67D09@qq.com>
- <20261211032431.586-1-3066883572@qq.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DKCfFOkq
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-949664ee41cso49354585a.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:24:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796959490; cv=none;
+        d=google.com; s=arc-20260327;
+        b=V4FuYqBOU/CJc3OHgVhuombo5/OiFUNIkot+hTBIsmWD6vJ8mZJ+1lglqXWIihmYnR
+         LtS+Jb87gkPDRYIse+fFJE8GOg/fyxjkVBKU8jJlltdOhbbNtFxfD4OOO21RPpdPmYD0
+         Va+8+WW4YkScNRx0cjoGp89hoD6HNIQZR4KMImfqL68RTap3SitXtPj7Tm+PyfJ/PofR
+         xfrc9sGD4zI16mF4zTZvuymk9bE9BY9T54RrAUrCVFRe5PpZjCMlsQc5k/maBpw5f/J+
+         /BgkvkcZaqz24t9n4+jmrOoFUVrxB5JIEqqnzN0z53ta39q1iuUxVdrVlc5FSTP7+Avo
+         9AiQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=RDGM7GFJVGl5cUMVfRL2evgwx1hR7HEl+rFd9/IMJ/U=;
+        fh=63bJWo+fkt4POV1xgAJZXCa8VgQeo7KUC+d0pu/Mapo=;
+        b=Vg16twY7qkNq7h1ik0Zmtqqg3yG5vhfCDzgEekQE9jxyluMzPAaiKw+CmR8RWZfmSb
+         9T04LRtAB58wQXWI8ZEl9TkIWX4C65tukM/+Vkij02dgecF6obXB9pDBUtmCslHiTGU/
+         odldCK4KyLcYmkqZlW2ihh80niWSKlVz7M413wdeOLnGcPyYZKou+tlrutf0hwCVQ7/l
+         TgrLMywKQOt8HoHGESsElMhK/53fAPIExNL9VaN3Be0lSJZGe931LGXx+iWPLAQtyFsU
+         0urzOBP1zIqJdzIVO53QgWe6ra3ASER6AcGNAiptcH5wpcN/632Ht7DXFyXLG+0rIa8M
+         gC6A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796959490; x=1797564290; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RDGM7GFJVGl5cUMVfRL2evgwx1hR7HEl+rFd9/IMJ/U=;
+        b=DKCfFOkqAx+YgnGeVg0CE558TJOykNSYiK350rsohvMwqxFM1PaLdgf61t25/fxdfp
+         EEZGJnrrzs0Vii7tbqLdPK2TYwSsR9pJ1F/LlYj38ToP8GbedKcGUG3BrBdows0tPeGG
+         pZQUPX9zH+4WCbuXSrbF8nD/lG+8xeQOSogpqEP49tQhc+sbfmZLb0vbEg2o5v3ujcxS
+         lUv+QMaGw34sVoFmYTCYtil1qxbegep8wOdjG7vy9XrAzGsoPNkEBfbEEhPywET1DLhP
+         9sDj7VVvgdDe6FBAEd4GvScCxvmf8/GvURI8Pw87xTSfMrnhjL9ciFUfMqgpVJlrL+FI
+         62Dw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796959490; x=1797564290;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=RDGM7GFJVGl5cUMVfRL2evgwx1hR7HEl+rFd9/IMJ/U=;
+        b=vb5poGNYHYsB7QsEYV5pZZ3GCViwtI/N3jrBzDqXyaVUc5BwKY/gv2HPkGow90joFO
+         Jw1Ks+uuNQioJzeqMlfkl0kpukrxQD0oki54iykSpyTYp0cCpk/EPOOczXDhh0rjIBLz
+         flUHPyMz91uHLWA5Vn69mE4IPAtXkxdyqK+E5OcKTxn6UGM3ArqEPd0bnObUmGc6RiN1
+         2ImyMTHbo+zcmt6ECjY24FjzQWWO4phxGKzNHOeL5EtromPwwWkBkyzn4SGttD6qD0Bs
+         Xh1kEXg1Khzf19gqkX7nCikLjeCdEn1VJVSL/Ws3rRKNk+bGdFHYnPgJDHfmfJI+pQCA
+         qYHQ==
+X-Forwarded-Encrypted: i=1; AL+hErF82vbfUziq5f0CxFHl94AYS+0zATTz/7+ztU3XO+UGRjZ6Ux3agN5Ntf1um+sujMxq/UHirUWQ8bzbHQI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/rujQ5vF1vAsbQZ/hEl1/mN7uLVnitfnoy7d+SvqSPdQCiLfkA
+	XgRkOk0kzzf9U33/eITl4vUeynfnSvPRSDqJ59JfUqEAN0oKCTeh1o9dyPOUwLLkP6+7Ztk/eHc
+	PK+Lnv21WIfhPM3KM3w6KUvNG6uHw7zc=
+X-Gm-Gg: AZFdTZebAY6R/AlpwUvr983i6KVYxJT2Djsuy73USx3Gw9NTiOgewwB+xY1nfs3CME4
+	vQkXaL2JD0O4Crmq06vqksE4OuzL4qQYM1t/vAsGBgwPvoNrWNmHs896A/5M4Y8PiPSn0bttXx4
+	LCHH0dKYis+ZNPgAFLmTwRKr2/poiXZuOXG5vcQKjwJZ0ZCF76NjmrwhyY0DloaH0o3qkGsDIu7
+	h62zjB21/4/t4XTGmP4+jJOwf+9s5NTMy5X+zTo9bBxRx6cyy17leoaBGhXI1EgN+jeEar86gLh
+	uo9ykA5hsgaKagDFcf0JhACupZYBQUi/U36CzXcJzVTOAphhLbA5rLUEwyNxLrnk/RMVZgJokgP
+	tp8ZLdMTjsKMkf+vngINt+8JxoPaA6KuJNKxBK1smvRsOS0WLOa/C07Evng0LyfhEg45iKe6WPD
+	Z4nqpYCLvoRMcRa6EOpDOugA==
+X-Received: by 2002:a05:620a:4094:b0:949:57b4:387a with SMTP id
+ af79cd13be357-94ae6d150d5mr186212085a.36.1796959490257; Thu, 10 Dec 2026
+ 19:24:50 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,104 +104,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <axq3MliwtNjjHPNt@sirena.org.uk> <781e98e3-6e0f-4d2d-b454-cc8f30eb4095@foss.st.com>
+ <b160bcb0-0e96-4143-aeb6-3819f9862558@sirena.org.uk> <DNH60F4TZ6TI.3OX2QI54XIKY1@kernel.org>
+In-Reply-To: <DNH60F4TZ6TI.3OX2QI54XIKY1@kernel.org>
+From: Dave Airlie <airlied@gmail.com>
+Date: Fri, 11 Dec 2026 13:24:37 +1000
+X-Gm-Features: Aa3M54r7kpPj4OQSJNIUhv6l9LWcB0KjmXACbp7sYDk9CsAEn-qTQe5vGeZrhec
+Message-ID: <CAPM=9tykPADTCJCrEDgiSM7xU=4-yyk0TRhCuh6GMtvcyssM8Q@mail.gmail.com>
+Subject: Re: linux-next: manual merge of the drm-tip tree with the drm tree
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Mark Brown <broonie@kernel.org>, 
+	Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>, Dave Airlie <airlied@redhat.com>, 
+	DRI <dri-devel@lists.freedesktop.org>, 
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
+	Linux Next Mailing List <linux-next@vger.kernel.org>, Pengpeng Hou <hppiscas@163.com>, 
+	Alex Deucher <alexander.deucher@amd.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Document the in-cell I2C touch companion used on JD9365TX modules.
-Many FPCs omit the interrupt line; boards may still wire one.
+Ack for dropping the drm tree in favour of the drm-tip one.
 
-Signed-off-by: Hefei <3066883572@qq.com>
----
- .../input/touchscreen/jadard,jd9365tx.yaml    | 63 +++++++++++++++++++
- MAINTAINERS                                   |  6 ++
- 2 files changed, 69 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/input/touchscreen/jadard,jd9365tx.yaml
+Dave.
 
-diff --git a/Documentation/devicetree/bindings/input/touchscreen/jadard,jd9365tx.yaml b/Documentation/devicetree/bindings/input/touchscreen/jadard,jd9365tx.yaml
-new file mode 100644
-index 0000000..a49a558
---- /dev/null
-+++ b/Documentation/devicetree/bindings/input/touchscreen/jadard,jd9365tx.yaml
-@@ -0,0 +1,63 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/input/touchscreen/jadard,jd9365tx.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Jadard JD9365TX in-cell touchscreen
-+
-+maintainers:
-+  - Hefei <3066883572@qq.com>
-+
-+description: |
-+  In-cell touch integrated with Jadard JD9365TX DSI panels. Many module FPCs
-+  expose only the I2C bus; some boards also wire an interrupt GPIO. The
-+  touch controller is commonly powered from the same rails as the panel.
-+
-+allOf:
-+  - $ref: touchscreen.yaml#
-+
-+properties:
-+  compatible:
-+    const: jadard,jd9365tx
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  poll-interval: true
-+
-+  vdd-supply:
-+    description: Analog / touch power supply
-+
-+  iovcc-supply:
-+    description: Digital I/O power supply
-+
-+  reset-gpios:
-+    maxItems: 1
-+
-+required:
-+  - compatible
-+  - reg
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        touchscreen@68 {
-+            compatible = "jadard,jd9365tx";
-+            reg = <0x68>;
-+            vdd-supply = <&reg_vdd>;
-+            iovcc-supply = <&reg_iovcc>;
-+            touchscreen-size-x = <720>;
-+            touchscreen-size-y = <1280>;
-+            poll-interval = <16>;
-+        };
-+    };
-+...
-diff --git a/MAINTAINERS b/MAINTAINERS
-index b1a5568..335f80b 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -14316,6 +14316,12 @@ L:	netdev@vger.kernel.org
- S:	Odd Fixes
- F:	drivers/net/ethernet/jme.*
- 
-+JADARD JD9365TX TOUCHSCREEN DRIVER
-+M:	Hefei <3066883572@qq.com>
-+L:	linux-input@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/input/touchscreen/jadard,jd9365tx.yaml
-+
- JOURNALLING FLASH FILE SYSTEM V2 (JFFS2)
- M:	David Woodhouse <dwmw2@infradead.org>
- M:	Richard Weinberger <richard@nod.at>
--- 
-2.55.0.windows.5
-
+On Fri, 11 Dec 2026 at 01:51, Danilo Krummrich <dakr@kernel.org> wrote:
+>
+> (Cc: Alex)
+>
+> On Thu Dec 10, 2026 at 3:56 PM CET, Mark Brown wrote:
+> > On Thu, Dec 10, 2026 at 03:51:17PM +0100, Raphael Gallais-Pou wrote:
+> >> On 12/10/26 15:29, Mark Brown wrote:
+> >
+> >> > from the drm-tip tree.  This went wose than I'd hoped, I think I might
+> >> > merge drm-tip before drm tomorrow, that seems more likely to DTRT.
+> >
+> >> I'm truly sorry for this trouble.
+> >> I don't recall having merge conflict when I push onto drm-misc-fixes earlier
+> >> this week, which is odd considering your conflict.
+> >
+> >> If there anything that I can do to help ?
+> >
+> > This should all be sorted out by the transition to the drm-tip tree once
+> > that's completed I think, it just looks like a typical noisy DRM conflict.
+>
+> Ok, so this is an interesting one. In your previous reply [1] in the other
+> thread you mentioned:
+>
+>         drm-tip is actually just after drm currently but I expect it'll work out
+>         until drm gets dropped.
+>
+> Considering this, I can reconstruct this conflict.  The actual conflict is
+> between drm-fixes and drm.  drm-tip already has a resolution for this.
+>
+> Now, since you merge drm-tip *after* drm, you already have your own resolution
+> of the conflict, and since your resolution and the resolution in drm-tip differ,
+> you get this conflict.
+>
+> If you move drm-tip before drm (or just remove drm; Dave please ACK) you
+> shouldn't see any conflict for this at all.
+>
+> That said, I'm not entirely sure the resolution in drm-tip is correct.
+>
+> @Alex: To me it looks like Mark's resolution is correct, can you please double
+> check the resolution in drm-tip? If I got this right, it should be commit
+> dab95b94f727 ("2026y-11m-25d-14h-36m-36s UTC: drm-tip rerere cache update") that
+> carries your resolution.
+>
+> Thanks,
+> Danilo
+>
+> [1] https://lore.kernel.org/dri-devel/2f2a886e-4d28-40ee-aa21-163425a73bb9@sirena.org.uk/
