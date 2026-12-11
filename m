@@ -1,79 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001229;
-	b=I1CnXJiNDRIfjdl55mGiYoujme8F3Ubd/c9b2k5V12ihNcIUX7hda7oJgnKPoczOyMq6
-	 8pU0RqjgV9wefGoSmdrmY3O0vrWWOnCFOaV2+UQCzofS4BRNowZ1tUcD+icXK5xqN2dbB
-	 IoGRehtFF+29pQ+615rz5KL8pwk7l2FPzEYFWCuHImcDB+LkzDWDyu+voPhnuYwwtWX/g
-	 KNkXxFoOhXZpWWl6vWwIpA2vTrojS5U+IkCvuVO0cAWXgZ4rh1KO5GpOXWOm030pejRA3
-	 kkEucYq5jqNXi8e5lpdILGG16ZVYc5LnVh8LFfke5ZKVu/rnolBrRVPuoCdeYk/Btog==
+	t=1797001224;
+	b=YMy33FeQre+z7DAOwWI/1Pbpjq4plZDbM8bwwBqR7+Wev3vRQe+KW8bDVNvlEGtEteyg
+	 GSQXz6OpOkAVxxdQL4sPVSLA6lezJCp86br2aLu536uS+0IcFzFyyNmdo5gdIWeAVQ0Mk
+	 lLYjvVkxq+vWjOBDeJEZ559gwcz8Wa+DS8iR1aA6SSLk7x2lEtwuqaBzP+sFvYWu9bH6z
+	 NsUc/cyXFxm96H2WKnQgQb1Z1CrowT9rc1tRyuGK3iK/DhYLfGVEyF/Fyh8n+eMrBbd50
+	 rSjCNTTs7TCdXc+LxpvSo+3LobGFenedAn5nC5VqJDJXEfjmEa6L6MCoU8F38EuCTCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001229;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=uTF4aARMAfRCov2wAobHzrF/tjX6cikaPwv0VQbYh84=;
-	b=vq23B9RM4Py8mRRwwN53pVQeVGKn7NOQW8QjbrReix/cV5oCP+6f6Zm8oHQs34pfGdnr
-	 KVpI8q+Sc2YDXN7oODzjOhM9zM7C5rjJgyO3UyEh/5f9AYlynzeYezrMNudG4NaZR0rhj
-	 suw8Z+r1329ov2UudQaXGva0q3NNyuQfCQZYu4oxrZqzcmko0kIF5mZ5QI08Bw4j5AoE0
-	 3sM+ZxZslnmN4IL/h8S1+x6JKs/OGp0OoGX81FWhrVx+XQPBb76bzMBnOM2y04wMEbtbi
-	 O3Prm27W6Qyy7DJ2N3rouzjwdslZ632DvRAMbGgo/U/ZJVBxt0YBPKLlMCPuUfjoZsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001224;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=m3BxHaiNmalnwhfZc7tOsYT6WdKxRRJ4jIIcnuHJZDQ=;
+	b=4E5MlMDwiiQBE4m2C7JWUfh8x5W58O/RblYLgBDWNaoNfAzQmQXdUjMJ8wwDx/KRTqPY
+	 eylQR9kDekC65xJgWAb9eaxBmFd8jDrIEWPan644+mN5+0QA5nmFZJByYShUCS51s4e5v
+	 OrK2wmgD+FATcVcp2TzhhGdAqNyfnDav7SoMYU5RrXH46ss3hS9Wwt/tPzi/79tMiR/AJ
+	 oHw2yodNF2/hdfSePPqe6DsdRrHxvXho9TbnnyOaewFcpBQDQ54SCqxo9/EpFdZWROG2G
+	 wNrw6eTUE+t0VQ9qefzsA349jQqs+UA8GWxgsIKLkHA+a0x6LcwBqaEV+eHRRj/Te3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="XBZ8Tas/";
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfVyOqQv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E37B606A31D;
-	Fri, 11 Dec 2026 15:00:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E37B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDAFF606A329;
+	Fri, 11 Dec 2026 15:00:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XBZ8Tas/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797001229; x=1828537229;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=uTF4aARMAfRCov2wAobHzrF/tjX6cikaPwv0VQbYh84=;
-  b=XBZ8Tas/YQkImJDu1vVQvRHFALYdqkrNEqSKRGdFnCKbA9pj83zXs/U9
-   Zn33CjvY3HMyK1Qw2QQ+lFrnfFRApEGuj1GJAoWgEds6EZs3c0UFCpmkW
-   JDsGCQT2r955H/75D9ciAL6f7oRNC8UJDvIH/okAZiSvSZaQ0+1iOraGj
-   s3VtMcsxwpenj3RnoHGNFMlV7VYRjgjcdv+6KMXYxgCs7MsNW3Z67n1vF
-   3yYIo2XFjdDn6KfFuZ0HxYLWNrMsLbjiE1U0+Rh7S3vBBBZRROWGNHpZ4
-   4H171Pl8TaHFQfaNZIINvukqU64PJhptbHJG8b3pr0Mox5KR5rrHoIKqW
-   g==;
-X-CSE-ConnectionGUID: 9fAL5uKUQVaS2pDTXneqiQ==
-X-CSE-MsgGUID: 9unIqC+bSXWZ62E3ejrC3Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6040519"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="6040519"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:00:28 -0800
-X-CSE-ConnectionGUID: 2Vkglx8ISiaCCe09mSmYQQ==
-X-CSE-MsgGUID: Q7X8eHgGTVeNsQKNISexnw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="16003436"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.215])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:00:19 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Fri, 11 Dec 2026 17:00:13 +0200 (EET)
-To: Lee Jones <lee@kernel.org>
-cc: Jorge Lopez <jorge.lopez2@hp.com>, Hans de Goede <hansg@kernel.org>, 
-    Mario Limonciello <mario.limonciello@amd.com>, 
-    Muhammad Bilal <meatuni001@gmail.com>, 
-    =?ISO-8859-15?Q?Thomas_Wei=DFschuh?= <linux@weissschuh.net>, 
-    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>, 
-    stable@vger.kernel.org
-Subject: Re: [PATCH 03/10] platform/x86: hp-bioscfg: Propagate negative
- instance ID on attribute store
-In-Reply-To: <20261207175250.1097664-4-lee@kernel.org>
-Message-ID: <87be3a70-ef9d-bf95-407c-d15fa08ce367@linux.intel.com>
-References: <20261207175250.1097664-1-lee@kernel.org> <20261207175250.1097664-4-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfVyOqQv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D61B1F01562;
+	Fri, 11 Dec 2026 15:00:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797001224;
+	bh=m3BxHaiNmalnwhfZc7tOsYT6WdKxRRJ4jIIcnuHJZDQ=;
+	h=Date:From:To:Cc:Subject;
+	b=nfVyOqQvVEUjCYu/Uz1Z7P52pXA7Dve//rnKv2tBJ824RXG9fT42QkNscQIbN9Od8
+	 aq3YLlXziICgeDD/l+vJ1JaI4YEDxm6R6A9Bg2BW9DL/NGbcBiocwdTB6U3zCq40oy
+	 jW196u+XyIg/nWmQ8F18BCchBVHn9DkLTE6dxEn8V3BQj5MVfyQdqCIFOI+KHiO5l1
+	 KxyQSr0aPoaM1ZsSGaGcNmfkuBVPQUKaPibhshGqTGGp/6pe78mlLMervABpmJilnu
+	 8ZeFRwmYwS8KCTDf9tJ+6Smtm5u3Am68fs5D0XOiZ0M/dHXPSMxceoksrR0EgB63lu
+	 92e4C4OUNqLsQ==
+Date: Fri, 11 Dec 2026 15:00:20 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Joseph Telaak <joseph@telaak.dev>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Subject: linux-next: manual merge of the pinctrl tree with the mips tree
+Message-ID: <axwQBFh2iXtQodrn@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,66 +57,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="2MrsxRVVeDREkv9+"
+Content-Disposition: inline
 
-On Mon, 7 Dec 2026, Lee Jones wrote:
 
-> Both ATTRIBUTE_PROPERTY_STORE() and store_password_instance()
-> call get_*_instance_id(kobj) and skip validation when the returned index
-> is negative while leaving ret == 0.  Subsequent code then indexes
-> bioscfg_drv.<type>_data[i] or bioscfg_drv.password_data[id] with a
-> negative error code, causing an out-of-bounds memory access.
-> 
-> Propagate the negative instance ID into ret so the error path is taken.
-> 
-> Fixes: 5f94f181ca25 ("platform/x86: hp-bioscfg: bioscfg-h")
-> Fixes: 8646a3b5ee3a ("platform/x86: hp-bioscfg: passwdobj-attributes")
-> Closes: https://sashiko.dev/#/bug/linux-a0630072-c3ab-4ff3-990c-00e48d8d73e2
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
->  drivers/platform/x86/hp/hp-bioscfg/bioscfg.h              | 2 ++
->  drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c | 2 ++
->  2 files changed, 4 insertions(+)
-> 
-> diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
-> index 94619c034187..1aec8a356e35 100644
-> --- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
-> +++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
-> @@ -335,6 +335,8 @@ enum hp_wmi_data_elements {
->  			i = get_##type##_instance_id(kobj);		\
->  			if (i >= 0)					\
->  				ret = validate_##type##_input(i, attr_value); \
-> +			else						\
-> +				ret = i;				\
+--2MrsxRVVeDREkv9+
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Could this do the normal goto based error handling instead of this?
+Hi all,
 
-The entire macro is super ugly chain of delayed error handling.
+Today's linux-next merge of the pinctrl tree got a conflict in:
 
->  		}							\
->  		if (!ret)						\
->  			ret = hp_set_attribute(kobj->name, attr_value);	\
-> diff --git a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
-> index e7921d9295e0..e58b1a457347 100644
-> --- a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
-> +++ b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
-> @@ -103,6 +103,8 @@ static int store_password_instance(struct kobject *kobj, const char *buf,
->  
->  		if (id >= 0)
->  			ret = validate_password_input(id, buf_cp, is_current);
-> +		else
-> +			ret = id;
+  MAINTAINERS
 
-Ugh, what I'd like to see here is a direct return on error.
+between commit:
 
-That will require using __free() for buf_cp.
+  28a75aacc4d85 ("dt-bindings: mips: Add Siflower SF19A2890 based boards")
 
->  	}
->  
->  	if (!ret) {
-> 
+=66rom the mips tree and commit:
 
--- 
- i.
+  39945b2be2324 ("dt-bindings: pinctrl: Add Siflower SF19A2890 pin controll=
+er")
 
+=66rom the pinctrl tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc MAINTAINERS
+index ec42531344b24,fd455958fe721..0000000000000
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@@ -26192,16 -25790,13 +26205,23 @@@ N:	sifiv
+  K:	fu[57]40
+  K:	[^@]sifive
+ =20
++ SIFLOWER SF19A2890 PINCTRL DRIVER
++ M:	Joseph Telaak <joseph@telaak.dev>
++ L:	linux-gpio@vger.kernel.org
++ S:	Maintained
++ F:	Documentation/devicetree/bindings/pinctrl/siflower,sf19a2890-pinctrl.y=
+aml
++ F:	drivers/pinctrl/pinctrl-sf19a2890.c
++=20
+ +SIFLOWER SF19A2890 SOC SUPPORT
+ +M:	Joseph Telaak <joseph@telaak.dev>
+ +L:	linux-mips@vger.kernel.org
+ +S:	Maintained
+ +F:	Documentation/devicetree/bindings/mips/siflower.yaml
+ +F:	arch/mips/boot/dts/siflower/
+ +F:	arch/mips/configs/sf19a2890_defconfig
+ +F:	arch/mips/include/asm/mach-siflower/
+ +N:	sf19a2890
+ +
+  SILEAD TOUCHSCREEN DRIVER
+  M:	Hans de Goede <hansg@kernel.org>
+  L:	linux-input@vger.kernel.org
+
+--2MrsxRVVeDREkv9+
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmscEAMACgkQJNaLcl1U
+h9B8rgf+MAbPkAuLjtqc5Ree/JZQfTn/x11R8DnUSE2pn1luR+9E8eIqVokU3C/I
+6j0jeR53M+xh3j/IrtEAB+EZ/gL4obdD5e9e/ToxyL5OOGqvWJoU6kSL74eBL3y7
+ifrjB2Ea6f/gWBtBOGpK1mMqfsedtmnMjV4tHU88D433ir4JRKu2FyQbDwUf00BG
+XS177lbsVB/mZ8dn07IZ/7qIrvPz/aA1Re9SdM8709CHTlTgimMtOhwFSJH5MF42
+ggWY4eDusP2W8zw/3DCwbsc/YrmcasY0RL/Ey+1ahvAbOrHzwmsO0tRZcvIbzQ5i
+VqSnHOYodNMWQj91mEb2DsJ8pzewIg==
+=hl0j
+-----END PGP SIGNATURE-----
+
+--2MrsxRVVeDREkv9+--
