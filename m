@@ -1,59 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796974308;
-	b=pWsIyR6iw5LSSYcpeQRmtG7K5fDDgSWO0HkgLqAqO2wjrq3e0C/xxrYgFvsrrv+yPsr6
-	 Df4rkWprI3nNty4fqpDyhe6calJxkNX9y602Z8rucLO5CE5gyfWsofVQAb5Vxqo00Rdkv
-	 DnD+DcuHivZ1/jKwrE3k9XtxpBhKzXzwkwuNSbJfuXY4GCOSizPTt3Pu+OHdHqqDonR61
-	 bhx7kCHw5qs2hNyecuf0zACJNeFwcCXz3NUmSgNy/QiRrGADr6BcNe2ubZBXFP2tq+6re
-	 kn5gPSl+ctEhvHeypW1AG1deKwcMmqkH48FPdl5PE1/rsVOCWR3jQVWOAUY9XG4IT8A==
+	t=1796974411;
+	b=xpVnQSzzicc4PeulCWbmfGLl47OWHk0MpFpAvAyB8HJVKyC5d946TpBfV1vGoa2gM9Iy
+	 gYyPiFlGHqgi4B0n3BOEW66mWXP/QbYe2BdLn09Ah1hSk1xq+pJPBbLlfS9Q57cRw0dgY
+	 pEiLZNKw87oMraMOosouOwz0V5zkH4gsRAYlw/MiUPyhmMZGMzZM8C4I32KEKBc7ZQuqH
+	 qeZgc05vQBThwCqh+SGqhL1d5YpkiX90adbfReZTzNdRZEOSzdaTZH4NDcfnudVp+tv21
+	 PZRqjweYkGi0lSORilD3oAyXdcKjDdxr6EXtQVc3e2xYoj1na0Xwf3uKoe7NqyjfGNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796974308;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=RVfVonrjUe3+JgYkDdM+/gGRSprXN3kh76MeSdhO1iQ=;
-	b=lSo2Kx2J0rvbnJOc75pd4N3ASeCdbwcv7FWr4E0BDVCMn0PmDxS3yfUJco5mxkSSthln
-	 vRTkhpXzav9BwhHJqDDKkD9B9H/My78aLgmBzBHnlFwY4i7EeT6iw4D1mZypagljW2axB
-	 BQaFMNiCOcp3u2e04jt4hjUEN1xr5cyAnQAJsTB0otytHPsbHicloh1dXTtggEBwN10QB
-	 yenGjK9ZQ0D01MdiQ1DdI3M5+VI36elV5LGlOakt8Y03dO/1FkaGQwSyBY8HjmB7OyHko
-	 NLa8pd9502yLvF0VO2YHGQsNb3pjrn5XiFdhJAlLKLwdBoHAjbD6E75dGPQNW01Gh1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796974411;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy;
+	bh=bFHooPx5JDO3xR5N0pJa8BZRYlJJ+U3+X2CNluNG/9U=;
+	b=aCDPQJAEXzbT1a/vjUGEI/6v6Digm+p+g5CkJ7JdelUVJQzvyjmM/DeSSPoSvfp342pY
+	 d8vJQ/n7Vfru5EmXYO+HeJjfnDK5XEWMObxM/kdyk3Ww/Ab4lk7yvibyAu6NT2I5X723t
+	 XJeABZeaSP0CxjLbFrpC+dZOHk+akqAnDOoz8PHXsNezlacv8GN9vo6R3C/JrU2YvU9eg
+	 3+v0C+DQpvpV98vbR/hfdcJ6/XHv3fBP+FS4bWd2mzKVUjsw3U1CR6xznLegCeyX+O/Mc
+	 /1eLNwkKWadm4q/j/CdmlJGW2ubPg6ZL1xKaDt5vOGA+atF7J8VHt2YywepVDwVz4Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L/GdizlC";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=secunet.com;
+	spf=pass smtp.mailfrom=secunet.com;
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=QYqgigL1;
+	arc=none smtp.remote-ip=62.96.220.36
+Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC3A5606A685;
-	Fri, 11 Dec 2026 07:31:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF027606A31A;
+	Fri, 11 Dec 2026 07:33:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF027606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L/GdizlC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 350771F0092B;
-	Fri, 11 Dec 2026 07:31:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796974308;
-	bh=RVfVonrjUe3+JgYkDdM+/gGRSprXN3kh76MeSdhO1iQ=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=L/GdizlCzth1ha2BTMRzGFCDQRx0xSjrMv33zbc01YIjtGFQDAXoQgTmhbT3VLbn3
-	 hAF5sl1umYB1HYaID3mcKjxbqKxuXf8kqwwxzQ21OQndfZsmq2yMK9TPasQhjbn9i9
-	 xj2kgjhy/5FdFI/A5r5T+Fe9KWSRVcQDmx9sevhXjvzpsPgypOOfox6UxGKgFWSVIT
-	 H0EDoqeRqbDrbS+6sgkh0G7oCT/2C8aqFXnlErQIW114h9RjMjQ5Z9AccMZa4/puaX
-	 PfIDQZa21CNomAMnQDa3Ko47a1E6642qEJI2+6aa6q/PmNlZsblAt5fF73tgkH3wCj
-	 3LkkTcbNfZ52Q==
-From: Namhyung Kim <namhyung@kernel.org>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
- Arnaldo Carvalho de Melo <acme@kernel.org>, Ian Rogers <irogers@google.com>
-Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
- James Clark <james.clark@linaro.org>, Jakub Brnak <jbrnak@redhat.com>, 
- Veronika Molnarova <vmolnaro@redhat.com>, 
- Michael Petlan <mpetlan@redhat.com>, linux-perf-users@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261207215132.1626163-1-irogers@google.com>
-References: <20261207215132.1626163-1-irogers@google.com>
-Subject: Re: [PATCH 0/2] perf test: Fix missing lib JSON install and
- undefined header metadata
-Message-Id: <179697430816.328604.16732737794609826664.b4-ty@b4>
-Date: Thu, 10 Dec 2026 23:31:48 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=QYqgigL1
+Received: from localhost (localhost [127.0.0.1])
+	by mx1.secunet.com (Postfix) with ESMTP id A2B7D207BE;
+	Fri, 11 Dec 2026 08:33:28 +0100 (CET)
+X-Virus-Scanned: by secunet
+Received: from mx1.secunet.com ([127.0.0.1])
+ by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id z4RqszKIWVpF; Fri, 11 Dec 2026 08:33:28 +0100 (CET)
+Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx1.secunet.com (Postfix) with ESMTPS id 1FFE2207BB;
+	Fri, 11 Dec 2026 08:33:28 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 1FFE2207BB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
+	s=202301; t=1796974408;
+	bh=bFHooPx5JDO3xR5N0pJa8BZRYlJJ+U3+X2CNluNG/9U=;
+	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
+	b=QYqgigL1Z5Yv0Yr+UEUuREvRNEgVHQ3sEuPVJrOaxNl6cjzirb4OLVx2iyVeZdW6j
+	 Yomgp0fQKOIbmZutYVZRZVslDbeLHSQ5XWt7+10hkD8GgIwaaSNbrO0rtHUN98Z4pn
+	 TkqCIjxDEA3KsEDEzcSK3ZsZlNYbYZqSxjCnxMTUqy3JwOO0w5TlZMPza379R4XOcp
+	 nZFz7Hl/BVwOO37LLrzQXhUSwEsO8tj5IIf67zuA8tXuAxQaFmtTSG+tQ6VzfcvFTL
+	 ToDD4bBtUc4tM3sn6q5fuIJxlnvxOUrcgcAKJ90L/G2WpTUUi8P75uY+eW+wmRDzYs
+	 oiQtmBundkRNg==
+Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Fri, 11 Dec
+ 2026 08:33:26 +0100
+Received: (nullmailer pid 628082 invoked by uid 1000);
+	Fri, 11 Dec 2026 07:33:25 -0000
+Date: Fri, 11 Dec 2026 08:33:25 +0100
+From: Steffen Klassert <steffen.klassert@secunet.com>
+To: Rustam Mustafin <rmustafin@cloudlinux.com>
+CC: <netdev-bot+sashiko@kernel.org>, <herbert@gondor.apana.org.au>,
+	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
+	<pabeni@redhat.com>, <willemb@google.com>, <horms@kernel.org>,
+	<netdev@vger.kernel.org>, <ipsec@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+Subject: Re: [PATCH ipsec v3] xfrm: use the frame's own socket in the too big
+ checks
+Message-ID: <axunReKvE-8wbARV@gauss4>
+References: <20261207141707.927138-1-rmustafin@cloudlinux.com>
+ <179689067351.3148.33244166449591959@kernel.org>
+ <CAG6=z5tduTROp8JKLMB6PGEtz1Kazq-9B2opPj9AEutiajtQ9A@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,23 +85,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <CAG6=z5tduTROp8JKLMB6PGEtz1Kazq-9B2opPj9AEutiajtQ9A@mail.gmail.com>
+X-ClientProxiedBy: EXCH-03.secunet.de (10.32.0.183) To EXCH-01.secunet.de
+ (10.32.0.171)
 
-On Mon, 07 Dec 2026 13:51:30 -0800, Ian Rogers wrote:
-> Two small follow-up fixes for pre-existing bugs in the perf shell test
-> infrastructure uncovered while reviewing the perftool-testsuite
-> structuring series:
+On Thu, Dec 10, 2026 at 06:23:30PM +0700, Rustam Mustafin wrote:
+> On Thu, Dec 10, 2026 at 3:17 PM <netdev-bot+sashiko@kernel.org> wrote:
+> > > - if (toobig && xfrm6_local_dontfrag(sk)) {
+> > > + if (toobig && xfrm6_local_dontfrag(skb_to_full_sk(skb))) {
+> > > xfrm6_local_rxpmtu(skb, mtu);
+> >
+> > Can this hand the outer tunnel endpoint address to the socket that sent
+> > the inner frame?
 > 
->   Prerequisite series (needed for patch 2's base_report/test_header.sh):
->   https://lore.kernel.org/linux-perf-users/20261207025812.925633-1-irogers@google.com/
+> This is pre-existing. Before commit 1620c88887b1 ("xfrm: Fix the usage
+> of skb->sk") this condition used skb->sk, and this patch restores that.
+> The outer address comes from xfrm6_local_rxpmtu(), which this patch
+> does not change.
 > 
-> [...]
+> > [ ... ]
+> > Another option is to take the DONTFRAG/rxpmtu path only when
+> > sk == skb_to_full_sk(skb), or at least only when both are in the same
+> > netns.
+> 
+> Steffen, taking this path only when sk == skb_to_full_sk(skb) would
+> avoid the outer address. The ip6_tunnel case from the v1 review would
+> then get EMSGSIZE with the inner address, instead of the path MTU
+> report with the outer one. Should this go into this patch or into a
+> separate one?
 
-Applied to perf-tools-next, thanks!
+I can't find the v1 in my inbox. But do it in this patch to
+make the fix complete.
 
-Best regards
-Namhyung
-
-
+Thanks!
