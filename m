@@ -1,112 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986408;
-	b=fccynYdDvUODOAECoCANYOr22AtsfDU7Pim6E9sZTAefq9vtqShRypk+4xT3Vg25OKm2
-	 msQu2AABqJuUQdf970mYW+LTGVm4jv94Z+jlJzCY6jAS3BoZltnkI6lMELbSvPiVGWuHU
-	 elh8zT0sba5lBHKq+If+ftvfGoSsJvozV8kiYoXb6/+4CqpK4AYYiejUXDb7S1easwrDb
-	 YcWplx0u/c2IN6VoM5kEXhRnIQM1qKS9UFm3+ezVpYefUa6kWIOYSECinO1fpm5sHuXhp
-	 40M82KwAW2Qc+nTuyIvwD58m3CRbQYBCrLGgpua+PTNYdloyeqRE1GPAb5xHzDvj7lQ==
+	t=1796986446;
+	b=2ywCZiwpJ1TX/Zeb+8zXqJg3UdoQ+eIwO4i9xRFtF9+Qi/8I4r+lgthtnCbEVeQBmj4H
+	 /YSpDvZCUmEZYy3cM4WRAaKw56QXX8dEu+SNXv6eebitWf0pyPXEBrGeTagGe0v8AC065
+	 mtDR9NX8hJ5A/YgjfYqPswK6wRUV7QuzQyU3zVwe8p1+/c3vKnHIOrV2Hd6U78Zup3Grv
+	 KOYQigGn8agiMdeWXM5Kx0m6H2gKaaIC9cNFPsXmVMuzjZHLKus5cHkWy+iz0bFUEJGLI
+	 X3u/qgl1oF4Qg/orPR6ERpnrp52p3XCBaTsK4dAKhTxeCYCVNKqoFs5/Mm0yNavtl/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796986446;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=s0fktNVD9CFIrW0HI67/NEcHchh6mJ6S1okLWP/FCZU=;
-	b=sZY7CY3Zy068tXf99etyTsmII6SPVNZ84A1Ae5L7fT0OL+4zx2Wsl8lvTkgfjvRhXYmq
-	 +pdIkdVlBo6aToB/1AhwKUON9Q6BfPNUo6eQCWTAGmGpR2aYUfM7mN7cfWVrSVdd4qMeh
-	 wr24gLT1/6Ixar8klSInAq0wVtD21EPJv+UG4JSdN1QTI/kwzuK2w1jfXCZy28FIxWfJ2
-	 dJYiTe9BjCfM9hSq/y0lwP1d6xPlYFyNnmaFAOeuhZw9DL9D+2ITo1KcV6RPGd2Y7iR9+
-	 15zahl43qGtWbnYca1S/Y7pTkOHX0W+AaZIlU0zOX4BEb7ByytQNsMT15uXYQbr1Ihg==
+	bh=LYn26pSQcAX2GZlcJnbE+rfBfcltQFZjgEFfTnGGk4U=;
+	b=unJs7/7enj/VhSFK9mjD6g/CHHPFrfhB4wp67SeThskn8vUmNYBy10QS2MO9KfDDfbKk
+	 mEhal0NKkga+Oo8i5N9x1c/0JTIUoUlc7Mno+COGIM/rkPN8dY9r6bsbrhm9jmF1B2YRb
+	 k41BKhXM7rh5WNYrjgcpc4b2SOCP2w3MH1MEdW8PrSJaAGM0gt780mWyynBaXBl8UUfZq
+	 GgHgtUPDBWZ3tbGV2qDzGofkiVQQ+jiBbJYBsIRohaSJDZ5Puolhg+enAqjqA0EJl8+mp
+	 +U1BlW+hn4Nyf/Ui3XP4aL95ad8Drw3lbypRkPyR+IwnJJX4NoSX+po5Akvb50oT5yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HWCIlJnQ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=i5bU4+lT;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BOdzNqnp;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cSc8OxKs;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63B8B606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:53:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63B8B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A8BD606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:54:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A8BD606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HWCIlJnQ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=i5bU4+lT
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pZYq2019782
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:53:27 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BOdzNqnp;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cSc8OxKs
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8ppE6904673
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:54:05 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	s0fktNVD9CFIrW0HI67/NEcHchh6mJ6S1okLWP/FCZU=; b=HWCIlJnQT2HrCAJe
-	BEJUxT8k/x+hn3S8cN+JmX2BfLwShL/kH3x1RANEDpcVwEzsnoNWszpsRCdfHfrV
-	8o1W0FE2leP9bgKAbxUJZWQYmkzEW6e/G0D1mwAs9ZUsWFiOV6+GuVU9WBwEgFnV
-	dOegZvCn7JWYuuxMYfgl63GGsSQ9mdbhk/JQnM/Ig0g2fDMT5CjlWF3+Vy6pAJpT
-	FjDnOMawo/cIxRLZGFJyREh3JLr8lLfLTlEhMB617f3yVrayHOHWDPvUNJqCPRp0
-	btMi2zR7//8I7KKQcayWhFgd276+HhazeuOts7yq2ArYW7TOOXN7EGst00IL+dmA
-	ji2l3g==
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=LYn26pSQcAX2GZlcJnbE+r
+	fBfcltQFZjgEFfTnGGk4U=; b=BOdzNqnp0PQgxnvyZHEv50WiN2fzagc1/wLO7q
+	S3V6wUpoUJFm0YIv1Evma55b8cnb+x824y31KR4a9Rcr+o/S6ZWVR/y4WHHy3b0F
+	AjA96eU+ebRal8THfxD9qTVM04CQPehR4d9RgfqSHkz+QR27x+5oY3fe/E0lEEH+
+	QSe7jPv2lNy9I7LDtEiQpBAvSKNlWJ/cpvFrurV8jpCn1WD29vy7S6P2v/o0k5ml
+	S5pppo5FCyhD5z/P6HbdHWR23OQbNM7GkkgEmEQFGp0FxJMUPlfbqe/ACNQZgGT6
+	aW7hhbMqhu9vumhMvUVzjOEtx4YSS2mK0H0OV4nfJ1nG5U1w==
 Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg2h1u0bm-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg6bpa3gy-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:53:27 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3aed37745bcso460657a91.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:53:27 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:54:04 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b57ee0749fso769224a91.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:54:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796986407; x=1797591207; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=s0fktNVD9CFIrW0HI67/NEcHchh6mJ6S1okLWP/FCZU=;
-        b=i5bU4+lTy3EjZ94InGF4SaTNvbQymUQlWQ1rAI85Gh8qI9ili1K8EjgjTreUwNAc8H
-         slB5OEBAlw04Exsx5EZQRysrwIHkBSDR/Y/sLEgl4uwklLFeVcwXJD4BoIx9OTdtwpUP
-         RI26zxdB2CCY9q9qrkDcm7Sy1PeP449y3JJA8tMS+pjZKULKZE4BsmQNRBqhA9E9DDRO
-         +J+ye5I9QWI6Fv5NF02yYIpeZyMTrQMjIz+5WJhy9KSuzxUpgL2VdF+uRjU7CR0v4lgQ
-         B3j/LobdA7uqcCpR/QdyDqWFUHO9prepfFtRp66NEz6AmUJyK0XvieO1FelF2a0HjjeK
-         yi4w==
+        d=oss.qualcomm.com; s=google; t=1796986443; x=1797591243; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=LYn26pSQcAX2GZlcJnbE+rfBfcltQFZjgEFfTnGGk4U=;
+        b=cSc8OxKsj8PgHDkPjFqNg6lqLd7sDWgTr8sGMro1QURIOewA5gl9VAxxBIYbTumu99
+         gOAsUsxb6xO1wJA4n66KRCp1O2QKuIFRlk/R2bnGrPTwH9TG6bboIYchJoO7/sETnGCf
+         KMdztYMP9+Rsp3cZwKpfa4SWsEb3cN0pCTwajtU+ZPphvtLpBdOuT18KDyrzmJkU6Z+k
+         W3ovgS8d8+WXnSVCeKaNUlghwCeL5xW+9kWYajxV8KZI1EQbPD9uPdawfgWcm7SE/lmj
+         OTrp2heiGC0aMnI1yIwRYDpsB0bCo2UagiehMMnPN1iJp+l2hk608eotbPX67V9s7LTr
+         adHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796986407; x=1797591207;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=s0fktNVD9CFIrW0HI67/NEcHchh6mJ6S1okLWP/FCZU=;
-        b=jNWcMqGDYC9VBNYfCb7JBiF7TfjnKWYn2gnQaYw6dsO+6lzuO49LN9/4FrO8EieOIO
-         o9svoOmAbSiAMNNK46zhDYVzZ1ZiUuS0pGfZSOIaacNSCbRMaYWZR/hNvVfArqXDQi2K
-         LtxPpb0i+DrdiuWAZRGCIMlVbWqPpUQwjZDY9Hc7u2TTDWNlZtcd+1HQPu+jhv4cCTtS
-         jS9TPOapdVvM66EzT2q42dwSx4P2J98hHdAUNUj76Ez/vHiw5LK5rMLG1qbH/4UBQPgT
-         uiFltwWypUB3LOteijOZ7IGhYIpxSsx3kaf/lR/i6Ky26n7bw/C7vZpu7WuNCUzDVUa2
-         gbMg==
-X-Forwarded-Encrypted: i=1; AL+hErHep6pDEBwSsILdjDHpZlFAO8qgS7cgCclm7zE1GjC+tkjX6rRYgU07bgP/hdGOtVAqI5IkvwD0eClal0w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGrPYe4sO5vjoaiCZ35VpP1dLPYbLaHvhfJawUIe6dHRhIuTgzW
-	9B3AoGmzHUWYWXXK3AVNRj7kkIc19FAGR11ObFxHInPTzYSxKUCeCk63yRQ8oPyAKqNCVer9jIS
-	HPsQb/Op/vsvFC7lWIxFr2OGYGG7ynZfGwcPDlM05P1liXFAxdsxYmbLgPTCdY38vRj4=
-X-Gm-Gg: AZFdTZcLd/PT7vKsEpq9oUxXwgMXmuiX40yDUyplpGKpjLQ1/gGVZHi/TCsWgjm4K/6
-	TsOnwV7bhqgaGPEB5MoQDqECjOqsASvgcjkdJKm9O107e1cJnvYv9ero04l5B694W7BLWS9PjkN
-	iJD/0M3nQ9ToRyaX2qpOjvffte0/T8eLyjxIEfRJRF/+eC5coFbKkqlvFZLf1BIi4FUR7KZ1a0/
-	zQiGfMNFtjxstfQLEtPyd2wDZZwWqRSjizkygSPQcriNAI6XmZ4QAXHTjc6I3LkM0V/MmkFGIb7
-	loHCeDGc0s1TqIXye7Veq7UMMNrortx8HrHkXZs8O94B0Ol2NhK6BZCjM7HRCu0ucNVeNIf7u44
-	7ts7czopWJd/Z4c776B4F8iyxaFjY8AVImac00Y95kj4Z/eCKAlsEsSNXaK3HeOxd2ERdan2+Ve
-	qFgoeb6Q==
-X-Received: by 2002:a17:90a:ec84:b0:3ac:36c7:c144 with SMTP id 98e67ed59e1d1-3b8c2fbff6amr733368a91.28.1796986406347;
-        Fri, 11 Dec 2026 02:53:26 -0800 (PST)
-X-Received: by 2002:a17:90a:ec84:b0:3ac:36c7:c144 with SMTP id 98e67ed59e1d1-3b8c2fbff6amr733353a91.28.1796986405730;
-        Fri, 11 Dec 2026 02:53:25 -0800 (PST)
-Received: from [10.218.31.237] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b910d6c7sm1839831a91.0.2026.12.11.02.53.20
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 02:53:25 -0800 (PST)
-Message-ID: <d62ae9ba-c4af-40ff-86b2-0b94fb4a8a22@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 16:23:19 +0530
+        d=1e100.net; s=20260707; t=1796986443; x=1797591243;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=LYn26pSQcAX2GZlcJnbE+rfBfcltQFZjgEFfTnGGk4U=;
+        b=Wz2jZRolH88kTyB8o66+4131CSaGolHCZivJtxqmiiQ2+8/K5sLu4uUmtkisskBZRq
+         USm9GCGt/ngx6cf9pGULbs/ryNkm6SrbFZhn4o4ejX/kCQ0ZvoClxMcfy0FPWEr7Bz1H
+         Awc2veprKd4xj5+t8mVtxMkX74aBtN2PbzBvBHVV8QPqwafldRp/Id/kIwVaBTaiZtjb
+         XW7UwT4ygVZoWBPmZJ4f6CnOc3os2zPiLHbVz8efL1pIoF1slKRvfyBFS0ZtEEt9AJkc
+         rQo05Jf9OvzPhYiTK2gyivOfcoqYA8Vh3NIsBdpfdnRb5kH0S5gGr1rWe2YtX0pFPnVn
+         vgzQ==
+X-Forwarded-Encrypted: i=1; AL+hErEjle/rTPuvX251dCdU80QHuwFswnPRek89BUd+6K5URkXUDCxnsJMlOa0jnsNPgNYSuG5kGKKt6nyPgEU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHH4OEg/75XQF/WsJ0K4u//SOQQlpFzxfl0XN6l/HTdcs6fxggX
+	cVms5/2ot/sZdjxc+TTkOoLTXA3HHZrorpCNUFM7k6OMao8Q8wtq+8V302aPfxyRNS+K9P+eX5w
+	QUOX5bdG2JC1d/w4R1OgxWgHu3St0kUX4j48a0JtcxVkYnvIw0Rb3y8Yf3TArwxBNwnc=
+X-Gm-Gg: AZFdTZeDdkZ9i1NncrbPkSUwcrnP8/81EXlMXGiZXoOGOSy0JPwmPIIBZPbofLYNbhX
+	2qhT0qmvwqtkLL8uzIn7pqkCzCccxqCsK/t7H8Obj/fKC5wWy70GczkzEc0QDHTFoc/aM6blxdf
+	P/t56xg/ssMf9JE89I/SDdfvyPWE8aafFfq8ZTLGj1KONJKFx6lpboRQPirfhek1b64sQ3E5BSK
+	uAU44SmAiNLBSfoo5l58ZVS1bjmGhI11VVKnTkbzQ17IHS6rMcBxeXMXzsSUjphL2JBSMF55ZiR
+	4clUiwKiMWYJllFR0sF0Gid/TjZkE3qa3rFx93Y4ja8O9Hr0Vg/Pi8IGt8e2GLeT9frlloqb4E4
+	WHYChWXrFY8aHYPJZ3WHzN5+LSMDDtQ87G4FxlG1/yusenzZFGEW1rM13EhUXSSf/yzy9+neT2H
+	s=
+X-Received: by 2002:a17:90b:2dc5:b0:3b0:9941:8d42 with SMTP id 98e67ed59e1d1-3b8ba83878bmr1746916a91.33.1796986442811;
+        Fri, 11 Dec 2026 02:54:02 -0800 (PST)
+X-Received: by 2002:a17:90b:2dc5:b0:3b0:9941:8d42 with SMTP id 98e67ed59e1d1-3b8ba83878bmr1746889a91.33.1796986442318;
+        Fri, 11 Dec 2026 02:54:02 -0800 (PST)
+Received: from hu-naala-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4d8c3csm3079962a91.10.2026.12.11.02.53.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 02:54:01 -0800 (PST)
+From: Nabige Aala <nabige.aala@oss.qualcomm.com>
+Subject: [PATCH v5 00/10] Add Qualcomm Nord display and eDP PHY support
+Date: Fri, 11 Dec 2026 16:23:44 +0530
+Message-Id: <20261211-nord-drv-dt-v5-0-e33a86730caa@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,163 +115,195 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 3/3] net: wwan: qcom_bam_dmux: enable QMAP if
- supported by the modem
-To: Stephan Gerhold <stephan.gerhold@linaro.org>
-Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-        Stephan Gerhold <stephan@gerhold.net>,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        Sergey Ryazanov <ryazanov.s.a@gmail.com>,
-        Johannes Berg <johannes@sipsolutions.net>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller"
- <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, linux-arm-msm@vger.kernel.org,
-        dmaengine@vger.kernel.org, netdev@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
-References: <20261203-qcom-bam-dmux-qmap-v1-0-abc2e80a03af@oss.qualcomm.com>
- <20261203-qcom-bam-dmux-qmap-v1-3-abc2e80a03af@oss.qualcomm.com>
- <axKZCkHIHOrF99GO@linaro.org>
-Content-Language: en-US
-From: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
-In-Reply-To: <axKZCkHIHOrF99GO@linaro.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0MyBTYWx0ZWRfXzrF4kMrOEVep
- T0JPAnYIFp6qdjP7FLhXf9iCdT2LTxGSr/IjXH539kzi92IBpmhws69F4rLb/aSTH2hEXLl6nim
- JrR3K1kZBFkjyoi9dLowOyTKnNAqTa31DpKq1mNE4wVcuPlx1Y7MaZ+zEFpGrFCq2j/zCQlXTmp
- umhbBY8UzFln0MDOQnZPwV4HaZz+sF5NU1xv5ho71x9hlGNUmlwUFOgQGNwGiWJPQS7VaSApTsX
- IPLXYjCdoBPtMrbrs1bJsNHC7z/Ug3ka6RMlgVa4z8GhqP7CgydB4CC7F07gPTLtCg8ZpHm6mYO
- Uo4VGi+SpHhtn0Hp7VE2yXPUSXo7d8S43cxgKgLvK1lU68gJc7MogpFHqM3xJlt0TdkA5rnqbIZ
- BEL8Q9mVn2XyGvFz/vO6J216SBC5C5cFFQIdNOj5r480Xy/mma3+VWKTvlKZ0PEhHt3e1Ew+eaB
- 6lGjbW5IHVUAxnkG5vw==
-X-Proofpoint-GUID: BNjqTC-zrh0-vVSinkurXdfXGJb2_CDH
-X-Proofpoint-ORIG-GUID: BNjqTC-zrh0-vVSinkurXdfXGJb2_CDH
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0MyBTYWx0ZWRfX5CdtUX/rbLYG
- 258BCgiWgZbjiV+Qysrolgm1xUFgyNLet+fU3m1X3UhloaVqqOzxZoWpf1PCgBP6F2n7MLPWnEH
- StZCvwrOxvTKvR2WPGM8GYzUzOTFVgg=
-X-Authority-Analysis: v=2.4 cv=MoLHeGae c=1 sm=1 tr=0 ts=6b1bd627 cx=c_pps
+X-B4-Tracking: v=1; b=H4sIADnWG2sC/3XOy2oDMQwF0F8JXtfBkucRd9X/KF34IScOzbi1J
+ 6YlzL/XTiFhINkILkhH98IypUCZvW4uLFEJOcSphv5lw+xBT3viwdXMUOAgFACfYnLcpcLdzJ1
+ QBsHLUZNi9eIrkQ8/V+394z/nszmSnRvRNg4hzzH9Xt8VaHuP5QJccMLeilFaD2Z4izlvv8/60
+ 8bTaVsHaw8K3ggQgGsCK6FRG6W96juHTwh5JwCGNSFbC+mk8YLQduoJ0d0JFHJNdK3FTimHUns
+ x6gfEsix/6mVCJYgBAAA=
+X-Change-ID: 20260911-nord-drv-dt-d09b21f37ae9
+To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Kuogee Hsieh <quic_khsieh@quicinc.com>,
+        Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Cc: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>,
+        Mahadevan P <mahadevan.p@oss.qualcomm.com>,
+        Nabige Aala <nabige.aala@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
+X-Mailer: b4 0.16-dev-d5d98
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796986433; l=5394;
+ i=nabige.aala@oss.qualcomm.com; s=20260520; h=from:subject:message-id;
+ bh=+QkJOgKD3F5a3sWWOd2JpQ3Gm8YfqWEdYFf1ymVMjuA=;
+ b=Gn9BC1FDZPz/JTQGJsM07A9NC7yPTlWptMBWExW/3ODcqsDeWl/XJGGM2VmEeibT2Sjr8ROxF
+ e3ShYaMwmItB67sSby8Ce6YohSrj248KVdkjl+WYzhiTQJXR20iAlQk
+X-Developer-Key: i=nabige.aala@oss.qualcomm.com; a=ed25519;
+ pk=PYHJom8sPos1IGkrbCCsWiE7XTBQrQZd9jzAo051tgw=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0MyBTYWx0ZWRfX00nj85KNbA1G
+ i8asvkfFPN2ZoKkir1WBb952jYpMy5jC3yncK2wFLfaNFTNwlkpbk8i7QVv2F2zvkef9L/SWpYC
+ RXuowDCVrzjgfFAo48ctyWGk6aLdTEg=
+X-Proofpoint-GUID: _j_3bJWpi66e1ehwB9Gby_7tc9F2qLGl
+X-Proofpoint-ORIG-GUID: _j_3bJWpi66e1ehwB9Gby_7tc9F2qLGl
+X-Authority-Analysis: v=2.4 cv=f7Tdl+yM c=1 sm=1 tr=0 ts=6b1bd64c cx=c_pps
  a=RP+M6JBNLl+fLTcSJhASfg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=qC_FGOx9AAAA:8 a=EUspDBNiAAAA:8 a=tihkD7QvZa91P9PE79wA:9 a=QEXdDO2ut3YA:10
- a=iS9zxrgQBfv6-_F4QbHw:22 a=fsdK_YakeE02zTmptMdW:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=KKAkSRfTAAAA:8
+ a=pGLkceISAAAA:8 a=tVI0ZWmoAAAA:8 a=QyXUC8HyAAAA:8 a=COk6AnOGAAAA:8
+ a=JfrnYn6hAAAA:8 a=e5mUnYsNAAAA:8 a=by-Nl0hLMZG5j3vKSU8A:9 a=QEXdDO2ut3YA:10
+ a=iS9zxrgQBfv6-_F4QbHw:22 a=FO4_E8m0qiDe52t0p3_H:22 a=cvBusfyB2V15izCimMoJ:22
+ a=-BPWgnxRz2uhmvdm1NTO:22 a=TjNXssC_j7lpFel5tvFf:22 a=1CNFftbPRP8L7MoqJWF3:22
+ a=Vxmtnl_E_bksehYqCbjh:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0MyBTYWx0ZWRfX2LPIXSCdqTNn
+ u8v80OOH+rMSwdDAF1MCHWHMiORPvk4OCEjXCJvZje+6UWpmoviSjlrztQkDlxw74ZbiJlfBjCA
+ TGWo/uVdgPFJHGadLTYwQMHPIbz3saYc9uKGZWifNdXgaiV3V0Xe9M479LVPCZI7992nlVfyv8l
+ 3n3D0CBahl+WH0F6BKnMezRxPtS1Z9LPcWGWNfat7uUeGdgQRx62uMq+7C1xYstIvDTupi3g3eb
+ PEuUqtJEFtM+SYrd6RaONy6f7GTyWh0VK6do5f2xsArC1/5O+ATEV0bIA8tl7XYhVIlmj0fhnqI
+ WadWqL7MlJUiQj6a9+CcpZEj6Km7w7mpCVxUlCRev+mZ0uxFMbAhl1v7XoRwNAVKr/ocCBZa5ix
+ XUXpoyHqeSaPUFtm8XJhkPPDW9lWDSbXH7a2cpVOVM8gVBDmgsIZfCFhA1WKLQPzXECK0ZR1obz
+ qCeaCNCIlg/6qA3zTCg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1015 priorityscore=1501 impostorscore=0 bulkscore=0
- lowpriorityscore=0 malwarescore=0 suspectscore=0 spamscore=0 adultscore=0
+ priorityscore=1501 spamscore=0 suspectscore=0 bulkscore=0 impostorscore=0
+ malwarescore=0 phishscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110043
 
+Nord is a Qualcomm SoC with a DP-only display subsystem
+(MDSS 12.1 / DPU 1499A) and two independent DP controllers
+backed by eDP PHY.  The PHY uses a different register layout,
+PLL/SSC coefficients and TX signal parameters compared to
+all existing SoCs supported by the qcom-edp driver.
 
-On 04-12-2026 04:12 pm, Stephan Gerhold wrote:
-> On Thu, Dec 03, 2026 at 09:40:54PM +0530, Vishnu Santhosh wrote:
->> Newer modem firmware can use QMAP to carry several data connections over
->> one BAM-DMUX channel, with the rmnet driver handling QMAP on top of the
->> BAM-DMUX network interfaces.
-> Nitpick: "Newer" is a quite ambiguous term here. Most MSM8916 from 2015
-> (11 years ago) already support QMAP. I think I only had a single device
-> with an old modem firmware from 2014 that did not support that yet.
->
-> The reason I never added support for QMAP is that BAM-DMUX itself
-> already supports multiple data connections through its channels, so that
-> alone is not a reason to use the more complex QMAP approach. What you
-> might gain is support for aggregation/flow control that are also
-> implemented in the rmnet driver, although I don't remember if I was able
-> to determine back then if this is actually functional on BAM-DMUX
-> platforms (it's been 6 years since I tried).
->
-> Please add a motivation to the commit message to explain what we really
-> gain in practice from enabling this feature.
+This series enables the display pipeline on Nord by adding
+DT bindings for the MDSS, DP controller and eDP PHY, DPU
+catalog and driver entries for MDSS and DP, and full eDP
+PHY support.
 
-On Shikra, the modem firmware only opens a single BAM-DMUX channel
-(wwan0). On the AP side, userspace (ModemManager) separates the modem
-representation from the PDN representation: wwan0 represents the single
-connected modem, while rmnet virtual interfaces (qmapmux0, qmapmux1, ...)
-on top of wwan0 represent the individual PDNs camped on that modem.
-That is why only wwan0 is used and QMAP is needed for multiple PDNs.
+Tested on Nord Ride SX board with one DPU. Both MDSS and
+DP controllers probe cleanly and panels render correctly.
 
-Thanks,
-Vishnu
+---
+Changes in v5:
+- Addressed and fixed all the sashiko comments. 
+- Sort the msm_dp_desc_sa8775p table as per IO address.
+- Fix Nord DPU IRQ mapping by correcting WB_1 done bit and remapping INTF_6-10 underrun/vsync
+interrupts to their hardware-accurate indices.
+- Update Nord DCC calibration to correctly handle 1-lane mode.
+- Use the existing function definition instead of adding new one for Nord.
+  - qcom_edp_phy_com_resetsm_cntrl_nord => qcom_edp_phy_com_resetsm_cntrl_v6
+  - edp_phy_vco_div_cfg_nord => edp_phy_vco_div_cfg_v8
+- Link to v4: https://patch.msgid.link/20261203-nord-drv-dt-v4-0-a899d23af07a@oss.qualcomm.com
 
->> The modem only enables QMAP on a channel if
->> bit 1 is set in the signal byte of the OPEN command it receives. The
->> driver always sends 0, so QMAP stays disabled.
->>
->> The modem sets the same bit in its own OPEN command if it supports QMAP.
->> Remember the bit for each channel and set it in the OPEN command sent to
->> the modem. The modem always opens a channel before its network interface
->> is created, so the bit is known by the time ndo_open() sends the OPEN
->> command. Firmware that does not set the bit is not affected.
->>
->> Co-developed-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
->> Signed-off-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
->> Signed-off-by: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
->> ---
->>   drivers/net/wwan/qcom_bam_dmux.c | 12 +++++++++++-
->>   1 file changed, 11 insertions(+), 1 deletion(-)
->>
->> diff --git a/drivers/net/wwan/qcom_bam_dmux.c b/drivers/net/wwan/qcom_bam_dmux.c
->> index a7d05b1b8b1230d1d54e9a7abcbc16a16681797e..9e82a30b16a68d786cd7523a8d6a8bb52dd9fe89 100644
->> --- a/drivers/net/wwan/qcom_bam_dmux.c
->> +++ b/drivers/net/wwan/qcom_bam_dmux.c
->> @@ -32,6 +32,9 @@
->>   #define BAM_DMUX_HDR_MAGIC		0x33fc
->>   #define BAM_DMUX_LEN_FROM_DMA		0xffff
->>   
->> +/* Signal bits in OPEN commands */
->> +#define BAM_DMUX_OPEN_QMAP		BIT(1)
->> +
-> The downstream bam_dmux driver calls this bit "DYNAMIC_MTU_MASK" and
-> it's a bit more involved than just a simple "QMAP" signal [1]. It's used
-> for some kind of dynamic MTU negotiation feature where both sides
-> dynamically negotiate the MTU/buffer sizes, once statically during OPEN
-> and technically also dynamically later on new DATA packets.
->
-> I recall that signaling this bit is required for QMAP to work, but is
-> only indirectly related to it. Based on your patch, it's not clear to me
-> if this feature was simplified for Shikra or you have intentionally
-> implemented it only partially with no reference to the dynamic MTU
-> feature.
->
-> Please explain the impact/applicability for older platforms in the
-> commit message.
->
-> Thanks,
-> Stephan
->
-> [1]: https://git.codelinaro.org/clo/la/kernel/msm-4.9/-/blob/dd6b65e15999156292e8108ec45062a419bbe98a/drivers/soc/qcom/bam_dmux.c#L1006-L1062
+Changes in v4:
+- Add Nord DCC calibration. 
+- Program AUX_CFG2 and TX band based on link rate.
+- Drop the Nord specific header file and used QSERDES_V6_COM_* existing header.
+- Drop the R-by from patch "phy: qcom: edp: Generalize power-on path for per-SoC overrides" as 
+  the patch has been updated to add the voltage and dcc hooks.
+- Link to v3: https://patch.msgid.link/20261116-nord-drv-dt-v3-0-e3d3bf0e2c49@oss.qualcomm.com
 
-In downstream [1][2], bit 1 (DYNAMIC_MTU_MASK) and the 0xffff payload
-length handling were added together as the dynamic MTU feature. In the
-OPEN signal byte, bit 1 enables the feature, bits [5:4] encode the RX
-ring buffer count (0 = 32, 1 = 64, 2 = 128, 3 = 256), and bits [7:6]
-encode the buffer size (0 = 2 KiB, 1 = 4 KiB, 2 = 8 KiB, 3 = 16 KiB).
+Changes in v3:
+- Used the SA8775p desc table instead of adding new for Nord (Krzysztof)
+- Add the bindings for Nord DPU (Krzysztof)
+- Split the patch "Add support for DPU 12.1 on Nord" (Dmitry)
+- Squash the edp patches into 3 patches. (Dmitry)
+- Link to v2: https://patch.msgid.link/20261012-nord-drv-dt-v2-0-a2ab9af954d2@oss.qualcomm.com
 
-Even in downstream, the default configuration without a larger DT MTU is
-32 buffers of 2 KiB, for which create_open_signal() sends 0x02 (bit 1
-set, bits [7:4] = 0). Since our immediate requirement on Shikra is QMAP
-and 2 KiB buffers are sufficient for it, this patch intentionally
-implements only the baseline 0x02 OPEN handshake, omitting optional
-> 2 KiB buffer negotiation and runtime RX ring reallocation for now. The
-modem requires bit 1 in OPEN before it allows QMAP and 0xffff-length
-packets. Support for larger negotiated buffer sizes (4K/8K/16K) can be
-added in a follow-up series when the requirement comes in.
+Changes in v2:
+- Reduced the PHY patches from 11 to 7. (Dmitry) 
+- Removed redundent comments. (Dmitry)
+- Addressed review feedback from v1. 
+- Link to v1: https://patch.msgid.link/20260911-nord-drv-dt-v1-0-e25c073cf1b6@oss.qualcomm.com
 
-On older platforms (such as MSM8916) whose firmware sets bit 1, echoing
-0x02 keeps the existing 32 x 2 KiB buffer configuration, and Raw-IP
-continues to work as before unless userspace enables QMAP via QMI WDA.
+Signed-off-by: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>
+Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
+Signed-off-by: Nabige Aala <nabige.aala@oss.qualcomm.com>
 
-I will explain this in the commit message in v2.
+To: Vinod Koul <vkoul@kernel.org>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+To: Manivannan Sadhasivam <mani@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Bjorn Andersson <andersson@kernel.org>
+To: Rob Clark <robin.clark@oss.qualcomm.com>
+To: Dmitry Baryshkov <lumag@kernel.org>
+To: Abhinav Kumar <abhinav.kumar@linux.dev>
+To: Jessica Zhang <jesszhan0024@gmail.com>
+To: Sean Paul <sean@poorly.run>
+To: Marijn Suijten <marijn.suijten@somainline.org>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Kuogee Hsieh <quic_khsieh@quicinc.com>
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Mahadevan P <mahadevan.p@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-phy@lists.infradead.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: freedreno@lists.freedesktop.org
 
-[1] https://git.codelinaro.org/clo/la/kernel/msm-3.10/-/commit/c7001b823881
-[2] https://git.codelinaro.org/clo/la/kernel/msm-3.10/-/commit/9f2b59a68fc7
+---
+Mahadevan P (6):
+      dt-bindings: phy: qcom,edp-phy: Add DP PHY compatible for Nord
+      dt-bindings: display: msm: dp-controller: Document Nord DisplayPort Controller
+      dt-bindings: display/msm: Document Nord MDSS
+      drm/msm/dpu: Add support for DPU 12.1 on Nord
+      drm/msm: mdss: Add support for MDSS on Nord
+      drm/msm/dp: Add support for DP controllers on Nord
 
-Thanks,
-Vishnu
+Nabige Aala (2):
+      dt-bindings: display/msm: qcom,sm8650-dpu: Add Qualcomm Nord Soc
+      drm/msm/dpu: Add INTF_9 and INTF_10 interrupts
+
+Ritesh Kumar (2):
+      phy: qcom: edp: Generalize power-on path for per-SoC overrides
+      phy: qcom: edp: Add Nord DP PHY support
+
+ .../bindings/display/msm/dp-controller.yaml        |   1 +
+ .../bindings/display/msm/qcom,nord-mdss.yaml       | 409 ++++++++++++++++
+ .../bindings/display/msm/qcom,sm8650-dpu.yaml      |   1 +
+ .../devicetree/bindings/phy/qcom,edp-phy.yaml      |   2 +
+ .../gpu/drm/msm/disp/dpu1/catalog/dpu_12_1_nord.h  | 544 +++++++++++++++++++++
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c     |   1 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h     |   1 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c  |  20 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.h  |   2 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_mdss.h        |   2 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c            |   1 +
+ drivers/gpu/drm/msm/dp/dp_display.c                |   2 +
+ drivers/gpu/drm/msm/msm_mdss.c                     |   1 +
+ drivers/phy/qualcomm/phy-qcom-edp.c                | 386 ++++++++++++++-
+ 14 files changed, 1352 insertions(+), 21 deletions(-)
+---
+base-commit: 693de981a44b0e7e3b6a73f0b0bcbae9c8d068e6
+change-id: 20260911-nord-drv-dt-d09b21f37ae9
+
+Best regards,
+--  
+Nabige Aala <nabige.aala@oss.qualcomm.com>
 
