@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796957995;
-	b=AAQQgs3irzZZeLzb6cc6Kt/SmTjqTbqYKe/o832k/iCOCxH/TyyA2KGO9d9RG6T6E7Hz
-	 yxuJumWXvvVyUmzjairsELx7z6u5U/WqxuBe6qHzmd7ydbEz1E1XAivaojSDvXJyYrZIg
-	 WkwH4NL4BPFEJzwinz2sk2ibwwDkd34SwzHbWeMpY8nsdSGNirV3DPPH9TGbjgRNn3s/N
-	 2KcF5pxQJ3jwxOqgYcVqvuxbIsWLIdPLtJk6XTetSuUAPtzIFTMIZhWaR1jzvlHe4dl0l
-	 VSuQJaFFD5I4NyciJDUaAIn3ji/C52AkCvmCXXtmdpoPfS9M83Xe1D8Suld6EbpKPGw==
+	t=1796957996;
+	b=0ORdI1GZzEZ/pz96cOtmecoRqKZnIbmFYHqwlTih3kFwxnOn2aJe1g2gxe0MTHkNPK+x
+	 la2M5dQoHGfu0GN1PaP2rxvbE6923WlrT7HKoi4iNs3reSxYuWXMHTY2rzgvmJ4IW1Nq1
+	 slmA/xHN6tnR47JlExq3TfsuBOZiaj8xcUosV543fzkPJmGu+/lHwr1qFeapgDAFg416H
+	 sFM38Q5gvqVm/Ie0qRZp+mZXBiQr3b9+3n4M1/rQnfXN+oDxlVp5ufVoCXY8pxLIafkmX
+	 bOOHl6J+0Uk+bQkpZ2hiyczSY1cmw2M6gWDOyGqXEhUTJJJKt58siF3KyAlTcMOKJ1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796957995;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796957996;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=bZeKy+Mr/dvZVvrbDDvHJqcQIYgKOukejjZ851YYA1M=;
-	b=SB5NbNhd1Ro9szb+w51mPoFOzH3F9tAxz7r2FYKSr+XhYMc959GnHQbIcXdWnGHwKTlJ
-	 /9N0dpQVgWJMeMfrLNMULd14h5pS7sbMpR9Myc2jEcznuGwKWL8th4ecR2ih7TEPlyp58
-	 uiRR/RZyYXgYO3gSQDe1pFnyZ0e37/Y3VrIKMhmVr7O1KZIqLtGsWElc/P/zTTqMh2A93
-	 3HD4Met4kq0vkBrPkTcARHZH4zTim5RajYdfBD9jESvv4cQUIJ69f2Y2JQzKGYtgPrgxP
-	 mBlAHWGKkAXZRmynATq18dAmeuXXx12kiIjnYWPjfLszsBu32K1l/lvZNLPZ6GVea7Q==
+	bh=ZdBB011v9SVd8yPq62L5GM9TX3mK1GnC9F1ewYefwn4=;
+	b=ngURTddtwH58a6ObRVaDAjGLRf0oFbAh1Vnbk1qowJI5TbLIRiMzcPw/phOTsF/2p/UQ
+	 Vjd1qiK73uwRTk9O0H0O53GtoszN+C6JQQZgvyoyHwMmj3adCyvffjVNRMmqYDJp5Zr96
+	 8eaoOMfmJtUnfVMGBs+myUwbF3BF+oCBMBHVB3hs6VUsO2n60qRUMLU74BJrCtcPxCOC+
+	 leeNM0MyfCH6O8iYeKmpWN+3NCN7dZVBb1K81Mk0bIYE35Yhjx7s1LDrvbZKE6DFUONak
+	 +nuK8qyoEn5QBelXMUoh5iin3TwswRrkF96RpgLQuGmj1lpge/acoR0xJYbTRXyEfsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s7LF1PkC;
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yqXDiWx8;
+	arc=none smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFAA0606A336
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:59:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFAA0606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09A9460A3827
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:59:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09A9460A3827
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s7LF1PkC
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c52b17b9a08so4908766b.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:59:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yqXDiWx8
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b75c0f5fe8so41201a12.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:59:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796957993; x=1797562793; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796957994; x=1797562794; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=bZeKy+Mr/dvZVvrbDDvHJqcQIYgKOukejjZ851YYA1M=;
-        b=s7LF1PkC0tG9YQQ3hXLbYmWcydian7YQ+Km5a/80oKXZRbVjpaH3Z5UOYvbHZBhcdj
-         e24z0W85BHahcw9+JMWzWxRcAyOQ7kQvejvYIIBw0YTc/2XszmgkC1k1DJYCl1s9Tkl3
-         Q7sgK9cb8YSb586af0iO0a6hNKImnKye0h+NL7jOICqDwb/FCYiaVJD9utYnPr6+BmgX
-         Hd+wG9fozxkM77mjieCrb0JooFNeSGQo8IdVyqHYOmGGMrHA+rHf6DnM+7bchwG+3Zsc
-         49buU9EWk+rIHfw/XL03fCu5x+DDWK3jxD24wmD/AF+8T5Jxk1/72+N5F48DI/1r/0CP
-         bjUw==
+        bh=ZdBB011v9SVd8yPq62L5GM9TX3mK1GnC9F1ewYefwn4=;
+        b=yqXDiWx83pjSIQXG8JgJUsBq7tjW629gGl0nCgYNSSyj7WipylXH1skOsDWyNiaH8y
+         dTJc2/wbAUVO2tTztK3wJoHlC7zaY2x2dtDrmaEx41EXJERmDkX8a/L03jcUgD18TluQ
+         Wmr5aluSIuZAcuzpxjZLotm6Zl2U3W8nKxAy26kWlrmXhKfwudkTVqPBC/pa8J+QxCsL
+         IwY4QcuQ/QWqEETfX+HnaEFjVAxC+bN4YgjAYf51FtzBzjYMXwg7GPKQ4ucjm/+CY1nP
+         R5ehZSWWpcdsZD53smaR7aXg9KfBYEDmd0gf+Rt8h2CkVtBYh4PSd+euMPk16cRmGyO5
+         ZRKA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796957993; x=1797562793;
+        d=1e100.net; s=20260707; t=1796957994; x=1797562794;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bZeKy+Mr/dvZVvrbDDvHJqcQIYgKOukejjZ851YYA1M=;
-        b=Q3tG/DNgo3Mc76LMOVIwUrNt6qyeNH2BBYTbEynr3zOymZ2iY4u2QGyUDfjaptI8lp
-         JoI78KwW6mj02A4z8stMBWoRAZUSC0w4NdkOzemWxM7EROgc7OO1FGBYjp2jhStGoC1y
-         70u+K7cRqDwfg3rLgS3qc/pZt8jkyzBkqU5Aw3PJdmN4WgVzj4FzgSTSte9emz1S9I7F
-         gWiTsYD3HD9Aa7CmZm/+yJAFEHy7tW6ZbGxA2G4X8bmxIKOGzjrYsLrx5Y4j3/HS6uwg
-         6QtA6O11eVvZ+D2kb5S/3/xi+eEvjNy35ayDkjnMYqpzk7KDNlNu8uvvoxgtBQTBEq9H
-         gPCg==
-X-Forwarded-Encrypted: i=1; AL+hErF+B45m2Ut/Xo2tZJs0W0XhbP97eLYQQODRMNjOkj2opch19eU1N5tdpEAlYQPK13ggW3h3XGvuCd1QDrQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF/dfLotD04ejKSbOoTIK3JwMHdKsTdntEIcLG4SjV3jOu3YlUx
-	NZv3YyzJVZKMWR3nJGy+b23k3scIcKkjY+1rrBFwyXMpQtuDwvUwtczY
-X-Gm-Gg: AZFdTZf7KvSsYsuzFylShp9m6UnyYlaiausraDnYKwQoaB+ti8XCv8+nw3Jy83C94eB
-	+9v8wO7qogCGxsZgY/4Nq9MxMKidgNthKMPTF4ygqXREe0H554m0eOQwVpnS9D865GLKkZCfUS2
-	9/CTMDCHcs6dPkImW/XbxhScH5Q2NwG+2ZtHuiMZHRpt4NwZHmfw31o7RnYPA5ZFgElFEo3fqev
-	Wviz9LB6qGfcZbmWOE3dRr8V4THFJrd57Jgwdkd5N04znsFP6/FObuVu5Ty7G+YVG+4r12gtbYd
-	/lOZiZ+x7kBw415d9iml2gDjcUdEysGzL11UAzX21kNB5W//lD9vCaS3N2PCYuTCEMPmAuR4B2l
-	UNDXUv8O7LG+2LcqoWzGVgu5BCkbLq1qjjuy+7x+MIOvEo5AA30sRH+xfK0JH9vCvMZf37hVRDc
-	sQQDIm2mpgN2oiOgJkp/iqFrn/jtDRpAwKSl/FKuTXS79EBp0KwC11ZVlnLCj4PNh8tRK4E2R66
-	x6oCmk9EhWAgB6U3WS11bZXQlpr4XdcdV8gQ/x8kUU1NZ9fYJAExd4ZbPwnlTtJyAbQ+2cy9VRI
-	YSyvpvdprOcNBqCXyo6Wy+R4S0UNOTTUYkotcVzGzdVyBUjxFg1tVEF93G0PDe83/FAjr+xb6WE
-	KOSvJZCg=
-X-Received: by 2002:a17:907:7e66:b0:c51:356c:2657 with SMTP id a640c23a62f3a-c55d21e489bmr65032266b.3.1796957993213;
-        Thu, 10 Dec 2026 18:59:53 -0800 (PST)
+        bh=ZdBB011v9SVd8yPq62L5GM9TX3mK1GnC9F1ewYefwn4=;
+        b=ZlnBzN0qNvMl7urcpZ8HH8UtKoBr7CRkyv6V77MyoV6LnJaywCjjogDheNlfYt9I4f
+         lF5/irswLMU3vTUc/qr1sedDg3V/zMs+8VgHuaCcajqqB6eRBxfmNXR4IF4dryY2DRU8
+         52QXAenq9C36AJlE61ThmEmT5GktLttr0zEpmrJ0OtHFzy9BqV/swfTCbaff39hEsynf
+         eARzELp1aGKlnN0rSbhHPhvSXGc0EdDJoBk9gKd2+kLaWYL23cvRYMInOCCKjS4KoQQE
+         gT+fceu1RGI13rHaF1rfg6uWqImgVLHus+icNgC0GryjohWyidTLeyfKZkYmwZae9LB8
+         HvVQ==
+X-Forwarded-Encrypted: i=1; AL+hErEHmzdMjVXKXTEgMwMiPUeKKd0V/6x4IeTciIGpmFafb35j7nB/GJeSir0SMLAW0c7ZV/JgpdOTo3kgj80=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ZX0PFzixXGpCzpo9GZEjgHDFpsoY5AZLhcZ23kk25848xVcND
+	Yi1woPuS1aH67Bj8GTFk5iWeZ/xHx6DijMJm95m6lFMOl+VE8U0pKBrB
+X-Gm-Gg: AZFdTZdDkOw1r9OuDedbdyavny1l5ILwQ2bBhh57+/Gz5tYLNd1t/rbMADEUpqXeYvP
+	COHTTcIs8Pz9PRyiFKuaUYkR5N5qLyoVutVrQiMEadvDBgsSHya6MtTWWtvhARJk39fQbtDemnv
+	FGiBtwNlcZDW87VgPqsB0YvpvodtMcgMKUjIaM6/4uebBZ42ZwdLp1/ZA9LJPH3gjKVGCPrjOdx
+	FW8mWi0g/R2UBzwNnh0P7rVXMfQMWdCHm2oTf6+mEEpHd/NkQBMLYHDXg2jXuR2Z8xqjucJdz4E
+	FqCAG+dGwRy0xSLCr6GiK2yrF0Gn4zFJ3FqsoG4Eeoca1wQOA1QRK9kKoAHtC2A8lajWK3vn+dv
+	NUF5Sy2ch0SSIv9IFVPH7kUxyX6B/RSHbJ4AtuxG/qpoGToqxzPPLI3l7EC06lZBCnyixmWqqqz
+	J+177KsDfB6+LfK5bq8aQdRB3g00qUV1+bWTQcLNVm6xULiuoRZrrWt6jhW18fyEAOFo/fTfxJM
+	SJQ+eZw0SFsgbrye6dV7N4AoOhMsCv5qA/DaQiPVV3izeUNuwwIywiTiNmlC7VKt87zUYQ0zM4w
+	HYPEZUDT6+cl3UeubwHiVBMVUpqZmsoezSBkR6WRXbltP9hiF36sMlQdHosuoGioB0lU8HFEhzl
+	myLjiK1EK
+X-Received: by 2002:a17:907:a812:b0:c55:8557:5a7d with SMTP id a640c23a62f3a-c55d0da652cmr79525866b.1.1796957994330;
+        Thu, 10 Dec 2026 18:59:54 -0800 (PST)
 Received: from laptok.lan (87-205-5-123.static.ip.netia.com.pl. [87.205.5.123])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0aa4e47sm36767766b.49.2026.12.10.18.59.52
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0aa4e47sm36767766b.49.2026.12.10.18.59.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 18:59:53 -0800 (PST)
+        Thu, 10 Dec 2026 18:59:54 -0800 (PST)
 From: =?UTF-8?q?Tomasz=20Paku=C5=82a?= <tomasz.pakula.oficjalny@gmail.com>
 To: jikos@kernel.org
 Cc: oleg@makarenk.ooo,
@@ -91,9 +91,9 @@ Cc: oleg@makarenk.ooo,
 	info@w-valzelli.dev,
 	alessandroturnaturi@libero.it,
 	lemon.xah@gmail.com
-Subject: [PATCH 24/44] HID: pidff: Refactor set_envelope_report
-Date: Fri, 11 Dec 2026 03:58:57 +0100
-Message-ID: <20261211025917.2662277-25-tomasz.pakula.oficjalny@gmail.com>
+Subject: [PATCH 25/44] HID: pidff: Refactor set_constant_report
+Date: Fri, 11 Dec 2026 03:58:58 +0100
+Message-ID: <20261211025917.2662277-26-tomasz.pakula.oficjalny@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
 References: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
@@ -109,50 +109,34 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use helpers to clean up the code. Use named values for clamping
-attack/fade levels. No functional changes.
+Use helpers to clean up the code. No functional changes.
+
+Small function yet big gains in readability.
 
 Signed-off-by: Tomasz Pakuła <tomasz.pakula.oficjalny@gmail.com>
 ---
- drivers/hid/usbhid/hid-pidff.c | 25 +++++++++----------------
- 1 file changed, 9 insertions(+), 16 deletions(-)
+ drivers/hid/usbhid/hid-pidff.c | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/hid/usbhid/hid-pidff.c b/drivers/hid/usbhid/hid-pidff.c
-index a3a50668b41a..002731fb443e 100644
+index 002731fb443e..ac87d71e0a65 100644
 --- a/drivers/hid/usbhid/hid-pidff.c
 +++ b/drivers/hid/usbhid/hid-pidff.c
-@@ -656,25 +656,18 @@ static void pidff_set_effect_direction(struct pidff_device *pidff,
- static void pidff_set_envelope_report(struct pidff_device *pidff,
- 				      struct ff_envelope *envelope)
+@@ -700,13 +700,11 @@ static bool pidff_needs_set_envelope(struct ff_envelope *envelope,
+ static void pidff_set_constant_report(struct pidff_device *pidff,
+ 				      struct ff_effect *effect)
  {
--	pidff->set_envelope[PID_EFFECT_BLOCK_INDEX].value[0] =
+-	pidff->set_constant[PID_EFFECT_BLOCK_INDEX].value[0] =
 -		pidff->block_load[PID_EFFECT_BLOCK_INDEX].value[0];
-+	struct pidff_usage *se = pidff->set_envelope;
-+	u16 attack_level = umin(envelope->attack_level, FF_ATTACK_MAX);
-+	u16 fade_level = umin(envelope->fade_level, FF_FADE_MAX);
+-	pidff_set_signed(&pidff->set_constant[PID_MAGNITUDE],
+-			 effect->u.constant.level);
++	struct pidff_usage *sc = pidff->set_constant;
  
--	pidff->set_envelope[PID_ATTACK_LEVEL].value[0] =
--		pidff_rescale(envelope->attack_level >
--			S16_MAX ? S16_MAX : envelope->attack_level, S16_MAX,
--			pidff->set_envelope[PID_ATTACK_LEVEL].field);
--	pidff->set_envelope[PID_FADE_LEVEL].value[0] =
--		pidff_rescale(envelope->fade_level >
--			S16_MAX ? S16_MAX : envelope->fade_level, S16_MAX,
--			pidff->set_envelope[PID_FADE_LEVEL].field);
-+	pidff_copy_effect_block_index(pidff, se);
- 
--	pidff_set_time(&pidff->set_envelope[PID_ATTACK_TIME],
--		       envelope->attack_length);
--	pidff_set_time(&pidff->set_envelope[PID_FADE_TIME],
--		       envelope->fade_length);
-+	pidff_set_scaled_to(&se[PID_ATTACK_LEVEL], attack_level, PID_ATTACK_MAX);
-+	pidff_set_scaled_to(&se[PID_FADE_LEVEL], fade_level, PID_FADE_MAX);
-+	pidff_set_time(&se[PID_ATTACK_TIME], envelope->attack_length);
-+	pidff_set_time(&se[PID_FADE_TIME], envelope->fade_length);
- 
--	hid_hw_request(pidff->hid, pidff->reports[PID_SET_ENVELOPE],
+-	hid_hw_request(pidff->hid, pidff->reports[PID_SET_CONSTANT],
 -		       HID_REQ_SET_REPORT);
-+	pidff_hw_set(pidff, PID_SET_ENVELOPE, false);
++	pidff_copy_effect_block_index(pidff, sc);
++	pidff_set_signed(&sc[PID_MAGNITUDE], effect->u.constant.level);
++	pidff_hw_set(pidff, PID_SET_CONSTANT, false);
  }
  
  /*
