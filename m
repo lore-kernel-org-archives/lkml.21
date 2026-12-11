@@ -1,98 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797006818;
-	b=aSjnU+5cKEUAY1V5us2K/dgzXF26x5NGrQMdn2cR0i8mQt6LNr69w664T7zryV3K5rhD
-	 U0emzcnjYBrmMfWHWIddMwWvY1vsM0k8xMI1YxLkEkQkrIR3TaQQJdzR+ZEr/pUUMANpL
-	 CyEm6em1gZHcaYXe7EE8r9tiuOrV6xyFEwva9nzTDV7NKpDmkdaSbszFn8WBjUtM0OdbE
-	 QHSoFjilxeXbzhYWZIY4a1N6MsdyKL7p7HsozMd51hcuHNqLKnv6lr4J4/G/kyVUGo4N4
-	 yxqjAUtlOiM4xDkgo9WWd7/QELranjZkOvDduldfXUSVKG5H6/6bl7YZ8pCKObaB1ow==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006818;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797006836;
+	b=N1cUSq27fdNM9VHtq5k953jcMI1g7HhIOdeXA+DnFV8HS27bAO0l553SqPysA+6BLAAh
+	 OSLPPDdR489id8m60yynY/1dEN/Y5bGIf15rl2oXtVTbwruNUsJeTi0b7UNEMSEGnr3wR
+	 30EQ7+LGjgUpNMYoVZRy+Mz68iNjhxaoai+IWBb86qcelCHfklN5SWtlr2SrhL5IPUR7M
+	 c1hK87XT246vVQhnNPRA+ozsq4Dhdz8ce4T7geee+c33T+lQquboUdl+fRUoUIPCkz84O
+	 oy8HHX/TFbLFJ6kWfLSobv8Md60cfAIpx8f4TfP+o+LI+8wqK7K5Tfb/6/1NuahCJZw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006836;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=svaDaCYrNXfc5oajC4Zydgelb8WrZZP3+JncKPsnoUA=;
-	b=vYlezbUNH4RjSp2a6giT6qHxxRelF1nY6lhdCY3llzOvt9tCj80/DmlOP9t/zRnXbmSH
-	 kyt+YwiRFB6xVfW6az9gpWXV4oURd5tjqzcByoahOp/3PVUnfFENt60pK0RA8tmoWt2vD
-	 oa38r1qFw19+CnRNd+mNoJAI8H7ZH9qQ/Ecwd5+Ux4eOMkA0685y1tYjTky3MOtYBQ6h4
-	 3uRiyvHAKmcX6Adt7+IfVR+FalhZEF2ptwKWBr8RvzEoK+gmmC1YzkVDqKne+QrYFM9lY
-	 cTBtRCaWNy5Fkk4vCyXOHISH6SG1gDxuaVsXU6gOFhAH3FB6Uau8+NH0LKQBC8nqFyQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b="ebMHJE/O";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VFh0TNDchNq2mpxrbeKcsdix3Q3yUd1kgMJuoqdTBxI=;
+	b=SCH29m1ur6DIDEL5Q+freenb/U9nWwxwt883ByhsOZNp9J23+L+15cDa7+7LhjZHVf56
+	 jCQDZUimH8mm2LRiRuSgddjcM0tt8YxQI5V1A66+3LF2o2Fs4VMokP6Y8kwY51aFeo7OB
+	 8UNgV4NTVvRaP4frstLcffK915cvO08rH4p7GsDrngN8+W6CNPKvu7iYBjNs78bHc1qDu
+	 wVEenYf/C9MYtzSDcFdFbUxlSQ4/9iyyCJstG+OUZoYI0yEqsY8sV4jIdDKkvatTDdFMG
+	 NADYTCRLMgbAJmZss30sGjQSUGUfsPFd4RJFzNZTj4ZKsZEp7Q3JscBUs3tciZuGbFA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nP+PUqV8;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A7BC606A327
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:33:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A7BC606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCD4F606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:33:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCD4F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=ebMHJE/O
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1cbso501428a12.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:33:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797006816; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PLFpivfUA1PKGyYjk3AY+zA+Xl01X02XCpbtRCGkN1464TDUWG6uew0JvjOuejxLNA
-         HF1UP69QWplki0IgsuS1lSOM4NSp9F7UbLc/RvDhPLsNRsBtbmQmAJakcCUdG8PV0wv5
-         XzubLNTAPdhMMLoSeeRtTXx9OX0Lcg2kUJIKJgmsgqu4qtgiZw91UP4depOi8TkIGOHP
-         SP3eRW7YAWGdBp+rNEUBHaErHCoEMD+9HzhB2NWn/lXB0ShFQfhYWRUWP5cLOvdPRbxo
-         nL5L01W2lgFSeDuvO9oqDsh6Rf+O5uvKV42dD0FkA2o26agdvdCk2kQE2c1lkbm9XTGB
-         6cOw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=svaDaCYrNXfc5oajC4Zydgelb8WrZZP3+JncKPsnoUA=;
-        fh=2gcSyzbNNImSxr5+Xc3ZxwFLwmoY5pUc+ArzMfE7Ot0=;
-        b=aEGNWkjc5SYF7rSv/Vkz6KI5SWDgyi93xImwKicbwkQwueEMyuLskWzVyOYOO7wh0T
-         5gbKTtw+PHsKDEjCbcPhb4PojYFTapavPcPtrA8wYevA5DVwcQM+H88VmKeb3afJgWNI
-         JMlCQcIoCUYTAzayIyULtS1ekEXZcDuWeePvkOHnO4pF1R4OwwS5VEaRIfKhykvLt73P
-         v0aS2e4h6Z3t7kybBoTNsEHCRjXDJUEw1WtrEMqNPG4dJJONV5ngLxXMQP1iz8yuTPmj
-         YPga9uDOn4ok4CblNOWhyWLf13Lqzp5UIZEM/wo12HLrvSpko0JpORxJ431FjTWIlZ8x
-         gb/w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nP+PUqV8
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so10138515e9.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:33:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1797006816; x=1797611616; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=svaDaCYrNXfc5oajC4Zydgelb8WrZZP3+JncKPsnoUA=;
-        b=ebMHJE/OnNB++wEK/niMBI3fcCT8nzV4OoMpvv5YMYEQg8zCqkQPbZqKXXxr77RcdM
-         4aywQhU6E6W68Gbjx4K9TWdVb81aZTGdJrQrgGXrdIBzfjoGhiBizRj8hxXnJ9UDBLQp
-         8/GoJC5shFKuCXDq4bcy4ayHaAmFT4QL5ZUfc=
+        d=gmail.com; s=20260707; t=1797006834; x=1797611634; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VFh0TNDchNq2mpxrbeKcsdix3Q3yUd1kgMJuoqdTBxI=;
+        b=nP+PUqV87qeelH58g+1r6yeMYTbiyrQMyBaaY5BaZgeiY4YCL0ijgr5lgHhR9lKNpx
+         33EYoGmw+sPu14J2K9VSmGO7jO//fPhlahMzHYlPYiBOkIausC1KT0PMRAQ4gg6w2tmM
+         6U8EpQIAg5DF201UUoIT0ZUQKEr9AulvSJnN6ChXFqIDhnDOxZcfnzy9hgnW6Iyq9ANQ
+         WZRWYTYKZS/fo2vsNYTeFqctqFZCJZ1Y3R1XBOmH6ycY7Njad55Iw8N0q0L1F9fqHDar
+         FNwGUZBo02P8Zd8GiOKjaBUnyO/xvrCkovYMEBBp0vWlr3JbK2yNrB2UXkJT86s5U5AK
+         8K+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797006816; x=1797611616;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=svaDaCYrNXfc5oajC4Zydgelb8WrZZP3+JncKPsnoUA=;
-        b=Gy48fR44+gQ7cCYEdR8L7K7PkIPHSu26guKbuDXD+CchDhY+ABIOAN9O90go2dmrZm
-         on39vwMM0MTrOEEL2wTuQPJSNCFJ3MQtpp/4+WlgOpw3buhezNLO+VENc0Xb1lIlQj1q
-         FvrQUrFxN0FwWEZwl/9HRX/G2uEqv4qWwXTNHSksRbFS6dtMOf+ej5u9OUv4Yhu9a65B
-         9Q8Eu19fANRk3rg+tpiNd7ZgJMAnKSjnytCs6voiPCKghT3OLJJ9Epx+iPw7sdgsiGDW
-         znke84tP8otGKvvftjzjzmUMenStwd5IcwJseqTqjreJanzJvT9H4x7pCQ0ML0xVwz7x
-         D/NA==
-X-Forwarded-Encrypted: i=1; AL+hErEH30/uH2InnHjyMvj67ioHkQ/rf1CkNq/qJYisytEOKCTOSwJO20U78MHUchaXFrqs2IpDjQNPDlotzzs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHhpC6Ft3WlhvFFTQ+gjGY6oO3p6dBehW6XUooeK5jF3ue1sAsj
-	oxrgEDB4M9zbVbOkrvgqNo+/BT9/McM7/I4Ojq2mjhDKTAr15d9X5GFW/Ku1bSpD7gD8E3CiXdk
-	n2RkJyOlcKwM9CJN/XId2m9JS/lyTiEsVQah64tOabZ5mTkxNZFHcl6O+mg==
-X-Gm-Gg: AZFdTZeckDU8bEPN3OecVjyjKiKugCJhkT3tUGOOTEUV67LTmX2o6ej5DC2N9FYz6aN
-	sLU/lmmYgKlZz4csPmzRPokdIf2lCXE2HgjLMUw0EK1jspdjFyEdtre+UOWP3YPmk/MKIf6xGAn
-	+HKgKXVynYUYUMYZWV0/1yDwsvDXWHeFkHQ7Tsu6CocxHPEtLnIvUUNH+CHzbdJ5hXPto1GXkXx
-	SPb6boUNOS5ECZxi2KF7snNLjFHNJnI0eed5KRrTZGZOU4LpaV7UWglLxD+iv6X3TFnutQkFiRq
-	amtdDFuNjUoYR3EvrfTfcPl6K4xgH5ziEhc/De8efFEylQG8tz+HThFukqcHgKTItKpwEvx98IV
-	6i6lb1sIfkiBs9ODIhzYZdMTwTIg31EobjfsFQsUTm03Oax9LMpQetr/D3a4L+LdqsLS3aKQId7
-	hpqY2OBnvcU0abjdXzkVuTgLWr89kIi94JQ0zq+qndAms7bjq8kRYiorQ=
-X-Received: by 2002:a05:6402:c88e:10b0:6ba:1355:1b3c with SMTP id
- 4fb4d7f45d1cf-6c201bbfc5emr999801a12.16.1797006815613; Fri, 11 Dec 2026
- 08:33:35 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797006834; x=1797611634;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VFh0TNDchNq2mpxrbeKcsdix3Q3yUd1kgMJuoqdTBxI=;
+        b=RUS1Dawb2N30kc726jotX9uhwl8P9AelXjeJtj6/aoDS56y09sLccHGu3CKMR7Xr8+
+         7pGWapGX0J/x6vscFIjdzY1d29Dz8L/Qs9M0b0o1/yygplT/yqJQub9kWGTSDCoYqA0T
+         j4H8G6jmwYFU+umtyZ8q1RXq2LYFarSA9Nb4R4CwLxLDbSv7EMISZX0XbGaZUZn+IbrT
+         WV9XJcUmMtPLfKwlLQPt4mvjIwi92D8VLfajopaPEs0W0VwtGmYyuGFDsVmfDcXINVEi
+         wr5XKlFeoB8jE2sLNqQ5RflzqNsLkrCLBSp54Eg5s4XPvU38QnDdg17JkDQN1SFhHkno
+         0FIA==
+X-Forwarded-Encrypted: i=1; AL+hErGDilEyJiDe+6CvZ/8tl2x8inQ4j4TBZbNXO5uEieUsZ2owVEV8GrHHZk+KGRMm0KaRch0tEqtM3tVgqZs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9npBM2cHr1G6CyPaDWqsD9wdGZotG74IjV5D048sYcNp8Y9WXV
+	qZQOBryoMO4gpgJ1owKPvujl+cJjPw4R0/m+AY/lgAvbH9/1Bfe84DYd
+X-Gm-Gg: AZFdTZdttUstVhe0viVN/ymirBi8nPnyf7DswVAvVbV5YJIPTDzfol6ITqAwfDS8qfV
+	Z6l15Hio6x/t0BYAG/c0SUf8Lo//+VGXcrNe9TfmI8TO5tLJk9SbOrrrU3wToX2MtJqalEjocKU
+	s6NkZv/k+42lrwYbmu/t5B77oYxHzp0zpBnPXo1eJUZrcf9hsZRRBNkbp8l19KP3JPuD7qKxyw8
+	n6ErkaJ6QbKoKMq+Qr39iifTod0lqwix40M6kY6Hh8o0jCNaTAnHRpYTpua0LkWBduLDhXfI/2J
+	Ib5f6cEKALTL7YNGZMrB/FXQbDIKbYCH/dS4Ief82okIlAxtryAJ3X5k6FJnfBx6d246Lw41SnN
+	s6yRx+fJ+pEKYO1a0vnxah5wlBmqNefxRJQBMqoQmYgUGnq5NiLu0jYae8UJl4TEx+w+6fIZKhW
+	TM5Uwnr9Jxi09+9Aud8ZDGWIZgwEM55QR7jnJxEjvCeNx1XYgpgoVRvsS+HuCOMNTJSwV5SYJMg
+	W7LYmi7LhUftFnoUgCK9OuSsDBp0GDR/03zbTYy6YFYWTiUj2ZqagMGBP4oH5YsurR78b0wXEjd
+	5ZMXVvkUvXItPfEUgai6nDUqWOKTgZgis78vZYtapWnAqnAi891iqRgJzGlCkDmDXDYxTBAtMci
+	6Qa7c1BUCEITQzi3X9sAuVYWvCCmrAlqibUIafAYaGK/7o9sRfsrymhxkubp15p09FLaw3ZP1FM
+	kcc0nizYjCM9rbcGB12QpeFKL8v6Kmn3rNNg+dH00=
+X-Received: by 2002:a05:600c:354b:b0:4bb:679a:86ee with SMTP id 5b1f17b1804b1-4bc27a4e4c5mr62994745e9.29.1797006833995;
+        Fri, 11 Dec 2026 08:33:53 -0800 (PST)
+Received: from Mac.localdomain ([188.121.20.5])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ab67bsm47186445e9.13.2026.12.11.08.33.53
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 11 Dec 2026 08:33:53 -0800 (PST)
+From: Mateusz Sikora <ms1qaz@gmail.com>
+To: Johan Hovold <johan@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Oliver Neukum <oneukum@suse.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Mateusz Sikora <ms1qaz@gmail.com>
+Subject: [PATCH v4 0/6] USB: serial: ch341: fix character loss at high line speeds
+Date: Fri, 11 Dec 2026 17:33:45 +0100
+Message-ID: <20261211163351.63686-1-ms1qaz@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,98 +100,187 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207140553.2585663-1-piyus@iiitd.ac.in> <axwdhPJntuGvJayM@infradead.org>
-In-Reply-To: <axwdhPJntuGvJayM@infradead.org>
-From: Piyus Kedia <piyus@iiitd.ac.in>
-Date: Fri, 11 Dec 2026 22:03:25 +0530
-X-Gm-Features: Aa3M54rwKgaWB914usmv6bn6-e0iTHYE04BSMnRHZGf889VlzPWtfuutMvdcC-s
-Message-ID: <CADq=QSwBKTM0u2Bqi31p+N6_JtUwL7xN_Hov7vDhjPPLSBnQpQ@mail.gmail.com>
-Subject: Re: [PATCH] pnfs/blocklayout: reject a negative SCSI designator length
-To: Christoph Hellwig <hch@infradead.org>
-Cc: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, linux-nfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Kapil Vaswani <kapil@presceralabs.ai>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Thanks for the review!  Trond already has that change queued in his
-linux-next branch:
+The CH340 has 32-byte bulk endpoints and with the two read urbs used by
+the generic implementation it loses characters at 921600 baud as soon as
+completion of the read urbs is delayed by more than about 0.7 ms. Two
+endpoint-sized urbs, 64 bytes, are far less than what other drivers keep
+queued: 1 KiB or more for cdc-acm, 1 KiB for ftdi_sio and 512 bytes for
+cp210x and pl2303.
 
-9d7306dda0ce ("NFS: blocklayout: reject oversized SCSI designators")
+Willy's earlier fix, which used 512-byte buffers, had to be reverted as
+these devices do not send zero-length packets [1]. This series instead
+lets drivers use more read urbs and makes ch341 use 32 endpoint-sized
+ones, 1 KiB in all, each still completing with every packet. WCH's own
+out-of-tree driver [2] also reads in endpoint-sized urbs, four of them.
+So that closing a port and suspending the device do not get much slower
+with 32 urbs, it first adds helpers to usbcore that stop several urbs
+together, and uses them in usb-serial and in cdc-acm, which gets faster
+too.
 
-It makes designator_len a u32 and checks it against
-sizeof(b->scsi.designator) before xdr_inline_decode().  It fixes the
-same bug, so please drop this patch.
+I found this on a Raspberry Pi 4 (6.18.50) recording ESP32 boards at
+921600 baud, and reproduced it on an x86 laptop (Ubuntu's 7.0 kernel),
+both with the in-tree xhci-hcd, by creating and removing Docker networks
+and containers in a loop; on x86 the largest gaps correspond to about
+7 ms of data. Lines lost by a CH340 receiving 24-byte lines, per run
+(about 220 seconds on the Pi, with two CH340 devices in each run and two
+runs with 32 urbs, and 180 seconds on x86):
 
-Thanks,
-Piyus
+                    stock      16 urbs    32 urbs
+  RPi 4, 921600     392, 398   -          0, 0, 0, 0
+  x86, 921600       436, 335   13, 6      0, 0
+  x86, 1500000      703, 681   237, 279   0, 0, 0
 
-On Fri, Dec 11, 2026 at 9:27=E2=80=AFPM Christoph Hellwig <hch@infradead.or=
-g> wrote:
->
-> On Mon, Dec 07, 2026 at 07:35:53PM +0530, Piyus Kedia wrote:
-> > nfs4_block_decode_volume() stores the designator length of a SCSI volum=
-e
-> > from a GETDEVICEINFO reply in the int b->scsi.designator_len and checks
-> > it against the 256-byte designator array only after xdr_inline_decode()=
-.
-> > 0xfffffffd to 0xffffffff are negative there: converted to size_t they
-> > make xdr_inline_decode() round up to zero words and return the current
-> > position, "designator_len > 256" is false, and memcpy() is called with
-> > that negative length.  A server that offers the SCSI layout type and
-> > returns such a length makes the first read of a file give:
-> >
-> >   BUG: KASAN: out-of-bounds in bl_alloc_deviceid_node+0x50e/0xd90
-> >   Read of size 18446744073709551613 at addr ffff888042b18014 by task po=
-c/9486
-> >    nfs4_block_decode_volume (fs/nfs/blocklayout/dev.c:224)
-> >    bl_alloc_deviceid_node (fs/nfs/blocklayout/dev.c:616)
-> >    nfs4_find_get_deviceid (fs/nfs/pnfs_dev.c:217)
-> >    bl_alloc_lseg (fs/nfs/blocklayout/blocklayout.c:698)
-> >    pnfs_layout_process (fs/nfs/pnfs.c:2632)
-> >    nfs4_proc_layoutget (fs/nfs/nfs4proc.c:9834)
-> >
-> > With CONFIG_FORTIFY_SOURCE the memcpy() also warns of a field-spanning
-> > write of that size.
-> >
-> > Check the length, negative values included, against the size of the
-> > array before decoding the designator.
-> >
-> > This was found with syzkaller driven by an AI agent; the fix and this
-> > changelog were drafted with Claude Code and reviewed and tested by us.
-> >
-> > Fixes: d9186c039765 ("nfs/blocklayout: add SCSI layout support")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-> > Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
-> > ---
-> > Tested with KASAN on d70570cf8003 (dev.c identical in mainline
-> > c3500c5ef648 and next-20261204) with a local NFSv4.1 server offering th=
-e
-> > SCSI layout: lengths 0xfffffffd..0xffffffff hit this in 15 of 15 runs
-> > before, none of 22 after; the volume is now rejected with -EIO, and the
-> > client returns the layout and reads the file through the MDS, as it doe=
-s
-> > for a valid length naming no local disk.  Reproducer available on reque=
-st.
-> >
-> >  fs/nfs/blocklayout/dev.c | 5 +++--
-> >  1 file changed, 3 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/fs/nfs/blocklayout/dev.c b/fs/nfs/blocklayout/dev.c
-> > index 00462e6affb1..2a3bf2bbca7d 100644
-> > --- a/fs/nfs/blocklayout/dev.c
-> > +++ b/fs/nfs/blocklayout/dev.c
-> > @@ -216,11 +216,12 @@ nfs4_block_decode_volume(struct xdr_stream *xdr, =
-struct pnfs_block_volume *b)
-> >               b->scsi.code_set =3D be32_to_cpup(p++);
-> >               b->scsi.designator_type =3D be32_to_cpup(p++);
-> >               b->scsi.designator_len =3D be32_to_cpup(p++);
-> > +             if (b->scsi.designator_len < 0 ||
->
-> For this we should just change the type for the designator_len field
-> to unsigned.
->
-> > +                 b->scsi.designator_len > sizeof(b->scsi.designator))
->
-> This looks good.
->
+With continuous iperf3 traffic through the bridge instead, x86 at
+1500000 baud lost 74 to 127 lines per run with the stock driver and
+nothing in three runs with 32 urbs. 1 KiB lasts about 7 ms at that rate,
+so there is little margin left there. No read urb completed with -EPIPE
+in these runs, so this is unrelated to the stalls reported in [3].
+
+Bursts of 32 to 128 bytes followed by a pause were held back for 200 to
+800 ms with 512-byte buffers, while this series delivered every burst as
+quickly as the stock driver.
+
+Hardware flow control is no option on these boards either: the CH340 is
+soldered on, and its RTS output drives the ESP32's reset through the
+auto-reset circuit, so with CRTSCTS set on a LOLIN32 the board was held
+in reset.
+
+The series is built on top of usb-next with W=1 for x86_64 and i386
+without warnings. The loss measurements above ran with patches 5 and 6
+applied to the 6.18.50 (Pi) and 7.0 (x86) kernels. The close and
+suspend times in the descriptions of patches 3 and 4 were measured with
+v3 on 7.0 (x86) and 6.18.66 (Allwinner A20), with the usbcore helpers
+copied into the modules, as usbcore is built in on these machines
+(unlinking with usb_unlink_urb(), as usb_hcd_unlink_urb() is not
+exported). The "32, one by one" column of patch 4 was measured with v1.
+
+For this version I also booted usb-next itself on the x86 laptop
+(Intel xHCI), with Ubuntu's configuration trimmed by localmodconfig:
+without the series, with v3 and with v4, so that the helpers ran from
+usbcore. Median time in ms spent in usb_serial_generic_close() and
+acm_port_shutdown() over 30 closes, for each of two rounds, and in
+usb_dev_suspend() over 10 suspends (s2idle) with both ports open and
+the CH340 receiving at 921600 baud:
+
+                            stock        v3           v4
+  close, CH340 idle         0.31 0.35    1.08 1.09    1.28 1.01
+  close, CH340 receiving    0.22 0.24    0.58 0.60    0.63 0.45
+  close, ESP32-C3           2.81 3.12    0.74 0.82    0.67 0.68
+  suspend, CH340            0.22         0.23         0.23
+  suspend, ESP32-C3         2.35         0.41         0.38
+
+Closing the CH340 takes about 1 ms instead of 0.3 ms, against about
+5 ms when its 32 urbs are killed one at a time (patch 4).
+
+There were no kernel warnings, and the CH340 kept receiving through the
+suspends without read errors with all three kernels.
+
+The series also ran in QEMU, built from usb-next with KASAN, lockdep
+and DEBUG_ATOMIC_SLEEP, with the same CH340 and ESP32-C3 passed through
+behind emulated xHCI and UHCI controllers. Opening and closing both
+ports, closing while receiving, runtime suspend and disconnecting with
+the ports open gave no warnings in 6 runs with v4, nor did 8 runs that
+disconnect and reconnect both devices with their ports open five times
+each; all 40 of those disconnects went through. Earlier versions gave
+no warnings in 30 such runs and 18 shorter ones. A later stty sometimes
+hung in set_termios() waiting for output to drain, with and without the
+series, so I don't think it is related.
+
+Patches 3 and 4 use the helpers added by patch 2, so the series needs
+to go through one tree, or patches 1 to 3 (usbcore and cdc-acm) first.
+It is based on usb-next of the usb-serial tree.
+
+Changes in v4
+ - Move the wait of usb_kill_urb() and usb_poison_urb() into a helper,
+   usb_wait_urb_idle() (new patch 1), as Oliver suggested [8]. It is
+   static; I can export it if drivers should have it.
+ - Unlink the urbs from the last one in the array to the first, as
+   usb_kill_anchored_urbs() does, as Alan asked [9]. The kernel-doc
+   says that this is exact only if the urbs were submitted in array
+   order, which Alan agreed to [10].
+ - Wait for the urbs with that helper instead of calling usb_kill_urb()
+   for each, which unlinked them a second time, as sashiko pointed
+   out [11].
+ - Patches 3 to 6 are unchanged.
+
+Changes in v3 (patch numbers of v3)
+ - Add usb_kill_urbs() and usb_poison_urbs() to usbcore, which block and
+   unlink all urbs of an array before waiting for each (new patch 1), as
+   Oliver suggested [5]. They unlink with -ENOENT, as usb_kill_urb()
+   does, so completion handlers see the same status. Blocking first also
+   closes the window sashiko pointed out on v2 [6], which I could not
+   make show up in a measurement.
+ - Use them for the 16 read urbs of cdc-acm (new patch 2), as Oliver
+   asked [7]. Closing an ESP32-C3's USB-Serial/JTAG port now spends
+   2.0 ms instead of 17.0 ms stopping urbs on OHCI, and 0.37 ms instead
+   of 1.6 ms on xHCI.
+ - Use them in usb-serial (patch 3) instead of the open-coded loops of
+   v2's patch 2, with numbers that include closes while receiving.
+ - The description of patch 5 adds that on OHCI the stock driver cannot
+   receive more than 64 kB/s, less than a continuous stream at 921600
+   baud.
+ - Patch 4 is unchanged.
+
+Changes in v2 (patch numbers of v2)
+ - Unlink the read urbs before killing or poisoning them (new patch 2).
+   Sashiko asked on v1 whether 32 read urbs make close and suspend
+   slower [4]. They do, as each urb is cancelled and waited for in turn.
+   Time in ms for a CH340, median and maximum, spent in
+   usb_serial_generic_close() and, with the port open during s2idle, in
+   usb_dev_suspend():
+
+                          stock, 2 urbs  v1, 32 urbs   v2, 32 urbs
+     close, xHCI (Intel)  0.46  0.61     4.7   7.1     1.1   2.2
+     close, EHCI (A20)    3.3   6.5      14    27      3.3   3.4
+     close, OHCI (A20)    2.0   2.0      32    32      1.1   1.2
+     suspend, xHCI        0.24  1.0      3.8   5.4     0.26  0.40
+
+ - Patches 1 and 3 are unchanged.
+
+v3: https://lore.kernel.org/all/20261208160626.17200-1-ms1qaz@gmail.com/
+v2: https://lore.kernel.org/all/20261207194052.24897-1-ms1qaz@gmail.com/
+v1: https://lore.kernel.org/all/20261206001844.14858-1-ms1qaz@gmail.com/
+
+I used an AI assistant (Claude) to help track the problem down and to
+draft the patches and descriptions. I've reviewed and tested them
+myself.
+
+[1] https://lore.kernel.org/all/20210824121926.19311-1-johan@kernel.org/
+[2] https://github.com/WCHSoftGroup/ch341ser_linux
+[3] https://lore.kernel.org/all/CA+ycdsQ-k3ZnN9t9x4AeVRPgmT2eFWkOzHVChbaPY0ogJEcO6A@mail.gmail.com/
+[4] https://lore.kernel.org/all/20261206001844.14858-3-ms1qaz@gmail.com/T/#u
+[5] https://lore.kernel.org/all/e6c831b7-f297-4548-bdec-8771a97d173f@suse.com/
+[6] https://lore.kernel.org/all/20261207194052.24897-3-ms1qaz@gmail.com/T/#u
+[7] https://lore.kernel.org/all/b732ea2b-bcb8-4c69-b325-1474a1cc745a@suse.com/
+[8] https://lore.kernel.org/all/a784585a-c166-4c52-b934-d39315d94ab1@suse.com/
+[9] https://lore.kernel.org/all/981d4d69-7636-48d7-818e-3968f17fe290@rowland.harvard.edu/
+[10] https://lore.kernel.org/all/ca31fc3d-db0e-4fc7-a9a6-674e33ac7d56@rowland.harvard.edu/
+[11] https://lore.kernel.org/all/sashiko-outbox-257026@kernel.org/
+
+Mateusz
+
+Mateusz Sikora (6):
+  USB: core: factor out waiting for an urb to become idle
+  USB: core: add helpers to kill and poison several urbs at once
+  USB: cdc-acm: poison the read urbs together
+  USB: serial: kill and poison the read urbs together
+  USB: serial: allow drivers to use more read urbs
+  USB: serial: ch341: use more read urbs
+
+ Documentation/driver-api/usb/URB.rst |  11 +++
+ drivers/usb/class/cdc-acm.c          |   3 +-
+ drivers/usb/core/urb.c               | 101 ++++++++++++++++++++++++++-
+ drivers/usb/serial/ch341.c           |   1 +
+ drivers/usb/serial/generic.c         |   6 +-
+ drivers/usb/serial/usb-serial.c      |  16 ++++-
+ include/linux/usb.h                  |   2 +
+ include/linux/usb/serial.h           |  10 ++-
+ 8 files changed, 137 insertions(+), 13 deletions(-)
+
+
+base-commit: f5fd97d3c99ff17af9ab045d5a007fea4e922767
+-- 
+2.54.0 (Apple Git-157)
+
