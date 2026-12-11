@@ -1,80 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796969836;
-	b=HpuQMm64WHlnYwG4ccQxI2w7TgqzzY3gceE+43RFI3P2u/1jgEVf01ur+dkV5DcqW8wS
-	 T2kvZQXb018Uia75Km+4I3FI6Sqk1kuZZfA09BtZHJBOsUIsM1aVOID/TC7HDQcw+/rF2
-	 cFYzU305yUpwoqV1r01C2RBBzmI+MXvZkgAGZuvtWoPB+i+qsvr6bamWi0NGUCMncKgT5
-	 ozWTm6dVr4OPM+M91qcQrr8Z/Ts7cwT2b5/Z1eoznHhcJKQJAjr3fONQdTjLtvvh37AER
-	 oYVTsgjKJXTB44j4x0rtminqs3XGqKBR/Gnz+7B6gms3tvRMgKFa7CMi+B1Lm27zEXA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796969836;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=PyWeZ4tAjV1LLCRGh5bbS/NbW0yv9yPqXMXiQWSkpaE=;
-	b=yd3QiN832jo4CtC6EJb2Gogx382zJMQFNpWOFevfTWjBdXcmBAWbDwkQF45OalJIbT0R
-	 iS7GoifpTity57cBJ+Yl4NTJLrlts7QEGy2ooeB04Koorwzxd7sRa2IZ3Mh+XTf6dF6Cv
-	 hvtMD8vtvKcNboc/ro77s2gBiLdoOrLnBq0tTF/t/QHEVbM7isXaMPFZmDXrfPHf7rB58
-	 yVqypC4+AiIcxxxe7ha88BG/cRNpcUQScC6/98zRBcA7UpwkndJxNOJDNQthxcC1sHHQA
-	 Lb3LAD6ciDQ1n6VWqF0K7hzTUyh4KcKhZVJrf9pKEGIoQt4dVgbqniK5onDlJdS46NQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pmt0rCN4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 135F8606A688;
-	Fri, 11 Dec 2026 06:17:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pmt0rCN4
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796969835;
-	b=ug4Jm65CWkc84K0DKaznbvLc8ZXf8I7/al7ffAAOTDeTo819VUVLC9l5oiM5TsEf5bWp
-	 Vh99riZivBsAvB9HO6U9pBE6jF19/qthEK7DinAyJ+dhTzo9M4d9aeD3Vpzwn4/xX5xi/
-	 DzpN8FHJA3dDH1ez7YNV2rjZj0e7VOKR3p+PRPYHlboR/vAs1Gkbt0iaX3Mhs7dStcD8v
-	 RWXFvWgmJGUxfSlTQmTFda8pD14jlBXZpnXNc42lmvh3LO1X6kwltqSx2ikG/wieT11nY
-	 S4IPzRYkJhMAfCZCYMMkg0ZkzEyDqWDV85HTjM+tgKYXpbI1A764HSbSsWbE3yxlKdQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796969835;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=PyWeZ4tAjV1LLCRGh5bbS/NbW0yv9yPqXMXiQWSkpaE=;
-	b=kSwG65a6/pA4ZYaJxW+jdplll5VBXZLwLRYf49HB5MbEpAzMRJFcyuwTyaa66s1AHojy
-	 N6x/wKnCUacXVf14qlCE8KnDHKI+mP5mGIULxXWRyjKChzxOYvayRplT053X6PZcWIod9
-	 OLXzJGpWkQTgZn0OsNoAH+7Z7hpFflwjDw54rSB4cPJy7TUSN0wAuR2LTDavjdhc6AduU
-	 Fv03jaUTaahjp6DQBwXdU0cF/YP9y1fUbu0xYVQ5qTqj5T1avUi77KCi4yLSP1w4bX1zv
-	 90DBAki82c/bpCMiWlrk5MMHyjIsyCS/tOwVnpVm1PKloxPscFD2BD4tpLvNKNBHOkA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796969848;
+	b=i97VLg6QJgQud2PDHsXbXdD6/H+18NfSo3c8ZIiI7cCfiDzGlNz5BMeHQ6Cb17naY3KN
+	 0XScFkxQMwRz3kj8tYYzi/CcxgCEf3+YjEs+XXMzDJJYhnPMHoKHhITYeARm5rF6hhVyA
+	 48yQJ++a9Isy9F1Y3t45AXnlCWrv+Wub1B7POiyNvoIk6wt43hlmTNipAV4hWN+uzienc
+	 C5c0UofQOBJDHuX//6e3OrWDDnmmJxCGSEHJWf2uI6hLpedOKleD0Cht/A8sJ72wSPl1k
+	 wFU7JpoFB04TPzi8FrkVjR3V0s9maF1Tre+CtUwbl95cSYTURpKoIsju36eB6OHCV4Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796969848;
+	h=DMARC-Filter:DKIM-Signature:To:From:Content-Transfer-Encoding:
+	 Subject:Mime-Version:Date:Message-Id:X-Original-From:Cc:X-Mailer:
+	 X-Lms-Return-Path:Content-Type;
+	bh=tRSRNKEPTuoxyXFbkrzJh7qlHD0Y79O0AnO4ShYbI9k=;
+	b=ut/FAcatQA/c1C7jUSvOvzEAJCP3HKwkmtXz/jj3/j46xrTAPKXovS62Hg8CN7gmTDVH
+	 tOMV6BMiEOCliXkltqMkvrhR9Kiphejo8lcND0s1ZEOJBwYnxE32TRyhi5r8FabI3tDcE
+	 Mv65uiE+h+VqI2p0YVZKqJbvdFnIIZuCErApX3sHMnPdyKLXhrH2DvUI9pDH4JI9RnHYj
+	 mFqsS7QQvtdaKK+Col6xKmO1j7oQa35pOAj79uJGDqyz+0YVQSZty6NiGx9HBAW29ovGD
+	 gY4M3npK2BFJoXSgIzRyFn8tk1NuYEBEpwMOA6Nz2C5K06Bm6m9lRY/IE54kl9aNyFg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=MFW0dqPE;
+	arc=none smtp.remote-ip=209.127.230.113
+Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 063C51F00A04;
-	Fri, 11 Dec 2026 06:17:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796969835;
-	bh=PyWeZ4tAjV1LLCRGh5bbS/NbW0yv9yPqXMXiQWSkpaE=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Pmt0rCN4/iARhMvZ9d+Oz1eodgJ2Krx8UVzZTf8yr0WB/EYGGF9nNGPp5517qBk6I
-	 nfV2h64ahZldLnkNPBJKJpdq+Iq3OxRsjXtaOMQPCi9rRTAKZAjriO5oOXAedksOTT
-	 9279usXCw+W0oFwlAQ3FcAYx4BGNo/1f2xzAvykv3VGwAmuSLOrPoiWiOKw1Jn1Pq0
-	 gdEl9RkljsCjGNWakTAL6PE4WqGL/JeGouqaS1CLqSGPZN56B8JrYdUX2IFvFKbeHk
-	 IEyzqE4AVaMIaF5jPLkpTNHv9mNvffg6jl2XsesxsHQyKKNC9w9Q2aF8HzZoO09WAF
-	 WCgoK7RGZsG8g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7383B52557;
-	Fri, 11 Dec 2026 06:17:14 +0000 (UTC)
-From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Subject: [PATCH v2 0/2] riscv: kexec: fix kexec_file with CMA-backed
- segments
-Date: Fri, 11 Dec 2026 14:17:04 +0800
-Message-Id: <20261211-riscv-kexec-cma-fixes-v2-0-839d5393018f@iscas.ac.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98D58606A699
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:17:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98D58606A699
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=MFW0dqPE
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796969834; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=tRSRNKEPTuoxyXFbkrzJh7qlHD0Y79O0AnO4ShYbI9k=;
+ b=MFW0dqPEFh84C0zd8XTTloMGNZOiGnlWdIkmstcjxq9XfxJq8s6OklD2Wft+X3dSHfFteH
+ RxGZoOUs7KCWqmTEXH/JWRGL+pr6PddFsJTxxGEkhx0coTTmCuuRXSoA18LuJEbR3RBCQW
+ KQvkFjEBQKGeXXCJ+N979Nh2Bs6zF4VOM9MiZ2c/4Q5uY6bIPlfKcjR7hDzuaTqe/yZyUT
+ 5KAiO5thsvArrvarrMKYFmcC5xU58hQ17OsvY5FMtkgGhdCLUyHPjT27ldU/E+iXHbMvRq
+ HO0qmB2Hlc5+CuYNZNsKxy0r+ung/QLuvF1aVD3pNsykHDifvm5FYryh7x9lsw==
+To: "Josh Poimboeuf" <jpoimboe@kernel.org>, 
+	"Peter Zijlstra" <peterz@infradead.org>, 
+	"Paul E . McKenney" <paulmck@kernel.org>
+From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
+Content-Transfer-Encoding: 7bit
+Subject: [PATCH v3] x86/unwind/orc: Avoid tracing the per-frame RCU read lock
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,81 +57,140 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAGCVG2sC/yXM0QqCQBCF4VeRuW5ANzLXVwkv1umYk2ixoyKI7
- 95Wlx+H/+xkiAqjOtspYlXT15TgThlJH6YHWO/J5HJXFrk7c1STlQdsEJYxcKcbjH0rpb/6Kly
- ko9S+I35DSm/N37a0T8j8PaPj+AC0/2OweQAAAA==
-X-Change-ID: 20261023-riscv-kexec-cma-fixes-9bc69798a5cf
-To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
- Andrew Morton <akpm@linux-foundation.org>, Alexander Graf <graf@amazon.com>, 
- Pasha Tatashin <pasha.tatashin@soleen.com>, 
- Baoquan He <baoquan.he@linux.dev>, Nathan Chancellor <nathan@kernel.org>, 
- Nick Desaulniers <ndesaulniers@google.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
- Li Zhengyu <lizhengyu3@huawei.com>, Mike Rapoport <rppt@kernel.org>, 
- Pratyush Yadav <pratyush@kernel.org>, Yao Zi <me@ziyao.cc>
-Cc: linux-riscv@lists.infradead.org, llvm@lists.linux.dev, 
- kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Han Gao <rabenda.cn@gmail.com>, stable@vger.kernel.org, 
- Kevin Hilman <khilman@baylibre.com>, Han Gao <gaohan@iscas.ac.cn>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796969833; l=1827;
- i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=JavIJcK1fT1SpZ/bvr1Tl5ooUHXh5PPsLpDMWhllF1Q=;
- b=K+ILK+ZhcUbApJo8PVGNFNe1oF0Ox8w3FWzr9PZbmXeeDafFrf8Bo6VdvNt8+w9I8sbmsP2Ln
- 9hxBtrRUp8AA/pzfqpYzHPqLT/P70Ek1OEmv2KxYkeBFXP/Lgs56zEr
-X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
- pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
-X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
- auth_id=1262
-X-Original-From: Han Gao <gaohan@iscas.ac.cn>
-Reply-To: gaohan@iscas.ac.cn
+Mime-Version: 1.0
+Date: Fri, 11 Dec 2026 14:16:22 +0800
+Message-Id: <20261211061622.4912-1-zhaogongyi@bytedance.com>
+X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
+Cc: "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, 
+	"Borislav Petkov" <bp@alien8.de>, 
+	"Dave Hansen" <dave.hansen@linux.intel.com>, <x86@kernel.org>, 
+	"H. Peter Anvin" <hpa@zytor.com>, 
+	"Frederic Weisbecker" <frederic@kernel.org>, 
+	"Neeraj Upadhyay" <neeraj.upadhyay@kernel.org>, 
+	"Joel Fernandes" <joelagnelf@nvidia.com>, 
+	"Josh Triplett" <josh@joshtriplett.org>, "Boqun Feng" <boqun@kernel.org>, 
+	"Uladzislau Rezki" <urezki@gmail.com>, 
+	"Steven Rostedt" <rostedt@goodmis.org>, 
+	"Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, 
+	"Lai Jiangshan" <jiangshanlai@gmail.com>, 
+	"Zqiang" <qiang.zhang@linux.dev>, "Petr Pavlu" <petr.pavlu@suse.com>, 
+	"Sebastian Andrzej Siewior" <bigeasy@linutronix.de>, 
+	<linux-kernel@vger.kernel.org>, <rcu@vger.kernel.org>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+X-Lms-Return-Path: <lba+26b1b9568+99db94+vger.kernel.org+zhaogongyi@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
 
-I ran into these while doing kexec_file reboots in a loop on a Zhihe
-A210 board. Things mostly worked, but every few rounds the next kernel
-would hang or purgatory would spin, depending on where the segments and
-the DTB happened to land.
+ORC holds an RCU read lock while looking up and using a frame's unwind
+data. With lockdep enabled, perf callchain sampling on the
+lock:lock_acquire event can re-enter ORC in the same context. Perf's
+recursion guard limits further sampling, but the first callchain can
+already re-enter ORC.
 
-Patch 1 lets the RISC-V relocation code turn the MMU off even when the
-entry list has no indirection page, which is the normal case now that
-segments can be allocated from CMA. Patch 2 fixes the purgatory
-relocations, which assumed a PC-relative low part always sits right
-after its high part. Without patch 2, kexec_file is broken on every
-reboot with a clang-built kernel.
+In a lockdep-enabled QEMU run on 7.4-rc5, a backtrace taken by NMI during
+an RCU stall showed two ORC walks on the stalled CPU's IRQ stack:
 
-The generic kexec patches from v1 have been applied to the kexec tree,
-and the DTB reservation patch is in mainline, so v2 only carries the
-two RISC-V patches.
+  <IRQ>
+  perf_trace_lock_acquire
+  lock_acquire
+  unwind_next_frame
+  perf_callchain_kernel
+  ...
+  perf_trace_lock_acquire
+  lock_acquire
+  unwind_next_frame
+  arch_stack_walk
 
+Use an rcu_notrace guard for the per-frame read-side section to retain
+RCU protection and static lock annotations while omitting rcu_lock_map
+bookkeeping and the associated lock tracepoints. Check rcu_is_watching()
+at the ORC call site. The module latch tree uses rcu_dereference_raw()
+and the BPF fallback has its own lockdep-tracked RCU reader.
+
+Fixes: 14daa3bca217 ("x86: Use RCU in all users of __module_address().")
+Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
 ---
-Changes in v2:
-- Drop "kexec_file: Honor the segment alignment for CMA allocations" and
-  "kexec_core: Clear the unused part of CMA segments", applied to the
-  kexec-7.5 branch of liveupdate/linux.git.
-- Drop "riscv: mm: Reserve the DTB before scanning reserved memory",
-  merged as fc91dacd0c2b.
-- Add Cc: stable to both patches.
-- Collect Tested-by from Kevin.
-- Rebase onto riscv for-next.
-- Link to v1: https://lore.kernel.org/r/20261023-riscv-kexec-cma-fixes-v1-0-825b90ea23c4@iscas.ac.cn
+Changes in v3
+- Move the rcu_is_watching() diagnostic to unwind_next_frame() and keep
+  only the entry check, as Paul suggested.
+- Use inline notrace for both RCU helpers, following the sched-notrace
+  helpers.
 
----
-Han Gao (2):
-      riscv: kexec: Disable the MMU before walking the entry list
-      riscv: kexec_file: Pair PC-relative low parts with their high parts
+v2: https://lore.kernel.org/all/20261210045103.26247-1-zhaogongyi@bytedance.com/
+v1: https://lore.kernel.org/all/20261209145603.61178-1-zhaogongyi@bytedance.com/
 
- arch/riscv/kernel/kexec_relocate.S     | 29 ++++++------
- arch/riscv/kernel/machine_kexec_file.c | 84 ++++++++++++++++++++++++++--------
- 2 files changed, 79 insertions(+), 34 deletions(-)
----
-base-commit: cdd490c34b760202b36e0d855a5aaa847a036431
-change-id: 20261023-riscv-kexec-cma-fixes-9bc69798a5cf
+Lockdep-enabled QEMU results for v3 on this base:
+- Target RCU stalls: 22/50 baseline runs, 0/50 patched runs.
+- IRQ entry callchains of at most five entries: 0/1800 baseline samples
+  from earlier runs, 0/1802 patched samples across three runs.
 
-Best regards,
+ arch/x86/kernel/unwind_orc.c | 11 +++++++++--
+ include/linux/rcupdate.h     | 24 ++++++++++++++++++++++++
+ 2 files changed, 33 insertions(+), 2 deletions(-)
+
+diff --git a/arch/x86/kernel/unwind_orc.c b/arch/x86/kernel/unwind_orc.c
+index 6407bc9256bfb78448e1cfa3e9a1755168670e7c..4eb2f8318fcb3c4d89df91b9c3618563a0cbf300 100644
+--- a/arch/x86/kernel/unwind_orc.c
++++ b/arch/x86/kernel/unwind_orc.c
+@@ -491,8 +491,15 @@ bool unwind_next_frame(struct unwind_state *state)
+ 	if (unwind_done(state))
+ 		return false;
+ 
+-	/* Don't let modules unload while we're reading their ORC data. */
+-	guard(rcu)();
++	/*
++	 * Don't let modules unload while we're reading their ORC data.
++	 * Skip this guard's lock:lock_acquire and lock:lock_release events.
++	 * Perf can re-enter the unwinder in the same context while collecting
++	 * a callchain for either event.
++	 */
++	guard(rcu_notrace)();
++	RCU_LOCKDEP_WARN(!rcu_is_watching(),
++			 "rcu_read_lock() used illegally while idle");
+ 
+ 	/* End-of-stack check for user tasks: */
+ 	if (state->regs && user_mode(state->regs))
+diff --git a/include/linux/rcupdate.h b/include/linux/rcupdate.h
+index 44c07a66edfff2817980f10a0f3864b57750ab7a..033cca334e8c2e02081e6c8d5ad24a59f218bcfc 100644
+--- a/include/linux/rcupdate.h
++++ b/include/linux/rcupdate.h
+@@ -882,6 +882,28 @@ static inline void rcu_read_unlock(void)
+ 	__rcu_read_unlock();
+ }
+ 
++/*
++ * These helpers provide the usual RCU read-side protection without
++ * recording the section in rcu_lock_map or emitting the associated
++ * lock:lock_acquire and lock:lock_release events.
++ *
++ * Use them while RCU is watching and only when callers and their callees
++ * can run without observing this section through rcu_lock_map.
++ */
++static inline notrace void rcu_read_lock_notrace(void)
++	__acquires_shared(RCU)
++{
++	__rcu_read_lock();
++	__acquire_shared(RCU);
++}
++
++static inline notrace void rcu_read_unlock_notrace(void)
++	__releases_shared(RCU)
++{
++	__release_shared(RCU);
++	__rcu_read_unlock();
++}
++
+ /**
+  * rcu_read_lock_bh() - mark the beginning of an RCU-bh critical section
+  *
+@@ -1215,5 +1237,7 @@ extern int rcu_normal;
+ 
+ DEFINE_LOCK_GUARD_0(rcu, rcu_read_lock(), rcu_read_unlock())
+ DECLARE_LOCK_GUARD_0_ATTRS(rcu, __acquires_shared(RCU), __releases_shared(RCU))
++DEFINE_LOCK_GUARD_0(rcu_notrace, rcu_read_lock_notrace(), rcu_read_unlock_notrace())
++DECLARE_LOCK_GUARD_0_ATTRS(rcu_notrace, __acquires_shared(RCU), __releases_shared(RCU))
+ 
+ #endif /* __LINUX_RCUPDATE_H */
+
+base-commit: 41d1119e2f8577b4bd01d31321c6761af9140ce7
 -- 
-Han Gao <gaohan@iscas.ac.cn>
-
-
+2.39.5 (Apple Git-154)
