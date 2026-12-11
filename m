@@ -1,75 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999769;
-	b=tIIexCjLhVzW1g2pX3XNG1cdI4gwgymkqc4U3bBxwlcejSP0fNk7SHRYiFfUcCQjdI4L
-	 HfMHrFfgFi4j87ISKBHEeeh9bG4u5UdWhSDLwUhJv7F25pUs4qEW9kky1wTxQ0clBIkWN
-	 YRgqwgNMCdEHGuXIK2HIyCZRoX2PsJlbnbBOFN2hKGXFW62a3VGMC7894noBnvVQXwVCG
-	 U0evOHbctoQ7hUjvcquvpxhGECuDxw4N/IEbgDaHfFSiNSPnZ4jesEMWkNnfy00DfECaS
-	 qfwX05yWMSoN9s0N4+S8Wu6FvkcQrrbL+Xs6Yh11NRCZA0sWiSGVilJBIuTAElJ2c8Q==
+	t=1796999780;
+	b=U9/YXncj7AN8gJWk+nB3TU0zmXZ7foW08mkYPxclIFyaj6ZmYAhWdFc2Zr+0JKJSB1Rm
+	 IJL6JM5BP0MWhiyiqfKt/xxkOOjEEDAVDkzKiqI7+V0DrGWpvP9O/7+CGUMg/0FExWDgx
+	 uftpon3r5mEfU3Jv8Y4DrXfT91sWs8ri//3gyeiKzitFBbKvVAIFum1Ks5jXeaw0/GNaZ
+	 wuK4vszrLnGhvnZIdV4yzJdrHk3ob6JAX2Lb4QeJ0k+6N7DuJOU/B4rsUvNkpzu2NNdda
+	 97jGfPwGWb9kDp1ZgI1J5YMoS2w1xxSgRUeGAARnk2osIJV5svSb9IRX4mwMQIOYImA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999769;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-B4-Tracking:X-Change-Id:X-Developer-Key:X-Developer-Signature:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=I8iukGDNRk8kOqZ4UoTfnfjIK+A+riwKKDruuXX1Jso=;
-	b=rMXvT0WCC68p5s/C54xsJKHFV8wVNWzCNi0ZlVr65LsXSLUzaMlJW3FMbLvQ9lmcYFjY
-	 qSLnif8zNmcWnHwUTNi1Dgt6gqDRL/nUemKhI7nBGe/ywThA+FN+m7I/a4kCBQuUIuTOM
-	 /iguA1tr+bpkNtqm+9zkjFgB3k9YwNvtlSU0RfbCO7RKZaUaUrT2eShRvQ7nHfPjcEvbw
-	 TGuyaMENu2PcjXmTtvSwVYTU2t8nfSEO88kJi8NcMezpQMhOzmJn5t0wRlNj3Jre6KS7/
-	 IVLutKQ9zeNpF28rd4unKnln/T9t78wLsQBeApWw9yDpL2Igjw3xQIVmyf0B0j13bRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999780;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=52kg6vQun7ZUroJMxBEYHaN3Mg38YlL9mz5vzhEWDHI=;
+	b=3OxQLCXhryQIf3bRIHpvj1yrbOuODaVj7bBEvhwzzsxzNA2//sbs/hwiACy4MEPKC5fs
+	 zwgG8cHbwzTbd0oohb8aXo5lADUc/VZXpCvFXB62bdAJoYSiYUeAhq+Fn9PgPZCpjUGba
+	 +W0saJs1UXAg7nkW43zwKD1Y+LVkCNvxO0q2zUPYO9Q30SG/nncsuWZi42HR9LquNzyHW
+	 u5Yt8CHvFvE1oHKLMOqShNkvcOcRzJbzcFvxFLR66TSc2jHPP6fnQ91YgaoFN3J4ParJf
+	 REdpjwrgLKdzaRclYDKaBBuB0X2ZGwsXZZza6HWA0GniGqorHF1KzGKxAJqVUnljeHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Celg1tPq;
-	arc=none smtp.remote-ip=209.85.208.72
-Received: from mail-ed1-f72.google.com (mail-ed1-f72.google.com [209.85.208.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b0Bv0YlO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96D7C606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:36:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96D7C606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF537606A31D;
+	Fri, 11 Dec 2026 14:36:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Celg1tPq
-Received: by mail-ed1-f72.google.com with SMTP id 4fb4d7f45d1cf-6bbc9761891so1064560a12.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:36:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796999767; x=1797604567; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=I8iukGDNRk8kOqZ4UoTfnfjIK+A+riwKKDruuXX1Jso=;
-        b=Celg1tPqWorTtW9fYkOBahjeP6gB3w1MSd0RQ9muSEdm1otGOGp3npzhYhrUYCweN/
-         vwhdNU05HCPKT0SGTrS0ESKE7GT8EWy/42wUrBubgpwjJeo9jTxsg6BYNtbeYatVjlcq
-         gI06t8xEk2vB7dL5rkt44szc14CLhhMge+5mH3cym21WR+w+XtxC4bN+KbWQoPpVhXZ4
-         omaCDi8qEyn/1tX1u3y37Jgeu8HnsgSvMuuLj/iv6j5D0gU0UsrMe2hCz3i2MN41OHdO
-         q+UGqPMo2Zy4lyPnhbwyybaaHU4WviHr1OZ9Rn3o4zfiBGxZKuw0gjMgwXgi0BdVPcWa
-         Vtrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796999767; x=1797604567;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=I8iukGDNRk8kOqZ4UoTfnfjIK+A+riwKKDruuXX1Jso=;
-        b=hvL5DlOQ94QdY8ckY3/S8y+aU80jCLjVS3OyMWWb6s3jBPGD+GRjpfvUICb6FWtT/D
-         JSBe2JAqfLqLh3R6nPMp7GXSyfsbEEBpGHroCmno13+LZyGyGcAD2K7Y/cOfo3HCJuFF
-         2k03hSH7BclH+DvXI2GZz9LQMEgKxnrF+ae8lmR4/HJy/Xls1mWjjWVdK0GgAjcZtrMi
-         MO/kCtgun74zWZpcKTGkOkI/lvjzB6jZhJTMJHYi3c4hDtAov5zXBiPC5JpV/0xvba5W
-         uFiTgyU11ZaeMm73UE7e2F4FGfeHf8KQd3LHibA0UtIdGLQsMNyiyiU3vIxTsmIh+K5J
-         mE5A==
-X-Forwarded-Encrypted: i=1; AL+hErFZ+MPH1kpederQb96+FN8r0Wav5/4Xhgvggy786JBtUWQaKfLxV+M2qR/6m7MuO4epPTFSZWHwXVQd9KM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHZT+ZYmKMPqGJYT7YHiH7tAOrrRcPTJ1V1WHFVliXFNePij3JN
-	747KR0kweOFEdb2LwKla/GRlhPkSg/nKSfxOsNLZyDjBfE6HRA3SEoYwlCB9RBR8MHFSRv4snNE
-	QkmTdHCVl5Zr/PWOGWQ==
-X-Received: from edcob24.prod.google.com ([2002:a05:6402:ca18:b0:6ba:8583:4c36])
- (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6402:4283:b0:6bc:ab23:9489 with SMTP id 4fb4d7f45d1cf-6c16af74d59mr1845557a12.15.1796999766943;
- Fri, 11 Dec 2026 06:36:06 -0800 (PST)
-Date: Fri, 11 Dec 2026 14:35:58 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b0Bv0YlO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C89791F01562;
+	Fri, 11 Dec 2026 14:36:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796999779;
+	bh=52kg6vQun7ZUroJMxBEYHaN3Mg38YlL9mz5vzhEWDHI=;
+	h=Date:From:To:Cc:Subject;
+	b=b0Bv0YlOOWikIbSSiNx8oMJTR7TtokI+y2HnoDycawlpujnW4WIsHqAlLo8uOXr3d
+	 bOggHgJq1nnDt2UFxK0NQlYAjcQEaxTQ5erajxVIBO/PquYD/ideM+QnSlW6aBJZ2N
+	 a1gyTWwqy6I9dvBZcJPrpH5uj7SH9hHBXbRYK8Fv7M2pJmKsOee/7sPp9FXCgQYnag
+	 cNM5bON4SKeO+g+dx+HXdbYkxygMFeSsM9hMrd/QBc5iwi/jfonTkF2tzNPpYfVZHA
+	 SskPaVxUv1RqvCvM155bUZiHQQud+8VxhahKz4JfNOcXP2f4z2vpqqtA57ziAp0TCG
+	 MtLvcMjIh+XXw==
+Date: Fri, 11 Dec 2026 14:36:16 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Namjae Jeon <linkinjeon@kernel.org>
+Subject: linux-next: manual merge of the vfs-brauner tree with the ntfs tree
+Message-ID: <axwKYH6Muw-TrUXC@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,262 +55,96 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAE0KHGsC/13MSw7CIBSF4a00d+w1PIRYR92H6aDClZLY0oCSm
- oa9i3Xm8D/J+TZIFD0luDQbRMo++TDXEIcGzDjMjtDb2iCY0OzENbrllSe0cUJayWCrB80VvzG
- rJNTTEunu1x289rVHn54hvnc/8+/6oxRT/1TmyLBVZ8m0JSs1dS4E96CjCRP0pZQPPyBK5K0AA AA=
-X-Change-Id: 20260416-gpuvm-drm-exec-96a6151b0d53
-X-Developer-Key: i=aliceryhl@google.com; a=openpgp; fpr=49F6C1FAA74960F43A5B86A1EE7A392FDE96209F
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7543; i=aliceryhl@google.com;
- h=from:subject:message-id; bh=JXGxiWPlGiD7gNjYZV6Fqp6Baexo/RtoHP1q0sz6ajo=;
- b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrHApRgLWe8bWIAhRJ9OiO7LPaNQ19OupQRWKxK
- zwkSfa/wGeJAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCaxwKUQAKCRAEWL7uWMY5
- RglhD/9g6IHUFUZ/0c4NV3Eto3vGbbP6sImWmGE6hoH+Y+2C4x3QQtv9WVqf9aDd6YGxgnkmepR
- Hf09NtS01uRyT7FzrvHzhGk7IdHds3i5nPPwg+wIEMKR3Vcje9XW/4zmse1yCEhNFWkXr4MCzrR
- FFZstGIFPMEonEaO9so2zPOJsear/SZeMLSzHrtMfeGOrU/CdxHhKAdTlTDs1sXgMckMFYmQYh2
- szRal5R2vqN3wReYsQ7XuGmogagrDZis22ZAw61m4YlIBgZy7rDOCdF1eGGeCrGp3vA+FxQN4/m
- Td4HUxUjphuv7ue/PWcbrLiKLg1xqqSgQH4RWbjSY93+jWYLrcoycP6bFoyu0kfMXrKJLDEl3pE
- O8IxQ2r8aU14PkRjHZM1S6ruxK2DLM8d5Vst2sHMTQ/72SaY7llLMBbrxUovo+iymPs2ZuBPP9o
- wdKtQUgCwI/EYqeVOdJlhrIVCyLXYjFV6efyVQux1In3KpYHyHJzYqwMH9wgK41kab2HMBc7mK5
- /fXrHxnK7xNl9JZkZS5YaW3lO/fYT0EvkGwS+hviKL7261x5gO0yMMosO9zVhVmD2lVWCE7aTmH
- LZ9DVzJuJB68HIpFYp4m9VRVrX6M8tutdFAXOmMTz1cxLy/SW+K5jhyYMUP2l9uRaLzjvy9ddIr RBhMlJ48Y2Bh0rw==
-X-Mailer: b4 0.14.3
-Message-ID: <20261211-gpuvm-drm-exec-v2-1-c260f6b90a42@google.com>
-Subject: [PATCH v2] drm/gpuvm: rust: add drm_gpuvm_exec support
-From: Alice Ryhl <aliceryhl@google.com>
-To: Danilo Krummrich <dakr@kernel.org>, Matthew Brost <matthew.brost@intel.com>, 
-	"=?utf-8?q?Thomas_Hellstr=C3=B6m?=" <thomas.hellstrom@linux.intel.com>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, 
-	Boris Brezillon <boris.brezillon@collabora.com>, Gary Guo <gary@garyguo.net>, 
-	"=?utf-8?q?Onur_=C3=96zkan?=" <work@onurozkan.dev>, Philipp Stanner <pstanner@redhat.com>
-Cc: Sumit Semwal <sumit.semwal@linaro.org>, 
-	"=?utf-8?q?Christian_K=C3=B6nig?=" <christian.koenig@amd.com>, Miguel Ojeda <ojeda@kernel.org>, 
-	Boqun Feng <boqun@kernel.org>, 
-	"=?utf-8?q?Bj=C3=B6rn_Roy_Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
-	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, linux-kernel@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	Alice Ryhl <aliceryhl@google.com>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="REu3gJwp/MFK31Jo"
+Content-Disposition: inline
+
+
+--REu3gJwp/MFK31Jo
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-This adds support for simple usage of drm_gpuvm_exec() for locking all
-of the dma reservations and adding fences to them. For more complex
-usage that does not involve locking all reservations, it is expected
-that the ww-mutex abstractions will be used instead.
+Hi all,
 
-Signed-off-by: Alice Ryhl <aliceryhl@google.com>
----
-Changes in v2:
-- Rebase onto drm-rust-next.
-- Drop the stub dma_fence patch now that rust/kernel/dma_buf/dma_fence.rs i=
-s merged; expose `Fence::as_raw()` as `pub`.
-- Format `dma_buf` imports vertically (Onur =C3=96zkan).
-- Derive `Copy, Clone, Debug, PartialEq, Eq` on `DmaResvUsage` and add `#[i=
-nline]` to `PinnedDrop::drop` on `GpuVmExec`.
-- Link to v1: https://lore.kernel.org/r/20260505-gpuvm-drm-exec-v1-0-958306=
-ded36e@google.com
----
- rust/bindings/bindings_helper.h  |  2 ++
- rust/helpers/drm_gpuvm.c         |  6 ++++
- rust/kernel/dma_buf/dma_fence.rs |  4 ++-
- rust/kernel/dma_buf/mod.rs       | 18 ++++++++++
- rust/kernel/drm/gpuvm/mod.rs     | 75 ++++++++++++++++++++++++++++++++++++=
-++++
- 5 files changed, 104 insertions(+), 1 deletion(-)
+Today's linux-next merge of the vfs-brauner tree got a conflict in:
 
-diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helpe=
-r.h
-index 3791af0aadc7..fe2a2dd12a4a 100644
---- a/rust/bindings/bindings_helper.h
-+++ b/rust/bindings/bindings_helper.h
-@@ -157,6 +157,8 @@ const vm_flags_t RUST_CONST_HELPER_VM_MIXEDMAP =3D VM_M=
-IXEDMAP;
- const vm_flags_t RUST_CONST_HELPER_VM_HUGEPAGE =3D VM_HUGEPAGE;
- const vm_flags_t RUST_CONST_HELPER_VM_NOHUGEPAGE =3D VM_NOHUGEPAGE;
-=20
-+const u32 RUST_CONST_HELPER_DRM_EXEC_INTERRUPTIBLE_WAIT =3D DRM_EXEC_INTER=
-RUPTIBLE_WAIT;
-+
- #if IS_ENABLED(CONFIG_GPU_BUDDY)
- const unsigned long RUST_CONST_HELPER_GPU_BUDDY_RANGE_ALLOCATION =3D GPU_B=
-UDDY_RANGE_ALLOCATION;
- const unsigned long RUST_CONST_HELPER_GPU_BUDDY_TOPDOWN_ALLOCATION =3D GPU=
-_BUDDY_TOPDOWN_ALLOCATION;
-diff --git a/rust/helpers/drm_gpuvm.c b/rust/helpers/drm_gpuvm.c
-index 4130b6325213..30fb1777fbf2 100644
---- a/rust/helpers/drm_gpuvm.c
-+++ b/rust/helpers/drm_gpuvm.c
-@@ -23,4 +23,10 @@ bool rust_helper_drm_gpuvm_is_extobj(struct drm_gpuvm *g=
-puvm,
- 	return drm_gpuvm_is_extobj(gpuvm, obj);
- }
-=20
-+__rust_helper
-+void rust_helper_drm_gpuvm_exec_unlock(struct drm_gpuvm_exec *vm_exec)
-+{
-+	drm_gpuvm_exec_unlock(vm_exec);
-+}
-+
- #endif // CONFIG_RUST_DRM_GPUVM
-diff --git a/rust/kernel/dma_buf/dma_fence.rs b/rust/kernel/dma_buf/dma_fen=
-ce.rs
-index a1d851656562..ed2a3e8fbabd 100644
---- a/rust/kernel/dma_buf/dma_fence.rs
-+++ b/rust/kernel/dma_buf/dma_fence.rs
-@@ -554,7 +554,9 @@ pub fn seqno(&self) -> u64 {
-         unsafe { (*self.as_raw()).seqno }
-     }
-=20
--    fn as_raw(&self) -> *mut bindings::dma_fence {
-+    /// Returns the raw [`bindings::dma_fence`] pointer.
-+    #[inline]
-+    pub fn as_raw(&self) -> *mut bindings::dma_fence {
-         self.inner.get()
-     }
-=20
-diff --git a/rust/kernel/dma_buf/mod.rs b/rust/kernel/dma_buf/mod.rs
-index 4764a828642e..c263da5fe23c 100644
---- a/rust/kernel/dma_buf/mod.rs
-+++ b/rust/kernel/dma_buf/mod.rs
-@@ -12,3 +12,21 @@
-     FenceContext,
-     FenceContextOps, //
- };
-+
-+/// How the fences from a `dma_resv` obj are used.
-+///
-+/// Please see [the C-side documentation][dma_resv_usage] for more details=
-.
-+///
-+/// [dma_resv_usage]: https://docs.kernel.org/driver-api/dma-buf.html#c.dm=
-a_resv_usage
-+#[repr(u32)]
-+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
-+pub enum DmaResvUsage {
-+    /// For in kernel memory management only (e.g. copying, clearing memor=
-y).
-+    Kernel =3D bindings::dma_resv_usage_DMA_RESV_USAGE_KERNEL,
-+    /// Implicit write synchronization for userspace submissions.
-+    Write =3D bindings::dma_resv_usage_DMA_RESV_USAGE_WRITE,
-+    /// Implicit read synchronization for userspace submissions.
-+    Read =3D bindings::dma_resv_usage_DMA_RESV_USAGE_READ,
-+    /// No implicit sync (e.g. preemption fences, page table updates, TLB =
-flushes).
-+    Bookkeep =3D bindings::dma_resv_usage_DMA_RESV_USAGE_BOOKKEEP,
-+}
-diff --git a/rust/kernel/drm/gpuvm/mod.rs b/rust/kernel/drm/gpuvm/mod.rs
-index 23e73da865fb..dc6b25d508ca 100644
---- a/rust/kernel/drm/gpuvm/mod.rs
-+++ b/rust/kernel/drm/gpuvm/mod.rs
-@@ -16,6 +16,10 @@
-         Flags as AllocFlags, //
-     },
-     bindings,
-+    dma_buf::{
-+        DmaResvUsage,
-+        Fence, //
-+    },
-     drm,
-     drm::gem::IntoGEMObject,
-     error::to_result,
-@@ -218,6 +222,30 @@ pub fn obtain(
-         Ok(GpuVmBoAlloc::new(self, obj, data)?.obtain())
-     }
-=20
-+    /// Prepare this GPUVM.
-+    ///
-+    /// The parameter indicates how many fences to preallocate space for.
-+    #[inline]
-+    pub fn prepare(&self, num_fences: u32) -> impl PinInit<GpuVmExec<'_, T=
->, Error> {
-+        try_pin_init!(GpuVmExec {
-+            exec <- Opaque::try_ffi_init(|exec: *mut bindings::drm_gpuvm_e=
-xec| {
-+                // SAFETY: exec is valid but unused memory, so we can writ=
-e.
-+                unsafe {
-+                    ptr::write_bytes(exec, 0u8, 1usize);
-+                    ptr::write(&raw mut (*exec).vm, self.as_raw());
-+                    ptr::write(&raw mut (*exec).flags, bindings::DRM_EXEC_=
-INTERRUPTIBLE_WAIT);
-+                    ptr::write(&raw mut (*exec).num_fences, num_fences);
-+                }
-+
-+                // SAFETY: If successful, this `struct drm_gpuvm_exec` rem=
-ains valid until this is
-+                // unlocked because it's pinned and unlocks it in drop. Th=
-e contained pointer to
-+                // `self` remains valid because `GpuVmExec` borrows from `=
-self`.
-+                to_result(unsafe { bindings::drm_gpuvm_exec_lock(exec) })
-+            }),
-+            _gpuvm: PhantomData,
-+        })
-+    }
-+
-     /// Clean up buffer objects that are no longer used.
-     #[inline]
-     pub fn deferred_cleanup(&self) {
-@@ -332,3 +360,50 @@ fn deref(&self) -> &GpuVm<T> {
-         &self.0
-     }
- }
-+
-+/// The exec token for preparing the objects.
-+///
-+/// # Invariants
-+///
-+/// Owns a GPUVM exec context.
-+#[pin_data(PinnedDrop)]
-+pub struct GpuVmExec<'vm, T: DriverGpuVm> {
-+    #[pin]
-+    exec: Opaque<bindings::drm_gpuvm_exec>,
-+    _gpuvm: PhantomData<&'vm mut GpuVm<T>>,
-+}
-+
-+impl<'vm, T: DriverGpuVm> GpuVmExec<'vm, T> {
-+    /// Add a fence.
-+    ///
-+    /// The caller must ensure that the preallocated space for fences is s=
-ufficient.
-+    #[inline]
-+    pub fn resv_add_fence(
-+        &self,
-+        fence: &Fence,
-+        private_usage: DmaResvUsage,
-+        extobj_usage: DmaResvUsage,
-+    ) {
-+        // SAFETY: This method takes a refcount on the fence, so it's only=
- required to be valid for
-+        // the duration of this method. If there is not enough space for t=
-he pre-allocated fence,
-+        // then this leads to a BUG_ON() but does not trigger UB.
-+        unsafe {
-+            bindings::drm_gpuvm_resv_add_fence(
-+                (*self.exec.get()).vm,
-+                &raw mut (*self.exec.get()).exec,
-+                fence.as_raw(),
-+                private_usage as u32,
-+                extobj_usage as u32,
-+            )
-+        }
-+    }
-+}
-+
-+#[pinned_drop]
-+impl<'vm, T: DriverGpuVm> PinnedDrop for GpuVmExec<'vm, T> {
-+    #[inline]
-+    fn drop(self: Pin<&mut Self>) {
-+        // SAFETY: We hold the lock, so it's safe to unlock.
-+        unsafe { bindings::drm_gpuvm_exec_unlock(self.exec.get()) };
-+    }
-+}
+  fs/ntfs/iomap.c
 
----
-base-commit: b398a942e2c825c9e2e0053278ba9a98c8bb4779
-change-id: 20260416-gpuvm-drm-exec-96a6151b0d53
+between commit:
 
-Best regards,
---=20
-Alice Ryhl <aliceryhl@google.com>
+  4c99144c5e44e ("ntfs: fix mrec_lock recursion in resident buffered writes=
+")
 
+=66rom the ntfs tree and commit:
+
+  063b7ac0edf80 ("ntfs: don't set SB_RDONLY after filesystem errors")
+
+=66rom the vfs-brauner tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc fs/ntfs/iomap.c
+index 616a40a7925ab,a5da3525b852d..0000000000000
+--- a/fs/ntfs/iomap.c
++++ b/fs/ntfs/iomap.c
+@@@ -777,24 -726,21 +777,26 @@@ static int __ntfs_write_iomap_begin(str
+  				    struct iomap *iomap, int ntfs_iomap_flags)
+  {
+  	struct ntfs_inode *ni =3D NTFS_I(inode);
+ -	struct ntfs_inode *mrec_ni;
++ 	int err;
+ =20
+- 	if (NVolShutdown(ni->vol))
+- 		return -EIO;
++ 	err =3D ntfs_emergency_state(ni->vol);
++ 	if (err)
++ 		return err;
+ =20
+ -	if (!NInoNonResident(ni)) {
+ -		mrec_ni =3D ntfs_inode_is_named_stream(ni) ?
+ -				ntfs_base_inode(ni) : ni;
+ -		mutex_lock(&mrec_ni->mrec_lock);
+ -		return ntfs_write_iomap_begin_resident(inode, offset, iomap);
+ +	if (NInoNonResident(ni))
+ +		return ntfs_write_iomap_begin_non_resident(inode, offset, length,
+ +				flags, iomap, ntfs_iomap_flags);
+ +
+ +	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_BEGIN) {
+ +		/* Map the resident data later, in ->get_folio(). */
+ +		if (offset >=3D ni->data_size)
+ +			return -EIO;
+ +		iomap->type =3D IOMAP_INLINE;
+ +		iomap->offset =3D 0;
+ +		iomap->length =3D ni->data_size;
+ +		return 0;
+  	}
+ -	return  ntfs_write_iomap_begin_non_resident(inode, offset, length, flags,
+ -						    iomap, ntfs_iomap_flags);
+ +	return ntfs_map_resident_data_for_write(inode, iomap);
+  }
+ =20
+  static int ntfs_write_iomap_begin(struct inode *inode, loff_t offset,
+
+--REu3gJwp/MFK31Jo
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmscCl8ACgkQJNaLcl1U
+h9Agegf/fIrpsxkThFxgPSKqQ478/dpPOSCfTk7GdRX48P512TYnmtsWM8yayA/i
+f5r/13HpZ/KY2VVKyt0IheelMRcRKuKpM8QcMunxVJT3UcqqGmoAV/0FPkDReexO
+3Jwwr+gZ7Wbbq/dVVVsLXkiFLQ1SEJUUIqlD8WeIhKuxY4uEJ1WBnKWE7QLvlQbP
+xo7MvTmhW4DGmvXHVT/cYYK7PSRj4YfAtSbSwHXhQCOc2RmxH7ygzvP2watMU1nP
+lYSqn5yQjZMh7b9pXqwBJrNVp07CWfMZODrcWtdlKSmku0yuoIfnoLOj6N0wumFq
+EYLPtb3UdZ/sDdxQ7ihTpXLchSrdrw==
+=7HU2
+-----END PGP SIGNATURE-----
+
+--REu3gJwp/MFK31Jo--
