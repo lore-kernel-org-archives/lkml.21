@@ -1,99 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797020660;
-	b=slx+HQrIJZWdu3xX1qQmpLfCERPZUI9Oh92jtdRlajvwVo8WNCMTkalGthV90DoGMg2y
-	 AxcwTmguX37SBwFyBUWTC/nO0Sx3aZsFirYZRf81oFgolQNE4eBGnSVxZfIgt8NxVE1pq
-	 wULJXXE/wYNcirHaYfob0yqTMOpdZNYl7NdEGXVQrohF4/PhN5BhFjbBzQ3sINFaxQT94
-	 Yk98rIqWUKg2/WuxAcgQK5s+Gd08dT7x5R2hvm+153qpJ61uUM/8W99e36SLefx8UVmRR
-	 K3OwFv8tdmNtp/btBD8DihczWyJill1HxDhQywzI6wm/9z6B8Pa0EjakOH+D67ornAA==
+	t=1797020816;
+	b=spxeKel1nbJZjcPR7e32appRL8a+XSM+sbIsRvOXJ76wNRPZ0dBOrNDYuC3Nq8hJLU0u
+	 HMJE6+Ydhc3Xehh+9Ar7N50Mf1a7NfnblxhVo1Tf+vbJSSC/FM7ttcVV+B3W+Veyjx8b7
+	 zcEl/q2/KmAwNV2mk+1RRZFyv/iSKXAAmhS7Ol8BVxvSlsuTeOfprdYr6wtdEtVIbdYXI
+	 XeEew8TKx83VXH5j21JsIs+2qzNJaeC62iBcj9ddzN+4qshDOts8S5OvC6gk937yCXpOq
+	 QJJxzcjmn865VAHulFb9JW1Gm2zq7wnM8mUkULPWboeHvqEaKTiYWSdAtlzUKeiRZFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797020660;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=tHLM1WaqMNXn7oR2s4in1rOI85ddnnnB4gWYpev8asE=;
-	b=ZBoOIlwKsEjEmYlZFXqFPfOy4W5Mi6LB/SnzgRHlmsEo4RIJBMAJoXyo+XQKV7zgt7Mv
-	 Yh58g9GaKTuI70m++UiIOOEuk/+/0ejMgj4Jq9JTaotbnPmbfV4jsEgKkQ2YFdI2Gb8MW
-	 UsNvmbzwKS2luzysd5D8lxRfmPT6Mwh9NPsIDazCcZBrAjXyUyhkBM/EIg09B0og1wn+2
-	 Xn4yw2IcauOewoA+BT37prsF9q82YGbv032F5e7Gj9TMvcTPL+YvKrLPyu+eVlGRPJ0yh
-	 yJvZ6wNIbQ/vXb0lYzBDn1RQwYgtIoUtpO9S2SPoHK4HuXoRvprXQrgRILBnZya75oQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797020816;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
+	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:Content-Transfer-Encoding;
+	bh=hNajNZ0OTizZ01VNyOHUIKbKj5nKBYoPgh075qpe1UU=;
+	b=4jD2fmomAA5ZV48fE0jZwEyDxVt5Sl7vUYPtmLcEjHKbOtX5eyshGQZWefqdrggxZnuz
+	 h7Hx8S1EWlzqlxdhVitDH8wzkjn1uxcKSKfZgYhnkYpZzk1SiTenbnvsDy0acSwscxMt/
+	 nzbUx9XwzPwPnpNi+Cn5+0J/XAKfSC09wTayH5H0Dq8oy+jffIfWehk5FeMgB6wByebA/
+	 vL61X9ANsOIE7bDqEy+vdmAjcQzPDK5OwM804vbdS0nPJNnG8OvVy36VCN15IxZxKf/Zd
+	 kFbygeDZwHgvNdrzHFI8QfnT6eilrEdxtos8P9hCijqG1bDyiCXvNWqMJFRmSpkJyqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BQCn3bBt;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=vivaldi.net;
+	spf=pass smtp.mailfrom=vivaldi.net;
+	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=SsD9wXiV;
+	arc=none smtp.remote-ip=31.209.137.12
+Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB67A606A334
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:24:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB67A606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 949F9606A325;
+	Fri, 11 Dec 2026 20:26:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 949F9606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BQCn3bBt
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386a2dc17adso146410eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:24:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797020659; x=1797625459; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tHLM1WaqMNXn7oR2s4in1rOI85ddnnnB4gWYpev8asE=;
-        b=BQCn3bBtk+9kGH4zWNKEE+anEEyNkHma7ZaSu1V7ZSAxPn/JYVdyrL+12WhZTxJkj9
-         7KDT/6/oAffxYCNY7o0rZmrlsmXpxVq+EjR+14ykhcNKLRRRNIv+EKDBUfwxyVFKyT2b
-         RobUci7iKhKEr3Rn/4aK56rFvxNaMSFG5mpbNY7KL3pt0m2uIqVU5aVJcVzCTPGw+Mpk
-         LhMCkHDYgmvkBEwS3uyV/HmvEC2NGVYG4PhjL+0QsQ4rGG1CWvEZDoKpti0n7UXXQwDV
-         HIhK5yOliLpuimz7ekr3tZvF8EbuZGhK86BP56bJ9Git1LUMws4vcpDC0oMQrCWL4Wo6
-         bLfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797020659; x=1797625459;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tHLM1WaqMNXn7oR2s4in1rOI85ddnnnB4gWYpev8asE=;
-        b=22EbYd0rw3xRdp0UhpH3b5lzJ7ih5qTw4w40D1LAQaZfBlo8R8hCclQlqMQsf2ei3N
-         gg0p9dxzF6snReOqL7G8cm7ASPacpCsmHfBlmK3DzGTLXnChDhxL/YkHIBq9YKGZxQhY
-         vODnCVrOqHX4FLhQ2LrL4aYjBaUTY1xxTmVHWv+YMquq9AsJodjTeEA1wL2oWmCV7BBH
-         8gkEW2vCQyoCIaCoVVzMDgXNOXOYfQlEhqJqee0aPvP7EJwA3L/NEeB4GheHXmqFIu+J
-         z9yCd6zBJMxYov+OaRsVq+aC+/O8JmOQghgN0D4SdWr0FG6h7ac8E1lwBuH6Pm/fyAIj
-         VEqA==
-X-Forwarded-Encrypted: i=1; AL+hErH6xrDaRk8ngh9bRxCgywRAV4mm5OI3QCH336FeVLbQeSYoEiDcXaRJnPlvY6ymSsqog18E7ZeWAFKIdIA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFY56lRnpKJaV49dVBZ6f8xDVD8g7Wh8IAqgfRcuQL9MVELwFnJ
-	kfcl7j8lctxgMr1BSK7VFlYmJX1EJoYkAEdqapjbftZ+A65FUOiP3OdI
-X-Gm-Gg: AZFdTZdCapWlB/pP4084zghYKNav4jqVeBUd+5MCjlq/XTKW0uGi927xquctWKbNQ5N
-	B5SYelf8L1g+wbubrKBXcU4yXNkVOWsA+oKnu8yN6E4GLZ6zE21s345+npjLFHw/FV0jVhXEURR
-	QT0dMWlcqhrcOXPReYmfdW2Wf+jaTX72enq1xcUApbnXxDt5dBeS1s7l33VShO/o4HZUVO4pjOa
-	JFn65MqsK39380gQr8FWdF3SPTz4cSUQHQ51Sua+L8e0CSURlWHm2E47gGAnrZtpkNkHEV/A+xc
-	q9M9/7ntmLLJydRcFA8UlKRWz4vFTDhimJoUEl4XxQfAkrsWrEFxmKW3JGgJU015RdEXxy0EObw
-	taQLkbozJfnVx3zCMeOsKWApnX42eX83bQS2ijxIjEpqXLw4d47hi2ONeQ54dhTsiGvvIJHH+Ew
-	82jkJrzOCxvPkZISZabzXrqrltpx/04wej1iLrwDc/hgCmGzV7TC7fpm83CF7EGNP1OmID1ZsR+
-	M6SFRug6qz1v1D/C9U3rMUw12dtGSh8g5MRPGAKdj8hQsxliu/AV7lwhN/DIONkyN1emHmUDE0d
-	PQTWJ8YBR/lcIfYRLXdO0BB2/waJfmwUg+MLjOAJsknbMc5gzMzf3LOuGY1JC2JwS0V4z6+G8KR
-	Tdye0USxI2aMDAFpq/jFbEw7429C4vSgNYv+dyiFecHSVuZZB/VIYpfn94tPhAPmlw8nhSeKUXs
-	YfuaXpL0IXZg==
-X-Received: by 2002:a05:693c:8804:20b0:386:a698:6755 with SMTP id 5a478bee46e88-389f455a065mr160116eec.0.1797020658641;
-        Fri, 11 Dec 2026 12:24:18 -0800 (PST)
-Received: from localhost.localdomain ([2409:40c4:5c:8fde:4ca4:e194:67b3:5556])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f39137a0sm678826eec.11.2026.12.11.12.24.15
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 12:24:18 -0800 (PST)
-From: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-To: jic23@kernel.org
-Cc: dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	andy@kernel.org,
-	linux-iio@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=SsD9wXiV
+Received: from localhost (localhost [127.0.0.1])
+	by smtp.vivaldi.net (Postfix) with ESMTP id 6E245FCC45;
+	Fri, 11 Dec 2026 20:26:53 +0000 (UTC)
+X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
+Received: from smtp.vivaldi.net ([127.0.0.1])
+ by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id uI_Eixz8YVsD; Fri, 11 Dec 2026 20:26:51 +0000 (UTC)
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net 94A2EFC29B
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
+	s=default; t=1797020811;
+	bh=hNajNZ0OTizZ01VNyOHUIKbKj5nKBYoPgh075qpe1UU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=SsD9wXiVhTp2eqmYbjiAbrkM7bS3XkhaI10PS6rQFgHcxGLVnJRZcXt8jMM4XYr3q
+	 d6mjU6fUxaSgjj7WmISWyIQBCYeN+ODRbUtm+9y6GYFAGUchjIX1W5Mi7LNzcZyfAm
+	 5DPpgy8Cjf2HWtCKmB1BW336zD8VXd/KwTNssWHkIHF9ZlaMUTGRQu+q/OjT7aiOCj
+	 zeAjWCjvK14yILZ71aq7riZSnSIucoVCj+joRGkk1bpeE8pbdPyU6habcsyM2mcpmv
+	 LD2jsyuiulLShyQ63hva1+euUlaqRYq65xfHRp7BN4LzVaT/PfIQEtr3IKeDTnprNT
+	 8X9NEFyhiOuqw==
+From: Denis Yakovlev <mfthesun@vivaldi.net>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Subject: [PATCH 2/2] iio: temperature: tmp007: fix out-of-bounds read of sampling_frequency
-Date: Sat, 12 Dec 2026 01:53:27 +0530
-Message-ID: <20261211202328.70660-2-ayushkumar2.0ds@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261211202328.70660-1-ayushkumar2.0ds@gmail.com>
-References: <20261211202328.70660-1-ayushkumar2.0ds@gmail.com>
+	Denis Yakovlev <mfthesun@vivaldi.net>
+Subject: [PATCH v2 4/5] platform/x86: huawei-wmi: add hwmon fan speed sensors
+Date: Fri, 11 Dec 2026 23:14:34 +0300
+Message-ID: <20261211201436.79072-5-mfthesun@vivaldi.net>
+In-Reply-To: <20261211201436.79072-1-mfthesun@vivaldi.net>
+References: <20261210184549.20798-1-mfthesun@vivaldi.net>
+ <20261211201436.79072-1-mfthesun@vivaldi.net>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,46 +75,201 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-tmp007_read_raw() takes the conversion-rate field (bits 11:9 of the
-configuration register, which probe reads from the chip) and uses it to
-index tmp007_avgs[], a table of five rows. The field is three bits wide,
-so a chip that holds 5, 6 or 7 there sends a read of sampling_frequency
-past the end of the table, and sysfs reports whatever follows it.
+On HONOR MagicBook laptops that expose the ACPI \GFNS method (such as
+MagicBook Pro 16 DRA-XX), fan speeds in RPM can be read via HWMI command
+0x0802 with the fan index in bits [23:16].
 
-Return -EINVAL for a rate the table does not describe.
+Register a read-only hwmon device ("huawei_wmi") with fan1_input and
+fan2_input when \GFNS is present. Occasional torn EC reads above
+8000 RPM are retried once and otherwise reported as -EAGAIN.
 
-Found by running the driver against random register contents with
-UBSAN enabled.
+Fan reads use HWMI_METHOD_GUID and are serialized with other WMI calls
+by wmi_lock. Restrict probing to DRA-XX to avoid conflicting with
+honor-fmi on FMI-XX. The driver can later be moved to honor-fmi or an
+auxiliary driver if maintainers prefer.
 
-Tested on Linux 6.8 with a simulated chip, with and without the fix: the
-file now fails with -EINVAL and UBSAN stays quiet. Not tested on hardware.
+Tested on HONOR MagicBook Pro 16 DRA-XX.
 
-The patch was written with the help of an AI coding assistant (Claude),
-which also found the bug with a test harness that runs the driver's
-own source against simulated chips.
-
-Fixes: 948b707df8d2 ("iio:temperature: Add support for TI TMP007 sensor")
-Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
 ---
- drivers/iio/temperature/tmp007.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/platform/x86/Kconfig      |   1 +
+ drivers/platform/x86/huawei-wmi.c | 115 ++++++++++++++++++++++++++++++
+ 2 files changed, 116 insertions(+)
 
-diff --git a/drivers/iio/temperature/tmp007.c b/drivers/iio/temperature/tmp007.c
-index 4e743424f..32a399875 100644
---- a/drivers/iio/temperature/tmp007.c
-+++ b/drivers/iio/temperature/tmp007.c
-@@ -133,6 +133,8 @@ static int tmp007_read_raw(struct iio_dev *indio_dev,
- 	case IIO_CHAN_INFO_SAMP_FREQ:
- 		conv_rate = (data->config & TMP007_CONFIG_CR_MASK)
- 				>> TMP007_CONFIG_CR_SHIFT;
-+		if (conv_rate >= ARRAY_SIZE(tmp007_avgs))
-+			return -EINVAL;
- 		*val = tmp007_avgs[conv_rate][0];
- 		*val2 = tmp007_avgs[conv_rate][1];
+diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
+index 78e39cafe..4e563c4be 100644
+--- a/drivers/platform/x86/Kconfig
++++ b/drivers/platform/x86/Kconfig
+@@ -21,6 +21,7 @@ config HUAWEI_WMI
+ 	depends on ACPI_BATTERY
+ 	depends on ACPI_EC
+ 	depends on ACPI_WMI
++	depends on HWMON || HWMON = n
+ 	depends on INPUT
+ 	select INPUT_SPARSEKMAP
+ 	select LEDS_CLASS
+diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
+index fd96f5b06..02f2ecb0f 100644
+--- a/drivers/platform/x86/huawei-wmi.c
++++ b/drivers/platform/x86/huawei-wmi.c
+@@ -10,6 +10,7 @@
+ #include <linux/debugfs.h>
+ #include <linux/delay.h>
+ #include <linux/dmi.h>
++#include <linux/hwmon.h>
+ #include <linux/input.h>
+ #include <linux/input/sparse-keymap.h>
+ #include <linux/leds.h>
+@@ -38,6 +39,7 @@ enum {
+ 	BATTERY_THRESH_SET		= 0x00001003, /* \SBTT */
+ 	FN_LOCK_GET			= 0x00000604, /* \GFRS */
+ 	FN_LOCK_SET			= 0x00000704, /* \SFRS */
++	FAN_SPEED_GET			= 0x00000802, /* \GFNS */
+ 	MICMUTE_LED_SET			= 0x00000b04, /* \SMLS */
+ 	KBDLIGHT_TIMEOUT_SET		= 0x00001106, /* \SKBT */
+ 	KBDLIGHT_TIMEOUT_GET		= 0x00001206, /* \GKBT */
+@@ -66,6 +68,7 @@ struct huawei_wmi_debug {
+ struct huawei_wmi {
+ 	bool battery_available;
+ 	bool fn_lock_available;
++	unsigned int fan_mask;
+ 
+ 	struct huawei_wmi_debug debug;
+ 	struct led_classdev cdev;
+@@ -164,6 +167,17 @@ static const struct dmi_system_id huawei_quirks[] = {
+ 	{  }
+ };
+ 
++static const struct dmi_system_id huawei_wmi_hwmon_dmi_table[] = {
++	{
++		.ident = "HONOR MagicBook Pro 16 (DRA-XX)",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "HONOR"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "DRA-XX"),
++		},
++	},
++	{  }
++};
++
+ /* Utils */
+ 
+ static int huawei_wmi_call(struct huawei_wmi *huawei,
+@@ -1136,6 +1150,106 @@ static void huawei_wmi_input_exit(struct device *dev, const char *guid)
+ 	wmi_remove_notify_handler(guid);
+ }
+ 
++/* hwmon fan sensors (\GFNS / 0x0802) */
++
++static int huawei_wmi_fan_read_rpm(int channel, long *val)
++{
++	u8 ret[0x100] = { 0 };
++	u64 cmd = FAN_SPEED_GET | ((u64)channel << 16);
++	int err, rpm;
++
++	err = huawei_wmi_cmd(cmd, ret, sizeof(ret));
++	if (err)
++		return err;
++
++	rpm = ret[1] | (ret[2] << 8);
++	if (rpm > 8000) {
++		fsleep(5000);
++		err = huawei_wmi_cmd(cmd, ret, sizeof(ret));
++		if (err)
++			return err;
++
++		rpm = ret[1] | (ret[2] << 8);
++		if (rpm > 8000)
++			return -EAGAIN;
++	}
++
++	*val = rpm;
++	return 0;
++}
++
++static umode_t huawei_wmi_hwmon_is_visible(const void *drvdata,
++					   enum hwmon_sensor_types type,
++					   u32 attr, int channel)
++{
++	const struct huawei_wmi *huawei = drvdata;
++
++	if (type == hwmon_fan && attr == hwmon_fan_input &&
++	    channel < 2 && (huawei->fan_mask & BIT(channel)))
++		return 0444;
++
++	return 0;
++}
++
++static int huawei_wmi_hwmon_read(struct device *dev,
++				 enum hwmon_sensor_types type,
++				 u32 attr, int channel, long *val)
++{
++	if (type == hwmon_fan && attr == hwmon_fan_input)
++		return huawei_wmi_fan_read_rpm(channel, val);
++
++	return -EOPNOTSUPP;
++}
++
++static const struct hwmon_ops huawei_wmi_hwmon_ops = {
++	.is_visible = huawei_wmi_hwmon_is_visible,
++	.read = huawei_wmi_hwmon_read,
++};
++
++static const struct hwmon_channel_info * const huawei_wmi_hwmon_info[] = {
++	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT, HWMON_F_INPUT),
++	NULL
++};
++
++static const struct hwmon_chip_info huawei_wmi_hwmon_chip_info = {
++	.ops = &huawei_wmi_hwmon_ops,
++	.info = huawei_wmi_hwmon_info,
++};
++
++static void huawei_wmi_hwmon_setup(struct device *dev)
++{
++	struct device *hwmon;
++	long val;
++	int channel;
++
++	huawei_wmi->fan_mask = 0;
++
++	if (!IS_REACHABLE(CONFIG_HWMON))
++		return;
++
++	if (!acpi_has_method(NULL, "\\GFNS"))
++		return;
++
++	if (!dmi_check_system(huawei_wmi_hwmon_dmi_table))
++		return;
++
++	for (channel = 0; channel < 2; channel++) {
++		if (!huawei_wmi_fan_read_rpm(channel, &val))
++			huawei_wmi->fan_mask |= BIT(channel);
++	}
++
++	if (!huawei_wmi->fan_mask)
++		return;
++
++	hwmon = devm_hwmon_device_register_with_info(dev, "huawei_wmi",
++						     huawei_wmi,
++						     &huawei_wmi_hwmon_chip_info,
++						     NULL);
++	if (IS_ERR(hwmon))
++		dev_warn(dev, "Failed to register hwmon device: %ld\n",
++			 PTR_ERR(hwmon));
++}
++
+ /* Huawei driver */
+ 
+ static const struct wmi_device_id huawei_wmi_events_id_table[] = {
+@@ -1159,6 +1273,7 @@ static int huawei_wmi_probe(struct platform_device *pdev)
+ 		huawei_wmi_kbd_led_setup(&pdev->dev);
+ 		huawei_wmi_fn_lock_setup(&pdev->dev);
+ 		huawei_wmi_battery_setup(&pdev->dev);
++		huawei_wmi_hwmon_setup(&pdev->dev);
+ 		huawei_wmi_debugfs_setup(&pdev->dev);
+ 	}
  
 -- 
-2.55.0
+2.53.0
 
