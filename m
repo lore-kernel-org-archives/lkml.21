@@ -1,65 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796960306;
-	b=yIBABruAolVilzegxGVViK0ZxbZE8Cc2SxjgfC2Lxb5D4Kr6o8Tq2wzEI7YrwmpOYkPg
-	 RCL3D0E785heqWRiyIMBSAoeRQqtMYYwEZcJxPSVYf6tVvx/q7ZvwzRlsdO2kERaDE3BI
-	 fVLa5d1Nz89FL1Vpd/oLyNAsoYUnd/9It8ztDtCJZCX/sNmijjwhmjp30N46tTaWG0/Pd
-	 t5/394xIh2FSWHUmSb9tsXDgXN1zKXKA+RDEvMnwwdondv2ifZ3mTwzeRU+Kp6n0fc98C
-	 0hZ2xys7LiJPqv4nTqIJt3mJLSMcEKQ/87LqvUXYIP4Irr8hX/wIEhdd5qnoANwIqBw==
+	t=1796960343;
+	b=Gu/tgCgPzoxDeuKV95KM6vUSUeQGZSPpEW69Bn6e+CV78EP/e3lVLffE3DJa7Q1MI7SY
+	 gu6jE9KUYMfUwC+NkS71S6dQcrt0J/aHhefGUVPic3cse+98oEeqnaml7SOANupODSWOz
+	 XGbrtH1JHKv99N4dApxzVIZ51/GnW3ROJ1nHYlo89qutfVKD4CT0ec/g2VabauEF2vkjL
+	 oQzg6WkCQusSz3fEkaH+OTkXhulwl84QMpuNlXEjKAfX/jHXqfE42MLNIzvqo8flBesBP
+	 5O5c10He1XGtE3skNBtL65jyJPxliX2RJXe15TrrImQ8TjQhfTRqpdQbnH+fnSA2IsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796960306;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796960343;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
+	 Cc:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=8QNT3pujxmlZLAHVSMa/HLGSjwqF73Ktb4Fg0DSuIgU=;
-	b=x5d3A6C+d3c77wmOHTby17+ExpgdykaQKM4glCkHJFGtSXcLAZINnG0bYCgEvz0QoHOH
-	 NxDAX9OUd5gjSub9OPlIvCTDiKUIG7d6G+wQ0tabk+U03clLcmQQHdlzBzWgtSBOoVrCo
-	 pInDLCH7c38r3Nf3f2e4Ob6AKJUhuNbPDDhmDGPzWG0Lx3yFvYFa/z3tAHuYA7wxD+PeX
-	 5fDamaYFbdFpN4FR4j2BMMGBW5fd/hsNcgLL6/spZCNBavnYxhuS1SUdKkcGHR3VgvAMn
-	 jevlvjoXnEZeOEqQrRxzFJvxPKnT1NMtyJ299+XRy0O6o6cgoL8yc9IDQLMjsDEWETQ==
+	bh=7ODEoPkxINmYEh2DDWSVTP3Dj8zwj6oGLopQP+mXyXU=;
+	b=ZUfHwQ4Kpj5WGMTh/+U82y8DIgACEAnkY25+/6lMeXO4w5I6hV0u4SCoPdSdz8h31q1s
+	 yUTrqtuQH5PouWg+Dbjv1FQQeUjGqG6XxvniRtfP93eJH7HllVdye0czWmnlWGxA5ii4p
+	 9M8zruU6d+BKMhblDovLLa5DupdnqJf6b8rwlG1OXOppzu8jvZsmYcjplEbzX8VjL4ZOg
+	 XHaYU70joIlOyqSpcNVB1wdUIsYcwA1cRjqOgqrKSN76mTEvaAX9LqjFKL3mLnm/G6O24
+	 C64lkXUGJTDggb9jpZvRf7DZMzcyNkxcOBi6paJ+tXe7oG951YMCKsUI8Tn1/SrlKdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=i24SGV+1;
-	arc=none smtp.remote-ip=115.124.30.132
-Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=googlemail.com;
+	spf=pass smtp.mailfrom=googlemail.com;
+	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=cpRXrvlg;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE336606A31A;
-	Fri, 11 Dec 2026 03:38:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE336606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 757AF606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:39:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 757AF606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=i24SGV+1
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796960296; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=8QNT3pujxmlZLAHVSMa/HLGSjwqF73Ktb4Fg0DSuIgU=;
-	b=i24SGV+1WbylB+Y9xBO4dkl5+aw8IGyRKozv7kfWONrZFGyncRCld9S791iv5EW00MMjh2I8mDy96v3GfqYA9bC9pvxER5CJuzUMu5Anw4cktK2TRLgxj4T1R6ehW0LSx5dX7Iq+TuvvUG2K38lKRtZ+7JobKHYBzrsZU83pAtY=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=dust.li@linux.alibaba.com;NM=1;PH=DS;RN=13;SR=0;TI=SMTPD_---0XGyOBd-_1796960294;
-Received: from localhost(mailfrom:dust.li@linux.alibaba.com fp:SMTPD_---0XGyOBd-_1796960294 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Fri, 11 Dec 2026 11:38:15 +0800
-From: Dust Li <dust.li@linux.alibaba.com>
-To: stable@vger.kernel.org
-Cc: Dong Chenchen <dongchenchen2@huawei.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Harald Welte <laforge@gnumonks.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	osmocom-net-gprs@lists.osmocom.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 6.6.y] net: iptunnel: fix stale transport header during tunnel decapsulation
-Date: Fri, 11 Dec 2026 11:38:07 +0800
-Message-ID: <20261211033807.4171224-1-dust.li@linux.alibaba.com>
-X-Mailer: git-send-email 2.53.0.apsara
+	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=cpRXrvlg
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a9be758734so100817f8f.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:39:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=googlemail.com; s=20260707; t=1796960342; x=1797565142; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7ODEoPkxINmYEh2DDWSVTP3Dj8zwj6oGLopQP+mXyXU=;
+        b=cpRXrvlgEOXQtsrTZM2ZYd6m9xbr47sj3mSIRs1VvlZywYxngFsO01eSf/H2y5Y6AS
+         WZyn+Xk3agvbuJYkWzY+5IUQGo71JO7voxDTrqasgDOnmI5TCNf5FSrffglp03YHaRb+
+         FBWd+nb63DtXUuQObdO3JfJlvWNVWLviE1lAncDMaaj+Z3JTyYZaIqf2FiRm4ARXkwSr
+         iOx5XhRNEGQlCRTQpIIwD9J8lLcE8WPf29cdkwATdqAi1U1DF25of7qZ/9U8iY98PPfZ
+         aTnUBmcECQdBHbpQackEk8qZL5p0BHmPOhK5q2YNC4S95CIqKhBjLtWd79Je8WrZhzPe
+         Y+Ug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796960342; x=1797565142;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7ODEoPkxINmYEh2DDWSVTP3Dj8zwj6oGLopQP+mXyXU=;
+        b=RB3hTcsixLeu2O1fd+OaAG3Zlgk5HSw1ofVBD/5g0aLmbQQInlJ3RSuVpky4Hh13Mz
+         z1SDXIRmwy7B2sU0loHa94YxgADkyo3xHaX8C9nTBxebRA5tIyKJBRpWqo97wGWalAgy
+         VoBEdKEed0jrY3/3ApV6JzyTF8ZmJkroUJmf7G84cBDrETgAIsUELLiPD+xZ8cRwivKT
+         T1/+yH55E15IZ+cznettYZoAmclPWTq+AuRy0hCeD1l9DuwL6L/3sr0SzKlYBXTKsv6X
+         FX9Z3Dqs9F/YUxTNAN81Q2mzEqZRcjsTi+gtwbGDjl94zqW8w/0qHgCjbtxZRNBdn3fA
+         Yliw==
+X-Forwarded-Encrypted: i=1; AL+hErEAlZZSccn4kt4DaRNAd9P/6gPGFaie0NVb16pPrzkj8rbj2IKmHJH2CJLC1Dh9G0Rv5fSdsFZOHsfQd3c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGSK7ahepDDC2kktdrKQnT9dg6O/7SXt4ej7KtJNmZs3BBWAwkf
+	g8id+tc6exvmkbaarcsX70oCzNjL5mNKkjQTff9tck6DjN7NGbkt+rs=
+X-Gm-Gg: AZFdTZenACQqIbwhLkkiL5b0NYkkSQHURkgYh3kw+czMMgYaN/LpvR7FQRI7u5jtIw0
+	fKIEgV+c78W5J/rSKTP89WBCyzoO7YxI/NHBj95w4lJQFPclCrLR/TlAa+brh7Vqb7MZXqiQzTR
+	ZHZhEA9gF6GXVXbWMJz+01rkgHgbhO3XBprfw6XAQYC3fmWI7yE6LTu7yQwnrxZ1Gs7Rk+IPNiX
+	Ow4VdMPmlp7ZDLK/vcbLSCTKsqsuEZbepTX3rFyH0vVtzt/YX+RYELCKWXAtCZbmaKDXZnxfd0f
+	irWfJfLxYyLMH1o8oOx2veE/Cqwr6n2vFIj8JomYqG5nEbQ7LshMuz+tW/njq2EA5Y9+FXL1+KM
+	AQ9yPO7LleSdrxwrl4WDQCywnWmSMEVM+VirUsH37DTyjJNfMfT0UM0f3Ei1koPIXhh0kkL3Ce7
+	+i5A9LGVsM6Lga57rquvq7F2sjlzTd+ZrW5OYy8udddLiSTlFqqRACMjhGpW9dJ8BR2oza2JXBv
+	qV43Dgy3dhwmOesXpr4K8nvb8qP+k6n19EfNJCnNCDNM69w7thxsL0CSx+hjsoqdvQFQl8xMfW9
+	rcGmRE+R9RQXlRYK9thDZgvqTmaueyFFk+AETi+wK4+ATjEPHbDYNnm1fHmcfvNJgtliIZxG2En
+	TJcDCdg==
+X-Received: by 2002:a05:6000:40c8:b0:48f:bba5:732e with SMTP id ffacd0b85a97d-4e33e59fec6mr1628462f8f.57.1796960341751;
+        Thu, 10 Dec 2026 19:39:01 -0800 (PST)
+Received: from [192.168.1.3] (p5b2b42d7.dip0.t-ipconnect.de. [91.43.66.215])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341e79946sm2374558f8f.24.2026.12.10.19.39.00
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 19:39:01 -0800 (PST)
+Message-ID: <c9155bc7-6cc1-4ee3-8074-b4c89ef94896@googlemail.com>
+Date: Fri, 11 Dec 2026 04:39:00 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,126 +92,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH 6.6 000/502] 6.6.165-rc1 review
+Content-Language: de-DE
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261210134023.102649807@linuxfoundation.org>
+From: Peter Schneider <pschneider1968@googlemail.com>
+In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-From: Dong Chenchen <dongchenchen2@huawei.com>
+Am 10.12.2026 um 14:32 schrieb Greg Kroah-Hartman:
+> This is the start of the stable review cycle for the 6.6.165 release.
+> There are 502 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 
-commit 28a57fb2c5df4deb42a06e52fd36c14b37aa0034 upstream.
+Builds, boots and works on my 2-socket Ivy Bridge Xeon E5-2697v2 server. No dmesg oddities or regressions found.
 
-Syzbot reported a crash in qdisc_pkt_len_segs_init() caused by a stale
-transport_header offset after tunnel decapsulation.
+Tested-by: Peter Schneider <pschneider1968@googlemail.com>
 
-BUG: unable to handle page fault for address: ffffed102091a42e
-Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-CPU: 0 UID: 0 PID: 340 Comm: qdisc_uaf_repro Not tainted 7.2.0-rc4-00061-g248951ddc14d #256 PREEMPT(full)
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-RIP: 0010:__asan_load2
-<IRQ>
-qdisc_pkt_len_segs_init (net/core/dev.c:4145)
-__dev_queue_xmit (net/core/dev.c:4787)
-br_dev_queue_push_xmit (net/bridge/br_forward.c:53)
-br_handle_frame_finish (net/bridge/br_input.c:229)
-br_handle_frame (net/bridge/br_input.c:315)
-__netif_receive_skb_core.constprop.0 (net/core/dev.c:6099)
-__netif_receive_skb_list_core (net/core/dev.c:6287)
-netif_receive_skb_list_internal (net/core/dev.c:6445)
-napi_complete_done (net/core/dev.c:6813)
-gro_cell_poll (net/core/gro_cells.c:74)
-__napi_poll (net/core/dev.c:7735)
-net_rx_action (net/core/dev.c:7798 net/core/dev.c:7955)
-handle_softirqs (kernel/softirq.c:622)
-do_softirq (kernel/softirq.c:523  kernel/softirq.c:510 )
-__local_bh_enable_ip (kernel/softirq.c:450)
-tun_get_user (drivers/net/tun.c:1986 (discriminator 1))
-tun_chr_write_iter (drivers/net/tun.c:2032)
 
-The issue is completely latent until qdisc read transport header in
-commit 7fb4c1967011 ("net: pull headers in qdisc_pkt_len_segs_init()").
-The crash requires four conditions to line up:
+I don't see the build error in `fs/nfs/nfs4proc.c` that Brett and Miguel reported, but in my .config I have:
 
-1. The incoming packet is encapsulated and carries GSO metadata. The outer
-   transport header offset is stored in skb->transport_header while the
-   packet is still in the outer tunnel context.
-2. The tunnel receiver strips the outer headers. skb->data is advanced to
-   the inner frame, but skb->transport_header is left pointing to the
-   now-removed outer L4 header, so it becomes a negative offset relative to
-   the new data.
-3. The inner frame is not delivered to the local IP stack. Instead, it
-   is forwarded at L2 by a bridge or HSR, so ip_rcv_core() never runs and
-   the transport header is not reset to the inner L4 offset.
-4. The forwarding path calls __dev_queue_xmit(), which enters
-   qdisc_pkt_len_segs_init(). That function computes the GSO header length
-   from skb_transport_offset(skb). Because the offset is negative, the
-   unsigned cast overflows and pskb_may_pull(skb, hdr_len +
-   sizeof(struct tcphdr)) reads past the end of the skb, triggering a
-   KASAN fault or page fault.
+CONFIG_NFS_FS=m
+CONFIG_NFS_V2=m
+CONFIG_NFS_V3=m
+CONFIG_NFS_V3_ACL=y
+CONFIG_NFS_V4=m
+CONFIG_NFS_SWAP=y
+CONFIG_NFS_V4_1=y
+CONFIG_NFS_V4_2=y
 
-The issue specifically requires GSO packets (shinfo->gso_size != 0), which
-are processed/aggregated through gro_cells. Fix this by clearing
-transport_header to the ~0U sentinel in gro_cell for all tunnnel driver.
-GTP does not support GRO/GSO, drop the evil GSO packets in GTP directly.
+which might explain why I'm not seeing this.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Reported-by: syzbot+83181a31faf9455499c5@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/all/69de2bee.a00a0220.475f0.0041.GAE@google.com/T/
-Suggested-by: Eric Dumazet <edumazet@google.com>
-Signed-off-by: Dong Chenchen <dongchenchen2@huawei.com>
-Reviewed-by: Eric Dumazet <edumazet@google.com>
-Link: https://patch.msgid.link/20260825123909.1463121-1-dongchenchen2@huawei.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[Dust: 6.6's gtp_rx() has no inner_proto argument; place the GSO check at the equivalent point using the existing 'err' label]
-Signed-off-by: Dust Li <dust.li@linux.alibaba.com>
----
- drivers/net/gtp.c      | 5 +++++
- include/linux/skbuff.h | 5 +++++
- net/core/gro_cells.c   | 2 ++
- 3 files changed, 12 insertions(+)
 
-diff --git a/drivers/net/gtp.c b/drivers/net/gtp.c
-index 60c09d3b38ede..df2dc57f6de61 100644
---- a/drivers/net/gtp.c
-+++ b/drivers/net/gtp.c
-@@ -207,6 +207,11 @@ static bool gtp_check_ms(struct sk_buff *skb, struct pdp_ctx *pctx,
- static int gtp_rx(struct pdp_ctx *pctx, struct sk_buff *skb,
- 			unsigned int hdrlen, unsigned int role)
- {
-+	if (skb_is_gso(skb)) {
-+		netdev_dbg(pctx->dev, "GSO is not supported in GTP\n");
-+		goto err;
-+	}
-+
- 	if (!gtp_check_ms(skb, pctx, hdrlen, role)) {
- 		netdev_dbg(pctx->dev, "No PDP ctx for this MS\n");
- 		return 1;
-diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-index 8e61f86133c0c..4555fac8bc1b2 100644
---- a/include/linux/skbuff.h
-+++ b/include/linux/skbuff.h
-@@ -2890,6 +2890,11 @@ static inline bool skb_transport_header_was_set(const struct sk_buff *skb)
- 	return skb->transport_header != (typeof(skb->transport_header))~0U;
- }
- 
-+static inline void skb_unset_transport_header(struct sk_buff *skb)
-+{
-+	skb->transport_header = (typeof(skb->transport_header))~0U;
-+}
-+
- static inline unsigned char *skb_transport_header(const struct sk_buff *skb)
- {
- 	DEBUG_NET_WARN_ON_ONCE(!skb_transport_header_was_set(skb));
-diff --git a/net/core/gro_cells.c b/net/core/gro_cells.c
-index ed5ec5de47f67..2c0c5870421ff 100644
---- a/net/core/gro_cells.c
-+++ b/net/core/gro_cells.c
-@@ -19,6 +19,8 @@ int gro_cells_receive(struct gro_cells *gcells, struct sk_buff *skb)
- 	if (unlikely(!(dev->flags & IFF_UP)))
- 		goto drop;
- 
-+	skb_unset_transport_header(skb);
-+
- 	if (!gcells->cells || skb_cloned(skb) || netif_elide_gro(dev)) {
- 		res = netif_rx(skb);
- 		goto unlock;
+Beste Grüße,
+Peter Schneider
+
 -- 
-2.53.0.apsara
+Climb the mountain not to plant your flag, but to embrace the challenge,
+enjoy the air and behold the view. Climb it so you can see the world,
+not so the world can see you.                    -- David McCullough Jr.
 
+OpenPGP:  0xA3828BD796CCE11A8CADE8866E3A92C92C3FF244
+Download: https://www.peters-netzplatz.de/download/pschneider1968_pub.asc
+https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@googlemail.com
+https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@gmail.com
