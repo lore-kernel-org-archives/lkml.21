@@ -1,53 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999734;
-	b=RH+Zuc1NVBOtnzwtNbYXNahGZpTpFF5aW8Uza0lkWuzTpDWipOywcGykOwFDoppuNcHD
-	 oH+O8vNdtxa5xcH3JM8sDZ59a1sAwP/k+8SZ7TzKMPZIyXU02qDLzFx+3WLSy01V6CHIk
-	 7UweYH/ftg5D0li7AAP5jW05NbNu7bZW/0rR4VQiD07Svd0InBeGT0YBuiqPZo7wVZ3fP
-	 q9sTlGhCm06RFDkgQA0J0jhg5YWwp91b22M4XFl8RMKTT+H/WTZC4Uxo6QWrfWCeoey2m
-	 wI8Qub6AkbGtORby/4/q0oQbx8lxlCLEimQjouKYw83KAi4d0ePQZ5DOo7csKqn+6Sg==
+	t=1796999740;
+	b=tyn/DxIvYEmZa1GkVxoU8Bms7rEHv28okzK+bgWM5FJA8qzQpBgsWAJCG5lwsGPYU5dS
+	 in4Nik2Vn4sBuC1KGDqdShcutYufIm2sanK2OEcGyDH2bupIEGtCfOHRNfpvupa08ic2I
+	 CgBIvzJC6/3tc1V/Qb16noNljVGGiFHRLZuIS0c4G4lwq19H9Yb1ohKkCKoAsksQ2y1EI
+	 Y6c75XbJ/zJK7XRejpAZP3YCPhbD3fh0L0dRYopsDA3TUe3hzzJgp5XzpD4gGWqtM0oEH
+	 f8gE7xTEiOSNOCwJ2Dqmy1ocHRZ3WKodx7QFmQvxf58TCENEvONkcIozf3w4zoy8OIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999734;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=nPvfbRRe0kYHgAU8brh+D+lvAhi4Z3JsT9VLIQfXd2c=;
-	b=gVuhpkljsYNIku+nvmGYJS0kE7Rd9LQURnMeZnCuGbwWKAJPztd8vESpfWLwMrxL7wUB
-	 479YqginjXG+QaiKGwy74rs8XHis9xYzSl38u3OOVYJcyk9YOl7dOmD0HBqACyYBipJl+
-	 Z5CJEtsRde5d2z/UM4aRsWdYqZ/MMtFGA/h2KS4JqfRhcHt6GPsbRWspcitygmStF33Fu
-	 vNwxiSfbvZLuWG5u9Udj4+2jQLfo99MjoksoONL+3MsjB3aITKfh1yQA6+fgp1xHXwzLp
-	 HGgQtwsQ2LJu2QxceEaL3VZXXgouIOoCNjfKh7w0uRZ5URiSf0t007CtU9A32b/4WJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999740;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=jNUQOj/gNQ9ZcaFMvWgDIYtAvh1gFamRN0aj3XImEJU=;
+	b=ZBIDl2sr5ZEC13SczDHktqydXzFr9v3FTNJvPDIsSGISHhIClduGrWMg37WzQ1aontpJ
+	 Jf6HUqCzyJVHMT07LKEIeGuUO6snITuvRE0Ls2exkApMO01RxKTztlP4WughsQ80A+bEf
+	 PZkBfWjdJ7gu8btoVvL5U4M71f0taMaIjhyHtHOwAMldw296deznGTfoFwIPfDjxYS4ki
+	 5pv1DSnINa2sGTJdwDS3IRZyOl4l5dZ2V/Naq5r8rrEJA1DzMXTq1LnB/9XuwpAgBBJiW
+	 e61xb5HGyJ1Fx8A6BJaxMm3GZkFxoATQG7ZngWnPiFVIsnzd8ioKgC4ioKGvL9OmO0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bt6nCr/O";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amarulasolutions.com;
+	spf=pass smtp.mailfrom=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=rK0WxhIY;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CD6D606A325;
-	Fri, 11 Dec 2026 14:35:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E216606A690
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:35:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E216606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bt6nCr/O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFE041F01564;
-	Fri, 11 Dec 2026 14:35:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796999734;
-	bh=nPvfbRRe0kYHgAU8brh+D+lvAhi4Z3JsT9VLIQfXd2c=;
-	h=Date:From:To:Cc:Subject;
-	b=bt6nCr/Ov0qP+pV46BxG/Kr6faiy4RdGheH8bkNGd926YP3wstDPCRWTKZKhK6wqR
-	 I59n7RZDgtknAKNo6wYru49xMgj38NRIPuhFrhXhWMvW/I0gq9NOPwDQc2YO3Hz23M
-	 tMUKEcgkjZoBjBCsaPgmMmtBW8O1L/veiV7vhG9MqU1GMtu1Pr++EeAXS516hrMVaM
-	 yO0vAyeAY3CcxoyhC9S3tm40qBWhZfu9voAZaKZg6L5vdqrl4N3mUNKN54GZKjwulG
-	 fOnuOg3okqYQpE1bfCPPY2VhcvfFrE6birxcJ83rJ8bUQiRS7/748YKuamYWB/RCCO
-	 xMoGhfeeTRf+Q==
-Date: Fri, 11 Dec 2026 14:35:30 +0000
-From: Mark Brown <broonie@kernel.org>
-To: David Sterba <dsterba@suse.cz>
-Cc: David Sterba <dsterba@suse.com>, Filipe Manana <fdmanana@suse.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Melon Liu <melon1335@163.com>
-Subject: linux-next: manual merge of the btrfs tree with the btrfs-fixes tree
-Message-ID: <axwKMt2iLoUlr4yp@sirena.org.uk>
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=rK0WxhIY
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so704505f8f.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:35:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amarulasolutions.com; s=google; t=1796999738; x=1797604538; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jNUQOj/gNQ9ZcaFMvWgDIYtAvh1gFamRN0aj3XImEJU=;
+        b=rK0WxhIY0Owifvuzv3DOlHZsBEcE2O2iM/6NGyzimP8nJfzm5u1kbmJG3D4XFO37zK
+         DVXoYULK0wF+sfpMwxGHjI9qOVy9h/zRSmJh6BuDUYMSXHZyio0WidNtpf0wCk3sZHdl
+         8uT077/lH9BU+zKtiB1ZQVmCQTxiTGlL48wDk=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796999738; x=1797604538;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jNUQOj/gNQ9ZcaFMvWgDIYtAvh1gFamRN0aj3XImEJU=;
+        b=V+q8JHt9n7XFsOD2GP1MlEQMSIeyQ3IxBWjyyTnwIxzyCXWmrVa4QKa7dHQyrB+Aoy
+         wJ1yQKc9sHYact3hT4wkrDchQfIjD5LR2Qi84tiKEBhOXL0u/iDpXGxUKFo+YpIKaEFk
+         iMaZt5nNhY2At1eHxuiCKRTQ6lqaib9bH0iqG4LhYvlCaft4yrmgVWvAmCj1qwKQ+pBL
+         7tNXry7rUeQ7GGTE+oEnNo1DGo0kYbL00OqvHVcrqCPsDp3Kr8Nf/y9/WBM35f2s2UnU
+         HCJrBltzOv6IzjVQA6OhzOPnENvzexgQCXqTr3YZFEk/F173hSwLjM3jztzzCEzp7cj9
+         kd+Q==
+X-Forwarded-Encrypted: i=1; AL+hErG1+5K4UgLuGCPAJ+FYac9xhtpFkyK04GfB2TeTWCWqgTDK1It7iQQ4IgB+ebGBTuoes+m+1noppXaKgbo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGBhMcfVUTV68Ep33+ipG2R5N+F9irnhsILP16i9xPytQYMFpP8
+	TPB7lOfAwEHiVDhCcgia013OpXxscCyT+T1+6ac+sNF/LtEr1bozr4tdoET6DlQid5o=
+X-Gm-Gg: AZFdTZeBwiEm72RAPqnaeqYT+PjOGBNP+qqzH+2zO4gW8uXLLMlhiZ/SQOZXaocdlwg
+	MxB3dmSeLTWctZvq0Px6FV8qDFnzB4PEhhrkeTYLNMxmzEti4Su2DKZrYlT2UX2gv7TRrXeibp0
+	94MvUc0werDAvCoDYAqWJ7HGv4Y5Y0JRX0f6J+u3QeBffwVvMUDCBivMrgZw2Sy30qm70ZSRbeC
+	UOTHxUBqxGiGUCBjb5plpqPzet2NByFl3lkUfXZZfLuo3vT9o+AgJWcTNs2FIrly6Rgl0RAVcAg
+	EhQpSp42udm9mGyGxFGDOGfZDEKh2IgwA19Oa/11TPVkgYyBoME7DmlnYtLu2kXxQhsEKBIQuI4
+	m4ObN73HqKkvxurh6J5/jWZGONOeueWsYQA9hDyQXlU6hlVrdlDop0hCf3a5mHc/WF7gOp+F8dH
+	82YcgMUadvuD+4rTrV1UsmugAhO1sF101MSI2J4PqmVWmNmxvG4zrdR4glikKDz83rig2ma+84l
+	RA8LnnGfT8YG5NLjnuwyh2ihQ5FPUYvIUil1RnAsYzKmxdwpkh36KH/bBhSWOgAUnnyX4yFPSl9
+	W8LRfW/x00/jkFdyef8Ul17Lyt0dRhb2Ae9gF5NvpZBen18fkGwrwsVmdKclmDRwLaO3D/FDLzZ
+	urWJwNm2G5AhbXOsUXjMUh0GfO01Hm5n91cuQwUWa6lCpZDFeZv7G5GFl7HlNdJ+YsdGArNR43I
+	hMkejGctjY0j4lXoPOIUORTb7GY5itaw==
+X-Received: by 2002:a5d:5958:0:b0:4ad:5e91:8fcb with SMTP id ffacd0b85a97d-4e33dee8194mr3649539f8f.25.1796999737274;
+        Fri, 11 Dec 2026 06:35:37 -0800 (PST)
+Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-82-88-50-146.business.telecomitalia.it. [82.88.50.146])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341e7ab52sm6229904f8f.28.2026.12.11.06.35.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 06:35:36 -0800 (PST)
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+To: Maxime Ripard <mripard@kernel.org>
+Cc: linux-amarula@amarulasolutions.com,
+	michael@amarulasolutions.com,
+	=?UTF-8?q?M=C3=A0xim=20Pedraza=20Padilla?= <maximpedraza@gmail.com>,
+	simon.holesch@bshg.com,
+	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	David Airlie <airlied@gmail.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Inki Dae <inki.dae@samsung.com>,
+	Jagan Teki <jagan@amarulasolutions.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Marek Vasut <marex@denx.de>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Robert Foss <rfoss@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Simona Vetter <simona@ffwll.ch>,
+	Stefan Agner <stefan@agner.ch>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	dri-devel@lists.freedesktop.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH v3 0/6] drm: State readout for the i.MX8MN display pipeline
+Date: Fri, 11 Dec 2026 15:35:05 +0100
+Message-ID: <20261211143522.1625424-1-dario.binacchi@amarulasolutions.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,467 +122,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="3/UqmMEe9eaepfrx"
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+This series implements the hardware state readout [1] for the display
+pipeline of the i.MX8MN (LCDIF, Samsung DSIM, Synaptics R63353 panel),
+so that the splash screen shown by the bootloader stays on, without a
+modeset, until a client draws.
 
---3/UqmMEe9eaepfrx
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+The first patch adds the hook a panel needs to acquire its resources
+when it is found enabled, without being reset and initialized again.
+It is standalone and takes the place of the last patch of [1].
 
-Hi all,
+The series is based on [1] without its last patch, and on the fix of
+the panel reset polarity [2]. It needs [3] to keep the power domains
+of the display on, and a bootloader that sets up the pipeline as
+Linux does [4].
 
-Today's linux-next merge of the btrfs tree got a conflict in:
+Tested on i.MX8MN (BSH SMM S2 PRO).
 
-  fs/btrfs/reflink.c
+[1] https://lore.kernel.org/r/20261127-drm-state-readout-v10-0-0259582d45a8@kernel.org
+[2] https://lore.kernel.org/r/20261211135659.1610084-1-dario.binacchi@amarulasolutions.com
+[3] https://lore.kernel.org/r/20261122205136.138173-1-dario.binacchi@amarulasolutions.com
+[4] https://lore.kernel.org/r/20261207165536.1403238-1-dario.binacchi@amarulasolutions.com
 
-between commit:
+Changes in v3:
+- Rename the hook to atomic_sro_enable_resources
+- Make the patch standalone. It no longer depends on "drm/panel:
+  Prepare and enable panels read out as active"
+- Reword the comment on the rate of the clock
+- Drop the rounding of the mode clock
+- Rename the hook to atomic_sro_enable_resources
+- Rebase on the fix of the reset GPIO polarity
+- Request the reset GPIO deasserted at probe instead of as is
+- Drop the check of the reset line from the hook
+- Rebase on drm-misc-next and on the fix of the panel reset polarity
+- Make the panel hook patch standalone
 
-  5e41512e1134e ("btrfs: fix zeroing tail of copied inline extent when refl=
-inking")
+Changes in v2:
+- Rename the hook to sro_enable_resources
+- Call the hook from the panel bridge install state added by the
+  state readout series
+- Set the atomic_sro_install_state hook of the mode config helpers
+- Use drm_atomic_helper_sro_find_refresh_from_clk() for the mode
+  clock
+- Use drm_atomic_helper_sro_create_gem_dma_object() for the
+  framebuffer read out
+- Use drm_atomic_helper_plane_compare_state()
+- Update the atomic_sro_install_state hook to its new prototype
+- Save the mode read out from the hardware, as no mode_set is run and
+  the PLL is configured from it when the bridge is enabled again
+- Rename the hook to sro_enable_resources
+- Rebase on v10 of the state readout series
+- Drop "drm/bridge: Add atomic_sro_install_state hook", part of the
+  state readout series
+- Drop "drm/mxsfb: Switch to drm_mode_config_create_initial_state()",
+  merged in drm-misc-next
 
-=66rom the btrfs-fixes tree and commits:
+Dario Binacchi (6):
+  drm/panel: Add atomic_sro_enable_resources hook
+  drm/mxsfb: Use the bridge connector
+  drm/mxsfb: Stop the controller in hw_reset
+  drm/mxsfb: Implement hw state readout
+  drm/bridge: samsung-dsim: Implement hw state readout
+  drm/panel: synaptics-r63353: Support hw state readout
 
-  4fa7ebd271300 ("btrfs: fix zeroing tail of copied inline extent when refl=
-inking")
-  bc826cb393647 ("btrfs: fix deadlocks with transaction commit when cloning=
- inline extents")
+ drivers/gpu/drm/bridge/samsung-dsim.c         | 130 +++++-
+ drivers/gpu/drm/drm_panel.c                   |  23 ++
+ drivers/gpu/drm/mxsfb/Kconfig                 |   2 +
+ drivers/gpu/drm/mxsfb/mxsfb_drv.c             |  26 +-
+ drivers/gpu/drm/mxsfb/mxsfb_kms.c             | 369 +++++++++++++++++-
+ drivers/gpu/drm/mxsfb/mxsfb_regs.h            |   3 +
+ .../gpu/drm/panel/panel-synaptics-r63353.c    |  23 +-
+ include/drm/drm_panel.h                       |  10 +
+ 8 files changed, 557 insertions(+), 29 deletions(-)
 
-=66rom the btrfs tree.
+---
+base-commit: 973326bb9e75dd0eabf6a860b3eb61c09d50f5e5
+branch: bsh-sro-rfc
 
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
+-- 
+2.43.0
 
-diff --combined fs/btrfs/reflink.c
-index cc3e9d24a6562,7576107e81284..0000000000000
---- a/fs/btrfs/reflink.c
-+++ b/fs/btrfs/reflink.c
-@@@ -58,7 -58,8 +58,8 @@@ static int copy_inline_to_page(struct b
-  			       char *inline_data,
-  			       const u64 size,
-  			       const u64 datal,
-- 			       const u8 comp_type)
-+ 			       const u8 comp_type,
-+ 			       struct btrfs_trans_handle **trans_out)
-  {
-  	struct btrfs_fs_info *fs_info =3D inode->root->fs_info;
-  	const u32 block_size =3D fs_info->sectorsize;
-@@@ -84,6 -85,26 +85,26 @@@
-  	if (ret)
-  		goto out;
- =20
-+ 	/*
-+ 	 * Start the transaction before creating and dirtying the folio. Otherwi=
-se,
-+ 	 * btrfs_start_transaction() could wait for a transaction commit while
-+ 	 * flushoncommit writeback waits for the destination range locked by the
-+ 	 * caller.
-+ 	 *
-+ 	 * This ordering also prevents transaction space reservation from trigge=
-ring
-+ 	 * data async reclaim after the folio has been dirtied. btrfs_clone()
-+ 	 * returns after copying the inline extent to a folio, so its caller can
-+ 	 * unlock the range and flush the folio before cloning the remaining ran=
-ge.
-+ 	 *
-+ 	 * 1 unit to update the inode item.
-+ 	 */
-+ 	*trans_out =3D btrfs_start_transaction(inode->root, 1);
-+ 	if (IS_ERR(*trans_out)) {
-+ 		ret =3D PTR_ERR(*trans_out);
-+ 		*trans_out =3D NULL;
-+ 		goto out_unlock;
-+ 	}
-+=20
-  	folio =3D __filemap_get_folio(mapping, file_offset >> PAGE_SHIFT,
-  					FGP_LOCK | FGP_ACCESSED | FGP_CREAT,
-  					btrfs_alloc_write_mask(mapping));
-@@@ -101,15 -122,8 +122,8 @@@
-  		goto out_unlock;
- =20
-  	/*
-- 	 * After dirtying the page our caller will need to start a transaction,
-- 	 * and if we are low on metadata free space, that can cause flushing of
-- 	 * delalloc for all inodes in order to get metadata space released.
-- 	 * However we are holding the range locked for the whole duration of
-- 	 * the clone/dedupe operation, so we may deadlock if that happens and no
-- 	 * other task releases enough space. So mark this inode as not being
-- 	 * possible to flush to avoid such deadlock. We will clear that flag
-- 	 * when we finish cloning all extents, since a transaction is started
-- 	 * after finding each extent to clone.
-+ 	 * Prevent data async reclaim from flushing this inode while the destina=
-tion
-+ 	 * range is locked. The flag is cleared when btrfs_clone() returns.
-  	 */
-  	set_bit(BTRFS_INODE_NO_DELALLOC_FLUSH, &inode->runtime_flags);
- =20
-@@@ -157,16 -171,29 +171,29 @@@
-  		folio_zero_range(folio, foffset, zero_len);
-  	}
- =20
-+ 	/*
-+ 	 * A transaction commit may start writeback before all extwriters have
-+ 	 * left the transaction. Update i_size while the folio is still locked
-+ 	 * and before marking it dirty, so that writeback cannot treat it as
-+ 	 * being beyond EOF.
-+ 	 */
-+ 	if (file_offset + datal > i_size_read(&inode->vfs_inode))
-+ 		i_size_write(&inode->vfs_inode, file_offset + datal);
-+=20
-  	btrfs_folio_set_uptodate(fs_info, folio, file_offset, block_size);
-  	btrfs_folio_set_dirty(fs_info, folio, file_offset, block_size);
-  out_unlock:
-- 	if (!IS_ERR(folio)) {
-+ 	if (!IS_ERR_OR_NULL(folio)) {
-  		folio_unlock(folio);
-  		folio_put(folio);
-  	}
-  	if (ret)
-  		btrfs_delalloc_release_space(inode, data_reserved, file_offset,
-  					     block_size, true);
-+ 	if (ret && *trans_out) {
-+ 		btrfs_end_transaction(*trans_out);
-+ 		*trans_out =3D NULL;
-+ 	}
-  	btrfs_delalloc_release_extents(inode, block_size);
-  out:
-  	extent_changeset_free(data_reserved);
-@@@ -187,7 -214,8 +214,8 @@@ static int clone_copy_inline_extent(str
-  				    const u64 size,
-  				    const u8 comp_type,
-  				    char *inline_data,
-- 				    struct btrfs_trans_handle **trans_out)
-+ 				    struct btrfs_trans_handle **trans_out,
-+ 				    bool *copied_inline_to_page)
-  {
-  	struct btrfs_root *root =3D inode->root;
-  	struct btrfs_fs_info *fs_info =3D root->fs_info;
-@@@ -197,12 -225,12 +225,12 @@@
-  	struct btrfs_drop_extents_args drop_args =3D { 0 };
-  	int ret;
-  	struct btrfs_key key;
-- 	bool copied_inline_to_page =3D false;
- =20
-  	if (new_key->offset > 0) {
-  		ret =3D copy_inline_to_page(inode, new_key->offset,
-- 					  inline_data, size, datal, comp_type);
-- 		copied_inline_to_page =3D (ret =3D=3D 0);
-+ 					  inline_data, size, datal, comp_type,
-+ 					  &trans);
-+ 		*copied_inline_to_page =3D (ret =3D=3D 0);
-  		goto out;
-  	}
- =20
-@@@ -307,73 -335,6 +335,6 @@@ copy_inline_extent
-  	if (unlikely(ret))
-  		btrfs_abort_transaction(trans, ret);
-  out:
-- 	if (!ret && !trans) {
-- 		if (copied_inline_to_page &&
-- 		    new_key->offset + datal > i_size_read(&inode->vfs_inode)) {
-- 			/*
-- 			 * If we copied the inline extent data to a page/folio
-- 			 * beyond the i_size of the destination inode, then we
-- 			 * need to increase the i_size before we start a
-- 			 * transaction to update the inode item. This is to
-- 			 * prevent a deadlock when the flushoncommit mount
-- 			 * option is used, which happens like this:
-- 			 *
-- 			 * 1) Task A clones an inline extent from inode X to an
-- 			 *    offset of inode Y that is beyond Y's current
-- 			 *    i_size. This means we copied the inline extent's
-- 			 *    data to a folio of inode Y that is beyond its EOF,
-- 			 *    using the call above to copy_inline_to_page();
-- 			 *
-- 			 * 2) Task B starts a transaction commit and calls
-- 			 *    btrfs_start_delalloc_flush() to flush delalloc;
-- 			 *
-- 			 * 3) The delalloc flushing sees the new dirty folio of
-- 			 *    inode Y and when it attempts to flush it, it ends
-- 			 *    up at extent_writepage() and sees that the offset
-- 			 *    of the folio is beyond the i_size of inode Y, so
-- 			 *    it attempts to invalidate the folio by calling
-- 			 *    folio_invalidate(), which ends up at btrfs' folio
-- 			 *    invalidate callback - btrfs_invalidate_folio().
-- 			 *    There it tries to lock the folio's range in inode
-- 			 *    Y's extent io tree, but it blocks since it's
-- 			 *    currently locked by task A - during reflink we
-- 			 *    lock the inodes and the source and destination
-- 			 *    ranges after flushing all delalloc and waiting for
-- 			 *    ordered extent completion - after that we don't
-- 			 *    expect to have dirty folios in the ranges, the
-- 			 *    exception is if we have to copy an inline extent's
-- 			 *    data (because the destination offset is not zero);
-- 			 *
-- 			 * 4) Task A then does the 'goto out' below and attempts
-- 			 *    to start a transaction to update the inode item,
-- 			 *    and then it's blocked since the current
-- 			 *    transaction is in the TRANS_STATE_COMMIT_START
-- 			 *    state. Therefore task A has to wait for the
-- 			 *    current transaction to become unblocked (its
-- 			 *    state >=3D TRANS_STATE_UNBLOCKED).
-- 			 *
-- 			 * This leads to a deadlock - the task committing the
-- 			 * transaction waiting for the delalloc flushing which
-- 			 * is blocked during folio invalidation on the inode's
-- 			 * extent lock and the reflink task waiting for the
-- 			 * current transaction to be unblocked so that it can
-- 			 * start a new one to update the inode item (while
-- 			 * holding the extent lock).
-- 			 */
-- 			i_size_write(&inode->vfs_inode, new_key->offset + datal);
-- 		}
-- 		/*
-- 		 * No transaction here means we copied the inline extent into a
-- 		 * page of the destination inode.
-- 		 *
-- 		 * 1 unit to update inode item
-- 		 */
-- 		trans =3D btrfs_start_transaction(root, 1);
-- 		if (IS_ERR(trans)) {
-- 			ret =3D PTR_ERR(trans);
-- 			trans =3D NULL;
-- 		}
-- 	}
-  	if (ret && trans)
-  		btrfs_end_transaction(trans);
-  	if (!ret)
-@@@ -393,8 -354,8 +354,8 @@@ copy_to_page
-  	btrfs_release_path(path);
- =20
-  	ret =3D copy_inline_to_page(inode, new_key->offset,
-- 				  inline_data, size, datal, comp_type);
-- 	copied_inline_to_page =3D (ret =3D=3D 0);
-+ 				  inline_data, size, datal, comp_type, &trans);
-+ 	*copied_inline_to_page =3D (ret =3D=3D 0);
- =20
-  	goto out;
-  }
-@@@ -409,10 -370,14 +370,14 @@@
-   * @olen_aligned:    Block-aligned value of olen
-   * @destoff:         Offset within @inode to start clone
-   * @no_time_update:  Whether to update mtime/ctime on the target inode
-+  * @inline_end:      Set to the sector-aligned destination end offset if =
-inline
-+  *                   data was copied to a folio, otherwise set to 0. On s=
-uccess,
-+  *                   the caller must unlock and flush that range before c=
-loning
-+  *                   any remaining range.
-   */
-  static int btrfs_clone(struct btrfs_inode *src, struct btrfs_inode *inode,
-  		       const u64 off, const u64 olen, const u64 olen_aligned,
-- 		       const u64 destoff, bool no_time_update)
-+ 		       const u64 destoff, bool no_time_update, u64 *inline_end)
-  {
-  	struct btrfs_fs_info *fs_info =3D inode->root->fs_info;
-  	BTRFS_PATH_AUTO_FREE(path);
-@@@ -427,6 -392,8 +392,8 @@@
-  	u64 last_dest_end =3D destoff;
-  	u64 prev_extent_end =3D off;
- =20
-+ 	*inline_end =3D 0;
-+=20
-  	ret =3D -ENOMEM;
-  	buf =3D kvmalloc(fs_info->nodesize, GFP_KERNEL);
-  	if (!buf)
-@@@ -452,6 -419,7 +419,7 @@@
-  		u64 datao =3D 0, datal =3D 0;
-  		u8 comp;
-  		u64 drop_start;
-+ 		bool copied_inline_to_page =3D false;
- =20
-  		/* Note the key will change type as we walk through the tree */
-  		ret =3D btrfs_search_slot(NULL, src->root, &key, path, 0, 0);
-@@@ -573,10 -541,9 +541,9 @@@ process_slot
-  			clone_info.file_offset =3D new_key.offset;
-  			clone_info.extent_buf =3D buf;
-  			clone_info.is_new_extent =3D false;
-- 			clone_info.update_times =3D !no_time_update;
-  			ret =3D btrfs_replace_file_extents(inode, path,
-  					drop_start, new_key.offset + datal - 1,
-- 					&clone_info, &trans);
-+ 					&clone_info, !no_time_update, &trans);
-  			if (ret)
-  				goto out;
-  		} else {
-@@@ -600,7 -567,8 +567,8 @@@
- =20
-  			ret =3D clone_copy_inline_extent(inode, path, &new_key,
-  						       drop_start, datal, size,
-- 						       comp, buf, &trans);
-+ 						       comp, buf, &trans,
-+ 						       &copied_inline_to_page);
-  			if (ret)
-  				goto out;
-  		}
-@@@ -631,6 -599,11 +599,11 @@@
-  						destoff, olen, no_time_update);
-  		if (ret)
-  			goto out;
-+ 		/* Do not start another transaction with the dirty range locked. */
-+ 		if (copied_inline_to_page) {
-+ 			*inline_end =3D last_dest_end;
-+ 			goto out;
-+ 		}
-  		if (new_key.offset + datal >=3D destoff + len)
-  			break;
- =20
-@@@ -673,7 -646,8 +646,8 @@@
-  			btrfs_set_inode_full_sync(inode);
- =20
-  		ret =3D btrfs_replace_file_extents(inode, path,
-- 				last_dest_end, destoff + len - 1, NULL, &trans);
-+ 				last_dest_end, destoff + len - 1, NULL,
-+ 				!no_time_update, &trans);
-  		if (ret)
-  			goto out;
- =20
-@@@ -687,6 -661,60 +661,60 @@@ out
-  	return ret;
-  }
- =20
-+ static int btrfs_clone_range(struct btrfs_inode *src, struct btrfs_inode =
-*inode,
-+ 			     u64 off, u64 olen, u64 olen_aligned, u64 destoff,
-+ 			     bool no_time_update)
-+ {
-+ 	struct extent_state *cached_state =3D NULL;
-+ 	const u32 bs =3D inode->root->fs_info->sectorsize;
-+ 	const u64 end =3D round_up(destoff + olen_aligned, bs) - 1;
-+=20
-+ 	while (1) {
-+ 		u64 inline_end;
-+ 		u64 cloned;
-+ 		int ret;
-+=20
-+ 		/*
-+ 		 * Lock destination range to serialize with concurrent readahead(), and
-+ 		 * we are safe from concurrency with relocation of source extents
-+ 		 * because we have already locked the inode's i_mmap_lock in exclusive
-+ 		 * mode.
-+ 		 */
-+ 		btrfs_lock_extent(&inode->io_tree, destoff, end, &cached_state);
-+ 		ret =3D btrfs_clone(src, inode, off, olen, olen_aligned, destoff,
-+ 				  no_time_update, &inline_end);
-+ 		btrfs_unlock_extent(&inode->io_tree, destoff, end, &cached_state);
-+ 		if (ret || inline_end =3D=3D 0 || inline_end =3D=3D end + 1)
-+ 			return ret;
-+=20
-+ 		/*
-+ 		 * Flush the folio containing the cloned inline data and wait for
-+ 		 * ordered extent completion before processing later extents or holes.
-+ 		 * Otherwise a transaction commit could persist those extents beyond
-+ 		 * a gap in the file extent tree.
-+ 		 *
-+ 		 * Writeback needs to lock the dirty folio's range, so release the enti=
-re
-+ 		 * destination range lock before flushing it. The inode and i_mmap locks
-+ 		 * remain held while we flush and clone the rest.
-+ 		 *
-+ 		 * Unlocking the range and flushing the dirty folio also avoids
-+ 		 * deadlocks with flushoncommit or data async reclaim when starting
-+ 		 * transactions to clone the remaining range.
-+ 		 */
-+ 		cloned =3D inline_end - destoff;
-+ 		ret =3D btrfs_wait_ordered_range(inode, destoff, cloned);
-+ 		if (ret)
-+ 			return ret;
-+ 		if (fatal_signal_pending(current))
-+ 			return -EINTR;
-+=20
-+ 		off +=3D cloned;
-+ 		olen -=3D cloned;
-+ 		olen_aligned -=3D cloned;
-+ 		destoff =3D inline_end;
-+ 	}
-+ }
-+=20
-  static void btrfs_double_mmap_lock(struct btrfs_inode *inode1, struct btr=
-fs_inode *inode2)
-  {
-  	if (inode1 < inode2)
-@@@ -704,21 -732,11 +732,11 @@@ static void btrfs_double_mmap_unlock(st
-  static int btrfs_extent_same_range(struct btrfs_inode *src, u64 loff, u64=
- len,
-  				   struct btrfs_inode *dst, u64 dst_loff)
-  {
-- 	struct extent_state *cached_state =3D NULL;
-  	struct btrfs_fs_info *fs_info =3D src->root->fs_info;
-  	const u32 bs =3D fs_info->sectorsize;
-- 	const u64 end =3D round_up(dst_loff + len, bs) - 1;
-  	int ret;
- =20
-- 	/*
-- 	 * Lock destination range to serialize with concurrent readahead(), and
-- 	 * we are safe from concurrency with relocation of source extents
-- 	 * because we have already locked the inode's i_mmap_lock in exclusive
-- 	 * mode.
-- 	 */
-- 	btrfs_lock_extent(&dst->io_tree, dst_loff, end, &cached_state);
-- 	ret =3D btrfs_clone(src, dst, loff, len, ALIGN(len, bs), dst_loff, true);
-- 	btrfs_unlock_extent(&dst->io_tree, dst_loff, end, &cached_state);
-+ 	ret =3D btrfs_clone_range(src, dst, loff, len, ALIGN(len, bs), dst_loff,=
- true);
- =20
-  	btrfs_btree_balance_dirty(fs_info);
- =20
-@@@ -770,7 -788,6 +788,6 @@@ out
-  static noinline int btrfs_clone_files(struct file *file, struct file *fil=
-e_src,
-  					u64 off, u64 olen, u64 destoff)
-  {
-- 	struct extent_state *cached_state =3D NULL;
-  	struct btrfs_inode *inode =3D BTRFS_I(file_inode(file));
-  	struct btrfs_inode *src =3D BTRFS_I(file_inode(file_src));
-  	struct btrfs_fs_info *fs_info =3D inode->root->fs_info;
-@@@ -810,16 -827,8 +827,8 @@@
-  			return ret;
-  	}
- =20
-- 	/*
-- 	 * Lock destination range to serialize with concurrent readahead(), and
-- 	 * we are safe from concurrency with relocation of source extents
-- 	 * because we have already locked the inode's i_mmap_lock in exclusive
-- 	 * mode.
-- 	 */
-- 	end =3D round_up(destoff + len, bs) - 1;
-- 	btrfs_lock_extent(&inode->io_tree, destoff, end, &cached_state);
-- 	ret =3D btrfs_clone(src, inode, off, olen, len, destoff, false);
-- 	btrfs_unlock_extent(&inode->io_tree, destoff, end, &cached_state);
-+ 	ret =3D btrfs_clone_range(src, inode, off, olen, len, destoff,
-+ 				!btrfs_should_update_cmtime(file));
-  	if (ret < 0)
-  		return ret;
- =20
-@@@ -841,6 -850,7 +850,7 @@@
-  	 * Invalidate page cache so that future reads will see the cloned data
-  	 * immediately and not the previous data.
-  	 */
-+ 	end =3D round_up(destoff + len, bs) - 1;
-  	ret =3D filemap_invalidate_inode(&inode->vfs_inode, false, destoff, end);
-  	if (ret < 0)
-  		return ret;
-
---3/UqmMEe9eaepfrx
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmscCjEACgkQJNaLcl1U
-h9BJFQf/TpVencEFVXuklojkrUTiKmls/dccDdyTv6ZmW9XcGXmgPcbo2Xsnx3jl
-Ez70MBS7GPTU4GgHjBLxsdDW5y2YWQRgZSv59eUpAdN6F0qRnXqjHY7YYBFaAsZU
-9UCDDcxtOnxmyJowh5taj4Kd+IwdfPJODqH4jX4yAdZvsx93Ip2yir6J8n7oCvwM
-OxfFARqYVaDPL6209x4qBdYPvbl8hhAV5s1I3hUQwvlCukHtQz+M+LrNLuAWOxT3
-f+aDl6CRH82AYtEBv/SVkit7PvsHyj5p9LDzq8PqOHVlZMedXB4fO6n/9wstvBgX
-UCCiiwnm2lg+oAjS5cqteNTTNdFJ3g==
-=eGOz
------END PGP SIGNATURE-----
-
---3/UqmMEe9eaepfrx--
