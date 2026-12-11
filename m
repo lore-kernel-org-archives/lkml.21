@@ -1,96 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797020871;
-	b=TivuV5H10tnDaTgd1BaTi9mAgmo6F1SXwI3bpAj2EzhnjmfoIz1J77xhLLRXbuBB6VjF
-	 4I/2e6sRRgNfYn0ArUmhiVmjDZDjHCy2P4RrPleV2wMvGAp5rds1lekUasibn0OCSU23p
-	 h38UJ7DQCYJMd4i9HicfsJ3fkyPrBBtl4le7s6REsZukKWb0eGzNczBFI6XiFtjsp02+w
-	 CYwa7CVVOhqMbTmQKZR3p+g08zjXtLdjEJAUHX+XOAdMD3to34xWZTXQdq7UpS10fvE+Y
-	 nrVL5W9MEDvh9hbXV2GTv5qfSlV7RL6zYisPrksoz3nnPdGONm+dq7QVUt7XWXZ5hwg==
+	t=1797020878;
+	b=A7WDynYmNN/zJjDyQH9IdvpT+bnu38aIzs6XfGQOUFEftQdMDygBUs89Z1t6lqVmEB1q
+	 bmSPGht1EEWWRS+Q3pkmrRnKcWLcJP0RXTUwDZr4/VaKITeom2zSPSQq00U3tYdj3SS97
+	 Psw7LZkSBVqk5XhDIs+tTnvDa4ro01u2K0DiLv3NigiB6ck4MjhqB1fPIHkTrYPvflTto
+	 0Vv0DcfHdNE9XQ8bdGDbK18GNZSFBqfFrJb2Nm5/4F2VuGFKCBi8mPOL1uB8XhLhmh2qS
+	 uNjjTPSszavROsGvRDJPOAwLkQBd/+Fpjm2qJhsLXqicagZ6I+QMfNDsD8X4Ga6pm1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797020871;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797020878;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=az1j9WIGwOxBR+QfKjJTZJBhJ5Iyuv1r2qc8TaEvmH8=;
-	b=0Vaf8FTeARpSJvGBJUAMXw/w1EbBJO+9qJx7G4EhNOSePok+iWIsAkl13fckbbvCCb4R
-	 4wUEMxjrCvtxJQ9H+w4W05hgZoBs8LEoXsQHlfjAw9ttKpFoXlfahNLcXJrjlCeTjsr/S
-	 UDdGnJJgHgeCd5ayC7RqOfF83mulMCVvYQO2mgjuVLKDBpcL5XO4uz06H27umTCyYVbXN
-	 LBY9Pf8lCauYwX5dNoDi/ZDCv4uBSileY0SKZpCaj2MTtzMbPseQNV/DA9A3ftpHCnwC1
-	 zT5Pz++5cxDMywLCLimBcCrWTOkG37y7R1+7pNGzG9+gyVlj1AlelwVy/A9PH16NZpw==
+	bh=yZBBmHQWbK2n8Pi2YYztV0Q8IXQ7ShuXUecmL4GYwrU=;
+	b=AdBXEMQKKfdi9WHIpJQCiCr0QKZhJCDRE9IdGUmSZuyma89iQNrLtyLTs4dGe0NpAvNF
+	 ECoYJKuWaq7l56lH7A2U5JJDDE1HQRRCZDSNril25ZuNgKQLDNZEj7QDowFnZ/dzze7Ta
+	 bID5JlzRLoOP3j5VFBdvNPH/yBFstbgmAT+/XlwujoFIu9FFUjB4Gvlhn9gdqlzYwPp0j
+	 sn1COHwuZR9a8kEeBQtbDEFMZKEy90mhg86dmBjaJkB2AUZ+FqXiGwVYFgGW8OjiH4rkL
+	 gtgc5yYl1lSg3ZQxWxRnNwK7iI09xV0LBbckH3bkpk3FzjNZEJx83cbrmr0yURkjwlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RGfkKNll;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yjp26Pva;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9189D606A330
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:27:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9189D606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6E59606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:27:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6E59606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RGfkKNll
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1397a4855beso250945c88.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:27:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yjp26Pva
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-3874e580e2cso234268eec.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:27:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797020871; x=1797625671; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797020877; x=1797625677; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=az1j9WIGwOxBR+QfKjJTZJBhJ5Iyuv1r2qc8TaEvmH8=;
-        b=RGfkKNllkDWV1Vy5pY3HgNnGEE4iPG9jcW7clqgVwpSoRRGAYbUmj8JmYsdf59u8GE
-         7xsi2k9RP24wVsElRJNHdWGbIi/C3HzuarcpoF4kwcAFF7A/zMVp2yuc2ZQVIeXvAR/z
-         Zw6nzwnn8TmNSdU6wNBLxwRT/GG3lEzlfcgC/IYPMsbY5sOa/wZw3OgS2qPjrfxsdC9E
-         LYS1ioMCg3GTHGJyJikGwNHZhi1sVdUraU9AQh1KFR227DU64VKriJUnEroP5Czsdu/e
-         Am8QjYxHhBwV89TDdVHYQHLynpmRU10fnDQsilzPJGy80YVsw7dTXvRyvEB1I5H+j6ff
-         nJbw==
+        bh=yZBBmHQWbK2n8Pi2YYztV0Q8IXQ7ShuXUecmL4GYwrU=;
+        b=yjp26PvaTvKp0qD7g5X/EwNXd0s7ibDp/wzFMObDE2ziTO3lvx7D1Q5eKQrV+94Eck
+         o/VWC6ngv7AHQfhch1F7vnZXpaVcKSx/j67PAy5OjYpbo/nB8jTrcEDK021ncSnEcgE9
+         HrKm/MTsMlQpDzbm+kULVqnRFChQiolYTBrlaySGZz1t8KoOEq97TXbk+e0gtiN/0gp/
+         /Aw2RgY0PVaGoHuqf2gLojRhRf3s1nAeEUsr6qrT+bphVSnMszv1tipM4lozooatm7u2
+         GETnvda6STjdDt+AU0DaGFwiLXnnb0Q478NxNPFM33Vy2FdMs2FiPVptjmNVPmT/ZHxs
+         usUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797020871; x=1797625671;
+        d=1e100.net; s=20260707; t=1797020877; x=1797625677;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=az1j9WIGwOxBR+QfKjJTZJBhJ5Iyuv1r2qc8TaEvmH8=;
-        b=x+KzkY26mNrcHHBVV7SyCEcW2Fa4pdTgLO8jh2x13PJVOOjLmivObp/FEaztQKXAWw
-         Rom3G98Y3yI1lWVbH4gH7v5YItVtquKjFxoi/o8XVMNCLA901anmBa7pg2xK3XEU7jhP
-         18QzuocYRIZiAcKsUwPph6owDO4vLTMo0JDVY/XnLbWicEHU1kD2+9WMI5HvbQSqTf6+
-         AKsm+YK2e+ezWZhfNyiZud4nYHhdrxpumvKVf/OaxEg1A9U2j8kJXBxYUQTQwd7Pb9oT
-         lB5EOSEkjb2HVJGwj4P9hhcJ0c7cpmTPnp9SXsxV6ieJhVqf7D34TUjs6sI7rq5IkN4G
-         Hf1g==
-X-Forwarded-Encrypted: i=1; AL+hErHd7eWs0ulDw3beYCHI4zHNno1EyR5Bs9BDbxws7rJzcA8U4KK21JLn/i8EoQq/sdRmXVoXVkL0aRwYLE8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPto2LKNVyoB9Z4n3P7wFgMygs4qXJfPQpybITFqNZKZTFXRT9
-	ZP4nCCSXHC8wMy62fxeLwtNhpEbIkJoxTLJ6JWdxDBOY5Si0imER1Hm+
-X-Gm-Gg: AZFdTZfj/O+JUNqM/CzvhEgad77OtlrvgUpQa75sQy6jnsJ4ci08sU2wIyARjptT/du
-	MhOcXVA66K2XhRM6IqdVcywZ9wy4yoXBNhgsLqljuS67B/PyuoZh4cpQbGX7rGUuRclPsrSxmDq
-	q8FMnvzLfte/TZY5/UpP0Hl666Ri4yKATjfA3j//oG/ECpR8hBjpbe/SQv1ShbUcoWSXlja+0z/
-	FyXllxI/fUT7jhGzZXfRRwQSxNd/jOg+D17+4/4Ih+S5MoHdZd4xZbXfdO+oZOwBB/pIrZh4UXE
-	3KSqWrl1+jBWMtKpvnkh6dqKdoZ3BE3ZWVq5qDTBuAybCf/MbzHp/H/s68xJAdiY5C6ICYa1p5u
-	rE0SWm5EXjbQPIkjsEk7SFzo9WzOvLGgsXKF1YuF3HjFdU1drE6yYn/uV58/FrTsGia1j8J955P
-	Cor+PfhRtnZ5AMWo1vMHnSvWp5Kd2/JDLKvVKgcDavoMQRpCJI2UoohSOcG2EUwiOSyiegDBZzQ
-	SkZZXRWHj6g/iK/hTqzi3+uodaKTICMzD6zPBfJzoki+uti0N014T+JTJ+kDl8jYBBFUPU+gl3I
-	o6WJ+nYxt1uYDMEf6808OhJovvUS3fqTce7RQE1zq9xYMA8BRUoZsVbNn+4KCGxmDKIi8OXLbaX
-	TbNwtJ+dAqpd9UdfDu9QeL7zaiIYGVukc4TVCeMxrciTxfpBV4W5P43eUVPJjNUfTdsRAVkFvN2
-	RO3WNoaUrFGEo=
-X-Received: by 2002:a05:7300:828a:b0:36d:cd5d:d809 with SMTP id 5a478bee46e88-389f47d1e9bmr125499eec.1.1797020870438;
-        Fri, 11 Dec 2026 12:27:50 -0800 (PST)
+        bh=yZBBmHQWbK2n8Pi2YYztV0Q8IXQ7ShuXUecmL4GYwrU=;
+        b=Vu9dwWANJBq9gJNVgvG6mbKQZByprTXoUsPWdbxdGTKuIs92kw4eLkWEjhwUmR27Bh
+         3EInVkMXm9AYVNUaPQX2qqiYS2FCcjEGJem7HHG3yqFE/HuycngFUYVfwsa7Dhu8ppR+
+         M0puNGD20LWGmQ0kZf4qQiSCXEDxjq/BBnzNNK+pT+BE0+sBJ/bY/VgGSoCv8zfSHgOZ
+         kjh8JMt/JhG7FkPfEU92WHEOJg17z3q6qdG7HPzdJG+wx0kb0eikwyu3hstImAtBt5ep
+         z0cvR2XK09f8bhoD5X7c4YZiqJ2Fdaz5b7EenqJHqQxBZwtOR0Wo7nIKSuOa67k3RRfw
+         LtiQ==
+X-Forwarded-Encrypted: i=1; AL+hErHY166UajLIMa5HdZZT8TYTkDRTr61omvjPDebsstwxxO+MoCzBsxHLfcrIhQDQQG0B28S5oGfWxbcu8KQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8jB9TATmlCnr+kCSFs8xtl+WTsqzLZBammoXJ4IFBKtbm6i6Cb
+	ZC3fo5TD3YPbfwNXqBd1gAG/NFtk+u9EDZVXsAjg1oxDwRr+rP8xWj/H
+X-Gm-Gg: AZFdTZdnUM8TEtFs9YZrcRHswSiUlMYOdhBkiy3Sqn0UI8gu4JN0opHdxC1/Xz7ico3
+	pzAU3DQ+6WISeQ+pPIGS2MbzT8a4bUJMN8SlaBC4vhnTV2TxVfv6c94AG8rWQgXvLxwXEAqj3m4
+	/erFcq1AZm2/BfvwKzPkOVSTE/o8A8JYeHN5JAZ/WdBexjGwpfbFM+g9PuDTfk+KehJppJiVFhX
+	IHu/leTXB2K858BX8Lk1hw9EQokG3EmhozSgpAkdrIbEMldQFDGQZDEiBcN9JE1Tq+8jq0QeBA7
+	mXkFDMi8SFUlxgQ+pfgX+OIf29VPdH/wkUbW/0j+DkDXq44oXvFdT3iNjl9QrqZZPu4JVQ7eouJ
+	5S8Zb/AOUrpQHq1TppVhl2q14QvKE0Lk5PvHnng0CVk8cOi6JRtc6Teaf6SHS4odTrAlRYuLtW1
+	NcH+YOdTvn/gNuSCFGxWWpRPNnTCzgLGMFsjaKbXDMT4uIYmKLw+WCX0ze1Wgeg1Pz3N/m58UUO
+	EM0tS4k+LZxDkSOzIx4w6ZHsaFuLELHbtz/bgQSfyktOLDgg3OvDuix/hqh6FbORN39vraX8Id+
+	VqpAS421pHs0U8rS5VqzeCCNHRUk9trJuZVaOWMbL64RvQFITd9JRVM0oHDMMQJPBFgMLynCwro
+	QZ9KX19uWrKrj1uEN//GRuCqv9+x3m0+P4pWJnNeocxvSXGvF0AcPUo5625nVnCfhjpEOarFKtu
+	G4Dc4fLPRmoA==
+X-Received: by 2002:a05:7301:f02:b0:387:556f:93a6 with SMTP id 5a478bee46e88-389ea6230bdmr2762020eec.1.1797020876742;
+        Fri, 11 Dec 2026 12:27:56 -0800 (PST)
 Received: from localhost.localdomain ([2409:40c4:5c:8fde:4ca4:e194:67b3:5556])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f391737fsm1033362eec.13.2026.12.11.12.27.47
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f36e2ac1sm850913eec.1.2026.12.11.12.27.54
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 12:27:50 -0800 (PST)
+        Fri, 11 Dec 2026 12:27:56 -0800 (PST)
 From: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-To: lucas.p.stankus@gmail.com,
-	jic23@kernel.org
-Cc: dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	andy@kernel.org,
-	linux-iio@vger.kernel.org,
+To: linux@roeck-us.net
+Cc: clabbe.montjoie@gmail.com,
+	linux-hwmon@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Subject: [PATCH] iio: accel: adxl313: fix out-of-bounds read of sampling_frequency
-Date: Sat, 12 Dec 2026 01:57:43 +0530
-Message-ID: <20261211202743.72134-1-ayushkumar2.0ds@gmail.com>
+Subject: [PATCH] hwmon: (adm1029) fix out-of-bounds read of fan_div in fan_show()
+Date: Sat, 12 Dec 2026 01:57:51 +0530
+Message-ID: <20261211202751.72157-1-ayushkumar2.0ds@gmail.com>
 X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -103,49 +100,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-adxl313_read_raw() subtracts ADXL313_RATE_BASE (6) from the 4-bit rate
-field of BW_RATE and uses the result to index adxl313_odr_freqs[],
-whose first row is rate code 6. A chip whose rate code is 0 to 5 sends
-a read of sampling_frequency before the start of the table (6.8 line
-numbers):
+fan1_min and fan2_min are fan_show() attributes with index 2 and 3,
+which fan_show() uses for data->fan[], a 4-entry array, and also for
+data->fan_div[], which has 2 entries and is the last member of
+struct adm1029_data. Every read of fan1_min or fan2_min with a fan
+reading other than 0 or 255 reads past the end of the driver's data:
 
-  UBSAN: array-index-out-of-bounds in drivers/iio/accel/adxl313_core.c:291:27
-  index -3 is out of range for type 'int [10][2]'
+  UBSAN: array-index-out-of-bounds in drivers/hwmon/adm1029.c:175:20
+  index 2 is out of range for type 'u8 [2]'
 
-and sysfs reports whatever precedes it.
+and computes the minimum with whatever follows the struct as its
+divisor.
 
-Return -EINVAL for a rate code below the table.
+The minimums use the divisor of their fan: take fan_div[] modulo its
+size.
 
 Found by running the driver against random register contents with
 UBSAN enabled.
 
-Tested on Linux 6.8 with a simulated chip, with and without the fix:
-the file now fails with -EINVAL for those rate codes and UBSAN stays
-quiet. Not tested on hardware.
+Tested with the same change on Linux 6.8 against a simulated chip, with
+and without it: UBSAN stays quiet and both minimums are read back. Not
+tested on hardware.
 
 The patch was written with the help of an AI coding assistant (Claude),
 which also found the bug with a test harness that runs the driver's
 own source against simulated chips.
 
-Fixes: 636d44633039 ("iio: accel: Add driver support for ADXL313")
+Fixes: cae2caae7825 ("hwmon: New driver for the Analog Devices ADM1029")
 Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
 ---
- drivers/iio/accel/adxl313_core.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/hwmon/adm1029.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/iio/accel/adxl313_core.c b/drivers/iio/accel/adxl313_core.c
-index 6dc918c4a..d9483f57d 100644
---- a/drivers/iio/accel/adxl313_core.c
-+++ b/drivers/iio/accel/adxl313_core.c
-@@ -648,6 +648,8 @@ static int adxl313_read_raw(struct iio_dev *indio_dev,
- 			return ret;
+diff --git a/drivers/hwmon/adm1029.c b/drivers/hwmon/adm1029.c
+index 5602989df..ad51b9ca8 100644
+--- a/drivers/hwmon/adm1029.c
++++ b/drivers/hwmon/adm1029.c
+@@ -169,17 +169,19 @@ fan_show(struct device *dev, struct device_attribute *devattr, char *buf)
+ {
+ 	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
+ 	struct adm1029_data *data = adm1029_update_device(dev);
++	/* fan1_min and fan2_min (index 2, 3) use the divisor of fan1 and fan2 */
++	int div = attr->index % ARRAY_SIZE(data->fan_div);
+ 	u16 val;
  
- 		ret = FIELD_GET(ADXL313_RATE_MSK, regval) - ADXL313_RATE_BASE;
-+		if (ret < 0)
-+			return -EINVAL;
- 		*val = adxl313_odr_freqs[ret][0];
- 		*val2 = adxl313_odr_freqs[ret][1];
- 		return IIO_VAL_INT_PLUS_MICRO;
+ 	mutex_lock(&data->update_lock);
+ 	if (data->fan[attr->index] == 0 ||
+-	    (data->fan_div[attr->index] & 0xC0) == 0 ||
++	    (data->fan_div[div] & 0xC0) == 0 ||
+ 	    data->fan[attr->index] == 255) {
+ 		mutex_unlock(&data->update_lock);
+ 		return sprintf(buf, "0\n");
+ 	}
+ 
+-	val = 1880 * 120 / DIV_FROM_REG(data->fan_div[attr->index])
++	val = 1880 * 120 / DIV_FROM_REG(data->fan_div[div])
+ 	    / data->fan[attr->index];
+ 	mutex_unlock(&data->update_lock);
+ 	return sprintf(buf, "%d\n", val);
 -- 
 2.55.0
 
