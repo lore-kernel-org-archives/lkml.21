@@ -1,63 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007202;
-	b=Tr9vJJdCno64csSRaaGdNryqGDBfgCtb094a63JSjWFpP4LhfV628me9e5+No3ADLNJw
-	 83azQk+fmZke4sfTE0GIHivKNEBM5I1w4M/rHainoETLEYuIn/9cXgKcAKS1Xv3WD/fve
-	 MQ1DodoVEMx0qHgkPuzAUaJnQPWGI2FGUTfH87rcx2O0apGsApwV+48+D9m0jsRzWkVRe
-	 AvoKSXEGiKBb8//cDcse3coaEEs/ERnr8ftnwsefdmc+03YyipKt1JK9Lv0zdABMUTVEA
-	 GFx5xPMFrAPywH6nQbESGsB1oFnYdxfk8EDZYZd3DHC02Xqb3SIsi4zxqNhI3G0UA9g==
+	t=1797007209;
+	b=v2cqG0TzO6q6pebyoKytLGtwstIacwNbDWOitf8FSqNcGpSxoSL2LjyKBpy6ijL1zQWY
+	 SuNbtYHdpibJMSfEX0752nUze9DYWgTyubaqZ1kEASnBR750qhgMK4LZfgFvkZmfOtCyc
+	 XBJyhogqV5RQjHrHMsp9kEUsmYUoJQJt2x2a44zri8bXQdyJdFhSNI8Q3FHkowQaHnsN/
+	 UnOXnh+mpagmhBCzuwFmRedIwrzEdDeAPNMi1bOagr87NHO0ZmKiplxK1Y9HQ3D/mKnNW
+	 GLNNui6CwAynABkbI7sRNKW4X5naY0yDAK1rnktmSdxXNMbVVbn7VNitrCTd6XxohEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007202;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ztyTQ/Vdmu5ATYOiSA7Z3wgxcBet9RtVZuGu5WPToZg=;
-	b=hjPPPwp7g5YoX15X/KhDVfTyt7lGXTVpqkYumNPXxe7kw7I9N3UELWGRKG+cjZe+g2Nn
-	 IVVV77CQBj2L83qULMwLsmEULWNS7rBTM11obUHU8JBe045ze4VeaFDvaFFNHGe22RCQf
-	 uffSM9NzDZxJFGLv80O/QPP57z4e6brK1XkAXAL3n5jzI1x9RnyEKYJiJ22QJIB8Eryau
-	 VDN64heOowgD6ohjsl8iBsGdC3ZOcWcltjogvge7PTGb7EZvUFh8pFiID7tqR7lF9/98n
-	 L2EvdzE6KiLMSx7pJoUblBgOp8Xfv1DvmDqru+WVoU4vU7ehzw29mEcrHm0SNeuUNkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007209;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=61eMld7B4WCNGb87QqnrgU367NdDg3KhZp92+lgiBTY=;
+	b=JbTOb33GEw7oW07H7xc0/Xhe/0teljBhux83kvdAOYrNmdK+IRBp/gZzTm7P8j+xs4jk
+	 JaKPbpsc5qzy5okO3D6PCzu+5tESMXaKSkH1i+rY4UF27iXQrkI0RMRyimtvxOQTAUbs8
+	 gMRDpWk0FABTjJ+zvzUWVFNmWaudO7NbqrFLjfMSx93brZD7b5/96DYHw50EwnEGubyNA
+	 dOktUQ0gJ1uUkr5ovJlvoDdh2wm8G34EWwvgZM6GhhaSMJRuJjSppmzBOLBOghtmOsjz7
+	 Ai8i9OFIjwbopJbNzSD3NNeNPnNOMBPSmv7qBBeb8utlewaRL+/vDqaB4EhN4NFgAIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzRNuoBR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=PHaQGVNa;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05FB0606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:40:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A94AA606A6A0
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:40:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A94AA606A6A0
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzRNuoBR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 680901F01563;
-	Fri, 11 Dec 2026 16:40:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007201;
-	bh=ztyTQ/Vdmu5ATYOiSA7Z3wgxcBet9RtVZuGu5WPToZg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bzRNuoBR08vN7A1ax7ehv5WOMR/q5At5k7F5QBfoBtjlXTCwX6hVDWKrLLv1vBtuR
-	 zMnH/LnU0bhXiZG3vozvPnYeN9JNwZAv4C2paca/7/jyXvroVBpYcGbllvlCdxvaLj
-	 v+iix/8TxsAIWbchOa2IZg6qRekI+3hk3+YwFWtVXW239k+520Dd+ca1sTzw7GnGJX
-	 9BPHTdyG7ViXSiSH+alWz1o6Xrf0nv+jPHPyC/jqqmGpZP01No7SW6oDbUOnDD2FBg
-	 spNXQaZaoLwNcLrzC6sihADIGfPMONFi5Qyvv62ILUUcA6cIsyErBxqkcsqRIgH5zA
-	 19csNarbT2ERQ==
-From: Yosry Ahmed <yosry@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Minchan Kim <minchan@kernel.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Hongfeng Chen <hongfengchen@xiaomi.com>,
-	Hongfeng Chen <chenhongfeng0212@gmail.com>,
-	Barry Song <baohua@kernel.org>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Yosry Ahmed <yosry@kernel.org>
-Subject: [RFC PATCH 01/10] mm: zswap: support basic batched entry freeing
-Date: Fri, 11 Dec 2026 16:39:45 +0000
-Message-ID: <20261211163954.2782889-2-yosry@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261211163954.2782889-1-yosry@kernel.org>
-References: <20261211163954.2782889-1-yosry@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=PHaQGVNa
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jmFfw1Yv6z1XMYJh;
+	Fri, 11 Dec 2026 16:40:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1797007207; x=1799599208; bh=61eMld7B4WCNGb87QqnrgU36
+	7NdDg3KhZp92+lgiBTY=; b=PHaQGVNaUFap+3h65HP1fDv48cX3Bu/ThW/VqU77
+	KNEwR1+0tv1h+CNKFxvIzzEDlTlsfgpDvTDVc42ek0CumLvkdaWvwGS7kcVjkP9Y
+	SOpxXzHbkdNfc7/0h3g6uOeTemNA4QnK13YDzDIBsSfSqtEg+hy6SgAtxR5GQQuP
+	P9ggOFVqXO93Lbpk9KsGr2GGWBKyqBkgJ1bdUAB5N85/csNwAKPGn5HEkBR+0hQ3
+	pQTCwC0+c/5akF3jxm4eWpn0YWSbXT5y0dHqXJjvSa6pw5k2AbCgokk02nnYzaCh
+	+1UX9Bhu8pFIHLlZM3WolpMQfKpB/LhPhP7P/0W8nW/Ckw==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id Uloo4Hc7cKAh; Fri, 11 Dec 2026 16:40:07 +0000 (UTC)
+Received: from [100.80.227.187] (unknown [104.135.182.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jmFft6znNz1XMYJK;
+	Fri, 11 Dec 2026 16:40:06 +0000 (UTC)
+Message-ID: <479c5815-c498-4c52-bbce-ebb1faf96f3d@acm.org>
+Date: Fri, 11 Dec 2026 08:40:06 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,128 +70,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] fs: fix sparse warnings in fs/filesystems.c
+To: Ben Dooks <ben.dooks@codethink.co.uk>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <20261206214429.50817-1-mjguzik@gmail.com>
+ <axwZuFe_PVDj22yi@infradead.org>
+ <8a2c69ff-3133-42b9-a03c-1ab4ec1bebed@acm.org>
+ <60c8678c-8945-481e-9b98-39decf449b33@codethink.co.uk>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <60c8678c-8945-481e-9b98-39decf449b33@codethink.co.uk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Add __zswap_entry_free() to free an array of entries belonging to the
-same zswap_pool, batching pool percpu_ref puts via percpu_ref_put_many()
-and atomic updates to zswap_stored_pages and
-zswap_stored_incompressible_pages.
+On 12/11/26 8:36 AM, Ben Dooks wrote:
+> Is this where dev is currently working? I was wondering if I could
+> submit the va-arg work I was doing here?
 
-Accept an array of struct zs_handle pointers, not struct zswap_entry
-pointers, as it will be reused later for zsmalloc batched freeing.
-Preserve the existing !pool handling of unlinking entries from the LRU
-and leaking them.
+Contributions for sparse are welcome. When posting a patch to the
+linux-sparse mailing list, please include an analysis for the Linux
+kernel of the number of new and removed warnings for an allmodconfig
+build of the kernel.
 
-Express zswap_entry_free() in terms of __zswap_entry_free(). Since
-zswap_entry_free() is currently the only caller and passes a single
-entry, no batching takes place yet.
+Thanks,
 
-No functional change intended.
+Bart.
 
-Signed-off-by: Yosry Ahmed <yosry@kernel.org>
----
- mm/zswap.c | 65 +++++++++++++++++++++++++++++++++++++++++-------------
- 1 file changed, 50 insertions(+), 15 deletions(-)
-
-diff --git a/mm/zswap.c b/mm/zswap.c
-index 811e240d71c8e..18d159be92c5e 100644
---- a/mm/zswap.c
-+++ b/mm/zswap.c
-@@ -231,6 +231,12 @@ static struct zswap_pool *zswap_entry_pool(struct zswap_entry *entry)
- 	return xa_load(&zswap_pools, entry->pool_idx);
- }
- 
-+static inline struct zswap_entry *
-+zswap_entry_from_handle(struct zs_handle *handle)
-+{
-+	return container_of(handle, struct zswap_entry, handle);
-+}
-+
- static struct xarray *zswap_trees[MAX_SWAPFILES];
- static unsigned int nr_zswap_trees[MAX_SWAPFILES];
- 
-@@ -469,9 +475,14 @@ static void zswap_pool_get(struct zswap_pool *pool)
- 	percpu_ref_get(&pool->ref);
- }
- 
-+static void zswap_pool_put_many(struct zswap_pool *pool, unsigned long nr)
-+{
-+	percpu_ref_put_many(&pool->ref, nr);
-+}
-+
- static void zswap_pool_put(struct zswap_pool *pool)
- {
--	percpu_ref_put(&pool->ref);
-+	zswap_pool_put_many(pool, 1);
- }
- 
- static struct zswap_pool *__zswap_pool_current(void)
-@@ -780,27 +791,51 @@ static void zswap_entry_cache_free(struct zswap_entry *entry)
- }
- 
- /*
-- * Carries out the common pattern of freeing an entry's zsmalloc allocation,
-- * freeing the entry itself, and decrementing the number of stored pages.
-+ * Carries out the common pattern of freeing entries' zsmalloc allocations,
-+ * freeing the entries themselves, and decrementing the number of stored pages.
-+ * All entries in @handles must belong to @pool.
-  */
--static void zswap_entry_free(struct zswap_entry *entry)
-+static void __zswap_entry_free(struct zswap_pool *pool,
-+			       struct zs_handle **handles, unsigned int nr)
- {
--	struct zswap_pool *pool = zswap_entry_pool(entry);
-+	struct zswap_entry *entry;
-+	unsigned long nr_incomp = 0;
-+	unsigned int i;
- 
--	zswap_lru_del(entry);
-+	for (i = 0; i < nr; i++)
-+		zswap_lru_del(zswap_entry_from_handle(handles[i]));
-+
-+	/*
-+	 * Entries are unlinked from LRU, but leaked: zsmalloc may still
-+	 * reference entry->handle.
-+	 */
- 	if (WARN_ON_ONCE(!pool))
- 		return;
- 
--	zs_free(pool->zs_pool, &entry->handle);
--	zswap_pool_put(pool);
--	if (entry->objcg) {
--		obj_cgroup_uncharge_zswap(entry->objcg, entry->length);
--		obj_cgroup_put(entry->objcg);
-+	for (i = 0; i < nr; i++) {
-+		entry = zswap_entry_from_handle(handles[i]);
-+
-+		zs_free(pool->zs_pool, handles[i]);
-+		if (entry->objcg) {
-+			obj_cgroup_uncharge_zswap(entry->objcg, entry->length);
-+			obj_cgroup_put(entry->objcg);
-+		}
-+		if (entry->length == PAGE_SIZE)
-+			nr_incomp++;
-+		zswap_entry_cache_free(entry);
- 	}
--	if (entry->length == PAGE_SIZE)
--		atomic_long_dec(&zswap_stored_incompressible_pages);
--	zswap_entry_cache_free(entry);
--	atomic_long_dec(&zswap_stored_pages);
-+
-+	zswap_pool_put_many(pool, nr);
-+	if (nr_incomp)
-+		atomic_long_sub(nr_incomp, &zswap_stored_incompressible_pages);
-+	atomic_long_sub(nr, &zswap_stored_pages);
-+}
-+
-+static void zswap_entry_free(struct zswap_entry *entry)
-+{
-+	struct zs_handle *handle = &entry->handle;
-+
-+	__zswap_entry_free(zswap_entry_pool(entry), &handle, 1);
- }
- 
- /*********************************
--- 
-2.56.1.987.g2ec0ab4260-goog
 
