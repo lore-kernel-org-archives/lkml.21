@@ -1,124 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797017311;
-	b=EWFHXW5rWYnodKjkFDr9Pfp7hCBu8pDG7W/qIqOKlx+5V4UX+tdh+bR6uZ+JetWvB+hc
-	 Kl3Kam0C1f9qboQsVkdACmnzEotm48P+UWT2Q1ZSlXtJM6MktO2fheEwJXiWK96lSx84E
-	 DajwmrojVVUV6tnMwT3q3mECVhV+YrfSw7eOzEfk3MJi15c7ZWD8qSjvzFt9WMMIV1z1N
-	 W6YZODhBECRbMbH/nwbL/U4GIglPmKzrQzM/i+v9NdFYmKczAUQ8SVROmxSRr27oCI3vS
-	 FRwRXflgCHbqeVPfJLEtCt8gZWXEHgcRZrR26VmH2RtXTo5+jQE2GwDWgcAJrmjVNvA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017311;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:Reply-To:From:Date:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=FJYQbVnd8GSFj5DDqenhsz3YZrhs57P7Klm68i1IuUM=;
-	b=rCw3q+ictR+QmupiAsOfV47uGmNAypAfX5Fg9L2N50KDC2Jkl7ie+XH0+gLwaKdfuoqi
-	 CpX3JJ6xzP71xe879m8smlEb8MDbBgmOOS0i+UbbryocmJUDJD7rT/4AmoOnOLeCutwiG
-	 SBCx9nUQ1wuB3ckVGcFCU3jdo/S7aC4Cb2RppVbmP0Tl8BG5tEg1/yvFhgKNUML2wbShI
-	 e4W7vWyVg1hr/LDQHojajPqWltUHO/m8IS95GRIJkgOgWkoRgkc4PP0lmUrWkCJVI4yAR
-	 sRhI+MP3peZDNduKJcW+eFFbCBBon1PxyCzXDyvD/KQDiUErYwADht8RCHRfq37hDwQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jptKdK7k;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AwIGJUIV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.69
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797017325;
+	b=vfBgfCoPXBZZ+yY/2qQFbGALS1OE41KrZ1sSyVjydlha5wGNYTlKbwNbXDuO6CCcY6NX
+	 eX3IdJ0H1LfKaY6W/cB3Gm+cVrTUdxmF7GVmTjXVEhSO4yjLXxqigbpJVXSa1lXkxDVxB
+	 3gPz+hUAR3b/wlJpALvHN+dU4953N8p/vli9IFLP/7VebzhUfWNS6WP6XUL5aryYa1B7g
+	 pOwOcEQwhFzgKBPGkI9mvcAolwDrRApMDa7xUG/nEVSmX/74rXJ+y6HS2s05ALYB709Lj
+	 UTVWavxfSwaug8zHDxryIlvxfxPf8cbtmUaN9epv9ztY6A8s6PHX7FHOg2z3ow7v8Pw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017325;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-B4-Tracking:X-Change-Id:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=vwF8OSLdm1f4Z818VxhwRjfZReVhvdw0KZc4SA3PC9g=;
+	b=mKwFzxPusbUxmkyHSATx9xLHbC4WpCK3bBtTWpZU/BPPIfKddV25eX8Olbm8EP5MKbjr
+	 wEjZvwVnrdqXSBx89G9/WT/nClfqfoCHi8IwsSdMIG440QgWTARf9x12hZj0lTT1YwGW2
+	 R22XhEhFSdMyOb1WenQaPZiZOGSEK0H8qHTJGWRRp1WDxuxLf07vqwsKXmE1KCrgwoBMO
+	 zj4nUea+W+/6UbRG8agAgpZ94MUq++p6YWcXEtF5kQSAE3zT3THrX1j22qwLH8LJs/Eu9
+	 gAWCffkLO81QMCMw5/MAWMwUxgVgx2gYrStT0N//VI8D0XxdCYAo0/C+gyNEXgBJDwQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GDLgZ8e+;
+	arc=none smtp.remote-ip=209.85.218.69
+Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com [209.85.218.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B048606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:28:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B048606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA12B606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:28:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA12B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jptKdK7k;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AwIGJUIV
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBH4QVT2013799
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:28:30 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:to; s=
-	qcppdkim1; bh=FJYQbVnd8GSFj5DDqenhsz3YZrhs57P7Klm68i1IuUM=; b=jp
-	tKdK7kZRNztzVRWD7HjWUlIdPqIXzMnittJaSY2+ChDMV29RZ3MeROEV2ANoICtt
-	Dn1IhGcOaxMwTy8zWH3tC2xwoVy+GQn6cKJLyUT1VNLS1n5ha+hOrc0B0YLgBHhf
-	YXb5L+Dlf0Ouo4z+Vo6c7MSTJrV9LHvKqy2q2CqpYfgcPvqUYsxK3Hd9EVAn3CLr
-	b5DwdouV3SWx+/6H0wbzuapmXlRIAdcYkC5SLaPEx0vml0Jt8f9M9iIMG50c29/B
-	H8Y6cC6i8V74N6LNFf10Ktw6yn35H201nHKhF9MFuaOIlBBeoq+UsgKVVYX0M5ms
-	GawP5W4iHXhgf+Y6quNg==
-Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgn8nrhsg-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:28:29 +0000 (GMT)
-Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-71addb06a78so1046111eaf.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:28:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797017309; cv=none;
-        d=google.com; s=arc-20260327;
-        b=J95BLGAmGRl9J28CokrIBsMxkLOXkoD3JTsPXYkqJ1tFjJ4VrFowOxGUetnQ6Hj79W
-         9FkYVFghKyYy+/xAj+j2NSdmSPXpXSWh37F3sXXR8OZjiIS9PsuK0cuf6DKPANuawHSh
-         5jJgP0pavYS9Vp4zRWPsoAFGMm/zT1wFcR7EuOVLK26QtsV7VPpL1nsrsQXOw4n1HZSg
-         szo98OKQ2mLPmIbn0dokUkixbYrDtiUkkYts7kKddreq3YxqZEtcM6NZMh4DAgB7E/V+
-         kY8JxHk+ooQqIFON3/4J6lLU3sA7oxhntAgV5AdH8XkDHP7DntXvKG+SZoTmvMVQ0uiN
-         yhsA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :reply-to:in-reply-to:references:mime-version:dkim-signature;
-        bh=FJYQbVnd8GSFj5DDqenhsz3YZrhs57P7Klm68i1IuUM=;
-        fh=2IP+ugurvU5nMJwsWLhm+cw9yKlFNdMfOT4dDJyEycU=;
-        b=X/rGl90FEQH/0tTLmwdkLhxp/Q/J9dLQHotUBnZUJQFYufhl6NjeOrE+cbzOPaFqwH
-         lW75DwgXgdKdXVDRULqfrWoffDWfBa4nHAfvp6E4xc3Q51Nph5qc8wbARasc6fSfRw7p
-         OdXgHp1LdZrefF8WT8GGPK9OB4N8pHIuvbwqN/KtP0e3aqIAUnPOSw2TTygntBB3enWF
-         OesJomtJHdPeJkXKVEIDq+jcmHcbvG7CP/u5vViPXwFDkxKp4pkmY7gysgb9p/qrVJ4y
-         PfQztEBMkS7Cz0OFtGDUkMNbALwNhP6qDujeKCwha4Gk78uX2JTDhu1K3Sxh9rYitV02
-         Symw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GDLgZ8e+
+Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c5101fd59e3so54217066b.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:28:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797017309; x=1797622109; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:reply-to:in-reply-to:references:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=FJYQbVnd8GSFj5DDqenhsz3YZrhs57P7Klm68i1IuUM=;
-        b=AwIGJUIViHEyQMn5FqJXvsKQSgIm1WEBQPhlOFyjvJXOmmOoP59Gf+se3lG35mAjqS
-         hyn1U9cWCxYlXWVv/QnshGtk87hHKSv3kgJi4K7RgkO4e1Ax43lxSJl8kcs5gQG0Ayr6
-         sDbLa/fDvSrGLChtUObkjUMzvGYw/3T0v8w65Os0JO+ZgaFYAr5wYiEj06MmikL4Z2jb
-         Zk7sKqHlWCEN1YGZIbRmdY4r3C4zIz9DrO95imspQ4HGUssJ0ESKZ77RiufsVydbCF1O
-         bWpqCWKZliKwBfb0Mz8iVRTArTdJCWYOCzScotRIyNVKTec7Tng62ZakqcWAa+tWWsSw
-         glcw==
+        d=google.com; s=20260707; t=1797017323; x=1797622123; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=vwF8OSLdm1f4Z818VxhwRjfZReVhvdw0KZc4SA3PC9g=;
+        b=GDLgZ8e+EdjSS/pCuWl1tHR4uA3M1jbIVjLE5C2fS/CX55DajmCTiLQC51qiFtkMZs
+         ngxTNpI6AhL/rtfEWA/SuC15JLdur/BXS7lkmrHfkMDMV45wWxjAvvYvr4dwgzFIAeHm
+         zWRrsK8gGogjiBBLD2eK2uZ7/+LX+ST4YLLBeIFwGKxk4hyK/ub+zDiBLDIzIBvWZSWb
+         yR1YsyDQN5MO8R6Hy6kV+3IE1schqlwfJYk9QEr9tOHJNPolK/CKsZwUXv8X4knXX4fM
+         3yLMKxRZmqmoF/+bKVokN0TenZVU8DyDnXCIkX6uXweMB2+1taTwuW/Iz+h/QhcXxun3
+         5YmQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797017309; x=1797622109;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:reply-to:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FJYQbVnd8GSFj5DDqenhsz3YZrhs57P7Klm68i1IuUM=;
-        b=rt40aebkqCzvgKwI8zjDPNsW/YqwXgTrV6VT5ZrttNFAevyN0EbqQi/0bNu/Yh6EC5
-         V4uSi6FF9c5ndZuwRNCHZgS2fmR3tLgDHLpBQJwCHRjSUsRLFWmMiP4oj5560Uwg0Cx0
-         BzcSoTPSSDvcOCIh7WFCwRwSlMSHcUrZspVSzBqQYCLwdV2BWtk2yhtiRQ9mcaXcqLoN
-         7KvSBha36+hsrdUS8o5HMPNysOstEL2NgohBAcTAvZ9JHNQXfLls5RXEhQijG/AYoTXj
-         uusAQX+cuhRBR6XZtC3bdJznWzSrFe7Hg7Dyz2VmBM9uHTi1Tv17ynoT3/RmMKJ6nmrN
-         7aHQ==
-X-Forwarded-Encrypted: i=1; AL+hErHU3DlnaPn3UNCnwetRHUfjsf2e9/Knj1lJ6ZLT5Wt3esBVfe53Yh3fggAZR5dKHXVCzwE8xUjlUKvjjL4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+zbNndFZfejz1p8O9sy9QSDssNnpcw9YEFjtQAjPqhq721T0Mq
-	FEWObHXX/w+HCBrd+kJxudM9aHHAd3tGUUGeeqp7Lr39PQXGokp9yj+N+/fK46u2hnq8OrROC53
-	59qXtdx4pdfAogC1jeT5vksKwCbGwhfGJ+4KkkUuazp29jar4jLLeedQxJqcmOfQetEzSRedx+e
-	AGZmsc+KOUqDwz39HAJI21TIcc8rsSKF9C/1r47hsCSQ==
-X-Gm-Gg: AZFdTZeJKJNNghGc+yHh6S0opEncJ2jYDLMJrrfWMHqT22DCVPfpl2PXkiiWQe8QRsu
-	2nZnijIXGEE+tj2STZp7m/4wXD5cjLxvn+i5PCaxajQPVJkQBeiUUw4yok1JoEeGlb4OBm0SWyR
-	PW1qnAKwaBO/IfY+XkrXtDTHhWJzU9Yc6Ory+kmN2nvmkMuYUeMjYW/LZQLdqrPvlP+8l1Gfx/F
-	VsL7rIHFc4+NpUmuoMpfg==
-X-Received: by 2002:a05:6820:f028:b0:71b:4a42:68bc with SMTP id 006d021491bc7-71c4cfac1f7mr2715844eaf.70.1797017309074;
-        Fri, 11 Dec 2026 11:28:29 -0800 (PST)
-X-Received: by 2002:a05:6820:f028:b0:71b:4a42:68bc with SMTP id
- 006d021491bc7-71c4cfac1f7mr2715818eaf.70.1797017308627; Fri, 11 Dec 2026
- 11:28:28 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797017323; x=1797622123;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=vwF8OSLdm1f4Z818VxhwRjfZReVhvdw0KZc4SA3PC9g=;
+        b=J2rmFT49kRPA0WYUzYVJ1undXLpkRigPA46Kjokasm0JYYj59Asb17I7Au8q99foAa
+         3hAfesa6gf+GHQdaMV4O+bUFBX/Y/dR6E60ZD9aAIghb7lDmnsuiaa5cHpQs3Zhkp83E
+         2odo5Vflr4UVrik5qFpWSiOiUGyyiaJM0y5OOs+1F+7j/lShT/G3Uedlq/OpfQ/1RvYo
+         Cs3fqolJHrh4DO06OENfI6jNu8aJagCScySUqBonkMy7onN1xsAFFo+9q68wONVuU9dh
+         Z9l/HZZ2uIjitoDOn6bmJZWJKbx1SgoH/N/Podl1Mh52YhTtK26WsLJJ4tgbQgBx7JK7
+         2m3w==
+X-Forwarded-Encrypted: i=1; AL+hErF+EMSvzc8UyzN93HCXA4oE5KfR/aQJy3QLqA4j1F3lJ1h57vRR4GJid4LhrmWcX5+nINdKgPNW2d+RXtc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH+IB+eKj5by1iyHkMRtHWtN66pRJ0AiWWs2pDYR3l83MKg3dXs
+	GfYW9+8KkxiAcpBfdlepQi4FwBN3kncjywlRJEnBKX6BNfeLWzwVM/PASLVqS4vN30SvOCzuitC
+	U5w==
+X-Received: from ejcwz10-n2.prod.google.com ([2002:a17:907:b04a:20b0:c44:174c:fa01])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:ea90:b0:c52:4f3a:bb15
+ with SMTP id a640c23a62f3a-c55d112c252mr280074366b.19.1797017322671; Fri, 11
+ Dec 2026 11:28:42 -0800 (PST)
+Date: Fri, 11 Dec 2026 20:28:31 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,242 +77,95 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261106-ubwc-format-docs-v2-0-82949f88f030@oss.qualcomm.com>
- <20261106-ubwc-format-docs-v2-5-82949f88f030@oss.qualcomm.com>
- <CACSVV032apuRvawudR1ZhPPhHYH9Pkur0JHruN3rVcRBD9A_qw@mail.gmail.com> <rs5t437t347kz4adrmcy5wiogldszqyc2gmj75gevwtlpwoks7@37oetntws7dp>
-In-Reply-To: <rs5t437t347kz4adrmcy5wiogldszqyc2gmj75gevwtlpwoks7@37oetntws7dp>
-Reply-To: rob.clark@oss.qualcomm.com
-From: Rob Clark <rob.clark@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 11:28:16 -0800
-X-Gm-Features: Aa3M54rLAaPDOeGwrjsGTiyr_CnMWnC7ptjfVRknxlBNHzBqQRxszRRcRFF_jXk
-Message-ID: <CACSVV02MtExmtAgSzJs+VfHe+VuGk_DknLsgCC6_iSyo-EBEnw@mail.gmail.com>
-Subject: Re: [PATCH v2 5/8] drm/fourcc: describe the Qualcomm UBWC layout
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        "Bryan O'Donoghue" <bod@kernel.org>, linux-arm-msm@vger.kernel.org,
-        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
-        linux-kernel@vger.kernel.org, Jordan Crouse <jordan@cosmicpenguin.net>,
-        linux-media@vger.kernel.org,
-        Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Robert Mader <robert.mader@collabora.com>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Tupili Krishna Gowtham Reddy <tupilikr@qti.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIAN5OHGsC/x3MSwqAMAwA0atI1gbaCP6uIi6KRg1qLQ2IULy7x
+ eVbzCRQjsIKfZEg8i0ql8+wZQHT5vzKKHM2kKHakjW4O3UeVc5wMOouAZuGqGVHUzdXkLsQeZH nfw7j+34asG0qYwAAAA==
+X-Change-Id: 20261210-kasan-simple-skip-77228ea2c9d3
+X-Mailer: b4 0.14.3
+Message-ID: <20261211-kasan-simple-skip-v1-1-975feb4d0c44@google.com>
+Subject: [PATCH] mm/page_alloc: simplify should_skip_kasan_unpoison()
+From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+To: Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, Harry Yoo <harry@kernel.org>, 
+	Andrey Ryabinin <ryabinin.a.a@gmail.com>, Alexander Potapenko <glider@google.com>, 
+	Andrey Konovalov <andreyknvl@gmail.com>, Dmitry Vyukov <dvyukov@google.com>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, David Hildenbrand <david@kernel.org>, 
+	kasan-dev@googlegroups.com, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	"=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA3NyBTYWx0ZWRfX80P75WWogKkZ
- Y4YMBY7kYCvQMwFiq3pBYXjOB7gG+SRP0yGXVoYGpDJRR7x6o8vtbotrGjE7yU+jskjLNMHUy01
- +5PdfujnCN1KyO+mTzrJgkkTK8rKwsM=
-X-Authority-Analysis: v=2.4 cv=L5+I0OT8 c=1 sm=1 tr=0 ts=6b1c4edd cx=c_pps
- a=wURt19dY5n+H4uQbQt9s7g==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8 a=rxND7Fh6baBw_7W2disA:9
- a=QEXdDO2ut3YA:10 a=-UhsvdU3ccFDOXFxFb4l:22
-X-Proofpoint-GUID: U2lIHxxTmwhW7K1UosyCqsuWyn9dK2Dg
-X-Proofpoint-ORIG-GUID: U2lIHxxTmwhW7K1UosyCqsuWyn9dK2Dg
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA3NyBTYWx0ZWRfX8ztAyYD4BBS0
- MHbJSJlCqr8D19Oqkp33hs1DrryRCrRxEPgpl5gXIFiqcrIB2igviWmkC8d/S5DCb/7XFSf+Uki
- WRTUTknL96+RbDjc2lZG0hSSsU73Tbt85NZ68DfGSV1KlQVtaiGSamlm/erPwZebiNwUgD5OoMf
- VVSq6etgLKAUtXH4dv+Ogd52vRpr2qTCVXjMz0FTNbPakRs89pXGVX+r/ug7C/EbtwEkz/iB//f
- 3l93q8TvSxPefpdiSOlSBdVxRUT6ur8nrrjKvR1QcXaXWR8kQn0iXxCBDxUpFLDtgFUtzwYHeJP
- 3ieYHg5etWq32u87pMoVWnxypQQXbQORCxlEik47SMlIAc3GXiVd5/SvEKw442eqtOlqfTlPdBa
- GzFX1I5ZvHcCDbhyHeFthAL0ZD7CzYl/vH0CXAiNYiq7IAtEFmsjIVFsy6LbExjHLTfh/deatLY
- gt4Q+QfKDielRUiLjDA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_04,2026-12-11_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0 adultscore=0
- impostorscore=0 malwarescore=0 phishscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110077
 
-On Fri, Dec 11, 2026 at 10:37=E2=80=AFAM Dmitry Baryshkov
-<dmitry.baryshkov@oss.qualcomm.com> wrote:
->
-> On Fri, Dec 11, 2026 at 10:05:18AM -0800, Rob Clark wrote:
-> > On Fri, Nov 6, 2026 at 5:44=E2=80=AFAM Dmitry Baryshkov
-> > <dmitry.baryshkov@oss.qualcomm.com> wrote:
-> > >
-> > > The DRM_FORMAT_MOD_QCOM_COMPRESSED description talks about macrotiles
-> > > but does not say where the metadata is, what the pitch refers to or h=
-ow
-> > > large the planes are. The msm driver derives all of that from the wid=
-th
-> > > and the height, and the GPU drivers and video decoders allocate buffe=
-rs
-> > > to match, so the layout is uAPI whether it is written down or not.
-> > >
-> > > Document it for the formats the display controller supports: the
-> > > metadata before the data in each plane, the tile sizes and alignments=
-,
-> > > and the CbCr plane following the Y plane in the first buffer. The
-> > > display controller has always fetched it from there, ignoring
-> > > offsets[1] and pitches[1], and existing userspace depends on it: turn=
-ip
-> > > reports offset 0 for both planes. V4L2_PIX_FMT_QC08C and
-> > > V4L2_PIX_FMT_QC10C are the same layouts for NV12 and P030.
-> > >
-> > > The layout is stricter than the display controller or the camera need=
-,
-> > > as they can address the metadata and the data of each plane separatel=
-y,
-> > > but other users depend on it. The video firmware takes a single addre=
-ss
-> > > per frame and places all four sections itself, and the Adreno texture
-> > > descriptor for multi-planar YUV has only one address per plane, findi=
-ng
-> > > the data after the metadata. Buffers shared with these devices have
-> > > to follow it.
-> > >
-> > > Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> > > ---
-> > >  include/uapi/drm/drm_fourcc.h | 64 +++++++++++++++++++++++++++++++++=
-+++++-----
-> > >  1 file changed, 57 insertions(+), 7 deletions(-)
-> > >
-> > > diff --git a/include/uapi/drm/drm_fourcc.h b/include/uapi/drm/drm_fou=
-rcc.h
-> > > index 0bb049f91524..2c9f56df64c0 100644
-> > > --- a/include/uapi/drm/drm_fourcc.h
-> > > +++ b/include/uapi/drm/drm_fourcc.h
-> > > @@ -820,13 +820,63 @@ extern "C" {
-> > >  /*
-> > >   * Qualcomm Compressed Format
-> > >   *
-> > > - * Refers to a compressed variant of the base format that is compres=
-sed.
-> > > - * Implementation may be platform and base-format specific.
-> > > - *
-> > > - * Each macrotile consists of m x n (mostly 4 x 4) tiles.
-> > > - * Pixel data pitch/stride is aligned with macrotile width.
-> > > - * Pixel data height is aligned with macrotile height.
-> > > - * Entire pixel data buffer is aligned with 4k(bytes).
-> > > + * Universal Bandwidth Compression (UBWC), a lossless compression us=
-ed by the
-> > > + * GPU, display controller, video accelerators and camera. The compr=
-essed
-> > > + * contents depend on the UBWC version and memory configuration of t=
-he
-> > > + * platform and are only meant to be accessed by the hardware. The l=
-ayout of
-> > > + * the buffer depends only on the format and the size.
-> > > + *
-> > > + * Each plane consists of a metadata section followed by a data sect=
-ion, and
-> > > + * the planes follow each other, all in the buffer referenced by han=
-dles[0],
-> > > + * starting at offsets[0]. Each section starts on a 4096-byte bounda=
-ry and its
-> > > + * size is rounded up to a multiple of 4096 bytes. The metadata hold=
-s one byte
-> > > + * for each tile of the data. pitches[0] is the stride of the first =
-plane's
-> > > + * data and must match the value below; all other strides and offset=
-s are
-> > > + * computed from the width and height of the framebuffer.
-> > > + *
-> > > + * For a width x height framebuffer, with subsampled planes being
-> > > + * DIV_ROUND_UP(width, 2) x DIV_ROUND_UP(height, 2) samples:
-> > > + *
-> > > + * RGB formats with 2 or 4 bytes per pixel (cpp), one plane:
-> > > + *   data: pitch ALIGN(width * cpp, 256), ALIGN(height, 16) lines
-> > > + *   metadata: 16x4 pixel tiles, stride ALIGN(DIV_ROUND_UP(width, 16=
-), 64),
-> > > + *   ALIGN(DIV_ROUND_UP(height, 4), 16) lines
-> > > + *
-> > > + * DRM_FORMAT_NV12, two planes, Y then CbCr (V4L2_PIX_FMT_QC08C):
-> > > + *   Y data: pitch ALIGN(width, 128), ALIGN(height, 32) lines
-> > > + *   Y metadata: 32x8 pixel tiles, stride ALIGN(DIV_ROUND_UP(width, =
-32), 64),
-> > > + *   ALIGN(DIV_ROUND_UP(height, 8), 16) lines
-> > > + *   CbCr data: pitch ALIGN(width, 128),
-> > > + *   ALIGN(DIV_ROUND_UP(height, 2), 32) lines
-> > > + *   CbCr metadata: 16x8 sample tiles,
-> > > + *   stride ALIGN(DIV_ROUND_UP(DIV_ROUND_UP(width, 2), 16), 64),
-> > > + *   ALIGN(DIV_ROUND_UP(DIV_ROUND_UP(height, 2), 8), 16) lines
-> > > + *
-> > > + * DRM_FORMAT_P010, two planes, Y then CbCr, 16 bits per sample:
-> > > + *   Y data: pitch ALIGN(width * 2, 256), ALIGN(height, 16) lines
-> > > + *   Y metadata: 32x4 pixel tiles, stride ALIGN(DIV_ROUND_UP(width, =
-32), 64),
-> > > + *   ALIGN(DIV_ROUND_UP(height, 4), 16) lines
-> > > + *   CbCr data: pitch ALIGN(width * 2, 256),
-> > > + *   ALIGN(DIV_ROUND_UP(height, 2), 16) lines
-> > > + *   CbCr metadata: 16x4 sample tiles,
-> > > + *   stride ALIGN(DIV_ROUND_UP(DIV_ROUND_UP(width, 2), 16), 64),
-> > > + *   ALIGN(DIV_ROUND_UP(DIV_ROUND_UP(height, 2), 4), 16) lines
-> > > + *
-> > > + * DRM_FORMAT_P030, two planes, Y then CbCr (V4L2_PIX_FMT_QC10C):
-> > > + *   Y data: pitch DIV_ROUND_UP(width, 192) * 256, ALIGN(height, 16)=
- lines
-> > > + *   Y metadata: 48x4 pixel tiles, stride ALIGN(DIV_ROUND_UP(width, =
-48), 64),
-> > > + *   ALIGN(DIV_ROUND_UP(height, 4), 16) lines
-> > > + *   CbCr data: pitch DIV_ROUND_UP(width, 192) * 256,
-> > > + *   ALIGN(DIV_ROUND_UP(height, 2), 16) lines
-> > > + *   CbCr metadata: 24x4 sample tiles,
-> > > + *   stride ALIGN(DIV_ROUND_UP(DIV_ROUND_UP(width, 2), 24), 64),
-> > > + *   ALIGN(DIV_ROUND_UP(DIV_ROUND_UP(height, 2), 4), 16) lines
-> > > + *
-> > > + * Two-plane images are allocated as a single buffer holding both pl=
-anes,
-> > > + * with the CbCr metadata following the Y data, so the CbCr plane st=
-arts at
-> > > + * offsets[0] + Y metadata size + Y data size. handles[1] must refer=
- to the
-> > > + * same buffer as handles[0]; offsets[1] and pitches[1] are ignored,=
- userspace
-> > > + * should set them to the CbCr plane offset and the CbCr data stride=
-.
-> >
-> > On the GPU side we have one pointer per plane (so two pointers for
-> > semi-planar, three for planar), but each pointer points to UBWC meta
-> > data, followed by color data at an offset as described above.  So
-> > maybe for the last para, wording like:
-> >
-> > "For example, semi-planar images are allocated as a single buffer per
-> > logical plane, with each buffer containing both metadata and pixel
-> > data for that plane.
->
-> As I wrote, this would break Venus/Iris. There the firmware expects a
-> single address for the whole image.
+Commit 53ae233c30a6 ("kasan, page_alloc: allow skipping unpoisoning for
+HW_TAGS") introduced should_skip_kasan_unpoison() to guard a
+void-returning kasan_unpoison_pages() using !kasan_hw_tags_enabled() and
+init_tags (__GFP_ZEROTAGS), so it had to explicitly return false for
+CONFIG_KASAN_GENERIC and CONFIG_KASAN_SW_TAGS first.
 
-Oh, ok.. that restriction doesn't cause a problem for the GPU, so it
-is fine.  Idk if there is a sane way to document per-importer
-restrictions.
+Since then:
 
-Reviewed-by: Rob Clark <rob.clark@oss.qualcomm.com>
+- commit 6d05141a3930 ("mm: kasan: Skip page unpoisoning only if
+  __GFP_SKIP_KASAN_UNPOISON") removed the init_tags check,
+- commit 44383cef54c0 ("kasan: allow sampling page_alloc allocations for
+  HW_TAGS") made kasan_unpoison_pages() return false when KASAN is off,
+- commit 0a54864f8dfb ("kasan: remove PG_skip_kasan_poison flag") folded
+  the sole call site in post_alloc_hook() into:
 
-> > The pitches[n] is the pitch of the pixel data
-> > for that plane, with the size and pitch of the metadata derived from
-> > that.  For fully-planar (3 plane) images, the Cb and Cr planes must
-> > have the same pitch."
->
-> The patch doesn't document 3-plane formats, but I can add it.
->
-> >
-> > BR,
-> > -R
-> >
-> > >   */
-> > >  #define DRM_FORMAT_MOD_QCOM_COMPRESSED fourcc_mod_code(QCOM, 1)
-> > >
-> > >
-> > > --
-> > > 2.47.3
-> > >
->
-> --
-> With best wishes
-> Dmitry
+      if (!should_skip_kasan_unpoison(gfp_flags) &&
+          kasan_unpoison_pages(page, order, init))
+
+Furthermore, __GFP_SKIP_KASAN is already 0 when !IS_ENABLED(HW_TAGS).
+
+Therefore, remove redundant guards from should_skip_kasan_unpoison():
+
+- IS_ENABLED(CONFIG_KASAN_GENERIC) || IS_ENABLED(CONFIG_KASAN_SW_TAGS)
+  is covered by "flags & __GFP_SKIP_KASAN" folding to 0,
+- !kasan_hw_tags_enabled() is covered by kasan_unpoison_pages()
+  returning false when !CONFIG_KASAN or !kasan_enabled().
+
+This removes one redundant static branch in post_alloc_hook() under
+HW_TAGS and keeps the assumption that __GFP_SKIP_KASAN is HW_TAGS-only
+centralized in its macro definition.
+
+Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
+---
+(Based on mm-unstable @ commit 6e0881316159)
+---
+ mm/page_alloc.c | 13 -------------
+ 1 file changed, 13 deletions(-)
+
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index aa1ed599c7c6..0bed264f4da4 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -1793,19 +1793,6 @@ static inline bool check_new_pages(struct page *page=
+, unsigned int order)
+=20
+ static inline bool should_skip_kasan_unpoison(gfp_t flags)
+ {
+-	/* Don't skip if a software KASAN mode is enabled. */
+-	if (IS_ENABLED(CONFIG_KASAN_GENERIC) ||
+-	    IS_ENABLED(CONFIG_KASAN_SW_TAGS))
+-		return false;
+-
+-	/* Skip, if hardware tag-based KASAN is not enabled. */
+-	if (!kasan_hw_tags_enabled())
+-		return true;
+-
+-	/*
+-	 * With hardware tag-based KASAN enabled, skip if this has been
+-	 * requested via __GFP_SKIP_KASAN.
+-	 */
+ 	return flags & __GFP_SKIP_KASAN;
+ }
+=20
+
+---
+base-commit: 6e088131615932d9434d443b97ec29084b5e96c5
+change-id: 20261210-kasan-simple-skip-77228ea2c9d3
+
+Best regards,
+--=20
+Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
+
