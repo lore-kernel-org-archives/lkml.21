@@ -1,84 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.12.53.23
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797013994;
-	b=RlaFK5e2Ip7Dg7slqqVUrWtNTkYR015s4upPjd9cmjDR9jIHTRL0sAM6f12pupqsTUXg
-	 JWU/+UvgV0DLTn6cmqi4jgxi5BdaTw2W8nNZhhbywSwceGUIr8+K6ixcF6p6BZDX6Kxe0
-	 EcsuPsm/8qMoHQKeFjEGJdDNRL101v/iORdz9tWooWD5Nj1mZIhzya2MrF/9+i16X+Ppz
-	 h/9M27wQcIMtcwlAy9SR4gkFfWaaMI2vQlMvrsrZq2zSquZOrNhPeCnTwe0WI5AZ9lIOw
-	 QxBZmWewLNQen70zc4MalAfKwLJN8CvI9gB+b07F5oRz2itdPypuFv/caXlABVDScCw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013994;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=P/2oWfjm+Lj7Yr967yIkIIVtTwhIdorkA80DIytz81s=;
-	b=crEkmVIQTf17bpjSExATqGk5a5kkvSdj6Xyku9NdN5lynu5Ob42SWwEYQIj4av+h9FHi
-	 9yOebAlIMqEBLcBoWG32I1PEdO6MEhZsWAQINPGWIkPQ8KyHw+zTMzBL77tcmhuqU5/Yy
-	 06Ss8u8mgF7K9szexLCJw0+RxkESV9p+oNkC93ioD/v15LBmIjb9p3JFoE9XBgOakexdF
-	 KxxvjOVr/+ke8PTAckBn479Vc4ueuurJfNpI7yRNeDvE1e0q3RsgpXN4e5u9K43ucoLAb
-	 +s8WIkL90yTWu6PFIOlZ1cYhOfFVGoTZZnMAzJ55BQyQqehZNcW947xTZ2B1g/F8leA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=PSWP0q9R;
-	arc=none smtp.remote-ip=52.12.53.23
-Received: from pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.12.53.23])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797014025;
+	b=lNSqt4I03AsWVSLvHukowQLLquwHIZED6Pki0JaF40u/0YF2xdC49WNQh2b2yV0ddO1m
+	 SDA+Hg//ivv4aR7LBfE8F9wPpBB5OvFPa2GmUE4rIxW5cyWaktVVyipMBOUDG0hvnShsd
+	 jn8BWR2Xo9NXgercNPUYMMwGRqtpoffEya3qk/dQHTVL00UEz3mf6I8q3UEYzPGh0lUTE
+	 fJ8oK0jKqiacli/rKj1a6ucRF5ejE/1t6ik10/YcM/cqnaoa5CfM6YvFHPOGilWo4lfT5
+	 +xktHzzqNbEp1saG3a4jOIKNjVSYrtC7/7eAF2X+weCM+97z+eHXQ4I1Qws8hoKUhlw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797014025;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=1m+rGpGzRaE0pJ2Rpq4a6FeURlkKO5yWIQm2/Qb066I=;
+	b=a6/nZtPPkdkcMWka+yo/irq/SW7/ubjPh7tJlI55NAJ1ROWj9pGBDVaovFKdVLz+2z05
+	 gr1iL7TSP/HX4QoXAgrVmiQJh1dpCohH3gLLy6e+LixPXMCn5RykZUZ7TVeHNFk6FacSp
+	 MPcQiCxyubmJlMAe0rO0P6oxxgcmw9yoehGYcRj+2+vRyJEn9sQomb/eSyeXmEP+9cwEA
+	 2b+cUORsJKHhdO/Jmwka2QgXDSCncsowzUSjjj/FEKGHd59dNetkHY/X5H+eoPJ9Zr7iO
+	 Py6rwTl5Dm1wKu9t7SM6Xbf7CCQw0OXZ7wS2eFzn+35CTsMtJ/57AdI3NlfwBDDW24A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUAc4tUh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 682B6606A31D;
-	Fri, 11 Dec 2026 18:33:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 682B6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41D3A606A31A;
+	Fri, 11 Dec 2026 18:33:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=PSWP0q9R
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797013994; x=1828549994;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=P/2oWfjm+Lj7Yr967yIkIIVtTwhIdorkA80DIytz81s=;
-  b=PSWP0q9Re30h7nQuk5wSfVSfR8ANxGByh8J7O41SE9+4PGO1xqmJr3h+
-   y5LL1yJdVVI5ZVtamQ1UCUq3jhAUcoxfnEpiaUbPdfMZJdmmPgQSpgtvb
-   nYR4QhsYAmRT21nHqIPoDS2iRPe1dPZ+Dnb+QeoEPHYWWsPswgcg2yoar
-   DjERzZkGOhxTHtS7Wqzxh4byylyx4Laz+HOa/F4NH6qqvBSHWaioI7pfh
-   gNfUCyoPizErgQvii5pGpvKLqImGKmANRo80V1XhZ6neHH3+4uveEb4Py
-   RH0t1tXPoSmHRoWAByD2Xrv7KmdYDZEbNttNCrvge1FfNlk6xJRi7qn8W
-   w==;
-X-CSE-ConnectionGUID: KblEFCeYTF68hdnPTVFF1Q==
-X-CSE-MsgGUID: ZwX1Q8h+TCCUbwMsuVhviw==
-X-IronPort-AV: E=Sophos;i="6.29,94,1794873600"; 
-   d="scan'208";a="36526279"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 18:33:14 +0000
-Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:6795]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.41.20:2525] with esmtp (Farcaster)
- id a3d88712-4e72-4b1a-a2c6-9246ff97b97e; Fri, 11 Dec 2026 18:33:13 +0000 (UTC)
-X-Farcaster-Flow-ID: a3d88712-4e72-4b1a-a2c6-9246ff97b97e
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA001.ant.amazon.com (10.250.64.217) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Fri, 11 Dec 2026 18:33:13 +0000
-Received: from dev-dsk-hagan-1f-c6b5e25f.us-east-1.amazon.com (172.19.159.5)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Fri, 11 Dec 2026 18:33:10 +0000
-From: "Craig I. Hagan" <hagan@amazon.com>
-To: <dima.ruinskiy@intel.com>
-CC: <anthony.l.nguyen@intel.com>, <przemyslaw.kitszel@intel.com>,
-	<intel-wired-lan@lists.osuosl.org>, <netdev@vger.kernel.org>,
-	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
-	<pabeni@redhat.com>, <andrew+netdev@lunn.ch>, <linux-kernel@vger.kernel.org>,
-	<tactii@gmail.com>, <aleksandr.loktionov@intel.com>,
-	<moriyax.kadosh@intel.com>, <vitaly.lifshits@intel.com>, <hagan@amazon.com>
-Subject: Re: [PATCH iwl-net] e1000e: fix link stuck at 10 Mb/s after DMoff exit
-Date: Fri, 11 Dec 2026 18:33:02 +0000
-Message-ID: <20261211183302.25054-1-hagan@amazon.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <1d570574-0cb6-4812-b6d4-aaafec489ad3@intel.com>
-References: <20261119221548.10466-1-hagan@amazon.com> <1d570574-0cb6-4812-b6d4-aaafec489ad3@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUAc4tUh
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797014024;
+	b=VicQzoj/oFi2VXEfLpuLOXbUC4z7Jtsi0hGAal0En5HDaRPsbO1T+8b+SFf7/t4ChzU/
+	 jYrA+QeZEIs8g4tGrMj8PhB4ps8wCAWItBxZ6rHDvKmTEc3o8wDL2XJmnMBJzWMZAkhsi
+	 zvjROvCGOeMZDR2fGZ4lq1wloCB4wK1l8ZtT/iOew/cirZqmQwncz/NNSkaJgU7t2/qA4
+	 fP+3NUWkSfs1XddYQoOOhLn7spOgTAWETspjK4H6vVudh3Duz5JETwRuUHcPdkfe+Q+MQ
+	 AZMir0Fp9D1IGL0LDA8vAVUqzfhVXe/e5WzwVVKId8N4YtyQxSfhv8fHKAe2qcpkB/w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797014024;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=1m+rGpGzRaE0pJ2Rpq4a6FeURlkKO5yWIQm2/Qb066I=;
+	b=yOpJAeQQjxjUAtNXjqbs12m/zZLx1f3bLiBfp7pJ/P7wcHlMTCc73LX87MC3YZrtuva7
+	 PQZENLzaQR3UHnVFA/RBc7+zOj/Kab9R4jGhNQI4ocPRS05j+WBzS/p3mYj1YC+eVCSXv
+	 rFxYDcBPJm6u37TTAAX4M/V5Ucr6kMXJ5d8izK2ZGMqenrLY0qaDs8F/Wk+sQ7hHdbfWK
+	 Pgpq8RfWvpGsWB4YLREcTYs+aao7ra962VLMRhbbl1TZvlbmp/kNDBomPNK2jBNh+GJbt
+	 xli6lBSOA20NJmWlLWL2ZCutg8M7iUkNCjeSJTGc6qzRrW0KmY9rSHiQRIKoHcOTHJA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0BBA91F01562;
+	Fri, 11 Dec 2026 18:33:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797014024;
+	bh=1m+rGpGzRaE0pJ2Rpq4a6FeURlkKO5yWIQm2/Qb066I=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=WUAc4tUhtc3nuqNZ/sExQVDk2EgE0xbjA3Pjc/i3qKfn4fHPQFeGwIF8KG4/3Kq8d
+	 XcR5A/Py2rbofltlHsPXwgRe50uB3s3Q3j8Rnpkg9h5JJ5f0mNr0VymaYGSnxkl1pu
+	 dQ7/u3bCspauCl5mA6o7/ttWn82Bb4Z8cin7kM1Ppk66nxE8AhmoSRCrK265uAOEzm
+	 LDpZ2b8O5tORQQQ9ALSxBWwTnZ6PgmczIOK4/PXKoE+TlHxO186fHpWdnB0xYKTH5O
+	 lbx4oOW6/fz+5rk+rjJSg7X4DuK38f4WhQ+Y8gEn8XcGsO1pM2b1ndRsTzMC3Hw2mA
+	 u1quWFGFKe99g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5D83A52994;
+	Fri, 11 Dec 2026 18:33:43 +0000 (UTC)
+From: Quinn Valencia Cecil via B4 Relay <devnull+qnncecil.gmail.com@kernel.org>
+Date: Fri, 11 Dec 2026 12:33:41 -0600
+Subject: [PATCH] drm/vblank: Fix vblank count jumps from early restore
+ timestamps
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,34 +83,146 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-vblank-restore-signed-v1-1-577106b6ecd7@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMSw6DMAwFr4K8rlWCVAS9StVFPgbcT4JsQJUQd
+ 2/SLufpzeygJEwK12oHoY2VU8xgThX4ycaRkENmaOqmNY0xuLmXjU8U0iUJofIYKeDQkWl7d6m
+ 70EN2Z6GBP7/u7f5nXd2D/FJi5eGsEjqx0U9lSsIjx3OQNy48w3F8AeLv/wyaAAAA
+X-Change-ID: 20261211-vblank-restore-signed-f8e169b508d9
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: =?utf-8?q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>, 
+ Jani Nikula <jani.nikula@linux.intel.com>, 
+ Aaron Erhardt <aer@tuxedocomputers.com>, 
+ Werner Sembach <wse@tuxedocomputers.com>, intel-gfx@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ stable@vger.kernel.org, Quinn Valencia Cecil <qnncecil@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797014023; l=4785;
+ i=qnncecil@gmail.com; s=20261211; h=from:subject:message-id;
+ bh=dxMWFyoxcRtH9Y0ILI9xvQZSNv7/Va03ilCWTxg22e8=;
+ b=4GnLs/X+fy1CcpVTTo45530q8y+MAIYXuz1CkZ7fpMITgucL9EFvt8WGMw0Tj07qtlMWX6Gmr
+ SF6ficctFGDAODdIdYYzKD83Mzzc/ZYOQiERUqOJjBRmzyAyJJEVse1
+X-Developer-Key: i=qnncecil@gmail.com; a=ed25519;
+ pk=8XBmUGk294cORClB3MXLETF1hYW2BweN2ETCto6fNBU=
+X-Endpoint-Received: by B4 Relay for qnncecil@gmail.com/20261211 with
+ auth_id=1845
+X-Original-From: Quinn Valencia Cecil <qnncecil@gmail.com>
+Reply-To: qnncecil@gmail.com
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Thu, 10 Dec 2026 10:29:13 +0200, Ruinskiy, Dima wrote:
-> One thought - if dmoff_at_lsc was set, the watchdog acts on it, but does
-> not clear it. It relies on it being rechecked at the next LSC. This is
-> OK, as long as that part of the watchdog can be reached only after LSC.
->
-> Currently, this looks to be the case, but would it be more prudent to
-> clear dmoff_at_lsc inside the watchdog after acting on it? Or is there
-> some corner case I am missing here?
+From: Quinn Valencia Cecil <qnncecil@gmail.com>
 
-Hi Dima,
+drm_vblank_restore() estimates how many vblanks were missed while vblank
+interrupts were off from the difference between the current vblank
+timestamp and the last recorded one. That difference is kept in a u64,
+so a negative value wraps around and DIV_ROUND_CLOSEST_ULL() turns it
+into a huge frame count. The vblank counter then jumps forward by
+billions of frames (e.g. 2875957030 at 165 Hz).
 
-Thanks for the review. You are right that nothing explicitly clears
-dmoff_at_lsc. I believe the resets implicitly clear it, but to be safe,
-I am going to post an update to explicitly do this.
+A negative difference happens on Intel hardware with PSR. When PSR stops
+the timing generator, the scanline counter stalls and then jumps back to
+just before the start of active. The last timestamp, sampled just after
+vblank, gets adjusted forward to the next start of active, while the one
+sampled when vblank is enabled again gets adjusted backwards to the
+previous start of active. The difference can be almost a full frame
+negative.
 
-	if (mac->dmoff_at_lsc) {
-		mac->dmoff_at_lsc = false;
-		pcim_state |= E1000_STATUS_PCIM_STATE;
-	}
+Userspace waiting for a specific vblank, such as the X server's Present
+extension under a compositor with vsync, then never gets its event
+because the counter has jumped far past the target, and the display
+freezes.
 
-I reran the 7.4.0-rc2 HZ=250 tests with this change behind a Cisco
-C9200: 8 switch power cycles and 26 port-shut trials. All ended at
-1000 Mb/s Full with jumbo pings passing, and the new path was taken 4
-times. I will post v2 as a new thread.
+Do the division signed. A result of -1 is expected in the case above and
+means no vblanks were missed. Anything more negative is unexpected, so
+warn once and treat it as 0 as well.
 
-Craig
+Fixes: d0bb96b4be69 ("drm/vblank: Restoring vblank counts after device PM events.")
+Reported-by: Aaron Erhardt <aer@tuxedocomputers.com>
+Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15621
+Suggested-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Quinn Valencia Cecil <qnncecil@gmail.com>
+---
+Some background on how I got here. picom (with vsync) kept freezing on
+my Arrow Lake laptop (165 Hz eDP, PSR1), often within minutes of normal
+use. It was always stuck waiting for a Present completion event, and it
+turned out the eDP vblank counter had jumped forward by about 2.9
+billion frames, so the MSC the X server was waiting for never came.
+
+Tracing drm_vblank_restore() showed that the timestamp taken when vblank
+interrupts were turned back on was sometimes almost a full frame earlier
+than the last stored one. Every time, the scanline read back at that
+moment was 1199, one line before active on this 1200-line panel, and it
+only happened with PSR1 active. Ville explained why in the issue: PSR
+stops the timing generator and the scanline counter jumps back to just
+before active, so the new timestamp lands on the previous start of
+active. With the difference stored in a u64, that small negative number
+turned into a huge frame count.
+
+Aaron sent an earlier patch that warned on any negative diff:
+https://lore.kernel.org/lkml/20260108165139.1381835-1-aer@tuxedocomputers.com/
+Now that we know where the -1 comes from, Ville suggested doing the
+division signed, treating -1 as 0 and only warning on anything more
+negative, which is what this patch does.
+
+With it I've had no jumps and no WARN over several hours of use, an
+overnight suspend and docking. An earlier version of the fix also ran
+four days without a jump.
+
+I used Claude to help with the analysis and the patch; I reviewed and
+tested everything myself.
+---
+ drivers/gpu/drm/drm_vblank.c | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/gpu/drm/drm_vblank.c b/drivers/gpu/drm/drm_vblank.c
+index 258b78a29c..cd6501c646 100644
+--- a/drivers/gpu/drm/drm_vblank.c
++++ b/drivers/gpu/drm/drm_vblank.c
+@@ -1591,7 +1591,7 @@ static void drm_vblank_restore(struct drm_device *dev, unsigned int pipe)
+ 	ktime_t t_vblank;
+ 	struct drm_vblank_crtc *vblank;
+ 	int framedur_ns;
+-	u64 diff_ns;
++	s64 diff_ns;
+ 	u32 cur_vblank, diff = 1;
+ 	u32 max_vblank_count = drm_max_vblank_count(dev, pipe);
+ 
+@@ -1611,8 +1611,23 @@ static void drm_vblank_restore(struct drm_device *dev, unsigned int pipe)
+ 					 &t_vblank, false);
+ 
+ 	diff_ns = ktime_to_ns(ktime_sub(t_vblank, vblank->time));
+-	if (framedur_ns)
+-		diff = DIV_ROUND_CLOSEST_ULL(diff_ns, framedur_ns);
++	if (framedur_ns) {
++		s64 frames = DIV_S64_ROUND_CLOSEST(diff_ns, framedur_ns);
++
++		/*
++		 * The timestamp computed from the scanline position can be up
++		 * to about a frame too early, e.g. when PSR has stopped the
++		 * timing generator and the scanline counter has jumped
++		 * backwards. A diff of -1 thus means no vblanks were missed.
++		 * Anything more negative is unexpected.
++		 */
++		if (frames == -1)
++			frames = 0;
++		else if (drm_WARN_ON_ONCE(dev, frames < 0))
++			frames = 0;
++
++		diff = frames;
++	}
+ 
+ 
+ 	drm_dbg_vbl(dev,
+
+---
+base-commit: 45ae4867a164093be3c14b5840f01bb833481f83
+change-id: 20261211-vblank-restore-signed-f8e169b508d9
+
+Best regards,
+--  
+Quinn Valencia Cecil <qnncecil@gmail.com>
+
+
