@@ -1,104 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981758;
-	b=A7opoKUZZKjRwYSHfZSITQ+C9N5R+sQsajM+tsOBjR4hVf/oDBfpQnTTR2HNWQE4ULqm
-	 CmysM05CWZ2StKJ3fUcjRNUSdPJDbWVimKi1SbQbMzbH8pWO1gykTu8uYVyYZHOFv+yE9
-	 rl4Q12EI6gdz2iWE/QC85uYDG2kr86aRqJfXCyyU0ci+ct8DQMHf7bOPIMkFDrm1F4+Ae
-	 GkEw0lZ0ItMGDmBhWEIakSXYl3xNOiQDQ7HgjGwKBBTewUv16EzpPagvwOjoP9kQ4xQbW
-	 vMsKNODnEmG5vDhJfWeJLq8r7JZsaGndBEbfZAuDso3O7QJgRzOgAnQUHAxFMgKBEAw==
+	t=1796981768;
+	b=ouMeuo63pQwZTPbyaEuvPCn43qqC78oHP2NzYcA5Z4Le6Yk/2jZAeHztrn2uaywSIz2g
+	 CMD9QQHd7KKIykAdApdTesekgY++3Ye7eZ8oUCAdyTCOF/FXxnbP12fiojatX7BlWD82r
+	 0FC3STBafA/eXInDPt0YSDWfXd4aAj/RsozOEcgvQDsu3Dmh6hWquA74f7h4f8GqZe4zG
+	 gK1NOpadlH9irSJlJnH9wW9LXPFmHBdrLIE6Udbk+Fqos6LVzPWK6foDbHquNPaiElvoU
+	 dizwqfCJzHTaKFy8CAihVXQWjjip7dXHoOFm2Ej+/lfzJbuXEZ46FwWXqWCpLkHRgjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981768;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+/v67tzG8TfD2t1mPI9dJZX0J6fdJNr7EYP5zu2/nno=;
-	b=tl7D3R9T0NgIkGBm8HIDBn/QcjAA8DEEQ/r4TPeNzbAH6GZ5ZzP0DHLd8J3dWnEdUxVY
-	 kjmJwAGzMlLKdez+kbQ2MZZF16uhl8cNa0HPABzVvQltsfdR2F2oQZ42QibAkhaPQ8UTb
-	 bC+b+YxEtOb9NZT3XCsqcNyodKXBV8q1lXhNnm7zV5E83kLf2sksHSJuT2LU/RQUSQd7n
-	 /PQZRhdy/e94qNaBnPWMxSnIADw7ddaBrdffB5tagb8bcpElx7lsmdAx3BpgUK6q54IrG
-	 GM/C3Cs6rmd0E0ut6srEqYezMTOnb1nMaoeCBxR97zQpmh0jeB4O3mIs+la8igWnsgQ==
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ogos29G9WcHqNS3VsCo2KIrPGb4gBg77We4jVij7iuc=;
+	b=1MEupFDScAfVqT/S71qFL6uEaUGsyUnJGEfSak7E7vy0uKiVyYtGug4Ox14VyoXZqFD7
+	 X94ZNj04fAC2PVnxv+s30WolZ3Wd6DK2lPZzcO0BKTPfAHA3pxpU+1jXY2H28NTEiYOiL
+	 3yCV4BEtTudQUjUCUa3zczZil6LL27CPnuhUrDOI2OhkDcrLMnaj7o4JSL0Vrxf8fcWy9
+	 aOACIa0Qm8bz52xu4IXbcEUl4UtuI6rJEL5gnxSz4M9te6P1B+Ra3ioBnjY5esPGL9BOH
+	 ADPqamokiXcQ9zE29paRstCQC9nCuet4Z4zk6vqxLbsYgcRYgond3avBsQo/Uptdp3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lH3WIINd;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TAykcTHZ;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C067A606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:35:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C067A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 503FB606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:36:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 503FB606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lH3WIINd
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so3413365e9.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:35:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TAykcTHZ
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-49d05d51553so4649555e9.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:36:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796981756; x=1797586556; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+/v67tzG8TfD2t1mPI9dJZX0J6fdJNr7EYP5zu2/nno=;
-        b=lH3WIINdhAApzi2JO/zBkATu5lvCDlGx6h+NmwjOLoq7sTFCCnJtzQLw65SQZCoYWE
-         6h8X/FYYdMWODSYkKnD4LPIkNUFGqpqsCejsu5TgG0piAOuO9GReb8aml5oj2C5L4bmW
-         fkqoHdM0zlOtGvijqECL3CjcDrFeDYHppuo2MmmZ6fCIMHRgwdfHr4+SFympVFJrXxBR
-         9FqbYL7dFnQXpq1nO6qb2TUVFDjxfSgtK8V0JNudX2OURGb2MMyR1zLM/hAz/5GWitit
-         4L/PyEJ7yyck4pGnYKPRf/nz4WcRqJsxsGIrI/T3AhvxW57ApCQrsBPI2EWlgDWoDyq/
-         wypw==
+        d=gmail.com; s=20260707; t=1796981767; x=1797586567; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ogos29G9WcHqNS3VsCo2KIrPGb4gBg77We4jVij7iuc=;
+        b=TAykcTHZbE2FcvDtHNa4HATaO9ltifO83/4wUvN3AGsBXA96DN9GIGJfL4C1z2sYr5
+         MdI7kLu5cRUbPbSrPL6tcjI2IqWpHOJTZwrfqJAfFOffEdVyBs3owbqiXMvpI13UscZM
+         AIdl8JtQGFhYmoe6L4/xvLqIXDKMNRrObKqHiaedBvcRS6jMDlddwOIMy0KGVkYTSIoH
+         krm7zEFW9kDUpX2MUNyXyViNoTJbAWImnFbkJ9qnxsRiFCaykj76XvW4S8nSa/4+sO6h
+         jfb4m4WGHrojxIKR6UxKc/c8aOzy577jov5sfgUhgK3h46k75eUrIs1zG+JWziCeUR8D
+         le+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796981756; x=1797586556;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+/v67tzG8TfD2t1mPI9dJZX0J6fdJNr7EYP5zu2/nno=;
-        b=z0SMwLNjfZBTqbZRV8xn+6vAfRj1cE0CAWUi3QXfikXJzxMA4KLQrxJGDLhABAQeQe
-         KyGTJxNnYMpzjurxvqk2BB58YDia4b5GXjNg0Itz/kmqz43VicFxM3G2qvliGlYpw+3h
-         Xpk3W4rW/sUeeZPn/ta+Qw0NQi3ZH0+v9HHfi27aqgXZOyImfNonq31GL8FhYmYIKYUQ
-         X/a3D4kPaeTUlh6pLa35rnTm8+ZUYwx3jBnpgDWr/4QxxCEt6yxwWIXRePPFdk/p/Pmg
-         6LZ5A1pEBnEIUqhxr59+FXKUZlzpy27+XytkCFOeVpRFemA+RcStbwe7K4xp1DYgT+z4
-         YxeA==
-X-Forwarded-Encrypted: i=1; AL+hErG5PEaZ+v4fo+V67e7xqN5dEVO2PpyosPeW1SwjjzlLEjdkFmvmUwX24x1lWfuCI5I+5WvUmYlWtNeATwI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8m7VXpsuXFNu9raiPk04kYHMKAyIb9IhN+QcfPDLh6rdtILw1l
-	8+nm2ZQJ3OXPWic9rMC7Rh/REMuRvDZMRlslsx0X03vfv5SGGi7EOY3u
-X-Gm-Gg: AZFdTZc7zBzw8h59Yc/cJkCdv5i1EP6gP/HQlzzui0NOKGDRpgx32Tm/t5gfZIH72rZ
-	A3kHc8bulb+l4oluJ++SSTHoj4TQYNvHVXUAxqtRDK0Su+NL8nELJJk0933e+T6boVaTcoiprVc
-	gy8bmQyY5O3pDmFQYSXyRFPtqbxGIg+q7Lzu0Vt+VOgilcWluXcA82NPArAOE1JEUQNyKYnEpnC
-	hASc6SeIBOFQtzR4U24zNimS7L/Nq5rk1Sosogtp7PW6duPtATSzFZz9jYzT+T3zNaBZ2KNclBw
-	tR5li5lhBQpcnITOc5SmEiM834kVblb8IMlDhj8yi2fHuHOVoQTepkH6nscey/XhXeZIuO1DB5x
-	rtClH1X5nbwEh0ATET1KdO2f9SCDd/fpMVy7SZkKFLaugny17QZloGfEFgl3lSsTKldRzzUsQ4Z
-	V1xOGEk2NuLbIqGK7Oci8ba4Dqx1JcMkkiEtkwiwjmAY2XHBMeuYluu8NhI1Dsaxdv87twHn4xt
-	KH83rOXE6s57maxj5bYjNwm+x49sxhttKRJ281CIi/7jTt74UDzuH0WKGvu2sFEGdB/V7LSRhwP
-	0+7ZUF6P2pMOm9V+mUJLbGGhKp6zwCYQ4jdZ3klIZrixO11lg5tZZNCvY1AHAmWdypqhq9Xwa3s
-	F4l6/Ir3aawJaQFLAyZYeD2HY2uJP0ldOWgrhVCBlpybnQYy6bJQyI8LVHKY1KE3mWOwppIHl1h
-	Cx24PKM4CEeKpYC/uxX2EDWJ6vQpQLCcUt46j2Db54fGwGA20sTRDL91M0kuI=
-X-Received: by 2002:a05:600c:8715:b0:4a2:e0c:2b0a with SMTP id 5b1f17b1804b1-4bc27a152f5mr38942315e9.16.1796981755808;
-        Fri, 11 Dec 2026 01:35:55 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a02-3100-a836-1e01-34cb-171c-1459-9527.310.pool.telefonica.de. [2a02:3100:a836:1e01:34cb:171c:1459:9527])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28ae4e83sm55836145e9.3.2026.12.11.01.35.54
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 01:35:55 -0800 (PST)
-From: Karl Mehltretter <kmehltretter@gmail.com>
-To: Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	linux-rt-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] sched/rt: Fix lost RT group entity on ENQUEUE_RESTORE
-Date: Fri, 11 Dec 2026 10:35:40 +0100
-Message-Id: <20261211093540.14512-1-kmehltretter@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+        d=1e100.net; s=20260707; t=1796981767; x=1797586567;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ogos29G9WcHqNS3VsCo2KIrPGb4gBg77We4jVij7iuc=;
+        b=rudixMsX9ZQGZNjP2fTK6ueNXo1od5/x335gwDKr7DWA0A7PKydm/zqW4SPi99h75T
+         lvieo31nRGz2OEbFbHRwmj7IXxsam+yfxGl+Q5dajJCbw4aYfSdCHYxp93yum6C2l3+j
+         fzUCQ8ANFi+0b0kekbQenEdgeFBYrxllghJWEIJOz0sSXM/1JKpVggfDpsplA1w5rpHC
+         1yc8H4LqgelZ98Eu0JzdR7EBs7aHisE+Q/SNGuXGmUVKfV2Oy2oPdD1xl6XRJwo9Bbl5
+         ZggUg4eWt7b6Srg9Sgq5JjnTaM0N0jJ0mfHK4OMkUtSCoo2PZ7fIgsCwiQBUPv93aH86
+         nxaA==
+X-Forwarded-Encrypted: i=1; AL+hErGn6OsMyzEkctRmotExajMl+x2TAuikPoVw5O3DkbeR7pX6FgLXSKgl5N2TWEmpD1Yx/sqfUBOTCpHNwF4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+cFZil1Ea8hQ5RX90T9eRFFeYJVH4FkKDRm2hRCHkAsOuHYN5l
+	xMUNkFkYu5CqcLcteSwGVlfkiG3EacD7PFpsVtPYwTi7aDFEYwHpr7p4
+X-Gm-Gg: AZFdTZcTk8pywPvGkT7cNjtzTYpG0554DkLH7q7caUzv1oPMyIMzk4yDRGV2FxmW2DZ
+	Js6zqJ+fHLRkxSNllQGU3DKbUbGsevq6E3OPhL/eRqssj4qbmiVRPHQaZDb6La2owv+AmxiZpie
+	IpgfZ8I0BlO2P14nP6eyn6QBYGMALGU1mYQr0XO8saI5PT3JMwdOB6mjsLO6Fsxmk1YJqFGHu1A
+	oND9yRUvvabI1wh01cyF/+Ow50vJrtUUPW1XGc6aoDLvUYc8O6BE7/9q/4OwrvoaqSzPq/YBW3H
+	PFN0gLxZ2FN+fNbiOFwdoe4+uh5EN4J9HgMehuokPknSMAXyQ73aaLmVnhQBS9nwS4GhFVSrAzt
+	nL0ZYxuKyuRyk0CmmdrQ8cyqKRksUBsMJmkLsoE6ynT7OnByjUHRQO/gxOz562Nj8t50GKAy4bs
+	aL+eHGc+sKiqAvFRIYDriW5aTG3nt0rulBja6En6eYr28AEEv0ZRYqt28xBZuRPcDhiHMbxQ5Zd
+	YrROYZ4ltyWDQ1jpo1Kg0GbGZC9Sv98tRFc6f/SB1yayWSLQ6hTPAZNMPH7o8TMcNk12zMmleyc
+	1dnCU7Mn7XWmREoadJloduwupqr95KrKwf1NGOc66mRhvS3xcI0wmXxjFvVKjXwVbLA=
+X-Received: by 2002:a05:600c:1daa:b0:4bb:e992:1ddc with SMTP id 5b1f17b1804b1-4bc27be245amr36369075e9.31.1796981766462;
+        Fri, 11 Dec 2026 01:36:06 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a79d559sm32030355e9.9.2026.12.11.01.36.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 01:36:06 -0800 (PST)
+Date: Fri, 11 Dec 2026 09:36:04 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Lawrence Lin <deduce@gmail.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>, Petr Pavlu <petr.pavlu@suse.com>,
+ Stanislaw Gruszka <stf_xl@wp.pl>, Masami Hiramatsu <mhiramat@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, Luis Chamberlain <mcgrof@kernel.org>,
+ Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen
+ <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>, Krzysztof
+ =?UTF-8?B?V2lsY3p5xYRza2k=?= <kwilczynski@kernel.org>, Yaxiong Tian
+ <tianyaxiong@kylinos.cn>, Tiezhu Yang <yangtiezhu@loongson.cn>, Mitch Hen
+ Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
+ when loading them
+Message-ID: <20261211093604.7a207671@pumpkin>
+In-Reply-To: <20261210170918.983659-1-deduce@gmail.com>
+References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
+	<20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
+	<axbZLf14HnDcko0K@wp.pl>
+	<20261207181941.3384cac2@pumpkin>
+	<20261207133246.566a3ae9@gandalf.local.home>
+	<20261210170918.983659-1-deduce@gmail.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,59 +112,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-With CONFIG_RT_GROUP_SCHED, requeueing a PI-boosted task in a throttled
-group without DEQUEUE_MOVE can leave the group entity queued but off its
-parent's priority list. Dequeue drops rt_nr_boosted to zero and delists
-the throttled group. Enqueue raises rt_nr_boosted again, but
-ENQUEUE_RESTORE without ENQUEUE_MOVE does not relist it.
+On Thu, 10 Dec 2026 11:08:45 -0600
+Lawrence Lin <deduce@gmail.com> wrote:
 
-The next pick can find an empty bitmap and hit the BUG_ON in
-pick_next_rt_entity(). set_user_nice(), migrate_disable_switch() and
-__sched_setscheduler() can trigger this.
+> They differ on a module whose local symbols were stripped. After
+> "strip --strip-unneeded" amdgpu.ko has no symbol for 8234 of its 15957
+> ftrace locations:
+> 
+> - for-next disables those 8234 records and lists them as
+>   __ftrace_invalid_address___.
+> - v3 zeroes them along with the weak ones, leaving 7723 records. This
+>   is what the sashiko review of v3 pointed out.
+> - The build-time kernel keeps all 15957 records, as the weak ones were
+>   decided before the strip (kvm.ko still loses exactly its 18). But
+>   with the check gone the 8234 are no longer disabled, and reading
+>   available_filter_functions hits the WARN_ON_ONCE() in t_show().
+> 
+> So deciding at build time is the only one of the three that tells a
+> weak function from a stripped static one, but ftrace_module_enable()
+> then still needs some answer for records without a symbol. If it keeps
+> the check for them, it is back to what for-next costs at enable time,
+> and the build step only removes the placeholders.
 
-Relist an entity whose on_list is clear. Empty and throttled groups
-return before this point.
+Just zapping the reloc type a build time doesn't work.
+The full list of relocated mcount_loc addresses is needed to patch out
+the calls to mcount.
+For x86 the 'call mcount' could be converted to 'cmp $mcount,%eax'
+(both are 5 bytes) in the .ko file at build time.
+But that won't work for calls that aren't in .text or for architectures
+that have absolute addresses in call instructions (nios2 at least).
 
-Fixes: ff77e4685359 ("sched/rt: Fix PI handling vs. sched_setscheduler()")
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
----
-Found during locking analysis, not from a production report.
+I wonder if some of the work could be done by the module loader?
+It has access to the entire .ko file.
+(I've not looked at the module loader code.)
 
-Assisted by an LLM.
-
-RT_GROUP_SCHED may soon be marked BROKEN [1]. HCBS removes this code
-[2]. Still, this may be useful for existing users until the code is
-removed.
-
-Reproducer:
-
-  https://github.com/kmehltretter82/linux-locking-formal/blob/rtg-pick-repro-20261211/kernel/sched/rt-group-pick/repro/rtg_pi_requeue.c
-
-On arm64 QEMU TCG, each tested trigger crashed in 5/5 boots before the
-patch and passed in 5/5 after. This covered v7.4-rc6 and sched/core
-af472be82873, with PREEMPT and PREEMPT_RT. migrate_disable_switch() was
-tested only with PREEMPT_RT.
-
-Only delisting on DEQUEUE_MOVE still crashed in 9/10
-sched_setscheduler() boots.
-
-[1] https://lore.kernel.org/all/20261209-sched_dl-v5-1-2a3fa8558f35@linutronix.de/
-[2] https://lore.kernel.org/all/20261109163616.195264-1-yurand2000@gmail.com/
-
-diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
-index 81a71aa5f09..263014eca34 100644
---- a/kernel/sched/rt.c
-+++ b/kernel/sched/rt.c
-@@ -1354,7 +1354,7 @@ static void __enqueue_rt_entity(struct sched_rt_entity *rt_se, unsigned int flag
- 		return;
- 	}
- 
--	if (move_entity(flags)) {
-+	if (move_entity(flags) || !rt_se->on_list) {
- 		WARN_ON_ONCE(rt_se->on_list);
- 		if (flags & ENQUEUE_HEAD)
- 			list_add(&rt_se->run_list, queue);
-
-base-commit: af472be82873f9e0f184a44ec22aabb3a88c9577
+David
