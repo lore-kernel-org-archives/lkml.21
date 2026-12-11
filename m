@@ -1,51 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.0.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981541;
-	b=uexdrZlBH1gTK9oN4yeoA/NHNbkPZoGUi1KOCzrOmXGww6kBJ15sXELEXyxTgkoAulVW
-	 WatiE9XLUP+H/Rb4qmKjCq+xoMm2J06D9ciLbiRPZu1+Uw6EfWpAnjH/QDIJ6Feidz1Th
-	 EIRJSBw8/PN+U4ATeTYWczprSGUpte1JsREJ3OULwDGu75mDzBR+0rNMLz6khabajuXgv
-	 aK+IKkpFjroAnhUMi4h6jS6c5LBCherd6NqZeCvkWD4DnkLSU9ncRzCrDZktboDjBHshj
-	 /V1p8Bk2FPmLu/HL5SK5BJw99I6luiLVI28XRlD7RS+ugZk5kiwVh2CMRIqrBdoiMsg==
+	t=1796981548;
+	b=pkV05p28+FCdlNyY+cdpqd00xe5XXGB/d5StF/Y7sSdQu8Yvv1SyHjdtpPL3iSUGKzCQ
+	 qp6B9d8Je9Ni4zqui0/ZuxqF7CIKI/QtNcQthYsL49oipeRsjF2x4d6+koNGuFr4hqJyA
+	 Y/n3tQTpEc34g8+DbND7oEo4q5/UjUv7rA1pbYT2YZg1T47tT6hqJZgAXThCLYYRhpgYr
+	 S3QYKBkiUoNWALe8aliHU5PgEIKLHYIv8eIthbiVq2n4AJRyS1nZc1JbRw+OJ9dRgc1b/
+	 h/i0HEjPIorXNoRM+K2249TIxgayPMXxzB8Lkc9x5+mxAqJEUKo5mwYBrA3R+SOwkog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981541;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=E3a8fZahTlssNDaBuVQh8yOZIaZpG5qK3qEnQGT3NoM=;
-	b=NXCdrO+XcJ9JoGBJ9Meyl4eWaW475jBWph2+Z7wipkJQnr6g6mllXHBCcUUsbUS0tqin
-	 rxLibwLvrfkKtOhWJIKR339nGm72vYYH5+CdFxK+HP57/1pjLlbn6J4tPU/P7mInC20Tb
-	 CjIJkSncfaOmGEmDyfx9mTVTxZO36/FX3hvn5EfajRi1hU1brpVv59OPn/h2MMVZNDl5K
-	 p89nhUznUGjRSH09FqxY80UEF5hrGaEHNSyrIZuPIAYr0kmwvNHfXntr+F+PmXe/M8geN
-	 vUy9C2CAF6HLgAeEu2Zmxxt5ME/9Xx/fZTivchfa3f9n+iXEE8X2/NqzJIHZyClgFRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981548;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=X036zXT5NNAjOXzBCNqLgHJ4w7NjwGGw+zr+Ux00c3k=;
+	b=WsIDBVKxjNlQG+854O27mqG1LVfxQGoxIgL4NSqQUJS9fN2vq1OgBw3yuFakur4VwQam
+	 wcLRSrPert9wEpO/rYEAemjKw9A4Et21i8ls3vHrkDBgImqF5WFQUXGTcZ47lGxJJKmUY
+	 FbRDPlN/DJT2+QDj//ADkCeeOGD2ffcy/F9rnBYNY7WXjimmkPn0O9FZtRbp7WuXLvgYL
+	 61sVSG+AajrYU5wKwWbmibIpKUaLH+WXrNxztDysLYb/rIKHsUIFJ/KjBBZlqJGhkEth+
+	 kiK5HU62BFnY0PsE0+4d0s5dXOXQq83opxdRJ+ceWN+iqKraq0fBu2ND4D2MsPnjZ9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=aWk9gkDY;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=talkjune.com;
+	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
+	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=A9T193Qc;
+	dkim=pass header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=hG6IUFBC;
+	arc=none smtp.remote-ip=104.30.0.203
+Received: from a-cad.cloudflare-email.net (a-cad.cloudflare-email.net [104.30.0.203])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18F76606A31D;
-	Fri, 11 Dec 2026 09:32:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18F76606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A0A2606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:32:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A0A2606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=aWk9gkDY
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7096e4e10;
-	Fri, 11 Dec 2026 17:32:16 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] ALSA: korg1212: request the shared IRQ after initializing the MMIO pointers
-Date: Fri, 11 Dec 2026 17:32:14 +0800
-Message-ID: <20261211093215.592052-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=A9T193Qc;
+	dkim=pass (2048-bit key, unprotected) header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=hG6IUFBC
+DKIM2-Signature: i=1; m=1; t=1796981547; d=talkjune.com; mf=PGIxYXVqNnRy
+	cWVya2xwc3ZiY3k0cmlvamF2M2oycGdtN3hzdmttZTZscmhwd2t3dDd1Y3FAY2YtYm91bmNl
+	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
+	cf-bounce:rsa-sha256:Tl6jrEf7gPjW9e/PewAfk+vm0TKe7kFeeuYfKpQAS/NsEXemdP+t
+	zypeSqeybocrkPryq39vdpehf/YydkQrABc3WAV8rvrEIJmm1FeovIvpJ864IP2X9XPQ1w6S
+	qAXOlYpc+YdGeht4b/C5JYLDLP8pU3vd9XaHe+9+mXFsXENBmre9Iu5zGzxdvpFLToxMWvTV
+	A0pLC9oFbY05m6B5BzANoXKiGwLDNXWkVnGrbvwBYMaKmqlmt/XoHkqBlbStznWYlymBlL+z
+	tsnrkXSlYVTPUOwHV9Si5/f8RG5mWyjXNbKzpcW2ESz/zeD1Dm7RJkmgYIN1cVJSY5j4DSe+
+	Mg==;
+Message-Instance: m=1; h=sha256:U2yz4QNV+LVfBH3Q460PMVJxrOmNOfvW9GEyoFQZ
+	MAA=:lEVHxYvbNZ1xfg0sOczwEINC/cZl2w5CXU8qiqWg5BY=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
+	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796981547; x=1797586347; bh=
+	X036zXT5NNAjOXzBCNqLgHJ4w7NjwGGw+zr+Ux00c3k=; b=A9T193Qc6WGMqhGVDkQMc+4H7Wa
+	1/J5viRFD4YrzqbEVzhopGxkjtOq5zEfAmxqW/ggQDKLbzmV0PsdxhuS1fPFVYHX+nmceNIWe5f
+	Gx95uEkXxaI4HBcndl/UOEJGrx8bb7tZwCasserx0ifXFKWcRDlMC9tU5f5M6iqIy3YB7dC5ie1
+	3lkCoJB170a50nuqj7QBeukD3yzzsaXW21OLcfSujlLHQ2wqzfd722R8zTdf91tn2UN37XFPKiK
+	3WN+Q7dne9Ef4ZmQaTgjmAW4ghb0n+enTsI+tl/+Sivm+/81SGckSmpoUrMCKvhdfHvPqcoA+2B
+	uN6MMAr/7bRbTag==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-email.net; c=relaxed/relaxed;
+	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796981547; x=1797586347; bh=
+	X036zXT5NNAjOXzBCNqLgHJ4w7NjwGGw+zr+Ux00c3k=; b=hG6IUFBCJZ2LbzwFYRJ98uVyllj
+	Y3GhCsbNrJvUHcIqBsz6hOjyhLkkRli35WS6FEnwFTYduq9SfbUzDBp6dR7Bw7gYaSd0u2K3sMM
+	BsExfWLTYpY0zkR+6b84W11UCT/qCSuWK2SW5X8GWGDy+0F729bfy6PvkuWCrjNRYCxlMNuHDF9
+	C8SzN+am984FeVInb4qQIogFIj1hDrKXWIJpr/QiUS3RMFXC/LuuvRJduSI3RlaidRT0+D3NAtA
+	g/SV3y95VwM0Y1vLx1n5mx7SDgk3Z5pz1TaA4VsPYAlP9Nx/mDY8liYQHM4MclGK5i0Sd2ITZK3
+	7q+eWnB7hokEiPg==;
+Feedback-ID: talkjune.com:5:3:Cloudflare
+From: "Mar Dominguez" <mar@talkjune.com>
+Message-ID: <gHnUN3E8fESRXieaRIS32bg0oviaKyD8GSyB@talkjune.com>
+Date: Fri, 11 Dec 2026 09:32:19 +0000
+Subject: [PATCH v3 0/5] RDMA/rtrs-srv: bound what a client can make the
+ server read and send
+To: "Md. Haris Iqbal" <haris.iqbal@ionos.com>, "Jack Wang" <jinpu.wang@ionos.com>, "Jason
+ Gunthorpe" <jgg@ziepe.ca>, "Leon Romanovsky" <leon@kernel.org>, linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,90 +85,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26472368a03a1kunm017df869d0cd3
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSR9JVk8dT0NDHx9NSk4fSFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=aWk9gkDYK10enuFomPtuTRMWlPcsBhFs/+r0QR5F5L7L+iJ2GrjQmGHVjse7/XCcZjgtMJMk/9YFEQ+nPqKGyrnqSYAJ5SYirffvi+6RXxRNexn5ADp9zVqUfIfbx7cKrhgcAQHCZrQbr1otDA/FSdy7BOm6x+uX64QfSpOyAow=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=E3a8fZahTlssNDaBuVQh8yOZIaZpG5qK3qEnQGT3NoM=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-snd_korg1212_create() requests the shared interrupt before the MMIO
-register pointers and the shared DMA buffer are set up.  The interrupt is
-enabled when request_irq() returns, and snd_korg1212_interrupt() reads
-korg1212->inDoorbellPtr unconditionally; a shared interrupt in that window
-dereferences NULL.  korg1212->sharedBufferPtr, used by two doorbell
-commands, is assigned even later.
+rtrs_srv_rdma_done() accepts any header offset inside a chunk, a READ
+may ask for a reply of any length up to the chunk size, the chunks are
+allocated without zeroing, and the READ header is read back from the
+chunk, which the client can still write, when the request is answered.
+A client can therefore make the server read up to 16 bytes behind a
+chunk, and send back the part of a chunk that its request did not write,
+which with init_on_alloc=3D0 holds data the pages had before.
 
-Move the IRQ request after both initializations.
+Patch 1 makes the server answer a READ from a copy of its header. Patch 2
+checks that the request header fits in the chunk. Patch 3 allocates the
+chunks zeroed. Patch 4 rejects a READ whose descriptor is longer than the
+data read. Patch 5 reads the message type and the usr_len of a WRITE from
+the chunk once. With init_on_alloc=3D1 patch 3 changes nothing; patch 4
+still stops replies longer than the data read.
 
-The crash seen when the interrupt arrives during the window:
+Changes in v3 (v2 is
+https://lore.kernel.org/linux-rdma/AeNKJ93rUEoOmlxAbrw4ZjRHl8Zxomz2sPw7@tal=
+kjune.com/):
+- Thanks to the Sashiko review of v2
+  (https://sashiko.dev/#/patchset/AeNKJ93rUEoOmlxAbrw4ZjRHl8Zxomz2sPw7@talk=
+june.com),
+  which pointed out that process_read() read desc[0] and usr_len from the
+  chunk with plain loads, so that the compiler may load them again after
+  they have been checked, and that process_write() has the same plain
+  load of usr_len.
+- Patch 1 reads desc[0].addr, .key and .len and usr_len with READ_ONCE()
+  too, like it already did for sg_cnt and the flags, so that patch 4
+  checks the length that is later used.
+- New patch 5 does the same for usr_len in process_write() and for the
+  message type in process_io_req(). It is hardening and has no test that
+  fails without it, so it has no Fixes: and no Cc: stable.
+- Patch 2 is rebased on the new patch 1; patches 3 and 4 are unchanged.
 
- BUG: kernel NULL pointer dereference, address: 0000000000000000
- #PF: supervisor read access in kernel mode
- RIP: 0010:snd_korg1212_interrupt+0x2a/0x320 [snd_korg1212]
- Call Trace:
-  <IRQ>
-  __handle_irq_event_percpu+0x115/0x430
-  handle_irq_event+0x59/0xc0
-  handle_fasteoi_irq+0x15f/0x3d0
-  __common_interrupt+0x58/0x120
-  common_interrupt+0x79/0x90
-  </IRQ>
+Changes in v2 (v1 is
+https://lore.kernel.org/linux-rdma/ADQwIcKbGOIdusHYunhWcRwvX5hHsbq2Nj8H@tal=
+kjune.com/):
+- Thanks to the Sashiko review of v1
+  (https://sashiko.dev/#/patchset/ADQwIcKbGOIdusHYunhWcRwvX5hHsbq2Nj8H@talk=
+june.com),
+  which found two problems in it.
+- The checks in v1 patches 1 and 3 looked at the READ header in the
+  chunk, but the answer was built from the chunk again, and the client
+  can write the chunk while the I/O is in flight (through the MR that
+  another path of the session has on the same chunks; with
+  always_invalidate=3DN through any path). It could set sg_cnt to 1 after
+  the check and make rdma_write_sg() read a descriptor behind the chunk,
+  or grow desc[0].len after the check. New patch 1 copies sg_cnt, the
+  invalidate flag and desc[0] into struct rtrs_srv_op when the request is
+  accepted and removes rd_msg; the checks of patches 2 and 4 look at the
+  copy.
+- The two new rejections in process_read() did not close the path. With
+  always_invalidate that left the MR of the chunk invalidated with no
+  answer coming, and a descriptor longer than max_chunk_size used to
+  close the path through rdma_write_sg(). They close the path now, like
+  the check in process_io_req(). The older returns in process_read() for
+  sg_cnt > 1 and usr_len > off still do not; I left them alone as they
+  are not part of this fix, and can change them too if you prefer.
+- v1 patch 2 is unchanged and is now patch 3.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested on a Linux 7.3 debug kernel (KASAN and LOCKDEP): with the unmodified
-module bound to QEMU's edu device (1234:11e8) through new_id, raising its INTx
-while the request_irq() return path is delayed produced "BUG: kernel NULL
-pointer dereference" at RIP snd_korg1212_interrupt in 3/3 runs.  With the
-reorder applied, the same init.sh raises the interrupt inside the window, the
-handler reads the mapped register, and probe continues without any report
-(firmware load then fails as expected).  W=1 and default builds show no new
-warnings; checkpatch --strict is clean.
- sound/pci/korg1212/korg1212.c | 23 ++++++++++-------------
- 1 file changed, 10 insertions(+), 13 deletions(-)
+Sashiko's AI reviews of other people's June patches already described
+the original defects, and I found no fix posted since. The unzeroed
+chunks and the long descriptor are in its review of Zhenhao Wan's
+"RDMA/rtrs-srv: Bound RDMA-Write length to chunk size in rdma_write_sg"
+(https://sashiko.dev/#/patchset/20260612-master-v1-1-70cde5c6fdc9@gmail.com=
+),
+the header past the end of the chunk in its reviews of Aurelien
+Desbrieres' "RDMA/rtrs-srv: Fix integer underflow in process_read and
+process_write"
+(https://sashiko.dev/#/patchset/20260608134802.5019-1-aurelien@hackers.camp)
+and of Zhenhao Wan's usr_len patch
+(https://sashiko.dev/#/patchset/20260617-rtrs-srv-usr-len-underflow-v1-1-94=
+2e6414150a@gmail.com).
 
-diff --git a/sound/pci/korg1212/korg1212.c b/sound/pci/korg1212/korg1212.c
-index bb442b556158..091ab9cf0e91 100644
---- a/sound/pci/korg1212/korg1212.c
-+++ b/sound/pci/korg1212/korg1212.c
-@@ -2041,15 +2041,2 @@ static int snd_korg1212_create(struct snd_card *card, struct pci_dev *pci)
- 
--	err = devm_request_irq(&pci->dev, pci->irq, snd_korg1212_interrupt,
--                          IRQF_SHARED,
--                          KBUILD_MODNAME, korg1212);
--
--        if (err) {
--		dev_err(&pci->dev, "korg1212: unable to grab IRQ %d\n", pci->irq);
--                return -EBUSY;
--        }
--
--        korg1212->irq = pci->irq;
--	card->sync_irq = korg1212->irq;
--	card->private_free = snd_korg1212_free;
--
- 	pci_set_master(korg1212->pci);
-@@ -2098,2 +2085,12 @@ static int snd_korg1212_create(struct snd_card *card, struct pci_dev *pci)
- 	korg1212->sharedBufferPhy = korg1212->dma_shared->addr;
-+	err = devm_request_irq(&pci->dev, pci->irq, snd_korg1212_interrupt,
-+			       IRQF_SHARED, KBUILD_MODNAME, korg1212);
-+	if (err) {
-+		dev_err(&pci->dev, "korg1212: unable to grab IRQ %d\n", pci->irq);
-+		return -EBUSY;
-+	}
-+
-+	korg1212->irq = pci->irq;
-+	card->sync_irq = korg1212->irq;
-+	card->private_free = snd_korg1212_free;
- 
+Tested with KUnit tests that include the unmodified rtrs-srv.c and use a
+stand-in ib_device (x86_64, KASAN, init_on_alloc=3D0), on rdma for-next
+(2813277c2da4); rtrs-srv.c is the same in mainline (07aa4b02beee).
+Before the series the tests fail with KASAN reports for the header
+reads, an RDMA write built from the next page, a 131072-byte reply to a
+512-byte READ and chunks full of old data. v1 still fails the two new
+tests that rewrite the header of a request in flight (a KASAN report in
+rdma_write_sg(), and a 131072-byte reply) and the checks that the path
+is closed after a rejected request; with v3 all 12 tests pass, and
+valid requests at the end of a chunk still work. The READ_ONCE() changes
+(patch 5 and part of patch 1) are not covered by a test that fails
+without them. The tests write the chunk from the stand-in for the I/O
+instead of through a second path. I have not tested with two real paths,
+on RDMA hardware or with rxe, or on other architectures. The tests are
+not part of the series; I can send them.
 
--- 
-2.43.0
+The IONOS "Misc patches for RTRS" series (Patchwork 1219713,
+not-applicable) also changes process_read() and rdma_write_sg(). Its 8/9,
+"Snapshot the READ request header instead of reusing it", is the same
+idea as patch 1 here, and I used its field names for struct rtrs_srv_op.
+If that series goes in first, patch 1 is only needed for its READ_ONCE()
+reads of the header, which would go into that snapshot, and patches 2 and
+4 need a small rebase on it (they conflict in process_read()), which I
+can send. Patches 3 and 5 apply on top of its 4/9 and 8/9 as they are.
+
+Found and written with an LLM coding assistant.
+
+Mar Dominguez (5):
+  RDMA/rtrs-srv: answer a READ from a copy of its request header
+  RDMA/rtrs-srv: check that an I/O request header fits in its chunk
+  RDMA/rtrs-srv: zero the chunks when allocating them
+  RDMA/rtrs-srv: do not send more than the read data to the client
+  RDMA/rtrs-srv: read the message type and usr_len of a request once
+
+ drivers/infiniband/ulp/rtrs/rtrs-srv.c | 77 ++++++++++++++++++--------
+ drivers/infiniband/ulp/rtrs/rtrs-srv.h | 10 +++-
+ 2 files changed, 64 insertions(+), 23 deletions(-)
+
+
+base-commit: 2813277c2da4f8fd3d25520aa4d6191512b21f72
+--=20
+2.53.0
+
 
