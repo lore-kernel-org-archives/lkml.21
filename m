@@ -1,108 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005908;
-	b=Mf8D9mnctuClOrD0JXPHzlPTeYev8y+xItvOgnPzccxIPBUZjRWs5RBmEcKfCsLY1ulH
-	 IfQneFD7OOCu/EURVv9I6LUrRKkVlXF/Mk1K8Ud/Uc4xaEq3iGspPICgvcQjksuEPsf01
-	 yCjlsfmdZ8urV0u7iwrnas68wCbZHBQfQ9O+ObaXNW4dpOH2ATyv77o7gsb3kv6pEGZ+7
-	 y99Vv4bZSwdM2krYGYxdad1sKWhde46pxlH7vQ0BbQQP/5eY+9ZPq9WoFBGSuw3He0RRD
-	 xu4zzuizutkmh7ORBCP5/13ERcKoRuOWf+OJS7VH/CIJnvxC/NMSPHyMDCw+60JWt6g==
+	t=1797005923;
+	b=Ew9yaz+7z6S/Ldzgj7LoDdtxH7Vxn6HDrZ5StGPXYzzVu5qOlHZSnUEGljkyE3n+vAN3
+	 ItCwjkqDy0hA9pLUVjD/XBu00lGpxhJHcJIyCfn0Dsia0tZz3R4sxFJNrYWJOTWfzkXfW
+	 BxJ3KaoAlv8GiKdkXRZoRU1bqIMAQgB9iV90GqXNw2GGgJhFfrer2GM+iC+KRy3WX+4vq
+	 bzEMON6eYzaNBHCXY3dqtCadn4WNycSdaBB0n2ObrC5Vm6M5ZfTKS34DURM4Xgv03Z7ud
+	 3gL+iyguiH36lb+wlCBDnDfFRWFkZCTVyoIOENcfS7F8w6wR1iHPllGUN/TsIUYJ4TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005908;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=a0FeZ/iOJ5I2U/xS01TgfqlWYD2KkNOS3nQPWJpFVRk=;
-	b=V4fi2cDk63nKq8q4VTtXUbI83RYFXweRfTWlKmybrSEdFS9SjAttCXSmLhrsZOitJstQ
-	 1b5FVl/6Tg/1omCpmyOGU+AMOJydhFUb1XhXGNkujauedbEqHl7buDt+MGP/qAwmZJyeB
-	 empO53zcv70iXBsBNBbzFXtKBjZ7tz/X5El/yVLZKHNqvEAP8PpSYFh9zh5GK1ikLi+Un
-	 VRZXB1WNNuDYqA6yAdBdFEj9+2Wop+bI4yEMWWmXij/H+KXSltmIyWmZdCXGhHRg575G6
-	 xjX87K9Dhixm/7TDmLJOGXJcn50YZQc3uPD/oomgdivU5qtMgEyZozqUE7urig6+xwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005923;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=d9RHzj8n61l1rwWvLPL61kbCvabtwLzDhlHRQEvwLRo=;
+	b=s4L4wydt9V9n4Hd2Zi+WyRs4RbSa2Czy0N4ey+daC83xdd9zbyLLtqXr6guWGCCVOyQ9
+	 PPOVhVshVkDMzksMgcCqdZh13p+S376wvmIlZRJ+ePwUUtHa+JHRFSoir/RD960woCgz2
+	 NbYLFFaoU9Yz8jA3YYEWgeXlht6PluKrfoKu75SCaKsv5uLiR18yOEQsB2lLHwX0jp21v
+	 VPp8tyRgbkmytnbwe5dvQhGfDoGDRh9098S/tagUGDJeGPdLi6S5yim91XC5/gNBlhV1S
+	 NYykVxXgPOlSt/GE9g2QRxgpS4Hq6atuqFf0gstomkSLpAIg9WCnBAhSrFb7EIKomdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="V/PZXdAe";
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b="inHt/raV";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="w+/kFDKg";
+	arc=none smtp.remote-ip=202.12.124.136
+Received: from flow-b1-smtp.messagingengine.com (flow-b1-smtp.messagingengine.com [202.12.124.136])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76E06606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:18:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76E06606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71CD1606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:18:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71CD1606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V/PZXdAe
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc2bef5e0bso5167615e9.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:18:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797005907; x=1797610707; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=a0FeZ/iOJ5I2U/xS01TgfqlWYD2KkNOS3nQPWJpFVRk=;
-        b=V/PZXdAe5eCM8cilu1kiEI1hTrw3O6h3Q9yY5xo/r8ONdg6q8MNw6CnHigxipYUomI
-         +LCud9gWYzVt4lSRNq3LhpU3SNf7DBmz4W1t3VJ4iqSPx6UtfBPMOGGgdaGwpULOs69Y
-         oxkhdQaCZi0ia4o20LZxg59yqrQYEdvPAgF4CbDXRN2MJRXrDwJyMy78H9Fc8BxjzW41
-         EI4wEnjyZoY+wuznvuoIZbcL/Q2CEfPz6fZavd4CviQhlly5ws2N7Ye05q+KeUZEizbV
-         CQF8KtstXDjwORoRXSyanrmp99jzW5WBqLRd3ZcN6iKEU6bv4wbsffBOGPItJjbfqbEZ
-         qsLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797005907; x=1797610707;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=a0FeZ/iOJ5I2U/xS01TgfqlWYD2KkNOS3nQPWJpFVRk=;
-        b=sBoSN3PS2NkijsOIdzirKTC0xUhFDZIc9pA3/JuDZNIpDNaXYjuVag5pFUmPgV5Cly
-         cLPr7YGMAKFqRUCriXA8LZaM6m2LjJ9lu1Aq6ZeBd2rdqTKE+fwM47CWjpDeC+jyu7Cr
-         fY27eTTui2cTuB39T8W3Z8M15+jAGxpMDy6k/dbStzX0uyfTTPv6X51FN5O1o5qeLooJ
-         uP51f8kGtK0QYtkq1LN8wQ/tRs0yyjdWxqFFwVZkIkQDLFSeGelrwBOFed7BW98+P8kp
-         oQR9A6mL1mexYRemsKJ42EnbyWkJV7m5BhFp2XSV2YBcKsCWKkVlkOuoXm/IGYJULWeR
-         qssg==
-X-Forwarded-Encrypted: i=1; AL+hErGouNS5VglUyM7qi/LfMiAWbjA6uhUB2wOUIq9EtZXytAT6bCT/NDTobMK5ksVnIDOpSF7A3mmSjUzWNME=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8HxDLFMZ60yiJEdrDH++CwW+J6AVfe2kxkTaro9K7JxGt5P1tc
-	Bzbg7oPa1jZa04zb8rXy7yzqO+q5EqK/+l0bNXTjg360eCjASyvwEw5C
-X-Gm-Gg: AZFdTZe4ecMASsIYyMkJLtOnLTZu9/Dse2NO6EmsXF6h4Muv6LGQQvt0O23pCUCw1Hh
-	u3v4nB6NsxYB6FXVF66QZSHa7lx91YGvHjuTFzdh31DO76hs1JMFC2MNMrU9H6lNMU7zi8Z/ndf
-	ieQAC8AfBqwUrqq3Fi4FsflCrYULeWDc7ZtY8Ys8xrY5Lrc+OmtzcO7GM0DrYxID9MrcKma032Y
-	OtnFWaYaWWPfI8Vla7rd6nh9ohv9k+Q+vJCTYx/TW9ntCJ6/jBF0INvMIzUtiBYC0916aYFc9tJ
-	A5wXUtu6Zj+uWTvHv3lSUZLOpxhzexNuQXDj5FVYnZKm51QSbYO4kzFdNj2QdPC83c7jQc4DoSN
-	8rzmUcMgdBnjZNPGTtmqIlf6WDWlb641KduO5jzgzNm9uchPqCxLCPWXWlvcj+MUQB45tgsdMsi
-	0hNArj1iR6FajtHm2bHvDsDLYNZX6kKEMSsDRSWxC9V+DOSXd3eniBSjX9ZVHjwYk0cjiQWhHTD
-	VodPIMnAIXQLZ3CQtxjpWdJYu/SDDNI+xl9ZBJ8Av96suzAZvZS2qujBtVsC2kMXfGJ461GBSKE
-	FAMuYDToaox/PCVlEesFvz9PBT7Z4QUCdI94CzPro12FHLWjzZSo+p1jnF65n9vQ4Y1CzAtxdzL
-	/eSeeTmxUhyBmYKOAxi4=
-X-Received: by 2002:a05:600c:c104:b0:4a1:e672:5721 with SMTP id 5b1f17b1804b1-4bc27a583f6mr59584785e9.13.1797005906895;
-        Fri, 11 Dec 2026 08:18:26 -0800 (PST)
-Received: from andrewsalko.domain.foss.kharkov.ua ([188.190.249.216])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a469adasm63162355e9.4.2026.12.11.08.18.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:18:26 -0800 (PST)
-From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>,
-	Joonhoe Kim <26rote@gmail.com>,
-	Zhendong Liu <yzddmr6@gmail.com>,
-	Jameson Thies <jthies@google.com>,
-	Ivan Ezequiel Rodriguez <ivanrwcm25@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 4/7] soc: qcom: pmic_glink: Deliver notifications from a freezable workqueue
-Date: Fri, 11 Dec 2026 18:16:05 +0200
-Message-ID: <20261211161608.1773-5-tvlad744@gmail.com>
-X-Mailer: git-send-email 2.45.1.windows.1
-In-Reply-To: <20261211161608.1773-1-tvlad744@gmail.com>
-References: <20261211161608.1773-1-tvlad744@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=inHt/raV;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=w+/kFDKg
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id CBD131301F71
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:18:41 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Fri, 11 Dec 2026 11:18:41 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1797005921; x=1797009521; bh=d9
+	RHzj8n61l1rwWvLPL61kbCvabtwLzDhlHRQEvwLRo=; b=inHt/raVjuvf/D35nm
+	DLjfYNlsPlTHOZHyFCpGxbzVxFSptsFozEUK3Lrp1VcvUMM1PaSyzmB8oHPDqW+i
+	mYvF1tr+Qehq5eHm8bqi0S7SklAhoAwQXC9QWyZtqWVBK7KbfiscclJSHAJkBPk0
+	m3I7eg1/k6ebJeioP0kyLdq2b/UJCYU17Xrvoa3RJ/w4hCVTui8JkTF06ASOBf2l
+	6C+XZwJ2w/1e3UvRES6J119WLAPgOfdrBSyNfKNj175MjfTpVkTI4tLUZQP8l1ND
+	lPzt7yJQwyAB3DZpa8XfAV7oo/7/woxyDCKZd1BY3PLOTBdYcKUE+Fw2Bt1QSPB+
+	NvVQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797005921; x=1797009521; bh=d9RHzj8n61l1rwWvLPL61kbCvabt
+	wLzDhlHRQEvwLRo=; b=w+/kFDKggvEWSdoCg6tXAJXHvno4TqnNCPY8iPRD1bqF
+	HbNqJ+LXseX+K2ry3XvhNTKLslcwSI0NxzAUOLLq1x3UF7C5U0i/Qe+YvJGNBQGy
+	BLXnMRg7C9lD8gFfgSaUGwDTs/5P5+PdSgzUip2gBcW3zZRKW1i8YaaRuEnxzmtG
+	h2HBHlS2MRIiZHT8R9wMkD8E9UDeXHWVN8qWS6rkMTudGjF5YTRONQoV5SwGtT/e
+	7Lw1DKgiCQ4YN6zjdkno80xtdMn5OSQCG07mDdqzY/RpyooBTC5G+hQ0O5vff5CC
+	StC+aX7g4o6QUw/PlhrUuCq0IQtWsSlTWRAAeqb5DA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797005921; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:K3OrpHLhtud8gYRMrn4KKv6PVrOXwX9TZaG003v4SztXjR8
+	twp211qpA3X3QWkMlw758ByV+gelGIE2EaCLGvggpx53qaus8R847I+EAxinRyMG
+	pCGafw28g0zBPl44UagYuj9dQMnQdEBDIEDkSE4Wn5EJjqttlg1zdieBQXZI7K85
+	m0h1nPgeB57qBFiKRfsRftmKVFPznOyAmf2vwP/5w2vJK/bdg7dazSziya+5lG8P
+	Sg+SDM7Uc7DoYaTHm3Ft67ln+aofM8MY3ezWKLjTm3gp9ZX4wZCMH8EMGrRtj1+l
+	XsonR6cALFtiKYiF0CkL0kO5Cx/cmf0KRGcDpPg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:XrsKcZPz77riu6QtKWGM2vNzkRE4gjra/x7BJ/fIoAo=:bswaUL/pjdvc95sQnFSkoWzXmqJ70WnGKR93prNeEQM=;
+X-ME-Sender: <xms:YCIcayTLkkIRZe_nLpCAvYdTv4ZlDoRSN2yP4sIPTe04u6UO46HfsA>
+    <xme:YCIcaymqwZMyuL2vvcuFhstoOvgY5RXrrAWD0ubMfuhqvFEecLDQ5gQQtjtXpN9xV
+    LLrSCXI0tKWpcRl-ew5ovVWY5PV1Nm2UO8Yj8rrNlEN4hKLD6-vOvz3>
+X-ME-Proxy-Cause: dmFkZTEg/FD5ig1TleCgWcwLVXkptZlhiYDpOQ1W0dvvVno/M2cpceNMMSLPXE36McA/uO
+    nCCb/jn6HtAcTk663EPyVXBoYMPy4vl16DJc0LL+yN5G4wrPduFE2vqG4BCDijFPZ2j/ni
+    eVKs9hHlN7LsRDRrQMCeSaiBZz2tMFpqcLekaGm2t5ZTae7e8062SWxpOZal35rovNHxUG
+    oz+MlIPSxd+TlQo91IvItij1zQdbq2FrHeBD/jZGaveVoAoeg5j2moN3IUMkm4Ghc6oYUV
+    +8CKkZGbNM477xgDlWs2Tmshm9FtvOH5PKGeXbQ8tMH0dvgDoOtMLPWUAn3mstI2tvwrs3
+    yH/pasodMVKeI8k8g1wp3e1SqXQMtoOY9tvUlE+BG7cBNBWNnBuwPSTkXSzwsTbbwJ0gJU
+    kstp5W4SxJWzCflHNa6+k4zxdg2fL9HP/ScUKq4BrOwXL3jzbNw9DXYNOeagSQzow04hR4
+    /GbFlPHwZ/eKk164RldIUYTGqBrdsxBj6Tx9s+VFwVXPEnkR4hMYTAl85HwgFTU1xED7nm
+    gsapR2Jp0d9wxqCA1qPhABAt3Xee760/opLdWi0luMGLxdfU3sSu/qB/l45bwEWtY6U/+V
+    2JrAVSvrIwCR21B+xeoIxP9a42ZT6x3cAfZRxLhCsVQgVq7QjIXfsf1a6S0w
+X-ME-Proxy: <xmx:YCIca9e8Rvk1aVq_-EjMACXLQEerSl1G3InYa84M0qFEoT_-c-422w>
+    <xmx:YCIca0Lr9zwUWEgLEH0--IUkk6qVhq1AYXUiWDor77EMjK6UcF4w3g>
+    <xmx:YCIcayG__SVCdYaeG6Goyur575ifWtWXlWkE5V0ff985oLRTDcInwQ>
+    <xmx:YCIca3BIn-64d3sYmYtVxcjwbiBJfYv0Q8_VV_F-vBVezN8AyxaIKA>
+    <xmx:YCIca8alWmy0ANYQ-45bVzwxex4CRDKcgWub_RYd1FU92MFp23I9hwqv>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id BAD30B6006E; Fri, 11 Dec 2026 11:18:40 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,321 +114,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: AUWvruQBb7yg
+Date: Fri, 11 Dec 2026 11:18:20 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Christian Brauner" <brauner@kernel.org>
+Cc: "Oleg Nesterov" <oleg@redhat.com>, "Jan Kara" <jack@suse.cz>,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-Id: <20261211-b4-pidfs-ppid-v1-1-222cf81f958f@bacik.io>
+Subject: [PATCH] pidfs: don't report ppid 0 for a task being reaped
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-The GLINK interrupt is not suspended, so notifications reach the clients
-during system suspend and resume. The clients handle them in work on the
-system workqueue, which can then use devices that are suspended. On
-SM8750, unplugging USB in suspend-to-idle makes dwc3-qcom access its
-registers with the clocks off, and the SoC resets.
+On arm64 PIDFD_GET_INFO can succeed with a ppid of 0 for a task that is
+being reaped.
 
-Queue the notifications, and pass them on from work on
-system_freezable_wq, which is frozen before the devices suspend and
-thawed after they have resumed. Queue changes of the service state as
-well, so that the clients see both in order. Responses are passed on
-right away, as the sender of the request is waiting for them.
+__change_pid() takes the task off the list of its pid and then clears
+->thread_pid.  The ppid reads as 0 once that is NULL.  But nothing orders
+the two stores or the two loads, so pidfs_task_owns_pid() can still find
+the task on the list, and then we don't start over.
 
-Clients treat a notification as the latest state or as a hint to read
-it, so keep only the latest of identical ones, and at most 64.
+Fix by starting over if ->thread_pid is NULL as well.  That doesn't need a
+barrier, the lookup of the ppid has loaded the same pointer before.
 
-Fixes: 58ef4ece1e41 ("soc: qcom: pmic_glink: Introduce base PMIC GLINK driver")
-Tested-by: Joonhoe Kim <26rote@gmail.com> # Lenovo Y700 Gen 5 (TB323FU)
-Signed-off-by: Vladyslav Tymoshchuk <tvlad744@gmail.com>
+Fixes: 172658cf6009 ("pidfs: don't let PIDFD_GET_INFO miss a reaped task")
+Signed-off-by: Josef Bacik <josef@bacik.io>
 ---
- drivers/soc/qcom/pmic_glink.c | 192 ++++++++++++++++++++++++++++++----
- 1 file changed, 169 insertions(+), 23 deletions(-)
+I've seen this in arm64 guests with 6.18, which has that commit, and not
+any more with this patch.
 
-diff --git a/drivers/soc/qcom/pmic_glink.c b/drivers/soc/qcom/pmic_glink.c
-index 0e354fcd87c9..805c4ee85bba 100644
---- a/drivers/soc/qcom/pmic_glink.c
-+++ b/drivers/soc/qcom/pmic_glink.c
-@@ -14,8 +14,11 @@
- #include <linux/soc/qcom/pdr.h>
- #include <linux/soc/qcom/pmic_glink.h>
- #include <linux/spinlock.h>
-+#include <linux/string.h>
-+#include <linux/workqueue.h>
- 
- #define PMIC_GLINK_SEND_TIMEOUT (5 * HZ)
-+#define PMIC_GLINK_MAX_NOTIFICATIONS 64
- 
- enum {
- 	PMIC_GLINK_CLIENT_BATT = 0,
-@@ -41,15 +44,23 @@ struct pmic_glink {
- 	struct auxiliary_device ps_aux;
- 	struct auxiliary_device ucsi_aux;
- 
--	/* serializing client_state and pdr_state updates */
-+	/* serializing client_state, service_state and pdr_state updates */
- 	struct mutex state_lock;
--	unsigned int client_state;
-+	unsigned int client_state;	/* last state passed on to the clients */
-+	unsigned int service_state;	/* last state queued for the clients */
- 	unsigned int pdr_state;
- 	bool pdr_available;
- 
- 	/* serializing clients list updates */
- 	spinlock_t client_lock;
- 	struct list_head clients;
-+
-+	/* serializing the queue of events for the clients */
-+	spinlock_t event_lock;
-+	struct list_head events;
-+	unsigned int num_notifications;
-+	unsigned int num_dropped;
-+	struct work_struct deliver_work;
- };
- 
- static struct pmic_glink *__pmic_glink;
-@@ -66,6 +77,14 @@ struct pmic_glink_client {
- 	void *priv;
- };
- 
-+/* A notification, or a change of the service state if @len is 0 */
-+struct pmic_glink_event {
-+	struct list_head node;
-+	unsigned int state;
-+	size_t len;
-+	u8 data[] __counted_by(len);
-+};
-+
- static void _devm_pmic_glink_release_client(struct device *dev, void *res)
- {
- 	struct pmic_glink_client *client = (struct pmic_glink_client *)res;
-@@ -149,13 +168,62 @@ int pmic_glink_send(struct pmic_glink_client *client, void *data, size_t len)
- }
- EXPORT_SYMBOL_GPL(pmic_glink_send);
- 
-+static void pmic_glink_dispatch(struct pmic_glink *pg, const void *data, size_t len)
-+{
-+	const struct pmic_glink_hdr *hdr = data;
-+	struct pmic_glink_client *client;
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&pg->client_lock, flags);
-+	list_for_each_entry(client, &pg->clients, node) {
-+		if (client->id == le32_to_cpu(hdr->owner))
-+			client->cb(data, len, client->priv);
-+	}
-+	spin_unlock_irqrestore(&pg->client_lock, flags);
-+}
-+
-+static void pmic_glink_add_notification(struct pmic_glink *pg, const void *data, size_t len)
-+{
-+	struct pmic_glink_event *event;
-+
-+	lockdep_assert_held(&pg->event_lock);
-+
-+	/* An identical notification brings nothing new, keep the latest one */
-+	list_for_each_entry(event, &pg->events, node) {
-+		if (event->len == len && !memcmp(event->data, data, len)) {
-+			list_move_tail(&event->node, &pg->events);
-+			return;
-+		}
-+	}
-+
-+	if (pg->num_notifications == PMIC_GLINK_MAX_NOTIFICATIONS) {
-+		list_for_each_entry(event, &pg->events, node) {
-+			if (event->len)
-+				break;
-+		}
-+		list_del(&event->node);
-+		kfree(event);
-+		pg->num_notifications--;
-+		pg->num_dropped++;
-+	}
-+
-+	event = kmalloc_flex(*event, data, len, GFP_ATOMIC);
-+	if (!event) {
-+		pg->num_dropped++;
-+		return;
-+	}
-+
-+	event->len = len;
-+	memcpy(event->data, data, len);
-+	list_add_tail(&event->node, &pg->events);
-+	pg->num_notifications++;
-+}
-+
- static int pmic_glink_rpmsg_callback(struct rpmsg_device *rpdev, void *data,
- 				     int len, void *priv, u32 addr)
- {
--	struct pmic_glink_client *client;
- 	struct pmic_glink_hdr *hdr;
- 	struct pmic_glink *pg = dev_get_drvdata(&rpdev->dev);
--	unsigned long flags;
- 
- 	if (len < sizeof(*hdr)) {
- 		dev_warn(pg->dev, "ignoring truncated message\n");
-@@ -164,12 +232,16 @@ static int pmic_glink_rpmsg_callback(struct rpmsg_device *rpdev, void *data,
- 
- 	hdr = data;
- 
--	spin_lock_irqsave(&pg->client_lock, flags);
--	list_for_each_entry(client, &pg->clients, node) {
--		if (client->id == le32_to_cpu(hdr->owner))
--			client->cb(data, len, client->priv);
-+	/* The sender of a request is waiting for the response */
-+	if (le32_to_cpu(hdr->type) == PMIC_GLINK_REQ_RESP) {
-+		pmic_glink_dispatch(pg, data, len);
-+		return 0;
- 	}
--	spin_unlock_irqrestore(&pg->client_lock, flags);
-+
-+	guard(spinlock_irqsave)(&pg->event_lock);
-+
-+	pmic_glink_add_notification(pg, data, len);
-+	queue_work(system_freezable_wq, &pg->deliver_work);
- 
- 	return 0;
- }
-@@ -210,13 +282,14 @@ static void pmic_glink_del_aux_device(struct pmic_glink *pg,
- 	auxiliary_device_uninit(aux);
- }
- 
--static void pmic_glink_state_notify_clients(struct pmic_glink *pg)
-+static void pmic_glink_update_state(struct pmic_glink *pg)
- {
--	struct pmic_glink_client *client;
--	unsigned int new_state = pg->client_state;
--	unsigned long flags;
-+	unsigned int new_state = pg->service_state;
-+	struct pmic_glink_event *event;
-+
-+	lockdep_assert_held(&pg->state_lock);
- 
--	if (pg->client_state != SERVREG_SERVICE_STATE_UP) {
-+	if (pg->service_state != SERVREG_SERVICE_STATE_UP) {
- 		if (pg->pdr_state == SERVREG_SERVICE_STATE_UP && pg->ept)
- 			new_state = SERVREG_SERVICE_STATE_UP;
- 	} else {
-@@ -224,13 +297,78 @@ static void pmic_glink_state_notify_clients(struct pmic_glink *pg)
- 			new_state = SERVREG_SERVICE_STATE_DOWN;
- 	}
- 
--	if (new_state != pg->client_state) {
--		spin_lock_irqsave(&pg->client_lock, flags);
--		list_for_each_entry(client, &pg->clients, node)
--			client->pdr_notify(client->priv, new_state);
--		spin_unlock_irqrestore(&pg->client_lock, flags);
--		pg->client_state = new_state;
-+	if (new_state == pg->service_state)
-+		return;
-+
-+	event = kzalloc_obj(*event);
-+	if (!event)
-+		return;
-+
-+	event->state = new_state;
-+	pg->service_state = new_state;
-+
-+	guard(spinlock_irqsave)(&pg->event_lock);
-+
-+	list_add_tail(&event->node, &pg->events);
-+	queue_work(system_freezable_wq, &pg->deliver_work);
-+}
-+
-+static void pmic_glink_notify_state(struct pmic_glink *pg, unsigned int state)
-+{
-+	struct pmic_glink_client *client;
-+	unsigned long flags;
-+
-+	guard(mutex)(&pg->state_lock);
-+
-+	spin_lock_irqsave(&pg->client_lock, flags);
-+	list_for_each_entry(client, &pg->clients, node)
-+		client->pdr_notify(client->priv, state);
-+	spin_unlock_irqrestore(&pg->client_lock, flags);
-+	pg->client_state = state;
-+}
-+
-+static void pmic_glink_deliver_work(struct work_struct *work)
-+{
-+	struct pmic_glink *pg = container_of(work, struct pmic_glink, deliver_work);
-+	struct pmic_glink_event *event;
-+	unsigned int dropped;
-+	unsigned long flags;
-+
-+	for (;;) {
-+		spin_lock_irqsave(&pg->event_lock, flags);
-+		event = list_first_entry_or_null(&pg->events, struct pmic_glink_event, node);
-+		if (!event) {
-+			dropped = pg->num_dropped;
-+			pg->num_dropped = 0;
-+			spin_unlock_irqrestore(&pg->event_lock, flags);
-+			break;
-+		}
-+
-+		list_del(&event->node);
-+		if (event->len)
-+			pg->num_notifications--;
-+		spin_unlock_irqrestore(&pg->event_lock, flags);
-+
-+		if (event->len)
-+			pmic_glink_dispatch(pg, event->data, event->len);
-+		else
-+			pmic_glink_notify_state(pg, event->state);
-+		kfree(event);
- 	}
-+
-+	if (dropped)
-+		dev_warn(pg->dev, "%u notifications lost\n", dropped);
-+}
-+
-+static void pmic_glink_release_events(void *data)
-+{
-+	struct pmic_glink *pg = data;
-+	struct pmic_glink_event *event, *tmp;
-+
-+	disable_work_sync(&pg->deliver_work);
-+
-+	list_for_each_entry_safe(event, tmp, &pg->events, node)
-+		kfree(event);
- }
- 
- static void pmic_glink_pdr_callback(int state, char *svc_path, void *priv)
-@@ -240,7 +378,7 @@ static void pmic_glink_pdr_callback(int state, char *svc_path, void *priv)
- 	guard(mutex)(&pg->state_lock);
- 	pg->pdr_state = state;
- 
--	pmic_glink_state_notify_clients(pg);
-+	pmic_glink_update_state(pg);
- }
- 
- static int pmic_glink_rpmsg_probe(struct rpmsg_device *rpdev)
-@@ -260,7 +398,7 @@ static int pmic_glink_rpmsg_probe(struct rpmsg_device *rpdev)
- 	pg->ept = rpdev->ept;
- 	if (!pg->pdr_available)
- 		pg->pdr_state = SERVREG_SERVICE_STATE_UP;
--	pmic_glink_state_notify_clients(pg);
-+	pmic_glink_update_state(pg);
- 
- 	return 0;
- }
-@@ -278,7 +416,7 @@ static void pmic_glink_rpmsg_remove(struct rpmsg_device *rpdev)
- 	pg->ept = NULL;
- 	if (!pg->pdr_available)
- 		pg->pdr_state = SERVREG_SERVICE_STATE_DOWN;
--	pmic_glink_state_notify_clients(pg);
-+	pmic_glink_update_state(pg);
- }
- 
- static const struct rpmsg_device_id pmic_glink_rpmsg_id_match[] = {
-@@ -315,6 +453,14 @@ static int pmic_glink_probe(struct platform_device *pdev)
- 	spin_lock_init(&pg->client_lock);
- 	mutex_init(&pg->state_lock);
- 
-+	INIT_LIST_HEAD(&pg->events);
-+	spin_lock_init(&pg->event_lock);
-+	INIT_WORK(&pg->deliver_work, pmic_glink_deliver_work);
-+
-+	ret = devm_add_action_or_reset(&pdev->dev, pmic_glink_release_events, pg);
-+	if (ret)
-+		return ret;
-+
- 	pg->data = of_device_get_match_data(&pdev->dev);
- 	if (!pg->data)
- 		return -EINVAL;
--- 
-2.43.0
+ fs/pidfs.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
+diff --git a/fs/pidfs.c b/fs/pidfs.c
+index 8729452293a7c4..7b98739bdc8331 100644
+--- a/fs/pidfs.c
++++ b/fs/pidfs.c
+@@ -497,8 +497,12 @@ static long pidfd_info(struct file *file, unsigned int cmd, unsigned long arg)
+ 	 * while we were looking at it. Start over: there is exit information
+ 	 * now, or a new task. Don't go by ->thread_pid, exchange_tids()
+ 	 * updates it only after it has moved @pid.
++	 *
++	 * A NULL ->thread_pid is the exception: the task was reaped. It makes
++	 * the ppid read as 0, and can be visible before the task has left @pid.
+ 	 */
+-	if (!pidfs_task_owns_pid(task, pid) || kinfo.tgid == 0) {
++	if (!pidfs_task_owns_pid(task, pid) || !pid_alive(task) ||
++	    kinfo.tgid == 0) {
+ 		put_task_struct(task);
+ 		task = NULL;
+ 		memset(&kinfo, 0, sizeof(kinfo));
+
+base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
