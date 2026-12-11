@@ -1,79 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796955220;
-	b=Xa+rq5hI95Z+ilTOzVz8RLTEfaxXqT1XjQXSmQsuk0i6W85vSpkDE1UEh6FzIdW3jFIa
-	 0gB+VxSuSKBV+maRn+tObl0N2z+UKq5XUIdnsf048vO7Nm1bsP9N0Aa313KzEI4ny8Ejc
-	 XGzcL/rMWofk98eiYDXmRmS2Q1/Lk75HVvYUcf+WG2KuNt6lgT0RFtsb0EL1lc/tuOjTn
-	 d5Y+WsyfRgxtirc9EXIzod8h93GtT6dWb/6qjBPE0YXj47ZtkLbmZwxFkfAas7dqneuse
-	 5q3ODMyb7vR1gGnIs51RcIfDNkC5uVNKzHBxoel4cPYXRbM3lsCqQvPJ1+q0OUELPIA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796955220;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WBBOD6sFSY1MF82R4lj4JAeImskF6BMDnLdM019M3h8=;
-	b=5iEitFE4Vcic3E8MGdtQ4f+HY+KQ7+FGPf1lRnhHw12OB7Aki8kuVXBwRXc+kAumojtH
-	 tluE7u2r3eDutlKBtmCBUlNlXKsUCPU3z7euT+i0jIShiOAyRweX5fUNSRq9uyii+LO+N
-	 vQjNdsmCafgNd0aJVnNH3J9CC7JvKYceHpTFs0tbX7KIStCeV/7hDH5yVzBRb5ulTj6Ck
-	 1ZJyFcuE1iWJXU5moI9Fz1eS4tfggVoP34wte0//pzRXWj1p2DNdgKe1uAkkenp8IzFBV
-	 2bCYSHIHKngrGDPZUowhmbyShaSE35+5rFdMqgguHqGoC/Y6sC1kaVH0l3No8Mvmj0A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0P5atp6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0311C606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:13:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0P5atp6
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796955219;
-	b=e9OnHlB/bCutsstnxxeeqYDUuNNZR5H1yMZLsLdPtPtw67iwhKhPvBYsdloHktYVBmpk
-	 LxlYn5pHIZiXbzmcQXQufwgpahpbd4ynt0d6nfhKVWhZEtic6NpY6dlsRZ/TwaLtXWHFS
-	 NuCTJgh63gQzP0mniSdK3cuk0uSxKa7gsj+P2ftcwnCdc4xFZn2WaQwbUQFgwyC2I0N4B
-	 RWW1DQySNbj2oP+PrbPv2TCWRLhYrND6RXDjCnktPVi6/MpE5SZe44adb7OIJ3zXctnZ9
-	 iiuEwHk1r+/RB/8F/Fu3JWPJK3tgkkovPwoKf09ZBPe3E/F1454t2z5vxTSAnwH0iKQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796955219;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WBBOD6sFSY1MF82R4lj4JAeImskF6BMDnLdM019M3h8=;
-	b=GnuM9QsG0Pw4+EtUnre0X+4Bw2bbvYPXuex8IS1CWp/qPnqHD9gXwm9t4KZx2M3xdvaG
-	 NRj4LfTwVs852KNNd5u8ZrsVzOyqKwyJMWtC6TFkN2EjXmmPk9wJUSFoaq5CXy5owr1pg
-	 thOCm8yi9G4yZxteIfbtxdNd1G+GRRi1t65aARLS3VezTREE+m8GXC3FdUY3iCKpDwhSz
-	 /0daRQuDZKAJoO0xWoi1gdjfoCU1gwVufNvOB12PoCKQH7breK5P/Fh66SeVoSfY5jY2V
-	 CZxLYDXX134oOwiSJGrYGz1X0Ey2pUOS6skl4lPSBNiklaYHH+XBxoueQldCoQ8CHrQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796955385;
+	b=PEKvOqXL7eUfy+Ckw4Nqm2QWvjeEriSc+ew16gJrEgT344rCg6wuKw1gIMQpekLqltdD
+	 zrv6tZrJB1R7s5M0h2OnEj5C1TRta74+5h+hLRtWQgGyqk0q/T0QFNPc9YxsKb0KkA98I
+	 g79oNE8FOYzO7J+Bfj5T/fsfyALmUBvPpaJ5Krj3ffp6PRJ3kBZeuOBSYvnShFACXu2YZ
+	 Lx4DLZ/BaKPU5B+4YCUhNUz0zL9B7F2UWTxjHlSfRSsmoTQ3r5MoaWpR5h48fwijpVfKx
+	 XYoaDzYRTXgPm1yYSuOyG44T1Ewep4SZVQhTgKTgCd5kgUEAoTheadzM57yRts0A1sw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796955385;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=7wHP8xbG+rubpnUEjDvwmAEh93iplBiyS3sJ6L8RBrk=;
+	b=yi74LLcimb90KyPKM6TD1WpeCIJtpvho+ChLzDXJkoK1ZXkGGLiRq52cegFmoWGwYZVT
+	 /GVYMoHUxS/txMjnpyfKgpuxDf8JMQyys5O2oYTIRuc9bMpYyh5UtGIYOIMXo/kWKgbE9
+	 vD0r7Z/d12iBxrZcyOmz2CkvDjDnlNxvuiYu3B2uR02YRNsQBRy1qHlbooWZX3/qCWQG6
+	 h8qKissLXXWF8VX3P/58g8Jrt+95QPEzzgMs3b4z15WzCpFN2pTLmuSvjyCmHijA3Ccu5
+	 lVHfLEjVy++6UXRB/uBxpqgFyAGVe7qxyZK1bi8mHa86pWCdL2ltuzGKGG9KJYexgJw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--starchang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HhtHunHg;
+	arc=none smtp.remote-ip=209.85.160.72
+Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 188841F0092B;
-	Fri, 11 Dec 2026 02:13:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796955219;
-	bh=WBBOD6sFSY1MF82R4lj4JAeImskF6BMDnLdM019M3h8=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=F0P5atp64NbP2x+csv69DvwjxMPGAVW80afm7bKhosA0bDP2SYsItevIMrq2ygcHY
-	 3iHAW67u3jsr/7aUC8CBJ/4EwF7YbrbA4uRbpiA4JWAsRF+KQZIJixqlnbYBFn1eV3
-	 WPbdgVEH/+PPQtRkyQfS07Ul3JWFDdcdxBepxZXUtzZkannf20KIcoU33lxdq7/SFS
-	 f+zKA+7thP40/KiHXBabsxj4yx2vOGN4kijrm7bE4mlqyFhfxDIW8dkjifdShzZap4
-	 QpzwrFZWDU/kbKSvmuyQWBwnL4yRoU9W+v/I6O/Tg1LLyNLLAA8I54aIkSiBR20Chi
-	 wNlq1VCJiQL7A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A067252431;
-	Fri, 11 Dec 2026 02:13:38 +0000 (UTC)
-From: Hank Liou via B4 Relay <devnull+hank.liou.mediatek.com@kernel.org>
-Date: Fri, 11 Dec 2026 10:13:38 +0800
-Subject: [PATCH v2] drm/mediatek: dp: Order bridge detach before remove
- with a device link
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57C92606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:16:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57C92606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--starchang.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HhtHunHg
+Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-46f178d813bso309743fac.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:16:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796955383; x=1797560183; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7wHP8xbG+rubpnUEjDvwmAEh93iplBiyS3sJ6L8RBrk=;
+        b=HhtHunHglFxCio0/dHbol1/7VlArh1R2HINEGFwGvYiOZb98pIgYTf4zVJvwjh4358
+         uEbvQKcno7Fvtq4FBVR2phJq+cf5NApo/3SG4/uEWI72/Cgjd/oPVXrcw4FXj6jHWt5+
+         0tYvfY7IMdfxmPg9MJ1NhDhATOxov48uBJzbc1KjMOvS8kYlWmIK/CrAlTc22u4hYzGY
+         np7aiYgTb5b4KS33DMzssRZq3mgnIxkNpIs5BSgNR1TnUTS4zymm9ht2+kbP6Ia9866o
+         BbAwv4rNinpHYJCp1agbkrEmFtKu4LTUgpHZdZwoBTg7LYd/lnBYWAr9Zx9xtZJYMJ6/
+         vVeg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796955383; x=1797560183;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7wHP8xbG+rubpnUEjDvwmAEh93iplBiyS3sJ6L8RBrk=;
+        b=zGL8hC1iJb2IXT5d9M7YcE2BLDOVRTsWJLsaAamTdwz651dsb+2ufb5HckXQUzmaRc
+         mFm9+/wO8CGzldTRICU4mWhr/oY+d6cQjNPTZo0gx3ThCgcw1QTA+K2xv2RapDWaE6Q2
+         6GwpVvfbYGRMpB1wbSYRj2BnraSI+TZDeKPuZFubpSdVg4HkCUiaAKGzktQXNhYEEq/V
+         2zUGgqfY+xEWmRCPMMmOc8u/WwBIBu4hut4CQUu9BRwRlM0nxPdBsn68TEjVDx2HFR5F
+         KkIpt0a0nNpxMhwpYueXG/ioJC/1BzqgcEYJryScf0VwL/bvRU2ymShfqVw5DThNAkwf
+         VVIw==
+X-Forwarded-Encrypted: i=1; AL+hErHnnj6/aX+a9Ixg/dWSVi/qA77Kr3ZlZTwfNPMel2BtCFouLFlCFmeUs+76SV4eceFiR/AePpL1jexWZMI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjBZF6zx1+z8o+23oedUD4UaJ11QAYFzb9vrsghJSbbHIeBnuo
+	rMCs2TM6iiU/U6OcwoU+nWoeSG54d3aEUmaU+kO/1oeiGCG8lygweVsZ/YFgl4Hlvr1zIS3ktTg
+	heMFBHwhD02sgw75j2Q==
+X-Received: from oadxh26-n1.prod.google.com ([2002:a05:6871:ed1a:10b0:4b0:a9:7101])
+ (user=starchang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6870:889a:b0:4a7:4b64:3818 with SMTP id 586e51a60fabf-4fac541f9a1mr879168fac.39.1796955382972;
+ Thu, 10 Dec 2026 18:16:22 -0800 (PST)
+Date: Fri, 11 Dec 2026 02:16:15 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,104 +75,64 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-mtk-dp-hpd-irq-v2-1-5c5ea04bd70c@mediatek.com>
-X-B4-Tracking: v=1; b=H4sIAFFcG2sC/3XMQQ6CMBCF4auQWTumLbFUV97DsAA6tRNSwJY0G
- sLdrexd/i953waJIlOCW7VBpMyJ56mEOlUw+G56ErItDUooLaXSGNYR7YJ+scjxhRc3mF67RpE
- mKKclkuP3AT7a0p7TOsfP4Wf5W/9SWaJE0Rut66sRTa3ugSx3K43nYQ7Q7vv+BZQr7havAAAA
-X-Change-ID: 20261126-mtk-dp-hpd-irq-5fc8b6f72e6e
-To: Chun-Kuang Hu <chunkuang.hu@kernel.org>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- CK Hu <ck.hu@mediatek.com>, Jitao Shi <jitao.shi@mediatek.com>, 
- dri-devel@lists.freedesktop.org, linux-mediatek@lists.infradead.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Hank Liou <hank.liou@mediatek.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796955217; l=2684;
- i=hank.liou@mediatek.com; s=20261126; h=from:subject:message-id;
- bh=VGRPbb0OLS0d/Psg8Uw6zSxehT+3JVjT3RiyQHtyzM8=;
- b=Ym0yIYb3QaRQ32vrQG73RpfubaSm+eL4p5YTBg8F/UxwPOvuA73+X9aoFBNiO/YJoOkU9xPiT
- 3jh9R4dyk+0CEEhBOc2UZoHHbdYUixGet/o8AnLUw70szBwX+VrtGA3
-X-Developer-Key: i=hank.liou@mediatek.com; a=ed25519;
- pk=oQN2zU+HMrJQgqX4bhL5CVRrBmac4amZ/53yK20L/6M=
-X-Endpoint-Received: by B4 Relay for hank.liou@mediatek.com/20261126 with
- auth_id=1646
-X-Original-From: Hank Liou <hank.liou@mediatek.com>
-Reply-To: hank.liou@mediatek.com
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261211021618.3608436-1-starchang@google.com>
+Subject: [PATCH net-next v8 0/2] arp: Do not learn neighbours from ARP in L2
+ multicast/broadcast frames
+From: Star Chang <starchang@google.com>
+To: netdev@vger.kernel.org
+Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, David Ahern <dsahern@kernel.org>, 
+	Ido Schimmel <idosch@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>, Julian Anastasov <ja@ssi.bg>, 
+	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Star Chang <starchang@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-From: Hank Liou <hank.liou@mediatek.com>
+drop_unicast_in_l2_multicast does not cover ARP, so on Wi-Fi any station
+that knows the group key can poison the ARP cache of other stations with
+group-addressed ARP ("Hole-196"). v7 extended drop_unicast_in_l2_multicast
+to ARP; Willem and Paolo pointed out that this changes the semantics of
+an existing knob.
 
-mtk_dp_remove() cancels debounce_timer while the HPD IRQ that re-arms
-it stays enabled until devres frees it, so an HPD edge after the
-cancellation can re-arm the timer and let it fire after struct mtk_dp
-is freed.
+This version adds a separate, default-off per-device sysctl,
+arp_no_learn_l2_multicast, so the behaviour of existing systems does not
+change, and targets net-next. Patch 1 adds the knob, patch 2 adds a
+selftest.
 
-.detach already disables the HPD IRQ. Add a device link in .attach so
-the DRM device is unbound first and .detach runs before .remove, and
-cancel the timer in .detach once the IRQ is disabled.
+v8:
+ - Target net-next and add a new sysctl, arp_no_learn_l2_multicast,
+   instead of extending drop_unicast_in_l2_multicast (Willem, Paolo)
+ - Use SKB_DROP_REASON_UNICAST_IN_L2_MULTICAST, but only for packets
+   that would have changed an existing entry (Paolo)
+ - Document that gratuitous ARP no longer updates entries when set
+ - Add a selftest
+ - Drop the Fixes tag. Not carrying Reviewed-by tags since the patch
+   changed significantly
+v7: https://lore.kernel.org/netdev/20261123144535.155300-1-starchang@google.com/
+v6: https://lore.kernel.org/netdev/20261123063608.3665186-1-starchang@google.com/
+v5: https://lore.kernel.org/netdev/20261030031136.607720-1-starchang@google.com/
+v4: https://lore.kernel.org/netdev/20261027015619.1745984-1-starchang@google.com/
+v3: https://lore.kernel.org/netdev/20261026150539.1357037-1-starchang@google.com/
 
-Fixes: 4652e95e7ea6 ("drm/mediatek: dp: Add hpd debounce")
-Signed-off-by: Hank Liou <hank.liou@mediatek.com>
----
-Make .detach run before .remove with a device link, and cancel the debounce timer in .detach.
+Star Chang (2):
+  arp: Add arp_no_learn_l2_multicast sysctl
+  selftests: net: Add arp_no_learn_l2_multicast test
 
-Tested on an MT8188 Chromebook (Ciri) with a ChromeOS 6.1 backport:
-- unbinding the DP device runs .detach before .remove (checked with ftrace)
-- after .detach, replugging the monitor leaves the HPD interrupt count unchanged
-- suspend/resume (5 cycles) and monitor hotplug work as before
----
-Changes in v2:
-- Add a device link between the DRM device and mtk_dp in .attach so .detach runs before .remove.
-- Cancel the debounce timer in .detach after the HPD IRQ is disabled.
-- Drop the v1 change in mtk_dp_remove(), now covered by .detach.
-- Take the device link before the HPD IRQ is enabled in .attach, which keeps the error path simple.
-- Link to v1: https://lore.kernel.org/r/20261126-mtk-dp-hpd-irq-v1-1-0b8663980732@mediatek.com
----
- drivers/gpu/drm/mediatek/mtk_dp.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ Documentation/networking/ip-sysctl.rst        |  21 +++
+ include/linux/inetdevice.h                    |   2 +
+ include/net/dropreason-core.h                 |   3 +-
+ include/uapi/linux/ip.h                       |   1 +
+ net/ipv4/arp.c                                |  59 +++++--
+ net/ipv4/devinet.c                            |   4 +
+ tools/testing/selftests/net/Makefile          |   1 +
+ .../net/arp_no_learn_l2_multicast.sh          | 145 ++++++++++++++++++
+ 8 files changed, 225 insertions(+), 11 deletions(-)
+ create mode 100755 tools/testing/selftests/net/arp_no_learn_l2_multicast.sh
 
-diff --git a/drivers/gpu/drm/mediatek/mtk_dp.c b/drivers/gpu/drm/mediatek/mtk_dp.c
-index 974c4fff6f..7730d91869 100644
---- a/drivers/gpu/drm/mediatek/mtk_dp.c
-+++ b/drivers/gpu/drm/mediatek/mtk_dp.c
-@@ -2329,6 +2329,17 @@ static int mtk_dp_bridge_attach(struct drm_bridge *bridge,
- 		return ret;
- 	}
- 
-+	/*
-+	 * The DRM device uses this bridge until drm_encoder_cleanup() calls
-+	 * .detach. Make it a consumer so it is always unbound before us and
-+	 * .detach runs before .remove.
-+	 */
-+	if (!device_link_add(bridge->dev->dev, mtk_dp->dev,
-+			     DL_FLAG_AUTOREMOVE_CONSUMER)) {
-+		ret = -EINVAL;
-+		goto err_aux_register;
-+	}
-+
- 	ret = mtk_dp_poweron(mtk_dp);
- 	if (ret)
- 		goto err_aux_register;
-@@ -2367,6 +2378,7 @@ static void mtk_dp_bridge_detach(struct drm_bridge *bridge)
- 	if (mtk_dp->bridge.type != DRM_MODE_CONNECTOR_eDP) {
- 		mtk_dp_hwirq_enable(mtk_dp, false);
- 		disable_irq(mtk_dp->irq);
-+		timer_delete_sync(&mtk_dp->debounce_timer);
- 	}
- 	mtk_dp->drm_dev = NULL;
- 	mtk_dp_poweroff(mtk_dp);
-
----
-base-commit: ebb7a8dc1e74c705daffe11c2faf38ec2628f838
-change-id: 20261126-mtk-dp-hpd-irq-5fc8b6f72e6e
-
-Best regards,
 -- 
-Hank Liou <hank.liou@mediatek.com>
-
+2.56.1.987.g2ec0ab4260-goog
 
