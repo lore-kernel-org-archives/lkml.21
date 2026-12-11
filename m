@@ -1,113 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796970906;
-	b=ug5nN8Mye/aFiaOEE0YFN2wmWZ2UtKqgp3GNmbHUch645bfh8RhQJuTduqf245Fhu393
-	 QZdlFNQrNAhdv6dffAtpEueb01QilAVEtnZA4/4dRRUMIPhXCPsDkrqIGk3GUidIXmPPq
-	 3MNx5glnX1e4Gn7kI6F6WTnKCv838fGpWwhweAeOcbeAV1R7V7bo3xA4UC7xnBf5uhQNP
-	 2BtDFvj6z2wAtnkZwCYBMImoxvvd3x2qsHyx313MrcM7PM64UsFQD0uFWgvARQBw03RgM
-	 YkPTtFLaBe+zU0qJlpSZPUxVIfuO9az7ellVgj21nqvPaqRCMewOTnGJiVoacHq2bTA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796970906;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796970916;
+	b=sg4UFW4Ir4KZC4QYnzypKKKccpR26MIqcTpEmAQSjAI30NaKrBoBQh1d/oLFyRv3dGES
+	 qJicw4dIKn3Tz9uAcMZkbPKPI8GjN1rFVP/5aECjbY6cRSxhcizpLSQH0AK2oeA8MT7i8
+	 C/I7JcqH9xZB95mi3JveQdzwHGQKtByaHfMgrLEhpYGxT+yBOJLJU1ufxGfWkHNdd2A+i
+	 GbBVNXcy57nLuq1+ix3JpLvxsYJk2gd2MX8fpjR+5TdB1aiM4V3d/Slmdgb125Akc15ID
+	 TOhBjhYtuC0cEGjhGLHp1jUs9G3Zq7mj9/uHwQMNnv1EBE9ZDdnuQ5ouh8/AlX3GSjg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796970916;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=61Xrs+mAvVH7BKLmZbDkZwtd3Rj3gEi7TPUyIVnsEHQ=;
-	b=amYRv5sXpKMEzKcHsOVr9zVx5YBhvpJkS0ZN79RSkVlf6O4nOkBS3rsAOAjtU7EYchyt
-	 BlEGhOsuy1+S9sq5cj7nj6ODlbTYcr89xvt7s18ErhNlBOTuqkfRodihUrllN8aUGbn/9
-	 RQYgtlYNXZTyVmLPy9r3U557Vhnaa6bMzaMWUAHTLqo6dzf/5fD6f7MSfAOIiQV9bZNH1
-	 h4JHLDwktW7WtjSXJ3rIH35Vj70eA3nO5id0cc208gQx6EY9gxHcQ0T8Py26sucVkHqsX
-	 G2xf5Gqe9XUlpF6ahwU4TovTJ2jiksDy5ma6bkfnRziGPLtDgcpa4up0jA13xsLL7VA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	bh=qBv28kFZz1cswPZWkA84uZb5zIwdiOS/1urIKAHFtrA=;
+	b=mJWpLOnn0YpECHsVRtxDn5jyaBt/a/76b8P7K2h6phSDy1iBGRbS+s5HqL9ZRYSVskQa
+	 AyZgrNVwDQYc8/O74DtU3+JR/oEyOqPTCEbXu/y7k3wMpWJEB+IrF+CRldt5RLyqL2VjV
+	 GobBOwLKuZGxxviM04wAPLidkKEeozuOB4l11KnsTAECcme26X6780CtxAYBbMAky5yhS
+	 WGf0niBFpUyPMU+tPm57i1igu1JxV9hHSOzKjbfs6xZwn0uIVDvj1E+pvzJVdUcZs8XNJ
+	 QN/UH/pNpGHQCem+qMQ/PaR/iWKUaTZQz1KQm91YOQGrtrqJ4T7cavWqCm7WgNCMEhQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VQT2LNDu;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=joeZuKeh;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=j53Pdruh;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=C+RIhi25;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACBF1606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:35:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACBF1606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83BA7606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:35:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83BA7606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VQT2LNDu;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=joeZuKeh
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB6IU3a3532890
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:35:05 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=j53Pdruh;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=C+RIhi25
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB4ugGP2576916
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:35:14 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	61Xrs+mAvVH7BKLmZbDkZwtd3Rj3gEi7TPUyIVnsEHQ=; b=VQT2LNDudhKCilxS
-	/SuIpoXIj4gZM1tC9zwB6bbabyq1oIEDitAXbqsf1aPBUqfdQ+tRKUrj8y1Y9jEd
-	8PedRiHxI8LoW6fjb+Vdl6yrgEJjgdssM0y1moqls+BEA0bxsz988m1Eck+1IZJ/
-	Pa9bYd1dynjyyWOuxWJTtxnVdsre52rcvBICHjNXgMXbPNFtA/56ldvtem24HLfn
-	W41JonRyeN0ugGpwqzkZy0RxoHHMBSawa5czB48hXGQEAze2Su+aOxgAef8miZx3
-	j7hoowSUZ7YStK1v7dWT7qaYGw1iRX77WLrhI68YxOUli9P84SftMlXlpKW7374M
-	jvMEBA==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbsv01y2-1
+	qBv28kFZz1cswPZWkA84uZb5zIwdiOS/1urIKAHFtrA=; b=j53PdruhIxVZhQ4i
+	lhjF3L43a36TZK1FWDH58n6uyvrBEKqnFckKRHxCwQbx8mExTrua2i4NyF0HXVsj
+	C4oPtEFUZa8rGwRNq/kQsTfRBWv+RgLZ/AqDybVQxSPsgxdpXQeEth3RiH3dU48Y
+	Wta0iyHFkWLNR+9w7XV7gbhnkPVpz/EX+RDmeRUmSvQV1QpbWUXKaxOK+FoZtp/R
+	Kp7cfXNk+/C/yBOFx3OCQXEuANzF3e/xT+Pb0caL4TadJfsHeKXG5O1NRe10Da8/
+	W5pvJ1nAmrwHBlyiqTUQRm7ojhzNkcPlSP461OqHWpevM2Ynjrv5s51nsPxWaWMo
+	sTtA5w==
+Received: from mail-yx1-f70.google.com (mail-yx1-f70.google.com [74.125.224.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg3hthrv5-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:35:04 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b49dd1e77cso584970a91.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:35:04 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:35:14 +0000 (GMT)
+Received: by mail-yx1-f70.google.com with SMTP id 956f58d0204a3-67e653b3a70so677170d50.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:35:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796970914; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mC9rgPf9OnkgvDWo6ELy3MUIG16c+YE5o7D017cXyzwbcDkpUSMeKIeDl8f0EP3RGz
+         Qi+ryWHbayrirhRewON779HoasWJAAdhbGZqZ55+Byzg2ZMkd1GN2c16DUCKOl6s9y8U
+         8VfC7iQvF4acipqmgZKBkYJijVJDDbG/tf0s8Ca/YMXWb0zKa0RHbAei5CsE4QYfyOKg
+         H8J1+pw7C1OiYn92LkWNjwwBoPb3Tur3C0B0BAk1SD73M91FOSXBkTRizjXPsmIlEOi/
+         4jKtOz2hyTCXgPlYUO4qSPk3ImM0SEHlU75t/q8IELFZLkzFCVtzX+fbzdi2YN2xkOmJ
+         Ra3A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=qBv28kFZz1cswPZWkA84uZb5zIwdiOS/1urIKAHFtrA=;
+        fh=er5DmnCD0H0GOP9e1nCPFwqP/9H7iwTvdn8tyfYyIUI=;
+        b=kxPW2JAJNH0ancQgtSj298ej1E83y1fTeJ3tmrFiq8SfhceXl8CAdVrD3tU53d7VI+
+         shPowzPOYZ2mpzpExnofdFm4jPyl5af8VVecwfN20acdNOkcO7DK3TPQC8s5wESxUJ1L
+         a8l1NTuPukaRKApFMarbdoQ/Uszb/tgpSSiq12Sonh4TcRb4W2J8YrTxg+GZ52uDf1gi
+         fhrsQV0yBewJNFl3iEnkPEN0ShCCkMyeLEmfZE7khQSLzIY89PnxBx/P6s4lAnKzGXhU
+         7tt6oXPZ6715bWu36eNdoKzF+HzzJc6uYZ5oj0kftHXznLSBQ/1LpewIQHmtvCDsUXfD
+         GK2g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796970904; x=1797575704; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=61Xrs+mAvVH7BKLmZbDkZwtd3Rj3gEi7TPUyIVnsEHQ=;
-        b=joeZuKeh5/IEqUAUBPDKAIC1/sF8pjQyWdqLcczqYpdI+ujPkPae5E8z274suc/B4B
-         lVx/NbNbZQWWHwiyXWsEMJJ0FH8hWRjVyUR46QSOWfcogcEKGHTgGMEtzHPrXYeUuogX
-         Qnh/cM3yqFcQcbgDb66YjE1RTFlMHQVhRiuLh4GsDI3ZFNqCWInIU6hNOoVlssgWxcla
-         Ie5qs68Tr9EcSliNnS9Siwjw5dL72rbQOCrMp4gR9bWGp5nkYEFnnFR7h/4dQ18q5Gq/
-         2rfi8RWt69zP+fmLoAZYehQb4A58NOOFSB5Mt9eDWede+sUgNMljhRyEhGeUzcORNazJ
-         dkog==
+        d=oss.qualcomm.com; s=google; t=1796970914; x=1797575714; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qBv28kFZz1cswPZWkA84uZb5zIwdiOS/1urIKAHFtrA=;
+        b=C+RIhi2516GDWd598GvJHXrlF8dQDDBPhzQFxyF7glhad+oTafzO3d2DQXpKf5E7Yr
+         WThFvySKzQwpBa3Ybd4mrD9tGXPW3xv/aoKhQTaAwq6FGOYpVeyY3QlWoJ5IzcNa87NI
+         K4tK0vudJz7Eh+8htQSxc3RaaivdVSgtU8iamV/iQqy31XKcrWUXDbyyhmwh3+MWPm5C
+         qJr6p6fza64XZYMaGXhgntFLwZ1QBXut0t+9ZilsDjO/6M8ts6WoML1NH4wRnEgrUiAh
+         QqYhqZGZGrG+6CnJ+Sgz+1SdNFoKNHBqELdpZqKjF+37b6jPDcRBePUpJuY3Vn0keV4B
+         8bsw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796970904; x=1797575704;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796970914; x=1797575714;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=61Xrs+mAvVH7BKLmZbDkZwtd3Rj3gEi7TPUyIVnsEHQ=;
-        b=GxuwNTB0P3BDACJJ0n4mu5LvaMWijqDh7rJznHUwKB24kYMD5hFV2qfVMbQ2V54phF
-         bZSoOPN7ITCjvtqKECmQyhH54ntWEo4iFz6dhDIWOrfS5a0tRBIrivAOaElggSVDIbvK
-         sVMWeMvFo9a4n2MwHmwwOyeRaxUsSMP+JyGVD165Y5+KmMoYGa3HOoRznBydvcB41j+a
-         AoLFEcPACGbEYrWpiHxG1zu0Sxw4IJCDta+uGfTzzL0YP7Sq9k9t1K2I1bLb9rn69psm
-         SP+jc8OcKjG+DklrJyds4hzVqnl5vQU8HhEYQP4zmctTNxdGmucxyxDM1B4tyGD63tP0
-         r1HA==
-X-Forwarded-Encrypted: i=1; AL+hErGE1QdpNcXyxU6Gyrf78DSxY9UAXxlxgEjziDLzbvtV5cLnBQuFHljK+94UbyfrVHeYoAWpCblLXWMKooU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH3ihKsj6eHM8+/+iQTUufCd6D2r2LOcguacGPRDspufjFA7RIH
-	gXtMRJisqMDkPRlyDZT1HZNLWhwXQiUj9r2PHqXGqyB9rgnKxQtFA08Tbk4+esNLR6O8ZS1IHqH
-	2cf5F9M98MpFj0cIjHqhfRWCWL3mcqwZvCyDy4SXtCindHQPU4XBIg94G9hdK6m9+N08=
-X-Gm-Gg: AZFdTZfuzrZ7aJTTDmBM+co8zXiURYYKQI8AIJRVLoLZBfIOFYKrJNoV+jNv3CiHPZB
-	jxK75W7jIgPZ7rVp6V0sZr1PbCDqzG/gIa32jc9LJ/NFMarSnuV/21a5J1Q0gK67IK+Wo3bCveg
-	zSSz+pIaEuQl6sKBfbRUGiOZ8gF/gVjht4RwUzrcW6+8NSCsJvEy5dG6vIhHMaSZe+sS3tAPr/r
-	sI0E79Y2MItdXfodi5M5Q9Sg0EpGX/PRW/0pYicOjVFYlRWtRoiipTnLuxQ6OuuBD8cxf9w594v
-	her3IpPGRm5EiQC3V8GuXMM7fG9KeHYVzOXQhLS1W+QX81LmSeK9pgJ59gem1Mi2jI3w6SsYJD9
-	yXAHe5MCGZjRd7z75Dk+BhIZTY89JKEsgrbtQKrXcZ09u4EBGhG4e6qSRqeTbcgcEa5yIP4kE3U
-	w7PVaKxgqQUDj1nxnM3okOHjtu
-X-Received: by 2002:a17:90b:2f46:b0:3b8:a43c:915a with SMTP id 98e67ed59e1d1-3b8ba6d6860mr1401629a91.23.1796970903702;
-        Thu, 10 Dec 2026 22:35:03 -0800 (PST)
-X-Received: by 2002:a17:90b:2f46:b0:3b8:a43c:915a with SMTP id 98e67ed59e1d1-3b8ba6d6860mr1401576a91.23.1796970902833;
-        Thu, 10 Dec 2026 22:35:02 -0800 (PST)
-Received: from hu-fenglinw-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc421227sm1213606a91.3.2026.12.10.22.35.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 22:35:02 -0800 (PST)
-From: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 22:34:50 -0800
-Subject: [PATCH v4 4/4] leds: rgb: leds-qcom-lpg: Add PWM frequency mode
- support
+        bh=qBv28kFZz1cswPZWkA84uZb5zIwdiOS/1urIKAHFtrA=;
+        b=c5DWPwmu6BqLHiEnikgjltEkPvLt0CPp4hi6O2bZ0VDKtf7HuoYM/skSZDKxlohA0s
+         dg1DmHOVnR8FrFuyn41vyOavu998Gux6CJW0BCsWevz3CgQvrfVhh7rr++YScaMfbbOk
+         u/NXsNqSA0ej9j6f6n86ppTRCJX8Y2Ek+i2gRfo6Zs/RbrWy+ckMOoXPaYu08DjfgIWs
+         AiXopDP3XqdPr3gAYuU4QY/+N3OW1yrBvusfYvUMhYSY+VpzKXOtqkd13qgY+s760q+Q
+         JxMIWg+LFtW5oTve28J6GRvIhXmfXrbLC2ai5JCJmu3Ueh6GzPmo/6zrw6NQrRBdXYMk
+         9RTA==
+X-Forwarded-Encrypted: i=1; AL+hErFBr9JM6XAzGslOp5LSCAEQFSUuyc40aQpwMvhjM4dH6JYZt5l2wbwEiypsLuDTbwWIywMtTqgH3NBMXzs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8HTW1cgAhjZkChrSkE8H0jk6aD3JjzrKiJtf/Ly81KL6eq7Uit
+	UyHA/jsdNCxpYiE2uaUFSLBCb4cSaYlBOcJtz7xbMDzQl1GKVS8x1+yZ02tsMG7FbBO+9SivcT4
+	p87KXEEpW8wFGim8J/wp7Qj4NSXX/xBjMsjQi26s1TaT1kLk4jOCmD1AxDfM7Qg1dn9uQ/rbkgM
+	pSjpE+URq7rJhuzABlThcOZuUehFvndIHc6kZZI/OB9NIqQBaivjWaTTQ=
+X-Gm-Gg: AZFdTZerffJceiNV+Q+QRV20Iw4dsBrfdfmLSTH+EUmaWaAcNBSsg/w/DePeeOclesF
+	HzvlmKUFMA8IjNMEaJsnClDFTvyxILgzIpxXn+/Bo/BglGwNV+c33/86LFCYUJhezQHm3z/H6NI
+	PO9Byok/BSBw8eckAZLXOVSgc07bf+kCrU76qadmi9qIvMNM6XKO4L5/qn6Q==
+X-Received: by 2002:a05:690e:1689:b0:680:4714:d7f3 with SMTP id 956f58d0204a3-680500c871fmr1197027d50.49.1796970913659;
+        Thu, 10 Dec 2026 22:35:13 -0800 (PST)
+X-Received: by 2002:a05:690e:1689:b0:680:4714:d7f3 with SMTP id
+ 956f58d0204a3-680500c871fmr1197003d50.49.1796970912924; Thu, 10 Dec 2026
+ 22:35:12 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,587 +127,403 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-led-qcom-leds-multiple-fixes-and-pwm-fm-support-v4-4-0c26c69df009@oss.qualcomm.com>
-References: <20261210-led-qcom-leds-multiple-fixes-and-pwm-fm-support-v4-0-0c26c69df009@oss.qualcomm.com>
-In-Reply-To: <20261210-led-qcom-leds-multiple-fixes-and-pwm-fm-support-v4-0-0c26c69df009@oss.qualcomm.com>
-To: linux-arm-msm@vger.kernel.org, Lee Jones <lee@kernel.org>,
-        Pavel Machek <pavel@kernel.org>,
-        Griffin Kroah-Hartman <griffin@kroah.com>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Anjelique Melendez <quic_amelende@quicinc.com>,
-        Guru Das Srinagesh <linux@gurudas.dev>,
-        =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-        Jonathan Corbet <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap <rdunlap@infradead.org>
-Cc: David Collins <david.collins@oss.qualcomm.com>,
-        Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
-        Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-        Pavel Machek <pavel@ucw.cz>, linux-leds@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-pwm@vger.kernel.org,
-        linux-doc@vger.kernel.org, Fenglin Wu <fenglin.wu@oss.qualcomm.com>
-X-Mailer: b4 0.16-dev-17187
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796970890; l=17082;
- i=fenglin.wu@oss.qualcomm.com; s=20260324; h=from:subject:message-id;
- bh=uHUii+Jdt6YtA8qOtxR6pN+vSEvfINO20Q/GAqmZ4Yo=;
- b=mWCARLZ/de4b3cVDNhRSJ/bERxDI2r/tQBnVhl4Z+v0zB7JXJ8yO+5zGuSjLkDiFDoLAJclIT
- OFiWhkPvydjCBhVZ08yKZqb2vJ5PSF51AbWN6ggJwURe2J6ViFHX915
-X-Developer-Key: i=fenglin.wu@oss.qualcomm.com; a=ed25519;
- pk=hJdt3E7o54lql+miD2GaxwF74cDyhgNwMbmFOZ46bRU=
-X-Proofpoint-GUID: D385rwdpev70grrLWvMvnoYtuWbDL0I6
-X-Authority-Analysis: v=2.4 cv=EttHPicA c=1 sm=1 tr=0 ts=6b1b9998 cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=EUspDBNiAAAA:8 a=pEpp0ArGvBcn6Mt3C7IA:9 a=QEXdDO2ut3YA:10
- a=uKXjsCUrEbL0IQVhDsJ9:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAyNCBTYWx0ZWRfXw/cDRTa9HW2D
- FQm9nQOhMoLwNHSYAypYglrwjA8vDFUfaz7jRvPWfEqTuaE0IdiSZGmyYtMc25b2FVKcMHaFstV
- 15+x3K5/z71u8kRokBjuz4+YlmKQ75Pe8U8qqJmo70JW+gmuvgncCdj4IvfmNbNGudCZd2mj5ba
- Wgr6GNiOeJKSoPNNMtzCTke5olG9AyZI8ynDqEYljd0/zaSgDo877MiEGHLwFugFShUu7CTeENB
- 7xwU9V094B9TPWo1TCT0rFMu50zwQIXl/UbcQ5ZuR5VJBAYKPkPQ8J3np2aQS02WHXp1Es3t7EY
- +O52i3PHXWdwnPxQ6/mJRC9FVEscw1be9YFTuBKWhKwSKBnxCH3GMQcg2I/Xwg2W6o1tvhBSNuS
- zWEGhRhWu8kgdL+bPnpA5ZhQt2poICK2+MNmGgF4s2oTX8crXipZ8g9Lidcjwi67/53eUuIyjp1
- IVLqLAwsZIxGGB3pYNw==
-X-Proofpoint-ORIG-GUID: D385rwdpev70grrLWvMvnoYtuWbDL0I6
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAyNCBTYWx0ZWRfXz7/XCzVwJbSS
- C7AttIAqgN1N22Ed0BqKFjowpGZRq7zg8xz7Xd+ueGK2uLd8EiDmRN773lA95sAVdGhr786LAME
- iPRm6WDWh8CpzFCw9NtL8l7QLqndo90=
+References: <20261209-safety_fix-v2-0-4412819ed6ef@oss.qualcomm.com>
+ <20261209-safety_fix-v2-2-4412819ed6ef@oss.qualcomm.com> <sashiko-outbox-261078@kernel.org>
+In-Reply-To: <sashiko-outbox-261078@kernel.org>
+From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 14:35:01 +0800
+X-Gm-Features: Aa3M54q6fIPON7t_1HQKw7zNjsTYGn29zuEcOXCPOLyDGfua5zWYIxvGVzoRss0
+Message-ID: <CAPTcHHS6zpkd92f3kELh66AMrpUyTkgsKpgRpW=uYX6MEQzMpw@mail.gmail.com>
+Subject: Re: [PATCH net v2 2/2] net: stmmac: fix MAC safety IRQ storm before
+ handler registration
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAyNSBTYWx0ZWRfX5jBREg7q3UZp
+ ljic9eoeaq1huhcKAsvqUPkIOspHie1H7wcrF1AJz8H4XXe6nVyJRK/ou6aCeHKMnVr2W0RdB7h
+ z3xoOhPNinHF54oM3SnDlhjvT2rTWxIiz7KNALVSDqyRuqWIIbeYakgCd3ikiIRw1FYDZXQQmkH
+ 7zBZlN3On11YqyeP3H5Mn5kojHtB8Iz9RKNUI98u3vbeN1VEiTOZQEi1qBpAifv/S3gN6UpVXwj
+ lDXBkL5pNHiozHgKD6lMd6RB8EM6fKoJlmcJ7lKb3oh867IzlgeTH2Vyee7E1/NN6C+IAn9stK7
+ vTlMsjsUjn9M+I4YuP4f8qg/9QDbmDZIvi7gtBVlhd1dcu9E9RVDwqTV17UDz/BGBKV7aJRqOHv
+ 4qzzP0amC9Vr8Rsiesj1UBnqMb8JSToVqcINq6XbwH4dfyz1RelZupRkkd1wKD77v78LEqwX2DM
+ 9paY00zGQlCQ5IiL6sA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAyNSBTYWx0ZWRfX4dFG7IG/GBZA
+ 1r3r1bC2bPJ7PvUqJixvi+pTI+zwZN0EVM9hKpWQRFvyYMJp7Za7CtbZL64acpEzJEnKA/LvdQL
+ b2BUt6XIuwjQH1fie3WqZLGSd51klag=
+X-Proofpoint-ORIG-GUID: V1t1MXdvowMmjHJ8nKD1LxYxkd-S6JkX
+X-Proofpoint-GUID: V1t1MXdvowMmjHJ8nKD1LxYxkd-S6JkX
+X-Authority-Analysis: v=2.4 cv=F+HC5ahN c=1 sm=1 tr=0 ts=6b1b99a2 cx=c_pps
+ a=S/uc88zpIJVNbziUnJ6G4Q==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=ZpdpYltYx_vBUK5n70dp:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
+ a=JYzIRgkgoC-tBwJXw6cA:9 a=QEXdDO2ut3YA:10 a=nd2WpGr1bMy9NW-iytEl:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_02,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 phishscore=0 adultscore=0 impostorscore=0 suspectscore=0
- lowpriorityscore=0 malwarescore=0 clxscore=1015 priorityscore=1501
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612110024
+ malwarescore=0 clxscore=1015 priorityscore=1501 spamscore=0 impostorscore=0
+ phishscore=0 adultscore=0 bulkscore=0 lowpriorityscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110025
 
-Certain PWM channels on a PMIC (e.g. PM8350C PWM4) support a Frequency
-Mode (FM) that can generate waveforms with more frequency points than
-the standard LPG PWM mode. The trade-off is that the duty cycle can
-only be fixed at 50%. Add the FM support and try to use it when the
-PWM channel is requested to set a duty cycle to exactly 50%.
+On Thu, Dec 10, 2026 at 8:45=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 7 potential
+> issues to consider:
+> - [High] net: stmmac: phylink_start() races ahead of
+>   stmmac_request_irq()
+> - [Medium] net: stmmac: dwmac5_safety_feat_config() does not disable or
+>   drain IRQs
+> - [Medium] net: stmmac: dwxgmac3_safety_feat_config() silently deletes
+>   XGMAC_DCEIE
+> - [Medium] net: stmmac: unsynchronized safety register drain vs hardirq
+>   handler
+> - [Medium] net: stmmac: dwmac5_safety_feat_config() skips disable/drain
+>   on zero cfg
+> - [Low] net: stmmac: commit message contradicts diff and omits bundled
+>   changes
+> - [Low] net: stmmac: commit message misstates stmmac_hw_setup() drain
+>   placement
+> --
+>
+> commit 35d2f5886868593f842810d2604d841937345bfd
+> Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+>
+> > net: stmmac: fix MAC safety IRQ storm before handler registration
+> >
+> > MAC fault HW interrupt is enabled by default at power-on. Stale status
+> > accumulated during boot asserts the HW interrupt line before the handle=
+r
+> > is registered. When the safety IRQ is registered in stmmac_open() on
+> > ifconfig up, the IRQ fires immediately. On a PREEMPT_RT system, ifconfi=
+g
+> > is preempted continuously, leading to RCU stalls and a watchdog crash.
+> >
+> > Rework dwxgmac3_safety_feat_config() to mask all FuSa interrupt enables
+> > and drain stale status registers when called with a zeroed safety_cfg.
+> > Add such a call at the end of stmmac_hw_setup() before request_irq().
+> > When called with NULL, skip disable/drain and re-enable all features
+> > directly (the platform provides no per-feature config).
+> >
+> > Rework dwmac5_safety_feat_config() to return early if it is called with
+> > a zeroed safety_cfg.
+> >
+> > Rework stmmac_safety_feat_configuration() to accept a boolean enable
+> > parameter. Call it with false in stmmac_hw_setup() to drain and suppres=
+s
+> > safety interrupts before the safety IRQ handler is registered, and with
+> > true in stmmac_mac_link_up() to re-enable safety features after link is
+> > established. Also call it with false in stmmac_mac_link_down() to
+> > suppress safety interrupts during link-down/up cycles.
+> >
+> > Fixes: 5c2215167d12 ("net: stmmac: Add driver support for common safety=
+ IRQ")
+> > Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+>
+> [Severity: Low]
+> Several functional changes in this patch are not mentioned in the commit
+> message:
+>
+> - dwxgmac3_handle_mac_err() now checks XGMAC_RCWE in XGMAC_MAC_CSR_SW_CTR=
+L
+>   before writing back XGMAC_MAC_DPP_FSM_INT_STATUS.
+> - struct stmmac_safety_feature_cfg gains mrxfee, dwxgmac2.h adds
+>   XGMAC_MTL_ECC_CONTROL_RXFED and XGMAC_RXFCEIE, and dwxgmac3_mtl_errors[=
+]
+>   exposes a new RXFCES ethtool -S counter.
+> - XGMAC_DCEIE is deleted from dwxgmac2.h and dwxgmac3_safety_feat_config(=
+).
+> - stmmac_safety_feat_configuration() downgrades netdev_info() logs to
+>   netdev_dbg().
+>
+> Should these changes be split out or documented in the commit message?
+>
+Not sure if the commit message needs to document each of every detail
+line changes, I don't think this should be the case, the commit should
+mainly explain what the issue is and the high-level solution.
+Please let me know if my understanding is correct. And all of those
+detial changes are mentioned in the cover letter ChangeLog part.
 
-Instead of always selecting the frequency mode which might generate
-the PWM waveform with less timing accuracy, the Codex AI suggested
-and implemented an update that compares the PWM period and duty timing
-accuracy in standard PWM mode versus frequency mode, then selects
-the better option.
+> > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c b/drivers/net=
+/ethernet/stmicro/stmmac/dwmac5.c
+> > index 37e70b82c8b56..eb14250eb0eef 100644
+> > --- a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
+> > +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
+> > @@ -204,8 +204,16 @@ int dwmac5_safety_feat_config(void __iomem *ioaddr=
+, unsigned int asp,
+> >       if (!asp)
+> >               return -EINVAL;
+> >
+> > -     if (!safety_feat_cfg)
+> > +     if (!safety_feat_cfg) {
+> >               safety_feat_cfg =3D &all_safety_feats;
+> > +     } else {
+> > +             if (!safety_feat_cfg->tsoee && !safety_feat_cfg->mestee &=
+&
+> > +                 !safety_feat_cfg->mrxee && !safety_feat_cfg->mtxee &&
+> > +                 !safety_feat_cfg->mrxpee && !safety_feat_cfg->prtyen =
+&&
+> > +                 !safety_feat_cfg->tmouten && !safety_feat_cfg->edpp &=
+&
+> > +                 !safety_feat_cfg->epsi)
+> > +                     return 0;
+> > +     }
+>
+> [Severity: Medium]
+> Does returning 0 here leave DWMAC5/GMAC4 safety interrupts armed and stal=
+e
+> fault status undrained before request_irq()?
+>
+> When stmmac_hw_setup() calls stmmac_safety_feat_configuration(priv, false=
+),
+> it passes an all-zero disable_cfg.  On DWMAC5/GMAC4 controllers (includin=
+g
+> qcom,sa8775p-ethqos, which uses the common sfty IRQ from 5c2215167d12
+> ("net: stmmac: Add driver support for common safety IRQ")), this early
+> return turns the disable-and-drain call into a no-op without masking
+> MTL_ECC_INT_ENABLE or DMA_ECC_INT_ENABLE or draining the status registers=
+.
+>
+I was thinking since the safety are disabled by default (not like
+XGMAC, safety by default is enabled) for DWMAC5/GMAC4 controllers, so
+no need to do disable/drain in stmmac_hw_setup() for DWMAC5/GMAC4
+controllers.
+But now the stmmac_safety_feat_configuration() will be called in each
+link down/up cycle, so the disable and drain in link down and
+re-enable in link up are needed for DWMAC5/GMAC4 as well.
 
-The change was tested on the Maili QRD device with pmh0101 by exercising
-the pwm4 channel with a fixed 50% duty cycle and a period range of 40us
-to 55us in 0.5us steps, and confirmed in the log that correct frequency
-mode configuration was selected.
+> Passing an explicit bool enable parameter or adding a dedicated disable
+> callback instead of overloading safety_feat_cfg (NULL vs all-zero) would
+> also avoid having each implementation inspect every struct field.
+>
+dwxgmac3_safety_feat_config() is exactly the safety config API, so I
+think using it to enable/disable is reasonable. NULL as enable-all is
+a pre-existing design for all platforms. Non-Null but all-zero means
+disable and drain is newly defined in this patch.
 
-Signed-off-by: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
----
- drivers/leds/rgb/leds-qcom-lpg.c | 354 ++++++++++++++++++++++++++++++++++++---
- 1 file changed, 335 insertions(+), 19 deletions(-)
-
-diff --git a/drivers/leds/rgb/leds-qcom-lpg.c b/drivers/leds/rgb/leds-qcom-lpg.c
-index 8cfc9a304471..dd97216166d8 100644
---- a/drivers/leds/rgb/leds-qcom-lpg.c
-+++ b/drivers/leds/rgb/leds-qcom-lpg.c
-@@ -22,6 +22,8 @@
- #define  LPG_SUBTYPE_PWM	0xb
- #define  LPG_SUBTYPE_HI_RES_PWM	0xc
- #define  LPG_SUBTYPE_LPG_LITE	0x11
-+#define PWM_STATUS1_REG		0x08
-+#define  PWM_FM_PRESENT		BIT(0)
- #define LPG_PATTERN_CONFIG_REG	0x40
- #define LPG_SIZE_CLK_REG	0x41
- #define  PWM_CLK_SELECT_MASK	GENMASK(1, 0)
-@@ -43,6 +45,10 @@
- #define PWM_SEC_ACCESS_REG	0xd0
- #define PWM_DTEST_REG(x)	(0xe2 + (x) - 1)
- 
-+/* offset 0x50: PWM_FM_MODE_REG on LPG_SUBTYPE_PWM */
-+#define PWM_FM_MODE_REG		0x50
-+#define  PWM_FM_ENABLE		BIT(7)
-+
- #define SDAM_REG_PBS_SEQ_EN		0x42
- #define SDAM_PBS_TRIG_SET		0xe5
- #define SDAM_PBS_TRIG_CLR		0xe6
-@@ -111,6 +117,8 @@ struct lpg_data;
-  * @ramp_hi_pause_ms: pause (in milliseconds) after iterating over pattern
-  * @pattern_lo_idx: start index of associated pattern
-  * @pattern_hi_idx: last index of associated pattern
-+ * @freq_mode_capable: hardware supports Frequency Mode
-+ * @enable_freq_mode: set the period using Frequency Mode
-  */
- struct lpg_channel {
- 	struct lpg *lpg;
-@@ -147,6 +155,8 @@ struct lpg_channel {
- 
- 	unsigned int pattern_lo_idx;
- 	unsigned int pattern_hi_idx;
-+	bool freq_mode_capable;
-+	bool enable_freq_mode;
- };
- 
- /**
-@@ -247,11 +257,13 @@ struct lpg {
-  * @sdam_offset:	Channel offset in LPG SDAM
-  * @base:		base address for PWM channel registers
-  * @triled_mask:	bitmask for controlling this channel in TRILED
-+ * @freq_mode_capable:	channel hardware supports Frequency Mode
-  */
- struct lpg_channel_data {
- 	unsigned int sdam_offset;
- 	unsigned int base;
- 	u8 triled_mask;
-+	bool freq_mode_capable;
- };
- 
- /**
-@@ -447,6 +459,116 @@ static const unsigned int lpg_pre_divs[] = {1, 3, 5, 6};
- static const unsigned int lpg_pwm_resolution[] = {6, 9};
- static const unsigned int lpg_pwm_resolution_hi_res[] = {8, 9, 10, 11, 12, 13, 14, 15};
- 
-+/*
-+ * Compare exact physical durations without rounding to whole nanoseconds.
-+ * Return positive if the candidate is longer, negative if the best is longer,
-+ * and zero if both durations are equal.
-+ */
-+static int lpg_pwm_compare_candidate_duration(u64 candidate_duration_numerator,
-+					      unsigned int candidate_clk_rate,
-+					      u64 best_duration_numerator,
-+					      unsigned int best_clk_rate)
-+{
-+	u32 candidate_remainder;
-+	u32 best_remainder;
-+	u64 candidate_whole_ns;
-+	u64 best_whole_ns;
-+	u64 candidate_fraction;
-+	u64 best_fraction;
-+
-+	candidate_whole_ns = div_u64_rem(candidate_duration_numerator,
-+					 candidate_clk_rate,
-+					 &candidate_remainder);
-+	best_whole_ns = div_u64_rem(best_duration_numerator, best_clk_rate,
-+				    &best_remainder);
-+	candidate_fraction = (u64)candidate_remainder * best_clk_rate;
-+	best_fraction = (u64)best_remainder * candidate_clk_rate;
-+
-+	if (candidate_whole_ns != best_whole_ns)
-+		return candidate_whole_ns > best_whole_ns ? 1 : -1;
-+
-+	if (candidate_fraction != best_fraction)
-+		return candidate_fraction > best_fraction ? 1 : -1;
-+
-+	return 0;
-+}
-+
-+/*
-+ * Period calculation for PWM working in Frequency mode:
-+ *
-+ *          (pwm_value + 1) * 2^(exponent + 1) * NSEC_PER_SEC
-+ * period = --------------------------------------------------
-+ *                            clock_rate
-+ *
-+ * The duty cycle is fixed at half of the period.
-+ */
-+#define PWM_FM_PERIOD_NUMERATOR(exponent, pwm_value) \
-+	(((u64)((pwm_value) + 1) << ((exponent) + 1)) * NSEC_PER_SEC)
-+
-+static int lpg_calc_freq_in_freq_mode(struct lpg_channel *chan, u64 period_ns, u64 duty_ns)
-+{
-+	unsigned int best_clk_sel = 0;
-+	unsigned int best_pwm_exp = 0;
-+	unsigned int best_pwm_value = 0;
-+	u64 best_period_numerator = 0;
-+	u64 max_period_ns;
-+
-+	max_period_ns = div_u64(PWM_FM_PERIOD_NUMERATOR(LPG_MAX_M, U8_MAX),
-+				lpg_clk_rates[1]);
-+	period_ns = min(period_ns, max_period_ns);
-+	duty_ns = min(duty_ns, max_period_ns / 2);
-+
-+	for (unsigned int clk_sel = 1;
-+	     clk_sel < ARRAY_SIZE(lpg_clk_rates); clk_sel++) {
-+		for (unsigned int pwm_exp = 0; pwm_exp <= LPG_MAX_M; pwm_exp++) {
-+			u64 duty_counter_length;
-+			u64 counter_length;
-+			u64 period_numerator;
-+
-+			counter_length = div64_u64(period_ns * lpg_clk_rates[clk_sel],
-+						   (u64)NSEC_PER_SEC << (pwm_exp + 1));
-+			duty_counter_length = div64_u64(duty_ns * lpg_clk_rates[clk_sel],
-+							(u64)NSEC_PER_SEC << pwm_exp);
-+			/* The counter must satisfy both period and fixed 50% duty bounds. */
-+			counter_length = min(counter_length, duty_counter_length);
-+			counter_length = min(counter_length, (u64)U8_MAX + 1);
-+			if (!counter_length)
-+				continue;
-+
-+			period_numerator =
-+				PWM_FM_PERIOD_NUMERATOR(pwm_exp, counter_length - 1);
-+			/*
-+			 * All candidates are within the requested bounds, so the
-+			 * longest period has the smallest timing error.
-+			 */
-+			if (!best_clk_sel ||
-+			    lpg_pwm_compare_candidate_duration(period_numerator,
-+							       lpg_clk_rates[clk_sel],
-+							       best_period_numerator,
-+							       lpg_clk_rates[best_clk_sel]) > 0) {
-+				best_clk_sel = clk_sel;
-+				best_pwm_exp = pwm_exp;
-+				best_pwm_value = counter_length - 1;
-+				best_period_numerator = period_numerator;
-+			}
-+		}
-+	}
-+
-+	if (!best_clk_sel)
-+		return -EINVAL;
-+
-+	chan->clk_sel = best_clk_sel;
-+	chan->pre_div_exp = best_pwm_exp;
-+	chan->pwm_value = best_pwm_value;
-+	/* Frequency mode does not use PRE-DIV and PWM resolution settings. */
-+	chan->pre_div_sel = 0;
-+	chan->pwm_resolution_sel = 0;
-+	chan->period = DIV_ROUND_UP_ULL(best_period_numerator,
-+					lpg_clk_rates[best_clk_sel]);
-+
-+	return 0;
-+}
-+
- static int lpg_calc_freq(struct lpg_channel *chan, uint64_t period)
- {
- 	unsigned int i, pwm_resolution_count, best_pwm_resolution_sel = 0;
-@@ -574,6 +696,112 @@ static void lpg_calc_duty(struct lpg_channel *chan, uint64_t duty)
- 	chan->pwm_value = min(val, max);
- }
- 
-+static u64 lpg_pwm_duration_numerator(const struct lpg_channel *chan, bool duty_cycle)
-+{
-+	unsigned int resolution;
-+	unsigned int pwm_value;
-+
-+	if (chan->enable_freq_mode) {
-+		u64 period_numerator;
-+
-+		period_numerator = PWM_FM_PERIOD_NUMERATOR(chan->pre_div_exp, chan->pwm_value);
-+		return duty_cycle ? period_numerator / 2 : period_numerator;
-+	}
-+
-+	if (chan->subtype == LPG_SUBTYPE_HI_RES_PWM)
-+		resolution = lpg_pwm_resolution_hi_res[chan->pwm_resolution_sel];
-+	else
-+		resolution = lpg_pwm_resolution[chan->pwm_resolution_sel];
-+
-+	pwm_value = duty_cycle ? chan->pwm_value : BIT(resolution) - 1;
-+	return (u64)NSEC_PER_SEC * pwm_value * lpg_pre_divs[chan->pre_div_sel] *
-+		BIT(chan->pre_div_exp);
-+}
-+
-+static bool lpg_pwm_config_has_smaller_timing_error(const struct lpg_channel *candidate,
-+						    const struct lpg_channel *best)
-+{
-+	const unsigned int *clk_rates;
-+	unsigned int candidate_clk_rate;
-+	unsigned int best_clk_rate;
-+	u64 candidate_duration_numerator;
-+	u64 best_duration_numerator;
-+	int period_comparison;
-+	int duty_comparison;
-+
-+	clk_rates = candidate->subtype == LPG_SUBTYPE_HI_RES_PWM ?
-+		lpg_clk_rates_hi_res : lpg_clk_rates;
-+	candidate_clk_rate = clk_rates[candidate->clk_sel];
-+	best_clk_rate = clk_rates[best->clk_sel];
-+
-+	/*
-+	 * Both configurations are within the requested bounds, so the longer
-+	 * period has the smaller error. Use duty only to break a period tie.
-+	 */
-+	candidate_duration_numerator =
-+		lpg_pwm_duration_numerator(candidate, false);
-+	best_duration_numerator =
-+		lpg_pwm_duration_numerator(best, false);
-+	period_comparison =
-+		lpg_pwm_compare_candidate_duration(candidate_duration_numerator,
-+						   candidate_clk_rate,
-+						   best_duration_numerator,
-+						   best_clk_rate);
-+	if (period_comparison)
-+		return period_comparison > 0;
-+
-+	candidate_duration_numerator =
-+		lpg_pwm_duration_numerator(candidate, true);
-+	best_duration_numerator =
-+		lpg_pwm_duration_numerator(best, true);
-+
-+	duty_comparison =
-+		lpg_pwm_compare_candidate_duration(candidate_duration_numerator,
-+						   candidate_clk_rate,
-+						   best_duration_numerator,
-+						   best_clk_rate);
-+
-+	return duty_comparison > 0;
-+}
-+
-+static int lpg_calc_pwm_state(struct lpg_channel *chan,
-+			      const struct pwm_state *state)
-+{
-+	struct lpg_channel standard = *chan;
-+	struct lpg_channel frequency = *chan;
-+	u64 half_period_ns = state->period / 2;
-+	int ret;
-+
-+	standard.enable_freq_mode = false;
-+	ret = lpg_calc_freq(&standard, state->period);
-+	if (!ret)
-+		lpg_calc_duty(&standard, state->duty_cycle);
-+
-+	if (chan->freq_mode_capable &&
-+	    (state->duty_cycle == half_period_ns ||
-+	     state->duty_cycle == half_period_ns + (state->period & 1)) &&
-+	    !lpg_calc_freq_in_freq_mode(&frequency, state->period,
-+					 state->duty_cycle)) {
-+		frequency.enable_freq_mode = true;
-+		if (ret) {
-+			*chan = frequency;
-+			return 0;
-+		}
-+
-+		if (lpg_pwm_config_has_smaller_timing_error(&standard, &frequency))
-+			*chan = standard;
-+		else
-+			*chan = frequency;
-+
-+		return 0;
-+	}
-+
-+	if (!ret)
-+		*chan = standard;
-+
-+	return ret;
-+}
-+
- static void lpg_apply_freq(struct lpg_channel *chan)
- {
- 	unsigned long val;
-@@ -814,11 +1042,46 @@ static void lpg_apply_dtest(struct lpg_channel *chan)
- 		     chan->dtest_value);
- }
- 
--static void lpg_apply(struct lpg_channel *chan)
-+static int lpg_apply_freq_mode(struct lpg_channel *chan)
- {
-+	struct lpg *lpg = chan->lpg;
-+
-+	if (!chan->freq_mode_capable || !chan->enabled)
-+		return 0;
-+
-+	return regmap_update_bits(lpg->map, chan->base + PWM_FM_MODE_REG,
-+				  PWM_FM_ENABLE,
-+				  chan->enable_freq_mode ? PWM_FM_ENABLE : 0);
-+}
-+
-+static int __lpg_apply(struct lpg_channel *chan, bool check_freq_mode)
-+{
-+	bool enable_freq_mode = chan->enable_freq_mode && chan->enabled;
-+	unsigned int val;
-+	int ret;
-+
- 	lpg_disable_glitch(chan);
-+
-+	if (check_freq_mode && chan->freq_mode_capable) {
-+		ret = regmap_read(chan->lpg->map,
-+				  chan->base + PWM_FM_MODE_REG, &val);
-+		if (ret)
-+			goto out_glitch;
-+
-+		if (!!(val & PWM_FM_ENABLE) != enable_freq_mode) {
-+			ret = regmap_update_bits(chan->lpg->map,
-+						 chan->base + PWM_ENABLE_CONTROL_REG,
-+						 LPG_ENABLE_CONTROL_OUTPUT, 0);
-+			if (ret)
-+				goto out_glitch;
-+		}
-+	}
-+
- 	lpg_apply_freq(chan);
- 	lpg_apply_pwm_value(chan);
-+	ret = lpg_apply_freq_mode(chan);
-+	if (ret && check_freq_mode)
-+		goto out_glitch;
- 	lpg_apply_control(chan);
- 	lpg_apply_sync(chan);
- 	if (chan->lpg->lpg_chan_sdam)
-@@ -826,6 +1089,17 @@ static void lpg_apply(struct lpg_channel *chan)
- 	else
- 		lpg_apply_lut_control(chan);
- 	lpg_enable_glitch(chan);
-+
-+	return 0;
-+
-+out_glitch:
-+	lpg_enable_glitch(chan);
-+	return ret;
-+}
-+
-+static void lpg_apply(struct lpg_channel *chan)
-+{
-+	__lpg_apply(chan, false);
- }
- 
- static void lpg_brightness_set(struct lpg_led *led, struct led_classdev *cdev,
-@@ -1475,28 +1749,39 @@ static int lpg_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
- {
- 	struct lpg *lpg = lpg_pwm_from_chip(chip);
- 	struct lpg_channel *chan = &lpg->channels[pwm->hwpwm];
-+	struct lpg_channel config;
- 	int ret = 0;
- 
- 	if (state->polarity != PWM_POLARITY_NORMAL)
- 		return -EINVAL;
- 
--	mutex_lock(&lpg->lock);
-+	guard(mutex)(&lpg->lock);
- 
-+	config = *chan;
-+	config.enable_freq_mode = false;
- 	if (state->enabled) {
--		ret = lpg_calc_freq(chan, state->period);
--		if (ret < 0)
--			goto out_unlock;
+> [ ... ]
+>
+> > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/driv=
+ers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> > index d5bcbd6dfadf0..5d74402d339e7 100644
+> > --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> > +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+>
+> [ ... ]
+>
+> > @@ -841,26 +843,106 @@ dwxgmac3_safety_feat_config(void __iomem *ioaddr=
+, unsigned int asp,
+> >                           struct stmmac_safety_feature_cfg *safety_cfg,
+> >                           unsigned int csr_clk_mhz)
+> >  {
+>
+> [ ... ]
+>
+> > +             value =3D readl(ioaddr + XGMAC_MTL_ECC_INT_STATUS);
+> > +             writel(value, ioaddr + XGMAC_MTL_ECC_INT_STATUS);
+> > +
+> > +             value =3D readl(ioaddr + XGMAC_DMA_ECC_INT_STATUS);
+> > +             writel(value, ioaddr + XGMAC_DMA_ECC_INT_STATUS);
+> > +
+> > +             /* 2. Disable and drain FSM/DPP interrupt sources */
+> > +             if (asp !=3D 0x4) {
+> > +                     bool w1c =3D !!(readl(ioaddr + XGMAC_MAC_CSR_SW_C=
+TRL) & XGMAC_RCWE);
+> > +
+> > +                     value =3D readl(ioaddr + XGMAC_MAC_FSM_CONTROL);
+> > +                     value &=3D ~(XGMAC_PRTYEN | XGMAC_TMOUTEN);
+> > +                     writel(value, ioaddr + XGMAC_MAC_FSM_CONTROL);
+> > +
+> > +                     value =3D readl(ioaddr + XGMAC_MTL_DPP_CONTROL);
+> > +                     value |=3D XGMAC_DPP_DISABLE;
+> > +                     writel(value, ioaddr + XGMAC_MTL_DPP_CONTROL);
+> > +
+> > +                     value =3D readl(ioaddr + XGMAC_MAC_DPP_FSM_INT_ST=
+ATUS);
+> > +                     if (w1c)
+> > +                             writel(value, ioaddr + XGMAC_MAC_DPP_FSM_=
+INT_STATUS);
+> > +
+> > +                     value =3D readl(ioaddr + XGMAC_DMA_DPP_INT_STATUS=
+);
+> > +                     writel(value, ioaddr + XGMAC_DMA_DPP_INT_STATUS);
+> > +             }
+>
+> [Severity: Medium]
+> Can draining the safety status registers here race with the hardirq safet=
+y
+> handler?
+>
+> stmmac_mac_link_down(), stmmac_mac_link_up() (with non-NULL
+> plat->safety_feat_cfg), and stmmac_resume() -> stmmac_hw_setup() call
+> dwxgmac3_safety_feat_config() in process context while safety IRQs are
+> registered and active, with no IRQ-safe lock serializing against
+> stmmac_safety_interrupt() or stmmac_interrupt():
+>
+> CPU0                                CPU1 (<hardirq>)
+> stmmac_mac_link_down()              stmmac_safety_interrupt()
+>   dwxgmac3_safety_feat_config()       dwxgmac3_safety_feat_irq_status()
+>     ...                                 readl(XGMAC_MTL_SAFETY_INT_STATUS=
+)
+>     /* clears detail status */          /* sees uncorrectable error */
+>     readl(XGMAC_MTL_ECC_INT_STATUS)
+>     writel(..., XGMAC_MTL_ECC_INT_STATUS)
+>                                         dwxgmac3_handle_mtl_err()
+>                                           readl(XGMAC_MTL_ECC_INT_STATUS)
+>                                           /* reads 0, logs nothing */  <-=
 -
--		lpg_calc_duty(chan, state->duty_cycle);
-+		ret = lpg_calc_pwm_state(&config, state);
-+		if (ret)
-+			return ret;
- 	}
--	chan->enabled = state->enabled;
- 
--	lpg_apply(chan);
-+	config.enabled = state->enabled;
-+	ret = __lpg_apply(&config, true);
-+	if (ret) {
-+		/*
-+		 * A failed apply may have disabled the output and already
-+		 * written the new timing registers. Program the still-cached
-+		 * configuration back, best effort, so the hardware keeps
-+		 * matching what the PWM core believes is applied.
-+		 */
-+		if (chan->period)
-+			__lpg_apply(chan, false);
-+		return ret;
-+	}
- 
--out_unlock:
--	mutex_unlock(&lpg->lock);
-+	*chan = config;
- 
--	return ret;
-+	return 0;
- }
- 
- static int lpg_pwm_get_state(struct pwm_chip *chip, struct pwm_device *pwm,
-@@ -1504,8 +1789,10 @@ static int lpg_pwm_get_state(struct pwm_chip *chip, struct pwm_device *pwm,
- {
- 	struct lpg *lpg = lpg_pwm_from_chip(chip);
- 	struct lpg_channel *chan = &lpg->channels[pwm->hwpwm];
-+	bool freq_mode_enabled = false;
- 	unsigned int resolution;
- 	unsigned int pre_div;
-+	unsigned int clk_idx;
- 	unsigned int refclk;
- 	unsigned int val;
- 	unsigned int m;
-@@ -1519,7 +1806,7 @@ static int lpg_pwm_get_state(struct pwm_chip *chip, struct pwm_device *pwm,
- 		return ret;
- 
- 	if (chan->subtype == LPG_SUBTYPE_HI_RES_PWM) {
--		unsigned int clk_idx = FIELD_GET(PWM_CLK_SELECT_HI_RES_MASK, val);
-+		clk_idx = FIELD_GET(PWM_CLK_SELECT_HI_RES_MASK, val);
- 
- 		if (clk_idx >= ARRAY_SIZE(lpg_clk_rates_hi_res))
- 			return -EINVAL;
-@@ -1527,7 +1814,8 @@ static int lpg_pwm_get_state(struct pwm_chip *chip, struct pwm_device *pwm,
- 		refclk = lpg_clk_rates_hi_res[clk_idx];
- 		resolution = lpg_pwm_resolution_hi_res[FIELD_GET(PWM_SIZE_HI_RES_MASK, val)];
- 	} else {
--		refclk = lpg_clk_rates[FIELD_GET(PWM_CLK_SELECT_MASK, val)];
-+		clk_idx = FIELD_GET(PWM_CLK_SELECT_MASK, val);
-+		refclk = lpg_clk_rates[clk_idx];
- 		resolution = lpg_pwm_resolution[FIELD_GET(PWM_SIZE_SELECT_MASK, val)];
- 	}
- 
-@@ -1543,9 +1831,28 @@ static int lpg_pwm_get_state(struct pwm_chip *chip, struct pwm_device *pwm,
- 		if (ret)
- 			return ret;
- 
--		state->period = DIV_ROUND_UP_ULL((u64)NSEC_PER_SEC * ((1 << resolution) - 1) *
--						 pre_div * (1 << m), refclk);
--		state->duty_cycle = DIV_ROUND_UP_ULL((u64)NSEC_PER_SEC * pwm_value * pre_div * (1 << m), refclk);
-+		if (chan->freq_mode_capable) {
-+			ret = regmap_read(lpg->map, chan->base + PWM_FM_MODE_REG, &val);
-+			if (ret)
-+				return ret;
-+
-+			freq_mode_enabled = !!(val & PWM_FM_ENABLE);
-+		}
-+
-+		if (freq_mode_enabled) {
-+			u64 period_numerator;
-+
-+			pwm_value &= 0xff;
-+			period_numerator = PWM_FM_PERIOD_NUMERATOR(m, pwm_value);
-+			state->period = DIV_ROUND_UP_ULL(period_numerator, refclk);
-+			state->duty_cycle = DIV_ROUND_UP_ULL(period_numerator / 2,
-+							     refclk);
-+		} else {
-+			state->period = DIV_ROUND_UP_ULL((u64)NSEC_PER_SEC *
-+					(BIT(resolution) - 1) * pre_div * BIT(m), refclk);
-+			state->duty_cycle = DIV_ROUND_UP_ULL((u64)NSEC_PER_SEC *
-+					pwm_value * pre_div * BIT(m), refclk);
-+		}
- 	} else {
- 		state->period = 0;
- 		state->duty_cycle = 0;
-@@ -1733,7 +2040,8 @@ static int lpg_init_channels(struct lpg *lpg)
- {
- 	const struct lpg_data *data = lpg->data;
- 	struct lpg_channel *chan;
--	int i;
-+	unsigned int status;
-+	int ret, i;
- 
- 	for (i = 0; i < data->num_channels; i++) {
- 		chan = &lpg->channels[i];
-@@ -1745,6 +2053,14 @@ static int lpg_init_channels(struct lpg *lpg)
- 		chan->sdam_offset = data->channels[i].sdam_offset;
- 
- 		regmap_read(lpg->map, chan->base + LPG_SUBTYPE_REG, &chan->subtype);
-+
-+		if (chan->subtype == LPG_SUBTYPE_PWM && data->channels[i].freq_mode_capable) {
-+			ret = regmap_read(lpg->map, chan->base + PWM_STATUS1_REG, &status);
-+			if (ret)
-+				return ret;
-+
-+			chan->freq_mode_capable = !!(status & PWM_FM_PRESENT);
-+		}
- 	}
- 
- 	return 0;
-@@ -2071,7 +2387,7 @@ static const struct lpg_data pm8350c_pwm_data = {
- 		{ .base = 0xe800, .triled_mask = BIT(7), .sdam_offset = 0x48 },
- 		{ .base = 0xe900, .triled_mask = BIT(6), .sdam_offset = 0x56 },
- 		{ .base = 0xea00, .triled_mask = BIT(5), .sdam_offset = 0x64 },
--		{ .base = 0xeb00 },
-+		{ .base = 0xeb00, .freq_mode_capable = true },
- 	},
- };
- 
+>                                         return 1 -> stmmac_global_err()
+>
+> CPU1 can trigger a full adapter reset without logging the fault or updati=
+ng
+> priv->sstats.  On the same CPU, hardirq preemption between readl() and
+> writel() on a W1C status register can also silently clear a newly asserte=
+d
+> error.  Serializing these register accesses with an IRQ-safe spinlock or
+> synchronizing the safety IRQ before draining would prevent this.
+>
+Make sense, spinlock for safety is needed.
 
--- 
-2.43.0
+> [ ... ]
+>
+> > -     /* 3. Enable DMA Safety Interrupts */
+> > +     /* 5. Enable DMA Safety Interrupts */
+> >       value =3D readl(ioaddr + XGMAC_DMA_ECC_INT_ENABLE);
+> > -     value |=3D XGMAC_DCEIE; /* Descriptor Cache Memory Correctable Er=
+ror */
+> > -     value |=3D XGMAC_TCEIE; /* TSO Memory Correctable Error */
+> > +     if (safety_cfg->tsoee)
+> > +             value |=3D XGMAC_TCEIE; /* TSO Memory Correctable Error *=
+/
+> >       writel(value, ioaddr + XGMAC_DMA_ECC_INT_ENABLE);
+>
+> [Severity: Medium]
+> Why is XGMAC_DCEIE removed here?
+>
+> Step 1 clears XGMAC_DMA_ECC_INT_ENABLE to 0x0, and step 5 no longer sets
+> XGMAC_DCEIE even when safety_cfg is NULL.  This permanently disables DMA
+> Descriptor Cache correctable ECC error interrupts on all DWXGMAC/DWXLGMAC
+> controllers with ASP support, even though DCES/DAMS/DUES remain in
+> dwxgmac3_dma_errors[].
+>
+From qualcomm 8797 databook DCEIE(bit2) is not defined, but maybe it
+is defined by other XGMAC platforms, will add it back.
 
+> [ ... ]
+>
+> > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/driver=
+s/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > index 15a3fa41879c2..460c881743e04 100644
+> > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+>
+> [ ... ]
+>
+> >  static void stmmac_mac_link_down(struct phylink_config *config,
+> >                                unsigned int mode, phy_interface_t inter=
+face)
+> >  {
+> >       struct stmmac_priv *priv =3D netdev_priv(to_net_dev(config->dev))=
+;
+> >
+> > +     stmmac_safety_feat_configuration(priv, false);
+> > +
+> >       stmmac_mac_set(priv, priv->ioaddr, false);
+>
+> [Severity: Medium]
+> Does stmmac_mac_link_down() leave DWMAC5 safety checkers and interrupts
+> enabled across link-down/up cycles?
+>
+> After stmmac_mac_link_up() enables MTL/DMA ECC interrupts, DPP, and FSM
+> parity/timeout (including the 4s FSM active timer) via
+> dwmac5_safety_feat_config(), calling stmmac_safety_feat_configuration(pri=
+v,
+> false) here passes a zeroed disable_cfg that dwmac5_safety_feat_config()
+> ignores.  All safety checkers and interrupts remain active while the MAC =
+is
+> disabled and after stmmac_free_irq() during teardown.
+>
+As stated above, DWMAC5/GMAC4 also need to do drain and disable for a
+zeroed disable_cfg instead of return directly.
+
+> [ ... ]
+>
+> > @@ -1200,6 +1227,8 @@ static void stmmac_mac_link_up(struct phylink_con=
+fig *config,
+> >
+> >       if (priv->plat->flags & STMMAC_FLAG_HWTSTAMP_CORRECT_LATENCY)
+> >               stmmac_hwtstamp_correct_latency(priv, priv);
+> > +
+> > +     stmmac_safety_feat_configuration(priv, true);
+> >  }
+>
+> [Severity: High]
+> As reported by Lorenzo Bianconi on v1 [1], can phylink_start() race ahead=
+ of
+> stmmac_request_irq() and re-enable safety interrupts before the handler i=
+s
+> registered?
+>
+> __stmmac_open() calls phylink_start() before stmmac_request_irq(), and
+> phylink_resolve() runs asynchronously without rtnl_lock():
+>
+> CPU0                                CPU1 (kworker)
+> __stmmac_open()
+>   stmmac_hw_setup()
+>     /* masks and drains FuSa */
+>   phylink_start()
+>     queue_work(..., &pl->resolve)   phylink_resolve()
+>   stmmac_vlan_restore()               phylink_link_up()
+>                                         stmmac_mac_link_up()
+>                                           stmmac_safety_feat_configuratio=
+n(
+>                                               priv, true)  <-- re-enables
+>   stmmac_request_irq()                                         before IRQ
+>
+> On fixed-link or already-up links, this reopens the pre-registration safe=
+ty
+> IRQ storm that this patch aims to fix.  During stmmac_reset_subtask(),
+> STMMAC_DOWN also stays set across dev_open(), so a safety IRQ firing befo=
+re
+> clear_bit(STMMAC_DOWN) hits the early return in stmmac_safety_interrupt()
+> without clearing hardware status.  Requesting the IRQs before
+> phylink_start() would close this window.
+>
+Good catch, the irq request should be moved before phylink_start(),
+actually this is exactly what our downstream code does today, this
+change also needs to be raised together in this patch.
+
+> [ ... ]
+>
+> > @@ -3796,8 +3808,10 @@ static int stmmac_hw_setup(struct net_device *de=
+v)
+> >                       return ret;
+> >       }
+> >
+> > -     /* Initialize Safety Features */
+> > -     stmmac_safety_feat_configuration(priv);
+> > +     /* Disable and drain FuSa HW before IRQ registration to prevent
+> > +      * a default-enabled safety IRQ storm during request_irq().
+> > +      */
+> > +     stmmac_safety_feat_configuration(priv, false);
+> >
+> >       ret =3D stmmac_rx_ipc(priv, priv->hw);
+>
+> [Severity: Low]
+> The commit message states that the disable-and-drain call is added "at th=
+e
+> end of stmmac_hw_setup() before request_irq()", but this replaces the
+> existing mid-function call before stmmac_mac_set(),
+> stmmac_dma_operation_mode(), and stmmac_start_all_dma().  Either the call
+> should be moved to the end of stmmac_hw_setup() or the commit message
+> updated to match.
+>
+The commit message need to be corrected. The
+stmmac_safety_feat_configuration() is called in stmmac_hw_setup()
+before stmmac_mac_set and stmmac_dma_operation_mode.
+
+pw-bot: cr
+
+Best Regards,
+Hongmei Xu
