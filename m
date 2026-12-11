@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009517;
-	b=yCD8/K2voFYBk+DrwZNTNq7G6EIVAHJ036LGThb5lJ7pprHhRZ1evpCtSegZXLkZZUWW
-	 6xGVmTXVVsyWguGv9JgDZTssdoW9v5MtggiBGE5Tuy0LwRmwb6Yl+uVsnLghcqzRqasLw
-	 71ReqJg8CN5sWtb/jtKeXavpwrWDhTS5hmXDOh8R/8kWu7aJBeJtaSbVvVXsPCg3okQjG
-	 8ds+yW6S9+a4neFd1yGZxf+wgyW7NXr6qqj+LrnUKv69ijQBP1hqy4lafOBtKYNg9jmmN
-	 LRIcrSlfl0zx1gahTuAInxydd2ThVnYIb8GtmUVDLfOEKZ479xKXdvam43WkWedgpWg==
+	t=1797009522;
+	b=vFiPt1rbBJSBZDfOlQpXAAuu0WMXLw1LdqY8ruwvAyv4l2Cs5TYpNOrheo+dm8nucKd5
+	 /MJ0uYa4sX6T8haIvnKXK666FfY4ckR8eE7oFY6FJ4PTMiDMRrNGX611L1Jvnw5J5puN3
+	 yfsx1+sRvmhuWmKodQ0wpeWNHqSKPKV4ABf8CVzqOyvVPQTQLcug9JRLVxlb8wgEaG/B6
+	 iPah5yNCkQkXZBoeMYbe56nFA4nVDOlgKDsu4VgLLPbERO8s10qGjHcrkgvWa7hhKVcpg
+	 sFBYxOi301SWIZtd201U+oibmfXRt5vbn/1iwPZq/Z7O+Zl1FpO+X5TLEIBiKOjcV7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009522;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=UYepokiQTEfR0q0mPDxS1cnJb7St8GJdl4ECeUyizl0=;
-	b=2qSShKSJTAxuLH7owZGc3fify0YW/dDQozt/ejabJEG7q4yOcG1LcsK3Yx80rslDlUhW
-	 lmWRPNErgECs1a3uLPtngLiuaptfJMdSciR3c2sse8IXxZ1ggGhPB5r/c4QukuVKvYMOh
-	 0VffywHFC388lD7B78MqERurFxSQwqiPtk0wiPqVT/kOGZzDSreXiVlzOXsYA5kEqE755
-	 dZjnun5nOhglTNuRtmwVfG2m3TMozg6EBqKL0FAI28aVQO6TZZy8Z9Gl+ucHIVUtfavvO
-	 yGmiUNiV2Amu0w40aNDCP1xlLn6pDvuiddYDllCj9sDHk7vm0IQM4PCjLF6sz/r4iPg==
+	bh=QyQdaQZc+huolzbhF8epCa71vdUh4CR9xO4bnxCqUvQ=;
+	b=t87Sl8ahG1FYGucl1q6JufYu6xoiRNPSiEiAL9sz0RNXXGTTlaEdYh9Pe5ne5HRHWtlj
+	 3hWpxBUAzVB4FbZUBVAEZbBD1+KVwbt/r0KHe4RW7IFM8JvlnfNb7X8V/Wp1EqmqS9JMc
+	 rA0gAJL0R4H+zuoLkl1Mn1pgj1rrtInhosUNL3HUgX6tu/vnHSXTIaYR0GkFAv14rWhOL
+	 KqfsveOUSLvcNSjQMyh5tUpQ+lGFWHe2Ct7DC864kFlyaogBBOyetDJnO6YDJHan5HYQf
+	 TvftkozzAXW9UWP/nrbsTX7OZu+MjHdYFjRmRyhcelmwN0MUaJ5g8Q+srLLeOkK64Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YJ8yrMFj;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V2IldeHG;
 	arc=none smtp.remote-ip=198.175.65.14
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D64A606A33E
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:18:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D64A606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F367C606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:18:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F367C606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YJ8yrMFj
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V2IldeHG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797009518; x=1828545518;
+  t=1797009523; x=1828545523;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=UYepokiQTEfR0q0mPDxS1cnJb7St8GJdl4ECeUyizl0=;
-  b=YJ8yrMFjrjHlOQUPw16fKhVhIZbVu2IKv4Fai3rkNP7TudT3d9qXK95d
-   Mo9CK5ZfEeNHEPnmLcB9rHQBCM/+IoY3r1UWppI3DQ54aDHFyozIcu7kC
-   MQ6DjubQS+4cYDV0cr5riElqhHM9BxWMKFI78T47Ked+88H5MkU5SGqz/
-   isMN9wfXq1Da+Mgco0qtYNY8p/BMl6AkYnlT3hshGXjI9IUa+dV79I94g
-   XB6GGLmmxjLkpPg9N63EW0IgPZrGgGdlG6moH24cCAUEIyRuaa7ql+Iz3
-   jijTfJzACoWrGF7mBVEA+emf9HW8MlUjIYA9iJp2BV3bw47OYTQnGQlpj
+  bh=QyQdaQZc+huolzbhF8epCa71vdUh4CR9xO4bnxCqUvQ=;
+  b=V2IldeHGa2KZlNm4ErPr4fPOsOdIIntHtZy1TBLO3PpCEQlbXWycMr+o
+   /xZqs1mJ9kfufZpMQspjzZmEIbMt0bb8wjEWWpknZqA2cJwrIfhesvw7g
+   U9qIo0DLkc8so3eR34yTiFCS7tYpQha2ynUdh6whA7K76RNbZ0JC91Odw
+   LPNoCWZ8HCGrf2U2jFKTbH14X5k0BKyE08l2p7ONFZGDxV10U9bSUg9SR
+   Z38HnCcPgVgksqZKfZzRcfVg9hj5rq7GSPYi7vFvWH+cnB5WiY8GG+xLW
+   xuxP24p0SN23n+aXgz8JTUd83fauEYH7BFqIEu4LeO7MgfdJdpiHktByV
    w==;
-X-CSE-ConnectionGUID: A6E3u825R5mhf+wa8cfG3Q==
-X-CSE-MsgGUID: DZGmEQq1RTy0LknSAgzEpw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5958984"
+X-CSE-ConnectionGUID: 1kokD5DCSDK/QSAvDWswsg==
+X-CSE-MsgGUID: 1g02WAJFQ3uqnQtIq9Owkg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5958996"
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="5958984"
+   d="scan'208";a="5958996"
 Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 09:18:38 -0800
-X-CSE-ConnectionGUID: HHS/z/N+QHiKLjvkY2V+mA==
-X-CSE-MsgGUID: T/Pt1J9RSNejgDVJMc/FaQ==
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 09:18:42 -0800
+X-CSE-ConnectionGUID: sa+3lF9cSvGVlFSgG+fjpQ==
+X-CSE-MsgGUID: UzHFHU2kR12lgtFlT/FYSg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="15919720"
+   d="scan'208";a="15919731"
 Received: from chenyu-dev.sh.intel.com ([10.239.62.184])
-  by orviesa002.jf.intel.com with ESMTP; 11 Dec 2026 09:18:34 -0800
+  by orviesa002.jf.intel.com with ESMTP; 11 Dec 2026 09:18:38 -0800
 From: Chen Yu <yu.c.chen@intel.com>
 To: Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>
@@ -79,9 +79,9 @@ Cc: Vincent Guittot <vincent.guittot@linaro.org>,
 	Jirka Hladky <jhladky@redhat.com>,
 	Phil Auld <pauld@redhat.com>,
 	Chen Yu <yu.c.chen@intel.com>
-Subject: [PATCH 2/6] sched/cache: Make the cache group footprint atomic
-Date: Sat, 12 Dec 2026 01:07:29 +0800
-Message-Id: <4925f895e2758e2f0dd69362c5ed925cc1bcd387.1796981894.git.yu.c.chen@intel.com>
+Subject: [PATCH 3/6] sched/cache: Update the cache group footprint once per NUMA placement
+Date: Sat, 12 Dec 2026 01:07:30 +0800
+Message-Id: <42a69739af0a090a01c93468641125403141ae5b.1796981894.git.yu.c.chen@intel.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <cover.1796981894.git.yu.c.chen@intel.com>
 References: <cover.1796981894.git.yu.c.chen@intel.com>
@@ -96,120 +96,133 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The footprint of a cache group estimates the memory touched by the
-process and decides whether the process is too large to be aggregated
-into one LLC. All threads of the process update it concurrently from
-the NUMA balancing and exit paths without serialization, and the
-READ_ONCE()/WRITE_ONCE() sequence races, so updates can be lost.
+Problem Statement:
+The footprint of a cache group is shared by all threads of the process
+and is updated on every NUMA placement performed by each thread. It is
+updated once per node and per fault type, so a large multi-threaded
+process on a system with many nodes causes contention on the shared
+per-group footprint. Since access to the group's shared footprint is
+performed via atomic operations now, the overhead is non-negligible.
 
-Replace it with a single atomic_long_add()/atomic_long_sub() to close
-the race window, also in preparation for updating the footprint from
-the NUMA hint fault and exec paths.
-
-Although the footprint is now atomic, it is not written often. A task
-updates it from task_numa_placement() only after the NUMA scanner has
-finished a full sweep of the VMAs, so the write rate is bounded by both
-the NUMA balancing scan interval and the sweep time. Tests on Intel
-servers with 4 LLCs per NUMA node show no noticeable difference.
+Proposal:
+Move the accumulation of the group footprint out of the loop to the
+end of task_numa_placement(), so there is only one write to the group
+footprint.
 
 Originally-by: Jemmy Wong <jemmywong512@gmail.com>
 Signed-off-by: Chen Yu <yu.c.chen@intel.com>
 ---
- include/linux/sched.h |  2 +-
- kernel/sched/fair.c   | 28 ++++++----------------------
- 2 files changed, 7 insertions(+), 23 deletions(-)
+ kernel/sched/fair.c | 55 ++++++++++++++++++++++++++++-----------------
+ 1 file changed, 34 insertions(+), 21 deletions(-)
 
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 4b592b2ad58e..9eb466c625f9 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -2398,7 +2398,7 @@ struct sched_cache_group {
- 	unsigned long epoch;
- 	u64 nr_running_avg;
- 	unsigned long next_scan;
--	unsigned long footprint;
-+	atomic_long_t footprint;
- 	int cpu;
- 	refcount_t refcnt;
- 	struct rcu_head rcu;
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index c337cdfa263d..3006e14c0fc9 100644
+index 3006e14c0fc9..77f5c34a24de 100644
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
-@@ -1457,7 +1457,7 @@ static bool exceed_llc_capacity(struct sched_cache_group *grp, int cpu)
- 		 * excluded.
- 		 */
- 		llc = sd->llc_bytes;
--		footprint = READ_ONCE(grp->footprint);
-+		footprint = atomic_long_read(&grp->footprint);
- 
- 		/*
- 		 * Scale the LLC size by 256*llc_aggr_tolerance
-@@ -1649,7 +1649,7 @@ int mm_init_sched(struct mm_struct *mm,
- 	grp->cpu = -1;
- 	grp->next_scan = jiffies;
- 	grp->nr_running_avg = 0;
--	grp->footprint = 0;
-+	atomic_long_set(&grp->footprint, 0);
- 	refcount_set(&grp->refcnt, 1);
- 	/*
- 	 * The update to grp->pcpu_sched should not be reordered
-@@ -1772,14 +1772,9 @@ void sched_cache_exit_mm(struct task_struct *p)
- 	/*
- 	 * Subtract this task's footprint from the group before dropping the
- 	 * reference, so the group footprint converges as its threads exit.
--	 * Unlocked for performance; clamp to avoid underflow.
- 	 */
--	if (grp && p->total_numa_faults) {
--		unsigned long fp = READ_ONCE(grp->footprint);
--		unsigned long sub = min(fp, p->total_numa_faults);
--
--		WRITE_ONCE(grp->footprint, fp - sub);
--	}
-+	if (grp && p->total_numa_faults)
-+		atomic_long_sub(p->total_numa_faults, &grp->footprint);
- #endif
- 	sched_cache_group_put(grp);
+@@ -1964,6 +1964,32 @@ static void task_tick_cache(struct rq *rq, struct task_struct *p)
+ 	}
  }
-@@ -3874,7 +3869,6 @@ static void task_numa_placement(struct task_struct *p)
- 	unsigned long total_faults;
+ 
++/*
++ * Update the group's footprint according to the task's contribution.
++ *
++ * Per task p->total_numa_faults converges, so the accumulation of each
++ * task's faults converges too - Given the number of threads, it cannot
++ * overflow an unsigned long.
++ *
++ * If a task exits, its corresponding footprint must be subtracted from
++ * p->sched_cache_grp->footprint, otherwise the footprint will not
++ * converge: the exiting thread's footprint remains unchanged/undecayed.
++ * See sched_cache_exit_mm().
++ */
++static void __maybe_unused sched_cache_footprint_add(struct task_struct *p,
++						     long diff_pages)
++{
++	struct sched_cache_group *grp;
++
++	guard(rcu)();
++	grp = rcu_dereference(p->sched_cache_grp);
++
++	if (!grp)
++		return;
++
++	atomic_long_add(diff_pages, &grp->footprint);
++}
++
+ static inline void update_avg_scale(u64 *avg, u64 sample)
+ {
+ 	int factor = per_cpu(sd_llc_size, raw_smp_processor_id());
+@@ -2167,6 +2193,11 @@ static void pref_llc_running_inc(struct rq *rq, struct task_struct *p) {}
+ 
+ static void pref_llc_running_dec(struct rq *rq, struct task_struct *p) {}
+ 
++static void __maybe_unused sched_cache_footprint_add(struct task_struct *p,
++						     long diff_pages)
++{
++}
++
+ #endif /* CONFIG_SCHED_CACHE */
+ 
+ /*
+@@ -3862,7 +3893,6 @@ static int preferred_group_nid(struct task_struct *p, int nid)
+ static void task_numa_placement(struct task_struct *p)
+ 	__context_unsafe(/* conditional locking */)
+ {
+-	struct sched_cache_group __maybe_unused *grp;
+ 	int seq, nid, max_nid = NUMA_NO_NODE;
+ 	unsigned long max_faults = 0;
+ 	unsigned long fault_types[2] = { 0, 0 };
+@@ -3870,6 +3900,7 @@ static void task_numa_placement(struct task_struct *p)
  	u64 runtime, period;
  	spinlock_t *group_lock = NULL;
--	long __maybe_unused new_fp;
  	struct numa_group *ng;
++	long prev_faults;
  
  	/*
-@@ -3955,28 +3949,18 @@ static void task_numa_placement(struct task_struct *p)
- 			 * so the accumulation of each task's faults
- 			 * converges too - Given the number of threads,
- 			 * it cannot overflow an unsigned long.
--			 * Racy with concurrent updates from other threads
--			 * sharing this mm. Acceptable since footprint is a
--			 * heuristic and occasional lost updates are tolerable.
- 			 *
- 			 * If a task exits, its corresponding footprint must
- 			 * be subtracted from p->sched_cache_grp->footprint,
- 			 * otherwise the footprint will not converge: the
- 			 * exiting thread's footprint remains unchanged/undecayed.
- 			 * See exit_mm().
--			 *
--			 * Lost updates and unsynchronized subtraction
--			 * in exit_mm() can cause footprint + diff to
--			 * go negative. Clamp to zero to prevent the
--			 * unsigned footprint from wrapping.
- 			 */
- 			scoped_guard(rcu) {
- 				grp = rcu_dereference(p->sched_cache_grp);
+ 	 * The p->mm->numa_scan_seq field gets updated without
+@@ -3881,6 +3912,7 @@ static void task_numa_placement(struct task_struct *p)
+ 		return;
+ 	p->numa_scan_seq = seq;
+ 	p->numa_scan_period_max = task_scan_max(p);
++	prev_faults = p->total_numa_faults;
  
--				if (grp) {
--					new_fp = (long)READ_ONCE(grp->footprint) + diff;
--					WRITE_ONCE(grp->footprint, max(new_fp, 0L));
--				}
-+				if (grp)
-+					atomic_long_add(diff, &grp->footprint);
+ 	total_faults = p->numa_faults_locality[0] +
+ 		       p->numa_faults_locality[1];
+@@ -3943,26 +3975,6 @@ static void task_numa_placement(struct task_struct *p)
+ 				ng->total_faults += diff;
+ 				group_faults += ng->faults[mem_idx];
  			}
- #endif
+-#ifdef CONFIG_SCHED_CACHE
+-			/*
+-			 * Per task p->numa_faults[mem_idx] converges,
+-			 * so the accumulation of each task's faults
+-			 * converges too - Given the number of threads,
+-			 * it cannot overflow an unsigned long.
+-			 *
+-			 * If a task exits, its corresponding footprint must
+-			 * be subtracted from p->sched_cache_grp->footprint,
+-			 * otherwise the footprint will not converge: the
+-			 * exiting thread's footprint remains unchanged/undecayed.
+-			 * See exit_mm().
+-			 */
+-			scoped_guard(rcu) {
+-				grp = rcu_dereference(p->sched_cache_grp);
+-
+-				if (grp)
+-					atomic_long_add(diff, &grp->footprint);
+-			}
+-#endif
  		}
+ 
+ 		if (!ng) {
+@@ -3992,6 +4004,7 @@ static void task_numa_placement(struct task_struct *p)
+ 	}
+ 
+ 	update_task_scan_period(p, fault_types[0], fault_types[1]);
++	sched_cache_footprint_add(p, p->total_numa_faults - prev_faults);
+ }
+ 
+ static inline int get_numa_group(struct numa_group *grp)
 -- 
 2.25.1
 
