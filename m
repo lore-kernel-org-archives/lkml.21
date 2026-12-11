@@ -1,93 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=68.168.211.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797003955;
-	b=sDjzWQwKmxJgywz0IERnvuv3xASiuKoZZGfvWXYnbjdlrb41UTsoi3EaQQSt8Wc1swC6
-	 Run0TnRlwSF5JORigtIlANzhdaqkBED5cCZP9Th1UMc7GEczTOUlxR0/UKEAADH5veyKu
-	 J4JQ5D0wK9AWFF5zL7r+HEWQc3X+X8j1gquVA2iVDryuwKJk2mGj8bCMou+AmZP1XjUoc
-	 roE9vU75BFjoDAqnE0PSLHAF5XjOyFT+OYNM8sOi1KL+qpqMLqyAcJi5ka4z+uQ5msmbg
-	 KqvqaU5LM6dROesl3N+CYdonX0h9tPuDnxKl7qN9/LjBVhFTPW2OrdbFXFPGtLYx+Lg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003955;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Zone-Loop:X-MB-ID:Feedback-ID:
-	 X-NS-SCAN:X-MAILBABY-ORIGIN:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:Received:
-	 DKIM-Signature;
-	bh=eDnyDrwS+wfoA5I+gYk2qIMRuQHh44ChM2GWCu2JeVI=;
-	b=KYqTkSxqsWamMZXOdjH3MoKkqxkVBGHjwo9qudfIstA+ENXSprZXVMYJnr9lpQwPh7Md
-	 SrTivspsZhNP6jLEH06SxZgVJmmeJT9jJkN5c+q29r/3OJIWHXGkAg6KXk8qZ2KYdTdlx
-	 B/PS6FPMeKUesx3ZwBB7Ft1gzBCALEiPsqM+UW0zzeY9leQkqyT+/lPPtXqAmBH7mwadA
-	 lX42MlnDPMk1pkHn6Ztz5HP9LsYJsLuZtc1AVIwnRYewlR8XL+IT/MTXr68QEIlg24IvU
-	 Y0v7Kj7InrG4pGgJdgdosjw+pC0TJ1ticQxYB795Orm+dsK69TkXEISuHh90D/YRFcQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zoysoftware.com;
-	spf=pass smtp.mailfrom=zoysoftware.com;
-	dkim=pass header.d=mailbaby.net header.i=@mailbaby.net header.a=rsa-sha256 header.s=bambino header.b="UWS4ARs/";
-	dkim=pass header.d=zoysoftware.com header.i=@zoysoftware.com header.a=rsa-sha256 header.s=s20260409331 header.b=D61MNq0E;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=68.168.211.170
-Received: from relay2-o.mailbaby.net (relay2-o.mailbaby.net [68.168.211.170])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797003964;
+	b=w9AqCIaBxoE0HH73cOlr6oRYcJ8iBO1Ws9Frr+J5IaH1wDtJvIsdBWZJlMPNdjo5iZhF
+	 7/TnfvsN7UqmkcYCH/wgfkV2OtKyMblfw8QIlt3LvzIG3uYsLHmRfKAyW548Bbw14tCRx
+	 sV/VZxLmgM6B+l6SaSb3PQEqK0DY5YC4JJKbTZFyid0k11HCRnva2AkUFWsrrIj5C6hd5
+	 xly2GjXjSuq14swosZkBeyXdtbQxpdHwME5bCVMgtWmCL0LZWvY3sI9wFuCdqQ+OWobK+
+	 FOGzM/uHFhcTYbFrxBw1cV8Mv5AD8UQtSo+G1poy5dy96Kw0CilHpSC70SbIwdvGJsw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003964;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=EkRtDEVG5TH97SZeS38JADT4UAin/gsyilhmBpfxnTc=;
+	b=bzmwixIThEiMXXcF1DloP90HiAhrZRxda3IvxOP7IO8RDf5bzo1a3lIk9tvJM//lgkya
+	 eZ7n/fk7XontnV/kfhy1gcx9qA92PAm/SGv9iDxBFZo1a0jWKwonT+oIt5eB5yX4ikGqa
+	 CvFi1fCo8d96rDZID6gghFTsa6Vl+QoZNyPFd3rq3hs/AQ+yngFH6LvhIMu5FajW2cWZv
+	 oP6wTWeZobQxiDjgV3i9tvQlEIAlL+QmCZC12V50Rr23/q3l14nOdzvVymSW8Ea7Lyie3
+	 yIgmIx9BuzUqquDGCsB28jCE1MrbtjTIuclbcDqIg6+c28HqeQshc28UUKyxTUf3vNg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="06j/Vy8k";
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 123F6606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:45:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 123F6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=zoysoftware.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zoysoftware.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B4FB606A31D;
+	Fri, 11 Dec 2026 15:46:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B4FB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mailbaby.net header.i=@mailbaby.net header.a=rsa-sha256 header.s=bambino header.b=UWS4ARs/;
-	dkim=pass (2048-bit key, unprotected) header.d=zoysoftware.com header.i=@zoysoftware.com header.a=rsa-sha256 header.s=s20260409331 header.b=D61MNq0E
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbaby.net;
- q=dns/txt; s=bambino; bh=eDnyDrwS+wfoA5I+gYk2qIMRuQHh44ChM2GWCu2JeVI=;
- h=from:subject:date:message-id:to:cc:mime-version:content-transfer-encoding:feedback-id;
- b=UWS4ARs/Ne6MZ6O7/yJnoBZM0OlQZn5NmTKxzgfNjTati1R5Pz4407BcF9wAayqhvgX5oS0EH
- wFh5v6HwWemNpFMTwFs9iU+h5PNYwtHxTs7B8ZlM5sZ0jrihigaE6WrsYj9mClGymUes73Rzigw
- oLSxwts/yA12KmB6OLEYRtU=
-Received: from mail.zoysoftware.com [162.216.112.20] (Authenticated sender: mb84774)
- by relay2-o.mailbaby.net (MailBabyMTA) with ESMTPSA id 1a265c82007000c5e1.002
- for <linux-kernel@vger.kernel.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Fri, 11 Dec 2026 15:45:43 +0000
-X-Zone-Loop: ef6a9d534944b88d421a6bf7514c7fae93fec851dbf9
-ARC-Authentication-Results: i=1;	rspamd-cluster22.mailbaby.net;	auth=pass
- smtp.auth=mb84774 smtp.mailfrom=ricardo.castro@zoysoftware.com
-ARC-Seal: i=1; a=rsa-sha256; d=mailbaby.net; s=detka; cv=none;
- t=1797003944;
-	b=gbzOVzHD6lyByXKDpGTcgeL5oWNUZ/yNCZMFt4Pp1byr0FJkHn041Ny+0xES5DlKNdtmYQ
-	XV+1oWCkb2r8PP/ezklU4WqrXbaq2Qa1Ndg3XvzIixKIN1DaKrZ8VoKjEDS0Sm61nWvGad
-	ZWn4x4tWHoel6mN0jAHXWcQ0eIOgr2B2BijWeRdzbuaJD5M8pAssDKawcrQp5i2xPud9+v
-	a6DDY7aRHmEwlZMbGhQ5aAYwRKp5dNfsCv8mqihLj5tJha65664Tgit+Pv4WuhLRJRSbTf
-	CNPXelGBaPFIr8ZO1KeRxURKwCRidEC1WX88XLhUgbR/zB/4+Ue6SbSKwPvW/g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=mailbaby.net;	s=detka; t=1797003944;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
-	bh=eDnyDrwS+wfoA5I+gYk2qIMRuQHh44ChM2GWCu2JeVI=;
-	b=QOxh0oravtNvU/A5+XmbffDDpLmfVz9reLVYvntmoY+70HPsRrNJODh/NSOyxxPBtuvAh/
-	noohGBWunfn9ThzCEhZUQEt6VXbOCKV7i1p39JgyrMR1LKBqo8sTbqsmBRctbmdkzZEn9F
-	y2LKWZEe5FnQ+ko3ZDVWIkIbwQszo5ahB2gHSD0shsuFlPFeOpT742RADVdg1TvLXxmWzn
-	gGkQ2ZxuN5x+x0P//S+6VD222fUm2IJKOdESBZ2P1nbV5wR0bWJLWdkMDpMMhUKv7QVsBG
-	vWKmm4S8/FHaHxbrIfBJltwoH9RJ06bBsCHKWlX2XAbw/tObHbF8ui8Mj2N6Sg==
-X-MB-ID: mb84774|zoysoftware.com
-Feedback-ID: mb84774:zoysoftware.com:587c46465b425f5d42505e5a4b59:mbaby
-X-NS-SCAN: PASS
-X-MAILBABY-ORIGIN: PASS
-Authentication-Results: mail.zoysoftware.com;
-	auth=pass (plain)
-From: Ricardo Castro <ricardo.castro@zoysoftware.com>
-To: linux-sound@vger.kernel.org
-Cc: Ricardo Castro <ricardo.castro@zoysoftware.com>,
-	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
-	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ASoC: amd: yc: add HP Victus 15-fb3xxx quirk
-Date: Fri, 11 Dec 2026 11:45:33 -0400
-Message-ID: <20261211154533.208852-1-ricardo.castro@zoysoftware.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=06j/Vy8k
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=EkRtDEVG5TH97SZeS38JADT4UAin/gsyilhmBpfxnTc=; b=06j/Vy8kgP7IotzSbrjbAgnnl5
+	nNoVzavBU824/NNlE3KfSXvh7zpynfcucXbcGm1+XGqVyhiJPTmP0j06vMD0vSwAz9J/x4xjBiN88
+	GGBHpI3WW799av3imt9K5MjOZsZQXXohloqTS9ArH/Lrtrb9jECwlQsHqGm7CGEl/OrCR/1blU6Mr
+	jgLVEZpNoCKpmfPs/14vhiq2ZP8i1Y7IPpZp5uXsU8YImcj654PeUmQB6xJiU2q4TJYN8VWIvFHQU
+	TlIm9WGRzB3kOSQWvnct3rdpuyoGe4qavEv+oDzuxE03L3eZM05qPNxpkTo60RImTRI/fZ0+6k6oN
+	7Nz0a2Vg==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xc2ot-00000001DS8-2hhW;
+	Fri, 11 Dec 2026 15:46:03 +0000
+Date: Fri, 11 Dec 2026 07:46:03 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Jingyi Sun <1045704958@qq.com>
+Cc: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
+	linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] pNFS/blocklayout: avoid 32-bit truncation in
+ pnfs_num_cont_bytes()
+Message-ID: <axwauyutrabMlyCv@infradead.org>
+References: <tencent_224AF002687B2DAAA75DEE52BAE315AB4208@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,112 +65,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received: from localhost (Unknown [127.0.0.1])
-	by mail.zoysoftware.com (Haraka) with ESMTPSA id AE9D7A8A-AA57-4904-8A3A-2882CA71BECD.1
-	envelope-from <ricardo.castro@zoysoftware.com>
-	tls TLS_AES_256_GCM_SHA384 (authenticated bits=0);
-	Fri, 11 Dec 2026 15:45:43 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=zoysoftware.com;
- h=Content-Transfer-Encoding: MIME-Version: Message-ID: Date: Subject: Cc:
- To: From; q=dns/txt; s=s20260409331; t=1797003943;
- bh=eDnyDrwS+wfoA5I+gYk2qIMRuQHh44ChM2GWCu2JeVI=;
- b=D61MNq0EuzuPfP/4ptH4v03XnbNVJFFaBwluDNEF6R89FfiZ5fvHhFIUmpKiwC79XdxStmEqs
- lioZdE6azZSpBy1q+EeiPER9akkCwmsvagR3QLto8zD2/zMpg+qpV/X0Zmm4t24P2goJ9H1yYlx
- VSoy8JVF0MPDR2PXpBjHuJqbPcz9IqXYgPvDO+c861cnKpu7SozmHBZBEzzekjVg+DCuVKcdrv/
- TuX5aA7sLqgNSUVvwcEvmtHdMlW98/JODilzkXLjErtfTrX6DjwDmNz7VmW+jOfuXWjWKlwxxWC
- Z1JSL6LNbylgorqu3RpGHQOfKaKnPA/sFrLIOsh8ExwA==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <tencent_224AF002687B2DAAA75DEE52BAE315AB4208@qq.com>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-The HP Victus 15-fb3xxx (board 8DD0) ships an ACP6x audio coprocessor
-(PCI 1022:15e2, revision 0x63) whose DMIC is enabled by the firmware
-(_WOV returns 1 under the ACP ACPI node). On this board the Pink
-Sardine stack (snd_pci_ps + snd_soc_ps_mach) registers the DMIC PCM but
-captures invalid, non-audio data, while the legacy Yellow Carp PDM path
-captures valid audio. The WOV/PDM register block is identical between
-ACP 6.2 and 6.3 (offsets 0x2C04-0x2C60).
+On Wed, Dec 09, 2026 at 08:56:47PM +0800, Jingyi Sun wrote:
+> In pnfs_num_cont_bytes(), both `idx` and `end` have type pgoff_t
+> (32-bit unsigned long on 32-bit architectures), while the function
+> returns u64 and i_size_read(inode) returns 64-bit loff_t:
+> 
+>     if (!end)
+>         return i_size_read(inode) - (idx << PAGE_SHIFT);
+>     else
+>         return (end - idx) << PAGE_SHIFT;
+> 
+> On 32-bit kernels, both left shifts are evaluated in 32-bit unsigned
+> long and truncate modulo 4 GiB for files or contiguous write ranges
+> >= 4 GiB, causing bl_pg_init_write() to request a corrupted layoutget
+> byte length.
+> 
+> Observed on QEMU ARM32 (multi_v7): pnfs_num_cont_bytes() returned
+> 0x10000 instead of 0x100010000 for a 4 GiB + 64 KiB contiguous range,
+> and returned 0xfff00001000 instead of 0x1000 on the !end branch with
+> idx = 0xffffffff and i_size = 0x100000000000. With the 64-bit casts,
+> ARM32 returns 0x100010000 and 0x1000 respectively, matching ARM64.
+> 
+> Cast `idx` to loff_t and `(end - idx)` to u64 before shifting by
+> PAGE_SHIFT.
+> 
+> Fixes: 6296556f0b31 ("NFS41: send real write size in layoutget")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jingyi Sun <1045704958@qq.com>
+> ---
+>  fs/nfs/blocklayout/blocklayout.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/fs/nfs/blocklayout/blocklayout.c b/fs/nfs/blocklayout/blocklayout.c
+> index 82873ff370ef..f3401b367991 100644
+> --- a/fs/nfs/blocklayout/blocklayout.c
+> +++ b/fs/nfs/blocklayout/blocklayout.c
+> @@ -885,9 +885,9 @@ static u64 pnfs_num_cont_bytes(struct inode *inode, pgoff_t idx)
+>  	}
+>  
+>  	if (!end)
+> -		return i_size_read(inode) - (idx << PAGE_SHIFT);
+> +		return i_size_read(inode) - ((loff_t)idx << PAGE_SHIFT);
+>  	else
+> -		return (end - idx) << PAGE_SHIFT;
+> +		return (u64)(end - idx) << PAGE_SHIFT;
 
-Add a DMI override so the legacy YC PCI driver binds on this board, and
-add the board to the Yellow Carp machine driver quirk table.
+This fix looks good:
 
-Tested on: HP Victus by HP Gaming Laptop 15-fb3xxx (8DD0),
-Ryzen 7 7445HS, kernel 7.3.6.
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 
-Signed-off-by: Ricardo Castro <ricardo.castro@zoysoftware.com>
----
- sound/soc/amd/yc/acp6x-mach.c |  7 +++++++
- sound/soc/amd/yc/pci-acp6x.c  | 27 +++++++++++++++++++++++++++
- 2 files changed, 34 insertions(+)
+But the function look quite broken just above the context.  I don't
+see how comparing end to inode->i_mapping->nrpages can be safe and
+useful under any circumstances.
 
-diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
-index 96b0bfe..f7821ef 100644
---- a/sound/soc/amd/yc/acp6x-mach.c
-+++ b/sound/soc/amd/yc/acp6x-mach.c
-@@ -675,6 +675,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "Victus by HP Gaming Laptop 15-fb2xxx"),
- 		}
- 	},
-+	{
-+		.driver_data = &acp6x_card,
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Victus by HP Gaming Laptop 15-fb3xxx"),
-+		}
-+	},
- 	{
- 		.driver_data = &acp6x_card,
- 		.matches = {
-diff --git a/sound/soc/amd/yc/pci-acp6x.c b/sound/soc/amd/yc/pci-acp6x.c
-index bacbfc5..e0b0a7e 100644
---- a/sound/soc/amd/yc/pci-acp6x.c
-+++ b/sound/soc/amd/yc/pci-acp6x.c
-@@ -11,6 +11,7 @@
- #include <linux/delay.h>
- #include <linux/platform_device.h>
- #include <linux/interrupt.h>
-+#include <linux/dmi.h>
- #include <sound/pcm_params.h>
- #include <linux/pm_runtime.h>
- 
-@@ -141,6 +142,26 @@ static irqreturn_t acp6x_irq_handler(int irq, void *dev_id)
- 	return IRQ_NONE;
- }
- 
-+/*
-+ * ACP rev 0x63 (Phoenix) machines are normally served by the Pink Sardine
-+ * stack (snd_pci_ps + snd_soc_ps_mach). On HP Victus 15-fb3xxx that stack
-+ * registers the DMIC PCM but captures invalid, non-audio data, while the
-+ * legacy Yellow Carp PDM path captures valid audio. The machine firmware
-+ * enables the DMIC (_WOV returns 1 under the ACP ACPI node). Take over the
-+ * device only on the systems listed below; the WOV/PDM register block is
-+ * identical between ACP 6.2 and 6.3 (acp6x_chip_offset_byte.h vs
-+ * include/sound/acp63_chip_offset_byte.h, offsets 0x2C04 through 0x2C60).
-+ */
-+static const struct dmi_system_id acp63_pdm_override_table[] = {
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Victus by HP Gaming Laptop 15-fb3xxx"),
-+		},
-+	},
-+	{}
-+};
-+
- static int snd_acp6x_probe(struct pci_dev *pci,
- 			   const struct pci_device_id *pci_id)
- {
-@@ -165,6 +186,12 @@ static int snd_acp6x_probe(struct pci_dev *pci,
- 	case 0x6f:
- 	case 0x62: /* RPL */
- 		break;
-+	case 0x63:
-+		if (!dmi_first_match(acp63_pdm_override_table)) {
-+			dev_dbg(&pci->dev, "acp6x rev 0x63 not overridden\n");
-+			return -ENODEV;
-+		}
-+		break;
- 	default:
- 		dev_dbg(&pci->dev, "acp6x pci device not found\n");
- 		return -ENODEV;
--- 
-2.56.1
+Normally the file systems gets the size of the writeback request
+as part of the ->writepages call, but I'm not really sure how to
+get this down the nfs_pageio_ops plumbing.
 
