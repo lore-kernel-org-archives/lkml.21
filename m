@@ -1,57 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797019136;
-	b=Bw4hlVBEhAW/GxYeO9lQ9RYDdlgy1G0jXu2PBAcRIV0yh+DxKWDQyh7oitYaMRpSbdIb
-	 ANawM7FqofLiLmEqGQxuaBPv61T0SfASWQA51jnl3gFuJVH+qaJGDGCym09GR3K4o6ugL
-	 aKHOEtEPKHEePClU+vZeAJvcIsSnWZzIwS3OkR/rjT5kHkjf8sy7jI7wm1AobFYrW3NMR
-	 Jf5xV8lovp0sAe9W/+I6f2dAORegtbeHoDsXYK1pm3uXgfFx5Iv1HKst9ib0uC9DNqoDA
-	 FCamEJlv+dY/elsFv8RHpvhslZNZ4cOsw/H65/bOzcUkGi95bqjldX9ZIrP3nPasmVA==
+	t=1797019195;
+	b=z5QzB34jBDqGixVwV1dI9hgGlrAj6aFxT8NGSYfhYZD55hj9XR2XUZFV2zvEYG0p736D
+	 H0xOQ4EpGEgxzFFI2dn6Q4lMKksmOnvxzyQEDWRs2JstVUqlAPvjV+oTz3iXRWkznN9DY
+	 i3OszvtK51c+dUvWTBunCQ7BEO2UbZ8BrLTGZuw39o7LJ6UQ3s3PeDVTWlKJLmX2j6HPF
+	 BZpkxYvMVokhiAIVXnSubIhkbfjaIZN/sGFzNfLBQsWP7A942B5olvqQYShWkCcajyWfU
+	 idKoudxRcsS+n3RtdkhmHDDchCs5ugAwxOcZnGtoBtojc7/re/GfUsZhD+Hufx/Ktxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797019136;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=lnuyGPKwmo1JZA+TlVJjziwvRJR3dTeYY4LfMhM6Iac=;
-	b=hMNAbBpj5x0jdOIfWlE0YPpfEt/HcvVD4uutrJoN1m41sQ0aJhnrg4dIcrqahKhUdNB0
-	 BN6AZh6pBzBX9IMmlbK2jubNzgmJsRlMQwtUWxsTUGl9whIQqC7/p3SFeb/RsII2mKuY4
-	 Ew11fPqiY7l6AmVq3ZUHJhDS79A6ZVQDa0j6bk8g1ujnsCbp5OB0Al2AnfplElDWN+yvx
-	 Hoah5sMVVzPEGhuihyN4kqsgh1M0Ctxs9LEBA8iy1TkLDcw3CNO7kP48o729I40Mu5/7O
-	 GDW58RlAywKMNAhWyjlVBou4qloQokDFgzDwhrXQO3LTjVlXQyDZzx8defXgXp7xmdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797019195;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=1GLPryarlh4t19F8y5QJkWfw//f4qzGmoPVvmLbOf2g=;
+	b=O5bM4D8Q1pXbIJwH8ilG1Z+nOlOdMJOBSwMcCXcrUP97VEiCrHTDkebJ8onTbngOe8js
+	 b2dK/UVw59PcGkIklgvlfpuWVvG8nSgShTfPlTG+Cfd+0xuZzOLh/9nV/Ly0gGCUIpCPd
+	 Fl+QH8TlYNtPOfEMjJzS9iRxdsyuY7e5gMPbImWpOfAkIzrnGhDUjOt8IeFwVTpk8C3KA
+	 oTwSpAZ8+mu2zf2Pb25MXg/+vVW9Khc5nOb6JbzUmfpj/w9BuV6EgoR54OxxLLtC57vaS
+	 myisDNCNAS6n6YnszNQ0jcuj9PqYfE+egIaU/vOu24SdK+bmiBzHFHRCKJnxzOkYxSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJnNl3Wj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b="bFif7P/u";
+	arc=none smtp.remote-ip=185.226.149.37
+Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29A18606A31A;
-	Fri, 11 Dec 2026 19:58:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66369606A327;
+	Fri, 11 Dec 2026 19:59:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66369606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJnNl3Wj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F1421F01562;
-	Fri, 11 Dec 2026 19:58:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797019135;
-	bh=lnuyGPKwmo1JZA+TlVJjziwvRJR3dTeYY4LfMhM6Iac=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=CJnNl3WjXC+epAArW+xuU9w6EDJNUHVXKIHvOjpCwzqmufv4aKXdGoeUokzQ0PK+w
-	 4ihqQz4ypG8hBKRtX3oJK9slY1OoMQ8ClMO+84x4A+Qh9n6d1BAz4wNz0eMoPkjY4n
-	 NVUDejpb1vJNxg0K+WSMv+rDa1J6knO8+RFCbMOq0oELGStYQ9fwNxrYfsovxkZP96
-	 8WaVJilxI3TABMNAsgtPMw5F2GJx4VK0c/V/fBxyG2VcYSZ2ZrHVEdMAT+ycOwX2hp
-	 dJQ0QBtfHP/7kiHmNK2jKOcEkyE+ogIWxeRkEjOLLBvc1H3De1EEMc39kYrJC1gLX2
-	 X906A5szP+PQw==
-From: Daniel Almeida <daniel.almeida@kernel.org>
-To: dakr@kernel.org, simona@ffwll.ch, airlied@gmail.com, 
- aliceryhl@google.com, Daniel Almeida <daniel.almeida@collabora.com>
-Cc: Sami Tolvanen <samitolvanen@google.com>, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- rust-for-linux@vger.kernel.org
-In-Reply-To: <20261127-tyr-fw-parser-v1-0-8aab2a711f9b@collabora.com>
-References: <20261127-tyr-fw-parser-v1-0-8aab2a711f9b@collabora.com>
-Subject: Re: [PATCH RESEND 0/3] drm/tyr: KUnit tests and fixes for the
- firmware parser
-Message-Id: <179701911548.740899.14688264073177926888.b4-ty@b4>
-Date: Fri, 11 Dec 2026 16:58:35 -0300
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=bFif7P/u
+Received: from mailtransmit02.runbox ([10.9.9.162] helo=aibo.runbox.com)
+	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xc6mL-009699-Gq; Fri, 11 Dec 2026 20:59:41 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
+	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
+	bh=1GLPryarlh4t19F8y5QJkWfw//f4qzGmoPVvmLbOf2g=; b=bFif7P/uDlcp14iilSNMj6Fg9K
+	MRwNHPexuQNSKyYGPZoxAKnVt92CGUHBdAkOL9TVCUsPVZOzM5Y5EKFkNd61z7bd5VijHm4n5i3h4
+	mWtl9x2dTXDU7Tqm7QM8Y+AOvAlpYtrlgSKCmnjP2eyX+RNcCF83HHwZKmstEPSCE2h3hegSBPozC
+	mEaYYN6ebFMRLH14CnttAapAoTdyyXxmx6BAU8pGOw59DydpCbXmPe0uvRctQT0xsOvkpKI98OzBu
+	ryq2xTzdihcAw0hPXcgCW3v/c1pqWft3PBXLNIlw728R9JTSb3hf7pm1t7rQfu0VWE9ULTIA56RYQ
+	1y9FQmqQ==;
+Received: from [10.9.9.72] (helo=submission01.runbox)
+	by mailtransmit02.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xc6mB-0002ww-4i; Fri, 11 Dec 2026 20:59:31 +0100
+Received: by submission01.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xc6m5-008RT8-Ty;
+	Fri, 11 Dec 2026 20:59:26 +0100
+Message-ID: <f4808a40-f0f7-4bd9-832e-0a6a5c4b35e7@rbox.co>
+Date: Fri, 11 Dec 2026 20:59:24 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,29 +66,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+From: Michal Luczaj <mhal@rbox.co>
+Subject: Re: [PATCH net-next v8 4/7] vsock: add a netlink command to assign
+ the g2h device to a netns
+To: Bobby Eshleman <bobbyeshleman@meta.com>
+Cc: Stefano Garzarella <sgarzare@redhat.com>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
+ <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
+ <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
+ <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
+ George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+ Dmitry Torokhov <dtor@vmware.com>, Willem de Bruijn <willemb@google.com>,
+ virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
+ jlinbox@meta.com
+References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
+ <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
+ <c43c3882-00da-4f21-b80a-306abed6ca5f@rbox.co>
+ <aw82s6uxP1KqEKnf@devvm29614.prn0.facebook.com>
+ <dfab1b84-d45f-462f-9dd2-1b7636709019@rbox.co>
+ <axrtRr/Z92Kq3XNO@devvm29614.prn0.facebook.com>
+Content-Language: pl-PL, en-GB
+In-Reply-To: <axrtRr/Z92Kq3XNO@devvm29614.prn0.facebook.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
 
-On Fri, 27 Nov 2026 15:01:36 -0300, Daniel Almeida wrote:
-> drm/tyr: KUnit tests and fixes for the firmware parser
+On 12/10/26 19:19, Bobby Eshleman wrote:
+> On Wed, Dec 02, 2026 at 08:26:01PM +0100, Michal Luczaj wrote:
+>> On 12/1/26 22:05, Bobby Eshleman wrote:
+>>> On Tue, Dec 01, 2026 at 05:19:31PM +0100, Michal Luczaj wrote:
+>>>> Are you sure a lockless (sk_lock-wise) reset is the right approach? I was
+>>>> hoping we could "reuse" vsock_g2h_reset_unreachable() from v7 to finally
+>>>> fix all those lockless transport resets. With this version, instead, we're
+>>>> introducing more lockless socket state writes.
+>>>>
+>>>> thanks,
+>>>> Michal
+>>>
+>>> I definitely agree with that goal. But since the lockless resets are a
+>>> broader vsock issue (virtio_vsock_reset_sock(),
+>>> vhost_vsock_reset_orphans(), vmci_transport_handle_detach()), I'd like
+>>> to treat them as pre-existing for this series and fix socket state
+>>> handling across vsock in follow-up patches.
+>>>
+>>> Long term I agree with using lock_sock(), but in this series AFAICT it
+>>> mostly just prevents an inconsistent state that doesn't affect the user
+>>> much (mid-sweep RX RST resulting in TCP_CLOSING instead of TCP_CLOSE, w/
+>>> ECONNRESET). I'm just not sure I see a big enough win to justify the
+>>> extra complexity of iterator functions, the extra mutex, etc...
+>>> (additional ~75 lines of code) for this series in particular.
+>>
+>> Ah, ok. I get your point. Let me know if you'll be following up on this
+>> locklessness or I should give it a try. I just hope my questions were not
+>> taken as an attempt to put more work on you.
+>>
+>> Thanks,
+>> Michal
 > 
-> Tyr's firmware parser has no tests at all. Assuming well-formed files in
-> linux-firmware, it means that the error paths in the parser are not
-> tested. This is a bad combination for code that directly consumes
-> userspace data.
+> Hey Michal,
 > 
-> [...]
+> Sorry for the late reply. If you are interested in taking it up, then
+> definitely feel free to do so! If not, I do have a queue of issues
+> locally that I plan on addressing eventually and this is one of them.
+> I'd bet you'll be faster than me though in getting to it. 
 
-Applied to drm-rust-next, thanks!
+All right then, I'll will give it a try.
 
-I added Sami's Co-developed-by and Signed-off-by to patches 2 and 3, as
-agreed on the list.
+> WRT to putting more work on me, no not at all. Those are real concerns
+> and worth bringing up. Similarly, I hope my responses are not too much
+> of kicking the can down the road.
 
-[1/3] drm/tyr: add KUnit tests for the firmware parser
-      commit: 17864eacc8706a4566b2daec23304cc97f7fb48c
-[2/3] drm/tyr: reject firmware sections that overlap
-      commit: 36a64ae1bcc756bda6045722057814bc97eebf9a
-[3/3] drm/tyr: reject firmware sections with oversized data
-      commit: dafa9218c3bfdef1d86111e4d2c298cb37a1aea3
+Nothing like that, all good!
 
+thanks,
+Michal
