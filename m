@@ -1,74 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.201
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796961165;
-	b=02KEHotr24xj+fDaFnCpcV9gMvJo+M+fhi1QQSXS21znco/6igF7s+YdobQYrJKkskKA
-	 fJOzM3fT8IlwR9q1omkaq13jIK6ia0f1SrDZgnAD0hQDAGlnrLlWO7cqJNY2CIIlkN38I
-	 SdLcBU794xr0qc5fVKObt6g4CBKQRGJIxjR9aTSFmWpkEn/BCtTKqZLzjX5cuoumDfuId
-	 1JbG72Kwi7h8xRk19F0upIs8d9OVK1F1czNPGTDPNhR1lKY274SZJBzsJbnl5NVzrPXl2
-	 +WuLj3IwexzraWrqdbVQzusc3QMJt0ulaQTRvxzfVzS1hQHB647Jc6yWHrdnQgjiieQ==
+	t=1796961205;
+	b=Z7ZMA2k1Lcmp+mW9ehxNnQ39wa61r1+8B7BvP3XnxNcygvPhV2ADYHJydKNnB47nBHkH
+	 FdQvvWN1T9/FVNYqHQdh97sCvR1qg8/MX+8rG/knbEuoeVDffbsw+kQZPkN4L1zYZp9m8
+	 ytJp4vyRHG/Ow6I+I/zVPtEi4WHVCbN3K+s/OkaqPp2gE4XWjEaLqdCkpWEoXAmZ84hW/
+	 QSSMR1UIKHTJ0UUAIQBAl3OAUx72oiumV+gKmW4ElAp5GMuAUsdbFtHJ2GJqrNRXbT5sV
+	 1WBjX/pxLvH140eGcuZD5Yw+/iulPDDlrQmOvCpIKtdnY64ilefVYRX6JgzTm4RQ+Vw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796961165;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received;
-	bh=jlCbR3x16UPmYX87DNjw7cFX4k6XBkNWyLaBhlq0i7M=;
-	b=3uCHV9a6o8oceWpNq9dzwYJoEE6zrjxVizr+FNaTOS02S/k34e/hlwZABOXxbo0toFdS
-	 y29f8Setdgr4enm+eX0cN91TlgPnTmIK2I61riCdA4tM5SrhdUtYbPd6IjJaYDAriz3MC
-	 ZKXJcD18OvyHIcUXg1R82u+ucGz7ixqNLZLZLSEnOaxrDFI0N3QEWNY6Sebx2We2huCwL
-	 eNBnAQSgltRW9IJor4JU3th5VaSXIm9CDPRR1rkv2SrJBLoN6o1oRZEAFBMKHLUkW7/Fn
-	 gZQz9JWrs5gej68ntAMfHtbnepGDNNN0jwWnESIoABYDDlRJMnVSPSskiPyTGMLsI+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796961205;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=2AyCSHVx2ddnLHj40Zj2W6bM12GkdmdXLLyH5eUKs9g=;
+	b=2qg5XULIwyQIStAZjF2pzXJl1jV1qJCpUMQOwhVeW0o44jaypVwkK8d1Ywc8eIRYYmNW
+	 Wq3axr587q2kSqPV/EVGLb4cs4slc52YbzJxoHDxCT0aXURW5AVQrTTcH3PekgYxUrOCp
+	 Gukp6dwtvJtYloBB4fWnzZtTz/5E7SL8y1tvXK+QghBisDX2lNGBOjx4gtZr8b8ADaBNk
+	 KIFS2kX1f+yMd+spU0IrjizvgYuzvFstA9IIWt1Mv9KwVhw12UR7m60bYlZEbRhCGA4CE
+	 vZAavp4+hLwEvyDjacRrfY2rK5fyOnwChrmY1RhhjZnrqpIlqb32tyW7LZ+EdKoZwxQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=ccsPkH6m;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C021F606A31A;
-	Fri, 11 Dec 2026 03:52:45 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=ccsPkH6m
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796961165;
-	b=oz71vW4MfswU6+1o6Hj5PydybIGRpQt23XTDXQ01aUmNR9E0biS1ZzPJ4qfLxpRju86h
-	 +oUp8QP2GVXyJXYZHANoGkui0zB251LNJgmiax2xusKlcgZInP33PzpBectu9xNQw1Gzg
-	 Aeg+OEH5h1fQW7J/qXTj93vdtfVEwtaZeOeDameL3iujUq2jkftHZ1tL9XBB4Rd4D/a2D
-	 5YFdamfh+EJB+FmwuXU05OuLVEFc8+77Bio9KGRj33JOckx8SonT65CNU2g93YZ8on/OQ
-	 g9ANzIZ5SXhI3teL1U3ZWAKZkd+U2V4j+wZHUdX8xVF24d8ws8ge59ERw95DeCTH2dQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796961165;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
-	bh=jlCbR3x16UPmYX87DNjw7cFX4k6XBkNWyLaBhlq0i7M=;
-	b=K2OnsIDnrjhkxEwOS+Mt2MxTg1Hr1AmwOvvn88lZvLOSn+VKekk3gLaVpX8CtIJCMa8N
-	 egZXJLxmJhKNo9AImojZY0rwxdHTJFtEX1DOT0B4GcZD6bvJSOYPo01/w88qEcU/IkuI7
-	 QtaMEqqCM+JC8oScxIZbkUTmICllDMSzbzHMdy1BLqrb8EEKN50QKIGfv/tnZkLXCIKDX
-	 TXizA/BwBdsHTbCVkFH3v7eNpR8FM+bGg1/FbIAkl0qfMpFpdqKwK3UKjM6p/3GfclIDo
-	 FfBFMry/oZi9SciS93TEvbqQDKHVAkx6dXpamOLbSA5XvMlYyt276xZHS8YVufiu+tw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W7pghK2U;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.201
+Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C358D1F0092B;
-	Fri, 11 Dec 2026 03:52:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
-	t=1796961165; bh=jlCbR3x16UPmYX87DNjw7cFX4k6XBkNWyLaBhlq0i7M=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ccsPkH6mGQCQ9OdvPyAeCK2+ms5kfXvbXXVxcIYowVr84zk05vS7e7uiZJrm406bh
-	 QZjUSHuJdz/GThkX5GSkzqCw6J83kyZTkGCP7dG8lTQYkwBk4mOspWOAZwKmvwmlsK
-	 dbVu+g5/0w4MzRj5TTDMmdf/K044LwX0U1RUYDgE=
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4C14852496;
-	Fri, 11 Dec 2026 03:52:44 +0000 (UTC)
-From: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
-Date: Fri, 11 Dec 2026 11:52:42 +0800
-Subject: [PATCH RFC v3 1/4] ALSA: usb-audio: report mixer resolution in
- procfs
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D606606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:53:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D606606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W7pghK2U
+Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-57f0b8669c7so205914b6e.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:53:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796961203; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dyrsa1+GkbyaZjN87dSnW0u4HcLqcZPU76PCrJS8vf3ESqMVmeDtmbMbWKVf3ottwL
+         YuRcc2aafgsAgn91MVcqa7gTct2AtPYCKaelKMIJ5XzZJEDom9iIPtETiabf2kQ3ldL0
+         5iUvpz4FZ8Hs2WyErAGFaVd+axh0ArPsJqEM1rvkKEIL3cWTm2OgEKc6s4a7JLCFgi+A
+         Ezhmj5FCjuTqVO5TSGAePtKdZiJlqr1B34p6cFd5AVW8ExFfacBOf5u6nZnavLdImhBX
+         AZ2ujpdRuGIJ2flp3gLfyqq+76ht5EJ050IfNH2BfdV5skE1rgC6E516NuUeQhqf8h+G
+         +h1A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=2AyCSHVx2ddnLHj40Zj2W6bM12GkdmdXLLyH5eUKs9g=;
+        fh=y5zea9z+2BEKALDHJ5u66krS81wsslZUNYEsLE3Tjko=;
+        b=HjbWmEKChW6Q23dweMO5ftL1tANaxTkVb/5B+sYBkD3AiCTXp5ndD+nTcMVI3qrESa
+         UvEe3wLE64vvRvk3zhQwe8Xd39N2AZHQ4azA1dFYMxbZgAgS2TUb2WfR9igIUMAqZGco
+         Ig93O2MfNhTp/8em2YD63VWynvoX883iU6mkKz2y2yyga832iJ2cijspDPhMr6DCrQb8
+         yurOWdGwRhxgFtyosF1OBWK/PVewlXDIHHrg9VhgeHAabxHuq1rFJbStSm6chHja6ajE
+         5h6dcW9Wwl4v+2hmlZrZ6iNz+IgqMsYvgXMKvX9Lr0GzjYQSgXsUUr3jzEGm5TfnCNwx
+         ad0Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796961203; x=1797566003; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2AyCSHVx2ddnLHj40Zj2W6bM12GkdmdXLLyH5eUKs9g=;
+        b=W7pghK2UpYl2JTRcN3RHdYKaISXzh1k/fMVjUPGUUm9Yjif40A6SLAxWH6BhaxTjtE
+         RQNSvV12hk05Zj9IRyO3wbtB/p2TPIp8fQ0Mb3XHqG7PNV6tIODRIkZvKze0iFCgGQo8
+         +2o/Q/jVCKCnKF+xXM1+al6VFBpkFH2VdrgcyIwdA29jOHN0p4v7UnpzvQaxYMcNvwW2
+         5eJXdNA0SQCPcuCDrHNum2fBPoKZf9utP6YHz0s86nRFbfE6pEhgynxlTRvxZ6ZyaSd1
+         KUSG+y1zaAlvlh1QPg5vqDkCT7sQlqga0gNrjoIYY1gBzsCF82NZhvA1p5V5lh7laMwZ
+         MQ3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796961203; x=1797566003;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=2AyCSHVx2ddnLHj40Zj2W6bM12GkdmdXLLyH5eUKs9g=;
+        b=Tii94HPMvpYRjE15u8PO48+6AGyW6rjtqaOZMXeNxSRkZnbGpyyKYYLCffXtbVUPPZ
+         daEJOygM2I9Xq37YZtgnZpee0TO+7BWneM94BvufZPPa4Luv89dp2dkWdE+t5TgxlRU0
+         Bh3EOAdhL2VZ2SIXHtD/aAOtlJX+wf4UlByz5Mu4+7Zh6KUFxA2Atp6uXeo27zhA3ZDh
+         /U9MUnDM4IRplRAyRRyZ8pf2Eh2V6iR1M/fG5aBlZLyNUiTusVQUWF51sH4oZQalpYUn
+         c8VTY4Xn2tH5Pj+PH7aQ3o4VUq4Pdw3B2SY30IqGP/2ux1Z+vP8dmvAHoxxnlR/MjUiI
+         xPCQ==
+X-Forwarded-Encrypted: i=1; AL+hErEaAYEK3tOS94xc1CfJ/g0YY9GyQGIyhqm8h181TXoKmo/1s6+qjoSo3CHnCbquherzhfeAOIpdLPAZ6ew=@vger.kernel.org
+X-Gm-Message-State: APuU4Z83ua6/hIrKiZ5P2PZXBJiaka06WJnW+9uEjWe0cqwoAG4z6UP+
+	TGBJ9oZe+DwLBkyEHZ5y6qX+GbTMh4ecQwQLNJ6cUb9rpexnvQwmpUqQF24PHR5HRuTNQuFpUQJ
+	8UQk592Qfi8hb0DtqJ1iJY8bdNRLqp/Ta8a+vEWfCtw==
+X-Gm-Gg: AZFdTZfCnIXSaU5kPbVw0fLZLHOxyNFhvQRfAKOn+5fGRZVFnyXtggrtXNUDAJdyuSo
+	O2E1KUFCrX+HmEZ09g8TPtPN7CRoCWV4d8XmPvf5SjziU3h8ZW5o50jFTGqj2eqLd7Om1VlrAzu
+	OibvKKyHm5gCdB0qS9R13F2MOZiWNHEz1Bp4SIjD6Ybg5Mi/3VyGkHWUIOfz+vi9yddOV49StQb
+	PL4ijJq5syj7cjthrKhsJZ/8+7kIhRXWhh78I0Nv5+srnowspu1nmLCAz7B62ILAOji1/YKPjn/
+	dAukcSkRJpPsdVPxU/Fp/DGoeHpEl+Edf5tl1gmxMQOUBUfcNEojg/IKAqZhdA3c/JTg9ROFKLL
+	zXaWjxxjxQ4ZlT58PdVcf9iababKbLO2lukFNu3EdFBaVrIZUeaH30/Fq0AUXUbwFI8VTVhPTdO
+	MHQMtQyl38GfMR/UWjLAtcsoJavhcLX4KoIZZC9gEjUL37mpGOjZQiOjymezcBjMYO3yg99LHBi
+	A==
+X-Received: by 2002:a05:6808:320c:b0:4c4:d8a0:2773 with SMTP id
+ 5614622812f47-57fc6307738mr1715267b6e.32.1796961203566; Thu, 10 Dec 2026
+ 19:53:23 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,68 +103,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-sound-rfc-v3-1-1b82f044f69d@linux.dev>
-References: <20261211-sound-rfc-v3-0-1b82f044f69d@linux.dev>
-In-Reply-To: <20261211-sound-rfc-v3-0-1b82f044f69d@linux.dev>
-To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-doc@vger.kernel.org, Chris Chiu <chris.chiu@canonical.com>, 
- zhanjun@uniontech.com, kernel@uniontech.com, 
- Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796961162; l=1539;
- i=cryolitia.pukngae@linux.dev; s=20260401; h=from:subject:message-id;
- bh=CQJuw16YJ6JZd8IXvKcXD1x51GXMcRsMK91fYo58EBo=;
- b=b8u1AEvdcCy/Wi39P8lIu7mI5Q0ujbPuXAORCZb1FTWFNeSusePDXjGMa3IPBfSf2qBNmCLgF
- 7niHGyV0jnPBtLjdTtNblIIiIAsyeawoLptAYvlELul0gab7JpwlZsG
-X-Developer-Key: i=cryolitia.pukngae@linux.dev; a=ed25519;
- pk=kF6wBkp7j9167keuk8Q9RvPgMRPuHlJztbLy0vbJ3K0=
-X-Endpoint-Received: by B4 Relay for cryolitia.pukngae@linux.dev/20260401
- with auth_id=712
+From: Hungyu Lin <dennylin0707@gmail.com>
+Date: Thu, 10 Dec 2026 19:53:12 -0800
+X-Gm-Features: Aa3M54qylm0F2mrwKBBmMPS819ljcr7S8P3IOFVEdRP4MrAHY6gbeNBJy-JdxK8
+Message-ID: <CAGEkeHes0BjMV=vz52Q4YXnOS06NKAfh1c-5XyC7Z9N3Hp+_BQ@mail.gmail.com>
+Subject: Re: [PATCH 1/2] usb: gadget: configfs: free ext_prop data on property removal
+To: dreams200260@gmail.com, gregkh@linuxfoundation.org, nkapron@google.com
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-The usbmixer proc file reports the minimum and maximum values of each
-mixer control, but not its resolution. This makes it difficult to work
-out which raw USB volume value corresponds to a given ALSA mixer step.
+On Sun, 29 Nov 2026 22:25:07 +0900, Jaegyun Lee <dreams200260@gmail.com> wrote:
+> ext_prop_data_store() allocates the property value with kmemdup() and
+> stores it in ext_prop->data (freeing the previous value), but
+> ext_prop_drop() only frees ext_prop->name:
+>
+> [...]
 
-Include the resolution in the range dump to help diagnose devices with
-broken mixer volume ranges. Hold the mixer mutex while dumping the
-control so that the range is consistent with lazy initialization.
-
-Signed-off-by: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
----
- sound/usb/mixer.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/sound/usb/mixer.c b/sound/usb/mixer.c
-index bc1bdd5c43f5..cbc91746c619 100644
---- a/sound/usb/mixer.c
-+++ b/sound/usb/mixer.c
-@@ -3727,12 +3727,17 @@ static void snd_usb_mixer_dump_cval(struct snd_info_buffer *buffer,
- 		[USB_MIXER_U32] = "U32",
- 		[USB_MIXER_BESPOKEN] = "BESPOKEN",
- 	};
-+
-+	guard(mutex)(&list->mixer->lock);
-+
- 	snd_iprintf(buffer, "    Info: id=%i, control=%i, cmask=0x%llx, "
- 			    "channels=%i, type=\"%s\"\n", cval->head.id,
- 			    cval->control, cval->cmask, cval->channels,
- 			    val_types[cval->val_type]);
--	snd_iprintf(buffer, "    Volume: min=%i, max=%i, dBmin=%i, dBmax=%i\n",
--			    cval->min, cval->max, cval->dBmin, cval->dBmax);
-+	snd_iprintf(buffer,
-+		    "    Volume: min=%i, max=%i, dBmin=%i, dBmax=%i, res=%i\n",
-+			    cval->min, cval->max, cval->dBmin, cval->dBmax,
-+			    cval->res);
- }
- 
- static void snd_usb_mixer_proc_read(struct snd_info_entry *entry,
-
--- 
-2.56.1
-
-
+Reviewed-by: Hungyu Lin <dennylin0707@gmail.com>
