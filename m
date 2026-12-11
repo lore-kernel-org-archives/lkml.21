@@ -1,121 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796993219;
-	b=cKsTyrJek2B9M8CIxqTI2JGjsp9UYZjE35KxEws8neUfAPauSs671NzbcouWkGRkbTy4
-	 wdLtSCer2qnNZM0mLQxsrh17FESnb80qODypzJnYCsUUU540TZbh6OOZY++idNWTvOcAC
-	 mpVYco8l1L4LxSH6phdlmTfTLy5ByRj7zOIYUC1a2Sl+Rf1NQmKKWLaG2JQc9iwrQmfq2
-	 LbgbDjjq+V0Vtu3rG1ldcDPo4Zz7MQ3rvjeA3uDad9olZeW9QHf6R/kT7v+r9zmLhT8Du
-	 AlKE4f39J0gpelBv+hz/3BkypROAzlvyTB2nnSSNZlX+Zhbkb/7r9+7eMZpqVNqmI0Q==
+	t=1796993300;
+	b=VyOoPs9Oz/Qdwl6z9k1wSsufb9IZVTq5SPJZx6/kSFfRcN/58pUQfFBgewa7mRHVyVjv
+	 n9AaDWMWKPG9ofGlx6hvDNpKmvYc2+Si6zPAxn4WbsbPY9M1ggCdfl0IkHi/67iSnhJxK
+	 Rq2YcKpiOOqDAjmT/gRwHBGP9MedTU9SjBjK63nRL6xYFlnJmIpyEag5/Fbk8tg/F+hgi
+	 yMthdj8+N8IH2sFfGkEhiGX9uyGmUjDsBMyhD1OURBPslGEE2puXnZwSMwb3R18XBYDl6
+	 VqZWiqEd1i/vJGEfi/jjjpcPVJx+rxXLXwvXrvyBeS188Grs4YDcup0sy2v1EJZmDZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796993219;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Iqd4wA5DA2gxy35L+xkJ79Q8SoabhhaYApPe/KVJ+qI=;
-	b=iMzBy6FMRqGOY0Zb94CjRGKH9GexemYYfK1yoXK5hjfLrisT1l3AVuNr0PcXYfOPPon8
-	 k6Rne/Nb0JxG+RZEvackxVlHIuBFRxa6GT7s1wb2i8W/+glLxcXIeDnw3MBTkm41VvpMp
-	 TPcB14gYsbTeKiQtsqEy05EJ9GlLjPDI9nGKcsNsfxc/nPBEOh74B6DUtyww5TMPQGBTY
-	 78rG8vlQgdIInhVquRQGiMPJFz+IP0Ym7tzTQAvmG56dp8Oc2OoqMqWXVor/AXq+0vx8e
-	 ynA0mEuz+D7cZiYwGzicYR3pgie2w+IbUJdJXRGsPmqXez+4EajLFbbnpQ3UtY0PkvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796993300;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=bRx8U4NQvYwEOXsWTrjuz2lchMHU7OGY8D0Sbh/D0LE=;
+	b=ZbbyI2+pkNpz3VG5ZpLBBe5dt10ivm/zXx4Ia39QUn2fYhZmS5+8WCOa3WeEuqw/vgBq
+	 vHArp3lDit449vlyYW6D0rNUHLGI6zIvKAw7qaDwyaT8MmcOguL/qikSgCLClL2qT7lKD
+	 arTTRYL02b6FbIKaZdRXldP5dO/blmrmH2KxHS0L1PeGIyk+XIfMZ+4tGGs3VeEhGTdUy
+	 0PrwghKxRCDD6+WvE4Y/6fW7z/yE5k4GJS3ixQZ90bEpHqzg4DP68yce5UVUN1Y39o/nM
+	 xKWumWhfcJR3REb9MCYt1I2qwjd17YTjgV7VR/EIQx73AQRVS4u7IgnDHGHTmYCluEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kroah.com;
-	spf=pass smtp.mailfrom=kroah.com;
-	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=ljW24SFZ;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=cH0Qcl3I;
-	arc=none smtp.remote-ip=202.12.124.150
-Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rbuekjDu;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEFF5606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:46:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEFF5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8104606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:48:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8104606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=ljW24SFZ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=cH0Qcl3I
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
-	by mailfout.stl.internal (Postfix) with ESMTP id A2CD01D002D2
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:46:57 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-09.internal (MEProxy); Fri, 11 Dec 2026 07:46:57 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1796993216; x=1797079616; bh=Iqd4wA5DA2
-	gxy35L+xkJ79Q8SoabhhaYApPe/KVJ+qI=; b=ljW24SFZIjqxRqRIBMA5bKIIeP
-	rciEXevPAl0v5s/RPBMEpmw4E670yVxCLe+bPqsi3DSlVKNzA1YF3G/8l4lUbrXU
-	MvbWqUwW6odHlmNmbodQsUg9vVf9IzQfdSBYJyUKbBAIBnbwfoBJgH7/ji5Ly5nu
-	DDZfk3RqjMKP42mRF5HaTuiSAXrWyX5nQciy9n6a0xy1u9qQyfWz12g6UmJ6RmFb
-	undqiihefGFMpqd1511Tzz1J76mybp03+10EQD106fs18lDJ0LWqPJZIHS0A/YkZ
-	D/BQ0cJXA9j00ll2nyMl2u4ZePpsIfx3bJp8xsbgKv1Rb+HsXJX4QWwx2rWA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796993216; x=1797079616; bh=Iqd4wA5DA2gxy35L+xkJ79Q8SoabhhaYApP
-	e/KVJ+qI=; b=cH0Qcl3IqqXQJuiyBkFga6CxpT4kYFBGYA1/bPTtGE4Clsbi4SW
-	d+8ByHBE6D1QCNuznyAvAMhzuXludrnZGVwzVUl6v9COKrk3wh0609bRFwd7WKRz
-	fbiN4F7J8QXSFTBANSxfqkiskfMgbDR56ECeM5b9zrbhZw4LrRRqg/HJGkoa1bCc
-	hEYu9YYTucAZrIAAPENAcDf+oltvC6t3PMdQpPwl46dywJN7fkJLkC32mNNavLwN
-	bG+7/HQfHMcBAwce2KHxLmsFmA4wh+84nZtiQqwiftOg2FlqpN+Qz9WC2JEpRq2u
-	ZCAQBQkXitJTA6g1Al4EUPZbAgMxSDYyo2A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=kroah.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796993216; d=kroah.com;
-	mf=PGdyZWdAa3JvYWguY29tPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:Zbe7MNXciXmEen3Fi+0R1fiWk46gm2V8ZTIcRBgKz/vFI1i
-	V5MhwVmj94oqcbvXsyIhJM+PV0talDvicgbdtTzNk/Vmt4pcC2lIlIFhrUsaGkKi
-	4w4MqmyjvaQpIj+98ukwdBPA5VImToFqom1qteY/gh+dQr+Fj5Bg/eibyel6jg5c
-	y5zzTRq6QUUmI8aDDsxoRjlXVOYylBaD1xZQ0+Nm3tUF7kjepb8D1SLtQ6ifWCE+
-	RGX56905OJWomOW29AcL5gaQN6c6R06ptYNgur/Vpg0YmzFlftOPqdwMZMhE/wbH
-	FkjZqZv1NCFFcM+LlywwL9z1Z2JQ6upRGD+uvKQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:EwIZVsJbTJ7blk3mCQusm2rzMKu2xkF2KxK9KqbCbZM=:fpeY/NZr4FydLzJh0i2mxJ5MEPQhcBQDaZEd9k+f5oU=;
-X-ME-Sender: <xms:wPAbayXxSlgVell34TchT4eDd0sFgoU-b20scfonJ36S5evufUfgiA>
-    <xme:wPAba_CxGGyjRHgq3fUUR6vwnuR7p-YXItlEcmZC5DxSumR2nGN7UfPKYt1NCnLfx
-    h9JjCWZcUUZfjUIfLWn-KcQ_toJgqpesf4NjwdQkLox6Yb97oY>
-X-ME-Received: <xmr:wPAba72mXzQpBg7Ca-NW9kEG2GQaOuoKr4oTy-2C165B6ngX4C8kf7fWwR0a3Uc9LvprK0G8Qj7aCB2iuLEiYae8>
-X-ME-Proxy-Cause: dmFkZTGwUJybShemNwQz6yXW4jIjdvbhXV/3m2unifufYh9Kh81hoWqmBDk8owanEZhOYL
-    J5e9cPhcyEJUyA7tKtIGabQJ7/7gh1FfAzVu+LLAaueW46wT/HEMIls72Ajd038JA+8sVx
-    6X352fNe8GqZJ/hSHMCAPm+TH6Y7yeacTErSZT3EbW/hmGzNWhdHp7iOp/X/W9NJUZ1qvo
-    u/3YyeIGzaDQPS9rNf6XvVxTG/6BpvYtq2yswcOGW/kWO2vlno1qLYNdpYkZdpwvy3medz
-    OtA/qmLt9NKktA/HjpNXTAJfOjbOQDIISUwkN5vC3EnCysIBwimVKJwxtlLXbYZjn2Y+G0
-    U7j0WC9PJV+IXBUdJzz595fxlPk4kaZX7z1Uk5akZ7HEMBXqTkWpno7B3zfrjBVdKzMiDG
-    74A6B7aXzSPP+zOFT1osBm4h9z6auaHFepHx9gt4utsjc7IjsCOls0CaHt27+Y0DSv7id7
-    vwRJ22udJKl3vaaU0GVCQCigmMl1aUM/O5m0W3bKrXOok57r7lCvDIwjvNHoHvK7+9Ytt+
-    asTSQmyOL/PYW5aNxK8W53gWfw8tw5wHqKezuw+5n8SkMa8K4/R74dKpJCmtG6X4EBSKAm
-    ANDXgNbiIJdC3HMDD4C5WzsBftqyayHaVvKOMmNavGkU5NukDk9XRNPyjIDg
-X-ME-Proxy: <xmx:wPAba3Qj_O4-7Hb9Fxf2tYULOIy6kMMK_T0IOXLO-tG_HvSXXC-Geg>
-    <xmx:wPAbawbJ3IedRFZ9AwmMLTMdjp5Sxglyh1t_LgXqSfPOV9vouTKHHA>
-    <xmx:wPAba9AC7tDkVzI5luQOHqaSmOF8LX0Oom5rcO2f42K1cNj5OUprRw>
-    <xmx:wPAba_D3XyrNy13ftP5UxHZEV9kAKGrk4Jlsau8pTorvNsZQl7opvQ>
-    <xmx:wPAba4jRRkYQWJyMRpI9X8gUzHiDVUdkD4-hAKAsCHFbAnVUWCX6q_fH>
-Feedback-ID: i787e41f1:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 11 Dec 2026 07:46:55 -0500 (EST)
-Date: Fri, 11 Dec 2026 13:46:53 +0100
-From: Greg KH <greg@kroah.com>
-To: Oleksandr Shulzhenko <oleksandr.shulzhenko@linux.intel.com>
-Cc: alexandre.belloni@bootlin.com, Frank.Li@nxp.com,
-	linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-api@vger.kernel.org, dawid.glazik@linux.intel.com,
-	maciej.lawniczak@intel.com, iwona.winiarska@intel.com,
-	Oleksandr Shulzhenko <oleksandr.shulzhenko@intel.com>
-Subject: Re: [PATCH 2/2] i3c: master: Expose GETSTATUS CCC via sysfs
-Message-ID: <2026121133-dioxide-endocrine-b9b8@gregkh>
-References: <20261211115602.3334952-1-oleksandr.shulzhenko@linux.intel.com>
- <20261211115602.3334952-3-oleksandr.shulzhenko@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rbuekjDu
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso522298a91.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:48:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796993298; x=1797598098; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bRx8U4NQvYwEOXsWTrjuz2lchMHU7OGY8D0Sbh/D0LE=;
+        b=rbuekjDu8+kSThBsvSOM/+kce52xz9HkZ1Xb9d37yiYsUMMUMcQVFqUmRkVVx/ZKjL
+         BWD+HrpByDTvYtghfjsEHX/iDi1ZlVTASj/Jsu5hsTfmurpak8g96cPNEPAqwDvPsO2k
+         wLo+CtVHz8GPG+dLiYIeV/ffJ0Ck2h6aYOl9//z0fZH7BWqhW9P9c20Vw0R6boQed6NM
+         albrFGEsrAgFvwUq8+RLbJ4xE5+lIeA0YsEbA1zTxQIOFRuXNH9tLi8TN3cwu7HRA2rM
+         ODmc59FlTr2DPcjHLto6D6o2A9RIOw4By4dQiJ8Y8z5AxYHL6eUOj0sMtOun3vuzKMkl
+         3jNg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796993298; x=1797598098;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bRx8U4NQvYwEOXsWTrjuz2lchMHU7OGY8D0Sbh/D0LE=;
+        b=1YAVrDDc/XfgegGnekOjUEY+7fRUNtOmCmy9IBwWxtNykUtDHh84CVsoYXpYIamAwQ
+         dFX8/jpf7HEYiJTJaRUNdMAAQCcOirn+5J+K71LbeZvI8GnHIrnDouGBykJrF3vNUl6n
+         7uPPTx0ChfOuDIOUBjnN2X4O39ryn8Ou25/Fp0ufoC0iDJco3ntVZVAbzVOjcYpEUzMD
+         xwfcVnjICpUNruztHxA4QjDE+seWWnX4EjlUTZRiHDmFVxIT5lbj2967fk+LEd7Ufag5
+         Fukx3vStvUkpRccPRREHgsuadmNEvrRik/iAx0s/jT0VvmOlTXQ+lVMlXzRn3o3IQppS
+         kkwQ==
+X-Forwarded-Encrypted: i=1; AL+hErHWamq3Gxeawyw4Uu2ypFAnH5hntDq10gLMhVrmw2qEmslLf4UXX0wiuqo4rQfYzJoETTgmUD09iXmHRyI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHq/P+2Ua8p+lzm7IggpHPpGHr2qAJqI117l8VRJf7fwH+C4ot+
+	iZxjDPz8+TE1RhuXm/xqzyLsTawNuvE1TTLF+yibBDGkBtWHq6FgMczt
+X-Gm-Gg: AZFdTZdyUBxipm8Rq5fnpaS66lGsBx4521y21ORvWT7Kr4i6GQLO7twiyTjJpfUjKmB
+	jJ9wnrdXmdtwIUnfjvho0iTbx9nEFwCQJcykIw0yIphPxokMC1SCvJ1TMzoSJjwn0c+jux7eKFB
+	ox2NoNKOo3w7c3SfnyoJQNkW9hOMjKxWE2vg76CHJfMHfjNIpaNnTgH8y34HCjoUpLDRsJmt624
+	4PCCBHWdTZf6JlzGNtx7zDNQEygdYNhy6EIDIzGFfUHehZF28gRGBQtv+LMdFDWsw5MX448qCSB
+	ZbKwtKcAvKEGOenThb+bAYdZyeiHfXM5kftNMqlRJ5tNypJ8msLifJbwnyHnXB03rzRAqASr8E9
+	tL/YzTbJ7FKGhZ0FqaaNQ8kCxnkGkbNmzMPv945O6XFymVM0WWWCfvktgMWclwS9TSQUHRtOrGQ
+	B079glFExh8wcxFgx0r5+tDbWww6e3c6L2gE+lryGjecQyaiX4zJdFrWdib7WY88ibfUrIg9JPg
+	XydU3rYxg9AN3cLaGe+nte0IpVbx5noGFSWoK/ioj7naXDU4r8SSzb78gsPafIw1hlx7z50d4N8
+	QIkpFViyToE0MFSqpZj24no5L8R1DyUDsoEBJLibtcA=
+X-Received: by 2002:a17:90b:5291:b0:3b5:348b:9322 with SMTP id 98e67ed59e1d1-3b8ba836af3mr2346714a91.30.1796993297872;
+        Fri, 11 Dec 2026 04:48:17 -0800 (PST)
+Received: from localhost.localdomain ([61.149.15.167])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e8be0859casm551981b3a.27.2026.12.11.04.48.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 04:48:17 -0800 (PST)
+From: Yifei Chu <yifeichu24@gmail.com>
+To: linux-f2fs-devel@lists.sourceforge.net
+Cc: Jaegeuk Kim <jaegeuk@kernel.org>,
+	Chao Yu <chao@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	Yifei Chu <yifeichu24@gmail.com>
+Subject: [PATCH v2 0/2] f2fs: don't drop a failed symlink rollback
+Date: Fri, 11 Dec 2026 12:48:11 +0000
+Message-Id: <20261211124813.719943-1-yifeichu24@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,62 +96,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211115602.3334952-3-oleksandr.shulzhenko@linux.intel.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 12:56:02PM +0100, Oleksandr Shulzhenko wrote:
-> From: Oleksandr Shulzhenko <oleksandr.shulzhenko.viktorovych@intel.com>
-> 
-> Userspace may need to know whether a target device is still available
-> on the bus. Add a read-only "status" attribute to I3C target devices,
-> which sends a GETSTATUS CCC to the device and reports the returned
-> Device Status. The read fails if a response to the CCC could not be
-> obtained.
-> 
-> Signed-off-by: Oleksandr Shulzhenko <oleksandr.shulzhenko@intel.com>
-> ---
->  Documentation/ABI/testing/sysfs-bus-i3c | 18 ++++++++++++++++++
->  drivers/i3c/master.c                    | 16 ++++++++++++++++
->  2 files changed, 34 insertions(+)
-> 
-> diff --git a/Documentation/ABI/testing/sysfs-bus-i3c b/Documentation/ABI/testing/sysfs-bus-i3c
-> index 19f5cf8b1b11..90ef1fe4a6cf 100644
-> --- a/Documentation/ABI/testing/sysfs-bus-i3c
-> +++ b/Documentation/ABI/testing/sysfs-bus-i3c
-> @@ -155,6 +155,24 @@ Description:
->  		See the I3C specification for more details about these HDR
->  		modes.
->  
-> +What:		/sys/bus/i3c/devices/i3c-<bus-id>/<bus-id>-<device-pid>/status
-> +KernelVersion:  7.4
+Two error paths in fs/f2fs/namei.c lose the result of the operation they
+depend on, both while a symlink is being created and its name has to be
+taken back:
 
-Obviously this can't go into 7.4.
+ 1/2 f2fs_unlink() returns 0 when f2fs_find_entry() finds nothing, because
+      @err still holds the result of f2fs_dquot_initialize().  A 0 there
+      cannot be told apart from a successful removal, and the rollback in
+      f2fs_symlink() needs exactly that distinction.
 
-> +Contact:	linux-i3c@vger.kernel.org
-> +Description:
-> +		Read-only attribute that exposes the Device Status of device
-> +		<bus-id>-<device-pid>. Each read sends a GETSTATUS (Get Device
-> +		Status) Common Command Code (CCC) to the device and returns the
-> +		16-bit Device Status it replied with, as a hexadecimal value.
-> +		The value is not cached, and the read fails if a response to
-> +		the CCC could not be obtained.
-> +
-> +		The Device Status reports the pending interrupt, protocol
-> +		error, activity mode and vendor reserved fields. See the I3C
-> +		specification for more details.
-> +
-> +		This is useful for checking whether a device is still present
-> +		and responding on the bus.
+ 2/2 f2fs_symlink() discards the return value of that rollback.  When the
+      rollback fails (cp_error, quota, orphan slots), the entry may stay
+      behind pointing at an inode with no symlink body, and the caller is
+      told nothing about it.
 
-If a device is not present or responding on the bus, why does it show up
-at all in the system here?  Shouldn't it be marked "gone" and removed
-from the device tree?
+Observed on 7.2.4 with the in-tree fault injection points FAULT_PAGE_GET
+and FAULT_ORPHAN: symlink(2) failed with -ENOMEM, the entry was still
+present after a remount, and readlink(2) on it failed.
 
-And does this have side-affects for when it is run?  Will it disturb
-normal device operation if a driver is trying to use it for something
-else?
+v2: the third patch of v1 (report a failed sync in f2fs_unlink()) is
+dropped.  It changes no behaviour -- the entry is gone by then, and
+->unlink() must not fail or vfs_unlink() skips the dcache and mount
+cleanup -- and whether the other IS_DIRSYNC call sites should report the
+same way needs a separate decision.  The two remaining patches are
+unchanged.
 
-thanks,
+base-commit: 6779b50faa562e6cca1aa6a4649a4d764c6c7e28
 
-greg k-h
+Yifei Chu (2):
+  f2fs: return an error when the entry to unlink is not found
+  f2fs: don't hide a failed symlink rollback
+
+ fs/f2fs/namei.c | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
+
