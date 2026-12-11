@@ -1,96 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.10
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797000940;
-	b=boPiHslqSwHWCroFvLagGy4ZusJ8L8l2KWET3umURmMoEWPBCziD3RWjlNl8ik4GemIo
-	 lfB7UAaK9/LuMzV/WCBGaJ7ZmERw5q2MPZiX29wCWsMGWZaTvuSemWMdG55ecPAbjEDkl
-	 aRYX8K0VGOct/Fg1Nl/ycne67rvPYF0AL6AJN4g78hFu3N+lkqxlhl4cquVVkTr+ObVKr
-	 +sb6Oe5RHLMElVYLTQYYmlePS4j3lYrHO8k3PT43F24vJ0kQSRk0o72XA0iGclgaRa0V/
-	 VtFPZyHKmzAfXhSbjHHjdXnr1eaNTjdp8msuet8w8VMcPzxC3ViI+oP5OfX0FJMly/w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000940;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=gky4PsKRpSzhx8Z3cM8D4lS7q9FSM2pNd7FOhDee9Yo=;
-	b=qMzwrZuv7nen/XsNuLWQfaLqr+Si0rggvfAnJNBvEYLPzXw1FPnOdgLbhaa/mTJOeYr5
-	 oB8UZR+LgTLwKVHnX7VcGC3FkMWqaaw7Skp82iKqpbrwM2NKWTdW55dhOlKMp51iCff2i
-	 NqZ5IaF2uvUxXwS6Vv+gIZkEC9ODJ472ZkKc22kehy+WowilJkRnsh39+PF3zeGUMa3Of
-	 2ZfEUW0rSiERrHsZpwynklH4ibj44jfltzqEo+GzXSJBSKzmFXdsLfd7t4Qm33KRywHKL
-	 T2B0wI2iGQggmoocfmvfen+7x4FMYtPz4i1atNytlOG92jua3AgbhdsrcWzUx+F1I9Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=gMcLKZwg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.10
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013010.outbound.protection.outlook.com [40.107.162.10])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797000949;
+	b=4k/amz0OKaamfJDxihMWgf5kWnMy+8kuBHBeqAdzZLNBn5b8W94TNC0elHMmsbh9nwto
+	 Nq2+T3S0Zjv8ditt4W6BeFi9Gc0AvtzSpw8LyRig+cqGmUscjskw4J/etKPfwMta2u2mI
+	 GWI5jScdwCq0jTXSJU/gIK2qeXD9qyBelZEeR/eyY929kr3s4zgczqrtStmaRT3E150v+
+	 mHNup3hLW3+iSx0XXafZ5Bww6+3FCywnoFJ7nK6tOMQwu4QdoVMYYr1lKi09mCveszLwv
+	 q+Z0EJLnuu1zdYh+wBN/Dq8va4/lgCuh6MnpCq/ownBqhg6UKhQgff/48+PxWCF0xwQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000949;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=8JosRlRBK+K3QnVPPESGcQBlMBt0HOXSkhtnPjmjGYc=;
+	b=KkE458HkHb4DArddtC00QVbW/+88Y5abYMPNmZ2SpSygEamAQd+BUPZOLv00zVhkNdtl
+	 sOYaGj8ZLBcozcBKJ1Jj70WOGakxg8yckvF7j3SZedkAwMaWdVsMB+vruZQcMSEp+sR3C
+	 sRuFJiVp2sbUhZcoyMcxIUvIabM7cL/66P/syW0P+mfFiH10zdZgxH6o8S1hXBfe7LGck
+	 DA+tJVlLrJxFoR/DeUMs8WhdbzOtQmCMt5fa1pfQh0xh2X+o1S6gDHnMl6NG7HiEmc1gy
+	 qX/izjJh/VuS6yyOhmeruwOl3ap+OsRiuukotLICwwPLIXCFuv2s1ZNi5KDM9LM1r6g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=virtuozzo.com;
+	spf=pass smtp.mailfrom=virtuozzo.com;
+	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=eeE9WMrb;
+	arc=none smtp.remote-ip=130.117.225.111
+Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D750F606A31A;
-	Fri, 11 Dec 2026 14:55:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D750F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 622E9606A335;
+	Fri, 11 Dec 2026 14:55:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 622E9606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=gMcLKZwg
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rTioDCGwDlGXhJeCbwE2gQ9ZV72ND1tW/QG2xzc+SQzCpbImW3ZDEiDRwDPTtro/e8TYp5Ouu3F9HrA6NElEdFeNIRnrIfKRJn1nhPa0XheL1dJJmpe+onFy2LSOF+8K8LWORyS7baJJSi3hJBiQ1t9ZK/kyFNLa5cZjE2pq3USTCdyc2JmCdrkY4pxJUtrOngQEwFUYVUFO373vRkrwgSLPAMZtK6mDrtP3yOoK+MlVx1pcJZF8EuXvzttpMRqSCaHR3mwKt9cmP5/fUVwSBIQIFLWmzuX/oFNSTnvFue6bH7I2JmfmSjgi1Egrn77dKxZSV+wW1nwbAEue0LbA5Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=gky4PsKRpSzhx8Z3cM8D4lS7q9FSM2pNd7FOhDee9Yo=;
- b=auMx6irvGZy1g+780QE5xmx44aZI0pyfYpDlF0WspXo3V9mDADYVT+3GNAQqqoqot5GOqVBzZGEBlA0QIlsy+mGpCwYbwamVQOpLZ7zwA5hgNfLsVCT8OjrshRuZ+A7dvfAPcko2VhhrRFWs2/tcEqckRhwSQitMAS/EC/3+orB0vA2TLUsiI185tbkA15fXN1cWY/nTToRh6b6K8xLt29FAfd0fC9VqICIxtY5X2KUjPpOg1FIhJr1jjqXTPnEQHtYHZBsUrLJp7gm6pn/ZxFZVFLSuWIDR+DluHGJY73bCTRM31avYaWBCRqEWlFfat6U9OO1K1idGrQ160u2sFg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=gky4PsKRpSzhx8Z3cM8D4lS7q9FSM2pNd7FOhDee9Yo=;
- b=gMcLKZwghC2STyhl1bBS+ITTdeeDGnl71HKqrpuvDcKXs7HCHStlmt2gX8hbQu5vMe9pMKRChiSgu4LOLN31njA95a7F2K55ryPM63dkeh0julcL+/t4ixtrnCFpBTXELnHj9HZuTA2guNN6fsM6u56S2rUes7mWVuqCSANLpxRgE4kFBJNGIWpYvpxXpcfl1Hs7q9BlRd/B3RnTvwlYviFyrMnYbWCSAk5S/vbs7z1BWH33FjxDzS+w8cEWs0s5epF99JQhEjoNsbRbhWvQ9g9bQXzF0UVusbMXIjqtLz92skt4vkhEkec4f+a1UgWHMXlIN9+dwgxXRMnHSzQq5w==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by DU4PR04MB12152.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 14:55:37 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 14:55:37 +0000
-Date: Fri, 11 Dec 2026 08:55:25 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Shan-Chun Hung <shanchun1218@gmail.com>
-Cc: ychuang3@nuvoton.com, schung@nuvoton.com, vkoul@kernel.org,
-	Frank.Li@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, kees@kernel.org, gustavoars@kernel.org,
-	linux-arm-kernel@lists.infradead.org, dmaengine@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-hardening@vger.kernel.org
-Subject: Re: [PATCH v4 2/2] dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
-Message-ID: <axwO3VAzfHwQ-dp8@SMW015318>
-References: <20261210000342.1841100-1-shanchun1218@gmail.com>
- <20261210000342.1841100-3-shanchun1218@gmail.com>
- <axoRR026LGVD4lkw@SMW015318>
- <a904ced3-67ec-4fd2-b018-f3d97b3882a8@gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <a904ced3-67ec-4fd2-b018-f3d97b3882a8@gmail.com>
-X-ClientProxiedBy: PH7P220CA0033.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:510:32b::33) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=eeE9WMrb
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=virtuozzo.com; s=relay; h=Message-Id:Content-Type:MIME-Version:Subject:Date
+	:From; bh=8JosRlRBK+K3QnVPPESGcQBlMBt0HOXSkhtnPjmjGYc=; b=eeE9WMrbGxcoyKG36j8
+	EMPOGOD9tOzZ1aAy29cvWKij+6A8k0QMdioXVoefBOqUE/DeSzG6KSvNRYJD3uPxH7JuJY1Izrj9k
+	FAeQgeH4Oqb94nV+oKKiEDhYAurdAI6RFJzDNw4kwdqn3oppc1VcTKxggoXYg4CHqWaotI8cm7o2l
+	CP7SipcbzqXEV+XgjBzsRTZEDTKKzBC2BzAEH+5oeBFnCu9DmtAn9e+rfseyegJk1mHxxhFgPok9A
+	WVsCxfSgQ/8212C36X6zM2TBVE1enhBojQkYiXMaZkLZtg66ylQjQpDLR9ddXFquyGIu1eoEX8oR9
+	CvRBT2okazu3YZw==;
+Received: from ch-demo-asa.virtuozzo.com ([130.117.225.8] helo=f0.sw.ru)
+	by relay.virtuozzo.com with esmtp (Exim 4.96)
+	(envelope-from <khorenko@virtuozzo.com>)
+	id 1xc21Z-00Guy7-2L;
+	Fri, 11 Dec 2026 15:55:37 +0100
+From: Konstantin Khorenko <khorenko@virtuozzo.com>
+Date: Fri, 11 Dec 2026 15:55:37 +0100
+Subject: [PATCH v3 3/4] mm/shrinker: move struct shrinker_info_unit into
+ mm/shrinker.c
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,70 +59,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DU4PR04MB12152:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 3495069e-8a42-43b1-b7c5-9597f6d825c8
-request-id: c2d9f2fa-0dfe-4507-cef0-08df5796d0f7
-X-MS-Office365-Filtering-Correlation-Id: c2d9f2fa-0dfe-4507-cef0-08df5796d0f7
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|7416014|376014|366016|19092799006|261022105027099003|261028144727099003|56012099006|261026121527099003|10067099003|261022075727099003|261026140227099003|18002099003|22082099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	1VCXTz1UCGgh4BXZlf8RZsGe5Vr/ZmF2vffvmylHzU3ohNo+g7UIExyOuMoqXpNcBo05QBC4F+fIdoqEY9hR24A6aGh78pg1kZkt7fOUfbWYJRIiFslQp8vRWOnADeO7NWPJyu4q8lxwaWvzz9S3XuBTwIgR2MYYujB86aBBekCrJhTkv/WWyzsV8F+K+FviELy3oU1rPkmoqojxpPo69ubyOsXwPm+RSxAXvHYbcf2vNGhuIwRHOWXixyY5jHIZ3g7bssrNSlKtMkrTAboCmMRc1JTgiVxHnc/VF9a3ncQSt/VD9nQ9b2FfyOoplzqfKvBuQIRfx9ixPB0ZRCIefxy00NunFJve5QsOWN8DQ8DacXq3U9OnRFxZqMB6mgmS8u5mpRtFRgP9c+vT/W/tXgfmtxVJBQw9A0Q6z+h4YhVqZHsdPIlDgS/IcYQc/PK9kcoLzv3G75RIytQpltJi3Vy6SxNVir0E6KNPUslfZY1qai6Hwn03kYlV0XMeYgtbEv/CKwBR13juRSv6DwbRFoHp9mohao5jxj9ZQPDH9NN5orO2bUxCt3vUM6JPJfBJN7yblIHpOtB+05IsvGK8k/ruQh5rtCAVvln4ltotguHTwJo2hKJvnKAKoVZL/OxOjwA4h7y2w+ADvJslOPmaS9mI76Oh7kHnDZWT7NCptsI=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(7416014)(376014)(366016)(19092799006)(261022105027099003)(261028144727099003)(56012099006)(261026121527099003)(10067099003)(261022075727099003)(261026140227099003)(18002099003)(22082099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?KNA38dV9FgwZ06+OplBLPGCiejEDpWu5Qc3VGnB4mKir5IFzKxIypl/vWAkj?=
- =?us-ascii?Q?oSUGTcR874zG2Pr3fmNO9tTrZUKGAJm2a6ZZmAHJ8eA/qNleK7MQzRsEPbk7?=
- =?us-ascii?Q?udWWrnVSHJxsfscYpLE01pBNtBTsRLfHdsqhzsWQSYvNsPvuDLPbVqnANqhF?=
- =?us-ascii?Q?p3uka12AtHxfuFK+/dWxbXgORgwHsETO7oPqGirKgKRwpAqA1hpUsvUETfUc?=
- =?us-ascii?Q?oJ/yR69NetU94goZLdn15cDjrgOPly/oKFBQBSTpnpmLH/wlyzYsaW8ioL4U?=
- =?us-ascii?Q?69+6rRa6DiSgVeYFBvYi51UPUw5iA/WIMHaLG/YUC4Zz6KAjbmclT73OWb7c?=
- =?us-ascii?Q?9PFE+z1BVGcUte+QXuDmPy404g0For0P8FkuutdC/93SNofz3ksRG/AAUwEF?=
- =?us-ascii?Q?+l3TUsulEN/lWDsVhsU0WhX2DE8ZNoAiS6F6yI8/XMh5EjLe5c/RZ2U8J9NW?=
- =?us-ascii?Q?H/HmHjSyjxl+WuJ7S+dkjm5NcMwXXxpC+ZPNKO20EKmsPYFrDPATJqwgr19/?=
- =?us-ascii?Q?68mItMqQbudiTk6Y0zHGCCaGRgENrUB3xj2MZ7a3JxiYl1G3H0pbAhFiB9j+?=
- =?us-ascii?Q?qXCgyBg1ct/JgzrgRgnuop2GLRxhrTzN8i1EvTBNP4x5cuIozJWwGvcmlnGA?=
- =?us-ascii?Q?LlRMh8yUAIzBQombI6/YXuspBKMT6etaX3IxeFsAE2BVlZmvabN4FEwGAhhs?=
- =?us-ascii?Q?I2GNYPGkj+TEeWpPXBYOzNMXk4Wkt89yN4Lq8t5ul3Fy/QKG95Vvd5UtI6Rj?=
- =?us-ascii?Q?L0UvpmofYPbsG8pFz/+vp+jFmNcxa4Dv3UtQMCeCfcB3MoG5IX/O89OWZrnk?=
- =?us-ascii?Q?0EGvseSlDB7b4HiLxXt3Cj+CK7pyf31QiNt8zaZFmBdq2QZ4r5FVTNBdYZyc?=
- =?us-ascii?Q?90FCZfMb3Fd8dJnUxLaC6vXTwqQWXjV69BR+XJka6CIXhAAol1f5a4QHkugc?=
- =?us-ascii?Q?8LrNwyLJv32kYuu1EwsnteD44/kWDAHCf9/5fMOoP6AgBE565CnwI98Pc0bu?=
- =?us-ascii?Q?9l0khUQMv7pV2PNk2SSwFGHAxkBaYNV4hb54+VO/vKo0IXWVKQq0YOVVpqTI?=
- =?us-ascii?Q?Qx7XDg0pRDMfWd0tYrCzSNlCO9CXbiS7Wt19Fp4egwfX/bgwT9oTMI11/sit?=
- =?us-ascii?Q?0tI2eEFpxtw193wItyvh0KHtv2NyIfjjp/iJN8o74jtVui0kRlgF2xbSMhVJ?=
- =?us-ascii?Q?dnPOSfVEvDdwQA8K13x+6ahqXlOkbRu5BNUAATWrAJO3F5k7Th/DMNFoaG1l?=
- =?us-ascii?Q?2APW0AQyaHHgQbwK2CuyA0U8K71mVwJ43Q6s6LZRQbve7rPJE4yNCX/7WU0o?=
- =?us-ascii?Q?DR9T0/M2vsWHSmmtzcdTJN1S7FQjIyYOlVxnDqL3TQg5R6sCstn7CyTLGZD5?=
- =?us-ascii?Q?ydbfSGpdMJisg6HGdZJcCkRxumnbtIFT5VtdaqsDreIK5cOeKuoZfRX4Cuv7?=
- =?us-ascii?Q?MCX367uNgDCKBS7cnQKTV2/GYXedczyJsI4PtZE8GerX1kQ9PIF7VatdrP/6?=
- =?us-ascii?Q?/uKf6aRxNwUpv6p8FEZwdJNWtB30kucfTG0jlu3DGuqsYddTnJNh1wKHRWvi?=
- =?us-ascii?Q?Lt5L7ovm6gipfKz8MAf80d0O51SPQVYrW3sQhytb7+1pBu2aUFaMIMSHT7Up?=
- =?us-ascii?Q?qbMe0grGd4GM0iplEG6zbGvWXsvNO040hpSkRqF8ciEql/epMdmfmmL8pSiY?=
- =?us-ascii?Q?HImjFgO6KsYmg9OeVD3opSvGxyLlsv0qpEZ84BA5ZjSYTgl4iKIgceUngE0o?=
- =?us-ascii?Q?EDdCNaqpggCuNWq4GgY9ap+BO9eOyFcgKn/QTQbDkhetprKzusBa?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c2d9f2fa-0dfe-4507-cef0-08df5796d0f7
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 14:55:37.3253
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: agJOBEdrMVOM6JfoENuYXMnf9ra1HIhc5PkogAXxYf/Kk4li2ehALzLEvsj/6mo1aq6Grqc8fbkBdUdwUZVJIQjietjVQv895n7wXywe8YLoy11uU96Rb41rRdV8mlm6
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4PR04MB12152
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-b4-prep-vstor-144717-per-memcg-shrinker-units-on-demand-xarray-v3-3-3681ba9901b2@virtuozzo.com>
+References: <20261211-b4-prep-vstor-144717-per-memcg-shrinker-units-on-demand-xarray-v3-0-3681ba9901b2@virtuozzo.com>
+In-Reply-To: <20261211-b4-prep-vstor-144717-per-memcg-shrinker-units-on-demand-xarray-v3-0-3681ba9901b2@virtuozzo.com>
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ Dave Chinner <david@fromorbit.com>, Qi Zheng <qi.zheng@linux.dev>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Muchun Song <muchun.song@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>, 
+ Michal Hocko <mhocko@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
+ Harry Yoo <harry@kernel.org>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ cgroups@vger.kernel.org, Konstantin Khorenko <khorenko@virtuozzo.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1859;
+ i=khorenko@virtuozzo.com; h=from:subject:message-id;
+ bh=0A79JvxRrYUW7lhKgXkhcko/u+jpnLFQh8QrsXyqQ6I=;
+ b=owEBbQKS/ZANAwAKAVGWCkf5YVwqAcsmYgBrHA7quZV1kaFqLDmv2w0yD/LlmPaBB+9QMgSZY
+ 6GUbcWfq06JAjMEAAEKAB0WIQRWD23IPcXT0GO9CCxRlgpH+WFcKgUCaxwO6gAKCRBRlgpH+WFc
+ Kq0ZEACMSWySjb3Y+uqgTVqNxgqykNys1s7qxUMEYvLlOmcKhhPRPtcOe5JDRL6M94pNgsJzKEC
+ Y1/leSY5MMFR8RsXVvCprxF8NjbfPGAKTy1mmThnA9NB4ZtYsVduVaw3ovf0ywmzb6Y64maASxa
+ iAyJ7IyVvstDO8DjXrbSPZYZSOJmfwUCkrpuVLzqqqdAJjHlNTbgwE36ZCE2Z8Dq5jjUjdGDVAU
+ sJJQxGmMWCxKBK9JUlWTuZyXqKGBcJp3Uvqalvqz1y+93VbpI9JKcWtwWOVbnP/62d1TOdUas/Q
+ wG3V6U5IuRV+y785hBXeIe+Ggv9b62tSBtdofCpb1BpOcLeElu5hOG//+kLetyS32lVHd5RZ+6R
+ Gt43WSy1WybojQU8AMZuFr0VEQl3Q+dZp0xVn2OdDLxRBIdM780cZq3V0fY11SbC9uOJRkjvOQN
+ ZsbmE8E+wTK3FnYDz34GeCCnNfS0DUmJPUi/Gu/xRojfQ9zsPv2YpNNUpWdLLSzNIZMEdtKl3wC
+ M1+m+tOXWjxgvnsjq0Jp1LS9l7voQBtPBuQkUBgBSfWXjiCyHQu4iuNfc0C6MXYHEbDz0yP9pSY
+ Y/2TsTFg6Vm0ZTqz0UvFPQk6Pm2UCuuGHPrLYnGsxfhNcgDQ7xkJzUVpFDwr6wRWsVul4qElmMc
+ cuTKdWlqgVc2pag==
+X-Developer-Key: i=khorenko@virtuozzo.com; a=openpgp;
+ fpr=560F6DC83DC5D3D063BD082C51960A47F9615C2A
 
-On Thu, Dec 10, 2026 at 02:17:25PM +0800, Shan-Chun Hung wrote:
-> Hi Frank,
->
-> Thanks for the feedback. I will address these issues in the next revision.
->
+struct shrinker_info_unit and SHRINKER_UNIT_BITS are used only in
+mm/shrinker.c, but include/linux/shrinker.h defines them for every user
+of the shrinker API. Keep them next to their only user.
 
-If you agree and don't need futher discussion, needn't reply it to reduce
-mail list loading and just do it.
+No functional change.
 
-Frank
+Suggested-by: Muchun Song <muchun.song@linux.dev>
+Signed-off-by: Konstantin Khorenko <khorenko@virtuozzo.com>
+---
+ include/linux/shrinker.h | 11 -----------
+ mm/shrinker.c            | 11 +++++++++++
+ 2 files changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/include/linux/shrinker.h b/include/linux/shrinker.h
+index 2eae68a7ff6c5..4e1857b44088d 100644
+--- a/include/linux/shrinker.h
++++ b/include/linux/shrinker.h
+@@ -7,17 +7,6 @@
+ #include <linux/refcount.h>
+ #include <linux/completion.h>
+ 
+-#define SHRINKER_UNIT_BITS	BITS_PER_LONG
+-
+-/*
+- * Bitmap and deferred work of shrinker::id corresponding to memcg-aware
+- * shrinkers, which have elements charged to the memcg.
+- */
+-struct shrinker_info_unit {
+-	atomic_long_t nr_deferred[SHRINKER_UNIT_BITS];
+-	DECLARE_BITMAP(map, SHRINKER_UNIT_BITS);
+-};
+-
+ /*
+  * This struct is used to pass information from page reclaim to the shrinkers.
+  * We consolidate the values for easier extension later.
+diff --git a/mm/shrinker.c b/mm/shrinker.c
+index 175e6b4230032..9f0133c147839 100644
+--- a/mm/shrinker.c
++++ b/mm/shrinker.c
+@@ -11,6 +11,17 @@ LIST_HEAD(shrinker_list);
+ DEFINE_MUTEX(shrinker_mutex);
+ 
+ #ifdef CONFIG_MEMCG
++#define SHRINKER_UNIT_BITS	BITS_PER_LONG
++
++/*
++ * Bitmap and deferred work of shrinker::id corresponding to memcg-aware
++ * shrinkers, which have elements charged to the memcg.
++ */
++struct shrinker_info_unit {
++	atomic_long_t nr_deferred[SHRINKER_UNIT_BITS];
++	DECLARE_BITMAP(map, SHRINKER_UNIT_BITS);
++};
++
+ static int shrinker_nr_max;
+ static struct kmem_cache *shrinker_unit_cachep;
+ 
+
+-- 
+2.43.0
+
