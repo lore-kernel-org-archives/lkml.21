@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796995281;
-	b=YKRGLrzwco7E/k/E8XccalKXbp/XMQoT/jWEjP1K1OJcqNcMd86bOkZDpMCQJaRiLnJA
-	 j+6mdKfS7dGSTA1y+TILVwYv+qlq/kDYf4oLESmtnTpzvdRMZXGBN24NY1ukdisIJqEmS
-	 +T99Rrc0epnJEK1vOofropK20mNNQv873YA/bm7eYdWd9JiA6gedPLDDhQNCvsxj1yEO6
-	 CLyn0lAUwONVBH0TTzynirPETaK1P8o+stQcSwWdGldfQ49xs2D9RkdkS28snlXPOkoYL
-	 Sj7gvZtFWmkmb+hZvV3Vy8WkcD1WFychhjTk09NVQlXBd0vQp8nRi3Cnku/p6CjqGdw==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796995433;
+	b=4GBkI3h6uryw6xRJ5iua7NuWOePOAZfT9bP6a3nz03ms1UWItG8n5pmcXrQMwvGcOrX4
+	 2+9mnrnpZbd+QTIY+DepXWNxM9MTWVo1h3T9ftPvegCj9cM4PdGJ7buQj16M7IlYhxn+u
+	 HvYVcpfaYR3LsXYpV7wCAakYKXzgc9vlJjuK1tsIcNPT36E2mukgWvVGYPv/Uud/sK1S4
+	 QP4rsLxO97grbdf4x3B2ecUqQgc1mmKhqONS9THEZ0exNFmQIHX3fjiEfEj5r2rGoN0n5
+	 QyEU91IOzfFgJD9ULBVHpiELQOB4ZnI8j19t+lvLZR3V1oqxoRXD3S/5OsTSL1YttvA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995433;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=R77QX9+kWN0OO3mDAj5N+z15PoIWTwSO0zaryff5bZw=;
-	b=htapyz+yhB/44Wn8eI4pesP05bm9bGfm6W3ECaEKaKrvr5HzGb5+ofvzxAAfdy+sxdA+
-	 sjjyla0uE0VgI4+FyI62EiKA8uepKdN97pV1G4VmDpjUPmd2HNC5280gxxevrbbSu/MB9
-	 rInO+kk+ZW7VrmzFkRgCyRqm8k73ZuJEiWXS0TTqpLLaNRy/h6Zvm179d8BWrcs4RoumC
-	 jxBI4PCuhbrDT9GsmzaEw25S3dSWsnJ49OCToIc9P0zhJC+OUNZIt1zIUtavcYyKjYqs3
-	 ElNApHbD9IzIYrTH9bS178TEiZG5u49PnQUlCryOrDIgO55mS0cQ1cJpHvyUW5sbjZA==
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=iYSH9KnFuMacZHJfQUuzIENJR5mQp5CeNxeOXQh66nM=;
+	b=I64b7V93BozfTRolWNMoMzNY77tbNTUhC0COazM3VAGKYUuhbSeJ+RENSJgRpXvaYwnT
+	 gAO9PakVNXK8E3IRyotLMe1NtCeTU0cNchB+8g61YNL05nP7uWG9WbW3ZR0pOkZ45whro
+	 hcnK2xrZv3Ts36QHJEFgNaaBEkpl+nHZECbjjH9xGu1WoDmJmeweSLLPBtyKIO3R6l/eu
+	 Nh6IUlZxXxDCI06tD/w4LDx4+ih0ynWNnzj0gk2Fbw5bJPfkRo/tdjAGLgbU9qeYdYfOe
+	 HkWQ6boqe2SQzS4dEeTxI8qw246EIcVHqqJ8V8cmb14ScqyUTJitLMPCp9UPpyUljSA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Me35ugcv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bgXfj4WZ;
+	arc=fail smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E770606A31A;
-	Fri, 11 Dec 2026 13:21:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73B88606A327;
+	Fri, 11 Dec 2026 13:23:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Me35ugcv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bgXfj4WZ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796995280;
-	b=BqgzDsdyg8+K+V2aPA1SxI6Wnp5FN9+IjAslKrH0kmjdbnx+MfoqIV9OtJWUDrPSw3T4
-	 hnVT3cQ9o7oslKcPz1EY0jTs0xeGkT81Ves/zi4g48U8dgxlLQZvor3ZcIF6nnLzplsiU
-	 SzMkEV6F2L8qznoSgge2jShW6NueN+7d1lb555oqbRWXJCin2mbOlCBpUyrvEOrJXjDyg
-	 7eSjHThiv8lJTnVb7jE8U6PNmDIaGlbV4rBcL1K8t5fsYVB/CF3igpEnhoGj8YGbmLSIZ
-	 +YhhWYnvjXq4A+IYtLAgMLfRzYjQYB1YO4TNwb7SHF78umS+ooJYRHB2pf9bJbUU/3g==
+	t=1796995433;
+	b=qiFHO0hkXrN0fq96i/+pgYW8P7oduqdnz3O6DjlUiuV5RCam//gAG50mvunJcdO7rs9S
+	 yvT6N7YLmYuybRWmXwcT5sdn7ZDzgWszd6OQpsTkIy/hdbYpAJCMEJcfOnTLfNmHBFdNT
+	 PL0p5awhL4GzVBd+SMsNMksmD0grmaFb+D/gsSfThfyfumd/z9infqvPkVbXDAOlbfTTC
+	 m325+TN49Cxfy+uHIApun2eTIv0SyCR6VvtERMiIo+gt/5phxWhHENDqFXVwRZPaAHI9X
+	 mW3TviptaWCoC8udJ++RLV8N4/HCR+cEbk+CrtisrXRoJknZ9iIKdPml0rSDD41BEig==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796995280;
+	c=relaxed/relaxed; t=1796995433;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=R77QX9+kWN0OO3mDAj5N+z15PoIWTwSO0zaryff5bZw=;
-	b=ic3kjcWIlwePIhY7GI/GyPlsQW/cAyUUspBJHKt3TKaUU62No9zvl3zSkN1WABSWGO9s
-	 RCIgfNzUEb4IK/7fsY/emK14cDGcpC9s0pTJjdLhE2F18su4LnJhky/xVd5Hq9GpRdkde
-	 n4IUJVEQRfkMzeBonhb9mbfZzAZ41FF23hClutsoNducfGIOt9gUJfwIflY3SMh46/Qpn
-	 W4y1jGLs/XKnWFjnqCIr51978TNT1YS5GZMh1rbPdyhA65nNyEDDtGAMgJMWub5In2a9l
-	 HOgToyIGy+J6zCJpwqYThW3YU7vO3+llIHZi9WuOSoJQiGkohCR5TDHhSHFqwALwNwA==
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=iYSH9KnFuMacZHJfQUuzIENJR5mQp5CeNxeOXQh66nM=;
+	b=MsYR0WTZCAjEsUHosWrdQTGQW+l/q7/xjY/PWJCFMV4D6YwT1SvEgQmh21e7N0VXiu1T
+	 pnHUrW1+1Gxo3TTE2/KM4WIbGob0QKtULeLWzUIqxMGuu04xI2UUc+AmlOzpTf3NfIF9B
+	 gMWknWoIopQ4niP/b+iwyCuAO63uBF/NEbiALdFKYLw6Aqbsq5UzHk4YRGmkf8ZKLN19y
+	 zcM7yqkctqvYdEIzGAbEhsCs7HQY9XRlVzlvLVcjpcBWGm5YIu3SQzKOD1+fDrL/U8KEg
+	 o5PFT6uM/fM6V0IjrzHjBfUN+yS6ymcJxspALOCT0nPVUbUskEFGZ4TKfOTe4KuuMDA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5CB481F0092B;
-	Fri, 11 Dec 2026 13:21:20 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9B5B21F00A04;
+	Fri, 11 Dec 2026 13:23:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796995280;
-	bh=R77QX9+kWN0OO3mDAj5N+z15PoIWTwSO0zaryff5bZw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Me35ugcv2eHMM7vyj3co2kkIsUZn31lGv17oL+TYShc7FZ7qnMMlXSzwsvHmToYMe
-	 aYIYzZW13S0KCKgSoJN/IkBQjI0cSA6Nhc1hkNKKk/Ndy8LS9ygCxKLF/WU4wwOqTk
-	 o3XPMk7bz7r1BoVEzqJgS0aGExwHh3Tg7Yg9rWZdwwl7lSyd5DULga28CBLNpzKfOR
-	 Eap3SDYp/mDxyRYxVFWmW/HImNeetyPCMgrltbfGVrKkFBgymOb6sFsypiZmIbU5sA
-	 AfsGadREqcsU0COsxwEAMhcYgfwn8Z314WT4yqpucZ+dJH8J8vHKJzuJ9b92w/hsTn
-	 H0c/d1pIeOkaQ==
+	s=k20260515; t=1796995433;
+	bh=iYSH9KnFuMacZHJfQUuzIENJR5mQp5CeNxeOXQh66nM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=bgXfj4WZWiEl/OMNjf9m8Iv3n2oc98e2tmeQ8812gRPuj3RuNZniis41yXIGDqyE3
+	 x/MdAQEbsca1E9LwIn6OsRuR8C+nZNSY/MVAquLIhyyITiXwU59HKy3Chzvm+j1oLo
+	 kHZr/baZp7kS/3U4dYJzrzLzBm/cS+DEXdzXRXc7PCdnKFxmkfnkv2QJBsygAY8KzO
+	 aa/U8qflUvbYZXj/m147/CkiXCIpU6nniiO/6tqwurbWVttVObZRllv7hdDlsLII1Z
+	 2fU4lxbaTqXO0kONjuYH2JXAxAJLlmAqfviDj2+Zvuyb6RscsXCPibUX7SQbUYOtuw
+	 sjS5BrKs2cOMA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CB99852801;
-	Fri, 11 Dec 2026 13:21:19 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Fri, 11 Dec 2026 13:21:19 +0000
-Subject: [PATCH v2] ASoC: soc-card: Finish the deferred resume work when
- unbinding the card
+	by lkml.kernel.org (Postfix) with ESMTP id 21F9A52828;
+	Fri, 11 Dec 2026 13:23:52 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Date: Fri, 11 Dec 2026 16:23:51 +0300
+Subject: [PATCH RFC v2 1/5] drm/mipi-dbi: Stop pixel writes when window
+ setup fails
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,111 +84,125 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-b4-almondplus-drm-gpio-rfc-v2-1-b018f31ac0bf@gmail.com>
+References: <20261211-b4-almondplus-drm-gpio-rfc-v2-0-b018f31ac0bf@gmail.com>
+In-Reply-To: <20261211-b4-almondplus-drm-gpio-rfc-v2-0-b018f31ac0bf@gmail.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ =?utf-8?q?Noralf_Tr=C3=B8nnes?= <noralf@tronnes.org>, 
+ Thierry Reding <treding@nvidia.com>, Linus Walleij <linusw@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jessica Zhang <jesszhan0024@gmail.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, dri-devel@lists.freedesktop.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796995430; l=3329;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=WpLZvhYdyjFAuLVSC+S/MPDOn8vJEdxLr2nhApnIRHA=;
+ b=UO/5bXJAOVa8Dxqhugw5CuX9vqOxbQPYelaJMV/CR/Qwr1qD5OnR9faoZiQYeJtk/c+TbOU0l
+ Vomh5ck8BG9DILf0HERx2H8r3gg/cRl6hFd/ceBN/uOikiQ711e9uVV
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-asoc-resume-finish-v2-1-a04dbaca2faf@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAM74G2sC/yXMQQqDMBBG4avIrB0wgUbpVaSLJP3VERolo1IQ7
- 960XX6L905SZIHSvTop4xCVJRXYuqI4+TSC5VlMtrHOWGPY6xI5Q/cXeJAkOjFMaG6uDc75jkq
- 4Zgzy/k37x9+6hxlx+57ouj4T+fC9dgAAAA==
-X-Change-ID: 20261211-asoc-resume-finish-e1b0567b66a8
-To: lgirdwood@gmail.com, broonie@kernel.org
-Cc: perex@perex.cz, linux-kernel@vger.kernel.org, 
- linux-sound@vger.kernel.org, tiwai@suse.com
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796995278; l=3351;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=zeEBC8hO4wyxy2+kkeUxWVRm1T+vmwBG++n9xHdjMyI=;
- b=VyW7f+RPoRpY6DGm9olKzC4sdaF4Ilm85zj5I+//LphecTTzimexOWf6IfY8xmXdhE0p0YGJs
- R3lVDRA5ti3Ce+WyNLaU6+EcYDaUP68KZGsrhWuiaSeIYr646G/cqUe
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
-Reply-To: shyckless@gmail.com
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-snd_soc_resume() does the actual resume of an instantiated card in
-card->deferred_resume_work:
+A DCS column or page address failure leaves the display window
+undefined. Stop the framebuffer update or blanking operation before
+sending pixels if either address command fails. Log pixel transfer
+failures during blanking as well.
 
-	if (!schedule_work(&card->deferred_resume_work))
-
-The work powers the card up, resumes the components, calls the machine
-driver's resume_post callback and syncs DAPM. Nothing waits for it when
-the card is unbound. snd_soc_card_unbind() calls the dai_link exit
-callbacks, removes the components and frees the snd_card, so if the
-card is unbound right after a system resume, while the work is still
-queued or running, the work uses a card that is being torn down and a
-snd_card that has been freed.
-
-In snd_soc_card_unbind(), before tearing down the card's resources,
-flush the work so that a pending resume completes and the components
-are no longer marked suspended, and then disable it. snd_soc_resume()
-does not hold client_mutex, so it can still queue the work after
-card->instantiated is cleared, and disabling the work turns such a late
-schedule_work() into a no-op. Do this only for an instantiated card,
-since the work is initialized when the card is bound, which also
-enables it again on the next bind.
-
-Found while looking into Sashiko's review of the rt5651 jack detection
-teardown.
-
-Fixes: 6ed2597883b1 ("ALSA: ASoC: Don't block system resume")
-Cc: stable@vger.kernel.org
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Fixes: 02dd95fe3169 ("drm/tinydrm: Add MIPI DBI support")
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
-Changes in v2:
-- Flush the work instead of cancelling it, so that suspended
-  components still get resumed before they are removed, and disable it
-  afterwards so that an unlocked snd_soc_resume() can't queue it again
-  (Sashiko).
-- Rename the helper to snd_soc_card_resume_finish() to match.
+ drivers/gpu/drm/drm_mipi_dbi.c | 38 +++++++++++++++++++++++++-------------
+ 1 file changed, 25 insertions(+), 13 deletions(-)
 
-v1: https://lore.kernel.org/all/20261210-asoc-resume-cancel-v1-1-4c18ec211ad4@gmail.com/
-
-Compile tested on x86_64 (W=1 and sparse, no new warnings). The race
-comes from reading the code; I haven't reproduced it.
----
- sound/soc/soc-card.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/sound/soc/soc-card.c b/sound/soc/soc-card.c
-index e858e91aee40..cbe4703c5398 100644
---- a/sound/soc/soc-card.c
-+++ b/sound/soc/soc-card.c
-@@ -97,8 +97,15 @@ static void snd_soc_card_resume_init(struct snd_soc_card *card)
- 	/* deferred resume work */
- 	INIT_WORK(&card->deferred_resume_work, snd_soc_card_resume_deferred);
+diff --git a/drivers/gpu/drm/drm_mipi_dbi.c b/drivers/gpu/drm/drm_mipi_dbi.c
+index 25cf04d029f7..f6b081582b1e 100644
+--- a/drivers/gpu/drm/drm_mipi_dbi.c
++++ b/drivers/gpu/drm/drm_mipi_dbi.c
+@@ -253,21 +253,25 @@ int mipi_dbi_buf_copy(void *dst, struct iosys_map *src, struct drm_framebuffer *
  }
+ EXPORT_SYMBOL(mipi_dbi_buf_copy);
+ 
+-static void mipi_dbi_set_window_address(struct mipi_dbi_dev *dbidev,
+-					unsigned int xs, unsigned int xe,
+-					unsigned int ys, unsigned int ye)
++static int mipi_dbi_set_window_address(struct mipi_dbi_dev *dbidev,
++				       unsigned int xs, unsigned int xe,
++				       unsigned int ys, unsigned int ye)
+ {
+ 	struct mipi_dbi *dbi = &dbidev->dbi;
++	int ret;
+ 
+ 	xs += dbidev->left_offset;
+ 	xe += dbidev->left_offset;
+ 	ys += dbidev->top_offset;
+ 	ye += dbidev->top_offset;
+ 
+-	mipi_dbi_command(dbi, MIPI_DCS_SET_COLUMN_ADDRESS, (xs >> 8) & 0xff,
+-			 xs & 0xff, (xe >> 8) & 0xff, xe & 0xff);
+-	mipi_dbi_command(dbi, MIPI_DCS_SET_PAGE_ADDRESS, (ys >> 8) & 0xff,
+-			 ys & 0xff, (ye >> 8) & 0xff, ye & 0xff);
++	ret = mipi_dbi_command(dbi, MIPI_DCS_SET_COLUMN_ADDRESS, (xs >> 8) & 0xff,
++			       xs & 0xff, (xe >> 8) & 0xff, xe & 0xff);
++	if (ret)
++		return ret;
 +
-+static void snd_soc_card_resume_finish(struct snd_soc_card *card)
-+{
-+	flush_work(&card->deferred_resume_work);
-+	disable_work_sync(&card->deferred_resume_work);
-+}
- #else
- static inline void snd_soc_card_resume_init(struct snd_soc_card *card) { }
-+static inline void snd_soc_card_resume_finish(struct snd_soc_card *card) { }
- #endif /* CONFIG_PM_SLEEP */
++	return mipi_dbi_command(dbi, MIPI_DCS_SET_PAGE_ADDRESS, (ys >> 8) & 0xff,
++				ys & 0xff, (ye >> 8) & 0xff, ye & 0xff);
+ }
  
- static void snd_soc_card_fill_dummy_dai(struct snd_soc_card *card)
-@@ -893,6 +900,13 @@ void snd_soc_card_unbind(struct snd_soc_card *card, bool reuse)
- 	if (snd_soc_card_is_instantiated(card)) {
- 		card->instantiated = false;
+ static void mipi_dbi_fb_dirty(struct iosys_map *src, struct drm_framebuffer *fb,
+@@ -298,8 +302,10 @@ static void mipi_dbi_fb_dirty(struct iosys_map *src, struct drm_framebuffer *fb,
+ 		tr = src->vaddr; /* TODO: Use mapping abstraction properly */
+ 	}
  
-+		/*
-+		 * Let pending resume work finish, so that the components are
-+		 * resumed, and keep snd_soc_resume() from queueing it again
-+		 * before tearing down the card and its components.
-+		 */
-+		snd_soc_card_resume_finish(card);
+-	mipi_dbi_set_window_address(dbidev, rect->x1, rect->x2 - 1, rect->y1,
+-				    rect->y2 - 1);
++	ret = mipi_dbi_set_window_address(dbidev, rect->x1, rect->x2 - 1,
++					  rect->y1, rect->y2 - 1);
++	if (ret)
++		goto err_msg;
+ 
+ 	if (fb->format->format == DRM_FORMAT_XRGB8888)
+ 		dst_format = drm_format_info(dbidev->pixel_format);
+@@ -404,7 +410,7 @@ static void mipi_dbi_blank(struct mipi_dbi_dev *dbidev)
+ 	struct mipi_dbi *dbi = &dbidev->dbi;
+ 	const struct drm_format_info *dst_format;
+ 	size_t len;
+-	int idx;
++	int idx, ret;
+ 
+ 	if (!drm_dev_enter(drm, &idx))
+ 		return;
+@@ -414,9 +420,15 @@ static void mipi_dbi_blank(struct mipi_dbi_dev *dbidev)
+ 
+ 	memset(dbidev->tx_buf, 0, len);
+ 
+-	mipi_dbi_set_window_address(dbidev, 0, width - 1, 0, height - 1);
+-	mipi_dbi_command_buf(dbi, MIPI_DCS_WRITE_MEMORY_START,
+-			     (u8 *)dbidev->tx_buf, len);
++	ret = mipi_dbi_set_window_address(dbidev, 0, width - 1, 0, height - 1);
++	if (ret)
++		goto out;
 +
- 		snd_soc_remove_device_links(card);
++	ret = mipi_dbi_command_buf(dbi, MIPI_DCS_WRITE_MEMORY_START,
++				   (u8 *)dbidev->tx_buf, len);
++	if (ret)
++		drm_err_ratelimited(drm, "Failed to blank display: %d\n", ret);
++out:
  
- 		snd_soc_card_cleanup_resources(card);
+ 	drm_dev_exit(idx);
+ }
 
-
+-- 
+2.53.0
 
 
