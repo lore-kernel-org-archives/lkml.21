@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797117871;
-	b=4pZX/wQngmtz2ejAqIvVcRIAIUMAqX1YaQahxY+qXRysx4IazfrS798Quo+D7+ikVcGQ
-	 vyoW8rdiTz5Db2fDj818mC5O78F+DKgEwqirN4eW9bO0aEkoEcA8L4wH+KCcomm7k9PHG
-	 zmLZ5WtijbV70Bmb5QT9h8nYC08n0St3J5vImjtdZ+fXL/C7VkEJunW6N7i0xB6GCjc9Q
-	 foBpECwmNfMn9gna/tsxa63CiFUxiAmS5wfmKy+FguoabHjLbGw6URHTHSr9ARMHvEUrb
-	 3jDnjYcHhOFJyV/fq1DJGybv/swPtRaTYiLRuIH8Qv5PGDAP3Qxsp/rZYCKlReGRs7w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797117871;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Bd03oK8xDuF0iHW+VJBAN3P6TJ1XPV9ZgBjWVrKMi4w=;
-	b=cuZu61QxXssDclZxpfBloDbgmmfcNpjqWHiRNfuVEWF1acu1OHUQj96xxtYPS5m/CnUJ
-	 YygbhzhjQpiDXAqA0UQRRYjK/Gg482olTasrAcHtTo5wAkQf3Phj6YuTu/Bl2LcMua/FH
-	 UukjKXRv6fvoC360QFEKTL5bXMauuMCiLapUw0gtGhJZ058FP0vYv7tmTgDp6J2IRARlD
-	 uZEu6UQKd/CsM7xXNC03LRHO9xz1NQ7mBycjvj4O+I4j0msJdtXeZU6QZTlAEPRUI+yUw
-	 3wQz7NeAzCNG6K5h45ydvE2l1cnHSaVGwQseE/XYWKfhx13ikC7KC0yPERWNOgVXLHQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=googlemail.com;
-	spf=pass smtp.mailfrom=googlemail.com;
-	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=sKuPqjOS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797117887;
+	b=wRvji83Bldl6hvn4Ql4SfZ2Kgk8GuLTKoimB6AK03A18jLgf5cgqo31QbWPYBhDCJhXr
+	 wqDbB7Ueu92ri4wLciLNuIebD3hWoYP+L30sCnjI0eh32Q2F0E9Q/JxY80YxPgY2kF47B
+	 wNXMSWd8/VoaYyhwZx6gQMd06OrFTZ2dv9N2WIJCjWlhZlhVkHXA/IgWlh0iCP4lA6W+5
+	 IQPOwb2MRyz7k6yDitW4ncmNT+shcqBJGd6tZGQkCUfZ/Wv+9eEBUxS8WsK7uKDnGmH36
+	 3Rg84FJlt/y5nVKwriMcB/2usrufguJx7aapMQi4S3w+VWbJqsdMQxYZM05WWmf4bTw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797117887;
+	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
+	 Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=900GxOUaDLoY98Fa+rPHpl818x/uJYi1wzXxoPZxH9g=;
+	b=piNbgjjVgZDVRa7+6LkrRzqYKIUqS1NWdcXzF2pXY+rj2OAsydHFZN9fSAtQAYuAs9tR
+	 Hvh6ikV98wi6jckjGahZyg5t+AZm6ArVpitfFHIp6iayQfZRrEIKvHnYNfl0S+hiy2dK5
+	 KMqz+ek2sd7aRZZizriiF5gXhCfCK0HsSE42JPlAi3RFdqZ11xXEPkK3DJEQZpZZIxVSX
+	 HGrl5WtGGIgmD32l4vIhnIa8aulTymPi8c1GXkVWPyCB4mf3JyUSS45YIYjnw857+2uTc
+	 CvLKtsy+4qEOzOToO9mS0cAa5Fb31Cldg6elH+VkT74cZtnDUEwShNCBZ0xWq0/wSgQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OiMvhBDb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 807EF606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 23:24:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 807EF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90540606A31D;
+	Sat, 12 Dec 2026 23:24:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=sKuPqjOS
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b2d14968c9so17528537b3.0
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 15:24:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797117869; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ooZMKwL8FBREXsls4QrKBKXTlxlT+xIAAdugOs71IsUM3PdHlUOLShMp4PtPVcjgeB
-         rtr2/Apxw7TNbZgtWlr/GZHvmMpZrtB7Qglki/udGBHCKo0DJJlfehkb0kcGCmAkyVIK
-         UaSzlVPnjK6w03WNdM3i7NXdxMlUeXLK/cPuTwaKNQZ8A3TLGJLW5fJWVJDXaBzYd0j9
-         XXAC3aHIrmDyn3puBhkS+q1bvm88dmN49cnd6V9Nq7cX11V0ZIU7bctWTkyMDf2DDqy/
-         jsmdQPfkwIFWren+PPqQjrjorVAIcCY3cuDswt43rhTz4vxJZiX9a0QbCdf1uYDlae9c
-         1EFA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Bd03oK8xDuF0iHW+VJBAN3P6TJ1XPV9ZgBjWVrKMi4w=;
-        fh=KB00JHXW1OfG1JfpuEW5RCXBFL5RRGZt55Fgm8A1gdw=;
-        b=a/n3ZGWC7ZGLnyAuqniwmxImI73Vb/Gbh39oC5L13yRHIRDFD5QkbMTWLxBEtfNhRs
-         XEiqPmhXflt4ffjbf15e7SiTW/Xh2B0PE5Sxcj7HCT0wfOd6T8JTVmy9rK7i4CDiuHxm
-         ju53AoIK93IswJ7OitDS58S6FYe5wSu1vVXvz0r766TVllU9RitTftD7RW2rm3AKY+JI
-         lOMQN23q8YI5jaGsWSCgLVjE1tCe3H9W49N+kkicIhdhu1BdYebinC2m02j134OH1PaO
-         RTRQgTRlNX18rKWXlnnI2hrIBhmJ7HuG+rDzgTY4NKqQZbxtUXuw4K5JYj79U4uf1Gx3
-         wgig==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=googlemail.com; s=20260707; t=1797117869; x=1797722669; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Bd03oK8xDuF0iHW+VJBAN3P6TJ1XPV9ZgBjWVrKMi4w=;
-        b=sKuPqjOSfP1ofk50HrxZhrJBrmZmsfM70HjPiT6CEH56nvYzPEZ5NbVUfdy2fnF/FG
-         Ah6C1xj0cYPCbJxWMbtV0wXu+6MtFipBNFELvByD0YXYBDxkq5/8mg1bpZJjOJm8RJjc
-         MpTW3Rpq/UlgHtfGdXoRGs2qT2uTLp5mY+yPo+OSPl2FWf8+BdEQHW6Wfvy/PrAxSrFR
-         34UpwZXNzSyheKxAjdsFFxxoG1T42E9r0eNRVZeGa+E4k2Sf+5kAa5OqKIi16KVX+Yzw
-         G5ZsSHmGaUGzKnVzvUk4q+B5B7h3A8dtKIlR7KuTZdl9LP+xNxHqTfIDZduk5pXtr/CP
-         7jMg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797117869; x=1797722669;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Bd03oK8xDuF0iHW+VJBAN3P6TJ1XPV9ZgBjWVrKMi4w=;
-        b=1OhGsLyg6/MFYy5tJr9E1jYtaEk1Ky142VkOLXJ91vo9pYRtGcNjy6W7muuKmFulg6
-         ALUhT0iJguITEbC2+/hbcyFNXqeEpB/RY95aDDXRr/eeCjUU+Ue4KzUweI+gEZN9s6aW
-         O4ejigQ75vrGn98Y/PaiMDvw+tpNMZPyKIiCFPvOPcDZHt/7xi9n6/pWNpt2m99W5+wD
-         ZDInJu/arJxp5Nyq67BVk59akBc4OGLN3hdYV3mHdUCCTcffGCIPByjidOYobDKC8RSr
-         QbFkcT2bzo8Re1AP8V+ARnJLnRg5STy7P5G+clan4EHgcaU8hJwAxxHCi3BSsMwE9AxS
-         N0Kw==
-X-Forwarded-Encrypted: i=1; AL+hErGCnq0hQ3zf5n7HBUvYDigbCMhkA/FY1K8ALdnbG7Z+LAgZlTLhp8E8iIC8uQXNCJlN3H8GZNPYIZGAGjI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG7ZiXahutMzmgMhL8Hk7KHt+9o+VykZhbpx0qeMgVZLc3CAPuQ
-	D3a9J/0Gc43MvwnXWcZbZFyeyUjrNyc2ERzBLL5O+NmmiIevuNl0LArVDLD7dLr7BUq5ra6zwWc
-	YGvZiXsJretF0vvDhhsQzA7Dm5NYUEEo=
-X-Gm-Gg: AZFdTZcjmut901QB0dMls0WUADswSQ7Pxt3ClX0fN7jpT2dlNs5ntre+ntMVhYzsVpl
-	nAUjSSZ/gomyG3rYkMo7T/XR+VLvTJd2a8oHccXLnEdC1s83rIxOA1n3mY/ocnlXPkqjwsCdmM0
-	KdqNRLFsNvdukCntOP3/qtxJbyDx/zvtgrrNJro4Ef9nD0yzx/rr+gjYj2st3f9aVq2Xv72dTQ7
-	/FA8HVMhvS4UCQa/DwfV1dSoBSYAN9RM1sjJqWxZL2nwIXU57YmrBhlN11VrtUlClAt/RWe+Oe8
-	Yup6YlyNT074qaFQKowcR/LJYdQqgR3x3ZqPox/fWhJu2QbnSCwMc6cV4E1/8HkgDLR4rsAYZZe
-	OBrf+nibbQmUft/9BTgjLz/CeDGww0IO2AM368FlOB0R1Y8NNEWYmfMVlKi87283w7plfAw==
-X-Received: by 2002:a05:690c:86:b0:8b4:d0ea:ca9d with SMTP id
- 00721157ae682-8b77757369emr5032917b3.25.1797117869335; Sat, 12 Dec 2026
- 15:24:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OiMvhBDb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A6241F01562;
+	Sat, 12 Dec 2026 23:24:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797117887;
+	bh=900GxOUaDLoY98Fa+rPHpl818x/uJYi1wzXxoPZxH9g=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=OiMvhBDbNMrPUbD1kEasV6argp7Cm86W0xHHCzIIUQXciJPMCZGGOoVSfwLKAdVlS
+	 LhSCPzNTzsm/7zSFvSi9tO+wWK2ZmxTOiEhuCzGgfbB2022DVXHZNQIhRj9laYzZjq
+	 ePj7u4g+1i6CdfadNTZOMeAsEARz9DEEnI/RaNCyalARV6NGC2fuaIDTIrfxceORwJ
+	 vZdvC9ZSC1vp0x4VdU5BkTgqh5o8DsYflwqbhYnNG5nxKYhE8ACuHBZ4LnRlyCvXIQ
+	 ZQ5cSN8t8JvA5uKI5esq4yGpo5LY7yc66jBQeU9Mdb1Cag82Cbn7nyfU/pNHSTtMjr
+	 NJ0/9G27VXrcQ==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 2949537CB403;
+	Sat, 12 Dec 2026 23:24:45 +0000 (GMT)
+From: Mark Brown <broonie@kernel.org>
+To: linux-spi@vger.kernel.org, Kamal Dasu <kamal.dasu@broadcom.com>, 
+ Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: bcm-kernel-feedback-list@broadcom.com, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261211091746.554464-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261211091746.554464-1-yuanfuxie@stu.pku.edu.cn>
+Subject: Re: [PATCH] spi: bcm-qspi: initialize completions and dev_ids
+ before requesting IRQs
+Message-Id: <179701094587.1909172.6760073581343647419.b4-ty@b4>
+Date: Fri, 11 Dec 2026 17:42:25 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,36 +64,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130130746.79597-1-hppiscas@163.com>
-In-Reply-To: <20261130130746.79597-1-hppiscas@163.com>
-From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Date: Sun, 13 Dec 2026 00:24:18 +0100
-X-Gm-Features: Aa3M54o4T_nK_XXZVdFKHUPvC7__uEE8sbJOrjs5VoTWCB44qccxH6lRqEEle-s
-Message-ID: <CAFBinCDKt5px_Ot+X6VhtcTozmVjQKV4FJhWA7DGPkHmXZxhAQ@mail.gmail.com>
-Subject: Re: [PATCH] mmc: meson-mx-sdhc: select REGMAP_MMIO
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: ulfh@kernel.org, neil.armstrong@linaro.org, khilman@baylibre.com, 
-	jbrunet@baylibre.com, linux-mmc@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1156; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=C0jB52WTaygI8G3HkVkbicY7N0K3JcvQsRMC+Bf3bdY=;
+ b=kA0DAAoWL+9zsLPQOIkByyZiAGsd173IqizPgT1PkyhVQ1IYX77i2uooSJvkaJkxbInli52TQ
+ Ih1BAAWCgAdFiEEXmoL6X9066wOwaGGL+9zsLPQOIkFAmsd170ACgkQL+9zsLPQOIliBAD+IBDR
+ zH6TTryXXbWhvYvktrsOcDRKaPKHHlg7i2JKaAkBAMddQCH8kENP2Iw7a0wgP/umnWelcAPB1wQ
+ I6uVCAsMB
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Mon, Nov 30, 2026 at 2:08=E2=80=AFPM Pengpeng Hou <hppiscas@163.com> wro=
-te:
->
-> meson-mx-sdhc-mmc.c initializes an MMIO regmap using
-> devm_regmap_init_mmio(), but MMC_MESON_MX_SDHC does not select
-> REGMAP_MMIO. The driver can therefore be enabled without the
-> required register-transport implementation and fail to build.
->
-> Select REGMAP_MMIO so the backend is enabled at the linkage level
-> required by this consumer, rather than relying on another driver to
-> pull it in.
->
-> The issue was found by our static-analysis tool and manually reviewed.
->
-> Fixes: e4bf1b0970ef ("mmc: host: meson-mx-sdhc: new driver for the Amlogi=
-c Meson SDHC host")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
-Reviewed-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+On Fri, 11 Dec 2026 17:17:45 +0800, Yuanfu Xie wrote:
+> spi: bcm-qspi: initialize completions and dev_ids before requesting IRQs
+
+Applied to
+
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
+
+Thanks!
+
+[1/1] spi: bcm-qspi: initialize completions and dev_ids before requesting IRQs
+      https://git.kernel.org/broonie/spi/c/3f3df7f4d96b
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
