@@ -1,54 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796955853;
-	b=GrdPqzwTk3aAhXDwqbd7U/bSZSKHlk+VkioKx5aPusAJjME0ZXwfoL7T2N+PkmeRPPHz
-	 tKP7wirjzXSBtnBIhiBoGF5JNl/rViVx5VeiALGlukj+J6h8V7TFE1TC24sJJ7MJh6QaX
-	 wXpLRMV/ecDA5U0gAyptCJz85YxXkUn/9JwzY/CHJt+1bqEq8PWXzC6TZSsxTS//AgP27
-	 2mtarDXImZuySVJDpiVGLW1r+e6ya3W3d4GJky6jj7tGYL9bMb8JEbUt96+SRW0dxkZ3W
-	 i2I/LuLKREuvrKsqgIBVeqE5lUVkfCtqrngMh5/w8zE1iredeuC1gG7wBaFdQJKfqUw==
+	t=1796955855;
+	b=Vs3B3blkIGzKdtoRAQIZRkKYZRKVS/QXKggmXMRAIwJqop7cJaGhFldC4Q5aHz/B7PN4
+	 jJx4hJ4Q91DFTQS++jXRZFwiAEBEZUj4Un5MIdcWsabL3yaxi4M8c/f7nn0FoQriGG9+E
+	 7DVhSkJ+wC5F+l5wvZ0Y6kpxkapxkTuXn+na88fv1Vkle5hW0xCyIjk5r4yYO2bgkOOos
+	 PMCZRswp7Z5dpk9Vloxjnv2yWHs6s29Zp2bea2KHneTr3YOly1/G0urNZeYM3sOWwS89W
+	 2U9fZnyRiLqZWM8fxgMzqh8YBAqeY4R3MHSd7iTgnCiTLlFOky4NDEh06J6fvmACq9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796955853;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=ajDPi9TeydM9d+m22Pvarr8lXvUoJezQDDhwzWxBPU0=;
-	b=B+6Dgcx3gXH85m1VPvtk2EYXyxXBx0RHpn6cpSYWyWRJK2daB1HMZX9TGQExci08v1hW
-	 m75fN2ZrIhJUTnY8X8DhwBiGoZ7/u3/5Rlc/s0bYRPhOzr1nRvYTbRZ4phRPWq9zTEXjB
-	 ICCR5wpz2aLCgMpSGCDd7rHgi0mURjt42USaNOwcw78wDylnpWo35wJm1D5gn1zUttwwE
-	 kHk5TAc/xaQCONyT1uozF0iNghMRDaCisYh0kaZ9LjrWIXqjn4w1y6RtAtQsmfi9d6RL6
-	 id1Giqm60Fixaq+PFTgcH+RIZM6xeuDkDwa7qHhzKnj0FE1oxGkV3gwX3CdUIs7LVTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796955855;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ALfu+9nsM/PJIadcSu6OrNl4CytNU/ZEUqDOvjCjGzc=;
+	b=atDvIHhkHjP2XtHLE5NHPdB/Ww15eGKdktlxPdlVBYksIJERWEa2mjCHwTOjoHBcg9iW
+	 1u1Zk+ZkPbqZIq4AizMdgXnpllS9CNTVD1M2fwRgl1GA4367Pw8U/4J6fDqpEVT4BlBIM
+	 Wc7sVA4KqF/hb/1aYKE10hZHX6WmtjghMyKbPzvMNnKeTto4PXu+fwBvr7vqhczymNzV/
+	 zSDUgMxUEgh6SDQkLUhUinzVX1GPKvBJntdbUsq5DyrjQ+tQwAQQH3DSsB7xVI0+IwOW/
+	 j1BODl9uW8UdiBBlRIGzpR9tStXlhIHFKPE8CtOZfvxMjCguT4NtK5uBIE6traLFogA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tj0X8xLK;
-	arc=none smtp.remote-ip=95.215.58.39
-Received: from mta1.migadu.com (out-39.mta1.migadu.com [95.215.58.39])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HB9DI+HX;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2795A606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:24:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2795A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD06A606A338
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:24:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD06A606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tj0X8xLK
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=qRUm4RBuWeACJBe4JRhwzXr6FPE9jBamyjvv3rtURKk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796955851; v=1; x=1797560651;
- b=tj0X8xLK3kJyuL18zOooD5uhkrTv2LhY9TfwcWs1tJl1gN83B/rwiLRG+t+m01SiGgCFKyOD
- aLoi3oht0OyA7ZYzJOufnERigNWiDr6cCAqfI8VGaekTyGolDKPYZAStFWXsEVvwdESboi5cuZO
- /l/Iw5lkNmQa4pVZAck02gI0=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2a4f5f9aa6d96b17;
-	Fri, 11 Dec 2026 02:24:11 +0000
-X-Mizu-Trace-ID: 2a4f5f9aa6d96b17
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HB9DI+HX
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so1059753c88.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:24:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796955854; x=1797560654; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ALfu+9nsM/PJIadcSu6OrNl4CytNU/ZEUqDOvjCjGzc=;
+        b=HB9DI+HXskoLLimks1N4Qhy+WGerj+H3JVdSpsYJGs+lDZk5pVMg1nK3KIIP41b43I
+         iQiRJmiW5XnYgmagMIsG//BvzBm9G3+gG5Q5deE4Bfa9BzK0k8MHfPYvvFXGv4pY/xni
+         jwsyvoqLf0Gfto644RLdcF6a5WoyVRY/juufO3ytU/BKATRxltP3eXCeip54ssY0a+dl
+         79xZC26uRwpO66yQ9TVT9RLhAIQMR0//6lqqkUb7Yfrs9SKJHXffNNyjyXl5xceu+pQO
+         t+/VZ3fgjNFVC0GrVArOTUHrp9h9yBu173089CKveaCWEkWziiNPLdOpM/+xJulQF64E
+         tKiQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796955854; x=1797560654;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ALfu+9nsM/PJIadcSu6OrNl4CytNU/ZEUqDOvjCjGzc=;
+        b=VdIBJzjahd/gzj8ZRgM5VPrnAffIUEzlkRKpHemA0n/fy3EFBT9dutRPHDd8pXhoNK
+         G8b9TfX728GTN8WzLennLfr67rXRizSj3hVtOY5YUOCaWzT3ZyAlyKaY8M512wNOCOtt
+         Y5uzv7KWkVxzaK9cArXkfS1mufATHXE8xeo50jDKYcY5X5Mig1kkvmUXy/nf31D/VzDA
+         FrMcX9EFPqS7yCTYmm1aey5SFwj0AaRGylLbl9bXVKCgReOubUNgZkVi4E7fghXH0CKn
+         JZpPJ7cK73q9qDY2UXu7T8KSS7p1g+t8ylfcy7Q7z48RXXHWc1TDH45I362PfWcSowx2
+         ov5w==
+X-Forwarded-Encrypted: i=1; AL+hErHsuyCQmGW6oCieZZBm4w7rkdhpBgwZV3xHbsngWSdRzNzmzetsJut059Df8lhX8cTfcsk5JhmYngRDgOs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Ov2VhTZNCTumaolnskuHG/9Rdq58GLB46iKUzUICDOpUsKdSA
+	Rl7aLS9dLMryM9lzPMlWySAKAND4cvmtIL0QdGxr0qCocXz50/PzMOj+
+X-Gm-Gg: AZFdTZcSMfPIsLFk0F1+fkJcYF6QrjLICC3jCvv4er10Msam5tzJbfdM00k5mldt+RX
+	Q/2kWPw31VpQcVRPtQ8Pb9OfpDYnVPyRoz3WJzcehZH40pO9oUVZnVKkyS4Xhvmelz9D6Y1iYuR
+	QUB1f564dvuQjXI4ruSyZ/8cRmVMddub8XyZ9JAYzq7t+l73ZLD0sU5QsRwbxfBV1tMM9zYFLcg
+	q1isDBCwnhYonUHCVaMGSGroW6U9kma2ApUEFfOipOac7czANzGe2hxBKooYyXBE5+7+zjnip4c
+	yU54IsjWlmv8MfMN9GRnfH7chcNEMqb/2XtrKEBoRkuRFJ/JxziHzaRqnpRRLZQ/Zh2KC1yBnM+
+	FNWILQ39kn/3wOf5v0N5qrrd/EpMOexccjMhHQi2ppq9YO/UEg2CT73WL+REfHSmN/PiPcwpQWU
+	0rSLqSnSAYXIRpu7wUb+WqoaajeG47nITQQksRz7rf+k4i6mJXELh3WRxX7cObvA082Shnej7Xo
+	0azdCudQW5xoJC+gV3/Vgb/+R3m0/BELOAhvrnAEDn9MBlFgHvtXxslrXNyIf4GIkMZGSDQ44J4
+	jciHmYuW6Vl1IqbT52lqg1w+RcJ7todCSUFNLHiUUqoKHW4=
+X-Received: by 2002:a05:701b:418a:10b0:1b5:c353:7f00 with SMTP id a92af1059eb24-1b614dc9af9mr1196735c88.20.1796955853976;
+        Thu, 10 Dec 2026 18:24:13 -0800 (PST)
+Received: from debian.prasanth ([103.183.205.154])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618bef356sm655142c88.4.2026.12.10.18.24.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 18:24:13 -0800 (PST)
+From: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
+To: andrew@codeconstruct.com.au,
+	neal_liu@aspeedtech.com,
+	srini@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: joel@jms.id.au,
+	ryan_chen@aspeedtech.com,
+	billy_tsai@aspeedtech.com,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-aspeed@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	llvm@lists.linux.dev,
+	nathan@kernel.org,
+	ndesaulniers@google.com,
+	morbo@google.com,
+	justinstitt@google.com
+Subject: [PATCH v5 2/2] nvmem: aspeed: Add read-only AST2600 OTP support
+Date: Fri, 11 Dec 2026 07:52:27 +0530
+Message-ID: <20261211022228.124778-3-prasanth.padarthi10@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261211022228.124778-1-prasanth.padarthi10@gmail.com>
+References: <20261211022228.124778-1-prasanth.padarthi10@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,51 +111,412 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2 0/4] selftests: cgroup: fix error handling in
- test_memcontrol
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261210173816.eb13aca920d4051e2ef3cb43@linux-foundation.org>
-Date: Fri, 11 Dec 2026 10:23:52 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Hongfu Li <hongfu.li@linux.dev>,
- Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Tejun Heo <tj@kernel.org>,
- =?utf-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
- Shuah Khan <shuah@kernel.org>,
- Mike Rapoport <rppt@linux.vnet.ibm.com>,
- Haifeng Xu <haifeng.xu@shopee.com>,
- cgroups@vger.kernel.org,
- linux-mm@kvack.org,
- linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Hongfu Li <lihongfu@kylinos.cn>
-Content-Transfer-Encoding: 7bit
-Message-Id: <20E268E2-B75D-4ED4-B27F-24311325F440@linux.dev>
-References: <20261211-for-selftests-cgroup-v2-0-2b322c75c4d8@kylinos.cn>
- <20261210173816.eb13aca920d4051e2ef3cb43@linux-foundation.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
+AST2600's secure boot controller provides an 8-KiB OTP data region through
+paired-word commands rather than memory-mapped storage. Expose permitted
+words through NVMEM for privileged userspace bring-up diagnostics, which
+compare raw OTP offsets with reference reads; no named cells are required
+by this consumer.
 
+Earlier firmware may leave the OTP macro in programming mode, so Linux
+must establish read mode before using it. Programming protection does not
+prevent reads, but the configured secure prefix and SEC54 restrict the
+readable region. Snapshot the larger of the CONF0 and SEC54 prefixes at
+probe and register it as a zero-filled NVMEM keepout. This includes read
+restrictions already established by firmware without checking SEC54 on
+every read. The driver never changes SEC54 and assumes its value remains
+unchanged while the provider is registered.
 
-> On Dec 11, 2026, at 09:38, Andrew Morton <akpm@linux-foundation.org> wrote:
-> 
-> On Fri, 11 Dec 2026 09:23:58 +0800 Hongfu Li <hongfu.li@linux.dev> wrote:
-> 
->> This series fixes error-handling bugs in test_memcontrol.c. When a
->> read or a syscall fails, the error is lost and the test reports a
->> pass, hangs instead of failing, or fails for the wrong reason.
-> 
-> I see no problem here ;)
-> 
-> Thanks, nice easy little fixups.  Added.
-> 
->> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-> 
-> Does this guy ever sleep?
+SEC00 relocking does not cancel a running command. Since there is no
+documented safe retry after a timeout, stop issuing commands rather than
+risk overlapping an outstanding operation. Normal reads take less than
+1 us; the 100-ms bound is deliberately generous, not a specified maximum.
 
-No, He's a daemon :)
+The read sequence is adapted from ASPEED's downstream driver.
+
+Link: https://github.com/AspeedTech-BMC/linux/blob/769f62b7baa84d6998723b0ea60280e380183553/drivers/soc/aspeed/ast2600-otp.c
+Link: https://lore.kernel.org/linux-aspeed/KL1PR0601MB3986A356BD06F98D0FF9AD5E80792@KL1PR0601MB3986.apcprd06.prod.outlook.com/
+
+Co-developed-by: Neal Liu <neal_liu@aspeedtech.com>
+Signed-off-by: Neal Liu <neal_liu@aspeedtech.com>
+Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
+---
+Changes since v4:
+- Use readl_poll_timeout(), delaying the first sample only after commands.
+- Reject odd hardware pair addresses and validate spans in read_data().
+- Serialize initialization with the mutex, release it before registration,
+  annotate the helper locking contracts and enable context analysis.
+- Inline the initialization helper and guard against latched failures.
+- Use devm_kzalloc_obj() and remove the runtime SEC00 relock readback.
+- Snapshot max(CONF0, SEC54) at probe for the NVMEM keepout, replacing
+  the per-read SEC54 check. External changes after probe are not tracked.
+
+Host tests execute the driver helpers and the NVMEM keepout splitter with
+simulated MMIO: 8192 probe-range cases, filler and boundary splitting,
+permitted reads, invalid spans, and timeout latching/cleanup passed under
+UBSan. These do not establish the hardware response to protected reads.
+The v5 ARM W=1 zImage build and FIT packaging completed. On B650D4U,
+the submitter reported exit status 0 for repeated reads, cross-pair and
+final-pair comparisons, 40 concurrent reads and a saved vendor-reference
+fingerprint comparison of bytes 8172..8183. The running kernel suffix was
+-otp-v5-a30f2ecf4825, matching the driver source hash.
+Nonzero SEC54 and protected-read hardware cases, induced stalls and
+Clang context analysis remain untested.
+
+diff --git a/drivers/nvmem/Kconfig b/drivers/nvmem/Kconfig
+index d2f5bb2..65f6a88 100644
+--- a/drivers/nvmem/Kconfig
++++ b/drivers/nvmem/Kconfig
+@@ -164,6 +164,19 @@ config NVMEM_APPLE_SPMI
+ 	  This driver can also be built as a module. If so, the module
+ 	  will be called apple-nvmem-spmi.
+ 
++config NVMEM_ASPEED_OTP
++	tristate "ASPEED OTP support"
++	depends on ARCH_ASPEED || COMPILE_TEST
++	depends on HAS_IOMEM
++	help
++	  Say Y here to enable read-only access to the OTP data region
++	  on ASPEED AST2600 BMCs through the NVMEM interface.
++
++	  This driver can also be built as a module. If so, the module
++	  will be called nvmem-aspeed-otp.
++
++	  If unsure, say N.
++
+ config NVMEM_BCM_OCOTP
+ 	tristate "Broadcom On-Chip OTP Controller support"
+ 	depends on ARCH_BCM_IPROC || COMPILE_TEST
+diff --git a/drivers/nvmem/Makefile b/drivers/nvmem/Makefile
+index 5e70bad..ca62940 100644
+--- a/drivers/nvmem/Makefile
++++ b/drivers/nvmem/Makefile
+@@ -23,6 +23,8 @@ obj-$(CONFIG_NVMEM_APPLE_EFUSES)	+= nvmem-apple-efuses.o
+ nvmem-apple-efuses-y 			:= apple-efuses.o
+ obj-$(CONFIG_NVMEM_APPLE_SPMI)		+= apple_nvmem_spmi.o
+ apple_nvmem_spmi-y			:= apple-spmi-nvmem.o
++obj-$(CONFIG_NVMEM_ASPEED_OTP)	+= nvmem-aspeed-otp.o
++CONTEXT_ANALYSIS_nvmem-aspeed-otp.o := y
+ obj-$(CONFIG_NVMEM_BCM_OCOTP)		+= nvmem-bcm-ocotp.o
+ nvmem-bcm-ocotp-y			:= bcm-ocotp.o
+ obj-$(CONFIG_NVMEM_BRCM_NVRAM)		+= nvmem_brcm_nvram.o
+diff --git a/drivers/nvmem/nvmem-aspeed-otp.c b/drivers/nvmem/nvmem-aspeed-otp.c
+new file mode 100644
+index 0000000..64acb8af6fc1
+--- /dev/null
++++ b/drivers/nvmem/nvmem-aspeed-otp.c
+@@ -0,0 +1,310 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright (C) ASPEED Technology Inc.
++ *
++ * ASPEED AST2600 OTP Controller driver
++ */
++
++#include <linux/bitfield.h>
++#include <linux/cleanup.h>
++#include <linux/delay.h>
++#include <linux/io.h>
++#include <linux/iopoll.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/nvmem-provider.h>
++#include <linux/platform_device.h>
++#include <linux/unaligned.h>
++
++#define AST2600_OTP_PROTECT_KEY		0x00
++#define  AST2600_OTP_UNLOCK_KEY		0x349fe38a
++#define AST2600_OTP_CMD			0x04
++#define  AST2600_OTP_CMD_READ		0x23b1e361
++#define  AST2600_OTP_CMD_WRITE_MODE	0x23b1e362
++#define AST2600_OTP_ADDR			0x10
++#define AST2600_OTP_STATUS		0x14
++#define  AST2600_OTP_STATUS_DONE		GENMASK(2, 1)
++#define AST2600_OTP_COMPARE_1		0x20
++#define AST2600_OTP_COMPARE_2		0x24
++#define AST2600_OTP_EXTRA_READ_PROTECT	0x54
++#define  AST2600_OTP_EXTRA_READ_RANGE	GENMASK(5, 0)
++
++/* OTP macro addresses selected through AST2600_OTP_ADDR, not MMIO offsets. */
++#define AST2600_OTP_CONF0_ADDR		0x800
++#define  AST2600_OTP_CONF0_SEC_SIZE	GENMASK(21, 16)
++#define AST2600_OTP_MR			0x1000
++#define AST2600_OTP_MRA			0x3000
++#define AST2600_OTP_MRB			0x5000
++
++/* Normal reads take less than 1 us; allow a generous bounded wait. */
++#define AST2600_OTP_TIMEOUT_US		100000
++#define AST2600_OTP_DATA_WORDS		0x800
++#define AST2600_OTP_SIZE			(AST2600_OTP_DATA_WORDS * sizeof(u32))
++#define AST2600_OTP_SEC_SIZE_UNIT		(32 * sizeof(u32))
++
++struct aspeed_otp {
++	struct device *dev;
++	void __iomem *base;
++	/* Serialize the complete unlock, read and relock sequence. */
++	struct mutex lock;
++	struct nvmem_keepout secure_keepout;
++	bool failed __guarded_by(&lock);
++};
++
++static int aspeed_otp_unlock(struct aspeed_otp *priv)
++	__must_hold(&priv->lock)
++{
++	writel(AST2600_OTP_UNLOCK_KEY, priv->base + AST2600_OTP_PROTECT_KEY);
++	if (readl(priv->base + AST2600_OTP_PROTECT_KEY) != 1)
++		return -EIO;
++
++	return 0;
++}
++
++static void aspeed_otp_lock(struct aspeed_otp *priv)
++	__must_hold(&priv->lock)
++{
++	writel(0, priv->base + AST2600_OTP_PROTECT_KEY);
++}
++
++static int aspeed_otp_wait_complete(struct aspeed_otp *priv,
++				    bool command_issued)
++	__must_hold(&priv->lock)
++{
++	u32 status;
++	int ret;
++
++	/* ASPEED requires at least 1 us after issuing a command. */
++	if (command_issued)
++		udelay(1);
++
++	ret = readl_poll_timeout(priv->base + AST2600_OTP_STATUS, status,
++				 (status & AST2600_OTP_STATUS_DONE) ==
++				 AST2600_OTP_STATUS_DONE,
++				 1, AST2600_OTP_TIMEOUT_US);
++	if (ret) {
++		/* Relocking SEC00 does not abort an outstanding command. */
++		priv->failed = true;
++		dev_err(priv->dev,
++			"OTP completion timed out (status=%#x); further reads blocked\n",
++			status);
++	}
++
++	return ret;
++}
++
++static int aspeed_otp_init_read_mode(struct aspeed_otp *priv)
++	__must_hold(&priv->lock)
++{
++	static const u32 mode_addresses[] = {
++		AST2600_OTP_MRA, AST2600_OTP_MRB, AST2600_OTP_MR,
++	};
++	int i, ret;
++
++	if (priv->failed)
++		return -EIO;
++
++	ret = aspeed_otp_wait_complete(priv, false);
++	if (ret)
++		return ret;
++
++	/* Earlier firmware may leave the macro in program mode; restore read mode. */
++	for (i = 0; i < ARRAY_SIZE(mode_addresses); i++) {
++		writel(mode_addresses[i], priv->base + AST2600_OTP_ADDR);
++		writel(0, priv->base + AST2600_OTP_COMPARE_1);
++		writel(AST2600_OTP_CMD_WRITE_MODE, priv->base + AST2600_OTP_CMD);
++		ret = aspeed_otp_wait_complete(priv, true);
++		if (ret)
++			return ret;
++	}
++
++	return 0;
++}
++
++static int aspeed_otp_read_pair(struct aspeed_otp *priv,
++				unsigned int aligned_word, u32 data[2])
++	__must_hold(&priv->lock)
++{
++	int ret;
++
++	/* The hardware reads two words starting at an even word index. */
++	if (aligned_word & 1)
++		return -EINVAL;
++	if (priv->failed)
++		return -EIO;
++
++	writel(aligned_word, priv->base + AST2600_OTP_ADDR);
++	writel(AST2600_OTP_CMD_READ, priv->base + AST2600_OTP_CMD);
++
++	ret = aspeed_otp_wait_complete(priv, true);
++	if (ret)
++		return ret;
++
++	data[0] = readl(priv->base + AST2600_OTP_COMPARE_1);
++	data[1] = readl(priv->base + AST2600_OTP_COMPARE_2);
++
++	return 0;
++}
++
++static int aspeed_otp_init(struct aspeed_otp *priv)
++{
++	u32 secure_units, extra_read;
++	u32 data[2];
++	int ret;
++
++	guard(mutex)(&priv->lock);
++
++	if (priv->failed)
++		return -EIO;
++
++	ret = aspeed_otp_unlock(priv);
++	if (ret)
++		goto out_lock;
++
++	ret = aspeed_otp_init_read_mode(priv);
++	if (ret)
++		goto out_lock;
++
++	ret = aspeed_otp_read_pair(priv, AST2600_OTP_CONF0_ADDR, data);
++	if (ret)
++		goto out_lock;
++
++	/* Snapshot firmware's read restrictions before registering NVMEM. */
++	extra_read = readl(priv->base + AST2600_OTP_EXTRA_READ_PROTECT);
++	secure_units = max_t(u32, FIELD_GET(AST2600_OTP_CONF0_SEC_SIZE, data[0]),
++			     FIELD_GET(AST2600_OTP_EXTRA_READ_RANGE, extra_read));
++	priv->secure_keepout.end = secure_units * AST2600_OTP_SEC_SIZE_UNIT;
++
++out_lock:
++	aspeed_otp_lock(priv);
++
++	return ret;
++}
++
++static int aspeed_otp_read_data(struct aspeed_otp *priv, unsigned int offset,
++				void *val, size_t bytes)
++	__must_hold(&priv->lock)
++{
++	unsigned int word_index;
++	u8 *buf = val;
++	u32 data[2];
++	int i, ret;
++
++	if (priv->failed)
++		return -EIO;
++
++	if (offset % sizeof(u32) || bytes % sizeof(u32))
++		return -EINVAL;
++
++	if (offset >= AST2600_OTP_SIZE || bytes > AST2600_OTP_SIZE - offset)
++		return -EINVAL;
++
++	word_index = offset / sizeof(u32);
++
++	ret = aspeed_otp_wait_complete(priv, false);
++	if (ret)
++		return ret;
++
++	while (bytes) {
++		ret = aspeed_otp_read_pair(priv, word_index & ~1U, data);
++		if (ret)
++			return ret;
++
++		for (i = word_index & 1; i < ARRAY_SIZE(data) && bytes; i++) {
++			put_unaligned_le32(data[i], buf);
++			buf += sizeof(u32);
++			bytes -= sizeof(u32);
++			word_index++;
++		}
++	}
++
++	return 0;
++}
++
++static int aspeed_otp_read(void *context, unsigned int offset,
++			   void *val, size_t bytes)
++{
++	struct aspeed_otp *priv = context;
++	int ret;
++
++	if (!bytes)
++		return 0;
++
++	guard(mutex)(&priv->lock);
++
++	if (priv->failed)
++		return -EIO;
++
++	ret = aspeed_otp_unlock(priv);
++	if (!ret)
++		ret = aspeed_otp_read_data(priv, offset, val, bytes);
++	aspeed_otp_lock(priv);
++
++	return ret;
++}
++
++static int aspeed_otp_probe(struct platform_device *pdev)
++{
++	struct nvmem_config config = {
++		.name = "aspeed-otp",
++		.id = NVMEM_DEVID_AUTO,
++		.owner = THIS_MODULE,
++		.type = NVMEM_TYPE_OTP,
++		.read_only = true,
++		.root_only = true,
++		.word_size = sizeof(u32),
++		.stride = sizeof(u32),
++		.size = AST2600_OTP_SIZE,
++		.reg_read = aspeed_otp_read,
++	};
++	struct aspeed_otp *priv;
++	struct device *dev = &pdev->dev;
++	int ret;
++
++	priv = devm_kzalloc_obj(dev, *priv);
++	if (!priv)
++		return -ENOMEM;
++
++	priv->dev = dev;
++	priv->base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(priv->base))
++		return PTR_ERR(priv->base);
++
++	ret = devm_mutex_init(dev, &priv->lock);
++	if (ret)
++		return ret;
++
++	ret = aspeed_otp_init(priv);
++	if (ret)
++		return dev_err_probe(dev, ret,
++				     "Failed to initialize OTP read mode and secure prefix\n");
++
++	config.dev = dev;
++	config.priv = priv;
++	if (priv->secure_keepout.end) {
++		config.keepout = &priv->secure_keepout;
++		config.nkeepout = 1;
++	}
++
++	return PTR_ERR_OR_ZERO(devm_nvmem_register(dev, &config));
++}
++
++static const struct of_device_id aspeed_otp_of_match[] = {
++	{ .compatible = "aspeed,ast2600-sbc" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, aspeed_otp_of_match);
++
++static struct platform_driver aspeed_otp_driver = {
++	.probe = aspeed_otp_probe,
++	.driver = {
++		.name = "aspeed-otp",
++		.of_match_table = aspeed_otp_of_match,
++	},
++};
++module_platform_driver(aspeed_otp_driver);
++
++MODULE_AUTHOR("Neal Liu <neal_liu@aspeedtech.com>");
++MODULE_AUTHOR("Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>");
++MODULE_DESCRIPTION("ASPEED AST2600 read-only OTP NVMEM driver");
++MODULE_LICENSE("GPL");
+--
+2.47.3
