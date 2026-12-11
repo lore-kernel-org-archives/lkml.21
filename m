@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797007206;
-	b=R0rIdDU4gg5Lu4lDYiQ+FQi1MrRfcqEqouv50IzkyQCtJmdXcCfauoWqvLESikCIIv7O
-	 zQeQdXhE3+iphL6rHz3jpwpQ7aNRCq6a2ru+Io3wBdL50kgimQJec/AVrtzv3v0i9LqS9
-	 iPvem685l5mpguRTGNyScbkbfFwcw0Nvbl1295Z57bKt8JiXH5q04wEYZ/nWn2FzD5A1k
-	 NxWNR2t0yCDfKD9D3aPkxWOrKy4neJm5iwNxRiapNoSsiZjO9A47NFEJxMl5TBiD5Mkfw
-	 EX7WqdW/Rt6q4kBM/n1mpJbf3lmNjj/wcocbhk7X9/oSQij3zTixWwbcn2IOXnA0ZXQ==
+	b=3H5R/IX1+GeitF4GWlAceroXUVYO0YihXO3mzeSb88vrER9DslKXE19Y+UEcEmENUWMf
+	 TlG98Jfg7j5luADyhk67mvqq8VPmCwvSgpeN6XuCgBZzPFLiRAnqaP5pQKoPNaW/UrBlD
+	 rFRHoIm0pdzwb6EvPVFnKg9DOajm0x/ZeZHFlbSNxMU/BiMqPNgYkk8+oGikiObT/dLUP
+	 GxT9Y2aSW9SFwdsYQdiVpOcH9lLpM9LX9ULOgjzEJeW4mrltuKYXj4bxYmd+q9D7dkA58
+	 wX6LcLlL3V8WhTvHOUHb7aOtEoGAR2ZYz7KcETBkbC7oRrBGPlj650FksVpO579npCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797007206;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=axYBktgnF30EuV185Y6gyGrPm+WbvuVCiCKP7dFUNp8=;
-	b=n4mAxGLn17zheXbhJ84Y8cHwE1GGhKZ51PgkrnFLUZ7tKAVSDTDUzLC3B6Lppvf/K+9o
-	 NrSyRwfzTI434uMxetMv5ZSS6Dc1b83kcGSW5CL/+sAxgHrJurOo5rHqQKqByvvlW77Md
-	 ENyQqDjbNo6FYhGUtIlQq60OIEyajh1MXvmG3owTMsLiL8SEVn64Y+BRVu2P8lJc85gGd
-	 SM03uCw34jPzniAPMlnpX9XPzbQBo6BUn3uRtAgRURLWulkX6gC7oRPfLMeXc5Cp2Z5uE
-	 nU35d8qnAumMz78eBlCjX8XLyfq5xXnUuR0HzYpym5qfQP4nnES0Y2YomjvuzAQ9MpQ==
+	bh=b0HU4dLo1tjVaOn7b8oSzSNfiSmeh1J0AAtN50gwV6I=;
+	b=OnFflnSAVicd3ENs2bbezo/6Wo93IKiaMPX8CdO4KKmT0Jh/NLgzvKvqq6u+k1QSRxnJ
+	 42uUMyI/9nZS1KnDBQZ3wPsQuN2A46XBP9XG0IKgq/Owr7mSBxDaE5i8ENw9zjkqOMk0+
+	 8auB8MbeHd+KIX7Lm0zA32slT8UynKG9TpY5Bvz34CEPNEj/a7TOMSmej/Ofs8YAl9mpL
+	 A2DfQ/QY/NaQuFCN8hQl19DjhzSh8Hx4H1PLkuy7EdcKQ/3AF6ARE2PEdK6hOvOH+LVFi
+	 6BRyYAcoE1JVmSZUhdK9B4FSFkT0nZHFAtrEUyYP4GYV/AnFVrH+RsEp5/oZdSXQCzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f24TvwD8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JW+zvF2k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C4A7606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA606606A68F
 	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:40:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f24TvwD8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB2B61F01570;
-	Fri, 11 Dec 2026 16:40:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JW+zvF2k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B5121F0156E;
+	Fri, 11 Dec 2026 16:40:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797007206;
-	bh=axYBktgnF30EuV185Y6gyGrPm+WbvuVCiCKP7dFUNp8=;
+	bh=b0HU4dLo1tjVaOn7b8oSzSNfiSmeh1J0AAtN50gwV6I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f24TvwD8zrx59KHv1WYL9YGGKyMCGr1oVpzNOwsmAcn9Ajytp08TOW2zEps9wc0GE
-	 /aJdR89mVabx3aR5q0EVrKaDukzPKDumANNiB5EE6Pet/65AEO5kHRduyEcEfLaMrh
-	 9l75r1hMCZmLa0u6iBB0rU4AqYht0ZZV5FSDmxVpj2RnwkGuGTlzg9LGTxwNXdQpaU
-	 /pWOzCaApHSTdsrdKH5VJxZWHAVevh6CncZ1HD824lUdWo8MNNKwDMMUuld4CVlIJZ
-	 eICaV+R47zYLFyKnRtRsqCJWqCVb6NDiscXWnGqtpcgnJABMbnQsVFJS81xU4TaYja
-	 CoKmK7JzvjouA==
+	b=JW+zvF2kte4ygwtOnHb7tqLsTyirUU5ek54CCY0gHn4b/kHCHuqlM75gsVqeIL1nc
+	 0zAqxz7h07eTpPykZmcUzXiQjHLjdWjQrKOoOKRrQoLE4xW6BV34dWsw/sCRqmXgpd
+	 uR+Q+G1pdRTJ0rR1zgIbhmxCd8g6UjAFR1x8xW6ETLec5BAJP4qRw3hcaEcu/7axGN
+	 CXBResib+tFkdoQ4x/3XkHWWbiZs8Drbi41HDy1QvP/4Vx2uhPQ6b9B9j93AUUrWvX
+	 oG7leJNHAEGzJciK7eveP6S9IEi9PncDrICTlVy0QJXd7XGd3WiRmBOkpXViyFU4pZ
+	 k2l1bA6FAshzQ==
 From: Yosry Ahmed <yosry@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>,
@@ -52,9 +52,9 @@ Cc: Johannes Weiner <hannes@cmpxchg.org>,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	Yosry Ahmed <yosry@kernel.org>
-Subject: [RFC PATCH 08/10] mm: zsmalloc: support batched object freeing
-Date: Fri, 11 Dec 2026 16:39:52 +0000
-Message-ID: <20261211163954.2782889-9-yosry@kernel.org>
+Subject: [RFC PATCH 09/10] mm: zsmalloc: batch size class locking when freeing
+Date: Fri, 11 Dec 2026 16:39:53 +0000
+Message-ID: <20261211163954.2782889-10-yosry@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211163954.2782889-1-yosry@kernel.org>
 References: <20261211163954.2782889-1-yosry@kernel.org>
@@ -69,48 +69,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Extend zs_free() to accept an array of struct zs_handle pointers and a
-count @nr, and update existing callers to pass a single handle.
+Currently, zs_free() acquires and releases class->lock for every handle
+in the batch, even when multiple handles belong to the same size class.
 
-Factor per-handle freeing into __zs_free(), collecting any emptied
-zspages onto a local list instead of freeing them immediately. Loop over
-@handles in zs_free(), batching __free_zspage_lockless() calls and the
-pool->pages_allocated update until after all handles have been freed and
-class locks released.
+Group handles by size class in zs_free() so handles sharing a class are
+freed under a single class->lock acquisition:
 
-All existing callers still pass a single handle, so no batching takes
-place yet.
+1. Resolve each allocated handle's class index into a local array under
+   a single zs_class_lookup_lock() / zs_class_lookup_unlock() scope.
+2. Sort the array by class index unless it is already non-decreasing.
+3. Walk contiguous runs of the same class index, acquiring class->lock
+   once per run and freeing each handle via zs_free_obj_locked().
+
+When freeing a single handle, call __zs_free() directly with a single
+item. Otherwise, process chunks of ZS_FREE_BATCH_MAX (32) via a new
+helper, __zs_free_many(). Mark __zs_free_many() noinline so the 128-byte
+batch buffer is kept off the single-handle stack frame, avoiding
+unnecessary stack usage and regressions from zero-initializing the
+buffer (e.g. under CONFIG_INIT_STACK_ALL_ZERO), and is popped before
+__free_zspage_lockless() calls into the page allocator.
 
 Measured with batched zswap freeing enabled on a 48-vCPU Sapphire Rapids
-VM (2 MiB THP, zstd):
+VM (2 MiB THP, zstd), comparing against batched zs_free() without
+size-class lock batching:
 
 - 16-class munmap microbenchmark [1] (256 MiB/proc), plus a modified
   variant placing each process in a separate memcg:
   - shared memcg:
-    - 1 proc wall time: -29.1% (18.70 -> 13.26 ms)
-    - 16 procs wall time: -13.1% (113.98 -> 99.11 ms)
-    - 16 procs sys time: -15.1% (1470.0 -> 1247.6 ms)
-    - 48 procs wall time: -6.3% (320.78 -> 300.67 ms)
-    - 48 procs sys time: -5.9% (14263.9 -> 13428.7 ms)
+    - 1 proc wall time: +8.5% (13.39 -> 14.53 ms)
+    - 16 procs wall time: -10.0% (109.23 -> 98.28 ms)
+    - 16 procs sys time: -15.6% (1441.6 -> 1216.8 ms)
+    - 32 procs wall time: -8.4% (207.34 -> 189.92 ms)
+    - 32 procs sys time: -10.8% (5921.0 -> 5282.3 ms)
+    - 48 procs wall time: -3.8% (301.45 -> 290.00 ms)
+    - 48 procs sys time: -4.2% (13422.4 -> 12859.5 ms)
   - per-process memcgs:
-    - 1 proc wall time: -25.9% (20.15 -> 14.93 ms)
-    - 16 procs wall time: -10.5% (89.28 -> 79.92 ms)
-    - 16 procs sys time: -9.3% (1227.0 -> 1112.6 ms)
-    - 48 procs wall time: -2.9% (231.44 -> 224.64 ms)
-    - 48 procs sys time: -1.7% (10299.9 -> 10122.5 ms)
+    - 1 proc wall time: +8.5% (14.77 -> 16.03 ms)
+    - 16 procs wall time: -19.6% (80.41 -> 64.66 ms)
+    - 16 procs sys time: -31.4% (1116.7 -> 766.0 ms)
+    - 32 procs wall time: -34.9% (152.81 -> 99.51 ms)
+    - 32 procs sys time: -44.9% (4511.9 -> 2487.5 ms)
+    - 48 procs wall time: -37.8% (226.28 -> 140.84 ms)
+    - 48 procs sys time: -44.9% (10178.5 -> 5610.1 ms)
 
 - vm-scalability usemem with the Silesia corpus [2] (shared memcg):
-  - free time: +2.6% (1.35 -> 1.39 s)
-  - sys time: +0.4% (471.3 -> 473.0 s)
-  - wall time: +0.3% (28.66 -> 28.75 s)
+  - free time: -3.4% (1.33 -> 1.28 s)
+  - sys time: -0.4% (471.3 -> 469.7 s)
+  - wall time: -0.3% (28.63 -> 28.54 s)
 
 - 30-process vm-scalability usemem [3] (10 GiB/proc, shared memcg):
-  - free time: -6.0% (22.27 -> 20.93 s)
-  - sys time: -2.0% (1692.5 -> 1658.8 s)
-  - wall time: -1.4% (70.38 -> 69.41 s)
+  - free time: -86.9% (20.34 -> 2.66 s)
+  - sys time: -31.7% (1637.5 -> 1118.0 s)
+  - wall time: -25.8% (68.67 -> 50.98 s)
 
-Write throughput in both usemem variants is unchanged (usemem only
-measures throughput during the write phase, before munmap).
+On an uncontended single process with 16 interleaved size classes,
+sorting adds +8.5% overhead, trading part of the single-process batched
+zspage freeing gain for the multi-process contention wins above. Write
+throughput in both usemem variants is unchanged (usemem only measures
+throughput during the write phase, before munmap).
 
 [1] https://lore.kernel.org/linux-mm/20261016120927.3191690-1-hongfengchen@xiaomi.com/
 [2] https://lore.kernel.org/linux-mm/CACpmpofN-JfCgJtW9D0wNu0_pL1pRWGfNphUQnE9Bse-P5tHpQ@mail.gmail.com/
@@ -118,157 +134,185 @@ measures throughput during the write phase, before munmap).
 
 Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 ---
- drivers/block/zram/zram_drv.c |  6 +++--
- include/linux/zsmalloc.h      |  2 +-
- mm/zsmalloc.c                 | 46 ++++++++++++++++++++++++++++++-----
- mm/zswap.c                    |  6 +++--
- 4 files changed, 49 insertions(+), 11 deletions(-)
+ mm/zsmalloc.c | 128 +++++++++++++++++++++++++++++++++++++++++---------
+ 1 file changed, 105 insertions(+), 23 deletions(-)
 
-diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
-index 6e1d25f51da6c..e7d36e7895f7c 100644
---- a/drivers/block/zram/zram_drv.c
-+++ b/drivers/block/zram/zram_drv.c
-@@ -960,6 +960,7 @@ static void zram_account_writeback_submit(struct zram *zram)
- static int zram_writeback_complete(struct zram *zram, struct zram_wb_req *req)
- {
- 	unsigned long index = req->pps->index;
-+	struct zs_handle *handle;
- 	int err;
- 
- 	err = blk_status_to_errno(req->bio.bi_status);
-@@ -992,7 +993,8 @@ static int zram_writeback_complete(struct zram *zram, struct zram_wb_req *req)
- 		zram_stat_sub(zram, ZRAM_STAT_HUGE_PAGES, 1);
- 	zram_stat_sub(zram, ZRAM_STAT_COMPR_DATA_SIZE,
- 		      get_slot_size(zram, index));
--	zs_free(zram->mem_pool, &zram->table[index].handle);
-+	handle = &zram->table[index].handle;
-+	zs_free(zram->mem_pool, &handle, 1);
- 	zram->table[index].blk_idx = req->blk_idx;
- 	set_slot_flag(zram, index, ZRAM_WB);
- 
-@@ -2131,7 +2133,7 @@ static void slot_free(struct zram *zram, unsigned long index)
- 	if (!zs_handle_is_allocated(handle))
- 		return;
- 
--	zs_free(zram->mem_pool, handle);
-+	zs_free(zram->mem_pool, &handle, 1);
- 
- 	zram_stat_sub(zram, ZRAM_STAT_COMPR_DATA_SIZE,
- 		      get_slot_size(zram, index));
-diff --git a/include/linux/zsmalloc.h b/include/linux/zsmalloc.h
-index 8971eef333ba8..a214190edee82 100644
---- a/include/linux/zsmalloc.h
-+++ b/include/linux/zsmalloc.h
-@@ -51,7 +51,7 @@ void zs_destroy_pool(struct zs_pool *pool);
- 
- int zs_store(struct zs_pool *pool, struct zs_handle *handle, const void *src,
- 	     size_t size, gfp_t flags, const int nid);
--void zs_free(struct zs_pool *pool, struct zs_handle *handle);
-+void zs_free(struct zs_pool *pool, struct zs_handle **handles, unsigned int nr);
- void zs_rebind_handle(struct zs_pool *pool, struct zs_handle *dst,
- 		      struct zs_handle *src);
- 
 diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
-index 533df6d38e37a..9eca58ec0f414 100644
+index 9eca58ec0f414..b602aa248ad10 100644
 --- a/mm/zsmalloc.c
 +++ b/mm/zsmalloc.c
-@@ -1518,14 +1518,16 @@ static struct zspage *zs_free_obj_locked(struct zs_pool *pool,
+@@ -37,6 +37,7 @@
+ #include <linux/slab.h>
+ #include <linux/scatterlist.h>
+ #include <linux/spinlock.h>
++#include <linux/sort.h>
+ #include <linux/sprintf.h>
+ #include <linux/shrinker.h>
+ #include <linux/types.h>
+@@ -1490,6 +1491,54 @@ static inline void obj_class_get_and_lock(struct zs_pool *pool,
+ 	obj_get_locked(pool, *classp, handle, objp, zspagep);
+ }
+ 
++#define ZS_FREE_BATCH_MAX	32
++
++struct zs_free_item {
++	u16 handle_idx;
++	u16 class_idx;
++} __aligned(4);
++
++static int zs_free_item_cmp(const void *a, const void *b)
++{
++	const struct zs_free_item *ia = a;
++	const struct zs_free_item *ib = b;
++
++	return (int)ia->class_idx - (int)ib->class_idx;
++}
++
++static __always_inline unsigned int
++zs_free_prepare_items(struct zs_pool *pool, struct zs_handle **handles,
++		      unsigned int nr, struct zs_free_item *items)
++{
++	unsigned int i, nr_valid = 0;
++	bool sorted = true;
++	unsigned long obj;
++	u16 class_idx;
++
++	BUILD_BUG_ON(ZS_FREE_BATCH_MAX - 1 > U16_MAX);
++	BUILD_BUG_ON(ZS_SIZE_CLASSES - 1 > U16_MAX);
++
++	zs_class_lookup_lock(pool);
++	for (i = 0; i < nr; i++) {
++		if (!zs_handle_is_allocated(handles[i]))
++			continue;
++
++		obj = handle_to_obj(handles[i]);
++		class_idx = zs_obj_class_idx(obj);
++		items[nr_valid].handle_idx = i;
++		items[nr_valid].class_idx = class_idx;
++		if (nr_valid && class_idx < items[nr_valid - 1].class_idx)
++			sorted = false;
++		nr_valid++;
++	}
++	zs_class_lookup_unlock(pool);
++
++	if (!sorted)
++		sort(items, nr_valid, sizeof(*items), zs_free_item_cmp, NULL);
++
++	return nr_valid;
++}
++
+ static struct zspage *zs_free_obj_locked(struct zs_pool *pool,
+ 					 struct size_class *class,
+ 					 struct zs_handle *handle)
+@@ -1518,31 +1567,60 @@ static struct zspage *zs_free_obj_locked(struct zs_pool *pool,
  	return NULL;
  }
  
--void zs_free(struct zs_pool *pool, struct zs_handle *handle)
-+static unsigned long __zs_free(struct zs_pool *pool,
-+			       struct zs_handle *handle,
-+			       struct list_head *zspages)
+-static unsigned long __zs_free(struct zs_pool *pool,
+-			       struct zs_handle *handle,
+-			       struct list_head *zspages)
++static __always_inline unsigned long
++__zs_free(struct zs_pool *pool, struct zs_handle **handles, unsigned int nr,
++	  struct zs_free_item *items, struct list_head *zspages)
  {
  	struct zspage *zspage_to_free;
++	unsigned long nr_freed = 0;
  	struct size_class *class;
- 	unsigned long obj;
+-	unsigned long obj;
++	struct zs_handle *handle;
++	unsigned int nr_valid;
++	unsigned int i = 0;
++	u16 class_idx;
  
- 	if (!zs_handle_is_allocated(handle))
--		return;
-+		return 0;
+-	if (!zs_handle_is_allocated(handle))
+-		return 0;
++	nr_valid = zs_free_prepare_items(pool, handles, nr, items);
  
- 	zs_class_lookup_lock(pool);
- 	obj = handle_to_obj(handle);
-@@ -1536,10 +1538,42 @@ void zs_free(struct zs_pool *pool, struct zs_handle *handle)
- 	zspage_to_free = zs_free_obj_locked(pool, class, handle);
- 	spin_unlock(&class->lock);
+-	zs_class_lookup_lock(pool);
+-	obj = handle_to_obj(handle);
+-	class = pool->size_class[zs_obj_class_idx(obj)];
+-	zs_class_lookup_unlock(pool);
++	while (i < nr_valid) {
++		class_idx = items[i].class_idx;
++		class = pool->size_class[class_idx];
++		spin_lock(&class->lock);
++		do {
++			handle = handles[items[i].handle_idx];
++			zspage_to_free = zs_free_obj_locked(pool, class,
++							    handle);
++			if (!zspage_to_free)
++				continue;
  
--	if (zspage_to_free) {
--		__free_zspage_lockless(zspage_to_free);
--		atomic_long_sub(class->pages_per_zspage, &pool->pages_allocated);
--	}
-+	if (!zspage_to_free)
-+		return 0;
-+
-+	list_add(&zspage_to_free->list, zspages);
-+	return class->pages_per_zspage;
+-	spin_lock(&class->lock);
+-	zspage_to_free = zs_free_obj_locked(pool, class, handle);
+-	spin_unlock(&class->lock);
++			nr_freed += class->pages_per_zspage;
++			list_add(&zspage_to_free->list, zspages);
++		} while (++i < nr_valid && items[i].class_idx == class_idx);
++		spin_unlock(&class->lock);
++	}
+ 
+-	if (!zspage_to_free)
+-		return 0;
++	return nr_freed;
 +}
 +
-+/**
-+ * zs_free() - Free one or more allocated objects from a pool.
-+ * @pool: pool the objects belong to
-+ * @handles: array of @nr handles to free
-+ * @nr: number of handles in @handles
-+ *
-+ * Frees each allocated handle in @handles and resets it to unallocated,
-+ * skipping any unallocated handles.  Defers returning freed zspages to the
-+ * page allocator and batches the @pool->pages_allocated update until after
-+ * releasing class locks.
-+ *
-+ * The caller must guarantee that all handles belong to @pool, that no
-+ * concurrent zs_free() or zs_rebind_handle() operates on any handle in
-+ * @handles, and that @handles contains no duplicate allocated handles.
++/*
++ * Keep noinline so items[] stays off the nr == 1 path and is popped
++ * before __free_zspage_lockless().
 + */
-+void zs_free(struct zs_pool *pool, struct zs_handle **handles, unsigned int nr)
++static noinline unsigned long
++__zs_free_many(struct zs_pool *pool, struct zs_handle **handles,
++	       unsigned int nr, struct list_head *zspages)
 +{
-+	LIST_HEAD(zspages);
++	struct zs_free_item items[ZS_FREE_BATCH_MAX];
 +	unsigned long nr_freed = 0;
-+	struct zspage *zspage, *tmp;
-+	unsigned int i;
++	unsigned int chunk;
 +
-+	for (i = 0; i < nr; i++)
-+		nr_freed += __zs_free(pool, handles[i], &zspages);
-+
-+	list_for_each_entry_safe(zspage, tmp, &zspages, list)
-+		__free_zspage_lockless(zspage);
-+	if (nr_freed)
-+		atomic_long_sub(nr_freed, &pool->pages_allocated);
++	while (nr) {
++		chunk = min(nr, ZS_FREE_BATCH_MAX);
++		nr_freed += __zs_free(pool, handles, chunk, items, zspages);
++		handles += chunk;
++		nr -= chunk;
++	}
+ 
+-	list_add(&zspage_to_free->list, zspages);
+-	return class->pages_per_zspage;
++	return nr_freed;
  }
- EXPORT_SYMBOL_GPL(zs_free);
  
-diff --git a/mm/zswap.c b/mm/zswap.c
-index 246296c5baec6..aeca5af0ef5a2 100644
---- a/mm/zswap.c
-+++ b/mm/zswap.c
-@@ -837,7 +837,7 @@ static void __zswap_entry_free(struct zswap_pool *pool,
- 	for (i = 0; i < nr; i++) {
- 		entry = zswap_entry_from_handle(handles[i]);
+ /**
+@@ -1552,9 +1630,10 @@ static unsigned long __zs_free(struct zs_pool *pool,
+  * @nr: number of handles in @handles
+  *
+  * Frees each allocated handle in @handles and resets it to unallocated,
+- * skipping any unallocated handles.  Defers returning freed zspages to the
+- * page allocator and batches the @pool->pages_allocated update until after
+- * releasing class locks.
++ * skipping any unallocated handles.  When @nr > 1, groups handles by size
++ * class to free each group under a single class->lock acquisition.  Defers
++ * returning freed zspages to the page allocator and batches the
++ * @pool->pages_allocated update until after releasing class locks.
+  *
+  * The caller must guarantee that all handles belong to @pool, that no
+  * concurrent zs_free() or zs_rebind_handle() operates on any handle in
+@@ -1565,10 +1644,13 @@ void zs_free(struct zs_pool *pool, struct zs_handle **handles, unsigned int nr)
+ 	LIST_HEAD(zspages);
+ 	unsigned long nr_freed = 0;
+ 	struct zspage *zspage, *tmp;
+-	unsigned int i;
++	struct zs_free_item item;
  
--		zs_free(pool->zs_pool, handles[i]);
-+		zs_free(pool->zs_pool, &handles[i], 1);
- 		if (entry->objcg) {
- 			obj_cgroup_uncharge_zswap(entry->objcg, entry->length);
- 			obj_cgroup_put(entry->objcg);
-@@ -1588,6 +1588,7 @@ static bool zswap_store_page(struct folio *folio, long index,
- {
- 	swp_entry_t page_swpentry = folio_swap_entry(folio, index);
- 	struct zswap_entry *entry, *old;
-+	struct zs_handle *handle;
+-	for (i = 0; i < nr; i++)
+-		nr_freed += __zs_free(pool, handles[i], &zspages);
++	/* Avoid the stack batch buffer (and sorting) for nr == 1. */
++	if (nr == 1)
++		nr_freed = __zs_free(pool, handles, 1, &item, &zspages);
++	else if (nr)
++		nr_freed = __zs_free_many(pool, handles, nr, &zspages);
  
- 	/* allocate entry */
- 	entry = zswap_entry_cache_alloc(GFP_KERNEL, folio_nid(folio));
-@@ -1660,7 +1661,8 @@ static bool zswap_store_page(struct folio *folio, long index,
- 	return true;
- 
- store_failed:
--	zs_free(pool->zs_pool, &entry->handle);
-+	handle = &entry->handle;
-+	zs_free(pool->zs_pool, &handle, 1);
- compress_failed:
- 	zswap_entry_cache_free(entry);
- 	return false;
+ 	list_for_each_entry_safe(zspage, tmp, &zspages, list)
+ 		__free_zspage_lockless(zspage);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
