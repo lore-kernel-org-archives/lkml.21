@@ -1,85 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796969946;
-	b=N9CCd3PvaNv4Zvdunx/y0uxoqL7kjhGNurC2bJBqtuAW3SjrJu5dVCwdi/BC8+39oRGu
-	 /PVJRptVNS9OBiw75LcEIcUQ7xzIL8PgM+zj+AXT6dGPwaB4v1xjCxqOyMGDPmmq71PYX
-	 F1kN02if29lR9ZTq5qDqaANRdlKXEazBcaQoBWjM2Gkm1AeerSNnjk+iG7Fi0sR1d6fsm
-	 o44WY4CqSiKOK76B2MOwewwhOmhpIxArfoiWmgk8VzofdY4nzZ8tUUQUEiTmL6VZs+Bvi
-	 oukrbaQQ+O9sjk14ET9fNg313YcJ93sSC2OwPGpMDmsiGdkx4rlEAm+bEPKYy2baHyQ==
+	t=1796969964;
+	b=yKWDQYDfg2sVhaA/w9OsIetVZYCjwuCATuq8BUsZSBJYSGz0tc7SK9irOWn2qxRvIAyb
+	 eJAxilfBIzRyAZ2223/TJ0d+OkJYnj4UikwAYcv5DobmHNqN7cIqe9z8u22EFhH/GWKG9
+	 YiQxaW9yGT864+b3MMCBG95URTxbeF0hPh0/vICeR3xCg5TJN63fgoliwncT4O8xUh9Op
+	 bvV7dylU7YNJpJLk+YpppsNGH+6HTs+p8jnYl6gEMm3pFA1GtBlRYtzmX2vKGGWKKXiX/
+	 wQaHVY3MTbzJ/5SHQfntqTr9LU9c2hD+l8JNjG2vzEsac/Q57xf2otgoo+u4M70iiDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796969946;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=HhZszRPimR3U0YwMTYLKgJWNHYOFoQ+Uv7KuL0drK1o=;
-	b=F3lWX7tsmt6KjIT8Vegz5pPOmxamFrOSkukiCr7SSO0RK1iW1bZ3gglXolB5xKQLFJuh
-	 QsuIwsS+UeD3YQ0LR4j1ymjE1SnU/3x1J3uzWKcLVy7KvEeLTEjwxDy4DM2PxnTYJ5pkv
-	 te4IXqmjbzbkgT4/VtpNC736Zqf6nwPYedQa6azQZigd2VB+FnYnvJoZAegGl2Yyellso
-	 hoFa3cqRn2p22QlJ0YHh6J2Au660QueTF5BnUXfTJhHVj23zudBVqEGms7/Zb2e/Sws0O
-	 3pUGf0UTFQ7A2AzxXgst3R7afrFsZtL2LafhUTCQdKwvVEUvr4RA10IKK0Hz+oNOEvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796969964;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=giARobR9PDky+T55PLjES5FTqXrxMn/c8J+kwfp4Tp4=;
+	b=x47HmNpyITY5w0o/+04BLJZd73beNlEDtNtrILhfHRIkaJZu9pO0AUyK6RyGDK0X7FBE
+	 c9nnXSnkJknod0KdQNwgn9pWaWHdrDhK5s/5mugdpLnaDRQEiqALmF1OcGyC3BOmT8oTo
+	 AVYvHyZCl7EtgSuGaELpo3LdIPJJJMoOMfsTAe1oUd+Y1CRwyHAJWit3NOuBaYxWBUZCS
+	 /MgNDxpxNXcGm6CrAVOcBtppxAhzeBBIyfgqsAnldF8crMCWoq/uZDEYEZPzxSvUdAXB+
+	 0eK9yFZ6h5uqEbagqN48n5EFVJMqY4fvCINc/XU9L3IIMlt1V/AH7/u2bl9fZZaqfnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EfWnTrsG;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJGJkAaX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B032E606A690;
-	Fri, 11 Dec 2026 06:19:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B032E606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A8B2606A325;
+	Fri, 11 Dec 2026 06:19:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EfWnTrsG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796969945; x=1828505945;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=HhZszRPimR3U0YwMTYLKgJWNHYOFoQ+Uv7KuL0drK1o=;
-  b=EfWnTrsG2pf8qkQYOtgrATNZSEA1BkcsoD3Ty5U+IWo34h3oTjKRpH4s
-   2MxVdKiU2lQ+7rtrKUyNAl3IklG4AZCpSj73LQgeduvYcv0e4CSyPxtmm
-   AHFfae69ddloLUiMTVCqyPFVscMVnXUIKIe4EOrjpAQVGNSYDC8YVEqN2
-   orqAn2GZrA1Um3emIgT0N497hChwkjn3vngJ9nhen53I/UhX6rYrzamEd
-   u+0zljzQ8zbrYgi6YNOK3rlxu7jhVcIclFIZq2Q7v37RX0/jYQ6WhfPzy
-   hplAiHfrtLctqAf+S9wg8wdxi9UBjkhESsZ1u3hfbnzsAUcTfVFDc+7I+
-   Q==;
-X-CSE-ConnectionGUID: RGZ2i6xnT+aHxKgOdeKQmQ==
-X-CSE-MsgGUID: DGORkrq6SaG8IpfBl3ng3w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6005594"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="6005594"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 22:19:05 -0800
-X-CSE-ConnectionGUID: E7z9r6jVQCGON9jUHhEDfQ==
-X-CSE-MsgGUID: wljxBEpIS2Gfv9ta+1h6Vg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15827693"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by fmviesa005.fm.intel.com with ESMTP; 10 Dec 2026 22:18:59 -0800
-Date: Fri, 11 Dec 2026 14:06:50 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: Xiaoyao Li <xiaoyao.li@intel.com>
-Cc: x86@kernel.org, linux-coco@lists.linux.dev,
-	linux-kernel@vger.kernel.org, Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>, dave.hansen@intel.com,
-	kvm@vger.kernel.org, yilun.xu@intel.com, sohil.mehta@intel.com,
-	adrian.hunter@intel.com, kishen.maloor@intel.com,
-	tony.lindgren@linux.intel.com, peter.fang@intel.com,
-	baolu.lu@linux.intel.com, zhenzhong.duan@intel.com,
-	chao.gao@intel.com, artem.bityutskiy@linux.intel.com,
-	nik.borisov@suse.com
-Subject: Re: [PATCH v6 3/6] x86/virt/tdx: Add extra memory to TDX module for
- the extensions
-Message-ID: <axuS+oaQwb/gaoXY@yilunxu-OptiPlex-7050>
-References: <20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com>
- <20261202-tdx-module-ext-v6-3-f6d8510fe498@linux.intel.com>
- <f907a639-904b-4d72-b603-2925f5ac8bd9@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJGJkAaX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73A141F00A04;
+	Fri, 11 Dec 2026 06:19:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796969963;
+	bh=giARobR9PDky+T55PLjES5FTqXrxMn/c8J+kwfp4Tp4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bJGJkAaXl2v5PvsVqAWAd5CevvwS2qDDDXkNgLaB3wTTLSspWvITxbMBVEbudj251
+	 Vmqu7U63BvWOCSIfo2UWNGtzxW3CMoWxEKd/oTJrVb+t5y/0SYD2rmllQHvmFUiRVe
+	 yQ+iNXZw/XQfaVazWcz2Aix62q/nLzVVolr3DMJmTFolMHnRFxy69tBS5TiPAOUljK
+	 3pVZaDOO2REpDLQcecnXYQnAPyraSKJ3zJwNaXb4k+CL4S1CYciEZk9CH/5rQSZHbn
+	 csKm1tznEFvwSR/4tVo6n+SJGFhgw35dyABPQtIpK1X5eOpvnyj0akqSVvDL73RQzM
+	 62qNCAWr05jJA==
+Message-ID: <sashiko-outbox-262661@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/2] HID: picolcd: Move output requests out of
+ spinlocked sections
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Aveline Noir" <jm5905938@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-input@vger.kernel.org, linux-rt-devel@lists.linux.dev, dmitry.torokhov@gmail.com, linux-kernel@vger.kernel.org
+In-Reply-To: <20261211-hid-picolcd-locking-v3-1-c86b731a50df@gmail.com>
+References: <20261211-hid-picolcd-locking-v3-0-c86b731a50df@gmail.com>
+ <20261211-hid-picolcd-locking-v3-1-c86b731a50df@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,72 +61,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <f907a639-904b-4d72-b603-2925f5ac8bd9@intel.com>
+Date: Fri, 11 Dec 2026 06:19:23 +0000
 
-On Thu, Dec 10, 2026 at 06:50:02PM +0800, Xiaoyao Li wrote:
-> On 12/2/2026 12:43 PM, Xu Yilun wrote:
-> > The TDX module needs memory to build the extensions. The TDX
-> > architecture implements the extensions in such a way that they use the
-> > memory outside of SEAM range, so the kernel should add the memory
-> > upfront at initialization time.
-> > 
-> > Introduce a new memory adding process backed by a new SEAMCALL leaf
-> > TDH.EXT.MEM.ADD. The kernel queries TDX module how much memory needed,
-> > allocates it, adds it to the module, and never gets it back. Note that
-> > the initial implementation can't work with DPAMT. A subsequent patch
-> > ensures these 2 features can't be enabled simultaneously. This doesn't
-> > break bisectability because the extensions remain inactive until some
-> > subsequent kernel change enables an feature that uses them.
-> > 
-> > The TDX module accepts the memory in the form of an HPA array. This
-> > array is passed via a single 64-bit SEAMCALL leaf parameter, which
-> > encodes two values: the PFN of the container page holding the array, and
-> > the number of entries in the array. Create a helper to encode this
-> > format and name it after the TDX module term: HPA_LIST_INFO.
-> > 
-> > TDX module extensions consume tens of megabytes memory that will never
-> > be returned to the host. Use contiguous page allocation to isolate these
-> > large blocks entirely. This is a simple way to avoid permanent memory
-> > fragmentation: requiring the full size to be contiguous is more
-> > expensive than needed but should be good during the boot time. Print the
-> > allocation amount on TDX module extensions initialization for
-> > visibility.
-> > 
-> > The TDX module provides a metadata field "required_pages" to indicate
-> > the required memory size. This metadata is meaningful only after the
-> > add-on feature configuration. Don't read and cache the metadata in
-> > tdx_sysinfo. Instead read it right before allocating memory for the
-> > extensions, when it is guaranteed to be valid.
-> 
-> It doesn't explain why the extensions needs to be enabled. It's for add-on
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] HID: picolcd: unpaired READ_ONCE() races with unmarked
+  status/led_state writes
+- [Low] HID: picolcd: report_mutex declaration omitted due to stray
+  wiimote hunk
+--
 
-I added a opening line to for the connection of add-on features & the
-extensions:
+commit 8288fe91095f3b03671436ac631d9b2381375955
+Author: Aveline Noir <jm5905938@gmail.com>
 
-  Start the extension initialization process to support add-on features
-  that depend on the extensions.
+HID: picolcd: Move output requests out of spinlocked sections
 
-  ...
+This commit introduces a separate report_mutex to serialize PicoLCD output
+report updates and hid_hw_request() calls outside spinlocked sections,
+switches LEDs to brightness_set_blocking, and moves picolcd_fb_reset() out
+of fbdata->lock.
 
-> features right? If so, ...
-> 
-> > +static __init int init_tdx_module_extensions(void)
-> > +{
-> > +	if (!(tdx_sysinfo.features.tdx_features0 & TDX_FEATURES0_EXT))
-> > +		return 0;
-> 
-> ... seems we can add a check like below?
-> 
-> if (!get_tdx_usable_addon_features0())
-> 	return 0
+> diff --git a/drivers/hid/hid-picolcd_backlight.c b/drivers/hid/hid-picolc=
+d_backlight.c
+> index 4b43b64537a33..9fe27437d26f9 100644
+> --- a/drivers/hid/hid-picolcd_backlight.c
+> +++ b/drivers/hid/hid-picolcd_backlight.c
+> @@ -23,19 +23,18 @@ static int picolcd_set_brightness(struct backlight_de=
+vice *bdev)
+>  {
+>  	struct picolcd_data *data =3D bl_get_data(bdev);
+>  	struct hid_report *report =3D picolcd_out_report(REPORT_BRIGHTNESS, dat=
+a->hdev);
+> -	unsigned long flags;
+> =20
+>  	if (!report || report->maxfield !=3D 1 || report->field[0]->report_coun=
+t !=3D 1)
+>  		return -ENODEV;
+> =20
+> +	mutex_lock(&data->report_mutex);
+>  	data->lcd_brightness =3D bdev->props.brightness & 0x0ff;
+>  	data->lcd_power      =3D bdev->props.power;
+> -	spin_lock_irqsave(&data->lock, flags);
+>  	hid_set_field(report->field[0], 0,
+>  		      data->lcd_power =3D=3D BACKLIGHT_POWER_ON ? data->lcd_brightness=
+ : 0);
+> -	if (!(data->status & PICOLCD_FAILED))
+> +	if (!(READ_ONCE(data->status) & PICOLCD_FAILED))
+>  		hid_hw_request(data->hdev, report, HID_REQ_SET_REPORT);
+> -	spin_unlock_irqrestore(&data->lock, flags);
+> +	mutex_unlock(&data->report_mutex);
+>  	return 0;
+>  }
 
-No, we don't have to. The following steps handle the case well. We even
-asked for a TDX module change to ensure TDH.EXT.INIT play well with no
-add-ons. Let's keep code minimum.
+[Severity: Low]
+Can READ_ONCE(data->status) here race with unmarked compound writes under
+KCSAN?
 
-> 
-> > +	return tdx_ext_mem_setup();
-> > +}
-> > +
+Dropping data->lock in the output paths (and adding the lockless check in
+picolcd_send_and_wait()) leaves READ_ONCE(data->status) racing with plain
+|=3D and &=3D updates in picolcd_cir_open(), picolcd_cir_close(),
+picolcd_remove(), and picolcd_reset().
+
+The same pattern appears in drivers/hid/hid-picolcd_leds.c, where
+picolcd_led_get_brightness() reads READ_ONCE(data->led_state) without
+data->report_mutex while picolcd_led_set_brightness() updates it with
+plain |=3D and &=3D.
+
+KCSAN flags compound read-modify-writes as data races even with
+CONFIG_KCSAN_ASSUME_PLAIN_WRITES_ATOMIC, so concurrent CIR open/close or
+LED sysfs reads will trigger KCSAN warnings unless those writers use
+WRITE_ONCE() (or atomic bitops for data->status).
+
+> diff --git a/drivers/hid/hid-picolcd_core.c b/drivers/hid/hid-picolcd_cor=
+e.c
+> index d73e97c8b853e..9d6bf75aba3d4 100644
+> --- a/drivers/hid/hid-picolcd_core.c
+> +++ b/drivers/hid/hid-picolcd_core.c
+
+[ ... ]
+
+> @@ -537,6 +547,7 @@ static int picolcd_probe(struct hid_device *hdev,
+> =20
+>  	spin_lock_init(&data->lock);
+>  	mutex_init(&data->mutex);
+> +	mutex_init(&data->report_mutex);
+>  	data->hdev =3D hdev;
+>  	data->opmode_delay =3D 5000;
+>  	if (hdev->product =3D=3D USB_DEVICE_ID_PICOLCD_BOOTLOADER)
+
+[Severity: Low]
+Where is report_mutex declared in struct picolcd_data?
+
+This patch uses data->report_mutex across five files without touching
+drivers/hid/hid-picolcd.h.  It only builds on mainline because
+report_mutex was accidentally added there by unrelated commit
+7e1b58bd6d36 ("HID: wiimote: initialise rumble_worker once per device").
+
+Since this patch carries Fixes: d881427253da ("HID: use hid_hw_request()
+instead of direct call to usbhid"), backporting it to a stable tree
+without that stray hunk will fail to compile.
+
+Removing the stray field in a preceding cleanup patch and declaring
+report_mutex here would keep this fix self-contained.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-hid-picolc=
+d-locking-v3-0-c86b731a50df@gmail.com?part=3D1
