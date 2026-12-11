@@ -1,80 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998330;
-	b=vxznHpXlkIpB64WCIR6MqS+cBCYq00b9SxTc2JHXOTmLCt5ON4sqP7jtDsszBnGa7v4u
-	 tcsKK2v1tb2usVupiEXgDyJdszUXX/hmEyRjeMnxA4ACKNOt6+bBGirLjM4BVY/HIXMpc
-	 Gc+E5/3A/ivE7B10cZMaUZ4HgI9bQKzeTlzyQqhI0sPKHRXhwv2qnLWKK4qE/j5ncRZUZ
-	 ja70UU9aMuR5OhYNkwCJX+xwpAY35jmyCurWbV8ikuG49ykkZ9Q+4X7krBxZRwiciIdzF
-	 tcFLcOFlLqYC71OP9jZCMweqboj7Ty5fZRzkM7U4frQi0DINoCCG+AloAh34HyhLCPw==
+	t=1796998338;
+	b=Hou3N/NnmSfmATL84KkOPAjJ/5twY4f3pYYAy/WyK5RqGbKAGClhR22T/cAGuqADteBU
+	 EojFsqoCs619jGuiKpqun/hcGepnl16vcGvO9ST0XAIfsKlIN6Jeemz2R/Xu3vNIOnx0j
+	 m0j31TxajcZ7H8qzKkmOZU9dlTGCMjRBRH7XYnHO7LPJvvXjyn2QgDQ6iu1L10F5nC3FH
+	 eAebfH1BAIDXgc9M3u5+ucUG8W5fCCJbHuS7Cd1bI71dS73GZAIB4MTMo6yDV/9U5KEdl
+	 Bvw5KDeced10aXIzfeNCshdVdYrZ1fHvO79o6goyZSed+CKQt3G9AP+TJFYhwk+U5yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998330;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=xAcElnnl1bgnk4bmS/WabBVHmfp2B5LmUXdxMESSK0M=;
-	b=Wwsr4gPwsEKudv2r9Miy8fuRbskyjC4MevCuiZ37ZY8VoI+Sx4/bpnVNm5J4BtIeN5br
-	 KfJmWZipzwvuUSOzCWF8PzO5LcGfVNzD6E8zVYQ3ZP/ojjS/WB9pnrByv6x76GFnnnuzT
-	 wTh8Qs/BY7cgMZwSAtydVWvHIvGDBYnNHTQAP6Y+ZHQ6NPYzhEYKGXxT7XHiI5S3P19Ui
-	 hYErWqcuQfkQeVo+fZmbi17xlJ9KGAsx96xihUIc4tlNNjSgU071u++euBQxgplr0HEI2
-	 HkZ/Qf7jRl0aXfzIRhi+LExMb2QGCcBgdhEAMHKalWz7/bTlY1X8xyPRqn0yEKQLnKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998338;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=+K/HWfMGT92GA3T5HtKXzksDK72QyrcDFNxT5DD6xkE=;
+	b=ivEmrXzRnQjXEG47RnfKnvM0z9Kuz/HA7sAmNFhPLEq9UOGgI0UiY45zQ+QQDBmoGnLF
+	 2pS7XE1FxmQtunXD5Yfu3DjRkN78oaLrl1NfnIpP4+kI+/vvRnFynbBNbJaGwpnOsUHhG
+	 /5NigdUU5YWGOnvOecpx3gYQAk9QcDxHPjtX5YafRwpriqspyvHaSdR/lSeCfM0L6jPZR
+	 SJUjCoPzG66i7W8Pj+IQyYxTXVBT1jnPEYWo2bBM1lHqTv9kt4erPIzOonlzp+sEUu9pT
+	 QdGBw6PTi2h56wfhsfTzbpXNZRWuNMOWbSt7hbLVFNAKcOFWx1nrqbXH5D5bCsLQKNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RnnsyCv+;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gq/mIXvH";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 873F2606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:12:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 873F2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65330606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:12:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RnnsyCv+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796998329;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=xAcElnnl1bgnk4bmS/WabBVHmfp2B5LmUXdxMESSK0M=;
-	b=RnnsyCv+mCMlxgcSdTp+27pCp8WQHBS/aQQvb35RaPKEMMTCHVAFUbHxDHqPwJJtpuDvhJ
-	0FmzODmLurs+Mv9IfU/6rcurMiuNUuBnaEAL47+igCJD7274XgsHLh/UYr0zoWUx/Va7A4
-	0Y/MKJmfM9FsQsNjdCpA7tocWn00kPc=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-292-b3ErIDx8MtuNqtnyV7TWcA-1; Fri,
- 11 Dec 2026 14:12:04 +0000
-X-MC-Unique: b3ErIDx8MtuNqtnyV7TWcA-1
-X-Mimecast-MFC-AGG-ID: b3ErIDx8MtuNqtnyV7TWcA_1796998322
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id C50BC1955F6E;
-	Fri, 11 Dec 2026 14:12:01 +0000 (UTC)
-Received: from loberman-thinkpadp16gen3.rmtusma.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 06B1A1800352;
-	Fri, 11 Dec 2026 14:11:58 +0000 (UTC)
-From: Laurence Oberman <loberman@redhat.com>
-To: baolu.lu@linux.intel.com,
-	dwmw2@infradead.org,
-	joro@8bytes.org,
-	will@kernel.org
-Cc: robin.murphy@arm.com,
-	kevin.tian@intel.com,
-	nirmal.patel@linux.intel.com,
-	jonathan.derrick@linux.dev,
-	iommu@lists.linux.dev,
-	linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mlombard@redhat.com,
-	stable@vger.kernel.org
-Subject: [PATCH] iommu/vt-d: Don't unassign cache tags for real DMA subdevices
-Date: Fri, 11 Dec 2026 09:11:32 -0500
-Message-ID: <20261211141132.635286-1-loberman@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gq/mIXvH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 348641F00A1B
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:12:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796998338;
+	bh=+K/HWfMGT92GA3T5HtKXzksDK72QyrcDFNxT5DD6xkE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=gq/mIXvHGjmGawKxAwBgTJUhVPfniEsluk88RMht7UMNQMoylwU8ENS4puz3ua68c
+	 DzbVGEnEu40XY961woiNiEA9BmbkEDY/88GkLuUAanlQUJeiZ34PoY1Dyy/YE70oVo
+	 yzRauq5y5TQwT1HieQt3QPjuHHzWHPGumaClN8lkUW43rkTwZjUZd8OetgkdMGFiKe
+	 P2F3cIL45awMsY1SUYVkflmePXsfUkvuWBZf6n2QzDrFzLvi8LuYsv7/frxHv+c3fQ
+	 +CZZNsSCmXUegU2W2RjK+uvFwgpsg3Ynlvgl89nn1wqABRBUWDJ5Jv4UHOhvPMUQIN
+	 fiJTPCmkYwitQ==
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c50f64df7fso193458e87.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:12:18 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGmXhbqz+ke6IF0a3DZnRXuENhDKwPMXZXfYgEjTaDWHsTHl4rNIV41tgKFYGH4EA1McONV9yNx9Rmj82s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGr7kaRYD02fxn4TQnQaXHQUhhPTIwmydEBClbjrdacn6yIcSAQ
+	iwYC0BN5/iXBkOeFw9TlmQyw3YfMu4HR52buccBCJZskQ6FB0vk2QmlvZUbXmcoMgRGblu4AC6c
+	r9dtSMdwtXZE6aWcSZzFh+/ZnAJgdXgk=
+X-Received: by 2002:a05:6512:10c4:b0:5c3:7f98:6db8 with SMTP id
+ 2adb3069b0e04-5c50558ef1bmr626496e87.66.1796998336990; Fri, 11 Dec 2026
+ 06:12:16 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,87 +59,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+References: <20261204-pinctrl-fwnode-fix-v1-0-8589cbd35fb2@gmail.com>
+ <CAD++jL=7CFoo9S1RBZbu-uGM-gpHW1FJLRftDD5LhOYG2rF4JQ@mail.gmail.com> <axrfZ_L2D4grDnEI@google.com>
+In-Reply-To: <axrfZ_L2D4grDnEI@google.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Fri, 11 Dec 2026 15:12:04 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnpiMNp+ti=PQrB=m_xyDMB_T+BuNqB3D20ifokum0KeA@mail.gmail.com>
+X-Gm-Features: Aa3M54qGVR09WGOhEBwYO1Dmzh_eURI0uqgHv69bi9V606rfHO23g8nidD66Dlk
+Message-ID: <CAD++jLnpiMNp+ti=PQrB=m_xyDMB_T+BuNqB3D20ifokum0KeA@mail.gmail.com>
+Subject: Re: [PATCH 00/12] pinctrl: Fix firmware node reference count underflows
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Support Opensource <support.opensource@diasemi.com>, 
+	Charles Keepax <ckeepax@opensource.cirrus.com>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Laxman Dewangan <ldewangan@nvidia.com>, 
+	Richard Fitzgerald <rf@opensource.cirrus.com>, Lee Jones <lee@kernel.org>, 
+	Joseph Chen <chenjh@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>, 
+	Herve Codina <herve.codina@bootlin.com>, Christophe Leroy <chleroy@kernel.org>, 
+	David Rhodes <david.rhodes@cirrus.com>, 
+	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, 
+	Nikita Shubin <nikita.shubin@maquefel.me>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Haotian Zhang <vulab@iscas.ac.cn>, linux-gpio@vger.kernel.org, linux-sound@vger.kernel.org, 
+	patches@opensource.cirrus.com, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Devices behind Intel VMD are real DMA subdevices: their DMA carries the
-requester ID of the VMD endpoint, so they share the VMD endpoint's
-context entry and domain ID. dmar_domain_attach_device() returns early
-for them, before context and PASID setup. Since commit 041be2717b19
-("iommu/vt-d: Fix missed device TLB cache tag") moved
-cache_tag_assign_domain() after ATS enabling, the assignment also sits
-after that early return, so a subdevice never holds a cache tag
-reference of its own.
+On Thu, Dec 10, 2026 at 6:21=E2=80=AFPM Dmitry Torokhov
+<dmitry.torokhov@gmail.com> wrote:
+> On Thu, Dec 10, 2026 at 03:23:42PM +0100, Linus Walleij wrote:
 
-device_block_translation() however calls cache_tag_unassign_domain()
-for every device, subdevices included. IOTLB cache tags are matched on
-domain ID, IOMMU and PASID only, not on the device. When a VMD subdevice
-is detached, for example on hot-remove where the blocking release domain
-is attached, the unassign matches the IOTLB tag taken by the VMD endpoint
-and drops its only reference. The tag is freed, and from then on
-cache_tag_flush_range() finds no tag for the domain: no IOTLB or
-paging-structure cache invalidation is issued for any unmap in the
-domain shared by every device behind the VMD. Re-adding the device does
-not restore the tag, since attach again returns before assigning one.
+> > Hi Dmitry,
+> >
+> > thanks for your patches, much appreciated!
+> >
+> > On Sat, Dec 5, 2026 at 7:39=E2=80=AFAM Dmitry Torokhov
+> > <dmitry.torokhov@gmail.com> wrote:
+> >
+> > > Dmitry Torokhov (12):
+> > >       pinctrl: devicetree: Factor out dt_find_controller() helper
+> > >       pinctrl: devicetree: Do not re-claim hogs for sibling devices
+> > >       pinctrl: Add optional fwnode to struct pinctrl_desc
+> >
+> > Applied these.
+> >
+> > After this point the patches do not apply to my "devel" branch,
+> > and needs a non-trivial rebase (maybe other patches fixed
+> > similar issues?)
+>
+> Is your "devel" not published to linux-next? I just rebased the stack on
+> top of the latest and it applied cleanly...
 
-The devices behind the VMD then DMA through stale translations. Reads
-silently return wrong data, and DMA writes land in pages that have been
-unmapped and reused, corrupting host memory. When a stale
-paging-structure entry is hit instead, the result is a remapping fault
-and a failed controller probe:
+It usually is, but sometimes there is a window where I wait for things
+to be test-built and not yet in -next and then there is the case
+with v7.4-rc fixes that also gets merged into -next.
 
-  DMAR: [DMA Read NO_PASID] Request device [20:05.5] fault addr 0xee7a6000 [fault reason 0x06] PTE Read access is not set
-  nvme nvme1: I/O tag 28 (001c) QID 0 timeout, disable controller
-  nvme nvme1: Identify Controller failed (-4)
-
-iommu.strict=1 does not help, as there is no tag left to flush.
-iommu=pt avoids the problem.
-
-Reproduced on an HP Z6 G4 (Xeon Gold 6154, VT-d legacy mode) with four
-NVMe drives behind VMD 0000:20:05.5, using a software remove and rescan
-of one drive. After a single cycle, reads from all four drives returned
-wrong data, including the three that were never removed. With the
-intel_iommu tracepoints enabled, the remove shows:
-
-  cache_tag_unassign: dmar1/dmar1 type iotlb did 2 pasid 0 ref 1
-
-with no cache_tag_assign at rescan, and cache_tag_flush_range events for
-did 2 drop from 20005 before the unassign to 0 after it.
-
-Skip the unassign for real DMA subdevices, mirroring the attach path.
-With this change the same test passes repeated remove/rescan cycles on
-all four drives, no cache_tag_unassign is traced, and flushes for the
-shared domain continue (44136 over three cycles).
-
-An LLM was used to assist with troubeshooting and patch validation.
-
-Fixes: 041be2717b19 ("iommu/vt-d: Fix missed device TLB cache tag")
-Cc: stable@vger.kernel.org # v6.10+
-Signed-off-by: Laurence Oberman <loberman@redhat.com>
----
- drivers/iommu/intel/iommu.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
-index 2e3b3ab216f8..7b6199cfff8b 100644
---- a/drivers/iommu/intel/iommu.c
-+++ b/drivers/iommu/intel/iommu.c
-@@ -2753,7 +2753,12 @@ void device_block_translation(struct device *dev)
- 	if (!info->domain_attached)
- 		return;
- 
--	if (info->domain)
-+	/*
-+	 * Real DMA subdevices take no cache tag of their own on attach (see
-+	 * dmar_domain_attach_device()). Unassigning one here would drop the
-+	 * real DMA device's IOTLB tag, which the subdevices share.
-+	 */
-+	if (info->domain && !dev_is_real_dma_subdevice(dev))
- 		cache_tag_unassign_domain(info->domain, dev, IOMMU_NO_PASID);
- 
- 	if (!dev_is_real_dma_subdevice(dev)) {
-
-base-commit: 734bef548a96e8774d6eef5dfa2026c6edc4e80b
--- 
-2.56.1
-
+Yours,
+Linus Walleij
