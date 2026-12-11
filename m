@@ -1,58 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991319;
-	b=4k5qWhkNhxli4c4J+RDoUNtW1ut8+7bnMcLcB4MPFk7tTkj4komSFtqx6zQ3MZr33gPE
-	 24ZVNcwympE0ccev6bk5RL/4bX/sGZefSs3jKNE3TmK7RPkekDaY5Kyss0+Zx3E9NYlyt
-	 +7dLYDY6MktGf6hvErZOvqmVinq8/E2CRM1LtZT2tFmvlT0Tyq2r2U0rmSjRuTTA0Yake
-	 a/Sa9X2GoKlqY69KsB+yrSbvgdTiOah8llg+Wk/+yvtStUqVy6chj92Dx5oFYNrtcA1OU
-	 CLUjrhKbUBIW+RH9r9oiZM91jqWc7n5rDIDPyPZjTPP0R/nOKxMz//oUPqxaprh59Kw==
+	t=1796991321;
+	b=Zp9N6dQxapHfR6fh861b0umd80A2KaS254TFjRbtmnbSxi2RtQmpe6I7Sj7QCTyREqN5
+	 X774FVyYh6VlyNFxO3HuhdASEq0njR9090P5FYp585FlLLhar5YCdoPtTcizjgroome6q
+	 H+av6LVx2RYUhLMaCe3Y1lWCjz7mawVAGhJ7Ql5aCYQB/NVwYEzkfDbXnITx+ror/rYMv
+	 GxsWxCGFeKug9F/+q9qsNH7oil+v6rtIscQctOanUiebsrwpkm+6/B23XeV2YPIvVdhsu
+	 upQ5+booEOUHT+1UKUXZwUJ4U+LxReeXXFcOfbRu2y3md/BFuq6t9aiquXJvb34mc7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991319;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=lpkpey8eGMGFtFDwCLOjWbk6mEd3pt82EUO+7GoRXks=;
-	b=qOKuZBd6rW0csP4SPS1hxUwo62/eXhzcBRjq9p50dmhYnh3MHdjx/+jqPiV/l69t9GmW
-	 CEQT/3/n8MjcF6q3TyxptqEYs6ClaPNpEEHMrmarhnquE6mh3veFc2A1ZNYCNNRPXwDnm
-	 bYb0Yxtn3IgK0kUn5tjH9AbLDTGkxCuxznN6dsTqeVm076lQFgqD7aRTcgBdkcsH7fs3L
-	 PlXctHBKEsBLFZatjpNRJRfspegI6O59rGQjxlpW0sCWsQedPWSE8Gv7B/F47t98ht0DS
-	 Ts7OJ+4A1y8RSmzemx2ARN+kpd1Qjk46fdffD0v4cIxxN+EE2bHIsVD9XM2IJbanHrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991321;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=jTo2TLxmO7IjloSOtCd2nxORv5FbM5f1mgZZ5+lA0Gg=;
+	b=w1f22+ofu0nuUAMkHs454zFI6Ox3pzU2QKc+e/WvCZEAzBBkdoDmxYdyHeDXOttHc9pY
+	 B4utLtgDx1+IqBVfTFr5erkav/fpIghxC829FgWUK+3vxZvcD77b6aE2vJHhC0c6ahTUl
+	 zsKbi1MeW4nhIdX5VVHp40ZzfKeNvhrDnHWf2gC7J+wcgG1SvmSN94s/3zriFH66q7BOQ
+	 T16isnOyafwdFBv3C6cZa8SUoZQ1UsFEmGy/bynk6erCWQ946cxFoPkti6+qt/TlL0Fg5
+	 2/YmYBH8jxm1vfmhRRoEcPSAPOMpRw4/9xBK1c8M2P63xMXvGhfBhxc/vZo/SY4GF/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9wsDXYu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=XWcsid79;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43065606A31A;
-	Fri, 11 Dec 2026 12:15:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8638A606A33A;
+	Fri, 11 Dec 2026 12:15:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8638A606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9wsDXYu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA7C51F00A04;
-	Fri, 11 Dec 2026 12:15:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796991318;
-	bh=lpkpey8eGMGFtFDwCLOjWbk6mEd3pt82EUO+7GoRXks=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a9wsDXYux7pKDbcn0UzP2VxWM2P1M5KhEfrJlirYqbmeN4vHScjTRfN30V5k3rLiG
-	 bx0fAR+rRd/OCXfFMya6MMs26wQ0rOjLB7Icuw7P3PJ+0c/J+T62fFQfNm8WhGr2Ia
-	 LGwuaC4YUoZ7FtLvsGi8rjTEcWAs1nDDwsy82gLnwH9anuvAtvhCBBHDlOT1bW6SFR
-	 VU1nT2sEgJwXRJvzDuIRqon39uocs33L8inun6Cb/dmYFkTQT20OnIUiLzcWPbbtHS
-	 nTQcZRrlJ5rXOJhf953P9b9Af9PJafV1wiwI303j3AuTJFl+rPvRHOnH6agZ4JVkuy
-	 4/nPXUclwklsA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	David Heidelberg <david@ixit.cz>,
-	Shikha Singh <shikha.singh@st.com>,
-	Samuel Ortiz <sameo@linux.intel.com>,
-	oe-linux-nfc@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 04/10] nfc: st95hf: Acquire exchange_lock before populating complete_cb_arg
-Date: Fri, 11 Dec 2026 12:13:27 +0000
-Message-ID: <20261211121434.3632213-5-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261211121434.3632213-1-lee@kernel.org>
-References: <20261211121434.3632213-1-lee@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=XWcsid79
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
+	from:content-type:reply-to; bh=jTo2TLxmO7IjloSOtCd2nxORv5FbM5f1mgZZ5+lA0Gg=; 
+	b=XWcsid79xGTTGMYMsLFNfZpA7StqnILtKMQfKJiBqzBTkBcxTzmxprS9IAUVSRTwRvJDYCVa33L
+	R8NEUxrOUHId3pf0qCsiMxNKS1AOAPCWEqsAxF3g4W1NbcrFrOMB8DSGlXv8vofmugEkK5ideouXh
+	Du+9V9LA0kglaoyG6qvZvm59fWVAiyA8iCRCSvND4X8JFgmH5ybC9/OC3HQ8jK+Qzr3DYHTVXaxxh
+	Z3dYrQzHFlnXVeRCERWj1vV7i8bIABz/xV0zu/I+7IwrW1Ql99aY6rE9QAvs1eHRjMfTbMWURKpYl
+	ZjfZlVabbZq9Xl5pglOUaQcfZe341ptPvZPg==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
+	id 1xbzWv-000000082gw-278c;
+	Fri, 11 Dec 2026 20:15:18 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 11 Dec 2026 20:15:17 +0800
+Date: Fri, 11 Dec 2026 20:15:17 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: Thorsten Blum <blum@kernel.org>,
+	"David S . Miller" <davem@davemloft.net>,
+	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5] crypto: atmel-ecc - fix missing ECDH public key
+ validation
+Message-ID: <axvpVUecKhLJX1go@gondor.apana.org.au>
+References: <20261130124327.200984-1-rc4d5a@protonmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,106 +66,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130124327.200984-1-rc4d5a@protonmail.com>
 
-st95hf_in_send_cmd() stores skb_resp and callback state in
-stcontext->complete_cb_arg before acquiring stcontext->exchange_lock.
-If down_killable() fails, the error path frees skb_resp while leaving a
-dangling pointer in complete_cb_arg (and clobbering any active
-exchange), causing a use-after-free in st95hf_irq_thread_handler().
+On Mon, Nov 30, 2026 at 12:43:51PM +0000, Ryan Prinz wrote:
+> atmel_ecdh_compute_shared_secret() passes the peer's ECDH public point
+> to the ATECC508A/608A/608B secure element without software validation;
+> only req->src_len is checked.
+> 
+> Validate the point in software before it reaches the I2C command, the
+> same check crypto_ecdh_shared_secret() performs for the generic
+> "ecdh-nist-p256" implementation: call ecc_is_pubkey_valid_partial()
+> and reject the request if it fails.
+> 
+> Fixes: 11105693fa05 ("crypto: atmel-ecc - introduce Microchip / Atmel ECC driver")
+> Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+> ---
+> v5: Regenerated the diff and verified. Renamed
+> atmel_ecdh_peer_pubkey_valid() to atmel_ecdh_validate_peer_pubkey(), since
+> it isn't a predicate. Grouped the crypto/internal/* includes together
+> before the other crypto/* includes, each group alphabetized. Removed
+> personal validation claim that could be confused with the vulnerability
+> having been verified on hardware. (Thorsten Blum)
+> 
+> v4: Clarified that the missing check is software validation, since the
+> device may still validate internally in hardware. Reordered the
+> crypto/ includes alphabetically. Dropped the curve-NULL check
+> (ecc_get_curve(ECC_CURVE_NIST_P256) never returns NULL) and the length
+> check (the caller already validates req->src_len). Validate directly
+> from the already-populated ECDH command buffer (work_data->cmd.data)
+> instead of a second sg_copy_to_buffer() from the scatterlist, avoiding
+> the extra copy. (Thorsten Blum)
+> 
+> v3: Shortened the commit message, moving supporting detail below
+> this line. No functional change.
+> 
+> Both implementations register as crypto_kpp "ecdh-nist-p256"; this
+> driver's higher cra_priority (300 vs. the generic implementation's
+> 100) is why it's selected instead whenever an Atmel/Microchip ECC
+> device is bound, so the generic validation never runs for this
+> driver.
+> 
+> v2: Fixed the crypto/ecdh.c function names (ecdh_compute_value() is
+> the registered callback; validation happens in
+> crypto_ecdh_shared_secret()) and dropped the unsupported Bluetooth
+> SMP reachability claim. (Thorsten Blum)
+> 
+> This has not been tested on hardware. The ATECC608A-TFLXTLS datasheet
+> (Microchip DS40002138A) describes the ECDH command (opcode 0x43)
+> combining the stored private key with the input coordinates directly,
+> with no on-curve or range check documented. Its "Public Key
+> Validation Support" feature is the Verify command's
+> Validate/ValidateExternal modes (AN8932), which validate a
+> persistently stored key against a certificate chain at provisioning
+> time, which is a different operation from validating the ephemeral
+> peer public key given as live input here.
+> 
+> Verified by applying this patch to an unmodified kernel tree and
+> building drivers/crypto/atmel-ecc.o directly (make drivers/crypto/
+> atmel-ecc.o), confirming it compiles cleanly with no new warnings or
+> errors. The point validation reuses ecc_is_pubkey_valid_partial()
+> unmodified, reading X and Y directly out of work_data->cmd.data, which
+> atmel_i2c_init_ecdh_cmd() already documents and populates as
+> big-endian X (32 bytes) || big-endian Y (32 bytes) -- the same layout
+> crypto_ecdh_shared_secret() expects from req->src before this driver
+> ever sees it.
+> 
+> AI Disclosure: An AI assistant was used to assist with the
+> analysis and testing. I take responsibility for this contribution,
+> per Documentation/process/coding-assistants.rst.
+> 
+>  drivers/crypto/atmel-ecc.c | 22 ++++++++++++++++++++++
+>  1 file changed, 22 insertions(+)
 
-Acquire exchange_lock before writing complete_cb_arg, and clear
-complete_cb_arg.skb_resp and complete_cb_arg.rats before releasing
-exchange_lock if st95hf_spi_send() fails.
-
-Fixes: cab47333f0f7 ("NFC: Add STMicroelectronics ST95HF driver")
-Closes: https://sashiko.dev/#/bug/linux-cb8a1e9f-f98a-4b8d-a0c1-ae8ce2cb9f82
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- drivers/nfc/st95hf/core.c | 34 ++++++++++++++++++++++------------
- 1 file changed, 22 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/nfc/st95hf/core.c b/drivers/nfc/st95hf/core.c
-index 95201fa876c9..ed9dfcc29dce 100644
---- a/drivers/nfc/st95hf/core.c
-+++ b/drivers/nfc/st95hf/core.c
-@@ -797,7 +797,10 @@ static irqreturn_t st95hf_irq_thread_handler(int irq, void  *st95hfcontext)
- 	}
- 
- 	cb_arg = &stcontext->complete_cb_arg;
--	skb_resp = cb_arg->skb_resp;
-+	/* Pairs with smp_store_release() in st95hf_in_send_cmd(). */
-+	skb_resp = smp_load_acquire(&cb_arg->skb_resp);
-+	if (!skb_resp)
-+		return IRQ_NONE;
- 
- 	mutex_lock(&stcontext->rm_lock);
- 	res_len = st95hf_spi_recv_response(&stcontext->spicontext,
-@@ -848,6 +851,8 @@ static irqreturn_t st95hf_irq_thread_handler(int irq, void  *st95hfcontext)
- 	/* call digital layer callback */
- 	cb_arg->complete_cb(stcontext->ddev, cb_arg->cb_usrarg, skb_resp);
- 
-+	WRITE_ONCE(cb_arg->skb_resp, NULL);
-+
- 	/* up the semaphore before returning */
- 	up(&stcontext->exchange_lock);
- 	mutex_unlock(&stcontext->rm_lock);
-@@ -861,6 +866,7 @@ static irqreturn_t st95hf_irq_thread_handler(int irq, void  *st95hfcontext)
- 	skb_resp = ERR_PTR(result);
- 	/* call of callback with error */
- 	cb_arg->complete_cb(stcontext->ddev, cb_arg->cb_usrarg, skb_resp);
-+	WRITE_ONCE(cb_arg->skb_resp, NULL);
- 	/* up the semaphore before returning */
- 	up(&stcontext->exchange_lock);
- 	mutex_unlock(&stcontext->rm_lock);
-@@ -948,7 +954,17 @@ static int st95hf_in_send_cmd(struct nfc_digital_dev *ddev,
- 	skb->data[1] = SEND_RECEIVE_CMD;
- 	skb->data[2] = len_data_to_tag;
- 
--	stcontext->complete_cb_arg.skb_resp = skb_resp;
-+	/*
-+	 * down the semaphore to indicate to remove func that an
-+	 * ISR is pending, note that it will not block here in any case.
-+	 * If found blocked, it is a BUG!
-+	 */
-+	rc = down_killable(&stcontext->exchange_lock);
-+	if (rc) {
-+		WARN(1, "Semaphore is not found up in %s\n", __func__);
-+		goto free_skb_resp;
-+	}
-+
- 	stcontext->complete_cb_arg.cb_usrarg = arg;
- 	stcontext->complete_cb_arg.complete_cb = cb;
- 
-@@ -956,16 +972,8 @@ static int st95hf_in_send_cmd(struct nfc_digital_dev *ddev,
- 	    ddev->curr_protocol == NFC_PROTO_ISO14443)
- 		stcontext->complete_cb_arg.rats = true;
- 
--	/*
--	 * down the semaphore to indicate to remove func that an
--	 * ISR is pending, note that it will not block here in any case.
--	 * If found blocked, it is a BUG!
--	 */
--	rc = down_killable(&stcontext->exchange_lock);
--	if (rc) {
--		WARN(1, "Semaphore is not found up in st95hf_in_send_cmd\n");
--		goto free_skb_resp;
--	}
-+	/* Pairs with smp_load_acquire() in st95hf_irq_thread_handler(). */
-+	smp_store_release(&stcontext->complete_cb_arg.skb_resp, skb_resp);
- 
- 	rc = st95hf_spi_send(&stcontext->spicontext, skb->data,
- 			     skb->len,
-@@ -973,6 +981,8 @@ static int st95hf_in_send_cmd(struct nfc_digital_dev *ddev,
- 	if (rc) {
- 		dev_err(&stcontext->nfcdev->dev,
- 			"Error %d trying to perform data_exchange", rc);
-+		WRITE_ONCE(stcontext->complete_cb_arg.skb_resp, NULL);
-+		stcontext->complete_cb_arg.rats = false;
- 		/* up the semaphore since ISR will never come in this case */
- 		up(&stcontext->exchange_lock);
- 		goto free_skb_resp;
+Patch applied.  Thanks.
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
