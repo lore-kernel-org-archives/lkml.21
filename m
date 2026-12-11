@@ -1,103 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010318;
-	b=AGj22rK/pQXMzkM6nGtzBpgBE9ybeQBDVUgnbmg0dU+JzxKRQkatjM7KZ7DUUhG57XzR
-	 3CikMKb+myefeQuTJRqqFVco1N5agNowUcjQ8Fgpep6Uq47OQ91evhUe/wFhdd6/Ztlx9
-	 F++kCz1aJJ/1NA4XMLm52o2QgaJtiPpqtl761LybQoSyzZ5aUyXgp7ROHC33vpP7YizN5
-	 PE8a+mofNCUy3dmv1x+T9AKfFSRTEx52VjPdIeegef7scFDzPl7vd3ShucoHlpZlyeQE0
-	 3A6XHKmo5qsSuzghg8pkNfU5Tr4dBgbD+aD19igWAIKBwqqnESpn3CJH1EwTxm0HVjQ==
+	t=1797010340;
+	b=a8d5Nw3N/MAP+P1L05+6Qu2Y6NOu/L5feIpg1NDpAPqw0oRZFZMDx9U1quJLEkF4VW25
+	 X9EFSTpIzYms4KX3+X9u90+YSKLJ5lfrBy8KumX/GfvYIYMUq98AghxXDs2DNDhLXVV2a
+	 ch0fz3xaT25Jatgup6i4kaw+zxoYbiy4QnyITxR5sxIOYG0yqvwKqEl8exdybqWMjHrrZ
+	 y4DumyyWJ5mvSDHoLcZj3nCVoCLbWQEOTRSHZA6JhTMg0FKZVj/IrwG4wBvFExTbMhWgN
+	 9MHI9Vcz06pRmbwCp2mrRHkKljz+NATSK7rWWlPjZL7EMwFJL+gU+VC00vvwkcIaXUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010318;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=/9mr/RJw+L1kFb+OUt3vN4wMuXNB3YAaOtEx8/KIRag=;
-	b=sir1gWZcRbmzv/R9qNM3R+3Xi1DxIDwf6iR8i8GuOX+4bDg/ulRC3V6ajiZYVZYWjMoa
-	 8oFEt0WGaGRTzWUMeqrPdTxyvOUrMHwFAXCWSTWUsN7f7FNPxMmfUJ+msf95SQbcina2U
-	 n6C+G5ilW9DdZK/6+SDiLgkyznZsuR4P4/3YdcpOvzygB9safpqhtPl4Tl2YjTua7lD/O
-	 TblxURRdd/5/TCTEIS7ZEEHerOWCpAMKpLKr5l/N1uhorNf4xsv0zUn14cmTFQQs41461
-	 ibRe6I3iG1IX0UXEsvzqXf125/MmUayYO/wUVtq5/RUyu+Dt+QTV1VzaiesDo/BcMcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010340;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=wRVuYhDB58YZNUBbK67k+Ec413OsAGJWYkw5G9b+XM4=;
+	b=L9FC53elovwrQQYz967vJ8mjOfK9a2EEzQhbaJldgHzsXBuh+j/zoZyl9bSuTq22mfa7
+	 hkuqLXq18PcarZ2ebnu42ESudEl4g8y+2sZoOQ8fTLW3rAY9JrCcYkqMc1kwtYWj8qVzI
+	 YmjygYQ6ReRUwPzl1pfMD+d4RR0dnGeQ8SQromAY1pW73NaWKh8X4XFFuw4sGjR9UicGy
+	 Du+KtbH6CrTPQjskX6uBJM7SeuXTUd+YoH85exm4reygdQ1h644tflSZDrz6VI5zo4oiv
+	 67ii8eceKiCUIihO2Jm4aKIaKI2glf8UEWnBdtKDnR/qVp6N/B2ikh37EZWnTt4XmvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PJ2keosl;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=ragnatech.se;
+	spf=pass smtp.mailfrom=ragnatech.se;
+	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=Ly7PhnLP;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=f2iiCOZx;
+	arc=none smtp.remote-ip=103.168.172.144
+Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D67E606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:31:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D67E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C70606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:32:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72C70606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PJ2keosl
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so11107115e9.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:31:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797010316; x=1797615116; darn=vger.kernel.org;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/9mr/RJw+L1kFb+OUt3vN4wMuXNB3YAaOtEx8/KIRag=;
-        b=PJ2keoslLlvlCRGruZIImyeX0TzHL+GbcGrFnbk0NaBWTRiXmVI2nYb9Benys96K58
-         WEi0Jdi8/2pjYYVvc7WmwLr/moWdghPxXdsZLq65LuMGvU0/njOPsdY1FhFaKZCsJuSa
-         tlhac3+50jbqn7F2QH8aNb8xhQIU3MLIqIXpSU+VvuQarCUYeNRYtdgT371O20cSF7rb
-         Rv0XqSESUmaYl3M+to1wln0lTwS52hkjTOM6UVq8ZMQcrAfPmU0FNbJxFjWvDGKPDoQz
-         YmaOz1Eool/X58NlPE7SVFhjOkvi7bHmLbfUxFPbPfClQZZDo1K30OHpd5msZjFn3bkJ
-         fMXg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797010316; x=1797615116;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/9mr/RJw+L1kFb+OUt3vN4wMuXNB3YAaOtEx8/KIRag=;
-        b=XWF9GBNaVnbnOk+nVyNil+3CC/HgFo9xIFrhNHDx/r8Yd/p5GYPCmMyVWlUB/OLxp2
-         u0Is4vfRUUMz3tnSrzF9iwDAfRhxSb6Iw4GnhBypViHUheCgTBIltIcMj+sSZtWZ3/6X
-         iRjUoVoIURocamd03Cjeal+wDggE6dqoEFgZqJNCLDpVE4M4ytGjwn/yvy/C3k6HuAq1
-         joo7PU9gpM7BfgQHmsqEArig4IeraDPhp8cCIZ5etaNwYykXl7GZ2h0jw2OiBq6QbT0D
-         Qz+afpEv5nq8r5MdjaMql1+YpYveklwKZjclPmW395U7q6LyRxXxr+mZd07WvSKnQSzj
-         /RBw==
-X-Forwarded-Encrypted: i=1; AL+hErFXzvKLECZ+wIk4YSqm/O+6WdKbQV4sTVFxpzWk3EMVIqAFM4MsKlL5CYEoYAgQt/058y0SWUr9623Ds8I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/L95ONs7gCv5yoOhXBTb6J+FasqlzQ849iZNJtnb7suKVT07WA
-	0J4PWG+EPtaJe41/tBsqn4w1SvnDjSe+t5kwmO+PGroL4ODhbIEqZHJc
-X-Gm-Gg: AZFdTZfcmhFoT5nGBuFPsBMZhBHUFZp5QkMOpF+ypS5eVTCPqfMLF2nPdtmeXMtpQof
-	MDY/hlaebotLQIfAdeuknV7xLCkRG3upc6IoEZrbCYpLD6MtfXjDTrZ/nzNYg634sCVrP/DsS4a
-	+QxBngV8sZ10ovJqahlrA74UPiHg73iaIqzFRAQ7ppQN8/gXOTw/85uG8Sk+eOt0SAiSzcC+KSS
-	ng45j2zcUtnM+nEapDKnfWIMpMKU5hxL8SsHI50E/YwrwCJTjuVPA8se9c7RpEBA3s8VGtzU4/d
-	yRpB2cUPqqo1afkybLKB98lA2OxD8e09PylJ6dMKlTPcc93n1j91busmaJZF7JzDAnSC2x0SrZF
-	YGc23aK7eIqsknE+bW6z1jvB9lS5nMdT61uh62NuCJHY5P31Dtkho6oHfs0D0RbVlCM4KOu8Mgd
-	K32678Gc4Mkvt5R5wBC9gWwBy+Ob9WQiwqn6FL9vrauM5irkjUynLryMls4+D4aB/Ue6nsBIGOU
-	oRpfviOha3UUFwNRGodR0UhxYqF9p4d+BelIQfHyw2dn8PVjvFMEjr2wLhM8dfD0HZy00htDztG
-	Tbge4ai5oKHhu7zWNBpo0GX9Qp6b4xd7g3NI9ifcgb4/suTjfIFJaZPmYkCw3zfi+4q9+eTFuqA
-	p+faXzrfmFAVoaqGiy6Rtp2XuUI7JVd+vGtnTdBz9oiUwjxHWNCofE57S1KNiAJRwJr78RLRSv8
-	UwafWw5saB3S82qxBQVwJXmcxH3yD7Hd57a7kqQWiZtjFsEBe0p8S0HkQHtCoIY/+q+1OZqCLSl
-	QPjppXufRnQLEjosBOKCDqZaPwQKODzlHaplNtY5AVHdKKyI3V+iyF2Sc90VTMALg==
-X-Received: by 2002:a05:600c:8b6f:b0:4bc:1355:47d9 with SMTP id 5b1f17b1804b1-4bc27a3df65mr62355725e9.26.1797010315612;
-        Fri, 11 Dec 2026 09:31:55 -0800 (PST)
-Received: from jernej-laptop.localnet (213-161-4-90.dynamic.telemach.net. [213.161.4.90])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm67876235e9.15.2026.12.11.09.31.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 09:31:55 -0800 (PST)
-From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
- Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>,
- rajanyadav0307@gmail.com
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
- Andre Przywara <andre.przywara@arm.com>,
- Paul Kocialkowski <paulk@sys-base.io>, Rajan Yadav <rajanyadav0307@gmail.com>
-Subject: Re: [PATCH v3 4/4] arm64: dts: allwinner: a133: Add KickPi K5C
-Date: Fri, 11 Dec 2026 18:31:53 +0100
-Message-ID: <LvYxWYr2RQGcc4T2_oG6ig@gmail.com>
-In-Reply-To: <20261207-k5c-dt-v1-v3-4-e133fc771748@gmail.com>
-References:
- <20261207-k5c-dt-v1-v3-0-e133fc771748@gmail.com>
- <20261207-k5c-dt-v1-v3-4-e133fc771748@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=Ly7PhnLP;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=f2iiCOZx
+Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
+	by mailfout.phl.internal (Postfix) with ESMTP id 9F050EC02F4
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:32:19 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-09.internal (MEProxy); Fri, 11 Dec 2026 12:32:19 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797010339;
+	 x=1797096739; bh=wRVuYhDB58YZNUBbK67k+Ec413OsAGJWYkw5G9b+XM4=; b=
+	Ly7PhnLPrSAysqxOs35kxZEZ9CsCmwUI4OVWo21aEhfBMXKZRqDEuEhnGS8/hEPW
+	sINIhoLRWpHC5zlRoDy/wJzbFj77cig+jP8aLoXeGvuCuFQmV/f3Rja/HI7pxCuE
+	FDjFy9+JgQNGX3xBdhRGpOkabqDeIQ9x3Xod5RKsdw7eSjshLck4nyQQcLywXw3W
+	HCJmdhQrYJ37VLN3FAsuPm4hztJjmSe0AeFb9lydoawMEaJpy0+ahK4GVelcjFHz
+	UhbAuRLmYIldm+xt1oJT/r9WboO/Omr+PV8ew4rHzbXHEhP4j9VQq/a5ed2NFxoQ
+	rlOj8H+f2S0xsok52SbprA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797010339; x=
+	1797096739; bh=wRVuYhDB58YZNUBbK67k+Ec413OsAGJWYkw5G9b+XM4=; b=f
+	2iiCOZxyzJvn+zHMjjhOp8fpOWuMT3VqJPmUbZJSd9M7DUlNote1irkQTDc+BZLt
+	iuXxHgd5vx3tLhOdGpCPkgR+Ez0xIrB16IELY9YXIQbffHmdNrQUWYj9ipMjsV3B
+	CwPC/oobLRelTNgVijfhqhblRZq3LcKk1+Q1Y55kjNnfEseMG2DNYaWCmpLW9j0x
+	3XvoRFCim6wv18rPTY0pndCSXJxqjUXDeLEW6HGwlA2Bv8vr9hO2W7NyF+vN8/ji
+	S/DfVpqoPwmZlgLA7lL3bz7zmX7ip01o3MsKJle2LowflR/e6O70TYC/2sL9SiHL
+	l1kmh5dDvy9RcfTTpir0w==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ragnatech.se a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797010339; d=ragnatech.se;
+	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:raUYi+jP7sC0SxUuCZKNCBdZPuzSMSMcw7mqHqLzlfkrNmC
+	d5Wf5dyXJPZgmD8xmPSVNBRDIck8LoQ1X3U1MfRV22FiTaM2b07hsDvQU3g5JMFY
+	zTaDuX9920L4kuJdeDs98TU1An+VpxObwhzNKtJI4FX48VMR/NZlvvm3i/88uPDD
+	if+aDUMfvKPo5iVHqEK55X9579Gr3VjViyKpusn4q6E4XmSE/MOp2X1P3uDMrWbA
+	vBQ8xO89KMACon5HDwxonCpioH405VnDarPvve630pPJWYG4DqgdOCJfBa4F1K+u
+	dMVQqpEL5iTFrUfnjBRhMP5UNhEus4IYR159mag==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:hjZ2aO2DovnEuXrvdjIbaf6maa9XNh1LdFrmYY+HRWk=:F8+dnhAteZtvsteLicShqeMxTLDhWzxmAJ8GUQLzbFE=;
+X-ME-Sender: <xms:ojMca1aFRf0S1AZqUte4dD5Y_g0XfrSf7qtx5DzyN5yEs78gJUknnA>
+    <xme:ojMca99GW_4zouHOYfDBm5yd1PZJM5RVFA4OiUez7zhDhR_FG0l46vryKSmKwuzQA
+    cIsFHC7pKxLBRTSb88eRPb3KZ3O3TcMhZKqVwerS4WUgfbDNwQ1Sn6cDQ>
+X-ME-Received: <xmr:ojMca3MdqEyYVAECaQyimQdt1Qlvw09SWzaJjsAueR5JcwItuEmJSh2-MUk9f5ACihQjKxx0p90kdWrvolan1BE640kCzFA>
+X-ME-Proxy-Cause: dmFkZTF/FfEvMuuxzC3+od2NQKObR5X1WKOQ8XjnvHKv9VdSToCq1kpbTDfu0ldBTDrVix
+    DEtu7u6sZJ71IluKZOtURBLwhxnMNOhrpGpgybOOo1d8q4wKMVzxk5W59Zz4NCNUespryG
+    glJgLuUHy/r2qEZOCetuP63AG0EOlYaq6jgWOL3VLtAAZtglSz1XFO29t+A7hm6/ofqBlN
+    1ktO33vZFslQUzB5mEEyv6jrXTlPxwP/Nq9wxlK10PJnTsm96LHSPAGgj0Ve17RKfKAgoo
+    eZl2vUQi+/ka2ZKql2K7aELw8lPj+oQXENDCqG/hVdyTSpeSnzOPe95gEDUtrbZOH+PkD/
+    G9Nj16VQdJZd9PT9BKAyLtx8M3140joP5J5XAVUqkY0Bg+BALWwjXQmTJEmpXumwAhiq7a
+    /ULPlwMd2IDg0vcJEJHq4W6DBkPbnNrzDhyU2m0s2WWah/11Omp0WqKcXc+z88DlStbgJ+
+    pOfGWSKkbfJnHB57f1+KSIGcFFTCUmGQl3Fr+OXTdHqmHCvCfNJhhabTMCfp502gURqQLI
+    IsRjeMtv3xFetVY95mYiSVpBlh/uIzFbbWj6UDU2vOLtNNEDoLmb8rhv0lXjf7laDjLij3
+    8dk7Z1RtOf/eSLSXiByiKYgrj1YFAxd+oC994+E3KA1wdl8GNWP7X4q4wHwA
+X-ME-Proxy: <xmx:ojMca6GtDLlFiSBEyMiVy2lC2A9ZlB6ZW1cowcN0eTJiw_9RQnPFpw>
+    <xmx:ojMca1yhaaalSY8vWSy46LOSCjqDmzATOocRrz987uCTeu7Y9VlICA>
+    <xmx:ojMca7raLJ3AoBJu2ne6bG_ffzOHv-QQofYJmM8_TfPzZdVEHGqvEg>
+    <xmx:ojMca7leBKXSQ2GirBwfogWiEL0lxcyf3ih9GlDl16ujqvc3dqwytQ>
+    <xmx:ozMca9muw7WxT2D6LGHWot4mxeMmh_QhZb6jxvglXjFay_Jpix6tcWh8>
+Feedback-ID: i80c9496c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 11 Dec 2026 12:32:17 -0500 (EST)
+Date: Fri, 11 Dec 2026 18:32:16 +0100
+From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.com>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
+Subject: Re: [PATCH] thermal: rcar_thermal: release the IRQs before the
+ sensors in ->remove()
+Message-ID: <20261211173216.GC2981378@ragnatech.se>
+References: <96ACCE72-CF79-4C6F-91CB-60C57EB0B3C4@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,335 +132,166 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <96ACCE72-CF79-4C6F-91CB-60C57EB0B3C4@stu.pku.edu.cn>
 
-Dne torek, 8. december 2026 ob 03:19:39 Srednjeevropski standardni =C4=8Das=
- je Rajan Yadav via B4 Relay napisal(a):
-> From: Rajan Yadav <rajanyadav0307@gmail.com>
->=20
-> The KickPi K5C is a Single Board Computer (SBC).
-> It uses an Allwinner A133.
-> Add a device tree for PCB V1.3.
->=20
-> Features:
-> - 2 GB DDR3, 8-bit eMMC (HS200), microSD (card detect on PF6)
-> - the AXP707 PMIC, DCDC2 + DCDC3 in dual phase for CPU
-> - HYM8563 RTC on I2C3 (PH12/PH13)
-> - power input: 12V jack or USB-C (5V)
-> - 2 USB-A ports are behind a USB hub, power switch on PL8
-> - blue status LED on PL10
-> - debug UART on PB9/PB10
->=20
-> The values come from board schematic V1.3.
-> Checked them on the running board; register reads and the tests
-> (eMMC, SD, USB, RTC, LED).
->=20
-> Not described yet:
-> - Ethernet: V1.3 schematic shows a Realtek RTL8211F PHY;
->   this board has a Maxio MAE0621A-Q2C (PHY ID 0x7b744411);
->   so left out for now.
-> - Wi-Fi/BT module on MMC1
-> - USB data on the USB-C port (not yet tested)
-> - RTC alarm interrupt
-> - display, camera, audio, IR, fan, battery
->=20
-> Suggested-by: Andre Przywara <andre.przywara@arm.com>
-> Link: https://lore.kernel.org/all/d4d89cf9-884d-424b-927d-5b6692f50327@ar=
-m.com/
-> Reviewed-by: Andre Przywara <andre.przywara@arm.com>
-> Signed-off-by: Rajan Yadav <rajanyadav0307@gmail.com>
+Hi Yuanfu,
+
+Thanks for your work.
+
+This is a duplicate of already posted work see,
+
+20261124022219.1834499-1-shunsheng1218@gmail.com
+
+or
+
+20261208134006.225299-6-lee@kernel.org
+
+And please check the comments on those they apply here. I think we can 
+avoid devm_free_irq() call by stopping the work queue and disabling the 
+interrupts.
+
+For this patch,
+
+Nacked-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
+
+On 2026-12-09 17:07:07 +0800, Yuanfu Xie wrote:
+> rcar_thermal_remove() only masks the interrupts and cancels the work;
+> the IRQs stay requested until the devres list is released after ->remove()
+> returns.  That list is torn down in reverse order, so the per-sensor
+> structs (allocated after the IRQs) are freed before devm_irq_release()
+> drops the handler.  rcar_thermal_irq() walks common->head without any
+> guard, so an interrupt arriving in that window - and, with
+> CONFIG_DEBUG_SHIRQ, the synchronous call made by free_irq() itself -
+> reads the freed sensor structs.
+> 
+> KASAN reports a slab-use-after-free in rcar_thermal_irq+0xbb/0x120 (read
+> of size 4, priv->id in rcar_thermal_had_changed), reached from free_irq()
+> via release_nodes(), devres_release_all() and device_unbind_cleanup().
+> An excerpt of the report is included below the --- line.  It was
+> reproduced by unbinding the driver in a QEMU VM running 7.4-rc6 with
+> CONFIG_KASAN=y and CONFIG_DEBUG_SHIRQ=y.
+> 
+> Remember the IRQ numbers that were requested successfully and release
+> them with devm_free_irq() at the start of ->remove(), while the sensors
+> are still alive.  Disable the channels (ENR = 0) before that, guarding
+> the MMIO against the error pointer that common->base holds when the
+> probe fails early, because ->remove() is reused for the probe rollback.
+> 
+> Fixes: e0a5172e9eec ("thermal: rcar: add interrupt support")
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Changes in v3:
-> - empty lines before the status were removed in
->   &i2c3, &mmc0, &mmc2, &uart0 and &usbphy as asked
->   by Andre
-> - long comment on ALDO3 dropped;
->   PL supply shown as comment in &r_pio (Andre)
-> - Andre's Reviewed-by was added
->=20
-> Anthropic's Claude Code (Opus 5.5) removed the empty lines,
-> moved ALDO3 comment into &r_pio, added Andre's Reviewed-by,
-> re-ran dtbs_check, a W=3D1 build and checkpatch.
-> I reviewed the code line by line, ensuring
-> correctness and purpose of change.
-> I tested it on my K5C board.
->=20
-> Changes in v2:
-> - rebased on next-20261127; DTS unchanged
-> - dropped the AXP707/AXP803 explanation (Andre)
-> - corrected Ethernet note: v1 only discussed Maxio PHY,
->   now it also says schematic's RTL8211F (Andre).
-> - moved AI note below "---" line
->=20
-> Anthropic's Claude Code (Opus 5.5) drafted board file and Makefile in v1
-> from board schematic (V1.3), KickPi's documentation,
-> vendor's device tree (only for reference values), board measurements.
-> For v2 it rebased the patch onto next-20261127;
-> ran dtbs_check, a W=3D1 build and checkpatch.
-> I reviewed the code line by line, ensuring correctness and purpose
-> of change. I tested it on my K5C board.
+> Tested in QEMU on 7.4-rc6 (KASAN, CONFIG_DEBUG_SHIRQ=y) with the in-tree
+> rcar_thermal module and a stub device-tree node.  Unbinding the driver
+> gives the report below in 3 of 3 boots of the unmodified driver; with
+> this patch applied, the same unbind produces no warning or KASAN report
+> (1 boot).  With a device node that makes the probe fail, so that the
+> probe error path calls ->remove(), the probe returns -EINVAL before and
+> with the patch (1 boot each).
+> 
+> A reproducer is available privately on request.
+> 
+> [    5.089536] BUG: KASAN: slab-use-after-free in rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
+> [    5.089541] Read of size 4 at addr ffff88800b765198 by task init.sh/76
+> [    5.089543] 
+> [    5.089546] CPU: 1 UID: 0 PID: 76 Comm: init.sh Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy) 
+> [    5.089550] Tainted: [O]=OOT_MODULE
+> [    5.089551] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+> [    5.089553] Call Trace:
+> [    5.089554]  <TASK>
+> [    5.089555]  dump_stack_lvl+0x68/0xa0
+> [    5.089564]  print_report+0xcb/0x5f0
+> [    5.089569]  ? __virt_addr_valid+0x19b/0x300
+> [    5.089574]  ? rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
+> [    5.089577]  kasan_report+0x96/0xd0
+> [    5.089580]  ? rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
+> [    5.089585]  rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
+> [    5.089589]  free_irq+0x350/0x4c0
+> [    5.089595]  release_nodes+0x5a/0x90
+> [    5.089600]  devres_release_all+0xec/0x140
+> [    5.089604]  ? __pfx_devres_release_all+0x10/0x10
+> [    5.089609]  device_unbind_cleanup+0x4d/0x120
+> [    5.089613]  device_release_driver_internal+0x25a/0x2f0
+> [    5.089617]  unbind_store+0xb1/0xc0
+>  ...
+> [    5.089745] Freed by task 76:
+> [    5.089746]  kasan_save_stack+0x24/0x50
+> [    5.089748]  kasan_save_track+0x14/0x40
+> [    5.089750]  kasan_save_free_info+0x3b/0x60
+> [    5.089753]  __kasan_slab_free+0x57/0x80
+> [    5.089755]  kfree+0x324/0x510
+> [    5.089757]  release_nodes+0x72/0x90
+> [    5.089759]  devres_release_all+0xec/0x140
+> [    5.089762]  device_unbind_cleanup+0x4d/0x120
+> [    5.089764]  device_release_driver_internal+0x25a/0x2f0
+> [    5.089767]  unbind_store+0xb1/0xc0
+> [    5.089769]  kernfs_fop_write_iter+0x1f3/0x2b0
+> [    5.089773]  vfs_write+0x5fd/0x7d0
+> [    5.089776]  ksys_write+0xc9/0x160
+> [    5.089777]  do_syscall_64+0x11a/0x610
+> [    5.089780]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
 > ---
->  arch/arm64/boot/dts/allwinner/Makefile             |   1 +
->  .../boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts  | 226 +++++++++++++++=
-++++++
->  2 files changed, 227 insertions(+)
->=20
-> diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts=
-/allwinner/Makefile
-> index d1f768dd6461..43c347ce1300 100644
-> --- a/arch/arm64/boot/dts/allwinner/Makefile
-> +++ b/arch/arm64/boot/dts/allwinner/Makefile
-> @@ -25,6 +25,7 @@ dtb-$(CONFIG_ARCH_SUNXI) +=3D sun50i-a64-teres-i.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun50i-h64-remix-mini-pc.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun50i-a100-allwinner-perf1.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun50i-a133-helperboard.dtb
-> +dtb-$(CONFIG_ARCH_SUNXI) +=3D sun50i-a133-kickpi-k5c.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun50i-a133-liontron-h-a133l.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun50i-a133-teclast-p80.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun50i-h5-bananapi-m2-plus.dtb
-> diff --git a/arch/arm64/boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts b/a=
-rch/arm64/boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts
-> new file mode 100644
-> index 000000000000..75ea2a107481
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts
-> @@ -0,0 +1,226 @@
-> +// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-> +/*
-> + * Copyright (c) 2026 Rajan Yadav <rajanyadav0307@gmail.com>
-> + */
+>  drivers/thermal/renesas/rcar_thermal.c | 19 ++++++++++++++++++-
+>  1 file changed, 18 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/thermal/renesas/rcar_thermal.c b/drivers/thermal/renesas/rcar_thermal.c
+> index af6d09a75bb6..afe967e4c61d 100644
+> --- a/drivers/thermal/renesas/rcar_thermal.c
+> +++ b/drivers/thermal/renesas/rcar_thermal.c
+> @@ -39,11 +39,14 @@
+>  /* THSSR */
+>  #define CTEMP	0x3f
+>  
+> +#define RCAR_THERMAL_MAX_IRQS	2
 > +
-> +/dts-v1/;
+>  struct rcar_thermal_common {
+>  	void __iomem *base;
+>  	struct device *dev;
+>  	struct list_head head;
+>  	spinlock_t lock;
+> +	int irqs[RCAR_THERMAL_MAX_IRQS];
+>  };
+>  
+>  struct rcar_thermal_chip {
+> @@ -376,9 +379,22 @@ static void rcar_thermal_remove(struct platform_device *pdev)
+>  	struct rcar_thermal_common *common = platform_get_drvdata(pdev);
+>  	struct device *dev = &pdev->dev;
+>  	struct rcar_thermal_priv *priv;
+> +	int i;
+>  
+> -	rcar_thermal_for_each_priv(priv, common) {
+> +	if (!IS_ERR_OR_NULL(common->base))
+> +		rcar_thermal_common_write(common, ENR, 0);
 > +
-> +#include "sun50i-a100.dtsi"
-> +#include "sun50i-a100-cpu-opp.dtsi"
+> +	rcar_thermal_for_each_priv(priv, common)
+>  		rcar_thermal_irq_disable(priv);
 > +
-> +#include <dt-bindings/gpio/gpio.h>
-> +#include <dt-bindings/interrupt-controller/irq.h>
-> +#include <dt-bindings/leds/common.h>
+> +	for (i = 0; i < RCAR_THERMAL_MAX_IRQS; i++) {
+> +		if (common->irqs[i] > 0) {
+> +			devm_free_irq(dev, common->irqs[i], common);
+> +			common->irqs[i] = 0;
+> +		}
+> +	}
 > +
-> +/{
-> +	model =3D "KickPi K5C";
-> +	compatible =3D "kickpi,k5c", "allwinner,sun50i-a133";
-> +
-> +	aliases {
-> +		serial0 =3D &uart0;
-> +	};
-> +
-> +	chosen {
-> +		stdout-path =3D "serial0:115200n8";
-> +	};
-> +
-> +	leds {
-> +		compatible =3D "gpio-leds";
-> +
-> +		led {
-> +			function =3D LED_FUNCTION_STATUS;
-> +			color =3D <LED_COLOR_ID_BLUE>;
-> +			gpios =3D <&r_pio 0 10 GPIO_ACTIVE_HIGH>; /* PL10 */
-> +		};
-> +	};
-> +
-> +	reg_usb1_vbus: regulator-usb1-vbus {
-> +		/* USB-A port power switch, also powers the on-board USB hub */
-> +		compatible =3D "regulator-fixed";
-> +		enable-active-high;
-> +		gpio =3D <&r_pio 0 8 GPIO_ACTIVE_HIGH>; /* PL8 */
-> +		regulator-min-microvolt =3D <5000000>;
-> +		regulator-max-microvolt =3D <5000000>;
-> +		regulator-name =3D "usb1-vbus";
-> +		vin-supply =3D <&reg_vcc5v>;
-> +	};
-> +
-> +	reg_vcc5v: regulator-vcc5v {
-> +		/* 5V rail, powered from the USB-C port or the 12V DC jack */
-> +		compatible =3D "regulator-fixed";
-> +		regulator-always-on;
-> +		regulator-min-microvolt =3D <5000000>;
-> +		regulator-max-microvolt =3D <5000000>;
-> +		regulator-name =3D "vcc-5v";
-> +	};
-> +};
-> +
-> +&cpu0 {
-> +	cpu-supply =3D <&reg_dcdc2>;
-> +};
-> +
-> +&ehci1 {
-> +	status =3D "okay";
-> +};
-> +
-> +&i2c3 {
-> +	pinctrl-0 =3D <&i2c3_ph_pins>;
-> +	pinctrl-names =3D "default";
-> +	status =3D "okay";
-> +
-> +	rtc@51 {
-> +		compatible =3D "haoyu,hym8563";
-> +		reg =3D <0x51>;
-> +		#clock-cells =3D <0>;
-> +	};
-> +};
-> +
-> +&mmc0 {
-> +	bus-width =3D <4>;
-> +	cd-gpios =3D <&pio 5 6 GPIO_ACTIVE_LOW>; /* PF6 */
-> +	disable-wp;
-> +	vmmc-supply =3D <&reg_dcdc1>;
-> +	status =3D "okay";
-> +};
-> +
-> +&mmc2 {
-> +	bus-width =3D <8>;
-> +	cap-mmc-hw-reset;
-> +	mmc-ddr-1_8v;
-> +	mmc-hs200-1_8v;
-> +	non-removable;
-> +	vmmc-supply =3D <&reg_dcdc1>;
-> +	vqmmc-supply =3D <&reg_eldo1>;
-> +	status =3D "okay";
-> +};
-> +
-> +&ohci1 {
-> +	status =3D "okay";
-> +};
-> +
-> +&pio {
-> +	vcc-pb-supply =3D <&reg_dcdc1>;
-> +	vcc-pc-supply =3D <&reg_eldo1>;
-> +	vcc-pd-supply =3D <&reg_dcdc1>;
-> +	vcc-pe-supply =3D <&reg_dldo2>;
-> +	vcc-pf-supply =3D <&reg_dcdc1>;
-> +	vcc-pg-supply =3D <&reg_dldo1>;
-> +	vcc-ph-supply =3D <&reg_dcdc1>;
-> +};
-> +
-> +&r_i2c0 {
-> +	status =3D "okay";
-> +
-> +	axp803: pmic@34 {
-> +		compatible =3D "x-powers,axp803";
-> +		reg =3D <0x34>;
-> +		interrupt-parent =3D <&r_intc>;
-> +		interrupts =3D <0 IRQ_TYPE_LEVEL_LOW>;
-> +	};
-> +};
-> +
-> +&r_pio {
-> +	/*
-> +	 * PL0/PL1 are the I2C connection to the PMIC, so this would
-> +	 * create a circular dependency:
-> +	 * vcc-pl-supply =3D <&reg_aldo3>;
-> +	 */
-> +};
-> +
-> +#include "axp803.dtsi"
-> +
-> +&reg_aldo1 {
-> +	/* AVCC, PLL and DRAM 1.8V */
-> +	regulator-always-on;
-> +	regulator-min-microvolt =3D <1800000>;
-> +	regulator-max-microvolt =3D <1800000>;
-> +	regulator-name =3D "vcc-pll-avcc";
-> +};
-> +
-> +/* ALDO2 is for LPDDR and not used with the DDR3 on this board */
-> +
-> +&reg_aldo3 {
-> +	regulator-always-on;
-> +	regulator-min-microvolt =3D <3300000>;
-> +	regulator-max-microvolt =3D <3300000>;
-> +	regulator-name =3D "vcc-pl";
-> +};
-> +
-> +&reg_dcdc1 {
-> +	/* SoC I/O, USB analog, eMMC and SD card */
-> +	regulator-always-on;
-> +	regulator-min-microvolt =3D <3300000>;
-> +	regulator-max-microvolt =3D <3300000>;
-> +	regulator-name =3D "vcc-3v3";
-> +};
-> +
-> +&reg_dcdc2 {
-> +	regulator-always-on;
-> +	regulator-min-microvolt =3D <810000>;
-> +	regulator-max-microvolt =3D <1200000>;
-> +	regulator-name =3D "vdd-cpux";
-> +};
-> +
-> +/* DCDC3 runs in dual phase with DCDC2 for VDD-CPUX and has no node */
-> +
-> +&reg_dcdc4 {
-> +	/* VDD-SYS, also used as VDD-USB */
-> +	regulator-always-on;
-> +	regulator-min-microvolt =3D <950000>;
-> +	regulator-max-microvolt =3D <950000>;
-> +	regulator-name =3D "vdd-sys";
-> +};
-> +
-> +&reg_dcdc5 {
-> +	/* DDR3 */
-> +	regulator-always-on;
-> +	regulator-min-microvolt =3D <1500000>;
-> +	regulator-max-microvolt =3D <1500000>;
-> +	regulator-name =3D "vcc-dram";
-> +};
-> +
-> +/* DCDC6 is not connected */
-> +&reg_dcdc6 {
-> +	status =3D "disabled";
-> +};
+> +	rcar_thermal_for_each_priv(priv, common) {
+>  		cancel_delayed_work_sync(&priv->work);
+>  		if (priv->chip->use_of_thermal)
+>  			thermal_remove_hwmon_sysfs(priv->zone);
+> @@ -448,6 +464,7 @@ static int rcar_thermal_probe(struct platform_device *pdev)
+>  				       IRQF_SHARED, dev_name(dev), common);
+>  		if (ret)
+>  			goto error_unregister;
+> +		common->irqs[i] = irq;
+>  
+>  		/* update ENR bits */
+>  		if (chip->irq_per_ch)
+> -- 
+> 2.43.0
+> 
+> 
 
-This node is redundant.
-
-Best regards,
-Jernej
-
-> +
-> +&reg_dldo1 {
-> +	regulator-min-microvolt =3D <1800000>;
-> +	regulator-max-microvolt =3D <1800000>;
-> +	regulator-name =3D "vcc-pg";
-> +};
-> +
-> +&reg_dldo2 {
-> +	regulator-min-microvolt =3D <1800000>;
-> +	regulator-max-microvolt =3D <1800000>;
-> +	regulator-name =3D "vcc-pe";
-> +};
-> +
-> +&reg_eldo1 {
-> +	regulator-min-microvolt =3D <1800000>;
-> +	regulator-max-microvolt =3D <1800000>;
-> +	regulator-name =3D "vcc-pc";
-> +};
-> +
-> +&reg_fldo1 {
-> +	/* VDD-CPUS */
-> +	regulator-always-on;
-> +	regulator-min-microvolt =3D <900000>;
-> +	regulator-max-microvolt =3D <900000>;
-> +	regulator-name =3D "vdd-cpus";
-> +};
-> +
-> +&uart0 {
-> +	pinctrl-0 =3D <&uart0_pb_pins>;
-> +	pinctrl-names =3D "default";
-> +	status =3D "okay";
-> +};
-> +
-> +&usb_power_supply {
-> +	status =3D "okay";
-> +};
-> +
-> +&usbphy {
-> +	usb1_vbus-supply =3D <&reg_usb1_vbus>;
-> +	status =3D "okay";
-> +};
->=20
->=20
-
-
-
-
+-- 
+Kind Regards,
+Niklas Söderlund
