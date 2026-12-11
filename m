@@ -1,81 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796989795;
-	b=X7JnOYFK9Wg7axzD9a0rWwrikeABGON91aLBQwt61+mnLzRYZIScx4BzlbgG9qR9MFQ8
-	 AnIvRC3URvE9aS6larYyOjQEgpk9XV/xJcFN4+4tF9/DGgoFI4zEctK+uEjFzaKctRbKB
-	 8awro5BprkxXDjQu8LuEUQUIiIoqeTo4HMKLGMseJ2wlTNVBG5IiL464Pv7PnG2QPLy8O
-	 O3nellWJF2m1L4bs5F8ZW4s4pqLShs1GTYetlS8Jq7sPhFVdTRTt0AxeJRjf5bPXU6lA7
-	 5ZiQHv8/+soNWL41iFggNICwrGeietir/CNVNyg8cPQZgd36vdhOEPeBTpy9lTopHiw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989795;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Uv32GjiN1Jq3eo81F8+rLDU9gWCyEadSlAuAaRewF8E=;
-	b=PtvXxL7kgFy898NlGNvWONu6pFCKp4i8GDTomfYXfDuiTni4wpgyRkv5neqKds3qzlIx
-	 +NJdoa1/qx68IK6r1xqFkAuWwCwi89kj9QPb5M047ofsd060AsV0sD4k6M8mCjd8h7CUg
-	 5gxq3bHfkyT6UCpBdfoeUeS2AOM6K3GrWRQeYG9w9IV2nSDoQUJT2PeSRQP79HlCk3WYt
-	 MRk833SsIZWtOr29t2hgQ0GuEfOoe986EKZMTXnXxdmRjsA2MMNXQBEjzeY/07d9NprJV
-	 eF8bvleer6O/r3Rma7O03p2a++YsEfE3/ng9nqr81Ac6GVX2MXGY42iuMRw6ihPvIvA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=sBU6YUex;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796989800;
+	b=4QaMJWO+e+ipFiN6nUKNEAnRhDYSIcL+f53GwylHfE9xTzkJnJHvP/RTM75tO7OqYyld
+	 iiu50uyeif1N7mCne8/OJPlnvk2Ho4l9intlr25x20RHHkPSVirTfX39VS0/Ds/GqrdoO
+	 yQ0ibdrp+K1NnwkY24o+47rGjxY7qm7RJRs3pBQvraruaTmzUUk6/Uy11PJAUwoyrWZEq
+	 cBRV988xsJetHyzzNi5Sh3JTnMSWSL6BXNkG3vWVLpxRgLF/RRX9yNvpNARz5HXSJSUgV
+	 fDecNG/r65TLVIzYlelzkhf+qScGonms6z3FK19U1/vv+X4/qM+WPBVPLVBCAcJt4NA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989800;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=KotE6rrN7jGLw2LRjJahANvMmMFY7aEnf+SVKO+j2yw=;
+	b=GzJhKpkFwuZipoUvMA2YPR/bHGTFKtzvbukBQqMr4srFkdg+L/zCaUYzM47dVNtGYOHW
+	 wfAN1/cy0n9uu+WVjh4AFk83axzLN77d7yGg9mivHEKfQlhqy/whVUKCzZN+nLpfeLWsC
+	 3JOYzoA2Q2O39EY3KE3JngM9jWQU8bTb4NF/2nXNlbJZ6C8gAOt+ysFaevHEdVUNBiD6C
+	 4gC1kPfYlNdEiNSDeQyAyvRDdLFwUxadjwSpu607jHMwQx2vGaId+rg95Nvw+yqgMYVte
+	 YoO+utFVSrgxzOAhiTNbY8fYoytMwr+LLak7E6lxEuXSWJV9z59BUPzv9zpEv2A+eYw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zj+Yde5b;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA476606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:49:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA476606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 670A7606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:50:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 670A7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=sBU6YUex
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB90BV31076155;
-	Fri, 11 Dec 2026 11:49:48 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=Uv32Gj
-	iN1Jq3eo81F8+rLDU9gWCyEadSlAuAaRewF8E=; b=sBU6YUexUgIbxybECZN24u
-	kmogQw4+Z1lil1qn3qZuSmP1o07tAQFacIrboY62U0VkGQjV0p8VLYNR36JebBXL
-	PJBVoDUeRvPnPVVDLi6Gxb2HSjvU7sNUBTOCrqQSI4I1boSMbeyQsBF3o/L2nXZl
-	/5p/rGJo0xGyQ/K1L+tkSBE5iM6HXuZ3uvxg2ilbL2oohvkBDSJkjkUYIZdlOTlC
-	WtjvpKu2G/OBAb1aOb/eoltlxaFeZFm3mHrY9+oVcnnbq8kduYGnfrg/uf5PFKx3
-	fBJM6DQ2+ybDAFT+OLt2maj+n4KlbO7yrzKILN/Eulq3zp5BNGzbfyWuKbvbnGkQ
-	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca43py5m-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 11:49:48 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8nNKG1361402;
-	Fri, 11 Dec 2026 11:49:47 GMT
-Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jfjxuxpsm-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 11:49:47 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BBBnktM22348380
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 11 Dec 2026 11:49:46 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7BB1058056;
-	Fri, 11 Dec 2026 11:49:46 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8E71758060;
-	Fri, 11 Dec 2026 11:49:43 +0000 (GMT)
-Received: from [9.61.105.196] (unknown [9.61.105.196])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Fri, 11 Dec 2026 11:49:43 +0000 (GMT)
-Message-ID: <949dbee3-36c6-484c-92a4-2d1392609bb8@linux.ibm.com>
-Date: Fri, 11 Dec 2026 17:19:42 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zj+Yde5b
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-386bd881d39so1464518eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:50:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796989799; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EkIkkieW6r/96nQswErtWicsDzIKq3nhV+VVT2DtvkK4NK01+nkc0oipUAD/eUalpq
+         2oAnXHMc3sNVlh2shDnFIOxrlgBoQUY4X9pW4hOjt5x7UT0glRtg1O9oROjODzqxcxOh
+         zJAsV2MU3Z6CfSCSfhkAMXVzUk5ILYkEQD8NT+XFoWdV8kEmThIKmYLLt2KEl42PHaTH
+         HlK8cyAGAFI25AM4yilCtVsH7skgzoz65rPRCKEa97+0nWaZrOze5E80wgYCChq9hUhL
+         afOaNnH+VVnLMj4m5JbJk6in2pWpJohoZiUqii8w4g/cWSgT0bH3/SGHlOt8LJJtY9Jb
+         T+Xg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=KotE6rrN7jGLw2LRjJahANvMmMFY7aEnf+SVKO+j2yw=;
+        fh=S0da8Xe0SEkpd6KtX1PutydWyLSIhUhPCfWlQyUiO2o=;
+        b=sPopc4qgvbbna7g91UKNCJZeC/n+fMJAuZi4Qtpf6pQ9F2xykXspYBgjcLrXuGTqzV
+         S/YbaOtliSzDlVNAn+6JiJqWE5a83mLcP91SqRmPcG0/KuJO6LedeGyVbDmfKhhKLT3P
+         gEyD1k6ZnUKa/5ri/1EPFWxYWx31kjDhGpC/dnQn3EKdDIzbEcP+O3qhixflhrBJeKND
+         hL96wqSYLDS1px8qjaCb8ueTabgENfybu1JxsRAyGmvp6X2xDdAy9j7XD4zftplI0T5x
+         fr0gOgB3iCiloXQikdvhpXe9apvNyfx2apuFoEv+SmEG+cE/1taW9GB4jWJm6vbQgQi7
+         Creg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796989799; x=1797594599; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KotE6rrN7jGLw2LRjJahANvMmMFY7aEnf+SVKO+j2yw=;
+        b=zj+Yde5bouAbz33bI+1gKP0w0ZssyKQoI8WXqUP+Gzo+jRAPnbOSphDsUsUujk/tHQ
+         gjO/RVgB9ouFLZWSteH6Ag4Qnp1Q3krgvpOWhuWdXP+o74kLqki0GKT3AfJgmzQNDEKb
+         3U6VG93orbXo1u4+4Fk7GK4cg42nR1Q3c5OKTOUoDcoIm6BuUMgphZlVbKbpt6WPNtYy
+         Dw2jSW842D6JmZjqkZw18AmRubRsye9qXspK3uPTVcXK04mqoW0D+DIaAzfXI2etoNGe
+         iVqP3YHsg6N61k1FPsrF1WHjtk1mKLHrPSEc/iC4UFpKOsOwbu+f9+fiPXWKBIGJfs8P
+         DQKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796989799; x=1797594599;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=KotE6rrN7jGLw2LRjJahANvMmMFY7aEnf+SVKO+j2yw=;
+        b=d6h9Lg6EHZqAI0fbG7myBes1UI8ygzrfTn4ZaeFYYdCyLgVwwAWVbe7ce0PuD6vOKj
+         xoQC+Nh+5z+2Kn1Z+FZec3o4xXQ3QauUaaF8sAJNt77uqn63dlF1MVQhmFfbUgvRrKyr
+         PfSE3QQzCAhRMKqZcBLOGM5T2UL5A3YTxMC49dZBvinYzi+bOcXZ4iuTH2Nh/C9CleFT
+         bAWICvLWU+m6iB3C+RXoBI8U7CGciQOS8nM3qwwDMW0sGEOvvkYmhh04U+AAvv8B7N0K
+         qiGACs+RdnzbQC/GXYcI34N+42yPM6OyXQXfxrbpKQ7bWfbRJ5UrTdsBgxZYpXrOWsK0
+         NsuQ==
+X-Forwarded-Encrypted: i=1; AL+hErFZuL+cOchnRhpl4uf3VlMl5tzEAiGcHrUdRkD/HaHr2jpYQShmS8Amw+QaqHaaUxOMSmua82Ow+gtFAcs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZ14yQKuOWnT4zNWt7/STASwgfqPCoj/FpmUch4fnfxamn14k4
+	X0Hi5DcBn7FFdmxozR4wy7iYyfbHndx1zfPSgzFih0cqfbKEfRryjpd7Om4ViB3wIHN42x9M5Tw
+	4+3O5yvFhwb4re9PSU0FA/CVbS0Pbfg8=
+X-Gm-Gg: AZFdTZeD3528iKIlftNyoaA9kOZYcJGrn5jaC1fDCxBIg39LgXflrmthD/86usRlD6z
+	QoyW68TbXK4IXpXA3RThBYlOkIgyHF1BT7b0Yyl2UFCw7Q01foHQ8kGWtD96pjRkavWBcOIhFWQ
+	MBbpL2n9chaQH9ckEa+SsmQhXdjp31PxHsVRQvimkhSp24fc9mvk6YUdXQeYub+pgFcXs1/SH48
+	uROXw1J2mPSXMbShAZRpVf4ktUE3JrVbX1vrLU/XOQSxYpnNVBxtA95vaVMShG49zigKcxExh3p
+	iET5bjwjpqptQbT/ex8S0CiMunjEsH3nWdM1V0s6uoVf/dionc7V47mb/5937zQjsszGLfbMHqj
+	1ivfTg04wny/E5UM2IIHDka8UATjHQHN1KLXJ4t5vyHlQ/98DSLOBFA3/hjJRJEG+u6cydex4gA
+	iMJWaohiz6+6UnmXE=
+X-Received: by 2002:a05:7301:678f:b0:387:5117:e0 with SMTP id
+ 5a478bee46e88-389e35a5bc6mr2227996eec.7.1796989799440; Fri, 11 Dec 2026
+ 03:49:59 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,83 +104,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] list: Document hlist_move_list() behavior for
- non-empty new
-To: Ziran Zhang <zhangcoder@yeah.net>,
-        Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-        "Paul E . McKenney" <paulmck@kernel.org>,
-        David Howells
- <dhowells@redhat.com>, Jonathan Corbet <corbet@lwn.net>,
-        Jordan R Abrahams-Whitehead <ajordanr@google.com>,
-        Marco Elver <elver@google.com>, Edward Cree <ecree.xilinx@gmail.com>,
-        Simona Vetter <simona.vetter@ffwll.ch>
-Cc: linux-kernel@vger.kernel.org
-References: <20261211113303.13848-1-zhangcoder@yeah.net>
-Content-Language: en-US
-From: Nilay Shroff <nilay@linux.ibm.com>
-In-Reply-To: <20261211113303.13848-1-zhangcoder@yeah.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0NSBTYWx0ZWRfX6/Aec7el7Sn5
- m2QsrYytNbWwO5hWXyebek4Zc6zVg2CkIYLjOnPsN7xGnltvGibf1PNyxZNDIK7LDPsOhk+NCTJ
- PaqtVYvlUdLIf6viFCLSXXT8siNIseV/S+647lAUZomA1SSoO9I3fr59fus/3Q9BoxhjqezkSWb
- aJTxnKJ+szYGgV8WVn+4Cy9D6lWOI9uMiLTvFJykIe268k0KM2nsXJJON5jRdPvVXHfECGIbaE1
- +cOmKPKXg0Aq4cJlhCeQ9++BDrBY3+SVpK5f/T4Esq7yb8dfmF9NkeryeSAKHe6tA6h6yLYQkZb
- OB4Vg3hMQloTOOyqTGg87MRRENbtan9vWEiOWcyxCAPzHUNIQiqUAp5n85qck/wGbuLQtTzrve0
- C3Ho9lOFY6unDN9rz/8EZAzz6WRxrGpt1a+AX2rkuYPib5QjBokGkrR4uxGYEL1FLaUbW1O/TS5
- Ta9EBZaqN0t3o3LURSQ==
-X-Proofpoint-GUID: JMCotKHW1F8Il8yCKgVLtWS33AIS6BMc
-X-Proofpoint-ORIG-GUID: 5gHtTVX_IhA2KkqmJm5T7P8AxoGTqc-e
-X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b1be35c cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=KtC3Zy30AAAA:8
- a=VnNF1IyMAAAA:8 a=Jo3GhI4rI_MThShOYecA:9 a=QEXdDO2ut3YA:10
- a=ZiCp3jveahJobFVY1DVN:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0NSBTYWx0ZWRfX8SosBR/HSkB9
- tw1Wpaq62zz+l7Cc6uhUuWPbO5yYiZT+C65oqi9mtHCKA0yj+4Lbf9xJW/Ki9vNlHCmU/97XVjm
- aa1IoVjXcnDTOft+N1B05myBf6QDOXg=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
- clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110045
+References: <20261120-etnaviv-gpu-freq-trace-v1-0-445fc6eacddf@igalia.com>
+ <20261120-etnaviv-gpu-freq-trace-v1-7-445fc6eacddf@igalia.com> <2c16c8f0a5bc44fdc767d7830781ca1ef943cb65.camel@pengutronix.de>
+In-Reply-To: <2c16c8f0a5bc44fdc767d7830781ca1ef943cb65.camel@pengutronix.de>
+From: Christian Gmeiner <christian.gmeiner@gmail.com>
+Date: Fri, 11 Dec 2026 12:49:45 +0100
+X-Gm-Features: Aa3M54p0h3LHeKolBDrIqlhUIONSKfKnW-77YFeMFpnD3bXqD0d-z-Jx2cxWmgM
+Message-ID: <CAH9NwWd=335T320-5MfR0J40zgFNCSszuO6FwTY+i+J_xKGUhA@mail.gmail.com>
+Subject: Re: [PATCH 7/7] drm/etnaviv: Add an ioctl to read back GPU clock changes
+To: Lucas Stach <l.stach@pengutronix.de>
+Cc: Russell King <linux+etnaviv@armlinux.org.uk>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, kernel-dev@igalia.com, 
+	etnaviv@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org, Christian Gmeiner <cgmeiner@igalia.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/11/26 5:03 PM, Ziran Zhang wrote:
-> hlist_move_list() overwrites new->first without checking whether new
-> already contains entries. If new is not empty, its original entries
-> are silently discarded.
-> 
-> Document this in the kernel-doc comment to warn callers.
-> 
-> Signed-off-by: Ziran Zhang <zhangcoder@yeah.net>
-> ---
-> v2: reword the note per Nilay Shroff's suggestion
-> 
->   include/linux/list.h | 3 +++
->   1 file changed, 3 insertions(+)
-> 
-> diff --git a/include/linux/list.h b/include/linux/list.h
-> index e3753695e..70b35d968 100644
-> --- a/include/linux/list.h
-> +++ b/include/linux/list.h
-> @@ -1166,6 +1166,9 @@ hlist_is_singular_node(struct hlist_node *n, struct hlist_head *h)
->    *
->    * Move a list from one list head to another. Fixup the pprev
->    * reference of the first entry if it exists.
-> + *
-> + * The caller must ensure @new is empty; otherwise entries already
-> + * linked to @new become unreachable from that list head.
->    */
->   static inline void hlist_move_list(struct hlist_head *old,
->   				   struct hlist_head *new)
+Am Fr., 11. Dez. 2026 um 11:02 Uhr schrieb Lucas Stach <l.stach@pengutronix.de>:
+>
+> Am Freitag, dem 20.11.2026 um 11:40 +0100 schrieb Christian Gmeiner:
+> > From: Christian Gmeiner <cgmeiner@igalia.com>
+> >
+> > Userspace that converts GPU cycle counts to time needs the core clock
+> > rate a job ran at. The trace event has this information, but only a
+> > privileged tracer can read it.
+> >
+> > Keep the last 256 clock changes per GPU in a ring buffer, 10 KiB per
+> > GPU. A record is written together with the trace event. It has the
+> > same times and flags, the rate after the change and a sequence number.
+> > The ring only fills as fast as the thermal governor changes the
+> > cooling state.
+> >
+> > Add an ioctl that returns the records newer than a given sequence
+> > number. It also returns the newest sequence number the kernel has, so
+> > a reader knows when to call again. A reader that has fallen behind
+> > sees a gap in the sequence numbers. The caller passes the size of its
+> > record struct, so the record can grow later without a new ioctl. The
+> > first clock setup after bind is recorded too, so a new process can
+> > read the current rate.
+> >
+> > Bump the minor version so userspace can check for the ioctl.
+> >
+> How would userspace correlate the clock changes to when a job from its
+> context has actually run on the GPU?
 
-Looks good to me:
+Mesa takes the CPU time at submit and the timestamp of the out fence.
+It uses the rate of the newest record before the fence. A change after
+the submit is fine if it happened between jobs. If the BUSY flag says
+a job was running during the change, the rate is unknown and Mesa
+drops the timestamp.
 
-Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
+> If we only change the clock
+> between jobs, why can't this be a per context ringbuffer with
+> statistical information about the actually executed jobs? An entry
+> could then be something like
+>
+> fence ID (so userspace can match it with its submitted jobs)
+> start time (timestamp of the scheduled fence after the job is finished)
+> end time (timestamp of the finished fence)
+> clock rate (the GPU clock rate used during execution of this job)
+>
+> Maybe throw in some reserved fields in the entry, so it is extensible
+> with more information if needed.
+>
+
+That is simpler for userspace. It gets the rate of its job and does not
+have to match time windows. I will do it this way in v2. Two questions
+before I start:
+
+- Fence IDs of one context are not contiguous, so a reader that fell
+  behind can not see a gap. I would add a per context sequence number
+  to each entry. Is that ok for you?
+
+- Mesa reads the entries when it resolves a timer query or a u_trace
+  flush, which can be a few frames after the submit. glmark2 submits a
+  few hundred jobs per second. I would start with 256 entries per
+  context and allocate the ring on the first ioctl call, so contexts
+  that never call it pay nothing. Does that sound fine?
+
+-- 
+greets
+--
+Christian Gmeiner, MSc
+
+https://christian-gmeiner.info/privacypolicy
