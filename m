@@ -1,53 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995265;
-	b=POf+LSkF54I8SP1AvzYFGKQzcB8jEYIIDPLBYs7JW8cK+8daHMCR5oS/R2skvZTu0A9q
-	 n3hGUAcI0tHGtmWIIAMAb1WYLJZMQmDLrpp/fRdDj0Nyc+2R7+DtZF/Whza/Vr0mX4X0G
-	 Mtp67bWacBunxShVIVf5F7VrCFCCEzo9ZXdTejrqfJJkBS4N4FZT/Z9XPvqNKFXDI+Rhw
-	 /z1vFYsv0Bxeg+TzNED37dA/Hzd2YITdY7fhtsNmYXsg+MTpuPe0STCSIVUyzOMD4D5b5
-	 3tMYqTGoHkm4RSe0GsODFnj22wdJgc0CinSr2hgSx1JrBE/24m78cUS1QbQowKAHgSg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995265;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=rq89kJYV7b0fXdIQ/Wf8ERjSMaSSMgxKb6/8o9wlROI=;
-	b=NHoh7Bmvbm9tFokI1xLpy4J9JwJ90sswO9RzlCElTO0fPargz83aUbPFIsUzGxouhM9W
-	 qp9XMm4bnXWUAJ3Sw/F2ZOvcBf9DhECpdBvzQ6b0suJ2DwQsCU57isxwyk4DpG5DcDWrH
-	 GNyYW/NQ+vk5APKKOpd2Ua2HAR45CrJ69yKmpK2JyiXvgMk1LE6BWKFXOkzrfjVfPxTrs
-	 QecVr7mc+hQ1mHZghpF9nuPS68yNTe8aAETcK2zRGYPpgaalTllMX6ikERXUiinmi4NO1
-	 gP+GvCzIBEv6z2bezZE61rLGtF7m3UJe50FieZOIrfJZHnlyfiNtcVwXli5yzr0kQAA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eKesjOBK;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796995281;
+	b=YKRGLrzwco7E/k/E8XccalKXbp/XMQoT/jWEjP1K1OJcqNcMd86bOkZDpMCQJaRiLnJA
+	 j+6mdKfS7dGSTA1y+TILVwYv+qlq/kDYf4oLESmtnTpzvdRMZXGBN24NY1ukdisIJqEmS
+	 +T99Rrc0epnJEK1vOofropK20mNNQv873YA/bm7eYdWd9JiA6gedPLDDhQNCvsxj1yEO6
+	 CLyn0lAUwONVBH0TTzynirPETaK1P8o+stQcSwWdGldfQ49xs2D9RkdkS28snlXPOkoYL
+	 Sj7gvZtFWmkmb+hZvV3Vy8WkcD1WFychhjTk09NVQlXBd0vQp8nRi3Cnku/p6CjqGdw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995281;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=R77QX9+kWN0OO3mDAj5N+z15PoIWTwSO0zaryff5bZw=;
+	b=htapyz+yhB/44Wn8eI4pesP05bm9bGfm6W3ECaEKaKrvr5HzGb5+ofvzxAAfdy+sxdA+
+	 sjjyla0uE0VgI4+FyI62EiKA8uepKdN97pV1G4VmDpjUPmd2HNC5280gxxevrbbSu/MB9
+	 rInO+kk+ZW7VrmzFkRgCyRqm8k73ZuJEiWXS0TTqpLLaNRy/h6Zvm179d8BWrcs4RoumC
+	 jxBI4PCuhbrDT9GsmzaEw25S3dSWsnJ49OCToIc9P0zhJC+OUNZIt1zIUtavcYyKjYqs3
+	 ElNApHbD9IzIYrTH9bS178TEiZG5u49PnQUlCryOrDIgO55mS0cQ1cJpHvyUW5sbjZA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Me35ugcv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E770606A31A;
+	Fri, 11 Dec 2026 13:21:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Me35ugcv
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796995280;
+	b=BqgzDsdyg8+K+V2aPA1SxI6Wnp5FN9+IjAslKrH0kmjdbnx+MfoqIV9OtJWUDrPSw3T4
+	 hnVT3cQ9o7oslKcPz1EY0jTs0xeGkT81Ves/zi4g48U8dgxlLQZvor3ZcIF6nnLzplsiU
+	 SzMkEV6F2L8qznoSgge2jShW6NueN+7d1lb555oqbRWXJCin2mbOlCBpUyrvEOrJXjDyg
+	 7eSjHThiv8lJTnVb7jE8U6PNmDIaGlbV4rBcL1K8t5fsYVB/CF3igpEnhoGj8YGbmLSIZ
+	 +YhhWYnvjXq4A+IYtLAgMLfRzYjQYB1YO4TNwb7SHF78umS+ooJYRHB2pf9bJbUU/3g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796995280;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=R77QX9+kWN0OO3mDAj5N+z15PoIWTwSO0zaryff5bZw=;
+	b=ic3kjcWIlwePIhY7GI/GyPlsQW/cAyUUspBJHKt3TKaUU62No9zvl3zSkN1WABSWGO9s
+	 RCIgfNzUEb4IK/7fsY/emK14cDGcpC9s0pTJjdLhE2F18su4LnJhky/xVd5Hq9GpRdkde
+	 n4IUJVEQRfkMzeBonhb9mbfZzAZ41FF23hClutsoNducfGIOt9gUJfwIflY3SMh46/Qpn
+	 W4y1jGLs/XKnWFjnqCIr51978TNT1YS5GZMh1rbPdyhA65nNyEDDtGAMgJMWub5In2a9l
+	 HOgToyIGy+J6zCJpwqYThW3YU7vO3+llIHZi9WuOSoJQiGkohCR5TDHhSHFqwALwNwA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9826F606A31A;
-	Fri, 11 Dec 2026 13:21:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9826F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eKesjOBK
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709ce2223;
-	Fri, 11 Dec 2026 21:20:56 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Vincent Shih <vincent.sunplus@gmail.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	linux-rtc@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3] rtc: sunplus: fix IRQ setup ordering in sp_rtc_probe
-Date: Fri, 11 Dec 2026 21:20:54 +0800
-Message-ID: <20261211132054.1354835-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <sashiko-outbox-263123@kernel.org>
-References: <sashiko-outbox-263123@kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id 5CB481F0092B;
+	Fri, 11 Dec 2026 13:21:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796995280;
+	bh=R77QX9+kWN0OO3mDAj5N+z15PoIWTwSO0zaryff5bZw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Me35ugcv2eHMM7vyj3co2kkIsUZn31lGv17oL+TYShc7FZ7qnMMlXSzwsvHmToYMe
+	 aYIYzZW13S0KCKgSoJN/IkBQjI0cSA6Nhc1hkNKKk/Ndy8LS9ygCxKLF/WU4wwOqTk
+	 o3XPMk7bz7r1BoVEzqJgS0aGExwHh3Tg7Yg9rWZdwwl7lSyd5DULga28CBLNpzKfOR
+	 Eap3SDYp/mDxyRYxVFWmW/HImNeetyPCMgrltbfGVrKkFBgymOb6sFsypiZmIbU5sA
+	 AfsGadREqcsU0COsxwEAMhcYgfwn8Z314WT4yqpucZ+dJH8J8vHKJzuJ9b92w/hsTn
+	 H0c/d1pIeOkaQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CB99852801;
+	Fri, 11 Dec 2026 13:21:19 +0000 (UTC)
+From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Date: Fri, 11 Dec 2026 13:21:19 +0000
+Subject: [PATCH v2] ASoC: soc-card: Finish the deferred resume work when
+ unbinding the card
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,157 +83,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2654391cd03a1kunm393ef494de9a6
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHx5KVh0fGk5ISR9JSx5MGlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=eKesjOBKiyCZSXuXSs0mdryUIkNK/uOhe94OqkLGsCqxGlLOOGA/ZLx20E8uVnRmMiGTad9a2ONycvr4kCbivj4BkD4TzC1p4zajTkDlO4OY5/+l4242BzMPbuNFNioiBez6r8U73cJLkhZbqhmxcUVjycpipSzvq7kLUNuMjTI=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=rq89kJYV7b0fXdIQ/Wf8ERjSMaSSMgxKb6/8o9wlROI=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-asoc-resume-finish-v2-1-a04dbaca2faf@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAM74G2sC/yXMQQqDMBBG4avIrB0wgUbpVaSLJP3VERolo1IQ7
+ 960XX6L905SZIHSvTop4xCVJRXYuqI4+TSC5VlMtrHOWGPY6xI5Q/cXeJAkOjFMaG6uDc75jkq
+ 4Zgzy/k37x9+6hxlx+57ouj4T+fC9dgAAAA==
+X-Change-ID: 20261211-asoc-resume-finish-e1b0567b66a8
+To: lgirdwood@gmail.com, broonie@kernel.org
+Cc: perex@perex.cz, linux-kernel@vger.kernel.org, 
+ linux-sound@vger.kernel.org, tiwai@suse.com
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796995278; l=3351;
+ i=shyckless@gmail.com; s=default; h=from:subject:message-id;
+ bh=zeEBC8hO4wyxy2+kkeUxWVRm1T+vmwBG++n9xHdjMyI=;
+ b=VyW7f+RPoRpY6DGm9olKzC4sdaF4Ilm85zj5I+//LphecTTzimexOWf6IfY8xmXdhE0p0YGJs
+ R3lVDRA5ti3Ce+WyNLaU6+EcYDaUP68KZGsrhWuiaSeIYr646G/cqUe
+X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
+ pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
+X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
+ auth_id=1498
+X-Original-From: Suyuan Wang <shyckless@gmail.com>
+Reply-To: shyckless@gmail.com
 
-sp_rtc_probe() requests the RTC interrupt before the clock and reset
-are enabled, before device_init_wakeup(), dev_set_drvdata() and
-sp_rtc->rtc->ops are set, and before the RTC device is registered.  The
-line is live as soon as request_irq() returns, so an interrupt in that
-window enters sp_rtc_irq_handler() with the driver data still NULL and
-oopses.  With rtc->ops still NULL, rtc_timer_do_work() also returns
-early without calling pm_relax(), leaving the wakeup source active.
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-Move devm_request_irq() after devm_rtc_register_device() so the
-interrupt is only enabled once the device is fully initialized.  Because
-devm_rtc_register_device() exposes /dev/rtcN immediately and defers
-unregistering to devres, manage the clock, reset and wakeup with devres
-as well and drop the manual error labels and sp_rtc_remove(); otherwise
-a failed devm_request_irq() or driver unbind tears down the reset and
-clock while the RTC device is still live, and the probe error path
-leaves the wakeup source enabled.
+snd_soc_resume() does the actual resume of an instantiated card in
+card->deferred_resume_work:
 
-Fixes: fad6cbe9b2b4 ("rtc: Add driver for RTC in Sunplus SP7021")
-Cc: stable@vger.kernel.org # v6.14+
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+	if (!schedule_work(&card->deferred_resume_work))
+
+The work powers the card up, resumes the components, calls the machine
+driver's resume_post callback and syncs DAPM. Nothing waits for it when
+the card is unbound. snd_soc_card_unbind() calls the dai_link exit
+callbacks, removes the components and frees the snd_card, so if the
+card is unbound right after a system resume, while the work is still
+queued or running, the work uses a card that is being torn down and a
+snd_card that has been freed.
+
+In snd_soc_card_unbind(), before tearing down the card's resources,
+flush the work so that a pending resume completes and the components
+are no longer marked suspended, and then disable it. snd_soc_resume()
+does not hold client_mutex, so it can still queue the work after
+card->instantiated is cleared, and disabling the work turns such a late
+schedule_work() into a no-op. Do this only for an instantiated card,
+since the work is initialized when the card is bound, which also
+enables it again on the next bind.
+
+Found while looking into Sashiko's review of the rt5651 jack detection
+teardown.
+
+Fixes: 6ed2597883b1 ("ALSA: ASoC: Don't block system resume")
+Cc: stable@vger.kernel.org
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
 ---
- drivers/rtc/rtc-sunplus.c | 48 ++++++++++-----------------------------
- 1 file changed, 12 insertions(+), 36 deletions(-)
+Changes in v2:
+- Flush the work instead of cancelling it, so that suspended
+  components still get resumed before they are removed, and disable it
+  afterwards so that an unlocked snd_soc_resume() can't queue it again
+  (Sashiko).
+- Rename the helper to snd_soc_card_resume_finish() to match.
 
-V2 -> V3: Manage the clock, reset and wakeup with devres and drop the
-    manual teardown and sp_rtc_remove(), so that unwinding unregisters
-    the RTC before the reset and clock are torn down when
-    devm_request_irq() fails, as suggested by the sashiko review of v2.
-V1 -> V2: Move devm_request_irq() after devm_rtc_register_device(), as
-    suggested by the sashiko review, so the interrupt is only enabled
-    once the clock, reset, wakeup and rtc->ops are initialized and the
-    RTC device is registered.
+v1: https://lore.kernel.org/all/20261210-asoc-resume-cancel-v1-1-4c18ec211ad4@gmail.com/
 
-Link: https://lore.kernel.org/r/20261211101227.687542-1-yuanfuxie@stu.pku.edu.cn
+Compile tested on x86_64 (W=1 and sparse, no new warnings). The race
+comes from reading the code; I haven't reproduced it.
+---
+ sound/soc/soc-card.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-Builds are warning-free with W=1 and default options against 7.4.0-rc6
-(292ac9b693fa) and checkpatch --strict is clean.  On 7.4.0-rc6
-(292ac9b693fa, KASAN + lockdep, x86_64 QEMU, driver built out of tree
-with a test software-node reset controller and a fixed clock): with the
-probing CPU held for 3 s after request_threaded_irq() and an alarm
-interrupt injected in that window, the unmodified driver hit
-BUG: KASAN: null-ptr-deref in sp_rtc_irq_handler (1/1, and 3/3 on v7.3
-c03c1a14507d); with this v3 module the RTC registered as rtc1, no KASAN
-report or warning was produced (1/1), and the guest powered off
-cleanly.  Reproducer available on request.
-
-diff --git a/drivers/rtc/rtc-sunplus.c b/drivers/rtc/rtc-sunplus.c
-index aeff6f1d259f..0c81edc83199 100644
---- a/drivers/rtc/rtc-sunplus.c
-+++ b/drivers/rtc/rtc-sunplus.c
-@@ -246,37 +246,25 @@ static int sp_rtc_probe(struct platform_device *plat_dev)
- 	if (sp_rtc->irq < 0)
- 		return sp_rtc->irq;
- 
--	ret = devm_request_irq(&plat_dev->dev, sp_rtc->irq, sp_rtc_irq_handler,
--			       IRQF_TRIGGER_RISING, "rtc irq", plat_dev);
--	if (ret)
--		return dev_err_probe(&plat_dev->dev, ret, "devm_request_irq failed:\n");
--
--	sp_rtc->rtcclk = devm_clk_get(&plat_dev->dev, NULL);
-+	sp_rtc->rtcclk = devm_clk_get_enabled(&plat_dev->dev, NULL);
- 	if (IS_ERR(sp_rtc->rtcclk))
- 		return dev_err_probe(&plat_dev->dev, PTR_ERR(sp_rtc->rtcclk),
- 					    "devm_clk_get fail\n");
- 
--	sp_rtc->rstc = devm_reset_control_get_exclusive(&plat_dev->dev, NULL);
-+	sp_rtc->rstc = devm_reset_control_get_exclusive_deasserted(&plat_dev->dev, NULL);
- 	if (IS_ERR(sp_rtc->rstc))
- 		return dev_err_probe(&plat_dev->dev, PTR_ERR(sp_rtc->rstc),
- 					    "failed to retrieve reset controller\n");
- 
--	ret = clk_prepare_enable(sp_rtc->rtcclk);
-+	ret = devm_device_init_wakeup(&plat_dev->dev);
- 	if (ret)
--		goto free_clk;
-+		return ret;
- 
--	ret = reset_control_deassert(sp_rtc->rstc);
--	if (ret)
--		goto free_reset_assert;
--
--	device_init_wakeup(&plat_dev->dev, true);
- 	dev_set_drvdata(&plat_dev->dev, sp_rtc);
- 
- 	sp_rtc->rtc = devm_rtc_allocate_device(&plat_dev->dev);
--	if (IS_ERR(sp_rtc->rtc)) {
--		ret = PTR_ERR(sp_rtc->rtc);
--		goto free_reset_assert;
--	}
-+	if (IS_ERR(sp_rtc->rtc))
-+		return PTR_ERR(sp_rtc->rtc);
- 
- 	sp_rtc->rtc->range_max = U32_MAX;
- 	sp_rtc->rtc->range_min = 0;
-@@ -284,7 +272,12 @@ static int sp_rtc_probe(struct platform_device *plat_dev)
- 
- 	ret = devm_rtc_register_device(sp_rtc->rtc);
- 	if (ret)
--		goto free_reset_assert;
-+		return ret;
-+
-+	ret = devm_request_irq(&plat_dev->dev, sp_rtc->irq, sp_rtc_irq_handler,
-+			       IRQF_TRIGGER_RISING, "rtc irq", plat_dev);
-+	if (ret)
-+		return dev_err_probe(&plat_dev->dev, ret, "devm_request_irq failed:\n");
- 
- 	/* Setup trickle charger */
- 	if (plat_dev->dev.of_node)
-@@ -294,22 +287,6 @@ static int sp_rtc_probe(struct platform_device *plat_dev)
- 	writel(DIS_SYS_RST_RTC_MASK_BIT | DIS_SYS_RST_RTC, sp_rtc->reg_base + RTC_CTRL);
- 
- 	return 0;
--
--free_reset_assert:
--	reset_control_assert(sp_rtc->rstc);
--free_clk:
--	clk_disable_unprepare(sp_rtc->rtcclk);
--
--	return ret;
--}
--
--static void sp_rtc_remove(struct platform_device *plat_dev)
--{
--	struct sunplus_rtc *sp_rtc = dev_get_drvdata(&plat_dev->dev);
--
--	device_init_wakeup(&plat_dev->dev, false);
--	reset_control_assert(sp_rtc->rstc);
--	clk_disable_unprepare(sp_rtc->rtcclk);
+diff --git a/sound/soc/soc-card.c b/sound/soc/soc-card.c
+index e858e91aee40..cbe4703c5398 100644
+--- a/sound/soc/soc-card.c
++++ b/sound/soc/soc-card.c
+@@ -97,8 +97,15 @@ static void snd_soc_card_resume_init(struct snd_soc_card *card)
+ 	/* deferred resume work */
+ 	INIT_WORK(&card->deferred_resume_work, snd_soc_card_resume_deferred);
  }
++
++static void snd_soc_card_resume_finish(struct snd_soc_card *card)
++{
++	flush_work(&card->deferred_resume_work);
++	disable_work_sync(&card->deferred_resume_work);
++}
+ #else
+ static inline void snd_soc_card_resume_init(struct snd_soc_card *card) { }
++static inline void snd_soc_card_resume_finish(struct snd_soc_card *card) { }
+ #endif /* CONFIG_PM_SLEEP */
  
- #ifdef CONFIG_PM_SLEEP
-@@ -344,7 +321,6 @@ static SIMPLE_DEV_PM_OPS(sp_rtc_pm_ops, sp_rtc_suspend, sp_rtc_resume);
+ static void snd_soc_card_fill_dummy_dai(struct snd_soc_card *card)
+@@ -893,6 +900,13 @@ void snd_soc_card_unbind(struct snd_soc_card *card, bool reuse)
+ 	if (snd_soc_card_is_instantiated(card)) {
+ 		card->instantiated = false;
  
- static struct platform_driver sp_rtc_driver = {
- 	.probe   = sp_rtc_probe,
--	.remove = sp_rtc_remove,
- 	.driver  = {
- 		.name	= "sp7021-rtc",
- 		.of_match_table = sp_rtc_of_match,
--- 
-2.43.0
++		/*
++		 * Let pending resume work finish, so that the components are
++		 * resumed, and keep snd_soc_resume() from queueing it again
++		 * before tearing down the card and its components.
++		 */
++		snd_soc_card_resume_finish(card);
++
+ 		snd_soc_remove_device_links(card);
+ 
+ 		snd_soc_card_cleanup_resources(card);
+
+
+
 
