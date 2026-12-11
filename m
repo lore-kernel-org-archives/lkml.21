@@ -1,112 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796973209;
-	b=OGJdu4ONTMc+ebnffSgJ5xA7vbeeaBT2VEbBY95TOG5N/d2auKcCSCsOCou5YPG0Bdwv
-	 JdCtuiiKKQ2p5TGIbzEGbTOXG8rQ4tDqicsXXPZg+3CseH9A2tPHwXzuDhXDos4FOrKrK
-	 pCbuxu+/STSAkjBMaB89szoLsQHeqozZQkvQSYV3Us0yJY9B0+iLPlrx/eRVc+sTuKgRy
-	 iszWZK9mOlpfIzspabgmF7gxM5cR9K/NVDW2qo+tsPLNHZV/0SJNBzwLKtD+e7hP920XY
-	 oEk4RfEZ+55H/J4L1gUlAqKRNNfFMSwk5CyJm8HkCOB8wBYX+8q3FBxa3XL+d0NxiKw==
+	t=1796973259;
+	b=JWu4nfW5MIYLqSKtJMFhdTsVteUf3SWVkwQ42qGqFvWoXqWWJQw/eQfT76X8+tYfUJP1
+	 tkFgMAC+MC8sbfWYqmDtX47JMVPwcXhzcvXcACeMBYfD/6sLKYtkmAPCO5X/SflHaKCIn
+	 g41b3jFcSuyvo4YXSYIhrzHhQ+HsWUZ6DnmgfQQNyUe0YIdU0rCK505Is66iduC7fRyBT
+	 WLT4iGBcPzlsVMtRY1s/tZn5xMyXyPudYSvN8u59f0poZwVcB+5YnD9O76/abvSwWiPMu
+	 A0W6hHEveCa0yvWr95Ys3skBi2NLg6GFMrPohN/e8cViXBWY3I7qd8jJcqUHyrkUo1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796973209;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=VDH7HMIyZMIjKVZCG5S1ufUvv6xVJho88hu7kOWuW9U=;
-	b=wphRAcDr9P6SoAwRDrkQXuqs9aViZ9lQZIFJjk0LZbCkKnLaJ8CIDWWx6fpGPEiEvBxc
-	 UJMvave1nTNPdtPnKeHturhNcBIFNGZolnbpKnsL1JQrm6nDoyI0BFsCFeUzhCTw3G1zA
-	 RpSBdrdnbH70/feEMtYTciDMIj3yixIG4kyUCaoqQ41jIDRGho/HK7RlsePVFqWNm2hge
-	 I7rja/eYkTaKq4hLH1evCMVWsaCw03iVySTLW2XyTHZuk0xQ7atRUOfelCd0W4ceSAYEE
-	 yFXqz+h5y6UokQ+tKOaAIC0C68rXYQEHJ9aZ3K2XDgIw80uAgd18dU723b0dNYdD/mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796973259;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=B8KL6QqQVsOCEM083LkOj2+0zftFrkk+w9TFivV6AAc=;
+	b=4yuSogqC9L+zauZk9bit6ZnRFn6LgaaceSyfXX7W3Q0B47FmlFgT8aMVbpJWOUahJFQU
+	 IDRzjMeoLsqvM2sHltVdugQsHCl2f8TIVTxKtdMCxAo/f2xBEnlx9hhC3CUKXW1ODmXQv
+	 SyLsqs3pw6aEPRQJV5Eukc66C19XLIGfEGjLANfi7edA/S4Rpo6tUCAj5OnAmXAw0gS4Q
+	 iKTrbIu8ky7+h3bFoiTpb5vJMmJTdl9ei2cRE/iZ+iiPYx71j/iuQ/EBVDX40LUi3bWQa
+	 0VSR0TA89WZqaPc9A1+yOAGDbKC4So7YGznXI+h3Y9HONnxackoTtIaKtHAmwjHn3kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GQF9Xh9F;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JXrRRZ2E;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UgUXt8yI;
+	arc=none smtp.remote-ip=95.215.58.33
+Received: from mta1.migadu.com (out-33.mta1.migadu.com [95.215.58.33])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B52E9606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:13:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B52E9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A143B606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:14:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A143B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GQF9Xh9F;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JXrRRZ2E
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB4uLUE368695
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:13:27 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	VDH7HMIyZMIjKVZCG5S1ufUvv6xVJho88hu7kOWuW9U=; b=GQF9Xh9FvfcYTQc6
-	WWbXB2AKpX3IhlAGZSY62PLJoEgWKQO9/fdg+XKr1zvP5hdbazkhffEyPzEzbEpM
-	Ue/tjpypUr8t0R+QSwOhvJAUMZEh1TcuTlYn9ztO7NwOka0VwW7n1qmT1hcy8md4
-	n5BRv09G8zXoxUMyM1flS4YrD8S/IdIMEcbW5JxvaS+O2oKGmBMVPOoFClNj6TGD
-	7zHbnxvF1CcmPR73SSpGI2HqA41b9mPCCI5JoIjdisNixxqWN9Itv3wNz7pJ/PDL
-	eg1VEehfiTEBh5k/V94daQoSuUdFyCAzosqddDY01VIdAKUt6Ebmoc75rJNQRKh9
-	mT+aLg==
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg6bp9ay6-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:13:27 +0000 (GMT)
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8e0bd3dbdd1so404358b3a.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:13:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796973206; x=1797578006; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VDH7HMIyZMIjKVZCG5S1ufUvv6xVJho88hu7kOWuW9U=;
-        b=JXrRRZ2EyezFwzfVZ6FvLRo4F2WLOfkjw7UvML93DARZfxPUu7L68VGvriPiagIGAS
-         zdMpkAKWcIGFxph/drwSoTPitPQBx+A4GToGKd5dLXM+E2tl2cl+F3tmrqzN6KNQV/ZP
-         r6acvK0M8KKhBM/cXkip5pEQctJgJzktfb8EDv3jjXSjUbUrdnMUih9fO09VOpH5l9Uu
-         /2GKbxO6v4f4PYuzq2vkBtZmGvKnOSXEr4N7M3+L6p4F/xbYtRQfFBiKDHFNnaYwF/EB
-         lTu+NzlUST9zL4Coj//PhtG0jA7Y+yFgC6ytGhMn66iUBfwPweN+H+CsqOB5lvuP/HKu
-         EvRw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796973206; x=1797578006;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VDH7HMIyZMIjKVZCG5S1ufUvv6xVJho88hu7kOWuW9U=;
-        b=tSRyH+qhUcmjkLZrvjiqc06pRkAS85YZ6sbls0vdoiJVCBSZWmFmzdb5DDCKF1SneB
-         d/ZKmkJoECNBMF3pthp80UmLvDoMXX34C+7bXBkmMWQbEMNYkuThxlPPRGJtr7AEagWC
-         rEJWREIhK65lsCX2MlqtD/6VczBLhxYtXWBhq4olgvDWynJEd9nidD4F1e7/avEJSX/m
-         kUSOriX0zQvW7f1koZw5R5Uc4HXQgzhY8WFpQt/IVpJ2F7kZ4UMKVDBfMyvonNFAfihu
-         6kHnvq+heiBKfjeTvMN4+9RPbKZdbcp/zm8EAnJz0/vUfEjapRD6d0EROZqX+1YDHMHZ
-         qThw==
-X-Forwarded-Encrypted: i=1; AL+hErEYN0eNrDdvXM0/RGd6RawCeT8k26KmB8DuTCq1RZ5VNjqWNY6ssOfqDvH2oH07rsJCXe72UTNvdByIxug=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEnDrY8OWo3B2LW4x9waBERc5+zezp/w9VP4sh/9bfkFXC8Iefy
-	7927Bo/7y/l7zNHLs0k5du0NieciphGLSaFJ/PshZk91qe3SZ0ZBpoekDCccMHRCrD/hKXzF+Kk
-	BWoSiv7KDfp81Vn5asZ4kLNBcXauoq8K3rIBUtyuzQfPgfAsah7JvDbaUuc/BtG6gc0k=
-X-Gm-Gg: AZFdTZc6PD45yBFf7D5jBzaKCO6vSr2rqpznfKQjR38qf4QWNWSWFlb/6lFtiiTk/CB
-	lzn4LYJWoRoz/P4iMGNEF9+pMrsZJ+hltYUmJxTPyQ5ayiNW9yiRjSfF0FsDZSiIgQbvpAl8M01
-	hTuhgq2G/pQ9y85bdM7QNv980BbZtbLsxuXdQzu5ukmh5quZ6ri5TIHaFJKof8bP2jVGD8LRVa+
-	wGtPsKYDcYgUFRRGR4dunUhtYjerVqUZ/RCY4LY54rQVxC5P/XfuDeaow05/d23YeDHp9YIzL0z
-	TfogS/ipxa4pOvwG4tvnDMLxRvg2GIEPnKKzFUIkNDvRyuGUMYgrlQgpqbFoDy8czWEr+AEffJf
-	RzI5qtuk2dwcHcRhFBjiy52tFNivBS+fDKEQt1xzXm6S6iEbwRAWExbEQtvhTMObdMp57sL4OFE
-	CuwryiPCYD4Hf64AKrSbuHPqMsw+HQlo15KQ0w2aR6KKwTE+pNoX45awzAYlfvGg==
-X-Received: by 2002:a17:90a:d60c:b0:3b8:adae:e1d0 with SMTP id 98e67ed59e1d1-3b8ba80a295mr1457000a91.24.1796973206216;
-        Thu, 10 Dec 2026 23:13:26 -0800 (PST)
-X-Received: by 2002:a17:90a:d60c:b0:3b8:adae:e1d0 with SMTP id 98e67ed59e1d1-3b8ba80a295mr1456967a91.24.1796973205656;
-        Thu, 10 Dec 2026 23:13:25 -0800 (PST)
-Received: from [10.149.107.227] (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3cf6f5sm1099033a91.2.2026.12.10.23.13.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 23:13:25 -0800 (PST)
-Message-ID: <b5feaa62-4679-46ce-912a-c09bfba02d06@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 12:43:19 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UgUXt8yI
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=9e1nE8O5cReqjHC/E4OHEHRBI/vlpJaP/E1jot/ydHo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796973255; v=1; x=1797578055;
+ b=UgUXt8yIyTkHAcHXTPQPQHZHZX5bI06O7yznuQmQRq2TEc4kzwj2GTc4owKf+/jfgENycgh6
+ 06a2r489Ok2Zs9lY/zxnf7H9OOYtrxqfh2v4G8s/9YMn3wrp4w2RvbpTjdH5y2ztoz8iXtp3dLu
+ br+0INy3PNr3QG8FzFdaNuOI=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 86e8e30ebdfc9a1e;
+	Fri, 11 Dec 2026 07:14:15 +0000
+X-Mizu-Trace-ID: 86e8e30ebdfc9a1e
+X-Migadu-Flow: FLOW_OUT
+From: Ridong Chen <ridong.chen@linux.dev>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Tejun Heo <tj@kernel.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: Muchun Song <muchun.song@linux.dev>,
+	Kairui Song <kasong@tencent.com>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Yu Zhao <yuzhao@google.com>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Steven Barrett <steven@liquorix.net>,
+	Suleiman Souhlal <suleiman@google.com>,
+	"Jan Alexander Steffens (heftig)" <heftig@archlinux.org>,
+	Brian Geffon <bgeffon@google.com>,
+	linux-mm@kvack.org,
+	cgroups@vger.kernel.org,
+	llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Ridong Chen <ridong.chen@linux.dev>,
+	Ridong Chen <chenridong@xiaomi.com>
+Subject: [PATCH] mm/memcontrol: migrate lru_gen mm for every task in the taskset
+Date: Fri, 11 Dec 2026 15:13:57 +0800
+Message-Id: <20261211071357.3145640-1-ridong.chen@linux.dev>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,256 +92,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/4] remoteproc: qcom: pas: Add coredump support for
- secondary processors
-To: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Mathieu Poirier <mathieu.poirier@linaro.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261126-oob-support-glymur-v4-0-ad4ec5dd4b0a@oss.qualcomm.com>
- <20261126-oob-support-glymur-v4-3-ad4ec5dd4b0a@oss.qualcomm.com>
- <20261209183844.wvms2kngmtcaca64@hu-mojha-hyd.qualcomm.com>
-Content-Language: en-US
-From: Anvesh Jain P <anvesh.p@oss.qualcomm.com>
-In-Reply-To: <20261209183844.wvms2kngmtcaca64@hu-mojha-hyd.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAyOCBTYWx0ZWRfX7A0xH8wzrU09
- evTd2tXxQ1ZihbZQ6a/56+G692ysenMajFmKITpX9YW0zD5SGnapVhT8+SxZ8Qj6ud2Qp+z0+tk
- CbVuQesl5S5Hdk6CSwK2RW4raNJhtIQ=
-X-Proofpoint-GUID: S5HMDBS9-sQV9REAHTgrnwINs3MkoakL
-X-Proofpoint-ORIG-GUID: S5HMDBS9-sQV9REAHTgrnwINs3MkoakL
-X-Authority-Analysis: v=2.4 cv=f7Tdl+yM c=1 sm=1 tr=0 ts=6b1ba297 cx=c_pps
- a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=pyIlvafRIhIPxStTWMYA:9 a=QEXdDO2ut3YA:10
- a=OpyuDcXvxspvyRM73sMx:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAyOCBTYWx0ZWRfXyOJ2Pum5vl3P
- 2Cpq5IDi+UhjWmVpFjkSvDvDwu+X5X15EdtKNFGwPcTOkT16GCruflNEQ4NDAuQ/5sNOiB8FAm6
- hub585WgzBsaV3O/FLfpJ7hFmLMSo3aZY+qg4MMaCtZxSrua53joQ9hg/CLhyuuHHBdsAjHwcQZ
- rkf/OFlJ2Z+cEyRKSfnnL5lz/Q8YlaEQixs85MVVTPMYQS1j1Bok7yrOXTPRmdJ/iDAbSVertPB
- E9nisa2Jaia/Za0fyJh67SvIFErQ6Mg2Oz9j+6eJMj+CsCU9z+CJzhQdzpXx6t73R9y7nw7J2hd
- rcR7IzsAQ/gl3N0RLzasn99TSCoaKr9dO/Bky8jsfjduHoxJvEC0GEns6Da1SbHiN5DbqwcZ1eh
- QfF7sqF28kQZo9k+5ZsXY5j9vBzfQCRx7lxBNbrQibMz6VmMIF9bRGpY546xpYyDAMjmitVYNo+
- /MkC+mdTWGETbM96cRA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_02,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 suspectscore=0 bulkscore=0 impostorscore=0
- malwarescore=0 phishscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110028
+Content-Transfer-Encoding: 8bit
 
+From: Ridong Chen <chenridong@xiaomi.com>
 
+mem_cgroup_lru_gen_attach() only looks at the first thread group leader
+in the taskset and moves its mm to the destination memcg's lru_gen
+mm_list.  This assumes a taskset contains a single process, which holds
+for writes to cgroup.procs but not for writes to cgroup.subtree_control
+on cgroup v2: cgroup_update_dfl_csses() migrates every process in the
+subtree with a single taskset.
 
-On 12/10/2026 12:08 AM, Mukesh Ojha wrote:
-> On Thu, Nov 26, 2026 at 12:43:56PM +0530, Anvesh Jain P wrote:
->> Add coredump support for PAS remoteproc instances with a secondary
->> processor by registering dump segments for both PAS firmware images and
->> temporarily mapping their carveouts during collection. This is for debug
->> dump collection and does not provide operational device recovery.
->>
->> Signed-off-by: Anvesh Jain P <anvesh.p@oss.qualcomm.com>
->> ---
->>  drivers/remoteproc/qcom_q6v5_pas.c | 81 +++++++++++++++++++++++++++++++++++---
->>  1 file changed, 75 insertions(+), 6 deletions(-)
->>
->> diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
->> index 1e51371e445f..1e55b00357c8 100644
->> --- a/drivers/remoteproc/qcom_q6v5_pas.c
->> +++ b/drivers/remoteproc/qcom_q6v5_pas.c
->> @@ -138,6 +138,7 @@ struct qcom_pas {
->>  	phys_addr_t region_assign_phys[MAX_ASSIGN_COUNT];
->>  
->>  	void __iomem *mem_region;
->> +	void __iomem *secondary_mem_region;
->>  
->>  	size_t mem_size;
->>  	size_t dtb_mem_size;
->> @@ -185,6 +186,11 @@ static void qcom_pas_segment_dump(struct rproc *rproc,
->>  	memcpy_fromio(dest, pas->mem_region + total_offset, size);
->>  }
->>  
->> +static bool qcom_pas_has_secondary(const struct qcom_pas *pas)
->> +{
->> +	return pas->secondary_pas_id && pas->secondary_dtb_pas_id;
->> +}
->> +
->>  static void qcom_pas_minidump(struct rproc *rproc)
->>  {
->>  	struct qcom_pas *pas = rproc->priv;
->> @@ -611,21 +617,44 @@ static int qcom_pas_stop(struct rproc *rproc)
->>  static void *qcom_pas_da_to_va(struct rproc *rproc, u64 da, size_t len, bool *is_iomem)
->>  {
->>  	struct qcom_pas *pas = rproc->priv;
->> -	int offset;
->> +	phys_addr_t base;
->> +	void __iomem *region;
->> +
->> +	if (da >= pas->mem_reloc && len <= pas->mem_size &&
->> +	    da - pas->mem_reloc <= pas->mem_size - len) {
->> +		base = pas->mem_reloc;
->> +		region = pas->mem_region;
->> +	} else if (da >= pas->mem_phys && len <= pas->mem_size &&
->> +		   da - pas->mem_phys <= pas->mem_size - len) {
->> +		base = pas->mem_phys;
->> +		region = pas->mem_region;
->> +	} else if (da >= pas->secondary_mem_reloc &&
->> +		   len <= pas->secondary_mem_size &&
->> +		   da - pas->secondary_mem_reloc <= pas->secondary_mem_size - len) {
->> +		base = pas->secondary_mem_reloc;
->> +		region = pas->secondary_mem_region;
->> +	} else if (da >= pas->secondary_mem_phys &&
->> +		   len <= pas->secondary_mem_size &&
->> +		   da - pas->secondary_mem_phys <= pas->secondary_mem_size - len) {
->> +		base = pas->secondary_mem_phys;
->> +		region = pas->secondary_mem_region;
->> +	} else {
->> +		return NULL;
->> +	}
->>  
->> -	offset = da - pas->mem_reloc;
->> -	if (offset < 0 || offset + len > pas->mem_size)
-> 
-> 
-> I would have preferred the older way of checking via offset.
-> 
-> You may need a secondary_pas_id check before doing the range check
-> for secondary memory range check.
-> 
-> 
->
+The other mms stay on the old memcg's mm_list, and mm->lru_gen.memcg
+keeps holding a css reference to it:
 
-Ack, I will use offset-based range checks and check secondary_pas_id
-before checking the secondary ranges.
+ - "echo -memory > cgroup.subtree_control" offlines the child memcgs,
+   but all of them except the one of the first leader remain dying
+   until their processes exit.
 
->> +	if (!region)
->>  		return NULL;
->>  
->>  	if (is_iomem)
->>  		*is_iomem = true;
->>  
->> -	return (__force void *)pas->mem_region + offset;
->> +	return (__force void *)region + (da - base);
->>  }
->>  
->>  static int qcom_pas_parse_firmware(struct rproc *rproc, const struct firmware *fw)
->>  {
->>  	struct qcom_pas *pas = rproc->priv;
->> +	const struct firmware *secondary_fw;
->>  	struct resource_table *table = NULL;
->>  	size_t output_rt_size;
->>  	void *output_rt;
->> @@ -635,7 +664,25 @@ static int qcom_pas_parse_firmware(struct rproc *rproc, const struct firmware *f
->>  	ret = qcom_register_dump_segments(rproc, fw);
->>  	if (ret) {
->>  		dev_err(pas->dev, "Error in registering dump segments\n");
->> -		return ret;
->> +		goto cleanup_dump_segments;
->> +	}
->> +
->> +	if (pas->secondary_pas_id) {
->> +		ret = request_firmware(&secondary_fw,
->> +				       pas->secondary_firmware_name, pas->dev);
->> +		if (ret) {
->> +			dev_err(pas->dev, "failed to request secondary firmware: %d\n",
->> +				ret);
->> +			goto cleanup_dump_segments;
->> +		}
->> +
->> +		ret = qcom_register_dump_segments(rproc, secondary_fw);
->> +		release_firmware(secondary_fw);
->> +		if (ret) {
->> +			dev_err(pas->dev,
->> +				"failed to register secondary dump segments: %d\n", ret);
->> +			goto cleanup_dump_segments;
->> +		}
->>  	}
->>  
->>  	if (!rproc->has_iommu)
->> @@ -667,7 +714,7 @@ static int qcom_pas_parse_firmware(struct rproc *rproc, const struct firmware *f
->>  	ret = IS_ERR(output_rt) ? PTR_ERR(output_rt) : 0;
->>  	if (ret) {
->>  		dev_err(pas->dev, "Error in getting resource table: %d\n", ret);
->> -		return ret;
->> +		goto cleanup_dump_segments;
->>  	}
->>  
->>  	kfree(rproc->cached_table);
->> @@ -676,6 +723,11 @@ static int qcom_pas_parse_firmware(struct rproc *rproc, const struct firmware *f
->>  	rproc->table_sz = output_rt_size;
->>  
->>  	return ret;
->> +
->> +cleanup_dump_segments:
->> +	/* rproc_fw_boot() skips resource cleanup when firmware parsing fails. */
->> +	rproc_coredump_cleanup(rproc);
->> +	return ret;
->>  }
->>  
->>  static unsigned long qcom_pas_panic(struct rproc *rproc)
->> @@ -748,11 +800,27 @@ static void qcom_pas_coredump(struct rproc *rproc)
->>  {
->>  	struct qcom_pas *pas = rproc->priv;
->>  
->> +	if (list_empty(&rproc->dump_segments))
->> +		return;
->> +
->>  	pas->mem_region = qcom_pas_ctx_map(pas->pas_ctx);
->>  	if (!pas->mem_region)
->>  		return;
->>  
->> +	if (qcom_pas_has_secondary(pas) && !pas->secondary_mem_region) {
->> +		pas->secondary_mem_region =
->> +			qcom_pas_ctx_map(pas->secondary_pas_ctx);
-> 
-> nit: wrap this in previous line..
-> 
->> +		if (!pas->secondary_mem_region)
->> +			dev_err(pas->dev, "unable to map secondary memory for coredump\n");
-> 
-> this is redundant.
->
+ - "echo +memory > cgroup.subtree_control" leaves the new child memcgs
+   with empty mm_lists, so their aging never walks the page tables of
+   the processes they own.
 
-Ack,  will change this accordingly.
+Reproduce with 8 children of a cgroup, each running one sleeping
+process:
 
-> 
->> +	}
->> +
->>  	rproc_coredump(rproc);
->> +
->> +	if (pas->secondary_mem_region) {
->> +		iounmap(pas->secondary_mem_region);
->> +		pas->secondary_mem_region = NULL;
->> +	}
->> +
->>  	iounmap(pas->mem_region);
->>  	pas->mem_region = NULL;
->>  }
->> @@ -1276,6 +1344,7 @@ static void qcom_pas_remove(struct platform_device *pdev)
->>  		of_platform_device_destroy(&pas->bam_dmux->dev, NULL);
->>  
->>  	rproc_del(pas->rproc);
->> +	rproc_coredump_cleanup(pas->rproc);
->>  
->>  	if (pas->tmd_inst)
->>  		qmi_tmd_exit(pas->tmd_inst);
->>
->> -- 
->> 2.34.1
->>
-> 
+  # echo -memory > p/cgroup.subtree_control
+  # grep dying_subsys_memory p/cgroup.stat
+  nr_dying_subsys_memory 7
 
+and after "echo +memory", aging through debugfs lru_gen walks page
+tables for only one of the 8 new children.
+
+The mm owner is not necessarily the thread group leader either, e.g.
+after the leader exits mm_update_next_owner() hands the mm to another
+thread.  Visit all tasks in the taskset and let the mm owner migrate the
+mm, so the check against mm->owner keeps each mm migrated once.
+
+This was the only user of cgroup_taskset_for_each_leader(), remove it.
+
+Fixes: bd74fdaea146 ("mm: multi-gen LRU: support page table walks")
+Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+---
+ .clang-format          |  1 -
+ include/linux/cgroup.h | 17 -----------------
+ mm/memcontrol.c        | 23 ++++++++++++-----------
+ 3 files changed, 12 insertions(+), 29 deletions(-)
+
+diff --git a/.clang-format b/.clang-format
+index 395292ab2ac6..f468d47affe5 100644
+--- a/.clang-format
++++ b/.clang-format
+@@ -123,7 +123,6 @@ ForEachMacros:
+   - 'btree_for_each_safel'
+   - 'card_for_each_dev'
+   - 'cgroup_taskset_for_each'
+-  - 'cgroup_taskset_for_each_leader'
+   - 'cpu_aggr_map__for_each_idx'
+   - 'cpufreq_for_each_efficient_entry_idx'
+   - 'cpufreq_for_each_entry'
+diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
+index f3c65991acac..aa64f3af499a 100644
+--- a/include/linux/cgroup.h
++++ b/include/linux/cgroup.h
+@@ -364,23 +364,6 @@ void css_task_iter_end(struct css_task_iter *it);
+ 	     (task);							\
+ 	     (task) = cgroup_taskset_next((tset), &(dst_css)))
+ 
+-/**
+- * cgroup_taskset_for_each_leader - iterate group leaders in a cgroup_taskset
+- * @leader: the loop cursor
+- * @dst_css: the destination css
+- * @tset: taskset to iterate
+- *
+- * Iterate threadgroup leaders of @tset.  For single-task migrations, @tset
+- * may not contain any.
+- */
+-#define cgroup_taskset_for_each_leader(leader, dst_css, tset)		\
+-	for ((leader) = cgroup_taskset_first((tset), &(dst_css));	\
+-	     (leader);							\
+-	     (leader) = cgroup_taskset_next((tset), &(dst_css)))	\
+-		if ((leader) != (leader)->group_leader)			\
+-			;						\
+-		else
+-
+ /*
+  * Inline functions.
+  */
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index a05d9a8baa1b..4269908be6a3 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -4763,17 +4763,18 @@ static void mem_cgroup_lru_gen_attach(struct cgroup_taskset *tset)
+ 	struct task_struct *task;
+ 	struct cgroup_subsys_state *css;
+ 
+-	/* find the first leader if there is any */
+-	cgroup_taskset_for_each_leader(task, css, tset)
+-		break;
+-
+-	if (!task)
+-		return;
+-
+-	task_lock(task);
+-	if (task->mm && READ_ONCE(task->mm->owner) == task)
+-		lru_gen_migrate_mm(task->mm);
+-	task_unlock(task);
++	/*
++	 * The taskset can contain many processes, e.g. when the controller
++	 * is enabled or disabled in cgroup.subtree_control. Migrate the mm
++	 * of each of them. Check all tasks rather than only the leaders,
++	 * as the mm owner can be another thread after the leader exits.
++	 */
++	cgroup_taskset_for_each(task, css, tset) {
++		task_lock(task);
++		if (task->mm && READ_ONCE(task->mm->owner) == task)
++			lru_gen_migrate_mm(task->mm);
++		task_unlock(task);
++	}
+ }
+ #else
+ static void mem_cgroup_lru_gen_attach(struct cgroup_taskset *tset) {}
 -- 
-Best Regards,
-Anvesh
+2.34.1
 
