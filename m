@@ -1,79 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797008830;
-	b=gYISH7alWJwTaGtm99S/d1bC6LkBhX5SB57D2Xm4UOE+bY9f/uvVEngB4OOUnh2N3gDP
-	 JndR+rAKyMxdN8F8IzGGMvzZL+YvFuNJ/Yy+8OjLqGWUJIneUhkRIvdfbLXHjbihCXDkm
-	 tzWPqcgION5XIJOq0XdGir0iQ34od3Rb2vUmlwq3v6INL5XsEOBWfXN+rnYBuUUQtkVcZ
-	 uNTLouTqF+khxdVzMInGlJ3DEdD0W1prT9nyr8KJPlVdAHWIM9DOybB4V1woZ/yE4g3QU
-	 Il2uxTlBYzorMn0FWTe4DIoFsLZrqRuKgY9e6dDMD8IVw+gQixRHgXGeIVv5OA96gtw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	b=29Y6QPWHfNFUDHho7fQtJ9Ie9s3Ul/3ucztiWhM5YbD9aZGsPQS1U8RtxDxN2maZLwnA
+	 RVizUoEgMMvzz6iGtlW6jxfFd/e6AyO7KeZpfG/WkBh6mpO4Zob+01+5ngSYxTZ0eEH9K
+	 V2DA150rNQuRPbgCXg4J3zA7sdKfAdXoZditdZWCI+lHkLXluY89NQXTpZ0L9UVE+4Y6V
+	 6Sat+S36K3dgnOWLqJ79fPIJ23M6pfLnoZ38dtye+mlWKSVL1e9RyoT/qDVCo/cVAO2RN
+	 kS70nmjbTP6dBDFkkPuZBLiLF8hZHwO3JpZCXGOFfKohocQ2qF2Q42z4qhEG+JkVc5Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797008830;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RRLKtm0+ixBCGnaZ5qHj7dayARymbwlCm9nFOr+xyf4=;
-	b=Z98XZQ/r4V/I0HsreJCIEMCay+nG9r9T8E3mgj7AafrLXNou4DPWNRtH0SPrXf5ozlqA
-	 pO4jDPzF9mM5qmHwsG4TE7gEgO7aHG4bkJVecQC1eNVbDQwhhq9DUWzTfOrF+Lcih6E55
-	 8s2yMY8p+b/hjIY0P/F5i/w28qdKjGKgM3clsJGkyvnzhMJhVifp68NG24cSgaFhF6k1F
-	 D0Xh35Mvdz/vfVIl0bcO30NZGgzdDnW4zS+3mHhUdh89wubw0vWCsEZBbeUad2lE+5uNX
-	 +7hE6JIaJij1JF0ALYNmVOtpy2x91n+2dtipiE9kifllH/hVKQf+bwTawc9LwGaDodw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khfkr6vl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D000606A68D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:07:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khfkr6vl
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797008830;
-	b=wvzsHYEVaabbRLhOo8baB+1SY53ltKF0xWfToPnQHtrRXmTGMxfVPrSMVhxK9Ow/Yv1m
-	 PHLXuFTC+rSgz2UvunyFXqwVV6jWzeOh10bAi8/DOolqYtl9xvnw9aYGvOapBHED09UPT
-	 obpjpL014oKcpiXT9LLlonMlRjfmQ1NXxbgXYstdfV7nBL3DNg4rOijWnWBjvdE5Ae+lo
-	 edgaxMcy7PuQxQyn7TqVBEq/ffG0ko06ZRsoZxlkZ0dHshB6ThBsowyr8Nr5gAY4Wn35x
-	 By+ieBqpEXEADhoxQCiBEPGI2gFAGMsKZ0AevBI7ZoU/9DQ708CANFzmL1R4ln8qMAQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797008830;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RRLKtm0+ixBCGnaZ5qHj7dayARymbwlCm9nFOr+xyf4=;
-	b=DzXeuGz3moiq7SYVBj2J1QBE/UuoDcgM3Y3lajfHct+oYuty+UGwLEJbtR9P5goB2K6C
-	 O2jJCNCKR2Git/GXqt7x+n5+6vJIPzG9WaAg9PrhYMMJ327Pol6d5+n86OQRPqDbG7Z6Y
-	 u3mC2qnHpkyZE1Z8t86VHBUKNWp49DFf5ZX0+M+q3/VFRCXtJTBEeqO8z+saHkHVepnF3
-	 jlffGDYL8EyY/TcXyIzgSUHUpWulooANuUqbdclBBvhTdwJjUEwz2lLPy4FQ1W+KR9O9b
-	 I4lBNWPzVk+hmMTk3NVsn5qlL6erRaau7onLXXXRNKttcoOB1vvgObh4aXyg/cwk/Ow==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=vTnKIH058iESST3wvQfV5IiS/3NT+IX2o8he808u0Ao=;
+	b=X2wOvFmqZYdrvvP9K9OiEVU3IYZBJRSlnZXsL1FUjjAya4a5penS8ZD3GVLXSTE9fjRE
+	 gfYbsWKiN30XOfPTfFHJ7qeVn5WNDVqOyNKRktOFW6wC5+RQpFXVhpXI2tdAezAgXTBtp
+	 RXhAbZ42LJn8B4WJQFKzB56qm1k81XYgVs0usMtJ2m5IPZuN60R4UJktM/RMNmai9HrbY
+	 6IWfL3tLoT41evAoL0FWDg0j7ZkLWCOd++VYn1FCi1k+0OKdGrhwOdcQVyfDNfgMKvT7p
+	 udbXIE5xoKPax7wwD4Nv0T/msi4gwNgBF/QvESQBqPEeFFCnmEsDIlHlJ4fmEXhJHOw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HV+EQbnc;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=JW7ZfiDN;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C93771F01564;
-	Fri, 11 Dec 2026 17:07:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797008830;
-	bh=RRLKtm0+ixBCGnaZ5qHj7dayARymbwlCm9nFOr+xyf4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=khfkr6vlsiIst/PUJcKVf/n7+SREoekN9RMXIC8szyJQ0G+ihKie1ovIOOvfrXaQo
-	 EDN7CdbEODldoij8XJDoJifR3tivP9pflp4fsTyOiszyKAGQf7Lz1ZtcZ8/NOug+bX
-	 47leEszV09+dk+ELtb+Ao2QZT2M1FnTYpj+EE+UjfL7haIqtdc2biopQ5EY0H99NVZ
-	 Jv9+Xb4EYarrgslweUmRn08L1IDuGk748iuXU7dK3AYxWrVIgdjvpd/ht6FivntnTZ
-	 RoIHheu1Pj6XAbs20yGcjK9CIdS7gHFf0q8jHnMp0pFu5PalMAVExTpFtRxuvje7t2
-	 qyL8rFJWbptXQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 569995291F;
-	Fri, 11 Dec 2026 17:07:08 +0000 (UTC)
-From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
-Date: Fri, 11 Dec 2026 10:06:53 -0700
-Subject: [PATCH v5 1/5] x86/alternatives: Keep text-poke batch sorted on
- insert
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 433B5606A689
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:07:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 433B5606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HV+EQbnc;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=JW7ZfiDN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797008829;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vTnKIH058iESST3wvQfV5IiS/3NT+IX2o8he808u0Ao=;
+	b=HV+EQbncyjLfwHfFSpAsbuajW0H/8mnV0tjIBfn70Tqmsw8ogXCml7dnkuZrSPWf12jX66
+	VbMmjLl6W5/5X5VGm4g1jcmx0vwe5vYItM5HpUXK0KKlaPXF5RIwZRQUFmCTJvoa81gN27
+	L0unJuq2nxg8mlT6tHkhB5XpakEn8pM=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-349-A_KJaOB5NHq074DanU9bjw-1; Fri, 11 Dec 2026 17:07:07 +0000
+X-MC-Unique: A_KJaOB5NHq074DanU9bjw-1
+X-Mimecast-MFC-AGG-ID: A_KJaOB5NHq074DanU9bjw_1797008826
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-48e0461e040so891928f8f.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:07:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797008826; x=1797613626; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vTnKIH058iESST3wvQfV5IiS/3NT+IX2o8he808u0Ao=;
+        b=JW7ZfiDN/I73J+qRKaSiYFqsJUSiBlJxT14HLF9u4WZPNkUtertqyFkJpPtHrUEV9r
+         zDOy0uTKZ+F7gaofaT5BpeoTANsE8Rd6zs50Fa0qWzIW3Kcp5rGUIpXmXpxa/om3OHcU
+         dee6HCTL0OjYPI3GQxYyZ5QhwAMPOvWOHW5M+DFo+KswVuOxNMo4Ri10AhxKUrGhywte
+         vKIpVeUCe3vfWjGXzBR5hc4T3RkN7yMHZBY9o6mpj0O9YAwB8ulW9456GdOZTsccIRgp
+         XgwEFLhhyCGxZ81rohFWNOtzrXIarQoWC4aDki6ANqA4UvjAhMBvDLwB46nDWtbgzxFe
+         WWnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797008826; x=1797613626;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vTnKIH058iESST3wvQfV5IiS/3NT+IX2o8he808u0Ao=;
+        b=UzG17KX/av88SyOdPfSJ9vL0zF0AoDm1n71QaW9Zaf9jf3TWcYG44XHBBJ9hsFe1T5
+         aAJswPElhwUqcaiFr4ti+saQrgglEDzbY7a01FQpjqwmOUwxOlyXMj/cljCQpBxA6EGK
+         l6p/imlLmTNytGNRaLXeh9uqg8T373qdVcqiLS6K3NKzd4KG9OyQKElQcUutWQiVAT8u
+         sMOOM4PiTvzbnzSRbc67Ea2etueIlxuBHDQsOxEarRrz0QeDmaWa5M/eEhxufaGFrswB
+         2hoS4bDKDFZGu95ADMFNMKVQl9nrZzFW0GjpJK0JPf8MVYU8zhgpsBbqKGxdiwbo4WUC
+         DkaA==
+X-Forwarded-Encrypted: i=1; AL+hErGfUFHC/JS5tBeUask8hfLrLK3slfsjwp/puLN5Ak9RU9tJ0QNus5CX5TRN49Im1zgcOlTjH/PUFhjfWbY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHLj7RHcCV73MLvbrnX4+TEC71PCFHdji8DUPwoKAzrISJHi/Dx
+	yo1KE/UjtPv7mK+XOoIxkHFl0YMvla4AGlsBpgbdw060LjUBlHQX2C1KnSGIW+U8UXt8GHRoy6v
+	f9cadPTkI7KAvaRgT9Ct9do9GyqKQAS3N2RSscyh3/kQlk5W506wBBBRTLnB8f1fftA==
+X-Gm-Gg: AZFdTZdsTFQDHHRhudmnH4EdzUM0pEX5bq7952aVtSD7fA01JqVAkf4mG0bJZi6liJI
+	1rp5+JV9jyB3Tu5B3zMUSS1QqAN3RbGwG/ty9rUh3jq9eLWrFKLTHVlrbcroORZDx3GqFDaCwzu
+	W4+gYtnP1sJf8NptVoCRtFS1LAwjAh6KpOl5zUFoo7LR9ukZsavt/ck0e8m93vcQgnD88kRJBtJ
+	WJ00ZRBU0Tz9UokFMU1zLFOxRy2sEZRtQS1EERw3ZQaFAFh/28HoXo6K2bU5RRzPug8tRQZDh6g
+	/3FkcIyA8Uu7OQNjQACioGkYpKQGMo0UfjLC7b8PJwGXVfPPNgEZih4F9N8MZtpwzAlP1brWX73
+	PdFfzz5UD/v4glVX1DPCSk8lQ7WaFNO1o6hTGVcy4Jln/Ib0lqJH7g1/09lJTvcpA/hx/mZjcf/
+	Xnc3LURPeoc38/oQszmh9aOJZfwWIulYVEyN9KzKbULqYH
+X-Received: by 2002:adf:e007:0:20b0:4be:385b:afde with SMTP id ffacd0b85a97d-4e33f316b4emr4580135f8f.46.1797008825943;
+        Fri, 11 Dec 2026 09:07:05 -0800 (PST)
+X-Received: by 2002:adf:e007:0:20b0:4be:385b:afde with SMTP id ffacd0b85a97d-4e33f316b4emr4580094f8f.46.1797008825488;
+        Fri, 11 Dec 2026 09:07:05 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430b730asm6521464f8f.57.2026.12.11.09.07.03
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 09:07:05 -0800 (PST)
+Message-ID: <1f852390-76aa-4d09-a0a7-d76659198dde@redhat.com>
+Date: Fri, 11 Dec 2026 18:07:03 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,180 +111,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-jump-batch-261128-v5-1-7a54acde2ffa@gmail.com>
-References: <20261211-jump-batch-261128-v5-0-7a54acde2ffa@gmail.com>
-In-Reply-To: <20261211-jump-batch-261128-v5-0-7a54acde2ffa@gmail.com>
-To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
- Peter Zijlstra <peterz@infradead.org>, Josh Poimboeuf <jpoimboe@kernel.org>, 
- Jason Baron <jbaron@akamai.com>, Alice Ryhl <aliceryhl@google.com>, 
- Steven Rostedt <rostedt@goodmis.org>, Ard Biesheuvel <ardb@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Jim Cromie <jim.cromie@gmail.com>
-Cc: linux-kernel@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797008827; l=5584;
- i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
- bh=cJEbGVbcODj80f5TZTKlfa1fok+enWEDUqyxx5B5vWk=;
- b=b0lXDSWdRTExV6BeIyRD7xFlFqY7UiT1j6y2vE235ukmbZKzaIAQOUS2gMelLt7bzxkCiPZp4
- peeyWDcKJuWCxM4kU9t9hidJabn16Z/Enm0O49/ObqRyg4TbXiTpg3x
-X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
- pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
-X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
- auth_id=958
-X-Original-From: Jim Cromie <jim.cromie@gmail.com>
-Reply-To: jim.cromie@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2] net/mlx5e: Prefetch the packet a few strides
+ ahead in the linear MPWQE path
+To: Antonio Quartulli <antonio@mandelbit.com>, Joe Damato <joe@dama.to>,
+ netdev@vger.kernel.org, saeedm@nvidia.com, tariqt@nvidia.com,
+ mbloch@nvidia.com, leon@kernel.org, dtatulea@nvidia.com, cratiu@nvidia.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, linux-rdma@vger.kernel.org,
+ bpf@vger.kernel.org, linux-kernel@vger.kernel.org, bjorn@kernel.org
+References: <20261104195241.1883539-1-antonio@mandelbit.com>
+ <axnLW8wP1VYcqxLT@devvm20253.cco0.facebook.com>
+ <axsU29oM2Fg2kNeG@devvm20253.cco0.facebook.com>
+ <336ade9d-f559-427b-84fa-c41dc019239e@redhat.com>
+ <c2fd8da3-af2f-4fa5-9f44-ee929e00e7d3@mandelbit.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <c2fd8da3-af2f-4fa5-9f44-ee929e00e7d3@mandelbit.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Jim Cromie <jim.cromie@gmail.com>
+On 12/11/26 10:42, Antonio Quartulli wrote:
+> On 11/12/2026 09:14, Paolo Abeni wrote:
+>>> BTW: I just noticed this patch was originally submit over a month ago. I have
+>>> no idea, but my guess is that it aged out of patchwork (?) and you may need to
+>>> resend, but I really dunno.
+>>>
+>>> Before resending, you may wanna collect all the tags from this thread (esp
+>>> Dragos') update the commit msg to add all the tags and cite the various
+>>> performance numbers reported by people as evidence for getting this
+>>> applied.
+>>>
+>>> IDK though maybe the netdev maintainers are just waiting on ack from some one
+>>> or something? Not sure, but if it were me I'd probably resend.
+>>
+>> We are simply more far behind the PW backlog than ever due to various reasons.
+>>
+>> After a couple of weeks patches are archived by PW and fall-off our radar. If
+>> this is still relevant, it need to be re-submitted.
+> 
+> The patch [1] is in Awaiting Upstream state since almost the beginning.
+> 
+> I am assuming Jakub set it as such, because he expects any of the sub-maintainers (Saed, Leon, Tariq or Mark?) to pick it up and send it through a PR?
+> 
+> If not, I can just respin.
+IDK who changed that patch status initially. In any case it feel out
+our radar due to the mentioned time limit.
 
-x86 has a text_poke_array of 256 (smp_text_poke_loc) poke-items. These
-must be in ascending address order because live patching runs in 3
-steps: set byte 0 to int3 (atomic), patch the remaining bytes, and
-overwrite byte 0 with the new opcode. While int3 is set,
-smp_text_poke_int3_handler() prevents torn reads by emulating the
-instruction from the poke-item, using __inline_bsearch() on the
-instruction pointer to find it efficiently. After each step, IPIs are
-issued so all CPUs see the progress.
+I see it's acked by nvidia and still reachable in PW, so I applied it.
 
-ftrace calls smp_text_poke_batch_add() to add its poke-items in address
-order, so it fills text_poke_array before smp_text_poke_batch_finish()
-applies them to kernel text -- amortizing the IPIs across the entire
-set of sites.  So currently smp_text_poke_batch_add() is simple: it
-calls smp_text_poke_batch_finish() early whenever a new address is
-lower than the tail entry (or the array is full).
+/P
 
-This breaks down for dyndbg: it walks callsites in descriptor order,
-whose patch addresses are only ~48% monotonic (compiler & linker
-dependent).  Once jump_label defers arch_jump_label_transform_apply()
-across the batched keys, smp_text_poke_batch_add() would still apply
-every ~1.93 items on average instead of filling all 256 slots.  We can
-do better.
-
-Because text_poke_array.vec[] is private under text_mutex until
-smp_text_poke_batch_finish() publishes text_poke_array_refs,
-out-of-order entries can be inserted into sorted position instead of
-flushing early.
-
-Rename text_poke_addr_ordered() to text_poke_find_slot(addr, &pos),
-giving it two jobs: return true with &pos set when addr can be queued,
-and false on a duplicate address to trigger a flush - fixing a latent
-bug where addr == tail passed the old check. It keeps the one
-comparison tail-append fast path when vec[] is empty or addr exceeds
-the last entry, otherwise binary-searches vec[] for &pos, and returns
-true.
-
-In smp_text_poke_batch_add(), if the batch is full or
-text_poke_find_slot() returns false, flush via
-smp_text_poke_batch_finish() and reset pos = 0. Then pass pos to
-__smp_text_poke_batch_add(), which memmove()s trailing entries up when
-pos < nr_entries before inserting at pos.
-
-Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
----
- arch/x86/kernel/alternative.c | 57 +++++++++++++++++++++++++++++++------------
- 1 file changed, 41 insertions(+), 16 deletions(-)
-
-diff --git a/arch/x86/kernel/alternative.c b/arch/x86/kernel/alternative.c
-index efbc11f8c336..c837678f379f 100644
---- a/arch/x86/kernel/alternative.c
-+++ b/arch/x86/kernel/alternative.c
-@@ -2955,13 +2955,17 @@ void smp_text_poke_batch_finish(void)
- 	text_poke_array.nr_entries = 0;
- }
- 
--static void __smp_text_poke_batch_add(void *addr, const void *opcode, size_t len, const void *emulate)
-+static void __smp_text_poke_batch_add(void *addr, const void *opcode, size_t len, const void *emulate, int pos)
- {
- 	struct smp_text_poke_loc *tpl;
- 	struct insn insn;
- 	int ret, i = 0;
- 
--	tpl = &text_poke_array.vec[text_poke_array.nr_entries++];
-+	tpl = &text_poke_array.vec[pos];
-+	if (pos < text_poke_array.nr_entries)
-+		memmove(tpl + 1, tpl,
-+			(text_poke_array.nr_entries - pos) * sizeof(*tpl));
-+	text_poke_array.nr_entries++;
- 
- 	if (len == 6)
- 		i = 1;
-@@ -3032,26 +3036,42 @@ static void __smp_text_poke_batch_add(void *addr, const void *opcode, size_t len
- 	}
- }
- 
--/*
-- * We hard rely on the text_poke_array.vec being ordered; ensure this is so by flushing
-- * early if needed.
-+/**
-+ * text_poke_find_slot() -- find sorted insertion index for @addr in vec[]
-+ * @addr:	address to patch
-+ * @pos:	output insertion index in text_poke_array.vec[]
-+ *
-+ * smp_text_poke_int3_handler() binary-searches text_poke_array.vec[], so
-+ * entries must stay strictly sorted with no duplicates. Append at nr_entries
-+ * when @addr exceeds the tail entry; otherwise binary-search vec[].
-+ *
-+ * Return: true with *@pos set if @addr is not yet queued, or false if @addr
-+ * is already in vec[] (caller must finish() the current batch first).
-  */
--static bool text_poke_addr_ordered(void *addr)
-+static bool text_poke_find_slot(void *addr, int *pos)
- {
-+	int nr = text_poke_array.nr_entries;
-+	int lo = 0, hi = nr;
-+
- 	WARN_ON_ONCE(!addr);
- 
--	if (!text_poke_array.nr_entries)
-+	*pos = nr;
-+	if (!nr || addr > text_poke_addr(&text_poke_array.vec[nr - 1]))
- 		return true;
- 
--	/*
--	 * If the last current entry's address is higher than the
--	 * new entry's address we'd like to add, then ordering
--	 * is violated and we must first flush all pending patching
--	 * requests:
--	 */
--	if (text_poke_addr(text_poke_array.vec + text_poke_array.nr_entries-1) > addr)
-+	while (lo < hi) {
-+		int mid = (lo + hi) >> 1;
-+
-+		if (addr > text_poke_addr(&text_poke_array.vec[mid]))
-+			lo = mid + 1;
-+		else
-+			hi = mid;
-+	}
-+
-+	if (addr == text_poke_addr(&text_poke_array.vec[lo]))
- 		return false;
- 
-+	*pos = lo;
- 	return true;
- }
- 
-@@ -3070,9 +3090,14 @@ static bool text_poke_addr_ordered(void *addr)
-  */
- void __ref smp_text_poke_batch_add(void *addr, const void *opcode, size_t len, const void *emulate)
- {
--	if (text_poke_array.nr_entries == TEXT_POKE_ARRAY_MAX || !text_poke_addr_ordered(addr))
-+	int pos = 0;
-+
-+	if (text_poke_array.nr_entries == TEXT_POKE_ARRAY_MAX ||
-+	    !text_poke_find_slot(addr, &pos)) {
- 		smp_text_poke_batch_finish();
--	__smp_text_poke_batch_add(addr, opcode, len, emulate);
-+		pos = 0;
-+	}
-+	__smp_text_poke_batch_add(addr, opcode, len, emulate, pos);
- }
- 
- /**
-
--- 
-2.56.1
-
-
+/P
