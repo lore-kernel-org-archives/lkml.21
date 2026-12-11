@@ -1,54 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796956131;
-	b=HcrNamepK4Qkdmc2dqkQi8gsnIhOez3PyZI2YQsbkaDSpVdfHB72UHsP+0ejWQRFLqsO
-	 qNla8zH4XRskGwGe1+RiAx+2HNT5ZqGwzV9hNa6WUo6lzMO7GiYm2Fve04Q8WcIQYpRyB
-	 YB3LaIS68rrKXBIjFIbywyaI2MRU9HhSiGYZWtZavM61E3tqClxHgD6eus7ySRpXROB43
-	 m2BBjRxpCiaUtH4xTE+NiboLGbD35jKQsnIDmdpjWOliyU9KBLFXwshv8iQ37hXLL/A7z
-	 u2KhJ+vMI6DcghHoJPpH5mNbIm77oFTl3TWCbld147mtUcUB0cuG7mTImEeskAagJ4g==
+	t=1796956182;
+	b=a3A+V67iFdQOQYXUl6Ii/OAYQCS5ETsgJFTKiJrry2t036ElYhSkBt26TB9/aqsRZDYj
+	 /LeGQMJXFmwXn+bVeMXzaWuz8EM4sGl5E5LgQ15LRYlQMibwkfTZ4Wj9gjhOLmI4k3CPQ
+	 jJOJsDu7PXuybsomk6TjR7FRvFmpB0hRvgVZXamBTZlUlxI1Tmf/OmINxExiX0Xxeqlrh
+	 TImxGaMLZQbH6evoRJyos8XGNH6Rq3ibuBtiFYDoS6l7/w6+4QJ2IN1W8ldG0rAXhDS0F
+	 OYETTVRplfKMXtL01HdBKj82FxTs2xPa2A0ViTIgeZ3YWe620r1fD9UeJgz+O6fVHMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796956131;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=O5B9dfE1qEMx/egWLktYbeRjTlkjOx4rtaUn8XUMh/g=;
-	b=Yh3hcTrJWPpOxfGni/kiQS8wOR256xnxsDxkRGPj2uaUguH5HAKd4nvvFyQ/B/EuTVM6
-	 ybxG/BEKKzrpBGQ1exL9wB6oHTz4MmqhEidz8CZ1Ou4rAoDuTkwC2iw/mUAb80KknuMwS
-	 IlzhwKf8fJsfSGBZQgfJFWGLzgG0tWLW4KVmcXxUG+iH/tlYYE33pe955MT4JnrbRpCoB
-	 WhcdlT29EUZaOQv+VwEGO8rJKZHMuBFbmP4o2YSrlBOEJUpV/hjYRCqmXGoqZwThD9deT
-	 QeZpB5ajAeQ/j6PTDHL3/8lQvajgFTsmhO882Qhew2VnkZ/71CR+LvvJUhfCiTOFnOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796956182;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=2nt2rlnKiKfL3qXzVhmzyUMQZz+3QToD7V5B55Ko+PE=;
+	b=rXmf+wmzfl58Ri8ygY1d6ayDGVIP7LJPot4/x9Mxx8WhdyOg28KtZxyHyn7gc0vtKqev
+	 jjnR4JCeADksIxOWTONpQvQXH72qq7Avp0pDmJn4JGjcgfTD0YAgCk3HHeKTVVUoLpqzi
+	 j2kIVLtOnbQ2U1Wugr0rJrgb0XwYfPvOA4m+xXOWcnkZ0W+aoWAjYX9B+WE70dNAT0gzf
+	 gIznd/r4JC63Q8DEN2FiPKudsHKgibtjwSHsYliRFXEM5nlDerrtxqQAkaVpULofFe28B
+	 dXxB69daH2mcLkRpzvZROGmmiaB8yoSwm2uqLtWUKQR9AhLpz/oGi1KocI6aT4dhxLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Mv13cLwF;
-	arc=none smtp.remote-ip=95.215.58.66
-Received: from mta1.migadu.com (out-66.mta1.migadu.com [95.215.58.66])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=qAZsOtt5;
+	arc=none smtp.remote-ip=220.197.31.9
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.9])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDC10606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:28:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDC10606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0071606A31A;
+	Fri, 11 Dec 2026 02:29:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0071606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Mv13cLwF
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=O5B9dfE1qEMx/egWLktYbeRjTlkjOx4rtaUn8XUMh/g=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796956128; v=1; x=1797560928;
- b=Mv13cLwF2Wb2+Tz5fgCEy0BCag4Y/LDveKFcL2sWi7s70BLzAyFFHPJCCEC+rL5Sy1Iv1GG1
- JDip6cCJ9jU2wTiUJdEY9Mbf0QFH+BKXf3kYjyKPGUVMqFgRv2PT5JCwAKvdbTAeH14HYp0mu3a
- t7ylbzH5uh9e3IpXFUtaOnWw=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5ab44e42de28c92c;
-	Fri, 11 Dec 2026 02:28:48 +0000
-X-Mizu-Trace-ID: 5ab44e42de28c92c
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=qAZsOtt5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=2n
+	t2rlnKiKfL3qXzVhmzyUMQZz+3QToD7V5B55Ko+PE=; b=qAZsOtt5KEr608CiX4
+	4Pun25ZkvuSvf8IqRpGzbMV/tZUAZFU11OEz1DMmTVF7SIMxzPqYdm8h08zeHSnE
+	7+wShie5Q/nQSV00ilucSCRzR2G0FYbffVffpEpUbEFEeTfeIKZQUj72mDdAhfon
+	rLDEZ1HFXmUsxmZYH4msAAa+s=
+Received: from jrlc.. (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD33+3vXxtrU5_8EA--.1072S3;
+	Fri, 11 Dec 2026 10:29:04 +0800 (CST)
+From: XueBing Chen <chenxb_99091@126.com>
+To: Geert Uytterhoeven <geert+renesas@glider.be>,
+	Stephen Boyd <sboyd@kernel.org>
+Cc: Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	linux-renesas-soc@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	XueBing Chen <chenxb_99091@126.com>
+Subject: [PATCH 1/2] clk: renesas: r9a06g032: Fix OF node reference leaks in attach_dev
+Date: Thu, 10 Dec 2026 21:29:02 -0500
+Message-Id: <20261211022903.188410-2-chenxb_99091@126.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261211022903.188410-1-chenxb_99091@126.com>
+References: <20261211022903.188410-1-chenxb_99091@126.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,56 +66,58 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2 2/4] selftests: cgroup: stop sending uninitialized
- stack memory in tcp_server()
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261211-for-selftests-cgroup-v2-2-2b322c75c4d8@kylinos.cn>
-Date: Fri, 11 Dec 2026 10:28:20 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Tejun Heo <tj@kernel.org>,
- =?utf-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
- Shuah Khan <shuah@kernel.org>,
- Mike Rapoport <rppt@linux.vnet.ibm.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Haifeng Xu <haifeng.xu@shopee.com>,
- cgroups@vger.kernel.org,
- linux-mm@kvack.org,
- linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Hongfu Li <lihongfu@kylinos.cn>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <5C18E107-AE57-4BF7-89A2-CFB4DF8FCAB0@linux.dev>
-References: <20261211-for-selftests-cgroup-v2-0-2b322c75c4d8@kylinos.cn>
- <20261211-for-selftests-cgroup-v2-2-2b322c75c4d8@kylinos.cn>
-To: Hongfu Li <hongfu.li@linux.dev>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD33+3vXxtrU5_8EA--.1072S3
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uw1xtr48Cr1UKFWfZF4Dtwb_yoW8XryfpF
+	s8Gw1YkFnYq3yIga10v3WDu3yYk3Z7KFWxGFWxJ3s3Zrs8XFy8XF1xXF93Cr15JrWfJw4q
+	vas8Crs7ur1DAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UFoGdUUUUU=
+X-CM-SenderInfo: hfkh05lebzmiizr6ij2wof0z/xtbBlBC1e2sbX-AMdwAA3u
 
+Each successful of_parse_phandle_with_args() call takes a reference to
+the clock provider node. r9a06g032_attach_dev() drops the reference
+after trying to add a managed clock, but leaks it when the clock
+belongs to a different provider or is not managed by this domain.
+The RZN1D-DB RTC, for example, also references an external clock.
 
+Drop the provider node reference on every iteration, including when
+adding a managed clock fails.
 
-> On Dec 11, 2026, at 09:24, Hongfu Li <hongfu.li@linux.dev> wrote:
->=20
-> From: Hongfu Li <lihongfu@kylinos.cn>
->=20
-> tcp_server() declares a 1 MiB stack buffer inside its write loop and
-> hands it to write() without initializing it. tcp_client() throws the
-> received data away, but write() still copies the whole buffer to the
-> socket, so whatever the process left on its stack is sent to the peer,
-> and Valgrind reports the write() as using uninitialized memory.
->=20
-> The payload is irrelevant; use a zero filled buffer instead, which =
-also
-> moves the 1 MiB buffer out of the function's stack frame.
->=20
-> Fixes: 5f8f019380b8 ("selftests: cgroup/memcontrol: add basic test for =
-socket accounting")
-> Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
+Signed-off-by: XueBing Chen <chenxb_99091@126.com>
+---
+ drivers/clk/renesas/r9a06g032-clocks.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-
-Thanks.
+diff --git a/drivers/clk/renesas/r9a06g032-clocks.c b/drivers/clk/renesas/r9a06g032-clocks.c
+index 871a915c2..4922233cc 100644
+--- a/drivers/clk/renesas/r9a06g032-clocks.c
++++ b/drivers/clk/renesas/r9a06g032-clocks.c
+@@ -778,17 +778,21 @@ static int r9a06g032_attach_dev(struct generic_pm_domain *pd,
+ 
+ 	while (!of_parse_phandle_with_args(np, "clocks", "#clock-cells", i++,
+ 					   &clkspec)) {
+-		if (clkspec.np != pd->dev.of_node)
++		if (clkspec.np != pd->dev.of_node) {
++			of_node_put(clkspec.np);
+ 			continue;
++		}
+ 
+ 		index = clkspec.args[0];
+ 		if (index < R9A06G032_CLOCK_COUNT &&
+ 		    r9a06g032_clocks[index].managed) {
+ 			error = create_add_module_clock(&clkspec, dev);
+-			of_node_put(clkspec.np);
+-			if (error)
++			if (error) {
++				of_node_put(clkspec.np);
+ 				return error;
++			}
+ 		}
++		of_node_put(clkspec.np);
+ 	}
+ 
+ 	return 0;
+-- 
+2.34.1
 
