@@ -1,68 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996480;
-	b=iNVtPnqzEc1mge16QDXB04PQPdbDfQYbf4qqTO79NrDg+Qt4Da42iJjivunUTOpf/YO2
-	 ZVHKq7+oUJxJG/dlKcWT5/x7ZbHupL7YkEqJRbohT0lnjbcT8hMwZCI6j+OGQTm0Hj+vT
-	 6/iGlyzfJanxqtgW8r1KV6H14iCe3abQXCm3zijgRg0Q9HiBpgl+ksSVMB/Lzky2E/S8Z
-	 Ws3msgHE+S3T9QV/83CjR+NOFDn+I+Y6cW+N0M3Buid7CVuRnla1LZ0hKKWAigvwaG0o+
-	 dfYeEgNPVtgg7W5vnkiGL14KywkheNAfqJDR6kvrXIrOGVR63CuRHqC7m7FrW+cfWtw==
+	t=1796996492;
+	b=ckF5NB1jYDjR+igbTCIIw55YA4oIZBm7YOngNdU5c78ayVhSQeDGxWarI8oGTQs2b3bt
+	 Igm7BZhL5Lh6SzeKMUPBfhjzLLpDRypsAUweE33s+BgknovcZzRcntssDdWisWqWn3MMx
+	 f2I4qzaPtgaMcYLKMngGau1+sR/GROTSYNggJ0303X1mJiStHUwG9/wS3f+KUzE3C/9V2
+	 a4I56tFHT1FB50D1bv73Qh3CM3b6N7ssYgzk4R+jLEkuWmDFbrdoz561+sHsoGuBJKOyo
+	 f+NYDsLayFSZOFQFYgKG7E7BbtT4DnayiNyTrvqU9JpC78bkb2r2dw+Qd9WRqTCN5IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996480;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996492;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/JPwXDwAPY7+TfXnyW40dUH8dIVD1vIMy1xJzuRtB3g=;
-	b=InV3rq0i+tsBcGjJj6FDZxegPZbGqkrF/J2gRTYRFmje6XXoh26vDnKn9H30PzBIjs8T
-	 VRzA5Hr9eg7tI5BQfmPZiGvN4gRRPbt8FozXirAU7y36nOjxrZgfjJ/8kOYhKo0YPMq2s
-	 CnEAAP9v6gNVEQt44w8ReF4ZvIi4/OnuQWCJBaGCGTjF6RtA2YkdSJ52xsgTw1dlExMun
-	 XLgvikolqqBZPNPg77LFjvUnw1ELr5IwDbZ9UV211ZH6swMw2eO+6PsGGMQm6lQdtJ9kT
-	 v58u/OvTHhRNPmSP+iuVKOwUZB/yKUCblkhBvPw67jdRcOHA9q9N/aG7CLVV/0faXpQ==
+	bh=pfe7gqVlHzrQhbNcVlWO+e+l+1jylX58sIR9VBKSuww=;
+	b=JOXA1X94Se+0e1S5Ym5+QEc57cymDblR9kevUS1nNg8aegLhJoU2TFDQZT3TNiG5Xitw
+	 6+VpnCZZCi0hszlh5Zlruy/PvOCV3hLYPHHdRTJbHGdy7JtwJoke4FI2RLRevF8vju1ne
+	 pSxNNMECkGxN/dHZv+WPtWT5hFeUv7PMvukhVu04jtT55j8zcQizimTtVfMdaB7kUFroQ
+	 /SR2Gsq3w87qpmgJ1CAPMeQb8CzvL379zQ6TPqYifNOIRhnscIPTe3u1DXzoRJwlrqcXe
+	 AcIK5NUM0j7gIvEf8kh6ogXIX0hboT+vRreWdnTWPyyS3G4gKD0V7qB9pbn45TG3zTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samba.org;
 	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=NhnpLjPg;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b="wF/GyLA6";
 	arc=none smtp.remote-ip=144.76.82.148
 Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
 	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5E8B606A329;
-	Fri, 11 Dec 2026 13:41:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5E8B606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C757606A682;
+	Fri, 11 Dec 2026 13:41:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C757606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=NhnpLjPg
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=wF/GyLA6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
 	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=/JPwXDwAPY7+TfXnyW40dUH8dIVD1vIMy1xJzuRtB3g=; b=NhnpLjPgeQ2pByu03qNGyffr1p
-	ijvGoHP76fYzK/TO/mQGHG+DR+Ig0OJRPRe+nQIurvmUGKJ3Xy3feGQU2QTSU0jYLqrvl+631O9sk
-	tCKDRYQ7Wa/yBW1mKw3yCuBA6VbbrraKHSqbHldTl8VonuuFTtCxLzNKWNWT3Gyao2NEs3Yxtu6A1
-	18qqbiBAr4U4LJI7XFu3BeQsdKx46G9NmJiEG4x3dXmS29JGiRYxlJYGIg7FhJtxoW9gWPMZ1HZKP
-	6wLa+Ti4kKrB0dNKFA/UpUYfY+rT4Q4++uR7J4qdxE/eMQctHoQ19ZbEjs49iqF1RAjjaIDh5S1uh
-	rfH+kjmNehzujXRwwH26P2iGynnA5E5N+/lqe3nEOEFZVbIXG884owER5qy98mrn0ZCU2DW3bT4ax
-	rWFECV3GPzZ0fQ94/JDqVbN31xEYv76MtcvF1NU9EQjigLA9i664mUKTmLTI4uTclPlzMJzMCtDse
-	5q3L4/inV9G/NOLcGl1iqQFq;
+	bh=pfe7gqVlHzrQhbNcVlWO+e+l+1jylX58sIR9VBKSuww=; b=wF/GyLA6zBRtHmjHeif8YXqmqE
+	RdlokuDrBNrwk/qiSjooVchuYnouHI0Fe1IzeolfO69RLpX/4NpQJTH4MIPdy7Cwcfmcxc8iyBX97
+	f6R1oEN8QZ3SPmgGhx2tCyq7XVDJ+dfXY8OTJHs0nBm9FIw3QAWoSWwrqik3jguBcNjI7QmUvZFXB
+	OPBtsglh0sVD90wcR+0HbxASd2KiYC6iabjgpMjGGNrV6sKMlvGhsw0LQiFnQkEKNX8/+HRpHnmEx
+	L2oX+m2YV9+g5yq0fM9SISX1xhXnvq+a43OP0sJs6TrNpPaACv9AMvt2DsnZlQdjlDr/J5Y/zgJBP
+	wE0Iq4dk48dLMyc08bqoycFihxOsdxRI1PhVllLz16KJJcZa+UGDKte7qnX5babdEnpLIUkQiidE9
+	XVJpmd4UE05dafNMNBxwnB0rXIbkqmKsgqBXnnbL/JTIgfFCnxfZVtFkUEiLwBqawOCnVAYV/O/a9
+	ozwBD+5VKXDZlrwtqcSTtMbX;
 Received: from [127.0.0.2] (localhost [127.0.0.1])
 	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
 	(Exim)
-	id 1xc0s4-00000002DU6-0SyL;
-	Fri, 11 Dec 2026 13:41:12 +0000
+	id 1xc0sJ-00000002DWT-03Yh;
+	Fri, 11 Dec 2026 13:41:27 +0000
 From: Stefan Metzmacher <metze@samba.org>
 To: linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org
 Cc: metze@samba.org,
 	stable@vger.kernel.org,
-	Namjae Jeon <linkinjeon@kernel.org>,
 	Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
 	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
 	Shyam Prasad N <sprasad@microsoft.com>,
 	Tom Talpey <tom@talpey.com>,
 	Bharath SM <bharathsm@microsoft.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v6 10/18] smb: smbdirect: don't let the initial rdma_cm handler free the cm_id
-Date: Fri, 11 Dec 2026 14:39:46 +0100
-Message-ID: <f6cdf2796311d951478b7ded88a9bffcc075ac85.1796995435.git.metze@samba.org>
+Subject: [PATCH v6 12/18] smb: client: let SMB Direct connections use the srcaddr= mount option
+Date: Fri, 11 Dec 2026 14:39:48 +0100
+Message-ID: <f55d679011e263fbe463a712da0dcb75247d6130.1796995435.git.metze@samba.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1796995434.git.metze@samba.org>
 References: <cover.1796995434.git.metze@samba.org>
@@ -77,68 +77,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Until the connect or the accept replaces it, a socket uses
-smbdirect_socket_rdma_event_handler(), which was meant to never be
-called. It cleared sc->rdma.cm_id without a lock and returned -ESTALE,
-which makes the rdma_cm destroy the cm_id.
+The TCP connect binds the socket to the local address given with the
+srcaddr= mount option in bind_socket(), but SMB Direct ignored it, so
+rdma_resolve_addr() picked the source address and with it the RDMA
+device from the routing table.
 
-But after smbdirect_socket_bind() to a specific address the cm_id is
-attached to an RDMA device, so a device removal or an address change
-can arrive before the connect or listen. The rdma_cm then freed the
-cm_id, while the socket still used it in smbdirect_connect() or
-smbdirect_socket_destroy(), a use-after-free or NULL dereference.
+Bind the smbdirect socket to srcaddr before connecting, so that
+rdma_resolve_addr() uses it. rdma_bind_addr() fails if it isn't a
+local address (anymore), like the bind() of the TCP connect, or if
+there is no RDMA device for it, and smbdirect_connect() fails with
+-EAFNOSUPPORT if it has another family than the server address, since
+the previous patch. As the bound cm_id is attached to an RDMA device
+before the connect, it needs "smb: smbdirect: don't let the initial
+rdma_cm handler free the cm_id" as well.
 
-Keep the cm_id, it belongs to the socket, which destroys it when it's
-released, and return 0. Record the error with
-smbdirect_socket_schedule_cleanup(), like the other handlers do, which
-also changes the status, an address change with -ECONNABORTED like the
-connect and listen handlers. Only warn about other events, the expected
-ones are logged at INFO level with smbdirect_log_rdma_event(), like in
-the other handlers, instead of pr_err(). As the status of a bound
-socket can change that way, smbdirect_socket_set_initial_parameters()
-and smbdirect_socket_set_kernel_settings() return the recorded error
-instead of warning about the status, it's set before the status.
+Note that this changes the behavior of existing mounts with rdma and
+a srcaddr= that has no RDMA device, e.g. an address of another NIC:
+they connected before, as srcaddr= was ignored, now they fail with
+-ENODEV. As such a srcaddr= never had an effect, this should be rare.
 
-The initial handler runs under the handler lock until
-smbdirect_connect() or smbdirect_socket_listen() replace it, so check
-the error and the status, change the status and replace the handler
-under the handler lock in both, nothing reaches the initial handler
-after that:
+This also lets the following patch, which checks whether there is a
+usable route to the server with the source address after a reconnect
+attempt failed, look at the address actually used for SMB Direct.
 
-  - smbdirect_connect() returns the recorded error instead of
-    -ENOTCONN. It only keeps its early check of first_error, which
-    can't return a wrong error, the status check moves into
-    smbdirect_connect_setup_connection(), which returns -EALREADY for
-    a socket that isn't new anymore instead of a warning. Otherwise an
-    event just after the check would let the connect fail with
-    -EALREADY instead of the recorded error, so e.g. a soft mount of
-    cifs wouldn't see a local error and would wait for the next
-    reconnect attempt.
-
-  - smbdirect_socket_listen() checks again under the handler lock
-    before it changes the status to LISTENING, otherwise an event in
-    between would disconnect the listener right after
-    smbdirect_socket_listen() returned success.
-
-This is a prerequisite for "smb: client: let SMB Direct connections
-use the srcaddr= mount option", which binds the socket before the
-connect.
-
-Events that arrive after the handler was replaced go to the connect or
-listen handler, which record them, so smbdirect_connect_resolve_addr()
-returns that recorded error instead of -EINVAL, also if it made
-rdma_resolve_addr() fail, and smbdirect_socket_listen() returns it
-instead of -EINVAL or success, also if it made rdma_listen() fail or
-tore the listener down before rdma_listen() returned. After a failed
-rdma_resolve_addr() or rdma_listen() both look at the error under the
-handler lock with the new smbdirect_socket_wait_handler_error(), as the
-rdma_cm changes the state of the cm_id under it before it calls the
-handler, which records the error only after that.
-
-Fixes: dce268ffcddc ("smb: smbdirect: introduce smbdirect_socket_init_{new,accepting}() and helpers")
+Fixes: 2f8946464b11 ("CIFS: SMBD: Upper layer connects to SMBDirect session")
 Cc: stable@vger.kernel.org
-Cc: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
 Cc: Shyam Prasad N <sprasad@microsoft.com>
 Cc: Tom Talpey <tom@talpey.com>
@@ -148,357 +113,43 @@ Cc: samba-technical@lists.samba.org
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 ---
- fs/smb/smbdirect/accept.c   | 10 ++--
- fs/smb/smbdirect/connect.c  | 60 ++++++++++++++++-------
- fs/smb/smbdirect/internal.h |  1 +
- fs/smb/smbdirect/listen.c   | 37 +++++++++++----
- fs/smb/smbdirect/socket.c   | 94 +++++++++++++++++++++++++++----------
- 5 files changed, 147 insertions(+), 55 deletions(-)
+ fs/smb/client/smbdirect.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/fs/smb/smbdirect/accept.c b/fs/smb/smbdirect/accept.c
-index d9e2fea73e38..671c7f6d6998 100644
---- a/fs/smb/smbdirect/accept.c
-+++ b/fs/smb/smbdirect/accept.c
-@@ -34,11 +34,11 @@ int smbdirect_accept_connect_request(struct smbdirect_socket *sc,
- 	 * cleanup and returns 0 to the rdma_cm core, which keeps the cm_id, so
- 	 * the cm_id must already carry smbdirect_accept_rdma_event_handler():
- 	 * it turns any unexpected event (e.g. RDMA_CM_EVENT_DEVICE_REMOVAL)
--	 * into a clean smbdirect_socket_schedule_cleanup(). Otherwise the
--	 * placeholder smbdirect_socket_rdma_event_handler() installed by
--	 * smbdirect_socket_init_accepting() stays in place and returns -ESTALE,
--	 * which makes the rdma_cm core destroy the cm_id behind the back of our
--	 * pending teardown.
-+	 * into a clean smbdirect_socket_schedule_cleanup(), with the
-+	 * error handling of the accept. The placeholder
-+	 * smbdirect_socket_rdma_event_handler() installed by
-+	 * smbdirect_socket_init_accepting() would also keep the cm_id, but
-+	 * only knows the generic error.
- 	 */
- 	sc->rdma.expected_event = RDMA_CM_EVENT_ESTABLISHED;
- 	sc->rdma.cm_id->event_handler = smbdirect_accept_rdma_event_handler;
-diff --git a/fs/smb/smbdirect/connect.c b/fs/smb/smbdirect/connect.c
-index 98ee25c0c334..e7db80587e8d 100644
---- a/fs/smb/smbdirect/connect.c
-+++ b/fs/smb/smbdirect/connect.c
-@@ -29,11 +29,14 @@ int smbdirect_connect(struct smbdirect_socket *sc, const struct sockaddr *dst)
- 	};
- 	int ret;
+diff --git a/fs/smb/client/smbdirect.c b/fs/smb/client/smbdirect.c
+index 5ffbac935d88..df49788d5d65 100644
+--- a/fs/smb/client/smbdirect.c
++++ b/fs/smb/client/smbdirect.c
+@@ -343,6 +343,21 @@ static struct smbd_connection *_smbd_get_connection(
+ 
+ 	*sport = htons(port);
  
 +	/*
-+	 * E.g. the initial rdma_cm handler recorded a device removal
-+	 * after smbdirect_socket_bind(). The status is only checked by
-+	 * smbdirect_connect_setup_connection() under the handler lock,
-+	 * as the initial handler may change it at any time before.
++	 * Use the local address given with the srcaddr= mount option,
++	 * like the TCP connect in bind_socket(). rdma_bind_addr() fails
++	 * if it's not a local address (anymore).
 +	 */
- 	if (sc->first_error)
--		return -ENOTCONN;
--
--	if (sc->status != SMBDIRECT_SOCKET_CREATED)
--		return -EALREADY;
-+		return sc->first_error;
- 
- 	if (WARN_ON_ONCE(!sc->rdma.cm_id))
- 		return -EINVAL;
-@@ -42,14 +45,14 @@ int smbdirect_connect(struct smbdirect_socket *sc, const struct sockaddr *dst)
- 	if (src_addr.sa.sa_family != AF_UNSPEC)
- 		src = &src_addr.sa;
- 
--	smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_INFO,
--		"connect: src: %pISpsfc dst: %pISpsfc\n",
--		src, dst);
--
- 	ret = smbdirect_connect_setup_connection(sc);
- 	if (ret)
- 		return ret;
- 
-+	smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_INFO,
-+		"connect: src: %pISpsfc dst: %pISpsfc\n",
-+		src, dst);
-+
- 	ret = smbdirect_connect_resolve_addr(sc, src, dst);
- 	if (ret)
- 		return ret;
-@@ -64,17 +67,28 @@ EXPORT_SYMBOL_GPL(smbdirect_connect);
- 
- static int smbdirect_connect_setup_connection(struct smbdirect_socket *sc)
- {
-+	int ret = 0;
-+
-+	/*
-+	 * The initial handler runs under the handler lock, it may have
-+	 * recorded an error and changed the status, so check both and
-+	 * replace it under the same lock, nothing reaches it after that.
-+	 */
- 	rdma_lock_handler(sc->rdma.cm_id);
--	sc->rdma.cm_id->event_handler = smbdirect_connect_rdma_event_handler;
-+	if (sc->first_error) {
-+		ret = sc->first_error;
-+	} else if (sc->status != SMBDIRECT_SOCKET_CREATED) {
-+		ret = -EALREADY;
-+	} else if (!smbdirect_socket_set_status(sc, SMBDIRECT_SOCKET_CREATED,
-+						SMBDIRECT_SOCKET_RESOLVE_ADDR_NEEDED)) {
-+		ret = sc->first_error;
-+	} else {
-+		sc->rdma.expected_event = RDMA_CM_EVENT_ADDR_RESOLVED;
-+		sc->rdma.cm_id->event_handler = smbdirect_connect_rdma_event_handler;
++	if (server->srcaddr.ss_family != AF_UNSPEC) {
++		ret = smbdirect_socket_bind(sc,
++					    (struct sockaddr *)&server->srcaddr);
++		if (ret) {
++			log_rdma_event(ERR, "bind to %pISpsfc failed: %1pe\n",
++				       &server->srcaddr, ERR_PTR(ret));
++			goto bind_failed;
++		}
 +	}
- 	rdma_unlock_handler(sc->rdma.cm_id);
- 
--	if (SMBDIRECT_CHECK_STATUS_WARN(sc, SMBDIRECT_SOCKET_CREATED))
--		return -EINVAL;
--	if (!smbdirect_socket_set_status(sc, SMBDIRECT_SOCKET_CREATED,
--					 SMBDIRECT_SOCKET_RESOLVE_ADDR_NEEDED))
--		return sc->first_error;
--
--	return 0;
-+	return ret;
- }
- 
- static int smbdirect_connect_resolve_addr(struct smbdirect_socket *sc,
-@@ -91,15 +105,25 @@ static int smbdirect_connect_resolve_addr(struct smbdirect_socket *sc,
- 		src_addr = NULL;
- 	dst_addr = (struct sockaddr *)dst;
- 
-+	/*
-+	 * After smbdirect_connect_setup_connection() replaced the
-+	 * initial handler, smbdirect_connect_rdma_event_handler()
-+	 * records events, e.g. a device removal, return that error.
-+	 */
- 	if (SMBDIRECT_CHECK_STATUS_WARN(sc, SMBDIRECT_SOCKET_RESOLVE_ADDR_NEEDED))
--		return -EINVAL;
-+		return READ_ONCE(sc->first_error) ?: -EINVAL;
- 	if (!smbdirect_socket_set_status(sc, SMBDIRECT_SOCKET_RESOLVE_ADDR_NEEDED,
- 					 SMBDIRECT_SOCKET_RESOLVE_ADDR_RUNNING))
- 		return sc->first_error;
--	sc->rdma.expected_event = RDMA_CM_EVENT_ADDR_RESOLVED;
-+	/* expected_event was set with the handler */
- 	ret = rdma_resolve_addr(sc->rdma.cm_id, src_addr, dst_addr,
- 				sp->resolve_addr_timeout_msec);
++
+ 	ret = smbdirect_connect_sync(sc, dstaddr);
  	if (ret) {
-+		/*
-+		 * A recorded event, e.g. a device removal, is the
-+		 * reason rdma_resolve_addr() failed, return its error.
-+		 */
-+		ret = smbdirect_socket_wait_handler_error(sc, ret);
- 		smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_ERR,
- 			"rdma_resolve_addr() failed %1pe\n",
- 			SMBDIRECT_DEBUG_ERR_PTR(ret));
-diff --git a/fs/smb/smbdirect/internal.h b/fs/smb/smbdirect/internal.h
-index ecaf95f629b2..426f40e79da8 100644
---- a/fs/smb/smbdirect/internal.h
-+++ b/fs/smb/smbdirect/internal.h
-@@ -60,6 +60,7 @@ void __smbdirect_socket_schedule_cleanup(struct smbdirect_socket *sc,
- bool smbdirect_socket_set_status(struct smbdirect_socket *sc,
- 				 enum smbdirect_socket_status old_status,
- 				 enum smbdirect_socket_status new_status);
-+int smbdirect_socket_wait_handler_error(struct smbdirect_socket *sc, int error);
+ 		log_rdma_event(ERR, "connect to %pISpsfc failed: %1pe\n",
+@@ -354,6 +369,7 @@ static struct smbd_connection *_smbd_get_connection(
+ 	return info;
  
- #define smbdirect_socket_schedule_cleanup(__sc, __error) \
- 	__smbdirect_socket_schedule_cleanup(__sc, \
-diff --git a/fs/smb/smbdirect/listen.c b/fs/smb/smbdirect/listen.c
-index 30b730540e5f..435ba09d8f54 100644
---- a/fs/smb/smbdirect/listen.c
-+++ b/fs/smb/smbdirect/listen.c
-@@ -91,12 +91,6 @@ int smbdirect_socket_listen(struct smbdirect_socket *sc, int backlog)
- 	if (!backlog)
- 		backlog = 1; /* use 1 as default for now */
- 
--	if (sc->first_error)
--		return -EINVAL;
--
--	if (sc->status != SMBDIRECT_SOCKET_CREATED)
--		return -EINVAL;
--
- 	if (WARN_ON_ONCE(!sc->rdma.cm_id))
- 		return -EINVAL;
- 
-@@ -111,11 +105,24 @@ int smbdirect_socket_listen(struct smbdirect_socket *sc, int backlog)
- 			"try to listen on addr: %pISpsfc\n",
- 			&sc->rdma.cm_id->route.addr.src_addr);
- 
-+	/*
-+	 * The initial rdma_cm handler runs under the handler lock, it may
-+	 * have recorded an error and changed the status, e.g. for a device
-+	 * removal after smbdirect_socket_bind(), so check both and replace
-+	 * it under the same lock.
-+	 */
-+	rdma_lock_handler(sc->rdma.cm_id);
-+	if (sc->first_error || sc->status != SMBDIRECT_SOCKET_CREATED) {
-+		ret = sc->first_error ?: -EINVAL;
-+		rdma_unlock_handler(sc->rdma.cm_id);
-+		return ret;
-+	}
- 	if (!smbdirect_socket_set_status(sc, SMBDIRECT_SOCKET_CREATED,
--					 SMBDIRECT_SOCKET_LISTENING))
-+					 SMBDIRECT_SOCKET_LISTENING)) {
-+		rdma_unlock_handler(sc->rdma.cm_id);
- 		return sc->first_error;
-+	}
- 	sc->rdma.expected_event = RDMA_CM_EVENT_CONNECT_REQUEST;
--	rdma_lock_handler(sc->rdma.cm_id);
- 	sc->rdma.cm_id->event_handler = smbdirect_listen_rdma_event_handler;
- 	rdma_unlock_handler(sc->rdma.cm_id);
- 
-@@ -137,6 +144,12 @@ int smbdirect_socket_listen(struct smbdirect_socket *sc, int backlog)
- 	ret = rdma_listen(sc->rdma.cm_id, backlog);
- 	if (ret) {
- 		/*
-+		 * A recorded event, e.g. a device removal, is the
-+		 * reason rdma_listen() failed, return its error.
-+		 */
-+		ret = smbdirect_socket_wait_handler_error(sc, ret);
-+
-+		/*
- 		 * This sets first_error under cleanup_lock,
- 		 * changes the status to SMBDIRECT_SOCKET_DISCONNECTED
- 		 * and queues disconnect_work.
-@@ -182,6 +195,14 @@ int smbdirect_socket_listen(struct smbdirect_socket *sc, int backlog)
- 			&sc->rdma.cm_id->route.addr.src_addr);
- 
- 	/*
-+	 * An event after the handler was replaced, e.g. an address
-+	 * change of a bound listener, may already have torn it down,
-+	 * while rdma_listen() still succeeded.
-+	 */
-+	if (READ_ONCE(sc->first_error))
-+		return sc->first_error;
-+
-+	/*
- 	 * The rest happens async via smbdirect_listen_rdma_event_handler()
- 	 */
- 	return 0;
-diff --git a/fs/smb/smbdirect/socket.c b/fs/smb/smbdirect/socket.c
-index 2a21eeebe466..cf893436579d 100644
---- a/fs/smb/smbdirect/socket.c
-+++ b/fs/smb/smbdirect/socket.c
-@@ -28,27 +28,63 @@ static int smbdirect_socket_rdma_event_handler(struct rdma_cm_id *id,
- 					       struct rdma_cm_event *event)
- {
- 	struct smbdirect_socket *sc = id->context;
--	int ret = -ESTALE;
-+	unsigned int lvl = SMBDIRECT_LOG_INFO;
-+	int ret = -ECONNABORTED;
- 
- 	/*
--	 * This should be replaced before any real work
--	 * starts! So it should never be called!
-+	 * This is the handler until the connect, listen or accept
-+	 * replaces it.
-+	 * After smbdirect_socket_bind() a device removal or an address
-+	 * change can already arrive here. The cm_id still belongs to the
-+	 * socket, which destroys it when it's released, so it must not
-+	 * be cleared and 0 must be returned, any other value would let
-+	 * the rdma_cm destroy the cm_id while the socket still uses it.
-+	 * The error is recorded, so that the following connect fails.
- 	 */
- 
--	if (event->event == RDMA_CM_EVENT_DEVICE_REMOVAL)
-+	switch (event->event) {
-+	case RDMA_CM_EVENT_DEVICE_REMOVAL:
- 		ret = -ENETDOWN;
--	if (IS_ERR(SMBDIRECT_DEBUG_ERR_PTR(event->status)))
--		ret = event->status;
--	pr_err("%s (first_error=%1pe, expected=%s) => event=%s status=%d => ret=%1pe\n",
-+		break;
-+	case RDMA_CM_EVENT_ADDR_CHANGE:
-+		/* the same as the connect and listen handlers */
-+		break;
-+	default:
-+		if (IS_ERR(SMBDIRECT_DEBUG_ERR_PTR(event->status)))
-+			ret = event->status;
-+		WARN_ONCE(1, "%s: unexpected event %s\n",
-+			  __func__, rdma_event_msg(event->event));
-+		lvl = SMBDIRECT_LOG_ERR;
-+		break;
-+	}
-+
-+	smbdirect_log_rdma_event(sc, lvl,
-+		"%s (first_error=%1pe, expected=%s) => event=%s status=%d => ret=%1pe\n",
- 		smbdirect_socket_status_string(sc->status),
- 		SMBDIRECT_DEBUG_ERR_PTR(sc->first_error),
- 		rdma_event_msg(sc->rdma.expected_event),
- 		rdma_event_msg(event->event),
- 		event->status,
- 		SMBDIRECT_DEBUG_ERR_PTR(ret));
--	WARN_ONCE(1, "%s should not be called!\n", __func__);
--	sc->rdma.cm_id = NULL;
--	return -ESTALE;
-+	smbdirect_socket_schedule_cleanup_lvl(sc, lvl, ret);
-+	return 0;
-+}
-+
-+/*
-+ * The rdma_cm changes the state of the cm_id under the handler lock
-+ * before it calls the event handler, which records the error only
-+ * after that. So after an rdma_cm call failed, e.g. because of a
-+ * device removal, wait for such a handler under the same lock and
-+ * return the error it recorded instead of the one of the call.
-+ */
-+int smbdirect_socket_wait_handler_error(struct smbdirect_socket *sc, int error)
-+{
-+	rdma_lock_handler(sc->rdma.cm_id);
-+	if (sc->first_error)
-+		error = sc->first_error;
-+	rdma_unlock_handler(sc->rdma.cm_id);
-+
-+	return error;
- }
- 
- int smbdirect_socket_init_new(struct net *net, struct smbdirect_socket *sc)
-@@ -154,14 +190,19 @@ int smbdirect_socket_set_initial_parameters(struct smbdirect_socket *sc,
- 					    const struct smbdirect_socket_parameters *sp)
- {
- 	/*
--	 * This is only allowed before connect or accept
-+	 * This is only allowed before connect or accept, it's not a
-+	 * warning, as the initial rdma_cm handler changes the status of
-+	 * a bound socket, e.g. for a device removal, then return the
-+	 * error it recorded.
- 	 */
--	WARN_ONCE(sc->status != SMBDIRECT_SOCKET_CREATED,
--		  "status=%s first_error=%1pe",
--		  smbdirect_socket_status_string(sc->status),
--		  SMBDIRECT_DEBUG_ERR_PTR(sc->first_error));
--	if (sc->status != SMBDIRECT_SOCKET_CREATED)
--		return -EINVAL;
-+	if (sc->status != SMBDIRECT_SOCKET_CREATED) {
-+		/*
-+		 * first_error is set before the status, pairs with the
-+		 * smp_wmb() in __smbdirect_socket_schedule_cleanup().
-+		 */
-+		smp_rmb();
-+		return READ_ONCE(sc->first_error) ?: -EINVAL;
-+	}
- 
- 	if (sp->flags & ~SMBDIRECT_FLAG_PORT_RANGE_MASK)
- 		return -EINVAL;
-@@ -203,14 +244,19 @@ int smbdirect_socket_set_kernel_settings(struct smbdirect_socket *sc,
- 					 gfp_t gfp_mask)
- {
- 	/*
--	 * This is only allowed before connect or accept
-+	 * This is only allowed before connect or accept, it's not a
-+	 * warning, as the initial rdma_cm handler changes the status of
-+	 * a bound socket, e.g. for a device removal, then return the
-+	 * error it recorded.
- 	 */
--	WARN_ONCE(sc->status != SMBDIRECT_SOCKET_CREATED,
--		  "status=%s first_error=%1pe",
--		  smbdirect_socket_status_string(sc->status),
--		  SMBDIRECT_DEBUG_ERR_PTR(sc->first_error));
--	if (sc->status != SMBDIRECT_SOCKET_CREATED)
--		return -EINVAL;
-+	if (sc->status != SMBDIRECT_SOCKET_CREATED) {
-+		/*
-+		 * first_error is set before the status, pairs with the
-+		 * smp_wmb() in __smbdirect_socket_schedule_cleanup().
-+		 */
-+		smp_rmb();
-+		return READ_ONCE(sc->first_error) ?: -EINVAL;
-+	}
- 
- 	sc->ib.poll_ctx = poll_ctx;
- 
+ connect_failed:
++bind_failed:
+ set_settings_failed:
+ set_params_failed:
+ 	smbdirect_socket_release(sc);
 -- 
 2.43.0
 
