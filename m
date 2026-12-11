@@ -1,72 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007411;
-	b=KgLK34B/HhzugBIEoy2gbxVly+fPVoaM9yV0/fDdVv78DDsE7bDakiYCPvr9ROx9nh5Z
-	 ri0b+PqW8h4oMJUNOGhzYRSskUCuT7X/YF2yzNkAhidUU537Pff4csMVDKf3jjcPDZkJU
-	 XwEQtMTwgfCPlA/d+R6uoTjy3F/1zxKp1Imy0ChFyK8UzJ7PEVnPKnhdhvMKE/O/+aXwy
-	 T2pkk99Wp7KUjJih4HuPIEFzg8DPGzYlSqmOGaVtN+/wJvL4WUQPzBEy3QULb8G5YDk78
-	 RI41i8po+gU4FC/zYeX21bS6ODMi2lg8i8ac7cll+jgrAyoP94/X/FZauiUVAF8SQcA==
+	t=1797007434;
+	b=B5TmhAGyclz546Pxb0jMCfAdAU61U1Sa/7jDHdrLo2w6PZw8FIfbWvevY3RfqR5g0EZ/
+	 gkvwDHxCWYbQwUsAgx3pka985rOlibnZgJOAGHqgCrJRpSupFDM2HAGCUkHq8lv6uIFkW
+	 Hy/B88ojE+6dBegOM015j78O2GdDvjBNnyWnrd0dRRsZ2/L7dc0rFdrcPlPhtmUm1/tZN
+	 GaegOiWkpTGB+TyTXhZJhajvaWek2QK756kFLJTZKcmYcdCeuwTgyVM8uQmSFW+gTMyxl
+	 ZxajRlQh6F07KIkuw+Mvnvzqt4njAXnv87Sc7eKL86w9qIzAEABt41bpk9n901g1zVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007411;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Y3ZXLkQ0TPkJW0Nx5rV1feI5tnXdROUlhoy3d67iDbg=;
-	b=3vI12/1yVh6OHnef2OtPr4tdK1VBsU/dzGt7UGptYYGnqoXMCF6peIARmfFmIHPp0V9P
-	 YQNjKQhoG/h8rfqrr7g2NYOKdwQmptNYjK5otb3pE7w3086tkbv1yjb5lTGZfkZYvdIT9
-	 c02q/qydXqDj/EZawjs0CrWNyNAzM00nmioziV28IuP8R3fsUdKvIN1QDDJzyI8he9YFw
-	 1nKLai037COKYOrVj6kpMkc54mbE8EwlGrtyP6XbbqxZKGL+tj1vFh58Sa9zB0vtnNB8c
-	 xGZQMU05P3GhueQ8z3m7cQ3mEgPRBlEP3RNohNBpZh2QpSyT78ik2+Rg+7mBThHESqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007434;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=km57+1xIVeUIAXqdwePzaEgVSyFn2x2BLD9IsJCtffE=;
+	b=oFalgkfrf6WhWfIDbJKhc/CHaRC7XBLIr6UCcq3Qn20i5tjZUIM1D04xKHgKqTlAVWFY
+	 GTMbqkEvlFF8ESbhxFFE6N4+NTtmqq114jBt88sb1zm+PgUpKEr1JaCIRYHY1I60NyaM0
+	 Nn96TVtk2voCfW6fhUEPwpORzdV+vhe9dWarkp2LZ7aImeNCSN2AVfr7Uu3oMQ+XZrOzu
+	 rDFuB8Uhp33mPfoT65VVtHuyKP4Rrl2mK5a9LRpVfxWCiSSzYQ25po0Dj0fkiFbcz4zz6
+	 8xwdIt6d73AB54c7+mZxa6foozPkqxHtTz9tQXcy95Tgg7nixWq3xYU6aVg8yDQXN0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hallyn.com;
-	spf=pass smtp.mailfrom=hallyn.com;
-	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=XtPXZ9a4;
-	arc=none smtp.remote-ip=178.63.66.53
-Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gxO7PU4I;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C09E4606A329;
-	Fri, 11 Dec 2026 16:43:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C09E4606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hallyn.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D4C606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:43:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04D4C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=XtPXZ9a4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
-	t=1797007407; bh=pJWst2mzbQsYHRYr5Gh5HscjteMqXoptbKeM6Kuk8QM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=XtPXZ9a4WMKssNwlTrZ1B+3hizy5WUADALYAJmfi7mkFgQqLuC2zdqtTGkqDOEHQP
-	 MQZpBbdph6WvZY9fNP7ZAAXJsVRoZ2b2ztmA29CBKKmlkAPlqitUbiQ7Lk2xVKsGgm
-	 UVNcZ8ICySifcb6HXydXDbTOqSOeycduZTXx4pnDlFyVh+HnmKqhpCrEdvmZ1i3y4x
-	 odSpcCtgcmEKGWoWx3CKsmY5qDySN7Ijrpf/ydOGt8LUry4ZguOZrKT6Z8JAMXP4WC
-	 CHmgc2UjwLCbHY3tpncwZa0CGfOAFHJ5hz/4upn3xqRaO5+icpt7xc6a5laSg+V9Ct
-	 3wiZh5BAIiKWg==
-Received: by mail.hallyn.com (Postfix, from userid 1001)
-	id 96CE91177; Fri, 11 Dec 2026 10:43:27 -0600 (CST)
-Date: Fri, 11 Dec 2026 10:43:27 -0600
-From: "Serge E. Hallyn" <serge@hallyn.com>
-To: Paul Moore <paul@paul-moore.com>
-Cc: =?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Casey Schaufler <casey@schaufler-ca.com>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	James Morris <jmorris@namei.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Christian Brauner <brauner@kernel.org>,
-	KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>,
-	apparmor@lists.ubuntu.com, bpf@vger.kernel.org,
-	kernel-team@cloudflare.com, linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org
-Subject: Re: [PATCH v2 1/6] lsm: Add a capable_lsm hook for capabilities
- guarding an LSM's policy
-Message-ID: <axwoL9x/q2WJSkvN@hallyn.com>
-References: <20261117101845.2523770-1-mic@digikod.net>
- <20261117101845.2523770-2-mic@digikod.net>
- <CAHC9VhR=nDNKhGs8zJb1aR+7WUXKb+vdcwKAkUxJhRFuiUkCNA@mail.gmail.com>
- <CAHC9VhSAZakZQjppT9ki75fgzMn5RfE+WFh+jREJU28kNa+g_g@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gxO7PU4I
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so8424725e9.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:43:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797007432; x=1797612232; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=km57+1xIVeUIAXqdwePzaEgVSyFn2x2BLD9IsJCtffE=;
+        b=gxO7PU4IYmV4FhPHNlXLs769OPl/3wFlgjO9tl5jixU1XNWkpDHCuoWKb5SqA6v8k0
+         xfmwsgaLmz1AE5RK6BNtEBGctRK+5kSgHRDEJ5Mv5SFtJsfn3W6AK0jtPx9ZApBphJ9Y
+         989CzoK7mhC8PdRkX7Ctvpjk+6b4f9SJdcYjhEvSP6LuFbhwoJTdST6QFThK2WlB4Vw2
+         lV2quLFWfhpNMALcObOdY2O7ZIOEW5xfVctDJWyAjC/0gmz/CGcEyOOeqsjAt/4mqZeM
+         6XmosIDgaY6Aj+1adZVWsAu6402fDNl4gwXUIM73WbjU7NEe9IgrC2apDOA6va8Ddk5I
+         DGsQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797007432; x=1797612232;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=km57+1xIVeUIAXqdwePzaEgVSyFn2x2BLD9IsJCtffE=;
+        b=H+0/+vojxOal8wIECY0aXsxYa5PwsgwC4fhfvmHx/tX25IxoU2H/c5H7osH2IrDCSA
+         tefS1e2lUKD1O1IzHSKOmWXmRQZPK2ePAeAi0usmAYSjEURYsXU7s3aJRNyTQ/N+HCU2
+         4H6SwGc0J2QDetpX02L4hUXcrcdba0Uo9e+2sLeRAVbStRc6D65ZAxmDSY/km3raAgo0
+         Sbx+IKwM27wMsVs47HIZvJqStLHRHPjEhT4YrEC/PXL3Hl8dVFrpKIBsO6EwrGN6qqcN
+         hrjXvHto9sUY0LVJgGR4VTZ7bXbpRRsVLNLjmu12xd1DtLD8iJ8j7y/s10DavPvFK2EY
+         RqIQ==
+X-Forwarded-Encrypted: i=1; AL+hErHceJZXJ3i540YnCqqd+yg1D+gczWAIygY2vW9XfbRMTCoE9P8NO1lfhMVdhyzVm/XvMqiakj8y+yuPb4M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8UlbzMWaSofRvYhBH7K5/0yErxK5vO9FivsaG3ui1Z5JgkxL1m
+	QUFtGntrWd+Y3erxKlqq02EXhIzw+jMEWIhzBzBIXArtKd5qI583bvr+
+X-Gm-Gg: AZFdTZdmrg6aqfIqsXMZqd8HkiNBZm2W8dMlxQb6PM26wHRXgCcGIjmvWBfjINAgNL+
+	C/+foC0KSXEhoqOtcmpGtqdml/iW8TeSlyIn55G1O7SOozDlkwc9szR/ck3xD85nZfiYl3m7IZR
+	kfeIVrj3nKec4uKH5BXIirj0DFLOo64QHtx5Z5vEe+uhAAPMsmBadAU4cqjkhMls4HrmWeJNyt3
+	yDD5lVM7nPiUcgwFDoiWIquMpaHrv+rdDMJGZ3JAPZ62NQha4OCmLVWxyx63RHfPXLKopbGdiNU
+	x1ZuMM9cXip3bcRWbTYE/T1uuiL1YrEfYkGYnguTb/x11AeUwY+LTbcjUSGCjlQOV0emiOrD+0o
+	7AbdpMdNEPlU2P9EABsq2GVbwm0/skWDMYDiF6eb8Ql0vNQXwK1mnBTw22PxfVTa1QWj+kEEN5T
+	nqpXT7mSeaxx4Q9HkgRbc3z1Asq3+K41s0XMT13t7ovvpmPDpcdAOafv+nuWxiwc2cZyVupqTra
+	82z8UlrykfRO3yE1JHwtNqpTp6+i2/mypVZsHw4/M9jlW3zw1To8QWVhMFxgmRujLyKrXgB8zNv
+	wa+FjkVoMHwq4azYvnapTgqcTf99efqLTOMllL1FuIPMFHVpehKel0umks2Iv19HAw==
+X-Received: by 2002:a05:600c:4f95:b0:4bc:78e:3a81 with SMTP id 5b1f17b1804b1-4bc2c80de06mr43559735e9.3.1797007432264;
+        Fri, 11 Dec 2026 08:43:52 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b1e65sm6738456f8f.17.2026.12.11.08.43.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 08:43:52 -0800 (PST)
+Date: Fri, 11 Dec 2026 16:43:50 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: "Chris Mason" <mason@kernel.org>
+Cc: "Christoph Hellwig" <hch@lst.de>, "Keith Busch" <kbusch@kernel.org>,
+ "Sagi Grimberg" <sagi@grimberg.me>, "Jens Axboe" <axboe@kernel.dk>,
+ linux-nvme@lists.infradead.org, "David Hildenbrand (Arm)"
+ <david@kernel.org>, "Josef Bacik" <josef@bacik.io>, "Hannes Reinecke"
+ <hare@kernel.org>, linux-kernel@vger.kernel.org, "David S . Miller"
+ <davem@davemloft.net>, "Eric Dumazet" <edumazet@kernel.org>, "Jakub
+ Kicinski" <kuba@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>, "Willem de
+ Bruijn" <willemb@google.com>, netdev@vger.kernel.org
+Subject: Re: [PATCH 1/3] nvme-tcp: copy data if splicing it fails
+Message-ID: <20261211164350.26b2008b@pumpkin>
+In-Reply-To: <bb67cee6-3294-4556-82c1-fbba56794847@app.fastmail.com>
+References: <20261210192717.31744-1-mason@kernel.org>
+	<20261210192717.31744-2-mason@kernel.org>
+	<20261211064715.GC26950@lst.de>
+	<bb67cee6-3294-4556-82c1-fbba56794847@app.fastmail.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,73 +107,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHC9VhSAZakZQjppT9ki75fgzMn5RfE+WFh+jREJU28kNa+g_g@mail.gmail.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026 at 10:54:39AM -0500, Paul Moore wrote:
-> On Fri, Dec 11, 2026 at 10:47 AM Paul Moore <paul@paul-moore.com> wrote:
-> > On Tue, Nov 17, 2026 at 5:18 AM Mickaël Salaün <mic@digikod.net> wrote:
-> > >
-> > > AppArmor, Smack and SELinux check the capabilities that guard their own
-> > > policy (e.g. CAP_MAC_ADMIN, CAP_MAC_OVERRIDE, or CAP_SYS_PTRACE for
-> > > Smack's ptrace rule) with cap_capable(), usually followed by their own
-> > > internal check.  They use cap_capable() instead of capable() on purpose:
-> > > other stacked LSMs should not have to authorize these capabilities,
-> > > which may mean something else for their security model.  This also hides
-> > > these capability uses from LSMs that restrict capability use in general:
-> > > a Landlock domain that denies CAP_MAC_ADMIN does not prevent a process
-> > > from managing AppArmor policy.
-> > >
-> > > Add security_capable_lsm() for these checks, and a capable_lsm hook that
-> > > it calls after cap_capable().  Only LSMs that implement this new hook
-> > > see these checks, so LSMs that only implement the capable hook are still
-> > > not asked about another LSM's policy, and the calling LSM's own capable
-> > > hook is not called.  The hook gets the LSM_ID_* of the LSM whose policy
-> > > the capability guards, so that BPF LSM programs can tell these checks
-> > > apart, and so that an LSM calling the helper can recognize its own
-> > > checks.  Landlock implements this hook in the next commit.
-> > >
-> > > The new hook changes nothing for current users of the capable hook, and
-> > > only adds a new BPF LSM attach point.  Calling every capable hook except
-> > > the caller's would not keep this property: BPF LSM programs attached to
-> > > the capable hook would start seeing, and could deny, these checks after
-> > > a kernel update, and the other MAC LSMs would be asked about another
-> > > LSM's policy again.  A new CAP_OPT_* flag for these checks would have
-> > > the same effect on BPF LSM programs, and would require every MAC LSM to
-> > > explicitly ignore the flagged checks.
-> > >
-> > > Cc: Casey Schaufler <casey@schaufler-ca.com>
-> > > Cc: Günther Noack <gnoack@google.com>
-> > > Cc: John Johansen <john.johansen@canonical.com>
-> > > Cc: KP Singh <kpsingh@kernel.org>
-> > > Cc: Matt Bobrowski <matt@bobrowski.net>
-> > > Cc: Paul Moore <paul@paul-moore.com>
-> > > Cc: Serge Hallyn <serge@hallyn.com>
-> > > Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-> > > Signed-off-by: Mickaël Salaün <mic@digikod.net>
-> > > ---
-> > >  include/linux/lsm_hook_defs.h |  2 ++
-> > >  include/linux/security.h      |  9 +++++++
-> > >  security/security.c           | 47 +++++++++++++++++++++++++++++++++++
-> > >  3 files changed, 58 insertions(+)
+On Fri, 11 Dec 2026 10:00:13 -0500
+"Chris Mason" <mason@kernel.org> wrote:
+
+> On Fri, Dec 11, 2026, at 1:47 AM, Christoph Hellwig wrote:
+> > On Thu, Dec 10, 2026 at 02:43:02PM -0500, Chris Mason wrote:  
+> >> nvme-tcp corrupts data on disk when writing a page that has reached the
+> >> folio refcount limit.
+> >> 
+> >> TCP refuses to splice such a page, so nvme-tcp sends the PDU header but
+> >> not the data:
+> >> 
+> >>     nvme_tcp_try_send()
+> >>       nvme_tcp_try_send_cmd_pdu()   /* sends the header */
+> >>       nvme_tcp_try_send_data()
+> >>         tcp_sendmsg()
+> >>           skb_splice_from_iter()    /* -EFAULT */
+> >>       nvme_tcp_fail_request()
+> >>   
+> >  
+> >>  		bvec_set_page(&bvec, page, len, offset);
+> >>  		iov_iter_bvec(&msg.msg_iter, ITER_SOURCE, &bvec, 1, len);
+> >>  		ret = sock_sendmsg(queue->sock, &msg);
+> >> +		if (unlikely(ret == -EFAULT && !copy)) {
+> >> +			/* TCP can't take a page reference, so copy the data */
+> >> +			copy = true;
+> >> +			continue;  
 > >
-> > My apologies, you had a couple of patchsets in flight with similar
-> > names and when I was clearing out my review queue I mistakenly thought
-> > this was superseeded by the patchset below (based solely on the name).
-> > I'll try to get to this today, this weekend, or early next week.
+> > Meh.  We really need to fix this shit in the networking core.
 > >
-> > https://lore.kernel.org/linux-security-module/20261118145217.2551053-1-mic@digikod.net
+> > The callers literatelly do not give a f**k if the underlying code does
+> > zero copy or not.  We just need a notification through say
+> > kiocb->ki_complete when it's done.  This whole mess of networking core
+> > randomly refusing operations for no good reason just creates masses of
+> > boilerplate code and bugs in the callers.
+> >
+> > I guess until we get this sorted we'll have to live with a fix like
+> > yours, but this really sucks and probably shows up in tons of other
+> > callers as well.  
 > 
-> I'm quickly skimming the code and descriptions and I thought I would
-> put this out for a quick sanity check: this patchset allows any LSM
-> that registers a security_capable_lsm() to enforce policy on other
-> LSMs when those LSMs call security_capable_lsm()?  Is that correct?
+> I'll do a search for similar problems and see if I can mock up a networking
+> side fix.
 
-Yes.
+I remember some other c**p being replicated from TCP that strongly tied the
+callback for an skb being freed with zerocopy.
+The latter requires the former, but isn't the only plausible reason.
 
-I was wondering whether there would be objections on those grounds.  But
-it's what landmark needs (well, wants).
+David
 
--serge
+> 
+> -chris
+> 
+
