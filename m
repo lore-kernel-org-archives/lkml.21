@@ -1,97 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796998196;
-	b=GdBS4v9CWUbKS4GcD2ldfyAQ85IRGZvO5f1r+tlSjcCQ96PUDAo+8J7dOIlhz/R2aTkQ
-	 ovOAQYkUXN2gl4tdHgeMtKatZephsGeyQautOt6h5JtKegSftufqcJ5+DQ5/KE3Z4iTQP
-	 KgUMLntc10K418aUH3k7gdteyWzzenh260tuh19gdJNT1u7b46QXL1kdccRSf+oNZ3r/p
-	 ZrQQvsVP20D1uuzJb2moOdOc/l7hR7Fciv+gc7ypJ8bXF+bSmzXvAMCDrThi0LJlL/Byo
-	 G953YYJyN0UJvFwIGz7dr4Hq+bd/iSxteEuI8WQR9D3ryGLVTTgJ92ZPIsvL/5gRRHg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998196;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=1B4MZfe3LGsiEfcHkq0OSrELW2JjDUixAoWlAI2fkHM=;
-	b=zNGSevaoAgW9/mGtkmfO2wcnnQ8qxLFGt9kccJHjqFzgmQpaoPJ8qmRdU2D6tZl+PgfE
-	 siw+8mGf+Kg/esyOgrx6gOqfdGidNAOQs0QkjkiPPL3LjlCGegSkbL9OAdxnlXnoCmMpo
-	 IkF7Sv3vey9j1Hyh1m7cSoYgU46h9HwG0ARIjRW1wbmzOKZN3TeISvqLegEFmC0WBXA8J
-	 g1qrJTbYoSP4deP5m06klrV7YoOUYwtYiLBxfyYcyO3iXswZ/NFF48YNypc/fxDjNMk8V
-	 AnbTd2sF8bLuHO56ysTA8UJZX9Cl/ZIU2z2UReKzDccf2RXDLIFf4qs0fNqsZTUXVNw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=thingy.jp;
-	spf=pass smtp.mailfrom=0x0f.com;
-	dkim=pass header.d=thingy.jp header.i=@thingy.jp header.a=rsa-sha256 header.s=google header.b=WX2SNIqS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796998270;
+	b=29PXlEz/UPniARVjx6TRms6u7EFyM/X07Nr3rz926FOeKuEddl9L2L8ZaH1kor8m3j5X
+	 usknKXXHOTqCjWsROURqbXejIV6rYHoRIHiN7tu3kSZgN24RDLTvokFQIB+h4H1qxw9ZV
+	 BB5T/h2k+ZqM4/I++ehP45B+eXvtEDwerBJ298fp05FOv8HRbTjycJKZCLJpXy+fA2Oe9
+	 3avPu0c2Wpi698Bh74GAjZvIEun8D0DEt4oO01cxvqab0mll/RoYl62Up9zpypOYRbdVA
+	 ZfyzJTrag2YEIS9emz7Lym3A5660osoi2qB2j+63q11m07wJw8eRYbZDEJDXtRzUb4Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998270;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=nJPK/xyWi0eVb7xnvUKBcTX/KIyDGTrSlSCRzx5WHVs=;
+	b=hOu6Gx3d52qDl+iPFTdrjEJgHCRPtam0KCUSsIDCHU/HvjplSoSf630/kcpqzYA2ghHf
+	 m4KzLFZbkmZZaYcvfaDxortdWZzBYKc/XvCEFzXXFIwFRwMNsz4HvIFEJb3SgA5YUA1Am
+	 gxWv3TsbDtUfTe7zZOXDzKurloHC/RYunG3NFrkVSf4ulUGAfLzKNhFd4sDAkCN3WjAQV
+	 yMWm6d0z39EpM3p2spneyEXCuLVx0lgy0dQfryMHsEDzzC/V896GZPnIDxKxrkptVd8Oi
+	 aiCk91t3XC4QJcoJ/niaPMcBsXgw5//76a6h2i4YiEPDAvHxTssh/E1FuQu9eVgbW+A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=RdtpLIzz;
+	arc=none smtp.remote-ip=44.202.169.39
+Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35390606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:09:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35390606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thingy.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03BB9606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:11:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03BB9606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=thingy.jp header.i=@thingy.jp header.a=rsa-sha256 header.s=google header.b=WX2SNIqS
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-170135e43c7so2331418c88.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:09:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796998194; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WECqSJx9n8Sit07qk013tQr34kjx9EScAhr83vEDYVAJQkZp3bqgXGCLVrcCsk/6D6
-         yd5LrBhcRpiOKjtBfJUW/p4NP361VLFhh78bMKsUFljSbxtq5rKQqo9osi98wsGyGlmm
-         9NovGfhB2MWJLD/WIDX20rL3TQoYkYO7ZZjf5i5PE6uCCAOEiE3sdJ1wuSJEy3GZWoWT
-         PjuJPTZ0Pydsp2pBLBDYPlP7H48GJrUwNeECGIBAx42NKXLn7YZciQA+qQcKHOUmsKwm
-         41jBzk6WMuY4bx3h/QnVbCAPLF1Hc7NI31rY/aFxDYdf910zIVHK607oOXIGL+OY+a7d
-         cmBw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=1B4MZfe3LGsiEfcHkq0OSrELW2JjDUixAoWlAI2fkHM=;
-        fh=xfy6/yy0yGOXt2W6Ig9xXMhpGXMwgXNI5uIvmIN+ybI=;
-        b=dzoCf86z8ap5ZRT9nr227uVDjiOQ1ncAdq16eR0IWsoNmUcPZgiP2oJ0ahTcOcMclg
-         ujkd7cH2b46UlpCPDq1ZBXCjqrzHiUnXOg4J7rW/DcP2GSX3s0cm9NvEs4WtcfA0EdBl
-         CZou9BnyGC9ABQZ5/o+F3LZK3WrnKf1O7PHaH88ajpu6yMvbYIPVlUwb7fO/Pk47KuRS
-         PLjRk5Wzyb8MucEw10r/a40k6v00teJkCcBU2gsbHzQltoP+f+NDsW0qOeSEP3x5dLo2
-         NoWS0n6cxsE0q9HtqpdB2JsbBj1bs/gO7WKDosDx5mxKtnuKTn8YqjZuacwj24PgNabQ
-         rLJw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thingy.jp; s=google; t=1796998194; x=1797602994; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1B4MZfe3LGsiEfcHkq0OSrELW2JjDUixAoWlAI2fkHM=;
-        b=WX2SNIqSZrMJig1q73Vqbvs2lbYT96G7ShZ9bIVvVCmgTqB/Qn+Rs19L9caOF5/VaI
-         zxXpL3dgeVJxdPr8xfbqOTki6fbO78xv3nsbHkMpbtFCBkK1bgPHSE3jf52Hu6jtN7PU
-         9YTyv6FybttxvlsN/u4uvlL7RFcbvvxBim3N0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796998194; x=1797602994;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=1B4MZfe3LGsiEfcHkq0OSrELW2JjDUixAoWlAI2fkHM=;
-        b=u7Tex8799fDZxLxXkfVb1FQLmhWvKAQG0Zqo/SQ/gykzsJ9Oz9nca5ZD/ego19Kl7x
-         00iEGYbI1DR6Uy5CAOBC2nrHwo/cVjnPsRcPR4zHu+GsWyqPdma5M19io/AVgNmjT+E3
-         s6ZELVruMgPpDUUI7LflB4EHyHFfr4ZLhxrAFuzaeRJGEbr+3pPrgbtBy6YbPE9H48NV
-         82BrpmTyireZeNws4bBj5K/NIyNfgOVVZrdGNcCWg1ms8mB2Wi7veRCsgsCcHuGBpUwy
-         4iL2vfQ+hNskCni4Rglp3XVBJisslTj5tzC+xz9OT/VKJ/twXHzk6Jx8M8AasqDW6wI4
-         mYGA==
-X-Forwarded-Encrypted: i=1; AL+hErFHYUTA7j8NBUeFmb/sVA0uUsc+fTEfYMD0vzOeF0Q8Mba5TCaDq8svkcxhliRtoSHOAKRdRd+nl0hPGxc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8U87MURS5tjqLL+r5CRMRyqb1ItzpYwmMp5afRJAiX2OyOtQmH
-	V3nPqbuYx4oF6bwW8LUKajlHGJLTQ64MGkxacb/2zFeUoir0qsRxRiVESLJwTlNUup6HQX193D0
-	PhcK76VflMp3h3iKpxpQ1jaOwKaXLHHTrT4KF/1vkU9LtC7LZtOSs6LxyO0Oq
-X-Gm-Gg: AZFdTZfg/Sizpnt9Gr1Ub/ChK97zBD6HPakvg70mY5t4ffrFd48EAjTnXZLUlOmIlA2
-	0gZVrUSJfCqyFuZ5u/uQlF4dGM30PSUGlTEtPaCDh0Ji04oeTTHobE4yD8eMO3xStLTLLYm8UmD
-	t+kofJ9i/8KZI2JuplMmN6TalWGEr+iyUvCDTCp53GVUtBPPYpzfZ2Cs3zDgHFshiS73wV7rjlA
-	xMVCMwtf9Cr75oITWU7G1wMusa7ePm1KWUFtG4cwZ8aDEbzpvUmT+Yb+8IlRB5RP9qvEaFLq01c
-	1E03B9gwjMWx+uH1E0zcYVQk/r+/w3yuiZV//kZXoGTHrPeOpImgAVViYifB5j69JUqjcb3xpEr
-	CHg9XZN9VyXeHN10mCkYInrvwM+aoEBm+IcZOrFuJ5/ClmHP7rj27aTtarIHZ9xPpEdugLg1Jx9
-	ZOj51j
-X-Received: by 2002:a05:7022:1703:b0:1a7:216d:157c with SMTP id
- a92af1059eb24-1b614f23791mr2540825c88.34.1796998193967; Fri, 11 Dec 2026
- 06:09:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=RdtpLIzz
+Received: from eig-obgw-6003b.ext.cloudfilter.net ([10.0.30.175])
+	by cmsmtp with ESMTPS
+	id biR5xvqr4OOJnc1L2xcY4v; Fri, 11 Dec 2026 14:11:09 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id c1L1xRWMFXduOc1L1xEmSf; Fri, 11 Dec 2026 14:11:07 +0000
+X-Authority-Analysis: v=2.4 cv=Xe2JzJ55 c=1 sm=1 tr=0 ts=6b1c047c
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=0Y1Ws8CkgO-oB3N5obcA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=nJPK/xyWi0eVb7xnvUKBcTX/KIyDGTrSlSCRzx5WHVs=; b=RdtpLIzzyAbqyULfxFoaiscHu8
+	IFE1fXpgeAsq+tjMSnyPlTr2CIB08ZKvLopEI36DsPyqrRvqGfmwAIku40uQ6vFdj1Pj7Sniy1/P0
+	vHc2IKs/5K2DZxBrqRC3+G9ApY1lvmXsEn+8SbDd75cc86yoxubsyCb8EmYC7pg3R2kF8Jmvd5lzB
+	52qVw+a6Sr3/j9pHgXULhAX1C3AL6wt4BKHOgLkVNkaGQsg/nj0TZGPStkoyACB3mzmokHHoxmOMw
+	6BZ3CyfXV0NkEsycFLGjH7OmXUXNxlcuti6ilbqdCTIuZiLPFyuQkLQKWTed0xybIx6NXTPMXl+W+
+	fMYp6HEA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:42902 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xc1L0-00000001LgO-3vLw;
+	Fri, 11 Dec 2026 19:41:07 +0530
+Date: Fri, 11 Dec 2026 06:11:06 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-watchdog@vger.kernel.org,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	imx@lists.linux.dev, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] watchdog: imx2_wdt: request the pretimeout IRQ with
+ the clock enabled
+Message-ID: <e1841bfc-3dcb-4f9a-9194-8112334fe128@roeck-us.net>
+References: <sashiko-outbox-263037@kernel.org>
+ <20261211122440.1167525-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,42 +86,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211135837.1216279-1-angelo.compagnucci@gmail.com>
-In-Reply-To: <20261211135837.1216279-1-angelo.compagnucci@gmail.com>
-From: Daniel Palmer <daniel@thingy.jp>
-Date: Fri, 11 Dec 2026 23:09:42 +0900
-X-Gm-Features: Aa3M54rl0B_KmjLCV537AxXsrguCC1Y6OCHzzGYN0G6zX6Sh9ydrt8s3gH8jZdc
-Message-ID: <CAFr9PX=bnNzVOozQofh2F2UyNAikQvizZxa=rbF088jyEY48nQ@mail.gmail.com>
-Subject: Re: [PATCH v3 0/9] ARM: sigmastar: Fix DT warnings, enable in multi_v7_defconfig
-To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Cc: Romain Perier <romain.perier@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Russell King <linux@armlinux.org.uk>, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211122440.1167525-1-yuanfuxie@stu.pku.edu.cn>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xc1L0-00000001LgO-3vLw
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:42902
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 12
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfNhEsJ7PyRWYmPE4g43+9Afviv6GcXGYWy4m2VDXFcO2ekofMD5QPoBjiKon4YnJLpuPphD2bHfRHmWREt+NPdLPPnAN5aGPskuhoNS+JFRVQB4f+5yI
+ iUIDgHWwZGtRWHlJINHWXK+hO7k9N8kmsxE4hdhvJctTYdUgRNAIj79ALWE/BVunWW4UwMf724e4hCEriBg0EcZUY89gKOw9GDnKru6J2jTa1ZzTQEXSwJJG
 
-Hi Angelo,
+On Fri, Dec 11, 2026 at 08:24:39PM +0800, Yuanfu Xie wrote:
+> imx2_wdt_probe() requests the pretimeout interrupt before
+> clk_prepare_enable() and before watchdog_set_drvdata().  A pretimeout
+> interrupt left pending by the bootloader is delivered as soon as
+> devm_request_irq() returns, and imx2_wdt_isr() writes IMX2_WDT_WICR
+> while the peripheral clock is still gated.  Registering the IRQ before
+> the devres clock action also makes teardown disable the clock before
+> freeing the IRQ on probe failure or unbind, leaving the handler able
+> to run with the clock off.
+> 
+> Move the IRQ request after clk_prepare_enable(), the devres clock
+> action and watchdog_set_drvdata().
+> 
+> Fixes: 39487f6688a5 ("watchdog: imx2_wdt: add pretimeout function support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-On Fri, 11 Dec 2026 at 22:58, Angelo Compagnucci
-<angelo.compagnucci@gmail.com> wrote:
->
-> This is v3 of Daniel's "Sigmastar DT warnings fixing" series. v2 has
-> been idle since January, so I am reposting it with the review
-> addressed.
+Applied.
 
-Thanks for doing this!
-
-> I am working on the mainline support of the SigmaStar
-> SSD202D boards, like the Industio Purple Pi R1.
-
-I'm not sure what parts of the SSD202D you are using but it's (I
-think) fully reverse engineered now including the DDR init so you
-don't need any blobs.
-Maybe we can work out the bits you need and split them out of the >700
-commit monster branch I have and send them first?
-
-Cheers,
-
-Daniel
+Thanks,
+Guenter
