@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796957972;
-	b=QMFXnlGuVr2eAdOtGuewFrgFHzwM9T62QMfCBVf3zRjsjVVOwflQH3GCsVBr8gQg2dZK
-	 FYhkIhISUCO+cSJkOuKY8Jetph8Rfom24ogx2W7KP1k2SDXz4yLgCA7uDn2FaGw9bEI0g
-	 77rwzbZwxu6U02cHRcLO5eevG2SZgOtmmgzN7HzA2G+dA5AdhObGVrdYV8Y9vRfyNWIlF
-	 5id0rbCtSeo8Cw9/lJefDsRJme/k7Zof8pChTqTy6eoHHuaFw50MdwXx4DJeGoypE/G6M
-	 0duhwIWn5anX7JRz0UYzoX4yWD5mkykoOZaygGtT4qAfSVnRny+eN/YvuZ5SYyfF5RA==
+	t=1796957973;
+	b=l0Tt6df7+xuK3oxaA0KODaFLtsOeNMm4fC1ZH7f+ejZIigOu/f4/m7nGYyIWVXWbxi3h
+	 0d8PNmJCZnBO+dXmsTmv+hJY92SsLQ32Pir9WnKqqT4ozNo3OzAP1d2H45W+9xvU0DUtW
+	 d50nJHMbchj4MnW/PKPLmXl6jhi6PP3XB32dz0N5Rjvq90iYZ4ura8zSuxTLXcoBYT/xi
+	 xgzBRiIuS8nQCrkarCMWr340u65C0ZeJ1zJrn3NmUAPxnfFWAAawQnrO3l1c4Du9tYJza
+	 pRHtNLQfdq3ZI4+HZHIeuf6mztpLWrjHDFnnV4YM0u8eVyJDHgLVzW02p+RALq322Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796957972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796957973;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=K2JmrE+QhzKImo5g7EBrRs0Yy9i2F7vQ4R4HzYt95WE=;
-	b=dMfy/boGEMaOvnlEgiBd5KHfCsI/zvzLyjhebeTkfJVUgIObY+iJVKY04eCyMUkCUnJK
-	 /gpYqr9vwUg/8+V8pLNOMGpUqIkDf/eI7mn5Wk4lbCUWC4hp1me9MdYIxDYhbA8wxpwc0
-	 hxoJBadXXx1qPPvS0qVqvAkTD72EgB6blDLaB56FPDFSA9L0oKhAgzw7HylHqiSW0g8KM
-	 f9SNROaBZP571rlEoa9CmoF4MwxSnfUKVrqjLyzGNNIFCgKYMm39Fjd249uFyNYYc+miO
-	 iwv76MFJMW05wWs/BkdQay8UEbEGdcWOC53e+GCvwHYmDy797bA2n42djfKl16sSXHg==
+	bh=E9jdXzHCko3N3kKh5vqph09dLNMioyfC5Nomq3e9u04=;
+	b=TsrbxK7w2BOY6jgZu4blwht+CyZHGWGMKtrDnKcffaaeelfozTAxZ/uuexdDjoybCyIC
+	 Lc/CIhLVeaD6F471fFNc5t/b8mx3fRFDqPludmvPyp6oFyENveCy2rp+Y3uOEH8oHwMwz
+	 15oHAJM3Bldz2JhLL+QgqjjTwW2wCv0VsRJVCtSyTSiewRaVPNpixzAXgUYslA+Iqw2dw
+	 H1lwFiI9nO2Wjy+5FtN4789BlKtbblmsjvqiaKRKNJK7f7C/Q/+WedsLvrE7fc9JrDtpz
+	 +zF0FDLK8W45GZTKaMZHs09cxgd8m3EM5eugH6ezoetKQeyJvncAtjXOvDuSbD6rWGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ZtK0Sq/K";
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ozkvA6kY;
+	arc=none smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A8D606A329
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:59:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0A8D606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE06F606A698
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:59:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE06F606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZtK0Sq/K
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c52759d62feso7054766b.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:59:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ozkvA6kY
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b89399d92cso50285a12.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:59:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796957970; x=1797562770; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796957971; x=1797562771; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=K2JmrE+QhzKImo5g7EBrRs0Yy9i2F7vQ4R4HzYt95WE=;
-        b=ZtK0Sq/KZwtMHKC00ml/s8+x/XSmiJ4gJfruuElTG5UprCH9+XzSCYsvqDaF8RvcKS
-         +LCdblwNNbLQTbYF1ces7PRdcUpIwpagA+hjLlMJRiYnBWVv9nmfQfGpF8X/5Q+SiyB6
-         lrsL9J//hPHQL724WJEtLvAvnuJKQq9060SK8NXcFHNUVfb/kD5N066RVYhDzhihDQ75
-         Z6vunjRXWKEoYiGHjZymSnwUGRWEzt8HsPuIOHdlAvJv6aHaDiXbf+zUbEWPsbfw0Qx5
-         2ojQRzHDMy18CoTNPZciUVbt3qTyJXGTIMZDF1c6QMKxcnJi0ks73/HL5PhDAQL27a1x
-         whzw==
+        bh=E9jdXzHCko3N3kKh5vqph09dLNMioyfC5Nomq3e9u04=;
+        b=ozkvA6kYIGrybImtCfT/r0pA0/6jqCCkxKISdDqLghNMGxfyHR2ejI8Pn6h3ypC6Wj
+         +eIMzbhsJRqkSmzNqkS2lHHsvttFrnaHaS3e4R1shRx6lttYxS3sCXETSc+88jL801kD
+         8uEXco5k+wZK1ZZGIve2Sg8ZlcelsL2TTqn923sVZAUaE4FEmWuvhAFjoaPSfAO5LGOi
+         pD+z//saRoj7hnAp5VJhUNXEhYmZvr3DjU5+TxqrePoU8C5mPfPz3QbyN00k6Rw1FvTA
+         IJJq2YlhqUCjnslcxV2yNINApigmrwh+PwWOWF9JJXndLftIsCnuWR1Up3hgPoGy7JYU
+         +DkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796957970; x=1797562770;
+        d=1e100.net; s=20260707; t=1796957971; x=1797562771;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=K2JmrE+QhzKImo5g7EBrRs0Yy9i2F7vQ4R4HzYt95WE=;
-        b=Pb/mvlvJaW5woSPPeGOng0OM4Ic/1wkYELFj8FL3DBl89dG3W4DDZT7m4r+D16KJuH
-         2XzgmFNszjjXz4C1VoRYI2qxad3UO82zDbUEudHk4cwsD4AalFLVg/4phtxZtZ+sjDM9
-         riHevWqGJAXxIE6SRxcqHLLyFAAuMndRxATeq6e5q2Fx5K5sIGDy4tdXxcduO8nxDkOQ
-         aupiPbIJ1x9DjnN+v4uok2/Laln4VVSbOes2afJKqV+6kA2TIMcLVEaVE6o8KxnLjBJc
-         /kCyeMaUjvTztYo6zL1yrVnad0r5D/hbY+r0rhYYRzVJd0/MOf+HOtmV6Fu1gbE3Zjh6
-         SiOg==
-X-Forwarded-Encrypted: i=1; AL+hErG2nj7SI+pMyI4TD+2O8VBjprC643ckLFNMLTFLKKhmalJrBfCQDt9l0btRf6/JayqKlKr9xmVd65RY/4Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEqqwLfVEQLZfJri7KZth4nF7dGXy2Q7oSCdv443xq9CNvPZI8R
-	+0l8QVlRhF62h2mPt6fYX7VmShAMrE9egrencgo5X+TBGd6YyQSgRHWl
-X-Gm-Gg: AZFdTZddlyi8/47OYP/r2PuhGOV+u6wU/AET0kj3wr0xkKKXCs8+BURCjkm0LNO4AhG
-	aYjrBv4SyRfvHc9e4R8x+xSJVJ+17S3IkvNtE+fYveaWqfZrVyJ1Jb8xXRROSw5eqw6kO1i73tv
-	NRElTl5Z5A7JpaKTf4FewuYpEGKnKhc2AtyENgaHI2VhQF1Ovx/vCgbJ3f4oKAQkCrMKbcjgPHa
-	iNQhETGGy4/vdG2w/PrW1h29DY2kuZYJH1o01d3X7D5mvPvGnMaS+vwe318azHZA6N0V+8EOjJF
-	L9r5enULJWVF6u7mXwR3ouYDfrninQn/eIyufIenRQj5QD6LNG3Y9JX+v7hpU2J8beMnUkTtehh
-	+rwDtuSJwXiysGoKF7/Z03W5F8wbuhFW5JBFSvasm2g068GvVskh4MRsTd0BE4LZQaV6TW6/bPa
-	qHOvsQLjHm49gLEFyLscOsVxSqgucAf9OCQj9RFVtPzv1dT35zg+E4VH91DTrDCYiV8EHbWOIK+
-	oiQNZ4ashcWyh7DxB9E14YEWNAJZttpaSy97MxIkZI+APeKIlkKqVicLjuwGwli2R953sPZnQOJ
-	JnUlKsEwjqgLGX/6nd3G3GzjTqRLtmCguo6/C1YHHMR88UM8KgYsyjOeO5zv6vZuBbSMKiqxyk2
-	snCePHLI=
-X-Received: by 2002:a17:907:a601:b0:c55:85f4:859c with SMTP id a640c23a62f3a-c55d101eea4mr79379966b.2.1796957970202;
-        Thu, 10 Dec 2026 18:59:30 -0800 (PST)
+        bh=E9jdXzHCko3N3kKh5vqph09dLNMioyfC5Nomq3e9u04=;
+        b=d/wTYu0xZHi0EBG8ICSw+ebEY6bwx0PtylHWeHG2MqphAv7N65AFTK4zeOJK3rpXxh
+         fefAN3/Umgq1NlTMXuAMPBCpkEQbdSEUESTr2PcPFnbJJHgf/EAfir29shoEct/oizbw
+         NEyp89nNYULHAwg0drazLXGyxciiUhoOwpzPNJU1PlErL1/7oiZxKsX/FzXlQRkzS2hl
+         dkbPtf1kyzmAZ59SNGYkpzBabJIN2h23V7MWP7Uws0JhFvJIRGIcT9botjkUZhBg32AN
+         LO/EFNFTHoACGxtAJY5cLQyKXRfa88Ba4hmeQh5ak54qTMDjrrAfV1KFiZh3wi5V2MwJ
+         E3ZA==
+X-Forwarded-Encrypted: i=1; AL+hErFCIIbVhXlU6Pz3c9IVz9f9bT3K1T/QxgNSvNNbED61sQzNUN/JqnBMwfYUebjbSpnml3IUFA+tzA5xZnY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEWQxxjn2ruEraVgw6gV/tOJvRBS155Y8YxiLcgH6dM08pzshXu
+	0hefYzIj9Z4F8hrtr/QwWeXEtSpNLz+i712iRUodfAvtxuQvWGIXVFBx
+X-Gm-Gg: AZFdTZdtPwDPh78v4fKn1gbcTeSOnlA+p+QaGJu+LFiNh080kQ83yrWwvTuvwaWzsnp
+	YLzxVjpVUkjWT44p4dOMawcbpmzOc2E4WVeq88Kr2BfQzTuUs/z1dDtzp+ovaitQLf67oIy1Lzp
+	rHXoPOqHjc7N62/A4XUHkI5Hz84XWzBrmV7pLGjggjUwXFkfYkrWNuq7/vRrUBk7TE7Ql/ImdSP
+	5PHS0NRwrj+I68SRNbSpkyDs4zvwka0QphKmKb35VxPGJ8g8z0rWFqGgSQutUerwCWFp5VHEpA5
+	kC0S296qMbhH2sH5e8WmX4bdtw4SJ17VNqzBhoC+4UTW0RtEW+oM+LxrFIfRa1FfVks8pbcX83w
+	vghQE/Ub2vqF/zn5BRZpaPLXLvlQW65gpgfFjJO3rS46os3MdQ8pxgaXqSBwCchOC6I55uWrQ4Q
+	8tqEcrLg9K0VOMsg404aJ1EvmtrR5dB7GzFQ6GfBqJ4c35tWDRwwsVok1TSNjYdxbfHv9a7YjeB
+	d6DEeOiekw2Hq6TfZK8ReqYrHsJ14tscXWXeDrU7pDJoTYPOboZ/wiNT9R0C/8iu8FAjntbC1P3
+	5EIQpfMcYcD/SZEdlGqt4XPijwwCDXl2OmH3K6/F9hGfbgUwPOwR9LwPP7Fbh1w/RkikFROSrRh
+	WNDp6I44=
+X-Received: by 2002:a17:906:85a:b0:c55:738e:ef08 with SMTP id a640c23a62f3a-c55d0a9d050mr65969866b.0.1796957971297;
+        Thu, 10 Dec 2026 18:59:31 -0800 (PST)
 Received: from laptok.lan (87-205-5-123.static.ip.netia.com.pl. [87.205.5.123])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0aa4e47sm36767766b.49.2026.12.10.18.59.28
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0aa4e47sm36767766b.49.2026.12.10.18.59.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 18:59:29 -0800 (PST)
+        Thu, 10 Dec 2026 18:59:30 -0800 (PST)
 From: =?UTF-8?q?Tomasz=20Paku=C5=82a?= <tomasz.pakula.oficjalny@gmail.com>
 To: jikos@kernel.org
 Cc: oleg@makarenk.ooo,
@@ -91,9 +91,9 @@ Cc: oleg@makarenk.ooo,
 	info@w-valzelli.dev,
 	alessandroturnaturi@libero.it,
 	lemon.xah@gmail.com
-Subject: [PATCH 05/44] HID: pidff: Remove PERMISSIVE_CONTROL quirk
-Date: Fri, 11 Dec 2026 03:58:38 +0100
-Message-ID: <20261211025917.2662277-6-tomasz.pakula.oficjalny@gmail.com>
+Subject: [PATCH 06/44] HID: pidff: Rename FIX_CONDITIONAL_DIRECTION quirk
+Date: Fri, 11 Dec 2026 03:58:39 +0100
+Message-ID: <20261211025917.2662277-7-tomasz.pakula.oficjalny@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
 References: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
@@ -109,76 +109,81 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case of device_control being a bit mask, a logical_minimum of 0
-is a completely valid value and we already handle bitmask-type
-device_control.
-
-PERMISSIVE_CONTROL was always automatically detected, and set.
-pidff_find_special_field was always re-run in such cases. The quirk was
-never actually checked, so it didn't DO anything useful, besides being
-shown in the quirks mask during debugging.
-
-We already have all the necessary info coming from device_control
-operations.
+Aligns better in header file and takes up less space in code.
 
 Signed-off-by: Tomasz Pakuła <tomasz.pakula.oficjalny@gmail.com>
 ---
- drivers/hid/hid-universal-pidff.c |  3 +--
- drivers/hid/usbhid/hid-pidff.c    | 12 +-----------
- drivers/hid/usbhid/hid-pidff.h    |  3 ---
- 3 files changed, 2 insertions(+), 16 deletions(-)
+ drivers/hid/hid-universal-pidff.c | 20 ++++++++++----------
+ drivers/hid/usbhid/hid-pidff.c    |  2 +-
+ drivers/hid/usbhid/hid-pidff.h    |  2 +-
+ 3 files changed, 12 insertions(+), 12 deletions(-)
 
 diff --git a/drivers/hid/hid-universal-pidff.c b/drivers/hid/hid-universal-pidff.c
-index f1854cfe42d0..6d98b68a7f89 100644
+index 6d98b68a7f89..a3a0760e9a24 100644
 --- a/drivers/hid/hid-universal-pidff.c
 +++ b/drivers/hid/hid-universal-pidff.c
-@@ -168,8 +168,7 @@ static const struct hid_device_id universal_pidff_devices[] = {
- 	  .driver_data = HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIRECTION },
+@@ -147,25 +147,25 @@ static int universal_pidff_input_configured(struct hid_device *hdev,
+ 
+ static const struct hid_device_id universal_pidff_devices[] = {
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_MOZA, USB_DEVICE_ID_MOZA_R3),
+-	  .driver_data = HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIRECTION },
++	  .driver_data = HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIR },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_MOZA, USB_DEVICE_ID_MOZA_R3_2),
+-	  .driver_data = HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIRECTION },
++	  .driver_data = HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIR },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_MOZA, USB_DEVICE_ID_MOZA_R5),
+-	  .driver_data = HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIRECTION },
++	  .driver_data = HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIR },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_MOZA, USB_DEVICE_ID_MOZA_R5_2),
+-	  .driver_data = HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIRECTION },
++	  .driver_data = HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIR },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_MOZA, USB_DEVICE_ID_MOZA_R9),
+-	  .driver_data = HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIRECTION },
++	  .driver_data = HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIR },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_MOZA, USB_DEVICE_ID_MOZA_R9_2),
+-	  .driver_data = HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIRECTION },
++	  .driver_data = HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIR },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_MOZA, USB_DEVICE_ID_MOZA_R12),
+-	  .driver_data = HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIRECTION },
++	  .driver_data = HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIR },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_MOZA, USB_DEVICE_ID_MOZA_R12_2),
+-	  .driver_data = HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIRECTION },
++	  .driver_data = HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIR },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_MOZA, USB_DEVICE_ID_MOZA_R16_R21),
+-	  .driver_data = HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIRECTION },
++	  .driver_data = HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIR },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_MOZA, USB_DEVICE_ID_MOZA_R16_R21_2),
+-	  .driver_data = HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIRECTION },
++	  .driver_data = HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIR },
  	{ HID_USB_DEVICE(USB_VENDOR_ID_CAMMUS, USB_DEVICE_ID_CAMMUS_C5) },
  	{ HID_USB_DEVICE(USB_VENDOR_ID_CAMMUS, USB_DEVICE_ID_CAMMUS_C12) },
--	{ HID_USB_DEVICE(USB_VENDOR_ID_VRS, USB_DEVICE_ID_VRS_DFP),
--	  .driver_data = HID_PIDFF_QUIRK_PERMISSIVE_CONTROL },
-+	{ HID_USB_DEVICE(USB_VENDOR_ID_VRS, USB_DEVICE_ID_VRS_DFP) },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_FFBEAST, USB_DEVICE_ID_FFBEAST_JOYSTICK), },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_FFBEAST, USB_DEVICE_ID_FFBEAST_RUDDER), },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_FFBEAST, USB_DEVICE_ID_FFBEAST_WHEEL) },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_VRS, USB_DEVICE_ID_VRS_DFP) },
 diff --git a/drivers/hid/usbhid/hid-pidff.c b/drivers/hid/usbhid/hid-pidff.c
-index 54ad6c8b8508..eda14d59e8c1 100644
+index eda14d59e8c1..79d20ee0b32a 100644
 --- a/drivers/hid/usbhid/hid-pidff.c
 +++ b/drivers/hid/usbhid/hid-pidff.c
-@@ -1268,17 +1268,7 @@ static int pidff_find_special_fields(struct pidff_device *pidff)
- 					 PID_DIRECTION, 0);
- 	pidff->device_control =
- 		pidff_find_special_field(pidff->reports[PID_DEVICE_CONTROL],
--			PID_DEVICE_CONTROL_ARRAY, 1);
--
--	/* Detect and set permissive control quirk */
--	if (!pidff->device_control) {
--		pr_debug("Setting PERMISSIVE_CONTROL quirk\n");
--		pidff->quirks |= HID_PIDFF_QUIRK_PERMISSIVE_CONTROL;
--		pidff->device_control = pidff_find_special_field(
--			pidff->reports[PID_DEVICE_CONTROL],
--			PID_DEVICE_CONTROL_ARRAY, 0);
--	}
--
-+					 PID_DEVICE_CONTROL_ARRAY, 0);
- 	pidff->block_load_status =
- 		pidff_find_special_field(pidff->reports[PID_BLOCK_LOAD],
- 					 PID_BLOCK_LOAD_STATUS, 1);
+@@ -410,7 +410,7 @@ static void pidff_set_effect_direction(struct pidff_device *pidff,
+ 	int direction_enable = 1;
+ 
+ 	/* Use fixed direction if needed */
+-	if (pidff->quirks & HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIRECTION &&
++	if (pidff->quirks & HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIR &&
+ 	    pidff_is_effect_conditional(effect))
+ 		direction = PIDFF_FIXED_WHEEL_DIRECTION;
+ 
 diff --git a/drivers/hid/usbhid/hid-pidff.h b/drivers/hid/usbhid/hid-pidff.h
-index c413aa732842..f5e07ab9587b 100644
+index f5e07ab9587b..6da708c70b25 100644
 --- a/drivers/hid/usbhid/hid-pidff.h
 +++ b/drivers/hid/usbhid/hid-pidff.h
-@@ -12,9 +12,6 @@
- /* Missing Paramter block offset (0x23). Skip it during SET_CONDITION upload */
+@@ -13,7 +13,7 @@
  #define HID_PIDFF_QUIRK_MISSING_PBO		BIT(1)
  
--/* Initialise device control field even if logical_minimum != 1 */
--#define HID_PIDFF_QUIRK_PERMISSIVE_CONTROL	BIT(2)
--
  /* Use fixed 0x4000 direction during SET_EFFECT report upload */
- #define HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIRECTION	BIT(3)
+-#define HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIRECTION	BIT(3)
++#define HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIR	BIT(3)
  
+ /* Force all periodic effects to be uploaded as SINE */
+ #define HID_PIDFF_QUIRK_PERIODIC_SINE_ONLY	BIT(4)
 -- 
 2.56.1
 
