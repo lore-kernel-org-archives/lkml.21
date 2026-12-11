@@ -1,123 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797001336;
-	b=1FyEsgx939sCELpsilrdzEfD873MGRt1o/xCJCBxlhuLdR27ougcC0m0plXCsvrqDoH/
-	 0VIs4G+OliAEXYDuB1EIald3LMJgBKzK0riPdo7rprj1oYQyqe/2bBfvPvih64gRjSny4
-	 jxxD+0o2cUcCtcrUXDgQLQOmEoBVpoF1qjKV5LtTAK11tTSopgaLR4oyQISyjgGbfpzjr
-	 4bipKFhcFT/AtbMubTI3RJzy2sEje03hkHi5aOGm6bZndhKO72gInpvhW9IrnJcghTVSM
-	 /Z5LDHXDCBuzqF+ChFN2tgW9COUbE7OFowzOiQ22/SKn55DGyagOhlYQvPUAFEaC6zg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001336;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=T1xRquBuSMa9AhvNCUAOic6xKZuimdvG2Emdq4Dpess=;
-	b=DVHJiNINfuALRYoqTTLFJPhvVPGCCl3jx6vb3YGu6B393KLJmAjqIPVySFl2OOP39A1a
-	 rK6SDo90B8VqANIrQ1R+qCTifjYJIp91QNhyaJr4qUcAmdzV4M04MiQGPRE+sW8LFCVti
-	 wHFjUVMRcM5Z/ofVNsiCprxslNaN+WTH6hpTlDyCGl8jX36qoyYOR8T5ty4vXk9CgsKuv
-	 Z86PavjNphGnLh3zRta2M32el+rAQy/7QxWQzwGKUntNHZ9D3tow8WIy0LYfVX29z+hv7
-	 pAo+BKcc8PKyLMCDdJNYXw7gRSI/1/FTiEkyJHgoPrUNRBTyK47rQ6/zzzseFcxiZRw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=S4s06WEi;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DhIVA3xK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797001338;
+	b=v0UbPfmobGWrmW04b3O1O7kCfP9AcqBldddth0OP+JijdKMTHMsxpIzy+oBXdzCkmVB+
+	 x8IVyxsScn56FtLQcg2YHJa4XHuLi7JddlPE+MuOQFGlj27aH6mE/TbRWm09ebgmNUeQY
+	 Vlv1DyEchtUCm8fv/SDa99EQya7KzZU8DRUrOHjaWwplQx0+GjsiUVJmBlhdFyFqLExeV
+	 raq1NZw8huX7j6Jf91njLQZRRryqkU5gtJrLw4O/eC3Tsycv1Cj4nXB4J/OrByC7jc38/
+	 cLfuj5FLqKJvFaV/bVSUw00fcpBLiuFwifVvajKyeH5/0fd0RowiUmwEAGIth6I3W/w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001338;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=tLqCsyKaeX0V/bd4qHSy9AbYNPf8UjU8/GqQeyUiwrE=;
+	b=WGFO5lJSw6/ivOczLqza6biBoc6J5bS5XqNUcWjI2cjSf2cjQVlyMERliqJ2IweaOvcv
+	 VLdRCCnDiw/JazmxTYi6RYyBEbAtaZskowmkaaFGR89wdqMJrFY/zCCxAHy9WQ/R2u6S7
+	 /0IYpjFwLmWeHLZjDKU+Q5Zwz4V/n5SQ6Ny6vBNL9CJ7peJl9dOGmmnDL0WhVGwqlSr9v
+	 Pb1v7KRAOczdWPpi9/TmZD6KHZxm4ODtHPXEgMP6KJW0dQXT/FFZjSVlWjuDexIAIZLPa
+	 uC6lkY0287iYu7YwMdN7FdYCaYyMdTMgzxYxnoFhyOq0HyS5HGN/b4tNCvVd/M6kMCg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=cHebYb0X;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A83F1606A329
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:02:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A83F1606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71166606A330;
+	Fri, 11 Dec 2026 15:02:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71166606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=S4s06WEi;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DhIVA3xK
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBEvQnh511278
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:02:15 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	T1xRquBuSMa9AhvNCUAOic6xKZuimdvG2Emdq4Dpess=; b=S4s06WEibEd7sT9N
-	PS0bOjq1gNx5fj7KWR5FUsaDzDd8lDzsXuObGNjLW6eOZOUOSe/q7u/+/igiKqZ0
-	Gy8ADhVrQ/aoA3PKs9ai5K94ER/IqM9couZcjaWIDG7Ecf2qCaVrA0w439YCCDUK
-	Q1xL2aeXDZGklj1Wds1w26CBGPm6t/qDTU7oy1XW4ti9REcTI9qX2O8t3E9ETZ7l
-	ZGPTMxDVrU/UDrofPLt3m+7kupCbCCUxYzeNAqiFC7MKX2jECEglOmoo7zoV6uMh
-	GmCw+zx5ysfBUWuOlkvBnR8VtsiLAYUzCerLlo1GCJxYnx2tL6Cc6Os8iONUi3fF
-	ioQrIg==
-Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com [209.85.221.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbsv1sy6-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:02:15 +0000 (GMT)
-Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f03d5f2a49so600691e0c.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:02:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797001334; cv=none;
-        d=google.com; s=arc-20260327;
-        b=FEsPg/K/ofCxbXawcJEvJvfIZTHxhqsYwzMtd64lPLUMlTPksA43HuwIpje5MJqEiR
-         nfjfS0sSJrkAmfbePdWarX5k+/22zPW3H4Z/vLps0JKZ8/F47exu1lEtrv4I9ddpxAS5
-         U2TRJTBbcah2UGcDPtj7ryPMHf+v6HUdRBznbcuC1GIHl5aUVyBZmbbm6TiYd+XSzSpF
-         2YDkC2qo9U8L5WmIjkSap3O4gaKxNADG/S8bvhQWdhONKfpZ2A29CFKvy5jlWOiIgAqF
-         M9JwpnXtHLzOlCuIdlxF0vaZ7EtlHSUZvl1Q8+Hzi4lnhiCFy5ag1rfNg1UkZX/sVcOA
-         aNjA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=T1xRquBuSMa9AhvNCUAOic6xKZuimdvG2Emdq4Dpess=;
-        fh=LkKAcEwyodHzKGisIjBxoCLoYBphTU6kFHJyAOhXrZ8=;
-        b=NDRD1wJcv6W1jgS0SNc5o1t1MoCKOyF6ABbO3ItSfnP2g1ST092aEK+C3o6LX5iTVo
-         m2b+l9PvS+vK/VTXVPSpsTUfKYlFZjYwu8w1vZ9ReDeV83PX9nbVVU5qarTc2OfnyNg2
-         3vMMcX83PbTUU49GaxZGtubSe+NxEi2UC/5jFBV+HG+Q+yz5Q5bdU84gOTmRTRcxV7gg
-         uNWVUh3Qn3Y9EuMYjzZvSEcwFqfDtOF6EuqssoXUe4bNSNVMi3qb4W1jD3GL/Wo4fHQv
-         Xtz0YvVOF9Lk1mDp4Ig4T1RmdJ3asD7jSAwZJdBl+2weK8Ll8pBolyvBC4mp64A/WPxM
-         E85g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797001334; x=1797606134; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=T1xRquBuSMa9AhvNCUAOic6xKZuimdvG2Emdq4Dpess=;
-        b=DhIVA3xKI2fQ5xutNQ7UD8VblOLWJOTIBKnmSn68dhw7ZTF4u5GiNXdjFnYi+tOUoX
-         wXYd8k9+ZkTt0QLJf0N/3b0re2XDGOT26EL+dvckI2RRKILS+Ne+RaF4NS5t0+OIdGrL
-         h8Z9r8sq0aZ8seUfcXE7fnstnl3vKPAywTl06uNwrqVtXKfiPICGICPpfVTLPRXr27OV
-         Rgb0dt9hOTgP+rEjEqAIBK6KUEWXWGr5TVnk1DfeG90fKOSlbdCuHB4PPC5lGF2WLnFI
-         IEAVmbyo0vUNeKUwrvvDjis3Dp4Wx+8Whf4h3MopGxfQlJGsk56dv264kjoLlyE3Sss/
-         SBvQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797001334; x=1797606134;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=T1xRquBuSMa9AhvNCUAOic6xKZuimdvG2Emdq4Dpess=;
-        b=nxl3ehE1Is9eG42diIqNe4LY51DIOvMXJWQ39Qnuy5Qw2ljdwmSqBvsn7r5s6iSJqy
-         wkQAxHmUTXD7SDhLibaaWF9yDoHCIGsR0dqF3/wfgqETq6I+WZhRruiXHk3KtdP82yAC
-         5dWJUTy4yWPgQ6AEVAvKXQJkbmiUvI56Fzq/AHtxSuprWFBgkP9oEjeHBzjtti+HtVII
-         s21/8TZ8HFMtmz7MTq22CUVYiN/CiuWg3950+VYNR5+SNkny3c8cuMVzofAJFaois6ip
-         BOZptfnHMlbfb6A80KncMbRd79eMaFtMHN1M9GD2Tsi+LkTCnKwEDQCp40tsm4DdKEb1
-         U0Xg==
-X-Forwarded-Encrypted: i=1; AL+hErE8l1qj1r7BYLZ6ofUesvG5ryj5rN76CIqtaUDbLcawb0sfzSsXcPOZuRObVFfQrgIyOIvSATietSULcIA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGcx+vzTD6bAjf060eM3Og/CDyUu+k2cSWsdbKKw+Q0cZy+O7I2
-	OYZXQnaH9peQ7/fBkwxECZJAOaij/KscfzDusskXG7PT9Qde1CBX3GKyUXs6kpuxForoVmFHZcD
-	/b6Bca7h6tlO4c0Ab8CX4qUAP9DaDsoiunATvMzW8QnMWxWXPXYjgCeNzkqA3YSbDKD4V2PD1eC
-	0sZUtRH91RMkX2jPOMTBFDVGf3Z2IoQqblwzAF6OUHWQ==
-X-Gm-Gg: AZFdTZefx90jf2vu0TIkUS9JpksIcQ4ObXSapFc2QrM6omLVrk1DI+bAtpJl/oXDkEw
-	Q1178u7jmKNXpSpPczcGe5+d05sttb7uvILnSnbUgEwiLWw1OxxWQaTreq+ZxWQsbKhUIXtxLzz
-	wZUcMcaqmq7MLbcug5bNxJ0h1zEyJ/9Kx/u9TzvvSuqPA4rAKVmmsMUV+aGRUv13h2bn4s
-X-Received: by 2002:a05:6122:e230:b0:5f0:460c:c48b with SMTP id 71dfb90a1353d-5f067651e7cmr2709255e0c.18.1797001333868;
-        Fri, 11 Dec 2026 07:02:13 -0800 (PST)
-X-Received: by 2002:a05:6122:e230:b0:5f0:460c:c48b with SMTP id
- 71dfb90a1353d-5f067651e7cmr2709209e0c.18.1797001333359; Fri, 11 Dec 2026
- 07:02:13 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=cHebYb0X
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709ebd286;
+	Fri, 11 Dec 2026 23:02:12 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Vinod Koul <vkoul@kernel.org>,
+	dmaengine@vger.kernel.org
+Cc: Frank Li <Frank.Li@kernel.org>,
+	Michal Simek <michal.simek@amd.com>,
+	Suraj Gupta <suraj.gupta2@amd.com>,
+	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
+	Srinivas Neeli <srinivas.neeli@amd.com>,
+	Alex Bereza <alex@bereza.email>,
+	Marek Vasut <marex@nabladev.com>,
+	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] dmaengine: xilinx_dma: request channel IRQ after channel setup
+Date: Fri, 11 Dec 2026 23:02:07 +0800
+Message-ID: <20261211150211.1670341-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,75 +63,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261112-01-pm-device-link-v1-1-8932e0862378@kernel.org>
- <CAPx+jO9+5r-1Qes+euXM+vJY8MhT0dMhw-vYj=Z59KONjj0f2Q@mail.gmail.com> <DNBPPXJ9EX1J.KI844SAGT596@linux.spacemit.com>
-In-Reply-To: <DNBPPXJ9EX1J.KI844SAGT596@linux.spacemit.com>
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 16:02:01 +0100
-X-Gm-Features: Aa3M54p01Z849h-Vzoahq541dwTWykfSGFe1rc23onjixj8qM-AUuhwnGTOzbWA
-Message-ID: <CAPx+jO_i0HARuuEkR==9knoNNFYB0A56pVhJZ9PFwQWnbPxB2w@mail.gmail.com>
-Subject: Re: [PATCH] pmdomain: core: connect consumer with supplier via device link
-To: Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Cc: Yixun Lan <dlan@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
-        Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-        Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-        Icenowy Zheng <uwu@icenowy.me>, linux-pm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
-        spacemit@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-GUID: 64qD40VoNn5kj4wXXfAQBtyLTrM0NG8t
-X-Authority-Analysis: v=2.4 cv=EttHPicA c=1 sm=1 tr=0 ts=6b1c1077 cx=c_pps
- a=1Os3MKEOqt8YzSjcPV0cFA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=Um2Pa8k9VHT-vaBCBUpS:22 a=lv0vYI88AAAA:8 a=_9tSoPPKc3-H4tdDRPEA:9
- a=QEXdDO2ut3YA:10 a=hhpmQAJR8DioWGSBphRh:22 a=9qqun4PRrEabIEPCFt1_:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1OSBTYWx0ZWRfX4vtKO0VW5LAu
- Ww0bSffXP01J60XmWL6ilG3fj1Qk9JEs4VD/5nRfNaCa9WXKvQpvLcIwRw165n6CGFnBRG8TSY9
- 1vV+vJs0tJgSRzJA10gYOlUg4/BT8eMPxsYdYzUpE4IMoZsVKosRccIk9rUCxSTmVsZJRigEAAw
- I4eLww2RZGG+vetZMO/9rCZGwSCLTxaFluYu6YbCC5q68cg6fPuStkfq4mm0ylK68Rz//jJG5f2
- g2nziRRX2KBfKpHXEUGIqExk+i7p2NUZbJ4ANHw0upEJFF63Wz4EXiUE9hdHGA3XCHaMJ/INzWF
- M0VLjdS35dH4nYk3C+xdK9lIh2G8rWjs2BxOWGKykczw8cP6U8QFnYglWCMM/mIlZQa8BKgaQkS
- EYiCl6DcwI5Uv5TJBawaXWgN8d07qNWU737O61iBLws28sJlTiek9QDdjkKgmcZGXCUWK4r8CqD
- fZigLs4TZrIQ7X/he7Q==
-X-Proofpoint-ORIG-GUID: 64qD40VoNn5kj4wXXfAQBtyLTrM0NG8t
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1OSBTYWx0ZWRfXxOUn+njGpnN0
- Mnr2Zv4DHpKrpeUzylrSUPSx188Y5lQ2tD7zquxOjkCUh5IiHUtUh39KCpIUmyvqGNQYehFZVV8
- hnxcRs1StGMo6OcyBtIihCWx+J33Igg=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-11_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 phishscore=0 adultscore=0 impostorscore=0 suspectscore=0
- lowpriorityscore=0 malwarescore=0 clxscore=1015 priorityscore=1501
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612110059
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa265a047cc03a1kunm99a01e92e3067
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGUkaVkpPTR1OH04ZQkhCTlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
+DKIM-Signature: a=rsa-sha256;
+	b=cHebYb0XtjX+cdH2pa2CJifl9wFfS0fTZ17ch2b2yvTunQZ8+Q/p7cuQN3BnIDy8/+smn7lvkMxKifoBsYOP1MnhmdGkl2eq2qYDprO6H49dD+ik0GOYjbVLKxkVEnroBO7Lk2nXBAMvkFvCuKx0n9AHCF8jOidM8ORt0qsJlGw=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=tLqCsyKaeX0V/bd4qHSy9AbYNPf8UjU8/GqQeyUiwrE=;
+	h=date:mime-version:subject:message-id:from;
 
-On Fri, Dec 4, 2026 at 6:52=E2=80=AFAM Troy Mitchell
-<troy.mitchell@linux.spacemit.com> wrote:
->
-> Hi Ulf,
->
-> On Wed, 2 Dec 2026 17:09:44 +0100, Ulf Hansson wrote:
-> > > +       device_link_add(dev, &pd->dev, DL_FLAG_AUTOREMOVE_CONSUMER);
-> >
-> > To properly track the consumer, we need to use base_dev instead of
-> > dev, as dev may be the virtual device that is created when attaching
-> > by genpd_dev_pm_attach_by_id().
->
-> base_dev makes sense, but the consumer is then unbound from
-> device_del(&pd->dev) in of_genpd_del_provider(), under gpd_list_lock.
-> A consumer that is itself a genpd provider takes that lock again in its
-> remove, e.g. imx8m_blk_ctrl_remove() (disp_blk_ctrl consumes
-> pgc_dispmix on imx8mm), so unbinding imx-pgc deadlocks.
+xilinx_dma_chan_probe() registers the channel interrupt handler with
+request_irq() before chan->start_transfer is assigned and before the
+channel tasklet is set up: request_irq() is at
+drivers/dma/xilinx/xilinx_dma.c:3133, the start_transfer assignments
+at :3141-3150 and tasklet_setup() at :3165 (master b83b037f934e).
+From the moment request_irq() returns, xilinx_dma_irq_handler() can
+run concurrently with the rest of the probe. If the DMA status
+register reports a pending interrupt, for example leftover status
+bits on a device after reset, the handler takes the FRM_CNT/DLY_CNT
+branch and calls chan->start_transfer(chan) (:2036). That pointer is
+still NULL at this point, because the channel is allocated with
+devm_kzalloc(), so this is a NULL function pointer call in hard
+interrupt context and it crashes the kernel.
 
-Okay, so it seems like this was not that easy to fix after all.
+Trace from a v7.3 KASAN test kernel with an unmodified xilinx_dma
+module, on a synthesized platform device; the test environment
+preloaded the channel status register with a pending IRQ bit, held
+the probe thread for 3 s right after request_irq() with a kretprobe
+and raised the interrupt in that window, as a device with leftover
+status bits would:
 
-In principle we need to distinguish between regular consumers and
-consumers being a power-domain (child). Or even better, if we can
-figure out a way to avoid holding the lock(s) in genpd when we call
-device_del() in of_genpd_del_provider().
+ BUG: kernel NULL pointer dereference, address: 0000000000000000
+ #PF: supervisor instruction fetch in kernel mode
+ Oops: Oops: 0010 [#1] SMP KASAN NOPTI
+ CPU: 1 UID: 0 PID: 87 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+ RIP: 0010:0x0
+ Call Trace:
+  <IRQ>
+  xilinx_dma_irq_handler+0x25c/0x270 [xilinx_dma]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+  handle_level_irq+0x120/0x250
+  </IRQ>
 
-Kind regards
-Uffe
+On a real device the same crash happens whenever the interrupt fires
+in this window while the status register carries an IRQ bit.
+
+Move the request_irq() block after the start_transfer assignments and
+tasklet_setup(), so the handler is registered only once the state it
+uses is ready. The code between the old and the new position has no
+failure exits, so the resource state at every existing failure path
+is unchanged.
+
+Fixes: c0bba3a99f07 ("dmaengine: vdma: Add Support for Xilinx AXI Direct Memory Access Engine")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/dma/xilinx/xilinx_dma.c | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+xilinx_dma module built from an unmodified v7.3 source: a test environment
+synthesized the platform device, preloaded the channel status register with
+a pending IRQ bit, held the probe thread for 3 s right after request_irq()
+with a kretprobe and raised the interrupt in that window, producing the
+crash above in 3/3 runs.  With this patch applied the same test gave no
+oops in 1/1 run and the probe ran to completion; there are no new compiler
+warnings with W=1, and checkpatch --strict is clean on master b83b037f934e.
+
+diff --git a/drivers/dma/xilinx/xilinx_dma.c b/drivers/dma/xilinx/xilinx_dma.c
+index b89f2c3c1579..39f25e91c0ca 100644
+--- a/drivers/dma/xilinx/xilinx_dma.c
++++ b/drivers/dma/xilinx/xilinx_dma.c
+@@ -3126,17 +3126,6 @@ static int xilinx_dma_chan_probe(struct xilinx_dma_device *xdev,
+ 
+ 	xdev->common.directions |= BIT(chan->direction);
+ 
+-	/* Request the interrupt */
+-	chan->irq = of_irq_get(node, chan->tdest);
+-	if (chan->irq < 0)
+-		return dev_err_probe(xdev->dev, chan->irq, "failed to get irq\n");
+-	err = request_irq(chan->irq, xdev->dma_config->irq_handler,
+-			  IRQF_SHARED, "xilinx-dma-controller", chan);
+-	if (err) {
+-		dev_err(xdev->dev, "unable to request IRQ %d\n", chan->irq);
+-		return err;
+-	}
+-
+ 	if (xdev->dma_config->dmatype == XDMA_TYPE_AXIDMA) {
+ 		chan->start_transfer = xilinx_dma_start_transfer;
+ 		chan->stop_transfer = xilinx_dma_stop_transfer;
+@@ -3164,6 +3153,17 @@ static int xilinx_dma_chan_probe(struct xilinx_dma_device *xdev,
+ 	/* Initialize the tasklet */
+ 	tasklet_setup(&chan->tasklet, xilinx_dma_do_tasklet);
+ 
++	/* Request the interrupt */
++	chan->irq = of_irq_get(node, chan->tdest);
++	if (chan->irq < 0)
++		return dev_err_probe(xdev->dev, chan->irq, "failed to get irq\n");
++	err = request_irq(chan->irq, xdev->dma_config->irq_handler,
++			  IRQF_SHARED, "xilinx-dma-controller", chan);
++	if (err) {
++		dev_err(xdev->dev, "unable to request IRQ %d\n", chan->irq);
++		return err;
++	}
++
+ 	/*
+ 	 * Initialize the DMA channel and add it to the DMA engine channels
+ 	 * list.
+-- 
+2.43.0
+
