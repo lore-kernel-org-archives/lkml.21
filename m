@@ -1,66 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011015;
-	b=uG7MGKi8SwugwvteT7/RzTF/rKgl/bsmcBKr4dF8Oj9J7iTA3o2veQrns1ycgpfeMZwj
-	 lMTxQNm5PtCTr5d6yu/7/xV/li1J/TlbbkszwhNBLzBqN2uzsXgeHT23KZPXJ9ZBrMtsq
-	 6dL3wAonNg5Vfy5Vjn7/+HbIbZgVAjYzSoVHXsTfiCC7W/83ECAIiyeHdMeFZXEpd1Huw
-	 9YyUygIHfcboOvWAlgPptHMsiWaKt0taEioR7e8U+Ka8dEQFi60Ti4RyqaEGzWaMF6LMQ
-	 oSf/v2oGMt19vV+KMu/txSpJrwtcrzQZCLXuQrHHJwRK4Mu3PadQpMWCAWBdslo0A3A==
+	t=1797011019;
+	b=EjpGP/bEvcx2HI+HXE06Ic1H6HQ8grYkPuDnmzWcFgBideTjR9hl7CrO8Y8SG1B4NjZw
+	 /lQtdsvG6b8FHtZGw64cQFevoUvG7es99nfyOePTVjnv+i57IXHZHJTpRjKCj8SXduhwh
+	 Yjtpl+V91UCPr/2iUkkMwWIpQXWOcjBHAUNYuFjUGzh8HVJNjDO7tJWgCgVDdLyBs8cdj
+	 qLM/sd+FekC0YeXx/BuZ0kLiq31Ck9grzMeaAPbPGhKG/06bMWaavazNGauWZJZfI/2Q+
+	 q7w/NJeZPHDIJNpnhbz0KZDmxKQtFPZV/02Br5C1seuAYgmx1NsVDr8EYD1NqdL7PJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011015;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=hSEjQ56OjDgglcT4/42mztkcRvRm4WZ3Jkbo0NFF1Dc=;
-	b=F4WylUJRTA2PVmkDiZXPqxKosSue7JLDkcWgn8ImpZwXOHPnRK4i9CrHYHvro9+0TrdH
-	 zBZDHXnwYZbXjefVOA/ZYNFB7lhsKBX12uXxhlmVl/bQdRJbqNfZYttAKbecf+V2AT60H
-	 J9/L5pDahC6jhlkpQLGcyrAr9mW6C+Da0jGfRrTAHKMADd6WntBSZHaVW0QZ0zSEggyxg
-	 qAxJeJWjUszX3d+ZRWSe2qBeMjZ88LAfLtQfLGAEbtoELlMBb2SOkCMvZrPH5kWIUOGr9
-	 /4ZAyQTP1U4KqJaQjIPq0EcUqevs3myacARN5uNfa6GcybSRJ4PhIzrYgI12vCc+TXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011019;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=givTEb+01vyS2bdiUCTrUlxVb5NKKwMpWqvK/kBvncY=;
+	b=p6WPRXzCQvVcIiJQrrnMDfOU/dP8FRegv5sGlFjZOKqtdwp2r3yxOV2swq7sgtNnwRxf
+	 mSsAeKDX8iWZVaYytvDSV/eeYOZBUxsv5DPWg/cT/sHtyZFtr5vibvA+TxetZHT1QmUIO
+	 dARISdDOchmE0H7fxWvNt/tOOBIEejcSptgxnZ30s3tw1an7Zm0sRXn46QGPsOZF7AeTB
+	 ZvvGsIg8OeLr1gBMc+oj+nDBv7HIF5X+yFvnyPcHMx6ED8ZuKDFPRVv1bzytCOL5UiDEB
+	 hGXHtH6DedeTQ130TWHcaxrX594nIxaBnODpLFJ8BRBBTl0cs6MFrLB/+Yq/CT+66mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GgPiAKmc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1gcq8tS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FF72606A31D;
-	Fri, 11 Dec 2026 17:43:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91FF8606A329;
+	Fri, 11 Dec 2026 17:43:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GgPiAKmc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C358B1F01562;
-	Fri, 11 Dec 2026 17:43:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1gcq8tS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCCB51F01564;
+	Fri, 11 Dec 2026 17:43:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797011015;
-	bh=hSEjQ56OjDgglcT4/42mztkcRvRm4WZ3Jkbo0NFF1Dc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GgPiAKmcUv+t4myhCc1riqyZVsLM0+1YD4p4A71rHsyB3QDpdlwcFrbN/6CBKpPmj
-	 eMpVkgTUOdMyG+WWOWoOcq9LCCrjdNEa8io6+/Itz6hfj7K11aiA2MtiC0EaOPmTZW
-	 FRKmLK5eT+cbJJzNNlRlqOfbuK+xRKIvgIeGxkQK7GQ0CG95IXd8m+ME+jxOfeTTSf
-	 FtMGHZsd/1MzDFMWSeKmW6mCei3yfu/oGWtRISaYx4MroAHe9rQtOMOVt2vkSJp2jp
-	 CqXPzFm1332eoZZezsXPyE8mw/GDwfMCrVQp+eUmXyN4pm5gI3jS17SzqC4/IKQMB6
-	 VJhXDr/TT+nMw==
-From: "Harry Yoo (Meta)" <harry@kernel.org>
-To: kernel-team@meta.com,
-	"Harry Yoo (Meta)" <harry@kernel.org>
-Cc: Sang-Heon Jeon <ekffu200098@gmail.com>,
-	stable@vger.kernel.org,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Hao Li <hao.li@linux.dev>,
-	Christoph Lameter <cl@gentwo.org>,
-	David Rientjes <rientjes@google.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Michal Hocko <mhocko@suse.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] mm/slub: copy only the requested size in kvrealloc()
-Date: Fri, 11 Dec 2026 17:43:30 +0000
-Message-ID: <179701100621.2696074.15415822543743473254.b4-ty@b4>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261211-krealloc-fix-v2-1-5529228a262c@kernel.org>
-References: <20261211-krealloc-fix-v2-1-5529228a262c@kernel.org>
+	s=k20260515; t=1797011019;
+	bh=givTEb+01vyS2bdiUCTrUlxVb5NKKwMpWqvK/kBvncY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=o1gcq8tS2Dg1KgSlAmcDgglYdKUO9WuLAT5UAxTJcAEob0E9DgGolFJjbkI/I4lms
+	 MdQ13A4RMRU5Rb53aFp4OGEquUr7LH6ACdzacB6mqM2ylPEWVZMaaz+HJ5mpOBgQzZ
+	 cM+287LV543TxCVZv5ZtS4QPBtSzkM/EOmUzKyvfLbWUJ0xl8kscq4jUDc/Her9n6C
+	 peErPRk+Kx5Tc5C/vN/ZIZrrUt/TRcFqHJv0BCD5/uR2gHSxM/b/1CWx2Yqn1OWowc
+	 5GIjOraghMOv0AKBwtZUfY2JEn/IsifdGOx/sGPnwXDGABIvDnkRGlR/Ocne8pf2mo
+	 mjXSGmsrt3FCQ==
+Message-ID: <sashiko-outbox-264161@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v15 26/58] sched: Make sched_setaffinity() wait for a
+ cpuset attach
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
+Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
+In-Reply-To: <462b59d4bf2dd0d1380d84ad166c0fc2719896c1.1797008330.git.mathieu.desnoyers@efficios.com>
+References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
+ <462b59d4bf2dd0d1380d84ad166c0fc2719896c1.1797008330.git.mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,25 +61,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Date: Fri, 11 Dec 2026 17:43:38 +0000
 
-On Fri, 11 Dec 2026 17:03:17 +0000, Harry Yoo (Meta) wrote:
-> If SLAB_STORE_USER is enabled, the requested size is tracked and
-> kzalloc() zeroes only the requested size.
-> 
-> But if kvrealloc() falls back to kvmalloc(), it copies the bytes beyond
-> the requested size up to ksize(p), which might be non-zero even if
-> __GFP_ZERO is set.
-> 
-> [...]
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] sched: unbounded retry loop in sched_setaffinity() on policy
+  toggles
+- [Medium] sched: unmarked lockless read of p->policy in
+  sched_setaffinity()
+--
 
-Applied to mm/slab.git slab/for-next, thanks!
+commit 71e3ae8f649a9e76a9f2426657325110e444d2a0
+Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-[1/1] mm/slub: copy only the requested size in kvrealloc()
-      commit: d0ec749b1e93afd94b9413f3bd171c1577fcf842
+sched: Make sched_setaffinity() wait for a cpuset attach
 
--- 
-Cheers,
-Harry / Hyeonggon
+This commit makes sched_setaffinity() wait for any in-progress cpuset
+attach before updating the affinity of a SCHED_DEADLINE task, retrying
+with cpuset_lock_no_attach() if a lockless policy read races with a
+transition to SCHED_DEADLINE.
 
+> diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
+> index b608b0e588761..2abaf96b46c69 100644
+> --- a/kernel/sched/syscalls.c
+> +++ b/kernel/sched/syscalls.c
+
+[ ... ]
+
+> @@ -1358,13 +1379,34 @@ long sched_setaffinity(pid_t pid, const struct cp=
+umask *in_mask)
+
+[ ... ]
+
+> +	for (;;) {
+> +		dl =3D task_has_dl_policy(p);
+> +		ac =3D (struct affinity_context){
+> +			.new_mask  =3D in_mask,
+> +			.user_mask =3D user_mask,
+> +			.flags     =3D SCA_USER | (dl ? 0 : SCA_DL_NOWAIT),
+> +		};
+> +		if (dl) {
+> +			retval =3D cpuset_lock_no_attach(true);
+> +			if (retval)
+> +				break;
+> +		}
+
+[Severity: Medium]
+Should this lockless read of p->policy use READ_ONCE()?
+
+task_has_dl_policy(p) does a plain load of p->policy while
+__setscheduler_params() writes it concurrently, triggering a KCSAN data
+race when sched_setaffinity() and sched_setattr() race on the same task.
+
+The compiler can also reload p->policy between ac.flags and if (dl).  If
+ac.flags sees SCHED_DEADLINE (omitting SCA_DL_NOWAIT) while if (dl) does
+not, __sched_setaffinity() runs on a deadline task without waiting for a
+cpuset attach.  The opposite reload leaks -EAGAIN to userspace.
+
+Using dl_policy(READ_ONCE(p->policy)) here, paired with WRITE_ONCE() in
+__setscheduler_params(), guarantees a single load and silences KCSAN.
+
+> +		retval =3D __sched_setaffinity(p, &ac);
+> +		if (dl)
+> +			cpuset_unlock();
+> +		if (dl || retval !=3D -EAGAIN)
+> +			break;
+> +	}
+
+[Severity: Medium]
+Can this retry loop livelock if another thread repeatedly toggles p's
+policy between SCHED_DEADLINE and another policy?
+
+CPU0                                CPU1
+sched_setaffinity(p)
+  for (;;) {
+    dl =3D task_has_dl_policy(p)
+      /* false -> SCA_DL_NOWAIT */
+                                    sched_setattr(p, SCHED_DEADLINE)
+    __sched_setaffinity(p, &ac)
+      -> -EAGAIN
+                                    sched_setattr(p, SCHED_OTHER)
+    /* next iteration: dl is false again */  <-- unbounded retry
+
+Because dl is re-read at the top of every iteration instead of forced to
+true after -EAGAIN, the loop can spin without bound.  The -EAGAIN path
+never checks fatal_signal_pending(current) and, without preemption or
+CONFIG_CPUMASK_OFFSTACK, has no scheduling point.
+
+Reading dl once before the loop and setting dl =3D true on -EAGAIN bounds
+it to at most two iterations and ensures the killable wait is entered,
+matching the retry in __sched_setaffinity().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797008330.gi=
+t.mathieu.desnoyers@efficios.com?part=3D26
