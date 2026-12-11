@@ -1,64 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979489;
-	b=wR4cj8na6uTEHwYSuH2qwmMRQfqm0LRJSYbKMvBg/nNTJ4O1RCNRBL861mKUDxSNQLXo
-	 xsHXxAfCencj+ksHB/BS3n4RzSMSo/wIylTUiIjYPNaftRfmsIzMoTVPuzxPuH/IbQJbj
-	 KSPr9/DozoFQawtGNKEoeWjqHcxUNy030UWP7aMwh6TkkgjCFBL7acVespACPJUvmpZSY
-	 fK9vjKD/zFxvzDWI+A/IQmMD8MSSKx4nHY9l4skoW4Q80BnalxQBje64DM768R6yGycte
-	 ZxYCYJLoo6FmX80Q5VzTo1lwN3LxTcPZFb95zzFdKFFYU1T312qS9NimZmA75ViEiYw==
+	t=1796979491;
+	b=crvEGIoZV+zUqRk7d9CNfbAordoCHi/WtoDZ6k5Wvy+tszqpXuIu32amsLOjxo+kkngl
+	 037gAEIjKndl6hUuFqWoVBrRRe177zWTJZlWoiCINfgz33pXK6WHSiyMZEc+YiAwiWbVu
+	 SuWSKcTf3MMs2Nvcq82bam8quE2kIGXbUPs6BJaQJjxacWsCbxAJib2Br6sjWnOR04og0
+	 tyuN0G5EeQ49nIv/rT35PA+mDVMPLu1YQHDXjkt5N17NiVnHLcNVtVxARVCYTOjWg85sz
+	 AHCqs0OSNAOXy6fERncpXLMlTpCy0Sdl9ZZYSVr4uH1yH48BH2B0uEhKlZTYI0evzEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979489;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Hzrj/c4AM+i5RWbAHk9/sDnp8Fuz5OiahQncedg6Gbw=;
-	b=sKVLEu51DNh4zVPCXUrVGm8X+af3IFn/W4RSbUGbBZ/SkD0uOvHd9+0k6T0F6kRyR+ta
-	 27NiPgd+WdjcSm5aeVTVeAI3lLT9jc2vzBCpCEA1dTpv+au9pRtXQ9omqXVUfGF4zxICv
-	 x7fSEhyR9qELrjIfBiMxUKBfXx6bpnfL7O/pJQdfcoH4o91esVW883bx4kVITWe4HYoCX
-	 n+Xk32yJcISyBsWWYPyziEOKUceJeazGQBWcd2wDb7CNsjlR+kv9pa/yTRAqeaC8Lw3lY
-	 BlUJmgMsx4k/vEKOQCaLosDQzG24BRCCnR5HA5b7X+59lRQohx8wj/rlH73Vn5lNH7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979491;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uzOtdrbr6W8L58VnQjmWXZODPyxrK6ggU63RJHzrGKI=;
+	b=QkatqD8BMeZIogx3875XtWGpbWxNQsafSfvFLk5WkX2x8UOuyVvqqpQgFgjedm/xetu8
+	 fiKyNi1KN2/EETMwPNczv8B9DZiG/FAq8HUo3EpcL0mjUM/c5f2lBGDUbjgUrwdEDwNfh
+	 0QxYgG8NeqOk+a128kUQXCmFHO/0u8Ezo+2yuCLe5RAAPUIVLfE8HeF9dqD5BVZkVcohX
+	 c+RsLhHMRd/LGFPL9CG8nhBtbTsyJRNQrS/7RojK9isageISOaPpmXk8QjpGXqLql16wz
+	 uI8zpmPQneoj7GazN1Z6IawahljRHWPtF33EPYin48CdmD1VwOgPoShnjxdcGD+bHZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZX23+aU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h9c1307b;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23ED8606A680;
-	Fri, 11 Dec 2026 08:58:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4BB5606A695
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:58:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4BB5606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZX23+aU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34D371F0093B;
-	Fri, 11 Dec 2026 08:58:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796979488;
-	bh=Hzrj/c4AM+i5RWbAHk9/sDnp8Fuz5OiahQncedg6Gbw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hZX23+aUoyMpoLvES8ziHcnT5EMDjDfiFCOQhrgLac9gUzU7GKmeK5ydJ/cMmfXU7
-	 6h7QGA0V95vt06qo3xNJLnfVJ1XDGLwzj0lNcvAURaimEqaR70VDewEXzFGC0jF71o
-	 WKPTEeoCSCP4AxJYwzDCgEp9xz6lMNJCw/ZEtSx5rIhD11OAFUzbkLe/5lqPmf3JMS
-	 59kuNt9KrmYgBh/taHs9a5yMWJiU/jsUp301fpUqq4oNIttbMXIuvphLKZm0mVDGdH
-	 08WU8dmBBvhO32iWVCknxKrPzXAwWv9vQ5LJK+Vtn/33khCJQxQO2gEPWt8pOkfmlZ
-	 BIExKuW+GTQ+Q==
-Date: Fri, 11 Dec 2026 09:58:06 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: John Crispin <john@phrozen.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	Vitaliy Sochnev <sochnev.v.74@gmail.com>,
-	Felix Fietkau <nbd@nbd.name>, devicetree@vger.kernel.org,
-	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
-	lei.dong@airoha.com, Linqi.zhang@airoha.com,
-	Rajeev.kumar@airoha.com, upstream@airoha.com, Weifeng.xu@airoha.com,
-	zhengping.zhang@airoha.com
-Subject: Re: [PATCH v3 2/6] dt-bindings: clock: airoha: add AN7589
-Message-ID: <axu7HhQqhO1WROI7@lore-desk>
-References: <20261211074444.1685895-1-john@phrozen.org>
- <20261211074444.1685895-3-john@phrozen.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h9c1307b
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-168de2167deso14193c88.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 00:58:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796979490; x=1797584290; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uzOtdrbr6W8L58VnQjmWXZODPyxrK6ggU63RJHzrGKI=;
+        b=h9c1307bHgozbyWMNVt474p8GhRNTDyXzndvZOZHBWOxRNdbQYC+J8q0sFQonEr/PM
+         jGOcfiTIpm5wmNsnm3adlJTDoV1+KcLwWkr2SgFaTnb5/ywIeD+Q7HRYbCAO3ewWZLRj
+         b0FSuuToop42+W213GRNrQpUlC4PsrmBwngfXxI3/p7UG1gm52agmxpsGYMEss1quTOa
+         8SXM5dyiMPZSKdxZFdudhb5syigTXtje0crPBI9KipgBe7CRJ/t2sQ4H0b2b4U7hFhmF
+         PW6RAY6ds2L5WKPNbMlUcZ1XAqJHtyj/RcCyo60R5AzouAGOhEbWOmaFbADe5gTQ1q0C
+         Oh3w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796979490; x=1797584290;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uzOtdrbr6W8L58VnQjmWXZODPyxrK6ggU63RJHzrGKI=;
+        b=okTkC04sgoqG1fFtksZ0Vv9XF+9L6N7vBBO1QnCfUIyl/QwiNu5ucelbWohDl8PJJ9
+         JwvdYJ3UfqyhYw6D8fNK1YIWTf56fIkV7Flj6QgyO0KeBsoZARJCcp6lKNSdwSTA8o8f
+         KICLwmmgvO4kXofgD5elabuer0F+5kG+gRWpQUgY1Gm4wt9O6NYwqgDnqD6a1q67K6rk
+         sIHJFAJbzqHxc4z7A5YudN1GhT7aw5Vq/krsY9syv+lIPIPzrYV4xzLGdEHD0iCytlJV
+         U7BtbdSylZX2U58FIey5dbZ1C1+PcynhF7MNBsipzLY3rbyluoDHd1GYWOnzBcFp95Zk
+         yZpQ==
+X-Forwarded-Encrypted: i=1; AL+hErGwY8O6zlXLocKtsr9a6/ZYQKLiTexuWa3TM8K6dHv+uXtx/OXQXNTVJqxJp0JQLPiH2xQOQJ2xDC12xg4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFBGeRNBN7CVKPKIioKZxeCHE8fiPxNiCMy5HRF7jCqgi7IQtPF
+	VtebvZUJbvky3U22C/WOQrqvZgXZPmZgc1X5lN5SQTMEBO0qIc6mEO44
+X-Gm-Gg: AZFdTZfQh/eKyu6BeXDoxcOqS/4FZVCAw7v0ZOR1tmZakot0wa+ZYKkUGoC6suV/j3B
+	xPWdEl0EM6cdqWT0DpTy+WHK2y6250q/Eb3seVOlJEb7CFD1sEnA71/e5CNoDe45BBGFY/73/Cv
+	02DmtcQoW15oC3dqZe2P9ZrKdvSSakZmVe/zCmAlLwE1TTAQWEa6rFzy2hJVAooCGlDVQ37cKbU
+	QmAdKRg5SkPzqwHIZpwJ1hHf5020yY/HRxB4m9OMfA7ujP1ym5KsDgj8Yl/A1nKNXeBsuyMJluS
+	p7d8Xld+fXWPNXcDNX6H27yRLk6uWmj+wSKM6M9OaPJ18euLqJzC0XJReWWv+on7xRCRCvpIBGV
+	OSCb72BX8+z4mQhcOsY8de4sG59bUGC6nN+rTFtfCh9YtjfhzXxpXFvTesEp31FYXWTahZoSsFM
+	w1vIGfXxkNIkAeIztIKAxglpgVobVAwLTXlJyyf2uiFsTUBVNxRtoDOSH8OOg5fmzjEeYO0wX04
+	hguHqmjIv73f1TZTHXDIWGRLfi73vP6o/12DHYX2mS4LgW+3tCN9EFnEshxkJd2bc1/c++p10Vg
+	+g+8gXv29YIKgievRx5jqfBqKNzP6yU6kvPST1BbBKMcaR5aywT89nKwRdPw
+X-Received: by 2002:a05:693c:8359:b0:36d:5fbc:8c8d with SMTP id 5a478bee46e88-389e35afeeamr2393326eec.2.1796979489938;
+        Fri, 11 Dec 2026 00:58:09 -0800 (PST)
+Received: from orangepi-5-plus.lan (45.62.127.193.16clouds.com. [45.62.127.193])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e77f760asm3576664eec.29.2026.12.11.00.57.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 00:58:09 -0800 (PST)
+From: Frank Zhang <rmxpzlb@gmail.com>
+To: Sandy Huang <hjc@rock-chips.com>,
+	=?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
+	Andy Yan <andyshrk@163.com>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	Igor Paunovic <royalnet026@gmail.com>,
+	Tim Surber <me@timsurber.de>
+Cc: dri-devel@lists.freedesktop.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v9] drm/bridge: dw-hdmi-qp: serialize HDMI audio callbacks with PHY enable/disable
+Date: Fri, 11 Dec 2026 16:57:51 +0800
+Message-ID: <20261211085751.123514-1-rmxpzlb@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,225 +114,249 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="dX7viQcWuEa9sgWg"
-Content-Disposition: inline
-In-Reply-To: <20261211074444.1685895-3-john@phrozen.org>
+Content-Transfer-Encoding: 8bit
 
---dX7viQcWuEa9sgWg
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+The following panic was observed during system reboot. It can also be
+triggered by the following sequence:
 
-> Add the AN7589 SCU. Like the AN7583 it has a single register range and
-> needs the chip SCU phandle, but it has no serdes PHY. So only require
-> '#phy-cells' on the AN7583 and forbid it on the AN7589.
->=20
-> Add the eight new clock IDs after the AN7583 MDIO clocks and a reset
-> header for reset control registers 2, 1 and 3. The layout is close to
-> the EN7581 one but not identical. Most notably bits 3 to 5 of register
-> 2 are UART3, HSUART and HSUART2 on this SoC. Reserved bits get no ID.
->=20
-> The PERST outputs in PCIC are left out for now, nothing uses them.
->=20
-> Signed-off-by: John Crispin <john@phrozen.org>
-> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Enable the HDMI drm display and start audio stream on the HDMI PCM
+device, then switch the HDMI drm display to disable, stop and close
+audio stream.
 
-Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
+Kernel panic - not syncing: Asynchronous SError Interrupt
+CPU: 6 UID: 1000 PID: 2348 Comm: pipewire ... 7.0.5+ #4 PREEMPT(full)
+Call trace:
+ ...
+ regmap_update_bits_base+0x70/0xa8
+ dw_hdmi_qp_bridge_clear_audio_infoframe+0x3c/0x58 [dw_hdmi_qp]
+ drm_bridge_connector_clear_audio_infoframe+0x2c/0x48 [drm_display_helper]
+ ...
+ dw_hdmi_qp_audio_disable+0x28/0xa8 [dw_hdmi_qp]
+ drm_bridge_connector_audio_shutdown+0x38/0x68 [drm_display_helper]
+ drm_connector_hdmi_audio_shutdown+0x28/0x40 [drm_display_helper]
+ hdmi_codec_shutdown+0x60/0x90 [snd_soc_hdmi_codec]
+ ...
+ snd_pcm_release_substream+0xcc/0x120 [snd_pcm]
+ snd_pcm_release+0x4c/0xc0 [snd_pcm]
+ ...
 
-> ---
-> v3: added the Reviewed-by of Rob
-> v2:
-> - rebased on the applied AN7583 series
-> - reworked the reset header, a few names and bits changed
-> - the AN7589 gets its own rule forbidding #phy-cells
->=20
->  .../bindings/clock/airoha,en7523-scu.yaml     | 22 ++++-
->  include/dt-bindings/clock/en7523-clk.h        |  9 ++
->  .../dt-bindings/reset/airoha,an7589-reset.h   | 88 +++++++++++++++++++
->  3 files changed, 117 insertions(+), 2 deletions(-)
->  create mode 100644 include/dt-bindings/reset/airoha,an7589-reset.h
->=20
-> diff --git a/Documentation/devicetree/bindings/clock/airoha,en7523-scu.ya=
-ml b/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml
-> index 0d5f89187525..7dc929f8586a 100644
-> --- a/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml
-> +++ b/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml
-> @@ -32,6 +32,7 @@ properties:
->      items:
->        - enum:
->            - airoha,an7583-scu
-> +          - airoha,an7589-scu
->            - airoha,en7523-scu
->            - airoha,en7581-scu
->            - econet,en751221-scu
-> @@ -73,7 +74,9 @@ allOf:
->    - if:
->        properties:
->          compatible:
-> -          const: airoha,an7583-scu
-> +          enum:
-> +            - airoha,an7583-scu
-> +            - airoha,an7589-scu
-> =20
->      then:
->        properties:
-> @@ -83,12 +86,27 @@ allOf:
->        required:
->          - airoha,chip-scu
->          - '#reset-cells'
-> -        - '#phy-cells'
-> =20
->      else:
->        properties:
->          airoha,chip-scu: false
-> =20
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          const: airoha,an7583-scu
-> +    then:
-> +      required:
-> +        - '#phy-cells'
-> +
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          const: airoha,an7589-scu
-> +    then:
-> +      properties:
-> +        '#phy-cells': false
-> +
->    - if:
->        properties:
->          compatible:
-> diff --git a/include/dt-bindings/clock/en7523-clk.h b/include/dt-bindings=
-/clock/en7523-clk.h
-> index 0fbbcb7b1b25..136cbbea1f81 100644
-> --- a/include/dt-bindings/clock/en7523-clk.h
-> +++ b/include/dt-bindings/clock/en7523-clk.h
-> @@ -17,4 +17,13 @@
->  #define AN7583_CLK_MDIO0	9
->  #define AN7583_CLK_MDIO1	10
-> =20
-> +#define AN7589_CLK_EFUSE	11
-> +#define AN7589_CLK_TINY_NPU	12
-> +#define AN7589_CLK_ECC		13
-> +#define AN7589_CLK_PM_UPS	14
-> +#define AN7589_CLK_DQ_UPS	15
-> +#define AN7589_CLK_TM_UPS	16
-> +#define AN7589_CLK_ACP		17
-> +#define AN7589_CLK_MDIO2	18
-> +
->  #endif /* _DT_BINDINGS_CLOCK_AIROHA_EN7523_H_ */
-> diff --git a/include/dt-bindings/reset/airoha,an7589-reset.h b/include/dt=
--bindings/reset/airoha,an7589-reset.h
-> new file mode 100644
-> index 000000000000..2eafff5aa452
-> --- /dev/null
-> +++ b/include/dt-bindings/reset/airoha,an7589-reset.h
-> @@ -0,0 +1,88 @@
-> +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
-> +/*
-> + * Author: John Crispin <john@phrozen.org>
-> + */
-> +
-> +#ifndef __DT_BINDINGS_RESET_CONTROLLER_AIROHA_AN7589_H_
-> +#define __DT_BINDINGS_RESET_CONTROLLER_AIROHA_AN7589_H_
-> +
-> +/* RST_CTRL2 */
-> +#define AN7589_XPON_PHY_RST		 0
-> +#define AN7589_GPON_OLT_RST		 1
-> +#define AN7589_CPU_TIMER2_RST		 2
-> +#define AN7589_UART3_RST		 3
-> +#define AN7589_HSUART_RST		 4
-> +#define AN7589_HSUART2_RST		 5
-> +#define AN7589_I2C2_RST			 6
-> +#define AN7589_XSI_MAC_RST		 7
-> +#define AN7589_XSI_PHY_RST		 8
-> +#define AN7589_NPU_RST			 9
-> +#define AN7589_I2S_RST			10
-> +#define AN7589_TRNG_MSTART_RST		11
-> +#define AN7589_USB1_QP_RST		12
-> +#define AN7589_USB0_QP_RST		13
-> +#define AN7589_HSDMA_RST		14
-> +#define AN7589_EMMC_RST			15
-> +#define AN7589_SOE_RST			16
-> +#define AN7589_PCIE2_RST		17
-> +#define AN7589_USB_HOST_P1_RST		18
-> +#define AN7589_MDIO0_RST		19
-> +#define AN7589_MDIO1_RST		20
-> +/* RST_CTRL1 */
-> +#define AN7589_PCM1_ZSI_ISI_RST		21
-> +#define AN7589_FE_PDMA_RST		22
-> +#define AN7589_FE_QDMA_RST		23
-> +#define AN7589_PCM_SPIWP_RST		24
-> +#define AN7589_EIP_RST			25
-> +#define AN7589_TIMER_RST		26
-> +#define AN7589_PCM1_RST			27
-> +#define AN7589_UART_RST			28
-> +#define AN7589_GPIO_RST			29
-> +#define AN7589_GDMA_RST			30
-> +#define AN7589_I2C_MASTER_RST		31
-> +#define AN7589_PCM2_ZSI_ISI_RST		32
-> +#define AN7589_SFC_RST			33
-> +#define AN7589_UART2_RST		34
-> +#define AN7589_GDMP_RST			35
-> +#define AN7589_FE_RST			36
-> +#define AN7589_USB_HOST_P0_RST		37
-> +#define AN7589_GSW_RST			38
-> +#define AN7589_SFC2_PCM_RST		39
-> +#define AN7589_PCIE0_RST		40
-> +#define AN7589_PCIE1_RST		41
-> +#define AN7589_CPU_TIMER_RST		42
-> +#define AN7589_PCIE_HB_RST		43
-> +#define AN7589_XPON_MAC_RST		44
-> +/* RST_CTRL3 */
-> +#define AN7589_I2C3_RST			45
-> +#define AN7589_I2C4_RST			46
-> +#define AN7589_I2C5_RST			47
-> +#define AN7589_OPTL_SYS_RST		48
-> +#define AN7589_MCPP_DISPATCH1_RST	49
-> +#define AN7589_MCPP_DISPATCH2_RST	50
-> +#define AN7589_MCPP_DISPATCH3_RST	51
-> +#define AN7589_MCPP_REORDER1_RST	52
-> +#define AN7589_MCPP_REORDER2_RST	53
-> +#define AN7589_MCPP_REFILLER_RST	54
-> +#define AN7589_NPU_NIQ_RST		55
-> +#define AN7589_NPU_NEQ_RST		56
-> +#define AN7589_MDIO2_RST		57
-> +#define AN7589_XPON_BM_RST		58
-> +#define AN7589_ETH0_10G_MAC_PM_RST	59
-> +#define AN7589_ETH0_10G_MAC_TOD_RST	60
-> +#define AN7589_ETH0_10G_MAC_RST		61
-> +#define AN7589_ETH0_10G_PHY_RST		62
-> +#define AN7589_ETH0_10G_PHY_RG_RST	63
-> +#define AN7589_ETH1_10G_MAC_PM_RST	64
-> +#define AN7589_ETH1_10G_MAC_TOD_RST	65
-> +#define AN7589_ETH1_10G_MAC_RST		66
-> +#define AN7589_ETH1_10G_PHY_RST		67
-> +#define AN7589_ETH1_10G_PHY_RG_RST	68
-> +#define AN7589_AI_NPU_RST		69
-> +#define AN7589_TIMER2_RST		70
-> +#define AN7589_SPIM0_RST		71
-> +#define AN7589_SPIM1_RST		72
-> +#define AN7589_SPIM2_RST		73
-> +#define AN7589_SPIM3_RST		74
-> +
-> +#endif /* __DT_BINDINGS_RESET_CONTROLLER_AIROHA_AN7589_H_ */
-> --=20
-> 2.34.1
->=20
+The crash occurs when HDMI audio callbacks access registers after DRM
+atomic framework disabled the PHY.
 
---dX7viQcWuEa9sgWg
-Content-Type: application/pgp-signature; name=signature.asc
+The root cause is a race condition exists between ALSA and DRM atomic
+framework. During a modeset disable sequence, the DRM path disables the
+PHY, while ALSA may still execute HDMI audio callbacks such as
+audio_shutdown(), leading to accessing registers while the PHY is down
+and eventually a kernel panic.
 
------BEGIN PGP SIGNATURE-----
+Use `tmds_char_rate` as PHY state indicator, and use mutex lock to
+serialize PHY state transitions with HDMI audio callbacks, ensuring
+registers are only accessed while the PHY is enabled.
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxu7HgAKCRA6cBh0uS2t
-rEMPAQCKoJgrMUS57+7Iogm3ynrGSVY7+GHsn3eRGIz9iWVOqwEAohXkl1gSSvVy
-g1juuvq4VAXDFr1FaCusnzy1Wmp5lgg=
-=mCqq
------END PGP SIGNATURE-----
+Fixes: fd0141d1a8a2 ("drm/bridge: synopsys: Add audio support for dw-hdmi-qp")
+Cc: stable@vger.kernel.org # 247695b19afc ("drm/bridge: dw-hdmi-qp: Return -EOPNOTSUPP in HDMI audio functions")
+Signed-off-by: Frank Zhang <rmxpzlb@gmail.com>
+Reviewed-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Tested-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com> # Radxa ROCK 5B (RK3588)
 
---dX7viQcWuEa9sgWg--
+---
+Changes in v2:
+- Move drm_atomic_helper_connector_hdmi_clear_audio_infoframe() inside
+  the if (hdmi->tmds_char_rate) of dw_hdmi_qp_audio_disable().
+- Link to v1: https://lore.kernel.org/all/20260416093150.13853-1-rmxpzlb@gmail.com/
+
+Changes in v3:
+- Add a tmds_char_rate guard in clear_audio_infoframe path.
+- Decouple write_audio_infoframe from clear_audio_infoframe.
+- Balance the PKTSCHED_AMD_TX_EN bit enable/disable.
+- Link to v2: https://lore.kernel.org/all/20260418101936.7731-1-rmxpzlb@gmail.com/
+
+Changes in v4:
+- Update panic stack on 7.0.5.
+- Link to v3: https://lore.kernel.org/all/20260423081514.15444-1-rmxpzlb@gmail.com/
+
+Changes in v5:
+- Reuse the origin dw_hdmi_qp_bridge_clear_audio_infoframe and add
+  tmds_char_rate guard in new callback function.
+- Link to v4: https://lore.kernel.org/all/20260512103153.8861-1-rmxpzlb@gmail.com/
+
+Changes in v6:
+- Add mutex and state to serialize HDMI audio callbacks with the PHY enable/disable.
+- Link to v5: https://lore.kernel.org/all/20260908070220.41574-1-rmxpzlb@gmail.com/
+
+Changes in v7:
+- Update commit message, add more triggering sequences.
+- Rebase patch to mainline v7.4-rc2, clean up the connector reference in
+  phy init fail path.
+- Link to v6: https://lore.kernel.org/lkml/20260915103433.13163-1-rmxpzlb@gmail.com/
+
+Changes in v8:
+- Reuse tmds_char_rate & mutex in dw_hdmi_qp as phy indicator and lock.
+- Reduce lock scope in atomic enable/disable.
+- Rebase patch to branch: drm-misc-next.
+- Link to v7: https://lore.kernel.org/all/20261112101155.47777-1-rmxpzlb@gmail.com/
+
+Changes in v9:
+- Drop the first trigger case.
+- Modify mutex comment in struct dw_hdmi_qp.
+- Simplify tmds_char_rate assignment in dw_hdmi_qp_bridge_atomic_enable().
+- Add backport dependency commit to Cc: stable@vger.kernel.org.
+- Drop Tested-by tags from Igor Paunovic & Tim Surber due to lock changes.
+  A new round of testing would be appreciated.
+- Add Reviewed-by and Tested-by tags from Cristian Ciocaltea.
+- Link to v8: https://lore.kernel.org/all/20261207102634.179537-1-rmxpzlb@gmail.com/
+
+diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+index 984220928836..50fcbff7c416 100644
+--- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
++++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+@@ -82,7 +82,10 @@ struct dw_hdmi_qp {
+ 	struct regmap *regm;
+ 	int main_irq;
+ 
+-	/* Guards curr_conn between atomic hooks and HPD notify readers */
++	/*
++	 * Guards curr_conn and tmds_char_rate, which are updated by the atomic
++	 * hooks and read from the HPD notify and HDMI audio paths.
++	 */
+ 	struct mutex mutex;
+ 	struct drm_connector *curr_conn;
+ 	unsigned long tmds_char_rate;
+@@ -262,6 +265,7 @@ static int dw_hdmi_qp_audio_enable(struct drm_bridge *bridge,
+ {
+ 	struct dw_hdmi_qp *hdmi = dw_hdmi_qp_from_bridge(bridge);
+ 
++	guard(mutex)(&hdmi->mutex);
+ 	if (!hdmi->tmds_char_rate)
+ 		return -EOPNOTSUPP;
+ 
+@@ -278,23 +282,24 @@ static int dw_hdmi_qp_audio_prepare(struct drm_bridge *bridge,
+ 	struct dw_hdmi_qp *hdmi = dw_hdmi_qp_from_bridge(bridge);
+ 	bool ref2stream = false;
+ 
+-	if (!hdmi->tmds_char_rate)
+-		return -EOPNOTSUPP;
++	scoped_guard(mutex, &hdmi->mutex) {
++		if (!hdmi->tmds_char_rate)
++			return -EOPNOTSUPP;
+ 
+-	if (fmt->bit_clk_provider | fmt->frame_clk_provider) {
+-		dev_err(hdmi->dev, "unsupported clock settings\n");
+-		return -EINVAL;
+-	}
++		if (fmt->bit_clk_provider | fmt->frame_clk_provider) {
++			dev_err(hdmi->dev, "unsupported clock settings\n");
++			return -EINVAL;
++		}
+ 
+-	if (fmt->bit_fmt == SNDRV_PCM_FORMAT_IEC958_SUBFRAME_LE)
+-		ref2stream = true;
++		if (fmt->bit_fmt == SNDRV_PCM_FORMAT_IEC958_SUBFRAME_LE)
++			ref2stream = true;
+ 
+-	dw_hdmi_qp_set_audio_interface(hdmi, fmt, hparms);
+-	dw_hdmi_qp_set_sample_rate(hdmi, hdmi->tmds_char_rate, hparms->sample_rate);
+-	dw_hdmi_qp_set_channel_status(hdmi, hparms->iec.status, ref2stream);
+-	drm_atomic_helper_connector_hdmi_update_audio_infoframe(connector, &hparms->cea);
++		dw_hdmi_qp_set_audio_interface(hdmi, fmt, hparms);
++		dw_hdmi_qp_set_sample_rate(hdmi, hdmi->tmds_char_rate, hparms->sample_rate);
++		dw_hdmi_qp_set_channel_status(hdmi, hparms->iec.status, ref2stream);
++	}
+ 
+-	return 0;
++	return drm_atomic_helper_connector_hdmi_update_audio_infoframe(connector, &hparms->cea);
+ }
+ 
+ static void dw_hdmi_qp_audio_disable_regs(struct dw_hdmi_qp *hdmi)
+@@ -323,6 +328,7 @@ static void dw_hdmi_qp_audio_disable(struct drm_bridge *bridge,
+ 
+ 	drm_atomic_helper_connector_hdmi_clear_audio_infoframe(connector);
+ 
++	guard(mutex)(&hdmi->mutex);
+ 	if (hdmi->tmds_char_rate)
+ 		dw_hdmi_qp_audio_disable_regs(hdmi);
+ }
+@@ -560,7 +566,6 @@ static void dw_hdmi_qp_bridge_atomic_enable(struct drm_bridge *bridge,
+ 		mode = &crtc_state->mode;
+ 
+ 		op_mode = 0;
+-		hdmi->tmds_char_rate = conn_state->hdmi.tmds_char_rate;
+ 
+ 		ret = drm_connector_hdmi_enable_scrambling(connector, conn_state);
+ 		if (ret)
+@@ -578,11 +583,14 @@ static void dw_hdmi_qp_bridge_atomic_enable(struct drm_bridge *bridge,
+ 		dev_dbg(hdmi->dev, "%s mode=DVI\n", __func__);
+ 	}
+ 
++	hdmi->phy.ops->init(hdmi, hdmi->phy.data);
++
+ 	drm_connector_get(connector);
+-	scoped_guard(mutex, &hdmi->mutex)
++	scoped_guard(mutex, &hdmi->mutex) {
+ 		hdmi->curr_conn = connector;
+-
+-	hdmi->phy.ops->init(hdmi, hdmi->phy.data);
++		if (!op_mode)
++			hdmi->tmds_char_rate = conn_state->hdmi.tmds_char_rate;
++	}
+ 
+ 	dw_hdmi_qp_mod(hdmi, HDCP2_BYPASS, HDCP2_BYPASS, HDCP2LOGIC_CONFIG0);
+ 	dw_hdmi_qp_mod(hdmi, op_mode, OPMODE_DVI, LINK_CONFIG0);
+@@ -601,10 +609,9 @@ static void dw_hdmi_qp_bridge_atomic_disable(struct drm_bridge *bridge,
+ 			drm_connector_put(hdmi->curr_conn);
+ 			hdmi->curr_conn = NULL;
+ 		}
++		hdmi->tmds_char_rate = 0;
+ 	}
+ 
+-	hdmi->tmds_char_rate = 0;
+-
+ 	connector = drm_atomic_get_old_connector_for_encoder(state, bridge->encoder);
+ 	drm_connector_hdmi_disable_scrambling(connector);
+ 
+@@ -699,10 +706,8 @@ static int dw_hdmi_qp_bridge_clear_spd_infoframe(struct drm_bridge *bridge)
+ 	return 0;
+ }
+ 
+-static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
++static int dw_hdmi_qp_clear_audio_infoframe_regs(struct dw_hdmi_qp *hdmi)
+ {
+-	struct dw_hdmi_qp *hdmi = bridge->driver_private;
+-
+ 	dw_hdmi_qp_mod(hdmi, 0,
+ 		       PKTSCHED_ACR_TX_EN |
+ 		       PKTSCHED_AUDS_TX_EN |
+@@ -712,6 +717,17 @@ static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
+ 	return 0;
+ }
+ 
++static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
++{
++	struct dw_hdmi_qp *hdmi = bridge->driver_private;
++
++	guard(mutex)(&hdmi->mutex);
++	if (!hdmi->tmds_char_rate)
++		return 0;
++
++	return dw_hdmi_qp_clear_audio_infoframe_regs(hdmi);
++}
++
+ static void dw_hdmi_qp_write_pkt(struct dw_hdmi_qp *hdmi, const u8 *buffer,
+ 				 size_t start, size_t len, unsigned int reg)
+ {
+@@ -806,7 +822,11 @@ static int dw_hdmi_qp_bridge_write_audio_infoframe(struct drm_bridge *bridge,
+ {
+ 	struct dw_hdmi_qp *hdmi = bridge->driver_private;
+ 
+-	dw_hdmi_qp_bridge_clear_audio_infoframe(bridge);
++	guard(mutex)(&hdmi->mutex);
++	if (!hdmi->tmds_char_rate)
++		return -EOPNOTSUPP;
++
++	dw_hdmi_qp_clear_audio_infoframe_regs(hdmi);
+ 
+ 	/*
+ 	 * AUDI_CONTENTS0: { RSV, HB2, HB1, RSV }
+-- 
+2.56.1
+
