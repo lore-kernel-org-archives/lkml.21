@@ -1,55 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017587;
-	b=pFlLyNJh2NSfrFLbEzrbieo/UJpp3QSslcxy1C8+GqZEbv0zS0Rqbp71UhiqhpcYk+pA
-	 UTwV32EbMBNb5Rj+myx1ivGwghnFEVz2QGmV6JCx7w8GP9mpgrW1HRULcT2xxu3dk3eo8
-	 yFOh1Orvb7ul5r11JC2wwyNjTs4/vpS5S9eRxG7iySv28Oj0QCO/iR3skVS80+Focqvdx
-	 iCdXBBruOqtqCrFQd7BKqsPKlkLZYtKZkpe1sboeTk4qKFO9GBlyB/SadabLzNl0CJyL4
-	 7P2RAZ4x6kEhiyxu8FyllSCpXw9hIMgpgeooDLo7lx3flUquZaAk9p5qmYMv6DSMbKg==
+	t=1797017654;
+	b=n//MuHu7OQu6c1b985UPn2/aBesWq12906ZOHzi6HKYUxHKEH5E3Lms7HeZeMqe9oDba
+	 M1NjaecT1XgEGDCIHtoskLEsPR5BmjQYtIToKIYbULGVAivL2C8NPT2yZt/TMQ9+naxSX
+	 3qqTDMTMP8VKVkOL0lNnONYCEzdGKAjHvZNsApXruhcmHIeTH2oZpvUBn9IZRwZvRERxE
+	 c9MpW5ov1fEBY5V75bcpyJaPhedRY3xi8pbL7gRuIvhgRDlGBrhpDd4tk42+AUKcaIG72
+	 vj9iMvUqsOulimGI6GR/aYMALsrJX16mO6+qiROJTjTNRWqnvvzwnRmZWxTjgYvI+3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017587;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=PVjJK1HSJse9VqoUDGwO0lpVJADI7qsXB1XyElWJsas=;
-	b=NHRF2IHe/4iKhNps2Kh41vGce+zGz9ntA3JpIr6aaMMXVNy00h5Wh8wuKU2vkO/PXvtf
-	 lyb/ckgxxp8xCHFAtwy1AOiIvtPox/Y0oLXlETvACFBY9dvF5TIbIhkREn8EEoG2HII8i
-	 faNsuiWU0uZIqPIvGxGxk3A0mq3Y7cArdPwBqm2KSEFuKF+QFuV2ESDIBGs3Vf/vMIxkR
-	 j4jvJpgPaogf4F+SwpKh/ozU1TztQmhbl8TwfegtaHVz8TDi8Q6DFht2kWZ2mek9ybqdp
-	 Bcfc+de7WbOHyCwtDnjUFuYjxSKOgt0iWmAYSzvsdcuYs/lbJW0Jn36ZbehyC0yGs0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017654;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-B4-Tracking:X-Change-Id:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=fbBH24Mi3oBOQde3ueanuouRpDDIfFAJUw3XQQUPbA0=;
+	b=LKPXQTqf8ZHOiIWTTSZaze4zdTXVIbKpTfhjqtdmu4saR4zEIf/U8dtNRzYJBspOEQhf
+	 XtViZDpU6psvlJfbKxNUHje8SQK8qbWgFmW2KCUVEuN10n49HUTzzbjw58GESIkQe0Z5L
+	 0hb3RjL4q+Y5SIrA4dbG2YN1uThZQtOx1W89UyU1t9lqUFCHqmRC//eV5PArfVQ1pFL4E
+	 9KghVvGOpFIauXebaW/gr1oWWMXRcDDPuj0FMda46PBFe483h9+ahOKtSwymn9VeGXmFj
+	 oPCea6sq9S4qe6qEsVVF3cW/vr2+WAVuwaY7cSjyZ5nyGq1rAnsc5mw9QSULpUrdJZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LhG57ZVr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ISRkcwzi;
+	arc=none smtp.remote-ip=209.85.218.69
+Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com [209.85.218.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E467B606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:33:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1996606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:34:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1996606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LhG57ZVr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9CAD1F01565
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:33:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797017586;
-	bh=PVjJK1HSJse9VqoUDGwO0lpVJADI7qsXB1XyElWJsas=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=LhG57ZVrUcOqFh1D2XwalVZ8+1fvSvDgWBTuLB/V2RqzTIsOCyO3ADgcRr2aJRbct
-	 uruM8m0ujUDkidjl1K2Fp8Sp3Bo8ry8MOuZFVt1F83yWkCAH3pJBnJ+fVy8iKlLCaY
-	 XrXHTpS/pRQRM6xe+e8gASNNo4xv9+8lj8NZw4Eh2UVCsmh2O3XAPISMYHKnQIhdKL
-	 OwvBAB3Qu7bJyNP8CM6IEl4QUmHdrya2qS23LQdjwRX0NGecSYi8LZmvfi13HerQdZ
-	 rEhNfbpbu4lPxXBZwrusz/40Oh1BeE5wwOiikcsArK53B3ryG1zXlZTG5MLPxjyNa+
-	 9uDiXjCVsFhBg==
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c39c3bb0d3so856513e87.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:33:06 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFa+1yVUNVJ4Z1Inih3r1U7e14bnqzVRA6cnfpQ8sy7xOhHAxyjld40sLF/p71zzAKbeFgMj4CrocUxlzc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEoGiwVACoOViPOqohrjw7QH9xq5rUwLN7lQ4SAMJhsasxBU7DJ
-	PNfpwvlX4z0zd+q5fGGw6oYywZ0fWw0PzbZPcCT6urL88cSUTxgBP02lnANjGndsXvZlWcZ9JRe
-	sVoeYFa6d3CX5wxXW0XUuSKWQ7Ni4iFI=
-X-Received: by 2002:a05:6512:3f10:b0:5c3:3a8b:9df with SMTP id
- 2adb3069b0e04-5c50552c802mr824753e87.32.1797017585220; Fri, 11 Dec 2026
- 11:33:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ISRkcwzi
+Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c526d54addaso95484266b.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:34:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797017652; x=1797622452; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=fbBH24Mi3oBOQde3ueanuouRpDDIfFAJUw3XQQUPbA0=;
+        b=ISRkcwzilkGEottBHycDuuW4Z2yKO8i7tTBgedYmvVyLnv9QPgYp+5stRBMAIHYqKo
+         uV7zYIyUsxIQXSgML2IP2jmRU6eK6LRCi2vtD30UIGiUBZVir1FkPpEUVYECoSD/VoL9
+         ml5nwj+7BCotoz2cnWoBgInmcKyhbzoW4ShQbw7vc6A3EQZKQRrm1h3cFXDC8hyMpZFx
+         oyB0ejO3bZ/86zRyxArogAuwcOETzfsTjDSU52vfIGXGPZ5KB2huu6K0BXx6j8gFa6Bo
+         31zdxZDdZC/ESJTS7rizkcG7i7qH84YEeQypgoo3jXB28z5tLG2zYLbM0M8mfdmpOUWY
+         BjrA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797017652; x=1797622452;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fbBH24Mi3oBOQde3ueanuouRpDDIfFAJUw3XQQUPbA0=;
+        b=VOvPL/yV5K4O+8sC8zaJcgr1yjOgS6RqOY9Y+3kQZFB8iw7VGw2sevu+LX2rzB5uPt
+         o4aGGKqP7N8iIDTcmB2sIqTAWgF6EHQfjbfAyQq6fhU8F62RfB5uBnnkrqTJqCDpVwtv
+         jWl/Ee1gStp2GWsFMmqXfbBgq7hduGz4h8tgyS6zd11J3Vfdg2Sz7OLpvBa2C+P1XVDf
+         SCKGYTxPQm2yrnNgRhLNdfEDvTBEM3CiTPD71CH0TG6RyayrswN/FkNtEHiFSRl40SWy
+         x2VsxTTCkhlctkIntGeXP2AKzgWLPfTMmVTvuCBEYnvcBdPb5nlRB/k8C9nW6w9gGqUs
+         bA4Q==
+X-Forwarded-Encrypted: i=1; AL+hErHlUa7/PmeJ7cvEqQFL2aK5Wz/0XdRlWtYO81uFBBggS9D/N0cBewwSa9DMbv7x0+nCnBiHS+DtqMTqmV8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG7OpcvV52gk58MkiyhHb+qXuuU8EKWeOOu1cdLfELUkb4AvnNg
+	yJKNGmiNvWry4ZWZo9nOWRVVvpKKrCnv1kjZ/ZCdcfMxPQQovdozv+i6UMRezJtyQOAMC3l8VrO
+	Gcw==
+X-Received: from edgi7-n2.prod.google.com ([2002:a05:6402:a587:20b0:6bc:d7bd:b545])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6402:2420:b0:6b8:a2d3:afe
+ with SMTP id 4fb4d7f45d1cf-6c16db2d43amr2297805a12.40.1797017651935; Fri, 11
+ Dec 2026 11:34:11 -0800 (PST)
+Date: Fri, 11 Dec 2026 20:33:53 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,76 +77,128 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261208213637.147503-1-dcemin@nvidia.com>
-In-Reply-To: <20261208213637.147503-1-dcemin@nvidia.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 11 Dec 2026 20:32:52 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0jDbZK-Z9GNtMz3spJnHgk2fBfqsbDn+O6RwOgOcHYeng@mail.gmail.com>
-X-Gm-Features: Aa3M54pncpK1crdYed75_Ri0wuKYa-Q_zEvD4IMdAUa_A8_9GeQ15ZOMxixQqRs
-Message-ID: <CAJZ5v0jDbZK-Z9GNtMz3spJnHgk2fBfqsbDn+O6RwOgOcHYeng@mail.gmail.com>
-Subject: Re: [PATCH v2] ACPI: TAD: Check for a missing _GRT return object
-To: David Cemin <dcemin@nvidia.com>
-Cc: "Rafael J . Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
-	Mika Westerberg <mika.westerberg@linux.intel.com>, linux-acpi@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIACBQHGsC/32MSwqDMBQAryJZN5AXNdpcpbjI52mziKZJKgXx7
+ g1a6KLQ5QzMbCRhdJiIrDYScXXJLXMBuFTE3NU8IXW2MOGMCwB+pT4jDap4a+i0KiqM7bTpR+w
+ BSKlCxNG9juNtODni41nG+ZTfr6x+ryo4OvK+VS00Iygr1+P6t1lCdp5qIUTdaaYb3n0qrRJSs 3jvsqwYcGy0YYB1TYZ9fwMHsbNf+wAAAA==
+X-Change-Id: 20261129-mte-page-dc-gva-6cd7bc8fe811
+X-Mailer: b4 0.14.3
+Message-ID: <20261211-mte-page-dc-gva-v1-1-bd3ae7e5274d@google.com>
+Subject: [PATCH] arm64: Use DC GVA in mte_tag_pages()
+From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>, Ryan Roberts <ryan.roberts@arm.com>, 
+	David Hildenbrand <david@kernel.org>, Dev Jain <dev.jain@arm.com>, 
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	"=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 8, 2026 at 10:36=E2=80=AFPM David Cemin <dcemin@nvidia.com> wro=
-te:
->
-> acpi_evaluate_object() reports success for a method that completes
-> without returning anything, and leaves the output pointer NULL. Firmware
-> in the field has a _GRT implementation with one error path that falls
-> off the end of the method without a Return, and acpi_tad_evaluate_grt()
-> dereferences the NULL object:
->
->   ACPI Warning: \_SB.RTC._GRT: Missing expected return value
->   ACPI Warning: \_SB.RTC._GRT: Expected return object of type Buffer
->   Unable to handle kernel NULL pointer dereference at virtual address 000=
-0000000000000
->   pc : acpi_tad_evaluate_grt+0x90/0x130 [acpi_tad]
->   Call trace:
->    acpi_tad_evaluate_grt
->    acpi_tad_get_real_time
->    acpi_tad_rtc_read_time
->    rtc_read_time
->    rtc_initialize_alarm
->    __devm_rtc_register_device
->    acpi_tad_probe
->
-> Since the driver registers an RTC class device and the RTC core reads the
-> time at registration, this crashes at probe on every boot on such
-> firmware. Treat a missing return object like any other invalid result
-> and return -EIO.
->
-> Fixes: 3230b2b3c1ab ("ACPI: TAD: Add low-level support for real time capa=
-bility")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: David Cemin <dcemin@nvidia.com>
-> ---
-> v2: correct the Fixes tag. _GRT evaluation was added by 3230b2b3c1ab, not
->     by the initial driver commit. No code change.
-> v1: https://lore.kernel.org/r/20261208000205.1191421-1-dcemin@nvidia.com
->
->  drivers/acpi/acpi_tad.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/drivers/acpi/acpi_tad.c b/drivers/acpi/acpi_tad.c
-> index 5fcb0bee3710..981506df808c 100644
-> --- a/drivers/acpi/acpi_tad.c
-> +++ b/drivers/acpi/acpi_tad.c
-> @@ -135,7 +135,7 @@ static int acpi_tad_evaluate_grt(struct device *dev, =
-struct acpi_tad_rt *rt)
->         guard(mutex)(&acpi_tad_aml_lock);
->
->         status =3D acpi_evaluate_object(handle, "_GRT", NULL, &output);
-> -       if (ACPI_SUCCESS(status)) {
-> +       if (ACPI_SUCCESS(status) && output.pointer) {
->                 union acpi_object *out_obj;
->
->                 out_obj =3D output.pointer;
-> --
+On LITTLE CPUs, such as the Cortex-A510/A520, STGM doesn't seem to be as
+capable of taking advantage of the DSU as DC GVA. Other cores found in
+the Google Tensors G3 through G6, seem to treat STGM and DC GVA in very
+similar ways so the throughput is roughly similar.
 
-Applied as 7.5 material, thanks!
+With a micro-benchmark of single-page tag clearing on Cortex-A5xx, I
+measure a speedup (function return time, no DSB) in mte_tag_page() of
+~2.5-2.8x when caches are warm and, when cold, 1.35x on A510 (G3), ~7.1x
+on A520 (G4) and ~35x on A520 (G5). The massive gains come from the fact
+that the G5:A520 makes STGM miss on L1 access while DC GVA skips to L2.
+
+However, for related reasons, DC GVA on those cores is much more
+impacted by barriers than STGM. As (m)THP relies heavily on smp_wmb(),
+this change alone could have a negative impact on (m)THP faults. But
+since other changes are simultaneously removing those barriers, moving
+to DC GVA becomes a clear long-term win. And as the potential regression
+would only be temporary and only localised to those LITTLE cores, it
+should not be a big concern if we don't land them exactly at the same
+time.
+
+Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
+---
+Based on my MTE page-tagging API generalization [1] and optimization
+series [2].
+
+[1]: https://lore.kernel.org/r/20261201-mte-page-api-v1-0-5e38d19462ea@goog=
+le.com
+[2]: https://lore.kernel.org/r/20261201-mte-page-optim-v1-0-322b9e4096c7@go=
+ogle.com
+---
+ arch/arm64/include/asm/mte-tagging.h |  9 +++++++--
+ arch/arm64/lib/mte.S                 | 11 +++++++++++
+ 2 files changed, 18 insertions(+), 2 deletions(-)
+
+diff --git a/arch/arm64/include/asm/mte-tagging.h b/arch/arm64/include/asm/=
+mte-tagging.h
+index eb93e4c44db6..ab4966c5c130 100644
+--- a/arch/arm64/include/asm/mte-tagging.h
++++ b/arch/arm64/include/asm/mte-tagging.h
+@@ -14,12 +14,17 @@
+ #ifdef CONFIG_ARM64_MTE
+=20
+ void __mte_tag_pages(void *p, unsigned long n, u64 t);
++void __mte_tag_pages_dc(void *p, unsigned long n);
+ static __always_inline void mte_tag_pages(void *addr, unsigned long npages=
+,
+ 					  u8 tag)
+ {
+-	u64 tags =3D 0x1111111111111111ULL * tag;
++	if (alternative_has_cap_likely(ARM64_HAS_DC_ZVA)) {
++		__mte_tag_pages_dc(mte_tagged(addr, tag), npages);
++	} else {
++		u64 tags =3D 0x1111111111111111ULL * tag;
+=20
+-	__mte_tag_pages(addr, npages, tags);
++		__mte_tag_pages(addr, npages, tags);
++	}
+ }
+=20
+ void __mte_tag_clear_pages(void *p, unsigned long n, u64 t);
+diff --git a/arch/arm64/lib/mte.S b/arch/arm64/lib/mte.S
+index 962a8f4eb63c..87cb0a584d32 100644
+--- a/arch/arm64/lib/mte.S
++++ b/arch/arm64/lib/mte.S
+@@ -82,6 +82,17 @@ SYM_FUNC_START(__mte_tag_clear_pages)
+ 	blk_ops	stzgm, x2, x0, x1, x5, x6
+ SYM_FUNC_END(__mte_tag_clear_pages)
+=20
++/*
++ * Tag a page-aligned region (requires DCZID_EL0.DZP=3D0).
++ *	x0 - region start (pre-tagged)
++ *	x1 - number of pages
++ */
++	.p2align L1_CACHE_SHIFT
++SYM_FUNC_START(__mte_tag_pages_dc)
++	dczid_bs x5, x6
++	blk_ops	dc, gva, x0, x1, x5, x6
++SYM_FUNC_END(__mte_tag_pages_dc)
++
+ /*
+  * Tag a page-aligned region and clear its data (requires DCZID_EL0.DZP=3D=
+0).
+  *	x0 - region start (pre-tagged)
+
+---
+base-commit: 012e4bc01e339a65dc7c59181b5efb33b171d12c
+change-id: 20261129-mte-page-dc-gva-6cd7bc8fe811
+prerequisite-change-id: 20261129-mte-page-api-f285a514f1ad:v1
+prerequisite-patch-id: fc2943d14606f01e9594700b3b8e616a4e66d1d7
+prerequisite-patch-id: 87fc04e73de4eaf7d0d5ab4be5718e362dc47409
+prerequisite-patch-id: 0925d5cf3e744a9d6a71462a7198cfea73bb737c
+prerequisite-patch-id: 1ef6c57e30b209f30577f98d8e289e77977964ed
+prerequisite-change-id: 20261129-mte-page-optim-b66637b0b427:v1
+prerequisite-patch-id: fc2943d14606f01e9594700b3b8e616a4e66d1d7
+prerequisite-patch-id: 87fc04e73de4eaf7d0d5ab4be5718e362dc47409
+prerequisite-patch-id: 0925d5cf3e744a9d6a71462a7198cfea73bb737c
+prerequisite-patch-id: 1ef6c57e30b209f30577f98d8e289e77977964ed
+prerequisite-patch-id: 429ddcdee40c7bbd954664faf66c72fb6a7071bb
+prerequisite-patch-id: d0607f6db21f1a290461d2440f515f7c28df9a9e
+prerequisite-patch-id: 58470186d0c9609700a5ff0ef8ef397be802551b
+prerequisite-patch-id: 9d25231eff140870244e266e5bf1e88e05f297d5
+prerequisite-patch-id: 3f8f449fe1a08fba695871ac6e501a24e3dc3a32
+
+Best regards,
+--=20
+Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
+
