@@ -1,83 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796949192;
-	b=yCsHxRWFqTVGZkVsrdD0N3FPdyMs6NzwqSS9uG3zU8uXVeKUgoWvYOoBeV+QhB+um4ie
-	 Tu1dJK5ri1hur+HyTaCCUsYvFee61OxvDZwcQQZsrANmkfCMIPX6Ntr7Xa02KJ6SybbGC
-	 ki2LXBRIBejdKCDgNcXrgTtDDMjaD334W3J8RZ5X/b7jiwPdCME+hezOK/rS5Kby2OqjS
-	 UIF7XCgNJpFliIBsBnHWrxu0LQa4/4fLcgL7TCasTh6/FyR8erKfXs11QGU5UOe6BKFVw
-	 fWjyvEqT1P+rkyFkzYxDDPjoUe8cy0VkTHUK00s/Nae9+N1JBYcBvXU1rxSn1GnOh6A==
+	t=1796949364;
+	b=Ei591pCWzd1WBldoXGDBiYTEk8mCt22+tQQdVC2cr4GyiLFJ/sihaMm7j14QLO1cNJZQ
+	 Nfd4G039X0vfek2dl/7Tln9J1yo8mrkcFnMvSASfh1sFa7gmWxSGea4xrOLoaiqDsfgUa
+	 4RAwKlxdj2LlHKCWIJFpW3MqTjMjVG9zqrNwFJRiZRXcNbf/R0QhyvJOLkFleKSGyOtE0
+	 Dg9GAO/N430soiAC960U53MvYGrCWy0zQ0B9aZ/qzeFjDXGdVw1i9F57CSCnYdqfBSFnK
+	 d4NQqF4GlEzE9GXv0egqzp4p6VKTL2Ag1O25oLCgU3jTZ7sazT2I8xcI+/5z79g4j7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796949192;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=RcD5+vVtxrQZot7sS6Xi4xqqIRZaRNzaA8JmyvMoScY=;
-	b=pj8+X75quv3oxTPYvWnnAI8x6TQSYk3lFiMYN/SibIBAP5GW/41qWQ0rqYS2ke5rh1zJ
-	 BurMKIcISaplS/w4LH1RAAJLv/+hu27TtbbZX15mDh67fgBHaXZMwdJuldsk+uo97skiR
-	 5Pjm2CYy9vftKKkaShMzmTalmPjCgMaByUkYLjLppTmptk3bPtFS0TDAD5xdQWCEPr7Wv
-	 ESs8ry8DBObjUItV0ntR4sRIgwgq/XEvAiJ4FKfVwA7a/tDyZdnaf04qGtRJ5yYGgG++9
-	 Z1eYTULm06bvYNsjNHiVBgwNUC16xjisaDcxcA/btE/S3BYGTIl0IjiF6ma2MBFaqWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796949364;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=VBja5nAdqvuSBgNfJ/wco/lv56BmQLegVoujRJPKhBU=;
+	b=GEJpe4xGXIwGd1hb1r15xGfO9N+bGUAxrcZV9V5s1naZOAunlcnhfDXrU8NAD1o+BeiP
+	 E5GRAf/xR9m2ox2s9ZC/6relw67rLj7rdEg/j6Vt4rttNpgNuXOcJVHlblxCH692JmGmp
+	 /poykDsX2mhbOdThaPiFfH3d6FczD872tUEeAY0a9EN9Y2ya0yKA1I6mliV45+XgqOT+l
+	 8qiLdmYqrQ0aq5rmmTheMjA36munmmxhVxQPO/mcEcWzf8BOyH23V1Iflqw7QU9SPd8+o
+	 VYGgSiMRnfmJIHUYzvaKa/BbFJ/MvbYlwpn4vnq6DWv/UEsFJaa3wMRotWAAm52l1Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="FW1/EBx3";
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L5O1DZNf;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61961606A31A;
-	Fri, 11 Dec 2026 00:33:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61961606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA6B6606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 00:36:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA6B6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FW1/EBx3
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L5O1DZNf
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f03f3631b2so580955ad.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:36:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796949191; x=1828485191;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=RcD5+vVtxrQZot7sS6Xi4xqqIRZaRNzaA8JmyvMoScY=;
-  b=FW1/EBx38RHV4N5WTOEipo8DCFF6XGnqVgxbw0kDBnZ/mi5z/o1RWLXn
-   S7RJOPNyCYvdjM8uQEqY8bP0/s6MIJYJZqpa9pPwZyfoM4tqTA1OWFqKK
-   pzSU9n7IXRaaIysVXgD+Wl4fEjRW5n0pyHOaTTR9zVpzL/WmiCYcmMkRj
-   yLE9642iNYC9to+pisSMebMU0qAygh0yTzNr5MNqTlzqVA7jPBhp+tEJV
-   m0uhHUs9W4BrbLH0AuHCUfy472xeFs8fZ7wqgsn8jaYWCU2TsyEYSL06Z
-   VKp8XbbW0dH1PRyy1oY2l0Nkql5HK3PU/7Q+RYvGSGGvSRseN6y28CEy0
-   g==;
-X-CSE-ConnectionGUID: b0UtgKx+Q6G5u7pAug5GaA==
-X-CSE-MsgGUID: Vebyge9sRc+2JXAzl1ttkQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5880389"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5880389"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 16:33:10 -0800
-X-CSE-ConnectionGUID: Aclo50LJSaS8JIVHMC1Zmw==
-X-CSE-MsgGUID: DkSJ+R2tTUiTCO/dpGOz9w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="17373061"
-Received: from emr-371.sh.intel.com ([10.112.106.129])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 16:33:08 -0800
-From: Baoli Zhang <baoli.zhang@linux.intel.com>
-To: jv@jvosburgh.net,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com
-Cc: gregkh@linuxfoundation.org,
-	jamie.iles@oss.qualcomm.com,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Baoli Zhang <baoli.zhang@linux.intel.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Simon Horman <horms@kernel.org>
-Subject: [PATCH net v2] bonding: fix use-after-free in slave_kobj_release()
-Date: Fri, 11 Dec 2026 08:33:02 +0800
-Message-ID: <20261211003302.3934147-1-baoli.zhang@linux.intel.com>
-X-Mailer: git-send-email 2.43.0
+        d=gmail.com; s=20260707; t=1796949363; x=1797554163; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VBja5nAdqvuSBgNfJ/wco/lv56BmQLegVoujRJPKhBU=;
+        b=L5O1DZNfnOZM6MMlGDX1dlQ0CwDN22lmfy2XFOibIGpF0DophneIBjiqyzYGdro5TZ
+         UtTPyyufZqkDOO7uQ+7KSMOTh7wJUMmevXL7r1bKWv9eCStoEiPfW4M6bl6VNk7Hjmqf
+         1AGzJhqGe6bcUkCSDwIREgU8ZnNWuikZm3KPYpwPtVjOHaoGNy5ggegxilsMSTo9HB8x
+         AXIZvKISEz3vuBpYaeEE67ZFni491VKzaHJV7O5s861v9bMU03TYc7Akj0tVEYWb0XJr
+         L9NxL9QjLvRZ6X+s7a4IHshuby598povsaABWBcpBskbY6gPlk//wZsyadEy+85pDL5M
+         Z2KQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796949363; x=1797554163;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VBja5nAdqvuSBgNfJ/wco/lv56BmQLegVoujRJPKhBU=;
+        b=b12rXdKfMcxT5iCKww2okC4yYN8xxdXX3m+u1D06+JJSjH2CCflN7vwEJ+2/1Ea8Fm
+         sozD2jOvedtizQGN8Y9gVcqm5bACMRBEROTcKD8IrVIgZWnuzI+4TreH2Ydry69SG4YK
+         TnoE2uvAAA3M4gQNBlTOv/Cs0/BbrF6WXjfRGW8+XRlaiYZ6L5Rb2mTCl22j7U5aeSyZ
+         ai0i6E7VTD9ZtPMFQt4jkDJ51AceOhgS1tKM0IPX4wNjGD66Ywa0D3cJwDk2jYzEuqhM
+         8FaTlch6o4hPDdM4jL/1K8QqVW7CPHfleGG0x+n8dERlSWcTe4DyB9QXxD1VVcfrinNg
+         J1rg==
+X-Forwarded-Encrypted: i=1; AL+hErH8PkbmIUNa4Twq2f/TqcA6Ka6uyfgMdU7hP5KVXaIiQwzgVvnROwBvMDFhMfKrNKXkMp82JeIPS/69DaM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHUROaJkAycecXK2ULbxE0mBKFwjbOzbIIhyd/vwJw/hAriJ6kb
+	ig6NQX4PzmNSXc7aJA9BpUgD00qlEW8cxOUpvKt8niCaHwMp3gXTHTC9
+X-Gm-Gg: AZFdTZfMH6+urN/2ZaKyy9g69dsrZwKocHTrDm/uhEoRs6thFkE9/XVFcqBNzyg92fs
+	5Jxeb1NWS4Q/JndctxtBvbHqr+e4DZ4nuVJhws/Nr+lTBTSjzcRk+oLiUfeZjFQGbiTRG1NJT0Y
+	a8Eqqt6KM5A3E75Wc5O6SCJWoA4OGWlL5qVWs0O7G4vYcnV8X2vM3ujZZOkeSf41A9YE6OhQvu8
+	qgJxiOeRhVPK7YzfRDKLFW7bHAiJNwbGmiLlcZtyFC95Fgegyd7ufbLG46KjC1uHvtnBu5A3Kom
+	oIlvqWO2HJGBS5F3I0r4TB4RMDtb0SF1UpIVl92V0k5dH869TQc9MslTXs5ly2bde82k0dYV+mZ
+	vparKIakTiv/rNNg1TBr34MkqKEWurZCTcf+gg//6aFzdGQoluimKePc+NR8QusawJYcYAdpVmC
+	avXdbpKTO2//sPdrplIEVIXQIQo61K9O1S6HLEyINJqdC5U/Qw9EEk4RFzd0QVApKubaMOwWOYd
+	EY31ZfCVmRMXe7cbHPW45CN0dPEJUB7xGstMqscPpJKTTuvCkI5cZH1lTtD5Zh0RzNTGORP7Yq4
+	W1MGUIJC1dRg1OsdBmaVA25/BmgR/3zKbVXL4akCeIVvO6NhoubbclscHfOcGX3uw0JgZQtiW5o
+	HhAOp
+X-Received: by 2002:a17:903:120b:b0:2ed:1b26:2bf5 with SMTP id d9443c01a7336-2f47ba082cdmr9454785ad.44.1796949363221;
+        Thu, 10 Dec 2026 16:36:03 -0800 (PST)
+Received: from [172.19.1.51] (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d990e57sm3495665ad.33.2026.12.10.16.35.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 16:36:02 -0800 (PST)
+Message-ID: <a61cd138-8f71-481d-afe8-fe17357e7342@gmail.com>
+Date: Fri, 11 Dec 2026 08:35:58 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,65 +93,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 2/2] dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
+To: Markus Elfring <Markus.Elfring@web.de>, dmaengine@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-hardening@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, Conor Dooley <conor+dt@kernel.org>,
+ Frank Li <Frank.Li@kernel.org>, "Gustavo A. R. Silva"
+ <gustavoars@kernel.org>, Jacky Huang <ychuang3@nuvoton.com>,
+ Kees Cook <kees@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Rob Herring <robh@kernel.org>, Vinod Koul <vkoul@kernel.org>
+Cc: Shan-Chun Hung <schung@nuvoton.com>, LKML <linux-kernel@vger.kernel.org>
+References: <20261210000342.1841100-3-shanchun1218@gmail.com>
+ <795c41c6-03a1-4cf8-9de7-4caffe07ea33@web.de>
+Content-Language: en-US
+From: Shan-Chun Hung <shanchun1218@gmail.com>
+In-Reply-To: <795c41c6-03a1-4cf8-9de7-4caffe07ea33@web.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-slave_kobj_release() dereferences slave->bond to check for 802.3ad mode
-before freeing ad_info. The slave kobject's parent is the slave device,
-not the bond, so the bond may already be gone when the release runs.
+Hi Markus,
 
-Normally the last reference is put while the bond is still alive, but
-with CONFIG_DEBUG_KOBJECT_RELEASE the release is deferred and the bond
-can be freed first:
+Thanks for the review.
 
-  BUG: KASAN: slab-use-after-free in slave_kobj_release+0xe8/0x100 [bonding]
-  Read of size 4 at addr ffff888112c99118 by task kworker/9:1/60681
-  Workqueue: events kobject_delayed_cleanup
-  ...
-  Freed by task 60681:
-   kvfree+0x31/0x40
-   netdev_release+0x8b/0xc0
-   device_release+0xdf/0x2a0
-   kobject_delayed_cleanup+0x148/0x520
+On 12/10/2026 5:20 PM, Markus Elfring wrote:
+> …
+>> +++ b/drivers/dma/ma35d1-pdma.c
+>> @@ -0,0 +1,685 @@
+> …
+>> +/* PDMA registers */
+>> +#define PDMA_DSCT_CTL		0x000
+>> +#define PDMA_DSCT_SA		0x004
+>> +#define PDMA_DSCT_DA		0x008
+>> +#define PDMA_DSCT_NEXT		0x00c
+> …
+> 
+> Would any enumerations become helpful for such constant values?
+> 
+> Regards,
+> Markus
 
-ad_info is only allocated in 802.3ad mode and is NULL otherwise, since
-the slave is allocated with kzalloc(), and the mode cannot be changed
-while the bond has slaves. Drop the mode check and free ad_info
-unconditionally.
+Thanks, I will use an enumeration for the per-channel descriptor 
+registers (PDMA_DSCT_*) in the next version.
 
-Fixes: b9ad3e9f5a7a ("bonding: wait for sysfs kobject destruction before freeing struct slave")
-Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: Simon Horman <horms@kernel.org>
----
-v2:
-  - Collect Reviewed-by tags from Jiayuan Chen and Simon Horman
-  - Cc Greg Kroah-Hartman, who reviewed the commit named in Fixes
-  - No code change
-v1: https://lore.kernel.org/netdev/20261120130814.2131659-1-baoli.zhang@linux.intel.com/
-
- drivers/net/bonding/bond_main.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index 042d7c75548fa..ef4b024fa8611 100644
---- a/drivers/net/bonding/bond_main.c
-+++ b/drivers/net/bonding/bond_main.c
-@@ -1732,11 +1732,10 @@ static void bond_upper_dev_unlink(struct bonding *bond, struct slave *slave)
- static void slave_kobj_release(struct kobject *kobj)
- {
- 	struct slave *slave = to_slave(kobj);
--	struct bonding *bond = bond_get_bond_by_slave(slave);
- 
- 	cancel_delayed_work_sync(&slave->notify_work);
--	if (BOND_MODE(bond) == BOND_MODE_8023AD)
--		kfree(SLAVE_AD_INFO(slave));
-+	/* ad_info is only allocated in 802.3ad mode, NULL otherwise */
-+	kfree(SLAVE_AD_INFO(slave));
- 
- 	kfree(slave);
- }
-
-base-commit: 08d0d57c8b4e3bb880f959d2ef94c67d4cce8a40
--- 
-2.43.0
-
+Regards,
+Shan-Chun
