@@ -1,116 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796962689;
-	b=G3sxwrxFBFK7C61w8DC2VYTPhNKrKfXVp4Y9SzKgFxLFlzE+xb5U/NT6VhUVj+1+YzfC
-	 5mZeHPtXpw/FZZIw9kurMJDi00n9r3eeqt6Nt3uNTvrr6WFWh4beULQ1+BVaFCYCKrxrM
-	 tlyMOx+h87VCkAM6LpBiQBzsoxCS+QHtfAFDAcwf2N8LMI4gkNtA5JDkvPuhLx7RnUY9S
-	 OCBhncYPdk25zFbmBD+htyaRrAfu7w6JPAOTMLSXWcyPF74iZ29+/8/IJxVJBVpeMm383
-	 izVoLqnMuMzAObKvAjS+77SssOwD58Azo6hH0KJJedADx/iyDNAhvKNLgjx3pYIxWWQ==
+	t=1796962775;
+	b=Gd1x+L539R97gABFx102SENKvyU1o3QZoBKRKs02HoC+YER7mi2mGJucG9NqQR9/RPau
+	 LddVO54jRAHbXFLfK/eSqze0/dcTzwh8MfbK0VNQ/j3aTs5DifHjp9qSLYsyySLMyDErK
+	 TwgHOhYOnlG8v1IA2a9JyiFn/4wKIE3b2xgtPKTZ4MBtHCfsecQQYy8I0UAa5d8a2mCN4
+	 c77/gPi+BQar32SwIz7dZueU8hmKeUs/2CdhZqH17YYohGxP+s3lENla+3SOaKG320m6G
+	 b4EmC+3kA4JKeDTSz70t1MYPr4uC02hH4/pC3ZqW8/lyItPS4ZyxVHN948NUBNMWKSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796962689;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=duIPwc5EpkkHpss7Cwzm0fEH3lKsD7Gp31weqOw3X7Q=;
-	b=XcDLLrjieD5In/X9Th+C6elrrQtacReul31Z6Wfh9P3j804TxzmggwTBROHNUg+2WZn7
-	 wx7YkDUO6HqmJJMo75PcaMiPieYpiphGIycCMf8BpE+6fbpY+SMKTCqBbVJnkfBGSOM6O
-	 Cd1Z8NJ1k0DrASCPMeHkCaR/E4EW5JpL4O4YCuN/MKHSauU/7c8zOIKAFPiGOUwdmKRnQ
-	 vgMXEIxOq6bQQptGZ0XBXShglwxsgPwOtctoex5xQB/C5TmefpMGPshPu2RaFWq5ULmWA
-	 IMSzXaQowvjHA1/04iLl0/hp+aDpMzLL3oL0QS6O7jxZbp29niVThLWTkhwPOQgsluA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796962775;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=2Qbfw7HRLTlCYaXrqwyM5qB0Yrw9eQHJElJo8GscdXM=;
+	b=WY0UGprtu8aFLIhnElBYvl+tOQ+5esew0rc4xobJNYoJ8UqCmisueZKD+7QpAvx3AnFW
+	 tNT+ZHnVGynl9vihyWGa0s+SZGg+plh1DzSVpshPdi0/1qu7/Kz7AuGI+gg1JWsLh7ixl
+	 dFzRDwUZSqQ09WkdM63LY+vaITYVOpbkAzXqaZuUzgmwaL7wjBIMkkeyOIfni9fTYVS8R
+	 vBrWGzaFEWiHNO+MOFra1tk3wVMLSWVre+BPCWwFdwPNmZNZ+T+lQy5d2NqzWb5pMgFMu
+	 lQhykbMyZeAXRFQhsolgofHZwQzE0Pbz992to/AKMXGMByla7Cea1bkMMAf44/EZAJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=amiNVFrc;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=InmAtOBj;
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F918606A31A;
-	Fri, 11 Dec 2026 04:18:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F918606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD700606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:19:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD700606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=amiNVFrc
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 8620340E00B8;
-	Fri, 11 Dec 2026 04:18:06 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id sRQZXi7qWja9; Fri, 11 Dec 2026 04:18:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796962684; bh=duIPwc5EpkkHpss7Cwzm0fEH3lKsD7Gp31weqOw3X7Q=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=amiNVFrcU4vOHNyuKyHDf7CJ4ZlLNYrhSQ56nVdn1JBdIqqNrkMUe2HqfnAGhPtL8
-	 OGRq0DEOtmpKPnH5MSnwS2jtbkNxNGKwynuqIw/Bi+gQ0H161yZcUeiHKQwzkytKrU
-	 EPS5LAhLglN+2fKhgIu24OdsGE7ezdgLZDYZ02jkXVw0AVCrEHTFN2IbdKjzcAkUga
-	 W8kF2TBAQxo5U4WrnQS3AR42+xJV8dl+q/TTj/RUVGIaBUq7zzm5NOQjamuaJKPgCP
-	 jcgqBdiS8eCxRbjq58uSLVLK16Ckcb40wW/2jUXn/lZFDhiGOYM6jOPyCcYlle+MwX
-	 4hlShW4LTdS9IHWIZpqF7OMzHkE20JFdtZd3A7goI+xiiA20A6Zhdjtrkk4p5ru1gg
-	 1qqmbBdLVbJhh0Xzfyke0PZXk+MgIc+U7hPB4QMwxL1o9sLcKMfrQVIMfw985gUL6l
-	 FKS7h9HJ95g1JIrCTkrlRm+U+vv3qSKpWJUabquVS+09F03G55beR34FIBgZPnQ30b
-	 BOPynvoBcUZVCh0cqnmTTDeo/mOqUaq9qsyt3IJsursbOi/mw50lPkwDYooXrk001v
-	 B3lfyC6upxfeE7Sn125EmAkG7rhhKR2u6+WK8iebbuO9RssDxLk4HnJyUuHTSYJB9D
-	 cisZDjkqn/4y2YRpsyWzWgSA=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 5BDF640E0219;
-	Fri, 11 Dec 2026 04:17:02 +0000 (UTC)
-Date: Thu, 10 Dec 2026 20:16:59 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Chris Down <chris@chrisdown.name>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <20261211041659.GIaxt5O1ddU36UjoUz@fat_crate.local>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
- <20261210092313.78d1a4a0@gandalf.local.home>
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=InmAtOBj
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce14f644f55so250787a12.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:19:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796962774; x=1797567574; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=2Qbfw7HRLTlCYaXrqwyM5qB0Yrw9eQHJElJo8GscdXM=;
+        b=InmAtOBjVEDGfRBq4P3MQFk24F4EAIni1To0soKPKIhPlH2YHU3esLiIM2OxDrwgcr
+         BNOW9mCaVmy4SMCiSROcIDiqi4Yl3/ljX1qZMC4cwl3/9lThmAz8IFOSx9SH4LOGbW9N
+         O2eA9ckI7uoXQLF+QAFiwl26pU/WAuYSvbEJM=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796962774; x=1797567574;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=2Qbfw7HRLTlCYaXrqwyM5qB0Yrw9eQHJElJo8GscdXM=;
+        b=0POStigMtffHkXhPzZcyus4wZMcEsHpc2QrS1riUjBNJpIzqZVrdkCZAhEjaBNdIBr
+         iwxrKJwoz5QxEg3Y4UPc2qTwbXvgy7IA28R5YAz/4pAzQ0WFkl4UKVnq6JiC8XJKxPDY
+         t8trllQABxJgtTmh/cf/ZVfh0wL/2yk7dheqRYACcO0EmUG+XNIokLwObbRAEC7BVyo8
+         /mV7DWuAIzhnWB21NePbcWhQUQlppuXiyjsAO8SyoK1/lc/L7AnbkaAPLCfWOF8krrM/
+         bjM34ztRpd3n1pqiY16GyivrvbS6ak3aGyHuGtRr9GMDWeFf+aiZl5eyEg4BZ8XDt2LD
+         E9Uw==
+X-Forwarded-Encrypted: i=1; AL+hErGecXonU7RXG3kLXvZMbyNlNkrWDsyd8ubXI8lh8gWe2f1FH25eNz0RRo/VY9TnlmbQeNMInkynvSf3X4s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9RSGK72c98505rFZlHZXjthi5FoCuGBv3PUfuxKQX6k6YZGcN5
+	Z6WLUariqXPc03VvSg4k/GMhASPneWsjCIPEl6QzK7s67evxjTc/5VywqBLA59ICZw==
+X-Gm-Gg: AZFdTZeM/cPejnjTp1tM+2TVI8PJMWfzknFcdu/VLl2xG04a7/UgB2sh+VabnxmWvYT
+	WxC7NC4cpxvsnwB+kk6Na5duz4JHmoul05XQAJDnSM7gtoQ/Mx79zznosGygWk5sgjIaN66X72W
+	O8xGrDj95eOxn/mZIgPFPuSh+jrB+SPnPNsWVNrTtSl+2Es0md4e5QKiKQE5VQuf8K87bD3xXtP
+	TNYmYFEuW4+b5CxqX8MnLt7VT4Mkx/YxK0qr0nPDUBw+C8lctnbbuyLNHsl3MwZiCFWy4/SR55R
+	GtCeeZhBYQj3KZWLG3Di43KhFg+URq1y7CLNSMH45Ri/mtww/nrZAoccv1ZQlPBBIukBEaCuE1Q
+	WX/QfjamjCiEvKyyj64qKkbk05G6VFClq5G9slMfBFz5ZCqcg2aKd4tpOh//UXPZ2RJW2XCP9+/
+	lqDipXbIJbw+28XCub+q3yo3kO/GIGtzIf8UOVXCdWkgaNo9pZziBPJ83oz3s9VWi1a1eOfk7Z5
+	3ZjVtHFUuVDlD7sfRDXO3V04hgeYGDmvmYEEbSMdkuRzBsV0C+8crQjQ5AqJWS8+W2dBHV6V/I3
+	Mq5Hdx1NsWXBKKjRP2XkX0KmTnSG8qluxiN2QX3FzUg7zvTE67/g1BmHdh1WaR6kvT+IP+aW8pr
+	BDGKngrxHqds1Dmltdr8cDA==
+X-Received: by 2002:a05:6a20:4306:b0:3fa:63d2:4aa6 with SMTP id adf61e73a8af0-41f3218a021mr1450463637.36.1796962774130;
+        Thu, 10 Dec 2026 20:19:34 -0800 (PST)
+Received: from fshao-cloudtop.c.googlers.com (123.142.199.104.bc.googleusercontent.com. [104.199.142.123])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195c871d3sm579141a12.19.2026.12.10.20.19.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 20:19:33 -0800 (PST)
+From: Fei Shao <fshao@chromium.org>
+Date: Fri, 11 Dec 2026 12:19:17 +0800
+Subject: [PATCH] spi: mt65xx: Use per-CPU dev_pm_qos instead of global
+ cpu_latency_qos
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,75 +89,267 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261210092313.78d1a4a0@gandalf.local.home>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-b4-spi-mt65xx-per-cpu-qos-v1-1-5f075d6ff1ae@chromium.org>
+X-B4-Tracking: v=1; b=H4sIAMR5G2sC/yXMQQqDMBBA0avIrB0wwWrxKsVFEsc6BTXNRAmId
+ 2+0y7f4/wChwCTQFQcE2ll4XTJUWYCbzPIm5CEbdKUbpasn2hrFM86xeaSEngI6v+F3FXS6Vsa
+ asR0sQe59oJHT/X71f8tmP+TiNYTz/AFkXjMgfQAAAA==
+X-Change-ID: 20261208-b4-spi-mt65xx-per-cpu-qos-c241abaf7dbe
+To: Mark Brown <broonie@kernel.org>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Leilk Liu <leilk.liu@mediatek.com>, linux-spi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Fei Shao <fshao@chromium.org>
+X-Mailer: b4 0.16.0
 
-On Thu, Dec 10, 2026 at 09:23:13AM -0500, Steven Rostedt wrote:
-> Yep. But it does help in the review workload for me. When I see sashiko
-> responses to new patches, I'll read them before reading the patch to make
-> sure that sashiko's reviews are not bogus, and let the author know if they
-> are. But if sashiko's reviews are fine, I just wait for another version
-> before even looking at the patches. I'll read the change log to see if the
-> work is useful or not, so the author doesn't do too much work fixing
-> sashiko issues when I'll nak it anyway ;-)
+Commit 632556d5799a ("spi: mt65xx: add PM QoS support") toggles a global
+cpu_latency_qos request around every SPI message. Each limit change
+triggers wake_up_all_idle_cpus(), sending reschedule IPIs to every idle
+CPU twice per message. Under periodic SPI traffic, this keeps other CPUs
+out of deeper idle states and wastes power.
 
-Yap, same here. I do like Sashiko's reviews, even if they're wrong. Because
-people need to explain why they're wrong. Either way, it asks good questions
-which hopefully makes the author reflect on their code.
+Switch to per-CPU DEV_PM_QOS_RESUME_LATENCY requests and update only the
+CPU(s) handling the SPI controller IRQ. Updating a per-CPU request
+constrains idle-state selection without waking other idle CPUs. Save the
+constrained cpumask per transfer so the same CPUs are cleared even if
+IRQ affinity changes mid-transfer.
 
-We have an internal Sashiko instance which lets people talk to it and do
-a back'n'forth with it until the patches are ready for human review. I'd like
-to have that for LKML too so that we don't need to pay attention to early
-submissions, where the silly stuff still needs cleaning up.
+Also clear the constraint on exit from mtk_spi_mem_exec_op(), which
+calls mtk_spi_hw_init() without running mtk_spi_unprepare_message().
 
-> Agreed, but I've been of the mind set that the human looks at the code
-> *after* AI has finished the review. A human should look at the AI comments
-> to make sure they are not bogus, but when the AI has comments, that patch
-> falls to the bottom of my priority list until those comments are addressed.
+Fixes: 632556d5799a ("spi: mt65xx: add PM QoS support")
+Signed-off-by: Fei Shao <fshao@chromium.org>
+---
+ drivers/spi/spi-mt65xx.c | 118 +++++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 109 insertions(+), 9 deletions(-)
 
-Agreed. That's what I try to do too. I ask people to address the comments by
-either working them in if they agree or saying why they don't agree. And if
-you do that, you've pretty much taken care of review feedback.
+diff --git a/drivers/spi/spi-mt65xx.c b/drivers/spi/spi-mt65xx.c
+index 850b3f8a9a0b..9a80363f8194 100644
+--- a/drivers/spi/spi-mt65xx.c
++++ b/drivers/spi/spi-mt65xx.c
+@@ -5,11 +5,14 @@
+  */
+ 
+ #include <linux/clk.h>
++#include <linux/cpu.h>
++#include <linux/cpumask.h>
+ #include <linux/device.h>
+ #include <linux/err.h>
+ #include <linux/interrupt.h>
+ #include <linux/io.h>
+ #include <linux/ioport.h>
++#include <linux/irq.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/gpio/consumer.h>
+@@ -112,6 +115,8 @@
+ #define DMA_ADDR_EXT_BITS		(36)
+ #define DMA_ADDR_DEF_BITS		(32)
+ 
++#define MTK_SPI_CPU_LATENCY_US		500
++
+ /**
+  * struct mtk_spi_compatible - device data structure
+  * @need_pad_sel:	Enable pad (pins) selection in SPI controller
+@@ -148,7 +153,9 @@ struct mtk_spi_compatible {
+  * @tx_sgl_len:		Size of TX DMA transfer
+  * @rx_sgl_len:		Size of RX DMA transfer
+  * @dev_comp:		Device data structure
+- * @qos_request:	QoS request
++ * @irq:		SPI controller IRQ number
++ * @cpu_qos_req:	Resume latency requests, one per possible CPU
++ * @qos_cpumask:	CPUs with an active resume latency constraint
+  * @spi_clk_hz:		Current SPI clock in Hz
+  * @spimem_done:	SPI-MEM operation completion
+  * @use_spimem:		Enables SPI-MEM
+@@ -168,7 +175,9 @@ struct mtk_spi {
+ 	struct scatterlist *tx_sgl, *rx_sgl;
+ 	u32 tx_sgl_len, rx_sgl_len;
+ 	const struct mtk_spi_compatible *dev_comp;
+-	struct pm_qos_request qos_request;
++	int irq;
++	struct dev_pm_qos_request *cpu_qos_req;
++	cpumask_var_t qos_cpumask;
+ 	u32 spi_clk_hz;
+ 	struct completion spimem_done;
+ 	bool use_spimem;
+@@ -362,6 +371,93 @@ static int mtk_spi_set_hw_cs_timing(struct spi_device *spi)
+ 	return 0;
+ }
+ 
++/*
++ * Constrain only the SPI IRQ target CPU(s) via per-CPU dev_pm_qos; global
++ * cpu_latency_qos wakes all idle CPUs on every update.
++ */
++static void mtk_spi_update_cpu_latency(struct mtk_spi *mdata, s32 latency_us)
++{
++	int cpu;
++
++	for_each_cpu(cpu, mdata->qos_cpumask) {
++		struct dev_pm_qos_request *req = &mdata->cpu_qos_req[cpu];
++
++		if (dev_pm_qos_request_active(req))
++			dev_pm_qos_update_request(req, latency_us);
++	}
++}
++
++static void mtk_spi_set_cpu_latency(struct mtk_spi *mdata)
++{
++	const struct cpumask *mask;
++
++	mask = irq_get_effective_affinity_mask(mdata->irq);
++	if (!mask || cpumask_empty(mask))
++		mask = irq_get_affinity_mask(mdata->irq);
++	if (!mask || cpumask_empty(mask))
++		mask = cpu_possible_mask;
++
++	/*
++	 * Snapshot the target CPUs so clearing releases the same set even if
++	 * IRQ affinity changes mid-transfer.
++	 */
++	cpumask_and(mdata->qos_cpumask, mask, cpu_possible_mask);
++	mtk_spi_update_cpu_latency(mdata, MTK_SPI_CPU_LATENCY_US);
++}
++
++static void mtk_spi_clear_cpu_latency(struct mtk_spi *mdata)
++{
++	mtk_spi_update_cpu_latency(mdata, PM_QOS_RESUME_LATENCY_NO_CONSTRAINT);
++	cpumask_clear(mdata->qos_cpumask);
++}
++
++static void mtk_spi_remove_cpu_latency(void *data)
++{
++	struct mtk_spi *mdata = data;
++	int cpu;
++
++	for_each_possible_cpu(cpu) {
++		struct dev_pm_qos_request *req = &mdata->cpu_qos_req[cpu];
++
++		if (dev_pm_qos_request_active(req))
++			dev_pm_qos_remove_request(req);
++	}
++
++	free_cpumask_var(mdata->qos_cpumask);
++}
++
++static int mtk_spi_add_cpu_latency(struct device *dev, struct mtk_spi *mdata)
++{
++	int cpu, ret;
++
++	mdata->cpu_qos_req = devm_kzalloc_objs(dev, *mdata->cpu_qos_req,
++					       nr_cpu_ids);
++	if (!mdata->cpu_qos_req)
++		return -ENOMEM;
++
++	if (!zalloc_cpumask_var(&mdata->qos_cpumask, GFP_KERNEL))
++		return -ENOMEM;
++
++	ret = devm_add_action_or_reset(dev, mtk_spi_remove_cpu_latency, mdata);
++	if (ret)
++		return ret;
++
++	for_each_possible_cpu(cpu) {
++		struct device *cpu_dev = get_cpu_device(cpu);
++
++		if (!cpu_dev)
++			continue;
++
++		ret = dev_pm_qos_add_request(cpu_dev, &mdata->cpu_qos_req[cpu],
++					     DEV_PM_QOS_RESUME_LATENCY,
++					     PM_QOS_RESUME_LATENCY_NO_CONSTRAINT);
++		if (ret < 0)
++			return ret;
++	}
++
++	return 0;
++}
++
+ static int mtk_spi_hw_init(struct spi_controller *host,
+ 			   struct spi_device *spi)
+ {
+@@ -370,7 +466,6 @@ static int mtk_spi_hw_init(struct spi_controller *host,
+ 	struct mtk_chip_config *chip_config = spi->controller_data;
+ 	struct mtk_spi *mdata = spi_controller_get_devdata(host);
+ 
+-	cpu_latency_qos_update_request(&mdata->qos_request, 500);
+ 	cpha = spi->mode & SPI_CPHA ? 1 : 0;
+ 	cpol = spi->mode & SPI_CPOL ? 1 : 0;
+ 
+@@ -465,6 +560,7 @@ static int mtk_spi_hw_init(struct spi_controller *host,
+ 
+ 	/* set hw cs timing */
+ 	mtk_spi_set_hw_cs_timing(spi);
++	mtk_spi_set_cpu_latency(mdata);
+ 	return 0;
+ }
+ 
+@@ -479,7 +575,7 @@ static int mtk_spi_unprepare_message(struct spi_controller *host,
+ {
+ 	struct mtk_spi *mdata = spi_controller_get_devdata(host);
+ 
+-	cpu_latency_qos_update_request(&mdata->qos_request, PM_QOS_DEFAULT_VALUE);
++	mtk_spi_clear_cpu_latency(mdata);
+ 	return 0;
+ }
+ 
+@@ -1066,8 +1162,8 @@ static int mtk_spi_mem_exec_op(struct spi_mem *mem,
+ 
+ 	tx_tmp_buf = kzalloc(tx_size, GFP_KERNEL | GFP_DMA);
+ 	if (!tx_tmp_buf) {
+-		mdata->use_spimem = false;
+-		return -ENOMEM;
++		ret = -ENOMEM;
++		goto err_exit;
+ 	}
+ 
+ 	tx_tmp_buf[0] = op->cmd.opcode;
+@@ -1157,6 +1253,7 @@ static int mtk_spi_mem_exec_op(struct spi_mem *mem,
+ 			 tx_size, DMA_TO_DEVICE);
+ err_exit:
+ 	kfree(tx_tmp_buf);
++	mtk_spi_clear_cpu_latency(mdata);
+ 	mdata->use_spimem = false;
+ 
+ 	return ret;
+@@ -1244,6 +1341,7 @@ static int mtk_spi_probe(struct platform_device *pdev)
+ 	irq = platform_get_irq(pdev, 0);
+ 	if (irq < 0)
+ 		return irq;
++	mdata->irq = irq;
+ 
+ 	if (!dev->dma_mask)
+ 		dev->dma_mask = &dev->coherent_dma_mask;
+@@ -1320,13 +1418,16 @@ static int mtk_spi_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "failed to register irq\n");
+ 
+-	cpu_latency_qos_add_request(&mdata->qos_request, PM_QOS_DEFAULT_VALUE);
++	ret = mtk_spi_add_cpu_latency(dev, mdata);
++	if (ret)
++		return dev_err_probe(dev, ret,
++				     "failed to add CPU latency requests\n");
++
+ 	pm_runtime_enable(dev);
+ 
+ 	ret = spi_register_controller(host);
+ 	if (ret) {
+ 		pm_runtime_disable(dev);
+-		cpu_latency_qos_remove_request(&mdata->qos_request);
+ 		return dev_err_probe(dev, ret, "failed to register host\n");
+ 	}
+ 
+@@ -1341,7 +1442,6 @@ static void mtk_spi_remove(struct platform_device *pdev)
+ 
+ 	spi_unregister_controller(host);
+ 
+-	cpu_latency_qos_remove_request(&mdata->qos_request);
+ 	if (mdata->use_spimem && !completion_done(&mdata->spimem_done))
+ 		complete(&mdata->spimem_done);
+ 
 
-> Agreed. But I have stopped having to tell people to fix the stupid things,
-> which AI has been good at telling them about. But at the end, it is a human
-> that makes the final decision.
+---
+base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
+change-id: 20261208-b4-spi-mt65xx-per-cpu-qos-c241abaf7dbe
 
-Yap.
-
-> One thing I've started noticing is the AI code tends to be harder to
-> maintain. One specific thing it loves to do is to duplicate code all over
-> the place.
-
-Yah, that's the taste aspect lacking, I think.
-
-> I guess it could be taught not to do that, but for AI, duplicate code is not
-> an issue. But for us humans, if we make a change, we need to know where
-> those duplicates are. Having helper functions is much better.
-
-It probably will learn over time. And if you have your own AI session where
-you keep telling it what exactly needs to do, it'll learn some design
-approaches over time when you keep asking it to do it this way or that way.
-
-> That is just one example. I'm sure there's more where AI's code generation
-> is great for the current environment, but it may not be best for adapting
-> for later changes (unless a human tells it to).
-
-Yeah, same experience here.
-
-That's why I always say "pfff" to all those "coding is solved" chest-beaters.
-You do you if you think that, I will check everything AI does.
-
-In any case, AI does help in some cases but in others, it actually adds to the
-workload. And I certainly can't stomach all those submitters sending AI
-patches with a wall of bullsh*t text commit message which, after wading
-through, is fixing some stupid error handling corner case.
-
-Yeah, no.
-
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
