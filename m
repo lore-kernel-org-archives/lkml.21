@@ -1,60 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=222.66.158.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796957582;
-	b=BZOvT3o2I4WrRUAUPYqCzDv3hMwMGPGCHEfU5nynAxkFs628/CQsmtGLZQxMFtc8CFXO
-	 jd+Q55wah2GBwfl3q9b8940dg9e5YM2TzlROgnxH3CIq48f/XRo2EvNf7MV8rEbmaeRC4
-	 NyxuQitmW4iwfjGS4LAljeyyg40wzKFMBi42oPFn1LS39Y0FB0CbBlpZf+Y6u0jaNAX7b
-	 9aHvhRuwlP8hsVKSOOBHBm51rLvzs6QRthDoaoPmyq7+RUYUVr7PniUziYT9TMyWEn9Y1
-	 n4/5F7gojRxVV5KVzyY+SCTDy2DPR4hpuMMmTBr8vEe0OwahFA7LuYFSjteULVTaAiw==
+	t=1796957638;
+	b=Ejw2BmTDRkMTON3Zv4nnMMaySnrH6pPDrm94F65nSeqvPPv8VBBSeizf8ctDPnpySoDz
+	 zgFbuoW4UAVp+d1JySV3tVu4HfHDF56R+pCSpC3ZpV6U6DloYaO1tzoqAaeXYa/NGbRzi
+	 /tYNKqIhKx3EGDUkQZfkCRChehxflLLI+xIoDaV7pV3jJaJvlKWLbqCqZmRQZ8YFr+wRD
+	 T1nF2foGXT1qorIhXdRw5kv2B/1QwTphm8lMw79ZoAKq8rpoEOG5z5RKCWy0Kzdpjl1IC
+	 r9DPSa6IYwPhwuWbjFK3T+y7PIPWslRWALx4wZ9cFIsxI5aEGpLR37RQF1OHoPozrWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796957582;
-	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-MAIL:DKIM-Signature;
-	bh=e5KkBbNkjqehypfNCoZnb2fqPmuKEbdiJk3uJUbtgng=;
-	b=GQopHkSEwhZTqrUq4jtVliLmdOfbmsDW+Cc9yiJt1UK8zrHLZE2BXgUw8YFbNUqiBZYK
-	 yY/xMAHvkRV3PkNeOvp1DeqDEjm1zPQz5Ljb6FKxEoIn1lGPyNH/KXmt8jququPhAW4i9
-	 QQ8U6r9XBVn/Ctm3f49CVaj4p7Zv8sw3Ufc8eyetQxd/odq0vjArm65la3tZrgkwb3Cpn
-	 dQjdjSEqP4kBvK6Gu9s6XBt5krWWE7NrThOwG2hUWfs/Pe88IhcMcoZjw0jW3QAPAccKw
-	 wQA5SefX12Zv0zZD2DS44k3ZJ1mOOoCKIxU2n4/4CpqCdnScOyUSAZoRDByX15V6VYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796957638;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=XdXrZgZhCi6zOUoWAStB9B0T2PHeQ5UYDnea/QDu1Sg=;
+	b=RIgU72EdOw9Ejc8DqDZAf0pOUnrMEWzIFgvbHbVjinT8gNB+bMVx16e8veSN+EDi1reO
+	 KgdQ1k4j2o9+q8/inoBCAbfaiyJ9xF4htmU+ChexMrYcU5MZGpZBvCMABi4q4VVFS2F8E
+	 sJiP8ImhVIk29pp+YI4CEi/7qsI6QlKx3HyQSlYPX2d3JnngGuLO86QEleMs/w91e/XQ/
+	 HWm1D9JE4KsyHMW7TWq/ILylBWOuM1uG9qSCcn9ZLsxbRMqGxUd6V+V3SjOYSLv47eDLO
+	 mOBvWAhHv88v3Ft3u1ODsIKDEDvJ98sL+jcKgX3TpiXNQoXq9IxHimlVUlwT9j0M0jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=unisoc.com;
-	spf=pass smtp.mailfrom=unisoc.com;
-	dkim=pass header.d=unisoc.com header.i=@unisoc.com header.a=rsa-sha256 header.s=default header.b=gdo9Kbhf;
-	arc=none smtp.remote-ip=222.66.158.135
-Received: from SHSQR01.spreadtrum.com (mx1.unisoc.com [222.66.158.135])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E791606A33A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:53:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E791606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=unisoc.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=unisoc.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WhdiQtTi;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B1CC5606A31A;
+	Fri, 11 Dec 2026 02:53:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1CC5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=unisoc.com header.i=@unisoc.com header.a=rsa-sha256 header.s=default header.b=gdo9Kbhf
-Received: from dlp.unisoc.com ([10.29.3.83])
-	by SHSQR01.spreadtrum.com with ESMTPS id 6BB2qJUj034242
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Fri, 11 Dec 2026 10:52:19 +0800 (+08)
-	(envelope-from Zhiguo.Niu@unisoc.com)
-Received: from SHDLP.spreadtrum.com (BJMBX02.spreadtrum.com [10.0.64.8])
-	by dlp.unisoc.com (SkyGuard) with ESMTPS id 4jlvHC69mKz1VVX;
-	Fri, 11 Dec 2026 10:51:51 +0800 (CST)
-Received: from bj08434pcu10.spreadtrum.com (10.0.70.50) by
- BJMBX02.spreadtrum.com (10.0.64.8) with Microsoft SMTP Server (TLS) id
- 15.0.1497.48; Fri, 11 Dec 2026 10:52:18 +0800
-From: Zhiguo Niu <zhiguo.niu@unisoc.com>
-To: <jaegeuk@kernel.org>, <chao@kernel.org>
-CC: <linux-f2fs-devel@lists.sourceforge.net>, <linux-kernel@vger.kernel.org>,
-        <niuzhiguo84@gmail.com>, <zhiguo.niu@unisoc.com>, <ke.wang@unisoc.com>
-Subject: [PATCH v2 3/3] f2fs: simplify f2fs_invalidate_folio()
-Date: Fri, 11 Dec 2026 10:51:57 +0800
-Message-ID: <20261211025157.2630393-3-zhiguo.niu@unisoc.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211025157.2630393-1-zhiguo.niu@unisoc.com>
-References: <20261211025157.2630393-1-zhiguo.niu@unisoc.com>
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WhdiQtTi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=XdXrZgZhCi6zOUoWAStB9
+	B0T2PHeQ5UYDnea/QDu1Sg=; b=WhdiQtTie7nRw5nc+hew7j3uPcbvjXMVdLW04
+	y8c8pxhgHIDGrCTkw3cIkIEudK97mbecmp9fw1ayarmjVOm6elgQY+QB788kkpuH
+	BUrhm8RNir3+xPi8A27BiazZJ5BqLcoYw12OKlNzvjlBuIPriogqkxdpCAaZlAvf
+	ux2bI4=
+Received: from [127.0.1.1] (unknown [114.214.195.61])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgDXTTK3ZRtrI0ZPAQ--.197S2;
+	Fri, 11 Dec 2026 10:53:43 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Marco Giunta <marco_giunta@outlook.it>
+Cc: alsa-devel@alsa-project.org, broonie@kernel.org, conor+dt@kernel.org,
+ devicetree@vger.kernel.org, krzk+dt@kernel.org, lgirdwood@gmail.com,
+ linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org, perex@perex.cz,
+ robh@kernel.org, tiwai@suse.com
+Subject: Re: [PATCH v3 2/2] ASoC: codecs: aw88461: add the Awinic AW88461
+ speaker amplifier driver
+Date: Fri, 11 Dec 2026 10:53:43 +0800
+Message-ID: <179695762304.3297925.17879816920864771428@mail.ustc.edu.cn>
+In-Reply-To: <SN6PR19MB230366BD51EE222BE992EB45FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
+References: <179688834419.884897.12892276800127849329@mail.ustc.edu.cn> <SN6PR19MB2303BE70EF56956DF8D4BC70FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
+ <730ae763.93068.1a25fb7e213.Coremail.xiaqinghuan@mail.ustc.edu.cn> <SN6PR19MB230366BD51EE222BE992EB45FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,71 +66,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SHCAS03.spreadtrum.com (10.0.1.207) To
- BJMBX02.spreadtrum.com (10.0.64.8)
-X-MAIL:SHSQR01.spreadtrum.com 6BB2qJUj034242
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=unisoc.com;
-	s=default; t=1796957556;
-	bh=e5KkBbNkjqehypfNCoZnb2fqPmuKEbdiJk3uJUbtgng=;
-	h=From:To:CC:Subject:Date:In-Reply-To:References;
-	b=gdo9KbhfNolCNaOPDBdoA/aLzDpnfF1cS9W8KNByKAq50BCtWnCJd/p9Q0yd0MsBr
-	 ESNcooSz9cRTyPMagZ7g4zBxaiyUgCSe/63PujusHY7kWkSzb5lLYjyQGlYrjTABD1
-	 Tx3jRwEcUJPqNr/E+xtZS97AAyRkCpojWeZ0RNOxvS97XpxkZQycOF9T7bOceI3ucK
-	 269N2KbDyRrzpElYfu/rDzELacNDK+dLa/9izLSomnIz9PQulV77MYhr/WeptH6DUx
-	 e3sA0KZgfFIrODPAPYli4ZJV3czHSsLt71oxwU7od4k8u6qo6W5utfXl2bNBc6gwx3
-	 0y3NUjR4qWbJw==
+X-CM-TRANSID:3pYKCgDXTTK3ZRtrI0ZPAQ--.197S2
+X-Coremail-Antispam: 1UD129KBjvdXoW7Jr1DJw1fXw4UJF45WFy7trb_yoW3Awc_u3
+	4ktryUGws3GFZ5JrsxJr42vasrW34xGry7Wr4ku3s2gryUCryUZr9xKrsFy343Xay8JFWD
+	Jwn7uw17Xa4Y9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbakYjsxI4VW3JwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
+	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j6r4UMc
+	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY
+	1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_Gr1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
+	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+	WwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
+	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
+	IYCTnIWIevJa73UjIFyTuYvjxU7dbbDUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARERB2sbNiQAUgA8sK
 
-f2fs_invalidate_folio() used to be shared by the data, meta, node and
-compress-cache address spaces. The inode number check at the entry
-distinguished data inodes from meta/node inodes, and the
-partial-invalidation guard before folio_cancel_dirty()/ffs_detach_free()
-kept those address spaces from dropping their folio state when only
-parts of a folio were invalidated.
+Playback regression: none on this board (SM8750 AudioReach, 7.4-rc6). Suspending and
+reopening the speaker sink reproduces the window you describe - DAPM powered and the
+PCM in PREPARED while the trigger has not run - and the amplifier stays fully powered
+down through it, PWDN kept, because the work item gates the whole start on running,
+which only the trigger sets. Both a cold start and playback through the running stream
+complete with rc=0, and dmesg has no start failure, PLL lock failure or amplifier fault
+for the whole boot. So the split point is equivalent here by construction: the lock
+poll cannot run before the trigger. No incremental patch needed.
 
-The meta and node page caches have since been replaced by internal
-block caches, and the compress cache stopped using this callback when
-it switched to the cache implementation. f2fs_dblock_aops is now the
-only caller of the callback. Its folios always belong to regular data
-inodes, so the inode number check is always true, and a partial
-invalidation always returns from the subpage-state branch before
-reaching the tail of the function.
-
-Drop both stale checks. No behavior changes for the current callers.
-
-Signed-off-by: Zhiguo Niu <zhiguo.niu@unisoc.com>
-
----
-v2: no change
----
- fs/f2fs/data.c | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
-
-diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
-index d52702efc0eb..bc42e9e1015d 100644
---- a/fs/f2fs/data.c
-+++ b/fs/f2fs/data.c
-@@ -5903,8 +5903,7 @@ void f2fs_invalidate_folio(struct folio *folio, size_t offset, size_t length)
- 	struct inode *inode = folio->mapping->host;
- 	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
- 
--	if (inode->i_ino >= F2FS_ROOT_INO(sbi) &&
--				(offset || length != folio_size(folio))) {
-+	if (offset || length != folio_size(folio)) {
- 		size_t clear_start = round_up(offset, F2FS_BLKSIZE(sbi));
- 		size_t clear_end = round_down(offset + length, F2FS_BLKSIZE(sbi));
- 		size_t clear_length;
-@@ -5947,9 +5946,6 @@ void f2fs_invalidate_folio(struct folio *folio, size_t offset, size_t length)
- 		f2fs_remove_dirty_inode(inode);
- 	}
- 
--	if (offset || length != folio_size(folio))
--		return;
--
- 	folio_cancel_dirty(folio);
- 	ffs_detach_free(folio);
- }
--- 
-2.43.0
+This reply was drafted with an AI assistant; the state sampling and the dmesg counts
+above are from that device run.
 
