@@ -1,57 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796950941;
-	b=EhVJKPSWyt702jIM5K1rgrKYqr9QaDmbdLAYuF1hn+WuCFS9nYI4sfVOrnb5GJr2tWbI
-	 oQ1W85viTURYWvk1HPUCfDUIQTKljUfpvijNzHI0AFtvBN7tDNnB+q7ykzRUyr6KERhD1
-	 LYrGuwAIWnSnurS8H3881mRKOU1Nutd7WjzVhG01lQoIsM7sMoKoSoq27ymVQ9D0VvjDJ
-	 hYZy81FmDtd5WAdU7Vqjcx415NAz1hDwkhy9h71a/mKuAX5EP+37LcfK0aj11UIKm8UYI
-	 CTYAot+ddzi362LbHaynFkrFFr5CoQ4EQC2T6h4CRSLErNUGSsN0QLtCyE2HsGH6V7g==
+	t=1796951033;
+	b=SfLRHgYUW+DJwLmjB9BFTqww5AVtiRcslTBxtQHciyOOxb0uDucdDMAJtj0iCM0EBEEX
+	 OPfFT+RMH/ZwjIidksLHwNQV/h0snB+XY8EHOp5KFRM/kuZ3nRezqwB1sTj1debXC8VZy
+	 2Cs3B9N37EdRPCJQgnX72vPdco1Ifa6LHsM0tzptKtEpSxT4eNYGRVU8EsLBAX92ll7Z0
+	 uw6CHWAlTn9Jv8/poLWcBFOLzKolVOScWmI94xJdz9SCnP2M995yq/xKyaUQYgckbNkFQ
+	 5TSXccy0BleXs5W8BAFMPK/FvP7fPtDXX1+s0KKL9dZQATe2vbNMIHNJyw2HAuosPJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796950941;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=EyuEUV8DJf9tLxrdHI6DKSpU0LwXOV2HO485IPpEums=;
-	b=SVp2+USjz3q+QIBHIRVX6YAde0T0+0hW9Eb9c35EP4JXDA7qwE/MCY3RB6eFc3iSfkHU
-	 unghuakxfCLoeg7bWYJhw1P7Mj7hZCJ4+DJqrHgCcdIOHbm1pvPj28biZgvrYIuasF5Op
-	 MBF/+2/qvLo9FKqpc0Y0kIgjKfkzC4KvulrDoEmfXnTYhVCvuFDZSMM7PBm3qkyfUZyaS
-	 1960NIGYuOwxFcQR+vPZ3OpyTh6nUfI8nybLi0rm3FXhzpmNAa9qKfx9zSyXTP2bolSjM
-	 MyniLXgJYLGXvxXHUj75P2jk1/5bu4bqMHcbEkgKMJaOu+gXWqwzAZSRqfD4BaNjGrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796951033;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=F7sBaONW2Ldv/hCyeLhkOo3zrUcEpIzkLIdUxwCzYdY=;
+	b=UUe01ZDa3WIjK+UELT+PdAYZGcU/Bbot+om9rLwQ7KRMtSJBOqP+D9aN32QNkJxNSOnv
+	 wvPY8hET8FJIAnTGp1wacj8eGqGX7X50N7NhySZeE5/9ACtzaLXtJ9UAGyPQiGEG9gyhR
+	 x/Y5ShRcUOiVYNTxqkK4oRt1OCggq1cMLRk0ev3dzzPkPjywqzRroLKpKGHa7CdhfTg+h
+	 4zFAhjOUMTJO9OWTRpc23wegR6x6RG00w4/AfixHJPDCR9pCOERRBpJqaoU3zITtngPVU
+	 vb0v8UsWpM3Apq4oDl9rVpY8FDAVLUwD6gmRQByE5MoTqnrl5Ejq8JazKVWcSxLvw/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jzhU8Yhh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6h9zOBk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68A08606A31A;
-	Fri, 11 Dec 2026 01:02:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7B37606A31D;
+	Fri, 11 Dec 2026 01:03:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jzhU8Yhh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48D5C1F0092B;
-	Fri, 11 Dec 2026 01:02:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6h9zOBk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49B6D1F0092B;
+	Fri, 11 Dec 2026 01:03:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796950940;
-	bh=EyuEUV8DJf9tLxrdHI6DKSpU0LwXOV2HO485IPpEums=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jzhU8YhhHlIft9FzBgeV5Gv1rPjEt90JxSPGJG1brwUzEIzFvlQuy3RVsOiggf7yD
-	 soDleXvMZ9ObbMCzfyveU6Ltd18DgCMDxbjE5yO8j6DE75UcB7zLWg+NLem5vX4iT6
-	 6RdFd8g6wVPk/XCYwCsnqtHHcglI5aqFJnazlm6j5EFbFmVmTMRcc6YxBKUW1DSSzM
-	 uiVmQ2uWuni/FHkAoFdkuaNmeUpO6aSpfLIsNSh7BYvpRKYLbpLTiFK7bbvAbHKMUd
-	 SvuL9VIaSKps+RdwKV1cvl6SYnzmC8iC9/lzwmEnDDDuedCUl/ghesn0Mv5gRJxHtt
-	 kCfbzl175Bagg==
-Date: Fri, 11 Dec 2026 02:02:17 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Xianwei Zhao <xianwei.zhao@amlogic.com>
-Cc: Junyi Zhao <junyi.zhao@amlogic.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Xianwei Zhao <xianwei.zhaol@amlogic.com>, Junyi Zhao <junyi.zhaol@amlogic.com>, 
-	Markus Elfring <Markus.Elfring@web.de>, linux-i2c@vger.kernel.org, linux-amlogic@lists.infradead.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v13 2/2] i2c: amlogic: Add Amlogic A9 I2C controller
- driver
-Message-ID: <axtGamIxXCnKNNR-@zenone.zhora.eu>
-References: <20261126-a9-i2c-v13-0-926e2072cc4f@amlogic.com>
- <20261126-a9-i2c-v13-2-926e2072cc4f@amlogic.com>
+	s=k20260515; t=1796951033;
+	bh=F7sBaONW2Ldv/hCyeLhkOo3zrUcEpIzkLIdUxwCzYdY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=T6h9zOBk5VHfG2zfmYsbdgBamJOBulDJuxITfxUxiBTlHujx+0PeOLhdB4Hxw0hav
+	 XShGY/JMSLMvdyugMUAPs9qvOmdwKHpZRAQYYFh5AS/1vvS4K+LA8T3qmeG66RN0wC
+	 wxBfRG4Vouh0+LoHqVyKUhCq3R8tn63VdOH/EMho1WZl5mNBotVsJD2jeFOGKC0kIJ
+	 iOp3o5ZKEAmG9e5MjPekEWT59wo7mU5U79jXRQvkVXH9/X+zHP2DI5c8YgEfEFvehy
+	 ZUBOpf/mP/jfauFCCoaT0fNNVJelZvVtzKleAm7qUQhnCFBh95psn2rgmTLn8Oj9Qd
+	 8/jVOSrW2YKoA==
+Subject:
+ Re: [PATCH net-next v6 1/2] dt-bindings: net: Add Synaptics SL2610 DWMAC
+From: netdev-bot+sashiko@kernel.org
+To: jszhang@kernel.org
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ sebastian.hesselbarth@gmail.com, maxime.chevallier@bootlin.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ richard.genoud@bootlin.com
+Date: Fri, 11 Dec 2026 01:03:51 +0000
+Message-ID: <179695103180.3148.891121779832331365@kernel.org>
+In-Reply-To: <20261210004105.7311-2-jszhang@kernel.org>
+References: <20261210004105.7311-2-jszhang@kernel.org>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,66 +68,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126-a9-i2c-v13-2-926e2072cc4f@amlogic.com>
 
-Hi Junyi,
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-...
+Low priority / nit picks for your consideration:
 
-> +static int aml_i2c_xfer_msg(struct aml_i2c *i2c, struct i2c_msg *msg, bool last)
-> +{
-> +	unsigned long time_left;
+- [Low] The SL2610 binding accepts phy-mode values rmii, rgmii, rgmii-id,
+  rgmii-rxid and rgmii-txid (syna,sl2610-dwmac.yaml lines 67-73).
+
+--
+
+dt-bindings: net: Add Synaptics SL2610 DWMAC
+
+This adds a binding for the Synaptics SL2610 integration of DWMAC 5.20.
+It also adds the compatible to the common snps,dwmac.yaml schema. The PHY
+interface mode and the shared MDC/MDIO routing are set through
+system-controller registers referenced by syna,syscon.
+
+> diff --git a/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+> new file mode 100644
+> index 0000000000000..1d81f4934b7ea
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+> @@ -0,0 +1,128 @@
+
+[ ... ]
+
+> +  clocks:
+> +    items:
+> +      - description: MAC clock
+> +      - description: Peripheral register interface clock
+> +      - description: PTP reference clock
 > +
-> +	i2c->msg = msg;
-> +	i2c->pos = 0;
-> +	i2c->error = 0;
+> +  clock-names:
+> +    items:
+> +      - const: stmmaceth
+> +      - const: pclk
+> +      - const: ptp_ref
+
+[ ... ]
+
+> +  phy-mode:
+> +    enum:
+> +      - rmii
+> +      - rgmii
+> +      - rgmii-id
+> +      - rgmii-rxid
+> +      - rgmii-txid
 > +
-> +	scoped_guard(spinlock_irqsave, &i2c->lock) {
-> +		i2c->state = (msg->flags & I2C_M_RD) ? A9_STATE_READ : A9_STATE_WRITE;
-> +		aml_i2c_prepare_xfer(i2c, A9_FIFO_FILL_FULL);
-> +		reinit_completion(&i2c->done);
-> +
-> +		aml_i2c_set_mask(i2c, REG_CFG_BUS, BUS_NO_STOP, (last ? 0 : BUS_NO_STOP));
-> +
-> +		/* Start the transfer */
-> +		aml_i2c_do_start(i2c, msg);
-> +	}
-> +
-> +	time_left = msecs_to_jiffies(I2C_TIMEOUT_MS);
+> +  syna,syscon:
+> +    $ref: /schemas/types.yaml#/definitions/phandle-array
+> +    items:
+> +      - items:
+> +          - description: Phandle to the SL2610 system controller.
+> +          - description: Offset of the Ethernet interface control register.
+> +            enum: [0xa18, 0xa3c]
+> +    description:
+> +      Phandle and register offset used to configure the Ethernet PHY
+> +      interface mode. The offset also identifies the Ethernet controller,
+> +      with 0xa18 corresponding to MAC0 and 0xa3c to MAC1. The shared MDC/MDIO
+> +      routing is controlled by bit 4 of TW_PORT_CTRL at system-controller
+> +      offset 0xa04. A value of 0 selects MAC0 and a value of 1 selects MAC1.
 
-where is this 500ms timeout coming from? Looks a bit short to me,
-if you consider a transfer of 4095 bytes might require a bit more
-time. Please do the calculation properly.
+[Severity: Low]
 
-> +	time_left = wait_for_completion_timeout(&i2c->done, time_left);
+The phy-mode enum allows rmii and all of the rgmii variants. The clocks
+list, though, is fixed at exactly stmmaceth, pclk and ptp_ref.
 
-You can use here i2c_update_timeout().
+How does this SoC produce the speed-dependent RGMII TX clock (125/25/2.5
+MHz for 1000/100/10 Mb/s)? Where does the 50 MHz RMII reference clock
+come from, and which way is it driven?
 
-> +	/*
-> +	 * Protect access to i2c struct and registers from interrupt
-> +	 * handlers triggered by a transfer terminated after the
-> +	 * timeout period
-> +	 */
+The syna,syscon description gives the interface control register only one
+role, setting the PHY interface mode. The only other register it mentions
+is the MDIO routing bit in TW_PORT_CTRL.
 
-...
+The glue driver later in the series has the same gap. syna_dwmac_probe()
+in drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c only sets:
 
-> +static int aml_i2c_probe(struct platform_device *pdev)
-> +{
-> +	struct device_node *np = pdev->dev.of_node;
-> +	struct aml_i2c *i2c;
-> +	struct i2c_timings timings;
-> +	int irq, ret;
-> +
-> +	i2c = devm_kzalloc(&pdev->dev, sizeof(struct aml_i2c), GFP_KERNEL);
-> +	if (!i2c)
-> +		return -ENOMEM;
-> +
-> +	i2c_parse_fw_timings(&pdev->dev, &timings, true);
-> +	i2c->frequency = timings.bus_freq_hz;
+	plat->init = syna_dwmac_init;
+	plat->set_phy_intf_sel = syna_dwmac_set_phy_intf_sel;
 
-we could check here for !i2c->frequency and either set a default
-value or return EINVAL;
+It never fills in plat->clk_tx_i or plat->set_clk_tx_rate. As a result,
+stmmac_mac_link_up() leaves the TX clock alone when the link speed
+changes. syna_dwmac_set_phy_intf_sel() only programs CTL_PHY_INTF_SEL and
+has no speed field.
 
-Andi
+If the SoC does not adjust the RGMII TX clock in hardware, would RGMII
+links at 10 or 100 Mb/s fail to pass traffic? The tree has no SL2610 DTS,
+clock header or SoC documentation, so this could not be checked against
+the hardware.
+
+If a TX clock or an RMII REF_CLK does need to be described, an optional
+fourth clock (with minItems: 3) could be added without breaking
+compatibility. Could the binding at least say how these clocks are
+provided on SL2610?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210004105.7311-1-jszhang%40kernel.org
