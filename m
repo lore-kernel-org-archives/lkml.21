@@ -1,59 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006171;
-	b=FNW7ObzxwpTGnTEo5KS/jkzzk6/hCF9ZXOa1/fM0JqNNGbaXjxwQ0Q9bYHIqdKxMmHHU
-	 ak6YXDL4hjKxZwlY15m4bHfqtAqBC/KBKI9qQAVWMZQaGTF0s892KOqKdCL6cj3FNfHzp
-	 za2G7DV3EA8XZwCE0rq918IM5fv9RkfZAuCNYSkXg9vpMjl6CGIMKU9xlBHy17+6p15mm
-	 qHif1A0n5ind+E+TzNFQUWvs/iFCU4zk6iWeraqEVLHdigV56zEaoCjvIEFIQf6NtO+WZ
-	 +dziWBDPhj9kZDyWWpBCt6MmQcQTxE9ag/H0Ff63RJBT1QECrG5Ro/hi4o8YezX0YvQ==
+	t=1797006172;
+	b=LG7davyhA310IcwGiOzFPK8SY5S3clMWQDuKGad9Z248b5HXjk4dHQ16n7+sqK/odiI9
+	 bJk4xWlsMC8Ug9rrxKV5GtqX7hKn6088wVXI2GPh8oS5K7scUm160WnizlxV8qeUCoo/B
+	 fTxaCF5vIwdjnMzYjEhSr/6lHdHEBCjaAyocPik/uf9aHxK8t/GSlTeY0cAzeVQWdY20S
+	 4aK58ymf704bFD+9HbsGmnqRQfz6wMM32CetZzLoYWhVo++sOsSUgoNyi14fmTaGIKVla
+	 xfGMqYv5gfBDEexGQleV70SsGP8BJ0YVrG8PjcMRv9M13TvSxROz0DjQCaV7kVK1YCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006171;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=g799HFNoms64RiHxqm1jb9TqlrAoQpKLxYeq+Xl33pw=;
-	b=Tyc+fZEtVbkASQflPUmgw8Qg0AiSSDMlQB2zSzqzKE72tmwdP2qpzcAo6TdcgZsiVHBA
-	 Z/61f5DbNcYZJdLp2zJW9MbhsLwej/PhA/T9XhuUS5yJFDMLPheOU6L+o8vIYKgaEoTZ9
-	 cNn8z+vETOSCgAxvtd0zw3IYzyWgaKDsxzbCIDnZ0pr6ezCa1qgEvk0bfGc5PdOR/doqT
-	 BT8SgArC6+oHkz24iLRynOvFTeihuIlP/aA8qmOYnbkSz0tFWiibRIdo4XLF3CEobCVD4
-	 9fcOgbEsdLXZFiDzjA8JklyB+gcjdJdOp5N2ao8X3y//kLIk5QLuzHnzK4ORBFYI+Gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006172;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=28AcI1JmX2TdX2obbvZJN+2hN/bRKumaMKifoMYBYVM=;
+	b=ucdnYQdKrYaZvYyaZzTl6SM3Ewl7DYbHIc1xAbrdptsiOOp8oL9VcGf/DPrZKYTnkDN6
+	 1lBkCBkZhXxjhAxGp5C5fIjAHhJi7ghJaSYemFRTCR7VZtHPCUdIL3HlQW/9OoFX/Dh8v
+	 URjo7B6QCDPDs4PCAZSoESr5H48RL/zQASOYqLAu2imE9R9r73aFgWLbEAClS+73y6I1n
+	 yNivJoWmUdv6aqrnsOFMQ/cVF2/Q9Il6fEC7DaiJe+Kn/t2P5u176pPPM8GX9iqw1k3v4
+	 Z2bDxvadDRmBvuD80CmmZlVmUJPYMAtpdOMUgecbjclA8eopZah2sTw4Sktg8RvTBig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bsQ21yt/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=cloudflare.com;
+	spf=pass smtp.mailfrom=cloudflare.com;
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=KNeNScbO;
+	arc=none smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC3B6606A327;
-	Fri, 11 Dec 2026 16:22:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D284E606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:22:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D284E606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bsQ21yt/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C898D1F01563;
-	Fri, 11 Dec 2026 16:22:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797006171;
-	bh=g799HFNoms64RiHxqm1jb9TqlrAoQpKLxYeq+Xl33pw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bsQ21yt/8FTGp3XVt3QQ8PR6BtudDp/bEPBOH5Au0i/ZauqTuWmSYAN9RtTb/5rJ2
-	 Hun9bH/6POndyCVvfAIOeUZcLRxS7JteDkibB5Sofiozv5yQoKlIbEtoy66YbYBsjc
-	 tmiGcZmwikOBbCNxfeCndYlGNHIllwG60zZUXUEksN+FsZgQ26o1F3+6/+W/w2xlj2
-	 sPOJJ95oNFX9t8zveBy1dpYF6GaqZvuGv4n25o2DPMtf62v6ceSZJer9RQ5NH9436d
-	 nq31LYFI0sCSe5MNlh8k+8URVTPXQd2Pj1s/mZszUhVt0YnZ8byOOS7eoxwyBWHypQ
-	 /YQVyuCvj50HA==
-Date: Fri, 11 Dec 2026 16:22:47 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Ricardo Castro <ricardo.castro@zoysoftware.com>
-Cc: linux-sound@vger.kernel.org,
-	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
-	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ASoC: amd: yc: add HP Victus 15-fb3xxx quirk
-Message-ID: <31f9bef3-9a95-4fee-93d1-141fe567583c@sirena.org.uk>
-References: <20261211154533.208852-1-ricardo.castro@zoysoftware.com>
- <sashiko-outbox-263897@kernel.org>
- <179700556694.290339.5545098438552350735@zoysoftware.com>
+	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=KNeNScbO
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b8a1f59d5eso1236279a12.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:22:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cloudflare.com; s=google09082023; t=1797006170; x=1797610970; darn=vger.kernel.org;
+        h=content-type:mime-version:message-id:date:user-agent:references
+         :in-reply-to:subject:cc:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=28AcI1JmX2TdX2obbvZJN+2hN/bRKumaMKifoMYBYVM=;
+        b=KNeNScbOXf7s51glcelGujHRFC+46TjX4WYePgREPRvsEz4LNAm0Kwq5pgi0ApkLra
+         /bWgd/N/S4EgakvMT3IKfByEaaVDLcIheD9fr6/S0RlYYtcKRyMaUpxTVDsVoCy1zqZ/
+         CHIiGjgF2G8UvMkP4bJqOqNRDucsvjBL/NrKKp/rLnArewNdwcvspgtfzVP7uBsEwZCp
+         f9yrEsEXI38Shpz1oieOskOh4jw5kEmXOJW5krLx7ZNR3mHM2jev98yAbTPZkkBk0EyW
+         Kf8gjenntCZlXeumLb7xl8DWlYEl3OsPHQUNz5E0GNTOFJxyaB/mxrcMS6DeoHnvrT2h
+         3rCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797006170; x=1797610970;
+        h=content-type:mime-version:message-id:date:user-agent:references
+         :in-reply-to:subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=28AcI1JmX2TdX2obbvZJN+2hN/bRKumaMKifoMYBYVM=;
+        b=1fKlkgPzcZc+JzeG/SLJCY9wOxSy6RdUdD32rOdgDatnnpbN6cbAwMkd3RN26mzL17
+         trZLNMXNsnX9N5voLT9OUMBcz9DiVUNtF4vbxewUvuTrCgP3CYwYS5oHDB1/mGL5l1O5
+         L2MpI5czBD/pIpgykJINGkItD9xjO1JZRXF1N2MWlp7uLQgg8Urj8o3pTcSbwxprCuNG
+         1RohMI9ThHfobJ8kujF7cYzgk+COwGIfdBuhOXXaf3vzgrrI1jLRhC39ybSybf+DqetN
+         0x7P3jsSueCilu/0dd2SBIaLeVsW3AwCyCUi6ht1cG8myKaRFy2iqTd4dRcUFJajejtw
+         vFXQ==
+X-Forwarded-Encrypted: i=1; AL+hErGurhDwvfSx6RjaXjPFtS2wUDxUEUZ+d21dkFUoERJp1ewl1wKk+ikDjWHGa8wwbUyMDKonkkD8mLqXkPQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHDg7glpHQUGkGX+8UdSHNsQfW1tf53EAmzkMoPPaMwCVggy35Y
+	uXshPEvUXFUCSryRqY2F5DwQA93dVTim7tDyda9cIdUasoGWWJadomvOhuhfQYSrBMY=
+X-Gm-Gg: AZFdTZcRSyxC4IYIWVPIZKz1GIMXj0+8zWgja3Hx6SNNaBPKqeN0gHpJAC9WHi6RO4Z
+	CcxK+q7g3N6A+Q1w3udglxcnVz6kgYpcGYNyI/EBgC03bY6Nfdyhq67/Wo0I/RQiIiu2JJI6MrU
+	tgd6B5e42yV8CV+2dngXi7GRB+X2whEmDo8Q/yUDiDNzuVbv9T+ZNfLkZS4KDi86fPPr/rjRDtl
+	cQ9pvEv2VEvoZjqpvP59XoVxO4W0EMhYqQ9Kizj50RU3KIlA3GaGZav+d7TqsK5T0oMLnUY4vz3
+	XGAKfK0/QOEZOlRHvwCRLRt1mxL6PTfGEi4GngAzgL63EhSy0n8u/hgYnRiYKoDq0mO/4hjD3zy
+	54Fk17aioQ6U3iLqHjQHwV7qM+ZLJPeZrNnJSl1848JYfWGiBBJgkgGeGLI9wlX8fRYq1zdFLwX
+	0HQ76n7ST4qldntImRsxouxjjRJFKtrW3hlcjLhIYYCGORwbfqIFltJFoGACt8MjVcQT/Bj3/Yt
+	xLxJKFArkrqPPG7qHS3DsBMYcjUO9BdpLQ4ks1x3AxZTKGWJpj3paFzzS8+KzJ0mO1awAi2QWg9
+	eVT8GKP+mOO2QtmYweZX
+X-Received: by 2002:a05:6402:a50e:b0:6bb:d5d7:8c50 with SMTP id 4fb4d7f45d1cf-6c16b16dd36mr1542981a12.7.1797006170233;
+        Fri, 11 Dec 2026 08:22:50 -0800 (PST)
+Received: from cloudflare.com ([2a09:bac6:5067:2432::39b:6d])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c16094371bsm856712a12.23.2026.12.11.08.22.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 08:22:48 -0800 (PST)
+From: Jakub Sitnicki <jakub@cloudflare.com>
+To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+Cc: "Jiayuan Chen" <jiayuan.chen@linux.dev>,  <bpf@vger.kernel.org>,  "David
+ S. Miller" <davem@davemloft.net>,  "Eric Dumazet" <edumazet@kernel.org>,
+  "Jakub Kicinski" <kuba@kernel.org>,  "Paolo Abeni" <pabeni@redhat.com>,
+  "Willem de Bruijn" <willemb@google.com>,  "Simon Horman"
+ <horms@kernel.org>,  "Daniel Borkmann" <daniel@iogearbox.net>,  "Andrii
+ Nakryiko" <andrii@kernel.org>,  "Eduard Zingerman" <eddyz87@gmail.com>,
+  "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,  "Martin KaFai Lau"
+ <martin.lau@linux.dev>,  "Song Liu" <song@kernel.org>,  "Yonghong Song"
+ <yonghong.song@linux.dev>,  "Jiri Olsa" <jolsa@kernel.org>,  "Emil
+ Tsalapatis" <emil@etsalapatis.com>,  "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>,  "Shuah Khan" <shuah@kernel.org>,  "Sechang
+ Lim" <rhkrqnwk98@gmail.com>,  "Michal Luczaj" <mhal@rbox.co>,  "Mattia
+ Meleleo" <mattia.meleleo@coralogix.com>,  "Kuniyuki Iwashima"
+ <kuniyu@google.com>,  <linux-kernel@vger.kernel.org>,
+  <netdev@vger.kernel.org>,  <linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH bpf v2] bpf, sockmap: Disable the stream parser
+In-Reply-To: <DNHCB1ELJQSW.A9T0VTSJJKCI@gmail.com> (Alexei Starovoitov's
+	message of "Thu, 10 Dec 2026 12:37:11 -0800")
+References: <20261209094532.72177-1-jiayuan.chen@linux.dev>
+	<DNHCB1ELJQSW.A9T0VTSJJKCI@gmail.com>
+User-Agent: mu4e 1.14.1; emacs 30.2
+Date: Fri, 11 Dec 2026 17:22:47 +0100
+Message-ID: <87fqw3vlbc.fsf@cloudflare.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,38 +112,15 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="V/cGGIvW3Ywi/uzg"
-Content-Disposition: inline
-In-Reply-To: <179700556694.290339.5545098438552350735@zoysoftware.com>
-X-Cookie: Never trust an operating system.
+Content-Type: text/plain
 
+On Thu, Dec 10, 2026 at 12:37 PM -08, Alexei Starovoitov wrote:
+> I think the maps have to stay. sk_lookup progs have no other way to pick
+> a socket for bpf_sk_assign().
 
---V/cGGIvW3Ywi/uzg
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+sk_lookup users also have the option of reuseport_sockarray, but there
+are a couple feature gaps:
 
-On Fri, Dec 11, 2026 at 12:12:46PM -0400, Ricardo Castro wrote:
-
-> Thanks for the review. The High findings are correct: snd-pci-ps and
-> snd-pci-acp6x both match 1022:15e2 and accept rev 0x63, so the DMI table
-
-Please include relevant context from your mails when replying so people
-can follow the discussion.  Interleave your reply with the context.
-
---V/cGGIvW3Ywi/uzg
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmscI1YACgkQJNaLcl1U
-h9BAfAf+NgfRK9PyC+eP/8qmlG/TRMwWQbb4e58YKMZ2/HeCUrhmvIxyjG6VzSVG
-enhiZyJLGe9mnydEIA7ODdLl/ULWycz66wl4P55wIIBuyWTAHyJyNSSjFzoaHL+W
-Cnq2zg+Kff5NNAOf0IHpeEwh4JeeFIzgxHQK07Nkr+c5pDacc7CA8KqwiU9Sp3QH
-zkCEIXqCcG2vyynywnftnGU57QCIR+Aw7dICAftVsaxMvs45MaECOS2PcPhMMGvQ
-BaQ6AlOz9s1BYdSo7wnaBcgF0Z1v3CyZsK4MbAojMIEpSKnSxA8fREM1N9BxvFzX
-L1dMs7bxorM5vEr9nvgT84wiyatzvQ==
-=mlDD
------END PGP SIGNATURE-----
-
---V/cGGIvW3Ywi/uzg--
+1. reuseport_sockarray doesn't allow single socket to be linked to more
+than one sockarray at a time,
+2. there's not hashmap variant.
