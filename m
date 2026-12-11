@@ -1,61 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997028;
-	b=ZvQ1Giet3xoMSVBwwSN5aw11xd+oLEkApMsPMr+P3zNQfpYmx28ZPdzMpxlQmp0g0ngd
-	 VwNhqsygWT63ul1VwYkzcNHPGgDk9mBpHqdpGsN/aiScUIUvv02VwGmYDSFEsILpVzhD9
-	 +bK7laIxNs1Nf/gpHlCau2fcjkALMAd563+xmB/SKWU4/WhZvJ9zbPhgwf25cqO2II8IK
-	 jctHvaWMr3JtPTiUL2Sshlxiynd+dMxo/IKGl0Oa58ryj9osWZ7kswyOIWOPRZopPeQMi
-	 7w7PFFHjGTTNB8sOZqo2b8gzw65u+JCR7vL9qSE0gIO6+26vrqbKwN+8h4JvOKmXKBw==
+	t=1796997057;
+	b=tVG2uxJTVLlPb9cB4pR6vBZYSduLJzeJoEpdGdcu4HeQ3/pDwS6F+U+d8hWmOCE9G7OZ
+	 vdb0FsKU6l5eGv9s4SQP3dc52+jZGf/EkKARdjtmKvXYivzahDHYErPz4feZw/OAS32fZ
+	 ERMxr+Ai/xvkF0jdyvLQlVAVerrh7lmt69LJfGb10maM20b0QqgXwzY93OwIJYp7nbkyT
+	 iZ/PeMyV6koiXMJGX99QAjcdzJSrJ62VHtFTRdvmYTlB2m+WLZNGpBwroNmDo535acgEa
+	 qflGNRlgbR6WvkRE0fKjMl0ipDBuaOIeqaCWAfYdIvd2TuSTDgY4s56+vry5OqvhJkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997028;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ybXY+k5/QiRsm3XsuNcEm4l6Lilt7DX/pGlfEIy5mKA=;
-	b=zcdhpGrAXTm4g7VZtUH8guPv8kW29x5ixwWWeALFuHWuTrXk5TiAC2F0mArP5Q3JUD0/
-	 PTDjlj3tfBBtZpb5/e8WVCdMsLTff6g+2O3bjCui4tjkok/pzVtabMArFc4kvWs0GT/2X
-	 uYmxAgb9e25EzBInAqopO3X+ObrTWb3BO37N6RqKHMOe7eCs2xKdjTu4tsSG08kY1N6oU
-	 HHTFPbpxBrLVT/xRmUYIKJmo7KQ1eCQHCvs8CC2Lk8n476GOOsKYWehexRm1nSeFDJMCW
-	 SYBzpq8Cma8y1TXt2pUE84OZ2bawPDAMLsUvz5AJl9yeSX3dGHWjfxDBGpGIyY2gUlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997057;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=w4oo8tiTJFV1xQ53n9f/BstR/OCY/TGaEqmReyeW4rM=;
+	b=Mplgbj25M3QzwpMGqHOVP/sanU3CddzUEO36T56JHwt9ZYFhQ9kEG7zYeGCItjIMKJnR
+	 OX9rvL2bseK2l1UiDvi/YW2yAxiPTn6x8Bpx5a58iH/Lp9k9EDiujf2yoaPYsI7VrbgZQ
+	 ntFQcnEqmLh4GLUcshCdIgOxxq340mJWqZOcgT+p+7PkEKunS7NX2PWWkNTKuggTOrjG+
+	 7NMLdAmqfHE6OKq7GPlCm1m6YIhLQOEhjDjuddmJ0ueWrbFeMT/XNUz+QszJF3Z7mOYhe
+	 rxCUp2Bgg7skP1BfXq5BcY1+njalDwj1pzwi0KsE+EI5yr3KP/XeyiSgKPkbRMKZ/HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XjOZbuKX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=CxtgTed1;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 330A7606A331;
-	Fri, 11 Dec 2026 13:50:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 869EB606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:50:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 869EB606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XjOZbuKX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66CDD1F00A11;
-	Fri, 11 Dec 2026 13:50:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796997028;
-	bh=ybXY+k5/QiRsm3XsuNcEm4l6Lilt7DX/pGlfEIy5mKA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XjOZbuKX/Cbf0yu/F3jR3tuP3Y2InWyhFJLh+BiQg20wEYY9NvpAjcCy17RAJEowT
-	 RuyB1TfSHp1lAnmQ2HvxdHf28yMcCx9paK6nrckg0lcKvstnkqa1eq/KnaE6MdkoCj
-	 bcdSfX8zA9CdZ1XYRAh+SBjYRa+4IBVsDDvnEEc5+qkT8f/k5L+tRIYwUCn8MAiPMI
-	 Wy0WR4mIDLvKj5FMsNuAf1oiIk7CZ3O4s1ly2aqDRr4aMOguE8wDgv8938AjEFBM2L
-	 1KM9mEwLmIfuZMT3XPvV3DkpTtkB809vtVKndZYEL2S2b4DnB481AvDxoWLY2NAN23
-	 VK4+eHP19Kfvw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Sebastian Haas <haas@ems-wuensche.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Wolfgang Grandegger <wg@grandegger.com>,
-	linux-can@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 10/10] can: ems_usb: Call close_candev() before ems_usb_write_mode() on close
-Date: Fri, 11 Dec 2026 13:47:53 +0000
-Message-ID: <20261211134857.3855305-11-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261211134857.3855305-1-lee@kernel.org>
-References: <20261211134857.3855305-1-lee@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=CxtgTed1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=w4oo
+	8tiTJFV1xQ53n9f/BstR/OCY/TGaEqmReyeW4rM=; b=CxtgTed1ionRg7BkwCvQ
+	ja+CLg/EWEZIZ+awkZiOEkpIr0U5N6qpazd03AbVIDb89s20QbLd9AqAw3Ajaqze
+	j3l3VmVOaYzj7qvCD8PstEVOzROEIgMrIS/VWGFOAmA/xlV5X8CWtkL5kVSVr3+y
+	nr7IUtJwYFPgk9vZ5uE3GOaNTuvEymPJzS53d7u2zxwLBxRGkpY3NSahtuBbMeEd
+	yPLikYFWbZtY09J0FG1sARLwB6j/Rso2l1znvHapEGx26Lj6OdVxtUBRRUktxWbc
+	1wL2+R9dlJxO2Y89rGVONN4qU7FcpEzuwEe6+kxFJnsx2zESWZ9Tlap/GXKbqBPc
+	CQ==
+Received: (qmail 1420122 invoked from network); 11 Dec 2026 14:50:44 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 11 Dec 2026 14:50:44 +0100
+X-UD-Smtp-Session: l3s3148p1@XpSA+ltipJYujnvP
+Date: Fri, 11 Dec 2026 14:50:44 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Paul Menzel <pmenzel@molgen.mpg.de>
+Cc: Mika Westerberg <westeri@kernel.org>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	"fangzhong.zhou" <myth5@myth5.com>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Dell.Client.Kernel@dell.com, linux-i2c@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] i2c: acpi: Limit DLL0945 100 kHz quirk to Dell Precision
+ 5560 and XPS 15 9510
+Message-ID: <axv_sJMZ0W0P_q9N@shikoro>
+References: <20261119143218.586632-2-pmenzel@molgen.mpg.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,46 +68,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="ssoq0aCfLA/BWz5k"
+Content-Disposition: inline
+In-Reply-To: <20261119143218.586632-2-pmenzel@molgen.mpg.de>
 
-ems_usb_close() calls ems_usb_write_mode() before close_candev() cancels
-the CAN restart work.  A concurrent bus-off restart can invoke
-ems_usb_set_mode() -> ems_usb_write_mode() at the same time, racing on
-dev->tx_msg_buffer while a synchronous bulk URB is in flight and
-re-waking the netdev TX queue.
+--ssoq0aCfLA/BWz5k
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Move close_candev() before netif_stop_queue() and ems_usb_write_mode()
-so restart work is cancelled synchronously first.
+On Thu, Nov 19, 2026 at 03:32:16PM +0100, Paul Menzel wrote:
+> Commit 0b7c9528facd ("i2c: Force DLL0945 touchpad i2c freq to 100khz")
+> forces the I2C bus to 100 kHz for all devices with the ACPI ID DLL0945 to
+> work around a sluggish cursor on the Dell Precision 5560. But DLL0945 does
+> not identify a touchpad model. Dell uses it for touchpads from different
+> vendors:
+>=20
+>     System                Touchpad
+>     Dell Precision 5560   ELAN 04F3:311C
+>     Dell XPS 15 9510      ELAN 04F3:311C (bugzilla #214597)
+>     Dell XPS 13 9310      Synaptics 06CB:CDE6
+>=20
+> The ELAN touchpads are the ones known to need 100 kHz, but the Synaptics
+> touchpad of the Dell XPS 13 9310 is slowed down without need. Its DSDT
+> specifies 400 kHz, and Linux logs:
+>=20
+>     i2c_designware i2c_designware.0: [Firmware Bug]: DSDT uses known not-=
+working I2C bus speed 400000, forcing it to 100000
+>=20
+> The touchpad scans every 7.1 ms (scan time field in the input report), and
+> i2c-hid reads wMaxInputLength (64 bytes) for each report. Tracing the I2C
+> transfers for 30 seconds of moving a finger on the touchpad shows:
+>=20
+>                              100 kHz   400 kHz
+>     read time (median)        7.3 ms    2.5 ms
+>     bus busy                   87 %      36 %
+>     reports per second          111       140
+>     frames lost                18.6 %     0 %
+>=20
+> At 100 kHz the host cannot keep up with the touchpad, and every fifth fra=
+me
+> is lost. At 400 kHz all frames arrive, and no sluggish cursor was noticed.
+>=20
+> So, only apply the DLL0945 entry on the Dell Precision 5560 and XPS 15 95=
+10
+> by pointing the entry's driver_data to a DMI table, which can be used to
+> restrict other entries in the same way.
+>=20
+> Tested on the Dell XPS 13 9310.
+>=20
+> - The `[Firmware Bug] =E2=80=A6 forcing it to 100000` line is gone from d=
+mesg.
+> - Re-probed the touchpad=E2=80=99s I=C2=B2C controller with debug output =
+on, and it
+>   reports `Bus speed: Fast Mode (400 kHz)`. The touchpad came back up
+>   under hid-multitouch.
+>=20
+> Fixes: 0b7c9528facd ("i2c: Force DLL0945 touchpad i2c freq to 100khz")
+> Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D214597
+> Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>
+> Cc: Dell.Client.Kernel@dell.com
+> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
 
-Fixes: 702171adeed3 ("ems_usb: Added support for EMS CPC-USB/ARM7 CAN/USB interface")
-Closes: https://sashiko.dev/#/bug/linux-4a4b564c-5831-4ca4-ab7b-5bebfad960f4
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- drivers/net/can/usb/ems_usb.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Applied to my for-andi branch, thanks!
 
-diff --git a/drivers/net/can/usb/ems_usb.c b/drivers/net/can/usb/ems_usb.c
-index fedec4efd645..ad09f75b9c89 100644
---- a/drivers/net/can/usb/ems_usb.c
-+++ b/drivers/net/can/usb/ems_usb.c
-@@ -928,14 +928,14 @@ static int ems_usb_close(struct net_device *netdev)
- 	/* Stop polling */
- 	unlink_all_urbs(dev);
- 
-+	close_candev(netdev);
-+
- 	netif_stop_queue(netdev);
- 
- 	/* Set CAN controller to reset mode */
- 	if (ems_usb_write_mode(dev, SJA1000_MOD_RM))
- 		netdev_warn(netdev, "couldn't stop device");
- 
--	close_candev(netdev);
--
- 	return 0;
- }
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
 
+--ssoq0aCfLA/BWz5k
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsb/7AACgkQFA3kzBSg
+Kbb3CRAAmEysBmH0IXOxK6lVsa5NmhzOhrXb957+q696tBZT8rMcpr8KXm4xJI1y
+lRuwyDDtjsV4lEqG7sFZ9zu42rF1hARo7rKyvci0+hgpG/CLF7FcGTsIOgXuA41q
+w/eji7uZj/4QBnSwbDHUF11qEp8sCGorKPj5/gz4FMzGraL6hivDmaznTSqGfANZ
+3JdObYe8pspj1ga3bCM65LhcJ+4Bf2gVM3DWNU8ay9h7oPADsIgOHhaCAKjHFkdO
+EnfZmmLKai/t+LTnYtzSitSDJDVthThq122flTtyL04DnzA4pMNR9kUvNwwdN3Go
+ZpyvkrcTFj2a8sIoV0q+Xv/q9wgRWn8Ubb+EhKE16WV+hh2Baqjx62A5eDLLYuX+
+90f8ZZTr9zxcHE4LYvH4RDIkFdMpUUgdADeSjqj/GNoDmXx5TyPBNi6C1Uxu0/3Y
+VGDmpbI9ZbVAWTXVgpgd6QKmu/tlyWpAT2Z0MyoQRedUHazQt4udCkWeZrSkJ+rP
+mMTI0F8/B4XZV7ZwyRyGchkF6sZoDhmaT231oh6ILFf/WOOSGYvd7O5qMCvxoyFe
+0tft7umHxdGWb+nempKyHJE7d85VNlCQ7ptaciRjAc7MsFZgLzWpdPVq3LSW0H2o
+bCyFY75kq+1O3eE8tTdimPMpe5xhG5dxgxhJGgWUpCRewE74+Dw=
+=ATC7
+-----END PGP SIGNATURE-----
+
+--ssoq0aCfLA/BWz5k--
