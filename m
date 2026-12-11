@@ -1,149 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=40.107.162.5
-ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797005267;
-	b=d+RCr2lZ61hAetGdIy1NxK0AxmiHG0JQhYWrsaoQzWuVRmPirRyArdlwKXhaAxf7MAIm
-	 lpMEXUkWL6l9lOXgOVijCG/NhS/6xwRPR/P2fRWfzq1Uzr2pW+7krMpEm+S3sm+K7sPcV
-	 WyH4iSCGU+bUoTgOMx5OuI0tWU9RfKTu3ciWeJS3RHAr5MvLyMdQXUDnWJfGb1Iu7uS/W
-	 Td9hIfaPMqhKe3aMgpAKmF1pjN4r7nYAsHPQ3TNNbnnFYlAhH8k8qcWrGc3ZE/H82RmzL
-	 XQivDzn0TnFDszQRTXjbZxgIslDLMhKmiONQQ8pmvHCUYVpjq3nnAjFMdyJNUa0FxWw==
-ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005267;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
-	 DKIM-Signature:Authentication-Results-Original:Received:Received:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 x-checkrecipientrouted:NoDisclaimer:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam-Untrusted:
-	 X-Microsoft-Antispam-Message-Info-Original:
-	 X-Forefront-Antispam-Report-Untrusted:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-EOPAttributedMessage:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
-	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=tj2O9aJNGSYSUCJHxhB1iQ304q8UKETOKbyxvc8EOxs=;
-	b=0qYUsekyujdBGrj1uVRY0wa7T/26bFExkumXB0LDJCxEcLO1gYUuoLRPY+xpwpYyI32u
-	 mI66s5wmcHxNDTf3Sm7P97rgsBWMh2hRFHwFoHZZ5nrvdw3V2QLfiN7IwZ2ToCJIb0ftn
-	 8V/AHb3rNq5c9tbnL+WSybjmfee2efNsKsVNbrUPYdRqwcUgm8yKpnZ4y7uw2pFjca4f9
-	 SyRs+eERKUMEw5LUgk/2S3NBuhu2t7g4wMZ8l5uQ3P/8zePgBxVvGyu3iGrjy9u+7WbZt
-	 XpiZSH+hPnKZNTAoEONhhxkrQTJPOC8LN2sETNv5wcJrI3ZfgXs8uAPtwCeyDmAYHWQ==
-ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=Q17UOzkG;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=Q17UOzkG;
-	arc=pass header.oldest-pass=2 smtp.remote-ip=40.107.162.5
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013005.outbound.protection.outlook.com [40.107.162.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797005271;
+	b=XCqNZxTf6IengsR59v68UUvzDkOX7QkZ+fXDS74JTGU07Kzkbhpx5RZhq0u+eRsIA/ui
+	 zGHVuXZrq43crWvoI/E2kRG+FDGRv3J09rQbtYRhI1NRD6hrJepsEfitHMWDNVh4T4pSt
+	 oQnGHjgJ05TJhFpDfMRxHnVKMjUsZkkD+3LVq0SFLRLaWSTGYQ7rXvQW7Y7tYx0R7mPLi
+	 vCeivSaLTARoah/g6zYDmKwLR/IyGF5ff01kxXqwpeTfcY0sBd7znjtf3b5KOo1ZEwzij
+	 gbyRR7e3kN7kzyts+WA03aGs8BiCl5FtjMCMX2VPxW1Br4dyGJ82i5Nmj6k8EHrjGUQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005271;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=0VIvy4XocoFufGkC77z7FzvvIG14yPd5qG7D8rP2K0U=;
+	b=s9Fq10byMFlhMpUwH4uEsbSqiugyLTsefXxEH7W68ayTL4qquyFEHKSUdCt/Ob39csaW
+	 ldypS56s/JEozJ5oTeEwiWvJOexiEDeQyUXoQRJiu2n5eFN7VYnAJdP4HR3uKCXYPb9hQ
+	 bUWxpH4LAgyG53xO79MGTyyyfjCJU8mHUXNN38x0KLfRKesMzh55HgsAEvAU1V4JcPyLY
+	 v9NJfglG0TijQ5ZMXl33BBDszRJ/qcYwzr2zWRJ7+GHY3wnHSa8coBXAn3pvAAWhUroj4
+	 9tcF49ekAYQlRP316CWqF6d+a2HsDXLTykgAv0ucELLuFWIPo1DrHfZWqLunL2v2mMw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=nkkZKXTd;
+	arc=none smtp.remote-ip=209.85.160.178
+Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADAA9606A334
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:07:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADAA9606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B27606A689
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:07:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0B27606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=Q17UOzkG;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=Q17UOzkG
-ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
- b=saNxb99dtuANL7K8aYDH21X9NBtlDMvMYq3G3D6HAZ0VIpIH7xFUX/MgBfolAbRqZX5puxHe2fd9Aff6OqxzjSQWUhzItfEYppLP7zsYjQfcBwNUPjGB/2vkvjcrMW5hAbXTMNrFgIXWA3AzxVNyYX/2ZU21zJfjDMdKA9LCPUtEk4B8mrzeKnYzzOZtMMmByPn1MH6Jlw4dKIFzzBkeV/mQr8Z4SRqeF6yBaUNgHzV+HwpyvL44qDw0i/1DSDY876xvU39Qyw4HrexQoSYHMQXyyjS0hf9qPuaraUKw6PR8tQ9EB27vZtBAqjj5q4Qf9B18LroQ/AIrUcsh9YmrTA==
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tj2O9aJNGSYSUCJHxhB1iQ304q8UKETOKbyxvc8EOxs=;
- b=oD6YryiXejNrbYXCltrD+ic2V/fVR5NflDnMJUiuJPsUvHr9y5N56JypNnbeMFHJV9mKG0cqjXjd+2LMJZiq9Y3U5vpuMNFqN68juw/uHL4TBqA46FRyK0I5qa1NkTiqKmxPLbmP1iBQkvbH8HrwdAi1wyXIZ7g1HsVenuHGmdbVFKbve1U9c2D+0vHQqyMLdpH3JbOiTW3j5Ee+dBjGySfe+ghFJWpXvEzxtOeJF7baZbTx7wtNGMItdkVt6WRbo+U5nrnfdaA9PAXiygw0VS3Zc++jNDgRW2Kwp8V4y098mG+TOZTPzIZnIn7NVNgTIglUDbpewRKerBN2t/3/OA==
-ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
- 4.158.2.129) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=arm.com;
- dmarc=pass (p=none sp=none pct=100) action=none header.from=arm.com;
- dkim=pass (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
- spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
- dmarc=[1,1,header.from=arm.com])
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=tj2O9aJNGSYSUCJHxhB1iQ304q8UKETOKbyxvc8EOxs=;
- b=Q17UOzkGp/0/sOQXcJeDJf3XuJxkS4s8L2pu7ZkIl2xR59p3Yrjmx01f8OZJfW4jQqCL2VGn7X6YKB7aJSc2OrT44DRXCQ+DBZUvGVICoottMgRUOihwEVesOiEyaRdyXmqqCD2ZCq547NFju4lKnczaVsxbD/u71feFNlIotb8=
-Received: from AM7PR03CA0005.eurprd03.prod.outlook.com (2603:10a6:20b:130::15)
- by FRZPR08MB11163.eurprd08.prod.outlook.com (2603:10a6:d10:137::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 16:07:39 +0000
-Received: from AM1PEPF000C1ADB.eurprd02.prod.outlook.com
- (2603:10a6:20b:130:cafe::67) by AM7PR03CA0005.outlook.office365.com
- (2603:10a6:20b:130::15) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
- 11 Dec 2026 16:07:39 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
- header.d=arm.com;dmarc=pass action=none header.from=arm.com;
-Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
- 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
- client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
-Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
- AM1PEPF000C1ADB.mail.protection.outlook.com (10.167.242.106) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Fri, 11 Dec 2026 16:07:38 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Bqct5oAFMTB7ZxYGnF7R8SCPPlUObr31Ha1cA6PaFEO/bm9hqNKei4E7TRpurEmCxWNKws7annpfTO9kI/6tWcuZCdBL4OBRRri1i8EqrNwYnFqrqneQbz3+EG+kima13ua46QEhufwMB/dDU+ZLh+1wtZEqFJ/SQm9yzK03Tmg66iM6BXbwY7S+Nr5pCtg1JaBe/NA2HOx+yJODuYaLRGhkgIpXv4KJ1X+8mznWSDdfkMKFb+YTRMbzLXjCcHhRJ7tGfAaELecz39P+GSHH88gJPtO+bSxFlqxrbgZ9KUwBjFT8/ObgsmYyh6HqK+iGJs3u+cxgEoTuyYl8ElRNFQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tj2O9aJNGSYSUCJHxhB1iQ304q8UKETOKbyxvc8EOxs=;
- b=zGTimQ7bTiGlCy5oTaOb7MGPiqknV1t2Vtb4Hbarw+sivoXfsU2J5aEEMrUECu5yDkwsp1qrqBru9YQum17yrI6w42L+Dz5Mu+TGux7rXkdszv+LeEujZcQYVV7/+iNWxzA8AfiHRUm+ch5ul9NOWgFtB5QU8NbBID9ecl5SjQC7LpPTDnGNrfvuPkLMOxhVA5roV6mIgCKDY1pkOLBJh8xoOTXHWgWs929i8YWpeHn4Uf2NRl0/+znmkUcKFsgVMT09zX46hn+PU2AqnjeEQQ4VJG/IP/4EisbFeQBPSEAVUOByeOx1xRzlObuyEfl8MHUYDWgZzk9qR1vvDXu+xw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
- header.d=arm.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=tj2O9aJNGSYSUCJHxhB1iQ304q8UKETOKbyxvc8EOxs=;
- b=Q17UOzkGp/0/sOQXcJeDJf3XuJxkS4s8L2pu7ZkIl2xR59p3Yrjmx01f8OZJfW4jQqCL2VGn7X6YKB7aJSc2OrT44DRXCQ+DBZUvGVICoottMgRUOihwEVesOiEyaRdyXmqqCD2ZCq547NFju4lKnczaVsxbD/u71feFNlIotb8=
-Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
- signed) header.d=none;dmarc=none action=none header.from=arm.com;
-Received: from MMZPR08MB669593.eurprd08.prod.outlook.com (2603:10a6:190:53::6)
- by DU2PR08MB10067.eurprd08.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 16:07:06 +0000
-Received: from MMZPR08MB669593.eurprd08.prod.outlook.com
- ([fe80::f3ef:efa8:e69:8b28]) by MMZPR08MB669593.eurprd08.prod.outlook.com
- ([fe80::f3ef:efa8:e69:8b28%7]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
- 16:07:06 +0000
-From: Karunika Choo <karunika.choo@arm.com>
-To: dri-devel@lists.freedesktop.org
-Cc: nd@arm.com,
-	Boris Brezillon <boris.brezillon@collabora.com>,
-	Steven Price <steven.price@arm.com>,
-	Liviu Dudau <liviu.dudau@arm.com>,
-	linux-kernel@vger.kernel.org,
-	Akash Goel <akash.goel@arm.com>,
-	Lukas Zapolskas <lukas.zapolskas@arm.com>,
-	Chris Diamand <chris.diamand@arm.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>
-Subject: [PATCH v1 02/13] drm/panthor: Add support for v15-AE to panthor-system
-Date: Fri, 11 Dec 2026 16:06:24 +0000
-Message-ID: <20261211160642.652431-3-karunika.choo@arm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211160642.652431-1-karunika.choo@arm.com>
-References: <20261211160642.652431-1-karunika.choo@arm.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: PA7P264CA0068.FRAP264.PROD.OUTLOOK.COM
- (2603:10a6:102:2de::14) To MMZPR08MB669593.eurprd08.prod.outlook.com
- (2603:10a6:190:53::6)
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=nkkZKXTd
+Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-55d03bfd477so12138951cf.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:07:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1797005270; x=1797610070; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0VIvy4XocoFufGkC77z7FzvvIG14yPd5qG7D8rP2K0U=;
+        b=nkkZKXTdXnP4ge7ApvYINNzQPksI09UaUM7QFiS6Zgu3IZ3xbOjHiXzeR6uyzaLqss
+         OBtMmXhJuXLNJkrklfqk1c4zCs26Yf2m/e5c3tFSFuRSfBSGCDhFBjFFMC+eV5DSqslU
+         /QPKpajF5x7shM7cV/P7FiL3SfdjuDY8xXqxGAQIxCREeUCk0BolupMVX/KA7oHmTuYu
+         GGC8/HJGNDRVMY6GbzD2YipNMhXW4CFZxaLdwphkQrfvTGcVvFL6X/sjQ8MoIdpvdOhs
+         Q/5abA2wddMDyum40t1wNkrbgvI1r65SGWGrhvyf7GN79S2dqr41Sr8MlYl72yUO2PlO
+         1iBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797005270; x=1797610070;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0VIvy4XocoFufGkC77z7FzvvIG14yPd5qG7D8rP2K0U=;
+        b=IL9j08UFb2fVOA4ymOcwrRVrGvQAiK39yXq6ecRbebTWPHLFwW+RmMGufobSGSFzYT
+         mo3ENZwR+Znj8fkRKnDJwLjAaNE1dA0WFZnxp8LIZANVeW579eKrtmIYqvmzPC+AGz2C
+         2upN3bDLkahbYBPd8L3/JAHbLR5wMH9RLh3iURxI+XH3S9e3fZT+Qt+0xbF7Dfo4oSOO
+         Y/DTO+6WSCDowi9QrMHunhSTg8SnD39zSdUV/ZY3DuQsg74dq9La5qZM6Q0D2NseM5Am
+         jYwm+U4lYEYjLh7MUj31WgmG2YJVbGgNYnjKLhFA2rLv5zSwi20ASZZg3arJwBiR5x9e
+         sFbA==
+X-Forwarded-Encrypted: i=1; AL+hErGSRE96YT2n7PYbVlm282IGvPTPrKcQrSeUF4jTWYjJ34TkDvLCJc/7FyFxjmv0tWskQRu6e+Ma6dFXLgI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8NFhLMEKjK05y0FLMVrGt6fUQpmgJgI6O9SkpKRsVQpCt6x4ve
+	HcLK14WmnZBLBCPfDrYXIW7a31v4tv67Nn5JnDCgy1gLDBHESIHWdjV9zi2bjYRc3Iw=
+X-Gm-Gg: AZFdTZd2k7vjUiLd5w3t54l6EblVexyliRlq+cATxFx4/aFv11sIRWsFQhYbO3gT5nI
+	GmIkbmk0muCsJ7QqApPMWoGuqf6zx28eIT+J5mIXrlMZyqDRzIQOEd0oFzE1yOl6Bel8g7dIXj/
+	MuRZJFS+iNC9YUgpKMvJKqFkSj6TuwuQ+HIk0xy8Q/8T/dfOrKPCM3eAAr/3yxiqAccYZrAS/6V
+	D/niwEjBFTLNJ5BSVJRqVNYipiYaN+wkHPV8yA6nJB/PqKHgqsE+TcSxxmLcA1fZaiSbBFlvz+R
+	yzNwvvgc8Iz5yImAslLI4kvg1UWCCxYxX402XSF2JhK+AgXPCGimeIB0jsHPZtZgKThcON4Z9S3
+	UI/kVKJNr43vmirG47+p45VPLElyIMwDmFV4N5vUe8b2rbC+VOEMirMmWR6VigvtOOQZ1cZg9Kh
+	3naxWf+xCn+tvagCQBVJoqWGUcWzjmVHHWEPG5HCSTUee5vUcv7yiWVWtNrgQl1MaZO7wQMOz1l
+	4jtgGwQaoDGtttJoEmaS4f0qHKZpMalnV8AfrSR1zfqT5hD35V1ybQ8keJU0RldKl5DOI1Q6MHV
+	tT3vLXgNXgaclzebZz7Egje/T1beNBUj/Kyh6l0HTwxiKJ2FJHehiq002zj2C6uDHEze6BIzTsN
+	gW20mih4eUe3iZXMLmvx/AjEMTMKFO2g=
+X-Received: by 2002:a05:622a:1391:b0:55d:80af:ecbe with SMTP id d75a77b69052e-55e990ffcc8mr55099771cf.67.1797005269955;
+        Fri, 11 Dec 2026 08:07:49 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3f144c4sm24299506d6.40.2026.12.11.08.07.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 08:07:49 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xc39w-0000000D48z-2sSb;
+	Fri, 11 Dec 2026 12:07:48 -0400
+Date: Fri, 11 Dec 2026 12:07:48 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Detlev Casanova <detlev.casanova@collabora.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Sven =?utf-8?Q?P=C3=BCschel?= <s.pueschel@pengutronix.de>,
+	kernel@collabora.com, linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v3 3/6] media: rkvdec: Use the DMA API to map SRAM RCB
+ buffers
+Message-ID: <20261211160748.GF2497031@ziepe.ca>
+References: <20261211-rkvdec-multicore-v3-0-4046795546a1@collabora.com>
+ <20261211-rkvdec-multicore-v3-3-4046795546a1@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -153,175 +111,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic:
-	MMZPR08MB669593:EE_|DU2PR08MB10067:EE_|AM1PEPF000C1ADB:EE_|FRZPR08MB11163:EE_
-client-request-id: fe05a6ed-9319-42aa-8bd3-a02984e39f0a
-request-id: 7c122b7e-38a4-4370-0d74-08df57a0cd8e
-X-MS-Office365-Filtering-Correlation-Id: 3920771a-f27d-42bc-e0a2-08df57a0e0fa
-X-LD-Processed: f34e5979-57d9-4aaa-ad4d-b122a662184d,ExtAddr,ExtAddr
-x-checkrecipientrouted: true
-NoDisclaimer: true
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam-Untrusted:
- BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|11063799006|18002099003|56012099006|3023799007|22082099003|261022075727099003|261021123027099003|261021121427099003|260925021311599003|260925022911599003|260925021911599003|10067099003|261028144727099003|261026140227099003|261009223027099003|261102123227099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info-Original:
- MxD1Od/VI7BNZXmaIMheeEfwSgPXK45U/M3Ybs65xxO2yufC8JaW8kn4G4u22yNEONZZlFMQ3i9QH4zAee0ccQ5xG6u/qKK9/RCfWreBc0WeWGZqZ8viqI3G9p1wO7PtOTpA49z1pN0tOIvunYo4Z/ZJ0eoFoGsuq/lytbpoaavHdP+KywqdfdjCYenWAmk2ZuI5FKsXHKCYBsu5Rp3D49JhJQ+B3xpRap5/XO7bBlDfEg2XWnDnFQburFG6veoynxJvyVPGXErmL/W8yFR5Zr8JKx0tk3X3oJ6ajLtl8Eag65Xk00Itar+KBXsmakkWbPEaKxNcro07ZaulOXqxmjoT+9LEgs/YrDyAjOM+toFWBOgAJDMvMnmk6fHNxRBHAJhy1chagdkYsDqyDdtJ4quWVNzgnS8GfoSvPPkcscfoZBcfjNvdET1kp4YVyRRHeqCIFXx6OpqDWB0iZJKOMj4hIm2xxF7yB7O+5HDpR7EZARUqyI3oOY0KK41FhtKLnmbKJT+JGFdVnFIBlZoTo4SNKXK+JcZHjCMXnCFkW/9T7BLatuwUwndOezbnnaBQ1S0YCf0dub/q4ZvUd3KKU0PL0fWlSZER24gvub3SU23bFblwCzIt3ezhKlJCobp4kI0bMs7GgzyoeZtj71ED0McKrhS2eRRrXhAwkDm5i8Y=
-X-Forefront-Antispam-Report-Untrusted:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(11063799006)(18002099003)(56012099006)(3023799007)(22082099003)(261022075727099003)(261021123027099003)(261021121427099003)(260925021311599003)(260925022911599003)(260925021911599003)(10067099003)(261028144727099003)(261026140227099003)(261009223027099003)(261102123227099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-Exchange-RoutingPolicyChecked:
- Lvn/48jaEFeBJ/VDpTNNRhiYCFsFE5FjvW+M9dgE++uPtO9bU1VPZWHZPngraltUJAI9Sr+1PGxz9a3002rTz9yUONGBxcWNE2oV2zKzzLpsisTqayF1qavWKZt14W5rYhqsNhXhe6H/nKyQs+OO/67g8CT5oHl2LifhWUKJ8mxle99KyOLdqz0OqbBpHhrWuQUahnHIHS2k1K0w6uUHYQGqwFGDzDIcMYQTxM/h5hBgJiNf+aHDH0LziqPEy9xJYcEy1/tPxufqay4iOfHSZR3Ou4+ZKyyZzkAz9+D0yKAwYmQ4dzOhBsmFerlh/3LaGgQ69WUZ3Cl/skkNEUlBuQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR08MB10067
-X-EOPAttributedMessage: 0
-X-MS-Exchange-Transport-CrossTenantHeadersStripped:
- AM1PEPF000C1ADB.eurprd02.prod.outlook.com
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	7c122b7e-38a4-4370-0d74-08df57a0cd8e
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|35042699022|376014|1800799024|14060799003|23010399003|82310400026|261028144727099003|260925021911599003|10067099003|260925021311599003|261026140227099003|261022075727099003|260925022911599003|56012099006|261021121427099003|261022105027099003|261102123227099003|261009223027099003|261021123027099003|18002099003|22082099003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	2t3KPd7YvlbfG7C7uJgJuRVXmKlf7NwsTgwgcl4h1SO7NVWgKrvXjKWDouWfPaiikeFUc1EaHqFRwaihQk/YiZ0fB6exqsDvM0cQFITnlZv7fDwDNkHh5BRr4KZg9IOdNj9UqaaEcZJicu5/lXt/BQF9bNX3Xi0bwUQC8vRAxH4e+cL6y6fXjh4OjoqrqXSlVRCdjJXEx55SmmAOX6meZr6uhGKmsi2yqHLy3OA2SDXiZkWpIxx0vdiTExMg4iKYW92zkSa8ajbhQffckv6p4bQeKCRBLNDZezVeUhOwcG131KBu7SIfcn2gqNHoe6GAQeCXdZqDC7I8ORwbY+fmJokLA85qZeW7GM+piNae93QZskK2T5edcwWrZTIMcwTs4yS9mFpprWlLaUH4Gb/8+ui+KC3VM0KBEyyOyX0pDkDkWNBx1h0LFKRMq4+1TJge/aCyjg5RPGTENBgs/T+bwr3i9+7tlV3jpbaAu+rhXUcc0aFAK4rpY9d06oVKMx39NBMOwFRX+7dpGvm5/RF5Ene8vLLGZV1AyjqVKk/gk0VxokeDV+AnbQ0vX64bJWIuS+jgFeql7KIypEQtyaXAMaECwOGkc/2YOeRU0G017Q5hDhL3uQ7YJJNr2xSmXN1qPIj1ganhq8BqlcTR7Nkdj/a24nKDTZ4Nzeg0cfkwbf77y8KwX5FvYETmo3tPlFwgi9dCmSfT3rkq5Rn9o8BXsQ==
-X-Forefront-Antispam-Report:
-	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(35042699022)(376014)(1800799024)(14060799003)(23010399003)(82310400026)(261028144727099003)(260925021911599003)(10067099003)(260925021311599003)(261026140227099003)(261022075727099003)(260925022911599003)(56012099006)(261021121427099003)(261022105027099003)(261102123227099003)(261009223027099003)(261021123027099003)(18002099003)(22082099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	jQhhPEEVpx2DtRLVtlhgrtMzYKyRO6fcnZp1Bo8J6c/g+e+a/F5t9wuqQND0q1vgtzhMNHGxZ/WZbO7CrndpwnuzTrOZ16GdA4vH80FGDUKpgSvd5qzzXiaXHb/Xdzibldy2GW12R0DRW38YGiPNyPyCplZiyh/5KFATxoXQ1jaNUCXxfcyys7B4+o++8uiL4OJGnuOl/W7VDuTs77rfQwM27cu/1LFohMtV/CKrxCy/1qxyIVTLIksrFtOsA02OztILGWgyna3+pabrxMuTlKR1ykWY4njGm/xxQ47gC4ks4b3Y61DwqyHY0GRVKhp/nXQlOuq27bO2A+lelHZDjqAI2/tdqu5PLkUx/iVhAJuxzhkxYLsxBTcZNPe75JJFsMBvIYBiDNKOh9HZyA5eODtxsWu0RoLG6iLYNZlzH12pe7dCcQOhFrj4N9pLlrZg
-X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 16:07:38.9924
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3920771a-f27d-42bc-e0a2-08df57a0e0fa
-X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	AM1PEPF000C1ADB.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: FRZPR08MB11163
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211-rkvdec-multicore-v3-3-4046795546a1@collabora.com>
 
-v15-AE moves the IRQ_CLEAR register from 0x4c to 0x48 and introduces
-per-resource-group configs.
+On Fri, Dec 11, 2026 at 09:26:08AM -0500, Detlev Casanova wrote:
+> When an IOMMU is present, the SRAM RCB buffers are mapped with
+> iommu_map() directly in the device's default DMA domain, using the CPU
+> virtual address returned by the gen_pool as IOVA. That IOVA is not
+> reserved in the DMA API IOVA allocator managing the domain, so it can
+> clash with other DMA mappings of the device.
+> 
+> Use dma_map_resource()/dma_unmap_resource() instead, so that the IOVA
+> is properly allocated when an IOMMU is used, and the correct bus address
+> is used for the device when it is not.
 
-Add helper to clear IRQs depending on if the GPU supports partitioning
-and set the coherency protocol for all available RGs.
+dma_map_resource picks specific IOPTE attributes assuming it is a kind
+of MMIO, this driver is OK with it?
 
-Signed-off-by: Karunika Choo <karunika.choo@arm.com>
----
- .../drm/panthor/system/panthor_system_drv.c   | 52 ++++++++++++++++---
- 1 file changed, 46 insertions(+), 6 deletions(-)
+Certainly map_resource is a better choice that iommu_map..
 
-diff --git a/drivers/gpu/drm/panthor/system/panthor_system_drv.c b/drivers/gpu/drm/panthor/system/panthor_system_drv.c
-index ee1971178734..e076b1753da2 100644
---- a/drivers/gpu/drm/panthor/system/panthor_system_drv.c
-+++ b/drivers/gpu/drm/panthor/system/panthor_system_drv.c
-@@ -17,6 +17,7 @@
- 
- #define AM_SYS_IRQ_RAWSTAT			0x40
- #define AM_SYS_IRQ_CLEAR			0x4C
-+#define AM_SYS_IRQ_CLEAR_AE			0x48
- #define AM_SYS_IRQ_MASK				0x58
- #define AM_SYS_IRQ_STATUS			0x70
- #define   AM_SYS_IRQ_RESET_COMPLETED		BIT(1)
-@@ -31,6 +32,9 @@
- #define   AM_SYS_CMD_HARD_RESET			0x11
- #define   AM_SYS_CMD_AW_RESET			0x12
- 
-+#define AM_SYS_CONFIG_BASE			0x1000
-+#define AM_SYS_CONFIG_STRIDE			0x1000
-+
- #define AM_SYS_AMBA_ENABLE			0x300
- #define   AMBA_COHERENCY_PROTOCOL_MASK		GENMASK(4, 0)
- #define   AMBA_COHERENCY_PROTOCOL_SET(regp, x)	FIELD_MODIFY(AMBA_COHERENCY_PROTOCOL_MASK, regp, x)
-@@ -67,6 +71,27 @@ struct panthor_system {
- 	atomic_t probed;
- };
- 
-+static void panthor_system_irq_clear(struct panthor_system *sdev, u64 mask)
-+{
-+	u32 reg = AM_SYS_IRQ_CLEAR;
-+
-+	if (!sdev)
-+		return;
-+
-+	if (panthor_am_has_partitioning(&sdev->am_info))
-+		reg = AM_SYS_IRQ_CLEAR_AE;
-+
-+	gpu_write64(sdev->iomem, reg, mask);
-+}
-+
-+static u32 panthor_system_config_base(struct panthor_system *sdev, u8 rg_id)
-+{
-+	if (!panthor_am_has_partitioning(&sdev->am_info))
-+		return 0;
-+
-+	return AM_SYS_CONFIG_BASE + (rg_id * AM_SYS_CONFIG_STRIDE);
-+}
-+
- static int panthor_system_regulator_init(struct panthor_system *sdev)
- {
- 	struct regulator *regulator = NULL;
-@@ -157,7 +182,7 @@ static int __panthor_system_reset(struct panthor_system *sdev, u32 cmd)
- 	u64 val;
- 
- 	/* Clear stale RESET_COMPLETED IRQs before issuing reset */
--	gpu_write64(sdev->iomem, AM_SYS_IRQ_CLEAR, AM_SYS_IRQ_RESET_COMPLETED);
-+	panthor_system_irq_clear(sdev, AM_SYS_IRQ_RESET_COMPLETED);
- 
- 	gpu_write(sdev->iomem, AM_SYS_COMMAND, cmd);
- 
-@@ -182,7 +207,7 @@ static int panthor_system_reset(struct panthor_system *sdev)
- 		}
- 	}
- 
--	gpu_write64(sdev->iomem, AM_SYS_IRQ_CLEAR, AM_SYS_IRQ_RESET_COMPLETED);
-+	panthor_system_irq_clear(sdev, AM_SYS_IRQ_RESET_COMPLETED);
- 
- 	return 0;
- }
-@@ -195,17 +220,18 @@ static void panthor_system_coherency_init(struct panthor_system *sdev)
- 		sdev->coherency_protocol = AMBA_COHERENCY_ACE_LITE;
- }
- 
--static int panthor_system_coherency_set(struct panthor_system *sdev)
-+static int panthor_system_rg_coherency_set(struct panthor_system *sdev, u8 rg_id)
- {
--	u32 reg_val = gpu_read(sdev->iomem, AM_SYS_AMBA_ENABLE);
-+	const u32 base = panthor_system_config_base(sdev, rg_id);
-+	u32 reg_val = gpu_read(sdev->iomem, base + AM_SYS_AMBA_ENABLE);
- 	u32 new_val;
- 
- 	AMBA_COHERENCY_PROTOCOL_SET(&reg_val, sdev->coherency_protocol);
- 
--	gpu_write(sdev->iomem, AM_SYS_AMBA_ENABLE, reg_val);
-+	gpu_write(sdev->iomem, base + AM_SYS_AMBA_ENABLE, reg_val);
- 
- 	/* read-back to check if value is accepted */
--	new_val = gpu_read(sdev->iomem, AM_SYS_AMBA_ENABLE);
-+	new_val = gpu_read(sdev->iomem, base + AM_SYS_AMBA_ENABLE);
- 	if (AMBA_COHERENCY_PROTOCOL_GET(new_val) != sdev->coherency_protocol) {
- 		dev_err(sdev->dev,
- 			"Coherency protocol (%u) not supported by device (%u)",
-@@ -217,6 +243,20 @@ static int panthor_system_coherency_set(struct panthor_system *sdev)
- 	return 0;
- }
- 
-+static int panthor_system_coherency_set(struct panthor_system *sdev)
-+{
-+	const u8 rg_count = panthor_am_resource_group_count(&sdev->am_info);
-+
-+	for (u8 rg_id = 0; rg_id < rg_count; rg_id++) {
-+		int ret = panthor_system_rg_coherency_set(sdev, rg_id);
-+
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
- static int panthor_system_suspend(struct device *dev)
- {
- 	struct panthor_system *sdev = dev_get_drvdata(dev);
--- 
-2.43.0
-
+Thanks,
+Jason
