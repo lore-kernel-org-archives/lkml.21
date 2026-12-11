@@ -1,76 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797013751;
-	b=G2AZ8ACjrXdN8OTaipIxNrsD4cq6b308jiHMmBFULt/Fl0r4KeHsjn0RlxCWsnC91/Yk
-	 6SUaPTs/2iyRSLm2su9iBP3fIweeZSmyzETMnA1SEAVcZB8rNxfTOVbggP0O7sgidXwVq
-	 v/BdtyE2jKaq5StrCwiJ3cQxxW2VKCwp0DhCKUvNB9kfWqGKBLkVOWabaVM7dhvhcS8zD
-	 nR1pCBqIo2z/OaVL/q53y8Pds5MN3CgZNY/fMkYVRSB/cT/G42vKUZsK+bEoRNkAfKSwt
-	 FFh+AWhbjH58dzie6m6mA0oYZ/vtQkIGlbJLNQMP9dfzEkzRcwJS8D/QbmVQofFeA3A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013751;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=5DzoRvLiBoZu25O5JVuqx5L/jF2LxfPZIvT9m7uhdNQ=;
-	b=Z1FqHOQL/nPLOF9U8iMFoCGUqkjocqgVjLZYu6+qqVJdFdbxSLWwpF4MPo9m/zSI5glP
-	 MnQyNqEU/teBcfxx8SrKNk2DOXdcQ2LVnp2fCmWgjY1e60ce9+UD16dAcfiHN+gJA5iJT
-	 gBr3kaTALaO/5rat0AKFpqXbogpiHFR3J1BAqqWHFjH2ufxjsCc9h8YUD2Qf0E+L2h9lM
-	 PL1LCRxdOhgBy0Q/I3MdMSo1Jp4RM7XB2G3jYgKtwLYblp1U/jWwFAOXazn9pf/3OoNRS
-	 KZPbIy2TBSczywqwAx2IAN4BQ4d6fOWDlI1d7MEC5jyiaunXuRXNx803/n9y+keW/zQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XMxwQTVX;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797013993;
+	b=kanxA20hokbi8fIFq7OEGDvmDpKts+r1X+gNWHDY9R2U4KuXXr0abCwztdL3A2z+U5xe
+	 GoWlr47fwXOAx2fKlTSzgwAy+I9zQAdFM9O/TruRwqUfICpTE4UzOowC/W0hNbFCLjRIb
+	 h8sTNi5/Iz0DK6iPmW0K9WgXEdGFuKXea9H+BjMbFZnNPu9fWd1D2TMIivV+JOyjH072/
+	 2h41ieaVRiUmb36WDhwYZemNDnTrmwu0qemDAgvezS3OLJZFBJy6lmTpGqsCggeZCDZgi
+	 Q5ZouIcwuWl8SBnnbNY91FpRlta4dg0PsECe6LBdqE2dJZIss9azV5zNRuZzgXsXJ3A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013993;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=5cWcgQNcTKHiiYnm2HlBWhVDv8Tq9G0Bf9XaefGIkrI=;
+	b=J/c+3dCF58LWFTrC0D9ertCVKXoJDV6HnBK8+n4uSG1mes9r3givTBGtbI30O4AAetrd
+	 pETZDjinhyfzSZjRmMI71zLDk9Zd7BsFlLzj59Ui63jSoEGNKT8vE1oGTeX71iwYA/c7k
+	 eX6KHRYVU+F8jbhKstQWWAZuPO+WTu8sD5BDQgZd6AecHSFKEJnxQlpPcpb1EBJ4KpZ5t
+	 BGDr6D+IJuD1O0+99zDwnN/zXlWzU9+mMRlLuU81GXFUCgxuE49VHSIm8ai3k9UOZu2G8
+	 j+6BEyvoYYQB+aL8fB0WMMPpPyDa3qOXP1aF21DBs7FrjHxqCEEl+9HYgROQciLxj4w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UP7QAjlz;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="Mbg/Dh3V";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73C78606A31A;
-	Fri, 11 Dec 2026 18:29:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73C78606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34C09606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:33:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34C09606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XMxwQTVX
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UP7QAjlz;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Mbg/Dh3V
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797013992;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5cWcgQNcTKHiiYnm2HlBWhVDv8Tq9G0Bf9XaefGIkrI=;
+	b=UP7QAjlz4KkJgNBpQ4DEC4jhZ39IBXFFnOwbg+nQytffRq4MW6kPw4qkSnLTaeddWFq3oZ
+	ThCDzAQXWhjewxKpF1kLF1pfqjmGiIDBT5bQnDba4bntuxskfxukyPbZa2RAuH4YRNJbLI
+	+C2g7vzVOVgKoah9BnuZDecCoKSaQKA=
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com
+ [74.125.82.200]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-180-CnAfzeI3OAahGGLVLL543g-1; Fri, 11 Dec 2026 18:33:09 +0000
+X-MC-Unique: CnAfzeI3OAahGGLVLL543g-1
+X-Mimecast-MFC-AGG-ID: CnAfzeI3OAahGGLVLL543g_1797013989
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-383ec96a7deso1875165eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:33:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797013988; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rklCcAbZKU1wCZ3HyRZLjIyvxzx/Nkw2sgJKQlSRoJ8TXDK8vLdwUIqW35OJ7yPfJr
+         Mbh9ICwrz2sf4QbD87R/T6kFL0EwIu9MDypT6EcEOXbCAD4s2V/NaRe1lEZ7xZRvlNtN
+         FTKQ5SUdDHy1n/lvR6YAmYHPpSNXI5coPnUG2CB97QFQgadoKKGUWttE2PFsBxEPvXK8
+         mAROOIH9cLJBpzKjxeh2h56Uw6EP4Tr4NWlQzcUTRn/8eWw506fWgKHdGojugFyyqyXG
+         nv2N0z5xiwE9qmfAYc0BSS8ysUCFSBwXhzz4cIN0eiAiwswn/GC++IBsdeKesgsU3kh3
+         x6LQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=5cWcgQNcTKHiiYnm2HlBWhVDv8Tq9G0Bf9XaefGIkrI=;
+        fh=/79/+5i+Hqji1FDkDY7apzrhq9JAeBQRtd99ztUFkcw=;
+        b=nGFmKkGp3y8suN88cneFgQaBb/eteuR4vDG9I8Hn7r07Rb4g+k9i875APohMrzBEO1
+         V/cRs6Bvs9Ie2x4HelnlN1uNLrJ1Yxf0PPIn+0ALmIt6SipXWt84pdCZZxz4tuLGvLI7
+         hTXD0zxsktFl803JXCRMBfnRcK/CfVXod5LfQWUDCv5nSkvutPX4GMhGUDkrrbaxFIHy
+         x/ji7NmbmcAeu6jTGoXUdlwBz0amXyIr6HUgxyIBNNauePlH0a9s+/I1j2wGZKx0kbxu
+         759ZHUQJaJqLqpRqTyeg5QZGy+aAVDRsZA+lI/JBygS9hcH5fOEY6n3pFWRc74J0WOmP
+         ULJg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797013751; x=1828549751;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=5DzoRvLiBoZu25O5JVuqx5L/jF2LxfPZIvT9m7uhdNQ=;
-  b=XMxwQTVXEv/LJ9YIVOGhNOJVzqhjcHXQgrwOz4okA3myn5qQVfuM9Il3
-   exXF3Gjl3d6JhRCiDK7wvIyhwoAmF9fDxZ/7edSYmRNv3KG/XA+iR1SP/
-   KFwcvnlgGVpVsjpYsFcaWqMre4ZQEoVcLLVP+wySCi8ugU3PJcZ7xH7sD
-   IK1u4rc9ObVs9YiW5vVpYj03KkT+9wtUj9LFA0HlXTBAeCGtPd1B20JvU
-   x+SG0UEV/yzzgDjYQ0OR4b2NDLiT0BrihQ20WRsf5TcLvqGrUZGfwGn6Y
-   cy/eZjVYE97Fe4MCOxboVonlrr6b6mwmD1tgPnJ3tbX3cDyQTycOxynR8
-   Q==;
-X-CSE-ConnectionGUID: OhfWYrHnSpaWLs044kGO9g==
-X-CSE-MsgGUID: 4ZM3uj7fRqKrCAlr64Gbnw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5893102"
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="5893102"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 10:29:10 -0800
-X-CSE-ConnectionGUID: N8Gpi/UNRBmpMKmx+hxvlw==
-X-CSE-MsgGUID: eoD6ThWfR3mVVLT+eGiaXQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="15696701"
-Received: from spandruv-desk.jf.intel.com ([10.54.55.20])
-  by orviesa008.jf.intel.com with ESMTP; 11 Dec 2026 10:29:09 -0800
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-To: rafael@kernel.org,
-	daniel.lezcano@kernel.org,
-	lukasz.luba@arm.com
-Cc: linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Subject: [PATCH] thermal: intel: int340x: Add 'quiet' to hidden choices of SoC power slider
-Date: Fri, 11 Dec 2026 10:29:02 -0800
-Message-ID: <20261211182902.1267547-1-srinivas.pandruvada@linux.intel.com>
-X-Mailer: git-send-email 2.55.0
+        d=redhat.com; s=google; t=1797013988; x=1797618788; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5cWcgQNcTKHiiYnm2HlBWhVDv8Tq9G0Bf9XaefGIkrI=;
+        b=Mbg/Dh3VaenWjiH+N2wSsMqCVPAoJ46OP9UJxc3SPdYC4gk8GrBFOEgObysKWidGjV
+         FkD/SL5b73f8sXRhGnC2P3BXEDU1fb7R5qnp6QN656x3lnJtq4yB3QFV4aUkMHl5t/4r
+         43YsXq2oo24tnXjV6gez2Zn+Ub0tjtuHfZ+UeDi4GzOLWai3ELMSL4MeOv4KrC2QnyI2
+         hslZQWQl/d4vcMuM/gk5dhdxrH1cnEe8QgMVF6x0apfguHX4eoK+o4KSITKLIooYPC53
+         hlTfyBfuYk6QAhbMxZMDqie1gqntJ0rhoiKWs2X2o9qH8fVO/OH9jJCJ8z4Ku7Ac2BB5
+         B/JQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797013988; x=1797618788;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5cWcgQNcTKHiiYnm2HlBWhVDv8Tq9G0Bf9XaefGIkrI=;
+        b=Z3TYhyfIE2hAwAbHTHJeNVdKdozFPJU+YSvuYD6yEXXBZ7L/Phf9Edig8WQIY4rRU4
+         IupIx9saRvo8pSM/wXysuUMP1vEYf3tF7n/If+BOmHP9lGaiaHUoTd+BwniU1weDohCj
+         bCHsKjOdPtFWzyRMgWMNT2RY1Si0Yq8r9qtYXT7w2BTmKq6MRUW6SaBtnO1Eh62opqUt
+         5Ie8uhvGABaQfK6gX9LfNKZF/OgZ9ElF4E1xjzcb8UsVP/gwTCEw7KnJWEP2JOZcFrJU
+         cjJu8ncMcUEIj2H7NSzcllljau4s2oAsJNU3V0AfkKeem0C4LbuQHQN3q/Eh+sWbS1Gw
+         eDsQ==
+X-Forwarded-Encrypted: i=1; AL+hErESOiPCtqe4tX8CPXAgTbH0zaKWP0yt6EF+SQ7BhG4bu+gP8GCaYd0yeAPKc1lnCbBF7ALKMyEXqIP2dz0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG3p/bFIo4TieaDbuEJp41S1xe1sFJj/TSDqsWaVkpqc8E9HPSN
+	cdSKAVNyqVry5u9RUqmKASQcd3hHE90nC0qef5SkH1zSNEKXW3rnUJJu9bacVr6wPK/9eIOeBSm
+	VxNMqW+JoJFArisw83MbvmO1zE36kFnXHz3isw394c8HBAQ3Y93G6RB33pP7gL4OjLshbUNokns
+	TVlo6T7pzx40XIjvPVP3UQKIxWDPwO0ara5l0dsuq9
+X-Gm-Gg: AZFdTZeeMuGO82drM97sOJnxYC1X4xurGG4x/kcOLqyhsJ862nDKNivOjE41SCIltw0
+	9jTmQqVsCwaGzqegcKVhMfbB8mHw96tq12lYCSu499MtpuPjx1k1kavfEXJGGzMjNoC/RAC5Bo4
+	SOBdD5vnO3qTq8rjq3GdZQJ32S/GhWSVr0cFgMg7AMfUITUID5z8C4rEoK51geC6QvRAg=
+X-Received: by 2002:a05:7300:862c:b0:386:ab5a:d3f6 with SMTP id 5a478bee46e88-389e35db5c1mr3013382eec.19.1797013988272;
+        Fri, 11 Dec 2026 10:33:08 -0800 (PST)
+X-Received: by 2002:a05:7300:862c:b0:386:ab5a:d3f6 with SMTP id
+ 5a478bee46e88-389e35db5c1mr3013350eec.19.1797013987592; Fri, 11 Dec 2026
+ 10:33:07 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,104 +124,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <cover.1796981894.git.yu.c.chen@intel.com> <81ac6cb001540d7041a471c3820cddbf96cfb4c4.1796981894.git.yu.c.chen@intel.com>
+In-Reply-To: <81ac6cb001540d7041a471c3820cddbf96cfb4c4.1796981894.git.yu.c.chen@intel.com>
+From: Jirka Hladky <jhladky@redhat.com>
+Date: Fri, 11 Dec 2026 19:32:52 +0100
+X-Gm-Features: Aa3M54qL_Ah35HbhHkzEVB-lSZzSGC4890qWrHFr6GTscGpR_6TQHYHBbuTHFsQ
+Message-ID: <CAE4VaGBaBaZeTCfmMvW8Jm+8hAHnsiepJ33eOZ_Z+FQwNys7VQ@mail.gmail.com>
+Subject: Re: [PATCH 6/6] sched/cache: Use the RSS as the footprint floor until
+ the second NUMA sweep
+To: Chen Yu <yu.c.chen@intel.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Vincent Guittot <vincent.guittot@linaro.org>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	Tim Chen <tim.c.chen@linux.intel.com>, Juri Lelli <juri.lelli@redhat.com>, 
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, linux-kernel@vger.kernel.org, 
+	Hang Zhengyang <hang.zhengyang1010@gmail.com>, Jemmy Wong <jemmywong512@gmail.com>, 
+	Phil Auld <pauld@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Panther Lake systems, the SoC Power Slider registers a platform
-profile handler alongside the vendor platform profile driver. The two
-handlers share no low-power choice, so the legacy
-/sys/firmware/acpi/platform_profile interface, which only exposes the
-intersection of all handlers' choices, offers only "balanced
-performance".
+Hi Chen Yu,
 
-For example, on ASUS GU606AW (also reported on GU606AX):
+On Fri, Dec 11, 2026 at 6:19=E2=80=AFPM Chen Yu <yu.c.chen@intel.com> wrote=
+:
+>
+> From: Tim Chen <tim.c.chen@linux.intel.com>
+>
+> Problem Statement:
+> Jirka Hladky reported that NAS MG Class D ran 65% slower with
+> Cache-Aware Scheduling on a two-socket Sierra Forest system.
+> Proposal:
+> Use RSS if the NUMA-fault-based footprint is unavailable, because
+> RSS reacts much faster to the workload's memory footprint.
 
-  SoC Power Slider: low-power balanced performance
-  asus-wmi:         quiet balanced performance
+While checking this series we found that the RSS floor also closes a
+PowerPC hole that may be worth stating explicitly, because on POWER9
+the current code aggregates workloads that the "disabled on PowerPC
+for now" comment in kernel/sched/topology.c says it should not:
 
-and on Dell XPS 14 (2026, Core Ultra X7 358H):
+    /*
+     * Note: get_effective_llc_bytes() returns 0 on PowerPC.
+     * thus cache aware scheduling is disabled on PowerPC for
+     * now. PowerPC does not use the generic cacheinfo framework --
+     * it has its own cacheinfo with a separate struct cache hierarchy
+     * and does not populates the per-CPU struct cpu_cacheinfo array
+     * that get_cpu_cacheinfo_llc() reads.
+     */
 
-  SoC Power Slider: low-power balanced performance
-  dell-pc:          cool quiet balanced performance
+The setup: IBM ic922, 2-socket POWER9, SMT4, RHEL 9 development kernel
+with the CAS series backported (the code paths in question match v7.2
+through current mainline).
 
-As a result, the Quiet mode can't be selected through asusctl or the Fn
-key on ASUS systems. power-profiles-daemon can't select a low-power
-firmware mode in power-saver either.
+stress-ng sem regresses 29% on this machine, starting at the build
+whose only kernel change is CONFIG_SCHED_CACHE=3Dy. Turning CAS off via
+/sys/kernel/debug/sched/llc_balancing/enabled on the same boot recovers
+it fully. Reproducer:
 
-Follow the same approach as commit 44e94fece517 ("platform/x86/amd: pmf:
-Add 'quiet' to hidden choices") and add 'quiet' as a hidden choice that
-maps to the same slider value as 'low-power'. With this, the legacy
-choices become "quiet balanced performance" on both systems.
+  stress-ng --sem 16 --verbose --oomable --metrics-brief --no-rand-seed -t =
+23
 
-Unlike amd-pmf, this driver derives the current profile from the
-hardware slider value. So remember the last requested profile, so that
-'quiet' is reported back. Otherwise the legacy interface would show
-"custom".
+  34.1 M ops/s (CAS off) -> 26.8 M ops/s (CAS on)
 
-Fixes: 0d50f4d6ec5a ("thermal: intel: int340x: Add support for power slider")
-Closes: https://github.com/OpenGamingCollective/asusctl/issues/387
-Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
----
- .../processor_thermal_soc_slider.c            | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+The runs aggregate all sem processes onto node 0 and about half the
+physical cores, so with SMT4 the processes end up sharing cores.
 
-diff --git a/drivers/thermal/intel/int340x_thermal/processor_thermal_soc_slider.c b/drivers/thermal/intel/int340x_thermal/processor_thermal_soc_slider.c
-index 91f291627132..daa26ff4723c 100644
---- a/drivers/thermal/intel/int340x_thermal/processor_thermal_soc_slider.c
-+++ b/drivers/thermal/intel/int340x_thermal/processor_thermal_soc_slider.c
-@@ -132,11 +132,18 @@ static const struct kernel_param_ops slider_offset_ops = {
- module_param_cb(slider_offset, &slider_offset_ops, NULL, 0644);
- MODULE_PARM_DESC(slider_offset, "Set slider offset");
- 
-+/*
-+ * Last profile requested via platform profile. Used to report back "quiet"
-+ * hidden choice, which maps to the same slider value as "low-power".
-+ */
-+static enum platform_profile_option slider_cur_profile = PLATFORM_PROFILE_BALANCED;
-+
- /* Convert from platform power profile option to SoC slider value */
- static int convert_profile_to_power_slider(enum platform_profile_option profile)
- {
- 	switch (profile) {
- 	case PLATFORM_PROFILE_LOW_POWER:
-+	case PLATFORM_PROFILE_QUIET:
- 		return slider_values[SOC_POWER_SLIDER_POWERSAVE];
- 	case PLATFORM_PROFILE_BALANCED:
- 		return slider_values[SOC_POWER_SLIDER_BALANCE];
-@@ -216,6 +223,7 @@ static int power_slider_platform_profile_set(struct device *dev,
- 		return slider;
- 
- 	set_soc_power_profile(proc_priv, slider);
-+	slider_cur_profile = profile;
- 
- 	return 0;
- }
-@@ -238,6 +246,9 @@ static int power_slider_platform_profile_get(struct device *dev,
- 	if (ret < 0)
- 		return ret;
- 
-+	if (ret == PLATFORM_PROFILE_LOW_POWER && slider_cur_profile == PLATFORM_PROFILE_QUIET)
-+		ret = PLATFORM_PROFILE_QUIET;
-+
- 	*profile = ret;
- 
- 	return 0;
-@@ -252,8 +263,16 @@ static int power_slider_platform_profile_probe(void *drvdata, unsigned long *cho
- 	return 0;
- }
- 
-+static int power_slider_platform_profile_hidden_choices(void *drvdata, unsigned long *choices)
-+{
-+	set_bit(PLATFORM_PROFILE_QUIET, choices);
-+
-+	return 0;
-+}
-+
- static const struct platform_profile_ops power_slider_platform_profile_ops = {
- 	.probe = power_slider_platform_profile_probe,
-+	.hidden_choices = power_slider_platform_profile_hidden_choices,
- 	.profile_get = power_slider_platform_profile_get,
- 	.profile_set = power_slider_platform_profile_set,
- };
--- 
-2.56.0
+> +static unsigned long sched_cache_early_rss(struct task_struct *p)
+> +{
+> + struct mm_struct *mm =3D p->mm;
+> +
+> + /*
+> + * The RSS is only used until the NUMA balancing footprint can be
+> + * trusted. ...
+> + */
+> + if (!mm || READ_ONCE(mm->numa_scan_seq) >=3D 2)
+> + return 0;
 
+The reason the current code fails open on PowerPC: llc_bytes stays 0
+because PowerPC does not use the generic cacheinfo framework, and a
+zero llc_bytes does not by itself disable anything. The capacity check
+is
+
+  llc_bytes * scale < footprint * PAGE_SIZE
+
+and with llc_bytes =3D=3D 0 it is true (aggregation refused) whenever the
+footprint is nonzero, but false (aggregation allowed) when the
+footprint is zero. A task that never takes NUMA faults never
+accumulates a footprint, so for it the comparison is 0 < 0 and
+aggregation goes ahead; stress-ng sem is such a workload during the
+runs. The same fail-open shape exists on x86 for zero-fault tasks,
+PowerPC just makes the zero-estimate window permanent, and SMT4 makes
+the damage large.
+
+With the RSS floor in exceed_llc_capacity() every resident process
+presents a positive footprint against the zero-sized LLC, aggregation
+is refused, and CAS becomes effectively off on PowerPC, which happens
+to match the "for now" intent. Two questions:
+
+1. Is effective-off the desired end state for POWER until PowerPC
+   fills in the generic cacheinfo LLC data? If so, would it be worth
+   making it explicit in the capacity check (an "if (!llc) return
+   true" would document it and also cover the residual case of a
+   zero-footprint, already-scanned mm where the floor has expired),
+   or in the documentation?
+
+2. Would POWER9 numbers for this series be useful? We have ic922 in
+   the lab and can report test results alongside the x86 testing we
+   are doing.
+
+[1] https://lore.kernel.org/lkml/cover.1796981894.git.yu.c.chen@intel.com/
+[2] https://lore.kernel.org/all/CAE4VaGAZavgRWDf=3Dukaj_EJvOO52hTpAYKPe1JEt=
+UE3E2q0y0w@mail.gmail.com/T/#u
+
+Jirka Hladky
+Red Hat
