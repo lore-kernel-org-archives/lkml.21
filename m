@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.122
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984216;
-	b=k9O+vXWXe/8UjYHXyxpvIQLj2dsSwAh6vF5fE6WGgtFgm8OLwmrlT83Vq886M3oimq39
-	 KP6s5dwnytpYXjPEIMl0KuhXJGroXv2PgmfOwV1RwI8Ex6p3aMy+C1vJgcBW4fSEqgzT8
-	 OMDpKJDLPcf8R5AQZBKq8PXmEjsIhG3cp1jU121ws/vtrnywHS6Cr6HIui8lxB8p9JrFu
-	 PKre36EL7SvfNjeg+xnKheWpWcuf+5zfBL2akYJZ0a/eVEGKaNXpq5hUWaAHNZ9YikHWg
-	 H99tWqF1DjIkqEcbOK16tD/UD8pI9h5apzyNdFAdHlwzzhjmc0RBoewLu0Gg3I1wVBg==
+	t=1796984217;
+	b=LETEB08cVUAfSBnn9AsL9XRTs3yAipPK2M0o/cdNcClHEz5+LDIzXA3IUxrzfQLNiSL/
+	 MV5/+aEF8UPRuHW+JnRjeXAksF9C8DuXgd+HvnhGngXg9qKkCSMZdBE0ZdGuOzIbS3XUq
+	 aVlGpgbcd4pbmkgZw1cgLUoUcGu2kbJmbr0nctfUkymA/ojFAgpdAu0lHIZ0KcGD6am11
+	 wHkfonxOpp2YynrQbBGZ0KgRbaZqEjFKAdJ41EG2vxkMrzWyOkkaY9Qy0+LO8aQRlYm3n
+	 trohD4rS2AEXz1px3ZK2AYzKBDMxHZzDCMI3jsfKsVCQrNhnejbaLNyuzichfPvfEtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984217;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=YTni+U3JwOHvPqTaErd1+PKwSqnJxzhbzokRRpT4XyQ=;
-	b=D6y8s5cYiT17OS58RJG4mVMQNA36PZTcF+8k42R7ZkweKT9y1lnczcx5JSP1fQBKq3Va
-	 gmMG7HqyOQsbnRlY6OG9aZluMN4PbHjrHEH/p/RCI403n4dBbP7YBKNwsy3kxXHdJSxhf
-	 DxyK+HrD0JIZRsPb4Ia7yGzW48jR0mhtV14vFNm1PFVEknqJe9qCb6ZxhRXYCjxqn7eRA
-	 OmKhDlhxc32s19hTE2cN/Oil+pvKKyPFZwsGNaKKKrQoZs7NTgFcb87EKFqrmo0TjrsQh
-	 7eiFJxTs2wdtb6zzFklWgNn+9aiVr6WvMPVD2AlMlFzpFHlkIhzp0PAnddaG3wL1mzg==
+	bh=KRfTXe6xpsCZDHYafF6pozdkMt7CVo/s2ripdRxgfg4=;
+	b=GqSOF5KMuj4F4FjNu2Mh1/EokPpDf19MbPjkzKGrzFqi3PQ6TCw7T8lW3vx+sB4pmSym
+	 32nDj+Vxe3AupRcMQ6eqa84jOOW9Zx699OtaFPQ4OLZh5owWXVuLUG1p+NBW4QdLyxkwk
+	 tddbNLg7E5jKCbErLg81B9S4JnTQ1Oq9UwySREo8NEXnqEeSSkXfiW1PEf/vI+AVofIYh
+	 4++5/URnzHN1QnO+NqP9v/svp9wNfHP7G1j+Y6EsdHRM+vv0eXdGeSA2xAm1om3NGujzT
+	 8dYeXHQWd6m1I2ZDhJ/B/9D6go2aI10jwuEWdhgBu9RpvK9rztU8xLQYLYiQ2M9GcLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=tYEgIIGz;
-	arc=none smtp.remote-ip=115.124.28.218
-Received: from out28-218.mail.aliyun.com (out28-218.mail.aliyun.com [115.124.28.218])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=EJrbIlJO;
+	arc=none smtp.remote-ip=115.124.28.122
+Received: from out28-122.mail.aliyun.com (out28-122.mail.aliyun.com [115.124.28.122])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87785606A334;
-	Fri, 11 Dec 2026 10:16:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87785606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38D5A606A330;
+	Fri, 11 Dec 2026 10:16:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38D5A606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=tYEgIIGz
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=EJrbIlJO
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1796984212; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=YTni+U3JwOHvPqTaErd1+PKwSqnJxzhbzokRRpT4XyQ=;
-	b=tYEgIIGzUBtC1mb3ALbCvfr2vheTKBrbREXN8yPtzyOiy2XMwPp96eNHo5GxRODNrzrSXlza5NntF+Tg3Z1ZLONm5W1OnuP7z5vIM9SRLQppt9VsFldGdkfqmd6/2U974vZHiGNnO5cMBiZ8c9GVd9GZbKCGs8HumTb34+0cyTc=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07652946|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00174985-0.000186077-0.998064;FP=18282894785168360154|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032106048;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kLYi.fC_1796984210;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLYi.fC_1796984210 cluster:ay29)
+	t=1796984207; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=KRfTXe6xpsCZDHYafF6pozdkMt7CVo/s2ripdRxgfg4=;
+	b=EJrbIlJO2KjNFrG4Zs6U7fGQqDmxxTtzDzpfcatUgLQ0VhXer+o8nzOtStQTClEZ4Olse8CgyZNvEpKj6TJRhSZLb3Tn1QgO1x4Lll+CSSEsh3E9Zrd5/fbkaY/qvwEvDVa5+bRXNupWZ2Mp5ff0bdlg17NgJ0iKp8WDnkm+ZHw=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07798014|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00939769-0.00124666-0.989356;FP=2940421912387074508|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033068002237;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kLiva5S_1796984206;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLiva5S_1796984206 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Fri, 11 Dec 2026 18:16:51 +0800
+          Fri, 11 Dec 2026 18:16:47 +0800
 From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: syniurge@gmail.com,
-	shyam-sundar.s-k@amd.com,
-	andi.shyti@kernel.org
+To: ardb@kernel.org
 Cc: guozh23@xiaopeng.com,
-	linux-i2c@vger.kernel.org,
+	linux-efi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Liu Chao <liuc63@xiaopeng.com>,
-	stable@vger.kernel.org,
 	Guanglei Zhu <zhugl3@xiaopeng.com>
-Subject: [PATCH] i2c: amd-mp2: verify the read length reported by the firmware
-Date: Fri, 11 Dec 2026 18:16:50 +0800
-Message-ID: <20261211101650.1859783-1-zhugl3@xiaopeng.com>
+Subject: [PATCH] efi: fdtparams: reject a DT parameter with an unexpected length
+Date: Fri, 11 Dec 2026 18:16:46 +0800
+Message-ID: <20261211101646.1859696-1-zhugl3@xiaopeng.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -69,48 +66,47 @@ Content-Transfer-Encoding: 8bit
 
 From: Liu Chao <liuc63@xiaopeng.com>
 
-amd_mp2_process_event() copies the received payload out of the C2P message
-window when the firmware reports a successful read:
+efi_get_fdt_prop() reads a DT property as a 32 or a 64 bit value:
 
-    int len = i2c_common->eventval.r.length;
-    ...
-    if (len <= 32)
-            memcpy_fromio(i2c_common->msg->buf,
-                          privdata->mmio + AMD_C2P_MSG2,
-                          len);
+    prop = fdt_getprop(fdt, node, pname, &len);
+    if (!prop)
+            return 1;
 
-len comes from the firmware response and is only checked against the size
-of the message window. The destination is the buffer of the message being
-processed, which has msg->len bytes, and a short read is legal, so a
-firmware response with len larger than msg->len writes past the end of the
-buffer.
+    val = (len == 4) ? (u64)be32_to_cpup(prop) : get_unaligned_be64(prop);
 
-Only copy when the reported length fits both the window and the buffer.
+Only properties of exactly four bytes take the 32 bit path, everything
+else is read as eight bytes, so a property that is shorter than that, be
+it written by hand in a board file or the result of a truncated blob, is
+read past its end.
 
-Fixes: 529766e0a0114438887382a68d97341fbf8349fb ("i2c: Add drivers for the AMD PCIe MP2 I2C controller")
-Cc: stable@vger.kernel.org
+Refuse a property whose length is neither of the two.
+
 Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
 Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
 ---
- drivers/i2c/busses/i2c-amd-mp2-pci.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/firmware/efi/fdtparams.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 Verified by compiling an x86-64 allmodconfig kernel with this
 change applied (zero warnings).
-Requires the AMD PCIe MP2 I2C controller; not exercised at runtime.
-diff --git a/drivers/i2c/busses/i2c-amd-mp2-pci.c b/drivers/i2c/busses/i2c-amd-mp2-pci.c
-index 5b41d18b62d3..364dcb5425dc 100644
---- a/drivers/i2c/busses/i2c-amd-mp2-pci.c
-+++ b/drivers/i2c/busses/i2c-amd-mp2-pci.c
-@@ -149,7 +149,7 @@ static void __amd_mp2_process_event(struct amd_i2c_common *i2c_common)
- 	case i2c_read:
- 		if (sts == i2c_readcomplete_event) {
- 			amd_mp2_pci_check_rw_event(i2c_common);
--			if (len <= 32)
-+			if (len <= 32 && len <= i2c_common->msg->len)
- 				memcpy_fromio(i2c_common->msg->buf,
- 					      privdata->mmio + AMD_C2P_MSG2,
- 					      len);
+Requires firmware-supplied DT parameters; not exercised at runtime.
+diff --git a/drivers/firmware/efi/fdtparams.c b/drivers/firmware/efi/fdtparams.c
+index b815d2a754ee..007ff57139b3 100644
+--- a/drivers/firmware/efi/fdtparams.c
++++ b/drivers/firmware/efi/fdtparams.c
+@@ -68,6 +68,12 @@ static int __init efi_get_fdt_prop(const void *fdt, int node, const char *pname,
+ 	if (!prop)
+ 		return 1;
+ 
++	if (len != 4 && len != 8) {
++		pr_err("DT property '%s' has an unexpected length %d\n",
++		       pname, len);
++		return 1;
++	}
++
+ 	val = (len == 4) ? (u64)be32_to_cpup(prop) : get_unaligned_be64(prop);
+ 
+ 	if (size == 8)
 -- 
 2.50.1
 
