@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797018143;
-	b=YRpueA3W/LENzW/XnRPSbQJDAzfy4fSwjK2JEZ1+yLiBg3OaZk1Qsr7gv55XRwDoZGC4
-	 vlJz9v4KCTPIAe56NLGNh/J7I0nJcWc2MhrABtXNw++hlqr+lrwTzqS95K2SQaA5TOdQ4
-	 oLQawRmT6AHCltDsXG1rAqyJD7k9Z7bJNElTK/+mLFzQUaADXqq1TcFryauyndQ5qB/gB
-	 anJFA2Nj2O8T/ha41S+qTc9DOrl3PBoRuRzhirPOmO12GdYIWpS3PrODchhNfhJShnoTJ
-	 QvO/e4ZQxUD9LZiQYV4KvYlUjP49T/cf3mIzPGpDNvzaYRHOjzYXJ1RaazQWmnjRoSw==
+	t=1797018147;
+	b=XdssjS4lZMdGOLmoCMVqF0yxO4HkPE7CdB7A+r3HR+l9FarRRTzcfax6yGfBpIP0I5zS
+	 Qf0NoZxVTs7ej01iPyRBRfpU7/c9mFcEmhfjtHvKgBoO+vbrted1lOC6GaS2sbU4tv/uy
+	 cA1/FCzMQSbvP3+dbkLkjHPrzP1zejtT5zQIH+m1IHlNVLBsWE5tUBUmXCZMvO55p39av
+	 SIKXy5b4aWcw07eFu/2oJI+MpIKTRQfaCV5+QEVY7zOIisM5kYe8fS5rqM+QCQ0FwJtI/
+	 w3bqMQdYDa8HYQVm1kJy++gXaeoVJjHM73nlWJNbblIOdhwfnILLjky9lUPYs4HdMlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797018143;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797018147;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=LcgIdMCOeqPeusZcKY6FCQcGifJtC6RQvoktsCEDIQg=;
-	b=V39HdRdqem5U/2mav5AyVfyFhwCZFRMRuIR7i+c3g4PnK2lz3yjJUO/rcakeK+VlK0pF
-	 deosf3BWJzHf5hfkcDuNQtMjRxeAYdN+r3ecGQr5HiV2rRWA1iFHetG9vLy4c4q9xlnWk
-	 duvlLfgRiR2gzoFJmt8LEsM76wFixedmxVF06tcmqOGC72ZQharrOOOPM6B+VwCh7v3HE
-	 Pwdgsn9RlDMi73rqMPFu3yPc9ySsvovoq4UXIehUEP9noTehiSleyiivD+O/pwL2t7OLC
-	 G5Jyr6Nt+50LT04H0JZ2gdJ2//bwKLVkKZ46XFiKUJcTaVrWYk9b+RRnkzw6bfIVePQ==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=kd9Um4MALrvxDpIEP3qcgT8c7vHfDwOo8zQIFowxfSY=;
+	b=cJ55uefSdJpa2ZKX6h+U1CKI6ZUmxLir60TgBHlTAOzcfLWYKzHueHsYZkcDYExdyKiA
+	 D5XEvNRLLMFTKbQoR7LsDFsraoCZuKnPpv/uN86aGHO+3/uE4qc/v/jWjWyyZfc7M0hYH
+	 AuTtOVqWTPTa1SvfbRv8LRcFBS0HnRb9SRFmzx2uw7GY84QdEMHApU1nm5Tx9EcsqBlY1
+	 fhvERBk6Uh8w54iKv5tfVpNdOog8xvsu9EPCXFH6IR3QsvPPMyBIXUQGlWvbq8RIq8kxn
+	 mUZ/8u3jPONskXsJ7YG/Y4SotCYCznIegUR0Q5/yU4szZGrHVbFzNXo5Ke8fBv47f3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="W6l68SI/";
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ujYGH/rq";
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9322606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:42:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9322606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E82B9606A33A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:42:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E82B9606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W6l68SI/
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso1012844f8f.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:42:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ujYGH/rq
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso1012876f8f.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:42:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797018141; x=1797622941; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=LcgIdMCOeqPeusZcKY6FCQcGifJtC6RQvoktsCEDIQg=;
-        b=W6l68SI/otdYpwcV43isxXV7bLKrYtldSB45xZ6MJpSWVNBGcwqCVWPt3LftghMWLT
-         J+bWcFBg4s3fqkOzbjjAa9xW4/Y05t0/JmTr/pO2l1lNJZHyBTFYYaR8QPCFwRTqo0ob
-         FVKxGZBMN+xF1VWShbWR2xvDIiVzoKhzJJx311EHflLlLt+ekOX9kIY06E+2BvGknLYw
-         h6XNNXB7kwapMZEgHFqBvYCDyAwKIi0axglFvGdSWn9JEQa+Z8QKLoTX8CZiXaxts/Nd
-         yj4RZQ6OU09Djmv0IlKWna1H9OImmOnBJyXve7zRQ8l3bPC61etd/GsTueCDPxZkmnEf
-         XDpw==
+        d=gmail.com; s=20260707; t=1797018144; x=1797622944; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kd9Um4MALrvxDpIEP3qcgT8c7vHfDwOo8zQIFowxfSY=;
+        b=ujYGH/rqEVknyFJnAmCyvARxyUktmYErpkdukZH7qbPOvxISfnggU3nfhGrylDG7BX
+         K399Ojx+2P7h+nnz3y8zr7QTrj/4XFJOazjqvoQnptlwPcJga9spc2mug31hm8c2Nmmk
+         +opTLpxRLwRZq4XSWLhj893cz5P1pt8NipW91ExM3LDdtodp/zQE4SMsslbpClnoeJRm
+         d89qTqvrLtsHk74D9rJTOCbCVwwlmUmtUfhWkYI6m5fjPY2r9QHfHJ2uCCNTRxFiQH7O
+         19Q1lueZNDx1cllLTWFlKFhdNzhG+hiWMum2kr7jEPaA2+/U+B0NOggJs5ck7UqGSGbs
+         FdqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797018141; x=1797622941;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=LcgIdMCOeqPeusZcKY6FCQcGifJtC6RQvoktsCEDIQg=;
-        b=tgm6EEv0cvjRC0fDlcH7kkamrqV1itUxciKJ7B8NqV4VUCEpsrCHCVybTwPOjwwc/r
-         lVAFxAFVrRKuo2uZe2wI+hsinlPzf6slEQ4os8kPcV6O6ySK/EU8R4wY0cr8vVat7XXu
-         /hLd58Mykp9GtFnlps1xIFcUFRGJ+nrZbF0QDIY5EvoPoJfh55HD4kHflNxrnkDFrnjK
-         MECRw/B8YeTMPSP3c25CJvGcLTA0n0ESzNe8BVzj33SkmbR2jgXwKB1iX52AYkvdJT4H
-         zy7dN+tcikCfBiD1dhnGuAwSbJmkX2mevHQCLDC9O7BdmSIxSVfV+9QPzRXQKxAr80Tx
-         fSBw==
-X-Forwarded-Encrypted: i=1; AL+hErGdRrnx2xTHoibEyXpY9hBhMx761eC4cGO7fnax+JXOn4sgiiMn7oTbJkNr17cKC8rhzr/+QkfXbA3XOHQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEAoULq217lHcek4JWWQGalH4MOTNB1pXMtGXnc/9CENR3luOqe
-	68HBeNxvo+1cVF3nfq8/tDGl9SiDWTPJpBSKHhldIKyfY0AqrVLiUrJ3
-X-Gm-Gg: AZFdTZebV1HINikXyEtjsivo1ZIrTrlBVxudwKGtyL82t8ubpw69CtIRX5VBpi4fmAi
-	r3rvz9wUToOD7MLLDiXWMklZpX/bVNUOZWKaTNXKVgwiujuwZfxx1UpdMwaieatn2ORrTAE+vv6
-	o5GFZREbH3X1L+UdRpJdA+DTTlCZs8i/QorR76P0m1upz4JVA9/VHBDX2KEU+K2LvZXVO3qq4tn
-	HOuXrn7F2s90Jd3RbxGkLL9Ih/5Oxj6DXf0mKLYePrXlMWKgmKoeP3mmK2fxBl6qE8zeHjJ4scP
-	HFk1221MywI/4GAnTM3WvbixbfOPkrErrTDs5lz0jP2TM+Moozve4meK7FLI1tTpzCGdDlNi626
-	48n70ZQGzoCKDrKYNJZ3+6ybpDzp6XiPQiFvT6qvV8UfenC+QCUwvwXao2M6Nn5bzoRESXJdmmv
-	duC6+A4W/B770UJkshYm3j95fHz5noGSFYtHrPsl1J+ezyj+RMYNkeNrSqQyL0fybQ1TQKZnXkj
-	+LIGW1b96q41rnNF68Wba/zOb41qwfL64ZaafzwFou4ZJTx3dIY+E9FsXZ/htU04sy4X6JjWKL/
-	Thn5uCoPLHalQoiHI7OdmURGbxmhfrOTqQj8EzUtUJK7S7VJkmCEThiQZkqhDjLW+GTI3IdrKua
-	ka9E/G+iGsBTFM7BGAlOyn60A3SCDE8HvOb1Rfpzbhvl50+zWIRaROfK/C0FEnh8QCUTp1AoG2f
-	kTWBwfzE8lsazjqRPARc1Bq3yClEYXd5H+miUAAHfynxB/gvv1KZShPKkWKulHM7u+hA==
-X-Received: by 2002:a05:6000:2c0c:b0:4ab:6077:32a5 with SMTP id ffacd0b85a97d-4e33ed50aa8mr6575862f8f.30.1797018141021;
-        Fri, 11 Dec 2026 11:42:21 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797018144; x=1797622944;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kd9Um4MALrvxDpIEP3qcgT8c7vHfDwOo8zQIFowxfSY=;
+        b=YRWoxiz6EoEV6yXfg31IeU42PyQ/N46mG1KTIEQEA86+cms+rFHMnDSH7fHkacAE4e
+         udjPxhAp5YJQn8IbjjMaNqFd/PGcq1blShIql2jF8qJ8Yszme95FFXC1WyfExQ86ajyJ
+         Jq2sEU8dmb/T6LfOmAA+5wqbiTmB8Uxo5Q990Ldn3kF3IAiQXrJYZBaS0od80ekTggll
+         iX72aOgm4I0QFljxCK9/DlVBYTMorKffsxhbfMhPo79vlxvK4BxBaY9PDxcjTDpvaqi3
+         Y+LesEL3PrWQu5GLFnDHyZ1zldzQRAo2y8Bp/E1l0YKiuFO8QZKWl1ZkbQ2r/A92cYm/
+         OzAg==
+X-Forwarded-Encrypted: i=1; AL+hErEuo1kj1A5zjjR1N4lrmoortg+6f1M+ESDdcKCwnkgbPUjJsxCse/c5WgVJJczNJUfogxwB95WCKcnHrHg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uERpgJ6jtkrJfRwwswPAh+PBEpMQ/qi1LaC+lfL/bh72gF5SBvN
+	TeMNSs0zdvkGgDJZGfEI2KcW3bkMfySpwsFJA8xPjkGi0gxaXGoPIM+c
+X-Gm-Gg: AZFdTZcZwySZ36nyRpFS9QniWELk7cp661WqJUgFf0KCrh/uolSo0ukuofwRTY7pseX
+	kTMtkJkxOwaaSXknAHS4zz+JzvbOthnmueXX789vGRTesHEJ8drWEuoIeopxd+XdyV46VaRgqll
+	G/51gxGRyOHP7+hMStcUni3AnUGoJiEhYGdqApdfRcxeXetd3RfEAnE7ct01qhESBRehZi2gMnU
+	s702J8CBpESkLVxihDmjFWubkpCMx2QSX8LPuStGAau4FmnJNCZhr7TEJZqYsGU2hhOqss8cbdJ
+	B9uRnWpT3Um7zYMbKVcuOERgAlhy2rQsxKsqtSrigGlO8VrTZ2Wc6GhWu+8vQacl9PUnxRrwUD1
+	m5oD8+qyufRkrK7hklUK3DP9vPe4q6LOYvz5aiiuXe3vhrTvC6ANg92DISWjGBSozj2Xhwym883
+	AEiUNlIhiMwUZ5FRrQLfjJDLCaE6llj+mHwqKbyr9Qj7Z4B1MwqleOKfE9tqKZKihPoeSN1DLR5
+	jlw/h/6dbZMVvC9boQyrHIWm2+bwl/fvRdQ9758roWjucaC6aBWO2MfNvj14PRLZOeGJ2yogrFK
+	23GINJzkrt9X0VPil61C232hyQJ/49BBHEsfDzQYmrrwbT846rb9FWGRzKm346L8bgYouLfd5+9
+	OxvggdTggb/NxudQjG4Q/TFs4jXsqWTkMqLLUxaBDHIJG6cB8sjJSx2QVtbmzAiZpEfOPEm6uG2
+	yRfg+ywb0Tsiz0RD1akF+EP+Quqb8o6ArxhCUa62QadYUB0jJOX7PGXlcIBXxEWFWGoQ==
+X-Received: by 2002:a5d:5d06:0:b0:48e:5cd4:aa60 with SMTP id ffacd0b85a97d-4e33f501a38mr6957496f8f.42.1797018144200;
+        Fri, 11 Dec 2026 11:42:24 -0800 (PST)
 Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa (adijon-651-1-102-98.w86-204.abo.wanadoo.fr. [86.204.145.98])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b366csm7909878f8f.16.2026.12.11.11.42.19
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b366csm7909878f8f.16.2026.12.11.11.42.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 11:42:20 -0800 (PST)
+        Fri, 11 Dec 2026 11:42:23 -0800 (PST)
 From: Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>
-Subject: [RFC PATCH 0/3] fuse, virtiofs: reclaim unused inodes at a
- connection watermark
-Date: Fri, 11 Dec 2026 20:40:06 +0100
-Message-Id: <20261211-inode-budget-send-v1-0-9558180a3c8e@gmail.com>
+Date: Fri, 11 Dec 2026 20:40:07 +0100
+Subject: [RFC PATCH 1/3] fuse: reclaim unused inodes above a connection
+ watermark
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,10 +96,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0ND3cy8/JRU3aTSlPTUEt3i1LwUXQsjMxPztFTTJFPLZCWgvoKi1LT
- MCrCZ0UpBbs4gsQDHEGcPpViIbHFpUlZqcgnIWKXaWgBDknuwgwAAAA==
-X-Change-ID: 20261211-inode-budget-send-82647fe5b59c
+Message-Id: <20261211-inode-budget-send-v1-1-9558180a3c8e@gmail.com>
+References: <20261211-inode-budget-send-v1-0-9558180a3c8e@gmail.com>
+In-Reply-To: <20261211-inode-budget-send-v1-0-9558180a3c8e@gmail.com>
 To: Miklos Szeredi <miklos@szeredi.hu>, 
  Alexander Viro <viro@zeniv.linux.org.uk>, 
  Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
@@ -111,111 +110,406 @@ To: Miklos Szeredi <miklos@szeredi.hu>,
 Cc: fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, virtualization@lists.linux.dev, 
  linux-doc@vger.kernel.org, 
- Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>, 
- virtio-fs@lists.linux.dev
+ Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>
 X-Mailer: b4 0.16.0
 
-Hi,
+A virtiofs backend can hold a host file open for each node ID until
+the guest returns its lookup references with FUSE_FORGET. These files
+hold vnode references on macOS. Applications outside affected VMs have
+reported ENFILE while the guests still had ample memory.
 
-A virtiofs backend can hold a host file open for each node ID until the
-guest drops its lookup references with FUSE_FORGET. These files hold
-vnode references on macOS. In the Virtualization framework setups that
-motivated this work, the VM retained descriptors after guest activity
-ended and applications outside the VM reported ENFILE. The guest can
-still have plenty of memory.
+The macOS backend in these reports ships with Apple's Virtualization
+framework. The v7.4-rc6 virtiofs guest has no receive queue for
+FUSE_NOTIFY_PRUNE. A guest-set watermark lets the operator release
+unused cache entries on that transport.
 
-A host-side fix could release those resources earlier. Apple supplies
-the affected backend as part of its Virtualization framework. FUSE
-supports FUSE_NOTIFY_PRUNE. The v7.4-rc6 virtiofs guest driver provides
-request queues and a high-priority queue, with no receive queue for
-that notification. A guest-set watermark can initiate ordinary eviction
-on this transport.
+With the full series on an arm64 KVM guest, a 20,000-lookup workload
+gave a sampled peak rise in virtiofsd 1.15.0 descriptors of 20,032
+with the policy off and 3,895 at a 4,096 watermark.
 
-FUSE counts live guest inode objects. Above a nonzero watermark it asks
-VFS to scan unused cache entries, aiming for an eighth below the
-watermark. It backs off when the count stays high. Objects in use can
-keep the count above the target. Zero disables budget-driven reclaim.
-A later lookup of a reclaimed inode can cost another server request.
+Count live FUSE inode objects. A transport can set a soft watermark and
+schedule reclaim on a worker when allocation crosses it. Aim for an
+eighth below the watermark and back off if the count stays high. A
+nonzero policy write queues a fresh check. Zero disables budget reclaim
+while leaving the inode count available.
 
-VFS keeps the memory-cgroup walk and checks the remaining demand between
-nodes and cgroups. Each request is limited to the usual superblock scan
-batch. The helper is exported to fuse only. Virtiofs exposes two device
-attributes, inodes and inode_budget. A device-local mutex protects the
-mounted connection while a sysfs callback uses it.
+Let VFS run its existing cache scan on a live superblock. Keep memcg
+iteration in built-in VFS and restrict the helper export to fuse. Before
+each node and memory cgroup, sample demand in guest inodes. Limit each
+scan request to the ordinary superblock batch. Cached dentries also
+contribute to scan progress. The mount list protects the superblock's
+lifetime and the VFS trylock gives way to unmount.
 
-In software-emulated guests with memory cgroups and lock dependency
-checking enabled, arm64 booted with built-in FUSE and virtiofs. Both
-arm64 and 32-bit Arm also loaded fuse.ko and virtiofs.ko.
-With virtiofsd 1.10.0, reading a 16-file fixture left 17 live guest
-inodes. One policy write setting the watermark to 8 brought the count
-to 6 in all three guests.
-Files remained readable. A held submount retained the same connection
-setting after the original mount detached. Final unmount withdrew it.
+Release the mount list between rounds. Continue in another work item
+when the round limit is reached while reducing the excess. If the count
+stays high, subsequent allocations can retry after further growth.
 
-All measurements are from one MacBook Pro (MacBookPro18,2, Apple M1
-Max, 64 GB). The KVM and macOS guests ran v7.4-rc6 with this series.
-The emulated guests ran the same three patches on v7.4-rc1.
-
-  KVM       Fedora Asahi Remix 45 host, kernel 7.3.4, 16K pages.
-            arm64 guest, 4 vCPUs on the performance cores, 2 GB.
-  macOS     macOS 27.2.1 (26B131) host. arm64 guest on the
-            Virtualization framework (Lima, vmType vz), 6 vCPUs, 8 GB.
-  Emulated  QEMU 8.2.2 TCG in an Ubuntu 24.04 arm64 VM on the same
-            machine, virtiofsd 1.10.0. arm64 guests with -cpu max and
-            a 32-bit Arm guest with -cpu cortex-a15.
-
-On this tree, a 20,000-lookup workload gave the following increases in
-open descriptors above each run's baseline.
-
-  Host measurement                              Off  Watermark 4,096
-  Asahi KVM, virtiofsd 1.15.0, sampled peak  20,032            3,895
-  macOS, VM process, after the walk          20,101            3,925
-
-With 5,000 files held open on KVM and a watermark of 1,000, the guest
-counted 5,005 inodes after the walk and 1,002 at the first sample after
-release. In one run per setting, the first walk took 21 and 16 guest
-system ticks with the watermark and 4 and 14 with the policy off.
-
-Open questions
-
-- Is the scoped VFS reclaim helper an appropriate interface for FUSE?
-- Under software emulation an idle guest stayed above its watermark for
-  30 seconds. A further pass reclaimed entries in a traced run. Should
-  the worker recheck when inodes become unused after backoff?
-- Should inode accounting be limited to transports that expose a budget?
-- Are a connection-wide setting and a live guest inode count the right ABI?
-
-The host observations are discussed in Apple Feedback FB25936171 and
-the linked reports.
-
-https://developer.apple.com/forums/thread/741572
-https://github.com/docker/desktop-feedback/issues/218
-
-Claude opus 5.5 & fable 5.2 assisted with the original implementation
-and measurement tools.
-Codex astra 6.2 assisted with the revision, code review, builds and
-guest checks.
-I've reviewed to the best of my ability.
-
+Signed-off-by: Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>
 ---
-Lachlan MacKenzie (3):
-      fuse: reclaim unused inodes above a connection watermark
-      virtiofs: expose an inode budget for the mounted connection
-      Documentation: virtiofs: describe the connection inode watermark
+ fs/fuse/fuse_i.h   |  22 ++++++++++
+ fs/fuse/inode.c    | 126 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ fs/super.c         |  68 ++++++++++++++++++++++++++---
+ include/linux/fs.h |   2 +
+ 4 files changed, 212 insertions(+), 6 deletions(-)
 
- Documentation/ABI/testing/sysfs-fs-virtiofs |  22 +++++
- Documentation/filesystems/virtiofs.rst      |  27 ++++++
- fs/fuse/fuse_i.h                            |  24 ++++++
- fs/fuse/inode.c                             | 126 ++++++++++++++++++++++++++++
- fs/fuse/virtio_fs.c                         | 100 +++++++++++++++++++++-
- fs/super.c                                  |  68 +++++++++++++--
- include/linux/fs.h                          |   2 +
- 7 files changed, 362 insertions(+), 7 deletions(-)
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261211-inode-budget-send-82647fe5b59c
+diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
+index e0992fcbcc55..74a028864e5d 100644
+--- a/fs/fuse/fuse_i.h
++++ b/fs/fuse/fuse_i.h
+@@ -798,6 +798,27 @@ struct fuse_conn {
+ 	 */
+ 	struct rw_semaphore killsb;
+ 
++	/** @num_inodes: Live guest inode objects on this connection */
++	atomic_long_t num_inodes;
++
++	/**
++	 * @inode_budget: Inodes this connection keeps before the least recently
++	 * used unused ones are evicted (0: no budget). For servers whose node
++	 * IDs cost a resource the guest cannot see, such as a host that holds
++	 * an open file for every node ID it has handed out.
++	 */
++	u32 inode_budget;
++
++	/**
++	 * @budget_floor: The count a pass left when it could not get under the
++	 * budget, or 0. The work is not queued again
++	 * until an eighth of the budget more have been allocated.
++	 */
++	atomic_long_t budget_floor;
++
++	/** @budget_work: Evicts down under the budget; queued by allocation */
++	struct work_struct budget_work;
++
+ #ifdef CONFIG_FUSE_VDAX
+ 	/** @vdax_mode: Virtiofs DAX mode */
+ 	enum fuse_vdax_mode vdax_mode;
+@@ -1123,6 +1144,7 @@ void fuse_conn_init(struct fuse_conn *fc, struct fuse_mount *fm,
+ 		    struct user_namespace *user_ns, struct fuse_chan *fch);
+ 
+ int fuse_send_init(struct fuse_mount *fm);
++void fuse_set_inode_budget(struct fuse_conn *fc, u32 budget);
+ 
+ /**
+  * fuse_fill_super_common - Fill in superblock and initialize fuse connection
+diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
+index 1868a9e22bc2..2a715ebc09ca 100644
+--- a/fs/fuse/inode.c
++++ b/fs/fuse/inode.c
+@@ -81,6 +81,25 @@ static struct fuse_submount_lookup *fuse_alloc_submount_lookup(void)
+ 	return NULL;
+ }
+ 
++/*
++ * Count an inode in, and queue the budget's eviction when this one crosses it.
++ * After a pass that could not get under the budget, wait for an eighth of the
++ * budget more: a mount with more inodes in use than its budget does not run
++ * the shrinker for every lookup.
++ */
++static void fuse_budget_count(struct fuse_conn *fc)
++{
++	unsigned long n = atomic_long_inc_return(&fc->num_inodes);
++	u32 budget = READ_ONCE(fc->inode_budget);
++	unsigned long floor;
++
++	if (!budget || n <= budget)
++		return;
++	floor = atomic_long_read(&fc->budget_floor);
++	if (n > floor && n - floor > budget / 8)
++		queue_work(system_dfl_wq, &fc->budget_work);
++}
++
+ static struct inode *fuse_alloc_inode(struct super_block *sb)
+ {
+ 	struct fuse_inode *fi;
+@@ -106,6 +125,7 @@ static struct inode *fuse_alloc_inode(struct super_block *sb)
+ 	if (IS_ENABLED(CONFIG_FUSE_PASSTHROUGH))
+ 		fuse_inode_backing_set(fi, NULL);
+ 
++	fuse_budget_count(get_fuse_conn_super(sb));
+ 	return &fi->inode;
+ 
+ out_free_forget:
+@@ -115,6 +135,26 @@ static struct inode *fuse_alloc_inode(struct super_block *sb)
+ 	return NULL;
+ }
+ 
++static void fuse_lower_budget_floor(struct fuse_conn *fc, long n)
++{
++	long floor = atomic_long_read(&fc->budget_floor);
++
++	if (!floor)
++		return;
++	if ((unsigned long)n <= READ_ONCE(fc->inode_budget))
++		n = 0;
++	while (n < floor && !atomic_long_try_cmpxchg(&fc->budget_floor, &floor, n))
++		cpu_relax();
++}
++
++static void fuse_destroy_inode(struct inode *inode)
++{
++	struct fuse_conn *fc = get_fuse_conn(inode);
++	long n = atomic_long_dec_return(&fc->num_inodes);
++
++	fuse_lower_budget_floor(fc, n);
++}
++
+ static void fuse_free_inode(struct inode *inode)
+ {
+ 	struct fuse_inode *fi = get_fuse_inode(inode);
+@@ -965,6 +1005,7 @@ static int fuse_show_options(struct seq_file *m, struct dentry *root)
+ {
+ 	struct super_block *sb = root->d_sb;
+ 	struct fuse_conn *fc = get_fuse_conn_super(sb);
++	u32 budget = READ_ONCE(fc->inode_budget);
+ 
+ 	if (fc->legacy_opts_show) {
+ 		seq_printf(m, ",user_id=%u",
+@@ -988,10 +1029,90 @@ static int fuse_show_options(struct seq_file *m, struct dentry *root)
+ 	else if (fc->vdax_mode == FUSE_VDAX_INODE_USER)
+ 		seq_puts(m, ",dax=inode");
+ #endif
++	if (budget)
++		seq_printf(m, ",inode_budget=%u", budget);
+ 
+ 	return 0;
+ }
+ 
++struct fuse_budget_scan {
++	struct fuse_conn *fc;
++	u32 budget;
++};
++
++static unsigned long fuse_budget_remaining(void *data)
++{
++	struct fuse_budget_scan *scan = data;
++	unsigned long n = atomic_long_read(&scan->fc->num_inodes);
++	unsigned long target = scan->budget - scan->budget / 8;
++
++	if (READ_ONCE(scan->fc->inode_budget) != scan->budget || n <= target)
++		return 0;
++	return n - target;
++}
++
++/* Recheck the live inode count even when VFS reported progress on dentries. */
++static void fuse_budget_work(struct work_struct *work)
++{
++	struct fuse_conn *fc = container_of(work, struct fuse_conn, budget_work);
++	u32 budget = READ_ONCE(fc->inode_budget);
++	struct fuse_budget_scan scan = { .fc = fc, .budget = budget };
++	unsigned long before = atomic_long_read(&fc->num_inodes), n;
++	struct fuse_mount *fm;
++	int round;
++
++	if (!budget || before <= budget)
++		return;
++	for (round = 0; round < 8; round++) {
++		bool progress = false;
++
++		if (!down_read_trylock(&fc->killsb))
++			return;
++		list_for_each_entry(fm, &fc->mounts, fc_entry) {
++			if (!fuse_budget_remaining(&scan))
++				break;
++			if (fm->sb && super_reclaim_cached_objects(fm->sb,
++								   fuse_budget_remaining, &scan))
++				progress = true;
++		}
++		up_read(&fc->killsb);
++		if (!progress || !fuse_budget_remaining(&scan))
++			break;
++	}
++	spin_lock(&fc->lock);
++	if (fc->inode_budget == budget) {
++		n = atomic_long_read(&fc->num_inodes);
++		if (n > budget && round == 8 && n < before) {
++			/* More to do. Give unmount a turn between work items. */
++			atomic_long_set(&fc->budget_floor, 0);
++			queue_work(system_dfl_wq, &fc->budget_work);
++		} else if (n > budget) {
++			/*
++			 * Publish the floor before resampling the count. A
++			 * concurrent destroy either sees this floor or is
++			 * accounted for by the read after the exchange.
++			 */
++			atomic_long_xchg(&fc->budget_floor, n);
++			fuse_lower_budget_floor(fc, atomic_long_read(&fc->num_inodes));
++		} else {
++			atomic_long_set(&fc->budget_floor, 0);
++		}
++	}
++	spin_unlock(&fc->lock);
++}
++
++void fuse_set_inode_budget(struct fuse_conn *fc, u32 budget)
++{
++	spin_lock(&fc->lock);
++	WRITE_ONCE(fc->inode_budget, budget);
++	atomic_long_set(&fc->budget_floor, 0);
++	spin_unlock(&fc->lock);
++	/* A concurrent allocation can already have sampled the old policy. */
++	if (budget)
++		queue_work(system_dfl_wq, &fc->budget_work);
++}
++EXPORT_SYMBOL_FOR_MODULES(fuse_set_inode_budget, "virtiofs");
++
+ void fuse_conn_init(struct fuse_conn *fc, struct fuse_mount *fm,
+ 		    struct user_namespace *user_ns, struct fuse_chan *fch)
+ {
+@@ -1001,6 +1122,7 @@ void fuse_conn_init(struct fuse_conn *fc, struct fuse_mount *fm,
+ 	refcount_set(&fc->count, 1);
+ 	atomic_set(&fc->epoch, 1);
+ 	INIT_WORK(&fc->epoch_work, fuse_epoch_work);
++	INIT_WORK(&fc->budget_work, fuse_budget_work);
+ 	INIT_LIST_HEAD(&fc->entry);
+ 	fc->congestion_threshold = FUSE_DEFAULT_CONGESTION_THRESHOLD;
+ 	atomic64_set(&fc->khctr, 0);
+@@ -1046,6 +1168,7 @@ void fuse_conn_put(struct fuse_conn *fc)
+ 	if (IS_ENABLED(CONFIG_FUSE_VDAX))
+ 		fuse_vdax_conn_free(fc);
+ 	cancel_work_sync(&fc->epoch_work);
++	cancel_work_sync(&fc->budget_work);
+ 	fuse_chan_release(fc->chan);
+ 	put_pid_ns(fc->pid_ns);
+ 	bucket = rcu_dereference_protected(fc->curr_bucket, 1);
+@@ -1235,6 +1358,7 @@ static const struct export_operations fuse_export_operations = {
+ 
+ static const struct super_operations fuse_super_operations = {
+ 	.alloc_inode    = fuse_alloc_inode,
++	.destroy_inode	= fuse_destroy_inode,
+ 	.free_inode     = fuse_free_inode,
+ 	.evict_inode	= fuse_evict_inode,
+ 	.write_inode	= fuse_write_inode,
+@@ -2038,6 +2162,8 @@ void fuse_conn_destroy(struct fuse_mount *fm)
+ {
+ 	struct fuse_conn *fc = fm->fc;
+ 
++	cancel_work_sync(&fc->budget_work);
++
+ 	if (fc->destroy)
+ 		fuse_send_destroy(fm);
+ 
+diff --git a/fs/super.c b/fs/super.c
+index c5a0658f7aaf..74caf6f36c77 100644
+--- a/fs/super.c
++++ b/fs/super.c
+@@ -48,6 +48,8 @@ static int thaw_super_locked(struct super_block *sb, enum freeze_holder who,
+ static LIST_HEAD(super_blocks);
+ static DEFINE_SPINLOCK(sb_lock);
+ 
++#define SB_SHRINK_BATCH 1024
++
+ static char *sb_writers_name[SB_FREEZE_LEVELS] = {
+ 	"sb_writers",
+ 	"sb_pagefaults",
+@@ -178,18 +180,15 @@ static void super_wake(struct super_block *sb, unsigned int flag)
+  * shrinker path and that leads to deadlock on the shrinker_mutex. Hence we
+  * take a passive reference to the superblock to avoid this from occurring.
+  */
+-static unsigned long super_cache_scan(struct shrinker *shrink,
+-				      struct shrink_control *sc)
++static unsigned long super_cache_scan_sb(struct super_block *sb,
++					 struct shrink_control *sc)
+ {
+-	struct super_block *sb;
+ 	long	fs_objects = 0;
+ 	long	total_objects;
+ 	long	freed = 0;
+ 	long	dentries;
+ 	long	inodes;
+ 
+-	sb = shrink->private_data;
+-
+ 	/*
+ 	 * Deadlock avoidance.  We may hold various FS locks, and we don't want
+ 	 * to recurse into the FS that called us in clear_inode() and friends..
+@@ -235,6 +234,63 @@ static unsigned long super_cache_scan(struct shrinker *shrink,
+ 	return freed;
+ }
+ 
++static unsigned long super_cache_scan(struct shrinker *shrink,
++				      struct shrink_control *sc)
++{
++	return super_cache_scan_sb(shrink->private_data, sc);
++}
++
++/**
++ * super_reclaim_cached_objects - scan unused objects on one superblock
++ * @sb: superblock whose lifetime the caller protects
++ * @remaining: returns the current scan target, or zero to stop
++ * @data: private argument for @remaining
++ *
++ * Consult the caller between nodes and memory cgroups. Each domain gets
++ * at most the ordinary superblock scan batch per request. Each scan tries
++ * the shared superblock lock and gives way to unmount. The caller must
++ * be in sleepable filesystem context.
++ *
++ * Return: true if VFS reported scan progress. Progress can include
++ * entries taken off a cache LRU without freeing a guest inode.
++ */
++bool super_reclaim_cached_objects(struct super_block *sb,
++				  unsigned long (*remaining)(void *), void *data)
++{
++	struct mem_cgroup *memcg = NULL;
++	bool progress = false;
++	int nid;
++
++	if (memcg_kmem_online())
++		memcg = mem_cgroup_iter(NULL, NULL, NULL);
++	do {
++		for_each_node_state(nid, N_NORMAL_MEMORY) {
++			struct shrink_control sc = {
++				.gfp_mask = GFP_KERNEL,
++				.nid = nid,
++				.memcg = memcg,
++				.nr_to_scan = min_t(unsigned long,
++						    remaining(data), SB_SHRINK_BATCH),
++			};
++			unsigned long ret;
++
++			if (!sc.nr_to_scan)
++				goto out;
++			ret = super_cache_scan_sb(sb, &sc);
++			if (ret == SHRINK_STOP)
++				goto out;
++			if (ret)
++				progress = true;
++			cond_resched();
++		}
++	} while (memcg && (memcg = mem_cgroup_iter(NULL, memcg, NULL)));
++	return progress;
++out:
++	mem_cgroup_iter_break(NULL, memcg);
++	return progress;
++}
++EXPORT_SYMBOL_FOR_MODULES(super_reclaim_cached_objects, "fuse");
++
+ static unsigned long super_cache_count(struct shrinker *shrink,
+ 				       struct shrink_control *sc)
+ {
+@@ -387,7 +443,7 @@ static struct super_block *alloc_super(struct file_system_type *type, int flags,
+ 
+ 	s->s_shrink->scan_objects = super_cache_scan;
+ 	s->s_shrink->count_objects = super_cache_count;
+-	s->s_shrink->batch = 1024;
++	s->s_shrink->batch = SB_SHRINK_BATCH;
+ 	s->s_shrink->private_data = s;
+ 
+ 	if (list_lru_init_memcg(&s->s_dentry_lru, s->s_shrink))
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 016eeea5da5b..52ae10f696ba 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -2344,6 +2344,8 @@ static inline bool is_mgtime(const struct inode *inode)
+ 
+ extern struct dentry *mount_subtree(struct vfsmount *mnt, const char *path);
+ void retire_super(struct super_block *sb);
++bool super_reclaim_cached_objects(struct super_block *sb,
++				  unsigned long (*remaining)(void *), void *data);
+ void generic_shutdown_super(struct super_block *sb);
+ void kill_block_super(struct super_block *sb);
+ void kill_anon_super(struct super_block *sb);
 
-Best regards,
---  
-Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>
+-- 
+2.48.1
 
