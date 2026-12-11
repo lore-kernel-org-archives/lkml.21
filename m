@@ -1,57 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.27
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.232.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002486;
-	b=lWbcVOxgJDti/bL87iSKdz42ilGf3+LEIaJpNBwgRQzrMqmnjNDkn9IAq9wGi1IaYBNN
-	 weazxSSPxUIAgnzcWfbDFw0KCWTUOq26QfpgnLrs0+zgFLhkjLcJNfl/utrO1RHRkn16+
-	 4IDU7hHTa7/M2DXEZ2oC/C/tRb/nt8vUTlVzPhqV3lQRJpMFs9xSyk8oCupp3LqoxXbYq
-	 xlM5IIM0+/DBU5nbDCKWbry7lUlPs3hSzWU94YgW4RYzQJ4m7YyKcjqt7OCcqLZW6MJmJ
-	 cmjEXo5pPLdfluMtDgmEyvpZgSKSe7ud8dziYbawoZAJqXUj5RYSqMoScir/IPGOw7g==
+	t=1797002489;
+	b=yh+tZwR2GVEqihhi/MoBLk28SUx1M1LWVo8lXXGfLv7YFMu+GBPohW37Zw+1IsNOmeni
+	 VQg3lsOgBL1JTbkzssyS669GLJowI70XezcDuaBdJbb5qxEHJfHhFjEaEDDWIsWTQL4nL
+	 C2nq+UK3IT5JAHX0pQkIFNzKkjcgf0+D0KPFsGAgN7VbOnOVAhM0tbVZ1T8TtozQZq6su
+	 7L02mf/7gFehJNFS/a7QqtVWNuvGR6YO2kQwQCrVDlilu1u6FzYKnRwe0Yehz0CtQG99g
+	 BI/tzYUFrlPvelC+tty+OZXHZs4mDKKFN/Rxs1xXt1+iMFz0go7affVsIrvu4/Zap4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002486;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002489;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:Content-Language:To:Cc:References:From:
+	 X-Enigmail-Draft-Status:Autocrypt:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Yc9pntbEzUHuUtY7IUjySVjJfiL3v1g3p9nv9TEs+cs=;
-	b=2UtrMxgCXJvTd2I2DZ4VwoAidu/fMJEilfkb/sA/NLmMCh9rNnpOTiNEk40HCNMEIvAs
-	 6FvP1wxpSpP+BmbntcFejnPrvH59J7/oq7TXPCMfdmdmlASkBcTHDXUwHF8md2JfCYEQr
-	 FO8jZ+MTcEUAn0ZGIRJbboixCxYN/y3WAN5NzcUsyOqZVvWVZ9QSifMNJBxhfb1c36rNk
-	 aei4Uh62U/UNFNPsCV5PilT2tePMIJdGB+wJn8Cv5NAPsAo/AlHH/zm3TSpEkzQqactOp
-	 44DhDZdobGf/bcspvxuxETKO8Tbl+Yio+pzcj03PXSzNBqqgvVecrjjBytDhHH3jT5A==
+	bh=dQ5RIlykUePreJAdwQNYGaDCanddNlIEh0Ko7SFGB1Q=;
+	b=Sz6SVS8AT7RoOn6sjW+Lph3W+c+hMPbXBRkD9CvRSCe38TOP3MgKp94xFFziK+w7k/bT
+	 +/MxOpK4+7lzX59opeFp82g34z0uQ/DTxHSsU8EyVelovTl/rs2XrnuPJLKHvDFHOG+vd
+	 HVg2ZqzkztttKcq8L1q6cyS0/5vMHQb7MpqOWnv17lTj0Q0++kgL+noyJlaYzpWSfrNQw
+	 wG5Ob34zmyhdmL99UXvvmWpgDF22qaqoBAveWIabrGkq0vwi7RMo5cqp/bMPvh31W+MdC
+	 MbNNDvPQKXMSEUm1b1yN85UjqEJS8RmoWAoOdblOTrzyLSO4gi6MEjUEml9VVoswB6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=zdjf5bls2baoberw3sp5tzqrpe.protonmail2 header.b=B2xNOoG9;
-	arc=none smtp.remote-ip=109.224.244.27
-Received: from mail-24427.protonmail.ch (mail-24427.protonmail.ch [109.224.244.27])
+	dmarc=pass header.from=enpas.org;
+	spf=pass smtp.mailfrom=enpas.org;
+	dkim=pass header.d=enpas.org header.i=@enpas.org header.a=rsa-sha256 header.s=mail header.b=V1YCqRQz;
+	arc=none smtp.remote-ip=46.38.232.102
+Received: from mail.enpas.org (lighthouse.enpas.org [46.38.232.102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D2FD606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:21:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D2FD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22C8F606A31A;
+	Fri, 11 Dec 2026 15:21:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22C8F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=enpas.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=enpas.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=zdjf5bls2baoberw3sp5tzqrpe.protonmail2 header.b=B2xNOoG9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=zdjf5bls2baoberw3sp5tzqrpe.protonmail2; t=1797002474;
-	x=1797261674; bh=Yc9pntbEzUHuUtY7IUjySVjJfiL3v1g3p9nv9TEs+cs=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=B2xNOoG92nDwuJTXNVYoXvd81ak0SG8iEQA+2D1vvTun18hQcy2stLvXd3dvbiHaw
-	 mumXnka+AnQp2eOlwGMYwG/jcRGVKz4VlR7U41+KxzSDyuffJmCDW9O706/Kn4t2p7
-	 dU0056Lh/3TiPvr6CRaE0RoNxWnfzGDn3tuVysGRd8dHx5QhCh3dkubY0lrlXuggvA
-	 4QYNtbREJdSEvi8UyB+GkBgO7fMpDCAX5LIML2Z+KZ9wDcqBTYAiIF0HC0F0nviXb+
-	 D3f9/wC3CQkuKTPi9lYHALVtK76o9n4r6L2uZc/I36D/TlZPwRn46c6Sah0i0tu/s2
-	 Zpq9B0W0BRuDw==
-Date: Fri, 11 Dec 2026 15:21:09 +0000
-To: "dwmw2@infradead.org" <dwmw2@infradead.org>
-From: contectforbusiness@proton.me
-Cc: "richard@nod.at" <richard@nod.at>, "linux-mtd@lists.infradead.org" <linux-mtd@lists.infradead.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [PATCH] jffs2: handle INO_STATE_CLEARING in jffs2_do_read_inode
-Message-ID: <I7H0xcKSNpM_kis-TYCDzlbn6kFRFlJVMiob7R8KvykKKhh8384YzhYeztOrrnvQ88xHY0sFAiIIqtkEKTWTC6zqC4vhMA4-ts_g8PWMgHA=@proton.me>
-Feedback-ID: 147676893:user:proton
-X-Pm-Message-ID: 51c18e38c941cf8b1dd3c7b91bcd9bbf92ffaf8e
+	dkim=pass (2048-bit key, unprotected) header.d=enpas.org header.i=@enpas.org header.a=rsa-sha256 header.s=mail header.b=V1YCqRQz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=enpas.org; s=mail;
+	t=1797002479; bh=dQ5RIlykUePreJAdwQNYGaDCanddNlIEh0Ko7SFGB1Q=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=V1YCqRQzFk9nn/ko7HfZjjILO8xGMjCCiH7oxUyHr3ZUWmdv4EIVS206TRSHupGKM
+	 Hd8WYnRqGGI99KnUfRhUQljgmje2fwJFCaC7lNQ9t6+DLlnOgwCUZkzTvT4lbc7pC5
+	 dc64BSbnWFdv48aHeIzSZEC1/fj8iYohv/+MRQYT21ZnvpYy88XxcuQg4wKXHhrprC
+	 s4eLmzdVxrtsLwQlgErA9+zHSu8HQPilgg6ql4wvx4Tljyl7xpJVAH8bdl19krIvVJ
+	 w4evC8r5wskQRmsY5MnINv0AFdUCvg66nsXi+j4dJnMOxV2y8ogHPXR/Z0DNa9+CQO
+	 x+3RvCLB9sJ4A==
+Received: from [127.0.0.1] (localhost [127.0.0.1])
+	by mail.enpas.org (Postfix) with ESMTPSA id 6E9F61052FC;
+	Fri, 11 Dec 2026 15:21:16 +0000 (UTC)
+Message-ID: <90ce383a-1d59-4423-8f23-7d7b0ca1773c@enpas.org>
+Date: Sat, 12 Dec 2026 00:21:13 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,101 +57,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 02/10] can: can327: Validate DLC and skip payload copy on
+ RTR frames
+Content-Language: en-US
+To: Lee Jones <lee@kernel.org>, Marc Kleine-Budde <mkl@pengutronix.de>,
+ Vincent Mailhol <mailhol@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
+ Andy Shevchenko <andriy.shevchenko@intel.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Oliver Hartkopp <socketcan@hartkopp.net>,
+ "N. van Kempen" <waltje@uwalt.nl.mugnet.org>, linux-can@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261211134857.3855305-1-lee@kernel.org>
+ <20261211134857.3855305-3-lee@kernel.org>
+From: Max Staudt <max@enpas.org>
+X-Enigmail-Draft-Status: N11222
+Autocrypt: addr=max@enpas.org; keydata=
+ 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
+ 1Nk4wgjdif6n69chAwuDQyOfWdz/dQ==
+In-Reply-To: <20261211134857.3855305-3-lee@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-    jffs2_do_read_inode() switches on the inocache state under
-    inocache_lock, but has no INO_STATE_CLEARING case, so a concurrent
-    reader racing jffs2_do_clear_inode() falls into the default BUG().
-   =20
-    CLEARING is normally unreachable for a second reader: evict()
-    calls evict_inode() while the dying inode is still hashed with
-    I_FREEING, so iget_locked() waits in __wait_on_freeing_inode().
-    It becomes reachable via iget_failed(): make_bad_inode() unhashes
-    the inode before iput() drives eviction, bypassing that wait. =C2=A0A
-    failed first read (e.g. a symlink with csize > JFFS2_MAX_NAME_LEN
-    leaving the state at READING) followed by eviction therefore
-    exposes CLEARING to a concurrent iget, e.g. via open_by_handle_at()
-    or via jffs2_gc_fetch_inode() from the GC thread. =C2=A0Syzbot hits
-    the BUG() at readinode.c:1365 in both stacks.
-   =20
-    Treat CLEARING like CHECKING/GC in jffs2_do_read_inode(): sleep on
-    inocache_wq via sleep_on_spinunlock() and retry. =C2=A0This is safe
-    because jffs2_do_clear_inode() always leaves CLEARING via
-    jffs2_set_inocache_state(..., INO_STATE_CHECKEDABSENT), which sets
-    the state under inocache_lock and wakes inocache_wq, so the sleep
-    cannot be lost or last forever, and the sleeper releases
-    inocache_lock while waiting so the clearer can finish. =C2=A0The retry
-    then either claims the inocache from CHECKEDABSENT and reads the
-    inode afresh, or finds it gone and fails cleanly with -ENOENT.
-    The waiter holds only its own new inode; it never dereferences
-    the dying inode, and jffs2_del_ino_cache() already refuses to
-    free an inocache in READING or CLEARING state.
-   =20
-    Mirror the same handling in the two jffs2_garbage_collect_pass()
-    switches, which also lack a CLEARING case: the CRC-check phase
-    BUG()s in its default, and the main phase falls through to
-    jffs2_gc_fetch_inode() -> jffs2_iget(). =C2=A0Group CLEARING with
-    READING there, dropping alloc_sem before sleeping exactly as the
-    READING case already does, and return without making progress;
-    the next GC pass re-evaluates the inode in its settled state.
-    Neither switch dereferences the inocache after the sleep.
-   =20
-    Testing: reproduced in QEMU (GitHub Actions run
-    https://github.com/thisisforlearn/kproof/actions/runs/48776777043,
-    4 vCPUs): the syzbot C reproducer BUGs at
-    kernel BUG at fs/jffs2/readinode.c:1365 in
-    jffs2_do_read_inode on the unpatched kernel; with this patch
-    repeated reproducer iterations complete with no BUG.
-    checkpatch --strict: 0 errors. Harness:
-    https://github.com/thisisforlearn/kproof
-   =20
-    Reported-by: syzbot+40179a6b1f86287d2848@syzkaller.appspotmail.com
-    Closes: https://syzkaller.appspot.com/bug?extid=3D40179a6b1f86287d2848
-    Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
-    ---
-    =C2=A02 files changed, 4 insertions(+), 1 deletions(-)
-   =20
-    =C2=A0fs/jffs2/gc.c =C2=A0 =C2=A0 =C2=A0 =C2=A0| =C2=A0 2 ++
-    =C2=A0fs/jffs2/readinode.c | =C2=A0 3 ++-
-   =20
-    diff --git a/fs/jffs2/gc.c b/fs/jffs2/gc.c
-    index 1b833bb..3fa07ba 100644
-    --- a/fs/jffs2/gc.c
-    +++ b/fs/jffs2/gc.c
-    @@ -209,6 +209,7 @@ int jffs2_garbage_collect_pass(struct jffs2_sb_info=
- *c)
-    =C2=A0=09=09=09BUG();
-    =C2=A0
-    =C2=A0=09=09case INO_STATE_READING:
-    +=09=09case INO_STATE_CLEARING:
-    =C2=A0=09=09=09/* We need to wait for it to finish, lest we move on
-    =C2=A0=09=09=09 =C2=A0 and trigger the BUG() above while we haven't yet
-    =C2=A0=09=09=09 =C2=A0 finished checking all its nodes */
-    @@ -395,6 +396,7 @@ int jffs2_garbage_collect_pass(struct jffs2_sb_info=
- *c)
-    =C2=A0=09=09BUG();
-    =C2=A0
-    =C2=A0=09case INO_STATE_READING:
-    +=09case INO_STATE_CLEARING:
-    =C2=A0=09=09/* Someone's currently trying to read it. We must wait for
-    =C2=A0=09=09 =C2=A0 them to finish and then go through the full iget() =
-route
-    =C2=A0=09=09 =C2=A0 to do the GC. However, sometimes read_inode() needs=
- to get
-    diff --git a/fs/jffs2/readinode.c b/fs/jffs2/readinode.c
-    index 1caabff..70df024 100644
-    --- a/fs/jffs2/readinode.c
-    +++ b/fs/jffs2/readinode.c
-    @@ -1344,7 +1344,8 @@ int jffs2_do_read_inode(struct jffs2_sb_info *c, =
-struct jffs2_inode_info *f,
-    =C2=A0
-    =C2=A0=09=09case INO_STATE_CHECKING:
-    =C2=A0=09=09case INO_STATE_GC:
-    -=09=09=09/* If it's in either of these states, we need
-    +=09=09case INO_STATE_CLEARING:
-    +=09=09=09/* If it's in any of these states, we need
-    =C2=A0=09=09=09 =C2=A0 to wait for whoever's got it to finish and
-    =C2=A0=09=09=09 =C2=A0 put it back. */
-    =C2=A0=09=09=09dbg_readinode("waiting for ino #%u in state %d\n", ino, =
-f->inocache->state);
+Thank you for this great find and fix, and for teaching me about 
+can_cc_dlc2len(). Well done on correctly skipping the payload read on 
+RTR frames, which is a protocol quirk that's not well documented in the 
+code's comments (I should add more comments already).
+
+
+Reviewed, but not compiled or tested.
+
+Reviewed-by: Max Staudt <max@enpas.org>
+
+
+
+PS: I've dropped this recipient, since it's NXDOMAIN:
+
+   Laurence Culhane <loz@holmes.demon.co.uk>
+
