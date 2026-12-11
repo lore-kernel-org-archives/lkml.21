@@ -1,79 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796977312;
-	b=kW7qoo2+41rrj6nk1HHN0Kosueg8fnabOxR6kFtwcFDtXuv7DoK9WaSDFgC9FPR/Ma8D
-	 NwD8EM2XMW2hgdYyxQSNvktlZCVlxKESAhp1cbsnsYi9G8BHoO6mlF7vEG4+8eHOQQB+m
-	 JKgu01Lg8mUKmEpnFM3N2RA1YPheDyvX4ZYCYCNhr7jE5OxUAz+jLNfTvW7yyiHhLcOTp
-	 QEWcwClSEyXBFfHxa0cpAPPC7WLdaarnEWKCVH0FotkT7zKTGFGEMMiLiqukDRaIcfdsW
-	 CPeh1yml3u3HNpPxD7WF178VK+8B2XnXQI5gQw1Dg4kJ3NROJucSv7zLp4ny9f308Iw==
+	t=1796977304;
+	b=KuY6LKDv55QYtDLqhDZQ/nhvUEfB7jNmIJWUejXXcI15FOOWDWQNcyxny4hU4FEmyiw5
+	 ZFrC+GDqg0JuTs3JDHokQ0DO4ECXHJdW1pjG2aM249ds/o0rqgpytgt0YnH0WKhsMeCMG
+	 4Lmz09K+lxVmT+b44vaJKe2NGW33L1D94y+HwPNAoa0rRVnHb9ZJhAHLrql27szZWqJc/
+	 fHg6Pa0FtHpvI3e8Y7PzTk9n+EqJp+awaPYD+msyYIneFSKPR6A5jKz4r+RzqRBs6lOE+
+	 1mo8w91/IbCTlHYWFFZVln4zoB8mTP4G5NfecRn+ZHgC3gvj55vAX+tK5spZzvZPgOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796977312;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:From:
-	 To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=CGEK4fzwdM4vprT54ZdPXB2UcV6/922NgoFm0rpl77s=;
-	b=03wkJq17VXF/H2RHiKoSYLhOBO0lNoxelycKn9DMhMvjeuTPe5rVj7qWKw4yoVAPLKr6
-	 IILZUkNVGSzL/2tT+/LMKBhBELGQO+rj1Y2kzhvb+WnpQZ7qpqX0pqttfLCW3rciOTIPl
-	 nd+sN6q/gFu6NHdzRNNOXNLoWES3NpGoNqTK4joupVU9Ws6pkjZ9iLeYa5nJsSx+x1+UO
-	 OQPafkMG4a0RKO5w800Pfh6ZfBW7zehnEY3sIYSIVa8xHiZc4BnEYsAknfu2KbMJkPk8O
-	 8F1h/5+Wd7T+AibyKG8SMnDrk25Tr1AeF1oWlTui0cegqrFnFg15V8lyFDsDZ6/gZtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796977304;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
+	 To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:X-Proofpoint-Reinject:
+	 X-QCInternal:X-QCInternal:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=eKaNVSwyRwm4kGpEqhP4lwTA2nVIMfi753weml0UrV4=;
+	b=zwh9uLJ79d4CSGo6e1RwfFridn+JeceNqzFJYICq8GJC0m4mx/hOAQ/qtDQQ6y30b71k
+	 5y5VubAQ6nrk+wE9md9cLBdk3cNg2Nx9by/GMqo4AHTfhOgkvNWyJpYbpdtbXhru92jkX
+	 un0mujWM1zCpivxf8g/Uhm0udVCwnhzR1CSmXECgzZroFeVUsNrFS3+mE8hlEyWTO88N2
+	 rVH05rfO+tKfSb4Bd9d8A+eY3Va9JeMNCqUYgGYMhv+njXnXEXVH6EenNrsE+e7ML24WP
+	 QGL7WlNx1ZTgot+FGU/nCHoOonIoWujx/5xANwhyEUhf95UgK5qp9/DCFta/nY7Sqcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=seZGW63+;
-	arc=none smtp.remote-ip=113.46.200.219
-Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com [113.46.200.219])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JQXxqJiX;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7422606A6AE;
-	Fri, 11 Dec 2026 08:21:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7422606A6AE
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86E1F606A680;
+	Fri, 11 Dec 2026 08:21:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86E1F606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=seZGW63+
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=CGEK4fzwdM4vprT54ZdPXB2UcV6/922NgoFm0rpl77s=;
-	b=seZGW63+6KI1+eB5tU7lbxggevNiuOp8aYQZ3s6ASFjkNdOvXLq1Ja5UWrmOTDzBoVQvTBx+x
-	tJVAwgPCUiAiXRQnpphhL0zA0Jtqp96+wmoF3qLVBdW1bzAEBV+1bt/DFSH/wpifOGewp0Lao+v
-	o9TvAde7R3pFSIklDSydRWA=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
-	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jm2Z65M9Mz1prQL;
-	Fri, 11 Dec 2026 16:20:14 +0800 (CST)
-Received: from dggpemr100007.china.huawei.com (unknown [7.185.36.44])
-	by mail.maildlp.com (Postfix) with ESMTPS id 254BA4057F;
-	Fri, 11 Dec 2026 16:21:44 +0800 (CST)
-Received: from whupemq100015.china.huawei.com (7.152.185.230) by
- dggpemr100007.china.huawei.com (7.185.36.44) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 11 Dec 2026 16:21:43 +0800
-Received: from DESKTOP-62GVMTR.china.huawei.com (10.174.174.76) by
- whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 11 Dec 2026 16:21:41 +0800
-From: Fan Gong <gongfan1@huawei.com>
-To: Fan Gong <gongfan1@huawei.com>, Wu Di <wudi234@huawei.com>, Teng Peisen
-	<tengpeisen@huawei.com>, <netdev@vger.kernel.org>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
-	<horms@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, Ioana Ciornei
-	<ioana.ciornei@nxp.com>, Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Mohsin Bashir <mohsin.bashr@gmail.com>, Dimitri Daskalakis
-	<dimitri.daskalakis1@gmail.com>, Harshitha Ramamurthy
-	<hramamurthy@google.com>, Larysa Zaremba <larysa.zaremba@intel.com>, "Vadim
- Fedorenko" <vadim.fedorenko@linux.dev>
-CC: <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>, Zhou Shuai
-	<zhoushuai28@huawei.com>, Wu Like <wulike1@huawei.com>
-Subject: [PATCH net-next v21 3/4] hinic3: Add per-queue netdev-genl stats
-Date: Fri, 11 Dec 2026 16:21:28 +0800
-Message-ID: <1c90741bbe9276aa0a6b9b6f2499a64804c6ee7a.1796977631.git.gongfan1@huawei.com>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <cover.1796977631.git.gongfan1@huawei.com>
-References: <cover.1796977631.git.gongfan1@huawei.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JQXxqJiX
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB4u7kg1847452;
+	Fri, 11 Dec 2026 08:21:32 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=eKaNVSwyRwm
+	4kGpEqhP4lwTA2nVIMfi753weml0UrV4=; b=JQXxqJiXRFH7SYXtznhTSNu7KQf
+	TqkisOJK3F5gKz9AV4c7Y/TSTkUQyB0BRuJZLeFlOv5Z3WFd4F9WMvnCCUTm3YZg
+	KbRACjhFzye9X2jzizYTug3qQ8M8Q/72f1yjBkHw7ZKS0Gca4pdQH92vQesz70KB
+	VdOtZQCg+A8WjD+wRQ0vBF6t9JXsBmgjwX8EXDnQps2MljqEyBFnvukk4Kr8nscF
+	OnG4RPENN1956knDrYupgspgxqWp417FzvYdLukwa3mn80kYttBeP54QePEaAQ+N
+	1Bk1+XW1/Im3tyZ3nJs+gpjMAJLOzEDsqtr7blP+sDz0toQGgqH1mHSNqCw==
+Received: from aptaippmta02.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg6fb9h0k-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 08:21:31 +0000 (GMT)
+Received: from pps.filterd (aptaippmta02.qualcomm.com [127.0.0.1])
+	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8LMf33911076;
+	Fri, 11 Dec 2026 08:21:29 GMT
+Received: from ap-cloud-sh02-lnx.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
+	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BB8LLWg3911064
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 08:21:29 +0000 (GMT)
+From: Songwei Chai <songwei.chai@oss.qualcomm.com>
+To: andersson@kernel.org, alexander.shishkin@linux.intel.com,
+        mike.leach@linaro.org, konrad.dybcio@oss.qualcomm.com,
+        suzuki.poulose@arm.com, james.clark@arm.com, krzk+dt@kernel.org,
+        conor+dt@kernel.org
+Cc: Songwei Chai <songwei.chai@oss.qualcomm.com>, linux-kernel@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+        coresight@lists.linaro.org, devicetree@vger.kernel.org,
+        gregkh@linuxfoundation.org, songchai@qti.qualcomm.com,
+        Jie Gan <jie.gan@oss.qualcomm.com>
+Subject: [PATCH v21 6/8] qcom-tgu: Add support to configure next action
+Date: Fri, 11 Dec 2026 16:21:12 +0800
+Message-Id: <20261211082115.3718471-7-songwei.chai@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261211082115.3718471-1-songwei.chai@oss.qualcomm.com>
+References: <20261211082115.3718471-1-songwei.chai@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,154 +86,334 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- whupemq100015.china.huawei.com (7.152.185.230)
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAzMyBTYWx0ZWRfX468eB8WIw4Fq
+ 2Jv/eQYN0KjAW/WxG6+TMkLwEBpP6KOSVwymF2k168uaQFkxLp5NEEpx34IehxYLGEBy+0bDf8S
+ kt0u+EqXfL/LYq4wxDJONSD8VEZ+d4s=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAzMyBTYWx0ZWRfX7rhe/4Z/VNR8
+ XQwhKBKVkcK61RQCm3+gmdSfP7JqKxwmJPi9PtIbBHp0nJgweLij8Cx+LOmnvO1DBE6s4WKH7s6
+ bGvmN3EgGWF9Yo8kW0zir3fiqzYqU85v6jdvv08r+eF4NmetewOTSr8DsL0GCl2iaTqjr0BUQmo
+ SzjBbsOhX4O4YXnkTS1nCNcTHYBwJznZZTKlLxPYE59yYY2rCmhF2rLkTTCYMno7YzkLLQ0SA0S
+ +uiKXvHsncZzhMziv9FZk1iGROkM6bKpqudcWZV9d1Qnq/CVWRvqazQjDwzrocOGg77YQror6Gf
+ BzppHqaWvQ8txzj4lVLoE4BRP7f6kLDALM18ULHPHZ7SU3oMQkcGag4EesGTl0xS9rgHVs3wX41
+ t0KZfGJd++aIvcOGdqdNmsmh/+Js4Cv2hwHLRN/z/uOi4AL/mqNQYno1AiAqYfij/8s/3OQSdST
+ EWWlZ1di9BQ8M+bneVg==
+X-Proofpoint-ORIG-GUID: uCGoQp_ZmIEddVPE8K1ObYz7T5svPyS2
+X-Proofpoint-GUID: uCGoQp_ZmIEddVPE8K1ObYz7T5svPyS2
+X-Authority-Analysis: v=2.4 cv=BvoIUoX5 c=1 sm=1 tr=0 ts=6b1bb28c cx=c_pps
+ a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8 a=7CQSdrXTAAAA:8
+ a=Kr544KC8-TckwPajLNgA:9 a=a-qgeE7W1pNrGK8U0ZQC:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_02,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 phishscore=0 impostorscore=0 lowpriorityscore=0 adultscore=0
+ malwarescore=0 suspectscore=0 clxscore=1015 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110033
 
-This commit adds netdev_stat_ops to the hinic3 driver. It implements
-get_queue_stats_rx, get_queue_stats_tx and get_base_stats, so per-queue
-and device-level counters are exported through the netdev-genl qstats
-interface. Map busy to tx-stop, csum_errors to rx-csum-bad, alloc_fail
-to rx-alloc-fail.
+Add "select" node for each step to determine if another step is taken,
+trigger(s) are generated, counters/timers incremented/decremented, etc.
 
-get_base_stats() sums the queues between netdev->real_num_{rx,tx}_queues
-and nic_dev->max_qps, matching the range the core does not sum itself.
-
-./cli.py --spec netlink/specs/netdev.yaml\
- --dump qstats-get --json '{"ifindex": 30}'
-[{'ifindex': 30,
-  'rx-alloc-fail': 0,
-  'rx-bytes': 13194720024,
-  'rx-csum-bad': 0,
-  'rx-packets': 10874477,
-  'tx-bytes': 150086739354,
-  'tx-hw-gso-bytes': 143674451028,
-  'tx-hw-gso-packets': 2261382,
-  'tx-hw-gso-wire-bytes': 150067172880,
-  'tx-hw-gso-wire-packets': 99120804,
-  'tx-packets': 99315841,
-  'tx-stop': 0,
-  'tx-wake': 0}]
-
-Co-developed-by: Wu Di <wudi234@huawei.com>
-Signed-off-by: Wu Di <wudi234@huawei.com>
-Co-developed-by: Teng Peisen <tengpeisen@huawei.com>
-Signed-off-by: Teng Peisen <tengpeisen@huawei.com>
-Co-developed-by: Mingfa Kang <kangmingfa1@huawei.com>
-Signed-off-by: Mingfa Kang <kangmingfa1@huawei.com>
-Signed-off-by: Fan Gong <gongfan1@huawei.com>
+Reviewed-by: Jie Gan <jie.gan@oss.qualcomm.com>
+Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+Signed-off-by: Songwei Chai <songwei.chai@oss.qualcomm.com>
 ---
- .../huawei/hinic3/hinic3_netdev_ops.c         | 89 +++++++++++++++++++
- 1 file changed, 89 insertions(+)
+ .../ABI/testing/sysfs-bus-amba-devices-tgu    | 16 +++
+ drivers/hwtracing/qcom/tgu.c                  | 98 ++++++++++++++++++-
+ drivers/hwtracing/qcom/tgu.h                  | 21 +++-
+ 3 files changed, 133 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c b/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c
-index bc7b733e308b..9925c1337119 100644
---- a/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c
-+++ b/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c
-@@ -5,6 +5,7 @@
- #include <linux/if_vlan.h>
- #include <linux/netdevice.h>
- #include <net/vxlan.h>
-+#include <net/netdev_queues.h>
- 
- #include "hinic3_hwif.h"
- #include "hinic3_nic_cfg.h"
-@@ -857,7 +858,95 @@ static const struct net_device_ops hinic3_netdev_ops = {
- 	.ndo_start_xmit       = hinic3_xmit_frame,
+diff --git a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+index 9060f6ba46c1..c7a8a4438a3b 100644
+--- a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
++++ b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+@@ -21,3 +21,19 @@ KernelVersion:	7.5
+ Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>, Songwei Chai <songwei.chai@oss.qualcomm.com>
+ Description:
+ 		(RW) Set/Get the decode mode with specific step for TGU.
++
++What:		/sys/bus/amba/devices/<tgu-name>/step[0:7]_condition_select/reg[0:3]
++Date:		December 2026
++KernelVersion:	7.5
++Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>, Songwei Chai <songwei.chai@oss.qualcomm.com>
++Description:
++		(RW) Set/Get the next action with specific step for TGU.
++
++What:		/sys/bus/amba/devices/<tgu-name>/step[0:7]_condition_select/default
++Date:		December 2026
++KernelVersion:	7.5
++Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>, Songwei Chai <songwei.chai@oss.qualcomm.com>
++Description:
++		(RW) Set/Get the default next action for a specific step of the
++		TGU. This is the last register of the condition select region
++		and is applied when none of the numbered select registers match.
+diff --git a/drivers/hwtracing/qcom/tgu.c b/drivers/hwtracing/qcom/tgu.c
+index 2adb709875ad..520d1fd3f26a 100644
+--- a/drivers/hwtracing/qcom/tgu.c
++++ b/drivers/hwtracing/qcom/tgu.c
+@@ -23,6 +23,18 @@ struct tgu_attribute {
+ 	u8 reg_num;
  };
  
-+static void hinic3_get_queue_stats_rx(struct net_device *netdev, int i,
-+				      struct netdev_queue_stats_rx *stats_rx)
-+{
-+	struct hinic3_nic_dev *nic_dev = netdev_priv(netdev);
-+	struct hinic3_rxq_stats *rxq_stats;
-+	struct hinic3_rxq *rxq;
-+	unsigned int start;
++/*
++ * The last register of the 'condition select' region is the next-action
++ * ('default') register. Its position depends on the runtime value of
++ * num_condition_select, so it is exposed as a dedicated statically named
++ * "default" attribute carrying a sentinel reg number, rather than renaming
++ * a shared static attribute at runtime.
++ *
++ * Must fit in struct tgu_attribute.reg_num (u8) while staying outside every
++ * legitimate reg_num range (0..23 across priority/decode/select).
++ */
++#define TGU_SELECT_DEFAULT_REG 0xff
 +
-+	if (unlikely(i < 0 || i >= nic_dev->max_qps))
-+		return;
+ /*
+  * drvdata->priority is a flat [priority][step][reg] array.
+  */
+@@ -41,6 +53,16 @@ static int calculate_array_location(struct tgu_drvdata *drvdata,
+ 	case TGU_CONDITION_DECODE:
+ 		return step_index * (drvdata->num_condition_decode) +
+ 			reg_index;
++	case TGU_CONDITION_SELECT:
++		/*
++		 * The 'default' register is the last one in the select region;
++		 * it is exposed with a sentinel reg number, translated here to
++		 * its actual position.
++		 */
++		if (reg_index == TGU_SELECT_DEFAULT_REG)
++			reg_index = drvdata->num_condition_select - 1;
++		return step_index * (drvdata->num_condition_select) +
++			reg_index;
+ 	default:
+ 		break;
+ 	}
+@@ -80,6 +102,9 @@ static ssize_t tgu_dataset_show(struct device *dev,
+ 	case TGU_CONDITION_DECODE:
+ 		return sysfs_emit(buf, "0x%x\n",
+ 				drvdata->condition_decode[index]);
++	case TGU_CONDITION_SELECT:
++		return sysfs_emit(buf, "0x%x\n",
++				drvdata->condition_select[index]);
+ 	default:
+ 		break;
+ 	}
+@@ -121,6 +146,10 @@ static ssize_t tgu_dataset_store(struct device *dev,
+ 		tgu_drvdata->condition_decode[index] = val;
+ 		ret = size;
+ 		break;
++	case TGU_CONDITION_SELECT:
++		tgu_drvdata->condition_select[index] = val;
++		ret = size;
++		break;
+ 	default:
+ 		ret = -EINVAL;
+ 		break;
+@@ -159,6 +188,17 @@ static umode_t tgu_node_visible(struct kobject *kobject,
+ 		if (tgu_attr->reg_num < drvdata->num_condition_decode)
+ 			return attr->mode;
+ 		break;
++	case TGU_CONDITION_SELECT:
++		/*
++		 * The next-action ('default') register is exposed as its own
++		 * statically named attribute and is always present. The numbered
++		 * data registers occupy the positions before it.
++		 */
++		if (tgu_attr->reg_num == TGU_SELECT_DEFAULT_REG)
++			return attr->mode;
++		if (tgu_attr->reg_num < drvdata->num_condition_select - 1)
++			return attr->mode;
++		break;
+ 	default:
+ 		break;
+ 	}
+@@ -197,6 +237,18 @@ static ssize_t tgu_write_all_hw_regs(struct tgu_drvdata *drvdata)
+ 				drvdata->base + CONDITION_DECODE_OFFSET(step, reg));
+ 		}
+ 	}
 +
-+	rxq = &nic_dev->rxqs[i];
-+	rxq_stats = &rxq->rxq_stats;
-+	do {
-+		start = u64_stats_fetch_begin(&rxq_stats->syncp);
-+		stats_rx->bytes = u64_stats_read(&rxq_stats->bytes);
-+		stats_rx->packets = u64_stats_read(&rxq_stats->packets);
-+		stats_rx->csum_bad = u64_stats_read(&rxq_stats->csum_errors);
-+		stats_rx->alloc_fail = u64_stats_read(&rxq_stats->alloc_fail);
-+	} while (u64_stats_fetch_retry(&rxq_stats->syncp, start));
-+}
++	for (step = 0; step < drvdata->num_step; step++) {
++		for (reg = 0; reg < drvdata->num_condition_select; reg++) {
++			index = calculate_array_location(drvdata, step,
++						TGU_CONDITION_SELECT, reg);
++			if (index == -EINVAL)
++				goto exit;
 +
-+static void hinic3_get_queue_stats_tx(struct net_device *netdev, int i,
-+				      struct netdev_queue_stats_tx *stats_tx)
-+{
-+	struct hinic3_nic_dev *nic_dev = netdev_priv(netdev);
-+	struct hinic3_txq_stats *txq_stats;
-+	struct hinic3_txq *txq;
-+	unsigned int start;
-+
-+	if (unlikely(i < 0 || i >= nic_dev->max_qps))
-+		return;
-+
-+	txq = &nic_dev->txqs[i];
-+	txq_stats = &txq->txq_stats;
-+	do {
-+		start = u64_stats_fetch_begin(&txq_stats->syncp);
-+		stats_tx->bytes = u64_stats_read(&txq_stats->bytes);
-+		stats_tx->packets = u64_stats_read(&txq_stats->packets);
-+		stats_tx->stop = u64_stats_read(&txq_stats->busy);
-+		stats_tx->hw_gso_wire_packets =
-+			u64_stats_read(&txq_stats->gso_wire_packets);
-+		stats_tx->hw_gso_wire_bytes =
-+			u64_stats_read(&txq_stats->gso_wire_bytes);
-+		stats_tx->hw_gso_packets =
-+			u64_stats_read(&txq_stats->gso_packets);
-+		stats_tx->hw_gso_bytes =
-+			u64_stats_read(&txq_stats->gso_bytes);
-+		stats_tx->wake = u64_stats_read(&txq_stats->wake);
-+	} while (u64_stats_fetch_retry(&txq_stats->syncp, start));
-+}
-+
-+static void hinic3_get_base_stats(struct net_device *netdev,
-+				  struct netdev_queue_stats_rx *stats_rx,
-+				  struct netdev_queue_stats_tx *stats_tx)
-+{
-+	struct hinic3_nic_dev *nic_dev = netdev_priv(netdev);
-+
-+	stats_rx->bytes = 0;
-+	stats_rx->packets = 0;
-+	stats_rx->csum_bad = 0;
-+	stats_rx->alloc_fail = 0;
-+	stats_tx->bytes = 0;
-+	stats_tx->packets = 0;
-+	stats_tx->stop = 0;
-+	stats_tx->hw_gso_wire_packets = 0;
-+	stats_tx->hw_gso_wire_bytes = 0;
-+	stats_tx->hw_gso_packets = 0;
-+	stats_tx->hw_gso_bytes = 0;
-+	stats_tx->wake = 0;
-+
-+	/* Match the core: the base range starts at the active queue
-+	 * count, not at q_params.num_qps, which can lag behind.
-+	 */
-+	netdev_stat_queue_sum(netdev,
-+			      netdev->real_num_rx_queues, nic_dev->max_qps,
-+			      stats_rx,
-+			      netdev->real_num_tx_queues, nic_dev->max_qps,
-+			      stats_tx);
-+}
-+
-+static const struct netdev_stat_ops hinic3_stat_ops = {
-+	.get_queue_stats_rx  = hinic3_get_queue_stats_rx,
-+	.get_queue_stats_tx  = hinic3_get_queue_stats_tx,
-+	.get_base_stats      = hinic3_get_base_stats,
-+};
-+
- void hinic3_set_netdev_ops(struct net_device *netdev)
++			writel(drvdata->condition_select[index],
++				drvdata->base + CONDITION_SELECT_OFFSET(step, reg));
++		}
++	}
+ 	/* Enable TGU to program the triggers */
+ 	writel(1, drvdata->base + TGU_CONTROL);
+ exit:
+@@ -206,7 +258,8 @@ static ssize_t tgu_write_all_hw_regs(struct tgu_drvdata *drvdata)
+ 
+ static void tgu_set_dev_caps(struct tgu_drvdata *drvdata)
  {
- 	netdev->netdev_ops = &hinic3_netdev_ops;
-+	netdev->stat_ops = &hinic3_stat_ops;
+-	int num_sense_input, num_prio_regs, num_step, num_condition_decode;
++	int num_sense_input, num_prio_regs, num_step;
++	int num_condition_decode, num_condition_select;
+ 	u32 devid;
+ 
+ 	devid = readl(drvdata->base + CORESIGHT_DEVID);
+@@ -244,6 +297,17 @@ static void tgu_set_dev_caps(struct tgu_drvdata *drvdata)
+ 		num_condition_decode = TGU_MAX_CONDITION_DECODE;
+ 	}
+ 	drvdata->num_condition_decode = num_condition_decode;
++
++	/* The select region has an additional 'default' register. */
++	num_condition_select = TGU_DEVID_CONDITIONS(devid) + 1;
++
++	if (num_condition_select > TGU_MAX_CONDITION_SELECT) {
++		dev_warn(drvdata->dev,
++			"DEVID reports %d condition select regs, clamping to %d\n",
++			num_condition_select, TGU_MAX_CONDITION_SELECT);
++		num_condition_select = TGU_MAX_CONDITION_SELECT;
++	}
++	drvdata->num_condition_select = num_condition_select;
  }
+ 
+ static int tgu_enable(struct tgu_drvdata *drvdata)
+@@ -412,6 +476,30 @@ static const struct attribute_group tgu_common_grp = {
+ 		.name = "step" #step "_condition_decode" \
+ 	})
+ 
++#define STEP_SELECT(step_index, reg_num) \
++	tgu_dataset_rw(reg##reg_num, step_index, TGU_CONDITION_SELECT, reg_num)
++
++#define STEP_SELECT_DEFAULT(step_index) \
++	tgu_dataset_rw(default, step_index, TGU_CONDITION_SELECT, \
++			TGU_SELECT_DEFAULT_REG)
++
++#define STEP_SELECT_LIST(step_index) \
++	(struct attribute *[]) {          \
++	 STEP_SELECT(step_index, 0), \
++	 STEP_SELECT(step_index, 1), \
++	 STEP_SELECT(step_index, 2), \
++	 STEP_SELECT(step_index, 3), \
++	 STEP_SELECT_DEFAULT(step_index), \
++	 NULL                             \
++	}
++
++#define CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(step)\
++	(&(const struct attribute_group){\
++		.attrs = STEP_SELECT_LIST(step),\
++		.is_visible = tgu_node_visible,\
++		.name = "step" #step "_condition_select" \
++	})
++
+ static const struct attribute_group *tgu_attr_groups[] = {
+ 	&tgu_common_grp,
+ 	PRIORITY_ATTRIBUTE_GROUP_INIT(0, 0),
+@@ -454,6 +542,14 @@ static const struct attribute_group *tgu_attr_groups[] = {
+ 	CONDITION_DECODE_ATTRIBUTE_GROUP_INIT(5),
+ 	CONDITION_DECODE_ATTRIBUTE_GROUP_INIT(6),
+ 	CONDITION_DECODE_ATTRIBUTE_GROUP_INIT(7),
++	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(0),
++	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(1),
++	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(2),
++	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(3),
++	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(4),
++	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(5),
++	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(6),
++	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(7),
+ 	NULL,
+ };
+ 
+diff --git a/drivers/hwtracing/qcom/tgu.h b/drivers/hwtracing/qcom/tgu.h
+index 1dd99db09f39..b51bc47637e5 100644
+--- a/drivers/hwtracing/qcom/tgu.h
++++ b/drivers/hwtracing/qcom/tgu.h
+@@ -54,6 +54,8 @@
+ 
+ #define CONDITION_DECODE_BASE	0x0010
+ 
++#define CONDITION_SELECT_BASE	0x0020
++
+ #define REG_SIZE		0x4
+ 
+ #define STEP_OFFSET(s)		(STEP0_BASE + STEP_SIZE * (s))
+@@ -67,6 +69,8 @@
+  *   TGU_MAX_STEPS         matches the static step0..step7 sysfs tables.
+  *   TGU_MAX_PRIORITY_REGS matches the static reg0..reg23 sysfs tables.
+  *   TGU_MAX_CONDITION_DECODE decode region 0x50..0x5F holds 4 u32 registers
++ *   TGU_MAX_CONDITION_SELECT select region 0x60..0x73 holds 5 u32 registers
++ *                            (the last one being the 'default' next-action)
+  *
+  * Each priority level's block spans a full PRIORITY_SIZE (0x60 bytes),
+  * i.e. PRIORITY_SIZE / REG_SIZE = 24 registers, all of them implemented.
+@@ -75,6 +79,7 @@
+ #define TGU_MAX_STEPS                  8
+ #define TGU_MAX_PRIORITY_REGS          24
+ #define TGU_MAX_CONDITION_DECODE       4
++#define TGU_MAX_CONDITION_SELECT       5
+ 
+ /* Maximum priority that TGU supports */
+ #define TGU_MAX_PRIORITY               4
+@@ -85,10 +90,14 @@
+ #define TGU_MAX_CONDITION_DECODE_SIZE \
+ 	(TGU_MAX_STEPS * TGU_MAX_CONDITION_DECODE)
+ 
++#define TGU_MAX_CONDITION_SELECT_SIZE \
++	(TGU_MAX_STEPS * TGU_MAX_CONDITION_SELECT)
++
+ /*
+  * Values for struct tgu_attribute.operation_index: TGU_PRIORITY0..
+  * TGU_PRIORITY3 select a priority level, TGU_CONDITION_DECODE selects the
+- * condition decode registers instead.
++ * condition decode registers, and TGU_CONDITION_SELECT selects the
++ * condition select registers.
+  */
+ enum operation_index {
+ 	TGU_PRIORITY0,
+@@ -96,6 +105,7 @@ enum operation_index {
+ 	TGU_PRIORITY2,
+ 	TGU_PRIORITY3,
+ 	TGU_CONDITION_DECODE,
++	TGU_CONDITION_SELECT,
+ };
+ 
+ /* Calculate compare step addresses */
+@@ -105,6 +115,9 @@ enum operation_index {
+ #define CONDITION_DECODE_OFFSET(step, decode) \
+ 	(STEP_OFFSET(step) + CONDITION_DECODE_BASE + REG_SIZE * (decode))
+ 
++#define CONDITION_SELECT_OFFSET(step, select) \
++	(STEP_OFFSET(step) + CONDITION_SELECT_BASE + REG_SIZE * (select))
++
+ /*
+  * Neutral ('NOT') value for the condition decode registers. This is the
+  * driver's default so that, before userspace programs a real decode, an
+@@ -124,9 +137,13 @@ enum operation_index {
+  *            sysfs writes and flushed to hardware by tgu_enable()
+  * @condition_decode: Per-step, per-register decode values staged by sysfs
+  *                     writes and flushed to hardware by tgu_enable()
++ * @condition_select: Per-step, per-register select values (including the
++ *                     trailing 'default' next-action register) staged by
++ *                     sysfs writes and flushed to hardware by tgu_enable()
+  * @num_prio_regs: Number of priority registers implemented per priority level
+  * @num_step: Number of steps implemented
+  * @num_condition_decode: Maximum number of condition_decode
++ * @num_condition_select: Maximum number of condition_select
+  *
+  * This structure defines the data associated with a TGU device,
+  * including its base address, device pointer, the lock serialising
+@@ -139,9 +156,11 @@ struct tgu_drvdata {
+ 	bool enabled;
+ 	unsigned int priority[TGU_MAX_PRIORITY_REG_SIZE];
+ 	unsigned int condition_decode[TGU_MAX_CONDITION_DECODE_SIZE];
++	unsigned int condition_select[TGU_MAX_CONDITION_SELECT_SIZE];
+ 	int num_prio_regs;
+ 	int num_step;
+ 	int num_condition_decode;
++	int num_condition_select;
+ };
+ 
+ #endif
 -- 
-2.43.0
+2.34.1
 
