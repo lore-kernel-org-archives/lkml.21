@@ -1,54 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980736;
-	b=OYvhFdbq6B06ZA/QvWx0TwxDQZ7Xb0tZSvMuAPnxPkPMzpmmc3Kb954dOXQK0Sx6K/Qc
-	 Nca69FsdEJirpS8H52c/aNiN/D3yPAcBgprjmEPVlMG0OwiqN/LGn9X/c4bflBX0Mfo+g
-	 Dh+9eaCz0wvzws7HHIC9IfeBVxsIngwM42FnzAu2MYiWJssfneyStW2GImnBblYQqmS8e
-	 RDgkuLVXTGRUtXYikvCscCZO54HVXlbo367lSTmdlo3w/gHpapQANf94HnI7sfpfl2MjS
-	 PrQbfAwk0yvpbCnOGGiS9pu5Ru9wkckDb8tmtXNbSZDRD8Td1NKFlQkmNtaxzpa6/9g==
+	t=1796980759;
+	b=Go58L7DjbrQnOWqlWVn2Fu9KRbKmn+GCyuAw7K0I/CCxzjpEJJQ9FGrvXOEi0HFHu6ih
+	 hF2wpTGINSB9u6FTvV/7gVDW+4qUU03Hzgtjx4nFGQqxrhUCOqY8zGvG0f+3GcaHkjlm7
+	 hzCYSKQk0Mhd5VLCIcgt3wT52bZ0hPd4GWWZJ+z8poZDQtMrupuLa50Wn8F6ayB49mVbq
+	 k64ivhFo20jGcnhXAdgJHVfpUqlvm7fSfRfdxCMIK1JzlB9n6EhQDArppje7atagPtVak
+	 LwoAgJqHogDx4lmImiiscZGkPikF6rd+Qqs3vOwtMdL7OdXyj+XUaa15M/0ESgZlrNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980736;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=bFsJEWGAWhDRpTg5OcodYn4+J7Ojsh650kYgGfUGFrs=;
-	b=5sPTctBRjwWvozQcpnzjOFMA/UvjIOEAZXOIoujDR0Dg5bpqnGMFAJLC3fh9/88KHRb+
-	 Z4qQBg2RBvU1EU/OBnfZyx6nUpdZLDZwDTuOxNMxFqV2HjrbGvoovILuVEPgrP830SKqP
-	 4+mCjc3DvUKLdXYW70ZLPr/IC2L1HSYukvID8wKSmOAkr0e4bFDUftLYQfVQ8Hv05w/3R
-	 M9+IFhu0AZEN1HOlL6CR3E6EBgd7nGeajxTKWyMRXa0yO9tuFv2mj9Pc+r9YYrFbGC6ZK
-	 Fx6ncsh3l/qmm3g6S4PLy3P5sy79tmjDpEHLSi2odSVchmdEqAQFvR75tY8ot7S03GA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980759;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=FkrmiBS3+MpwAy0n77s6HzvhR1pR6PkShEOO99K6iv0=;
+	b=HPif9fZGGruNU0gqLi9L5h6qFQEWuSKQBd9T18qZLEbM1YNRsJTC1adacpuvPZYzjCfo
+	 pghTW4zHnb7AmI5jiPNsu+b7ugOSU54k86uwlQ3IXR7fHyEzYPfEFoEbew/QWhSVGn2Fl
+	 LXdaAjVVLRd2+7iOVOCDNBCZ0nxoBqBCBoRi52bpq9G/IQKQbUfbiDyM4OOE45dl+PMnZ
+	 SLQE4eQHMDG5yldM1Vc1khunACGBYNOyCdCshRzrkCblJqVZ0mDWld7HlZCue0o+84iZZ
+	 4vT92kic5EGOPxBo2om/Ndj2R3qjGR/2ZrWZSana3Oe2WTSRw+cvNdQSOycnqV6Kulg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=A2zxx2J9;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ft3mje6O;
+	arc=none smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D7F7606A31A;
-	Fri, 11 Dec 2026 09:18:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D7F7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96ADE606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:19:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96ADE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=A2zxx2J9
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70964c94e;
-	Fri, 11 Dec 2026 17:18:52 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: linux-watchdog@vger.kernel.org,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>
-Cc: Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	imx@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] watchdog: imx2_wdt: set the drvdata before requesting the IRQ
-Date: Fri, 11 Dec 2026 17:18:50 +0800
-Message-ID: <20261211091851.556369-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ft3mje6O
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c55ceef2408so107792566b.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:19:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796980756; x=1797585556; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FkrmiBS3+MpwAy0n77s6HzvhR1pR6PkShEOO99K6iv0=;
+        b=Ft3mje6OqOXwOUOQj7Zl6f3EHDmD1/HGawdHuUUiMK5ub8vKiFefVW+RRuVr9yylL9
+         aEAJnYkvdQ/JudJvkAOGb9HEO7TIJhXg0ocZ26XxWQuJBRDy11mXVFW8N52Lvf9jhrmS
+         umG8Nz97fWXC8+4to0Mjak5m5LhFjtv9n0Ozf8fJggou/yvNjQUod48Qvvdvkpz22BqN
+         O5KOL01J3su9TbK5K0AFGMiEVNq9n6BmLYrnDOGCKVjmbQioc+IYOg9Dx+cZI6rUkB8v
+         +Nc9O0m/DRaWldN9Z3e9T8ojfaw1FCoSarDfi+BgljzAtX9Uxa138Dr5HtDrlEPFcjxS
+         0TSQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796980756; x=1797585556;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FkrmiBS3+MpwAy0n77s6HzvhR1pR6PkShEOO99K6iv0=;
+        b=mN6RTvhTYC6j6N63iTJDARgiCCsq6dW6W83MbQ2uC2ig4x5E9d8u9a0IskFP/tx50Z
+         nPgbbqQR7xXfU1pTg+rXYnBHCjyOVfb3+iSjnqKyFXqVtCjFl/G3jyRnoU5nCNv6cqFV
+         YNJPxjs+9v91sfz3TDSVbkTkE23ceqKc1F/UhK8uOh0verFcEPWsc+12Fx87yQGAg1y3
+         NZcN4HoohBolkx6epCLXziAPADaZYeIHiyKuMELIT85poj6q45qg09bvuR5v8AqaOKiG
+         lfEpUcW9/rJgvGudZYcfPAqHIznMz4TGM8AfcIYzTkWnfL/ht3ef4gTuEVBndbEcHRi9
+         mAIg==
+X-Forwarded-Encrypted: i=1; AL+hErEfkeAF1tuPQek78JQdnxVTuAKiP6TxoLdDDZhb/3OcIuI0iGONl+U65nYQzUjWX7JMJpp67JlqExWiJL8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEAJLegPwsEVBKmrRnr+eurtfFViUAEEk3dqaZoJrmwbE8bzm/W
+	c6V2Dwb6ENTbSCX/PBuGKeCCyXyCQpksotBMknJORGqn96TT6a5P/By2
+X-Gm-Gg: AZFdTZc1W7Fx6TmwsqhJqCy6+HrPkGmhy7svoiajM36EL71ONaGZ1mLM+6C9Eeh6+m4
+	a7TJBBJUQ9CUXcbwsM9uwwhoEsZSkGgW2OzBV8Bpb47MPTo610nYxloRbVXL6iqmRfLCof512pW
+	+BYzl6g4tpnnWJkLVd1DeqP4NCeC9xyM1Us5tMkqIvum3VDz0L6I1+QPai615hMAonTXadUWn7T
+	9m7HhjjP2HUsh+NjyYud89ylBegje3xaihJmHy2Zb1eHYi/vRwRN8FtCLEyRvxS5SxejoBFYPnK
+	lq90lDtdXMzOQRioD3Z5waBoTclAsqNb7NW2Samw2ot5O0QdjcLX+6QGaPjHmS15hTkn0155tHw
+	ORh+3PcBefWauqXhep5+A/5JTaJLiKF9t4MIGZi3Eayn4ioNt6cndiB2bDC/TBLfBMjy+cnBMUG
+	rJGIoU/eVPSt/RH2jyqx5uNloqdsswJSi7WWQp9OgBeTKaLqGHbBqT+wvMmemH5mUhZrADyF+uB
+	PS6rEMv9Y1nkjd8sOd42ydShWVfJlOnPlCYND1CvUXZiaQ8jewTN4eqC5Ezobp0V8j/2gCAt1Qq
+	ty4NGgPZJ7lrYw6TrinZrPlU27lYmrYXg6hyhzacnXkRT5MK
+X-Received: by 2002:a17:907:9611:b0:c50:5cd7:2901 with SMTP id a640c23a62f3a-c55d114ce3bmr146882966b.23.1796980755750;
+        Fri, 11 Dec 2026 01:19:15 -0800 (PST)
+Received: from Air-pasichndev ([188.163.8.107])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0bc812dsm60074866b.77.2026.12.11.01.19.14
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 11 Dec 2026 01:19:15 -0800 (PST)
+From: Andrii Pasichnyk <apasichnik9@gmail.com>
+To: "Jason A . Donenfeld" <Jason@zx2c4.com>
+Cc: wireguard@lists.zx2c4.com,
+	netdev@vger.kernel.org,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v4 0/3] wireguard: two fixes for peer removal, and a selftest
+Date: Fri, 11 Dec 2026 11:19:11 +0200
+Message-ID: <20261211091914.20358-1-apasichnik9@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,83 +103,66 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26465f32b03a1kunm7cc272accf845
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQ05OVksdT0tOQktNQh9IQlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=A2zxx2J9cs4inMQFL/PmxIdJh0voh4G5YdMOi41emz5tgO4P14B3iDD+RXV8WBh8M+EXNf0gP0JKMWrErRCJkrS3sn6ImnNNdIu8pNCsmwuLFve3+NNzkGaYwyT6znvzB4VMl+FzC3wL8w/el/Li/9Xjigo5qgjlXN/ifVkC4rI=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=bFsJEWGAWhDRpTg5OcodYn4+J7Ojsh650kYgGfUGFrs=;
-	h=date:mime-version:subject:message-id:from;
 
-imx2_wdt_probe() requests the pretimeout interrupt and only later calls
-watchdog_set_drvdata(wdog, wdev).  The handler starts with
-wdev = watchdog_get_drvdata(wdog) and immediately dereferences
-wdev->regmap, so an interrupt delivered in between uses a NULL wdev.
+Removing a peer while its receive queue is busy can leave packets on
+the per-peer receive queue. Each of them holds a keypair and a peer
+reference, so the peer and the keypair are never freed, their key
+material is never zeroed, and the peer stays in index_hashtable. Patch 1
+frees what is left.
 
-The WDOG cannot be stopped by software once the bootloader has started
-it, and the driver does not mask or clear WICR before request_irq(), so
-a pending pretimeout interrupt is delivered as soon as the IRQ is
-enabled.
+Patch 2 closes a window that the Sashiko review of v3 pointed out: the
+peer's transmit_packet_work can still be running when
+peer_remove_after_dead() drops its reference, and the worker reads the
+peer after its own last put. I have not reproduced this one.
 
-Set the drvdata right after wdev->data is read and before
-platform_get_irq()/devm_request_irq(); drop the later assignment.
+Patch 3 adds the test Jason asked for in the v1 thread to netns.sh. It
+covers patch 1 only.
 
-The crash seen when a pending interrupt is delivered during the window:
+Tested on mainline b3b75d4f18c4 (7.4-rc6+) with the WireGuard selftest
+VM (x86_64 KVM):
 
- BUG: KASAN: null-ptr-deref in imx2_wdt_isr+0x2a/0x70 [imx2_wdt]
- Read of size 8 at addr 0000000000000008 by task insmod/80
- Call Trace:
-  <IRQ>
-  imx2_wdt_isr+0x2a/0x70 [imx2_wdt]
-  __handle_irq_event_percpu+0x115/0x430
-  handle_irq_event+0x59/0xc0
-  handle_simple_irq+0xdf/0x100
-  resend_irqs+0xac/0xe0
-  tasklet_action_common+0x187/0x200
-  </IRQ>
+  all three, 4 vCPUs:                       pass
+  all three, NR_CPUS=1:                     pass
+  all three, NR_CPUS=1, 200 removals:       pass, nothing leaked
+  all three, NR_CPUS=1, DEBUG_KERNEL=yes:   pass
+  all three, 4 vCPUs, DEBUG_KERNEL=yes:     pass
+  patch 3 only, NR_CPUS=1:                  fail, 4 peers and 4 keypairs
+                                            "merely created"
 
-Fixes: 39487f6688a5 ("watchdog: imx2_wdt: add pretimeout function support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/watchdog/imx2_wdt.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+The DEBUG_KERNEL runs (KASAN, kmemleak, lockdep) reported nothing, but
+the flood is slow there and few packets are queued at the removals, so
+they say little about the leak itself. No run exercises the window
+patch 2 closes.
 
-Tested on Linux 7.3.0 (x86_64, KASAN + LOCKDEP).  That kernel is
-built without CONFIG_WATCHDOG_CORE, so a small module provides the
-three missing watchdog core symbols; the driver itself is unmodified.
-A platform stub with a fake MMIO page and a virtual IRQ plus
-kprobe_widen on devm_request_threaded_irq was used.  Before the patch
-three runs crashed with KASAN null-ptr-deref in imx2_wdt_isr (address
-0x8, wdev->regmap); with the patch the same run executed the handler
-399 times inside the window and completed the probe with no splat.
-Compile-tested before and after with W=1 and default options, no new
-warnings; checkpatch --strict clean.
+Changes in v4:
+- Patch 1: the comment and the commit message no longer claim that
+  tx_queue entries keep the peer alive, which was wrong. The commit
+  message mentions the key material and the index_hashtable entry that
+  a leaked peer leaves behind. It also corrects how the bug was found:
+  by an LLM review of the removal path, then checked by hand and on the
+  router, not first hit on the router as v3 and my reply to the v2
+  thread said.
+- Patch 2: new, flush transmit_packet_work before the final put.
+- Patch 3: the comment above the loop says that the leak is only caught
+  reliably with NR_CPUS=1.
+- Rebased on mainline b3b75d4f18c4.
 
-diff --git a/drivers/watchdog/imx2_wdt.c b/drivers/watchdog/imx2_wdt.c
-index 4240732b2c34..58e82ae028ef 100644
---- a/drivers/watchdog/imx2_wdt.c
-+++ b/drivers/watchdog/imx2_wdt.c
-@@ -305,6 +305,8 @@ static int __init imx2_wdt_probe(struct platform_device *pdev)
- 
- 	wdev->data = of_device_get_match_data(dev);
- 
-+	watchdog_set_drvdata(wdog, wdev);
-+
- 	ret = platform_get_irq(pdev, 0);
- 	if (ret > 0)
- 		if (!devm_request_irq(dev, ret, imx2_wdt_isr, 0,
-@@ -341,7 +343,6 @@ static int __init imx2_wdt_probe(struct platform_device *pdev)
- 	 */
- 	wdev->no_ping = !of_device_is_compatible(dev->of_node, "fsl,imx7d-wdt");
- 	platform_set_drvdata(pdev, wdog);
--	watchdog_set_drvdata(wdog, wdev);
- 	watchdog_set_nowayout(wdog, nowayout);
- 	watchdog_set_restart_priority(wdog, 128);
- 	watchdog_init_timeout(wdog, timeout, dev);
+v3: https://lore.kernel.org/netdev/20261127102243.49405-1-apasichnik9@gmail.com/
+v2: https://lore.kernel.org/netdev/20261126094722.73025-1-apasichnik9@gmail.com/
+v1: https://lore.kernel.org/netdev/20261003201625.4572-1-apasichnik9@gmail.com/
+
+Andrii Pasichnyk (3):
+  wireguard: peer: free packets left on the receive queue on removal
+  wireguard: peer: wait for transmit_packet_work on removal
+  wireguard: selftests: remove a peer under load
+
+ drivers/net/wireguard/peer.c                  | 31 +++++++++++++++++--
+ tools/testing/selftests/wireguard/netns.sh    | 16 ++++++++++
+ .../selftests/wireguard/qemu/kernel.config    |  2 +-
+ 3 files changed, 46 insertions(+), 3 deletions(-)
+
+
+base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
 -- 
 2.43.0
 
