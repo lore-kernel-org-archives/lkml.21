@@ -1,54 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796989236;
-	b=ucxmiezXp9nLBKNI1slctYjn5B9cOGv/M1onnkFKyC7sjMXr9/xE6oy0+p2tQHdr3yQp
-	 c47LM20EbVoFVhQCzyd06Ex1NX8pcI80xHJWR5y2MWL3JTXrRBPZWSAHXaqNIJT+3x1WV
-	 Eu3LZf9tg1J+pgPnVvhEmQJV2cPraSIConqBkI+mIk/TteVOZNYU8THGf5YU+j1fe2AuO
-	 Vy7O5BJVYv44phVIydtBAS6i7F15olIEsk93n3XgKord0mO6FRn64+t17/9NGWT1tjv2Z
-	 gFc6GmJHQ0kutY3dnPMEM//Qdotg4hXtLYupQVdqTp/9pMhpBX2G7IRjKQBqdnhkW1w==
+	t=1796989242;
+	b=0LsiwmcZaNkpkzzsnMY1E3g7YMUDG8kwVW9/UGF8iMGSUt+PSSWo6UAjEDXF3mTRVdN6
+	 KHfDsA6c+tx9VdQ+QCTEQARRgT6Lj56xEfVrr4DFAYloD7ocV17yO6s5DASTFiyyc5nxg
+	 gps1FbpOaSEhQRs7BsjBib6EtveoULoS2hfBM2t6LI3KJxzAOk4K4j84U+VpJ62jYXTtW
+	 5uNHOaInxcn3WSpP5y2hrphB83tq7qJMAvdfKMIijNyAyT0ntuNzKJX0yPYh+ulwzuL60
+	 ga7f3DcfI5O1r+O8qlTaU4iE/ig7rP97lHyHsXWiGNuWCdR290QNlrgFw/LLg6XKOeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989242;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=HGTyNf7YORB5OhEv6u82CeAGC5H4SFzpHBPOjLfVFuo=;
-	b=q7S1d6qlkdKGK6x60JOhskI5QALjogedR2vXr+RzLwMCdxuhQ9Rh8AEvCSuS+yFZFZ9t
-	 P+h1B0cCsr82DTp9JwsTV6T9Mb4oOWVyv4CHpwgTDP54vZTsjrVEacX5EfwLvkY/KlTlj
-	 CkZzq9r0wMEP5V58/C9+ihYKaTfwKQikOwRih49p48yuFRwgjPeyr+GHNQMcsvRoo01nR
-	 jLs7B5gOT3KeIUo9ig2XvvUqN1tj0dZYav1NHifK9eSWV1Jxl1OlC6gMI7lpTOs0Hrokj
-	 pUAso6uq3QINdcsXVPHsDmHomwTKYoNh4SAeNYgNfmKjddho8bzZAqKxBGmu/aWb9Xw==
+	bh=zUkvyn3tEAG9Zc7jqZpQ0ZomVtIQuePjMyzQWceVxFo=;
+	b=VOO8igK21FaiBdgSOcdo5YKHbR2ZcM9/ekAIAB/FsLslOoc7nbyYeW57cH6uQWuX/0ly
+	 3cixlPo2JSYhBOAOvmn8vulR1j4BoPaageQRwnTuWvqZewXWaydQjP0WGhgzuhiXISBgq
+	 WueQCKYq/nhxPd3d4EKRdPrMGtBxOUXSHkLlcJ44rM6pCOqYOQzei0GDmHdI09cqNS5aD
+	 DdQ/M7AQa6HEk57nqEVBoYrWRYYERdoErYfxjPJnmKitv5QPjCsY5AkEyjWIo9XVikfur
+	 D7sEgj5tdv3FHZzMLrQvWICIi3P86XCbq+y+as0/kQ8wcPn6Hv5/Pq+71y38TtKZFCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bjjHhD0M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BnO/KrXA";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BDF2606A33F;
-	Fri, 11 Dec 2026 11:40:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2323D606A329;
+	Fri, 11 Dec 2026 11:40:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bjjHhD0M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC3F41F00A1E;
-	Fri, 11 Dec 2026 11:40:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BnO/KrXA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F0651F00A04;
+	Fri, 11 Dec 2026 11:40:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796989236;
-	bh=HGTyNf7YORB5OhEv6u82CeAGC5H4SFzpHBPOjLfVFuo=;
+	s=k20260515; t=1796989242;
+	bh=zUkvyn3tEAG9Zc7jqZpQ0ZomVtIQuePjMyzQWceVxFo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bjjHhD0MHwXylR3E4F4cdolKndtxJ54T7Us8GZNfPWlWfxnyH/+KPhY5sp6mdZNqD
-	 F2a+tRxT3PGkNer+PQAeSD1OGUJIZKBQLIHpLXbBY2LIu1+vPCPka07dJ84Zp0E4fL
-	 hugTogt9DcOBDPkkjDmph3Zxri4liPgtUanUL/PTqnU2BV+AGx5LPkvTDpp8dIk+Ld
-	 FhhF5tKdNh+Qv05zBmbrk04qq8KxGSI0utGeAql1iqbCg5vuwRy4J3kAOwaChR+SuG
-	 KqYBXWoni4ifz7X8qoOjFUuzYpopbSaAGjYFkVoFyHIWU6x3SJmJFAqxHCp11jgr8R
-	 p0BXIGoGV7IBw==
+	b=BnO/KrXAawBcbFRb/MOmgR1oF2llsFLeZum50mkBp/qnQCdZZrQgAXY/sTVZe7is1
+	 wd+eGEILdcMFF5aTkoHas+cqc6J2FHiitPFlpqKiAkZ5sOVe+VnSRWFMUYOVThHOvV
+	 WPIbsBD6MpJVGPg3EjSmI3m/zdYmelxtiimk1Xb1hgyoMMn08cA2G+ktBXc+yKLA7I
+	 hg50RYEeqvskx6u8EzwUePGKda72RAP2wpWoG2mHlMyj/crJsP+Wz0zSLPQo9tgS5k
+	 ATWuamhBO5RNBkLD9IOeRhBDKc+ju6QaOs4tPQoO22I+CaO2X4qGWnVWRBc7OvliHZ
+	 IVw8ggZ6ZQBhA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
+	Patrice Chotard <patrice.chotard@foss.st.com>,
 	Damien Le Moal <dlemoal@kernel.org>,
 	Niklas Cassel <cassel@kernel.org>,
+	Francesco Virlinzi <francesco.virlinzi@st.com>,
+	Alexandre Torgue <alexandre.torgue@st.com>,
+	Tejun Heo <tj@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
 	linux-ide@vger.kernel.org
-Subject: [PATCH 5/9] ata: libata-sff: Flush dcache page after ATAPI PIO reads
-Date: Fri, 11 Dec 2026 11:40:16 +0000
-Message-ID: <20261211114020.3542807-6-lee@kernel.org>
+Subject: [PATCH 8/9] ata: ahci_st: Resume host if asserting power-down fails during suspend
+Date: Fri, 11 Dec 2026 11:40:19 +0000
+Message-ID: <20261211114020.3542807-9-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211114020.3542807-1-lee@kernel.org>
 References: <20261211114020.3542807-1-lee@kernel.org>
@@ -63,40 +68,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__atapi_pio_bytes() maps the target page with kmap_local_page(),
-performs a PIO transfer, and unmaps it without calling
-flush_dcache_page() on READ.  On architectures with VIVT or aliasing
-VIPT caches this leaves stale data in user space mappings.
+In st_ahci_suspend(), if st_ahci_assert_pwrdwn() fails after
+ahci_platform_suspend_host() has succeeded, the error is returned
+without resuming the host.  The PM core then aborts suspend without
+calling st_ahci_resume(), leaving the AHCI host stranded in a suspended
+state.
 
-Call flush_dcache_page() on READ for non-slab pages after
-kunmap_local(), matching ata_pio_xfer().
+Call ahci_platform_resume_host() before returning the error.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Closes: https://sashiko.dev/#/bug/linux-ee7af681-ebd5-4019-a592-7a15a38a0103
+Fixes: 761a8c2765df ("ahci: st: Invoke AHCI Platform Suspend/Resume")
+Closes: https://sashiko.dev/#/bug/linux-15a09df7-d72d-4398-bee6-995947513768
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
+Cc: Patrice Chotard <patrice.chotard@foss.st.com>
 Cc: Damien Le Moal <dlemoal@kernel.org>
 Cc: Niklas Cassel <cassel@kernel.org>
+Cc: Francesco Virlinzi <francesco.virlinzi@st.com>
+Cc: Alexandre Torgue <alexandre.torgue@st.com>
+Cc: Tejun Heo <tj@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org
 Cc: linux-ide@vger.kernel.org
 
- drivers/ata/libata-sff.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/ata/ahci_st.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/ata/libata-sff.c b/drivers/ata/libata-sff.c
-index cf2b49457456..84ba6740fb69 100644
---- a/drivers/ata/libata-sff.c
-+++ b/drivers/ata/libata-sff.c
-@@ -767,6 +767,9 @@ static int __atapi_pio_bytes(struct ata_queued_cmd *qc, unsigned int bytes)
- 	consumed = ap->ops->sff_data_xfer(qc, buf + offset, count, rw);
- 	kunmap_local(buf);
+diff --git a/drivers/ata/ahci_st.c b/drivers/ata/ahci_st.c
+index 7192769311f4..2b585f81c4d7 100644
+--- a/drivers/ata/ahci_st.c
++++ b/drivers/ata/ahci_st.c
+@@ -198,8 +198,10 @@ static int st_ahci_suspend(struct device *dev)
+ 		return err;
  
-+	if (rw == READ && !PageSlab(page))
-+		flush_dcache_page(page);
-+
- 	bytes -= min(bytes, consumed);
- 	qc->curbytes += count;
- 	qc->cursg_ofs += count;
+ 	err = st_ahci_assert_pwrdwn(hpriv, dev);
+-	if (err)
++	if (err) {
++		ahci_platform_resume_host(dev);
+ 		return err;
++	}
+ 
+ 	ahci_platform_disable_resources(hpriv);
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
