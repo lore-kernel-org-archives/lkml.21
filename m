@@ -1,56 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979529;
-	b=VkZX8HX42ZTsryfuSzbZZILMqq9LrvDU5Qz2pXsMA5p/V1lo2yTj9Cy7eibF35UXy+N+
-	 yd7VKEUYZjKWWsWazHQ/oBosbesCu5AhszKErYJIo1K5g7B5Hib8BgmFbwnzxKORmSUhA
-	 mrRDFCaxkloyw7jN7YuLYeux3WsXpwzCXc3YEDXm8Xe+S88k2kPeRS+zjbQz4SOL2xA1Q
-	 owdjY69Pq9J/wWxheShC7d+BsdG0O7K5lVZNttRdoU58H68P49QSBK1KI8JxDuc0iwGA+
-	 gE5M94Z34sXJcFIuzpxtl5BiRoEPSsXVej3m1BrVOs8VcGqhkPA3Xn5TBfIWk/Syh7Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979529;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=2OzDzaUdlpG4LOl8c+hvZkhij/gsyVdkLoYVqJTJAko=;
-	b=Rc3onZ7OZCq3OAgysHRf/VS3OxjlxTJwyYpuAIb9BEG3C74QnV0s9etUhh4Itw965TaL
-	 jqIXiztyr9sDoIBM2FKDI0iJW3tVVyInZ295oH+I33NjmfHFygxy6grTjUUu3pITzr4Zs
-	 RJh/Q/Z1VTjXfvBpj8Y/Gtp7Sthfoq35QtST8AvdszFz6mKqk1kYXbg/SLO2RLZ5QdtlD
-	 CkldyLuAWXHHueI8RTr9x4Qy2Vog3itJC8QMOcDAryE5J5njAB7jq7LJ2VL1FYmpImD98
-	 eCi1UCFYJacDCasdVOmh0OsGOsE08sosD2iAgGsDbueWsIW9Gpma0/gsfLHW03XcGCQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=HbSDzxtb;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796979547;
+	b=dypDhwkajHUKXHUGyOWKAIkSM42ct7levKDFqsc8qucR6VoBknl5XLyUUgGAE4JhXD4M
+	 1pUFL+G58qlBQhkZWwNZLqzjTChxCZDEsi18DBFK2CBi3zffy9GvJywHChb294xq+b+tP
+	 FJd1cdEzCBwg8EwyNbWMPvEJWHunL+cqDHk++i4B/q11fk4g1NNpUUvnQTJ6fBbn4xeii
+	 Vic4wiAHgRlppGnEQanej92Y0k6gyTDzuWsE7z0b9ywJRnf4cHqt+V/k0pH1gH3W1NTSq
+	 O42NwrXWzefNpZo097ji8PCQ863d73APv7ZtiTbW1qNuXH00UUbwMNYTpGAFd2Okqrg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979547;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=QwFsTABIhhnL6GXw/RoitMAsRyvarENfyojwosOXxgM=;
+	b=0cSIebdXtIB6bArVEyW503vSjSYzxlq1z5VXmmZygaqVFghJiPOZLhKcjyqoI3r/KAA4
+	 z9oZhpD3ZioiCStG9WHVWs9YvCRHZYiPI0BCx6aIWFBiXPwZKL7QQEdAD8Jueh2nVHxvJ
+	 d8JknRyctqcWLh4G+TgJ35ZiSW9edQx8WiFyuHgcuPIfCtQ/rrxIYlOhHyNcRMMiwqsPo
+	 VKt6AKncA969pRd9Pd4n31+IbzQN71nKfHfPpC/9+vWsZOoBu/EAHxIeAsXhMOMjCAEHw
+	 piut0gHa21dBjCk1c1ENi6SVhDqPtJnsJ4sI+BPRTDuDL8tBO9NImPh3/lKvW2GqtsQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=thingy.jp;
+	spf=pass smtp.mailfrom=0x0f.com;
+	dkim=pass header.d=thingy.jp header.i=@thingy.jp header.a=rsa-sha256 header.s=google header.b=mUSZrUtT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 354FF606A680;
-	Fri, 11 Dec 2026 08:58:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 354FF606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34581606A682
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:59:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34581606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thingy.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=HbSDzxtb
-Received: from PKU.. (unknown [223.104.3.225])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70955c13a;
-	Fri, 11 Dec 2026 16:58:41 +0800 (GMT+08:00)
-From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Bin Liu <bin.liu@mediatek.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Hao Jiang <haojiang@stu.pku.edu.cn>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH] media: mtk-jpeg: free the IRQ before releasing m2m_dev
-Date: Fri, 11 Dec 2026 16:57:46 +0800
-Message-Id: <20261211085746.2066076-1-haojiang@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key, unprotected) header.d=thingy.jp header.i=@thingy.jp header.a=rsa-sha256 header.s=google header.b=mUSZrUtT
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1a3c08d6928so606865c88.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 00:59:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796979544; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Fmg8kkcHSBOyJYfCJ8Jj0+SdxgbCMFxHYactDNHaYmIJkG0edtQWr2W09mrlCEL7m/
+         k5vWSq/f218vSxmSjRniohR5tML900pArNCuMgxkUpCzyZp3655kubMW+zf6rUb5jPZQ
+         12QfWtukIPxKmduLPu8YQaNass8U0NIJ6nfx/7rnHGXxVTXX75TX256MvwnZ6jf/YHrl
+         VETP0/FMHqSakobZmrtiY5F+Rp69fuwf8ll/xHoTVmUWKtZ65M8t0kf4Yz4of2Jti7+D
+         EaG507uns1Cf1yaml2Zkgkuwtu/ex6uk5mEy9irrbsTz4bCmjftOk99+8/FzWXiVt4e0
+         8lng==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=QwFsTABIhhnL6GXw/RoitMAsRyvarENfyojwosOXxgM=;
+        fh=KK8oNX+oZHbAmNJYyD+Ukw+ZaGead3o04Gt3QO8p5bo=;
+        b=ieSfH/bqUkfiFlIXA2141CDTCe1uwRRx7frhYw2LV9omVnS4TYQEOsUCKJ/N5WQGB5
+         9hdKni6LOa00RUfgFSH+5jmrVvrJBGRxBuAylJ+lFqALhzL7YsPjNey/VYs5e+zfZ6vM
+         7SzTfcpoyoKi3R1HWL4MRGn+7t0s5rFNOo4E6UYXgwUQfKOqkW7CnuTgIdmYtNJ3LbI6
+         n2xJ1lb/FceBR8DXiqG+uDtZMf6k6Shgpj+itSLEOlDXr+qu48K0S4geuOyM4zjOE67Y
+         YeJWfjIdZC8nkYDrnBy1oJ3KJDSbuSVXfvbkGuHZpxObMG3WLLPqPPghE4kc+FRYw+E1
+         aUVQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=thingy.jp; s=google; t=1796979544; x=1797584344; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QwFsTABIhhnL6GXw/RoitMAsRyvarENfyojwosOXxgM=;
+        b=mUSZrUtTB21jNVuuTzZSB0TGunMYFSRLWUxAu/3cejBEm1jfxsaEQ7cL/3e4wKCyUJ
+         31i5Mvu2t6Y4DLotb6peFAZFpBH78u8smYsNL/kEFUBTkRFgdtHlQ77CS4tFValV52zw
+         7KjOIHl/VqMcpRzRgbeefxNH3Eb99o5+3neIo=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796979544; x=1797584344;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=QwFsTABIhhnL6GXw/RoitMAsRyvarENfyojwosOXxgM=;
+        b=HneptUh0hnG2xnl3esEK1G9IxWUUMhCDPTmeCMT16WLxbD/5vNLkfUn/UtD1I1UlkS
+         hhffRRgyAwvDLRL8fytr4Ki05eLTBRYykzhohJ1pZEr/e/SnNY96qrWWLfBEbutphKUe
+         NWfVnCRCBkuHbaSVK/8UHxRER3JCILsKOmvDnuFWB3vMpZRE79eV+t1rhVIiYg8Dk69U
+         9Nw1m5Z1JE397t02IdYsV6+XLT6WxyRR6g/fcrJCnlGV3ReLuckJ3UUOxmRySbGcC49C
+         DVgHxhaNiTmgLFnHebbNqM8R92jACBO6UTdekYyv4d8963T1Cx1jqCNhJ+sWstbNmFZo
+         6zJg==
+X-Forwarded-Encrypted: i=1; AL+hErG5re7jxvq/hQf3wAklJAtFTthcMIRDJ3jOYiPE+AcLr2Put9MahUBYQPLMG5piWWjP4X6JLExw6rVhNVw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z82uPqfEX6CmEow2rP7OKuE0vWSq3c0ej75cosYqrjPyZ8Ud8me
+	37kDPVC3vo5ZLQBg/tJrUaPuPTLgzJi8eUo0QQTwgNuOTi+S7a2D1NyKeGDytAKOwHrYO8Hq6sQ
+	UxpRoIhHzSvRiEacnb9GNOuYlqi+xJYtf8RNYDl/jLA==
+X-Gm-Gg: AZFdTZeXh0suwLkd6wTA+Dr1LfCut5OWCH0PmyX9nLlXnsheYER2xFc6Cci/RD7mcxQ
+	iWbiYsSWs6muLb3E1CrYm47PwvgH5JMliXq6IdEUAB2OvQau7hqKfCa/IQZaq70Rl9y++6WvMDP
+	7PBX0gB2Vz9yBpbnycHTLQ6LKj4Ve/pB85QJ+en+ijtcMLvifpjwKn+acbJ8phGStHGENHh+qI5
+	vwXFzslGZY4cPzZcKwgY8HOqugSRW8LZoWVJwowKrzfLclQ/1D3uucMLVp0T980wibQ/sEqCbTz
+	7jGjb4z01iw8pJ/oi2QqKaEo5k9Zub5Hffo1nxWB+qTT9K66udClEnf3qsc+k5asIi3PmLZXrLQ
+	kWY/2HwobHVRF1Tl9uARqnAOSQOwG7OML0VfR4PtSsgizPReqJlOfDYHjx7Ti
+X-Received: by 2002:a05:701b:450c:10b0:1b5:ece8:4a48 with SMTP id
+ a92af1059eb24-1b614e1c806mr1719913c88.15.1796979544097; Fri, 11 Dec 2026
+ 00:59:04 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,83 +100,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26453772d03a1kunm7b281484ce2e4
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHxoaVh9LTU9LGkhKGk8fGVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSktPVUhVSUlOWVdZFhoPEhUdFFlBWU9LSFVKS0hKT0
-	hMVUpLS1VKQktLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=HbSDzxtbUT/9+h+fxhKCTu8fq4Hw9nT1J/rC3tF4ybIeGhJ4YCtqzPeuRtEZBQEz2cC6V4x5SxVbn/M2nRzWKZVRdk8dsra5IoF8qoRnFP+fQjA8Hp+qNQ0hsGCHJuEDdjgmz4mnU50d7EF6yXay09BiSRSDRGQeuHKmq/zBcYs=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=2OzDzaUdlpG4LOl8c+hvZkhij/gsyVdkLoYVqJTJAko=;
-	h=date:mime-version:subject:message-id:from;
+References: <20261210082710.7-1-emfox@debian.org> <20261210082710.7-2-emfox@debian.org>
+ <20261210-aviation-catcall-6e911dcccdd3@spud>
+In-Reply-To: <20261210-aviation-catcall-6e911dcccdd3@spud>
+From: Daniel Palmer <daniel@thingy.jp>
+Date: Fri, 11 Dec 2026 17:58:52 +0900
+X-Gm-Features: Aa3M54pkwMQRYKYleiko65RKsDUZ5cQDhoPGUMwUdOijuF1ZiLEmDUshMqVKVmw
+Message-ID: <CAFr9PXnXe0JD1O2gu3TUWSZD630ue2dKNKk7c6Ts=S-34w_uVg@mail.gmail.com>
+Subject: Re: [PATCH 1/2] dt-bindings: clock: add the MStar M7642 eMMC PLL
+To: Emfox Zhou <emfox@debian.org>
+Cc: Conor Dooley <conor@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Romain Perier <romain.perier@gmail.com>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-clk@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-mtk_jpeg_remove() releases the m2m device with v4l2_m2m_release(), which
-frees jpeg->m2m_dev, before the interrupt handler registered by
-mtk_jpeg_single_core_init() is torn down.  That handler is registered with
-devm_request_irq() and stays active until devres_release_all() runs after
-mtk_jpeg_remove() returns.  An interrupt arriving in that window enters
-mtk_jpeg_enc_irq() -> mtk_jpeg_enc_done() ->
-v4l2_m2m_get_curr_priv(jpeg->m2m_dev), which takes job_spinlock inside the
-already freed m2m device, causing a slab-use-after-free.
+Hi Emfox,
 
-A KASAN report in v4l2_m2m_get_curr_priv() is included below.  The window
-is short, so the fault needs an interrupt delivered between the two calls;
-it was triggered on Linux 7.4-rc6 with CONFIG_KASAN and CONFIG_DEBUG_SHIRQ
-enabled.
+On Fri, 11 Dec 2026 at 03:54, Conor Dooley <conor@kernel.org> wrote:
+> > +
+> > +    emmc-pll@1f247e00 {
+> > +        compatible = "mstar,m7642-emmc-pll";
+> > +        reg = <0x1f247e00 0x100>, <0x1f201790 0x4>;
+>
+> This looks wrong, probably the "gate" register region should actually be
+> a reference to some other syscon.
 
-Free the IRQ with devm_free_irq() before v4l2_m2m_release().  free_irq()
-removes the action and synchronizes with any handler in flight while
-m2m_dev is still allocated, and it consumes the devres entry so that
-devres_release_all() will not release the IRQ a second time.  Only free
-the IRQ when it was registered on this device: the single-core init path
-is the only place that requests it, so guard the call with
-!jpeg->variant->multi_core, exactly mirroring the registration site.  The
-multi-core (mt8195) variants register their interrupts on the component
-devices and their core platform device has no interrupt resource at all.
+If this follows its predecessors: There is probably a power on bit
+somewhere (pm domain?), then a gate between the main clock/main pll,
+then maybe a mux to select which output of the main pll, then the
+clock itself. The clock tree on these devices is pretty hideous and
+wasn't helped by some of it being in the devicetree (so I could
+decompile a devicetree and work it out) and drivers manually poking
+registers for the remaining bits.
 
-Fixes: b2f0d2724ba4 ("[media] vcodec: mediatek: Add Mediatek JPEG Decoder Driver")
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
----
-Tested in QEMU on Linux 7.4-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
-CONFIG_LOCKDEP=y) with a fake MediaTek JPEG platform device.  Without the
-patch the sequence below triggers the report; with the patch applied the
-same injection produces no KASAN report and the device unbinds cleanly.
-A reproducer is available privately on request.
+Maybe looking at the devicetrees for similar devices in my WIP tree
+(https://github.com/fifteenhex/linux/tree/intern-miyoo-master/arch/arm/boot/dts/sigmastar)
+will help?
 
-[   11.437965] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
-[   11.437985] Read of size 1 at addr ffff88800c14e230 by task mtk_jpeg_env_ki/82
-[   11.438044] Call Trace:
-[   11.438051]  <IRQ>
-[   11.438345]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
-[   11.438413]  mtk_jpeg_enc_irq+0x96/0x200 [mtk_jpeg]
-[   11.438477]  __handle_irq_event_percpu+0x110/0x430
-[   11.439060] Allocated by task 84:
-[   11.439114]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
-[   11.439156]  mtk_jpeg_probe+0x2bc/0x790 [mtk_jpeg]
-[   11.439365] Freed by task 96:
-[   11.439416]  kfree+0x31f/0x500
-[   11.439427]  mtk_jpeg_remove+0x5d/0x70 [mtk_jpeg]
-[   11.439449]  device_release_driver_internal+0x21b/0x2e0
-[   11.439462]  unbind_store+0xac/0xb0
+Cheers,
 
- drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
-index e01dd4d80..b6138eac6 100644
---- a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
-+++ b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
-@@ -1405,6 +1405,8 @@ static void mtk_jpeg_remove(struct platform_device *pdev)
- 
- 	pm_runtime_disable(&pdev->dev);
- 	video_unregister_device(jpeg->vdev);
-+	if (!jpeg->variant->multi_core)
-+		devm_free_irq(&pdev->dev, platform_get_irq(pdev, 0), jpeg);
- 	v4l2_m2m_release(jpeg->m2m_dev);
- 	v4l2_device_unregister(&jpeg->v4l2_dev);
- }
--- 
-2.43.0
+Daniel
