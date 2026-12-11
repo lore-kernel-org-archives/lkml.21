@@ -1,111 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006110;
-	b=lG2NTqbEQh6Bq+ajn0rRyWAp1WXDD5lIrcLBSogDz3FxcmFGqu/XuFnjVkHzD2oTLigV
-	 +RpWS34yTOe13169nim6Nrp7lLCKu+bi8Tts9Lk6f5VXgmR5ng29dzk+Q6BZwbrUG1Iby
-	 Fq9Rdw/ZHwBbBC2JQXLJVBwgrtK7vbZFI22xxDX0QQtxE9g72z2wLTOa8UtPCuubBLizq
-	 bfEi4mv6CjK8NNL7CkiwQVpSQOCG/qjputhHyr/vVNjxN+PTKobRG4eVsuC5IUAu5U13Z
-	 re0AhlMrcsioK4BpOV2SCK74f4Fj9cmjG9C1EOPNk3silOXaFVoQbAIANOpjMnSa4yw==
+	t=1797006134;
+	b=2Yous3Dnp39slU2zU/MSpwgy3u647Y/G//v18kqlQFmeANZyKDOvmivNjhFFkrQhWbZt
+	 4VrhB3pZMhtl/MEfXQXEZicKBOVCA/ISkKqfiZbvCaIGEfBWw4yLZ6cxKhYl1vUxa8/za
+	 zHbMh3jtJQTJI6wWVmmQeAPkB2GtjvTO9dtFY3fX4FS37wRlzSzCHiVUFHpLcYTBnSfBF
+	 qsNIO0xPpFqE40X2QH8LsJpewL0Um7aUvpb36PUeV8x9jIS9Y1r5aKUIoD5VcDFQhGNik
+	 wJpygnBfMuvCgzJYfuVn6uWdsaRcfvxUS9fTzR6pwKPAqK1KAClo3nLYYmz9T+fohqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006134;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=3UcxnYCAgg+MOyXXNlexDOESDASOPHPRfxVxbqUkLP8=;
-	b=quSFHW/79/oX4EQoX/CeixceG+qs6IzHyi+4tnUITUegfKgjJr/RP0oenSMJaJ06x2t/
-	 u+sXfYdkfdJgaJbADBFe/ZGCVg6WBWGP4V+TPgox1CWl4LtwUejnQReT/2jaZkRVEjFYY
-	 qGGIOEkY4bJrgRtUrahTxhQArd9IPYCPHnji+SnWAcdQU0yP9XrCwWtp2XmmDv5O6z1y2
-	 S7AUt3YDduhEpzbtGcHLS3RJZa3nYUVq5Iwvc/uRqUUBPdqZFnmvDiDMGzPTYyD0Emloa
-	 8A+CL4cxlBGXDPF7dO74WK2RbPMZTlJ9dZRkMXsozKJIhw8/5KcXnp1qe3Z4ZaUYZpA==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/zkSZ2VzutjEbzSyggEuSiMtJTGVaiKddWMBqHoEs2c=;
+	b=wivGj16U7O/sAZUcvc0YoVosO3jEpb49MAE3LTWWa9nT6B5Fw0NFLmxEpJs2NXl4h5YM
+	 U569GroWhQRfLTooDvtAcxaEJR6DGnyzWcVK2uVtBdg8AHgr1x1cQUDkBd0ZbrULtAV0D
+	 PAkI/3l6jJ8gBJqV+o9tRbH6XDxZKSBt0v7BPHLyf++j0M6wyW7CJYo0vmzG6KK72OTDb
+	 XzT3Kgn5TU8BlIBYIv9vTBufVyq1Voos+UN3Yw+oJNWRtOtU1J+w+/D7CzZQsgvLxvwwq
+	 4ndc+Y+Slw+X+Pq/sZ3p/nYj/9cksJrAnu7RVO0ZM0XXL2ilcdRJ7ZA119SYggdxeeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g7UFRbCe;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=NCEpK6aM;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA837606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:21:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA837606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84BA2606A327
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:22:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84BA2606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g7UFRbCe
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb845433b8so2525e9.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:21:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=NCEpK6aM
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e0fb8ca55aso563925b3a.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:22:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797006108; x=1797610908; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3UcxnYCAgg+MOyXXNlexDOESDASOPHPRfxVxbqUkLP8=;
-        b=g7UFRbCev/8OYCLkYYD7eiPEWR+lEkeRx6329CTWtmmnznMkisVqDiJm+ZNTl1cJF9
-         xnBpWLdRSjDTFRLELlKGYecW/3B9JxLa+P431vAj+kKN/jmAoHanYqzI897Z9/LDKeuc
-         Vk/h+uXOrogcHdIEEEW+9pxLm/7HjX3lN9+3toVrpPkje9xNa4QBZVLyu5Xcq91C78ZD
-         nD1TypIXItSRsgMo+nWBoSfXc6CEfQDyX0dHzdPJkT2HZGfvgsMHEQ1Eqsu1sM+K4xAA
-         Hs1M6WuIU2Hdj3pes3XUlxmuHjY6qPpfgTT9X1LIHREOu5EMEuz3+FttIw3lMfNmPxxv
-         laVA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797006108; x=1797610908;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=kernel.dk; s=google; t=1797006134; x=1797610934; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3UcxnYCAgg+MOyXXNlexDOESDASOPHPRfxVxbqUkLP8=;
-        b=L70eEyLft6bzSQ13IXo2AHn2tSS3Zd/UI7PuFuViTc0zL85aPp/RUFnJf7W43O/v0b
-         o0WxtU4+Y3HCN0Cz1sZZvJORyQS9EKGacd1yp80/Smtl0g33SfYtATLTLSSAhnhodIHB
-         cU1ehbH7DLN622lHv138BMswf0pwl4VCow70xjRAUrXfjrBhcaR2f+GDQYflP7uxG0F6
-         BJtAPX4wOrEQ4VrbNYIdN9ZECwbOYlr+JUPC3RbW8NBkAhhksk9VffEpDMW79CpY6dIJ
-         VOahct7qNcawAfkdCx2LL1NgZrj2A+G1OANtM26lm/6IG4jJIc3m5nhfdgrdPZysup2I
-         89Zg==
-X-Forwarded-Encrypted: i=1; AL+hErGD1+aDRFk7id8uoZsnVQreWKr8h6AgsarbVKIwExcwvVNzSKAdfAPz7SOdV1UHu8gJhNRBS3u+Wrzaodc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8d5RTMxGRikFIHiCVJfI1qsYOhpGWTVl8PWcT+ERdwQMlT+ADW
-	kE79l8YfuL4+0gjh8Vo/op2pcjTxAlskFBscO/C3HSe/f1Sxm+AA0nDNwDeWuEH+lQ==
-X-Gm-Gg: AZFdTZdt8BtXg/yDnFrjinY6C+EHP4Wp+xMpIILsukkTDCL/t0qplTN9pJm0StN4EQ6
-	rK9mG38D5Qb6tiFRI3rVfYkN2pae7TzD7/ArEKOw7Vet6E37D85JQsSQ4GIVbKVgV3F82ea1UYu
-	vDC4tpg+GYw6eGdoP0IAZYDHgh3Jj7eBdScj8Hqo+m8ei+mtCbEEhINoLCD3rn3NbGC/xTI8idp
-	VJs4GSCDyMxcgtIDapgvVBtwzun2eIBbe+EUzKGrlGwXCOZBvueiOk+rHZ/h00xfpQ8rm4lrBAX
-	ZOCkvQOW+KWMF5MnE9E7isRfmQmVXEay4+HVKCI6+nl+VOhjfenuJjV/CO+Z9OY9nCa4IVm+Z98
-	RpyqAYJCBL8l1zsGHhv70GHBiLj/DaQLDfslx6rU+/HmKWduAe64zbQFiFPkxXXDw50+Z9+VjGY
-	21zmON/Si2CDggtLxqQCJsjkevJXP2oYrDYxSXqxp3C/NBUJRmz61x80e9egEPsoBbTQkSFFQMa
-	o0N/McBr6hDiYULKm6T08Ze1gYW2+nnw8OlsuMFdNnjdvj2wBA1aDvTh7rSu2S0k9+Os5jU1GAw
-	HvVpmWUhyMgsdNFJjOcg6sBFsX+IJeiLmyT4nOBhG/NFH/oDB34lzq1FJ2UvYonhiOQmdmadWFw
-	j5MGgEFhhJW9nzhCj
-X-Received: by 2002:a05:600c:4012:b0:4bb:eafe:2c7b with SMTP id 5b1f17b1804b1-4bc2e1d32ccmr175725e9.33.1797006107750;
-        Fri, 11 Dec 2026 08:21:47 -0800 (PST)
-Received: from google.com (250.192.189.35.bc.googleusercontent.com. [35.189.192.250])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27bd69c2sm31178475e9.1.2026.12.11.08.21.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:21:47 -0800 (PST)
-Date: Fri, 11 Dec 2026 16:21:42 +0000
-From: Mostafa Saleh <smostafa@google.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Robin Murphy <robin.murphy@arm.com>, Fred Griffoul <griffoul@gmail.com>,
-	Guanghui Feng <guanghuifeng@linux.alibaba.com>,
-	adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
-	alikernel-developer@linux.alibaba.com, baolu.lu@linux.intel.com,
-	boris.brezillon@collabora.com, dri-devel@lists.freedesktop.org,
-	dwmw2@infradead.org, iommu@lists.linux.dev, joro@8bytes.org,
-	kevin.tian@intel.com, kvm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	liviu.dudau@arm.com, maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org, oliver.yang@linux.alibaba.com, robh@kernel.org,
-	shiyu.zsq@linux.alibaba.com, steven.price@arm.com,
-	suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
-	wei.guo.simon@linux.alibaba.com, will@kernel.org,
-	xlpang@linux.alibaba.com
-Subject: Re: [PATCH v4 00/33] iommu: Add iova_to_phys_length() for efficient
- contiguous range queries
-Message-ID: <axwjFu_nRV1CAh5K@google.com>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
- <c0a7fd51-14e2-44ff-a2b1-64d500a0acc1@arm.com>
- <20261208000127.GQ1074888@ziepe.ca>
- <cf60d065-df45-423a-84aa-f765e10c0a4f@arm.com>
- <20261208194411.GZ1074888@ziepe.ca>
+        bh=/zkSZ2VzutjEbzSyggEuSiMtJTGVaiKddWMBqHoEs2c=;
+        b=NCEpK6aMKGdVvK4YcNzOaliGZ5MydmDn9G89jimxMrI1K9TK6x/uT1py5hSVdoUnPs
+         Wa7Pu5ODazemoSD37ZvbaMgDOVa74Q0htF2A43Vux1EoKvGtKBaMiDO33VNJq0ysJkaI
+         IDQ2y2XWjSyzmXP0LqyIP6LKJcWUGI5uXneP5QKiMQtQioIzvwfxbTu5D8PQ0x17KPeg
+         JdxhvaDb8wd2faTfJ581pJi8BPpEOFrSnMVaVDCGaP0/thw3qTAGcUBr24z+IzP47VMZ
+         rWBStr8or9i90FqmASEDEBjRa3Z4m9lCcVgU+mTN6kRqZQ7UP0hcpFkYN35hOaSRqdt3
+         jSug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797006134; x=1797610934;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/zkSZ2VzutjEbzSyggEuSiMtJTGVaiKddWMBqHoEs2c=;
+        b=RZSEx6dLKT5BalVpnS2Ey9wDlXLtrb21hepvYCoZ3DPtzNq7FBsVXel/zKyD2+bId4
+         CBMumy9pKvNvOPDMRbSzquJNm9/+tB0khvKrps94wI5QCFLja0lClo7GkuTPbfmQLCso
+         BMnuExPHVI2+Q23ZvzJu7j9gYHWEPV8elnRlOuAmRYEYWHemx52KyJ2iQOVY0y0bK+aW
+         bxIfiYCUpsB5ih3R9rahOAQndNYKJD1T60wDmdOxrBTrW8GaEeAe0lRN3eG2Kd4j+Awe
+         U1ecpaKcT3/zsS/nayOoa498FQTHhRQ6qSgLoX69JWBjHY6/FR/t5s3xCRDnYGyLDIXd
+         FILw==
+X-Forwarded-Encrypted: i=1; AL+hErEIBUJas15c7NAYJQ7nLfnLPIeP8+VusswPtjd9ayWwaBaD6uAKS/JWvngSg//w4WtZIVvyY6V6BwnRaqw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGIqrKP6M3Dcr/ds6/fG9aNG0mdMkRzFcRMqlfl69AdYHlRi3md
+	0f0UZkEjKPn0t0BDSaTlbzzSWenQBeBY95DoXJGJFeO4wo5CTYuqFWDhJWs6EitSoMM=
+X-Gm-Gg: AZFdTZd+G1aRWc3OHqvmjwcQdZ1KqqX7IDONiU5wXkTkWj32WlYTN3M5pfbTUNHYV8K
+	n//L887OmfiqD9FVezAsr/4IvaaN9huKlBbGa5ml53+eY3VBrOUQ2I/4OPFmgQqIpQB09Mrz2qx
+	FQaOZau/Ce6vb7TYvt8ObzaqJ4+ZiwyaeS04xYna1HKbGAGZogjSyuSrZkmaYIA3VkwH5k5H+h/
+	PtVzyYRcGf36OqVgR+RH8qLAJLleaSzkWp6lIyWH4Zq0zTqv0F0LF60VYLeWS4l33T/IdAOEYod
+	zto5zIPQ0ECa+KFzdralJXC3n3kQviphFXLdfZJ1I6QKYEz5zXLWAPOEFyn12GshYT2WMWoPbGa
+	LOUugvqXpwW7WkmbKWs0uafDDBmUgLXlRoL89ekP1wS4EEtmLKL0AhSZJJIOT31LuljZGsglq2J
+	N4IQuK/AJt2I6R6IKRlaZAasOhIR59eGPgS4+wR+K5+PdLQzi8CZlr9I1+tl4BVrh8tqGykmwkj
+	VB5Ioo/suFgGgtozZ19zQYY03iHhMTC+JzMU0UE/gv9FCQhoY6tYCcMTEBHDJ4i11kNkdHavzqM
+	9Wfv95tKSaNRZeTgh9Mx6A2oqemiC91JLB+3mInkty5pATJvasTJ08Vh9o/M5g2xF+UdLeSNf1E
+	FkDtKPyTlogS09TTMi6ms1rQ0RkFAIsnlCcScCdyfTfHnuGz/
+X-Received: by 2002:a17:90b:2886:b0:3b8:a67f:995e with SMTP id 98e67ed59e1d1-3b8ba1c5554mr2792079a91.1.1797006133612;
+        Fri, 11 Dec 2026 08:22:13 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf05b3edsm4369147a91.7.2026.12.11.08.22.12
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 08:22:13 -0800 (PST)
+Message-ID: <7d4b258d-9d2b-4e78-a8f1-5c74cf2f9a03@kernel.dk>
+Date: Fri, 11 Dec 2026 09:22:12 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,53 +93,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208194411.GZ1074888@ziepe.ca>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/5] DRBD fixes for 7.5
+To: =?UTF-8?Q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
+ Philipp Reisner <philipp.reisner@linbit.com>,
+ Lars Ellenberg <lars.ellenberg@linbit.com>
+Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Weiming Shi <bestswngs@gmail.com>,
+ stable@vger.kernel.org, co+4618907cccdeffa@bugs.sh,
+ Yehyeong Lee <yhlee@isslab.korea.ac.kr>, Bin Luo <luob87709@gmail.com>,
+ Wentao Liang <vulab@iscas.ac.cn>, Linmao Li <lilinmao@kylinos.cn>
+References: <20261211-b4-drbd-7-5-1-v1-0-653c98cc796f@linbit.com>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <20261211-b4-drbd-7-5-1-v1-0-653c98cc796f@linbit.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 03:44:11PM -0400, Jason Gunthorpe wrote:
-> On Tue, Dec 08, 2026 at 06:54:07PM +0000, Robin Murphy wrote:
+On 12/11/26 7:46 AM, Christoph Böhmwalder wrote:
+> Hi Jens,
 > 
-> > There's a further idea I had in mind but didn't mention, but chatting with
-> > Mostafa earlier apparently he's been thinking about too, is that for
-> > iommu_dma_unmap() and probably various other "do the thing for every PA we
-> > want to unmap" cases we'd rather not have an extra walk at all, if only we
-> > could give this same "walk" callback to iommu_unmap() itself, to call for
-> > each PTE as it's removed. Plus that starts to look quite attractive for all
-> > those partial-unmap-failure handling cases to be able to inherently know
-> > that they have definitely done the thing for whatever was unmapped, and not
-> > done it for what wasn't...
+> here are some old DRBD fixes from the list that were never reviewed
+> and/or applied, collected into a single series.
+> They fix the in-tree (8.4) driver and are based on for-7.5/block.
 > 
-> So Fred was working on this:
-> 
-> https://patch.msgid.link/20261111185931.94882-1-griffoul@gmail.com    
-> 
-> Should we try and focus on that instead?
+> These will conflict with the DRBD 9 series currently in for-next.
+> In each case the resolution is to take the for-next version.
+> The next revision of the DRBD 9 series will be based on a tree
+> that contains these patches, so the conflicts will go away then.
 
-Yes, that is very similar to what I was thinking of as I replied to
-thread.
-I think that would be the more suitable direction here also, the main
-benefit of iommu_iova_to_phys_length() is that it can distinguish
-phys 0 from a failure, but not sure if worth it.
+I'll just drop the for-7.5/drbd branch, send me a new one
+based on the updated for-7.5/block branch and we can stage
+it again for test purposes.
 
+-- 
+Jens Axboe
 
-Thanks,
-Mostafa
-
-> 
-> Guanghui, I forget your motivation, does Fred's approach help you too?
-> 
-> I think the API design here is a useful one to offer from the core
-> 
-> +extern phys_addr_t iommu_iova_to_phys_length(struct iommu_domain *domain,
-> +					     dma_addr_t iova,
-> +					     dma_addr_t last_iova,
-> +					     size_t *mapped_length);
-> 
-> But with Fred's version you wouldn't need this.
-> 
-> The upside here compared to Fred's series is that it is much easier to
-> retrofit iommu_iova_to_phys_length() into older drivers and to provide a
-> helper that uses existing drivers.
-> 
-> Jason
