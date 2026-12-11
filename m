@@ -1,47 +1,140 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796948317;
-	b=YyMjhjZt07ZjhaEVlD7f4h2a3J+f6kzRBAb8Epv/4+9Hwyr5xKfGxJUINrTN29higuyS
-	 yGiapow9+zoUIfBXXtrK9Sj+aWQnWRALLt26FQWkQ1TOFRmisND4yHQUpDVcE02oyPyVQ
-	 MXzwyZr1O1URJcTppG/3bFHk21j5ZyIZZgFiKVHQtmtE5DGoqoktebRvJwHsORh8dZum6
-	 BkQiIHUwH/Lc4hYaOvf30THMYASHNn/zQwtK1SOxyjXFKnSkcRwXMTk7lCusTtVZSibzx
-	 FEmn9WfAtoJ9KAYf1DiaQJ8pkyHh/feCUfgLLYakt9lFXyLIJsEDfV/My0iksA1aqIQ==
+	t=1796948433;
+	b=gPCDSzVDkaS1QtO3a14vWSIo6wA7dF2V6jah/pUdfHJoTqRKP0uVV/UpCqEtqCakEkO5
+	 zf6iPJmgyuTDG0fKMC9bfRM/IGl9AJXQKq6XRD1C0vNxv/wbTXN4TZoqhJcZ5ta9vTDFK
+	 1mjhCEIK3zWH1EUzkEX++6roT2Y8CRyKnW1hs2SLwF8pZsAwxjxaR1Bdslo26rw0iGLZE
+	 1/EXJbVq1uoH8jtId2ajOFr2uaBNVY1VRnIb/if+fpOsZYeLPgzVpohjz11DL5v5rB8NW
+	 8s50Te4DyzCuLeSVLG7ynpiDrIWBApWA4NkpMsapdAn8O29SK5VcFNISSpHIKrDQs0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796948317;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=YCOIhQyTq7E2lPMz5HR62slxEwN4Yr7vig7yu/ipez0=;
-	b=l9LHHbRMjZ9IVUaadQqG4RXzOpQZ14alGbjHJ6VfvQ4QkJNoTkdP1p27O5G/FjyNHq2r
-	 jx80r5pasu1iRMNluL3GnjvU7VDQJSQtkHbUTYSM9VFmwfvd2DD+GNSZbVV7rwqqgvdYd
-	 cHTPsnO/nWTiYsYhKhPx0Dxjk9gh1i7oo5Ss3ZZPXjxtO9aIRjnrM5sKOQCXg4p4fteO3
-	 CxN1DIGCWQNfY54d3Dpgw7LmxZDueGdxLtEaxJ65cV0AeNwX4ot80oPFJ4lZzghGIHDFk
-	 gU35rkq5JbxV6TYJNODQYdRXI0+HuX97hd3U3NscwPp8w95WaxtaH7dm9c6ZOr+97Pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796948433;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7kFn8BmdR3l37HbvdvWvbt8fDz4pT5FIcgANP4T7B6Y=;
+	b=PuG46wSoBHPSll/XUaX5FuIQA7zCFvI83ZVRsRL6sCAwMKAItGZJQT/S+zGJjaOIKtvi
+	 WoZbOwEqsul+1ehA4ilzJSrd33ADgRh15ifWp8mDhLf4N7h/+cVb8jFwinZV1sFQpXahA
+	 J30YEyiGsNZEZ47EcQfQEHfPm4/aeOOGnwCnajrVfdTMuwB5ghcgkc9wZeXwlPoqOpJF9
+	 cyP5VIyySxFDDWCiv8UR4yi2SVw2Y0DpLvAH9HHKqOPjW22OXqVQ/+NSlNNKzuYLzk8It
+	 /hCfZODpgECxc98iwet2m8sb23MMN0nZzfr3Bdnm3KcZYcntg2QGDMEmh85nyNqIlMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2eMdYHF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=QaRybLvS;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB2CF606A329;
-	Fri, 11 Dec 2026 00:18:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 783F7606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 00:20:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 783F7606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2eMdYHF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D59E1F0093B;
-	Fri, 11 Dec 2026 00:18:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796948317;
-	bh=YCOIhQyTq7E2lPMz5HR62slxEwN4Yr7vig7yu/ipez0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Q2eMdYHFMdSOKgRG4i8dhRW2IpJheJQshqNThc5bYJJu+KNfYb5Kc1gv0e8/2D/KJ
-	 zxc5pdKjwzJQG/UKwU3ZJ6FBylTKf4cIG9C2M/JYDVLwDO0Gv0zr1cJbn4D36mJqTu
-	 4ty/CTO0cBjlZ2H3zMQvRVWWdvRvkurNDIF5cjujnYdRyP87JTi3fmVEoE2DvK3YHu
-	 8Xfu4wjDEFKauNi7qLUgYVq7fVPXSCSmpCDVZRx/b9mrffjkltaTvm06Qq3rnh/KC7
-	 /gBh1nUP8MGuHDDnCPi0nkOJQpHExR5OVFLLMIp9N3p40m4nGsjTjS2zIZ9yhpvEbH
-	 TJ8EpgX7n7Zuw==
-Message-ID: <3d6e5cfd-fb7f-4ed5-9f1e-9475e44c65f8@kernel.org>
-Date: Fri, 11 Dec 2026 00:18:32 +0000
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=QaRybLvS
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b40a522c00so27353a91.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:20:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796948433; x=1797553233; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7kFn8BmdR3l37HbvdvWvbt8fDz4pT5FIcgANP4T7B6Y=;
+        b=QaRybLvSO4oOIPEg//C8VnxulU/HxUx+yEctjk8DKoeouKxPAvoGlMR9YGwCGgceYI
+         IVj/BJsuC19OFMGMKZWEILoegJJN0wr4m71WnMTOXY1WhmU3TnuqnbeZ28TwGlFzr9nc
+         mKPqwZIwFpbPIPxUnXGiblwKw22XXrZdQ0KCY=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796948433; x=1797553233;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7kFn8BmdR3l37HbvdvWvbt8fDz4pT5FIcgANP4T7B6Y=;
+        b=xo3EBu7jtaAh4AFDFlcD6G2cdYrIkBm3NLAgPsewGfyMg300enFfCnqGNj9T5NFIdj
+         8a16NYBnudEFyZ25wvucJgAvAZleQ1TAMPOofw1zr0a9rTjTBOvLa1YHrTRlTm3yWRS/
+         GNCNhD6is5jOQPMnPG4hPc5Mz0Bi0gmQ8ZbO/2ZyGZ+ISonIZ865ZIURPFg5FnMQhVIB
+         //A9/T7IWp9SGnq68CP7E0M7nyeGCOHRGGLPJNGhPQjpWTFquWlvLllSELDlk0CcoK7G
+         5ZQRYWYifSV8TjgquHsLpXmhHLZ5jXmGRjeG/HU++7F0Sgi8rwfeHsZpWRSdaFDbIGQt
+         kiJQ==
+X-Forwarded-Encrypted: i=1; AL+hErGh0JTmjzjfiCaaci/XejsVccsaypJOlpkZAqmUaApb2V08uR/x+otS0EOj2RtMjTLzb0GviaJmZ5D61Sg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFqYk25VWwWtr/G5RrcNcg6+Zm4dDjtwMMmW5o/qxKUgQhBV/2M
+	mvwgKyO3JHRwKMIpaIwocEg9cdMYIsZbTpiWMUkCHPjBWisuLn1dXnZbxrVfIo6XTA==
+X-Gm-Gg: AZFdTZe9in9F2oMpuR01MkbZiK/5DGnRDXIPrn9PwkFXE4ir/Xz+IAKAtYoQpxLpide
+	qCSy1ZRB/oeQeXgD7ZCfjduYQg5/c1F5N4wYECayKiFhRcT7w/2WPcK5vhN6bIjlg10ml2k3GVj
+	l96AC5UN0Ou+EbYnXP486IxUgifcwLMgsMlHtidY+kthchilbrSJ6+Ufhu/WjWW7Nv+bIbpm02x
+	8rajfxftUIUs4eIov8hEhyopkATdJ+yUDasH0NaGhLZwJPoWZfGVzCZ4h7H3ZyrdlpL4L+960RW
+	AKuA9sg2AbyqX4famEddRFJlBO6sZyS3NFi1vSrfjlVTUYcAN+6OACuYIVAJP/yjTwFysh1VqT7
+	1wEH5886Nu7m55rFS5UqDCZ6bPkIJ95Nse2K+tSAD/nosQwrA19sBY6WEmWtdB9FZZoFTM+9KqJ
+	vN1z2cOCjVqkTu8lsCoeg6sgapIWszcNZKJb46PuEiUfJVHmI67VUn23vLtZbuSo+0/S/HdfL3V
+	B4YcX4lkPVdwyyYxmf0tb6fpBe52M+FGPJYAibftEGzmcUnJmITOyjKZyuMWulBNhHEtzW8LWwD
+	HnyPZqufV7JmogQQN9TLJLzYr4wzn+l68KQUf7t+gJdRvSB8QoitDrauKjDGKZu3+d3nEQ==
+X-Received: by 2002:a17:90a:c2ce:b0:3ab:a188:b898 with SMTP id 98e67ed59e1d1-3b8bd529243mr680206a91.2.1796948432614;
+        Thu, 10 Dec 2026 16:20:32 -0800 (PST)
+Received: from localhost (221.247.125.34.bc.googleusercontent.com. [34.125.247.221])
+        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3b8bf0e7c80sm356398a91.0.2026.12.10.16.20.30
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 16:20:31 -0800 (PST)
+From: Jeff Xu <jeffxu@chromium.org>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Andrey Ryabinin <ryabinin.a.a@gmail.com>
+Cc: Jeff Xu <jeffxu@chromium.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Zi Yan <ziy@nvidia.com>,
+	Alexander Potapenko <glider@google.com>,
+	Andrey Konovalov <andreyknvl@gmail.com>,
+	Dmitry Vyukov <dvyukov@google.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Marco Elver <elver@google.com>,
+	Boris Brezillon <boris.brezillon@collabora.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Chia-I Wu <olvaffe@gmail.com>,
+	Dev Jain <dev.jain@arm.com>,
+	Ian Rickards <ian.rickards@arm.com>,
+	Jann Horn <jannh@google.com>,
+	Jeff Vander Stoep <jeffv@google.com>,
+	Jeff Xu <jeffxu@google.com>,
+	Kees Cook <kees@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Peter Collingbourne <peter@pcc.me.uk>,
+	=?UTF-8?q?Pierre-Cl=C3=A9ment=20Tosi?= <ptosi@google.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Tomasz Figa <tfiga@chromium.org>,
+	Will Deacon <will@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	Miklos Szeredi <miklos@szeredi.hu>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Allison Henderson <achender@kernel.org>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	linux-mm@kvack.org,
+	kasan-dev@googlegroups.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-fsdevel@vger.kernel.org,
+	fuse-devel@lists.linux.dev,
+	kexec@lists.infradead.org,
+	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	rds-devel@oss.oracle.com,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/2] mm: kasan: skip KASAN for GFP_HIGHUSER
+Date: Thu, 10 Dec 2026 16:20:25 -0800
+Message-ID: <20261211002027.1385448-1-jeffxu@chromium.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,130 +144,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/4] media: iris: Tear the core down when the firmware
- does not become ready
-To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Gourav Kumar <gourav.kumar@oss.qualcomm.com>,
- Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Stefan Schmidt <stefan.schmidt@linaro.org>,
- Hans Verkuil <hverkuil@kernel.org>, Vedang Nagar <quic_vnagar@quicinc.com>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261203-iris-core-open-error-fixes-v1-0-c932ddcee73a@oss.qualcomm.com>
- <20261203-iris-core-open-error-fixes-v1-1-c932ddcee73a@oss.qualcomm.com>
- <gSh1kbsZwIGr2fp7eyoTNMaJ_1x_E7goIopFXymQ2mudgDmmA5EVxars6GLNhnDvXFXTMbXZw1z9zUOuk8eRVw==@protonmail.internalid>
- <496fadab-9751-4134-bfcc-d5ca1fcff655@linaro.org>
-From: Bryan O'Donoghue <bod@kernel.org>
-Content-Language: en-GB
-Autocrypt: addr=bod@kernel.org; keydata=
- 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
-In-Reply-To: <496fadab-9751-4134-bfcc-d5ca1fcff655@linaro.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 11/12/2026 00:13, Bryan O'Donoghue wrote:
-> BTW it looks extremely dodgy to unlock the mutex resume and get lock the
-> mutex and then deinit.
+Hi all,
 
-Ah I mean this has to be wrong
+This series moves __GFP_SKIP_KASAN from GFP_HIGHUSER_MOVABLE to
+GFP_HIGHUSER (patch 1) and adds a KUnit test for it (patch 2).
 
-{
-         int ret;
+Under CONFIG_KASAN_HW_TAGS, pages that userspace can map with PROT_MTE
+must not carry an in-kernel KASAN tag. Moving __GFP_SKIP_KASAN to
+GFP_HIGHUSER fixes PROT_MTE tag-mismatch false positives on non-movable
+HugeTLB pages and GFP_HIGHUSER shmem mappings (such as
+drm_gem_shmem_helper / panthor [1, 2]; the general swap-in readahead
+issue for other gfp masks remains separate). It also avoids per-granule
+tagging on large non-movable buffers like DMA-BUF and GPU/DRM memory.
 
-         ret = pm_runtime_resume_and_get(core->dev);
+Changes since v2 [4]:
+- Patch 1 (David Hildenbrand, Andrey Ryabinin):
+  - Added a comment above GFP_HIGHUSER covering the PROT_MTE requirement
+    and the HW_TAGS security impact.
+  - Reframed the commit message around the PROT_MTE false positive fix
+    while keeping the DMA-BUF/OpenGL performance numbers.
+  - Added Fixes: 25c17c4b55de ("hugetlb: arm64: add mte support") and
+    Cc: stable@vger.kernel.org.
+  - Kept Ryan Roberts's Reviewed-by tag (no code change since v2).
+- Patch 2 (David Hildenbrand):
+  - Made order "const unsigned int order = 2;" with a brief comment,
+    changed "1UL << order" to "1 << order", and put KUNIT_EXPECT_EQ() on
+    one line.
+  - Removed the redundant hardware match-all check (already covered by
+    match_all_ptr_tag()) and the now-unused local ptr variable.
+  - Added a comment noting that non-MTE hardware and kasan=off already
+    abort in kasan_suite_init().
+  - Dropped Ryan Roberts's Reviewed-by tag since the test body changed.
+- Rebased onto mm-unstable (bdfd83064546).
 
-         mutex_lock(&core->lock);
-         if (core->state != IRIS_CORE_DEINIT) {
-                 iris_fw_unload(core);
+Changes since v1 [3]:
+- Dropped GFP_HIGHUSER_KASAN, caller conversions, and the extra KUnit
+  test (2 patches instead of 7) (David Hildenbrand, Tomasz Figa).
+- Tightened patch 1's commit message and moved AI tooling disclosure to
+  the cover letter (Lorenzo Stoakes).
 
-                 if (!ret)
-                         iris_vpu_power_off(core);
+Testing (QEMU virt,mte=on; KUnit tests were not run on real hardware):
+- arm64 CONFIG_KASAN_HW_TAGS: page_alloc_skip_kasan passed 9/9 across
+  kasan.mode=sync, async, and asymm; failed 3/3 as expected with patch 1
+  reverted (next test still passed).
+- arm64 CONFIG_KASAN_HW_TAGS with mte=off and kasan=off:
+  kasan_suite_init() aborted before running any test case.
+- W=1 builds passed with 0 warnings across arm64 (HW_TAGS, generic,
+  SW_TAGS, no KASAN) and x86_64 (generic, no KASAN).
 
-                 iris_hfi_queues_deinit(core);
-                 core->state = IRIS_CORE_DEINIT;
-         }
-         mutex_unlock(&core->lock);
+Tooling: an AI coding assistant was used under the author's direction to
+audit GFP_HIGHUSER callers, draft the KUnit test helper and changelog
+revisions, and run the QEMU/KUnit build and test matrix.
 
-         if (!ret)
-                 pm_runtime_put_sync(core->dev);
-}
+Link: https://lore.kernel.org/r/20260519-panthor-kasan-v2-1-b7384458f076@gmail.com/ [1]
+Link: https://lore.kernel.org/r/20260521105148.5497c281@fedora/ [2]
+Link: https://lore.kernel.org/all/20261116230627.3537051-1-jeffxu@chromium.org/ [3]
+Link: https://lore.kernel.org/all/20261123033111.2349160-1-jeffxu@chromium.org/ [4]
 
-static int iris_wait_for_system_response(struct iris_core *core)
-{
-         int ret;
+Jeff Xu (2):
+  mm: kasan: skip KASAN for GFP_HIGHUSER
+  mm/kasan/kunit: add page_alloc_skip_kasan test
 
-         if (core->state == IRIS_CORE_ERROR)
-                 return -EIO;
+ include/linux/gfp_types.h | 19 +++++++++++++++++--
+ mm/kasan/kasan_test_c.c   | 39 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 56 insertions(+), 2 deletions(-)
 
-         ret = wait_for_completion_timeout(&core->core_init_done,
-  
-msecs_to_jiffies(HW_RESPONSE_TIMEOUT_VALUE));
-         if (!ret) {
-                 core->state = IRIS_CORE_ERROR;
-                 return -ETIMEDOUT;
-         }
-
-         return 0;
-}
-
-struct iris_core {
-         enum iris_core_state                    state;
-<snip>
-         struct mutex                            lock; /* lock for core 
-related operations */
-};
-
-So... is core->state, the literal state variable for the whole core 
-protected by this mutex or not ?
-
-This code looks pretty racy to me right now.
-
----
-bod
+base-commit: bdfd830645466a1dce3e4e628132e6d3476bda08
+-- 
+2.56.1.750.gf70dc682cf-goog
