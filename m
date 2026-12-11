@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796958003;
-	b=Jlpg4xychXq3OEcdQlaMXZpv7m7fRxu0KvypvZCerYool2nylbqIJjPqrk3CqG8OE7IB
-	 p4fg7/9Rg+8Wv/xm1nK8lvxuHOL62H4Qn5aS6/jjhAnO/haxSKu2oAc4YS8RZMnsD9A1I
-	 BmGdyHaTYQSfNIXk3V+akscdzVcZHTX+ZFoXhIpDpaJgo8LounRCw5nWfYYdPpTq6pYlX
-	 9ZCPlybQRt6fCQcvC+L9oaLAI1h5Wjcfv+1I16T/YlNTCfUKHwRqXBZkCFqEi72cjLIRC
-	 mhJyZyBu6wFJ3F+eg8677HdamVfZdSqxuiBIqF8p1dccEUYSny7uIWGd7gs55CF2TTg==
+	t=1796958004;
+	b=EqnnYg6fz2OsEMtegbOFndDxXXrtIkmCGJeodtjKtuAcIeREudrA+cUbgBO2QvUmXywA
+	 /zLtNMrTypgvWA/56bd7Vz2DbVCmeLCHDafj3ScNRP/6vwaIO16+tjdcC2TwYTfbcZtUh
+	 QerFMR9+peNI2DyCE9Spt1dYK78saMUJ3N6bv7B1CnzqAeVTpBVpsJ3Pc3INHwmty+cAT
+	 4ZKQKxL0q8SQSTkCs82wzeEYTLzo9jQdVS9rNtF3i6b6g3dsr+8Bf8dhPOrqtS/1GzSGe
+	 BT/WYvVaMRoucBbVYO7LPqR/aDuQuiGQo9mf+vDH53H1oW4izH5Vw6mjkxbrOAqX88Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796958003;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796958004;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=4V4kVglizkCK8CEc0l5tatYdGRKemmkj+4+5Re3HoxQ=;
-	b=r9FysrpOF+njNAIpFmO2t30NP3DIfHsVVkYVVMdR72X3CtnXtglF83Er/Or5UVFJOsxT
-	 f0bCnyjUGdZchpshKHaVJNt9/PzPEXatxa/sy2ctChZamhj9VVBi4+EKHpXwZBwzUg7si
-	 VOaa7KsadgC+vpu5AG0NVTCarVPAmQcKmjOm2WIucnW4cJ40lmxj9WpzQ7kxsh4WqpkNL
-	 /K3xN1IpUR8RZwYcuP5RKEK82tAmAPUm2eTLx6oOD9sxmwJZVdrMwsW0vRqPgXFGnsU7c
-	 qCzl8qLg/OaQMpwDXNiCg8i0TA3Ly8AhgZA7tXa/jAu3chiXXgBDC6jJM1gCezy4zxw==
+	bh=ZpVeysWY768o25uSXtQZhydx3A4lztco0LPW22/oCXw=;
+	b=5gO+4d8FUCF4sdSG9pqc4f+2MdDjwpLHIhhfk9algGUDNEvQvcNu/WG7qrOjxEdI5++G
+	 o8vuk+L6UdyI4zkPYftEwxVs7nXTu3E3qEu/6AZqSrfKIp3rsH6Ng4EZZE5UkRoAutRx3
+	 AcA0N5b9dkORPO6XGN3JiTBxVbD0G9HjCIM/XHCuA0RVxUmNPS3Ft17FXrwxFse/t+3d1
+	 Wx261SlJNHg+QPhcUszAxqghxU8bK6GIhXrug+BYIe+Nld5vktrWvzvyi8hhORxA1+ZcW
+	 wNOMPCscLJewcCrEJHYW59hK0yeJuiAFcmZ8XoSTEoyLLvjkOnGK5b2spSDKq9aKnkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MB9w60NW;
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y12NxeSt;
+	arc=none smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1557D60A6F46
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:00:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1557D60A6F46
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCD2B60A6F47
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:00:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCD2B60A6F47
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MB9w60NW
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c55870a139cso3666866b.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:00:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y12NxeSt
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b54c019db4so45894a12.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:00:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796958001; x=1797562801; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796958002; x=1797562802; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=4V4kVglizkCK8CEc0l5tatYdGRKemmkj+4+5Re3HoxQ=;
-        b=MB9w60NWcp1sLN15m5/58SZZYOsDbo8/gQClEF3QJgWzQxDCSezaj3kItj3ZjmeYHf
-         bhRL1IanqAIhHZ/1HC3fZ1lSKlKC67GOzJr+445IVq3ZaHqAiT5AH8Gor6WWVtGNPiEE
-         H0PkAxQKQGmfrVDHFJu5e8+AHQ4p2rjl71rZwxTkJz43TgRW53u8gYJaaO6pP74agA2P
-         srwo8PeYclxnxZrcLrkQBq0/DLF5P/uB9nks6e1sBFx/6U4k/l1FGlho+SCZabGLJQ9T
-         Yaq1OaG+2GqhszFKqHv9XMdpdQv4KTtciexjLc5FRsOK8bCX64/3aoQLE41/RV0v1lGW
-         GydA==
+        bh=ZpVeysWY768o25uSXtQZhydx3A4lztco0LPW22/oCXw=;
+        b=Y12NxeStzd6ybyxivKoxiF7MbcvrzL+t9QGlim92f5ogVf16OhtzYGLD7+qqrsj9R9
+         +nuytTl+n5Ec5WZhTVP4Bzhi2fcA0pooP2EB6Ujm57evyBYYObOcmippHI3WFEAd0KPA
+         7zkYk+JWKhTDPDo9wQ8HINuBlYJD6gmRsfoUSTSxAfG21kN62e8e9NBvJ66Pr8UkQF7w
+         okdGhuiSett4g7cB9jpGBOtcX9doiRBd3c54R3wCD3TXvN2gj1/1duECVESQwzoKZEVu
+         bm4XGa+s1P1JJSVNVyKmJflzXK9245bvcxJXvsK56BMmAsUuCg7XCXHtq4JXr1eIP2JS
+         1HHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796958001; x=1797562801;
+        d=1e100.net; s=20260707; t=1796958002; x=1797562802;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4V4kVglizkCK8CEc0l5tatYdGRKemmkj+4+5Re3HoxQ=;
-        b=lgD/vZNkifyeYz2yeWWutzLNWTsZk5T1Op7phvSWG0xDxwaQLuIxOOV7RnJjWSvxFh
-         FgmE/JgYUJtPd/Qxisqd9OitWX5WgBBWNZ1eRXA/uISOjlIjXFhJho84Cyb8u1M3MM9a
-         wctyXZYX6kux98oYDTGhqJQRxSNf1DZC3IAQ09ryNNtpiBqmEm+aV6z01zvvzUac5tzp
-         Je4G6vTw33gmOSrzjkR2YAZds39FM/zHvTcg+WnEbFwUIZMgxUGC6MXsuwInRcd7isEY
-         sVubBzyAP72maOd5KX9WWNNB59Nl3SC3BT2jFSbKeCJCgPAPoudwgPMvozJ2I8KTV4jR
-         +Odg==
-X-Forwarded-Encrypted: i=1; AL+hErG8TVc3ld9QGAxoDrpsEf1Syzuqq7hCqHostjiMMQ6dM+QzHLywEc/n0b6rC9uNQYwAmlslL2l9pp6xFp4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpYoeK8PqHJjjVF1p3imGaFbozywUiXD01ykH1xMP5nRSF9hIr
-	YDpDuvB3E2c2wboEoHHg/4AHAxiakU+401IeuGkIrXFsEnNZQuT1v3To
-X-Gm-Gg: AZFdTZckMwB60rx5GM5lIoxIXy5Qs4pfBzdgn+LNG7MX3OK/+21bGHr+E3PKu1TDD2t
-	yF7gMEbzIfhejMZL7faQssi7qsyW14Dru25B1LwHz29YFiHjNXv45pSVCbiA3URPS5Ecpn7Vbbb
-	MuTRTt9B7nN3psaiWjkddAzDmseWb8uWrfrTXZh1SovRucSSekTgA+eswuKwJqtV5Vq+hicbQY3
-	RqKTuzlfC+dUFQLGXq1FeoCSgApFgeyN8DJlNMu/2YwwUrX/8kzFuBwlzNHTIaiiVqO/tDM1OqO
-	U/H59xhnTu8Ns+GhT0o+0MnDc7Ke+aVKo8WSHx/H5vIAsvM2HyUQNKyNQHEE19FaQOR+Ai/kcHy
-	oLIH7XBVIfJm9l9eRgiJd+GOrvHUKeTw115lWGcqW8ojA31HlLjXhe2iZ/ZaBDsMhfBdLkTeLLB
-	RbGuxA8kvEEo57Ngy9jNuAifd97p3HkqSau2klfaGPyzxWwg2rm3eBOjRy0tr4Yias3ZkzZ4ANM
-	LsHwN7czthy3D9EqVuyqrkpD0+7gDV75AiXSR0adZMTL5ws751jx2APViUGWlSYbsP/8cV3D0Vz
-	Oj5tR14/fWu57BFibIN4s51m4D+uRo7pb63C+o6i2S6VrRx3en2PshFM4gSqjdp+63ZFKr86uIa
-	qoqgG/tQ+k1asmNovlnKTCJHEsJkR
-X-Received: by 2002:a17:907:cb87:b0:c55:8120:fe58 with SMTP id a640c23a62f3a-c55d0cd1094mr80743566b.1.1796958001438;
-        Thu, 10 Dec 2026 19:00:01 -0800 (PST)
+        bh=ZpVeysWY768o25uSXtQZhydx3A4lztco0LPW22/oCXw=;
+        b=gOyUoooC4WDwlWQQ1jbp/t9FEHmxf4/B04Hfhsa63ricVgj8JSYP5Mr0y3yVOHh9Hx
+         y2zPq8oJ5JkqAFKLrQwpMHrQOLGmocEecQkUHlsBM/sDIgHsMNuKHB3/CdGSsMvuGio4
+         fpOz+cxybTy/A1zqnpcKb6v1haNmag5swbTiHMpCy+3MTBlKU9IMCa+dHn1FcqORDCx1
+         jH5/WVBmN+VWJw9SyGvp5JHRdLshdhsg4hW1Mr0lfbNjHN4x4j0QTuWE0/KpdRyAqXje
+         aI9iOcRYXS8S2CZmokoLZTXMs28ik/e7wx4bMhoUagCQD0isSEdK16P5DGFXSibAgb1D
+         qoeQ==
+X-Forwarded-Encrypted: i=1; AL+hErEk/gk0qNzhGWG3wjupzZXUM9PuN4tWqivHLzUmA2a4Xs5IRykUoiM/pQRXZhYyIy3Moz5wy3sCZpgjlXI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFoZthWneR6QryFHtTXfjMuVKaFL+5rd/yiWUDVBPJLyw7KW40v
+	+Phr6x5jVnR36MSi1d63ktCpb/0H4EHIgE4jMZ9aaNkym7i1Y9EPEzmsZiSyqw==
+X-Gm-Gg: AZFdTZeyPK88MNFK42r6a7eGUQMiDbSrXURC9CXI4KXAnh0uVLSkoyeXJ8JqnQamFMi
+	mgNTDSNt0akIBc7tG+hsfiYu00p5cR5Y/u7lyB/wb4SWXenIf8n0tCzOB7W79G+GCrQQmdN+1qF
+	+ly2QOnga5qOYDdVfrRClxC+hZYM1Psz6zCEBC9AAb99fAY5pPvT0pPOwoNXQMW0LFQlxtG7Vzc
+	ZZn9tlP+kdNq5u6Aa21PpMw5eVoqzNp5KcXZClq21xMX55qaL4pioQAT6U5L/uAEAdZyR1KTAs2
+	x8JVQsQEWgQ8cod79WGKrhf4NebihvEhgeK20zN98j4H5Qn2ry+PSi3aprQAGvKOiq7saMewFsS
+	0Bnc7AQ7HDgVPh9cH+XFNL9RClmg5AbG5zAMfP0s2revVpaUC32j2se689AdtGPT+PH9YcUowcR
+	UyIo2BZ6sLKWhm3eXPQaVS5vyOjPuBep/5x1OnLSZB1NVyzAHuBxOnZ5I/kI/daAfLJ/T+nsLoT
+	/F2LlsphgtW8zNX3fjgiJjJn0UfsCFXAgtwD56za41iP/bRvsvBBiyJR/opk8gi5fMMDoNvllTO
+	denrzUfSL17gHbZ26tcfh2HlktnHypglZ0/ymIR9dALgEzbq7EIZTEusqW3sT4ojW6mGDUb6m85
+	sa+vNmzDG
+X-Received: by 2002:a17:907:ec0e:b0:c51:f757:12ee with SMTP id a640c23a62f3a-c55d1121f73mr79910166b.3.1796958002285;
+        Thu, 10 Dec 2026 19:00:02 -0800 (PST)
 Received: from laptok.lan (87-205-5-123.static.ip.netia.com.pl. [87.205.5.123])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0aa4e47sm36767766b.49.2026.12.10.19.00.00
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0aa4e47sm36767766b.49.2026.12.10.19.00.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 19:00:01 -0800 (PST)
+        Thu, 10 Dec 2026 19:00:02 -0800 (PST)
 From: =?UTF-8?q?Tomasz=20Paku=C5=82a?= <tomasz.pakula.oficjalny@gmail.com>
 To: jikos@kernel.org
 Cc: oleg@makarenk.ooo,
@@ -91,9 +91,9 @@ Cc: oleg@makarenk.ooo,
 	info@w-valzelli.dev,
 	alessandroturnaturi@libero.it,
 	lemon.xah@gmail.com
-Subject: [PATCH 31/44] HID: pidff: Refactor fetch_pool
-Date: Fri, 11 Dec 2026 03:59:04 +0100
-Message-ID: <20261211025917.2662277-32-tomasz.pakula.oficjalny@gmail.com>
+Subject: [PATCH 32/44] HID: pidff: Refactor request_effect_upload
+Date: Fri, 11 Dec 2026 03:59:05 +0100
+Message-ID: <20261211025917.2662277-33-tomasz.pakula.oficjalny@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
 References: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
@@ -109,55 +109,90 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use helpers to clean up the code.
-
-There was never any reason to check if the value field of the
-pool[PID_SIMULTANEOUS_MAX] (pointer) usage was assigned. If it isn't
-available after all the assignments, it's not going to magically show up
-or remove itself from existence.
-
-I remember when this was even scarier to touch.
+Use helpers to clean up the code. No functional changes.
 
 Signed-off-by: Tomasz Pakuła <tomasz.pakula.oficjalny@gmail.com>
 ---
- drivers/hid/usbhid/hid-pidff.c | 20 +++++++++-----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
+ drivers/hid/usbhid/hid-pidff.c | 50 ++++++++++++++++++----------------
+ 1 file changed, 26 insertions(+), 24 deletions(-)
 
 diff --git a/drivers/hid/usbhid/hid-pidff.c b/drivers/hid/usbhid/hid-pidff.c
-index ec6cb5cb7db0..c089e69ace12 100644
+index c089e69ace12..0e892d4426a3 100644
 --- a/drivers/hid/usbhid/hid-pidff.c
 +++ b/drivers/hid/usbhid/hid-pidff.c
-@@ -930,21 +930,19 @@ static void pidff_reset(struct pidff_device *pidff)
+@@ -951,46 +951,48 @@ static void pidff_fetch_pool(struct pidff_device *pidff)
+  * Reset and enable actuators if no effects were present on the device
+  *
+  * Returns 0 if device reported success, -ENOSPC if the device reported memory
+- * is full. Upon unknown response the function will retry for 60 times, if
+- * still unsuccessful -EIO is returned.
++ * is full. Upon unknown response the function will retry for
++ * PIDFF_BLOCK_LOAD_RETRIES times. If still unsuccessful -EIO is returned.
   */
- static void pidff_fetch_pool(struct pidff_device *pidff)
+ static int pidff_request_effect_upload(struct pidff_device *pidff, int efnum)
  {
--	int i;
--	struct hid_device *hid = pidff->hid;
-+	struct pidff_usage *psm = &pidff->pool[PID_SIMULTANEOUS_MAX];
+-	pidff->create_new_effect_type.field->value[0] = efnum;
+-	hid_hw_request(pidff->hid, pidff->reports[PID_CREATE_NEW_EFFECT],
+-		       HID_REQ_SET_REPORT);
++	struct pidff_usage *bl = pidff->block_load;
++	s32 status = 0;
 +
-+	if (!pidff_check(psm))
-+		return;
++	pidff_set(&pidff->create_new_effect_type, efnum);
++	pidff_hw_set(pidff, PID_CREATE_NEW_EFFECT, false);
+ 	hid_dbg(pidff->hid, "create_new_effect sent, type: %d\n", efnum);
  
- 	/* Repeat if PID_SIMULTANEOUS_MAX < 2 to make sure it's correct */
--	for (i = 0; i < 20; i++) {
--		hid_hw_request(hid, pidff->reports[PID_POOL], HID_REQ_GET_REPORT);
--		hid_hw_wait(hid);
--
--		if (!pidff->pool[PID_SIMULTANEOUS_MAX].value)
--			return;
--		if (pidff->pool[PID_SIMULTANEOUS_MAX].value[0] >= 2)
-+	for (int i = 0; i < PIDFF_FETCH_POOL_RETRIES; i++) {
-+		pidff_hw_get(pidff, PID_POOL, true);
-+		if (pidff_get_safe(psm, 0) >= 2)
- 			return;
+-	pidff->block_load[PID_EFFECT_BLOCK_INDEX].value[0] = 0;
+-	pidff->block_load_status.field->value[0] = 0;
++	pidff_set(&bl[PID_EFFECT_BLOCK_INDEX], 0);
++	pidff_set(&pidff->block_load_status, 0);
+ 	hid_hw_wait(pidff->hid);
+ 
+-	for (int i = 0; i < 60; i++) {
+-		hid_dbg(pidff->hid, "pid_block_load requested\n");
+-		hid_hw_request(pidff->hid, pidff->reports[PID_BLOCK_LOAD],
+-			       HID_REQ_GET_REPORT);
+-		hid_hw_wait(pidff->hid);
+-		if (pidff->block_load_status.field->value[0] ==
+-		    pidff->status_id[PID_BLOCK_LOAD_SUCCESS]) {
++	for (int i = 0; i < PIDFF_BLOCK_LOAD_RETRIES; i++) {
++		hid_dbg(pidff->hid, "pid_block_load requested %d/%u\n", i + 1,
++			PIDFF_BLOCK_LOAD_RETRIES);
++
++		pidff_hw_get(pidff, PID_BLOCK_LOAD, true);
++		status = pidff_get(&pidff->block_load_status);
++
++		if (status == pidff->status_id[PID_BLOCK_LOAD_SUCCESS]) {
+ 			hid_dbg(pidff->hid, "device reported free memory: %d bytes\n",
+-				 pidff->block_load[PID_RAM_POOL_AVAILABLE].value ?
+-				 pidff->block_load[PID_RAM_POOL_AVAILABLE].value[0] : -1);
++				pidff_get_safe(&bl[PID_RAM_POOL_AVAILABLE], -1));
+ 			return 0;
+ 		}
+-		if (pidff->block_load_status.field->value[0] ==
+-		    pidff->status_id[PID_BLOCK_LOAD_FULL]) {
+-			hid_dbg(pidff->hid, "not enough memory free: %d bytes\n",
+-				pidff->block_load[PID_RAM_POOL_AVAILABLE].value ?
+-				pidff->block_load[PID_RAM_POOL_AVAILABLE].value[0] : -1);
++
++		if (status == pidff->status_id[PID_BLOCK_LOAD_FULL]) {
++			hid_dbg(pidff->hid, "not enough memory, free: %d bytes\n",
++				pidff_get_safe(&bl[PID_RAM_POOL_AVAILABLE], -1));
+ 			return -ENOSPC;
+ 		}
+-		if (pidff->block_load_status.field->value[0] ==
+-		    pidff->status_id[PID_BLOCK_LOAD_ERROR]) {
++
++		if (status == pidff->status_id[PID_BLOCK_LOAD_ERROR]) {
+ 			hid_dbg(pidff->hid, "device error during effect creation\n");
+ 			return -EREMOTEIO;
+ 		}
  	}
--	hid_warn(hid, "device reports %d simultaneous effects\n",
--		 pidff->pool[PID_SIMULTANEOUS_MAX].value[0]);
-+	hid_warn(pidff->hid, "device reports %d simultaneous effects\n",
-+		 pidff_get_safe(psm, 0));
+-	hid_err(pidff->hid, "pid_block_load failed 60 times\n");
++
++	hid_err(pidff->hid, "pid_block_load failed %u times\n", PIDFF_BLOCK_LOAD_RETRIES);
+ 	return -EIO;
  }
  
- /*
 -- 
 2.56.1
 
