@@ -1,75 +1,136 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797013372;
-	b=wAt0HTUr+SUyBil7ol+Nzq4e312jWgC7UGUuXirNYM1z3PWuPMlG8mBFytvFzwkz7ja/
-	 ZPjxyGd6FesXfhflq/X/o0xYsq07Y4/rf649EoFhDie5jKQcEMEnAxaUGhqn7ZY9vNNp/
-	 Z22cBd9Jkq9as0yT+mnmgihhYnMu8n8tVO9RzkiYQdmWQwz8Qm+EMyiYwyDj5MEYJUd9s
-	 PimuS3cY4RL7+g4aowP2GJDrrTbzD2wNI84yczC8tYLqqoJIqHTaQDwbc+NcXuyqjb1Px
-	 mt8klI5EN5f4rg4Prl/3SaKiWuKei1vF87wXHiw+580JRvdVjdFkb6O9ZXxRx9/MiEg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013372;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=vWUtFXDJMtwSpMjjmafb4wBdOxU6QJW56wXgBdJMY7k=;
-	b=xvA43WDVqG54B7PK5hP/L2ZHnJzAa7PLasT1grBK0FWatl1/VL40rPCBndLRGdBblfIJ
-	 zyGCoX93dN0xuGEx1RAbJlSY8JAOLYWjf6aRea4AZzVmNixxhJrjfPJX+xlkMI7iTl/d/
-	 RAjP4EsMHfHf/Ww+9R2AG/SgSZT28nKQcolj+OGUF9p49iEg3io3ZePqyq6omIPhBou9b
-	 YKbT2FIVpCGAb1HPw50BPQA6KFRZva6qbvN7Tg2Sp6fBDTP2bx0+XpR2AVe5e3r0oI3EP
-	 bPn4VfQkQxbt5NCca2KqlbZprXyngiHJLd1zHyKfpfv4uXZuRLNIjQG5AVG9uFKFbgw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eapnFklN;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.4
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797013373;
+	b=syf6BTsLlyUz3KGgnODdtB0mo6IFClE4S76HaeC6e1bKyRsnzUVmW4Bsyz/VkjBlL6bq
+	 rV+MMCBHpLG+NqjiEuuaXv+se39Ayb7AMLdGkjbh+cbgKsWZXzdduwn0uRfYCAPIcefTS
+	 2Yg2ptM5HD5gyYVZa0fvVN9HPHzEtfYHyHLbkL7tBV/73gKr7+8WhBdQT9VQx/bQkaMo4
+	 Tq0n/r8spUW/Jall3NYjIS5L0mKRGwuIVrDUbP+Hb0OEppAdRmxAjWDkBPs+UMANX1vk0
+	 Xg0sU9ENjRsK2sLVrmJcddSyKdLG+6ZmJjvX7TYv9BhIk7dmsXtxHkSymDSBqD/RLNQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013373;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=noWeK2vKysG6fVOf/VL4AtYI2ZMNwckyCyM+7JhI1Bg=;
+	b=Rd0723Fuzr1SgR5MQVYsQBeCl5yj22wxcdoETXUttNfH8xatGXCZyi4O5cT94IUIasoD
+	 KNPol2Xi3TcnAAOyiwvw6r+YhN2ai+obVn9NKSW6Xcr6s8OYWWczyGWciZmHo0oLiJDLM
+	 cT4tq6eyRnFr3APFFtrn/l0OzC4rGTgX7WjuiOCxfWbQ6ICuh43CpdZAI3s2lNszvBn7G
+	 kirAFxHJuRLY+lUT717na1OkkywaZAcyLV3AZmTq786jShMo1LmtP3D3AIqM0iKkMbD7p
+	 lyaFY21y7ytvlk4Bd3PtT2OWwxJmr8T78uxg2Tu1fiVMfp2m/KzXpfvGItGVm/nvlQg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="iS/ll9hT";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE51E60A6F5B
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:22:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE51E60A6F5B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FB64606A33E
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:22:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FB64606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eapnFklN
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-57eac2a0602so1431096b6e.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:22:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797013371; x=1797618171; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vWUtFXDJMtwSpMjjmafb4wBdOxU6QJW56wXgBdJMY7k=;
-        b=eapnFklN93LdKWOzRljqIjpQUu4IBFS0aA87TkqSOxIjJfEiV11eTq2vyrqeI5IxeI
-         njZx+Ub1lij3rN99Q+jL/+wlz+av7mfDUSTmDvrvmj7e8pwXG7lmNexPmrg0/lNZ/lwk
-         OufqDzVyXxK8jjU9o7lUW/6LucUoet7OO4jnTQ91GWZCNR9iPtPo/UIwBHZuH6/8MqBN
-         utt/nQ8uyX6XzGXyTih7sRHmAnLG4KbticMNxYfCQT6TGtQm5oZC8oRkLGEZbVt4l44E
-         4ZnuE9I21FluZeYoXTwTtDg5aBwZ8I0/EOa/PoXFv/e2l1o039xUSh0CuczZVGJBBbwb
-         m+Ag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797013371; x=1797618171;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vWUtFXDJMtwSpMjjmafb4wBdOxU6QJW56wXgBdJMY7k=;
-        b=j2QFEoJ4tAWyOcv+/uNz5S7RH6dH7HQ3QhZfk8K2Dwnnh13o1ob0GDgTDE0bwCCbKw
-         y0useEqdPcmsHCekbWmqRqewB9jnCIvhyb5wuC3/scNvkHKf1hhNZ1U9Jon0wRS1IX5k
-         sn+H3jgaQjTzGNQ2kBgyg1rtrgLU9yuEQBoAiXdaU1KHPU0P/zzhwTSGNfIjlgAMn1Gl
-         6nJh2zzQo2nsNl63ozGdZIOf+vu3ARLQDh+X83rQkObCXbRxwvfvJoze6qUNSp0mA7d1
-         ysuxUa9MA2CVwJd4lwWgeXq/rt8hjw45vxIiRN7CujL+qzDkDrzYN60844I8/UnS9bj8
-         kcOg==
-X-Forwarded-Encrypted: i=1; AL+hErHsEWcQcnsZXsuIPkTzcEoL2ldqx+8iVoYKcR7CRWbnR/z8YozWaEzW48Fd4L/nkOtiPRQq1dZwIj6TSUA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/W+s5TK4lb9duTJHiFWBpCY6JCRsI+u44KKvfh04KlWdjjRFbT
-	9Wds6MCu7vYn/F7Fso83pH3wSkP10pTEem1jXB/8fXzUdhZuPQBJdPowsfuAKJ/U7SUQY43tcrI
-	1P1pg9FZixg0HY91x0wHqkFrW5Q==
-X-Received: from ilbdf10.prod.google.com ([2002:a05:6e02:3e0a:b0:53b:d747:38b5])
- (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:14d2:b0:567:e971:200c with SMTP id 5614622812f47-57fc63397e1mr3342857b6e.41.1797013370846;
- Fri, 11 Dec 2026 10:22:50 -0800 (PST)
-Date: Fri, 11 Dec 2026 18:22:18 +0000
-In-Reply-To: <20261211182238.2460233-1-coltonlewis@google.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iS/ll9hT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797013372; x=1828549372;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=WsE7AJtXvwv8nLehXDXl6tiTiBvGTT13QicMVxTwYBs=;
+  b=iS/ll9hTMqrQkTiyOJj1iK8KRiYH3KmiTN76BdnTyq0pP83EKazY0ce+
+   WHKaU4Q+k2xpBMVKKa7SAyD4cioY3ePq4acrGEevgs40a2Mm3HfLfARb3
+   AMV4HjQPi6V/X11XymGK2LeRpmfNiBZFBqEI1PYsIBvLlrpYXTSgkJj33
+   DFFb4e5UubWAjDd8DUvztbPA0H+ikJUgQtZp5xoLO7B+sljyEvD5DvryC
+   KcHnYJbKkkpu7REdcUhdKpMEsV1hamYTaGtY+W10Tjyjm7+KrOporfcD0
+   l9skUiIKnHheSiionYyZqjKNQV/JaXACIBpY8pMpGSkfl+65oMpMtWLE/
+   g==;
+X-CSE-ConnectionGUID: +ygLO4lGTxqZL+shrLN6GA==
+X-CSE-MsgGUID: YwNu8XAzSZmkzNifycYVcw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="798758"
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="798758"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 10:22:50 -0800
+X-CSE-ConnectionGUID: npOYwPa5RZmc4zB4lNC45A==
+X-CSE-MsgGUID: dfRa1K64QW6kIVVWmbmGtA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="15892581"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+  by orviesa006.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 10:22:49 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 11 Dec 2026 10:22:49 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Fri, 11 Dec 2026 10:22:49 -0800
+Received: from DM1PR04CU001.outbound.protection.outlook.com (52.101.61.7) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 11 Dec 2026 10:22:48 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Qjweh9sM+pXnPvY+AKld2YNRIlVLACuroe2YERxHrt0gqi0aFuwDg2KUjc/h0xK81buy9WV8U72Zk8E1XtEtSFSa4xAPMyozJq6eZDWb/6WjmdMlFNWTV9XDygoYcoBLIeW95RlmxY2jevaO20E3iCLgJiE9pIHjtNDUq7ArkdkOmXEB3N3iSkfbjqFfEui8WO4UQBtB7UZoSzd92GaN4HfMRIreovuHqZm93vmQ3maRfqTzNtiTm+Z7ZP/HK6MAOsKGg06MY+Dd+51E0gftCMG4wbutv+gJpa9KNEcqUde9yviSvCO9o4pcuwsrc8f3IMIRn8uIv220CPiafE8IwQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=noWeK2vKysG6fVOf/VL4AtYI2ZMNwckyCyM+7JhI1Bg=;
+ b=XEpSha35XG0p/tkJRh67TmBE8xa2gIftWfP6ymfO8JgUsB1gESxc6uqo8Ir6CBg7gjAxe3BmfXwFoQGXMjdPpd7zXZ7SrokuZCcwO8Z7WBc7iF2hq+XXZr2OfYOFliCvqiS58pqmVCLjBRJHPW8ZHWDZMjOkHNxPoZknGFlZ/znf9ZC0F/ceAf0jL4OoKo2J3OBmfthgQ/Pj6C8hESKiH1sxzeEiZQgrVwSije+z+0Q9zfA9ImcbAnCUEYWsDn1E01PL1L8Z4nGwZWFpkYa3nF24geV8Q2uU+fVxa/PWqsdZ245KHDYZTL4nniJ31zYTF4kgPNIPmDeANXksHuiGrA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CH8PR11MB403433.namprd11.prod.outlook.com
+ (2603:10b6:610:32f::10) by DS0PR11MB8052.namprd11.prod.outlook.com
+ (2603:10b6:8:122::19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
+ 2026 18:22:44 +0000
+Received: from CH8PR11MB403433.namprd11.prod.outlook.com
+ ([fe80::b087:96e4:50ea:b5de]) by CH8PR11MB403433.namprd11.prod.outlook.com
+ ([fe80::b087:96e4:50ea:b5de%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
+ 18:22:44 +0000
+Date: Fri, 11 Dec 2026 10:22:41 -0800
+From: "Luck, Tony" <tony.luck@intel.com>
+To: Borislav Petkov <bp@alien8.de>
+CC: Reinette Chatre <reinette.chatre@intel.com>, Fenghua Yu
+	<fenghuay@nvidia.com>, Maciej Wieczor-Retman
+	<maciej.wieczor-retman@intel.com>, Peter Newman <peternewman@google.com>,
+	James Morse <james.morse@arm.com>, Babu Moger <babu.moger@amd.com>, "Drew
+ Fustini" <dfustini@baylibre.com>, Dave Martin <Dave.Martin@arm.com>, Chen Yu
+	<yu.c.chen@intel.com>, David E Box <david.e.box@intel.com>, <x86@kernel.org>,
+	Christoph Hellwig <hch@infradead.org>, <linux-kernel@vger.kernel.org>,
+	<patches@lists.linux.dev>
+Subject: Re: [PATCH v14 00/24] Allow AET to use PMT as loadable module
+Message-ID: <axw_cRam-BZt4V--@agluck-desk3>
+References: <20261019205031.16977-1-tony.luck@intel.com>
+ <20261211022127.GHaxteJ3_4F0yF6jeW@fat_crate.local>
+ <e04d4108-7d97-47b5-ad27-ca3758c6f178@intel.com>
+ <20261211175139.GDaxw4Kyc8bf5z0sac@fat_crate.local>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211175139.GDaxw4Kyc8bf5z0sac@fat_crate.local>
+X-ClientProxiedBy: SJ0PR05CA0054.namprd05.prod.outlook.com
+ (2603:10b6:a03:33f::29) To CH8PR11MB403433.namprd11.prod.outlook.com
+ (2603:10b6:610:32f::10)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,233 +139,157 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261211182238.2460233-1-coltonlewis@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211182238.2460233-12-coltonlewis@google.com>
-Subject: [PATCH v11 11/31] KVM: arm64: Add initial scaffolding for Partitioned PMU
-From: Colton Lewis <coltonlewis@google.com>
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Russell King <linux@armlinux.org.uk>, Jonathan Corbet <corbet@lwn.net>, 
-	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	Shuah Khan <skhan@linuxfoundation.org>, James Clark <james.clark@linaro.org>, 
-	Alexandru Elisei <alexandru.elisei@arm.com>, Mingwei Zhang <mizhang@google.com>, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
-	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Colton Lewis <coltonlewis@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH8PR11MB403433:EE_|DS0PR11MB8052:EE_
+X-MS-Office365-Filtering-Correlation-Id: f9b937ce-40b9-476c-bb7b-08df57b3bfd2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|366016|23010399003|1800799024|4143699003|11063799006|261021121427099003|261009223027099003|261021123027099003|22082099003|18002099003|56012099006|261102123227099003|261022105027099003|261026140227099003|261026121527099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: vwwu8sJwRXzE+GJ2z0QiXCgtetxOzf5clsTpouUIxLdstm8fMLe5Qi5IkYu4DKd0DgU+i8Cd3Oa9IMCbIOaCnrPl7v5nCS8EGoImE/OyYYA0V/Xd/6eJ2sMT3rg4pD4uvRChku+zdeF/QtUH3GSY9w8LBDmifZNbgkd3SBliCmTxM8wa7TfAWe7+mzrCZsFkcTW/KPjVzWLyycUTyZTnhZ0VGH1EEdGu04cOXHUPemWasaz2R9G9gwr3t+7Kdd7oLM8sZaiEyv6rFpPFPNWZ13PzzaRXxlFcRaTmzRXdPhg25vuUQ8dAlLQnOhcjPyyHn78ctUZQ08FPPp7wVAnl51f++37cC1K7vsC0Fp6/PvUzP//GiVTit8Cjg+svvpJO+0NTLNQuMpfaQIheBJE1Kj89fuMNVV2Mg3S3Usm3j1D20oyPv/k1x86GJwIdws64y6+j28bxBe165uYeqdOnzgTdO/t6KToCBahk7c5ETTmtT6dUVuTVm8ftpLOR/g2XOK2zSjtVaxmLmu/lnX0weWfCft0NV2fPTeF5JXD8HJKodri3ZAfEFDtINcjlFFjA22HOVviNxo44ypZ93JiqHwhZBLG1HVswawsdc1Ib+1vGezDhdXY25UVqLeBs2JcF
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH8PR11MB403433.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(23010399003)(1800799024)(4143699003)(11063799006)(261021121427099003)(261009223027099003)(261021123027099003)(22082099003)(18002099003)(56012099006)(261102123227099003)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?BTALV+aICTtO5Id1ma7nDLtyTsjMrxaX7T2/WJARyG3dC0PkBT0nyug2CyU3?=
+ =?us-ascii?Q?7W+2KCgRzniZMp6B2m0gLk/5GrRxJHuelMgsGfLS1wFjYL4L6wKRB2VvmJfF?=
+ =?us-ascii?Q?xC37gBhmrsIlzqC/zY9lw3ULgpDY3Gnoezkc40JU52gf0t043r62ywr3fafn?=
+ =?us-ascii?Q?Xmj1HicWmvRCFWnoyaur9R6SR1PnAFqddh/1MW+G8CoJAs0Kls4dknd3WFU8?=
+ =?us-ascii?Q?+fWGwy+vCBZrFeqEaxk15mmeoONJOt8g6cLUlBY0W2jXIJ0v5/dUKITyTLzS?=
+ =?us-ascii?Q?mGf+96RhVZd3Wz7YGKYYV+LdSCcHSYDoLzmpzPPj6XHyzpqwdgQLQvix0ha/?=
+ =?us-ascii?Q?VAlQjcW4dWY2qRMDiH7czEMGOOIb4giW+9bAD5f7hCGb9708ctRHbP0DOUFQ?=
+ =?us-ascii?Q?5vUyPys2AmIscW7FooUdpOqFc8QynICNXS5M36kK0dfXfqAaeVciscBxoQqX?=
+ =?us-ascii?Q?uAvswOeI5ut2Cvr8UXG3CAvf6Tdwn5fnF8uEwLdYJCUwmSufkx/pyvlSox0o?=
+ =?us-ascii?Q?r02myTD217FmfXFV3NFiVJ4reGSPbjcZpkaanHPG9O71utbztep50E1ixL2c?=
+ =?us-ascii?Q?8W6FJqtyHW87+oAk+7NhzSsdg1VcKAUq4cjH8E9A7musczc0VPemnyhKe/2Y?=
+ =?us-ascii?Q?NzTEcUZa02ixR01Js4XAU5oK4Erc6Lx1kEmw6Fi26tgHEZCuqzRxb1HU8z1K?=
+ =?us-ascii?Q?OBts65o0tWv6haPDUwiJ4PeqqBFd4XmnaYYUkKovT1z1mHUu35qlyXOHa2G6?=
+ =?us-ascii?Q?fGdbQBLSBNEjSHjsadcNxUQrZvVlfN1Uu+hg3UP8p7p7uPzUyxV/gUJSZ3Uf?=
+ =?us-ascii?Q?SbPHztre7zrVp/fC8PETCdLN0l8edE9Nfp22+aoBS2iHtxrF1lFA0b7LlFY+?=
+ =?us-ascii?Q?mozpVz+YM1s7jaXdydyoTUp94SCCsrh7YsNR6YRvoGshgO9ziMoRi0Se54Pn?=
+ =?us-ascii?Q?nVRBpaa/H+V/6WZV+Jt7W/iRp8c4c11nCQNUu9uQ0hVPLSPPcfQfNDGtaGQV?=
+ =?us-ascii?Q?6L2BuGOHBNQ2845B+CyAjToorsDaGgGC+UdAaMLCVJKbVLP9hpISaeq+HaA9?=
+ =?us-ascii?Q?I2xo2kH9bsdHqpkFZxd5g5+HQK02BcUwHpeRrJjJU9J0viWUj4CjoHUzMtRu?=
+ =?us-ascii?Q?wq8bV87HKcUZ+X+Fb2Bid76yKjH0Y6Y481Bj0UF+vXV4NNzAqWAFFhtSDu3c?=
+ =?us-ascii?Q?kUglxO5DR3NtAcUj22QwCQ1/wbM9a4LKDop3pK6YjMIxfkNZbPTEAEZsCkQz?=
+ =?us-ascii?Q?1ylP3GkCa+rSDxvzJR1s1OjkQh70KEQui0OTPo0wB6uJm3nuNKdboful3FaW?=
+ =?us-ascii?Q?8JLJ7ErFt6MnxaRmFM4DI3TkgS8ihJDv40tKx45/jMFTSY1XC2Ad/hGnj1/j?=
+ =?us-ascii?Q?Aq6ht5Lg2ZEAan1x0f7tb/g3QNE7eUnTPqmAzeYZPMZwySudDZpL82loHfua?=
+ =?us-ascii?Q?+RFe8UjIyeQ8+twjJfJzWrxqiX6do9njnHb0zVwpcGWh8nnpNFZ20hHa5Zjz?=
+ =?us-ascii?Q?K9z+3Y+AQqjw0CFgxtOiG9pbxBDG+HXPmwfB6F3YVyq/CUU3JzLSCzsMcYzf?=
+ =?us-ascii?Q?fS9R7jqMd935HUem/Oi1otvthSITDpoFKdQ2a+D2pvoXtmNYBOrP5+x1jrGo?=
+ =?us-ascii?Q?RQeGmlufLIr3u/MD4voV8qd1V2yKJxzjJdNbIXG7uoV/uqpG93XjmlFWGvk8?=
+ =?us-ascii?Q?/JCw/6WU/QDeOntRjgI/U5zSvY28ZKcliMuZWJqsqoqi9T8C6z+qUk4auKSi?=
+ =?us-ascii?Q?KtNQw1QgJQ=3D=3D?=
+X-Exchange-RoutingPolicyChecked: OJLijqM8x34f5kBI/nqa+d54Cd2uh7YE1jyRyt8gsnG5FL36ll92uKlh9An36LhZ4jpx1eP+YC+3eRuLfjV01Zu45341jyHFj25AfbInp0jUus8+EfHtcx910ROHYncedE+0YDfTCfOehYxk4MO4tvLiSwwM/9Azda6p0vBtRwN9ZGql4EsqwpotiJQ6vJOjQU+hrMWXs5XyjZtKcT7DFmN6GJx/zESarszIT/aZ52CSOO9Szt55UwikahH+ADJQ0I/2ozSRdUeitsC2HpPCqJbBYRdoXo2dPcrNV57hheQdtwt14P6C7My4MP2FpIVEWr3hdjYR8Q6y+pdJlXK9Sg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: f9b937ce-40b9-476c-bb7b-08df57b3bfd2
+X-MS-Exchange-CrossTenant-AuthSource: CH8PR11MB403433.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 18:22:44.0490
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: PMMSEXHGsHuhu+gMuje4pDJYLNoDTVNDaCSjrWRk/rmdCPOAHPL2R+qs1ZJa89gIUs18v0T+FgV34AvqQPG9nQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR11MB8052
+X-OriginatorOrg: intel.com
 
-Add the foundational helpers for Partitioned PMU support in
-arch/arm64/kvm/pmu-direct.c:
-- has_kvm_pmu_partition_support() to check VHE and PMUv3 availability.
-- kvm_pmu_partition_enable() and kvm_pmu_is_partitioned() to track per-VM
-  partitioning state via KVM_ARCH_FLAG_PARTITION_PMU_ENABLED.
-- kvm_pmu_guest_counter_mask() to compute the bitmask of guest-reserved
-  (0..HPMN-1 and PMCCNTR_EL0) hardware counters.
+On Fri, Dec 11, 2026 at 09:51:39AM -0800, Borislav Petkov wrote:
+> On Fri, Dec 11, 2026 at 09:20:07AM -0800, Reinette Chatre wrote:
+> > No. The functional changes look fine to me. I added some feedback on the
+> > non-functional parts with conditional tags.  
+> 
+> Lemme work those in while applying.
+> 
+> > > We are cleaning and restructuring the whole X86_FEATURE_ handling in tip and
+> > > those 5 do help with the cleanup so if you think they're ready, I'd like to
+> > > pick them up now for 7.5 so that I can cross off that area off my list.
+> > Thank you very much. Taking the first 5 for 7.5 is fine with me.
 
-Tested-by: James Clark <james.clark@linaro.org>
-Signed-off-by: Colton Lewis <coltonlewis@google.com>
+Boris,
+
+Perhaps this one could tag along too as part of CPUID cleanup. It
+replaces the hard-coded 0xF and 0x10 with #define names for the leaves.
+
+Previously posted as part of an RFC to support asymmetric L2 systems:
+
+https://lore.kernel.org/all/20261103212254.18314-4-tony.luck@intel.com/
+
+I rebased it on top of tip x86/cache plus the five patches that you are
+planning to take.
+
+-Tony
+
+
+From bf1d19563b5ecda7ed26c0f0ba60491795afb861 Mon Sep 17 00:00:00 2001
+From: Tony Luck <tony.luck@intel.com>
+Date: Tue, 3 Nov 2026 13:22:46 -0800
+Subject: [PATCH] x86/cpuid: Define Intel RDT enumeration leaves
+
+Intel RDT monitoring and allocation use separate symmetric and asymmetric
+CPUID leaves. The symmetric leaf numbers are also hard-coded in resctrl.
+
+Define constants for all four leaves and use the symmetric monitoring and
+allocation constants instead of numeric leaf values.
+
+Signed-off-by: Tony Luck <tony.luck@intel.com>
 ---
- arch/arm/include/asm/arm_pmuv3.h  |  4 ++
- arch/arm64/include/asm/kvm_host.h |  2 +
- arch/arm64/kvm/Makefile           |  2 +-
- arch/arm64/kvm/pmu-direct.c       | 94 +++++++++++++++++++++++++++++++
- include/kvm/arm_pmu.h             | 20 +++++++
- 5 files changed, 121 insertions(+), 1 deletion(-)
- create mode 100644 arch/arm64/kvm/pmu-direct.c
+ arch/x86/include/asm/cpuid/types.h    | 4 ++++
+ arch/x86/kernel/cpu/resctrl/core.c    | 4 ++--
+ arch/x86/kernel/cpu/resctrl/monitor.c | 2 +-
+ 3 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/arch/arm/include/asm/arm_pmuv3.h b/arch/arm/include/asm/arm_pmuv3.h
-index ecfede0c03486..71cf03ab58cbb 100644
---- a/arch/arm/include/asm/arm_pmuv3.h
-+++ b/arch/arm/include/asm/arm_pmuv3.h
-@@ -227,6 +227,10 @@ static inline bool kvm_set_pmuserenr(u64 val)
- }
+diff --git a/arch/x86/include/asm/cpuid/types.h b/arch/x86/include/asm/cpuid/types.h
+index 3d0e611c97ba..9594965a54e7 100644
+--- a/arch/x86/include/asm/cpuid/types.h
++++ b/arch/x86/include/asm/cpuid/types.h
+@@ -28,9 +28,13 @@ enum cpuid_regs_idx {
+ #define CPUID_LEAF_MWAIT	0x05
+ #define CPUID_LEAF_DCA		0x09
+ #define CPUID_LEAF_XSTATE	0x0d
++#define CPUID_LEAF_RDT_M	0x0f
++#define CPUID_LEAF_RDT_A	0x10
+ #define CPUID_LEAF_TSC		0x15
+ #define CPUID_LEAF_FREQ		0x16
+ #define CPUID_LEAF_TILE		0x1d
++#define CPUID_LEAF_RDT_M_ASYM	0x27
++#define CPUID_LEAF_RDT_A_ASYM	0x28
  
- static inline void kvm_vcpu_pmu_resync_el0(void) {}
-+static inline u64 kvm_pmu_guest_counter_mask(void)
-+{
-+	return 0;
-+}
+ #define CPUID_RANGE(idx)	((idx) & 0xffff0000)
+ #define CPUID_RANGE_MAX(idx)	(CPUID_RANGE(idx) + 0xffff)
+diff --git a/arch/x86/kernel/cpu/resctrl/core.c b/arch/x86/kernel/cpu/resctrl/core.c
+index bd6c870290b2..21b200cd819e 100644
+--- a/arch/x86/kernel/cpu/resctrl/core.c
++++ b/arch/x86/kernel/cpu/resctrl/core.c
+@@ -188,7 +188,7 @@ static __init bool __get_mem_config_intel(struct rdt_resource *r)
+ 	union cpuid_0x10_x_edx edx;
+ 	u32 ebx, ecx, max_delay;
  
- /* PMU Version in DFR Register */
- #define ARMV8_PMU_DFR_VER_NI        0
-diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-index d2fdff10a3b78..9e31b3436ae1a 100644
---- a/arch/arm64/include/asm/kvm_host.h
-+++ b/arch/arm64/include/asm/kvm_host.h
-@@ -96,6 +96,8 @@ enum {
- 	KVM_ARCH_FLAG_EXIT_SEA,
- 	/* No further ID register changes possible */
- 	KVM_ARCH_FLAG_ID_REGS_FINAL,
-+	/* Partitioned PMU Enabled */
-+	KVM_ARCH_FLAG_PARTITION_PMU_ENABLED,
- };
+-	cpuid_count(0x00000010, 3, &eax.full, &ebx, &ecx, &edx.full);
++	cpuid_count(CPUID_LEAF_RDT_A, 3, &eax.full, &ebx, &ecx, &edx.full);
+ 	hw_res->num_closid = edx.split.cos_max + 1;
+ 	max_delay = eax.split.max_delay + 1;
  
- struct vcpu_reset_state {
-diff --git a/arch/arm64/kvm/Makefile b/arch/arm64/kvm/Makefile
-index 7aaeeb84e788e..79f1602299767 100644
---- a/arch/arm64/kvm/Makefile
-+++ b/arch/arm64/kvm/Makefile
-@@ -27,7 +27,7 @@ kvm-y += arm.o mmu.o mmio.o psci.o hypercalls.o pvtime.o \
- 	 vgic/vgic-v5.o vgic/vgic-v5-tables.o vgic/vgic-irs-v5.o \
- 	 vgic-sys-reg-v5.o
+@@ -256,7 +256,7 @@ static void rdt_get_cache_alloc_cfg(int idx, struct rdt_resource *r)
+ 	union cpuid_0x10_x_edx edx;
+ 	u32 ebx, default_ctrl;
  
--kvm-$(CONFIG_HW_PERF_EVENTS)  += pmu-emul.o pmu.o
-+kvm-$(CONFIG_HW_PERF_EVENTS)  += pmu-emul.o pmu-direct.o pmu.o
- kvm-$(CONFIG_ARM64_PTR_AUTH)  += pauth.o
- kvm-$(CONFIG_PTDUMP_STAGE2_DEBUGFS) += ptdump.o
+-	cpuid_count(0x00000010, idx, &eax.full, &ebx, &ecx.full, &edx.full);
++	cpuid_count(CPUID_LEAF_RDT_A, idx, &eax.full, &ebx, &ecx.full, &edx.full);
+ 	hw_res->num_closid = edx.split.cos_max + 1;
+ 	r->cache.cbm_len = eax.split.cbm_len + 1;
+ 	default_ctrl = BIT_MASK(eax.split.cbm_len + 1) - 1;
+diff --git a/arch/x86/kernel/cpu/resctrl/monitor.c b/arch/x86/kernel/cpu/resctrl/monitor.c
+index 086f44e0f590..0459372a390a 100644
+--- a/arch/x86/kernel/cpu/resctrl/monitor.c
++++ b/arch/x86/kernel/cpu/resctrl/monitor.c
+@@ -446,7 +446,7 @@ int __init rdt_get_l3_mon_config(struct rdt_resource *r)
+ 	u32 num_rmid;
  
-diff --git a/arch/arm64/kvm/pmu-direct.c b/arch/arm64/kvm/pmu-direct.c
-new file mode 100644
-index 0000000000000..b1c180ae79d9d
---- /dev/null
-+++ b/arch/arm64/kvm/pmu-direct.c
-@@ -0,0 +1,94 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (C) 2025 Google LLC
-+ * Author: Colton Lewis <coltonlewis@google.com>
-+ */
-+
-+#include <linux/kvm_host.h>
-+#include <linux/perf/arm_pmu.h>
-+#include <linux/perf/arm_pmuv3.h>
-+
-+#include <asm/arm_pmuv3.h>
-+#include <asm/kvm_emulate.h>
-+#include <asm/virt.h>
-+
-+/**
-+ * has_host_pmu_partition_support() - Determine if partitioning is possible
-+ *
-+ * Partitioning is only supported in VHE mode with PMUv3
-+ *
-+ * Return: True if partitioning is possible, false otherwise
-+ */
-+static bool has_host_pmu_partition_support(void)
-+{
-+	return has_vhe() &&
-+		system_supports_pmuv3();
-+}
-+
-+/**
-+ * has_kvm_pmu_partition_support() - If we can enable/disable partition
-+ *
-+ * Return: true if allowed, false otherwise.
-+ */
-+bool has_kvm_pmu_partition_support(void)
-+{
-+	return has_host_pmu_partition_support() &&
-+		kvm_supports_guest_pmuv3();
-+}
-+
-+/**
-+ * kvm_pmu_partition_enable() - Enable/disable partition flag
-+ * @kvm: Pointer to kvm struct
-+ * @enable: Whether to enable or disable
-+ *
-+ * If we want to enable the partition, the guest is free to grab
-+ * hardware by accessing PMU registers. Otherwise, the host maintains
-+ * control.
-+ */
-+void kvm_pmu_partition_enable(struct kvm *kvm, bool enable)
-+{
-+	if (enable)
-+		set_bit(KVM_ARCH_FLAG_PARTITION_PMU_ENABLED, &kvm->arch.flags);
-+	else
-+		clear_bit(KVM_ARCH_FLAG_PARTITION_PMU_ENABLED, &kvm->arch.flags);
-+}
-+
-+/**
-+ * kvm_pmu_is_partitioned() - Determine if KVM has a partitioned PMU
-+ * @kvm: Pointer to kvm struct
-+ *
-+ * Return: True if the KVM PMU is partitioned, false otherwise
-+ */
-+bool kvm_pmu_is_partitioned(struct kvm *kvm)
-+{
-+	return kvm && test_bit(KVM_ARCH_FLAG_PARTITION_PMU_ENABLED, &kvm->arch.flags);
-+}
-+
-+static u64 kvm_vcpu_pmu_guest_counter_mask(struct kvm_vcpu *vcpu)
-+{
-+	if (vcpu && kvm_pmu_is_partitioned(vcpu->kvm)) {
-+		u64 mask = ARMV8_PMU_CNT_MASK_C;
-+		unsigned int guest_counters = vcpu->kvm->arch.nr_pmu_counters;
-+
-+		if (guest_counters > 0)
-+			mask |= GENMASK_ULL(guest_counters - 1, 0);
-+
-+		return mask;
-+	}
-+
-+	return 0;
-+}
-+
-+/**
-+ * kvm_pmu_guest_counter_mask() - Compute bitmask of guest-reserved counters
-+ *
-+ * Compute the bitmask that selects the guest-reserved counters in the
-+ * {PMCNTEN,PMINTEN,PMOVS}{SET,CLR} registers. These are the event counters
-+ * in 0..HPMN-1 and the cycle counter (PMCCNTR_EL0).
-+ *
-+ * Return: Bitmask
-+ */
-+u64 kvm_pmu_guest_counter_mask(void)
-+{
-+	return kvm_vcpu_pmu_guest_counter_mask(kvm_get_running_vcpu());
-+}
-diff --git a/include/kvm/arm_pmu.h b/include/kvm/arm_pmu.h
-index 1724bdfe93628..1ba15e682d068 100644
---- a/include/kvm/arm_pmu.h
-+++ b/include/kvm/arm_pmu.h
-@@ -95,6 +95,10 @@ void kvm_vcpu_pmu_resync_el0(void);
- #define kvm_vcpu_has_pmuv3_strict(vcpu)				\
- 	(vcpu_has_feature(vcpu, KVM_ARM_VCPU_PMU_V3_STRICT))
- 
-+bool has_kvm_pmu_partition_support(void);
-+void kvm_pmu_partition_enable(struct kvm *kvm, bool enable);
-+bool kvm_pmu_is_partitioned(struct kvm *kvm);
-+u64 kvm_pmu_guest_counter_mask(void);
- /*
-  * Updates the vcpu's view of the pmu events for this cpu.
-  * Must be called before every vcpu run after disabling interrupts, to ensure
-@@ -135,6 +139,10 @@ static inline u64 kvm_pmu_get_counter_value(struct kvm_vcpu *vcpu,
- {
- 	return 0;
- }
-+static inline bool kvm_pmu_is_partitioned(struct kvm *kvm)
-+{
-+	return false;
-+}
- static inline void kvm_pmu_set_counter_value(struct kvm_vcpu *vcpu,
- 					     u64 select_idx, u64 val) {}
- static inline void kvm_pmu_set_counter_value_user(struct kvm_vcpu *vcpu,
-@@ -239,6 +247,18 @@ static inline bool kvm_pmu_counter_is_hyp(struct kvm_vcpu *vcpu, unsigned int id
- 
- static inline void kvm_pmu_nested_transition(struct kvm_vcpu *vcpu) {}
- 
-+static inline u64 kvm_pmu_guest_counter_mask(void)
-+{
-+	return 0;
-+}
-+
-+static inline bool has_kvm_pmu_partition_support(void)
-+{
-+	return false;
-+}
-+
-+static inline void kvm_pmu_partition_enable(struct kvm *kvm, bool enable) {}
-+
- #endif
- 
- #endif
+ 	/* Resource monitoring leaf is 0xf. L3 monitoring details in subleaf 1 */
+-	cpuid_count(0xf, 1, &eax, &ebx, &ecx, &edx);
++	cpuid_count(CPUID_LEAF_RDT_M, 1, &eax, &ebx, &ecx, &edx);
+ 	mbm_offset = eax & GENMASK(7, 0);
+ 	rdt_l3_mon_scale = ebx;
+ 	num_rmid = ecx + 1;
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.56.1
 
