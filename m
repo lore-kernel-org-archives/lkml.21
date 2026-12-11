@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998299;
-	b=13B8Uqss+u6Nrt3OqrzvC+bw9i4SVLVa/FlHWMbqOPv/hB4uJNJsPmFr2sleaO6HBYyt
-	 rJmmhLMzol7sYRy3wiEBYE6bvKynwA9u6LvUOpbd7nJMSwEwhTtSOxjoWVzyRdTcn8LxP
-	 e7l/NpBbx2gUHTMmCzlC0JzfFtbPgimmXbTNshg46WiI5zMAqKksQoMmT4N+LT7HNFiQB
-	 1998DOs4i8HE5GeypB38TROh1cqAPdR5As+7jRzaz0sPk78d0c6FoRki0Pi18vv4GyeUQ
-	 gYsJQe27B7r4v4Y5iaG0+R3e+OvXZSx8ytkjRPvKoTqU78uonx30N+BoSnGufd1gTQA==
+	t=1796998301;
+	b=FUMy2sMyLv4H1aRXkzMuTA1uOpFdK510hk9HytlwNJTO396Cuyxotr4PRVZfmG7G9qP7
+	 DB3IQlPqwJxdlM/f1RlD66hAq4cBvg0hl5XjtH9C0JTBJKwCdJxCelNDR5MwQ03InSWlb
+	 FaTnsz4jE4XobrmwigWDb+qc5xcDgahTc4vqKTUipZWvubiDp9gLcZWcqJ3zBfEr+eUn3
+	 2B1anS0AUQwaYiIFYMg4iuJhLa8FcsEEqCdvVTG7+QnOBdEtBJwjFcnN9JmrwSd+YV/RE
+	 ScZE8g3rkOzhQttqEfzIZW9wxAQTeetjIF5txdYGA+7GIxY41lhpYJ4JKZDnuiUMpkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998299;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998301;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+fYfB+rU+BXg1CY9BvaoJ7g0S1lgfWkMDH3SApdavZc=;
-	b=L54FRegvMejaULQ2RLIxY0P8nD7Yxy9Wt3FA+Vz5qT+xvkgsPgXHy0crddZagpYxYKlW
-	 mU6dV06XHXJuPrKqIva3AfQ7EdGi/t9lqUB2dW5OI2sLLPsmoz3sDqd2+wOh26H4ay9cB
-	 kf/zbtoQETNgBy0oukzdVp51PvQzb2MpXu93Qwv8WKMrDMRFehZXL+7p4sSuLMyHWuaLz
-	 FpwICXbK0qqaf6K7/P0rpHyTjzPY5ot989T24PITIlWIPmFINzZyaHN2fFuKWyVkoH24s
-	 s8C1cThPNJNZ0o9UkXIJ3xo5bCp1khf218bWDKc3J9p/BBTToWGR3aGK2rG3veWPU7A==
+	bh=MNooAzm9gH8NXvF1tA0tN/qevivkbUvb2uObTf3zrnI=;
+	b=Mi25rNZhR2DSk/IMmLDbKjARu4pK9gZBrkX6zUWCYx8SZRMr34u0AH0u0tQO6noc9SOR
+	 MAqQyX/4G7uesqmPqdcGpt2txCoPUkMRV65d1YEEbcH/el988fzNH7IfAREHPM5a5GzzU
+	 sLZovtm+4JEp6XG4kSkEeruboD9424/QypftQj+0dVpHePeyQt9MQgEA2OrTnukWm7p1H
+	 rgPVG5ztgdNYXyXnkPULX03XlJPh9QVKDgz6vRWEK4LWzYkm2rVr61bffz2g3cS2ipkTF
+	 D6ukQy4YSZ7ctaKS3zXNgguXcLkJQ5n/WOYzsLCfmRjdhwYfQYzmJRRbLkigABaTGwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KuRlSvlV;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=bgqPHLGr;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF987606A6BC
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:11:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF987606A6BC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED9EF60A2621
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:11:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED9EF60A2621
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KuRlSvlV
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so4492855e9.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:11:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=bgqPHLGr
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-48e47347279so568421f8f.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:11:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796998297; x=1797603097; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796998299; x=1797603099; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+fYfB+rU+BXg1CY9BvaoJ7g0S1lgfWkMDH3SApdavZc=;
-        b=KuRlSvlVpFf8CY9wADgRKYowbK8TRFN1JIfHKZJarrXwHxP5DfgqhGFRnexZLgJgYi
-         d8/t4pdRHnSmSalGUuUM06yz50DPT0xcKVR0ZrBFLEfvTXNRbRESy7FYfy6dwask8Puy
-         GSwINP5d3sqJ5lp/L0n/9UPSncwBVA8Bo1IrzARfj+zoHaokly+1a1wPWarbawhrGjiT
-         xizV8MQ5Bo1t+lDM4nh7nJ5pqeq3WEVhT2b1ohAQvZAX75fSYWWYsQ7ktHUmezFs8yQN
-         cw7uSc0XIYpFHN7qoAj2BS/8jcO72KZFKjH6QtawUoKmy7A/vqRAwtgJsXqDPF14Xkjl
-         aXlg==
+        bh=MNooAzm9gH8NXvF1tA0tN/qevivkbUvb2uObTf3zrnI=;
+        b=bgqPHLGrkFvlV+tA4zxcWeCopvTPPqtJ4IdmSqQD4TdhSuVSsBnmAGmwU+ED0MI0El
+         oaYUCojvq/dzFQLqT1qfd/bym6s8eMLRtvqnsZT66ZuiTUSEipWZzukgO93fPLgvWHvZ
+         OInzgz+YbKBWVrUoRPgz1dct3DDIt/q4E7G8bKEFQ3sTv31F4G2YXcvp76bIAgn0FJ2Y
+         PlOuZXzUgxmZymOgkHRcp8lu6Dcj5JQog3IHiX6OQ5NtwKdIUz16Or1JvMftP+5UOir6
+         vKtO0U4RzGN8ATJfRpdlmLyykYBUU+FUiDEATou+McUz+BTHhOigw9g9ldDRM/N1WiAa
+         ZXXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796998297; x=1797603097;
+        d=1e100.net; s=20260707; t=1796998299; x=1797603099;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+fYfB+rU+BXg1CY9BvaoJ7g0S1lgfWkMDH3SApdavZc=;
-        b=Z9kXFBpReg8BOEVue0UkGZYdjbXrJVT5AUldsPvg/s4ZHsP2P9WJHOOvShUaC19wu3
-         7q7PedXaTdX2z50Z2inrOTa3tQOmIc8/S3Y6wW2xMrNtQr7Iwypbq8pQ3YgajoS8LVnY
-         t2sGgdjWt1k/SLL0LY00VcfhVdkGMF6olA+qlDbxpbcTmfyU2n26rPHZh/KlFNgoP32r
-         CNW1W/vy2ljK8MGBVL5CWByCgzUSSsOjfuhnfhles0nPk953ZP+KD4zbBqAaRZPmQc/z
-         ooufJeOmFBqC2oTy8oh+G2fdqt1PdeQC6w/jmqy030TGCvz7h0XCU2yE/jzNKtZ4G+Bl
-         0Tmg==
-X-Forwarded-Encrypted: i=1; AL+hErEVNOzJbL6J8K+1Mhmr+SEyxJ+71KY5Y0W6ZAFCQb4hIac2is9c0oLFl2tdrxOhvyFmEZGrMCPwvh/deXU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/z8w29ifgXJFPtojLVqZtMnMt6k/fyJNPWcnpE24bE12O0bHaf
-	Hm/7figKoGkS3WhYxZanP5ISui4fR60P5vlR81eNLl87z60JPPGjBl2oKwHBdykBWpQ=
-X-Gm-Gg: AZFdTZc04qoDDOKaEXnqyqSgVeOook7ppzQCr4EsuWlVQGDcdR7p1fWWfzzAMautvzX
-	icR9rUYSmpd+/h3pIk+3mryptMAwM4ibxTjvtM8du6MR3xyo+zq5vALMTbZ1Tptr622yhoJX/d0
-	UkM2v9EmbZt4lIbMa+FApxQbHVBvG/AwbyX089c9Z7g2UNWuzH+GetvaBY4Hvbi2TUem3Z1jUDx
-	qTPeL++m11vvryz96VcImwI3yoz6K7FvhUIIhYOqMAOsSnuZQwck98BKZfec1i3iQwbZe9xeTdr
-	U8ILEtXLOpDv+Sc60EKhLNydCdQzZn7JxO6A+Ol0McY7NgKK0JzjKmbctJph4VXh5zOA3zoeSkm
-	hpKVx1+qLZCzFf9BsGKv5co+gdL6cEX3KXb8XmMD+HuWn5OZXsdDiSo9MKXSH2jhibTdjz4/Ylq
-	dioTqemg++BJcUaEe/N+/aqCuP1vncIOWnPiqnYHB3Gk7ec0ZKAEUmt5cttL1fPpS1xX2as+2JA
-	x5TU6NvjDol5IFxd4+vyI0wUjiCejij9/INykQ3vIrQvkEBWso2xn0hRoq3l8DLl3wqR7nLdlpI
-	uQn5uA/63N4Om8xmope0SvntEts7zUvgk55fqtD9n3IOtg==
-X-Received: by 2002:a05:600c:4292:b0:4bc:5bc:a123 with SMTP id 5b1f17b1804b1-4bc2bff8deemr22665845e9.1.1796998297063;
-        Fri, 11 Dec 2026 06:11:37 -0800 (PST)
+        bh=MNooAzm9gH8NXvF1tA0tN/qevivkbUvb2uObTf3zrnI=;
+        b=FwJ2IoRdnkMMmGrZhFVX5Rl2F1V2K3+Z8WphSCxE85QZSWgCeDZxYOXVxkknKbVEtD
+         eXWN+RdCr73hv2Cw1q0YfudtlSmbjtJ4cdN8ov2Qpy+5UzxMXsOchPbfxilwRxVbH1Aw
+         ygE7Wzgm86gnVDdNvQFGYdKUybrjr9H5vDayXv4aQHb1RR7us77ET/6gHmNFYvDLpfJ+
+         XbOuaorWTY66jHTYWKBeoKYV1p0hVtDwiuVTQ38kvrwbvvZAXsMxPaI6G7N4Zo1Fykzp
+         snlF9a2IDCGK941hwLDvbbvPrHRAzBvrU6B0ffJ2E9XwkoteHigf521c/5xbhm75pX48
+         KUTQ==
+X-Forwarded-Encrypted: i=1; AL+hErG+3QkyenocI7x28lWWmuPJjKI+M0dr7mkgvXri2nHcxY79KjOf4VZGu1wojlO4a3yYHfGBM6shneGNo/g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHU+gmx/YlNYIsDqdhqz4og+cDdxz+b6eMo+ymLH7gmx1prkKdr
+	5YHVouBoajm6Y1X+4WBdxE3bhMGP6/Ts2g72r1MPPbF/szvU8ua9P3e1mZcUl+ZzvvE=
+X-Gm-Gg: AZFdTZfJCOyjQEKeN07dM41jWllFh0AdIZMDuRLyhzxRhiCudOvicTp9w1pIrVYYFwX
+	gzXKGl052F0rtFEg5BigAjSj+1TqlEwKZySxRKmvOD2xrqDhVGOOcn5hiV/EYckuqfXZlzwvFf1
+	QLN7X7Nv7seWJA/3IHfDLbo+W91ShyxvU8Yz/kzY6FJ5n2my3Z1hd3fuuygCzqzotM8wlcEcvkr
+	u/LPPLufQAp+NWmDXb3+GiiJ/IAroFRzP9Ek71kUw69vieNBwbu6YoRuyoq2MBJavthHjFPSFAR
+	gHrKy5Aroo0BZofRarCVf416OxkZdQuzHKrK1CCHp0dnQwk3oO7HxRDTt9nVZByIr3MKcVkhy8r
+	p/0InqyXrR0fje96+1uMRAQdjn4cs76F23oqa/esFcO/gwoKV5u3YWePqQ4pJSqj1H2cDcNOxw7
+	63gd4yeKpXW+xPV/1Hi/12irs9RWkQDc96EgOiStH1RJxQL/DuCgsOVNzjqsJACSvozV60FwhIc
+	Kwy0iYnQqU5MwgGI1XgsYaw6lHUjcXu8bjp9CjM13h39IHc7nNrBBKKV7KcfzCqg+CbRuA+Yahy
+	lSJMIJvxaYpWPHMSOF6d0SBP09U3zJF4RAECPHN2JgYmZQ==
+X-Received: by 2002:a5d:5958:0:b0:4e2:157d:9ec with SMTP id ffacd0b85a97d-4e3400963f0mr3359870f8f.43.1796998299132;
+        Fri, 11 Dec 2026 06:11:39 -0800 (PST)
 Received: from vingu-cube.home ([2a01:e0a:11f4:3020:cfab:4b3d:a47c:18de])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342af5fd1sm6160443f8f.49.2026.12.11.06.11.36
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342af5fd1sm6160443f8f.49.2026.12.11.06.11.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 06:11:36 -0800 (PST)
+        Fri, 11 Dec 2026 06:11:37 -0800 (PST)
 From: Vincent Guittot <vincent.guittot@linaro.org>
 To: mingo@redhat.com,
 	peterz@infradead.org,
@@ -106,9 +106,9 @@ Cc: qyousef@layalina.io,
 	elif.topuz@arm.com,
 	qiliang.yuan@linux.dev,
 	Vincent Guittot <vincent.guittot@linaro.org>
-Subject: [PATCH 09/20 v4] sched/fair: Support not wakeup case in select_idle_sibling
-Date: Fri, 11 Dec 2026 15:11:07 +0100
-Message-ID: <20261211141119.1442608-10-vincent.guittot@linaro.org>
+Subject: [PATCH 10/20 v4] sched/fair: Support not wakeup case in feec()
+Date: Fri, 11 Dec 2026 15:11:08 +0100
+Message-ID: <20261211141119.1442608-11-vincent.guittot@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211141119.1442608-1-vincent.guittot@linaro.org>
 References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
@@ -125,103 +125,29 @@ Content-Transfer-Encoding: 8bit
 
 With push callback mechanism, select_task_rq_fair() can be called for a
 task that is already enqueued. Take into account this case when choosing
-an idle CPU.
+an energy efficient CPU.
 
 Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
 ---
- kernel/sched/fair.c | 43 +++++++++++++++++++++++++++++--------------
- 1 file changed, 29 insertions(+), 14 deletions(-)
+ kernel/sched/fair.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 3d34a708a22c..018e8103a157 100644
+index 018e8103a157..00cc24580325 100644
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
-@@ -8223,10 +8223,32 @@ static int choose_sched_idle_rq(struct rq *rq, struct task_struct *p)
- 	return sched_idle_rq(rq) && !task_has_idle_policy(p);
- }
- 
-+static inline unsigned int cfs_h_nr_delayed(struct rq *rq)
-+{
-+	return (rq->cfs.h_nr_queued - rq->cfs.h_nr_runnable);
-+}
-+
-+static int idle_rq_without(struct rq *rq, struct task_struct *p);
-+static unsigned int task_running_on_cpu(int cpu, struct task_struct *p);
-+
-+static int choose_idle_rq_without(struct rq *rq, struct task_struct *p)
-+{
-+	if ((rq->nr_running - cfs_h_nr_delayed(rq)) != 1)
-+		return 0;
-+
-+	if (!task_running_on_cpu(cpu_of(rq), p))
-+		return 0;
-+
-+	return idle_rq_without(rq, p);
-+}
-+
- static int choose_idle_cpu(int cpu, struct task_struct *p)
- {
-+	struct rq *rq = cpu_rq(cpu);
-+
- 	return available_idle_cpu(cpu) ||
--	       choose_sched_idle_rq(cpu_rq(cpu), p);
-+	       choose_sched_idle_rq(rq, p) ||
-+	       choose_idle_rq_without(rq, p);
- }
- 
- static void
-@@ -8559,11 +8581,6 @@ static bool dequeue_task_fair(struct rq *rq, struct task_struct *p, int flags)
- 	return true;
- }
- 
--static inline unsigned int cfs_h_nr_delayed(struct rq *rq)
--{
--	return (rq->cfs.h_nr_queued - rq->cfs.h_nr_runnable);
--}
--
- /* Working cpumask for: sched_balance_rq(), sched_balance_newidle(). */
- static DEFINE_PER_CPU(cpumask_var_t, load_balance_mask);
- static DEFINE_PER_CPU(cpumask_var_t, select_rq_mask);
-@@ -12775,23 +12792,21 @@ static unsigned int task_running_on_cpu(int cpu, struct task_struct *p)
- }
- 
- /**
-- * idle_cpu_without - would a given CPU be idle without p ?
-- * @cpu: the processor on which idleness is tested.
-+ * idle_rq_without - would a given CPU be idle without p ?
-+ * @rq: the runqueue on which idleness is tested.
-  * @p: task which should be ignored.
-  *
-  * Return: 1 if the CPU would be idle. 0 otherwise.
-  */
--static int idle_cpu_without(int cpu, struct task_struct *p)
-+static int idle_rq_without(struct rq *rq, struct task_struct *p)
- {
--	struct rq *rq = cpu_rq(cpu);
--
- 	if (rq->curr != rq->idle && rq->curr != p)
- 		return 0;
- 
- 	/*
- 	 * rq->nr_running can't be used but an updated version without the
- 	 * impact of p on cpu must be used instead. The updated nr_running
--	 * be computed and tested before calling idle_cpu_without().
-+	 * be computed and tested before calling idle_rq_without().
- 	 */
- 
- 	if (rq->ttwu_pending)
-@@ -12834,9 +12849,9 @@ static inline void update_sg_wakeup_stats(struct sched_domain *sd,
- 		sgs->sum_nr_running += nr_running;
- 
- 		/*
--		 * No need to call idle_cpu_without() if nr_running is not 0
-+		 * No need to call idle_rq_without() if nr_running is not 0
+@@ -9633,9 +9633,9 @@ cpu_util(int cpu, struct task_struct *p, int dst_cpu, int boost)
+ 		 * The additional check "current == p" is required to further
+ 		 * reduce the race window.
  		 */
--		if (!nr_running && idle_cpu_without(i, p))
-+		if (!nr_running && idle_rq_without(rq, p))
- 			sgs->idle_cpus++;
+-		if (dst_cpu == cpu)
++		if (add_task || (dst_cpu == cpu && likely(!task_on_rq_queued(p))))
+ 			util_est += _task_util_est(p);
+-		else if (p && unlikely(task_on_rq_queued(p) || current == p))
++		else if (sub_task && unlikely(task_on_rq_queued(p) || current == p))
+ 			lsub_positive(&util_est, _task_util_est(p));
  
- 		/* Check if task fits in the CPU */
+ 		util = max(util, util_est);
 -- 
 2.53.0
 
