@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796981328;
-	b=vOM9/PHU703073ZFA8q6UYOqp4Y1gN+q3wgq8rQwzdIuVfF4Ia8+1i8hY1YHLZ/cnvOy
-	 rspvtIZ7uZZwaJV/LBCaUG5veCNO504ZveynkA2ta+bVBOmODRroHnSm0+xYTCeINYgXy
-	 jJrVRnEqerhXuHKUAsK4AZACT9ANC1rjMIq2XztXXfwAesbwHjIA4VOJm7qBE+7+hiKTa
-	 boVAewqZAD+v6zOrmO7Sf5NQ92WKZ9PkPaKSE/cm8REP2LMuQvoyfFdlRlfrl7Ciuec9d
-	 fwhNS3pNTXc0pA3IY3DmLTvFq57enreLgdxbj3m9ohD7Zw4dvzB27RX+nv7HMM+Hp+g==
+	b=hKoVKfZ5ZpvzP5aYIcSPbfS9wveFjphqns4kEW9Ah/lJPTcELqbJQFJoEDWGDqf4MIyt
+	 yBEs/8zvyxA/xRdGkBEUgyoCdfziCexi7QsJfN8dIWlAKHstRQPKKrhdc2DK3GeZNalUB
+	 4PD1vDEhndWYXPLR5OAE7rEgxdW3pVaoh9aDp9TCSxPBGE8WJKN/2oy3EPwrX4UkngrJE
+	 YKtRTzEAeh9z1Gn1qNk0ZJaUhclpxBP5EnKknT8PSOMbTDDDlUBw3i48sWwxPVVXL/i0y
+	 t6MnryA+MEHq8dHfqTbOO+/3Zvn1PtssscEL28DHLlofL9I1+/4U8O22+iI2952q9yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796981328;
 	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
@@ -13,37 +13,37 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 Content-Type:X-MTK;
-	bh=zSQ/LYnc4ajcZT7JqQpYJT5nK4cPUhiv4hICGoGW0Eg=;
-	b=mTqRSU7HmKKfa8Q7ICn2Dyjcdj/5dx4Ok6J/os3Fomr4/T8TstKLxYpt/VwWuK/1xnhO
-	 yn//6xjwEZPGDFbSjwQJf8dCPYf1tijCw7oeETftBmFUotmuhe1lpDl2m1Peb4lhZdF0J
-	 6bMxdT9f8VMv6CkFRxVrQHmhiM+O/gTd7dkKP0qXpH1Vy5c2ADhPu1eVrQ1Ka2at7TvA7
-	 8snX781SjxRKQOG8NDr6JZ9Hxv3Aq8ihhNt2eCsqDkDsqjCMfNx+lOSxQLP2rPw148Mse
-	 GiNorw9nh/lmatv/Xux/1kQlldWduvrFzlTR5gnzXbiVPar9j6geRkQoqSwt7Rz6Y7w==
+	bh=H3pRb0l3AjhYIwNiQakvN8XgBj64vUmIdd8HBN2urAA=;
+	b=tbePwwkDx+ES8abvMwwRKa2Li1QK/mecbVfoRb0r4jXgSaES72afquKAx4SJsbFneOBQ
+	 bX9cMm+O+MqQlVwmO38MFSaiH1+0O0+O7ex5zO85u9iil9vm8vQNoySiay9klT1jGDGlS
+	 oFRks7HlHcDmaXLmYsgKBc4l+njT93zut2IjmJbO7Qu/f++UqeHRObmOEHENv4IZhmX0K
+	 XwA1AutUmjwL7yYZV9r1gHYk2+mPOqdkZaTrB0u6Nbo8h/8ma6V2SHk/tlxeYdAfpmBRm
+	 VV3Oy9p+TqZq6YDtc43bcwByLpHUBP0032AXGevy2HZ3NHQVYmikC5NCFvqT8hLPNRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mediatek.com;
 	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=o3i15vWt;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=A2YMCAC+;
 	arc=none smtp.remote-ip=210.61.82.184
 Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 282F4606A32F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1925A606A688;
 	Fri, 11 Dec 2026 09:28:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 282F4606A32F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1925A606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=o3i15vWt
-X-UUID: 41002444f54511f1a7aecdb2598be72c-20261211
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=A2YMCAC+
+X-UUID: 40a7004ef54511f1a7aecdb2598be72c-20261211
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=zSQ/LYnc4ajcZT7JqQpYJT5nK4cPUhiv4hICGoGW0Eg=;
-	b=o3i15vWt/a/LCHDCKTpRm7jOgGDSjBe8cg+5B+P7BDkx77pNHqE2d1QcqfmhNqQ3zy1sbpF1bPI8z9JOmw28e29FF47TSrrxUj4/PhbPP1dc6gANeI/Nxuu6UnrWa32DAIRLepHRGMV8af+bVTKCcJZbrhPKkFagWc1HGJPwgt4=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=H3pRb0l3AjhYIwNiQakvN8XgBj64vUmIdd8HBN2urAA=;
+	b=A2YMCAC+tJKIymS0TzhbGc7Qi14HEScpvwKUKogYG4PiRbSHtkBDWh/YceCw6S5h4uLydQtPjHYsYseR2wjjXhZOpztt19+TFQaGIx4t5FctxszLbPTnT8neZ7lRDQnG2U7qgj6ppW7fuvZVzOKH6qAoMvORVU6Nbh2TRbSb0oY=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:4aafede8-f646-45c1-961a-e204bc5728ce,IP:0,U
+X-CID-O-INFO: VERSION:1.3.22,REQID:dfd37815-d489-460b-993c-a3af7cc6022c,IP:0,U
 	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
 	N:release,TS:-25
-X-CID-META: VersionHash:d36851b,CLOUDID:1544accc-f14d-4915-b97a-72e083d17f88,B
+X-CID-META: VersionHash:d36851b,CLOUDID:d39a33d4-0044-43bb-a2c6-bc47c0fbb17f,B
 	ulkID:nil,BulkQuantity:0,SF:81|82|102|836|865|888|898,TC:-5,Content:0|15|5
 	0|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,COL
 	:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
@@ -51,18 +51,18 @@ X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 41002444f54511f1a7aecdb2598be72c-20261211
-Received: from mtkmbs14n1.mediatek.inc [(172.21.101.75)] by mailgw02.mediatek.com
+X-UUID: 40a7004ef54511f1a7aecdb2598be72c-20261211
+Received: from mtkmbs13n1.mediatek.inc [(172.21.101.193)] by mailgw02.mediatek.com
 	(envelope-from <trevor.wu@mediatek.com>)
 	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1848686638; Fri, 11 Dec 2026 17:28:41 +0800
+	with ESMTP id 2108860508; Fri, 11 Dec 2026 17:28:41 +0800
 Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
- MTKMBS09N2.mediatek.inc (172.21.101.94) with Microsoft SMTP Server
+ mtkmbs11n1.mediatek.inc (172.21.101.185) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 11 Dec 2026 17:28:40 +0800
+ 15.2.2562.56; Fri, 11 Dec 2026 17:28:39 +0800
 Received: from mtksitap99.mediatek.inc (10.233.130.16) by
  mtkmbs11n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Fri, 11 Dec 2026 17:28:40 +0800
+ 15.2.2562.56 via Frontend Transport; Fri, 11 Dec 2026 17:28:39 +0800
 From: Trevor Wu <trevor.wu@mediatek.com>
 To: Vinod Koul <vkoul@kernel.org>, Bard Liao
 	<yung-chuan.liao@linux.intel.com>, Pierre-Louis Bossart
@@ -72,9 +72,9 @@ CC: <linux-kernel@vger.kernel.org>, <linux-sound@vger.kernel.org>,
 	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
 	Trevor Wu <trevor.wu@mediatek.com>, Weiyi Hsieh <weiyi.hsieh@mediatek.com>,
 	David Cemin <dcemin@nvidia.com>
-Subject: [PATCH 11/12] soundwire: mediatek: add platform driver
-Date: Fri, 11 Dec 2026 17:27:45 +0800
-Message-ID: <20261211092750.47819-12-trevor.wu@mediatek.com>
+Subject: [PATCH 07/12] soundwire: mediatek: add ACPI property parsing and link setup
+Date: Fri, 11 Dec 2026 17:27:41 +0800
+Message-ID: <20261211092750.47819-8-trevor.wu@mediatek.com>
 X-Mailer: git-send-email 2.45.2
 In-Reply-To: <20261211092750.47819-1-trevor.wu@mediatek.com>
 References: <20261211092750.47819-1-trevor.wu@mediatek.com>
@@ -91,284 +91,284 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 
-Add the probing of the controller from its ACPI description, its
-removal, and the platform driver.
-
-The SoundWire top registers are part of the AFE register space, so
-the driver looks up the AFE device by its ACPI HID (NVDA9022) and uses
-the regmap of the AFE driver rather than mapping the window a second
-time. The probe is deferred until the AFE driver has bound and
-registered its regmap.
-The name of the AFE device is also passed to the machine driver as the
-platform name.
-
-NVDA9100 is the ACPI HID that the platform firmware uses for the
-SoundWire manager.
+Start the master driver with the parsing of the data port
+allocation and device list from the ACPI description, and the setup
+and machine registration of each link.
 
 Signed-off-by: Trevor Wu <trevor.wu@mediatek.com>
 ---
- drivers/soundwire/mediatek/mtk-sdw.c | 227 +++++++++++++++++++++++++++
- drivers/soundwire/mediatek/mtk-sdw.h |   2 +
- 2 files changed, 229 insertions(+)
+ drivers/soundwire/mediatek/mtk-sdw.c | 241 +++++++++++++++++++++++++++
+ drivers/soundwire/mediatek/mtk-sdw.h |  13 ++
+ 2 files changed, 254 insertions(+)
+ create mode 100644 drivers/soundwire/mediatek/mtk-sdw.c
+ create mode 100644 drivers/soundwire/mediatek/mtk-sdw.h
 
 diff --git a/drivers/soundwire/mediatek/mtk-sdw.c b/drivers/soundwire/mediatek/mtk-sdw.c
-index fb564f89768f..3c879b28ac64 100644
---- a/drivers/soundwire/mediatek/mtk-sdw.c
+new file mode 100644
+index 000000000000..90893fd916cc
+--- /dev/null
 +++ b/drivers/soundwire/mediatek/mtk-sdw.c
-@@ -6,9 +6,13 @@
-  * Author: Trevor Wu <trevor.wu@mediatek.com>
-  */
- 
-+#include <linux/acpi.h>
- #include <linux/bitops.h>
-+#include <linux/interrupt.h>
-+#include <linux/module.h>
- #include <linux/platform_device.h>
- #include <linux/property.h>
-+#include <linux/regmap.h>
- #include <linux/soundwire/sdw.h>
- #include <sound/pcm.h>
- #include <sound/pcm_params.h>
-@@ -915,3 +919,226 @@ static int mtk_sdw_parse_acpi_scd_props(struct mtk_sdw *mst)
- 
- 	return 0;
- }
-+
-+static void mtk_sdw_put_afe(void *data)
-+{
-+	put_device(data);
-+}
-+
+@@ -0,0 +1,241 @@
++// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * The SoundWire top registers live in the AFE register space, so share the
-+ * regmap of the AFE driver instead of mapping the same window a second time.
++ * MediaTek SoundWire master driver
++ *
++ * Copyright (c) 2026 MediaTek Inc.
++ * Author: Trevor Wu <trevor.wu@mediatek.com>
 + */
-+static int mtk_sdw_get_afe(struct mtk_sdw *mst)
++
++#include <linux/bitops.h>
++#include <linux/platform_device.h>
++#include <linux/property.h>
++#include <linux/soundwire/sdw.h>
++#include <sound/soc.h>
++#include <sound/soc-acpi.h>
++#include "mtk-sdw.h"
++#include "mtk-sdw-mach.h"
++#include "bus.h"
++
++static int mtk_sdw_parse_dp_allocation(struct mtk_sdw *mst, int idx,
++				       struct fwnode_handle *node)
 +{
-+	struct device *dev = mst->dev;
-+	struct acpi_device *adev;
-+	struct device *afe_dev;
-+
-+	adev = acpi_dev_get_first_match_dev(MTK_SDW_AFE_HID, NULL, -1);
-+	if (!adev)
-+		return dev_err_probe(dev, -ENODEV, "AFE %s not found\n",
-+				     MTK_SDW_AFE_HID);
-+
-+	afe_dev = bus_find_device_by_acpi_dev(&platform_bus_type, adev);
-+	acpi_dev_put(adev);
-+	if (!afe_dev)
-+		return dev_err_probe(dev, -EPROBE_DEFER,
-+				     "AFE device not created yet\n");
-+
-+	if (devm_add_action_or_reset(dev, mtk_sdw_put_afe, afe_dev))
-+		return -ENOMEM;
-+
-+	/* The regmap exists before the AFE driver has finished its probe */
-+	if (!device_is_bound(afe_dev))
-+		return dev_err_probe(dev, -EPROBE_DEFER,
-+				     "AFE driver not bound yet\n");
-+
-+	mst->afe_regmap = dev_get_regmap(afe_dev, "afe");
-+	if (!mst->afe_regmap)
-+		return dev_err_probe(dev, -EPROBE_DEFER,
-+				     "AFE regmap not ready\n");
-+
-+	if (!device_link_add(dev, afe_dev, DL_FLAG_AUTOREMOVE_CONSUMER))
-+		return dev_err_probe(dev, -EINVAL,
-+				     "failed to link to AFE\n");
-+
-+	mst->afe_dev = afe_dev;
-+
-+	return 0;
-+}
-+
-+static int mtk_sdw_probe_controller(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct mtk_sdw *mst;
-+	int enabled_links = 0;
-+	int i = 0;
++	struct mtk_sdw_link *link = &mst->links[idx];
++	u32 dp[4];
 +	int ret;
 +
-+	mst = devm_kzalloc(dev, sizeof(*mst), GFP_KERNEL);
-+	if (!mst)
-+		return -ENOMEM;
-+
-+	mtk_init_sdw_master(mst);
-+
-+	mst->dev = dev;
-+	mutex_init(&mst->afe_lock);
-+	platform_set_drvdata(pdev, mst);
-+
-+	ret = mtk_sdw_get_afe(mst);
++	ret = fwnode_property_read_u32_array(node, "acpi-scd-dp-allocation", dp,
++					     ARRAY_SIZE(dp));
 +	if (ret)
-+		return ret;
++		return dev_err_probe(mst->dev, ret,
++				     "link %d: bad acpi-scd-dp-allocation\n",
++				     idx);
 +
-+	ret = mtk_sdw_parse_acpi_scd_props(mst);
-+	if (ret)
-+		return ret;
++	/* { source_base, source_num, sink_base, sink_num } */
++	link->src_base = dp[0];
++	link->src_num = dp[1];
++	link->sink_base = dp[2];
++	link->sink_num = dp[3];
 +
-+	ret = mtk_sdw_clk_ops_select(mst, mst->hw_ver);
-+	if (ret)
-+		return ret;
++	dev_dbg(mst->dev, "link %d DP alloc: src %u..%u, sink %u..%u\n", idx,
++		link->src_base, link->src_base + link->src_num - 1,
++		link->sink_base, link->sink_base + link->sink_num - 1);
++	return 0;
++}
 +
-+	ret = mtk_sdw_top_init(&mst->top, dev, mst->afe_regmap,
-+			       mst->hw_ver);
-+	if (ret) {
-+		dev_err(dev, "failed to init sdw top, ret %d\n", ret);
-+		goto err;
++static int mtk_sdw_parse_dev_list(struct mtk_sdw *mst, int idx,
++				  struct fwnode_handle *node)
++{
++	struct mtk_sdw_link *link = &mst->links[idx];
++	int count;
++
++	count = fwnode_property_count_u32(node, "acpi-scd-dev-list");
++	if (count <= 0) {
++		link->dev_count = 0;
++		return 0;
 +	}
 +
-+	for (i = 0; i < mst->num_links; i++) {
-+		int irq;
-+		struct mtk_sdw_core *core = &mst->links[i].core;
++	if (count % 2)
++		return dev_err_probe(mst->dev, -EINVAL,
++				     "link %d: acpi-scd-dev-list has odd u32 count %d\n",
++				     idx, count);
 +
-+		if (!(mst->controller_list & BIT(i))) {
-+			dev_dbg(dev, "link %d: not described, skipping\n", i);
-+			mst->controller_en_list &= ~BIT(i);
-+			continue;
-+		}
-+
-+		irq = platform_get_irq(pdev, i);
-+		if (irq < 0) {
-+			ret = irq;
-+			goto err;
-+		}
-+		mst->links[i].ip_idx = i;
-+
-+		ret = mtk_sdw_parse_link_subprops(mst, i);
-+		if (ret)
-+			goto err;
-+
-+		/*
-+		 * mtk_sdw_link_enabled() already checks dev_count, so a
-+		 * described controller with no peripherals in its
-+		 * acpi-scd-dev-list is skipped here too.
-+		 */
-+		if (!mtk_sdw_link_enabled(mst, i)) {
-+			dev_dbg(dev,
-+				"link %d: disabled or no devices, skipping bring-up\n",
-+				i);
-+			continue;
-+		}
-+
-+		core->regs = devm_platform_ioremap_resource(pdev, i);
-+		if (IS_ERR(core->regs)) {
-+			ret = PTR_ERR(core->regs);
-+			goto err;
-+		}
-+
-+		ret = devm_request_irq(dev, irq, mtk_sdw_core_irq, 0,
-+				       dev_name(dev), core);
-+		if (ret) {
-+			dev_err(dev, "IP%d: request_irq failed: %d\n", i, ret);
-+			goto err;
-+		}
-+
-+		ret = mtk_sdw_link_init(mst, i);
-+		if (ret)
-+			goto err;
-+	}
-+
-+	ret = mtk_sdw_register_dais(mst);
-+	if (ret) {
-+		dev_err(dev, "failed to register DAIs: %d\n", ret);
-+		goto err;
-+	}
-+
-+	for (i = 0; i < mst->num_links; i++)
-+		if (mtk_sdw_link_enabled(mst, i))
-+			enabled_links++;
-+
-+	dev_info(dev, "MediaTek SoundWire ready, %d link(s), %d DAI(s)\n",
-+		 enabled_links, mst->num_dais);
++	link->dev_count = count / 2;
 +
 +	return 0;
++}
 +
-+err:
-+	while (--i >= 0) {
-+		if (!mtk_sdw_link_enabled(mst, i))
-+			continue;
-+		mtk_sdw_link_deinit(mst, i);
-+	}
++static int mtk_sdw_parse_link_subprops(struct mtk_sdw *mst, int idx)
++{
++	struct fwnode_handle *node;
++	char key[48];
++	int ret;
 +
++	snprintf(key, sizeof(key), "acpi-scd-%d-subproperties", idx);
++	node = device_get_named_child_node(mst->dev, key);
++	if (!node)
++		return dev_err_probe(mst->dev, -ENODEV,
++				     "link %d: missing %s node\n", idx, key);
++
++	ret = mtk_sdw_parse_dp_allocation(mst, idx, node);
++	if (ret)
++		goto out;
++
++	ret = mtk_sdw_parse_dev_list(mst, idx, node);
++out:
++	fwnode_handle_put(node);
 +	return ret;
 +}
 +
-+static int mtk_sdw_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct mtk_sdw *mst;
-+	int i, ret;
++/* =======================================================================
++ * Per-IP bring-up
++ * =======================================================================
++ */
 +
-+	ret = mtk_sdw_probe_controller(pdev);
++static int mtk_sdw_link_init(struct mtk_sdw *mst, int idx)
++{
++	struct mtk_sdw_link *link = &mst->links[idx];
++	struct mtk_sdw_core *core = &link->core;
++	int ret;
++
++	link->ip_idx = idx;
++
++	core->dev = mst->dev;
++
++	core->bus.link_id  = idx;
++	core->bus.clk_stop_timeout = 20;
++	core->bus.prop.mclk_freq = SDW_DEFAULT_MCLK_CLK_FREQ;
++
++	ret = mtk_sdw_core_init(core);
++	if (ret)
++		return ret;
++
++	ret = sdw_bus_master_add(&core->bus, mst->dev, mst->dev->fwnode);
 +	if (ret) {
-+		dev_err(dev, "failed to probe_controller %d\n", ret);
++		dev_err(mst->dev, "IP%d: bus_master_add failed: %d\n",
++			idx, ret);
 +		return ret;
 +	}
 +
-+	mst = platform_get_drvdata(pdev);
++	mtk_sdw_enable_irq(core, true);
 +
-+	ret = mtk_sdw_register_machine(mst);
++	ret = mtk_sdw_core_hw_init(core);
 +	if (ret) {
-+		for (i = mst->num_links - 1; i >= 0; i--) {
-+			if (!mtk_sdw_link_enabled(mst, i))
-+				continue;
-+			mtk_sdw_link_deinit(mst, i);
-+		}
-+
++		mtk_sdw_enable_irq(core, false);
++		sdw_bus_master_delete(&core->bus);
 +		return ret;
++	}
++
++	dev_info(mst->dev, "IP%d: SoundWire bus ready\n", idx);
++	return 0;
++}
++
++static void mtk_sdw_link_deinit(struct mtk_sdw *mst, int idx)
++{
++	struct mtk_sdw_core *core = &mst->links[idx].core;
++
++	mtk_sdw_enable_irq(core, false);
++	sdw_bus_master_delete(&core->bus);
++}
++
++static void mtk_init_sdw_master(struct mtk_sdw *mst)
++{
++	int i;
++
++	mst->top.tzd_delay = 3;
++	mst->top.tzd_inverse = 0;
++	mst->top.phy_delay = 2;
++	mst->top.phy_double_delay = 0;
++	mst->num_links = MTK_SDW_CONTROLLER_NUM;
++
++	for (i = 0; i < MTK_SDW_CONTROLLER_NUM; i++)
++		mst->controller_en_list |= (1UL << i);
++}
++
++static int mtk_sdw_register_machine(struct mtk_sdw *mst)
++{
++	struct snd_soc_acpi_mach *mach;
++	int ret;
++
++	mach = mtk_sdw_machine_select(mst);
++	if (!mach) {
++		dev_info(mst->dev, "no card from this controller\n");
++		return 0;   /* no card from this controller; not an error */
++	}
++
++	mst->mach_dev = platform_device_register_data(mst->dev, mach->drv_name,
++						      PLATFORM_DEVID_NONE,
++						      mach, sizeof(*mach));
++	if (IS_ERR(mst->mach_dev)) {
++		dev_err(mst->dev, "failed to register machine %s\n",
++			mach->drv_name);
++		ret = PTR_ERR(mst->mach_dev);
++		mst->mach_dev = NULL;
++		return ret;
++	}
++
++	dev_info(mst->dev, "registered SoundWire machine %s\n", mach->drv_name);
++	return 0;
++}
++
++static int mtk_sdw_parse_acpi_scd_props(struct mtk_sdw *mst)
++{
++	struct device *dev = mst->dev;
++	u32 hw_ver = MTK_SDW_HW_VER_MT8901;
++	u32 controller_list;
++	u32 controller_en_list;
++
++	device_property_read_u32(dev, "acpi-scd-hw-ver", &hw_ver);
++	if (hw_ver >= MTK_SDW_HW_VER_MAX)
++		return dev_err_probe(dev, -EINVAL,
++				     "unknown acpi-scd-hw-ver %u\n", hw_ver);
++
++	mst->hw_ver = hw_ver;
++
++	/* Timing delays from ACPI _DSD. */
++	device_property_read_u32(dev, "acpi-scd-tzd-delay",
++				 &mst->top.tzd_delay);
++	device_property_read_u32(dev, "acpi-scd-phy-delay",
++				 &mst->top.phy_delay);
++	device_property_read_u32(dev, "acpi-scd-phy-double-delay",
++				 &mst->top.phy_double_delay);
++
++	if (mst->top.tzd_delay <= mst->top.phy_delay) {
++		dev_err(dev, "invalid delay, tzd %u - phy %u",
++			mst->top.tzd_delay, mst->top.phy_delay);
++		return -EINVAL;
++	}
++
++	/*
++	 * "acpi-scd-controller-list" is a bitmask of
++	 * which ones (bit N = controller N) actually have an
++	 * "acpi-scd-%d-subproperties" node to parse.
++	 */
++	mst->controller_list = GENMASK(MTK_SDW_CONTROLLER_NUM - 1, 0);
++	if (!device_property_read_u32(dev, "acpi-scd-controller-list",
++				      &controller_list)) {
++		if (!controller_list ||
++		    (controller_list & ~GENMASK(MTK_SDW_CONTROLLER_NUM - 1, 0)))
++			return dev_err_probe(dev, -EINVAL,
++					     "invalid acpi-scd-controller-list 0x%x\n",
++					     controller_list);
++
++		mst->controller_list = controller_list;
++	}
++
++	/*
++	 * "acpi-scd-controller-enable-list" is a separate bitmask (bit N =
++	 * controller N) of which of the described controllers above are
++	 * actually enabled for use.
++	 */
++	if (!device_property_read_u32(dev, "acpi-scd-controller-enable-list",
++				      &controller_en_list)) {
++		if (controller_en_list & ~GENMASK(MTK_SDW_CONTROLLER_NUM - 1, 0))
++			return dev_err_probe(dev, -EINVAL,
++					     "invalid acpi-scd-controller-enable-list 0x%x\n",
++					     controller_en_list);
++
++		mst->controller_en_list = controller_en_list;
 +	}
 +
 +	return 0;
 +}
-+
-+static void mtk_sdw_remove(struct platform_device *pdev)
-+{
-+	struct mtk_sdw *mst = platform_get_drvdata(pdev);
-+	int i;
-+
-+	if (mst->mach_dev)
-+		platform_device_unregister(mst->mach_dev);
-+	for (i = mst->num_links - 1; i >= 0; i--) {
-+		if (!mtk_sdw_link_enabled(mst, i))
-+			continue;
-+		mtk_sdw_link_deinit(mst, i);
-+	}
-+}
-+
-+static const struct acpi_device_id mtk_sdw_acpi_match[] = {
-+	{ "NVDA9100", 0 },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(acpi, mtk_sdw_acpi_match);
-+
-+static struct platform_driver mtk_sdw_driver = {
-+	.probe  = mtk_sdw_probe,
-+	.remove = mtk_sdw_remove,
-+	.driver = {
-+		.name             = "mtk-soundwire",
-+		.acpi_match_table = mtk_sdw_acpi_match,
-+	},
-+};
-+module_platform_driver(mtk_sdw_driver);
-+
-+MODULE_DESCRIPTION("MediaTek SoundWire master");
-+MODULE_AUTHOR("Trevor Wu <trevor.wu@mediatek.com>");
-+MODULE_LICENSE("GPL");
 diff --git a/drivers/soundwire/mediatek/mtk-sdw.h b/drivers/soundwire/mediatek/mtk-sdw.h
-index 7ccb3101d234..cf90b8b28fd0 100644
---- a/drivers/soundwire/mediatek/mtk-sdw.h
+new file mode 100644
+index 000000000000..447586abb78f
+--- /dev/null
 +++ b/drivers/soundwire/mediatek/mtk-sdw.h
-@@ -19,6 +19,8 @@ enum mtk_sdw_clk_domain {
- 
- #define SDW_DEFAULT_CH_PER_PDI 2
- 
-+#define MTK_SDW_AFE_HID "NVDA9022"
+@@ -0,0 +1,13 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * MediaTek SoundWire master driver header.
++ *
++ * Copyright (c) 2026 MediaTek Inc.
++ * Author: Trevor Wu <trevor.wu@mediatek.com>
++ */
++#ifndef __MTK_SDW_H
++#define __MTK_SDW_H
 +
- #define SDW_DEFAULT_MCLK_CLK_FREQ       (24576000)
- 
- struct mtk_sdw_dai {
++#define SDW_DEFAULT_MCLK_CLK_FREQ       (24576000)
++
++#endif /* __MTK_SDW_H */
 -- 
 2.45.2
 
