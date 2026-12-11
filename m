@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796987956;
-	b=gX1wUva7yLJ5hKjbTWa2G6A9ILKvOHS7PWo5scakgWvcVonKNN9sJyWywByI3ugDdqwv
-	 pfD5aYE40kYFq0CvweFSbvQVnq/IgXKRt64JsEDHzcQ0u0jgdrQFNVR4EjlxMNTPRgtlX
-	 k4en80aqNLbo1/yQGYcsgbokL33RPulyLa5oQOkN2ZwxByCVCeZ+sVKyvx+QonGWEf1mJ
-	 aNny+S2iwC3qZbbhBDpAsywzU6K8IKGbre0d0SNwimMQn3sxWi7D5b/ft4fq810ZSGgdS
-	 OKgfFeR5WvuaeYTig2Q2MB8Pi4TBe8yTHyfig2manrptnDEECRktTSy8Ix/AdlhD7pw==
+	b=3O+uYja3p3FENF/SwdO2eECetJchWrWhKXLGW3lQ5Rp8ItMChXKw+ltmzWDj6D06cv21
+	 TU8Icl7tcEnNyNvQ02m3qC5AvAwMuJ774TWkJZObh7PkFDTONjXhISkIngermQIq1XPNL
+	 5+ke6C4+LseWl74uM+FfIlytcVPepZSsZsbgMOFKMIKDf8dXI5FLHio1RGXIi4Nl4PAc7
+	 br9dHGl2n4kPlr0TA/gcGTKWPWEh4soYnkjCSe66k4vDewcEogURIbB0qAU/YI6cJgerJ
+	 IOGFeHIfIx5a8+/Ce6VW8FRQx+O615vdVMbPxdwcWj0LV5US6qYaE++A3GQyFOy44Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796987956;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=iVXQ6YK8L4o8G52boDzz2pdt/rmkbxbEKjYKRokQ1H4=;
-	b=q7QXa2ln7JikbpDkpC6h5zsqaSQF+GaAbe42Z8hJ2udCvZpUb8yhgCn9BKJxl/lAnGIu
-	 W3i8LEzigyGsXlr+ofNh9y9N872WBu6d9tQfkuU5sNXnCLMY/lArRo0oWdq2qr0BYfEco
-	 W+USLvItaDY4YnXATKWWM4C9MOQ5tirVX8QVfZJurZ0p1+foXHRG1ucYL8cUVNMT21KY0
-	 9nucB/quAo+3tPN8oEoyxlcUszeIUKWo9z0QTaPjmUYMdeSeQM/sE75/kQRrjOpksw0v7
-	 bkFPTfwaDbQetN95INxJau8CYD0p7JIfvtadYlybZOxvTeSuRUO2cB3LW5BJUhmg6xg==
+	bh=6JmDybhEMDl80K3XY3Xt6yFMj8+T0uxVDAgg1Qm/d2A=;
+	b=FIDQLCqXinHnjd+FsMBmr9aHMVVPijq/xTpu0ml9AKfd46UAoTuCN/PpN9/SLrPUi1Z9
+	 frraB3lQc2UB1jud0sg7fMKsCM9KLj2aMGoz2LUEkI421B/bcbA5wd8MMEvI7Ev4Unyzs
+	 v4pzMKIfadjKmxTGA2igpF6DShcYJCb4U61szEYvkPVvFmgXQzFy+Sgo6eUg/eb1UMVuX
+	 lOoKaHRJ1LmLBPbZT8xZcoS1R/fEzsDBY0HOdd2oGwEzxTeGQoAI/6DQ3INDC75UmJvtS
+	 7nQ18wEUUKo+IAHWMtds4ikInxMMixlCzgIetapuGXVY+DsgNwSuOcL+1Z4kvp3Q2MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alpha.franken.de;
 	spf=pass smtp.mailfrom=alpha.franken.de;
@@ -24,22 +24,22 @@ Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8EE5606A327;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8DBF606A31D;
 	Fri, 11 Dec 2026 11:19:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8EE5606A327
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8DBF606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
 Received: by elvis.franken.de (Postfix, from userid 10)
-	id BB914100451; Fri, 11 Dec 2026 12:19:05 +0100 (CET)
+	id BF7B410044A; Fri, 11 Dec 2026 12:19:05 +0100 (CET)
 Received: by alpha.franken.de (Postfix, from userid 1000)
-	id AC14EC0E24; Fri, 11 Dec 2026 12:05:04 +0100 (CET)
-Date: Fri, 11 Dec 2026 12:05:04 +0100
+	id B77C7C0EA5; Fri, 11 Dec 2026 12:10:36 +0100 (CET)
+Date: Fri, 11 Dec 2026 12:10:36 +0100
 From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: shyckless@gmail.com
+To: Orgad Shaneh <orgads@gmail.com>
 Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] MIPS: rtlx: Fix two error paths in rtlx_open()
-Message-ID: <axvY4ELtL6ofs_ws@alpha.franken.de>
-References: <20261121-rtlx-v1-0-bc05d6763ec1@gmail.com>
+Subject: Re: [PATCH RESEND] MIPS: OCTEON: program L2C_CTL on CNF71XX too
+Message-ID: <axvaLJrY3128RYS_@alpha.franken.de>
+References: <20261117163939.3727065-1-orgads@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,26 +51,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261121-rtlx-v1-0-bc05d6763ec1@gmail.com>
+In-Reply-To: <20261117163939.3727065-1-orgads@gmail.com>
 
-On Sat, Nov 21, 2026 at 03:33:00PM +0000, Suyuan Wang via B4 Relay wrote:
-> Two error paths in rtlx_open() leave state behind: a failed
-> rtlx_init() skips the in_open decrement, so the channel stays busy for
-> good, and a signal while waiting for the SP program leaves the stack
-> wait entry on the queue.
+On Tue, Nov 17, 2026 at 04:39:39PM +0000, Orgad Shaneh wrote:
+> Since commit bd978130307c ("MIPS: OCTEON: program L2C_CTL, not L2C_CFG,
+> on OCTEON II"), cvmx_helper_initialize_packet_io_global() writes L2C_CTL
+> instead of L2C_CFG, because L2C_CFG does not exist on OCTEON II and
+> writing it hangs a CN6335. The test is OCTEON_CN6XXX, which leaves the
+> CNF71XX - also an OCTEON II, as OCTEON_IS_OCTEON2() and the rest of this
+> file treat it - writing the register that commit says is not there.
 > 
-> Found with a static analysis tool and checked by hand. Compile tested
-> on mips (maltaaprp_defconfig, W=1); I don't have the hardware.
+> Use OCTEON_IS_OCTEON2(). OCTEON III (CN7XXX) still takes the L2C_CFG
+> path, as before: I have no such part and do not know which register it
+> wants.
 > 
+> Fixes: bd978130307c ("MIPS: OCTEON: program L2C_CTL, not L2C_CFG, on OCTEON II")
+> Signed-off-by: Orgad Shaneh <orgads@gmail.com>
 > ---
-> Suyuan Wang (2):
->       MIPS: rtlx: Drop in_open count when rtlx_init() fails
->       MIPS: rtlx: Call finish_wait() when rtlx_open() is interrupted
+> RESEND: bd978130307c is in v7.4-rc1 now; this still applies there
+> and to mips-next. No change but the Assisted-by tag, now dropped (an
+> LLM helped write this patch).
+> v1: https://lore.kernel.org/all/20261019034918.3805764-1-orgads@gmail.com/
 > 
->  arch/mips/kernel/rtlx.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
+> Found by the Sashiko review bot on the original series. By inspection
+> only: I have no CNF71XX board to test on.
+> 
+> diff --git a/arch/mips/cavium-octeon/executive/cvmx-helper.c b/arch/mips/cavium-octeon/executive/cvmx-helper.c
+> index 107b1be..c02448b 100644
+> --- a/arch/mips/cavium-octeon/executive/cvmx-helper.c
+> +++ b/arch/mips/cavium-octeon/executive/cvmx-helper.c
+> @@ -1028,7 +1028,7 @@ int cvmx_helper_initialize_packet_io_global(void)
+>  	 * to the cores. This avoids conditions where IO blocks might
+>  	 * be starved under very high L2 loads.
+>  	 */
+> -	if (OCTEON_IS_MODEL(OCTEON_CN6XXX)) {
+> +	if (OCTEON_IS_OCTEON2()) {
+>  		union cvmx_l2c_ctl l2c_ctl;
+>  
+>  		l2c_ctl.u64 = cvmx_read_csr(CVMX_L2C_CTL);
 
-series applied to mips-next
+applied to mips-next
 
 Thomas.
 
