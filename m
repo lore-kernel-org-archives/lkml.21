@@ -1,105 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796972803;
-	b=ApU63u5TFLd5NznfKaJVAc4clbt5zgp9XDS7Fy3yoDPpWGu/eZJGUm+m/wxZIomnSwNF
-	 Zy4pCGjPkq3FdrgSamzvGFxNxpIFRmIJkNTkQpLzQ4pe2BF7U1xTcoiYKS+ALctRlg5MZ
-	 bEC52TvyQ3W0yqwns/mVYnemuHQhn8xLsOJo5oTmFm4NFl2puB0DH1d7dXhs/fYbLMiif
-	 3yL+L1Jlumh7nKwMrRMph48Y7OQYZy4wLg45VGVi3Upo3lzt0JcsEhDaT6rT67t8gEVrv
-	 O9o52vh+qZDbOgQft8ESmrszaFTl28mD43LydHQHd2U3gbt3/a0vdAKyvU7rzsFe1Ow==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972803;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:CC:Subject:User-Agent:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=pG03NlRETWCFqYT2EmynPtATte2M0QgqhWkJ2S0/6Gg=;
-	b=eLwmSGKq6Xuw115INLsZX4fK8mSyqSWR0QwLMAmqb0c+tChzDikdsrXdQXQGwoNEIau/
-	 uwbi4RYZ5UwrxTLJIAUHpxH7DzkJmSHaOODBO/CeYpjdHkkdbwZl1izlCVJdMpns+5ODy
-	 mxjt5p5jPNI+GfZ0jV3FfgWNebzPSre5Czid1wNgGh7GzeXknZSUZNIRhSXG/pew3O4rv
-	 9ky7h1GUZxqxYwFHy6lKfH9AOHORsNAP63ywcfH5/coh5tsdsUOIzc+QI2U6Y3XJOfOlB
-	 SKfTo9Jy4H0pyUjfzoz68KJaY6L70oXkCUjXx2VTRpZUEqC+hC996bY9xviOhbFy1cA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s5aVZVmH;
-	arc=none smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796972794;
+	b=NqNpXFjygtcUvwJKDvO6yvRbH/sbZDLeloyXTj+ACwq9E967yyEJfIuvvn16tXeio/iv
+	 Gb6kBGFNvF9Nbpd4/sGcc7gNUoS7BeQKZj9W+lAh+4SHu5+UDIeWR8RVVOmaI6QjkKyo6
+	 mu/k0INxmQ1JobVBZtOATRN9x30Kfmx0SeXgAmjDlQkzqnF4SiFcAG8TAoT573GWlSEsB
+	 2o+212iqES5V46LhLvrdwcMUWyjxk7n5tl3RiLxOXL1pSOLbBysbj4Pui62pjmShHXDE1
+	 Qjowf3kc7+Uk1QzC4YQYjhW6Ehf2rB0bshnCOQ7bXxZp2JO62/stGEeh4TapQODzLeA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972794;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=cFN2TafXQJBDuuVCQ8s5xYewSR1ObLeN4JVGyxg4Umc=;
+	b=NUnbT8TE1cmRUXZ8HkPaE/9jDcDM6ZnyWlF+7NlT6Ef+TdUiA+AQtzH+UshGR/J8SgTG
+	 xUS7iVvTk7stMEp+y5CXrZY4tLq8HtVnrUy4dblaUE2DN8N5/9NusGoCRD3jsc5M5JfMQ
+	 Etb1Agm/MHTM9vBvZm8U/FYZviZBzl/Hm7bqtV6akmzBqC88f98O4bXnr7vpFv5W4Z7NU
+	 pXU93YJ4Nke0Li9e+f5BACDiM2cxCJF1okB1zQZNIGwKiyXfs7vw6vAu85X74VYYnrvVd
+	 Exg2b4lmzmcAy0SDnBnPz6XBON75xcWSgRMpedPPuE0zf0Ocswox3P3Ewa9dcvkWQsA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXE1rINj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 706CF6076689;
+	Fri, 11 Dec 2026 07:06:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXE1rINj
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796972794;
+	b=gwZb7s0BKcHvNOjz2GbBac0kBd7IiqgzpG2E0aApukrZRoYoAp//MQA5RygCIc7DfOKC
+	 IIFGvIx7Pqlt3J0Y+tKF1MwQCswbMyNAxQqXhgWjRHb3IuOMj4YPgX638PuV6VFM5P0g5
+	 w7hCth70ViySD7IiGfKJ9zgCLNP1OAcwCbz9MnwkyQcghxL5NwrfcHyRKaLmOphz8VxU2
+	 YjMYJ+UCmD2fHWVbIHUMOo/GNpIUnX8rP6CpEisYny18AJ8NFe2yAFmsNf94I5PM+0fJM
+	 Aez6D+Ny3Q5/13kkWE1DyeV2hSlALgn9m3cIowuFYG7gKoqneqXgueOyedYSkwrt8Vw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796972794;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=cFN2TafXQJBDuuVCQ8s5xYewSR1ObLeN4JVGyxg4Umc=;
+	b=Na63Ru7eUIhK/ZqqMsVuRZ59ya5G3UsBZsyrpuqeQ5Q3cC0j/PunZ1Br6JiJ/cZ7Wu2G
+	 YyQcwGPl06pvF5QstjD6UBA8k0g34mOqG2P7nwU0h/nRjiqEQIpoDGeCWKV7b3RjV1pG1
+	 a9az7TqW2Me4yfY79URejJb3pRcEvps88kkHHVNWbqvzbcF28wFif7BR2sFWVuS6vP0Cj
+	 SCHaR6MmpRY5zlqOvDvcpn7euFjlY7dNingGzBXWD4P7x1QZB46uY1qS0SUIojhFLaeDW
+	 IWOU3qJBQYCuI8EkyVV8Eaiwcewe5c1GAhjKUvy0xesAbWRsp1+XQlkUA995EXl1boA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D669060A3807
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:06:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D669060A3807
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s5aVZVmH
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so399197a12.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:06:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796972800; x=1797577600; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id
-         :references:in-reply-to:user-agent:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=pG03NlRETWCFqYT2EmynPtATte2M0QgqhWkJ2S0/6Gg=;
-        b=s5aVZVmHdrX6iU3q5iYERnycC8SqquynxsYbo1LHGOzYFH/XvFXyeh9PW4sH4wMpEa
-         qSFHeeOwMLgBQJfarkKcoTu22+QNZM1vAcLQOZQ+/QtMaIHP5cDT7LWjcvUV/hef87kI
-         zHT19lA3gMaEIQa9rUih3IrVM2gimb4QAWXwFfcdCOWQzz7t9alpV7hRCAnYtB9elObL
-         x9YCMODVxekvtFLK3ef6tY33jJm7iFCssQG/1jZEavhdwuhztV+VBD88o+cbGO49Zd7N
-         YbRFTarIsaGWn0dYn7lPxGudvXq9UH5Th0Noepr9x5ULtJhRlVyfzl4oyoOnu7tQvD2x
-         Z62g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796972800; x=1797577600;
-        h=content-transfer-encoding:content-type:mime-version:message-id
-         :references:in-reply-to:user-agent:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pG03NlRETWCFqYT2EmynPtATte2M0QgqhWkJ2S0/6Gg=;
-        b=d1DokmOV5p/gqlwvgWJNfbEmV124YrsGQoPupEQO1JkN9/U4nZspziRPUD3wJwSipF
-         RU1BGkqAANi1iNG6+LLAQkUZZVO4jeZmOY8dufx76O4VDRBohWGmpIEUuq/pE8aQAyI9
-         6opv2gRvswOt1vJKsvzDDiNLNbOc/rJYNGTyw0gFJ9jLr5ucyuRLHr0m1K43TeZ0GW90
-         HgMTsEE6Z4gaoVNreu0uMGabGWAgwydKMAD4lD9obQ9bLo8vtP3E6nJfTn1KPljT3x7n
-         8S4eq9fMy0ioYiKNguSufDZlkaIr+61EHC+/geE313UbJzggXXXmCNxAmMtTxEe+Wy8p
-         MvYg==
-X-Forwarded-Encrypted: i=1; AL+hErHmgzq1PCanIO27DtT5EL4hFNNiwvpIdIJNiiEpgOa/CHmISJm4nHIFyPvNN/KWHevxixotY1XlLyo953w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGZCDJiisLhjvnDnzN55jZ8Sw31G8a77pjnIw+1K8DWhzI4fiBj
-	7/W3MVWc+e0GsvUn+EzNDs7kgaIarGDSeFA1/GHFwRg57pzvtwdmXUyO
-X-Gm-Gg: AZFdTZczVaA3K2+0XSNYBj6Lp8mMmVbEgrPixGg+c7Q4945EkLk0XxzOaAwUxsnV9FS
-	wH1Uh0tS+gcreD1kqvpi3ESTHstQuhogUL3Pb4f/MMvgcrWOFcfc1AJRR8YRRWYckQdhS95c/k1
-	zDhxURAfHQG78ZjZjOhvkj7Si/eV3AXKoWLJ6HOI2Fvkbn4p4NbvArk07DrMI+V8DM7EpXwJvLP
-	XhTahr9kfiJNmY61wAJiMFDNQPBeSzuwwa6nkToB/GlXTZmzyu7qVwaadYVpN46lOCiX5z9tOAG
-	bhHPLV0chGbouaJSBuk6ncirQ2tr0KAuEzVYH5rGbjUUXcSdYKbC/TfWavwg9GqckuVCAOPOY+6
-	HSGTz4zlkuzwgRj65y9ZNE+iNUGXMZ8wMJH3EsWsPv3ABDF9xxKG3oJjZbIRSXk6NB5p8RZMaat
-	9wo4FG0i9b9z6WOSasA8HXfpRe6hYKa38YDnDL/3lfRcOU9+0brMBC/5waKWq/2cSI6javdXDC0
-	/NW1G71hUjSJYurwcqeHsJspkayMHH4g8JzWv5gklEyiv3pSmUxdbsIE+vDjBcPP2dBvBGFR93F
-	XLdPM9HHWK0H8f3tRMSoyy5bK/NrYXNdl4iFGE1Wnki5FSxgPfF4whzrQVeMShiWmN/HOdyH0jA
-	h/Qwes/taFA0WFUsvvx+gQN7KKX/1nQ==
-X-Received: by 2002:aa7:cf94:0:b0:6ba:eaf2:159e with SMTP id 4fb4d7f45d1cf-6c16b73d318mr691443a12.18.1796972800041;
-        Thu, 10 Dec 2026 23:06:40 -0800 (PST)
-Received: from ehlo.thunderbird.net ([178.137.180.187])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c16046aec5sm467098a12.18.2026.12.10.23.06.38
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 23:06:39 -0800 (PST)
-Date: Fri, 11 Dec 2026 09:05:01 +0200
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-To: Mikko Perttunen <mperttunen@nvidia.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Thierry Reding <thierry.reding@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>, devicetree@vger.kernel.org
-CC: dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v10_09/12=5D_drm/tegra=3A_Convert_to_u?=
- =?US-ASCII?Q?se_atomic_versions_of_drm=5Fencoder=5Fhelper=5Ffuncs?=
-User-Agent: K-9 Mail for Android
-In-Reply-To: <JNEgvVSgTkqca7_ZOv4RrQ@nvidia.com>
-References: <20261208124141.181932-1-clamor95@gmail.com> <20261208124141.181932-10-clamor95@gmail.com> <JNEgvVSgTkqca7_ZOv4RrQ@nvidia.com>
-Message-ID: <B1EC40F0-39C3-45EA-A957-B9DF134F58FC@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id AD2D41F01559;
+	Fri, 11 Dec 2026 07:06:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796972793;
+	bh=cFN2TafXQJBDuuVCQ8s5xYewSR1ObLeN4JVGyxg4Umc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=hXE1rINjil37njKBdfxvv6BUR5YjjHKgekBgySsuM3AZ7Mmkzy7/lnBaIysQxdtRc
+	 J1FoFOAb1hsS+a2E6K684TtlnP9yW/PncS/PCk3C2OMTIiOjCnrChfhS1NgPskX9XS
+	 hx3IYJHjXGHkA85HKmvZm5ZMzrdMnAuC9rpqIfKdKTLoeTzBMReGhAhe9MuzRyanmy
+	 ruIlel+QVgC8fMInhOIQCyRlWeutjyxy+Xn5WpxQy12JkuoD240wYJMt5CYZn5qeLd
+	 5GM5Ajbz4pn83LxxrWPjVfi9Wu/GnYWsJENWVtWmxewK7ehhX8Fb9F9XcfBx+c4f8N
+	 TZsYQimxmz2UA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 24C92526C7;
+	Fri, 11 Dec 2026 07:05:34 +0000 (UTC)
+From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
+Date: Fri, 11 Dec 2026 02:05:48 -0500
+Subject: [PATCH v7 62/65] selftests/dax: test private kmem devices and
+ services
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,521 +83,707 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-private-numa-nodes-v7-62-1be29f58c80f@gourry.net>
+References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
+To: Yury Norov <yury.norov@gmail.com>, 
+ Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+ Harry Yoo <harry@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, Gregory Price <gourry@gourry.net>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+ Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Juri Lelli <juri.lelli@redhat.com>, 
+ Vincent Guittot <vincent.guittot@linaro.org>, 
+ Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
+ K Prateek Nayak <kprateek.nayak@amd.com>, Kees Cook <kees@kernel.org>, 
+ Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Kairui Song <kasong@tencent.com>, 
+ Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ David Rientjes <rientjes@google.com>, Len Brown <lenb@kernel.org>, 
+ Pavel Machek <pavel@kernel.org>, Nico Pache <nico.pache@linux.dev>, 
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Kiryl Shutsemau <kas@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
+ Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+ Chris Li <chrisl@kernel.org>, Kemeng Shi <shikemeng@huaweicloud.com>, 
+ Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
+ Waiman Long <longman@redhat.com>, Ridong Chen <ridong.chen@linux.dev>, 
+ Tejun Heo <tj@kernel.org>, 
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+ Dave Chinner <david@fromorbit.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org, 
+ driver-core@lists.linux.dev, damon@lists.linux.dev, 
+ linux-pm@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
+ linux-kselftest@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=20095;
+ i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
+ bh=ArfNvFi0oY7KXUkyVc39hmK1xWQuHrZALmC7DqaPPiQ=;
+ b=mqTcPGyNBdGeuL0wt3uoPH4GFCtMkX8IPy6ZS+Ho0rfZtnwH9SjcBkNXMtDPFYnBSVXnlC6XT
+ 5xZ5ixGjRQlD8pQCZYGS1r/77eEvvpvdrJju2RsCK5hLdwn9uHZy+//
+X-Developer-Key: i=gourry@gourry.net; a=ed25519;
+ pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
+X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
+ auth_id=1586
+X-Original-From: "Gregory Price (Meta)" <gourry@gourry.net>
+Reply-To: gourry@gourry.net
+Content-Transfer-Encoding: 7bit
 
-11 =D0=B3=D1=80=D1=83=D0=B4=D0=BD=D1=8F 2026=E2=80=AF=D1=80=2E 08:27:03 GMT=
-+02:00, Mikko Perttunen <mperttunen@nvidia=2Ecom> =D0=BF=D0=B8=D1=88=D0=B5:
->On Tuesday, December 8, 2026 9:41=E2=80=AFPM Svyatoslav Ryhel wrote:
->> Switch to using the atomic versions of the enable() and disable()
->> operations=2E
->>=20
->> This is required for RGB to acquire the next bridge state via atomic st=
-ate
->> access, which is not possible with the non-atomic functions=2E DSI, HDM=
-I,
->> and SOR are also converted for consistency=2E
->>=20
->> Signed-off-by: Svyatoslav Ryhel <clamor95@gmail=2Ecom>
->> ---
->>  drivers/gpu/drm/tegra/dsi=2Ec  | 55 +++++++++++++++++++++++---------
->>  drivers/gpu/drm/tegra/hdmi=2Ec | 31 ++++++++++++++----
->>  drivers/gpu/drm/tegra/rgb=2Ec  | 23 +++++++++----
->>  drivers/gpu/drm/tegra/sor=2Ec  | 62 ++++++++++++++++++++++++++--------=
---
->>  4 files changed, 127 insertions(+), 44 deletions(-)
->>=20
->> diff --git a/drivers/gpu/drm/tegra/dsi=2Ec b/drivers/gpu/drm/tegra/dsi=
-=2Ec
->> index 6d6adc485e51e=2E=2E7189180307014 100644
->> --- a/drivers/gpu/drm/tegra/dsi=2Ec
->> +++ b/drivers/gpu/drm/tegra/dsi=2Ec
->> @@ -108,9 +108,16 @@ static inline struct tegra_dsi *to_dsi(struct tegr=
-a_output *output)
->>  	return container_of(output, struct tegra_dsi, output);
->>  }
->> =20
->> -static struct tegra_dsi_state *tegra_dsi_get_state(struct tegra_dsi *d=
-si)
->> +static struct tegra_dsi_state *
->> +tegra_dsi_get_state(struct tegra_dsi *dsi, struct drm_atomic_commit *s=
-tate)
->>  {
->> -	return to_dsi_state(dsi->output=2Econnector=2Estate);
->> +	struct drm_connector_state *conn_state;
->> +
->> +	conn_state =3D drm_atomic_get_new_connector_state(state, &dsi->output=
-=2Econnector);
->> +	if (!conn_state)
->> +		return NULL;
->> +
->> +	return to_dsi_state(conn_state);
->>  }
->
->tegra_dsi_get_state can be removed, tegra_dsi_encoder_enable already has=
-=20
->conn_state so it can just call to_dsi_state(conn_state) to get the=20
->struct tegra_dsi_state *=2E
->
->> =20
->>  static inline u32 tegra_dsi_readl(struct tegra_dsi *dsi, unsigned int =
-offset)
->> @@ -486,7 +493,8 @@ static unsigned int tegra_dsi_get_lanes(struct tegr=
-a_dsi *dsi)
->>  }
->> =20
->>  static void tegra_dsi_configure(struct tegra_dsi *dsi, unsigned int pi=
-pe,
->> -				const struct drm_display_mode *mode)
->> +				const struct drm_display_mode *mode,
->> +				struct drm_atomic_commit *comm_state)
->
->This can just take a struct tegra_dsi_state * instead of comm_state and=
-=20
->then converting it=2E
->
->>  {
->>  	unsigned int hact, hsw, hbp, hfp, i, mul, div;
->>  	struct tegra_dsi_state *state;
->> @@ -495,9 +503,9 @@ static void tegra_dsi_configure(struct tegra_dsi *d=
-si, unsigned int pipe,
->> =20
->>  	/* XXX: pass in state into this function? */
->
->This comment can then be removed
->
->>  	if (dsi->master)
->> -		state =3D tegra_dsi_get_state(dsi->master);
->> +		state =3D tegra_dsi_get_state(dsi->master, comm_state);
->>  	else
->> -		state =3D tegra_dsi_get_state(dsi);
->> +		state =3D tegra_dsi_get_state(dsi, comm_state);
->
->This code is currently explicitly fetching the master's DSI state if=20
->we're configuring the slave (which happens recursively by this function=
-=20
->calling itself below)=2E Therefore if we pass in the struct=20
->tegra_dsi_state * directly to this function, we can just get rid of this=
-=20
->if-else and use the passed-in state=2E
->
+From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-Oh, you are right=2E Tbh this place was a bit obscure to me, thank you for=
- clarification=2E However, in case this is the only place which should be a=
-djusted and it does not cause functional regressions, may I submit it as a =
-follow up?
+Test dax/kmem private mode on a device-dax instance:
+  - the private attribute across memory hotplug: private memory joins
+    has_private_memory, the mode changes only while unplugged, and
+    online common memory cannot become private. MemTotal grows when the
+    device's memory is onlined common, not when it is onlined private.
+  - services on the private node: kswapd and kcompactd run,
+    nodeN/reclaim and nodeN/compact are accepted, and HugeTLB pool
+    growth stays off the node. The per-node pool test first checks that
+    the same device grows the pool in common mode, and skips otherwise.
 
->> =20
->>  	mul =3D state->mul;
->>  	div =3D state->div;
->> @@ -620,7 +628,7 @@ static void tegra_dsi_configure(struct tegra_dsi *d=
-si, unsigned int pipe,
->>  	tegra_dsi_writel(dsi, value, DSI_SOL_DELAY);
->> =20
->>  	if (dsi->slave) {
->> -		tegra_dsi_configure(dsi->slave, pipe, mode);
->> +		tegra_dsi_configure(dsi->slave, pipe, mode, comm_state);
->> =20
->>  		/*
->>  		 * TODO: Support modes other than symmetrical left-right
->> @@ -855,14 +863,21 @@ static void tegra_dsi_unprepare(struct tegra_dsi =
-*dsi)
->>  		dev_err(dsi->dev, "failed to suspend: %d\n", err);
->>  }
->> =20
->> -static void tegra_dsi_encoder_disable(struct drm_encoder *encoder)
->> +static void tegra_dsi_encoder_disable(struct drm_encoder *encoder,
->> +				      struct drm_atomic_commit *comm_state)
->>  {
->>  	struct tegra_output *output =3D encoder_to_output(encoder);
->> -	struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
->>  	struct tegra_dsi *dsi =3D to_dsi(output);
->> +	struct drm_connector_state *conn_state;
->> +	struct drm_connector *connector;
->> +	struct tegra_dc *dc;
->>  	u32 value;
->>  	int err;
->> =20
->> +	connector =3D drm_atomic_get_old_connector_for_encoder(comm_state, en=
-coder);
->> +	conn_state =3D drm_atomic_get_old_connector_state(comm_state, connect=
-or);
->> +	dc =3D to_tegra_dc(conn_state->crtc);
->> +
->>  	if (output->panel)
->>  		drm_panel_disable(output->panel);
->> =20
->> @@ -919,16 +934,26 @@ static int tegra_dsi_prepare(struct tegra_dsi *ds=
-i)
->>  	return 0;
->>  }
->> =20
->> -static void tegra_dsi_encoder_enable(struct drm_encoder *encoder)
->> +static void tegra_dsi_encoder_enable(struct drm_encoder *encoder,
->> +				     struct drm_atomic_commit *comm_state)
->>  {
->> -	struct drm_display_mode *mode =3D &encoder->crtc->state->adjusted_mod=
-e;
->>  	struct tegra_output *output =3D encoder_to_output(encoder);
->> -	struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
->>  	struct tegra_dsi *dsi =3D to_dsi(output);
->> +	struct drm_connector_state *conn_state;
->> +	struct drm_crtc_state *crtc_state;
->> +	struct drm_connector *connector;
->>  	struct tegra_dsi_state *state;
->> +	struct drm_display_mode *mode;
->> +	struct tegra_dc *dc;
->>  	u32 value;
->>  	int err;
->> =20
->> +	connector =3D drm_atomic_get_new_connector_for_encoder(comm_state, en=
-coder);
->> +	conn_state =3D drm_atomic_get_new_connector_state(comm_state, connect=
-or);
->> +	crtc_state =3D drm_atomic_get_new_crtc_state(comm_state, conn_state->=
-crtc);
->> +	dc =3D to_tegra_dc(conn_state->crtc);
->> +	mode =3D &crtc_state->adjusted_mode;
->> +
->>  	err =3D tegra_dsi_prepare(dsi);
->>  	if (err < 0) {
->>  		dev_err(dsi->dev, "failed to prepare: %d\n", err);
->> @@ -944,7 +969,7 @@ static void tegra_dsi_encoder_enable(struct drm_enc=
-oder *encoder)
->>  	if (value & DSI_POWER_CONTROL_ENABLE)
->>  		tegra_dsi_disable(dsi);
->> =20
->> -	state =3D tegra_dsi_get_state(dsi);
->> +	state =3D tegra_dsi_get_state(dsi, comm_state);
->> =20
->>  	tegra_dsi_set_timeout(dsi, state->bclk, state->vrefresh);
->> =20
->> @@ -957,7 +982,7 @@ static void tegra_dsi_encoder_enable(struct drm_enc=
-oder *encoder)
->>  	if (output->panel)
->>  		drm_panel_prepare(output->panel);
->> =20
->> -	tegra_dsi_configure(dsi, dc->pipe, mode);
->> +	tegra_dsi_configure(dsi, dc->pipe, mode, comm_state);
->> =20
->>  	/* enable display controller */
->>  	value =3D tegra_dc_readl(dc, DC_DISP_DISP_WIN_OPTIONS);
->> @@ -1059,8 +1084,8 @@ static const struct drm_encoder_funcs tegra_dsi_e=
-ncoder_funcs =3D {
->>  };
->> =20
->>  static const struct drm_encoder_helper_funcs tegra_dsi_encoder_helper_=
-funcs =3D {
->> -	=2Edisable =3D tegra_dsi_encoder_disable,
->> -	=2Eenable =3D tegra_dsi_encoder_enable,
->> +	=2Eatomic_disable =3D tegra_dsi_encoder_disable,
->> +	=2Eatomic_enable =3D tegra_dsi_encoder_enable,
->>  	=2Eatomic_check =3D tegra_dsi_encoder_atomic_check,
->>  };
->> =20
->> diff --git a/drivers/gpu/drm/tegra/hdmi=2Ec b/drivers/gpu/drm/tegra/hdm=
-i=2Ec
->> index e8c4347f09e69=2E=2E51f387c7efabd 100644
->> --- a/drivers/gpu/drm/tegra/hdmi=2Ec
->> +++ b/drivers/gpu/drm/tegra/hdmi=2Ec
->> @@ -1166,14 +1166,21 @@ tegra_hdmi_connector_helper_funcs =3D {
->>  	=2Emode_valid =3D tegra_hdmi_connector_mode_valid,
->>  };
->> =20
->> -static void tegra_hdmi_encoder_disable(struct drm_encoder *encoder)
->> +static void tegra_hdmi_encoder_disable(struct drm_encoder *encoder,
->> +				       struct drm_atomic_commit *comm_state)
->>  {
->>  	struct tegra_output *output =3D encoder_to_output(encoder);
->> -	struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
->>  	struct tegra_hdmi *hdmi =3D to_hdmi(output);
->> +	struct drm_connector_state *conn_state;
->> +	struct drm_connector *connector;
->> +	struct tegra_dc *dc;
->>  	u32 value;
->>  	int err;
->> =20
->> +	connector =3D drm_atomic_get_old_connector_for_encoder(comm_state, en=
-coder);
->> +	conn_state =3D drm_atomic_get_old_connector_state(comm_state, connect=
-or);
->> +	dc =3D to_tegra_dc(conn_state->crtc);
->> +
->>  	tegra_hdmi_audio_lock(hdmi);
->> =20
->>  	/*
->> @@ -1209,18 +1216,28 @@ static void tegra_hdmi_encoder_disable(struct d=
-rm_encoder *encoder)
->>  		dev_err(hdmi->dev, "failed to suspend: %d\n", err);
->>  }
->> =20
->> -static void tegra_hdmi_encoder_enable(struct drm_encoder *encoder)
->> +static void tegra_hdmi_encoder_enable(struct drm_encoder *encoder,
->> +				      struct drm_atomic_commit *comm_state)
->>  {
->> -	struct drm_display_mode *mode =3D &encoder->crtc->state->adjusted_mod=
-e;
->>  	unsigned int h_sync_width, h_front_porch, h_back_porch, i, rekey;
->>  	struct tegra_output *output =3D encoder_to_output(encoder);
->> -	struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
->>  	struct tegra_hdmi *hdmi =3D to_hdmi(output);
->> +	struct drm_connector_state *conn_state;
->> +	struct drm_crtc_state *crtc_state;
->>  	unsigned int pulse_start, div82;
->> +	struct drm_connector *connector;
->> +	struct drm_display_mode *mode;
->> +	struct tegra_dc *dc;
->>  	int retries =3D 1000;
->>  	u32 value;
->>  	int err;
->> =20
->> +	connector =3D drm_atomic_get_new_connector_for_encoder(comm_state, en=
-coder);
->> +	conn_state =3D drm_atomic_get_new_connector_state(comm_state, connect=
-or);
->> +	crtc_state =3D drm_atomic_get_new_crtc_state(comm_state, conn_state->=
-crtc);
->> +	dc =3D to_tegra_dc(conn_state->crtc);
->> +	mode =3D &crtc_state->adjusted_mode;
->> +
->>  	err =3D host1x_client_resume(&hdmi->client);
->>  	if (err < 0) {
->>  		dev_err(hdmi->dev, "failed to resume: %d\n", err);
->> @@ -1460,8 +1477,8 @@ tegra_hdmi_encoder_atomic_check(struct drm_encode=
-r *encoder,
->>  }
->> =20
->>  static const struct drm_encoder_helper_funcs tegra_hdmi_encoder_helper=
-_funcs =3D {
->> -	=2Edisable =3D tegra_hdmi_encoder_disable,
->> -	=2Eenable =3D tegra_hdmi_encoder_enable,
->> +	=2Eatomic_disable =3D tegra_hdmi_encoder_disable,
->> +	=2Eatomic_enable =3D tegra_hdmi_encoder_enable,
->>  	=2Eatomic_check =3D tegra_hdmi_encoder_atomic_check,
->>  };
->> =20
->> diff --git a/drivers/gpu/drm/tegra/rgb=2Ec b/drivers/gpu/drm/tegra/rgb=
-=2Ec
->> index 227a178f761bd=2E=2Ed48d498068ac8 100644
->> --- a/drivers/gpu/drm/tegra/rgb=2Ec
->> +++ b/drivers/gpu/drm/tegra/rgb=2Ec
->> @@ -90,7 +90,8 @@ static void tegra_dc_write_regs(struct tegra_dc *dc,
->>  		tegra_dc_writel(dc, table[i]=2Evalue, table[i]=2Eoffset);
->>  }
->> =20
->> -static void tegra_rgb_encoder_disable(struct drm_encoder *encoder)
->> +static void tegra_rgb_encoder_disable(struct drm_encoder *encoder,
->> +				      struct drm_atomic_commit *state)
->>  {
->>  	struct tegra_output *output =3D encoder_to_output(encoder);
->>  	struct tegra_rgb *rgb =3D to_rgb(output);
->> @@ -99,12 +100,22 @@ static void tegra_rgb_encoder_disable(struct drm_e=
-ncoder *encoder)
->>  	tegra_dc_commit(rgb->dc);
->>  }
->> =20
->> -static void tegra_rgb_encoder_enable(struct drm_encoder *encoder)
->> +static void tegra_rgb_encoder_enable(struct drm_encoder *encoder,
->> +				     struct drm_atomic_commit *state)
->>  {
->> -	struct drm_display_mode *mode =3D &encoder->crtc->state->adjusted_mod=
-e;
->>  	struct tegra_output *output =3D encoder_to_output(encoder);
->>  	struct tegra_rgb *rgb =3D to_rgb(output);
->> -	u32 value;
->> +	struct drm_connector_state *conn_state;
->> +	struct drm_crtc_state *crtc_state;
->> +	struct drm_connector *connector;
->> +	struct drm_display_mode *mode;
->> +	u32 bus_flags, value;
->> +
->> +	/* Get mode flags */
->> +	connector =3D drm_atomic_get_new_connector_for_encoder(state, encoder=
-);
->> +	conn_state =3D drm_atomic_get_new_connector_state(state, connector);
->> +	crtc_state =3D drm_atomic_get_new_crtc_state(state, conn_state->crtc)=
-;
->> +	mode =3D &crtc_state->adjusted_mode;
->> =20
->>  	tegra_dc_write_regs(rgb->dc, rgb_enable, ARRAY_SIZE(rgb_enable));
->> =20
->> @@ -201,8 +212,8 @@ static const struct drm_encoder_funcs tegra_rgb_enc=
-oder_funcs =3D {
->>  };
->> =20
->>  static const struct drm_encoder_helper_funcs tegra_rgb_encoder_helper_=
-funcs =3D {
->> -	=2Edisable =3D tegra_rgb_encoder_disable,
->> -	=2Eenable =3D tegra_rgb_encoder_enable,
->> +	=2Eatomic_disable =3D tegra_rgb_encoder_disable,
->> +	=2Eatomic_enable =3D tegra_rgb_encoder_enable,
->>  	=2Eatomic_check =3D tegra_rgb_encoder_atomic_check,
->>  };
->> =20
->> diff --git a/drivers/gpu/drm/tegra/sor=2Ec b/drivers/gpu/drm/tegra/sor=
-=2Ec
->> index ebac9068b670f=2E=2E8a4d5e30ea286 100644
->> --- a/drivers/gpu/drm/tegra/sor=2Ec
->> +++ b/drivers/gpu/drm/tegra/sor=2Ec
->> @@ -2203,14 +2203,21 @@ static void tegra_sor_hdmi_scdc_start(struct te=
-gra_sor *sor)
->>  	}
->>  }
->> =20
->> -static void tegra_sor_hdmi_disable(struct drm_encoder *encoder)
->> +static void tegra_sor_hdmi_disable(struct drm_encoder *encoder,
->> +				   struct drm_atomic_commit *comm_state)
->>  {
->>  	struct tegra_output *output =3D encoder_to_output(encoder);
->> -	struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
->>  	struct tegra_sor *sor =3D to_sor(output);
->> +	struct drm_connector_state *conn_state;
->> +	struct drm_connector *connector;
->> +	struct tegra_dc *dc;
->>  	u32 value;
->>  	int err;
->> =20
->> +	connector =3D drm_atomic_get_old_connector_for_encoder(comm_state, en=
-coder);
->> +	conn_state =3D drm_atomic_get_old_connector_state(comm_state, connect=
-or);
->> +	dc =3D to_tegra_dc(conn_state->crtc);
->> +
->>  	tegra_sor_audio_unprepare(sor);
->>  	tegra_sor_hdmi_scdc_stop(sor);
->> =20
->> @@ -2244,22 +2251,30 @@ static void tegra_sor_hdmi_disable(struct drm_e=
-ncoder *encoder)
->>  	host1x_client_suspend(&sor->client);
->>  }
->> =20
->> -static void tegra_sor_hdmi_enable(struct drm_encoder *encoder)
->> +static void tegra_sor_hdmi_enable(struct drm_encoder *encoder,
->> +				  struct drm_atomic_commit *comm_state)
->>  {
->>  	struct tegra_output *output =3D encoder_to_output(encoder);
->>  	unsigned int h_ref_to_sync =3D 1, pulse_start, max_ac;
->> -	struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
->>  	struct tegra_sor_hdmi_settings *settings;
->> +	struct drm_connector_state *conn_state;
->>  	struct tegra_sor *sor =3D to_sor(output);
->> +	struct drm_crtc_state *crtc_state;
->> +	struct drm_connector *connector;
->>  	struct tegra_sor_state *state;
->>  	struct drm_display_mode *mode;
->> +	struct tegra_dc *dc;
->>  	unsigned long rate, pclk;
->>  	unsigned int div, i;
->>  	u32 value;
->>  	int err;
->> =20
->> -	state =3D to_sor_state(output->connector=2Estate);
->> -	mode =3D &encoder->crtc->state->adjusted_mode;
->> +	connector =3D drm_atomic_get_new_connector_for_encoder(comm_state, en=
-coder);
->> +	conn_state =3D drm_atomic_get_new_connector_state(comm_state, connect=
-or);
->> +	crtc_state =3D drm_atomic_get_new_crtc_state(comm_state, conn_state->=
-crtc);
->> +	dc =3D to_tegra_dc(conn_state->crtc);
->> +	state =3D to_sor_state(conn_state);
->> +	mode =3D &crtc_state->adjusted_mode;
->>  	pclk =3D mode->clock * 1000;
->> =20
->>  	err =3D host1x_client_resume(&sor->client);
->> @@ -2657,19 +2672,26 @@ static void tegra_sor_hdmi_enable(struct drm_en=
-coder *encoder)
->>  }
->> =20
->>  static const struct drm_encoder_helper_funcs tegra_sor_hdmi_helpers =
-=3D {
->> -	=2Edisable =3D tegra_sor_hdmi_disable,
->> -	=2Eenable =3D tegra_sor_hdmi_enable,
->> +	=2Eatomic_disable =3D tegra_sor_hdmi_disable,
->> +	=2Eatomic_enable =3D tegra_sor_hdmi_enable,
->>  	=2Eatomic_check =3D tegra_sor_encoder_atomic_check,
->>  };
->> =20
->> -static void tegra_sor_dp_disable(struct drm_encoder *encoder)
->> +static void tegra_sor_dp_disable(struct drm_encoder *encoder,
->> +				 struct drm_atomic_commit *comm_state)
->>  {
->>  	struct tegra_output *output =3D encoder_to_output(encoder);
->> -	struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
->>  	struct tegra_sor *sor =3D to_sor(output);
->> +	struct drm_connector_state *conn_state;
->> +	struct drm_connector *connector;
->> +	struct tegra_dc *dc;
->>  	u32 value;
->>  	int err;
->> =20
->> +	connector =3D drm_atomic_get_old_connector_for_encoder(comm_state, en=
-coder);
->> +	conn_state =3D drm_atomic_get_old_connector_state(comm_state, connect=
-or);
->> +	dc =3D to_tegra_dc(conn_state->crtc);
->> +
->>  	if (output->panel)
->>  		drm_panel_disable(output->panel);
->> =20
->> @@ -2726,21 +2748,29 @@ static void tegra_sor_dp_disable(struct drm_enc=
-oder *encoder)
->>  	host1x_client_suspend(&sor->client);
->>  }
->> =20
->> -static void tegra_sor_dp_enable(struct drm_encoder *encoder)
->> +static void tegra_sor_dp_enable(struct drm_encoder *encoder,
->> +				struct drm_atomic_commit *comm_state)
->>  {
->>  	struct tegra_output *output =3D encoder_to_output(encoder);
->> -	struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
->>  	struct tegra_sor *sor =3D to_sor(output);
->> +	struct drm_connector_state *conn_state;
->> +	struct drm_crtc_state *crtc_state;
->> +	struct drm_connector *connector;
->>  	struct tegra_sor_config config;
->>  	struct tegra_sor_state *state;
->>  	struct drm_display_mode *mode;
->>  	struct drm_display_info *info;
->> +	struct tegra_dc *dc;
->>  	unsigned int i;
->>  	u32 value;
->>  	int err;
->> =20
->> -	state =3D to_sor_state(output->connector=2Estate);
->> -	mode =3D &encoder->crtc->state->adjusted_mode;
->> +	connector =3D drm_atomic_get_new_connector_for_encoder(comm_state, en=
-coder);
->> +	conn_state =3D drm_atomic_get_new_connector_state(comm_state, connect=
-or);
->> +	crtc_state =3D drm_atomic_get_new_crtc_state(comm_state, conn_state->=
-crtc);
->> +	dc =3D to_tegra_dc(conn_state->crtc);
->> +	state =3D to_sor_state(conn_state);
->> +	mode =3D &crtc_state->adjusted_mode;
->>  	info =3D &output->connector=2Edisplay_info;
->> =20
->>  	err =3D host1x_client_resume(&sor->client);
->> @@ -2961,8 +2991,8 @@ static void tegra_sor_dp_enable(struct drm_encode=
-r *encoder)
->>  }
->> =20
->>  static const struct drm_encoder_helper_funcs tegra_sor_dp_helpers =3D =
-{
->> -	=2Edisable =3D tegra_sor_dp_disable,
->> -	=2Eenable =3D tegra_sor_dp_enable,
->> +	=2Eatomic_disable =3D tegra_sor_dp_disable,
->> +	=2Eatomic_enable =3D tegra_sor_dp_enable,
->>  	=2Eatomic_check =3D tegra_sor_encoder_atomic_check,
->>  };
->> =20
->> --=20
->> 2=2E53=2E0
->>=20
->>=20
->
->
->
->
+The tests reconfigure a device, so they run only when DAX_KMEM_TEST_DEV
+names one (daxX.Y), or is "auto" to pick a device already bound to kmem
+whose memory is not online. Converting a device bound to another
+driver, whose contents are lost, must be asked for by name.
+
+The device's original configuration is restored on exit, and every
+restore step is checked: if one fails, the record is kept so the exit
+handler retries, and the failure is reported.
+
+Memory auto-onlining is turned off for the whole run, before kmem is
+loaded, and restored on exit. Otherwise a kmem probe can online the
+device's memory into a kernel zone as common memory, where unmovable
+allocations keep it from being unplugged to select private mode.
+
+The tests skip without memory hot-remove, and assume exclusive use of
+the machine and of the device.
+
+Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
+---
+ tools/testing/selftests/dax/Makefile               |   3 +
+ tools/testing/selftests/dax/config                 |   2 +
+ tools/testing/selftests/dax/kmem_private.sh        | 120 +++++++++
+ .../testing/selftests/dax/kmem_private_services.sh | 133 ++++++++++
+ tools/testing/selftests/dax/private_node_common.sh | 292 +++++++++++++++++++++
+ 5 files changed, 550 insertions(+)
+
+diff --git a/tools/testing/selftests/dax/Makefile b/tools/testing/selftests/dax/Makefile
+index 25a4f3d73a5b..55d2ba0de8d9 100644
+--- a/tools/testing/selftests/dax/Makefile
++++ b/tools/testing/selftests/dax/Makefile
+@@ -2,5 +2,8 @@
+ all:
+ 
+ TEST_PROGS := dax-kmem-hotplug.sh
++TEST_PROGS += kmem_private.sh
++TEST_PROGS += kmem_private_services.sh
++TEST_FILES := private_node_common.sh
+ 
+ include ../lib.mk
+diff --git a/tools/testing/selftests/dax/config b/tools/testing/selftests/dax/config
+index 4c9aaeb6ceb4..42853ed9e99f 100644
+--- a/tools/testing/selftests/dax/config
++++ b/tools/testing/selftests/dax/config
+@@ -2,3 +2,5 @@ CONFIG_DEV_DAX=m
+ CONFIG_DEV_DAX_KMEM=m
+ CONFIG_MEMORY_HOTPLUG=y
+ CONFIG_MEMORY_HOTREMOVE=y
++CONFIG_NUMA=y
++CONFIG_COMPACTION=y
+diff --git a/tools/testing/selftests/dax/kmem_private.sh b/tools/testing/selftests/dax/kmem_private.sh
+new file mode 100755
+index 000000000000..4917188a3e6a
+--- /dev/null
++++ b/tools/testing/selftests/dax/kmem_private.sh
+@@ -0,0 +1,120 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# Exercise the kmem "private" attribute across memory hotplug: when it may
++# change, and whether onlined memory joins has_private_memory or
++# has_common_memory.
++#
++# Needs root and DAX_KMEM_TEST_DEV=<daxX.Y|auto>, see private_node_common.sh.
++
++# shellcheck disable=SC1091
++DIR="$(dirname "$(readlink -f "$0")")"
++. "$DIR"/../kselftest/ktap_helpers.sh
++. "$DIR"/private_node_common.sh
++
++memtotal_kb()
++{
++	awk '/^MemTotal:/ { print $2 }' /proc/meminfo
++}
++
++node_memtotal_kb()
++{
++	awk '/MemTotal:/ { print $4 }' "$NODE_BASE/node$1/meminfo"
++}
++
++trap pn_cleanup EXIT
++pn_setup
++
++if ! echo unplugged > "$D/state" 2>/dev/null ||
++   pn_node_in "$PN" has_memory; then
++	ktap_exit_fail_msg "private memory cannot be unplugged"
++fi
++
++ktap_set_plan 9
++
++name="private mode can be selected while unplugged"
++if echo 0 > "$D/private" 2>/dev/null && echo 1 > "$D/private" 2>/dev/null &&
++   [ "$(cat "$D/private")" = 1 ]; then
++	ktap_test_pass "$name"
++else
++	ktap_test_fail "$name"
++fi
++
++name="invalid private setting is rejected"
++if ! echo invalid > "$D/private" 2>/dev/null &&
++   [ "$(cat "$D/private")" = 1 ]; then
++	ktap_test_pass "$name"
++else
++	ktap_test_fail "$name"
++fi
++
++mt_unplugged=$(memtotal_kb)
++name="private online publishes private memory"
++if echo online_movable > "$D/state" 2>/dev/null &&
++   pn_node_is_private "$PN" && ! pn_node_in "$PN" has_common_memory; then
++	ktap_test_pass "$name"
++else
++	ktap_test_fail "$name"
++fi
++mt_private=$(memtotal_kb)
++pn_total=$(node_memtotal_kb "$PN")
++
++# Writing the current value again is accepted.
++name="private mode cannot change while memory blocks exist"
++if ! echo 0 > "$D/private" 2>/dev/null &&
++   [ "$(cat "$D/private")" = 1 ] && echo 1 > "$D/private" 2>/dev/null; then
++	ktap_test_pass "$name"
++else
++	ktap_test_fail "$name"
++fi
++
++name="unplug removes the private node from memory lists"
++if echo unplugged > "$D/state" 2>/dev/null &&
++   ! pn_node_in "$PN" has_memory &&
++   ! pn_node_in "$PN" has_private_memory; then
++	ktap_test_pass "$name"
++else
++	ktap_test_fail "$name"
++fi
++
++name="common mode preserves normal kmem behavior"
++if echo 0 > "$D/private" 2>/dev/null &&
++   echo online_movable > "$D/state" 2>/dev/null &&
++   pn_node_in "$PN" has_common_memory; then
++	ktap_test_pass "$name"
++else
++	ktap_test_fail "$name"
++fi
++
++# The node's meminfo counts private memory; MemTotal grows only with common.
++mt_common=$(memtotal_kb)
++name="only common memory counts toward MemTotal"
++if [ "${pn_total:-0}" -gt 0 ] &&
++   [ $((mt_private - mt_unplugged)) -lt $((pn_total / 2)) ] &&
++   [ $((mt_common - mt_unplugged)) -gt $((pn_total / 2)) ]; then
++	ktap_test_pass "$name"
++else
++	ktap_print_msg "MemTotal unplugged/private/common: $mt_unplugged/$mt_private/$mt_common kB"
++	ktap_print_msg "node $PN MemTotal $pn_total kB"
++	ktap_test_fail "$name"
++fi
++
++name="online common memory cannot be reclassified as private"
++if ! echo 1 > "$D/private" 2>/dev/null &&
++   [ "$(cat "$D/private")" = 0 ]; then
++	ktap_test_pass "$name"
++else
++	ktap_test_fail "$name"
++fi
++
++name="private mode can be restored through an unplug cycle"
++if echo unplugged > "$D/state" 2>/dev/null &&
++   echo 1 > "$D/private" 2>/dev/null &&
++   echo online_movable > "$D/state" 2>/dev/null &&
++   pn_node_is_private "$PN"; then
++	ktap_test_pass "$name"
++else
++	ktap_test_fail "$name"
++fi
++
++ktap_finished
+diff --git a/tools/testing/selftests/dax/kmem_private_services.sh b/tools/testing/selftests/dax/kmem_private_services.sh
+new file mode 100755
+index 000000000000..409963a2a98d
+--- /dev/null
++++ b/tools/testing/selftests/dax/kmem_private_services.sh
+@@ -0,0 +1,133 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# Check which MM services a private kmem node gets: no HugeTLB pool pages,
++# but kswapd, kcompactd and per-node compaction and reclaim.
++#
++# Needs root and DAX_KMEM_TEST_DEV=<daxX.Y|auto>, see private_node_common.sh.
++
++# shellcheck disable=SC1091
++DIR="$(dirname "$(readlink -f "$0")")"
++. "$DIR"/../kselftest/ktap_helpers.sh
++. "$DIR"/private_node_common.sh
++
++# Pool sizes to restore on exit, recorded before a pool is resized.
++pool_before=
++global_before=
++
++cleanup()
++{
++	[ -z "$pool_before" ] || echo "$pool_before" > "$pool" 2>/dev/null
++	[ -z "$global_before" ] || echo "$global_before" > "$global" 2>/dev/null
++	pn_cleanup
++}
++
++# Switch the device to private mode $1 and online it again.
++set_private()
++{
++	echo unplugged > "$D/state" 2>/dev/null &&
++		echo "$1" > "$D/private" 2>/dev/null &&
++		echo online_movable > "$D/state" 2>/dev/null
++}
++
++trap cleanup EXIT
++pn_setup
++
++ktap_set_plan 5
++
++# Use the default size: a gigantic page may not fit the device at all.
++hsize=$(awk '/^Hugepagesize:/ { print $2 }' /proc/meminfo)
++pool="$NODE_BASE/node$PN/hugepages/hugepages-${hsize}kB/nr_hugepages"
++global=/sys/kernel/mm/hugepages/hugepages-${hsize}kB/nr_hugepages
++name_node="per-node HugeTLB pool growth skips private memory"
++name_global="HugeTLB pool growth falls back to other nodes"
++if [ -z "$hsize" ] || [ ! -w "$pool" ] || [ ! -w "$global" ]; then
++	ktap_print_msg "HugeTLB pools unavailable"
++	ktap_test_skip "$name_node"
++	ktap_test_skip "$name_global"
++else
++	pool_before=$(cat "$pool")
++	global_before=$(cat "$global")
++
++	# Positive control: the same memory in common mode grows the pool.
++	control=
++	if set_private 0 && pn_node_in "$PN" has_common_memory &&
++	   echo $((pool_before + 8)) > "$pool" 2>/dev/null; then
++		control=$(cat "$pool")
++	fi
++	if ! echo "$pool_before" > "$pool" 2>/dev/null ||
++	   ! set_private 1 || ! pn_node_is_private "$PN"; then
++		ktap_exit_fail_msg "cannot restore private mode"
++	fi
++
++	if [ -z "$control" ] || [ "$control" -le "$pool_before" ]; then
++		ktap_print_msg "the device cannot grow the pool in common mode"
++		ktap_test_skip "$name_node"
++	else
++		echo $((pool_before + 8)) > "$pool" 2>/dev/null
++		after=$(cat "$pool")
++		echo "$pool_before" > "$pool" 2>/dev/null
++		if [ "$after" = "$pool_before" ]; then
++			ktap_test_pass "$name_node"
++		else
++			ktap_print_msg "private-node pool grew $pool_before->$after"
++			ktap_test_fail "$name_node"
++		fi
++	fi
++
++	echo $((global_before + 64)) > "$global" 2>/dev/null
++	gafter=$(cat "$global")
++	after=$(cat "$pool")
++	echo "$global_before" > "$global" 2>/dev/null
++	if [ "$gafter" -le "$global_before" ]; then
++		ktap_print_msg "HugeTLB pool could not grow on any node"
++		ktap_test_skip "$name_global"
++	elif [ "$after" = "$pool_before" ]; then
++		ktap_test_pass "$name_global"
++	else
++		ktap_print_msg "private-node pool grew $pool_before->$after"
++		ktap_test_fail "$name_global"
++	fi
++fi
++
++compact="$NODE_BASE/node$PN/compact"
++name="kswapd and kcompactd run for the private node"
++if ! pgrep -x "kswapd$PN" >/dev/null; then
++	ktap_print_msg "kswapd$PN is not running"
++	ktap_test_fail "$name"
++elif [ ! -e "$compact" ]; then
++	ktap_print_msg "kcompactd unavailable without compaction"
++	ktap_test_skip "$name"
++elif pgrep -x "kcompactd$PN" >/dev/null; then
++	ktap_test_pass "$name"
++else
++	ktap_print_msg "kcompactd$PN is not running"
++	ktap_test_fail "$name"
++fi
++
++name="private-node compaction is accepted"
++if [ ! -e "$compact" ]; then
++	ktap_print_msg "per-node compaction unavailable"
++	ktap_test_skip "$name"
++elif echo 1 > "$compact" 2>/dev/null; then
++	ktap_test_pass "$name"
++else
++	ktap_test_fail "$name"
++fi
++
++reclaim="$NODE_BASE/node$PN/reclaim"
++name="private-node reclaim is accepted"
++if [ ! -e "$reclaim" ]; then
++	ktap_print_msg "per-node reclaim unavailable"
++	ktap_test_skip "$name"
++elif err=$(export LC_ALL=C; echo 1M 2>&1 > "$reclaim"); then
++	ktap_test_pass "$name"
++elif [[ $err == *"Resource temporarily unavailable"* ]]; then
++	# An idle node may have nothing to reclaim.
++	ktap_test_pass "$name"
++else
++	ktap_print_msg "$err"
++	ktap_test_fail "$name"
++fi
++
++ktap_finished
+diff --git a/tools/testing/selftests/dax/private_node_common.sh b/tools/testing/selftests/dax/private_node_common.sh
+new file mode 100644
+index 000000000000..b30ad9684872
+--- /dev/null
++++ b/tools/testing/selftests/dax/private_node_common.sh
+@@ -0,0 +1,292 @@
++# SPDX-License-Identifier: GPL-2.0
++# shellcheck shell=bash disable=SC2034
++# Helpers shared by the kmem_private*.sh selftests, sourced after
++# ../kselftest/ktap_helpers.sh.
++#
++# DAX_KMEM_TEST_DEV=<daxX.Y|auto> opts into reconfiguring a device-dax
++# instance as private kmem memory. "auto" only uses a device already bound
++# to kmem whose memory is not online. A named device is used whatever its
++# driver and state: a device bound to another driver, such as device_dax, is
++# handed to the page allocator and its contents are lost. Either is restored
++# on exit.
++#
++# The tests assume exclusive use of the machine and of the device: no other
++# test instance, and no other user of the device or of the system-wide
++# settings they change (memory auto-onlining, HugeTLB pools, cgroup
++# controllers).
++#
++# pn_setup() sets D to the sysfs directory of that device and PN to its node.
++# Scripts restore the system with pn_cleanup() on exit.
++
++DAX_BASE=/sys/bus/dax/devices
++NODE_BASE=/sys/devices/system/node
++MEM_BASE=/sys/devices/system/memory
++
++# Whether nodelist $1 (e.g. "0-2,4") contains node $2.
++pn_nodelist_has()
++{
++	local nid=$2 token low high
++
++	for token in ${1//,/ }; do
++		low=${token%-*}
++		high=${token#*-}
++		if [ "$nid" -ge "$low" ] 2>/dev/null &&
++		   [ "$nid" -le "$high" ] 2>/dev/null; then
++			return 0
++		fi
++	done
++	return 1
++}
++
++# Whether node $1 is in the node state list $2, e.g. has_memory.
++pn_node_in()
++{
++	[ -r "$NODE_BASE/$2" ] &&
++		pn_nodelist_has "$(cat "$NODE_BASE/$2")" "$1"
++}
++
++pn_node_is_private()
++{
++	pn_node_in "$1" has_private_memory
++}
++
++# Whether memory hot-remove is supported, which unplugging kmem memory needs.
++pn_hotremove_supported()
++{
++	local f
++
++	for f in "$MEM_BASE"/memory*/removable; do
++		[ "$(cat "$f" 2>/dev/null)" = 1 ]
++		return
++	done
++	return 1
++}
++
++# Turn memory auto-onlining off for the rest of the test, so that binding kmem
++# adds memory offline. pn_cleanup() restores the recorded policy.
++pn_auto_online_off()
++{
++	[ -z "${PN_AUTO_ONLINE:-}" ] || return 0
++	PN_AUTO_ONLINE=$(cat "$MEM_BASE/auto_online_blocks" 2>/dev/null) ||
++		return 1
++	if ! echo offline > "$MEM_BASE/auto_online_blocks" 2>/dev/null; then
++		PN_AUTO_ONLINE=
++		return 1
++	fi
++}
++
++pn_auto_online_restore()
++{
++	[ -n "${PN_AUTO_ONLINE:-}" ] || return 0
++	echo "$PN_AUTO_ONLINE" > "$MEM_BASE/auto_online_blocks" 2>/dev/null ||
++		return 1
++	PN_AUTO_ONLINE=
++}
++
++# Record the original configuration of device $1, bound to driver $2, for
++# pn_unbind_kmem_private().
++pn_record_kmem()
++{
++	# Binding the recorded device again keeps its original configuration.
++	[ "${PN_DEV:-}" != "$1" ] || return 0
++	PN_DEV=$1
++	PN_ORIG_DRIVER=$2
++	PN_ORIG_STATE=$(cat "$1/state" 2>/dev/null)
++	PN_ORIG_PRIVATE=$(cat "$1/private" 2>/dev/null)
++	PN_NEW_ID=
++}
++
++# Bind device $1 to kmem, adding an ID only if kmem does not match it yet.
++# The probe adds the device's memory offline, as pn_setup() turned
++# auto-onlining off: memory onlined as common may not unplug again to select
++# private mode.
++pn_kmem_bind()
++{
++	local name=$1
++
++	echo "$name" > /sys/bus/dax/drivers/kmem/bind 2>/dev/null && return 0
++	echo "$name" > /sys/bus/dax/drivers/kmem/new_id || return 1
++	PN_NEW_ID=1
++}
++
++# Move device $1 from driver $2 to kmem and online it as private memory on
++# node $3.
++pn_online_private()
++{
++	local dev=$1 driver=$2 nid=$3 name
++
++	name=$(basename "$dev")
++	if [ "$driver" = kmem ]; then
++		echo unplugged > "$dev/state" || return 1
++	elif [ -n "$driver" ]; then
++		echo "$name" > "/sys/bus/dax/drivers/$driver/unbind" || return 1
++	fi
++	# A private node holds the memory of this device only.
++	if pn_node_in "$nid" has_memory; then
++		return 1
++	fi
++	if [ "$driver" != kmem ]; then
++		pn_kmem_bind "$name" || return 1
++	fi
++	echo unplugged > "$dev/state" &&
++		echo 1 > "$dev/private" &&
++		echo online_movable > "$dev/state" &&
++		pn_node_is_private "$nid"
++}
++
++# Online device $1 as private kmem memory, or return 1 if it is unusable.
++pn_bind_kmem_private()
++{
++	local dev=$1 name driver nid state
++
++	name=$(basename "$dev")
++	nid=$(cat "$dev/target_node" 2>/dev/null) || return 1
++	driver=$(basename "$(readlink "$dev/driver" 2>/dev/null)" 2>/dev/null)
++	state=$(cat "$dev/state" 2>/dev/null)
++	# Converting any other device to kmem must be asked for by name.
++	if [ "$DAX_KMEM_TEST_DEV" = auto ] && [ "$driver" != kmem ]; then
++		return 1
++	fi
++	if [ "$driver" = kmem ] && [ "$state" != unplugged ] &&
++	   [ "$state" != offline ]; then
++		# Leave online kmem memory alone unless it is ours or was named.
++		if [ "$DAX_KMEM_TEST_DEV" = auto ] &&
++		   [ "${PN_DEV:-}" != "$dev" ]; then
++			return 1
++		fi
++		if [ "$(cat "$dev/private" 2>/dev/null)" = 1 ] &&
++		   pn_node_is_private "$nid"; then
++			pn_record_kmem "$dev" "$driver"
++			return 0
++		fi
++	elif pn_node_in "$nid" has_memory; then
++		return 1
++	fi
++
++	pn_record_kmem "$dev" "$driver"
++	if ! pn_online_private "$dev" "$driver" "$nid" 2>/dev/null; then
++		pn_unbind_kmem_private || ktap_print_msg "cannot restore $name"
++		return 1
++	fi
++}
++
++# Restore the device recorded by pn_bind_kmem_private(), if any. Every step
++# must succeed before the record is dropped; otherwise keep it, so that a
++# later call can retry, and fail.
++pn_unbind_kmem_private()
++{
++	local dev=${PN_DEV:-} name driver
++
++	[ -n "$dev" ] || return 0
++	name=$(basename "$dev")
++	driver=$(basename "$(readlink "$dev/driver" 2>/dev/null)" 2>/dev/null)
++	if [ "$driver" = kmem ]; then
++		echo unplugged > "$dev/state" 2>/dev/null || return 1
++		if [ -n "$PN_ORIG_PRIVATE" ] &&
++		   [ "$(cat "$dev/private" 2>/dev/null)" != "$PN_ORIG_PRIVATE" ]; then
++			echo "$PN_ORIG_PRIVATE" > "$dev/private" 2>/dev/null ||
++				return 1
++		fi
++	fi
++	if [ "$PN_ORIG_DRIVER" = kmem ]; then
++		case "$PN_ORIG_STATE" in
++		unplugged) ;;
++		offline)
++			# Probing with auto-onlining off adds the blocks offline.
++			if [ "$driver" = kmem ]; then
++				echo "$name" > /sys/bus/dax/drivers/kmem/unbind \
++					2>/dev/null || return 1
++			fi
++			echo "$name" > /sys/bus/dax/drivers/kmem/bind \
++				2>/dev/null || return 1
++			;;
++		*)
++			echo "$PN_ORIG_STATE" > "$dev/state" 2>/dev/null ||
++				return 1
++			;;
++		esac
++		PN_DEV=
++		return 0
++	fi
++	if [ "$driver" = kmem ]; then
++		echo "$name" > /sys/bus/dax/drivers/kmem/unbind 2>/dev/null ||
++			return 1
++	fi
++	if [ -n "$PN_NEW_ID" ]; then
++		echo "$name" > /sys/bus/dax/drivers/kmem/remove_id 2>/dev/null ||
++			return 1
++		PN_NEW_ID=
++	fi
++	if [ -n "$PN_ORIG_DRIVER" ] && [ ! -e "$dev/driver" ]; then
++		echo "$name" > "/sys/bus/dax/drivers/$PN_ORIG_DRIVER/bind" \
++			2>/dev/null || return 1
++	fi
++	PN_DEV=
++}
++
++# Restore the device and memory auto-onlining, for the EXIT trap.
++pn_cleanup()
++{
++	local rc=0
++
++	if ! pn_unbind_kmem_private; then
++		ktap_print_msg "cannot restore ${PN_DEV:-the device}"
++		rc=1
++	fi
++	pn_auto_online_restore || rc=1
++	return "$rc"
++}
++
++pn_skip()
++{
++	ktap_skip_all "$1"
++	exit "$KSFT_SKIP"
++}
++
++# An explicitly selected device must provision, auto may find none.
++pn_skip_or_fail()
++{
++	if [ "$DAX_KMEM_TEST_DEV" = auto ]; then
++		pn_skip "$1"
++	fi
++	ktap_exit_fail_msg "$1"
++}
++
++# Print the KTAP header, check the prerequisites and bind a private kmem
++# device, setting D and PN.
++pn_setup()
++{
++	local dev nid
++
++	ktap_print_header
++	[ "$(id -u)" = 0 ] || pn_skip "must be run as root"
++	[ -n "${DAX_KMEM_TEST_DEV:-}" ] ||
++		pn_skip "set DAX_KMEM_TEST_DEV=<daxX.Y|auto> to select a test device"
++	[ -e "$NODE_BASE/has_private_memory" ] ||
++		pn_skip "kernel lacks private memory nodes"
++	# kmem's private attribute needs memory hot-remove to change mode.
++	pn_hotremove_supported || pn_skip "kernel lacks memory hot-remove"
++	# Loading kmem probes matching devices: keep their memory offline.
++	pn_auto_online_off || pn_skip "cannot turn memory auto-onlining off"
++	modprobe -q kmem 2>/dev/null
++	[ -d /sys/bus/dax/drivers/kmem ] || pn_skip "dax kmem driver unavailable"
++
++	for dev in "$DAX_BASE"/dax*; do
++		if [ "$DAX_KMEM_TEST_DEV" != auto ] &&
++		   [ "$(basename "$dev")" != "$DAX_KMEM_TEST_DEV" ]; then
++			continue
++		fi
++		nid=$(cat "$dev/target_node" 2>/dev/null) || continue
++		[ "$nid" -ge 0 ] 2>/dev/null || continue
++		if ! pn_bind_kmem_private "$dev"; then
++			# Only one device can be recorded for restoring.
++			[ -z "${PN_DEV:-}" ] ||
++				ktap_exit_fail_msg "cannot restore $(basename "$dev")"
++			continue
++		fi
++		D=$dev
++		PN=$nid
++		return 0
++	done
++	pn_skip_or_fail "no private kmem device"
++}
+
+-- 
+2.56.1
+
 
