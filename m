@@ -1,64 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796985725;
-	b=AmWqHUWSNLB1u/ENYZkxDKttwJFx5mb75jRyFzM1GgMe5WqpzYFVoYmxE5fPgPR462VT
-	 iJeLmafraW02hg6UEU9hCdn+SGMnqJ+fwLWx+3RlfPyx86agC2hYSlQ1UUVuVTl/1J6/v
-	 0MX1L9S9xw2Ug5VF3veDs32t7ArY3PsNebWlH35VGjhgBetuS5BBxNSlB2sq5Zlh5R8J3
-	 7YtpxMr0Tf7c2AwH4X91tdppPd0u+SLZn+7Hjq6sXSYDbBPeUCCFKNPhQFBglU6Wa82UV
-	 oo3h2fTPiicnGSRw4Sj8yyBpUyKLecJ6S7/FhjM68Nepqmq9tk7HRy/nLXfd3854w2Q==
+	t=1796985733;
+	b=xatPtsThr4Yj3xgNXihilzu28cBlEglnKw6851vh+iau4rF7CRbhSFTxTAHNN3FfSgIN
+	 ZGmab9IX78SCourQ6XCYY7eJR6xnH1DwRdf6xFUxylFyLkp3P6DGYbqVV18DpoAlESPi6
+	 gZJUcRnKSuV5RgDhjYuSNxvC4v8TyD4HikArHZa6adnhQ1EpeXHMMOjs4UkMIB9IMblMi
+	 SjyT1kTKWuf2C0sWsNCkF9TpE653YYXpprqqyvNC71Xn3WCgLl1fFkYJTDL87BIXoQgHB
+	 lcmSvXMAYwOaYTcCzrXYzIFpk0mLxod68JZ39by/WrckFShqFtWRmctGfttMupS8kVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985725;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985733;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=RYcNth4jT8Ce1Q0ASJBKEacG2Wxgusxl5ru6nvJOYfQ=;
-	b=haGRSy4Zf8Njk1i7s224pZI8/qd3MHDqO3ilykl3XM3NZF+AZxZcHptC3xQVTIRWzyoa
-	 cnCQ+AKcSmLd6Po6q537W6eOmtJRMFrOvaAiPV5j5sFntFkSmQFE/tq4orHvllMT3FNKv
-	 V8tLE3gjCXyxxdYly91nENYMN4L6C1B7o2sBlcW9cPIZnweIwHdwimTP2vRH5EfAxW742
-	 QLmsNgzCguTUzKM7gWwg/SCussBChB2Wbdh2eQGGyhJY4tCXRrHJZm5WfRqV8eTyBQHeb
-	 G7tIDAIeIIlE7VQw6OW/KBHeQTIYWX2WBhRfuJ/iHpM2fCubuX9h5VxoYFytipK248w==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=G6xptJcP2TJgpP7hyiUgKOO+K1xpAlBaKPYZgMa32U8=;
+	b=fKZY5rsMW8scwz2XJ/Hz4jOZj1dCTwlIiiqAWQcp0t3ODHjEfHCEDmeaKy2ZhU1hSK1s
+	 0RdVng0dEQuNLwj0TYCtquvP+WiXm+4YHL33ufFzTe4FMh+GVKT7NhhM67ElzDdPMBn8l
+	 MZ25sdWbqerIjeHnbYjtWaOOzmw9ADRl12rYcQI0JZYhDzuC3M7sVhtPRrtv+HnwZvWt5
+	 7xUjGhFY3vv7oWeXy1GN7vJKUl3iEAdJ7g6JI0ky6MPclnIhGZhRC6UCH5b/sv3sZ9ch1
+	 HVlBf3trXYgQ/NgUujdcjUiiwDrQBUuJQsQwuF+whFSbTXKF8nh0dNfGiXLR+OuSo2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPoC8nd1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3sb8Zcz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65599606A31A;
-	Fri, 11 Dec 2026 10:42:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E57C6606A31D;
+	Fri, 11 Dec 2026 10:42:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPoC8nd1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D441E1F0093B;
-	Fri, 11 Dec 2026 10:42:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3sb8Zcz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2298E1F00A04;
+	Fri, 11 Dec 2026 10:42:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796985725;
-	bh=RYcNth4jT8Ce1Q0ASJBKEacG2Wxgusxl5ru6nvJOYfQ=;
-	h=From:To:Cc:Subject:Date;
-	b=nPoC8nd1+0mtERe0C6p9zEyLdOe3s6byR2nKMztJ/G9JQ7gd9LogI2c2oaGQqvTGU
-	 908SBR7I/TsT2BAtygrAmRj4AF5T8AMPsdRVeN6dwTSZkHLjY/CyxZXDCZ4toiXfeo
-	 NciaGEgRhuV91KmL66NtC2YwRuQCbM87+L+EYdyqJuER0C4awHGiCFjmGHfVGeajqh
-	 KsPsVs6bqMClEKlJ/StqNMZOkQGjDSnEzSV2owcKTFhiTyn8nN9Lx2g+I7qwhbnGkM
-	 ea/ohrN9SMzJ8EyxcCkNjxYVevuliTcveyGMMN6KOcN4cfKqvM872ZAfaGYtuiOUXX
-	 +JyvMekA1Df0g==
+	s=k20260515; t=1796985732;
+	bh=G6xptJcP2TJgpP7hyiUgKOO+K1xpAlBaKPYZgMa32U8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=m3sb8ZcziMH3Lm25PgxOUzenEuFq35J0UdX5VY4AhB1HQ7eulnkIaRzInkJichYWO
+	 y13uBA7ZGSUDG0JMKwv26zbudH7sRQ4pVujYtE6mAziGEOOJIV+W0CaeIHZX6cq4l6
+	 fzs19nHeh3fJ6NkFIjCwvdyH93s57TPRFh5HgDt/dsL8gOXyKKQK5Q9vqILL0KUu4D
+	 J0fkImrFD6jPbZxRS9FLEC/eMuiDdF+ldIs7VQwVlCQRRI6f/rdESgyN5akjMKYQDU
+	 e2AyHEfWAM4+5zkqGYGwkMhsVgs4yEg/yDdmq6BF81raWlM+ORlvdL2L/glGAW+c2R
+	 VUdwWLvv8Po2A==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Cc: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>,
-	Aristo Chen <aristo.chen@canonical.com>,
-	Gavin Liu <gavin.liu@mediatek.com>,
+	Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>,
 	Jens Wiklander <jenswi@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	op-tee@lists.trustedfirmware.org,
-	Rodrigo Zaiden <rodrigoffzz@gmail.com>,
 	Sumit Garg <sumit.garg@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 00/10] tee: Fix validation, refcounting, and lifecycle issues
-Date: Fri, 11 Dec 2026 10:40:29 +0000
-Message-ID: <20261211104200.3403178-1-lee@kernel.org>
+	linux-arm-msm@vger.kernel.org,
+	op-tee@lists.trustedfirmware.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 01/10] tee: qcomtee: Validate all parameters for TEE_OBJREF_NULL credentials
+Date: Fri, 11 Dec 2026 10:40:30 +0000
+Message-ID: <20261211104200.3403178-2-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261211104200.3403178-1-lee@kernel.org>
+References: <20261211104200.3403178-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,53 +63,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+qcomtee_root_object_check() only rejects TEE_OBJREF_NULL on
+QCOMTEE_ROOT_OP_REG_WITH_CREDENTIALS when num_params == 2 and the input
+and output object references appear in params[0] and params[1]
+respectively.  Because qcomtee_prepare_msg() groups parameters by type
+regardless of slot order, user space can bypass the check by reordering
+the parameters or appending an extra parameter and register as a
+privileged QTEE client.
 
-This series fixes ten input-validation, reference-counting, bounds, and
-teardown lifecycle bugs across the TEE core and drivers.
+Scan all num_params entries and reject any input object reference with
+id == TEE_OBJREF_NULL.
 
-Cc: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>
-Cc: Aristo Chen <aristo.chen@canonical.com>
-Cc: Gavin Liu <gavin.liu@mediatek.com>
-Cc: Jens Wiklander <jenswi@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org
-Cc: op-tee@lists.trustedfirmware.org
-Cc: Rodrigo Zaiden <rodrigoffzz@gmail.com>
-Cc: Sumit Garg <sumit.garg@kernel.org>
-Cc: Ulf Hansson <ulfh@kernel.org>
+Fixes: d6e290837e50 ("tee: add Qualcomm TEE driver")
+Closes: https://sashiko.dev/#/bug/linux-c6fcee36-b47f-4110-a829-00e9a88dbc17
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/tee/qcomtee/call.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-Lee Jones (10):
-  tee: qcomtee: Validate all parameters for TEE_OBJREF_NULL credentials
-  tee: qcomtee: Release input objects rather than input buffers on error
-  tee: qcomtee: Validate QTEE message buffer offsets and sizes
-  tee: qcomtee: Defer tee_device_register() until probe initialisation
-    completes
-  tee: qcomtee: Release callback input object references on early invoke
-    validation errors
-  tee: optee: Initialise scan_bus_work in probe and cancel it on removal
-  tee: optee: Serialise dynamic protmem pool teardown with
-    refcount_dec_and_mutex_lock()
-  tee: Reject zero or overflowing page_count in tee_shm_alloc_dma_mem()
-  tee: optee: Preserve notification arriving concurrently with wait
-    timeout
-  tee: optee: Check tee_shm_get_va() errors in
-    handle_rpc_func_rpmb_frames()
-
- drivers/tee/optee/core.c          |  4 +-
- drivers/tee/optee/ffa_abi.c       |  3 ++
- drivers/tee/optee/notif.c         |  3 ++
- drivers/tee/optee/optee_private.h |  1 +
- drivers/tee/optee/protmem.c       | 17 ++++----
- drivers/tee/optee/rpc.c           |  4 ++
- drivers/tee/optee/smc_abi.c       |  3 ++
- drivers/tee/qcomtee/call.c        | 19 +++++----
- drivers/tee/qcomtee/core.c        | 66 +++++++++++++++++++++++++------
- drivers/tee/tee_shm.c             | 15 ++++---
- 10 files changed, 100 insertions(+), 35 deletions(-)
-
+diff --git a/drivers/tee/qcomtee/call.c b/drivers/tee/qcomtee/call.c
+index 4a597eeaf174..c891226fb626 100644
+--- a/drivers/tee/qcomtee/call.c
++++ b/drivers/tee/qcomtee/call.c
+@@ -372,10 +372,11 @@ static int qcomtee_root_object_check(u32 op, struct tee_param *params,
+ 	 * credential object represents a privileged client for QTEE and
+ 	 * is used by the kernel only.
+ 	 */
+-	if (op == QCOMTEE_ROOT_OP_REG_WITH_CREDENTIALS && num_params == 2) {
+-		if (params[0].attr == TEE_IOCTL_PARAM_ATTR_TYPE_OBJREF_INPUT &&
+-		    params[1].attr == TEE_IOCTL_PARAM_ATTR_TYPE_OBJREF_OUTPUT) {
+-			if (params[0].u.objref.id == TEE_OBJREF_NULL)
++	if (op == QCOMTEE_ROOT_OP_REG_WITH_CREDENTIALS) {
++		for (int i = 0; i < num_params; i++) {
++			if (params[i].attr ==
++			    TEE_IOCTL_PARAM_ATTR_TYPE_OBJREF_INPUT &&
++			    params[i].u.objref.id == TEE_OBJREF_NULL)
+ 				return -EINVAL;
+ 		}
+ 	}
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
