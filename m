@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009818;
-	b=XrtQptmA4DuspLql4aL60/XqUzjLbimFYoKtTke9eaFAsMswLAp2sHN7bWb5KSE3JjW6
-	 YbwtKJQLHgCePE2GyXDoXq/eEqRtGwOLNLxiDUMwrQe9Jhwy6uooiQrh8VO1YJjwh/P6u
-	 i6PHV7fiCvhDwW+9WlYIcnZJ2kLm6+2/Lw5q1qxW6dmuyue0HyZTu4UiseVqnhSmM3D5G
-	 s+MsprhdBoAczT46HGnutH4LDy06o6Ke4Zon6+Z3VsKyfwZmSEupMoeXkOLZ2UL9Fvqyu
-	 iop9k+ttKlmkYdGwEzjZOuNIYPapQZjftMFLfh5YuTxEO9mkmfjSa6wgtVqJ8b9d1Zg==
+	t=1797009819;
+	b=NN0o1zDvPfhobZFC7M17rFOKBk/rVxLj9jgRkKU38aaDpgmFw/ghLdXTIgOWhyQ+VBnm
+	 3hmUJBv8WhWelMQGtSZwuVw2KpLb7c8ploxuvWrscAhFQ832h9OoKa6oiY0Md1NJovB1c
+	 HYpahdqOxPWmAAFwgluLO2K+fkCILYX0+lON3/QekK3d/HSiSia+hqHOnrg7ZbiJsVh14
+	 5husumFWgeh2Ou2vDS2R8xOn5KwVkxZNwQkVWyiSnKn7116ZYoKtU4cScG7E3GF26/sK5
+	 DgDABSI7IebfLYKgMwmHvLcOBMc1JXrAAiCXJ9yfjtb5MUZNqrkjAfGfuSDBtQJBHqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009818;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009819;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=B3NN7Ea63IIh/HS1RBc/YWdowbRG+UZyEmsGGgkxUkc=;
-	b=tIvZlS2UJL7kEg6cQV6Zk+rZDHYpwB96qr84X4B7Z5hfYHQu2DQUH/LbvWmvhXhXlCRi
-	 PmWa3I6jTy1RBIkt3ZJVI0zgWRluhjK50F3SOhjwZf1WOumJxNU4wlIYbFOBWHURq14dA
-	 k38nTv62YlwQTq9io9nXXiuZWzMJwbJ0qbDVEzXiMb6Kaca1mnp3bcmNJuBWDx63KSbPM
-	 082jLjfm8hKtdu0yXOubU1isTyVx+sUSTBGKg0zwpWgEFlpxB3T6epGdryUYPFU0rNEST
-	 4k0kKo0JxvM2vlGyJn/BWywsP8TSs5lVMpdoDGDEbbK5lG7PCncofzsSmXLTiUH360w==
+	bh=Xbp49KonWWnq2lyCcMMeESY0U69maLXsqRn/b0xdcTQ=;
+	b=Z1Zz91K2KbYBjgjoLCHb8mo7P7Y20yOM+LnncLKJxFjlucsy8uDLUHmMaEuur52BScof
+	 9zX6Vwr8znptpsx1JIIyMYL6qUu/78pCItmI8SiVZNP/aEiaL5RLIS08nyBwzyOfAoYim
+	 Ws+tAu3/5Dy0oCqJGMWrQQxkuXLO9G9/0A05M/sXvGZv3T6Mbbt0u9hRzligEZ7kCkM/v
+	 JOj7Dp5gHdWfRBwDBzeNk1tlSHlKtuUVr1AEMYRcbC6ZlbQ7JeDwhw6kcOe6OkJk50F2R
+	 v8Ld2yaftY/BgkRGC+++HLv6yepUWiXPE7NurOILMeaP30lKiAazk8Ndb3+n30tbPMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--ericchancf.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MlqKDgdD;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UCxexAWv;
 	arc=none smtp.remote-ip=209.85.215.200
 Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B62CB606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:23:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B62CB606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E2F5606A338
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:23:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E2F5606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ericchancf.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MlqKDgdD
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cdb91e288d7so1241518a12.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:23:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UCxexAWv
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cd652c0385bso990075a12.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:23:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797009817; x=1797614617; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797009818; x=1797614618; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=B3NN7Ea63IIh/HS1RBc/YWdowbRG+UZyEmsGGgkxUkc=;
-        b=MlqKDgdDwIO8hy5n0KgJPXBkK2Uqm6Cf1IbqV5amMf48GHWZjzN9z39epZTA/ldQtd
-         M8il/uwtc4WeR14ZgcI9nVSyJN8Fwqk+6WCY5Ec1at1psi3zHYvSi51xaI0wPUHN8yi/
-         lXN//PLTY3Q88geyXUl5WP8NuEwwlig2cLgW0AOjHNpirm+Sa7oTUMr4kXbO0+IzjAFW
-         iJWwHvPT2WglcnHvVKpIH2Ymnh+gUeslLAm8IQXbi2seVVPqngDO3JRw+WehoKSjoXQo
-         qOSMl0F3E94wNb8lS2SRo3oB3YipgBriMvibHP+QFoGYKwcXGBKiN2cWdnqs0hAWLyWA
-         zalw==
+        bh=Xbp49KonWWnq2lyCcMMeESY0U69maLXsqRn/b0xdcTQ=;
+        b=UCxexAWvKF8d4iIJT3H88nOuJ0JiQIrzuaS2eNaIxMv2HocRpNbxKJ3gNTOjkjlJlX
+         FJ6p95QMQEBmVuB0KF5XLRZsDId9Ui8sMiMgn0JIGzcpYsxapuFXF3MrtksK9SIjoLEO
+         F4311SMnaHNjL/Ny0qC2WxfmcF5B4aszE9ID+2fsN/hY8YfuqzULRaVedq26biZycvqg
+         nI+lEOBKKMrEYPxj8tuheV6+HWdpbpZZkrS1W0p8ircWCnPX+87q/AUZf89lm3rtKt5e
+         05tzHrIwR+TC6LjEbQfYXsEo+CJhUBaGwjpWKv4cCzXFRgcVPLoH/EFs7hhig5JG2Q2n
+         sgmA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797009817; x=1797614617;
+        d=1e100.net; s=20260707; t=1797009818; x=1797614618;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=B3NN7Ea63IIh/HS1RBc/YWdowbRG+UZyEmsGGgkxUkc=;
-        b=KWp3UmvTUDVQS6XAJSvht3Fj9JT6ZXIOi7S5XmzEi5fc1Kp0Qss8bka3URWqR1RHHt
-         9Cowabta4HPQ9W+VaAd4EUntaH5UE/zz7FQc1HoHRwvVR2EcSDNFAbJ1y1lPLWUA70a8
-         iVe1KaquyE9FdAE3BXlFxN28lgMJ4DrQFT+kB/wFPq9rPQzV3nm7q9M2hKQ04IhgJB1N
-         yLWXZnik9dNdarKovICMwC561K8ohRnFTlPBu3GVgiuWUDvPYcyDEJ/0bwy00ItoAj55
-         5B6rcg8ckA2IqZ/zx4pbAVoT34MV9/nehL+zXBjVEqFRyUN8t+flwRFo4kC53yiqcZqN
-         fliw==
-X-Forwarded-Encrypted: i=1; AL+hErHjY1L/Sx1gibJXrwsc7dyr89CMZhDF9VMCXet+4ow3sqeMy08rxudj8QIaSJsRIdNj9/IkKsuT5vVBYec=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/ETWHYYtj7uqmiAxsaXr1aidrbwnVgzaDzVywHsccymL38qDFC
-	9GSioUKVVdXLC+I2vPRlzm9c4vbIbiArN2sb5vlUI+mAqyO5SXi9Rm+R0+lg80/FlDk59dXBPzt
-	7mqyfut/K1Xb++QlZcra5bw==
-X-Received: from pglk23-n2.prod.google.com ([2002:a05:6a02:6b97:20b0:ce1:5160:b226])
+        bh=Xbp49KonWWnq2lyCcMMeESY0U69maLXsqRn/b0xdcTQ=;
+        b=xiDj8MBoufH1Qp54Gnh3UvOWu/q3v0OwAbzL+zSuvEqbGKYzu/2wlrwd7CRqKl+nuV
+         43jhaJtAV9YwZGqm6ziX2912CZnTNB15sR20/ev/v9RGRRFLA252DcRMwq+BZBwrQ00D
+         85Z/WGiQA4lr0yX5chAVb+OZ+tC8qORoDPOngT4na2Y62uwiKIJGEekx91YtehmrS2WK
+         Lsf40GZhQZyVHmqlO6Gt5S/TnOdO0vV+HhPWTNkDR4xrxR9R0CfvSnuJZmP00sYdrLu8
+         xSls16jo5Q4zeBF7F/uvC411zsFIszJIQg+41FGnGitK8376f3xqYYjYog67Zm51zq4y
+         OJrg==
+X-Forwarded-Encrypted: i=1; AL+hErFm0XnbL9gRF7x0CU3EE1YH4/SYR6t0l7lH86M8EP9g2cbeH7BAOd3Iz4wLK+MiHn6SvTX/Qp3vjtp/rzQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8sP3E+LV8zse1BtLMeWjtarAjoCYzCqwgAHOmHN+zwMATtuSoW
+	dvbrs89VpKRK1qilAGGrK6pr7zQW26PNbRyOhGwGrl6cFWiWcjFWj2PMGrdzS5eNxMvZZXCDR8h
+	09WWelEfjg9TygOrGE9CPjg==
+X-Received: from pgcle5-n1.prod.google.com ([2002:a05:6a02:8b85:10b0:cd6:23e7:ad7a])
  (user=ericchancf job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a21:3b8d:b0:3e9:2bce:4e93 with SMTP id adf61e73a8af0-41f32893471mr3561746637.38.1797009816842;
- Fri, 11 Dec 2026 09:23:36 -0800 (PST)
-Date: Fri, 11 Dec 2026 17:23:31 +0000
+ 2002:a05:6a21:3282:b0:3eb:b31f:3558 with SMTP id adf61e73a8af0-41f316764b9mr3414147637.32.1797009818397;
+ Fri, 11 Dec 2026 09:23:38 -0800 (PST)
+Date: Fri, 11 Dec 2026 17:23:32 +0000
 In-Reply-To: <20261211172333.888319-1-ericchancf@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261211172333.888319-1-ericchancf@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211172333.888319-2-ericchancf@google.com>
-Subject: [PATCH v3 1/3] coresight: tmc: Add missing dev_pm_ops to AMBA driver
+Message-ID: <20261211172333.888319-3-ericchancf@google.com>
+Subject: [PATCH v3 2/3] coresight: catu: Add missing dev_pm_ops to AMBA driver
 From: Eric Chan <ericchancf@google.com>
 To: Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@linaro.org>, 
 	James Clark <james.clark@linaro.org>, 
@@ -93,66 +93,64 @@ Cc: Leo Yan <leo.yan@arm.com>, Anshuman Khandual <anshuman.khandual@arm.com>,
 	Eric Chan <ericchancf@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-When atclk support was added to the TMC driver, atclk was enabled in
-__tmc_probe() and managed in tmc_runtime_suspend()/tmc_runtime_resume().
-While tmc_platform_driver hooks up tmc_dev_pm_ops, the AMBA tmc_driver
+When atclk support was added to the CATU driver, atclk was enabled in
+__catu_probe() and managed in catu_runtime_suspend()/catu_runtime_resume().
+While catu_platform_driver hooks up catu_dev_pm_ops, the AMBA catu_driver
 does not set .pm.
 
 Although the AMBA bus already manages apb_pclk during runtime PM
 transitions, atclk is not managed by the AMBA bus and is therefore left
-enabled when TMC devices are probed via the AMBA bus.
+enabled when CATU devices are probed via the AMBA bus.
 
-Move tmc_driver below tmc_platform_driver and set .pm = &tmc_dev_pm_ops.
+Move catu_driver below catu_platform_driver and set .pm = &catu_dev_pm_ops.
 
-Fixes: 8a79026926b3 ("coresight: tmc: Support atclk")
+Fixes: 5483624effea ("coresight: catu: Support atclk")
 Cc: stable@vger.kernel.org
 Reviewed-by: James Clark <james.clark@linaro.org>
 Signed-off-by: Eric Chan <ericchancf@google.com>
 ---
- .../hwtracing/coresight/coresight-tmc-core.c  | 23 ++++++++++---------
- 1 file changed, 12 insertions(+), 11 deletions(-)
+ drivers/hwtracing/coresight/coresight-catu.c | 21 ++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/hwtracing/coresight/coresight-tmc-core.c b/drivers/hwtracing/coresight/coresight-tmc-core.c
-index 2e67e4a6d963..0279881d32e5 100644
---- a/drivers/hwtracing/coresight/coresight-tmc-core.c
-+++ b/drivers/hwtracing/coresight/coresight-tmc-core.c
-@@ -953,17 +953,6 @@ static const struct amba_id tmc_ids[] = {
+diff --git a/drivers/hwtracing/coresight/coresight-catu.c b/drivers/hwtracing/coresight/coresight-catu.c
+index d1f9c89dfeee..f420000f3280 100644
+--- a/drivers/hwtracing/coresight/coresight-catu.c
++++ b/drivers/hwtracing/coresight/coresight-catu.c
+@@ -612,16 +612,6 @@ static const struct amba_id catu_ids[] = {
  
- MODULE_DEVICE_TABLE(amba, tmc_ids);
+ MODULE_DEVICE_TABLE(amba, catu_ids);
  
--static struct amba_driver tmc_driver = {
+-static struct amba_driver catu_driver = {
 -	.drv = {
--		.name   = "coresight-tmc",
--		.suppress_bind_attrs = true,
+-		.name			= "coresight-catu",
+-		.suppress_bind_attrs	= true,
 -	},
--	.probe		= tmc_probe,
--	.shutdown	= tmc_shutdown,
--	.remove		= tmc_remove,
--	.id_table	= tmc_ids,
+-	.probe				= catu_probe,
+-	.remove				= catu_remove,
+-	.id_table			= catu_ids,
 -};
 -
- static int tmc_platform_probe(struct platform_device *pdev)
+ static int catu_platform_probe(struct platform_device *pdev)
  {
  	struct resource *res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-@@ -1044,6 +1033,18 @@ static struct platform_driver tmc_platform_driver = {
+@@ -702,6 +692,17 @@ static struct platform_driver catu_platform_driver = {
  	},
  };
  
-+static struct amba_driver tmc_driver = {
++static struct amba_driver catu_driver = {
 +	.drv = {
-+		.name   = "coresight-tmc",
-+		.pm	= &tmc_dev_pm_ops,
-+		.suppress_bind_attrs = true,
++		.name			= "coresight-catu",
++		.pm			= &catu_dev_pm_ops,
++		.suppress_bind_attrs	= true,
 +	},
-+	.probe		= tmc_probe,
-+	.shutdown	= tmc_shutdown,
-+	.remove		= tmc_remove,
-+	.id_table	= tmc_ids,
++	.probe				= catu_probe,
++	.remove				= catu_remove,
++	.id_table			= catu_ids,
 +};
 +
- static int __init tmc_init(void)
+ static int __init catu_init(void)
  {
- 	return coresight_init_driver("tmc", &tmc_driver, &tmc_platform_driver);
+ 	int ret;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
