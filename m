@@ -1,97 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011110;
-	b=wD4E2OFCBETnSo1ptxY3ZK4/7c1j1us96hNc90d3yeATQBdvM0az2PG7csdYmlcERg6+
-	 dakBGwz0i+/hL5DjxuwgOWjNNVbeRpRUAr8J227bS4FMJ2kGzq4lla0CnuYCvazfV+wbt
-	 TVk+Vw1BN3mYlL577VVFtR+taqPPhHFA81cT/fwYyEfnWQBsAOy7C/B/lpYLqoenPXBmE
-	 d6aOwPxm++ecng3tzuK9LI+VsEjsyt1fG5l+MsBg1Jarwofjhi43eghmE+1b12AF7EdcN
-	 bou/P2IiXiyNXurUhapsTp4usWwTKr57+GYKMXyFLE/nIf065TVdisLfdY1/mzLi91w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011110;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797011108;
+	b=qnuRNnjuPUMdzrv7glc1E3uI5/So04E4+z830M7QyIDSvJLuqOzK7DgraCnr34eRvs+9
+	 dAvsilWJfv7hBrWgDX9rEW8DMhwjX4YMyZG570j59E37dwqNkt1Sm6Pi6jWhhmwxOB2W0
+	 51ub5tngX0TOG0BDXJtUKBPm5x3PEQqNnWS2GpSYpb/RbZpsqw7LtOEkvuYbD85/FWzIH
+	 tTnoniKmFz2auKi8ft+bv3s5S4IwTi2AoenQjLU+plnFbR5GHpFEM3DrU3I02WGpQIHlC
+	 qzxCj56GHTNw4uVcN6ZZpNvOFpgXqLV59hZ5FkYxU1xdC2vtv//KWJxOABDrj4D6KWA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011108;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=JR/qW7P/ISUCsobJK2abw4FFbvL31oaswtmW0CZ7WAQ=;
-	b=GLqMxPjUgD7Md8gG2ilcA0WTq5uIlKObsTCy+4KmH+obUlQDFIxCrtQ5DhHLMwE9gKu7
-	 hwOaNtvq19zXTGzFgce0viQzxSdUiNLBuQBLrYCzLd4TsMmV6Qw18TszHFZ2o+JMSMIDV
-	 T8n4sTquGVwqCupyDpvsQZxO+iylS1He176GurGxlClhuJ9ESuK0nKIi9Prfoj+tsu5YI
-	 Ru3WPk1WLyYAy3pb3EK/tOVcPiE8exxn9pE2W3Wrzz64BrA9/mFITc3Bd6RQvhYXdACMU
-	 ++LXueE2q/DPEa5S/6SFvT7sHZzvj4cFtdhsy032YfVwkApUzKgBWzOsbq6hiiu0TEA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DZVJBZ3T;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=7dZen+kSifyQ9UAUEu6Vs7sOUxYt1q/Gha0o8Meh1Go=;
+	b=g2GwfBLT7qnC/j+34IA4bvICs75XZlAx1WLmszAHHcFpcp0cwzLT5QnWGkEIidT3I4JC
+	 yFq0jKj4iFgRJ+ZEpnVH1xF6EopfkjHioW2ORMoxk6gj/W90RXLjLpXmLM/OPBQ8CMVts
+	 FvNJgz47qlZI7ij/ZyulP5qpDIgWzKRR8ECKTyYbNWqtRcqIYbVO5t/uf0AeUWKOnLlnX
+	 VGjKYyFTIeUGcr24kR+m/xJYcOZfeiLG/mWgCx/wGhKWnFUq5NcslSf7uQkvn6FnubPem
+	 z+gVc7vN7pm3zOSLpFnoPIw6jK7gDjUQEtoEThJy8MMDWoOBQeGxHmxsBRQ87Oh3WcQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BP7kO2nC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.172
+Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92BBB606A6BB
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:45:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92BBB606A6BB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59E41606A336
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:45:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59E41606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DZVJBZ3T
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso724123f8f.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:45:10 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BP7kO2nC
+Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-55be673e029so46191cf.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:45:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797011107; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Fqvt8N2DvLVx4T6fzwrSjdo59E4N2HaKim/ZeM5VZvlM8agxp6nwxeisMdc3bInHxI
+         uWmnZGiVaIqDSegcbT+mMuzcTYtvDnwMrFmH8lvs0HZbnL25KOQWswW3noBG+wAM3GFC
+         ocTVB+JJyrGZ7y3EVeSYVqIAdPQi/3XaV6l1jgiTjBirzWDeH5MOBPW5IN6i3CiSdiYh
+         TNT/VqB4K+T+RyUJwqXOYgsNmE7RKJFvmArg3yICH7XT23FAsj1j5akIQKTczRIfvk9w
+         orIMFpHrfAZ2yaAldJoiyG2DhQgUl+Q9qn7o7j1fj7y5RlR0DMSWWismdFjl7hFtkFt1
+         O9xw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=7dZen+kSifyQ9UAUEu6Vs7sOUxYt1q/Gha0o8Meh1Go=;
+        fh=tels6hH3HpidLqK+KpFGpT4xZXWOoiAUy7vtH+09BIE=;
+        b=Lna+0VlMMHzOvgtiVWjPXI7Arypxj2/uJMV0mpTTBVaWPqkJZu5RF+uj8ArOejpuQ9
+         0y7HhAUyRxXFma/JirV8PHH3haHaY/vXSqWhOA7W8bjxoJ5RDyrypuCOa0KSDF6NEYib
+         cnPwgMtCyzokwmwI0XzX9nj2gNvV+r6TfYM9rISAfCHVOfmPYo9KvpQEM30W6HGwg58D
+         hIKGXCyDN3Std4Vfu7DQk7uJwXWvirvGk/heuag02q4LDMogsgtFXCnxqMJ1NC4OkDSs
+         r+H9B6Py2SdQiQR9PU9FMtbOLca4u4f37sfEhq0kNhKHA6Z2/bBzv2J0359PnBVvRam9
+         cmxA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797011109; x=1797615909; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=google.com; s=20260707; t=1797011107; x=1797615907; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=JR/qW7P/ISUCsobJK2abw4FFbvL31oaswtmW0CZ7WAQ=;
-        b=DZVJBZ3T4yNaImg9yXub6DZtHCGNHWDex4K0MburbZ8gnNm1qUMalLbCevlWLTsOQv
-         Mb0zsLHaCyrKzSW9iM0v2z5Efw9p2HBgPgPQC+W83rHE+Y7SUOQXyx47zxZ/N18A0/mV
-         68X1455h28s+ndMMV9iPO1AiGGGDX8wjGaMionAJ81KlgZIKmFeSnnIXM+Hvj3ibdokX
-         zzuAupWBBexxYsmUsQrajL+EnM9LQHa9Z0sArZxjhyjdwxa3+3WYiqd+KSm4NduReJ9X
-         rhfGdQaJcMdyx+AEXKXx+1XJiLoSZT2Cv7W4ngSaxLRktPaIPSSBng9cbrdTjd9f7NUN
-         NQBA==
+        bh=7dZen+kSifyQ9UAUEu6Vs7sOUxYt1q/Gha0o8Meh1Go=;
+        b=BP7kO2nCwtJQLEg7De8GEWs75H1EpBB55bavLo/hNAS46BVGZdC66CQ6jppVUD44y4
+         6R8gASH+hzzUWqn8UlZRipg424qTwkOOCXBeEqGHpXbppNjkw4yslpJsCoMk6FsO0Shk
+         smCSPPdT2Y6NQV+WH3ol55cmqgqKeMRNM17mxS6ArG915SE2XtWtbKTrw0ZjtBL8ne/7
+         Fxo2qYuVZWbY3tsl6Kr8nddbdb7yPno5hnO8M0vRpjnMmnvZEqLfEFrGIzdWZRFT2tVO
+         LuJx28J5qBjyKQYjRP78J3W6yAnuCQ3xeqdw0T7J+XaBXpFwnbtgauuNvGG5FCUcTQdh
+         zRpA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797011109; x=1797615909;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797011107; x=1797615907;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=JR/qW7P/ISUCsobJK2abw4FFbvL31oaswtmW0CZ7WAQ=;
-        b=TGxi/MwMbQja7MHHoTS902Duw3uu68Wq1J+ojATJre9z+dW3M3e9DfwpqYa0hrWFF8
-         pMsLLkafRJ7wy2six7v04XhKzUfNT8hGOlSfy/XFFvtoqbYILanQGlR6Bj503Feceh6/
-         ldfLqAdySaHPO1pk0wstQEvDIPfxbX6DYQpeu4ZiWSt9BTtdvp2+zPZlC1YieRWCT/nF
-         AITFIK7EiUKC3eBB+m7UQyxM0o3xHWVUHfa+GCEA1u/AZZ9kwutdaq260Zx4siS6Vgzn
-         nG7RnwpbUiPnvj7DwLxJfaiZjXlp4lQ6JdX3t8BVmrsXFZDVfEt2S1VmL0HALsKEoiO9
-         YkFw==
-X-Forwarded-Encrypted: i=1; AL+hErG9ueWTazSrpvehY76yFDJQFxa8ZFfwna2bfJuHsUzt8RLwH77f6q680+Gdksxt+BD83ynSiDfVIgzPCmQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHCzM2VoS5HXYnYiSkNhFpHFApXvNoTnPXzmYQq8BRncrV+EOv2
-	rm6DPVjCsrcqwrQCfk7Z8xJ4gCr782qZNkElUZSmhj2iXZg/qic3ulqyjx7i7ORi
-X-Gm-Gg: AZFdTZdtGx0P61p9WkLFksDekqlT1zPA0/vcG/OIlcpEdOYYRdeuHJz27e1IZy5x34I
-	5kea68IJ9mOQW1cH9CDb1CUnEFIV46RFzdY8pzq/h4UKwxSlx2hPdDiy6l6ZJdg7BOHW0c0ho39
-	i9RSYbZbfCgwVZaUi17oRIdHM393M4ZzH2UZ0BGGB7ThLeYQmj8OhA4WxBUwwjncA9JoSkhPA6k
-	/55VQgWPwl8HQGK4J+Fxs4xPPlNTt4rsDvdjMI6nxIIMgcL5FJo93UoAcOm0aVbmfdm0FybXGVh
-	W2dqM+f0Gn80TqRNUj8bpIaW7Zkwnw7UdjW0UdEFLt/z3nkf79FMMKpbJo3Z/sYomumGQkVjbHU
-	GRpsqpZs0/e60T5qRQ3/9heDkt/S4HA2EhnErfa/EjRvaP2EN78FW4QkV97cH/NPRVeLWGzDi0M
-	orCggEWA8QjM0KJkaPrGfXy3V8m69IFCDyBXPZhU/mX1JoTB8OOswdTSlQAJE8nKWSJtwNcwXKI
-	0NVZcEZrgBifiZzBTBNaHr1LW9F7+k6K1xokuewjB7WUVlgcjX7vzeoja85efDf9Fvoxh0anRtC
-	foH32OkfXBz7n4zzyAg/bfG29fMGTrjRZ66acMZMrHtix3TpAZ63bXbTIdVRGTPhHA==
-X-Received: by 2002:a05:6000:2c12:b0:4b7:6a63:89b2 with SMTP id ffacd0b85a97d-4e33cc9ec33mr6580970f8f.20.1797011108856;
-        Fri, 11 Dec 2026 09:45:08 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34243ce3esm8729620f8f.39.2026.12.11.09.45.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 09:45:08 -0800 (PST)
-Date: Fri, 11 Dec 2026 17:45:07 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Jisheng Zhang <jszhang@kernel.org>
-Cc: Linus Walleij <linusw@kernel.org>, linux-kernel@vger.kernel.org,
- linux-gpio@vger.kernel.org
-Subject: Re: [PATCH 3/5] pinctrl: berlin: add optional pinconf support
-Message-ID: <20261211174507.379335fb@pumpkin>
-In-Reply-To: <axwhnq0PREZXqCaP@xhacker>
-References: <20261210170630.7887-1-jszhang@kernel.org>
-	<20261210170630.7887-4-jszhang@kernel.org>
-	<20261211103447.794636e6@pumpkin>
-	<axwhnq0PREZXqCaP@xhacker>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        bh=7dZen+kSifyQ9UAUEu6Vs7sOUxYt1q/Gha0o8Meh1Go=;
+        b=x9zUGQGbbSlltLc+r/M9PUCU5NOC8IPXGL94+uB2ibFSuhLGbaDxzJoVXLRHwZm1Sy
+         DHk6G/m02sEIhmOlkwBbapnMsarQyF8iFgybmUmqQDq80z3cfxN3tSArqMGFLKHVPmDs
+         xr97yJ9Mtu1oiJ0xfShwZp/QBt1B0eWdKK0N8Bh2Ucc7RTXHVmct1un5g30fKALjCxh+
+         z2mmkN0LfAZ5VuLadbR2+Y61khr0HiVzZgupbsoM4be7xhd0TCzHAJA8ZmUPBlT2u4Q8
+         SqiFOP7TMvWLcXSYUNVGLn+prdRFLXgpBqkb7MGw0S+40AUjg587iQUJVTSjFL4KjRuY
+         5Z3A==
+X-Forwarded-Encrypted: i=1; AL+hErHoQ4maJ3G5ddHoJV+Ukie2gMwGN8Y/WwHIFNCdZCRWl8LOEXaVrCyRmgGAN8vbzxO7OtdVdMZ3KXuMFmU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/++O0ioG92cF94zzEUsXcD67Xal5p8NQiArkTkDJWemAlNZOkm
+	/Cq+abPRjHCeRffzu/h0IKzWLhnH8oyBgqvi3M4kZ4F2PW919LCxEFvruvSbAr/qtip8owFzXo0
+	c6TCjE/gHrDziIVr54KGVMih/5GEu44uRaZEmPYy8
+X-Gm-Gg: AZFdTZcGChLPX25QuAATIrCz4/RuckgwNQoicJTO+xOP+rzz06JlDtX5rRiBSAp4NjT
+	fYIgZBr7OgewUfCOGEAMo5pJ2tRMnQg2ST69VoW05Z5nu9m0DfokZqEJi0pyEyuZ8VX1epRdcf4
+	8AhoJaqtcldkJETq1qRFszLTzjXMzK6DbY/3k7bzkBrCVtezSAaxlRMfFFnnh9IAf13cc2W7DSK
+	iCa7VGZh1niGZaBGVOXEfnvVMp3AEOHYhsDU1kKLOiIdHkFr7qc26bDT2fYkEb2SDeJasESlDNQ
+	w6K35g40n/VqfGf0SKGL8EHw4qotJY7+ZjAsDJRTNHgL8cyT7YnB/+vI4CxaUTKsvn+BpaXA6Ph
+	rRNPxMPBazQk91QfDOQLmmFwjrgHthZdYYeFreoJV1xMV9dnIw2bMFgEu9DinphzHalAii0nKjJ
+	wyHxCAfp3rqmQ=
+X-Received: by 2002:a05:622a:a958:10b0:55e:6ee6:d0da with SMTP id
+ d75a77b69052e-55ea58b95d0mr942071cf.20.1797011106725; Fri, 11 Dec 2026
+ 09:45:06 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,93 +105,171 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261211022943.4144106-1-irogers@google.com> <20261211022943.4144106-3-irogers@google.com>
+ <039d27d9-4385-43eb-ae07-3e903770b198@linaro.org> <CAP-5=fUSb+z0m3_OYt=1GfeiYOo6+Q7J-K5RgcsxnuxGd7Nn9w@mail.gmail.com>
+ <38653315-6ee5-4737-95a7-c89722dac5f1@linaro.org>
+In-Reply-To: <38653315-6ee5-4737-95a7-c89722dac5f1@linaro.org>
+From: Ian Rogers <irogers@google.com>
+Date: Fri, 11 Dec 2026 09:44:54 -0800
+X-Gm-Features: Aa3M54pr9BXqc4pYtCNGUXYdN0942oUzY59_6QEzG16tEevSf6os6BrLJvzbUaE
+Message-ID: <CAP-5=fVFFJdb2wcmgQzwAbigE1D71xOf67sJjYc6Nthawk5_JQ@mail.gmail.com>
+Subject: Re: [PATCH v4 02/11] perf pmu-events: Ignore backup and non-event
+ JSON files in metric.py
+To: James Clark <james.clark@linaro.org>
+Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, 12 Dec 2026 00:15:26 +0800
-Jisheng Zhang <jszhang@kernel.org> wrote:
+On Fri, Dec 11, 2026 at 9:35=E2=80=AFAM James Clark <james.clark@linaro.org=
+> wrote:
+>
+> On 11/12/2026 16:40, Ian Rogers wrote:
+> > On Fri, Dec 11, 2026 at 7:07=E2=80=AFAM James Clark <james.clark@linaro=
+.org> wrote:
+> >>
+> >> On 11/12/2026 02:29, Ian Rogers wrote:
+> >>> LoadEvents() in metric.py scans model directories and their parent
+> >>> architecture tree for any filename ending in ".json". Editor lockfile=
+s
+> >>> and backup files ending in ".json", such as Emacs dangling symlinks
+> >>> (".#cache.json"), hidden files (".cache.json"), multi-dot backups
+> >>> ("cache.bak.json"), or git mergetool backups ("cache_BACKUP_*.json"),
+> >>> can crash LoadEvents() with FileNotFoundError or pollute the loaded
+> >>> event set. Likewise, metricgroups.json files contain JSON objects
+> >>> rather than event arrays, and leftover generated files
+> >>> (extra-metrics.json, extra-metricgroups.json, legacy-cache.json) do n=
+ot
+> >>> define raw PMU events.
+> >>>
+> >>> Add reusable IsValidDirName() and IsValidJsonFilename() helpers along
+> >>> with _iter_event_dicts() to filter filenames, check os.path.isfile()
+> >>> before opening, verify parsed JSON is a list of dicts before reading
+> >>> event keys, and prune empty or dotted/hidden subdirectories during
+> >>> os.walk().
+> >>>
+> >>> Fixes: 6bd6c5ef6c7a ("perf jevents: Add load event JSON to verify and=
+ allow fallbacks")
+> >>> Fixes: e205952db771 ("perf jevents: Validate that all names given an =
+Event")
+> >>> Signed-off-by: Ian Rogers <irogers@google.com>
+> >>> ---
+> >>>    tools/perf/pmu-events/metric.py | 105 ++++++++++++++++++++++------=
+----
+> >>>    1 file changed, 74 insertions(+), 31 deletions(-)
+> >>>
+> >>> diff --git a/tools/perf/pmu-events/metric.py b/tools/perf/pmu-events/=
+metric.py
+> >>> index 5a8418347fcb..c62d0f10948f 100644
+> >>> --- a/tools/perf/pmu-events/metric.py
+> >>> +++ b/tools/perf/pmu-events/metric.py
+> >>> @@ -6,13 +6,70 @@ import json
+> >>>    import os
+> >>>    import re
+> >>>    from enum import Enum
+> >>> -from typing import Dict, List, Optional, Sequence, Set, Tuple, Union
+> >>> +from typing import Any, Dict, Iterator, List, Optional, Sequence, Se=
+t, Tuple, Union
+> >>>
+> >>>    all_pmus: Set[str] =3D set()
+> >>>    all_events: Set[str] =3D set()
+> >>>    experimental_events: Set[str] =3D set()
+> >>>    all_events_all_models: Set[str] =3D set()
+> >>>
+> >>> +# Generated JSON filenames written into the output tree rather than =
+checked in.
+> >>> +GENERATED_JSON_NAMES =3D frozenset({
+> >>> +    'legacy-cache.json',
+> >>> +    'extra-metrics.json',
+> >>> +    'extra-metricgroups.json',
+> >>> +})
+> >>> +
+> >>> +# Backup files created by git mergetool end in .json and would other=
+wise look
+> >>> +# like valid topic tables.
+> >>> +_MERGETOOL_BACKUP_RE =3D re.compile(r'_(?:BACKUP|BASE|LOCAL|REMOTE)_=
+\d+\.json$')
+> >>
+> >> This is probably ok, but does seem slightly fragile and potentially
+> >> incomplete. Could we not use git to report if the json folder tree is
+> >> dirty? As far as I know we already pretty much require git as part of
+> >> the build.
+> >>
+> >> Practically, I'm sure someone won't add any real metrics like
+> >> "_BASE1...json", but at the same time other things like shell test
+> >> discovery is vulnerable to the same problem, so fixing it here with a
+> >> hard coded list doesn't feel right.
+> >
+> > Good point =E2=80=94 a hardcoded pattern can't catch every possible str=
+ay file.
+> > Two constraints keep us from relying purely on git:
+> >
+> > 1. Tarball/distro builds (including `make tarpkg`) and standalone runs
+> >     like `tests/shell/jevents_bad_key.sh` don't have a `.git` directory
+> >     (similar to how `util/PERF-VERSION-GEN` falls back when `.git` isn'=
+t
+> >     present).
+>
+> Isn't it ok to do a bad build in a tarball build where someone has a
+> dirty checkout? Seems like an unlikely scenario. I imagine files dropped
+> in the tree would be mostly from development which implies presence of
+> git. It doesn't have to be perfect.
+>
+> > 2. Filtering strictly to tracked files (`git ls-files`) would silently
+> >     skip a newly added untracked `.json` file while developing new PMU
+> >     events before `git add`, and we still need the structural/generated
+> >     checks (`os.path.isfile()`, `isinstance(data, list)`, dotfiles, and
+> >     `GENERATED_JSON_NAMES` for old->new in-tree bisects).
+>
+> Yeah that could be annoying, I didn't think of that.
+>
+> I don't know how obvious it would be if we added something like a readme
+> in the json root to say "Only checked in files are considered for the
+> build"? It's not such a different requirement than for source files, for
+> those only ones manually added to the Makefiles are actually compiled. I
+> suppose the nuclear option is to have a hardcoded list of json files in
+> a Makefile that's passed to the generator script? That would match the C
+> build rules, and could be less annoying than some of the obvious
+> problems we've had with json file discovery. I don't think agents would
+> have an issue with keeping it up to date. And that also solves a lot of
+> stale build issues when there are deleted files, because you have to
+> explicitly remove them from the list.
+>
+> >
+> > How about a compromise: when inside a git worktree, have `jevents.py`
+> > check `git ls-files --others --exclude-standard` under the arch
+> > directory (only when `pmu-events.c` is actually regenerated, so zero
+> > overhead on incremental builds) and emit a warning if untracked files
+> > are present, while keeping the filename check as the fallback for
+> > non-git builds / dangling lockfiles / bisect leftovers? Or if you and
+> > Namhyung prefer keeping v4 as-is (or dropping `_MERGETOOL_BACKUP_RE`
+> > and relying on the git warning), I'm happy to go either way.
+>
+> I would say a warning for git worktrees and no fallback at all for
+> non-git. I'd prefer simplicity over other things like speed and
+> completeness, but I'm also not that set on anything in particular.
 
-> On Fri, Dec 11, 2026 at 10:34:47AM +0000, David Laight wrote:
-> > On Fri, 11 Dec 2026 01:06:24 +0800
-> > Jisheng Zhang <jszhang@kernel.org> wrote:
-> > 
-> > I spotted an odd return value, then found a few more things.
-> >   
-> > > Add pin configuration support for newer Synaptics SoCs.
-> > > 
-...
-> > >  
-> > > +#define PINCFG_DS_10BIT		GENMASK(3, 0)
-> > > +#define PINCFG_IE_10BIT		BIT(4)
-> > > +#define PINCFG_PE_10BIT		BIT(5)
-> > > +#define PINCFG_PS_10BIT		BIT(6)
-> > > +#define PINCFG_SL_10BIT		BIT(7)
-> > > +#define PINCFG_SPU_10BIT	BIT(8)
-> > > +#define PINCFG_ST_10BIT		BIT(9)
-> > > +#define PINCFG_DS_8BIT		GENMASK(2, 0)
-> > > +#define PINCFG_IE_8BIT		BIT(3)
-> > > +#define PINCFG_PD_8BIT		BIT(4)
-> > > +#define PINCFG_PU_8BIT		BIT(5)
-> > > +#define PINCFG_SL_8BIT		BIT(6)
-> > > +#define PINCFG_ST_8BIT		BIT(7)  
-> > 
-> > I'd reduce the common part of those names and expand the two
-> > characters that describe the bits.  
-> 
-> I just used HW naming, then people can match them with the HW doc
-> when reading the code.
+Thanks for the review and the Reviewed-by! That makes a lot of sense -
+simplifying this is definitely better.
 
-Most people reading the code won't have the hardware doc.
-Even people who have the hardware and are trying to use it (or fix
-something silly) may not have the docs.
+For v5 I'll drop the backup-filename regex (`_MERGETOOL_BACKUP_RE`) and
+multi-dot backup heuristics from `metric.py` and `pmu-events/Build`,
+keeping only the minimal structural/bisect checks (dotfiles,
+`os.path.isfile()`, `isinstance(data, list)`, `metricgroups.json`, and
+`GENERATED_JSON_NAMES` so old->new in-tree bisects without `make clean`
+keep working), and add a simple git worktree warning in `jevents.py`
+when untracked JSON/CSV files are present under `pmu-events/arch/` (with
+no fallback outside git).
 
-I worked out what pretty much everything means except SPU (which is
-always cleared).
-Even a comment on the definition would help.
+An explicit Makefile list of JSONs is an interesting thought too, though
+with ~1,015 files and the write-if-changed source manifest in patch 5
+already handling deleted files, keeping discovery + the git warning
+avoids extra churn here.
 
-...
+I'll carry your Reviewed-by on the unchanged patches in v5 and let you
+take a quick look at the simplified patches (2, 3, 5) once posted.
 
-> > All the (conf_bits == 10) conditionals are a pain as well.
-> > Someone shoot the hardware designers for adding bits in the middle.  
-> 
-> I can't agree with you any more ;)
-> 
-> > 
-> > Did you try converting the 8 bit form to the 10 bit one before
-> > processing (and after for set below).  
-> 
-> The bit layout of 8bits and 10bits are different, I can unify them
-> but then I need to do some decoding, so I keep the conditionals in v2.
-
-How about:
-	if (config_bits == 8) {
-		/* Convert to 10bit format, most bits shift left one */
-		val = (val & PINCFG_ST_8BIT) << 2 | (val << 1) & 0xf0 | val & 7;
-		if (val & PINCFG_PS_10BIT)
-			val |= PINCFG_PE_10BIT;
-
-	}
-and:
-	if (config_bits == 8) {
-		/* Convert to 8bit format */
-		val = (val & PINCFG_ST_10BIT) >> 2 | (val & 0xf0) >> 1 | val & 7;
-		/* and the same for mask */
-		if (val & PINCFG_PU_8BIT)
-			val &= ~PINCFG_PD_8BIT;
-	}
-(I got lazy with the constants...)
-
-Personally I'd always keep track of the current register value in the driver
-so avoid the (very) slow read from the device itself.
-
-My last 'day job' had a PCIe card with an fpga on it.
-The read latency was getting on for 1us (ISA bus speeds) so stalled the
-host cpu for ~3000 clocks.
-You really didn't want to do reads (single writes are async and ok).
-
-It isn't so bad for config, but you don't want to be doing reads to
-change the IE bit on the fly.
-
-David
-
-	
+Thanks,
+Ian
