@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796949420;
-	b=ZeagqptnvSX68iLoBhFv6dC7yB42ypnae0TBSXc7TFiCOzEk9o6vc/vidm7zuGmLdfMs
-	 SBEdpVFy9Zd2bJ9tWskNXb3AZ84K1VeY59lNuzKrtmrLXUxwgI6bQfgxWEAUjxj9XrDDT
-	 aGPRIWTYdYmIEqT5brUp4xV69veT4sE4f5yNuPf72CKZtqjjbg+GZoE73GS/OB35ZeCXd
-	 1LwVn7MHdJ75RleOhDv53h8thAFjqShGic8lSuYateo/oaetGuwibEcb2P8l3qs8AKYa3
-	 rX8BDIHcQPC6yG/QLxhkNqZE+GWJeA5FYEMdO7tlB846H+RfEYXwldo6c2efehoz5RA==
+	t=1796949423;
+	b=OXAusGye39v9JUOJixsYED6EB6vA6vNTJdApwZpP0883R0WEJNZg9xU/DAZHByl0Dyi5
+	 CSBAqbRqDKOvFooQLWP1yrQIML7pxQEEpsWiqvjJVvBiOojuwpkzcx6485rDp416q7jbN
+	 y1MQl+SJ7WBNbmHUzIXQMnXZvPz6e1MB958bad6FucjRE+Wiaw29PCKUGHhw+VePGPn7S
+	 /KLBt4u6pi+HGHUDLjeVhg+m9gtaeyUskxi+555dADL3Wl0DWPuOb6Iw6MmEq6F9mR+cs
+	 w57uP4nRl+m1ats1l0pi4h3KKwa5kFCOp/Yr3eCyHlE7KUgYhbATk4B4r4q1crnzQxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796949420;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796949423;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/vMFcBwt6iX30mT5jmegNb4t1Ho5gDg57kw5IYN0BFE=;
-	b=Vkv86Rh3n5dvFT0IkPnYsKOiTi5hoxTBMuBjKAg8jYwzUasRvBEHrxqW6dQ9ziRvlTwB
-	 MTj8m9aFBzLTjQt5Ni+3d2tSYA5aqReskQ6yl74x+oPlSbO9KZnC1bq3E8qiAg4XBdBO9
-	 dEK0T+3fgFpgKcALfyE9tmfMHl3TRdtmjxE1fHt/9Ha5d8Y/uL68iARRcZTonS/vTOLkM
-	 er4UBVWKEXM/te1ONHXSUiQ6pxqIwXA3B7ueBmYe2Bvb3Bgy7qnpVVTJ/Dl0Z1jw0xV0+
-	 K3rBEfJKDWiKyldNv/IdP7WiLAU1W4y7J3dSAXbEu3EdFvippFOKrcDT1/AVTK9LX8Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=cFA/lKtQz1BgA0+nvnY7snHqlROl6lkluuPut++SGNI=;
+	b=JDpRkjwYEK/FRJETwFFU5bWXSf2KP5Ej3Pt3LXrC0+pgA/b4ffYV3+cmKhfJB9C12R6X
+	 j/AdeSbMl9HnNOkOCzR20kuCqzMR1xS5ooggzCUS4UkoBvBvgSOiUjmDhrsHXrfs0Ph9k
+	 48rOkzGalTTI4Bc2eWMwSio7BmI5BT1kArv1rpG+YEHwEbsK/UBU3AOXzcF+VjL/x7H13
+	 xYxDySoN59Fgu9BTUbgnP47uKNm2B5twNEXk4bEJG+ZgXjbDhfiiuNHwo/bskP5ulpNj5
+	 iDXNajG74PERH+AmjVTyHRe1yWrn8EJfunf9jwYyq9cPZ6RTHC7sbpxCuEAnkZTJQFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ceNGX8zV;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kZ+WLzZ9;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC929606A33E
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 00:36:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC929606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 998C6606A335
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 00:37:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 998C6606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ceNGX8zV
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so54427b3a.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:36:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kZ+WLzZ9
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so72616a91.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:37:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796949419; x=1797554219; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/vMFcBwt6iX30mT5jmegNb4t1Ho5gDg57kw5IYN0BFE=;
-        b=ceNGX8zVdXk90wlc60+2sK2ab1q2yAtLbVw+WSmHrIVNi4mO2KuW0Sfs9zs8xVlpBP
-         jR109Y1ig/dz5ndY196PhcAdGNcpSOuUU5Ughhs55UAUd8y1R6N5LlzSs9uc9mS6JQ/g
-         DnrCCpjckD/QOT5niFbPs22Se227/a68yLg45Y1TUlMza0rH+ajFBFAFgc5bxA1YRjUV
-         dD3a3HAM3siCHSSIWpUvu7eH9UqMDnY64ZZ+Y5VlQ+v86xstKVF9cOoSB5p6OcBDiXQ2
-         mUIrlUfOTmbW/kIqcYOre7V23NYM0dIFNld87g+wlBm78csyO3cdWl1f6CrRAALSiOQd
-         64jg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796949419; x=1797554219;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796949422; x=1797554222; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/vMFcBwt6iX30mT5jmegNb4t1Ho5gDg57kw5IYN0BFE=;
-        b=wRwX64biB+wmYgab762vlEI50YV1YHTSjfRbA2JSw7+eJ4jDYNm0/j4tAhbxNHbEJa
-         tdKyZ5V28V7Me6TdpdV7ymk1fEaTFh08OPxL/eo9QczZko2WbG4OnaDo8E8iBTI6l0jo
-         rcfJwRnR2bgACH7DB910FybCMplutjinSgdtVenm/1lxQikm1RNwUu4Mv7t1yADtkjpg
-         MAVGQ3f4/1sPEDjcmxh+dnanCk33evYJz5r74nIHSDOGBpMH4ZgCv6/znAXvbQOMw3Ao
-         7yjMJdzUy90LT1QjK3+GyyhZ2S4DGUguzH0EHc12KdCnD3zV5vb0EJFCl9jKdk0g84kG
-         YkxQ==
-X-Forwarded-Encrypted: i=1; AL+hErGZ4iCmbGht+NeqBPfZWo4pHOB3DIb8tCic88rDX74qBzuNcST9NEDsI99dOcd29pRlJ9qz/w6GijwAp3I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFEX6NUvNrFYupDzwn0nes41wEw+UFHHv6LHUSR5xeceIeS2sr9
-	iWjxhWtsZyL7AJAm6m8PQeGlqzmpMWlZCFa++5EHI4GcdB4e52hCriZpuZBSwD33
-X-Gm-Gg: AZFdTZeNfUgRAkh85BCYTEyORJrIuCUxmgZhA7HSl6Z73JBiB6zwgxa98UL/5boDIx5
-	qYAs9BkEzLuY6QeJ5gfVWmEEojAbRiZTAJq6FlsBkRLuLLimROICwmukdKyen0FBqpZ+lnzpYir
-	xOpzrgl0E7q/sU+/dlza5teG1MJNwPjrpg7RXqrBc1XJ7T9Rdedczyqb8pRM9Lrlf9ripmWV/Ob
-	ZWn8J8erdjy0cOy/+G8nPdGHE5EzlCHR7JeEl0BlJaPzpAKiCmd/sa+CYNLHNGWu8NbZiHjJevR
-	grOGplYjxB3/YaF2CauogTJPqgG41LN/Kbc/1I/JU7spD3h2FNmWV6sUNOiAnk4sqnhnOrPFXyA
-	cMzCENijiCVneYYqLWOcab0SvnwZ18Xzon80tirt7FFsN17gS822wdO6Ej2onm24BwNwx42F3ZF
-	GSun+P1YcMrtZxb5Jn9fKFSjWpMWoXp/9cVBmofyizwcKjUZ3dkt+Mv824n6BhRNnqyVqTVNRy3
-	PyetcIyzr/CdYwLUTOkdqA9UjHlQsdT7QXI3IFEXU+2IZgCQlLMcrb+4aTFxKxWHfkHRXSjj+cZ
-	6qVvyz9l0IVFZDdn1X3fzF4eEr2FmHNHLoDL+qJeMlPkSOaK9+NOP7lWj51MaD1qWfGLMQ==
-X-Received: by 2002:a17:90b:4b88:b0:3b8:b7c8:a857 with SMTP id 98e67ed59e1d1-3b8ba1df8aamr682024a91.1.1796949419036;
-        Thu, 10 Dec 2026 16:36:59 -0800 (PST)
+        bh=cFA/lKtQz1BgA0+nvnY7snHqlROl6lkluuPut++SGNI=;
+        b=kZ+WLzZ9mXBt0wlyx8kO6/x4RjdxVtZdEAXLazMhLjbk8LO00F3k8hFKVx6hHh0XYF
+         nDN/BrFuit5r9B4k5YqI82oyy86DBwoJ5CcThtKblihKvg40bpyjpd3nV+8p3udBPcc0
+         3cDQTFLfXuK8OmAQVMRz0p/d3heRmSKf0GkHM4o/NfXj1MN6w51bgyDK3/RTSXIBQKLM
+         GbA6Kc5MtQRvYUybA2SSvJ4C4OMxWvVFQEWtog3yNPc81gmCkhkJDqTSmcBqZ40aoUF1
+         TOq0X5b1vnjOGt2Kpa7mpZvvXTCQSOGKS31wKko5UN8VGYwXSGpqeDo4Ten7yraNyU5R
+         CqGQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796949422; x=1797554222;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cFA/lKtQz1BgA0+nvnY7snHqlROl6lkluuPut++SGNI=;
+        b=LQRT0j7c4IfkvMaQsg0EqzdoMRyUwv9L09PR68EXoQw8L2oKQ+7b9b0IN7rHkEyURc
+         NmjdYxB38AqQOifG+VGRUL9hBAYewgYfM9hfxxlFeX7I+oD5wfdVUiTxNIbe76vrYn5O
+         oqnDyvBmFHal8WNhfE0o//y20PSFYf4xvN3vM6w+wetb0kPUOK/ODRLun07yhT+Lsdh2
+         igyttZK6y9iwMULBVfYeudTtIXvXf3DAmlMa4njiHmuGLbztkA2G2/jVN1p0kRi9001o
+         LOhxjzTuaWyCV3prXhniPBFf3xM8BaFkUtQf8qNtbwMCcJ8YXHfPREBNnLZ8r/tjZmJs
+         Vocw==
+X-Forwarded-Encrypted: i=1; AL+hErGiisRPj/I7QDElp+cO3mhwU0Fy1nSfalqE8WdPTj7VX/SDQxzxsqUoo0OsMAnofqyzOZsDcGaCkGTXIT0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGSrqeli3aeMj6VlPsYWDDMDs8tN1dK3vLOA5YR/0XWgvN3OFfV
+	0ntcr8CErJv1UlcO4AICL3+A9WZ3o3j6yBtgh+4TSjKUbBF/uFzvUGPm
+X-Gm-Gg: AZFdTZcatrTW/G4i0RO+fknqLtvBFWCqvV/zwrKEGXxNkOh2eKoaMp2yw/lo89T9UUA
+	Ye5yuxO9bccpxVCvzHv0Oz4EpjSyhlrzOBGdOzX0jiNaU0X+Y2Lf96jFR/fTEG9jVgrH3hmYwNz
+	kqV5aXQD0JilAsZf8RhycGUu8EkgilEh0/bTlsSwFpV5HKTEegE4xlAeuJ1lb7jf/68UT2mQOpX
+	VyFbV26MEfNXl5XXiTNEobcg6DCoIzuceartaKJlj0EoM7wEJWOJHIcv5Cn34VyZJ2FnM/xz/vg
+	TcGtZzzJZ6k6HR1xaSHVUbz4/QRAdRaY+u6VTEcdUR6FwIbUCp64t3PdLI18/eCEFqIFQ1podIP
+	0UxDEYDw0vXtco0+bIftflM+SH2YSJnHjmy9qViRFzY5GGKj6TlmgFFD1QEeh7Dibrb2XFshCHs
+	+WkyV9NKafikxd+5LSAYVBAG4Ds/M1MgMhIh7h3gKZgjYwEq34utKd1qybHuo0JwwZtA/ZjmVRS
+	np4/05KxKRakck4xCxXftbqKqKz3rsSmLpCr0B0+J11luMA914w1W7bsIi7LoDji4vGIgreC3ZO
+	8XNQNs2frnWnUNHp+bd0fH8qEZpxgent1xo2ZijR7Ax4gmaAFUyT+QRutnr+nWvAKQ9zHA==
+X-Received: by 2002:a17:90b:6cc:b0:3b8:70b2:456f with SMTP id 98e67ed59e1d1-3b8be9d501dmr220726a91.29.1796949421774;
+        Thu, 10 Dec 2026 16:37:01 -0800 (PST)
 Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf05b685sm423131a91.9.2026.12.10.16.36.56
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf05b685sm423131a91.9.2026.12.10.16.36.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 16:36:58 -0800 (PST)
+        Thu, 10 Dec 2026 16:37:01 -0800 (PST)
 From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
 To: Pratyush Yadav <pratyush@kernel.org>,
 	Michael Walle <mwalle@kernel.org>
@@ -88,10 +89,12 @@ Cc: Takahiro Kuwano <takahiro.kuwano@infineon.com>,
 	linux-mtd@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-Subject: [PATCH 0/3] mtd: spi-nor: fix die handling for unexpected SFDP die layouts
-Date: Fri, 11 Dec 2026 08:36:16 +0800
-Message-ID: <20261211003619.178630-1-ericyunlinchiang@gmail.com>
+Subject: [PATCH 1/3] mtd: spi-nor: spansion: only lower the die count of 2 Gb parts
+Date: Fri, 11 Dec 2026 08:36:17 +0800
+Message-ID: <20261211003619.178630-2-ericyunlinchiang@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261211003619.178630-1-ericyunlinchiang@gmail.com>
+References: <20261211003619.178630-1-ericyunlinchiang@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,76 +106,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-These fix three ways a die layout taken from SFDP can make SPI NOR use
-memory it never wrote or erase more than asked:
+The post_sfdp fixups of the s25hx_t and s28hx_t families set n_dice to 2
+on 2 Gb parts, because those parts advertise four dice in SFDP. The
+assignment also raises the count when SFDP describes fewer dice, for
+example a table with an SCCR map but no SCCR multi-chip map. Then
+vreg_offset holds a single entry, and the per-die loops (page size
+detection and status checks) read vreg_offset[1], which was never
+written, and use it as a register address. The volatile quad enable and
+octal DTR setup loops use the same entry (from reading the code).
 
-1. spansion: the 2 Gb override raises n_dice to 2 even when SFDP gave a
-   single die, so the per-die loops read a vreg_offset entry that was
-   never written.
-2. sfdp: an SCCR multi-chip map without a usable SCCR map leaves
-   vreg_offset[0] unwritten.
-3. core: die erase assumes equal, power-of-two dice. With three dice, a
-   64 KiB erase at offset 0 erased the whole first die and kept going
-   past the end of the flash; with a 96 MiB density and one die, a
-   32 MiB erase issued 43 whole-chip erases on 32-bit and returned 0.
+Only apply the override when it lowers the count.
 
-Patch 1 comes first on purpose: patch 2 alone makes a table that lists
-the multi-chip map before the SCCR map end with one vreg_offset entry,
-which the unpatched 2 Gb override reads past.
+devres rounds the allocation up to the kmalloc bucket, so the read stays
+inside the object: KASAN does not report it, KMSAN does.
 
-All three need an SFDP table that does not describe the part correctly.
-SFDP die information is known to be wrong on real parts: the 2 Gb
-s25hx_t/s28hx_t override exists because those parts "advertise 4 dice
-instead of 2", and spi-nor has 23 post_bfpt/post_sfdp fixups that adjust
-what SFDP reports. These patches make the code fail safe when such a
-table also omits or misorders the die maps, or gives a density and die
-count that do not split into equal power-of-two dice. I do not know of
-a real part with such a table and have no multi-die part, so this is
-not tested on hardware.
+The problem was found with an AI coding assistant reviewing the SPI NOR
+code.
 
-Testing: KUnit tests, not included here, that call the real
-spi_nor_parse_sfdp(), spi_nor_scan() and mtd->_erase() behind a fake
-spi-mem controller serving synthetic SFDP images, and log every erase
-and read-any-register command. Run under QEMU on x86_64 and ARM32
-(kunit.py, clang 21), before and after each patch:
-- patch 1: an S25HL02GT-class ID with only an SCCR map reads die 1
-  registers at slab poison + 4 before, die 0 only after. KASAN does not
-  see it (devres rounds the allocation up to the kmalloc bucket); KMSAN
-  reports it, with the origin in spi_nor_parse_sccr().
-- patch 2: vreg_offset[0] reads slab poison and KMSAN reports the read,
-  origin the devm_krealloc() in spi_nor_parse_sccr_mc(); after, the map
-  is dropped. Tables with SCCR before SCCR-MC are unchanged.
-- patch 3: the erase command sequences in the list above before; after,
-  16 or 8192 4 KiB sector erases for the partial requests and one chip
-  erase for a whole single-die flash. Two-die whole-chip and die-sized
-  erases keep the die path.
-With 42 public SFDP dumps from the list archive (sha256 checked against
-the posted value), the series changes neither the parsed parameters nor
-the erase command sequences (whole chip, one die or half, every
-power-of-two length at 0 and at that length; 1172 erases in all),
-on x86_64 and ARM32, and none of the dumps meets the conditions above.
-I can send the tests if they are wanted.
+Fixes: df6def86b9dc ("mtd: spi-nor: spansion: Add support for s25hl02gt and s25hs02gt")
+Fixes: 68a86d183390 ("mtd: spi-nor: spansion: add support for S28HS02GT")
+Cc: stable@vger.kernel.org
+Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+---
+ drivers/mtd/spi-nor/spansion.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Not done: the volatile quad enable and octal DTR loops would write
-registers at the stray address from patch 1; that is from reading the
-code, not run. Flash larger than 4 GiB is not covered.
-
-These problems were found with an AI coding assistant (Claude)
-reviewing the SPI NOR code, which also drafted the fixes and the tests;
-a separate exhaustive simulation of the erase and SCCR logic, also
-written with the assistant, found the 96 MiB case and checked the
-fixes.
-
-Eric Yun Lin Chiang (3):
-  mtd: spi-nor: spansion: only lower the die count of 2 Gb parts
-  mtd: spi-nor: sfdp: ignore the SCCR multi-chip map without an SCCR map
-  mtd: spi-nor: erase by die only when the dice split the flash evenly
-
- drivers/mtd/spi-nor/core.c     | 24 +++++++++++++++---------
- drivers/mtd/spi-nor/sfdp.c     |  8 ++++++++
- drivers/mtd/spi-nor/spansion.c |  4 ++--
- 3 files changed, 25 insertions(+), 11 deletions(-)
-
+diff --git a/drivers/mtd/spi-nor/spansion.c b/drivers/mtd/spi-nor/spansion.c
+index b1b14ed0f..172629afb 100644
+--- a/drivers/mtd/spi-nor/spansion.c
++++ b/drivers/mtd/spi-nor/spansion.c
+@@ -645,7 +645,7 @@ static int s25hx_t_post_sfdp_fixup(struct spi_nor *nor)
+ 	}
+ 
+ 	/* The 2 Gb parts duplicate info and advertise 4 dice instead of 2. */
+-	if (params->size == SZ_256M)
++	if (params->size == SZ_256M && params->n_dice > 2)
+ 		params->n_dice = 2;
+ 
+ 	/*
+@@ -716,7 +716,7 @@ static int s28hx_t_post_sfdp_fixup(struct spi_nor *nor)
+ 	}
+ 
+ 	/* The 2 Gb parts duplicate info and advertise 4 dice instead of 2. */
+-	if (params->size == SZ_256M)
++	if (params->size == SZ_256M && params->n_dice > 2)
+ 		params->n_dice = 2;
+ 
+ 	/*
 -- 
 2.53.0
 
