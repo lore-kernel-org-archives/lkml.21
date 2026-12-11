@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003221;
-	b=zHzWMUn6a+RL7hVABRoUCBDG3vkFWA2BBH625ksF0BkThCMs5AFIuLvEqzPsSSmlBjyz
-	 B0ilgsj4PEi/jsab2JlSvc5XDCO03JTGnqXwrW6mHKjJwycLwaamGNu/VuKkITqtbDsi/
-	 FNMKsAbE9vOowUwq+nqzzyp9Rkc4h3A/tBg7r4stMQID/aX3iS+OkuMQE5HBZ3PTj/RDK
-	 hyuzDdRUdYNhLEzt3iNKDdoNIjZwSJ0Hv+UqwEd+ajM3VqUYURryHCl0DtCT0OFHlJqZe
-	 HuRltnLiwZeQugORu91zmfquxhUjGZVGzutx7O6i1poMoPSBo1RI7/3aM8Fs7ed3VWg==
+	t=1797003223;
+	b=Uy3U2uZUOg1eV3q2wN15X6h2HXGaZfmuRJGtt7R7uKyesWbNDZuZKxxyzX/spDPMCMH7
+	 Gh2QwE4FiZLnSe3cwS1A+p4dNvYGaYsHh0iK/rp7YBzOnl3s+3/I/1plXiUjtrdiDhW7e
+	 VOWCsIfvTJOuiHgn5qJmUxO1d2QI4BYIPaeoBiPqsM/42CA99OM/Fpmc4IK+eNPwmHoOY
+	 07PpdGQpRe1srwSulfd0VbzH1IHo3wzlmK9b3Mxvx4jwwzRcqYln5rD/iCQm/Js0Z2K8O
+	 sw5BygyJ7DepfAcwiDRM+Cs00vvoG2cAcqwbkSslo2nvcRIMauzFMtRSvLml4SgvQSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003221;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003223;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3PLbEEgw7R4V3HsLbebbA51BslleT5+o5hfuCRT0l6Y=;
-	b=Q96Yuat0JE2BF7z7xJLNwIyZkif3K7aGSSKmeE8af7MC4+3VvA7EiJnwmDBTZQcZs46A
-	 oRKMEwWtl4RLCNNezdxhoFJZ8n+YpVVPFQdGuKOs38QWocz2PTVlUXJiwdvGAcwgehTs9
-	 f8nG7uoXWIiEy9Xdqa13ZpcUX6NUZMBjaz7bIuwebxek7sVvGL79bz81P6mGUOcKPQXS6
-	 hEPdhEhTvpZOfRSfUbAsXDSdtyPRA21LGVnfN5eyYxv76MJvTFAqvDklWnS2g+UxN9UmV
-	 2FhAeehtMj3SNG7Rzy6u4y559FR1q8sC0zPNdxfSqZ6C698CXs58FkziafrWovO5CIA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=GquW/WZ2gK4OeKuVDao9KY4vIntPldz/eg5kmZruVc8=;
+	b=GF7D1N9UHZubIfEkUzcq3NTvtHrGT6MBf7J+85ybPx+fNykKP1p1OWpYKOij79c59hgd
+	 HVoiR8Iw9WRXV1ssVqcGgJuZKndqgwxKCm7Vo0pGnvsi6j+aB+EcYZ3bBoPA2cK3sL2/V
+	 PbDGPdJRRjBwei8VdJmfvrxqYsNDHhZBcRLL/zJ4tvdxwEV4jRgwFlZYiAkqwcDl1pd+E
+	 806KkwPql7UJdbB+/AEKlnVXuHbsg5zeQ9PR8I/VxovThu+Uq6EiXpeI6ueVcLZX+MioA
+	 Se2EWdqR8LAUUK4Sj+WYhNlhdg1fRev7X0wehGLu6qLONc2LSYbb5158V6YM7onfIqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="O/w47slD";
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z6sxtt4o;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2787606A327
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:33:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2787606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E12F606A33A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:33:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E12F606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O/w47slD
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso356345f8f.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:33:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z6sxtt4o
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc254f61cdso7257565e9.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:33:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797003219; x=1797608019; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3PLbEEgw7R4V3HsLbebbA51BslleT5+o5hfuCRT0l6Y=;
-        b=O/w47slDeI0shrotkzDIjaUFYvaZf8bfE9CMC5RCtOpJ50cYrGu2d5qVaySfSq10VP
-         SPOy6xm7dEPPccx51Bm3zx/y/02iRFXVipJuSDfa0R+HKSbn+/U9pk+iNFkzhPBdqyfy
-         ZqqIVMfqE7VaPcaGuFqQ/DQvmjTJg8pliJ/GshUd6nRHbi0eeI17rW19KgN3IDMv4a6H
-         DzkV6dLlTQSfSBQXRhjfa747zXsLZLLl15Dk4VuwOTJExtxn2Mo/ed3fwN/G2aY0cYAP
-         uhq7/pPHMxly2Zqc8sMSeHwQVSkcdPrGF3VI0GMb/BaAGgQHuBe/pYgVaU0QSG5jfMVq
-         1e3A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797003219; x=1797608019;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797003221; x=1797608021; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3PLbEEgw7R4V3HsLbebbA51BslleT5+o5hfuCRT0l6Y=;
-        b=Fkfn7SiZv/H99O24vZVfVlmiA3c91qy7wacmn72GoAFjsgU3e7fXV+G/qmLFtf9rNV
-         aaqDXQ0SBKpDRz4x6PzStKtV4LiTwHXbF8QH7qEGlCCpUQrqnS8b6G9QEzVWRwhPQOcY
-         Em6q103BWixJec97XPZ0BL+fh4ogApRXb/yzfLVh26nJMiM+BIbHNeEwwVW9tE51p21x
-         X7ctoblwOPHhSGpjezg+Pkmn/PXO29q6P3TqTJwAc0q4yoeEQY9PWKy4fhVX0zODMk1X
-         6f3fZLs5Mr5qjce93CloN+d0xNJCCU72xohZ9iA/X0EYL8anB5j1v1eir1ToR7DNiE+F
-         8sLA==
-X-Forwarded-Encrypted: i=1; AL+hErGelqlkjIaL0/b4KYZYKN9Q8HDpdR4K2IX7BCQfQQoF4d/CcleQ/DFz/kvhRN9HIbvV5wv66VWU4Wb2Q24=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+kGOOXTuYAIR6zzpOdQOv0wxk8sAEh9LiMPpgwaz9My0O2dPhk
-	MP6GZLGnUAB1Bkrmtf06J/utcTvOLjRvNSWyngZkmkS6o1owcDtWsd83
-X-Gm-Gg: AZFdTZcjlDuVM9hee5P9Kx7nDDINvtjYMYVWlEJSNRRg79BbPFrn05o45RQEHU2rPY1
-	VhRdrNmAJ40LwRVtJb5TgTaxafWURuOdU/4Rn5e6nyFB/e1TKelyX4ZpPChcab5OI2zag07fnf/
-	0JCoyZmK5zz8E58SWja1kCxhJzj3PcY5hW+c8qab4mGzlrRXqIzpQ8iESgPo9wcYZbFwVK5HTou
-	b5FT1oyBBH3edfFnvRjOBqlHI2382zM0EE+ROsJMMf2XwralGs5nQZTxepO2il440JFfAWJCURy
-	9Mx2v0KQ1onxnbzeg+hKmK1Rooy5pbevxmbrJyf4fx3zyoUG/OxVsUeaTvceaFn7UR8rn31Qd6E
-	RcsdlDkKMGEyKyVClOl6CaS+mYJhFvtq79/ck5ntD+43Dux22xgWwnRiV9wqOffIZ7anQBaHsA6
-	7jB0KEmCZr+Ys9oqkF8jeBwHE45NxMibcZDC7P0Bo2eME12wR+rozbZFB+PYsAFIZHuoMIp69Xo
-	JyoNzGfdESn6T0Tm23KVEObLQr2tLJdX4pVrPeiJf4NrYCo85DSitrsbr31SDIgDGgQ4Q2tUdjF
-	TxeWtqI4xniJQPtMT7iKiykJxNMoGYwJ0DTAmat1pHGlnibsd90=
-X-Received: by 2002:a05:600c:3e88:b0:4a1:fa27:df7c with SMTP id 5b1f17b1804b1-4bc27a543femr62869595e9.34.1797003219116;
-        Fri, 11 Dec 2026 07:33:39 -0800 (PST)
+        bh=GquW/WZ2gK4OeKuVDao9KY4vIntPldz/eg5kmZruVc8=;
+        b=z6sxtt4oiaN8owcEhG0K3TPr2REFuGhjFrZkQIcI4KZhhRh9kQS3zWSnTZwc17lS08
+         8KrFDuMAkZXggOO7TAi8qB6d/WvW8aWEg++E0//52FtUgMHQZc5Zb6VO3otZk3OY4gMg
+         fnFtzIKkS1Hh2Jj4pmAmjb6ntCXshZBDm9+WjrS5Sh1Uvi+aUOZ4oJcPqZmr9yjWTCgQ
+         klCOc2Z/pX2YhB0hsbYDP9EKKqFL5116xzGsHAubU901fbK24PLjZe5glEpkJEvd7hlm
+         1M19MG/6VCunDi4mJxnNPqQ8rZ3zDT/lVXnvRonWtAfcT6WIDP3D1ehXswbAPWkJ7yvW
+         64Sg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797003221; x=1797608021;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GquW/WZ2gK4OeKuVDao9KY4vIntPldz/eg5kmZruVc8=;
+        b=AhRbd8LA2PtYcRP+icqz+/YJlpRS8rrhMG0eyzWxPkZef9XeCprhmsnHPksKkpl9l5
+         ngCiwaZ3e2n4Pq4zfMb8XjhdbD3uV3knj5I9Tt/KAH2Lhlc35V38jVPf9WSVv9u12nu7
+         pyOCBsc38hDZXu9frHn8BRK1g9lLlHNAxCL43R4EyBmnXzX378ke9pzu/6TZchwPTCwj
+         h6K503Pr3ewwunScW2v5CsczHsBLTBbBHCGrfP8JdIu7gbDO/gCuRONWp6QRVUiv6+B8
+         fmSwlR5YCj/ZiaQASmqNslcNFpn09I4AZssAnREvqbfNqJetXn3FQusZoSlV4C3Ng7XE
+         G3+A==
+X-Forwarded-Encrypted: i=1; AL+hErH2fywK94nDZBaHTbg7Ykc2doronmxmCENDmwxaY196kFXNDB5pleggnWFFm2+9D6NFsn4NZhR81ixXnpM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ZkS4t1qCQoyeCG+G00qER/s2eAYGBNs2kCadQBkhcnl1yB4M4
+	q3SfeJmpva4+nEngAiHYFYQjkz6fWGhP4Id4P/Ed/1eiyGkDnjR3dYbh
+X-Gm-Gg: AZFdTZc6POfvbFr2bbJYaX/g6YX9TdBu7e83R1J2S4s418H4GWys9s2XWVIEX4/rZq3
+	iv7XpB3HEmp+Mkcz0sSzVRGRyAgerz4UQkXB4Id7O3kD/mkIRvvrC2bkH84R2NO0hiI+yo1KPjn
+	nkeGm/ecyQK7dm72sRf1hD77UCjOcpmmdyOltPFhQ82K2thJZGKzT6ijYRa/Kn5UW6CSj0VoMHI
+	MT0pWmncuhIfdP1Hiit/r0dWqToDBWhWhp1KyeiKX9SCXbeHlMoehnKIHAS6eCYDGkJqJb1ki1Y
+	hNnwj67b0DprUwPVgexF05wm3ymyoxiF2mMnfVG+t8oqr1m6+rQxib7KeBucifpgKlK2JnPabEE
+	drOJXAzwnSPKotzIXPzw6BKdXLYICPyTRtJCdl/TcVUgthCVyhdbZg8TVWOhWo362/1oH/XiYuM
+	/Uc+w6AzxeWADX/k9XDn1umM6LBj7wLx0r6OljysqNMf4rxxwCfAL2BpXP5m3RVhlOlUiHygywv
+	8QTDHDFNCn0atEhutqXZ3I4cn4mgDceTKc+3NUJNOA39v6MkupQL5lSVOlnB3GuwrpxliK/eie8
+	ijKjpc20//PqjpgWCGhs3jXrFjS/XXUtrpTy2T09B307zqJ0ZJdh
+X-Received: by 2002:a05:600c:6215:b0:4a8:cb23:f71b with SMTP id 5b1f17b1804b1-4bc27b66898mr67307305e9.18.1797003220743;
+        Fri, 11 Dec 2026 07:33:40 -0800 (PST)
 Received: from angelo-Precision-7550 ([2.58.136.216])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342af5fd1sm6613466f8f.49.2026.12.11.07.33.37
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342af5fd1sm6613466f8f.49.2026.12.11.07.33.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 07:33:38 -0800 (PST)
+        Fri, 11 Dec 2026 07:33:40 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
@@ -91,10 +92,12 @@ Cc: Daniel Palmer <daniel@thingy.jp>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH 1/2] dt-bindings: clock: Add SigmaStar SSD20xD CLKGEN
-Date: Fri, 11 Dec 2026 16:33:35 +0100
-Message-ID: <20261211153336.1657776-1-angelo.compagnucci@gmail.com>
+Subject: [PATCH 2/2] clk: mstar: Add SigmaStar SSD20xD CLKGEN driver
+Date: Fri, 11 Dec 2026 16:33:36 +0100
+Message-ID: <20261211153336.1657776-2-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261211153336.1657776-1-angelo.compagnucci@gmail.com>
+References: <20261211153336.1657776-1-angelo.compagnucci@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,138 +109,251 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The clock generator (CLKGEN) of the SigmaStar SSD201 and SSD202D makes
-the clocks of most peripherals. Each clock has a gate and a mux that
-selects one of the MPLL outputs or the 12 MHz reference.
+Add a driver for the clock generator (CLKGEN) of the SigmaStar SSD201
+and SSD202D. The register layout comes from the SigmaStar vendor kernel.
 
-Describe the block as one clock provider. It takes the MPLL outputs and
-the reference as input clocks.
+- Each clock is a gate and a mux in a 16-bit register. Register it as a
+  composite of the generic mux and gate.
+- The gate bit is set to stop the clock.
+- Some mux inputs are MPLL outputs divided by a fixed factor inside the
+  block. Register them as fixed factor clocks.
+- Two or three clocks share each register, so one lock covers all of
+  them.
 
-The ID header has the clocks of the UARTs, the SPI and I2C masters and
-the EMAC bus. More IDs can be added at the end later.
+The CPU, bus and memory clocks of the block are not registered. The
+boot loader sets them up, and gating them would hang the SoC.
 
 Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 ---
- .../bindings/clock/sstar,ssd20xd-clkgen.yaml  | 79 +++++++++++++++++++
- .../dt-bindings/clock/sstar,ssd20xd-clkgen.h  | 21 +++++
- 2 files changed, 100 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/clock/sstar,ssd20xd-clkgen.yaml
- create mode 100644 include/dt-bindings/clock/sstar,ssd20xd-clkgen.h
+ drivers/clk/mstar/Kconfig              |   8 ++
+ drivers/clk/mstar/Makefile             |   1 +
+ drivers/clk/mstar/clk-ssd20xd-clkgen.c | 192 +++++++++++++++++++++++++
+ 3 files changed, 201 insertions(+)
+ create mode 100644 drivers/clk/mstar/clk-ssd20xd-clkgen.c
 
-diff --git a/Documentation/devicetree/bindings/clock/sstar,ssd20xd-clkgen.yaml b/Documentation/devicetree/bindings/clock/sstar,ssd20xd-clkgen.yaml
+diff --git a/drivers/clk/mstar/Kconfig b/drivers/clk/mstar/Kconfig
+index b9bcb5e028141..b9e9194263559 100644
+--- a/drivers/clk/mstar/Kconfig
++++ b/drivers/clk/mstar/Kconfig
+@@ -14,3 +14,11 @@ config MSTAR_MSC313_MPLL
+ 	help
+ 	  Support for the MPLL PLL and dividers block present on
+ 	  MStar/Sigmastar SoCs.
++
++config SSTAR_SSD20XD_CLKGEN
++	bool "SigmaStar SSD20xD CLKGEN driver"
++	depends on ARCH_MSTARV7 || COMPILE_TEST
++	default ARCH_MSTARV7
++	help
++	  Support for the clock generator of the SigmaStar SSD201 and
++	  SSD202D. It makes the clocks of most peripherals.
+diff --git a/drivers/clk/mstar/Makefile b/drivers/clk/mstar/Makefile
+index 17d97eedcd366..2e501edc24798 100644
+--- a/drivers/clk/mstar/Makefile
++++ b/drivers/clk/mstar/Makefile
+@@ -5,3 +5,4 @@
+ 
+ obj-$(CONFIG_MSTAR_MSC313_CPUPLL) += clk-msc313-cpupll.o
+ obj-$(CONFIG_MSTAR_MSC313_MPLL) += clk-msc313-mpll.o
++obj-$(CONFIG_SSTAR_SSD20XD_CLKGEN) += clk-ssd20xd-clkgen.o
+diff --git a/drivers/clk/mstar/clk-ssd20xd-clkgen.c b/drivers/clk/mstar/clk-ssd20xd-clkgen.c
 new file mode 100644
-index 0000000000000..5afb12e98e1c4
+index 0000000000000..d857861601c40
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/clock/sstar,ssd20xd-clkgen.yaml
-@@ -0,0 +1,79 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/clock/sstar,ssd20xd-clkgen.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: SigmaStar SSD20xD clock generator
-+
-+maintainers:
-+  - Angelo Compagnucci <angelo.compagnucci@gmail.com>
-+
-+description: |
-+  The clock generator (CLKGEN) of the SigmaStar SSD201 and SSD202D makes
-+  the clocks of most peripherals. Each clock has a gate and a mux that
-+  selects one of the MPLL outputs or the 12 MHz reference, some of them
-+  divided by a fixed factor.
-+
-+  The clock IDs are in include/dt-bindings/clock/sstar,ssd20xd-clkgen.h.
-+
-+properties:
-+  compatible:
-+    const: sstar,ssd20xd-clkgen
-+
-+  reg:
-+    maxItems: 1
-+
-+  clocks:
-+    items:
-+      - description: 12 MHz reference
-+      - description: MPLL 432 MHz output
-+      - description: MPLL 288 MHz output
-+      - description: MPLL 216 MHz output
-+      - description: MPLL 172.8 MHz output
-+      - description: MPLL 144 MHz output
-+      - description: MPLL 123.4 MHz output
-+      - description: MPLL 86.4 MHz output
-+
-+  clock-names:
-+    items:
-+      - const: xtal
-+      - const: mpll-432
-+      - const: mpll-288
-+      - const: mpll-216
-+      - const: mpll-172
-+      - const: mpll-144
-+      - const: mpll-123
-+      - const: mpll-86
-+
-+  "#clock-cells":
-+    const: 1
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - clock-names
-+  - "#clock-cells"
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/clock/mstar-msc313-mpll.h>
-+
-+    clock-controller@1f207000 {
-+        compatible = "sstar,ssd20xd-clkgen";
-+        reg = <0x1f207000 0x200>;
-+        clocks = <&xtal_div2>,
-+                 <&mpll MSTAR_MSC313_MPLL_DIV2>,
-+                 <&mpll MSTAR_MSC313_MPLL_DIV3>,
-+                 <&mpll MSTAR_MSC313_MPLL_DIV4>,
-+                 <&mpll MSTAR_MSC313_MPLL_DIV5>,
-+                 <&mpll MSTAR_MSC313_MPLL_DIV6>,
-+                 <&mpll MSTAR_MSC313_MPLL_DIV7>,
-+                 <&mpll MSTAR_MSC313_MPLL_DIV10>;
-+        clock-names = "xtal", "mpll-432", "mpll-288", "mpll-216",
-+                      "mpll-172", "mpll-144", "mpll-123", "mpll-86";
-+        #clock-cells = <1>;
-+    };
-diff --git a/include/dt-bindings/clock/sstar,ssd20xd-clkgen.h b/include/dt-bindings/clock/sstar,ssd20xd-clkgen.h
-new file mode 100644
-index 0000000000000..cdf709820da8a
---- /dev/null
-+++ b/include/dt-bindings/clock/sstar,ssd20xd-clkgen.h
-@@ -0,0 +1,21 @@
-+/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
++++ b/drivers/clk/mstar/clk-ssd20xd-clkgen.c
+@@ -0,0 +1,192 @@
++// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * Clock IDs of the SigmaStar SSD20xD CLKGEN
++ * SigmaStar SSD20xD clock generator (CLKGEN)
++ *
++ * Each clock is a gate and a mux in a 16-bit register. The mux selects
++ * one of the MPLL outputs or the 12 MHz reference, some of them divided
++ * by a fixed factor inside the block.
 + *
 + * Copyright (C) 2026 Angelo Compagnucci <angelo.compagnucci@gmail.com>
 + */
 +
-+#ifndef _DT_BINDINGS_CLOCK_SSTAR_SSD20XD_CLKGEN_H
-+#define _DT_BINDINGS_CLOCK_SSTAR_SSD20XD_CLKGEN_H
++#include <linux/array_size.h>
++#include <linux/bits.h>
++#include <linux/clk-provider.h>
++#include <linux/device.h>
++#include <linux/err.h>
++#include <linux/io.h>
++#include <linux/mod_devicetable.h>
++#include <linux/overflow.h>
++#include <linux/platform_device.h>
++#include <linux/spinlock.h>
 +
-+#define SSD20XD_CLK_UART0	0
-+#define SSD20XD_CLK_UART1	1
-+#define SSD20XD_CLK_UART2	2
-+#define SSD20XD_CLK_FUART	3
-+#define SSD20XD_CLK_MSPI0	4
-+#define SSD20XD_CLK_MSPI1	5
-+#define SSD20XD_CLK_MIIC0	6
-+#define SSD20XD_CLK_MIIC1	7
-+#define SSD20XD_CLK_EMAC_AHB	8
++#include <dt-bindings/clock/sstar,ssd20xd-clkgen.h>
 +
-+#endif
-
-base-commit: 417432d5d21879d31b198426adf54c10e27e5f96
++/* Input clocks, in the order of the binding */
++enum {
++	IN_XTAL,
++	IN_MPLL_432,
++	IN_MPLL_288,
++	IN_MPLL_216,
++	IN_MPLL_172,
++	IN_MPLL_144,
++	IN_MPLL_123,
++	IN_MPLL_86,
++};
++
++/* Fixed dividers of the block */
++enum {
++	DIV_MPLL_288_2,
++	DIV_MPLL_288_4,
++	DIV_MPLL_216_2,
++	DIV_MPLL_216_4,
++	DIV_NUM
++};
++
++struct ssd20xd_div {
++	const char *name;
++	u8 parent;
++	u8 div;
++};
++
++static const struct ssd20xd_div ssd20xd_divs[DIV_NUM] = {
++	[DIV_MPLL_288_2] = { "mpll_288_div2", IN_MPLL_288, 2 },
++	[DIV_MPLL_288_4] = { "mpll_288_div4", IN_MPLL_288, 4 },
++	[DIV_MPLL_216_2] = { "mpll_216_div2", IN_MPLL_216, 2 },
++	[DIV_MPLL_216_4] = { "mpll_216_div4", IN_MPLL_216, 4 },
++};
++
++/* A mux parent: an input clock or a fixed divider */
++#define P_IN(n)		(n)
++#define P_DIV(n)	(0x80 | (n))
++#define P_IS_DIV(p)	((p) & 0x80)
++#define P_IDX(p)	((p) & 0x7f)
++
++#define SSD20XD_MAX_PARENTS	4
++
++struct ssd20xd_clk {
++	const char *name;
++	u16 reg;
++	u8 gate_bit;
++	u8 mux_shift;
++	u8 mux_width;
++	u8 num_parents;
++	/* in mux value order; the values after the last parent are unused */
++	u8 parents[SSD20XD_MAX_PARENTS];
++};
++
++#define SSD20XD_CLK(_id, _name, _reg, _gate, _shift, _width, _parents)	\
++	[_id] = {							\
++		.name = _name,						\
++		.reg = _reg,						\
++		.gate_bit = _gate,					\
++		.mux_shift = _shift,					\
++		.mux_width = _width,					\
++		.num_parents = sizeof((const u8[])_parents),		\
++		.parents = _parents,					\
++	}
++
++#define UART_PARENTS	{ P_IN(IN_MPLL_172), P_DIV(DIV_MPLL_288_2), P_IN(IN_XTAL) }
++#define MSPI_PARENTS	{ P_DIV(DIV_MPLL_216_2), P_DIV(DIV_MPLL_216_4), P_IN(IN_XTAL), \
++			  P_DIV(DIV_MPLL_288_2) }
++#define MIIC_PARENTS	{ P_DIV(DIV_MPLL_288_4), P_DIV(DIV_MPLL_216_4), P_IN(IN_XTAL) }
++#define EMAC_AHB_PARENTS { P_DIV(DIV_MPLL_288_2), P_IN(IN_MPLL_123), P_IN(IN_MPLL_86) }
++
++static const struct ssd20xd_clk ssd20xd_clks[] = {
++	SSD20XD_CLK(SSD20XD_CLK_UART0, "uart0", 0xc4, 0, 2, 2, UART_PARENTS),
++	SSD20XD_CLK(SSD20XD_CLK_UART1, "uart1", 0xc4, 8, 10, 2, UART_PARENTS),
++	SSD20XD_CLK(SSD20XD_CLK_UART2, "uart2", 0xc4, 12, 14, 2, UART_PARENTS),
++	SSD20XD_CLK(SSD20XD_CLK_FUART, "fuart", 0xd0, 0, 2, 2, UART_PARENTS),
++	SSD20XD_CLK(SSD20XD_CLK_MSPI0, "mspi0", 0xcc, 0, 2, 2, MSPI_PARENTS),
++	SSD20XD_CLK(SSD20XD_CLK_MSPI1, "mspi1", 0xcc, 8, 10, 2, MSPI_PARENTS),
++	SSD20XD_CLK(SSD20XD_CLK_MIIC0, "miic0", 0xdc, 0, 2, 2, MIIC_PARENTS),
++	SSD20XD_CLK(SSD20XD_CLK_MIIC1, "miic1", 0xdc, 8, 10, 2, MIIC_PARENTS),
++	SSD20XD_CLK(SSD20XD_CLK_EMAC_AHB, "emac_ahb", 0x108, 0, 2, 2, EMAC_AHB_PARENTS),
++};
++
++/* Several clocks share one register */
++static DEFINE_SPINLOCK(ssd20xd_clkgen_lock);
++
++static int ssd20xd_clkgen_probe(struct platform_device *pdev)
++{
++	struct clk_hw *div_hws[DIV_NUM];
++	struct clk_hw_onecell_data *data;
++	struct device *dev = &pdev->dev;
++	void __iomem *base;
++	unsigned int i, j;
++
++	base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(base))
++		return PTR_ERR(base);
++
++	for (i = 0; i < DIV_NUM; i++) {
++		const struct ssd20xd_div *d = &ssd20xd_divs[i];
++
++		div_hws[i] = devm_clk_hw_register_fixed_factor_index(dev, d->name, d->parent,
++								     0, 1, d->div);
++		if (IS_ERR(div_hws[i]))
++			return PTR_ERR(div_hws[i]);
++	}
++
++	data = devm_kzalloc(dev, struct_size(data, hws, ARRAY_SIZE(ssd20xd_clks)), GFP_KERNEL);
++	if (!data)
++		return -ENOMEM;
++	data->num = ARRAY_SIZE(ssd20xd_clks);
++
++	for (i = 0; i < ARRAY_SIZE(ssd20xd_clks); i++) {
++		const struct ssd20xd_clk *c = &ssd20xd_clks[i];
++		struct clk_parent_data pdata[SSD20XD_MAX_PARENTS] = {};
++		struct clk_gate *gate;
++		struct clk_mux *mux;
++		struct clk_hw *hw;
++
++		mux = devm_kzalloc(dev, sizeof(*mux), GFP_KERNEL);
++		gate = devm_kzalloc(dev, sizeof(*gate), GFP_KERNEL);
++		if (!mux || !gate)
++			return -ENOMEM;
++
++		for (j = 0; j < c->num_parents; j++) {
++			u8 p = c->parents[j];
++
++			if (P_IS_DIV(p))
++				pdata[j].hw = div_hws[P_IDX(p)];
++			else
++				pdata[j].index = P_IDX(p);
++		}
++
++		mux->reg = base + c->reg;
++		mux->shift = c->mux_shift;
++		mux->mask = GENMASK(c->mux_width - 1, 0);
++		mux->lock = &ssd20xd_clkgen_lock;
++
++		gate->reg = base + c->reg;
++		gate->bit_idx = c->gate_bit;
++		gate->flags = CLK_GATE_SET_TO_DISABLE;
++		gate->lock = &ssd20xd_clkgen_lock;
++
++		hw = devm_clk_hw_register_composite_pdata(dev, c->name, pdata, c->num_parents,
++							  &mux->hw, &clk_mux_ops, NULL, NULL,
++							  &gate->hw, &clk_gate_ops, 0);
++		if (IS_ERR(hw))
++			return dev_err_probe(dev, PTR_ERR(hw), "failed to register %s\n",
++					     c->name);
++		data->hws[i] = hw;
++	}
++
++	return devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get, data);
++}
++
++static const struct of_device_id ssd20xd_clkgen_of_match[] = {
++	{ .compatible = "sstar,ssd20xd-clkgen" },
++	{ }
++};
++
++static struct platform_driver ssd20xd_clkgen_driver = {
++	.driver = {
++		.name = "ssd20xd-clkgen",
++		.of_match_table = ssd20xd_clkgen_of_match,
++		.suppress_bind_attrs = true,
++	},
++	.probe = ssd20xd_clkgen_probe,
++};
++builtin_platform_driver(ssd20xd_clkgen_driver);
 -- 
 2.53.0
 
