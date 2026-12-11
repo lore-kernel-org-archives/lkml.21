@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797012582;
-	b=Xjig5bWkRw5kGkHQ/2FSTIO9b8blQMEBPlik4WWdEK74o4SB6s7RWekJ26/128zZZ0Uo
-	 IihEtU2SY8EDFLtU/vrwaA51L3OihxyILVZ6NTKyqTMOjZPWtI5D8GURGrlwt9lxuhM0c
-	 HW6Mt3wwvmKpBZUqB0+zKPBKKqWDJ4CgfpF+0CFtD+LrDSHQhJEkjkMZB7iHzYWzZDs3H
-	 X5pIiOd7n0gk1YKPEubq90cHY8cEm2dFEo6zT+JA58jKoFmOkaFDyOaFHRfHalP7faiHX
-	 T5FKtufPi/j6wnaDhqD7t9Etek6A8oqOc4NS8MYfXhlnKL841P+pp9Z1N0vII7fvsdw==
+	t=1797012618;
+	b=vf1dqlwlYlkvMG5l5blonnwUSURTpuN/o1BgnKPnSc8jeCdaePPgh1r+Y7nJn5EceGk4
+	 V4wrKX2WdiFfJISYzPiV5TXEAQLCrow137nVE1Km/wYKUXcuNsXDhFypgEkhIYGeUGIiO
+	 EwgxlazJ5h7ounwnRDM8bmV/LeskUvLrWBaU/3h5aKIHgrOv5ZASGwvspVdJVQOJfSr81
+	 NLT6ASG3+U+AUp/xhHocJD0dTLQgMmM2P5Sk8iUNj12ue61IkXBXPWnA9qGBlpUIEm3+s
+	 H61KuO07TMsTGB1HgmAsCWPDGVyZnGLlQma5sr8S4PqncWtfqYFDpzKe9bezbQ4hwDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797012582;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=ECmjNs5+7wvwVYiz3CZ6er/qqgM+0YmRhYAyQcxrnz0=;
-	b=NfvgxcOvDgxWZwxlAFT5wbbqRD/aWuhvZCElXO/9WmYQMWfg3M+W/C6oUgALarvUiExp
-	 VgZ9CKqdeNLHbGWqWDgQ27kPPMaLKs3LxHpQwg1HbOJWrN9/EtN8sCt5rVFy7oI4oWy7J
-	 VWWCMwMViSnUVT4aSwo+CYh9f3mJNBLSz9sD+ofJDEgqeTeRZcjqGMcRRISVQUz1v+2hz
-	 f6QOXDk7CYHuEPQ47vZWp+llqu5l3LNst91r5xuVYiVB1soYycxTSkgcMbu4g5dXMCmVj
-	 wQn6NOnmo8eMbOjvWknnAPNLHoNSSut2pFD5/A9g2BbjJkUggPsa6UVK4aLCzEwy/Cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797012618;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=POjdzBO/7vquMJ82DCtOIdQV7gUF9sQSGnM3ABK/utg=;
+	b=qaJ0CmiX3cehu7WpfjWXqE7kPfeQMoGASeacOLAWlWnxBfmyqqSuS7AY3VD5oGMYYoie
+	 uLH/IUZELxQJGm+BNKD0TTIlnlwrlqM3NiY1UMh4JLnhgmcin+xD6RrAUNN9SDOHuCe58
+	 VBvE0jBltWsO6BglKeh8Ev3F5cYrSJo+flrZAq97ZJp83DDKmLB7X09p0cT5Xg9GlcHkg
+	 AmgNwM8ofr1kqkgthuCW3mUGS7lcr3epFUYBEAdSZusWe8pw0RVLv7KOhLAgFfVjYvNQr
+	 jZ/0XzoicreUuuu1ZU+UHJ8ImI/CS7EsjhoiSXKyQ54e4NtemhhPBs2Wg3nDUfJfqRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NogX8VNA;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lDLEd6cL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58CC0606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:09:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58CC0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15A11606A325;
+	Fri, 11 Dec 2026 18:10:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NogX8VNA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797012581; x=1828548581;
-  h=date:from:to:cc:subject:message-id;
-  bh=ECmjNs5+7wvwVYiz3CZ6er/qqgM+0YmRhYAyQcxrnz0=;
-  b=NogX8VNAROMWC4if02dCpjbXDdk9+T8rpzJCTx9nriD5fp6k1kuAUa7a
-   InHbbzaZE3qvbtQnyxN+evXiEwbUv5wgdio4Pz4nCCzRRWu111Gf6oTqT
-   S+j2yVgxYw/dvuNRCyIXt3p5z2xf5MsNM3W4s+K5uFNaYEmXzgZhrT5dm
-   txDLe5tYUyo2pngsYTm3Nq1PVfM0BNE8RThD6pXz6ig7jEPSQm/0H5F1o
-   sA2eXvjm5CF2Y8d9RXYPzTtaYzAFKtLH7/2eUrdTuHTsVNZCH5YxPwW6U
-   rzctGNpGkw085uJX4lvZsFyd/49HvWO8wtmLsqXDtL5bqbXm+7RJi6ld0
-   w==;
-X-CSE-ConnectionGUID: 9NMEtJJnT7yp49VJ2SeLtQ==
-X-CSE-MsgGUID: rBD9rvafQ4S2RRlHWDNX6g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6022007"
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="6022007"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 10:09:40 -0800
-X-CSE-ConnectionGUID: vgnEtzbyReuUTTd/n+tvQg==
-X-CSE-MsgGUID: 3jgng1qbSpKzG7FX3+Owhg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="16485964"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa009.jf.intel.com with ESMTP; 11 Dec 2026 10:09:39 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xc53o-00000000AgW-2kwq;
-	Fri, 11 Dec 2026 18:09:36 +0000
-Date: Sat, 12 Dec 2026 02:08:46 +0800
-From: kernel test robot <lkp@intel.com>
-To: Ruoyu Wang <ruoyuw560@gmail.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Hans Verkuil <hverkuil@kernel.org>
-Subject: vmlinux.o: warning: objtool:
- cec_receive_notify.isra.0+0x331: ignoring unreachables due to jump table
- quirk
-Message-ID: <20261212015533.EpJViXs4-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lDLEd6cL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 665FE1F01563;
+	Fri, 11 Dec 2026 18:10:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797012617;
+	bh=POjdzBO/7vquMJ82DCtOIdQV7gUF9sQSGnM3ABK/utg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lDLEd6cLXJyHr7lElLQ6MrgAn5sdKrgjdyXXemK+5Snl5imgFQVk29bf+BalZCfcr
+	 JgSZtEzQKDmOLAMqYi/3XLM4f3j84hy/qiMGTimvaKbP3czZy4heQZpp433gYbSxKe
+	 lb9Zn2/5E6VeZfpBmWRe5OUTzbucuru23RmcwLorR/TKGmRcxbrPe3Yrt/hq4dDoaB
+	 NamzvM4DUomHC43NKO4CbGYD/5nIN3euOHJ2ZNXOG1DCm/7jehISiuhwosWUSiUe4V
+	 tpc20FKW6Ak0Ql4EYNpOLjvWRoY5lcmqaor20MQEqNKlk94Jk2EtiNag8CiMy9S455
+	 jqSRdSF9s/g+g==
+Message-ID: <sashiko-outbox-264225@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v15 50/58] cgroup/cpuset: Add cpuset_cpus_allowed_rcu()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
+Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
+In-Reply-To: <9fa9ee441612acb6392ce078592ab3b4fac093cf.1797008330.git.mathieu.desnoyers@efficios.com>
+References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
+ <9fa9ee441612acb6392ce078592ab3b4fac093cf.1797008330.git.mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,25 +59,131 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Date: Fri, 11 Dec 2026 18:10:15 +0000
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   b3b75d4f18c4fe2f2be3cb718095483d46330808
-commit: 1924d0788caa6c66fd320dd4704fae99487fd2c7 media: cec: Serialize exclusive follower delivery
-date:   5 months ago
-config: x86_64-buildonly-randconfig-1004-20261210 (https://download.01.org/0day-ci/archive/20261212/20261212015533.EpJViXs4-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261212/20261212015533.EpJViXs4-lkp@intel.com/reproduce)
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] cgroup/cpuset: TOCTOU race in guarantee_active_cpus() under
+  RCU
+- [Low] cgroup/cpuset: missing data_race() in cpuset_cpus_allowed_rcu()
+--
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 1924d0788caa ("media: cec: Serialize exclusive follower delivery")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261212015533.EpJViXs4-lkp@intel.com/
+commit db82bd30ae1291026e816b13d6b3134b60cde5de
+Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-All warnings (new ones prefixed by >>):
+cgroup/cpuset: Add cpuset_cpus_allowed_rcu()
 
->> vmlinux.o: warning: objtool: cec_receive_notify.isra.0+0x331: ignoring unreachables due to jump table quirk
+This commit adds cpuset_cpus_allowed_rcu() to read a task's allowed
+cpuset CPUs under RCU without taking cpuset_mutex or callback_lock, and
+updates guarantee_active_cpus()'s comment to allow RCU-only callers.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+> index 7cc8577179958..3154667258675 100644
+> --- a/kernel/cgroup/cpuset.c
+> +++ b/kernel/cgroup/cpuset.c
+> @@ -511,7 +511,8 @@ static inline bool partition_is_populated(struct cpus=
+et *cs,
+>   * One way or another, we guarantee to return some non-empty subset
+>   * of cpu_active_mask.
+>   *
+> - * Call with callback_lock or cpuset_mutex held.
+> + * Call with callback_lock or cpuset_mutex held. Or call it under RCU
+> + * alone, and accept a stale mask, as cpuset_cpus_allowed_rcu() does.
+>   */
+>  static void guarantee_active_cpus(struct cpuset *cs, struct task_struct =
+*tsk,
+>  				  struct cpumask *pmask)
+
+[Severity: Medium]
+Can guarantee_active_cpus() return an empty pmask when called under RCU
+alone?
+
+guarantee_active_cpus() reads cs->effective_cpus twice without
+callback_lock or cpuset_mutex: first in cpumask_intersects(), then in
+cpumask_and().  On cgroup v2, update_cpumasks_hier() calls
+reset_partition_data() on non-partition updates, which transiently writes
+an all-zero mask into cs->effective_cpus before copying
+parent->effective_cpus whenever cs->cpus_allowed is empty or disjoint
+from parent->effective_cpus:
+
+CPU0                                CPU1
+cpuset_cpus_allowed_rcu()
+  guarantee_active_cpus()
+    cpumask_intersects(
+      cs->effective_cpus, pmask)
+      -> true
+                                    update_cpumasks_hier()
+                                      spin_lock_irq(&callback_lock)
+                                      reset_partition_data(cs)
+                                        cpumask_and(cs->effective_cpus,
+                                          parent->effective_cpus,
+                                          cs->cpus_allowed) -> 0
+    cpumask_and(pmask, pmask,
+      cs->effective_cpus)
+      <-- pmask becomes empty
+                                        cpumask_copy(cs->effective_cpus,
+                                          parent->effective_cpus)
+                                      spin_unlock_irq(&callback_lock)
+
+When pmask comes back empty, __cpuset_cpus_allowed_locked() takes the
+top_cpuset fallback and masks out subpartitions_cpus instead of walking
+up to parent_cs(cs).  For a task in a member cpuset under a valid
+subpartition, this returns CPUs from top_cpuset's root domain rather than
+the task's partition.
+
+In the later deadline callers that reach cpuset_cpus_allowed_rcu()
+outside a rebuild (commits "sched/deadline: Count again a departed task
+that a boost brings back" and "sched/deadline: Keep a reaped deadline
+task in a rebuild"), this misaccounts the task's deadline bandwidth into
+top_cpuset's root domain until migration, release, or a later rebuild.
+Could guarantee_active_cpus() check the result of cpumask_and() and retry
+or walk up to parent_cs(cs) instead of returning an empty mask?
+
+[ ... ]
+
+> @@ -4861,6 +4862,23 @@ void cpuset_cpus_allowed(struct task_struct *tsk, =
+struct cpumask *pmask)
+>  	spin_unlock_irqrestore(&callback_lock, flags);
+>  }
+> =20
+> +/**
+> + * cpuset_cpus_allowed_rcu - return cpus_allowed mask from a task's cpus=
+et.
+> + * @tsk: pointer to task_struct from which to obtain cpuset->cpus_allowe=
+d.
+> + * @pmask: pointer to struct cpumask variable to receive cpus_allowed se=
+t.
+> + *
+> + * Similar to cpuset_cpus_allowed(), but read the cpusets under RCU
+> + * alone, so that a caller can hold a raw spinlock. RCU keeps the cpusets
+> + * from being freed. Without cpuset_mutex or callback_lock, a change of
+> + * the cpusets in progress can make the mask stale. The caller must
+> + * accept a stale mask.
+> + */
+> +void cpuset_cpus_allowed_rcu(struct task_struct *tsk, struct cpumask *pm=
+ask)
+> +{
+> +	guard(rcu)();
+> +	__cpuset_cpus_allowed_locked(tsk, pmask);
+> +}
+
+[Severity: Low]
+Will this trigger KCSAN data-race warnings on cs->effective_cpus and
+subpartitions_cpus?
+
+__cpuset_cpus_allowed_locked() and guarantee_active_cpus() perform plain
+bitmap reads of cs->effective_cpus and subpartitions_cpus, while writers
+such as update_cpumasks_hier() and partition_xcpus_add() mutate those
+masks in place under callback_lock.  Callers outside a rebuild
+(dl_task_undepart() and dl_task_depart() added later in this series)
+invoke cpuset_cpus_allowed_rcu() without cpuset_mutex, callback_lock, or
+data_race().
+
+Wrapping the lockless read with kcsan_disable_current() and
+kcsan_enable_current() (or data_race()) would prevent KCSAN from
+reporting these expected concurrent reads.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797008330.gi=
+t.mathieu.desnoyers@efficios.com?part=3D50
