@@ -1,91 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017339;
-	b=cklbzmBQkmowcVi7eT9bF5ridlfYR3DJdqXaZdBTylK51h5s/2xqu2l628dobvph44e8
-	 wZ85OvD+iKxXZdOtTqLa6GXqG9nfjXxRvyYlUJKy9m8RLV2Cmizt/FZyH5k8DWxDJkOes
-	 XmvbDMBecEIIbRpBXsvJ//01VNve7PCMXW4ekRtJmF4scTmvC2IHppe9md1mMcrmxssXZ
-	 tMn83MhpQowXgisBIE/LVpQja/rM9gIO/Vl3jLDGEnjSQiByaDnGlS27T1JfCAocgY5yw
-	 wAwIOeuZlQAea9UBbtO60/T7b8qY7l9NGjl3LD1atFhDHxyfc35BqB7FaomQIgNfudw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017339;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=r9iMb1R5Qy6PgNYtCbCmD5IYXz6yXYxguAvIjxF6GeQ=;
-	b=4OrRCAhp/pT5QkcD2ZMF9AW4XQN17gF8ue4V4KbEHDpd0MOth3ZX4Y9DCzL3gF6s7jjo
-	 JfjpdN0nhcEOiEhHSHE+WDalAQPLrqMxETi+ySszBjgEeNXTU3Zc+T6b8HOBJcA89Pnfn
-	 DFE7j9H5/ugm0Nq8RKiqnODKEas/a3HuJtYIn2RdFjws8RAPG/hTAKna5/YeZpyaJR9/r
-	 IQ1qKE+hzcdtqfnE+NlViO5LrnLGB9VB9FqAM1IS0/tV5N4VNqV7yr6uUJlIK3qhSrsaK
-	 dc09Ga3r3HMrTuMqPtBdSa3mYlD8YW1pGjk7bAtbPNGI2lQqWDAxBxIK6s2Tu/8n4Mg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="Yg/UqGfN";
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.166
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797017360;
+	b=Hm5AVlSWQCckfYrt3gLUoUirT2ePTawlBB2OVyWOGGPEXo0d9y93rAlp/B2NezExqyRH
+	 AiE+fxnL9dIKXij0DfCZUd6MoFF8vmFTZc04xuRaUOe0yFYhstVxZocIUN72bLwU1ukbc
+	 B7EElOmvDH4Q2Rw83pUJbMhgkyeQU3GOA/4mfyYXAOllgmHjK4ITXWM+TOJiymOyAVddi
+	 VPUBEZVxo1jmpvDAx8j/4TH4pqueVfxdiy4MbGk2Jbnz/CWaeNJ6SMRQKbzY/gKnOIIv2
+	 aQIhD9y9TZAISnDbparijSo71t3EoJZBz9kEwD/bHCswf+QcAxxQregT246wufGaNWA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017360;
+	h=DMARC-Filter:DKIM-Signature:Date:Subject:In-Reply-To:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:From:To:Cc:Message-ID:
+	 References:X-SimpleLogin-Type:X-SimpleLogin-EmailLog-ID:
+	 X-SimpleLogin-Want-Signing;
+	bh=o+FIYh9kEX5oLfn0Oe1hi/VPceO42yiP+E3pqV2l978=;
+	b=wvVnIB97e51su0kT6D5Wj8jkHkXLYeqFClhZXXffzHGiXZGCH9ejPwNzbe9EN5+0h8xJ
+	 KDcO9y9zSC2mlR/ClcpSE217sU5uQ8Jmvgc6VuzyeJeB5cDV6MZYXOoYrmfipVBusjUHp
+	 mxxD1or5izX/54JNknEAsEqUUZPdrGlB1zYoowHAjRtLisrZZGX+w4Lqxx3I82de4FSkd
+	 aI5T8BFodIkuMhacWcKf3kaWEGN8HwXaXXnOa3R4CFn96aIQaT62eVEpSst+hiskv//BX
+	 cR90DtJHl7OjFNh+8B7iyyt2oAgCDufu17hUrgQFm9jkiG+mdxBtJHro3S7mXU88czA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=8alias.com;
+	spf=pass smtp.mailfrom=8alias.com;
+	dkim=pass header.d=8alias.com header.i=@8alias.com header.a=rsa-sha256 header.s=dkim header.b="cb3NqzP/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.166
+Received: from mail-200166.simplelogin.co (mail-200166.simplelogin.co [176.119.200.166])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23223606A325;
-	Fri, 11 Dec 2026 19:28:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23223606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A44F5606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:29:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A44F5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=8alias.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8alias.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Yg/UqGfN
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBH0FrJ1933747;
-	Fri, 11 Dec 2026 19:28:54 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=r9iMb1R5Qy6PgNYtCbCmD5IYXz6yXY
-	xguAvIjxF6GeQ=; b=Yg/UqGfNc33Ne4ae6FwFY9EuMOwDKGKTQqk/ryr7Fepm6U
-	wG5ZkQX4vYaUJAqLWOc9Jj85cI7FQEjLxRTMROf/EP+DN+5xeR3b5df2LzAG9tII
-	R6BKChKsPofnbRNlKHn+CsM6yi/DiSOH9bknYHGwss6dpW2PCrGapEGAMePhN1N2
-	eXSIz+l2eiElHkYs0MUzFD4Rxt6WQbxDwQg/zuBQmZpxGexjyKlNdV51A5aWII57
-	VsHiU2mGWHGJ0iLbUWi5vkd1nzhrIzL20b4GEgAX5kAJQsGKlUnWAVZJrWVxva0O
-	ncEQd1RS0Q3FfXVisJWiXRi/OAODjnR5LBOF9eCg==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qvyt2-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 19:28:54 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBH4I8m1902479;
-	Fri, 11 Dec 2026 19:28:53 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jfjxv08rs-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 19:28:53 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BBJRxX721430976
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 11 Dec 2026 19:27:59 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 97D4458054;
-	Fri, 11 Dec 2026 19:28:52 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id E19ED5805A;
-	Fri, 11 Dec 2026 19:28:50 +0000 (GMT)
-Received: from osiris (unknown [9.111.53.232])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
-	Fri, 11 Dec 2026 19:28:50 +0000 (GMT)
-Date: Fri, 11 Dec 2026 20:28:48 +0100
-From: Heiko Carstens <hca@linux.ibm.com>
-To: Mike Rapoport <rppt@kernel.org>
-Cc: Alexander Gordeev <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-        linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org
-Subject: Re: [PATCH v3 17/19] s390/execmem: Add EXECMEM_KPROBES range
-Message-ID: <20261211192848.17564Ac0-hca@linux.ibm.com>
-References: <20261207150127.1701117-1-hca@linux.ibm.com>
- <20261207150127.1701117-18-hca@linux.ibm.com>
- <179692144863.4191794.1669971877083894381.b4-review@b4>
+	dkim=pass (1024-bit key, unprotected) header.d=8alias.com header.i=@8alias.com header.a=rsa-sha256 header.s=dkim header.b=cb3NqzP/
+ARC-Seal: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626; t=1797017357;
+	cv=none; b=2Q//ovOvRGj6IzpKyZRPo/pzGdS147e+bv/4TQ4yeK7k2HaPhV31nJRz6oPDaCHxZH+q5j1gq5aqZvWx5GxLRlM3INzCBqJk3DEWG3DL/RVDhvNZT48OpTLR8FmFulN6a28s/G1gEvz815DSCJpQ/KLVSQ+/QSMoaq7a7TP0c7Mq14Ca5h+Y40+kOGW19IWuY4H9l16BX8sNL40cabmKQm/hPjBbWqG6HquGs80Ca1drN83X1UNZirlS2xEBIhcXzx6ql6GkikQnQhk50A4CPfBvjoiwXOov02HLdG/8soGr4r/IuIpo96WfoafKLLiDz62Tq7XwKzVEn8JunHNwRA==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626;
+	t=1797017357; c=relaxed/simple;
+	bh=o+FIYh9kEX5oLfn0Oe1hi/VPceO42yiP+E3pqV2l978=;
+	h=Date:Subject:In-Reply-To:From:To:Cc:References; b=omJ/1U6t6eJcDzqCkrkxSRWEJ6DgEO//qmq4bnJu1+hrL6YEdEASSiOqKE9P+djBNl6im7c2u1VtVlFeEGRo/n49Qd/7RCPY+w/twetUCqVRJzZd7LHKct8jjUq45RTNckZMaFbZaIikd14z9OjydXRqHEVeJONWai9H4N7/J5YGdPJHVD59l5xyNC82fM4P37Me1WW9sIhpUu16AmvsVvWvPuU3Jrt/y4r1n7KD8mZEJaMUN4+L8wEt6QS2+8/vy0TB9WOzHVMTyKL5dHI4AMtBqflbiAjaF8TDDIXAZ6odZ3tXGjK0gdXbT+ioaOCXoAaK/9ASmbjYn6bUo6Z0dA==
+ARC-Authentication-Results: i=1; mail.protonmail.ch
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=8alias.com; s=dkim;
+	t=1797017357;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=o+FIYh9kEX5oLfn0Oe1hi/VPceO42yiP+E3pqV2l978=;
+	b=cb3NqzP/g06eSOhJPXY6z5OO5foBQxEc3f2k3CkvAuz64VGGMpmGI0DameQBHcjtDXeZ4f
+	y//R0rXIoPTiDWJrOEb0wstE/MnbBV2obpRY3IlL28SfzYfIb6WHdIaCGOOr5pKy9z91Ol
+	wzug28CsNjkY8Y/oWw5Qdt09lV7nI/E=
+Date: Fri, 11 Dec 2026 19:29:10 +0000
+Subject: Re: [PATCH RESEND 6.12.y 0/2] Fix ioremap of addresses above 4 GiB on
+ x86-32 PAE
+In-Reply-To: <b264c510-1bdb-4b1c-a5e3-43b6b30a4d19@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,94 +64,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179692144863.4191794.1669971877083894381.b4-review@b4>
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: W00p5vLdLekvLxWY_3FMqCBOCEjg8WNm
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA3NSBTYWx0ZWRfX0b5cEzcvEed4
- rUwS6iHnUuTfnug4LHKqC5yM7rOiadeZJNXbZxu1svlKnYfvfUngHJvmAKBp7ccMOq3N/2Yz/ny
- nj0L0kTLwb22VSa5pvA6wH3fguI3G7BxhLssx/qL+aQz6LdqzETRjFhR2jOQj8IkIYaFvG6giKt
- sISu1RShuzUKi4qNTV5U8UaHey6tyi0GzcXtGjVWs4DvCvUDnefuUXZ4IUz/DpXQKUkQLtGwZCx
- qtp7Mh2EZxtn1tvoXkbJNec2my//8le6HaxdsBty+3MM9iUlh6SUhf0Ii24BVw0s1b+19/14Ihc
- sal7I0GYKPTcRyPQJbXf1hyzGGXW5SIbM9OfwHUIJnofWnv2CJnhG9Dhho3D9+I/KFHrweSuNSN
- 3ewkVwRRQVM5Ec9SnAZdVJL/HPl8Q7rHHjQ/ZM7TGPV8NXmS2wSErPX3vemji329BR7cFClRGrK
- ha/c3T6xawLnIZ/1ONA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA3NSBTYWx0ZWRfX+d/P5jHsaYF2
- lqSdRG5stRAQ3mGhE3M8yAPUTXJvON9qxNhhlQpPSsm5ZJlzj3W9YQT+/rJLVPEGrbfru0pYweH
- k8wT9GffLxEUkBCZClWiOLanZZ3W4Jo=
-X-Proofpoint-GUID: W00p5vLdLekvLxWY_3FMqCBOCEjg8WNm
-X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b1c4ef6 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
- a=emnlQE_A-X6lJ3RsaYsA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_04,2026-12-11_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 clxscore=1015 suspectscore=0 spamscore=0
- impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612110075
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: =?utf-8?q?Radek_Marci=C5=88a?= <github.unusual340@8alias.com>
+To: Dave Hansen <dave.hansen@intel.com>,Sasha Levin
+ <sashal@kernel.org>,stable@vger.kernel.org
+Cc: Thomas Gleixner <tglx@kernel.org>,Ingo Molnar <mingo@redhat.com>,Borislav
+ Petkov <bp@alien8.de>,Dave Hansen
+ <dave.hansen@linux.intel.com>,x86@kernel.org,Andrew Morton
+ <akpm@linux-foundation.org>,David Hildenbrand
+ <david@kernel.org>,linux-mm@kvack.org,Arnd Bergmann <arnd@arndb.de>,Michael
+ Kelley <mhkelley58@gmail.com>,linux-kernel@vger.kernel.org
+Message-ID: <179701735704.6.3040549551865701971.1853860078@8alias.com>
+References: <179693390501.7.3488757405834672446.1850839084@8alias.com>
+ <2026-12-11-1-daily-reply-0022@kernel.org>
+ <b264c510-1bdb-4b1c-a5e3-43b6b30a4d19@intel.com>
+X-SimpleLogin-Type: Reply
+X-SimpleLogin-EmailLog-ID: 1853860084
+X-SimpleLogin-Want-Signing: yes
 
-On Thu, Dec 10, 2026 at 06:50:48PM +0200, Mike Rapoport wrote:
-> Hi Heiko,
-> 
-> > Add an EXECMEM_KPROBES range with PAGE_KERNEL_ROX protection, so that
-> > execmem_alloc(EXECMEM_KPROBES, ...) returns ROX memory. This makes the
-> > s390 specific alloc_insn_page(), which calls set_memory_rox(),
-> > obsolete. Remove it in favor of the generic implementation.
-> > 
-> > All supported machines support EDAT1. For hypervisors which do not
-> > pass through EDAT1, EXECMEM_ROX_CACHE is disabled, and the direct-map
-> > alias is left writable for the sake of simplicity.
-> > 
-> > This needs to be addressed probably in common code execmem.
-> 
-> I'm not sure I follow what exactly needs to be addressed in the common
-> code.
-...
-> > -void *alloc_insn_page(void)
-> > -{
-> > -	void *page;
-> > -
-> > -	page = execmem_alloc(EXECMEM_KPROBES, PAGE_SIZE);
-> > -	if (!page)
-> > -		return NULL;
-> > -	if (set_memory_rox((unsigned long)page, 1)) {
-> > -		execmem_free(page);
-> > -		return NULL;
-> > -	}
-> > -	return page;
-> > -}
-...
-> > +			[EXECMEM_KPROBES] = {
-> > +				.pgprot	= PAGE_KERNEL_ROX,
+> This looks like a purely theoretical problem that can only be
+> triggered in _highly_ contrived environments. I don't want to ack it
+> because then I'm on the hook if it regresses something _real_.
 
-The "problem" is that with EXECMEM_ROX_CACHE disabled, a call to
-execmem_alloc(EXECMEM_KPROBES, ...) does not result in an implicit
-set_memory_rox() call in execmem core code.
+Incus VMs hit this and won't boot correctly with a standard 32-bit
+Debian image and 4GB of RAM. That's how I found the problem in the
+first place.
 
-That set_memory_rox() call would change the direct map alias as a side
-effect. Now the alias stays writable and non-executable. With
-set_memory_rox() the alias would be read-only and non-executable.
+Only the second commit is theoretical, but it was the same fix, so I
+included it.
 
-Reason is that execmem_alloc() calls execmem_vmalloc() and then
-__vmalloc_node_range(), which creates the PTEs with the requested pgprot.
-But there is no set_memory_rox() call, so the direct map stays unchanged.
 
-With EXECMEM_ROX_CACHE enabled however there is such a call in
-execmem_vmalloc_rox(), which makes the alias read-only.
-
-Just trying to say that there is an additional non-obvious change with this
-patch, which I think should/could be addressed in commmon code. It probably
-doesn't matter at all for s390, since all machines / hypervisors support
-large mappings, and therefore EXECMEM_ROX_CACHE is enabled.
-
-Hope that makes sense (and wasn't obvious anyway).
-
-> Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-
-Thank you for taking the time to look at this series!
