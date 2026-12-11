@@ -1,85 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796951207;
-	b=p0C2dLTZAlo0mlXfqFBeoO9yg4bjF/4zRtW7+dSKVDZiKvKZVjTgH8nLYxlOGNI7Z8zb
-	 nTWX6xpgtZGkUsSzD05/9Lm36XsceHWaApOR5tw6mNoI8F3DDFgMZzKFmwoBU4wA/2SZy
-	 xhOpg9YSmu3tupUoc7XRQgNz+KzLmB8Fce+CMxjs6Mofvnoi3i+A1RPU7ChZKnzKiaaXT
-	 kYLIfMuv7nrW9BfiPX8h0BAr/YqIZffHgq6uvBaAQAMbzG92DAxG7GyDGlo4hsouppyxW
-	 lwsrQ27Md5jwS5KLxSLpvYXyqiy+qNyJ8d0OE0TR1MdRJjBvjb1pUY1/w4GTDmJDuxg==
+	t=1796951210;
+	b=CaNhX7F/Pes70ucHbEAWAKvcbD0BBcGGpaxw3iK7GCtHcZmUZf9IvpcbqQ9dItxwDR6v
+	 iGa8BFtnk7FNsLAXftmdCOdAzoOl8o9SxOh4IwqiMDTBEBzx3EBrvGQ5UjlHo4peBfU6Q
+	 o/evSzZ0x/28bY/MkLksgfiklRySYX4IhIFAp4WNByyFHeZJFVaKBjGczmk61nmur54M/
+	 g3otuF2DCzFgckbZATxJ8k+MO+34A74npr6Gb3mTf4vP24nmFLCBL5j6q/xjGIju7HmUB
+	 KjdHi9VHN6hC4FCmxMiDKJzS5H9bGJB3klWF6z+dvnYGiySClowLeWj+NdhOGnC6tDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796951207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796951210;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6pA+XWSzDk7V8ybBzf+vRu1QtsAqthOh+kM79MyHMMc=;
-	b=Y7+HToSuFN3uuQboqIgCI34a/9K3eqBCuIW0sCxkKaqx6fQEH1so1msUICO6SD5aIljG
-	 UpwGjFcPivRU9C5ON05SORN2c4tPJgCb04FLVcEodWeGFl7gXhrFwJfrBrZbaNITsGib1
-	 OflVTTyb5jKNYWUVUImVw/ipgr/Dkp9IzVyWrzmwYyz5MhuFn5QrnOcwDFOuA84tufhPU
-	 FrCQrKmj6fbp9OJa41wVkfXMiBPfzsyw7nNU2S6b0pWBaVBk6FplGVO5UhVMA2a3fiPfD
-	 BjZuH4KERlinRog0nmObPNddxPStHX4qrJUT0qNDvceyvcEf/vMM6XEsSAWHTtF5mCw==
+	bh=LfwvlDNWQe4rrF0jm3z3ragOq9dLr58bhs9TCipNg5s=;
+	b=VBSt5gDbej0IBNuLoi85bYNKTtMpVYOjE7lD7xDYOLZ91+g2nor9nnJupCalJv8k+tMG
+	 NhRi2ERRQ91D3IX1iTvD1r/nTlLG/2Mc4M1rAanOQVHEpCIs2h2gLtxNdzoCT16ze7ja9
+	 3ao/z+QWrnxJUAUzk9mlkP8uy3vd7vXJKvuD3NHdIUHCgC2Auo3mR0csNq1Ibs8Oz0b02
+	 e7By4OT1SiqnUglOsfxDQtzqf5fejc63A9rHuCdMQPIoxuxzfIuchw7Af935Db+kHX6xq
+	 RthB52orN5J3eaBtZ96GZkhDB6zp9HMWziObdUkvIfy08RYmUYfOytLwm/MERUoQylg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=dubeyko.com;
 	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=WX3EvMdz;
-	arc=none smtp.remote-ip=209.85.128.177
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ABS6I3m6;
+	arc=none smtp.remote-ip=209.85.128.169
+Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BBB6606A338
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:06:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BBB6606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C973606A331
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:06:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C973606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=WX3EvMdz
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b4c2da74c0so3480517b3.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:06:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ABS6I3m6
+Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b51871c5c4so1109087b3.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:06:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796951206; x=1797556006; darn=vger.kernel.org;
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796951208; x=1797556008; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6pA+XWSzDk7V8ybBzf+vRu1QtsAqthOh+kM79MyHMMc=;
-        b=WX3EvMdz6C0cuStaTeb/REL9kT1fofMgJconxxqZC1OyTR8z6Wa+shY7icPMALwO70
-         wRsQzaQRKkqTmv3J/DCvWNt2lqibO+IcYpJidufzg2B/BrEFJrhWEdhQsk5gABiKwoZq
-         uO/YR1TabaPMBO+vHE6UvfwquMFPzudeOSIGSngLqGP1cjRLbYQzuDCFSw66JwlpgIz8
-         sHhUAYT1zC+xMu+fpb7iEikViiWUDSoluUNYKgRGrGMqY0GzMRu43aeLcOMQZ6WAvKc7
-         Gqi3BPLYy8IGqlhL4qT2YqbanTai4b0bVKEMUe4GYlTqN/bgP0vHcXslOlTwMNzS4qeN
-         gcfw==
+        bh=LfwvlDNWQe4rrF0jm3z3ragOq9dLr58bhs9TCipNg5s=;
+        b=ABS6I3m6JDurZN+vyH8XlN7UbABK8uZF+4zow/pSmps4hFoyJ3jf6O1qBnQ9WnH1io
+         dvzDAlbgO1t1IzLdGjI+dkjXbBUVBvoBAg3dkdt+bTYMdyRk+TVrHcyug4TUBfGBzj6d
+         Jp1YSAw/a3gyCY+awyv5tq+TEG+Euf0S9J2R6Uct4tQ7uGHRpR5M0CAbFGGVx1ZZF02c
+         lh5KBGj7SXRTvY1lrrttO6X/BmQiqfQKNxzMum3HSX8Ld6QJlNTCJ8k3Ql/cnZsIytix
+         SaRwdBU/fyBBDvzj7XkAvcGyiby7BdBQF7D7WcnQ855Iqqb2/F02HPoxPGknkCL9adDC
+         ljPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796951206; x=1797556006;
+        d=1e100.net; s=20260707; t=1796951208; x=1797556008;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6pA+XWSzDk7V8ybBzf+vRu1QtsAqthOh+kM79MyHMMc=;
-        b=CHBiISC3+zeBqUDHIXo0TA4bnX6yseZSnmEADmRDbXH5FlQlKu2FdllsK81i/yBdH9
-         r0N2bwTRfpZOu4j/stX5V4U3xQ54rnSSY4leIK3q8qm9ADZhXJXKl7PQK257QEMVx6FK
-         LOSw3qqyKfPqK+zHBOvQxBZWW7jRgWpMNPhdWgwr9ratJrCxL/iTegEgXIQiHZ8x27ac
-         WSxhkOhEtSDivrHDB7ym0aNVObRoFzKQOC/A3D1RqXQZvLypkKdrR/I/Juz0gY69TvsX
-         bv+huw52/nlVQlKNGK3cjaBQv8ztrFma2WxxMJB/rXYwQ9ceQFbax/PQXOd3wiFWPoPL
-         8xXg==
-X-Forwarded-Encrypted: i=1; AL+hErFHchLEIx5spUlPRWESVf+kVMvGq2Utk8veDR58RLaI+pHcOvUpBHSGuTuYJZ8+OeFIt/2jgfAvdNuTyn4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/k7HR0V+vA0voN5OP+vXKZpPUDjPFlAiexFwtSTBU60KsEpiRe
-	2a+GF8bGKGbh6npWAMicgPCGRVPnC5+sw0MZoKGP/oUdLoPyLqxj86y5U0F6X4C39yo=
-X-Gm-Gg: AZFdTZducXhkvjzqd+RsEYwHkBDLSf4uXlMRGKXdT74cTIll0oYm0c1p8JS9axIw+wm
-	JjcWAR7LYc7jlzKylcfj3UlR5Wk0KdsqnAxSW3v9g2FkHFQmJvEoaApxGp6zHCB/Xv7XoigtZQe
-	4FM+8fQHXlfbNoW4FTUigqiN14LiuzWYvPb3+f/n33okjC4pC4z2Vz8l8cV/HG0tTsn+/KblPZG
-	yUKkCj4o/iQFkNBjeCjpkjBF4x3GemtnPSM7py+iqh1s2On4EXJhvHRFUoxtk3NhM16Cs9e3+bc
-	WR25paNV7zho1tLgyzLnwv+/Avcl1lqDOImT7c6txrPP503uNiOCnsuevrN9zLhyZcFcxsIIhrM
-	HHL1b6W4/Ypd3BCx9N2LCFxEf+KlSANc5oGHX3zyNe7DS9iWMLZugkxp0FCucd2kBNvVvFZx8Y4
-	o/+l3Y0H+wbu7GZC33wLm0x5QM3VE1Ur5KdyLstRJfRCSXvxhZkD5B55Afgbcsb9lZeMta0haW8
-	rj1iR9XnaplQP6LLc2Q8wTVOd80LwZQESRtZ2pf2x7zmSN6KKjvoVDljrBffCe/2N5YfTWpBtgN
-	6nUheNX4anRtA4u13sudIC9tso1KMFAf44r5U/JogK2E6YLgWr2tMuJ4rQCbnEftSN1vvd3Pq5k
-	Mm62wbElmdBWaNI4u03OnXEYO3+nmQCRxJ8wiQpHir36dopKzv7zeomXyE7R8+Lb2M5zI/Lf7KD
-	k893ioMHG1l7v9xvXY
-X-Received: by 2002:a05:690c:e21a:10b0:8b1:8aba:b011 with SMTP id 00721157ae682-8b75eb02f90mr3101747b3.48.1796951206371;
-        Thu, 10 Dec 2026 17:06:46 -0800 (PST)
+        bh=LfwvlDNWQe4rrF0jm3z3ragOq9dLr58bhs9TCipNg5s=;
+        b=odtEyK3j8XwS/MfcdR/7MX3pqVedw7dq6rEW7XFmJmiOK16ZCaPgiqL+2Ho5iDt46Y
+         4L9jMwPMBlqSPzBIiLRYChZF4ltx4M1QOcn6J44nusM92v0W/Pgrq2F2EIZoQe55Pbwi
+         GQaYyBn98g9EyofiWIWsGM6qgKAfoamtQlNxEfDZWpomzoiZAT7HMmNVCfzCXKQ+qizP
+         p1kPIxRAIVENe0RtOpI5v7cD6ABB/TMshBBGFmGnUAnYaaA7t9ruKxxkCXrxEkvEWd3U
+         6QGqWXyyEf01rMNVqUhMJRSb/gjJZ/BY7nJ3WsvIeR+V0zBGGO/lQYHP9Zi23nYOCxM/
+         2d9g==
+X-Forwarded-Encrypted: i=1; AL+hErGAH//kYBxFR8G3NYxt++VzUaIHsk0mSLa7nkcMSyCKRR/45jxuRp18QxdkXhYpZpQT+KbCh8iOOSi+h7U=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+lSVHQ2bp6UwQTqjMB+kJZB19WEgtKe9TMrOzDG/faV1dWPUu2
+	ad9XCGllkW8GDtxj1aZz+1lkad1Nax8GicGDCFDqQI/1pD4ZmPZKYm94g4R3BxoAOt4=
+X-Gm-Gg: AZFdTZfdxM+t1hYLqZVok0yRVRCJhT1Zq+RW6lcxC9Bv7yNwJK5tIEG3O40gGMqnVM8
+	ERIiBUtI9V80ao6/VV706vIHmZ0mTmn9dk904DbmkJkck/4onFEVhA/yyWQc+spAYlSmKDXXcpK
+	ErNykTX4lFS/cY0D7Omzsq6QIp/PiUhwmp236ThZkYHggRDe6FhiRQ9eTeyV+KPsPMfNQGlusmX
+	MqWJ3cW0eE6gQYYeQunSiiGkrT/a1i3k6R6M8eD0NW1z90QlPt6uioGQkDf/s+OYZfQjQ9GzhDz
+	23gMQqJLD/J3HDh3sxDpLq540ZvFoKP9SGWwiyED4PUhkJAJrpgAfpcUcAfWknvZFlr5o9tSHyt
+	XN6j48Sd9hL+qVmwd5E5q+OSU1Mh8rtkVr/k5BK4HU8hLMzCqemwUbcmkbmK28WJX8Hnnlr2gGZ
+	647CYF1RM8wLZdlHMfPTnwhVkscQiCVcGhILKZ4n/y4OrxVtSkPEoxnnA8I/0bet3WGX4dgBbR5
+	T8nkDvTSjoPz2HXhlJ814wH6QMp7rFiCiAz8LGKA8K6tHd/OlDBGipXO49/CRdXVy5uTI3IIhQD
+	VmchXMVnWvtFlzN3nehh6cisc7EYyEwjd4Gbc5YaGoY/+kHrlGoJ0S59+CPIMymCT3RW+qCtYEe
+	BtKFihki9GMQcrvvXyosv+MzP5KCHMbQVR6FrowULhPTlfQUm/RGAqZrU6wt+AGN4wz5Q9cSD
+X-Received: by 2002:a05:690c:6e8b:b0:8b4:cc06:286b with SMTP id 00721157ae682-8b7626cc8a3mr369457b3.21.1796951208286;
+        Thu, 10 Dec 2026 17:06:48 -0800 (PST)
 Received: from system76-laptop.attlocal.net ([2600:1700:6476:1430:83bb:3d9c:7968:6970])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ec101cesm3744427b3.40.2026.12.10.17.06.45
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ec101cesm3744427b3.40.2026.12.10.17.06.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 17:06:45 -0800 (PST)
+        Thu, 10 Dec 2026 17:06:47 -0800 (PST)
 From: Viacheslav Dubeyko <slava@dubeyko.com>
 To: glaubitz@physik.fu-berlin.de,
 	frank.li@vivo.com,
@@ -91,9 +90,9 @@ Cc: linux-fsdevel@vger.kernel.org,
 	linux-xfs@vger.kernel.org,
 	Viacheslav Dubeyko <slava@dubeyko.com>,
 	"Darrick J. Wong" <djwong@kernel.org>
-Subject: [PATCH v6 01/11] iomap: add iomap_dio_end_io() helper
-Date: Thu, 10 Dec 2026 17:06:23 -0800
-Message-ID: <20261211010633.502503-2-slava@dubeyko.com>
+Subject: [PATCH v6 02/11] iomap: add iomap_dio_fallback_buffered_write() helper
+Date: Thu, 10 Dec 2026 17:06:24 -0800
+Message-ID: <20261211010633.502503-3-slava@dubeyko.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211010633.502503-1-slava@dubeyko.com>
 References: <20261211010633.502503-1-slava@dubeyko.com>
@@ -108,24 +107,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Several file systems implement an almost identical ->end_io callback
-for direct writes: if the write succeeded and went beyond the current
-end-of-file, update i_size and mark the inode dirty (for example,
-ext2_dio_write_end_io()). Add a generic iomap_dio_end_io()
-helper for this case, so that file systems don't need to open-code it.
+When iomap_dio_rw() returns -ENOTBLK or writes only a part of the
+data, several file systems write the rest through the page cache:
+they clear IOCB_DIRECT, call iomap_file_buffered_write(), write back
+the written range and invalidate it in the page cache again. ext2,
+ext4, exfat, ntfs and ntfs3 each carry a copy of this logic.
 
-The helper updates i_size without any locking of its own, so it can be
-used only by file systems that issue all direct writes extending i_size
-under inode_lock() and wait for them in the submitting context, for
-example with IOMAP_DIO_FORCE_WAIT. In this case iomap_dio_rw() runs
-->end_io in the caller's context, which still holds i_rwsem, so assert
-that with lockdep_assert_held_write() before i_size is updated.
+The copies have to wait for in-flight direct I/O before the page cache
+is dirtied. An async direct write can still be running after the inode
+lock was dropped, and the page cache invalidation at its completion
+fails on the dirty folios of an overlapping fallback write. It reports
+a possible data corruption and sets an error on the mapping, so a
+later fsync() returns -EIO. This was fixed separately in ext4, in ntfs,
+and in exfat.
 
-The helper is exported from fs/iomap/direct-io.c rather than defined
-as a static inline in the header, since it is used through a function
-pointer in struct iomap_dio_ops.
+Add iomap_dio_fallback_buffered_write(), so that file systems share
+one implementation of this logic, including the wait for in-flight
+direct I/O. It returns -EAGAIN for IOCB_NOWAIT, since the fallback
+may block.
 
-The first user will be HFS+.
+The first user will be HFS+. The existing copies can be converted
+later.
 
 cc: Christian Brauner <brauner@kernel.org>
 cc: Christoph Hellwig <hch@lst.de>
@@ -136,59 +138,100 @@ cc: linux-xfs@vger.kernel.org
 cc: linux-fsdevel@vger.kernel.org
 Signed-off-by: Viacheslav Dubeyko <slava@dubeyko.com>
 ---
- fs/iomap/direct-io.c  | 28 ++++++++++++++++++++++++++++
- include/linux/iomap.h |  2 ++
- 2 files changed, 30 insertions(+)
+ fs/iomap/direct-io.c  | 68 +++++++++++++++++++++++++++++++++++++++++++
+ include/linux/iomap.h |  3 ++
+ 2 files changed, 71 insertions(+)
 
 diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-index ad041ac3252a..6b8497b47879 100644
+index 6b8497b47879..1b021c34d502 100644
 --- a/fs/iomap/direct-io.c
 +++ b/fs/iomap/direct-io.c
-@@ -111,6 +111,34 @@ static inline bool should_report_dio_fserror(int error)
- 	}
+@@ -139,6 +139,74 @@ int iomap_dio_end_io(struct kiocb *iocb, ssize_t size, int error,
  }
+ EXPORT_SYMBOL_GPL(iomap_dio_end_io);
  
-+/*
-+ * If the direct write succeeded and ended beyond i_size, set i_size to
-+ * the end of the write and mark the inode dirty.
++/**
++ * iomap_dio_fallback_buffered_write - write the rest of a direct write
++ *                                     through the page cache
++ * @iocb: kiocb of the direct write
++ * @from: data that the direct write did not write
++ * @ops: iomap operations for the buffered write
++ * @write_ops: iomap write operations for the buffered write, or NULL
++ * @private: private data passed to iomap_file_buffered_write()
 + *
-+ * i_size is updated without any locking of its own, so a file system may
-+ * use this as its ->end_io only if every direct write that extends i_size
-+ * is issued under inode_lock() and waited for in the submitting context,
-+ * for example with IOMAP_DIO_FORCE_WAIT.  The completion then runs with
-+ * i_rwsem still held, which is asserted when i_size is updated.
++ * A file system calls this from its ->write_iter when iomap_dio_rw()
++ * returned -ENOTBLK or wrote only a part of @from.  The rest is written
++ * through the page cache, written back, and the page cache is
++ * invalidated again, so that the write keeps the direct I/O semantics.
++ *
++ * In-flight direct I/O is waited for before the page cache is dirtied.
++ * An async direct write can still be running after the inode lock was
++ * dropped, and the page cache invalidation at its completion would fail
++ * on the dirty folios of an overlapping fallback write, report a
++ * possible data corruption and set an error on the mapping.
++ *
++ * The caller must hold the inode lock, so that no new direct I/O can
++ * be started while waiting. IOCB_DIRECT is cleared in @iocb.
++ *
++ * Return: the number of bytes written, -EAGAIN for IOCB_NOWAIT (the
++ * fallback may block, so the caller should return the bytes already
++ * written by iomap_dio_rw() if there are any), or another negative
++ * error.
 + */
-+int iomap_dio_end_io(struct kiocb *iocb, ssize_t size, int error,
-+		     unsigned int flags)
++ssize_t iomap_dio_fallback_buffered_write(struct kiocb *iocb,
++		struct iov_iter *from, const struct iomap_ops *ops,
++		const struct iomap_write_ops *write_ops, void *private)
 +{
 +	struct inode *inode = file_inode(iocb->ki_filp);
++	struct address_space *mapping = iocb->ki_filp->f_mapping;
++	loff_t pos = iocb->ki_pos;
++	ssize_t written;
++	loff_t end;
++	int ret;
 +
-+	if (error)
-+		return error;
++	lockdep_assert_held(&inode->i_rwsem);
 +
-+	if (size && i_size_read(inode) < iocb->ki_pos + size) {
-+		lockdep_assert_held_write(&inode->i_rwsem);
-+		i_size_write(inode, iocb->ki_pos + size);
-+		mark_inode_dirty(inode);
-+	}
++	if (iocb->ki_flags & IOCB_NOWAIT)
++		return -EAGAIN;
 +
-+	return 0;
++	iocb->ki_flags &= ~IOCB_DIRECT;
++
++	/*
++	 * Prevent concurrent direct I/O and buffered I/O to the same file
++	 * range. Wait for in-flight DIO to finish before dirtying pages.
++	 */
++	inode_dio_wait(inode);
++
++	written = iomap_file_buffered_write(iocb, from, ops, write_ops,
++					    private);
++	if (written <= 0)
++		return written;
++
++	end = pos + written - 1;
++	ret = filemap_write_and_wait_range(mapping, pos, end);
++	if (ret)
++		return ret;
++
++	invalidate_mapping_pages(mapping, pos >> PAGE_SHIFT, end >> PAGE_SHIFT);
++
++	return written;
 +}
-+EXPORT_SYMBOL_GPL(iomap_dio_end_io);
++EXPORT_SYMBOL_GPL(iomap_dio_fallback_buffered_write);
 +
  ssize_t iomap_dio_complete(struct iomap_dio *dio)
  {
  	const struct iomap_dio_ops *dops = dio->dops;
 diff --git a/include/linux/iomap.h b/include/linux/iomap.h
-index 5254430844b2..fd34caf59270 100644
+index fd34caf59270..e0a155505f91 100644
 --- a/include/linux/iomap.h
 +++ b/include/linux/iomap.h
-@@ -717,6 +717,8 @@ struct iomap_dio *__iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
- 		const struct iomap_ops *ops, const struct iomap_dio_ops *dops,
- 		unsigned int dio_flags, void *private, size_t done_before);
+@@ -719,6 +719,9 @@ struct iomap_dio *__iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
  ssize_t iomap_dio_complete(struct iomap_dio *dio);
-+int iomap_dio_end_io(struct kiocb *iocb, ssize_t size, int error,
-+		     unsigned int flags);
+ int iomap_dio_end_io(struct kiocb *iocb, ssize_t size, int error,
+ 		     unsigned int flags);
++ssize_t iomap_dio_fallback_buffered_write(struct kiocb *iocb,
++		struct iov_iter *from, const struct iomap_ops *ops,
++		const struct iomap_write_ops *write_ops, void *private);
  void iomap_dio_bio_end_io(struct bio *bio);
  
  /*
