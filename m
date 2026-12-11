@@ -1,79 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.41
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797021527;
-	b=04qQ/9IMQOSfhjsKh2HIyv07QiMNUQUwwxg17wA9a/j6mZPFa05XBCoGds4sg+gxa2t8
-	 dGnaZC/kVKS/zbEWsnmtr8qq7LKA20tZn/+Ky3YL7RYjXZhUgM6jLW9hTlBgp/cg2nM9P
-	 IqQpr3YEdP17r2FlWZzfGcGgqj4yXeGN002hH7f/Bqc3BSunkfIYxj3kF2uLXXqvxAClO
-	 9wLC2nyLiIccFW1bxDtcRJBVn/RO57R5NMJF2pEjMT6NsjSDTIFr0iRLg4D/zVpXD6SWN
-	 7tl+Kjd5G7LI+66ELp1K55qXFD19nVtdhwQxDQhH2NOp2ndK98+8zNh37MG+7Poacjw==
+	t=1797021537;
+	b=JdyOdu7YHI14vsgLi7w9qSat4MIfbwo+o53L40Tm/1wTUJTMyuasahqPkB7BEVDLsh3G
+	 LTLCtHXBNYfwNeBtSL3CyQlD32KTDH9crqMN+BFPTF4DOZMEksdnyx/5Uuv8KmMOqBrPd
+	 LC9SP9ltf0j/CbqH8Y/LGa3dgoOklc1idSm0OgOgG/FWcTwJxwGLRQE/NkBDh48RaXIuM
+	 9s+UkfOvXqkcfi9EP1uDt94wgotbw+SIw1lW13QbAhHInZD1g2bVFfjhDIUFxtOG7Blf/
+	 X2wyJbDfKKpQz1IfXNmXf3wWZE/h0hMI3+xVk4y/v57FzU27Ql/bHT7t9umkiBRlrOA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797021527;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3OFEFmOwvUGo0eR3KdoIBnPSHdkBMBPUuOwlhh3nnM4=;
-	b=XmmdZbrrMpNF9nJgr1E7hdoWICRhOWkrK+zNAbZb800o7t0c/cEv9fnSRJmksdt7rnPB
-	 Upa0Sz/mTrhH83iEymgHS4e3rM37Tz43ex/HooPrqHE57wTXfAhLpaoxxASCH9w+uJWO9
-	 NwTqfvzrLemDNpgeCNxkVsvx4tD8KO7T6Fu4NPShrY0aaum+QX6ayGFnJpxe3Lm4ZFPkE
-	 aznJyEQRIXNZ/a2Az73owAgiLyck8ZF9ihtpttRbIQMUVwFHtIVveljpbHwa3Z0aj/78t
-	 KUE6YbfuzF1aRNUbhzsdKOi4kezB2SxWBHeS6xs5kpi51r9M0xBNheIxNqmbUr6c2Eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797021537;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=LcM3BwzFNZ9zeZwv7otSIlkTVgaGJQW7JQgAg2m9XYo=;
+	b=pR/dUd/4TKp84lcqWqO+crwGHunPSBLxM4lfVFaw/WwzVuVSAv+rfS4o2cg0Mg0Dl4DO
+	 ZD0oXZiXCiSJIyG7Vd7TO8bHfxs2fQ4LfeT3jAiuA9pqfPfhl+00ZUXMXoSErDckprKh4
+	 QM518v2PgPdNG3gWqOiA4bnAqAns19tPVokE/CwCrZq5+7cAw4/ZgQu0YyWj70sxLQd1G
+	 HOLfFlBtiIuMtM4BDcJOl8wqJqz4RXudKkyDaoBzv3gZVndas3UZiXAJE/HdSLskWMXlo
+	 4GZLPCShl6JV51Aua4W2qdSZZHqlahtMiOT7guj/Aj0Bg9Z0mu+FfVraz++FcYG8L+w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kj8pFF8H;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=UuRBn15h;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.41
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010041.outbound.protection.outlook.com [52.101.56.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D75E606A685;
-	Fri, 11 Dec 2026 20:38:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DE6F606A329;
+	Fri, 11 Dec 2026 20:38:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DE6F606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kj8pFF8H
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797021527;
-	b=I+HE3cYFwr4OiyAiiTA/Fr/otpPMs3gZAp/txVRusqs9WscCZf0keE8poz4Nc3pBIuMa
-	 e2ATtvl3sePU8HTcZvgnoMNgbpxMxkjj3DWLUAzbCj3l8b4alwV7XVVkiUnqDbwUNIhrg
-	 ZKAvk1LVxQ+534GJfgESJCAgmaTivX+weD4ZA+qx7JxiwQE1+ZhA0WtuT9TpuOcNWUvJP
-	 ZZ8wINrHoHluKq7dwDWJX+RsY495FXIlmjR35W4Wm0GL2FOXQ5sX21kFxSNBSEWf3pAIo
-	 b+kdAnXSbCs/zQ1mbyVEvLXM0CaBDQRhUNqKs7fu85eRDfGEkc5MPRIYlHRPZ7UtS3A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797021527;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3OFEFmOwvUGo0eR3KdoIBnPSHdkBMBPUuOwlhh3nnM4=;
-	b=LwvrscUnvo0Imc04Slk1THvrwKInIAJYP+8BA1rMUYNkr8pvyLl6fHArRRgK9E5Qf4Sz
-	 GLb74fZ0zmxKYbgVdXeiZZqBC+ymiDJLn55J18oE9x6vIiWGlhikeyc4bUaXVU9LncyNq
-	 +qoaiMKrIgLwe1uDkFparJkVNUrh9becKySiO8cy/1blN1PkItYQyeoBV19sh04ZvJK9Q
-	 QRjS2/v+Dy9bTJiMEbfDkr/egLOmtHhTu+M327GuUgiP1hNzvudlrL8EzMBteWmWvjrOG
-	 ikhp6B6xgKbJOE7+NIKxg3zknPqjFFjif374qtZVDKghvnBjoctxjUX1oP6SYkc5zFA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DCED21F01570;
-	Fri, 11 Dec 2026 20:38:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797021527;
-	bh=3OFEFmOwvUGo0eR3KdoIBnPSHdkBMBPUuOwlhh3nnM4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Kj8pFF8Hbm8OfQNeshQb600wJ2ihF3TGRhG7aW9T2OwEJXMEAtsjxmu8AHLVLGsEM
-	 +H9JM/IVmHBgl0Ygvjv4SDkyIjmOCZ21ljQyb83VJ6JB9I/VZ6Sf+jaPLoXKnr3VrV
-	 ojMCGky3rzg0jKZwrG7Zddarz4bwM/W2Vpj/Ke8T8A+o+X+cnN/vuQk38tBFvDafgD
-	 2JDAGnml8DRtApSAJMP4btdP5NlMPOQDdOmi/m4N26Y0NWkU8II952omRY04p+zJq7
-	 9vhSFLzylkVdiDaZ3qWqjMv2coOb3XHK7jbzyyYbztmE7maI1wYUe5TZdvfh6TSlmI
-	 V/2xcUY30x5Yw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 67E7952A69;
-	Fri, 11 Dec 2026 20:38:45 +0000 (UTC)
-From: Andrei Aleksandrov via B4 Relay <devnull+aladex.gmail.com@kernel.org>
-Date: Fri, 11 Dec 2026 21:38:45 +0100
-Subject: [PATCH v4 1/2] ALSA: usb-audio: Add Windows volume scale quirk for
- EPOS GSX 1000 v2
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=UuRBn15h
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=fVNwKZqOO3XLgQKsNHHNEDaA+US3Mqdw5qj+RXfCmDmFE4U5+gSQACe9s4gs3UMtvDusSLh751C/ozsc+jMlggfXGnc2btIULs96aPqmjF81KUHiODJofj3ee8jckCmWf9miurxl+f67wIFVVgrhhxVtSnhJYeIZtpMh1GOcJ1OKr+4lsx7WZGdcl1F6TdtROLEcVt53Jlj1RpCUi4oiUythgECWnxzFD02AejJ1o7qYpkaBOjPFHn8RNvbZET1Xwr6LsL1CBq3YEBVOsCTwmW+zzDTDTsxYQ+BAADiaMZ7bB4wk9HTVmccYojW5PktzNKMDYpZWqJpvz01DAWkc4A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=LcM3BwzFNZ9zeZwv7otSIlkTVgaGJQW7JQgAg2m9XYo=;
+ b=bL/vNBof6xReW2Edd8mQlglfma5TZenONlCX0qe9uV/vUa+erirnYRYHEmv7IPq3zGVL2fJjzIjNxZvvovo0xyMqmCSSvveXgPCn5dthknJJpQn2t6l6dYuDG2o5y/QqmgfUPZNdviOp2WvxvIxD/Bk51L8/y9u2UQxEm+O2l5rW1CXw39My8654c3242A4rvo+BKzgDhOccmgPiIafGOCxUxctEnJaUtQIOiRo7AheU6vsD0Ak4QP95bzEJ30B0LD4sN6BErvpq3EkYwaH5NvY3awrPtlgVM1xEZo/DKxrXSEM8FSjaYoTMyfETT+KhLMBZiTB/3EpBmVU9SOw9iw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=LcM3BwzFNZ9zeZwv7otSIlkTVgaGJQW7JQgAg2m9XYo=;
+ b=UuRBn15hE16nr8uke33h2lDHLeN6HLUM6VKksYB1i+chdRkxZtjdfB9oMChMNowtK6iE4AxE/sxmt/GIPf1J87cPv6+31SRk6dNkJ9sWq8Dl0Ud2XosPLnhrcWQK+91P4q9srMzbQUarCrlvkYBGT6IZhsmKBUcxH9ByIf6MsM0=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
+ by SJ1PR12MB6027.namprd12.prod.outlook.com (2603:10b6:a03:48a::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
+ 2026 20:38:50 +0000
+Received: from BL1PR12MB5320.namprd12.prod.outlook.com
+ ([fe80::1876:4a6d:2cf5:b8d1]) by BL1PR12MB5320.namprd12.prod.outlook.com
+ ([fe80::1876:4a6d:2cf5:b8d1%3]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
+ 20:38:50 +0000
+Message-ID: <fdcd89cb-8894-461c-89cd-c76691e67710@amd.com>
+Date: Fri, 11 Dec 2026 14:38:46 -0600
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 18/19] fs/resctrl: Allow userspace to write
+ kmode_cpus/kmode_cpus_list
+To: Reinette Chatre <reinette.chatre@intel.com>, tony.luck@intel.com,
+ ben.horgan@arm.com, Dave.Martin@arm.com, james.morse@arm.com, bp@alien8.de
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ x86@kernel.org, fustini@kernel.org, tglx@kernel.org, mingo@redhat.com,
+ dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
+ rppt@kernel.org, arnd@arndb.de, kmehltretter@gmail.com,
+ dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com,
+ jlayton@kernel.org, seanjc@google.com, ewanhai-oc@zhaoxin.com,
+ binbin.wu@linux.intel.com, nikunj@amd.com, ashish.kalra@amd.com,
+ peterz@infradead.org, superm1@kernel.org, thomas.lendacky@amd.com,
+ prathyushi.nangia@amd.com, kim.phillips@amd.com,
+ ricardo.neri-calderon@linux.intel.com, darwi@linutronix.de,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+References: <cover.1794437052.git.babu.moger@amd.com>
+ <f236e7f6d752b59d8871e13e439357221ee2c503.1794437052.git.babu.moger@amd.com>
+ <36f63c34-6ade-4ca1-becd-3043b4c8a6fe@intel.com>
+Content-Language: en-US
+From: Babu Moger <babu.moger@amd.com>
+In-Reply-To: <36f63c34-6ade-4ca1-becd-3043b4c8a6fe@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: CH0PR03CA0294.namprd03.prod.outlook.com
+ (2603:10b6:610:e6::29) To BL1PR12MB5320.namprd12.prod.outlook.com
+ (2603:10b6:208:314::17)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,336 +110,228 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-gsx1000-v4-1-3a666a1d548a@gmail.com>
-References: <20261211-gsx1000-v4-0-3a666a1d548a@gmail.com>
-In-Reply-To: <20261211-gsx1000-v4-0-3a666a1d548a@gmail.com>
-To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
- linux-input@vger.kernel.org, linux-sound@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Andrei Aleksandrov <aladex@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797021524; l=10723;
- i=aladex@gmail.com; s=20261127; h=from:subject:message-id;
- bh=RF0T75r6tlA+/DnI5t5W6pAAOvZfMdujfUhgHawXNhM=;
- b=HiZqp+umXWZetxmagpE19GjTh4nGHufChvpWUQeEavwce2O1oBalJQSJShPuR/pjoEaEcL07G
- iz0NhvP9h+AAFJQEyQIAwt8SfT6uNA7M2i7I5S8gU7j3asw5EFj2BMD
-X-Developer-Key: i=aladex@gmail.com; a=ed25519;
- pk=BRFQEVGQ1X027TItMW+SIsAtbYscopzlk1EJT8Girkg=
-X-Endpoint-Received: by B4 Relay for aladex@gmail.com/20261127 with
- auth_id=1663
-X-Original-From: Andrei Aleksandrov <aladex@gmail.com>
-Reply-To: aladex@gmail.com
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5320:EE_|SJ1PR12MB6027:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4c13f2d5-db7d-4743-b4f2-08df57c6c32e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|366016|23010399003|1800799024|22082099003|261026140227099003|260925021311599003|260925022911599003|261022075727099003|261028144727099003|261102123227099003|261022105027099003|261009223027099003|261026121527099003|10067099003|260925021911599003|261021121427099003|18002099003|11063799006|4143699003|56012099006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	SuGNJTU5+V1mTjAe9rW4iX6T2nLWU1eE6P+H1aKxaMKRKK01M2dQlDX/ZdSV4VyJrwDhTeeY2SwL0Yjjqt3WF4k77g5hWZCdoVq8K0SJcx1BqWQlCYZ29yEtQZozIGB1aUvo1zod/dkxSwO7fYSDQ4Wu4QVsl5tu5hCBOwest062OlxEY6aT/9+pt5U5OgwWlQr6AZeXMX4A0iZjEHyy8+prpDa5MCzE0r4JM6n90RrRO3qFeL0OxHo+pTqcXVisPN9TGies2kxFFecSzCGVprb1oX0Y4IoAk1d1v3LcE2HnohbKejsuRVTRcadMr9R44fAsChhqhuwUKgEPiPewv9oSfPixWFHWKFVKaUDNiskO9rfkaDVoHn/14GRVeBz7j1YjsjqRmWmFaWH4htYaz7YpRi+SVhhOPNdGUTnwBDxYpYfjqHtCsJxa/sAWtyTe1WUz24iNsxy44Eoo3bp2Z48XwI8LY1qwOTh9YXqIUWkxFHj3cRmVeeXWFGgKthlij7erVPS232IKPySF7+2//qAag5630Or/Txu7vquAv1/TcyARXd6jlLIw73ZpoLPolqAGUlPU3bJZAk7xYh34+qg0vVgIyZlLLRzi4xJPZtkvoUpxZPTSKRt0NEwNIb2qaU8WG5D+XLyumYg0qGKkIDzk4Ywr8uYFzFEfyuJbfC8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5320.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(23010399003)(1800799024)(22082099003)(261026140227099003)(260925021311599003)(260925022911599003)(261022075727099003)(261028144727099003)(261102123227099003)(261022105027099003)(261009223027099003)(261026121527099003)(10067099003)(260925021911599003)(261021121427099003)(18002099003)(11063799006)(4143699003)(56012099006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?akxpalNvU3hsT1dGbmxBWnQ0TGtVdjlRSzFTTmdmTkZ3bkQ4VnI4ZFIyOWdI?=
+ =?utf-8?B?R21HY1dZaG1yM2ZYQlpWL0xFazh0TzBDb2ZtT21rLzRCMS9ldmZoQnV1Q2E0?=
+ =?utf-8?B?N0tNOW9zWjJqSk9iUkZ3WFhtbER2RGVSQi9SSUpHTlRrTEFxay9rNkJPN0R6?=
+ =?utf-8?B?azZoVG5hSE0vMjhVcWN6eElsRWZZQS9zc3FvYXdhMEozODZaY05NQjc1cm15?=
+ =?utf-8?B?VlRwbkVnOGpRZkhMSVVrQjRMRFZDVGM5ZitsQlA1SnJOWHlBckZDdjloSmxp?=
+ =?utf-8?B?QW1MTUszWS9CZzRHVE5pclRJb1JMVnFCM3VtanY0UWtkalZTUHpZaFpKWFhM?=
+ =?utf-8?B?bkV1TzVXOGJxb25teWg4QWd3ZUFIOUtFWmZzaDZ5cU8yY0VHdzVmRWpjRzZ5?=
+ =?utf-8?B?T2ZxaGRtYTFkNS81ZHhCaHUrbi8rRlM5MEFvQjRIYmFhSFM2bjF5WXNUazlE?=
+ =?utf-8?B?aTc0b2dLaHUrWTN3OHY3N2Y1UVdXV1hnWERjQzBsSUM2R01wbWxqbmxYRjc5?=
+ =?utf-8?B?L1dDQTlLOFZpeEhBamhOYUdZMDhUYUZVU3RUT3VUbS9qNi9RUjRLS3Z1WnJU?=
+ =?utf-8?B?bFkxQ21uTDdOclM0QTl1MzJNNWVnMHk2bG9HYnZ2TWtrYzJrbXI4VnVwdkE2?=
+ =?utf-8?B?ZkkwTzNKajNHZjRWcjZSR3FoSUNEZW9vYnp4MEZNZDdRc1ZPdEdIV3NrcUFH?=
+ =?utf-8?B?dk1NSklaSWZSbVl1ZUtPbDNxdnVFUEJxNVk5YlZJSEQvcUZuZ21kWmF4ZUZW?=
+ =?utf-8?B?T01oSFA4a2MzVHVtMG1zWVM3YTErNk1aMDhuZWFPNGVtUzFDclAvYkxBd3dP?=
+ =?utf-8?B?THovcFFpM3pMc1FtY0Nqd3ArVTRsVEtYQ01Pa052dlhtOFJtb0wzaXFSUUdN?=
+ =?utf-8?B?Vys0bXAyR3hLZjhTRWx4bFB6aW9XNVlCOGtwWEJLaEt6d0NiQ0NQUWc5VEN0?=
+ =?utf-8?B?d0R1SDlrWDl4eVpTYVpMZXNOa0VBMDNpdWZCUXp3WDRzdUJYMVcyeVR1c2p2?=
+ =?utf-8?B?aEQyRmc3eE4yMEdjMjVweFUvTFdBRnBNUTFlcnVwWG1PSE1TQ3IwdjFNWG1Z?=
+ =?utf-8?B?ZCs5d1F3dVpSQldiMGlLVjV4N2hUNWZFbE9TN2t0V2JkZndqNSs0TGRkbjY2?=
+ =?utf-8?B?WmxybzRhWmcyS0xlUkI3VjQ2cVR2ekJFSXZ3K3JRNVp3YjF2V1Z2MDFhQkxR?=
+ =?utf-8?B?MHA2T3F5aUJ0T090cFk5LzdNd0t1dFlyL1AvdmQrdS9DNmhMWHI3UGVlYlhB?=
+ =?utf-8?B?TVlicmI5elZPanZ0cE9QS0JoUkJiYXlmR1NyOGJpY0ZicmlVcTFMMDZEZ24v?=
+ =?utf-8?B?SE5jUTdhY24xVUFqcTFPYVZtZHE4ZlduSTlYbCsyaEZWL0RuR01sZkJpSXMr?=
+ =?utf-8?B?MVZPaVlvdm9hUGMzYXpCWkxNWDlKbGthMTBZcDM2YlgxcjFvS3RnNHNmenlI?=
+ =?utf-8?B?WHR3bG1xMnAyYWYwSVVvYUZxdWZndzc1K0huWDVVaTVzcEk1K3ljMnhBS1Vh?=
+ =?utf-8?B?bkJzbVp3VXNxU0psbERLUXRuL3JrRzljdFB5cEdYMnFMSTFya2hFdlM0cG9D?=
+ =?utf-8?B?WllXWEVzb2YwazQwSlJsa2xwMTdOV0VxWXUzT3prMGZySEppOVMyQXBrUzRU?=
+ =?utf-8?B?dDRMU1R2ZHEwN2ZEUmdYYnFLVm1VbjBhSG9XelZQSDVNQkZlQUd6bC9YVkls?=
+ =?utf-8?B?cEpHV1EzSHMra3RLTG90a0gxNTBYc3BxYUg1YldLdEZGZ2t3WkdDdTFXM2pK?=
+ =?utf-8?B?Y2crYWlKZkFjOFIwZEkzTjNHdzZIbENidnBEcmRiUmlYSTZKYThNZHdkc05H?=
+ =?utf-8?B?ZlpWc0dMUllGTS8wRTlqVzhPb2RmUlNXenhocmdkdzdCVmh2Vmx5eEdvMDVk?=
+ =?utf-8?B?bTZVd0lGblBISUh4QnRUTTRuY2Vxa294UExQVTc5OTAzWktnOWFWaFRZUnJ2?=
+ =?utf-8?B?TTlRNnF0dkczNUtCSDQ2eUowUXlib1M2UUJNVFBraktteTRzMGk4RnY4TDhO?=
+ =?utf-8?B?VnhOb09yV2s0Umk0SDZLQ2dXYitqWklSMHJGb3EreVhzWWROWEVZVVYxRE9R?=
+ =?utf-8?B?WGF5N2VoYXpOZzJhWU00Z1QvZEZUTktuMG5ydGJwYlFKMGF4bXdqYWx2UVJ0?=
+ =?utf-8?B?UVFmVDRLQVdhWGcrUHZLMzlBSzZVT1M4VFN2QTZXNnZ4czl2eWlpU2xjNkN6?=
+ =?utf-8?B?MENSWS92QzVFZUxwcWYyRVptdStrVW85MzQ1ODdJT21EalZKUjRBNjdzZ3RC?=
+ =?utf-8?B?UkJFcHhOdTlVMmh6NHZ6L1BqWDJqVEtQQVNYczJaUWRYTUF0NEVHQlNxMmIr?=
+ =?utf-8?Q?0T+apeFIOCZryUs7hv?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4c13f2d5-db7d-4743-b4f2-08df57c6c32e
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5320.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 20:38:50.4201
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: +qwNaQHIsxqI7WNbKc5nZjWtOAAmqv+t/hCCMBpfMtCMmZ7Q7Xxb0fYXAqMnpLFs
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR12MB6027
 
-From: Andrei Aleksandrov <aladex@gmail.com>
+Hi Reinette,
 
-The EPOS / Sennheiser GSX 1000 v2 (1395:00b1) is a UAC1 device whose game
-output volume lives in Feature Unit 12 on interface 3. The descriptor
-claims -74..0 dB with 1 dB resolution, but the device expects the volume
-in the finer steps that the Windows inbox driver writes: Windows maps its
-0..100 % scale to fractional dB values (raw = trunc(dB * 256)) and writes
-them to channels 1 and 2, leaving the master channel alone. The number on
-the device display is derived from that value and shows the Windows
-percent.
+On 12/1/26 23:11, Reinette Chatre wrote:
+> Hi Babu,
+> 
+> On 11/11/26 2:44 PM, Babu Moger wrote:
+> ...>
+>> diff --git a/Documentation/filesystems/resctrl.rst b/Documentation/filesystems/resctrl.rst
+>> index 1a1877222624..2f0f6f01766f 100644
+>> --- a/Documentation/filesystems/resctrl.rst
+>> +++ b/Documentation/filesystems/resctrl.rst
+>> @@ -716,6 +716,36 @@ All groups contain the following files:
+>>   "cpus_list":
+>>   	Just like "cpus", only using ranges of CPUs instead of bitmasks.
+>>   
+>> +"kmode_cpus":
+>> +	Accessible only within the resource group backing the active global
+>> +	per-CPU kernel mode (see "info/kernel_mode").
+> 
+> I think it will help searching documentation to use "global_enable_per_cpu"
+> instead of "global per-CPU".
+> 
 
-With the stock 1 dB control the device never sees the value it expects.
-The display drifts from the desktop volume, and the volume ring (which
-sends HID Vol+/Vol- until the host volume matches the ring position, see
-the next patch) keeps correcting forever.
+Sure. Will do.
 
-Replace the FU 12 volume with a single 0..100 control that writes the
-exact Windows value to channels 1 and 2. The table was measured with
-USBPcap from a 0 -> 100 -> 0 sweep on Windows; up and down produced the
-same 101 values. The value is written again on probe and on resume,
-because the device falls back to -1 dB on reconnect.
+>> +
+>> +	Bitmask of the logical CPUs used by resource group backing the kernel
+> 
+> Similar to earlier feedback, this can be something like:
+> 	"Bitmask of the logical CPUs on which the global_enable_per_cpu kernel mode
+> 	 is enabled."
 
-The control has a DB_RANGE TLV fitted to the table, within 0.13 dB of the
-written value at every step. alsa-lib accepts at most 256 bytes for a
-DB_RANGE, so it has 10 linear segments rather than one item per step.
+Sure.
 
-Captures and the decoded protocol:
-Link: https://github.com/Aladex/epos-gsx
+> 
+>> +	mode. When kernel mode is activated through info/kernel_mode, every
+>> +	currently online CPU is included. CPUs that come online later are
+>> +	automatically added to the group.
+>> +
+>> +	Writing a mask replaces the CPU mask. The mode is enabled on CPUs
+>> +	added to the mask and disabled on CPUs removed from it. An empty mask
+>> +	disables the mode on all currently online CPUs. CPUs that come online
+>> +	later are still automatically added to the group. The mask must
+>> +	contain only online CPUs; masks naming offline CPUs are rejected.
+>> +	Errors are reported in "info/last_cmd_status".
+>> +	Example::
+>> +
+>> +	  # mkdir ctrl1
+>> +	  # echo "global_enable_per_cpu:ctrl=assign;mon=assign;group=ctrl1//" \
+>> +	        > info/kernel_mode
+>> +	  # echo 0-3 > ctrl1/kmode_cpus_list
+>> +	  # cat ctrl1/kmode_cpus
+>> +	  f
+>> +	  # cat ctrl1/kmode_cpus_list
+>> +	  0-3
+>> +
+>> +"kmode_cpus_list":
+>> +	Just like "kmode_cpus", only using ranges of CPUs instead of bitmasks.
+>> +	Writable with the same semantics and restrictions as "kmode_cpus".
+>> +
+>>   
+>>   When control is enabled all CTRL_MON groups will also contain:
+>>   
+>> diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
+>> index 86bd6a66812b..0d67e7086e25 100644
+>> --- a/fs/resctrl/rdtgroup.c
+>> +++ b/fs/resctrl/rdtgroup.c
+>> @@ -427,6 +427,114 @@ static void resctrl_configure_kmode_global(const struct cpumask *mask,
+>>   					    enable);
+>>   }
+>>   
+> 
+> ...
+> 
+>> +
+>> +/**
+>> + * rdtgroup_kmode_cpus_write() - Write kmode_cpus or kmode_cpus_list
+>> + * @of: kernfs open file
+>> + * @buf: CPU bitmask or list from userspace
+>> + * @nbytes: length of @buf
+>> + * @off: unused
+>> + *
+>> + * Update the CPU mask of the group that backs the kernel mode.
+> 
+> "Update the CPU mask of the group" implies rdtgroup::cpu_mask, which is not
+> correct.
 
-Signed-off-by: Andrei Aleksandrov <aladex@gmail.com>
----
- sound/usb/mixer_maps.c   |  11 +++
- sound/usb/mixer_quirks.c | 224 +++++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 235 insertions(+)
-
-diff --git a/sound/usb/mixer_maps.c b/sound/usb/mixer_maps.c
-index 9218ca6314ad..7db0de3e55b1 100644
---- a/sound/usb/mixer_maps.c
-+++ b/sound/usb/mixer_maps.c
-@@ -566,6 +566,12 @@ static const struct usbmix_name_map avermedia_gc553pro_map[] = {
-  * Control map entries
-  */
- 
-+/* EPOS GSX 1000 v2: FU 12 volume is provided by a mixer quirk */
-+static const struct usbmix_name_map epos_gsx1000_map[] = {
-+	{ 12, NULL, UAC_FU_VOLUME },
-+	{ 0 }
-+};
-+
- static const struct usbmix_ctl_map usbmix_ctl_maps[] = {
- 	{
- 		.id = USB_ID(0x041e, 0x3000),
-@@ -799,6 +805,11 @@ static const struct usbmix_ctl_map usbmix_ctl_maps[] = {
- 		.id = USB_ID(0x1532, 0x0552),
- 		.map = razer_barracuda_x_2_4_map,
- 	},
-+	{
-+		/* EPOS GSX 1000 v2 */
-+		.id = USB_ID(0x1395, 0x00b1),
-+		.map = epos_gsx1000_map,
-+	},
- 	{
- 		/* Sennheiser Communications Headset [PC 8] */
- 		.id = USB_ID(0x1395, 0x0025),
-diff --git a/sound/usb/mixer_quirks.c b/sound/usb/mixer_quirks.c
-index 4c7d68311f20..1fe3ef8ee2a2 100644
---- a/sound/usb/mixer_quirks.c
-+++ b/sound/usb/mixer_quirks.c
-@@ -4656,6 +4656,227 @@ static int snd_xiisound_init_fu_pins(struct usb_mixer_interface *mixer)
- 	return 0;
- }
- 
-+/*
-+ * EPOS / Sennheiser GSX 1000 v2
-+ *
-+ * The volume ring does not report its direction: it sends HID Vol+/Vol-
-+ * until the host volume written to FU 12 matches the ring position, and the
-+ * display shows the host volume on the Windows audio-taper scale.  The
-+ * descriptor claims 1 dB resolution, but Windows writes fractional dB values,
-+ * so a 1 dB grid never lands on the value the device expects.
-+ *
-+ * Replace the FU 12 volume with a 0..100 control on the Windows scale.
-+ */
-+#define SND_GSX1000_CTRL_IFNUM	3
-+#define SND_GSX1000_FU_ID	12
-+#define SND_GSX1000_VOL_STEPS	100
-+#define SND_GSX1000_VOL_DEFAULT	60
-+
-+/* Volume per percent in 1/256 dB, as written by the Windows inbox driver */
-+static const s16 snd_gsx1000_vol_table[SND_GSX1000_VOL_STEPS + 1] = {
-+	-18944, -15718, -13978, -12781, -11866, -11126, -10505, -9969, -9498, -9078,
-+	-8699, -8354, -8037, -7743, -7471, -7216, -6977, -6751, -6538, -6336,
-+	-6144, -5961, -5787, -5620, -5459, -5305, -5157, -5014, -4877, -4744,
-+	-4615, -4491, -4370, -4253, -4140, -4029, -3922, -3818, -3716, -3617,
-+	-3520, -3426, -3334, -3244, -3156, -3070, -2986, -2904, -2823, -2744,
-+	-2667, -2591, -2517, -2444, -2372, -2301, -2232, -2164, -2098, -2032,
-+	-1967, -1904, -1841, -1780, -1719, -1660, -1601, -1543, -1486, -1430,
-+	-1375, -1320, -1266, -1213, -1161, -1109, -1058, -1008, -958, -909,
-+	-860, -812, -765, -718, -672, -627, -582, -537, -493, -449,
-+	-406, -364, -321, -280, -238, -198, -157, -117, -78, -38,
-+	0,
-+};
-+
-+/*
-+ * dB scale of the table above, a piecewise fit within 0.13 dB.  alsa-lib
-+ * limits a DB_RANGE to 256 bytes, so it cannot have one item per step.
-+ */
-+static const DECLARE_TLV_DB_RANGE(snd_gsx1000_vol_tlv,
-+	0, 1, TLV_DB_SCALE_ITEM(-7400, 1260, 0),
-+	2, 3, TLV_DB_SCALE_ITEM(-5460, 467, 0),
-+	4, 6, TLV_DB_SCALE_ITEM(-4624, 266, 0),
-+	7, 10, TLV_DB_SCALE_ITEM(-3885, 165, 0),
-+	11, 16, TLV_DB_SCALE_ITEM(-3251, 107, 0),
-+	17, 24, TLV_DB_SCALE_ITEM(-2627, 72, 0),
-+	25, 36, TLV_DB_SCALE_ITEM(-2060, 49, 0),
-+	37, 51, TLV_DB_SCALE_ITEM(-1481, 34, 0),
-+	52, 73, TLV_DB_SCALE_ITEM(-971, 24, 0),
-+	74, 100, TLV_DB_SCALE_ITEM(-442, 17, 0),
-+);
-+
-+struct snd_gsx1000_vol {
-+	struct usb_mixer_elem_list list;	/* kctl private data */
-+	struct mutex lock;			/* serializes value and USB writes */
-+	unsigned int value;			/* 0..SND_GSX1000_VOL_STEPS */
-+	bool synced;				/* the device holds value */
-+};
-+
-+#define to_gsx1000_vol(l)	container_of(l, struct snd_gsx1000_vol, list)
-+
-+/*
-+ * Caller holds a snd_usb_lock reference and vol->lock, taken in that order:
-+ * the lock reference may autoresume the device, and resume calls
-+ * snd_gsx1000_vol_resume(), which takes vol->lock.
-+ */
-+static int snd_gsx1000_vol_write(struct snd_gsx1000_vol *vol, unsigned int value)
-+{
-+	struct snd_usb_audio *chip = vol->list.mixer->chip;
-+	__le16 buf;
-+	int ch, err;
-+
-+	/*
-+	 * Windows writes the same value to channels 1 and 2 and leaves the
-+	 * master channel alone, so expose a single value and do the same.
-+	 */
-+	buf = cpu_to_le16((u16)snd_gsx1000_vol_table[value]);
-+	/* A failed write may leave one channel changed; write both next time */
-+	vol->synced = false;
-+	for (ch = 0; ch < 2; ch++) {
-+		err = snd_usb_ctl_msg(chip->dev, usb_sndctrlpipe(chip->dev, 0),
-+				      UAC_SET_CUR,
-+				      USB_RECIP_INTERFACE | USB_TYPE_CLASS | USB_DIR_OUT,
-+				      (UAC_FU_VOLUME << 8) | (ch + 1),
-+				      (SND_GSX1000_FU_ID << 8) | SND_GSX1000_CTRL_IFNUM,
-+				      &buf, sizeof(buf));
-+		if (err < 0)
-+			return err;
-+	}
-+	vol->synced = true;
-+	return 0;
-+}
-+
-+/* Returns 1 if the value changed, 0 if not, or a negative error */
-+static int __snd_gsx1000_vol_set(struct snd_gsx1000_vol *vol, unsigned int value)
-+{
-+	int err;
-+
-+	lockdep_assert_held(&vol->lock);
-+	if (value == vol->value && vol->synced)
-+		return 0;
-+	err = snd_gsx1000_vol_write(vol, value);
-+	if (err < 0)
-+		return err;
-+	if (value == vol->value)
-+		return 0;
-+	/* snd_gsx1000_vol_get() reads it without vol->lock */
-+	WRITE_ONCE(vol->value, value);
-+	return 1;
-+}
-+
-+static int snd_gsx1000_vol_set(struct snd_gsx1000_vol *vol, unsigned int value)
-+{
-+	CLASS(snd_usb_lock, pm)(vol->list.mixer->chip);
-+	if (pm.err < 0)
-+		return pm.err;
-+
-+	guard(mutex)(&vol->lock);
-+	return __snd_gsx1000_vol_set(vol, value);
-+}
-+
-+static int snd_gsx1000_vol_info(struct snd_kcontrol *kcontrol,
-+				struct snd_ctl_elem_info *uinfo)
-+{
-+	uinfo->type = SNDRV_CTL_ELEM_TYPE_INTEGER;
-+	uinfo->count = 1;
-+	uinfo->value.integer.min = 0;
-+	uinfo->value.integer.max = SND_GSX1000_VOL_STEPS;
-+	uinfo->value.integer.step = 1;
-+	return 0;
-+}
-+
-+static int snd_gsx1000_vol_get(struct snd_kcontrol *kcontrol,
-+			       struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_gsx1000_vol *vol = to_gsx1000_vol(snd_kcontrol_chip(kcontrol));
-+
-+	ucontrol->value.integer.value[0] = READ_ONCE(vol->value);
-+	return 0;
-+}
-+
-+static int snd_gsx1000_vol_put(struct snd_kcontrol *kcontrol,
-+			       struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_gsx1000_vol *vol = to_gsx1000_vol(snd_kcontrol_chip(kcontrol));
-+	long value = ucontrol->value.integer.value[0];
-+
-+	if (value < 0 || value > SND_GSX1000_VOL_STEPS)
-+		return -EINVAL;
-+	return snd_gsx1000_vol_set(vol, value);
-+}
-+
-+static int snd_gsx1000_vol_resume(struct usb_mixer_elem_list *list)
-+{
-+	struct snd_gsx1000_vol *vol = to_gsx1000_vol(list);
-+
-+	/* Resume holds chip->active, so this does not autoresume again */
-+	CLASS(snd_usb_lock, pm)(list->mixer->chip);
-+	if (pm.err < 0)
-+		return pm.err;
-+
-+	guard(mutex)(&vol->lock);
-+	return snd_gsx1000_vol_write(vol, vol->value);
-+}
-+
-+static const struct snd_kcontrol_new snd_gsx1000_vol_control = {
-+	.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+	.name = "PCM Playback Volume",
-+	.access = SNDRV_CTL_ELEM_ACCESS_READWRITE |
-+		  SNDRV_CTL_ELEM_ACCESS_TLV_READ,
-+	.info = snd_gsx1000_vol_info,
-+	.get = snd_gsx1000_vol_get,
-+	.put = snd_gsx1000_vol_put,
-+	.tlv = { .p = snd_gsx1000_vol_tlv },
-+};
-+
-+static void snd_gsx1000_vol_free(struct snd_kcontrol *kctl)
-+{
-+	struct snd_gsx1000_vol *vol = to_gsx1000_vol(snd_kcontrol_chip(kctl));
-+
-+	mutex_destroy(&vol->lock);
-+	kfree(vol);
-+	kctl->private_data = NULL;
-+}
-+
-+static int snd_gsx1000_controls_create(struct usb_mixer_interface *mixer)
-+{
-+	struct snd_gsx1000_vol *vol;
-+	struct snd_kcontrol *kctl;
-+	int err;
-+
-+	if (mixer->hostif->desc.bInterfaceNumber != SND_GSX1000_CTRL_IFNUM)
-+		return 0;
-+
-+	vol = kzalloc_obj(*vol);
-+	if (!vol)
-+		return -ENOMEM;
-+
-+	vol->list.mixer = mixer;
-+	vol->list.id = SND_GSX1000_FU_ID;
-+	vol->list.resume = snd_gsx1000_vol_resume;
-+	vol->value = SND_GSX1000_VOL_DEFAULT;
-+	mutex_init(&vol->lock);
-+
-+	kctl = snd_ctl_new1(&snd_gsx1000_vol_control, &vol->list);
-+	if (!kctl) {
-+		mutex_destroy(&vol->lock);
-+		kfree(vol);
-+		return -ENOMEM;
-+	}
-+	kctl->private_free = snd_gsx1000_vol_free;
-+
-+	/* On failure the control is freed together with vol */
-+	err = snd_usb_mixer_add_list(&vol->list, kctl, false, true);
-+	if (err < 0)
-+		return err;
-+
-+	/* The device falls back to -1 dB on reconnect; make it match the control */
-+	err = snd_gsx1000_vol_resume(&vol->list);
-+	if (err < 0)
-+		usb_audio_warn(mixer->chip,
-+			       "GSX 1000: cannot set initial volume: %d\n", err);
-+	return 0;
-+}
-+
- int snd_usb_mixer_apply_create_quirk(struct usb_mixer_interface *mixer)
- {
- 	int err = 0;
-@@ -4852,6 +5073,9 @@ int snd_usb_mixer_apply_create_quirk(struct usb_mixer_interface *mixer)
- 	case USB_ID(0x1c75, 0xaf02): /* Arturia AudioFuse */
- 		err = snd_audiofuse_controls_create(mixer);
- 		break;
-+	case USB_ID(0x1395, 0x00b1): /* EPOS GSX 1000 v2 */
-+		err = snd_gsx1000_controls_create(mixer);
-+		break;
- 	}
- 
- 	return err;
-
--- 
-2.56.1
+Yea. Agree.  Will fix it.
 
 
+> 
+>> + *
+>> + * Return: @nbytes on success, negative errno on error.
+>> + */
+>> +static ssize_t rdtgroup_kmode_cpus_write(struct kernfs_open_file *of,
+>> +					 char *buf, size_t nbytes, loff_t off)
+>> +{
+>> +	cpumask_var_t tmpmask = CPUMASK_VAR_NULL, newmask = CPUMASK_VAR_NULL;
+>> +	struct rdtgroup *rdtgrp;
+>> +	int ret;
+>> +
+>> +	rdtgrp = rdtgroup_kn_lock_live(of->kn);
+>> +	if (!rdtgrp) {
+>> +		ret = -ENOENT;
+>> +		goto out_unlock;
+>> +	}
+>> +
+>> +	if (!buf) {
+>> +		rdt_last_cmd_printf("%s: Invalid input\n",
+>> +				    is_cpu_list(of) ? "kmode_cpus_list" :
+>> +						      "kmode_cpus");
+>> +		ret = -EINVAL;
+>> +		goto out_unlock;
+>> +	}
+>> +
+>> +	if (!zalloc_cpumask_var(&tmpmask, GFP_KERNEL) ||
+>> +	    !zalloc_cpumask_var(&newmask, GFP_KERNEL)) {
+>> +		rdt_last_cmd_printf("%s: Kernel allocation failure\n",
+>> +				    is_cpu_list(of) ? "kmode_cpus_list" :
+>> +						      "kmode_cpus");
+>> +		ret = -ENOMEM;
+>> +		goto out_free;
+>> +	}
+>> +
+>> +	if (resctrl_kmode.active != RESCTRL_GLOBAL_ENABLE_PER_CPU) {
+>> +		rdt_last_cmd_puts("No active global per-cpu kernel mode\n");
+>> +		ret = -EINVAL;
+>> +		goto out_free;
+>> +	}
+>> +
+>> +	if (resctrl_kmode.rdtgrp != rdtgrp) {
+>> +		rdt_last_cmd_puts("Group is not backing the global per-cpu kernel mode\n");
+>> +		ret = -EINVAL;
+>> +		goto out_free;
+>> +	}
+> 
+> Another potential user of a new rdtgroup_backs_kmode_global() helper?
+> 
+
+Yes.
+
+>> +
+>> +	if (is_cpu_list(of))
+>> +		ret = cpulist_parse(buf, newmask);
+>> +	else
+>> +		ret = cpumask_parse(buf, newmask);
+>> +
+>> +	if (ret) {
+>> +		rdt_last_cmd_puts("Bad CPU list/mask\n");
+>> +		goto out_free;
+>> +	}
+>> +
+>> +	/* kernel-mode association is only programmed on online CPUs. */
+> 
+> Please pick one: "kernel-mode" vs "kernel mode" and stick with it throughout
+> the series.
+
+It is is kernel mode.  Will fix it.
+
+Thanks
+Babu
