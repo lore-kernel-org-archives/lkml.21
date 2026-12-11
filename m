@@ -1,49 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.171.160.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797019224;
-	b=rEkqvfWqPAlwBY4lD5/k8KSRLgvOs61Jx5SgJi8SZRYDyNCOGdzkH17j+Jr//smp8xX8
-	 +qRBE72PWuQ3aupopwE+R31maF31XH3hpK8A6slPtipfXxnNFZSgkhQhQAZU7Ksqpzdoc
-	 JwwiptspkkdPCp0acfJouqZ+Un30Sv1juspgEn9I9Zi8yRiSPhP/JOKFW6A9Z9aHNVHwF
-	 zg4WJ5cPe8izJqOU0QkwSVKYFk4/ODvDvZ1Ca9TzXejkf+3OVCQ8Nudw+8vo9UQrZ5B7z
-	 66RkpptRUdu2c9yoHEe6bQtOC4n4BlyHrx5Oe9B3Cmf4dHrYQPEn9IECaoxhcwSO3qw==
+	t=1797019232;
+	b=zFHDe+T9/0aaowq7PO8zQq5hRhh2My4RmWRThL4hOMYyq9i92IpDmtcoLocNZYS3IYMB
+	 ZJehBTUD2UALyaLAh8e+kTQie8Dd191bhu190aWlUEQBZT0LRHPDw7VdOU4DB6flauOTC
+	 02wQc1DZJm6+E5zbvWTypJk58SpnTZWU7FhtCv7jsWNqkPm+JfU9d4AmhMYcPemlVceEy
+	 t+MD4/ZdgPW33n1LcEDT5YLxLUfx8fOtJN9tW5J/Ie9silWouNuCimPm7bbKnDxS+drt/
+	 OJghPtqlZBK71PrRiInh3gijVkzetHV6VYeSRctAV9JelpVhMrXBnsnJVMayQhkQ0hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797019224;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=zQ249i17jCtZBo5eWYnc6xyXUzKqCdZT08DLUVx3BOg=;
-	b=orcwCN1TkaE9prePkY8lqWNvkuPXPp7wm8AolyzSgPkdTXzsFg3I7lmnlmrFhVWraIpC
-	 ITuq+5l0AiNTWQm5MV1Cib606cN7qDFwhmpIcRVLPUf9aYe7i0/i5l14yDj2vqQoFde5O
-	 MEHkaoRZHZKXNBNOjq2Db65YJaBK8lsPHmOzD946vCipuz8GTYFgOZYwQ1Oky78k/mNIm
-	 EW8/J7/CU1QoMMIOXggm6CKa3Uqhtas6tPcDoAe1LiHUvZgFbKynymifJUbkG0hI29Bwi
-	 i0lhR5fRNUN/Xhw+Niue/s/gWc8+Wz+6FBYqL1fiS8VLWSFWYQnbg5zHJrfHI5M+cUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797019232;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=xB8qesOXrChzhOdLyU519h5AsxZAvgUBy1hwMa4QJbE=;
+	b=2lhU5ps1Reo2OK4zKEgUK1aSa/BWztxm4l83H9V/3saONLzaYdVNkgTcyl5oDcz36JCO
+	 FJSLwEJn8Ww+38fLuxty6emy1aKt7JrPL8I+P/f7mDuZq1pj2Z4YixbpRazrKZoGVtNLl
+	 LkINbdsXOhnoPcxor2LoW0K3SY0HQlmJRvmbMGXnvtRiwHW4fmt+gSPyr4epTDd0mzsDs
+	 +75cZxmF05xHSb6AunM1CxkYplKjca3emBg1BZLoOfXXnLq6nGgYoAWPsgkicM1z7boU9
+	 zCIH3DxO+jhdxJrfszd0tOd331HoR7+cmo/8HT3nAprBywAXQQu2bMdVf4hyGutOoDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AcbcsFvo;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A374A606A327
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:00:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A374A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=mail.parknet.co.jp;
+	spf=pass smtp.mailfrom=parknet.co.jp;
+	dkim=pass header.d=parknet.co.jp header.i=@parknet.co.jp header.a=rsa-sha256 header.s=20250114 header.b=RdWwjYbT;
+	dkim=pass header.d=parknet.co.jp header.i=@parknet.co.jp header.a=ed25519-sha256 header.s=20250114-ed25519 header.b=Ko6wUM8z;
+	arc=none smtp.remote-ip=210.171.160.6
+Received: from mail.parknet.co.jp (mail.parknet.co.jp [210.171.160.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 178D0606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:00:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 178D0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.parknet.co.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=parknet.co.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AcbcsFvo
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id ECEB01476;
-	Fri, 11 Dec 2026 12:00:19 -0800 (PST)
-Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4D2053F7B4;
-	Fri, 11 Dec 2026 12:00:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797019222; bh=z4l++JNGYTOVXkXredrk9GrmOqHV2n6K7v4u/Kvf0pI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=AcbcsFvo+UKsICniF4LQn1Xce5O5CKx6/5Rwb8ddJU+xq48LLxYIh570V7mYr+2H/
-	 7sFJl1vwuwqpomcHuT7BmePNe1c469GtcKyIi6WrNyReG/OlTfHvCc2XeKANlgievf
-	 wwzmVspKD9bsX/VZymun23LmgqNwoaMu4JYEhQ88=
-Message-ID: <13fb5b58-1945-4c4d-9b68-0dd6d048405e@arm.com>
-Date: Fri, 11 Dec 2026 20:00:16 +0000
+	dkim=pass (2048-bit key) header.d=parknet.co.jp header.i=@parknet.co.jp header.a=rsa-sha256 header.s=20250114 header.b=RdWwjYbT;
+	dkim=pass header.d=parknet.co.jp header.i=@parknet.co.jp header.a=ed25519-sha256 header.s=20250114-ed25519 header.b=Ko6wUM8z
+Received: from ibmpc.myhome.or.jp (server.parknet.ne.jp [210.171.168.39])
+	by mail.parknet.co.jp (Postfix) with ESMTPSA id CE8FD20BD285;
+	Sat, 12 Dec 2026 05:00:28 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=parknet.co.jp;
+	s=20250114; t=1797019229;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=xB8qesOXrChzhOdLyU519h5AsxZAvgUBy1hwMa4QJbE=;
+	b=RdWwjYbTV3WuEk/b9sc9pkrsUTXWrBM03UzGlFT6wN7H5KY/vxUa6AjLkNjPe/7NGOr1al
+	ebkxgM44BJsFv4v4/2UHl1nLFY4mJ8TsOTrE5rBbu357t0jM3t2/AUu4rVD8sV/6AikDlp
+	Al2E4P7fsmHjFDbFBVWOLeD74ybfcd17CGBmmkhM3IeynVL+Xi+I3gC7MnJFYi1P3MMxXF
+	3pKLHXGHe/QhPFFSRzTtMeck0BNtDgJTzqx1zSGBJJ/5gXeZ4KWtR7Ctz4HICEV57vFUN2
+	moCPbXAWA19Hcj47dKMsu/RSrjxSs6hXIBeKK3wP5ty3hY7MIkl8AX4KsmB8zg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=parknet.co.jp;
+	s=20250114-ed25519; t=1797019229;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=xB8qesOXrChzhOdLyU519h5AsxZAvgUBy1hwMa4QJbE=;
+	b=Ko6wUM8zv2yywat6B2UOSmv023i05+o3EDupHUc/soKOKRXSEfdn+9PSj5+c5rUPMB98de
+	cinLri7s28jkzdCA==
+Received: from devron.myhome.or.jp (devron.myhome.or.jp [192.168.0.3])
+	by ibmpc.myhome.or.jp (Postfix) with ESMTPS id 8BA4DE0008B;
+	Sat, 12 Dec 2026 05:00:27 +0900 (JST)
+Received: by devron.myhome.or.jp (Postfix, from userid 1000)
+	id 8211E22000D4; Sat, 12 Dec 2026 05:00:27 +0900 (JST)
+From: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
+To: Shawn Shao <shawnq1@163.com>
+Cc: linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] fat: zero the unwritten EOF tail once
+In-Reply-To: <20261211160914.1801645-1-shawnq1@163.com>
+References: <20261210151312.577309-1-shawnq1@163.com>
+	<87v750mnhh.fsf@mail.parknet.co.jp>
+	<20261211160914.1801645-1-shawnq1@163.com>
+Date: Sat, 12 Dec 2026 05:00:27 +0900
+Message-ID: <874icjwpt0.fsf@mail.parknet.co.jp>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,107 +81,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 5/6] iommu: Use the blocking domain for a bypassed
- confidential vIOMMU
-To: Jason Gunthorpe <jgg@nvidia.com>, Nicolin Chen <nicolinc@nvidia.com>
-Cc: joro@8bytes.org, Will Deacon <will@kernel.org>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, rafael@kernel.org,
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
- Marek Szyprowski <m.szyprowski@samsung.com>, aneesh.kumar@kernel.org,
- Mark Rutland <mark.rutland@arm.com>, Pranjal Shrivastava <praan@google.com>,
- Mostafa Saleh <smostafa@google.com>, linux-kernel@vger.kernel.org,
- iommu@lists.linux.dev, driver-core@lists.linux.dev,
- Sonang Patel <sonangp@nvidia.com>, Ankit Agrawal <ankita@nvidia.com>,
- shameerali.kolothum.thodi@huawei.com
-References: <cover.1796069375.git.nicolinc@nvidia.com>
- <940a7b791a0dd92686f885e0ade80cc75f9a9a58.1796069375.git.nicolinc@nvidia.com>
- <179675319894.947151.6138163221081549696.b4-review@b4>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <179675319894.947151.6138163221081549696.b4-review@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
-On 08/12/2026 6:06 pm, Jason Gunthorpe wrote:
->> [ ... 14 lines skipped ... ]
->> Linux's model requires a device to either use T=0 or T=1. Aside from MSI,
->> it cannot use T=0 for normal DMA once moved into T=1 mode, since the device
->> will have IOVA's that are not valid in T=0.
->>
->> A strict IOMMU_RESV_DIRECT region sets require_direct for the device. One
->> such region is the MSI doorbell RMR that the VMM creates for an accelerated
->> vSMMU. The core then refuses the blocking domain for that device, and the
->> IOMMU fails to register. At release, the core also moves such a device to
->> an identity domain. Skip both for a device behind a bypassed vIOMMU. This
->> vIOMMU is not in the DMA path of the device, so it needs no 1:1 mappings.
->> Keep require_direct as reported by firmware, for a future paging domain.
-> 
-> This argument gets a bit lost.
-> 
-> We need to decide what RMR even means for a CC device. IMHO RMR is
-> supposed to mean a translation that is continuously in effect from
-> boot and into the OS. The only translations that could possibly meet
-> that have to be T=0, so implicitly a RMR must be describing a T=0 DMA
-> as well.
-> 
-> It has to be this way because the T=1 translation MUST be blocked
-> during the period of LOCKED -> RUN, so it is nonsense to ask for a RMR
-> on the T=1 space.
-> 
-> Thus if RMR only applies to T=0 traffic, by our definition, then we
-> should ignore it in the vIOMMU driver that handles only T=1 traffic.
+Shawn Shao <shawnq1@163.com> writes:
 
-At least in Arm CCA terms, I would go as far as loudly rejecting any 
-RMRs associated with a Realm SMMU at all as a firmware bug. If the 
-physical device does have some pre-existing dependency on some 
-Non-Secure memory reservation then we're clearly never going to give 
-that memory to a Realm anyway, so there's not even anything meaningful 
-to describe. And while boot firmware _within_ a Realm (e.g. EDK2) might 
-choose to trust a device and do DMA for itself prior to starting Linux, 
-once Linux takes over ownership of memory, I don't think it has any 
-obligation to agree with EDK2's decision until it has been able to make 
-its own attestation, therefore it should be free to stop and reset any 
-device if that wasn't done already. Especially when there _isn't_ a 
-stage 1 SMMU to offer any intra-Realm isolation.
+> A buffered write can extend i_size while mmu_private is rounded up to an
+> allocated block boundary. If the write starts before the old EOF and ends
+> inside that block, the existing block tail remains untouched. A later file
+> size extension can expose those bytes.
+>
+> Zero and commit the remainder of the EOF block before generic_write_end()
+> publishes the new i_size. Track the cleared boundary per inode to avoid
+> repeating the zeroing for short writes, and rewind the boundary after a
+> truncate so a later extension clears the tail again.
+>
+> Fixes: d7777a25a07e ("fat: convert to new aops")
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
 
-Thanks,
-Robin.
+Again, this area doesn't zero by write_begin? How to reproduce the
+issue?
 
-> With that explanation your prior approach to just fully ignore it
-> (don't read it, don't set require_direct) looks better. When I looked
-> at the last version I was thinking we'd want to set the RMR back up on
-> the T=1 flow.. But I can't defend anyone doing that..
-> 
->> Reject sysfs domain changes, driver-managed group attachment, and any PASID
->> attachments that would install a translating domain. The state is uniform
->> across each group, since all devices on a confidential IOMMU bypass it now.
-> 
-> I think this will not last, we need a way to set the target domain
-> policy before we set the trust level and bind a driver. That should be
-> done through this sysfs.
-> 
-> But, I think that can wait for another series which should more
-> broadly make it so the iommu domain is left at blocking until a driver
-> is bound. The default domain would still be allocated and can still be
-> manipulated.
-> 
->> [ ... 155 lines skipped ... ]
->> @@ -4268,8 +4315,9 @@ int iommu_dma_prepare_msi(struct msi_desc *desc, phys_addr_t msi_addr)
->>   		return ret;
->>   
->>   	mutex_lock(&group->mutex);
->> -	/* An IDENTITY domain must pass through */
->> -	if (group->domain && group->domain->type != IOMMU_DOMAIN_IDENTITY) {
->> +	/* An IDENTITY domain or a confidential vIOMMU passes MSI through */
->> +	if (group->domain && group->domain->type != IOMMU_DOMAIN_IDENTITY &&
->> +	    !dev->iommu->iommu_dev->cc_private) {
-> 
-> I would reword this comment
-> 
-> An IDENTITY domain must pass through. A device in a CC VM must always
-> use T=0 for MSI, and T=0 is always identity if a private IOMMU is
-> present.
-> 
+Thanks.
 
+> ---
+> v2:
+> - Track the cleared-tail boundary per inode, and rewind it after truncate,
+>   so successive one-byte extensions do not repeatedly zero the same block.
+> - Explain that cont_expand_zero() clears a gap from mmu_private to the write
+>   position. Here the old size and mmu_private are 200 and the write starts at
+>   196, so cont_expand_zero() returns without clearing data;
+>   block_write_begin() reads the existing block after mmu_private is rounded to
+>   512. The reproducer seeds 0xa5 bytes in the allocated cluster, writes 16
+>   bytes at offset 196, calls ftruncate(fd, 512), and reads [212, 512).
+> - Tested: KASAN x86-64 build; QEMU/KVM positive and control cases, 100
+>   one-byte extensions with shrink/regrow, and 400 one-byte extensions across
+>   a filesystem-block boundary.
+> - Reproduction material: https://gist.github.com/shaos26/312557b21afd56473b5fa6a020407d76
+>
+> diff --git a/fs/fat/fat.h b/fs/fat/fat.h
+> index a8a3ca4f465bf..0dbc27df5a219 100644
+> --- a/fs/fat/fat.h
+> +++ b/fs/fat/fat.h
+> @@ -123,6 +123,7 @@ struct msdos_inode_info {
+>  
+>  	/* NOTE: mmu_private is 64bits, so must hold ->i_mutex to access */
+>  	loff_t mmu_private;	/* physically allocated size */
+> +	loff_t eof_zeroed;	/* end of the zeroed EOF tail */
+>  
+>  	int i_start;		/* first cluster or 0 */
+>  	int i_logstart;		/* logical first cluster */
+> diff --git a/fs/fat/file.c b/fs/fat/file.c
+> index 70583e791bdc7..373a5919642e4 100644
+> --- a/fs/fat/file.c
+> +++ b/fs/fat/file.c
+> @@ -416,6 +416,10 @@ void fat_truncate_blocks(struct inode *inode, loff_t offset)
+>  	const unsigned int cluster_size = sbi->cluster_size;
+>  	int nr_clusters;
+>  
+> +	/* A shorter EOF invalidates the recorded zeroed tail. */
+> +	if (MSDOS_I(inode)->eof_zeroed > offset)
+> +		MSDOS_I(inode)->eof_zeroed = offset;
+> +
+>  	/*
+>  	 * This protects against truncating a file bigger than it was then
+>  	 * trying to write into the hole.
+> diff --git a/fs/fat/inode.c b/fs/fat/inode.c
+> index 642e690632d83..d8c90bac35220 100644
+> --- a/fs/fat/inode.c
+> +++ b/fs/fat/inode.c
+> @@ -244,7 +244,24 @@ static int fat_write_end(const struct kiocb *iocb,
+>  			 struct folio *folio, void *fsdata)
+>  {
+>  	struct inode *inode = mapping->host;
+> +	struct msdos_inode_info *ei = MSDOS_I(inode);
+> +	loff_t new_size = pos + copied;
+>  	int err;
+> +
+> +	/* Avoid zeroing the same block tail for each short EOF extension. */
+> +	if (copied && new_size > i_size_read(inode) &&
+> +	    new_size > ei->eof_zeroed) {
+> +		loff_t zeroed_end = round_up(new_size, i_blocksize(inode));
+> +		size_t tail_start = offset_in_folio(folio, new_size);
+> +		size_t tail_end = tail_start + zeroed_end - new_size;
+> +
+> +		if (tail_end > tail_start) {
+> +			folio_zero_range(folio, tail_start, tail_end - tail_start);
+> +			block_commit_write(folio, tail_start, tail_end);
+> +		}
+> +		ei->eof_zeroed = max(ei->eof_zeroed, zeroed_end);
+> +	}
+> +
+>  	err = generic_write_end(iocb, mapping, pos, len, copied, folio, fsdata);
+>  	if (err < len)
+>  		fat_write_failed(mapping, pos + len);
+> @@ -557,6 +574,7 @@ int fat_fill_inode(struct inode *inode, struct msdos_dir_entry *de)
+>  		inode->i_mapping->a_ops = &fat_aops;
+>  		MSDOS_I(inode)->mmu_private = inode->i_size;
+>  	}
+> +	MSDOS_I(inode)->eof_zeroed = inode->i_size;
+>  	if (de->attr & ATTR_SYS) {
+>  		if (sbi->options.sys_immutable)
+>  			inode->i_flags |= S_IMMUTABLE;
+> @@ -793,6 +811,7 @@ static struct inode *fat_alloc_inode(struct super_block *sb)
+>  	init_rwsem(&ei->truncate_lock);
+>  	/* Zeroing to allow iput() even if partial initialized inode. */
+>  	ei->mmu_private = 0;
+> +	ei->eof_zeroed = 0;
+>  	ei->i_start = 0;
+>  	ei->i_logstart = 0;
+>  	ei->i_attrs = 0;
+> @@ -1375,6 +1394,7 @@ static int fat_read_root(struct inode *inode)
+>  			   & ~((loff_t)sbi->cluster_size - 1)) >> 9;
+>  	MSDOS_I(inode)->i_logstart = 0;
+>  	MSDOS_I(inode)->mmu_private = inode->i_size;
+> +	MSDOS_I(inode)->eof_zeroed = inode->i_size;
+>  
+>  	fat_save_attrs(inode, ATTR_DIR);
+>  	inode_set_mtime_to_ts(inode,
+>
+
+-- 
+OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
