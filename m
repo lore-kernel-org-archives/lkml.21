@@ -1,73 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001238;
-	b=mxYPJc3Ls5oMBH9Mpz5ENsn0VSB9UrGpMfWvlPhV434PSHK9jNkr7MveUjFLsXm3yVW0
-	 8FISU74V2SQH6zv767BwRoHTmhtRr2K9WnC65pi4u09esnAPpdoFp52RXoJRZENcurR4+
-	 LGEydVH+yb95rN1XY9uoowz66uzpmKXAQOoqjU2Y2aO0Zdq9QukILougbsPswweLkDTyS
-	 ikEqbp9mofLQSHGi94cQbbfTA8qgb6wOyar7GrFyPxFTQWvq9EDRsgKvWaxsB6Ki9OVSm
-	 jxCTJCSWRH7jfYIDAuwUR5R62bd4m7sel242zA2Fr/yl1PjV4pb37Ex9BSSyZCcvOAg==
+	t=1797001314;
+	b=l+oSRF2+w0rgknjke3fY4ShwExjei9hX7IMkSdizzVI8xUqVZcbjCAT1Exx4VAO7n6hL
+	 sI1FF+ssSWZHL3Gh2bsXeayfRl9Dlk1ABidEaoE3jLlEjhQrVrcQt/UfhpVnxVmT3MA5n
+	 Mxhjf/vAFZJ2wAy+JP9g90QPXcILz4oWLCSo8mmK1Dt+FPMJhFndHc3Dis4YNUa3s6Mj0
+	 rwBXZFEglzvTdNJ1jM05xQ4DNawELjuk053Pi3BozQKSP8M+lWnBfxHkyajmYKzQspA17
+	 uTM58j0JWq8mZyrMH71abolRCbXgqlw5vlLtrpey2Du1C+MjABwdnS6PaOPayf5JpaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001238;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=xqsjv4UBazNGQXa4iihZP6K1LiK4nHi1Rz/IUzerQGU=;
-	b=Hzb+qgP0DEwoj0oBRivYVwCoqPjZr4spgBvq9jwAD68ExHAJqYRLikwDw4V2nCLLp3Co
-	 RSygEEGPNWlRXbq+L0Z1N3nVCCJUCtBHdPVjcdT4qRqVW/QeZkAC9Jvpat4Jp6dqus8S6
-	 t2uuh4B/CaqB4wZtMelgLgKRr+QtBwGBSDXJ2pWHzx4e4zUH1HYjQmfp2enqTfxu9UqaE
-	 WMavD6WTkL+Xd+KH/U3nbPLwpLbG+3D8QL/3zbv8VOnTeI/aHNgJQx1SEh5tl1xRgV57E
-	 f1Jybemk9/9oRItAc3Jtc6f7JAPAnkz/sqDQhIe8NkVKoKP6uz383W5pccqsHVFMmKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001314;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4ir3M70F9fxQTUsRaxsndbZcTsxcp98H7IN+WlPYhGY=;
+	b=wBQ641DsSHSt3jBbNUbmOkm/IQ10zkMyXR34vryDG7lWQN4bLWCGK/h15sincuaAamAV
+	 HRShFMz+npOPAsVKu8u32C1jP0nqA7/GVhQP9Ibfm0uJJ7uIMXnrKmuC/E1ybpILMX9DM
+	 ovArLjuUs5Lzq494suhSQOwqB2RdmZZdaKjASzv0B9Kl0IzXyrmcjRak9or7PSIZpCQou
+	 rRjtr9bnuGnkBJUDm0uttBPwKYYciPrhe0Lh8jQv8KDETEfNWC6xHk17m688uZ/TVmEAR
+	 YD9ZwWDTGQS+mcB+8Hgq5ogtbXXfohcpnFXnwLTGyqFjegyVlrGoH0EdgNkJe+4J2aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MrDt1M3q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=S5sfL8yp;
+	arc=none smtp.remote-ip=91.218.175.49
+Received: from mta0.migadu.com (out-49.mta0.migadu.com [91.218.175.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 466B8606A334
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:00:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14E8B606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:01:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14E8B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MrDt1M3q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 991151F0156E;
-	Fri, 11 Dec 2026 15:00:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797001238;
-	bh=xqsjv4UBazNGQXa4iihZP6K1LiK4nHi1Rz/IUzerQGU=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=MrDt1M3qTbKlT+AvB1yoEId00uR9kRxtSHwadmer/DD6yIM7t2I9BfdOhmBg0NzRY
-	 sg1syvtig6PNpxAXpcEA4l0SjckejTHFeD3MDzpRILNhhJmDMcdNGRtLaSrRKmyVLg
-	 K0Jd+mrUICEhf0wMjAYsFy+bOdoCf9UkTsrLfnxhuUpb9UsqSAMkEt5KJwoKmo+utb
-	 2v7YAJJuFDfdbbdn1FQfyFlMrSj1hpKlU0OW4tokibG3M76i1+GXmOe8yqqDY3ddSp
-	 Mnqc9nBmsHCQL4DewfEDtgNR3vUIFINxJbWzMUWKCUs4w/+yNnvLyziMWSzxJq4Wk+
-	 2qPmCjK307R/w==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id C1AB6198003A;
-	Fri, 11 Dec 2026 10:00:35 -0500 (EST)
-Received: from ams-imap-19 ([10.64.2.39])
-  by ams-compute-01.internal (MEProxy); Fri, 11 Dec 2026 10:00:35 -0500
-X-ME-Sender: <xms:EhAca_j1WJTZeXhcOLitQrTu5ro3t4hx0I0vDmMa5EFjJ8127ZsQLA>
-    <xme:EhAca21eDMPIEmFbEPoJtnJOeNRMhJB_D_WeHICxAWuC4Qli3a_s-SZieUYY9tsPQ
-    htxFyzxc9kH9Ywl-1d4YVcAscJEslTkIScpNteACyf6vq0vzHSXfWw>
-X-ME-Proxy-Cause: dmFkZTEPit/QfpdWjWxcGlrTnnwzljnEVKlRxK16U4jT8KNZs1YMzU8qg/usg8TU4qLuhV
-    HgkVVMxALT/N2/l4+qPgpDtbhJ4nECQToxDMrFZxi/D0An6FvyyN08Pz9oVoF6C48AdTBF
-    kaAHziSCVtx+8RZzGfajN9oE3siqOSQt72eLd9Yn9f3m1eUDMYCi0FAGcUW4hiX7VK+79Y
-    l0rhRdBtJn8eGWnkGB9OReCISI1DeIXDWsozvw03ARur5gxz0mlMfKcSgskWQPYkOGkCEZ
-    8iuOMzceJ8Ld96E9XwrkXxf6dnT5R9QALv93hC+j80/P3FIMMQtpTuRKlAOwUgQhMp2DII
-    BFrXbGPpLG0fmblneFGSN25q75CRvuc2n7OnHTUYd1JgoBkbn1QIzMvJ50i2+0wBmDZqrN
-    qOKX1oBJCaoJRQD0OGbi9bcWdr9gAlGcReLEEB5GBpndj0AzDJsYjLwQ4shr/PW4egjweS
-    My/w+4JyHEOEEOAaOMuyiH1Fcq97AyiDmxybp0Oq/7zEtkU7TZQ//aeqHLxLrhlvEWuY+3
-    og5njOLjqJjJWGm+1IgXoEBYlPG8nn7RXLsi3XAiyu86ZxfFPnacal+2TCEdJ1eWJpsd9a
-    sMzw++kwiYZJbtpUMbz4/0s8L1oqecQG3U/Uju7jrYSab8pOWVddVtvJ6jKQ
-X-ME-Proxy: <xmx:ExAca7GPoLz5covfykQvZLSxYt9RlWtRuPtHADxHfKeCslUXLkp68w>
-    <xmx:ExAca_X00Okd6qAB0S4QwLhUOU9Q8hZ2F0Wpqp62SbU5eiKkgifUHw>
-    <xmx:ExAcayJ40v-R7r3l7LJLEXYr9GdFUig3Qjz-1btjLRHTWoeinvreog>
-    <xmx:ExAca3_AAxn-LnGZv0EnMb4pzPsW1JKVlZXkaxdfkYkrT_YxhhxqfQ>
-    <xmx:ExAca9JF4EkAW-FybvPWUmgJPwSngCaNnxUhSB2jZlpes2wgZDmaJL9E>
-Feedback-ID: ia3204a8f:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id C48192F8005B; Fri, 11 Dec 2026 10:00:34 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=S5sfL8yp
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=crcAMkLMgJt9sMBMguiKzDOJLBphR/vt7NPrIt8N4CA=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797001310; v=1; x=1797606110;
+ b=S5sfL8ypxwjMCmRbPk/f8/eoBq6hY1j++1GbiQiT4OXWjlR9g83S6u89xroA83KuzPxwI/zz
+ t1Su8EkcWchi/w6UnK05sc+RBjQcF1kDdMgzGoIfESP77V6AGSxnLEJjzffW7uUd0qfcy3qEPit
+ gOISLVnwhYY73mFO0x7nMNhdGqGqu97HeqQ1kXdfbi8wVs6Rv5Dlwi7M7+WA/1HXSixGOyd/pJV
+ K4R/MANfvUHOoGnzpbUkupVUIzHKMoGRR6h23LORUFgDv0XkcWlMWMZOC2vy7wLJNEX/zuMoPW9
+ yEB7BwkPcHvl2EDqTdRoFSSHc6oJYf6lkvxAA6bY3rrew==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 4db2371bfb567145;
+	Fri, 11 Dec 2026 15:01:50 +0000
+X-Mizu-Trace-ID: 4db2371bfb567145
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 11 Dec 2026 23:01:45 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Bruce Song <xiongwei.song@linux.dev>
+Cc: alexs@kernel.org, si.yanteng@linux.dev, dzm91@hust.edu.cn,
+	boqun@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
+	rdunlap@infradead.org, paulmck@kernel.org,
+	linux-doc@vger.kernel.org, rcu@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 2/2] docs/zh_CN: Add RCU/whatisRCU.rst Chinese
+ translation
+Message-ID: <axwQWXMzXkazjF1G@wyuan.org>
+References: <20261208140348.8057-1-xiongwei.song@linux.dev>
+ <20261208140348.8057-3-xiongwei.song@linux.dev>
+ <eb400ef1-3151-4055-8b51-ebb9f8221cad@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,49 +71,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 15:59:54 +0100
-From: "Imre Kaloz" <kaloz@kernel.org>
-To: "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org
-Message-Id: <48e11577-c5df-4b18-a34b-6ce02fb6069d@app.fastmail.com>
-In-Reply-To: <axvjCb8zW73qAqNt@alpha.franken.de>
-References: <cover.1796598827.git.kaloz@kernel.org>
- <aa381e5f1cdc0c99d15d59657632dbf40ae14757.1796598827.git.kaloz@kernel.org>
- <axvjCb8zW73qAqNt@alpha.franken.de>
-Subject: Re: [PATCH v3 12/30] MIPS: SGI-IP27: xbow_probe(): recognize
- KLTYPE_PBRICK_XBOW
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <eb400ef1-3151-4055-8b51-ebb9f8221cad@linux.dev>
 
-On Fri, Dec 11, 2026, at 12:48, Thomas Bogendoerfer wrote:
-> On Mon, Dec 07, 2026 at 12:39:26PM +0100, Imre Kaloz wrote:
->> An IP35-family chassis records its crossbar board as KLTYPE_PBRICK_XBOW
->> rather than the KLTYPE_MIDPLANE8 an Origin 200/2000 midplane carries, so
->> xbow_probe() found no board record and never set up the crossbar. Fall
->> back to the brick type when the midplane lookup misses, and warn when
->> neither matches.
->> 
->> Signed-off-by: Imre Kaloz <kaloz@kernel.org>
->> ---
->>  arch/mips/sgi-ip27/ip27-xtalk.c | 15 +++++++++++++--
->>  1 file changed, 13 insertions(+), 2 deletions(-)
->> 
->> diff --git a/arch/mips/sgi-ip27/ip27-xtalk.c b/arch/mips/sgi-ip27/ip27-xtalk.c
->> index 5519eeb3f339..0d47e361d943 100644
->> --- a/arch/mips/sgi-ip27/ip27-xtalk.c
->> +++ b/arch/mips/sgi-ip27/ip27-xtalk.c
->> @@ -166,8 +166,19 @@ static int xbow_probe(nasid_t nasid)
->>  	 * need to probe xbow
->>  	 */
->>  	brd = find_lboard((lboard_t *)KL_CONFIG_INFO(nasid), KLTYPE_MIDPLANE8);
->> -	if (!brd)
->> -		return -ENODEV;
->
-> did you miss to include my suggested change or have you found a corner
-> case, where it doesn't work ?
+On Fri, Dec 11, 2026 at 09:06:13PM +0800, Bruce Song wrote:
+> Hi Dongliang, Weijie, Boqun,
+> 
+> Any comments for this version?  Any input would be appreciated!
 
-I missed it, sorry. I'll send a v4 of just this patch using your suggestion, and thanks for applying the rest.
+Hi Xiongwei,
 
+I've noticed your reroll days ago, but sadly I'm not familiar with this
+part so actually I don't think my comments would be useful, therefore
+I'm also here to see comments from others.
 
-Thanks,
-Imre
+Or please bear with my nitpicking about the trivial things then,
+
+> On 12/8/2026 10:03 PM, xiongwei.song@linux.dev wrote:
+> > From: Xiongwei Song <xiongwei.song@linux.dev>
+> > 
+> > Translate .../RCU/whatisRCU.rst into Chinese.
+> > 
+> > Update the translation through commit b3eb16109ae1
+> > ("doc: Update stallwarn.rst based on RCU Tasks Trace as SRCU")
+
+Sorry I didn't check here so carefully before, just take a closer look
+now. Commit b3eb16109ae1 ("doc: Update stallwarn.rst based on RCU Tasks
+Trace as SRCU") by Paul E. McKenney only touches RCU/stallwarn.rst, not
+RCU/whatisRCU.rst. But you mark this commit here, so I'm afraid it will
+make our script (tools/docs/checktransupdate.py) complain, or make
+mistakes, since the script is not that robust.
+
+For the other parts of this series, I'll try to go through them in
+these two days, though I don't think I can give some good points.
+
+But please note that Chinese-doc-7.5 has been tagged and passed to the
+upstream, so..
+
+Thanks!
+
+> > Signed-off-by: Xiongwei Song <xiongwei.song@linux.dev>
+> > ---
+> >   .../translations/zh_CN/RCU/index.rst          |    3 +-
+> >   .../translations/zh_CN/RCU/whatisRCU.rst      | 1213 +++++++++++++++++
+> >   2 files changed, 1215 insertions(+), 1 deletion(-)
+> >   create mode 100644 Documentation/translations/zh_CN/RCU/whatisRCU.rst
