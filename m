@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994464;
-	b=Oy29lgtOJJTafHBmlNIccSRANcRvg+EVmtJeO7yKtX8et3o1lTUhxCpANWN9lJEReg1A
-	 tHkOiPYsfOead9xZ8zBWP6qGUemUcFiL3yWFnAsZ14VB4THIpN3xUduDNAglB6aNxE4OL
-	 9RQy9CM8dAk07tTK0hPIxmKgLCMQpuWTf+lPnNiLGpAJ2mVRGkfsTpVQ+OO3h+PV6ZWpo
-	 B4PLAkIK5DgzvwsKPd4ULleSWMLfIp/OWLeTcmNV1tjCIZMqPJBaxRkYb0KY5ueJ1UP2i
-	 UX2JCpEDbqT+CeOeD1KlqWXZQ6v35Bw62qd58FcdO6LSHwP6HGUTsVfJHjwQCLZyDGg==
+	t=1796994474;
+	b=iEgxqbsk+cJ35erNlFPYbjPsiNonCqZlcIQHzKmC/De3lVXljbFtdm9uMn2Kg1Z9W6w9
+	 Eh0IQvulT5l3Jwvwc9Vi2PlEFKieSQbET0xjWLZ133cISgDQwTyiCluFoP/44Q9J0hT3A
+	 81c7Ay5YgulhpsW6+xkLAhJ3vNZtDUr5tBHxDGi/ylfKpR6M3NDtkOS3e7FL8wNB+IMB8
+	 ur6MjWsGJUMRwYJtdhY1taQmWd2Ys+AhMw7Xmbr/bo/Jwb6mT9A/nipL2K/P3IkEgwG1/
+	 JQo6dJVi2Y6X9uWV3lV7W41Cljz4AzIeJP0Xee4f5xGQViod7iik287Ho9dMJtwVc2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994464;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796994474;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 X-Change-ID:X-Mailer:Content-Transfer-Encoding;
-	bh=SQ043zKlx42tX4rMRSXMIZpj7CHaq6IzIDBksue5LEw=;
-	b=eLjOWegpaIU4V4vnnnFzsPGPyTsv5rPTdY4WXxuH5q4ehiAW+/AjMqMyDsPCT15CEqEz
-	 R+jn14OQHQ3CGqDH0AFNz67LKkNCusXvkjSMy/ACoDk0BIN4B9Nnu2zt18kddjN66ujj0
-	 8c6C6i/WaoqCTFhkHehPPXW0gzGWi1U3O74NySsg61Vw4PWqIEKu3amSTdNbv7qBfLEY+
-	 GPwP0QtXyroDGBkhYAudLxt133pNFGBiPJ8TbvYZ6qg++CEFx1s9lbyiIBtVJS6P9kjrG
-	 oq+wGnlkT2YjS5uP/b9M+f5oS32vVFSRJSb5glzLqzYNP3Yp/zKyuoQlppVTTvIsfbw==
+	bh=QGCjQT4dYj+YfIVh8wEvGRaaVRlhFxDaltHYFO0ps7w=;
+	b=bMJAyAyDHL1u94kMrOnZRiI2zfdVXck1W34FWZYYmqSFrsjm6NXdQHQfzq73t4MAbqdV
+	 QJXBT1Tx6bzBheO2OJ6ip74c3W06RauVgRc5aVXzHWvabBxDmXL8pbVKOk4LwdV9UQg4N
+	 0OUK/EiuLFAns7+fTyJcH+Zxu6TQnTzFc3LM4YMDGORhBGMP6rJ4f83cS/4VYlNUMi/9b
+	 7NkmWQxdwmoYRg8MZApcRHPVeRotKo+TKYmhVWSM1ZEjGM5RURSPtdI3G7FERv4X0ISzx
+	 rJzj/O71suq/rgIF2gkiTYhihzJqDyfhyq7rPUhob9Lvme2PMWH/+t2lOgfJT915VbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jrrmR4o+;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VsKbfncX;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 002B7606A327
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:07:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 002B7606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B15606A327
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:07:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85B15606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jrrmR4o+
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f066274caeso5581665ad.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:07:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VsKbfncX
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so575651b3a.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:07:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796994462; x=1797599262; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796994474; x=1797599274; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=SQ043zKlx42tX4rMRSXMIZpj7CHaq6IzIDBksue5LEw=;
-        b=jrrmR4o+VGvSsViEVdUXT7lemlfrsYSwmnNmWo5RL3TSGXmy9WQJy3aUaZNNyCFv82
-         vtZdk5HY4fK8+KaoMn5reRptIxgNUfz6AmJKt1rvxHiy62kSnO4OlLlR5U2Vs7LLJlHO
-         dkPvzoZ+S47eP+s1c6uhWwuevOhtTuTYmkcD6OWEP7ig0b28JK5r9SkyNo761c+/9fDh
-         iCINB3J+tbLlXudpeRj7TdunJhAwCU2vxDjXtxk7pYc1i1f8IMJeUlmsQiMKZAqgsP03
-         srIkkUPTacQOCHjvJ/SmlQ2ZlnQuVN3OZWRaHmRzd4a30bVaSA9FSL+NuaDadFcPi0vP
-         2rkg==
+        bh=QGCjQT4dYj+YfIVh8wEvGRaaVRlhFxDaltHYFO0ps7w=;
+        b=VsKbfncXKZ7/lRcNBi4xS9raMcCvPove4GOplNlSD+4IHDxqy4rosbfYz0CcEDuM4Q
+         sNLaFKQX2c8HF9jWDlcWJUH9gnrh4tcEvUU+nwJJpwt1tf42+NOL+KBtKedXoL1iZyXA
+         uUUsV+23c49cvTHgHQ2QOVtMN+XTYOC4BRMqX26Ht1pIoVP/9W2ogil72Qu1UXAng/T3
+         tvSDVAHjGLDE+WAuDdPXfE9r5qM6fy1/cFY2E0nBqpArrbAi2ACO74xyawpb4JBKg06c
+         9ADI6tiqshF6Ia7eI9wp2IFz1aVVEaPC4A1xJrNyDIN4y05hTo0veSv2hZJOpZ/0AsEQ
+         6Whg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796994462; x=1797599262;
+        d=1e100.net; s=20260707; t=1796994474; x=1797599274;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=SQ043zKlx42tX4rMRSXMIZpj7CHaq6IzIDBksue5LEw=;
-        b=TB/V4wrcpfFJWKbS6BZ++E2QItBJsucdhKyiVK2zjr2Wp56yleVJzX3rJrUflVhoLK
-         A5lCNCImWt1lEQasaJ3n7AWUOCdFUKydnVQYd8xaeoYnOed42w13etVRGUbERvqRXYlI
-         EfAGzjiRXSPwc0F3y9GGY2/YGKXbEitQk719//vU03NkISclyiN64NeHIazcHbSD0OGd
-         +15d6jr7QVcGZDlIzWTAD3lT08dlasuk4hJ3mlpiO462Az98kmcYaB51yp1YgDbnkqRJ
-         GccOzHfFXNdCf+3KZ6bbswzkHiZnl6egF4G0u8/W8KL8S3M8RZndJoSaMIn3YkQsO9BX
-         ulsw==
-X-Forwarded-Encrypted: i=1; AL+hErFYYOMHkjDmHz/TV40Ow8OqIgf32VkkVvpYVwKXCy8du3y/d9PmSFoatKiPc2SHMKgERA6lf4oKCYEEJyU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFxOxcfzK+0/9ann9W4NR2fatQtV3FIv1X+k7LQha3EtNMvajW/
-	z/CGj9IofL++XBaOMbxgYWpT/nVJvRyBna0YrtphXbe/KocpXSv5z+/C
-X-Gm-Gg: AZFdTZci5wdFLa4X8mjCFtVrngYrpm9vXlXEnz+udwYbRJ10lSxBd1HNtDg4dtvPYxf
-	Thwj6pKb9lu/P5IzVi22E7G6lAEUsw4DOJKSzo2e9VvsrbgiIDv0hHUu07w7uefq6gB0D7892Y+
-	3kcNqH2hOrHd+JsohITscfiO0Z2ComRrB2wVqllgq7XgwRCdqpP6eTKyRReNoBeSPwGBVRG+A0T
-	BVMYUC7BU9v/4UYjyhF4KAsm2Abjc3Sdq4rsJxVUEN8iF9j0lxUPiAbfUkP3MOwv0Uk3AERvOaD
-	qoQoQAmazFuUkWgpdsLx5p8KjnkqlcvQfoa2WzbBm7aIROVoJd/weRyEf8QRR6v08phYWPDWs/R
-	ieFBVp+tcXsD0HfVMomZFvrEDYdxZ5tPsL5g+T8kTsMdyMvucReLmWDHsHMxklMGocfN+OcuIXK
-	k3+ZgnRKCHay3CHpDLGEz7Ylr5dGQNCFTRhlOeKDqh5w1NuJ5+7PTtHHTfBPvaVPytIqZSmVq7g
-	9ZcZdcIwoxhTNKThaOFL0hq1dmX6d1YOvm28aJHuXKQQlp6P8U3HyzhIykR0EmeubojQ3ml2GXR
-	qhPsBWmPZ7tAthH0MX0BKI7GEGSGnKuce5iVl87lV/GEC5Y9Y7P60MwnQCf6EGc9JFE51A1h7Ac
-	sYamSWUDdRdY9uGVJfoNGwuZ9lA==
-X-Received: by 2002:a17:902:e843:b0:2ea:8265:7320 with SMTP id d9443c01a7336-2f47bb0a78emr31740855ad.56.1796994462278;
-        Fri, 11 Dec 2026 05:07:42 -0800 (PST)
+        bh=QGCjQT4dYj+YfIVh8wEvGRaaVRlhFxDaltHYFO0ps7w=;
+        b=bMW10PdxFOYVDtTCOyi8fYIqv0tdQd8tD06rjD5qbHVcJM3GwyZWGEbLekfjcOSvdl
+         ygcXdXXS67PE8koGH/ItMSsRP70xUBqqjX6wDiZY8LP/3qbAjJ1QpWA6KPh7Rgb2516Z
+         My6a9l5IiiSbVTxoeDAkuLqAU5ITmqVyPTUsrBvCWnMMb6k4ipCh5gDTO5JtakhKZIU6
+         kNZTvLft3Cyg7snfd00K/hmUZg4s/kqdT3AOfn2ZaNqhdv41WMjFWmUMWRZVRpjSX/Yh
+         RDF+bax7DISzPB43ZU00Jpv8HkFBqK3ShWcI8b8FKnxtVjdTJwRWwfQNJ2SqahUje4p2
+         LN6A==
+X-Forwarded-Encrypted: i=1; AL+hErEO3T9rlB4MulYH6x6sJi2ZKA4rH8i+LVMZ81sjpxEk1Mh+0S32r38Lf2YElVwHMhL90n2vrU0dsk0jSm0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHkwtEVVbpZJK2IN/ZKfLWlAaGjCU8yzp74A05Odf+iQWsS+jzn
+	/zGjCKnBw+Chig5qZKO/vc61bm+raCOCmciAjW05xtirHg1AngfX5bD4
+X-Gm-Gg: AZFdTZcCFQUdGJv077lWpcPKYCqaCkj55CbhT8yo28Tj0jyKOqwiX2IppiK9MgATO69
+	oCSDOweNkHsGFEvLhMXF3rfzhemi2KKXrh3eD44xwu0BTzX4krTK2Ecfa8HcKn7yoPrmZNGqICL
+	lf/7S0kX7oNea7BE3fSDxAT8+dGqtP8urwyZCr4q05BI+wmACj+v/RXv1ZgtI6pmgi45oQZhkeg
+	VLy3bsXk0zdQvHLnou/aQSDa+wy2gBfmFcHQVkf9b78HWsOHGXIfYeOU2mQliZlQ7z10UfOSrSi
+	N4UbtjpzRNVLieMF/Rz+XXPRD4O9wuSEAYEv0qTU0jWIBjuXA7ANAyeYDdfJOpue6I1vgUfYCRU
+	Zoz3LPl1vw54Z1OrFg3ZiETgtFfgUF4QgvBI4cbXpyO7pEbN/pywi6rjuUwhcjcfPS79PEe+iZC
+	zaLdqA0GZJL1wxJ6HSRXDRr4K3sMcbTLjoweggIIQ0AXkudYRWEXfw8PoULWJvnch7rsdicnCen
+	R4YmC8F5rwvnaVJmAkQ/d619iIVUS//mr7auoB6f5t7E6Wcw9MK9hBPiLBoXHzDem1d3lXrn/8q
+	R2PCog3sfwp9Xu8JJPpobsSXi3T+ZwTzH7eqpiipLOB675aABt1/M86Yo2QIMS28XYYL1zW1pFe
+	oH/hIaKURb/7OcxMZALhoNjHJAA==
+X-Received: by 2002:a05:6a00:10d2:b0:8e1:1016:4835 with SMTP id d2e1a72fcca58-8e7c8c4c363mr2968600b3a.37.1796994473660;
+        Fri, 11 Dec 2026 05:07:53 -0800 (PST)
 Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([2409:8950:6e9:f29:6816:b067:bd45:40c4])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9ad693sm17922815ad.65.2026.12.11.05.07.33
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f2550957sm1767001b3a.43.2026.12.11.05.07.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 05:07:41 -0800 (PST)
+        Fri, 11 Dec 2026 05:07:53 -0800 (PST)
 From: Shengqiang Zeng <poilandgginchi@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	=?utf-8?q?Arve_Hj=C3=B8nnev=C3=A5g?= <arve@android.com>,
@@ -104,14 +104,14 @@ Cc: Christian Brauner <brauner@kernel.org>,
 	Justin Stitt <justinstitt@google.com>,
 	Paul Moore <paul@paul-moore.com>,
 	Wedson Almeida Filho <wedsonaf@gmail.com>,
-	stable@vger.kernel.org,
 	Matt Gilbride <mattgilbride@google.com>,
+	stable@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	rust-for-linux@vger.kernel.org,
 	llvm@lists.linux.dev
-Subject: [PATCH] rust_binder: report EPROTO for transaction-stack protocol errors
-Date: Fri, 11 Dec 2026 21:07:31 +0800
-Message-ID: <20261211-binder-review-23-v1-1-49dbac49cc3c@gmail.com>
+Subject: [PATCH] rust_binder: report BR_FAILED_REPLY when reply fd fixups fail
+Date: Fri, 11 Dec 2026 21:07:42 +0800
+Message-ID: <20261211-binder-review-24-v1-1-e6503ff49167@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -123,80 +123,54 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-X-Change-ID: 20261211-binder-review-23-973632c84ea0
+X-Change-ID: 20261211-binder-review-24-80f854d97bc7
 X-Mailer: b4 0.15.2
 Content-Transfer-Encoding: 8bit
 
-Rust Binder reports EINVAL when a reply has no matching transaction or
-when a synchronous transaction encounters an inconsistent transaction
-stack. C Binder reports EPROTO for these protocol violations, which is
-visible through BINDER_GET_EXTENDED_ERROR.
+If prepare_file_list() fails while delivering a reply, Transaction's
+scope guard cannot notify the waiting thread because reply transactions
+have no target node. The reply is discarded and the thread can remain
+blocked waiting for a response that will never arrive.
 
-Use EPROTO for the corresponding stack checks in
-pop_transaction_to_reply(), top_of_transaction_stack(),
-transaction_inner() and reply_inner().
+Write BR_FAILED_REPLY to the recipient's read buffer and end the read
+when the failed transaction is a reply, matching C Binder. Retain the
+existing scope guard handling for incoming synchronous transactions
+and the existing cleanup for oneway transactions.
 
 Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
 
 Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
 ---
-Local patch ID: 0023
+Local patch ID: 0024
 Reviewed the affected error paths and the corresponding C Binder behaviour.
 Build-tested on Linux 7.4-rc5, x86_64, with LLVM and CLIPPY=1, including
 rust/kernel.o and drivers/android/binder/. Runtime Binder IPC and fault
 injection on a running kernel have not been tested.
 ---
- drivers/android/binder/thread.rs | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ drivers/android/binder/transaction.rs | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/android/binder/thread.rs b/drivers/android/binder/thread.rs
-index 4ce6fc533203..e8f93022437b 100644
---- a/drivers/android/binder/thread.rs
-+++ b/drivers/android/binder/thread.rs
-@@ -367,10 +367,10 @@ fn push_work_deferred(&mut self, work: DLArc<dyn DeliverToRead>) {
-     ///
-     /// The `thread` parameter should be the thread containing this `ThreadInner`.
-     fn pop_transaction_to_reply(&mut self, thread: &Thread) -> Result<DArc<Transaction>> {
--        let transaction = self.current_transaction.take().ok_or(EINVAL)?;
-+        let transaction = self.current_transaction.take().ok_or(EPROTO)?;
-         if core::ptr::eq(thread, transaction.from.as_ref()) {
-             self.current_transaction = Some(transaction);
--            return Err(EINVAL);
-+            return Err(EPROTO);
-         }
-         // Find a new current transaction for this thread.
-         self.current_transaction = transaction.find_from(thread).cloned();
-@@ -1271,7 +1271,7 @@ fn top_of_transaction_stack(&self) -> Result<Option<DArc<Transaction>>> {
-         if let Some(cur) = &inner.current_transaction {
-             if core::ptr::eq(self, cur.from.as_ref()) {
-                 pr_warn_ratelimited!("got new transaction with bad transaction stack\n");
--                return Err(EINVAL);
-+                return Err(EPROTO);
-             }
-             Ok(Some(cur.clone()))
-         } else {
-@@ -1405,7 +1405,7 @@ fn transaction_inner(self: &Arc<Self>, info: &mut TransactionInfo) -> BinderResu
-             let mut inner = self.inner.lock();
-             if !transaction.is_stacked_on(&inner.current_transaction) {
-                 binder_debug!(UserError, "got new transaction with bad transaction stack");
--                return Err(EINVAL.into());
-+                return Err(EPROTO.into());
-             }
-             inner.current_transaction = Some(transaction.clone_arc());
-             // We push the completion as a deferred work so that we wait for the reply before
-@@ -1439,7 +1439,7 @@ fn reply_inner(self: &Arc<Self>, info: &mut TransactionInfo) -> BinderResult {
-                 UserError,
-                 "got reply transaction with bad transaction stack"
+diff --git a/drivers/android/binder/transaction.rs b/drivers/android/binder/transaction.rs
+index 48ac942bb75a..bd93a1393c60 100644
+--- a/drivers/android/binder/transaction.rs
++++ b/drivers/android/binder/transaction.rs
+@@ -670,6 +670,12 @@ fn do_work(
+                 self.data_size,
+                 self.offsets_size
              );
--            return Err(EINVAL.into());
-+            return Err(EPROTO.into());
-         }
++            // Reply transactions have no target node, so the scope guard cannot report
++            // this failure to the waiting thread.
++            if self.target_node.is_none() {
++                writer.write_code(BR_FAILED_REPLY)?;
++                return Ok(false);
++            }
+             return Ok(true);
+         };
  
-         info.to_tid = orig.from.id;
 
 ---
 base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261211-binder-review-23-973632c84ea0
+change-id: 20261211-binder-review-24-80f854d97bc7
 
 Best regards,
 --  
