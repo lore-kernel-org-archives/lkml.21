@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797061230;
-	b=xDVKlzIMdBmzVz5/UZTcYywOkQnNkAIhxq8TWrNBe7Op5+lbSu20InoS7Tm7ExKIT/j/
-	 ivl6V7cgYJvpPlLZ1+OcX9o/o77eVgY2ni5pBAlZrsS6HG74VO0gDhVejMazE4R1RtIuS
-	 EXjC/1/G8HpiM253qSL1E668n9hOSALVe/9S63rbKuUx5gLfhYFnQh9+OZunLbTex61Lz
-	 Vas5Ynn0UqdYkd7E6Yk2gju5LgauvXAXrWJ8Ugi7Y+Ur2FX0U/fxk2i8DLw19UkepSHw1
-	 8B6oLMNI2KLAH3E5ggLS2HbLcZZbbG/4Jav5zaHML+ISnflydHGkAmc/y0J0SaGVdAg==
+	t=1797061279;
+	b=z+ZGx81suUf3SpufxKp4vFmiMsePfxiCGPq2VKGQc8VxIO3SW/JgBmTUrQJvld7UJyXV
+	 xBj06TU8HOuYyO5OxLt/G9nASN1P85ZUxPWqGAJwJCcKR0Tkq9tcLGICYcK8w9qUzHlS+
+	 BjnVRn9E9K0ZoAVQX+XtLg0+MFoGzkyOCQPWPnAPdtl+vONPy7VQjNgwoIqzQ+GV71Skq
+	 23GnC+oxiXAk4DpqMoqUZxIlD5FYI07Rdmc1jwf56HJ1cqZzTLQvLOSDmYJdWOan284DZ
+	 BL+bjJrSdjDYLDJ95VEfymosVdFq+aNF6OuKInVFHE9PwrtxSH1N/ZFKlBKHJg//3Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797061230;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=jXcaRkRNV0/OVvb2sxKNJXS5EADoyxx9fk4g1i/QsbM=;
-	b=VxDcX3ki+K9VI7jhTaMjZZJt4b4HHjhyXXDoqlWQySFrckfKRlYjVuo382bh25xo08zT
-	 qFNXZhEidCBUCupnHiSGhSTJ/K1VvSO835YmPuNFtFsSLxuxcOn6Dtp1j8G88jjjqfDOg
-	 2HkocV0KuE/rEZaT7/CdDzFYgiy7faDL+r97ZuCnLtfn55jpD0XwU/c1XW75/KwJ47iuw
-	 hkGB8F2Q5P6eutc61dds2aGSqnzc/Vy8o4Zj15qxB0IX7jEP1Tit51y3XEBm/A+iIuzg7
-	 xx/bsS5BgY/dGw2JCcG1BCmxkOTxGyC+vG3mf2GXPYyWVGK8VE35MLD36lAcosnkvjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797061279;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=67PSLz7dn7rmu7VVCk07/DxK8ZEf1EoKu9u1fEUiQVM=;
+	b=QQa89TmgY57UrcABtHHNUPdtRyIaisLRMRp3EcE+ZLjWTG4oN1m8XWq3GYEfuFxSMsJn
+	 /Ubb2/4Xq/CDkcOKRyW/Rhkw6dJuj0X6QsHAcJOmwVLDuIqcN+DZU2pBMuQo5Orb2OPyj
+	 kpP9CJ3/aPuLEGi81IrSidXxeE841aZ8Nd8DOlXEL0e1X5lNIHnwPH8k6anHwgQ20h3yq
+	 /AQZ4JZFflp1kcT5ALblqyrXGn/hpLrwCdBPKDtKIKusxnETHeWr/9HJ2IwV8iEBWZNw+
+	 GsMkoIwFrJDrpzWvAUwcc9v24s85AUXNqaUwF+6ExCgPW6jV1U5ZFEJekbKqtHWaysQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mz2IHVOr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=iL8csRy6;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE07606A31A;
-	Sat, 12 Dec 2026 07:40:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88A51606A31A;
+	Sat, 12 Dec 2026 07:41:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88A51606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mz2IHVOr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77E0C1F00936;
-	Sat, 12 Dec 2026 07:40:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797061229;
-	bh=jXcaRkRNV0/OVvb2sxKNJXS5EADoyxx9fk4g1i/QsbM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mz2IHVOr09sIa/At6OPTzji8nIp1RjZoaJogi77JMktuGfGJvwbSjxTEjl8FRcP1A
-	 aGkJ2i/w8yTQj+b0K2LwkbQT8g/AGUP5cEwt6m5Y09IB0r9o+m/QFgOSq2znsfepWi
-	 qAu6CFdGy4tn/oI06o3ARq0r+16K6RWv/kMsGbk1+8MqAopLQO0ngiFiJhqaK24VR2
-	 YrzGuwcHfYHkKChD6fDjHfL/YuG/JTUUAv1LD4FUKg4Ikf6ZW0Ev803b+112w8ppSp
-	 6Tgr39IsGwPm5Nt7lediWJ9JNmgF8jd4+SmdwsZYDs/kNq7a6SA35b3kBoRTYDmrLn
-	 YJ0I2Tl/e3Irg==
-Message-ID: <sashiko-outbox-265167@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] watchdog: pretimeout: Use raw spinlock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: ShanShanZhang <shanshanzhang711@gmail.com>, linux-watchdog@vger.kernel.org
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261212072755.52338-1-shanshanzhang711@gmail.com>
-References: <20261212072755.52338-1-shanshanzhang711@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=iL8csRy6
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ac4c2c0;
+	Sat, 12 Dec 2026 15:41:14 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: sre@kernel.org
+Cc: chiaen_wu@richtek.com,
+	andy.shevchenko@gmail.com,
+	stable@vger.kernel.org,
+	matthias.bgg@gmail.com,
+	angelogioacchino.delregno@collabora.com,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH] power: supply: mt6370-charger: Init attach_lock before registering psy
+Date: Sat, 12 Dec 2026 15:41:12 +0800
+Message-ID: <20261212074113.3138834-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,145 +60,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 07:40:27 +0000
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26932e9d803a1kunm2f79015210be21
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQk4eVh1CGEkaTUpOGh1OGVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=iL8csRy6iIcBfI6KOvyMVFOd1EStWPBYFAUo5nb5Lv4uDJ2lD0X51Ic+e/8uVmnVG7Kbsd+CWClPNkI1m4mauxHS82rkc+a9JynGlxCSQd1fnmsK1VjFie1HoPaqvZZuTVlvEybBnsCna+1sbWcTHqY0iT3X0Xm6YjOqMSZXIHw=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=67PSLz7dn7rmu7VVCk07/DxK8ZEf1EoKu9u1fEUiQVM=;
+	h=date:mime-version:subject:message-id:from;
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] watchdog: pretimeout: kfree() called under raw_spin_lock_irq()
-- [High] watchdog: holding raw pretimeout_lock across governor
-  pretimeout() callback
-- [Low] watchdog: pretimeout: inaccurate PREEMPT_RT claims in commit
-  message
---
+mt6370_chg_probe() calls mt6370_chg_init_psy(), which registers the
+power supply device, before devm_mutex_init() initializes
+priv->attach_lock. Once devm_power_supply_register() returns, the psy
+device is visible in /sys/class/power_supply/ and psy->use_cnt > 0, so
+a read of the "online" attribute reaches mt6370_chg_get_online(), which
+executes mutex_lock(&priv->attach_lock) on a mutex that is still all
+zeroes from the devm_kzalloc_obj() allocation. With CONFIG_DEBUG_MUTEXES
+this triggers DEBUG_LOCKS_WARN_ON(lock->magic != lock) in
+__mutex_lock(). On a kernel without the debug options the read is
+silently unlocked, and a write to "online" (root-writable) in the same
+window calls queue_work(priv->wq, ...) while priv->wq is still NULL.
 
-commit 21aaba7892ec77bd48226115b5721b0cc286bbdf
-Author: ShanShanZhang <shanshanzhang711@gmail.com>
+The warning below is from a Linux 7.4.0-rc6 QEMU guest with
+CONFIG_DEBUG_MUTEXES=y, CONFIG_PROVE_LOCKING=y and KASAN, with the
+driver built unchanged as a module and the device created by a stub
+platform device; a helper module held the window open for 1 s by
+pausing the return of devm_power_supply_register() while an
+unprivileged read of the "online" attribute landed inside it:
 
-watchdog: pretimeout: Use raw spinlock
+ DEBUG_LOCKS_WARN_ON(lock->magic != lock)
+ WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0xa5d/0x1510, CPU#1: cat/87
+ Call Trace:
+  <TASK>
+  mt6370_chg_get_property+0xbc/0x500 [mt6370_charger]
+  ? __power_supply_get_property.part.0+0x87/0x260
+  power_supply_get_property+0x78/0xc0
+  power_supply_format_property+0x165/0x570
+  dev_attr_show+0x3b/0x90
+  sysfs_kf_seq_show+0x129/0x1b0
+  seq_read_iter+0x2a3/0x7d0
+  </TASK>
 
-This commit converts pretimeout_lock in drivers/watchdog/watchdog_pretimeou=
-t.c
-from a regular spinlock_t to a raw_spinlock_t and updates all of its lock
-and unlock call sites accordingly.
+Move the psy registration after the attach_lock, workqueue and delayed
+work initialization so that the lock and the workqueue are ready before
+the device becomes visible. Registering the psy last would also make
+devres unregister it first on the failure and unbind paths, while
+devm_work_autocancel() cancels bc12_work later, and bc12_work calls
+power_supply_changed(priv->psy). Add a devm action after the psy
+registration that cancels bc12_work, so the work is quiesced before the
+psy is unregistered. The moved block only depends on priv, and on the
+failure exits between the old and the new position the psy has not been
+registered yet, so no other error path changes.
 
-> watchdog_notify_pretimeout() is exported to watchdog drivers and is not
-> limited to process context.  It is called from hrtimer callbacks, the
-> generic hrtimer-based pretimeout support, softdog, and many hardware
-> watchdog interrupt handlers, including those used by aspeed, dw, imx,
-> keembay, marvell, mediatek, npcm, orion, pm8916, qcom, realtek,
-> renesas, sprd and stm32 devices.
->
-> On PREEMPT_RT, pretimeout_lock is a sleeping spinlock_t.  Taking it in
-> a hardirq or hrtimer context can trigger sleeping-while-atomic reports,
-> stall the interrupt, or block delivery of a pretimeout event.  That is
-> particularly severe for watchdog handling because the event may be the
-> last diagnostic before a reset and the selected governor may need to
-> log, dump state, or panic.
->
-> Protect the governor pointer and pretimeout list with a raw spinlock.
-> The governors only log, dump backtraces or panic, and the protected
-> operations are short list and pointer updates.  The raw lock therefore
-> matches the required atomic context without changing non-RT behavior.
+Fixes: 233cb8a47d65 ("power: supply: mt6370: Add MediaTek MT6370 charger driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/power/supply/mt6370-charger.c | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-[Severity: Low]
-Are the PREEMPT_RT context claims in the commit message accurate for the
-cited callers?
+Tested on a Linux 7.4-rc6 kernel with CONFIG_DEBUG_MUTEXES=y,
+CONFIG_PROVE_LOCKING=y and KASAN, with the driver built unchanged as a
+module and the device created by a stub platform device. Reading the
+"online" attribute inside the window after devm_power_supply_register()
+returned produced the warning shown above in 4/4 runs without this
+patch; with this patch applied, the same run produced no warning 1/1.
+These runs used a kprobe_widen helper module to hold the window open
+for 1 s; the natural window is the few instructions between
+devm_power_supply_register() returning and devm_mutex_init(), and the
+unwidened case was not demonstrated. On torvalds/master this patch was
+only applied with git am and checked with checkpatch.pl --strict.
 
-None of the listed in-tree callers run in hardirq or hard-hrtimer context
-on CONFIG_PREEMPT_RT: watchdog_hrtimer_pretimeout and softdog use
-HRTIMER_MODE_REL (softirq on PREEMPT_RT), renesas_wwdt uses a threaded
-IRQ, imx_sc_wdt runs from a workqueue, and the remaining
-devm_request_irq() drivers omit IRQF_NO_THREAD and IRQF_PERCPU so they are
-force-threaded.
+diff --git a/drivers/power/supply/mt6370-charger.c b/drivers/power/supply/mt6370-charger.c
+index ceb246b8bf34..603f3f2c66a4 100644
+--- a/drivers/power/supply/mt6370-charger.c
++++ b/drivers/power/supply/mt6370-charger.c
+@@ -748,6 +748,13 @@ static int mt6370_chg_init_otg_regulator(struct mt6370_priv *priv)
+ 	return PTR_ERR_OR_ZERO(priv->rdev);
+ }
+ 
++static void mt6370_chg_quiesce_bc12_work(void *data)
++{
++	struct mt6370_priv *priv = data;
++
++	cancel_work_sync(&priv->bc12_work);
++}
++
+ static int mt6370_chg_init_psy(struct mt6370_priv *priv)
+ {
+ 	struct power_supply_config cfg = {
+@@ -874,10 +881,6 @@ static int mt6370_chg_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "Failed to init OTG regulator\n");
+ 
+-	ret = mt6370_chg_init_psy(priv);
+-	if (ret)
+-		return dev_err_probe(dev, ret, "Failed to init psy\n");
+-
+ 	ret = devm_mutex_init(dev, &priv->attach_lock);
+ 	if (ret)
+ 		return ret;
+@@ -896,6 +899,14 @@ static int mt6370_chg_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "Failed to init mivr delayed work\n");
+ 
++	ret = mt6370_chg_init_psy(priv);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to init psy\n");
++
++	ret = devm_add_action_or_reset(dev, mt6370_chg_quiesce_bc12_work, priv);
++	if (ret)
++		return ret;
++
+ 	ret = mt6370_chg_init_setting(priv);
+ 	if (ret)
+ 		return dev_err_probe(dev, ret,
+-- 
+2.43.0
 
-The last paragraph also states that only short list and pointer updates
-are protected, whereas pretimeout_lock is still held across kfree() in
-watchdog_unregister_pretimeout() and wdd->gov->pretimeout(wdd) in
-watchdog_notify_pretimeout().
-
-> diff --git a/drivers/watchdog/watchdog_pretimeout.c b/drivers/watchdog/wa=
-tchdog_pretimeout.c
-> index 02e09b9e396da..9a61dd64bbd33 100644
-> --- a/drivers/watchdog/watchdog_pretimeout.c
-> +++ b/drivers/watchdog/watchdog_pretimeout.c
-
-[ ... ]
-
-> @@ -103,14 +103,14 @@ void watchdog_notify_pretimeout(struct watchdog_dev=
-ice *wdd)
->  {
->  	unsigned long flags;
-> =20
-> -	spin_lock_irqsave(&pretimeout_lock, flags);
-> +	raw_spin_lock_irqsave(&pretimeout_lock, flags);
->  	if (!wdd->gov) {
-> -		spin_unlock_irqrestore(&pretimeout_lock, flags);
-> +		raw_spin_unlock_irqrestore(&pretimeout_lock, flags);
->  		return;
->  	}
-> =20
->  	wdd->gov->pretimeout(wdd);
-> -	spin_unlock_irqrestore(&pretimeout_lock, flags);
-> +	raw_spin_unlock_irqrestore(&pretimeout_lock, flags);
->  }
->  EXPORT_SYMBOL_GPL(watchdog_notify_pretimeout);
-
-[Severity: High]
-Can holding raw pretimeout_lock across wdd->gov->pretimeout(wdd) violate
-raw lock nesting and stall hard IRQs?
-
-When the dump governor is active, pretimeout_dump() calls
-trigger_all_cpu_backtrace().  On sparc64, arch_trigger_cpumask_backtrace()
-acquires the non-raw spinlock_t global_cpu_snapshot_lock, which nests a
-sleeping lock inside raw pretimeout_lock and triggers a lockdep invalid
-wait context splat under CONFIG_PROVE_RAW_LOCK_NESTING.
-
-On CONFIG_PREEMPT_RT, nmi_trigger_cpumask_backtrace() can also busy-wait
-with mdelay(1) for up to 10 seconds (NMI_BT_TIMEOUT_SEC) while hard IRQs
-and preemption are disabled.
-
-On architectures whose backtrace IPI is maskable (such as arm64 without
-SDEI or pseudo-NMI), another CPU spinning in
-watchdog_pretimeout_governor_get() with hard IRQs disabled cannot service
-that IPI until the 10-second timeout expires.
-
-Protecting wdd->gov with RCU and waiting with synchronize_rcu() in
-watchdog_unregister_governor() would avoid holding the raw spinlock across
-the governor callback.
-
-[ ... ]
-
-> @@ -205,7 +205,7 @@ void watchdog_unregister_pretimeout(struct watchdog_d=
-evice *wdd)
->  	if (!watchdog_have_pretimeout(wdd))
->  		return;
-> =20
-> -	spin_lock_irq(&pretimeout_lock);
-> +	raw_spin_lock_irq(&pretimeout_lock);
->  	wdd->gov =3D NULL;
-> =20
->  	list_for_each_entry_safe(p, t, &pretimeout_list, entry) {
-> @@ -215,5 +215,5 @@ void watchdog_unregister_pretimeout(struct watchdog_d=
-evice *wdd)
->  			break;
->  		}
->  	}
-> -	spin_unlock_irq(&pretimeout_lock);
-> +	raw_spin_unlock_irq(&pretimeout_lock);
->  }
-
-[Severity: High]
-Does watchdog_unregister_pretimeout() still call kfree(p) while holding
-raw pretimeout_lock?
-
-kfree() enters slab_free() -> free_to_pcs() / __slab_free(), which acquire
-regular spinlock_t locks (such as cpu_sheaves->lock and n->list_lock) that
-can sleep on CONFIG_PREEMPT_RT and trigger lockdep invalid wait context
-reports under CONFIG_PROVE_RAW_LOCK_NESTING.
-
-Saving the unlinked entry in a local pointer and calling kfree() after
-raw_spin_unlock_irq(&pretimeout_lock) avoids freeing under the raw lock.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212072755.5233=
-8-1-shanshanzhang711@gmail.com?part=3D1
