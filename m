@@ -1,90 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.60.162
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797095067;
-	b=Mp5iWHbwhebfWIYbZKV3mXRFMvU7MAFU+NTIVH8fXkS0YtLhd95MQZ0qMTrUPS6Klogz
-	 zA4cOGSI/PPinVu2ErtAM0M4mFlKxc86cBjnjw11loGicEE8JVfpafbNHTOZ5oFgz5tB2
-	 z2iFFDk/JN+l0zNw6jgckS/CgrrKvpO+HSkR+MIlQI7QkOSLZbHCEL4ZuYFky0YBrABsv
-	 TnHxZy4T7Lk7aMrx5pwKMSW7UEexCruV0LBpW7sjHjuCHltaFowF8UFccyTfwqJfSXqVq
-	 Ib9iZI3AcG1d3uZdK9ytFcxxfEhWRkLLq9vVUEhqijYmM8GHQL9HT2+gFgVXviyn3RA==
+	t=1797095099;
+	b=JGgb+GCIhf1UffSba7KgXQHuj5MXSN9JS611c7JQuj5u+3JivKa4xCFI163XWzpjYoND
+	 bqIZUARU1KMoUZflKYEViOeNNhMWUu8CiOdIKEjVb7Hei6C6Pv3gB4IrwnbgpqdLTv7ft
+	 6kwfbxk3qcykygigH8/dWK7VS7o5fJU9092dYMfsloWHq4zz2WQeNAOelyACr45bCz/Xv
+	 diwxsTHcCfBSzdupgtimJkkh4m30DxMJ+uDBA6ivZXY1+KsCmWclC38FX0WeURdTYTiHM
+	 fEPfmYh2YBP9whvY5euaGro4TrRInnhZAA7jpTtVS+wF4pvoSF3FUsxr1AZYac2BEqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797095067;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=BfMZueh/Tok1qDHEAZ5DMshruz9JxDUKl4NG+Etk5q4=;
-	b=BxRnsvAOGj6NiFJV7b1Y4gTPqwn1/9oNCZoBNpw1+XzuzJ+BfuTOHoB7tH5HUUPVtube
-	 zukcLwnZmODErSwQyjEwo2qWAjuOV/8fSHpZPYEbadoGg81D6Tv/vaVmzNlKl0tEug0kI
-	 +l6Y0kbn35daOCRtu8SKG6nH0WVQYHLGe7WKtcNq2V112ywHv2Yt078ZAqasOLVeYGGG2
-	 RCdA0XXRvjC6dHZQt5jJdwPN73v4saejFJ9yL43OfM0m2wbSS7o8KnzWOx4SAuwrezJUz
-	 g1/wNS98tCzYzg20OR1AB+eF7kHN7KCAJkhhVMzbZwlIWBLZVvlNQHzjiU9L5aM6+Dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797095099;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=bI0oq3tGNPhYLTXboLQLOpB2hRnihmEmgh5IZvEqSSc=;
+	b=GRxidP0LaGVpKp/slnchF6K8yuI426K2p0IgRAsmD07TaFhVHAoL6UvNoOjBhy63xSVJ
+	 V88DiAKZIuYfL5CIew0xgEVGWLVShv7lyiyZGa+oR8U1Dyenv0AwuTHzWqWBp8BTh9R7k
+	 zB5x/F0kp7NEvtHHOeh+YwEfATtwzWw6OppMJcC1KviYmEbkOVVnw9wVzk3YUw+eRcpwk
+	 2N5KBkbJA66kOM4uEnL51l+GzbXpFQ7zFTyMQ/OudF1Cxma8hiCMIufVukE7Oh2/18FhA
+	 4CQ3kw0HsXEE6ZGftYdBvSCpQijvt0efDt+K6gWTxGUryw4g/3RaRbJ5zxQnUaCIAfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=VitPdZKU;
-	arc=none smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mfthesun.ru;
+	spf=pass smtp.mailfrom=mfthesun.ru;
+	dkim=pass header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=REOnAbtZ;
+	arc=none smtp.remote-ip=51.250.60.162
+Received: from forward102d.mail.yandex.net (forward102d.mail.yandex.net [51.250.60.162])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 946AD606A327
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 17:04:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 946AD606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B95AD606A31A;
+	Sat, 12 Dec 2026 17:04:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B95AD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mfthesun.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mfthesun.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=VitPdZKU
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c5273da69b9so367875666b.0
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:04:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1797095065; x=1797699865; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BfMZueh/Tok1qDHEAZ5DMshruz9JxDUKl4NG+Etk5q4=;
-        b=VitPdZKUkCMFjiPo+zF/bNtXQQ8JDcawDHhJzGfnHOKBO7pxS6qOGI8S8U57kSsaAG
-         NKYkX2GI68zRAYsK1bAFuzbXOikMlcrqsepUE8ahfjXF4er5xZkrgTwVYP2H+Rp138D2
-         kelltQgmkQM595ShtSJHe7bUNujr/Hl40giKc=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797095065; x=1797699865;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=BfMZueh/Tok1qDHEAZ5DMshruz9JxDUKl4NG+Etk5q4=;
-        b=sjAUxBg6D5P6K2fWxXhShRKEm/Lv2jz5iUfvL5d9nHV5z9izbTk1GzfUChDArKfXcT
-         NRtvuprwAmnuDuJaLC8iwCK+/wwEOLOwyuzlAPI/SHm4FUM12C2NBmNfUT36emLCzkis
-         lG5490xATTZtLFCg9mbS13nYypaP27ZiYqeH7/gt3t1xPj7BMM8BhEwrw4JlOGUCBzGQ
-         zN2VQ2BeZCmFB2kkLaO8xvBoBeLhMSFmpD22SdBWjmFfQM2zAOPmhOEoIhaCHOUaluei
-         3qUnqK2siQvLmzwEodV1pIxBlAwezL1JY2JEhRQFy5TI0T51PKrm3EpsO/bYGfTHJ32t
-         tJFw==
-X-Forwarded-Encrypted: i=1; AL+hErEKfs+++fShI6sxpDFZr0lqGr0MVBqHamjnDpLh8kp8StRHk6mWVGk9ro7IkwwcYOG+BfAAZOq6o+qMp84=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGME2j6ls1bSijKFfMEbwAxZPEE7NvcmM8dx7eSd4drvQar4CN3
-	0sX3pjljBLpAXWWahXEy9r8NJXNITRmFWd3ggMFyQntlPt5hnd4FZ5cxJI1ZDuNaeIwimMohwhx
-	jzAhZk/g=
-X-Gm-Gg: AZFdTZcMzNBGlBNmhn1SpChBEHlH+ICt4MdTXzyabCyDMpZuGEklcXsttwlGKSRplFB
-	JYSV/yaQG3vA9ntn1YbHYV0NWwhNmHIZbIvvzXh30MuBEzuxXbBBSwZZ7f2v5jYwL9f3zzveTxW
-	zDYnn1iaBwvf4dVBukZHOeVN+KuwXHTK/AAfFLlBo6BAqH40IgytMKLdkkVy0EAXZgCJI65UCDA
-	j5FTQSXsteJOq+NoXBN+wPvYRFgfFR1yv1XQU9ks7/ejDg6xCBj2e0/QFQ1UkleqmE0qsWFMZHH
-	MnlUczcX6mV8Xv4QzgeNIliqQQmpT4FuAv1yXODw+0eaRDvbASr3zTK3FyZF8xMpP6fTpol2oiu
-	plofhpVaC7W2j0A0IZJGTCoYI7UU4NenUYrzqXOM0TfwhLb/y/lMfLMBIKo9442pRjp3esDdJKM
-	pb0ircZ4k4r6KrCkr+64fFWBTh1kLC7vgOywrOgvCXmvlAlcIMPTz0jHj28xfOm1CI1t5wfPTv+
-	1g677p4tg2VDTUgX2M8AeR3FNeP6XHdQKbOT+FyvMiENTkW4zoInOfFzeiLHLM5nZC3+7/p6xSN
-	cgJpqahKysLpFln8pSk2HL/AmlCbBPs5J/xZorfaDXoajjL2FzH2D1UwPQ2+nxMkfZs1YkUvOKt
-	sYBY=
-X-Received: by 2002:a17:906:4fc7:b0:c1c:4a80:30c4 with SMTP id a640c23a62f3a-c55f397e960mr87728766b.11.1797095064862;
-        Sat, 12 Dec 2026 09:04:24 -0800 (PST)
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com. [209.85.218.50])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0bf14b3sm206559066b.86.2026.12.12.09.04.24
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 12 Dec 2026 09:04:24 -0800 (PST)
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c516a574bffso329853066b.3
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:04:24 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGoFHYRMxm0/AeRJXsXBxmCs8kLUOdV02eNiFCJRngq4tCgcph/SmNGKW3w13iQ9tuRdqxHq/tKu3VAjzY=@vger.kernel.org
-X-Received: by 2002:a17:907:968a:b0:c55:a2bc:f868 with SMTP id
- a640c23a62f3a-c55f3a03e9cmr83538066b.48.1797095064191; Sat, 12 Dec 2026
- 09:04:24 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=REOnAbtZ
+Received: from mail-nwsmtp-smtp-production-main-83 (mail-nwsmtp-smtp-production-main-83.yp-c.yandex.net)
+	by forward102d.mail.yandex.net (postfix) with ESMTPS id 1E75DC0075;
+	Sat, 12 Dec 2026 20:04:53 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-83 with ESMTPSA id m4ZxHffYwuQ0-fOQH5Yq5;
+	Sat, 12 Dec 2026 20:04:52 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mfthesun.ru; s=mail;
+	t=1797095092; bh=bI0oq3tGNPhYLTXboLQLOpB2hRnihmEmgh5IZvEqSSc=;
+	h=Message-ID:Date:Cc:Subject:To:From;
+	b=REOnAbtZePe5zNmtcGW87ZH8xjQJJGjMXlB49Un2YwO+OHWCnzC18qv5kocc7iZH8
+	 fCRzpO+YIcLCWFpc2pIPzKPCJwZ+ifvjVlij+dsiTgjignthL1mDHZdCUmr0i5qqBc
+	 Itc9ev1ylHU9fdZD4I9S9SKVj3CURKogouQUS/Wc=
+Authentication-Results: mail-nwsmtp-smtp-production-main-83; dkim=pass header.i=@mfthesun.ru
+From: Denis Yakovlev <denis@mfthesun.ru>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	=?UTF-8?q?Eren=20=C3=96zen?= <erenozen@protonmail.com>,
+	Fuwei Xie <12313607@mail.sustech.edu.cn>,
+	Nikita Dubrovskih <testname142@gmail.com>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Denis Yakovlev <mfthesun@vivaldi.net>
+Subject: [PATCH v6 0/4] platform/x86: huawei-wmi: HONOR MagicBook Pro 16 (DRA-XX) support
+Date: Sat, 12 Dec 2026 20:04:43 +0300
+Message-ID: <20261212170447.339840-1-denis@mfthesun.ru>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,49 +71,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAJfpeguQh+SULGR+6UxsTPmr2Q9R7HDjZS59xo8_0=e8mpj-UQ@mail.gmail.com>
- <CAHk-=wh3-ok2GkVPZOawGtRme_TTUcLC0tKni0j76=X9yr55cw@mail.gmail.com>
- <5aa3ed39-b38b-4a8e-963b-993785364fd1@bsbernd.com> <CAHk-=wiR6iY9xqtbMMH30YQ14mQx14qxL+SZ=rUUw-SUMYbJPg@mail.gmail.com>
- <3441dcc3-3666-4d04-8434-29811fa548b7@bsbernd.com> <ax0J42Co_HQS70Gm@fedora>
-In-Reply-To: <ax0J42Co_HQS70Gm@fedora>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Sat, 12 Dec 2026 09:04:06 -0800
-X-Gmail-Original-Message-ID: <CAHk-=wgP=0wbA4Hpm3GZEjR3QLvD4an5s7yfDZqCBqQ6zv-xgA@mail.gmail.com>
-X-Gm-Features: Aa3M54ra4EicCAQr6kA66t4E3NDk9IqcMt0mGuw6Pj_BrcXDvDsu4QTHvOuJK24
-Message-ID: <CAHk-=wgP=0wbA4Hpm3GZEjR3QLvD4an5s7yfDZqCBqQ6zv-xgA@mail.gmail.com>
-Subject: Re: Re: [GIT PULL] fuse fixes for 7.4-rc7
-To: Horst Birthelmer <horst@birthelmer.de>
-Cc: Bernd Schubert <bernd@bsbernd.com>, Miklos Szeredi <miklos@szeredi.hu>, 
-	Christian Brauner <brauner@kernel.org>, fuse-devel <fuse-devel@lists.linux.dev>, 
-	linux-kernel@vger.kernel.org, Horst Birthelmer <hbirthelmer@ddn.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Sat, 12 Dec 2026 at 00:49, Horst Birthelmer <horst@birthelmer.de> wrote:
->
-> On Fri, Dec 11, 2026 at 08:48:12PM +0100, Bernd Schubert wrote:
-> >
-> > As I said, I had especially tested with memfs_ll in libfuse and didn't
-> > find any application that would not have worked.
-> > As far as I remember the S3 name has 1024 as limit, but these might be
-> > special characters those are escaped by the translation layer, to max 3
-> > * 1024. I hope my memory is right. Horst might add more details
+From: Denis Yakovlev <mfthesun@vivaldi.net>
 
-Yeah, I looked up the odd S3 naming rules, and particularly if they
-are then not exposed as pathnames but as single entries, I guess 1024+
-chars is what that needs.
+This series adds support for the HONOR MagicBook Pro 16 (2024, DRA-XX)
+WMI/ACPI features in huawei-wmi and honor-fmi:
 
-Ugh.
+1. Map EC touchpad toggle events (0x283 / 0x2a3) to KEY_TOUCHPAD_ON
+   and KEY_TOUCHPAD_OFF.
+2. Register the platform::kbd_backlight LED class device (\GKBM/\SKBM)
+   with hardware-change notifications (0x2b1-0x2b4) and the stop_timeout
+   sysfs attribute (\GKBT/\SKBT) with ABI documentation.
+3. Map Fn+R refresh-rate toggle event (0x2a7) to KEY_REFRESH_RATE_TOGGLE.
+4. Add DRA-XX to the existing drivers/hwmon/honor-fmi.c driver, using
+   the direct ACPI \GFNS interface shared with FMI-XX.
 
-It's actually not this getdents side that has ever caused problems due
-to the fact that the vfs layer doesn't have any shorter limits - it's
-the lookup etc paths that confuse some filesystems when they see huge
-names and made assumptions that things will fit.
+Changes in v6:
+- Use the public led_classdev_suspend() and led_classdev_resume() helpers
+  instead of custom LED suspend gating and direct workqueue access.
+- Snapshot the raw EC mode in the LED-off callback after earlier queued
+  brightness updates, and restore it through the LED resume callback so
+  modes not represented by LED brightness, such as AUTO, are preserved.
 
-> I agree with Linus here. We can adapt on the user space side. No need
-> for special 'stoppers' for this in the kernel.
-> It is not such a common use case anyway.
+Changes in v5:
+- Add DRA-XX to Documentation/hwmon/honor-fmi.rst.
+- Add Nikita Dubrovskih, the honor-fmi maintainer, to Cc.
+- The standalone messages sent via Vivaldi Webmail after the v4 SMTP
+  rate limit are a transport error. They are not suitable for b4 or
+  git am and should be disregarded. Please use this complete v5 series.
 
-I get the feeling that we'd probably have to make the whole limit be
-per-filesystem, and I'm not convinced it's worth it.
+Changes in v4:
+- Use a driver-owned kbd_lock and kbd_suspended flag instead of touching
+  LED core suspend internals. Deferred brightness updates are flushed
+  after resume so they are reconciled with the restored raw EC mode.
+- Place GFNS fan support in the existing drivers/hwmon/honor-fmi.c and
+  preserve the honor_fmi chip name, avoiding a competing hwmon ABI.
 
-                 Linus
+The platform_profile patch remains separate from this series in favor of
+Fuwei Xie's v5 implementation, which has been tested on DRA-XX.
+
+The v1 and v2 series were tested on HONOR MagicBook Pro 16 (2024, DRA-XX).
+The v6 LED changes were tested on the same laptop: basic brightness and
+timeout operations, queued brightness writes before suspend, and restoring
+both HIGH and the raw AUTO EC mode across suspend/resume.
+
+Link: https://lore.kernel.org/all/20261212152542.309865-1-denis@mfthesun.ru/
+
+Denis Yakovlev (4):
+  platform/x86: huawei-wmi: add touchpad toggle keys
+  platform/x86: huawei-wmi: add keyboard backlight LED and timeout
+  platform/x86: huawei-wmi: add refresh rate toggle key
+  hwmon: honor-fmi: add DRA-XX fan support
+
+ .../testing/sysfs-class-led-driver-huawei-wmi |  12 +
+ Documentation/hwmon/honor-fmi.rst             |   3 +-
+ drivers/hwmon/Kconfig                         |   4 +-
+ drivers/hwmon/honor-fmi.c                     |  10 +-
+ drivers/platform/x86/huawei-wmi.c             | 342 +++++++++++++++++-
+ 5 files changed, 358 insertions(+), 13 deletions(-)
+ create mode 100644 Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
+
+-- 
+2.53.0
+
