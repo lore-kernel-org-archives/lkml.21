@@ -1,60 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797070265;
-	b=b5180EMfQjZ7/1LHZlMTPC7BKWDdZjVptzEVcn3j8sKvw6mfOsPSQsbxMGBdX+1I0+2n
-	 4TNtdg/jjC7YDZokwZ1wEn6cAz9UvZmlEa6bMlv4pzMzuicWUx5Nv3gu2RU5ILuPB1qNc
-	 fvGwA8KXX6kcOXqBUvoX8jNgoKq7aRJUkuMK1Xzak750QUY6z7VdJTvANneG9mY0A9K1P
-	 3ctxXBIWjxp0RWnw2bH/GwqIsdIVxGtgsE7uyadPheiAxXpLFpRKkZe6kZ1ZKcO4cb9mm
-	 2+33G9dbR68Uzd+X/gYOkMn0wpXKCibThtYtwcMeBQ1daB2FqhU08zGWzII+56FKynQ==
+	t=1797070325;
+	b=Fu5Wx670dxH/q5mFzDILqj+GA4CHBkdh5an0KIlMB0d2QbIswm+ZoXL21Y1cV8p6Pe53
+	 sAYgZAlhgoY/rhNQVTtsCXaGCpOnnGp/MvTYyQf06/JxAUVFkA0ckXG+2nFCRRWTDhlGL
+	 ShDvYMUG2UJCW2gmkK/6XFsec3fe7VfWFzYYai/e69uKOlC10bcgQj/fmTb2SwAeAEnJ4
+	 obn72MqlYM7ICuyeJX8/Ifof8odlozQf8s6fhf07vbUEd6mOWTeQON4WazeoxFpPdxCAN
+	 SEg+vRe0CIbFenqFpgLDqpNhTzRSJly/W+1DeM5PDjieKiRFhUs9MD2q1QeQ2AFsbNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797070265;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=A9KVhf7ztjomk39y0IlwWaTGOVrx06Q6foKB2QW9/To=;
-	b=OzVQIsCF1Im6mRG7Yv1L8qRnNLu3MExA2WgZ3zsSTTx0Dr80o8yxZiJ0UvL8yOiXfFd7
-	 g64kf/JHiT9WIn6t/W1Erfe/zbj+hjDikyc9HTKF8BanPAm+Et1Yra3OOzPjnh+HQvBD/
-	 rpPgH86A6hzZE4Ywtqhav58s1E4nDexKNzXqLl3Q3Jqsbw8HcYvJ/C80NXk8GAsZXZWRu
-	 UicLNC80KM++UpQD2FB0umT1DOVcBRPikzMeJwCMbdFGuR6G1sIY9T/AWQpx/T9n0dRVF
-	 Xa6ngQNfjClGUq7FD+izVF18zZBzVaf9NfzVta7koybUcxGbPtkT8W24KVviTz46o6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797070325;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Xk1IJB/xIjjy3hxowncKCyIPHgdJ1Vu2oT/Y7JBAVkY=;
+	b=pqX59Nzmy8ZQfJoirzrUs1Y/OL63WvE8m5Fi4Z2uJzyMDCwrLgAYXNB/qvdwU9XOUiO9
+	 HOrXKKzjRk+UvWJbuUI/ooGYoP5HONmMgE/zm8J77sorttRXPzdaV/bM0GOODa2JOjNJR
+	 W8CkAeUbW+qOGc812Nmkd+agVcb0gIR8TgwiOKqUO9li1TAkDzO3sMrKCkQ2CMKDNBplM
+	 azlBef6YXEb77rgiSPAh+33dN2+ctmwdMVFEqCivo/Ve7Jp88p0RiHIBCjUXoqbhwBFWE
+	 DwafkWo7HXLozlWsPGw9SayJrA1eYm4iwPkNk9pN3SiLzMP//c0GoEq19nBYqLG3xuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eW3CoqOg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WjjGeIHO;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0793E606A31D;
-	Sat, 12 Dec 2026 10:11:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA67606A325
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 10:12:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAA67606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eW3CoqOg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C682A1F00936;
-	Sat, 12 Dec 2026 10:11:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797070264;
-	bh=A9KVhf7ztjomk39y0IlwWaTGOVrx06Q6foKB2QW9/To=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=eW3CoqOgqD6um8sMebG3Jq2HB8d5KSLoFZeryLbx5GWrnfpoy2JFFDtESFZgoE1iG
-	 19MrWPIWQuFUOnW224sMk8YcAgIV+vwxSq2JNcFRgsvUEyEyCKuK/dPGh30bjOCBYl
-	 B4Ooi4dOb43jYPs/e4trEtinpHqOn2aNxcnKT6xRDW35Y6DRfGU8jFvyONlGJm0zo5
-	 ZE2wL0Ra0B8v3kYcVSGt5WEmMwq5GBadSvBUUxHyLgS0dAQdXYNRBDHWKCcgVfcivi
-	 Y0TiP1L3ls2Nb0qWmFH+fVfegrxL3SEYWv5wNbMPGRqrC33Ug8JEHbdlEiTlaW8vDf
-	 JCvjeMPPF+mdg==
-Subject: Re: [PATCH net-next v7 4/4] net: phy: realtek: add hardware
- timestamping for RTL8127a
-From: netdev-bot+sashiko@kernel.org
-To: javen_xu@realsil.com.cn
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- nb@tipi-net.de, maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, daniel@makrotopia.org, vladimir.oltean@nxp.com
-Date: Sat, 12 Dec 2026 10:11:03 +0000
-Message-ID: <179707026333.3148.737712823867872404@kernel.org>
-In-Reply-To: <20261208092343.778-5-javen_xu@realsil.com.cn>
-References: <20261208092343.778-5-javen_xu@realsil.com.cn>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WjjGeIHO
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b3ae17c535so102402c88.2
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 02:12:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797070324; x=1797675124; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Xk1IJB/xIjjy3hxowncKCyIPHgdJ1Vu2oT/Y7JBAVkY=;
+        b=WjjGeIHODYpVPuUwAPjUiDGM7MZgoxcbiUA3IIzbJKbnWgOnR6IXFoJJmcyZJ9puuv
+         p2jEPUrjMyqiTz7JaPnlPfhx9cONADwG0t9T6uiRhQQWZ0qmzQAaKBkjUZCObqDSypI1
+         FR6eHMvD+XArIaxtvhPma2/1QUaMM2ogEcSHETxafVHN/AIieXw30yDTReL34D4xZ/Hs
+         rfVATU+AA1Aoq/PADsg/9rB1zViJhyIGOkMDMX4BduFUnqKF91C5AW/32PQSth1dwCg0
+         d0FSAs8WhlKK7CxHbivKjHrPy8nhgtfylOqVoAPNBw0TQxOgAC559wabxXti64z+Wb8i
+         H/sA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797070324; x=1797675124;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Xk1IJB/xIjjy3hxowncKCyIPHgdJ1Vu2oT/Y7JBAVkY=;
+        b=BTnkxUlhAvWgci/3YoO/BsRl4erXkMuRqXHUQm4AlLnLDEBICTVrykKMyOXQljSSXM
+         Ae5k3QLHWfMEAD2FwxQx+dWb08Pd92/qnW+nQ5bN7WI4j0k2pOAit4ZKYsM+yViAXwl+
+         5dV2UMqE65aDWB7ag4k1JYgX614wbqUww+v4/7nQGMqhOGcay3l6Tan19B5OoLXrV2Li
+         Uf9fB4gBy+i7bTCpVgV/tNhij/ZSkYabJsIkPe7wCuVa2rUgXqVgnIlBPjFC1ChC3s65
+         EP4WwW16X5JpQV+UHe9tv69K+bEGLIfaV/5pEjShass/zaCyB9Ynv1jTNQ5tIuSMm9nF
+         IDYg==
+X-Forwarded-Encrypted: i=1; AL+hErG0KqFci9kj4XGaxOYI769MR2fVCf5I9RNnDiKRjoSyEhr69Y0qNyG671U2Ni56tpcJFjO8olwAByk0hiQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFtz1CswJ6TB5QMxBXNAM7K2yYM/1/5bMSyBHpZTGsA/ChGiSJV
+	2Nb0Hd67nqo/apGArV6lPtWapVRKnMp9/lyKNCJz+bFBqead8Ju7Xb/z
+X-Gm-Gg: AZFdTZeP0Iv9G86Vii5BDSlZ0HXi/n/GhEabuqzdUwUYdsVaAgZdhlevi0U2h6VYhcP
+	FUnsrGwyrWZ94jf4G6ANUvHQypDWoN21p02CkJeN922XAgNOddtnUi1mQIqU66LfdHNbtnwENZr
+	tBJKjqDGnkV7zSCUBRX8TNX8r8dX91GQFlY96CTIcQpnT6MSNRrUa2I+t29XqCu27rgScsCt9He
+	n86d074zX8Xk6INMOf9voWQlU5C1MuApmC2ZS770LP+TBmuHZETheJZ6qflDsat7W2LBozc+7eP
+	Vg9ejwE0a40ca4+GgpqXrA+OIm1dUP3d2B4/3nbu8VTwP4s92OTIf1XRpgQ0pzURMNk7W34iq/T
+	bDE2eZehICg6hQclXr4EjrtL+/AOymrnQesBCJcqgAitpur2A5yQcmD+Z/8l+G80ocxLFeEfJKb
+	JAJ1kwwQEq7LggXP0aeNaFNxkr5kBnPj+ceHnrQGUuhlKufyg4wTjT+zx9XuBjb252kQXnuFRUA
+	JIr1JUUa24dtT1SHdH/EWvHPP6QwJ5LLiU75diKXePyQiamV1lmx77I3CWE09L/0Hz+isFVQ4rx
+	X7b2GdyfSPQm7GPsUJ1IwqAxqcvtytuNNEzWcgNxXEFYSG3PUTN+8ZSq/z+py0Qj6Z5O5kB4zrk
+	Lf3Kn9ZTChh1mdxg1Qn0zww1J
+X-Received: by 2002:a05:693c:8210:b0:386:c9b4:86e9 with SMTP id 5a478bee46e88-389f483b28fmr2343574eec.2.1797070323580;
+        Sat, 12 Dec 2026 02:12:03 -0800 (PST)
+Received: from DESKTOP-CJ1L666.localdomain ([211.198.99.62])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76dcca8sm5482714eec.20.2026.12.12.02.11.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 02:12:03 -0800 (PST)
+From: Jiwoo Kim <arpe1618@gmail.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>
+Cc: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Anna Maniscalco <anna.maniscalco2000@gmail.com>,
+	Julius Bairaktaris <julius@bairaktaris.de>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v8 0/5] drm/msm: Fix VM_BIND job, queue and entity lifetimes
+Date: Sat, 12 Dec 2026 19:11:47 +0900
+Message-ID: <20261212101152.1472-1-arpe1618@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,411 +109,139 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 9 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 · Medium: 5 · Low: 3
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] rtl8127a_ptp_remove() tears down the timestamper without
-  synchronizing with the stack's lockless mii_timestamper callbacks, and…
-- [Medium] rtl8127a_ptp_hwtstamp_set() leaks a runtime PM reference on
-  the MAC (PCI) device.
-- [Medium] TX completion in
-  rtl8127a_ptp_tx_tstamp()/rtl8127a_ptp_egress_time() takes INSR.TX_TS…
-- [Medium] The driver's comment in rtl8127a_ptp_hwtstamp_set() says the
-  PTP block can be reset underneath it ("Reprogram the PTP block in case…
-- [Medium] rtl8127a_ptp_rx_tstamp() issues the RX latch command and reads
-  TRX_TS_TIME without checking any hardware indication that a timestamp…
-- [Medium] The PHY latches a TX timestamp per message type for every
-  PTPv2 UDP event frame, whether or not the skb asked for one, and the…
-- [Low] The patch deletes the Kconfig help sentence "The clock operations
-  return -EBUSY while the MAC is suspended, e.g. when there is no link."…
-- [Low] ptp->tx_skb is published without a lock by smp_store_release() in
-  rtl8127a_ptp_txtstamp(), which runs in xmit context and does not take…
-- [Low] __rtl8127a_ptp_hwtstamp_enable() writes PTP_CTL as a whole word
-  with an unnamed magic bit (RTL8127A_PTP_CTL_TYPE_3 | BIT(12), line…
-
---
-
-net: phy: realtek: add hardware timestamping for RTL8127a
-
-This commit registers a mii_timestamper for the RTL8127A internal PHY, so
-the PHY can timestamp PTPv2 event messages over UDP in both directions.
-Timestamps are read over MDIO from the PTP aux worker. RX frames are queued
-until their timestamp has been read, and only one TX skb is tracked at a
-time, with a 15 second timeout.
-
-> diff --git a/drivers/net/phy/realtek/Kconfig b/drivers/net/phy/realtek/Kconfig
-> index 46784461cbd80..e1f9caa622a0f 100644
-> --- a/drivers/net/phy/realtek/Kconfig
-> +++ b/drivers/net/phy/realtek/Kconfig
-> @@ -19,9 +19,12 @@ config REALTEK_PHY_PTP
->  	depends on PTP_1588_CLOCK && NETWORK_PHY_TIMESTAMPING
->  	depends on !(REALTEK_PHY=y && PTP_1588_CLOCK=m)
->  	help
-> -	  Optional PTP hardware clock support for the internal PHY of
-> -	  RTL8127A. The clock is provided by the PHY itself. The clock
-> -	  operations return -EBUSY while the MAC is suspended, e.g. when
-> -	  there is no link.
-> +	  Optional PTP hardware clock and hardware timestamping support
-> +	  for the internal PHY of RTL8127A. The PHY registers a PTP clock
-> +	  and timestamps PTPv2 event messages over UDP on behalf of the
-> +	  MAC. It has to be selected as the hardware timestamp provider
-> +	  with ethtool tsconfig.
-> +	  THe hardware keeps only one timestamp per message type and
-> +	  direction, so a single PTP application on the link is assumed.
-
-[Severity: Low]
-This isn't a bug, but there's a typo here: "THe hardware keeps".
-
-The removed sentence said the clock operations return -EBUSY while the MAC
-is suspended. The clock ops still behave that way. With this patch,
-rtl8127a_ptp_hwtstamp_set() also returns -EBUSY from rtl8127a_ptp_pm_get()
-while the MAC is runtime-suspended. r8169 suspends the MAC about 10 seconds
-after carrier loss or interface down.
-
-In that state, rtl8127a_ptp_do_aux_work() also delivers RX frames without
-timestamps and drops any pending TX skb.
-
-Should the help text still mention this limitation?
-
->  
->  endif # REALTEK_PHY
-> diff --git a/drivers/net/phy/realtek/realtek_ptp.c b/drivers/net/phy/realtek/realtek_ptp.c
-> index 49e3f0ed8417e..343ce0e0626cc 100644
-> --- a/drivers/net/phy/realtek/realtek_ptp.c
-> +++ b/drivers/net/phy/realtek/realtek_ptp.c
-
-[ ... ]
-
-> +static int __rtl8127a_ptp_hwtstamp_enable(struct rtl8127a_ptp *ptp,
-> +					  bool enable)
-> +{
-
-[ ... ]
-
-> +		ret = rtl8127a_ptp_write(ptp, RTL8127A_PTP_INSR, 0xffff);
-> +		if (ret)
-> +			return ret;
-> +
-> +		ret = rtl8127a_ptp_write(ptp, RTL8127A_PTP_CTL,
-> +					 RTL8127A_PTP_CTL_TYPE_3 | BIT(12));
-> +	} else {
-> +		ret = rtl8127a_ptp_modify(ptp, RTL8127A_PTP_INER,
-> +					  RTL8127A_PTP_INT_RX_TS |
-> +					  RTL8127A_PTP_INT_TX_TS, 0);
-> +		if (ret)
-> +			return ret;
->  
-> -	ret = rtl8127a_ptp_modify(ptp, RTL8127A_PTP_CTL,
-> -				  RTL8127A_PTP_CTL_EN, 0);
-> +		ret = rtl8127a_ptp_modify(ptp, RTL8127A_PTP_CTL,
-> +					  RTL8127A_PTP_CTL_EN, 0);
-> +	}
->  	if (ret)
-> -		goto out;
-> +		return ret;
->  
-> -	ret = rtl8127a_ptp_modify(ptp, RTL8127A_PHY_RST_CTL, 0,
-> -				  RTL8127A_PHY_RST);
-> -out:
-> +	return rtl8127a_ptp_modify(ptp, RTL8127A_PHY_RST_CTL, 0,
-> +				   RTL8127A_PHY_RST);
-> +}
-
-[Severity: Low]
-What does BIT(12) select in RTL8127A_PTP_CTL? The enable path writes the
-whole CTL word, which overwrites any other fields, while the disable path
-only clears CTL_EN.
-
-Without a named define, there is no way to check which wire formats the
-block timestamps against the filters advertised in rtl8127a_ptp_ts_info().
-
-Before this patch, RTL8127A_PHY_RST was only set at probe and remove. It is
-now set on every on/off change requested through rtl8127a_ptp_hwtstamp_set(),
-possibly with the link up, and nothing waits for it to complete or
-self-clear.
-
-Does setting this bit affect the link or the PHC?
-
-Can the MDIO accesses that follow (the CTL_EN read in hwtstamp_set(), the
-latch commands in the aux worker) run while the block is still in reset?
-
-[ ... ]
-
-> +static void rtl8127a_ptp_tx_complete(struct rtl8127a_ptp *ptp,
-> +				     struct skb_shared_hwtstamps *hwts)
-> +{
-> +	struct sk_buff *skb = ptp->tx_skb;
-> +
-> +	ptp->tx_skb = NULL;
-> +	clear_bit_unlock(RTL8127A_PTP_TX_IN_PROGRESS, &ptp->state);
-
-[Severity: Low]
-rtl8127a_ptp_txtstamp() publishes ptp->tx_skb with smp_store_release() and
-does not take ptp->lock. Here the pointer is read and cleared with plain
-accesses.
-
-The same plain read appears in the runtime PM failure branch of
-rtl8127a_ptp_do_aux_work() and in rtl8127a_ptp_remove():
-
-    if (ptp->tx_skb)
-        rtl8127a_ptp_tx_complete(ptp, NULL);
-
-Holding ptp->lock does not exclude txtstamp(). Won't KCSAN report these as
-data races with the marked store?
-
-Would READ_ONCE()/WRITE_ONCE() here match the other accessors?
-
-[ ... ]
-
-> +	ret = rtl8127a_ptp_read(ptp, RTL8127A_PTP_INSR);
-> +	if (ret < 0 || !(ret & RTL8127A_PTP_INT_TX_TS)) {
-> +		mutex_unlock(&ptp->lock);
-> +		return false;
-> +	}
-> +
-> +	ret = rtl8127a_ptp_write(ptp, RTL8127A_PTP_INSR,
-> +				 RTL8127A_PTP_INT_TX_TS);
-> +	if (!ret)
-> +		ret = rtl8127a_ptp_egress_time(ptp, ptp->tx_msgtype, &ts);
-
-[Severity: Medium]
-Can a stale INSR.TX_TS or TX_*_RDY bit be taken here as completion of the
-tracked skb?
-
-While enabled, the hardware timestamps every PTPv2 UDP event frame. That
-includes frames sent while tx_type is OFF and RX is on, frames without
-SKBTX_HW_TSTAMP, and frames that rtl8127a_ptp_txtstamp() dropped because
-the TX slot was busy.
-
-None of those frames clear INSR.TX_TS or the per-type RDY bit. Arming a new
-skb in rtl8127a_ptp_txtstamp() doesn't clear them either. The timeout and
-TX-off path above clears INSR but leaves RDY set. Switching tx_type from OFF
-to ON while hw_enabled stays true reprograms nothing in
-rtl8127a_ptp_hwtstamp_set().
-
-rtl8127a_ptp_txtstamp() schedules the worker with delay 0, so the worker can
-run before the frame has left the PHY. If both bits are stale for
-tx_msgtype, rtl8127a_ptp_egress_time() passes its RDY poll at once.
-
-Wouldn't skb_complete_tx_timestamp() then report an earlier packet's egress
-time for this skb?
-
-Now suppose the stale INSR bit came from a different message type.
-egress_time() gives up after its 1000 us poll and the skb is dropped. The
-real timestamp may arrive just after that, which leaves stale state behind
-again.
-
-rtl8127a_ptp_trx_ts_cmd() also does a read-modify-write of
-RTL8127A_PTP_TRX_TS_STA, which writes the TX_*_RDY bits (12-15) back. If
-those bits are write-1-to-clear, would an RX latch done earlier in the same
-worker run wipe a pending TX ready flag?
-
-[ ... ]
-
-> +	mutex_lock(&ptp->lock);
-> +	/* rtl8127a_ptp_hwtstamp_set() may have turned RX off meanwhile */
-> +	if (!ptp->rx_enabled) {
-> +		mutex_unlock(&ptp->lock);
-> +		netif_rx(skb);
-> +		return;
-> +	}
-> +
-> +	ret = rtl8127a_ptp_trx_ts_cmd(ptp, RTL8127A_PTP_TRX_TS_SEL_RX |
-> +					   FIELD_PREP(RTL8127A_PTP_TRX_TS_MSGTYPE,
-> +						      msgtype) |
-> +					   RTL8127A_PTP_TRX_TS_EXEC);
-> +	if (!ret)
-> +		ret = rtl8127a_ptp_read_time(ptp, RTL8127A_PTP_TRX_TS_TIME,
-> +					     &ts);
-
-[Severity: Medium]
-How does rtl8127a_ptp_rx_tstamp() know that the hardware actually captured
-an RX timestamp for this frame?
-
-The TX path checks INSR.TX_TS and the per-type RDY bit. Here the latch
-command and read_time() succeed regardless.
-
-__rtl8127a_ptp_hwtstamp_enable() enables INER.RX_TS, but nothing ever reads
-or acknowledges INSR.RX_TS, so that bit stays asserted.
-
-rtl8127a_ptp_rxtstamp() accepts every frame that the classifier marks as
-PTPv2 non-L2, including IPv6 and VLAN-tagged UDP. HWTSTAMP_FILTER_PTP_V2_L4_EVENT
-covers IPv6 as well.
-
-Suppose the block did not timestamp a frame, because the format is not
-covered by RTL8127A_PTP_CTL_TYPE_3 | BIT(12) or because the block was reset
-or disabled. Wouldn't the previous latch for that message type be delivered
-as a valid hardware timestamp?
-
-[ ... ]
-
-> +	/* Only one TX timestamp can be pending at a time */
-> +	if (test_and_set_bit_lock(RTL8127A_PTP_TX_IN_PROGRESS, &ptp->state))
-> +		goto drop;
-
-[Severity: Medium]
-Can an unprivileged local process interfere with the PTP daemon through
-this single slot?
-
-Sending UDP to port 319 and requesting SOF_TIMESTAMPING_TX_HARDWARE need no
-privilege. Such a process could keep claiming RTL8127A_PTP_TX_IN_PROGRESS
-with PTPv2 event frames. The daemon's own TX timestamp requests would then
-be dropped here.
-
-The process doesn't even need to request timestamps. Its Sync or Delay_Req
-frames overwrite the per-type latch between the daemon's frame egress and
-the aux worker's MDIO read. rtl8127a_ptp_egress_time() does no sequenceId
-check, so the daemon would get the other frame's egress time. Remote peers
-can overwrite the RX latches in the same way.
-
-The Kconfig help says a single PTP application on the link is assumed, but
-nothing enforces that against other local senders. Is that acceptable for a
-timestamping provider?
-
-[ ... ]
-
-> +	ret = rtl8127a_ptp_pm_get(ptp);
-> +	if (ret)
-> +		return ret;
-> +
-> +	switch (config->rx_filter) {
-> +	case HWTSTAMP_FILTER_NONE:
-> +		rx_enabled = false;
-> +		break;
-> +	case HWTSTAMP_FILTER_PTP_V2_L4_EVENT:
-> +	case HWTSTAMP_FILTER_PTP_V2_L4_SYNC:
-> +	case HWTSTAMP_FILTER_PTP_V2_L4_DELAY_REQ:
-> +		config->rx_filter = HWTSTAMP_FILTER_PTP_V2_L4_EVENT;
-> +		rx_enabled = true;
-> +		enable = true;
-> +		break;
-> +	default:
-> +		return -ERANGE;
-> +	}
-
-[Severity: Medium]
-Does this leak a runtime PM reference on the MAC device?
-
-At this point rtl8127a_ptp_pm_get() has already raised the usage count of
-phydev->mdio.bus->parent through pm_runtime_get_if_active(). The default
-case returns without calling rtl8127a_ptp_pm_put().
-
-Every other rx_filter takes this path, for example HWTSTAMP_FILTER_ALL,
-PTP_V2_EVENT, PTP_V2_L2_EVENT or the PTPv1 filters. ptp4l with L2 transport
-tries PTP_V2_L2_EVENT and then PTP_V2_EVENT, so each start would leak two
-references. After the first leak, the MAC could never runtime-suspend
-again.
-
-Could the rx_filter switch move ahead of rtl8127a_ptp_pm_get(), the same way
-the tx_type check does?
-
-> +
-> +	/* The hardware is either on or off, only reprogram it on a change */
-> +	mutex_lock(&ptp->lock);
-> +	/* Reprogram the PTP block in case it was reset meanwhile */
-> +	if (enable && ptp->hw_enabled) {
-> +		ret = rtl8127a_ptp_read(ptp, RTL8127A_PTP_CTL);
-> +		if (ret < 0 || !(ret & RTL8127A_PTP_CTL_EN))
-> +			ptp->hw_enabled = false;
-> +		ret = 0;
-> +	}
-
-[Severity: Medium]
-If the PTP block can be reset underneath the driver, what happens between
-the reset and the next SIOCSHWTSTAMP or tsconfig request?
-
-This is the only place a reset is detected. The driver has no config_init,
-and the RTL8127A phy_driver entry uses rtlgen_resume, so nothing restores
-CTL, INER and GEN_CFG after a reset or power cycle.
-
-Until the next request, hw_enabled, tx_type and rx_enabled still say on,
-and rtl8127a_ptp_hwtstamp_get() reports the cached config.
-
-rtl8127a_ptp_rxtstamp() keeps diverting PTP frames to the worker.
-rtl8127a_ptp_rx_tstamp() checks only ptp->rx_enabled before it latches
-TRX_TS_TIME from the disabled block. Wouldn't that put a stale or zero value
-into skb_hwtstamps()?
-
-On TX, INSR.TX_TS never sets. Each tracked skb would then hold the single
-slot for the full 15 second RTL8127A_PTP_TX_TIMEOUT, and every other TX
-timestamp request in that window would be dropped.
-
-[ ... ]
-
-> @@ -378,11 +832,18 @@ void rtl8127a_ptp_remove(struct phy_device *phydev)
->  	if (!ptp)
->  		return;
->  
-> +	phydev->mii_ts = NULL;
-> +
-> +	/* Also stops the aux worker */
->  	ptp_clock_unregister(ptp->clock);
->  
->  	if (!rtl8127a_ptp_pm_get(ptp)) {
->  		rtl8127a_ptp_hwtstamp_disable(ptp);
->  		rtl8127a_ptp_pm_put(ptp);
->  	}
-> +
-> +	if (ptp->tx_skb)
-> +		rtl8127a_ptp_tx_complete(ptp, NULL);
-> +	skb_queue_purge(&ptp->rx_queue);
->  	phydev->priv = NULL;
->  }
-
-[Severity: High]
-Is this teardown safe against the lockless mii_timestamper callbacks?
-
-phydev->mii_ts is cleared with a plain store and there is no grace period.
-rtl8127a_ptp_rxtstamp() or rtl8127a_ptp_txtstamp() may already be running
-from NAPI or xmit. Some possible interleavings:
-
-  - A callback calls ptp_schedule_worker(ptp->clock, 0) after
-    ptp_clock_unregister() has destroyed the kworker.
-
-  - txtstamp() has done test_and_set_bit_lock() but not yet
-    smp_store_release(). remove() sees tx_skb == NULL, and the skb
-    published afterwards is leaked.
-
-  - rxtstamp() queues an skb after skb_queue_purge(), and that skb is
-    leaked.
-
-  - rtl8127a_ptp_hwtstamp_set() completes tx_skb under ptp->lock while
-    remove() completes the same skb without the lock, so it is freed
-    twice.
-
-  - Callbacks that are still running after devm frees ptp touch freed
-    memory.
-
-There is also a second problem. phy_remove() calls drv->remove() without
-calling phy_detach(), and phy_detach() is the only place that clears
-dev->hwprov. This PHY has to be selected through tsconfig, so dev->hwprov
-points at it.
-
-If the PHY driver is unbound through sysfs while r8169 is attached,
-skb_defer_rx_timestamp() would still take the hwprov path:
-
-net/core/timestamping.c:skb_defer_rx_timestamp() {
-    ...
-	mii_ts = phydev->mii_ts;
-	if (likely(mii_ts->rxtstamp))
-		return mii_ts->rxtstamp(mii_ts, skb, type);
-    ...
-}
-
-Wouldn't every PTP frame received after that, including frames from the
-link partner, dereference a NULL mii_ts?
-
-dp83640 uses a similar remove pattern, so this may be a wider phylib
-limitation. This patch makes it reachable for RTL8127A, though.
-
+Content-Transfer-Encoding: 8bit
+
+These fix what happens to VM_BIND jobs, queues and entities when the
+file is closed while jobs are still pending, and make the VM unusable
+when a VM_BIND unmap finds part of its range not mapped, e.g. because
+VM_BIND jobs of different queues ran out of order.
+
+Rob applied patches 1 and 5 of v4 to msm-next, so this is based on
+msm-next and carries the rest.
+
+Patch 1 handles an unmap error like a failed map, and checks and sets
+vm->unusable under mmu_lock, so that the maps of all the jobs that run
+after the VM was marked unusable are skipped. Patch 2 makes a VM_BIND
+job that the scheduler kills before it runs apply its queued unmaps
+before it drops its references to the unmapped objects, release its BO
+pins, and mark the VM unusable. Patch 3 rejects VM_BIND maps of
+_NO_SHARE objects of other VMs before the VM is changed. Patch 4 keeps
+the objects of queued unmaps pinned until their unmaps are applied, as
+the fence of a killed job no longer keeps them busy by then. Patch 5
+has msm_gem_vm_close() destroy the entities of the VM_BIND queues,
+closed or not, before it tears down their scheduler, as the final put
+of a queue can come after that.
+
+Changes in v8:
+- New patch 3, for the first issue in Sashiko's review of v7 patch 3
+  [6]: a VM_BIND map of a _NO_SHARE object of another VM, which another
+  file can open through a flink name, only failed in msm_gem_vma_new(),
+  after the VMAs that it replaces had been removed from the VM and their
+  unmaps queued. With the pins of patch 4, each such failed ioctl left
+  the objects of those unmaps pinned for good. Such maps are now
+  rejected before the VM is changed, so the ioctl only fails after
+  queuing unmaps when a memory allocation fails.
+- Patch 4 (v7 patch 3) no longer takes gem_lru_mutex when the job
+  queued no unmap of an object, the second issue in the same review.
+- Patches 1, 2 and 5 (v7 patch 4): unchanged.
+
+Changes in v7:
+- Patch 2 no longer calls msm_gem_vm_unusable() for a killed job, as
+  Sashiko pointed out in its review of v6 [4]: vm_bind_job_apply_ops()
+  already marks the VM unusable under mmu_lock when given an error, and
+  the extra call took mmu_lock again and, with the VM log enabled,
+  dumped the log once per killed job.
+- Patch 3 pins the objects of the queued unmaps in one go under
+  gem_lru_mutex once vm_bind_job_prepare() has returned, while they are
+  still locked, instead of taking gem_lru_mutex for each queued unmap
+  in vm_op_enqueue(), as Sashiko suggested [5].
+- Patches 1 and 4: unchanged.
+
+Changes in v6:
+- New patch 3, for what Sashiko pointed out in its review of v5 patch
+  3 [3]: between the signalling of a killed job's fence and the free of
+  the job, which applies its unmaps, the shrinker could purge or evict
+  the unmapped objects while their pages were still mapped.
+- Patch 4 (v5 patch 3) reworked after the same review. v5 destroyed the
+  entity when userspace closed the queue, so that
+  DRM_IOCTL_MSM_SUBMITQUEUE_CLOSE waited for the jobs of the queue, in a
+  wait that the freezer cannot interrupt, took queue->lock
+  uninterruptibly while msm_ioctl_vm_bind() can hold it across the
+  prealloc throttle, and cancelled the remaining jobs on a fatal signal
+  while the VM was still in use. Now the VM_BIND queues of a VM are on
+  a list, and msm_gem_vm_close() destroys their entities once it has
+  waited for the VM_BIND jobs. Closing a queue behaves as in msm-next
+  again, and the vm_bind_closed flag is gone.
+- Patches 1 and 2: unchanged.
+
+Changes in v5:
+- Rebased on msm-next, which has v4 patches 1 and 5.
+- Patch 1 (v4 patch 2) reworked as Rob suggested [1]: the tracking of
+  whether the map that an unmap undoes has been applied is gone. An
+  unmap error now marks the VM unusable, and vm->unusable is checked
+  and set under mmu_lock, also in msm_gem_vm_unusable(), which Sashiko
+  pointed out in its review of v4 [2]. The ioctl error path is left as
+  it is in msm-next.
+- Patch 2 (v4 patch 3): rebased on patch 1.
+- Patch 3 (v4 patch 4): unchanged.
+
+Not addressed here, and older than this series:
+- With three queues, an unmap can run while its range still holds the
+  pages of an older mapping whose own unmap is queued on the third
+  queue. For example, with R mapped by V0: J1 on queue 1 unmaps V0 and
+  waits for a fence, J2 on queue 2 then maps V2 at R, and J3 on queue 3
+  unmaps V2. If J3, J2 and J1 run in that order, J3 removes the pages
+  of V0 and J2 maps those of V2, both without error, so the pages of V2
+  stay mapped with no VMA until J1 runs, and nothing keeps them busy
+  after J2 has run: the pin that patch 4 takes for the unmap of V2 is
+  released when J3 runs. v4 caught this by tracking whether a map had
+  been applied. Attaching the job fence to the VMA, as Rob mentioned,
+  would let J3 catch it. I can send that as a follow-up if you want it
+  covered.
+- From Sashiko's review of v4 [2]: when msm_ioctl_vm_bind() fails after
+  queuing an unmap, which with patch 3 takes a failed memory
+  allocation, the job is freed without applying it while its VMA is
+  already closed. With patch 4, the object stays pinned along with the
+  reference that the op keeps, so the shrinker no longer frees those
+  pages, but they stay mapped until the VM is destroyed, and the object
+  is leaked. When the ioctl fails after changing job->vm with
+  nothing queued, e.g. when vm_op_enqueue() fails for the first op, the
+  VM stays usable.
+- A signal during the throttle wait in vm_bind_prealloc_count() makes
+  it return before job->prealloc.count is added to
+  prealloc_throttle.in_flight, but freeing the job still subtracts it.
+I can follow up on these separately.
+
+[1] https://lore.kernel.org/r/CACSVV02UtgTT_rySN+pHMF9-U_d2cgD6q-WkUxxGsLJBkwkmNA@mail.gmail.com
+[2] https://lore.kernel.org/r/sashiko-outbox-219981@kernel.org
+[3] https://lore.kernel.org/r/sashiko-outbox-263197@kernel.org
+[4] https://lore.kernel.org/r/sashiko-outbox-263917@kernel.org
+[5] https://lore.kernel.org/r/sashiko-outbox-263948@kernel.org
+[6] https://lore.kernel.org/r/sashiko-outbox-264827@kernel.org
+
+v7: https://lore.kernel.org/r/20261212003423.999-1-arpe1618@gmail.com
+v6: https://lore.kernel.org/r/20261211154649.1780-1-arpe1618@gmail.com
+v5: https://lore.kernel.org/r/20261211092939.789-1-arpe1618@gmail.com
+v4: https://lore.kernel.org/r/20261118020716.1698-1-arpe1618@gmail.com
+v3: https://lore.kernel.org/r/20261114141851.134290-1-arpe1618@gmail.com
+v2: https://lore.kernel.org/r/20261114081902.1669-1-arpe1618@gmail.com
+v1: https://lore.kernel.org/r/20261114062541.2001-1-arpe1618@gmail.com
+
+Jiwoo Kim (5):
+  drm/msm: Mark the VM unusable on VM_BIND unmap errors
+  drm/msm: Release the pins and ops of a killed VM_BIND job
+  drm/msm: Reject VM_BIND maps of _NO_SHARE objects of other VMs early
+  drm/msm: Keep the objects of queued VM_BIND unmaps pinned
+  drm/msm: Destroy the VM_BIND entities before their scheduler
+
+ drivers/gpu/drm/msm/msm_gem.h         |  12 ++
+ drivers/gpu/drm/msm/msm_gem_vma.c     | 238 +++++++++++++++++++++++---
+ drivers/gpu/drm/msm/msm_gpu.h         |   4 +
+ drivers/gpu/drm/msm/msm_submitqueue.c |  58 ++++++-
+ 4 files changed, 287 insertions(+), 25 deletions(-)
+
+
+base-commit: b1aa8624ea18f29fee8ce2f343071d7f7563c54f
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208092343.778-1-javen_xu%40realsil.com.cn
+2.43.0
+
