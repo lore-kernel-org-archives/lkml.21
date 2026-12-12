@@ -1,47 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797090934;
-	b=c0vVL4cWGn4Nc6YopXt4cKBGvzFoQs2M1n9EbfVXDxHP/Djppz0uLZ6s80ZVh5zfZuQ5
-	 tBkXKnTXbwPcomFCds91o+yzF/VasxNDYBB4cfOLUoo5V7To/Y1hqIo1EsCvSIIVF4Gdb
-	 UqPWvrN1NhCTOvcMp3v6USyleaI/wwqxTiPVekwFi5IYQdMwNcObbsFvwJYGOX97bRAPV
-	 TsPO6+wMN39wpMqg5AdLUTQLQKcA0agmNEJ/Aa080cQI5C9HKi4hBMW3boM4VBWvouWNI
-	 IqKaEgToHY0KzDFQuDbBZbI3dW5gK8BItoJYerDvgGLbqRKSqGMEH7xZ+bADkZk0N5Q==
+	t=1797090972;
+	b=R0SPw+qBW8VlsR7FiNKadej/ApZPYqA2QNW/oAjTiDeBqwwgtRO9/APFA1oisq7d6Bnb
+	 CU8wxKpUZ6fb84oGl4v8MXNKYCCyXn4Bcx8T3neDag7KA1NdvVpFVlJbcvl7wQN1z9W41
+	 x4iWvVU2m2fTytjmzQsV/7c5r73EHzqUXUhLGYkxFplz2cOEWlitSLxcdDZeg0kVl1/6j
+	 R5Lg+Vd/o6ZLlOdYQkrNePifhJoYP4I8BeiGcj0yIlMY/maHtTynDFe4yOpoa4hzWxX8E
+	 z1fsjf9SlNPGKvB12fPLNM5I8XI9hX8cV+2LHBzbI188s55/5ruy3BnUrwHXcByKcLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797090934;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=cWrOedT4XvE+4CIttsB+9yfZwNyUv3s7Iqq7khqY3kg=;
-	b=0EpAPGPu8Za120Ebb9z+J0CNGDHEKrGyMV4J5BAB4CICqHV5t3xA0YH6JILUoKM0QFpj
-	 leq1J4tiPtE/V+xz3R226nZq8Mogn+g/4r8fcOthQikLxBeyaQnrOXa2aPql+zR0IPilX
-	 8oLZbmqO9YEkL0g/TFXmvttE978fFrARV/cn3ZA/k8gJvWZVa7rEBlDP6YIBzChUowEyW
-	 IiXLcTKR7wQ+9pz6nBo3lUVcY5HVwTXN7e2EkRiqCJdSeNgMZ7VTrId9jt5ksG9OpgIqY
-	 GJdSIFj/dmxcVzemResBKpMlE2gORHysgw9VgAdfNtHwg7fvHtjwI0J5TwxlV1FrN4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797090972;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=966TeK4TnhNk444iFcf2CgSjkLpE+Sb6EQD1JUKiFJE=;
+	b=xmS6DTUE2UsWWbVlwcf/9QqdSvqtV/Bbb12ZNmNk8xFgqvrG84OYgR75XzBeS/D9Y19j
+	 qYecXPrCPj91vmI2xnR28Iylj7y0a3uXVC3sXcNt2DGJQFTmzz/tKRe62z2WOo7Npy2wt
+	 0wC10LlRSwF26HocjnDzFUOsZxfhob6aqmMIDJJvbtiw55EMVKSTDasUo3i1UjmqoDgQk
+	 A2zAcWv1BPccflYcJwxmfB2fCu+ysmMpvSEOXxMuAhuUuGwBXKVP48eAW80ZWlep3Y7NC
+	 ixD8UarCo3mu188cXxsrj6m4zDf7HSk8jbTCVc7okwy/BbX3/i76t/SUNicZEHFdBeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=leW4FJxA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=daghnE8k;
+	arc=none smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF809606A33A;
-	Sat, 12 Dec 2026 15:55:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75B04606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 15:56:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75B04606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=leW4FJxA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E88951F00936;
-	Sat, 12 Dec 2026 15:55:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797090934;
-	bh=cWrOedT4XvE+4CIttsB+9yfZwNyUv3s7Iqq7khqY3kg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=leW4FJxAlqfbJqzD9xuABBYbuDQEcHOFdvfnfai4e4N6soaOONyGuFkEhQi+KJubH
-	 QZzNa5idXEspjtu1/xnE8/XJyACL8GcAQqKUmSpNKCnX9psNR7cItgfHFog8SL+Rqq
-	 ltfvVBJrMaxzrrcpiBqG1ptExLMztVEp5BBOH59YE+MrgC8iFZkLlgoEKZwwlC1xuO
-	 zvmhbEH+BjDF55wKEzWW0k8YEAZtapo5/46zVSQeXCViWgzKngtvbM14J5cAptEheN
-	 RDFH8ol/Eft4IL6K9zzrL8deB6Wjw5lLAFjgZE1S9TETVFaZPsQzNFpniZljLs4I3T
-	 SLXlwSfymf2bQ==
-Message-ID: <fdfc40cc-236b-480c-83bd-6696e7447e58@kernel.org>
-Date: Sat, 12 Dec 2026 16:55:20 +0100
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=daghnE8k
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6baa6f27904so2452154a12.0
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 07:56:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1797090971; x=1797695771; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=966TeK4TnhNk444iFcf2CgSjkLpE+Sb6EQD1JUKiFJE=;
+        b=daghnE8kVleRwhjaqf+SGVcojwRW1Ukg/u7UG7kGHXhUHZf9i32kVFXtDPGx+tOpxE
+         p9Bh5v3Jq5xuRb4BwTYdFYdIdPKVdYQZQeKM5DikMb+hcMTw6+LTi2dVd8V59z8wlGmE
+         twmRkIJhQTULqb8DaO3pWWVs6XRldFvc/zTjku4wDBPLBR0BTacwU4zHRcKg6uYkdreE
+         GCLS6hC1wsfe50hFgNaveVu76z4JE1yIRQGcAGKqHBlD2byws3HpwmuAVdoXVgMRE4n+
+         q3qQnBFqL/Yng5GjxSpmGMg0IWYrlTmIGGsh44UjWW/kRTvUfqqefrmb5Y2Q5MIfSlXb
+         FSYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797090971; x=1797695771;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=966TeK4TnhNk444iFcf2CgSjkLpE+Sb6EQD1JUKiFJE=;
+        b=1u+Oyme+0HbxS1fCYcPPWh3LqpBK+a4i+YAWILl/kV7wecEjeVB7A/XI9SR7ZWN6w2
+         yj0BowGYVjPsEYB0f82BrBF6rdE1RTSm3svxlJ9eaJS++OHqQ9CYd4tHSUVoWyzk/lgY
+         8W/7F6JAGrK9XA/ya+OrW0sMcmAGz1YJi9k6K2TlyqyKclcgpo+mlqYly7xJxMwH2Etp
+         DpNxhSmsX6il118RSseySGcQl8FVoJlz/xJ7TPGtm0nrweNTrMsozekVAmA+4hsKgyCQ
+         bTHaWSqw0u3MNK5D7MPunTGYn6V8dr4gAQ6Z3lS2DCKocFbzjf9Us7oC6cSX+nl+Ps4k
+         oh0A==
+X-Forwarded-Encrypted: i=1; AL+hErGXEocmSgZdY2ca+O9gKTgKb+2ehWww+hF2QWI//W9cfdF15RBTUFhd7RQg5/esJ2UVdupfCxOAo4Gcmm0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHghYOw9P0xKI/7IGdKET83kNQE6BlMRIKm/qg3js7ubnm/DucZ
+	9SQaZHkxAdUUHJZpn7D66JsWbTQzNGf3bX42fvQYRCD33mjz40JK+y6fzXinDkNVkw==
+X-Gm-Gg: AZFdTZcQ6zqsiR60eRegtZKASSLMBfYo2dpt/nJvprAvAyKKVpLJXIWBuBMwHIA1qV/
+	fSEcteHJ2LiSLEcUNo7FXNCT2kJT3N0Cs1wLCnfo5ehFqAot3GJM5KU6bElJGT6WSnJlVSS/Ru1
+	fZPQ8zGiqTppCBpWNHcpxvUYlU4EQC8d96y/2PiaNzZg0rdjnew93RInHP/uYwM9/b6CC8cYgyp
+	G7VWUpMsOwnTXR9pwfFyIE/YpWG4szpjMkqHyfqi7UyPnsLtR8CyedEWcsHgZZ3yMNoBtf/rEwV
+	ABRoD+PxQZSCL6zcnICfLRpAlEiQaiAnKG5jWYzc0HMXIE409d5tSt2ZEm5IOBt0uEXKOXiqOlh
+	Th9APAGjCn7IhbEnHy406O0PK+wfltilbyGipVCIxC5w+2xzL+YWKSZwpA4CdZVmKJlXNeHmvF7
+	wR9bTGprbZkeVY4h6RhEKGyKLv7do33XwdiYOBFdZv4eVqMEGF5jQiU4IFCvvbH00YyW6Eb+ht7
+	ggsqVCtqm9JtbjYDLqByc5bMMLjPjolk9D6AyFJl5RQS8c5Hq3RgDouZNAvrQxiMgfkYYO6eIfA
+	cvhAnLj9Hsx4HGsr3764YMLcZHHP2qGu2sSjJVPcg2s5FwI/hEN971tx6eWYh80zVbKBoUCIzpo
+	Mztm1YgkEym0Njj/ikuQY5oCDIzylLhRIc7JnA1+EkeZ3jSaD81BEglwd1+wFkJlnVWFlos5fyj
+	zyj7TltqcTtjYBEwCHEp5zTeMABSU5XQYpH9+lp9jjDBWkFnfMCYylQLVF6tWG8Ss9PzhaYz1Z1
+	ocBKXtAbJUdncS6OzQCMTMN6WT6/hghKzPkzw4y0lFyww7B+2Vd+N1jwscRN7oAZuThJXCRMq5q
+	5SzWTTCCZ+M=
+X-Received: by 2002:a05:6402:4147:b0:6bb:a807:c915 with SMTP id 4fb4d7f45d1cf-6c3c6d5626fmr554163a12.9.1797090970847;
+        Sat, 12 Dec 2026 07:56:10 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([202.71.146.25])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c407a2dbf0sm246140a12.0.2026.12.12.07.56.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 07:56:09 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: netdev-bot+sashiko@kernel.org
+Cc: andrew@lunn.ch,
+	olteanv@gmail.com,
+	netdev@vger.kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	paweldembicki@gmail.com,
+	joey@tinyisr.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v2 1/2] net: dsa: tag_8021q: undo a partial VLAN add on the ports of a switch
+Date: Sat, 12 Dec 2026 16:56:08 +0100
+Message-ID: <20261212155608.2532227-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <179677645387.3148.4792709934304731919@kernel.org>
+References: <20261206083139.1730290-2-julius@bairaktaris.de> <179677645387.3148.4792709934304731919@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,104 +112,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
- after MADV_FREE
-To: "Liam R. Howlett (Google)" <liam@infradead.org>
-Cc: Hirotaka Yamagata <hiro@pisnp.net>, ljs@kernel.org,
- akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org,
- kasong@tencent.com, rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de,
- hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev,
- shakeel.butt@linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-arch@vger.kernel.org, cgroups@vger.kernel.org, jstultz@google.com,
- minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
-References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
- <20261209183228.1312235-1-liam@infradead.org>
- <20261209183228.1312235-2-liam@infradead.org>
- <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
- <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
- <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
- <xqkqu3f5bmi3y22qmeoa3skp276qume5xv2tyjgtf6idoii5fe@ygzofdf7f4uz>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <xqkqu3f5bmi3y22qmeoa3skp276qume5xv2tyjgtf6idoii5fe@ygzofdf7f4uz>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On 12/11/26 21:10, Liam R. Howlett (Google) wrote:
-> On 26/12/10 05:58PM, David Hildenbrand (Arm) wrote:
->> On 12/10/26 15:38, Liam R. Howlett (Google) wrote:
->>>
->>> It is, sometimes, but not with threads.  As ASCII tables are awesome, I
->>> will now use one.
->>>
->>>                                pte dirty   folio dirty   folio dirty
->>>                                                           + patch 5
->>>     64K                              922           683           490
->>>     1M                              2902          6493          4089
->>>     16M                            38996        102127         62346
->>>     64K, 3 other threads           10303          1377          1003
->>>     1M,  3 other threads           12191         11341          7440
->>>     16M, 3 other threads           65322        139170         87777
->>>
->>>
->>>
->>> The pte is cheaper for a large buffer in a single threaded task, but it
->>> costs a TLB flush on the next MADV_FREE. 
->>
->> You'd assume that if you unfree that you actually want to use it and write to it? :)
-> 
-> I guess if you want to use it instead of make better numbers for ASCII
-> tables.. ;)
+On Wed, 09 Dec 2026 00:34:13 +0000, netdev-bot+sashiko@kernel.org wrote:
+> If a later switch fails, do the switches notified before it keep their
+> hardware VLAN on the CPU and DSA ports, and their refcounted
+> dsa_tag_8021q_vlan entries?
 
-;)
+Yes. dsa_tree_notify() and dsa_broadcast() do not undo a cross-chip
+event on the switches before the one that failed, for any event, as
+dsa_port_bridge_join() shows for BRIDGE_JOIN. A VLAN_DEL sent after the
+failure would not be right either: it would also drop references on the
+failing switch, which has already undone its part, and on switches the
+add never reached, while the CPU and DSA entries of a bridge VLAN are
+shared by every port of the bridge. This patch is about the ports of
+one switch.
 
--- 
-Cheers,
+> Does deleting the VLAN here put the previous PVID back?
 
-David
+No, not on sja1105 or vsc73xx. v3 adds the VLAN to the CPU and DSA
+ports first and to the user port last, so a failure on a CPU or DSA
+port undoes only those and leaves the VLANs and the PVID of the user
+port as they were.
+
+> dsa_tag_8021q_bridge_leave() seems to hit the same problem the other way
+> round.
+
+With v3 a failed add of the standalone VLAN leaves the user port alone.
+dsa_tag_8021q_bridge_leave() cannot fail, so it then deletes the bridge
+VLAN, and the port has no tag_8021q VLAN left.
+
+v3 (net-next): https://lore.kernel.org/all/20261212155523.2509590-1-julius@bairaktaris.de/
+
+pw-bot: cr
+
+Julius
