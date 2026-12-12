@@ -1,56 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797036302;
-	b=je+bZKZvvv2ZxIe9y9hGyXOs+8aWWGLkjiYkh11zTdLPOXhEaIjxSIWpZVJOEJqchF44
-	 OdLiAWSVbS4c9FFLmd3XYt5l/f9sAhbYacVmFMF3mxe06LZ3NpvNrl+TfCk5IwMisvlLL
-	 py5rlZbye476B23bxZXmbkIOWfVq4Y3hKu5ItUgRF3cP19m0m3Ob4kDlc6SdlfhGJ/QOF
-	 8QBD+SKy7xd8yccnOAtK0I69OOFD/BxUg2m+zDrKU7dtlHJYuMt9gf1lK1Fqf85u4O0s7
-	 MCqbPmWLcWfopRHfpLIh96Ce3XqWRKkPoW+en+LaKyK4HSqfwX1DAEB7xpmrvtfrW0A==
+	t=1797036400;
+	b=qtugOKb4d7I3S8YSHaZ8nzDRQUgJjVL40bFJuRvDtdevcqcZCTGJm8ylT/s/4HmdB12f
+	 /nIGQp8x3OVgWzILwrYXKdKc4dGaEQE5o5koqZbdOBxCeQTvnjxaP1zDMsmYOjzc9qp1R
+	 cV6ZRGDYhxSGgMZcEabczqbYlSSU10u5MyrpYXEwmot0NhQBEWb7h2P55XyR0dym/2Pic
+	 TSjhcKFl+odIjLDn8QII0LcaPwo3A131IV+fjkLcQqKa5pvSvmtwuE1aRghqUuKVGPG6e
+	 q2K38h1mY6hLiVjDU/Fx4K325zfihQRFo+mtaebqgNi4dMvFLzjblVMv0EJswTaCnoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797036302;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CRlFsC+F+DlwEwhKyDop56LR6Q+YTax/qxW6c9MBp90=;
-	b=h7PAOxlK9/BZ4A22M5qVEbf8ZB5E9b4TCg+TeQLuNNO6TpkdCfMRsDS3O54qlEstVQdO
-	 ehEENsR5Ql17aV8XRzWEO+MeI5SkqUIxGAWQlE8GG16OvW7FTj0VwIaQN4W/Ron+V4uXa
-	 YG2uekZSxTb7M5XORV4Er9BOC/gQt4Nh8VW10fKw9Mo8kTW4nWY3b8RXYI7iG7uqYnVO5
-	 7uyz3EDXwb8Mxdmy4OyYiLP1qMnc6O1b/A3RiRoTsU5acSxjSzmaMdXzLMFarpq+76ce5
-	 EBbURv2NkbaG+qBhlA604Zp8JExNPUPw/+rbgSTCFbDzJKkYfZd578dg1RoSi9APR0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797036400;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=PkEyiqNhCUhkDPZojgAbJz2jTRIfviNGNUtXIiJb8ic=;
+	b=VX90guRIE+NXSOdp1JqH/8CPqMr7Jog9kCbgNuUr3wD27kFCyKI34IUuhwTurNo/Vyc5
+	 GD2UIkkVJhT/5jUD4vHpX6uvT+zpfO7Tk5Dk31dlZFL0qgXEy2CgpbXOBdLOlZ+T0VjCR
+	 UJsRzn9fDSoWDpXjCTMldeTkUiIhoSNn1ZOmQajZwykpeHrk570hGdbB/gKAAmHl/mmuL
+	 NaTD1cQiYQUM4g9wXfl2DMFCqTX+QWbydl+yfmeeanPIYQlj0yVVqe3HHJsk4dLJQu164
+	 jaHsHtjciAK30n/M92jZktCOJuFoErUHAVDHNW+tMkOsQgB73CoyrwWQ6gqk/tQfZmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LV25NHpP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=26maQmgf;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=bYvNhcTO;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D9A606A325;
-	Sat, 12 Dec 2026 00:45:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 146F6606A327;
+	Sat, 12 Dec 2026 00:46:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 146F6606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LV25NHpP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 169CC1F00936;
-	Sat, 12 Dec 2026 00:44:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797036302;
-	bh=CRlFsC+F+DlwEwhKyDop56LR6Q+YTax/qxW6c9MBp90=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=LV25NHpPfnorZiyB0zBn1svY/udT3Pvn7XK1XdQAF5H3JJsb67ITuVC48nJ3h1zqs
-	 y46O3rADIdtwDzY/AYjw16D3jhsl+4VTcB/uXsjeSzoh0l+zZZjlK13te4MuOIQ4gP
-	 9WbFUYoC6sty4KUYvDMfljtkNvR38Bwds51uHZbiIq2aD0WbFL/jcnJ2XgkTOPwNgr
-	 4NKXsndejyZRW81v5R9UBQVuKGhtYFxnbhgt+1xLawCaSpbl/UhbkvnBvFX9I3i+iX
-	 o0xYBKA5wJnhMQKpuRN3fldI7jKxr5pyMcwwc3BwY3j/dFUPo5KCJGmMlIaG2cSZw7
-	 iL0yLm6YI5fFw==
-Date: Sat, 12 Dec 2026 00:44:54 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Cc: lucas.p.stankus@gmail.com, dlechner@baylibre.com, nuno.sa@analog.com,
- andy@kernel.org, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] iio: accel: adxl313: fix out-of-bounds read of
- sampling_frequency
-Message-ID: <20261212004454.18773a0b@jic23-hlaptop>
-In-Reply-To: <20261211202743.72134-1-ayushkumar2.0ds@gmail.com>
-References: <20261211202743.72134-1-ayushkumar2.0ds@gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=26maQmgf;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=bYvNhcTO
+Date: Sat, 12 Dec 2026 00:46:37 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797036398;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=PkEyiqNhCUhkDPZojgAbJz2jTRIfviNGNUtXIiJb8ic=;
+	b=26maQmgfz1e2XP8VKWz4DRjp0PF+8z7UT79UAn+Be8f8z102x5nq8pS5BS9P7U3dkJSl1G
+	5J00G54z9dZG7ts1atP001YvF7bjjUuH8gnQBI28AkZcARgEbpqIWNKEB+BN+KksdSZsIF
+	96paYAmG+/xcOa+5+f6b3UGnKVtMTK45eU8linMcDRmKHgzBHf3hiDVnRyZ+HyCp7/JKHg
+	RFQ0awCIMCxVKZqEViHk5hoZJqPqwh05SEBHlbw7NWRmiVr1wOyOZXjGe70zClAZtpUsIS
+	KvQGi3rE2F/ps2GcujJOEwIkwr5tQX+1d9l+laWgvsKMTRZ4R733B2/Y+I/HuA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797036398;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=PkEyiqNhCUhkDPZojgAbJz2jTRIfviNGNUtXIiJb8ic=;
+	b=bYvNhcTO/IR4cQUEVtsHMVB/JZqvkMBi0uLxfnLdEB16eEI1ZXBeutcy/kdUq4bRtyY69B
+	ucDupTnvxDV7P4BQ==
+From: "tip-bot2 for Zenghui Yu" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: irq/drivers] irqchip/gic-v5: Replace the dead linear IST ID cap
+ with a build-time check
+Cc: Zenghui Yu <yuzenghui@huawei.com>, Thomas Gleixner <tglx@kernel.org>,
+ Marc Zyngier <maz@kernel.org>, x86@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261211040141.213-3-yuzenghui@huawei.com>
+References: <20261211040141.213-3-yuzenghui@huawei.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,59 +78,153 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Message-ID: <179703639767.3159326.6791612203387495960.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, 12 Dec 2026 01:57:43 +0530
-Ayush Kumar <ayushkumar2.0ds@gmail.com> wrote:
+The following commit has been merged into the irq/drivers branch of tip:
 
-> adxl313_read_raw() subtracts ADXL313_RATE_BASE (6) from the 4-bit rate
-> field of BW_RATE and uses the result to index adxl313_odr_freqs[],
-> whose first row is rate code 6. A chip whose rate code is 0 to 5 sends
-> a read of sampling_frequency before the start of the table (6.8 line
-> numbers):
-> 
->   UBSAN: array-index-out-of-bounds in drivers/iio/accel/adxl313_core.c:291:27
->   index -3 is out of range for type 'int [10][2]'
-> 
-> and sysfs reports whatever precedes it.
-> 
-> Return -EINVAL for a rate code below the table.
-> 
-> Found by running the driver against random register contents with
-> UBSAN enabled.
-> 
-> Tested on Linux 6.8 with a simulated chip, with and without the fix:
-> the file now fails with -EINVAL for those rate codes and UBSAN stays
-> quiet. Not tested on hardware.
-> 
-> The patch was written with the help of an AI coding assistant (Claude),
-> which also found the bug with a test harness that runs the driver's
-> own source against simulated chips.
-> 
-> Fixes: 636d44633039 ("iio: accel: Add driver support for ADXL313")
-> Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Already have a fix applied for this from Lee Jones.
+Commit-ID:     f5ad417ed6e4975a962f35bcf8e3d8ed807a8b2f
+Gitweb:        https://git.kernel.org/tip/f5ad417ed6e4975a962f35bcf8e3d8ed807=
+a8b2f
+Author:        Zenghui Yu <yuzenghui@huawei.com>
+AuthorDate:    Fri, 11 Dec 2026 12:01:41 +08:00
+Committer:     Thomas Gleixner <tglx@kernel.org>
+CommitterDate: Sat, 12 Dec 2026 01:41:52 +01:00
 
-Makes sure to do a quick query of lore.kernel.org before posting.
+irqchip/gic-v5: Replace the dead linear IST ID cap with a build-time check
 
-Jonathan
+gicv5_irs_init_ist_linear() has a cap intended to keep the linear IST
+within the kmalloc() limit. It is broken in two ways:
 
-> ---
->  drivers/iio/accel/adxl313_core.c | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/drivers/iio/accel/adxl313_core.c b/drivers/iio/accel/adxl313_core.c
-> index 6dc918c4a..d9483f57d 100644
-> --- a/drivers/iio/accel/adxl313_core.c
-> +++ b/drivers/iio/accel/adxl313_core.c
-> @@ -648,6 +648,8 @@ static int adxl313_read_raw(struct iio_dev *indio_dev,
->  			return ret;
->  
->  		ret = FIELD_GET(ADXL313_RATE_MSK, regval) - ADXL313_RATE_BASE;
-> +		if (ret < 0)
-> +			return -EINVAL;
->  		*val = adxl313_odr_freqs[ret][0];
->  		*val2 = adxl313_odr_freqs[ret][1];
->  		return IIO_VAL_INT_PLUS_MICRO;
+(a) It adds @istsz instead of subtracting it when computing the ID bits;
 
+(b) and it only updates its local lpi_id_bits, so the caller keeps using
+    the original, uncapped value when publishing the LPI ID space
+    (gicv5_init_lpis()).
+
+The branch is dead code, though.
+
+On 1-level-only HW, lpi_id_bits is at most max(LPI_ID_BITS_LINEAR,
+MIN_LPI_ID_BITS). We currently choose LPI_ID_BITS_LINEAR as 12; and
+MIN_LPI_ID_BITS is at most 14 as per the architecture. A table with 14 LPI
+ID bits and 16-byte ISTEs is 256KB, while KMALLOC_MAX_SIZE is 4MB on arm64
+with 4K pages and larger with 16K/64K pages.
+
+On 2-level-capable HW, a linear table is used only when the whole ID space
+fits in one L2 table. The table is then at most 64KB, which is far smaller
+than KMALLOC_MAX_SIZE.
+
+Rather than fixing the dead code, remove the cap and add a build-time
+assertion: the maximum possible linear table, derived from
+GICV5_LINEAR_IST_ID_BITS_MAX and the largest ISTE, must fit in
+KMALLOC_MAX_SIZE. This catches a future increase of LPI_ID_BITS_LINEAR or a
+page/MAX_ORDER configuration that would make the table too large.
+
+Signed-off-by: Zenghui Yu <yuzenghui@huawei.com>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Reviewed-by: Marc Zyngier <maz@kernel.org>
+Link: https://patch.msgid.link/20261211040141.213-3-yuzenghui@huawei.com
+---
+ drivers/irqchip/irq-gic-v5-irs.c   | 39 +++++++++++++----------------
+ include/linux/irqchip/arm-gic-v5.h |  1 +-
+ 2 files changed, 19 insertions(+), 21 deletions(-)
+
+diff --git a/drivers/irqchip/irq-gic-v5-irs.c b/drivers/irqchip/irq-gic-v5-ir=
+s.c
+index ead7656..4d4933b 100644
+--- a/drivers/irqchip/irq-gic-v5-irs.c
++++ b/drivers/irqchip/irq-gic-v5-irs.c
+@@ -7,7 +7,6 @@
+=20
+ #include <linux/acpi.h>
+ #include <linux/kmemleak.h>
+-#include <linux/log2.h>
+ #include <linux/of.h>
+ #include <linux/of_address.h>
+ #include <linux/spinlock.h>
+@@ -16,11 +15,23 @@
+ #include <linux/irqchip/arm-gic-v5.h>
+=20
+ /*
+- * Hardcoded ID_BITS limit for systems supporting only a 1-level IST
+- * table. Systems supporting only a 1-level IST table aren't expected
+- * to require more than 2^12 LPIs. Tweak as required.
++ * On hardware that only supports a 1-level IST, gicv5_irs_init_ist() asks f=
+or
++ * at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID bits.
++ * LPI_ID_BITS_LINEAR represents the default number of LPI ID bits for such
++ * systems, which aren't expected to require too many LPIs. MIN_LPI_ID_BITS =
+is
++ * at most 14 as per the architecture.
++ *
++ * On hardware with 2-level IST support, the driver opts into a linear table
++ * only when the whole ID space fits in one L2 table. The table is then at m=
+ost
++ * 64KB, which is smaller than the size required in the linear table worst c=
+ase
++ * scenario outlined above.
+  */
+ #define LPI_ID_BITS_LINEAR		12
++#define GICV5_LINEAR_IST_ID_BITS_MAX	MAX(LPI_ID_BITS_LINEAR, 14)
++
++static_assert(GICV5_LINEAR_IST_SIZE(GICV5_LINEAR_IST_ID_BITS_MAX,
++				    GICV5_IRS_IST_CFGR_ISTSZ_MAX) <=3D KMALLOC_MAX_SIZE,
++	      "GICv5 linear IST does not fit in KMALLOC_MAX_SIZE");
+=20
+ static DEFINE_PER_CPU_READ_MOSTLY(struct gicv5_irs_chip_data *, per_cpu_irs_=
+data);
+ /* Synchronization requests must not overlap in an IRS Domain. */
+@@ -81,20 +92,6 @@ static int __init gicv5_irs_init_ist_linear(struct gicv5_i=
+rs_chip_data *irs_data
+ 	n =3D max(5, lpi_id_bits + 1 + istsz);
+=20
+ 	l2istsz =3D BIT(n + 1);
+-	/*
+-	 * Check memory requirements. For a linear IST we cap the
+-	 * number of ID bits to a value that should never exceed
+-	 * kmalloc interface memory allocation limits, so this
+-	 * check is really belt and braces.
+-	 */
+-	if (l2istsz > KMALLOC_MAX_SIZE) {
+-		u8 lpi_id_cap =3D ilog2(KMALLOC_MAX_SIZE) - 2 + istsz;
+-
+-		pr_warn("Limiting LPI ID bits from %u to %u\n",
+-			lpi_id_bits, lpi_id_cap);
+-		lpi_id_bits =3D lpi_id_cap;
+-		l2istsz =3D KMALLOC_MAX_SIZE;
+-	}
+=20
+ 	ist =3D kzalloc(l2istsz, GFP_KERNEL);
+ 	if (!ist)
+@@ -320,9 +317,9 @@ static int __init gicv5_irs_init_ist(struct gicv5_irs_chi=
+p_data *irs_data)
+ 	 * number of IDs.
+ 	 *
+ 	 * For 1-level tables, we should support a number of bits that
+-	 * is >=3D min_lpi_id_bits but cap it to LPI_ID_BITS_LINEAR lest
+-	 * the level 1-table gets too large and its memory allocation
+-	 * may fail.
++	 * is >=3D min_lpi_id_bits but default to LPI_ID_BITS_LINEAR to keep
++	 * the table small. The worst case is checked at build time, see
++	 * GICV5_LINEAR_IST_ID_BITS_MAX.
+ 	 */
+ 	if (two_levels) {
+ 		lpi_id_bits =3D idr2_id_bits;
+diff --git a/include/linux/irqchip/arm-gic-v5.h b/include/linux/irqchip/arm-g=
+ic-v5.h
+index 734a106..d673ac5 100644
+--- a/include/linux/irqchip/arm-gic-v5.h
++++ b/include/linux/irqchip/arm-gic-v5.h
+@@ -251,6 +251,7 @@
+ #define GICV5_IRS_IST_CFGR_ISTSZ_4	0b00
+ #define GICV5_IRS_IST_CFGR_ISTSZ_8	0b01
+ #define GICV5_IRS_IST_CFGR_ISTSZ_16	0b10
++#define GICV5_IRS_IST_CFGR_ISTSZ_MAX	GICV5_IRS_IST_CFGR_ISTSZ_16
+=20
+ #define GICV5_ISTE_SIZE(istsz)		BIT((istsz) + 2)
+ #define GICV5_LINEAR_IST_SIZE(id_bits, istsz)	\
