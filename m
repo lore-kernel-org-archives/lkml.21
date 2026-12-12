@@ -1,60 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.75
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797039917;
-	b=GxY9vMA088wfTYbyr5sFoZGD21x+JzLUS3cuReIylYy80uR2xoNcUwYfh3+tWag8qwaY
-	 QPQZ5VA9d2zgGQkrl09vkqGOAJ+n9TODpI8njnhJvEbHOhiHAXtt14thLFRpX/08CmlRA
-	 U7V26f5R1k7H/6PA/5/YpikT1gnm1tosgqeugQQMnieulFsQX3sZv2dFiqmO33/KG2hKc
-	 7e2UE6pgFZNcAk4x4e+XBXefX1+TiWn5hwUG4Km6JCng9KBB7w5CvdxDc1QZYaKghGwdM
-	 asAPxF6P6hSxj3KiyXw3mzwhG/+H8TgsU2okEnCSfxFMJAbo5N2qSbHmzaninKbs0kw==
+	t=1797039963;
+	b=VlQFK2hI7g3VziSGdbdrWjyX0TckiUIEx7DbeboUv+q5xcTXY9V7Xci4dyQb97ymYrGl
+	 d5nS+OxkrWk4iyAdwjc6n975uUk3fOE+RDuUts4nWvW1wcO/GSULH49oi1CqJ40njmJVI
+	 BYH5oCNOxU9iqfnxI0RaS/S3MgD1XJ4PMEz+M8ttzShUH26dSPjvVSX4YT/3QoMP8JZoq
+	 +cIAxPEL9mYy2kvHxz9B/HdNSoXMzaW7pJbyKUFVG7QQoOsncGIlluByp7wW986M9ry7p
+	 5Wk2aWdH6ud0VAYJvEEkcwGdJah/ZLL1G4WsAEADj1tBOVdr5nsHVl8+R3ROZ05Oo1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797039917;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=r4jht8Kz8H3BYy9v0SjfKnWVVSni3gZ4RoVYkt0XGgk=;
-	b=k7Qg5oX02Zc9QZObkjy58KRABsoQ767XZX6/eUkLborTFOnk1VLJuwd6iqBYbnY6AJT4
-	 i30b9e1KChqITeWZH39OsfPBZXAcuQbEnxGeoz4RBpssGQV+YqmubVozAR3fIYsekvXPc
-	 +IcWzoXYf08Q8sNWn77TVp6Y1TSoKF6PHQ8DAT+SS8uk3pC6TLucXM+bhL5GOs1HTSp6n
-	 k5LHm6WsoHzLItFvgzWy0qzzFXXb59mPFJNMbBvf2FAFFMNKsBgb7sAgzUMKxq36pEAxe
-	 ye2CW5dE8WPh8bOfQIo5ySXCZKNDv7Rbb/57I4PEKulN75dndLyry2CKi8JfFvl92Bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797039963;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=YZ+8mzpzaGz4qSLIEPGtQUyC5t83ohXSE/dE4se/aN4=;
+	b=JlMgJX6ZEWelMJt1RHApzn96yLqbNqP7CJvym4Tu6C3uxwdEy7Gct/u4h1s1SYrH1Qiy
+	 0vvHgjWFrriTH4USZl4wF/6DlbwXiZYZCCx+HwUpPQ2p8M1MibxukUKQI3z+zTmuUzFK2
+	 7WHGwV4juK+kMPTV5RdZIK8KWyjLw1CTUHAMai6Irc490qY42uMOrtYyViuzNisAL/Thb
+	 pYFivT8/G6U9a9OtJiGM4esqq4qOMJMzkMn/zJy/0up0H/HTSjqP0LBm8VsKL3nYESOoR
+	 GkLi28KtEkWNhEyjooZxDXXZFsdYzbsnAecfL3msJdJEWRZCFxODDwPfkAEAHkuZY4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7mVWNOH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mkxZUQYe;
+	arc=none smtp.remote-ip=91.218.175.75
+Received: from mta0.migadu.com (out-75.mta0.migadu.com [91.218.175.75])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0642C606A31A;
-	Sat, 12 Dec 2026 01:45:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFF0C606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 01:46:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFF0C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7mVWNOH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE81B1F00936;
-	Sat, 12 Dec 2026 01:45:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797039916;
-	bh=r4jht8Kz8H3BYy9v0SjfKnWVVSni3gZ4RoVYkt0XGgk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=I7mVWNOHnnmtL49s0xy5A/jPmYt7mFGC8PtZzWoP18Rcy8BQmsg6trbJIjOwkJ5vQ
-	 9KdgvFh0fUEoXQBkkLGqbVBqsuZycDFMRdvE0O9NDXeHyZ95NawLpoWV+ozbNMTVXE
-	 q0NnU7MrBm9krpXhdVS3SDhmAOGuJO7iko1NBafjq4BoYkz9VVDbWkHobnNhgH3Hfl
-	 +h227jiHEgHDAdXrKD7bKo7XVxOCAKIIOE0MvI3UBIrKJs8Zyvm5fVBbnwzMQGHhHp
-	 vjz8o2Qj/YYOjRTkTqPeGkPzsJg4EVZ7s+ki0yznzMGuSYShdX7gn5Co9v+TDNy/Ku
-	 i6UWlklShqQ8w==
-Subject:
- Re: [PATCH net] net: lan966x: set phc->lan966x before ptp_clock_register()
-From: netdev-bot+sashiko@kernel.org
-To: yuanfuxie@stu.pku.edu.cn
-Cc: horatiu.vultur@microchip.com, daniel.machon@microchip.com,
- UNGLinuxDriver@microchip.com, netdev@vger.kernel.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- andrew+netdev@lunn.ch, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Sat, 12 Dec 2026 01:45:15 +0000
-Message-ID: <179703991538.3148.17527757236969506028@kernel.org>
-In-Reply-To: <D896ED83-6D04-406F-A51A-3073B7FF0504@stu.pku.edu.cn>
-References: <D896ED83-6D04-406F-A51A-3073B7FF0504@stu.pku.edu.cn>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mkxZUQYe
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Ef2jGvWZNf5niM428ChTQ9xc19VXtcoPwgS6/XXqI+M=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797039958; v=1; x=1797644758;
+ b=mkxZUQYebXWHAYLTeAlPf8qL+ZlbOusaJ60k5hzyv1I50AdKqfizoTh59ssVw4hSbuhkaJ45
+ ippECxqLtRXr+4WE6Astxg4FK23gVVo4j5zFTfxJdwSIWt88cj9BLevZSxRyyVPTdLp/V5OqtBc
+ ohDVcYbp+NDUJllsWxhPIp6I=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3cad7cd1183ea811;
+	Sat, 12 Dec 2026 01:45:58 +0000
+X-Mizu-Trace-ID: 3cad7cd1183ea811
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <1c7afd10-022a-43dd-85db-4ef6bf576b9c@linux.dev>
+Date: Sat, 12 Dec 2026 09:45:54 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,256 +58,470 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 13/14] cpuset: remove update_parent_effective_cpumask
+To: Guopeng Zhang <guopeng.zhang@linux.dev>, Waiman Long
+ <longman@redhat.com>, Tejun Heo <tj@kernel.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?=
+ <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Guopeng Zhang <zhangguopeng@kylinos.cn>, Ridong Chen <chenridong@xiaomi.com>
+References: <20261208112928.753766-1-ridong.chen@linux.dev>
+ <20261208112928.753766-14-ridong.chen@linux.dev>
+ <be67de98-e0b5-46a7-864c-ac4f6340653c@linux.dev>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <be67de98-e0b5-46a7-864c-ac4f6340653c@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
 
-Critical: 0 · High: 3 (3) · Medium: 1 · Low: 0
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On 12/10/2026 4:43 PM, Guopeng Zhang wrote:
+> 
+> 
+> 在 2026/12/8 19:29, Ridong Chen 写道:
+>> From: Ridong Chen <chenridong@xiaomi.com>
+>>
+>> Clean up by removing the update_parent_effective_cpumask() function.
+>> Its logic has now been fully replaced and centralized by the new
+>> helper functions.
+>>
+>> The partition_cmd enum type is removed as well, as it is no longer
+>> referenced.
+>>
+>> Update the comment about where subpartitions_cpus and isolated_cpus are
+>> updated, which is now done in the common partition helpers for both
+>> local and remote partitions.
+>>
+>> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+>> ---
+>>   kernel/cgroup/cpuset.c | 336 +----------------------------------------
+>>   1 file changed, 6 insertions(+), 330 deletions(-)
+>>
+>> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+>> index 052f0281353d..0fb08ad3eb9b 100644
+>> --- a/kernel/cgroup/cpuset.c
+>> +++ b/kernel/cgroup/cpuset.c
+>> @@ -140,9 +140,9 @@ static cpumask_var_t cpuset_scratch_mask;
+>>    */
+>>   
+>>   /*
+>> - * For local partitions, update to subpartitions_cpus & isolated_cpus is done
+>> - * in update_parent_effective_cpumask(). For remote partitions, it is done in
+>> - * the remote_partition_*() and remote_cpus_update() helpers.
+>> + * Updates to subpartitions_cpus & isolated_cpus for both local and remote
+>> + * partitions are done in the partition_enable(), partition_disable() and
+>> + * partition_update() helpers.
+>>    */
+> Hi,ridong
+> 
+> Could this wording give the impression that subpartitions_cpus and isolated_cpus are only updated through these three helpers? cpuset_handle_hotplug() still
+> clears subpartitions_cpus, and compute_partition_effective_cpumask() and update_prstate() can still update isolated_cpus.
+> 
+> Maybe we can clarify that this refers to updates related to partition CPU allocation and reclamation, or use some other wording?
 
-- [High] The patch leaves the bug class it targets reachable through the
-  PIN_SETFUNC ioctl, because lan966x_ptp_verify() reads the state of…
-- [High] phc->clock is another back pointer the callbacks use, and it is
-  still NULL while the clock is already public.
-- [High] The same NULL dereference in lan966x_ptp_gettime64() is still
-  reachable without opening /dev/ptpN, through the netdev RX timestamp…
-- [Medium] With this patch the PHC callbacks work during probe, but the
-  PTP time-of-day hardware is still programmed only after all three…
+Thanks, you are right. compute_partition_effective_cpumask() and
+update_prstate() will no longer update isolated_cpus after the
+follow-up series, but the hotplug path still clears subpartitions_cpus.
+Will update it in the next version as:
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the sibling
-  sparx5 driver has the same bug and it is not addressed.
-- [High] This problem wasn't introduced by this patch, but a partial
-  failure in lan966x_ptp_init() leaves PTP clocks registered after the…
-- [High] This problem wasn't introduced by this patch, but
-  lan966x_ptp_ext_irq_handler() can dereference a NULL phc->clock while…
+/*
+* When a local or remote partition takes CPUs from or gives CPUs back to
+* its parent, subpartitions_cpus & isolated_cpus are updated in the
+* partition_enable(), partition_disable() and partition_update() helpers.
+*/
 
---
+>>   /*
+>>    * Exclusive CPUs distributed out to local or remote sub-partitions of
+>> @@ -1147,17 +1147,6 @@ void cpuset_update_tasks_cpumask(struct cpuset *cs, struct cpumask *new_cpus)
+>>   	css_task_iter_end(&it);
+>>   }
+>>   
+>> -/*
+>> - * Commands for update_parent_effective_cpumask
+>> - */
+>> -enum partition_cmd {
+>> -	partcmd_enable,		/* Enable partition root	  */
+>> -	partcmd_enablei,	/* Enable isolated partition root */
+>> -	partcmd_disable,	/* Disable partition root	  */
+>> -	partcmd_update,		/* Update parent's effective_cpus */
+>> -	partcmd_invalidate,	/* Make partition invalid	  */
+>> -};
+>> -
+>>   static void update_sibling_cpumasks(struct cpuset *parent, struct cpuset *cs,
+>>   				    struct tmpmasks *tmp);
+>>   
+>> @@ -1620,7 +1609,7 @@ static int compute_trialcs_excpus(struct cpuset *trialcs, struct cpuset *cs)
+>>    * This has the side effect of invalidating valid child partition roots,
+>>    * if necessary. Since it is called from either cpuset_hotplug_update_tasks()
+>>    * or update_cpumasks_hier() where parent and children are modified
+>> - * successively, we don't need to call update_parent_effective_cpumask()
+>> + * successively, we don't need to call local_partition_update()
+>>    * and the child's effective_cpus will be updated in later iterations.
+>>    */
+>>   static void compute_partition_effective_cpumask(struct cpuset *cs,
+>> @@ -2179,319 +2168,6 @@ static int local_partition_update(struct cpuset *cs, struct tmpmasks *tmp)
+>>   	return __local_partition_update(cs, NULL, tmp->new_cpus, tmp);
+>>   }
+>>   
+>> -/**
+>> - * update_parent_effective_cpumask - update effective_cpus mask of parent cpuset
+>> - * @cs:      The cpuset that requests change in partition root state
+>> - * @cmd:     Partition root state change command
+>> - * @newmask: Optional new effective xcpus for partcmd_update
+>> - * @tmp:     Temporary addmask and delmask
+>> - * Return:   0 or a partition root state error code
+>> - *
+>> - * For partcmd_enable*, the cpuset is being transformed from a non-partition
+>> - * root to a partition root. The effective_xcpus (cpus_allowed if
+>> - * effective_xcpus not set) mask of the given cpuset will be taken away from
+>> - * parent's effective_cpus. The function will return 0 if all the CPUs listed
+>> - * in effective_xcpus can be granted or an error code will be returned.
+>> - *
+>> - * For partcmd_disable, the cpuset is being transformed from a partition
+>> - * root back to a non-partition root. Any CPUs in effective_xcpus will be
+>> - * given back to parent's effective_cpus. 0 will always be returned.
+>> - *
+>> - * For partcmd_update, if the optional newmask is specified, the cpu list is
+>> - * to be changed from effective_xcpus to newmask. Otherwise, effective_xcpus
+>> - * will be computed and a valid partition will be invalidated if it is the new
+>> - * cpumask is empty. The cpuset should either be a valid or invalid partition
+>> - * root. The partition root state may change from valid to invalid or vice
+>> - * versa.
+>> - *
+>> - * For partcmd_invalidate, the current partition will be made invalid.
+>> - *
+>> - * The partcmd_enable* and partcmd_disable commands are used by
+>> - * update_prstate(). An error code may be returned and the caller will check
+>> - * for error.
+>> - *
+>> - * The partcmd_update command is used by update_cpumasks_hier() with newmask
+>> - * NULL and update_cpumask() with newmask set. The partcmd_invalidate is used
+>> - * by update_cpumask() with NULL newmask. In both cases, the callers won't
+>> - * check for error and so partition_root_state and prs_err will be updated
+>> - * directly.
+>> - */
+>> -static int __maybe_unused update_parent_effective_cpumask(struct cpuset *cs, int cmd,
+>> -							  struct cpumask *newmask,
+>> -							  struct tmpmasks *tmp)
+>> -{
+>> -	struct cpuset *parent = parent_cs(cs);
+>> -	int adding;	/* Adding cpus to parent's effective_cpus	*/
+>> -	int deleting;	/* Deleting cpus from parent's effective_cpus	*/
+>> -	int old_prs, new_prs;
+>> -	int part_error = PERR_NONE;	/* Partition error? */
+>> -	int parent_prs = parent->partition_root_state;
+>> -	bool nocpu;
+>> -
+>> -	lockdep_assert_cpuset_lock_held();
+>> -	WARN_ON_ONCE(is_remote_partition(cs));	/* For local partition only */
+>> -
+>> -	/*
+>> -	 * new_prs will only be changed for the partcmd_update and
+>> -	 * partcmd_invalidate commands.
+>> -	 */
+>> -	adding = deleting = false;
+>> -	old_prs = new_prs = cs->partition_root_state;
+>> -
+>> -	if (cmd == partcmd_invalidate) {
+>> -		if (is_partition_invalid(cs))
+>> -			return 0;
+>> -
+>> -		/*
+>> -		 * Make the current partition invalid.
+>> -		 */
+>> -		if (is_partition_valid(parent))
+>> -			adding = cpumask_and(tmp->addmask,
+>> -					     cs->effective_xcpus,
+>> -					     parent->effective_xcpus);
+>> -		if (old_prs > 0)
+>> -			new_prs = -old_prs;
+>> -
+>> -		goto write_error;
+>> -	}
+>> -
+>> -	/*
+>> -	 * The parent must be a partition root.
+>> -	 * The new cpumask, if present, or the current cpus_allowed must
+>> -	 * not be empty.
+>> -	 */
+>> -	if (!is_partition_valid(parent)) {
+>> -		return is_partition_invalid(parent)
+>> -		       ? PERR_INVPARENT : PERR_NOTPART;
+>> -	}
+>> -	if (!newmask && xcpus_empty(cs))
+>> -		return PERR_CPUSEMPTY;
+>> -
+>> -	/*
+>> -	 * Except for partcmd_disable and non-NULL newmask, use delmask
+>> -	 * to compute the current effective xcpus value and use it for
+>> -	 * tasks_nocpu_error check.
+>> -	 */
+>> -	if ((cmd != partcmd_disable) && !newmask) {
+>> -		compute_excpus(cs, tmp->delmask);
+>> -		nocpu = tasks_nocpu_error(parent, cs, tmp->delmask);
+>> -	}
+>> -
+>> -	if (newmask) {
+>> -		/*
+>> -		 * Empty cpumask is not allowed
+>> -		 */
+>> -		if (cpumask_empty(newmask)) {
+>> -			part_error = PERR_CPUSEMPTY;
+>> -			goto write_error;
+>> -		}
+>> -		if ((parent_prs == PRS_ISOLATED) && (old_prs == -PRS_ROOT)) {
+>> -			part_error = PERR_ISOPARENT;
+>> -			goto write_error;
+>> -		}
+>> -
+>> -		/*
+>> -		 * partcmd_update with newmask:
+>> -		 *
+>> -		 * Compute add/delete mask to/from effective_cpus
+>> -		 *
+>> -		 * For valid partition:
+>> -		 *   addmask = effective_xcpus & ~newmask
+>> -		 *			      & parent->effective_xcpus
+>> -		 *   delmask = newmask & ~effective_xcpus
+>> -		 *		       & parent->effective_xcpus
+>> -		 *
+>> -		 * For invalid partition:
+>> -		 *   delmask = newmask & parent->effective_xcpus
+>> -		 *   The partition may become valid soon.
+>> -		 *
+>> -		 * Note that the no-cpu check is not repeated here:
+>> -		 * validate_partition() has already evaluated
+>> -		 * tasks_nocpu_error() with this very mask, and a failing
+>> -		 * write is routed to partcmd_invalidate instead.
+>> -		 */
+>> -		if (is_partition_invalid(cs)) {
+>> -			adding = false;
+>> -			deleting = cpumask_and(tmp->delmask,
+>> -					newmask, parent->effective_xcpus);
+>> -		} else {
+>> -			cpumask_andnot(tmp->addmask, cs->effective_xcpus, newmask);
+>> -			adding = cpumask_and(tmp->addmask, tmp->addmask,
+>> -					     parent->effective_xcpus);
+>> -
+>> -			cpumask_andnot(tmp->delmask, newmask, cs->effective_xcpus);
+>> -			deleting = cpumask_and(tmp->delmask, tmp->delmask,
+>> -					       parent->effective_xcpus);
+>> -		}
+>> -
+>> -		/*
+>> -		 * The new CPUs to be removed from parent's effective CPUs
+>> -		 * must be present.
+>> -		 */
+>> -		if (deleting) {
+>> -			cpumask_and(tmp->new_cpus, tmp->delmask, cpu_active_mask);
+>> -			WARN_ON_ONCE(!cpumask_subset(tmp->new_cpus, parent->effective_cpus));
+>> -		}
+>> -	} else {
+>> -		/*
+>> -		 * partcmd_update w/o newmask
+>> -		 *
+>> -		 * delmask = newly computed effective xcpus value
+>> -		 *
+>> -		 * This can be called from:
+>> -		 * 1) update_cpumasks_hier()
+>> -		 * 2) cpuset_hotplug_update_tasks()
+>> -		 *
+>> -		 * Check to see if it can be transitioned from valid to
+>> -		 * invalid partition or vice versa.
+>> -		 *
+>> -		 * A partition error happens when parent has tasks and all
+>> -		 * its effective CPUs will have to be distributed out.
+>> -		 */
+>> -		nocpu |= cpumask_empty(tmp->delmask);
+>> -		if (nocpu) {
+>> -			part_error = PERR_NOCPUS;
+>> -			if (is_partition_valid(cs))
+>> -				adding = cpumask_and(tmp->addmask,
+>> -						     cs->effective_xcpus,
+>> -						     parent->effective_xcpus);
+>> -		} else if ((parent_prs == PRS_ISOLATED) &&
+>> -			   ((old_prs == PRS_ROOT) || (old_prs == -PRS_ROOT))) {
+>> -			/* Parent partition state changed to PRS_ISOLATED */
+>> -			part_error = PERR_ISOPARENT;
+>> -			if (old_prs == PRS_ROOT) {
+>> -				cpumask_copy(tmp->addmask, cs->effective_xcpus);
+>> -				adding = true;
+>> -			}
+>> -		} else if (is_partition_valid(cs) &&
+>> -			   !cpumask_equal(tmp->delmask, cs->effective_xcpus)) {
+>> -			/*
+>> -			 * If there is an expansion of parent's effective_xcpus,
+>> -			 * we may take more xcpus from parent. The parent's
+>> -			 * effective_cpus should still have active CPUs or nocpu
+>> -			 * should have been set. We also need to do a
+>> -			 * housekeeping check for an isolated child with root
+>> -			 * parent to make sure that it won't exhaust all the
+>> -			 * active housekeeping CPUs.
+>> -			 */
+>> -			cpumask_andnot(tmp->addmask, cs->effective_xcpus, tmp->delmask);
+>> -			if ((parent_prs == PRS_ROOT) && (old_prs == PRS_ISOLATED)) {
+>> -				part_error = prstate_housekeeping_conflict(old_prs, parent_prs,
+>> -								tmp->delmask, tmp->addmask);
+>> -				if (part_error)
+>> -					adding = cpumask_and(tmp->addmask, cs->effective_xcpus,
+>> -							     tmp->delmask);
+>> -			}
+>> -			if (!part_error)
+>> -				deleting = cpumask_andnot(tmp->delmask, tmp->delmask,
+>> -							  cs->effective_xcpus);
+>> -		} else if (is_partition_invalid(cs)) {
+>> -			struct cgroup_subsys_state *css;
+>> -			struct cpuset *child;
+>> -			bool exclusive = true;
+>> -
+>> -			/*
+>> -			 * Convert invalid partition to valid has to pass the
+>> -			 * cpu exclusivity test when cpuset.cpus.exclusive is
+>> -			 * empty as well as the housekeeping check.
+>> -			 */
+>> -			part_error = prstate_housekeeping_conflict(cs->partition_root_state,
+>> -							parent_prs, tmp->delmask, NULL);
+>> -			if (part_error)
+>> -				goto write_error;
+>> -
+>> -			if (cpumask_empty(cs->exclusive_cpus)) {
+>> -				rcu_read_lock();
+>> -				cpuset_for_each_child(child, css, parent) {
+>> -					if (child == cs)
+>> -						continue;
+>> -					if (!cpusets_are_exclusive(cs, child)) {
+>> -						exclusive = false;
+>> -						break;
+>> -					}
+>> -				}
+>> -				rcu_read_unlock();
+>> -			}
+>> -			if (exclusive)
+>> -				deleting = !cpumask_empty(tmp->delmask);
+>> -			else
+>> -				part_error = PERR_NOTEXCL;
+>> -		}
+>> -	}
+>> -
+>> -write_error:
+>> -	if (part_error)
+>> -		WRITE_ONCE(cs->prs_err, part_error);
+>> -
+>> -	if (cmd == partcmd_update) {
+>> -		/*
+>> -		 * Check for possible transition between valid and invalid
+>> -		 * partition root.
+>> -		 */
+>> -		switch (cs->partition_root_state) {
+>> -		case PRS_ROOT:
+>> -		case PRS_ISOLATED:
+>> -			if (part_error)
+>> -				new_prs = -old_prs;
+>> -			break;
+>> -		case PRS_INVALID_ROOT:
+>> -		case PRS_INVALID_ISOLATED:
+>> -			if (!part_error)
+>> -				new_prs = -old_prs;
+>> -			break;
+>> -		}
+>> -	}
+>> -
+>> -	if (!adding && !deleting && (new_prs == old_prs))
+>> -		return 0;
+>> -
+>> -	/*
+>> -	 * Change the parent's effective_cpus & effective_xcpus (top cpuset
+>> -	 * only).
+>> -	 *
+>> -	 * Newly added CPUs will be removed from effective_cpus and
+>> -	 * newly deleted ones will be added back to effective_cpus.
+>> -	 */
+>> -	if (old_prs < 0 && new_prs > 0) {
+>> -		/*
+>> -		 * An invalid partition becomes valid again, its effective_xcpus
+>> -		 * was cleared or recomputed when it was invalidated.
+>> -		 */
+>> -		partition_enable(cs, parent, new_prs, tmp->delmask);
+>> -	} else {
+>> -		spin_lock_irq(&callback_lock);
+>> -		if (old_prs != new_prs)
+>> -			cs->partition_root_state = new_prs;
+>> -
+>> -		/*
+>> -		 * Adding to parent's effective_cpus means deletion CPUs from cs
+>> -		 * and vice versa.
+>> -		 */
+>> -		if (adding)
+>> -			partition_xcpus_del(old_prs, parent, tmp->addmask);
+>> -		if (deleting)
+>> -			partition_xcpus_add(new_prs, parent, tmp->delmask);
+>> -
+>> -		spin_unlock_irq(&callback_lock);
+>> -	}
+>> -
+>> -	if (adding || deleting) {
+>> -		cpuset_update_tasks_cpumask(parent, tmp->addmask);
+>> -		update_sibling_cpumasks(parent, cs, tmp);
+>> -	}
+>> -
+>> -	/*
+>> -	 * For partcmd_update without newmask, it is being called from
+>> -	 * cpuset_handle_hotplug(). Update the load balance flag and
+>> -	 * scheduling domain accordingly.
+>> -	 */
+>> -	if ((cmd == partcmd_update) && !newmask)
+>> -		update_partition_sd_lb(cs, old_prs);
+>> -
+>> -	notify_partition_change(cs, old_prs);
+>> -	return 0;
+>> -}
+>> -
+>>   /*
+>>    * update_cpumasks_hier - Update effective cpumasks and tasks in the subtree
+>>    * @cs:  the cpuset to consider
+>> @@ -2554,7 +2230,7 @@ static void update_cpumasks_hier(struct cpuset *cs, struct tmpmasks *tmp,
+>>   		/*
+>>   		 * A partition with no effective_cpus is allowed as long as
+>>   		 * there is no task associated with it. Call
+>> -		 * update_parent_effective_cpumask() to check it.
+>> +		 * local_partition_update() to check it.
+>>   		 */
+>>   		if (is_partition_valid(cp) && cpumask_empty(tmp->new_cpus)) {
+>>   			update_parent = true;
+>> @@ -2578,7 +2254,7 @@ static void update_cpumasks_hier(struct cpuset *cs, struct tmpmasks *tmp,
+>>   
+>>   update_parent_effective:
+>>   		/*
+>> -		 * update_parent_effective_cpumask() should have been called
+>> +		 * local_partition_update() should have been called
+>>   		 * for cs already in update_cpumask(). We should also call
+>>   		 * cpuset_update_tasks_cpumask() again for tasks in the parent
+>>   		 * cpuset if the parent's effective_cpus changes.
+> Should this be __local_partition_update() instead? but that doesn't seem quite right either, since after the rework,partition_cpus_change() can
+> also call partition_disable() when handling an explicit CPU mask change.
+> 
+> Maybe it's better to just describe what has already been done, e.g.:
+> /*
+>   * For an explicit CPU mask change, the partition update for cs
+>   * has already been handled by partition_cpus_change().
+>   * We should also call cpuset_update_tasks_cpumask() again for
+>   * tasks in the parent cpuset if the parent's effective_cpus changes.
+>   */
+> or something along those lines.
+> 
+Thanks. The partition state of cs is not only handled by
+partition_cpus_change(), but also by update_prstate(). So I will just
+describe how the tasks are updated here in the next version:
 
-net: lan966x: set phc->lan966x before ptp_clock_register()
-
-This patch moves the phc->index and phc->lan966x assignments in
-lan966x_ptp_phc_init() ahead of ptp_clock_register(). It also moves the
-PTP lock initializers in lan966x_ptp_init() ahead of the registration
-loop. The goal is to stop callbacks on a newly published /dev/ptpN from
-using a NULL phc->lan966x or uninitialized locks during probe.
-
-> diff --git a/drivers/net/ethernet/microchip/lan966x/lan966x_ptp.c b/drivers/net/ethernet/microchip/lan966x/lan966x_ptp.c
-> index 9be2cfe6feeb7..613e2e1658147 100644
-> --- a/drivers/net/ethernet/microchip/lan966x/lan966x_ptp.c
-> +++ b/drivers/net/ethernet/microchip/lan966x/lan966x_ptp.c
-> @@ -1024,13 +1024,12 @@ static int lan966x_ptp_phc_init(struct lan966x *lan966x,
->
->  	phc->info = *clock_info;
->  	phc->info.pin_config = &phc->pins[0];
-> +	phc->index = index;
-> +	phc->lan966x = lan966x;
->  	phc->clock = ptp_clock_register(&phc->info, lan966x->dev);
-
-[Severity: High]
-The callbacks also use phc->clock as a back pointer, and it is still NULL
-after the clock becomes public. Inside ptp_clock_register(),
-posix_clock_register() makes /dev/ptpN openable before the function
-returns and before the result is stored here.
-
-lan966x_ptp_perout() starts with:
-
-	pin = ptp_find_pin(phc->clock, PTP_PF_PEROUT, rq->perout.index);
-
-lan966x_ptp_extts() does the same with PTP_PF_EXTTS. ptp_find_pin() reads
-ptp->info->n_pins without a NULL check.
-
-Can a PTP_PEROUT_REQUEST ioctl in this window go through
-ptp_perout_request()->lan966x_ptp_enable()->lan966x_ptp_perout() and
-dereference NULL? PTP_EXTTS_REQUEST looks the same when ptp_ext_irq > 0.
-
-The kretprobe in the reproducer runs before the caller stores the return
-value, so phc->clock is NULL for the whole window. The commit message
-says:
-
-    so that the callbacks of the published clock always find the back
-    pointer
-
-That doesn't seem to hold for phc->clock.
-
-[Severity: High]
-This is a pre-existing issue and not one introduced by this patch, but
-lan966x_ptp_ext_irq_handler() can also see a NULL phc->clock while probe
-is still registering PHCs. lan966x_probe() requests the ptp-ext IRQ well
-before it calls lan966x_ptp_init(), and the handler walks every PHC:
-
-	phc = &lan966x->phc[i];
-	pin = ptp_find_pin_unlocked(phc->clock, PTP_PF_EXTTS, 0);
-
-ptp_find_pin_unlocked() calls mutex_lock(&ptp->pincfg_mux) without a NULL
-check.
-
-Take a case where phc[0] and phc[1] are registered, and phc[2] is inside
-ptp_clock_register() with its info and pin_config already set. A user
-issues PTP_PIN_SETFUNC (EXTTS) and then PTP_EXTTS_REQUEST on /dev/ptp0,
-which enables the pin interrupt.
-
-When the next external edge arrives, would the handler fault at i=2 on
-phc[2].clock == NULL? Reordering the registration alone doesn't seem to
-cover this, because the handler also has to cope with PHCs that are not
-registered yet.
-
->  	if (IS_ERR(phc->clock))
->  		return PTR_ERR(phc->clock);
->
-> -	phc->index = index;
-> -	phc->lan966x = lan966x;
-> -
->  	return 0;
->  }
->
-> @@ -1043,16 +1042,16 @@ int lan966x_ptp_init(struct lan966x *lan966x)
->  	if (!lan966x->ptp)
->  		return 0;
->
-> +	spin_lock_init(&lan966x->ptp_clock_lock);
-> +	spin_lock_init(&lan966x->ptp_ts_id_lock);
-> +	mutex_init(&lan966x->ptp_lock);
-
-[Severity: High]
-Is the same lan966x_ptp_gettime64() NULL dereference still reachable
-through the netdev path? lan966x_probe() sets lan966x->ptp = 1, registers
-the port netdevs through lan966x_probe_port()->register_netdev(), and only
-then calls lan966x_ptp_init().
-
-In that interval a port can be brought up and SIOCSHWTSTAMP issued.
-lan966x_ptp_hwtstamp_set() sets port->ptp_rx_cmd = true and calls
-mutex_lock(&lan966x->ptp_lock) before mutex_init() has run.
-
-A frame received in register-extraction mode then goes through
-lan966x_xtr_irq_handler()->lan966x_ptp_rxtstamp(), which only checks
-lan966x->ptp and ptp_rx_cmd:
-
-	phc = &lan966x->phc[LAN966X_PHC_PORT];
-	lan966x_ptp_gettime64(&phc->info, &ts);
-
-With phc->lan966x still NULL, wouldn't
-spin_lock_irqsave(&lan966x->ptp_clock_lock) fault the same way as in the
-trace in the commit message?
-
-The TX side looks similar. With HWTSTAMP_TX_ON, a timestamped PTP frame
-goes through
-lan966x_port_xmit()->lan966x_ptp_txtstamp_request()->lan966x_ptp_txtstamp_old_release().
-That function walks port->tx_skbs with skb_queue_walk_safe(). Since
-skb_queue_head_init() for tx_skbs only runs at the end of
-lan966x_ptp_init(), head->next would be NULL.
-
-lan966x_ptp_init() still runs after the netdevs are visible. Should the
-PTP software state be set up before register_netdev() instead?
-
-> +
->  	for (i = 0; i < LAN966X_PHC_COUNT; ++i) {
->  		err = lan966x_ptp_phc_init(lan966x, i, &lan966x_ptp_clock_info);
-
-[Severity: High]
-This loop sets up and registers each PHC in one pass. Once phc[0] is
-registered, phc[1] and phc[2] are still zeroed from the devm allocation.
-phc[1].info.pin_config stays NULL until iteration i=1 runs.
-
-lan966x_ptp_verify() checks every sibling PHC:
-
-	for (i = 0; i < LAN966X_PHC_COUNT; ++i) {
-		info = &lan966x->phc[i].info;
-		...
-		if (info->pin_config[pin].func == PTP_PF_PEROUT ||
-		    info->pin_config[pin].func == PTP_PF_EXTTS)
-			return -1;
-	}
-
-What happens if PTP_PIN_SETFUNC with func=PTP_PF_PEROUT or PTP_PF_EXTTS
-is issued on /dev/ptp0 in that window? The call goes through
-ptp_pin_setfunc()->ptp_set_pinfunc()->info->verify()->lan966x_ptp_verify().
-With phc[0].lan966x now valid, it reaches i=1 and reads pin_config[pin]
-through a NULL pointer.
-
-The reproducer window in the commit message would hit this if
-PIN_SETFUNC replaced clock_gettime(). Could info, pins, index and lan966x
-be set up for all LAN966X_PHC_COUNT PHCs first, and the PHCs then
-registered in a separate loop?
-
->  		if (err)
->  			return err;
-
-[Severity: High]
-This isn't a bug introduced by this patch, but if ptp_clock_register()
-fails for i=1 or i=2, this returns without unregistering
-phc[0..i-1].clock.
-
-lan966x_probe() then does goto cleanup_fdb, which skips the cleanup_ptp
-label, so lan966x_ptp_deinit() never runs. When probe fails, devres frees
-struct lan966x, and phc[].info lives inside it.
-
-Can the leftover /dev/ptpN then call into the lan966x callbacks with
-ptp->info pointing into freed memory, and do MMIO through stale
-lan966x->regs[]?
-
-lan966x_ptp_deinit() can't serve as the unwind as written either. It
-calls ptp_clock_unregister() on every entry, including an ERR_PTR one.
-
->  	}
->
-> -	spin_lock_init(&lan966x->ptp_clock_lock);
-> -	spin_lock_init(&lan966x->ptp_ts_id_lock);
-> -	mutex_init(&lan966x->ptp_lock);
-> -
->  	/* Disable master counters */
->  	lan_wr(PTP_DOM_CFG_ENA_SET(0), lan966x, PTP_DOM_CFG);
-
-[Severity: Medium]
-With this patch, adjfine, settime and adjtime on a registered PHC really
-program PTP_DOM_CFG, PTP_CLK_PER_CFG and PTP_PIN_CFG during probe. The
-time-of-day setup that follows still runs after all three clocks are
-registered, and it doesn't take ptp_clock_lock. It writes ENA=0, sets
-CLKCFG_DIS, writes the nominal increment into PTP_CLK_PER_CFG for every
-domain, clears CLKCFG_DIS, and finally does:
-
-	lan_wr(PTP_DOM_CFG_ENA_SET(0x7), lan966x, PTP_DOM_CFG);
-
-Would a frequency set through adjfine on /dev/ptp0 in this window be
-overwritten by the nominal value? The PTP core would still hold the
-user's value in dialed_frequency.
-
-lan966x_ptp_adjfine() also does a lan_rmw() of PTP_DOM_CFG under
-ptp_clock_lock. Suppose that read sees ENA=0 after the first write here,
-and its write-back lands after the ENA_SET(0x7) write. Can that leave all
-three master counters stopped, with nothing to start them again?
-
-sparx5_ptp_init() programs the hardware before it registers the clocks.
-Could lan966x use the same order?
-
-[Severity: High]
-This is a pre-existing issue and not one introduced by this patch, but
-the sparx5 driver has the same ordering. In
-drivers/net/ethernet/microchip/sparx5/sparx5_ptp.c,
-sparx5_ptp_phc_init() does:
-
-	phc->info = *clock_info;
-	phc->clock = ptp_clock_register(&phc->info, sparx5->dev);
-	if (IS_ERR(phc->clock))
-		return PTR_ERR(phc->clock);
-
-	phc->index = index;
-	phc->sparx5 = sparx5;
-
-sparx5_ptp_init() runs spin_lock_init(&sparx5->ptp_clock_lock),
-spin_lock_init(&sparx5->ptp_ts_id_lock) and mutex_init(&sparx5->ptp_lock)
-only after the registration loop.
-
-sparx5_ptp_settime64() takes sparx5 = phc->sparx5, reads
-sparx5->data->consts and then takes sparx5->ptp_clock_lock. Could a
-clock_gettime() or clock_settime() on a new sparx5 /dev/ptpN in that
-window hit the same NULL dereference? If so, should sparx5 get the same
-fix?
+   /*
+    * cpuset_update_tasks_cpumask() will be called for tasks in cs
+    * if cs->effective_cpus changes. We should also call
+    * cpuset_update_tasks_cpumask() again for tasks in the parent
+    * cpuset if the parent's effective_cpus changes.
+    */
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/D896ED83-6D04-406F-A51A-3073B7FF0504%40stu.pku.edu.cn
+Best regards
+Ridong
+
