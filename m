@@ -1,55 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797067819;
-	b=QkUiAZVm0J4v372Bd23Ce45uoj2skahqPWU5R0S2h2hAVuikq5Nl6vyJAHZbFCsHKYrb
-	 xVjB/Bq8JlSl+7UD6yTFwvGUtFpirXus70JW/ScRgMkcMRBOCHSSHfCZ0jqizs/mUrZXg
-	 2pvjbn1kQcIkh3hth/+YQf+fFRXBc7I5G2CpXlE/43j3AewrBEKqEYDgcKReJv8/3bgNw
-	 WW0nq2z8g+HLMfaBwNDlYDtDa/RyyROhi8iTYV08gCOv9f+wZEz3WLX3ebzufi31hv4uW
-	 e5MCv4OZcXG7Pt+7RX/YadpLZXosktUSKd+ph9VIxJ+XXR9ey+G4azs37pfU97ajnMQ==
+	t=1797067824;
+	b=mbP4v2ZDefv3HfBJ/kcAprqPbBlIx9Oy0l5lWn9AXWdt0WtRNb38VdN9ZiKS1VxDeLsg
+	 ZtNnlaqM0KLjxe4vutVDe84ZK3Z80hWjBx4/DDhhRw7rJ81gVEHS6GOAuHDidqBGA6cE2
+	 HuqLs9g+5yX6Khs2UF1u+NICNiNyRGCBVxdCqILN2jwA7UEQ9riFJPSRTjhNFWIJeYM+8
+	 6uV0wq2ibZEWTa5WOqvUTZ0riajF6zkr5seA0yR0X6X+Eb0Hfz1/ZYql4fDz2qPFMHu+d
+	 jERSyku2athh5q21Td2bLKIE/J9xlIn8fWMDL7VPwLtprwGSylxUxkGvyp1Fe/W+KDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067819;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067824;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=fPen86Nb7U/NVGxDbzy/HaVjr9I9Vbg5izroMgD0MJ0=;
-	b=H49gW/IUxr77hJT52IukMpfZKYN0+7pB2Rqt2xZghROQGBRmzH6sZWG8i/IUF+B32IaY
-	 hsc0CEbDMWxl2u3X1vVfNcJpqTP6yo2bSitY36noXrl4IgCoLiGblXoM8WEJPmvnhB2XN
-	 iGxlWXTJMXWPtwaGLBY/E+a/dCMEcYCKLcV62p5drPG41co0jq2jA5b/x2GlgehNU9MN1
-	 c8bVTAkyweet+KVbgv6lrPsllxbDxDHTjwesv39KaI4swP2HuAsR2fyIbUj4byBn9zSPj
-	 h4gA53xx6ol0V6FQOyu5Xvmp3wr8or+YvNNbwp0lfqEdFMQUSfb5yMRwcCGGrWWQmjA==
+	bh=SLhMuqAuaiRsoGDTDzNEDLPuW4VRbhi/IDCnJ0SY7YU=;
+	b=OifnvPOHuv/BE8DynA0C0Pers9OEl479g4DlPJJZkcqsjHndEAarin9FKJ4der0tTKZn
+	 q9OaeGiddQXzRiKanQh5zrY5aCiWBPlZcSTGdmXHuhGyJvI71nvmLeCa6ITlzThidct2c
+	 5llE0e+aX8FWgfha29PFnfugO5aZEgNjV00a4t9hjovt11GPWiBqEu/ykKWT41M2MQ9RH
+	 JSYCfb3MZFPvaOuAhfl2hAwKQYIoYpJtgqwIl1nureGw2S8HZHYUvMl0IiQeQc+Y8UHZ2
+	 G4Wv7Ja6RGZWiJb8YrrZp8f9D570/q7nKS3EGTq8ycmXMETFWFE04TA7BCT+zBz4Exg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="c/N/802L";
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=dpO4gZgi;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23FA0606A31A;
-	Sat, 12 Dec 2026 09:30:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23FA0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB059606A325;
+	Sat, 12 Dec 2026 09:30:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB059606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=c/N/802L
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=dpO4gZgi
 Received: from PKU.. (unknown [223.104.3.225])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad95cf1;
-	Sat, 12 Dec 2026 17:30:13 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad96995;
+	Sat, 12 Dec 2026 17:30:20 +0800 (GMT+08:00)
 From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>
+To: George Cherian <gcherian@marvell.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
 Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
 	Hao Jiang <haojiang@stu.pku.edu.cn>,
-	linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
+	linux-crypto@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] ASoC: q6routing: unregister component before kfree
-Date: Sat, 12 Dec 2026 17:30:12 +0800
-Message-Id: <20261212093012.2753865-1-haojiang@stu.pku.edu.cn>
+Subject: [PATCH] crypto: cavium/cpt: unregister algorithms before freeing queues
+Date: Sat, 12 Dec 2026 17:30:19 +0800
+Message-Id: <20261212093019.2753885-1-haojiang@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -61,96 +58,80 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26996b18903a1kunmcae83962111210
+X-HM-Tid: 0aa26996cd3503a1kunm544abca9111266
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTR8ZVh0YTBhNHhhDSEpCQlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGUhMVhhKS09LQ0xKGB1MTVYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSktPVUhVSUlOWVdZFhoPEhUdFFlBWU9LSFVKS0hKT0
 	hMVUpLS1VKQktLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=c/N/802LWb8UadLmf/dApVwtCB1Aj7frqH5HH2UiaIR+wCk1iuPjSlQiKN+CRQo5LYuDsXCiOOd3B8MRpwSp0bewSOGM7D2ZGLOLlKM8exbwwxXchrK5M2bVTX1n9gHW0O1/4sNaP56zEjDRhHqVg0HLUm1imNndL8K5KRACGAI=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=fPen86Nb7U/NVGxDbzy/HaVjr9I9Vbg5izroMgD0MJ0=;
+	b=dpO4gZgijB0f2yIUc5F/PDR43GlI16WoVacXgsYcmpRk55WlEW9YHrDS0pEEWHA+yW/2FrvV9NqqXo+XasdwYBt91BDz0YvnbDFzQ1ccZE2TvyhVRHpzWwx10h++8heK/4vqHFQ7OvkShYSs7sYGYoOCtRlDnfacBdYaaTJ4Ycg=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=SLhMuqAuaiRsoGDTDzNEDLPuW4VRbhi/IDCnJ0SY7YU=;
 	h=date:mime-version:subject:message-id:from;
 
-q6pcm_routing_remove() frees routing_data while the ASoC component that
-the same driver registered in probe() is still registered.  probe() ends
-with dev_set_drvdata(dev, routing_data) and
-devm_snd_soc_register_component(), so the component is only removed by
-the devres action after remove() returns.  During the window between
-kfree(routing_data) and devres_release_all() the component is still part
-of the card, so a PCM backed by it can be opened and a hw_params request
-is dispatched to routing_hw_params(), which does
-mutex_lock(&data->lock) on the freed routing_data.  The drvdata still
-points at the freed object, so the lookup succeeds and the mutex is
-taken on freed memory.
+cptvf_remove() frees the pending and command queues of the VF with
+cptvf_sw_cleanup() before cvm_crypto_exit() unregisters the cavium
+skciphers.  The algorithms are registered globally when the fourth VF is
+probed, so they stay reachable through crypto_alloc_skcipher() until the
+end of cptvf_remove().  A request that resolves to cvm_encrypt() after
+cptvf_sw_cleanup() has run enters cptvf_do_request() ->
+process_request() -> get_free_pending_entry(), which reads
+pending_entry->busy from the freed pending queue.  The window is only a
+few instructions wide, which is why this is not seen in normal operation.
 
-A KASAN report from that path is included below.  The failure was
-reproduced on Linux 7.4-rc6 (292ac9b693fa) with the unmodified q6routing
-module on a stub platform device and a minimal ASoC card that lets the
-ALSA core dispatch hw_params for the component through
-snd_soc_pcm_component_hw_params(); the stack below is that naturally
-dispatched path, not a direct call to the callback.  The same report is
-produced on current mainline (07aa4b02beee), where q6routing.c is
-byte-identical to 7.4-rc6.
+A KASAN report obtained on Linux 7.4-rc6 (292ac9b693fa) is included below.
 
-Unregister the component before freeing the routing data: call
-snd_soc_unregister_component(&pdev->dev) before kfree(routing_data).
-That is the in-tree wrapper for
-snd_soc_unregister_component_by_driver(dev, NULL); it removes the
-component from the card and unbinds it from its rtd, so hw_params can no
-longer be dispatched to routing_hw_params().  The devres action
-installed by devm_snd_soc_register_component() still runs later, finds
-no component for the device and becomes a no-op, so the component is not
-unregistered twice.  The probe failure path needs no change because no
-component is registered there.
+Unregister the algorithms before the queues are freed.  cvm_crypto_exit()
+does not depend on the queues, cannot fail, and only updates the global
+crypto registry and dev_handle, so moving the call across
+cptvf_sw_cleanup() changes the ordering without adding a failure path or
+new locking.  Once it has run, a new crypto_alloc_skcipher() lookup can no
+longer select the cavium implementation, so cvm_encrypt() cannot reach the
+freed queues.
 
-Fixes: 791940779d65 ("ASoC: qdsp6: q6routing: remove component framework related code")
+Fixes: c694b233295b ("crypto: cavium - Add the Virtual Function driver for CPT")
 Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 ---
-Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y and
-CONFIG_DEBUG_SHIRQ=y.  Without this change the KASAN report below appears
-in 3 of 3 runs on 7.4-rc6 and in 2 of 2 runs on current mainline
-(07aa4b02beee); with this change the same unbind and PCM hw_params
-sequence produces no KASAN report in 2 of 2 runs, and the component is
-no longer reachable from the card while the window is open.  A
-reproducer is available privately on request.
+Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
+(07aa4b02beee), with CONFIG_KASAN=y and a software PCI environment built
+from stub modules (the VF driver needs four VFs, MSI-X and a PF mailbox).
+Without the patch the KASAN use-after-free reproduces in 3/3 runs on
+7.4-rc6 and in 1/1 run on mainline; with the patch applied it does not
+appear in 2/2 runs with the same test setup, and the lookup inside the
+window falls back to the generic cbc-aes-lib implementation.  The module
+under test was the unmodified tree build in the unpatched runs.
+A reproducer is available privately on request.
 
-Frames marked [test_env] in the reports below are from the test helper
-module that models the missing hardware; they are not part of the driver
-under test.
+Note that the reorder only takes effect when the removal drives
+dev_handle.dev_count to zero, i.e. it is the last bound VF; removing a VF
+while other VFs stay bound is a separate teardown path that this patch
+does not change.
 
-[    8.269679] ==================================================================
-[    8.269685] BUG: KASAN: use-after-free in __mutex_lock+0xff/0x1510
-[    8.269703] Read of size 8 at addr ffff88800d076438 by task trigger/89
-[    8.269760] Call Trace:
-[    8.269766]  <TASK>
-[    8.269772]  dump_stack_lvl+0x68/0xa0
-[    8.269787]  print_report+0xcb/0x5f0
-[    8.269846]  kasan_report+0xca/0x100
-[    8.269885]  __mutex_lock+0xff/0x1510
-[    8.270229]  routing_hw_params+0xb0/0x1f0 [q6routing]
-[    8.270349]  snd_soc_pcm_component_hw_params+0x75/0x110
-[    8.270370]  __soc_pcm_hw_params+0x5d3/0x600
-[    8.270470]  soc_pcm_hw_params+0x46/0x70
-[    8.270484]  snd_pcm_hw_params+0x418/0x9c0
-[    8.270518]  do_hw_params+0x30f/0x430 [test_env]
-[    8.270646]  trigger_fn+0x65/0xc0 [test_env]
-[    8.270807]  </TASK>
+[   10.321722] BUG: KASAN: use-after-free in process_request+0x7d4/0xe70 [cptvf]
+[   10.321748] Read of size 1 at addr ffff88800c3a0000 by task repro/83
+[   10.321773] CPU: 0 UID: 0 PID: 83 Comm: repro Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
+[   10.321806] Call Trace:
+[   10.321954]  process_request+0x7d4/0xe70 [cptvf]
+[   10.322093]  cvm_encrypt+0x255/0x280 [cptvf]
 
- sound/soc/qcom/qdsp6/q6routing.c | 1 +
- 1 file changed, 1 insertion(+)
-diff --git a/sound/soc/qcom/qdsp6/q6routing.c b/sound/soc/qcom/qdsp6/q6routing.c
-index ea51120..372d0b9 100644
---- a/sound/soc/qcom/qdsp6/q6routing.c
-+++ b/sound/soc/qcom/qdsp6/q6routing.c
-@@ -1235,6 +1235,7 @@ static int q6pcm_routing_probe(struct platform_device *pdev)
- 
- static void q6pcm_routing_remove(struct platform_device *pdev)
- {
-+	snd_soc_unregister_component(&pdev->dev);
- 	kfree(routing_data);
- 	routing_data = NULL;
+ drivers/crypto/cavium/cpt/cptvf_main.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/drivers/crypto/cavium/cpt/cptvf_main.c b/drivers/crypto/cavium/cpt/cptvf_main.c
+--- a/drivers/crypto/cavium/cpt/cptvf_main.c
++++ b/drivers/crypto/cavium/cpt/cptvf_main.c
+@@ -820,11 +820,11 @@
+ 		free_irq(pci_irq_vector(pdev, CPT_VF_INT_VEC_E_DONE), cptvf);
+ 		free_irq(pci_irq_vector(pdev, CPT_VF_INT_VEC_E_MISC), cptvf);
+ 		pci_free_irq_vectors(cptvf->pdev);
++		cvm_crypto_exit();
+ 		cptvf_sw_cleanup(cptvf);
+ 		pci_set_drvdata(pdev, NULL);
+ 		pci_release_regions(pdev);
+ 		pci_disable_device(pdev);
+-		cvm_crypto_exit();
+ 	}
  }
+ 
 -- 
-2.34.1
+2.43.0
