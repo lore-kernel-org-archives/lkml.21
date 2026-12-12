@@ -1,52 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797060851;
-	b=dW8AJUD3gr08Hj+O2AhNzwiOPXHSpL1cuYUpdMnMWKRJMKHO7Wj7GpJaj8J2Gv2mdRhT
-	 GxWjLMS846jZGBnsl2p+FlxCku/23AH6EGb/uNQHGGB09nD/cXZ5lgMw7cV2pgwUYK81K
-	 qJLcUxaTe0xKNzsMo03NCJ192Te+/VauTdtJBC+B4Am4jcp5h4u5wGxhnMQqQU6KNM/Pa
-	 lWqQQTaZybrqRgmM5g+gbeHeu3rAB5lvK9MGBS/sppPQTZnGKQORAFS8XHLOfsYvCXsWo
-	 /LJzGuroA5pp8NWcq9A2nIALhJ3QH+8+eTpJI9Fjz7U8rd9HG+D01ky3wRyUSl3gf3g==
+	b=2zN2H3GK3wvGAxwK7or8gw77lCa4iLlDq85MzV1sqmisoWMGuj0tQlZSOg4TuJOYafJe
+	 0nldXTrQ7TYMN9cDKTEmVnuM+ePpeTUTSV4wRO2tEsyT9ajH1Vrp6vs52fpStEGhdpw7u
+	 WdRR4jPGTOK2I3KsNYCuHnOWzxc6dnd01i3DEedwju7QKkZbto+xb3rAGsA6+dIQkO3OK
+	 ma19oiwYmPBslpmz7lfldTZYJT7w3Z6LKDExsLjeYdZf7l8zSQ5eJgFC2zc7REzeUu5BS
+	 vXFj8tlm/SFeVMJ2Gc2sxD6Ixw9NtlKh3ncdhuMdaOAtLzMPpvSuAIuQZM3A3/TDAcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797060851;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=sjHJRj97C7AZ+LbTquBoUqDaH8Y4zQZbzLHTvxW7wjk=;
-	b=qsYilSn1oZsEGkftsaZsX6EXhVcECLo12P93e6BlmB53GCeScYdPF2G9vqTVSITCGqXi
-	 c4z3/px5sHdvK4hyO2HkCDYuT9Y6zgWQMeSFKWeLFtBzExcWlkUNRd7J9iOFd9Ygq0M8i
-	 ztMbufbJVWjWg4YdwWeINAEef0+N+etlLx1ZWPuBrrFiJ7WxpmR7f409y6aVx5dss+GyO
-	 9xaBvx8pAu5FN+PAXw6Eg7zM1Bx5Qt9SLVhQx2yOvKOY60SI6DZp6/JnTAViKrbUaN/Ku
-	 d4mvV5t5eG/1B/Cg1aMz9J4j/d6T3c8aewyMowmK1Qp6UlYCPmG32VuFtND02Nh1OQg==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Subject:From:To:Cc:Date:Message-ID;
+	bh=zx/OMwhK3dElqoSIvCuVgH9q35A4iNSPd8oYEXrsMhA=;
+	b=u7y6bhFOY4OwgqtRYGWz6AwUAtsmFT3Sd7GUCGujtrPK1MvhU6otH+8GSlwsTuwtHG9F
+	 3punxiHdZVxjfUcc8cnb6CKpzY/+3P903Vyn2lBdFUCjyutyN5omKv2IRDqZ72ZavWN9J
+	 zv8tA3h2NCOzq9lDJy4l4ma5i4t15LBzvYX7bP3QIIrZMV2PV1mm/8b9U+a9qI274QCvm
+	 +xrk4FCqPy+qFNuIzaPouSaO6gY6zYSlzqBXcK71PBNRww6G1bv6K3zqDbKEubNGkUbHc
+	 WJKd1Qek805dA674QfMe5nolx4DoG2ThdYvyjgQpJq6sm7FpggPbsf0lVrkauBOQWHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bbtig+FS;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hVT1Hz1g;
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05530606A31A;
-	Sat, 12 Dec 2026 07:34:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05530606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96F46606A325
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 07:34:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96F46606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bbtig+FS
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ac37bb9;
-	Sat, 12 Dec 2026 15:34:05 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: linux-wireless@vger.kernel.org
-Cc: Kees Cook <kees@kernel.org>,
-	Solomon Peachy <pizza@shaftnet.org>,
-	"John W. Linville" <linville@tuxdriver.com>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] wifi: cw1200: allocate debug counters before starting BH
-Date: Sat, 12 Dec 2026 15:34:03 +0800
-Message-ID: <20261212073404.3131033-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hVT1Hz1g
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cc4aa18f9afso835991a12.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 23:34:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797060850; x=1797665650; darn=vger.kernel.org;
+        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zx/OMwhK3dElqoSIvCuVgH9q35A4iNSPd8oYEXrsMhA=;
+        b=hVT1Hz1gDD5xo8ViXp/cFX2NWbsTU6EMZDyAAOlRYw1fbjguJ76dXls3A1/feqWL0p
+         NuzdHKNBpBhqgMXQoKVE8XR8EMyqq2OJmIcBkNZ2Nbc+AErQfVejSRGB+CrxFeer3uP1
+         nfgChMxZLVdMQ5KBt7JZ2bI31NgtwXGnWtIhn/PMxCkBCkmilEdCukVBdGEtHFuqsOaJ
+         tL1QBsiEPMjRUnS2mx1hd/Ckj4gj+35G5ZZXJH4Nk8rz7HyrW3xaen+XglOI4iCuqLM3
+         nqhrSImZoSDaTeD2jdmFnwdUUEROfKYnZxMpDpdu2gaKc0MUufylEeKiQHwO0x0kb7JC
+         OL6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797060850; x=1797665650;
+        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zx/OMwhK3dElqoSIvCuVgH9q35A4iNSPd8oYEXrsMhA=;
+        b=kPif6xbptnk+ceSEKt/AafsGAI7krqFbVKieuwr+yPtyuJV8NGMy8RWPRGfDghFg8s
+         QmFgHURpjtRGDK8nYz+wNwnEiYssNmFIB5fPkwo/k22f9Fd3hAg1JWmlAm0ahTXK77c+
+         4Uud+n3yHmHaZSIKSbftglNRfPKfeAH8ZHr1GSmcpPJgpRxLUvgaMxZo3E3TdCO8wZsB
+         h5Dc6zayB8lCd3uyIUWTBAkcxoW9p0xifRqPUYGGDhrR0gqzxZ7fTEL/JEQm3cm1lLsf
+         3TowZwh8xnUH13hYwHGH8iql70Z3sIOFGmlyZPKpcvKvpEE2PXdFt7+ik3abKPDKbEfI
+         XVAg==
+X-Forwarded-Encrypted: i=1; AL+hErHNXFtofohCDzpfOnYcWzp8PE9H3L8jUd2lUM4FdDofkGNafnLXe/tbzUfwh9gY7Gzx4snJ4U5BOF1yTs0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHKakB7UJjgWs3X0ZhnEkq/iahulx96txBUtdNzxGIDPMRrSFML
+	BY0RplWzbavnAt8CMdq1Jyu9305V35wK0SEsIc0zOS//aUBwx6QIuR/4
+X-Gm-Gg: AZFdTZfXxGGqVrT8sGcSj8oawZWi4ebOMQ5j6YPZHirwEejPBnk9i5ryWssPqGM6MgN
+	O2hRu8tweN7Wdna4Gpld0kHV+4p6jPgSJQ1c0yHGypMEVsvAC7N2NKzYGu/XMdwpLiKP3szl+Hx
+	PoSZs43eWx5Q6qOzDNdRUF3//aTcpkbpMhgJE2DR02XhvGKJasZG2nO/ihzgxBNMw7c48U9FOpL
+	VgDAbg5W2u72uSZIYrsJCpZecWSTTzHhM23pPf9W18MVWK0mq+mHOZKdbTrPNN+szgOr6JC2itC
+	lCcr28uPkeAX/J7TltONB+Apd+/XEvncxYbs28fvPRRbwiVL+Qtn+SNl0hAdMMbZv7p1nHUnhFB
+	tIQhaDltlXroQR6UDbEeITiQ0tnHalBWYl19iA3euolhdkOpG0w3lI4db56rpJuBzOLZ5jgW+tJ
+	C6tvTBmmchN9aMB0b3qqfm2OjbGsLP6OmnMVOwv8lsa1BKSDmBcKp7wEIQdM4H8C3ABK3hH8CPy
+	fBG71l2RXaLbjYyz/WqQqYWZmW3Z5VFRirMrlraBdcO47kUTuooFAT0zaFkd9HOuju49pzOurhj
+	9X5/Jq4kXqmIRBw5vOIJXvEiDPDYiuP7nKfzRsP4HJv5bWLOvPNu+Fju9X8kNw==
+X-Received: by 2002:a17:90b:48c7:b0:3b3:b0f4:1bed with SMTP id 98e67ed59e1d1-3b8e9fc08bcmr93421a91.19.1797060849866;
+        Fri, 11 Dec 2026 23:34:09 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf08f1f9sm7294708a91.14.2026.12.11.23.34.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 23:34:09 -0800 (PST)
+Subject: [PATCH iwl-net v3] i40e: report 1000BASE_T_OPTICAL PHYs as 1000baseT
+ copper ports
+From: Alex Guo <alexguo1023@gmail.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>
+Cc: Jesse Brandeburg <jbrandeb@kernel.org>, intel-wired-lan@lists.osuosl.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sat, 12 Dec 2026 07:34:03 +0000
+Message-ID: <179706084372.2541082.1987419293392896213@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,139 +95,84 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2692c60ff03a1kunm3cf2550d10b8b4
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDS0JOVksfGEhCS00dS0JISFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=bbtig+FSpv2nAmkaEjU/fohbcHr7Qi5xKjh2BPblkKOWLG5JuLZQc8hJ2AqkE20Medqp8J5v7OjL6TOsHHpFowZwniAqTguZyAQrEKuXtkIQXlLmw3FI8XQgiI5mcmXtvddi5TWZSF1ns/QEGuXSS/XslZNJvnpnXVOTlzridCM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=sjHJRj97C7AZ+LbTquBoUqDaH8Y4zQZbzLHTvxW7wjk=;
-	h=date:mime-version:subject:message-id:from;
 
-cw1200_core_probe() starts the BH workqueue at main.c:556, and
-priv->debug is only allocated much later, in cw1200_debug_init() at
-:443; cw1200_core_probe() calls cw1200_register_common() at :581.
-The BH thread runs for that whole span and consumes WSM messages:
-wsm_handle_rx() hands WSM_MULTI_TX_CONFIRM to wsm_multi_tx_confirm(),
-which calls cw1200_debug_txed_multi() without any check (wsm.c:393,
-then debug.h:46).  Unlike the TX and RX data paths, that function has
-no priv->mode test.  priv comes from ieee80211_alloc_hw() and is
-zeroed, so priv->debug is NULL and the counter increment writes to
-offset 0x18, the offset of tx_multi.
+I40E_PHY_TYPE_1000BASE_T_OPTICAL (a 1000BASE-T copper SFP module) is
+handled inconsistently:
 
-The window stays open while a WSM command is in flight: the BH RX path
-releases one TX buffer for a confirm (bh.c:319-321), and WARNs and drops
-the message when none is accounted for, so a confirm only reaches
-wsm_multi_tx_confirm() while the probe-time MIB writes at :576 and :579
-still hold a buffer.
+- i40e_get_settings_link_up() reports it as 1000baseT_Full, but the
+  result is then intersected with i40e_phy_type_to_ethtool(), which
+  lists I40E_CAP_PHY_TYPE_1000BASE_T_OPTICAL under 1000baseX_Full with
+  the SX/LX fibre types. The intersection drops 1000baseT_Full, so with
+  link up the port reports no 1G link mode at all and
+  i40e_set_link_ksettings() rejects 1G advertising or forced speed.
 
-From an unmodified cw1200_core on a KASAN kernel:
+- i40e_get_media_type() has no case for this PHY type and returns
+  I40E_MEDIA_TYPE_UNKNOWN, so the port is reported as PORT_OTHER without
+  the TP mode, and i40e_set_link_ksettings() refuses changes with
+  -EOPNOTSUPP while the link is up.
 
-  BUG: KASAN: null-ptr-deref in wsm_handle_rx+0x72c/0x1400 [cw1200_core]
-  Read of size 4 at addr 0000000000000018 by task kworker/0:1H/59
-  Workqueue: cw1200_bh cw1200_bh_work [cw1200_core]
-  Call Trace:
-    <TASK>
-    wsm_handle_rx+0x72c/0x1400 [cw1200_core]
-    cw1200_bh_rx_helper+0x24c/0x330 [cw1200_core]
-    cw1200_bh.isra.0+0x101a/0x1160 [cw1200_core]
-    process_one_work+0x59e/0xd00
-    worker_thread+0x30f/0x5b0
-    kthread+0x1dc/0x220
-    ret_from_fork+0x3ca/0x530
-    </TASK>
+Report the PHY type as 1000baseT_Full in i40e_phy_type_to_ethtool(), as
+i40e_get_settings_link_up() already does, and map it to
+I40E_MEDIA_TYPE_BASET like I40E_PHY_TYPE_1000BASE_T.
 
-Without KASAN the same write faults at NULL + 0x18 and oopses the BH
-worker.
-
-Allocate the counters in cw1200_init_common(), before
-cw1200_register_bh(), so they exist before any callback can run, and
-release them from cw1200_free_common(). cw1200_debug_init() now only
-creates the debugfs files, and its allocation failure, whose return
-value the caller ignored, goes away with the allocation.  The
-failure path releases wsm_cmd_buf and the other resources already
-initialized.
-
-Fixes: a910e4a94f69 ("cw1200: add driver for the ST-E CW1100 & CW1200 WLAN chipsets")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Fixes: 48becae60f7e ("i40e: Recognize 1000Base_T_Optical phy type when link is up")
+Fixes: 1eaae5198e0d ("i40e: convert i40e_phy_type_to_ethtool to new API")
+Signed-off-by: Alex Guo <alexguo1023@gmail.com>
 ---
- drivers/net/wireless/st/cw1200/debug.c |  7 +++----
- drivers/net/wireless/st/cw1200/main.c  | 14 ++++++++++++++
- 2 files changed, 17 insertions(+), 4 deletions(-)
 
-Tested on a v7.3 kernel with KASAN and lockdep, cw1200_core built out of
-tree from unmodified v7.3 sources and probed through a stub hwbus module
-(the driver itself is not modified).  The stub fabricates a cut-1.0 part
-(CONFIG register, DPLL readback, AHB CUT-ID) and a firmware download area,
-and it deliberately never answers the two probe MIB commands at main.c:576
-and :579, so the probe thread sits in the command wait until
-WSM_CMD_TIMEOUT (2 s); the WSM_MULTI_TX_CONFIRM frame (0x041E, count 1) is
-injected 20 ms after the frame leaves the host and the stub pokes the IRQ
-line: 3/3 runs reported the KASAN null-ptr-deref above in wsm_handle_rx.
-With this patch applied to the same sources and the same stub: 0/1
-reports, the stub's read-side marker shows the confirm was consumed, and
-probe returned 0.  Both builds are warning-free with W=0 and W=1;
-checkpatch --strict is clean apart from the missing Signed-off-by.  The
-patch applies cleanly against master b3b75d4f18c4.
+    Changes in v3:
+    - Also map I40E_CAP_PHY_TYPE_1000BASE_T_OPTICAL to 1000baseT_Full in
+      i40e_phy_type_to_ethtool(). Otherwise the link-up 1000baseT_Full is
+      dropped by the intersection with the capability masks (Tony Nguyen,
+      Sashiko review). Add a second Fixes tag for the commit that moved it
+      to 1000baseX_Full.
+    - Reword the subject and commit message for the wider change.
+    - On autoneg (Sashiko review): with media type BASET this PHY type can
+      disable autoneg, as I40E_PHY_TYPE_1000BASE_T already can. That is
+      intended, since both are 1000BASE-T copper.
+    - v2: https://lore.kernel.org/r/179696485370.2234001.6506571797373415653@gmail.com
+    - v1: https://lore.kernel.org/r/179682504540.1751088.2207882516178221625@gmail.com
 
-A reproducer is available privately on request.
+ drivers/net/ethernet/intel/i40e/i40e_common.c  | 1 +
+ drivers/net/ethernet/intel/i40e/i40e_ethtool.c | 6 +++---
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/wireless/st/cw1200/debug.c b/drivers/net/wireless/st/cw1200/debug.c
-index 7dad6d3ba239..cdeb3dd16725 100644
---- a/drivers/net/wireless/st/cw1200/debug.c
-+++ b/drivers/net/wireless/st/cw1200/debug.c
-@@ -359,11 +359,10 @@ static const struct file_operations fops_wsm_dumps = {
- 
- int cw1200_debug_init(struct cw1200_common *priv)
- {
--	int ret = -ENOMEM;
--	struct cw1200_debug_priv *d = kzalloc_obj(struct cw1200_debug_priv);
--	priv->debug = d;
-+	struct cw1200_debug_priv *d = priv->debug;
-+
- 	if (!d)
--		return ret;
-+		return -ENOMEM;
- 
- 	d->debugfs_phy = debugfs_create_dir("cw1200",
- 					    priv->hw->wiphy->debugfsdir);
-diff --git a/drivers/net/wireless/st/cw1200/main.c b/drivers/net/wireless/st/cw1200/main.c
-index 5d569eeb353f..c058e89a2db6 100644
---- a/drivers/net/wireless/st/cw1200/main.c
-+++ b/drivers/net/wireless/st/cw1200/main.c
-@@ -413,6 +413,17 @@ static struct ieee80211_hw *cw1200_init_common(const u8 *macaddr,
- 	priv->wsm_cmd.done = 1;
- 	tx_policy_init(priv);
- 
-+	priv->debug = kzalloc_obj(struct cw1200_debug_priv);
-+	if (!priv->debug) {
-+		wsm_buf_deinit(&priv->wsm_cmd_buf);
-+		destroy_workqueue(priv->workqueue);
-+		for (i = 0; i < 4; ++i)
-+			cw1200_queue_deinit(&priv->tx_queue[i]);
-+		cw1200_queue_stats_deinit(&priv->tx_queue_stats);
-+		ieee80211_free_hw(hw);
-+		return NULL;
-+	}
-+
- 	return hw;
- }
- 
-@@ -448,6 +459,9 @@ static int cw1200_register_common(struct ieee80211_hw *dev)
- 
- static void cw1200_free_common(struct ieee80211_hw *dev)
- {
-+	struct cw1200_common *priv = dev->priv;
-+
-+	cw1200_debug_release(priv);
- 	ieee80211_free_hw(dev);
- }
- 
+diff --git a/drivers/net/ethernet/intel/i40e/i40e_common.c b/drivers/net/ethernet/intel/i40e/i40e_common.c
+index 026b35e5a000..4182f1ece870 100644
+--- a/drivers/net/ethernet/intel/i40e/i40e_common.c
++++ b/drivers/net/ethernet/intel/i40e/i40e_common.c
+@@ -592,6 +592,7 @@ static enum i40e_media_type i40e_get_media_type(struct i40e_hw *hw)
+ 		break;
+ 	case I40E_PHY_TYPE_100BASE_TX:
+ 	case I40E_PHY_TYPE_1000BASE_T:
++	case I40E_PHY_TYPE_1000BASE_T_OPTICAL:
+ 	case I40E_PHY_TYPE_2_5GBASE_T_LINK_STATUS:
+ 	case I40E_PHY_TYPE_5GBASE_T_LINK_STATUS:
+ 	case I40E_PHY_TYPE_10GBASE_T:
+diff --git a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
+index 6a992df06fa1..eb6efb99ebae 100644
+--- a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
++++ b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
+@@ -564,7 +564,8 @@ static void i40e_phy_type_to_ethtool(struct i40e_pf *pf,
+ 			ethtool_link_ksettings_add_link_mode(ks, advertising,
+ 							     100baseT_Full);
+ 	}
+-	if (phy_types & I40E_CAP_PHY_TYPE_1000BASE_T) {
++	if (phy_types & I40E_CAP_PHY_TYPE_1000BASE_T ||
++	    phy_types & I40E_CAP_PHY_TYPE_1000BASE_T_OPTICAL) {
+ 		ethtool_link_ksettings_add_link_mode(ks, supported,
+ 						     1000baseT_Full);
+ 		if (hw_link_info->requested_speeds & I40E_LINK_SPEED_1GB)
+@@ -692,8 +693,7 @@ static void i40e_phy_type_to_ethtool(struct i40e_pf *pf,
+ 							     10000baseLR_Full);
+ 	}
+ 	if (phy_types & I40E_CAP_PHY_TYPE_1000BASE_SX ||
+-	    phy_types & I40E_CAP_PHY_TYPE_1000BASE_LX ||
+-	    phy_types & I40E_CAP_PHY_TYPE_1000BASE_T_OPTICAL) {
++	    phy_types & I40E_CAP_PHY_TYPE_1000BASE_LX) {
+ 		ethtool_link_ksettings_add_link_mode(ks, supported,
+ 						     1000baseX_Full);
+ 		if (hw_link_info->requested_speeds & I40E_LINK_SPEED_1GB)
 -- 
 2.43.0
 
