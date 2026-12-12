@@ -1,58 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797048486;
-	b=YgKGx47NjHrYtteX+5oGUXTpclL8Qr/NXjM/A6XEMtgBZb0Az4tfjqFuEunD392M//Un
-	 Z8CIvVpC2GlGw9RcVD6uMik08nnmH8Fxl7aIrMJHWGcIlNTwzZsb1IKmeCTKVS874/evm
-	 FeZrq98h5oQFCq92gOkWtWApxD7P/oJ8auB1L0kTV8EbEkF6xOHRyX10VnZ+zJ1kcQysc
-	 C53wpNiQx7/aMQGFnZWMZjmel6liBUnAG9rOlMkAwjl0DYH6AbB/dezGHU02OB8XjGs9R
-	 Z3IOoy6iWpKmTQ0YFtZ2kK5QUhwCM8727wgJ0IosaSTvJNdg5OtZyKBL2mMdaO/mOmQ==
+	t=1797048787;
+	b=uaJ8Wp38cgae+Q/+bepvUW53tw/47lxm9OGpLPlgIewgG+/j/W4U0rSUtSK2/WzNqJND
+	 9pDDRtTMp0T1mLZobEQOQdQLhiAR1yHTEbzDYGenBjzElMCh+Xdj0r05tpA7/7bA+/+o5
+	 T3/43t8Ufme9OWq6wAdw3kXr79d+1aYNbKQSFcuD8zwgGymxioJ3wCxXJ2jeEO4s2ELak
+	 MuGn6nE+QA8+6zHlSOfGa3atlQX8rqDcPiB8LL0WJZENrJ7rP7tVsJjyg3E84qb6PUobB
+	 U2BhGU1syTwQP6RI+oE2MjlPdWFZF8buCwGXKg16ra6+XzwoRmsrKYPyDpAJz34pBxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797048486;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=GOjZ3UXg2TvpcTzLEXaWs4XqXoWX2Pz9tQ9OBAWR5So=;
-	b=aGKF5seRgSfTQJ6Cc12K0vbnzSXdon3s6fOya31/8hoXMRXZmbqZenrPUGh1e79L/Kbj
-	 Zl7kiG0qQ654Cr+tNtXN4KMrAgUqEGB96PyWHAf2sQTLGPRVhbMPymAUSYNbm6rkFwqEX
-	 2I6AWWHhJXdxSSMeCFaOy3pYtgmgkohmsj8bXLf3d57fECgfiTp+WRvVebCBBdN+p6dXi
-	 KVyrPEH8QYjoduUORoYpySZS+sMrjs5O2gHpBGlDBhANvHekzYu3lN8LZ+KV+wyJjGXT+
-	 KNnmCY9Jmyzgrwd0Prry4gj4RILlEmCT62Rov7Cal72FGXU9Lnl1EldS3EiDYCB1Qdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797048787;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ok5nYQz1OrDp/0pCCLPOcLvjAXh82cIEOxDDhinFsJg=;
+	b=HPPnHn8DrQIgrPCFBlUDzu4Sh3VX9Jb/jrk3+Pndldur3cbRp0SqpTTn/6BBnUOYUkZ1
+	 vSb5TIABTMz7PrXpe46HGqfSI973Wr+Lb+059iIJAO3GFrDEhToBp9H1GsbkDuYTbX21n
+	 MTpB5wfWbgMJ9yyqaxS3z+WrYbhtbCRlBegGeqpG9iZJtahhFNL3f0n/2/XKvVrlUfnEt
+	 aWmbeTYxUCIt7naiEWVmuXNtYotXxg/cOWsqOCi+pVeESnaS6rkpWr5CZGgO3MKdC4M+1
+	 6MI6LBWDhTeDHENMz58lO/o2t6eZuYiJTG+hRu0AQxilu8l7ya4miaz+1bRQU4kcJmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=BwkpGDFw;
-	arc=none smtp.remote-ip=115.124.30.99
-Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jPcIxRze;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2407606A31A;
-	Sat, 12 Dec 2026 04:08:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2407606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86830606A31A;
+	Sat, 12 Dec 2026 04:13:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86830606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=BwkpGDFw
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797048476; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=GOjZ3UXg2TvpcTzLEXaWs4XqXoWX2Pz9tQ9OBAWR5So=;
-	b=BwkpGDFwRonXsLfzsmclrbjEnonm+rczGKTfh0hyI8G9kNZ9TkvOpX3N/32uyJ0ysi+A23AtYsa1F0MKjsEJItGsatn7XdLHAKKpRYHTQK7Ul66tQmm0m/cMKobCCH48IxRWARF4tcXlAI1tAE7PDApmqY3V5tvsSGem+vur+Q0=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R941e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=feng.tang@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XH.DQ-N_1797048474;
-Received: from localhost(mailfrom:feng.tang@linux.alibaba.com fp:SMTPD_---0XH.DQ-N_1797048474 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Sat, 12 Dec 2026 12:07:55 +0800
-From: Feng Tang <feng.tang@linux.alibaba.com>
-To: Bjorn Helgaas <bhelgaas@google.com>,
-	Priyank Rathod <rathodpriyank@google.com>
-Cc: Niklas Cassel <cassel@kernel.org>,
-	linux-pci@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jPcIxRze
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797048785; x=1828584785;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=ok5nYQz1OrDp/0pCCLPOcLvjAXh82cIEOxDDhinFsJg=;
+  b=jPcIxRzeWf47EJjYG5xMXATFhA/UAvUS2P+aPgmdr2BDRpglLi7MQUCb
+   p5fzsDUoG3Ju0PehWoil94U/bPV6vvAiypzE+xFz7R8/GD4SX5EjvgSo9
+   Bru7TlfpDONEK8cqHrZoUR8ZnOwIB0GhW91JQuM3lZHp4/XVJXr5BXEOe
+   E6CziG2pLun2RoRs9Zx1s7VV+DLzUS+q3pvVzObil9uuaCvFaZpBQk8ER
+   3Nu/YX5JXWfxU5GJ1Mow0PEuWlXW0AenYcClys1uznSFskDo1EVqgSpNS
+   AUz0vhG3Q80tfiISladBwzpUb3SQ2mALlTYz8b7/cGudK4gsJxmXdN9M8
+   w==;
+X-CSE-ConnectionGUID: b/m5XJnsSum7M0CQb4wD/Q==
+X-CSE-MsgGUID: VNA4JtJTS3OWKmOZ903pQQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6053099"
+X-IronPort-AV: E=Sophos;i="6.29,95,1794902400"; 
+   d="scan'208";a="6053099"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 20:13:04 -0800
+X-CSE-ConnectionGUID: nU4wv+CgT+aqQi9odm8jSQ==
+X-CSE-MsgGUID: D4ajdGzLQqKSXzltvabB7w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,95,1794902400"; 
+   d="scan'208";a="16164184"
+Received: from allen-box.sh.intel.com ([10.239.48.101])
+  by fmviesa007.fm.intel.com with ESMTP; 11 Dec 2026 20:12:58 -0800
+From: Lu Baolu <baolu.lu@linux.intel.com>
+To: iommu@lists.linux.dev,
+	x86@kernel.org,
+	linux-coco@lists.linux.dev,
+	kvm@vger.kernel.org
+Cc: Jason Gunthorpe <jgg@ziepe.ca>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	yilun.xu@linux.intel.com,
+	xiaoyao.li@intel.com,
+	Chao Gao <chao.gao@intel.com>,
+	Binbin Wu <binbin.wu@linux.intel.com>,
 	linux-kernel@vger.kernel.org,
-	Feng Tang <feng.tang@linux.alibaba.com>
-Subject: [PATCH v2] PCI: Skip MPS/MRRS bus walk for PCIE_BUS_TUNE_OFF mode
-Date: Sat, 12 Dec 2026 12:07:54 +0800
-Message-Id: <20261212040754.54389-1-feng.tang@linux.alibaba.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+	Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	Lu Baolu <baolu.lu@linux.intel.com>
+Subject: [PATCH v4 0/6] coco/tdx-host: Introduce trusted DMA initialization support
+Date: Sat, 12 Dec 2026 11:59:34 +0800
+Message-ID: <20261212035940.504658-1-baolu.lu@linux.intel.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,60 +98,282 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When pcie_bus_config is PCIE_BUS_TUNE_OFF, pcie_bus_configure_settings()
-still walks the bus and calls pcie_bus_configure_set() on every device,
-but each callback immediately returns 0 without configuring anything.
+Hi,
 
-As TUNE_OFF doesn't touch MPS at all, and pcie_bus_configure_set() is
-only called by pcie_bus_configure_settings(), make it bail out early
-in pcie_bus_configure_settings(), skipping the unnecessary bus walk.
+This series lays the groundwork for TDX PCIe link encryption and
+trusted DMA. It adds the VT-d interfaces and TDX module interactions
+needed to bring an I/O stack into TDX mode, where the TDX module
+controls its protected configuration.
 
-As commit 07558df913a0 ("PCI: Configure Root Port MPS after scanning its
-hierarchy") handles DEFAULT mode inside pcie_bus_configure_settings()
-already, remove the check for it too.
+The tdx-host driver coordinates the TDX module operations, while the
+VT-d driver manages the host IOMMU state. The setup path is designed
+to initialize an IOMMU on the first TSM device connect and keep it in
+TDX mode until TSM teardown.
 
-No functional change.
+TDISP operations are not implemented yet, so TSM registration remains
+disabled and trusted DMA setup cannot be initiated through this series
+alone. The series is posted for feedback from TDX, TSM, and IOMMU
+stakeholders and is not yet intended for merging.
 
-Signed-off-by: Feng Tang <feng.tang@linux.alibaba.com>
-Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
----
-Changelog:
+This is part of the effort to implement TDX PCIe Link Encryption:
 
-  since v1:
-  * fix format issue in commit log (Priyank Rothod)
-  * add Reviewed-by tag from Priyank
-  * rebase against pci/enumeration branch
+[ ] Enable TDX module extensions, posted in [3]
+[X] Add TDX I/O stack initialization support (this series)
+[ ] Add SEAMCALL helpers for TDX PCIe Link Encryption
+[ ] Enable PCIe link encryption for trusted I/O, posted in [4]
 
- drivers/pci/probe.c | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+The series is based on v7.4-rc5 with the TDX module extensions v6
+series applied.
 
-diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-index 9c55a0ed904d..02e7880e2f20 100644
---- a/drivers/pci/probe.c
-+++ b/drivers/pci/probe.c
-@@ -3116,10 +3116,6 @@ static int pcie_bus_configure_set(struct pci_dev *dev, void *data)
- 	if (!pci_is_pcie(dev))
- 		return 0;
- 
--	if (pcie_bus_config == PCIE_BUS_TUNE_OFF ||
--	    pcie_bus_config == PCIE_BUS_DEFAULT)
--		return 0;
--
- 	mps = 128 << *(u8 *)data;
- 	orig_mps = pcie_get_mps(dev);
- 
-@@ -3262,6 +3258,9 @@ void pcie_bus_configure_settings(struct pci_bus *bus)
- 		return;
- 	}
- 
-+	if (pcie_bus_config == PCIE_BUS_TUNE_OFF)
-+		return;
-+
- 	/*
- 	 * FIXME - Peer to peer DMA is possible, though the endpoint would need
- 	 * to be aware of the MPS of the destination.  To work around this,
+The full stack is available at:
 
-base-commit: e5574b95c6b28914064450e95aff7922ca7920d4
+  https://github.com/LuBaolu/intel-iommu/commits/iommu/tdxc/enablement-v4
+
+Background:
+===========
+
+TDX PCIe link encryption involves an I/O stack containing an IOMMU,
+associated root ports, and IDE key configuration resources. The host
+normally controls these components, but TDX cannot rely on the host
+to protect the configuration used for trusted I/O.
+
+Before TDX-managed link encryption can be established, the I/O stack
+must enter a state where the TDX module controls its protected
+configuration. This state is called TDX mode. The host retains control
+of the existing untrusted DMA path.
+
+TDX mode also prepares the IOMMU for trusted DMA. As described in the
+TDX Connect architecture specification [2], VT-d provides:
+
+  1) A trusted DMA translation root table
+     - A second root-table address register restricted to SEAM SAI.
+     - The TDX module programs it with the root of the trusted DMA
+       translation tables.
+
+  2) A trusted invalidation queue
+     - A second invalidation-queue address register and dedicated
+       head/tail registers, restricted to SEAM SAI.
+
+  3) IOTLB / DID isolation
+     - The TDX module owns the half of the domain ID space with the
+       MSB set. The host is confined to the lower half.
+
+The intended TSM connect path initializes the I/O stack on the first
+device connect behind an IOMMU. It then stays in TDX mode until TSM
+teardown, avoiding repeated setup and clear operations on reconnect.
+
+While an IOMMU is acquired for TDX, the VT-d driver confines host domain
+IDs to the lower half and blocks writes to its global command (GCMD)
+and enhanced command (ECMD) interfaces. TDX guest and device flows will
+be addressed in later series.
+
+Breakdown:
+==========
+
+- Patch 1: Adds the dmar_tdx_get_params(), dmar_tdx_acquire(), and
+  dmar_tdx_release() interfaces. They provide IOMMU parameters and
+  reserve the upper half of the domain ID space for TDX. TDXCS-capable
+  units are excluded from DMAR hotplug.
+
+- Patch 2: Blocks GCMD and ECMD writes while an IOMMU is acquired for
+  TDX. It rejects IOMMUs requiring write-buffer flushing, removes and
+  restores the IOMMU PMU across acquire/release, and refuses suspend
+  while an IOMMU is acquired.
+
+- Patch 3: Adds TDH.IOMMU.SETUP and TDH.IOMMU.CLEAR SEAMCALL wrappers
+  and the IOMMU_MT parameter-page structure.
+
+- Patch 4: Reads the IOMMU_MT_PAGES_COUNT global metadata field when
+  TDX Connect is advertised.
+
+- Patch 5: Adds a Link TSM skeleton to tdx-host and checks for TDX
+  Connect and Dynamic PAMT support. TSM registration remains disabled
+  until the TDISP operations are implemented.
+
+- Patch 6: Adds on-demand trusted DMA setup for each IOMMU on TSM
+  connect. It allocates the trusted invalidation-queue buffers and
+  metadata pages, acquires the IOMMU, and issues TDH.IOMMU.SETUP.
+  IOMMUs remain in TDX mode until TSM teardown. If TDH.IOMMU.CLEAR
+  fails, their pages remain allocated and the IOMMU stays acquired.
+
+Changes since v3:
+=================
+- Rebased on v7.4-rc5 and the TDX extensions v6 series.
+- Dropped Dynamic PAMT support for now, including the PAMT helper
+  export and IOMMU_MT page handling. TDX Connect remains disabled
+  when Dynamic PAMT is in use.
+- Dropped the tdx-host.c rename. The trusted DMA code now lives in
+  tdx-host.c.
+
+Patch 1:
+- Renamed the dmar_tdxc_* interfaces to dmar_tdx_*.
+- Cache the DMAR unit as an opaque pointer in dmar_tdx_params, and
+  pass those parameters to acquire and release without a pci_dev.
+- Reject TDXCS hot-add during validation and warn if such a unit
+  reaches hot-remove.
+- Use READ_ONCE()/WRITE_ONCE() for lockless max_domain_id accesses.
+
+Patch 2:
+- Unregister the IOMMU PMU on acquisition and restore it on release,
+  rather than rejecting ECMDs from active perf callbacks.
+- Replace the PM notifier with an iommu_suspend() check that returns
+  -EBUSY when an IOMMU is acquired. Merge the suspend patch here.
+
+Patch 3:
+- Rename the tdh_iommu_setup() parameter-page argument to iommu_mt
+  and update the output IOMMU ID only on success.
+- Shorten the retry comments and move the cache-coherency explanation
+  to the commit message.
+- Rework the IOMMU setup/clear commit message to explain TDX mode,
+  why the I/O stack must enter it for link encryption, and why setup
+  also initializes trusted DMA resources.
+
+Patch 4:
+- Clarify that the feature bit enumerates TDX Connect and that the
+  metadata describes the pages needed for each IOMMU.
+- Considered reorganizing the x86 patches to introduce metadata reads
+  and SEAMCALL wrappers alongside their callers, and split IOMMU
+  initialization into preparation, memory allocation, and TDX-mode
+  entry/exit. Retained the existing split for v4; the proposal will be
+  discussed separately.
+
+Patch 5:
+- Use explicit error handling in the TSM probe paths.
+- Make TSM registration failures non-fatal so TDX module update
+  support remains available.
+
+Patch 6:
+- Keep each IOMMU in TDX mode from its first device connect until TSM
+  teardown, instead of clearing it when the last device disconnects.
+  This removes the per-IOMMU user count and avoids reconnect failures
+  caused by reuse of upper-half domain IDs.
+- Drop the module pin and local stuck state after TDH.IOMMU.CLEAR
+  failure. VT-d keeps the IOMMU acquired and rejects later reuse.
+- Allocate the IQ buffers and metadata pages as one contiguous block.
+  Allocate the parameter page separately and free it after setup.
+- Drop CONFIG_TDX_CONNECT and make TDX_HOST_SERVICES depend on
+  INTEL_IOMMU.
+
+v3 and before:
+- https://lore.kernel.org/r/20261112043054.2664857-1-baolu.lu@linux.intel.com
+
+Known limitations
+=================
+
+- TDISP connect operations are not fully implemented yet. TSM registration is
+  currently disabled.
+
+- TDX TDISP is not supported when Dynamic PAMT is enabled.
+
+- DMAR hotplug of TDXCS-capable IOMMUs is not supported.
+
+- tdx-host now depends on CONFIG_PCI and CONFIG_INTEL_IOMMU. Disabling either
+  also disables its existing version reporting and runtime update services.
+
+- The VT-d syscore suspend guard does not cover hibernation-only
+  configurations (e.g., CONFIG_SUSPEND=n, CONFIG_HIBERNATION=y). Addressing
+  this in a separate thread is planned.
+
+- A failed TDH.SYS.DISABLE may leave an IOMMU in TDX mode, causing a kernel
+  panic during shutdown. Refining the IOMMU shutdown path in a separate
+  thread is planned.
+
+- Dropping VT-d PMU counters with inconsistent capabilities leaks their
+  capability arrays. A separate fix patch is planned.
+
+- VT-d PMU overflow status may remain pending after unregistration. A
+  separate patch clears this before the PMU is re-registered.
+
+- According to section 2.5 of the Intel TDX Connect Architecture Specification,
+  certain PCIe Root Port and Root Complex registers are also locked by
+  TDH.IOMMU.SETUP. Addressing this in a separate thread is planned.
+
+Testing:
+========
+
+Tested trusted DMA initialization through PCI/TSM with two additional
+test-only changes:
+
+- Applied Rick Edgecombe's Dynamic PAMT command-line parameter patch [6]
+  and disabled Dynamic PAMT.
+- Changed the final return in tdx_supports_tdisp() to true, allowing
+  TSM registration while retaining the TDX Connect and Dynamic PAMT
+  checks.
+
+The setup path was exercised with:
+
+  # echo tsm0 > /sys/bus/pci/devices/$DEVICE/tsm/connect
+
+Successful setup can be confirmed by a kernel message such as:
+
+  tdx-host: Trusted DMA initialized, regbase 0x9a3c0000
+
+The full stack for testing is available at:
+
+  https://github.com/LuBaolu/intel-iommu/commits/iommu/tdxc/enablement-v4-testing
+
+ABI History:
+============
+
+TDH.IOMMU.CLEAR previously required the host to provide, as input, the
+parameter page used for TDH.IOMMU.SETUP. The ABI has changed to take
+only the TDX IOMMU ID. This change is not yet reflected in the public
+ABI specification [1], so the two may differ.
+
+The TDX Connect ABI specification should include a dedicated section
+listing all IOMMU registers whose use must be coordinated between legacy,
+host-managed operation and trusted, TDX-module-managed operation. This
+would let host IOMMU drivers avoid accesses that interfere with the TDX
+module while an IOMMU is in Secure TDX Mode. GCMD and ECMD are confirmed
+to be in scope; additional registers may be identified as the
+specification is clarified.
+
+Reference:
+==========
+
+Implementation details follow the interfaces and behavior defined in the
+Intel TDX Connect ABI Specification [1] and the Intel TDX Connect
+Architecture Specification [2].
+
+A full preview of these dependencies and follow-up changes is available
+at [5].
+
+Link: https://cdrdv2.intel.com/v1/dl/getContent/858625 # [1]
+Link: https://www.intel.com/content/www/us/en/content-details/862706/intel-tdx-connect-architecture-specification.html # [2]
+Link: https://lore.kernel.org/all/20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com/ # [3]
+Link: https://lore.kernel.org/all/20261116111037.3478844-1-chao.gao@intel.com # [4]
+Link: https://github.com/intel-staging/tdx/tree/tdisp_phase1 # [5]
+Link: https://lore.kernel.org/all/20261126005417.976523-1-rick.p.edgecombe@intel.com/ # [6]
+
+AI was used under supervision to review code, refine comments and commit
+messages and explore ways to improve readability. Any feedback is highly
+appreciated.
+
+Thanks,
+Baolu
+
+Lu Baolu (6):
+  iommu/vt-d: Add interface for tdx-host trusted DMA
+  iommu/vt-d: Block GCMD and ECMD writes while acquired for TDX mode
+  x86/virt/tdx: Add SEAMCALL wrappers for TDX I/O stack setup
+  x86/virt/tdx: Read global metadata for TDX Connect
+  coco/tdx-host: Add skeleton to support PCI link encryption
+  coco/tdx-host: Enable trusted DMA on IOMMUs on TSM connect
+
+ drivers/virt/coco/tdx-host/Kconfig          |   3 +
+ arch/x86/include/asm/tdx.h                  |  15 +
+ arch/x86/include/asm/tdx_global_metadata.h  |   5 +
+ arch/x86/virt/vmx/tdx/tdx.h                 |   2 +
+ drivers/iommu/intel/iommu.h                 |   6 +
+ include/linux/dmar.h                        |  19 ++
+ arch/x86/virt/vmx/tdx/tdx.c                 |  45 ++-
+ arch/x86/virt/vmx/tdx/tdx_global_metadata.c |  20 ++
+ drivers/iommu/intel/dmar.c                  | 168 +++++++++-
+ drivers/iommu/intel/iommu.c                 |  41 ++-
+ drivers/iommu/intel/irq_remapping.c         |  10 +
+ drivers/virt/coco/tdx-host/tdx-host.c       | 354 +++++++++++++++++++-
+ 12 files changed, 677 insertions(+), 11 deletions(-)
+
 -- 
-2.43.5
+2.53.0
 
