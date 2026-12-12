@@ -1,60 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797058969;
-	b=MejzX60ermiZm1mNj5lSS6zLhXhgJzN1Fwu79cehKi1V/1bnBGJd9H55rMokBASpHoRP
-	 2kvWZbAYES7CB4WtdXhqJN4RP8+VYrs5n0CrV2iqH0DUwepZesR7Z9+gEqVLWkvPDGWfQ
-	 Uqlt3U9QL2Pjrx8PoxLFh+G7qY3fiWqLfJw+afeMA9b5n9jrSiwhnQOhurpeqidlUDzgu
-	 wm2uFn/M/5DcxfVgPcTgSC6KEXRdYhuL9OUTVMowWRCgidznN/mOZjWLxOqPUuBtZvODB
-	 g1K9HIQ2hgH7PNgFcRHVfvc5rFApspOtRLSoZmQVjyMC2zU0aBccGeDoJDjWsWqHhoA==
+	t=1797059167;
+	b=vx4zGcKGq8GlbjnI2TwPbAl7OWf4FUTTfltJxMh2HEyiPPfRpsMoEW5lPVcIoBXT8lWS
+	 WCP5JtCdfE7fQRa+afhhEyGaTX2yqJv7KEtu2Bcgc1SZMw5un1UXy7dlx6S32WCBNwMN/
+	 lC6YXACwnZsEvEjcAlWqHa7I4mWjl7QlZ2y+01mFrPeZuzk5d7717PbHYW0P3B2QlTiRr
+	 KGiffz2BdRvRLf2b2XumsH1vgbhvLAnSEyLIuJI2eMrky+ymwoJJEbG86eq34F2I5ppGq
+	 ITPUHjhtQIgGiXZ30Y/3EG2f1yRHmD6AiDn5up3SPAzhf7F0ZkFtVlba346SCc5kVkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797058969;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=Mj5gWy9pMxEEG4ikmk+ga3thTAWrUfk84lsjuabERqk=;
-	b=nwI5e4diB0HEXo6UebpjVx0UfQluH1iz5uHXjLkd/LlkLS0hAOuFaftwEkLDb28p7UYS
-	 I5klkHUP1ECpmxtW8Z+CdtKzPaVO32AybYS/GRLH2hNf3U2PsdgYs0D3Jm5Z3IK5Oa88X
-	 oTjZjr1VuoUKQG6fD74YDZEtmPXmvm9ixFfNrR13KAUyVRwYJUVa1EE0WkG3ynRVUkYPK
-	 NKtOKpJPVwduSp8ki0NSsTlpt8kPF9GPKt+hec2fvhVGuTzRIVruw23t/hzfJoumhz98y
-	 wk6HzfAwqFzv9zSSa1l6hrUjFSTnOyCjcKAhf0GppmXSTIVKgnYVhGYRhYByUA7GGhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797059167;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=W2VZnmecB52FBXuUaCVNC7os4WlZ0sZnSafqls8g2fc=;
+	b=RzvkJkzauEc+uOMRdmguj0LxsEPatNUcdAf8ZWBT2dyREtlW+ILKrqe5DERVqFwYTJ2e
+	 Vrnh7jdnhPG2kpzMG1YCXFzhcO7WWL8c0spNtFKCA+iTDGvC7PnYVAFTp3oev2gGYU4GM
+	 hLfLiahYEWVR2eefKhwgGDujUGYoEGOkmoDA8TSjv/RZQVtxuUYtb4+FM68h9ypKkMAXp
+	 /Zx5/ex1u6hU6K0W5qiUsCHYnB92CNd2OQEp9JlCIEjfNBTpV46cMsg88x3tQV35dYpWd
+	 IC9/J9PP8BXSo7HYatR//ahB9auPulCwoIQGFniPRn/2Hj7sY5HggRs+mzZ8PeLwCVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codeconstruct.com.au;
-	spf=pass smtp.mailfrom=codeconstruct.com.au;
-	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=CSIVyWTs;
-	arc=none smtp.remote-ip=203.29.241.158
-Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OGhuP0LD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8A12606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 07:02:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8A12606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B64F1606A334;
+	Sat, 12 Dec 2026 07:06:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=CSIVyWTs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1797058966;
-	bh=Mj5gWy9pMxEEG4ikmk+ga3thTAWrUfk84lsjuabERqk=;
-	h=Subject:From:To:Cc:Date;
-	b=CSIVyWTst8G/rQv4Kenikb7SxxfAo0vuhvgoXtcwjNqZboC77gBhZIvdI6qH9pcSP
-	 MBCLWbuCULSLgFRltJQkLFmXFKNniegC49I5kzLhC4YNXwJeORJHvgxrxZpZAFiK5P
-	 2xGeo/wzvZzgktv4t54tAd7CmgXcEypR3oBeJLwQGPvSea7tn1Dg2gks9t7iCiBQET
-	 dWG2vgXExtDV4FF/7fakr2jXJFr294vofSSdwArfhWrbuYPcSB/jiT7zpGLmCqbTeF
-	 ec948ZJXaPAHmGMfV7b9q1q+iSX+0l9cm+Vdx9EHExYSYhiBMp1FhffVf0mDooToxe
-	 Ik29iWT36ncQg==
-Received: from [192.168.68.117] (unknown [180.150.112.139])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 9D7A060866;
-	Sat, 12 Dec 2026 15:02:46 +0800 (AWST)
-Message-ID: <a19015d03d889bffd20be3c6d02d0a24cd2cbcb2.camel@codeconstruct.com.au>
-Subject: [GIT PULL] nuvoton: First batch of ARM devicetree changes for v7.5
-From: Andrew Jeffery <andrew@codeconstruct.com.au>
-To: soc <soc@lists.linux.dev>
-Cc: linux-arm-kernel@lists.infradead.org, openbmc@lists.ozlabs.org, 
-	linux-kernel@vger.kernel.org, Joel Stanley <joel@jms.id.au>
-Date: Sat, 12 Dec 2026 17:32:46 +1030
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OGhuP0LD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF8C91F01566;
+	Sat, 12 Dec 2026 07:06:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797059167;
+	bh=W2VZnmecB52FBXuUaCVNC7os4WlZ0sZnSafqls8g2fc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OGhuP0LDEVf/bZoHvGKrkvsKQJbWvab85WQM6Kwdtaxe/SvlLR3Y8SbBssCO4Hm3/
+	 PxbJKnIS0p1Zk0fh/ua6Z3yphRAeGvCq/Z4vv8y1ZPX3Rr2GRUuNrqOB5FuIdB9eTE
+	 4EMXvTCf/wgEpA0RDll8a3W/7pYSmVL/jHbOz1yc=
+Date: Sat, 12 Dec 2026 07:44:29 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Alice Ryhl <aliceryhl@google.com>
+Cc: Carlos Llamas <cmllamas@google.com>, Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	linux-mm@kvack.org, rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] rust_binder: charge allocated pages to memcg
+Message-ID: <2026121206-helmet-uncrushed-fb78@gregkh>
+References: <20261016-binder-memcg-v1-0-d659b8ae088b@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,34 +67,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261016-binder-memcg-v1-0-d659b8ae088b@google.com>
 
-Hello SoC maintainers,
+On Fri, Oct 16, 2026 at 01:30:15PM +0000, Alice Ryhl wrote:
+> Pages allocated by the Rust Binder driver and mapped into a process's
+> VMA are currently not accounted to any memory cgroup. Add
+> `Page::alloc_page_memcg()` (using `put_page()` on drop so folios are
+> uncharged when freed), and use it to charge newly allocated binder pages
+> to the target process's `mm_struct`.
+> 
+> Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+> ---
+> Alice Ryhl (2):
+>       rust: page: add Page::alloc_page_memcg()
+>       rust_binder: charge allocated pages to memcg
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4=
-:
+What's the status of this, can I take it through the char-misc tree, or
+does it go through some other way?
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+thanks,
 
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/bmc/linux.git tags/nuvoto=
-n-arm-7.5-devicetree-0
-
-for you to fetch changes up to ab4a5520322a625b314febfd7d695424097fc2b2:
-
-  ARM: dts: nuvoton: npcm7xx: Add nuvoton,sysgcr to watchdog nodes (2026-12=
--04 11:52:50 +1030)
-
-----------------------------------------------------------------
-nuvoton: First batch of ARM devicetree changes for v7.5
-
-Only a couple of fixes this time around, for the PECI and WDT
-controllers.
-
-----------------------------------------------------------------
-William A. Kennington III (2):
-      ARM: dts: nuvoton: npcm7xx: Fix PECI controller reg offset in APB
-      ARM: dts: nuvoton: npcm7xx: Add nuvoton,sysgcr to watchdog nodes
-
- arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+greg k-h
