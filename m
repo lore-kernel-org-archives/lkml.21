@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797067691;
-	b=YGD4UBiaw0q6OBmNgIPRc063tDOlUtJJFZe72/IfztpONhcXtcCPIKyaemNUVnMzDGcp
-	 78kWHbdMRI+umRorOwp/CwZgsj1iyq75e6U+Jwgou5x0LbX1hsi2ynWP/NLbMr80GiAiy
-	 Q2ziQTtWhCddbPx0aSXpC+WFdojb2Esa2nRvTPx4OYabE32T+yXg7eDkj8hf0iF0FRHxt
-	 9ub4oFRhJHK7BQfnMYIgq6sa7B+x4H3haAvZ0H3NX7Rqvhy3ILuStRThjFpM8dDkJi/5Z
-	 UUwvBCerBkMLw2GU7bJqy3oYeDxZGh84aQiBWeRfFEdh4ALydDgCIqWUKLrV2Qfl8wA==
+	t=1797067696;
+	b=NIwVY7fw/o+/cz5dhsMCe8s4LsGZDOBUZ8hxUdEkgf+RzyPBQSoBtnDM7cCovnn/EjQs
+	 2ukJfsszhE2difRdagSUDzm3ZGEes4J8aOYSdOEzi2Pp8YnXcleTsF7vwSI5kSjt/VgRz
+	 //avaYbRTS6LpGmR4mC/iKOYV76YoIM5Lv9Xw+Pna8/ke06BkIJrlu+uNCGzOgT1ds8dx
+	 f4kWHcWHoqdVRwACg1ErvLtsWGmDCWj2bezb8/R6yWVDKru5p1yywo+3mpk+CF5ewqZEn
+	 Vxq1GdjfOlB2mJdBTyCEQOMGzVgXMtt8yztpB22u32eK+ZXuHsPc69WFM1rlmu/0kqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067691;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067696;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=a9MIqYFe6U3HF3reO/BOnRg2MYVHcx0oF3sd+WYqXR8=;
-	b=jwdamUnOSuBs9AJlUif2ZkMR1vzYbYmPHAeco0VHDIVhdj04+EXOBOdmDm/JOKWOpzH2
-	 f7/MmX00MWUKiFP6R/oT1GhNPBGfx3evfKLn8UVSJOxBqDM/HvDycfU76wbp5T/l0QsiM
-	 OltT0MotKmvoQCFy8DF1SAIm3ADc6uzD/RbveUL66ys1VzCMJvSaA0edwSvCoM/2vcwEl
-	 GE+9a6XUpHeWAQ1v1MLJNSJKHrcM4IAYWkDxXlQ2G6LWyKiTjYpwGyS3o1sWfpoRJeNSI
-	 b8u6B3eJFcdM/cB7m3RVptDihX2eYY4XnYPu4kBjlNwc7wR1a6X9shO3easCl0o/UEg==
+	bh=2cKcdibVhvV4wcolN/yDsgdW76/rbQdeZV2VTHV0vCo=;
+	b=Ov8z3olgf/S/LV//JKbkCuFk0qhmDPr1QME4Qf5cvy+Hz3mLvTUqYLv9L6bBTzYVQGcU
+	 2EGvTvPSvyoEzo23dQZMvwa1+rv0B/Zs1yYcCkWsb36yxbLDMx7ZvMjSsvchurDtBwzCo
+	 J5Wz/zwKApG6mgag3aCftJ5bYfaMThWXAj1z5qHEIDPwYEebzgKtEld56yDkzL+/6Y3BJ
+	 bTlaCw6DcuF26yIaGQYvEY36jApQ29eHVXsuQFziOBSz+hC4O06TF1aNR34yhErsrcTCg
+	 eVZyGwJzRAmk2GqYI/lBjfqy1BzXERB4rTmoqYxzBrUEF7TQw4fmfKgiXFiLOo6QSgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="ODDaO/N6";
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=ETkQlf9O;
 	arc=none smtp.remote-ip=45.254.49.197
 Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31E86606A327;
-	Sat, 12 Dec 2026 09:28:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31E86606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E0A3606A33B;
+	Sat, 12 Dec 2026 09:28:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E0A3606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=ODDaO/N6
-Received: from PKU.. (unknown [223.104.3.225])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad9125d;
-	Sat, 12 Dec 2026 17:28:07 +0800 (GMT+08:00)
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=ETkQlf9O
+Received: from PKU.. (unknown [61.148.245.227])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad91306;
+	Sat, 12 Dec 2026 17:28:12 +0800 (GMT+08:00)
 From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Sean Young <sean@mess.org>,
+To: Patrice Chotard <patrice.chotard@foss.st.com>,
+	Sean Young <sean@mess.org>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>
 Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
 	Hao Jiang <haojiang@stu.pku.edu.cn>,
+	linux-arm-kernel@lists.infradead.org,
 	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] media: ir-hix5hd2: disable the IRQ before removing the device
-Date: Sat, 12 Dec 2026 17:28:06 +0800
-Message-Id: <20261212092806.2752778-1-haojiang@stu.pku.edu.cn>
+Subject: [PATCH] media: st-rc: disable the IRQ before removing the device
+Date: Sat, 12 Dec 2026 17:28:11 +0800
+Message-Id: <20261212092811.2752848-1-haojiang@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -57,91 +59,99 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26994c4ce03a1kunm41233995111075
+X-HM-Tid: 0aa26994d94503a1kunm29d831e011107d
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQk9CVh8YHUxPTUNNTBlMTVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSktPVUhVSUlOWVdZFhoPEhUdFFlBWU9LSFVKS0hKT0
-	hMVUpLS1VKQktLWQY+
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTUJIVhlDH0oaQ05KGkxPTVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
+	9ITFVKS0tVSkJLS1kG
 DKIM-Signature: a=rsa-sha256;
-	b=ODDaO/N6UQ2Tu55pf71+u3pkAQqtxXlw5mlPUoCKMEbBNyV2gxiaNP7rlupkQnBmwmpcRoL4rlTnt6UmxrFYrPNLZQc6KnTD+DjjekFVkhqO2p9XOQKvkdQ/aSnpUkmYX1iIvST3Ges2KkNGy0x7SvIQXUYR9S1NFDIWXidafAg=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=a9MIqYFe6U3HF3reO/BOnRg2MYVHcx0oF3sd+WYqXR8=;
+	b=ETkQlf9Om8gPg7Cg1I9IPpMBNV1fDhuLqm2FMQggrynoXvVvSsIPtxC457fOiUCVQbCSLCkctikQfFyc/8EvVJTkCwarNGpo3VkXOJdFSf+y1UeRbcKGowp1NOkTS3uapRwLQFXi8A3eophfu8GHI87ovpWlsdOItz6eutkloHU=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=2cKcdibVhvV4wcolN/yDsgdW76/rbQdeZV2VTHV0vCo=;
 	h=date:mime-version:subject:message-id:from;
 
-hix5hd2_ir_remove() tears the device down while its interrupt handler can
-still run.  hix5hd2_ir_probe() registers hix5hd2_ir_rx_interrupt() with
-devm_request_irq(), so the action is only dropped by devres_release_all(),
-which the driver core calls after remove() returns.  remove() itself calls
-rc_free_device(), which drops the last reference to struct rc_dev and frees
-it.  Until devres_release_all() runs, the handler can still be invoked and
-ends in ir_raw_event_handle(priv->rdev) (ir-hix5hd2.c:239), which
-dereferences rc_dev->raw and so reads freed memory.
+st_rc_remove() unregisters and frees the rc device, but the interrupt
+handler requested by devm_request_irq() in st_rc_probe() is still
+installed at that point.  The devres entry that releases the IRQ is
+only handled by devres_release_all(), which runs after st_rc_remove()
+returns, so an interrupt delivered in between runs st_rc_rx_interrupt()
+against a freed struct rc_dev: ir_raw_event_handle() reads dev->raw
+from the freed object.
 
-A KASAN report in ir_raw_event_handle is included below.  It was reproduced
-on 7.4.0-rc6 with the unmodified driver bound to a fake platform device that
-provides the MMIO window, the IRQ and the clock, then unbound while a real
-hardirq was delivered in the removal window.  The read is at rc_dev + 0x608,
-which is struct rc_dev.raw, and the driver frame is
-hix5hd2_ir_rx_interrupt+0x19d, the call to ir_raw_event_handle() at the end
-of the ISR.
+The window is only a few instructions wide and the driver has nothing
+that serializes the handler against the teardown, so hitting it needs
+an interrupt arriving on another CPU at exactly that moment.
 
-Fix this by stopping the interrupt first.  At the top of remove(), before
-the clock is disabled and before rc_free_device(), disable the IRQ that
-probe requested with devm_request_irq(), using the IRQ number probe stored
-in priv->irq.  The driver keeps using devm_request_irq(), so the action is
-still released by devres_release_all() after remove() returns.
-disable_irq() keeps hix5hd2_ir_rx_interrupt() from being invoked in the
-meantime and, when it actually disables the line, waits for a handler that
-is already running (it calls synchronize_irq() internally), so no handler
-can reach ir_raw_event_handle() after rc_free_device() frees struct rc_dev.
-No separate synchronize_irq() or free_irq() call is needed, and the change
-adds no new locking.
+A KASAN report in ir_raw_event_handle() is included below.  It was
+reproduced on 7.4-rc6 with CONFIG_KASAN=y when the platform device is
+unbound; the freed object is the struct rc_dev allocated by
+rc_allocate_device() in st_rc_probe(), and the stale field read is
+struct rc_dev.raw at offset 0x608.
 
-Fixes: dccc0c3ddf8f ("media: rc: fix race between unregister and urb/irq callbacks")
+Stop the interrupt before the rc device is released: disable the IRQ at
+the beginning of st_rc_remove(), before dev_pm_clear_wake_irq() and
+before rc_unregister_device()/rc_free_device().  The IRQ remains
+devres-managed by devm_request_irq(), so devres_release_all() still
+releases it after remove() returns.  disable_irq() keeps
+st_rc_rx_interrupt() from being invoked and also waits for a handler
+that is already running, so the handler can no longer touch the freed
+struct rc_dev or the device registers.  No explicit free_irq() is
+needed.
+
+Fixes: a2d1e1ed18db ("media: st-rc: remove misuse of IRQF_NO_SUSPEND flag")
 Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 ---
-Tested in QEMU on 7.4.0-rc6 (x86_64, CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y)
-with a fake platform device standing in for the HiSilicon IR block.  The
-unmodified module was bound, then unbound while a real hardirq was delivered
-in the removal window: 4 out of 4 runs report the KASAN splat below.  With
-this version applied, the same sequence reports no KASAN report in 1 out of
-1 run and the log completes cleanly; the removal window was still widened
-with a kretprobe and a fake interrupt was still injected into it, but the
-IRQ is disabled so the handler does not run.  A reproducer is available
-privately on request.
+Tested in QEMU on Linux 7.4-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
+CONFIG_LOCKDEP=y): without the patch the KASAN report below appears on
+3/3 runs; with the patch applied to the same kernel and the same steps
+the interrupt is still delivered into the teardown window and no KASAN
+report appears in 1/1 run.  The remove() window was widened with a
+kretprobe in the test environment only; the driver source and the module
+under test were not changed.
+The same report reproduces on current mainline (07aa4b02beee).
+A reproducer is available privately on request.
 
-[    8.828755] BUG: KASAN: slab-use-after-free in ir_raw_event_handle+0x14/0x40
-[    8.828775] Read of size 8 at addr ffff88800bbfe608 by task repro/86
-[    8.828842]  <IRQ>
-[    8.828990]  hix5hd2_ir_rx_interrupt+0x19d/0x290 [ir_hix5hd2]
-[    8.829046]  __handle_irq_event_percpu+0x110/0x430
-[    8.829067]  handle_irq_event+0x54/0xc0
-[    8.829081]  handle_simple_irq+0xda/0x100
-[    8.829617] Allocated by task 87:
-[    8.829671]  rc_allocate_device+0x2c/0x200
-[    8.829681]  hix5hd2_ir_probe+0xed/0x440 [ir_hix5hd2]
-[    8.829874] Freed by task 98:
-[    8.829925]  kfree+0x31f/0x500
-[    8.829961]  rc_free_device+0x68/0x80
-[    8.829970]  device_release_driver_internal+0x21b/0x2e0
-[    8.829983]  unbind_store+0xac/0xb0
+[    9.066364] BUG: KASAN: slab-use-after-free in ir_raw_event_handle+0x14/0x40
+[    9.066370] Read of size 8 at addr ffff88800be5d608 by task reproducer/80
+[    9.066385] Call Trace:
+[    9.066386]  <TASK>
+[    9.066426]  ir_raw_event_handle+0x14/0x40
+[    9.066430]  st_rc_rx_interrupt+0x22c/0x310 [st_rc]
+[    9.066449]  __handle_irq_event_percpu+0x110/0x430
+[    9.066466]  handle_irq_event+0x54/0xc0
+[    9.066470]  handle_simple_irq+0xda/0x100
+[    9.066474]  handle_irq_desc+0x5b/0x70
+[    9.066527] Allocated by task 82:
+[    9.066543]  rc_allocate_device+0x2c/0x200
+[    9.066546]  st_rc_probe+0xaf/0x4f0 [st_rc]
+[    9.066604] Freed by task 94:
+[    9.066618]  kfree+0x31f/0x500
+[    9.066622]  device_release+0x70/0x100
+[    9.066626]  kobject_put+0xad/0x120
+[    9.066630]  rc_free_device+0x68/0x80
+[    9.066632]  device_release_driver_internal+0x21b/0x2e0
+[    9.066636]  unbind_store+0xac/0xb0
+[    9.066660] The buggy address belongs to the object at ffff88800be5d000
+[    9.066660]  which belongs to the cache kmalloc-2k of size 2048
+[    9.066662] The buggy address is located 1544 bytes inside of
+[    9.066662]  freed 2048-byte region [ffff88800be5d000, ffff88800be5d800)
 
- drivers/media/rc/ir-hix5hd2.c |    3 +++
+ drivers/media/rc/st_rc.c |    3 +++
  1 file changed, 3 insertions(+)
-diff --git a/drivers/media/rc/ir-hix5hd2.c b/drivers/media/rc/ir-hix5hd2.c
-index f74deb408..d20e08acb 100644
---- a/drivers/media/rc/ir-hix5hd2.c
-+++ b/drivers/media/rc/ir-hix5hd2.c
-@@ -344,6 +344,9 @@ static void hix5hd2_ir_remove(struct platform_device *pdev)
+diff --git a/drivers/media/rc/st_rc.c b/drivers/media/rc/st_rc.c
+index 211e06e74..ffefcc0c6 100644
+--- a/drivers/media/rc/st_rc.c
++++ b/drivers/media/rc/st_rc.c
+@@ -199,6 +199,9 @@ static void st_rc_remove(struct platform_device *pdev)
  {
- 	struct hix5hd2_ir_priv *priv = platform_get_drvdata(pdev);
+ 	struct st_rc_device *rc_dev = platform_get_drvdata(pdev);
  
-+	if (priv->irq > 0)
-+		disable_irq(priv->irq);
++	if (rc_dev->irq > 0)
++		disable_irq(rc_dev->irq);
 +
- 	clk_disable_unprepare(priv->clock);
- 	rc_unregister_device(priv->rdev);
- 	rc_free_device(priv->rdev);
+ 	dev_pm_clear_wake_irq(&pdev->dev);
+ 	device_init_wakeup(&pdev->dev, false);
+ 	clk_disable_unprepare(rc_dev->sys_clock);
 -- 
-2.43.0
+2.34.1
