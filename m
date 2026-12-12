@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797082952;
-	b=g+8ZRkCqdT9r60TIi6JdF0XGzd+dTZ3MKbonx4/mMRyJsye04eWpjZR9WMDcV0U5G+cT
-	 rVlHG1lD+d9zGLA9qcXWVTTZbLJgm+E7HkK0VQCSsGx2WtHR0t7HeAtZrdhLRVb8QBSCD
-	 I01AIuXhP4h6ozzUcHfi8dAAuNRjDMcxR8BJciXQzQIA7MoOnpCGBKpf62qP9VL0BuIxR
-	 5VFf974P+ytjC1rvcSUq60P49GyrSQDB2I1kRtro0N7+3xFGvRG339qX+qx1cm1uBjF+R
-	 oMEz5WCP2am6sDB84zweknYkoIWwIvfUYAfDIoJIfqVPuPvruksnU2BT8zvLoOxfxrw==
+	t=1797082962;
+	b=2zE6fp/0p8L1dtR7dz67yUa9hKC+I23UIamjvHJLxGwCK2tpTzjm79PN8h+qtmaNz9vE
+	 kBYllZv+RvUe4qxpbyRvzCZghCw35RjXMW//n2hhiJs9EZHHSWPLZx6hWBGjfahgvhoYe
+	 wGMF8cRUIC5xraDnRruiv/ZHOmEbEgjTaCV0wK0FxPQ8TrDSmOtqNQ6p629buGpp6vWxm
+	 3m3Vg/IkPvdo0Pqq7SoXufWdO2eQIpKcCuU+4nhSrBFrb5VAlbBUxJghM9UnBI8nCo/Rs
+	 TclsMvhd9RjYyy1UVz4ZfPtK/fP0m352kLMLF1t5QkuOx+XkrvoB2609i5WNhy/G69w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797082952;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797082962;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Vkt1IVxyc9DV9eLJ1faJPE+7sp9DY5cSXVtAuCljkdE=;
-	b=h/BM8O6e/dFeqx5tSch1x48wcNjNKGXBDneJ4M0UIZy69DkbP3TZU4QG8S46VPAM0erY
-	 Xed0KAvYLGj6yzgqyDnCuFpF107nT6ZosB2aTfL0CUx0Z2M6j700DSA7ztyCMtzDzM8Ir
-	 vR/Bl4+ibkDg7NzsJ4mu4DTlU74jJuedyc8bIWTr228AAwgUroHdJRb66GmEbHjUqe+LN
-	 yn6gZ9Mw3IDephVSVfL/C6nNA0SPZGOLOYBNqoNzMqDe8xz+94W9KKdhECGR2Kr7F/kEi
-	 X/698wll1iTv1vimNTawWkKyz+8ff3qRifX2pqOzS/foifH/TUjIgG11Y4qUOtSNnZg==
+	bh=R3hTkcclHj7STKZpYG3MpJJJFz9+8/ZpRh81G3Sy/Kg=;
+	b=QEl2EMZexYm+fvEWaf2GV70fxEKXUT5T+wcKS+PaeByXKicqXFhB3fiGDdltRlGcDEzX
+	 oiAiWKjOQkHemM2O/oylWonOc6wiXC/0B6aHCLI+CWNQPQra/7xnotxW2ocbMOVo1Ikpa
+	 7wC4kfUrOKcA2i/loHALHcjXo6pK6H0FjfCxmBtltTBS48R6TR4h33MN452KqQw/iebmN
+	 4TmL0tPoxHyJI6JpThmIe17RQ/o9uTCl1c69ApsFpk9lH88HFqd4sauL5nnRHNBhJMOcj
+	 hszw/vnugFoUhUN5Wk4LEysPrSz9TsQcKY7RQXfb6Ap+e5yvdU12SbQaVUTMRID2ckA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WtMyhPgk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZuLLOSvC;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFEA3606A325;
-	Sat, 12 Dec 2026 13:42:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D752B60A3833;
+	Sat, 12 Dec 2026 13:42:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WtMyhPgk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZuLLOSvC
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797082952;
-	b=WUkk/3C80C17u4FoHGSBFbYk+jtQGL13Mdk3d4yAQBZvVLNf1p0I0CQEKRQSiG22X8Hq
-	 VqDW5b5xMnZWrM12iQ8oX0uzpnjkAM4jmw18nxYNrgCvLciPOEaXY1YdI97sC5q3RMmqp
-	 kkLnHpovME0hBl0S2Tf0kGqt/b18ILQUeprVZ4b95pWZegjwZw+D8l9F3y4dFJd1sLyVb
-	 JATo2b1TQfd8YAw7RSwzgz0F7gPpM+uH0BUBXVu3zwJmPLQdaUbQ118/MZPaZXWkAu61h
-	 DY/Bgydq6B1zuku/FYDEVO7O/Z1VPLt8GdD9WUlgeMNhug+1StZXo8Sx1WGJTu+JsRw==
+	t=1797082962;
+	b=MW0GoHYLCHiyloidxwihDcgbsF0wjmk+Ex9gTgxm7NotlcN/DtXJYPFAbEXqi3XrELAL
+	 nkXUBonlNm/v+Uv8Wr2+jgBKCH1jwFOvu5VLsz9dFdmiGnNVMvvNoBtKsskt3/kJHnIYW
+	 ndIO6ByVXk+myZ1TYJF/MV3o3wKDuTPTJJ5y4GsQgbwMfX+TaCWehng3dRTlUokgj0Gdn
+	 2C3ltzzDxPi0iLhk+Lo6bAYo98GT6shRAYF69LJXslERrhn07hXJioAHrJ6t6ALkiU4HC
+	 BpguP/5oLhHr+eE3DYwStqJTrzyDfP2uJTmjiRXRDF8oDSIeaPWuSzw3W5ausHGQMLA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797082952;
+	c=relaxed/relaxed; t=1797082962;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Vkt1IVxyc9DV9eLJ1faJPE+7sp9DY5cSXVtAuCljkdE=;
-	b=2BWKQqqdJl+tJREuxJVhVSAlYGkbxZm5fmuHbMSFfZEkiv3h+o1wq8n63PdKcohCe7XU
-	 GOmpHQaIkktVgsy+CpFQpcacM2hZ2vprbWUn0HLN4yxCQcOIq4RKDf2u0jVixwOEqgP5L
-	 gA9Phie1ZthKHve7aF0CSkBN0Vo19HG145+MWDAOrscg8OXdTEofmjx8mcW/oVwgEnLXR
-	 xf3IpQDnF3G7/CLZHviDLaryjF/YhHfSL6u+4HVfflGe/02X5fRgcHXApt4Abr7t763tg
-	 mNQtxiLZmnPzEX91OOkrRj4dVlGuzy0pojTHwPb0BXwuj0F/pjDAn7JFaWRRv1yacDA==
+	bh=R3hTkcclHj7STKZpYG3MpJJJFz9+8/ZpRh81G3Sy/Kg=;
+	b=RBi/G3/uPY2VC2TKlqco7Ao4e42Os0IfkUHTw3oGxxcLgH4YmYVp8olMb/7GBjxj3wwB
+	 80rIhhqujP5RPQDAwMp19BvHyqYg9zJ/4fDFZMFLTpKAoCs2Te7jYZRgrYQLkivAPHp/j
+	 roim2vptbC46UQfvqoEA5E1sankDIkVAo0v/cZleNjqLEEmPNLAuaXCAaio1jEMH00rh/
+	 43KIebOK5mthv/AxHtIUNM4aj4dzeBhEsJiWneg3TS3mMSnhd94PhgikG3yvUEFh5iCC+
+	 c7ngYxxer6N+1AtDtJtSazBS3AagcuHaWYRTjN83g77x20VZ3p6BZmqGlXbu0pzswJQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D69251F00936;
-	Sat, 12 Dec 2026 13:42:31 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A6BCC1F01564;
+	Sat, 12 Dec 2026 13:42:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797082952;
-	bh=Vkt1IVxyc9DV9eLJ1faJPE+7sp9DY5cSXVtAuCljkdE=;
+	s=k20260515; t=1797082962;
+	bh=R3hTkcclHj7STKZpYG3MpJJJFz9+8/ZpRh81G3Sy/Kg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WtMyhPgkacRy6WsA5QPeORm5msjuP1qQPCaCFDIUkST+8RmYHdyhCoJJFiv/h97NZ
-	 Kf7+kYKAalyGYg4Nx1CesWIYI1/QZDKDXELjNaPHaN1ixCEgp2D7Lk9uAdZ+5dadXc
-	 l00GrWyj+pN5V0RVeKqBqwZJfWwfHatfuPj+0uZevSt0qlKu2T5nGsNWjj6WHc+Tol
-	 lhZh2NFgvn+iSyT4iyKd5NDe18nHclWN9i6vxi5IsJmWfkgdBtP1yux5JA4A7LYCdi
-	 kPVEZ16OYLrD+DQtA0WUlG72AFO/gN7/pZXg3OuAp9uVn7FCsR79vXihriD8hdvH8D
-	 u0JU+M+pB/VFA==
+	b=ZuLLOSvCUjp6LoaOMlwH+oosKQrQ3HZgBNSi5z52w0lVCuR0BTVMrSsMY0jqe8kQp
+	 9v9X58kWTRRp+ravXF54o9st6Jas0fjtbF1gSCAT0GeSde++AADzS+AfNqnBCvAol/
+	 NGKATqbf6r8inoVTmw4bkfQMkd49Ht3VpoIRBKH51J7crk04SFTuJyZKYr94ieWBSn
+	 aqkafAHMz7PGe8VcOuG6ybYCGb26RqX+o1aOnEI70teB5Pnzd7wroBRiNAJTNhL5MB
+	 MDB0EKKVGWEgjNw99+yLK2LuNwyJcZkRZhpZhspmkNlURWAcYOkT67Eeq6uwW0UhSD
+	 kG01EKnOVxnFg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 683F452EA8;
-	Sat, 12 Dec 2026 13:42:31 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id CDBB952ED2;
+	Sat, 12 Dec 2026 13:42:33 +0000 (UTC)
 From: Joonho Lee via B4 Relay <devnull+mynameisjune111.gmail.com@kernel.org>
-Date: Sat, 12 Dec 2026 22:42:10 +0900
-Subject: [PATCH v35 01/16] ALSA: pcm: mark stop-threshold accesses for
- capture policy sampling
+Date: Sat, 12 Dec 2026 22:42:22 +0900
+Subject: [PATCH v35 13/16] ALSA: virtio: reject invalid playback
+ completions
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-fix-virtio-snd-recovery-final-v35-1-01f61ec0cdbd@gmail.com>
+Message-Id: <20261212-fix-virtio-snd-recovery-final-v35-13-01f61ec0cdbd@gmail.com>
 References: <20261212-fix-virtio-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com>
 In-Reply-To: <20261212-fix-virtio-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com>
 To: linux-sound@vger.kernel.org, 
@@ -96,11 +96,11 @@ Cc: tiwai@suse.com, perex@perex.cz, mst@redhat.com,
  linux-doc@vger.kernel.org, Takashi Iwai <tiwai@suse.de>, 
  Joonho Lee <mynameisjune111@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797082948; l=3320;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797082948; l=1454;
  i=mynameisjune111@gmail.com; s=default; h=from:subject:message-id;
- bh=ROL0PxjCeVZJvH91pjqVNt0Y7BiRSO7cGeXGvabAiZg=;
- b=RojGlqw7rjzW2XQt3tz6pUH7ATVqgXTk+CUG23GeCm5uUzWRWugZfMHkiloRdirjoViWSqTL+
- VlqlZ08t22nBRi0DiBJnY9R5WTW2Q3Jf/B+cLSJRI/c3SKpx36+etKs
+ bh=YfD9c0W5HDZ7/rfvCn9gIYotda6O4eGu1PRI9k7ySq8=;
+ b=Cm/rwvDuIkcIgx9uZl/9JhrHoL7dbtCfeQzepq9TMt7Npw+/DaZREuH3rq4nrVtZF1NrhZbin
+ ZYpy7K6+RT8DO7mUusvGOTwvJRJ1TZp1zB90DXsg2RZ4InGgk6MWFbX
 X-Developer-Key: i=mynameisjune111@gmail.com; a=ed25519;
  pk=wqkZdvfcC8g8fDi6f0Y58LlaXIo+ubf6Y/9Lr9yhshc=
 X-Endpoint-Received: by B4 Relay for mynameisjune111@gmail.com/default with
@@ -111,75 +111,40 @@ Content-Transfer-Encoding: 7bit
 
 From: Joonho Lee <mynameisjune111@gmail.com>
 
-The staged virtio-snd capture path needs to sample stop_threshold from
-completion context to distinguish free-running capture from bounded
-capture. Software parameters can update this field while capture runs.
+A TX completion currently advances the hardware position even when the
+used length is malformed or the device reports an error. Validate the
+fixed status response before publishing progress. Retire the request
+once and latch XRUN. Schedule error delivery only while the stream
+is prepared and not preparing. Count bytes only for valid completions.
 
-Mark the runtime stop-threshold assignments with WRITE_ONCE and the proc
-sw_params read with READ_ONCE. This pairs the assignments with the driver's
-staged-capture policy sampling.
-
-These annotations do not provide a transaction for the entire sw_params
-update. The driver serializes its cached policy and accounting with its
-own substream lock.
-
+Fixes: f40a28679e0b ("ALSA: virtio: handling control and I/O messages for the PCM device")
 Signed-off-by: Joonho Lee <mynameisjune111@gmail.com>
 ---
- sound/core/oss/pcm_oss.c | 2 +-
- sound/core/pcm.c         | 3 ++-
- sound/core/pcm_native.c  | 5 +++--
- 3 files changed, 6 insertions(+), 4 deletions(-)
+ sound/virtio/virtio_pcm_msg.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
-index 5588d21d6..b31cac4ec 100644
---- a/sound/core/oss/pcm_oss.c
-+++ b/sound/core/oss/pcm_oss.c
-@@ -3009,7 +3009,7 @@ static int snd_pcm_oss_mmap(struct file *file, struct vm_area_struct *area)
- 	       runtime->oss.mmap_bytes);
- #endif
- 	/* In mmap mode we never stop */
--	runtime->stop_threshold = runtime->boundary;
-+	WRITE_ONCE(runtime->stop_threshold, runtime->boundary);
+diff --git a/sound/virtio/virtio_pcm_msg.c b/sound/virtio/virtio_pcm_msg.c
+index 87c9002f1..d80c466b5 100644
+--- a/sound/virtio/virtio_pcm_msg.c
++++ b/sound/virtio/virtio_pcm_msg.c
+@@ -1152,6 +1152,17 @@ static void virtsnd_pcm_msg_complete(struct virtio_pcm_msg *msg,
  
-  unlock:
- 	mutex_unlock(&runtime->oss.params_lock);
-diff --git a/sound/core/pcm.c b/sound/core/pcm.c
-index da285358e..b1722a75d 100644
---- a/sound/core/pcm.c
-+++ b/sound/core/pcm.c
-@@ -422,7 +422,8 @@ static void snd_pcm_substream_proc_sw_params_read(struct snd_info_entry *entry,
- 	snd_iprintf(buffer, "period_step: %u\n", runtime->period_step);
- 	snd_iprintf(buffer, "avail_min: %lu\n", runtime->control->avail_min);
- 	snd_iprintf(buffer, "start_threshold: %lu\n", runtime->start_threshold);
--	snd_iprintf(buffer, "stop_threshold: %lu\n", runtime->stop_threshold);
-+	snd_iprintf(buffer, "stop_threshold: %lu\n",
-+		    READ_ONCE(runtime->stop_threshold));
- 	snd_iprintf(buffer, "silence_threshold: %lu\n", runtime->silence_threshold);
- 	snd_iprintf(buffer, "silence_size: %lu\n", runtime->silence_size);
- 	snd_iprintf(buffer, "boundary: %lu\n", runtime->boundary);
-diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
-index 4f7af9e2d..e84207e7d 100644
---- a/sound/core/pcm_native.c
-+++ b/sound/core/pcm_native.c
-@@ -884,7 +884,7 @@ static int snd_pcm_hw_params(struct snd_pcm_substream *substream,
- 	runtime->period_step = 1;
- 	runtime->control->avail_min = runtime->period_size;
- 	runtime->start_threshold = 1;
--	runtime->stop_threshold = runtime->buffer_size;
-+	WRITE_ONCE(runtime->stop_threshold, runtime->buffer_size);
- 	runtime->silence_threshold = 0;
- 	runtime->silence_size = 0;
- 	runtime->boundary = runtime->buffer_size;
-@@ -1076,7 +1076,8 @@ static int snd_pcm_sw_params(struct snd_pcm_substream *substream,
- 		runtime->period_step = params->period_step;
- 		runtime->control->avail_min = params->avail_min;
- 		runtime->start_threshold = params->start_threshold;
--		runtime->stop_threshold = params->stop_threshold;
-+		/* Drivers may sample the stop policy from completion context. */
-+		WRITE_ONCE(runtime->stop_threshold, params->stop_threshold);
- 		runtime->silence_threshold = params->silence_threshold;
- 		runtime->silence_size = params->silence_size;
- 		params->boundary = runtime->boundary;
+ 	/* Playback requests point directly at the ALSA ring. */
+ 	guard(spinlock)(&vss->lock);
++	if (written_bytes != sizeof(*msg->status) ||
++	    le32_to_cpu(msg->status->status) != VIRTIO_SND_S_OK) {
++		vss->xfer_xrun = true;
++		msg->length = 0;
++		vss->msg_count--;
++		if (!vss->msg_count)
++			wake_up_all(&vss->msg_empty);
++		if (vss->prepared && !vss->preparing)
++			virtsnd_pcm_schedule_period_elapsed(vss);
++		return;
++	}
+ 	completed_bytes = msg->length;
+ 	latency_bytes = le32_to_cpu(msg->status->latency_bytes);
+ 	vss->hw_ptr += completed_bytes;
 
 -- 
 Git-157)
