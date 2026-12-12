@@ -1,98 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797098799;
-	b=mEjy5QRRXmWUTXiqnHBvpu2dOmOPQTuI+fkdLJ8TQEQO4aWd/YJAgkvqd46M219J/iGi
-	 DKjXOHdbhFA8MFs3nBKUiMl5DKNyZfXj/FGoU6cIREyLIJUB08dO1YzvFuaY9RgkrKfms
-	 ZsOi2gX3qDSUTMQxdLMcCC6m3MgDWmG1qIw7MBpj1kAahsMQ9Hu/j+/Lz/PnAu9Q3lIEy
-	 6IkzhD2/1NtsBQflYou++0Ei6IodLr7ZxsnOP2SsLbxNurL+H29yhLSvGKUN3j0RVRdRP
-	 J54bokTHCPqkPQHt2n1tvBZD6ONxzHEq9ZAVgFXmMiaHkYc5T3JXcDmMiJRY/3mE/0Q==
+	t=1797098831;
+	b=j5mePBSWUVg9yCsWIu/RSjA4Ri+ggCrbso2pGr3rP+3CxdSbXqKF1AZWoeuKVZGXOnog
+	 +6KhiYX0fx71fbUpxFccyMjEjnutsU1mMovDmJY7tvKXAu6NALewIGOtG79VVjARKg3WE
+	 emNXdn7SrukGFP1u32qeIH2OChbbWtohbphXYYczFMX6La2tfCkIeItW58XnkCFmU3+YZ
+	 V47DDVPPMgCDbujpv1+4GbErs+GkwPfv6nAEMMom1PYXdGK+DRAP2hHzzkMyVaapDRNyZ
+	 JbQr1htFrzNDyg1XSyVVOai4KD9x89dhqnF+RjCplTGHXTklMAAICtZ6yrFw2hdTDHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797098799;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=i2eBa82A7LrAvNsFeBQSeFGRFRLF9ivKrSwzJBQ/9R0=;
-	b=CLfLzni1r+QDVe5XyNujHFeoUPV9sBtHoYCnGI5BYTk8ijm5sqaMWHdodN0bmv8SG3P3
-	 lyXKdm/LsbkEVu3RUzPdDlnouqC017cq490KcibwlTUYjbwQ3JeCzZfIKo140AHRBC6LI
-	 scUDfx6WB7w1VbZ3jCoqguck8srlqQLu8sq5HfsKAgsv+g3/EOaSjyGAekGlRoucvxisO
-	 ZOCqkmjHd9QM21ycstfS+iBUn7ovPwXn7u/tyVlP4TDNaffoLqDQ3LGhvV6xCcdRlkkpy
-	 5x8KbQwXLPkPmMICA2T1phecnUpHsdicyMUdoad+VbXRHFVIEJBOr5UFhIF4mebNUsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797098831;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=KfynLCA7cCJeNhS0P0ge1KLOrcCilmNze8JXs6X+ioM=;
+	b=aPLirvUWxO1nZ4+CjPVqaokT50SPBAF8sR6GCOKyi8PdG8uWpVcWmMNyH7jjN1vk/qBI
+	 Y2Xlh20p0mfqJKzpajpJaFzOwnzo+nwar5TY+jd4jYgn/Cr5gBYG2j7GEOz6VkRdsGBsh
+	 G4cA7Vq+BAm60OXlZVtIODNChNrjgTybGNKcHuKtwO16/urUkCwljYrbeeCtFOLEc0Zu1
+	 Q+gO7kzR5UHc+KaOkiZpqomdofND8b0AFUUJKhifmaDI4U84XckceoDHTXvamSvgtWgNz
+	 KPIJEQc2PzC6/cKHU4w/in3bwhdwVLyvAH7+WFmtsckhw7R4t3J7bvY0eStGF+25MkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mzl5Yfqd;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=nabladev.com;
+	spf=pass smtp.mailfrom=nabladev.com;
+	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=dStsyOF+;
+	arc=none smtp.remote-ip=178.251.229.89
+Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B81C606A325
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 18:06:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B81C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FF6B606A31A;
+	Sat, 12 Dec 2026 18:07:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FF6B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mzl5Yfqd
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so15993475e9.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 10:06:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797098798; x=1797703598; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=i2eBa82A7LrAvNsFeBQSeFGRFRLF9ivKrSwzJBQ/9R0=;
-        b=Mzl5YfqdOvWDBL2ltdWcp7sCM5bVjY2zOU44r1YG3u5PVoVLI6iXuZOa6vJxHpYk81
-         +x+HYZdwSA5CcFd6YOYi+xoCPDh9JkQSDgU3mVDb6RpNq1oNgBV+UMMf7fKFxaGxR7Qi
-         hSMk4H2mT17NaMZcD8o3QqgiOe5/E/AbpSI3C0qrRvS7SO5xwLqK7LCd2Pi+rigbjqf7
-         0szxY/JSwA4chll3gB916J91BIr09A51hNFRsq6JpEkeg73PPZQLLd+/d/xC5x/lSEtA
-         TnR1PJLWh7pjQiFQ4lhcgIfj80iOsH7XOsBgHXZ2HhxIegPPW9Pe9LDJC5kYLxVBnxtJ
-         81TA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797098798; x=1797703598;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=i2eBa82A7LrAvNsFeBQSeFGRFRLF9ivKrSwzJBQ/9R0=;
-        b=hhd1jhpyVQgAPFQsnXmshDk8zw0mfak62pcr5NjyUVc7KjX3QnDcxqzGYqssoX73ea
-         5jsA+CGnuekIyXp5y72X2vRuedKGk++XJ5uLQhCs+hUtsyVdkacLz8NhDB4/BXG5BxuL
-         H1GaBdIXdIiE0NgWuBFsnMIumycCAtxVN8Qtvrp+kzAEIMxpyWXEExQ9gWq5s/tsAlls
-         k6ez6OLPz9ThWCiY04XD9MHpxOfDIUjPfryN3tsdL90HolKUi5MsobYuCHozBcddKSzO
-         r+ryEgp7cyTh3GQ/T0xxIIefjNYF95CLC9s0UonkbdZiVBgHrVRCfFZMCDa1CAk6Vi8P
-         7cSg==
-X-Forwarded-Encrypted: i=1; AL+hErHtJiPRfOQvWcAkw4dFbgspf+cTTFahPh8Yr17W7fXvJDad2jkzAFjQ3kkeyRJvRghT//2Ogtr+Qlf/bjw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8l745EayKnhFW5RcjeIgEAiCqfYbn5p6Qet1tLd8wHAiESLHpz
-	rhhKiIyIiuCvR15yAjI6qNvvZNDDaKB74aiS5rgdSygnKvK/Mt7lpmZhyFjXnX0a
-X-Gm-Gg: AZFdTZdNgAnWy+tMlj8f3tao7622KPJyqw2ebTh1TvS3hB1FzlR+nFXQvIuYPs3qChc
-	Ifk6tAIk80umTjeb8HhuXm9telf9Gsq5pPFJUgzWB29KtJq2d2Vr2OfqzusMIdHHj75CcXFbOt4
-	8mltzigt4Llk3ycdfIWF9xWfHAMjZ/iulnPTFqarJl+Cn0IJcKdS6jjqVJ+mgRitD4mi/Hw/UpZ
-	It8i0Yi/2zZFJ2GiPEFHy4QhyFF5gwTc05uM7ui4z1LC+3lKmR5/TRBntTn6NoedSXeriB28nc3
-	ocWwISMKB8jrX3UXggKmDcW0+8qhsolEI632iaLOMgJx3MtkfMyH/NPuYoK0+WeNxyDY8H5lU5R
-	9iMuuoXT6cljwDST01vSwIKYxaVer8mH58yN9x1I4ofvLOTASsKjc81vjMjFgAiRO4lgg9Wf+py
-	4DOT8plFIsCnDeahMG0ItCuqdVeD2w9rtZyrGUZOivUXy6ZIQWHspHawtF40bIMmS1dSvCp1PS0
-	Xcgr+9SdZeDIToocaBXKNjqINC4rlI8atCJC3WE/Tvp4G4xjS5J1rWDQAhLWq+Xicuki5iaQEAT
-	KS8HSv6Qa2PNcFhQx77Nml72BdJ7ssdZddbPElz4BH2gVq4Ovt6LQkJMRCUJvk2/2g==
-X-Received: by 2002:a05:600c:1d29:b0:4bc:319b:358 with SMTP id 5b1f17b1804b1-4bc3686d34emr38805095e9.6.1797098797558;
-        Sat, 12 Dec 2026 10:06:37 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342fc23f8sm15225474f8f.51.2026.12.12.10.06.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 10:06:37 -0800 (PST)
-Date: Sat, 12 Dec 2026 18:06:36 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Oleg Nesterov <oleg@redhat.com>
-Cc: David Carlier <devnexen@gmail.com>, Christian Brauner
- <brauner@kernel.org>, Shuah Khan <shuah@kernel.org>, Josh Triplett
- <josh@joshtriplett.org>, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [RFC PATCH 1/2] pidfd: add PIDFD_GETFD_NO_SELF to pidfd_getfd()
-Message-ID: <20261212180636.3074997d@pumpkin>
-In-Reply-To: <ax1lx9ZxCvE1bRCo@redhat.com>
-References: <20261129212732.805592-1-devnexen@gmail.com>
-	<20261129212732.805592-2-devnexen@gmail.com>
-	<ax1lx9ZxCvE1bRCo@redhat.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key, unprotected) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=dStsyOF+
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5572510240C;
+	Sat, 12 Dec 2026 19:06:54 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
+	s=dkim; t=1797098817; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=KfynLCA7cCJeNhS0P0ge1KLOrcCilmNze8JXs6X+ioM=;
+	b=dStsyOF+9GjpTxUfFZdPLwpUCw5wOsb4ln44PauYmMgt1xWg+ujbkTdqmMppqyARDUpjEt
+	U9V9YRkC2W1nWz4sE4l8iydYIH+9CpA9TI/rdoFBsvO86+XTh4WAK8wNJUigecqCP+xB8N
+	5EqDuizipYfFJeQQbKBKsuM6vnMVdVLO3lYe2q5qr0kW92jpZZVqThTpwHLdC14JIao2Kt
+	IDQ1usrYLpepv/dq+n0gM4j9R6go7xhwE9LyO2Sj4RNlkUwxsLunyq8+294apcqOFG489g
+	oy29r2cE8oqSnfzp2yPrV9fp0i0yOFUp8g9tUQf9jmpm/5C4TIBpSAzX7XHIQQ==
+From: Marek Vasut <marex@nabladev.com>
+To: linux-usb@vger.kernel.org
+Cc: Marek Vasut <marex@nabladev.com>,
+	Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	devicetree@vger.kernel.org,
+	kernel@dh-electronics.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com
+Subject: [PATCH v6] usb: dwc3: dwc3-generic-plat: Add ST STM32MP2 DWC3 xHCI USB controller glue
+Date: Sat, 12 Dec 2026 19:06:30 +0100
+Message-ID: <20261212180652.160145-1-marex@nabladev.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,37 +72,133 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Sat, 12 Dec 2026 16:18:31 +0100
-Oleg Nesterov <oleg@redhat.com> wrote:
+The ST STM32MP2 SoC contains one instance of DWC3 USB controller with
+glue logic wrapper around it controlled by syscon. Extend the generic
+DWC3 platform driver with ST STM32MP2 glue logic specifics.
 
-> On 11/29, David Carlier wrote:
-> >
-> > +static bool pidfd_shares_files(struct task_struct *task)
-> > +{
-> > +	bool same;
-> > +
-> > +	task_lock(task);
-> > +	same = task->files == current->files;
-> > +	task_unlock(task);
-> > +	return same;
-> > +}  
-> 
-> Do we really need task_lock() ? I guess
-> 
-> 	return data_race(task->files) == current->files;
-> 
-> can work just fine.
+Acked-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Tested-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Signed-off-by: Marek Vasut <marex@nabladev.com>
+---
+Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: Conor Dooley <conor+dt@kernel.org>
+Cc: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: Marek Vasut <marex@nabladev.com>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
+Cc: Rob Herring <robh@kernel.org>
+Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Cc: devicetree@vger.kernel.org
+Cc: kernel@dh-electronics.com
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-stm32@st-md-mailman.stormreply.com
+Cc: linux-usb@vger.kernel.org
+---
+V2: No change
+V3: - Use generic over-current-active-low
+V4: - Include bitfield.h
+    - Split this from series arm64: dts: phy: st: usb: Add STM32MP2 USB support
+      https://lore.kernel.org/all/20260822074816.548662-1-marex@nabladev.com/
+V5: - Reorder usb2only_conf to improve readability
+    - Drop superfluous !!
+    - Add AB from Thinh
+V6: - Rebase on next-20261211
+    - Add AB/TB from Fabrice
+---
+ drivers/usb/dwc3/dwc3-generic-plat.c | 46 ++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
 
-Someone (or some bot) might decide you need READ_ONCE() (twice) to
-stop the compiler tearing the reads - which it never does.
-
-David
-
-> 
-> Oleg.
-> 
-> 
+diff --git a/drivers/usb/dwc3/dwc3-generic-plat.c b/drivers/usb/dwc3/dwc3-generic-plat.c
+index ad09065825057..b32fcbf8ce211 100644
+--- a/drivers/usb/dwc3/dwc3-generic-plat.c
++++ b/drivers/usb/dwc3/dwc3-generic-plat.c
+@@ -7,6 +7,7 @@
+  * Inspired by dwc3-qcom.c and dwc3-of-simple.c
+  */
+ 
++#include <linux/bitfield.h>
+ #include <linux/clk.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+@@ -23,6 +24,12 @@
+ #define EIC7700_HSP_AXI_LP_XM_CSYSREQ	BIT(0)
+ #define EIC7700_HSP_AXI_LP_XS_CSYSREQ	BIT(16)
+ 
++#define STM32MP2_USB3DRCR_HOST_PORT_POWER_CONTROL_PRESENT	BIT(0)
++#define STM32MP2_USB3DRCR_OVRCUR_POLARITY			BIT(1)
++#define STM32MP2_USB3DRCR_VBUSEN_POLARITY			BIT(2)
++#define STM32MP2_USB3DRCR_USB2ONLYH				BIT(3)
++#define STM32MP2_USB3DRCR_USB2ONLYD				BIT(4)
++
+ struct dwc3_generic {
+ 	struct device		*dev;
+ 	struct dwc3		dwc;
+@@ -86,6 +93,39 @@ static int dwc3_spacemit_k1_init(struct dwc3_generic *dwc3g)
+ 	return 0;
+ }
+ 
++static int dwc3_stm32mp25_init(struct dwc3_generic *dwc3g)
++{
++	struct device *dev = dwc3g->dev;
++	bool ovrcur_polarity_low = device_property_read_bool(dev, "over-current-active-low");
++	bool prt_pwr_ctrl = device_property_read_bool(dev, "st,enable-port-power-control");
++	bool vbusen_polarity_low = device_property_read_bool(dev, "st,vbusen-active-low");
++	bool usb2only_conf = false;
++	struct regmap *regmap;
++	u32 drcr;
++
++	if (device_property_match_string(dev, "phy-names", "usb3-phy") < 0)
++		usb2only_conf = true;
++
++	regmap = syscon_regmap_lookup_by_phandle_args(dev->of_node, "st,syscfg", 1, &drcr);
++	if (IS_ERR(regmap))
++		return dev_err_probe(dev, PTR_ERR(regmap), "No st,syscfg phandle specified\n");
++
++	return regmap_update_bits(regmap, drcr,
++				  STM32MP2_USB3DRCR_HOST_PORT_POWER_CONTROL_PRESENT |
++				  STM32MP2_USB3DRCR_OVRCUR_POLARITY |
++				  STM32MP2_USB3DRCR_VBUSEN_POLARITY |
++				  STM32MP2_USB3DRCR_USB2ONLYD |
++				  STM32MP2_USB3DRCR_USB2ONLYH,
++				  FIELD_PREP(STM32MP2_USB3DRCR_HOST_PORT_POWER_CONTROL_PRESENT,
++					     prt_pwr_ctrl) |
++				  FIELD_PREP(STM32MP2_USB3DRCR_OVRCUR_POLARITY,
++					     ovrcur_polarity_low) |
++				  FIELD_PREP(STM32MP2_USB3DRCR_VBUSEN_POLARITY,
++					     vbusen_polarity_low) |
++				  FIELD_PREP(STM32MP2_USB3DRCR_USB2ONLYD, usb2only_conf) |
++				  FIELD_PREP(STM32MP2_USB3DRCR_USB2ONLYH, usb2only_conf));
++}
++
+ static int dwc3_generic_probe(struct platform_device *pdev)
+ {
+ 	const struct dwc3_generic_config *plat_config;
+@@ -232,6 +272,11 @@ static const struct dwc3_generic_config eic7700_dwc3 =  {
+ 	.properties = DWC3_DEFAULT_PROPERTIES,
+ };
+ 
++static const struct dwc3_generic_config stm32mp25_dwc3 =  {
++	.init = dwc3_stm32mp25_init,
++	.properties = DWC3_DEFAULT_PROPERTIES,
++};
++
+ static const struct of_device_id dwc3_generic_of_match[] = {
+ 	{ .compatible = "altr,agilex5-dwc3", },
+ 	{ .compatible = "spacemit,k1-dwc3", &spacemit_k1_dwc3},
+@@ -240,6 +285,7 @@ static const struct of_device_id dwc3_generic_of_match[] = {
+ 	{ .compatible = "eswin,eic7700-dwc3", &eic7700_dwc3},
+ 	{ .compatible = "samsung,exynos8855-dwc3", },
+ 	{ .compatible = "starfive,jhb100-dwc3", },
++	{ .compatible = "st,stm32mp25-dwc3", &stm32mp25_dwc3 },
+ 	{ /* sentinel */ }
+ };
+ MODULE_DEVICE_TABLE(of, dwc3_generic_of_match);
+-- 
+2.53.0
 
