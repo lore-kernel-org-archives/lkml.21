@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797070263;
-	b=LNcZ3iR4ToN62K3TJHqRqZcg3mThJPNaESTDaA1EamQPL4TNnT9myF2m84tO209mHsBk
-	 Nnta3DZYKKuo2Px/ldgIkbqRsSlRtm5s7WD++6T664sEKYZWWKA/3b6U1jO/jFccaP4+v
-	 amMfNFdA8GTjHQMHYVwnT5o0ZDP0+uPL4tRCJpaIbI92yCK7WuK283u3VWyWQsMvr3kJ9
-	 fFbKN/3iOezIKAXy+xduMXhmkSblkdgEgXkjwf+0WPN65aeIWV7lFNu+9MrKyTmbwcDVC
-	 kU3CPzH2llVxsp65mtrrC62J/PlCZscyG0RYnd/0ZZtCjwsSmug+YQ0g1Px0DpkxmHA==
+	t=1797070260;
+	b=g682haJXGNeAdiCZzDmXqT2jEBbp3vxAiM9DnkXNS4BsrnYtvnS+MABL7YUrX6MnpT3Z
+	 bfDCX5M0zAkR/9l183uV3LD9Em5YIkXcSPnpzcGPpRNyEPjqoPkzO1y9MdolwjNvCRoJw
+	 HMwqPg+oV0ylWJyTXKO7ypOEnSkk4bSCYN0vk9YdKWxuULpKpqHV2tM3YiG/FC/8YUjX6
+	 TG1/aXy9vxHsKaPJQZuVD1L090M5kvjHSxScHBjyf8DYx9HMKrN+np+AdSq/CfRYgiDb3
+	 U1V2UCnPzEb0wR5qQNoyqtFLjNyp0KG5/3YM7i7VQix896+ZR4rr+28KoZKNelaDfGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797070263;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797070260;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=FpIwTprV0JJeYefMICm7EZqGUt+s16RXggpu917BIOw=;
-	b=m3pTD87BPhzI1G1hZsLa7pQogUV9Gyp9qBS50emQeHs2KEWvIWI2ZAj3sf+cagVyY46K
-	 XjmZJC1dkUpgM+q/11q3QaIzHB68A/6wqvnIwdIF7JBf5c95goq1DWdm+JZ6UI74GFuPl
-	 Kj9Evp3xWZbfp58AxyYeu2nB6+jC0DighRytARfsSanA5hbextnqLEMbkqFlYCbJDfx40
-	 sPsarQDiPMEih5I5giy+obcL9YES79x2veJpRBuB+o6QZ04GmrhRDqP1oxdY/oKa4y1bP
-	 2GzPap7l0MEw1tbgNzUC5iHypaWx5zmybqkTu4RoI4e/G4ouLRopk2Q/Z34rcOwIRTQ==
+	bh=MMZo3nuRq1fNHuJksLQJwxEmDaAgLmjYoo7tCQUCoPg=;
+	b=awdjbq42ZPJw60UELyVAR9SEr/S3uvTfPGs6d86sdPVZmCUa5PEF0Tk9CW1lCmLAF7aO
+	 xbzEZCn+w9XvAkEfZb16bDUS2Jfwhisy/XJI4NFb0xVciK2c+EMi2mI75bHAy7sw1Nmls
+	 0tj2hrwlHpecY9J3htgu/IVq/UFn/fo6MYbzKag2wvvNdVhlu7QvTrrFBYmO83NbvC7a9
+	 DPabzNx7i61WmlhhWxtIAuO/IakFEmyDoAUyA+s0VYy1y7chny1vyWIA0KxIgjL63aps8
+	 RiC8FJ0eKROR3w2gSJVsYDbnevSGOB9Hl673li3rtN5+8Qsy3dwmFUGy6htigCSLJBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HmMZU+5k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kaMmQaCn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A39F606A33B;
-	Sat, 12 Dec 2026 10:11:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 963B4606A31A;
+	Sat, 12 Dec 2026 10:11:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HmMZU+5k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 506641F01562;
-	Sat, 12 Dec 2026 10:11:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kaMmQaCn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E8131F00936;
+	Sat, 12 Dec 2026 10:10:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797070263;
-	bh=FpIwTprV0JJeYefMICm7EZqGUt+s16RXggpu917BIOw=;
+	s=k20260515; t=1797070260;
+	bh=MMZo3nuRq1fNHuJksLQJwxEmDaAgLmjYoo7tCQUCoPg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=HmMZU+5keOEZCt2JIU5PALw1Mq44noFcGO97WeNupbNHS/ENN+c5JSm+XbsYcnWbl
-	 HcuRGJmvBIoaJGb5bznnC0OmHSKP/R1nuvwXpcO30OHg+sagoce20aydqZFpr6DXPd
-	 FcckW8Yl3sswJ9B2pEOhR7j0rhmiMBFK0d+d5MyLrwfW/Z0VnBmQUvODYKrO4iiISp
-	 AksYe/rgV5y8Ibltm8hNktOMSi7PysbLg+89JMS22OtnGJYoExbiz8BQw8LsLmeLii
-	 e3itkDkBF0TbaSu0Ij1mIUUZgrNLi4gefOqr44sxJ7tTrcRx13Agmc1t4CoxNXiBbO
-	 bVc8mTP0VADBw==
-Subject: Re: [PATCH net-next v7 3/4] net: phy: realtek: add PTP clock support
- for RTL8127a
+	b=kaMmQaCno3DothrEe9H2XCdX+g/LBeT+QgIK9owImQFP3SYZtw6sn/wLrZ2Fbsxqv
+	 eSFvo8N/8VHsvWykT61hYRmHaQf3OPRegwNCo2AUWJ4MikH8wHIi6Mo6mWtgQOlCy+
+	 b7S8bUxM7jWSpUsizwzebEz6W02Bwfbejbl9PL+OW6qduvtaTgSxiSUcsh3/5lSkbL
+	 mxsoF4/ASPIeAlzkLEXmsZ8K+2UmbdAluYAp8Br+dAyUAwMo4ghmhpL+RzKPzlkIDg
+	 of6pIWudfDaoJSKerBlx0mmLfHFyaqN0s1X2PsKq7BP++jOnHn4pK+SVW9Mv5qOefX
+	 9hzYWL+QyifDg==
+Subject: Re: [PATCH net-next v7 1/4] net: ethtool: tsconfig: allow selecting a
+ provider
 From: netdev-bot+sashiko@kernel.org
 To: javen_xu@realsil.com.cn
 Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
  davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
  nb@tipi-net.de, maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
  linux-kernel@vger.kernel.org, daniel@makrotopia.org, vladimir.oltean@nxp.com
-Date: Sat, 12 Dec 2026 10:11:01 +0000
-Message-ID: <179707026182.3148.5525022979049958295@kernel.org>
-In-Reply-To: <20261208092343.778-4-javen_xu@realsil.com.cn>
-References: <20261208092343.778-4-javen_xu@realsil.com.cn>
+Date: Sat, 12 Dec 2026 10:10:58 +0000
+Message-ID: <179707025875.3148.7534191208381283419@kernel.org>
+In-Reply-To: <20261208092343.778-2-javen_xu@realsil.com.cn>
+References: <20261208092343.778-2-javen_xu@realsil.com.cn>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,10 +65,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 2
+Critical: 0 · High: 0 (1) · Medium: 2 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,198 +76,195 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] Every PHC operation (rtl8127a_ptp_settime,
-  rtl8127a_ptp_adjfine, rtl8127a_ptp_adjtime, rtl8127a_ptp_gettimex64)…
-- [Medium] rtl8127a_ptp_probe() runs rtl8127a_ptp_hwtstamp_disable()
-  without checking that the MAC is powered.
-- [Low] The commit message lists what probe does to the hardware: SyncE
-  and the timestamp interrupts are disabled, PTP_CTL_EN is cleared and…
-- [Low] rtl8127a_ptp_hwtstamp_disable() sets RTL8127A_PHY_RST (bit 15 of
-  VEND2 0xa640) with rtl8127a_ptp_modify() and returns at once.
+- [Medium] After this patch, a PHY timestamper on a MAC that cannot
+  timestamp works only through a dev->hwprov selection made over ethtool…
+- [Medium] ethnl_set_tsconfig() decides has_hwts from whether the
+  ndo_hwtstamp_set pointer exists, not from whether the MAC can actually…
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the patch
+  widens who can reach it.
 
 --
 
-net: phy: realtek: add PTP clock support for RTL8127a
+net: ethtool: tsconfig: allow selecting a provider
 
-This patch registers a PTP hardware clock for the PTP block in the
-internal PHY of RTL8127A (RTL8261C). The clock can be read, set, stepped
-and frequency adjusted through vendor MMD registers. At probe the PTP
-block is put into a disabled state, and PHC operations return -EBUSY
-instead of resuming the MAC when it is runtime suspended.
+This patch relaxes the check in ethnl_set_tsconfig(). A hwtstamp provider
+can now be selected through ETHTOOL_MSG_TSCONFIG_SET even when the device
+has no active time stamping source, and the "disable current time
+stamping" step is skipped in that case. The commit message also states
+that new PHY drivers should rely on dev->hwprov rather than
+default_timestamp.
 
-> diff --git a/drivers/net/phy/realtek/realtek_ptp.c b/drivers/net/phy/realtek/realtek_ptp.c
-> new file mode 100644
-> index 0000000000000..49e3f0ed8417e
-> --- /dev/null
-> +++ b/drivers/net/phy/realtek/realtek_ptp.c
-> @@ -0,0 +1,388 @@
-
-[ ... ]
-
-> +static int rtl8127a_ptp_hwtstamp_disable(struct rtl8127a_ptp *ptp)
-> +{
-> +	int ret;
-> +
-> +	mutex_lock(&ptp->lock);
-> +
-
-[ ... ]
-
-> +	ret = rtl8127a_ptp_modify(ptp, RTL8127A_PHY_RST_CTL, 0,
-> +				  RTL8127A_PHY_RST);
-
-[Severity: Low]
-
-The commit message describes the probe-time initialization as:
-
-  At probe, the PTP block is initialized to a clean
-  state: SyncE and the timestamp interrupts are disabled, PTP_CTL_EN is
-  cleared. The frequency adjustment is cleared, and setting the time is
-  left to userspace.
-
-However, rtl8127a_ptp_hwtstamp_disable() also ends by setting
-RTL8127A_PHY_RST (bit 15 of VEND2 0xa640) with a read-modify-write. This
-runs from rtl8127a_ptp_probe(), and again from rtl8127a_ptp_remove() when
-the MAC is active.
-
-Could the commit message, or a comment here, say what this reset affects
-and why the PTP setup needs it?
-
-Later in the series, the same write is also the last step of
-__rtl8127a_ptp_hwtstamp_enable() in "net: phy: realtek: add hardware
-timestamping for RTL8127a". So it runs on every hwtstamp enable and
-disable, not only at probe.
-
-[Severity: Low]
-
-Does this need to wait for the reset to complete? The bit is set and the
-function returns right away. In rtl8127a_ptp_probe() the next step is
-rtl8127a_ptp_adjfine(). That function writes the CFG_TIME rate registers
-and issues a CLK_CFG EXEC, which has only a 1 ms completion poll.
-
-If bit 15 starts a reset that is still running, could the rate writes be
-lost or overwritten by reset defaults? Then the frequency adjustment would
-not actually be cleared. Could the EXEC poll also time out with
--ETIMEDOUT and leave PTP disabled?
-
-Other PHY reset helpers such as genphy_soft_reset() and
-genphy_c45_pma_soft_reset() poll for the reset bit to clear before they
-touch the PHY again.
-
-Also, rtl8127a_ptp_modify() always writes the whole register back. Would
-any other command bits in 0xa640 that read back as 1 be issued again
-here?
-
-The tree doesn't document how this bit behaves in hardware, so this may
-be harmless if it doesn't affect the PTP block.
-
-[ ... ]
-
-> +static int rtl8127a_ptp_pm_get(struct rtl8127a_ptp *ptp)
-> +{
-> +	/* Without CONFIG_PM the MAC is always powered */
-> +	if (!IS_ENABLED(CONFIG_PM))
-> +		return 0;
-> +
-> +	if (pm_runtime_get_if_active(ptp->phydev->mdio.bus->parent) > 0)
-> +		return 0;
-> +
-> +	return -EBUSY;
-> +}
-> +
-> +static void rtl8127a_ptp_pm_put(struct rtl8127a_ptp *ptp)
-> +{
-> +	pm_runtime_put_noidle(ptp->phydev->mdio.bus->parent);
-> +}
+> diff --git a/net/ethtool/tsconfig.c b/net/ethtool/tsconfig.c
+> index 2db0e7ba8b9f5..9c983666a1b02 100644
+> --- a/net/ethtool/tsconfig.c
+> +++ b/net/ethtool/tsconfig.c
+> @@ -300,14 +300,16 @@ static int ethnl_set_tsconfig(struct ethnl_req_info *req_base,
+>  	struct hwtstamp_provider *hwprov = NULL;
+>  	struct net_device *dev = req_base->dev;
+>  	struct nlattr **tb = info->attrs;
+> +	bool has_hwts;
+>  	int ret;
+>  
+>  	if (!netif_device_present(dev))
+>  		return -ENODEV;
+>  
+> -	if (!dev->netdev_ops->ndo_hwtstamp_set &&
+> -	    !phy_is_default_hwtstamp(dev->phydev) &&
+> -	    !netdev_ops_lock_dereference(dev->hwprov, dev))
+> +	has_hwts = dev->netdev_ops->ndo_hwtstamp_set ||
+> +		   phy_is_default_hwtstamp(dev->phydev) ||
+> +		   netdev_ops_lock_dereference(dev->hwprov, dev);
+> +	if (!has_hwts && !tb[ETHTOOL_A_TSCONFIG_HWTSTAMP_PROVIDER])
+>  		return -EOPNOTSUPP;
 
 [Severity: Medium]
 
-Can a short-lived PHC reference stop r8169 from ever runtime suspending?
+After this change, a PHY timestamper behind a MAC without timestamping
+only works through a dev->hwprov selection made over ethtool netlink.
+Does that selection survive an interface down/up?
 
-r8169 only tries to runtime suspend from one-shot triggers. On link loss,
-rtl_mac_link_down() calls pm_runtime_idle() once. rtl8169_runtime_idle()
-then arms a single deferred suspend:
+The commit message says new PHY drivers should rely on dev->hwprov rather
+than default_timestamp. The RTL8127a driver later in this series does
+that: rtl8127a_ptp_probe() sets phydev->mii_ts but never sets
+default_timestamp.
 
-drivers/net/ethernet/realtek/r8169_main.c:rtl8169_runtime_idle() {
-    ...
-	if (!netif_running(tp->dev) || !netif_carrier_ok(tp->dev))
-		pm_schedule_suspend(device, 10000);
-    ...
-}
+r8169 connects the PHY in rtl_open() and disconnects it on close:
 
-The idle call or the 10 s suspend timer may run while one of these
-functions holds the reference from pm_runtime_get_if_active():
+rtl8169_close()
+  phylink_disconnect_phy()
+    phy_disconnect()
+      phy_detach()
+        phy_detach_internal()
 
-  rtl8127a_ptp_settime()
-  rtl8127a_ptp_adjfine()
-  rtl8127a_ptp_adjtime()
-  rtl8127a_ptp_gettimex64()
+phy_detach_internal() then drops the selection:
 
-In that case rpm_check_suspend_allowed() sees usage_count != 0 and the
-attempt fails with -EAGAIN.
+	if (hwprov && hwprov->phydev == phydev) {
+		rcu_assign_pointer(dev->hwprov, NULL);
+		kfree_rcu(hwprov, rcu_head);
+	}
 
-pm_runtime_put_noidle() only drops the counter and never re-runs the idle
-check, so nothing retries the suspend:
+When the interface comes back up:
 
-CPU1 (phc2sys/ptp4l)                CPU2
-rtl8127a_ptp_gettimex64()
-  rtl8127a_ptp_pm_get()
-    pm_runtime_get_if_active()
-                                    rtl_mac_link_down()
-                                      pm_runtime_idle()
-                                        -> -EAGAIN, no suspend scheduled
-  ...
-  rtl8127a_ptp_pm_put()
-    pm_runtime_put_noidle()
-      -> no idle check
+- dev_set_hwtstamp_phylib() computes phy_ts = false, because
+  phy_is_default_hwtstamp() fails. It then returns -EOPNOTSUPP, because
+  r8169 has no ndo_hwtstamp_set.
+- __ethtool_get_ts_info() falls back to the MAC get_ts_info and reports
+  no PHC.
+- skb_clone_tx_timestamp() and skb_defer_rx_timestamp() return early.
 
-Would the MAC then stay in D0 with no link until the next link change or
-open/close? The commit message says the PHC should not affect the MAC's
-power state, and this seems to work against that.
+Tools that only use SIOCSHWTSTAMP and ETHTOOL_GET_TS_INFO, such as ptp4l,
+cannot find or enable the PHY timestamper on their own. The selection
+also can't be made in advance while the interface is down, because the
+PHY is not attached or in the link topology at that point.
 
-[ ... ]
+The clearing in phy_detach_internal() predates this patch. Is it intended
+that the PHY timestamp source is silently lost on every down/up?
 
-> +int rtl8127a_ptp_probe(struct phy_device *phydev)
-> +{
+If so, should this be documented somewhere, for example in the
+default_timestamp kernel-doc in phy.h, the phy_is_default_hwtstamp()
+comment, or Documentation/networking?
 
-[ ... ]
+[Severity: High]
 
-> +	ret = rtl8127a_ptp_hwtstamp_disable(ptp);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = rtl8127a_ptp_adjfine(&ptp->info, 0);
-> +	if (ret)
-> +		return ret;
+This is a pre-existing issue and was not introduced by this patch, but
+the relaxed check here makes it reachable on more devices.
+
+hwprov->phydev is a raw pointer, and no reference is held on the PHY. The
+only place that clears dev->hwprov when its PHY goes away is
+phy_detach_internal().
+
+phy_sfp_connect_phy() adds an SFP-module PHY behind a PHY-driven SFP cage
+to dev->link_topo via phy_link_topo_add_phy(). That PHY is never attached
+to the netdev with phy_attach_direct().
+
+ethtool_phy_get_ts_info_by_phc() walks dev->link_topo->phys, so
+tsconfig_set_hwprov_from_desc() can store that module PHY in
+hwprov->phydev.
+
+When the module is unplugged:
+
+sfp_sm_phy_detach()
+  sfp_remove_phy()
+    phy_sfp_disconnect_phy()
+      phy_link_topo_del_phy()
+      phy_set_upstream_port(phy, NULL)
+  phy_device_remove()
+  phy_device_free()
+
+phy_sfp_disconnect_phy() never checks dev->hwprov. Can
+dev->hwprov->phydev then be left pointing at the freed phy_device?
+
+These paths would dereference it afterwards:
+
+- skb_defer_rx_timestamp() and skb_clone_tx_timestamp() on the RX/TX
+  path, through phydev->mii_ts
+- dev_get_hwtstamp_phylib() and dev_set_hwtstamp_phylib()
+
+Before this patch, the same path was reachable only when the MAC had
+ndo_hwtstamp_set. With this patch it is also reachable on MACs with no
+timestamping source at all.
+
+>  
+>  	if (tb[ETHTOOL_A_TSCONFIG_HWTSTAMP_PROVIDER]) {
+> @@ -411,9 +413,12 @@ static int ethnl_set_tsconfig(struct ethnl_req_info *req_base,
+>  		/* Disable current time stamping if we try to enable
+>  		 * another one
+>  		 */
+> -		ret = dev_set_hwtstamp_phylib(dev, &zero_config, info->extack);
+> -		if (ret < 0)
+> -			goto err_free_hwprov;
+> +		if (has_hwts) {
+> +			ret = dev_set_hwtstamp_phylib(dev, &zero_config,
+> +						      info->extack);
+> +			if (ret < 0)
+> +				goto err_free_hwprov;
+> +		}
 
 [Severity: Medium]
 
-rtl8127a_ptp_hwtstamp_disable() runs here without the MAC power check
-that the PHC ops use. Only the following rtl8127a_ptp_adjfine() calls
-rtl8127a_ptp_pm_get().
+has_hwts depends on whether the ndo_hwtstamp_set pointer exists, not on
+whether the MAC can actually timestamp. Will provider selection still
+fail on MACs whose driver has the ndo but whose hardware has no
+timestamping?
 
-What happens if the PHY driver binds while the r8169 PCI function is
-runtime suspended in D3hot?
+For example, tg3_hwtstamp_set() does:
 
-That can happen when the interface is down with runtime PM allowed, and
-the realtek module is reloaded or the PHY is rebound through sysfs. The
-driver core only resumes dev->parent. Here that is the mii_bus device,
-which has runtime PM disabled, so the PCI device stays suspended.
+	if (!tg3_flag(tp, PTP_CAPABLE))
+		return -EOPNOTSUPP;
 
-In that state r8168_phy_ocp_read() returns 0xffff.
-rtl8127a_ptp_modify() treats that as a valid value and writes it back,
-and the device drops the write. The SYNCE_CTL, INER, PTP_CTL and PHY_RST
-updates then "succeed" without reaching the hardware.
+stmmac_hwtstamp_set() also rejects every config before validating it,
+including the all-zero config:
 
-rtl8127a_ptp_adjfine() then returns -EBUSY. rtl_internal_nbaset_probe()
-only prints "PTP support disabled: -16", and the PHC is never registered
-for this binding, even after the interface comes up and the MAC resumes.
+	if (!priv->plat->clk_ptp_rate ||
+	    !(priv->dma_cap.time_stamp || priv->adv_ts)) {
+		NL_SET_ERR_MSG_MOD(extack, "No support for HW time stamping");
+		...
+		return -EOPNOTSUPP;
 
-Should the whole init sequence have the same MAC power precondition, for
-example by resuming the MAC around it? Or should it be deferred until the
-MAC is active?
+Take such a device with a PHY timestamper that is not default_timestamp.
+Examples are a DT mii_timestamper set up by
+fwnode_mdiobus_register_phy(), or a new PHY driver that follows this
+commit's guidance. Here has_hwts is true.
 
-[ ... ]
+dev_set_hwtstamp_phylib() with zero_config then sees hwprov == NULL and a
+non-default PHY, so it takes the NETDEV path. ndo_hwtstamp_set() returns
+-EOPNOTSUPP, the code jumps to err_free_hwprov, and the PHY provider is
+never installed.
+
+This behaves the same as before the patch, so nothing regresses. Still,
+the commit message says:
+
+  This patch makes it possible to select a PHY time stamper on a MAC
+  without time stamping support.
+
+Could -EOPNOTSUPP from the zeroing call be treated as "nothing to
+disable"? That would cover both the missing-ndo case and this one.
+
+>  
+>  		/* Change the selected hwtstamp source */
+>  		__hwprov = rcu_replace_pointer(dev->hwprov, hwprov,
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208092343.778-1-javen_xu%40realsil.com.cn
