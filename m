@@ -1,65 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.177.127.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.12.242.74
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797097190;
-	b=s4UP9k3h+XB3+PAYNPegZTAxT18MKaCCzCwhjFjH6rei3Oh5q56jjxCyrUCyI7tEZPa9
-	 FCY5in+lTw2rr/dl4yLGaBnIkqCfFTFCvDezKndr4KLtqycbeSdIOtv5zWvMtBcyTDAom
-	 2bjMTlGE4T3zn/3vffHrMFw2QpJ92FOTVtyPgysi6pMAmq/r6/n+IlnP41oBpabwusfbW
-	 TY527WnZ9VszBIWFPZH0w4l5fDCme040CzqhJMSYUkyboF6UHEc3m2pUw1HI+C8zxIT3/
-	 H5ooQ1i8Zsffc5YJGboemYAgY8N882B7t5DcV9VJNppwQ48KlQdeSub1cilV9aiE7WQ==
+	t=1797097238;
+	b=jBFfHdOni+T/M3IX5mrehzcqU8SxuH8FsWgLnIfK59UZP9MZTxtNx9IIDpPmODWO30x8
+	 RG0cgZ0ZNIW3hgMTc51sRjGDMFcsVmbLgXmA6lL+A2lYLIUJU5K5HpLksFYSeGB3+Qry2
+	 GRcuiyejFP2Wn1C3OgDHogcBHYvAuH4FewqLmqNw3B4AqNt0IV+4X/z+z3p97nUiIz+k7
+	 apSGm6YZ/tZrzckEunPTEipE3evlMrNkzlSnpuMT/PqjPiuB7ztm9jLJRy9XuhH9xReBs
+	 0r4q8GLtXFwigOGwS5BeBBZah+Fme+DNuy+SWTCmHE02CdCx4XXauLItrUfEFZgPMfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797097190;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Envelope-From;
-	bh=UqqfFTDXrtgHF4iMuk1pVdelz2ZWJxxYvAT/uHWP+CU=;
-	b=XVXFWQ4yXWqEvlml5CuVtsFiPCE2mRyrmXxNzaBdq+ORJ8xKYHM+S0wrH97wGpBEWz+z
-	 2buxcoYVD5Owut7r29h5ue+UfLlviIl2lmxfC8P4cZb/CCG8T0IFH3rxZMDWnigVoYc5S
-	 ulJoiUqcacz4a5jDxnbz8x6ohrky/jgdeAIKNXBCF26lxNqNngiX3AjSwdchHiDFQ8U+l
-	 XCBXpPWDI9CRk4FYNBnckwYG/5UefTrIhKNi6dinGMhCro+YxwQjG2Qz+VYzY1HlFz/bw
-	 g+7vp5r4zTN7GLeUcBnPC7CsuUq4gcKQV7284CrZq9nDUL4xKN2ayCkti/MygoY7keA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797097238;
+	h=DMARC-Filter:Received:DKIM-Signature:X-ME-Helo:X-ME-Auth:X-ME-Date:
+	 X-ME-IP:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=SA2Iu6bx3Z18dJQ7deKzkJyFrKBacE6GPV2RQlt9y8o=;
+	b=fl1RI1qabFBChg1+MCc6NN3Uc436Z98CG2kRlgYmMQwO51HTmO1kdlsbJKD4byP0sM06
+	 DqKwkWjWNvebsWggM4rpXGzjtoZ7BtwDxWPgvXxufxBPOFLslVO1jNwrRKJYtgcCENRC6
+	 qpsD23EKNwCXLFe6Df43/6TSv2oNau0suIlb7qgHjXS1n4jhnkaNqH2qZL7XWa2IKmjsx
+	 MKi0UOBDk57/P7a89XUmS6XTmdKdcebBMJCw0M0PI+kLqv4ew59YvP38BjU/NP5g2GmnN
+	 A+oC7CjJ3BwcX0umfG4Uirf8UACtfbipGTffHp+FGLfTDpBBMVpIiO2QJ0JU8YyJ97A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tychen.cc;
-	spf=pass smtp.mailfrom=tychen.cc;
-	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=be06+IuZ;
-	arc=none smtp.remote-ip=198.177.127.221
-Received: from out-utut-a221.jellyfish.systems (out-utut-a221.jellyfish.systems [198.177.127.221])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=wanadoo.fr;
+	spf=pass smtp.mailfrom=wanadoo.fr;
+	dkim=pass header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=gN5SIYzB;
+	arc=none smtp.remote-ip=80.12.242.74
+Received: from smtp.smtpout.orange.fr (smtp-74.smtpout.orange.fr [80.12.242.74])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 639AC606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 17:39:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 639AC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C23F606A31A;
+	Sat, 12 Dec 2026 17:40:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C23F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wanadoo.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wanadoo.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=be06+IuZ
-Received: from [10.18.116.108] (unknown [151.145.76.168])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jmtxF3g9Lz8sWP;
-	Sat, 12 Dec 2026 17:39:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
-	s=spacemail; t=1797097187;
-	bh=UqqfFTDXrtgHF4iMuk1pVdelz2ZWJxxYvAT/uHWP+CU=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=be06+IuZLv/mPnP5StMWiFXXbD5h9mf/gAr92rMviIJcLeikzYzpbXcHrHmFaixIS
-	 jp3mWsxIx/bOH6d3xPwxzkzI/i6oH5+AB2bEoaf42ff4FaaLQ1uc1VaCDXwBd88hqV
-	 V3J5dcVvgWgkVey2afGtBbIshOLSlYzRPus3lyTn69vgXpxaDzmcseNunCKAZroQWC
-	 gIqfotEGRb9dUv5LBurAPAb3i5U8D+J4nCXbese2U1cdx/lDrgN6F9UwhFKlLwvO9i
-	 ghHB7bUHFtNApmuEUU/0+A17wLY7YK+s9H3VeLP9nZ7xgYSwpDV0n3ZIzYdPoeB9dI
-	 RY/F6W7qaOk7Q==
-From: Tianyi Chen <hi@tychen.cc>
-To: Tejun Heo <tj@kernel.org>, Josef Bacik <josef@toxicpanda.com>,
- Jens Axboe <axboe@kernel.dk>
-Cc: Yu Kuai <yukuai@fygo.io>, Johannes Weiner <hannes@cmpxchg.org>,
- Michal Koutny <mkoutny@suse.com>, linux-block@vger.kernel.org,
- cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, hi@tychen.cc
-Subject: Re: blk-throttle: does io.max bound metadata writes over time?
-In-Reply-To: <20261201163652.467289-1-hi@tychen.cc>
-References: <20261201163652.467289-1-hi@tychen.cc>
-Date: Sun, 13 Dec 2026 02:39:31 +0900
-Message-ID: <179709717143.803298.3902246217040384168@tychen.cc>
+	dkim=pass (2048-bit key, unprotected) header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=gN5SIYzB
+Received: from device-42.home ([IPv6:2a01:cb10:785:b00:9f13:a1ff:dc18:901b])
+	by smtp.orange.fr with ESMTPSA
+	id cR5AxDIvnnXwPcR5AxX7da; Sat, 12 Dec 2026 18:40:28 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wanadoo.fr;
+	s=t20230301; t=1797097228;
+	bh=SA2Iu6bx3Z18dJQ7deKzkJyFrKBacE6GPV2RQlt9y8o=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=gN5SIYzB8UlqXhM9Y7rzjdrWnwFq59BjNjKgAfC1d9c54rPsQZVjJegjTVzCFp83/
+	 tZBW1xSLslp0VuClGkxbXo6X9r+ayi/M3PzJhB87NNOeQ+6qan2FuLOyZfL+1hGzgJ
+	 viFG64AZX1LX9oZ2kQvMrR7PipMbqdu6R/C5HXn8oTO8oTi2f9gZ2QRX9uIoRLJd/B
+	 vym/7C/Q+Mg6zysZH7bVL6XK43OtN59KmZuRhoaYP7nrOjOb7QLiiKfBwlDKWhUFuE
+	 jpgCqlpqV988+FXh7phQymicn7Ck8piRYqGVYdG0e90m5fnVl8PNcxBaG+Tp2GeCxj
+	 3c94skcgsfigw==
+X-ME-Helo: device-42.home
+X-ME-Auth: Y2hyaXN0b3BoZS5qYWlsbGV0QHdhbmFkb28uZnI=
+X-ME-Date: Sat, 12 Dec 2026 18:40:28 +0100
+X-ME-IP: 2a01:cb10:785:b00:9f13:a1ff:dc18:901b
+From: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
+To: Ming Qian <ming.qian@nxp.com>,
+	Zhou Peng <eagle.zhou@nxp.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	kernel-janitors@vger.kernel.org,
+	Christophe JAILLET <christophe.jaillet@wanadoo.fr>,
+	linux-media@vger.kernel.org
+Subject: [PATCH] media: amphion: Constify struct vpu_inst_ops
+Date: Sat, 12 Dec 2026 18:40:15 +0100
+Message-ID: <61bc20c9258bca9ddd8d964e6197c9939f21ea87.1797097197.git.christophe.jaillet@wanadoo.fr>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,27 +71,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
-X-Envelope-From: hi@tychen.cc
+Content-Transfer-Encoding: 8bit
 
-> Does io.max have a long-term rate guarantee for metadata writes?
+'struct vpu_inst_ops' is not modified in these drivers.
 
-I tried one data write after a burst of fsyncs. Adding a 500 ms
-pause cut the total time from 2.01 s to 0.55 s, including the pause.
+Constifying these structures moves some data to a read-only section, so
+increases overall security, especially when the structure holds some
+function pointers.
 
-On v7.4-rc6 (XFS on write-back virtio), one thread created and
-fsynced 64 empty files, then did a 4 KiB O_DIRECT overwrite of a
-separate, prewritten file. Each run used a fresh cgroup with
-wiops=32 throughout.
+On a x86_64, with allmodconfig:
+Before:
+======
+   text	   data	    bss	    dec	    hex	filename
+  96168	  19184	     64	 115416	  1c2d8	drivers/media/platform/amphion/vdec.o
+  57253	  10056	    128	  67437	  1076d	drivers/media/platform/amphion/venc.o
 
-Across three boots, pwrite() took 1.95-1.96 s right after the last
-fsync() and 1.8-1.9 ms after the sleep. In both cases io.stat showed
-64 writes after the fsyncs and 65 when pwrite() returned.
+After:
+=====
+   text	   data	    bss	    dec	    hex	filename
+  96392	  18960	     64	 115416	  1c2d8	drivers/media/platform/amphion/vdec.o
+  57477	   9832	    128	  67437	  1076d	drivers/media/platform/amphion/venc.o
 
-It looks like tg_update_slice() resets io_disp[WRITE] once the
-slice expires with no writes queued. Is that where we expect the
-payback for those metadata writes to stop?
+Signed-off-by: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
+---
+Compile tested only.
+---
+ drivers/media/platform/amphion/vdec.c | 2 +-
+ drivers/media/platform/amphion/venc.c | 2 +-
+ drivers/media/platform/amphion/vpu.h  | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-Thanks,
-Tianyi
+diff --git a/drivers/media/platform/amphion/vdec.c b/drivers/media/platform/amphion/vdec.c
+index 75808482d090..1d8c2da58c5d 100644
+--- a/drivers/media/platform/amphion/vdec.c
++++ b/drivers/media/platform/amphion/vdec.c
+@@ -1878,7 +1878,7 @@ static int vdec_get_debug_info(struct vpu_inst *inst, char *str, u32 size, u32 i
+ 	return num;
+ }
+ 
+-static struct vpu_inst_ops vdec_inst_ops = {
++static const struct vpu_inst_ops vdec_inst_ops = {
+ 	.ctrl_init = vdec_ctrl_init,
+ 	.check_ready = vdec_check_ready,
+ 	.buf_done = vdec_buf_done,
+diff --git a/drivers/media/platform/amphion/venc.c b/drivers/media/platform/amphion/venc.c
+index 2ba4ae20f829..8b89d1ff76e4 100644
+--- a/drivers/media/platform/amphion/venc.c
++++ b/drivers/media/platform/amphion/venc.c
+@@ -1242,7 +1242,7 @@ static int venc_get_debug_info(struct vpu_inst *inst, char *str, u32 size, u32 i
+ 	return num;
+ }
+ 
+-static struct vpu_inst_ops venc_inst_ops = {
++static const struct vpu_inst_ops venc_inst_ops = {
+ 	.ctrl_init = venc_ctrl_init,
+ 	.check_ready = venc_check_ready,
+ 	.input_done = venc_input_done,
+diff --git a/drivers/media/platform/amphion/vpu.h b/drivers/media/platform/amphion/vpu.h
+index bfd171a3ded4..780fe9251599 100644
+--- a/drivers/media/platform/amphion/vpu.h
++++ b/drivers/media/platform/amphion/vpu.h
+@@ -256,7 +256,7 @@ struct vpu_inst {
+ 	unsigned long cmd_seq;
+ 	atomic_long_t last_response_cmd;
+ 
+-	struct vpu_inst_ops *ops;
++	const struct vpu_inst_ops *ops;
+ 	const struct vpu_format *formats;
+ 	struct vpu_format out_format;
+ 	struct vpu_format cap_format;
+-- 
+2.56.1
+
