@@ -1,70 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797040922;
-	b=IBD8q2/jpoFAw9aRMYpzt2RZuccJLkkL+0h2AuiFPqYyHZljF0FxsUD3MheBbcbcOloP
-	 CAcyYcFLw/hjzTn/AXeia81Bgqyve5h27R2PZMBUV8q0cIoZ40dQnFVHzZdBsinzVb8TT
-	 mFhGhSt1hhLUuunKNrJ5YGKQ7j2uy2ZKAKCmPKr5rmSB6W+8owmdUQvcysSZ3426grzee
-	 PnznH67ro9DPd24y+XzNNSNAQcRLfAp4HnZddVBhVEOTesX3/E5Qf243FfTIcTE4BbrWK
-	 7SKKSCmxYXxpWPVB3x9kN/UcoKm0uJwkMiAFzvL1OHdILldPxo95mAUFNdsH/FkmRFA==
+	t=1797041348;
+	b=KEuzTv3l4LDHraJ3+Jga83rBCCdpNSqdLE4B7aJgtOI7/F0RJtmSRcW6iE3Y+3Y7TSkE
+	 5IF25VDWHPJ+ryaIlUhK07YPsdNH2URxs53ga5YcugHbvg0uceVG9xw7IeQD1cMUe6OrN
+	 SqEbQ48988xlmYZKYveBCvFk8gsP84g+gvX9F0XPOmeDdLtbrPUzg/6vNlziFAjKCt4XS
+	 0Mu725vUKsNpzZceyp84iq5vqoL4obHVUKjXMQHe8Z35OJGt+IzMv/Uf+M2bXcKBeAHGo
+	 HOIEoTLKqDR5weT96jeRrsa6d+SKFzzE4g7RXh96lJ3B1L2DXfLgKYJrQsI+z3ZFu9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797040922;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FTzZiWnlooFXHbWHhuYdAubiAL2GNO9XunOgoXz1YnI=;
-	b=gGnnwPbByUniLO21fQ0UC2ck9KV6A/128q7QUAz8nszHyEaYxJXmY9vuoDpSMzdio1q/
-	 Wy9pKWabBcnEnpmBwo7RfiFRAG+Ob+6rc0ojaIq9OIJErkwTY7MdMJOawnHdTB0TQllTP
-	 NR6nhcPh9wpQqs/lghEObBvBpISNLjhw+ToEn+VkYx4XuBIdH08k3rj2hhDo+ufbNdV6u
-	 OhNQirS/n3nwRsBTPn7Z72P+xKZVjsV0B6JsLGLS2IGJMZnJvl2vc5SE6B3zHhQQN8d9f
-	 Ayz9P5iuVakZvwOGf4MHnsOBkCDBLS2anEgFtO9Uwj0Bba6vyc9z7QHQGXcmH0nVFvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797041348;
+	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=DJyHHGnmyI1QsgIUqY8YMbQkoUCimx354phr5AkdapI=;
+	b=4Gp0CM88HRqpAy5pWTSjfh95fyoiOR+Ho84Hna/n/UCof9ZUIebPXgyiDEK4a2pSzjJN
+	 HPmdXXvDJweTwq3xiV2nNdzk565Y19APd+2BEVvQtbpSqvzZjzS7Mp4oqi1GP5SWfOhhM
+	 FqBxD7MMExgPt2A3vOJ3/uuKV1cDD/n+nk8S9i9RDKMzmDz7cXuCrKTEOeVLEjs57WwZx
+	 ooR7MKrL2tfuFv9XOAI4RCsO/Ji4KVU7Jpiy8ij7yzkIG+bgfb5eodjGwh99gH4C6Ltmc
+	 2o/OLt2l4mxuM68fOGIrJBoYNxh986U9j2FiWyuMFSKHEYE3dmT2taMwCfDEv6EmwXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FX0jVMKs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XsliFtE2;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94BC8606A31A;
-	Sat, 12 Dec 2026 02:02:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DF3A606A31A;
+	Sat, 12 Dec 2026 02:09:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DF3A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FX0jVMKs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF9361F01562;
-	Sat, 12 Dec 2026 02:01:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797040922;
-	bh=FTzZiWnlooFXHbWHhuYdAubiAL2GNO9XunOgoXz1YnI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=FX0jVMKsSztQXpO/SuKy9vibvF5nX2FNZwerDkOa5xGL4/rcb7yN6rqPKB+S4Nu2y
-	 UxS1dNkwGr9POwA0wsIIwfApT9p7ZpLkJUbPSxcUSDFJcqZb9MRxxDnh1blaRwpdrT
-	 zb8srDR9JxAvei/ADcoKRJSeclXQneUaEnqpPQLBwQdwYj6uWoJdw7E62bX9ajhwYT
-	 tsxDrrZRh82s9dB9xLe9nE4T7phcHYajemufefIu39QaZV1C441ZutcdhcDO9pbQZJ
-	 hn1TcqIa7f+fjdA/WmLK5nZOoqLPbBPBgASBW+9869G9+1EbWM7x856V1MjCbHv551
-	 MGAfMMuAXFTsQ==
-Date: Sat, 12 Dec 2026 02:01:52 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, "Uwe =?UTF-8?B?S2xlaW5lLUvDtm5pZw==?= (The Capable
- Hub)" <u.kleine-koenig@baylibre.com>, Adrian Fluturel
- <fluturel.adrian@gmail.com>, Andy Shevchenko <andy@kernel.org>, Anshul
- Dalal <anshulusr@gmail.com>, Antoniu Miclaus <antoniu.miclaus@analog.com>,
- Archana Patni <archana.patni@intel.com>, Carlos Song <carlos.song@nxp.com>,
- Cosmin Tanislav <cosmin.tanislav@analog.com>, David Lechner
- <dlechner@baylibre.com>, Frank Li <Frank.Li@nxp.com>, Jiri Kosina
- <jikos@kernel.org>, Jyoti Bhayana <jbhayana@google.com>, Kent Gustavsson
- <kent@minoris.se>, Linus Walleij <linusw@kernel.org>,
- linux-iio@vger.kernel.org, linux-input@vger.kernel.org, linux@analog.com,
- Marcelo Schmitt <marcelo.schmitt@analog.com>, Marcus Folkesson
- <marcus.folkesson@gmail.com>, Michael Hennerich
- <Michael.Hennerich@analog.com>, Nikhil Gautam <nikhilgtr@gmail.com>, Sanjay
- Chitroda <sanjayembeddedse@gmail.com>, Srinivas Pandruvada
- <srinivas.pandruvada@linux.intel.com>, Yasin Lee <yasin.lee.x@gmail.com>
-Subject: Re: [PATCH 00/12] iio: Fix firmware, DMA, and HID sensor bounds
- issues (batch 2)
-Message-ID: <20261212020152.301ef4a9@jic23-hlaptop>
-In-Reply-To: <20261211153035.4095032-1-lee@kernel.org>
-References: <20261211153035.4095032-1-lee@kernel.org>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XsliFtE2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=DJyHHGnmyI1QsgIUqY8YMbQkoUCimx354phr5AkdapI=;
+	b=XsliFtE25/qspAH+nQpMSAZxzjw78947cVVzMHP8gnBMFKA7ME3STSrmyLADjX
+	lN05b1wCWJcooZnVCbF6qb0/VqqzjlwGG2zBwGAmsmMqeJFtSCHJwt6hAPvvFWby
+	wVN7TUPqDpsaCDYqwAXBBpUpfwU0n3BpLmiaJLOe0NtWY=
+Message-ID: <7bf80154-437d-40c6-9460-8aec0988bdad@163.com>
+Date: Sat, 12 Dec 2026 10:08:14 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,23 +51,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/5] PCI: Use pcie_get_link_speed() in pci.c
+To: =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: bhelgaas@google.com, mani@kernel.org, lpieralisi@kernel.org,
+ kwilczynski@kernel.org, thierry.reding@kernel.org, ryder.lee@mediatek.com,
+ jonathanh@nvidia.com, robh@kernel.org, linux-pci@vger.kernel.org,
+ LKML <linux-kernel@vger.kernel.org>, linux-mediatek@lists.infradead.org,
+ linux-tegra@vger.kernel.org
+References: <20261112022405.1230200-1-18255117159@163.com>
+ <20261112022405.1230200-2-18255117159@163.com>
+ <0c4e7529-c658-f841-8967-d32252e83dc5@linux.intel.com>
+Content-Language: en-US
+From: Hans Zhang <18255117159@163.com>
+In-Reply-To: <0c4e7529-c658-f841-8967-d32252e83dc5@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgDHLECPrBxrmorTLQ--.9668S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUUlkVUUUUU
+X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC7A8w02scrI-quAAA3G
 
-On Fri, 11 Dec 2026 15:29:14 +0000
-Lee Jones <lee@kernel.org> wrote:
 
-> These issues were reported by Sashiko.
+
+On 11/12/26 18:25, Ilpo Järvinen wrote:
+> On Thu, 12 Nov 2026, Hans Zhang wrote:
 > 
-> This second IIO batch fixes twelve firmware-parsing, DMA-buffer,
-> HID sensor bounds, and driver lifecycle bugs across IIO drivers.
+>> Replace the to_pcie_link_speed() wrapper with pcie_get_link_speed() in
+>> pcie_link_bandwidth_mbps() and pcie_bandwidth_available(), and remove
+>> the now-unused wrapper.  pcie_get_link_speed() performs the same lookup
 > 
-I've left 3,9,10 as waiting for reviews for now as in drivers
-that tend to get reviews.
+> now unused
+> 
+> I suppose Bjorn can take care of that while applying so no need to send
+> another version because of this alone.
+> 
+> Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+> 
 
-In general I'm being fairly aggressive at clearing out small
-fixes when well presented (which yours always are) mostly because
-otherwise the pile gets too high to keep track of!
 
-Jonathan
+
+Hello Bjorn,
+
+May I ask gently, can this be included in v7.5-rc1?
+
+Best regards,
+Hans
 
