@@ -1,103 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797086594;
-	b=MRl/+hCpu5/tzp1MJR8L6tRm3v9MaAjlnZGWpgq+hIivh9kU3uR9Jqtw8rhgYH9XDcbY
-	 L0UTHhLuhd0/U43dClJuV5oA3H64eVVPYdjt8ZXcAdk0nzvdKGbXmiKXS+V9Xj+B9BUxm
-	 dcTmTflz2cnoCaXg21/Tl9St+r5UCHY3akKgplpGDG0ngNU3FNW8VTFOboCth+xRDnRiP
-	 cA0largnNk/Zd697BIBTkrMzWsyA3IJ2jDZ8VWN5yjkzifR+OxIVZHtzBcMtMAvVsjbxC
-	 MDADNjMPCFeT+6MbLhcuM6pfz1iofuFMFUarHLNHDs7kpgK4XnCeHhf9lL/uMadLZ0w==
+	t=1797086663;
+	b=Xx6Jv+T4snnX4lcQ4nJYDvEGIDkC0gkVd860WLaAmpN7ka5wxrUc9KaB0MMSlFSRKECp
+	 1ZOH3LIr0CMcZi00sHQ+xxKzzLhIk1WepGiTHD4fswfYKv34aHXHoP1Wv5Rnp/tIWPhM0
+	 a0hbMFcBTBRRrPsXCNqxx03hnYHIYJvyPzKArSx+mxK/DLqWNhsFGEkhXo/N/xTxyFQjp
+	 yIEuoRe4b8DpucrbywJkJ0JMKIrTEECCn0VraqXdodyTtdYu5bgfZrmfkp+wbyL7t0j99
+	 XNLRePE3yjfhW0GI+SxCIPGywKL4k6pWrd8rH94MSwSBricRads23mNrtv87qOT51CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797086594;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:X-Mailer:Content-Transfer-Encoding;
-	bh=qjw579lkuVmrdI7VuecWCiV0+4SR5xnTksiMLjcFTEY=;
-	b=SUO6NNfm4pEGISNKWhw/RoSQF2s9Bo/ewBjvWgJ4RIGPR5/nzYflXBSowxCla5VAFXFq
-	 1ELft/1dJF1+e6yEjjM+DpwVvy+nGr1+k4EmAO7jUOC6Rag0ZhKp9NjWCG8mTBcdNUR/U
-	 yMXTF64eARPLMJMAVuz94st5jslOfMmT/nRzdDBI7FtT7QVPb6M5hVjNieEpvJDULbrMj
-	 lR9WGGtotLQxI26G3TNiEqiURYaHdtr25pTgdMH97UXP1PkA4yP7XZXYnuVC1zLwtE0YZ
-	 yaJjMaTMRShX3i/3r7ZM/gP+x6Ix+laikVvYDXlcn8Cu7h2FmSHDGoOhEwELDtom6qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797086663;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=G4kAmOVWtrr1Oo8MCkDBlx1ZeN+tDbyHeMldKVxULPA=;
+	b=esO7iLmqoJrdYaQwx+uleg8vdCpNmKTztWONGWkw6pV1qBv6RiTqPGiW27beArtayk4b
+	 WTJNgs3MFAvH/4IRWYdFNiO1tXQX9+6bH1QljIz4TE7cFhpn8TD42WhfbR6Rt+wRYGmGW
+	 VnMlw0VXOOMrBwF6NspAW1OCCYhypRDMuWtK7eiX999lIRKYgVsAGUVvo99Jzj+w4uS8O
+	 pRlwlOgYOsO6peCuRVvLEhFqDAk9IW+deJGdBx43GHTIk/vfghatoDuaw8ZLmV0UQiA5F
+	 dHqMdv4rMmE1WRLplsDqme7s9nmNMuql3kF/LSX5hGW2gjrGuJIlE3DS6p5fYCrvfXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FDudsw3l;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=De1TdIpW;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80794606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 14:43:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80794606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79C2C606A31A;
+	Sat, 12 Dec 2026 14:44:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79C2C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FDudsw3l
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f47a86637fso9610225ad.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 06:43:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797086594; x=1797691394; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qjw579lkuVmrdI7VuecWCiV0+4SR5xnTksiMLjcFTEY=;
-        b=FDudsw3lviq+0rVkYYojqHZRPTw38rIVxqSSBm3aCeDJTqLkuT+6hAH38wy7sBlYVN
-         nvZ2Q4yBdxmrEFLxt2kG791tN3GFaSp+Gzg/cefCkJhxNpRnuak8y+Wwfvm459mQ2ciI
-         rIlRtDc10YnqEAX4IUQoTZ2Q/9wFfN0ZrDb4tuvUCBX/xE93rtz92qtOzSrY4LpGCsuO
-         ef502iV/YZQd/QrNTSyzGFqXPrGG3kQ2I/bsBulUM6h18NdXXqKlV+uT3PeOs039ib1j
-         Pab9qFn3vz/2639UG+5zLWGejnGwEhiFBFRnkgRowKjD4zHG0opPNTPG/1jdpPy4Lfxb
-         k7OQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797086594; x=1797691394;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qjw579lkuVmrdI7VuecWCiV0+4SR5xnTksiMLjcFTEY=;
-        b=qkqvDUBr/V7aFdpO+Y5Tggu98T9UvVPRtCKcYUpjawcB9IEKCEykTz5jw/TcIGnpyJ
-         eYzYG/Fa3UwmifpZh50cH/BzVU6zUGvPbUI0p7uxcw4mDlV0kQLDJCSFhcpYicfrGWgc
-         qSFuUdrltOBZHTrMnGVIhH7iy06KjgLbTLdTgcwAuquWbBUkTUA8QwBiqNEbgZFi5gWf
-         mhyMlvljV9XWGYV5vaIgq80zgXeZZX8RTHJQlQchEFEPVX6paBSZLv0A5x/Nf4LgvkK6
-         lqho14X0+FXqiJDX8RcTQDO6Q90VzuOOquGq+6SZplNg92GTizWMyy/tGLBQGR0jVGsH
-         wODQ==
-X-Forwarded-Encrypted: i=1; AL+hErH8zimMsbgH9ZTDjaFAO8qG+OQ2qQt4bGRueZD+Ei2RTD7JqJnC6yPAbdeAZ7PzipwGZpPlR57UiOEDBOY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHLgv8L6KH/IABXfBMudw/GlMjIdAl7G2zRg649y/YajsO+BR82
-	DlI4Sfjq/7Xj+q5/EeLoVbI7e+H+POmp06G5iGjOI47lGNBXVYDm8aah
-X-Gm-Gg: AZFdTZfT8E5deK0YIWS1G1WgcvmCLMgEfElE2lq12b3eXHzHCEWXiSgfcjhljmdjKuA
-	1Q5TfgJb22fu9nSWrKxyLR13yVx8LzxoWyGFynLdyKotY4jMdceqHFLb8VQ+XzwEzH3ot1Sm0fu
-	0zfNPsBhmMAB2v2ayIXlJXf7twldSHAQsahCBg8lVMmG5hWC7Az6OQTleVNgghYMz1Gpnm6x474
-	yVNwC13ovjO9yrbwGW9CTGG+XBMLqHiFtQI5QKAcS/5dqQJkg5uJHK+Ii3wm64hI53mEx1feZHs
-	P6HZuocTX3fUDgkrF8WP+sQ/PrIbN+XUwOpm+VooKCczTDIRW5ntxf6QWBOg7610rc82s1ss+YA
-	6fqUWrkS0aQml0R6IGC0fESEdbTAopl5mpyRNn+W71opSu545p9cB5pZIKzjoTLSWOYNsxrv4QW
-	C4M7lGdNBqkOtvFBEdC0hJMQ1MWlQwdIwYrLI2Zr7b6xphYBGDmpA0Q0lN8dDh8VnQivKU4yYqk
-	LRfyuIU+mpeG5NWvmbYE1pfGsdtGG33m3EYya/z1/GuBnHd/4fcfGNh1a1t31Xp3UuX+O5bBsCH
-	E0nWgt17owvbi2D3Wl2Lxc4Cvp+n6n0nke80uyeMxBEvBkdEV+rAFp6E042Ul2OMfVVADN2HB6z
-	q7cPyaH6GUi7WZP5IbBlt6YcqLtSUReuilYG9qpU2jiAN2A==
-X-Received: by 2002:a17:903:22ce:b0:2ed:b7bc:d2a4 with SMTP id d9443c01a7336-2f49f5fd2d6mr16000705ad.62.1797086593877;
-        Sat, 12 Dec 2026 06:43:13 -0800 (PST)
-Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([2409:8950:6e9:f29:8143:e8f2:f13c:47a])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b71a0esm4177375ad.51.2026.12.12.06.43.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 06:43:13 -0800 (PST)
-From: Shengqiang Zeng <poilandgginchi@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	=?utf-8?q?Arve_Hj=C3=B8nnev=C3=A5g?= <arve@android.com>,
-	Todd Kjos <tkjos@android.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Carlos Llamas <cmllamas@google.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Wedson Almeida Filho <wedsonaf@gmail.com>,
-	Matt Gilbride <mattgilbride@google.com>
-Cc: Paul Moore <paul@paul-moore.com>,
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=De1TdIpW
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b0483a4;
+	Sat, 12 Dec 2026 22:44:15 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Ruben Wauters <ruben.wauters@linux.dev>,
+	dri-devel@lists.freedesktop.org
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 3/3] rust_binder: report BR_FAILED_REPLY when reply fd fixups fail
-Date: Sat, 12 Dec 2026 22:42:47 +0800
-Message-ID: <20261212-binder-batch3-1-functional-v1-20261212-v1-3-4b0c320f9aec@gmail.com>
+Subject: [PATCH] drm/gud: initialize backlight pointer before it can be used
+Date: Sat, 12 Dec 2026 22:44:12 +0800
+Message-ID: <20261212144413.3789915-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212-binder-batch3-1-functional-v1-20261212-v1-0-4b0c320f9aec@gmail.com>
-References: <20261212-binder-batch3-1-functional-v1-20261212-v1-0-4b0c320f9aec@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,46 +59,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.15.2
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26ab633c403a1kunme45c904e120288
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHkwdVkhISx1KSBlKSRgZH1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=De1TdIpWYglZzsb1ygQoqj8yS1l8cWV8t5ghdwDu5oA7bvv6EuZE85RYNm7BlK9NwJxty2vW7jUGsqkzYFPSm0s7iYj5uWY20qNhvfLqr5SYpgE2MW2yNenSk7PVx+n4tMwr4Wadpy4oceDLN6T00tyl7/jZrYqmOzbbODTlj6M=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=G4kAmOVWtrr1Oo8MCkDBlx1ZeN+tDbyHeMldKVxULPA=;
+	h=date:mime-version:subject:message-id:from;
 
-If prepare_file_list() fails while delivering a reply, Transaction's
-scope guard cannot notify the waiting thread because reply transactions
-have no target node. The reply is discarded and the thread can remain
-blocked waiting for a response that will never arrive.
+gud_connector_backlight_register() registers the backlight device with
+backlight_device_register(). That call creates the
+/sys/class/backlight/cardN-<connector>-backlight device and sets
+bd->ops before it returns, so the brightness attribute is writable
+before gconn->backlight is assigned.
 
-Write BR_FAILED_REPLY to the recipient's read buffer and end the read
-when the failed transaction is a reply, matching C Binder. Retain the
-existing scope guard handling for incoming synchronous transactions and
-the existing cleanup for oneway transactions.
+A write in that window reaches gud_connector_backlight_update_status(),
+which queues gud_connector_backlight_update_status_work(). The worker
+reads gconn->backlight->props.brightness while gconn->backlight is
+still NULL and dereferences address 0.
 
-Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
+Store the backlight pointer from the update_status() callback argument
+before queueing the work. It is the same pointer that is assigned after
+registration, so the callback and the work always agree.
 
+ BUG: KASAN: null-ptr-deref in gud_connector_backlight_update_status_work+0x173/0x250 [gud]
+Read of size 4 at addr 0000000000000000 by task kworker/1:2/31
+Workqueue: events_long gud_connector_backlight_update_status_work
+Call Trace:
+ gud_connector_backlight_update_status_work+0x173/0x250 [gud]
+ process_one_work+0x59e/0xd00
+ worker_thread+0x2d0/0x6c0
+ kthread+0x1a8/0x1f0
+ ret_from_fork+0x3f/0x70
+
+Fixes: 40e1a70b4aedf2859a1829991b48ef0ebe650bf2 ("drm: Add GUD USB Display driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/android/binder/transaction.rs | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/gpu/drm/gud/gud_connector.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/android/binder/transaction.rs b/drivers/android/binder/transaction.rs
-index 48ac942bb75a..bd93a1393c60 100644
---- a/drivers/android/binder/transaction.rs
-+++ b/drivers/android/binder/transaction.rs
-@@ -670,6 +670,12 @@ fn do_work(
-                 self.data_size,
-                 self.offsets_size
-             );
-+            // Reply transactions have no target node, so the scope guard cannot report
-+            // this failure to the waiting thread.
-+            if self.target_node.is_none() {
-+                writer.write_code(BR_FAILED_REPLY)?;
-+                return Ok(false);
-+            }
-             return Ok(true);
-         };
+Tested on Linux 7.3 (c03c1a14507d, KASAN + LOCKDEP debug kernel) with
+the unmodified gud module: writing the backlight brightness attribute
+while backlight_device_register() was returning produced the KASAN
+report above 3/3 times; with this patch applied the same trigger
+produced no report 1/1. Builds with W=1 and the default options add no
+new warnings. On master this patch was only applied and checked with
+checkpatch --strict.
+
+diff --git a/drivers/gpu/drm/gud/gud_connector.c b/drivers/gpu/drm/gud/gud_connector.c
+index 9d689c6ee324..63b0912c0302 100644
+--- a/drivers/gpu/drm/gud/gud_connector.c
++++ b/drivers/gpu/drm/gud/gud_connector.c
+@@ -110,6 +110,8 @@ static int gud_connector_backlight_update_status(struct backlight_device *bd)
+ 	struct drm_connector *connector = bl_get_data(bd);
+ 	struct gud_connector *gconn = to_gud_connector(connector);
  
-
++	gconn->backlight = bd;
++
+ 	/* The USB timeout is 5 seconds so use system_long_wq for worst case scenario */
+ 	queue_work(system_long_wq, &gconn->backlight_work);
+ 
 -- 
 2.43.0
 
