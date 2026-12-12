@@ -1,89 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.83.148.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797074482;
-	b=ppsfKFvjScIWOW68pccXvGSpBBcgX8Rx/dSlTj1cOagF6w7pEDdkSLktkTW9io/Rd2lG
-	 iprilF/kMHSG8mHLT9zPfc+l6xMm5w04GYfoF3MxeGZeuaTCzgMJ7bbR2Uzx0djleukKP
-	 4CrEuDyMBCOH3OaM8OwSaRuXWAcSa17u43D8+y6jNZJL1VBy4RuNaM9VKrMNtMdfexlr9
-	 /pZ8khhJy47Zmjze0m+pIJ2qz8Gm6GOphSGfjNbC8+MsuOiAS4nWiG8gnrm9P7rYjXB4U
-	 ZK4v4GxHPDCA2dIFN/Fyz/JKPLxpsS6nDNPc1sFEtxx1hJJY+cg05TePL15INEiNskg==
+	t=1797074498;
+	b=BmfEMqkGX8wONcuac1dEhNyJE1Ielpn71Lc5jKAR1ZeUhcUtaeENdm6xkjLSQdHijqTp
+	 nlvO+vnYQFAHkEP8BONmWWlaQAc6RrPErH0ppE/pL6eyWSKxEzM/hNq+fBN6Z6FMlX0Jk
+	 fTBAIzxAfQjFCxO4BqiH4kunyzqHmhET/gk4PiACIfv0+S6FQZxvYHGuw1gfD5/+Q/K3r
+	 Jfj1dNv532nr55FSxd8B1sWewcUvkxpU9OOO/KVLlS2tZqlSx5IXpET+kI4PN+/DjqsUv
+	 k1Y5r4ZHSMI95DzFHS+N9YlW2cCkhF2E3ag8mh8dvJ9aOKBmOigea8ZTPVZNycNgl2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797074482;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=Ai6FY4PxjbiKkVdh+oOgNndRLckfmcjX6KicqiBSHAM=;
-	b=IU39sygL68la8noVtIEsfVTAeb5ZvWk7ONcdtjphxK0RThcMsZOlr6FNE75qOpB6MkP2
-	 +R3lDObmuQNVKVyxcwDOpSewWXq4SKInbJvE8hvGvkMkRJe6xeT5lIO/l1Bh10WKKRku4
-	 hwlbJuwElddJ0ubBq6ieOMZX8oVb1EAdeqeVvqcpsTk5QoJrLJZcsktF4YRnKGcRBt6dk
-	 0Pewg3DU5cNYJfF9U2gdMVodnIPANQqRJpPBNz1mOes5JSsudbWPELLRbGN+19FnSPRmY
-	 ptUig7lhe0sXWF8t6Gml7WNbJ01rWnQA416lqzxSATAQbdgfgcSKyQDQH70r4WWRCow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797074498;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=EBuCpx4qi0Rp99fwB79xEwqOZ1ApPoH48llexup3Oro=;
+	b=sXY97xnxkmdFlY22WixbaERCZHhAFhtraFbFZ0zkOf+2PO2VnPOglYcs0eikCMqgQ8lU
+	 BS4sCeT0ZBLgIXEsJT+NSXxAYeg5AvbrTxp8AZrdEKLg6iFGr9kf1wmoAOcERGUwvjmFT
+	 bpbp7cq6bmFQUWkx+9ZBwOrbFGZCGyWAtxZOuOVYGk2bM38hvKbVDG5CRu5ka6X0qbDrY
+	 rvWdTpUiAsmNzb+yraUKOD3t+PObEVyGnpU6aQLxcFee20RDQohrVC5CKfspukc03TnL9
+	 thZzwLx3d9clUwWAlEz5nMP23PMPtrXG4+uRsDcgjqEdMtg1ohDWi/PHSqpOmkZggkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kmcrEG8Y;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=cRNie4Lb;
+	arc=none smtp.remote-ip=35.83.148.184
+Received: from pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.83.148.184])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA474606A329
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 11:21:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA474606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CED3606A325;
+	Sat, 12 Dec 2026 11:21:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CED3606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kmcrEG8Y
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-387609bc451so1407134eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 03:21:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=cRNie4Lb
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797074481; x=1797679281; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ai6FY4PxjbiKkVdh+oOgNndRLckfmcjX6KicqiBSHAM=;
-        b=kmcrEG8YnCko8jI/Hi1LncF7ychMXeXMtyjVkSEpyCHsLI455WhJHoF4krzR3r7xTO
-         sz/5+AElHEtc03y1yqXApDMFMtEbdVmfuvbkPg6GrmsM3cKb8mlT8Jgl3a+QTLE4NREZ
-         9XoRqaZ4UTxNT80p2JqA27FlIRIhdyKFhmvpEqBp4RJIydg/uJFyfesJvmYB/zoOxrNN
-         7wj53j75wZazcuMYwtLx4ybxAoqSBb1z7t8qJYkrrdmofzqhb4V9fxGenrBS+ulO/9O2
-         pjBEkuq9xZ4RdqChRdkb0LDxsD3yzeHwZhU2DdcqaYqEBV1SE87x6bdcBhE+eFgRxc1z
-         8DZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797074481; x=1797679281;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ai6FY4PxjbiKkVdh+oOgNndRLckfmcjX6KicqiBSHAM=;
-        b=03wZr+AMBjAdQVqfNljLlF3bhRgUrD3DvHBbKfQvgHJxQhaXGyQ+RSP6QKxf8LAtVz
-         LFicgIvCvISuBpM3VpqN6OipZ37TJ/Y+o0cWKsbNecPkvGCHt5GjTH+4ZKZN4Ipohxam
-         HIN2OeYdOdjTpZWpaVZycB1geof1BleVqxUTr/mkGqre3s+IOKw++q7UmB6GJZjTQG30
-         LIJSknq40ciopMvEjhEIzaQ+PEgaowsAMpqFl0k1Q2UlXgk1eX1NNDNV2Zww+/1Sk+np
-         xa/CmGKcJZ1wC0DkMWAo80E6R+NpRypCTBzy0+52OVuZ8F2NqGobqrl1YoVmSnrGFyfN
-         GAoQ==
-X-Forwarded-Encrypted: i=1; AL+hErHwiyrZoDrlWTVzCpK1oMs0ilmOWFzZMnR96wLr9Ajecq+8DqMSdiMpxz3QFX13m6l/mKMy+eRuaeBokAc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHDXn/4//oR58yYKuRZ2grRFjPVYtkFoaGWj+6GN8SpB7FQXZ63
-	SQDnsJNnxw6LAYucXIn08ilbdNMYYHz2TJBeHXmRsagOISMtL/Bbmv+n
-X-Gm-Gg: AZFdTZcBVyEMj0wR4P2GWHoxGs2I69+Dud3zcHCC9MeSLV+EbgHtYbQEmPZDT1jbopU
-	sigu4nWXJVFbJnlMTOlNFKuXNWy9WgB5sboMihAzZ9L8GCrDHDvVnBTJln0Rp2cPBotkgQypMpj
-	plgruezF76qEnv/dKdQbiWY1nPj647fTMT+0BCH8PFthB5BICs+FiLkwFziAANgMRU65w5k5vE3
-	qjcPUsM4tsODwX1MNVgfunVpUyJQbbkaudHcafI2ewh27kzL+NtydVq3aTVKb1U3w0VMaV7WeOy
-	O/bK5FeO7oGP5i9ZbgrG9oXMeDup+HGAZT1hJZZaSMb43tBHk+qLRnZBhBIX0WKkpiO3DMnYxAs
-	pG6qDD3zhr7L04VQtDc8w0PT0kHkqZHTBMzMn2FHDwG472Ok9wZNRYbIk/6qdCEFz7vafkKyH0K
-	al7GXakIK/u3howVtO+Y1LYKEO7AIlda/eIrwe3njVrb4DtEpsbdcAkwKYaF4c4DTG4ajPZNmud
-	YWzx52FRRgNwqdicTnjms8VaWjGoZZtSx+SQG31vWKE8oVHO+7V8YFVqfGl/PwaBvZ2iYyGEEi2
-	jZpStW6jdew8rzyb5Tq4blhmif8eH+mO4/WbbMn7QIBTuCBV1DUFn7hVn6w1
-X-Received: by 2002:a05:7300:ce85:b0:386:d466:51f1 with SMTP id 5a478bee46e88-389f4879f1bmr1489344eec.4.1797074480800;
-        Sat, 12 Dec 2026 03:21:20 -0800 (PST)
-Received: from [192.168.0.108] ([179.218.228.110])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f6a2sm6098077eec.9.2026.12.12.03.21.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 03:21:20 -0800 (PST)
-From: Fabricio Akio <fabricioakio@gmail.com>
-Date: Sat, 12 Dec 2026 08:21:06 -0300
-Subject: [PATCH v4 2/2] usb: gadget: u_serial: Free the console request
- only once it is back
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797074496; x=1828610496;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=EBuCpx4qi0Rp99fwB79xEwqOZ1ApPoH48llexup3Oro=;
+  b=cRNie4LbPcKn1hTbeYeIaErKLHTp1SeMU6NeWpjXa4yU/RkjWbpQL/t/
+   cNryp3Bd9FvqwMjhfAk8zMl1XxqcKU0091wUI4WWlShHDSXEEMaTgu7d4
+   U0lZSMSnzGNTT/TuJ8MuBwlNlbT3NpRsUhRPun9iumFxAeb+g4B4nuS2C
+   jR1NtJW7VtX1x2RDefE51ePSriuAH2krfzxImIZFCofZ39yzMn0XK8Go+
+   bCd2y5EHdU3Oor9/iIZP/BR7bC/vEERvPTeeKkhs0jwzjlzAnjyFBzw+l
+   ZitUylz8gbM3biG8qwuN2d8viKD/qsmE6i273IG5sM69faOAgxPqEFS2r
+   w==;
+X-CSE-ConnectionGUID: qS/KwwaUTNyDbi4smF3hxg==
+X-CSE-MsgGUID: xYk5YQzvSWS1zhnMcbfaeg==
+X-IronPort-AV: E=Sophos;i="6.29,96,1794873600"; 
+   d="scan'208";a="36539029"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 11:21:36 +0000
+Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:18713]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.26.220:2525] with esmtp (Farcaster)
+ id e617c713-e177-4d17-a670-75acad1e7040; Sat, 12 Dec 2026 11:21:36 +0000 (UTC)
+X-Farcaster-Flow-ID: e617c713-e177-4d17-a670-75acad1e7040
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA001.ant.amazon.com (10.250.64.218) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Sat, 12 Dec 2026 11:21:35 +0000
+Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Sat, 12 Dec 2026 11:21:32 +0000
+From: Alexander Graf <graf@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
+	<arnd@arndb.de>
+CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
+	<linux-kernel@vger.kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
+	<robin.murphy@arm.com>, Andrew Morton <akpm@linux-foundation.org>, "David
+ Hildenbrand" <david@kernel.org>, Mike Rapoport <rppt@kernel.org>, "Jonathan
+ Corbet" <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, <diapop@amazon.com>, <mancio@amazon.com>,
+	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
+	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
+	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
+Subject: [PATCH v3 12/23] nitro_enclaves: Do not return enclave threads to a replaced CPU pool
+Date: Sat, 12 Dec 2026 11:14:02 +0000
+Message-ID: <a919fc6f8427b391c65b57d51ea5c761a75b0d26.1797067714.git.graf@amazon.com>
+X-Mailer: git-send-email 2.47.1
+In-Reply-To: <cover.1797062400.git.graf@amazon.com>
+References: <cover.1797062400.git.graf@amazon.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,491 +94,163 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-u-serial-console-dequeue-v4-2-c338d10433ad@gmail.com>
-References: <20261212-u-serial-console-dequeue-v4-0-c338d10433ad@gmail.com>
-In-Reply-To: <20261212-u-serial-console-dequeue-v4-0-c338d10433ad@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Neill Kapron <nkapron@google.com>
-Cc: Krystian Kaniewski <krystianmkaniewski@gmail.com>, 
- Brian Ellis <brianellis@gotenna.com>, Ai Chao <aichao@kylinos.cn>, 
- Mehmet Fide <mehmet.fide@screeningeagle.com>, 
- =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
- Prashanth K <prashanth.k@oss.qualcomm.com>, linux-usb@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Fabricio Akio <fabricioakio@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797074469; l=13605;
- i=fabricioakio@gmail.com; s=20260928; h=from:subject:message-id;
- bh=o5RPCyJBTKjo+jxywzpSIJH605AJhFV6Z1uTry94nPY=;
- b=E3mH+nb9huX66mgqNxPVvaWnRyAFXG3V+zcDGCLkdhUDIF7FiFqpdEIZa7bm8NTYJYgzR5Shf
- 1JD/n0VrpIDDGkAjKUY2vLCSmVZsCYJskwf/QJpRt22JQjlUIf+WGzL
-X-Developer-Key: i=fabricioakio@gmail.com; a=ed25519;
- pk=TlMUT8bPI/ZQzp2q24BIQTb2qSx/jdUTBlGEXIRCm54=
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-gs_console_disconnect() frees the console request right after
-usb_ep_dequeue(), which is asynchronous: the controller, dwc3 here,
-gives a queued request back from usb_ep_disable() in
-gserial_disconnect(), after it was freed. __gs_console_push() also
-queues the request with cons->lock dropped, so a disconnect in that
-window frees a request still being queued. An idle request is dequeued
-too, which dwc3 reports as "request ... was not queued" at each
-disconnect.
+A write to ne_cpus checks that no enclave exists, drops
+enclaves_list_mutex and then replaces the CPU pool, so an NE_CREATE_VM
+in between gets an enclave whose release writes into the freed pool.
+Hold the mutex across the check and take the pool out of the driver's
+view before dropping it, and take it and ne_devs.lock killable, as the
+ioctls do. An NE_CREATE_VM that runs while the pool is being replaced
+then sees no pool and is refused, instead of caching the one that is
+going away. The CPUs of the old and the new pool change state only once
+the locks drop: remove_cpu() and add_cpu() take device_hotplug_lock,
+which ACPI hotplug holds around the probe and remove callbacks that
+take ne_devs.lock for writing.
 
-Track whether the request is out in a console flag, cons->busy, under
-cons->lock, instead of in req->length, which the driver may not examine
-while the request is queued. Queue the request under a second lock,
-cons->tx_lock, which the disconnect also takes, so that a disconnect
-waits for a queue in progress; cons->lock stays dropped across
-usb_ep_queue(), since the controller may print from inside it into
-gs_console_write(). The controller may also complete a tty write from
-inside it, and gs_write_complete() takes port_lock, so
-gserial_disconnect() disconnects the console after dropping port_lock,
-holding a reference on it. On disconnect, the console gives the request
-up and frees it only if idle. A busy request, now orphaned, is freed by
-its completion, and holds a reference on the console until then, so
-that the console outlives it after gs_console_exit().
-__gs_console_push() is folded into gs_console_work(), its only caller,
-which holds tx_lock across the push.
-
-The disconnect no longer dequeues: in gserial_disconnect(),
-usb_ep_disable() follows and gives the request back. gs_console_exit()
-drops the unsent output and, with no disconnect under way to give it
-back, dequeues a request still queued itself.
-
-Fixes: fe1ea63ad806 ("usb: gadget: u_serial: reimplement console support")
-Fixes: e5990469943c ("usb: gadget: u_serial: Avoid spinlock recursion in __gs_console_push")
-Cc: stable@vger.kernel.org
-Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
+Fixes: 9c8eb50fe9e2 ("nitro_enclaves: Add logic for terminating an enclave")
+Signed-off-by: Alexander Graf <graf@amazon.com>
 ---
- drivers/usb/gadget/function/u_serial.c | 259 +++++++++++++++++++++++----------
- 1 file changed, 184 insertions(+), 75 deletions(-)
+v1 -> v2:
 
-diff --git a/drivers/usb/gadget/function/u_serial.c b/drivers/usb/gadget/function/u_serial.c
-index 3f85dfb43e43..ac8785f0dbc2 100644
---- a/drivers/usb/gadget/function/u_serial.c
-+++ b/drivers/usb/gadget/function/u_serial.c
-@@ -14,6 +14,7 @@
- 
- /* #define VERBOSE_DEBUG */
- 
-+#include <linux/cleanup.h>
- #include <linux/kernel.h>
- #include <linux/sched.h>
- #include <linux/device.h>
-@@ -29,6 +30,7 @@
- #include <linux/kthread.h>
- #include <linux/workqueue.h>
- #include <linux/kfifo.h>
-+#include <linux/kref.h>
- #include <linux/serial.h>
- 
- #include "u_serial.h"
-@@ -105,14 +107,37 @@
- /* Prevents race conditions while accessing gser->ioport */
- static DEFINE_SPINLOCK(serial_port_lock);
- 
--/* console info */
-+/**
-+ * struct gs_console - the console of a port
-+ * @console: the console registered for the port
-+ * @work: sends the output in @buf, gs_console_work()
-+ * @tx_lock: held across usb_ep_queue() of @req, so that
-+ *	gs_console_disconnect(), which takes it, waits for a queue in
-+ *	progress. Taken before @lock. Never taken under port_lock: the
-+ *	controller may complete a tty write from inside usb_ep_queue(), and
-+ *	gs_write_complete() takes port_lock.
-+ * @lock: protects @req, @busy, @buf and @missed. Not held across
-+ *	usb_ep_queue(): the controller may print from inside it into
-+ *	gs_console_write(), which takes it.
-+ * @req: the request the output is sent in, NULL while disconnected
-+ * @buf: the output not sent yet
-+ * @missed: bytes of output dropped because @buf was full
-+ * @kref: one reference for the port, dropped by gs_console_exit(), one for
-+ *	each orphaned request, dropped by its completion, and one for a
-+ *	gs_console_disconnect() in progress
-+ * @busy: @req is being queued or is queued, so it is the controller's until
-+ *	its completion runs
-+ */
- struct gs_console {
- 	struct console		console;
- 	struct work_struct	work;
-+	spinlock_t		tx_lock;
- 	spinlock_t		lock;
- 	struct usb_request	*req;
- 	struct kfifo		buf;
- 	size_t			missed;
-+	struct kref		kref;
-+	bool			busy;
+  - Drop the driver locks before onlining or offlining CPUs (Sashiko)
+  - Refuse an NE_CREATE_VM that races a replace instead of blocking it
+
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 93 +++++++++++++----------
+ 1 file changed, 53 insertions(+), 40 deletions(-)
+
+diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+index 9582ebdd1e351..f25e69ef3479f 100644
+--- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
++++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+@@ -137,41 +137,6 @@ struct ne_phys_contig_mem_regions {
+ 	struct range  *regions;
  };
  
- /*
-@@ -1012,92 +1037,108 @@ static struct tty_driver *gs_tty_driver;
- 
- #ifdef CONFIG_U_SERIAL_CONSOLE
- 
-+static void gs_console_release(struct kref *kref)
-+{
-+	struct gs_console *cons = container_of(kref, struct gs_console, kref);
-+
-+	kfifo_free(&cons->buf);
-+	kfree(cons);
-+}
-+
- static void gs_console_complete_out(struct usb_ep *ep, struct usb_request *req)
- {
- 	struct gs_console *cons = req->context;
-+	bool push = true;
-+	bool orphaned;
- 
- 	switch (req->status) {
- 	default:
- 		pr_warn("%s: unexpected %s status %d\n",
- 			__func__, ep->name, req->status);
--		fallthrough;
-+		break;
- 	case 0:
- 		/* normal completion */
--		spin_lock(&cons->lock);
--		req->length = 0;
--		schedule_work(&cons->work);
--		spin_unlock(&cons->lock);
- 		break;
- 	case -ECONNRESET:
- 	case -ESHUTDOWN:
- 		/* disconnect */
- 		pr_vdebug("%s: %s shutdown\n", __func__, ep->name);
-+		push = false;
- 		break;
- 	}
--}
- 
--static void __gs_console_push(struct gs_console *cons)
+-/**
+- * ne_check_enclaves_created() - Verify if at least one enclave has been created.
+- * @void:	No parameters provided.
+- *
+- * Context: Process context.
+- * Return:
+- * * 1 if at least one enclave is created.
+- * * 0 otherwise.
+- * * Negative return value if a fatal signal interrupted the wait.
+- */
+-static int ne_check_enclaves_created(void)
 -{
--	struct usb_request *req = cons->req;
--	struct usb_ep *ep;
--	size_t size;
+-	struct ne_pci_dev *ne_pci_dev = NULL;
+-	int rc;
 -
--	if (!req)
--		return;	/* disconnected */
+-	rc = down_read_killable(&ne_devs.lock);
+-	if (rc)
+-		return rc;
 -
--	if (req->length)
--		return;	/* busy */
+-	ne_pci_dev = ne_devs.ne_pci_dev;
+-	if (ne_pci_dev) {
+-		/* A release can hold the list mutex for as long as a slot free takes. */
+-		rc = mutex_lock_killable(&ne_pci_dev->enclaves_list_mutex);
+-		if (!rc) {
+-			rc = !list_empty(&ne_pci_dev->enclaves_list);
 -
--	ep = cons->console.data;
--	size = kfifo_out(&cons->buf, req->buf, ep->maxpacket);
--	if (!size)
--		return;
+-			mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
+-		}
+-	}
 -
--	if (cons->missed && ep->maxpacket >= 64) {
--		char buf[64];
--		size_t len;
+-	up_read(&ne_devs.lock);
 -
--		len = sprintf(buf, "\n[missed %zu bytes]\n", cons->missed);
--		kfifo_in(&cons->buf, buf, len);
--		cons->missed = 0;
-+	scoped_guard(spinlock, &cons->lock) {
-+		orphaned = req != cons->req;
-+		if (!orphaned) {
-+			cons->busy = false;
-+			if (push)
-+				schedule_work(&cons->work);
-+		}
+-	return rc;
+-}
+-
+ /**
+  * ne_free_core_slots() - Free an array of cpumasks that holds the threads of
+  *			  full CPU cores.
+@@ -487,22 +452,61 @@ static void ne_teardown_cpu_pool(void)
+ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
+ {
+ 	char error_val[] = "";
++	struct ne_pci_dev *ne_pci_dev = NULL;
++	cpumask_var_t *threads_per_core = NULL;
++	unsigned int nr_cores = 0;
+ 	int rc = -EINVAL;
+ 
+ 	if (!capable(CAP_SYS_ADMIN))
+ 		return -EPERM;
+ 
+-	rc = ne_check_enclaves_created();
+-	if (rc < 0)
++	rc = down_read_killable(&ne_devs.lock);
++	if (rc)
+ 		return rc;
+ 
+-	if (rc) {
++	ne_pci_dev = ne_devs.ne_pci_dev;
++
++	/*
++	 * Keep the enclave list from gaining an entry while the pool is being
++	 * replaced, so that no enclave ends up holding a core count that
++	 * describes a pool that is already gone. The list lives in the PCI
++	 * device, which is not bound yet when this runs for a value given on
++	 * the kernel command line; nothing can create an enclave then either.
++	 */
++	if (ne_pci_dev) {
++		rc = mutex_lock_killable(&ne_pci_dev->enclaves_list_mutex);
++		if (rc)
++			goto unlock_devs;
++	}
++
++	if (ne_pci_dev && !list_empty(&ne_pci_dev->enclaves_list)) {
+ 		pr_err("%s: The CPU pool is used by enclave(s)\n", ne_misc_dev.name);
+ 
+-		return -EPERM;
++		rc = -EPERM;
++
++		goto unlock;
  	}
  
--	req->length = size;
--
--	spin_unlock_irq(&cons->lock);
--	if (usb_ep_queue(ep, req, GFP_ATOMIC))
--		req->length = 0;
--	spin_lock_irq(&cons->lock);
-+	/* gs_console_disconnect() gave it up while it was queued */
-+	if (orphaned) {
-+		gs_free_req(ep, req);
-+		kref_put(&cons->kref, gs_console_release);
-+	}
- }
- 
- static void gs_console_work(struct work_struct *work)
- {
- 	struct gs_console *cons = container_of(work, struct gs_console, work);
-+	struct usb_request *req;
-+	struct usb_ep *ep;
-+	size_t size;
- 
--	spin_lock_irq(&cons->lock);
-+	guard(spinlock_irq)(&cons->tx_lock);
- 
--	__gs_console_push(cons);
-+	scoped_guard(spinlock, &cons->lock) {
-+		req = cons->req;
-+		if (!req)
-+			return;	/* disconnected */
- 
--	spin_unlock_irq(&cons->lock);
-+		if (cons->busy)
-+			return;	/* busy */
-+
-+		ep = cons->console.data;
-+		size = kfifo_out(&cons->buf, req->buf, ep->maxpacket);
-+		if (!size)
-+			return;
-+
-+		if (cons->missed && ep->maxpacket >= 64) {
-+			char buf[64];
-+			size_t len;
-+
-+			len = sprintf(buf, "\n[missed %zu bytes]\n",
-+				      cons->missed);
-+			kfifo_in(&cons->buf, buf, len);
-+			cons->missed = 0;
-+		}
-+
-+		req->length = size;
-+		cons->busy = true;
-+	}
-+
-+	if (usb_ep_queue(ep, req, GFP_ATOMIC)) {
-+		guard(spinlock)(&cons->lock);
-+		cons->busy = false;
-+	}
- }
- 
- static void gs_console_write(struct console *co,
- 			     const char *buf, unsigned count)
- {
- 	struct gs_console *cons = container_of(co, struct gs_console, console);
--	unsigned long flags;
- 	size_t n;
- 
--	spin_lock_irqsave(&cons->lock, flags);
-+	guard(spinlock_irqsave)(&cons->lock);
- 
- 	n = kfifo_in(&cons->buf, buf, count);
- 	if (n < count)
- 		cons->missed += count - n;
- 
--	if (cons->req && !cons->req->length)
-+	if (cons->req && !cons->busy)
- 		schedule_work(&cons->work);
--
--	spin_unlock_irqrestore(&cons->lock, flags);
- }
- 
- static struct tty_driver *gs_console_device(struct console *co, int *index)
-@@ -1121,12 +1162,11 @@ static int gs_console_connect(struct gs_port *port)
- 		return -ENOMEM;
- 	req->complete = gs_console_complete_out;
- 	req->context = cons;
--	req->length = 0;
- 
--	spin_lock(&cons->lock);
--	cons->req = req;
--	cons->console.data = ep;
--	spin_unlock(&cons->lock);
-+	scoped_guard(spinlock, &cons->lock) {
-+		cons->req = req;
-+		cons->console.data = ep;
-+	}
- 
- 	pr_debug("ttyGS%d: console connected!\n", port->port_num);
- 
-@@ -1135,28 +1175,64 @@ static int gs_console_connect(struct gs_port *port)
- 	return 0;
- }
- 
--static void gs_console_disconnect(struct gs_port *port)
-+/*
-+ * Give the request up, with no queue in progress. An idle request is returned,
-+ * for the caller to free.
-+ */
-+static struct usb_request *__gs_console_disconnect(struct gs_console *cons)
-+{
-+	struct usb_request *req;
-+
-+	guard(spinlock)(&cons->lock);
-+
-+	req = cons->req;
-+	cons->req = NULL;
-+	if (!cons->busy)
-+		return req;
-+
+-	ne_teardown_cpu_pool();
 +	/*
-+	 * A busy request is queued. The console gives it up here, and the
-+	 * orphaned request is freed by its completion. It holds a reference
-+	 * on the console until then.
++	 * Take the pool out of the driver's view while the enclave list is
++	 * still locked, so an enclave created once the locks drop sees no pool
++	 * instead of the one that is going away. The CPUs change state only
++	 * after the locks drop: remove_cpu() and add_cpu() take
++	 * device_hotplug_lock, which ACPI hotplug holds around the probe and
++	 * remove callbacks, and those take ne_devs.lock.
 +	 */
-+	cons->busy = false;
-+	kref_get(&cons->kref);
++	ne_detach_cpu_pool(&threads_per_core, &nr_cores);
 +
-+	return NULL;
-+}
++	if (ne_pci_dev)
++		mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
 +
-+/*
-+ * Called with port_lock held. The reference keeps the console for
-+ * gs_console_disconnect(), which runs without it.
-+ */
-+static struct gs_console *gs_console_get(struct gs_port *port)
- {
- 	struct gs_console *cons = port->console;
++	up_read(&ne_devs.lock);
 +
-+	if (cons)
-+		kref_get(&cons->kref);
++	if (threads_per_core) {
++		ne_online_core_slots(threads_per_core, nr_cores);
 +
-+	return cons;
-+}
-+
-+/*
-+ * Called without port_lock, see tx_lock, and before the endpoint is disabled.
-+ * Drops the reference of gs_console_get().
-+ */
-+static void gs_console_disconnect(struct gs_console *cons, struct usb_ep *ep)
-+{
- 	struct usb_request *req;
--	struct usb_ep *ep;
- 
- 	if (!cons)
- 		return;
- 
--	spin_lock(&cons->lock);
-+	/* Wait for a queue in progress: after it, busy means queued */
-+	scoped_guard(spinlock_irqsave, &cons->tx_lock)
-+		req = __gs_console_disconnect(cons);
- 
--	req = cons->req;
--	ep = cons->console.data;
--	cons->req = NULL;
--
--	spin_unlock(&cons->lock);
--
--	if (!req)
--		return;
--
--	usb_ep_dequeue(ep, req);
--	gs_free_req(ep, req);
-+	if (req)
-+		gs_free_req(ep, req);
-+	kref_put(&cons->kref, gs_console_release);
- }
- 
- static int gs_console_init(struct gs_port *port)
-@@ -1178,7 +1254,9 @@ static int gs_console_init(struct gs_port *port)
- 	cons->console.index = port->port_num;
- 
- 	INIT_WORK(&cons->work, gs_console_work);
-+	spin_lock_init(&cons->tx_lock);
- 	spin_lock_init(&cons->lock);
-+	kref_init(&cons->kref);
- 
- 	err = kfifo_alloc(&cons->buf, GS_CONSOLE_BUF_SIZE, GFP_KERNEL);
- 	if (err) {
-@@ -1189,11 +1267,11 @@ static int gs_console_init(struct gs_port *port)
- 
- 	register_console(&cons->console);
- 
--	spin_lock_irq(&port->port_lock);
-+	guard(spinlock_irq)(&port->port_lock);
-+
- 	port->console = cons;
- 	if (port->port_usb)
- 		gs_console_connect(port);
--	spin_unlock_irq(&port->port_lock);
- 
- 	return 0;
- }
-@@ -1201,21 +1279,44 @@ static int gs_console_init(struct gs_port *port)
- static void gs_console_exit(struct gs_port *port)
- {
- 	struct gs_console *cons = port->console;
-+	struct usb_request *req;
-+	struct usb_ep *ep;
- 
- 	if (!cons)
- 		return;
- 
- 	unregister_console(&cons->console);
- 
--	spin_lock_irq(&port->port_lock);
--	if (cons->req)
--		gs_console_disconnect(port);
--	port->console = NULL;
--	spin_unlock_irq(&port->port_lock);
-+	/*
-+	 * Drop the unsent output and wait for a push in progress, so that the
-+	 * request is busy below only if it is queued.
-+	 */
-+	scoped_guard(spinlock_irq, &cons->lock)
-+		kfifo_reset(&cons->buf);
-+	cancel_work_sync(&cons->work);
-+
-+	scoped_guard(spinlock_irq, &port->port_lock) {
-+		/*
-+		 * Nothing gives a queued request back here, so cancel it. With
-+		 * port_usb set, no gserial_disconnect() is under way to orphan
-+		 * it, so it cannot be freed under usb_ep_dequeue(). Otherwise
-+		 * the disconnect gives it back.
-+		 */
-+		scoped_guard(spinlock, &cons->lock) {
-+			req = cons->busy ? cons->req : NULL;
-+			ep = cons->console.data;
-+		}
-+		if (req && port->port_usb)
-+			usb_ep_dequeue(ep, req);
-+
-+		req = __gs_console_disconnect(cons);
-+		if (req)
-+			gs_free_req(ep, req);
-+		port->console = NULL;
++		ne_free_core_slots(threads_per_core, nr_cores);
 +	}
  
- 	cancel_work_sync(&cons->work);
--	kfifo_free(&cons->buf);
--	kfree(cons);
-+	kref_put(&cons->kref, gs_console_release);
- }
+ 	rc = ne_setup_cpu_pool(val);
+ 	if (rc < 0) {
+@@ -525,6 +529,15 @@ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
+ 	}
  
- ssize_t gserial_set_console(unsigned char port_num, const char *page, size_t count)
-@@ -1273,7 +1374,12 @@ static int gs_console_connect(struct gs_port *port)
  	return 0;
++
++unlock:
++	if (ne_pci_dev)
++		mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
++
++unlock_devs:
++	up_read(&ne_devs.lock);
++
++	return rc;
  }
  
--static void gs_console_disconnect(struct gs_port *port)
-+static struct gs_console *gs_console_get(struct gs_port *port)
-+{
-+	return NULL;
-+}
-+
-+static void gs_console_disconnect(struct gs_console *cons, struct usb_ep *ep)
- {
- }
- 
-@@ -1556,6 +1662,7 @@ EXPORT_SYMBOL_GPL(gserial_connect);
- void gserial_disconnect(struct gserial *gser)
- {
- 	struct gs_port	*port = gser->ioport;
-+	struct gs_console *cons;
- 	unsigned long	flags;
- 
- 	if (!port)
-@@ -1566,7 +1673,7 @@ void gserial_disconnect(struct gserial *gser)
- 	/* tell the TTY glue not to do I/O here any more */
- 	spin_lock(&port->port_lock);
- 
--	gs_console_disconnect(port);
-+	cons = gs_console_get(port);
- 
- 	/* REVISIT as above: how best to track this? */
- 	port->port_line_coding = gser->port_line_coding;
-@@ -1582,6 +1689,8 @@ void gserial_disconnect(struct gserial *gser)
- 	spin_unlock(&port->port_lock);
- 	spin_unlock_irqrestore(&serial_port_lock, flags);
- 
-+	gs_console_disconnect(cons, gser->in);
-+
- 	/* disable endpoints, aborting down any active I/O */
- 	usb_ep_disable(gser->out);
- 	usb_ep_disable(gser->in);
-
+ /**
 -- 
-2.56.1
+2.47.1
 
