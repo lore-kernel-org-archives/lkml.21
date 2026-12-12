@@ -1,106 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797046486;
-	b=ME/jI6ECrK/pKRJ95MkyH4cOpvD0/OOiJ2rawXYF5LDZA1OLKjEmEa5NT8zpxi+liDxB
-	 n01fxjdM4wdR1mnw2RAWih6iGppXpHbAcolQhkfDYemkM48CDIDT/CiU3IIl65/GCzeQi
-	 N4lhoQ86Ehii0CwLLupKb8lUCw3pA/lqzSDFsTD0Ul8CAJIOx2gFyR5FJti/QOO5QWATO
-	 iZgivWt1zKGblqCTTmwY/U8geRuTFWbTa5RS4lLQEMBr3keBUTCe0qVTEWW8tc5VEYtu9
-	 UY1EQs1G8aDqw6ZiCR72MQkmma8SM/k1fHVEU2X61DuIkV8JvWHcTG41w5D8BMlrBGQ==
+	t=1797046601;
+	b=f1WuB7rRUBGqyD63gdpmsUs9XUoEunb5F6s+p8MmaDqQvvsnmfyZEwFzOKhB+P/ZrnjM
+	 o3/oTWzQvaH4/SjbUXmz3pJZQT5d6YrAkKIOokTMCJ9fEL2WtQv3DdzFniamm23dR0fuq
+	 zREWO1t71eO7xnOfwagGEPSHlQamWbIykbO8DaFx2CicQsHOaT2CnlPevierJM37l5h8n
+	 Y0hZv+c+2p2Y/q/jwR+41atdbA4GhlFurok6Doio3HdR+0o/eM1map7KajFCp8W8r3qTV
+	 zDkT3d/F05Tb6lQ7vo432ZM1wAZepUmSCPbnqYvQkzqwJHMBxDjnEPsvToV2ZxvAfZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797046486;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=vAMlpvjAzI5y4SzuMoGxMFcYc9lsIEuMXxrxVaxaeeE=;
-	b=wDmXVe7cYF4qG6kPNBnjBcuCfdokh1X4VIouGXrXBnpEdAbqcpMdVOqgWt/pE7HryRZT
-	 A6qlYenRGQ9gp96wSdnA4KuSe+N55kBe0e4+QHpn1r3MET3dFV1eRQEk0/rdCpfIruUDp
-	 4ygwZy9hc5iJChQ2dCh2gvnHWeswgDCHvm8OUrmjENMINWXdHPkyG5TF/q9JkhHJcbczY
-	 gR7nzQwY6UPSJ7RRGoa+9PQvKGRp31OcpO55CY48im8L0h7TRFvOE05dhsfxBpXrQmx/y
-	 yFQOMO80PdzqbVxh5L2KVP6meVoaKAg3mzSayg7Ax2yE9O6E0Yz6tY61a1AyLIbDlCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797046601;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=QzNlt+c6WBf7f2elhA4Bg+evMPhfmQZTHqXzPjIE4qs=;
+	b=3yYvhiQ7HjwbY5kEY+JoWgYYMGrkljMJoXanUw26wMInh2ZPZriZliaqucUrxm40CkH/
+	 qPApYWO2SyrB8aMoMdcVTduLovDU/pCpsWTlY3xtvBwAGu2LaWmxKzUd0tH8gN/GyGUwo
+	 aXeMII1gZY9ycwXeeoJnvgaXrHycWIOdypXih794qoUvprylV+Rb7n90SR6wuTPQY5Ccm
+	 Qr7CcatNsYyDzjQV131wa71j3ERl8JGrFsb4/AuQLHrwcI4VXTe93Ty/9+aJpymFU3Sz/
+	 aSqmmA26mGXQqPPU7+Qb6/FVjFq6lyLv9IBXDBdIHRdFA4iqI/kpc1q2LFQKD4P4CbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KKiwX5n8;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Rwl9Emgs;
+	arc=none smtp.remote-ip=91.218.175.8
+Received: from mta0.migadu.com (out-8.mta0.migadu.com [91.218.175.8])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC524606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 03:34:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC524606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65CB8606A327
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 03:36:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65CB8606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KKiwX5n8
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so1056097a91.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:34:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797046485; x=1797651285; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vAMlpvjAzI5y4SzuMoGxMFcYc9lsIEuMXxrxVaxaeeE=;
-        b=KKiwX5n8+93yYwY6r2sDqNEm2J2+PX20Ui3yg1nnijykY7qsXEE6nTLTYVNZzqnYNK
-         IMxlZ72D3GP9WByVw0GwyFJmvxrhXvsgtLPkNLxjNe9Dg5UxQkvzVnglEQ9Wr17eI1Bv
-         WHzZPrBZ7IXouMg0A6PIHnrmWkaFQFSot/uWY8OPQ2lI4rKQ8CwaBxt7nvyV72wWquj2
-         mdGrg/0cR5TtK8O33mh9A1hYScaQPFAUjsleGYYnc5kUTuzVEq9AL0c06JjPvqiynIxl
-         ZYAgZVdYkp9VkUeZ+DJi84mlLERzQPB9hxTRI2HwBKv+sqTx+T9MtznpUbHq5d/7ky94
-         dYHw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797046485; x=1797651285;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vAMlpvjAzI5y4SzuMoGxMFcYc9lsIEuMXxrxVaxaeeE=;
-        b=qOTZ49Og773LlFqzROwgL+n71TrOJRuoZKX7TRU6pnAxQLJ6WoEBHqYCP3KRfF9Oko
-         Dx/agdf+a6z2Dl2QLOn8P7G7FffTSaqEuLXjBocxq6xxMNy8hTxbj49qXY5FsCvIBrpH
-         T9T4tw7yiT6hE1/8jNcF+4REdtLSFQ1JI0t1CljOYuZIPPKYKGikVO2wFXXj6EytHWug
-         TmsgWYnX22IKg4H7aqtYgedbO5X/ActcUePmCOTOEYnD6gz/fzDrATvpI/hRfDhuCd1s
-         72Ou/lSl+qTZUxhNYIxXP99X+j4lEidElbVsMeq6Ey1oHNnBd/3bDXGBMJIZ8Y8QFqV7
-         XiwA==
-X-Forwarded-Encrypted: i=1; AL+hErHaaJ545Sj8cbjGs+Pr9fsnVCXPx9uQFZvE5vEYBtoWfAfwdGU37aminOjPov0ycXsQi/1j6Zo3nUFRMQk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFmBrdvgAsNnrGizGuwjxCV+RvbQNRWevxX7pFX0gb6z6A5CAOT
-	SY7ubABP/SlEeC/kaVbAPxerOtgQNXhtcJCUi1IaLDS7mmgMRjEci4AjnPBozMmx
-X-Gm-Gg: AZFdTZfV8HnebHTWd0+Zv9OfHrw2j2H0e3rCTSNN3+DFD/SPiJREf43J/jnBKjj5M4f
-	RL1cuVK8gWMNhV1W5OPMtHjXOMsAwRUNOeEvh9R2+T+Lj8CsLQ/AC6WrpDLLF920E2mAmFXqMqR
-	GlfG8lGGdiqNYScZRUCnaYyIt0ydsyNmvgx6VFzwsGRrf03ytlQHDE7kr4aKf4vrYiFvKs1ytnI
-	VB+debS3h4z+kjC+SfcrHJJcrBKsVtg83mM5++huM37iedwP1+DkX+VohcJFfhjfGN9HfLqxiuJ
-	132yNiJOMUaLW8BWW7JB32Uf4Rpm5wdTEE3hoZo9sclG9up5Dr7o+BSkvLldXg2C7WUn0GD+1EG
-	+gnzFXmambxehe1XlGY9mjmAFfdxXC+nUnTI4F+Gor+F9HAN2RDh5hehoaIJ1IfbQscDM8ynZnr
-	dXTG7/EEoL+aCMK7Cc0s7obzV9fXQbjXjZNWUPo4HKjW+PxNo8V4y8BrncxUWUlUnWyLWQdIKva
-	eQcstVmLzI4fixIuVl4q8VWrqf1DhgEe7H6QjksI1q4/NgChMnifXZjs2+9TwrrptVwUbym7W+c
-	2cYW+NPH4qa6blRyWbniXnUmU/rs4A==
-X-Received: by 2002:a17:90b:4c0f:b0:3b3:fd13:683a with SMTP id 98e67ed59e1d1-3b8ba80c839mr4116198a91.59.1797046484991;
-        Fri, 11 Dec 2026 19:34:44 -0800 (PST)
-Received: from [127.0.1.1] ([114.203.237.180])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf05aa35sm6146910a91.8.2026.12.11.19.34.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 19:34:44 -0800 (PST)
-From: Young-Jun Hong <nirvanahyj@gmail.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>, Henrik Grimler <henrik@grimler.se>
-Cc: Sylwester Nawrocki <s.nawrocki@samsung.com>,
- Chanwoo Choi <cw00.choi@samsung.com>,
- Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, linux-samsung-soc@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/4] clk: samsung: exynos5420: add VPLL rates for 650, 700
- and 750 MHz
-In-Reply-To: <58e3580d-4488-4d13-80c6-27189e26991c@kernel.org>
-References: <20261106054210.2893230-3-nirvanah@nirvanahyj.com>
- <gab995302678.0.1795335886363@nirvanahyj.com>
- <20261201094226.GA817@localhost>
- <20261205134340.2439865-1-nirvanah@nirvanahyj.com>
- <58e3580d-4488-4d13-80c6-27189e26991c@kernel.org>
-Date: Sat, 12 Dec 2026 12:34:40 +0900
-Message-ID: <179704648064.4008421.14136944693000746145@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Rwl9Emgs
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=wWLxtkobJjLSPjX2cQpf/Kq8Upazs64z6jtnGliAZ7o=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797046598; v=1; x=1797651398;
+ b=Rwl9EmgsPScSKJ3tiqCUaCWksbzpGue6JSyGuJgCs5y00sW2n3hA38AlQVuVTXSix3ttZCXA
+ VGEZvXA5d1wVExpCgFkLxMw53G174hiGJQy1uqDwZOOe5ZL0hQpYcv6nwwX/wuxUmne8K4zPQHT
+ 7EmNz7H3c//cwl5QREbiwaXs=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e621d1cf709d8252;
+	Sat, 12 Dec 2026 03:36:38 +0000
+X-Mizu-Trace-ID: e621d1cf709d8252
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <4347fa9b-577f-4f5b-a958-fd5ea52a46f5@linux.dev>
+Date: Sat, 12 Dec 2026 11:36:33 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,31 +58,274 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 12/14] cpuset: use local_partition_update() to update
+ local partition
+To: Guopeng Zhang <guopeng.zhang@linux.dev>, Waiman Long
+ <longman@redhat.com>, Tejun Heo <tj@kernel.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?=
+ <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Guopeng Zhang <zhangguopeng@kylinos.cn>, Ridong Chen <chenridong@xiaomi.com>
+References: <20261208112928.753766-1-ridong.chen@linux.dev>
+ <20261208112928.753766-13-ridong.chen@linux.dev>
+ <b0339373-0aa5-4dcd-911f-eef9ae4f270d@linux.dev>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <b0339373-0aa5-4dcd-911f-eef9ae4f270d@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On 05/12/2026 15:10, Krzysztof Kozlowski wrote:
-> I have no clue and I also assume there were different bins, I think,
-> which could explain missing some frequencies. This should be compared
-> also with vendor kernel for Odroid XU3 and XU4. And with older designs
-> as well, because this is Exynos5420 as well and vendor kernel clearly
-> limits MPLL at 600 MHz (e.g. arch/arm/mach-exynos/clock-exynos5420.c
-> from Galaxy SM T800 vendor dump)
 
-Thanks, I compared them. None of the vendor kernels I checked has a
-VPLL rate above 600 MHz:
 
-  - ARTIK linux-artik 3.10:          VPLL max 600, GPU max 543
-  - Hardkernel odroidxu3-3.10.y:     VPLL max 600, GPU max 600
-  - Hardkernel odroidxu4-4.14.y,
-    odroid-5.4.y, odroidxu4-6.1.y:   VPLL max 600, GPU max 600
-  - SM-T800 3.4 (clock-exynos5420.c): VPLL max 600, GPU max 533
+On 12/11/2026 6:39 PM, Guopeng Zhang wrote:
+> 
+> 
+> 在 2026/12/8 19:29, Ridong Chen 写道:
+>> From: Ridong Chen <chenridong@xiaomi.com>
+>>
+>> Replace the partcmd_update handling of update_parent_effective_cpumask()
+>> with local_partition_update() in update_cpumasks_hier() and
+>> cpuset_hotplug_update_tasks(), and with __local_partition_update() in
+>> partition_cpus_change().
+>>
+>> In cpuset_hotplug_update_tasks(), local_partition_update() handles
+>> both the invalidation and the revival of a local partition. A top level
+>> partition is still disabled directly with PERR_HOTPLUG when
+>> subpartitions_cpus becomes empty, and a nested one is invalidated with
+>> PERR_INVPARENT by local_partition_update(). The load balance flag is
+>> updated after a direct disable.
+>>
+>> There are a few behavior changes, so that a local partition is handled
+>> the same way on all paths:
+>>
+>>   - A valid partition updated by its parent or by hotplug is validated
+>>     with the same checks as on the other paths. So hotplug may also
+>>     invalidate it for a housekeeping conflict, e.g. when an isolated
+>>     partition would be left with no active housekeeping CPU outside.
+>>   - A partition invalidated by hotplug clears its effective_xcpus like
+>>     any other invalid partition, unless cpuset.cpus.exclusive is set.
+>>     So it is revived if cpuset.cpus.exclusive, or cpuset.cpus if that
+>>     is empty, has an active CPU under a valid parent, and validated as
+>>     a new partition. If the revival fails, the error code is updated
+>>     to the current reason.
+>>   - The effective_xcpus of a cpuset that is not a valid partition is
+>>     updated on hotplug as well, the same as update_cpumasks_hier()
+>>     does, so it follows the parent's and is cleared for a child
+>>     partition invalidated in place.
+>>
+>> As partition_disable() and partition_enable() may update effective_cpus
+>> directly, the tasks are always updated in cpuset_hotplug_update_tasks()
+>> when the partition state is changed.
+>>
+>> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+>> ---
+>>   kernel/cgroup/cpuset.c | 90 ++++++++++++++++++++++--------------------
+>>   1 file changed, 48 insertions(+), 42 deletions(-)
+>>
+>> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+>> index 46e6da07bfff..052f0281353d 100644
+>> --- a/kernel/cgroup/cpuset.c
+>> +++ b/kernel/cgroup/cpuset.c
+>> @@ -2163,7 +2163,7 @@ static bool is_user_xcpus_exclusive(struct cpuset *cs)
+>>   	return exclusive;
+>>   }
+>>   
+>> -static int __maybe_unused local_partition_update(struct cpuset *cs, struct tmpmasks *tmp)
+>> +static int local_partition_update(struct cpuset *cs, struct tmpmasks *tmp)
+>>   {
+>>   	/*
+>>   	 * Reviving an invalid partition without cpuset.cpus.exclusive also
+>> @@ -2216,9 +2216,9 @@ static int __maybe_unused local_partition_update(struct cpuset *cs, struct tmpma
+>>    * check for error and so partition_root_state and prs_err will be updated
+>>    * directly.
+>>    */
+>> -static int update_parent_effective_cpumask(struct cpuset *cs, int cmd,
+>> -					   struct cpumask *newmask,
+>> -					   struct tmpmasks *tmp)
+>> +static int __maybe_unused update_parent_effective_cpumask(struct cpuset *cs, int cmd,
+>> +							  struct cpumask *newmask,
+>> +							  struct tmpmasks *tmp)
+>>   {
+>>   	struct cpuset *parent = parent_cs(cs);
+>>   	int adding;	/* Adding cpus to parent's effective_cpus	*/
+>> @@ -2614,12 +2614,12 @@ static void update_cpumasks_hier(struct cpuset *cs, struct tmpmasks *tmp,
+>>   		rcu_read_unlock();
+>>   
+>>   		if (update_parent) {
+>> -			update_parent_effective_cpumask(cp, partcmd_update, NULL, tmp);
+>> +			local_partition_update(cp, tmp);
+>>   			/*
+>>   			 * Capture current partition_root_state as it may have
+>>   			 * changed. Always recompute effective cpumask as tmp->new_cpus
+>>   			 * may be clobbered when update_sibling_cpumasks() is called
+>> -			 * within update_parent_effective_cpumask().
+>> +			 * within local_partition_update().
+>>   			 */
+>>   			new_prs = cp->partition_root_state;
+>>   			compute_effective_cpumask(tmp->new_cpus, cp, parent);
+>> @@ -2778,8 +2778,8 @@ static void partition_cpus_change(struct cpuset *cs, struct cpuset *trialcs,
+>>   					   trialcs->effective_xcpus, tmp);
+>>   	} else {
+>>   		if (!trialcs->prs_err)
+>> -			update_parent_effective_cpumask(cs, partcmd_update,
+>> -							trialcs->effective_xcpus, tmp);
+>> +			__local_partition_update(cs, trialcs->exclusive_cpus,
+>> +						 trialcs->effective_xcpus, tmp);
+>>   		else if (is_partition_valid(cs))
+>>   			partition_disable(cs, -cs->partition_root_state,
+>>   					  trialcs->prs_err, tmp);
+>> @@ -4231,56 +4231,62 @@ static void cpuset_hotplug_update_tasks(struct cpuset *cs, struct tmpmasks *tmp)
+>>   	static nodemask_t new_mems;
+>>   	bool cpus_updated;
+>>   	bool mems_updated;
+>> -	int partcmd = -1;
+>>   	struct cpuset *parent;
+>> +	int old_prs;
+>>   
+>>   	wait_attach_done_lock();
+>>   	parent = parent_cs(cs);
+>> +	old_prs = cs->partition_root_state;
+>>   	compute_effective_cpumask(&new_cpus, cs, parent);
+>>   	compute_effective_nodemask(&new_mems, cs, parent);
+>>   
+>> -	if (!tmp || !cs->partition_root_state)
+>> +	if (!tmp || !old_prs)
+>>   		goto update_tasks;
+>>   
+>> -	if (is_remote_partition(cs) && (cpumask_empty(subpartitions_cpus) ||
+>> -				       (cpumask_empty(&new_cpus) &&
+>> -					partition_is_populated(cs, NULL)))) {
+>> -		partition_disable(cs, -cs->partition_root_state, PERR_HOTPLUG,
+>> -				  tmp);
+>> -		compute_effective_cpumask(&new_cpus, cs, parent);
+>> +	if (is_remote_partition(cs)) {
+>> +		if (cpumask_empty(subpartitions_cpus) ||
+>> +		    (cpumask_empty(&new_cpus) &&
+>> +		     partition_is_populated(cs, NULL))) {
+>> +			partition_disable(cs, -old_prs, PERR_HOTPLUG, tmp);
+>> +			update_partition_sd_lb(cs, old_prs);
+>> +			compute_effective_cpumask(&new_cpus, cs, parent);
+>> +		}
+>> +		goto update_tasks;
+>>   	}
+>>   
+>>   	/*
+>> -	 * Force the partition to become invalid if either one of
+>> -	 * the following conditions hold:
+>> -	 * 1) empty effective cpus but not valid empty partition.
+>> -	 * 2) parent is invalid or doesn't grant any cpus to child
+>> -	 *    partitions.
+>> -	 * 3) subpartitions_cpus is empty.
+>> +	 * subpartitions_cpus is cleared when top_cpuset runs out of CPUs.
+>> +	 * Nested partitions are left to local_partition_update().
+>>   	 */
+>> -	if (is_local_partition(cs) &&
+>> -	    (!is_partition_valid(parent) ||
+>> -	     tasks_nocpu_error(parent, cs, &new_cpus) ||
+>> -	     cpumask_empty(subpartitions_cpus)))
+>> -		partcmd = partcmd_invalidate;
+>> -	/*
+>> -	 * On the other hand, an invalid partition root may be transitioned
+>> -	 * back to a regular one if its effective xcpus has an active CPU.
+>> -	 */
+>> -	else if (is_partition_valid(parent) && is_partition_invalid(cs) &&
+>> -		 cpumask_intersects(cs->effective_xcpus, cpu_active_mask))
+>> -		partcmd = partcmd_update;
+> 
+> Hi Ridong,
+> 
+> Before the rework, we would only try to revive an invalid partition
+> if its parent was valid and its effective_xcpus contained at least
+> one active CPU.
+> 
+>> -
+>> -	if (partcmd >= 0) {
+>> -		update_parent_effective_cpumask(cs, partcmd, NULL, tmp);
+>> -		if (is_partition_valid(cs) || (partcmd == partcmd_invalidate)) {
+>> -			compute_effective_cpumask(&new_cpus, cs, parent);
+>> -			cpuset_force_rebuild();
+>> -		}
+>> +	if (is_local_partition(cs) && parent == &top_cpuset &&
+>> +	    cpumask_empty(subpartitions_cpus)) {
+>> +		partition_disable(cs, -old_prs, PERR_HOTPLUG, tmp);
+>> +		update_partition_sd_lb(cs, old_prs);
+>> +	} else if (is_partition_valid(cs) ||
+>> +		   (is_partition_valid(parent) &&
+>> +		    cpumask_intersects(user_xcpus(cs), cpu_active_mask))) {
+> 
+> Now we check user_xcpus(cs) instead. What if the active CPUs in
+> user_xcpus(cs) are outside the CPUs that the parent can grant to cs?
+> Could we end up reviving a partition without any active CPU again?
+> 
+> Sorry, I've been a bit busy with year-end work and haven't had time
+> to reproduce this myself. I thought you might post the next version
+> over the weekend, so I wanted to bring this up now.
+> 
+> But it seems we can't simply go back to checking cs->effective_xcpus
+> either, since it may now be cleared when the partition becomes invalid.
+> 
+> One idea I had was to recompute the effective exclusive CPUs with:
+> compute_excpus(cs, tmp->new_cpus);
+> and then check:
+> cpumask_intersects(tmp->new_cpus, cpu_active_mask)
+> before trying to revive an invalid partition on hotplug.
+> 
+> Would that be the right approach?
+> 
+> Thanks,
+> Guopeng
 
-In the SM-T800 file the 600 MHz limit is on the VPLL table (the MPLL
-table has only 532 MHz), and the G3D clock comes from VPLL. The
-G3D ASV voltage tables there also stop at 533/543 MHz.
 
-So there is no vendor or documentation basis for 650/700/750 MHz on
-VPLL, only measurements from my board. I am withdrawing patch 2/4 and
-will not send a v2. Thanks to you and Henrik for the review.
+Thanks, good catch. Yes, the active CPUs in user_xcpus(cs) may be taken
+exclusively by a sibling, then an invalid partition without tasks is
+revived with only offline CPUs.
 
-Best regards,
-YJ
+I reproduced it: C1 has cpuset.cpus 1-2, no cpuset.cpus.exclusive and
+no task, and is invalid. Its sibling S takes CPU 2 exclusively. When
+CPU 1 is offlined and the top cpuset has no CPU left, C1 is revived with
+only the offline CPU 1, so the other partitions are not invalidated and
+rebuild_sched_domains_locked() warns.
+
+Your approach is right, and checking cs->effective_xcpus doesn't work
+as you said. Will do it in the next version:
+
+	  } else if (is_partition_valid(cs) || is_partition_valid(parent)) {
+		compute_excpus(cs, tmp->new_cpus);
+		/* Only try to revive an invalid partition with an active CPU */
+		if (is_partition_valid(cs) ||
+		    cpumask_intersects(tmp->new_cpus, cpu_active_mask))
+			local_partition_update(cs, NULL, tmp->new_cpus, tmp);
+	  }
+
+>> +		/* Only try to revive an invalid partition with an active user CPU */
+>> +		local_partition_update(cs, tmp);
+>>   	}
+>>   
+>> +	compute_effective_cpumask(&new_cpus, cs, parent);
+>> +
+>>   update_tasks:
+>> -	cpus_updated = !cpumask_equal(&new_cpus, cs->effective_cpus);
+>> +	/*
+>> +	 * The parent may have cleared its effective_xcpus or invalidated cs
+>> +	 * in place, update it as update_cpumasks_hier() does.
+>> +	 */
+>> +	if (cpuset_v2() && !is_partition_valid(cs)) {
+>> +		spin_lock_irq(&callback_lock);
+>> +		if (!cpumask_empty(cs->exclusive_cpus))
+>> +			compute_excpus(cs, cs->effective_xcpus);
+>> +		else
+>> +			cpumask_clear(cs->effective_xcpus);
+>> +		spin_unlock_irq(&callback_lock);
+>> +	}
+>> +	/* A partition state change may have updated effective_cpus already */
+>> +	cpus_updated = cs->partition_root_state != old_prs ||
+>> +		       !cpumask_equal(&new_cpus, cs->effective_cpus);
+>>   	mems_updated = !nodes_equal(new_mems, cs->effective_mems);
+>>   	if (!cpus_updated && !mems_updated)
+>>   		goto unlock;	/* Hotplug doesn't affect this cpuset */
+> 
+
+-- 
+Best regards
+Ridong
+
