@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797056359;
-	b=wmhCo0yDoDtruP/WJQqYZY9HXGo5dg2eaSXTpg1iUoJgy9wq4Y4hhgeOc4OGWGeHA70b
-	 YkKIZpA9AonIaCqkNGdqLvl51kaZtuN/+vCnSYfHGSBaeaCYjsFhVilM3DrHu733EdnHa
-	 ylc1BNPC9KBMFuf0yO4Gt/ZMlXkjcZ9nh3LQSfklf/kQjCeo3NF4n8duW3vizWDLsPfYk
-	 WVWmSaeqIg2bVU1NjZfH8RpmeDEga0cQklcjvD4BHV0asMTGTawdDud2PxQ0piLcebxUS
-	 OdVbCc4QxZA/s1Oxths2361jpEsQcwe29oYFJtD1I46D90x5jW9/NQKX8+acErD137A==
+	t=1797056364;
+	b=4uh4kbp3gcszCWyNf547eZHV6B4zeA5k0dZKTdqs3QJgaoNyZR4+5IFWGvvqUGHlalZO
+	 aWm5OLwmWrapwMUdOpBd4G8C200rbo2rffd/lSZ+DmNL9+8BhDR9e+7RooIy8n8YqPzAL
+	 /xGe6SLzGZuzVvsWk8Rp1dLZBb6QT08T643bbyWX3B1kAyjk4kUY1n0/jzckHzeyYz7ET
+	 3lQ7Su3dsUuf8TVMjX55JAWPuf4oK4cuNXvJRXykNtmC8hwPCQHmMWgPFYPDeCJ8+hsrR
+	 1fzv5THojtwxGwuoVjaFSrCM52l8K8ZRL/EuKjobY79Q7s9ZmS1Mshf7yRqffPZyY0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797056359;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797056364;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=5jOqUtNZIATDIPJwea9FmCTuJQtz+xlGhL/IGYEstzs=;
-	b=WlzscRSXte6QIt7yv8eeI5DjQFGv5tSGISycxql8DClBnFMHu9VBZe6vRYivD3jmyEEm
-	 Hl1lFeGfhpzOIC7WV/tafIj9IcO501b46jHRjbjfZULKLu+U+VKGzGuLUUkex0Z8QHCZq
-	 in7T11RRTMHIh17K/MRJ4uC94SZOjZwbLTtnTwsXr/VBws1R+s+Pg7VqqY75PvaKM0J1Q
-	 jwSUE6WiAN3Xjihq+1aAeAWPaB/+qVYPS4gpuCsi1xDfA6x05NNPrx6D+z9+vZBsSt4uR
-	 2hEGHPJeXX3nw4bVOgam78O3MZVlhYPt4U5rxFfbkzuy58DoSMHxO5n2+kel3z8JIYA==
+	bh=KcfOpTA43M1BvpW76BZvWUgSEhrmAY/n+KN4C+F4eDQ=;
+	b=R40kvGh2zO/OVbsvOlUrZcFmIZ8BWdcKXBwDp/amTd9cwLBX2ll8+vh7H6BiwxyWCEiX
+	 jpDABnjy2ecPzQoSoNZs3FEWZiBP3NNXYozA8OhScArc1dzkP5ObbGte69/0nmKX4Wr7L
+	 DZlEW42Wk2YCRX2RqyvqevGE5U+dX/B22hPRIaW/mrSzKmgflqe+QeMopBT5EEqib29xa
+	 b1GnBChS2iNUBka1MdXs1jrUspqJiNNJPWyQo+rxAsxg8q5PnrkvvcCMK/XfbjfKDnnqZ
+	 3X/EprkzeXk85bz2x69O9s6wXkigD58qc+64FIMZongUEm+qJdOUR1rp9v9mqqBt6Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0KyaneZF;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=elnyoZ2A;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3B3F606A325
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 06:19:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3B3F606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A24E1606A32E
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 06:19:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A24E1606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0KyaneZF
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so1760545a91.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 22:19:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=elnyoZ2A
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3ae1da332bcso785486a91.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 22:19:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797056358; x=1797661158; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797056363; x=1797661163; darn=vger.kernel.org;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=5jOqUtNZIATDIPJwea9FmCTuJQtz+xlGhL/IGYEstzs=;
-        b=0KyaneZFKV0INdWmAsnTYvqi0QEvoEKKe2/EVBrfcBhWjXZYA0hnUWJNVpN+5pFCvI
-         qGq4KH9uwVkWboN38kAJOZt86w0SFZo3gvsrCPfyw0jGfUXghR9IeGJ8qhywZ6Pq84fH
-         cRmYMyZwy+MFZYswDDN9Fa9BlUjHaVWbDxYdEphjrtmxqRpV4yvMNJXZP2dBa3RCw2gh
-         OzduVwgKtFqq6pr/XA0ORYdJ1+MGLF80iAInYHo0Wgc3yvE2i27ng7srWq5M11lDsguN
-         4J4uQbsqmMscRO/Bluw6k9WKZtOyB8j2wrdjdzMs8dBNSCbHQhSxiJRUBnq7QSAaNKZ8
-         yEBQ==
+        bh=KcfOpTA43M1BvpW76BZvWUgSEhrmAY/n+KN4C+F4eDQ=;
+        b=elnyoZ2AM0t6GzquHRFj/qMZogJvn1+sexcb6+q5IhwrPSCNPbShnf6Q+8YN0xGdMC
+         2GS2/JkmkdziiAsCUpjex1EbVpY4EosEHQFj3plSwAX4PQqsyNobzrMA8iBz4WXPRxjs
+         43tvGLCQA5/LENJkEUVkEmlEgu188K3SfnXdRWjXmlG1il4IFyrg11exMwu5fCyniJ65
+         RoDes4IZAkgBX9zU/Z5FLTOsA3VuMNzTrE2GPg6C/uMqgHZiD/ZKAL6O9j48YAiwZh86
+         rEk7bnYLxot+EGtbyCyIDq3DeFPTtGfaU6XF/QUaXqgQsRGeHYzCqTFQUhPmRQteFlPx
+         O9hA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797056358; x=1797661158;
+        d=1e100.net; s=20260707; t=1797056363; x=1797661163;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5jOqUtNZIATDIPJwea9FmCTuJQtz+xlGhL/IGYEstzs=;
-        b=wcy5X+L2KhgwT8DQQ2L2waH6TN1/enAdu5YBWphyGhDcNZtsmo68brO5dUj67JRoWL
-         dVhAjKuQTJlEF6Vh/O2l85gE6gNpU54Qkx5ljMuOFSZTqgDMmUJuj73z6Cf2geyUw612
-         diqmdzgkzeYIElF/Hyd4PvQgyM6/fXSIMoItjh7mYWcfnVUqhpFO1SFVq0ChCwf+Bfi5
-         lO3dl/U3E4UI5BSpmIvsQ/9VGUfR0xNurhTn5yAddADhiZhP2BClGG2a7fCTHn8vQ0il
-         HBzjc8QsDGW+Uiu+hTS8cWgvNj3Wc2MTpbIDMcKjylg/O1a7gcFNInCFU37yyYrvfU/e
-         AEZg==
-X-Forwarded-Encrypted: i=1; AL+hErHDtlx4L16IfZQg3pbHl1s+ShBSd7Hsv2ngp9BEj6mM/hcRIKrjoNE33V8UfsfpUob7fZa6bknDj825OeU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGpB1aqSidThMsFTTLbBtTOfq+1SKwALURSTGgGX97/EAS4Vuo0
-	nj596OQiSW+hRekTeIHMnK2pPo6agwFIqJClwkd8xnnqsCbPHyasYTVt
-X-Gm-Gg: AZFdTZdF1qS+LNN9fTPsTTaWULrElhi+Y/U1mmnNdpXHpro5r83lTaWwrvr8tvq4yep
-	AJHfMtO/vWnl+zxk4676/cwZdpk5egPrp3fZL9IV9S7QKo5QPnw/cwV4xtmUJ4gairw8eqBu2f9
-	UOx6gYj5WsWcCS8spHwKYNhrCRQjnJ1Fsu8mlp8ioPWrHVpbyKS7xI2ztwX2y70/+Dyj9nlR0y/
-	XcUIsAjzztoQEMewM7SKLPWjKx7Q8W3LVKGTCxk8TGR8vvaQdtIJPje1HIqmThm9/GUxpBKBMXX
-	hdXXDH4ylqEGgxCrx/aU7hjCOFXlxgpt1HdkDQCEt/SiFQae4k8S2pJ19v/bSyPGdeSUiRHozYs
-	wLzg0Do4oOxNZy2pw7skqOaNNBXSpwhowONGfFT8ebkePVy/mx/1nLXlUF8k3acyicLL/niHkQZ
-	vfpWh/DVDpSFALfvzwegsWpz8ZaKyjeK2rChtiwXHI5pTckmEbUVkDH/Tx0aJC8qwlRowjeZDrB
-	v1Z4mVdpwD8KRJfoq0CF5iwr8vcKr3RK2mbP6d51e1/5WWk2hcdV53zvwttzR0SxUnkI32i9aLL
-	spzkXUflp1X0S8Ocx5pwJjXcnEOYkrDb3TL2CnJ6I2gyCkMRqnVL5DNkSlcyXo0v0OdJNqGN7l9
-	0iWdiYadljVOWQcFY+ZXAbI6kM3irFhsMGXs4OSnhN0sILw==
-X-Received: by 2002:a17:90b:2d0c:b0:3b7:e593:e076 with SMTP id 98e67ed59e1d1-3b8dd739aa5mr608656a91.9.1797056358109;
-        Fri, 11 Dec 2026 22:19:18 -0800 (PST)
+        bh=KcfOpTA43M1BvpW76BZvWUgSEhrmAY/n+KN4C+F4eDQ=;
+        b=TcqepDx0LMBFvrStD6DSmPcTdAL4AymiLABouHdfs4Pvuo8BDCD8Uo02hZXwZaV9Or
+         QV52daqv4lFHO9/q7hR1m4i+gvUTuUfLpzGXSh7iySVWYTTTylYjMBamsKzErvdum8+j
+         AS3ybehKR4s6A27kSPvdJocbPKKW8Yqwl/DLm55dv0VWfUMmphkCgLgacz/XHvgNwO6W
+         aC5X2DuMQ7i9b8/4Uw7bJTuwCSkBS8YjOSFOgtj4+/5gS/zNGJEowpjPueLpNG+6e5XI
+         +SA2KpqcFP24uVEWtwCCjE0eKNPYUuM7d2N/I/RIaDdttKpc9CTx09SX53MFjIYoaShu
+         LWWg==
+X-Forwarded-Encrypted: i=1; AL+hErFkxDEs3UFSanNJHBl26ySddS0yKHH5j/1TqhUr2RA4FqQCVPRCFPanq7lKAALF+pu9S178NBV+GaCes3E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEucKRjkbFAXctqmit1tOHZyUNd/tO4191ATdqs7Ji9cPqPncBB
+	2SrCUCgcROw8sKfA50BiUwkMCfQzDfW4JgCE8uqzk1OjuDIomFKkH7m8
+X-Gm-Gg: AZFdTZeDW89U/T35UMqd4kFUc13bws9i/yfdJX9ix4woCtOEDX+D2DY2Nn3Sp8QDymo
+	5urcUmI4XtuBobsu+nt90elsO0KlG7wET1IBppOD65u1cML30CKBzJ78GeyjmBzc55b+wI3Iao0
+	9V6mg1R8WYrlVLAByPpZER2vyM9y+Sr3yqsnv6w2hSfAjcdsNulsxpGEF4AzW8Me5lLTu51lMov
+	olAvCJJUIaNUo2RSX/KLLnMd0wG/FhVsu7M/ufFwtXiIhDW+ejafpN2zg4rF1owpeuE6cLL/nUS
+	Pl9JgZ/kmAOUeqE47uJcph2xP86e4lcoWfl4EZHstub9L+5u8oJjnGzNun1tPokPKg28ZjswwS4
+	CrmpjUgWqkZ+xmBIYVsMFbGYzRuXKOZU6Klj4vnejEx1YDPM0kOFAwGwB/it80D05CXZq//YkY1
+	V58WxDeenHoOSvBVDuuBgr4H29D+ugAq9ap4hVttSCRnpRZm1jOyA59xZ698u9XSTNs2/JgmDpC
+	Ha3aIJ8GH2QC+gbcdBgodPtrd+IqbXKaH6tI1yrMbjUIFBfakzov+Do6abTfdv6ak3DgJJbIu/R
+	TIQ6HFmCXqdtMKNXCO/yyuZDEg8hUqGCxkZGN/+f40jKro5JyQzw8ahkvgtq+41lwKz98LgBXdA
+	sPzNupRCQ2SCFFF/3PkCGu2L3
+X-Received: by 2002:a17:90b:398b:b0:39e:21a7:5df5 with SMTP id 98e67ed59e1d1-3b8ba6b834dmr4291084a91.24.1797056362963;
+        Fri, 11 Dec 2026 22:19:22 -0800 (PST)
 Received: from [127.0.1.1] ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf05aa10sm6727860a91.10.2026.12.11.22.19.12
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf05aa10sm6727860a91.10.2026.12.11.22.19.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 22:19:17 -0800 (PST)
+        Fri, 11 Dec 2026 22:19:22 -0800 (PST)
 From: Yaohan Li <shunsheng1218@gmail.com>
-To: sashiko-bot@kernel.org, Wei Fang <wei.fang@nxp.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Frank Li <frank.li@nxp.com>, Frank Li <Frank.Li@kernel.org>, Shenwei Wang <shenwei.wang@nxp.com>, Richard Cochran <richardcochran@gmail.com>, imx@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v3 2/3] net: fec: ptp: guard PTP register accesses when PTP clock is disabled
+To: netdev-bot+sashiko@kernel.org
+Cc: Wei Fang <wei.fang@nxp.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Frank Li <frank.li@nxp.com>, Shenwei Wang <shenwei.wang@nxp.com>, Richard Cochran <richardcochran@gmail.com>, imx@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v2 2/3] net: fec: ptp: guard PTP register accesses when PTP clock is disabled
 Date: Sat, 12 Dec 2026 14:19:10 +0800
-Message-ID: <179705635064.412186.6531354615323492317@gmail.com>
-In-Reply-To: <sashiko-outbox-262634@kernel.org>
-References: <20261210060936.3482778-1-shunsheng1218@gmail.com> <20261210060936.3482778-3-shunsheng1218@gmail.com> <sashiko-outbox-262634@kernel.org>
+Message-ID: <179705635065.412186.6167219179164990146@gmail.com>
+In-Reply-To: <179690356036.3148.13891591782729937713@kernel.org>
+References: <20261207114906.2893788-1-shunsheng1218@gmail.com> <20261207114906.2893788-3-shunsheng1218@gmail.com> <179690356036.3148.13891591782729937713@kernel.org>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -100,47 +100,22 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thanks for the review.  Adding Wei Fang and netdev since the automated
-review was only copied to imx@lists.linux.dev.
+Thanks for the review.
 
-All three points look valid in v3 and warrant a v4 revision:
+The stable dependency concern is valid: in v3, the prerequisite patch 1/3
+still lacks Cc: stable and the dependency note in patch 2/3 is below the
+"---" separator.  I will add Cc: stable to patch 1/3 and move the
+dependency note into the commit message above "---" in patch 2/3 in v4.
 
-1. [High] fec_drv_remove() with active PEROUT:
-   fec_ptp_stop() runs before unregister_netdev(), does not disarm PEROUT,
-   and clears fep->ptp_clock, causing fec_ptp_clock_off() in the subsequent
-   fec_enet_close() to skip disarming FEC_TCSR.  Conflating fep->ptp_clock
-   with hardware/clock accessibility was a mistake in v3.  I plan to
-   decouple hardware disarming from fec_enet_clk_enable() (calling
-   fec_ptp_clock_off() only where clk_ipg is active, not in fec_probe()'s
-   failed_clk_ipg unwind) and ensure PEROUT is also disarmed during
-   fec_ptp_stop() without relying on unmerged teardown changes (I checked
-   Shengzhuo Wei's September series on Patchwork #14799962/#14799963,
-   which is still in changes-requested, and want to keep the broader
-   PHC/IRQ teardown reordering separate).
+The other v2 code points were addressed in v3
+(https://lore.kernel.org/all/20261210060936.3482778-1-shunsheng1218@gmail.com/),
+and a subsequent Sashiko review on v3 (<sashiko-outbox-262634@kernel.org>)
+identified additional remove, WoL suspend, and FEC_TCSR polling issues.
+I will address the stable tags together with those v3 fixes in v4 rather
+than reposting solely for metadata.
 
-2. [Medium] WoL suspend ordering:
-   In fec_suspend(), fec_enet_stop_mode(fep, true) runs before
-   fec_enet_clk_enable(ndev, false), so doing FEC_TCSR MMIO inside
-   fec_enet_clk_enable() touches registers after IPG_STOP is asserted.
-   Wei, could you confirm whether calling fec_ptp_clock_off() after
-   fec_stop() and before fec_enet_stop_mode(fep, true) is safe on i.MX
-   SoCs when FEC_ECR_SLEEP is set (noting fec_stop() already touches
-   FEC_ATIME/FEC_TCSR after fec_ctrl_reset()), or whether PPS restore
-   should also be skipped during WoL suspend?
-
-3. [Medium] FEC_TCSR cross-clock-domain sync:
-   A single writel(FEC_T_TF_MASK) + readl() may not guarantee TF/TIE/TMODE
-   have cleared across the IPG/1588 clock domains.  Wei, is a bounded
-   read_poll_timeout_atomic() loop (re-writing FEC_T_TF_MASK until
-   TF|TIE|TMODE|TDRE read back 0) the right approach here, and what
-   timeout bound and failure handling would you recommend for i.MX6/7/8
-   if polling ever times out?
-
-I will also address the stable dependency metadata raised on v2 (marking
-patch 1/3 for stable and documenting the dependency above "---" in patch
-2/3) in v4 once these details are confirmed.
+The broader PTP-core enable/disable serialization remains outside the
+scope of this series.
 
 Thanks,
 Yaohan
-
-pw-bot: cr
