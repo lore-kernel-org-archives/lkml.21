@@ -1,90 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.13.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797074847;
-	b=buiXVlZQMyQ9DMryW3RbD1KIU8vIMf7JeZzhPVuZi99ZJSB+kYlpoo3YmBfrriO2Y3q2
-	 1PopIYYbaKx660lLyo3h1s7UQ5+YTCkPQtkMoEWqGsYZYA/0FCf9ddoX4Q2Czd4ZgkHQR
-	 hKeu/4wCxxKM5d2BjxzNPcIT/6soIE0BSdxRNgvnLmj/MEDSmXx1HlZHiMDCp4mw2Gymu
-	 ulUnMOn0meIM3p7v/UnyqsEteiqzFP6y+rYrFDDFftsoohIf+wDHFKwRyf0MTS9M3Ryte
-	 7YjNzepLMX9wGz+ViraIdYiRZQ4hMbVeFMaom3CwMRg2fNL/xNqBkChwjxHgmLjo6gQ==
+	t=1797074861;
+	b=jpMFmPHtQJ3Q/RapWYujhagN3vor2HC1OVYiPt7zr0fmOKrY0OgYdokJO+d3DwqbwtoM
+	 Pf1i5wascTIYMQQU8ciiQfPQAoAsvwLkacel2Qq0eIvfn1EqzTITKvU27IyMngZpNgbsn
+	 8hi8lwuts6jtq/IMpZ1O9XHgJnpMjqhs+/FMERZICpcYzJcziccSE2Is6EtNGx+NyjFKB
+	 CZBuhHeCk/INwmHXWcbB2Bh5Uf7AcARdszohdd2Fuvt5AMnLYRy3vNeQ5c+vrDGiV+jIS
+	 Yl9zil5qn3PF29PynUrvGXhOAdx9CKw2/pveL5HrFmv+g3178esj0qweLwiIfqaAmQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797074847;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=V7atT6C+NFkLW3TUFHYTAtErs0AnGKMrU7sy5MM2DPo=;
-	b=nzw2oQDrzGvHF62tSNDYLO8q86EGrDxJp7OS5ZklN+mccAekQgRLTPV/9hWhQ2WBeQS8
-	 gMkRCJdSoT99df1CzeGVACkiBowFyXtSd/5FzX3bz4BbVM9RpljmQzHtMpzuRPnPpoxXH
-	 e3AloUL2ks6evA8VymWqjJ4IaSwlcl4juTG2xzUVBbsgB2fFXu+YT2acDzcb7bcCXxSW8
-	 RIzW13dwTkrq5UflUTmQH3Dlvt9UylXSTcEEUST8UtrXfLXcEIx3K8b8+J4mVVJ0ZfopD
-	 myUXdnxfEwRegIO0AXTw22nBy+gSZrYd3UqEh5YqO8uRfwUFUrdGjtP8Y2J3w/TQLjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797074861;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=BKKpzjl7zUgU9l9fmLCEiKv991KWT7l3fT/XexhcKBc=;
+	b=qFDRacbo5ENhMpKfPzr+5VP8SJHinhrzOP6EFnGqQ2SVDjAdpNWJlTIha/+QoN7JTUEm
+	 LS9Pq1cMI684sNjOduIUQozK2klD+RFSiaZIPsWV+Fj/bn8f9zKzN+zjLCyWK7E+7GD71
+	 o8nFt5QtXnsCKNG0K7lJeZsv0i+4NETpdgfwrcGAfJI5KdfXAxUow1+c3t/7L73iJr/GK
+	 GEYt3TwYxVJKXCj9SVssFgajeAZP0xMqhy7NCxV6hrQO7xUEDnDNuAcXpjkR1xbI9zmHP
+	 MYgJZn+b8dxVmb/8OHFAsbtzWM6keTWUs++PAAupRRg1RM90gw1UR5kCIpXkQ97Sydw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=eO+WSddk;
-	arc=none smtp.remote-ip=52.13.214.179
-Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.13.214.179])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O49Nwo/T";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B647B606A31D;
-	Sat, 12 Dec 2026 11:27:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B647B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA031606A31D;
+	Sat, 12 Dec 2026 11:27:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=eO+WSddk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797074846; x=1828610846;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=V7atT6C+NFkLW3TUFHYTAtErs0AnGKMrU7sy5MM2DPo=;
-  b=eO+WSddkUE/f9SETRTqZrZJa+qgMa1tA7UA7Krv6Gwnvtafr1jT6F9/A
-   26J387tuyuquDwRqCDAJrDZ0dedz//S1VTtiDd9xqbmFDX1e/vtaeXzWQ
-   KNzPvfYyhADnVHIrA0+vRpW3FMoTUIVwizyY9VXTPZPFDqC3K5gOd5H4W
-   REOTy3+mha1AbLizBrZfsEnV6LgWtRRqxAJ92+hTQLWKIxNcfCwnmx/bj
-   K+OlxeJaew50538f2FaopOpnsjbLOEQPQM5+yk0uHNmcMaI+rDSNSLDiU
-   f3YeKYPuBv8Mo6VlxH8lwNnSX3R6V69I8YWFuY3jUDPFcabD809hkPhg4
-   g==;
-X-CSE-ConnectionGUID: aVIdRm7ERDGtNODjhfE13A==
-X-CSE-MsgGUID: iXrHTL3UQrOBQKA9zgUeQw==
-X-IronPort-AV: E=Sophos;i="6.29,96,1794873600"; 
-   d="scan'208";a="36707044"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 11:27:26 +0000
-Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:9883]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.41.20:2525] with esmtp (Farcaster)
- id ae89a00b-2110-4012-b1b9-2504487e4979; Sat, 12 Dec 2026 11:27:26 +0000 (UTC)
-X-Farcaster-Flow-ID: ae89a00b-2110-4012-b1b9-2504487e4979
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 12 Dec 2026 11:27:25 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 12 Dec 2026 11:27:22 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	<linux-kernel@vger.kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
-	<robin.murphy@arm.com>, Andrew Morton <akpm@linux-foundation.org>, "David
- Hildenbrand" <david@kernel.org>, Mike Rapoport <rppt@kernel.org>, "Jonathan
- Corbet" <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, "Randy
- Dunlap" <rdunlap@infradead.org>, <diapop@amazon.com>, <mancio@amazon.com>,
-	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
-	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
-	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
-Subject: [PATCH v3 22/23] nitro_enclaves: Index CPU pool cores by sibling mask
-Date: Sat, 12 Dec 2026 11:14:12 +0000
-Message-ID: <b77689a09de1617ce43260708b80474499a36663.1797067714.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1797062400.git.graf@amazon.com>
-References: <cover.1797062400.git.graf@amazon.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O49Nwo/T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49E841F00936;
+	Sat, 12 Dec 2026 11:27:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797074861;
+	bh=BKKpzjl7zUgU9l9fmLCEiKv991KWT7l3fT/XexhcKBc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=O49Nwo/TBxLC6Qiju7V3m1Eezh07w4/bFBpQqJMg+2KrhOth6ZXbkC+Wpkyq1UeYd
+	 OVvopHS0YEywW4dtbQuNa6V71VxPBQ0sAp6sFU1FIu9684O0AIwonW38XsKrJ32GCA
+	 Fj7owhf72xG6FR947El0Jk1xFZkiMeP5VsW+7sbDgk3EPPOpBooIPif+SLm6OOehSm
+	 lmdxp10mavM+g1DTISavgtkW7pF3u1OI0SwwN3BGxy2vov+7KmgCSwoFlOVUMzctoF
+	 a922rommdechbUjOcrOL4iSCp5P3vPQk5Gupm0jxSNwwRPNEulP3LJwJKg+Z0SE/Kw
+	 Ansdq5CKGaduA==
+Message-ID: <sashiko-outbox-265478@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] Input: ps2-gpio - Defer serio interrupt delivery
+Reply-To: sashiko-reviews@lists.linux.dev
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: linux-input@vger.kernel.org, linux-rt-devel@lists.linux.dev, dmitry.torokhov@gmail.com, linux-kernel@vger.kernel.org
+In-Reply-To: <20261212110917.99844-1-shanshanzhang711@gmail.com>
+References: <20261212110917.99844-1-shanshanzhang711@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,365 +59,167 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Date: Sat, 12 Dec 2026 11:27:40 +0000
 
-An enclave on a host whose CPU pool spans two packages can get the
-threads of a core on a different package. The pool indexes
-avail_threads_per_core[] by topology_core_id(), which is package-local
-on x86, so two cores in different packages share one entry.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] Input: ps2-gpio: unreset RX kfifo leaks stale bytes and wedges
+  on overflow
+- [Medium] Input: ps2-gpio: workqueue delivery breaks in_task() in
+  ps2_gpio_write()
+- [Medium] input: ps2_gpio_rx_queue() uses 16-entry FIFO on
+  normal-priority workqueue
+--
 
-Walk the sibling mask of each pool CPU instead, in
-ne_build_core_slots(), which gives each core its own entry and counts
-the cores of the pool. An enclave copies that count at NE_CREATE_VM.
-NE_ADD_VCPU now bounds vcpu_id by nr_cpu_ids instead of the thread count
-of the pool, so an id above the old bound that the pool does not hold
-answers NE_ERR_VCPU_NOT_IN_CPU_POOL instead of NE_ERR_INVALID_VCPU.
+commit b83159f6dea3f871bd66454abaa16d3876cc035b
+Author: ShanShanZhang <shanshanzhang711@gmail.com>
 
-Fixes: ff8a4d3e3a99 ("nitro_enclaves: Add logic for setting an enclave vCPU")
-Signed-off-by: Alexander Graf <graf@amazon.com>
----
-v1 -> v2:
+Input: ps2-gpio - Defer serio interrupt delivery
 
-  - Return the slots in local arrays for the reworked pool setup
-  - Build the slots under the CPU hotplug read lock, not the pool mutex
+This commit buffers completed RX byte/flag pairs from the hardirq handler
+into a kfifo protected by a raw spinlock and defers serio_interrupt()
+delivery to a workqueue item.
 
- drivers/virt/nitro_enclaves/ne_misc_dev.c | 171 ++++++++++++++--------
- drivers/virt/nitro_enclaves/ne_misc_dev.h |  16 +-
- 2 files changed, 116 insertions(+), 71 deletions(-)
+> diff --git a/drivers/input/serio/ps2-gpio.c b/drivers/input/serio/ps2-gpi=
+o.c
+> index eae491dda5b0f..a8225615d5bad 100644
+> --- a/drivers/input/serio/ps2-gpio.c
+> +++ b/drivers/input/serio/ps2-gpio.c
 
-diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index 36c3c2390bd51..574439ef67de7 100644
---- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -18,6 +18,7 @@
- #include <linux/limits.h>
- #include <linux/list.h>
- #include <linux/miscdevice.h>
-+#include <linux/minmax.h>
- #include <linux/mm.h>
- #include <linux/mman.h>
- #include <linux/module.h>
-@@ -116,23 +117,23 @@ static const struct kernel_param *ne_cpus_kp;
- /**
-  * struct ne_cpu_pool - CPU pool used for Nitro Enclaves.
-  * @avail_threads_per_core:	Available full CPU cores to be dedicated to
-- *				enclave(s). The cpumasks from the array, indexed
-- *				by core id, contain all the threads from the
-- *				available cores, that are not set for created
-- *				enclave(s). The full CPU cores are part of the
-- *				NE CPU pool.
-+ *				enclave(s). Each cpumask in the array holds the
-+ *				threads of one core in the pool that are not set
-+ *				for created enclave(s). Slots are handed out as
-+ *				cores are discovered and carry no meaning
-+ *				outside the driver.
-  * @mutex:			Mutex for the access to the NE CPU pool.
-- * @nr_parent_vm_cores :	The size of the available threads per core array.
-- *				The total number of CPU cores available on the
-- *				primary / parent VM.
-- * @nr_threads_per_core:	The number of threads that a full CPU core has.
-+ * @nr_parent_vm_cores :	The size of the available threads per core array,
-+ *				one slot per full CPU core in the pool. Counted
-+ *				from the pool rather than derived from a thread
-+ *				count, so a machine whose cores do not all have
-+ *				the same number of threads is sized correctly.
-  * @numa_node:			NUMA node of the CPUs in the pool.
-  */
- struct ne_cpu_pool {
- 	cpumask_var_t	*avail_threads_per_core;
- 	struct mutex	mutex;
- 	unsigned int	nr_parent_vm_cores;
--	unsigned int	nr_threads_per_core;
- 	int		numa_node;
- };
- 
-@@ -213,12 +214,96 @@ static void ne_detach_cpu_pool(cpumask_var_t **threads_per_core, unsigned int *n
- 
- 	ne_cpu_pool.avail_threads_per_core = NULL;
- 	ne_cpu_pool.nr_parent_vm_cores = 0;
--	ne_cpu_pool.nr_threads_per_core = 0;
- 	ne_cpu_pool.numa_node = -1;
- 
- 	mutex_unlock(&ne_cpu_pool.mutex);
- }
- 
-+/**
-+ * ne_build_core_slots() - Group the CPU pool into full cores and give each one
-+ *			   a slot of the NE CPU pool arrays.
-+ * @cpu_pool:	The CPU pool as parsed out of the ne_cpus parameter.
-+ * @slots:	Returns the array with one cpumask per core of the pool.
-+ * @nr_cores:	Returns the size of the array.
-+ *
-+ * The slots preserve the CPU topology of the pool once its CPUs are offlined.
-+ * topology_core_id() is package-local on x86, so two cores in different
-+ * packages report the same id and would share a slot. The per-CPU sibling
-+ * cpumask identifies a core on the architectures this driver builds for, so
-+ * walk that instead: once to count the cores the pool holds, and once to hand
-+ * each of them the next free slot. Counting first sizes the arrays to the pool,
-+ * so the walk has a slot for every core it finds.
-+ *
-+ * Context: Process context. This function is called with the CPU hotplug read
-+ *	    lock held.
-+ * Return:
-+ * * 0 on success.
-+ * * Negative return value on failure.
-+ */
-+static int ne_build_core_slots(const struct cpumask *cpu_pool,
-+			       cpumask_var_t **slots, unsigned int *nr_cores)
-+{
-+	unsigned int cpu = 0;
-+	unsigned int cpu_sibling = 0;
-+	unsigned int i = 0;
-+	unsigned int next_core_idx = 0;
-+	unsigned int nr = 0;
-+	cpumask_var_t *threads_per_core = NULL;
-+	cpumask_var_t processed;
-+	int rc = -ENOMEM;
-+
-+	if (!zalloc_cpumask_var(&processed, GFP_KERNEL))
-+		return -ENOMEM;
-+
-+	for_each_cpu(cpu, cpu_pool) {
-+		if (cpumask_test_cpu(cpu, processed))
-+			continue;
-+
-+		cpumask_or(processed, processed, topology_sibling_cpumask(cpu));
-+
-+		nr++;
-+	}
-+
-+	threads_per_core = kzalloc_objs(*threads_per_core, nr);
-+	if (!threads_per_core)
-+		goto free_processed;
-+
-+	for (i = 0; i < nr; i++)
-+		if (!zalloc_cpumask_var(&threads_per_core[i], GFP_KERNEL))
-+			goto free_slots;
-+
-+	cpumask_clear(processed);
-+
-+	for_each_cpu(cpu, cpu_pool) {
-+		if (cpumask_test_cpu(cpu, processed))
-+			continue;
-+
-+		for_each_cpu(cpu_sibling, topology_sibling_cpumask(cpu)) {
-+			if (!cpumask_test_cpu(cpu_sibling, cpu_pool))
-+				continue;
-+
-+			cpumask_set_cpu(cpu_sibling, threads_per_core[next_core_idx]);
-+			cpumask_set_cpu(cpu_sibling, processed);
-+		}
-+
-+		next_core_idx++;
-+	}
-+
-+	free_cpumask_var(processed);
-+
-+	*slots = threads_per_core;
-+	*nr_cores = nr;
-+
-+	return 0;
-+
-+free_slots:
-+	ne_free_core_slots(threads_per_core, nr);
-+free_processed:
-+	free_cpumask_var(processed);
-+
-+	return rc;
-+}
-+
- /**
-  * ne_setup_cpu_pool() - Set the NE CPU pool after handling sanity checks such
-  *			 as not sharing CPU cores with the primary / parent VM
-@@ -227,7 +312,7 @@ static void ne_detach_cpu_pool(cpumask_var_t **threads_per_core, unsigned int *n
-  *			 pool after the checks passed.
-  * @cpu_pool:	The CPU mask used for setting NE CPU pool.
-  *
-- * The topology of the pool - online state, sibling masks, core ids - is read
-+ * The topology of the pool - online state, sibling masks, core slots - is read
-  * under the CPU hotplug read lock. The lock is dropped before the pool CPUs are
-  * offlined, because remove_cpu() takes the write side of the same percpu-rwsem.
-  * Nothing reads topology after the drop.
-@@ -241,12 +326,9 @@ static void ne_detach_cpu_pool(cpumask_var_t **threads_per_core, unsigned int *n
-  */
- static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
- {
--	int core_id = -1;
- 	unsigned int cpu = 0;
- 	unsigned int cpu_sibling = 0;
--	unsigned int i = 0;
- 	unsigned int nr_parent_vm_cores = 0;
--	unsigned int nr_threads_per_core = 0;
- 	int numa_node = -1;
- 	int rc = -EINVAL;
- 	cpumask_var_t *threads_per_core = NULL;
-@@ -264,7 +346,7 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
- 
- 	/*
- 	 * Check if the CPUs are online, to further get info about them
--	 * e.g. numa node, core id, siblings.
-+	 * e.g. numa node, siblings.
- 	 */
- 	for_each_cpu(cpu, cpu_pool)
- 		if (cpu_is_offline(cpu)) {
-@@ -342,44 +424,9 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
- 		}
- 	}
- 
--	/* Calculate the number of threads from a full CPU core. */
--	cpu = cpumask_any(cpu_pool);
--	for_each_cpu(cpu_sibling, topology_sibling_cpumask(cpu))
--		nr_threads_per_core++;
--
--	nr_parent_vm_cores = nr_cpu_ids / nr_threads_per_core;
--
--	threads_per_core = kzalloc_objs(*threads_per_core, nr_parent_vm_cores);
--	if (!threads_per_core) {
--		rc = -ENOMEM;
--
-+	rc = ne_build_core_slots(cpu_pool, &threads_per_core, &nr_parent_vm_cores);
-+	if (rc < 0)
- 		goto unlock_hotplug;
--	}
--
--	for (i = 0; i < nr_parent_vm_cores; i++)
--		if (!zalloc_cpumask_var(&threads_per_core[i], GFP_KERNEL)) {
--			rc = -ENOMEM;
--
--			goto free_cores_cpumask;
--		}
--
--	/*
--	 * Split the NE CPU pool in threads per core to keep the CPU topology
--	 * after offlining the CPUs.
--	 */
--	for_each_cpu(cpu, cpu_pool) {
--		core_id = topology_core_id(cpu);
--		if (core_id < 0 || core_id >= nr_parent_vm_cores) {
--			pr_err("%s: Invalid core id  %d for CPU %d\n",
--			       ne_misc_dev.name, core_id, cpu);
--
--			rc = -EINVAL;
--
--			goto free_cores_cpumask;
--		}
--
--		cpumask_set_cpu(cpu, threads_per_core[core_id]);
--	}
- 
- 	cpus_read_unlock();
- 
-@@ -410,7 +457,6 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
- 
- 	ne_cpu_pool.avail_threads_per_core = threads_per_core;
- 	ne_cpu_pool.nr_parent_vm_cores = nr_parent_vm_cores;
--	ne_cpu_pool.nr_threads_per_core = nr_threads_per_core;
- 	ne_cpu_pool.numa_node = numa_node;
- 
- 	mutex_unlock(&ne_cpu_pool.mutex);
-@@ -424,8 +470,6 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
- 
- 	return rc;
- 
--free_cores_cpumask:
--	ne_free_core_slots(threads_per_core, nr_parent_vm_cores);
- unlock_hotplug:
- 	cpus_read_unlock();
- 
-@@ -740,7 +784,8 @@ static int ne_set_enclave_threads_per_core(struct ne_enclave *ne_enclave,
- 		return -NE_ERR_VCPU_NOT_IN_CPU_POOL;
- 	}
- 
--	if (core_id >= ne_enclave->nr_parent_vm_cores) {
-+	if (core_id >= min(ne_enclave->nr_parent_vm_cores,
-+			   ne_cpu_pool.nr_parent_vm_cores)) {
- 		dev_err_ratelimited(ne_misc_dev.this_device,
- 				    "Invalid core id %d - ne_enclave\n", core_id);
- 
-@@ -1378,8 +1423,7 @@ static long ne_enclave_do_ioctl(struct file *file, unsigned int cmd, unsigned lo
- 			return -NE_ERR_NOT_IN_INIT_STATE;
- 		}
- 
--		if (vcpu_id >= (ne_enclave->nr_parent_vm_cores *
--		    ne_enclave->nr_threads_per_core)) {
-+		if (vcpu_id >= nr_cpu_ids) {
- 			dev_err_ratelimited(ne_misc_dev.this_device,
- 					    "vCPU id higher than max CPU id\n");
- 
-@@ -1668,18 +1712,22 @@ static void ne_enclave_remove_all_mem_region_entries(struct ne_enclave *ne_encla
-  */
- static void ne_enclave_remove_all_vcpu_id_entries(struct ne_enclave *ne_enclave)
- {
-+	unsigned int nr_cores = 0;
- 	unsigned int cpu = 0;
- 	unsigned int i = 0;
- 
- 	mutex_lock(&ne_cpu_pool.mutex);
- 
--	for (i = 0; i < ne_enclave->nr_parent_vm_cores; i++) {
-+	nr_cores = min(ne_enclave->nr_parent_vm_cores,
-+		       ne_cpu_pool.nr_parent_vm_cores);
-+
-+	for (i = 0; i < nr_cores; i++)
- 		for_each_cpu(cpu, ne_enclave->threads_per_core[i])
- 			/* Update the available NE CPU pool. */
- 			cpumask_set_cpu(cpu, ne_cpu_pool.avail_threads_per_core[i]);
- 
-+	for (i = 0; i < ne_enclave->nr_parent_vm_cores; i++)
- 		free_cpumask_var(ne_enclave->threads_per_core[i]);
--	}
- 
- 	mutex_unlock(&ne_cpu_pool.mutex);
- 
-@@ -1924,7 +1972,6 @@ static int ne_create_vm_ioctl(struct ne_pci_dev *ne_pci_dev, u64 __user *slot_ui
- 	mutex_lock(&ne_cpu_pool.mutex);
- 
- 	ne_enclave->nr_parent_vm_cores = ne_cpu_pool.nr_parent_vm_cores;
--	ne_enclave->nr_threads_per_core = ne_cpu_pool.nr_threads_per_core;
- 	ne_enclave->numa_node = ne_cpu_pool.numa_node;
- 
- 	mutex_unlock(&ne_cpu_pool.mutex);
-diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.h b/drivers/virt/nitro_enclaves/ne_misc_dev.h
-index 4031d5d23eb00..283c17558f2a3 100644
---- a/drivers/virt/nitro_enclaves/ne_misc_dev.h
-+++ b/drivers/virt/nitro_enclaves/ne_misc_dev.h
-@@ -50,18 +50,17 @@ struct ne_mem_region {
-  * @mem_size:			Enclave memory size.
-  * @mm :			Enclave process abstraction mm data struct.
-  * @nr_mem_regions:		Number of memory regions associated with the enclave.
-- * @nr_parent_vm_cores :	The size of the threads per core array. The
-- *				total number of CPU cores available on the
-- *				parent / primary VM.
-- * @nr_threads_per_core:	The number of threads that a full CPU core has.
-+ * @nr_parent_vm_cores :	The size of the threads per core array, one slot
-+ *				per full CPU core in the NE CPU pool the enclave
-+ *				was created from.
-  * @nr_vcpus:			Number of vcpus associated with the enclave.
-  * @numa_node:			NUMA node of the enclave memory and CPUs.
-  * @slot_uid:			Slot unique id mapped to the enclave.
-  * @state:			Enclave state, updated during enclave lifetime.
-- * @threads_per_core:		Enclave full CPU cores array, indexed by core id,
-- *				consisting of cpumasks with all their threads.
-- *				Full CPU cores are taken from the NE CPU pool
-- *				and are available to the enclave.
-+ * @threads_per_core:		Enclave full CPU cores array. Each cpumask in the
-+ *				array holds the threads of one core taken from
-+ *				the NE CPU pool and available to the enclave,
-+ *				at the index of that core's slot in the pool.
-  * @vcpu_ids:			Cpumask of the vCPUs that are set for the enclave.
-  */
- struct ne_enclave {
-@@ -76,7 +75,6 @@ struct ne_enclave {
- 	struct mm_struct	*mm;
- 	unsigned int		nr_mem_regions;
- 	unsigned int		nr_parent_vm_cores;
--	unsigned int		nr_threads_per_core;
- 	unsigned int		nr_vcpus;
- 	int			numa_node;
- 	u64			slot_uid;
--- 
-2.47.1
+[ ... ]
 
+> @@ -110,6 +122,7 @@ static void ps2_gpio_close(struct serio *serio)
+> =20
+>  	flush_delayed_work(&drvdata->tx.work);
+>  	disable_irq(drvdata->irq);
+> +	cancel_work_sync(&drvdata->rx.work);
+>  }
+
+[Severity: High]
+Can cancelling drvdata->rx.work without resetting drvdata->rx.events leave
+stale bytes in the FIFO or permanently wedge RX after reopen?
+
+If a pending rx.work is cancelled during ps2_gpio_close(), any unread events
+stay in drvdata->rx.events across ps2_gpio_open() and are delivered ahead of
+fresh bytes to the next serio driver session, corrupting PS/2 probe or
+command responses.
+
+If all 16 slots are full when rx.work is cancelled, every byte arriving aft=
+er
+ps2_gpio_open() fails kfifo_put() in ps2_gpio_rx_queue() and returns before
+schedule_work(&drvdata->rx.work).  Nothing else drains the FIFO or schedules
+rx.work, so RX delivery stays wedged until the device is reprobed.
+
+Note also that the commit message says ps2_gpio_close() waits for queued
+delivery, whereas cancel_work_sync() cancels unstarted queued work.  Calling
+kfifo_reset(&drvdata->rx.events) after cancel_work_sync() (or before
+enable_irq() in ps2_gpio_open()) and scheduling rx.work on overflow would
+avoid both issues.
+
+[ ... ]
+
+> @@ -159,6 +172,49 @@ static void ps2_gpio_tx_work_fn(struct work_struct *=
+work)
+>  	gpiod_direction_input(drvdata->gpio_clk);
+>  }
+> =20
+> +static void ps2_gpio_rx_work_fn(struct work_struct *work)
+> +{
+> +	struct ps2_gpio_data *drvdata =3D container_of(work,
+> +						     struct ps2_gpio_data,
+> +						     rx.work);
+> +	struct ps2_gpio_rx_event event;
+> +	unsigned long irqflags;
+> +	bool have_event;
+> +
+> +	do {
+> +		raw_spin_lock_irqsave(&drvdata->rx.lock, irqflags);
+> +		have_event =3D kfifo_get(&drvdata->rx.events, &event);
+> +		raw_spin_unlock_irqrestore(&drvdata->rx.lock, irqflags);
+> +
+> +		if (!have_event)
+> +			break;
+> +
+> +		serio_interrupt(drvdata->serio, event.byte, event.flags);
+> +	} while (have_event);
+> +}
+
+[Severity: Medium]
+Does calling serio_interrupt() from a kworker break the in_task() check in
+ps2_gpio_write()?
+
+serio_interrupt() holds serio->lock via spin_lock_irqsave() while calling
+serio->drv->interrupt(), but in a workqueue thread in_task() remains true.
+When a bound driver calls serio_write() from its interrupt callback (for
+example, atkbd_handle_frame_error() sending ATKBD_CMD_RESEND),
+ps2_gpio_write() now enters its sleeping branch:
+
+drivers/input/serio/ps2-gpio.c:ps2_gpio_write() {
+	...
+	if (in_task()) {
+		guard(mutex)(&drvdata->tx.mutex);
+
+		__ps2_gpio_write(serio, val);
+		if (!wait_for_completion_timeout(&drvdata->tx.complete,
+						 msecs_to_jiffies(10000)))
+			ret =3D SERIO_TIMEOUT;
+	} else {
+	...
+}
+
+On non-PREEMPT_RT kernels this sleeps in atomic context with local IRQs
+disabled (and can deadlock if the GPIO IRQ is routed to the same CPU); on
+PREEMPT_RT it acquires a sleeping mutex and waits for completion while
+holding a spinlock_t.
+
+During ps2_gpio_close(), because flush_delayed_work(&drvdata->tx.work) and
+disable_irq() run before cancel_work_sync(&drvdata->rx.work), such a write
+from rx.work also stalls close for 10 seconds and re-schedules tx.work after
+it was flushed.
+
+> +
+> +static void ps2_gpio_rx_queue(struct ps2_gpio_data *drvdata,
+> +			      unsigned char byte, unsigned int flags)
+> +{
+> +	struct ps2_gpio_rx_event event =3D {
+> +		.byte =3D byte,
+> +		.flags =3D flags,
+> +	};
+> +	unsigned long irqflags;
+> +	bool queued;
+> +
+> +	raw_spin_lock_irqsave(&drvdata->rx.lock, irqflags);
+> +	queued =3D kfifo_put(&drvdata->rx.events, event);
+> +	raw_spin_unlock_irqrestore(&drvdata->rx.lock, irqflags);
+> +
+> +	if (!queued) {
+> +		dev_err(drvdata->dev, "RX: event queue overflow\n");
+> +		return;
+> +	}
+> +
+> +	schedule_work(&drvdata->rx.work);
+> +}
+
+[Severity: Medium]
+Will a 16-entry FIFO drained on system_percpu_wq overflow under RT or CPU
+load?
+
+At the 16.7 kHz maximum PS/2 clock rate, PS2_GPIO_RX_FIFO_SIZE (16 entries)
+holds only about 10.5 ms of continuous RX data (about 20 ms for a 200 Hz
+4-byte mouse).  Because schedule_work() queues onto normal-priority per-CPU
+system_percpu_wq, any SCHED_FIFO task or threaded IRQ on the IRQ CPU can
+preempt the worker long enough to drop bytes and desynchronize multi-byte
+PS/2 streams.
+
+On overflow, the un-ratelimited dev_err() also runs in the IRQF_NO_THREAD
+hardirq handler on every dropped byte without halting the PS/2 clock,
+risking violation of the 60-100 us inter-bit timing budget.
+
+Using a larger FIFO with a SCHED_FIFO threaded IRQ handler (via
+devm_request_threaded_irq() with IRQF_NO_THREAD and IRQ_WAKE_THREAD) and a
+ratelimited error message would avoid premature drops and hardirq log storm=
+s.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212110917.9984=
+4-1-shanshanzhang711@gmail.com?part=3D1
