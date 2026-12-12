@@ -1,59 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797049710;
-	b=IFeMpfLUVNj/PMMHZRXOrWeWqSHvPcUYO32yjmKuTbpGB1WoHWZZZYU4JqQnftsogpe2
-	 +l5A9+F2mNQJjNCSetc6SgPrj/FE7JVu/uupfuUMWUgX6nMkroMwJt6pRBEVi8Ob9s7TB
-	 eMY0mqnFALS9D4umADWvjPwo26uqBcRSZdKFwvAGDdwgr35Zwsg94z3wYPUE2+XPZ+6W7
-	 hzY5qECmithZ/JfPHZ+gw0Ta3+HUKf5tm8IKpAKnQflEZCrVLOg4yR+lJXofmdIVZA9rV
-	 paIItcLhIht7nlJsDmyWuKsR9+zPfR0dy1NiaohovH0jbMgQxhaGz1FjpvaYUBJqadw==
+	t=1797050022;
+	b=pWTugR1CU2irxHUWyNc0N1foodO+r8Lw2lTt8aI1hp4sRih2EuXRfTMm3ibk7X1gtbHi
+	 QFpWFiFWnm90RX//ulxPuVNaAFZxRF6rUqy7sQDAOv4GgQ0DQkZiGmpAT0OJaDrbHtvNd
+	 Zkeug/3OIXWRzlRwfPgwGesWzfRK54uhIOLzNrtz9rooCVuMo7f3pO2oEBDGEqfKardWz
+	 U6Qk+752pvaFBGwQ/evYcZ8bx8c/NpX9Y+U+0sYOpFk2Tl36Tyk4B08bZOJsljzHwR272
+	 mVHtwhk5R5X8FgcxEtkQI1M4Udsz8lAhr2GJycfsEcn/xcPe+Iza4QPpq2urOZ42wQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797049710;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=yw88j3/IIsg+5raDo2BF3MD5y87Mtjn9J786w7BO7MU=;
-	b=ggoL+JDii/ADbZ+cIEJ2tlxUrKy7QH19OhkV/DNaAUr4SJk+vx/UFv3kTvSLhVtA8lVQ
-	 6O7ZH5Ffo4TT+GC//upJ5/SSYVBptV3uD/JeHyqYrSep4uly0YTFy7kSWkC3SDyY/2XjS
-	 xDcvAWCD4uG9X4ZU1Dti9e21RXAkCf5K0Im4LRPu8bJMvClvDlFGGfK+GjancGkE7v1gn
-	 GbYA7tc3iEDDSNs/+G0pN/51lk/n74+odZ2WEq5hTD34ZwH4X6XSQusHD+6eWpQZhYbOT
-	 I3EWJhI6Js4co2bLkwKYxRttZlNeW5aaPJidN+RkQm3ga3RHV72LkHCJeY50NoRQA7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797050022;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=oDulGf9UpkKhwvh0ZvgX8bF+h04DUnhBjbdcvbjE554=;
+	b=TacdsjR5IIiDvAVlxHAE78xS6k4XoNx1QeUuI91LuxqNIDoEb+HWnRkvDThO73J7KGa+
+	 EAAbssGM8mPWBbqEQJ23JEL5Df1jQzNEw024jVKXQz6N0FUy+4OKN3MrE/tsjzYhm279Z
+	 /4ce++cEQwBarpzet5tTjADnZWpZIolrJD3bSuP9CIly4oq1Sx6pomLBN7GNKG65eZC9o
+	 zu0jB/gyze1e9Y+uDJLOf15vC7s548QCVeD/02p/46KuGOjBJSKws6ED1NW+tMzyAknQH
+	 sMgmd2ea0yeb5hzOeIBoLq1aW5Wn9totNrBlSv1pwLu34i+e3cyfOHl1i7vpvK2/OUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=emgUD5r9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.161.71
+Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D35CA606A31A;
-	Sat, 12 Dec 2026 04:28:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=emgUD5r9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C25B1F01562;
-	Sat, 12 Dec 2026 04:28:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797049710;
-	bh=yw88j3/IIsg+5raDo2BF3MD5y87Mtjn9J786w7BO7MU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=emgUD5r9WrHob/JgEO/q/bZFMXtjaCF3tpRjBP/VAT/FR+so4Z03Thvr2AB/2LS55
-	 LwXFQAJQfbWL30oGdrSdBN4WhBbvDBPZJWPx1O0kFFkU/DeCJbUcMLctT8EEUgfE0x
-	 ZnTgoAUlypoSMA5D6EeE9CzQK8pe7Psp9rZBuYYFpadICIAmFqUuFnDrN6hn1BE76A
-	 xLMCMopK7ntXNjVjjR11Y9E7qQ727WWPRCasLbZ2xNnOftH/G/sGDmSjNzfOIrCGFs
-	 a+JfQnQ6IvWesNbuX00PbU4tEoUbPUow+EiKik0eNSdSOaKYAqlfV9UMqdugvGUNF8
-	 LJFFmJW7oC82Q==
-Date: Fri, 11 Dec 2026 20:28:28 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: Alireza Haghdoost <haghdoost@uber.com>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Ian Rogers <irogers@google.com>, Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>, LKML <linux-kernel@vger.kernel.org>,
-	linux-perf-users@vger.kernel.org
-Subject: Re: [PATCH v2 00/26] perf dso: Per-binary-type DSO data cache for
- lazy symbols
-Message-ID: <axzNbFXFXMyuWGZW@google.com>
-References: <20261210074926.84472-1-namhyung@kernel.org>
- <CA+w=M=TsT33pbUUO7_Lm62vdG2id=wVDwMAmDfKBJ0OxyD7sNA@mail.gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A605606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 04:33:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A605606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-71c60b5448bso26587eaf.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:33:42 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797050021; x=1797654821;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oDulGf9UpkKhwvh0ZvgX8bF+h04DUnhBjbdcvbjE554=;
+        b=wXwnQvxNO7aWXj0yIYGG36am1Y2t3Y7W0unTKvSF/qVn+VG/bo0eSTKaJkVYxLDVdQ
+         bYBDh+SV1cV82k8JCiFWrrI6aVkV0yVn+0bkHfATIshUJ4tNWoCvaZfhWXf9YKtdM1ZN
+         r/pdnLrnZsU1EhfFmMKzj+Hr3dxkJqDukqgKLkWxTsZMMZkmAC8xg2qBHPPGST2NH4Pl
+         dqnJd5k4kRVH3I7tb267HqLzIvBezBSdRhUOXXckj/AIF6Po75ePJQfiCDdszFyg8jUz
+         ao0OtySJs1WeUWHO21O4jQJmTynLgq8VGLaA9OT6hOQX5/xcW6ITFcczoUCXXJEJSZXy
+         LKgA==
+X-Forwarded-Encrypted: i=1; AL+hErFi0RImxc1ORm83DUEsIf+kFd3o+yxPpajQsKutJLV3yPxuNZ5bfHYlEIck5x2zD15nA7Ap3bxCnYWD/b4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/TKcd3u/zEuz7JZPvq7by5085lSbuW4g+THb/CmFA8STFgZttL
+	qn7kSv6qCmdlh8771/oc26FhsGWt2DGGa/8xAVXoEoVGrRFEhR/M5U+w8jXo8VLFG3IT5GW6mNC
+	gZeDqw1b0QFkbxL8t78VeA9/yjzmaNAg2XxZKKKXtRU0xxoI55pqa1M9AXKQ=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,42 +58,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CA+w=M=TsT33pbUUO7_Lm62vdG2id=wVDwMAmDfKBJ0OxyD7sNA@mail.gmail.com>
+X-Received: by 2002:a05:6820:2910:b0:71a:e96b:d510 with SMTP id
+ 006d021491bc7-71c4ceffe71mr4026490eaf.23.1797050021424; Fri, 11 Dec 2026
+ 20:33:41 -0800 (PST)
+Date: Fri, 11 Dec 2026 20:33:41 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b1ccea5.c93f39fe.28201d.0042.GAE@google.com>
+Subject: [syzbot] Monthly afs report (Dec 2026)
+From: syzbot <syzbot+list862f0290b738fb8819bf@syzkaller.appspotmail.com>
+To: linux-afs@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, Dec 10, 2026 at 12:27:38PM -0800, Alireza Haghdoost wrote:
-> Hi Namhyung,
-> 
-> On Wed, Dec 9, 2026 at 11:49 PM Namhyung Kim wrote:
-> > * Addressed mailing list feedback from Ian Rogers and Alireza Haghdoost
-> >   by removing the extra per-DSO lazy lock via consistent lock ordering,
-> >   reading the symtab type once per batch, and freeing cached symtab
-> >   pages after full name loading.
-> 
-> Thanks for the quick turnaround. I re-tested v2 on the same base
-> (114463420e8a) since 24 and 26 changed quite a bit from v1.
-> I also ran the concurrent lazy lookup and the new
-> cache tests 40 times under ASan with no failures or hangs.
-> 
-> Same perf script run as before, 3 rounds each:
-> 
->                        base           v2
->   eager time           2.18-3.43 s    2.17 s
->   eager max RSS        332 MiB        332 MiB
->   lazy time            1.91-2.08 s    1.91-1.97 s
->   lazy max RSS         182 MiB        182 MiB
->   lazy openat          1,223          52
->   lazy pread64         891,775        891,182
-> 
-> Output is identical to base, and the numbers match v1.
-> 
-> So the Tested-by you carried over still holds for v2:
-> 
-> Tested-by: Alireza Haghdoost <haghdoost@uber.com>
+Hello afs maintainers/developers,
 
-Thanks a lot for your review and test.  I'll send v3 with fixes found by
-Sashiko.
+This is a 31-day syzbot report for the afs subsystem.
+All related reports/information can be found at:
+https://syzkaller.appspot.com/upstream/s/afs
 
-Thanks,
-Namhyung
+During the period, 1 new issues were detected and 0 were fixed.
+In total, 5 issues are still open and 52 have already been fixed.
+
+Some of the still happening issues:
+
+Ref Crashes Repro Title
+<1> 141     No    INFO: task hung in rxrpc_destroy_all_calls (4)
+                  https://syzkaller.appspot.com/bug?extid=1c21ab751f6531a595d6
+<2> 1       No    KCSAN: data-race in idr_destroy / radix_tree_delete_item
+                  https://syzkaller.appspot.com/bug?extid=6ec884d5767e64c7dfea
+<3> 32      Yes   kernel BUG in rxrpc_destroy_all_connections (2)
+                  https://syzkaller.appspot.com/bug?extid=89001660f14fb7684c83
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+To disable reminders for individual bugs, reply with the following command:
+#syz set <Ref> no-reminders
+
+To change bug's subsystems, reply with:
+#syz set <Ref> subsystems: new-subsystem
+
+You may send multiple commands in a single email message.
