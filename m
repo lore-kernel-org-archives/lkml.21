@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797047633;
-	b=QiOCYlJ6mrgrHYYItW3w9EH/bny1awcFBCNN3jXt+mZup8JrJ1FVKLrPLlp18GCNe09r
-	 TbvaCOBQNM+Q0Ao8C4G/Xx7r+pJ47RXM16JpbJjtb/ZoU+7PxsZ9zLQ1YZSBElEZIsGoA
-	 dgbhitD/cywd1yskFhiacXStyaiyoLLHNmpKraIGg59909Is9wuQl/y9mtxkKYUbON9WA
-	 j9hZ7uuRYKsKz+r70BVmuQwbSEVb0fl9+Y3HJAvZHTuEEHsd28bAulUJsBUhfa0CowKjF
-	 YGj0GeuAPcIxoeBHSjAHHmUfB1J1KAJMDH7n5Ndlmy3GFcIEEB9zEtf+Tee4Z4MkkGA==
+	t=1797047638;
+	b=pFhE4xmYogIAtjJbXFMybQDqfXKklsiKvR5xNuOLWbK6bw2d5rmNP9EnutUTkUKAg9dd
+	 LD+2tZZWO3gttvtakpf05AKR6Xgy95G4JwToMxHFd8M/TDo0mO0urXxFQ7zx6mQnWFDp0
+	 gVw3eDbqwFScYqvMAkuDtGNrImvAc6YPGZAK8EwzwFk/h368PZ5U7i6XpglA1OBpPFFsk
+	 Y3RI0+KhGBk9c6R1zxTX4bFNL630fxs+T8ujlKgv5U4cAuJW+thM2+X+RMCKNGohdgUKq
+	 3e5htIClkSKnzmooLp8mr3KbDi5/l3YiRCjLc/epN+Gt2VYV4LD3hjBlI6HfvcDD27w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797047633;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797047638;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=p7ybIUWbFZIbQL5LU7KRz45KtaXJE7Q/Qkb7ZaBCzq0=;
-	b=cCkvMqheagnO3T1LuKpFtiLG3VCQMlAvuQo/Z0STQk++nQn2Yt5hMGd0XD/OZIhIjTlc
-	 SYiHSFXbuCvjrWbkgrGG79z3MLUIQ8reH7ZeQqixP/xCk99xaO8QzgSIth/fM1LJc4Ena
-	 f8wM/dJA1OZfo3uahHPwDuOnAU6SV77kEO1X10+zkTL51lQVI7E6biKbUNyzwWbFw0VkK
-	 Ufoyi+Zj74NhdrTLBy/11GOnBnZu0KahZyj3AYO76aDecAAF9UjTGD/ic8DpDV+FPT8DU
-	 6ofZ2m9lKIvRZYthfC9sxExSrGZX65MX01j5nsDDQXcEXrUaZkTFHgAEhBciNXVE/cQ==
+	bh=B0vggwLvuOcKsQIPa5/GdGoRkuJ87ulA909sV4fspNU=;
+	b=Ny6gch1dmNIUlcARTn9yUGgtaBJXGk6k2FF3l3XnlbTbdUCpzzfw6ifcOGyTKiRCakXj
+	 iPEO4y77gk9asIFJoc1CK1SfAJz3QuUrtQabIJeSdemdYo3C1+tqkq9Eyw5PuHiMXiH55
+	 JJWwDFpnsilwYC5xlclEbfXyI5SHNa3gIxSofpLeAxjr1GfUuf17tGJwUQtEa+1zdx9NS
+	 7pxS2jUzcfxwrwsiKrDEER9mZMMTIv6Tz1svLCMuog7AlrcWuDmRVfOCPfcuTc+EcmFEv
+	 j95ExEgazYcs9pkTExCx/takAT2fWU+kWMb+rDZLQ19E186ycA4b6UuzzCBtMD8D/8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QqAJfoWd;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BoSr51Ja;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87399606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 03:53:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87399606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B183F606A32D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 03:53:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B183F606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QqAJfoWd
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f05bc71e01so9525455ad.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:53:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BoSr51Ja
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f0426a65e0so9042465ad.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:53:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797047633; x=1797652433; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797047637; x=1797652437; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=p7ybIUWbFZIbQL5LU7KRz45KtaXJE7Q/Qkb7ZaBCzq0=;
-        b=QqAJfoWdp9jkG61EgNRX9lDakA+amqQp/j77f7Pc01gJDtUAnvTQ8OMvfUrsdFnubA
-         drsRE2tojUJ9Kd+KxgKnZiWZERWFrDrlIoGhycNJn7cZkas3P3dZjL1HqqCRiq5FZER2
-         ueXEGjcLrQ7Sg7AwPLfoYBSDVGIJwUlzCMvBjEnq93IV5HcDj+5RZDn6RmV2jmmrtbSW
-         gkoDCjouak266wiO/swDfOqSsD8coTT6Wk/rv7j5FY/SegMJPIGvp4/uQqphBn8HvTpO
-         Qn+ODE3M6Y2cnNS1JvSJV0g4KgST4bBbE/nlVOYnxccXE6IDBiv7eX2tIv/638AeTxtQ
-         1NjA==
+        bh=B0vggwLvuOcKsQIPa5/GdGoRkuJ87ulA909sV4fspNU=;
+        b=BoSr51JaSFA+3zq3e3AcEnxRe5xS1UUIduO0+YAoOHW46/m9zBHmvCEQUT7sOEMHK0
+         qn8tw65N603TUJ/5E5puSr7LCjQZuHiFUsKYG6V1vS3JpvjbUYIEPEoNClIZxHWMcB1q
+         FonZVlPXxMMbt7TeQBnJKM3jm+MzGSTnwAfC9G+yYflWeWdukc7m5avCf2NSK/Ut2sD+
+         amd9gw3Hrfq/YvCv7d68lRGrGR8Uo4qXyRJxv1uXuUslDBNcm5OGNa9XR45uQhnjSImX
+         BFaMcm5GoU3hhdl0yrTJ+Z/kG5QVxCi4jGwE/XaFmxEixcJkCLA4niGbON+kG5trtz4L
+         +Nzg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797047633; x=1797652433;
+        d=1e100.net; s=20260707; t=1797047637; x=1797652437;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=p7ybIUWbFZIbQL5LU7KRz45KtaXJE7Q/Qkb7ZaBCzq0=;
-        b=uSr9hBwqjNFj3aG/rPgsbFk/KYPRfcDu2OPEMVX5/cOCLWkchqejwxUKGS/HbUdT7Z
-         0ILaQgFpeq1Jg25jd6/HKUcB5bdkbComxyi4yufBsHiE8oEzTQy2W1S/pSErAdR9vGuC
-         JaBniMWh/0ShhZthzxbtI9VZ4QEMKQsQndYrI/dM0lopNZea+TAAK43bhDpI9WelFnCj
-         IJUQl1lIZelwhTbg+5sTtuwoCDBuAp8ie6zWKqvM4FN9NU3ti5PbF31itWlBT/KwqlAu
-         kRl0qB+0JYb6Kz2oZStnf7AIepLjn0vwJhTVRetC/TZr4frG4RxfKDU38eCt1Lu1GRPh
-         bTwA==
-X-Forwarded-Encrypted: i=1; AL+hErFljFYD3LvT2ofAtdKwP0wBHnb/KvMktu+UhleeK5yLR7ZVMdjRTbw0fGymSKwWO4DgmDTetf6F/Alout8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmgsNp+90vkPPYpGpeM1MZKaGiXc4EjXA0JNv8EPDN3hoc6DTd
-	9NAubUqW+NLvm8YU7kqtORUqGK5KhFV0QPy20HnWRN1OE/jhhiPHjCePJW8BtYdX
-X-Gm-Gg: AZFdTZfT32GSOZXLF8gX1Npre4A9AqDhVazNz6tfbqjhSpFnSCQ+4u5nnsIEvYHkBxa
-	6gJzP3VVXVMRsj/QLZ+h7qu0SytogssxWdiDy4Y8Jt17kFDJBLK8jPfBS9pTexc80IDhrrmlXed
-	bx3/xWDhA/y4wT4nZClMwSLiu8jRsQZfK+O1JKFND/Ubu4m5r8vBsL60f+s0kkOhtbfE7x586Qm
-	SiIm1HIHGXn600dLAZUteZbRo6It107uH+S9kn7d2tngQVIzbDSKf5B7hMkHpw3KmRpJZJacSmc
-	6AdsrKZ7nyi6tY2IVCLqkxnHTxD5CMeZj8pEwNgujEvG60v1B2Wd/H97i9gMpwsGDcmzKD+eVfG
-	w3XpXpJro6FnlbJWIfjlzTfBv/A7E1P3Dptb38xuYhXL7iNtjf1/AbnFBJA+SkKH6LwPsDbg22K
-	mRmy5FoOEAfjX2kEgAjl9ZeY8BVABbahWTBC2AVq9XwNj7u+tTqbmWLWtrCdkQ6oewEtwnq89V9
-	qOHsc/yd0TXk2gIL4tf/uYHUvZfDR5RKhBGp+bvCz/S9KEEPrU9Oa/sOX4fa4ofPb5OHEeUuYt6
-	8IKBbYTqK2cDbU1ElsxGHMu6QD4IZSShZKB2CdlgpIQccHiXfh8UKy4sAUpYuaDM
-X-Received: by 2002:a17:903:3c2b:b0:2f4:7991:9dbc with SMTP id d9443c01a7336-2f47ba013dfmr41844645ad.42.1797047632713;
-        Fri, 11 Dec 2026 19:53:52 -0800 (PST)
+        bh=B0vggwLvuOcKsQIPa5/GdGoRkuJ87ulA909sV4fspNU=;
+        b=HFVbTzd/nsvT2lfmlVaUIipPb9r9sowoTwkMJJyYbv2v0tDibYgt4dpHI7d/o+dcpD
+         ROJTBn7xozy6p0/rYROB7AnXF/At/wME5XOqsf7KpZFAIRbBjSuafnt1lzbNxLTUvf40
+         I9VSnvPGM6fx/ub7eMcI5PfrsFG5y232UPKBUzK+jDMI/Tlumd3alr6sCkfY5s2Z1kVI
+         XLEMrOM31TG9gDu/EY2WEshGXELqeymtpuG+Cu8TRGVc1GOyXI0TWEiHHYaKAUuSC/rK
+         havRC6GdTiVRHB8Yf/bmKhwBDkBzJi5y2YTnVwGZtnoWcyqsV6MN9uvVKs4rZwuJpLiM
+         goRQ==
+X-Forwarded-Encrypted: i=1; AL+hErGFcLcjYN6QEmC4QIKUr3vNnvIX9xloZi5/v39XfVCIVYIO/EfZ9d88S8P2JzT6kJsrNkLRyh2wwH9+Q8I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE9X3arWThl/pIIITtlCwTDVBu8tZ6e4idINRO+N/gG13LAxWVH
+	Bm8aZVPNNGzUDKE1S2Ge+qqIpIqMcUGJfjdOAEV17H8HgB5JALSN9B8k
+X-Gm-Gg: AZFdTZdHMDkJOkNOEZPsyqjVHjWROnhZ01HQ7EDB2uRR+X+/1mtv+7Er2F1EwvGwDRB
+	sVEPDb6ZTXfAi7Zy0hZIFvN0hkOIIcuiDxaTPag0isRbQznMzTtNDcrlG/CHGvpEn8n9lF92VoA
+	WEgOmPrAe9vsSlzvs8+JoUDCc/Q30oustq5J5UFogXpf/QwqiKcRpbcEzK6tL9H6O8Z7SHLfvO9
+	m5bdVJbKXaKIvANQKxQG2uP3SUPPswPA4ZLAa9vCxcGZHjYYZ1gidC/ECRcOjv3dyMZCn3hsyLF
+	MmzzjZbxWTCG2A59S0zHs4EebOuhaIZPLI1AQ6G41S0iyHPBR1gERRhgNBepmaheDjJ54CjnfqN
+	9m+qtMbCwOKmHG7C2paDZSyiZbQFM8C0Kcz0lqlEVYxaueEYdfoO8a9S4U0ZcQ6wZa4suprHTX/
+	ghsQtUhVXWqMqeK8SM8rUDFmxgUoQ+s2gqXprhh3hWSLC8VEuCxZ9bmTHDbXy5mmOGJmKx2yTPi
+	79go3sFHUP7p093IOgbuoDoK1N10fXYRLgL7J/2cOwl1v3e7qeetFnSqkvNMdLiGrCKCgmrsbX7
+	ZHUzAkpWV2O36FzH5f95floDFRKnFhmOQBZtNkW38vo=
+X-Received: by 2002:a17:902:f609:b0:2f1:8fcd:80d5 with SMTP id d9443c01a7336-2f49f38930fmr5100895ad.2.1797047637139;
+        Fri, 11 Dec 2026 19:53:57 -0800 (PST)
 Received: from localhost.localdomain ([114.203.237.180])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d990f52sm30459275ad.31.2026.12.11.19.53.50
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d990f52sm30459275ad.31.2026.12.11.19.53.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 19:53:52 -0800 (PST)
+        Fri, 11 Dec 2026 19:53:56 -0800 (PST)
 From: Young-Jun Hong <nirvanahyj@gmail.com>
 To: 
 Cc: Young-Jun Hong <nirvanah@nirvanahyj.com>,
@@ -86,15 +86,16 @@ Cc: Young-Jun Hong <nirvanah@nirvanahyj.com>,
 	Peter Griffin <peter.griffin@linaro.org>,
 	Alim Akhtar <alim.akhtar@samsung.com>,
 	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Hynwoong Kim <khw0178.kim@samsung.com>,
+	Shaik Ameer Basha <shaik.ameer@samsung.com>,
+	Sungchun Kang <sungchun.kang@samsung.com>,
 	linux-media@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-samsung-soc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/4] media: exynos-gsc: use the single-planar selection types
-Date: Sat, 12 Dec 2026 12:53:21 +0900
-Message-ID: <20261212035339.4046385-3-nirvanahyj@gmail.com>
+Subject: [PATCH 3/4] media: exynos-gsc: reject the read-only selection targets
+Date: Sat, 12 Dec 2026 12:53:22 +0900
+Message-ID: <20261212035339.4046385-4-nirvanahyj@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261212035339.4046385-1-nirvanahyj@gmail.com>
 References: <20261212035339.4046385-1-nirvanahyj@gmail.com>
@@ -111,56 +112,43 @@ Content-Transfer-Encoding: 8bit
 
 From: Young-Jun Hong <nirvanah@nirvanahyj.com>
 
-Since commit eaec420f530d ("[media] v4l2-ioctl/exynos: fix
-G/S_SELECTION's type handling"), the selection ioctls pass the
-single-planar buffer types to the driver. Two places in gsc-m2m.c
-still expect the multi-planar ones:
+gsc_m2m_s_selection() accepts the CROP_DEFAULT, CROP_BOUNDS,
+COMPOSE_DEFAULT and COMPOSE_BOUNDS targets and stores the rectangle in
+the frame crop like CROP and COMPOSE. These targets are read-only, and
+with G_SELECTION working, v4l2-compliance reports it in testBasicCrop()
+and testBasicCompose().
 
-- gsc_m2m_g_selection() looks the frame up with ctx_get_frame(), which
-  only knows the _MPLANE types, so VIDIOC_G_SELECTION always fails with
-  -EINVAL and logs "Wrong buffer/video queue type".
-- gsc_m2m_s_selection() compares s->type with
-  V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE to choose the direction of the
-  scaler ratio check, so a source crop is checked as if it were the
-  destination.
-
-Pick the frame and the direction from the buffer type with
-V4L2_TYPE_IS_OUTPUT().
+Accept only V4L2_SEL_TGT_CROP and V4L2_SEL_TGT_COMPOSE.
 
 The code and this changelog were generated with Claude Code (Anthropic),
 a coding assistant; I designed the experiments, reviewed the generated
 changes, and verified the results on hardware.
 
-Fixes: eaec420f530d ("[media] v4l2-ioctl/exynos: fix G/S_SELECTION's type handling")
+Fixes: 5d71833804a1 ("[media] gscaler: Add m2m functionality for the G-Scaler driver")
 Signed-off-by: Young-Jun Hong <nirvanah@nirvanahyj.com>
 ---
- drivers/media/platform/samsung/exynos-gsc/gsc-m2m.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ drivers/media/platform/samsung/exynos-gsc/gsc-m2m.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
 diff --git a/drivers/media/platform/samsung/exynos-gsc/gsc-m2m.c b/drivers/media/platform/samsung/exynos-gsc/gsc-m2m.c
-index e8bd4d82ba3c..d873ea53baf5 100644
+index d873ea53baf5..9ee5500c7f58 100644
 --- a/drivers/media/platform/samsung/exynos-gsc/gsc-m2m.c
 +++ b/drivers/media/platform/samsung/exynos-gsc/gsc-m2m.c
-@@ -447,9 +447,7 @@ static int gsc_m2m_g_selection(struct file *file, void *fh,
- 	    (s->type != V4L2_BUF_TYPE_VIDEO_OUTPUT))
- 		return -EINVAL;
+@@ -499,13 +499,10 @@ static int gsc_m2m_s_selection(struct file *file, void *fh,
  
--	frame = ctx_get_frame(ctx, s->type);
--	if (IS_ERR(frame))
--		return PTR_ERR(frame);
-+	frame = V4L2_TYPE_IS_OUTPUT(s->type) ? &ctx->s_frame : &ctx->d_frame;
+ 	s->r = sel.r;
  
++	/* the DEFAULT and BOUNDS targets are read-only */
  	switch (s->target) {
- 	case V4L2_SEL_TGT_COMPOSE_DEFAULT:
-@@ -519,7 +517,7 @@ static int gsc_m2m_s_selection(struct file *file, void *fh,
+-	case V4L2_SEL_TGT_COMPOSE_BOUNDS:
+-	case V4L2_SEL_TGT_COMPOSE_DEFAULT:
+ 	case V4L2_SEL_TGT_COMPOSE:
+-	case V4L2_SEL_TGT_CROP_BOUNDS:
+ 	case V4L2_SEL_TGT_CROP:
+-	case V4L2_SEL_TGT_CROP_DEFAULT:
+ 		break;
  
- 	/* Check to see if scaling ratio is within supported range */
- 	if (gsc_ctx_state_is_set(GSC_DST_FMT | GSC_SRC_FMT, ctx)) {
--		if (s->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
-+		if (V4L2_TYPE_IS_OUTPUT(s->type)) {
- 			ret = gsc_check_scaler_ratio(variant, sel.r.width,
- 				sel.r.height, ctx->d_frame.crop.width,
- 				ctx->d_frame.crop.height,
+ 	default:
 -- 
 2.47.3
 
