@@ -1,60 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797117687;
-	b=cj2BSKSWdqDG1gnQvlKTrgcbGIDJpsZwDlsvwpHDJx5zL9CD1loGoGAOuhn14U7AR6au
-	 DANjwMazuNDaC41invFeH6MSGgM/tbeJy2XoG5mYtKgfh4XXyqzSiDRq+hDLU/GlFIb2d
-	 vxJnpdIw1kUHsLT7XWTJZWdUUvR1hY/H6cvhNsfrpHGr7kS1MZKrBRWfo52ZqE5xFluys
-	 hzzd9gXV0ywdd3e0Ks4hlVopPgiZZBiMUzh1rvP9PoffSV3qO22+mEYEUyIsgnJYCMCP4
-	 fAZATVvP8swM0hzok2qHZEKycv0I778rOsjBtG5hoY4nAgj7qaYv9JNCFjuJ8ZmyQ4Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797117687;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=svxYm8OkuueUYy8Sj8PUbPDyV7nEX+xe8nD5PkYnsCg=;
-	b=ZYAh054P2qQ2GiXDj2NyP0MYo57v2c9B8RqHmmTIY0AHtNVO+qr1BtxOiv7uK2nFNWjf
-	 4Rfm9n2Md6XKTWEkNn44kLeZEnQIdpHf63sRswNZt2fO8uZjfDxpEqgxtMST3lzfzzN3p
-	 nKmjCUbV8yKChMV1DUcCFj70VF+WwR0Ebq8JKLZfdQ7LEWQUYRy6rzMerMafR3i6RsIe4
-	 36Oe8oNztKye6BEUCoFJY+p/F5zoOhDXuqt6mPPv5LzcRQr/v5ok+rpOoHuX00Fv7S5Bp
-	 EA89pRiFbGSm8OsLiJVD5Wq7ZyiiIC3siKHIV/pKJfpxYaDBOg1OM0Rftvj0NcPRiIg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DM5tDvf2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797117871;
+	b=4pZX/wQngmtz2ejAqIvVcRIAIUMAqX1YaQahxY+qXRysx4IazfrS798Quo+D7+ikVcGQ
+	 vyoW8rdiTz5Db2fDj818mC5O78F+DKgEwqirN4eW9bO0aEkoEcA8L4wH+KCcomm7k9PHG
+	 zmLZ5WtijbV70Bmb5QT9h8nYC08n0St3J5vImjtdZ+fXL/C7VkEJunW6N7i0xB6GCjc9Q
+	 foBpECwmNfMn9gna/tsxa63CiFUxiAmS5wfmKy+FguoabHjLbGw6URHTHSr9ARMHvEUrb
+	 3jDnjYcHhOFJyV/fq1DJGybv/swPtRaTYiLRuIH8Qv5PGDAP3Qxsp/rZYCKlReGRs7w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797117871;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Bd03oK8xDuF0iHW+VJBAN3P6TJ1XPV9ZgBjWVrKMi4w=;
+	b=cuZu61QxXssDclZxpfBloDbgmmfcNpjqWHiRNfuVEWF1acu1OHUQj96xxtYPS5m/CnUJ
+	 YygbhzhjQpiDXAqA0UQRRYjK/Gg482olTasrAcHtTo5wAkQf3Phj6YuTu/Bl2LcMua/FH
+	 UukjKXRv6fvoC360QFEKTL5bXMauuMCiLapUw0gtGhJZ058FP0vYv7tmTgDp6J2IRARlD
+	 uZEu6UQKd/CsM7xXNC03LRHO9xz1NQ7mBycjvj4O+I4j0msJdtXeZU6QZTlAEPRUI+yUw
+	 3wQz7NeAzCNG6K5h45ydvE2l1cnHSaVGwQseE/XYWKfhx13ikC7KC0yPERWNOgVXLHQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=googlemail.com;
+	spf=pass smtp.mailfrom=googlemail.com;
+	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=sKuPqjOS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBD0C606A31A;
-	Sat, 12 Dec 2026 23:21:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 807EF606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 23:24:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 807EF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DM5tDvf2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21FF41F00936;
-	Sat, 12 Dec 2026 23:21:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797117687;
-	bh=svxYm8OkuueUYy8Sj8PUbPDyV7nEX+xe8nD5PkYnsCg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=DM5tDvf2GFM3r49ey7DGXAa1xZcXiXs1ahKENxHDb3ILR48tN2u906WGh/FO/Ki+J
-	 NoEEiAQiIKuJkXn++D+qMMB0KNfwdkWTDKDfCWRHLDnO5u25vF98s3NKMRcuun489O
-	 EDTQBDHMlKdMHgHX+DJ/TmyVcVg/tjNy/WFf859QTHXvP6prwtSAl+bsb8ZjVCOzZn
-	 qLEf2q7c5HmkW+eoNIXUfNN+aHxG8sjNDpprHUYq5rUH63s15L6N++bNexA+P5W33z
-	 yYvWuPcsLrAvubBno1HJuBZEoBcyJku4jVtvMB8ZHYCr8VlxWK5zbvQQwdDrqbo8/Z
-	 y/JLt2bqvG/hQ==
-Date: Sat, 12 Dec 2026 23:21:21 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, haibo.chen@nxp.com,
- linux-iio@vger.kernel.org, dlechner@baylibre.com,
- linux-kernel@vger.kernel.org, nuno.sa@analog.com, andy@kernel.org,
- stable@vger.kernel.org, imx@lists.linux.dev
-Subject: Re: [PATCH v2] iio: adc: vf610: initialize completion before
- request_irq()
-Message-ID: <20261212232121.1050e480@jic23-hlaptop>
-In-Reply-To: <ax25zFWR51d5siGJ@ashevche-desk.local>
-References: <20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn>
-	<20261212-b188-v2-v2-1-93da167e98b3@stu.pku.edu.cn>
-	<ax25zFWR51d5siGJ@ashevche-desk.local>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=sKuPqjOS
+Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b2d14968c9so17528537b3.0
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 15:24:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797117869; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ooZMKwL8FBREXsls4QrKBKXTlxlT+xIAAdugOs71IsUM3PdHlUOLShMp4PtPVcjgeB
+         rtr2/Apxw7TNbZgtWlr/GZHvmMpZrtB7Qglki/udGBHCKo0DJJlfehkb0kcGCmAkyVIK
+         UaSzlVPnjK6w03WNdM3i7NXdxMlUeXLK/cPuTwaKNQZ8A3TLGJLW5fJWVJDXaBzYd0j9
+         XXAC3aHIrmDyn3puBhkS+q1bvm88dmN49cnd6V9Nq7cX11V0ZIU7bctWTkyMDf2DDqy/
+         jsmdQPfkwIFWren+PPqQjrjorVAIcCY3cuDswt43rhTz4vxJZiX9a0QbCdf1uYDlae9c
+         1EFA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Bd03oK8xDuF0iHW+VJBAN3P6TJ1XPV9ZgBjWVrKMi4w=;
+        fh=KB00JHXW1OfG1JfpuEW5RCXBFL5RRGZt55Fgm8A1gdw=;
+        b=a/n3ZGWC7ZGLnyAuqniwmxImI73Vb/Gbh39oC5L13yRHIRDFD5QkbMTWLxBEtfNhRs
+         XEiqPmhXflt4ffjbf15e7SiTW/Xh2B0PE5Sxcj7HCT0wfOd6T8JTVmy9rK7i4CDiuHxm
+         ju53AoIK93IswJ7OitDS58S6FYe5wSu1vVXvz0r766TVllU9RitTftD7RW2rm3AKY+JI
+         lOMQN23q8YI5jaGsWSCgLVjE1tCe3H9W49N+kkicIhdhu1BdYebinC2m02j134OH1PaO
+         RTRQgTRlNX18rKWXlnnI2hrIBhmJ7HuG+rDzgTY4NKqQZbxtUXuw4K5JYj79U4uf1Gx3
+         wgig==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=googlemail.com; s=20260707; t=1797117869; x=1797722669; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Bd03oK8xDuF0iHW+VJBAN3P6TJ1XPV9ZgBjWVrKMi4w=;
+        b=sKuPqjOSfP1ofk50HrxZhrJBrmZmsfM70HjPiT6CEH56nvYzPEZ5NbVUfdy2fnF/FG
+         Ah6C1xj0cYPCbJxWMbtV0wXu+6MtFipBNFELvByD0YXYBDxkq5/8mg1bpZJjOJm8RJjc
+         MpTW3Rpq/UlgHtfGdXoRGs2qT2uTLp5mY+yPo+OSPl2FWf8+BdEQHW6Wfvy/PrAxSrFR
+         34UpwZXNzSyheKxAjdsFFxxoG1T42E9r0eNRVZeGa+E4k2Sf+5kAa5OqKIi16KVX+Yzw
+         G5ZsSHmGaUGzKnVzvUk4q+B5B7h3A8dtKIlR7KuTZdl9LP+xNxHqTfIDZduk5pXtr/CP
+         7jMg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797117869; x=1797722669;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Bd03oK8xDuF0iHW+VJBAN3P6TJ1XPV9ZgBjWVrKMi4w=;
+        b=1OhGsLyg6/MFYy5tJr9E1jYtaEk1Ky142VkOLXJ91vo9pYRtGcNjy6W7muuKmFulg6
+         ALUhT0iJguITEbC2+/hbcyFNXqeEpB/RY95aDDXRr/eeCjUU+Ue4KzUweI+gEZN9s6aW
+         O4ejigQ75vrGn98Y/PaiMDvw+tpNMZPyKIiCFPvOPcDZHt/7xi9n6/pWNpt2m99W5+wD
+         ZDInJu/arJxp5Nyq67BVk59akBc4OGLN3hdYV3mHdUCCTcffGCIPByjidOYobDKC8RSr
+         QbFkcT2bzo8Re1AP8V+ARnJLnRg5STy7P5G+clan4EHgcaU8hJwAxxHCi3BSsMwE9AxS
+         N0Kw==
+X-Forwarded-Encrypted: i=1; AL+hErGCnq0hQ3zf5n7HBUvYDigbCMhkA/FY1K8ALdnbG7Z+LAgZlTLhp8E8iIC8uQXNCJlN3H8GZNPYIZGAGjI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG7ZiXahutMzmgMhL8Hk7KHt+9o+VykZhbpx0qeMgVZLc3CAPuQ
+	D3a9J/0Gc43MvwnXWcZbZFyeyUjrNyc2ERzBLL5O+NmmiIevuNl0LArVDLD7dLr7BUq5ra6zwWc
+	YGvZiXsJretF0vvDhhsQzA7Dm5NYUEEo=
+X-Gm-Gg: AZFdTZcjmut901QB0dMls0WUADswSQ7Pxt3ClX0fN7jpT2dlNs5ntre+ntMVhYzsVpl
+	nAUjSSZ/gomyG3rYkMo7T/XR+VLvTJd2a8oHccXLnEdC1s83rIxOA1n3mY/ocnlXPkqjwsCdmM0
+	KdqNRLFsNvdukCntOP3/qtxJbyDx/zvtgrrNJro4Ef9nD0yzx/rr+gjYj2st3f9aVq2Xv72dTQ7
+	/FA8HVMhvS4UCQa/DwfV1dSoBSYAN9RM1sjJqWxZL2nwIXU57YmrBhlN11VrtUlClAt/RWe+Oe8
+	Yup6YlyNT074qaFQKowcR/LJYdQqgR3x3ZqPox/fWhJu2QbnSCwMc6cV4E1/8HkgDLR4rsAYZZe
+	OBrf+nibbQmUft/9BTgjLz/CeDGww0IO2AM368FlOB0R1Y8NNEWYmfMVlKi87283w7plfAw==
+X-Received: by 2002:a05:690c:86:b0:8b4:d0ea:ca9d with SMTP id
+ 00721157ae682-8b77757369emr5032917b3.25.1797117869335; Sat, 12 Dec 2026
+ 15:24:29 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,76 +104,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261130130746.79597-1-hppiscas@163.com>
+In-Reply-To: <20261130130746.79597-1-hppiscas@163.com>
+From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Date: Sun, 13 Dec 2026 00:24:18 +0100
+X-Gm-Features: Aa3M54o4T_nK_XXZVdFKHUPvC7__uEE8sbJOrjs5VoTWCB44qccxH6lRqEEle-s
+Message-ID: <CAFBinCDKt5px_Ot+X6VhtcTozmVjQKV4FJhWA7DGPkHmXZxhAQ@mail.gmail.com>
+Subject: Re: [PATCH] mmc: meson-mx-sdhc: select REGMAP_MMIO
+To: Pengpeng Hou <hppiscas@163.com>
+Cc: ulfh@kernel.org, neil.armstrong@linaro.org, khilman@baylibre.com, 
+	jbrunet@baylibre.com, linux-mmc@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, 12 Dec 2026 23:17:00 +0200
-Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
-
-> On Sat, Dec 12, 2026 at 09:53:55PM +0800, Yuanfu Xie wrote:
-> > vf610_adc_probe() calls devm_request_irq() at
-> > drivers/iio/adc/vf610_adc.c:849 and only calls
-> > init_completion(&info->completion) at :880.  The interrupt is requested
-> > without IRQF_NO_AUTOEN and without IRQF_SHARED, so __setup_irq() installs
-> > the action and starts the line inside the call; vf610_adc_isr() can
-> > therefore run as soon as devm_request_irq() returns, before the completion
-> > exists.  The window is longer than a handful of instructions: it spans
-> > devm_clk_get_enabled() at :855, devm_regulator_get() at :859,
-> > regulator_enable() at :863, devm_add_action_or_reset() at :867,
-> > regulator_get_voltage() at :871 and the device-property reads at :873 and
-> > :876.  The clock and regulator calls take mutexes and can sleep; the devm
-> > calls allocate with GFP_KERNEL.
-> > 
-> > info lives in the private area of devm_iio_device_alloc(), which is
-> > kzalloc()ed, so until init_completion() runs info->completion is all
-> > zeros.  In the ISR, when HS.COCO0 reads as set and iio_buffer_enabled()
-> > is false (currentmode is still zero at this point), the else branch calls
-> > complete() on that zeroed completion.  complete() takes x->wait.lock and
-> > calls swake_up_locked(); with task_list.next zero, list_empty() reports
-> > the list as non-empty and list_first_entry() yields NULL -
-> > offsetof(struct swait_queue, task_list), 0xfffffffffffffff8, which
-> > try_to_wake_up() then reads.
-> > 
-> > With lockdep the zeroed spinlock is reported first as "trying to register
-> > non-static key", followed by:
-> > 
-> >   BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
-> >   Read of size 8 at addr fffffffffffffff8 by task swapper/1/0
-> >   Call Trace:
-> >   <IRQ>
-> >   kasan_report+0x96/0xd0
-> >   complete+0x5f/0xe0
-> >   vf610_adc_isr+0x184/0x1b0 [vf610_adc]
-> >   __handle_irq_event_percpu+0x115/0x430
-> >   handle_irq_event+0x59/0xc0
-> >   handle_simple_irq+0xdf/0x100
-> >   ...
-> >   </IRQ>
-> >   Kernel panic - not syncing: Fatal exception in interrupt
-> > 
-> > Without debug options the same read faults: 0xfffffffffffffff8 is a
-> > canonical address with no mapping, and on x86 the Oops in interrupt
-> > context becomes a panic.
-> > 
-> > Move init_completion() to just before devm_request_irq(), so the
-> > completion is usable before the handler can run.  init_completion() reads
-> > no probe state and fails never, so the error paths between the two old
-> > positions are unaffected.
-> > 
-> > An interrupt that arrives after init_completion() but before the
-> > calibration starts can complete the completion early, and the calibration
-> > wait would then consume that stale completion and stop waiting before
-> > calibration finishes.  Reinitialize the completion in
-> > vf610_adc_calibration() before enabling the calibration interrupt.  
-> 
-> The commit message is way too big. Have you read my previous reply to you?
-Also Yuanfu, please don't send a new version in reply to a previous one.
-
-LLMs seem to be suggesting this because the git project itself encourages
-this approach in their own docs. Doesn't apply to the kernel (at least not
-the bits I work with).  Nested versions just end up messy and hard to
-follow if the discussion involves lots of back and forth on different aspects.
-
-J
-> 
-
+On Mon, Nov 30, 2026 at 2:08=E2=80=AFPM Pengpeng Hou <hppiscas@163.com> wro=
+te:
+>
+> meson-mx-sdhc-mmc.c initializes an MMIO regmap using
+> devm_regmap_init_mmio(), but MMC_MESON_MX_SDHC does not select
+> REGMAP_MMIO. The driver can therefore be enabled without the
+> required register-transport implementation and fail to build.
+>
+> Select REGMAP_MMIO so the backend is enabled at the linkage level
+> required by this consumer, rather than relying on another driver to
+> pull it in.
+>
+> The issue was found by our static-analysis tool and manually reviewed.
+>
+> Fixes: e4bf1b0970ef ("mmc: host: meson-mx-sdhc: new driver for the Amlogi=
+c Meson SDHC host")
+> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+Reviewed-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
