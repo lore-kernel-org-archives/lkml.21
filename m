@@ -1,57 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797038601;
-	b=p95QpieZeCFTuvBm0vyBaZgpddkmMPccpionv68imRxoZ3J3Zu4w53ahIqR/vYn6Iyy+
-	 tYTrYFArIU8ut+Fxn+vn/hLQqnstEj5w5XYv4tETQnluXgQ7Yig2o323zYJ+BYXSL6pVt
-	 QLReOp0zgsNSqKUxZauicARioyVbjD+fuzq23/abluO0aFueK2aHAFfpeqbl27UYRcLKB
-	 p0n3FiZD1ZQ3+WCs2UN+aluXdd1zf95h+zB0i8yd7Ksh63G0IYTvFwuDnt3njmbuxAkUN
-	 7q8Qg8F6SZvbgvGGko6edbZkS/JeomXcRns9b+8OcghSy0n3JIZ35FojG8IZG39KkaQ==
+	t=1797038832;
+	b=PGYnXREPTPzHwwhUi0RzelZscK7TrifGCBJvJzZmtACGSvOsfZGcFTHrSmvm3mqbobEv
+	 RsdJwzLw310w9fmWPG4bk6ZKsNReDMDfyaf80o7PPmUFfn7ys0W5uddyEtNph3nP4LRAy
+	 UIqf7EXzW8BlRVHf992v9oKsPuVvsDvdZWpeTlv5am/UWxLfvuQP2Fj0/rHK2ofLxbySl
+	 27/WjXoRE0molLgv44wM/V7ch+X5fQkS4h7hw/j6OX0hZoFqATeF4aQrO0P0BUdDgjCKA
+	 efay3q1hvbQ5+8P50atJdzIee81vVNtjMpcu0KtSAHzzyMPn0Vf5OoZYhw1Pyl3D4Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797038601;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=rPAIh0RnNubiLXNQU4wWEWTJZoWJJTflFaMJw7a4iVU=;
-	b=DoHL7l+t7cv5RcFYW7KJgphmOqYCydVxRh2Qrb92MwUC4b+u06eeflyrZv6dNZPy/BuM
-	 ZQiOkiPrRyAZMySIEuRsAPLeCE3B0zRUxY9FzK5OBMNLOmBHRRKzrjiZUQME+UtQ2ug9i
-	 Ca/80r9m/Xi7sgC4Oz4FGtA86M21vw7kCkAJC2GIGzuQou8oUYDXy075v+iuEZG9TooHu
-	 HLJATLY8AIrTKejajrAzPoFiqID4I5+nni3Lbymp4Qbi1nUmW+b/ou2nI2o5KFpBFhziz
-	 nebljQKs2bMb/GnNIN6CU8aCvuLK210gnkh1kxIWdIvgph/++IFZ+pEr3wrxftikjIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797038832;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=3Oiubv9Irtm768q/0M2x8Nw0PizJ2gj487FurqiI6sg=;
+	b=DXe/cLTbwracTxbyeO/oG5yCgUapF3jlXAokicbH5uzUO4EaAK3ygGRVMirZ+rsWaouJ
+	 VBYsMMeQ7NFDdL33jz/m4Z/O1s3cT7EMDHYp6zAYmyjDoIdcUHafN9ai+VwVRBz9ZU3Ay
+	 teePaRfQcggol+4e4QHR9HXotwjaQ1dhhPQJNwSxJboiHQ4/S4eoj06bna3c8WhJLXjLD
+	 hbESYK+14eb5pRZLC45v0Qd6pWCM+/QZrpZJPdJSObYdfG2q0yXsyDmxJaqhUFBR7sVQe
+	 iU1k5L6AqGVK1NG0ZeP/rckxAcvS3jPn2tRgiURbII7f9xMKi+Wvm3Bjn8HiJmC0J3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYwuG+3f;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=bNuBGIad;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38955606A31A;
-	Sat, 12 Dec 2026 01:23:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5808A606A31A;
+	Sat, 12 Dec 2026 01:27:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5808A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYwuG+3f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FE3B1F01562;
-	Sat, 12 Dec 2026 01:23:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797038600;
-	bh=rPAIh0RnNubiLXNQU4wWEWTJZoWJJTflFaMJw7a4iVU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=CYwuG+3fGLeZYxB9PR0hI72uvG5JE3ltbrVoVtmeN9N9YxhXI/5kNkhy8uonunZcZ
-	 r5+bCHzwjlPyEixq6G2UOjJ5bF6fBn4jbdHmmLiTjiw1ZqB2zx1q0YWFCOEZg10BhW
-	 k+hu5wzNqKfaXAxn9kKlUC4pkHWmBHxmha4Mfs7UURRqJNZj0glA3fI4Kaj52RIhmH
-	 ET1bbL4LfXNJ9KPWHXzLsGg524zn1sUduy6nfqOhNy9bnvrkB2aEiQLRLifoXj4pMa
-	 jzoSYOSnjLgF8LsJGQs1VmqzizA6fcQWAOI82iIHo1cSGkFO1VPdjV7GGnXaJmAyX7
-	 mF7MBrGyQBZuA==
-Date: Sat, 12 Dec 2026 01:23:15 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-iio@vger.kernel.org, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] iio: light: vl6180: init completion before requesting
- IRQ
-Message-ID: <20261212012315.45cb0715@jic23-hlaptop>
-In-Reply-To: <20261211192534.2248271-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261211192534.2248271-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=bNuBGIad
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=3Oiubv9Irtm768q/0M2x8Nw0PizJ2gj487FurqiI6sg=; b=bNuBGIadiJl1xF0GILBPv81sdT
+	PdhvLl/ozsBddwszQ6PnqbNMW5XHgvLVO0hV5yIW2pZTwbTbxVlKeNgzlFATh1UQ4aiU7YA/rG6U6
+	pur0Vf1PUm64fa53EmNFwYsOg9RGkcwJtR4T1/u2H6AYy5kmlRK14nZ1s05vk0ngXBs0=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xcBt5-004iLJ-72; Sat, 12 Dec 2026 02:26:59 +0100
+Date: Sat, 12 Dec 2026 02:26:59 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Luo Jie <jie.luo@oss.qualcomm.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	lei.wei@oss.qualcomm.com, quic_kkumarcs@quicinc.com,
+	quic_linchen@quicinc.com
+Subject: Re: [PATCH net-next 2/2] net: mdio: Add AHB MDIO driver for IPQ5210
+ SoC
+Message-ID: <275f6ecb-e9e8-48d4-8390-67bdbb7753fa@lunn.ch>
+References: <20261211-qcom_ipq5210_ahb_mdio-v1-0-74e61b918ae2@oss.qualcomm.com>
+ <20261211-qcom_ipq5210_ahb_mdio-v1-2-74e61b918ae2@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,101 +75,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211-qcom_ipq5210_ahb_mdio-v1-2-74e61b918ae2@oss.qualcomm.com>
 
-On Sat, 12 Dec 2026 03:25:33 +0800
-Yuanfu Xie <yuanfuxie@stu.pku.edu.cn> wrote:
-
-> vl6180_probe() calls devm_request_threaded_irq() at
-> drivers/iio/light/vl6180.c:719 and only initializes data->completion at
-> :726.  The handler is live already when that call returns: the driver
-> passes IRQF_ONESHOT without IRQF_NO_AUTOEN, so __setup_irq() runs
-> irq_startup() and the interrupt is enabled before
-> devm_request_threaded_irq() returns.
-> 
-> vl6180_threaded_irq() runs from the IRQ thread in that window.  It takes
-> the else branch of iio_buffer_enabled(indio_dev), which reads the zeroed
-> currentmode during probe, and calls complete(&data->completion).  The
-> completion comes from a zeroed allocation by devm_iio_device_alloc(), so
-> wait.task_list.next is NULL.  list_empty() compares that next pointer
-> with the head, sees the list as not empty, and list_first_entry() turns
-> the NULL into 0xfffffffffffffff8, which swake_up_locked() dereferences:
-> 
->  BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
->  Read of size 8 at addr fffffffffffffff8 by task irq/26-vl6180/83
->  Call Trace:
->   <TASK>
->   complete+0x5f/0xe0
->   vl6180_threaded_irq+0x5d/0x70 [vl6180_bundle]
->   irq_thread_fn+0x45/0xb0
->   irq_thread+0x28f/0x4b0
->   kthread+0x1dc/0x220
->   ret_from_fork+0x3ca/0x530
->   ret_from_fork_asm+0x1a/0x30
->   </TASK>
-> 
-> A kernel without KASAN faults on the same address, so the IRQ thread is
-> lost either way.  On a lockdep kernel the zeroed wait.lock is also
-> reported as a non-static key just before that.
-> 
-> Move init_completion() into the client->irq block ahead of
-> devm_request_threaded_irq(), so the handler always finds an initialized
-> completion.  init_completion() cannot fail and allocates nothing, so no
-> probe failure path changes; a complete() that arrives before the first
-> measurement only sets done, which vl6180_measure() clears with
-> reinit_completion().
-> 
-> Fixes: 3a545861716b ("iio: light: vl6180: Added Interrupt support for single shot access")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-
-Similar comments to the opt4060 patch on commit message.
-
-This one looks to be easier to hit on a spurious interrupt.
-Good to know if there is any other path that gets us there and have
-that in the commit message.
-
-Thanks,
-
-Jonathan
-
-
-> ---
-> 
-> Tested on 7.4.0-rc6 (292ac9b693fa) in QEMU, with the driver built from
-> unmodified source as an out-of-tree module named vl6180_bundle (KASAN,
-> lockdep, DEBUG_SPINLOCK), and the window after devm_request_threaded_irq()
-> widened to 1500 ms by a kretprobe.  Before: 3/3 runs produced the report
-> above, with the same signature in all three.  After: 2/2 runs fired the
-> handler 14 and 15 times inside the same window, produced no report, and the
-> guest shut down normally.  checkpatch --strict is clean.
-> 
-> A reproducer is available privately on request.
-> 
->  drivers/iio/light/vl6180.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/iio/light/vl6180.c b/drivers/iio/light/vl6180.c
-> index aef8a5333442..219345866a9a 100644
-> --- a/drivers/iio/light/vl6180.c
-> +++ b/drivers/iio/light/vl6180.c
-> @@ -716,6 +716,8 @@ static int vl6180_probe(struct i2c_client *client)
->  		return ret;
->  
->  	if (client->irq) {
-> +		init_completion(&data->completion);
+> +static int ipq5210_ahb_mdio_offset(struct ipq5210_ahb_mdio *priv, int mmd,
+> +				   int reg)
+> +{
+> +	unsigned int offset;
+> +	u32 index;
 > +
->  		ret = devm_request_threaded_irq(&client->dev, client->irq,
->  						NULL, vl6180_threaded_irq,
->  						IRQF_ONESHOT,
-> @@ -723,8 +725,6 @@ static int vl6180_probe(struct i2c_client *client)
->  		if (ret)
->  			return ret;
->  
-> -		init_completion(&data->completion);
-> -
->  		data->trig = devm_iio_trigger_alloc(&client->dev, "%s-dev%d",
->  						indio_dev->name, iio_device_id(indio_dev));
->  		if (!data->trig)
+> +	switch (mmd) {
+> +	case MDIO_MMD_PMAPMD:
+> +		index = IPQ5210_AHB_MMD1;
+> +		break;
+> +	case MDIO_MMD_PCS:
+> +		index = IPQ5210_AHB_MMD3;
+> +		break;
+> +	case MDIO_MMD_AN:
+> +		index = IPQ5210_AHB_MMD7;
+> +		break;
+> +	case MDIO_MMD_VEND2:
+> +		index = IPQ5210_AHB_MMD31;
+> +		break;
+> +	default:
+> +		return -EOPNOTSUPP;
+> +	}
+> +
+> +	offset = FIELD_PREP(IPQ5210_AHB_MMD_MASK, index) |
+> +		 FIELD_PREP(IPQ5210_AHB_REG_MASK, reg & 0xffff);
+> +	if (offset + sizeof(u32) > priv->size)
+> +		return -EINVAL;
 
+Can that happen? Is the window not sized to allow all 65536 addresses
+in MMD31?
+
+> +static int ipq5210_ahb_mdio_parse_phy_addr(struct device *dev,
+> +					   struct ipq5210_ahb_mdio *priv)
+> +{
+> +	unsigned int count = 0;
+> +	int addr = -ENODEV;
+> +
+> +	for_each_available_child_of_node_scoped(dev->of_node, child) {
+> +		addr = of_mdio_parse_addr(dev, child);
+> +		if (addr < 0)
+> +			return addr;
+> +		count++;
+> +	}
+> +
+> +	if (!count)
+> +		return dev_err_probe(dev, -ENODEV, "no PHY node found\n");
+> +
+> +	if (count > 1)
+> +		return dev_err_probe(dev, -EINVAL,
+> +				     "only one PHY node is supported\n");
+> +
+> +	priv->phy_addr = addr;
+
+The binding says only 0 is allowed. There should be a check that addr
+is actually 0. And since only 0 is allowed, you don't need to store it
+in priv.
+
+> +static int ipq5210_ahb_mdio_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct ipq5210_ahb_mdio *priv;
+> +	struct reset_control *rst;
+> +	struct resource *res;
+> +	struct mii_bus *bus;
+> +	struct clk *clk;
+> +	int ret;
+> +
+> +	bus = devm_mdiobus_alloc_size(dev, sizeof(*priv));
+> +	if (!bus)
+> +		return -ENOMEM;
+> +
+> +	priv = bus->priv;
+> +
+> +	priv->base = devm_platform_get_and_ioremap_resource(pdev, 0, &res);
+> +	if (IS_ERR(priv->base))
+> +		return PTR_ERR(priv->base);
+> +
+> +	priv->size = resource_size(res);
+
+You know how big the window should be. So validate it here, return
+-EINVAL if it is not the expected size, and then you can simplify read
+and write.
+
+	Andrew
