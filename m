@@ -1,106 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797051340;
-	b=RAjl4f+rtBB2HYNK+feLtgo2HT7Ljv/bqO6tTXidbzXEBq+Idk8KqReUcLm0V5qp1fVj
-	 hN/0xYp5uxCaOEaAB2trxWjQbyVWVTZNWMAV9fB4md9kSggZzEoJbB82m89hRgnH9qIEk
-	 0qqvj3H3PhPJ5Mfkqua3UdHrBD0HixV0oVJWPX8NU/8q2lm8zjjivPhTmYw3u3ujEs+qK
-	 jzCjfV1RWaUcDvo0EhYOD60++9+6JMqywXLR22TNZypYf5IPvjkggE0FSYB9n5vr8re7n
-	 SjJYqvylFdTgRv/Zuad6/A50SVmgVsRSLar43L6gEBoa7WGKOcj3r1au5jN6Rw8Utzw==
+	t=1797051945;
+	b=U/hOnwpGBSMhNm/CwyNKFxhg8giF+9I5Z2SFMFSe18DqI6cDAmXo5n4Hsi58OBZKP0on
+	 XbU3+vDNHoguQfhpGXs6R+YimnDJYpHEnxVJpe2OzAozNxiiEyO8i3OjN/fFk11s2ZI6l
+	 iIChxXmoF36Ey3Vbacd7Ahp+vJB5A8fSCC50kBBa4D7gunoOEmJ/NfNbQDxMaweAEM/+i
+	 56o3+eMHTX8SqnPbN5yaRyxXINO646WYwcf3AHUmNY6VCUxs4vmjdiqZaID3WXKkhJna4
+	 Opb147OX4Bp8luNzi9crUvPvZo14mZpoy5SK9caGUWeQCIa7iwkGjYfcnZ07WxPQZzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797051340;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=eX+XX0H4yV6RLRxRqUcuSZoLs5y0MUNGObvCKDZvIyc=;
-	b=AIQLKypTxAZU6bvhDL8QUY47VnNXcLwYEj6sJpuTUd+C77jmVjIggEFYe9V7Nj2C6H5g
-	 5g724am/qAVKd1cFJeb/+MCNI6A4HjYM0LfYAKsJ0zqbg+5QSRiXJ1ESGFAoEP0UHHwW6
-	 U1x7hdJbJ4gQOeX5YSshhxuzZ2b+SiKoXhY9mDfM14d2bwj1mTH6qCPXL0mX+PJvwoz0J
-	 rUWCJAtP5C7Ee+k14MO49Zv/Yt5OBOOzE6ephm7Ydi49dBCPPZua0nBO+HfiCkLGZl3T6
-	 tNkhFKWx6ZeXUUMvZ9IBZdPt+7yYzQcrQe2N/OaBzO9yhPFwWtv7uLxrNYxaVcc2VRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797051945;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=HFMQrPtcZPysYnAk4lzZQ/AxnyPD+7U0tPeFfhVb2KE=;
+	b=i1D4w2V6lf8RdTu0+sO0Y4vo3z5PgyEh2wIJT7rKlnpfKDabgx/f0mmM1j+WA8ZLWPsy
+	 tLMqsKVm5ps2TZnww4FP6MYwur5Qcv4jrJg14aQGCJ5tyX8nZUfXwAbMJBNKlvp05HgbO
+	 /8pZwjJ+HhXdVw/IfphLw146zQxPc+k33Pzl41c/FfKtbDBm0Fen140MFptSiQaBpg1dD
+	 1jAbpyh5MMExrWraM/7Sli+Ydrxx/JuUAwvQ3dZtbWGvHIQOp5zyCm0tz5mfgF+jzK+Rf
+	 zxo9YLwQ8K+W4fRpINMm5Cknvg2O1DJ+7f5Wc4sBRlmiB9cyNn95CNTQKgdfMrkohjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yBIuAzyF;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=novasilicon.dev;
+	spf=pass smtp.mailfrom=novasilicon.dev;
+	dkim=pass header.d=novasilicon.dev header.i=@novasilicon.dev header.a=rsa-sha256 header.s=fm3 header.b=K2EHMAJQ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=I6+ANNjr;
+	arc=none smtp.remote-ip=202.12.124.140
+Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 763DA606A33B
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 04:55:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 763DA606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92315606A32D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 05:05:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92315606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=novasilicon.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=novasilicon.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yBIuAzyF
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f02b9c1f6fso8850005ad.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:55:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797051340; x=1797656140; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eX+XX0H4yV6RLRxRqUcuSZoLs5y0MUNGObvCKDZvIyc=;
-        b=yBIuAzyFk3HSdVivWO5xMbQwWSWx4zKDUZLIZpWAwor2JTfRs5Zm4AvaEoKZH260Db
-         aGf7lgdii+MYEqbMaw+G5w9HqFJtVvli0Yn9+EnDgdo3UAiZuEQ4aMuuzndR4PINOeZV
-         SdXxxMvGys/LrYzGwtI57v9/XcSb2qyFWe8Kw7PkFjABenQBbBeXps3T5NCgiduBJnj5
-         bTINm30n9p3UjdECoawD4p2NAJQWBIVxtkNwozi44kYLLOfTC+Xgp/yaFDgwG73qVIq7
-         CQOpzFPiOM/WaEbkNHtpcOpRUrhdhwHwxd74YI6BcFpshNEOC46ehSQT6BVw3zrj315g
-         cWvA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797051340; x=1797656140;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eX+XX0H4yV6RLRxRqUcuSZoLs5y0MUNGObvCKDZvIyc=;
-        b=a6Notxp309gbQZEAXTE7IEuBpdmadQfBHKWeQw/8eYjT/8RHSixlaVoRGPXA+PJ749
-         knVBBA7nXkvVO6h1/TM0lFD33wGUw69hT/Uv6LzHCE7mXM9Dvqa2GIwzsCXj7dQ0A86J
-         aj/4IVvB6DE8ioMsWdIUcYgMNBBGTWZtaadRJ3NlO2Wddnzj266CR63CGrWv4GShi2ML
-         sowZ/CpKt5RdVZIfg+6PaCKozt+mMPa3hMJ4fy9vpl8o0TPzVtTaoD1WfkGOVz+UhcV7
-         070oRDiY7aZ7P6+HpcPAwQvArZyLKCRSrCJAFcH+ICm7u9HG2vEOasvqbUmBkgp/DXTg
-         KdUQ==
-X-Forwarded-Encrypted: i=1; AL+hErGYI8o+LQY4Qi60bBME3psl6cmZU9zYn2RG9kPRCL/jm0yiRQFVnp2gsHOMmR9Wfb56I5qgRb85cLbRvqQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHNY3i64tLZHP5w88iFad0luP481/G9xnEkG3ln6Eg0NeZwbaW0
-	psTmYG7IhmBcu/q/0X/MH2eSJv+s08dBvhC3SVdAJBfR0P03p4VG2WxM
-X-Gm-Gg: AZFdTZesqK2KPFkyfgHz8QPFwwmjJJYErLVQaTz14tbgwtBWlOmDK5dqo4D9rOXoGV2
-	U6dGOfk3ymyu14dECUCE6qJDLVB435uGtf9N033fXL1yz4g/5q3pt2CUC0LYgefjh9HjUA6ficg
-	0tplPP+J/Nraxbm9+Ch+HHhQQrBi0dRMfEJ5fYma5nMbkL69FvVczb8n/c4GHoFID9LjMGNbUl3
-	ANGWxAmCOl1GcapB1FMCMKSPfWVETzl1TT3fSnBqE5IOAS71QUkj0NBZQu8PYgxRB9XHKrpgyMu
-	B3yhsxJ6P49mDJpqB1dbBVk9Q/ybR8bfyKz+81qRTI94AA6mHIwdGLOmnfrODNOZzK9ZfcAp172
-	zdHREc2NDQ11YP7ey6u1CU9W/gtsF+SuaTIRRq1ezQ4U9j1i2QYIIqHTRRGdQcTmlAv6WpqtzzU
-	SUg5/wzG1qblmKQQ6xZG/GJPVVVwPZdFK9ocK9AgTgEdzKnqhSYHAm2Vhh3QD4NwWKoowS+7QyI
-	eLgVqvs+3oFePdE7TN5X4UWrkrbLIqo2Ui7H+ClFSIAngj5j0GOPB9k8cCGfXJ0sH1yiOLIN7N6
-	JwTFepgPXz0I9BZh427RJNYd+yFPbfOjP0O+ZYVQYtdL/jl1Ux28Fjfu2+oAtJptOLhu9Eq1c4C
-	0p5+soPQ/ihyzZVtA25m2RMwGrhvOtk3Bdx0o+Eb4XRwv3r55htjUtiE8HSiaDo43yE0PcySSMM
-	xGJeplAmnY9eK99YFEmIzAZqKwLIVviNm5m19Jbydw8AHjdLvBgM9oPK33xS3+cocuysE5uXwxp
-	Z9P+Ksv
-X-Received: by 2002:a17:903:120c:b0:2f3:fcc0:24e2 with SMTP id d9443c01a7336-2f49a8cc3aamr9638605ad.9.1797051339772;
-        Fri, 11 Dec 2026 20:55:39 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a364dsm31399105ad.49.2026.12.11.20.55.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 20:55:39 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Ryder Lee <ryder.lee@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Kalle Valo <kvalo@kernel.org>,
-	Stanislaw Gruszka <sgruszka@redhat.com>
-Cc: Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH mt76-fixes v3 03/10] wifi: mt76: mt76x02: report TKIP MIC failures
-Date: Fri, 11 Dec 2026 20:55:20 -0800
-Message-ID: <20261212045527.1437149-4-rosenp@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261212045527.1437149-1-rosenp@gmail.com>
-References: <20261212045527.1437149-1-rosenp@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=novasilicon.dev header.i=@novasilicon.dev header.a=rsa-sha256 header.s=fm3 header.b=K2EHMAJQ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=I6+ANNjr
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailflow.stl.internal (Postfix) with ESMTP id 21D421300EBD
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 00:05:44 -0500 (EST)
+Received: from phl-imap-09 ([10.202.2.99])
+  by phl-compute-03.internal (MEProxy); Sat, 12 Dec 2026 00:05:44 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=novasilicon.dev;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=fm3;
+	 t=1797051940; x=1797059140; bh=HFMQrPtcZPysYnAk4lzZQ/AxnyPD+7U0
+	tPeFfhVb2KE=; b=K2EHMAJQx/N/pWr6mEH1FNDVH5luJWoHofFQq2Z/NYIUZrXN
+	o1kZvlL0JEHcyL7TcikeLUWBz2TlT4000zkFo6GlUX2NLGtvYe4WWlHI5GUyFMZC
+	0L+MYNNJFIxZ2XYR8BciHpehDyV8oIfraUXZBLpR5KKEubTN6M3aoQA1nIr+PU7b
+	lqat6rGdxEGX//j1Y3M/yWjn2POHhpSKLqZH8fkhODziRjfA6psGdLHUOwfRi8fh
+	Z9pV/pSkbqm3qua+2A91DOpGTZsE2dS0x/bzJjWPAmD5wvvtqrHxAy7hvIyIL84V
+	Nu7kd0FWCEYaGOT8WBPYO5pByOZn6fPxYz0CIA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797051940; x=
+	1797059140; bh=HFMQrPtcZPysYnAk4lzZQ/AxnyPD+7U0tPeFfhVb2KE=; b=I
+	6+ANNjrf4s1tOWYDLndr9kuLZKUmVdSDFxW/F8aiIAi/ePyAeKYbZP1dWP6VGvTV
+	473OIGHn8yqnb0wqQaiFqaLpCUmEFklYgbn+fXI98HNbuvDqyK7YgW5swgxUEz+1
+	RZjbBMSUIsO+RkzR/anQ6KiYUJqFqpgkjpric0LFRgiX0vfRmdg0jEgPp+3jGtuI
+	uPi4wH5ik9GxnTWtW7qkj1JA86UXpy5YenjdZi7tLVc7KEETj8uATLaETXb5c57D
+	I0Y/sJIm8sMDSGwzVeyybvbO776++EsNZ1FWn+es1jSXzW00isJu/x2M9K7L/IPe
+	zDdALU80b2HPSXmYTy7sw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=novasilicon.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797051940; d=novasilicon.dev;
+	mf=PGpvaG5hdGhhbmNAbm92YXNpbGljb24uZGV2Pg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:GY8Z+w416K7i8fHY1BJlilDegwvXTXebw60RpY3gmg67+UW
+	ICtkbAzY1WcIDg0Jmo1AhHfuQg2nyUuucYs1GPIyNE0eOaItHxW7Yh6d7xqK0j95
+	jBi0Klp1P3bsGU5wntXeOAO0IqvDPE9YH3M32d1mReMSVzhlDpRQr+HhCTK/tIo8
+	Ml5Oyvw9my54rBj1YLatXjtf3Ibpqd0KLQGYRiVPFAwIkfzoqhx/XxOBOZkKj9/l
+	a92uX8bFoQef/S5CsnL1igx/h3601l7MBvWP96ILUTJI2hX77hKANY7VikZbscbs
+	doFvAaiJCn1Ra1GlEtAHbVs6pa35Zsh729fYKRw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:uuyOWHcXqXHqQxIc4JrUsMb19HLsHFT/atxQI8/mLWQ=:o447pasGMKmNUiVCKziC23bi8760fwkFXopmYYTUkpQ=;
+X-ME-Sender: <xms:ItYcawfHQMSRlNNrGWUAghP4mVKXb3MzOnX6gJT_Eu0KKtrdyIDyZA>
+    <xme:ItYca9DbZyraFRIIXEKe7Eb2ridHdeyFHUU3x-GhU1yfRmdiIYdoCViJ83nEKCVdn
+    Dlf5le_ghCVyFm1Whct2Qtcabmg9Jzv7E8VKPbqr2Dgt8j4tXurusdDPQ>
+X-ME-Proxy-Cause: dmFkZTGFbKeUgPXddhtqRR6s4drb/+SWiKxA22B6B9BhFsK9VgK9LEYo7CvFbb4xG9hFNw
+    8JPbdTcuFPpApa3wpuTgNS3anJm27oZwkJZO64/Tn6vSoQ5iR0MeVy/rPz8NiSXS+UCXFw
+    eyCnfibt1rVIEmfggxClPZNvIS39n5qXdbiS2TsFNAi8WP6wMeQg1rLtlCYqjq5HBreN3W
+    /nOPcNJgYRGZx87J9eSygzMRS0dSZ5Q5lNsWK/vxLww/pS+lisgBXwOUjfKjY1TQwEVgU4
+    zwL5VlLzP+8igTQtq2Ut0cPE4MTz2Uqo1BQBVaDxxuepcElZjBKiCyteuAjQMAerqyVuhn
+    UJ98fAZhA6MOi723Z2iN/pJcKicZra/pmg8tdpjll7wJNog0ArqWVDqVNjAs9qodONA5VZ
+    hZr2oHuC2LPYtOPwyAqxteBMyKiZn8jtMPQugtx38UllcnCXPPMOyJNhLV/O88I1osz6us
+    BCxK35LZ98rTTgosoQId7esasboY+7j4daQ+TUh5/Y6JEJtUgUfpIGBDPJ103MBhuOWeKq
+    4iJ5x7rd4LyELsJnHxhB64RwZGGLWNSvads55nBkUrXG96ktfb3dKjNGw3rf/qPFQWHYcJ
+    /YI/wgBEDSm188iRNB3zdyGmSXkwq75lrEBVumNEDCHAKJFghV7BgYmLrn6Q
+X-ME-Proxy: <xmx:ItYcaxucyo5o_FJ8kLTRDbsP4JofAfzVw7_SEIK9X6wQz5sIVOEOvA>
+    <xmx:ItYca3oQoT1eR7BpkESd7QhfU_t_3-a5E9fohaqtueXWFSVXiWsINg>
+    <xmx:ItYca5QYkebokI-K0o6hPOb-SoZyujZkFsGZreZ5Thzdod3K_dkx7g>
+    <xmx:ItYca0Z2FZ6jyqvr-E0Pl3F6KeKiB5Q54ASRsx-RvQfqS4CTW3Vufg>
+    <xmx:JNYca5AMe_zjFSgr4nkQs9prFf-mjp7wxlr1D0C_cEiVG4qtmaWTUhEf>
+Feedback-ID: i6dae4aba:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 823523020081; Sat, 12 Dec 2026 00:05:38 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,124 +115,216 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 12 Dec 2026 00:03:28 -0500
+From: "Johnathan Chan" <johnathanc@novasilicon.dev>
+To: "Tobias Laas" <tobias.laas@posteo.de>,
+ "Laurence Oberman" <loberman@redhat.com>
+Cc: linux-block@vger.kernel.org, linux-ide@vger.kernel.org,
+ iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
+ sashiko-reviews@lists.linux.dev,
+ =?UTF-8?Q?=C5=A0imon_Posp=C3=ADchal?= <70sp@protonmail.com>,
+ "Thorsten Leemhuis" <regressions@leemhuis.info>,
+ "Baolu Lu" <baolu.lu@linux.dev>, "Bart Van Assche" <bvanassche@acm.org>,
+ "Lu Baolu" <baolu.lu@linux.intel.com>, "Jason Gunthorpe" <jgg@ziepe.ca>,
+ "Joerg Roedel" <joro@8bytes.org>, "Damien Le Moal" <dlemoal@kernel.org>,
+ "Jens Axboe" <axboe@kernel.dk>, "David Woodhouse" <dwmw2@infradead.org>,
+ "Will Deacon" <will@kernel.org>, "Niklas Cassel" <cassel@kernel.org>,
+ Aigeus <info@aigeus.net>, regressions@lists.linux.dev
+Message-Id: <7b1e4a81-2273-4f6e-9b9a-4ca2ed1e3605@slotpi09m36>
+In-Reply-To: <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
+References: <5AF52F95-D2CC-4D90-85FD-5EAA3096ADEA@posteo.de>
+ <sashiko-outbox-256317@kernel.org>
+ <E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de>
+ <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
+ <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
+Subject: Re: [PATCH v4] iommu/vt-d: Disable superpages on Haswell when integrated
+ graphics is enabled
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-mt76x02_mac_process_rx() ignores the TKIP MIC error bit of the RX
-descriptor, unlike mt7603, mt7615 and later. Report it with
-RX_FLAG_MMIC_ERROR.
+On Thu, 10 Dec 2026 08:00:14 +0000, Tobias Laas wrote:
+> Since booting with intel_iommu=3Don,sp_off avoids the problem, disable
+> superpages early during boot with a PCI class fixup when a Haswell
+> integrated graphics device is present
 
-That needs two more changes. The ICV and MIC error bits form a two bit
-cipher error code, and with both set it means that no valid key was
-found, not a MIC failure, so report a MIC failure only when the MIC
-error bit is set alone. And since commit e6db67fa871d ("wifi: mt76:
-ignore key disable commands"), mt76x02_set_key() leaves removed keys in
-the hardware, so that frames still queued with them don't go out
-unencrypted. A station's group key then stays in its shared key slot
-after the station leaves the network, and the hardware keeps decrypting
-the broadcast frames of the next network that use the same key index
-with it, even when the new group key is a software one (CCMP-256, GCMP)
-or sits at another index. With a stale TKIP group key, those frames come
-in with the MIC error bit set, and two of them would start TKIP
-countermeasures: the client disconnects and ignores the AP for 60
-seconds, on a network that doesn't use TKIP at all.
+Tested on a Gigabyte Z97X-UD3H (Core i5-4690K, Haswell GT2 iGPU
+8086:0412 enabled, 9 Series AHCI 8086:8c82, WD Blue SA510 SSD, ext4
+on LUKS/LVM) with v7.4-rc6 plus this patch, booted without sp_off.
 
-A station never transmits with a group key other than a WEP key, so
-those can be removed from the hardware without that risk. Clear the
-shared key slot when a station interface's non-WEP group key is removed,
-and clear all shared key slots of an interface when it is removed, so
-that an AP's TKIP group key doesn't stay armed for the next interface
-that gets its index.
+The quirk triggers ("pci 0000:00:02.0: DMAR: Disabling IOMMU
+superpages"). There were no DMAR faults or ATA errors with the fio
+reproducer (30 s, 15 GiB read at 511 MiB/s), a 16 GiB direct write
+in 4 MiB blocks with crc32c verify through ext4/dm-crypt, or a 4 GiB
+dd bs=3D4M conv=3Dfsync. Before, large writes on this machine caused
+fault reason 0x0c on 00:1f.2, WRITE FPDMA QUEUED host bus errors and
+root file system corruption.
 
-With the IV stripped, mac80211 relies on the driver for MIC failures and
-skips its own check that drops frames an AP receives with a group key
-index. Any station that knows the group key could then send unicast
-frames with a group key index and a bad MIC to start countermeasures on
-the AP. The RX descriptor carries the key index, so don't report MIC
-failures for unicast frames with a non-zero key index.
+Tested-by: Johnathan Chan <johnathanc@novasilicon.dev>
 
-On an MT7612U client of a b43 AP, over WPA2 networks with TKIP, CCMP
-pairwise with a TKIP group key, CCMP-256, GCMP, GCMP-256 and CCMP in
-turn on the same interface, no MIC failures were reported, and pings
-went through both ways (TKIP loses a few percent with this b43 AP, with
-or without this change). The shared key mode register held the TKIP
-group key while associated, was cleared on disconnect, and GTK rekeys
-every 8 seconds caused no loss.
+Thanks,
+Johnathan
 
-Fixes: 7bc04215a66b ("mt76: add driver code for MT76x2e")
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
----
- .../net/wireless/mediatek/mt76/mt76x02_mac.c  | 15 ++++++++++++
- .../net/wireless/mediatek/mt76/mt76x02_util.c | 24 +++++++++++++++++++
- 2 files changed, 39 insertions(+)
-
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c b/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c
-index 619b9afd160b..de6c7be49ef1 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c
-@@ -809,6 +809,21 @@ int mt76x02_mac_process_rx(struct mt76x02_dev *dev, struct sk_buff *skb,
- 		status->flag |= RX_FLAG_IV_STRIPPED;
- 	}
- 
-+	/*
-+	 * ICVERR and MICERR form a two bit cipher error code, where both bits
-+	 * set means that no valid key was found, not a MIC failure.
-+	 *
-+	 * A unicast frame with a non-zero key index was encrypted with a
-+	 * group key, which only the AP sends with, and only to group
-+	 * addresses. With the IV stripped, mac80211 can't drop it like it
-+	 * does when it checks the MIC itself, and would start TKIP
-+	 * countermeasures on the MIC failures that any station knowing the
-+	 * group key could send. Don't report those.
-+	 */
-+	if ((rxinfo & (MT_RXINFO_ICVERR | MT_RXINFO_MICERR)) == MT_RXINFO_MICERR &&
-+	    !(unicast && FIELD_GET(MT_RXWI_CTL_KEY_IDX, ctl)))
-+		status->flag |= RX_FLAG_MMIC_ERROR;
-+
- 	/*
- 	 * Frames with a bad FCS only come in with FIF_FCSFAIL, for monitor
- 	 * interfaces. Keep them away from the station and its block ack
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76x02_util.c b/drivers/net/wireless/mediatek/mt76/mt76x02_util.c
-index e5d9d1bc9415..42fd7a94a936 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76x02_util.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt76x02_util.c
-@@ -342,6 +342,16 @@ void mt76x02_remove_interface(struct ieee80211_hw *hw,
- {
- 	struct mt76x02_dev *dev = hw->priv;
- 	struct mt76x02_vif *mvif = (struct mt76x02_vif *)vif->drv_priv;
-+	int i;
-+
-+	/*
-+	 * mt76x02_set_key() leaves removed keys in the hardware. Clear the
-+	 * shared key slots of the interface, or the next interface to get
-+	 * its index keeps decrypting frames with them, even with software
-+	 * crypto, and gets cipher errors for them.
-+	 */
-+	for (i = 0; i < 4; i++)
-+		mt76x02_mac_shared_key_setup(dev, mvif->idx, i, NULL);
- 
- 	dev->mt76.vif_mask &= ~BIT_ULL(mvif->idx);
- 	rcu_assign_pointer(dev->mt76.wcid[mvif->group_wcid.idx], NULL);
-@@ -459,6 +469,20 @@ int mt76x02_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
- 			wcid->sw_iv = false;
- 		}
- 
-+		/*
-+		 * A station only receives with its group keys, so unlike the
-+		 * other keys, they can be removed without frames going out
-+		 * unencrypted. Do that: a stale key left in its slot keeps
-+		 * decrypting the frames of the next network that use the
-+		 * same key index, which then come in with cipher errors.
-+		 * WEP keys are the exception: a station also transmits with
-+		 * them.
-+		 */
-+		if (!msta && vif->type == NL80211_IFTYPE_STATION &&
-+		    key->cipher != WLAN_CIPHER_SUITE_WEP40 &&
-+		    key->cipher != WLAN_CIPHER_SUITE_WEP104)
-+			mt76x02_mac_shared_key_setup(dev, mvif->idx, idx, NULL);
-+
- 		return 0;
- 	}
- 
--- 
-2.56.1
-
+On 2026-12-10T08:00:14Z, Tobias Laas wrote:
+> Intel Haswell client processors have two DMAR units, one for the
+> integrated graphics (dmar0) and one for all other devices (dmar1). Whi=
+le
+> the latter supports superpages, they must be disabled when the integra=
+ted
+> graphics is enabled to avoid DMAR faults. According to section 3.1 of
+> volume 1 of the Intel Haswell client datasheets (328897-010, 328901-006
+> and 329001-007), the BIOS is required to disable superpages in this ca=
+se,
+> but unfortunately some implementations fail to do so.
+>
+> This can result in DMAR faults such as:
+> DMAR: DRHD: handling fault status reg 3
+> DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f.2] fault addr
+> 0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
+>
+> Before v6.13-rc1, the superpage level used was the smallest common
+> denominator across all DMAR units. Since the Haswell graphics DMAR unit
+> reports SLLPS =3D 0, superpages were not used when the integrated grap=
+hics
+> was enabled. In this case, the BIOS exposes two DMAR units; it only
+> exposes one DMAR unit when integrated graphics is disabled.
+>
+> Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+> changed this by determining the supported superpage level independently
+> for each DMAR unit. So the non-graphics DMAR unit can now use superpage
+> mappings even though the graphics DMAR unit does not support them,
+> resulting in the faults described above.
+>
+> Various non-graphics devices can trigger these when intel_iommu=3Don,
+> including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM guest,
+> an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f.2).
+>
+> The issue is more easily triggered with commit 9b8b84879d4a ("block:
+> Increase BLK_DEF_MAX_SECTORS_CAP") 6.17-rc1, which increased the defau=
+lt
+> max_sectors limit from 2560 to 8192. Since a superpage mapping can be =
+used
+> for I/O requests when max_sectors =E2=89=A5 4089, this change uncovers=
+ the problem
+> on my system: the kernel fails to mount the rootfs (XFS) on a SATA SSD
+> connected to the Intel AHCI controller due to DMAR faults.
+>
+> The issue can also be reproduced with the following commands:
+> echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
+>                                                 # v6.17-rc1
+> echo 64 > /proc/sys/vm/nr_hugepages
+> fio --name=3Dsp --filename=3D/dev/sda --direct=3D1 --readonly \
+>     --rw=3Dread --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8 --ioengine=3D=
+libaio \
+>     --runtime=3D30 --time_based
+>
+> Since booting with intel_iommu=3Don,sp_off avoids the problem, disable
+> superpages early during boot with a PCI class fixup when a Haswell
+> integrated graphics device is present (using INTEL_HSW_IDS from
+> include/drm/intel/pciids.h ).
+>
+> The issue appears to be limited to Haswell client processors: earlier
+> Intel Core generations do not support superpages in their IOMMUs, while
+> both DMAR units support superpages starting with Broadwell.
+>
+> Tested on an ASRock H97M Pro4 mainboard (BIOS P2.30) with an Intel Core
+> i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q).
+>
+> Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+> Reported-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> Closes:=20
+> https://lore.kernel.org/20260929151832.80069-1-johnathanc@novasilicon.=
+dev
+> Reported-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
+> Reported-by: Aigeus <info@aigeus.net>
+> Closes:=20
+> https://lore.kernel.org/56ce85d5-e0b9-407c-9a86-708111a8a509@linux.int=
+el.com
+> Reported-by: Tobias Laas <tobias.laas@posteo.de>
+> Closes:=20
+> https://lore.kernel.org/5ad27a97aafbc08a8702d5b90d09cd59@posteo.de
+> Suggested-by: Bart Van Assche <bvanassche@acm.org>
+> Suggested-by: Laurence Oberman <loberman@redhat.com>
+> Link: https://askubuntu.com/q/1565093
+> Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D220693
+> Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D221545
+> Link: https://bugs.debian.org/1112627
+> Link: https://github.com/omacom/omarchy/issues/12550
+> Assisted-by: LLM
+> Signed-off-by: Tobias Laas <tobias.laas@posteo.de>
+> Co-developed-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> Signed-off-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> Co-developed-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
+> Signed-off-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
+> Reviewed-by: Laurence Oberman <loberman@redhat.com>
+> Cc: stable@vger.kernel.org
+> ---
+> Changes in v4:
+> - Resending because my email client broke the lines incorrectly
+> Changes in v3:
+> - Minor update of the loop to only call risky_device when there is a=20
+> match
+>   to avoid warnings for devices where the quirk does not apply
+>   (identified by Sashiko AI review)
+> Changes in v2:
+> - Fixed a logical error in the description identified by Sashiko AI=20
+> review
+> - Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
+>   DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
+>   include/drm/intel/pciids.h as suggested by Sashiko AI review
+> ---
+>  drivers/iommu/intel/iommu.c | 29 +++++++++++++++++++++++++++++
+>  1 file changed, 29 insertions(+)
+>
+> diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+> index 5a2e705a2f2e..4121656cb269 100644
+> --- a/drivers/iommu/intel/iommu.c
+> +++ b/drivers/iommu/intel/iommu.c
+> @@ -23,6 +23,7 @@
+>  #include <linux/syscore_ops.h>
+>  #include <linux/tboot.h>
+>  #include <uapi/linux/iommufd.h>
+> +#include <drm/intel/pciids.h>
+>
+>  #include "iommu.h"
+>  #include "../dma-iommu.h"
+> @@ -4143,6 +4144,34 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL,=20
+> 0x2e30, quirk_iommu_rwbf);
+>  DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40,=20
+> quirk_iommu_rwbf);
+>  DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90,=20
+> quirk_iommu_rwbf);
+>
+> +#define INTEL_DEV_ID(_id, ...) (_id)
+> +static const unsigned short intel_haswell_igfx_dev_ids[] =3D {
+> +	INTEL_HSW_IDS(INTEL_DEV_ID)
+> +};
+> +
+> +static void quirk_iommu_no_superpage(struct pci_dev *dev)
+> +{
+> +	int i;
+> +	/*
+> +	 * Haswell requires superpages to be disabled when integrated
+> +	 * graphics is enabled
+> +	 */
+> +	for (i =3D 0; (i < ARRAY_SIZE(intel_haswell_igfx_dev_ids))
+> +		    && (intel_iommu_superpage !=3D 0); i++) {
+> +		if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
+> +			if (risky_device(dev))
+> +				return;
+> +
+> +			pci_info(dev, "Disabling IOMMU superpages\n");
+> +			intel_iommu_superpage =3D 0;
+> +			break;
+> +		}
+> +	}
+> +}
+> +
+> +DECLARE_PCI_FIXUP_CLASS_HEADER(PCI_VENDOR_ID_INTEL,
+> +	PCI_ANY_ID, PCI_BASE_CLASS_DISPLAY, 16, quirk_iommu_no_superpage);
+> +
+>  #define GGC 0x52
+>  #define GGC_MEMORY_SIZE_MASK	(0xf << 8)
+>  #define GGC_MEMORY_SIZE_NONE	(0x0 << 8)
+> --=20
+> 2.47.3
+>
