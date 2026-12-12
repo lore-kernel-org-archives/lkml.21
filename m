@@ -1,98 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797067380;
-	b=5jZRoJhziF9vsKI0py/KEHlnABQPCQIODorc9Iy9cRPO/K4My2yItVRPfbAqNLQwrSQ/
-	 UleoNMo5lNI8qzSzBjn3NHJE+N2Ab9CDe1nydHqE0F+pxbxWG9HeSRgcDvH6reBUT8w1b
-	 G/t6LJE+nhszabIvLha9QIlB56GxVrU7hRwnbjBIGtKSW3PfNzD+KCuBTrb4MLlaceu8H
-	 SVmil0RLc6I3ut+em2LDPQPQelD1EMm8OT2coLtOJeMpq5xqzH5L4uyfHNrucqgpHl16D
-	 rPePRur7GeZXP5NvSgKnMxMsmDaY0SRGTG/DIPYq6n6C529oiTvHgxoiVEt7wuhMvRg==
+	t=1797067526;
+	b=JjMus9k2dLiPFRxqCRyplvT8IwsyRwDWyLg73EPWlGHWl+Q6Dcaf+9vYFO50ISpHy4W5
+	 X44CTohke2pzTFnPvH3m8ZLFDWj4NjWlKE1S9NFi/9o0y1XTCiCguWVbs41oyz40DEDn1
+	 fF+0w5AJQbniBVWUUTXpSVi3ZsDdagiO9nyabV01xaIMswRSIzSf0B1GOYyodw28cFsF9
+	 jF+j8y2GIprk8AuBvZyrHQSiYrnp3DpNz9ZCJy7SoJL4w5EpUNy1ImdTIahvgbuAlvx/2
+	 vf2LjHzkGtqIPIGKsTCW7tVzVBh/6VRwDFlkDnAjWLvLpg8JrKhCpdNAVVxCnhlIcbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067380;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=CD+kZZCc+eP8ujGkLr6nNB64bUZ5XpnIFSjTX5M1ioc=;
-	b=wkyHACOBGZ2JQGxrAK02nlHQzNr0041Hu6AWJj0KGuPkauAsSM8Ny5FLwH3T0Q/nT4/e
-	 Y+wkQW2QCgPE7gEaK9Mj44D1XEw5OW8gGgPt759dxgvcvTbDBRGDbjCf1txckGP9DkiTe
-	 XNF3QW03gIs/xe3DLipnWYPs6hkwegk6LeSzV9E6nM8J3k+g5Xz7ymYBVCYtaezgfLf5I
-	 VOGZiKIzIWYhnoIQ3VH5qhKzjKYEDGSWbr+MyV0QSWp++k2+6rZC/NHAbLE3kRZqIyrWM
-	 vJC9zQqNjK9yRpyKuPLs9jAjfgDrjCcNPWqCuGSyaSr663W+eYAThNN8xTJCJfJcTJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067526;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2QleGG80QCCDzEmI2rLAlbs3el+GxtsEsDE6pcet8mE=;
+	b=5D7wNAp78KO46P8ZmFV/1qu//ETpRXhDFy/nYVk04Hf99W3DU20t6FXyenbX10qMcUSV
+	 0qpQYUJN/oqeFB/+jQ8mEomB++Q2FvXConzp8e57CHGWYJIpKWffjUDhGRMJsbSP4K6bG
+	 UoDgWqYeaVTvvuSizkD/eYA0N483upI5DbMUjKZA4fukxJn4pdlwVjsf1jolRfKsL1EB4
+	 lN5V2FQo6Vx8/BPFFVYl6orBV5kt8OnaPw2dS7hWJyEQmQ+5l5Ln6IudQP/G+rjitkevm
+	 TKRjtUuSDO54kssM3AM2GqKpt+Sam3cA19iKWSRpbkJZFkf72hNqpexn7BrhYOqbjAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QbRHgwhk;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=EfnVxuQ5;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=TBhoh1KH;
+	arc=none smtp.remote-ip=125.209.209.46
+Received: from cvsmtppost102.wmail.worksmobile.com (cvsmtppost102.wmail.worksmobile.com [125.209.209.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08E8C606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:22:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08E8C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 365CD606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:25:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 365CD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QbRHgwhk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797067380;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=CD+kZZCc+eP8ujGkLr6nNB64bUZ5XpnIFSjTX5M1ioc=;
-	b=QbRHgwhksYSnZHajxFpDyQoBVaHLoEMj/fbF4/6nmudhpGI8pXYBD9lrU+NhZuwBs0amZn
-	tFEllKaeiOjLzNLZbC0yj/Rh0VVzNyuZAZLsDgr3AdMg2RsmmD/1RP8RZjxMg+U9iJh/1k
-	FvYcOnMk3UvQuLh/jxfO29y3cpr54Bg=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-567-8POl7a-ROUO-Srjv7WyBjA-1; Sat,
- 12 Dec 2026 09:22:55 +0000
-X-MC-Unique: 8POl7a-ROUO-Srjv7WyBjA-1
-X-Mimecast-MFC-AGG-ID: 8POl7a-ROUO-Srjv7WyBjA_1797067372
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A7ED7195608F;
-	Sat, 12 Dec 2026 09:22:51 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id B3AFE1956086;
-	Sat, 12 Dec 2026 09:22:44 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: David Woodhouse <dwmw2@infradead.org>
-Cc: kvm@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=EfnVxuQ5;
+	dkim=pass (2048-bit key, unprotected) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=TBhoh1KH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1797067522;
+	bh=07qH6TY4641cxG/ZXWwCmhd89A7EhXkqkETY6pHx5Fc=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=EfnVxuQ5kaIWG3slY/W0b9WctjS5BcAToKqR4f+riFtQ89iM2gWKw4Zwt0knvgReL
+	 UNpZM9osC2+4WmYF4fT1xv6JpBMRtNX1n4ZIiSDR+q+G+ajo6FRhrpBW1LnE0EvR0U
+	 UnSJbGx0PYXVdcm8RC6qlUFf6zOow7uhqCHR7tOit7cavH0VZBmRRHae4Gg3nx7EfI
+	 7v2lPzLY67m58DNvSdV+Nj5pODQ7TaU5qNkStoO8cWWp4Om4R18rLxMoCFZ8lf7Kyb
+	 yzlXJ1xqhqGN6gP/sCxG/lrewGhxbXPfdfR6fmxmMKIZBK0W2AK/eVOknp4LhnYHr1
+	 7cPYejQnzaWYA==
+Received: from kr1-hmac-real-7 ([10.174.201.129])
+  by cvsmtppost102.wmail.worksmobile.com with ESMTP id 9cbs6Py6TWuM6x5w1DAgng
+  for <linux-kernel@vger.kernel.org>;
+  Sat, 12 Dec 2026 09:25:22 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1797067522; bh=07qH6TY4641cxG/ZXWwCmhd89A7EhXkqkETY6pHx5Fc=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=TBhoh1KHsRSj01Gq4HrlcWiER6tf4SZVR7tqluUoJRMTnTpaPqmxVeSnoT53jU8xC
+	 l7bL/6a4Xjo70466VHyFBy3S7GNN/7LDSzZKXetYR8mzWUYwq31kVE8LM0OT2xlhGK
+	 ZcSR/+Hs/l1l39np+ozi+0BPtz7ZobohmMDATHZUO7zwDCvG3gO0oFLj82Z0DIFHOT
+	 8NGLRFJ9J6Q9z5UaUjSCAe8b37BsJQSxzOl+9eX2hwJyiVhZiyWH/ijRsC9FMe1uYo
+	 VJemVRHBM5oX0z9jb8+QFCY0u8u2fTzwe8fuyY5bJrzlEyJGi8R4ILLXvtRYxdTPRG
+	 jaV3yKcmY1mFg==
+X-Session-ID: CuQX8-HnSyu98iXdxX+xEA
+X-Works-Send-Opt: w/nXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAkYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: swnqKAblFqJZ+HmZKou9+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp103.wmail.worksmobile.com with ESMTP id CuQX8-HnSyu98iXdxX+xEA
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Sat, 12 Dec 2026 09:25:22 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	xen-devel@lists.xenproject.org,
-	x86@kernel.org,
-	Sean Christopherson <seanjc@google.com>,
-	Paul Durrant <paul@xen.org>,
-	Vitaly Kuznetsov <vkuznets@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Juergen Gross <jgross@suse.com>,
-	Boris Ostrovsky <boris.ostrovsky@oracle.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Sascha Bischoff <Sascha.Bischoff@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Jack Allister <jalliste@amazon.com>,
-	Dongli Zhang <dongli.zhang@oracle.com>,
-	joe.jin@oracle.com,
-	David Woodhouse <dwmw@amazon.co.uk>
-Subject: Re: [PATCH v13 02/26] KVM: x86: Kill last_tsc_{nsec,write,offset} fields
-Date: Sat, 12 Dec 2026 10:22:43 +0100
-Message-ID: <20261212092243.1348055-1-pbonzini@redhat.com>
-In-Reply-To: <20261111180922.4177927-3-dwmw2@infradead.org>
-References: <20261111180922.4177927-1-dwmw2@infradead.org> <20261111180922.4177927-3-dwmw2@infradead.org>
+	linux-trace-kernel@vger.kernel.org
+Subject: [PATCH] tracing: Fix double free of event probe data on registration failure
+Date: Sat, 12 Dec 2026 18:25:21 +0900
+Message-ID: <179703903735.1977124.4627732198425535429@skku.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,35 +88,81 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
->  	}
->  
->  	offset = kvm_compute_l1_tsc_offset(vcpu, host_tsc, data);
-> -	elapsed = ns - kvm->arch.last_tsc_nsec;
-> +	elapsed = ns - kvm->arch.cur_tsc_nsec;
+event_enable_func() hands a newly allocated event_probe_data to
+register_ftrace_function_probe(), and event_enable_init() takes a
+reference on it for each function it maps. If the update of the probe's
+filter hash then fails, register_ftrace_function_probe() calls the free
+callback for those functions. Dropping the last reference in
+free_probe_data() removes the soft mode, puts the event reference and
+frees the data, and the error path of event_enable_func() then does all
+three a second time.
 
-This patch would then be partially undoing the change in the previous one,
-but by moving here
+Let event_enable_func() hold its own reference on the data while the
+probe is registered and drop it once the registration succeeds. A failed
+registration can then no longer release the data, and the error path
+releases it once.
 
-	u64 tsc_elapsed = nsec_to_cycles(vcpu, ns - kvm->arch.cur_tsc_nsec);
-	u64 tsc_exp = kvm->arch.cur_tsc_write + tsc_elapsed;
+Fixes: 8d70725e452c ("ftrace: If the hash for a probe fails to update then free what was initialized")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
 
-you share code between the "detect synchronization" and "synchronize"
-branches which all but makes sense.  And...
+register_ftrace_function_probe() fails at that point when an allocation
+in ftrace_hash_move_and_update_ops() fails. The reproducer forces this
+with failslab fail-nth while writing
+"schedule:enable_event:sched:sched_switch" to set_ftrace_filter, which
+needs root in the initial namespace. The decoded report is:
 
-> -		 * If synchronizing, advance the reference point to "now"
-> -		 * so the matching window slides forward with each vCPU.
-> -		 * Extrapolate from the generation's own origin: 'elapsed'
-> -		 * is measured from the most recent write, which lies on
-> -		 * the generation's line only for the first matched write.
-> +		 * If synchronizing, extrapolate the generation's value to
-> +		 * "now": the matching window slides forward with wall time,
-> +		 * anchored on the generation's origin alone (a matched
-> +		 * write no longer updates any stored reference point).
+  BUG: KASAN: double-free in event_enable_func
+  event_enable_func (kernel/trace/trace_events.c:4672)
+  ftrace_process_regex.isra.0 (kernel/trace/ftrace.c:5857)
+  ftrace_regex_write.part.0.isra.0 (kernel/trace/ftrace.c:5892)
+  vfs_write (fs/read_write.c:665)
+  ksys_write (fs/read_write.c:719)
 
-... this comment does not need changes compared to the wording I gave
-in the previous review.
+  Freed by task 117:
+  kfree (mm/slub.c:6930)
+  free_probe_data (kernel/trace/trace_events.c:4527)
+  register_ftrace_function_probe (kernel/trace/ftrace.c:5643)
+  event_enable_func (kernel/trace/trace_events.c:4661)
+  ftrace_process_regex.isra.0 (kernel/trace/ftrace.c:5857)
 
-Paolo
+The second __ftrace_event_enable_disable(file, 0, 1) on the error path
+then also hits the WARN_ON_ONCE(!trace_buffered_event_ref) in
+trace_buffered_event_disable().
+
+Tested on trace/for-next 7765e45cb979. A reproducer is available on
+request.
+
+ kernel/trace/trace_events.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
+index 0d4195b43208..4e933420d426 100644
+--- a/kernel/trace/trace_events.c
++++ b/kernel/trace/trace_events.c
+@@ -4657,6 +4657,7 @@ event_enable_func(struct trace_array *tr, struct ftrace_hash *hash,
+ 	data->enable = enable;
+ 	data->count = count;
+ 	data->file = file;
++	data->ref = 1;
+ 
+ 	ret = register_ftrace_function_probe(glob, tr, ops, data);
+ 	/*
+@@ -4666,8 +4667,10 @@ event_enable_func(struct trace_array *tr, struct ftrace_hash *hash,
+ 	 */
+ 
+ 	/* Just return zero, not the number of enabled functions */
+-	if (ret > 0)
++	if (ret > 0) {
++		data->ref--;
+ 		return 0;
++	}
+ 
+ 	kfree(data);
+ 
+-- 
+2.43.0
 
