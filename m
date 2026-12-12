@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797036802;
-	b=NYZaOb5sZ02s+hMtKJk+EqI9IHuUS8CLmyh4u5mrbw7jNpYlzeTbl5OCtbb21KPo0tW9
-	 H8jF64WUSni08Tbtv8DzbvWG9VhTxtgH+xsg+jnppfycgnR2oqNapwRZBP7kRPNOO3OlD
-	 5dYjyul27eSRJH8RFSwRVNi8/mLnBM0C+9PT0GGxtVL29bH0iTgCzcx2JSWbtmSOghhGo
-	 q41lfdAjTT4IsVHjyP87dsKeGiM9I0Oz6kFPKSbdY6tXu3wRYdkq1uGy7EftTISp7227C
-	 EAZQfROlbBstzK5e9iwE8CNNut+ANmeAsQGqAv1gJ42m3f2PVcYFAOzdoZkLENjyglg==
+	t=1797036926;
+	b=mFXobXwjk4IdDCHpFpvVE4TIbgqGsYs9WsAH4Dq57/4ypUoxykv43BlAkc1wciCEiXlg
+	 mYXYHX+j9x2GTsn6JB9lqlc34D7yqpvka8DGvy/CwsXHEJbShqtfZmsjtPidZG24TovGw
+	 xMy154B6DMw0nYhBXHu6mYPunnFe8GjewdxO93Qcwcf1+oEfu0taoLqbnJMj+vhZ2K/pU
+	 b/qxJgQziN+yIUrAgZ+xaiSR2mgdHOyNw7cyNKJpu4yAfK4acO3e4Fz9R+Tboe8FQMif6
+	 SbX+RF9LhTuAD3Gj0t4YWOdKdnzivLyQH7XqiVsPqTfoOHk3lSRVI+seLi1lxegXtFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797036802;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ZFnxYYapFafD4hWfWlqh3HuiRMJRTZ407Q/kSjsR5xQ=;
-	b=MIxS+qJeuNxAuEbHn+KdQbbJTIHHafoO7zlPQ1MMALIpYReGa+cWppmpYl6bNRZ3QgLD
-	 P/SYcrnAc4GGwHX/szsWTfKzDiEoReU/skeSK49+NnbfpHwf6zzCJ5tkyQkemvnkBZqWA
-	 wORuZQdq8r13DpiOCvEWNri2dGTvJ5GlS0Dw81/AC6QylGwkTicOvfZW16cCOsk5tvZV/
-	 XWYNnQLlyAWyFi7WWymodJuCb8ZeG9jLxm9pM0DD1kel689pm6Vhy71XnyhQHfJM0OrDx
-	 /Ll76Ow4garerMzfMCR/B6aT/zaUQ762AzCGT88u5bqJjzqhbsNIFl2ZGHIapw0SUQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797036926;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=yWkgHIUPCfL3uwrVpIKdMkrV3ndYe2tSALQo7UB0UCU=;
+	b=py7WqQqh4J61DVv2M9+zUGk3eYuSfZ+cpM+3FUy3sWnbzPvmZ3CiTF8Ydl7qG6MNb6f5
+	 r4h3pq55bJOhJ/ZJyl2aEwJYi2KBl7NsbStqeNh2nasO3mL9bpjAAuz+RqVg0q24fdJp+
+	 rDzd7ijCU+r6M25hII7JTTDeBnBk6xZ6ziWhEpQNVt13KjtTdt4pNCoH6uZSgKWIR/a34
+	 SDd3Grj/WRn5A/8em54B19B3q3gLwlFC2EOiXYH266DL0t1Ry1+h4cAuOxBpK0mKuX9sz
+	 o9o/yUXuFy9FMhTNQfiQFSysXoiN1O9qDFT/JJz98Vht3q1unR43MhB1U9NaeEbFNMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OM7cNE5U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7Y9zNS6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26B45606A31A;
-	Sat, 12 Dec 2026 00:53:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B97BC606A31A;
+	Sat, 12 Dec 2026 00:55:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OM7cNE5U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2DC11F01562;
-	Sat, 12 Dec 2026 00:53:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7Y9zNS6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 135E51F00936;
+	Sat, 12 Dec 2026 00:55:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797036801;
-	bh=ZFnxYYapFafD4hWfWlqh3HuiRMJRTZ407Q/kSjsR5xQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=OM7cNE5UXK6veId0NphHvPNGHrgDmM8mn+Hippl5Zr7YYVPyXDUOAgh9gVTcqoeXG
-	 YBCZ/zNUtInMVQr7qgLGRLf7QRppqNxRenK7jDFWqEYuIuTuhcPRljarXJEpqpwABF
-	 ayBsoJoy9XghAVZjq12mqzB+d5788mBzJqsFNXh2EgCV701i33//RXiawuGux5GWW2
-	 MAps5pZwYTIhKO55CuQ2LCvfanj2csFfEVp0WjXsJRUybl4IhiVT7EaZdfSO8hMGVA
-	 Kz79TkTWwcdMzltdVt1TGh6eGhZ67nsYlGu22lN/wH8nA5vNRlBoVYXwJeT/jrLFys
-	 VhIW61lmXIKgQ==
-Date: Sat, 12 Dec 2026 00:53:15 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Cc: dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] iio: light: tsl2583: load the defaults before
- registering
-Message-ID: <20261212005315.5a60e8f6@jic23-hlaptop>
-In-Reply-To: <20261211202731.72090-1-ayushkumar2.0ds@gmail.com>
-References: <20261211202731.72090-1-ayushkumar2.0ds@gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1797036926;
+	bh=yWkgHIUPCfL3uwrVpIKdMkrV3ndYe2tSALQo7UB0UCU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=E7Y9zNS6cdIXXsvAY7mKzUzWaDafBMDhG8vb2JBVnUpRVHMryTyomTC+dzCV/+EwT
+	 OeWLMrxBranDE4d5ebGb6WN2By8ZtcLSkhdP5L1xeQXSQAZuvIvCxcxj3AWeVBNqXe
+	 WZHhmGvwkOshYVF0+IQjlRIVzILfqnIygE6R8Lw4jd6RpADBN5d/pvkiQzTiIa7NUF
+	 7tB72/iRPN4UrrFb/oY/DFyGoCzLO3o7wqf/I/2fa+VXGjBo54Amzcgk9QMVdWtt7q
+	 vtgBZx6GMLe+N+08pm0iiUtxY0hxDZwkmfiPnKNfmXvxCJkSUZi4nwcxhVXD/AbfLj
+	 RdkeyEhuzFuLA==
+Message-ID: <sashiko-outbox-264828@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] KVM: arm64: gic-v5: Don't make the vPE resident
+ while in WFI
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jia He" <justin.he@arm.com>
+Cc: kvmarm@lists.linux.dev, linux-rt-devel@lists.linux.dev, "Oliver Upton" <oupton@kernel.org>, "Marc
+ Zyngier" <maz@kernel.org>, linux-kernel@vger.kernel.org
+In-Reply-To: <20261212004250.1405546-3-justin.he@arm.com>
+References: <20261212004250.1405546-1-justin.he@arm.com>
+ <20261212004250.1405546-3-justin.he@arm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,72 +62,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Date: Sat, 12 Dec 2026 00:55:25 +0000
 
-On Sat, 12 Dec 2026 01:57:30 +0530
-Ayush Kumar <ayushkumar2.0ds@gmail.com> wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] KVM: arm64: gic-v5: vgic_v5_load() IN_WFI skip breaks IRSEN
+  doorbell reload
+--
 
-> tsl2583_probe() enables runtime PM and registers the IIO device before
-> it loads the default settings. Registering the device resumes its
-> parent, the I2C client, so the chip is first powered on with the
-> zeroed settings: tsl2583_chip_init_and_power_on() writes an ALS timing
-> of 0xff (a 2.7 ms integration) where the default of 100 ms is 0xdb.
-> Userspace can also read and write the settings in that window.
-> 
-> Load the defaults before enabling runtime PM and registering the
-> device.
-> 
-> Found by comparing the driver's bus traffic at probe with the settings
-> it reports.
-> 
-> Tested on Linux 6.8 with the driver bound to a simulated chip, with and
-> without the fix; not tested on hardware.
-> 
-> The patch was written with the help of an AI coding assistant (Claude),
-> which also found the bug with a test harness that runs the driver's
-> own source against simulated chips.
+commit 5be4e3a8d68efb43a9279c69e825d270f6d43cb6
+Author: Jia He <justin.he@arm.com>
 
-This one looks good to me.  
+KVM: arm64: gic-v5: Don't make the vPE resident while in WFI
 
-Move the testing and AI stuff below the ---
+This commit updates vgic_v5_load() to return early when IN_WFI is set,
+keeping the vPE non-resident across schedule-ins while a vCPU is halted in
+WFI.
 
-Useful info for now to understand a bit about how you found it etc, but
-not useful in the git log long term.#
+> diff --git a/arch/arm64/kvm/vgic/vgic-v5.c b/arch/arm64/kvm/vgic/vgic-v5.c
+> index 91810fbd99afa..e27467b41c47e 100644
+> --- a/arch/arm64/kvm/vgic/vgic-v5.c
+> +++ b/arch/arm64/kvm/vgic/vgic-v5.c
+> @@ -1171,13 +1171,8 @@ void vgic_v5_load(struct kvm_vcpu *vcpu)
+>  	u16 vm =3D vgic_v5_vm_id(vcpu->kvm);
+>  	u16 vpe =3D vgic_v5_vpe_id(vcpu);
+> =20
+> -	/*
+> -	 * On the WFI path, vgic_load is called a second time. The first is when
+> -	 * scheduling in the vcpu thread again, and the second is when leaving
+> -	 * WFI. Skip the second instance as it serves no purpose and just
+> -	 * restores the same state again.
+> -	 */
+> -	if (cpu_if->gicv5_vpe.resident)
+> +	/* Preserve any doorbell request across schedule-ins during WFI. */
+> +	if (cpu_if->gicv5_vpe.resident || vcpu_get_flag(vcpu, IN_WFI))
+>  		return;
+> =20
+>  	kvm_call_hyp(__vgic_v5_restore_vmcr_apr, cpu_if);
 
-Thanks,
-Jonathan
+[Severity: Medium]
+Does skipping vgic_v5_load() while IN_WFI is set prevent a blocked vCPU from
+updating its doorbell state when GICV5_IRS_CR0.IRSEN changes?
 
+Unlike vgic_v4_put(), vgic_v5_put() only requests a doorbell when
+vgic.enabled is true.  When another vCPU enables the IRS,
+vgic_v5_mmio_write_irs_misc() raises KVM_REQ_RELOAD_GICv5 without
+KVM_REQ_UNBLOCK, waking the vCPU without exiting kvm_vcpu_check_block():
 
-> 
-> Fixes: 371894f5d1a0 ("iio: tsl2583: add runtime power management support")
-> Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-> ---
->  drivers/iio/light/tsl2583.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/iio/light/tsl2583.c b/drivers/iio/light/tsl2583.c
-> index 2d041b753..564d75ff2 100644
-> --- a/drivers/iio/light/tsl2583.c
-> +++ b/drivers/iio/light/tsl2583.c
-> @@ -841,6 +841,9 @@ static int tsl2583_probe(struct i2c_client *clientp)
->  	indio_dev->modes = INDIO_DIRECT_MODE;
->  	indio_dev->name = chip->client->name;
->  
-> +	/* Load up the V2 defaults (these are hard coded defaults for now) */
-> +	tsl2583_defaults(chip);
-> +
->  	pm_runtime_enable(&clientp->dev);
->  	pm_runtime_set_autosuspend_delay(&clientp->dev,
->  					 TSL2583_POWER_OFF_DELAY_MS);
-> @@ -853,9 +856,6 @@ static int tsl2583_probe(struct i2c_client *clientp)
->  		return ret;
->  	}
->  
-> -	/* Load up the V2 defaults (these are hard coded defaults for now) */
-> -	tsl2583_defaults(chip);
-> -
->  	dev_info(&clientp->dev, "Light sensor found.\n");
->  
->  	return 0;
+vCPU0                                  vCPU1
+kvm_vcpu_wfi() (vgic.enabled =3D=3D false)
+  vgic_v5_put() -> resident =3D false,
+                   no doorbell
+  kvm_vcpu_halt() -> schedule()
+                                       vgic_v5_mmio_write_irs_misc()
+                                         vgic.enabled =3D true
+                                         kvm_make_all_cpus_request(
+                                           KVM_REQ_RELOAD_GICv5)
+  kvm_sched_in() -> vgic_v5_load()
+    IN_WFI set -> returns early
+  kvm_vcpu_check_block() -> returns 0
+  schedule()
+    kvm_sched_out() -> vgic_v5_put()
+      !resident -> returns early       <-- doorbell never requested
 
+Because KVM_REQ_RELOAD_GICv5 is only handled in check_vcpu_requests() after
+kvm_vcpu_wfi() returns, vCPU0 goes back to sleep with no doorbell requested.
+Subsequent SPIs or LPIs then fail to wake it from WFI because
+vgic_v5_spi_queue_irq_unlock() relies on the hardware doorbell.
+
+On the reverse 1 -> 0 IRSEN transition, an already-armed doorbell is never
+cleared, letting db_handler() and kvm_vgic_vcpu_pending_irq() spuriously
+wake the vCPU while the IRS is disabled.
+
+Raising KVM_REQ_UNBLOCK alongside KVM_REQ_RELOAD_GICv5 on IRSEN transitions
+would allow blocked vCPUs to exit kvm_vcpu_halt() and process the reload.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212004250.1405=
+546-1-justin.he@arm.com?part=3D2
