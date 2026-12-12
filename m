@@ -1,102 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797080363;
-	b=v7RX7kuZrspb32gZK6ivUOuWjueW1R+x4FKeQlb7ztVc2t0mJPIeh7qF7Yome7jNjKYk
-	 RsLgI4lSRYyHHRQ2s/KI8eYDtj4A5NlyRHgptt8JctObN3XL0V0w1tW/SlR389dNLH2TX
-	 XEZiNKKYDfOfb5QPO/BaeKV46mwfvNUxdOlNly5DaUL+QjuDlWOBtl10qC6yWpXyMFUpS
-	 66q5vRCA5tsvpc2vpkPSzoNn/KmfdCSkg3xzoRx/HLamsBN1csgF7conzg1W0mhicq8U9
-	 lSx4ambeNjHsD0425vdCrpP3aVVnRJJmJivVBaVGcyEIH0xVKhw1VccQjI3RYcBNx6A==
+	t=1797080422;
+	b=MshDTAAjHpYObBgngPiT1YxTBuTG7dRDE8o38vg96n6c8C0o1lGtpV807QcW7TF4BJI2
+	 5wKecRYS2lvzt6uCdo2GPviauIRUXb+Fk/ZI6zOV6lullV/ZRGmD33Jpb6aHOXU+t4oUd
+	 O8OcZXBakt5lLbEegn2coD2/NSkZKtIMDC3++PyOUoqLm4IuH5m7FSyqNUa5X15hKj/52
+	 HDM2Bug9CKV0RHhIXbQVbarVnVXPSUz+jGv+oxcSXXSnc5315PK9hEcBWQJHBWPfb2Ffw
+	 IxO0F5mGNbLYMo+c+q7NJUWuaNzwHVZZTwrmqCXU6d5KX061mbe6G1i1nZUclWN2Ffg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797080363;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=YWpGUJnSqv1jaz3O6UnYWUoYtnagVVg7Fpj4tVQpy48=;
-	b=PvTL/XRaVBirZ7GhfgdETBroA/C/Yn9I13mUbnANDWmE3HRvtvZhvxZFvFrO3AYVoxpe
-	 ERYsTLpubbf4ykUu3Gpzp7D/rPwXAFpDk/vP+BHUo9CMd1lgPRxop8lEPQmo4eNXybu57
-	 mnbG/Ffv0mHDOfnck/FDUvnLY5arcL3PhrQGQTPvJyMB15l4bSAaUVQFErYBm3eVZloXZ
-	 S6slwnX6dkLJ5PoE6nYWTQ5TkvyHMJIEl42rHwz8EAml7yySxlN5dnti/LSK1hJ9Sxha7
-	 b+wh74T3i9noHObqx0hk9ZrLFmhFYxCWW5G+n8NhnVhZd9v5rfJFYwkR5RBq9lMfCiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797080422;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=J0UhcE6kpFwwn/ThoRXNTlvIq2OaEuaWba4d3vd6P1M=;
+	b=FbIyFO7TPMx9Ekj1PSDkv/vW2RB4RypdA4WrC059Eb3vhRorUr9Bj/J3W9FIp/Z6vU4W
+	 IMnIIQVEuHtpYyG32z7eoCtHFlu6YgoEKXf2QotSSX8y0m+p8pBfmQIghiiRGcei7hhNH
+	 Csa4BoT0+EmmKbwI7yrW7Nx/SYglZLwvNlscNSIcZX0EuHFu0ZCz2VgT4I3EGwdZanP4y
+	 y3QnpCxr3+tFUILj3rpxeD3o9CP/qXqZf3Pakj/RsDBnBVJ4+d9qlLHRMA+JHGUK5FjdC
+	 qxzw9gewE2jToIABaXlxpf1QkUEZXWlJlP1r80BTT9NOoVbuW9VOHtVZRYBAYfyS6ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rNTawLsp;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHrTNxSO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 859AE606A325
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 12:59:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 859AE606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45B45606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 13:00:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rNTawLsp
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so9539695e9.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 04:59:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797080362; x=1797685162; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YWpGUJnSqv1jaz3O6UnYWUoYtnagVVg7Fpj4tVQpy48=;
-        b=rNTawLspwh4/QyMLSZR08iuMBD0hC7TYHF6Qdz/t9Va3RyYHqSQyRQVqU/BBkrgbGP
-         JWel4GlgibsHlbLLpjTXXid6pSGdb+4A99W2MbVNDBkZA+R7gBr52C5g9D5Bke2LXe6c
-         ZByzXcgTmSOGXT+BxGstJuaIbRtkVWdZX/GCKFwuDQ2H8ELbxxK64dW96oou5eQdHC9Y
-         4gSlEzZ+H/mQY6GqirsSeYIsoyoLcGMmoCVkitVDfwsyVwt1fjqRzsw9QBu7Yq3oWI2h
-         4kysvcVVjHsx/+2U5swaCEEQN8UPybaVWdFCH+o5sHl0zQoxWGIB/TtaVbufVK5Vs1l8
-         dkzg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797080362; x=1797685162;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YWpGUJnSqv1jaz3O6UnYWUoYtnagVVg7Fpj4tVQpy48=;
-        b=mUj+FtvD0HBz2yF53sfVP/OT2DrBSE5kY/zX0Jrg72N0vd0oBntUOTDp7o6F7DzrHB
-         +0hLyWc7aYaygcHksZLyS/PVEt6UOLOG2aENwUb2dqikCTcLG2S3GtFzfNTeDZrjA7ae
-         /I3URdyRG/eCqfJWSX1NwhIKfPsr2sCCBWmM7lNQFOXQxGiu03BQtbJOBV8r+FLryMpy
-         Yoji8+2p6yy6O2GEf/YkR/UxKZQ0GXxh7hD2ZFyLa4oLjhDYAGmB14yJmVM+XvzHVZFY
-         wsFfH6zgJrA0UnErvhF0FBzLwfng1/FMkd0AewosCpOylb0g77S10juPphYyujPAHI6f
-         ZIqA==
-X-Forwarded-Encrypted: i=1; AL+hErGJV1JfcxDguzSs2NiaWIXDG9MQH5ojqD0f8Mo3ByIvLcWOc9HvVApLxrAzGzoccoDvvLBoVJQR1tuu+Xk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9IwDMRBQbTEerHxmevyIhqUvjQ6F1cpIQiVaT9fx9BCfVVX4Q7
-	ekP9SHEhiaaWxhrD7rgpOXqGLg8xH1ldcR/aRAQiGdFzSVyl7REBHQmQ
-X-Gm-Gg: AZFdTZdllsJXq26VAgc/KxJtoqpDRUACqUnnY8UAlISiUEbOL6UAVvhkDRScYd6eHDl
-	VUX6AwKKB0dA2+DaNVQSrolXtymJpaKOu5kqJqXX4o2uVF8ruGfZ6TZehfsj+BZ2GQxpCGLZ8je
-	T/4P6UXajj8jer9l1NR/tiwyuROrLTEYsxsKgJTTXxb1v4gV7/9UMz/lcysyGEomwaCq8T8loh8
-	iN07mhmHinF0i818T7/4xKS1LdEs1Eyf5N5nRfKhG+vDhbTEYk44F9XxenHomE9Meg4wBPBCKug
-	A5I0uv0e4P/GtJCghb2uVOKSVI4aTxNukT4E9d53UGcHSviUgDkm/UW759cjOJaBSxA/T0H7jWf
-	ByzdoFLJhn4la4qGLbbOnyVK1eM+e9VOId+1sSTvokWf72iRYK6sHYA6UO1R9X9VXnEzv+PZqZa
-	+peWcyZQmWw2meGr8YTDIwmuUDsgf2e78VSOxcz+zxODw3m/Ggkmnwafq5dzR7MpUZqHqCmFcEj
-	NDs6NMGyQSq9ZOUH5RXAXEodljXP1YpjLqkKJZVd0C03p10h9pLjVY3mZCBSuQ+fuT+HCyM1G1S
-	uRCz4AGuwrWXIcFKVmlJbKV7MSrCYynfPTsSIR7OFjIyKs6cmmrd/OzIRTuvLzHZSq6kVUSdwmB
-	djtqv2lm/VCAIO6blIKsOxQ6jaBQ0UfViqPrn4RcjWTScAy5eUSdPOcnWfoOI3YOCsdlnhw/SPC
-	VhZvmZxLNVpLTiQw==
-X-Received: by 2002:a05:600c:34c9:b0:4bc:2406:bfc3 with SMTP id 5b1f17b1804b1-4bc36876bcamr19250655e9.8.1797080361806;
-        Sat, 12 Dec 2026 04:59:21 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430b8aa4sm13579611f8f.55.2026.12.12.04.59.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 04:59:21 -0800 (PST)
-Date: Sat, 12 Dec 2026 15:59:17 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: Ashmit Kumar <work.ashmitkumar@gmail.com>,
-	Mark Brown <broonie@kernel.org>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, linux@analog.com,
-	linux-iio@vger.kernel.org, linux-staging@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] staging: iio: addac: adt7316-spi: Fix DMA-unsafe stack
- buffers in SPI transfers
-Message-ID: <ax1FJUgJaZDjTYu7@stanley.mountain>
-References: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHrTNxSO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB8321F00936;
+	Sat, 12 Dec 2026 13:00:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797080422;
+	bh=J0UhcE6kpFwwn/ThoRXNTlvIq2OaEuaWba4d3vd6P1M=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZHrTNxSO35nOff+vVoVDGsYRY067SFEmXhu0LmSNmqz+YR6ESQ3BKtiFm78LVPmqP
+	 EFOfA5PHOiaf5SsSKnfPQAJJ/PhHXXDCK1kdNVuTFNjdxDuzoY/O96iWMcJRoi59Sz
+	 1WCconMq2Scdl1JMvWet88n4KQzujJOJtQrhDWzSykz8QuW5RQ8YNcJMkXWvMgqMn5
+	 QxPImh/AMxZioaOHBFgfcqarUEi1SUcrpcMQgOt+ioWOfc141yp+vUgtowosm/o07J
+	 LM86VWX7uGp8SPSai5LDPd3ZLMAjA3ma1Da2dF9N9AgqHQSCfMmjv5eeg1eVhGGIpI
+	 gmh4LdD80kIFA==
+Date: Sat, 12 Dec 2026 14:00:15 +0100
+From: Thorsten Blum <blum@kernel.org>
+To: Tarun Sahu <tarunsahu@google.com>
+Cc: Russell King <linux@armlinux.org.uk>,
+	Geoff Levand <geoff@infradead.org>,
+	Masakazu Mokuno <mokuno@sm.sony.co.jp>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Paul Mackerras <paulus@ozlabs.org>, helgaas@kernel.org,
+	Nicholas Piggin <npiggin@gmail.com>, sourabhjain@linux.ibm.com,
+	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v4 3/3] powerpc/ps3: use put_device() on
+ device_register() failure in ps3_system_bus_device_register
+Message-ID: <ax1FXzrm09qRBKzU@kernel.org>
+References: <20260904171610.3342398-1-tarunsahu@google.com>
+ <20260904171610.3342398-4-tarunsahu@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,62 +68,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
+In-Reply-To: <20260904171610.3342398-4-tarunsahu@google.com>
 
-Let's add Mark to the Cc list.
-
-On Sat, Dec 12, 2026 at 12:01:43PM +0000, Ashmit Kumar wrote:
-> In adt7316_spi_multi_read() and adt7316_spi_multi_write(), stack-allocated
-> buffers (cmd and buf) are passed directly to spi_write(). Because SPI
-> controllers may perform DMA directly on spi_write() buffers, passing stack
-> memory is not DMA-safe and can trigger DMA-API warnings or corrupt memory
-> when CONFIG_VMAP_STACK is enabled.
+On Fri, Sep 04, 2026 at 05:16:09PM +0000, Tarun Sahu wrote:
+> As per the kernel documentation of device_register() function, it is
+> important to call put_device even if device_register returns an error.
 > 
-> Replace both spi_write() calls with spi_write_then_read(), which uses an
-> internal DMA-safe bounce buffer.
+> To follow this guidelines and properly release the resources after
+> device_register() failure, call put_device() instead of kfree()
 > 
-> Signed-off-by: Ashmit Kumar <work.ashmitkumar@gmail.com>
+> Also there are in-function-defined struct layout which make struct device
+> (core) to be child of layout-child's member (layout.dev.core). Also
+> definition of struct layout is not unique across functions in the driver.
+> To be able to free struct layout's dynamic allocation via put_device we
+> need to make sure that the core's release function must call the free
+> on parent of core and the parent must be at the location 0 of the struct
+> layout which will inherently free struct layout. This is to not
+> complicate the code and keep it as it currently implemented. To check
+> the location of parent at 0 of struct layout, I have added BUILD_BUG_ON.
+> 
+> Fixes: d4ad304841a9 ("powerpc/ps3: Fix memory leak in device init")
+> Reviewed-by: Sourabh Jain <sourabhjain@linux.ibm.com>
+> Signed-off-by: Tarun Sahu <tarunsahu@google.com>
 > ---
+>  arch/powerpc/platforms/ps3/device-init.c | 83 ++++++++++++++----------
+>  arch/powerpc/platforms/ps3/system-bus.c  |  2 +
+>  2 files changed, 52 insertions(+), 33 deletions(-)
 
-The problem is that spi_write() needs the "buf" argument to DMA-safe
-memory.  Claude suggests that "there is already a helper function
-spi_write_then_read() which uses a bounce buffers and that the usual
-upstream response is to move callers to it rather than add a new one."
-There are some examples of people doing this such as commit abf221d2f51b
-("gpio: max7301: fix driver for use with CONFIG_VMAP_STACK").  I suspect
-that new vibe coded drivers are doing this for sure.
+LGTM
 
-I don't like doing the unnecessary read.  So probably we should add a
-bounce buffer version of spi_write() like spi_write_bounce()?
+Reviewed-by: Thorsten Blum <blum@kernel.org>
 
-regards,
-dan carpenter
-
->  drivers/staging/iio/addac/adt7316-spi.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/staging/iio/addac/adt7316-spi.c b/drivers/staging/iio/addac/adt7316-spi.c
-> index 459dd7416b1d..92836075e2c7 100644
-> --- a/drivers/staging/iio/addac/adt7316-spi.c
-> +++ b/drivers/staging/iio/addac/adt7316-spi.c
-> @@ -34,7 +34,7 @@ static int adt7316_spi_multi_read(void *client, u8 reg, u8 count, u8 *data)
->  	cmd[0] = ADT7316_SPI_CMD_WRITE;
->  	cmd[1] = reg;
->  
-> -	ret = spi_write(spi_dev, cmd, 2);
-> +	ret = spi_write_then_read(spi_dev, cmd, 2, NULL, 0);
->  	if (ret < 0) {
->  		dev_err(&spi_dev->dev, "SPI fail to select reg\n");
->  		return ret;
-> @@ -65,7 +65,7 @@ static int adt7316_spi_multi_write(void *client, u8 reg, u8 count, u8 *data)
->  	for (i = 0; i < count; i++)
->  		buf[i + 2] = data[i];
->  
-> -	ret = spi_write(spi_dev, buf, count + 2);
-> +	ret = spi_write_then_read(spi_dev, buf, count + 2, NULL, 0);
->  	if (ret < 0) {
->  		dev_err(&spi_dev->dev, "SPI write error\n");
->  		return ret;
-> -- 
-> 2.43.0
-> 
+Thanks,
+Thorsten
