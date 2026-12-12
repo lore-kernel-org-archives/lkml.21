@@ -1,72 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797061648;
-	b=dhzV4YlpSxsVb+HWEDBUiJhr1MTMqcmVRwEud/JXU3/BXajgrFnReOnZko+f/NU9HGvF
-	 OETrNqETPlyBGbLY0dvGRN4L4YzGTvamj/qf5f8JdeATkIeu/tWNN6D22JAWNnB6f6NVg
-	 Or10gG0q7CWftSwTwY+qyTisVhNOPlHhUUr9kyOPNKj33cv6XEpKtqB+JKKk49oCnHKOF
-	 pGCkcVRLcpQPZ0mfiM6tz5ETqLVDdOL5uiXTblvkmIwj5BY1s/MQkJWIipGS1f+owI8k2
-	 wPDxFwDDKxYQpo9lfadmjo95a4Grjm+4+Hh2YJ3+P9RGr5KwEP3PE1tt8czWIk+/jaw==
+	t=1797061815;
+	b=BYJdb68iPgVr90qeKmCZZUlT2mAh/mZmIjRv+XdXDbXh/YNsedFoFfFTKwH3PmEA7djf
+	 3D9Nz+0h/1CIW1SxX6Pj4WtCf+jNvhxkA6y4p/Zd56aLoJhC9ZiN2UKv/1kSP8VUGf+j/
+	 zELXwi6YmWBl4owswIqL87yPPLm+PHYGnufV0bAJWB7x3pLS6VN+lxP+CZLshN52Pmdwv
+	 4vcJw0UDaqXGaDZCE//aaRnFLcm/tHf2nRDunZF8uSX6jvEx5GjRnmwmyaN12/HcXdNl8
+	 wvarrBDdIAbR8b3nJ0ME74w77G7LYJSUpJBxISl0joybWpF4znO+zHX2ovnPISpfrYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797061648;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=BqcczOi1QNTdNUyI6x0+8xnmeV7EYirV+G9t2/KJG2o=;
-	b=wsjRiqRKs8wjwJqNCO93DvWmXJAOTFvPxidCMJXO4eFJCsiRSHjRRiOS/4L1xWthuuMa
-	 CXXuDdGOHTU5Xg8ZMyhjI865wlzv7ZqaTSCRKYuBXTd4hHseFd+LBj9tdPxyK7FpyeYBE
-	 sA4dK2UGgN+CQT6JtqpRjVCulWaxv6dVY5VQrmPbXItzuEpQL35SqWclimx6j6pm7p68F
-	 eJGh3FLU2C1SUquuz/LkWRUhEevYClohmeZAWDzUsnx+Ef5yYnBiypvPzknfed2yiR9gt
-	 uUKKJjX0YKROHw9SkCJt1FSvG8+4QkWeyTAK2okC9Y81ldcHZw0mBir+8OWUMrkAVaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797061815;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=dAgl4FR6NenAGFQyGJAhgtVAxgP9FUjrJ6lO2719xZ4=;
+	b=YsEY4snWLPBGIYuIT1Gg2lqzRA6dAkbH7aLqi6wh0/GHR3o3MdsEOQY7u/Ijb4veTSqo
+	 aKIm0+K+Fylmcf2/Hk8Gc0N2yIgRMLe/le0aajJs6grDhdLe55yUpKXB/zPG3P8NfETYR
+	 VPum2+ciumf/MI6GAtvwXmJax9Hz8wvf/ni5iQJ1OduHYCHs9UEogRoumE0/7+mbPKZsQ
+	 M9fTjnrmD/pCcuV6dTlq397gzTvOqy9dhdNMh0MfHAOnpmjjENbSKxrxz6P/ytFibf/9l
+	 uMtAWrl05a7B0IRZ4L0sk/DxUVeD+KdMzxRFzcT943tHxylkBLlAph7pZS61DMRggEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=w6rz.net;
-	spf=pass smtp.mailfrom=w6rz.net;
-	dkim=pass header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=mJnPch7v;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YapBzy7q;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24C3A606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 07:47:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24C3A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=w6rz.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=w6rz.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFC24606A31A;
+	Sat, 12 Dec 2026 07:50:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFC24606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=mJnPch7v
-Received: from eig-obgw-5002b.ext.cloudfilter.net ([10.0.29.226])
-	by cmsmtp with ESMTPS
-	id c3yWxmdI7X1kwcHpHxODf1; Sat, 12 Dec 2026 07:47:27 +0000
-Received: from box5620.bluehost.com ([162.241.219.59])
-	by cmsmtp with ESMTPS
-	id cHpGxocoM2M28cHpHxpaJS; Sat, 12 Dec 2026 07:47:27 +0000
-X-Authority-Analysis: v=2.4 cv=ff+ty1QF c=1 sm=1 tr=0 ts=6b1cfc0f
- a=30941lsx5skRcbJ0JMGu9A==:117 a=30941lsx5skRcbJ0JMGu9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=7vwVE5O1G3EA:10 a=VwQbUJbxAAAA:8
- a=HaFmDPmJAAAA:8 a=MomSJ2ZMoP9_CxAJbQwA:9 a=QEXdDO2ut3YA:10
- a=nmWuMzfKamIsx3l42hEX:22 a=L5EjiQpGQaFGZdqT14z7:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=w6rz.net;
-	s=default; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
-	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=BqcczOi1QNTdNUyI6x0+8xnmeV7EYirV+G9t2/KJG2o=; b=mJnPch7vanPLMbTA488bOzQOW/
-	QzgPoXlgMymg2HNGj/EB1Pm/zU2kZSKMFygs/yw3lJQtxeRYhdAIc3CySCxRszjRV3p6+pDff8gYw
-	JetjzE15qem66U7QTh4/Xwh7X5grirrhwpeZAg70GCZr8GYFV1Qd/HZHP0ywr92MZnOzf93HIGDf3
-	U1/QCemkF2Xjsm7LJiiBFzIAITGXF02RpG1ME7qogAz7JYYPKqMFMa1b8xDb6dBm6RwGzU8AFR/HE
-	34gecIZclq96RseniviJbZFkIByClit3cmrS4wpcrzcwZI/eTpATne+gUlmratf/pPepPRuW+ukMl
-	XDbM30yA==;
-Received: from c-73-162-206-103.hsd1.ca.comcast.net ([73.162.206.103]:40318 helo=[10.0.1.180])
-	by box5620.bluehost.com with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
-	(Exim 4.100.3)
-	(envelope-from <re@w6rz.net>)
-	id 1xcHpG-00000003jHM-0sKH;
-	Sat, 12 Dec 2026 00:47:26 -0700
-Message-ID: <2064721e-d5a8-41d7-a87b-824e768fa15c@w6rz.net>
-Date: Fri, 11 Dec 2026 23:47:24 -0800
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YapBzy7q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=dA
+	gl4FR6NenAGFQyGJAhgtVAxgP9FUjrJ6lO2719xZ4=; b=YapBzy7q7Ta1IQ+Yn9
+	mLra6iyomMjkNA4syn1WzXxDnPA/rM7jNHRTKjOw0fnoGQyqc9Cej2U4LVCzkDlb
+	v6PZTpN2hI1TDoVF+pIISotabFEgZJKjgalmpO0J7eUKtcdIReda/4BL4bVQoYMw
+	JACW60Amz0uzZHFp/HUbW/c8Q=
+Received: from DESKTOP-0QKAPUH.localdomain (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgD3RKSQ_BxrGDRTLQ--.50093S2;
+	Sat, 12 Dec 2026 15:49:50 +0800 (CST)
+From: ZiYue Luo <yyymoon3@163.com>
+To: mamin506@gmail.com,
+	lizhi.hou@amd.com,
+	ogabbay@kernel.org
+Cc: dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Ziyue Luo <yyymoon3@163.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 2/2] accel/amdxdna: Hold carveout->lock in amdxdna_get_cbuf() error path
+Date: Sat, 12 Dec 2026 15:49:34 +0800
+Message-ID: <20261212074934.176774-1-yyymoon3@163.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261212074548.176094-1-yyymoon3@163.com>
+References: <20261212074548.176094-1-yyymoon3@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,63 +66,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.6 000/497] 6.6.165-rc2 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261211105158.476393655@linuxfoundation.org>
-Content-Language: en-US
-From: Ron Economos <re@w6rz.net>
-In-Reply-To: <20261211105158.476393655@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - box5620.bluehost.com
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - w6rz.net
-X-BWhitelist: no
-X-Source-IP: 73.162.206.103
-X-Source-L: No
-X-Exim-ID: 1xcHpG-00000003jHM-0sKH
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: c-73-162-206-103.hsd1.ca.comcast.net ([10.0.1.180]) [73.162.206.103]:40318
-X-Source-Auth: re@w6rz.net
-X-Email-Count: 77
-X-Org: HG=bhshared;ORG=bluehost;
-X-Source-Cap: d3NpeHJ6bmU7d3NpeHJ6bmU7Ym94NTYyMC5ibHVlaG9zdC5jb20=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfNW2B6H6p3RBQ+Q5SDiUPZuZ7n81J+RpW5fC5doVF6EE+hRGNgxf0OBDVnMdISZGK7r0eUD2NsvnDbSK0maXP7OtMIoyZ83ic6TYHGUgxL8i/IZqh0ey
- gzfoCkhnQ/K44MTwQwuBS79j0UGQW0SsqFxeDqIAfNtyt0bbXUqS5FBh97YlycRF8UjKQiIa6qf8tYNkKvnmRCPzhbG3K4Pqsqs=
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgD3RKSQ_BxrGDRTLQ--.50093S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tw1fur1kWw4xXrWrGr1rWFg_yoW8Cw4kpF
+	43Kry5Crs8Gr18u3y8tw1Uu3y8ua1Ska1rKayfWa1fAF98AFnrX3y3CFyfKr4kKa4xGr43
+	ur9xtry8ZF1qyF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pR-AwrUUUUU=
+X-CM-SenderInfo: 5111z0trqtqiywtou0bp/xtbC9h9Iamsc-J84YwAA3E
 
-On 12/11/26 03:05, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.6.165 release.
-> There are 497 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
->
-> Responses should be made by Sun, 13 Dec 2026 10:51:03 +0000.
-> Anything received after that time might be too late.
->
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.6.165-rc2.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.6.y
-> and the diffstat can be found below.
->
-> thanks,
->
-> greg k-h
+From: Ziyue Luo <yyymoon3@163.com>
 
-Built and booted successfully on RISC-V RV64 (HiFive Unmatched).
+All operations on carveout->mm are protected by carveout->lock, as done
+around drm_mm_insert_node_generic() in amdxdna_get_cbuf() and around
+drm_mm_remove_node() in amdxdna_cbuf_release().
 
-Tested-by: Ron Economos <re@w6rz.net>
+However, if dma_buf_export() fails in amdxdna_get_cbuf(), the
+remove_node error path calls drm_mm_remove_node(&cbuf->node) without
+holding carveout->lock. Because amdxdna_drm_create_bo_ioctl() calls
+amdxdna_get_cbuf() without external serialization, this can race with
+concurrent carveout allocations or releases and corrupt carveout->mm.
+
+Acquire and release carveout->lock around drm_mm_remove_node() in the
+remove_node error path.
+
+Fixes: 3cc5d7a59519 ("accel/amdxdna: Add carveout memory support for non-IOMMU systems")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziyue Luo <yyymoon3@163.com>
+---
+Note: This issue was identified during an AI-assisted static code audit.
+The full call chain and preconditions (including amdxdna_drm_create_bo_ioctl()
+calling amdxdna_get_cbuf() without external serialization on carveout->mm)
+were manually traced and verified against drm-misc-fixes and torvalds/linux.
+Compile-tested on x86_64 with W=1 and checked with Sparse (C=2); no
+hardware runtime testing was performed.
+
+ drivers/accel/amdxdna/amdxdna_cbuf.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/accel/amdxdna/amdxdna_cbuf.c b/drivers/accel/amdxdna/amdxdna_cbuf.c
+index b82646594..c2a123e57 100644
+--- a/drivers/accel/amdxdna/amdxdna_cbuf.c
++++ b/drivers/accel/amdxdna/amdxdna_cbuf.c
+@@ -272,7 +272,9 @@ struct dma_buf *amdxdna_get_cbuf(struct drm_device *dev, size_t size, u64 alignm
+ 	return dbuf;
+ 
+ remove_node:
++	mutex_lock(&carveout->lock);
+ 	drm_mm_remove_node(&cbuf->node);
++	mutex_unlock(&carveout->lock);
+ free_cbuf:
+ 	kfree(cbuf);
+ out:
+-- 
+2.53.0
 
