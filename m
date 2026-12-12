@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797099980;
-	b=2mT8ksOsF5WJB4f3ykcdNB3+iz+Wx34sQowPfZ2xHA5ETAhOG34kLgG2Ql9i/wZnZ+9B
-	 gg/w6Oy0EIQg60iqU8GFcnDnE2ZOcFX8WtYNXidXRD5/QLCMZZx6hqhoFeqQnujhSRQM0
-	 tiUrVRsRw8gRep/tLhZajbJf9JUQoWb0KB/cBxcHv3UYrjG2Geqnnp92tJ5SCmKrhBEIP
-	 xWPiFoLTi6jTPMsE8IvYdWUMg5Fk1IL/SRCovDVtasfa1yLfarduG1z9Kj9r9N6YZyjwh
-	 pWQfOGJZ0fuksHgmOGvejCVTkCzicFo8sE/kqRGx86gstu60U5HL1ItFU9D3T9VPKFA==
+	t=1797099981;
+	b=zVBJy13nqvfkOTHtDvweRzUBFgeVM9/19yBFHnEuMFF7frZn2k6WZiuYVqQpPkmxLyjE
+	 1mNgUKxjKmeUM937wzfM1SrCo+0KMVRffgou9Mi+w2xmYZNVVB8IuD0W5gPUvovvoD4ND
+	 J+ZirMOqCSSHprVuBzOai4N/VV0M3L5oQwUYVDeHkAI392AQ24Cu7xCWLZz9jY/vPHJl6
+	 +PrKo25HzybXU0f7aDPJX5vr1xvdScLE6AO8NLGskgmmmPCY0d3iXvFW9ltlb4Fg6Sd+O
+	 SZ8TYODBUcx5iDVY45npAh5JXjK2ZnPLoas4TGSbGF9QCggUDczdFNZBbV1A+qbFDYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797099980;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797099981;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=cCTy//t0ys1m6NSqyzzsVNu+MIydG5F3zfs68BpozFU=;
-	b=3V5As5GKsP2TVt9exwOH3+hv7t5vysUqRyMABYhKtdar47+Px+1VPHon5sgYnwhHM+AJ
-	 JMjOPa30BiUngff9WMqfRz4wrVaUyDHtnFu5meonnIgsJry6kPMMw2FAA/aZYam1Q99g0
-	 epnVxgp8bM8ePKb8oXyE8TijjFDg6w6ZOg5tn2jg+XrEUh7gCdqLQdFOg1eLl7dNUA6Xt
-	 o7cSaxsdxOeFP5i7IivCFAo2SB/YPM468OgbplgYH98WgsreMcw5LlkDiavnRnArWJKgn
-	 Iy8+d5XR1WSQGERIsHEnTeY45AN5YpdlRrScgLF+uzl/osNLE7B0DotOEk2f7m9JM2A==
+	bh=P4B5PJbiG2IMZa1GXtcowHboHQ0mYcEbJkwh9F3jtEs=;
+	b=toTLZ/yD+2i1Uvz5KaIvmIPgiC/H0pv9I9+ZcZPTdhKnozz83g8dGBSWHWR+QKtIKiPD
+	 qE0+xCFR3N/cpRFU3oeBhus7UyJf6kM3BwUMCW8cmQdNZ4y7+tMQyubt83Ayt3JjSIv7l
+	 ixTMxKzvL/d6Xj32bhr4LG0WdawWGWo41MzpPU4Xhw+BpuvnOJgdvZ8bmLj/OBfgbVjKl
+	 gOJO1g78Ols82V36DvX4krTJq8bFhEzOtkrBAZvVuqypZq4v2du+9zqy9ITkXtBnOajMB
+	 PcU506OITPmTR+dZgSfqanAhxDpeLFuel6ViYn4X6vvxMD3rCtw7bD+owqf/bZnqujg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Uh8IaFhJ;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=JLJtZZEc;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D8C8606A691;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 917CD606A336;
 	Sat, 12 Dec 2026 18:26:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D8C8606A691
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 917CD606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Uh8IaFhJ
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=JLJtZZEc
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
 	s=mail; t=1797099970;
-	bh=aUts05fYHMTWykQKOITLOfkLdipALi9wq8FJOPfVCTE=;
+	bh=RJhOGoxsLzdh2//zGcQe3LR9l+tUrOrLTvtlexzWz70=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Uh8IaFhJsKqyGnVbpN/z1oxCM7CATCFflzMXMxMwcDAqD1PylGBxdAwZwcooRTAsk
-	 +EE34ldFsk2YHcpPGm7KRxd5aTaDRuePg3izwyCCHa6bAYzAQjNJE5BOkUrzVCvqIk
-	 iX63xS+cxORzIeFgra5DDFlKsDPm6xMmqQI4RW3w6Pm53zVJfCjJbgJblgOiONeMfS
-	 JQ1DrxU+nm4j1IIacSIYRcCAcQYRLJrgw/lRjpaUfjkkEjhP8JGaWdxgxUAccnPmr5
-	 B8GqRlii7hE/KKbJ/CJLF8gU3y2iz2EDp1azFQjx5JhDWlLgoGOj/8j9pGW7d34aIr
-	 3Sz0E5F7kyRUA==
+	b=JLJtZZEcxQb2q/r8iLerQT9Y0JMTztZxU9Knya5ufNF8H/prKXAi6Hn1EnAja1Emq
+	 Mh8XvKN5k2VYDZFQxNgW6wlsfTZJSLHY0K2+iu21d4sUANo0BNoGq3IOArbGygSIn7
+	 hLewUmTP4OW/8xrRM+qmum6R8rMoYy4iNdA0VkE3Pdh2L72le0FlUAhymQ2RcmTkSV
+	 ki410ev5/mBsdhoMPp2p6YpOU6sZ4q/KnT9xgRxXFxHUB6xEqUoQWuYM6hrMALemMC
+	 ZLy6ENLTRWUB/S8QDPg6YLCYzqtshWErt55zr4oddph58YfY4ehpMGYvY+gYKxPt+k
+	 ggry3kPlHCWeA==
 Received: from jupiter.universe (unknown [100.64.1.62])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
 	(Authenticated sender: sre)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id E59F217E3CA1;
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id DD32617E3CA0;
 	Sat, 12 Dec 2026 19:26:09 +0100 (CET)
 Received: by jupiter.universe (Postfix, from userid 1000)
-	id 3038A480061; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
+	id 2EB3B480055; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
-Date: Sat, 12 Dec 2026 19:26:00 +0100
-Subject: [PATCH v13 13/23] drm/rockchip: dw_dp: Implement out-of-band HPD
- handling
+Date: Sat, 12 Dec 2026 19:25:59 +0100
+Subject: [PATCH v13 12/23] drm/bridge: synopsys: dw-dp: Support software
+ triggered OOB HPD
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,7 +68,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-synopsys-dw-dp-improvements-v13-13-0570a9844237@collabora.com>
+Message-Id: <20261212-synopsys-dw-dp-improvements-v13-12-0570a9844237@collabora.com>
 References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 To: Sandy Huang <hjc@rock-chips.com>, 
@@ -92,228 +92,147 @@ Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
  linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
  devicetree@vger.kernel.org, kernel@collabora.com, 
  linux-arm-kernel@lists.infradead.org, 
- Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Igor Paunovic <royalnet026@gmail.com>, 
- Ricardo Pardini <ricardo@pardini.net>
+ Sebastian Reichel <sebastian.reichel@collabora.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6472;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4341;
  i=sebastian.reichel@collabora.com; h=from:subject:message-id;
- bh=aUts05fYHMTWykQKOITLOfkLdipALi9wq8FJOPfVCTE=;
- b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcBcknYKhJj2c9IyZRDoXaNiIP0OEF7EP
- rH9enP6JGd764kCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
- O/qarP8P/2LyRs9TurTC8RjDzdEAaLip0F2cbWngMoxk8DFpTh8E7lKPeTnrNFel9P1NPBygXge
- qZw1Do9OIHhcXOEnIjhHOl17INNszE5ZCk+mkuUFYPct3lNnauhzqbev9fPwy2TSpxKCPIQ1JV6
- VIf9XmWfc028C9KGiwvJAgVwMDeLOkR5oSKEiZSqsBEkMAfRjsYAJBOmzNtEh8AsDeD7dkyjWlE
- N4rdI6yxwdp5K3pD67MZtXjKCc1jqNas3iRMjFnKj9tOIiezfhSTwQzbScUYBroJFD61P1sUYdR
- ZoQgkynkUN5cQ3aO8I3bkFI1XlBFxqhrf2XzI6Rm75BwXYGJrqDALnzkkMimSI5Nt/j7kDHSZVz
- y8b8mIf2l3g/cUWNzefn5LVPDFA/T8Rt0eiKJdGCRjDOvhp1sPNqbrmpj89tvk4JOTOi78FLFnD
- ijuqguV7cUkqu7+vKELDaYXP7neW7BqyR83xXg0r3/tuKd4WtTIi6cEF3Buw6ExAEj1bybvnGUW
- OwH189iBmvQUSqmcKg1lUpvt+Kn7N7bdSSZAWjzhosXYKUY0qBqQbB2Pr5FufiJciKz/j0bSKAC
- fUUsAIP07N1yeVMiY5NVAI+CUk2417M9bVElE0xIa3/jHsluHk58oJQDw7z9ODm8Nk7Vkt8Dpw4
- 3fJmeT6FFvUNRMafi1uouWA==
+ bh=RJhOGoxsLzdh2//zGcQe3LR9l+tUrOrLTvtlexzWz70=;
+ b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcC+AOBxlR8VL0dxYsXNgSdhQ99SGbMfv
+ IS6zkGBKBdG0YkCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
+ O/qa5zMQAIzBs0UH0tlQBazaPuxnCJVemcKqwJQVG9ZsZmlP3cafc8w3vgXGvg8bjwFNJx0aS9h
+ l8kEsFimDOBtSaUMhhEujPj/i2e5KrNJcGvNiAYvsUjNolEAW6I27aGBcrLyFvPg1QnYNMZrIOE
+ EFZwfEyMrH7SUgtLgiqkcOwY7DRD4yFmaI7/s3KCHYkx1nLbvWVUmshAPJPqJegZmUW9vSCAo0L
+ q5af7RB1mmt+jULl/nNmJeAeYdrZPrcSCZaCXUbpI5UfXHgduN3wM4MXCjFStTuJxbPXhdzdXgb
+ HKmJFP2R8Glqp0B2GGroynrdlzi9rnHaNbwaypkXq9D++mq7a3n5mkTUrUgS3RGalO3TD8yXjad
+ Eo23dbsXghYeSX8eYfoLhiqtqcdDzx55zkG+DGYPEdmgnDXJ/z7oRzUzgXez7rMKk3JfYuTc7T3
+ ykOuyNe4K0edhAsNzfD43BtZv+5ZJ6SV9DfnJd3snWOb+I9XRODIHc2FVaN4AxhUcdq4dMjSzm/
+ zBDBW8MoVDRPXhz6Y0J219ezTGpRdnTNDnUSJlqvU5JL/72o6gQGZbGUxVEek2hOoQi5iwhAOZ8
+ VZYh/SP9r40zOWipTq9WCT219ZpfN+ljdw4UYJ0y+EdstDA/XRgh3xq9b+bvwfb845TVzz3DyDZ
+ fMG4AuWobbh9Sh3INyGApow==
 X-Developer-Key: i=sebastian.reichel@collabora.com; a=openpgp;
  fpr=EF660D07463F8B726A795413D8EED7F3C83BFA9A
 
-Implement out-of-band hotplug handling, which will be used to receive
-external hotplug information from the USB-C state machine. This is
-currently handled by the USBDP PHY, which brings quite some trouble
-as the register being accessed requires the power-domain from the DP
-controller. Thus this patch prevents massive SError problems once
-runtime PM is implemented (and enabled) in the DP driver. Apart from
-that it avoids custom TypeC HPD info parsing in the USBDP PHY driver.
+Add support for USB-C DP AltMode out-of-band hotplug handling. The
+handling itself is implemented in the platform specific driver as the
+registers to force HPD state are not part of the Designware DisplayPort
+IP itself. Instead the platform integration might provide the necessary
+functionality to mux the HPD signal.
 
-In contrast to the USBDP PHY this does not just enable the hotplug
-signal when a DP AltMode capable adapter is plugged in, but instead
-properly detects if a cable is plugged in for things like USB-C to
-HDMI adapters.
+After forcing the HPD level, wait for the controller to finish debouncing
+and update its HPD state. Otherwise the connector probe, which happens
+directly after the out-of-band notification, reads a stale HPD state.
 
-Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5+
-Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
 Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 ---
- drivers/gpu/drm/rockchip/dw_dp-rockchip.c | 116 ++++++++++++++++++++++++++++--
- 1 file changed, 111 insertions(+), 5 deletions(-)
+ drivers/gpu/drm/bridge/synopsys/dw-dp.c | 52 +++++++++++++++++++++++++++++++++
+ include/drm/bridge/dw_dp.h              |  3 ++
+ 2 files changed, 55 insertions(+)
 
-diff --git a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c b/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
-index f31c36640d91..ee63674089f9 100644
---- a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
-+++ b/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
-@@ -7,9 +7,12 @@
-  */
- 
- #include <linux/component.h>
-+#include <linux/hw_bitfield.h>
- #include <linux/media-bus-format.h>
-+#include <linux/mfd/syscon.h>
- #include <linux/of_device.h>
- #include <linux/platform_device.h>
-+#include <linux/regmap.h>
- #include <linux/videodev2.h>
- 
- #include <drm/bridge/dw_dp.h>
-@@ -23,12 +26,46 @@
- 
- #include "rockchip_drm_drv.h"
- 
-+#define ROCKCHIP_MAX_CTRLS 2
-+
-+#define ROCKCHIP_VO_GRF_DP_SINK_HPD_SEL BIT(10)
-+#define ROCKCHIP_VO_GRF_DP_SINK_HPD_CFG BIT(11)
-+
-+struct rockchip_dw_dp_plat_data {
-+	u8 num_ctrls;
-+	u64 ctrl_ids[ROCKCHIP_MAX_CTRLS];
-+	u32 max_link_rate;
-+	u8 pixel_mode;
-+	u32 hpd_reg[ROCKCHIP_MAX_CTRLS];
-+};
-+
- struct rockchip_dw_dp {
- 	struct dw_dp *base;
- 	struct device *dev;
-+	const struct rockchip_dw_dp_plat_data *pdata;
-+	struct regmap *vo_grf;
- 	struct rockchip_encoder *encoder;
-+	int id;
- };
- 
-+static void dw_dp_rockchip_hpd_sw_sel(void *data, bool force_hpd_from_sw)
-+{
-+	struct rockchip_dw_dp *dp = data;
-+	u32 hpd_reg = dp->pdata->hpd_reg[dp->id];
-+
-+	regmap_write(dp->vo_grf, hpd_reg,
-+		     FIELD_PREP_WM16(ROCKCHIP_VO_GRF_DP_SINK_HPD_SEL, force_hpd_from_sw));
-+}
-+
-+static void dw_dp_rockchip_hpd_sw_cfg(void *data, bool hpd)
-+{
-+	struct rockchip_dw_dp *dp = data;
-+	u32 hpd_reg = dp->pdata->hpd_reg[dp->id];
-+
-+	regmap_write(dp->vo_grf, hpd_reg,
-+		     FIELD_PREP_WM16(ROCKCHIP_VO_GRF_DP_SINK_HPD_CFG, hpd));
-+}
-+
- static int dw_dp_encoder_atomic_check(struct drm_encoder *encoder,
- 				      struct drm_crtc_state *crtc_state,
- 				      struct drm_connector_state *conn_state)
-@@ -71,6 +108,35 @@ static const struct drm_encoder_helper_funcs dw_dp_encoder_helper_funcs = {
- 	.atomic_check		= dw_dp_encoder_atomic_check,
- };
- 
-+static struct regmap *dw_dp_rockchip_get_vo_grf(struct rockchip_dw_dp *dp)
-+{
-+	struct device_node *np = dev_of_node(dp->dev);
-+	struct of_phandle_args args;
-+	struct regmap *regmap;
-+	int ret;
-+
-+	ret = of_parse_phandle_with_args(np, "phys", "#phy-cells", 0, &args);
-+	if (ret)
-+		return ERR_PTR(-ENODEV);
-+
-+	/*
-+	 * Limit this workaround to RK3576 and RK3588, potential future platforms
-+	 * reusing the driver should just add a VO GRF phandle in the DisplayPort
-+	 * controller DT node.
-+	 */
-+	if (!of_device_is_compatible(args.np, "rockchip,rk3576-usbdp-phy") &&
-+	    !of_device_is_compatible(args.np, "rockchip,rk3588-usbdp-phy")) {
-+		regmap = ERR_PTR(-ENODEV);
-+		goto out_put_node;
-+	}
-+
-+	regmap = syscon_regmap_lookup_by_phandle(args.np, "rockchip,vo-grf");
-+
-+out_put_node:
-+	of_node_put(args.np);
-+	return regmap;
-+}
-+
- static const struct drm_encoder_funcs dw_dp_encoder_funcs = {
- 	.destroy = drm_encoder_cleanup,
- };
-@@ -132,19 +198,53 @@ static const struct component_ops dw_dp_rockchip_component_ops = {
- 
- static int dw_dp_rockchip_probe(struct platform_device *pdev)
- {
--	const struct dw_dp_plat_data *plat_data;
-+	const struct rockchip_dw_dp_plat_data *plat_data_const;
-+	struct dw_dp_plat_data *plat_data;
- 	struct device *dev = &pdev->dev;
- 	struct rockchip_dw_dp *dp;
-+	struct resource *res;
-+	int id;
- 
--	plat_data = of_device_get_match_data(dev);
--	if (!plat_data)
-+	plat_data_const = device_get_match_data(dev);
-+	if (!plat_data_const)
- 		return -ENODEV;
- 
-+	plat_data = devm_kzalloc(dev, sizeof(*plat_data), GFP_KERNEL);
-+	if (!plat_data)
-+		return -ENOMEM;
-+
- 	dp = devm_kzalloc(dev, sizeof(*dp), GFP_KERNEL);
- 	if (!dp)
- 		return -ENOMEM;
- 	platform_set_drvdata(pdev, dp);
- 	dp->dev = dev;
-+	dp->pdata = plat_data_const;
-+
-+	res = platform_get_mem_or_io(pdev, 0);
-+	if (!res)
-+		return -ENODEV;
-+
-+	/* find the DisplayPort ID from the io address */
-+	dp->id = -ENODEV;
-+	for (id = 0; id < plat_data_const->num_ctrls; id++) {
-+		if (res->start == plat_data_const->ctrl_ids[id]) {
-+			dp->id = id;
-+			break;
-+		}
-+	}
-+
-+	if (dp->id < 0)
-+		return dp->id;
-+
-+	dp->vo_grf = dw_dp_rockchip_get_vo_grf(dp);
-+	if (IS_ERR(dp->vo_grf))
-+		return PTR_ERR(dp->vo_grf);
-+
-+	plat_data->max_link_rate = plat_data_const->max_link_rate;
-+	plat_data->pixel_mode = plat_data_const->pixel_mode;
-+	plat_data->hpd_sw_sel = dw_dp_rockchip_hpd_sw_sel;
-+	plat_data->hpd_sw_cfg = dw_dp_rockchip_hpd_sw_cfg;
-+	plat_data->data = dp;
- 
- 	dp->base = dw_dp_probe(pdev, plat_data);
- 	if (IS_ERR(dp->base))
-@@ -158,14 +258,20 @@ static void dw_dp_rockchip_remove(struct platform_device *pdev)
- 	component_del(&pdev->dev, &dw_dp_rockchip_component_ops);
+diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+index 7d4bd9ef5d09..a8373782e338 100644
+--- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
++++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+@@ -1873,6 +1873,19 @@ static struct drm_bridge_state *dw_dp_bridge_atomic_duplicate_state(struct drm_b
+ 	return &state->base;
  }
  
--static const struct dw_dp_plat_data rk3588_dp_plat_data = {
-+static const struct rockchip_dw_dp_plat_data rk3588_dp_plat_data = {
-+	.num_ctrls = 2,
-+	.ctrl_ids = {0xfde50000, 0xfde60000},
- 	.max_link_rate = 810000,
- 	.pixel_mode = DW_DP_MP_QUAD_PIXEL,
-+	.hpd_reg = {0x0000, 0x0008},
++static bool dw_dp_is_routed_to_usb_c(struct drm_encoder *encoder)
++{
++	struct drm_bridge *last_bridge __free(drm_bridge_put) =
++		drm_bridge_chain_get_last_bridge(encoder);
++	struct fwnode_handle *fwnode;
++
++	if (!last_bridge)
++		return false;
++
++	fwnode = of_fwnode_handle(last_bridge->of_node);
++	return fwnode_device_is_compatible(fwnode, "usb-c-connector");
++}
++
+ static int dw_dp_bridge_attach(struct drm_bridge *bridge,
+ 			       struct drm_encoder *encoder,
+ 			       enum drm_bridge_attach_flags flags)
+@@ -1902,6 +1915,13 @@ static int dw_dp_bridge_attach(struct drm_bridge *bridge,
+ 		goto err_disable;
+ 	}
+ 
++	if (dw_dp_is_routed_to_usb_c(encoder)) {
++		dev_dbg(dev, "USB-C mode\n");
++
++		if (dp->plat_data.hpd_sw_sel)
++			dp->plat_data.hpd_sw_sel(dp->plat_data.data, 1);
++	}
++
+ 	return 0;
+ 
+ err_disable:
+@@ -1921,6 +1941,33 @@ static void dw_dp_bridge_detach(struct drm_bridge *bridge)
+ 	disable_irq(dp->irq);
+ }
+ 
++static void dw_dp_bridge_oob_notify(struct drm_bridge *bridge,
++				    struct drm_connector *connector,
++				    enum drm_connector_status status)
++{
++	bool hpd_high = status != connector_status_disconnected;
++	struct dw_dp *dp = bridge_to_dp(bridge);
++	u32 value;
++	int ret;
++
++	if (!dp->plat_data.hpd_sw_cfg) {
++		dev_err_once(dp->dev, "Missing platform handler for OOB HPD handling\n");
++		return;
++	}
++
++	dev_dbg(dp->dev, "Force HPD connected=%s\n", str_yes_no(hpd_high));
++	dp->plat_data.hpd_sw_cfg(dp->plat_data.data, hpd_high);
++
++	/* Wait for controller HPD debounce */
++	ret = regmap_read_poll_timeout(dp->regmap, DW_DP_HPD_STATUS, value,
++				       (FIELD_GET(HPD_STATE, value) ==
++					DW_DP_HPD_STATE_PLUG) == hpd_high,
++				       1000, 200000);
++	if (ret)
++		dev_warn(dp->dev, "timeout waiting for HPD %s\n",
++			 hpd_high ? "plug" : "unplug");
++}
++
+ static const struct drm_bridge_funcs dw_dp_bridge_funcs = {
+ 	.attach = dw_dp_bridge_attach,
+ 	.detach = dw_dp_bridge_detach,
+@@ -1935,6 +1982,7 @@ static const struct drm_bridge_funcs dw_dp_bridge_funcs = {
+ 	.atomic_disable = dw_dp_bridge_atomic_disable,
+ 	.detect = dw_dp_bridge_detect,
+ 	.edid_read = dw_dp_bridge_edid_read,
++	.oob_notify = dw_dp_bridge_oob_notify,
  };
  
--static const struct dw_dp_plat_data rk3576_dp_plat_data = {
-+static const struct rockchip_dw_dp_plat_data rk3576_dp_plat_data = {
-+	.num_ctrls = 1,
-+	.ctrl_ids = {0x27e40000},
- 	.max_link_rate = 810000,
- 	.pixel_mode = DW_DP_MP_DUAL_PIXEL,
-+	.hpd_reg = {0x0000},
+ static int dw_dp_link_retrain(struct dw_dp *dp)
+@@ -2097,6 +2145,10 @@ struct dw_dp *dw_dp_probe(struct platform_device *pdev, const struct dw_dp_plat_
+ 
+ 	dp->dev = dev;
+ 	dp->pixel_mode = plat_data->pixel_mode;
++
++	dp->plat_data.hpd_sw_sel = plat_data->hpd_sw_sel;
++	dp->plat_data.hpd_sw_cfg = plat_data->hpd_sw_cfg;
++	dp->plat_data.data = plat_data->data;
+ 	dp->plat_data.max_link_rate = plat_data->max_link_rate;
+ 
+ 	INIT_WORK(&dp->hpd_work, dw_dp_hpd_work);
+diff --git a/include/drm/bridge/dw_dp.h b/include/drm/bridge/dw_dp.h
+index 20391ce8561a..07ef7346a90d 100644
+--- a/include/drm/bridge/dw_dp.h
++++ b/include/drm/bridge/dw_dp.h
+@@ -21,6 +21,9 @@ enum {
+ struct dw_dp_plat_data {
+ 	u32 max_link_rate;
+ 	u8 pixel_mode;
++	void *data;
++	void (*hpd_sw_sel)(void *data, bool hpd);
++	void (*hpd_sw_cfg)(void *data, bool hpd);
  };
  
- static const struct of_device_id dw_dp_of_match[] = {
+ int dw_dp_bind(struct dw_dp *dp, struct drm_encoder *encoder);
 
 -- 
 2.53.0
