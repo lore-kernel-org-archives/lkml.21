@@ -1,54 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797050740;
-	b=ezWn4fP8kuhGGt8k5ceAINheDa4uTckIKa0NgafZ6KFJ/XCUVPpOZQPPO/L3U5/DV3Pl
-	 ttbGispYZYPiO6JLfJtAUrfaErY/U9Ox8gefiJnJgdx8R46MazW0rOrnXQhDta6qc7eCK
-	 jvdZ26MoZMIJlm60h8psn/ZyCLz/xh2Zylm9hydWytQpZTdtduYwgQMmeFhyGQD/HaoaP
-	 qXkr3gkxHbyJKqdPTJZdfq5uBjCBQDpd9qu6RiB9uY+s7UKCd9tVH1cRcTMX55d/174y2
-	 I2ufLhSObrEZM7rwzGhvxicd6YTQFXJ5ptUGScfm+5gRgnv3pIl5too4YpgyC5PZECg==
+	t=1797050783;
+	b=D1LIEKJAtdUA6C8Bng1HmdpUrtwP1YgPMVhwthZDqHkBUga08a+v0lNDQvQZ95okfkrO
+	 YekROt7DtRNDba9PInNCSm5NTtXBfck3fW+ETsnYCkko0Z9YGm25gZZu2xL82KD05Qjp1
+	 suBH5orONHGtkaAP6rG6V24NCXF6sDeETuLZ8cM/auPAJ3HtwRFF11OhgRs17olF/19GI
+	 uaC1tRgMsbUVJYHf/0n1CLer0BVlbsRthYSp6kTI1mj+ABJvrFeb4K30T/gCSwFGZhAYB
+	 7b/aBF0NcOX8ZvjvvvCLVeRJRNueNIJwgx5BzHg8c+aDe/7Km0s586yLTTLFwT6i4aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797050740;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=cmlTYDv5RLRev9xocffA16sQIg362+tMIZdiBOA13y0=;
-	b=ZNSKr05Hb9s5qZDqgDu46YJQoeaTCebl2ynGzZeafgEc+rFPO06LtJm3Tvd28Cw68zIY
-	 aSCOzTB1CnQxAu+4B3pSrc/vLnYuDxUh5LLmL81BYT5irKaSWtQ8msGGUogApdAnTd1ER
-	 4z2bMkg35QmblfoD8Gf1EI2TdRmSFf5A10tlpQ+tNxVyWcaL/zDLDFDINvmCHndJDCg7z
-	 xSit47lZIVElpARfjDIRtM9/iXD94XRCiOGuDvnuz4ebPBW2Se0b/ypCQkOtBTZMTeKuF
-	 srq03STbG6+F/zVujqyBgkAiusBhSNm63j0P4hW1tG4MEQPi8fjCxYwww1vOgSf60KA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797050783;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=CZZ2d7GFBzOyWUlMx4Eo3mG2PcljbkfkoFbBygG4QIw=;
+	b=aL5rNBZ+O2oNH1rPkyuDkWBQ0I6jwekg5nmIrZ6xwaPIniVMfZP6n/it6wa+/CVLMgZE
+	 bb6COM1z6qogorQ2SbNbaNuSlW2Mz6NlFmwKxtcJjqEArC7tX4CR7tWxtqajzk95GkKLU
+	 ib+qo2lJ7RqNGIMchlRgN3mxx1oYajJTIViZPItLNyXfR14bbZjHibSbQAQNFQNOIpRnX
+	 6WTZ+bPNmaaQOssdlIDuPvw5IdMszDA6uaSf2g3IsEiRodxnigQTvv20vWJYA5nZ1yW6E
+	 XJBKqrpxK5J37DZQsle5HBgy48ZGgaHV1Ow2bVJ7IkiGkmGT1Kp8inWmveJgotaxeRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=J6i5HgLm;
-	arc=none smtp.remote-ip=91.218.175.12
-Received: from mta0.migadu.com (out-12.mta0.migadu.com [91.218.175.12])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RXXdo0jL;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99DAB606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 04:45:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99DAB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D610606A31A;
+	Sat, 12 Dec 2026 04:46:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D610606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=J6i5HgLm
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=cmlTYDv5RLRev9xocffA16sQIg362+tMIZdiBOA13y0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797050737; v=1; x=1797655537;
- b=J6i5HgLmLBVOQMqTGnXgtqTcAnpH7fPz9pLzOWQOtxWcOr151NfssfsbbIM/pQQvpWYXXcmR
- Ym6mXiEGhh6R1cA7hpWNnf2NVKSzz+c5VX564xzyZoh2CA1I92RV8ypsejhTJN67UYWAre9zUDw
- 8Jg07+ROg5emZeCnKWNjwRtQ=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 778cb816d2e515f7;
-	Sat, 12 Dec 2026 04:45:32 +0000
-X-Mizu-Trace-ID: 778cb816d2e515f7
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=utf-8
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RXXdo0jL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:Date:Subject:MIME-Version:Content-Type:
+	Message-Id:To; bh=CZZ2d7GFBzOyWUlMx4Eo3mG2PcljbkfkoFbBygG4QIw=;
+	b=RXXdo0jLMYpDdrl7MeY03wcQsWM5TWR5bfZPGLZUVadFgYveyB+8Lh0iiSTSNp
+	nMIXcHa8/WeeupPQELGfTlYdq0XTsvkKz8RrmDJXx8NLiW3Eb/jZ13PAISBpGRLs
+	CX6FXLWejXhwXHKg30Dy3Sd0h2jNcfiPpT89d3Uvvd6Do=
+Received: from arm-ubuntu2604-20260523.apptest.webapptest.oraclevcn.com (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD31iNk0RxrihjIOA--.58237S2;
+	Sat, 12 Dec 2026 12:45:28 +0800 (CST)
+From: Yan Junzhe <yan_kernel@163.com>
+Date: Sat, 12 Dec 2026 12:44:59 +0800
+Subject: [PATCH] ASoC: codecs: wcd-common: skip the IRQ status read without
+ a regmap
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,196 +55,79 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v5 00/18] Another attempt at HVO support on arm64
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <CADrL8HWK=tHZqZb034eOYas4DEV+PRczeW0bZN2thgg262GcUQ@mail.gmail.com>
-Date: Sat, 12 Dec 2026 12:45:15 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Will Deacon <will@kernel.org>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Oscar Salvador <osalvador@suse.de>,
- Andrew Morton <akpm@linux-foundation.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>,
- Nikos Nikoleris <nikos.nikoleris@arm.com>,
- Linu Cherian <linu.cherian@arm.com>,
- Mark Rutland <mark.rutland@arm.com>,
- David Hildenbrand <david@kernel.org>,
- Ryan Roberts <ryan.roberts@arm.com>,
- Nanyong Sun <sunnanyong@huawei.com>,
- Yu Zhao <yuzhao@google.com>,
- Frank van der Linden <fvdl@google.com>,
- David Rientjes <rientjes@google.com>,
- linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org,
- linux-mm@kvack.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <AD346DF6-403E-42EB-A4ED-1AB11DD5C182@linux.dev>
-References: <20261210032427.1373164-1-jthoughton@google.com>
- <92036D1B-FCE1-4DDC-A775-50CFD9831899@linux.dev>
- <1EA16D12-B744-401A-9DEF-20FD36B8CF53@linux.dev>
- <CADrL8HWK=tHZqZb034eOYas4DEV+PRczeW0bZN2thgg262GcUQ@mail.gmail.com>
-To: James Houghton <jthoughton@google.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261212-wcd938x-rx-irq-followup-v1-1-11f5c9ed3365@163.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ6CQAxA4auQrm1Ca/DvKsYFzHS0hjDYEZmEc
+ HdGXX6L9xZIYioJLtUCJh9NGocC2lXgHu1wF1RfDFzzgZgYZ+fP+1NGy6j2whD7Ps7TiMTcNp6
+ PFOoOSj2aBM2/8/X2d5q6p7j3dwfrugEYTLTOewAAAA==
+X-Change-ID: 20261212-wcd938x-rx-irq-followup-122a5d271f0b
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>, 
+ Jizhou Tong <fqwqf@fqwqf.xyz>, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-CM-TRANSID:_____wD31iNk0RxrihjIOA--.58237S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJrykAFy5uFy7Jr4UJF1UWrg_yoW8uF17p3
+	98GF90vayxKrWY9rsI9F10qFWSkr93uF15Aw1DKw13CF1qgr1fur1UK3W2gFZ8WrWrKFnr
+	uF1Yv3ykuw4UJr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jM6wtUUUUU=
+X-CM-SenderInfo: 51dqsyphuqvzi6rwjhhfrp/xtbC4Ahwkmsc0WhjNgAA3R
 
+Only the TX instance of the WCD937x, WCD938x, WCD939x and PM4125
+SoundWire codecs creates a regmap.  The RX instance shares the same
+slave ops, so an interrupt on RX reaches the first regmap_read() with a
+NULL map.
 
+The nested handler already services and clears the codec interrupt.
+Dispatch it once and return when the slave has no regmap; slaves with a
+regmap keep the bounded retry loop.
 
-> On Dec 12, 2026, at 00:16, James Houghton <jthoughton@google.com> =
-wrote:
->=20
-> On Fri, Dec 11, 2026 at 7:02=E2=80=AFAM Muchun Song =
-<muchun.song@linux.dev> wrote:
->>> On Dec 11, 2026, at 17:08, Muchun Song <muchun.song@linux.dev> =
-wrote:
->>> Hi James,
->>>=20
->>> I've been going through the v5 series and would like to propose a =
-different
->>> alternative for the boot-time decision on arm64. The idea is to =
-decide
->>> once, from the boot CPU, whether HVO can be used, and to let the =
-existing
->>> section-based vmemmap optimization optimize bootmem gigantic pages =
-instead
->>> of optimizing them later with the per-folio path.
->>>=20
->>> Current structure:
->>>=20
->>> v5 disables the section-based optimization in arm64's
->>> vmemmap_populate() because arch_supports_vmemmap_remap() is only =
-known
->>> after the cpufeature framework is initialized, which is after the =
-vmemmap
->>> has been populated. Bootmem gigantic pages are then optimized in
->>> gather_bootmem_prealloc() with the per-folio path, which requires =
-the
->>> dynamic "false early, true later" hook contract and the
->>> skip-already-optimized logic in hugetlb_vmemmap_optimize_folios().
->>>=20
->>> The BBM-through-AF capability is =
-ARM64_CPUCAP_EARLY_LOCAL_CPU_FEATURE, so
->>> a boot-time secondary CPU that lacks the feature clears the =
-capability and
->>> HVO is disabled; only CPUs onlined after the capabilities are =
-finalized are
->>> rejected.
->>>=20
->>> Proposed alternative
->>>=20
->>> - In setup_arch(), after parse_early_param() and before
->>> mm_core_init_early(), check the boot CPU's raw feature registers:
->>> ID_AA64MMFR1_EL1.HAFDBS >=3D AF, BBML3, CONFIG_ARM64_HW_AFDBM, and
->>> whether HVO was requested with hugetlb_free_vmemmap=3D.
->>>=20
->>> - Store the result in a stable vmemmap_remap_supported flag;
->>> arch_supports_vmemmap_remap() returns it.
->>>=20
->>> - If true, hugetlb_vmemmap_optimize_bootmem_page() records the =
-section
->>> compound order and the generic section-based path maps bootmem =
-gigantic
->>> pages to the shared tail page while the vmemmap is being populated.
->>> There is no late per-folio optimization for bootmem, so the =
-"Optimize
->>> bootmem folios that were not pre-HVOed" patch and the skip logic in
->>> hugetlb_vmemmap_optimize_folios() go away.
->>>=20
->>> - Model BBM-through-AF as ARM64_CPUCAP_BOOT_CPU_FEATURE: the boot =
-CPU
->>> decides, and any secondary CPU that lacks HW AF/BBML3 is rejected. =
-If
->>> HVO is off, or the boot CPU lacks the feature, the capability is not
->>> enabled and no CPU is penalized.
->>>=20
->>> - arm64's vmemmap_populate() no longer calls
->>> section_vmemmap_optimization_disable(); it is identical to the base.
->>> Altmap-backed vmemmap is still disabled by the generic
->>> __populate_section_memmap().
->>>=20
->>> - Device DAX does not need in-place remapping, so the hook is
->>> HVO-specific and does not gate DAX's section-based optimization.
->>> arm64's vmemmap_free() already drops the per-PTE references to the
->>> shared tail page with __free_pages(), so the teardown works.
->>>=20
->>> Open questions
->>>=20
->>> - Is rejecting a secondary CPU that lacks HW AF/BBML3 acceptable =
-when
->>> HVO is enabled at boot?
->>>=20
->>> This is the main policy question. I think rejecting the CPU is =
-acceptable
->>> because HVO is a boot-time opt-in, and the sysctl is read-only; the =
-user
->>> can boot with removing hugetlb_free_vmemmap to keep all CPUs. The =
-kernel
->>> should log the conflict clearly. The trade-off is explicit: current =
-keeps
->>> the CPU and gives up pre-HVO; this proposal keeps pre-HVO and =
-rejects the
->>> CPU. The benefit is that the section-based path never allocates the =
-tail
->>> vmemmap pages of bootmem gigantic pages (the late path allocates =
-them and
->>> frees them at gather time), which lowers the boot-time memory peak =
-and
->>> leaves more memory available for gigantic huge page reservations; it =
-also
->>> drops the late per-folio path and the dynamic hook.
->>>=20
->>> What is your thoughts?
->=20
-> Muchun, thank you!! I really like this suggestion. I've applied your
-> diff (with a few tweaks).
->=20
->> If we also make CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON =
-unavailable
->> on architectures that select =
-ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO, the
->> policy handling becomes simpler: HVO can then only be enabled =
-explicitly with
->> hugetlb_free_vmemmap=3Don, so the arm64 early_param handler can set =
-the vmemmap-remap
->> support flag directly from the parsed value and the boot CPU's raw =
-feature
->> registers, without a separate init step after parse_early_param(). =
-That also
->> makes the CPU-rejection policy an explicit opt-in: it only applies =
-when the
->> user has asked for HVO.
->>=20
->> This seems like a natural fit for the boot-time-only model; I'd be =
-interested in
->> whether you think it's worth folding into the series.
->=20
-> Selfishly, I'd rather keep DEFAULT_ON available. It's easier for
-> me/Google to enable this in our production fleet (where we know there
-> won't be mismatched HW AF support) this way.
+Fixes: 59aebbbb0b47 ("ASoC: codecs: wcd-common: move status_update callback to common")
+Signed-off-by: Yan Junzhe <yan_kernel@163.com>
+---
+This applies on top of eedf01508d86 ("ASoC: codecs: wcd-common: bound
+interrupt status retries", for-7.5).  That change bounded the status
+reads but still dereferences the slave's regmap before checking it.
 
-We still need to configure the number of hugepages via the command line, =
-right?
-Why can't we just add hugetlb_free_vmemmap=3Don to enable HVO while =
-we're at it?
-DEFAULT_ON only saves that one token.
+The RX SoundWire instance never creates a regmap, so its first interrupt
+still reaches regmap_read() with a NULL map.  Dispatch the nested handler
+once and return when the slave has no regmap; the handler already
+services and clears the codec interrupt.
 
-Moreover, regarding DEFAULT_ON: I don't think most distributions will =
-enable it.
-Since it only makes sense when the user already knows the hardware =
-supports HW AF,
-DEFAULT_ON seems tailored for customized/private kernels rather than =
-general-purpose
-distribution kernels.
+No device tree or binding changes.
+---
+ sound/soc/codecs/wcd-common.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
->=20
-> How about this: I'll make DEFAULT_ON `depends on
-> !ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO || EXPERT` (with a small
-> comment). Does that sound reasonable to you?
+diff --git a/sound/soc/codecs/wcd-common.c b/sound/soc/codecs/wcd-common.c
+index 7c2d96ace0..5f99ba6ae4 100644
+--- a/sound/soc/codecs/wcd-common.c
++++ b/sound/soc/codecs/wcd-common.c
+@@ -134,6 +134,15 @@ int wcd_interrupt_callback(struct sdw_slave *slave, struct irq_domain *slave_irq
+ 	/* A failed read or a stuck status must not hold sdw_dev_lock forever. */
+ 	for (i = 0; i < WCD_IRQ_MAX_RETRIES; i++) {
+ 		handle_nested_irq(irq_find_mapping(slave_irq, 0));
++
++		/*
++		 * The RX slave shares these ops but has no regmap; the status
++		 * registers live behind the TX instance and the nested handler
++		 * has already serviced and cleared the interrupt.
++		 */
++		if (!regmap)
++			return IRQ_HANDLED;
++
+ 		ret = regmap_read(regmap, wcd_intr_status0, &sts1);
+ 		if (ret)
+ 			return ret;
 
-Therefore, I'm not convinced this change is beneficial.
+---
+base-commit: eedf01508d860d41c19f4b658d7bb5ecff15286d
+change-id: 20261212-wcd938x-rx-irq-followup-122a5d271f0b
 
-Thanks,
-Muchun
-
->=20
-> James
+Best regards,
+--  
+Yan Junzhe <yan_kernel@163.com>
 
