@@ -1,103 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797066993;
-	b=yavg7MJ8eUMPEf/Z+BycMH0P30r+zLNe80r69dohkaulKTTTVXjT8yf4+f6axaVxxS8V
-	 IStSaRMFI9rOIEeIAXrUn8H8MJ4UrXL+ObZletfVgUY/woGKFLbBLX35qpsFceGD4kwOp
-	 QKBsVNcqJzZrXwZpwQ2XI/TH2CDNK+jXumaG93lhnVX+Xn+my0OaezfRWeOMqDefXA5hR
-	 M0zmm9ZrxIS0aiifJ0fxNsb1ih5+sH2NkIDz1ZasnQerTP87GmYBMfHAiX5m6YV5tx058
-	 rPfGf/ra4tUAsJNwdTrnzMz49/VCdQujtyjC5xB63JI+wEw1xxN9IlyoELolJcbC2cQ==
+	t=1797067115;
+	b=t3wRGLqFAYPtbOYVfmavR9S/eOJqL8nV8fwqQHwOzxWK4TD+pm7lGvXDIEHTw22BI1jQ
+	 +0yG5p5uDgd5pCbflIxcLyJGqKEJXASJFFk1br2mwqFuFWEj89MwgwrpMseD6qbFCxUY1
+	 SqJsI7CegEViF527hudfYCClWx9pWPHH/NcL1PUWhM2MYLbS7wysvlspVdiDn3j0P4cBk
+	 6XvCXPDtIMFyNHAFQUUwdo+anxBsKnAA3Ic4qy+NTie3cfDF0JQF+EtM453nx8o8/56ra
+	 7TZGnpx18kdxwsfZoPhyZCBzLa6Em+eaIyQecUwqoQeTPHvNL+lRyH5NLMa2iLann0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797066993;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=qjTd8QLKJvmZLfTLj+p7pWXgdZ8m49gmLSWjanSngqg=;
-	b=zUo41zAPJGiSrWPmaaMICbhp60T3IBMzHn+oq3z0RjUZThojfIJRuGXWgLR9GMIi43mc
-	 Fnhg4uKmsAkpvI/0ZUnL2HO6wNV9DTe4G6eJJ7ZHJeqD+nlciN1mU5+/BTrcdHlRRULtF
-	 s7pmlRUml3WvMpth3v0xxis0rW0jUfNkwHmvCUIP5pm4ITMbISt86S6tf8eq0uA5x/dGJ
-	 rvteBgjSRDFXjtw5agzVf6xXR72h3TcGF5HvyNUucPwqmGICqewYil0f2isSvDMyk1oeg
-	 BOBcTLW0Toc6jgcHcRC84sRDCtl8Bh0pX+nGby5/AkcTsSl2RmLlUSPL6M0mTY2ZbVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067115;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=K8frtaeVFAYavLiHfT8WZFYkzxGSfMh3wBq0HcWQnF0=;
+	b=F2ZS7td4ksnnmoQ4laJRAJFngUmZVqHbGZF3aI3i/slg4TFXCr3sX4xc+O9VsxW1JjDS
+	 iZXDmujVGI4qqpuNRhvCKQpNQYYWVnQojov1LSqhAxLAFv9HmNkd3kEJ+H2x+hwcwr8Qq
+	 jFprS91e+TVveG8ssFx4RY4B6JQNT36z1dMZ9BD/mbN4XsJO/y9sSIqEGBvGMXJW5yzc5
+	 wGgQ3HM9KmW5gwWeH1bAdtccaTNp7IhWMi16OWF8S6MhxgcGD0bR4ZfcPho6f0g97qm81
+	 2pZRV5CheN709Kw24ThvIUwjN1xTWNWx9v0uqq5LHC/LLyaQN6Qh46vQezAVEw/7AyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LEAVw12w;
-	arc=none smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YmiTdqyE;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0038F606A32D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:16:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0038F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80BC3606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:18:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80BC3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LEAVw12w
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-93f20b304c0so145622685a.3
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 01:16:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797066992; x=1797671792; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qjTd8QLKJvmZLfTLj+p7pWXgdZ8m49gmLSWjanSngqg=;
-        b=LEAVw12wPOS86TF2cAneWm5aliF8MjUoqlglH2EGzBzwt9GixhWjnOYDQdSnpM60e0
-         yLdhrADFQ1sVMWrvljSAibtt2oimV/attvV8ydjbKqg4gARCw5C0FAVfeaUUGyVrvYAY
-         UeGzGSKwDR2Qcjl2/x1i02z5Fd5K/xvp5RFAxbg9iPAnbpXs42kp7KDwSkY3f0wv9mc8
-         IgOQ6F4r/9gXVpw0sND032BloIAFwQ+/iOr33e5ttUOMT2tyAnHXADzo/MNpkhQ9kBQP
-         6YqBMWAmDA89z+dCzszBrximHGbN4JwXRCZ9xymDz0yO+uqIurfwLBb0IA5CczLSW2Aj
-         9sNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797066992; x=1797671792;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qjTd8QLKJvmZLfTLj+p7pWXgdZ8m49gmLSWjanSngqg=;
-        b=jggKsNa11ERCM/YexNyZ5JqxlsLSJiNbUX0rLnyHmW/MSzmBrdHvM68KlQBTDJihoj
-         4yokWERiqv6/qFFc6Y2yAhnEO71v5HaNHCSviST+D/DwZFMzRAbClIjpe+rYtAQvRmr9
-         Kpuco6ck6XfJTuPjMmIN6KhUwgv1aLXh6Wnj7aQ6wSTskwfv6tcKWIVoqSqn8nT8NYtw
-         WeqJoOXD6cgRq9sYS758hh4WUYDMm/eBIck2WFokiSGR4LbvIEhI2k7QIbwiJG2V2rGY
-         UKjq12zBKEeaZubZ5ubYdwWn3dNN9sYLP0bJywsNyFSc3RGCf5cNJ1zEYlhSXOv+B62N
-         WBpw==
-X-Forwarded-Encrypted: i=1; AL+hErHmlgBfFSN25GjpMQd1HTrmZTvxdB2vfa/5nO5mtqTd3TboUlYjiRDSRyD+NJtMIi5VZWV+wheVzuKXnW8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+8CclNwiuPPfHe67tUxrSLyzUDXbq0yfEqRzc+FncLNy8nnZG
-	TrQf3wEl+mP+55Aj+xBotzqL+9LWIh/V7RJEMxkGa3dBn7VaymxUszg4x/lH3Rzx0+c=
-X-Gm-Gg: AZFdTZdaS2MkwI0V48pn9ioe6qKZ1/bxRtuQ/yNq9wCq9jDhz7sgAnntKWhx73W1J4E
-	FG39Pe0e32jA4qMPfj0uFpk8NuznNQ8dzuqwD5VH145AYl7qmOvAfnHsAgTpHLk2koYGz9omGN3
-	b2fhdtXx1Leiaw+VWx8ZVuTYlGeO55XEJmGo5NZTLZzJU7YWAW2sPW7W3l4bzbfvaW6Y4OWkjyz
-	pT3wj31nVth1KTNugqLO3nlQrY8qRsHNo1RU6OHa7hUUezF1pwp6MyextRUBZw2PxEX9fdIwTwb
-	kn0jOla9T7QUQQXfLmUMQGU6jqG+31ewyOvfpBtu7OUKDWHtCxyz8D3vxMy+aJJJVaGXGrZlwGA
-	gjrbwuW4J+CnWpynRwKI+xPaO0k+brc1U0LbgFHbB97uSBLuQI/ZDH/IN9U9+H7zXH8Hu0ycgnL
-	9wq2K4U0so7Mr3Duc4t5Mtby++A1ZQerYIQZ5ZfyqyuUrNHYG5JQE027Y795IDhE1Wl+nFaYEmQ
-	6yLsdqtlbuKWiHuVF0l+n+58Chp9qpZD3NA0LEWcaQHqk6gHNYfYtygsg3Z56jXVDuYVUiSkS2q
-	uhrm1A2MckalqeV7HJ9qW9EGkUflAmQPSK15P82Oqtto9Tsu3/WU2cu6Rie9Hl4XzFvR3DDBjzB
-	f/VxTCa22cIY=
-X-Received: by 2002:a05:6214:258c:b0:921:6ddf:1019 with SMTP id 6a1803df08f44-923f5e734c9mr22524456d6.49.1797066991959;
-        Sat, 12 Dec 2026 01:16:31 -0800 (PST)
-Received: from mango-teamkim.. ([129.170.41.73])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3f11cc0sm41236436d6.39.2026.12.12.01.16.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 01:16:31 -0800 (PST)
-From: pip-izony <eeodqql09@gmail.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Andrei Kuchynski <akuchynski@chromium.org>,
-	Benson Leung <bleung@chromium.org>,
-	Jameson Thies <jthies@google.com>,
-	"Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>,
-	Johan Hovold <johan@kernel.org>,
-	Hsin-Te Yuan <yuanhsinte@chromium.org>,
-	Jacob Riff <jacob@riff.dk>,
-	Prashant Malani <pmalani@chromium.org>,
-	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
-	Kyungtae Kim <Kyungtae.Kim@dartmouth.edu>,
-	Seungjin Bae <eeodqql09@gmail.com>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] usb: typec: ucsi: Use the Swap to DFP/UFP bits for the data role capability
-Date: Sat, 12 Dec 2026 04:14:25 -0500
-Message-ID: <20261212091424.300357-2-eeodqql09@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YmiTdqyE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797067114;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=K8frtaeVFAYavLiHfT8WZFYkzxGSfMh3wBq0HcWQnF0=;
+	b=YmiTdqyEIfLjWTIUsdj36vDj2CsJmU2BUUC8e1A6XTI5jB8xr1lHeqPpzLng5F4z3f5Q3d
+	Nze9SSTEIw874JEAlt/7Zdpl6LJItlOJh/Qp4Sd0clpazOiL/I4lCD6fqBmzNKZolTFa7b
+	101+Wc8E/hjD883da9gF5m5DlctHb0g=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-668-W58oi2p7MiORqIEYMyxTKA-1; Sat,
+ 12 Dec 2026 09:18:27 +0000
+X-MC-Unique: W58oi2p7MiORqIEYMyxTKA-1
+X-Mimecast-MFC-AGG-ID: W58oi2p7MiORqIEYMyxTKA_1797067104
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 047EB19560B4;
+	Sat, 12 Dec 2026 09:18:23 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id D55A2180047A;
+	Sat, 12 Dec 2026 09:18:15 +0000 (UTC)
+From: Paolo Bonzini <pbonzini@redhat.com>
+To: David Woodhouse <dwmw2@infradead.org>
+Cc: kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	xen-devel@lists.xenproject.org,
+	x86@kernel.org,
+	Sean Christopherson <seanjc@google.com>,
+	Paul Durrant <paul@xen.org>,
+	Vitaly Kuznetsov <vkuznets@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Juergen Gross <jgross@suse.com>,
+	Boris Ostrovsky <boris.ostrovsky@oracle.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Sascha Bischoff <Sascha.Bischoff@arm.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Jack Allister <jalliste@amazon.com>,
+	Dongli Zhang <dongli.zhang@oracle.com>,
+	joe.jin@oracle.com,
+	David Woodhouse <dwmw@amazon.co.uk>
+Subject: Re: [PATCH v13 01/26] KVM: x86: Improve synchronization in kvm_synchronize_tsc()
+Date: Sat, 12 Dec 2026 10:18:13 +0100
+Message-ID: <20261212091813.1346141-1-pbonzini@redhat.com>
+In-Reply-To: <20261111180922.4177927-2-dwmw2@infradead.org>
+References: <20261111180922.4177927-1-dwmw2@infradead.org> <20261111180922.4177927-2-dwmw2@infradead.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,79 +103,60 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-From: Seungjin Bae <eeodqql09@gmail.com>
+On Wed, 11 Nov 2026 10:08:57 -0800, David Woodhouse wrote:
+>  	if (synchronizing &&
+>  	    vcpu->arch.virtual_tsc_khz == kvm->arch.last_tsc_khz) {
+> -		if (!kvm_check_tsc_unstable()) {
+> +		/*
+> +		 * If synchronizing, advance the reference point to "now"
+> +		 * so the matching window slides forward with each vCPU.
+> +		 * Extrapolate from the generation's own origin: 'elapsed'
+> +		 * is measured from the most recent write, which lies on
+> +		 * the generation's line only for the first matched write.
 
-ucsi_register_port() derives the data role capability of a connector only
-from the Operation Mode field of GET_CONNECTOR_CAPABILITY. It reports
-TYPEC_PORT_DRD only when the DRP bit is set, and reports TYPEC_PORT_DFP or
-TYPEC_PORT_UFP for an Rp only or Rd only connector.
+Ok, the last three lines are the ones that caught me.  Let's
+move elapsed just before "u64 tsc_exp":
 
-However, the data role swap capability does not depend on the DRP mode.
-UCSI 3.2 Table 6-17 says the Swap to DFP and Swap to UFP bits are "valid
-only when the operation mode is DRP or Rp only or Rd only", while the Swap
-to SRC and Swap to SNK bits are "valid only when the operation mode is
-DRP". USB PD 3.1 Version 1.7 Section 6.3.9 also says that "DFPs and UFPs
-May have the capability to perform a Data Role Swap", and that the Rp/Rd
-resistors do not change during the swap.
+		u64 tsc_elapsed = nsec_to_cycles(vcpu, kvm->arch.last_tsc_nsec);
+		u64 tsc_exp = kvm->arch.last_tsc_write + tsc_elapsed;
 
-As a result, an Rp only connector that reports Swap to UFP, or an Rd only
-connector that reports Swap to DFP, is registered with a fixed data role.
-data_role_store() in the typec class then returns -EOPNOTSUPP before
-calling ucsi_dr_swap(), because cap->data is not TYPEC_PORT_DRD.
+and here:
 
-Report TYPEC_PORT_DRD for an Rp only connector that reports Swap to UFP,
-and for an Rd only connector that reports Swap to DFP. These bits are only
-defined since UCSI 1.1, so check the UCSI version before reading them.
-The power role capability is not changed.
+		/*
+		 * If synchronizing, advance the reference point to "now"
+		 * so the matching window slides forward each time a vCPU
+		 * matches the current generation.  
+		 */
+		u64 tsc_elapsed = nsec_to_cycles(vcpu, ns - kvm->arch.cur_tsc_nsec);
+		u64 tsc_now = kvm->arch.cur_tsc_write + delta;
 
-Fixes: ceeb162500c3 ("usb: typec: Separate the definitions for data and power roles")
-Assisted-by: LLM
-Signed-off-by: Seungjin Bae <eeodqql09@gmail.com>
----
- v1 -> v2:
- - Use the UCSI_CONCAP_SWAP_TO_{DFP,UFP}_V1_1 field names, which
-   fixes the build error reported by the kernel test robot.
- - Read the Swap to DFP/UFP bits only when ucsi->version >= UCSI_VERSION_1_1,
-   to avoid the warning on UCSI 1.0 controllers.
- - Change the Fixes tag to the commit that introduced the cap->data logic.
+		offset = kvm->arch.cur_tsc_offset;
+		if (kvm_check_tsc_unstable())
+			offset = kvm_compute_l1_tsc_offset(vcpu, host_tsc, tsc_now);
+		matched = true;
+		data = tsc_now;
 
- I found this by static analysis and have not observed it on hardware.
- Section 6.5.9 of UCSI 3.2 says "If the operation mode is DRP, bit 2 will
- denote whether connector will accept any data role swaps that may be
- initiated by the port partner", which conflicts with Table 6-17. I have
- reported this to the USB-IF.
+Paolo
 
- drivers/usb/typec/ucsi/ucsi.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-index 9e453d216c16..464c4dba2303 100644
---- a/drivers/usb/typec/ucsi/ucsi.c
-+++ b/drivers/usb/typec/ucsi/ucsi.c
-@@ -1861,12 +1861,19 @@ static int ucsi_register_port(struct ucsi *ucsi, struct ucsi_connector *con)
- 	if (ret < 0)
- 		goto out_unlock;
- 
--	if (UCSI_CONCAP(con, OPMODE_DRP))
-+	if (UCSI_CONCAP(con, OPMODE_DRP)) {
- 		cap->data = TYPEC_PORT_DRD;
--	else if (UCSI_CONCAP(con, OPMODE_DFP))
-+	} else if (UCSI_CONCAP(con, OPMODE_DFP)) {
- 		cap->data = TYPEC_PORT_DFP;
--	else if (UCSI_CONCAP(con, OPMODE_UFP))
-+		if (ucsi->version >= UCSI_VERSION_1_1 &&
-+		    UCSI_CONCAP(con, SWAP_TO_UFP_V1_1))
-+			cap->data = TYPEC_PORT_DRD;
-+	} else if (UCSI_CONCAP(con, OPMODE_UFP)) {
- 		cap->data = TYPEC_PORT_UFP;
-+		if (ucsi->version >= UCSI_VERSION_1_1 &&
-+		    UCSI_CONCAP(con, SWAP_TO_DFP_V1_1))
-+			cap->data = TYPEC_PORT_DRD;
-+	}
- 
- 	if (UCSI_CONCAP(con, PROVIDER) && UCSI_CONCAP(con, CONSUMER))
- 		cap->type = TYPEC_PORT_DRP;
--- 
-2.43.0
+> +		 */
+> +		u64 delta = nsec_to_cycles(vcpu, ns - kvm->arch.cur_tsc_nsec);
+> +
+> +		data = kvm->arch.cur_tsc_write + delta;
+> +
+> +		if (!kvm_check_tsc_unstable())
+>  			offset = kvm->arch.cur_tsc_offset;
+> -		} else {
+> -			u64 delta = nsec_to_cycles(vcpu, elapsed);
+> -			data += delta;
+> -			offset = kvm_compute_l1_tsc_offset(vcpu, rdtsc(), data);
+> -		}
+> +		else
+> +			offset = kvm_compute_l1_tsc_offset(vcpu, host_tsc, data);
+>  		matched = true;
+>  	}
+>  
+> -- 
+> 2.43.0
 
