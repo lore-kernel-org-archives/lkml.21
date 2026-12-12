@@ -1,99 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797084144;
-	b=fL4BeC4B9iVRzHm5XEUFr5ue4C1Q+Y8FzKkfgCvaRJY8ZYURqP1qLUQKu7IRQTlBpjaj
-	 +FvLscy3tKmaOcichicBPvp8av/YAnqSwL1rFMK/CwDYKLqHOiHcxlbXT3geb0ZArZ9Gz
-	 cKvdAN0B3L2fry8RHILhy7fGnGgdRao+9tymdXYOqAA8hFJZXKAwBXIXqCjAiSn4+8w6t
-	 t5djmv1nDpN8kKFSS9gWS1OtIfsieCQU7fIMm/4RGib0gJaDtG2hns5ri61sidtehWTSP
-	 zroQE1wodeZ7BYiavG45FIrsMobsz+3kfqn3gCc0j5bgpeeYtqydVYQuuv0kiKRtg/w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797084144;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797084153;
+	b=Yq9Ly2maXpAf9vQ3rVfyScqFYREPyIM5SEdSHvMBPSdw4zDnQWrcLnso9WsVoYLEGUol
+	 a9WaYVvJH5hwlYcfxAEChxBL9yZOebhL7WvrZbJpol25ZAUVWFQecYsw7RqAzEiyqbYEy
+	 eYZ93Iy1t7cyJIDNrT+jRzTRCZ/tC2xWvZp8i+ciLATl8fzcjASGBKyOaAg9S8Ggb+IoE
+	 CWPnlBEHvRnKQSHMoJuH9VKy1KVwf+k7/URLowQvP31SQ8wMCGq2ghYUhZ13eRpLejBEG
+	 82doe1ADM/wEGqtMoqzYhDcE/O232b8a33/NjfsMUMXxo6GnmvGvc77375ZrVDQIo1Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797084153;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=88+QYQMVBxF8VnRYlra4a/hrmCeXjAFMwUOrZFm39Ek=;
-	b=E/Shk2ksNSzu4+24xXjR1OHFDVC2tpc6pEPk9KkDKn7XVuQBYfROq8vcgLswbWNMWI5/
-	 VIrBiONZMjCDy0g9wV9tYcrT80hnmmdcOZ2s6yBNHofBjmMLx5/z2I3AwtBwgbEw1pzMI
-	 C8BMWN5JSBNIRgoLfVeveBZ6Sa0duD5uRlaV4BYQO2hmKdJEkBnGz7i4uJsxPStKLp0Ad
-	 8gWg+UKlM3DOM38xBr9M2BF+2pIJMRUNLyi1u00NT3SxLOaY5xcO1iGXFor2ENANLbFhE
-	 kXKc9umr5ML/opQLxV/+/Q9SEvORcNxPT+OwLOT1HzcjxSgk3W4H9m+R2DXr9ludZkQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zVRsZ7Cd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=H2D9L+AyzNTQB7VvaNtEzbeRSv8fpN2Pe9/d6Z1JyeU=;
+	b=c3OCD+qOB2ujwgbDdk6o+9sslpZDmSOLIbIKzgVpBwqGrn+yrugdFOL4C7/Ku58OBAnE
+	 yaVpPl960H9LlJQPyl1MFqYIFtWJpVMSpmQPDFde8BDa3IO2ZQVoII7A2oBRprbS1nDEy
+	 GLi76ZKgTvc0z9GCrcsNzjRZCSskEmsg8NOqruS+h5hW3EEwUDeUywdDUEWOcrbwyhWYu
+	 tmQnCtH7YaFMVPmi5FJHdjFsa2uAcRMy5lQn04N6hQGBe5HN96Cox8sC77jVLrw2J78MZ
+	 6M7Fy5CG6QQ3+MSHxKxvNy8sFpY9qe5GwWv1JclCVqifV2FCHczvB/ZE+ReLNdbqKRA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=kiC3rlkZ;
+	arc=none smtp.remote-ip=209.85.167.181
+Received: from mail-oi1-f181.google.com (mail-oi1-f181.google.com [209.85.167.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ED73606A32C
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 14:02:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ED73606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62081606A327
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 14:02:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62081606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zVRsZ7Cd
-Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b5f67966adso16415467b3.3
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 06:02:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797084143; cv=none;
-        d=google.com; s=arc-20260327;
-        b=lPoTagSPWGuUfBpUe7SoaycSk+hPPTsgOLvlQohzsfNxM4Exk/AtpkBU4ui6Vgvf0r
-         15/3n79PPNEutj+Vi1fsJwhYrxGqOXKZ0L4dJhKAwb0RzZyFxfHJpLSZwxGkr6spiZ/h
-         PHv8Tslr82gDAoF+4xbEqU1URVrlDev21XTDjOTdj3LuMbGVsdgkKT8AaNdii2+Rf8yy
-         ros9RKlYAM0/0cM1n8Sq1gednsxgMRiXKHKk5MxyRrsjKz0H53ZEIEhfmqvRgBPApegV
-         u1TytGMiEiC2kdcGG/OYIbF9thCyTNIJFsyb78vxh+5s7CVQLksyoEYfhcQSZCK4f7zJ
-         oDOA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=88+QYQMVBxF8VnRYlra4a/hrmCeXjAFMwUOrZFm39Ek=;
-        fh=aKA3/gUt1T2+zuSNJYRD8RDg8TItqXrivODELgvX0Bs=;
-        b=F1omUGoSnHt4ZjiuaN+dvhoMdZ4ai5cvaR+MUb64jp3+7UtQNK1gD0BhAorBVmkTna
-         gGBFHonUo36fpLxypdBiH+7b7Z4PkwMDk5QOg2RgNjph6W47Q913fOqkA7iy7+473Rr6
-         XHthbjiaCnqi4uOKkDk2s0dZ74H9CCjiB8JHSVwavRRUNFFyIkDDN5hbPNvhZKKz07lw
-         GpLA/iVFjUlNYJmTOQY3WCDtA4g9joWJVhIx5Di+4pF+cVONFUKfeZuW+2/Acb6kgVjb
-         gSkO/sDZ1p1KaL1K2Hec8S8ZxhiaCcMv5pEL6tmWERWjlCZ20DJzV4bD6psGNoQ5FMid
-         q6rQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=kiC3rlkZ
+Received: by mail-oi1-f181.google.com with SMTP id 5614622812f47-4d7034a99a9so1193587b6e.3
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 06:02:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797084143; x=1797688943; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=riscstar.com; s=google; t=1797084152; x=1797688952; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=88+QYQMVBxF8VnRYlra4a/hrmCeXjAFMwUOrZFm39Ek=;
-        b=zVRsZ7CdsunkR8WwqZOTj8Al+MGniZLb3zMMEt8AvAUv3OQPaFmEuOxhOEd77zi362
-         pi/1Ul9lSbm2Q6kSDbPTlx2YRVuZ4jRUgGGoYkWl1I+tvdSBXLRERVRTZSEr7BBGpSAa
-         VvWJKufF9G9kjXLuzDgIX3sja7PTkhbzZbI5ldOiONVqYY+rwnH/+wzgZEZY5MnOjiLW
-         9niLHLg5Z73jdFaQ3RpdrFCQYbBHopSFAMqElBZxwicGLtbKoOyoq4BNrFKejT2aNaOA
-         549+jUgRFVp4Z0QhJwwSXROSaPpd2dRIkWGwysCxIS18SfHB9na+BkRIFIODQOc5KLuo
-         iMew==
+        bh=H2D9L+AyzNTQB7VvaNtEzbeRSv8fpN2Pe9/d6Z1JyeU=;
+        b=kiC3rlkZjz1Cv/XRPwXzFsmiLaLfEuDOtP9r5ACrRwTqk4v0ip2EQKs+0sF8wG53zg
+         rCmDJF2qcm6Dt8KwKmG1abPrN17EBhZHHePXoNU6vB5vYJeBa9IiS0HXzlc9m1vQlUWH
+         HVgvBeSWNu1ddJMmPjRedNNilfzoRJr3/xkVUH9h7+Oy/EGd3Gcv1xTBe7vE8ZOMXlT2
+         2z8cok71HBzkEAHSB15YSNe0+dAe7qQNbb6J+ditvfzQc1hXsVGZ2BWNHPE9E1r5t5U6
+         jwep1cAsgF5SKScl9HcoBdcwXtijGpoNmP/ZJZYUmWghZEs0OTbPh2FqNOXSp+Sv+vft
+         pZag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797084143; x=1797688943;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=88+QYQMVBxF8VnRYlra4a/hrmCeXjAFMwUOrZFm39Ek=;
-        b=ZGsAZWjBnHy7pUb+DfeWy5XQxfDoEnuYqdQjS6V3rc14B6dacQ3p8dohQTqdVm6Oxu
-         O3gvDIPed0pY8s4hZ3B1jI/WHwA/poQPgO747b2ApIVMRwionNhxeFKx3u58uE/k1dZQ
-         lVLX4zkTqaRPuqrNm5eAUKsd9/oLK47FNpEO0Si1LlVOhwubJA3Q0It4iRNx+Zdyf842
-         QgaQEwwrMMHK/Yd6lIVdbPwUdp5fcPnLifBBJQknsnEpby+o8o2PHP/qy02vXx7H1q4O
-         NFYcTs+6rEz662u+xCLEwW6W27xRQBVGBN+HogWFR9+6AQCwAHSNKuLv/fdp26UrllaI
-         AhGw==
-X-Forwarded-Encrypted: i=1; AL+hErHzDE98RyxfNJNau+AUl83ADQU/qIo7n+2PUeIpcX7Ggbh+/d0FHC+Irq5Q3ZJGigNuG8GTdCU7w8k3gmc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uElS02hIRid+BQemKxTtUYojyGhQDlnpG5wYNNQZk1rNul4g3hP
-	R/NqIZRR3YBIZymLNeTDwaqMykLMd/GJXlba+mcqqsoaD76hRluAz6LcX/cVgiD6LPQVZDJ5k3S
-	8E5bqWRzbGViwlw28MUgEi5yZmi+oEEs=
-X-Gm-Gg: AZFdTZeGLSx/vWZDVNMoJZ/a+WIbj0yPoVt43bfi3+EePp/Rc78peOPPSwALgDanJo4
-	dqE4CNS6iJGQDvHvYboi6shjIK5fnupUalQ+EtLwczqTSl4nhIhN14UvCA+NCNxxdc3/OxPhfz6
-	NRFzI6ISq12Yx4G0LzM214fMj8s2S/Sxaw+RRXw5QeWlNkxk0oe1Kym1sX30ydMab+6Unsoyncl
-	fQz5UM/dosgBBtELMNv4XMmEg5UuLw9YC1r4ZTJzq5vHUxEm4Wgv+62+SZbv6FMwHzb0+dWsYlN
-	mUkTEYr5j+eBj2NhlqVSOK8eOY2j6RTwOMwTPMLqzpHhH9NAjdCM8x6kmF5ecDyRG30JhroU9ud
-	WjHhyz0uTTizZfTRM3CN+echuokEARXZC4fGUh94=
-X-Received: by 2002:a05:690c:348a:b0:8b3:5b88:a21e with SMTP id
- 00721157ae682-8b77781fef0mr3437207b3.31.1797084142944; Sat, 12 Dec 2026
- 06:02:22 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797084152; x=1797688952;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=H2D9L+AyzNTQB7VvaNtEzbeRSv8fpN2Pe9/d6Z1JyeU=;
+        b=B4ZWDjR6+plsMvwaCrQ7SgZxGusNHCfZiFDQsMJLFyy+O5cgMXNFGBrvJVifC38/bK
+         7i4pL65syt5hPIbFqOmLigueoT0GEQvLTYyw/s0BZjDYCZoNAz6dLZa2WsXjiU5oIZdo
+         9CCbZD8PogyjsB5HgyYOucsU/XOWjX7aXhr7UZZGJw5joVw1U4ruLHJ4aojlgZrxfcf6
+         /6uq1OlmL23MXONdIZtqF3uykvZPM6hJTyXegxVQ7ppy06me+soLdK3+mqqOyVuMwBFa
+         XO7cTITurggjiJ907j+R+8S9TPaIWXIbyPfbU/TVIvoAGGzou6M3dZChd72Hw5Z4kp7B
+         Zg2A==
+X-Forwarded-Encrypted: i=1; AL+hErEKrdLLliqxTcL4lu/ZUb8l0zvZeudpkf9jAlFM3/4HnqmikTDDnvII1wfNSzey9d9lV4km5pHMKXrB0k8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/9btYWx+b0hlKts+d1kuqJf6cGfImhR4aZBXh48++Mur5Uoux8
+	y9eQH73s4De6SGEMssyCZg7JMgr3QirWh3NVzirXJ0sTuUVSLhgjCFhNbVKLXeBZOpU=
+X-Gm-Gg: AZFdTZdzbLqgL62UOXvjU8KNwlN8jekB9ueCZN566+RHXkuPH+t71+tgrskoIMRmVCY
+	E0o9mss6JzJ1LaHMDF21W/wVt3L3gqI1wDt91YfNZrnoUZ/HGLsiPAl6BBdQow0XnzYTTUU/Q7g
+	E4fNAlInLUy7tQS38JrrEp8froaKjmDug2FNs6PY08LWr3rCVgJr4hjm/6louPJ7Rf5VwVWLC99
+	iQQOVB1xNhC7E1Ttl5TPlWuUEngR9H6jdNGgb4jyEUUELkpy1R3dhbT8rQfcRUZ55QzqnEPIBqe
+	vLGwutW0OIV56OjgHKe8v9z1py3qH4sBONqCBeQSRNOsxuFLv9MvIUG20E3Z2XQlBu/aP0G5w4W
+	V8t1zNaA284xh6AjkgJkoNzhTP6rI6gq0+zuL+0SAIwUdR2AURdFBXGB5vUTs/mfVUsjEeKH73k
+	fFWAE2m7npuLkhp7sBk7Hi74rTiG/fz4nQiFuJcuyTsEUzqw7UzUNefiibqY8IV9R3U9nkGBdIJ
+	erY4pGDSMByCRTAAy4oVXTilygdOpkn2yqx/y2BvL8RvCTlnuJkldBmDIZYKwiGtqVq9bK1CZYi
+	H+6J5+mRojRAr2tSzHfNF7jum7Io1mArwg==
+X-Received: by 2002:a05:6808:c2b4:b0:573:d802:fc1 with SMTP id 5614622812f47-57fedcda84dmr1303442b6e.30.1797084152032;
+        Sat, 12 Dec 2026 06:02:32 -0800 (PST)
+Received: from [172.22.22.234] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57fe7236faasm1358106b6e.15.2026.12.12.06.02.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 12 Dec 2026 06:02:31 -0800 (PST)
+Message-ID: <6fcdc23f-de01-4a9b-9b08-e2bde36e021a@riscstar.com>
+Date: Sat, 12 Dec 2026 08:02:30 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,36 +92,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212-pvr-unmap-all-loop-v2-1-e1a86e3d491e@gmail.com>
-In-Reply-To: <20261212-pvr-unmap-all-loop-v2-1-e1a86e3d491e@gmail.com>
-From: Gyeyoung Baek <gye976@gmail.com>
-Date: Sat, 12 Dec 2026 23:02:12 +0900
-X-Gm-Features: Aa3M54oUXo4NBUJUyG67hklUZI14j40b58XhGuI_SBXrPNY3QoyygQQq_BUDGMs
-Message-ID: <CAKbEznsmp3MfRkjtE1GMUBPBTxAKgb3yptd+ENM1h4b-u4w9HQ@mail.gmail.com>
-Subject: Re: [PATCH v2] drm/imagination: Don't retry a failed unmap in pvr_vm_unmap_all()
-To: Alessio Belle <alessio.belle@imgtec.com>, 
-	Luigi Santivetti <luigi.santivetti@imgtec.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Matt Coster <opensource@mtcoster.net>, Brendan King <Brendan.King@imgtec.com>
-Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
-	stable@vger.kernel.org, Alexandru Dadu <alexandru.dadu@imgtec.com>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [tip:irq/drivers 64/66] include/linux/irqdesc.h:82:25: error:
+ field 'irq_common_data' has incomplete type
+To: Thomas Gleixner <tglx@kernel.org>, kernel test robot <lkp@intel.com>,
+ Daniel Thompson <daniel@riscstar.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ x86@kernel.org
+References: <20261212004313.QTsPUaG4-lkp@intel.com>
+ <f218fe1e-8b76-466a-ae46-41b70b08eb9a@riscstar.com> <871p7neyqx.ffs@fw13>
+Content-Language: en-US
+From: Alex Elder <elder@riscstar.com>
+In-Reply-To: <871p7neyqx.ffs@fw13>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Sashiko's review raised two points.
+On 12/12/26 1:36 AM, Thomas Gleixner wrote:
+> On Fri, Dec 11 2026 at 21:37, Alex Elder wrote:
+>> On 12/11/26 5:50 PM, kernel test robot wrote:
+>>> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git irq/drivers
+>>> head:   2204e3b351575f9afd192735f7fa7defbe48bf7b
+>>> commit: fb28e33fb45cc12c33753b022f929f2c02eb2d8c [64/66] irqchip: Introduce TC9564 SoC MSIGEN support
+>>> config: s390-randconfig-2200-20261211 (https://download.01.org/0day-ci/archive/20261212/20261212004313.QTsPUaG4-lkp@intel.com/config)
+>>> compiler: s390-linux-gcc (GCC) 8.5.0
+>>> smatch: v0.5.0-9187-g5189e3fb
+>>> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261212/20261212004313.QTsPUaG4-lkp@intel.com/reproduce)
+>>
+>> I need to do a COMPILE_TEST build on this.  I'll do that
+>> tomorrow and fix up anything like this that I see.
+>>
+>> Sorry about that.
+> 
+> Happens. I redid the commit with a depends ARM64 for now.
 
-Point 1 (L1/L0 table leak) is the TODO we agreed on, so I'd leave it as is.
+A trivial but wrong fix is to delete this:
 
-Point 2 (GPU DMA UAF) is new with this patch: after a failed unmap, the SW
-cleanup drops the GEM reference while the PTEs are still live, so the pages
-could be freed under the GPU.
+   #include <linux/irqdesc.h>
 
-A proper fix (an unmap that cannot fail) looks hard, and I don't know how
-long it would take. Until then, I think we have to accept one of these two
-on failure:
- - keep the VA and GEM ref as v1 did: no UAF, but a leak, or
- - free in SW as v2 does: less leak, but a possible UAF.
+But that's where generic_handle_demux_domain_irq() is declared.
 
-I believe either is better than the hang we have today. Which would you
-prefer?
+
+The real problem is with "irqdesc.h" not including "irq.h".
+
+The irq_common_data structure is defined in "irq.h", and it's
+required within "irqdesc.h".  But "irqdesc.h" does not itself
+include "irq.h".  (There might be a good reason for this.)
+
+I've become accustomed to sorting my #includes, but in this
+case, "irq.h" comes after "irqdesc.h", and it leads to this
+issue.  Simply moving the #include line fixes it.
+
+I'm going to a little more testing, but I'm going to send
+the following as a patch shortly.
+					-Alex
+
+PS  I now normally compile on a bunch of other architectures
+     before sending code for review.  I did this previously
+     on this code, but neglected to after making these latest
+     changes.
+
+
+diff --git a/drivers/irqchip/irq-tc9564-msigen.c 
+b/drivers/irqchip/irq-tc9564-msigen.c
+index 07ef7eccb4d4b..bf34f3c5648fc 100644
+--- a/drivers/irqchip/irq-tc9564-msigen.c
++++ b/drivers/irqchip/irq-tc9564-msigen.c
+@@ -2,9 +2,9 @@
+
+  #include <linux/clk.h>
+  #include <linux/interrupt.h>
++#include <linux/irq.h>
+  #include <linux/irqdesc.h>
+  #include <linux/irqdomain.h>
+-#include <linux/irq.h>
+  #include <linux/module.h>
+  #include <linux/of.h>
+  #include <linux/pci.h>
+
+
+
