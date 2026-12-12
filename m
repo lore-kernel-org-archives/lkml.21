@@ -1,73 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797061507;
-	b=1SzHCHkWUPHxtLCDaRvNME/o/tTzF8/1E34pmzWH7CWxXjOafCRORjynNvyNaSxIo0oB
-	 KsC5kfqYEr25q9oah9ffcit+iReXTAYBiWLaYh3bF5aJc8HOSWd3bXBgDoxjV5yWaeHaI
-	 7QUXHc6jpM3bLt60LXE0rRJ59EEcmTXCBw3y2hm1FgUTkwDSIkMnaH7RMo+F+H971wes1
-	 OjfeVcKJrr6c/shBcmHzbSIEAwZSJ/ejrCO38XJwLhzabI6bYu/erYOlpQbvkRW1F6Egl
-	 /z2HaDzJUdb6IE1Cq6inegCUO+k+oDjGS1/sU6/lXswU7ffOVpZzj3m3XH9smtKX7Ew==
+	t=1797061540;
+	b=BtBP+EGFI816JrRy7w+0dkjHBq8GfnO8jel1xy+CuTGFsDxocSV01pJH7zo97Omm0EvZ
+	 0CHdzmOQZoB1t67sPaXcHBFdU9U27DVBWai1QX01w1Emg/KMudB+IhIam3Wsn3mBa83Ma
+	 NiqAMLL8rHBLS4ZV7xIQ5mpVURIq+kN6oKzzdoAWWEwV7dD37LIIYqBcFykGAMJqYDKNY
+	 hHEiM/ka/Ia8WZskbC4pWjo+0yfkCsdBbDI8+1yLCZyirdJIY9SBHtKMOjM0glvnQJZRc
+	 R/2ifVeaii1JWK9iIgKni9Bz+hRz1CAgmal0caip4y0goITChIqBAqSW3zeLgUJjjrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797061507;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=o1pBef3FCWntjqnhzbqF5rZlmpjtE6NKSvLxiGxTtf8=;
-	b=a9sXeI3ikqImfzAMBrhKrciI0XfRZtOfr2oDp34Cu6v7Neji386zMN0kfPYF3T7MKJZA
-	 fYwVgjeUsYN9A1vDIhs6u8lWUMklN3FsNVUzqSK4Pdk3Scn9aGFeBe/AAkhB86fhPw/u/
-	 LWB9KaIH4wq886vO3cYGnJWlAfTMbb0fV/zFidD93F5QUOeSELNoeM0ip2V2Kc4SNo7Nm
-	 7iS48/EBBtwoEoKBO14i2gQYhl/KgZKiH5jhpkODuw2JdBF5SOtbyK4uXBjedpU4ICo2s
-	 pBhPS7ug4aLOer4W8lhlNuFXVjyPUaDNGqzAjK0+dMU6b721RTE+XD92YfpVQialaUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797061540;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Kyrn7Gl7lWvVIErFP6/vN5EeqL+FvTKo038LwHdsltY=;
+	b=b8mVyNDpkeTswv73gD2T89tX9mmmPw1qJIDZ+BDSUms4u7rqtU3CM+Akvfc8msZ1pSvD
+	 fwr23KlyRiW43jSqAdbEkyEgtTk+9S/GA+hqVf+KJQ+TfluamMyqSCpLBLrLlzSvhRUuM
+	 BoQTugA1os8kPAvcf1DoxGBpeVzX4lALqQPU+HGp7VgpHVyFcFRQUEqqHnPngGkxznPZu
+	 R5tXm6aJgI60M7XAyab7f1RjHdnGabvC7gAjC7c1sDsIBdVMeiE8WX/rfPiLiEUccTKt0
+	 9rch35dML0wqQStlOWmexVaiYOHMzcoLS8YxidTplsS1/f1s9w1aLjj+8BcrwtKWOYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZM3w+p/F";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Swb3ooHs;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 160B7606A32D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 07:45:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C092606A327
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 07:45:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C092606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZM3w+p/F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 608941F01562;
-	Sat, 12 Dec 2026 07:45:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797061506;
-	bh=o1pBef3FCWntjqnhzbqF5rZlmpjtE6NKSvLxiGxTtf8=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=ZM3w+p/FD03kBDGrAOOTSC6OIQnejTyEXcv6Wuu8BH8Ds5anZWr0EYrTCtBm42tf9
-	 ObVfMoyCz8S48YhZYt95KOvjGHFzA5m2kj5aBjZVRnZly4cw40p+KUCeTa18W/G90+
-	 3imAk0SWLAxn6uzcJK0Y79qFb+PxMfU9jwZPko7BVhlE8qFE2YgLVCpdMfEPJp2ZMP
-	 PDPYxYn3HD1laVxksrEWDq16BubDRNm+zpJsAKUoxH4NpaLhpPNG3Q3IqYns5ZzhvJ
-	 9YuB5eLd7wjNsjgASFOpTy+nS36s35dNz9r++MsEYxHDipQv0qeQ42oORKv1Lc1gYz
-	 0fJlw5u9nWhoA==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 81C70198003A;
-	Sat, 12 Dec 2026 02:45:04 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Sat, 12 Dec 2026 02:45:04 -0500
-X-ME-Sender: <xms:f_sca9MTt978fcrchtQkmZrk577VIQR_zZO9n5puGZJMHyBPrtPy3A>
-    <xme:f_sca6zW1WtF8Fu0Y4weoeBdLv2vFD-DQUq3KIIY4DePX9ATqmgtUEG98SCgqkdjR
-    0GzFp2Jh2BlLyVxczB8h9KQNmktuKUOu4TWh9SjkmG92P9zycK9VKhw>
-X-ME-Proxy-Cause: dmFkZTEw4rHVH/OxQzKk03u9coK6lBldIpBKjtf5+OJ3mpOuXUv9XJcN+ZgEthdJ4ZwG8R
-    ExG2lTy58DNhl2q5xjVgmUenU+wbvy3CJChZjBxuPPOXSXRqO6IXnt6vHfF4tgBXJASOf0
-    kET8bDzoTr3vOcabHv1LaCNhbDbB8tVKlTwO9hCB5XYIRZzK1P8BtPeDBpNwAt6Yn2X1U0
-    dRair43SXuqT4fayru55szqMDjs1NG8xo+qf9JPqzcuROql9sptn7SqAC51TKt3p0SuvaX
-    5kaYYepQBhRsltK3D1THCGFS1uahc2StRyunl6I1wAm0g/yYjDaiLsOv9htY4Jv18/FkHk
-    7xuJfqixq2Wk2QdVVrhJm4KQ6++SPfTGkXHh4TSMxZTPGACpOFbMHoQEQRaJ+v1jo5ay2q
-    PxawS31XpW2JN9+lw3ZsjPmF45k4XYBnSmWxc8N5SgfmkXsielaC3g5ISSUezO9PjmempY
-    mByzhHSw+G2lvLCRuF72tPtzLgpGkoQEZWXRbnSDWYie96q1AG70Su4tOXsi2Ly8tmxZL5
-    EcreS3RxrmL4KPrlraxcerbb+4QDAy6FCYA3aT9KzIA3GErDNT1/Wa6KT93jEeSFr+rYEa
-    LNa93L2DOa+vAQnJUEgJ2yF7dTZXYTGy9GKGg6Hv4upFeI5UEAuIsnYxr1Fw
-X-ME-Proxy: <xmx:gPsca0ZlpZeOERhgNVM-ZmOGCwGFerV7mxmLR1tFn1sM70mg2r5tPw>
-    <xmx:gPsca2x5-UjlJUR25rvzZTFLT1yQRJivx3OnL1ZVDvwq9feTcRLfdA>
-    <xmx:gPsca0i_rcu3aC4TswCU-_HCH2n5QtxzlEa6-lfkamGRXA5pHocIpA>
-    <xmx:gPsca6n9eIT7srn4p4NXuv181ZpqA2xlGV7kDKJ2oTMXg9LjvbLZ2g>
-    <xmx:gPscayhF5Q8lCX9BfaQDIcceu2pY21Rv8Fvg7qrNz89roCEub9ka1pEE>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id E0649F80093; Sat, 12 Dec 2026 02:45:02 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Swb3ooHs
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso3557102c88.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 23:45:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797061539; x=1797666339; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Kyrn7Gl7lWvVIErFP6/vN5EeqL+FvTKo038LwHdsltY=;
+        b=Swb3ooHsC6JS2jCNnFW3MrsrZLDMSDmZbnVTfq5NwaNoQR35USbTZ4PSGxOhI40q7b
+         G9PknPrUuXuTpg9ooU7IZ3PBl8HPWnSvk/xen/RwM0amQ/RnZnDb5IhQG1XJ07VEiq2G
+         p3jkNGNc2Um9B32HfhXM5k75N3EVHpap+0IY8JAUOFWtEoONwpLNbCej/NZvq268bvcQ
+         V0RaVLVpc/zoFYgRfgvqevaWylKNjIH6oV6uoNpLGGwLoOkkM9d1pmpZdG6BwTkEtNNF
+         lZFNaN1KnC8OVJ3RA66bS6YPK0h0GKY64mg9xADxz0+JPaMcgkJrYtVxegpMZzjdLEQw
+         7FWw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797061540; x=1797666340;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Kyrn7Gl7lWvVIErFP6/vN5EeqL+FvTKo038LwHdsltY=;
+        b=ARyq3mM1pOf+Fc58sH3aK0cPx/96sGtyqz50S6MUBo5BIajFg18iRelkTWhfTXRbRf
+         kD/LLcPJ4IT8PMiaFeQdRCVN/JrgUEyyVz3PZt/gzPrVhVpUgdMHN2EppXRdOqLAUg8h
+         lRUg+Kw/MJ0GBzbU+xLjeqTsUA0AirwsCrVFhq3A2Ux0SO17CJuRH5tFicpn4HUKDkkX
+         L40pxWoHWICAKb0dEssg1YB7mKGHAz5nmgNR1AuUL+BBcp45Py1Z3qsjEs5Yg5rtkWB6
+         E0VSC93ovDQuamkKFBoVFxDrB341bV+9vzVRvxAz+/7vcR1mKP7p3xoWNgV5EUZ7APgW
+         XQUQ==
+X-Forwarded-Encrypted: i=1; AL+hErEX3J/7YEQiKFxVxKXhLNTYPHTjMpfVkDd1DTUNbChz7/wEunDqGZK5k9Yp9OoikXF4TAD7oQ8QFI5h+bk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/+C/KfPjtEWrQLV7WNlfiX0/JIjt9nWwmzs2FhxrPlg+sGEl1c
+	3calW5tAW5M1dbb10fByNNxG9BukA14+1XokadrnP8jApC3f+mEZrU+Z4iPCP4pM
+X-Gm-Gg: AZFdTZcT2lewSJ66l8+F3D3JuJCkKlmUAvcOL7QwmNzOW3aRk5fElDXF+qN8WNYMeIe
+	MmeV2E7NYXeO7UIL8E31ijHR3NpoNxFGiRBza95PFu6afK8A0gJZs6IQaU4vHyIMY86XLJ9wq6Q
+	65991MUehyEF3O12tEAVCn7mpkh3rEKIzJZ4blbcDo4piOVj8daqejyjF+aYfPco3YeOjm1O/tT
+	DrAtjZngUhanD48Y/3cYUnsihoZqO0fNFu7ep31iAKoYNTdhd4TqzkmlPyFh4/gcDd8h89QLCyh
+	ATHp2B7beetIgs2pSBTCrsxacmRr2O4u8pOQwkH9F/+PjXrRBYXu3EfQsEUMTH1IlKdxVlYCAds
+	SFWkA6YZ+sBGoVjH1IzwloeTBRQzh75OVPGKOZxHNpYJZmls367NtmczUARWCV53Sssguow/7uh
+	K2juSX7wQGqdvEbhwoxD1d0C2KrnvwCsZJK2KQrJtbKU21mRutVH5wNxbL5L6cz63CgnKaGhtZH
+	gYFOZjMeiBXCbh8IDJmJr3pMXUlfkZFXbHhHS6UDkmpLMh8pb5iEizlHz4Zu1lv6iIgZHUTloZv
+	4qxGNN9FV3JIllOUtsdfiM+Tyi8B8EMpQK2iwx3kT+2OW3YKUVn9CdhoCwRcroPBO/nrImzLt/n
+	06mrRjss=
+X-Received: by 2002:a05:701a:cc90:20b0:1b5:342a:e4f0 with SMTP id a92af1059eb24-1b621b875bbmr800732c88.6.1797061539545;
+        Fri, 11 Dec 2026 23:45:39 -0800 (PST)
+Received: from X870E-AORUS-MASTER.kkp-group.com ([2400:4053:d960:1a00:fc86:6903:8c67:e17b])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm3579469c88.1.2026.12.11.23.45.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 23:45:38 -0800 (PST)
+From: Shigeaki Asai <asai.6265@gmail.com>
+To: sophon@radxa.com
+Cc: andersson@kernel.org,
+	konradybcio@kernel.org,
+	konrad.dybcio@oss.qualcomm.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	dmitry.baryshkov@oss.qualcomm.com,
+	abelvesa@kernel.org,
+	dragon@radxa.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v2 10/10] arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Align reserved-memory with latest firmware map
+Date: Sat, 12 Dec 2026 16:45:24 +0900
+Message-ID: <20261212074524.3544285-1-asai.6265@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211-dragon-q6a-feat-fixes-v2-10-213d08b9c7df@radxa.com>
+References: <20261211-dragon-q6a-feat-fixes-v2-10-213d08b9c7df@radxa.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,63 +108,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ATdDR1VaeI7g
-Date: Sat, 12 Dec 2026 08:44:42 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>,
- "Andi Shyti" <andi.shyti@kernel.org>, linux-i2c@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Message-Id: <39ccab36-d348-4a34-ac03-9c502ee77fa1@app.fastmail.com>
-In-Reply-To: <20261212034750.2883173-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212034750.2883173-1-yuanfuxie@stu.pku.edu.cn>
-Subject: Re: [PATCH] i2c: synquacer: initialize completion before requesting IRQ
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+> -		video_mem: video@88e00000 {
+> -			reg = <0x0 0x88e00000 0x0 0x700000>;
+...
+> +		video_mem: video@8fe00000 {
+> +			reg = <0x0 0x8fe00000 0x0 0x500000>;
 
-On Sat, 12 Dec 2026, at 04:47, Yuanfu Xie wrote:
-> synquacer_i2c_probe() registers synquacer_i2c_isr() with devm_request_irq()
-> at drivers/i2c/busses/i2c-synquacer.c:576 and initializes
-> i2c->completion only at :589. i2c comes from a zero-initializing devm
-> allocation at :542, so completion.wait.task_list is {NULL, NULL} while the
-> handler is already reachable.
->
-> synquacer_i2c_hw_init() is called at :596 and writes BCR at :245, after
-> both. An interrupt delivered in that window makes synquacer_i2c_isr()
-> (:357) read a BCR with MSS clear and take the arbitration-lost branch at
-> :374 into synquacer_i2c_stop() (:177), which calls
-> complete(&i2c->completion) at :195. swake_up_locked() treats the zeroed
-> list as non-empty, derives a list entry from NULL and passes it to
-> try_to_wake_up(), which faults:
->
->   BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
->   Read of size 8 at addr fffffffffffffff8 by task repro/79
->   Call Trace:
->    <TASK>
->    complete+0x5f/0xe0
->    synquacer_i2c_isr+0x129/0x5c0 [i2c_synquacer]
->    __handle_irq_event_percpu+0x115/0x430
->    handle_irq_event+0x59/0xc0
->    </TASK>
->
-> Initialize i2c->state, i2c->dev and i2c->completion before the handler is
-> registered. All three are plain assignments and initialization that do not
-> depend on anything done after devm_request_irq(). No failure path changes:
-> none of the three needs to be undone when a later step fails.
->
-> Fixes: 0d676a6c439028b046610f7593f4ddb62680f1fb ("i2c: add support for 
-> Socionext SynQuacer I2C controller")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
-> Tested on a v7.3 KASAN + lockdep test kernel (c03c1a14507d), driver 
-> built
-> out of tree as a module and bound to a stub platform device whose 
-> virtual
-> IRQ line is driven every 20 ms, with a kretprobe holding the return of
-> devm_request_threaded_irq(), the call devm_request_irq() expands to, for
-> 1000 ms.
+This patch reduced video_mem from 7 MB to 5 MB.
+The iris Gen2 firmware (vpu20_p1_gen2_s6.mbn) requires 7 MB; since this
+is no longer available, the process fails with the error
+"firmware download failed -22."
 
-So you are use a fake device to inject spurious interrupts into the driver
-before it has actually enabled the hardware? 
+If the Gen2 file is present, the system does not fall back to the Gen1
+version.
 
+Removing the Gen2 file allowed iris to boot using the Gen1 firmware
+(vpu20_p1.mbn, 5 MB).
+
+I tested the above three points on a Radxa Dragon Q6A (QCS6490) with
+Kodi on a 7.4-rc6 kernel with this patch series and the linux-firmware
+20261124 version files.
+
+The problem was investigated with the help of Claude (AI).
