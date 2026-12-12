@@ -1,62 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797064302;
-	b=1kwKQBHgEsVoM8lqxx0qNlzmvBWvwWPOmlvj535nOGq5A7JL6hBJZwArmZkk6wDp5H9A
-	 iu33yVXvR2FABbXe/65W04Salf8yz1Nssn3g7hgx8r1iYVe9Um8dmYlmQmRi9iS140rM7
-	 9bEgAtrF3nhmvRzrfDuOnOedrvPDq/3gcaCtonMPGbgBcVH/gHr1t8k937i81kte5A79r
-	 wt9vnAuRi2dxBvq94sFnsWQtSmFqnwRYjk6u/RACBVPV3yf2cCGTWqwt7uOFAU5zl3ind
-	 NsS9twPOdrV3ch78O+20I/D138JtTlJoFr2o+JlVozNeb+m7NNsKDc7qvIeBcqVWnIA==
+	t=1797064683;
+	b=ZyZwVPD6NkHpOwb6QULxAO41xTBUsynei+pwNHh0gaMQFlxXNTiTwuxSBPhpHftJeCx9
+	 /3hTULH57zRCMIxwSgIe1JFJpKz4o46nKxGUAqXJ0FxsvHMeQWMcxspsXN2kSfpC2+Vea
+	 OSzt8cClTBUc7i2r2ho102+vcAghz547VCu33/Pmn4toY6IAVAo+RqZPCKB5jUYI+1yXu
+	 aP7zOhmpvv0i44Fq7K5W+Rf6WA1vdGNmouhdsQAljm9YNht1EIn+8K+pXX+8BUHsVXbAc
+	 IHXQhHTjw5fRDMNNXa/sfo52CBLQ4E6BhVLZHaoO1bf2uCMI0Z5sRnnRzES3pEuRGGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797064302;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=XbdLTPTYSVfmh5NB4BT+utBmmlOFLnRGjQHkJXjAbzE=;
-	b=Lq0asLB+QhFz/Hw2TgGtQQPc0vgvxDaT3Q1XiJqc+fVqqe8PCd76/HpDAdmPzcyUtC2D
-	 e2iBsjH+qvOXmE02iSrwHXyEsPAOgvdxBl3ZMVU9ByMNsi9IqvJTLWoxkcESu1HqBv20S
-	 COt8vuGxCEger8IrcszQkuA2+HBtGpQtTk54Iz/c/XcW4zpdV9QwdwHFB5tAY1oFlH5Wm
-	 oK+ryctWEUnGnnqlhtq/VYsYdW6ORpeduD1aqev7JJy/vYjj/wtcrK18YrZb0NZjguHwI
-	 i0X0I4x69qrQWVIH6txyq1pw0JPq3aAHgmXGvi5MPq/lfA1UnkL6WxbMWaSVISyt4iQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797064683;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1k2AEgnF5FqXI+kYg/CkKxP4sap8CR5tdE85BKD96X8=;
+	b=ClXd6nIMG7AMKhKjTWh/NzRVLpq0eMyrSUgLxprbiU/r3fY+USPUrA/e+hTTlgmmZv91
+	 AqtIScDDl7iGJ7TjBDFg3FivdMKAqrH0uD2umXgy1uv39dDw8Wqr3pw4s4R61X56IWm+a
+	 VkjxkZOZTMB87E0lVv5UAd7yo0rR7mIe4A8/UPiFw3zHr+eVi9Izb5C7jbHplghuRiZDE
+	 /8YtIsDfEGIuWq3S25eR9nHth91ttHWZQEvlejlGz2YqjhzYs6esWVo2Yas1zRzSkTnX5
+	 ARQCJt86WwrI+UIZjhqVNldORltX066+JV9Gd3cQRAgIN2MdWMQVhJ1y6+9YFJqE/ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eeoClog4;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0LxYjNdU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85964606A31A;
-	Sat, 12 Dec 2026 08:31:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85964606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AF7C606A325;
+	Sat, 12 Dec 2026 08:38:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eeoClog4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Xb
-	dLTPTYSVfmh5NB4BT+utBmmlOFLnRGjQHkJXjAbzE=; b=eeoClog4TnOAwtwA+G
-	pFKygIsO/5a1KFr3fml3UDGCy+Pq587Rv8Lph51HukoCxTdXhu6RL/Riu9nvT/ag
-	i41xszQ10Y9w1eapz28IMaA8EDdFQfkcbR1xaIcQrvMojz5eprU46mJveBxbn4Qy
-	J0aaG1ga8+H7CoHOPXD0x6IAY=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3H1hBBh1rxyhvPA--.41742S5;
-	Sat, 12 Dec 2026 16:31:02 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Valentina Manea <valentina.manea.m@gmail.com>,
-	Hongren Zheng <i@zenithal.me>
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 3/3] usbip: vhci: give back unsent URBs locally on unlink
-Date: Sat, 12 Dec 2026 16:30:56 +0800
-Message-ID: <20261212083057.24-4-shxzhaosr@163.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212083057.24-1-shxzhaosr@163.com>
-References: <20261212083057.24-1-shxzhaosr@163.com>
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0LxYjNdU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8DDB1F01562;
+	Sat, 12 Dec 2026 08:38:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797064683;
+	bh=1k2AEgnF5FqXI+kYg/CkKxP4sap8CR5tdE85BKD96X8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=0LxYjNdUaYCJcvugb685E4N20dJW4GBf/N17bRhuTXxX/1SpE9qyzDdS76hyVZ4f1
+	 x8JyMbVrCz2m1DteaFIVfBht7sECnPc50w5M92qpGivDGQozgGfM0CBNI761+5R41d
+	 Ewbj//KaMbp4OPKrG4DJP+uqeCbCr6V7bVMq+dAc=
+Date: Sat, 12 Dec 2026 00:38:02 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Michal Hocko <mhocko@suse.com>
+Cc: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Shakeel
+ Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>,
+ Muchun Song <muchun.song@linux.dev>, David Hildenbrand <david@kernel.org>,
+ Qi Zheng <qi.zheng@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner
+ <brauner@kernel.org>, Jens Axboe <axboe@kernel.dk>, Christoph Hellwig
+ <hch@lst.de>, Greg Thelen <gthelen@google.com>, Greg KH <greg@kroah.com>,
+ Ming Lei <tom.leiming@gmail.com>, linux-mm@kvack.org,
+ cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RESEND] mm/vmscan: Fix legacy memcg reclaim deadlock
+ against filesystem freeze
+Message-Id: <20261212003802.76a21fceda286f65d209d3aa@linux-foundation.org>
+In-Reply-To: <awlMzHMo6_Vj7gmq@tiehlicka>
+References: <17d0d1395c0237d201a1abb2473d51f5@kernel.org>
+	<f188775aea9580f9ab2b477788503434@kernel.org>
+	<20261126180228.9b672a945d480e3d3f301985@linux-foundation.org>
+	<awlMzHMo6_Vj7gmq@tiehlicka>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,201 +68,206 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H1hBBh1rxyhvPA--.41742S5
-X-Coremail-Antispam: 1Uf129KBjvJXoW3JF4UGF48tr1DZr45Gry7GFg_yoWxGryDpF
-	WrJFWayFWFyrZaqr4UKF4vywnYvw1jg3s8Jr97Ja47Xw42934agF1SkrWjvFs5Jr1DCrZ5
-	trWDX39xCF4UZ3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jKT5LUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7ga08msdBkbU9gAA36
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-vhci_tx_loop() sends all queued CMD_SUBMITs before the queued
-CMD_UNLINKs, but a URB that is submitted after the submit pass and
-unlinked right away gets its CMD_UNLINK on the wire first.  The peer
-finds no such request and answers RET_UNLINK.  Depending on how far
-vhci_tx got with the CMD_SUBMIT when that answer arrives:
+On Fri, 27 Nov 2026 10:26:36 +0100 Michal Hocko <mhocko@suse.com> wrote:
 
- - still queued on priv_tx: vhci_recv_ret_unlink() does not find it
-   and frees the vhci_unlink.  urb->unlinked is already set, so if the
-   connection goes down before the request completes, nothing gives
-   the URB back and usb_kill_urb() in usb_hcd_flush_endpoint() waits
-   forever.
- - being sent: vhci_rx frees the vhci_priv under vhci_tx.
- - sent: the URB is given back with the RET_UNLINK status, and the
-   real RET_SUBMIT that follows is treated as a protocol error that
-   drops the connection.
+> On Thu 26-11-26 18:02:28, Andrew Morton wrote:
+> > On Thu, 26 Nov 2026 02:17:38 -1000 Tejun Heo <tj@kernel.org> wrote:
+> > 
+> > > Hello, Andrew.
+> > > 
+> > > Your follow-up, "mm/vmscan: scope freeze writeback skip to the reclaim
+> > > target", applies on top of this patch and tests fine here.
+> > 
+> > Cool, thanks.  I'd forgotten about that ;) It was a hastily slop-coded
+> > "maybe you'd like to include something like this in your patch" thing.
+> > 
+> > Can people please take a look and suggest whether it should be a
+> > standalone patch, or just fold it into this patch, "mm/vmscan: Fix
+> > legacy memcg reclaim deadlock against filesystem freeze"?
+> 
+> standalone patch. And quite honestly I am not convinced we need this.
+> Let's see what other memcg maintainers think but I would keep the global
+> thing as this is a global situation.
 
-Use the request state added by the previous patch.  If the target of
-an unlink has not been sent and never will be, give the URB back in
-vhci_urb_dequeue(), as is already done once the connection is down,
-instead of queueing a CMD_UNLINK.  vhci_tx finishes the CMD_SUBMIT in
-progress before it sends any CMD_UNLINK, so the peer now always sees a
-CMD_UNLINK after the CMD_SUBMIT it refers to.
+Other memcg maintainers are shy.
 
-While at it, read urb->hcpriv under vdev->priv_lock.  vhci_rx frees the
-vhci_priv and clears urb->hcpriv holding only priv_lock, so
-vhci_urb_dequeue() could dereference a vhci_priv that has just been
-freed.  Look vdev up by port number, as vhci_urb_enqueue() does.
+Chris, I'll drop this.  Please pursue if motivated.
 
-Fixes: 04679b3489e0 ("Staging: USB/IP: add client driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
----
-v3:
- - Moved after the early-completion fix; local give-back logic is
-   unchanged.  This avoids the intermediate UAF reported by Sashiko.
----
- drivers/usb/usbip/vhci_hcd.c | 107 ++++++++++++++++++-----------------
- 1 file changed, 55 insertions(+), 52 deletions(-)
 
-diff --git a/drivers/usb/usbip/vhci_hcd.c b/drivers/usb/usbip/vhci_hcd.c
-index b792be2..b4f2b16 100644
---- a/drivers/usb/usbip/vhci_hcd.c
-+++ b/drivers/usb/usbip/vhci_hcd.c
-@@ -896,87 +896,90 @@ static int vhci_urb_dequeue(struct usb_hcd *hcd, struct urb *urb, int status)
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: mm/vmscan: scope freeze writeback skip to the reclaim target
+Date: Tue, 17 Nov 2026 14:04:43 -0800
+
+The freeze workaround sets memcg_wb_wait_skip globally when a memcg's
+writeback wait times out.  While any superblock freeze is pending, this
+makes reclaimers in unrelated memcgs bypass their writeback waits and can
+drive an otherwise recoverable cgroup to OOM.
+
+Store the flag in the reclaim target memcg instead.  Use
+sc->target_mem_cgroup, not the folio's memcg: reclaim against a parent
+limit scans descendants.  This also keeps the skip across successive
+try_to_free_mem_cgroup_pages() calls in try_charge_memcg(), each of which
+creates a new scan_control.  Reclaim against a different target must first
+time out on its own writeback.
+
+Reclaimers sharing the target can still OOM early during a freeze.
+
+Reclaimers of the same target can run concurrently, without a lock
+protecting this flag.  Keep READ_ONCE() and WRITE_ONCE() for its lockless
+loads and stores.  The flag does not publish any other data.  As with the
+global flag, a clear racing with a new timeout may cost another 15-second
+wait; the timeout path can set the flag again.
+
+[akpm@linux-foundation.org: update memcg_struct_check(), per Chris]
+Link: https://lore.kernel.org/20261126180228.9b672a945d480e3d3f301985@linux-foundation.org
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Cc: Tejun Heo <tj@kernel.org>
+Cc: Al Viro <viro@zeniv.linux.org.uk>
+Cc: Christian Brauner (Amutable) <brauner@kernel.org>
+Cc: Christoph Hellwig <hch@lst.de>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Greg Kroah-Hartman <greg@kroah.com>
+Cc: Greg Thelen <gthelen@google.com>
+Cc: Jan Kara <jack@suse.cz>
+Cc: Jens Axboe <axboe@kernel.dk>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Ming Lei <tom.leiming@gmail.com>
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+
+ include/linux/memcontrol.h |    2 +
+ mm/memcontrol.c            |    2 +
+ mm/vmscan.c                |   52 ++++++++++++++++++++---------------
+ 3 files changed, 35 insertions(+), 21 deletions(-)
+
+--- a/include/linux/memcontrol.h~mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target
++++ a/include/linux/memcontrol.h
+@@ -255,6 +255,8 @@ struct mem_cgroup {
+ 	struct list_head memory_peaks;
+ 	struct list_head swap_peaks;
+ 	spinlock_t	 peaks_lock;
++	/* Legacy writeback wait timed out during a filesystem freeze. */
++	bool wb_wait_skip;
+ 
+ 	/* memory.events and memory.events.local */
+ 	struct cgroup_file events_file;
+--- a/mm/vmscan.c~mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target
++++ a/mm/vmscan.c
+@@ -1057,39 +1057,49 @@ static bool may_enter_fs(struct folio *f
+  *
+  * Reclaim can't tell which filesystem a writeback depends on. As a crude
+  * workaround, memcg_wait_writeback() times out and, if any filesystem is being
+- * frozen at that point, sets memcg_wb_wait_skip. While it is set, legacy memcg
+- * reclaim neither waits for nor throttles on writeback, so that the task a
+- * freeze may be waiting for isn't held up in reclaim and can drop its freeze
+- * protection. This can cause premature memcg OOM kills.
++ * frozen at that point, sets a skip flag on the reclaim target memcg. While
++ * it is set, reclaim against that target neither waits for nor throttles on
++ * writeback, so that the task a freeze may be waiting for isn't held up in
++ * reclaim and can drop its freeze protection. This can cause premature memcg
++ * OOM kills in that reclaim target.
+  */
+-static bool memcg_wb_wait_skip;
+-
+-/*
+- * Test memcg_wb_wait_skip. It takes effect only while a filesystem is being
+- * frozen and is cleared here once none is. A freeze that starts before it is
+- * cleared inherits the skip.
+- */
+-static bool memcg_skip_wb_wait(void)
++#ifdef CONFIG_MEMCG
++/* Retain the skip across separate reclaim attempts against the same limit. */
++static bool memcg_skip_wb_wait(struct scan_control *sc)
  {
- 	struct vhci_hcd *vhci_hcd = hcd_to_vhci_hcd(hcd);
- 	struct vhci *vhci = vhci_hcd->vhci;
--	struct vhci_priv *priv;
-+	struct vhci_unlink *unlink;
- 	struct vhci_device *vdev;
-+	struct vhci_priv *priv;
- 	unsigned long flags;
-+	int ret;
+-	if (!READ_ONCE(memcg_wb_wait_skip))
++	struct mem_cgroup *memcg = sc->target_mem_cgroup;
 +
-+	/*
-+	 * vhci_rx frees the vhci_priv and clears urb->hcpriv under
-+	 * vdev->priv_lock only, so find vdev by port number and read
-+	 * urb->hcpriv under that lock.
-+	 */
-+	vdev = &vhci_hcd->vdev[urb->dev->portnum - 1];
- 
- 	spin_lock_irqsave(&vhci->lock, flags);
-+	spin_lock(&vdev->priv_lock);
- 
- 	priv = urb->hcpriv;
- 	if (!priv) {
- 		/* URB was never linked! or will be soon given back by
- 		 * vhci_rx. */
--		spin_unlock_irqrestore(&vhci->lock, flags);
--		return -EIDRM;
--	}
--
--	{
--		int ret = 0;
--
--		ret = usb_hcd_check_unlink_urb(hcd, urb, status);
--		if (ret) {
--			spin_unlock_irqrestore(&vhci->lock, flags);
--			return ret;
--		}
-+		ret = -EIDRM;
-+		goto out_unlock;
- 	}
- 
--	 /* send unlink request here? */
--	vdev = priv->vdev;
-+	ret = usb_hcd_check_unlink_urb(hcd, urb, status);
-+	if (ret)
-+		goto out_unlock;
- 
--	if (!vdev->ud.tcp_socket) {
--		/* tcp connection is closed */
--		spin_lock(&vdev->priv_lock);
-+	if (!vdev->ud.tcp_socket || priv->state == VHCI_PRIV_QUEUED ||
-+	    priv->state == VHCI_PRIV_TX_FAILED) {
-+		/*
-+		 * The peer has not received this CMD_SUBMIT and never will,
-+		 * and vhci_tx is not using the request: give the URB back
-+		 * here.  Queueing a CMD_UNLINK instead could put it on the
-+		 * wire ahead of the CMD_SUBMIT it refers to.
-+		 */
-+		if (!vdev->ud.tcp_socket)
-+			pr_info("device %p seems to be disconnected\n", vdev);
- 
- 		list_del(&priv->list);
- 		kfree(priv);
- 		urb->hcpriv = NULL;
-+		/* as vhci_recv_ret_submit() does */
-+		if (urb->num_sgs)
-+			urb->transfer_flags &= ~URB_DMA_MAP_SG;
- 
- 		spin_unlock(&vdev->priv_lock);
--
--		/*
--		 * If tcp connection is alive, we have sent CMD_UNLINK.
--		 * vhci_rx will receive RET_UNLINK and give back the URB.
--		 * Otherwise, we give back it here.
--		 */
- 		usb_hcd_unlink_urb_from_ep(hcd, urb);
--
- 		spin_unlock_irqrestore(&vhci->lock, flags);
--		usb_hcd_giveback_urb(hcd, urb, urb->status);
--		spin_lock_irqsave(&vhci->lock, flags);
- 
--	} else {
--		/* tcp connection is alive */
--		struct vhci_unlink *unlink;
--
--		spin_lock(&vdev->priv_lock);
--
--		/* setup CMD_UNLINK pdu */
--		unlink = kzalloc_obj(struct vhci_unlink, GFP_ATOMIC);
--		if (!unlink) {
--			spin_unlock(&vdev->priv_lock);
--			spin_unlock_irqrestore(&vhci->lock, flags);
--			usbip_event_add(&vdev->ud, VDEV_EVENT_ERROR_MALLOC);
--			return -ENOMEM;
--		}
-+		usb_hcd_giveback_urb(hcd, urb, urb->status);
-+		return 0;
-+	}
- 
--		unlink->seqnum = atomic_inc_return(&vhci_hcd->seqnum);
--		if (unlink->seqnum == 0xffff)
--			dev_info(hcd_dev(hcd), "seqnum max\n");
-+	/*
-+	 * CMD_SUBMIT is being or has been sent.  vhci_tx finishes the
-+	 * current CMD_SUBMIT before it sends any CMD_UNLINK, so the peer
-+	 * sees the two in order.  vhci_rx gives the URB back on RET_SUBMIT
-+	 * or RET_UNLINK.
-+	 */
-+	unlink = kzalloc_obj(struct vhci_unlink, GFP_ATOMIC);
-+	if (!unlink) {
-+		spin_unlock(&vdev->priv_lock);
-+		spin_unlock_irqrestore(&vhci->lock, flags);
-+		usbip_event_add(&vdev->ud, VDEV_EVENT_ERROR_MALLOC);
-+		return -ENOMEM;
-+	}
- 
--		unlink->unlink_seqnum = priv->seqnum;
-+	unlink->seqnum = atomic_inc_return(&vhci_hcd->seqnum);
-+	if (unlink->seqnum == 0xffff)
-+		dev_info(hcd_dev(hcd), "seqnum max\n");
- 
--		/* send cmd_unlink and try to cancel the pending URB in the
--		 * peer */
--		list_add_tail(&unlink->list, &vdev->unlink_tx);
--		wake_up(&vdev->waitq_tx);
-+	unlink->unlink_seqnum = priv->seqnum;
- 
--		spin_unlock(&vdev->priv_lock);
--	}
-+	/* send cmd_unlink and try to cancel the pending URB in the peer */
-+	list_add_tail(&unlink->list, &vdev->unlink_tx);
-+	wake_up(&vdev->waitq_tx);
- 
-+out_unlock:
-+	spin_unlock(&vdev->priv_lock);
- 	spin_unlock_irqrestore(&vhci->lock, flags);
- 
- 	usbip_dbg_vhci_hc("leave\n");
--	return 0;
-+	return ret;
++	if (!memcg || !READ_ONCE(memcg->wb_wait_skip))
+ 		return false;
+ 	if (atomic_read(&sb_nr_freezing))
+ 		return true;
+-	WRITE_ONCE(memcg_wb_wait_skip, false);
++	WRITE_ONCE(memcg->wb_wait_skip, false);
+ 	return false;
  }
  
- static void vhci_cleanup_unlink_list(struct vhci_device *vdev,
--- 
-2.53.0
+-/* wait for writeback of @folio, see memcg_wb_wait_skip for the timeout */
+-static void memcg_wait_writeback(struct folio *folio)
++/* Wait for writeback, unless a freeze stalls this reclaim target. */
++static void memcg_wait_writeback(struct folio *folio, struct scan_control *sc)
+ {
+ 	while (!folio_wait_bit_timeout(folio, PG_writeback, 15 * HZ)) {
+ 		if (atomic_read(&sb_nr_freezing)) {
+-			WRITE_ONCE(memcg_wb_wait_skip, true);
+-			pr_warn("memcg1 writeback wait timed out during fs freeze, skipping waits, may OOM early\n");
++			WRITE_ONCE(sc->target_mem_cgroup->wb_wait_skip, true);
++			pr_warn("memcg writeback wait timed out during fs freeze; "
++				"skipping waits for reclaim target, may OOM early\n");
+ 			return;
+ 		}
+ 	}
+ }
++#else
++static bool memcg_skip_wb_wait(struct scan_control *sc)
++{
++	return false;
++}
++
++static void memcg_wait_writeback(struct folio *folio, struct scan_control *sc)
++{
++	folio_wait_writeback(folio);
++}
++#endif
+ 
+ /*
+  * shrink_folio_list() returns the number of reclaimed pages
+@@ -1237,7 +1247,7 @@ retry:
+ 
+ 			/* Case 2 above */
+ 			} else if (writeback_throttling_sane(sc) ||
+-			    memcg_skip_wb_wait() ||
++			    memcg_skip_wb_wait(sc) ||
+ 			    !folio_test_reclaim(folio) ||
+ 			    !may_enter_fs(folio, sc->gfp_mask) ||
+ 			    (mapping &&
+@@ -1263,7 +1273,7 @@ retry:
+ 			/* Case 3 above */
+ 			} else {
+ 				folio_unlock(folio);
+-				memcg_wait_writeback(folio);
++				memcg_wait_writeback(folio, sc);
+ 				/* then go back and try same folio again */
+ 				list_add_tail(&folio->lru, folio_list);
+ 				continue;
+@@ -2025,7 +2035,7 @@ static void handle_reclaim_writeback(uns
+ 		 * enough for cgroupv1 writeback throttling to work
+ 		 * on a large system.
+ 		 */
+-		if (!writeback_throttling_sane(sc) && !memcg_skip_wb_wait())
++		if (!writeback_throttling_sane(sc) && !memcg_skip_wb_wait(sc))
+ 			reclaim_throttle(pgdat, VMSCAN_THROTTLE_WRITEBACK);
+ 	}
+ 
+--- a/mm/memcontrol.c~mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target
++++ a/mm/memcontrol.c
+@@ -5923,6 +5923,8 @@ static void __init memcg_struct_check(vo
+ 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
+ 				      peaks_lock);
+ 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
++				      wb_wait_skip);
++	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
+ 				      events_file);
+ 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
+ 				      events_local_file);
+_
 
