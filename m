@@ -1,70 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.86
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797089890;
-	b=FQYQHcY6BNLhScnx2JKswm1Hz3BGZqXX+HxJhlsE+a1cSTRNmbsm7GrELqDQuK65OmN2
-	 hewb+EmoDjoO68cnYZrzxC0YLGkNyQeB0W8+8q6I/H3XGVQ/z97bnOsZAQ4ImyvGkEIp6
-	 NRz6PHX+SteRHMdvp5NZAZYTuHDUWhwQVgc5NYr9XFdvfbdnbMA329IVyOzoSZxSxecat
-	 7GxajNHpx5d6GXvTnJBHSX3N/tIdbTLC8fyWTk/ytQ5PrTI4DzUApyPIHCT2YTrAmjfQG
-	 sdYzRgei8Odw8ESgqXTc+qVVM/e2vzF/46oK96tFU2Cs7q7UxcdCRq97/qzxZjEIauQ==
+	t=1797089915;
+	b=3a24iLqlxUNM0B6DlFV1coxASUyWiXhVQdXJg1SrFm0D2xUzYwlRaq3N18l8AXri0EfC
+	 WLElBwLaAqgWfk01sXs567oDMGftt+C16NWb10f8fWaG/Wpk84XaQs1EjRYru0IQnRIjO
+	 3DVC0ZOWQfF1Y2ksWERRT+8m6S8yAlo6I2aFwQKHrx48x0W6XDlYeCljto5pnRkowX3v7
+	 QbC7QUZRAPxkWNwVoDZpdkvkyaAE1EosJIfgjgP7PPp7oO3TNqFg07A65UH/dsHa1l59T
+	 nz4YgAPaWOI/YjiZLF4BCx1Th/K0LcHTLmDiqgdFnpxpNqCkB/NR08l/zmocIHKAARw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797089890;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=70G847+upNyqVvPYEA//gXWHZghrfrxx85OPzX8cUb4=;
-	b=at3bjjE9vPul3sWPB3zLQr2dbu1n/zXuBLO1qzN65eoWHEwbTRmX4g9JShRDjZSaovq5
-	 rXBzrfrsZza6goWvaKenshSAFX8R2v83eBjPDSTGxxh971KeyRHOSiig/988eokC9Ugm+
-	 lDfgEG24aurLEtlnIrL0Sd9S4bIV4C7Bq7R4PQM+qdSYvvVjdOlI7fHxju4EFPPBaPY2d
-	 S+qgXSBjL9SzEIroA3NgflfobgRAF0l/1yA1qb8KJ/R/0K8z83BAT/npizGLBQIEwJdAx
-	 rgcsJQRxl7MFHFHAnaKa6jFtxPCKMnUPgDyI3llXgPo7qrGz3btlt9eLw2X7IpA8i8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797089915;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=2ASvA41ksdLwUv0JMHXyFJhHCLwP/jLJT80fDR1g1wo=;
+	b=jhY3YxqhAoAFcfClRFtJTtaBHM/iEy1soTN3kwyM4PTSX4nkANv/zY2K0kpP2/mZeZ/L
+	 6o6cHb1LhN+RlJjnwpe5AJGPtvlhF00lKeUnmRgFD9Kwq0JltgZGVFk79hah50CUH1iOl
+	 AjoGvFsb7YR0pBGBbDtCq8xm5l2JitTw45jvpcnNHcfQMkc3ekbF3EHw1FIQIxSd/VoT3
+	 NH4c+kG2kdbTOQQR123LdmzwLI9kIA5zjIvbfZ+nKIyNrT6JzBYBL4sJS8H66jfIfJWKa
+	 C8y2sLhxPgdqbok9p5rKpjcc78RINJND/aFVNq4YZJD/2j36z3NrWF0UKam0cVkyiIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mfthesun.ru;
-	spf=pass smtp.mailfrom=mfthesun.ru;
-	dkim=pass header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=BTzkjDVF;
-	arc=none smtp.remote-ip=93.77.172.86
-Received: from forward501e.mail.yandex.net (forward501e.mail.yandex.net [93.77.172.86])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ErDq3e8J;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B051E606A31A;
-	Sat, 12 Dec 2026 15:38:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B051E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mfthesun.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mfthesun.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8606D606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 15:38:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8606D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=BTzkjDVF
-Received: from mail-nwsmtp-smtp-production-main-40 (mail-nwsmtp-smtp-production-main-40.yp-c.yandex.net)
-	by forward501e.mail.yandex.net (postfix) with ESMTPS id EC202C0118;
-	Sat, 12 Dec 2026 18:38:01 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-40 with ESMTPSA id xbXXleag48c0-WcGI3rHA;
-	Sat, 12 Dec 2026 18:38:01 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mfthesun.ru; s=mail;
-	t=1797089881; bh=70G847+upNyqVvPYEA//gXWHZghrfrxx85OPzX8cUb4=;
-	h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
-	b=BTzkjDVFUyqul+xclF/pHOKlqMqaBGske+UdiT+Ac5vkzA2I13z9IzWYSxns0Y74e
-	 r8bYZ0AbEMdfWvXb1YYB8g5xuR+KkDT9d1p1uSAdRYuIHSWz3VpUJ8LBavQtu178k0
-	 13DNFKrJou8yHsjaXwpQjwPSGiDy+QrJoCfAbQRU=
-Authentication-Results: mail-nwsmtp-smtp-production-main-40; dkim=pass header.i=@mfthesun.ru
-From: Denis Yakovlev <denis@mfthesun.ru>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	=?UTF-8?q?Eren=20=C3=96zen?= <erenozen@protonmail.com>,
-	Fuwei Xie <12313607@mail.sustech.edu.cn>,
-	Nikita Dubrovskih <testname142@gmail.com>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ErDq3e8J
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc1c8e8e73so10915155e9.1
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 07:38:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797089914; x=1797694714; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2ASvA41ksdLwUv0JMHXyFJhHCLwP/jLJT80fDR1g1wo=;
+        b=ErDq3e8JX/sCjIissQv/htNRMyeH/G1eqUSZDLA3U8hoNf/3SniULiwvBRLApdgDJI
+         KnzK2I/E0n9tkWtND1vKCogvS0zv3+ODmpwtvxz5e0TvTD02EbV/blvcx4Cz6qq4yE1R
+         3zHkRUANeY/kZZ9dkabVJO3uF02c46RNrDiAe7NtV9+fFrqnZsB1FLBJUwahRUVCgKCr
+         yhPyWKPFSyIpe4WexJXv15lfnK6wJytJ2UQ+7WpdCJ/axm45XSODK2DSOpKx/gVqbHwf
+         rjhZbdF3llhtCHEDz4bAHQ/q1p8crnoiMgKO14JW2+nUVkUlDOactLV0tLtemJe0mxoD
+         2X9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797089914; x=1797694714;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2ASvA41ksdLwUv0JMHXyFJhHCLwP/jLJT80fDR1g1wo=;
+        b=prcQrSmyh8K7ZgdldYY6widETkDLtmdJ2XiNZjI0cIAPeRbJKLU2T+4Okkh9ev0akG
+         lrL63dM3WhDeizEDpXv+6/yPA8ghltiolqNT9u7eKzoKWV9fXtOelM85TJJwWfvjYjvp
+         rPBNr5K8ijg2OrVx3l60kokjoX//R0XYXA9Elo4X/FK3vKvFMNW71lYCJU6HKPcdcXfd
+         GxVPlZ3vvPLiwi4QBG5gJZu43k5UiDiVfZneI0v7gEdvwAnHsm8kJiW4L7NVMY1Klhqo
+         oRXIB05I5dAV9YTxtCYjWle7VT4YY0v+gTr90b5frUdcfiCdntujbRC8F2mJ23ixGsjE
+         wQOA==
+X-Forwarded-Encrypted: i=1; AL+hErEjScKR90ilFJcZXkE/+IT37kRCCIoKJu9IgdPzdguwdoXt0sd9Gjqc0A1fZZyR6e9P4aaOBVY7Nw+YK44=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9EUxQSqxBi1opmMad6TdrCPS2YQVBHxpD33+uuxXQEgQKsoU5j
+	PiDV9ZYuyHH95SJrWECZqV+htyJZ6ScZgoWIf5zjJp8Y9cyz8gn33DC6MGuEdA8=
+X-Gm-Gg: AZFdTZdCcLKD1g/csrEV7Q+dz1f+HdLcBR36CImBwoxLZkpHNKmjfdAS2VmgYVSJvl2
+	SK4I/ASe9vnejHU05eHTZ+eOXXXEmlYMqdhcZaHN3AhHPw+tQdQP0Zjs695TabXchBLIRbs4xLh
+	2FkxZcfnpF8EX+nmtn/A1UOODuDjqj+A2kv+SOjvlLG39Td05+nitEIwmwEEvkdYPw6grFaYUNB
+	fJ5ANVFHGRyb2XXXrwI0hq5JcfmXFRbwSFM7uexafKC87sQFLQ7R2387jPdfMddXZmFEo4Yhrao
+	0rpgqln/tbBiEga2L5lt+AzAsCv49rAQHquu86YvVfxyB8jb1oVrg1pgEhlh9Jcegb7/SF9Z4yX
+	IkZ/7PUg7oJjhIlZvYRknELR61TQY2smXAHs0fAgsfNgAnmyiY5V+9OhZpbS99XvAJRzWUIhYOD
+	qzyGY72zOBvZbd+5zYy9hb54A+aLlYyuBbddTf2iXTyNQlMFR3gR0WpueFPYtZRDgQa9f0/Mru3
+	S7IDCdOFs1Y5SULMtEtaXArZfyKjHbCHFvFur4o/fWisoQRWEuD/rvuEsRXY+2JUK3Lg6Mg5ChT
+	zyYQRQ+tBLA0MIsiylvTHg984DXdKOGC3Ne68CjVwuqR6xkrqJIx6vQy2lDTUy5+hBE+ISPyK0P
+	8VxzK
+X-Received: by 2002:a05:600c:c0c8:b0:4bc:3aff:57b5 with SMTP id 5b1f17b1804b1-4bc3aff58d4mr271525e9.6.1797089913830;
+        Sat, 12 Dec 2026 07:38:33 -0800 (PST)
+Received: from localhost.localdomain ([31.223.2.198])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27bf1a3asm104025895e9.1.2026.12.12.07.38.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 07:38:33 -0800 (PST)
+From: "=?UTF-8?q?Habil=20Eren=20T=C3=BCrker?=" <habilerenturker@gmail.com>
+X-Google-Original-From: =?UTF-8?q?Habil=20Eren=20T=C3=BCrker?= <habilerenturker@hotmail.com>
+To: habilerenturker@hotmail.com,
+	gregkh@linuxfoundation.org
+Cc: arnd@arndb.de,
+	clemens@ladisch.de,
 	linux-kernel@vger.kernel.org,
-	Denis Yakovlev <mfthesun@vivaldi.net>
-Subject: [PATCH v5 4/4] hwmon: honor-fmi: add DRA-XX fan support
-Date: Sat, 12 Dec 2026 18:25:42 +0300
-Message-ID: <20261212152542.309865-5-denis@mfthesun.ru>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212152542.309865-1-denis@mfthesun.ru>
-References: <20261212080021.182584-1-mfthesun@vivaldi.net>
- <20261212152542.309865-1-denis@mfthesun.ru>
+	stable@vger.kernel.org,
+	syzbot+fc3a448093c17a792368@syzkaller.appspotmail.com
+Subject: Re: [PATCH v3] char/hpet: Fix missing TASK_RUNNING before put_user() in hpet_read()
+Date: Sat, 12 Dec 2026 18:38:29 +0300
+Message-ID: <20261212153831.9828-1-habilerenturker@hotmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261120093145.134095-1-habilerenturker@hotmail.com>
+References: <20261120093145.134095-1-habilerenturker@hotmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,98 +105,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Denis Yakovlev <mfthesun@vivaldi.net>
+On Fri, Nov 20, 2026 at 09:32:04AM +0000, Habil Eren Türker wrote:
+> hpet_read() sets the current task state to TASK_INTERRUPTIBLE within
+> the read loop. However, when data becomes available, it exits the loop
+> without restoring the TASK_RUNNING state. The subsequent put_user()
+> operation may go to sleep due to a page fault, which triggers:
+> 
+>         do not call blocking ops when !TASK_RUNNING; state=1 set at
+>         [<ffffffff85b6d1eb>] hpet_read+0x21b/0x6a0 drivers/char/hpet.c:285
+> 
+>         WARNING: kernel/sched/core.c:9187 at __might_sleep+0x94/0xc0
+>         kernel/sched/core.c:9187, CPU#0: syz.0.873/9126
+> 
+>         Call Trace:
+>         __might_fault+0x8b/0x140 mm/memory.c:7480
+>         hpet_read+0x56f/0x6a0 drivers/char/hpet.c:309
+>         do_loop_readv_writev fs/read_write.c:848 [inline]
+>         do_loop_readv_writev fs/read_write.c:836 [inline]
+>         vfs_readv+0x5d8/0x8d0 fs/read_write.c:1021
+>         do_preadv+0x1ac/0x270 fs/read_write.c:1133
+>         do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+>         do_syscall_64+0x123/0x790 arch/x86/entry/syscall_64.c:84
+>         entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> 
+> Restore TASK_RUNNING before breaking out of the loop.
+> 
+> The warning was added with commit 8eb23b9f35aa
+> ("sched: Debug nested sleeps").
+> 
+> The missing state reset was present since the initial Git import,
+> commit 1da177e4c3f4 ("Linux-2.6.12-rc2").
+> 
+> Reported-by: syzbot+fc3a448093c17a792368@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=fc3a448093c17a792368
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Habil Eren Türker <habilerenturker@hotmail.com>
+> ---
+> Changes in v2:
+> - Use set_current_state() instead of __set_current_state(),
+>   as suggested by Greg Kroah-Hartman.
+> Changes in v3:
+> - Add Cc: stable@vger.kernel.org since the issue was present
+>   since the initial Git import, commit 1da177e4c3f4
+>   ("Linux-2.6.12-rc2").
+> 
+>  drivers/char/hpet.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/drivers/char/hpet.c b/drivers/char/hpet.c
+> index 285c6037417a..946a3806f664 100644
+> --- a/drivers/char/hpet.c
+> +++ b/drivers/char/hpet.c
+> @@ -290,6 +290,7 @@ hpet_read(struct file *file, char __user *buf, size_t count, loff_t * ppos)
+>		spin_unlock_irq(&hpet_lock);
+>  
+>		if (data) {
+> +			set_current_state(TASK_RUNNING);
+>			break;
+>		} else if (file->f_flags & O_NONBLOCK) {
+>			retval = -EAGAIN;
+> -- 
+> 2.47.3
 
-The HONOR MagicBook Pro 16 (DRA-XX) provides the same direct ACPI \GFNS
-interface as the FMI-XX. Fan index is passed in byte 2 and RPM is returned
-as a little-endian 16-bit value.
+Hi Greg,
 
-Extend the existing honor-fmi driver and its DMI table instead of adding
-a second hwmon implementation to drivers/platform/x86/huawei-wmi.c. This
-keeps fan monitoring in drivers/hwmon/ and preserves the honor_fmi chip
-name without introducing a competing userspace ABI.
+Just a gentle ping on this v3 patch. Can you please review it?
 
-Tested on HONOR MagicBook Pro 16 DRA-XX (fan1_input and fan2_input).
-
-Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
----
- Documentation/hwmon/honor-fmi.rst |  3 ++-
- drivers/hwmon/Kconfig             |  4 ++--
- drivers/hwmon/honor-fmi.c         | 10 ++++++++--
- 3 files changed, 12 insertions(+), 5 deletions(-)
-
-diff --git a/Documentation/hwmon/honor-fmi.rst b/Documentation/hwmon/honor-fmi.rst
-index a42a1dd53..ca4f5b355 100644
---- a/Documentation/hwmon/honor-fmi.rst
-+++ b/Documentation/hwmon/honor-fmi.rst
-@@ -6,13 +6,14 @@ Kernel driver honor-fmi
- Supported systems:
- 
-   * HONOR FMI-XX
-+  * HONOR DRA-XX
- 
- Author: Nikita Dubrovskih <testname142@gmail.com>
- 
- Description
- -----------
- 
--The driver provides read-only monitoring of the fan speed on the HONOR FMI-XX.
-+The driver provides read-only monitoring of the fan speed on the HONOR FMI-XX and DRA-XX.
- The system firmware implements a ``GFNS`` ACPI method which returns the speed
- of one of two firmware fan channels in RPM. Embedded Controller access and
- serialization are handled by the firmware method.
-diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
-index 18c682e1a..f437673a5 100644
---- a/drivers/hwmon/Kconfig
-+++ b/drivers/hwmon/Kconfig
-@@ -2867,11 +2867,11 @@ config SENSORS_ASUS_EC
- 	  will be called asus_ec_sensors.
- 
- config SENSORS_HONOR_FMI
--	tristate "HONOR FMI-XX fan monitor"
-+	tristate "HONOR FMI-XX/DRA-XX fan monitor"
- 	depends on X86 && ACPI
- 	help
- 	  If you say yes here, you get support for fan speed monitoring on
--	  the HONOR FMI-XX laptop through its firmware ACPI method.
-+	  HONOR FMI-XX and DRA-XX laptops through the firmware ACPI method.
- 
- 	  This driver can also be built as a module. If so, the module
- 	  will be called honor-fmi.
-diff --git a/drivers/hwmon/honor-fmi.c b/drivers/hwmon/honor-fmi.c
-index c43a736b9..0f596cb18 100644
---- a/drivers/hwmon/honor-fmi.c
-+++ b/drivers/hwmon/honor-fmi.c
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0-only
- /*
-- * Read-only fan monitoring for the HONOR FMI-XX.
-+ * Read-only fan monitoring for the HONOR FMI-XX and DRA-XX.
-  *
-  * The firmware-provided \GFNS ACPI method accepts a three-byte buffer.
-  * Byte 2 selects fan 0 or 1. It returns a status byte followed by a
-@@ -29,6 +29,12 @@ static const struct dmi_system_id honor_fmi_dmi_table[] = {
- 			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "FMI-XX"),
- 		},
- 	},
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "HONOR"),
-+			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "DRA-XX"),
-+		},
-+	},
- 	{}
- };
- MODULE_DEVICE_TABLE(dmi, honor_fmi_dmi_table);
-@@ -174,5 +180,5 @@ module_init(honor_fmi_init);
- module_exit(honor_fmi_exit);
- 
- MODULE_AUTHOR("Nikita Dubrovskih <testname142@gmail.com>");
--MODULE_DESCRIPTION("HONOR FMI-XX fan speed monitor");
-+MODULE_DESCRIPTION("HONOR FMI-XX/DRA-XX fan speed monitor");
- MODULE_LICENSE("GPL");
--- 
-2.53.0
-
+Regards,
+H. Eren Türker
