@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797091262;
-	b=r9kGpCGdmMNWtUKDkVsGb0CirF018LEgLrF7R+zuYYMkLcpflMxRsLmThmbd0tbT54Gi
-	 5Og4Ja0j9HGQkQKzk9q1gBo7yqWkiypAdELwXDNYoC9/Pw2Ypm+uUBgJRhkNJiBLDycAI
-	 SG76S54QCm49afqK1EZcdul4hI2rdzVe3WHnLFRK3SEKc3Uykmcuy5U73aigKIVZ3kax+
-	 NBFiNTlPyXCWyCfLPCDMwYHViRk8Db5u8h4e2EVrF1R8o44e4u9KLkoP+1lE/hiLkSxzf
-	 UpeN93bRoFYITSfBbj5gWITu8j5fWl17ER5M58UR/pUetZPPF+R8HxNobP03J94PNeQ==
+	t=1797091264;
+	b=lNJOTkNYlFNbCFI93RpV0UYlE+gDEc7gJJRoS9vzmUMYBG6o3ZzjWi3UMR2kstUD3ULH
+	 WdNV/fxV0qRT1XGygohly2tQ15+IFGcXrnySJqUlFdgoS7MaAxn3JYGuLtNqBzeFEbnF/
+	 O/HbzrvyZJUYn07am4KN39EKk+NcPCJlP3aJidSfvLd11Uq/RjebcbaBxsG0BkDTMVgPs
+	 I5X+DXVYsnU+63d91dUFTWEmXLnzAtfuJCEgadCUk/kyIsri8LiqP9oS++l5fdJbLVm8S
+	 qQjUefAdOWnyeSqUhVWG+R9kPf5SWuWJcqACYki25C0n6IXf70OnznT47zhtRfExK1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797091262;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=RSeSkAtj4pExWXOJAt7j0rAuxF9FM3t80tHu4sxgoh0=;
-	b=0f5u9BUtEqcOUvMUftuHv96DONEQDW3yTerO4MV3Cl476rZ1a+ioGnRToZ4K2p+uaDkY
-	 IA4EEo+dKfrEsCxvafFPjk8C7I5sJiQ88m5xwnsLJgKY8aiENuT3+sLkoO82d7CEcO81B
-	 vtmh/CI3sHLNIYSqBRr4HGdKDZbChcuft/ZXC1mHlo7OwwJ87NEojtkAchSfOU4VwfY3j
-	 QXRamrzAaBWCAuhHcsRrBpmDDfOsKCzFvfMdIVHHhbrz9vzC1hbWRVWqXkW2LK+CUceEk
-	 GIfTm9jbtmEYDUfQSb7cCharVpLyCPO+8USAggqQqBD9I2MZrdgBp9LTNHqGQlFbFIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797091264;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=O36vqebDt66VoGkEm0DCaAFnt6FfOCtnCxSHZGgD86Y=;
+	b=3tmwa/8ds1VlfH4Om44snih3seFEuRZj992ld2XC+jab3cXTcdczy4fLm5lTAdzj1jEF
+	 NY8SWA9ahBNR5IEiopGmf5uK1RSZ59GMLnZfpFw5ssF7doVN3xDIGUDrGywuOR7ow1vSP
+	 VH4lyuLL3fuSeMa76IYzu1ZDlGWtMw8hLBqvQTEtlcmS/gWUsPiFFoYFxAWcKhAHRIaPz
+	 IOR3PBT+B5OMxPetgitx4ffbna1KAOv/woyC5jdFzJ4POSG/x6w1Y9tej6YipRoj2OZ9D
+	 Az7QOGoYOsQtEHXiH2Fr+Z0a7hn2U5Y0opGD0M+jTzIOjH9ESjwVSsF96PoEQyVqfIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=emksDZL1;
-	arc=none smtp.remote-ip=79.135.106.103
-Received: from mail-106103.protonmail.ch (mail-106103.protonmail.ch [79.135.106.103])
+	dmarc=none header.from=makrotopia.org;
+	spf=pass smtp.mailfrom=makrotopia.org;
+	arc=none smtp.remote-ip=185.142.180.65
+Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F07E606A325
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 16:01:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F07E606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=emksDZL1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797091250; x=1797350450;
-	bh=RSeSkAtj4pExWXOJAt7j0rAuxF9FM3t80tHu4sxgoh0=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=emksDZL1hm5BnRMsdx3B8cZTKeC11Aug7d2h5o5sDdwaXESAQs2fV86OBEktudUaj
-	 qx0247mq/C53zJs27dEDZ1iSK0wjoVnoMaXdpIA+WUIjwYxzWwIKqWWsN9YDDctCTi
-	 FIAMxZ17J0tp0qHWgy8lXV7qPdwTB75ERtwE7k+BvqXwn2ut/rh6xaU5yGdcSupPtp
-	 NyqCCBkxE14U2BPi9S4+i3YFHPpw1haBM7ZVOpv/KOchlSAcXMYVRpKdm80lCvyUBv
-	 rpnpzaViCi7cTHaayXpqiHjbx/pjE/D22tmYrRbDZw5BeOQHZeTRuodJJQdlPtG5Lz
-	 NsibtMbJq5Msg==
-Date: Sat, 12 Dec 2026 16:00:42 +0000
-To: Juergen Gross <jgross@suse.com>, Stefano Stabellini <sstabellini@kernel.org>
-From: faycalbaklouti <uugzozefng@proton.me>
-Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>, xen-devel@lists.xenproject.org, linux-kernel@vger.kernel.org
-Subject: [RFC PATCH] xen/gntalloc: fix page leak and gref_size underflow in add_grefs()
-Message-ID: <179709123459.3605882.12490489379420868693@proton.me>
-Feedback-ID: 238960084:user:proton
-X-Pm-Message-ID: 674742106dd96700648d78e774347e60ef6af14d
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4376606A33F;
+	Sat, 12 Dec 2026 16:01:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4376606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xcNvt-000000005Lr-0AeO;
+	Sat, 12 Dec 2026 16:00:57 +0000
+Date: Sat, 12 Dec 2026 16:00:54 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: Mehdi Djait <mehdi.djait@linux.intel.com>,
+	Michael Riesch <michael.riesch@collabora.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>, Bryan O'Donoghue <bod@kernel.org>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Gerald Loacker <gerald.loacker@wolfvision.net>,
+	linux-media@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Cc: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
+Subject: [PATCH v2 4/6] media: rockchip: rkcif: restart the MIPI DMA when it
+ slips
+Message-ID: <8b698f325025d680e5a7ef7016e6d2ec3ed2af12.1797085955.git.daniel@makrotopia.org>
+References: <cover.1797085955.git.daniel@makrotopia.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,119 +60,309 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cover.1797085955.git.daniel@makrotopia.org>
 
-add_grefs() puts each new gref on the queue lists before it allocates
-the page and grants access to it. If alloc_page() or
-gnttab_grant_foreign_access() fails for gref i, the undo path subtracts
-op->count - i from gref_size and then calls __del_gref(), which
-decrements gref_size once more for each of the i + 1 queued grefs. That
-is one more than gntalloc_ioctl_alloc() added, so every such failure
-leaves gref_size one lower than the number of grefs that exist. Once
-the failures outnumber the grefs in use, gref_size wraps around and
-from then on every IOCTL_GNTALLOC_ALLOC_GREF in the domain fails with
--ENOSPC. If the grant failed, gref->gref_id is still 0, so __del_gref()
-does not free the page and it leaks.
+The MIPI DMA ends a frame after the configured number of lines and the
+sensor frame start does not reset that count. A line dropped on the
+CSI-2 link, which the receiver reports as a frame boundary or sequence
+error, therefore leaves every later buffer composed of the tail of one
+frame and the head of the next, with the Bayer phase flipped when the
+offset is odd. Observed on an RV1126 with an IMX415 after a night of
+streaming, reproducible on demand by shortening the D-PHY settle time.
 
-Queue a gref only after its page is granted, and free the page and the
-gref directly when one of the two steps fails.
+Enable the frame start interrupts and read the line counter there: it
+is zero in the vertical blanking while the DMA is in step and holds the
+offset otherwise. Disabling and re-enabling the capture only pauses the
+counter, so once a second frame confirms the offset the stream is
+restarted through the existing stop and start paths, and the runtime
+suspend in between resets the block. With other streams keeping the
+block powered the restart is skipped and a warning given once; the
+restarts are counted in debugfs next to the error counters.
 
-Fixes: dd3140588d95 ("xen-gntalloc: Userspace grant allocation driver")
+Fixes: 1f2353f5a1af ("media: rockchip: rkcif: add support for rk3568 vicap mipi capture")
+
+Signed-off-by: Daniel Golle <daniel@makrotopia.org>
 ---
-No Signed-off-by: I post under a pseudonym, and the DCO asks for a known
-identity. If the change looks right, could a maintainer take it over and
-sign it off under their own name? The patch was written with AI
-assistance. No security impact is claimed: it needs a full grant table
-(or a failed alloc_page()) in a domain and only affects gntalloc users
-in that domain.
+v2:
+- rebased onto the RK3576 support; the RK3576 has no line counter
+  register in the driver, so the check reads zero there
+- v1: https://lore.kernel.org/linux-media/4d98fcb8e77fb75dc55944d92635c02634ff165d.1793702189.git.daniel@makrotopia.org/
 
-Tested on Qubes OS 4.3.2 (Xen 4.19.6, bare metal) in a PVH domU running
-c7e6e95444f8 with and without this patch, booted with page_owner=3Don and
-a 16-frame grant table (8192 refs, <controller type=3D'xenbus'
-maxGrantFrames=3D'16'/> in its libvirt config). Six gntalloc grefs were
-already in use before the test (page_owner shows their pages allocated
-by qrexec-agent). The module's limit parameter was set to 20000. Each
-round a small program asks /dev/xen/gntalloc for 10000 refs in one
-IOCTL_GNTALLOC_ALLOC_GREF, which fails part way when the grant table is
-full ("max_grant_frames reached", -ENOSPC), then opens the device again
-and asks for one ref. "pages" counts pages allocated by add_grefs() that
-are still allocated (page_owner, slab and grant-list pages not counted):
+ .../rockchip/rkcif/rkcif-capture-mipi.c       | 55 ++++++++++++++++
+ .../platform/rockchip/rkcif/rkcif-common.h    |  8 +++
+ .../platform/rockchip/rkcif/rkcif-stream.c    | 64 +++++++++++++++++++
+ .../platform/rockchip/rkcif/rkcif-stream.h    |  2 +
+ 4 files changed, 129 insertions(+)
 
-  kernel     rounds  big request  single request afterwards   pages
-  unpatched       7  ENOSPC       served, REFUSED in round 7  6 -> 13
-  patched        40  ENOSPC       served in all 40 rounds     6 -> 6
-
-Unpatched, verbatim:
-
-  round 6: big alloc count=3D10000: rc=3D-1 errno=3D28 (No space left on de=
-vice) | single alloc on a new fd: SERVED | add_grefs pages now: 12
-  round 7: big alloc count=3D10000: rc=3D-1 errno=3D28 (No space left on de=
-vice) | single alloc on a new fd: REFUSED | add_grefs pages now: 13
-  add_grefs pages allocated after (all test fds closed): 13 (delta 7)
-  alloc count=3D16: FAILED errno=3D28 (No space left on device)
-
-Patched:
-
-  round 40: big alloc count=3D10000: rc=3D-1 errno=3D28 (No space left on d=
-evice) | single alloc on a new fd: SERVED | add_grefs pages now: 6
-  add_grefs pages allocated after (all test fds closed): 6 (delta 0)
-  alloc count=3D16: OK (first gref 713, mmap/write/read ok)
-
-So the count went down by one per failed request until it wrapped after
-the seventh (six grefs in use), and one page leaked per failed request.
-kmemleak reported nothing on either kernel; it does not track pages
-from alloc_page(). Normal use was the same on both kernels: boot,
-qrexec calls before and after the test, and allocate/mmap/write/read/
-unmap-notify/dealloc cycles of 16 refs (x20) and 512 refs (x4) with the
-default limit. The alloc_page() failure path was not exercised live.
-Commands, test program and full logs:
-https://github.com/faycalbaklouti/qubes-os-security-lab/blob/9819d1d20ec353=
-b69f10bbe24ce3631bcb0b5dbf/proofs/linux__xen-gntalloc-x86__e2e-2026-12-12/x=
-en-2/README.md
-
- drivers/xen/gntalloc.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/xen/gntalloc.c b/drivers/xen/gntalloc.c
-index c0dffabbf1b3..c7c3bf8de0d2 100644
---- a/drivers/xen/gntalloc.c
-+++ b/drivers/xen/gntalloc.c
-@@ -133,12 +133,11 @@ static int add_grefs(struct ioctl_gntalloc_alloc_gref=
- *op,
- =09=09=09rc =3D -ENOMEM;
- =09=09=09goto undo;
- =09=09}
--=09=09list_add_tail(&gref->next_gref, &queue_gref);
--=09=09list_add_tail(&gref->next_file, &queue_file);
- =09=09gref->users =3D 1;
- =09=09gref->file_index =3D op->index + i * PAGE_SIZE;
- =09=09gref->page =3D alloc_page(GFP_KERNEL|__GFP_ZERO);
- =09=09if (!gref->page) {
-+=09=09=09kfree(gref);
- =09=09=09rc =3D -ENOMEM;
- =09=09=09goto undo;
- =09=09}
-@@ -147,9 +146,14 @@ static int add_grefs(struct ioctl_gntalloc_alloc_gref =
-*op,
- =09=09rc =3D gnttab_grant_foreign_access(op->domid,
- =09=09=09=09=09=09 xen_page_to_gfn(gref->page),
- =09=09=09=09=09=09 readonly);
--=09=09if (rc < 0)
-+=09=09if (rc < 0) {
-+=09=09=09__free_page(gref->page);
-+=09=09=09kfree(gref);
- =09=09=09goto undo;
-+=09=09}
- =09=09gref_ids[i] =3D gref->gref_id =3D rc;
-+=09=09list_add_tail(&gref->next_gref, &queue_gref);
-+=09=09list_add_tail(&gref->next_file, &queue_file);
- =09}
-=20
- =09/* Add to gref lists. */
-
-base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
---=20
-2.43.0
-
-
+diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
+index cf21260808715..5fc2708cecb51 100644
+--- a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
++++ b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
+@@ -51,10 +51,17 @@
+ #define RKCIF_MIPI_CTRL0_VC_ID(id)    ((id) << 8)
+ #define RKCIF_MIPI_CTRL0_CAP_EN	      BIT(0)
+ 
++#define RKCIF_MIPI_INT_FRAME0_START(id) BIT((id) * 2 + 0)
++#define RKCIF_MIPI_INT_FRAME1_START(id) BIT((id) * 2 + 1)
+ #define RKCIF_MIPI_INT_FRAME0_END(id) BIT(8 + (id) * 2 + 0)
+ #define RKCIF_MIPI_INT_FRAME1_END(id) BIT(8 + (id) * 2 + 1)
+ #define RKCIF_MIPI_INT_ALL_END GENMASK(15, 8)
+ 
++#define RKCIF_MIPI_LINE_CNT_MASK GENMASK(13, 0)
++
++/* a slipped frame boundary persists, so a second frame confirms it */
++#define RKCIF_MIPI_MISALIGNED_FRAMES 2
++
+ #define RK3568_MIPI_INT_DMA_Y_FIFO_OVERFLOW BIT(16)
+ #define RK3568_MIPI_INT_DMA_UV_FIFO_OVERFLOW BIT(17)
+ #define RK3568_MIPI_INT_CONFIG_FIFO_OVERFLOW BIT(18)
+@@ -612,6 +619,8 @@ const struct rkcif_mipi_match_data rkcif_rk3576_vicap_mipi_match_data = {
+ 		[RKCIF_MIPI_CTRL] = 0x20,
+ 		[RKCIF_MIPI_INTEN] = 0x74,
+ 		[RKCIF_MIPI_INTSTAT] = 0x78,
++		[RKCIF_MIPI_LINE_CNT_ID0_1] = RKCIF_REGISTER_NOTSUPPORTED,
++		[RKCIF_MIPI_LINE_CNT_ID2_3] = RKCIF_REGISTER_NOTSUPPORTED,
+ 	},
+ 	.regs_id = {
+ 		[RKCIF_ID0] = {
+@@ -953,6 +962,41 @@ static void rkcif_mipi_debugfs_init(struct rkcif_interface *interface)
+ 		debugfs_create_ulong(match_data->errors[i].name, 0444,
+ 				     interface->debugfs_dir,
+ 				     &interface->error_count[i]);
++	debugfs_create_ulong("restarts", 0444, interface->debugfs_dir,
++			     &interface->restarts);
++}
++
++static u32 rkcif_mipi_line_cnt(struct rkcif_stream *stream)
++{
++	unsigned int index = RKCIF_MIPI_LINE_CNT_ID0_1 + stream->id / 2;
++	u32 val = rkcif_mipi_read(stream->interface, index);
++
++	return (val >> (stream->id % 2 * 16)) & RKCIF_MIPI_LINE_CNT_MASK;
++}
++
++/* the DMA frame boundary is a line count that only a block reset resyncs */
++static void rkcif_mipi_check_alignment(struct rkcif_stream *stream)
++{
++	u32 line;
++
++	if (!stream->streaming || stream->stopping || stream->restart_pending ||
++	    stream->realign_disabled)
++		return;
++
++	line = rkcif_mipi_line_cnt(stream);
++	if (!line) {
++		stream->misaligned_frames = 0;
++		return;
++	}
++
++	if (++stream->misaligned_frames < RKCIF_MIPI_MISALIGNED_FRAMES)
++		return;
++
++	stream->misaligned_frames = 0;
++	dev_warn(stream->rkcif->dev,
++		 "%s: frame starts at line %u, restarting the capture\n",
++		 stream->vdev.name, line);
++	rkcif_stream_restart(stream);
+ }
+ 
+ static void rkcif_mipi_queue_buffer(struct rkcif_stream *stream,
+@@ -998,6 +1042,8 @@ static int rkcif_mipi_start_streaming(struct rkcif_stream *stream)
+ 	else
+ 		ctrl1 = RKCIF_XY_COORD(width, height);
+ 
++	int_mask |= RKCIF_MIPI_INT_FRAME0_START(stream->id);
++	int_mask |= RKCIF_MIPI_INT_FRAME1_START(stream->id);
+ 	int_mask |= RKCIF_MIPI_INT_FRAME0_END(stream->id);
+ 	int_mask |= RKCIF_MIPI_INT_FRAME1_END(stream->id);
+ 	int_mask |= rkcif_mipi_error_mask(interface);
+@@ -1039,6 +1085,8 @@ static void rkcif_mipi_stop_streaming(struct rkcif_stream *stream)
+ 
+ 	rkcif_mipi_stream_write(stream, RKCIF_MIPI_CTRL0, 0);
+ 
++	int_mask |= RKCIF_MIPI_INT_FRAME0_START(stream->id);
++	int_mask |= RKCIF_MIPI_INT_FRAME1_START(stream->id);
+ 	int_mask |= RKCIF_MIPI_INT_FRAME0_END(stream->id);
+ 	int_mask |= RKCIF_MIPI_INT_FRAME1_END(stream->id);
+ 
+@@ -1086,6 +1134,10 @@ irqreturn_t rkcif_mipi_isr(int irq, void *ctx)
+ 		for (unsigned int j = 0; j < interface->streams_num; j++) {
+ 			struct rkcif_stream *stream = &interface->streams[j];
+ 
++			if (intstat & RKCIF_MIPI_INT_FRAME0_START(stream->id) ||
++			    intstat & RKCIF_MIPI_INT_FRAME1_START(stream->id))
++				rkcif_mipi_check_alignment(stream);
++
+ 			if (intstat & RKCIF_MIPI_INT_FRAME0_END(stream->id) ||
+ 			    intstat & RKCIF_MIPI_INT_FRAME1_END(stream->id)) {
+ 				ret = IRQ_HANDLED;
+@@ -1096,6 +1148,9 @@ irqreturn_t rkcif_mipi_isr(int irq, void *ctx)
+ 					continue;
+ 				}
+ 
++				if (stream->restart_pending)
++					continue;
++
+ 				rkcif_stream_pingpong(stream);
+ 			}
+ 		}
+diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-common.h b/drivers/media/platform/rockchip/rkcif/rkcif-common.h
+index 91301b3c7050b..d9f1cf044be5e 100644
+--- a/drivers/media/platform/rockchip/rkcif/rkcif-common.h
++++ b/drivers/media/platform/rockchip/rkcif/rkcif-common.h
+@@ -14,6 +14,7 @@
+ #include <linux/clk.h>
+ #include <linux/mutex.h>
+ #include <linux/regmap.h>
++#include <linux/workqueue.h>
+ 
+ #include <media/media-device.h>
+ #include <media/media-entity.h>
+@@ -158,6 +159,12 @@ struct rkcif_stream {
+ 	bool stopping;
+ 	wait_queue_head_t wq_stopped;
+ 
++	bool streaming;
++	bool restart_pending;
++	bool realign_disabled;
++	unsigned int misaligned_frames;
++	struct work_struct restart_work;
++
+ 	/* queue of available buffers plus spinlock that protects it */
+ 	spinlock_t driver_queue_lock;
+ 	struct list_head driver_queue;
+@@ -201,6 +208,7 @@ struct rkcif_interface {
+ 
+ 	struct dentry *debugfs_dir;
+ 	unsigned long error_count[RKCIF_MIPI_ERRORS_MAX];
++	unsigned long restarts;
+ 
+ 	/* interrupt enable and status are shared by the streams of a block */
+ 	spinlock_t irq_reg_lock;
+diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-stream.c b/drivers/media/platform/rockchip/rkcif/rkcif-stream.c
+index 005a45eaf4972..30b3df3972f6b 100644
+--- a/drivers/media/platform/rockchip/rkcif/rkcif-stream.c
++++ b/drivers/media/platform/rockchip/rkcif/rkcif-stream.c
+@@ -248,6 +248,60 @@ static void rkcif_stream_queue_buffer(struct vb2_buffer *vb)
+ 	rkcif_stream_push_buffer(stream, buffer);
+ }
+ 
++static void rkcif_stream_restart_work(struct work_struct *work)
++{
++	struct rkcif_stream *stream =
++		container_of(work, struct rkcif_stream, restart_work);
++	struct rkcif_device *rkcif = stream->rkcif;
++	u64 mask = BIT_ULL(stream->id);
++	int ret;
++
++	mutex_lock(&stream->vlock);
++	if (!stream->streaming || !stream->restart_pending)
++		goto out;
++
++	v4l2_subdev_disable_streams(&stream->interface->sd, RKCIF_IF_PAD_SRC,
++				    mask);
++	stream->stop_streaming(stream);
++
++	/* the runtime suspend resets the block and with it the line counter */
++	pm_runtime_put_sync(rkcif->dev);
++	if (!pm_runtime_suspended(rkcif->dev)) {
++		stream->realign_disabled = true;
++		dev_warn(rkcif->dev,
++			 "%s: cannot reset the block while other streams run\n",
++			 stream->vdev.name);
++	}
++	ret = pm_runtime_resume_and_get(rkcif->dev);
++	if (ret < 0) {
++		pm_runtime_get_noresume(rkcif->dev);
++		dev_err(rkcif->dev, "failed to resume for the restart: %d\n",
++			ret);
++		goto out;
++	}
++
++	stream->frame_phase = 0;
++	stream->queue_buffer(stream, 0);
++	stream->queue_buffer(stream, 1);
++	ret = stream->start_streaming(stream);
++	if (!ret)
++		ret = v4l2_subdev_enable_streams(&stream->interface->sd,
++						 RKCIF_IF_PAD_SRC, mask);
++	if (ret)
++		dev_err(rkcif->dev, "failed to restart the capture: %d\n", ret);
++	stream->interface->restarts++;
++
++out:
++	stream->restart_pending = false;
++	mutex_unlock(&stream->vlock);
++}
++
++void rkcif_stream_restart(struct rkcif_stream *stream)
++{
++	stream->restart_pending = true;
++	schedule_work(&stream->restart_work);
++}
++
+ static int rkcif_stream_start_streaming(struct vb2_queue *queue,
+ 					unsigned int count)
+ {
+@@ -258,6 +312,9 @@ static int rkcif_stream_start_streaming(struct vb2_queue *queue,
+ 
+ 	stream->frame_idx = 0;
+ 	stream->frame_phase = 0;
++	stream->misaligned_frames = 0;
++	stream->realign_disabled = false;
++	stream->restart_pending = false;
+ 
+ 	ret = video_device_pipeline_start(&stream->vdev, &stream->pipeline);
+ 	if (ret) {
+@@ -287,6 +344,8 @@ static int rkcif_stream_start_streaming(struct vb2_queue *queue,
+ 	if (ret < 0)
+ 		goto err_stop_stream;
+ 
++	stream->streaming = true;
++
+ 	return 0;
+ 
+ err_stop_stream:
+@@ -308,6 +367,9 @@ static void rkcif_stream_stop_streaming(struct vb2_queue *queue)
+ 	u64 mask;
+ 	int ret;
+ 
++	stream->streaming = false;
++	stream->restart_pending = false;
++
+ 	stream->stopping = true;
+ 	ret = wait_event_timeout(stream->wq_stopped, !stream->stopping,
+ 				 msecs_to_jiffies(1000));
+@@ -550,6 +612,7 @@ int rkcif_stream_register(struct rkcif_device *rkcif,
+ 	spin_lock_init(&stream->driver_queue_lock);
+ 
+ 	init_waitqueue_head(&stream->wq_stopped);
++	INIT_WORK(&stream->restart_work, rkcif_stream_restart_work);
+ 
+ 	mutex_init(&stream->vlock);
+ 
+@@ -621,6 +684,7 @@ int rkcif_stream_register(struct rkcif_device *rkcif,
+ 
+ void rkcif_stream_unregister(struct rkcif_stream *stream)
+ {
++	cancel_work_sync(&stream->restart_work);
+ 	video_unregister_device(&stream->vdev);
+ 	media_entity_cleanup(&stream->vdev.entity);
+ }
+diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-stream.h b/drivers/media/platform/rockchip/rkcif/rkcif-stream.h
+index 590faf5d1a87a..61347179818f2 100644
+--- a/drivers/media/platform/rockchip/rkcif/rkcif-stream.h
++++ b/drivers/media/platform/rockchip/rkcif/rkcif-stream.h
+@@ -20,6 +20,8 @@
+ 
+ void rkcif_stream_pingpong(struct rkcif_stream *stream);
+ 
++void rkcif_stream_restart(struct rkcif_stream *stream);
++
+ int rkcif_stream_register(struct rkcif_device *rkcif,
+ 			  struct rkcif_stream *stream);
+ 
+-- 
+2.56.1
