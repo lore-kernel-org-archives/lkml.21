@@ -1,65 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797038023;
-	b=FhpnYc/tWl0aWgWbLocWJo8gbAOmQ7ND024njLpsglKCEBUnYjsAcFhfH7PMwkLm4y7r
-	 yoeg7ItSzL0JpM5h/UVYrC+Pej/L4hYFQ0tOe3e63usmMePFOaRcEmA+R3mG3Sd6PS9zG
-	 upV8riADXQeRNU/c9bsOTIvZI2KCNRAObnWWIk5zB7lltzfG+Y2ViRP7vrYauUBpEIXJt
-	 HOQuB/r6HY4mdpuRt5H4cd95HZJL6xgdEDHOnJsk5UqwNflcDmP865+ZdFQK0wF9WDuEZ
-	 t39BKfAA3KKte9PthbEA+WhirrUX6kK9jiEHpTlGy+0+fIRlQnjmCMQWCodHKtAqKnQ==
+	t=1797038044;
+	b=LjJyelI/Os/tXkpGi4bEQKfZQL288GWJd3VCQftCOyp2wvhrlTaYJJySk4iA+hgVioaW
+	 8SjJB/IC6zwQPyHLfy7oND7rtalbHs/cfVBlysXVQpApukTm6mxm7Sve3Tqv+rD+gdJTx
+	 mSb+G4Y1Z4OTabFgpWhE10/Qx1RgzVxUyXcfPAcjMsgCeZ+dbWWQmpgcJ0Fp5Xtp24SwY
+	 4KFVC088fFf+1UdgqYN27YdG3lITEHQuZQsAhdvC8B0FQGqOmxFxLvLivOa6VzaQ0i/KU
+	 Ya1+Ku89Fmb++e3ksfkK2O+wKfBS9lGZBxvOpXuNT9hXaS7/2xHNlnhWdZHUISGKgOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797038023;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=dp+h/mMSAHmPd8u6kBD2kVy5Cei5o7vq2iMmqBwME9o=;
-	b=gL7rRB4FchKb9tjw/DgJ1rTQlGD0y+vl5UcGXeUnOedZJ8DbzbUghHI46Waa09gcVVW6
-	 /Q2kIh+T18NEY5aOSYFG1k7QXWvk/wZaSCFshCT/mkRj7nysRyqQT5GvkvSGYHYuJ6A0L
-	 GBuGso4GTUQV+cOukHrRCmpJilLojRtSj/kdDwChemgAgWhTEFzRlTPfi6NXmn5Oc/wxv
-	 9Y9HcBNbLPUL5VHQJHlnGrlb1/Tue+FohHxJ+Nx0K08qUUKL0QXDfIgVa4gIpgaRvPcaV
-	 c1czQKy/SPx0BniAVWLSCGbp1gp0DASX+w2o2uyx5XN9fiwEt2kMCtIpUR+R7vJJEag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797038044;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=2p+oNDyufvEwigDWywLt6p6ke+elMXkrkxrW0wTTKaA=;
+	b=QbZIXdlEJE7P8U0BUHsvdofrvE13Kkn18T89QnDw66FycWvDIMORhGZNbl0f6NUGdNDI
+	 /o5GFDLJqbdDpKQ68MU/5lHP3UmF6amtfu4L57mSAlF0CGitssjP7dCq8kG5s5YLphpi3
+	 yyXtvOt2hemxU2oPMTIM87ZuIKbSJzKDqY6R6dChppjaqLdRDMZ3EMJ05ngX2li6QFQJu
+	 p9vXlmh+nVtVAEQ6wlkIXMTdt+7QBf063wSTRcrLx9qquzuj4r0+KtH/MX9PR6qKFBTAQ
+	 HPMgX3m/XshqMng0lgHIf8tUiuVJGO5EBTkF/bcW6gLtpZbFXfAsnUexaFCP6lV8QoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=akwd3cey;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WF5Th2UV;
+	arc=none smtp.remote-ip=95.215.58.66
+Received: from mta1.migadu.com (out-66.mta1.migadu.com [95.215.58.66])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FCFE606A31A;
-	Sat, 12 Dec 2026 01:13:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FCFE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B47A606A327
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 01:14:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B47A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=akwd3cey
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=dp+h/mMSAHmPd8u6kBD2kVy5Cei5o7vq2iMmqBwME9o=; b=akwd3cey8I+S3qKVJeMhCOUrpm
-	shviBts1VFKQAHQHtKniuz9C/tkUPjUz1hD7cgG8trKf7l1/NHQknlBvFm9hnqEU+Vnj2EXEQH5mW
-	zqb2yVLqU4w9u9OgQzbfFQwN7+eqdScFLznsBf4leNJ29fvDekQLa2Zikg8z2FfCBi8I=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xcBg1-004iEq-Br; Sat, 12 Dec 2026 02:13:29 +0100
-Date: Sat, 12 Dec 2026 02:13:29 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Tristram.Ha@microchip.com,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: =?iso-8859-1?Q?Th=E9o?= Lebrun <theo.lebrun@bootlin.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	UNGLinuxDriver@microchip.com, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] net: macb: Fix MAC phylink capabilities so that it
- can activate rx flow control
-Message-ID: <6f142d29-270b-45cf-8011-33021c34af78@lunn.ch>
-References: <20261211025047.12777-1-Tristram.Ha@microchip.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WF5Th2UV
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=2p+oNDyufvEwigDWywLt6p6ke+elMXkrkxrW0wTTKaA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797038041; v=1; x=1797642841;
+ b=WF5Th2UVBT3Y8skwFaRAF/m4COPfA06MSwnE2SY4G3fayG1z7nkV4+J07cFyHlv8gnvrqj3k
+ gSVwWqFP5zpAwpMcbB2tf1PzFQSYC1Bny7ie5UFspUFOJ1RwuxTxoOIGG6YjldzviaJetVS+JlT
+ fKGmzuWKxvzoSCY/RE2+SbEQ=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id fe50d6e2e627f754;
+	Sat, 12 Dec 2026 01:14:01 +0000
+X-Mizu-Trace-ID: fe50d6e2e627f754
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,35 +57,124 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211025047.12777-1-Tristram.Ha@microchip.com>
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v5] dax/bus: Fix Device DAX range alignment validation
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <axxohCLVRc4D0KT0@aschofie-mobl2.lan>
+Date: Sat, 12 Dec 2026 09:13:43 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Muchun Song <songmuchun@bytedance.com>,
+ Dan Williams <djbw@kernel.org>,
+ Vishal Verma <vishal.l.verma@intel.com>,
+ Dave Jiang <dave.jiang@intel.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Joao Martins <joao.m.martins@oracle.com>,
+ nvdimm@lists.linux.dev,
+ linux-cxl@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <6370255D-80BC-4E98-BAE5-DC5776B13EF4@linux.dev>
+References: <20261024112555.2476001-1-songmuchun@bytedance.com>
+ <40CEC9D8-05A0-417F-BBA3-4C05177F1274@linux.dev>
+ <axxohCLVRc4D0KT0@aschofie-mobl2.lan>
+To: Alison Schofield <alison.schofield@intel.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-On Thu, Dec 10, 2026 at 06:50:47PM -0800, Tristram.Ha@microchip.com wrote:
-> From: Tristram Ha <tristram.ha@microchip.com>
-> 
-> MAC cannot send PAUSE frames but can handle receiving PAUSE frames when
-> PAE function bit is enabled.
 
-Maxime has dug into pause recently, so i will let Maxime correct me if
-i'm wrong.
 
-asymmetric pause allows the Rx and the Tx path to the configured
-independently. Symmetric pause has the Rx and the Tx path configured
-the same.
+> On Dec 12, 2026, at 05:17, Alison Schofield =
+<alison.schofield@intel.com> wrote:
+>=20
+> On Fri, Dec 11, 2026 at 10:22:26PM +0800, Muchun Song wrote:
+>>=20
+>>=20
+>>> On Oct 24, 2026, at 19:25, Muchun Song <songmuchun@bytedance.com> =
+wrote:
+>>>=20
+>>> Only range sizes are currently validated against dev_dax->align. A
+>>> dynamic device can therefore select a large-page alignment and =
+allocate a
+>>> range whose start is not naturally aligned.
+>>>=20
+>>> Sashiko found that memmap_init_zone_device() could then initialize =
+the
+>>> struct pages with a large-page order for a physical range that is =
+not
+>>> naturally aligned. A subsequent write to a userspace mapping then
+>>> triggered a kernel panic in testing.
+>>>=20
+>>> The automatic resize path can also split a size-aligned request =
+across
+>>> arbitrary free gaps. When devices with different alignments fragment =
+a
+>>> region, this can extend a range by less than the device alignment. A =
+later
+>>> allocation then fails, leaving the failed resize partially applied.
+>>>=20
+>>> Initialize the device alignment before its first allocation. =
+Validate both
+>>> the start and size of allocated and adjusted ranges. Use the same
+>>> aligned-gap iterator for free-space accounting and range allocation =
+so the
+>>> pre-check and allocation path cannot diverge. Skip unusable gaps and
+>>> serialize size validation with alignment updates.
+>>>=20
+>>> Static Device DAX already has a pre-populated pgmap whose full range =
+was
+>>> validated against memremap_compat_align(). Its usable data range may =
+begin
+>>> after namespace metadata, so require only dev_dax->align for static
+>>> devices. Dynamic Device DAX builds its pgmap from the allocated =
+ranges and
+>>> must continue to satisfy both alignments.
+>>>=20
+>>> Fixes: 6d82120f4156 ("device-dax: add an 'align' attribute")
+>>> Cc: stable@vger.kernel.org
+>>> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+>>=20
+>> Just a ping on this bugfix. Thanks!
+>=20
+> Hi Muchun,
 
-> I think the capabilities work like PHY advertisement.  Just asymmetric
-> pause means the MAC only sends PAUSE.  Having both symmetric pause and
-> asymmetric pause means the MAC only receives PAUSE.  It can send PAUSE
-> but it won't.
+Hi,
 
-I would say you are wrong here. What you need is independent
-configuration of Rx and Tx. That means asymmetric pause.
+>=20
+> I dragged my feet on this hoping for other tags, but I was able to =
+test it
+> today, so tagging myself and applying.
+>=20
+> The test today was w QEMU only but I do have a test case drafted to =
+add to
+> the ndctl unit test suite. I'll cc you on that for review when =
+posting.
 
-Plus you need to return -EOPNOTSUPP when the user tries to enable
-pause on Tx, since your hardware does not support that. As far as i
-understand phylink, you cannot express this using capabilities. You
-need the macb set_pauseparam function to enforce this.
+Thanks.
 
-     Andrew
+>=20
+> I applied with two small edits. I updated the commit log to explain =
+that
+> the old resize path could succeed and leave misaligned ranges. Also, =
+moved
+> the to_alloc assignment below the shrink check so it=E2=80=99s only =
+computed when
+> growing the device.
+
+Make sense.
+
+>=20
+> Tested-by: Alison Schofield <alison.schofield@intel.com>
+> Reviewed-by: Alison Schofield <alison.schofield@intel.com>
+
+Thanks for your review and testing.
+
+Muchun
+
+>=20
+> Applied to libnvdimm-for-next:
+> https://git.kernel.org/nvdimm/nvdimm/c/01cd4a8c05a0
+>=20
+> -- Alison
+>>=20
+>>=20
+
