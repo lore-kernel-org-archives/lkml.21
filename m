@@ -1,50 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797067713;
-	b=IHuBn71wgB+EqRgiBiHx3C43QACpr895O/OJLkIhw6yKgL4rALdrCTPqpRJJymWWW/Is
-	 OTYa9przqS56AlFgGZyZINy+Jy0XVXvcii16dh8V6QqSX2bZT4lkdLyKwrP9rbTNspSTV
-	 mIXAazxAOjtJB0Kir3OUzrbG4Xc53Dh2kmB+6GoP2iQ1YVfgsJyZpCncGwSawpylLBs0C
-	 xj9UXZ3xIe067xtTGLtfPHHpxWjcL/6sekwcnp7mZc3h4NgcLjA021MnncbposrxURcxs
-	 Kx+Zzqwzo9D/nSu5AB0veDF7VFe0y8OVAiamXc5ereCCV1IDXPdpDluThrF/pXoO7Yg==
+	t=1797067721;
+	b=EzLYLFoE71Q/GUJvniS2cuu2jiOQVONjnGIBd2nFpQJzkozQ8u23MzPCU6ZV1u97w4E1
+	 NGS6YmB1dwqimucIFzOsHGpoZqRubQemd94LqO5M+m3rf4SASi0KYr9M45FzniW5WM8Fi
+	 kGNdimmYUoKp3iPlc8IUuzpvr8L7U+04p1tDYoyvbLArVWIU246nBEOmoUSM76mKJXURc
+	 18UFHzXcUVuEjlxQjKvdHHilkGgO9TkBqGlEftQ53TfJ9PqaqdNSWhnXDWCrkzu9f+C4W
+	 +JOmAdL8xNZ+msnsBXtI5ACrgg4B++w3jR8kZRReHD6mPIgb3n21VUavrLzIX2oGDNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067713;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067721;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=VoTh18URVLcjeG6ggO1hnMLmjc20G+l8k2Ir0Ljs+Jo=;
-	b=Xq6P1VJCxk8Pz2jh9FE8Psd7lWiwDDNhRrXqfsJCMHDIIU7OCCqaD9j9tU+HrRaZzSvd
-	 7t3HE+zbb53GK7HbHd56fFCQrk8Q6lZnyzXsAgQ+NGk4TJgnrsnQw7pnYl32TPhETgKZy
-	 X8ggWAoBpTcyMFHkfkf0lQalQbk4plaudpMOhJkgETjnc4d7QzK3VF/PzpdQ8Hr97D+JR
-	 vlNvTPkCouc1S38W4wXkb7fdo3kJauZkezrsb4VqvZ27kdpKtiAfGNFgmTW28+tdkBk2i
-	 IeBd3RDYciEAEVxm7Mo596fh3zDvHqrgj2xqeMDxv56MiwJYmRt0aIis0NRUG6KxE1Q==
+	bh=ue9c4tkLuxf0FgFSd21DcEQZzcm7jzg4LsKvsejJk8k=;
+	b=1DfJeCSREvipyV+swt2jQIi98cmehyB5rcj+H4xDJMLcPMPv8cI9IzvBL5EVvksL7NEd
+	 R+fYt2WA7ZZZZyntRY6pg24d/8A4TWRaKVS3v7AaxUQKyJ6rPjOCQoWHqFSnGQ2dHxX9l
+	 PufJoP8SjuvMv/YLPNPgPAM1dXqXIiyKfTVI1PKRq0P37IctBpY0/xRB3rbDNTtM8wZhy
+	 zyR9OFNhUuKjZCwiyCqVgTiCVGUZ7errta5r+jesw9zv5AZHZcV5IEhgKEResCKafZQud
+	 qmk5Jttah9UeylrLQ8NBFpKTXC1afMVP/tCSAyIqX6Jlxmp7FcrKbOd4LE7LQ6tY41Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=azN9tLAF;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=ElIDPppm;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F35A7606A327;
-	Sat, 12 Dec 2026 09:28:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F35A7606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C70C5606A31A;
+	Sat, 12 Dec 2026 09:28:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C70C5606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=azN9tLAF
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=ElIDPppm
 Received: from PKU.. (unknown [61.148.245.227])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad91da3;
-	Sat, 12 Dec 2026 17:28:28 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad92670;
+	Sat, 12 Dec 2026 17:28:36 +0800 (GMT+08:00)
 From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Sebastian Reichel <sre@kernel.org>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>
 Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
 	Hao Jiang <haojiang@stu.pku.edu.cn>,
-	linux-pm@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] power: supply: ds2760: disable work before destroying its wq
-Date: Sat, 12 Dec 2026 17:28:26 +0800
-Message-Id: <20261212092826.2752938-1-haojiang@stu.pku.edu.cn>
+Subject: [PATCH] soc: qcom: smp2p: disable the IRQ before removing the irq domain
+Date: Sat, 12 Dec 2026 17:28:35 +0800
+Message-Id: <20261212092835.2753082-1-haojiang@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -56,89 +58,95 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26995185103a1kunm8f25714c1110b3
+X-HM-Tid: 0aa26995383a03a1kunmbb13fcff1110cb
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZS0xNVkMeGUgaQ0hIHR8dSlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDT09KVk5IGElDHkIdSUpNHVYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
 	9ITFVKS0tVSkJLS1kG
 DKIM-Signature: a=rsa-sha256;
-	b=azN9tLAFJgls3qZqaQMeVOqcsRbwjdj/WQAKhYi9OyY5jr1vQ8dKxzGCstTeeDnniepwDcZdgnMKg1flpFT2uDqD0l16nMH2z/siDt5VGbqzcfS2jZVJtK9hlVA2gvJCLYcbA41CihX9M4ofHZbBRd1jP5IaEV3/NJiK6So1Wzs=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=VoTh18URVLcjeG6ggO1hnMLmjc20G+l8k2Ir0Ljs+Jo=;
+	b=ElIDPppmFRuF+DUEfpARQxCmiDvMSCrj9xGTulX2f0Hv92NEvTZcSajU1MLJomSgyTK++84o6rnQgdunjN4zkGzCV3UIQnZRn58zwA6qpwQmQq9P77AXtxwNcYAGPfjmJDA5cPLMjEAo71HfI/MpVJzKJn+mmo7uW4Yvsoog1kE=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=ue9c4tkLuxf0FgFSd21DcEQZzcm7jzg4LsKvsejJk8k=;
 	h=date:mime-version:subject:message-id:from;
 
-w1_ds2760_remove_slave() cancels di->monitor_work and destroys
-di->monitor_wqueue (drivers/power/supply/ds2760_battery.c:727-728) while the
-power supply registered by devm_power_supply_register() (ds2760_battery.c:695)
-is still registered.  It is unregistered later from devres_release_all(),
-after device_unregister(&sl->dev) (drivers/w1/w1.c:807-808).  Until
-power_supply_unregister() sets psy->removing (power_supply_core.c:1959),
-power_supply_external_power_changed() can still call
-ds2760_battery_external_power_changed(), which runs
-mod_delayed_work(di->monitor_wqueue, &di->monitor_work, HZ/10)
-(ds2760_battery.c:487).  destroy_workqueue() frees the workqueue through RCU,
-so the delayed timer armed inside that window fires on a freed workqueue and
-__queue_work() dereferences it.  The callback has to arrive between
-destroy_workqueue() and psy->removing = true, so the window is short.
+qcom_smp2p_remove() destroys every inbound irq_domain with
+irq_domain_remove() while the threaded IRQ installed by
+qcom_smp2p_probe() is still registered. The IRQ is devres-managed and is
+only released by devres_release_all() after qcom_smp2p_remove() returns,
+so an interrupt in that window wakes qcom_smp2p_intr(), which calls
+qcom_smp2p_notify_in() and then irq_find_mapping() on the freed
+irq_domain, reading domain->revmap_size from freed memory.
 
-The KASAN report below was captured on 7.4-rc6 (292ac9b693fa) with the
-unmodified ds2760_battery module, and the same report reproduces on current
-mainline (07aa4b02beee).
+The same ordering exists in the probe rollback path. When
+dev_pm_set_wake_irq() fails, set_wake_irq_fail/unwind_interfaces removes
+the domains while the IRQ requested earlier in qcom_smp2p_probe() is
+still installed, so the same use-after-free is reachable from there.
 
-Replace cancel_delayed_work_sync() with disable_delayed_work_sync() before
-destroy_workqueue().  disable_delayed_work_sync() disables, cancels and
-drains the work item: once the disable count is set, later mod_delayed_work()
-calls from ds2760_battery_external_power_changed() are dropped by the
-workqueue core, including one that races with the removal.  The monitor work
-is only queued from that callback, from the tail of ds2760_battery_work() and
-from the PM notifier, which is unregistered just above, so no path can queue
-it after the disable.  destroy_workqueue() stays where it is and cannot be
-reached by a work item any more.  disable_delayed_work_sync() is already
-declared in include/linux/workqueue.h and exported by kernel/workqueue.c, so
-the change is self-contained.
+A KASAN report in qcom_smp2p_intr() from the removal path is included
+below.  Stop the interrupt before the domains are destroyed, in
+qcom_smp2p_remove() and in the set_wake_irq_fail rollback of
+qcom_smp2p_probe(), where the IRQ is known to be registered: disable
+the IRQ after dev_pm_clear_wake_irq() and before the first
+irq_domain_remove().  disable_irq() keeps qcom_smp2p_intr() from being
+invoked while the domains are being torn down and also waits for a
+handler that is already running, so qcom_smp2p_notify_in() can no
+longer call irq_find_mapping() on a freed domain.  The IRQ stays
+devres-managed by devm_request_threaded_irq(), so devres_release_all()
+still releases it and no explicit free_irq() is needed.
 
-Fixes: fe0e3153acfe ("[BATTERY] 1-Wire ds2760 chip battery driver")
+Fixes: 1a561c521ba9 ("soc: qcom: smp2p: Add wakeup capability to SMP2P IRQ")
 Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 ---
-Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
-(07aa4b02beee) with CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y and
-kasan_multi_shot=1.  A stub w1 master registers a ds2760 slave, and a helper
-calls power_supply_external_power_changed() for it while the slave is being
-removed; a sleeping release action on the slave device's devres list keeps
-the teardown window open.  Without this patch the report below appears in
-3/3 runs on 7.4-rc6 and in 1/1 run on mainline.  With this patch it does not
-appear, and the helper is seen entering the window before it closes.
-A reproducer is available privately on request.
+Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
+CONFIG_QCOM_SMP2P=m).  Without the change, 4/4 runs report the
+slab-use-after-free below; with the change applied, 1/1 run completes
+with no KASAN report, while the interrupt is still injected into the
+remove() window.  The remove() window was widened in the test environment
+only; the driver source and the module under test were not changed.  The
+set_wake_irq_fail rollback is compile-tested only, as the stub device
+always probes successfully.  A reproducer is available privately on
+request.
 
-[    8.268846] workqueue: cannot queue ds2760_battery_work [ds2760_battery] on wq ds2760-battery.0
-[   10.706725] BUG: KASAN: slab-use-after-free in __queue_work+0x91/0xaa0
-[   10.706748] Read of size 4 at addr ffff88800be8f1c0 by task swapper/1/0
-[   10.706973]  __queue_work+0x91/0xaa0
-[   10.707071]  ? __pfx_delayed_work_timer_fn+0x10/0x10
-[   10.707085]  call_timer_fn+0x120/0x3a0
-[   10.707179]  __run_timers+0x30f/0x560
-[   10.707981] Allocated by task 73:
-[   10.708036]  __alloc_workqueue+0x78/0xb40
-[   10.708061]  w1_ds2760_add_slave+0x43d/0x5c0 [ds2760_battery]
-[   10.708218] Freed by task 0:
-[   10.708270]  kfree+0x31f/0x500
-[   10.708281]  rcu_core+0x3f8/0xdc0
+ [   11.244653] BUG: KASAN: slab-use-after-free in __irq_resolve_mapping+0x5f/0x210
+ [   11.244679] Read of size 4 at addr ffff88800bfce908 by task irq/26-qcom_smp/80
+ [   11.244745] Call Trace:
+ [   11.244874]  __irq_resolve_mapping+0x5f/0x210
+ [   11.244893]  qcom_smp2p_intr+0x3c7/0x980 [smp2p]
+ [   11.245380] Allocated by task 79:
+ [   11.245479]  qcom_smp2p_probe+0x4e7/0xd10 [smp2p]
+ [   11.245762] Freed by task 87:
+ [   11.245824]  qcom_smp2p_remove+0x57/0xe0 [smp2p]
 
- drivers/power/supply/ds2760_battery.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-diff --git a/drivers/power/supply/ds2760_battery.c b/drivers/power/supply/ds2760_battery.c
---- a/drivers/power/supply/ds2760_battery.c
-+++ b/drivers/power/supply/ds2760_battery.c
-@@ -724,7 +724,7 @@
- 	struct ds2760_device_info *di = sl->family_data;
+ drivers/soc/qcom/smp2p.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
+diff --git a/drivers/soc/qcom/smp2p.c b/drivers/soc/qcom/smp2p.c
+index 027c588ee..e1b9bcc9c 100644
+--- a/drivers/soc/qcom/smp2p.c
++++ b/drivers/soc/qcom/smp2p.c
+@@ -736,6 +736,8 @@ static int qcom_smp2p_probe(struct platform_device *pdev)
  
- 	unregister_pm_notifier(&di->pm_notifier);
--	cancel_delayed_work_sync(&di->monitor_work);
-+	disable_delayed_work_sync(&di->monitor_work);
- 	destroy_workqueue(di->monitor_wqueue);
- }
+ set_wake_irq_fail:
+ 	dev_pm_clear_wake_irq(&pdev->dev);
++	if (irq > 0)
++		disable_irq(irq);
  
-
+ unwind_interfaces:
+ 	list_for_each_entry(entry, &smp2p->inbound, node)
+@@ -760,9 +762,14 @@ static void qcom_smp2p_remove(struct platform_device *pdev)
+ {
+ 	struct qcom_smp2p *smp2p = platform_get_drvdata(pdev);
+ 	struct smp2p_entry *entry;
++	int irq;
+ 
+ 	dev_pm_clear_wake_irq(&pdev->dev);
+ 
++	irq = platform_get_irq(pdev, 0);
++	if (irq > 0)
++		disable_irq(irq);
++
+ 	list_for_each_entry(entry, &smp2p->inbound, node)
+ 		irq_domain_remove(entry->domain);
+ 
 -- 
 2.43.0
