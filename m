@@ -1,60 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797048216;
-	b=zB1zpWHJ4gFu3Ez8ZvQ7/I9LC1HmDc8YspdaO/JCDQhtsoYeoeE/f2SjPnNVtSJhNzr5
-	 zaXzpaD/VuzWeKhpl1wFlH/vXN0rOrc9J6VfKO7WPYzr6WmBM8W2CgkdepHjnaT1v3pXy
-	 +agWW467wRt6PUNRJJTw5e1BWVVD+CwgU8/VPHyq19yAsQl0CRwJCFT56cC6wQgoKd6d4
-	 dPpN63kZmheova94m8fTJ7Gh3tXXPAhqtS/oJiTDGkstWwUAHXpGjSjYtpFIA09/YKHbt
-	 RhyAo6OHvbBZSs6X6mi+edlmmJTsfBkt5IS0KLcLVJv0PgvS3JkGJ+rXr1oAKtLi54A==
+	t=1797048294;
+	b=glxCgTyu0p4/wE6s65H22gTFl8Y5pultcfsZhGy5VXOe+3GKLAEAGe1c1qNnSR03mMhZ
+	 PZpFoxBUZgB0T++4BCIGebCsYw4+kiV7nmZ7XQtnSVBgDQ+jM30mmIketHyFzsE9R/Pwk
+	 Os1PzpNVSAHnzWlZ1KUeFnRsWOhyz6r2wZNVMpMqGk42vSOXnJYgz8Sj3RhZ+FeYMpn2E
+	 lv8bDprYqgte+6C66jf2rXEVX0zqZG6bSMEZUeYwnqlISGAbqK1uPNHqR2Opih+T5I9sB
+	 kSucC+qQtobQ0zNtBV+1GzqBrEiLaYNEnIhniaijoBuDNFC6ZgBnHm3GFwYPc3I04lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797048216;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=5dmqGUL8Ud2BqKtnGDhjDBDPplEbX3+/GHkyn6R6U3M=;
-	b=GDtm2ATK1mc0LdctGGrQh/cSlVt53qnRBX6RbY57MwRtxkO3BlBUE8Uj+GftMYT6z2n6
-	 IvupcRKXij737XleT1s4Qa4kV9+g6UwOZLOVSgC/Te9LVsyEHuV26lAIEk2Xu0XZvaNlu
-	 3V+639Krs5Zt34I/kcMWtMtYsGxbPgynS8ZdVjBOdhVU7FJvzGU/W+8h4MbGy+SJrwg1M
-	 LIwsrmRjmFeMXONLAjfZPstoQEz565jMPoxL9EMqeYQovDo5xEIidnQ1s6orvZ/zHs/MV
-	 igoxq6D5qYcrL9LThZZ2VutyTIsAGMuHvMWAmYnxANcX7C3KekplEqEBwmccuTLioeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797048294;
+	h=DMARC-Filter:DKIM-Signature:Content-Type:From:Date:
+	 Content-Transfer-Encoding:X-Mailer:To:Cc:References:X-Original-From:
+	 Message-Id:In-Reply-To:X-Lms-Return-Path:Subject:Mime-Version;
+	bh=Z99rBe2Mf25GYWmxRvRmDL+H5oLn3CCPQtCZ4c+Xnco=;
+	b=kYLV19WzYIE+kI+OQza1tZH+kJsj2fFYiGK4QwIDH9x4Mh6v895LIg3MgsWp1LbriECG
+	 zMtipwxsilzJEOS1IH9a+FLAhSpHKyGYz/SvuO1nL3E/vUCfkXKMl2nJXTW6o0onHaHEG
+	 is2VWmWfzTJOuqGPkFhD8ncW/Y0ev6BjWBRYvgkvMGyYUwhojscP96Eo2nCfKl0Lw/60L
+	 wiU5592hCwyriaomhZ4k1NLjIMSq282aMD3SUpmts/f0mAKrhFhy/LOtosK3DgK3rMTGT
+	 LWT+u6SzFqxXDgcQ1P8KwoBYHKcnBLLc3SCXKhiSyCdmY98Ammyh91JRTIB6SqyvDBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Gs6HuGl0;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=EGeGhhdS;
+	arc=none smtp.remote-ip=209.127.230.112
+Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52966606A31D;
-	Sat, 12 Dec 2026 04:03:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52966606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D97CD606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 04:04:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D97CD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Gs6HuGl0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=5d
-	mqGUL8Ud2BqKtnGDhjDBDPplEbX3+/GHkyn6R6U3M=; b=Gs6HuGl00YDGA7x3Ym
-	okWwZHcOSnhsjct8APbolQi9isoe2vvHyjrIA8RL/f1b3qRm7I2JwbzjexdUEe90
-	l1b4Zhjnu8tAC1qU8iILf6zGISQiypDHeQPQVsHKmjnWKJzyUE+pRQ2182oe61LN
-	X6bf/2+PtSphL+vswrUifmdwQ=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgAX6nJrxxxrKNN6LQ--.5353S3;
-	Sat, 12 Dec 2026 12:02:52 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] usb: gadget: r8a66597-udc: guard against empty ep->queue in IRQ handlers
-Date: Sat, 12 Dec 2026 12:02:51 +0800
-Message-ID: <20261212040251.44470-2-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212040251.44470-1-zihengw03@163.com>
-References: <20261212040251.44470-1-zihengw03@163.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=EGeGhhdS
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797048288; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=Z99rBe2Mf25GYWmxRvRmDL+H5oLn3CCPQtCZ4c+Xnco=;
+ b=EGeGhhdS7tz2ZJJmF6nEg681h4PH1RvBKud6vQB1Y/QEyuiFFwq7eM1AQHib58SztB9hxw
+ lKoY+VO6BbeuOFwjbYzEPB3h+PcrY2AbzNHaIie/dj+OhNvl+TC6sjZEPpOVESsf/VgGPl
+ V/nco+xRUtLfFlPZFP0+Y2vgqc2MOPpbaEIi7xlTs1SYovs0FVQXfQzvFOWUlzoBb3unvf
+ adjsRruTHx5G4wlXRo7kBBv+93mvfL1R+MwdidG2USpRGCwWcpa8RMZ1J/K+BosJAmqyfI
+ dpAJQ7EqeEGKb6hVNvzgE/CLzPrQKYtqjsNhpvk1s1YREQ0XA9HTTnuEic62Qw==
+Content-Type: text/plain; charset=UTF-8
+From: "Jia Zhu" <zhujia.zj@bytedance.com>
+Date: Sat, 12 Dec 2026 12:04:40 +0800
+Content-Transfer-Encoding: 7bit
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+To: "Feng Tang" <feng.tang@linux.alibaba.com>
+Cc: "Andrew Morton" <akpm@linux-foundation.org>, 
+	"Lance Yang" <lance.yang@linux.dev>, "Petr Mladek" <pmladek@suse.com>, 
+	"Masami Hiramatsu" <mhiramat@kernel.org>, 
+	"Leon Hwang" <leon.hwang@linux.dev>, 
+	"Paul E . McKenney" <paulmck@kernel.org>, 
+	"Steven Rostedt" <rostedt@goodmis.org>, <linux-kernel@vger.kernel.org>, 
+	"Jia Zhu" <zhujia.zj@bytedance.com>
+References: <axyjaEx1EgPe20Qc@U-2FWC9VHC-2323.local>
+X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
+Message-Id: <20261212040440.78344-1-zhujia.zj@bytedance.com>
+In-Reply-To: <axyjaEx1EgPe20Qc@U-2FWC9VHC-2323.local>
+X-Lms-Return-Path: <lba+26b1cc7de+184a2f+vger.kernel.org+zhujia.zj@bytedance.com>
+Subject: Re: [PATCH v2 2/2] hung_task: honor the default kernel_sys_info mask
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,112 +70,27 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgAX6nJrxxxrKNN6LQ--.5353S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZF4rXr1DCr4xtr43CF1xXwb_yoW5Kr1rpF
-	WUGa90kw1UXrWxur18Ja47XFya9FZayrW2krZ2yw13ZFn8J3s5Cw48ta4FvrnrCFWkArsF
-	gr4Utan7Kr47JrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07b89NsUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QzuP2scx2zLHQAA36
+Mime-Version: 1.0
 
-In r8a66597-udc, irq_pipe_ready(), the BEMP0 branch of
-irq_pipe_empty(), the CS_IDST branch of irq_control_stage(), and
-sudmac_finish() all unconditionally call get_request_from_ep(ep) (which
-wraps list_entry(ep->queue.next, ...)) without checking whether
-ep->queue is empty. If an interrupt fires when ep->queue is empty, this
-dereferences a type-confused pointer into struct r8a66597_ep.
+On Sat, Dec 12, 2026 at 09:29:12AM +0800, Feng Tang wrote:
+> On Fri, Dec 11, 2026 at 06:31:00PM +0800, Jia Zhu wrote:
+> > Fixes: 03ef32d665e8 ("sys_info: add a default kernel sys_info mask")
+>
+> The patch looks fine to me. And is this really a fix? I think the commit
+> itself provides a basic function for other modules' use, while this
+> patch is an improvement for error-dump of task hung.
 
-Use list_first_entry_or_null() in all four handlers, disabling the
-corresponding ready/empty interrupt when the queue is empty (and still
-invoking transfer_complete() in CS_IDST when ep->internal_ccpl is set).
+03ef32d665e8 mentions using kernel_sys_info for panic, hung, and lockup,
+so hung_task ignoring it looked like a fix to me. I'm fine with dropping
+the Fixes tag.
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64.
+> Also just curious, do you use an unified 'kernel_si_mask' to cover
+> multiple modules like task-hung, lockup, etc?
 
-Fixes: c41442474a26 ("usb: gadget: R8A66597 peripheral controller support.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- drivers/usb/gadget/udc/r8a66597-udc.c | 38 +++++++++++++++++++++------
- 1 file changed, 30 insertions(+), 8 deletions(-)
+Personally, I'd set the per-subsystem knobs directly. I think
+kernel_sys_info is more of a foolproof catch-all for users less familiar
+with each subsystem knob, so it's worth making it actually work for
+hung_task.
 
-diff --git a/drivers/usb/gadget/udc/r8a66597-udc.c b/drivers/usb/gadget/udc/r8a66597-udc.c
-index 469075b06..1a3428331 100644
---- a/drivers/usb/gadget/udc/r8a66597-udc.c
-+++ b/drivers/usb/gadget/udc/r8a66597-udc.c
-@@ -1104,15 +1104,25 @@ static void irq_pipe_ready(struct r8a66597 *r8a66597, u16 status, u16 enb)
- 		r8a66597_mdfy(r8a66597, 0, CURPIPE, CFIFOSEL);
- 
- 		ep = &r8a66597->ep[0];
--		req = get_request_from_ep(ep);
--		irq_packet_read(ep, req);
-+		req = list_first_entry_or_null(&ep->queue,
-+					       struct r8a66597_request, queue);
-+		if (req)
-+			irq_packet_read(ep, req);
-+		else
-+			disable_irq_ready(r8a66597, 0);
- 	} else {
- 		for (pipenum = 1; pipenum < R8A66597_MAX_NUM_PIPE; pipenum++) {
- 			check = 1 << pipenum;
- 			if ((status & check) && (enb & check)) {
- 				r8a66597_write(r8a66597, ~check, BRDYSTS);
- 				ep = r8a66597->pipenum2ep[pipenum];
--				req = get_request_from_ep(ep);
-+				req = list_first_entry_or_null(&ep->queue,
-+							       struct r8a66597_request,
-+							       queue);
-+				if (!req) {
-+					disable_irq_ready(r8a66597, pipenum);
-+					continue;
-+				}
- 				if (ep->ep.desc->bEndpointAddress & USB_DIR_IN)
- 					irq_packet_write(ep, req);
- 				else
-@@ -1134,8 +1144,12 @@ static void irq_pipe_empty(struct r8a66597 *r8a66597, u16 status, u16 enb)
- 		r8a66597_write(r8a66597, ~BEMP0, BEMPSTS);
- 
- 		ep = &r8a66597->ep[0];
--		req = get_request_from_ep(ep);
--		irq_ep0_write(ep, req);
-+		req = list_first_entry_or_null(&ep->queue,
-+					       struct r8a66597_request, queue);
-+		if (req)
-+			irq_ep0_write(ep, req);
-+		else
-+			disable_irq_empty(r8a66597, 0);
- 	} else {
- 		for (pipenum = 1; pipenum < R8A66597_MAX_NUM_PIPE; pipenum++) {
- 			check = 1 << pipenum;
-@@ -1369,9 +1383,12 @@ __acquires(r8a66597->lock)
- 	case CS_IDST: {
- 		struct r8a66597_ep *ep;
- 		struct r8a66597_request *req;
-+
- 		ep = &r8a66597->ep[0];
--		req = get_request_from_ep(ep);
--		transfer_complete(ep, req, 0);
-+		req = list_first_entry_or_null(&ep->queue,
-+					       struct r8a66597_request, queue);
-+		if (req || ep->internal_ccpl)
-+			transfer_complete(ep, req, 0);
- 		}
- 		break;
- 
-@@ -1418,7 +1435,12 @@ static void sudmac_finish(struct r8a66597 *r8a66597, struct r8a66597_ep *ep)
- 	}
- 
- 	r8a66597_bset(r8a66597, BCLR, ep->fifoctr);
--	req = get_request_from_ep(ep);
-+	req = list_first_entry_or_null(&ep->queue,
-+				       struct r8a66597_request, queue);
-+	if (!req) {
-+		r8a66597_sudmac_write(r8a66597, CH0STCLR, DSTSCLR);
-+		return;
-+	}
- 
- 	/* prepare parameters */
- 	len = r8a66597_sudmac_read(r8a66597, CH0CBC);
--- 
-2.43.0
-
+Thanks,
+Jia
