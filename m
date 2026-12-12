@@ -1,104 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.67
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797045214;
-	b=4UuyTLOnGxvMqvl5MM67jQzDF8LSMnK18O0qMAef7JyyL1UUmf4nadyGEYz33x1YwI3a
-	 pGa2Y3ASHpP0CBK13G9PA+GXi+Qe0Ke67HLaU8Mb5GOluz5JNaEDRROtdaiiKWT6IYPqi
-	 9/kQQNEIKRh/eSYYGMReSoUqc6CKJszJBgbet2gzH5Za8ChybkS3JQ6lMJFshlERsX4mp
-	 UYBs8UHlAn/vnU+4VrYJeE5t7i93nqH7WBarnvO8M8b3A5RAnl8oDPx3mBSXDzvFH2rXX
-	 AH7p29yv09Lypu57pq2Hyu8oHTOd1szTCcQVxm7dN5KglGxoS1AvXe6fHGnX0zndlAA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797045214;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=2oXmlnJ2dP33kFCF1g9cQeLmsOoobZTvrBcsGvRI+F8=;
-	b=d5aMgBNzmVJ+jBLlnvniTALp0/uMVly8w12HJWkpvPiMAyGtlqijunx5Nfy3UC4f/Mi6
-	 34aD3Sz0/2JTvqPgCQ1h8rdbZWYKBXMym7mLwrB5nO+KZcjlscpDn9sqNfwGZGea2ti8G
-	 VRoVOqhf4KJZQSMsJxJSMiF12Loi4+11CCB3Dtzd1gOdsCtu79o+pmRMFlN+EYe1TfW2v
-	 ucSja10CFYbOtoW+Ge3bDeB2k1JJxjAwIhj7EFD6bZR2kVoOc1S+qo//AYLp5CDdYaeZ2
-	 BitITOQkg1DanxfUxT8P3C8ukxpHgI8aa4DImZ+BWlkNMkQfFqaCSgkZSRPUZRUHxyw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=UNDTK1tj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.67
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011067.outbound.protection.outlook.com [52.101.65.67])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.185
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797045361;
+	b=3Iwfee3bNChvCY0X1wJjdxSa6KTqBalqLgy006DuZja6RocuxB8GOEXlefk1KNQbJ3H0
+	 ryGNUEf3KtFdae2EcI4Jw5S55vkQmDxmkpiFPLybZ7GEzi5U/f36TufuB6zdm6Ft3RtM8
+	 Y8a1ll97PwT9es/LwXp20atHraXWxOknDMcVXB31eoL522TPZutRsZqVFO2kxh6xNPsMT
+	 cakniFGXJ0cUCzM5HIWqUyjcLMZF2atAHtvieN7SvPc6gMyOBqwiD9HOVeSqqLSoFHioV
+	 qoLKmREO6jz7zMDDzYJM8lYOVsarqMRGBj+nqVx19A6IjBfS7/l0yz5YQQ9Sl9zL+Gg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797045361;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Date:Content-Type:
+	 Content-Transfer-Encoding:From:Message-ID:TLS-Required:Subject:To:Cc:
+	 In-Reply-To:References;
+	bh=w0ZyaAEnTqAjDSPCJrl0b7rXABGNW8uUFVg1WkIsWYQ=;
+	b=U+zpcDCQL/N09Q4j15h8r4CfQEJxBm7407iF6mg89rYBQODP7GP565tr/iSycCF6Wk5f
+	 f0olH/KVosz9UkHgGJ07UHNp3y3OFU4omOGt4AYsgpPuHOkT61ERkESn3ChuM9P2ZCE3Q
+	 iCLqPzwrso55b7JnLdNVARB9RBsW1qyGEKwUEUL2/iDRkPOlLQuKYPp+v3UcESr96ywTp
+	 ewAXWJqQw2C+YeTPWlIzFtfHgaNtXRAu0J51BdprZ75XgCCVUAGyu30tFeUyujSbkb/0Q
+	 EqjOflo7N4Uf7rbUuLh/UlV9HAnxCEP88E2m8hDz4mcN3SKIJjvzkkfsmeBvqmzg6VQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VUt0ki9V;
+	arc=none smtp.remote-ip=91.218.175.185
+Received: from mta0.migadu.com (out-185.mta0.migadu.com [91.218.175.185])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A2F7606A69E;
-	Sat, 12 Dec 2026 03:13:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A2F7606A69E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9DCD606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 03:16:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9DCD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=UNDTK1tj
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xwKBQhdQAbBfY4UdP1mRZrfCWWjM1+GMIikqOBglx4+VinM6CNTcdcyOuW6rkz9YBOL09vqyBbzWnJ7rxTKOijNQIJS/yF/rbEf3AOhImdqmGbYsOWJI/o4tK7TjDCTF+X4x5j0YMiV11WYX1D/ZXjDMvN6FshWQAu2RdvtC3emEuSzHqT0k5Dx/APs8HQQqvCXs4CLlueScNspXyGyoz71AGqXkInxMd3wM+IFydmZVrrfgJF64JUSddDdmwqbLfRn6DkztyQOYVVsELeUUFgsrEElg24DsxI4cUyUkGnp3gZVBvOg0vOKq1+BQ3UmcUoFyXPmncdPoZBBR67kLlw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2oXmlnJ2dP33kFCF1g9cQeLmsOoobZTvrBcsGvRI+F8=;
- b=xsT0SKPONqa0hAck1tg3NF6XbEC9EB4SUh1yBQhnjp9HJ+l0QPOzl+CGpIttPKR0M9DTCBSbmDUietO+aT3z2dbza6FrvvjfP7LKNvDn5PFlmq6Xa632ZqJRhkm3Mc9dGMP/8Tf/n2UDNQ8WsRAmqGkJ11HmSNjFYFsvkTvuzDJLl9tzEbD1F1kYdcSMWG00v1eadCif4mfMLaKhqAXpP08sss+361f9JZc9wrV24PPKqWUMhdyYS7sVI0UDPy0/nnCSkNEMtQBgS+S5eYNkndNZW1iEYOICkLUflpvF0f4gUvaSDMzZ1ySiWdnUJUXEluvtXUrQx8sbQqIpHgldzQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2oXmlnJ2dP33kFCF1g9cQeLmsOoobZTvrBcsGvRI+F8=;
- b=UNDTK1tjgzklyCpUssNfHB4gDG2cOa3EPG+Mh+VhQcUA6kwnhDhzQihTu1Yriu7AGxbIaBpLzSEcl47pxW85SYtL1nBe8fCVuYQ9CTnfWxErHUGoUANOscw9zFyIu/W9ez0yNOFRsAjn/f/bQOmNVCTWjqfugePmZyMeqnlzrVuE41Gbk7q0iQbRB8NQc/4xJM8uTXK7njApCFk0+V3++5jLK2tk3xu89CklrJeNkdmDGFfN1s7DyVzI8CpQL3zatKiVF7gSF5e3JSw84ytOmwMQSDEj4MajFYV8Spf84mZ1bDj06WX/tYd7iNI202cn3xMjEjzc8Y+t6D4BjGmZDQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from DBBPR04MB7883.eurprd04.prod.outlook.com (2603:10a6:10:1e9::23)
- by GV1PR04MB10331.eurprd04.prod.outlook.com with HTTP via P2P; Sat, 12 Dec
- 2026 03:13:28 +0000
-Received: from DBBPR04MB7883.eurprd04.prod.outlook.com
- ([fe80::3a91:cf25:36c9:c3bb]) by DBBPR04MB7883.eurprd04.prod.outlook.com
- ([fe80::3a91:cf25:36c9:c3bb%7]) with mapi id 15.21.0709.009; Sat, 12 Dec 2026
- 03:13:28 +0000
-From: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
-To: Francesco Dolcini <francesco@dolcini.it>
-Cc: Peng Fan <peng.fan@oss.nxp.com>,
-	Francesco Dolcini <francesco.dolcini@toradex.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	linux-bsp@toradex.com,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Peng Fan <peng.fan@nxp.com>
-Subject: Re: [PATCH v1 0/6] arm64: dts: imx-verdin: Assorted collections of small fixes
-Date: Sat, 12 Dec 2026 11:09:51 +0800
-Message-ID: <20261212030952.1489585-1-peng.fan@oss.nxp.com>
-X-Mailer: git-send-email 2.51.0
-In-Reply-To: <20261211172456.218207-1-francesco@dolcini.it>
-References:
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SI2PR01CA0049.apcprd01.prod.exchangelabs.com
- (2603:1096:4:193::13) To DBBPR04MB7883.eurprd04.prod.outlook.com
- (2603:10a6:10:1e9::23)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VUt0ki9V
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=/24zQtyLZwXghCoeVflLuBfceTmo7jFw7+szzJMp0I0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797045358; v=1; x=1797650158;
+ b=VUt0ki9VF0ZTwuOzQCvHqBDQgRV37ptYjr/1/jyh3qA1GcOd69bGS9i02JvG68EGMS6eLy5d
+ o5nv3YRpsNCxUBsdMXP/Pg2sJa0ouay7jrhaHGhpS6533l0I37zTeOT23RdOW/sLiqgdfihj7tc
+ D4MsVYLZHdaO0HfKOtkW5/i4=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id c70ad410d964db5b;
+	Sat, 12 Dec 2026 03:15:58 +0000
+X-Mizu-Trace-ID: c70ad410d964db5b
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,87 +56,300 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: DBBPR04MB7883:EE_|GV1PR04MB10331:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: bc163673-491f-4c0d-b466-01010545086b
-request-id: 58e52ca9-89a6-460a-f641-08df57fde49e
-X-MS-Office365-Filtering-Correlation-Id: 58e52ca9-89a6-460a-f641-08df57fde49e
-X-LD-Processed: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|366016|19092799006|23010399003|7416014|18002099003|22082099003|10067099003|261021121427099003|261026121527099003|261021123027099003|261102123227099003|261009223027099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	JialeChyek23cq0JIJ+tQ5OgfXEymG0WpcgiHt0KLUw/EI3f7fSJe6d5oCQvz6DimBAET0SWz6G0jbSwKx1t30Uzqx6+d6DDxoltf8fTGhzVJgGVuAgvCWDl8GF3I5qZi+KpLbAMrkFO8Y+D8qdvtQMDRb6McpEFxXKBIhL0lsazMAXN5F1ZPNRqxtFExEVDnf1XzeL9er0UBfKmsq1BS7KwpcWOrjRaQ2y32Q7ZcE+OwN4h8MPjd+mlF6cI9nvjmNbxLcJfNa07JXIKUqgTGO0ifnu0WtNgdoEkCDSeT6Uucs/q7PBkOQrawj4/Jgh8Hgg5OapZU8nnjidugNYNYKzNiXoNVyh8rJlFGBhYQiNWZE0WTe2B+jqreu2Y7Vo4OAUPS0DpNRm6XX30mfAkDfk5WsLOaueqNrweHxLujmhe9OFJ0nA0HAEoJEx0lrZf9hKF6qjMUpE0Wmyu8oOciX65BTJsB1iasH0la6l470KrfJEzZytjRdJzf8ivvx5IFumITjmW/7LMaJFUKkt5LfCqtTrMFS9PqlUov5uOHeRrlR1y1OdDl1YJ1TyZhwEG4Pqa8Eng7kyLWtY14/d7m3WAnD7xLMXoBm5zVvbKSmAQACTHicOWZW981QSR1t9SSYvxkV3C+IocZeMPhKwWhu2Gjri3sZDtd9AgGp7FPlU=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(19092799006)(23010399003)(7416014)(18002099003)(22082099003)(10067099003)(261021121427099003)(261026121527099003)(261021123027099003)(261102123227099003)(261009223027099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?EgqHxzS6GyFK8AGLqEHCu2EvIipKPDMoi2pOPkcwfjZoYcFnsIWcgs/Yi7Qo?=
- =?us-ascii?Q?roJX6L6TsHSKrLnKTyPmZeYcMVGeLt55VnkY8Z23WLXf/UL18/QPA0l1csEz?=
- =?us-ascii?Q?fwGa0wfyDg/aIepYH1nvd2esZ9+hIUys0sRu4UPWV8heudZAsX8zsrCyq7/5?=
- =?us-ascii?Q?Efa32mFB+xHzqROx0WKvTi63dCG7Ipswe1UHtrd0mHJOTkXjdqaKil8JZtrP?=
- =?us-ascii?Q?e4gquTB6kF5thV3Zb8KT0yYmL/LlZII9nO4RVxmaVwTd9/AmBSp0g0+tdDOu?=
- =?us-ascii?Q?D9tAabeltyh698a9jiJ7cyyG4XhimQaksIP7xyHV3Mhs+kQATequ4/kZRbAG?=
- =?us-ascii?Q?iFgFVtIVDIJ+nJndMYH6CkUZl3+9ZPFfa+J7nXDLe2VzagvPj3gNJQA+f24R?=
- =?us-ascii?Q?y1IRoQJOLBon7AAavvapDRsaAj0ace8UxoruYSW4k+Li4yNJRRUYAPjvN0mo?=
- =?us-ascii?Q?FSVVoPj/O/i6lg6+sXeHO+Vvwo0EF2ANjGwmX0oyBlskNyuRolTa7ivTHwvT?=
- =?us-ascii?Q?NZIxfJSKulenq282f+UW7S7uHlZPn5+4rlgAUBVjBEOSloAfKh8r6pWc0QY7?=
- =?us-ascii?Q?3Fk+Uex0VP4203WpAGPKNHbUpZgj6nldRk2GqtTAXVMvcZszJRSchdwD00Ws?=
- =?us-ascii?Q?eebzFjf7v+LGwNIUNp/0jiAjteNjh0KaNpP2M9KoqFgy2X+bnL1wVIyGbOPz?=
- =?us-ascii?Q?AeYPxu/7xPP7zxaLCufiHDG1FXE/j6oQK1TCw/E3h6L1kPAyj9mbeiWV1Zn6?=
- =?us-ascii?Q?qlzodnaQxweks+2t8t7Mv9r1w2YaCg1BdN817t5AmOL+OlM4Ae53gPhg8nWh?=
- =?us-ascii?Q?LsPQLiCe4XoHaFeadgXlVh5zucWl8olUWkpq6IfnmR1hpAznPwJZVL9HZ/d4?=
- =?us-ascii?Q?Xd0VM7SkK69jXC+TDT7nvFxYYpWXwFprk5Bl/yVdY/bARzckmF5Tmevk7U/X?=
- =?us-ascii?Q?12kRxwse9/0MAxdvX4WZ4OQFEAKza4xsyveHKSfO4Q/DEcfbPWfPyxWZsvN1?=
- =?us-ascii?Q?6cGvsvpPzAMbPvETubkzj+1Yc0cNYu56eeojzjqPKmnHJjmuNmZjsU7PMDXe?=
- =?us-ascii?Q?hEOp9p7g4kDfRNs0nw1KfQzhwm9ecy4h4Z0D1pPTXOOqZUD7luUE5L41g9AK?=
- =?us-ascii?Q?JY64/WBbmdOs8uImjNuaEDMxmpj/p48g6aE22T7EVjLKxA8zMWRDKHwqhK3N?=
- =?us-ascii?Q?rKg9jcu6yAOMvxdbFEtNxB8TitCr+qB5UnFQCqMAQ6Pxlhrm5A5A3xpSe7Ge?=
- =?us-ascii?Q?gLzt9FW8UtBJuT/7Vs4PWosRH8Pv0x4qHhxXlC9hN1GjP7PR0RiQReWO+jOz?=
- =?us-ascii?Q?PApSo6NG09G2Cmfgo87lPoYn0s6yZrsiAxTauAcXn2lL/U4uvNxVivpbwpQV?=
- =?us-ascii?Q?JiMhzLoUxu+q/CfnoQrGfIo5iorDhyTnIgPCHLMS1ZARRubfI3H6hkFzhmw0?=
- =?us-ascii?Q?JO6H7ISHQuSxAkdFvy+zx3Rp5wUADxLlfu5JBVGk0BE+Kuxy/mILHBlwbY47?=
- =?us-ascii?Q?EDtmBVBoQR48XrPIlOvyLZZH9Vs43hMDc1/DBWNAw7Pe/rIpZ17000NISjwF?=
- =?us-ascii?Q?DfC69Cr966wxnbMJvMs/7pYe5TWkIIhqshik0wGV291XcQjCoxpxhI2zHnh+?=
- =?us-ascii?Q?2ppmoSY1UooxBmQitjIO4vj/ezBnzqBPQvkKj2YzLzL5xRn21p6IMXST05nM?=
- =?us-ascii?Q?c1/iQIvFdk7ivv5kPmaYyZJ/JrJrthXtZ3IJX0o3ZSbHRvMUv50lmngjRLyp?=
- =?us-ascii?Q?92RWhGuGZ04DtY/Vl5O2tHPqLxqeJfAVYhNijHt6ImP1Dv1iyLQd?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 58e52ca9-89a6-460a-f641-08df57fde49e
-X-MS-Exchange-CrossTenant-AuthSource: DBBPR04MB7883.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 12 Dec 2026 03:13:28.6153
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: IKPSa3g+BzlvR8Khcy3nS7RaADgp3w+NoiozycRUCPDYMm/IdEJUv/oRpTGXhrUxzCz7w/1xO1gcV7vSCzJq9wq/0y6E7K2i+KrUjezxeeaTTyQHgppXghTwUgLXldj6
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR04MB10331
+Date: Sat, 12 Dec 2026 03:15:57 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+From: "Zqiang" <qiang.zhang@linux.dev>
+Message-ID: <2faeb458ba11ed1e4434eb2d26bd946b3a81ce51@linux.dev>
+TLS-Required: No
+Subject: Re: [PATCH v2 03/17] srcu: Try idle expedited GPs in the caller
+To: "Kunwu Chan" <kunwu.chan@gmail.com>, dave@stgolabs.net,
+ paulmck@kernel.org, josh@joshtriplett.org, frederic@kernel.org,
+ neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com, boqun@kernel.org,
+ urezki@gmail.com
+Cc: rostedt@goodmis.org, mathieu.desnoyers@efficios.com,
+ jiangshanlai@gmail.com, linux-kernel@vger.kernel.org,
+ rcu@vger.kernel.org, dwmw2@infradead.org, "Kunwu Chan"
+ <kunwu.chan@gmail.com>
+In-Reply-To: <20261211135630.1294602-4-kunwu.chan@gmail.com>
+References: <20261211135630.1294602-1-kunwu.chan@gmail.com>
+ <20261211135630.1294602-4-kunwu.chan@gmail.com>
 
-On Fri, 11 Dec 2026 18:24:48 +0100 Francesco Dolcini <francesco@dolcini.it> wrote:
+>=20
+>=20Avoid the completion callback round trip for expedited GPs that can
+> finish in the caller. Disable preemption before trying either mutex.
+> If the cookie is already complete after taking the locks, return.
+> Otherwise start the GP, scan each retired rank once and use normal GP
+> completion. A cookie taken before synchronize_srcu_expedited() must
+> poll complete when the call returns.
+>=20
+>=20If either scan misses, the caller has already started a GP. Register
+> the caller's completion under srcu_gp_mutex before handing that GP to
+> the worker. Drop the domain's raw spinlock before queueing the work,
+> while both mutexes still serialize the handoff. This avoids the
+> irq_work relay, which can wait for a tick on systems without a
+> self-IPI. The worker takes the completion under srcu_gp_mutex and
+> signals it after GP-end processing. The caller checks its original
+> cookie without queueing a callback that needs a later GP.
+>=20
+>=20When the caller completes a SMALL GP, try to lock the boot CPU's
+> callback list. Skip queueing callback work only if the trylock
+> succeeds and the callback count is zero.
+>=20
+>=20Suggested-by: Paul E. McKenney <paulmck@kernel.org>
+> Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
+> ---
+> Changes in v2
+>  - On a scan miss, queue the GP worker directly and wait for the
+>  original GP.
+>  - After a caller-completed SMALL GP, skip callback work only if
+>  the caller gets the boot CPU's callback lock and finds the list empty
+>=20
+>=20 include/linux/srcutree.h | 1 +
+>  kernel/rcu/srcutree.c | 156 +++++++++++++++++++++++++++++++++++++--
+>  2 files changed, 151 insertions(+), 6 deletions(-)
+>=20
+>=20diff --git a/include/linux/srcutree.h b/include/linux/srcutree.h
+> index 332d228da2700..cd2cdb79ffeee 100644
+> --- a/include/linux/srcutree.h
+> +++ b/include/linux/srcutree.h
+> @@ -81,6 +81,7 @@ struct srcu_usage {
+>  struct mutex srcu_cb_mutex; /* Serialize CB preparation. */
+>  raw_spinlock_t __private lock; /* Protect counters and size state. */
+>  struct mutex srcu_gp_mutex; /* Serialize GP work. */
+> + struct completion *srcu_gp_waiter; /* Handoff waiter, under GP mutex.=
+ */
+>  atomic_t srcu_atomic_gp_flag; /* Serialize atomic GP work. */
+>  unsigned long srcu_gp_seq; /* Grace-period seq #. */
+>  unsigned long srcu_gp_seq_needed; /* Latest gp_seq needed. */
+> diff --git a/kernel/rcu/srcutree.c b/kernel/rcu/srcutree.c
+> index 16b1a6b677e13..ba379545023df 100644
+> --- a/kernel/rcu/srcutree.c
+> +++ b/kernel/rcu/srcutree.c
+> @@ -588,6 +588,25 @@ static unsigned long srcu_readers_unlock_idx(struc=
+t srcu_struct *ssp, int idx, u
+>  return sum;
+>  }
+>=20=20
+>=20+/*
+> + * Check the inactive rank once under srcu_gp_mutex. Retirement limits
+> + * late increments for the wrap bound in srcu_readers_active_idx_check=
+().
+> + * Reject SLOWGP even without PROVE_RCU.
+> + */
+> +static bool srcu_readers_inactive_check(struct srcu_struct *ssp)
+> +{
+> + int idx =3D !(ssp->srcu_ctrp - &ssp->sda->srcu_ctrs[0]);
+> + unsigned long rdm;
+> + unsigned long unlocks;
+> +
+> + lockdep_assert_held(&ssp->srcu_sup->srcu_gp_mutex);
+> + unlocks =3D srcu_readers_unlock_idx(ssp, idx, &rdm);
+> + if (rdm & SRCU_READ_FLAVOR_SLOWGP)
+> + return false;
+> + smp_mb(); /* A, pairs with the readers' B and C. */
+> + return srcu_readers_lock_idx(ssp, idx, false, unlocks);
+> +}
+> +
+>  /*
+>  * Return true if the number of pre-existing readers is determined to
+>  * be zero.
+> @@ -992,6 +1011,7 @@ static void srcu_schedule_cbs_snp(struct srcu_stru=
+ct *ssp, struct srcu_node *snp
+>  static void __srcu_gp_end(struct srcu_struct *ssp, bool is_atomic, int=
+ ss_state)
+>  {
+>  unsigned long cbdelay =3D 1;
+> + bool caller_small =3D ss_state =3D=3D SRCU_SIZE_SMALL;
+>  bool cbs;
+>  bool last_lvl;
+>  int cpu;
+> @@ -1030,8 +1050,15 @@ static void __srcu_gp_end(struct srcu_struct *ss=
+p, bool is_atomic, int ss_state)
+>  if (ss_state < 0)
+>  ss_state =3D smp_load_acquire(&sup->srcu_size_state); /* Size-state pu=
+blication. */
+>  if (!is_atomic && ss_state < SRCU_SIZE_WAIT_BARRIER) {
+> - srcu_schedule_cbs_sdp(per_cpu_ptr(ssp->sda, get_boot_cpu_id()),
+> - cbdelay);
+> + sdp =3D per_cpu_ptr(ssp->sda, get_boot_cpu_id());
+> + cbs =3D true;
+> + /* Order the empty check after GP completion and against enqueue. */
+> + if (caller_small && raw_spin_trylock_irqsave_rcu_node(sdp, flags)) {
+> + cbs =3D rcu_segcblist_n_cbs(&sdp->srcu_cblist) !=3D 0;
+> + raw_spin_unlock_irqrestore_rcu_node(sdp, flags);
+> + }
+> + if (cbs)
+> + srcu_schedule_cbs_sdp(sdp, cbdelay);
+>  } else if (!is_atomic) {
+>  idx =3D rcu_seq_ctr(gpseq) % ARRAY_SIZE(snp->srcu_have_cbs);
+>  srcu_for_each_node_breadth_first(ssp, snp) {
+> @@ -1098,10 +1125,21 @@ static void __srcu_gp_end(struct srcu_struct *s=
+sp, bool is_atomic, int ss_state)
+>=20=20
+>=20 static void srcu_gp_end(struct srcu_struct *ssp, bool is_atomic)
+>  {
+> - /* Prevent more than one additional grace period. */
+> - if (!is_atomic)
+> - mutex_lock(&ssp->srcu_sup->srcu_cb_mutex);
+> + struct completion *waiter =3D NULL;
+> + struct srcu_usage *sup =3D ssp->srcu_sup;
+> +
+> + if (!is_atomic) {
+> + lockdep_assert_held(&sup->srcu_gp_mutex);
+> + /* Prevent more than one additional grace period. */
+> + mutex_lock(&sup->srcu_cb_mutex);
+> + /* Detach the waiter before dropping srcu_gp_mutex. */
+> + waiter =3D sup->srcu_gp_waiter;
+> + if (waiter)
+> + sup->srcu_gp_waiter =3D NULL;
+> + }
+>  __srcu_gp_end(ssp, is_atomic, SRCU_GP_END_CURRENT_SIZE);
+> + if (waiter)
+> + complete(waiter);
+>  }
+>=20=20
+>=20 /*
+> @@ -1693,8 +1731,110 @@ void call_srcu(struct srcu_struct *ssp, struct =
+rcu_head *rhp,
+>  EXPORT_SYMBOL_GPL(call_srcu);
+>=20=20
+>=20 /*
+> - * Helper function for synchronize_srcu() and synchronize_srcu_expedit=
+ed().
+> + * Try to complete a reader-free GP in the caller. On a scan miss,
+> + * hand the started GP to the worker and wait for its completion.
+> + * Take both mutexes before GP start to exclude an older callback tail=
+.
+> + * Disable preemption across both mutexes to keep the GP moving.
+>  */
+> +static bool srcu_expedited_fastpath(struct srcu_struct *ssp, struct co=
+mpletion *completion)
+> +{
+> + unsigned long cookie, delay, flags;
+> + int cpu;
+> + int ss_state;
+> + struct srcu_usage *sup =3D ssp->srcu_sup;
+> +
+> + if (!srcu_init_done || rcu_scheduler_active !=3D RCU_SCHEDULER_RUNNIN=
+G ||
+> + (READ_ONCE(ssp->srcu_reader_flavor) & SRCU_READ_FLAVOR_SLOWGP))
+> + return false;
+> +
+> + /* Pending callbacks are a hint to use the worker. */
+> + for_each_possible_cpu(cpu)
+> + if (rcu_segcblist_n_cbs(&per_cpu_ptr(ssp->sda, cpu)->srcu_cblist))
+> + return false;
+> +
+> + /* Reader hint. Ordered scans follow GP start. */
+> + if (srcu_readers_active(ssp))
+> + return false;
+> + cookie =3D get_state_synchronize_srcu(ssp);
+> +
+> + preempt_disable();
+> + if (!mutex_trylock(&sup->srcu_gp_mutex))
+> + goto out_preempt;
+> + if (!mutex_trylock(&sup->srcu_cb_mutex))
+> + goto out_gp;
+> + raw_spin_lock_irqsave_rcu_node(sup, flags);
+> + if (poll_state_synchronize_srcu(ssp, cookie)) {
+> + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+> + mutex_unlock(&sup->srcu_cb_mutex);
+> + mutex_unlock(&sup->srcu_gp_mutex);
+> + preempt_enable();
+> + return true;
+> + }
+> +
+> + ss_state =3D smp_load_acquire(&sup->srcu_size_state); /* See init_src=
+u_struct_nodes(). */
+> + /* Keep per-CPU sequence maintenance in the normal driver. */
+> + if (rcu_seq_state(READ_ONCE(sup->srcu_gp_seq)) !=3D SRCU_STATE_IDLE |=
+|
+> + ULONG_CMP_LT(sup->srcu_gp_seq, sup->srcu_gp_seq_needed) ||
+> + !((sup->srcu_gp_seq + RCU_SEQ_GP) & counter_wrap_check) ||
+> + (ss_state !=3D SRCU_SIZE_SMALL && ss_state !=3D SRCU_SIZE_BIG)) {
+> + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+> + goto out_cb;
+> + }
+> +
+> + smp_store_release(&sup->srcu_gp_seq_needed, cookie); /* See srcu_funn=
+el_gp_start(). */
+> + WRITE_ONCE(sup->srcu_gp_seq_needed_exp, cookie);
+> + srcu_gp_start(ssp);
+> + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+> +
+> + /* Match the scan and flip order in srcu_advance_state(). */
+> + if (!srcu_readers_inactive_check(ssp))
+> + goto out_reschedule;
+> +
+> + srcu_flip(ssp);
+> + raw_spin_lock_irqsave_rcu_node(sup, flags);
+> + rcu_seq_set_state(&sup->srcu_gp_seq, SRCU_STATE_SCAN2);
+> + sup->srcu_n_exp_nodelay =3D 0;
+> + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+> +
+> + if (!srcu_readers_inactive_check(ssp))
+> + goto out_reschedule;
+> +
+> + /*
+> + * Contention can set ALLOC during a SMALL GP. Both states queue
+> + * callbacks on the boot CPU. Leave allocation to the worker.
+> + */
+> + __srcu_gp_end(ssp, false, ss_state);
+> + preempt_enable();
+> + return poll_state_synchronize_srcu(ssp, cookie);
+> +
+> +out_reschedule:
+> + /* Only the caller that started this GP can register here. */
+> + init_completion(completion);
+> + sup->srcu_gp_waiter =3D completion;
+> + /*
+> + * Queue the work after dropping the domain's raw spinlock. Both
+> + * mutexes still protect the handoff. This avoids the irq_work
+> + * relay, which can wait for a tick on systems without a self-IPI.
+> + */
+> + raw_spin_lock_irqsave_rcu_node(sup, flags);
+> + delay =3D srcu_get_delay(ssp);
+> + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+> + queue_delayed_work(rcu_gp_wq, &sup->work, !!delay);
+> + mutex_unlock(&sup->srcu_cb_mutex);
+> + mutex_unlock(&sup->srcu_gp_mutex);
+> + preempt_enable();
+> + wait_for_completion(completion);
+> + return poll_state_synchronize_srcu(ssp, cookie);
+> +
+> +out_cb:
+> + mutex_unlock(&sup->srcu_cb_mutex);
+> +out_gp:
+> + mutex_unlock(&sup->srcu_gp_mutex);
+> +out_preempt:
+> + preempt_enable();
+> + return false;
 
-> From: Francesco Dolcini <francesco.dolcini@toradex.com>
-> 
-> Assorted collections of small fixes and cleanup for Toradex Verdin i.MX based
-> boards.
-> 
-> Francesco Dolcini (6):
->   arm64: dts: imx95-verdin: Fix Zinnia UART_2 CTS GPIO pin group name
->   arm64: dts: imx95-verdin: Fix usdhc3 200 MHz data pin comments
->   arm64: dts: imx95-verdin: Use lowercase hex in CMA alloc-ranges
->   arm64: dts: imx8mm-verdin: Fix CPU core name in UART_4 comment
->   arm64: dts: imx8mp-verdin: Configure the ETH_1 PHY interrupt pad
->   arm64: dts: imx8mm/imx8mp/imx95-verdin-ivy: Drop unused mux.h include
-> 
->  arch/arm64/boot/dts/freescale/imx8mm-verdin-ivy.dtsi   |  1 -
->  arch/arm64/boot/dts/freescale/imx8mm-verdin.dtsi       |  2 +-
->  arch/arm64/boot/dts/freescale/imx8mp-verdin-ivy.dtsi   |  1 -
->  arch/arm64/boot/dts/freescale/imx8mp-verdin.dtsi       |  2 +-
->  arch/arm64/boot/dts/freescale/imx95-verdin-ivy.dtsi    |  1 -
->  arch/arm64/boot/dts/freescale/imx95-verdin-zinnia.dtsi |  2 +-
->  arch/arm64/boot/dts/freescale/imx95-verdin.dtsi        | 10 +++++-----
->  7 files changed, 8 insertions(+), 11 deletions(-)
-> 
+Do we also use 'return poll_state_synchronize_srcu(ssp, cookie)' instead =
+of 'return false' here ?
 
-Reviewed-by: Peng Fan <peng.fan@nxp.com>
+Thanks
+Zqiang
+
+
+> +}
+> +
+>  static void __synchronize_srcu(struct srcu_struct *ssp, bool do_norm)
+>  {
+>  struct rcu_synchronize rcu;
+> @@ -1716,6 +1856,10 @@ static void __synchronize_srcu(struct srcu_struc=
+t *ssp, bool do_norm)
+>  }
+>  might_sleep();
+>  check_init_srcu_struct(ssp, false);
+> +
+> + if (!do_norm && srcu_expedited_fastpath(ssp, &rcu.completion))
+> + return;
+> +
+>  init_completion(&rcu.completion);
+>  init_rcu_head_on_stack(&rcu.head);
+>  __call_srcu(ssp, &rcu.head, wakeme_after_rcu, do_norm);
+> --=20
+>=202.43.0
+>
