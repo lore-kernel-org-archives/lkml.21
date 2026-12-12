@@ -1,103 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065514;
-	b=inoZtj78PqR1NVqMX4vPXi6XTRxlXc5d0ThYMYbe+KtW6UTSyz7xqjqYSZZq+L+6HMdj
-	 zSpwoh1ghhdTbp8P5/uAuchlAnAwcuhdmEgaqWktTAVI6F3uYyeBdx6HgFAe/e7MMatRw
-	 Stubk89RPL1l97mVcsal36bFlAiJXYZsZVG28LMgj3GbJorpoL0Mk9HQQFOknf5vKtUVf
-	 d8tzJPxpojPujhgmHR7bLumchQIXkpYr6CiZE5mwgncpefKCKv65psjxasY0SEvwJHsty
-	 6Ynsy71u8yVxEscvULmHsxDmydjEawXFL1GXk02ZGcmboha9ggzssGyVlAOGrFUNZiw==
+	t=1797065601;
+	b=ALZYi+91OuIlfnBA78G/XxMRm+f+ODbiajrNnGnvR5q2WapL0m3L3frKBL6wZWB2UENX
+	 s+iEVrneQU3JSxKxVhhpaWhL5xtIGo6zJh8i467rKwHmic4k+Wm0xTB5S2W68OtSAHb6K
+	 TuQUyQW8qwlL/T1si07hOgI3khdrajn7fCKv5T+Q+fCXWgLCm/SR3fPuQm49Bi3IA8757
+	 ZnbmGetyKxNizP7vHtidMDrxfyO3xcnn8IGtrjXJ7cNjQooDgyOHWgGtM4OfB+6DF53pp
+	 9uEC+YuiXpMLbQc6m5S4AqV2nxZi8LcIEW6Tz/37lSOo2qSlmeJh1AYfN9qJLoU+bvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065514;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+d/ZWBb9RECxf7EiQwgAtW73kH/b2v1iRe6jgt7v3hU=;
-	b=NWRGGi05FabCcWq61F4lkbNuZbmAEsRSJB5UrMFU0OQDtysNVeD9HKaQy6Kb5edvwTdf
-	 WrRUhcRIzcE+SQ6gjYKERUpRtAFxsD21PlNG9bjMs2+EwxODoRCHX5lI6SUUeOU8DPLTQ
-	 EH+Hd6XEHJmaVSlUuqF3wJiTvN/ypMtZpEXiNXtXS7UCsUh6ngMLeEXtbj4JAyesNNBlB
-	 RWnY7thN6m5ejudv1QnKNRBsQYbkjjQlqZbki2c8Yjdf2bld8Y1mIyIeOoeqlnVDxvHOq
-	 AlPxw8n98f5NOZjX4yWhVg2UeIdXBhWytz0yPhDNc0pm4GEWPofNnQuBjZtvV1h5FeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065601;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=BVB1cEF4xbhR0GYYiByOxzUCLPWYpmgprvzI0DCvddM=;
+	b=Z9LP5SQiwFqWLzJuugOA+oY7znXjluzZdcFF8yxQ5bRaltvciIaeHNt4N6hYCDdnShUs
+	 wluLsIiQHv2wGz6aQthgYdeqX+UVBfG6gQjpuN2Gg/C3I3RG3XFQ9abUyklEMOWALaXH2
+	 aspzk33niD1dbKF3AKjd541o4TcZ3ISy5FrSMKNJ2JjqXisDE275xsaNWLq/zGYRqu0Nd
+	 TxUPJwYVLp8ANnoLujU9naKxWptJY9uAPRDGhaDQkuN6nubK72dtJQJh7KBYxIaPDPvUf
+	 16v8Faq7UBPgAMNx7MaOKOVfbG0iBUH0UpeaicN8O4/YdO4u3sSSVpyGTPQvKlH2L9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O4lHG3WV;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oxFNxuj9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFF29606A329
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 08:51:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFF29606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B1ED606A31D;
+	Sat, 12 Dec 2026 08:53:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O4lHG3WV
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f037bc348dso14210375ad.0
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 00:51:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797065512; x=1797670312; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+d/ZWBb9RECxf7EiQwgAtW73kH/b2v1iRe6jgt7v3hU=;
-        b=O4lHG3WV3tV+4Wd2+TmRHyAZVQRknjVBKm0CCy8gPxcC7d4WkKK3GAeDd4vLsDbBI3
-         3xCwXl/V/lOZMA/wNW4antpDL6B1+K6Am/M5XnLYrZlIzDJpKo+jmnZ0RUM8ZRNnS8MH
-         Goj8itk/TwgCChL0pZ44l/lX4YpGjI0gYzoii3TQmnq3WewEyjgcZMQ8QUSNJg8DpmTC
-         oT4uDI01e8HAaw9Ta6AliDT6VNNfbt+v1K2YKd3rsp43W94FelBk1J7b4rL9f248Ca0x
-         djHnYDbX6S6F3YBq+h7ZMxEuJ7xws4uG2YtzdoW/tZqV9WE6UQ+BIMRNzO7vfKnM/n2b
-         MDHw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797065512; x=1797670312;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+d/ZWBb9RECxf7EiQwgAtW73kH/b2v1iRe6jgt7v3hU=;
-        b=LlvMEo8v00JkUchzmRxU5f8DCSOfduxDET8XXOFklqxWn8zU/mEDripuxaB57cJj/j
-         UEDTUE8R5gdCGm7inKXAlKN2UkxgNPf+letaxu6xxBLEt7+LyN4rXTVo3iU3N5R/bQzu
-         auSFlmQWZvVAOLaB4vYidWRT9S14KgtUlDPdzXO16vl8Jy3WSRw+OXsAhbK0ddC8bqpj
-         Cey+JHf/iAFYOjVtTE641atExFDIL48rxeEkS/n4SEaFRPMv5e5sZxPwXJv27D9i7VAL
-         D7ZHP4WhRvO1G8gIrYb4HfNgANPofeTO1iKqaCbJAwwxhKkLIHJZg+f/8zxd6otvOlB+
-         PtAQ==
-X-Forwarded-Encrypted: i=1; AL+hErG7eIPmHZcUYx6TR2hUmQqCi++D37pzyMgk1oWc5d4Ox/wJkgOcOvdleG24DjF2uQFt6ne25TuOVOaX0Tw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6qwXM0smBttvTADFHzyurE9A40Sl1cewCGQPgEJkdn4cvNCUL
-	xHsW7XvNVnNxacX4rR6tiHvm9j91T+lrTjw+ALOH9m2d7LPe5ul5aqf5
-X-Gm-Gg: AZFdTZdCxPW4tH2hWa9PTv7x/mrmioOz3Wh0fMrSHaA8gs/qPbnlD8bGkpTR6XBM17n
-	TZ4+EniIqpJEzTvsTHMR9AaU9sPcZDI4Mo5aND2iw1VXdva3yrse/q68/ISyKmFVxTJNzmC3Oho
-	IqWnW6BflP+3yMQgDYiqyk6sroMs2ZrNaBrMz4tcKaYZOMKp3TCphnBaHJzJ0VqIFFSR11QsfYl
-	jUbpoIqB1OZlqcfMQ/ZZjT6h82JSwld7Phn31cODWrJWi1wGvx4jR/0yIBt980NIHDo4naEQtTY
-	4ETeagIii2YfB+Hze53a1Pm3Yt5h80hrq2V/r03Scpgfj3aaHXthr0oSyC+uHmzNogvxHvMjoxI
-	J/mFdgW8XcmNDE2op3X7oNhSXFUCMViVnTO+jWWkQ0+ZAbR/5S3xaNQ0tC8b6FctyhBQve63HBW
-	VbJZ3p8OYbLi8lMc7dRMzYq5uiJT+BB8tTPJzyDWzvacb9pB626yHHyvi+JNAAYKIBuhUhf9Hyf
-	e0f6y+pf6odeDooFHq0zrjZBCMTaRNsdtZn/u0kPtelZgtnKOKFEUbRTd5HDiLnJOHjckqGz4nw
-	UtB+nPY54oOHupHD1/X9ezR97eTteeClstjMgXFsxw==
-X-Received: by 2002:a17:902:f78e:b0:2e2:c283:354f with SMTP id d9443c01a7336-2f49f545f4fmr10706275ad.28.1797065512344;
-        Sat, 12 Dec 2026 00:51:52 -0800 (PST)
-Received: from shan-YTG-XXX.. ([23.151.104.235])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4ad4943ffsm1806125ad.6.2026.12.12.00.51.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 00:51:52 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-kernel@vger.kernel.org
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	linux-rt-devel@lists.linux.dev,
-	mfd@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: [PATCH 3/3] misc: hi6421v600-irq: Use regmap update bits
-Date: Sat, 12 Dec 2026 16:51:18 +0800
-Message-ID: <20261212085118.67875-4-shanshanzhang711@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212085118.67875-1-shanshanzhang711@gmail.com>
-References: <20261212085118.67875-1-shanshanzhang711@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oxFNxuj9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29DD71F01562;
+	Sat, 12 Dec 2026 08:53:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797065600;
+	bh=BVB1cEF4xbhR0GYYiByOxzUCLPWYpmgprvzI0DCvddM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=oxFNxuj9m3pVuj3ha8SkzO7sEfLxdL6XxsE+A7Id1dKAvW9a3mbbfDrVahds703WR
+	 4T8YaGi/WpmOIRQDuyNhsztgzdoVzppS9TfoP/pWwKHaX+fREKm+szXBopepVB/UE5
+	 8S1U7OqOAf2hYIP1ZcB3Q1NIymmjo3aHlf1iM49avQpYtmglPi7WhWNVdyHd90qVEo
+	 OWpUpaqSBY5EUJSHWxi3FrtGQVM8b2cBOJnQU4Jjp+Rg4PYGcZgcsyGDa11HwOfbKp
+	 C371YDQqhob40AlLyqQpK69uG4f07fecEYnkfmZaP89dT5jUBdpwXJeloXGO2Thqag
+	 7QXAs4Zhcj4ig==
+Subject: Re: [PATCH net-next v11 01/12] r8152: fix
+ RTL8156/RTL8156B/RTL8157/RTL8159 up and down settings
+From: netdev-bot+sashiko@kernel.org
+To: hsu.chih.kai@realtek.com
+Cc: davem@davemloft.net, kuba@kernel.org, netdev@vger.kernel.org,
+ nic_swsd@realtek.com, linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
+ edumazet@google.com, bjorn@mork.no, pabeni@redhat.com, andrew+netdev@lunn.ch,
+ mail@birger-koblitz.de
+Date: Sat, 12 Dec 2026 08:53:19 +0000
+Message-ID: <179706559962.3148.8393300437054361508@kernel.org>
+In-Reply-To: <20261208072343.2411-2-nic_swsd@realtek.com>
+References: <20261208072343.2411-2-nic_swsd@realtek.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,88 +64,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The mask and unmask callbacks are irq_chip operations and run with the
-genirq interrupt descriptor raw spinlock held.  They previously acquired
-a private sleeping spinlock and then accessed the parent regmap, whose
-SPMI transfer path also takes sleeping locks on PREEMPT_RT.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Serialize the read-modify-write with the regmap lock instead of the
-redundant private driver lock by using regmap_update_bits().  Together
-with raw locking in the parent regmap and SPMI controller, this keeps
-the IRQ-chip path atomic-safe.
+Low priority / nit picks for your consideration:
 
-Fixes: bb3b6552a5b0 ("staging: hikey9xx: split hi6421v600 irq into a separate driver")
-Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
----
- drivers/misc/hi6421v600-irq.c | 32 ++++----------------------------
- 1 file changed, 4 insertions(+), 28 deletions(-)
+- [Low] This patch carries three Fixes: tags (195aae321c82 from 2021,
+  fd3c7d080df5 and ad2a55b63b41 from 2026), so it will be picked for…
 
-diff --git a/drivers/misc/hi6421v600-irq.c b/drivers/misc/hi6421v600-irq.c
-index 7d2eb7ed7698..9cb69b83a344 100644
---- a/drivers/misc/hi6421v600-irq.c
-+++ b/drivers/misc/hi6421v600-irq.c
-@@ -22,9 +22,6 @@ struct hi6421v600_irq {
- 	int			irq;
- 	unsigned int		*irqs;
- 	struct regmap		*regmap;
--
--	/* Protect IRQ mask changes */
--	spinlock_t		lock;
- };
- 
- enum hi6421v600_irq_list {
-@@ -135,36 +132,17 @@ static irqreturn_t hi6421v600_irq_handler(int irq, void *__priv)
- static void hi6421v600_irq_mask(struct irq_data *d)
- {
- 	struct hi6421v600_irq *priv = irq_data_get_irq_chip_data(d);
--	unsigned long flags;
--	unsigned int data;
--	u32 offset;
--
--	offset = HISI_IRQ_MASK_REG(d);
--
--	spin_lock_irqsave(&priv->lock, flags);
--
--	regmap_read(priv->regmap, offset, &data);
--	data |= HISI_IRQ_MASK_BIT(d);
--	regmap_write(priv->regmap, offset, data);
- 
--	spin_unlock_irqrestore(&priv->lock, flags);
-+	regmap_update_bits(priv->regmap, HISI_IRQ_MASK_REG(d),
-+			   HISI_IRQ_MASK_BIT(d), HISI_IRQ_MASK_BIT(d));
- }
- 
- static void hi6421v600_irq_unmask(struct irq_data *d)
- {
- 	struct hi6421v600_irq *priv = irq_data_get_irq_chip_data(d);
--	u32 data, offset;
--	unsigned long flags;
- 
--	offset = HISI_IRQ_MASK_REG(d);
--
--	spin_lock_irqsave(&priv->lock, flags);
--
--	regmap_read(priv->regmap, offset, &data);
--	data &= ~HISI_IRQ_MASK_BIT(d);
--	regmap_write(priv->regmap, offset, data);
--
--	spin_unlock_irqrestore(&priv->lock, flags);
-+	regmap_update_bits(priv->regmap, HISI_IRQ_MASK_REG(d),
-+			   HISI_IRQ_MASK_BIT(d), 0);
- }
- 
- static struct irq_chip hi6421v600_pmu_irqchip = {
-@@ -237,8 +215,6 @@ static int hi6421v600_irq_probe(struct platform_device *pdev)
- 	priv->dev = dev;
- 	priv->regmap = regmap;
- 
--	spin_lock_init(&priv->lock);
--
- 	pmic_pdev = container_of(pmic_dev, struct platform_device, dev);
- 
- 	priv->irq = platform_get_irq(pmic_pdev, 0);
+--
+
+r8152: fix RTL8156/RTL8156B/RTL8157/RTL8159 up and down settings
+
+This commit changes the register settings in the shared rtl8156_up() and
+rtl8156_down() paths for the RTL8156, RTL8156B, RTL8157 and RTL8159 chips.
+It removes or changes the version gates on PLA_RCR1 BIT(3),
+USB_SPEED_OPTION and PLA_MCU_SPDWN_EN, and adds Clear_SDR setup. It also
+sets ALDPS_PROXY_MODE and DIS_MCU_CLROOB on OOB entry, and uses different
+OOB RMS/MTPS values for RTL8157/RTL8159.
+
+> diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
+> index 4815235e8e730..d00cc911ae135 100644
+> --- a/drivers/net/usb/r8152.c
+> +++ b/drivers/net/usb/r8152.c
+> @@ -6820,8 +6820,7 @@ static void rtl8156_up(struct r8152 *tp)
+>  
+>  	ocp_byte_clr_bits(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, NOW_IS_OOB);
+>  
+> -	if (tp->version >= RTL_VER_16)
+> -		ocp_word_clr_bits(tp, MCU_TYPE_PLA, PLA_RCR1, BIT(3));
+> +	ocp_word_clr_bits(tp, MCU_TYPE_PLA, PLA_RCR1, BIT(3));
+>  
+>  	ocp_word_clr_bits(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, MCU_BORW_EN);
+>  
+
+[ ... ]
+
+> @@ -6860,6 +6860,23 @@ static void rtl8156_up(struct r8152 *tp)
+>  	if (tp->version < RTL_VER_16)
+>  		r8153_u2p3en(tp, true);
+>  
+> +	switch (tp->version) {
+> +	case RTL_VER_13:
+> +	case RTL_VER_15:
+> +		/* Enable Clear_SDR */
+> +		ocp_word_set_bits(tp, MCU_TYPE_USB, 0xd3ca, BIT(15));
+> +		break;
+> +	case RTL_VER_16:
+> +	case RTL_VER_17:
+> +		/* Enable Clear_SDR */
+> +		ocp_byte_set_bits(tp, MCU_TYPE_USB, 0xd378, BIT(7));
+> +		/* Clear SDR bit */
+> +		ocp_word_clr_bits(tp, MCU_TYPE_USB, 0xcd06, BIT(15));
+> +		break;
+> +	default:
+> +		break;
+> +	}
+
+[Severity: Low]
+This isn't a bug, but could this patch be split up by chip generation?
+
+The commit carries these tags, so it will be picked up for stable:
+
+    Fixes: 195aae321c82 ("r8152: support new chips")
+    Fixes: fd3c7d080df5 ("r8152: Add support for the RTL8157 hardware")
+    Fixes: ad2a55b63b41 ("r8152: Add support for the RTL8159 chip")
+
+The RTL8156/RTL8156B parts don't look like they can apply to trees older
+than fd3c7d080df5. At fd3c7d080df5^:
+
+  - RTL_VER_16 does not exist.
+  - rtl8156_up() already clears USB_SPEED_OPTION RG_PWRDN_EN |
+    ALL_SPEED_OFF unconditionally.
+  - rtl8156_up() has no PLA_RCR1 BIT(3) clear at all.
+
+Both gates edited here, "tp->version >= RTL_VER_16" for PLA_RCR1 and
+"tp->version < RTL_VER_16" for USB_SPEED_OPTION, came in with
+fd3c7d080df5.
+
+The new switch statements in rtl8156_up() and rtl8156_down() use
+case RTL_VER_16 and case RTL_VER_17 labels, so they would not compile on
+those older trees.
+
+That means the changes that matter to existing RTL8156/RTL8156B adapters
+would need a manual backport:
+
+  - the PLA_RCR1 BIT(3) clear
+  - the 0xd3ca BIT(15) Clear_SDR on RTL_VER_13/15
+  - ALDPS_PROXY_MODE and DIS_MCU_CLROOB on OOB entry in rtl8156_down()
+
+The commit message also only says:
+
+    Several settings the datasheet requires for these chips were either
+    missing or gated on the wrong version range
+
+What goes wrong without each setting? For example, does WoL/OOB wake fail,
+is the link lost after ifdown/ifup, or is it a power state problem? Without
+that, it's hard for backporters to judge whether the 195aae321c82 Fixes tag
+is worth a backport.
+
+This entry also reads more like a cleanup than a fix:
+
+    - PLA_MCU_SPDWN_EN is not used by RTL8157/RTL8159, so stop managing
+      it on up/down for them.
+
+Would it work to have one RTL8156/RTL8156B patch with Fixes: 195aae321c82
+and a separate RTL8157/RTL8159 patch with their own Fixes tags, each
+stating the failure users would see?
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208072343.2411-1-nic_swsd%40realtek.com
