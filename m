@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797036400;
-	b=qtugOKb4d7I3S8YSHaZ8nzDRQUgJjVL40bFJuRvDtdevcqcZCTGJm8ylT/s/4HmdB12f
-	 /nIGQp8x3OVgWzILwrYXKdKc4dGaEQE5o5koqZbdOBxCeQTvnjxaP1zDMsmYOjzc9qp1R
-	 cV6ZRGDYhxSGgMZcEabczqbYlSSU10u5MyrpYXEwmot0NhQBEWb7h2P55XyR0dym/2Pic
-	 TSjhcKFl+odIjLDn8QII0LcaPwo3A131IV+fjkLcQqKa5pvSvmtwuE1aRghqUuKVGPG6e
-	 q2K38h1mY6hLiVjDU/Fx4K325zfihQRFo+mtaebqgNi4dMvFLzjblVMv0EJswTaCnoQ==
+	t=1797036401;
+	b=cz2Ay+mcwycRX/z/K2sAVFxC/OtwbD++72q8QnphQ2AmgI6QqNoV2eHPYyVGAny9HZh8
+	 zGWFUHZo8+jNcXw2obKUlaVhKAs+xY105U45Ps9JkTvyWMwb9Y1ob7PF+NlpE8ozeIgTH
+	 byaJS0GqJi5VsjwC6IZpjbsey89hd8q6+4LC2eXPkJ9koX3ex8U7MenIkgu1akb/XTzA/
+	 PsXibzaiiy7827aWT1JCnxItuqlR8pA1B3ieTrWkgav9niI8Qj4vZYLrak5TWTkGzn99r
+	 uXucq8mayspVqgGcy8AzKcqFbJtwI0oTihdwnZomKSODToMNvLjwAXyrfJxt4RsPVhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797036400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797036401;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=PkEyiqNhCUhkDPZojgAbJz2jTRIfviNGNUtXIiJb8ic=;
-	b=VX90guRIE+NXSOdp1JqH/8CPqMr7Jog9kCbgNuUr3wD27kFCyKI34IUuhwTurNo/Vyc5
-	 GD2UIkkVJhT/5jUD4vHpX6uvT+zpfO7Tk5Dk31dlZFL0qgXEy2CgpbXOBdLOlZ+T0VjCR
-	 UJsRzn9fDSoWDpXjCTMldeTkUiIhoSNn1ZOmQajZwykpeHrk570hGdbB/gKAAmHl/mmuL
-	 NaTD1cQiYQUM4g9wXfl2DMFCqTX+QWbydl+yfmeeanPIYQlj0yVVqe3HHJsk4dLJQu164
-	 jaHsHtjciAK30n/M92jZktCOJuFoErUHAVDHNW+tMkOsQgB73CoyrwWQ6gqk/tQfZmg==
+	bh=ZQY1WbCcEu2i0F6ss0EXo9AOMS70EKpHiJ6v1qNx05o=;
+	b=4/IUB3q/AP6T/BcNrksXUB9jfoV/kT0idXteCehuCBPljEAzLas9FmyH1EAGmzdAjLCY
+	 +8cJN2JBqVGCk7UGFQn1QpKc/jqJVoeXO7ouywenLPtEXYjlyYFZQPzqtsuMfd5r0ZH2v
+	 eb2wMJsYJJ7CZNZ6tMl5sgRACAD6rjUZfA12LkaGsHP64WZeVtDO/JS3ki0bvtRj04CJN
+	 AHFpLlvpd/vvdha9Znk4DRlMYnkiImUmbUV3lFI653wK4wW+xmInDUJIrdBniOrbqzWoM
+	 ZPXbP1uibSzoANa4Gn9737ZTN81jBjvar22+utZUgCqjYGgg1MwdML+7oaZmtcgUs3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=26maQmgf;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=bYvNhcTO;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=shp4Cx7i;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="cVD/P2kQ";
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 146F6606A327;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14505606A31A;
 	Sat, 12 Dec 2026 00:46:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 146F6606A327
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14505606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=26maQmgf;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=bYvNhcTO
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=shp4Cx7i;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=cVD/P2kQ
 Date: Sat, 12 Dec 2026 00:46:37 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797036398;
+	s=2020; t=1797036397;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=PkEyiqNhCUhkDPZojgAbJz2jTRIfviNGNUtXIiJb8ic=;
-	b=26maQmgfz1e2XP8VKWz4DRjp0PF+8z7UT79UAn+Be8f8z102x5nq8pS5BS9P7U3dkJSl1G
-	5J00G54z9dZG7ts1atP001YvF7bjjUuH8gnQBI28AkZcARgEbpqIWNKEB+BN+KksdSZsIF
-	96paYAmG+/xcOa+5+f6b3UGnKVtMTK45eU8linMcDRmKHgzBHf3hiDVnRyZ+HyCp7/JKHg
-	RFQ0awCIMCxVKZqEViHk5hoZJqPqwh05SEBHlbw7NWRmiVr1wOyOZXjGe70zClAZtpUsIS
-	KvQGi3rE2F/ps2GcujJOEwIkwr5tQX+1d9l+laWgvsKMTRZ4R733B2/Y+I/HuA==
+	bh=ZQY1WbCcEu2i0F6ss0EXo9AOMS70EKpHiJ6v1qNx05o=;
+	b=shp4Cx7i445geXTcM1+jJ6jYWVqaiXq9d69EOnFx4r8RDerU7WVkEQa3b/r4jxkJx5eC3j
+	WgxkgXNG+HujHJNtLrQ6rJKmTuFrFxihTBAvd+BaW9wXNf8Gc84xhGltcRZm1gsNXiJUfk
+	iqtlk8NzcfTfOPQtakyiAjx8hr91CFYyxtqVJiE1Wz5QIf2T0Tl1BgfDej7t7c8KaRQatD
+	AJmNegRmtkyno4GM4ekX+fCLms2vDbGN78bz+uqNbArlFlo0GUQNsOz1mDk1BtUFB2RV62
+	AyHqU424f+bZJTvcRyrtY/+ZbfzQj+n3EeUv9By2xCDkWa9EVcb+RRMp1oESjQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797036398;
+	s=2020e; t=1797036397;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=PkEyiqNhCUhkDPZojgAbJz2jTRIfviNGNUtXIiJb8ic=;
-	b=bYvNhcTO/IR4cQUEVtsHMVB/JZqvkMBi0uLxfnLdEB16eEI1ZXBeutcy/kdUq4bRtyY69B
-	ucDupTnvxDV7P4BQ==
-From: "tip-bot2 for Zenghui Yu" <tip-bot2@linutronix.de>
+	bh=ZQY1WbCcEu2i0F6ss0EXo9AOMS70EKpHiJ6v1qNx05o=;
+	b=cVD/P2kQ+XeUtya/NqtyughHDIHm3dbth+1oH81K+QsgCNDT0U/PStTCM+2rUTw3ZZH5z0
+	Iq6dea8rxuJD+OAQ==
+From: "tip-bot2 for Daniel Thompson" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-kernel@vger.kernel.org
 To: linux-tip-commits@vger.kernel.org
-Subject: [tip: irq/drivers] irqchip/gic-v5: Replace the dead linear IST ID cap
- with a build-time check
-Cc: Zenghui Yu <yuzenghui@huawei.com>, Thomas Gleixner <tglx@kernel.org>,
- Marc Zyngier <maz@kernel.org>, x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261211040141.213-3-yuzenghui@huawei.com>
-References: <20261211040141.213-3-yuzenghui@huawei.com>
+Subject: [tip: irq/drivers] irqchip: Introduce TC9564 SoC MSIGEN support
+Cc: Daniel Thompson <daniel@riscstar.com>, Alex Elder <elder@riscstar.com>,
+ Thomas Gleixner <tglx@kernel.org>, x86@kernel.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261211165256.3050979-3-elder@riscstar.com>
+References: <20261211165256.3050979-3-elder@riscstar.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,7 +78,7 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179703639767.3159326.6791612203387495960.tip-bot2@tip-bot2>
+Message-ID: <179703639723.3159326.3937968485217609927.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -88,143 +88,355 @@ Content-Transfer-Encoding: quoted-printable
 
 The following commit has been merged into the irq/drivers branch of tip:
 
-Commit-ID:     f5ad417ed6e4975a962f35bcf8e3d8ed807a8b2f
-Gitweb:        https://git.kernel.org/tip/f5ad417ed6e4975a962f35bcf8e3d8ed807=
-a8b2f
-Author:        Zenghui Yu <yuzenghui@huawei.com>
-AuthorDate:    Fri, 11 Dec 2026 12:01:41 +08:00
+Commit-ID:     50116671ec4397e3d1cc6b90599b32afc8c2de33
+Gitweb:        https://git.kernel.org/tip/50116671ec4397e3d1cc6b90599b32afc8c=
+2de33
+Author:        Daniel Thompson <daniel@riscstar.com>
+AuthorDate:    Fri, 11 Dec 2026 10:52:55 -06:00
 Committer:     Thomas Gleixner <tglx@kernel.org>
-CommitterDate: Sat, 12 Dec 2026 01:41:52 +01:00
+CommitterDate: Sat, 12 Dec 2026 01:41:53 +01:00
 
-irqchip/gic-v5: Replace the dead linear IST ID cap with a build-time check
+irqchip: Introduce TC9564 SoC MSIGEN support
 
-gicv5_irs_init_ist_linear() has a cap intended to keep the linear IST
-within the kmalloc() limit. It is broken in two ways:
+Define a new irqchip platform driver that represents the MSIGEN
+interrupt aggregators present the Toshiba TC9564 SoC.
 
-(a) It adds @istsz instead of subtracting it when computing the ID bits;
+The Toshiba TC9564 is small and highly-specialized SoC that implements
+a PCIe switch as well as an Ethernet AVB/TSN bridge.  An embedded PCI
+endpoint attached to one of the switch's downstream points has two PCI
+functions, each of which implements a 10 Gbps capable Ethernet interface.
+The SoC implements other functions in addition to these, including a
+reset and clock controller, a UART, an embedded MCU, SRAM, and others.
 
-(b) and it only updates its local lpi_id_bits, so the caller keeps using
-    the original, uncapped value when publishing the LPI ID space
-    (gicv5_init_lpis()).
+Each Ethernet MAC has one general interrupt and 16 interrupts related
+to DMA channels.  The MSIGEN unit arbitrates internal events and sends
+indications about them the host using MSIs.
 
-The branch is dead code, though.
+PCIe BARs provide access to registers that manage these internal functions.
+The SoC is modeled using a PCI endpoint bus in devicetree.  This allows the
+IP blocks to be bound to platform drivers that do MMIO via the PCI BARs.
 
-On 1-level-only HW, lpi_id_bits is at most max(LPI_ID_BITS_LINEAR,
-MIN_LPI_ID_BITS). We currently choose LPI_ID_BITS_LINEAR as 12; and
-MIN_LPI_ID_BITS is at most 14 as per the architecture. A table with 14 LPI
-ID bits and 16-byte ISTEs is 256KB, while KMALLOC_MAX_SIZE is 4MB on arm64
-with 4K pages and larger with 16K/64K pages.
+The MSIGEN driver should normally be present whenever the TC9564 PCI
+driver is enabled, so have TC9564_PCI *imply* the MSIGEN driver's config
+option, TC9564_MSIGEN.
 
-On 2-level-capable HW, a linear table is used only when the whole ID space
-fits in one L2 table. The table is then at most 64KB, which is far smaller
-than KMALLOC_MAX_SIZE.
-
-Rather than fixing the dead code, remove the cap and add a build-time
-assertion: the maximum possible linear table, derived from
-GICV5_LINEAR_IST_ID_BITS_MAX and the largest ISTE, must fit in
-KMALLOC_MAX_SIZE. This catches a future increase of LPI_ID_BITS_LINEAR or a
-page/MAX_ORDER configuration that would make the table too large.
-
-Signed-off-by: Zenghui Yu <yuzenghui@huawei.com>
+Co-developed-by: Alex Elder <elder@riscstar.com>
+Signed-off-by: Daniel Thompson <daniel@riscstar.com>
+Signed-off-by: Alex Elder <elder@riscstar.com>
 Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Reviewed-by: Marc Zyngier <maz@kernel.org>
-Link: https://patch.msgid.link/20261211040141.213-3-yuzenghui@huawei.com
+Link: https://patch.msgid.link/20261211165256.3050979-3-elder@riscstar.com
 ---
- drivers/irqchip/irq-gic-v5-irs.c   | 39 +++++++++++++----------------
- include/linux/irqchip/arm-gic-v5.h |  1 +-
- 2 files changed, 19 insertions(+), 21 deletions(-)
+ MAINTAINERS                         |   1 +-
+ drivers/irqchip/Kconfig             |  12 +-
+ drivers/irqchip/Makefile            |   1 +-
+ drivers/irqchip/irq-tc9564-msigen.c | 238 +++++++++++++++++++++++++++-
+ drivers/misc/Kconfig                |   1 +-
+ 5 files changed, 253 insertions(+)
+ create mode 100644 drivers/irqchip/irq-tc9564-msigen.c
 
-diff --git a/drivers/irqchip/irq-gic-v5-irs.c b/drivers/irqchip/irq-gic-v5-ir=
-s.c
-index ead7656..4d4933b 100644
---- a/drivers/irqchip/irq-gic-v5-irs.c
-+++ b/drivers/irqchip/irq-gic-v5-irs.c
-@@ -7,7 +7,6 @@
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 4682047..899a5bd 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -28338,6 +28338,7 @@ M:	Daniel Thompson <danielt@kernel.org>
+ M:	Alex Elder <elder@kernel.org>
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/interrupt-controller/toshiba,tc9564-msi=
+gen.yaml
++F:	drivers/irqchip/irq-tc9564-msigen.c
 =20
- #include <linux/acpi.h>
- #include <linux/kmemleak.h>
--#include <linux/log2.h>
- #include <linux/of.h>
- #include <linux/of_address.h>
- #include <linux/spinlock.h>
-@@ -16,11 +15,23 @@
- #include <linux/irqchip/arm-gic-v5.h>
+ TOSHIBA TC9564 PCI DRIVER
+ M:	Alex Elder <elder@kernel.org>
+diff --git a/drivers/irqchip/Kconfig b/drivers/irqchip/Kconfig
+index ebf6165..639c4c2 100644
+--- a/drivers/irqchip/Kconfig
++++ b/drivers/irqchip/Kconfig
+@@ -880,4 +880,16 @@ config IRQCHIP_XILINX_SMMU_CSR
+ 	  ZynqMP-class platforms where a vendor CSR block mediates SMMU
+ 	  interrupts.
 =20
- /*
-- * Hardcoded ID_BITS limit for systems supporting only a 1-level IST
-- * table. Systems supporting only a 1-level IST table aren't expected
-- * to require more than 2^12 LPIs. Tweak as required.
-+ * On hardware that only supports a 1-level IST, gicv5_irs_init_ist() asks f=
-or
-+ * at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID bits.
-+ * LPI_ID_BITS_LINEAR represents the default number of LPI ID bits for such
-+ * systems, which aren't expected to require too many LPIs. MIN_LPI_ID_BITS =
-is
-+ * at most 14 as per the architecture.
-+ *
-+ * On hardware with 2-level IST support, the driver opts into a linear table
-+ * only when the whole ID space fits in one L2 table. The table is then at m=
-ost
-+ * 64KB, which is smaller than the size required in the linear table worst c=
-ase
-+ * scenario outlined above.
-  */
- #define LPI_ID_BITS_LINEAR		12
-+#define GICV5_LINEAR_IST_ID_BITS_MAX	MAX(LPI_ID_BITS_LINEAR, 14)
++# Selecting GENERIC_IRQ_CHIP for irq_generic_chip_ops leads to a recursive
++# dependency, so we depend on it here instead.
++config TC9564_MSIGEN
++	tristate "Toshiba TC9564 MSI distributor"
++	depends on ARM64
++	depends on GENERIC_IRQ_CHIP
++	depends on PCI_MSI
++	help
++	  This enables support for the "MSIGEN" MSI distributor embedded
++	  in the Toshiba TC9564.  This device receives wired interrupts
++	  within the TC9564 and raises them to the host using MSI.
 +
-+static_assert(GICV5_LINEAR_IST_SIZE(GICV5_LINEAR_IST_ID_BITS_MAX,
-+				    GICV5_IRS_IST_CFGR_ISTSZ_MAX) <=3D KMALLOC_MAX_SIZE,
-+	      "GICv5 linear IST does not fit in KMALLOC_MAX_SIZE");
-=20
- static DEFINE_PER_CPU_READ_MOSTLY(struct gicv5_irs_chip_data *, per_cpu_irs_=
-data);
- /* Synchronization requests must not overlap in an IRS Domain. */
-@@ -81,20 +92,6 @@ static int __init gicv5_irs_init_ist_linear(struct gicv5_i=
-rs_chip_data *irs_data
- 	n =3D max(5, lpi_id_bits + 1 + istsz);
-=20
- 	l2istsz =3D BIT(n + 1);
--	/*
--	 * Check memory requirements. For a linear IST we cap the
--	 * number of ID bits to a value that should never exceed
--	 * kmalloc interface memory allocation limits, so this
--	 * check is really belt and braces.
--	 */
--	if (l2istsz > KMALLOC_MAX_SIZE) {
--		u8 lpi_id_cap =3D ilog2(KMALLOC_MAX_SIZE) - 2 + istsz;
--
--		pr_warn("Limiting LPI ID bits from %u to %u\n",
--			lpi_id_bits, lpi_id_cap);
--		lpi_id_bits =3D lpi_id_cap;
--		l2istsz =3D KMALLOC_MAX_SIZE;
--	}
-=20
- 	ist =3D kzalloc(l2istsz, GFP_KERNEL);
- 	if (!ist)
-@@ -320,9 +317,9 @@ static int __init gicv5_irs_init_ist(struct gicv5_irs_chi=
-p_data *irs_data)
- 	 * number of IDs.
- 	 *
- 	 * For 1-level tables, we should support a number of bits that
--	 * is >=3D min_lpi_id_bits but cap it to LPI_ID_BITS_LINEAR lest
--	 * the level 1-table gets too large and its memory allocation
--	 * may fail.
-+	 * is >=3D min_lpi_id_bits but default to LPI_ID_BITS_LINEAR to keep
-+	 * the table small. The worst case is checked at build time, see
-+	 * GICV5_LINEAR_IST_ID_BITS_MAX.
- 	 */
- 	if (two_levels) {
- 		lpi_id_bits =3D idr2_id_bits;
-diff --git a/include/linux/irqchip/arm-gic-v5.h b/include/linux/irqchip/arm-g=
-ic-v5.h
-index 734a106..d673ac5 100644
---- a/include/linux/irqchip/arm-gic-v5.h
-+++ b/include/linux/irqchip/arm-gic-v5.h
-@@ -251,6 +251,7 @@
- #define GICV5_IRS_IST_CFGR_ISTSZ_4	0b00
- #define GICV5_IRS_IST_CFGR_ISTSZ_8	0b01
- #define GICV5_IRS_IST_CFGR_ISTSZ_16	0b10
-+#define GICV5_IRS_IST_CFGR_ISTSZ_MAX	GICV5_IRS_IST_CFGR_ISTSZ_16
-=20
- #define GICV5_ISTE_SIZE(istsz)		BIT((istsz) + 2)
- #define GICV5_LINEAR_IST_SIZE(id_bits, istsz)	\
+ endmenu
+diff --git a/drivers/irqchip/Makefile b/drivers/irqchip/Makefile
+index b37a55d..d54caa5 100644
+--- a/drivers/irqchip/Makefile
++++ b/drivers/irqchip/Makefile
+@@ -137,3 +137,4 @@ obj-$(CONFIG_SOPHGO_SG2042_MSI)		+=3D irq-sg2042-msi.o
+ obj-$(CONFIG_SUNPLUS_SP7021_INTC)	+=3D irq-sp7021-intc.o
+ obj-$(CONFIG_IRQCHIP_XILINX_SMMU_CSR)	+=3D irq-xilinx-smmu-csr.o
+ obj-$(CONFIG_CS75XX_INTC)		+=3D irq-cs75xx.o
++obj-$(CONFIG_TC9564_MSIGEN)		+=3D irq-tc9564-msigen.o
+diff --git a/drivers/irqchip/irq-tc9564-msigen.c b/drivers/irqchip/irq-tc9564=
+-msigen.c
+new file mode 100644
+index 0000000..7b1fe55
+--- /dev/null
++++ b/drivers/irqchip/irq-tc9564-msigen.c
+@@ -0,0 +1,238 @@
++// SPDX-License-Identifier: GPL-2.0-only
++
++#include <linux/clk.h>
++#include <linux/interrupt.h>
++#include <linux/irqdesc.h>
++#include <linux/irqdomain.h>
++#include <linux/irq.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/pci.h>
++#include <linux/platform_device.h>
++#include <linux/reset.h>
++
++/*
++ * The MSIGEN interrupt controller collects events within the
++ * TC9564 chip and signals them as MSIs to the host.  Each of
++ * the two PCI functions within the TC9564 has an MSIGEN unit.
++ *
++ * The TC9564 is a fairly complex chip that attaches to a host
++ * via the upstream port of a PCIe switch it implements.  That
++ * switch has three downstream ports, and one of those has an
++ * embedded PCI endpoint.  The PCI endpoint implements two PCI
++ * functions, and a 10 Gbps-capable XGMAC interface is attached
++ * to each.
++ *
++ * PCIe BARs provide access to registers that manage these
++ * internal functions.  The SoC is modeled using a PCI endpoint
++ * bus in devicetree.  IP blocks (like MSIGEN) are then bound
++ * to platform drivers that do MMIO via the PCI BARs.  A PCI
++ * endpoint device is the parent of each endpoint bus, and
++ * the grandparent of the devices attached to each bus.
++ */
++
++/* 23 actual IRQs; IRQ bits 22 and 23 are reserved */
++#define MSIGEN_HWIRQ_COUNT		25
++
++#define MSIGEN_MSI_OUT_EN_OFFSET	0x0000
++#define MSIGEN_MSI_MASK_CLR_OFFSET	0x000c
++#define MSI_MASK_VALUE			BIT(0)
++#define MSIGEN_INT_STS_OFFSET		0x0010
++
++/**
++ * struct tc9564_msigen - Context for MSIGEN IRQ domain
++ * @pdev:	Pointer PCI device this MSIGEN is associated with
++ * @ioaddr:	Pointer to MSIGEN registers
++ * @irq_domain:	IRQ domain for events represented by an MSI interrupt
++ * @irq:	IRQ number for MSIGEN
++ */
++struct tc9564_msigen {
++	struct pci_dev		*pdev;
++	void __iomem		*ioaddr;
++	struct irq_domain	*irq_domain;
++	unsigned int		irq;
++};
++
++#ifdef CONFIG_SMP
++/* Mask the IRQ before redirection; it will be unmasked once handled */
++static void tc9564_irq_pre_redirect(struct irq_data *data)
++{
++	irq_gc_mask_clr_bit(data);
++}
++#endif
++
++static int tc9564_msigen_irq_chip_init(struct irq_chip_generic *gc)
++{
++	struct tc9564_msigen *msigen =3D gc->domain->host_data;
++
++	gc->reg_base =3D msigen->ioaddr;
++	gc->chip_types[0].regs.mask =3D MSIGEN_MSI_OUT_EN_OFFSET;
++	gc->chip_types[0].chip.irq_mask =3D irq_gc_mask_clr_bit;
++	gc->chip_types[0].chip.irq_unmask =3D irq_gc_mask_set_bit;
++#ifdef CONFIG_SMP
++	gc->chip_types[0].chip.irq_pre_redirect =3D tc9564_irq_pre_redirect;
++#endif
++	/* Disable all interrupts */
++	irq_reg_writel(gc, 0, MSIGEN_MSI_OUT_EN_OFFSET);
++
++	return 0;
++}
++
++static void tc9564_msigen_irq_chip_exit(struct irq_chip_generic *gc)
++{
++	irq_reg_writel(gc, 0, MSIGEN_MSI_OUT_EN_OFFSET);
++}
++
++static irqreturn_t tc9564_msigen_irq_handler(int irq, void *dev_id)
++{
++	struct tc9564_msigen *msigen =3D dev_id;
++	void __iomem *ioaddr =3D msigen->ioaddr;
++	struct irq_domain *irq_domain;
++	unsigned long status;
++	unsigned long hwirq;
++
++	irq_domain =3D msigen->irq_domain;
++
++	status =3D readl(ioaddr + MSIGEN_INT_STS_OFFSET);
++	for_each_set_bit(hwirq, &status, MSIGEN_HWIRQ_COUNT)
++		generic_handle_demux_domain_irq(irq_domain, hwirq);
++
++	/*
++	 * Signal EOI to MSIGEN.  If any interrupts are still asserted
++	 * then this will cause the MSI to be regenerated.  This needs
++	 * to be done even if no bits were set in the INT_STS register.
++	 */
++	writel(MSI_MASK_VALUE, ioaddr + MSIGEN_MSI_MASK_CLR_OFFSET);
++
++	return status ? IRQ_HANDLED : IRQ_NONE;
++}
++
++static int tc9564_msigen_irq_domain_init(struct irq_domain *irq_domain)
++{
++	struct tc9564_msigen *msigen =3D irq_domain->host_data;
++	struct pci_dev *pdev =3D msigen->pdev;
++	char *name;
++	int ret;
++
++	name =3D devm_kasprintf(&pdev->dev, GFP_KERNEL, "msigen-%s", pci_name(pdev)=
+);
++	if (!name)
++		return -ENOMEM;
++
++	ret =3D pci_alloc_irq_vectors(pdev, 1, 1, PCI_IRQ_MSI);
++	if (ret < 0)
++		return ret;
++
++	/* The handler needs the irq_domain pointer, so initialize that now */
++	msigen->irq_domain =3D irq_domain;
++	msigen->irq =3D pci_irq_vector(pdev, 0);
++
++	ret =3D request_irq(msigen->irq, tc9564_msigen_irq_handler, IRQF_NO_THREAD,=
+ name, msigen);
++	if (ret)
++		pci_free_irq_vectors(pdev);
++
++	return ret;
++}
++
++static void tc9564_msigen_irq_domain_exit(struct irq_domain *irq_domain)
++{
++	struct tc9564_msigen *msigen =3D irq_domain->host_data;
++
++	free_irq(msigen->irq, msigen);
++	pci_free_irq_vectors(msigen->pdev);
++}
++
++/*
++ * This device sits on a PCI endpoint bus.  We know the device is a
++ * descendent of a PCI function, but it is not one of its direct
++ * children.  Follow parent links up until we find the PCI device
++ * ancestor.
++ */
++static struct pci_dev *tc9564_msigen_find_pci_dev(struct device *dev)
++{
++	struct device *ancestor;
++
++	for (ancestor =3D dev->parent; ancestor; ancestor =3D ancestor->parent) {
++		if (dev_is_pci(ancestor)) {
++			/* We currently only support physical functions */
++			if (!dev_is_pf(ancestor))
++				return ERR_PTR(-EINVAL);
++
++			return to_pci_dev(ancestor);
++		}
++	}
++
++	return ERR_PTR(-ENXIO);
++}
++
++static int tc9564_msigen_probe(struct platform_device *pdev)
++{
++	struct irq_domain_chip_generic_info dgc_info =3D {
++		.name		=3D "tc9564-msigen",
++		.handler	=3D handle_level_irq,
++		.irqs_per_chip	=3D MSIGEN_HWIRQ_COUNT,
++		.num_ct		=3D 1,
++		.init		=3D tc9564_msigen_irq_chip_init,
++		.exit		=3D tc9564_msigen_irq_chip_exit,
++	};
++	struct irq_domain_info info =3D {
++		.fwnode		=3D of_fwnode_handle(pdev->dev.of_node),
++		.domain_flags	=3D IRQ_DOMAIN_FLAG_DESTROY_GC,
++		.size		=3D MSIGEN_HWIRQ_COUNT,
++		.hwirq_max	=3D MSIGEN_HWIRQ_COUNT,
++		.ops		=3D &irq_generic_chip_ops,
++		.dgc_info	=3D &dgc_info,
++		.init		=3D tc9564_msigen_irq_domain_init,
++		.exit		=3D tc9564_msigen_irq_domain_exit,
++	};
++	struct device *dev =3D &pdev->dev;
++	struct irq_domain *irq_domain;
++	struct tc9564_msigen *msigen;
++	struct reset_control *reset;
++	struct clk *clk;
++
++	msigen =3D devm_kzalloc(dev, sizeof(*msigen), GFP_KERNEL);
++	if (!msigen)
++		return -ENOMEM;
++
++	msigen->pdev =3D tc9564_msigen_find_pci_dev(dev);
++	if (IS_ERR(msigen->pdev))
++		return dev_err_probe(dev, PTR_ERR(msigen->pdev), "failed to find PCI devic=
+e\n");
++
++	msigen->ioaddr =3D devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(msigen->ioaddr))
++		return dev_err_probe(dev, PTR_ERR(msigen->ioaddr), "failed to map register=
+s\n");
++
++	clk =3D devm_clk_get_enabled(dev, NULL);
++	if (IS_ERR(clk))
++		return dev_err_probe(dev, PTR_ERR(clk), "failed to get/enable clock\n");
++
++	reset =3D devm_reset_control_get_shared_deasserted(dev, NULL);
++	if (IS_ERR(reset))
++		return dev_err_probe(dev, PTR_ERR(reset), "failed to get/deassert reset\n"=
+);
++
++	info.host_data =3D msigen;
++	irq_domain =3D devm_irq_domain_instantiate(dev, &info);
++	if (IS_ERR(irq_domain))
++		return dev_err_probe(dev, PTR_ERR(irq_domain), "failed to instantiate IRQ =
+domain\n");
++
++	return 0;
++}
++
++static const struct of_device_id tc9564_msigen_of_match[] =3D {
++	{ .compatible	=3D "toshiba,tc9564-msigen" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, tc9564_msigen_of_match);
++
++static struct platform_driver tc9564_msigen_driver =3D {
++	.probe	=3D tc9564_msigen_probe,
++	.driver	=3D {
++		.name		=3D KBUILD_MODNAME,
++		.of_match_table	=3D tc9564_msigen_of_match,
++	},
++};
++module_platform_driver(tc9564_msigen_driver);
++
++MODULE_AUTHOR("Daniel Thompson <danielt@kernel.org>");
++MODULE_DESCRIPTION("TC9564 MSIGEN IRQ Controller Driver");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/misc/Kconfig b/drivers/misc/Kconfig
+index c40e89c..61eeca5 100644
+--- a/drivers/misc/Kconfig
++++ b/drivers/misc/Kconfig
+@@ -574,6 +574,7 @@ config TC9564_PCI
+ 	tristate "Toshiba TC9564 PCI function support"
+ 	depends on PCI_DYNAMIC_OF_NODES
+ 	depends on PCI_QUIRKS
++	imply TC9564_MSIGEN
+ 	default m
+ 	help
+ 	  This enables support for two PCI functions implemented by the
