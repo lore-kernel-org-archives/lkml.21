@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797052670;
-	b=d7yEWqtgmL3brmUBmU3V7sUlOHPLGzhUa07sNiBCycN8kua7acFtsGOeWQQwcq19gAQS
-	 r/cBsfC4XynSW1mm/4KxehaELZj4msp+nnWfTnjCoRHAE7P8y1S1tGP7Vpr7BklNEW4gk
-	 9I+TqqeV0NhmitGO7uDV3WhMwiF8eRnYMVMI1AjSTTQPQYKrE2p7ZGfFlAQ05OHW/veYB
-	 pmoH+2X9HMBxWHOlB0aJ8IjOCf+2wU2GEkMyhpCJgaLRB8K0ZiLFDEtoGFd/aEvxOsAIa
-	 I09uMNNkHR8fLX0at1l+PHXfDTU3RSEoyV6MvrPuukyAJv2I50O+pI3tHOBdFJCz62g==
+	t=1797052671;
+	b=qhXGeYhx3g725wH7+59FJ6x6hayCa5L7XdVfP+q5Dqf91TIySqmfvfDgdJisDiqt8CHT
+	 MNHeVLQxV+5LuwfclpcLbyOwd9FUJNRCzZ2V8n95M0DG04zYXzaG0Oy2PzC1xBU0VxOPq
+	 p7gz7DUpuoQubhgGmK9XBa1Zo9dqwRNqG27Pk2T1CoSQX43nJ0xe1YdJAPem1BKmVp/Q9
+	 gK2EXdEoehYfO5CSA+iTWtw451oEZVZvglGJNo9fw+I9ZSfCEMHQ769n1gYECaWIV0kIY
+	 4sZfxUsrhNfFu7rOBYefFPKTJ+MYyy6RyC9vw0nKvQsuBziKxT53Qnkm81Jpw9smQqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797052670;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797052671;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=3rPbFkfNXCg1kqLIuDew6GeYSFzJlCfWnsPrYBNgkVE=;
-	b=Ya0ZnvqFI8pJqNzHW9Ei+Qju4B9LQEiG4+BKFAxBxVTfiQde2+VpKDOhxOLs8+DSkU/0
-	 gvz1knaKalRKroYarjqs6XO8JEMF2VFrkgeZAusy8SJF5AuqCU58RQwxJY7XWRVj+uoTM
-	 ikTu66tlesiIzZCYZk61iykf3dX46kt9aKtqUxiZ1niWMxCrvLkH6V5PvUf/csVBdyXXB
-	 NR5h2RMpcQ8NgMrPqeeuk6g8qh27N/tPvG1ArXYMlEF0OYJcKAsPQUBUSGazf70j7B2Me
-	 IBW/taRjxiR6uARAgeRHVmnNGUHzRzU4TJhk3ruyphwykx3FNPK5NQPVPBlEe6QQiuw==
+	bh=GyoHsg4Yvz8kEU6I7iJbyXVX6TJWZCfT6TwZK7RLw8s=;
+	b=peye7t8i3E5oyzhBxoc+SXVTIhEL73RotAatrd9xKLVk9wkolBHRu9dzWsCKcaQ3zqdx
+	 /bN9Jms1dfKxVbfHw2D7PffuKOG8ZStnwqCeOdP3lirD1j1Q60bxr2s9fx2sHJUCuptBt
+	 lHGVzgSRaJ6aLcd+l4hhdHOdmTbsZVlaB9a+zjT6XNEaXhlzgkzVq3LKiyJyzbRQMWO0r
+	 jKfLcHyG4cfla6waS3Gp9nVs1f8pNlS0uXwgHaK+mzfS+GnoJnN6OBfkm7P4KS/x+qd/U
+	 qDX3lt4Q8o0S2gb6GlYch4crHgN2E+CDCfYwsyOnhQg94P4ppa5JxqCLNBiL7UmoyUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dcTHIrH8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JiqafyHO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 109F460A6F77;
-	Sat, 12 Dec 2026 05:17:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA7E606B4CD;
+	Sat, 12 Dec 2026 05:17:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dcTHIrH8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56CCE1F01576;
-	Sat, 12 Dec 2026 05:17:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JiqafyHO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AAC61F01564;
+	Sat, 12 Dec 2026 05:17:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797052669;
-	bh=3rPbFkfNXCg1kqLIuDew6GeYSFzJlCfWnsPrYBNgkVE=;
+	s=k20260515; t=1797052670;
+	bh=GyoHsg4Yvz8kEU6I7iJbyXVX6TJWZCfT6TwZK7RLw8s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dcTHIrH8xbrI/mECAzt4IL+V9w6MDJwP24rODdC6rIGcvaH7VPoX6sDvf9k8TmR92
-	 GCCrYSgc4SMenbtPFG0Q2kRZNPXD/sC+t6dYr1+WngIbpIWAA5Vg7qnX5CrgXmokDp
-	 9bf0B44zxoCSR2XMocc+/YaoSqLzjuJZRAMcr/9hv1pNcRRL6aWrOFGflyBJLup3fm
-	 QPuVJMMdUPh08fNM+VW2UV7tPqAsXCtTDEv/iCkLTy8L4ENMyVmJs+/UitxZ6+zNpk
-	 QRPQGwZAbwJ2j+ZLBBDEf0AFCPp82OBlJ5un+vJTdirpi3i72PiOEAij/v97aMMiBD
-	 3vKyZVi1+bbaQ==
+	b=JiqafyHORxbKmaOV1/3uckseNRHxs+frgqxg5+70euG48tcGC4wXlw7V4ubhbzND3
+	 FamXhUP4M4GV2pjlkKhWHV4vsk6Q8l/0psrMUh+UACOyLNxjCEYI/Qcn5oo9em1oGd
+	 6cDRXBsQUyOhCbXT/NFbgCOkSSeZ4lzpNbn4OdXFKUm3wYbzlvwC8HndImExRHZS7s
+	 pxgFsg96c+5Y5oYVh4LnfB9i74D1xuL6XuuVo+FjTraTgptBnd9uyG5K+EGMmF9v5b
+	 75w+1DRAWlUiqw0WR1kDmIgzMjpxYy8NS5l5aK3aby8B/pYQk7A1LU3QSB7lj8XEfT
+	 zh8TuqOE7dhUg==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,9 +50,9 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v3 22/26] perf dso: Add locked variants of dso__data_size() and dso__data_read_offset()
-Date: Fri, 11 Dec 2026 21:17:31 -0800
-Message-ID: <20261212051736.195902-23-namhyung@kernel.org>
+Subject: [PATCH v3 24/26] perf symbols: Use dso data cache in dso__load_symbol_names()
+Date: Fri, 11 Dec 2026 21:17:33 -0800
+Message-ID: <20261212051736.195902-25-namhyung@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261212051736.195902-1-namhyung@kernel.org>
 References: <20261212051736.195902-1-namhyung@kernel.org>
@@ -67,328 +67,200 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With dso__lock(dso) ordered before dso__data_open_lock, callers that
-already hold dso__lock(dso) can use the DSO data cache directly as long
-as opening does not try to re-acquire dso__lock(dso).
+Replace the per-lookup open(), pread(), close() sequence in
+dso__load_symbol_names() with dso__data_read_offset_locked(), reading
+dso__symtab_type(dso) once and passing it down.  Check
+dso__data_size_locked() once upfront so an open failure does not retry
+across all symbols.
 
-Add try_to_open_dso_locked() (keeping filename resolution, EMFILE
-retries, and open inside a single mount namespace enter/exit cycle),
-thread a try_open callback through the internal DSO data size and cache
-I/O helpers, and expose dso__data_size_locked() and
-dso__data_read_offset_locked() for callers holding dso__lock(dso) (such
-as dso__load_symbol_names()).
+Because callers of dso__load_symbol_names() hold dso__lock(dso), using
+the locked DSO data helpers keeps dso__symtab_type(dso) protected
+without adding a separate mutex to struct dso, while keeping the symbol
+table file descriptor and read pages cached per binary type without
+interfering with dso__binary_type(dso).
 
+Reviewed-by: Alireza Haghdoost <haghdoost@uber.com>
+Tested-by: Alireza Haghdoost <haghdoost@uber.com>
 Signed-off-by: Namhyung Kim <namhyung@kernel.org>
 ---
- tools/perf/util/dso.c | 146 ++++++++++++++++++++++++++++++++++--------
- tools/perf/util/dso.h |   7 ++
- 2 files changed, 128 insertions(+), 25 deletions(-)
+ tools/perf/util/symbol-elf.c | 79 +++++++++++++++++++++++-------------
+ 1 file changed, 50 insertions(+), 29 deletions(-)
 
-diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-index 3a66dd20ddaebdce..1bfe604b6d0d2660 100644
---- a/tools/perf/util/dso.c
-+++ b/tools/perf/util/dso.c
-@@ -1062,6 +1062,47 @@ static int register_open_fd(struct dso *dso, struct dso_data_entry *entry, int f
- 	return set_open_status(dso, entry, fd);
+diff --git a/tools/perf/util/symbol-elf.c b/tools/perf/util/symbol-elf.c
+index e623fb04cfbacaa6..21eaffc5522f7304 100644
+--- a/tools/perf/util/symbol-elf.c
++++ b/tools/perf/util/symbol-elf.c
+@@ -1633,11 +1633,31 @@ static int dso__process_kernel_symbol(struct dso *dso, struct map *map,
+ 	return 0;
  }
  
-+typedef int (*try_open_fn)(struct dso *dso, struct machine *machine,
-+			   struct dso_data_entry *entry);
+-static char *read_name_at(int fd, u64 off)
++typedef ssize_t (*read_name_fn)(struct dso *dso, enum dso_binary_type type,
++				int fd, u64 off, char *buf, size_t size);
 +
-+static int try_to_open_dso_locked(struct dso *dso, struct machine *machine,
-+				  struct dso_data_entry *entry)
-+	__must_hold(dso__lock(dso))
-+	__must_hold(&dso__data_open_lock)
++static ssize_t read_name_bytes_fd(struct dso *dso __maybe_unused,
++				  enum dso_binary_type type __maybe_unused,
++				  int fd, u64 off, char *buf, size_t size)
 +{
-+	struct nscookie nsc;
-+	bool nsenter = dso_binary_type__needs_ns(entry->type);
-+	bool decomp = false;
-+	char *name;
-+	int fd;
-+
-+	if (entry->fd >= 0)
-+		return 0;
-+
-+	if (nsenter)
-+		nsinfo__mountns_enter(dso__nsinfo(dso), &nsc);
-+	errno = 0;
-+	name = dso__get_filename(dso, machine ? machine->root_dir : "",
-+				 &decomp, entry->type);
-+	if (name) {
-+		do {
-+			fd = do_open_once(name);
-+			if (fd != -EMFILE || !dso__data_open_cnt)
-+				break;
-+			close_first_dso(NULL);
-+		} while (1);
-+	} else {
-+		fd = errno ? -errno : -ENOENT;
-+	}
-+	dso__put_filename(dso, name, decomp);
-+	if (nsenter)
-+		nsinfo__mountns_exit(&nsc);
-+
-+	if (fd >= 0)
-+		return register_open_fd(dso, entry, fd);
-+	return set_open_status(dso, entry, fd);
++	return pread(fd, buf, size, off);
 +}
 +
- static int try_to_open_dso(struct dso *dso, struct machine *machine,
- 			   struct dso_data_entry *entry)
- 	__must_hold(&dso__data_open_lock)
-@@ -1388,7 +1429,8 @@ static ssize_t dso_cache__memcpy(struct dso_cache *cache, u64 offset, u8 *data,
++static ssize_t read_name_bytes_cache(struct dso *dso, enum dso_binary_type type,
++				     int fd __maybe_unused, u64 off,
++				     char *buf, size_t size)
++	__must_hold(dso__lock(dso))
++{
++	return dso__data_read_offset_locked(dso, /*machine=*/NULL, type, off,
++					    (u8 *)buf, size);
++}
++
++static char *read_name_at(struct dso *dso, enum dso_binary_type type, int fd,
++			  u64 off, read_name_fn read_name)
+ {
+ 	char small[256], *buf = NULL, *tmp;
+ 	size_t size = sizeof(small);
+-	ssize_t n = pread(fd, small, size, off);
++	ssize_t n = read_name(dso, type, fd, off, small, size);
+ 
+ 	if (n > 0 && memchr(small, '\0', n))
+ 		return strdup(small);
+@@ -1648,7 +1668,7 @@ static char *read_name_at(int fd, u64 off)
+ 		if (!tmp)
+ 			break;
+ 		buf = tmp;
+-		n = pread(fd, buf, size, off);
++		n = read_name(dso, type, fd, off, buf, size);
+ 		if (n > 0 && memchr(buf, '\0', n))
+ 			return buf;
+ 	}
+@@ -1656,7 +1676,9 @@ static char *read_name_at(int fd, u64 off)
+ 	return NULL;
  }
  
- static ssize_t file_read(struct dso *dso, struct machine *machine,
--			 struct dso_data_entry *entry, u64 offset, char *data)
-+			 struct dso_data_entry *entry, u64 offset, char *data,
-+			 try_open_fn try_open)
+-static int read_symbol_names(struct dso *dso, int fd, struct symbol **syms, size_t nr)
++static int read_symbol_names(struct dso *dso, enum dso_binary_type type, int fd,
++			     struct symbol **syms, size_t nr,
++			     read_name_fn read_name)
  {
- 	ssize_t ret;
+ 	int err = 0;
  
-@@ -1398,7 +1440,7 @@ static ssize_t file_read(struct dso *dso, struct machine *machine,
- 	 * entry->fd might be closed if other thread opened another
- 	 * file (dso) due to open file limit (RLIMIT_NOFILE).
- 	 */
--	ret = try_to_open_dso(dso, machine, entry);
-+	ret = try_open(dso, machine, entry);
- 	if (ret < 0)
- 		goto out;
+@@ -1665,7 +1687,7 @@ static int read_symbol_names(struct dso *dso, int fd, struct symbol **syms, size
  
-@@ -1411,7 +1453,8 @@ static ssize_t file_read(struct dso *dso, struct machine *machine,
- static struct dso_cache *dso_cache__populate(struct dso *dso,
- 					     struct machine *machine,
- 					     struct dso_data_entry *entry,
--					     u64 offset, ssize_t *ret)
-+					     u64 offset, ssize_t *ret,
-+					     try_open_fn try_open)
- {
- 	u64 cache_offset = offset & DSO__DATA_CACHE_MASK;
- 	struct dso_cache *cache;
-@@ -1430,7 +1473,8 @@ static struct dso_cache *dso_cache__populate(struct dso *dso,
- 	if (entry->type == DSO_BINARY_TYPE__OOL)
- 		*ret = DSO__DATA_CACHE_SIZE;
- 	else
--		*ret = file_read(dso, machine, entry, cache_offset, cache->data);
-+		*ret = file_read(dso, machine, entry, cache_offset, cache->data,
-+				 try_open);
- 
- 	if (*ret <= 0) {
- 		free(cache);
-@@ -1454,21 +1498,24 @@ static struct dso_cache *dso_cache__find(struct dso *dso,
- 					 struct machine *machine,
- 					 struct dso_data_entry *entry,
- 					 u64 offset,
--					 ssize_t *ret)
-+					 ssize_t *ret,
-+					 try_open_fn try_open)
- {
- 	struct dso_cache *cache = __dso_cache__find(dso, entry, offset);
- 
--	return cache ? cache : dso_cache__populate(dso, machine, entry, offset, ret);
-+	return cache ? cache : dso_cache__populate(dso, machine, entry, offset,
-+						   ret, try_open);
+ 		if (!symbol__needs_lazy_name(syms[i]))
+ 			continue;
+-		name = read_name_at(fd, syms[i]->name_off);
++		name = read_name_at(dso, type, fd, syms[i]->name_off, read_name);
+ 		if (!name) {
+ 			pr_debug("%s: cannot read the symbol name at %#" PRIx64 "\n",
+ 				 dso__long_name(dso), syms[i]->name_off);
+@@ -1683,15 +1705,14 @@ static int read_symbol_names(struct dso *dso, int fd, struct symbol **syms, size
  }
  
- static ssize_t dso_cache_io(struct dso *dso, struct machine *machine,
- 			    struct dso_data_entry *entry, u64 offset,
--			    u8 *data, ssize_t size, bool out)
-+			    u8 *data, ssize_t size, bool out,
-+			    try_open_fn try_open)
- {
- 	struct dso_cache *cache;
- 	ssize_t ret = 0;
- 
--	cache = dso_cache__find(dso, machine, entry, offset, &ret);
-+	cache = dso_cache__find(dso, machine, entry, offset, &ret, try_open);
- 	if (!cache)
- 		return ret;
- 
-@@ -1482,7 +1529,8 @@ static ssize_t dso_cache_io(struct dso *dso, struct machine *machine,
+ /*
+- * A name that cannot be read becomes "[unknown]". The file name is built
+- * again and opened in perf's mount namespace, so lazy names must only be
+- * created for a symbol table file that perf opened there by that name.
++ * A name that cannot be read becomes "[unknown]". Reading via the DSO data
++ * cache opens the file in perf's mount namespace unless dso_binary_type
++ * requires nsenter, so lazy names must only be created for a symbol table
++ * file that perf opened there by that name.
   */
- static ssize_t cached_io(struct dso *dso, struct machine *machine,
- 			 struct dso_data_entry *entry, u64 offset,
--			 u8 *data, ssize_t size, bool out)
-+			 u8 *data, ssize_t size, bool out,
-+			 try_open_fn try_open)
+ void dso__load_symbol_names(struct dso *dso, struct symbol **syms, size_t nr)
  {
- 	ssize_t r = 0;
- 	u8 *p = data;
-@@ -1490,7 +1538,8 @@ static ssize_t cached_io(struct dso *dso, struct machine *machine,
- 	do {
- 		ssize_t ret;
+-	char *filename;
+-	bool decomp;
+-	int fd = -1;
++	enum dso_binary_type type;
+ 	size_t i;
  
--		ret = dso_cache_io(dso, machine, entry, offset, p, size, out);
-+		ret = dso_cache_io(dso, machine, entry, offset, p, size, out,
-+				   try_open);
- 		if (ret < 0)
- 			return ret;
+ 	/* Another thread can load the names before the caller takes the lock. */
+@@ -1700,17 +1721,11 @@ void dso__load_symbol_names(struct dso *dso, struct symbol **syms, size_t nr)
+ 	if (i == nr)
+ 		return;
  
-@@ -1512,7 +1561,8 @@ static ssize_t cached_io(struct dso *dso, struct machine *machine,
+-	filename = dso__get_filename(dso, "", &decomp, dso__symtab_type(dso));
+-	if (filename)
+-		fd = open(filename, O_RDONLY | O_CLOEXEC);
+-	if (fd >= 0) {
+-		read_symbol_names(dso, fd, syms, nr);
+-		close(fd);
+-	} else {
++	type = dso__symtab_type(dso);
++	if (dso__data_size_locked(dso, /*machine=*/NULL, type) < 0)
+ 		pr_debug("%s: cannot open the symbol table file\n", dso__long_name(dso));
+-	}
+-	if (filename)
+-		dso__put_filename(dso, filename, decomp);
++	else
++		read_symbol_names(dso, type, /*fd=*/-1, syms, nr, read_name_bytes_cache);
  
- static int file_size(struct dso *dso, struct machine *machine,
- 		     enum dso_binary_type type,
--		     struct dso_data_entry **entry_out, u64 *size_out)
-+		     struct dso_data_entry **entry_out, u64 *size_out,
-+		     try_open_fn try_open)
+ 	for (i = 0; i < nr; i++) {
+ 		if (symbol__needs_lazy_name(syms[i]))
+@@ -1722,7 +1737,8 @@ void dso__load_symbol_names(struct dso *dso, struct symbol **syms, size_t nr)
+  * symbols__fixup_duplicate() compares the names of symbols at the same
+  * address only when their size, type and binding tie. Load those names.
+  */
+-static int dso__load_alias_names(struct dso *dso, int fd)
++static int dso__load_alias_names(struct dso *dso, enum dso_binary_type type,
++				 int fd)
  {
- 	int ret = 0;
- 	struct stat st;
-@@ -1548,7 +1598,7 @@ static int file_size(struct dso *dso, struct machine *machine,
- 	 * entry->fd might be closed if other thread opened another
- 	 * file (dso) due to open file limit (RLIMIT_NOFILE).
- 	 */
--	ret = try_to_open_dso(dso, machine, entry);
-+	ret = try_open(dso, machine, entry);
- 	if (ret < 0)
- 		goto out;
+ 	struct symbols *symbols = dso__symbols(dso);
+ 	unsigned int i, end, a, b;
+@@ -1740,7 +1756,9 @@ static int dso__load_alias_names(struct dso *dso, int fd)
+ 				};
  
-@@ -1574,7 +1624,7 @@ static int file_size(struct dso *dso, struct machine *machine,
- static int __dso__data_file_size(struct dso *dso, struct machine *machine,
- 				 enum dso_binary_type type,
- 				 struct dso_data_entry **entry_out,
--				 u64 *size_out)
-+				 u64 *size_out, try_open_fn try_open)
- {
- 	struct dso_data_entry *entry;
- 	u64 size = 0;
-@@ -1601,7 +1651,7 @@ static int __dso__data_file_size(struct dso *dso, struct machine *machine,
- 	if (type == DSO_BINARY_TYPE__BPF_PROG_INFO)
- 		return bpf_size(dso, type, entry_out, size_out);
- #endif
--	return file_size(dso, machine, type, entry_out, size_out);
-+	return file_size(dso, machine, type, entry_out, size_out, try_open);
+ 				if (symbol__choice_needs_names(pair[0], pair[1]))
+-					err = read_symbol_names(dso, fd, pair, 2);
++					err = read_symbol_names(dso, type, fd,
++								pair, 2,
++								read_name_bytes_fd);
+ 			}
+ 		}
+ 	}
+@@ -1749,7 +1767,8 @@ static int dso__load_alias_names(struct dso *dso, int fd)
  }
  
- void dso__data_set_file_size(struct dso *dso, enum dso_binary_type type,
-@@ -1629,23 +1679,49 @@ off_t dso__data_size(struct dso *dso, struct machine *machine,
- 		     enum dso_binary_type type)
+ /* PLT synthesis names IRELATIVE slots after IFUNC symbols. Load those names. */
+-static int dso__load_ifunc_names(struct dso *dso, int fd)
++static int dso__load_ifunc_names(struct dso *dso, enum dso_binary_type type,
++				 int fd)
  {
- 	struct dso_data_entry *entry;
--	u64 size;
-+	u64 size = 0;
+ 	struct symbols *symbols = dso__symbols(dso);
+ 	int err = 0;
+@@ -1759,15 +1778,17 @@ static int dso__load_ifunc_names(struct dso *dso, int fd)
+ 		struct symbol *pos = symbols->symbols[i];
  
--	if (__dso__data_file_size(dso, machine, type, &entry, &size))
-+	if (__dso__data_file_size(dso, machine, type, &entry, &size,
-+				  try_to_open_dso))
- 		return -1;
- 
- 	/* For now just estimate dso data size is close to file size */
- 	return size;
+ 		if (symbol__type(pos) == STT_GNU_IFUNC || symbol__ifunc_alias(pos))
+-			err = read_symbol_names(dso, fd, &pos, 1);
++			err = read_symbol_names(dso, type, fd, &pos, 1,
++						read_name_bytes_fd);
+ 	}
+ 	up_read(&symbols->lock);
+ 	return err;
  }
  
-+/**
-+ * dso__data_size_locked - Return dso data size with dso__lock() held
-+ * @dso: dso object
-+ * @machine: machine object
-+ * @type: binary type of DSO data file
-+ *
-+ * Same as dso__data_size(), for callers already holding dso__lock(@dso).
-+ *
-+ * Return: dso data size
-+ */
-+off_t dso__data_size_locked(struct dso *dso, struct machine *machine,
-+			    enum dso_binary_type type)
-+	__must_hold(dso__lock(dso))
-+{
-+	struct dso_data_entry *entry;
-+	u64 size = 0;
-+
-+	if (__dso__data_file_size(dso, machine, type, &entry, &size,
-+				  try_to_open_dso_locked))
-+		return -1;
-+
-+	return size;
-+}
-+
- static ssize_t data_read_write_offset(struct dso *dso, struct machine *machine,
- 				      enum dso_binary_type type, u64 offset,
--				      u8 *data, ssize_t size, bool out)
-+				      u8 *data, ssize_t size, bool out,
-+				      try_open_fn try_open)
- {
--	struct dso_data_entry *entry;
--	u64 fsize;
-+	struct dso_data_entry *entry = NULL;
-+	u64 fsize = 0;
+ /*
+- * dso__load_symbol_names() builds the file name again and opens it in perf's
+- * mount namespace. At load time, perf opened the same file there if it is in
++ * dso__load_symbol_names() reads through the DSO data cache, which opens
++ * the file in perf's mount namespace unless dso_binary_type requires
++ * nsenter.  At load time, perf opened the same file there if it is in
+  * the build-id cache or if the DSO needs no namespace switch, unless perf
+  * found it through the chroot fallback.
+  */
+@@ -2207,10 +2228,10 @@ int dso__load_sym(struct dso *dso, struct map *map, struct symsrc *syms_ss,
  
--	if (__dso__data_file_size(dso, machine, type, &entry, &fsize))
-+	if (__dso__data_file_size(dso, machine, type, &entry, &fsize, try_open))
- 		return -1;
- 
- 	/* Check the offset sanity. */
-@@ -1655,7 +1731,7 @@ static ssize_t data_read_write_offset(struct dso *dso, struct machine *machine,
- 	if (offset + size < offset)
- 		return -1;
- 
--	return cached_io(dso, machine, entry, offset, data, size, out);
-+	return cached_io(dso, machine, entry, offset, data, size, out, try_open);
- }
- 
- /**
-@@ -1674,8 +1750,28 @@ ssize_t dso__data_read_offset(struct dso *dso, struct machine *machine,
- 			      enum dso_binary_type type,
- 			      u64 offset, u8 *data, ssize_t size)
- {
--	return data_read_write_offset(dso, machine, type,
--				      offset, data, size, true);
-+	return data_read_write_offset(dso, machine, type, offset, data, size,
-+				      true, try_to_open_dso);
-+}
-+
-+/**
-+ * dso__data_read_offset_locked - Read data from dso file offset with dso__lock() held
-+ * @dso: dso object
-+ * @machine: machine object
-+ * @type: binary type of DSO data file
-+ * @offset: file offset
-+ * @data: buffer to store data
-+ * @size: size of the @data buffer
-+ *
-+ * Same as dso__data_read_offset(), for callers already holding dso__lock(@dso).
-+ */
-+ssize_t dso__data_read_offset_locked(struct dso *dso, struct machine *machine,
-+				     enum dso_binary_type type,
-+				     u64 offset, u8 *data, ssize_t size)
-+	__must_hold(dso__lock(dso))
-+{
-+	return data_read_write_offset(dso, machine, type, offset, data, size,
-+				      true, try_to_open_dso_locked);
- }
- 
- static enum dso_swap_type dso_swap_type__from_elf_data(unsigned char eidata)
-@@ -1861,8 +1957,8 @@ ssize_t dso__data_write_cache_offs(struct dso *dso, struct machine *machine,
- {
- 	u8 *data = (u8 *)data_in; /* cast away const to use same fns for r/w */
- 
--	return data_read_write_offset(dso, machine, type,
--				      offset, data, size, false);
-+	return data_read_write_offset(dso, machine, type, offset, data, size,
-+				      false, try_to_open_dso);
- }
- 
- /**
-diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
-index 12680071a49d25a7..5ef212eb039a561a 100644
---- a/tools/perf/util/dso.h
-+++ b/tools/perf/util/dso.h
-@@ -948,9 +948,16 @@ void dso__data_close(struct dso *dso) __must_not_hold(&dso__data_open_lock);
- void dso__data_set_file_size(struct dso *dso, enum dso_binary_type type, u64 size);
- off_t dso__data_size(struct dso *dso, struct machine *machine,
- 		     enum dso_binary_type type);
-+off_t dso__data_size_locked(struct dso *dso, struct machine *machine,
-+			    enum dso_binary_type type)
-+	__must_hold(dso__lock(dso));
- ssize_t dso__data_read_offset(struct dso *dso, struct machine *machine,
- 			      enum dso_binary_type type,
- 			      u64 offset, u8 *data, ssize_t size);
-+ssize_t dso__data_read_offset_locked(struct dso *dso, struct machine *machine,
-+				     enum dso_binary_type type,
-+				     u64 offset, u8 *data, ssize_t size)
-+	__must_hold(dso__lock(dso));
- uint16_t dso__read_e_machine_endian(struct dso *optional_dso, int fd, uint32_t *e_flags,
- 				    bool *is_big_endian);
- static inline uint16_t dso__read_e_machine(struct dso *optional_dso, int fd, uint32_t *e_flags)
+ 		symbols__fixup_end(dso__symbols(dso), false);
+ 		if (lazy && !symbol_conf.allow_aliases &&
+-		    dso__load_alias_names(dso, syms_ss->fd))
++		    dso__load_alias_names(dso, syms_ss->type, syms_ss->fd))
+ 			return -1;
+ 		symbols__fixup_duplicate(dso__symbols(dso));
+-		if (lazy && dso__load_ifunc_names(dso, syms_ss->fd))
++		if (lazy && dso__load_ifunc_names(dso, syms_ss->type, syms_ss->fd))
+ 			return -1;
+ 		if (kmap) {
+ 			/*
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
