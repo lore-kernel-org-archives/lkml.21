@@ -1,61 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797052665;
-	b=I9XxjVpg6edJPt4oqcLpMZtGj0usWCkXZKdPdH9f2OCyp217UWoFtXm05UdG66+5ehnR
-	 N3/9uhUOATWJbHoyrWBpIBVsb2suRR6uCznXd5k+PP6/Ud/ERvg9hWdglIdG4pYFVlp0p
-	 nBvsuCgXpwPZuh+Qz+e0jATMpesNxiDCMb1b4lhxBdZQcJYPgxxWiqlTP73hyd4jlwGCY
-	 mXkDhN9XlX9S4lKWpZB72a1OMsth+saQ4MICIUZOuQWJt5mTGhnef1+aXsPNTSSmYE8Fk
-	 QjB9w2bM0Ooc0zqoT+87SxWGna/Z7ryB3N3ML58WpW3A9VPUVJLsuBb87cv4GIcXj0g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797052665;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=BUm4BUYxxiwMcDhcIetUe3cGlbwCSuYSG7Jo1OGjE/A=;
-	b=NghPALV4LKhypea2H2tw/PF3BzFKEUWNw6th4iafSHxwRIthc4h13p7OLZDxxcu91/sJ
-	 +DaF8D7pMkbVZGbBvzPbw2eEqdvUTBdoLwzWdyGVz4o9i6mkhdvqTivHKWt5nrSE/Ukie
-	 yKptswwEKiFhFJG6eaR+ek6XWKnXyvoT4LbeMX1+n1oFL/gfl2zUFgyBq8IebHN3Z/IPJ
-	 JnwfV5MSYyPaZ+xA6MGEjRpgNwUYiqN54Qq8uhEk/BVWzcLkpDb4lpLUrpmPZPND2gib+
-	 iI3FSBw/6sKCA7oHg2s2gptG5OTVLcCLahXNo/S2hL99zwWAQssvTlfzzpQFqliiENg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QUR2fSLW;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797052952;
+	b=RRJbnuGGimTix+PZ9LuLNtNr2ChxrklHUa2cVEAMSh7xnKfjrRSsQfEuk6QyShfhtuwP
+	 flFTDuwoP6xco/65UVIgbh/0amlb+vH8oOEDg/ZII3Eliqzk2OrdxIvPCA/9UvG2NUw4Q
+	 u/RYEGtFjG3F9Z2LM6vnWkGz+x/emjTvkYrxzEqiJcqcvnKe4STtpUSSfu0k3OWSQaROc
+	 FgDTyJk652BK1fG4Iz2gk+E6i8RrHPminhlwotO//Z55Led6A65Bg46P0HPwmlEhB8hU4
+	 W7FjNCf3MXYpnkXv/keLSYToO1CKYuMswdUljaab/ZjOSSeLOruBXJvzol6dKK/COOA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797052952;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=qBRJzlhoXFKLRXBkuz47V5CiLCpy+2wxyLsq0lyFAEM=;
+	b=Q3uKznP2XAzQbT5j25kJ2Mbu+qnOxPC4p1gUo7KolWn4LaQTi1f8i89BpRsISWYWOlfy
+	 debn91jP3UyfDoi0CI4EgwQlC6hBnjWq4Yxb9sDe/5+DAsVqhLmPBqmyzkZ2fcRQeIRJ0
+	 23lk8Ikx77dEurQ/waSHGttRtHU5k/1b/BAYKzLnr6zMxUHDJ6SJmHQdIlsoenYg+MMep
+	 c08sxAxPJ2FOIgmSFh/aY99COduVR2tT0dxubxEWMUjq4ajhDcs5sfcHHhOP7mMjTlaYu
+	 HyuCY9dfRL1UJnqXY4fueU5ZIhEVKAEHv/s9F7y21gP0uWWxgEfpZWGiMylxvFVhcDw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BVsFkkQM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B316160A382E;
-	Sat, 12 Dec 2026 05:17:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A24606A31D;
+	Sat, 12 Dec 2026 05:22:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QUR2fSLW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D4A71F01D5D;
-	Sat, 12 Dec 2026 05:17:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BVsFkkQM
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797052951;
+	b=qiNJBWm+FbU0CBPK5NDl9ILCjedhkaVsgs+T5HBnochnf0HnE+MiTmGgpylmY3YJ7WwA
+	 ndH5yYAnzChZgQWU2uew9gQrFv15OeAlr+GTry0Jh8bqQ9S82Bf1ctni7seIUiG2zzb2p
+	 p4NdUcGRqKV+iOJrt1CuJlpN4lxAVdymXvYzgEEICO2GJWlgRzIutpqyHBKX6RPehuHHL
+	 4OVQEHLSv607P/F3grYDQfA0ojx03ikJT1qu9KcbySXvTuR1lnAC0vof8o3RsR9c1il9t
+	 UHEQENVPYrfxxZmmUeEGqhA0I8HpZHfOJLE0tUQHSYEDD8WTCjdCLgtYKwqATXJN4Aw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797052951;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=qBRJzlhoXFKLRXBkuz47V5CiLCpy+2wxyLsq0lyFAEM=;
+	b=kIdSNw52Rycf8hX6SJikXWPIlS90O/g4+GaboEe55XquYVm1kDwbEmqhZYTzbtfdNedk
+	 C8zqsJY9HCKAXW8TPfOo3dmMKOt8KeRl/xr5KbRw7yZb4+uvFX3ArcjJEDnNOgVTsiYWg
+	 IXKDz7vV7320rt/971vNzyfr5JLZklkjESkZ6N2wz2tiKH44Pm8GAaFOwJD7f5C1HJh5u
+	 YMpFU6jRY8aSsosPQa0w5pwuPZih9QhN3xRCmjmtYXtE1TenQi0ExjPr0h6yDMXrrsOCb
+	 hUYyskfVL5UO/PR0hfmlO2Ye7p8jFtvcWlS8OMQA+kWt1V8wnwiFDi/JIR+cgKisXGg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3B9981F00936;
+	Sat, 12 Dec 2026 05:22:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797052665;
-	bh=BUm4BUYxxiwMcDhcIetUe3cGlbwCSuYSG7Jo1OGjE/A=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QUR2fSLWALU+83NGqVtbrfxq1TtYKNqZySEvRjXj26Xgk+ZnxuqvLt17k+HrHnEBE
-	 fdaIARjC1KNZW7gJTPDVD/uylrS6Cok9NVjAYGw9R/vOCiC2XfUsR1+uJ3avinMxTL
-	 xPODmRB3uTqxPem+IIKoecLy7UZ3hVbp1vQ151VJydQZEce2kV8sObtl0oAt5z1JX8
-	 Cv3hz3HSbxa7LvzhTCyLP2IQKMBx+7bQHBFx58eP5o5/YbGdl4ME69E7a0UfHWzaro
-	 VNGsKeonRoY0G2T4jteDggVpCAsqvte2WsFV7R9XTIcbsIQBE6tNcinYRbMspT/vUQ
-	 cf9QBzw3FVbeg==
-From: Namhyung Kim <namhyung@kernel.org>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>
-Cc: Ian Rogers <irogers@google.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>,
-	LKML <linux-kernel@vger.kernel.org>,
-	linux-perf-users@vger.kernel.org,
-	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v3 14/26] perf dso: Pass binary type to dso__data_read_offset()
-Date: Fri, 11 Dec 2026 21:17:23 -0800
-Message-ID: <20261212051736.195902-15-namhyung@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261212051736.195902-1-namhyung@kernel.org>
-References: <20261212051736.195902-1-namhyung@kernel.org>
+	s=k20260515; t=1797052951;
+	bh=qBRJzlhoXFKLRXBkuz47V5CiLCpy+2wxyLsq0lyFAEM=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=BVsFkkQM16JQt+n1xLnk3obA6/5uSoTIeXJorOqOnNmFN5x4NAyCp6RRzg7GccT7M
+	 CxFh1Z4eEyTy3Vd55WKj5nf7ktjYJX43VxlJ/c2+/0FqxS9qaOD8almPfICwkc36JT
+	 N2funRHkHwJR1MoO10dVPuj0zYt/yPL/qx5d4TbQFMUlOQAdYJYqRiggDGIA+QE+8I
+	 XLeB3BMXl/Qw47VFaI/xwgG/f/wV91eqS1Yhxaf26KJGJNQh3AI6p40dV8kWsKjaOA
+	 JWGYrzjJB9KXgKfZaflm8LsjmE5QA2JJ6WOLW4+G97YyX+y9FB6vcHoLsOoRr/AEA4
+	 ClBt3aJcFyJcg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A61CF52C8C;
+	Sat, 12 Dec 2026 05:22:30 +0000 (UTC)
+From: Veltos-Core via B4 Relay <devnull+veltoscore.proton.me@kernel.org>
+Subject: [PATCH wireless-next v2 0/2] wifi: mt7601u: add Access Point (AP)
+ mode support
+Date: Sat, 12 Dec 2026 13:22:27 +0800
+Message-Id: <20261212-mt7601u-ap-mode-v2-0-32e4d22f832b@proton.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,301 +84,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WOyw6CMBREf4Xctde0BUFd+R+GRR8XqZGWtAUxh
+ H8XcO1yMjlnZoZIwVKEazZDoNFG690axCED3Ur3ILRmzSCYKLlgZ+xSVTI+oOyx84ZQ81zK5tI
+ obQysVB+osdNuvMPbBnpRjOhoSlD/6jioJ+m0WTegtTH58NkfjHzH/o6NHBlWJ1UwVRpW6PzWB
+ 5+8O3YE9bIsX8AlGODPAAAA
+X-Change-ID: 20261208-mt7601u-ap-mode-c13aaf9fbcdd
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: Felix Fietkau <nbd@nbd.name>, Johannes Berg <johannes@sipsolutions.net>, 
+ Kalle Valo <kvalo@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ linux-wireless@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Veltos-Core <veltoscore@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797052949; l=2330;
+ i=veltoscore@proton.me; s=20261208; h=from:subject:message-id;
+ bh=63bVI53nKYtkCmMbfVP8IflAL5/v0uM7wn8xpoNyixE=;
+ b=5VXcuQeCsb1UWH/0i030+IxzxNgH0DU49YeDYAU8+OLDSmaWaZhsBSbJfJwiEsrh2BgMMwOrd
+ E/C6kM35FG8DaRfrEsoilwfuFvAty73CnVSRe1SIasO7+du9cNRe10o
+X-Developer-Key: i=veltoscore@proton.me; a=ed25519;
+ pk=eVwJgZqZkdElt45bqpJ//w9AtRhTrkiLwaeIzeV08QM=
+X-Endpoint-Received: by B4 Relay for veltoscore@proton.me/20261208 with
+ auth_id=1796
+X-Original-From: Veltos-Core <veltoscore@proton.me>
+Reply-To: veltoscore@proton.me
 
-Add an enum dso_binary_type parameter to dso__data_read_offset() instead
-of assuming dso__find_binary_type(dso), and update existing callers to
-resolve and pass the binary type (after map__load() where applicable).
+This series enables native single-interface mac80211 Access Point (AP)
+mode support for MediaTek/Ralink MT7601U USB Wi-Fi adapters.
 
-Tested-by: Alireza Haghdoost <haghdoost@uber.com>
-Signed-off-by: Namhyung Kim <namhyung@kernel.org>
+Patch 1/2 fixes a long-standing bug in mt7601u_mac_config_tsf(), where
+the computed MT_BEACON_TIME_CFG register value was never written back
+to hardware when enabling the TSF timer, and selects STA sync mode
+(SYNC_MODE = 1) for the existing STA path.
+
+Patch 2/2 implements single-VIF AP mode:
+- Exposes BIT(NL80211_IFTYPE_AP) in wiphy->interface_modes.
+- Configures free-running AP TSF sync mode (SYNC_MODE = 3) and hardware
+  beacon TX in MT_BEACON_TIME_CFG.
+- Builds struct mt76_txwi and uploads 4-byte-aligned beacons to
+  MT_BEACON_BASE SRAM while suppressing redundant USB writes when the
+  beacon payload has not changed.
+- Periodically refreshes TIM beacons and drains bounded buffered
+  broadcast/multicast frames only while AP stations are associated,
+  with race-free work teardown and SRAM TXWI cleanup on disable.
+
+Tested on:
+- Hardware: 148f:7601 (ASIC 76010001, MAC 76010500, firmware mt7601u.bin)
+- Kernel: Linux 7.2 / 7.3 (x86_64), compiled cleanly with W=1
+- Userspace: hostapd (WPA2-PSK AES-CCMP) + dnsmasq
+- Clients: up to 4 simultaneous clients (Android, iOS, Windows) under
+  sustained multi-GB traffic
+
+Signed-off-by: Veltos-Core <veltoscore@proton.me>
 ---
- tools/perf/builtin-script.c        |  4 ++--
- tools/perf/tests/code-reading.c    |  1 +
- tools/perf/tests/dso-data.c        | 14 +++++++++-----
- tools/perf/tests/namespaces.c      |  3 ++-
- tools/perf/util/cs-etm.c           |  3 ++-
- tools/perf/util/disasm.c           |  7 ++++---
- tools/perf/util/dlfilter.c         |  4 +++-
- tools/perf/util/dso.c              |  7 +++++--
- tools/perf/util/dso.h              |  1 +
- tools/perf/util/intel-pt.c         | 13 +++++++++----
- tools/perf/util/thread.c           |  3 ++-
- tools/perf/util/unwind-libunwind.c |  3 ++-
- 12 files changed, 42 insertions(+), 21 deletions(-)
+Changes in v2:
+- Document new struct mt7601u_dev fields in kernel-doc (mt7601u.h) to
+  resolve kdoc CI warnings.
+- Wrap two 81-column lines in mac.c and main.c to stay within 80 columns.
+- Include all get_maintainer.pl and blamed_fixes recipients in Cc.
+- Link to v1: https://patch.msgid.link/20261208-mt7601u-ap-mode-v1-0-75b40b6d04c3@proton.me
 
-diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
-index 0cb78630fe2e1d59..6877a0621216a85b 100644
---- a/tools/perf/builtin-script.c
-+++ b/tools/perf/builtin-script.c
-@@ -1229,8 +1229,8 @@ static int grab_bb(u8 *buffer, u64 start, u64 end,
- 	map__load(al.map);
- 
- 	offset = map__map_ip(al.map, start);
--	len = dso__data_read_offset(dso, machine, offset, (u8 *)buffer,
--				    end - start + MAXINSN);
-+	len = dso__data_read_offset(dso, machine, dso__find_binary_type(dso),
-+				    offset, (u8 *)buffer, end - start + MAXINSN);
- 
- 	*is64bit = dso__is_64_bit(dso);
- 	if (len <= 0)
-diff --git a/tools/perf/tests/code-reading.c b/tools/perf/tests/code-reading.c
-index 7b80c4ab691687b7..3dabc0b77d05e506 100644
---- a/tools/perf/tests/code-reading.c
-+++ b/tools/perf/tests/code-reading.c
-@@ -445,6 +445,7 @@ static int read_object_code(u64 addr, size_t len, u8 cpumode,
- 
- 	/* Read the object code using perf */
- 	ret_len = dso__data_read_offset(dso, maps__machine(thread__maps(thread)),
-+					dso__find_binary_type(dso),
- 					al.addr, buf1, len);
- 	if (ret_len != len) {
- 		pr_debug("dso__data_read_offset failed\n");
-diff --git a/tools/perf/tests/dso-data.c b/tools/perf/tests/dso-data.c
-index ad0fb5a904c36fa5..5f1f379abc144255 100644
---- a/tools/perf/tests/dso-data.c
-+++ b/tools/perf/tests/dso-data.c
-@@ -155,8 +155,9 @@ static int test__dso_data(struct test_suite *test __maybe_unused, int subtest __
- 		u8 buf[10];
- 
- 		memset(buf, 0, 10);
--		size = dso__data_read_offset(dso, &machine, data->offset,
--				     buf, 10);
-+		size = dso__data_read_offset(dso, &machine,
-+					     dso__find_binary_type(dso),
-+					     data->offset, buf, 10);
- 
- 		TEST_ASSERT_VAL("Wrong size", size == data->size);
- 		TEST_ASSERT_VAL("Wrong data", !memcmp(buf, data->data, 10));
-@@ -174,8 +175,9 @@ static int test__dso_data(struct test_suite *test __maybe_unused, int subtest __
- 		/* First iteration to fill caches, second one to read them. */
- 		for (c = 0; c < 2; c++) {
- 			memset(buf, 0, TEST_FILE_SIZE);
--			size = dso__data_read_offset(dso, &machine, 10,
--						     buf, TEST_FILE_SIZE);
-+			size = dso__data_read_offset(dso, &machine,
-+						     dso__find_binary_type(dso),
-+						     10, buf, TEST_FILE_SIZE);
- 
- 			TEST_ASSERT_VAL("Wrong size",
- 				size == (TEST_FILE_SIZE - 10));
-@@ -291,7 +293,9 @@ static int test__dso_data_cache(struct test_suite *test __maybe_unused, int subt
- 			u8 buf[BUFSIZE];
- 			ssize_t n;
- 
--			n = dso__data_read_offset(dso, &machine, 0, buf, BUFSIZE);
-+			n = dso__data_read_offset(dso, &machine,
-+						  dso__find_binary_type(dso),
-+						  0, buf, BUFSIZE);
- 			TEST_ASSERT_VAL("failed to read dso", n == BUFSIZE);
- 		}
- 	}
-diff --git a/tools/perf/tests/namespaces.c b/tools/perf/tests/namespaces.c
-index 48ad2f836b361f03..63feb661366f3e92 100644
---- a/tools/perf/tests/namespaces.c
-+++ b/tools/perf/tests/namespaces.c
-@@ -1004,7 +1004,8 @@ static int run_mountns_and_chroot_tests(void)
- 	dso__set_binary_type(dso, DSO_BINARY_TYPE__SYSTEM_PATH_DSO);
- 	dso__set_bintype_searched(dso);
- #endif
--	if (dso__data_read_offset(dso, &machine, 0, magic, sizeof(magic)) != sizeof(magic) ||
-+	if (dso__data_read_offset(dso, &machine, dso__find_binary_type(dso),
-+				  0, magic, sizeof(magic)) != sizeof(magic) ||
- 	    memcmp(magic, "\x7f" "ELF", 4) != 0) {
- 		pr_debug("failed to read ELF header from binary inside mountns\n");
- 		dso__data_close(dso);
-diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
-index ebe69e107777236b..1b95f895c73a9bd2 100644
---- a/tools/perf/util/cs-etm.c
-+++ b/tools/perf/util/cs-etm.c
-@@ -1206,7 +1206,8 @@ static u32 __cs_etm__mem_access(struct cs_etm_queue *etmq,
- 	map__load(al.map);
- 
- 	len = dso__data_read_offset(dso, maps__machine(thread__maps(thread)),
--				    offset, buffer, size);
-+				    dso__find_binary_type(dso), offset,
-+				    buffer, size);
- 
- 	if (len <= 0) {
- 		ui__warning_once("CS ETM Trace: Missing DSO. Use 'perf archive' or debuginfod to export data from the traced system.\n"
-diff --git a/tools/perf/util/disasm.c b/tools/perf/util/disasm.c
-index 724e819f93201b74..11ef130f808431fb 100644
---- a/tools/perf/util/disasm.c
-+++ b/tools/perf/util/disasm.c
-@@ -1215,7 +1215,8 @@ int symbol__strerror_disassemble(struct map_symbol *ms, int errnum, char *buf, s
- }
- 
- static int symbol__disassemble_raw(char *filename, struct symbol *sym,
--					struct annotate_args *args)
-+				   enum dso_binary_type dbt,
-+				   struct annotate_args *args)
- {
- 	struct annotation *notes = symbol__annotation(sym);
- 	struct map *map = args->ms->map;
-@@ -1240,7 +1241,7 @@ static int symbol__disassemble_raw(char *filename, struct symbol *sym,
- 	if (buf == NULL)
- 		goto err;
- 
--	count = dso__data_read_offset(dso, NULL, sym->start, buf, len);
-+	count = dso__data_read_offset(dso, NULL, dbt, sym->start, buf, len);
- 
- 	line = (u32 *)buf;
- 
-@@ -1586,7 +1587,7 @@ int symbol__disassemble(struct symbol *sym, struct annotate_args *args)
- 		extern const char *sort_order;
- 
- 		if (sort_order && !strstr(sort_order, "sym")) {
--			err = symbol__disassemble_raw(symfs_filename, sym, args);
-+			err = symbol__disassemble_raw(symfs_filename, sym, dbt, args);
- 			if (err == 0)
- 				goto out_remove_tmp;
- 
-diff --git a/tools/perf/util/dlfilter.c b/tools/perf/util/dlfilter.c
-index 7e179d1d84d78358..c702b28377ec7f0e 100644
---- a/tools/perf/util/dlfilter.c
-+++ b/tools/perf/util/dlfilter.c
-@@ -285,12 +285,14 @@ static struct perf_event_attr *dlfilter__attr(void *ctx)
- 
- static __s32 code_read(__u64 ip, struct map *map, struct machine *machine, void *buf, __u32 len)
- {
-+	struct dso *dso = map__dso(map);
- 	u64 offset = map__map_ip(map, ip);
- 
- 	if (ip + len >= map__end(map))
- 		len = map__end(map) - ip;
- 
--	return dso__data_read_offset(map__dso(map), machine, offset, buf, len);
-+	return dso__data_read_offset(dso, machine, dso__find_binary_type(dso),
-+				     offset, buf, len);
- }
- 
- static __s32 dlfilter__object_code(void *ctx, __u64 ip, void *buf, __u32 len)
-diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-index bdc49c095f5415d7..5be44e9c444ee9c6 100644
---- a/tools/perf/util/dso.c
-+++ b/tools/perf/util/dso.c
-@@ -1662,6 +1662,7 @@ static ssize_t data_read_write_offset(struct dso *dso, struct machine *machine,
-  * dso__data_read_offset - Read data from dso file offset
-  * @dso: dso object
-  * @machine: machine object
-+ * @type: binary type of DSO data file
-  * @offset: file offset
-  * @data: buffer to store data
-  * @size: size of the @data buffer
-@@ -1670,9 +1671,10 @@ static ssize_t data_read_write_offset(struct dso *dso, struct machine *machine,
-  * dso data file and use cached_read to get the data.
-  */
- ssize_t dso__data_read_offset(struct dso *dso, struct machine *machine,
-+			      enum dso_binary_type type,
- 			      u64 offset, u8 *data, ssize_t size)
- {
--	return data_read_write_offset(dso, machine, dso__find_binary_type(dso),
-+	return data_read_write_offset(dso, machine, type,
- 				      offset, data, size, true);
- }
- 
-@@ -1836,7 +1838,8 @@ ssize_t dso__data_read_addr(struct dso *dso, struct map *map,
- {
- 	u64 offset = map__map_ip(map, addr);
- 
--	return dso__data_read_offset(dso, machine, offset, data, size);
-+	return dso__data_read_offset(dso, machine, dso__find_binary_type(dso),
-+				     offset, data, size);
- }
- 
- /**
-diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
-index eda0402b70e4dd0a..4fd20438a8f583f6 100644
---- a/tools/perf/util/dso.h
-+++ b/tools/perf/util/dso.h
-@@ -947,6 +947,7 @@ void dso__data_set_file_size(struct dso *dso, enum dso_binary_type type, u64 siz
- off_t dso__data_size(struct dso *dso, struct machine *machine,
- 		     enum dso_binary_type type);
- ssize_t dso__data_read_offset(struct dso *dso, struct machine *machine,
-+			      enum dso_binary_type type,
- 			      u64 offset, u8 *data, ssize_t size);
- uint16_t dso__read_e_machine_endian(struct dso *optional_dso, int fd, uint32_t *e_flags,
- 				    bool *is_big_endian);
-diff --git a/tools/perf/util/intel-pt.c b/tools/perf/util/intel-pt.c
-index 3791ce5ec23dc464..a7da72f79563786f 100644
---- a/tools/perf/util/intel-pt.c
-+++ b/tools/perf/util/intel-pt.c
-@@ -730,12 +730,14 @@ static inline bool intel_pt_jmp_16(struct intel_pt_insn *intel_pt_insn)
- #define PTWRITE_MAGIC		"\x0f\x0bperf,ptwrite  "
- #define PTWRITE_MAGIC_LEN	16
- 
--static bool intel_pt_emulated_ptwrite(struct dso *dso, struct machine *machine, u64 offset)
-+static bool intel_pt_emulated_ptwrite(struct dso *dso, struct machine *machine,
-+				      enum dso_binary_type type, u64 offset)
- {
- 	unsigned char buf[PTWRITE_MAGIC_LEN];
- 	ssize_t len;
- 
--	len = dso__data_read_offset(dso, machine, offset, buf, PTWRITE_MAGIC_LEN);
-+	len = dso__data_read_offset(dso, machine, type,
-+				    offset, buf, PTWRITE_MAGIC_LEN);
- 	if (len == PTWRITE_MAGIC_LEN && !memcmp(buf, PTWRITE_MAGIC, PTWRITE_MAGIC_LEN)) {
- 		intel_pt_log("Emulated ptwrite signature found\n");
- 		return true;
-@@ -810,6 +812,7 @@ static int intel_pt_walk_next_insn(struct intel_pt_insn *intel_pt_insn,
- 
- 	while (1) {
- 		struct dso *dso;
-+		enum dso_binary_type type;
- 
- 		if (!thread__find_map(thread, cpumode, *ip, &al) || !map__dso(al.map)) {
- 			if (al.map)
-@@ -856,10 +859,11 @@ static int intel_pt_walk_next_insn(struct intel_pt_insn *intel_pt_insn,
- 		/* Load maps to ensure dso->is_64_bit has been updated */
- 		map__load(al.map);
- 
-+		type = dso__find_binary_type(dso);
- 		x86_64 = dso__is_64_bit(dso);
- 
- 		while (1) {
--			len = dso__data_read_offset(dso, machine,
-+			len = dso__data_read_offset(dso, machine, type,
- 						    offset, buf,
- 						    INTEL_PT_INSN_BUF_SZ);
- 			if (len <= 0) {
-@@ -888,7 +892,8 @@ static int intel_pt_walk_next_insn(struct intel_pt_insn *intel_pt_insn,
- 					goto out;
- 				/* Check for emulated ptwrite */
- 				offs = offset + intel_pt_insn->length;
--				eptw = intel_pt_emulated_ptwrite(dso, machine, offs);
-+				eptw = intel_pt_emulated_ptwrite(dso, machine,
-+								 type, offs);
- 				intel_pt_insn->emulated_ptwrite = eptw;
- 				goto out;
- 			}
-diff --git a/tools/perf/util/thread.c b/tools/perf/util/thread.c
-index 59d16963510802d3..6df2bf24994eb953 100644
---- a/tools/perf/util/thread.c
-+++ b/tools/perf/util/thread.c
-@@ -698,7 +698,8 @@ int thread__memcpy(struct thread *thread, struct machine *machine,
- 
- 	addr_location__exit(&al);
- 
--	return dso__data_read_offset(dso, machine, offset, buf, len);
-+	return dso__data_read_offset(dso, machine, dso__find_binary_type(dso),
-+				     offset, buf, len);
- }
- 
- void thread__free_stitch_list(struct thread *thread)
-diff --git a/tools/perf/util/unwind-libunwind.c b/tools/perf/util/unwind-libunwind.c
-index 35de6b5780f6f8af..ed1a5c89ff707fc4 100644
---- a/tools/perf/util/unwind-libunwind.c
-+++ b/tools/perf/util/unwind-libunwind.c
-@@ -181,7 +181,8 @@ static int unwind_spec_ehframe(struct dso *dso, struct machine *machine,
- 	u8 *end = (u8 *) &hdr.data;
- 	ssize_t r;
- 
--	r = dso__data_read_offset(dso, machine, offset, (u8 *) &hdr, sizeof(hdr));
-+	r = dso__data_read_offset(dso, machine, dso__find_binary_type(dso),
-+				  offset, (u8 *) &hdr, sizeof(hdr));
- 	if (r != sizeof(hdr))
- 		return -EINVAL;
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
+---
+Veltos-Core (2):
+      wifi: mt7601u: write MT_BEACON_TIME_CFG on TSF enable
+      wifi: mt7601u: add Access Point (AP) mode support
+
+ drivers/net/wireless/mediatek/mt7601u/init.c    |   4 +-
+ drivers/net/wireless/mediatek/mt7601u/mac.c     | 165 +++++++++++++++++++++++-
+ drivers/net/wireless/mediatek/mt7601u/main.c    |  79 +++++++++++-
+ drivers/net/wireless/mediatek/mt7601u/mt7601u.h |  25 +++-
+ 4 files changed, 262 insertions(+), 11 deletions(-)
+---
+base-commit: 59b2054f5e1d7f845a07df1504977a05a0c34e8a
+change-id: 20261208-mt7601u-ap-mode-c13aaf9fbcdd
+
+Best regards,
+--  
+Veltos-Core <veltoscore@proton.me>
+
 
