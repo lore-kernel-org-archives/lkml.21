@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797109525;
-	b=KXcpFte145SGvjJdXcLSiTrYjguuhY6VaKjh/1xh1VIk2FW3CiGWOJquZMp7+0zjB1Lu
-	 nqEOIp0ErUpcwdNU47cKfF4YbP34ofCVsrMq7WohQ83RxBDq4rRrQ/2vOi5/VtrrxR7ap
-	 FkB/SrChe1h/qcq6GXacaXwUinvgxrAr1R4Li8zAP+yZ1ZhWJYM32URMIZVf6j12prdYU
-	 AcjB17OdIX68+uG8xi2nGNSQP/8K22f2TmXXm2d8AVZfdvBGAP07h4zvdzGA3fLovDURZ
-	 8syXr80eQhzDbKTp2j2kMQLCKMwhbosYRomOxCa0pu9k9X/jgFUPZO2/0dy//nmCoFg==
+	t=1797109598;
+	b=gt0o4PYECGgpuOi7SGld5JFFgJ8g1jSfDHLqpGtIp1GFOp3px7XZgKyIZPZKR3L2b2kt
+	 WyNp30fuYymmxYjpE9n2/wKqqMLtRcyzwGMMYnn9IXbsWeAywgebhcWdVJlOtdCFmQYw0
+	 W/i31bgn286DTJDYOo9TUIMnq14Ua/l/4QSr3Y7dxc1yIWBgjbYzPuIPRrlf7Ba1f2sIY
+	 sVXDBCwCt42u+g8PURmsiiF+JtTkLfIpYn2jtlmswzz7rgnndfsfCMF3Tq7ctszSyrnNB
+	 wF1TDnawHBH8b/htsOBjOH6PAjNM6pA4yoeVkSZDASZt0UvgN4nXfHBd3zC5Dy2YE0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797109525;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797109598;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=IwGmQYGUwfxPYY5tU3IgI5vUG6uBNCPshavirFBO+yM=;
-	b=MIJWzvFT5E6vNf9ghJlw/e20VEqAkW4ReHDdKid7LpLFfQfiaGYjiXI4Vt41gqibsqlH
-	 xyYNXRBKLsJWPfKUkM/51EM4fjk3eG772dWUsAW9oXvVc2z+rnkfpUutrEOgsX5dTSZMw
-	 fuygLSLqHGXet4OrrYQBc5oM2ekZygvSHHaGQ9TnOV+Q5olSc0FbEBHyVk5XsJMd69/4Z
-	 FqXdbF26gxl6iB2WA9i3VlngFV9dgD4WWkdDUv6wwEmKPaTX7QxbMumPLkuJBvcENvSYI
-	 pM0ByTMcyDVHqn0Clo+krQT4/3j020xAoivPGn1wuq+ldq0UGwrWuLizZeW/NynTE2w==
+	bh=zZGVQ5DCBek0ufTZhj8gJ9wmYj3wWg8IrQShFZQgi4I=;
+	b=y6GyVFXQE14PsXZIZkjTxH1xyRHOjyDOp/BJKM2LS3m9DBOptorKAVkkMz0roe/I5J7p
+	 byHL7HVLwtXavwdmGV/+WkZ4duR9CTdQUIrmY/DZm+OqjyXvbnf1vNj6km6LqeXFTOqrV
+	 /99rG7JhKpNVC6rbIa11oaF7E1JVaUWXMu0wpTXosFBPkr6JJLCeUHi2/wU6QtpTRp60q
+	 BumO5Xi6f/bKKniarWpHjhEMzFG9n6iqVhIP0QK2cuP2aHbmSHA8asl1BNOhsYYah9t8T
+	 H6hqFXHYSc4y++Ui37M+74RnvCvlojq8MxrQZVoSG/2u1eq6wX1s6PA4UOpnJT1yLEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=proton.me;
 	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=LRte+hq4;
-	arc=none smtp.remote-ip=185.70.43.19
-Received: from mail-4319.protonmail.ch (mail-4319.protonmail.ch [185.70.43.19])
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=O6NztgYL;
+	arc=none smtp.remote-ip=79.135.106.101
+Received: from mail-106101.protonmail.ch (mail-106101.protonmail.ch [79.135.106.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F15D606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 21:05:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F15D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12BBA606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 21:06:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12BBA606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=LRte+hq4
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=O6NztgYL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797109521; x=1797368721;
-	bh=IwGmQYGUwfxPYY5tU3IgI5vUG6uBNCPshavirFBO+yM=;
+	s=protonmail2; t=1797109595; x=1797368795;
+	bh=zZGVQ5DCBek0ufTZhj8gJ9wmYj3wWg8IrQShFZQgi4I=;
 	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
 	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=LRte+hq4aSVOHf2EGHQ2iBCM1eJS5iI38xBYfdH0dTQYH+HOISJRsi18KUW4rYGdQ
-	 6CzGCUA6lX1gKCcaMKja34uMgfKGOHFzzCiuti3Xu6wRff6WCC8PW4rTLJO1Hjx4eT
-	 n++/YrsN9Z6ApmJPar4GV3c9Z2qdvjEsu58a61fC3SKgwdyWEUxclHBbr3cZqEsemY
-	 +2fzzXMsnqF1Rv2rO5HDxzkWpjYHbRg3WRHx3UTpk/0uV/GDQsUMwzWIdal1VS6CVR
-	 MRWywrl4BPcrxt7X1KcI2vIMpWVs3S+0c07r6dPiM1PbUoWrHT4mC9Iaxmg4QhRT7h
-	 47BiLJHmy553g==
-Date: Sat, 12 Dec 2026 21:05:15 +0000
+	b=O6NztgYLjepnvWYcYasn5yMSA5Mcs4dN/npEG9KPzztV3RCSrux2qCMFnPF27/6M+
+	 8xi49N1Bwqa3iGMwo6ysD2swU07e5GCRUxf9JjQ0klMT1mF9lo1I87LXld5mbwPLWa
+	 4HB5t52e55HVOhVm1Evl2404ScrmDFInK+yCm/gdkKCdIS/o9/CK3w6knkkQ00MmR5
+	 NBNV4HZv5gvGziGtb+lh9q5zIarJdwNlUFwJfMHpaCV6U0wKspFWCz3MSsIgySWz8W
+	 dF9bPrui2m2PH0NhvArnRSIlHjya1HyO6nYTTo4NFmCv8Gk/zmIqX0zh1STHaJZhn9
+	 Gc4MS8AI/tV/g==
+Date: Sat, 12 Dec 2026 21:06:27 +0000
 To: Juergen Gross <jgross@suse.com>, Stefano Stabellini <sstabellini@kernel.org>
 From: faycalbaklouti <uugzozefng@proton.me>
 Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>, Jan Beulich <jbeulich@suse.com>, security@xenproject.org, xen-devel@lists.xenproject.org, linux-kernel@vger.kernel.org
-Subject: [RFC PATCH] xen/privcmd: forbid relocating privcmd VMAs with mremap()
-Message-ID: <179710951130.3730541.16511326580612760178@proton.me>
+Subject: [RFC PATCH] xen/privcmd: validate the VMA in privcmd_ioctl_mmap_resource()
+Message-ID: <179710958040.3731173.1329525945302665159@proton.me>
 Feedback-ID: 238960084:user:proton
-X-Pm-Message-ID: ce05b95ba73a994e89d906b5f099197d7c221116
+X-Pm-Message-ID: 9a38b79eabbf6f0076982751fde44a1aac077caa
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,127 +64,125 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Commit 24daca4fc07f ("xen/privcmd: fix double free via VMA splitting")
-added .may_split to privcmd_vm_ops so partial munmap() cannot duplicate
-vma->vm_private_data across two VMAs. However, moving an entire privcmd
-VMA without changing its size via mremap(MREMAP_MAYMOVE | MREMAP_FIXED)
-neither splits nor expands the VMA: check_prep_vma() returns 0 when
-new_len =3D=3D old_len before checking VM_DONTEXPAND | VM_PFNMAP, and
-prep_move_vma() skips .may_split when the range covers the whole VMA.
+privcmd_ioctl_mmap_resource() looks up the target VMA with find_vma()
+and only checks that vma->vm_ops is &privcmd_vm_ops. Unlike
+privcmd_ioctl_mmap_batch(), it doesn't check that the VMA is still
+unpopulated, that kdata.addr is vma->vm_start, or that kdata.num
+covers the whole VMA. On non-PV guests this breaks in two ways.
 
-copy_vma() then duplicates vma->vm_private_data into new_vma and
-unmap_source_vma() calls privcmd_close() on the old VMA. On non-PV
-guests that frees the pages array while new_vma keeps the dangling
-pointer, causing a use-after-free and double free when new_vma is later
-unmapped. This is the double free that XSA-487 fixed for VMA splits,
-reached through mremap() instead.
+If kdata.num is smaller than vma_pages(vma), alloc_empty_pages()
+allocates a pages array for kdata.num frames only. When the VMA is
+unmapped, privcmd_close() walks vma_pages(vma) entries of that array
+and reads past its end.
 
-Add .open to clear vm_private_data as soon as a privcmd VMA is
-duplicated (also covering copy_vma() vma_link() failures and short
-move_page_tables() rollbacks that close new_vma without calling
-.mremap), and add .mremap returning -EINVAL so mremap() rolls back the
-moved page-table entries and leaves the original VMA intact.
+If XENMEM_acquire_resource fails, the pages array stays attached to
+vma->vm_private_data, and a second IOCTL_PRIVCMD_MMAP_RESOURCE on the
+same VMA hits BUG_ON(vma->vm_private_data !=3D NULL) in
+alloc_empty_pages().
 
-Fixes: d71f513985c2 ("xen: privcmd: support autotranslated physmap guests."=
-)
-Fixes: 24daca4fc07f ("xen/privcmd: fix double free via VMA splitting")
+Return -EINVAL unless the VMA is still unpopulated, starts at
+kdata.addr and has exactly the number of pages kdata.num needs. Also
+bound kdata.num to INT_MAX, since alloc_empty_pages() and
+privcmd_close() count pages in an int. A pages array left behind by a
+failed hypercall is still released by privcmd_close() at munmap()
+time, as before, and with the size check it now matches the VMA.
+
+This is the same class of bug as XSA-487 (24daca4fc07f "xen/privcmd:
+fix double free via VMA splitting"): root in a PVH or HVM guest
+corrupting kernel memory through privcmd.
+
+Fixes: 3ad0876554ca ("xen/privcmd: add IOCTL_PRIVCMD_MMAP_RESOURCE")
 ---
 No Signed-off-by: I post under a pseudonym, and the DCO asks for a
 known identity. If the change looks right, could a maintainer take it
 over and sign it off under their own name? The patch was written with
 AI assistance.
 
-security@xenproject.org is in Cc because this gets around the XSA-487
-fix: with 24daca4fc07f applied, root in a Linux PVH or HVM guest can
-still free the pages array of a live privcmd VMA and keep using it.
-XSA-487 treats that as a kernel lockdown (secure boot) bypass. Under
-lockdown privcmd stays usable with its fds limited to DOMID_IDLE (the
-"unrestricted" parameter is ignored), and that is enough to populate
-the array. I did not test with lockdown enabled and did not try to
-exploit the use-after-free beyond the crash below. PV domains are not
-affected, since privcmd_close() returns early there. That includes
-Qubes OS dom0 and its device-model stubdomains, which are PV.
+security@xenproject.org is in Cc because this is the same class as
+XSA-487: root in a Linux PVH or HVM guest corrupting kernel memory
+through privcmd, which XSA-487 treats as a kernel lockdown (secure
+boot) bypass. Under lockdown privcmd stays usable with its fds limited
+to DOMID_IDLE (the "unrestricted" parameter is ignored), and that is
+enough here: Xen fails the hypercall with -ESRCH, and the bad state is
+left behind anyway. I did not test with lockdown enabled and did not
+try to exploit the out-of-bounds read beyond the crash below. PV
+domains are not affected, since privcmd_close() returns early there.
+That includes Qubes OS dom0 and its device-model stubdomains, which
+are PV.
 
 Tested on bare-metal Qubes OS 4.3.2 (Xen 4.19.6, KSM off) in a Fedora
-44 PVH domU running torvalds/linux c7e6e95444f8 with and without this
-patch, booted with slub_debug=3DFZPU, as root. The reproducer restricts
-its fd to DOMID_IDLE with IOCTL_PRIVCMD_RESTRICT, the state a domU fd
-starts in when "unrestricted" is off (the test kernel itself was booted
-with xen_privcmd.unrestricted).
+44 PVH domU running torvalds/linux c7e6e95444f8, as root, booted with
+slub_debug=3DFZPU. The guest loaded xen-privcmd.ko built from
+drivers/xen/privcmd.c at c7e6e95444f8 with and without this patch,
+nothing else changed. The reproducer restricts its fd to DOMID_IDLE
+with IOCTL_PRIVCMD_RESTRICT, the state a domU fd starts in when
+"unrestricted" is off (the guest itself was booted with
+xen_privcmd.unrestricted and the module loaded with unrestricted=3D1).
 
-Unpatched (7.4.0-rc6-gxprivstock):
-  2-page privcmd VMA populated via IOCTL_PRIVCMD_MMAPBATCH_V2 (rc=3D0,
-  errs=3D[-3,-3]), moved with mremap(src, 8192, 8192, MREMAP_MAYMOVE |
-  MREMAP_FIXED, dst), which succeeds (moved=3D0x79cfa8dc2000). Then
-  munmap(moved, 8192) uses the freed pages array (verbatim dmesg):
-    [    9.937618] Oops: general protection fault, probably for non-canonic=
-al address 0x6b6b6b6b6b6b6b7b: 0000 [#1] SMP NOPTI
-    [    9.937662] RIP: 0010:xen_free_unpopulated_pages+0x47/0x80
-    [    9.937734] RDX: 6b6b6b6b6b6b6b6b RSI: ffff8880129ab998 RDI: 0000000=
-0000077bb
-    [    9.937835]  privcmd_close+0x6d/0x80 [xen_privcmd]
+Unpatched:
+1) 16-page privcmd VMA, IOCTL_PRIVCMD_MMAP_RESOURCE with num =3D 1 (and
+   with addr =3D vma + 4K) reaches Xen and returns -1 (ESRCH). munmap()
+   then walks 16 entries of the 1-entry pages array (verbatim dmesg):
+     [    7.162938] Oops: general protection fault, probably for non-canoni=
+cal address 0xccccccccccccccdc: 0000 [#1] SMP NOPTI
+     [    7.162985] RIP: 0010:xen_free_unpopulated_pages+0x47/0x80
+     [    7.163045] RDX: cccccccccccccccc RSI: ffff88800a16d948 RDI: 000000=
+00000077db
+     [    7.163145]  privcmd_close+0x6d/0x80 [xen_privcmd]
+2) 16-page privcmd VMA, IOCTL_PRIVCMD_MMAP_RESOURCE with num =3D 16
+   fails with -1 (ESRCH), and a second call on the same VMA hits the
+   BUG_ON (verbatim dmesg):
+     [    7.403696] kernel BUG at privcmd.c:462!
+     [    7.403737] RIP: 0010:alloc_empty_pages+0xbe/0xf0 [xen_privcmd]
+     [    7.403894]  privcmd_ioctl_mmap_resource.isra.0+0x351/0x420 [xen_pr=
+ivcmd]
 
-Patched (7.4.0-rc6-gxprivpatched):
-  The same mremap() fails with EINVAL, and munmap(src, 8192) returns 0
-  with no kernel warnings or Oopses.
+Patched:
+1) num =3D 1 and addr =3D vma + 4K both return -1 (EINVAL), and munmap()
+   returns 0.
+2) The first num =3D 16 call returns -1 (ESRCH), the second returns -1
+   (EINVAL), and munmap() returns 0. No kernel warnings, Oopses or
+   SLUB reports.
 
-Normal use on the patched PVH guest was unchanged: clean boot, qrexec
-calls as user and root work, and an application window shows up in
-dom0's GUI. drivers/xen/privcmd.o builds cleanly with W=3D1
-KCFLAGS=3D-Werror. The copy_vma() vma_link() failure and short
-move_page_tables() rollback paths that privcmd_vma_open() covers were
-checked by reading the code, not by fault injection. The patch applies
-cleanly to xen/tip linux-next and next-20261211.
+Well-formed requests (addr at the VMA start, num equal to the VMA
+size) still reach Xen and behave as before, as does the size query.
+All privcmd users in the guest (qubesdb, qrexec, the GUI agent and xl
+devd) ran on the patched module, and qrexec calls as user and root
+worked. drivers/xen/privcmd.o builds cleanly with W=3D1 KCFLAGS=3D-Werror.
+A successful XENMEM_acquire_resource mapping from a PVH or HVM tools
+domain was not run. libxenforeignmemory mmap()s exactly nr_frames
+pages and passes that address, so it should pass the new check. The
+patch applies cleanly to xen/tip for-linus-7.5 and linux-next.
+
+The xen_remap_vma_range() call further down still passes kdata.num <<
+PAGE_SHIFT, which looks too long for 64K-page arm64 guests. I left it
+alone because I can't test that here.
 
 Reproducer and full logs:
-https://github.com/faycalbaklouti/qubes-os-security-lab/blob/2d333738d40a08=
-48d1321829b8b495afc2b47cb9/proofs/linux__xen-privcmd__e2e-2026-12-12/README=
-.md
+https://github.com/faycalbaklouti/qubes-os-security-lab/blob/95f0da3146abfc=
+15c4bb5204d9c3c858b338644e/proofs/linux__xen-privcmd__mmap-resource-v2/READ=
+ME.md
 
- drivers/xen/privcmd.c | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ drivers/xen/privcmd.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/xen/privcmd.c b/drivers/xen/privcmd.c
-index 221b31611343..7e0c4e82d980 100644
+index 221b31611..b79430d2e 100644
 --- a/drivers/xen/privcmd.c
 +++ b/drivers/xen/privcmd.c
-@@ -1630,6 +1630,22 @@ static int privcmd_may_split(struct vm_area_struct *=
-area, unsigned long addr)
- =09return -EINVAL;
- }
+@@ -783,7 +783,9 @@ static long privcmd_ioctl_mmap_resource(struct file *fi=
+le,
+ =09mmap_write_lock(mm);
 =20
-+static void privcmd_vma_open(struct vm_area_struct *vma)
-+{
-+=09/*
-+=09 * Do not let a duplicated VMA inherit the source VMA's pages array:
-+=09 * copy_vma() error paths and short move_page_tables() rollbacks close
-+=09 * the copy via privcmd_close() without calling .mremap.
-+=09 */
-+=09vma->vm_private_data =3D NULL;
-+}
-+
-+static int privcmd_mremap(struct vm_area_struct *new_vma)
-+{
-+=09new_vma->vm_private_data =3D NULL;
-+=09return -EINVAL;
-+}
-+
- static vm_fault_t privcmd_fault(struct vm_fault *vmf)
- {
- =09printk(KERN_DEBUG "privcmd_fault: vma=3D%p %lx-%lx, pgoff=3D%lx, uv=3D%=
-p\n",
-@@ -1640,8 +1656,10 @@ static vm_fault_t privcmd_fault(struct vm_fault *vmf=
-)
- }
-=20
- static const struct vm_operations_struct privcmd_vm_ops =3D {
-+=09.open =3D privcmd_vma_open,
- =09.close =3D privcmd_close,
- =09.may_split =3D privcmd_may_split,
-+=09.mremap =3D privcmd_mremap,
- =09.fault =3D privcmd_fault
- };
-=20
+ =09vma =3D find_vma(mm, kdata.addr);
+-=09if (!vma || vma->vm_ops !=3D &privcmd_vm_ops) {
++=09if (!vma || vma->vm_ops !=3D &privcmd_vm_ops || vma->vm_private_data ||
++=09    kdata.addr !=3D vma->vm_start || kdata.num > INT_MAX ||
++=09    DIV_ROUND_UP_ULL(kdata.num, XEN_PFN_PER_PAGE) !=3D vma_pages(vma)) =
+{
+ =09=09rc =3D -EINVAL;
+ =09=09goto out;
+ =09}
 
 base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
 --=20
