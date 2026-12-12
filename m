@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.26
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797083087;
-	b=LJaxcRYCprOsCIMBZ7VXqb2tSm/DyqqSjjRkkkhpe7v7TxpWl9o1KtHLU86T97xROvjL
-	 pqoVMTCJGJyOLSZIcvDcGRB69OVUamY1hw5qpqvOzhtwqlElS9X2dHN6sUKY9VTORwkBX
-	 1hIK0a5UGDUc3ZFjxn/X7Xunfwmi4Oj9vlmnpV6E9iuDcXKwTRKqvhpoLZFJzFS364gyo
-	 EGY6H4M9j4wUf8o108AN73hiN690BPn/w/GpQQv7D7tj23SdVbC3e4oKYnvVLvVFaCVkP
-	 eB+vE0zpQgQWCUCjKOSI98kv9iluRcVf8TBQA45U/qx8IOZJvPu4rGi2lNX6KvU4knA==
+	t=1797083303;
+	b=oFbrGASZUmc/hcvtulWo30ESpk2qsucdTJY57AsoY6jVHFDxkTNCPUTAtzrSIyqvmoZz
+	 e5HDC6jq7bhDhnvrkgREqDv02hqMdIhgXJoTuTjw6sMBRDnsXJC0miU8BPd2lIBoYWv6P
+	 h9i5Pj/EiLoR1EmIFOMh2T+XHVUubdJvwFZD+BpJYF343rFf3eFN5QJmuFp24G1mZs9UX
+	 kjx8Hrt4fk+TXK10LdH1ocMUdrA1mZ2W254ECskD53idCadurqXurKNJynmEEKHxu87S/
+	 C8WAnjRs5oxmuFUol/KNebo8Mgv5GFTlKsDHXiAQVXNeMUuDcG4Bx41YUcUDy/hn12g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797083087;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797083303;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=LnyUsEstH69COpMSgExdlLVKQGlN5KVJ5OuK8C26oH0=;
-	b=rNaW2HD0XhEEdhh6wfBotvMQtgTt64cVY9hQf3aIe+h1YNwLyFaHP6PzO4WvzOTJr+Tg
-	 z5WLtj7QJyXQJCqpGydyIGfDHgDRz9lKXXBm+2mom4zIIyERCEL7R1NFqlKz80eieUUSo
-	 TlEAyhVF2SQMW+7D2HvSixcHK83dpjXc9x7XHtIIev7xcOKUZc2EYV4L1o9VXze9T/00s
-	 F54jQEws1Q0ztJ1TcMfSBDsofGc5zINiyvPGPBx5uf1zTsn3bPINeR+iga/P/Fph1DbUe
-	 eE5jf7zpVB6OWLCVt/Ruw7SdPpSVL6bmWa452sn9wG/Lv08rJYJgpJTtjQx+hPDz+dQ==
+	bh=QodLtvg0kmhtMGZhzDnOMsaDRtANwRWQdlBKkbV0Oas=;
+	b=jJZd/3kntas3yWp7FqEie18SO9OfDi8z2rdnmOcij5xMPFF4d2J3j+nMsv3ufQzjIehb
+	 gHrQZb/qdHOcJk4vBDV4j5iJTszE/hvBCbxKsG1FGiP7deWQTUTU6gTsuVt2VqF2cSilg
+	 o60/SWYm9VE+TMcvQYGtd32dmJn2Z1hLQ9/0oeoz0Loj/0qI6UT5labCef/sKG8C+UfTO
+	 Q+v/sw9yXtqrmtsmZr13XRs2xOs/IgmK0C+IVRmen8zGy54/UersgPJnZfMf6MEbxmI6e
+	 blXS1Fi6cP3SL0IhaHo+nroLiazYLHtTaUoEr/gy7p2pY8ycBE+WYrkpEIS1I7HFKIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=steDbtJ9;
-	arc=none smtp.remote-ip=91.218.175.8
-Received: from mta0.migadu.com (out-8.mta0.migadu.com [91.218.175.8])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RmEQ1nwE;
+	arc=none smtp.remote-ip=91.218.175.26
+Received: from mta0.migadu.com (out-26.mta0.migadu.com [91.218.175.26])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F64E606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 13:44:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F64E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C32606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 13:48:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8C32606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=steDbtJ9
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RmEQ1nwE
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=JGJ8oNHrXvgYLcEf3EdkXl0s/r4g8AtA9zjN8U3YYJk=;
+DKIM-Signature: a=rsa-sha256; bh=mJenmJkB2T6cX8ut8ym2dXpLpMpj5L7+93cQLVZNjBw=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797083084; v=1; x=1797687884;
- b=steDbtJ94We6W8zNGzJbI8O+FX5AvIw2dp6yZNHaOqwP9AQ0+I15LwOXPPp7FGvZSEb55pHJ
- DB3w5vhEFGUqW2PqxRkhr//HkCxXFQe0Q1oHEHsiRaPoPJ1avkXZO2lvm1gvDwXFD9F4uySJ5RG
- WGha39Ek3aL6fK7xQRHYCwFc=
+ t=1797083300; v=1; x=1797688100;
+ b=RmEQ1nwEdKXqLjOGl37t9sLbRDfsqFmxHX3zLTi7DRGgeQgI8jiZfLeJPaH3yujRlfDX+JbO
+ 0FvBY+KyGruyQsLem9Z9p2QgjZFiFxo74hwpTO+YyYQTNao0OYG6c5sID4A6THg1/kV/7sS1zA5
+ rKvaoKarhcQaJwxd+ztaFA3g=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ec8c3f00df7a4cc7;
-	Sat, 12 Dec 2026 13:44:44 +0000
-X-Mizu-Trace-ID: ec8c3f00df7a4cc7
+Received: by smtp.migadu.com with ESMTPS id e1a4ebcd2cfcae43;
+	Sat, 12 Dec 2026 13:48:20 +0000
+X-Mizu-Trace-ID: e1a4ebcd2cfcae43
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <3d93b2ba-86bf-44d4-9007-ed4123bca5f1@linux.dev>
-Date: Sat, 12 Dec 2026 14:44:40 +0100
+Message-ID: <bd2462d4-d367-41af-af50-dfb3e3164fff@linux.dev>
+Date: Sat, 12 Dec 2026 14:48:20 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,20 +59,20 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] HID: asus: Support I2C APMD0001 airplane mode LED
+Subject: Re: [PATCH v2] HID: asus: Support I2C APMD0001 airplane mode LED
 To: Abdullah Aamir <abu378072@gmail.com>, Jiri Kosina <jikos@kernel.org>,
  Benjamin Tissoires <bentiss@kernel.org>
 Cc: "Luke D . Jones" <luke@ljones.dev>, linux-input@vger.kernel.org,
  linux-kernel@vger.kernel.org
-References: <20261212022019.54608-1-abu378072@gmail.com>
+References: <20261212030549.62907-1-abu378072@gmail.com>
 Content-Language: en-US
 From: Denis Benato <denis.benato@linux.dev>
-In-Reply-To: <20261212022019.54608-1-abu378072@gmail.com>
+In-Reply-To: <20261212030549.62907-1-abu378072@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 
-On 12/12/26 03:20, Abdullah Aamir wrote:
+On 12/12/26 04:05, Abdullah Aamir wrote:
 > Some ASUS laptops such as the ExpertBook P5440FA expose an I2C-HID
 > wireless radio control device (APMD0001:00, 0B05:0220) whose 35-byte
 > report descriptor defines a Generic Desktop / Wireless Radio Controls
@@ -101,6 +101,10 @@ On 12/12/26 03:20, Abdullah Aamir wrote:
 >   handling remains functional.
 > - Keep the existing KEY_RFKILL input handling and device name intact
 >   (do not rename it to "Asus Keyboard").
+> - Suspend the LED in asus_suspend() if not already LED_SUSPENDED so
+>   parent i2c-hid removal turns the LED off before I2C_HID_PWR_SLEEP
+>   instead of issuing a SET_REPORT after sleep during
+>   led_classdev_unregister().
 > - Unregister the LED before hid_hw_stop() on remove and probe error.
 >
 > Tested on ASUS ExpertBook P5440FA (BIOS P5440FA.317): bound hid-asus
@@ -110,20 +114,26 @@ On 12/12/26 03:20, Abdullah Aamir wrote:
 > capability, and clean driver unbind (backported to running 7.3 kernel;
 > compile-tested against hid/for-next).
 
-Hi!
+I noticed I reviewed v1 while you sent out v2... Generally you want
+to wait at least a day or two (or for a review) before putting out a
+new revision.
 
-Same as the other patch: I can't understand how to apply it:
-please rebase on top of review-for-ilpo and make this part of
-a patchset.
+Feel free to make a v3 now that I have taken a look at both.
 
 > Signed-off-by: Abdullah Aamir <abu378072@gmail.com>
 > ---
->  drivers/hid/hid-asus.c | 94 ++++++++++++++++++++++++++++++++++++++++--
->  drivers/hid/hid-ids.h  |  1 +
->  2 files changed, 92 insertions(+), 3 deletions(-)
+> Changes in v2:
+> - Add asus_suspend() calling led_classdev_suspend() on rfkill_led when
+>   LED_SUSPENDED is not already set, preventing a post-sleep SET_REPORT
+>   during led_classdev_unregister() when parent i2c-hid is removed.
+> - Link to v1: https://lore.kernel.org/linux-input/20261212022019.54608-1-abu378072@gmail.com/
+>
+>  drivers/hid/hid-asus.c | 107 +++++++++++++++++++++++++++++++++++++++--
+>  drivers/hid/hid-ids.h  |   1 +
+>  2 files changed, 105 insertions(+), 3 deletions(-)
 >
 > diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-> index e41874df5..8d0bd7ed4 100644
+> index e41874df5..cd1140cd5 100644
 > --- a/drivers/hid/hid-asus.c
 > +++ b/drivers/hid/hid-asus.c
 > @@ -45,6 +45,8 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
@@ -186,9 +196,6 @@ a patchset.
 > +				ret);
 > +		return ret;
 > +	}
-
-I would have used else if here and spared a line.
-
 > +	if (ret != sizeof(buf)) {
 > +		hid_err(led->hdev,
 > +			"Unexpected partial transfer for rfkill led: %d\n", ret);
@@ -201,7 +208,7 @@ I would have used else if here and spared a line.
 >  static int asus_input_configured(struct hid_device *hdev, struct hid_input *hi)
 >  {
 >  	struct input_dev *input = hi->input;
-> @@ -1557,6 +1594,38 @@ asus_xgm_init_err:
+> @@ -1557,6 +1594,50 @@ asus_xgm_init_err:
 >  	return ret;
 >  }
 >  
@@ -237,10 +244,22 @@ I would have used else if here and spared a line.
 > +	return 0;
 > +}
 > +
+> +static int __maybe_unused asus_suspend(struct hid_device *hdev,
+> +				       pm_message_t message)
+> +{
+> +	struct asus_drvdata *drvdata = hid_get_drvdata(hdev);
+> +
+> +	if (drvdata->rfkill_led &&
+> +	    !(drvdata->rfkill_led->cdev.flags & LED_SUSPENDED))
+> +		led_classdev_suspend(&drvdata->rfkill_led->cdev);
+> +
+> +	return 0;
+> +}
+> +
 >  static int __maybe_unused asus_resume(struct hid_device *hdev)
 >  {
 >  	struct asus_drvdata *drvdata = hid_get_drvdata(hdev);
-> @@ -1715,6 +1784,14 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
+> @@ -1715,6 +1796,14 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
 >  		}
 >  	}
 >  
@@ -250,15 +269,12 @@ I would have used else if here and spared a line.
 > +		if (ret)
 > +			hid_warn(hdev, "Failed to initialize rfkill led: %d\n",
 > +				 ret);
-
-I would have put ret in the same line: I don't see issues doing that.
-
 > +	}
 > +
 >  	/* Laptops keyboard backlight is always at 0x5a */
 >  	if (is_vendor && (drvdata->quirks & QUIRK_USE_KBD_BACKLIGHT) &&
 >  	    (asus_has_report_id(hdev, FEATURE_KBD_REPORT_ID)) &&
-> @@ -1722,10 +1799,13 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
+> @@ -1722,10 +1811,13 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
 >  		hid_warn(hdev, "Failed to initialize backlight.\n");
 >  
 >  	/*
@@ -271,14 +287,11 @@ I would have put ret in the same line: I don't see issues doing that.
 > -	if (drvdata->quirks & (QUIRK_ROG_NKEY_KEYBOARD | QUIRK_ZENBOOK_DUO_KEYBOARD))
 > +	if (drvdata->quirks & (QUIRK_ROG_NKEY_KEYBOARD |
 > +			       QUIRK_ZENBOOK_DUO_KEYBOARD |
-
-Why splitting a line that was perfectly fine?
-
 > +			       QUIRK_RFKILL_LED))
 >  		return 0;
 >  
 >  	/*
-> @@ -1755,6 +1835,9 @@ err_stop_hw:
+> @@ -1755,6 +1847,9 @@ err_stop_hw:
 >  	if (drvdata->xgm_led)
 >  		devm_led_classdev_unregister(&hdev->dev, &drvdata->xgm_led->cdev);
 >  
@@ -288,7 +301,7 @@ Why splitting a line that was perfectly fine?
 >  	asus_worker_stop(drvdata->worker);
 >  	hid_hw_stop(hdev);
 >  	return ret;
-> @@ -1770,6 +1853,9 @@ static void asus_remove(struct hid_device *hdev)
+> @@ -1770,6 +1865,9 @@ static void asus_remove(struct hid_device *hdev)
 >  	if (drvdata->xgm_led)
 >  		devm_led_classdev_unregister(&hdev->dev, &drvdata->xgm_led->cdev);
 >  
@@ -298,7 +311,7 @@ Why splitting a line that was perfectly fine?
 >  	asus_worker_stop(drvdata->worker);
 >  	hid_hw_stop(hdev);
 >  }
-> @@ -1909,6 +1995,8 @@ static const struct hid_device_id asus_devices[] = {
+> @@ -1909,6 +2007,8 @@ static const struct hid_device_id asus_devices[] = {
 >  	  I2C_KEYBOARD_QUIRKS | QUIRK_FILTER_CAMERA_COMPANION },
 >  	{ HID_I2C_DEVICE(USB_VENDOR_ID_ASUSTEK,
 >  		USB_DEVICE_ID_ASUSTEK_I2C_TOUCHPAD), I2C_TOUCHPAD_QUIRKS },
@@ -307,6 +320,14 @@ Why splitting a line that was perfectly fine?
 >  	{ HID_USB_DEVICE(USB_VENDOR_ID_ASUSTEK,
 >  		USB_DEVICE_ID_ASUSTEK_ROG_KEYBOARD1), QUIRK_USE_KBD_BACKLIGHT },
 >  	{ HID_USB_DEVICE(USB_VENDOR_ID_ASUSTEK,
+> @@ -2008,6 +2108,7 @@ static struct hid_driver asus_driver = {
+>  	.remove			= asus_remove,
+>  	.input_mapping          = asus_input_mapping,
+>  	.input_configured       = asus_input_configured,
+> +	.suspend		= pm_ptr(asus_suspend),
+>  	.reset_resume           = pm_ptr(asus_reset_resume),
+>  	.resume			= pm_ptr(asus_resume),
+>  	.event			= asus_event,
 > diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
 > index f84166707..07180044f 100644
 > --- a/drivers/hid/hid-ids.h
