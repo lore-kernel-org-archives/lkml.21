@@ -1,63 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797059167;
-	b=vx4zGcKGq8GlbjnI2TwPbAl7OWf4FUTTfltJxMh2HEyiPPfRpsMoEW5lPVcIoBXT8lWS
-	 WCP5JtCdfE7fQRa+afhhEyGaTX2yqJv7KEtu2Bcgc1SZMw5un1UXy7dlx6S32WCBNwMN/
-	 lC6YXACwnZsEvEjcAlWqHa7I4mWjl7QlZ2y+01mFrPeZuzk5d7717PbHYW0P3B2QlTiRr
-	 KGiffz2BdRvRLf2b2XumsH1vgbhvLAnSEyLIuJI2eMrky+ymwoJJEbG86eq34F2I5ppGq
-	 ITPUHjhtQIgGiXZ30Y/3EG2f1yRHmD6AiDn5up3SPAzhf7F0ZkFtVlba346SCc5kVkQ==
+	t=1797059186;
+	b=wAn5GrT7+naH8cwKWbdrKKjQsZ8IJUwtmRN0YGBEAn11+4zeACQ7FWP8ibzzl0adZzNB
+	 HVJ57kvdWtbXiViGr9AuJhEoP4dpNCOPlpKpAeXQ7+qgcAzu7AvAT4wVPLn2DOagpBbhi
+	 7zwPpzpVETqL9q2VTUiOiojI6XOO0LPFhP/+4wTNr1OB7fgj9byVkSPMnhM8M2pVWHJH1
+	 6frGeS57F6Hb7FV9YFFOQXcNPho/6PWaS6HooSYzusIk1oF+ebJmsJztMh3cvj9Gl3w9U
+	 5vrUfl9SqZZVlB759By0peZCw78qZVEHvysbHOyk8FOWdrTfHWUSU0wIixpaCWCRXNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797059167;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797059186;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=W2VZnmecB52FBXuUaCVNC7os4WlZ0sZnSafqls8g2fc=;
-	b=RzvkJkzauEc+uOMRdmguj0LxsEPatNUcdAf8ZWBT2dyREtlW+ILKrqe5DERVqFwYTJ2e
-	 Vrnh7jdnhPG2kpzMG1YCXFzhcO7WWL8c0spNtFKCA+iTDGvC7PnYVAFTp3oev2gGYU4GM
-	 hLfLiahYEWVR2eefKhwgGDujUGYoEGOkmoDA8TSjv/RZQVtxuUYtb4+FM68h9ypKkMAXp
-	 /Zx5/ex1u6hU6K0W5qiUsCHYnB92CNd2OQEp9JlCIEjfNBTpV46cMsg88x3tQV35dYpWd
-	 IC9/J9PP8BXSo7HYatR//ahB9auPulCwoIQGFniPRn/2Hj7sY5HggRs+mzZ8PeLwCVg==
+	bh=l+Ndv77ltngFx0c+vAyXMG0HHt/c6gTHAG5Ta0JIdQc=;
+	b=a6DXML6HAgFmbs1OsfZn4ng00G2WEA/gN881Dd+svMRV+Bhbb/GPeJqQADZ4A55mpoOS
+	 SzYb8aYBxRSzwexhqi6JmjQ2DwPrH+pgVcYLtbnD7IGqbnjl6B+RlRzyYVMnr+dyrqdVz
+	 EfNr/P5f52O6XhbRbMGX5jJ3jtRcSbSqrgn4tPbIDLFHr2n/Y7us8x6kw+iU7uYWBGGK4
+	 mz5do/6GkpWBL3Z9qAyUQqcpNEixH5ybZAEX++oAVBgcTE2do3/K4NcAyPu8UWaXrOpAT
+	 mYPwRAb279VJw0eqJjjh3C6mNvmnd926k2A3g4GS30VFB4l7OuDzGpUriczcGgJC9aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OGhuP0LD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=efBi6CU9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B64F1606A334;
-	Sat, 12 Dec 2026 07:06:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FBCF606A31A;
+	Sat, 12 Dec 2026 07:06:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OGhuP0LD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF8C91F01566;
-	Sat, 12 Dec 2026 07:06:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=efBi6CU9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF17F1F00936;
+	Sat, 12 Dec 2026 07:06:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797059167;
-	bh=W2VZnmecB52FBXuUaCVNC7os4WlZ0sZnSafqls8g2fc=;
+	s=korg; t=1797059186;
+	bh=l+Ndv77ltngFx0c+vAyXMG0HHt/c6gTHAG5Ta0JIdQc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OGhuP0LDEVf/bZoHvGKrkvsKQJbWvab85WQM6Kwdtaxe/SvlLR3Y8SbBssCO4Hm3/
-	 PxbJKnIS0p1Zk0fh/ua6Z3yphRAeGvCq/Z4vv8y1ZPX3Rr2GRUuNrqOB5FuIdB9eTE
-	 4EMXvTCf/wgEpA0RDll8a3W/7pYSmVL/jHbOz1yc=
-Date: Sat, 12 Dec 2026 07:44:29 +0100
+	b=efBi6CU9P6Vp7uCfg9RDyAF7Qzz06B1MlXtmZk/dvW2cNcjC3WfMFnR7cd7BpXPnZ
+	 DMyRmnDquG01KaeE+irXJmJ7detQ3iPqgLX9SosZH5OYdbuudIOQu0ro9OKzzV5wbS
+	 +TXAryHJKB+MZ2mtY4ih1bgeQ0SZ6ssOJyt8iZhQ=
+Date: Sat, 12 Dec 2026 07:55:18 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Alice Ryhl <aliceryhl@google.com>
-Cc: Carlos Llamas <cmllamas@google.com>, Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	linux-mm@kvack.org, rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] rust_binder: charge allocated pages to memcg
-Message-ID: <2026121206-helmet-uncrushed-fb78@gregkh>
-References: <20261016-binder-memcg-v1-0-d659b8ae088b@google.com>
+To: "Usyskin, Alexander" <alexander.usyskin@intel.com>
+Cc: Joe Finzel <joe@sudmix.de>, Arnd Bergmann <arnd@arndb.de>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"Adin, Menachem" <menachem.adin@intel.com>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: Re: [PATCH char-misc v2] mei: me: Revert "mei: me: add adler lake
+ point LP DID"
+Message-ID: <2026121207-skype-handset-64b3@gregkh>
+References: <20261011-remove_adl_lp-v2-1-3da6f6f671e6@intel.com>
+ <c66f4c14-ff30-418c-b8d3-537d505d9839@sudmix.de>
+ <2026120502-nativity-sensation-5e41@gregkh>
+ <DM3PPF2B3CC4BE4ED3841A0B1F8BC32590BED482@DM3PPF2B3CC4BE4.namprd11.prod.outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,24 +61,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261016-binder-memcg-v1-0-d659b8ae088b@google.com>
+In-Reply-To: <DM3PPF2B3CC4BE4ED3841A0B1F8BC32590BED482@DM3PPF2B3CC4BE4.namprd11.prod.outlook.com>
 
-On Fri, Oct 16, 2026 at 01:30:15PM +0000, Alice Ryhl wrote:
-> Pages allocated by the Rust Binder driver and mapped into a process's
-> VMA are currently not accounted to any memory cgroup. Add
-> `Page::alloc_page_memcg()` (using `put_page()` on drop so folios are
-> uncharged when freed), and use it to charge newly allocated binder pages
-> to the target process's `mm_struct`.
+On Sun, Dec 06, 2026 at 09:40:31AM +0000, Usyskin, Alexander wrote:
+> > Subject: Re: [PATCH char-misc v2] mei: me: Revert "mei: me: add adler lake
+> > point LP DID"
+> > 
+> > On Sat, Dec 05, 2026 at 12:42:05PM +0100, Joe Finzel wrote:
+> > > Hi Alexander, Greg,
+> > >
+> > > gentle ping: I can't find this revert in char-misc or mainline yet
+> > > (checked today). Is anything still missing for it?
+> > 
+> > I see no context here to know what you are referring to, sorry...
 > 
-> Signed-off-by: Alice Ryhl <aliceryhl@google.com>
-> ---
-> Alice Ryhl (2):
->       rust: page: add Page::alloc_page_memcg()
->       rust_binder: charge allocated pages to memcg
+> There is a patch "[PATCH char-misc v2] mei: me: Revert "mei: me: add adler lake point LP DID""
+> waiting for inclusion in char-misc.
+> If this patch is not in your char-misc/char-misc-next queue that means that I somehow
+> mismanaged my b4 setup for sending patches for upstream.
+> 
+> Is this patch in one of your queues or I should fix my b4 and resend?
 
-What's the status of this, can I take it through the char-misc tree, or
-does it go through some other way?
-
-thanks,
-
-greg k-h
+Please resend, I don't see it anywhere, is it on lore?
