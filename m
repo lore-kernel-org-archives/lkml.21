@@ -1,75 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797033802;
-	b=CfXQXFsfp0nhWRMPLdYv40HTu0QhLGX09GE8wtywlMB5gH2z9/LzrB8LOcoJwiVHqLZp
-	 j/mTpqch1AZy+xS2WSYhwgLXg54dNWPuCGfwXzJOpcoDtBDrRsj4s4kgszBkXTWwR5G+p
-	 BXHsbi7/8UnP2XbTaNGEez0Myf5/DokdmyR1t70vfZDm/1LupQhCmOz9CfhfMpaTEfNoq
-	 V26YIanev26omM6ukInpRb61lqSNqDiAIPczJwl5sl1N46XNj0BZH9iWXujU0mTKrWQu4
-	 HGxq1pH20wbh1hJ5PwuRYcm6UwEfy8fUwNG0hCTXQ5ql8ZwsLVZiwWR+1681AfxpUMw==
+	t=1797033851;
+	b=I4SaVUeUN8zeFWYCPd4ywqp7a/Rmn5aFQYdxc5TL+BCOSSyKo9yde+anSMdbsJuUlWJD
+	 O7tP14e9rKGEI5kd41Yhex15Ibf+XyPBBa6h3rdTXsOE6soiM5jQiYQQq7pxvM8h299kV
+	 4f2MgCSnPOdYiAKb0BFhlXmJTAaIjpbOaCelgdrOIjGjuZ0OyFmVbGXwWoQu1HlaBv/DN
+	 UeLlnDlV70r61CM9vxcUAdq8D0R+2X7L3mFOeqlMsGxtkJluaUQcuaxMpG/zkLmpVxnSg
+	 GiGgO4e/Vv6quyFFasRRUMyGpYlJyjCEmh5NvLf6TZdJxQewq2ohbEc3EGRZAg5V/LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797033802;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797033851;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=lgyPh5/hYPH4AoGy/BVP8hs0UC0PLAjzlB0HJz3rKzU=;
-	b=jxPqrrxWgRhlyNRYExItdrok8UAxaVfzyoJowjJKvoUnuDt2PjlHEQuGxzLRglbVTwIp
-	 SLSYamTgr0mDWI0hxCxxYS3PQnPP4NsrS937GqesytsxZRGshxBR0DNj1vl/UYzS47Vyd
-	 Dfc5qjNx7iy68pYwXZGUFLXqyzs1zGPlBrJKBgoupViGFvYKx79t2eVWzf66eVNkxO5yc
-	 Q9uOp8jd3DBfY5En2AClu/5ViHEyLLEKh8v8o5QYF/wTA6c6U3Oi9KGFqdNMalbVKbze3
-	 mNXVcd/vc5qWz+wDWugsNeyCiTRXu8V9omGTsU2fCGsNB498NdHUorlzM1VNVjLte5g==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=gP0wIB3tPwo9B/LwD0MaU3TpCmo85J5ISqx38hgwlPE=;
+	b=KDdn0BAd16VSrq5FeWr4J1wXnzrjMZJu2qwT/pK5KZDnrLC3pguougUXA8b08jFodU9G
+	 0YwdPyZ1mMjur1QznmU/ri6k3gm0VKmcThi3+XSr7dlEHKh4RcsqpWTDITp71ygJkKeZ8
+	 qHGI6LuMrEMOj6CjmbgM4dzF3SePQzx9YU3ATAXkOkHt22PNJ7Wswzzvg790tA166gwil
+	 bcAVa44TeMeyxZMjLNgjfg7pxZ2L0971wQ0QSXCOSyTuOFYKcIXxkD//I6AJ8h0DSlHVG
+	 +CpT6ofpQ8fkUxR2dsqb9Yjnvdq0W3Yq1IMCdGFYmLPOPzsD+B6RcYXhMKlRwb/Np2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Cob+J6y3;
-	arc=none smtp.remote-ip=209.85.216.69
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XgQ7Sn+S;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C814606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 00:03:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C814606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E0B8606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 00:04:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E0B8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Cob+J6y3
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b59530b9beso1200604a91.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:03:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XgQ7Sn+S
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e9316550d7so181767b3a.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:04:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797033801; x=1797638601; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lgyPh5/hYPH4AoGy/BVP8hs0UC0PLAjzlB0HJz3rKzU=;
-        b=Cob+J6y3U13CNiW+uSPIdHGsoTi0YowWgHx4IG1wLgDcR8qBAOHtPCBIaeQoDMV9YY
-         MMCh9vcN2p/vlkY/xzcuxNzQGqTzkxxt1KFLBNp0zhUHheNn2IDi4bWhZK9yeVIg8ZMt
-         Tzz5ARV2PugAWGSelpUHBOe60svNmdu5+CiO1FG2nXcw35bjXSXjms2ytVw8Fqm4bHgE
-         WuI8qB3MY1Y6dwBCvNRfXOVG+5KZh84mosfzn+4XSx1O/uOSpXXvtmWAcmRfYCeJm0PO
-         n+epB54dP82aXRWXGaNf3ddhDQ5UjpLqBJTbeKuVxRmm5GMnzfYnC3Taq8j3/whDdLAt
-         HYhQ==
+        d=gmail.com; s=20260707; t=1797033850; x=1797638650; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gP0wIB3tPwo9B/LwD0MaU3TpCmo85J5ISqx38hgwlPE=;
+        b=XgQ7Sn+SQ9cPKrjd7sbo4b149vCtzMROYYKI9YGObwbqXpGCYdpxInpdjtollnm+FN
+         aFoIMCQkUYwFuSoWhHzX8lMoWEplKU7pLzuPCVDwtKf6WmVmLcFNruy0o7+RCTpINKoZ
+         7wqQvyceCUSfY4fCarF93otA9yGXB0CgUJkFZzvYaUzoMbTx0NjFWs3gSpb1KJuprGDC
+         9cHvCvOpAxN0Xh9JJQ813pQ3wSIM7rXdpb9yVC1G+n3Grq7Y2UFmWm6I4JhmwtUP1WhV
+         bvTnkFQ1rtd52u9wqV9dQcYXYgcGtqFai8NejcV/D/z0/XMxn3ZEY3i/9M1S38wJI49k
+         mcmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797033801; x=1797638601;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797033850; x=1797638650;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lgyPh5/hYPH4AoGy/BVP8hs0UC0PLAjzlB0HJz3rKzU=;
-        b=kmy+uw3c8RKc9GRaSEThyOSZYPrlgC1nQDg8R/v4De9ZHKtgDKNosOUY3TMCMhn8PP
-         zuiyIwHdaukCsgnWdLJb4Hf2J+5jmE74TwGzzMDjQlHo0B01X5gsgRdaJyeFR5ifVWgU
-         TYaaK+GLpcQdNqXDTR56NuinHIt5oo1UwyvgPIY/BCIHQQ2qOBoN0y6K4u2JXP2/bJsd
-         /AfOyKvnqi3eZWq1LQCJlQ9ul+0YebXQC2+HLW69UxA8mJ60K4lqqih3G61yrzwD6V0O
-         59l4sfSy2VJb6RaZQYrzMtccE0QZCmmKuDQUNSQd+IqvZMHWXoRPECvEmr2/zXQtJ+wY
-         KYzA==
-X-Forwarded-Encrypted: i=1; AL+hErGFx/yvwFl3F9GIWC4jyRLQxfdnXfTPSxijXsyWDbmaMYoG2ny7vLbYnRk0CzgsXQjyoi+vQy0xAnqjsTc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHmBud5da+DD/Rj7OoM7kAT6h8i7t1Flmk0adm5sYK+9pgUDeGJ
-	xPz20dvuB3l02gMBsbn5ouguzjk5IQzh0cTBMdTLXqNz7/iRDg+ZdDjp1M4jKuHR7PFGuYj/iPb
-	gvbMM6OxNdSEMsnJpueNuw4XNoNCWo4H4pw==
-X-Received: from pjhu34.prod.google.com ([2002:a17:90a:51a5:b0:3b8:6470:87fa])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:35c5:b0:3ab:e588:c275 with SMTP id 98e67ed59e1d1-3b8ba7e88d6mr3571661a91.20.1797033801197;
- Fri, 11 Dec 2026 16:03:21 -0800 (PST)
-Date: Sat, 12 Dec 2026 00:03:20 +0000
-In-Reply-To: <20261111-erst_missing_id-v1-1-ac12ba315d3e@debian.org>
+        bh=gP0wIB3tPwo9B/LwD0MaU3TpCmo85J5ISqx38hgwlPE=;
+        b=d1CU17IahbrbOCN/UHfWrHRcSQ3TTaAZpNECvLq87Ihui5LM/UCe63sCLsYtPtNc9g
+         XPrK9Rl4YjldDewnZ9Z/A8pwQzKZr1HXCgj+hXgvQXVgRhqstCwU1KHNP+k97BwXI5mB
+         lJjSQ0nSaj8ASw3xtx92WoM2ngQ1zpQTaeFTFjPjI9JQu25JCQXi3vSK79dNq7GzIb25
+         Tv3mh3EUeYyuw1G0RN3Q6iCIs3azXvoNpfeMt0rTqD/8B3qzR3JXIoTFvSmaC/hLgja2
+         Y82wBxK4UK2a41VSwSOaVBdsSQ8xJ84+fmbzF01ohkBcBtO1/6nXWkJgtVZPJzeIAcGD
+         DZmw==
+X-Forwarded-Encrypted: i=1; AL+hErF+Xn3tgy0IyVzZ82FUqFm7u3i2dpv0jRDEN0KA+PqDt06j73VNX9PkxhvB4lexVx94GhoiwSim1F6Ghs0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHdSNjoxxFX7HbqbSaRx/dwTFJw/iRbTcj6zJ2bRKd4gOL47x/n
+	jziC7DSiujYcxY3Sb7MkRQ92dDNc+DuLnbJc1oQNG/O+5RxXTqPNMAwB
+X-Gm-Gg: AZFdTZfksB36AMGiseRXcuToDUGzLAq5kCh5XdcEfyFlO+UUsjDrCOC+WiRgdw12Zpz
+	+gWopklGn3XIbordGff2R6/pNmriU5qIHuAG2RVdalqS53V0vf5jGujLIK9S3VSZDG3qXCP4y1D
+	TY1CfTs+sTPll3Zlbdseq9m4ot2Wk6ivgjtCPKi64szbbfp8MvvH2cV0Z7k9dUFuu4RwAr8izx8
+	81tpsCCiP2mAR+m4SPLqY2gx/gOhbgsNVuBYE9uUacpgDfb4L/eQcBUr+LdnTFz7qGDDfwIoQ8s
+	edvqSR3+1ccZEqc7dwQla78lR343POGsFMeP26wCUiMr7FIZj6LeFKdp0/LQ6IQNSz1wAZDkIlX
+	4Vk5+MPjK0blrl3jwmzNuHbR4uxct1LIvzqEiUw2jUKbXYjdU3gh3bL7ZLS3VyW+/58t18qqEAB
+	XimCpf0PRziYWWXgxjUrAIA5XAwYo+Y1CjS9D3n/hPLWs9OQv0dhykDP92WkfLy3gIARR1Cn3e3
+	l54zJnMWAbQPtK9507+F/J92fdJvF7AnEJCQLzAbDowEg4UVDzkHEwbQKdkupqywts3Slmjkr8E
+	ZgY1mqJxrxAR6vLZf2i9o2iyFj+ArFiLXA==
+X-Received: by 2002:a05:6a00:1896:b0:89e:9c7e:fd56 with SMTP id d2e1a72fcca58-8e7c4e72409mr4393680b3a.33.1797033849717;
+        Fri, 11 Dec 2026 16:04:09 -0800 (PST)
+Received: from [192.168.100.6] ([121.144.254.242])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f2a35b3esm2686825b3a.55.2026.12.11.16.04.06
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 16:04:09 -0800 (PST)
+Message-ID: <51c02ee9-e5b4-4379-8318-ba2f07a273ed@gmail.com>
+Date: Sat, 12 Dec 2026 09:04:05 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,37 +89,72 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261111-erst_missing_id-v1-1-ac12ba315d3e@debian.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261212000320.1071426-1-rathodpriyank@google.com>
-Subject: Re: [PATCH] ACPI: APEI: Fix ERST record walk looping on a missing record
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Breno Leitao <leitao@debian.org>
-Cc: Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>, 
-	"Guilherme G. Piccoli" <gpiccoli@igalia.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, Borislav Petkov <bp@alien8.de>, 
-	Hanjun Guo <guohanjun@huawei.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Shuai Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, 
-	Liu Xinpeng <liuxp11@chinatelecom.cn>, linux-acpi@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, kernel-team@meta.com
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.18 000/583] 6.18.68-rc2 review
+From: Joungmin Lee <leejm516@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261211105211.123655142@linuxfoundation.org>
+ <2ff44638-5d32-45d9-b981-cf9d2fac6197@gmail.com>
+Content-Language: en-US
+In-Reply-To: <2ff44638-5d32-45d9-b981-cf9d2fac6197@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hey Breno,
+On 12/12/26 08:56, Joungmin Lee wrote:
+> On 12/11/26 20:06, Greg Kroah-Hartman wrote:
+>> This is the start of the stable review cycle for the 6.18.68 release.
+>> There are 583 patches in this series, all will be posted as a response
+>> to this one.  If anyone has any issues with these being applied, please
+>> let me know.
+>>
+>> Responses should be made by Sun, 13 Dec 2026 10:51:03 +0000.
+>> Anything received after that time might be too late.
+>>
+>> The whole patch series can be found in one patch at:
+>> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.18.68-rc2.gz
+>> or in the git tree and branch at:
+>> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.18.y
+>> and the diffstat can be found below.
+>>
+>> thanks,
+>>
+>> greg k-h
+> 
+> 
+> Hi, Greg:
+> 
+> 6.18.68-rc2 successfully built and booted in my system without
+> notable dmesg regressions. However, an unexpected EFI stub warning 
+> appears from GRUB, which is not observed in 7.3.9-rc1.
+> 
+> EFI stub: WARNING: Failed to measure data for event 1: 0x000000000000000b
+> 
+> [    0.000000] Linux version 6.18.68-rc2-myllvm+ (user1@omv-zenbook) (OpenMandriva 23.1.7-1 clang version 23.1.7 (/builddir/build/BUILD/llvm-23.1.7-build/llvm-project-llvmorg-23.1.7/clang 38624ca5ce5105706a6c3f4a4ed39f29638117d8), OpenMandriva 23.1.7-1 LLD 23.1.7 (/builddir/build/BUILD/llvm-23.1.7-build/llvm-project-llvmorg-23.1.7/llvm 38624ca5ce5105706a6c3f4a4ed39f29638117d8)) #1 SMP PREEMPT_DYNAMIC Sat Dec 12 01:46:13 KST 2026
+> [    0.000000] Command line: BOOT_IMAGE=/vmlinuz-6.18.68-rc2-myllvm+ root=UUID=52b2b584-3bd2-46a3-8459-cb0cec71ef2c ro quiet splash logo.nologo audit=0 rd.timeout=120 dm_mod.use_blk_mq=1 rd.systemd.show_status=0 systemd.show_status=0
+> 
+> Distribution: OpenMandriva Lx (Cooker)
+> Architecture: x86_64 (ASUS Zenbook UM3504DA)
+> CPU: AMD Ryzen 7 7735U
+> iGPU: AMD Radeon 680M
+> 
+> Tested-by: Joungmin Lee <leejm516@gmail.com>
+> 
+> Best,
+> Joungmin
 
-On Wed, 11 Nov 2026 07:50:01 -0800, Breno Leitao wrote:
-> Remember the last missing record ID in erst_record_id_cache.missing_id
-> when erst_clear_cache() is called on a failed read, and skip it in
 
-Nice catch -- breaking that infinite walk against buggy firmware is
-super useful. One catch with keeping only a single `missing_id` is that
-if firmware exposes two bad/missing IDs, `erst_clear_cache()` overwrites
-the first one so they ping-pong until the cache hits 1024 entries; it
-also stays sticky while `/dev/erst_dbg` holds refcount > 0 or across
-standalone `erst_read_record()` calls, which could hide a reused ID.
+Ah, this warning is found to be due to the excess number 
+of kernel images on my system, not due to the kernel itself.
 
-Tracking cleared IDs in the cache (or keeping them marked until
-refcount drops to 0) would cover multi-record firmware bugs cleanly too.
+Please disregard my message, thanks!
 
-Thanks,
-Priyank
+Best,
+Joungmin
