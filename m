@@ -1,106 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797071051;
-	b=D9U8XZIxtXuaKDc2cC4eaNsryJexoHYhud1lThBd3tx5NhLVvwqilalZlwULpuqJ6cQE
-	 LHg+n2lmpxk+QywWR2s+nsu3GY2togmae9zM4lmUKuI14SQjrE6+dXS/FSpc1CrxBl9zK
-	 bIcu0Mcut2N5Z00JDsWtCyne6tf+d73KFAbuuU/LjZyDH7pADLRRRBfMktWIPUakHPhdw
-	 QglWuH1f59b8xfC9r4uMvghsi11N35ImVR9VKQp+Aj93PTP6zjv3SFQvx6xLv5fm/pOAD
-	 Z2ruD7Du+4aLBPAvU9evuSigaeSdABVErtRHt+JlumgkuU20Tt8cbYPQcwiHEeH+lIw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797071051;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zvmYaL/6v6uoIUoFUPgcYuZAV6a/iy2+gdjsbrerPXY=;
-	b=vNYHUJ0OgOeje1A2DEPHqfSAgc6ld84KAkDJF2GBuQg88XNkzwUtIkjAMSlnBRHF0m9M
-	 +9SWqOvBri9gpH2eUWHV9ppeXdtLumR67b7p7oH07TLzjng0Ol4kpxhI7bsg8gK6QZYPq
-	 uDPcJ3WwGwu4XmNwP6z4nkzc2TvbiAEJA3vDEE9dR8/EJVLtErB9HMjHwrw2Fugvsv7xQ
-	 g2rY99j8xn/DEh4LNBVO2k6LTxWlW2VaBGNEJ/MPt4Lf5E3hkfSAe5dBJdHIfacwUYreF
-	 Fadvkk6zvJ4H2kTDo7Ys2E8/jzBAaNJkOChk466TcCAFwqqbVil1j4ISGxyigENx84A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bolyki.eu;
-	spf=pass smtp.mailfrom=bolyki.eu;
-	dkim=pass header.d=bolyki.eu header.i=@bolyki.eu header.a=rsa-sha256 header.s=google header.b=w4M574lo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
-Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.25
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797071058;
+	b=gVA45OFW7QGZeEqHX3Q6rADkkF6xKB/8lRnTa4gJVjozXb9jO+fcT4YX3FAHoWcDFDKE
+	 PP6JqwulYtl0eMGdNxn0UmbbA4Sp70jCBGYGw0FaEGOgPA5u9Of06v8VrdzHpbi8ZkFhD
+	 mq9PHJ2Dz8twYRIuH7zNS0lD4c0Ef4Qv7rNKkdqlOTSUw3Kub6PHo8x0zza7almjYlgz+
+	 ihmfrhScjfzBGXtCfbMsVWZAvVpzPDJUxLSE1MpYw6XmcgqgmMUZQ2yFmo+IduMm9NuUy
+	 ZQ+E13r5ApiqWWwib/4w2nTtvWS3bIzfGLihd+/oxmxVaXQt9lpaXHcvcmaxS9ePFZw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797071058;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=6jH7Ld+xOrh6g3mv1eiot/zDVDjjCkMpQFi2hcl2Xnc=;
+	b=XG2XzNQGWW0XgUcObrPAMvcu7uHIJhYyO0h1uBtoo6N6J5JWaajMwnlOe1r0jj1PvpLc
+	 gUzFXENDEYg3h6RpYruXcDDu9U3MtMoiBasvFVKmFZyH1jI7F436W4zx50KslFtUQ0ZLT
+	 tYoIybPiOI8shDGbmF0wJmNKm7UQrni8yj7oFKyfpd5ubO6je3Rn2jlgsmo6R/4xUxHqQ
+	 auppZdeH/1CUl7BeF8bVqHqnaisFacq9C3gwJXagQT2Vaq81OMHeNu+TJaejVkR9+vXUt
+	 Tlk5punb429yHK1x+Db9ccNBw42K+zDxyoNSYFyN/1XO7rGRYBKNgYhdm1jF61VuDSw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xSIvglz8;
+	arc=none smtp.remote-ip=91.218.175.25
+Received: from mta0.migadu.com (out-25.mta0.migadu.com [91.218.175.25])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 550C0606A682
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 10:24:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 550C0606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bolyki.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bolyki.eu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACC5C606A32E
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 10:24:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACC5C606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bolyki.eu header.i=@bolyki.eu header.a=rsa-sha256 header.s=google header.b=w4M574lo
-Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-67da564d9f2so2330279d50.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 02:24:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797071050; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GKi6fnZVDokUHi438Cxmn4FKQcBxjCLVA24pESx1oaiN7oUmlxVMQxsEvtDHOMDUNa
-         pifW4cUh7gBp3I6ua5ntUEC1aWCquXu6nA6gkTKDgoiQFLc/F24YaSJZmbsdB/5FLsfE
-         VmiAgeZIJCVJSIHpGDiC/sBZMsvUFQA9Q4lPjzd1FKx6jwyCWV3N4nHNvKDrFukdRrsD
-         IIGsBBMvbmycJLCRn7ZKGxS6XF2i6+iMZCbtEaI7IjPA5LVHsD4SNORcO0winD2KzlCE
-         H6nxH5vyvrJW/AKv0purNyZCDAOoGHSTxnDWAqMGatzELFxuVC0aq48/9hoXuItArmKZ
-         +tkA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date
-         :mime-version:references:in-reply-to:from:dkim-signature;
-        bh=zvmYaL/6v6uoIUoFUPgcYuZAV6a/iy2+gdjsbrerPXY=;
-        fh=HmRw76EPBYkk3Hk85qWoWWF8NgKYBtxGhv90R7U6Up0=;
-        b=h1K1k95o+oABtSlUYpR/5BtbIW+MPx3Z0ZDqTp7OZGt8AvXg6a6HXKC0SjPbk/hiqn
-         Rk9z4fe/zHrMvXg5khT9JgN9pXSh94toZt/2napQ8uh1o3mZNa0t0V4mm8Cs9k6Zixhz
-         9yOtZ/JkFodQFAtgvCy9AmREblQetUt5n65kfSPAbnI4KWlVGojrsnCEIKegLCjYtUfS
-         KeQS/T5ue3xS0MaeeU0J2G/v9BK9PtvnH9Qd2RHeU+jPvJY0iaBZ91Nq0Hz9Tq6oqY5x
-         nWM73tDZEQ+ydeIUgQPEpPEgDLJo9iLi+FJ2PHP9NTU+NtQtTxtHI6AbzwbJssrGtyKi
-         m7gg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bolyki.eu; s=google; t=1797071050; x=1797675850; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:mime-version:references:in-reply-to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zvmYaL/6v6uoIUoFUPgcYuZAV6a/iy2+gdjsbrerPXY=;
-        b=w4M574loplsjYI0WlCl2GaxgNjWeA9CS7Wl7GJUz1Mig38ZP0MsdqRLvKXxMfKpgwa
-         D5wZcugSgqvLAV0y2MehU+3cGahGGUjvx7/D+hcUJRqZ5sXd0GdXLaCXEs0AN/3STFt3
-         kUuxrIQXZcd05Wfuk+puvj7/zQzEMYRROffbaRBalyA3y5t495Tn/WNw08HLk4HvarNn
-         Mxc9ozQZZDSi8Se4aWo1qklR39Z+FVD6IZmOv7AmL8HkJoweWtEffrKiMGb6dd0fC3tt
-         IWG4F/SUR3OytK2vqMpvBNgcvNdqvxXbNnIpwluMQNgZgt7tvoGKTjNrNxGDaWLOrxyt
-         Fahw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797071050; x=1797675850;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:mime-version:references:in-reply-to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zvmYaL/6v6uoIUoFUPgcYuZAV6a/iy2+gdjsbrerPXY=;
-        b=iLAcvwlS8HFIFIrmX4Sc4y7de9hQwZwDQImUtjP33LMBcSXFL+MfJaE18S/Q/P+qGO
-         nWJ+3oGYRq9rsgJjjE00Wtxl93dUrcLNs9D0YTIlE9XAcftVVLaD/jgCocshv1I4PPZD
-         9deZbdTIRqm8kHJeOyowF1F7vz+zuBXMgNwZbxM8A6FT/WePdUstpLdi7RRRCxWq6ONX
-         IggnzbMBK/aRbqkVBX41vUcnzpoOz1nhJIffG9YI77K+cz65/lWQGi7TaS+7Fghk0VP7
-         zVHQ0TNit656E1hE9UlXIuLTBeITG1cPjRVT9QB60yUk2MXp4jC01T9O8C9xcv+mETkc
-         VT2Q==
-X-Forwarded-Encrypted: i=1; AL+hErEWLgA00N2AE2uVScM0n4C1HZSIFcxoXIP1vanF+4+lW9hXjhVfeMW1nwUUaOjAYePikUP5OQMZcYzKd7o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFMh6RcG35xQtNGcHakY4kM613oDL9479UcCwVUVkcQYcjQCqoV
-	OChGFZ6CLBITDLGjYrgqcqnYDjRE4YJ6U4Xe9q49blSPVdLmRjtMWY9p5EHp5aB17AbR8jXeS1W
-	E+TFMKeFN2y3p1iG3PsOxmCjMHPx7rdVf/sZQlCgtKkI=
-X-Gm-Gg: AZFdTZdNzJxp2NHRRK4ArargTrjIIf+UUFB0dFANj8B4dvQMzaELlOPc41HieH3tAe1
-	/shpPIV7GaPTSKghpO+CXHpTqG7fTPkbc65AnvGGk/y9/DPDd7iFGPdssZbrrxZJ4XfuqtFDtcZ
-	6K150tp06nD/gBHaSIfqLJKFosT35xW+l9jV5rJK90GL5Us5kV1nOFGjDNCAL1uZHnq05KFj7sg
-	ScmjRmiiF/uWyER6h94dAUIur3TtN9R2ra2aJwchjItdM2gDYt8nTqogMpPndjwGmGdbIBLJPJ2
-	x19wnD8fkvJoioKEQQexl1R4PPaw+BRQTndb70ydxKWjfEOz6ZLu6uFxjvgHepkHSSL3Qh9XoN5
-	D5Ws5lwngwMdDmHAAXZ5BqpLsZ6VCzk0QWItFFdH5mhtMPrMT4/9OBKWpXgZYwFnZLChtuZyqxK
-	F7E+SJXe1lpNc1jt+6PWE22n5AyatdR+lwEb3e7Z8s2BczQU3la0qSEttCxXs=
-X-Received: by 2002:a05:690e:11cc:b0:679:985a:3fc3 with SMTP id
- 956f58d0204a3-68067e6698fmr135378d50.85.1797071050321; Sat, 12 Dec 2026
- 02:24:10 -0800 (PST)
-Received: from 726680399651 named unknown by gmailapi.google.com with
- HTTPREST; Sat, 12 Dec 2026 05:24:08 -0500
-From: =?UTF-8?Q?Gy=C3=B6rgy_Bolyki?= <bolyki@bolyki.eu>
-In-Reply-To: <20261209111108.136545-1-ampr.mhd@gmail.com>
-References: <20261106200423.37769-1-ampr.mhd@gmail.com> <20261209111108.136545-1-ampr.mhd@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xSIvglz8
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=18pB7GVWXul6xJi8NaTHW8PYLeT96I7Wo2zNMAvjLrc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797071055; v=1; x=1797675855;
+ b=xSIvglz8NzmAiDAAhzIl2T/Vv0vShdJm5f6tTs3mtGR82BjwwZlgs5NBLvAw6tTGU2jvMWwn
+ qNWkNcDoGwOUY9Ls5aRrcz90nsU/UZNKBlWA4/Ds5mzNT41CAdt8oLnD5WS/vt8wNvJlwpYBIEl
+ dxufb7lxx0DK9VTDrzv8Iyn0=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id ed544624f4ad46e3;
+	Sat, 12 Dec 2026 10:24:15 +0000
+X-Mizu-Trace-ID: ed544624f4ad46e3
+X-Migadu-Flow: FLOW_OUT
+From: Ridong Chen <ridong.chen@linux.dev>
+To: Waiman Long <longman@redhat.com>,
+	Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: Ridong Chen <ridong.chen@linux.dev>,
+	cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Guopeng Zhang <zhangguopeng@kylinos.cn>,
+	Ridong Chen <chenridong@xiaomi.com>
+Subject: [PATCH v10 02/14] cpuset: introduce partition_disable()
+Date: Sat, 12 Dec 2026 18:23:29 +0800
+Message-Id: <20261212102341.44275-3-ridong.chen@linux.dev>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261212102341.44275-1-ridong.chen@linux.dev>
+References: <20261212102341.44275-1-ridong.chen@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,33 +72,128 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 05:24:08 -0500
-X-Gm-Features: Aa3M54riBkB-htOYoRMEkKuAPb_5Sb-L60D-GWEDofZkNOcH5vqAoIqQfARPgz0
-Message-ID: <CADaX-_ZkQv=dyiaAbGpJa5q_bt1tTRCJNqxqAyHcvPPapEz3fA@mail.gmail.com>
-Subject: Re: [PATCH v2] pkcs7: Return -EOPNOTSUPP for data-taking algorithms
- in pkcs7_get_digest()
-To: ampr.mhd@gmail.com
-Cc: dhowells@redhat.com, linux-integrity@vger.kernel.org, 
-	keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Muhammad,
+From: Ridong Chen <chenridong@xiaomi.com>
 
-(Resending as plain text; my first copy was HTML and the lists dropped it.)
+Add partition_disable() to consolidate updates to key cpuset structures
+during partition disablement, including:
+1. remote_partition
+2. effective_xcpus
+3. partition_root_state
+4. prs_err
 
-Thanks for reproducing it independently and for the detailed write-up;
-your UML numbers match what I saw under KASAN.
+Key operations performed:
+1. Cleaning up remote_partition
+2. Removing exclusive CPUs via partition_xcpus_del()
+3. Recomputing effective exclusive CPUs mask
+4. Updating partition state and error status
+5. Triggering scheduler domain rebuilds for a valid partition
+6. Sending partition change notifications
+7. Propagating the change of the parent's effective_cpus
 
-On credit: your v2 found the wrong digest handling for data-taking
-algorithms, my report covered the stack overflow it causes in
-ima_eventdigest_init_common(). Reported-by for both of us on the final
-fix is right, as I said on the list. The final call is David's.
+Only the CPUs actually granted by the parent are given back, as the
+parent may have shrunk. An invalid partition, or a partition under an
+invalid parent, has already given back its exclusive CPUs, so there is
+nothing to delete. A remote partition gets its CPUs from top_cpuset,
+which owns all the CPUs.
 
-Yes please on validation. Once David posts the messageDigest-based fix,
-let's both run our reproducers against it and reply on the thread with
-the results. If David wants your reproducer, sending it to him
-privately makes sense; mine is available the same way.
+effective_xcpus is only recomputed when exclusive_cpus is set. With an
+empty exclusive_cpus, it is cleared by reset_partition_data() right
+after, so the sibling scan in compute_excpus() would be wasted work
+under callback_lock.
 
-Gy=C3=B6rgy
+The parent is derived from @cs, top_cpuset for a remote partition.
+When CPUs are given back, the change of the parent's effective_cpus is
+propagated to the tasks of the parent and to its other children. A
+member or an invalid partition only has its state updated, so that all
+the callers can call partition_disable() directly.
+
+The walk from top_cpuset may reach a remote partition being disabled
+and reset its prs_err, so prs_err is set again after the propagation,
+and the change is notified at the end with the final state.
+
+Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+---
+ kernel/cgroup/cpuset.c | 65 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index 55d797d8977b..cee437506e5c 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -1783,6 +1783,71 @@ static void __maybe_unused partition_enable(struct cpuset *cs, struct cpuset *pa
+ 	notify_partition_change(cs, old_prs);
+ }
+ 
++/**
++ * partition_disable - Disable partition root state for a cpuset
++ * @cs: The cpuset to disable partition for
++ * @new_prs: New partition root state (should be non-positive)
++ * @prs_err: Error code to set if disabling due to validation failure
++ * @tmp: Temporary masks
++ *
++ * A valid partition gives its CPUs back to its parent (top_cpuset for a
++ * remote partition), and the change is propagated down the hierarchy.
++ */
++static void __maybe_unused partition_disable(struct cpuset *cs, int new_prs,
++					     enum prs_errcode prs_err,
++					     struct tmpmasks *tmp)
++{
++	struct cpuset *parent = is_remote_partition(cs) ? NULL : parent_cs(cs);
++	int old_prs = cs->partition_root_state;
++	bool parent_changed = false;
++
++	lockdep_assert_cpuset_lock_held();
++	WARN_ON_ONCE(new_prs > 0);
++	WARN_ON_ONCE(!cpuset_v2());
++	/*
++	 * When a CPU is offlined, top_cpuset may end up with no available CPUs,
++	 * which should clear subpartitions_cpus. We should not emit a warning for this
++	 * scenario: the hierarchy is updated from top to bottom, so subpartitions_cpus
++	 * may already be cleared when disabling a remote partition.
++	 */
++	if (!parent)
++		WARN_ON_ONCE(!cpumask_subset(cs->effective_xcpus, subpartitions_cpus) &&
++			     !cpumask_empty(subpartitions_cpus));
++
++	spin_lock_irq(&callback_lock);
++	cs->remote_partition = false;
++	/* Only give back the CPUs granted by a valid parent, it may have shrunk */
++	if (is_partition_valid(cs) && (!parent || is_partition_valid(parent))) {
++		if (parent)
++			cpumask_and(cs->effective_xcpus, cs->effective_xcpus,
++				    parent->effective_xcpus);
++		parent_changed = !cpumask_empty(cs->effective_xcpus);
++		partition_xcpus_del(old_prs, parent, cs->effective_xcpus);
++	}
++	/*
++	 * effective_xcpus may need to be changed. Skip it if exclusive_cpus is
++	 * empty, as reset_partition_data() clears it below.
++	 */
++	if (!cpumask_empty(cs->exclusive_cpus))
++		compute_excpus(cs, cs->effective_xcpus);
++	partition_state_update(cs, new_prs, prs_err);
++	spin_unlock_irq(&callback_lock);
++	/* Only a valid partition has a sched domain to remove */
++	if (old_prs > 0)
++		cpuset_force_rebuild();
++
++	/* Propagate changes in the parent's effective_cpus down the hierarchy */
++	if (parent_changed) {
++		if (!parent)
++			parent = &top_cpuset;
++		cpuset_update_tasks_cpumask(parent, tmp->new_cpus);
++		update_sibling_cpumasks(parent, cs, tmp);
++		/* The walk from top_cpuset may reach a remote cs and reset prs_err */
++		WRITE_ONCE(cs->prs_err, prs_err);
++	}
++	notify_partition_change(cs, old_prs);
++}
++
+ /*
+  * remote_partition_enable - Enable current cpuset as a remote partition root
+  * @cs: the cpuset to update
+-- 
+2.34.1
+
