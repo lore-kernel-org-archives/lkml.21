@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797099981;
-	b=Pm5sAW7gDOc2w/090kGq4AsYl7Nptor4rD/G4Q3yy1DdHgydZBE9OAxSJTYkI4F6sVYR
-	 jJjgy6q4i+biVBgpWmtgo/2EvgXJ6qknTKhPz845oTqRNTrHZ+ooNWC3BgAI1Cnpfhx8f
-	 JJ/NXG7sQAC62cc9nLQQDUyS3DzoCnApwRLe9AMQGtbeYdsyPf80DiT7Yi26yldh/XvcN
-	 BZKjiaOs6SbQTsqxjwK+5QJV46E8vwNomXJQT6iNuS1uVsPS7zu/qqW7XudFjgsNc2WE6
-	 2tKEsMXBIhW5Qy+dpbMHupafUM/PTQPIpkyXlfCiKEGQwySM7Q4VSjfcYKDmJLxWAHw==
+	b=fmqv3Fu55FNmiQTTIhALqb4FrQ/LxtbvXh5ImZq4Im+zm3+uyKF7Ggxe2chOsntnzGtO
+	 lA4WO0RzEYSY2t7dmhUbZJO5hOBQ0BEqndffPCm4Vbfsedl0q29DJHFwdTFgwdi0gP5Av
+	 FTbCDOUf1QUbfikp1kv8gjpZAvhtlFgWRTOGxiS9bKfa6C7JPZmED7woVsYy7K8xamjOa
+	 zAAU/lgIKhHP5CCzbN775gngsFARzDNFd1N0g4DvhadtN8wVFkKXi7gpfNiqxvf8GIhfc
+	 5lZhSXrVM4Mq3GM8wk/Jhou+2b1IkEYeunjAcrSbds9Wp+lI8m/mxKXpupQJCLcwDfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797099981;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=prjV3vmHQq9n7CP5MklEIUlZPaDQkIqKYf7EK1Nbf18=;
-	b=rIWPSVw1ERWlbY/E/HgveinS2BYBf4dvioUqWSKDXz1Fnr9MY+e3ubW7BVIxFebhFU+M
-	 C6XgobBPn/bamDjSLJ2AO3hgNQ29QCRb2AKqorPDXFbTI5GJSSj8PBd69xtqyF745g07P
-	 xoy9QVOf9+cR0gpRhW07uPxKQK9j+tXzGmEPSAGet79y400rQZ4jvKuUqF8Bq2g8LLTYZ
-	 GUV4LgYOvhEjSWsG70ejgI+YSdOIbyA6lGwAnFKCngcT8KMqQty0VHIyzOnAV0uTzi7Th
-	 Lkc8uHNegV5A/BbpcLH64iWp43PQkqjOrAm5UlY2jTCWF8asAc24Aj1DGFTCHwjfP9g==
+	bh=NePC2UCDjUAHGXUxNarLO61KlIaDKsJMlFq1q/ywUT8=;
+	b=196na0tWCzUly3107O7bjpt4RafQcZxMWsnihKZOTtwbmLwGnPRltz6nE0wxtrzWGVis
+	 41OpTtmi+ECEOm/FvvVIAW5K6BCtLKEREwpCO/pNF9BQ/qLopqBt7LJbLeyibQcpLufMC
+	 uTcbCVEuxE74gy3cFwS2Q+CpZ3d1oWyitOHTBhTvvAIT0RGbr3s3uZYk5xsiHYpkWF+OM
+	 SMnOfJHPzhMkGLgX55NMU9Nd5bNx0AjkMVdkMXrNaGtBc+yRj0mxH8zoRSFQbsv3B2WGp
+	 DsY2vBe5Dm7Elv5WCxXXWbCLAoHRRbvCxeEZsLRBICuZhxFZwp1BZDAEZQ6mmKEjrow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jxMRdfWp;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=K3H3wLjl;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD32F606A338;
-	Sat, 12 Dec 2026 18:26:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD32F606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 497FB606A6A9;
+	Sat, 12 Dec 2026 18:26:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 497FB606A6A9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jxMRdfWp
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=K3H3wLjl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
 	s=mail; t=1797099970;
-	bh=UjPTQ9NZ11cM8bXxPD6004AyUDVbW52vQcf7KxyQ+8w=;
+	bh=c1HMAJw6qubAAv2t208Db+xpphtkzyB1kBjJ2ZbiJtg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=jxMRdfWp/40+NVuuoyso8Ymrmrz5HabI5Dkmaq9OFSZ53y/acc4cJ/338NEENL3KL
-	 aTyEnsl+PzbUUHooHn9bsvBYZDAaws2ZZgSBK1e0dKDX9LTZsKWPWFTgJ/dPjSKhEX
-	 44mMbt4+WHGTlMv5K/uWG/GPipNHt9z151bCPH8ePI+XC+RAMk0RSAmh5ytlNDqdpO
-	 jxjssNzhGQhLF7H/vpo1EBUs9hxHhMHIzq5rO4+PJ5KXKpO/rSe+ptFTIosoDG5bCR
-	 gA5vtQMrVle7n+kR19L+2hisln+jnBuRYjdL0wAAbsC8XKKZBmUyb5gheKPmMgYZkE
-	 PEZC9C2ZJ0pYA==
+	b=K3H3wLjlPzN6UibcNrWCeIEiMSNpLZqZoDjvnrkt4Ch46+gX10SgmDUHHe0o6Bqd0
+	 +anLrrp5K0QnTD0SDNYn5RUGPW5foYT0PFD1ThH5oH8U/FXYtN8MSc52/h7OSYrMUG
+	 J3gCDTqzAyCVZY+SrX/LLUJ+lcm8L4iEQ0tMcGpqS70bNgRDwvgZaegdlURX+uigdR
+	 ErQ1wdepb7ShYaFaE4b8/XrspQfs6IHrqe5SzuBMLyhLZpXoPl+mNwrQkD/2KCyoln
+	 qo0mbOwyDKoQowORJFtwD7sp8BxmLiIxnMGIFdBWfzCJy6Bt9+k9eMCgcoys5ektgr
+	 6o+byMHDfnnRg==
 Received: from jupiter.universe (unknown [100.64.1.62])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
 	(Authenticated sender: sre)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id D9FC217E3C9F;
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id D40C417E3C9E;
 	Sat, 12 Dec 2026 19:26:09 +0100 (CET)
 Received: by jupiter.universe (Postfix, from userid 1000)
-	id 2D09B480052; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
+	id 2B5A248004E; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
-Date: Sat, 12 Dec 2026 19:25:58 +0100
-Subject: [PATCH v13 11/23] drm/bridge: Add out-of-band HPD notify handler
+Date: Sat, 12 Dec 2026 19:25:57 +0100
+Subject: [PATCH v13 10/23] drm/bridge: synopsys: dw-dp: Add follow-up
+ bridge support
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,7 +68,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-synopsys-dw-dp-improvements-v13-11-0570a9844237@collabora.com>
+Message-Id: <20261212-synopsys-dw-dp-improvements-v13-10-0570a9844237@collabora.com>
 References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 To: Sandy Huang <hjc@rock-chips.com>, 
@@ -92,89 +93,128 @@ Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
  devicetree@vger.kernel.org, kernel@collabora.com, 
  linux-arm-kernel@lists.infradead.org, 
  Sebastian Reichel <sebastian.reichel@collabora.com>, 
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
  Igor Paunovic <royalnet026@gmail.com>, 
  Ricardo Pardini <ricardo@pardini.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2524;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3286;
  i=sebastian.reichel@collabora.com; h=from:subject:message-id;
- bh=UjPTQ9NZ11cM8bXxPD6004AyUDVbW52vQcf7KxyQ+8w=;
- b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcBRD/dY2Eax0o0yUHrvbiwbltpSr6e2w
- ka9wiln/jTc9okCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
- O/qamiQP/04m2sFKg/x4IrxcQ/vTeiz9pJEmxtmrXm9c4wq0v8O8RnbZQAroRFdIIXPOL1u9KsA
- vpiyXGJqiF3shGmKTzrzr0cJxX+/LawbcEfRAxbY7C1zFsCjRca4iBCp2Pt74UmwMv42rZzl11S
- UJfByaylkQWVpggECELfNWg+HzDlsDH50yOXccBFJPMVocFR3yL79DFHpUlBQ6uWt6R+dW0hJm8
- BR5uizyo4tvqOYWU0W2xOiWklEH24H8ZdM8SFxolOdJJcf7QwtdtCeAf+oLgTC3qABpom5Dz+Qz
- 9r3CwH0klU7fHu+f9sZ14VLXwX092D/ghlCD7/+qFPQq9F0PI+QwiC0mKP0oWONcOND7NYU84Pt
- xEGm6AK0JdWOSf/1KcpCj44qv2Ehdev8G260157TVwYvXmnabV/5ojH4uw6E6GVGhLTzYHV1Awx
- kNauD29MeBSYqD4WRk2DQUIp+JZtlgHMG9dMf9RB5vlAgv1y8mdnouYCzE0EVIB2dqUFxT8CUR2
- 8g+4+6bmoW2SMs2gGBUvNoe0KTMWJZHI+r2sRbybr63KFaCfw0c4e8rKU0ygMHSUlpJxvN1G3A8
- 76+cOIO3DIGFeC35Cd83zMewnO9oUmy+/gELjg+ejj2EbmGQyXS4VN8lDdv5lK6/PHtPht1O3XM
- gl7vrv+CXmhmCHseCQ9Mtng==
+ bh=c1HMAJw6qubAAv2t208Db+xpphtkzyB1kBjJ2ZbiJtg=;
+ b=kA0DAAoB2O7X88g7+poByyZiAGsdkcCjiJsug7frguA4aRUn+1eVwK7CLIM2Y9mZVO9nH2xar
+ IkCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PIO/qaiuYP/2xr
+ C69BAqNGG+zwPZFUpxjDQwNaX/J6JoMeJZOQtFC5WnuAetwMcX1EDLvOxrwUn1l+kz/WYOzeoWT
+ VR9fVavpPlIlLDmP9TCUzWoBqTfD85F1biCm3L03aBW9BiC2+pAwmpEXCtERM56a32hJiae+e1R
+ 5QF6WiQL0Coe0aeYY08EphVfPHcCenVVeAkDyMqdsNKt4rVl5j+bTX8jSiQkNR/YfZcp7f0cxqo
+ kRNK2L/oLnzxryE428z7UeRjUOIXSSCbYkZEsZrKeeF0O+814H0y3ufGdqNcpcIoX03ZEDEuHCi
+ 5R1TeFyZ8j+p95Ix1mpy8Su9latCQ7N8JpNbstS7vFumhCN3HVK8sd8nQkOnXBaxjvwpjX8MCjA
+ KWWcGD2Hs42+n47bPWCK+o3PGcGxMD451feHET+3MfYpvoeOkTLyxNMiFwY4DObIQ/7aqn8Yrwy
+ UHUoUMTEeDGuUkGzAnNaFlCMGNo1rJeJJkZ5sXscxUyka1DIbtHiJaBVtmMXtUJ/5yuhLR1IonJ
+ YrHWM20Xow51F0Psqtn5+IRAuHMY3vndXo0HH2/Gh6t1/cCSirOSXn/hj/XMCYvhtW3/ErXTfIW
+ 9ni3F//AFTuBSRNI9kZHP4ShSv4/ZG6hfMzCILEEdxKFeGz8MzPF/wDyEe6eC5pF7poRBuAHso3
+ 9Ztn9
 X-Developer-Key: i=sebastian.reichel@collabora.com; a=openpgp;
  fpr=EF660D07463F8B726A795413D8EED7F3C83BFA9A
 
-For DP bridges, that can be used for DP AltMode, it might be necessary
-to enforce HPD status. There is an existing ->oob_hotplug_event() on
-the DRM connector, but it currently just calls into hpd_notify().
+Add support to use USB-C connectors with the DP altmode helper code on
+devicetree based platforms. To get this working there must be a DRM
+bridge chain from the DisplayPort controller to the USB-C connector.
+E.g. on Rockchip RK3576:
 
-As DP bridge drivers usually also implement .detect and that also
-generates calls into hpd_notify, this is a bad place to force the
-HPD status as the follow-up detect call might force it off again
-resulting in all follow-up calls to the detection routine also
-failing.
+root@rk3576 # cat /sys/kernel/debug/dri/0/encoder-0/bridges
+bridge[0]: dw_dp_bridge_funcs
+        refcount: 7
+        type: [10] DP
+        OF: /soc/dp@27e40000:rockchip,rk3576-dp
+        ops: [0x47] detect edid hpd
+bridge[1]: drm_aux_bridge_funcs
+        refcount: 4
+        type: [0] Unknown
+        OF: /soc/phy@2b010000:rockchip,rk3576-usbdp-phy
+        ops: [0x0]
+bridge[2]: drm_aux_hpd_bridge_funcs
+        refcount: 5
+        type: [10] DP
+        OF: /soc/i2c@2ac50000/typec-portc@22/connector:usb-c-connector
+        ops: [0x4] hpd
 
-Avoid this by having a dedicated function for OOB events.
+It's fine to fatally error out when there is no follow-up bridge
+as the Rockchip Designware Displayport controller is the only
+user of the bridge helper and has the port marked as required
+in its binding.
 
+Reviewed-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
 Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5+
 Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
 Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 ---
- drivers/gpu/drm/display/drm_bridge_connector.c |  6 ++++++
- include/drm/drm_bridge.h                       | 14 ++++++++++++++
- 2 files changed, 20 insertions(+)
+ drivers/gpu/drm/bridge/synopsys/dw-dp.c | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-diff --git a/drivers/gpu/drm/display/drm_bridge_connector.c b/drivers/gpu/drm/display/drm_bridge_connector.c
-index 2202e6044444..2d49d7f27def 100644
---- a/drivers/gpu/drm/display/drm_bridge_connector.c
-+++ b/drivers/gpu/drm/display/drm_bridge_connector.c
-@@ -181,6 +181,12 @@ static void drm_bridge_connector_oob_hotplug_event(struct drm_connector *connect
- 	struct drm_bridge_connector *bridge_connector =
- 		to_drm_bridge_connector(connector);
+diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+index 136032d44100..7d4bd9ef5d09 100644
+--- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
++++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+@@ -327,6 +327,7 @@ struct dw_dp {
  
-+	/* Notify all bridges in the pipeline of hotplug events. */
-+	drm_for_each_bridge_in_chain(bridge_connector->encoder, bridge) {
-+		if (bridge->funcs->oob_notify)
-+			bridge->funcs->oob_notify(bridge, connector, status);
+ 	struct dw_dp_link link;
+ 	struct dw_dp_plat_data plat_data;
++	struct drm_bridge *next_bridge;
+ 	u8 pixel_mode;
+ 
+ 	DECLARE_BITMAP(sdp_reg_bank, SDP_REG_BANK_SIZE);
+@@ -1894,7 +1895,21 @@ static int dw_dp_bridge_attach(struct drm_bridge *bridge,
+ 	enable_work(&dp->hpd_work);
+ 	enable_irq(dp->irq);
+ 
++	ret = drm_bridge_attach(encoder, dp->next_bridge, bridge,
++				DRM_BRIDGE_ATTACH_NO_CONNECTOR);
++	if (ret) {
++		dev_err(dev, "Failed to attach next bridge: %d\n", ret);
++		goto err_disable;
 +	}
 +
- 	drm_bridge_connector_handle_hpd(bridge_connector, status);
+ 	return 0;
++
++err_disable:
++	disable_work_sync(&dp->hpd_work);
++	drm_dp_aux_unregister(&dp->aux);
++	disable_irq(dp->irq);
++
++	return ret;
  }
  
-diff --git a/include/drm/drm_bridge.h b/include/drm/drm_bridge.h
-index a22a0bdf3251..4d54f4388f77 100644
---- a/include/drm/drm_bridge.h
-+++ b/include/drm/drm_bridge.h
-@@ -540,6 +540,20 @@ struct drm_bridge_funcs {
- 	 */
- 	void (*hpd_disable)(struct drm_bridge *bridge);
+ static void dw_dp_bridge_detach(struct drm_bridge *bridge)
+@@ -2054,6 +2069,13 @@ int dw_dp_bind(struct dw_dp *dp, struct drm_encoder *encoder)
+ }
+ EXPORT_SYMBOL_GPL(dw_dp_bind);
  
-+	/**
-+	 * @oob_notify:
-+	 *
-+	 * Notify the bridge of out of band hot plug detection.
-+	 *
-+	 * This callback is optional, it may be implemented by bridges that
-+	 * need to be notified of display connection or disconnection for
-+	 * internal reasons. One use case is to force the DP controllers HPD
-+	 * signal for USB-C DP AltMode.
-+	 */
-+	void (*oob_notify)(struct drm_bridge *bridge,
-+			   struct drm_connector *connector,
-+			   enum drm_connector_status status);
++static void dw_dp_put_next_bridge(void *data)
++{
++	struct dw_dp *dp = data;
 +
- 	/**
- 	 * @hdmi_tmds_char_rate_valid:
- 	 *
++	drm_bridge_put(dp->next_bridge);
++}
++
+ static void dw_dp_phy_exit(void *data)
+ {
+ 	struct dw_dp *dp = data;
+@@ -2150,6 +2172,16 @@ struct dw_dp *dw_dp_probe(struct platform_device *pdev, const struct dw_dp_plat_
+ 	if (ret)
+ 		return ERR_PTR(ret);
+ 
++	dp->next_bridge = of_drm_get_bridge_by_endpoint(dev->of_node, 1, 0);
++	if (IS_ERR(dp->next_bridge)) {
++		dev_err_probe(dev, PTR_ERR(dp->next_bridge), "failed to get follow-up bridge\n");
++		return ERR_CAST(dp->next_bridge);
++	}
++
++	ret = devm_add_action_or_reset(dev, dw_dp_put_next_bridge, dp);
++	if (ret)
++		return ERR_PTR(ret);
++
+ 	dw_dp_init_hw(dp);
+ 
+ 	ret = phy_init(dp->phy);
 
 -- 
 2.53.0
