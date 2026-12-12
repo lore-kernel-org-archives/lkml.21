@@ -1,121 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797099191;
-	b=ouVWkdXZSWnEVXidzblMiiObSPLE2KhuZO1wYUi0odlXBPazXeJ82HXstQmeFn3x8uOX
-	 0CxXSWOs+fcilWljekd0/p0/Sx5z+/VJ4ByioWUroydwVaUM/60+3Obx/cmebixpirvT7
-	 gL/uUUGIVJkkhjVJtimrUG5LSJipSI5vaR1Hii4Vd8FuxpyB7tPN4d8lr4tYv2yHOVgO4
-	 pZQ1d/NSHv0kIGFMeK7iwwOe8+2IPQpBugRTy5vCrcLRX1g80HfDcAFk0VL/kDnRkBohu
-	 Y1QexJNoqL6LKkxYD8EMEInFrLd9gfzIFKCAwhlFAuTO/eiCJMDf2Qe8Y7vqOcRD+Ag==
+	t=1797099285;
+	b=HJycdgItTjGus8YSTvIkpsuDCEWqFcoemCO8EfedoYRZjHKXYAtYQmRbzLf0g1fElhrO
+	 YfFua0HEkBgMcMBX2Ys48hu/mXKIgVGP477XNvxRIusw2HxssdB1xSLkxlHKu6W8FAmYV
+	 Y9Mk66+ybxvUkfFA3qcicdvrxOHZvmsLMQW/jjKCnT573ieeAazkwgy6xUs9IbdYPYiep
+	 kKJLalFiR4ac2ip2dBDbF0CB49eLvRGWnkgVJElIxfz3lqobabp93vFBJMR9ADrGSjUg/
+	 j8BqO0+FglGLugaOyhVPdnsogkZfY+q/JZ//TfvljLlDr5VHyYh1AM8SEcacOyXcp7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797099191;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=c8JaSw6QjZjQfDBH80oj7X9mv8y5zAo0LBamdKXN3U0=;
-	b=UJrl91mKhCTNYuTuTpJe9lv0loIzFaxowicJEqslrzgQeUoWwk0jvgM9//KOoAvhoHRE
-	 /7j5ymTHsOo1SnmKQB3Q4BGh8NwvgVM1WNhSPnHH8aG0bB86R3ypsmtzYDzfeSwkZB7Hi
-	 /g+PG3VyX1NbUoHQ2aMa0MxaylRTXU8WYyw2RjYsYqvJE/SITns1/G+XzvMjBtqIyBXv1
-	 biXqgb5jL9bj6c8s2lWURxkH+Y54+OKupQrnrDgBTVzwtD7Kvx816JgDQ0sxGWrlm+6CK
-	 bYFoSmmZIxxVGBQ4QaBW/xYvGlKkCzd/OOh+edMu0rTBOva0I8079QK3cYq+rXykyKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797099285;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fslXmHm2MzvDJDYBsIAz5T6NpwQemsiPkVh0NYQRJJ8=;
+	b=e62LiJtMR8faxp/X4+e7VPbzGwH18RkJoc5u9sDBuyFYdsE5y3ORdonMkBhYAdGNPmg1
+	 GbUOHnMzqPn5sN0W1ry5TC22NTSlgBAk/lFgplO5MHyp6Inm8ZC+h2qEtG5geVBEUS/lp
+	 v5RgQFQCpQ1bNCe5dHY5YVD0nprqp1v7A4dng+4J6OHqUSMRHmkwNCHyZMaMsPiIGJgRT
+	 BLd0BHtChj5GlWk8bsMFhPwLIenpad82W9g4HviUdGTOHHim5vSTBoH+6YGwxgKAbsPi0
+	 W2DNBtAxB5O9JvM/VHdU5ki8rvAeAicrG4Ve2t2vxw1KhDWWngq/IlQCZ1wo8CWtomA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ohrXlTC9;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="jFaCAh/q";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=asptaez4;
+	arc=none smtp.remote-ip=209.85.222.179
+Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDCF4606A32C
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 18:13:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDCF4606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDCC3606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 18:14:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDCC3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ohrXlTC9;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jFaCAh/q
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BC58b321828478
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 18:13:09 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=c8JaSw6QjZjQfDBH80oj7X9m
-	v8y5zAo0LBamdKXN3U0=; b=ohrXlTC9dDc59NGJJXL4GTAa6ZWdhNCccBXVrvVJ
-	EoqSK6SD49pholcOLv4/yJ78zYLehlh3a2I2gp23m2HquFoVAszk2UrkuhjUS692
-	iyXp0quxVIICwgRUmgZvUKkRj0ux5Z5KCHcKFjhzqKRomaTATHafKNcdnliL5JoZ
-	xphARuXkKGZQasXEEaz73bZ6e/Rwci48d47dOVuH46g5AawxE4vk94kxX9FGOfxI
-	LREgSyKrOCAzYh0Q5LKkmbpOEjMVjNtK/EzK7dmF+AfSrh1KY3AxcQ+E7PZ4O2+6
-	Pth6J7TbKidjimqMJBpGBunuUJ6f9ZyKOxkGgF6Zgxgv9Q==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgygd96k1-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 18:13:09 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55c5cbc838aso54043261cf.3
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 10:13:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=asptaez4
+Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-93f20c3aaa5so195341785a.2
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 10:14:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797099189; x=1797703989; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=c8JaSw6QjZjQfDBH80oj7X9mv8y5zAo0LBamdKXN3U0=;
-        b=jFaCAh/qMFfHtnLNWWsBjH0VRqgDM3y1ZWGVtx93/7jDeslgAZHSGsw3sTjG+CvaUw
-         1LnNn00fKQwZIkvMPV+UW2vLhNsdhSRMSRABY65vr0N2PCxtMxenhEuCeT3TyNotgSTs
-         qyTAIuN8x2x5ZAb6DxdYTh/bf36wHHh7JEn5t204Ch/BuhncNJ/npTIUyDZ+Hlz2LZB1
-         bgkea/PHeBZddvSNz6im9dPEM26WDao1kLJtRjTt48NJ60l13CcSYnIB4AuZk81efXye
-         0fwADGKIezZQspWacxRbpD/Imo0yhO1vtn6NFpq0yj6eQxjZB+5jIOdwSt/mLgHNDABy
-         xwYA==
+        d=gmail.com; s=20260707; t=1797099284; x=1797704084; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fslXmHm2MzvDJDYBsIAz5T6NpwQemsiPkVh0NYQRJJ8=;
+        b=asptaez4RSHy+MsfUfxbNorrVvLvkwAkrDJ7PO0+8r2of4fEvj7CfS5wQKQqqLAu5L
+         UPEdaAN310E5SuiYSLDLfNJLZhUG6HKk5bIvncS4Owgzqc/F5dKTvZv36Ccvj0Oiyd3n
+         G46Wywuz8iOcU1gxJWe5tK0HlEARPJDalcpGW7pRk6oW+mn/qoOgcZ4PiBza0QsHQt9r
+         eWfrjco7FMLeWtlIeojQG6r3VCYLt3rOxbDOW5s/XCwNFuAjbqFCzlfrZdMC0iLLHq0f
+         rBB473GwUkXJ83vDgdQ/dhWMkZ99pXjmYKa5tZcpGx367J5NZch7liVqLZ+jszhh212h
+         RPVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797099189; x=1797703989;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=c8JaSw6QjZjQfDBH80oj7X9mv8y5zAo0LBamdKXN3U0=;
-        b=VFM+tTF+ep2omKad/BMnVtv0zSNuB7TwrhcHYF6QgpCiE5xt7tbh8QLDvjgJMYDVQQ
-         vV8L8tuHdjZv1SiV1DhRIxjKt417tt43YZziY6Wqcip13rYibDBQ/ToKULr0RvUFq6A5
-         n+oXmnFnv4qjMEC2XDgiJGPZPsbsy5CNh+IQKJJ2iVmd7aNgEAuaHP9fRdRQdiLUzvqG
-         BO99U3hLR+ETIG9bBioYWB1UDUoRUX1vEi2Gwa/ldujOBSCHad8vQvwyXlGbPc34f5Kk
-         zGvgtjp8zH4H1vO4Kb7CQeFC+WzYdwMIBJG30p8BHYTgCon5G/1EsGBcpu/XvdxAUFKV
-         zQkg==
-X-Forwarded-Encrypted: i=1; AL+hErGHxDnNJg0WC4dfRgej64u8W27v8gZlYXzJ7LosiLhmRanrsHlujNtan6xwmnlfixcnEJWOOlUFwBH1KOU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+lqSB2lasRvhEFJ7PGYGcdwxGciKntfHnKdD/rPFJ+PIqGJydV
-	Zx/XWKz9On1KVfVWsE+sHfA4O4/Mi9N5DuaiJS4WMXpxIXD+F5m5yvBE5BYipEErDy2t/ivzQLr
-	kE2rAmUz0XHnRUaGR/cXayQzAeoOAj6EMORApi4psoVy8tz6aG+ZNPeQ705Bucvff6KU=
-X-Gm-Gg: AZFdTZeWzUSpaS48OyhAAn2NXtH7mCI3yy6wXxru4PiOzjEhdFAPOrOEYcfj5oJGfCP
-	0VpVXDVoNR52847g7tDUKmeWK+m/zZmR6/vPQSholrsKgFvgN0SFOAxZEpY7wbsdWZ6av+jyhhj
-	63Rsh52OBxhvAv9BWmvs3642Bri/E0i4q84ULL0AAAotGAJyv089cv68rnsIaK1R2b1Z3VISJCu
-	615VLm5dEnVO2JIfSsbO/ntrhEIlBN/6ElMLkj/l12fp8a4OL0uLwfhvZMnKxMnUWkGgTA1EqKz
-	jl90boJ6OXx91p0nkrynSlJcmlIJP9DC5cuEmqtCHDfXM0XCCmqC9yi73FA+MYjM5gcCzTOKe+q
-	F0pnYjWG2gg0IPGMfx2txBqADNeHZA8YiFdtlIcNrGTjiPBissFDn+zew95Ff9jyK0D+pLVFvh4
-	8erJUDkaUnkDhp+vhEmq2Un2rg9GuwEuwXhT5a71LaCG7XAK7AFIxOnOPFlef/wg==
-X-Received: by 2002:a05:622a:14d0:b0:55c:6e75:8768 with SMTP id d75a77b69052e-55eab59dc1amr29345311cf.37.1797099188637;
-        Sat, 12 Dec 2026 10:13:08 -0800 (PST)
-X-Received: by 2002:a05:622a:14d0:b0:55c:6e75:8768 with SMTP id d75a77b69052e-55eab59dc1amr29344951cf.37.1797099188250;
-        Sat, 12 Dec 2026 10:13:08 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51afaa238sm228414e87.37.2026.12.12.10.13.06
+        d=1e100.net; s=20260707; t=1797099284; x=1797704084;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fslXmHm2MzvDJDYBsIAz5T6NpwQemsiPkVh0NYQRJJ8=;
+        b=dQE/KEp8Pk6vAxT3WETlSx6tSHoxSDlebp5nydW2aZ6XCcbH74SdmdprfHIjgNSAu5
+         r7fTj3dtbPthC2+h+JU3cM2HqyHfbcMNJEHGzlZ5g1Jr1ISBz6dv2NyafokTajjqrkid
+         q6o/ewor0hXcPelk0P9oEuWEdLic/iPM0a+tMhYOUF0NNhXxeMOJPqjZWJYskP87r6/e
+         +/MvjGFIjwsn4emF3wmfH4VO+mEtLMgYAd+L9AS3WkLmiqVjrPjh3o1LqtpPoC35Gazg
+         jQuhNI3Ts4JIdpSj3O75e57lDMhZL6f+VWO0Y6jHhw3ps3gGvKP7IyDmcZ5UhAaR79oi
+         GT6w==
+X-Gm-Message-State: APuU4Z8yMRn6o1D7ZbD5BjFFGovLhBFlZP9+utLWIFUpRgXjaK9zKIhz
+	XKr7YFqlb0+ZZJx9bJysCJ0W1H+TevtAgeMScoCKvYRjTPVS53/x55SkoEeIUvA26os=
+X-Gm-Gg: AZFdTZfMPqkMYNt6TmTuYn9r0SnXwxzfAZvgY1BkKzFe0zspzFPCElcUnagtUpN+jEN
+	oTG18VlbIBEM55y/a2X3F2GlScGfKLAtwY/Vp4WwBb1lkBNVKR/+2RlhMyhlVlrA0wFu/XIZKN2
+	bEG+lQhfnmiEMaG1xt55mFyA10Tc6gkSV61sXDCA9ZNNJ8WMETQ2H0RX7f2ci8wXFof5XEM1Lsv
+	+HU45PwcuUETUW5IpJzMw/SE2/1XkxjTpjhdJI64boWeWG0l8k1zdOnpyT34mmeMa5bxJMYlVNk
+	QA4/JC7jCplIm8pgfax2qusOVBM3V2I8iSnLhW9BS/7rLqlPBf3Qm2OEh6orAs4ARP8nfNepHIc
+	m0UYxrLOIGahyN3GfGg0Rlx5dYRmT5ebW1SOC05TQMfl17nBSJ5uNZjF2Olt6XHhfSuJJveJRuT
+	gIZ8a3/Mj3Q9BQP0dK++PYQBi6zqpvDBwoNEGP8tX79jMO6di5hi8ghhF/wuTjm6NJoxVSIHA3v
+	LMUpVEiaEZpka4JmsUlP385UtfSq/8UaLmmjv2wBLWjcSq8/dUpQplTIt/HSSJDS7qcAyKfM+Vm
+	/bPDTWMG9gH7Xa92gILA3qBdxXY4VnSZtSiNuXUNTmd06UPek6rcst1MLzoVNP6w3kgRPB9pPzn
+	6FdgA0m9RPJ3anTyxVySF3+Uu/RCRcEOkqp882VZBEYRo1UBzzVFFDwuxA9JbMD+NoNz75THj+7
+	nqvfc3ATxzTR4kDBZe31fZeg==
+X-Received: by 2002:a05:620a:294d:b0:949:686f:6267 with SMTP id af79cd13be357-94afdf4e48fmr367755385a.76.1797099283748;
+        Sat, 12 Dec 2026 10:14:43 -0800 (PST)
+Received: from gmail.com ([130.127.133.238])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4be0fa1sm519676285a.14.2026.12.12.10.14.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 10:13:07 -0800 (PST)
-Date: Sat, 12 Dec 2026 20:13:05 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Bryan O'Donoghue <bod@kernel.org>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Hans Verkuil <hverkuil+cisco@kernel.org>, linux-media@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/5] media: iris: sort out the 10-bit support on HFI Gen1
-Message-ID: <bpjh2eiesf542et7jt7arxavfszs2j5xxrxmmjvbdvn6nnlg4f@ameuyufxl5uh>
-References: <20261206-b4-iris-gen1-10bit-v1-0-a01a8b901ce1@oss.qualcomm.com>
- <329c244c-77bc-47a7-b979-6b3c1cbd4706@linaro.org>
+        Sat, 12 Dec 2026 10:14:42 -0800 (PST)
+From: Mohammad Mosafer <mohsafer@gmail.com>
+To: gregkh@linuxfoundation.org
+Cc: linux-kernel@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	mohsafer@gmail.com,
+	raghunathpalla.0209@gmail.com,
+	shuangpeng.kernel@gmail.com,
+	syzbot+6227549bd2c8a1ec8ba0@syzkaller.appspotmail.com
+Subject: [PATCH v6] usb: gadget: f_fs: fix use-after-free of ffs_dev in ffs_data_put()
+Date: Sat, 12 Dec 2026 18:14:21 +0000
+Message-Id: <20261212181421.155780-1-mohsafer@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <2026121110-had-gooey-933b@gregkh>
+References: <2026121110-had-gooey-933b@gregkh>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,52 +102,179 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <329c244c-77bc-47a7-b979-6b3c1cbd4706@linaro.org>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA3MiBTYWx0ZWRfX1jqQfI82d5DR
- 7be5z0dSJlYn5B1Zg33Gr1eQ1jnB/Ps+vretZfaioCuvdeej3Hf3KwidvE0Ls+z8f7cT41IIO8s
- PzoCWIEA8Hz2O0Aasgiooj9TaGELzXCoEF619ulOcsrbuc9aeUuzw3F8Hi2QnGU79vx9e9ko1/F
- K8+aZHuPKq0Pt9ktjhib/1hbESWNMK+Jcfc0zmhlU5qnD8xXVqbR7+AndQza7frzV/o+TS2HsWr
- Ar9tiUExY5E1kuRbyyk/fcg+lyfLJ2V5wRC+vc9WvgRdF4ALR2Ag5Ow/JMiVpEC/DihyImVZf/M
- Yct6/vzzp0N27mS3RdbpTGjAEAzKi9yHCgcyfK2piug0v1381cL3mTUUfPgXuehmiZHmhM11u3T
- t2bWOdn0Ms9VL6bZd5zth/HZj+4W3dd1vuSBIsiiWkXvfPNpES+MovWi95v8Al/QWnn8NDSGZqt
- Xrf8B2tGZAvm14/bVJA==
-X-Proofpoint-ORIG-GUID: tLaAFkLZgi7IzK2eXPT8XphFIHB2_hrx
-X-Proofpoint-GUID: tLaAFkLZgi7IzK2eXPT8XphFIHB2_hrx
-X-Authority-Analysis: v=2.4 cv=FYCiV5+6 c=1 sm=1 tr=0 ts=6b1d8eb5 cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=VwQbUJbxAAAA:8
- a=KKAkSRfTAAAA:8 a=Gm1jezuJ2khXiIhmKS4A:9 a=CjuIK1q_8ugA:10
- a=a_PwQJl-kcHnX1M80qC6:22 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA3MiBTYWx0ZWRfXz9o3ZagFSpiC
- OPHVsrXKM5P9Tl1JV6XARNQlznyY+eS/TFbZa5YkX78CkWYHJy5a1WRXo1DDT+/eKToLYMtSUHE
- uG2KwF50/lzSlQJZJ1YJGn0NjU+0TBg=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 spamscore=0 lowpriorityscore=0 suspectscore=0
- bulkscore=0 malwarescore=0 phishscore=0 clxscore=1015 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612120072
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 10:15:43AM +0100, Neil Armstrong wrote:
-> Hi Dmitry,
-> 
-> On 12/6/26 00:09, Dmitry Baryshkov wrote:
-> > Implement missing bits and pieces to properly handle P010, QC010C
-> > (P030+UBWC) and NV21 on HFI Gen1 platforms.
-> 
-> Seems we have colliding changes:
-> https://lore.kernel.org/all/20261202-topic-sm8x50-iris-venc-10bit-v1-0-34673a956222@linaro.org/
+ffs_data_put() reads ffs->private_data before taking ffs_lock: the
+pointer is the argument of ffs_release_dev(), and only that function
+locks.  If ffs_free_inst() runs in between, it clears ffs->private_data
+and frees the ffs_dev, and the putter then reads ffs_dev->mounted from
+the freed dev.
 
-I'll rebase on yours.
+Commit 8db30c7c072a ("usb: gadget: f_fs: fix use-after-free of ffs_dev in
+ffs_free_inst()") closed the wider window in ffs_free_inst() and kept this
+read in front of the lock.  Read ffs->private_data under ffs_lock instead,
+which is where ffs_release_dev() read it until commit ecfbd7b9054b ("usb:
+gadget: f_fs: Fix setting of device and driver data cross-references")
+moved the read to its caller.  The ffs_release_dev() wrapper has no caller
+left after that and is removed.
 
-> 
-> But your adds NV21 !
+The plain reproducer for the syzbot report does not hit this window: the
+putter has to be delayed between the read and the lock.  With a 20 ms
+delay placed there for the test, KASAN reports it on usb-next in 8 of 15
+runs (60 s each), and in none of 16 runs with this patch and the same
+delay:
 
+  BUG: KASAN: slab-use-after-free in ffs_data_put+0x2dd/0x300
+  Read of size 1 at addr ffff888106198349 by task repro/115
+    ffs_data_put+0x2dd/0x300
+    deactivate_locked_super+0xa3/0x150
+    cleanup_mnt+0x9a/0x130
+    ... reached via umount(2)
+  Allocated by task 113:
+    ffs_alloc_inst+0x109/0x360
+    try_get_usb_function_instance+0xf1/0x190
+    usb_get_function_instance+0xd/0x50
+    function_make+0x138/0x330
+    configfs_mkdir+0x48b/0x1090
+  Freed by task 113:
+    kfree+0x129/0x3c0
+    ffs_free_inst+0x1d7/0x290
+    usb_put_function_instance+0x8a/0xc0
+    config_item_cleanup+0xe0/0x1d0
+    configfs_rmdir+0x773/0x9c0
+
+Fixes: ecfbd7b9054b ("usb: gadget: f_fs: Fix setting of device and driver data cross-references")
+Cc: stable@vger.kernel.org
+Reported-by: syzbot+6227549bd2c8a1ec8ba0@syzkaller.appspotmail.com
+Link: https://syzkaller.appspot.com/bug?extid=6227549bd2c8a1ec8ba0
+Signed-off-by: Mohammad Mosafer <mohsafer@gmail.com>
+---
+Hi Greg,
+
+Rebased on usb-next (d6ed2c3c5bb6).  Raghunath's 8db30c7c072a is there now
+and carries the ffs_free_inst() part of v5, so what is left of this patch
+is its ffs_data_put() part; the subject now says so.
+
+8db30c7c072a keeps ffs_release_dev() as a wrapper for ffs_data_put(), and
+the pointer is read before the wrapper takes ffs_lock, so that window is
+unchanged.  usb-next checked with the same reproducer and the same KASAN
+setup as before, on kernels built from d6ed2c3c5bb6 (KASAN report / runs):
+
+  tree                      plain 60 s   plain 300 s   stalled 60 s
+  usb-next                       0 / 3          0 / 1        8 / 15
+  usb-next + this patch          0 / 3          0 / 1        0 / 16
+
+"stalled" is the putter delayed 20 ms between that read and the lock; one
+more usb-next run with the stall never booted and is not counted.  The
+offsets in the report above are from that test kernel.
+
+With this patch and CONFIG_PROVE_LOCKING=y, the reproducer ran 60 s and
+180 s without a lockdep splat.
+
+Changes in v6:
+- Rebased on usb-next (Greg KH).  The ffs_free_inst() change is there as
+  8db30c7c072a, so only the ffs_data_put() fix is left; the subject and
+  the commit message now describe that.
+- _ffs_release_dev() keeps the lockdep_assert_held(&ffs_lock) asked for
+  on v3, next to the __must_hold() that 8db30c7c072a added.  The comment
+  that named the removed wrapper goes with it.
+- Cc: stable, as in 8db30c7c072a.
+- Link: instead of Closes: for the syzbot report: 8db30c7c072a closes it,
+  this fixes the remaining part of it.
+
+Link to v5: https://lore.kernel.org/r/20261204182530.178997-1-mohsafer@gmail.com
+
+Changes in v5:
+- No code change.  Explain why the ffs_func_unbind() fix does not fix
+  this issue (Greg KH), and how this relates to the other fix for the
+  same race; both checked against each other with the reproducer.
+
+Link to v4: https://lore.kernel.org/r/20261120194656.336875-1-mohsafer@gmail.com
+
+Changes in v4:
+- Fix the Fixes tag: the defective shape (the release-then-free window
+  in ffs_free_inst() and the unlocked ffs->private_data read in
+  ffs_data_put()) was introduced by ecfbd7b9054b ("usb: gadget: f_fs:
+  Fix setting of device and driver data cross-references"), not by
+  5920cda627688c, which predates the bug (Sashiko review bot).
+
+Link to v3: https://lore.kernel.org/r/20261120192415.335646-1-mohsafer@gmail.com
+
+Changes in v3:
+- Drop the explanatory comment in ffs_free_inst(); it duplicated the
+  commit message (Greg KH).
+- Enforce the caller-holds-the-lock contract of _ffs_release_dev()
+  with lockdep_assert_held(&ffs_lock) instead of a comment (Greg KH).
+
+Link to v2: https://lore.kernel.org/r/20261006214940.158352-1-mohsafer@gmail.com
+
+Changes in v2:
+- Re-read ffs->private_data under ffs_dev_lock in ffs_data_put(): the
+  unlocked argument read raced with a concurrent ffs_free_inst() freeing
+  the dev while the putter waited on ffs_dev_lock (flagged by the
+  Sashiko review bot).
+- Drop the now-unused ffs_release_dev() wrapper.
+---
+ drivers/usb/gadget/function/f_fs.c | 22 ++++++++++------------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/function/f_fs.c
+index d9b8c05f053c..8dcbc08a9a93 100644
+--- a/drivers/usb/gadget/function/f_fs.c
++++ b/drivers/usb/gadget/function/f_fs.c
+@@ -291,7 +291,6 @@ static void _ffs_free_dev(struct ffs_dev *dev);
+ static int ffs_acquire_dev(const char *dev_name, struct ffs_data *ffs_data);
+ static void _ffs_release_dev(struct ffs_dev *ffs_dev)
+ 	__must_hold(&ffs_lock);
+-static void ffs_release_dev(struct ffs_dev *ffs_dev);
+ static int ffs_ready(struct ffs_data *ffs);
+ static void ffs_closed(struct ffs_data *ffs);
+ static void ffs_reset_work(struct work_struct *work);
+@@ -2240,7 +2239,14 @@ static void ffs_data_put(struct ffs_data *ffs)
+ 	if (refcount_dec_and_test(&ffs->ref)) {
+ 		pr_info("%s(): freeing\n", __func__);
+ 		ffs_data_clear(ffs);
+-		ffs_release_dev(ffs->private_data);
++		/*
++		 * ffs->private_data must be re-read under ffs_dev_lock:
++		 * a concurrent ffs_free_inst() may have NULLed it and
++		 * freed the dev it pointed to.
++		 */
++		ffs_dev_lock();
++		_ffs_release_dev(ffs->private_data);
++		ffs_dev_unlock();
+ 		BUG_ON(waitqueue_active(&ffs->ev.waitq) ||
+ 		       swait_active(&ffs->ep0req_completion.wait) ||
+ 		       waitqueue_active(&ffs->wait));
+@@ -4376,12 +4382,11 @@ static int ffs_acquire_dev(const char *dev_name, struct ffs_data *ffs_data)
+ 	return ret;
+ }
+ 
+-/*
+- * Same as ffs_release_dev(), for callers that already hold ffs_lock.
+- */
+ static void _ffs_release_dev(struct ffs_dev *ffs_dev)
+ 	__must_hold(&ffs_lock)
+ {
++	lockdep_assert_held(&ffs_lock);
++
+ 	if (ffs_dev && ffs_dev->mounted) {
+ 		ffs_dev->mounted = false;
+ 		if (ffs_dev->ffs_data) {
+@@ -4394,13 +4399,6 @@ static void _ffs_release_dev(struct ffs_dev *ffs_dev)
+ 	}
+ }
+ 
+-static void ffs_release_dev(struct ffs_dev *ffs_dev)
+-{
+-	ffs_dev_lock();
+-	_ffs_release_dev(ffs_dev);
+-	ffs_dev_unlock();
+-}
+-
+ static int ffs_ready(struct ffs_data *ffs)
+ {
+ 	struct ffs_dev *ffs_obj;
 -- 
-With best wishes
-Dmitry
+2.34.1
+
