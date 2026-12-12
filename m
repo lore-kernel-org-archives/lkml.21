@@ -1,72 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797043777;
-	b=sBdzDkETb01SZDOC8hazS/L27Ucie8y1pN7rU68T1BzRr3XrO/Wi49hf/mfWcfkOWZ7J
-	 M6a39VmrjBOjaQm7UO+xiYr2pSDMm1FeUNQF/sKIL2iGzf0DOYGDRJ5ZmEdx1tuTSqQ/7
-	 Ex0Zg91+Og7I42hVvtM80oB1uONyta8ra6oTZB2BOAlSl803fDIzOaE8YrhtWkWAxNvet
-	 BKX/ATPvbIJvJWtJpiyL6c2/j48uCBUObM17WHT9PKV82YNdvNXNzGCSalAvpFsXMRvyN
-	 ZOOMWGF409eEu6GsbxyU4RbGPYp5DaOU4DHGsboKJAhO3GyoXCYnGV0225BUug5z1Kw==
+	t=1797044275;
+	b=msKeVXJSQCIEO1SWnJisuzI6ksPH68IINNs+UnByJ3aWTs+kSUrfzKkaQYT0gKEbtoEU
+	 PtBsTTK98CSleC/qMzot4/Mr30owgOIIw9OkdQ5hRVA6wNbAWstXkoSwM0lQ5RtRXqmGQ
+	 nlQ9L1KbIltFmxyWnoahUFh5iP3zl5QhMhdLO6797KtxE3yxy7qabLmR64E2BrjGTheTM
+	 L9wujac8ZHJlIxP9mVx8UCuGmBF3ajzLAvTqGTyatWVblToEGrHBRjThqm/3VQzeWnbd/
+	 xyrx4IPPwlRH+eCvHyehDfDf6jQgqHXpuWgCyotD/NMACJKVvIenGKj8l+dud1PrV7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797043777;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=QBApDO4MU8f/FHi4icD+UXM4QuA4YDm7q+hFdJbaOJs=;
-	b=5PxprxLP8VCKspDaE43imk2OzDRk2PEENX0pnHooj/Vp0bvdJbTxIts1jTMu5i+0ENor
-	 b7/HWabvdyxrpUdK13bwtD0wFr1SiC3hQdUy20hU3tZlslQ2bQHaal9KV1EyJZmVBSUeD
-	 JBZ+/oyvsU9oN+H2MN+pmzdipRJ39/m5PpPfS0yDE7n/UbaDn7TLbURMT+GvEE4ZOc/ws
-	 7tGz4xi8pJOXgayWT/5ohSSG0baEoYoGGicxBI7t2IHWtoCpnlYtMCndGsLeVHqWHe4De
-	 TOJTWy13Nf9quv4/DpFkkikL4puGFUsn9V3EnIlBmySJp10uQV9CfkvRFwN0ti99HqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797044275;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=EeHPCDm0eJnvdOC8N2VG2iVCqGkZlWXxsSonn4R3r00=;
+	b=H6GjorYXWpas1smPe7BKWufdiQaoMv3KGySuTCriawq+3bkpkKjlNMBP8p/de7LccRlN
+	 3lsE0JlTKjdJnikIEQ7kAPQCkHTzbzkeuNUDqmBJhCJC56JyjaK3StenQYLalbzTnPZE+
+	 83033eYlfn96wkMNknrSKjAXKkMtNeRNSCSlnyMJYaTpd/VChl+t1YCL2pXpnD12wptEX
+	 pjeuzqbyAQ7TDhrfaNoKZqvakui56BGan8TEpetgi3SbgkBZniHpscQQ8LoN3YMKg4dU0
+	 f7O3GlH0HemC4GYZRO/Javkam3Y8ZOI9jy734OJL92+jN5p7+a1gzvIm9Ad7O8cmGvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EqfXMw+6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MfBN1jsl;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 041F4606A31A;
-	Sat, 12 Dec 2026 02:49:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A45D606A31D;
+	Sat, 12 Dec 2026 02:57:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A45D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EqfXMw+6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D751B1F01562;
-	Sat, 12 Dec 2026 02:49:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797043776;
-	bh=QBApDO4MU8f/FHi4icD+UXM4QuA4YDm7q+hFdJbaOJs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EqfXMw+6qBc//jyctQNYEo+R2Fo4D6XlUP6vOw65ij2OEVpfB9ZrEMXu7blX5gThZ
-	 YDGOgxoIMIYqIsApiRY67Qy9IU5APyvumBDjGSJMQiseOWocwzJmkufRBwG+zbioi8
-	 hK8Hx/ZxttLg5VOVNttBgSph0apLVHK8CUFhs9TMbZ3i2Vv50N605GoCBCj7h/JU/M
-	 dbQ0N1DQpBCijQVyS0T0Tl/83U9+9XwbRUolbQysNv+2jZjQiulJkLtvHWUiVbZGK2
-	 5K5k4YDmoqu90tOY89k1VD09EOlbF/6XcLuWkEHexZ+a2LABTeB7DizpUDQTIMK0lw
-	 aVKSg7qFiLc5A==
-From: SJ Park <sj@kernel.org>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MfBN1jsl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Ee
+	HPCDm0eJnvdOC8N2VG2iVCqGkZlWXxsSonn4R3r00=; b=MfBN1jsld+bnrwozUN
+	HjTtfQF7aXZgur4djsHwtWfCUUX9YXGmPO972HYIcV9YKjv0jhrsdTWc3PCFFHbg
+	NtW2HnnFh2gSAwrXN0Feht/Sq/yfDis0au1yzvrabS6X2+foB/hwD9kLZmeNqvNi
+	hCPressS4Yf+iSYFMzLN5Lq/c=
+Received: from 151-fedora (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3t0wPuBxrE1LbPA--.59700S2;
+	Sat, 12 Dec 2026 10:57:20 +0800 (CST)
+From: Zongqi Liu <13343032355@163.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: SJ Park <sj@kernel.org>,
-	stable@vger.kernel.org,
-	patches@lists.linux.dev,
+Cc: Andy Shevchenko <andy@kernel.org>,
+	linux-staging@lists.linux.dev,
+	linux-fbdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	torvalds@linux-foundation.org,
-	akpm@linux-foundation.org,
-	linux@roeck-us.net,
-	shuah@kernel.org,
-	patches@kernelci.org,
-	lkft-triage@lists.linaro.org,
-	pavel@nabladev.com,
-	jonathanh@nvidia.com,
-	f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com,
-	rwarsow@gmx.de,
-	conor@kernel.org,
-	hargar@microsoft.com,
-	broonie@kernel.org,
-	achill@achill.org,
-	sr@sladewatkins.com
-Subject: Re: [PATCH 6.18 000/583] 6.18.68-rc2 review
-Date: Fri, 11 Dec 2026 18:49:28 -0800
-Message-ID: <20261212024929.155992-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261211105211.123655142@linuxfoundation.org>
-References: 
+	Zongqi Liu <13343032355@163.com>
+Subject: [PATCH v3] staging: fbtft: fix unaligned access in define_fbtft_write_reg
+Date: Sat, 12 Dec 2026 10:57:00 +0800
+Message-ID: <20261212025700.229039-1-13343032355@163.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,56 +63,65 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3t0wPuBxrE1LbPA--.59700S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ArW7Gr4UuF4Dtw4DuF4kZwb_yoW8CFW7pF
+	WqkryqgrZ5Ga1jkw4j9F47ZFy3u39rJFyUGrWft34Yvr9FgFs5XrWkKFykKw1Fk397ur43
+	CF1aqr1UG3ykAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0p_zVbUUUUUU=
+X-CM-SenderInfo: jprtjkqtqtjjivv6il2tof0z/xtbC8RAUKWscuBCPHwAA3T
 
-Hello,
+When 'startbyte' is enabled, the buffer pointer is advanced by one byte
+(buf = par->buf + 1). For 16-bit data types (e.g., u16), this results in
+an unaligned memory access when dereferencing the pointer.
 
-On Fri, 11 Dec 2026 12:06:14 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
+On architectures with strict alignment requirements (such as ARM),
+this causes an alignment fault and a kernel panic.
 
-> This is the start of the stable review cycle for the 6.18.68 release.
-> There are 583 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
- 
-[...]
-> Lorenzo Stoakes (ARM) <ljs@kernel.org>
->     mm/vma: drop mm asynchronously in vma_start_read()
+Use put_unaligned() to safely write the data regardless of the pointer's
+alignment. The pointer arithmetic itself is left unchanged.
 
-I found this patch (commit 05ba2b7861c2 on linux-stable-rc.git) breaks
-!CONFIG_MMU kernel build on my system, like below.
+Signed-off-by: Zongqi Liu <13343032355@163.com>
+---
+Changes in v3:
+  - Fix the commit message to match the actual fbtft code changes.
+  - Fix duplicate Signed-off-by and changelog placement.
+---
+ drivers/staging/fbtft/fbtft-bus.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-    kernel/fork.o: In function `__put_task_struct':
-    fork.c:(.text+0x7e2): undefined reference to `mmdrop_async'
+diff --git a/drivers/staging/fbtft/fbtft-bus.c b/drivers/staging/fbtft/fbtft-bus.c
+index 30e436ff19e4..4e1d7ba58d01 100644
+--- a/drivers/staging/fbtft/fbtft-bus.c
++++ b/drivers/staging/fbtft/fbtft-bus.c
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0
+ #include <linux/export.h>
+ #include <linux/errno.h>
++#include <linux/unaligned.h>
+ #include <linux/gpio/consumer.h>
+ #include <linux/spi/spi.h>
+ #include "fbtft.h"
+@@ -39,7 +40,7 @@ void func(struct fbtft_par *par, int len, ...)                                \
+ 		offset = 1;                                                   \
+ 	}                                                                     \
+ 									      \
+-	*buf = modifier((data_type)va_arg(args, unsigned int));               \
++	put_unaligned(modifier((data_type)va_arg(args, unsigned int)), buf);  \
+ 	ret = fbtft_write_buf_dc(par, par->buf, sizeof(data_type) + offset,   \
+ 				 0);                                          \
+ 	if (ret < 0)							      \
+@@ -52,8 +53,9 @@ void func(struct fbtft_par *par, int len, ...)                                \
+ 	if (len) {                                                            \
+ 		i = len;                                                      \
+ 		while (i--)						      \
+-			*buf++ = modifier((data_type)va_arg(args,             \
+-							    unsigned int));   \
++			put_unaligned(modifier((data_type)va_arg(args,        \
++						unsigned int)), buf);         \
++			buf++;						      \
+ 		fbtft_write_buf_dc(par, par->buf,			      \
+ 				   len * (sizeof(data_type) + offset), 1);    \
+ 	}                                                                     \
+-- 
+2.56.1
 
-I confirmed simple change like below fixes it:
-
-'''
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -1719,7 +1719,15 @@ static inline bool reclaim_pt_is_enabled(unsigned long start, unsigned long end,
- void dup_mm_exe_file(struct mm_struct *mm, struct mm_struct *oldmm);
- int dup_mmap(struct mm_struct *mm, struct mm_struct *oldmm);
-
-+#ifdef CONFIG_MMU
-+
- /* mmap_lock.c */
- void mmdrop_async(struct mm_struct *mm);
-
-+#else
-+
-+static inline void mmdrop_async(struct mm_struct *mm) {}
-+
-+#endif
-+
- #endif /* __MM_INTERNAL_H */
-'''
-
-The mainline commit for the patch (75404e07663b) has no such issue, since the
-function definition on it is not guarded by CONFIG_MMU.
-
-Maybe we need to add another dependency commit, or add a quick fix like above?
-
-
-Thanks,
-SJ
-
-[...]
