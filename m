@@ -1,75 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797064050;
-	b=UdhcAVfUx7y74eCOzUcgBfpaaYNWtlckvR7tohqejKwXC+kiioGdq2sf6IFs7BeX3FpL
-	 ph9XOApXkx9lgDt1ASD1PvjC8FkR3y0Ipr9qVSi9Qzo4+yWMgcC4cfFf+a40WNqmQfOTX
-	 piULpJ1LztR8ZyT+HLqR5nN9ka3oYqjXz7pLEhLhmbbulsaS+y/HmRm1+A6VED+BwH0/R
-	 5imybECFTvZbuq2iG3OlBhP+M/ZUg2ComLEWIn8TCqVkfs/g5aPc3jBl+vtNt4y41gt3g
-	 dZqpTJUSHhika1TqilOaRjw2pSoXhvB5WX499JST+UEQcQKNwilHwoZBeXA0zyuR+Xg==
+	t=1797064152;
+	b=l3ja0xNAgh6xw/zU2DeKSN+RxDjg0HfmcAylD9176ak58fmx6H3hrJ9gXnAaFgImDZYp
+	 Sfhzvv1mtTPo3xIXByXvhckkzbaaLx+53hRNgEW40QMVDxvl4GRGtjG+DdMr2ygypm7UC
+	 rO3FqXhqIEHfDHs4zO+zRbRvImt4EOdcX0qkWlV4H3AvwP1NqKizIzbUXgV0rW6vy6k8k
+	 5wSTMAvM7DOpnSjRbKudW0kjDOZeVeL3S3xrt34hTJlZlA8pHNcJovSJluhsSTW7MMihs
+	 EUkW+zGcrwC7Qb+Hp3ASWJXMnWWYt5tvAWFljFBAqtoYbgj7fABVvJuKDPaFdTHlSRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797064050;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=g4C6hC1rTbUvoQnN72iC136ZmWQWkNvLi4lT7UA+THo=;
-	b=kB3BTiTJecMQMhQChmTboB0sW60+REx7PkYqtjS12tVly1yMaKiHnuo0r1LdwQ6PbVrL
-	 rGQcg2D6SLOs3xbcW2PpNLAdYMYwzU9v+SpGNvldkvzx8N73Z7irtxx0GWIS099gp8UCy
-	 obi1wPzSO81Qg28codUFsqWCRTUbsgjX5unsJMJxF5QiBJ/Kqe7CW5gSPcIKuUgI5cPZp
-	 KBaV+AVzYfyECEc7gXuzpB+uMc2M2cg+OU5P2xzYX7y2a/Gv74J5O1gN7/QdAzjbWbvNr
-	 pDt8I0GooPs5FF1c5enkzd4utxVY5tPZHr3fRX6l2zKTuVlC86zNRxZ/gfheauqMpfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797064152;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=fmRl1dyyeFAw8yrVKnizqi8nyTywpsrVPP5KVVnZwJo=;
+	b=Qr5qE7uaGAxVXnTNWvg5ZhR/fvqz4TEo6t+NXUes+4BI6HpBR+JMID2RMRAj1R0T8WS5
+	 fMJhjq4TyfYT2VjYYPqiCXNx/VW+iv6KcnZFSm9sVxWVb0HxGhgHBGinmH0N2E/skGg3j
+	 4F3sZSKUuhr/FU3t3OgRPZA3RMLgAkTomJOk67J8ed3vrFsanC1KkuWCciLcBfOVqQbtH
+	 ImtHmfiaDNjXhTocSX2CJh7Up8rDdM9MN39uW2Mp98n6Mbb/AjirfVcQJOhtYQTj2adaY
+	 VwXxcXWytIK0wH3ZbFuCwwYTCCxS2twfmEWYuLpGeXj7rTeUA0fxFy3VngCG3XbjOgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EFOUqO2S;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Q9bYTJvZ;
+	arc=none smtp.remote-ip=35.89.44.39
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A31606A31A;
-	Sat, 12 Dec 2026 08:27:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91A31606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D5CC606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 08:29:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D5CC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EFOUqO2S
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797064049; x=1828600049;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=g4C6hC1rTbUvoQnN72iC136ZmWQWkNvLi4lT7UA+THo=;
-  b=EFOUqO2S6i40xqb2Am5USHhGkBZOO07KYz3PS4iFZLYy5IQ6naRTiS40
-   48QsyyG1ywM+EA86s6CBu1Ve2PXk/2J0BXMziu/l4TneckHbMzR84gDF4
-   bXwMdoUdQbtRLizxNkkRhNNlfNqGZ7vIAwYR7Cua67/j8Hz/ysRGxnLvQ
-   V31iwerxmfcIFpsf/xgOox4k8ziprI0sXiHP3L567J3+AGHfJRT8ra1HI
-   zv4ClRRAY6+CxrvAKY8u3IK4k/tuZk1KCUBCTZs+WuTOOL/b0SKl2+EZ8
-   tlxz1rxfveKI7uGTus1yKuP0zicrjFP9yUNHCulpWTG4aIGPd8mM+IoLp
-   g==;
-X-CSE-ConnectionGUID: JnjtuqH9SuCUksefMfQV4g==
-X-CSE-MsgGUID: Zg8JSKgiQCmuUeZhTn6waA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6001305"
-X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="6001305"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 00:27:29 -0800
-X-CSE-ConnectionGUID: m4CvdBdbR1yArTsXmH2bmQ==
-X-CSE-MsgGUID: 7g2OQ/NqQr24gUKHwE7sNQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="15846454"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.48])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 00:27:27 -0800
-Date: Sat, 12 Dec 2026 10:27:24 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Joseph Telaak <joseph@telaak.dev>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>, linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org
-Subject: Re: [PATCH] serial: 8250: Check THRE in the LSR on polled ports
-Message-ID: <ax0FbCZrYomZaZlt@ashevche-desk.local>
-References: <20261211-serial-8250-polled-thre-v1-1-4ec23e18149f@telaak.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Q9bYTJvZ
+Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
+	by cmsmtp with ESMTPS
+	id c1umxl8mJyb4YcITfxTiA1; Sat, 12 Dec 2026 08:29:12 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id cITfx9eOT4QrncITfxnuIW; Sat, 12 Dec 2026 08:29:11 +0000
+X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b1d05d7
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=pGLkceISAAAA:8 a=7K_T5p_TrcnaJoUhF3oA:9 a=QEXdDO2ut3YA:10
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=fmRl1dyyeFAw8yrVKnizqi8nyTywpsrVPP5KVVnZwJo=; b=Q9bYTJvZP9td
+	QoxV/RBbHQGrNqzZkwTJUVkRkF9gFMBeRFcxz6a/6Z/6A7IgIYc6qppJJqcOdkmonhs3U2s8OSXqJ
+	BLSsqHI5doQ6ddWsPx2+qlDy9hj9o8N93VhoNMAfgm9EoBmOFZHhGRaw9EONVkCPt3MCUSe/gkmvW
+	an9Kx3MGCrVQDsnxG/gImT92Y/c/6qbEVmztHediOPGBxjnEZOJ03f798EbUa3XtrxkVszXqUBZyW
+	2g8FBImS0WQrH/bjsWqSpZfkE32wa6HZRv0FfDYuYp0CXDVo+7DqRU3l/E7vbTuSPOxuLLuEj2W5k
+	URJAkFF9GGpIqb9N6vCn1g==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:60604)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xcITf-00000001R7B-0NAW;
+	Sat, 12 Dec 2026 13:59:11 +0530
+Message-ID: <a6335d9c-fcec-4e51-ad32-a023f7234a87@roeck-us.net>
+Date: Sat, 12 Dec 2026 00:29:09 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,44 +76,219 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211-serial-8250-polled-thre-v1-1-4ec23e18149f@telaak.dev>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] watchdog: pretimeout: Use raw spinlock
+To: sashiko-reviews@lists.linux.dev,
+ ShanShanZhang <shanshanzhang711@gmail.com>, linux-watchdog@vger.kernel.org
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261212072755.52338-1-shanshanzhang711@gmail.com>
+ <sashiko-outbox-265167@kernel.org>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <sashiko-outbox-265167@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xcITf-00000001R7B-0NAW
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:60604
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 1
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfKruijDVPVDyYsEeuiE271tlL15tcQBvkh19HBtGiOYjUcFT0brmojmEPjRjAxx4y47ERGVNgZGLtn/jjKniv49bnxM7phdsDsrNTDKjEuK5h38dxWAk
+ 6hPOHBx7KOJ3Jw64dH7+7bKkjTFErwz/P4kDMYgqkUiGfjxc/t8ntQB4WBwxEhHVTrqTOMkTY0pptzuB5kXH7ftX5aIvLhc0uC+mf6VCk4foMSN0ht5YuNR/
 
-On Fri, Dec 11, 2026 at 07:51:52PM -0500, Joseph Telaak wrote:
-> serial8250_THRE_test() returns early for a port without an interrupt,
-> before it even looks at UPF_BUG_THRE, so a polled port whose UART does
-> not report THRE in the IIR never gets UART_BUG_THRE. serial8250_timeout()
-> then services it through the IIR alone: serial8250_handle_irq() sees no
-> interrupt pending and returns, and the transmitter is refilled only when
-> a receive or modem status interrupt happens to be pending.
+On 12/11/26 23:40, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [High] watchdog: pretimeout: kfree() called under raw_spin_lock_irq()
+> - [High] watchdog: holding raw pretimeout_lock across governor
+>    pretimeout() callback
+> - [Low] watchdog: pretimeout: inaccurate PREEMPT_RT claims in commit
+>    message
+> --
 > 
-> The XScale UARTs of the Intel CE5300 behave this way. The CE4100 has the
-> same erratum and works around it with its own serial_in in
-> 8250_ce4100.c, which is installed only for the ports that platform code
-> sets up.
+> commit 21aaba7892ec77bd48226115b5721b0cc286bbdf
+> Author: ShanShanZhang <shanshanzhang711@gmail.com>
 > 
-> Move the transmit step of serial8250_handle_irq_locked() into
-> serial8250_handle_thre(), and call it from serial8250_timeout() with the
-> LSR while THRI is enabled. A UART that reports THRE in the IIR has been
-> serviced by then, so this adds an LSR read per poll while transmitting.
-> The backup timer is no substitute: it would replace serial8250_timeout()
-> and so stop receive and modem status handling, and its check for queued
-> data would leave THRI set after the last character instead of stopping
-> the transmitter.
+> watchdog: pretimeout: Use raw spinlock
+> 
+> This commit converts pretimeout_lock in drivers/watchdog/watchdog_pretimeout.c
+> from a regular spinlock_t to a raw_spinlock_t and updates all of its lock
+> and unlock call sites accordingly.
+> 
+>> watchdog_notify_pretimeout() is exported to watchdog drivers and is not
+>> limited to process context.  It is called from hrtimer callbacks, the
+>> generic hrtimer-based pretimeout support, softdog, and many hardware
+>> watchdog interrupt handlers, including those used by aspeed, dw, imx,
+>> keembay, marvell, mediatek, npcm, orion, pm8916, qcom, realtek,
+>> renesas, sprd and stm32 devices.
+>>
+>> On PREEMPT_RT, pretimeout_lock is a sleeping spinlock_t.  Taking it in
+>> a hardirq or hrtimer context can trigger sleeping-while-atomic reports,
+>> stall the interrupt, or block delivery of a pretimeout event.  That is
+>> particularly severe for watchdog handling because the event may be the
+>> last diagnostic before a reset and the selected governor may need to
+>> log, dump state, or panic.
+>>
+>> Protect the governor pointer and pretimeout list with a raw spinlock.
+>> The governors only log, dump backtraces or panic, and the protected
+>> operations are short list and pointer updates.  The raw lock therefore
+>> matches the required atomic context without changing non-RT behavior.
+> 
+> [Severity: Low]
+> Are the PREEMPT_RT context claims in the commit message accurate for the
+> cited callers?
+> 
+> None of the listed in-tree callers run in hardirq or hard-hrtimer context
+> on CONFIG_PREEMPT_RT: watchdog_hrtimer_pretimeout and softdog use
+> HRTIMER_MODE_REL (softirq on PREEMPT_RT), renesas_wwdt uses a threaded
+> IRQ, imx_sc_wdt runs from a workqueue, and the remaining
+> devm_request_irq() drivers omit IRQF_NO_THREAD and IRQF_PERCPU so they are
+> force-threaded.
+> 
+> The last paragraph also states that only short list and pointer updates
+> are protected, whereas pretimeout_lock is still held across kfree() in
+> watchdog_unregister_pretimeout() and wdd->gov->pretimeout(wdd) in
+> watchdog_notify_pretimeout().
+> 
+>> diff --git a/drivers/watchdog/watchdog_pretimeout.c b/drivers/watchdog/watchdog_pretimeout.c
+>> index 02e09b9e396da..9a61dd64bbd33 100644
+>> --- a/drivers/watchdog/watchdog_pretimeout.c
+>> +++ b/drivers/watchdog/watchdog_pretimeout.c
+> 
+> [ ... ]
+> 
+>> @@ -103,14 +103,14 @@ void watchdog_notify_pretimeout(struct watchdog_device *wdd)
+>>   {
+>>   	unsigned long flags;
+>>   
+>> -	spin_lock_irqsave(&pretimeout_lock, flags);
+>> +	raw_spin_lock_irqsave(&pretimeout_lock, flags);
+>>   	if (!wdd->gov) {
+>> -		spin_unlock_irqrestore(&pretimeout_lock, flags);
+>> +		raw_spin_unlock_irqrestore(&pretimeout_lock, flags);
+>>   		return;
+>>   	}
+>>   
+>>   	wdd->gov->pretimeout(wdd);
+>> -	spin_unlock_irqrestore(&pretimeout_lock, flags);
+>> +	raw_spin_unlock_irqrestore(&pretimeout_lock, flags);
+>>   }
+>>   EXPORT_SYMBOL_GPL(watchdog_notify_pretimeout);
+> 
+> [Severity: High]
+> Can holding raw pretimeout_lock across wdd->gov->pretimeout(wdd) violate
+> raw lock nesting and stall hard IRQs?
+> 
+> When the dump governor is active, pretimeout_dump() calls
+> trigger_all_cpu_backtrace().  On sparc64, arch_trigger_cpumask_backtrace()
+> acquires the non-raw spinlock_t global_cpu_snapshot_lock, which nests a
+> sleeping lock inside raw pretimeout_lock and triggers a lockdep invalid
+> wait context splat under CONFIG_PROVE_RAW_LOCK_NESTING.
+> 
+> On CONFIG_PREEMPT_RT, nmi_trigger_cpumask_backtrace() can also busy-wait
+> with mdelay(1) for up to 10 seconds (NMI_BT_TIMEOUT_SEC) while hard IRQs
+> and preemption are disabled.
+> 
+> On architectures whose backtrace IPI is maskable (such as arm64 without
+> SDEI or pseudo-NMI), another CPU spinning in
+> watchdog_pretimeout_governor_get() with hard IRQs disabled cannot service
+> that IPI until the 10-second timeout expires.
+> 
+> Protecting wdd->gov with RCU and waiting with synchronize_rcu() in
+> watchdog_unregister_governor() would avoid holding the raw spinlock across
+> the governor callback.
+> 
 
-> ---
-> Tested on a CE5300 whose XScale UARTs are polled (irq 0): a
-> microcontroller on one of them answers its commands at 460800 baud,
-> and without this change it receives nothing. Built with W=1.
+Does that mean that this is solving a non-problem ? Has an actual problem
+been observed anywhere ?
 
-Wow, which variant of quirks does this use? I mean if it from CE4100 family?
+Guenter
 
-
--- 
-With Best Regards,
-Andy Shevchenko
-
+> [ ... ]
+> 
+>> @@ -205,7 +205,7 @@ void watchdog_unregister_pretimeout(struct watchdog_device *wdd)
+>>   	if (!watchdog_have_pretimeout(wdd))
+>>   		return;
+>>   
+>> -	spin_lock_irq(&pretimeout_lock);
+>> +	raw_spin_lock_irq(&pretimeout_lock);
+>>   	wdd->gov = NULL;
+>>   
+>>   	list_for_each_entry_safe(p, t, &pretimeout_list, entry) {
+>> @@ -215,5 +215,5 @@ void watchdog_unregister_pretimeout(struct watchdog_device *wdd)
+>>   			break;
+>>   		}
+>>   	}
+>> -	spin_unlock_irq(&pretimeout_lock);
+>> +	raw_spin_unlock_irq(&pretimeout_lock);
+>>   }
+> 
+> [Severity: High]
+> Does watchdog_unregister_pretimeout() still call kfree(p) while holding
+> raw pretimeout_lock?
+> 
+> kfree() enters slab_free() -> free_to_pcs() / __slab_free(), which acquire
+> regular spinlock_t locks (such as cpu_sheaves->lock and n->list_lock) that
+> can sleep on CONFIG_PREEMPT_RT and trigger lockdep invalid wait context
+> reports under CONFIG_PROVE_RAW_LOCK_NESTING.
+> 
+> Saving the unlinked entry in a local pointer and calling kfree() after
+> raw_spin_unlock_irq(&pretimeout_lock) avoids freeing under the raw lock.
+> 
 
