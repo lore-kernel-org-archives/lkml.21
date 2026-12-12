@@ -1,60 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797048143;
-	b=m9VRxY1k/S0vT9HAf32qeRgc+qNfkTudl9ueU5lC5o+XqvCtMRej6vMFQmawbC7PjWJi
-	 XMAvXoUdnLqDGOUbMOrHjlqcIx+ADngTDGRG88cyApUbaHYNRVZkdj+6nwIzkhYQTw4nw
-	 XEH/8fyPkxB4CG/vNp/Dq4FVpVkeVq2RmFwB4DfPL5fDA98Ghhm2gj4Mf+j2BSqFatKNT
-	 nvfZ/OYOlKHMVnNMVpajUYAeUsM+HF3V0wWeRtmhlHY9/TFUoHMB75ueYmkE7KJEV2LBb
-	 2T/3RZA6spdRzSclTzuLUnVapUAkriZTsmaGn+cmST38+xYsKAptrrr5hc3IhFeTtKA==
+	t=1797048146;
+	b=1/sGMUZZAR1o+o3H5vutRW+cUvZz91QNY2nSJZGRxq1CIS3zFlEe1W3UEQ2zojKDnc6B
+	 qn28CsUCFSYCjOgtg7GeTKdPAzImSWB2sUK+1dd3N3Bueke77MmCcQtc57PPfTOj3VhOi
+	 F0GGP33xCRVuxY9oElcJlzMOvQ6zcwhygjuwmn0wqi7OiE7KLiEnU4IxYdvxHmWTQcED/
+	 NUT5PEsJ77KB3xa85HRhaDK765BoM9Uk/+Z0KE7ae+0cob9gjjC6aUH8fDM89f5Qiql1b
+	 1KnKbuRzKlVPCIDzYuRPkIuIe35n0vEWqtD+VryJvaF4a02H53zpesbFGGyTE9OaF3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797048143;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797048146;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=beyPAln6XCRAeWGGY/tI44vuD3YMGLDm8qLbRySPVSM=;
-	b=uf47bU6ciwmxwSslHNkfDyjMflB5hZfb3yZ8k0R1TWbe46zxO89MCTR2fwFO+bnAHFVc
-	 jztufnkfvlGCf03I/HhdXFGpZ4NoVDlnaETVlhu4YnuncezlrL25V9NCuaYlR0K1vnEFp
-	 X0upSIBJXoPBNnp1mMwGsv8kvdJADSogDiVmiPl9d8CIg3kZNwaInwIGt8GHZ/irh7MNh
-	 X+jbXQjJibW2W8Veu+c5YQD0yabANnH3D+1vj2gdr4gqEjf8RYUhFTEfIK0sar+W3oThr
-	 I3U9YDFeVx89R6nzYXVDM54UhoiJA/mYsCEx0KMwFGEsHIguFBb71wZcJWa09cT6KEA==
+	bh=Fc3Nl3QrAs8gYxLYSYnnpqU0nX/dr8atFiWyOEaicEg=;
+	b=ZOrmhYCb+pD0GKV6EU47gKndEoIWUF6FxCfIZoxCak1fYdr0YtwdFHUvGVKB/dNuEgIK
+	 Qx1bKI1MlWcKCJ9QQQ89VkdkTNxVD6zd0fVSGrrAJoUAIhCraZ74fS5ZBOAjyZ6wZpgQh
+	 DImAUvDWqo8z0BKM2Runz00kXfZ6M/rI3tF1OoMT4e1ittmb5+s2yR1OWl8DcQfosopB+
+	 DNL1NrM2ddfYs+/We26kXGNyaiuiPy3r47KfMAEn5edLfCyiILWmZhyI3mNxYj3zEGDFz
+	 wsp7SfFo7phkbnG2P6am1RH9QnvP9QzEyCzgonwZe2Prp+6gps23gk5MIgc4B0kHscQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="FH/pSFg7";
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=n1zS7ocs;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B3DF606A329;
-	Sat, 12 Dec 2026 04:02:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B3DF606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD42606A31A;
+	Sat, 12 Dec 2026 04:02:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CD42606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FH/pSFg7
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=n1zS7ocs
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=be
-	yPAln6XCRAeWGGY/tI44vuD3YMGLDm8qLbRySPVSM=; b=FH/pSFg75FTtDitFpW
-	+50pq7IDvfoR24Owxoy6JtkAgb6Aea0MpfDhufoUCr5h2PzxL5TVxCJuaUbtmCas
-	laFF2D9new7zaYy/JJjBXnHq82Bfl8K6olGX5p9JgQbzQ0XsQmDDTSOSgW9zTyuM
-	KpgIn5581VZTqrqqwn4rF3ob4=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Fc
+	3Nl3QrAs8gYxLYSYnnpqU0nX/dr8atFiWyOEaicEg=; b=n1zS7ocs5DsUbhEEKG
+	cjuTqmEbtvTBStZngMTV7gwtbSbNeLNmlNREOmwAcRWom9DVdU7pHqIoSrZHOpqp
+	zgIrx10v6OdtDKqcwh0RbKOvPSBPPqJNXW/A88mYNouptlZALCyBqT5AALgq+34O
+	rUlwAoJYE3hJsRJcpv9Hhxf9Q=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgBHtKMvxxxr1NM2LQ--.42171S2;
-	Sat, 12 Dec 2026 12:01:51 +0800 (CST)
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wBHJhJDxxxrP0yHOA--.55146S2;
+	Sat, 12 Dec 2026 12:02:11 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: Raju Rangoju <Raju.Rangoju@amd.com>,
-	Prashanth Kumar K R <PrashanthKumar.K.R@amd.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] net: amd-xgbe: clear skb after freeing on RX error path
-Date: Sat, 12 Dec 2026 12:01:49 +0800
-Message-ID: <20261212040149.44311-1-zihengw03@163.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] media: vim2m: allocate platform_device dynamically to fix module-unload panic
+Date: Sat, 12 Dec 2026 12:02:10 +0800
+Message-ID: <20261212040210.44352-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -66,58 +61,87 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgBHtKMvxxxr1NM2LQ--.42171S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7CFW5Xr15JryxJFyDCF48Zwb_yoW8CF4rpr
-	WUWr93Cr90yF4xZa4UX3WFgFyjya18trWF9Fy8ua1rZ3W5KF1Y9F9xKry5KFW5CFWxGF12
-	qr45ZrZ3X3Z8XFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jXvttUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hDfMGscxzDBuQAA3p
+X-CM-TRANSID:_____wBHJhJDxxxrP0yHOA--.55146S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxuryrWr13CFWfZF4fZrWUurg_yoW5WrWxpF
+	W0yFWY9rW8GF4UGws7Aw4DZFy5CwnxK34S9F4UAwna9a45Ar98JFWvyFyYy3WDJ3yxXa18
+	tw15Jr4xZF4DZ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jGrWwUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gPjNGscx0PFKAAA3k
 
-In xgbe_rx_poll(), when error or packet->errors is set, the driver frees
-skb with dev_kfree_skb(skb) and jumps to next_packet without clearing skb.
+vim2m statically defines struct platform_device vim2m_pdev in the module's
+data section with .dev.release pointing to vim2m_dev_release() in the
+module's text section.
 
-If the same descriptor also has CONTEXT_NEXT set (CDA=1) and the NAPI
-budget is exhausted on that iteration, the post-loop check
-"if (received && (!last || context_next))" saves the freed skb pointer
-into rdata->state.skb of the next ring slot.  On the next xgbe_rx_poll()
-call, that dangling skb pointer is restored and freed a second time
-(confirmed in QEMU with KASAN: slab-use-after-free in consume_skb()
-called from xgbe_rx_poll()).
+When CONFIG_DEBUG_KOBJECT_RELEASE is enabled (as in Media CI virtme runs),
+platform_device_unregister(&vim2m_pdev) during rmmod schedules
+kobject_delayed_cleanup() on the embedded delayed_work timer inside
+vim2m_pdev after vim2m_exit() returns and the module is unmapped.  Once
+the timer fires, __run_timers() faults on the unmapped vim2m_pdev memory
+or device_release() jumps into unmapped module text at
+vim2m_dev_release(), causing a kernel panic.
 
-Clear skb to NULL after dev_kfree_skb(skb) on the error path and check
-skb before saving RX state across poll boundaries.
+Allocate vim2m_pdev dynamically with platform_device_register_simple() so
+the device object and its built-in platform_device_release() callback
+outlive module unload cleanly.
 
-Found by LLM-assisted static analysis and verified in QEMU with KASAN.
+Verified in QEMU x86_64 with CONFIG_DEBUG_KOBJECT_RELEASE=y and
+CONFIG_KASAN=y: unpatched vim2m panics on the first rmmod, while patched
+vim2m passes 20 consecutive insmod/rmmod cycles cleanly.
 
-Fixes: 7d9ca345b508 ("amd-xgbe: Rework the Rx path SKB allocation")
+Fixes: 96d8eab5d0a1 ("V4L/DVB: [v5,2/2] v4l: Add a mem-to-mem videobuf framework test device")
+Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/net/ethernet/amd/xgbe/xgbe-drv.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/media/test-drivers/vim2m.c | 18 ++++++------------
+ 1 file changed, 6 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/net/ethernet/amd/xgbe/xgbe-drv.c b/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
-index 2d6d00e36..8be58cff7 100644
---- a/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
-+++ b/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
-@@ -2333,6 +2333,7 @@ static int xgbe_rx_poll(struct xgbe_channel *channel, int budget)
+diff --git a/drivers/media/test-drivers/vim2m.c b/drivers/media/test-drivers/vim2m.c
+index 459fd4aed..421f86106 100644
+--- a/drivers/media/test-drivers/vim2m.c
++++ b/drivers/media/test-drivers/vim2m.c
+@@ -78,13 +78,7 @@ MODULE_PARM_DESC(multiplanar, "1 (default) creates a single planar device, 2 cre
+ #define dprintk(dev, lvl, fmt, arg...) \
+ 	v4l2_dbg(lvl, debug, &(dev)->v4l2_dev, "%s: " fmt, __func__, ## arg)
  
- 		if (error || packet->errors) {
- 			dev_kfree_skb(skb);
-+			skb = NULL;
- 			goto next_packet;
- 		}
+-static void vim2m_dev_release(struct device *dev)
+-{}
+-
+-static struct platform_device vim2m_pdev = {
+-	.name		= MEM2MEM_NAME,
+-	.dev.release	= vim2m_dev_release,
+-};
++static struct platform_device *vim2m_pdev;
  
-@@ -2442,7 +2443,7 @@ static int xgbe_rx_poll(struct xgbe_channel *channel, int budget)
- 	}
+ struct vim2m_fmt {
+ 	u32	fourcc;
+@@ -1616,20 +1610,20 @@ static struct platform_driver vim2m_pdrv = {
+ static void __exit vim2m_exit(void)
+ {
+ 	platform_driver_unregister(&vim2m_pdrv);
+-	platform_device_unregister(&vim2m_pdev);
++	platform_device_unregister(vim2m_pdev);
+ }
  
- 	/* Check if we need to save state before leaving */
--	if (received && (!last || context_next)) {
-+	if (received && skb && (!last || context_next)) {
- 		rdata = XGBE_GET_DESC_DATA(ring, ring->cur);
- 		rdata->state_saved = 1;
- 		rdata->state.skb = skb;
+ static int __init vim2m_init(void)
+ {
+ 	int ret;
+ 
+-	ret = platform_device_register(&vim2m_pdev);
+-	if (ret)
+-		return ret;
++	vim2m_pdev = platform_device_register_simple(MEM2MEM_NAME, 0, NULL, 0);
++	if (IS_ERR(vim2m_pdev))
++		return PTR_ERR(vim2m_pdev);
+ 
+ 	ret = platform_driver_register(&vim2m_pdrv);
+ 	if (ret)
+-		platform_device_unregister(&vim2m_pdev);
++		platform_device_unregister(vim2m_pdev);
+ 
+ 	return ret;
+ }
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+base-commit: 37760be5a04b538bbd25099000e37d3208c27efe
 -- 
 2.43.0
 
