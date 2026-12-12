@@ -1,61 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797115585;
-	b=3vMvxZMD25cMCSsuqFvIJwh7j/jYl2vuk17lyliJobf4ok8s0fsCthb1zHzuDlAH61k0
-	 2WNrhoylazB7vH7aRD62pqlfxLoXH+oZDKzI5ejnwBiUDJr7ot+GzMTIv2/tdSBd2JiKx
-	 G/nRWhpB9kpXYyPnJyPgvOko8vHt3tUTpzNM2JTsg6GGnAMLLjmMp5LgYeP2BkEPmrmZU
-	 fsS/kXWrdWo/g4grSwJpdiTwjvhVccxjUHzqX958WQ/fsu+h1LjXcDAaN5pwpOCkbSpYs
-	 HJaDMF95PQAAxi7Ree3Gufft1108vKXhOtJ1dcE0c5IJhTBra0cxu+wvmk7xJFc5e9A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797115585;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=bzL382/N2/riTI83oziCv8oX6GkM+A6eCZuPmKZJTCQ=;
-	b=QqMbXJKiAzTX+tw1sRvr8XvzCiLVrCdM1AeltPby4wtslZD+WqSPCv3GEBV630Jcyxkw
-	 iUbIlPnQTaBQBAStEYcVyPsWC+1tJIifqtfkGLFMcxJvFH1MM9i0PUD5G7sOU3cWWjKIH
-	 Y5da+safXjpQ8c2+VZhvNW06Q63JE1hhS2gaLOwtHEwZ1CsgwhKxubUJNZpKxAzG0g2A0
-	 nE54ULVy/TFocMfelXEHva/8J9xXybNWGifQKhdME3PHJcgMmvhVzCQ5QMKQly8/yAngc
-	 7EJ/PvX6h/N2Lqg8OwyPY/y5F6U6LHSpuRHgpx7wXyXw3OUvqDlciP6k1xQOtA+3F6Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBSppMzq;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797115654;
+	b=N6Wz+vdjwrUkI1KjqFxmMgtA5B3B1QU9czJ569NYchHbG0eR0mMsruemCzJXS9hc/4bv
+	 UsqjU0WDRbk1olAFt27/z26mI7uYU5qhEB1zDKJlIorO85sTdSDdSYkEiE+99bj1MADPE
+	 iVxlv+r1WpSYfW4ZCnDBrrKb9nGD/aHEw2Iedndct47yOD8vAe+ZmdiP098bGvQgpl3aC
+	 c+JEEXT4RTVa8/4k719A9o4f5BKRjakVj26bN8sibwmEesxyXViWgK2fljb+6Y8DAIO8y
+	 D/WWzMf4mnZYn3RTZTaDVUUcqKC8hBeppFzcy9awJNlsYnCxMVKPuRq296mtWSw+BZw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797115654;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=RRLKtm0+ixBCGnaZ5qHj7dayARymbwlCm9nFOr+xyf4=;
+	b=ITWptxlqLxUKVdzSrMAdMR3BQ1Q9rWUusA1PpQCNzME++8nEwrwMB4337EY7012ZH1ei
+	 L5czzhbOhpIBUQ39/C0P1VNsFZfLc2007Pjsji8Ss6yD31V889VxGlOyYWZrcpaApm/7b
+	 tXSmipNlvIddaPnMShZ+X7wCkVYiwdnGhzETZ0HV8k3qFI1faJH446O7VyTwWf/PE1ES5
+	 +UbJXaoG9fH6vOjmYWRzrX8KzKP5J4kQCXsk46nTtbEKxQe8WgT4MS2Pmnlc0b/1OTwnv
+	 YEruPKA/7GuOZcnojyCk1yPq7y4++FWF27DcEqdva7rWPZoCi8HhgMv6MQJIDCr0N7A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Fg/gYOMz";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF2EA606A31A;
-	Sat, 12 Dec 2026 22:46:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F23A606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 22:47:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBSppMzq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B183E1F00936;
-	Sat, 12 Dec 2026 22:46:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fg/gYOMz
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797115654;
+	b=mguXkZDw0nYouul44ekWZfivYoYMtwaaepqr5FOKgwz+2Okt4IceLXLShb9MaKXDzFXR
+	 zPeVgUuGRNkhCbjpEbEvL9Qoy1y7clT7DZbDTY5dzq0S2ebgJHcO8BBQFKj/OPnt1CU6V
+	 WqzhlgKeqRGHOULtVAZbvlmNOS5tdReI0+2nHwI+MhBawFxFEbh5/x+iIixXjy5Zo/ApA
+	 UsfQne+yEXPALTgCmW3IndxDsHGdlLOt+X9F8Vm+MsfeTUzr0kwIWpovdILD4RupFpxVC
+	 qePYpc2Mv2pr4jbeBjKjx+AKt9yKXAoPM8xPQ5UmsQe3cLKigOfYD5wz+3zAjjBE48w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797115654;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=RRLKtm0+ixBCGnaZ5qHj7dayARymbwlCm9nFOr+xyf4=;
+	b=yP2B6ebAG2Gzzyypq7TfMDySejNhIDNeZVaMXfazT2mPUezLZUcut9JxnaI27phdJmoo
+	 0QSxm60YrTysso2JHZNNgwYHAvlb8PTKbUz1gcDamHt5+fMJIj6J9uBpMUK2hhu9oS9Le
+	 RMjtOBACmoH7qX3PbqmrsjXfkwnOiORWiipbVGSJu3DVc9Vmy5Pj6kDhn//huUkMK2ztS
+	 W5EqA3MZJw3PtR7oeRKGYLiaRuBP1FuqtLRvR9mjP1ZbvrJwnWZbB+1jxqi3i7pHBWW6B
+	 2tqH9s+uz0rFoY6BlAanNAszoIziOmL+1nefjpSGZXjVJ+4oqaWPi3Y8MqGZH7a4w/w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4FE541F01562;
+	Sat, 12 Dec 2026 22:47:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797115585;
-	bh=bzL382/N2/riTI83oziCv8oX6GkM+A6eCZuPmKZJTCQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=nBSppMzqa0umBAyJGeiSs4DiZMXy9wRTaVydQ+nc3t2ilJCCRfPH/k95FemAgVlH6
-	 5iDJ+ZK24X74w4j3PELr7khIKirtZR5bknLIydqUYpVOS1sYfxzxI58hAEUidH5zXt
-	 PkWdVyXRLuGTf5FsfCN5SIpPZx/3vnTRRLUePl0OIhyQ2SNGCoSfU1EPuIfkhuzK0C
-	 hFodu6nBfu+E2+LeG8AN3OkaMw4gF7mIX+GUeFQH1NYHktAEMiXoB6o0xLXTQ6suMJ
-	 EkxmNUyp/s7jlfS5W6NN2AIw9MSiEsXnx0GbvmaqsK+VsWwbfvcClxsYWUzgaPI275
-	 JeD8IB7YiHxUA==
-Date: Sat, 12 Dec 2026 22:46:19 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Dan Carpenter <error27@gmail.com>
-Cc: Ashmit Kumar <work.ashmitkumar@gmail.com>, Mark Brown
- <broonie@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Michael Hennerich
- <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
- Shevchenko <andy@kernel.org>, linux@analog.com, linux-iio@vger.kernel.org,
- linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] staging: iio: addac: adt7316-spi: Fix DMA-unsafe stack
- buffers in SPI transfers
-Message-ID: <20261212224619.4d6845d1@jic23-hlaptop>
-In-Reply-To: <ax1FJUgJaZDjTYu7@stanley.mountain>
-References: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
-	<ax1FJUgJaZDjTYu7@stanley.mountain>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1797115653;
+	bh=RRLKtm0+ixBCGnaZ5qHj7dayARymbwlCm9nFOr+xyf4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Fg/gYOMzBZgwZJ2QPhwWosP9Ju3kl6sJahc1jTfucrRVYHxqXzbbBPrW3NE6449ED
+	 liy4zrO4HopZBx+x1BTJx+pNXw2TGyDMYri9/5ayOlCCMvXYg1/WHKePR81qt/O0oG
+	 FilSL28uNdAF8T3kj6hVNfcV3CZrKtesvKydzexICDboDHKh05KONQph0XopysJgei
+	 9bkmwYnQaO6CnlxEpGgd5hvSB9UA2mttxkZDQI2fsVT+gF4PMsSXjVtT5kJiVCYeYk
+	 iDAg166vLeo4ByzyBhbI1qhYijWA2888qYVc3eINF3Lz0M5fiJnQwKmSt+jQ6ArpYG
+	 bBjJgrItZbpQA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D0244530F7;
+	Sat, 12 Dec 2026 22:47:32 +0000 (UTC)
+From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
+Date: Sat, 12 Dec 2026 15:47:27 -0700
+Subject: [PATCH v6 1/5] x86/alternatives: Keep text-poke batch sorted on
+ insert
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,75 +83,180 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-jump-batch-261128-v6-1-3c6a1664e80e@gmail.com>
+References: <20261212-jump-batch-261128-v6-0-3c6a1664e80e@gmail.com>
+In-Reply-To: <20261212-jump-batch-261128-v6-0-3c6a1664e80e@gmail.com>
+To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
+ x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
+ Peter Zijlstra <peterz@infradead.org>, Josh Poimboeuf <jpoimboe@kernel.org>, 
+ Jason Baron <jbaron@akamai.com>, Alice Ryhl <aliceryhl@google.com>, 
+ Steven Rostedt <rostedt@goodmis.org>, Ard Biesheuvel <ardb@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Jim Cromie <jim.cromie@gmail.com>
+Cc: linux-kernel@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797115651; l=5584;
+ i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
+ bh=cJEbGVbcODj80f5TZTKlfa1fok+enWEDUqyxx5B5vWk=;
+ b=1ZoINlejkMfYzkG07C2eht1Ti+278RCHdXIpuKArIANlQWmwEc7h28beIc7sT6yURRX4RXb34
+ CJWiDi6L6tvDfTTM3bBGtgOJEregtpTJgACzX/tBEKlrhAXkWxjORKK
+X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
+ pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
+X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
+ auth_id=958
+X-Original-From: Jim Cromie <jim.cromie@gmail.com>
+Reply-To: jim.cromie@gmail.com
 Content-Transfer-Encoding: 7bit
 
-On Sat, 12 Dec 2026 15:59:17 +0300
-Dan Carpenter <error27@gmail.com> wrote:
+From: Jim Cromie <jim.cromie@gmail.com>
 
-> Let's add Mark to the Cc list.
-> 
-> On Sat, Dec 12, 2026 at 12:01:43PM +0000, Ashmit Kumar wrote:
-> > In adt7316_spi_multi_read() and adt7316_spi_multi_write(), stack-allocated
-> > buffers (cmd and buf) are passed directly to spi_write(). Because SPI
-> > controllers may perform DMA directly on spi_write() buffers, passing stack
-> > memory is not DMA-safe and can trigger DMA-API warnings or corrupt memory
-> > when CONFIG_VMAP_STACK is enabled.
-> > 
-> > Replace both spi_write() calls with spi_write_then_read(), which uses an
-> > internal DMA-safe bounce buffer.
-> > 
-> > Signed-off-by: Ashmit Kumar <work.ashmitkumar@gmail.com>
-> > ---  
-> 
-> The problem is that spi_write() needs the "buf" argument to DMA-safe
-> memory.  Claude suggests that "there is already a helper function
-> spi_write_then_read() which uses a bounce buffers and that the usual
-> upstream response is to move callers to it rather than add a new one."
-> There are some examples of people doing this such as commit abf221d2f51b
-> ("gpio: max7301: fix driver for use with CONFIG_VMAP_STACK").  I suspect
-> that new vibe coded drivers are doing this for sure.
-> 
-> I don't like doing the unnecessary read.  So probably we should add a
-> bounce buffer version of spi_write() like spi_write_bounce()?
+x86 has a text_poke_array of 256 (smp_text_poke_loc) poke-items. These
+must be in ascending address order because live patching runs in 3
+steps: set byte 0 to int3 (atomic), patch the remaining bytes, and
+overwrite byte 0 with the new opcode. While int3 is set,
+smp_text_poke_int3_handler() prevents torn reads by emulating the
+instruction from the poke-item, using __inline_bsearch() on the
+instruction pointer to find it efficiently. After each step, IPIs are
+issued so all CPUs see the progress.
 
-It doesn't do any reading when size is 0 so this just a case of a wrapper to give it
-a more meaningful name?  Provide an spi_read_bounce() as well for same reasons
-if you go this way.
+ftrace calls smp_text_poke_batch_add() to add its poke-items in address
+order, so it fills text_poke_array before smp_text_poke_batch_finish()
+applies them to kernel text -- amortizing the IPIs across the entire
+set of sites.  So currently smp_text_poke_batch_add() is simple: it
+calls smp_text_poke_batch_finish() early whenever a new address is
+lower than the tail entry (or the array is full).
 
-Jonathan
+This breaks down for dyndbg: it walks callsites in descriptor order,
+whose patch addresses are only ~48% monotonic (compiler & linker
+dependent).  Once jump_label defers arch_jump_label_transform_apply()
+across the batched keys, smp_text_poke_batch_add() would still apply
+every ~1.93 items on average instead of filling all 256 slots.  We can
+do better.
 
+Because text_poke_array.vec[] is private under text_mutex until
+smp_text_poke_batch_finish() publishes text_poke_array_refs,
+out-of-order entries can be inserted into sorted position instead of
+flushing early.
 
-> 
-> regards,
-> dan carpenter
-> 
-> >  drivers/staging/iio/addac/adt7316-spi.c | 4 ++--
-> >  1 file changed, 2 insertions(+), 2 deletions(-)
-> > 
-> > diff --git a/drivers/staging/iio/addac/adt7316-spi.c b/drivers/staging/iio/addac/adt7316-spi.c
-> > index 459dd7416b1d..92836075e2c7 100644
-> > --- a/drivers/staging/iio/addac/adt7316-spi.c
-> > +++ b/drivers/staging/iio/addac/adt7316-spi.c
-> > @@ -34,7 +34,7 @@ static int adt7316_spi_multi_read(void *client, u8 reg, u8 count, u8 *data)
-> >  	cmd[0] = ADT7316_SPI_CMD_WRITE;
-> >  	cmd[1] = reg;
-> >  
-> > -	ret = spi_write(spi_dev, cmd, 2);
-> > +	ret = spi_write_then_read(spi_dev, cmd, 2, NULL, 0);
-> >  	if (ret < 0) {
-> >  		dev_err(&spi_dev->dev, "SPI fail to select reg\n");
-> >  		return ret;
-> > @@ -65,7 +65,7 @@ static int adt7316_spi_multi_write(void *client, u8 reg, u8 count, u8 *data)
-> >  	for (i = 0; i < count; i++)
-> >  		buf[i + 2] = data[i];
-> >  
-> > -	ret = spi_write(spi_dev, buf, count + 2);
-> > +	ret = spi_write_then_read(spi_dev, buf, count + 2, NULL, 0);
-> >  	if (ret < 0) {
-> >  		dev_err(&spi_dev->dev, "SPI write error\n");
-> >  		return ret;
-> > -- 
-> > 2.43.0
-> >   
+Rename text_poke_addr_ordered() to text_poke_find_slot(addr, &pos),
+giving it two jobs: return true with &pos set when addr can be queued,
+and false on a duplicate address to trigger a flush - fixing a latent
+bug where addr == tail passed the old check. It keeps the one
+comparison tail-append fast path when vec[] is empty or addr exceeds
+the last entry, otherwise binary-searches vec[] for &pos, and returns
+true.
+
+In smp_text_poke_batch_add(), if the batch is full or
+text_poke_find_slot() returns false, flush via
+smp_text_poke_batch_finish() and reset pos = 0. Then pass pos to
+__smp_text_poke_batch_add(), which memmove()s trailing entries up when
+pos < nr_entries before inserting at pos.
+
+Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
+---
+ arch/x86/kernel/alternative.c | 57 +++++++++++++++++++++++++++++++------------
+ 1 file changed, 41 insertions(+), 16 deletions(-)
+
+diff --git a/arch/x86/kernel/alternative.c b/arch/x86/kernel/alternative.c
+index efbc11f8c336..c837678f379f 100644
+--- a/arch/x86/kernel/alternative.c
++++ b/arch/x86/kernel/alternative.c
+@@ -2955,13 +2955,17 @@ void smp_text_poke_batch_finish(void)
+ 	text_poke_array.nr_entries = 0;
+ }
+ 
+-static void __smp_text_poke_batch_add(void *addr, const void *opcode, size_t len, const void *emulate)
++static void __smp_text_poke_batch_add(void *addr, const void *opcode, size_t len, const void *emulate, int pos)
+ {
+ 	struct smp_text_poke_loc *tpl;
+ 	struct insn insn;
+ 	int ret, i = 0;
+ 
+-	tpl = &text_poke_array.vec[text_poke_array.nr_entries++];
++	tpl = &text_poke_array.vec[pos];
++	if (pos < text_poke_array.nr_entries)
++		memmove(tpl + 1, tpl,
++			(text_poke_array.nr_entries - pos) * sizeof(*tpl));
++	text_poke_array.nr_entries++;
+ 
+ 	if (len == 6)
+ 		i = 1;
+@@ -3032,26 +3036,42 @@ static void __smp_text_poke_batch_add(void *addr, const void *opcode, size_t len
+ 	}
+ }
+ 
+-/*
+- * We hard rely on the text_poke_array.vec being ordered; ensure this is so by flushing
+- * early if needed.
++/**
++ * text_poke_find_slot() -- find sorted insertion index for @addr in vec[]
++ * @addr:	address to patch
++ * @pos:	output insertion index in text_poke_array.vec[]
++ *
++ * smp_text_poke_int3_handler() binary-searches text_poke_array.vec[], so
++ * entries must stay strictly sorted with no duplicates. Append at nr_entries
++ * when @addr exceeds the tail entry; otherwise binary-search vec[].
++ *
++ * Return: true with *@pos set if @addr is not yet queued, or false if @addr
++ * is already in vec[] (caller must finish() the current batch first).
+  */
+-static bool text_poke_addr_ordered(void *addr)
++static bool text_poke_find_slot(void *addr, int *pos)
+ {
++	int nr = text_poke_array.nr_entries;
++	int lo = 0, hi = nr;
++
+ 	WARN_ON_ONCE(!addr);
+ 
+-	if (!text_poke_array.nr_entries)
++	*pos = nr;
++	if (!nr || addr > text_poke_addr(&text_poke_array.vec[nr - 1]))
+ 		return true;
+ 
+-	/*
+-	 * If the last current entry's address is higher than the
+-	 * new entry's address we'd like to add, then ordering
+-	 * is violated and we must first flush all pending patching
+-	 * requests:
+-	 */
+-	if (text_poke_addr(text_poke_array.vec + text_poke_array.nr_entries-1) > addr)
++	while (lo < hi) {
++		int mid = (lo + hi) >> 1;
++
++		if (addr > text_poke_addr(&text_poke_array.vec[mid]))
++			lo = mid + 1;
++		else
++			hi = mid;
++	}
++
++	if (addr == text_poke_addr(&text_poke_array.vec[lo]))
+ 		return false;
+ 
++	*pos = lo;
+ 	return true;
+ }
+ 
+@@ -3070,9 +3090,14 @@ static bool text_poke_addr_ordered(void *addr)
+  */
+ void __ref smp_text_poke_batch_add(void *addr, const void *opcode, size_t len, const void *emulate)
+ {
+-	if (text_poke_array.nr_entries == TEXT_POKE_ARRAY_MAX || !text_poke_addr_ordered(addr))
++	int pos = 0;
++
++	if (text_poke_array.nr_entries == TEXT_POKE_ARRAY_MAX ||
++	    !text_poke_find_slot(addr, &pos)) {
+ 		smp_text_poke_batch_finish();
+-	__smp_text_poke_batch_add(addr, opcode, len, emulate);
++		pos = 0;
++	}
++	__smp_text_poke_batch_add(addr, opcode, len, emulate, pos);
+ }
+ 
+ /**
+
+-- 
+2.56.1
+
 
