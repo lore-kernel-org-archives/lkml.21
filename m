@@ -1,62 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797076185;
-	b=cF5KhqmdLGObMmk7w09/iXt7y2trDwnwD4Tuh+u2iaOclCZyu2xCRQfEC5R3yiRxPDmc
-	 +Soe5HaBgIBs+lqPNgFLseSYBPyzKUTCei8xXrhTb1+pWvvRGg6mLCfB0z0FHXMVawwpZ
-	 yPsa4QIjvA7E6mTkNmaaa2ClWs6TYXQlQC6Ey8BCJHLBdCwdvUeHShZ4dYXfWk3N5EXiF
-	 xgOzgc+PmnNCY9ZlmSG/S0sQuWf4R0p7pEqVB3G/rwxaoLEl4M+fMpjIm6CERycVrnP9S
-	 WZXolnoGZ3ACFGei3UKuWsXLLdS5jpDXH6mSSdbN2UevDhFXOzTa1K9se3Er3j6MJLw==
+	t=1797076219;
+	b=awfbFHq1qY6MptdChsWb6g/V2uWXefKxAvbXqKwk3xjKPsO7/Ip9GVXvq6qeYmt/b5f5
+	 NmIBm0PpcZOIodD6mMiiIqDhACow/o3tZc3/P89sxp91AifwLpYcyVtk81Rq1PXxfuXte
+	 w7fzlUvNHyaAGsEd+oZzYQL0Q7loq9q0tFlunYVUzqPPI3uLNXXrKSJQNB79MvcVgeHRw
+	 XG2BzIw8E/vbvdzz1qkN+kMAv0spBOue7/T/yaEgFVrb0hQmejJbuxmECR1Hbx//uEcc9
+	 eOD/Vk1q/xBRjTigJXv004W/g+AqpTgpduUXgTvozspaZsugcTI6f4dIs/kcUKFWKsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797076185;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=619eBpVetlMsrgJeCpQ6LAgCNjCXQKCm1WUkM46H62w=;
-	b=1Xm2rRlZsiA2iOh8wXvH3PfywyTf1Dxd8yl3ZmVfVCKm1gxPonrrACqekazos4k/p7OP
-	 bbNR5rqadWnivehG1+3tK3b13YykW2XOwRxwJhTvcnvxzrC0vegnwPAafpnhVwSBk5P/U
-	 +3tJ2Vs8dT3Ct2K+IRUg7wB2D0YNeNHQIVu2dkfOHxVbklaCzyACVp2z0zuzfrGmFV+0o
-	 iArLQV9lY6XVbLPV/5h52YP/AQlNJDEpDPb1UcXztl1DHypMRoe1v0+zPUIdiHo5tHFpx
-	 k2KWDKdF/+oDsay2nkt8lmWHEFGXbpH+FiZxLs6S5jxNMjFyOu91oLF8mIDP46nah3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797076219;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=vgZ317CLiIEz029tMiHjonXs5JIgGSecToaONLaRAbo=;
+	b=uG9Ic8egxUctIwTA/GYR7mO+GWprg7VFqbP1sBSAX4gkV1GtitKaBt+p3LFnVtImpS3k
+	 1DvWJN7aNuJd42EMRtaZlQpxi2VAJuU0wqXJLLNbH8x/i3/s4OYJXDvWxNCvFNXmhCNk1
+	 yTdHeYurcVm7909WZmWbCVnj2/tW0FzpclxVmSu48XtLFTqb0GOtzRfT/ycnhRXX/gt12
+	 bzvKzkODlX4Zpihe2oESks6LpecHYLtQYcG31v0550XOXUJXNWE5joOVEjWTESrR96cLA
+	 cCptNqxruwC0CbnSnugoxTlf8EUd3wsEsdrXKSY62AjOI3lfWJeie/pDLKRlsHbuGmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EO3eiWf7;
-	arc=none smtp.remote-ip=95.215.58.131
-Received: from mta1.migadu.com (out-131.mta1.migadu.com [95.215.58.131])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=FMONJ2TK;
+	arc=none smtp.remote-ip=117.135.210.7
+Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.7])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E937606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 11:49:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E937606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 099D0606A31A;
+	Sat, 12 Dec 2026 11:50:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 099D0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EO3eiWf7
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=TtvmZTbkjb+x12GPYx3jxXszGqlGZAAe5GiZN9r0OeI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797076182; v=1; x=1797680982;
- b=EO3eiWf7A/3rPRT4KiFIxskKjg4AxUPaQuph5Ufceb4AeVQfvIjKzeroHOs5hqNY4XDXzOqV
- 4iN12yYlplC5GnfZOOaw/Q1Rq9TsA3SOkoDkYk7FebHxH3hj02ESYbwE5CXtZD1CgrT1TiK3RpB
- tMR6xJdOcYnVVVjdSReFooJk=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id dd0a38cb5d48068e;
-	Sat, 12 Dec 2026 11:49:42 +0000
-X-Mizu-Trace-ID: dd0a38cb5d48068e
-X-Migadu-Flow: FLOW_OUT
-Date: Sat, 12 Dec 2026 11:49:41 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: lwmacct@icloud.com
-CC: brauner@kernel.org, kees@kernel.org, linux-hardening@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- luto@amacapital.net, oleg@redhat.com, shuah@kernel.org, tycho@tycho.pizza,
- wad@chromium.org
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_0/2=5D_seccomp=3A_avoid_spuri?=
- =?US-ASCII?Q?ous_EPOLLERR_in_seccomp=5Fnotify=5Fpoll=28=29?=
-In-Reply-To: <20261212052654.422921-1-lwmacct@icloud.com>
-Message-ID: <3C50887C-111E-4C12-BEA4-4C6F0306A15F@linux.dev>
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=FMONJ2TK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=vg
+	Z317CLiIEz029tMiHjonXs5JIgGSecToaONLaRAbo=; b=FMONJ2TKUlZmrsl/J9
+	6a+qTECs2uIg+m8Kr/yA+LnpHYzBJuZsjUpXr/G0ItNuMjBNJcwPijaAZYsbFdlh
+	Q0HQDAxyQhepYjrqqwCvAnalRaydi0mED+X6adi0dIsRPaY6WRV3snbu7/Z7R0LV
+	epkP32zN2486ZEfYISleUBvO8=
+Received: from pbo.. (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3H6q+NB1rFncCCA--.19321S2;
+	Sat, 12 Dec 2026 19:49:20 +0800 (CST)
+From: Zizhen Liu <pointerliu@126.com>
+To: Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>
+Cc: Phil Sutter <phil@nwl.cc>,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	linux-kernel@vger.kernel.org,
+	Zizhen Liu <pointerliu@126.com>
+Subject: [PATCH nf] netfilter: conntrack: serialize hash teardown with hash resize
+Date: Sat, 12 Dec 2026 19:49:16 +0800
+Message-Id: <20261212114916.1436095-1-pointerliu@126.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,56 +63,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3H6q+NB1rFncCCA--.19321S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Ww1xGry8Aw1xGw1UZw15XFb_yoW8tFW5pa
+	1rKry7tr17JFs0k3Wjg3srZF4kA393Ca1Fgr13Aa4rCwsxKw1YkF4xCry7WF98Ar97Jr12
+	yr4UZr1UAFy8Jr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zipuWJUUUUU=
+X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBlwBf5msdNMBMNQAA3V
 
-On 12 December 2026 05:26:52 GMT, Wenmeng Luo <lwmacct@icloud.com> wrote:
->This series fixes a bug in seccomp_notify_poll() where a signal
->interrupting mutex_lock_interruptible(&filter->notify_lock) causes
->->poll() to return EPOLLERR on a healthy seccomp user notification
->listener file descriptor, and adds a kselftest regression test.
->
->In real-world Go-based container supervisors (which receive frequent
->SIGURG asynchronous preemption signals and SIGCHLD), concurrent
->notification traffic under filter->notify_lock contention triggers
->spurious POLLERR on poll(2) / epoll_wait(2). Supervisors that treat
->POLLERR as a fatal listener error close the notify fd, leaving all
->traced processes permanently failing trapped syscalls with -ENOSYS.
->
->Patch 1 switches seccomp_notify_poll() from mutex_lock_interruptible()
->to mutex_lock(), matching other core ->poll() implementations
->(perf_poll(), ep_eventpoll_poll()) and preserving exact readiness
->reporting for poll(2), epoll(7), select(2), and io_uring.
->
->Patch 2 adds a user_notification_poll_signal test to seccomp_bpf.c.
->
->Verification (arm64 4-vCPU QEMU on kees/linux.git for-next/seccomp,
->e32008340585):
->- Before patch 1: user_notification_poll_signal fails reliably with
->  spurious POLLERR (reproduced in <0.2s).
->- After patch 1: user_notification_poll_signal passes cleanly alongside
->  user_notification_{basic,signal,filter_empty}, while poll(2) still
->  returns -EINTR on pending signals when no events are ready.
->
->Wenmeng Luo (2):
->  seccomp: do not return EPOLLERR when seccomp_notify_poll() is
->    interrupted
->  selftests/seccomp: test that poll() does not return spurious POLLERR
->    on signal
+nf_conntrack_cleanup_end() should serialize freeing nf_conntrack_hash
+against concurrent nf_conntrack_hash_resize() calls during module teardown.
 
-Whole series:
+Currently, nf_conntrack_cleanup_end() frees nf_conntrack_hash without
+holding nf_conntrack_mutex and leaves nf_conntrack_hash non-NULL. Because
+module_param_sysfs_remove() removes /sys/module/nf_conntrack/parameters/
+hashsize from free_module() only after ->exit() returns, a concurrent
+hashsize write entering nf_conntrack_hash_resize() can walk the freed hash
+table and then call kvfree() on the dangling nf_conntrack_hash pointer a
+second time.
 
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+Hold nf_conntrack_mutex while freeing and clearing nf_conntrack_hash in
+nf_conntrack_cleanup_end(), and abort nf_conntrack_hash_resize() with -ENODEV
+when nf_conntrack_hash is NULL under nf_conntrack_mutex.
 
->
-> kernel/seccomp.c                              |   3 +-
-> tools/testing/selftests/seccomp/seccomp_bpf.c | 192 ++++++++++++++++++
-> 2 files changed, 193 insertions(+), 2 deletions(-)
->
->
->base-commit: e32008340585a12783045c4426fbb963cfa11b7e
->
+Discovered by an LLM-driven Linux kernel vulnerability discovery tool
+developed for academic research, and verified in QEMU on mainline v7.4-rc6.
 
+Fixes: 9fb9cbb1082d ("[NETFILTER]: Add nf_conntrack subsystem.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zizhen Liu <pointerliu@126.com>
+---
+ net/netfilter/nf_conntrack_core.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
---- Thanks!
+diff --git a/net/netfilter/nf_conntrack_core.c b/net/netfilter/nf_conntrack_core.c
+index 0cb5320883bd..f2338895b055 100644
+--- a/net/netfilter/nf_conntrack_core.c
++++ b/net/netfilter/nf_conntrack_core.c
+@@ -2456,7 +2456,11 @@ void nf_conntrack_cleanup_end(void)
+ 	RCU_INIT_POINTER(nf_ct_hook, NULL);
+ 	synchronize_rcu();
+ 	cancel_delayed_work_sync(&conntrack_gc_work.dwork);
++
++	mutex_lock(&nf_conntrack_mutex);
+ 	kvfree(nf_conntrack_hash);
++	nf_conntrack_hash = NULL;
++	mutex_unlock(&nf_conntrack_mutex);
+ 
+ 	nf_conntrack_proto_fini();
+ 	nf_conntrack_helper_fini();
+@@ -2560,6 +2564,11 @@ int nf_conntrack_hash_resize(unsigned int hashsize)
+ 		return -ENOMEM;
+ 
+ 	mutex_lock(&nf_conntrack_mutex);
++	if (!nf_conntrack_hash) {
++		mutex_unlock(&nf_conntrack_mutex);
++		kvfree(hash);
++		return -ENODEV;
++	}
+ 	old_size = nf_conntrack_htable_size;
+ 	if (old_size == hashsize) {
+ 		mutex_unlock(&nf_conntrack_mutex);
+-- 
+2.43.0
+
