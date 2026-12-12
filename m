@@ -1,56 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797036626;
-	b=imSCu+aAXq6VLKmDmFRWrVA9ede23MGJjvXSpmPI47OO0uBQZHLrtto9RuU3WTV3pI4a
-	 s7iM6lgVUGD6vzJTDZpqp8wCyR+fR8IXHr1S0ec+qfibidRGiqr7+6YV9TE0sB8W3YZAl
-	 310jnATY3S4WjX8dWCxx6Ju+Es/zWyio7tBWqhq8aI30r46OPVxKsdG2bkwGU0LS/IZgE
-	 rkABuTYeRinpf3ug+PgiUi/MIaImbkp7OTG+IrWfNDOUfbeEPX8tHLaNb6F9c1oEvaZ17
-	 G/BPhGxbglwPZ4Wu/c8a7+v4Y4PdOYY6Bdxwd2p+ArWjKB7fa2ttD47n1ANtTd3fYCA==
+	t=1797036703;
+	b=LCIllZV6St8kz9u2salu5ACilF4Lgc9HiYSNaEu9IFWQqta2ReJpBRAUpVfFN71mbIN+
+	 q/w1nexxEgak0zJP/+P26SA7lFp4CMKj+LNgEo4lLQ5ZCBGscyqtTfRdiMuzeyNarPpkI
+	 wm9gOasLaRucWIabKSSvXzEtcSN/dfmVjspFOa6gG/qwiX0xrSsWX6Hu4UUooFjr8nM8E
+	 war5cPWgf6aGTauGxl7v6/gn5PjO4GWTWLT+q0uAVXLbSq7DBAId5EKLXnrk3jvj+R1Sj
+	 HecWwIKhFZ+5ZaivBczSZzCoNcmhm6mqfO9I5XgYP/xfg981j0j16+5vx7oOKnCDV4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797036626;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797036703;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=r1tNtVn30DUwGh5xFZtUJcbEIiOILHF1v7naK2Mbnlg=;
-	b=z7wCgfS06vozb2Gb1z++a4s5cFdmpKbJwryHV/n9FivmufrDxNgWLumNI1B3SNJIc/Nk
-	 ly5Pw4jZKOS2v0Oe+f6tAn50933UAhGnvsoXs1Dvqb+H31jYZpLjAYoIuCxK1SHm9T7AE
-	 /k3oAAK6R1EgAMBcxRwiB4/groTkBwkf0ViaZk05wiJD0xhBo+XRafVZxBLdk9+5uiDkC
-	 N6tvw2bGRQJrTR+XT2MA9moGsb9Com5KMpE27mgWKNRjIxxbNqWuXDesEYOqOqFpaymk2
-	 OcqrUYzX/4dFBJ9ukosAkDXmIi42RQbl7HSHMFtG3xA8xdbpAcYd21a3ip3QP4aJipg==
+	bh=dqcODDIapt7FmMR4G8PZ+NgyPZ1vqFqbeAaMEbIudS4=;
+	b=sIZxqnHopBnoOReMCABB7hnddPlAZivhKGG6LMvVsPr7bBSn7/nDgO2oYC2fmgJyoagi
+	 vs+Se77PnhVX+SORl936Y9qOb6o8re6UOojiE6w/ftsYv14uOJHMnzDa4nIEKaoW/3qC1
+	 ldGznvZtFlbt2dFV5d1yoEj3h2GZgM5YWwxT8NjsQ3IHsBdWEwRyI2MNFVm562PVSd9M0
+	 2Fwpan6txEaiWAQAr9noSg5+RSS4XPCKY/OUaQggJAFqXLAV1veZPQ0EvIdx5du65PfSn
+	 1rHpZP13qP7xstQZ7T0tMU1y54muopd927R+KAd0xfozX8R96oq3Ad03S04yOW+Pptw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzKJFw4B;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CAIxt+t7;
+	arc=none smtp.remote-ip=91.218.175.5
+Received: from mta0.migadu.com (out-5.mta0.migadu.com [91.218.175.5])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC4CD606A31D;
-	Sat, 12 Dec 2026 00:50:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A440606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 00:51:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A440606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzKJFw4B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F13011F01562;
-	Sat, 12 Dec 2026 00:50:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797036625;
-	bh=r1tNtVn30DUwGh5xFZtUJcbEIiOILHF1v7naK2Mbnlg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=AzKJFw4BOXHGjohD56iFcE1kOjVIdEkFF12rXzud5UAnPv3lPYIzIAjd6hkJLBXrx
-	 KpTIr6qH0tvB0xl7oo47iO57QzDiB93VvrtJNtsIhN4mcRRajNg2/FuPExIiDuE0x/
-	 l5behpXE0TNLmCe4A7I+QqQ3sj5vrIIQp5KyU9GTHfMMv7y5gFW9FqDu9XpgrogxjB
-	 Wa5DFqdhxEqH2xjKh/e1D69YxYe++BYay9vnvDXsjv6afAMaXTzzvIEVh/yh7KLnrW
-	 4xJG6Gkh63aDHgKMM9Prp0hwpQXxzO8zcpO7lKdAgyVRoLIyjmcZMlwy0K0HqreB0E
-	 WXJqUnGNdBfCA==
-Date: Sat, 12 Dec 2026 00:50:20 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Cc: dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] iio: magnetometer: hmc5843: fix out-of-bounds read of
- sampling_frequency
-Message-ID: <20261212005020.214e101e@jic23-hlaptop>
-In-Reply-To: <20261211202737.72111-1-ayushkumar2.0ds@gmail.com>
-References: <20261211202737.72111-1-ayushkumar2.0ds@gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CAIxt+t7
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Vw5DOTr4+bhZRYj9n0NAisc2NOYnJcyHptxj/C4NXMk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797036700; v=1; x=1797641500;
+ b=CAIxt+t7rF/7g+iR+9b4kc4fHPtRGyBE2x4Yk558T6wnpN/7qPS4oSUlSRg1N0sx5qFhygwi
+ CB/p3mGTumGDOFt/RsX+b0XmLhwlSpA5nGolYSDXIeYNN66pnjNp248yxV6v7x7RU/iXq8EId4m
+ p50/LrEvwQyJSFf1o3m7DAaM=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f2b74b14ff86f66c;
+	Sat, 12 Dec 2026 00:51:40 +0000
+X-Mizu-Trace-ID: f2b74b14ff86f66c
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <d9015072-7975-4ea7-bfd3-43e7213b1842@linux.dev>
+Date: Sat, 12 Dec 2026 08:51:29 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,68 +58,181 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] mm: multi-gen LRU: migrate every mm owner on memcg
+ attach
+To: Aveline Noir <jm5905938@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
+ Yu Zhao <yuzhao@google.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Barry Song <baohua@kernel.org>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Brian Geffon <bgeffon@google.com>,
+ "Jan Alexander Steffens (heftig)" <heftig@archlinux.org>,
+ Oleksandr Natalenko <oleksandr@natalenko.name>,
+ Steven Barrett <steven@liquorix.net>, Suleiman Souhlal
+ <suleiman@google.com>, cgroups@vger.kernel.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, Xueyuan Chen <xueyuan.chen21@gmail.com>,
+ Tejun Heo <tj@kernel.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?=
+ <mkoutny@suse.com>, Miguel Ojeda <ojeda@kernel.org>,
+ Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ llvm@lists.linux.dev, Ridong Chen <chenridong@xiaomi.com>, david@kernel.org,
+ rppt@kernel.org, vbabka@kernel.org
+References: <20261212-mglru-memcg-attach-fix-20261112-v2-1-7e96cdd85f8a@gmail.com>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <20261212-mglru-memcg-attach-fix-20261112-v2-1-7e96cdd85f8a@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On Sat, 12 Dec 2026 01:57:37 +0530
-Ayush Kumar <ayushkumar2.0ds@gmail.com> wrote:
 
-> hmc5843_read_raw() reads CONFIG_REG_A and shifts it right by
-> HMC5843_RATE_OFFSET to index regval_to_samp_freq[], without masking
-> the rate field (HMC5843_RATE_MASK, bits 4:2) first, so bits 7:5 of the
-> register stay in the index. On HMC5883L and HMC5983 bits 6:5 set the
-> number of samples averaged, and on HMC5983 bit 7 enables temperature
-> compensation. With any of them set, for example by firmware before the
-> driver probed, the index is 8 or more, past the end of the table, and
-> sysfs reports whatever follows it. A rate field of 7, which HMC5843 and
-> HMC5883L do not use, also reads one row past their 7-row tables.
-> 
-> The table is reached through a pointer in struct hmc5843_chip_info, so
-> UBSAN does not see the access.
-> 
-> Mask the rate field, and return -EINVAL for a rate the table does not
-> describe.
-> 
-> Found by running the driver's unmodified source on Linux and, as a
-> user-space process, on another OS against the same random register
-> contents, and comparing the two: the values read past the table
-> differed.
-> 
-> Tested on Linux 6.8 with a simulated chip, with and without the fix:
-> with bits 7:5 of CONFIG_REG_A set, sampling_frequency read values such
-> as -1461469528.020621, and now reads the 10 Hz the driver set at probe.
-> Not tested on hardware.
-> 
-> The patch was written with the help of an AI coding assistant (Claude),
-> which also found the bug with a test harness that runs the driver's
-> own source against simulated chips.
 
-this is way too much info. Testing and LLM bit below the ---
-and generally cut the description down to why it can be out of bounds.
-
-More relevant perhaps is this is the second fix for this bug this week and
-I've just review the other one.
-
+On 12/11/2026 9:49 PM, Aveline Noir wrote:
+> When a task moves to another memcg, MGLRU should move the mm it owns to
+> the new memcg's mm list.  mem_cgroup_lru_gen_attach() only checks the
+> first thread-group leader in the taskset, though.  A taskset can have
+> several processes, e.g., when +memory is enabled on a parent, or no
+> leader at all if the leader has exited.  An mm missed this way stays on
+> the old list, so the new memcg's aging doesn't walk it, and it keeps the
+> old memcg alive after its memory controller is disabled.
 > 
-> Fixes: f326a5250611 ("staging:iio:hmc5843: Added regmap support")
-> Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+> Walk the whole taskset and migrate each mm on finding its owner.  As
+> Xueyuan suggested, cache the thread group of the last owner found so
+> that later tasks in that group can skip task_lock().  Compile the walk
+> only when MGLRU supports page table walks, since lru_gen_migrate_mm()
+> is empty otherwise.
+> 
+> Remove cgroup_taskset_for_each_leader(), which now has no callers.
+> 
+> In an x86_64 QEMU/KVM microbenchmark, moving a 256-thread process via
+> cgroup.procs took 27.36 us, up from 25.41 us on the unpatched kernel
+> (7.7%).  For a single thread the increase was about 52 ns (2.8%).
+> 
+> Fixes: bd74fdaea146 ("mm: multi-gen LRU: support page table walks")
+> Suggested-by: Xueyuan Chen <xueyuan.chen21@gmail.com>
+> Suggested-by: Ridong Chen <ridong.chen@linux.dev>
+> Signed-off-by: Aveline Noir <jm5905938@gmail.com>
 > ---
->  drivers/iio/magnetometer/hmc5843_core.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
+> Tests passed on x86_64 QEMU/KVM.
 > 
-> diff --git a/drivers/iio/magnetometer/hmc5843_core.c b/drivers/iio/magnetometer/hmc5843_core.c
-> index fc16ebd31..537ef25ba 100644
-> --- a/drivers/iio/magnetometer/hmc5843_core.c
-> +++ b/drivers/iio/magnetometer/hmc5843_core.c
-> @@ -384,7 +384,9 @@ static int hmc5843_read_raw(struct iio_dev *indio_dev,
->  		ret = regmap_read(data->regmap, HMC5843_CONFIG_REG_A, &rval);
->  		if (ret < 0)
->  			return ret;
-> -		rval >>= HMC5843_RATE_OFFSET;
-> +		rval = (rval & HMC5843_RATE_MASK) >> HMC5843_RATE_OFFSET;
-> +		if (rval >= data->variant->n_regval_to_samp_freq)
-> +			return -EINVAL;
->  		*val = data->variant->regval_to_samp_freq[rval][0];
->  		*val2 = data->variant->regval_to_samp_freq[rval][1];
->  		return IIO_VAL_INT_PLUS_MICRO;
+> Changes in v2:
+> - Cache the thread group after finding the mm owner, as suggested by
+>    Xueyuan Chen. This reduced the 256-thread cgroup.procs write latency
+>    from 32.44 us in v1 to 27.36 us in the same run (15.7%).
+> - Drop the unused cgroup_taskset_for_each_leader() macro and its
+>    .clang-format entry, as suggested by Ridong Chen.
+> 
+> v1:
+> https://lore.kernel.org/linux-mm/20261112-mglru-memcg-attach-fix-20261112-v1-1-4c3c707ba922@gmail.com/
+> ---
+>   .clang-format          |  1 -
+>   include/linux/cgroup.h | 17 -----------------
+>   mm/memcontrol.c        | 25 +++++++++++++------------
+>   3 files changed, 13 insertions(+), 30 deletions(-)
+> 
+> diff --git a/.clang-format b/.clang-format
+> index 395292ab2ac6..f468d47affe5 100644
+> --- a/.clang-format
+> +++ b/.clang-format
+> @@ -123,7 +123,6 @@ ForEachMacros:
+>     - 'btree_for_each_safel'
+>     - 'card_for_each_dev'
+>     - 'cgroup_taskset_for_each'
+> -  - 'cgroup_taskset_for_each_leader'
+>     - 'cpu_aggr_map__for_each_idx'
+>     - 'cpufreq_for_each_efficient_entry_idx'
+>     - 'cpufreq_for_each_entry'
+> diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
+> index 2afb4cb2bb4f..a847ccf49422 100644
+> --- a/include/linux/cgroup.h
+> +++ b/include/linux/cgroup.h
+> @@ -364,23 +364,6 @@ void css_task_iter_end(struct css_task_iter *it);
+>   	     (task);							\
+>   	     (task) = cgroup_taskset_next((tset), &(dst_css)))
+>   
+> -/**
+> - * cgroup_taskset_for_each_leader - iterate group leaders in a cgroup_taskset
+> - * @leader: the loop cursor
+> - * @dst_css: the destination css
+> - * @tset: taskset to iterate
+> - *
+> - * Iterate threadgroup leaders of @tset.  For single-task migrations, @tset
+> - * may not contain any.
+> - */
+> -#define cgroup_taskset_for_each_leader(leader, dst_css, tset)		\
+> -	for ((leader) = cgroup_taskset_first((tset), &(dst_css));	\
+> -	     (leader);							\
+> -	     (leader) = cgroup_taskset_next((tset), &(dst_css)))	\
+> -		if ((leader) != (leader)->group_leader)			\
+> -			;						\
+> -		else
+> -
+>   /*
+>    * Inline functions.
+>    */
+> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> index 84f4a8fd4d16..6879dffa783a 100644
+> --- a/mm/memcontrol.c
+> +++ b/mm/memcontrol.c
+> @@ -4762,27 +4762,28 @@ static void mem_cgroup_exit(struct task_struct *task)
+>   	task->objcg = NULL;
+>   }
+>   
+> -#ifdef CONFIG_LRU_GEN
+> +#ifdef CONFIG_LRU_GEN_WALKS_MMU
+>   static void mem_cgroup_lru_gen_attach(struct cgroup_taskset *tset)
+>   {
+>   	struct task_struct *task;
+>   	struct cgroup_subsys_state *css;
+> +	struct signal_struct *last_signal = NULL;
+>   
+> -	/* find the first leader if there is any */
+> -	cgroup_taskset_for_each_leader(task, css, tset)
+> -		break;
+> -
+> -	if (!task)
+> -		return;
+> +	cgroup_taskset_for_each(task, css, tset) {
+> +		if (task->signal == last_signal)
+> +			continue;
+>   
+> -	task_lock(task);
+> -	if (task->mm && READ_ONCE(task->mm->owner) == task)
+> -		lru_gen_migrate_mm(task->mm);
+> -	task_unlock(task);
+> +		task_lock(task);
+> +		if (task->mm && READ_ONCE(task->mm->owner) == task) {
+> +			lru_gen_migrate_mm(task->mm);
+> +			last_signal = task->signal;
+> +		}
+> +		task_unlock(task);
+> +	}
+>   }
+>   #else
+>   static void mem_cgroup_lru_gen_attach(struct cgroup_taskset *tset) {}
+> -#endif /* CONFIG_LRU_GEN */
+> +#endif /* CONFIG_LRU_GEN_WALKS_MMU */
+>   
+>   static void mem_cgroup_kmem_attach(struct cgroup_taskset *tset)
+>   {
+> 
+> ---
+> base-commit: 067c5c24cef23d913b67eaaf71ae67e7169a6620
+> change-id: 20261112-mglru-memcg-attach-fix-20261112-7dc49d84708c
+> 
+> Best regards,
+> --
+> Aveline Noir <jm5905938@gmail.com>
+
+Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+Thanks.
+
+-- 
+Best regards
+Ridong
 
