@@ -1,102 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797118337;
-	b=w2n4t9ulY+eoT9z5enqeapXUznZBJMff+cZuj7zH8IqUzBW9QgDoG1kqeHOmumLlJskC
-	 xHx4CE17E8lLIPMEHmOtNzPgy90RKI55Pb5CVuPrzcJLwnupu7dHBgfD9mId+xe5OPohy
-	 nTUIfV10lJk0sZ3HCyfGfWCT8TkB0v+sBe40JXlElxGjb0gYgrPJcqv3eEckwtLhbq0Lu
-	 FHQmEV863yTK5j1AYUrJAtXFrqbPFUxdbaKAItLbZM8ibkq+jtBaKOqAbubXBpDrW8Xne
-	 l3UXLOqfqN14YM1h7jE4ua9E/LYcNAFzcehxvJeJYC546Fgm4PI31UVy1mxrLgdV0yA==
+	t=1797118399;
+	b=KTuD6O7krcSJE8INhnF6DkMFAs6o2W1eE9Mp20qgsLvL7SbP1376LAEKJDEXihNo0zBM
+	 HHJCR981PeP+eEumQ5VUXTAAi0QpFv6epwO4+4cojt+sgzqtJH+ZWixfMCSxY7Sq3bMj3
+	 xEJL7MfIxRd6xKFSEgaOufAi7ZP16NSpOWJqLJgxSUUw7ltNPQb+Bv+2ynoR8dHeRuX9b
+	 lP/Ovj9e6tyoY6f4fkjvwc1My7XiYDpSTlueHbCa8q/UKdl57x2Mp0EA0sHTcTSb2RUxF
+	 89EcF+0Ar+Gbop8aUvVUwUz1Wb9Ykl1Wp8kKxd7iGth6qeD2D8AJJkJ62F0Qv4moc5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797118337;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0wNaE2M5urJccNCJ6Tb6EuqrI2Q7L9QgcfE5Db07W28=;
-	b=SbOYkRNINvPmJSz60jMe3ntTRARFjZoJD9beXigPKuT+ClPKHLMO6jlc6Oe6ZeGnKvMv
-	 Z3y4uUWqpi2ez+C+x10FUXUZtudQN6GdcpOSwdEbBfx82iEeDG31DbvJXKf+tJTeiIsKk
-	 XkSu2MWO3P1gklpVl815EySuaHi70RDGABFL+LQneUVi3Y6kMcnVNJ3lybwjES6+/SmsY
-	 +944Kzr4saGer+1FtGKnOgydoI5bPSRHv8UeTkk3p4IucdXtiPkhP9gAhQAzb5JynAF1v
-	 7giXkw5AN/inHl+8odvV82JE6V+TMA3CkOjILvTQh2vvga/ofqJPTdzjMyD/i1Hps1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797118399;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=CuyJJ0bAJVgOh+VMoj1ZkYTqWyTPb2yLwQqUcOnYs+o=;
+	b=taaMTe5iWy2gUunXphziOJZegYUbPxnmC0YcbvefaMHRZHuEIbAkBclOEllGaMKmCiYV
+	 9CztAyLGhkjgsoT1iGFxh0CxEv/zy8UxuD3NUbLdlUmMRdR9giC63IDglPuRPESybv3r1
+	 A04/jDx9lSvqmfbj7WD8ShhFCHGzr8WOgobooPzcm6zf7538athC086aDFUS3WSnlX9F6
+	 UP9lwlCtxcfSFZ7H7dKSfg63KJrDXdg4DG6CR685ju7oUA68j99p/fwLuhlQmMTPOglQt
+	 /pPoo5gDEEiDwhK4D3QesAstZyolcnmheUMO388P6YoPeYwn0Y/JxwO/08wsyq3g38Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S5yPT2WC;
-	arc=none smtp.remote-ip=209.85.160.175
-Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HGcboMgs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CB8B606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 23:32:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CB8B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D6A79606A31A;
+	Sat, 12 Dec 2026 23:33:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S5yPT2WC
-Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-55d2b4a99d4so21745501cf.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 15:32:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797118336; x=1797723136; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0wNaE2M5urJccNCJ6Tb6EuqrI2Q7L9QgcfE5Db07W28=;
-        b=S5yPT2WCZ6jhCj1aoh93x29Cbc0XaHMz8D4jpmkK72pHk0TMAVYxS1/xZFDnjrlird
-         2xuJh4oBQOUveMvX4+twlRpMIcRfat6il801tyNdo4zJZwmTSLCPDYqnjj0ChO/tQ8qj
-         1DVc0FS2rFFdpFQruTOldtwaiSbyI9f59Hp3AP4j4wPu2qiJIUsswc/9lJiQI8DgLr9C
-         ztBGyX4qWr8NLTi3/bYmxWvg+X3NgRVyNcJ3wKukaGypGJnUZFpAXVTziNMUrJG95jDU
-         i7lidQZnHT7IFDmvj3vdS8jVLoJtNMBI0y15Hq2jI6ZF27vRg5Qqrp7zRqdCOP6SHj84
-         KDHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797118336; x=1797723136;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0wNaE2M5urJccNCJ6Tb6EuqrI2Q7L9QgcfE5Db07W28=;
-        b=ghzM8RvrawWCe9cVjJ/Cd1//B/jVnBASHRs1R1jEp/rLwHr841HdenypK9UHzIuXjt
-         XkoThIdQe9XK6JlMqEeZQKFsNaH5lkGkijEtEFeFrOxdGQqAMBt/zm7uCmUEYm+uF605
-         9VAWLzLIbigJLQad2tD2tcAKZraSZlXGwQ4etPCnPlqmaCv6FSDrABZoJilKAopIs2Yj
-         PO1sbIJslWBqJxcm7uhVLAEWy1zwSAEFSwhcbqtR7HH3Fw5+i1JixOEOgQ5Uau4SdtLd
-         X9pNCeMHTwRpXBYEt4u4YGv4WYcqW6A5wYvdQEvKVhQNFLAZ0hPR8OhQbEw3hOFvaQvw
-         GHrw==
-X-Forwarded-Encrypted: i=1; AL+hErFtA5etBOkxWVq+bTxRIwcdlDf4IfKnPPnmqcK9h+axstYPTT8EPVf9NbPcAoZaLfUwy4NqMzPsDT/9TO0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8yvdxRC4eRXX3ECFJ4+TihHnx8SonbFaJcc6zRCUIOiVBDcVC7
-	uWVQtvTN06GW4/YAg5ydvNGP6IIxEZBUWSO1MVXVVtCr+zbGkWIc7mpj
-X-Gm-Gg: AZFdTZeaEI4/lt2CURJZWXdHUf6t4inJwlf00fmwo+FyNXA69xJeyjbfkCfCq/qp8v8
-	aD0lnM6pr0WF3ggUquqoZXhHx3388puWQ/+yHB8lkLSNV1cXAoHiK7PUj7t1emAnM80pCpJ9Ic2
-	Dp7SRkkxPX9RWQzbPD4U98nm5mcvmGgpD9En17WDNcgsmDs8GafKSNNXCR0OgP56ODJFZC7jqaO
-	rtKofrOf3BOE2Dv42RBNtVotA1xAg94okT+9+S74NLcwYaOpfn5uEvKDcBZCduf0UCIljCfd6PM
-	P/MDLFeqlMwcIXD9Do70ve32txmyE7gj2B9MRwvjqTQMIofhX2tm+wF4Q2taz6OiG66aVMv/KCZ
-	ZxupYgFK++h5QXs/GXL2Ie6Tlr7b7Vq3hq0CSg9I8Kb2F8XRUkNFOAF+9E1k/8eB/g9BJVX7jOQ
-	PadtqPWC99aYBICZUcLP2DeiJDhBfjYzuqESuyR81sqDG53SqIEia+BBX0fcVEpEAQeLATTRY3g
-	JGGhkrukW2sNhyS3GlW7qX7XYEtMPp+zfvGdHn0xJIsfc9ewQ0nhPVFIrhCI2HqZ68FJ9EKS8zX
-	+Mr1TdjlKgV+6zrR/TQu4EAAaUNZcjgwWd3mf2PLu8BYB5djJ92mH9YTcRbxK/C6qgtn3R6+G6y
-	RSIYKmS+2lKt6f/UsUAypWLkhc5jaMGrYum1QSp/Kmw==
-X-Received: by 2002:a05:622a:7593:b0:55e:af3a:ff5f with SMTP id d75a77b69052e-55eaf3b033amr23689481cf.5.1797118335920;
-        Sat, 12 Dec 2026 15:32:15 -0800 (PST)
-Received: from p620.localdomain (modemcable175.9-80-70.mc.videotron.ca. [70.80.9.175])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9240795a514sm1458686d6.3.2026.12.12.15.32.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 15:32:15 -0800 (PST)
-From: Alexis Cuglietta <alexis.cuglietta@gmail.com>
-To: aiyengar1990@gmail.com
-Cc: badhri@google.com,
-	heikki.krogerus@linux.intel.com,
-	gregkh@linuxfoundation.org,
-	linux@roeck-us.net,
-	heiko@sntech.de,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] usb: typec: tcpm: Don't cut a pending state delay short on a re-queue
-Date: Sat, 12 Dec 2026 18:31:22 -0500
-Message-ID: <20261212233122.2815174-1-alexis.cuglietta@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261126-tcpm-attach-reboot-v3-1-1c97dfa5024a@gmail.com>
-References: <20261126-tcpm-attach-reboot-v3-1-1c97dfa5024a@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HGcboMgs
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A36E71F00936;
+	Sat, 12 Dec 2026 23:33:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797118399;
+	bh=CuyJJ0bAJVgOh+VMoj1ZkYTqWyTPb2yLwQqUcOnYs+o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HGcboMgsQO8n2pl6fVejK9EvgKFg0AjikVVccXXk1EMKyfU4weAYDzaURisKnYXm/
+	 ghGff09K6ZtzNhAi8/l8FPQszXZYpAvlXJPnabaXPm9iLUyqYjSV9wfsNJxYTu1G6c
+	 P0aDgm8HpOPu0e/CWItwCMA7nyic7wYUrfWM7XqxSzboB/+I5RX/7bqfkjBmw0LJpR
+	 +JKV0dVJ76pVet6sLfkWMxKu69jICJ0SO/jRsGPpzpdbkIfWEiu6UfB+opbOyA1SNf
+	 QML41J7MgJnOfyPdcmCloLMTmcrydeceQSzeWU5auxCUx2XHi3NwCROHLGGaWLRhe+
+	 CnFBEsnzqMGig==
+Date: Sun, 13 Dec 2026 01:30:35 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
+	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
+	netdev@vger.kernel.org, Alexander Gordeev <agordeev@linux.ibm.com>,
+	Anna Schumaker <anna@kernel.org>,
+	Benjamin Coddington <bcodding@hammerspace.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Christoph Hellwig <hch@lst.de>, David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>, Jens Axboe <axboe@kernel.dk>,
+	Jonathan Corbet <corbet@lwn.net>, Keith Busch <kbusch@kernel.org>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
+	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: Re: [PATCH v8 00/14] KEYS: Drop key_type_dead
+Message-ID: <ax3ZG8D_fQjmP_ui@kernel.org>
+References: <20261212225653.4053928-1-jarkko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,54 +88,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212225653.4053928-1-jarkko@kernel.org>
 
-Hi Arun,
+On Sun, Dec 13, 2026 at 12:56:38AM +0200, Jarkko Sakkinen wrote:
+> When an LKM unregisters a key type, the garbage collector makes multiple
+> passes over the serial tree for collecting live keys of that type, changes
+> their type to key_type_dead and destroy the payloads.
+> 
+> Let  keys and keyring restrictions pin the module that provides their key
+> type until the garbage collector releases them. This removes the need for
+> key_type_dead and its multi-pass teardown. The user-visible change is that
+> rmmod fails while keys or restrictions still pin to the module.
+> 
+> Subsystems caching their keys need to release them before module unload.
+> For keys that can outlive their users, move the key type into a disjoint
+> LKM so that the keys do not pin the client module. Reviews of the
+> individual subsystem changes would be particularly helpful.
 
-I independently reproduced the same TCPM timing issue on an
-Orange Pi Zero 3W (Allwinner A733) connected to a UPERFECT
-18.5-inch USB-C DisplayPort touchscreen monitor.
+I went through Sashiko issues and they are mostly. I'll update this
+probably couple of weeks from now.
 
-The display remained black after boot with the USB-C cable
-connected, while unplugging and reconnecting the cable restored
-normal operation.
+No need for separate review better to fix those issues first. It's
+important this is now rebased and they are visible (and totally
+fixable).
 
-During debugging, I observed the PORT_RESET to PORT_RESET_WAIT_OFF
-transition taking only 8 us instead of the requested 100 ms.
-
-I applied your v3 patch 1/2 without modification to the Orange Pi
-vendor kernel based on Linux 6.6.98, without applying patch 2/2.
-
-Results with patch 1/2 applied:
-
-- 10/10 warm reboots and 5/5 cold boots with DRM connectivity
-  and USB touchscreen enumeration.
-- All 34 observed PORT_RESET delays respected the requested
-  100 ms interval, ranging from 100.023 to 100.162 ms.
-- 5/5 USB-C hotplug tests restored DP Alt Mode and HPD.
-
-One hotplug test still resulted in a black display after two
-USB-PD Hard Resets, despite subsequent recovery of PD negotiation,
-DP Alt Mode and HPD. I am investigating this separately.
-
-For completeness, the tested vendor kernel includes pre-existing
-local driver and diagnostic changes, as well as Device Tree
-changes including the self-powered property and a USB 2.0-only
-PHY configuration. These were held constant for the before/after
-comparison.
-
-Regarding a possible stable backport, I also verified that the
-patch applies cleanly to the official Linux 6.6.164 tree
-(git apply --check, exit status 0).
-
-While I have not runtime-tested the official 6.6.164 tree,
-the successful tests on the 6.6.98-based vendor kernel provide
-additional validation on an older kernel series and a different
-SoC platform.
-
-Tested-by: Alexis Cuglietta <alexis.cuglietta@gmail.com>
-
-Thank you for your work on this issue.
-
-Best regards,
-Alexis
+Br, Jarkko
