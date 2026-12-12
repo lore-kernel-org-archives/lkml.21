@@ -1,64 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.12.242.67
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797094846;
-	b=d7jttViS9zDGH39vM0N7Z7Lbss6C0vLmhrJ6+FH5iGBhNL/vLelATr4eOUUVSUB4Of7q
-	 78iDQ5s1w651tUry/7RMAj3GEqVtyFMINtM9FXtdq9n00oJFpE7ekkR6KQg+Jm5f+2P/C
-	 fk+kSkAwOnVjfsaUr9w60hX2uUTWXjgGMUUDJDyN8+EJ/BRCXFUdUyZFi0iMkpl061A3n
-	 kqLFA1ZAXdPDAAyKidvAd+Yt/xFmAeGjV6ksvERUxurnZRMShJvhelNUYY4WLGycSRjZK
-	 MwNkCrmC3Us7yF4gjlVfUWGtmppcqqWmEbpsYLDuaFL/zd8tgoj6aB30pgorgEJtA0g==
+	t=1797094851;
+	b=WO73i0tZIGHtrPG4R/FUzMGXuVGTcHpcC6MNsKTr8ILOxk+9XtNKGv73tFgB1kwJBfr8
+	 OAsj1K6WVsvY05TpYgiPy061TmFF+PQ124p4L64rrDprRi6mb5vKo6u02j4xjNWNQ2HX6
+	 OxFxRLiYPFfB8GyAr0XkSZySVw33EL1mvLg6LseuD+GJgHovYTQhFgCqmhm9v03Ak3RoQ
+	 XRA16cRBj6hQNZyCAstbbO80XpHWQr65FHz5l7UuyliMih3fh3C2PrQVkAAQtDeBlbU29
+	 q/uL10yZAk8UcbjFs8ftG5EpgKIKWsdIVgNKHd9tY0Hl+QU4IGSAGsGFxBAkVSazZUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797094846;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=Miy4iD3Rg8wZ4N92mESPOyuvu8Gro6gnBZ4tJi5z+fE=;
-	b=BO0YTdvavDM16cfVF4KAY3b7SDE67K25x3kt9P4bLu3uYsUQDHeeVsP9f+zQDbbfjlzl
-	 BZJlU/FRWH9jvp1qixijsMfNL8/jYCh2jcMSta/W+E149Sj9YHVbdt48Kca41CQIAofTG
-	 Zh4+XAsjbYeB2dIaazvZCMi+nKdiUM4VelFRKm/UBh4lDGpqPMVlOJVR1roiGMqzqBX9z
-	 MCMXaMDCRix2Nrn1RTF8KGJsZA6KWt8ZH+w8z9YbU3NO/FiJthEXhG87f6MLoZCRje1Iv
-	 HnPHVtaMDEk9FzC4G9m2TziOhmuZx9P5cJ1yZAYlhMgUdEjHu8tz3BG9Cyrp4t1lelQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797094851;
+	h=DMARC-Filter:Received:DKIM-Signature:X-ME-Helo:X-ME-Auth:X-ME-Date:
+	 X-ME-IP:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=SEzdcg1fj0C129rQLTzC5MopgTJ2beDG1OtBSP+oS2s=;
+	b=TVeTv3hpAl/anrjVAr7fzHAFmCnDii1qqLlg1RqI3ose865uDIVf8AiBTzlOLmiM5XuY
+	 RSgBXTc7LC+OzYp6uL44QSMADRLmMFFkoI8H1vRklWwSt/tOi2gJLl2gua9GPok5zOlqM
+	 NKkiGNwDHakHbQZ8MQD74dYr1G4ZMRWaEXm2ub5LObMHhtJ6DiW7xAywCJpQO1RAzXV0e
+	 uCF4AWWwCDOPHzgRl5RR0sFG8EuzODvMCE8p+hwXxkaI0V/7XeqVYKLuewdBI3SVkPBss
+	 DfDn5gFfP9NXRpVi4Nu4GLzaihwnOa4NWmPF8P+AK2Eg+QQxgoxjTiYO6Adpo0IF5fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fs6qVH6d;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=wanadoo.fr;
+	spf=pass smtp.mailfrom=wanadoo.fr;
+	dkim=pass header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=T4e1Nx38;
+	arc=none smtp.remote-ip=80.12.242.67
+Received: from smtp.smtpout.orange.fr (smtp-67.smtpout.orange.fr [80.12.242.67])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21334606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 17:00:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA8BA606A329;
+	Sat, 12 Dec 2026 17:00:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA8BA606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wanadoo.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wanadoo.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fs6qVH6d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F4431F01562;
-	Sat, 12 Dec 2026 17:00:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797094845;
-	bh=Miy4iD3Rg8wZ4N92mESPOyuvu8Gro6gnBZ4tJi5z+fE=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=fs6qVH6dLP/3R4hMg3kpU/1b/mLXHbNdQShXgKiHF1yemn1Bp3Mn1+dvLsQgusSQU
-	 ZvwbhaCXe5brv7ukGAtlQKuOs7Krr9UN1E4oQkZ+hMsCTgEvLBevT2+srDAlkAAnbu
-	 OWVM9j0Rbeme0SQBD4pDFiH7uKKLjsWsT4/EW3cnqp+BXiFkxZNvS2Vnb2hKJsu7W9
-	 jr2nULUxZ2x+r3Flmp4KtQQA5e53uqlGTSQdKi6l2EpvPpN378vjom95ewkZsAjVUM
-	 1M0TF4lkjzYZDyUpNga3ghpJongiUpEE51oUTmI57yWKgCRcsZyUe30UhPrXAfB2mt
-	 fa+xOx8ktZipA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96BD63808236;
-	Sat, 12 Dec 2026 17:00:45 +0000 (UTC)
-Subject: Re: [GIT PULL] scheduler fixes
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <ax0e36dzV-jdR-N7@gmail.com>
-References: <ax0e36dzV-jdR-N7@gmail.com>
-X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <ax0e36dzV-jdR-N7@gmail.com>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git sched-urgent-2026-12-12
-X-PR-Tracked-Commit-Id: da4a6f99fd04a91f5e27b829668a726df8bbf376
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 368c8aaaef5e76664339c54d364cd65e0a1970b0
-Message-Id: <179709484424.1401694.11094363197389868017.pr-tracker-bot@kernel.org>
-Date: Sat, 12 Dec 2026 17:00:44 +0000
-To: Ingo Molnar <mingo@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-kernel@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>, Thomas Gleixner <tglx@linutronix.de>, Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, Mel Gorman <mgorman@suse.de>, Tejun Heo <tj@kernel.org>, Valentin Schneider <vschneid@redhat.com>, Shrikanth Hegde <sshegde@linux.ibm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=T4e1Nx38
+Received: from device-42.home ([IPv6:2a01:cb10:785:b00:9f13:a1ff:dc18:901b])
+	by smtp.orange.fr with ESMTPSA
+	id cQSgxXFtr2DFtcQSgxwTDO; Sat, 12 Dec 2026 18:00:43 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wanadoo.fr;
+	s=t20230301; t=1797094843;
+	bh=SEzdcg1fj0C129rQLTzC5MopgTJ2beDG1OtBSP+oS2s=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=T4e1Nx38nkIm64lP4d7NR4tqkeE1LBSNh10rz0G2rUmDbyNek1TgOwcpYlJLE7swq
+	 MhVH4YjPVDGFeFQbmlJ9cU0PEBBwE1JsCpzlrY6dKVDCT0l0oQbmbGSLvjt70RsFSz
+	 lV/ijRU7YImKZ6pTps6i1bLJ2tSA2yNRUBZ/VWUaQow4auP6a6gZ4o+as//x7vIkpS
+	 pfn4Oo4uDJQLFzNC79hiBaK5SNw13hpIA1sMmNuNSfOxyBbuBeXjcvGwCyOCRgSt1v
+	 zmWxYclzvYN3uYpeXhKb6jbZS+qycxB//s/cScsvKvxUPFCqh6rgZAnfylmAHGJEqQ
+	 jh01dFQsQ4ADw==
+X-ME-Helo: device-42.home
+X-ME-Auth: Y2hyaXN0b3BoZS5qYWlsbGV0QHdhbmFkb28uZnI=
+X-ME-Date: Sat, 12 Dec 2026 18:00:43 +0100
+X-ME-IP: 2a01:cb10:785:b00:9f13:a1ff:dc18:901b
+From: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
+To: Nishanth Menon <nm@ti.com>,
+	Santosh Shilimkar <ssantosh@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	kernel-janitors@vger.kernel.org,
+	Christophe JAILLET <christophe.jaillet@wanadoo.fr>,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] soc: ti: wkup_m3_ipc: Constify struct wkup_m3_ipc_ops
+Date: Sat, 12 Dec 2026 18:00:36 +0100
+Message-ID: <2adcf82e84fde6bfebbf6385942a0f81d715a0eb.1797094807.git.christophe.jaillet@wanadoo.fr>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,16 +69,60 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-The pull request you sent on Sat, 12 Dec 2026 11:15:59 +0100:
+'struct wkup_m3_ipc_ops' is not modified in this driver.
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git sched-urgent-2026-12-12
+Constifying this structure moves some data to a read-only section, so
+increases overall security, especially when the structure holds some
+function pointers.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/368c8aaaef5e76664339c54d364cd65e0a1970b0
+On a x86_64, with allmodconfig:
+Before:
+======
+   text	   data	    bss	    dec	    hex	filename
+  17387	   6208	    128	  23723	   5cab	drivers/soc/ti/wkup_m3_ipc.o
 
-Thank you!
+After:
+=====
+   text	   data	    bss	    dec	    hex	filename
+  17483	   6112	    128	  23723	   5cab	drivers/soc/ti/wkup_m3_ipc.o
 
+Signed-off-by: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
+---
+Compile tested only.
+---
+ drivers/soc/ti/wkup_m3_ipc.c | 2 +-
+ include/linux/wkup_m3_ipc.h  | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/soc/ti/wkup_m3_ipc.c b/drivers/soc/ti/wkup_m3_ipc.c
+index eb6074a67ba3..d015571f18e1 100644
+--- a/drivers/soc/ti/wkup_m3_ipc.c
++++ b/drivers/soc/ti/wkup_m3_ipc.c
+@@ -551,7 +551,7 @@ static void wkup_m3_set_rtc_only(struct wkup_m3_ipc *m3_ipc)
+ 		m3_ipc_state->is_rtc_only = true;
+ }
+ 
+-static struct wkup_m3_ipc_ops ipc_ops = {
++static const struct wkup_m3_ipc_ops ipc_ops = {
+ 	.set_mem_type = wkup_m3_set_mem_type,
+ 	.set_resume_address = wkup_m3_set_resume_address,
+ 	.prepare_low_power = wkup_m3_prepare_low_power,
+diff --git a/include/linux/wkup_m3_ipc.h b/include/linux/wkup_m3_ipc.h
+index 5e1b26f988e2..e079728cf2ef 100644
+--- a/include/linux/wkup_m3_ipc.h
++++ b/include/linux/wkup_m3_ipc.h
+@@ -37,7 +37,7 @@ struct wkup_m3_ipc {
+ 	struct mbox_client mbox_client;
+ 	struct mbox_chan *mbox;
+ 
+-	struct wkup_m3_ipc_ops *ops;
++	const struct wkup_m3_ipc_ops *ops;
+ 	int is_rtc_only;
+ 	struct dentry *dbg_path;
+ };
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+2.56.1
+
