@@ -1,79 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797118849;
-	b=0QU741GLTlTBzMKYDQKTfeyRDVtOJxetppBRnHp6XKMGcdzzaQWhes5zik4ytyzjVlsp
-	 htj0eimx6AxuM4PzzmGAQQ0ugpyUyLKrMPwpG+kIcghzgfjBdlbPiQrdU+Csvv1PMdYR+
-	 z+it1p06Z4BOXPqc8mSnM7cH/l5j1YnsqpRKdioNtQ316ZJgiQ2mEMlK5MSuXzjttrrXr
-	 HP0d2YR3F+t2618wmXJJJiidYEPAXWtzJW90XBRpFeqi1ZDl16HPbwDkTiws4Yc6F0vlJ
-	 Qq0X3c7vVGk4Cpk3al+IhzBkYjkMPT63S9MNHmip+gSM74fgYRKSr8BA/lruipbBkRA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797118849;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Jn1kRq/huVj9InAmqCt4zqSeccXpMFh47D5zwHkAZD0=;
-	b=mbz1KjJRCIPEGdocaXyKNHWKGWiREINiaVwmrw37W9W5YbjKVUNxmNpcRAVpPeVm+e8z
-	 A5Gt0JSvovOGLBClK8s7fOaHAvvp0mDxL+usl/tLUz9AGKaJsTjCJvPVWralR237xYacy
-	 WUOL3fqEzKdhn7xF72W0trn0t0vgHqKUj9cRpT2HMUxFwLnVoY8h1hldF1wUKgqsl65eE
-	 bws2IsRxkyge9CwPN6fNw96LFb9TU4dFlP4ZIfNcJwhIoTTTAl7c5yZWYv+y72WiMAyK3
-	 9q2Dtmtf8xNRfG7It4lHK8eYZG2VzUApOjwbWQXYMByzUDsqo2+DlQKf+R7pe/8mzUg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKNEu7gl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7EA1606A31D;
-	Sat, 12 Dec 2026 23:40:49 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKNEu7gl
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797118849;
-	b=YjskHARpTxXl460WAIG9JNXJRhjXcTmQv9QPFqTZ2whHIc1tcI52fpumdy99XcqlztQA
-	 W95fWOyyz/XD/695T5RKZVoFNxuLMwKIngSSHK7zX3MpuKKTGX+8kHHABsfH2e/1r9HCe
-	 kJow1IoPi5oG5L6d3v9C+JGmBUg8QsdLP+3Er2rUxeeRk5tnrSkAgKqArwuVRRpI/3qQC
-	 vo46ogjfUjsHO7IpRTX4lFvRbq1P08MLh6jNeMbvchvoSeUqh0DoRJHCw9bVLWpSrTs43
-	 9OVip8FC0cCJHq+3Di0DEWlTYn6Oaasxgm4IFGGEsS8lNGaQJP/V//Bre5++5ClV4NQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797118849;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Jn1kRq/huVj9InAmqCt4zqSeccXpMFh47D5zwHkAZD0=;
-	b=3JilKsudzjW81PoVd3VnUN40m8tJqg7b+NOry1WuvxbCevze5H+qqJdpUdfxGzkbO3pg
-	 5tqqBF5Wqvw5d/ubFJh0ovQHNUI7NAkrHSAH+PjGCPc+e7Na27TfjdMZgtAKhZ88B/r48
-	 v/NoEiMBVRNdVeyKqw5v0gwqeOjOrbsBTRVuwSVI26VYx1s9wAJ47+Tz39Reh4rz4GXYh
-	 +UMLSXAxep4031YmqpUtmCD8Hk8V4xlxDW/Sj9NBc5G+ctRojpzWF21E755xZ558Srdue
-	 bqTy0Lhzr3idBlOG5CteO1UeHR2BamzZvK6zjEyId7dO4VKeiezJiXNB2BUqFrK8NWQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797119181;
+	b=z9hS22MmWtN5F53/A/txAgnxErc66AOIOJxwnol+mWnVF46nWB0Fodp8PZ4YGF9YvyYl
+	 Ffz8vkDAbnESXCUe7C3Nj2Slff+3H7nI+qIFXWFyziVfM6YQtt3clC9ge/q00ieRlB9em
+	 cQsGTEHs3gvv+uWUoxKnWsVjq0mq+ySjQvNpW+SYT8SjOOOI6fEzvpU1oMhvhidmLloOK
+	 ShSlQ5y+aBSOefcQl1iTDGvHkyskuvTa916u57jbwJ7b5EJ55ibIfud7/N+4cXyBr1koA
+	 e3xYhryEFaoxu4JefDLSFfxbL/dVu0BAevE/WragdJachTOih/Hl/T9eEKQ8t5BAjQw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797119181;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=hxgi1L9dMnFb6xzxcC4OApT9kbCGWdK8dV+SaE+yfvg=;
+	b=T6U4ulHOnYAqyn1QXMc9AcY55KdBwtppZTrbCS1cGlEK8lJ9nJSc3K61GJ4dnEJ7P6p8
+	 ysALybe1R8u7p3Uodzb2e3YIY7UGCigzElAJL5dPEjfg+r1zWQcWJw94uCIciFEbgevS7
+	 SwqwQN1sF1Z4oXryBz+s+ZzXkx34IK4+3rduPHhiw9BCZsusmGG+Qj+QfLYNhNZ9LYa/7
+	 LvTz8hMSBmnOpE1nGiowHgtc8c7KOqu1AkGrUeBPcTNsj2vOwox4SKc4z8fFwe49SwVHV
+	 LOHX/iqVoHlSGVtIVjLtJTivH5WZSF7aKmsvbyviyScCZQtX1uhxz3pROQYZWgjWfhw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=gVWVNboq;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BFD371F01565;
-	Sat, 12 Dec 2026 23:40:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797118849;
-	bh=Jn1kRq/huVj9InAmqCt4zqSeccXpMFh47D5zwHkAZD0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=iKNEu7glPW258qruOrKn+DQXKLnj1+wkJLpUdMFbYTVlUHRKfvo6DsrwifX7245cm
-	 c7D2tWQx5KNoab0H49OYcl5azsKe8JEd71ylxIcPPLAVUi8vu6GdGd/0U6jMeZdlXo
-	 8SzXZ5Xr0NTVtahQVY5m6r0sPltKmU7kFS07EFKaAaWlSRjPs7OoNRB9YNdWrztDWV
-	 OYvUiJ5NYGg9G3RSq3YFDdFG/RRw5cp8bpAQp9PaqIWs4gmb1qo4wEvLMzqq4fLPB0
-	 KQPAQnzBH0aPybm4+3dlDMNMnSq4LMelFW7r88aNtAKTERPejejTbJ3yM4Vy6p3AA2
-	 eLzVl3EoqXqWg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 532A953123;
-	Sat, 12 Dec 2026 23:40:48 +0000 (UTC)
-From: Slava Birin via B4 Relay <devnull+slavabirin1.yandex.ru@kernel.org>
-Date: Sun, 13 Dec 2026 00:40:31 +0100
-Subject: [PATCH] Bluetooth: btusb: Rate-limit corrupted SCO packet error
- messages
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8486606A31A;
+	Sat, 12 Dec 2026 23:46:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8486606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=gVWVNboq
+Received: from killaraus.ideasonboard.com (p7838222-ipoefx.ipoe.ocn.ne.jp [123.225.39.221])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id D2009C59;
+	Sun, 13 Dec 2026 00:43:30 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797119011;
+	bh=6dizrt8UvFqQHVbJ7MFP3yGzIS0IWdnEc2fzeYQXt8E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=gVWVNboquVvGy8zV4BBlBXP3YXfoycaOHuAg4lBbWXAVl4dZTT+Brby/eHkIm/Vyb
+	 cVYWpUhMHW7GSVrP6WXuIupueHh/i6tsBrBpXQHjbjTZ9YKCjAlXRNo3xeBfmyuPaf
+	 V+M6aR8s4fJEPQ93DpP3jUWQkGYRyNFUz2pEX2l4=
+Date: Sun, 13 Dec 2026 08:46:12 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Sebastian Reichel <sebastian.reichel@collabora.com>
+Cc: Sandy Huang <hjc@rock-chips.com>,
+	Heiko =?utf-8?Q?St=C3=BCbner?= <heiko@sntech.de>,
+	Andy Yan <andyshrk@163.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>, Jonas Karlman <jonas@kwiboo.se>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	Damon Ding <damon.ding@rock-chips.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Alexey Charkov <alchark@flipper.net>,
+	dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	kernel@collabora.com, linux-arm-kernel@lists.infradead.org,
+	Ricardo Pardini <ricardo@pardini.net>
+Subject: Re: [PATCH v13 16/23] drm/rockchip: dw_dp: Add system PM support
+Message-ID: <20261212234612.GC1693850@killaraus.ideasonboard.com>
+References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
+ <20261212-synopsys-dw-dp-improvements-v13-16-0570a9844237@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,68 +84,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-btusb-ratelimit-corrupted-sco-v1-1-1673c6a0217b@yandex.ru>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMAwA0F8ZORtYu6HDXxEPaxo1outI2iGM/
- budHt/lrWCswgbnZgXlRUzSVOEODdBjnO6MEqvBt/7ovOsw5GIBdcz8krdkpKRa5swRjRLyKbg
- 4EHXt0EM9ZuWbfH7/5fq3lfBkynsK2/YF5uuVnIEAAAA=
-X-Change-ID: 20261213-btusb-ratelimit-corrupted-sco-e7b1d8cc3084
-To: Marcel Holtmann <marcel@holtmann.org>, 
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Slava Birin <slavabirin1@yandex.ru>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797118847; l=1375;
- i=slavabirin1@yandex.ru; s=20261208; h=from:subject:message-id;
- bh=TnB8kEeMPsDrQGapDT5GFPHDVkkyA9NolPmOhl6hp2M=;
- b=PEpsPDcd4OkITWLL74ZyZkrS65xGQDnAEn5yiqBFFUnQCs6+4HUhMtebpQRKsHAFeQ21LTDeD
- FmaUlP1deZPCZ517li9TWOoD5YOhcARn2VRbFsynzAkjadmZRUjH7E3
-X-Developer-Key: i=slavabirin1@yandex.ru; a=ed25519;
- pk=lCMJTKIqpFN0JekBqI0LyzjdOZEYZxVJ4VIx403ESMA=
-X-Endpoint-Received: by B4 Relay for slavabirin1@yandex.ru/20261208 with
- auth_id=1794
-X-Original-From: Slava Birin <slavabirin1@yandex.ru>
-Reply-To: slavabirin1@yandex.ru
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-16-0570a9844237@collabora.com>
 
-From: Slava Birin <slavabirin1@yandex.ru>
+On Sat, Dec 12, 2026 at 07:26:03PM +0100, Sebastian Reichel wrote:
+> Explicitly suspend the DP controller when the system goes to sleep and
+> more importantly resume it properly after system sleep exit to recover
+> USB-C HPD register state, which is lost when the system goes to sleep.
+> 
+> Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
+> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 
-USB isochronous transfers are unreliable by design, and each ISOC URB
-carries up to BTUSB_MAX_ISOC_FRAMES (10) frames. When starting or
-switching SCO codecs (for example mSBC to CVSD on Intel 8087:0032), the
-first one or two ISOC URBs can contain unsynchronized frames, causing
-btusb_isoc_complete() to flood dmesg with 10+ identical "corrupted SCO
-packet" lines within 10 ms.
+Did you miss my review of v12 ? Most of my comments on patch 14/23 seem
+to also have been ignored.
 
-Use bt_dev_err_ratelimited() instead of bt_dev_err(), matching the
-rate-limited SCO error logging already used in hci_scodata_packet().
+> ---
+>  drivers/gpu/drm/rockchip/dw_dp-rockchip.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c b/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
+> index 070d2a92e6c5..85f24128a614 100644
+> --- a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
+> +++ b/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
+> @@ -280,6 +280,7 @@ static int dw_dp_rockchip_runtime_resume(struct device *dev)
+>  
+>  static const struct dev_pm_ops dw_dp_pm_ops = {
+>  	RUNTIME_PM_OPS(dw_dp_rockchip_runtime_suspend, dw_dp_rockchip_runtime_resume, NULL)
+> +	LATE_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, pm_runtime_force_resume)
+>  };
+>  
+>  static const struct rockchip_dw_dp_plat_data rk3588_dp_plat_data = {
 
-Signed-off-by: Slava Birin <slavabirin1@yandex.ru>
----
- drivers/bluetooth/btusb_main.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+-- 
+Regards,
 
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index c18844e3c..0a96ce8c4 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -1843,7 +1843,8 @@ static void btusb_isoc_complete(struct urb *urb)
- 
- 			if (btusb_recv_isoc(data, urb->transfer_buffer + offset,
- 					    length) < 0) {
--				bt_dev_err(hdev, "corrupted SCO packet");
-+				bt_dev_err_ratelimited(hdev,
-+						       "corrupted SCO packet");
- 				hdev->stat.err_rx++;
- 			}
- 		}
-
----
-base-commit: 683a8aa7362c3f582dae07ffc7ffe2cfe8c6c845
-change-id: 20261213-btusb-ratelimit-corrupted-sco-e7b1d8cc3084
-
-Best regards,
---  
-Slava Birin <slavabirin1@yandex.ru>
-
-
+Laurent Pinchart
