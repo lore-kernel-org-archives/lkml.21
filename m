@@ -1,58 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797098591;
-	b=ACNbq32a6BUmeM/tP8m6oXRRTIlcNsb66fRZHXmKjKpMCA82NVuIT9iyAJ+8rQ50VQtP
-	 3/8olpx9jVacj4dWyDRh7lJHGCSsaVqMAdSqviLn/Wc1neujzXnSllVNKJL06SAlqTx0B
-	 YvPLdQ+fxbVPg1ebiQIWZ5sNybk3MHR4GTuZKOAbpq8ugKd+MojLxTw/jmau49hUU25ns
-	 4fznoSGm92Rf+uH19GhTTSUmh1+p3s9KbUZZ8FcKZtbUdx5jmTgOiUhkFSSi9U1qvicnz
-	 4L11sE8gsUq3QzbSy8YR+egQvzPG4NUH3ig7Jt09EFnCTDrtGmgtlMp7Oikov3oSONA==
+	t=1797098719;
+	b=ZKyMiCsHJ/oyg6Ybcb4Hwltbv49S7clZy3uuTJZdOzS3wUVg3foU/TIWWXKo7pZBHBXo
+	 RV2GO+tW/GACM0oCgiQjuZTegfDakOMQwPbaZrjz2QDMRqJizGUHWTtYa44nAB/+TB5Tw
+	 ylLyRnuCGUwXIYdu9NhItHWwWBJIoaTyauNrxZ2TDP6v0BzCz1KijqSc2EgYCs6d1hDjz
+	 hV23SjQcoB96iTYjxXR/heran2SJrjITllkAmKbIsRlXTUJmdcszj3MFotC75Uw+kZVsY
+	 1fjc1Mo68AuSi9amUTYq0rhC8xiYFOM/aliR4iFR1iziyrkfqtqNuxOXVtKu1Z8NofQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797098591;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=/nLEvASiPcmQl4r6aB64RsFTUkMe5gxM95ZUlp0yBtQ=;
-	b=w1fzhcbnVYxlhDICneTixGcs0tmJ/3c+boB8ilV3mgYxp5GRiRnFqzQoSHofmwaMFFoH
-	 zBO6WerLucZOjW6wPZaKM55gMw8pc8awHDvspP2lHXQiPpoibr1sU0eKy74NZ/iZEeX5o
-	 V0a3chrmcEowgeW9UWgPUlfPCYGilHla8av7420JVARpC2lAekQwFLYJVNti+/7lTShfY
-	 xNY6VKydrPIQj5P5bnPQTiiR0PZxEM9SQ7lDewdGsewU57QjCP573qV0oRHxNrd8IzvRb
-	 ujiwK6jswq8X/BKq8p3PHPNWy8xXWFRz8ToUHaFOO7bi6Io8FUbbE2D+gvZmHIXho4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797098719;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 MIME-Version:Date:From:To:Subject:In-Reply-To:References:Message-ID:
+	 X-Sender:Content-Type:Content-Transfer-Encoding;
+	bh=TmGDgaQeiUT5j3mV4UgQEshUPkQCCBpKxoIrGMSUNp0=;
+	b=LEiBS7XLPphyy1/QHhleOxgApI83XKS/eg92rKz0l9QEEleRKqYFi66F6Bh1an3na5fq
+	 G0LhJPRGQd85w2oTCalRkUzoih9BIx91/ldRVq9GkmQu2/TxnvsGbu8GwC9EEzVbE2U/R
+	 lZlluqJE+tTEUjfd6tYdNBeYILFfnFhCf3p1y/w4rGTVKTD/9bYFVdPH3qVusX6KB08b9
+	 Cr22xNnBhDqiFVPrKoy/Zd+0zL21YSewyEhNq4+dbD+eQWQy+yIvocy3alQtH4iTXsRmY
+	 xCY7reTOcYMYBDUw5RtIm8mxhQ427kILMoP1G4YPVF7FcobxU6k7Pq6FfSC8/KSJ9kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=mJk1XoG9;
-	arc=none smtp.remote-ip=80.241.56.172
-Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
+	dmarc=pass header.from=disroot.org;
+	spf=pass smtp.mailfrom=disroot.org;
+	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b="jbdDNp/Z";
+	arc=none smtp.remote-ip=178.21.23.139
+Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02637606A31A;
-	Sat, 12 Dec 2026 18:03:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02637606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36283606A31A;
+	Sat, 12 Dec 2026 18:05:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36283606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=mJk1XoG9
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jmvS54r0szMlrP;
-	Sat, 12 Dec 2026 19:03:01 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797098581;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/nLEvASiPcmQl4r6aB64RsFTUkMe5gxM95ZUlp0yBtQ=;
-	b=mJk1XoG9mw8X+IuHL16UaEGe4XAQiLX1zDzx74MVP0Wy8NGICxZhDlFBqPvJbQmsOt1m3v
-	9En2nptqbDJRGG48vbKcmqOWARgACsDPspbtfWol3djybKzukUhRz8omrWhaD71MwzBvhC
-	MKSXnY0tJOt5hhC5V+yVL/U+qhy7w7e3JFxbeJfwJ91v9Gqktj/qGp0ro8YXRDuyQZt4CW
-	Aki371+4slqO0G8PAy8dzPXv9qk+Vx+5hcVbu2g78fnqkeghHO6njccYKmt2AbGio7kxY0
-	VDT/9vzkCL+Yavzqu3r/IIzO5u54XJuKH6zFqqvOIAHcUwEqzZS5xC3sO9mKSg==
-Message-ID: <dab257f7-8fb4-4803-b071-3f9749a51ab9@mailbox.org>
-Date: Sat, 12 Dec 2026 19:02:59 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=jbdDNp/Z
+Received: from mail01.layka.lan (localhost [127.0.0.1])
+	by disroot.org (Postfix) with ESMTP id D6D2182EFC;
+	Sat, 12 Dec 2026 19:05:09 +0100 (CET)
+X-Virus-Scanned: SPAM Filter at disroot.org
+Received: from layka.disroot.org ([127.0.0.1])
+ by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 2bc0BrvwQ5Gw; Sat, 12 Dec 2026 19:05:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
+	t=1797098709; bh=EPQlcSCmHtqFpvskoagKPm9q3IVF3NbX4FPrmlsNkZI=;
+	h=Date:From:To:Subject:In-Reply-To:References;
+	b=jbdDNp/ZxPx5Z72FKd9+WYc1U7s/xBBJTRlWr4bSKJhsxAKB89hvCo/ABVmskk0I/
+	 mRba/xOHDVpN9/Pns8wi/nOoswRvp8iSj79ZmAHb5ei0Xt34toA1jlb7DwSIbZjDQJ
+	 UZCrVVWGe7XPCStIejssA37ySqNA7Tpo3LQmSQpgiyGuGL1YPCZ6iZcR9LDhDdP2oS
+	 JBAG91Fdru6dmCfwUHd1aQsbZuBuAzbI9wI1iGU6JbOurpsfI43IpuldK4fqRtTh8o
+	 8JSIW0A/UgbM2kV1b/tQKOEJ1qmnGTMXV1yJSxF620VEh9d+Uy17mwBt6rPUg352fl
+	 vj6XsFgAZwpNQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,52 +58,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] dt-bindings: PCI: rcar-gen4-pci-host: Replace sft_ce
- IRQ with AER IRQ on R-Car Gen5
-From: Marek Vasut <marek.vasut@mailbox.org>
-To: Manivannan Sadhasivam <mani@kernel.org>, linux-pci@vger.kernel.org,
- Bjorn Helgaas <bhelgaas@google.com>
-Cc: =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Geert Uytterhoeven <geert+renesas@glider.be>,
- Koichiro Den <den@valinux.co.jp>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>, Rob Herring <robh@kernel.org>,
- Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org
-References: <20261026224447.606715-1-marek.vasut+renesas@mailbox.org>
- <179389345264.20463.1333025624372387908.b4-ty@b4>
- <2f165deb-eef3-41c0-8359-28f2bd24a37f@mailbox.org>
-Content-Language: en-US
-In-Reply-To: <2f165deb-eef3-41c0-8359-28f2bd24a37f@mailbox.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-MBO-RS-ID: 8ccc4773ac4f2005200
-X-MBO-RS-META: kkpeayfymcgdqymmhfsno3onrw5tiqdu
+Date: Sat, 12 Dec 2026 18:05:08 +0000
+From: Rustam Adilov <adilov@disroot.org>
+To: Linus Walleij <linusw@kernel.org>, Luiz Angelo Daros de Luca
+ <luizluca@gmail.com>, =?UTF-8?Q?Alvin_=C5=A0ipraga?=
+ <alvin.sipraga@analog.com>, Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean
+ <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Heiner Kallweit
+ <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, Willem de
+ Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH net-next 0/6] net: dsa: realtek: add support for
+ RTL9607C switch
+In-Reply-To: <20261204182553.33952-1-adilov@disroot.org>
+References: <20261204182553.33952-1-adilov@disroot.org>
+Message-ID: <ad444f6e86fc6ef5bbbe70c0b900d9f9@disroot.org>
+X-Sender: adilov@disroot.org
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On 11/5/26 5:38 PM, Marek Vasut wrote:
+On 2026-12-04 18:25, Rustam Adilov wrote:
+> This patch series adds support for the embedded switch in RTL9607C.
 
-Hello one more time,
+Hey, bumping this patch series just to at least get a review on 
+realtek-mmio patch from realtek dsa folks to move it to v1. It has been
+over a week and i apologize if people are just really busy right now.
+Or maybe the "net: dsa: realtek: rtl8365mb: add support for RTL8367S-VB"
+patch series just drowned this one as its being sent a lot.
 
->> On Mon, 26 Oct 2026 23:44:18 +0100, Marek Vasut wrote:
->>> dt-bindings: PCI: rcar-gen4-pci-host: Replace sft_ce IRQ with AER IRQ 
->>> on R-Car Gen5
->>
->> Applied, thanks!
->>
->> [1/1] dt-bindings: PCI: rcar-gen4-pci-host: Replace sft_ce IRQ with 
->> AER IRQ on R-Car Gen5
->>        commit: d0373ae3a85d8bfe3f2e96f2d8acd2774b079660
-> 
-> Can you please make sure this lands in 7.4, so the bindings in 7.4 won't 
-> be divergent ?
+Sashiko (the non netdev one) did mention the stuff that cause build
+issues and they are acked by me.
 
-I am a bit worried this didn't make it into 7.4 . Is there still a 
-chance to include it in 7.4 ?
-
-Thank you for your help !
-
--- 
-Best regards,
-Marek Vasut
+Nonetheless i think i can send the RFC PATCH v2 tomorrow regardless of
+any response just as a step forward. But maybe straight up move to v1 as
+there is nothing that offensive that will turn things upside down...
