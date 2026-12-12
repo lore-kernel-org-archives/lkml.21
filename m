@@ -1,108 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797079767;
-	b=Zo5Hi6cQoqQHV4lfoX5MdzPQAR4WvqHkq2N1eO0lWsKV5ZnfzTQMBbVMxAJNia65nWnr
-	 uaea6JxOqpBoVu/rvBiBNUasdlzI2p40vAmvplBHKd4LW7v10T9AhColtgfQ54fbtBNyA
-	 OH0WaBbpPqxQHZ+Vp2CD0StvXlwxcQAGARqeHwCGsko43V0K72wsYyG1Jq+FmUV6e/p+Y
-	 LhoiVZrPPyyF1mumCNvESx8IGvzYDLEe7WslyGbEBDQKtTj8UttwNk4//dEaIyVNrUZyb
-	 u2gzL3zRqOcXVonveiGhFWB/6HEcYx0lbVywNlgBgDWb8Z5c81aSM9DaRFP+G8MW1zQ==
+	t=1797079838;
+	b=Q2HZralaQ4c0LHrLjwjIQe2Mv2TB0uDMT4GQ7BLtdK/SCqJHzC6KEOE61/vvS9hoVcYy
+	 NZaB+W5kBFyovTb5qZdeCgscfRxbRONtuJtp0rO3FJg09CRPJLAr5kqt4sRqysSg8Gqak
+	 xpCFatYnLJbIP6xGsHV4e58hu3u22WGqCv4t/7mFMSTYVHRyrzmsaIts03AlyVVhL/7FE
+	 bGyTJGgp+1arcTFEZ/E1e6mNbU7cshbt9HnfQgCYiz5feaEgm6O7rhoqVT9E+ptn5iksj
+	 nyQuRxzP+QPB47W9BxZN5kIu4NGjqOsHzhDKAEBuBGYz3gJLnA0UISotBKaCrN6jtQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797079767;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797079838;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=rKFUvT9pMU9JkFHWYc8gD06tDr3lQOjAl3dXsQGtqs4=;
-	b=KVhlmdMgxCPw5qypW3wfV0l0SUxm/zOJhx4zc5NiXuGRauaaoK4tA//5b8giSZXhNXj3
-	 iTkO/K2IeAH1A8aZTDYVXqmUO9jB4xmGdi7ElOSUKFt1cz4aU0GICrzCQM6Pkb65yBXZY
-	 vn9h+DeICW+An0fN7CLUmIKGhvUI2NTy/BEKSs98RHePqOXeOKFGlmuU2/Rqp39DGXqKq
-	 lVDM7PABmP5hMRhe9PqLiEY3K1LLI2ycH1QJ6v83LgPBjGtEvh0gGhEmIACFnG88OesR4
-	 AFMGBigqJoX0ojeX/mmncunXBdrOtWz6GgVLWZgGUSSPdQnw1TJHhaQlvBfoWNOpX/w==
+	 Subject:From:To:Cc:Date:Message-ID;
+	bh=XB5Mt62VyGt+IPe+gyVw7JRPk+vOBkAeEsW5LWDapAE=;
+	b=DWxV57gOJUs1Z/CakqwDUYvtehlIHa9ESyEAFDTlh/562JzwPJufXW0Tt7biY88dJgGH
+	 S6E49/CveDfC8ILfFBA0+jZggSZRZom9kxqYYJF0NRZJ369z0IG5nr6aLVGY4p2L7jlYW
+	 ldpJcKUDncBnDWcbH6dFrnb9eBHDH+eOHbvlzkQ9I2lCiumCO1NvhUFh5aLY2KRptZszV
+	 VJuFmi2JLBYa/czaPuPm36GFF7Xe6hc6sAUUmJhIJTUZIiPlSzqLSjr2VgUhDGc403Txn
+	 bpQE1jYWPFlNW0glyU8Sb93AxthmeFt5TlN11iqvzxRCNY63L2sqp9eZ0tTO+WgoBug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kmg+Zdgq;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D8lgQ+wH;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C53C606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 12:49:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C53C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85FE6606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 12:50:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85FE6606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kmg+Zdgq
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c5336a723adso230128766b.2
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 04:49:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D8lgQ+wH
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so899984a91.1
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 04:50:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797079766; x=1797684566; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rKFUvT9pMU9JkFHWYc8gD06tDr3lQOjAl3dXsQGtqs4=;
-        b=Kmg+ZdgqNl9x7z1XJlvB+1Up0W6wElscc5e3Umrbf+04CGYhVyg8vPFIJk7EUJ1wR+
-         7K5t6Rag7YFoWct9NmAWTH/FMibWQztZXl7dILgCbsTtbKmAJrDZ7Jf6nUwuuu1H+Hop
-         6HxY0HrkNtwVxgfTSqB0ay0JhYPo0p3RncWDlnF7jE8vdYoTDYKAt/38rNGOt+U/KHj+
-         DI59LXU67+Yy7h94VsFCrmuvrKli5ffgWgrB53ARon8gxlbs38/vDYLQ/wsoRQATViq0
-         Qq3sZVgEJsiP3pXtKGd56ZLaB7YuMAH5SKuoBJGwfI5qnDFajZZgN1eh2Ol5Ot9gswt3
-         BFYg==
+        d=gmail.com; s=20260707; t=1797079838; x=1797684638; darn=vger.kernel.org;
+        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XB5Mt62VyGt+IPe+gyVw7JRPk+vOBkAeEsW5LWDapAE=;
+        b=D8lgQ+wHJNBBlboUXFgD/jR7Jsh3AVXotLAbx5B5lQlmPnFDG12pujHwer3WUgQ/En
+         +QYwOt1A+qk2RMtN0+v+pQ8X6rkYOlkUtoZNnX8NdSrvhfASMedDtlz98Z4DW8gdBTDZ
+         p6TS7f9T6cW+Y/L4oWSrRw6JSJ98NJzrJFh/StiZSCbbvywJet1wFA15qV6ZOQQfu3gw
+         lCFNcoQrdCkAATQ7Ea5X7a0Hq9xzIOo7jSYfcZypYd3ljXLcbPqMKtVVjqKPBF/nb+wO
+         zbprMMgtu/tZFxUCD6Rt58C0j1WWv9MLnddLBCJl/a56DeUevfZGuPrKLMC9VS919qY9
+         4oPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797079766; x=1797684566;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rKFUvT9pMU9JkFHWYc8gD06tDr3lQOjAl3dXsQGtqs4=;
-        b=JThnWYwswkcedMJNkzCJfSd9AZS47Z7oTuwYfNmR+5HgDUlE9gJguOJ9gvBLsKLqDi
-         VdsSbY2r2J1UsWqA1u18lOMk7NNdvSsoGSAa75e3CxQ5fu168D+byN12HZ7raQLMU+i2
-         nS4wO50GJQ9RD2refIudvHPp3SccaBbaB7XMZ26IxN20lTMlYJr1yVpBJDAFS1gYiuoG
-         3xvHnyOXKFecLPjegmyf/3cccauis8v4mbKx/FUZJUxx70VePKvH/itjX+rFXsqfaMpE
-         gEeAJMCqepB7OM0qq88oJ58VFkaAMDUlFyzoZL/ZSfld8fA1ydtxUSTqq5FRUP/RY6lj
-         ClVw==
-X-Forwarded-Encrypted: i=1; AL+hErHiAd201e53Q1L1WsqFCmsTEY4cUXzlEciR2Apj9V48ZQQVEUgzT4EWOkmY4lTWI7SKr/pcVWSNlx+o7Cs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9MMhCF5zYXp3viEffxm16dY3SXwzS5ku8RGpVAPOX++xIOsQdi
-	IbscrIWgqBgksB3nHezU105u3LEnVV4gXS7VmJgZLOrDI5B+0s/ecx6G
-X-Gm-Gg: AZFdTZfb15PutAyC5PSemmmLNDqTNGV2nAUbGiLtSosVRXCozD5Ksqtg9902I8IcuC3
-	4tjTQ1KLbzdPOTkBA3Ha9adSlLaovcDkY+69C47CubOc1AcvBV1GyrX/IlkpmH2XSv8yMjWeIs3
-	CFOXvWJpWNbiLwfxKaVzbBSLFwxC2yrYZC0FpqBJJKQGDYbh/k03cfxcmBuSqs+pE9liNhMiUv9
-	fMEjO/5UQHEV84pmUTxA+KS6jSsRY50LA0o1tVj/2ZmAG5sCxeDN66kjClKX6185rGWIfY95DJi
-	POugXL1l1dHDtGm7Xcw4LnDQRpBhe19UdS0w+qcwcxVxaRD80oknugvSm+G1eMHM7Co9/S+CpCg
-	j5m60HFQf4Si0t1oij8tth0kcHdc4C/hCPsPGjNf/ZLmEGxVM5JNX5FwkAyFl3vfuNN+kgmqedE
-	/VBZ5a7RoIaYWsRY4WdWqdjSeIVLGhV4qTmATXQt7hbZxnGXvt6VBKHFJq9qylYECLzRPDKNdxy
-	qNR4zLTlXWdtfneWdb7eaHo832X3nIvNkNMnkiBrH4ISuN5MXUSHJ9FnQWEsKqfkIGczcJ+ht2C
-	xLh4/K6tPyCHIQg5wgtJtplWhA==
-X-Received: by 2002:a17:907:3f0e:b0:c55:45b4:e7b4 with SMTP id a640c23a62f3a-c55ede209d3mr106438066b.48.1797079765510;
-        Sat, 12 Dec 2026 04:49:25 -0800 (PST)
-Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0bf0423sm189278466b.85.2026.12.12.04.49.25
+        d=1e100.net; s=20260707; t=1797079838; x=1797684638;
+        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XB5Mt62VyGt+IPe+gyVw7JRPk+vOBkAeEsW5LWDapAE=;
+        b=WeiVNrmQj7I20nxUzm2TDmNYNDNYeucvvnLjBKaRhjEfvieG8RTT23/ba2biEvm4Ci
+         k58SSfGQAllxTQUI6llI/dUgvKegemJg7qOXtRKXWFASFvAr6Ee2xRcJTl6JOro98AoP
+         oQ/45Xd4PYQp1U1tC3Qe5jrzGywoyGfMfuJ+GWS1nPczQB8FcEL9OhawpdV06KT74GjI
+         zeLJjSgShToOieQkEqjZwFK4FgDfvfawKcEREr2Gk8acdWG6PQRyFGQaHqJnAGUOQ7ga
+         szcBCR6I64HNZ44YEXs0Cse411fctLxitATucV9X5F9lMyTn3U7L2HTt9+AOk6AOzfDM
+         J+ww==
+X-Forwarded-Encrypted: i=1; AL+hErGfXqUSSQjMa+YK+AiW79OfTFywx5nSO0UVyOqOiubzunyhYmq4v6Psk64Ymtmh8H7htmZdxa9/Lwrr5RA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEDxlnOUzedsZhaq/TW+fcwPXAWvDPviv51H74YgMBp84e3ZCk7
+	A5Wy0muElICPaocB3eyFzUUSI4f1bPiFqxA8yOVQQinE6UB22Vo44h7R
+X-Gm-Gg: AZFdTZfkz0XRUip9RE+n5eoCCN4/ACBJkTLmLKSOpIihnffvyYnwwopsd68e6N9rVpo
+	NR6olcLPYDexIGf+plNwOhpe4g6RxDAs+n2gmNrw+4nJjkvDJ15TA9vW91U9gzC1rZiRKhkoqmS
+	BJf1FK+TIQ6EBzJh8IZ4xDpbKDUFreN/7aBGXoSHJk+rH2icBScKAGF74dVP904MxkXE8XWf93O
+	R5UwPpoGb2QP4cj2nWv+LkVnlqB0vdPC7fmx1A9zHdv7ONDMS1aGCl1o47ti3+iWdRftJTHo5lA
+	iStcU4SxxqvRMJB04sMciqzgf6vWNsmdn33C0PX7Bta3vmM2GFNT+ozchtJsOyRGtu3lBMmoPtr
+	RQ2H+vmvIVu1ir21KBRPS0kBh3zITocxIqTAlWb9Lwh6Pe950hD7bJ8uLLWqHPRuTuS0aivubyT
+	TZBy7A3Eg0Z9v+OO0LQcH/xsfkaRU11MthJfbeC+P5Ciw257RXX6RBLWKodvnUs+XhS+hcM9Aua
+	iM8spAoHBqlRkOBSSpo8nqu1KOjweHx8iznAvBiMfRg/0RV/y05ligrouvI3d8EFsTHaSFtzF/O
+	4DErt4VDHDX6snRtJZMaojTyGvod2sFF4AFyWYdU
+X-Received: by 2002:a17:90b:2d88:b0:3a7:9e3d:b3 with SMTP id 98e67ed59e1d1-3b8ea02dee6mr491159a91.66.1797079837899;
+        Sat, 12 Dec 2026 04:50:37 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf508c5dsm8413580a91.15.2026.12.12.04.50.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 04:49:25 -0800 (PST)
-From: Wadim Mueller <wafgo01@gmail.com>
-To: Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: netdev@vger.kernel.org,
-	Jonas Gorski <jonas.gorski@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	=?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
-	bcm-kernel-feedback-list@broadcom.com,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v2 4/4] net: dsa: b53: Setup BCM53134 IMP SerDes for 2.5G
-Date: Sat, 12 Dec 2026 13:49:21 +0100
-Message-ID: <20261212124923.1492638-1-wafgo01@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <07e1cec5-047c-4348-80f6-b5647620fb94@broadcom.com>
-References: <20261209213540.409737-1-wafgo01@gmail.com> <20261209213540.409737-5-wafgo01@gmail.com> <07e1cec5-047c-4348-80f6-b5647620fb94@broadcom.com>
+        Sat, 12 Dec 2026 04:50:37 -0800 (PST)
+Subject: [PATCH] scsi: mpi3mr: Free driver_pg2 in mpi3mr_free_mem()
+From: Alex Guo <alexguo1023@gmail.com>
+To: Sathya Prakash Veerichetty <sathya.prakash@broadcom.com>,
+ Kashyap Desai <kashyap.desai@broadcom.com>,
+ Sumit Saxena <sumit.saxena@broadcom.com>,
+ Sreekanth Reddy <sreekanth.reddy@broadcom.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: mpi3mr-linuxdrv.pdl@broadcom.com, linux-scsi@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Sat, 12 Dec 2026 12:50:32 +0000
+Message-ID: <179707983250.2599090.7641438081229323020@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,31 +95,57 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-Hi Florian,
+mpi3mr_refresh_trigger() reads driver page 2 into a kzalloc()ed buffer
+and stores it in mrioc->driver_pg2, freeing the previous buffer if there
+was one. Nothing frees the last buffer on teardown: mpi3mr_free_mem()
+releases the diag buffers, throttle_groups and logdata_buf, but not
+driver_pg2.
 
-On Wed, Dec 09, 2026 at 03:21:35PM -0800, Florian Fainelli wrote:
-> Not a huge fan of running the detection twice, once here, and once again
-> in b53_switch_register(), maybe it would be acceptable to move
-> b53_serdes_init() to b53_switch_register()?
+The page is therefore leaked on every controller removal, and on a
+failed init that happens after the triggers were refreshed.
 
-The detection runs only once. b53_switch_register() does
+Free driver_pg2 in mpi3mr_free_mem() and clear the pointer, next to the
+other per-controller buffers, as done in commit f305a7b6ca21 ("scsi:
+mpi3mr: Fix throttle_groups memory leak").
 
-	if (!dev->chip_id && b53_switch_detect(dev))
-		return -EINVAL;
+Fixes: d8d08d1638ce ("scsi: mpi3mr: Trigger support")
+Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+---
 
-so it skips it when chip_id is already set, like for pdata users.
+Evidence that the bug can trigger:
+    mpi3mr_refresh_trigger() (mpi3mr_app.c:734-748) kzalloc()s drvr_page2 and stores it in
+    mrioc->driver_pg2; it is called at init and on trigger changes. The only kfree of
+    driver_pg2 is the replace-on-refresh at mpi3mr_app.c:747. mpi3mr_free_mem()
+    (mpi3mr_fw.c:5018, called only from mpi3mr_os.c:5775 remove and 5854 probe failure) does
+    not free it. Every unbind/unload leaks the page.
+    
+Similar fixes:
+    - f305a7b6ca21 scsi: mpi3mr: Fix throttle_groups memory leak (same function, same missing kfree)
+    
+    How it was found: by an LLM-based static analysis tool that starts from
+    existing bug fixes and looks for other code with a similar bug pattern,
+    then confirmed by reading the code. It has not been reproduced at
+    runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
+    hardware.
 
-I did not move b53_serdes_init() into b53_common, because B53_SERDES can
-be a module while B53 is built-in, then b53_common cannot call it. This
-is also why srab calls it from its own probe. And the lane map (53134
-IMP port only) is in the MDIO driver.
+ drivers/scsi/mpi3mr/mpi3mr_fw.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-If you still prefer it in b53_switch_register(), I could add an
-optional callback in b53_io_ops for it. What do you think?
+diff --git a/drivers/scsi/mpi3mr/mpi3mr_fw.c b/drivers/scsi/mpi3mr/mpi3mr_fw.c
+index f0d3cd398dd0..99b1e9cf7a40 100644
+--- a/drivers/scsi/mpi3mr/mpi3mr_fw.c
++++ b/drivers/scsi/mpi3mr/mpi3mr_fw.c
+@@ -5186,6 +5186,9 @@ void mpi3mr_free_mem(struct mpi3mr_ioc *mrioc)
+ 	kfree(mrioc->throttle_groups);
+ 	mrioc->throttle_groups = NULL;
+ 
++	kfree(mrioc->driver_pg2);
++	mrioc->driver_pg2 = NULL;
++
+ 	kfree(mrioc->logdata_buf);
+ 	mrioc->logdata_buf = NULL;
+ 
+-- 
+2.43.0
 
-Thanks,
-Wadim
