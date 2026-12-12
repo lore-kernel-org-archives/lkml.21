@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797067741;
-	b=aSSITJJzvzNkZ2KbKjBODyKJEnlz/AS12VEIe7s5IjxBFxJrvcVmxMV0Ow1cXo0SNALP
-	 8kY66OFVyecaACLWqTCv3rzom0819dWH8DAcsFszDd0Ktj8JLNeXTMCyC22R4FlGsk4d6
-	 cJ1MfEOIH37FWFEN5tVzvdBRMRCAvtEt0Ir22AVrxvQgbxkZqk8yMp6e3voykiJoBf8nj
-	 IYF98QnVCyuiwvCQEFDNAiIdaEExOBTlqGhn89szvhKA3BSfCWiBexhEb4u/5AauUK4F5
-	 45leGEgSoKYf08oBxUOweIrhgmsu6i/0UZLx9PtkAAAdMgCr85EzkOMLNbSTcD7f/Tg==
+	t=1797067748;
+	b=XZRBMYRPauovUhSEPvBb5NVDTAHm/fFafTlLQutT8lSDEpqj7jtesN7DblGwBebDcJgi
+	 oyFq+D9XRn/RW/fA0Khsh8w/fRH08y/Fy2b38JbSsP/qvYOvrt94aCD4Bcj5h09qf25U3
+	 kVeXwwTiJOXTuv+iLPaqjiaq1qtpH58v8g1+G3W079SoghgMr7jLE67uLPPSUdyo/kH8W
+	 pBvhFtOBfco5ZEr8IrFOlm30hkjHfkNjKaLWH0cOdoaV8MRqdBEi+7m/UsxhYfyScDvSE
+	 y9vi5sqPMI/ohk60FBFXoacNWX8dRGLrXBPklRbzGgs2O+iTQ9fAP87wS16Tc9lXjcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067741;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067748;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=e06DArA1AJUCM+tuq2p1yPDOMkVEXulnZbpL4JNj8fE=;
-	b=iGOfl5ljxRjo9U3mXBbzE/j48RBbGj4oXth5lp7kd3MFZi1rVWlKCEgixNNrgwB3wFUg
-	 0/NeNBGDbdUSrU626sXGKRmP2dcyLybv5osJ12A5AU++P0luk16MF08zu/din/2cmhKya
-	 34l/tgqUtAxWkHGQndZHoucCH5S10etNGiwHOmPNoC0Oyw+q2DD5K/AFxuUTJ8zVRKS9k
-	 RMfi5tl23f+IvU5xI2R7HxAgJ+M3MkxzvlH7oxEcmdDQctulDy9ytY8N7CBMyyMjYUqln
-	 4dCCV40Fq9/Awbs/UNglK5OqhypWpETi3JUCsqGeaKAhrxC/XhWK3ylXtmEszH5GNYQ==
+	bh=KLqvUdSKp3b639f46zJIGpjLivM3uLMT7H9jbR/oP9M=;
+	b=WQDCU8aPjynILxOS4ZUGy6gbzLRB8DOGznZ9rKWlhrUIiyMLkkPpPj9JUzA3PH5DDzTp
+	 CVEXjBcpxFp0rJtSuS7iwmXevzmKiafYM1oFGcGiQYepLdSe9CMtdsBu+5wpOQ01UsN56
+	 3ilYJb1vwfyh592YCUcvwhw5kNfBqb04xkdARifmfrm/mpUzl8otDKC80rx7WAHVF0Nd3
+	 0PIGkxwL0j+82LKfhCNGXB/GwehLz4NDqlrhlCWmmpA6vcF8nQ4SA4pyqlxff9LV6pQU0
+	 clYN9drxsIfJZ7Xv+7jwVTKPY9PbKlFKSh0y/CwzZ/4ZM6/edObJPNyayOlnTZ8sSZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=a99SPzhn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=hZkSLNgM;
 	arc=none smtp.remote-ip=101.71.155.101
 Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FCEF606A31D;
-	Sat, 12 Dec 2026 09:28:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FCEF606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7811D606A32F;
+	Sat, 12 Dec 2026 09:29:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7811D606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=a99SPzhn
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=hZkSLNgM
 Received: from PKU.. (unknown [61.148.245.227])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad92a3b;
-	Sat, 12 Dec 2026 17:28:56 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad916a7;
+	Sat, 12 Dec 2026 17:29:03 +0800 (GMT+08:00)
 From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Alain Volmat <alain.volmat@foss.st.com>,
+To: Oder Chiou <oder_chiou@realtek.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
 	Mark Brown <broonie@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
 Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
 	Hao Jiang <haojiang@stu.pku.edu.cn>,
-	linux-spi@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org,
+	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] spi: stm32: disable the IRQ before releasing the DMA channels
-Date: Sat, 12 Dec 2026 17:28:55 +0800
-Message-Id: <20261212092855.2753230-1-haojiang@stu.pku.edu.cn>
+Subject: [PATCH] ASoC: rt5663: cancel the jack detect work on remove
+Date: Sat, 12 Dec 2026 17:29:02 +0800
+Message-Id: <20261212092902.2753302-1-haojiang@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -61,103 +60,80 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2699585d103a1kunm1c5616a71110ff
+X-HM-Tid: 0aa26995a21c03a1kunm7803b7ee111114
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSE0ZVhpJSU1JQkxOGUtNGVYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTx1OVh4dQxoaHUseSEpCQ1YeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
 	9ITFVKS0tVSkJLS1kG
 DKIM-Signature: a=rsa-sha256;
-	b=a99SPzhnqECbuSTFIvc2R7vd9DjIuRBvTZa8jdEC4g0CtqKP5qbEMVFyeKR44XGfLH0HttbZoy5QEKCJOtpOP50i6zpOhyy7cPghpV4yb7VCo4vNOWraHYu7ZZZFbRcF7b+R1517IHpj59qfHeh/Wzjrv6DWrsD2+nP9L68rRiU=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=e06DArA1AJUCM+tuq2p1yPDOMkVEXulnZbpL4JNj8fE=;
+	b=hZkSLNgMHzG34Cg/G/iiD/NO+k/tkkHg6srV1wQNcnJHkVEN1DvBRyIuEV3U7xb5iYsWjvCqDNXztnuJoxg/kg8sFbqJkJn1GcgLKhIVexSmzzJw7mwzoqk6hBRERkY5zg8/EXKxsIa95J9DjQSdbgArraAzmoWr7TK+wid6IC8=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=KLqvUdSKp3b639f46zJIGpjLivM3uLMT7H9jbR/oP9M=;
 	h=date:mime-version:subject:message-id:from;
 
-stm32_spi_remove() releases the DMA channels while the threaded interrupt
-handler registered by probe is still active: devm_request_threaded_irq() is
-only unwound by the devres release that runs after ->remove() returns. An
-interrupt that arrives between dma_release_channel(ctrl->dma_tx) and that
-release still reaches stm32h7_spi_irq_thread() -> stm32h7_spi_disable(), which
-calls dmaengine_terminate_async(spi->dma_tx) and dereferences the released
-struct dma_chan. On a provider that drops its per-channel resources or the
-channel object in device_free_chan_resources(), this is a slab-use-after-free.
+rt5663_i2c_remove() frees the IRQ and disables the regulators but does not
+cancel rt5663->jack_detect_work.  rt5663_irq() queues that delayed work with
+a 250 ms delay, and rt5663_set_jack_detect() queues the same work through
+rt5663_irq(0, rt5663).  If the work is queued before the driver is removed,
+its timer expires after the i2c core has released the device resources:
+i2c_device_remove() calls driver->remove() and then devres_release_group(),
+which frees the rt5663 data allocated in rt5663_i2c_probe().  The work then
+runs rt5663_jack_detect_work() on the freed object, first reading
+rt5663->component, and the timer and workqueue code also touch the freed
+memory while running the work.  rt5663_suspend() already cancels both
+delayed works; remove() does not.
 
-Reproduced on Linux 7.4-rc6 built with CONFIG_KASAN=y: the threaded handler
-runs after dma_release_channel() has returned, with the IRQ still registered.
+A KASAN report in rt5663_jack_detect_work() is included below.
 
-Stop the interrupt before the DMA channels are released: in
-stm32_spi_remove(), after spi_unregister_controller() has returned, after
-spi->cfg->disable() and the runtime PM calls, and immediately before the
-dma_release_channel() calls, disable the IRQ on spi->irq.  The disable is
-deliberately after spi_unregister_controller(): that call unregisters the
-child SPI devices, and their ->remove() callbacks may still perform SPI
-transfers which wait for completion from this threaded handler
-(spi_transfer_wait() waits up to len * 8 / speed_hz * 2 + 200 ms);
-disabling the IRQ earlier would make such transfers time out.  The DMA
-channels are still valid between spi_unregister_controller() and the
-first dma_release_channel(), so the handler can run safely there.  The
-handler stays registered with devm_request_threaded_irq(), so
-devres_release_all() still releases it after remove() returns;
-disable_irq() keeps stm32h7_spi_irq_thread() from being invoked while the
-DMA channels are going away and waits for a hardirq or threaded handler
-that is already running.  No explicit free_irq() is needed.
+Cancel the work after free_irq() and before regulator_bulk_disable().
+free_irq() first makes sure no new interrupt can queue the work, and
+cancel_delayed_work_sync() then removes a pending timer and waits for a
+running instance to finish, so nothing can touch the object after
+regulator_bulk_disable() and devres_release_group().  remove() runs in
+sleepable context, the work is initialized unconditionally before the IRQ is
+requested, and the cancel is unconditional as well, which also covers the
+rt5663_set_jack_detect() queueing path.
 
-
-Fixes: 6f486556abe3 ("spi: stm32: renaming of spi_master into spi_controller")
+Fixes: df7c52168ee1 ("ASoC: add rt5663 codec driver")
 Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 ---
-Tested in QEMU on Linux 7.4-rc6 (CONFIG_KASAN=y, CONFIG_KASAN_INLINE unset,
-CONFIG_DEBUG_SHIRQ=y, SMP). The DMA channel and its provider are modelled
-by a test module because QEMU has no STM32 DMA controller; the spi-stm32
-driver itself is unmodified. Without the patch the KASAN report appears in
-5/5 runs; with disable_irq() placed after spi_unregister_controller() and
-before the first dma_release_channel() the same test shows no KASAN report
-in 1/1 run and completes normally, while the remove() window is still
-widened and the fake interrupt is still raised every 150 ms inside it (the
-interrupts are discarded because the IRQ is disabled); the handler is still
-entered during remove before the disable point. Builds with zero new
-warnings and checkpatch.pl --no-tree --terse is clean. A reproducer is
-available privately on request.
+Tested in QEMU on Linux 7.4-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
+CONFIG_DEBUG_OBJECTS_TIMERS=y; booted with no_debug_objects because
+debugobjects would otherwise cancel the pending timer and hide the
+use-after-free, while KASAN, lockdep and the other checks stay enabled).
+Without the patch the signature appears in the timer expiry path and in
+rt5663_jack_detect_work() (3/3 runs); with the patch the same sequence
+produces no KASAN report (2/2 runs).
+A reproducer is available privately on request.
 
+ [    8.808311] BUG: KASAN: slab-use-after-free in rt5663_jack_detect_work+0x77/0x1330 [snd_soc_rt5663]
+ [    8.808319] Read of size 8 at addr ffff88800c0ff038 by task kworker/u8:3/50
+ [    8.808332] Workqueue: events_unbound rt5663_jack_detect_work [snd_soc_rt5663]
+ [    8.808339] Call Trace:
+ [    8.808369]  kasan_report+0xca/0x100
+ [    8.808385]  rt5663_jack_detect_work+0x77/0x1330 [snd_soc_rt5663]
+ [    8.808417]  process_one_work+0x5a2/0xcf0
+ [    8.808480] Allocated by task 78:
+ [    8.808495]  devm_kmalloc+0x57/0x140
+ [    8.808498]  rt5663_i2c_probe+0x9f/0x14e0 [snd_soc_rt5663]
+ [    8.808567] Freed by task 32:
+ [    8.808581]  kfree+0x31f/0x500
+ [    8.808588]  devres_release_group+0x144/0x1d0
+ [    8.808592]  i2c_device_remove+0x67/0xd0
 
-Default model, the freed per-channel resource is touched from the driver's
-threaded handler (the report function is the test DMA provider callback):
-
-Frames marked [test_env] in the reports below are from the test helper
-module that models the missing hardware; they are not part of the driver
-under test.
-
-[    9.920091] BUG: KASAN: slab-use-after-free in terminate_all+0x47/0x60 [test_env]
-[    9.920114] Write of size 4 at addr ffff88800beaca00 by task irq/26-spi_stm3/81
-[    9.920332]  stm32h7_spi_disable+0xc0/0x1a0 [spi_stm32]
-[    9.920360]  stm32h7_spi_irq_thread+0x1ae/0x430 [spi_stm32]
-[    9.920909]  dma_chan_put+0x196/0x210
-[    9.920924]  dma_release_channel+0x60/0x150
-[    9.920940]  stm32_spi_remove+0xdf/0x180 [spi_stm32]
-
-When the provider frees the struct dma_chan itself, the report is in the
-driver:
-[   10.279893] BUG: KASAN: slab-use-after-free in stm32h7_spi_disable+0x95/0x1a0 [spi_stm32]
-[   10.279922] Read of size 8 at addr ffff888007d40840 by task irq/26-spi_stm3/81
-[   10.280134]  stm32h7_spi_disable+0x95/0x1a0 [spi_stm32]
-[   10.280161]  stm32h7_spi_irq_thread+0x1ae/0x430 [spi_stm32]
-
- drivers/spi/spi-stm32.c |    3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/spi/spi-stm32.c b/drivers/spi/spi-stm32.c
-index 4c3ae546a..05d8d6575 100644
---- a/drivers/spi/spi-stm32.c
-+++ b/drivers/spi/spi-stm32.c
-@@ -2576,6 +2576,9 @@ static void stm32_spi_remove(struct platform_device *pdev)
- 	pm_runtime_set_suspended(&pdev->dev);
- 	pm_runtime_dont_use_autosuspend(&pdev->dev);
+ sound/soc/codecs/rt5663.c | 1 +
+ 1 file changed, 1 insertion(+)
+diff --git a/sound/soc/codecs/rt5663.c b/sound/soc/codecs/rt5663.c
+--- a/sound/soc/codecs/rt5663.c
++++ b/sound/soc/codecs/rt5663.c
+@@ -3737,6 +3737,7 @@
+ 	if (i2c->irq)
+ 		free_irq(i2c->irq, rt5663);
  
-+	if (spi->irq > 0)
-+		disable_irq(spi->irq);
-+
- 	if (ctrl->dma_tx)
- 		dma_release_channel(ctrl->dma_tx);
- 	if (ctrl->dma_rx)
++	cancel_delayed_work_sync(&rt5663->jack_detect_work);
+ 	regulator_bulk_disable(ARRAY_SIZE(rt5663->supplies), rt5663->supplies);
+ }
+ 
 -- 
 2.43.0
