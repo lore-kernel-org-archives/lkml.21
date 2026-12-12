@@ -1,58 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.171.160.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797063739;
-	b=2vwqweY8zBOembKamTR7JgQ37160i0jJj6hFGu7A96g5rgd7FdWv5i1Iz8jMtko2375f
-	 bEa/ya6Fp/n4dLTfcwwYtzIshVCquCBgNYx6CZ71HtMlnukhHTS8a63EQoP3ZVBrr6nql
-	 4ypBfB1n5c7cGtplpy/llpngg8ydiyYt9Ax3uL0ZuHuN+zMsYn8MYGrG448Udd8Yy7d23
-	 TGLWGMQqsJBCiFW2+vHxMkt6Et8+6kJULUdoVb1tgJF3frnlypjWNxfOhyzm9AmOEOEiq
-	 jXNXLgZnFPmJRcxvRKaB6aYHw3Z9KHb8Vq2SDZc7InLR1YQ8CdbOfckipYasAL+Zang==
+	t=1797063801;
+	b=ZBhNd8wYfZ0XcWi5v0tfsR8p7xj79kctMP1DUKzYsmfXo9g1IuDMC8RxRJHipOcLkGtE
+	 E3gCAAZftohg2nARLOlRpaHGfz5/SlSp9SmVOXqZdhLMCrdoog7neQE+JhzQBJCePQRAC
+	 otixMzo3Yk70uHhJtUpgPQiaLDum9tBkdrblZj15gderWJougOxJmI+xzzemnnQEYFK6t
+	 nJJPFPEknXjbzZWpDTtFwxruc8VxlMJNNlTEdcZivUsgTKtWoHNoQQkoTW9HbVCcRczvb
+	 Jo7wi04AhU4sF1hVOwRsAjODbMrnSjk39BQBbDXBsXy0vxOK/wS3YnBC7G7RKDsk2Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797063739;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=LjQ/zcpKAquwUDghIgmPlI7597UlUjh4zcZ7Att7lfU=;
-	b=QTKROrwQOPAEkVkqmTWJgaJT+9rCH7z+8heXrik/VLwu0+Y+OZwGOCdahxmWP+AWsu4p
-	 xxFy89RWuLCfaubKenLs1wO19hFCYSipfE4437XezypQaWXgCkv+nlmZFZSBy6SUpKBiZ
-	 ZkZuWiJtv+9rrBbU0j1UENqbNCoqvsz4Pt0o/T0QnR8q0RAyGqHe4NkWBneYsZmKHY1GI
-	 Wez+QSqpgWxFNW/tSOQh+v3ApI4T3LVXp75MhJnzylxmlFEtvv0HBTUcK+slqEYVN2toI
-	 nmxP/63JZPuKbjF49xHapAl/kfmgmsThOkhcYATmEDYsILHFIXZOFJp26f0tva4QY3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797063801;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=w3uLesx9urof29YSA5QCikGvAcjhhlYjfT68//6/uGo=;
+	b=Vft//rL4nDJk59tnEuUpXvBZrcE50OXsVzRv4Kzw8pfnBuXREWeEnDD5nP5u/81qB9D6
+	 BefiHBlov82DDEYdnthNYRJuTilOHqK8GuHZKsyeRr4pz7+FiSCBbhxaDTNvAS+IwU3dE
+	 AECRh237Yi62H6O3K4Bwuv+BazV6KJAbQ3Nu7/Wz5sTv8jSqQKIORl6S+TojKI8g6/1q6
+	 u2Wm6toBCiKV6c1beiRBm3AYaZtSIGD5zOKpV7dc9NHKoBvlnRc8aek7fMVNfyOuRCEzC
+	 UdOO5X6AAOxOmJ/hpmSwQJZrjgvMsaNXtXVRru2ElMSxJ07b/Yw+/p1N8MMejxsmCDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HXkf0Xyx;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=mail.parknet.co.jp;
+	spf=pass smtp.mailfrom=parknet.co.jp;
+	dkim=pass header.d=parknet.co.jp header.i=@parknet.co.jp header.a=rsa-sha256 header.s=20250114 header.b="s57cL/0p";
+	dkim=pass header.d=parknet.co.jp header.i=@parknet.co.jp header.a=ed25519-sha256 header.s=20250114-ed25519 header.b=kfz9lVOU;
+	arc=none smtp.remote-ip=210.171.160.6
+Received: from mail.parknet.co.jp (mail.parknet.co.jp [210.171.160.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D90D7606A31A;
-	Sat, 12 Dec 2026 08:22:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D90D7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FB75606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 08:23:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FB75606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.parknet.co.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=parknet.co.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HXkf0Xyx
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 4C231C0A295;
-	Sat, 12 Dec 2026 08:22:32 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E912760439;
-	Sat, 12 Dec 2026 08:22:16 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AD4A811ED0D21;
-	Sat, 12 Dec 2026 09:22:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797063735; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=LjQ/zcpKAquwUDghIgmPlI7597UlUjh4zcZ7Att7lfU=;
-	b=HXkf0XyxbpjbBcBXrlTPlMrDaDT5PwsEheDuo0tyyVItdHQJkSvljAcoNweFCf+vlgZ9jm
-	gwEy37C2T/0yDlUmasNT4cVgnORhWwLkcEoO2oYIM725GKoGP8SjckGVf+xNu6hx2uzAEA
-	Jole7WD99QigBpL1cVvK5qXO6skyLB1AaekvWGkWN7AD/pgdLxdKGxZAPx/hZJO4VK/GPi
-	delPTusfwTnLboQdGlv+ExKx2DADhJv108yFqAoapH/CDrA8HMpkbiUEE+QBd5p4R0bqr7
-	smPScMsn0Q7dgC27R46hz657BMo/DJTDPQNUVHmSOe46K1fHQAIbpifpZxdcrA==
-Message-ID: <758b0aab-b839-4851-a062-156d3b00b43c@bootlin.com>
-Date: Sat, 12 Dec 2026 09:22:09 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=parknet.co.jp header.i=@parknet.co.jp header.a=rsa-sha256 header.s=20250114 header.b=s57cL/0p;
+	dkim=pass header.d=parknet.co.jp header.i=@parknet.co.jp header.a=ed25519-sha256 header.s=20250114-ed25519 header.b=kfz9lVOU
+Received: from ibmpc.myhome.or.jp (server.parknet.ne.jp [210.171.168.39])
+	by mail.parknet.co.jp (Postfix) with ESMTPSA id 5708020BD28A;
+	Sat, 12 Dec 2026 17:23:11 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=parknet.co.jp;
+	s=20250114; t=1797063791;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=w3uLesx9urof29YSA5QCikGvAcjhhlYjfT68//6/uGo=;
+	b=s57cL/0p+3EGKMFhZUxjtMSyT7zHC6n4blzRwYJip1CmwM7ecWBXgpDH5/3nuVAIhveJNA
+	pYpOZa5dEJhKtKeArLwGaMkA85FI8ErM5uV1d4w4qVN1v5vnMPijeDMgjTCJkHVYGok9Eb
+	oP20tlR6lT/AKIb97/31u++VEviQaucD/tv3iynwmkv7Rs58utbuMEPSKvy7zeQGT04spp
+	2ESsxKDl98E4gjf6FnIaJU/zQp2RF4zq7PaD2wGNa7wqvawSbEN9lmREBbH9GYrBdP2u5E
+	RyiI8YhpwP3xAPnxtPWxizx4SwGcgy9Ip6lRVBumFWmnqHOgLcLhE2bhN7ZrYw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=parknet.co.jp;
+	s=20250114-ed25519; t=1797063791;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=w3uLesx9urof29YSA5QCikGvAcjhhlYjfT68//6/uGo=;
+	b=kfz9lVOUSTQjL8zWWFajAIWNqzkftLZ2nxh9OIwYNpjP4ppfU9/gTYMiTVBKCH9yBtQIM6
+	448jH0q3p3ElE/Ag==
+Received: from devron.myhome.or.jp (devron.myhome.or.jp [192.168.0.3])
+	by ibmpc.myhome.or.jp (Postfix) with ESMTPS id CCAFDE0012F;
+	Sat, 12 Dec 2026 17:23:10 +0900 (JST)
+Received: by devron.myhome.or.jp (Postfix, from userid 1000)
+	id C20C0220020C; Sat, 12 Dec 2026 17:23:10 +0900 (JST)
+From: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
+To: Shawn Shao <shawnq1@163.com>
+Cc: linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] fat: zero the unwritten EOF tail once
+In-Reply-To: <20261212063334.2374729-1-shawnq1@163.com>
+References: <20261210151312.577309-1-shawnq1@163.com>
+	<87v750mnhh.fsf@mail.parknet.co.jp>
+	<20261211160914.1801645-1-shawnq1@163.com>
+	<874icjwpt0.fsf@mail.parknet.co.jp>
+	<20261211213715.1869459-1-shawnq1@163.com>
+	<87zeubuvli.fsf@mail.parknet.co.jp>
+	<20261212063334.2374729-1-shawnq1@163.com>
+Date: Sat, 12 Dec 2026 17:23:10 +0900
+Message-ID: <87v74yvrf5.fsf@mail.parknet.co.jp>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,102 +85,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: ucc_geth: init priv fields before
- register_netdev
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, netdev@vger.kernel.org,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com
-Cc: stable@vger.kernel.org, kees@kernel.org, rosenp@gmail.com,
- horms@kernel.org, linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
-References: <20261212041819.2913099-1-yuanfuxie@stu.pku.edu.cn>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261212041819.2913099-1-yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain
 
+Shawn Shao <shawnq1@163.com> writes:
 
+> The image is not corrupted. It is a freshly formatted, structurally
+> consistent FAT16 volume.
+> `fsck.fat -vn` completes cleanly and reports `2 files, 1/4087 clusters`. I
+> created the stale EOF slack using normal FAT file operations, without editing
+> FAT entries or data sectors:
+>
+>     mkfs.fat -C -F 16 -S 512 -s 8 fat.img 16384
+>     mcopy -i fat.img old.bin ::OLD.TXT   # 512 bytes of 0xa5
+>     mdel -i fat.img ::OLD.TXT
+>     mcopy -i fat.img new.bin ::LEAK.TXT  # 200 bytes
+>
+> `LEAK.TXT` reuses `OLD.TXT`'s cluster; its 312-byte EOF slack retains the old
+> contents. On the same report-base commit and the same generated image, the
+> unpatched kernel exposed 300/300 stale bytes in `[212, 512)`, while the
+> patched kernel returned zeros. The control case returned zeros on both.
 
-On 12/12/26 05:18, Yuanfu Xie wrote:
-> ucc_geth_probe() publishes the netdevice with devm_register_netdev(),
-> which releases RTNL before returning, and only afterwards assigns
-> ugeth->ug_info, ugeth->dev, ugeth->ndev and ugeth->node.  ugeth comes
-> from devm_alloc_etherdev(), whose private area is zero-initialized, so
-> between the registration and the assignments ugeth->ug_info is NULL
-> while the device is globally visible and usable by name.
-> 
-> During that window an ethtool rings read (ETHTOOL_GRINGPARAM over
-> SIOCETHTOOL, or ETHTOOL_MSG_RINGS_GET over netlink; neither requires
-> CAP_NET_ADMIN) reaches uec_get_ringparam(), which dereferences
-> ug_info->bdRingLenRx[0] with ug_info == NULL:
-> 
->   BUG: KASAN: null-ptr-deref in uec_get_ringparam+0x72/0xe0 [ucc_geth_driver]
->   Read of size 2 at addr 00000000000001a8 by task trigger/77
->   CPU: 1 UID: 0 PID: 77 Comm: trigger
->   Call Trace:
->    <TASK>
->    kasan_report+0x96/0xd0
->    uec_get_ringparam+0x72/0xe0 [ucc_geth_driver]
->    dev_ethtool_locked+0x735/0x3a30
->    dev_ethtool+0x5c6/0x710
->    dev_ioctl+0x1a5/0x7a0
->    sock_do_ioctl+0x147/0x190
->    sock_ioctl+0x2f6/0x410
->    __x64_sys_ioctl+0xc6/0x110
->    do_syscall_64+0x116/0x5f0
->   </TASK>
-> 
-> The crash happens while the trigger holds RTNL, so networking
-> configuration also hangs afterwards.  The ndo_open path cannot reach
-> the uninitialized fields before the MAC is written, because
-> eth_validate_addr() rejects the all-zero address; after
-> of_get_ethdev_address() writes the MAC only a few instructions remain
-> before the assignments.
-> 
-> Fix this by moving the four assignments before devm_register_netdev().
-> All right-hand sides (ug_info, device, dev, np) are already available
-> at that point, and no failure or remove path depends on the fields
-> staying NULL until after registration.
-> 
-> Found by a static analysis of probe() ordering in network drivers.
-> 
-> Fixes: ce973b141dfa ("[PATCH] Freescale QE UCC gigabit ethernet driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
-> Tested on the shared x86 forensic kernel (Linux v7.3, KASAN + LOCKDEP).  The
-> window is only a few instructions wide, so a kprobe module (included with the
-> private reproducer) delays the return of register_netdev() by 1500 ms to
-> widen it, and the device is a synthetic platform_device whose OF node matches
-> the driver, built out-of-tree with a compat shim for the PPC big-endian
-> accessors; the driver sources were byte-identical copies of v7.3
-> (ucc_geth.c 4a56c99477e4..., ucc_geth_ethtool.c c69d4aa1aa83...,
-> ucc_geth.h 5fe120ab851d..., each identical to master b83b037f934e).  Before
-> the patch, 3 out of 3 runs hit "BUG: KASAN: null-ptr-deref in
-> uec_get_ringparam [ucc_geth_driver]"; after the patch, the same trigger
-> produced no crash over 10000 ETHTOOL_GRINGPARAM rounds in the same widened
-> window.  A further unpatched run in which the trigger dropped to uid/gid
-> 65534 immediately before the ioctl hit the same report, with UID: 65534
-> in the KASAN header (the ioctl itself needs no CAP_NET_ADMIN).
-> Also builds clean on PPC32 (v7.3, four builds, no new warnings).
-> On current master the patch was verified with git am and checkpatch only.
+I see. For me, sounds like the issue of mcopy. It allocated and wrote
+blocks, but it didn't initialize the remaining part in the block
+properly.
 
-I do not understand how you tested this. "the shared x86 forensic kernel" ?
+IIRC, written block for FAT should be initialized properly and Windows
+initializes it too. Can you create this image by Windows?
 
-This IP is found on Freescale PowerPC devices, and you have a depends_on PPC32
-in the driver's Kconfig.
+Thanks.
 
-You added a "compat shim" to test a driver for a device you don't have on hardware
-that doesn't exist on a CPU architecture that's never going to be used for this device,
-and give a KASAN splat as a result, this has very little value IMO.
+> The reproducer, image builder, `fsck.fat` output, and same-image KVM logs are
+> here:
+>
+> https://gist.github.com/shaos26/312557b21afd56473b5fa6a020407d76
+>
+> I also tried creating, deleting, and reusing the file through the Linux FAT
+> driver; that path did not reproduce the stale slack. The mtools-created image
+> does reproduce it without hand-editing and is structurally consistent.
+>
+> Thanks,
+> Shawn
+>
 
-There's no need to go this far to prove the code is incorrect.
-
-Frankly I don't see that as being worthy of going thought the net tree, this
-should go to net-next like all the other theoretical bugs found by "a custom
-static analysis tool"
-
-Maxime
-
+-- 
+OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
