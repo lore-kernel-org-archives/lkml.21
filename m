@@ -1,70 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.105.129.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797082349;
-	b=rQXgAVGVklEXjOhH9jvOFHmTrDe5ukfFIJLSIHlE3msTwL2EqanGY8tDVeu8xkLu+y2J
-	 ENLFtLngR3ZwDk/Uo3Mu1CVi1VT6LImFoeCZLdFgWAvM3eK+cr92jgQCAkvVEp9CG6e3D
-	 RnPI+kl5VTLToi+2SosugITzyYSFJNYDXi/FyC9co7G+bgrHP2GC92skeucj0p5+SNOZW
-	 9Nx/RgUvHLP4oIZSM2JgQ8+IxhMBcEBjVuhA3eDVso06Zc23ALCIFNbSJicwnDxdDLQkM
-	 +Zv2iJq3AcvXt94Eft+vBXlZW6hWz3mC+w4b7/hMx6WeAsHp6ye5D4sjavTcM2SFESA==
+	t=1797082461;
+	b=K45igsVEEn1H2hPstu/s0xVYZ1lk2QwZ4F5A40nMmy6fiXaOt7kM7yl1+W+6712vlvpB
+	 9VCmbMncGBDKnhPYjvjqB1WntalRvzXGx+zaI7/pX9+hWiU1piDAtZaaxZ7XYgZf6JiuX
+	 4gFKk0wBYGL2UyLYig/J56BmhWiOvADRmh2MFKq/AjRwJkcF6Og9xD0rTCBzCp+fW/4RZ
+	 IaLd8lSuHQIoe/3TUlGlrc7bTSMbx3s33vtgjB8Ck7xoc3qfEt9liMTPYbSFAEctyIWFh
+	 //v2wW9vp2r1cYmhjzIHYexOFXNhbifJNUVr6cvsQ/2qg8i/01vr7dRm85ppFET8uIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797082349;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Originating-IP:Date:
-	 X-CM-HeaderCharset:From:To:Cc:Subject:X-Priority:X-Mailer:
-	 X-CM-CTRLMSGS:Content-Transfer-Encoding:Content-Type:MIME-Version:
-	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-CM-DELIVERINFO:X-Coremail-Antispam;
-	bh=Yfwo4oVrLjt36kXkQfSvIxVzhLOBmHz2gKQqBY+21rg=;
-	b=q8f8C/Tjli6zQY4aSEaYGfqT/Zg++lsTyj1Nbwxz6ChRsIew7z4LiiZaeKNIwIZFR7wz
-	 g1fGAh82SKl+sINtuRB5AjL4iqDJhH8gkxXsuEFwUx58yoO+Qe4P2pzoVgxNRHJvzDbxY
-	 +K2gVkg9alujhqLDdlSTJOjsYSkrPjFEICzF+48QZZIF7sbmrQn3u6v1+csg0+NFHJPcw
-	 sY8TZ9XoULm2RoQekxkqJZCrjbNR62M9ED9T3KYEX+IFWNa+Pmu7IuUcVxjRyy755jebN
-	 Agy9aLnfkNyoFHe5RSEnE99zQfCfUm+ZZAK9OxO6LnLvd8wWKOaNOsFKLIpUMWTwI+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797082461;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=iRpCOrb9BLp+kt1F1Whp0pUmloDq5RV79FbyMSVH+hI=;
+	b=oyr1Che0Fj96TJrNkm5Yo4xb0nWklQu6fc6RMsKpBQFwHG69d51AMBAes8AVGYwV5kc7
+	 D9R1DVaNsWL7Z7kmzyXyvtoOXyF9r8dqbRNe4zN7JTYcIAY0xD3hR/gGa2Gd80wWpHftd
+	 i/yxk8d5mZVLYZSaZLevU3GqT9VsiOxvq4cRyQtccFZvxNUnuN0DmN7DxRUgDOyBEu+gq
+	 NNXC0LSHcscaS3oTVUZMWJkdfClMC3Ywnwsq1CSg+FQViQYOoGwhuqKimtAsVikKv1iid
+	 36/YDN06deCWJorF6fzNbaB8eV0cDlZQpFUjt0vPb0r4JMhM6t0lOQ6p8ZnrpHW9J9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pku.edu.cn;
-	spf=pass smtp.mailfrom=pku.edu.cn;
-	dkim=pass header.d=pku.edu.cn header.i=@pku.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Cl3Bc7Rh;
-	arc=none smtp.remote-ip=162.105.129.180
-Received: from pku.edu.cn (mx17.pku.edu.cn [162.105.129.180])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOn+4Yl0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B37C4606A31A;
-	Sat, 12 Dec 2026 13:32:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B37C4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DCC7606A31A;
+	Sat, 12 Dec 2026 13:34:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=pku.edu.cn header.i=@pku.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Cl3Bc7Rh
-Received: from pku.edu.cn (unknown [120.244.216.120])
-	by mtasvr (Coremail) with SMTP id _____7DwXCzhTB1rm3wDAA--.7996S3;
-	Sat, 12 Dec 2026 21:32:17 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=pku.edu.cn; s=dkim; h=Received:Date:From:To:Cc:Subject:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID;
-	bh=Yfwo4oVrLjt36kXkQfSvIxVzhLOBmHz2gKQqBY+21rg=; b=Cl3Bc7Rhs+eXF
-	nlXhHFdgRe/5+kz5yIq4iOEmk5Tf0KX2JqiE5FDL7clJ01fQVaK9D+5hcmtgRApC
-	p94mFVxsko9SyVkJdeB9pBsMRce1WNGwoTWhEIb3r5hyFEVygFxGdSJw4KFF5lNP
-	20OGOoVJFtmcl5yJ7oTqdkVOq8Yj+s=
-Received: from xywang2018$pku.edu.cn ( [120.244.216.120] ) by
- ajax-webmail-front01 (Coremail) ; Sat, 12 Dec 2026 21:31:16 +0800
- (GMT+08:00)
-Date: Sat, 12 Dec 2026 21:31:16 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: "Xinyu Wang" <xywang2018@pku.edu.cn>
-To: "Srinivas Kandagatla" <srini@kernel.org>,
-	"Vladimir Zapolskiy" <vz@mleia.com>,
-	linux-arm-kernel@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	yuanfuxie@stu.pku.edu.cn
-Subject: [PATCH] nvmem: lpc18xx-eeprom: disable the clock after nvmem
- removal
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2026.1-cmXT5 build
- 20260918(16c4a0c3) Copyright (c) 2002-2026 www.mailtech.cn
- mispb-1ea67e80-64e4-49d5-bd9f-3beeae24b9f2-pku.edu.cn
-X-CM-CTRLMSGS: =?B?fWcIQziH6nJ5xwDR7hwMki1N8jM=
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOn+4Yl0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FD751F01562;
+	Sat, 12 Dec 2026 13:34:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797082460;
+	bh=iRpCOrb9BLp+kt1F1Whp0pUmloDq5RV79FbyMSVH+hI=;
+	h=From:To:Cc:Subject:Date;
+	b=KOn+4Yl06Al43/FNSlBysgDk3iqAccym8w7k9JNQvsYNQxna8h11yzoupfKgFVBWC
+	 Mvrpk9FSRJDSZdBTu1nvqAItuP6zv0XzqXwTxotf4Q64E7niRsv+5rmbRTcAjSZeOG
+	 69oWgG8rSmHdvL2aW4FanRks2HgcJwo8HIFxdYs5kx2iqGcvALCPO+E708aN6NpJbl
+	 NP+WZpSIAtMixE6GvfOzNB1Ou+sqi+0OCSnmii47kna/ACGzXiFVxBnpOijKbAwDZe
+	 M6tgBGymqa8s+xs9964ABDV/KExnWqeHyRl73eipCmfT+BrSg67ZaIw4GWpPyE0r/t
+	 nbqBSM7wd/UdA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Naveen N Rao <naveen@kernel.org>, "David S. Miller" <davem@davemloft.net>, linux-trace-kernel@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, x86@kernel.org, "Steven Rostedt" <rostedt@goodmis.org>, linux-arch@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
+Subject: [PATCH v6 0/5] kprobes: Fix optprobe cooling, reuse, and enable_kprobe() when disarmed
+Date: Sat, 12 Dec 2026 22:34:18 +0900
+Message-ID: <20261212110432.59937-1-mhiramat@kernel.org>
+X-Mailer: UndineD 0.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,98 +55,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <4e937563.412e8.1a26a7363c7.Coremail.xywang2018@pku.edu.cn>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:5oFpogDHCzGkTB1rDYJwAQ--.19097W
-X-CM-SenderInfo: ystqiiirqxkio6sn3hxhgxhubq/1tbiAgETEmsdBioBigAHsU
-X-CM-DELIVERINFO: =?B?xhgi+6aAH6dYjNjDbLdWX9VB7tuq1FdBLAfzgqlswLboOekkiQzWkXxQs/ykEse+A/
-	76NGDB1V+/qPNYJIXrEi074swDTYtpUvWWucG6UtnGDx68wZocKUXvHSg0NOKf7ZSMAQBm
-	k8XJ8ZMKq9zV8wSw/PDma62VW24oigLyUM5QO7skxx0zk6pMM6WpYsglEZcpeg==
-X-Coremail-Antispam: 1Uk129KBj93XoWxZr4kJFy7uw15JF4Uur45Jwc_yoWrXw4kpF
-	Z3GFyIkrW7tFZ2qr4UAa1UZasrZw4fKay29FnrG3ya9wn8A3sYyFWrtFyDZFy5try8CwsI
-	vr4UJ348ZFW5ZabCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3gc02F40EFcxC0VAKzVAqx4xG6I80ewCY02Avz4vE14v_Xr7v73VFW2AG
-	mfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUOS7kC6x804xWl14x267AKxVW8JVW5JwAFc2x0x2
-	IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC6xCI17AI4xWl
-	84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26F1j6w1UM28EF7xvwVC0I7
-	IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vE
-	x4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij2
-	8IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2Wl
-	Yx0E2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbV
-	WUJVW8JwACjcxG0xvY0x0EwIxGrwACY4xI67k04243AVAYr7xKoxWlFcxC0VAYjxAxZF0E
-	w4CEw7xC0wACY4xI67k04243AVC20s07MxkIecxEwVAFwVW5GwCF04k20xvY0x0EwIxGrw
-	CFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE
-	14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxAIcVC0I7IYx2IY67AKxVW8JVW5Jw
-	CI42IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWU
-	CwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJr1l6V
-	ACY4xI67k04243AbIYCTnIWIevJa73UjIFyTuYvjxU4DUUDUUUU
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-bHBjMTh4eF9lZXByb21fcmVtb3ZlKCkgZGlzYWJsZXMgdGhlIEVFUFJPTSBjbG9jaywgYnV0IHRo
-ZSBudm1lbSBkZXZpY2UKcmVnaXN0ZXJlZCB3aXRoIGRldm1fbnZtZW1fcmVnaXN0ZXIoKSBpcyBv
-bmx5IHJlbW92ZWQgbGF0ZXIgYnkKZGV2cmVzX3JlbGVhc2VfYWxsKCkuICBUaGUgbnZtZW0gc3lz
-ZnMgYXR0cmlidXRlIHRoZXJlZm9yZSByZW1haW5zCnJlYWRhYmxlIGFmdGVyIHRoZSBjbG9jayBo
-YXMgYmVlbiBkaXNhYmxlZC4gIEEgcmVhZCBpbiB0aGF0IHdpbmRvdyBjYWxscwpscGMxOHh4X2Vl
-cHJvbV9yZWFkKCksIHdoaWNoIHdyaXRlcyB0aGUgUFdSRFdOIHJlZ2lzdGVyIGFuZCByZWFkcyB0
-aGUgZGF0YQpyZWdpc3RlciBvZiBhIGdhdGVkIHBlcmlwaGVyYWwuCgpPbiBhIHJlYWwgTFBDMTh4
-eCB0aGUgZ2F0ZWQgRUVQUk9NIGJsb2NrIGFib3J0cyB0aGUgcmVnaXN0ZXIgYWNjZXNzLiAgSW4K
-dGhlIHRlc3QgZW52aXJvbm1lbnQgdGhlIGNsb2NrIGdhdGUgaXMgbW9kZWxsZWQgYnkgbWFraW5n
-IHRoZSBkcml2ZXIncwppb3JlbWFwKCllZCByZWdpc3RlciB3aW5kb3cgbm9uLXByZXNlbnQgd2hp
-bGUgdGhlIGNsb2NrIGlzIGRpc2FibGVkOyB0aGUKcmVzdWx0aW5nIGFjY2VzcyBpcyBhIGtlcm5l
-bCBwYWdlIGZhdWx0IGluIHRoZSBkcml2ZXI6CgogIEJVRzogdW5hYmxlIHRvIGhhbmRsZSBwYWdl
-IGZhdWx0IGZvciBhZGRyZXNzOiBmZmZmYzkwMDAwMDc3MDE4CiAgI1BGOiBzdXBlcnZpc29yIHdy
-aXRlIGFjY2VzcyBpbiBrZXJuZWwgbW9kZQogICNQRjogZXJyb3JfY29kZSgweDAwMDIpIC0gbm90
-LXByZXNlbnQgcGFnZQogIE9vcHM6IE9vcHM6IDAwMDIgWyM2XSBTTVAgS0FTQU4gTk9QVEkKICBS
-SVA6IDAwMTA6bHBjMTh4eF9lZXByb21fcmVhZCsweDQ3LzB4MjIwIFtudm1lbV9scGMxOHh4X2Vl
-cHJvbV0KICBDYWxsIFRyYWNlOgogICA8VEFTSz4KICAgbHBjMTh4eF9lZXByb21fcmVhZCsweDQ3
-LzB4MjIwIFtudm1lbV9scGMxOHh4X2VlcHJvbV0KICAgX19udm1lbV9yZWdfcmVhZCsweGUzLzB4
-MTcwCiAgIGJpbl9hdHRyX252bWVtX3JlYWQrMHgxMzcvMHgxZDAKICAga2VybmZzX2ZvcF9yZWFk
-X2l0ZXIrMHgzNTQvMHg2MjAKICAgdmZzX3JlYWQrMHg2YzgvMHhiNzAKICAga3N5c19yZWFkKzB4
-ZjQvMHgxYzAKICAgZG9fc3lzY2FsbF82NCsweGRmLzB4NGYwCgpSZWdpc3RlciBhIGRldnJlcyBh
-Y3Rpb24gcmlnaHQgYWZ0ZXIgdGhlIGNsb2NrIGlzIGVuYWJsZWQsIHNvIHRoYXQgdGhlCmNsb2Nr
-IGlzIGRpc2FibGVkIGluIHJldmVyc2Ugb3JkZXIsIGFmdGVyIHRoZSBudm1lbSBkZXZpY2UgaGFz
-IGJlZW4KdW5yZWdpc3RlcmVkLiAgVGhlIGVhcmx5IHByb2JlIGVycm9yIHBhdGhzIHRoYXQgcnVu
-IGJlZm9yZSB0aGUgYWN0aW9uIGlzCnJlZ2lzdGVyZWQga2VlcCB1c2luZyB0aGUgZXhpc3Rpbmcg
-ZXJyX2NsayBsYWJlbC4KCkZpeGVzOiBmMDJmOGFlZTIxMWEgKCJudm1lbTogTlhQIExQQzE4eHgg
-RUVQUk9NIG1lbW9yeSBOVk1FTSBkcml2ZXIiKQpDYzogc3RhYmxlQHZnZXIua2VybmVsLm9yZwpS
-ZXBvcnRlZC1ieTogWXVhbmZ1IFhpZSA8eXVhbmZ1eGllQHN0dS5wa3UuZWR1LmNuPgpTaWduZWQt
-b2ZmLWJ5OiBYaW55dSBXYW5nIDx4eXdhbmcyMDE4QHBrdS5lZHUuY24+Ci0tLQogZHJpdmVycy9u
-dm1lbS9scGMxOHh4X2VlcHJvbS5jIHwgICAxNSArKysrKysrKysrLS0tLS0KIDEgZmlsZSBjaGFu
-Z2VkLCAxMCBpbnNlcnRpb25zKCspLCA1IGRlbGV0aW9ucygtKQoKVGVzdGVkIG9uIHY3LjQtcmM2
-IHdpdGggQ09ORklHX0tBU0FOPXksIENPTkZJR19ERUJVR19PQkpFQ1RTPXkgYW5kCkNPTkZJR19E
-RUJVR19TSElSUT15IGluIFFFTVUuICBBIHRlc3QgbW9kdWxlIHJlZ2lzdGVycyBhIHBsYXRmb3Jt
-IGRldmljZQpmb3IgbHBjMTh4eC1lZXByb20gd2l0aCB0d28gNCBLaUIgTU1JTyB3aW5kb3dzLCBh
-IGZha2UgImVlcHJvbSIgY2xvY2sgYW5kCmEgZmFrZSByZXNldCBjb250cm9sbGVyLCBhbmQgbW9k
-ZWxzIHRoZSBjbG9jayBnYXRlIGJ5IG1ha2luZyB0aGUgcmVnaXN0ZXIKd2luZG93IG5vbi1wcmVz
-ZW50IHdoZW4gdGhlIGNsb2NrIGlzIGRpc2FibGVkIChhbmQgcmVzdG9yaW5nIGl0IGJlZm9yZQpk
-ZXZyZXMgdW5tYXBzIGl0KS4gIEEgdXNlcnNwYWNlIGxvb3AgcmVhZHMgdGhlIG52bWVtIGF0dHJp
-YnV0ZSB3aGlsZSB0aGUKZHJpdmVyIGlzIHVuYm91bmQuICBXaXRob3V0IHRoaXMgcGF0Y2ggdGhl
-IHBhZ2UgZmF1bHQgYWJvdmUgYXBwZWFycyBpbgozIG9mIDMgcnVuczsgd2l0aCBpdCBhcHBsaWVk
-IHRoZSBzYW1lIHRyaWdnZXIgcHJvZHVjZXMgbm8gZmF1bHQgKDEgcnVuKS4KVGhlIGRyaXZlciBp
-dHNlbGYgaXMgdW5tb2RpZmllZC4gIFRoZSB0ZXN0IG1vZHVsZSBhbmQgdGhlIHJlcHJvZHVjZXIg
-Y2FuCmJlIHByb3ZpZGVkIHByaXZhdGVseS4gIEJ1aWxkIGFuZCBjaGVja3BhdGNoLnBsIC0tc3Ry
-aWN0IGFyZSBjbGVhbi4KCmRpZmYgLS1naXQgYS9kcml2ZXJzL252bWVtL2xwYzE4eHhfZWVwcm9t
-LmMgYi9kcml2ZXJzL252bWVtL2xwYzE4eHhfZWVwcm9tLmMKLS0tIGEvZHJpdmVycy9udm1lbS9s
-cGMxOHh4X2VlcHJvbS5jCisrKyBiL2RyaXZlcnMvbnZtZW0vbHBjMTh4eF9lZXByb20uYwpAQCAt
-MTUwLDYgKzE1MCwxMSBAQCBzdGF0aWMgaW50IGxwYzE4eHhfZWVwcm9tX2dhdGhlcl93cml0ZSh2
-b2lkICpjb250ZXh0LAogfQogCiAKK3N0YXRpYyB2b2lkIGxwYzE4eHhfZWVwcm9tX2Nsa19kaXNh
-YmxlKHZvaWQgKmRhdGEpCit7CisJY2xrX2Rpc2FibGVfdW5wcmVwYXJlKGRhdGEpOworfQorCiBz
-dGF0aWMgc3RydWN0IG52bWVtX2NvbmZpZyBscGMxOHh4X252bWVtX2NvbmZpZyA9IHsKIAkubmFt
-ZSA9ICJscGMxOHh4LWVlcHJvbSIsCiAJLnN0cmlkZSA9IDQsCkBAIC0yMDcsNiArMjEyLDExIEBA
-IHN0YXRpYyBpbnQgbHBjMTh4eF9lZXByb21fcHJvYmUoc3RydWN0IHBsYXRmb3JtX2RldmljZSAq
-cGRldikKIAl9CiAKIAllZXByb20tPnZhbF9ieXRlcyA9IDQ7CisJcmV0ID0gZGV2bV9hZGRfYWN0
-aW9uX29yX3Jlc2V0KCZwZGV2LT5kZXYsIGxwYzE4eHhfZWVwcm9tX2Nsa19kaXNhYmxlLAorCQkJ
-CSAgICAgICBlZXByb20tPmNsayk7CisJaWYgKHJldCkKKwkJcmV0dXJuIHJldDsKKwogCWVlcHJv
-bS0+cmVnX2J5dGVzID0gNDsKIAogCS8qCkBAIC0yMzMsMTAgKzI0Myw4IEBAIHN0YXRpYyBpbnQg
-bHBjMTh4eF9lZXByb21fcHJvYmUoc3RydWN0IHBsYXRmb3JtX2RldmljZSAqcGRldikKIAlscGMx
-OHh4X252bWVtX2NvbmZpZy5wcml2ID0gZWVwcm9tOwogCiAJZWVwcm9tLT5udm1lbSA9IGRldm1f
-bnZtZW1fcmVnaXN0ZXIoZGV2LCAmbHBjMTh4eF9udm1lbV9jb25maWcpOwotCWlmIChJU19FUlIo
-ZWVwcm9tLT5udm1lbSkpIHsKLQkJcmV0ID0gUFRSX0VSUihlZXByb20tPm52bWVtKTsKLQkJZ290
-byBlcnJfY2xrOwotCX0KKwlpZiAoSVNfRVJSKGVlcHJvbS0+bnZtZW0pKQorCQlyZXR1cm4gUFRS
-X0VSUihlZXByb20tPm52bWVtKTsKIAogCXBsYXRmb3JtX3NldF9kcnZkYXRhKHBkZXYsIGVlcHJv
-bSk7CiAKQEAgLTI1MCw5ICsyNTgsNiBAQCBzdGF0aWMgaW50IGxwYzE4eHhfZWVwcm9tX3Byb2Jl
-KHN0cnVjdCBwbGF0Zm9ybV9kZXZpY2UgKnBkZXYpCiAKIHN0YXRpYyB2b2lkIGxwYzE4eHhfZWVw
-cm9tX3JlbW92ZShzdHJ1Y3QgcGxhdGZvcm1fZGV2aWNlICpwZGV2KQogewotCXN0cnVjdCBscGMx
-OHh4X2VlcHJvbV9kZXYgKmVlcHJvbSA9IHBsYXRmb3JtX2dldF9kcnZkYXRhKHBkZXYpOwotCi0J
-Y2xrX2Rpc2FibGVfdW5wcmVwYXJlKGVlcHJvbS0+Y2xrKTsKIH0KIAogc3RhdGljIGNvbnN0IHN0
-cnVjdCBvZl9kZXZpY2VfaWQgbHBjMTh4eF9lZXByb21fb2ZfbWF0Y2hbXSA9IHsK
+Hi,
+
+This series fixes three corner-case state-transition bugs in kprobes and
+optprobe (kernel/kprobes.c), followed by O(1) optprobe queue-state
+tracking and inlining of dummy arch_trampoline_kprobe() definitions.
+These issues were found while formally modeling and verifying the
+kprobes/optprobe state machine in Lean 4.
+
+Here is the previous version:
+ https://lore.kernel.org/all/20261211154039.55657-1-mhiramat@kernel.org/
+
+Changes in v6:
+ - Patch 1/5: update Fixes tag to a30b85df7d59.
+ - Patch 3/5: use synchronize_rcu() in disarm_all_kprobes() instead of
+   holding kprobe_mutex across synchronize_rcu_tasks(), wait in
+   wait_for_kprobe_optimizer_locked() in enable_kprobe() and
+   __register_kprobe() when kprobes_all_disarmed is set, and serialize
+   arm_all_kprobes()/disarm_all_kprobes() with kprobes_enabled_mutex.
+ - Patch 4/5: reset op->queue_state to OPTPROBE_QUEUE_NONE before
+   arch_optimize_kprobes() in optprobe_finalize_generation().
+
+Patches 1-3 are bugfixes (tagged for stable), and patches 4-5 are
+follow-up cleanups/optimizations.
+
+Thank you,
+
+Masami Hiramatsu (Google) (5):
+      kprobes: Cool optprobe when dequeuing from optimizing_list
+      kprobes: Fix reuse_unused_kprobe() and unoptimization when disarmed
+      kprobes: Clear KPROBE_FLAG_DISABLED in enable_kprobe() when disarmed
+      kprobes: Track optprobe queue state in struct optimized_kprobe
+      kprobes: Inline dummy arch_trampoline_kprobe() implementations
+
+
+ arch/Kconfig                       |   6 +
+ arch/arc/Kconfig                   |   1 +
+ arch/arm/probes/kprobes/core.c     |   5 -
+ arch/arm64/kernel/probes/kprobes.c |   5 -
+ arch/csky/kernel/probes/kprobes.c  |   5 -
+ arch/loongarch/kernel/kprobes.c    |   6 -
+ arch/mips/Kconfig                  |   1 +
+ arch/parisc/Kconfig                |   1 +
+ arch/powerpc/Kconfig               |   1 +
+ arch/riscv/kernel/probes/kprobes.c |   5 -
+ arch/s390/kernel/kprobes.c         |   6 -
+ arch/sh/Kconfig                    |   1 +
+ arch/sparc/Kconfig                 |   1 +
+ arch/x86/kernel/kprobes/core.c     |   5 -
+ include/linux/kprobes.h            |  23 ++-
+ kernel/kprobes.c                   | 309 +++++++++++++++++++++++++++----------
+ 16 files changed, 259 insertions(+), 122 deletions(-)
+
+
+base-commit: be4c8222d931dc63b69d242b843b44b46fa0b193
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
