@@ -1,56 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797067703;
-	b=oBp7sy00PDP/OWZMSdL1XL1122Yiq6fBaLINzJmjujEH7V7iL0mdrAbWDO56vb89q9bv
-	 P66Fc4Kt+FGbaLt1fSc6pnmbdIt0/7N+ROdtinXJ+MRFoyt1XseqpB/j07/69ZchYUBer
-	 Wqje02cOBN7JbUjzz65Q9Ue9Aolr7Ve5+AsfAk7JzFqJncY9oLuf9VpkzUnLwuDfblOAQ
-	 O5nYSWgULlrT3ftqNgH/OgS2kXxDksMiJZggxKneBtJvEOvUBTa+DB86CGTLZs6Z+u+ul
-	 l/FdfZoVE6eGsl/ZLB7d1KgzQDirwkBuml1mM1Mi7hGB7yFOTpKSWak+wYtaBGQdQog==
+	t=1797067713;
+	b=IHuBn71wgB+EqRgiBiHx3C43QACpr895O/OJLkIhw6yKgL4rALdrCTPqpRJJymWWW/Is
+	 OTYa9przqS56AlFgGZyZINy+Jy0XVXvcii16dh8V6QqSX2bZT4lkdLyKwrP9rbTNspSTV
+	 mIXAazxAOjtJB0Kir3OUzrbG4Xc53Dh2kmB+6GoP2iQ1YVfgsJyZpCncGwSawpylLBs0C
+	 xj9UXZ3xIe067xtTGLtfPHHpxWjcL/6sekwcnp7mZc3h4NgcLjA021MnncbposrxURcxs
+	 Kx+Zzqwzo9D/nSu5AB0veDF7VFe0y8OVAiamXc5ereCCV1IDXPdpDluThrF/pXoO7Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067703;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067713;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=KGE2KdsB6oaWylzBPyEniGijcxkPgdAMIt1FCt5BB4o=;
-	b=2gVzGY4x+g5OItNKz0aXtAwGQmSC+MOZL1POSJhKARCQmAGeFvT4Rp1NeDS/kdAMk2vw
-	 zgMFk6AOnIRba5GupIp7WP2a0MEjOX7ikGIUHVM9kxoJ86l+6xVWC1ZSU/9xf66yXVQCU
-	 jyDMlwCUdeMz2qyWB2nYglU7kj68tPaMz5DawOZX8+545Eka/kAzf1Gs94KApERC5kQLn
-	 eGeCeuno9mOZy3a+yxM4fDfPZTvS4SzUvbfqTLj4/ohEu11cJRS5RXqAicdE/yGJAiQWk
-	 PNhu1RU6lFARN9cTH2UqQFtlQcFOivamarKpJZiHyhpnmsIn2XjQzEjX4ZYcMejm+Cw==
+	bh=VoTh18URVLcjeG6ggO1hnMLmjc20G+l8k2Ir0Ljs+Jo=;
+	b=Xq6P1VJCxk8Pz2jh9FE8Psd7lWiwDDNhRrXqfsJCMHDIIU7OCCqaD9j9tU+HrRaZzSvd
+	 7t3HE+zbb53GK7HbHd56fFCQrk8Q6lZnyzXsAgQ+NGk4TJgnrsnQw7pnYl32TPhETgKZy
+	 X8ggWAoBpTcyMFHkfkf0lQalQbk4plaudpMOhJkgETjnc4d7QzK3VF/PzpdQ8Hr97D+JR
+	 vlNvTPkCouc1S38W4wXkb7fdo3kJauZkezrsb4VqvZ27kdpKtiAfGNFgmTW28+tdkBk2i
+	 IeBd3RDYciEAEVxm7Mo596fh3zDvHqrgj2xqeMDxv56MiwJYmRt0aIis0NRUG6KxE1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=ZOedE2xV;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=azN9tLAF;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3EB6606A31D;
-	Sat, 12 Dec 2026 09:28:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3EB6606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F35A7606A327;
+	Sat, 12 Dec 2026 09:28:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F35A7606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=ZOedE2xV
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=azN9tLAF
 Received: from PKU.. (unknown [61.148.245.227])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad9137e;
-	Sat, 12 Dec 2026 17:28:18 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad91da3;
+	Sat, 12 Dec 2026 17:28:28 +0800 (GMT+08:00)
 From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Jian Shen <shenjian15@huawei.com>,
-	Jijie Shao <shaojijie@huawei.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
+To: Sebastian Reichel <sre@kernel.org>
 Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
 	Hao Jiang <haojiang@stu.pku.edu.cn>,
-	netdev@vger.kernel.org,
+	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net] net: hip04: unregister the netdev before freeing the rings
-Date: Sat, 12 Dec 2026 17:28:17 +0800
-Message-Id: <20261212092817.2752866-1-haojiang@stu.pku.edu.cn>
+Subject: [PATCH] power: supply: ds2760: disable work before destroying its wq
+Date: Sat, 12 Dec 2026 17:28:26 +0800
+Message-Id: <20261212092826.2752938-1-haojiang@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -62,85 +56,89 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26994f08b03a1kunm24ab1d9011108d
+X-HM-Tid: 0aa26995185103a1kunm8f25714c1110b3
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHUMZVkMeTB0eGkJMGU5OS1YeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZS0xNVkMeGUgaQ0hIHR8dSlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
 	9ITFVKS0tVSkJLS1kG
 DKIM-Signature: a=rsa-sha256;
-	b=ZOedE2xVk8LFX9W2LhZFz3bEaj02Ss1q5SoT/Z9jwKBYr0X4iw/kVxLCWkdBis2tZvxLFi8mVy9dJnAK749H0RtejtGuAK/cou9VWMelvFaUKInrr789hfxlA/M/HhrP0Gojyx2Vj2Or6KR87k1yip03QJMxdIkLEcFUAvHq4rE=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=KGE2KdsB6oaWylzBPyEniGijcxkPgdAMIt1FCt5BB4o=;
+	b=azN9tLAFJgls3qZqaQMeVOqcsRbwjdj/WQAKhYi9OyY5jr1vQ8dKxzGCstTeeDnniepwDcZdgnMKg1flpFT2uDqD0l16nMH2z/siDt5VGbqzcfS2jZVJtK9hlVA2gvJCLYcbA41CihX9M4ofHZbBRd1jP5IaEV3/NJiK6So1Wzs=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=VoTh18URVLcjeG6ggO1hnMLmjc20G+l8k2Ir0Ljs+Jo=;
 	h=date:mime-version:subject:message-id:from;
 
-hip04_remove() frees the transmit ring before it unregisters the net device.
-It calls hip04_free_ring() first (hip04_eth.c:1039), which releases the
-pending transmit skbs and dma_free_coherent()s priv->tx_desc, and only then
-calls unregister_netdev() (:1040).  The close path that unregister_netdev()
-runs reaches hip04_tx_reclaim() through ndo_stop() and through pending NAPI,
-and hip04_tx_reclaim() reads desc->send_addr out of priv->tx_desc (:461-462),
-so a transmit that is still pending at unbind time gets reclaimed from a ring
-that has already been freed.
+w1_ds2760_remove_slave() cancels di->monitor_work and destroys
+di->monitor_wqueue (drivers/power/supply/ds2760_battery.c:727-728) while the
+power supply registered by devm_power_supply_register() (ds2760_battery.c:695)
+is still registered.  It is unregistered later from devres_release_all(),
+after device_unregister(&sl->dev) (drivers/w1/w1.c:807-808).  Until
+power_supply_unregister() sets psy->removing (power_supply_core.c:1959),
+power_supply_external_power_changed() can still call
+ds2760_battery_external_power_changed(), which runs
+mod_delayed_work(di->monitor_wqueue, &di->monitor_work, HZ/10)
+(ds2760_battery.c:487).  destroy_workqueue() frees the workqueue through RCU,
+so the delayed timer armed inside that window fires on a freed workqueue and
+__queue_work() dereferences it.  The callback has to arrive between
+destroy_workqueue() and psy->removing = true, so the window is short.
 
-Found by a static analysis of device removal ordering in network drivers, and
-validated by reproducing it in QEMU on 7.4.0-rc6.  Reproducing it does not
-require changing the kernel: the unmodified driver is bound to a fake
-platform device created by a loadable module, which then unbinds the device
-while a transmit is pending.  The KASAN report is included below.
+The KASAN report below was captured on 7.4-rc6 (292ac9b693fa) with the
+unmodified ds2760_battery module, and the same report reproduces on current
+mainline (07aa4b02beee).
 
-Fix this by unregistering the net device before freeing the rings.
-unregister_netdev() closes the device first, so ndo_stop() reclaims the
-pending transmits and disables NAPI while priv->tx_desc is still valid, and
-dev_deactivate_many() drains any NAPI instance the transmit timer has already
-scheduled.  hip04_free_ring() is then called with no path left that can touch
-the ring.  The change is a single moved statement, adds no locking, and
-matches the order used by other network drivers.
+Replace cancel_delayed_work_sync() with disable_delayed_work_sync() before
+destroy_workqueue().  disable_delayed_work_sync() disables, cancels and
+drains the work item: once the disable count is set, later mod_delayed_work()
+calls from ds2760_battery_external_power_changed() are dropped by the
+workqueue core, including one that races with the removal.  The monitor work
+is only queued from that callback, from the tail of ds2760_battery_work() and
+from the PM notifier, which is unregistered just above, so no path can queue
+it after the disable.  destroy_workqueue() stays where it is and cannot be
+reached by a work item any more.  disable_delayed_work_sync() is already
+declared in include/linux/workqueue.h and exported by kernel/workqueue.c, so
+the change is self-contained.
 
-Fixes: a41ea46a9a12 ("net: hisilicon: new hip04 ethernet driver")
+Fixes: fe0e3153acfe ("[BATTERY] 1-Wire ds2760 chip battery driver")
 Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 ---
-Tested in QEMU on 7.4.0-rc6 (x86_64, CONFIG_KASAN=y) with a fake platform
-device standing in for the hip04 controller; no real hip04 hardware was
-available and the driver itself was not modified in either case.  Without the
-patch, 5 out of 5 runs report the KASAN report below; with the patch, 2 out
-of 2 runs report no KASAN report and the unbind completes normally.  No
-kernel selftest covers this driver, so the fix was tested against the
-reproducer only.  A reproducer is available privately on request.
+Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
+(07aa4b02beee) with CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y and
+kasan_multi_shot=1.  A stub w1 master registers a ds2760 slave, and a helper
+calls power_supply_external_power_changed() for it while the slave is being
+removed; a sleeping release action on the slave device's devres list keeps
+the teardown window open.  Without this patch the report below appears in
+3/3 runs on 7.4-rc6 and in 1/1 run on mainline.  With this patch it does not
+appear, and the helper is seen entering the window before it closes.
+A reproducer is available privately on request.
 
-[    8.532205] ==================================================================
-[    8.532209] BUG: KASAN: use-after-free in hip04_tx_reclaim+0x112/0x320 [hip04_eth]
-[    8.532223] Read of size 4 at addr ffff88800c1ec000 by task insmod/79
-[    8.532258]  <IRQ>
-[    8.532332]  hip04_tx_reclaim+0x112/0x320 [hip04_eth]
-[    8.532342]  hip04_rx_poll+0x44/0x580 [hip04_eth]
-[    8.532352]  __napi_poll.constprop.0+0x53/0x240
-[    8.532363]  net_rx_action+0x5a9/0x730
-[    8.532414]  handle_softirqs+0x12e/0x5f0
-[    8.532455]  dev_deactivate_many+0x232/0x890
-[    8.532486]  __dev_close_many+0xfe/0x3a0
-[    8.532506]  netif_close_many+0x17f/0x3d0
-[    8.532533]  unregister_netdevice_many_notify+0x32e/0xe90
-[    8.532600]  unregister_netdev+0x18/0x40
-[    8.532605]  hip04_remove+0x51/0x70 [hip04_eth]
-[    8.532963] The buggy address belongs to the physical page:
-[    8.532966] page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0xc1ec
+[    8.268846] workqueue: cannot queue ds2760_battery_work [ds2760_battery] on wq ds2760-battery.0
+[   10.706725] BUG: KASAN: slab-use-after-free in __queue_work+0x91/0xaa0
+[   10.706748] Read of size 4 at addr ffff88800be8f1c0 by task swapper/1/0
+[   10.706973]  __queue_work+0x91/0xaa0
+[   10.707071]  ? __pfx_delayed_work_timer_fn+0x10/0x10
+[   10.707085]  call_timer_fn+0x120/0x3a0
+[   10.707179]  __run_timers+0x30f/0x560
+[   10.707981] Allocated by task 73:
+[   10.708036]  __alloc_workqueue+0x78/0xb40
+[   10.708061]  w1_ds2760_add_slave+0x43d/0x5c0 [ds2760_battery]
+[   10.708218] Freed by task 0:
+[   10.708270]  kfree+0x31f/0x500
+[   10.708281]  rcu_core+0x3f8/0xdc0
 
- drivers/net/ethernet/hisilicon/hip04_eth.c | 2 +-
+ drivers/power/supply/ds2760_battery.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
-diff --git a/drivers/net/ethernet/hisilicon/hip04_eth.c b/drivers/net/ethernet/hisilicon/hip04_eth.c
-index 8f0fac38d..0a4ea7416 100644
---- a/drivers/net/ethernet/hisilicon/hip04_eth.c
-+++ b/drivers/net/ethernet/hisilicon/hip04_eth.c
-@@ -1036,8 +1036,8 @@ static void hip04_remove(struct platform_device *pdev)
- 	if (priv->phy)
- 		phy_disconnect(priv->phy);
+diff --git a/drivers/power/supply/ds2760_battery.c b/drivers/power/supply/ds2760_battery.c
+--- a/drivers/power/supply/ds2760_battery.c
++++ b/drivers/power/supply/ds2760_battery.c
+@@ -724,7 +724,7 @@
+ 	struct ds2760_device_info *di = sl->family_data;
  
--	hip04_free_ring(ndev, d);
- 	unregister_netdev(ndev);
-+	hip04_free_ring(ndev, d);
- 	of_node_put(priv->phy_node);
- 	cancel_work_sync(&priv->tx_timeout_task);
- 	free_netdev(ndev);
+ 	unregister_pm_notifier(&di->pm_notifier);
+-	cancel_delayed_work_sync(&di->monitor_work);
++	disable_delayed_work_sync(&di->monitor_work);
+ 	destroy_workqueue(di->monitor_wqueue);
+ }
+ 
+
 -- 
 2.43.0
