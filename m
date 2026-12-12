@@ -1,85 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797051338;
-	b=Td+U6fD+ysohemvILdkJCD6VZafJeoIHJaWQUa8veeVnFm1IDYbYzkp1ks1XlEwK4AZx
-	 r0R5XnJDuGAbZwiUpL1n5BkpQp7e/Bo/W6XnGIDmsUpQgrsFSegRrVahWI3wnKgb/zBrn
-	 G1acGbSwlEhHd2IqlaAAi/gVAduMAaroRNdBNSiQ6lkj4eY1uP3vkUcoltjJBuGC0595B
-	 8otv5yBwh9zpJWMrvpxzekNo8Nk/d+ZH9uZh1f2l6BvoufdTJ6qhX52ddOC28fxpCJ8YG
-	 JxZaFj9zxt9EFUjOhH6rgLKuK4Ta0KMAnF/smrXq8rUfCWlQpIFfllOX/ZLs2zsFgsg==
+	t=1797051343;
+	b=CpO1uIoC+g25itcBaeRIuDS878SgHQ+ToPwHTbbteAikBNmVzt3uF2hGOIc+hj11MsYi
+	 to1Hdj15pH2Ik2bE1cEC09yyNgXgnwL4ZTFKaFpUW7FBxOZyDTEgEmSauCGQsQC4plheR
+	 Rn9tnbesOrEKPPQyZMiDxh4koCYF21Iy+VOlsWpUnpgjSuAClu33dYk3U/V6rp1bVIry6
+	 xr7vJzMW4GmT8J7fTCQotCeSFY8stP19Mf9vttlSZupo4I9yjQG0ROKwtwmegkSi0Pkb0
+	 iydcdE5ZOPcEaPRRAlTHw35CiUgo1FY5eo8ubCZ8x9crEKHqZFzWvy13/C/wH0HFHKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797051338;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797051343;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=31JCABIBA8WCz1zYHN2VS7RJhrQjK+fEqhAiPbSkX4A=;
-	b=UeBsGMN0K9/XcTR/VQoQ/yOTL+c+mRjXVLona/JaKaMIr/1DhgIxTep0skorI0DYcRm4
-	 2XHXm+JnCx4GuIskNFxK8g/KSClrArE6uZ+/e5kDyr/bicidRMmsW0mYD+3inMYjEk3Nr
-	 64sdHh2RbSxbcQ5mZciNCF5E9iCIGah9PlXeZuzRCocinqfAs7JNhs734zYal/hEVyjzS
-	 /frTzDTMjHsKFjgZgtPyWa6gZ4PClf02bT7uWLatEjSs/HkTS6FG2+RkF6T2d8SywA2Vf
-	 3jXDRFgkwpYriPgThNoFwA31nQyq1rZUMvCqV0shdclnGVc+PY6BiB9odgvlN72mtPQ==
+	bh=MU7k/AtFvEx2Dt6vkKlO/Nb7EYwTOLGS7UAyksqsd08=;
+	b=Jdhoss2qnSk+UXHDhir5iBvuiwN1zGG0iXPXv++dpeIMt8AWClVWaeLp+6VntCYO/QVw
+	 6Ay9O9X2Y/uWfBBVXznUMlPGzy+pcDbj5b/0e8r/xJgA9SOLhCWCBeKesJutXZJs2Lr5a
+	 oWkQxBQXaoBC24k9MFPAP0prn+aDefrFo8s9xUc2mh0WGhOxl7c8dzn6+KCyiNrGzxPhm
+	 tR7GQdiz9fgPGzsOenwbl15k+5RtHXaGfUPnc23J+xCs+jU3uUJfIF1871jwxXZL/k5LP
+	 ZLYqLUDDobYSBXFN1aOzFJzlsDjpPLeBdJyLoFgspEy8gEpR/gxtHD4A4mIgr7fhIqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="hjLlGxb/";
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J4NkHw8I;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6663606A331
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 04:55:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6663606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 281AE606A69A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 04:55:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 281AE606A69A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hjLlGxb/
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f1a4443407so7184355ad.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:55:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J4NkHw8I
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f0464dd6b6so9106125ad.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:55:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797051337; x=1797656137; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797051342; x=1797656142; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=31JCABIBA8WCz1zYHN2VS7RJhrQjK+fEqhAiPbSkX4A=;
-        b=hjLlGxb/lcRxQHJQ/HXjbrvVqS/1Ibut8K8heG3WPIIBCP4nG5QScDesi+oyty5Loy
-         vCW8KOngKH7l4TfGnJMYuxgoDrViE85xzxKXL7z0KW9GiXAUdxfsKxlF3c5loWoobnMT
-         wRWFK3T9Yj3DPDs7Xcv/38Y/zMa4DonX7MFrm+CEoCQO4WgRJCIvwRsgKANz7WD+7E8F
-         iWpqDAPwVBddbDsHja+vM7QETCdKs9B8F8g1KsTEWDd9kDSShBjRkCnV4ndAQsobbd9W
-         ZkIIDfgaqap3a+2iCQApIZWcR2UMoEQloSWDZLaIuk0AHElvFrBsEiT/yzUPWNmbmXzV
-         ApeQ==
+        bh=MU7k/AtFvEx2Dt6vkKlO/Nb7EYwTOLGS7UAyksqsd08=;
+        b=J4NkHw8IHrvrF6hTmWRCb5BvgDq7M+nxirmM0H75kilLOuw5U05BKscUdJ1eWjZsJ4
+         eDRVUBpQdoQ8X8sVt0XXj0hEJrJ9vLZS0s8/am2yM/ON0kr89dYlVFjPiono4dlUCRNK
+         BkZZAak4EZscEi6GrvEeDWpS/qaAPlk6rZeOrcLUnYHBPAv2sxVnvs924hYPrZv8OxOr
+         leDUwd1ylJkzokN5D9prXD4tVM31TwKqHBFGXHsmOpFr54MvRQpowp24auWYXBv4hatD
+         HvxtsPlIVvR2IO7HkzjW9oCMSUMiIiXEXRiBxw/XAt8LR2cuA69EZjgFEevBIba7IQj4
+         ecwA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797051337; x=1797656137;
+        d=1e100.net; s=20260707; t=1797051342; x=1797656142;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=31JCABIBA8WCz1zYHN2VS7RJhrQjK+fEqhAiPbSkX4A=;
-        b=GU8roQlnNhJ5OxcDFB2lksaPlRIm4dQuzOqQkO46h90jRx9ttRIAQjwSHXk0N8Dw9N
-         bcnbLvvdAdd70UzVXBOSOzzDXsy9XQpC5VPnc7c3hmw+qgY1reTWRBaNjKVDveuO1ItI
-         52uldeCti89haHDwAMpzmjuVEuOz+ejpt8FQAG2dOxribzgL/2m1bV+KC0kkRHSWqIT/
-         tYMbgIK0dckopGKKODNPG/Hjak/z4/Xlm0YITiaBW3VMqtL0TCRLbWeK3n/qoIK3uF3G
-         yRiIvGkG0/MrZpbhe3r81c4wTv7Ffcl3HvKYN3Q24/wucmixjP3k05gU89rqisYAERxl
-         ImbA==
-X-Forwarded-Encrypted: i=1; AL+hErEwNF+K2bklbtwa122+Go7b6UT9BXu9BAZs3pHw4bIi6V/8PL6P3IwiPq3TsqIKPNDvdEZmPiOBrgt19Nc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEYZquFjGwX0v9tLhaBTRfyTMljNkiwpN6wEVzvRKAaBoJlpRk6
-	fNG6wfgPUBC5BSh0D3X4sJo4pDVLHLrrykU/JuDObh4fy8sraRLuQDv2
-X-Gm-Gg: AZFdTZeE0abJ3uB6a91J/jg/YXXLq4WPmFkZP+UEsD2oNPkYRtn/R56FKQ3n1rvjNiJ
-	2QFjRHvQcHw1LPVipej6OT7B7yEtY4wi2V4YzcdTlGHviAr3GofUhk0VOH4Y57YwE4NM71S/qqV
-	VmziA2eDW7UI9KmR5GHuogqqNbUAZ9VvHG6WjQv+1g7OLdEbEroz75q/HEpht7yDiYruXKzoVzD
-	izShNNP+4Q9YAmK/8uUHA6MJqTgRHvpnILrAyAKP35g+hePTE/mQvvPqgEk/nh7luxtEU4P1mFL
-	hLANWUvBQDy5lvbggS73NVPYjPTJi7MwDkb/wE2YrpHRGGtlLbIfYq1iuSsPWr7B/dNtYzjxuKn
-	cz0mBlj4GgIxR8FAtoOE6W3uWX8/Ex4l7t92sbhfyy8g/T7DpJciMAivxW/ji1LRQ8J24CoE9aI
-	BhIDnR0NEoSjt8bVSgwg8sFnuWrbB+HOEp5yZk8S9Qa0jTQdreUXdgPRXUkzJsgxmak/p/W26dx
-	GT7A5kNcbNFsyOs6x7Oyvgh4/srXIXs1ackNzzEcnJX3nLEWvheMbZjbwvYkFxCIWhsXM/8bF5T
-	BvpLxkIZ/iY3LD1X6YAd3mfqcNSJIvo9DXVCJdkH2sLiM94NQb2BCywSgnG2gIUYAJxwWp95CIa
-	e6ZRDI62HLrqb9HQg5/rcTpMY85K4+pzVWo09NqAWeWKkR3uUY/I/PZPFWvSe9M9pFE7mvdNext
-	ctAEPnnlx0WS05YoxoIJT1343DsovNV+Nh2Kb/viY4vrUhfBzfAQjnDywIpSY=
-X-Received: by 2002:a17:902:e882:b0:2f4:2a5:ddb2 with SMTP id d9443c01a7336-2f4a970c92fmr14265ad.60.1797051337035;
-        Fri, 11 Dec 2026 20:55:37 -0800 (PST)
+        bh=MU7k/AtFvEx2Dt6vkKlO/Nb7EYwTOLGS7UAyksqsd08=;
+        b=GBgnzueKvVUE5KmNrJnS0Jx7vRLA0SXPIFcrpY9T8yYbNSnkmsiJvZ9mNRzOV3oNET
+         u8KVzBJ3UcQrweOgS9OUJ/rGSHOamOx5h40EDv+h6GNqJEhIdqqXll4FgysZI5MaIZbX
+         cppcxcqwcqajnjL0kNfaq8zx7vLykEyOujJMezAdtvK/SxurkcHQva1q4rV2PQVpEA+H
+         rSswZiwC9UcYouY7MIrZbIxk7Id7LaUXKVcxoh4r9Sq9bjeXkrerC+03DxS+iLKJfA8d
+         vQcXs2/HN/yVRJWqshS/XMyaMk6sc1y1gS54QpE+HryfM9tW0PIbwT2tMoIkxxZo3nGV
+         zlhQ==
+X-Forwarded-Encrypted: i=1; AL+hErG5Uz9eXc/9cNKcPquHfvIbaBpwH83kW8m85HdYy/yjellGvc5+wWqMkmAbGohMNJTaj07ei7Wn3zMZShA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHybTzhdxc7EwMaOjmgL7fjhnsEfrYvcDJasyW+mtmvJ9Tno4WZ
+	tzjhZzaF9lj1Y9KDsXJilnQEusyhx6Fow8+KPWtVceVUAQoEpS2IdvqS
+X-Gm-Gg: AZFdTZcclkpt6gvx82PxisWdlHavMG8BraJlwQ+SPnK0P1vyH3jVovM+eZDpWp/ckxo
+	H35j+Vz1AZahEGdApqIWnIjkB81AGFkI/X+f8dYValdna6lCJ22CT/Ik/7FnKjxO3lzDRImkDcV
+	093HZulnSgiqlExKEbiOxhLpVqlK90H+stkaZ2IGm5v9iF4OHNtcPG1km8+FbxOLB07MUO6XYMJ
+	7m+ghfbGsic6IcXUQRocXap5LYCnfZ2eKiEzNfu5k9ZEGfGF9qJlZPgnMHYVSNJYGuLeLZH5Yvj
+	lK/rsTV6Y4Ui4XMJH3FuFWIgb3hVX9fFTEdygP0XCPGnc5QkXOxbWEI7kR2TvoaMyQ34R7PqItW
+	+igwHemOI9PG4pCqrpNpWKC6uSAowO1qbrBYVNzH4cxUJdrYeVTq51Cvl3CWWpGUo/n6Ii+iYdm
+	LOboEbP5pXWAoUYKHomOSGdim4ZJofZ0ptybPrIRSobGuc/UjAVzVwZphFhXQA4NeJXTT42wCVm
+	staAbUZ87ObXdIa1ZvNU2rAQ9JWEXX6+d4MRoSf1zZ2irK9M6AHzVZgWpMzWMQP68FedF8XL9Q1
+	CwOcQ0zXckG22COX+SvqFpHYmSlPS1Fa3bmgFdLPpNizwy7D1ETVSMs1DsBoLmfPj3TLO0ThcYp
+	riE0/ZPfN/9urkfvklqoF7czep5vEsrfn7DI1MuZ2LrR3cFR8BkfivpGL9ZAFcImbfjIMzJn3Lu
+	/hjhvaY5YX6kLsvNnFs5U8km+SHH1X9uP0AI+j4iwaQxBvKGepBmScUe2X3MdCDB2GUCsFtQeIU
+	VIBLCT2
+X-Received: by 2002:a17:903:37cc:b0:2ef:fcd8:df75 with SMTP id d9443c01a7336-2f4a92cf805mr58715ad.36.1797051342506;
+        Fri, 11 Dec 2026 20:55:42 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a364dsm31399105ad.49.2026.12.11.20.55.35
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a364dsm31399105ad.49.2026.12.11.20.55.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 20:55:36 -0800 (PST)
+        Fri, 11 Dec 2026 20:55:42 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>,
 	Lorenzo Bianconi <lorenzo@kernel.org>,
@@ -94,9 +95,9 @@ Cc: Shayne Chen <shayne.chen@mediatek.com>,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org
-Subject: [PATCH mt76-fixes v3 01/10] wifi: mt76: mt76x02: keep frames with a bad FCS away from the station
-Date: Fri, 11 Dec 2026 20:55:18 -0800
-Message-ID: <20261212045527.1437149-2-rosenp@gmail.com>
+Subject: [PATCH mt76-fixes v3 05/10] wifi: mt76: keep skipped txqs scheduled while off-channel
+Date: Fri, 11 Dec 2026 20:55:22 -0800
+Message-ID: <20261212045527.1437149-6-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261212045527.1437149-1-rosenp@gmail.com>
 References: <20261212045527.1437149-1-rosenp@gmail.com>
@@ -111,70 +112,130 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Frames with a bad FCS are only received while a monitor interface asks
-for them (FIF_FCSFAIL). mt76x02_mac_process_rx() flags them with
-RX_FLAG_FAILED_FCS_CRC, but it still assigns them to the station of
-their WCID and marks them for block ack reordering. mt76 reorders them
-before mac80211 sees the flag, so a sequence number from a corrupted
-frame moves the reorder window and makes the good frames after it look
-old.
+mt76_txq_schedule_list() takes a txq from ieee80211_next_txq() before it
+checks whether the phy is off-channel or in reset, and skips it if so.
+ieee80211_next_txq() has already taken the txq off mac80211's schedule
+list at that point, and only ieee80211_return_txq() or a new frame for
+the txq puts it back. The txq is never returned, so the frames it holds
+stay queued after the phy is back on its channel, until another frame
+is queued to the same txq.
 
-Don't look up the station for frames with a bad FCS, and don't mark
-frames without a station for reordering. Clear status->wcid for them
-explicitly: on PCIe, mt76_dma_rx_process() stores the DMA descriptor
-info at the start of skb->cb, where status->wcid lives.
+On an MT7612U station, any frame queued during the off-channel part of a
+software scan was stuck like this. With a single ping running, that took
+the link down for 4 to 27 seconds after every off-channel scan: one
+frame sat in the TID 0 txq for the whole stall (mac80211 debugfs aqm
+backlog 1), no data frame left the radio (air capture), and ping's
+sendto() failed with EAGAIN because the stuck frame held its small send
+buffer. mac80211's QoS Null probes, which don't go through the txq, kept
+going out meanwhile.
 
-On an MT7612U AP at 5 GHz with an Intel AC 3168 client, adding a monitor
-interface with "flags fcsfail" made the AP lose 3.3% of the pings from
-the client (about 30% at 2.4 GHz with a b43 client). With this, no pings
-are lost. With a b43 client sending 40 Mbit/s of UDP at 2.4 GHz, 0.7 to
-3.3% of the UDP packets were lost, and none with this, while the monitor
-still received about 3000 frames with the bad-FCS flag in every run.
+Return the skipped txqs once the scheduling round is over, so that the
+tx worker that __mt76_set_channel() schedules after the channel switch
+finds them again. They are not returned right away: with airtime
+fairness, ieee80211_return_txq() puts a station txq with frames back at
+the head of the schedule, where ieee80211_next_txq() would find it again
+and end the round. On a device with several radios sharing one wiphy,
+the txqs of the radios that are on their channel would then never be
+reached. Keep the skipped txqs in an array on the stack rather than on a
+list through the txq: the reset paths of mt7615, mt7915 and mt7996 run a
+scheduling round while the tx worker can be running one, and both can
+get the same txq. If more txqs are skipped than the array holds, the
+rest are returned right away.
 
-Fixes: aee5b8cf2477 ("mt76: implement A-MPDU rx reordering in the driver code")
+With this, over six off-channel scans with a 10 Hz ping, the longest
+gap went from 27.3 s to under 0.9 s.
+
+Fixes: 716cc146d580 ("wifi: mt76: add multi-radio support to tx scheduling")
+Link: https://github.com/openwrt/mt76/issues/1144
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- .../net/wireless/mediatek/mt76/mt76x02_mac.c  | 20 +++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+ drivers/net/wireless/mediatek/mt76/tx.c | 37 +++++++++++++++++++++----
+ 1 file changed, 31 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c b/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c
-index 158aa356b710..619b9afd160b 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c
-@@ -809,9 +809,20 @@ int mt76x02_mac_process_rx(struct mt76x02_dev *dev, struct sk_buff *skb,
- 		status->flag |= RX_FLAG_IV_STRIPPED;
+diff --git a/drivers/net/wireless/mediatek/mt76/tx.c b/drivers/net/wireless/mediatek/mt76/tx.c
+index b022d3843473..3af99475671b 100644
+--- a/drivers/net/wireless/mediatek/mt76/tx.c
++++ b/drivers/net/wireless/mediatek/mt76/tx.c
+@@ -572,17 +572,21 @@ mt76_txq_send_burst(struct mt76_phy *phy, struct mt76_queue *q,
+ static int
+ mt76_txq_schedule_list(struct mt76_phy *phy, enum mt76_txq_id qid)
+ {
++	struct ieee80211_hw *hw = phy->hw;
+ 	struct mt76_dev *dev = phy->dev;
++	struct ieee80211_txq *skipped[16];
+ 	struct ieee80211_txq *txq;
+ 	struct mt76_txq *mtxq;
+ 	struct mt76_wcid *wcid;
+ 	struct mt76_queue *q;
++	int n_skipped = 0;
+ 	int ret = 0;
++	int i;
+ 
+ 	while (1) {
+ 		int n_frames = 0;
+ 
+-		txq = ieee80211_next_txq(phy->hw, qid);
++		txq = ieee80211_next_txq(hw, qid);
+ 		if (!txq)
+ 			break;
+ 
+@@ -592,8 +596,22 @@ mt76_txq_schedule_list(struct mt76_phy *phy, enum mt76_txq_id qid)
+ 			continue;
+ 
+ 		phy = mt76_dev_phy(dev, wcid->phy_idx);
+-		if (test_bit(MT76_RESET, &phy->state) || phy->offchannel)
++		if (test_bit(MT76_RESET, &phy->state) || phy->offchannel) {
++			/* ieee80211_next_txq() took the txq off the schedule,
++			 * and only returning it or a new frame for it puts it
++			 * back. Return it once the round is over: returned
++			 * now, it could go back to the head of the schedule
++			 * and end the round before the txqs of other radios.
++			 * Keep them on the stack: the reset paths of some
++			 * drivers run a round of their own while the tx worker
++			 * may be running one, and both can get the same txq.
++			 */
++			if (n_skipped < ARRAY_SIZE(skipped))
++				skipped[n_skipped++] = txq;
++			else
++				ieee80211_return_txq(hw, txq, false);
+ 			continue;
++		}
+ 
+ 		q = phy->q_tx[qid];
+ 
+@@ -606,8 +624,10 @@ mt76_txq_schedule_list(struct mt76_phy *phy, enum mt76_txq_id qid)
+ 
+ 			ieee80211_return_txq(phy->hw, txq, false);
+ 
+-			if (unlikely(n_frames < 0))
+-				return n_frames;
++			if (unlikely(n_frames < 0)) {
++				ret = n_frames;
++				break;
++			}
+ 			ret += n_frames;
+ 			continue;
+ 		}
+@@ -636,12 +656,17 @@ mt76_txq_schedule_list(struct mt76_phy *phy, enum mt76_txq_id qid)
+ 
+ 		ieee80211_return_txq(phy->hw, txq, false);
+ 
+-		if (unlikely(n_frames < 0))
+-			return n_frames;
++		if (unlikely(n_frames < 0)) {
++			ret = n_frames;
++			break;
++		}
+ 
+ 		ret += n_frames;
  	}
  
--	wcid = FIELD_GET(MT_RXWI_CTL_WCID, ctl);
--	sta = mt76x02_rx_get_sta(&dev->mt76, wcid);
--	status->wcid = mt76x02_rx_get_sta_wcid(sta, unicast);
-+	/*
-+	 * Frames with a bad FCS only come in with FIF_FCSFAIL, for monitor
-+	 * interfaces. Keep them away from the station and its block ack
-+	 * reordering: a sequence number from a corrupted frame moves the
-+	 * reorder window and makes the good frames after it look old.
-+	 * status->wcid must still be cleared: on PCIe, the start of skb->cb
-+	 * holds the DMA descriptor info that mt76_dma_rx_process() put there.
-+	 */
-+	status->wcid = NULL;
-+	if (!(rxinfo & MT_RXINFO_CRCERR)) {
-+		wcid = FIELD_GET(MT_RXWI_CTL_WCID, ctl);
-+		sta = mt76x02_rx_get_sta(&dev->mt76, wcid);
-+		status->wcid = mt76x02_rx_get_sta_wcid(sta, unicast);
-+	}
++	for (i = 0; i < n_skipped; i++)
++		ieee80211_return_txq(hw, skipped[i], false);
++
+ 	return ret;
+ }
  
- 	len = FIELD_GET(MT_RXWI_CTL_MPDU_LEN, ctl);
- 	pn_len = FIELD_GET(MT_RXINFO_PN_LEN, rxinfo);
-@@ -847,7 +858,8 @@ int mt76x02_mac_process_rx(struct mt76x02_dev *dev, struct sk_buff *skb,
- 
- 	mt76x02_remove_hdr_pad(skb, pad_len);
- 
--	if ((rxinfo & MT_RXINFO_BA) && !(rxinfo & MT_RXINFO_NULL))
-+	if ((rxinfo & MT_RXINFO_BA) && !(rxinfo & MT_RXINFO_NULL) &&
-+	    status->wcid)
- 		status->aggr = true;
- 
- 	if (rxinfo & MT_RXINFO_AMPDU) {
 -- 
 2.56.1
 
