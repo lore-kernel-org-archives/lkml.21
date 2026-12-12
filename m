@@ -1,47 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797093652;
-	b=MuT9aPGwXUF9eLq71M20xbiug0b6nRAQ/H7klSoWSaudQ7AdlYn5oGDaB+9TL/u56ZBM
-	 r8YAjGgRa3WfqRx1J6QdMDGfETNrSXCHRbBXz5GN8KnymfvdDyb0xO4e1QaaP/K+22ijK
-	 ckbkU9MaoCAp7kgr62riGVlh19hb5JS1rbLz/tmz/iGKE/DbWyDNZ+NEXezLFvbbS5Fgd
-	 blWuDLLagtX4V3/vNHGxz8YIXA9FfAH5GPO4OuSpdxB0ijFH5LTOvkYw+RDODBv0Erxu3
-	 dkmg5A7huyDJ3zRmFkHoH9uzWw1DNJ+wYg3LHDZiuquaAt1WW/UZahQfDSkLHEi4new==
+	t=1797093685;
+	b=Hx5H04Z5ihd0i6oF1e+pI9IXWbPX6NpQ0FeD1mN53RSfofBBkGh2tCEOjS//YO7cPBdc
+	 0cHg1Nr6Wb4Ij40i+2b2GeG15dT7oTDZE0PlNNYxBZtpXkBXOaaOHc/bz9K/+kzJjwjwo
+	 4yBUCa2Y5JRHJhTbTXXv8VYi5OD7LeLRubhzpqPV/xvmYEjJva9dPZ6dwyjgoBuSf/d08
+	 3quh0xY88q4gmtjb/yE4Au65jZWlylUy+HaSp+LkUEN/POeTdz0QhxKyEpb3hDK3jlVD1
+	 DU5DVf324z0v+7wOi5JHgLWCEHLsNW0jqSLS8Lu+A4qUhOwlMMgKshxiutoCWuN3nug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797093652;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=bZkIkqYKcybcyF3wjGxOS8WP5CQRzjo3pDQQI+rro7g=;
-	b=rfYotMb1xr/dkNyqVo08XaCBJCaTGgNE1Nzwv6I9oNQLkjw92RY8G5RPZTQCdujE3Y7q
-	 Fw1+RIYK0sqtXHQotwWDfZpabYYuoN33PNahSza2JPtgPcfNuVQPdXvuYfB5QrtvaWCOX
-	 3bKYFQXOTV2B8Y9HTx9TDSTgNUDCU7jiZ2I9iYMZR66z5eIXgbXOEDMlmcQ/IqSm1LuQb
-	 guDuIl3jWYRvC27CiyG0hBf7UZjs5ZdAab0XIOUanUfWxIpZ0buxhhVJJjx63uXa7S7pA
-	 JdPTbM5BGwg5hGW8ZI1uKhkTdXrPwyWPURXKdTuhf3nPgOCp1itjfGz93hyPFZlu/BQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797093685;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=fhzjAbNqEh+kuPw7S+1jJ8O5fp2Z+pGKQWdj/G6mtIs=;
+	b=1zZL2EG9meOLaHT4xTAel9JOEt4FvA1HpSMx2PgvHe/onGOWMCvkyfSncY2KMDp8/FH6
+	 nQg/zrnpHku3R2Wr5Lpu3z6GDHYqWlFNP5GH1Mh4hkcfJ5INzFg6Zb6+Vq9pa5H+pTfB9
+	 ohVXa0SMgi1W1ua/alRVMRYvMUjQE+0/bnATGX2HHoa5sGvu9ZCQgpQQN95DKwOEA2jjC
+	 mVQ/pdG7n7XIJv1I2sdHqAliBeOIibsmVCWmL/1iklBF1AfHFacJLXT+XNujCex2GBFf1
+	 4GEbKq5We17AuYfql1ImO1Phd3v8n/XjjFCv/isYNBKDX5bH/1foIpftinxesPOOj6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SrrOSen7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=Wtxm6wzx;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C28A606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 16:40:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1468606A31A;
+	Sat, 12 Dec 2026 16:41:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1468606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SrrOSen7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBF6C1F01562;
-	Sat, 12 Dec 2026 16:40:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797093651;
-	bh=bZkIkqYKcybcyF3wjGxOS8WP5CQRzjo3pDQQI+rro7g=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=SrrOSen7vPVK06/MZUpU8Dp4X6NrT6bhPIUfC17lK/bedwFsjBUiGTvlSQVe2tLgy
-	 sP2e/d3PoGQ8Kaq9+7lGDRu18Iob9cM0uq4GITLzN5vpomnxMBQFn1YhgQr/8gZNTw
-	 Py4SEuvuVikR8KlS2MpiTPU32ScLGPtvn2PsuJln5ZbFcxoxeE6N+4j/lap/aN+VBM
-	 P6JHHcbTv2wfMLZIi9HAEtG5cxP0XXAkcgG3lNT82Ozt9fzD+Ina4387IhuGCOvIcl
-	 2fDM2ED5P9q3DQi43CmVnIsQOSgESE3wy1lwAGSqoT23bCiI6ae+SnpvbFthGaXTGB
-	 wUJGLh09lWXsQ==
-Message-ID: <9e04e8be-3fab-43e0-86b0-244a266fcb40@kernel.org>
-Date: Sat, 12 Dec 2026 17:40:39 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=Wtxm6wzx
+Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 374EB53401DF;
+	Sat, 12 Dec 2026 17:41:22 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1797093682;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=fhzjAbNqEh+kuPw7S+1jJ8O5fp2Z+pGKQWdj/G6mtIs=;
+	b=Wtxm6wzxAgaXq3Ce2XFJsY1YLLdmP0X/AyAv3lCbxb7Ibzu0BGLWaVI4Qx3uy0E0ecbVFq
+	nXz7KZGXdmrTNjVQqkjgfPBdtveIIP9nttz+K75vHFwNTUQTVl23MSAGyyoP53qpLf1Jgy
+	DaPSDDZU15Kvw9lQ888irTcnu5Cyp0Q=
+Message-ID: <03d17da3-a7b3-4945-b5b6-fe7f65f6187c@ixit.cz>
+Date: Sat, 12 Dec 2026 17:41:21 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,92 +61,168 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 1/3] mm: shmem: don't leave a stale ->index on a
- replacement swap cache folio
-To: Alexandre Ghiti <alex@ghiti.fr>, Andrew Morton
- <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>,
- Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>,
- Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>,
- Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>,
- Johannes Weiner <hannes@cmpxchg.org>, Yosry Ahmed <yosry@kernel.org>,
- Chengming Zhou <chengming.zhou@linux.dev>, Usama Arif
- <usama.arif@linux.dev>, Kunwu Chan <kunwu.chan@gmail.com>,
- Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>, Joonsoo Kim <iamjoonsoo.kim@lge.com>
-Cc: Kairui Song <ryncsn@gmail.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
-References: <20261211141555.1093608-1-alex@ghiti.fr>
- <20261211141555.1093608-2-alex@ghiti.fr>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261211141555.1093608-2-alex@ghiti.fr>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] media: qcom: camss: Use contiguous DMA buffers
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Todor Tomov
+ <todor.too@gmail.com>, Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Allan Siriani <allan@fatecpompeia.edu.br>,
+ phone-devel <phone-devel@vger.kernel.org>
+References: <20261105-camss-fix-dma-v1-1-74e9ec56e518@oss.qualcomm.com>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261105-camss-fix-dma-v1-1-74e9ec56e518@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On 12/11/26 15:15, Alexandre Ghiti wrote:
-> shmem_replace_folio() allocates a new folio and puts it in the swap cache
-> in place of the old one, before shmem_add_to_page_cache() sets its ->index.
-> The page allocator does not clear ->index, so until then the new folio
-> carries whatever the previous user of the page left there, and keeps it if
-> adding it to the page cache fails and the folio stays in the swap cache.
+On 05/11/2026 16:08, Loic Poulain wrote:
+> The VFE write masters are programmed with a single base address per
+> plane and then write the whole plane from there. video_buf_init() took
+> that address from sg_dma_address() of the first scatterlist entry of a
+> vb2_dma_sg buffer, which is only correct when the whole plane is mapped
+> as one contiguous range in the device address space.
+> 
+> Neither the driver nor the hardware can handle a plane split across
+> several DMA segments, so scatter-gather buffers were never really
+> supported here. The issue stayed dormant because vb2_dma_sg gives no
+> IOVA contiguity guarantee but still tries hard to keep the number of
+> segments low, and with an IOMMU dma_map_sgtable() usually maps the
+> whole table into a single IOVA range. The mapping therefore almost
+> always came back contiguous in the device address space, so reading
+> only the first entry happened to work.
+> 
+> Where that does not hold, the write master runs past the first segment
+> and writes the rest of the frame into memory belonging to someone else.
+> 
+> This recently surfaced as patch proposals enforcing contiguity in
+> camss itself, walking the scatterlist to verify that the DMA segments
+> follow each other, which amounts to re-implementing what the dma-contig
+> framework already provides.
+> 
+> Use vb2_dma_contig instead. It guarantees that each plane is mapped as
+> a single contiguous range in the device address space, one IOVA range
+> when an IOMMU is present, physically contiguous memory when there is
+> none.
+> 
+> Fixes: 0ac2586c410f ("media: camss: Add files which handle the video device nodes")
+> Reported-by: Allan Siriani <allan@fatecpompeia.edu.br>
+> Link: https://lore.kernel.org/all/20261104202313.72494-2-allan@fatecpompeia.edu.br/
+> ---
+> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Hi Loic,
 
-Right.
+I'm afraid this commit made a slideshow from imx519 and imx363 (downstream code, 
+thou still, not shiny ccs driver yet :) ).
 
-But until shmem_add_to_page_cache() the folio is not visible to anybody, right?
+--- LLM measurement and reasoning below ---
 
-So why should we make it look like it would be validly concurrently accessed?
+   Why This Turns High-Res Cameras Into a Slideshow
 
--- 
-Cheers,
+   1. Uncached (MT_NORMAL_NC) DMA buffers instead of cached (MT_NORMAL) pages:
+       • Previously, vb2_dma_sg allocated regular cacheable pages (alloc_pages + 
+dma_map_sgtable) and mapped them cached to userspace
+       (vm_map_pages), doing cache invalidation on dequeue 
+(dma_sync_sgtable_for_cpu).
+       • With vb2_dma_contig (and without q->allow_cache_hints = 1 / 
+V4L2_MEMORY_FLAG_NON_COHERENT), vb2_dc_alloc()
+       (drivers/media/common/videobuf2/videobuf2-dma-contig.c:191-208) defaults 
+to coherent DMA allocations (dma_alloc_attrs()).
+       • Because camss@acb3000 in arch/arm64/boot/dts/qcom/sdm845.dtsi:4441 is 
+not dma-coherent, dma_mmap_attrs() → dma_pgprot()
+       (kernel/dma/mapping.c:538-550) maps every CAMSS capture buffer to 
+userspace as pgprot_dmacoherent() = MT_NORMAL_NC (non-
+       cacheable).
+   2. Direct CPU read benchmarks on /dev/video0 (vb2_dma_contig mmap) vs normal 
+cached RAM:
+       • Pixel 3 (14.53 MB buffer):
+           • Sequential NEON memcpy: 57.55 ms (264.8 MB/s) vs 2.00 ms (7,635.9 
+MB/s) → 28.8× slower
+           • Scalar byte-loop (zlib.adler32, matching SwStatsCpu per-pixel 
+reads): 1,228.93 ms vs 7.18 ms → 171.2× slower
+       • OnePlus 6 (6.01 MB buffer):
+	  • Sequential NEON memcpy: 24.26 ms (259.8 MB/s) vs 0.69 ms (9,133.3 MB/s) → 
+35.2× slower
 
-David
+   3. Why libcamera's default GPU SoftISP (DebayerEGL) collapses while hardware 
+is still delivering 25–30 fps:
+       • CAMSS/VFE/CSID hardware IRQs confirm full sensor frame rates (vfe0 
+delta=290, csid0 delta=155 in 5s on Pixel 3; vfe0 delta=144,
+       csid0 delta=73 in 5s on OnePlus 6).
+       • Instead, SWIspWorker is pegged at ~90–92% CPU even on a 2.65 GHz big 
+core (cpu7), spending 120–288 ms/frame reading the
+       uncached /dmabuf: directly in DebayerEGL (SwStatsCpu scalar Bayer reads + 
+texture upload):
+           • Pixel 3 imx363 (raw=4032x3024, 15.2 MB) with default DebayerEGL:
+               • 3840x2400: 5.25 fps (21 frames in 4s, last_seq=92, 77% dropped)
+               • 1920x1080 (same 4032x3024 raw): 7.25 fps (29 frames in 4s, 70% 
+dropped)
+               • 640x480 (raw=1920x1080, 2.6 MB): 20.8 fps (83 frames in 4s, 0% 
+dropped)
+           • OnePlus 6 imx376 (raw=2592x1940, 6.3 MB) with default DebayerEGL:
+               • 2560x1600: 12.25 fps (49 frames in 4s, last_seq=99, 50% dropped)
+
+       • A/B proof via LIBCAMERA_SOFTISP_MODE=cpu (DebayerCpu copies lines into 
+cached lineBuffers_ via vector memcpy before running
+       SwStatsCpu, avoiding the 171× scalar uncached penalty):
+           • Pixel 3 imx363 (raw=4032x3024 → 1920x1080): jumps from 7.25 fps (29 
+frames) → 28.25 fps (113 frames, 0 drops!)
+	  • Pixel 3 imx363 (raw=4032x3024 → 3840x2400): doubles from 5.25 fps (21 
+frames) → 10.25 fps (41 frames)
+           • OnePlus 6 imx376 (raw=2592x1940 → 2560x1600): jumps from 12.25 fps 
+(49 frames) → 21.75 fps (87 frames)
+
+
+   Fix Direction
+
+   • Short-term / kernel: Revert b54a4c8ebf61f (or check if q->allow_cache_hints 
+= 1 + V4L2_MEMORY_FLAG_NON_COHERENT in libcamera can
+   opt into vb2_dc_alloc_non_coherent() / dma_alloc_noncontiguous(), which gives 
+both a single contiguous IOVA and cached CPU mappings
+   with dma_sync_sgtable_for_cpu(), though libcamera also needs to request 
+V4L2_MEMORY_FLAG_NON_COHERENT unless the driver/vb2 handles
+   it).
