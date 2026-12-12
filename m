@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.76
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.74
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797067586;
-	b=gPdLFzgOmT49imE/LYFmiYnhOoDbtqcg1O4LwChrrmOG6cqojrSjm1TJh3PS8Bkqh3pF
-	 s03DfHo0klTKFzkKmADO2Ufq76TxbtsNay5wjzS7JMtpYXhQm2i2XxEP7+wD4/D2XU0LP
-	 cr1KBT+RWlsW6DYyxSEaauJFMcpDBCXvbL0QMY76l3u0F933L62Obud03li2/D4YU8CZY
-	 Rzc696R5deWDUmfuanre63jJ/daMBQZr3IsVB5fgjeVFGPWFVGZseA/4wZ0Eckr3i3pCE
-	 hMiojlX+FBefp+v42xSbY6KoIIsk1pHXJKzZb3JFYa8dqTMdpHP0auCFvYJNEI++Fkg==
+	t=1797067587;
+	b=5FHDCqzs+/FwdagioO70PqO7GgbH9c35/YJ61kILc8rc37a2kKLz7UbmtX6bI3mlBvwf
+	 nUoIlA5f/UwxWIA+KZPS0MXL97cnsi8xAZ6EX0ruZz9lNhYqWrCRlhUtvdCaD3fH+5jT4
+	 EeukolGpfg4lvXYwayxDiFYxj3dcLiBYubuVDzUfGW7VsytLoAaeTeEPE4VpRsZXMdVB4
+	 iduOXjUSvqVcS7iOW/rtq0YW6dJeHbWcocjHJd1CXkG22xSQMv395riQf3tPM6evltK+j
+	 Y9jLmF/jpLIYHqZfUqi3GLwPDljvqPL8CD516wtMgXI5Esc3VLudyB4ZTLT8SP9vDRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067586;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067587;
 	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
 	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
 	 Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xs7vPYxIkvE8ETg5qmgZuVkAsVlzoKFT8T6g0IVvvy4=;
-	b=nuPy//QyYrR7ZNYwsggfumJwnh0gp6TwWL9CzSBebkw6r2HU0bZ+7m296aEClbldDqCN
-	 mx0PMnaU2rTG2Hfum9zggoLXpf4Ykb7b9GpsZcVg5fIfVSoAqAX8YbFKBxKlelkSvFGAq
-	 a9ies9zeXoRa/j1KJEkjTgHC6IGQxGNDXA41MMrqGlzytZmoCIty8+jncuyZ+ZE3PlMkD
-	 mquzzY8f+uy+SUL/AnnMN0V9Lo1QVxXqUSKj08H/BVMpiRJY9T5vTPofDSVeds2hWWv4c
-	 1D4em0zbZKuUdJExcP6FgpJkyYJJ/D3qFnSiyb9fITF42hyhZZ+1Rs1ZeFUx2Pou6Gg==
+	bh=6TbYxSi+JLUce11v+p17Wq531OoIhcycm2CLVQYqIvk=;
+	b=pCCOtN1sy8eAYxOaIxqaa7IxNGpRR1VG3QjHXx5BGU08h168d0FpVP1XMUPApmP7ift8
+	 SO0CENYd3CL7MhLD11TfShgpksTF3i+KF/L3LW/YMBVHJMAzRVp9SyxYgHZ6dD8UZvNEN
+	 wc2JMPJ0H5c7jZorTOwRBio6gpLDLWz9f6P1AfYSJOxSCJHdrXW3D+758laX56X9mWFgI
+	 a5H2d38vMdYlFLhR8G/zfGaTntI/u0j/fycCes7V7041VlNyY6nLyIqkKfKw0EFpDLBqJ
+	 bQFUd72yIqzg3fJFc3+/YEMa6u4bdQ11Xedc8eGQEF8I5QxU1F+VGjMu6cFZany+Zyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=skku.edu;
 	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=DVzFuvHa;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=SppYMuH6;
-	arc=none smtp.remote-ip=125.209.209.76
-Received: from cvsmtppost105.wmail.worksmobile.com (cvsmtppost105.wmail.worksmobile.com [125.209.209.76])
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=eW3UCUJp;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b="BLCkZ4j/";
+	arc=none smtp.remote-ip=125.209.209.74
+Received: from cvsmtppost106.wmail.worksmobile.com (cvsmtppost106.wmail.worksmobile.com [125.209.209.74])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E4A2606A329
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:26:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E4A2606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 542B1606A334
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:26:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 542B1606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=DVzFuvHa;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=SppYMuH6
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=eW3UCUJp;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=BLCkZ4j/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
 	s=s20171120; t=1797067584;
-	bh=5fkJfSL/WvljFM0qMxxzY6YfUbtxSQiE3olSZVag/zU=;
+	bh=3tizTXbMdLp+0YnN75WIZYNH7HrOu0GkZ7gUb0i7xdY=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=DVzFuvHalRqApR08tN6r59HdPq6847QN/TVTLvRKnUxEiXJ1GsjdU8Zc5OCp22x6F
-	 Uv+FT8Neqn5VK0dfSzo92CjH0nYenNBqFHTWgQCH/AYHeTST0EVVNsNalg9aUacFav
-	 PvuL0sKmXo6j8ffSY4R55EiAToVcjqT3/enSKn9VFpKOvpWm4OIFItsB1H2Er8iujW
-	 MO3gHjLp8o+r2S+NPRUWTHpBeXf16/xgAP8WyxyqwvhMNb1ZmaMrA4b6Ve9BnKt39J
-	 +eNl6Les0utx5GlK7p+Lpyfj9xAdC26V7K50GMMgcHqg6SrZMkUGH4RhgZ+TUefsIN
-	 MOtK6IhKHHUgw==
-Received: from kr1-hmac-real-0 ([10.174.201.129])
-  by cvsmtppost105.wmail.worksmobile.com with ESMTP id S5l2XwdfQ0GePTwVqJ3UXw
+	b=eW3UCUJp5PZbbQV1OHypvImfDATfWiOlUndYHLLYBmGUBMvYMtu5Xd0mc3wo9behM
+	 hJhyeX8lOU4c1ynCdwwbhZoZo8GAh48xQDGW5rOpldyb57fV0wlvXu7q/kjhGRdTMT
+	 F/r9z6fuLRYBaW+1bJ88YekNFwwleKsr9jN8wXFuMIZe8bsa6af12gJGJpd8SNx6RN
+	 iiJWNJN7ZgPs5cbt6REvpZn2l8sevU8zfbSMXPBum5h8pU6jCZZzKUrSWoOb/Cg5rj
+	 p1QrY/dhk2inOestXbFWcMfpj/xd2Dpyz5SJtJj6anltVBPVkOCgBsHPSOFcXl4WDf
+	 wHNR/Jqs+vFIA==
+Received: from kr1-hmac-real-8 ([10.174.201.129])
+  by cvsmtppost106.wmail.worksmobile.com with ESMTP id y7XVFR7FRwGr-chpIAHTnQ
   for <linux-kernel@vger.kernel.org>;
   Sat, 12 Dec 2026 09:26:24 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1797067584; bh=5fkJfSL/WvljFM0qMxxzY6YfUbtxSQiE3olSZVag/zU=;
+	t=1797067584; bh=3tizTXbMdLp+0YnN75WIZYNH7HrOu0GkZ7gUb0i7xdY=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=SppYMuH6ZeXybfegbMn9fu2eQCZYTQoo2Ys1jbP1pdi+PGgl2JY4ilvz1S6UbKoF9
-	 NPDex8QRYUMesB0ziCLiDD+ZaRxlfbsG0Wt21MFcHA985M5CXcE2BPENYPZR574+Vm
-	 5YH6Am5Bp53gpF7UviZNuLqERtGJrKlI9kbWXodh1oUt6k4HOtEVV/5iZloxFg1Ngt
-	 HHeYvKMJoxthy4cC99IGrCpoU6ta63vdJevJ/4lHf+7uCqCAvm5G1500z3psrKsPdu
-	 bJj6OTbPY50IYUn0FbJuLEpUyNtGRaVDJpdWv36pu+tAFZVaLG3SvYKPqzhT9/zRIp
-	 CECpUFkbGM5/g==
-X-Session-ID: MInA91dEQz+08LY4jlhqrw
+	b=BLCkZ4j/Y1GAym1XRU+yUFget01red0/tA2qCc62+3ZRL2NspXkqeZMBY1Gs9sf9y
+	 8OG8Zk5Pt3UqLd85FlormC80ZuQKxbkTXvT9j7w+6HypR1s2z7tiQtRsN40EkF9Zb9
+	 1e6mqMwIuvOwMv6laFTiJGO5u8XsAWrKYj3ol5HAXxBp499QXq7+AjHBwxQmP4xeti
+	 zz4bzKk+wp4suZ4G1Idxp+xMrYy0JISrhaBnqNrhTalmdcL7HhM4BPsKz/TVdz2f1n
+	 IT5u7Tr10X0Y/+hPzcf8u5sJxbFCw+lBmeVVeMz9vTelK50LewCCfPM7p0/McDLQEZ
+	 o1QalOL1nZtow==
+X-Session-ID: xQpOQitCRQypAJS12s61Ww
 X-Works-Send-Opt: wqnXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAumjAuraAvqKAU/FokYjHmm
-X-Works-Smtp-Source: sqbqKAblFqJZ+HmqaAu9+6E=
+X-Works-Smtp-Source: sqnqKAblFqJZ+HmdaAu9+6E=
 Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp104.wmail.worksmobile.com with ESMTP id MInA91dEQz+08LY4jlhqrw
+  by cvnsmtp104.wmail.worksmobile.com with ESMTP id xQpOQitCRQypAJS12s61Ww
   for <multiple recipients>
   (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Sat, 12 Dec 2026 09:26:23 -0000
+  Sat, 12 Dec 2026 09:26:24 -0000
 From: Kyuwon Cho <kyuwon.cho@skku.edu>
 To: Steven Rostedt <rostedt@goodmis.org>
 Cc: Masami Hiramatsu <mhiramat@kernel.org>,
@@ -80,9 +80,9 @@ Cc: Masami Hiramatsu <mhiramat@kernel.org>,
 	"Tzvetomir Stoyanov (VMware)" <tz.stoyanov@gmail.com>,
 	linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org
-Subject: [PATCH v4 2/5] tracing: Balance the soft enable when an enable_event trigger fails
-Date: Sat, 12 Dec 2026 18:26:18 +0900
-Message-ID: <08869ec8f373335180ef34cf3f825fb03c33ccee.1797036808.git.kyuwon.cho@skku.edu>
+Subject: [PATCH v4 3/5] tracing: Balance the soft enable when event_enable_func() fails
+Date: Sat, 12 Dec 2026 18:26:19 +0900
+Message-ID: <e70446565a4fad88910460d2f78ead19dde5bd44.1797036808.git.kyuwon.cho@skku.edu>
 In-Reply-To: <cover.1797036808.git.kyuwon.cho@skku.edu>
 References: <cover.1797036808.git.kyuwon.cho@skku.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -96,47 +96,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-event_enable_trigger_parse() soft enables the event that an
-enable_event or disable_event trigger controls before it registers the
-trigger. When that soft enable fails, it returns without the matching
-disable, although the failed call took a soft mode reference on the
-event.
+event_enable_func() soft enables the event for the enable_event and
+disable_event function commands before it allocates and registers the
+probe data. When the soft enable itself fails, or when the allocation
+of the probe data fails after it, the function returns without the
+matching disable, and the soft mode reference taken on the event stays
+set.
 
 With that reference left set, a later soft enable of the event returns
 success without registering its tracepoint, and disabling the event no
-longer unregisters the tracepoint once it was enabled directly, which
-leaves the callback registered after the event file is freed.
+longer unregisters the tracepoint once it was enabled directly.
 
-Undo the failed soft enable as the error path after a failed trigger
-registration already does.
+Undo the soft enable on both error paths, as the error path after a
+failed probe registration already does.
 
-Fixes: 7862ad1846e9 ("tracing: Add 'enable_event' and 'disable_event' event trigger commands")
+Fixes: 3cd715de2611 ("tracing: Add function probe triggers to enable/disable events")
+Fixes: c949dfb97443 ("tracing: Simplify event_enable_func() goto out_free logic")
 Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
- kernel/trace/trace_events_trigger.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ kernel/trace/trace_events.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_events_trigger.c
-index cc4266cd4249..c2d2f0b91303 100644
---- a/kernel/trace/trace_events_trigger.c
-+++ b/kernel/trace/trace_events_trigger.c
-@@ -1837,7 +1837,7 @@ int event_enable_trigger_parse(struct event_command *cmd_ops,
+diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
+index 0d4195b43208..f0ea49de41f5 100644
+--- a/kernel/trace/trace_events.c
++++ b/kernel/trace/trace_events.c
+@@ -4647,12 +4647,12 @@ event_enable_func(struct trace_array *tr, struct ftrace_hash *hash,
  
- 	ret = trace_event_enable_disable(event_enable_file, 1, 1);
+ 	ret = __ftrace_event_enable_disable(file, 1, 1);
  	if (ret < 0)
 -		goto out_put;
 +		goto out_disable;
  
- 	ret = event_trigger_register(cmd_ops, file, glob, trigger_data);
- 	if (ret)
-@@ -1852,7 +1852,6 @@ int event_enable_trigger_parse(struct event_command *cmd_ops,
- 	return ret;
-  out_disable:
- 	trace_event_enable_disable(event_enable_file, 0, 1);
+ 	ret = -ENOMEM;
+ 	data = kzalloc_obj(*data);
+ 	if (!data)
+-		goto out_put;
++		goto out_disable;
+ 
+ 	data->enable = enable;
+ 	data->count = count;
+@@ -4674,8 +4674,8 @@ event_enable_func(struct trace_array *tr, struct ftrace_hash *hash,
+ 	if (!ret)
+ 		ret = -ENOENT;
+ 
++ out_disable:
+ 	__ftrace_event_enable_disable(file, 0, 1);
 - out_put:
- 	trace_event_put_ref(event_enable_file->event_call);
-  out_free:
- 	event_trigger_reset_filter(cmd_ops, trigger_data);
+ 	trace_event_put_ref(file->event_call);
+ 	return ret;
+ }
 -- 
 2.43.0
 
