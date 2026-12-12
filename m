@@ -1,60 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797092518;
-	b=p4VqYJ4mGWFu5bNU+4XpyFjNwyiUKM9ujjXTbpzIoPGJ7J0VjRWQIPBVb7AFavN2/K6z
-	 MMcNHUck1T2wwzHrfNY9J5J2jkRHori/bHtvda2kuaOLox7A/bcIwFfMn014GUWZZ7GRy
-	 yDyIXG7q92R58tOBnDFkJSgbFHKO8Jw1FJzY5041xHJfpEvYsTj84GOlYp8PVuvJLr6H1
-	 INgtjOb3mJEltoy54FSmPPpiJFejTDZToQhlNYcOTyVC8QMquaSu9zMee0HhE8ZnOy9cr
-	 OWgPsXN2fW8mAsQDb5ewwdnGyZ2g+8ULktg1MrtE4Q81DTBPmtfpquxzCCYCsdEb3zA==
+	t=1797092520;
+	b=XNl2qID2SDUZIWzbFAoCEqrN1zHY4OoUUmDUoThUzMiFodgTOEOAlYuajnvayPfHZ2Lj
+	 K+rZEEx3njtV7jxqGn+WGoXiYacuhTC1L3fekLKL43chqK7XKyQ1hE3R0v88yYVEoqw/A
+	 WoQLb5tKVo0hM8E+xOs5jOdW5n6NNhlOVCx8tQYn9DIvgOVPrqsegx7HgdGR0giNM7jhe
+	 CMJw4WMjT5Mx9t5JB4r8NGk/RC5x+Rg4W3MKqbNehGq+xGA61XFclf9MfVG51K8nYnRUy
+	 GlZMoFW3wMAk3T0sERY0lTG4yJXBooV2BFQLTbIDIyeUkF7jTM0u0iseZx7jAU9TRIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797092518;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=+pL3DFJNYiiGwpjcocpHzWuVJJX17NYvZRO8HKuobGE=;
-	b=HI/s4zNYziQ70XmM7Bh/+W/XaJJk1uiYZ0Yr5sT9DZFtBfJ7OWXHAbC9LMb+uct45DHC
-	 UIplo+2WCZ1RJ9/jJfsI8Lu7CcPobBayQhBaQlfTH966XSbeEwhA8Y2AmiMkqEVbmDJ5Q
-	 2z9bW09vUP3Vkdqmq7hEtKEJBmXcENiAQ0EbJb6wszgdCyODSsL8I/TiMPkqHwf+jnSyR
-	 GrdiaNZztUgIw9RZzChGq9aOp47eaBTANbdPQesrQsWLfMrVqdtQqdUt9u0sxmqLRnQx7
-	 xPPQN99RJ/JYn3UNpM6DS7gqEOoOP9G/LZsjt5GlZxmEhMKcw7DZOUwResKk9i39z8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797092520;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=awYqWjVoC6ilNpkn4/njxcZYumHqD8dbr8ZOx9fNEeQ=;
+	b=aqc2c8FuyYJlN7/6Jeg4UxebesNkQdcJyjxMd8PEGkjpYeoxV9QbVmXj//7PDdoir7Yp
+	 NfEMgqTrtZa3Tvwu6wbrh9DBTely6e0BJIdrmkigRXMJEXrQHzjLfq20ta9cCjqMPej/u
+	 fACZl4692bDNPhFZ2gswUKTOYxCWJ/XnkkOZ9Uctj6Hl6Ue9xio679eZpw5+cqr2pwEGx
+	 hlwDaphWmd0Z4BbXx5+IE2uzmr2Bsp7Y7bocRC4U1m9Q1shxUjJkKiElvVRM7+mcX6Tb5
+	 EByFSyaKGqv1x8mVNv1GTKNJYcRo54R37cLc5kX7V7Ycc0zX2x6pmN2mp7CubAMcccA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=PaHPSbh8;
-	arc=none smtp.remote-ip=206.189.79.184
-Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 237FD606A31A;
-	Sat, 12 Dec 2026 16:21:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 237FD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VNZjetzL;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4F9B606A338
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 16:21:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4F9B606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=PaHPSbh8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VNZjetzL
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386c336eab8so1684653eec.0
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 08:21:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=+pL3D
-	FJNYiiGwpjcocpHzWuVJJX17NYvZRO8HKuobGE=; b=PaHPSbh85JbnRxsVfzMDL
-	76VVUfXxG+K5SkQWbIi/auaO1Dvhw/bt/MSaDQ4jidMY7lp2Z4s33U5/AXgxHyoD
-	7m0fwRjOjQpts1j9EE1ll2kAl4q/1HCo44DLy4kIMvcKbCuisbOKIa+Wnw1wtcuS
-	5fgbqgI633AUCeww2DQUhM=
-Received: from jbt.. (unknown [59.66.219.171])
-	by web1 (Coremail) with SMTP id yAQGZQAnnj6KdB1rz+tuAw--.5675S2;
-	Sun, 13 Dec 2026 00:21:35 +0800 (CST)
-From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	Andreas Larsson <andreas@gaisler.com>,
-	sparclinux@vger.kernel.org,
+        d=gmail.com; s=20260707; t=1797092519; x=1797697319; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=awYqWjVoC6ilNpkn4/njxcZYumHqD8dbr8ZOx9fNEeQ=;
+        b=VNZjetzLYDYCGpXsvN4e7ZefsiexXC9Lx1xFD9IX1eLTDlkcc4Q/jjvdlBCv/6He1V
+         SeOIt/VYBWa9Mxz89iriPwDATjVpX02N/Z/RSf+s4EuI5hVC2WbKyGBHDMvRk0QZztA6
+         vG9utj28PUWXtGtMIrmCBSsKkSO/czuZ3etIIBNmyIqWvThpnDtAcxhghb//aiLw72YL
+         xsBp4fLwSMKVDmFT/pRZCJdUNnmwwHRJmIMqXNE/vnNfkpUbpulptIAscCJkmMo0GAKZ
+         XHP38WtKIjohs/JNL/9U7uO8w1C5lgqB20XkmQL2sl/0lMrxvwnq4Mf6pbpIAj45lMq2
+         OHDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797092519; x=1797697319;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=awYqWjVoC6ilNpkn4/njxcZYumHqD8dbr8ZOx9fNEeQ=;
+        b=fvBtbSPAIp/2b7RO7iJeh9U0d5Fk/wAjqp8TtGc/+WVuWMV2oYcMHH0AOaPhTRuglQ
+         qzqy16/DQCg5REL9q3w86yDcfrtsT4kh9KVdNOyuE6WuNtDIqAZxsw7QuMLI4SopwUF7
+         IK7PIXj14jErLFcV1+SXbiBlSXh3gsLvsAyy5819XJjbuOf66PNCrpIR6OhYmyzKwFGz
+         Ti/lV38xog0sbCquk6wbVGukV1K8WKudipZTj6LkXE3Y7BH7pwAFgEmIoLoQsVsnLwtD
+         aT8NGi2h1v5caaClID3W/HIeTYmh4NekTi+znCqK4Pp25kjAz++joYfwxJQUQG/FqIUR
+         b7rg==
+X-Forwarded-Encrypted: i=1; AL+hErHauB4oeXOb/JYn3UFPvsWOWyGoh809VDQbt4Rl+M0JwGB9w/UC79Z9ZNhqP9qot5Y6wjCQqAfoX4/c5pc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHRv+qsxjiGfj496h5tz2yZv9U4NoiN3TEtMVBym0x8Q9Lbe5OP
+	4s99fJ84XFR2Kz94mmUcI3Mxcd1DruvIa8B3JzFa06Md1KMwIwNVdbZXDlR5CQRtlFc=
+X-Gm-Gg: AZFdTZdkgnajz5oe+L2kaa4K/MtQmEYbmRXcMyoarYShaWUy3UXUzoukSccutgOWRO3
+	JmSmKxf0senaVoqT7AnmSN7fJazCvWnAYEGBC2yJ5b/D4IDsHs3hzZvv77aePqQAYsBbK5O0nwz
+	WTC8R8tm77OZVYBk3hulllzY1L1VaJtJqF8/3h3NXMnG8ebN95nPcC2lpHuNZ8JWFHu6XkjiU+u
+	jmmFENCFR1B9y7c5ubMHeGNqsnHCVI04uCZ9VYu3+1BeeiKI8tfwg5Xpq0QjWrpaaM+jv72hUyi
+	R+5KnKbrbHQlimogiS/IA5vcxOQ6IFiClUWy6XXl5RSHBHAEBJ0WVK/up3SHLpFKWxTVoypLggw
+	rSbouVMVshW04ZUWCOP9kZg/lQTVR3yPSVleCEXjN5xy2IVv/EBs63EAgQ+Km0/1AyFuVHr99t+
+	BQFuMZvAnW8aWYfYjp3DghbDv3wdt8RNF5MDAUuk5HBKvj24u7202BEl2/uOGPtpzSU/2F0paKA
+	Ehkx0T86M5Noncv6YC5BORQa90EgMK8GYlUJiCD4+zLOB9X4urMSvfkQHaP9hNUYoU9blC+H114
+	3Ra1IIHQo570tw==
+X-Received: by 2002:a05:7301:2a02:b0:386:b8a7:a195 with SMTP id 5a478bee46e88-389f4ad3087mr2674787eec.2.1797092518524;
+        Sat, 12 Dec 2026 08:21:58 -0800 (PST)
+Received: from c ([216.23.126.182])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758ec66sm8355472eec.8.2026.12.12.08.21.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 08:21:58 -0800 (PST)
+From: Jiahou Chu <jiahouchu@gmail.com>
+To: Natalie Vock <nat@pixelcluster.dev>,
+	Arun Pravin <arunpravin.paneerselvam@amd.com>,
+	dri-devel@lists.freedesktop.org
+Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	Matthew Auld <matthew.auld@intel.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
 	linux-kernel@vger.kernel.org,
-	Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-Subject: [PATCH net] net: sunqe: fix TX_BUFFS_AVAIL() wraparound causing DMA buffer overwrite
-Date: Sun, 13 Dec 2026 00:21:29 +0800
-Message-ID: <20261212162129.788304-1-jbt24@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	Jiahou Chu <jiahouchu@gmail.com>
+Subject: [RFC PATCH] drm/ttm: defer evicting BOs with active bookkeeping fences
+Date: Sun, 13 Dec 2026 00:21:51 +0800
+Message-ID: <20261212162151.68233-1-jiahouchu@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,86 +105,194 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yAQGZQAnnj6KdB1rz+tuAw--.5675S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxWr17uF1kuw13Kw4rAFy8uFg_yoW5Aw13pa
-	yYqayFvws3XrWUKan7Jw48CFy3Zan7t3yUWF48t34Fvr1fJr1UuF17KrW3KFnrAr48Wa4Y
-	9r4jv398C3WDA37anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPK14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j
-	6r4UJwA2z4x0Y4vEx4A2jsIE14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
-	0_Gr1UM2kKe7AKxVWUXVWUAwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY
-	62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7V
-	C2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0
-	x7Aq67IIx4CEVc8vx2IErcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxV
-	WUtVW8ZwCY02Avz4vE14v_JwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8
-	JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1V
-	AFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4
-	A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU
-	0xZFpf9x0JUeyIUUUUUU=
-X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAQATDGsceZqxFgACsv
 
-In sunqe, the hardware TX descriptor ring has TX_RING_MAXSIZE (256)
-entries indexed modulo 256 via NEXT_TX(), while only TX_RING_SIZE (16)
-TX packet buffers (tx_buf[]) are allocated and indexed via
-entry & (TX_RING_SIZE - 1). In TX_BUFFS_AVAIL(), the wrapped branch
-(tx_old > tx_new) computes tx_old - tx_new - 1, which assumes
-TX_RING_MAXSIZE == TX_RING_SIZE and overestimates free buffers by 240.
+During blocking VRAM allocations, TTM walks the LRU list and evicts the
+first non-pinned candidate whose reservation lock can be acquired, even if
+that buffer object carries an unsignaled DMA_RESV_USAGE_BOOKKEEP fence.
 
-Once tx_new wraps past 255 with tx_old > tx_new (e.g., tx_old = 250,
-tx_new = 9 with 15 descriptors in flight), TX_BUFFS_AVAIL() returns
-240 instead of 0. qe_start_xmit() fails to stop the queue and unmask
-TX interrupts; subsequent packets alias entry & 15 and
-skb_copy_from_linear_data() races with QEC DMA on live tx_buf[] slots
-(TXD_OWN set), silently corrupting in-flight frames and potentially
-leaking later packet payload onto the wire under an earlier frame's
-destination (e.g., entry 10 overwrites tx_buf[10] while qe_txd[250]
-is still in flight). The queue is not stopped until 255 descriptors
-are in flight; reclaiming even one descriptor then causes
-qec_interrupt() to wake the still-full queue and qe_tx_timeout() to
-skip the qe_init() reset on a TX hang.
+For compute and user-mode queue workloads (such as AMDKFD processes on
+non-XNACK hardware), every mapped BO carries an active eviction fence
+while compute queues are running. Evicting even a single such BO triggers
+process-wide queue preemption and 100ms+ stalls, even when idle BOs with
+signaled fences remain further down the LRU list at the same cgroup
+protection tier.
 
-Fix the wrapped branch to subtract TX_RING_MAXSIZE and add
-(TX_RING_SIZE - 1), keeping signed arithmetic and preserving
-in_flight < TX_RING_SIZE across wraparound.
+Track active bookkeeping fences with orthogonal try_busy/hit_busy flags in
+struct ttm_bo_evict_walk so both ttm_bo_evict_alloc() and
+ttm_bo_evict_cgroup() prefer evicting idle BOs before falling back to busy
+BOs, while strictly preserving dmem.low protection boundaries:
 
-Found by a formal verification tool under development and confirmed by
-code inspection. Validated against unmodified sunqe.c/sunqe.h via an
-out-of-tree ARCH=um KUnit test with minimal SBus register shims
-reproducing the wraparound overwrite, premature queue wakeup, and
-skipped timeout reset. Built sunqe.o with W=1 for ARCH=sparc and
-ARCH=sparc64 (CONFIG_SUNQE=m) using GCC 13.3 without warnings; no
-physical SPARC SBus hardware is available for runtime testing.
+  1. Unprotected idle BOs       (try_low=false, try_busy=false)
+  2. Unprotected busy BOs       (try_low=false, try_busy=true)
+  3. dmem.low-protected idle    (try_low=true,  try_busy=false)
+  4. dmem.low-protected busy    (try_low=true,  try_busy=true)
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+Signed-off-by: Jiahou Chu <jiahouchu@gmail.com>
 ---
-Checked sibling drivers in drivers/net/ethernet/sun/ (sunbmac, sunhme,
-sungem, cassini): all wrap TX descriptor indices modulo their TX
-buffer/skb ring size, so none have this mismatch.
+ drivers/gpu/drm/ttm/ttm_bo.c | 82 ++++++++++++++++++++++++++++++++++--
+ 1 file changed, 78 insertions(+), 4 deletions(-)
 
-AI tools assisted in writing the local KUnit reproducer and
-polishing the English commit message; I verified the bug, the
-fix, and all test builds myself.
-
- drivers/net/ethernet/sun/sunqe.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/sun/sunqe.h b/drivers/net/ethernet/sun/sunqe.h
-index 300631e8ac..6e7e9dc5aa 100644
---- a/drivers/net/ethernet/sun/sunqe.h
-+++ b/drivers/net/ethernet/sun/sunqe.h
-@@ -299,7 +299,7 @@ struct qe_txd {
- #define TX_BUFFS_AVAIL(qp)                                    \
-         (((qp)->tx_old <= (qp)->tx_new) ?                     \
- 	  (qp)->tx_old + (TX_RING_SIZE - 1) - (qp)->tx_new :  \
--			    (qp)->tx_old - (qp)->tx_new - 1)
-+	  (qp)->tx_old + (TX_RING_SIZE - 1) - TX_RING_MAXSIZE - (qp)->tx_new)
+diff --git a/drivers/gpu/drm/ttm/ttm_bo.c b/drivers/gpu/drm/ttm/ttm_bo.c
+index 53c68e29e..e5387b2d5 100644
+--- a/drivers/gpu/drm/ttm/ttm_bo.c
++++ b/drivers/gpu/drm/ttm/ttm_bo.c
+@@ -618,6 +618,10 @@ struct ttm_bo_evict_walk {
+ 	bool try_low;
+ 	/** @hit_low: If we cannot evict a bo when @try_low is false (first pass) */
+ 	bool hit_low;
++	/** @try_busy: Whether we should attempt to evict BOs with active bookkeeping fences */
++	bool try_busy;
++	/** @hit_busy: If we skipped a busy BO when @try_busy is false */
++	bool hit_busy;
  
- struct qe_init_block {
- 	struct qe_rxd qe_rxd[RX_RING_MAXSIZE];
+ 	/** @alloc_state: State associated with the allocation attempt. */
+ 	struct ttm_bo_alloc_state *alloc_state;
+@@ -681,6 +685,17 @@ static s64 ttm_bo_evict_cb(struct ttm_lru_walk *walk, struct ttm_buffer_object *
+ 	if (bo->pin_count || !bo->bdev->funcs->eviction_valuable(bo, evict_walk->place))
+ 		return 0;
+ 
++	/*
++	 * Defer evicting BOs carrying active GPU/compute bookkeeping fences
++	 * (e.g. AMDKFD eviction fences or active user queues) until idle BOs
++	 * within the same cgroup protection tier have been exhausted.
++	 */
++	if (!bo->deleted && !evict_walk->try_busy &&
++	    !dma_resv_test_signaled(bo->base.resv, DMA_RESV_USAGE_BOOKKEEP)) {
++		evict_walk->hit_busy = true;
++		return 0;
++	}
++
+ 	if (bo->deleted) {
+ 		lret = ttm_bo_wait_ctx(bo, walk->arg.ctx);
+ 		if (!lret)
+@@ -745,6 +760,15 @@ static int ttm_bo_evict_alloc(struct ttm_device *bdev,
+ 	evict_walk.walk.arg.trylock_only = true;
+ 	lret = ttm_lru_walk_for_evict(&evict_walk.walk, bdev, man, 1);
+ 
++	/*
++	 * If unprotected idle BOs were insufficient, fall back to unprotected
++	 * BOs with active bookkeeping fences before crossing dmem.low.
++	 */
++	if (!lret && evict_walk.hit_busy) {
++		evict_walk.try_busy = true;
++		lret = ttm_lru_walk_for_evict(&evict_walk.walk, bdev, man, 1);
++	}
++
+ 	/* If we failed to find enough BOs to evict, but we skipped over
+ 	 * some BOs because they were covered by dmem low protection, retry
+ 	 * evicting these protected BOs too, except if we're told not to
+@@ -752,13 +776,22 @@ static int ttm_bo_evict_alloc(struct ttm_device *bdev,
+ 	 */
+ 	if (!lret && evict_walk.hit_low && state->may_try_low) {
+ 		evict_walk.try_low = true;
++		evict_walk.try_busy = false;
++		evict_walk.hit_busy = false;
+ 		lret = ttm_lru_walk_for_evict(&evict_walk.walk, bdev, man, 1);
++		if (!lret && evict_walk.hit_busy) {
++			evict_walk.try_busy = true;
++			lret = ttm_lru_walk_for_evict(&evict_walk.walk, bdev, man, 1);
++		}
+ 	}
+ 	if (lret || !ticket)
+ 		goto out;
+ 
+-	/* Reset low limit */
+-	evict_walk.try_low = evict_walk.hit_low = false;
++	/* Reset low and busy-fence pass state */
++	evict_walk.try_low = false;
++	evict_walk.hit_low = false;
++	evict_walk.try_busy = false;
++	evict_walk.hit_busy = false;
+ 	/* If ticket-locking, repeat while making progress. */
+ 	evict_walk.walk.arg.trylock_only = false;
+ 
+@@ -770,10 +803,17 @@ static int ttm_bo_evict_alloc(struct ttm_device *bdev,
+ 		lret = ttm_lru_walk_for_evict(&evict_walk.walk, bdev, man, 1);
+ 	} while (!lret && evict_walk.evicted);
+ 
++	if (!lret && evict_walk.hit_busy && !evict_walk.try_busy) {
++		evict_walk.try_busy = true;
++		goto retry;
++	}
++
+ 	/* We hit the low limit? Try once more */
+ 	if (!lret && evict_walk.hit_low && !evict_walk.try_low &&
+-			state->may_try_low) {
++	    state->may_try_low) {
+ 		evict_walk.try_low = true;
++		evict_walk.try_busy = false;
++		evict_walk.hit_busy = false;
+ 		goto retry;
+ 	}
+ out:
+@@ -825,9 +865,22 @@ s64 ttm_bo_evict_cgroup(struct ttm_device *bdev,
+ 	if (lret < 0 || lret >= target_bytes)
+ 		return lret;
+ 
++	if (evict_walk.hit_busy) {
++		evict_walk.try_busy = true;
++		pass = ttm_lru_walk_for_evict(&evict_walk.walk, bdev, man,
++					      target_bytes - lret);
++		if (pass < 0)
++			return pass;
++		lret += pass;
++		if (lret >= target_bytes)
++			return lret;
++	}
++
+ 	/* Second pass: also evict BOs at the low watermark. */
+ 	if (evict_walk.hit_low) {
+ 		evict_walk.try_low = true;
++		evict_walk.try_busy = false;
++		evict_walk.hit_busy = false;
+ 		pass = ttm_lru_walk_for_evict(&evict_walk.walk, bdev, man,
+ 					      target_bytes - lret);
+ 		if (pass < 0)
+@@ -835,10 +888,24 @@ s64 ttm_bo_evict_cgroup(struct ttm_device *bdev,
+ 		lret += pass;
+ 		if (lret >= target_bytes)
+ 			return lret;
++
++		if (evict_walk.hit_busy) {
++			evict_walk.try_busy = true;
++			pass = ttm_lru_walk_for_evict(&evict_walk.walk, bdev, man,
++						      target_bytes - lret);
++			if (pass < 0)
++				return pass;
++			lret += pass;
++			if (lret >= target_bytes)
++				return lret;
++		}
+ 	}
+ 
+ 	/* Full sleeping-lock pass for remaining target. */
+-	evict_walk.try_low = evict_walk.hit_low = false;
++	evict_walk.try_low = false;
++	evict_walk.hit_low = false;
++	evict_walk.try_busy = false;
++	evict_walk.hit_busy = false;
+ 	evict_walk.walk.arg.trylock_only = false;
+ 
+ retry:
+@@ -854,9 +921,16 @@ s64 ttm_bo_evict_cgroup(struct ttm_device *bdev,
+ 		lret += pass;
+ 	} while (lret < target_bytes && evict_walk.evicted);
+ 
++	if (lret < target_bytes && evict_walk.hit_busy && !evict_walk.try_busy) {
++		evict_walk.try_busy = true;
++		goto retry;
++	}
++
+ 	/* One more attempt if we hit the low limit during sleeping-lock pass. */
+ 	if (lret < target_bytes && evict_walk.hit_low && !evict_walk.try_low) {
+ 		evict_walk.try_low = true;
++		evict_walk.try_busy = false;
++		evict_walk.hit_busy = false;
+ 		goto retry;
+ 	}
+ 
+
+base-commit: a2ed11ba63f14b369c5d52b524e83a796338218f
 -- 
-2.43.0
+2.56.1
 
