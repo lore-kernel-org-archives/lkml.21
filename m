@@ -1,60 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797055709;
-	b=pqcMefxKWdi5ADaq6xUseWKKO3RiBhZmBFIbwxtNnoLguRb4BuviNskZvCppP6P+WE56
-	 D0ly+azJTyl82HkU9Pvd1n3uxiGmfg0KPh4bzmQl+Vm2c1Dm035MMxB1N/Q07GJIeW9MF
-	 bjcGJa0p8QQUdWCtBdx+XDepUlHjtyQIgB6H7WB+6ZHDcoYBnLD9i+WwIpr0doDPvJIjM
-	 2TI9Sk1L0tWD5Lx+WTopJYDybmYmcE4umz8NCD/rL/8SLPdjcgc2CFNCs1qJToKXzcq0b
-	 /XZ77Id7EiKf6JB3rGrDp0C0aEqp7txtDMPWWgc6E18gr9lkczkHylYCGf4Tej9W+7w==
+	t=1797055705;
+	b=EyYsXssqXe9941/lXdASwtBZvF64nJbVgbk6BPVv3IjCGyphfdXQJW04Vz39F9ubYIDU
+	 WmUiQtNKakOT2UvYi9ug0tYK6CuqwCcmCPylqlOaM3wbw3etn1RsMixcqv4XtFBH6vqZV
+	 MATdXUimNyMReL2AxbyGb+8SfXsH68g+N/jDVS+YKAZTu1DBeatccazifD5OlG/1GTdV+
+	 5ESyn6F2P/J1G5Ve/IwS32EnVbn4RMSVLoBHl4pkjHhrZ9bNK4GaSi71dst21gflh0wKm
+	 NqNPd24/vSoKYW57fKA8UvS7pnfCwwgg33aoC+VErv8YupTZGNa+bexUOn1TxJl/sJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797055709;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=yrsX0UxUJ8GcI8azTKEQE0uh4nA9tcVEXsfSnvI+V6A=;
-	b=RPpScAw12lGcMQOwOVvQdWJUdFO+T7eb3ujT/E3jY3LkXkuf6pC5WRMB2r2UY2d4h94e
-	 qmO6ynH7zS5GRuXKQkjsDKCQt4dRP6xDWGR0lxFBJENd8EaEOfAYnLKYsn7INVTlvz04g
-	 ajw5vSUJ4P+hHLlYDVYNujgWYcTufMmrPzc/KxQdjTneAE8loNQPBOwTkaQCrxyY9B7rx
-	 AaUTsltlInQg8/c01NpU7UmnJnZQcbYvLnIyFUy2PpsMb9mr804O02yteT8miFMSBzyUR
-	 RY2FPjLKNpPzGYrncg7gbNQ6cpIQfBfCmIzVkF3zaKp6LCovtapihnUe20wsqcAA13w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797055705;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=DU6TL086cGmxFY8X/zRNJzJINI8Vvv0Qx9nQeJ84OVA=;
+	b=FFHCOYAzPQXCDQRHY1qNhIOfwEQwH8Cv17AU/w0MZmpid/aRh/WSGbpSGlqflEe5ER8i
+	 y3PN++wiihtBc04neXIgd26Mkl8Qz6+sv6NxF+99D//mcY+vByP7c841yBnNeFXcOsNpD
+	 idJicgiletxGWQ6/ZkEsWKgzRuqbd9oITl4jvcW4/Ei9foAmSFE7+kTV+HT4FV8RuMoW3
+	 56dRyI0RhgpFtRMIpZkS/ILUkY9nsgnAnVlqj1japuagrpnF0wlqE2SJERfrySElFYPVW
+	 2gpc9oQS/k0wNUF8xll4f+YnuLmJPSCcZ0FcaiBJUVmz8Bhfme4QPDaRGVKamddtoLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=qxn5el6uznhkzej2zx4vjxrfqq.protonmail2 header.b=AEOMkXSV;
-	arc=none smtp.remote-ip=79.135.106.118
-Received: from mail-106118.protonmail.ch (mail-106118.protonmail.ch [79.135.106.118])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ly+fFu0I;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9198606A31D;
-	Sat, 12 Dec 2026 06:08:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9198606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C836606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 06:08:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C836606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=qxn5el6uznhkzej2zx4vjxrfqq.protonmail2 header.b=AEOMkXSV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=qxn5el6uznhkzej2zx4vjxrfqq.protonmail2; t=1797055706;
-	x=1797314906; bh=yrsX0UxUJ8GcI8azTKEQE0uh4nA9tcVEXsfSnvI+V6A=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=AEOMkXSVcdl8gGMYOtdOYRRdHQYub1yi70HhQgXQeO/6GCYLhwLfJpYInYuRQYFuH
-	 4Ml/piJb3MMRdn4cWvZ2y4VXh4HwGfGqheVIO0LmxvMcnLbTdhlXnnjY93V58Y95NR
-	 gAQK0pE4jhGrE2hZSX285kMFBUNRjrPYYgO5jz1/B0TZf3DDuccGHFc1daS0uQini0
-	 lKWq5h1yGF8VY57fs3Df/bf+g20T0dMw6WTXHumY8yv3FqNGaVMb0oB0cOjZZ/cTMr
-	 QseTprO12TkVfPkQqwHsBqWWXBjt8EW45A9JUJFC91pDZbFIfk/9LgHCNKzIwkMc4H
-	 hYtxmM7cU4pmg==
-Date: Sat, 12 Dec 2026 06:08:19 +0000
-To: linux-bluetooth@vger.kernel.org
-From: Kyle Pepper <cochcoder@proton.me>
-Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Andrea Mastellone <artu72@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v7 2/2] Bluetooth: Prefer a temporary interval in peer LE updates
-Message-ID: <20261212060727.195676-3-cochcoder@proton.me>
-In-Reply-To: <20261212060727.195676-1-cochcoder@proton.me>
-References: <20261210215230.929887-1-cochcoder@proton.me> <20261212060727.195676-1-cochcoder@proton.me>
-Feedback-ID: 97716137:user:proton
-X-Pm-Message-ID: 6733589fd3cd27ee7b2b9c996f14ec9695ad308c
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ly+fFu0I
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-3874cf36e63so2441062eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 22:08:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797055704; x=1797660504; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DU6TL086cGmxFY8X/zRNJzJINI8Vvv0Qx9nQeJ84OVA=;
+        b=ly+fFu0IGMQ7TxUKKLFba/Miz4A0xVoXpBNaQ9ZLBpcaFnntgiFAqVtcGUq3m/uvjE
+         sjSAoaMyZKkZdK35jNEx+CuxRtk08XhOHPVgut+o+Nw8kXQR7k71ywWPx3draI9ntYcG
+         8V/gcpJXB+tJj/f0P90/CZGBiJoVRjlGlMCNxbTgBInPafsuVJLFAfjk7YMIf1rn9gGH
+         HDJayFuYTwcF7m94RJMpPqj5T5hWflwW4XFcuu5cn8LpVhnY5vC4s7v25+H5W76QcMuj
+         wHSKK7Oa1OSjt5EUnIiH7ieTEndZxlaD0fJCx1xteDGEERH8NwTYHt8+7DCJn104mqzf
+         LWGA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797055704; x=1797660504;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DU6TL086cGmxFY8X/zRNJzJINI8Vvv0Qx9nQeJ84OVA=;
+        b=H+H+ZvU09ftfMCRjckm5PaT6v7y32PZMusI0ZAcyDmJPOPdny8/bpoCwICP/OHc/u8
+         D7xr56mu6xFDHT4VPLN/SlZzrrc8Xg8lmSC6nUABU2WP6hjvGy7YwxElJonCHAYyDm0g
+         otrfQNgsJDuRmHcJVCuQ/+M3n6slfi78obH7ywP+xJqJw5CrEX/99DY4l03OTj05xt1w
+         DDf+/En8XYrDmz7n7ERJPgl6dkatAxWbZOgFz1zZFhRLz32+ARIVE81amVhf2pNoZfEU
+         CCKvqXw0RQ0wF2a7ptsdJUItSPuLmLluJeoJtCIsnOx/+Fie/i49EPrnqIL4n5FRn2KB
+         0CLQ==
+X-Forwarded-Encrypted: i=1; AL+hErHBw6j8zPxN/5zHyIrMcnyYuHh10mv3qBD/UOtEmv3/OES4HRogRkVu94ysVojmDJNRhYknKNp8O5jhkTs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEA7Qjbie6Y/idjdCenbqUSWvFzhCJHOc20cL7SVB/vQb06diX/
+	ISF25Jcjdzrz7LGNIRyeys4BN8i/1WnhL5IdYmwt9ibt0ORd7elF80Qo
+X-Gm-Gg: AZFdTZe6slyiFmOu7d8aoKWIf/eR8WQRUGX2kyNG+nGpCuMSmpL6mgRODYPn/jDFqOf
+	Amz7jLsQ/PGVvxMa1+tWamEiw4YMA6qcSG/IEx4sko9XEyh0xVmIbjfkvJLux1WOgNEp/81WuUv
+	7pwSbCcpZ/+i6+8C0BOQAnb6AoS38rM9a9lxiBYkBF3zrB3mfAUnEsjv7WX6udYuPpHJidNWE4n
+	66WMGW0IZQ46rErqZT/JAv3KuHSHxOy/Gh1Jb0B4L45KIOPJRytZl4tRPKZmCDKIsOBSLxTgAsi
+	DFJZsAblT3QUwYm+sWEHQGidhc1yGqhRMCvsVkFJDXiW+8OFShdPKx1/5h6D18L3i47/Oe0+9Qm
+	rEvvdWqZIWIdWnDYG4ft9w18UWC9qlu582UVKyBKFRomy0vqbbc/R5XN7LwN3u3Jm3wA03SrvT+
+	jYzMn+W8G9taPF8q/ZKZjy3xhIxF0J0Cod8KeN7VaAM9zPdQfoqTipDjCWkVLNn6vY3hB5wcUDW
+	AEfOvD9RljvQFYUe6KCJxuaTv/WFAB/bdib0BOWW52a8irb5rSbKrTVTFcf34f+EVXEuD8gBES8
+	4b5YEp9t9ewSgzLhvi0Q7llWDfUWiymKZGDPfksYaWAlfymefEdgx3D3D8FeMFNpoUp74DTRdv6
+	Islmzs142++NmneKuGXzI
+X-Received: by 2002:a05:7301:6787:b0:389:b843:d67d with SMTP id 5a478bee46e88-389fc804e23mr38692eec.4.1797055704098;
+        Fri, 11 Dec 2026 22:08:24 -0800 (PST)
+Received: from localhost.localdomain ([96.44.128.241])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622146e01sm3057432c88.9.2026.12.11.22.08.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 22:08:23 -0800 (PST)
+From: Weihong Guan <weihong.guan@gmail.com>
+To: Detlev Casanova <detlev.casanova@collabora.com>
+Cc: Weihong Guan <weihong.guan@gmail.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	=?utf-8?q?Sven_P=C3=BCschel?= <s.pueschel@pengutronix.de>,
+	kernel@collabora.com,
+	Lukas Splavec <lukas.splavec@puresig.cz>,
+	Arun Iyengar <aiyengar1990@gmail.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/6] media: rkvdec: Enable multi-core support
+Date: Sat, 12 Dec 2026 06:08:15 +0000
+Message-ID: <20261212060818.1750336-1-weihong.guan@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261211-rkvdec-multicore-v3-0-4046795546a1@collabora.com>
+References: <20261211-rkvdec-multicore-v3-0-4046795546a1@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,250 +112,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Andrea Mastellone observed that an AX210 returned a keyboard link to
-22.5 ms after the keyboard requested 20=E2=80=9325 ms. That choice disrupte=
-d
-two ASHA streams on 20 ms links, even with CE length hints. Selecting
-20 ms for the keyboard would have satisfied the peer's request.
+Hi Detlev,
 
-Add Set LE Interval Preference (0x005e) for one connected central LE
-link. The payload is an MGMT address followed by a little-endian
-interval in 1.25 ms units and a little-endian lifetime in seconds.
-Command Complete echoes the address. Writing zero for both values
-clears the preference. Disconnect and expiry also end its effect.
+I ran the series on an RK3588 laptop (YourLand CodeBook, VDPU381, both
+vdec nodes enabled in the DT), decoding H.264 and HEVC with FFmpeg's
+v4l2request hwaccel (Jonas's PR #20847 plus three fixes of mine [1]),
+and HEVC with GStreamer 1.28.9.
 
-Apply the preference to accepted L2CAP and Link Layer peer updates if
-it is inside the requested range. Narrow only the HCI command's
-interval bounds. Preserve the peer's original bounds in stored
-connection parameters and MGMT events. Userspace chooses the link and
-interval. Setting a preference does not update the link immediately.
+Base: it doesn't apply on media-committers next (fe39b5f05004): 1/6
+fails in rkvdec_device_run(), which there calls
+rkvdec_job_finish(rkvdec, ...) since 7b9b0b62d7ca ("media: rkvdec:
+Handle interrupts without a current context"). That commit's
+rkvdec_job_finish() takes the context from v4l2_m2m_get_curr_priv(),
+which Sven's 07/17 documents as incompatible with parallel jobs, so the
+rebase looks like more than a context fix (from reading the code, not
+tested). The base-commit (8d7fe9885c62) and the 007722b8211f in the
+changelog aren't in media-committers as far as I can see, so I tested
+on plain v7.4-rc6, with 06/17 and 07/17 of Sven's RGA multi-core v2
+(the two v4l2-mem2mem patches) underneath; his RGA patches don't apply
+there from 04/17 on and weren't included. Built as modules:
+v4l2-mem2mem and all its users.
 
-Codex drafted the implementation, source fixtures and changelog from
-the report of the keyboard renegotiation and coexistence results.
+- Both cores probe ("Registered core 0", "Registered core 1", both bound
+  to the rkvdec master); userspace sees one video device.
+- Conformance: the same counts and the same failing streams as on
+  v7.4-rc6 without the series: JCT-VC-HEVC_V1 142/147 and JVT-AVC_V1
+  130/135 with FFmpeg, HEVC 146/147 with GStreamer, one stream at a
+  time. FFmpeg's HEVC run with four streams in parallel (fluster -j4)
+  also gives 142, with 4607 interrupts on core 0 and 4579 on core 1
+  (stock: 9186 on core 0, none on core 1). No timeouts, no kernel
+  warnings.
+- Throughput: N decodes at once of one of Jellyfin's HEVC 8-bit test
+  clips ("4K HEVC 8bit 40M", "1080p HEVC 8bit 10M"; 60 fps, 1797 frames
+  each), zero copy (-hwaccel_output_format drm_prime -f null). Total
+  fps = N x 1797 frames / wall time, startup included:
 
-AI assistance: gpt-6.2-sol
+                         N=1     2     3     4     6
+  4K,    v7.4-rc6        200   199   202   204   206
+  4K,    with series     196   360   361   362   361
+  1080p, v7.4-rc6        770   775   777   781   780
+  1080p, with series     765  1408  1429  1425  1421
 
-Signed-off-by: Kyle Pepper <cochcoder@proton.me>
----
- include/net/bluetooth/hci_core.h |  5 ++++
- include/net/bluetooth/mgmt.h     |  8 +++++++
- net/bluetooth/hci_conn.c         | 31 +++++++++++++++++++++---
- net/bluetooth/hci_event.c        |  7 +++---
- net/bluetooth/mgmt.c             | 41 ++++++++++++++++++++++++++++++++
- 5 files changed, 86 insertions(+), 6 deletions(-)
+  Every decode reached 1797 frames with no FFmpeg errors and no kernel
+  messages (output not checksummed). A single stream runs on one core
+  within 2% of the old speed, as the cover letter says; from two
+  streams on it's about 1.8 times stock.
 
-diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_c=
-ore.h
-index b8156b3..c89b4a1 100644
---- a/include/net/bluetooth/hci_core.h
-+++ b/include/net/bluetooth/hci_core.h
-@@ -786,6 +786,8 @@ struct hci_conn {
- =09__u16=09=09le_conn_min_interval;
- =09__u16=09=09le_conn_max_interval;
- =09__u16=09=09le_conn_interval;
-+=09__u16=09=09le_conn_interval_pref;
-+=09ktime_t=09=09le_conn_interval_pref_until;
- =09__u16=09=09le_conn_latency;
- =09__u16=09=09le_supv_timeout;
- =09__u16=09=09le_rate_interval;
-@@ -1954,6 +1956,9 @@ int hci_bdaddr_list_del_with_irk(struct list_head *li=
-st, bdaddr_t *bdaddr,
- =09=09=09=09 u8 type);
- void hci_bdaddr_list_clear(struct list_head *list);
-=20
-+void hci_conn_set_interval_pref(struct hci_conn *conn, u16 interval, u16 s=
-econds);
-+u16 hci_conn_interval_pref(struct hci_conn *conn, u16 min, u16 max);
-+
- struct hci_ce_len hci_conn_get_ce_len(struct hci_conn *conn);
- int hci_ce_len_set(struct hci_dev *hdev, bdaddr_t *addr, u8 addr_type,
- =09=09   struct hci_ce_len len);
-diff --git a/include/net/bluetooth/mgmt.h b/include/net/bluetooth/mgmt.h
-index 7552f89..651bf46 100644
---- a/include/net/bluetooth/mgmt.h
-+++ b/include/net/bluetooth/mgmt.h
-@@ -924,6 +924,14 @@ struct mgmt_rp_load_conn_event_len {
- =09struct mgmt_addr_info addr;
- } __packed;
-=20
-+#define MGMT_OP_SET_LE_INTERVAL_PREF=090x005E
-+struct mgmt_cp_set_le_interval_pref {
-+=09struct mgmt_addr_info addr;
-+=09__le16 interval;
-+=09__le16 seconds;
-+} __packed;
-+#define MGMT_SET_LE_INTERVAL_PREF_SIZE=0911
-+
- #define MGMT_EV_CMD_COMPLETE=09=090x0001
- struct mgmt_ev_cmd_complete {
- =09__le16=09opcode;
-diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
-index d2817a6..2d4322e 100644
---- a/net/bluetooth/hci_conn.c
-+++ b/net/bluetooth/hci_conn.c
-@@ -23,6 +23,7 @@
- /* Bluetooth HCI connection handling. */
-=20
- #include <linux/export.h>
-+#include <linux/timekeeping.h>
- #include <linux/debugfs.h>
- #include <linux/errqueue.h>
-=20
-@@ -509,6 +510,28 @@ struct le_conn_update_data {
- =09u16=09to_multiplier;
- };
-=20
-+void hci_conn_set_interval_pref(struct hci_conn *conn, u16 interval, u16 s=
-econds)
-+{
-+=09lockdep_assert_held(&conn->hdev->lock);
-+
-+=09conn->le_conn_interval_pref =3D interval;
-+=09conn->le_conn_interval_pref_until =3D
-+=09=09ktime_add_ms(ktime_get_boottime(), (u64)seconds * MSEC_PER_SEC);
-+}
-+
-+u16 hci_conn_interval_pref(struct hci_conn *conn, u16 min, u16 max)
-+{
-+=09u16 interval =3D conn->le_conn_interval_pref;
-+
-+=09lockdep_assert_held(&conn->hdev->lock);
-+
-+=09if (interval && interval >=3D min && interval <=3D max &&
-+=09    ktime_before(ktime_get_boottime(), conn->le_conn_interval_pref_unti=
-l))
-+=09=09return interval;
-+
-+=09return 0;
-+}
-+
- static int le_conn_update_sync(struct hci_dev *hdev, void *data)
- {
- =09struct le_conn_update_data *d =3D data;
-@@ -516,7 +539,7 @@ static int le_conn_update_sync(struct hci_dev *hdev, vo=
-id *data)
- =09struct hci_conn_params *params;
- =09struct hci_cp_le_conn_update cp;
- =09struct hci_ce_len ce_len;
--=09u16 timeout;
-+=09u16 preferred, timeout;
- =09u8 store_hint;
- =09int err;
-=20
-@@ -532,9 +555,11 @@ static int le_conn_update_sync(struct hci_dev *hdev, v=
-oid *data)
- =09}
-=20
- =09memset(&cp, 0, sizeof(cp));
-+=09/* Keep the peer's original bounds for storage and MGMT reporting. */
-+=09preferred =3D hci_conn_interval_pref(conn, d->min, d->max);
- =09cp.handle=09=09=3D cpu_to_le16(conn->handle);
--=09cp.conn_interval_min=09=3D cpu_to_le16(d->min);
--=09cp.conn_interval_max=09=3D cpu_to_le16(d->max);
-+=09cp.conn_interval_min=09=3D cpu_to_le16(preferred ?: d->min);
-+=09cp.conn_interval_max=09=3D cpu_to_le16(preferred ?: d->max);
- =09cp.conn_latency=09=09=3D cpu_to_le16(d->latency);
- =09cp.supervision_timeout=09=3D cpu_to_le16(d->to_multiplier);
- =09ce_len =3D hci_conn_get_ce_len(conn);
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index 6bccf8b..8a0094e 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -7616,7 +7616,7 @@ static void hci_le_remote_conn_param_req_evt(struct h=
-ci_dev *hdev, void *data,
- =09struct hci_cp_le_conn_param_req_reply cp;
- =09struct hci_ce_len ce_len;
- =09struct hci_conn *hcon;
--=09u16 handle, min, max, latency, timeout;
-+=09u16 handle, min, max, latency, timeout, preferred =3D 0;
-=20
- =09bt_dev_dbg(hdev, "handle 0x%4.4x", __le16_to_cpu(ev->handle));
-=20
-@@ -7665,11 +7665,12 @@ static void hci_le_remote_conn_param_req_evt(struct=
- hci_dev *hdev, void *data,
-=20
- =09=09mgmt_new_conn_param(hdev, &hcon->dst, hcon->dst_type,
- =09=09=09=09    store_hint, min, max, latency, timeout);
-+=09=09preferred =3D hci_conn_interval_pref(hcon, min, max);
- =09}
-=20
- =09cp.handle =3D ev->handle;
--=09cp.interval_min =3D ev->interval_min;
--=09cp.interval_max =3D ev->interval_max;
-+=09cp.interval_min =3D cpu_to_le16(preferred ?: min);
-+=09cp.interval_max =3D cpu_to_le16(preferred ?: max);
- =09cp.latency =3D ev->latency;
- =09cp.timeout =3D ev->timeout;
- =09ce_len =3D hci_conn_get_ce_len(hcon);
-diff --git a/net/bluetooth/mgmt.c b/net/bluetooth/mgmt.c
-index 3e87494..1f66439 100644
---- a/net/bluetooth/mgmt.c
-+++ b/net/bluetooth/mgmt.c
-@@ -131,6 +131,7 @@ static const u16 mgmt_commands[] =3D {
- =09MGMT_OP_MESH_SEND_CANCEL,
- =09MGMT_OP_HCI_CMD_SYNC,
- =09MGMT_OP_LOAD_CONN_EVENT_LEN,
-+=09MGMT_OP_SET_LE_INTERVAL_PREF,
- };
-=20
- static const u16 mgmt_events[] =3D {
-@@ -8627,6 +8628,45 @@ complete:
- =09=09=09=09 status, &rp, sizeof(rp));
- }
-=20
-+static int set_le_interval_pref(struct sock *sk, struct hci_dev *hdev,
-+=09=09=09=09void *data, u16 len)
-+{
-+=09struct mgmt_cp_set_le_interval_pref *cp =3D data;
-+=09u16 interval =3D le16_to_cpu(cp->interval);
-+=09u16 seconds =3D le16_to_cpu(cp->seconds);
-+=09u8 status =3D MGMT_STATUS_INVALID_PARAMS;
-+=09struct hci_conn *conn;
-+
-+=09if (!lmp_le_capable(hdev)) {
-+=09=09status =3D MGMT_STATUS_NOT_SUPPORTED;
-+=09=09goto complete;
-+=09}
-+
-+=09if (cp->addr.type !=3D BDADDR_LE_PUBLIC && cp->addr.type !=3D BDADDR_LE=
-_RANDOM)
-+=09=09goto complete;
-+
-+=09if ((interval && (interval < 6 || interval > 3200 || !seconds)) ||
-+=09    (!interval && seconds) || !bacmp(&cp->addr.bdaddr, BDADDR_ANY))
-+=09=09goto complete;
-+
-+=09hci_dev_lock(hdev);
-+=09conn =3D hci_conn_hash_lookup_le(hdev, &cp->addr.bdaddr,
-+=09=09=09=09       le_addr_type(cp->addr.type));
-+=09if (!conn || conn->state !=3D BT_CONNECTED) {
-+=09=09status =3D MGMT_STATUS_NOT_CONNECTED;
-+=09} else if (conn->role !=3D HCI_ROLE_MASTER) {
-+=09=09status =3D MGMT_STATUS_NOT_SUPPORTED;
-+=09} else {
-+=09=09hci_conn_set_interval_pref(conn, interval, seconds);
-+=09=09status =3D MGMT_STATUS_SUCCESS;
-+=09}
-+=09hci_dev_unlock(hdev);
-+
-+complete:
-+=09return mgmt_cmd_complete(sk, hdev->id, MGMT_OP_SET_LE_INTERVAL_PREF,
-+=09=09=09=09 status, &cp->addr, sizeof(cp->addr));
-+}
-+
- static int set_external_config(struct sock *sk, struct hci_dev *hdev,
- =09=09=09       void *data, u16 len)
- {
-@@ -10096,6 +10136,7 @@ static const struct hci_mgmt_handler mgmt_handlers[=
-] =3D {
- =09{ load_conn_subrate,       MGMT_LOAD_CONN_SUBRATE_SIZE,
- =09=09=09=09=09=09HCI_MGMT_VAR_LEN },
- =09{ load_conn_event_len,     MGMT_LOAD_CONN_EVENT_LEN_SIZE },
-+=09{ set_le_interval_pref,    MGMT_SET_LE_INTERVAL_PREF_SIZE },
- };
-=20
- void mgmt_index_added(struct hci_dev *hdev)
+Not tested: RK3576 (VDPU383), RK3399, VP9.
 
+Tested-by: Weihong Guan <weihong.guan@gmail.com> # RK3588, H.264 + HEVC
+
+[1] https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/20847#issuecomment-106727
+
+Thanks,
+Weihong
