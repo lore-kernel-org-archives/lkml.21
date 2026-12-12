@@ -1,57 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797099352;
-	b=aCXep7eVAE85o6Gp5syeQZcezSesklriACe+YGjKLniaxEE0tDKFKEhttkfzUnOEU6KK
-	 +3YTdBX/mJl4gfKx6OiQj0mzZ6JmG32v9qqMbtUiLUhKKURNdtpKVJuu74Db14GOzpdwA
-	 hwwbug8xOxz+8OTooieUxZ+QXW5ZMk/y157fXfjqw7gndL/sJoFjpyFn0Jyj0k50tcbpX
-	 FWjWurIOuM9Xs3GvvEtfFsY9Hy4XDYoNJVQzLIzcJEtbdonIFSx/zlB0Q925a1u0t5o0p
-	 4mc44VNmhtUF7zI8odVXoi6GRNRyN4J1H4LALjL0xy6WNVVcEWMA874gyrL7x7AW10w==
+	t=1797099394;
+	b=CeSP1Yf814z8vuzxDTpxrb0S1Xi3oIZ2GPkFyVj8KWi/Jtprbth8Sy7RzQjeKknwPHdS
+	 RaUS3gJN5y3Awgw494v+U1bNHMqgAK45nzVJ11LA3f2aO6arqO1AtmFnsz23D+q7muYfH
+	 F2sTPqwsG0NEUXt3WxeGPBrEKg9JGNWHFNosAzOvRgblfMCInUNu6tmi6ATosQm2kdDM4
+	 552vKM4cSyiyoiBzco2jImsIqaHxE4yTqM+3Q60mRDy+A7t2glV/UaFenhR+xG9ZDDyQy
+	 vRziZFvijaUd2eSwBYnWPCcIMnPNAu5WTd4jy/AIl9VJOfjda9oaC/fuvw23VxMHQZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797099352;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=p1G8bYLmff+PBVCUFj0q4JArIJT9Y3+Kz0BQwbB6m+I=;
-	b=zaxrakMjV9fycm350lBGbpJWNbVHy8QoOQ+NdKLRSaZqrPaz3xwQ2T2GDoP7qLpe7ybW
-	 aK1EcPMfj7TgsXjDQCzQzr4zYJc20LObdeM8Cu8hSWP4HkG5mOssHSYfN14XAlc89Lii2
-	 phIUMBBrAZBjO0wSs0PAeG/VtA0CdaVOAORbjBgHoFwme5XkaSBEuhf3VQa53Jh/boDHT
-	 2y7TBaUgBi9yn9Ar+1TQF5O0NMi5LEgQPdNCtymz2QkoHrJBd0/RIF48NAJZX2XCUCiS8
-	 OEIqgK5WJIrJAeMTDpM4UPKuI/vbpMNgwlMoRYYNnksGO1oJMLG4N+pV2Cm5xXlhZFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797099394;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=pyCoWY3SripcPHMib6JRjmjn/WEK2amNVDEgiyeDq7k=;
+	b=Wvgko+y+3PrZmEsuWEZq+RX0V1ezyEdEh83VGZbZfVL+5L/PFBP8F2KXUHmjJzl8fhIV
+	 /hyxj3cH2lh3KiqjaqN4jDiQ3IRlmGTl1qJ+ll7L+BHRjRnH9YNbeD4HlY9hYLiIAvqGV
+	 1tUcvMWMTOqdGGwLLHi0ki/Erf+wj3IImr1XHftBt+nJOqAcm9uDislif/+ufwvoZLNZK
+	 RQBaYhIhp4B+CPe3gfA5hlDeKCEB7LaeBKTWix8i4IjIEwlOq9CeIv7F2soEp0EsYUItT
+	 t1z64T7DavBrNeLgBiFWFS1+Tg6Xdj4hTeqnbIgw/K4ZG7ioeCh1G12r41ijrydELHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a7snv.com;
-	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=ELBSOYKm;
-	arc=none smtp.remote-ip=109.224.244.20
-Received: from mail-24420.protonmail.ch (mail-24420.protonmail.ch [109.224.244.20])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=O41iuMMY;
+	arc=none smtp.remote-ip=35.89.44.33
+Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E90C9606A31A;
-	Sat, 12 Dec 2026 18:15:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E90C9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D9D606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 18:16:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89D9D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=ELBSOYKm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1797099348; x=1797358548;
-	bh=p1G8bYLmff+PBVCUFj0q4JArIJT9Y3+Kz0BQwbB6m+I=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=ELBSOYKmIEDYcLGHwZ7JEWXpCQqowyBUGbu83gc2eGwfIVIJwS+AAyRvvf1N/iw/J
-	 6X0KwS0Jp63L9zr09kUIrv47k30JpCkRZmZqP6PGFWep1aLSAyhwMKsjmsX638qfgl
-	 BSg3v2K8PI5epVGSu71GIr7BRXDkDEYaxqQFXWLNaxgOnWxIz+P+mEDvijYNAMQdVg
-	 KyrQ2Ny6W/FpAEHTdZWbZL9dwbInSFACb+K3udO79ftKA7LK6YXeRc0LOl6yP2OYhm
-	 /LrlvfkpnDkqdGUSrve6OqLgreLg5+hylMUfqceNXqR/CWWAin5ZJdcjhf3qwYqAg1
-	 v95pPlkPkxHpg==
-Date: Sat, 12 Dec 2026 18:15:38 +0000
-To: "D. Wythe" <alibuda@linux.alibaba.com>, Dust Li <dust.li@linux.alibaba.com>, Sidraya Jayagond <sidraya@linux.ibm.com>, Mahanta Jambigi <mjambigi@linux.ibm.com>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
-From: Yun Wang <arsenova@a7snv.com>
-Cc: Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>, Simon Horman <horms@kernel.org>, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, furina.see.fun@gmail.com
-Subject: [PATCH net] net/smc: reject CLC ACCEPT with version greater than SMC_V2
-Message-ID: <20261212181528.2778191-1-arsenova@a7snv.com>
-Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: 820cf233f6b4be14187c6f11496df9e73cce412c
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=O41iuMMY
+Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
+	by cmsmtp with ESMTPS
+	id cQCcxxcbDAR1icRe5xDsR7; Sat, 12 Dec 2026 18:16:33 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id cRe4xaeSHYsqScRe4xBsfE; Sat, 12 Dec 2026 18:16:32 +0000
+X-Authority-Analysis: v=2.4 cv=PIAP+eqC c=1 sm=1 tr=0 ts=6b1d8f80
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=wcMQMrKKAAAA:8
+ a=_jlGtV7tAAAA:8 a=RxmT2v4-Q7kXlxXSbQoA:9 a=QEXdDO2ut3YA:10
+ a=ruBZECXodCprBXHM8TkG:22 a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=pyCoWY3SripcPHMib6JRjmjn/WEK2amNVDEgiyeDq7k=; b=O41iuMMYsdL+
+	p3af6Y7X3lZwiNJV1AfjUEHTwTA14YfEMqZxmuzypuzDBZ2/LMGq2jqQ/NW1Fpzon0Esd0+Q94gcz
+	tNhpzM4EBe29WUBjd9zSLDwde/SurnKfA9uBn2xiJsIDdUvpcgPtFO5NjLgNNgHQ9lh2P8LhvwoU5
+	1SAqo7ajNEyj9l74Kh3FFN1BHW7H7qEcRwKMN52qIReCvFMv4rpMDyouMDDtuhX2vsKDSNfBlugAb
+	eECTHdqWO4C04VjpEA+NsWo2gQYnV5vAs/ckXj7aLPQdQO08oVdpBNIs8gmeWXXYvMiVU84ByYwQM
+	8yhHQAUlfl88ll1964N5gQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:50572)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xcRe4-00000001f73-141O;
+	Sat, 12 Dec 2026 23:46:32 +0530
+Message-ID: <6b7724cf-c30a-4c65-8478-78118da5a2fc@roeck-us.net>
+Date: Sat, 12 Dec 2026 10:16:31 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,107 +76,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 4/4] hwmon: honor-fmi: add DRA-XX fan support
+To: Denis Yakovlev <denis@mfthesun.ru>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
+ =?UTF-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>,
+ Fuwei Xie <12313607@mail.sustech.edu.cn>,
+ Nikita Dubrovskih <testname142@gmail.com>,
+ platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Denis Yakovlev <mfthesun@vivaldi.net>
+References: <20261212170447.339840-1-denis@mfthesun.ru>
+ <20261212170447.339840-5-denis@mfthesun.ru>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <20261212170447.339840-5-denis@mfthesun.ru>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xcRe4-00000001f73-141O
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:50572
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 18
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfGtpXBfYN/S/5r6CnO4z7JL6QsF/xowVHargm3hi6kaXyXx2SL/WTpz/WU5xEk7DH6X9el17+43gjHRD+9HlxCJuRF1QlG/d5QUMlx6tH1GF4jlVX0JK
+ hO2yTfZnTEIDt4K1fTX4a8fiZTUx/Kir5CVhQyZn5oADL4xbAMva+8MVQSeg/zsFIGYZDFUWJka1dctfGARgXsKdjfJoCfXMERIQFV4OERUjT0s0hJHDPMue
 
-A malicious or misbehaving peer can send a CLC ACCEPT with
-hdr.version > SMC_V2 (3..15) and typev1 =3D=3D SMC_TYPE_D. Because
-smc_clc_wait_msg() only rejects version < SMC_V1 and
-smc_connect_check_aclc() checks aclc->hdr.version >=3D SMC_V2, the
-message is accepted and passed to smc_connect_ism() with
-ini->smcd_version clamped to SMC_V2.
+On 12/12/26 09:04, Denis Yakovlev wrote:
+> From: Denis Yakovlev <mfthesun@vivaldi.net>
+> 
+> The HONOR MagicBook Pro 16 (DRA-XX) provides the same direct ACPI \GFNS
+> interface as the FMI-XX. Fan index is passed in byte 2 and RPM is returned
+> as a little-endian 16-bit value.
+> 
+> Extend the existing honor-fmi driver and its DMI table instead of adding
+> a second hwmon implementation to drivers/platform/x86/huawei-wmi.c. This
+> keeps fan monitoring in drivers/hwmon/ and preserves the honor_fmi chip
+> name without introducing a competing userspace ABI.
+> 
+> Tested on HONOR MagicBook Pro 16 DRA-XX (fan1_input and fan2_input).
+> 
+> Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
 
-Inside smc_connect_ism(), however, the V2 setup block is guarded by
-aclc->hdr.version =3D=3D SMC_V2, so smc_v2_determine_accepted_chid(),
-gid_ext, and first-contact extension handling are skipped entirely.
-This leaves ini->ism_selected at its default value of 0, which is the
-V1 device slot. On clients with only V2 ISM devices (such as
-CONFIG_DIBS_LO=3Dy loopback ISM or any PNETID-less V2-only ISM device),
-ini->ism_dev[0] is NULL, leading to a NULL pointer dereference in
-smc_conn_create() / smc_lgr_create():
+Since this was sent as part of a platform patch series and not
+separately, I assume you want to have it applied together with
+that series and not as part of a hwmon subsystem patch. There are no
+other patches pending for that driver, so that is ok with me.
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000060
-  #PF: supervisor write access in kernel mode
-  #PF: error_code(0x0002) - not-present page
-  Oops: Oops: 0002 [#1] SMP NOPTI
-  RIP: 0010:_raw_spin_lock_bh+0x1c/0x30
-  Call Trace:
-   <TASK>
-   smc_conn_create+0x392/0x9c0
-   __smc_connect+0xcf8/0x1320
-   smc_connect+0x1bc/0x230
-   __sys_connect+0xc9/0x130
-   __x64_sys_connect+0x18/0x20
-   do_syscall_64+0xd1/0x4c0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   </TASK>
-  Kernel panic - not syncing: Fatal exception in interrupt
+Acked-by: Guenter Roeck <linux@roeck-us.net>
 
-Even when ini->ism_dev[0] is non-NULL, skipping the V2 block selects
-the wrong device slot and skips gid_ext and first-contact validation.
-
-Note that commit 277740023def ("net/smc: reject CHID-0 ACCEPT that
-matches an empty ism_dev slot") added a check inside
-smc_v2_determine_accepted_chid(), which only covers version =3D=3D SMC_V2
-and is bypassed when hdr.version > SMC_V2.
-
-Since a Linux SMC client never proposes a version higher than SMC_V2,
-reject any CLC ACCEPT with aclc->hdr.version > SMC_V2 in
-smc_connect_check_aclc() with SMC_CLC_DECL_VERSMISMAT so the client
-sends a CLC DECLINE and falls back to TCP. Leave smc_clc_wait_msg()
-unchanged so servers can continue to accept higher-version PROPOSAL
-messages and downgrade them to SMC_V2.
-
-SMC-R ACCEPT messages with version > SMC_V2 will now also decline and
-fall back to TCP instead of proceeding as SMC_V2. That is intentional:
-smc_connect_rdma() passes aclc->hdr.version straight to
-smc_clc_send_confirm(), so proceeding would echo an undefined CLC
-version back to the peer in the CONFIRM message.
-
-Validated without modifying the kernel in a QEMU VM (CONFIG_SMC=3Dy,
-CONFIG_DIBS_LO=3Dy, CONFIG_TUN=3Dy). The reproducer is a plain AF_SMC
-client and a userspace TUN peer doing:
-
- 1. create a TUN device with 10.99.0.1/24; the peer address
-    10.99.0.2 is emulated by the userspace process itself,
-    which reads and writes raw IP/TCP frames on the TUN fd
- 2. echo the SMC TCP option in the SYN-ACK
- 3. read the CLC PROPOSAL (192 bytes) and reply with a 78-byte SMC-D
-    ACCEPT with hdr.version =3D 3, typev1 =3D SMC_TYPE_D, typev2 =3D 0 and
-    d1.chid =3D 0
- 4. connect() to 10.99.0.2:12345 via AF_SMC; with the bug the client
-    panics, with the fix it sends a 44-byte V2 DECLINE and falls back
-    to TCP
-
-The fix was tested against this reproducer in the same QEMU VM (no SMC
-selftests exist under tools/testing/selftests/net/): the client now
-replies with the V2 CLC DECLINE (peer_diagnosis 0x030c0000,
-SMC_CLC_DECL_VERSMISMAT), falls back to TCP, and completes data
-transfer with no Oops or warnings.
-
-Fixes: a7c9c5f4af7f ("net/smc: CLC accept / confirm V2")
-Cc: stable@vger.kernel.org
-Assisted-by: DeepSeek:deepseek-v4.1-flash-1017
-Signed-off-by: Yun Wang <arsenova@a7snv.com>
----
- net/smc/af_smc.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/net/smc/af_smc.c b/net/smc/af_smc.c
-index bfc0c7e71a12..7f97bbda4c59 100644
---- a/net/smc/af_smc.c
-+++ b/net/smc/af_smc.c
-@@ -1504,6 +1504,9 @@ static int smc_connect_ism(struct smc_sock *smc,
- static int smc_connect_check_aclc(struct smc_init_info *ini,
- =09=09=09=09  struct smc_clc_msg_accept_confirm *aclc)
- {
-+=09if (aclc->hdr.version > SMC_V2)
-+=09=09return SMC_CLC_DECL_VERSMISMAT;
-+
- =09if (aclc->hdr.version >=3D SMC_V2) {
- =09=09if ((aclc->hdr.typev1 =3D=3D SMC_TYPE_R &&
- =09=09     !smcr_indicated(ini->smc_type_v2)) ||
---=20
-2.56.1
-
+Guenter
 
