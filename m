@@ -1,81 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.171.160.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797063801;
-	b=ZBhNd8wYfZ0XcWi5v0tfsR8p7xj79kctMP1DUKzYsmfXo9g1IuDMC8RxRJHipOcLkGtE
-	 E3gCAAZftohg2nARLOlRpaHGfz5/SlSp9SmVOXqZdhLMCrdoog7neQE+JhzQBJCePQRAC
-	 otixMzo3Yk70uHhJtUpgPQiaLDum9tBkdrblZj15gderWJougOxJmI+xzzemnnQEYFK6t
-	 nJJPFPEknXjbzZWpDTtFwxruc8VxlMJNNlTEdcZivUsgTKtWoHNoQQkoTW9HbVCcRczvb
-	 Jo7wi04AhU4sF1hVOwRsAjODbMrnSjk39BQBbDXBsXy0vxOK/wS3YnBC7G7RKDsk2Mw==
+	t=1797063952;
+	b=WzSthDlaxz+VUumELtRNjR+M5H+6NlL8tRX0uWEvpu2xG6Xk+3pp7zM5Fu+hSBJ76BVw
+	 83+SOl38214smqccHMd4PthKZSOFfDiC84ZcEkR9FojAvb0bwWYgAczdnbgOAw4NT4IJ4
+	 pcvwr8mmlccqJ6bWpFR4dcKwyJagmlbFNN6hS0/p2EG9xGhlD8kxYOvFU8rOOjtxyKni7
+	 +00yLwK8PmbOqmqVioTO3ONRBQ0IZYSDBFXCtvjJs88mwrBvPopKCUL5S9vxDiXSHob2E
+	 1R4qWBm2h4VOuyF+B2Z8AG9JKqUTZXI9yzU06pIw0cSHnjlUS1778EYruBMaprJ3kmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797063801;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=w3uLesx9urof29YSA5QCikGvAcjhhlYjfT68//6/uGo=;
-	b=Vft//rL4nDJk59tnEuUpXvBZrcE50OXsVzRv4Kzw8pfnBuXREWeEnDD5nP5u/81qB9D6
-	 BefiHBlov82DDEYdnthNYRJuTilOHqK8GuHZKsyeRr4pz7+FiSCBbhxaDTNvAS+IwU3dE
-	 AECRh237Yi62H6O3K4Bwuv+BazV6KJAbQ3Nu7/Wz5sTv8jSqQKIORl6S+TojKI8g6/1q6
-	 u2Wm6toBCiKV6c1beiRBm3AYaZtSIGD5zOKpV7dc9NHKoBvlnRc8aek7fMVNfyOuRCEzC
-	 UdOO5X6AAOxOmJ/hpmSwQJZrjgvMsaNXtXVRru2ElMSxJ07b/Yw+/p1N8MMejxsmCDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797063952;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=ehyovCCFKSFzmzHugzPDT0ixBgAqi/jk2EiYcvphNkM=;
+	b=LN5QW2iGPhnKAuTQMJAxvJMgnPD/RmyJT2oXa/B4pmVy1R8XXDgEKWbVgKmr6RyEsut9
+	 f/kQJzQVPpKvOpSibnyFDqmXUsy7G+kLUHCHOrInvK2s7CWV/c+U8/s1C07pM0l9yEmwM
+	 5cvGc2hX1ajE2vfvuD9eNdINRpFP/Qe44msFBWkpUJDw+vBlQa2cUeVAaVK8okpejrMhu
+	 2g5DS93xJEKEIHhVTd2xnk+Ic3W8QXVpeZxiLLALKRJK235Gelt3MAUqXVbq8ORgglzee
+	 YFrWHrz3ac59NWu897DEQvcd2VwH6rZ9CHqdT/Ci7JN6BjllRNV4aXg3SAcTl5yObBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.parknet.co.jp;
-	spf=pass smtp.mailfrom=parknet.co.jp;
-	dkim=pass header.d=parknet.co.jp header.i=@parknet.co.jp header.a=rsa-sha256 header.s=20250114 header.b="s57cL/0p";
-	dkim=pass header.d=parknet.co.jp header.i=@parknet.co.jp header.a=ed25519-sha256 header.s=20250114-ed25519 header.b=kfz9lVOU;
-	arc=none smtp.remote-ip=210.171.160.6
-Received: from mail.parknet.co.jp (mail.parknet.co.jp [210.171.160.6])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PYUytbd1;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FB75606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 08:23:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FB75606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.parknet.co.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=parknet.co.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27444606A31A;
+	Sat, 12 Dec 2026 08:25:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27444606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=parknet.co.jp header.i=@parknet.co.jp header.a=rsa-sha256 header.s=20250114 header.b=s57cL/0p;
-	dkim=pass header.d=parknet.co.jp header.i=@parknet.co.jp header.a=ed25519-sha256 header.s=20250114-ed25519 header.b=kfz9lVOU
-Received: from ibmpc.myhome.or.jp (server.parknet.ne.jp [210.171.168.39])
-	by mail.parknet.co.jp (Postfix) with ESMTPSA id 5708020BD28A;
-	Sat, 12 Dec 2026 17:23:11 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=parknet.co.jp;
-	s=20250114; t=1797063791;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=w3uLesx9urof29YSA5QCikGvAcjhhlYjfT68//6/uGo=;
-	b=s57cL/0p+3EGKMFhZUxjtMSyT7zHC6n4blzRwYJip1CmwM7ecWBXgpDH5/3nuVAIhveJNA
-	pYpOZa5dEJhKtKeArLwGaMkA85FI8ErM5uV1d4w4qVN1v5vnMPijeDMgjTCJkHVYGok9Eb
-	oP20tlR6lT/AKIb97/31u++VEviQaucD/tv3iynwmkv7Rs58utbuMEPSKvy7zeQGT04spp
-	2ESsxKDl98E4gjf6FnIaJU/zQp2RF4zq7PaD2wGNa7wqvawSbEN9lmREBbH9GYrBdP2u5E
-	RyiI8YhpwP3xAPnxtPWxizx4SwGcgy9Ip6lRVBumFWmnqHOgLcLhE2bhN7ZrYw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=parknet.co.jp;
-	s=20250114-ed25519; t=1797063791;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=w3uLesx9urof29YSA5QCikGvAcjhhlYjfT68//6/uGo=;
-	b=kfz9lVOUSTQjL8zWWFajAIWNqzkftLZ2nxh9OIwYNpjP4ppfU9/gTYMiTVBKCH9yBtQIM6
-	448jH0q3p3ElE/Ag==
-Received: from devron.myhome.or.jp (devron.myhome.or.jp [192.168.0.3])
-	by ibmpc.myhome.or.jp (Postfix) with ESMTPS id CCAFDE0012F;
-	Sat, 12 Dec 2026 17:23:10 +0900 (JST)
-Received: by devron.myhome.or.jp (Postfix, from userid 1000)
-	id C20C0220020C; Sat, 12 Dec 2026 17:23:10 +0900 (JST)
-From: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
-To: Shawn Shao <shawnq1@163.com>
-Cc: linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] fat: zero the unwritten EOF tail once
-In-Reply-To: <20261212063334.2374729-1-shawnq1@163.com>
-References: <20261210151312.577309-1-shawnq1@163.com>
-	<87v750mnhh.fsf@mail.parknet.co.jp>
-	<20261211160914.1801645-1-shawnq1@163.com>
-	<874icjwpt0.fsf@mail.parknet.co.jp>
-	<20261211213715.1869459-1-shawnq1@163.com>
-	<87zeubuvli.fsf@mail.parknet.co.jp>
-	<20261212063334.2374729-1-shawnq1@163.com>
-Date: Sat, 12 Dec 2026 17:23:10 +0900
-Message-ID: <87v74yvrf5.fsf@mail.parknet.co.jp>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PYUytbd1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797063952; x=1828599952;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=ehyovCCFKSFzmzHugzPDT0ixBgAqi/jk2EiYcvphNkM=;
+  b=PYUytbd1hSjJp0jsV/WXHJxu504RdUc5YTSi3Sdqnt+pKKl6wDbOaNJn
+   /3qx1bhHMN+D5zPnCbKL7eklX7UeW7soFTEqqJDd3ww83HBRIdxwpIuGb
+   QywXEl/Yf+Rp1kvjDjoP9BbteYmNe2WWe5yKhnMtrpGCwAtYaxx2/fGN2
+   VxGdGVqSHjemTnjbv/D79NzlS8lWCNddDiwal56y1l7UvlWq+v8/tuwhp
+   aXCxZeOHPMPvmFlRzPUOHjlwn4jmsUNXYmsOx2ydLlcEGZkGJuOKpkmj1
+   495DeXu+bR1ZqLH/YP+4IBTnH5vYg5aWJH9sj5p36tsB+2SmgqJUnJQaz
+   Q==;
+X-CSE-ConnectionGUID: aylJxjlrRxiWCru3QuLsgg==
+X-CSE-MsgGUID: djiWt7mDRy2+YeEYDSWKtA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6084534"
+X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
+   d="scan'208";a="6084534"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 00:25:51 -0800
+X-CSE-ConnectionGUID: 6sp42VP6THSq0I3OXCshiA==
+X-CSE-MsgGUID: 0fjiwnHJRyqkFucySYJ9Sw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
+   d="scan'208";a="16042499"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.48])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 00:25:49 -0800
+Date: Sat, 12 Dec 2026 10:25:46 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Zongqi Liu <13343032355@163.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Andy Shevchenko <andy@kernel.org>, linux-staging@lists.linux.dev,
+	linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] staging: fbtft: fix unaligned access in
+ define_fbtft_write_reg
+Message-ID: <ax0E8UhBC7YHx3ii@ashevche-desk.local>
+References: <20261212025700.229039-1-13343032355@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,47 +80,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212025700.229039-1-13343032355@163.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Shawn Shao <shawnq1@163.com> writes:
+On Sat, Dec 12, 2026 at 10:57:00AM +0800, Zongqi Liu wrote:
+> When 'startbyte' is enabled, the buffer pointer is advanced by one byte
+> (buf = par->buf + 1). For 16-bit data types (e.g., u16), this results in
+> an unaligned memory access when dereferencing the pointer.
+> 
+> On architectures with strict alignment requirements (such as ARM),
+> this causes an alignment fault and a kernel panic.
+> 
+> Use put_unaligned() to safely write the data regardless of the pointer's
+> alignment. The pointer arithmetic itself is left unchanged.
 
-> The image is not corrupted. It is a freshly formatted, structurally
-> consistent FAT16 volume.
-> `fsck.fat -vn` completes cleanly and reports `2 files, 1/4087 clusters`. I
-> created the stale EOF slack using normal FAT file operations, without editing
-> FAT entries or data sectors:
->
->     mkfs.fat -C -F 16 -S 512 -s 8 fat.img 16384
->     mcopy -i fat.img old.bin ::OLD.TXT   # 512 bytes of 0xa5
->     mdel -i fat.img ::OLD.TXT
->     mcopy -i fat.img new.bin ::LEAK.TXT  # 200 bytes
->
-> `LEAK.TXT` reuses `OLD.TXT`'s cluster; its 312-byte EOF slack retains the old
-> contents. On the same report-base commit and the same generated image, the
-> unpatched kernel exposed 300/300 stale bytes in `[212, 512)`, while the
-> patched kernel returned zeros. The control case returned zeros on both.
+...
 
-I see. For me, sounds like the issue of mcopy. It allocated and wrote
-blocks, but it didn't initialize the remaining part in the block
-properly.
+>  #include <linux/export.h>
+>  #include <linux/errno.h>
+> +#include <linux/unaligned.h>
 
-IIRC, written block for FAT should be initialized properly and Windows
-initializes it too. Can you create this image by Windows?
+Preserve reverse xmas tree order.
 
-Thanks.
+>  #include <linux/gpio/consumer.h>
+>  #include <linux/spi/spi.h>
+>  #include "fbtft.h"
 
-> The reproducer, image builder, `fsck.fat` output, and same-image KVM logs are
-> here:
->
-> https://gist.github.com/shaos26/312557b21afd56473b5fa6a020407d76
->
-> I also tried creating, deleting, and reusing the file through the Linux FAT
-> driver; that path did not reproduce the stale slack. The mtools-created image
-> does reproduce it without hand-editing and is structurally consistent.
->
-> Thanks,
-> Shawn
->
+...
+
+Still there is no explanation how this was found and no confirmation there is
+an issue IRL. Please, provide a backtrace or other type of the description of
+failure and describe the HW you are using.
 
 -- 
-OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
+With Best Regards,
+Andy Shevchenko
+
+
