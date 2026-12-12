@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797092709;
-	b=HUgLL720BbJoJceQU4uoFRBGlW/8DlWWE41a2C1cPLznrTVSpO4cZNYlTTMuTsr/95tJ
-	 qm8k2Fsxnvy3TyYKdORIy9wAjm6gspeztzN9D2ymVVmJFUoXQa2+N+Q4+l/NsuzyLQPi3
-	 VZ2bO6W2FS3aZtR9MAlQOuL6XKbt9jJ6E8AKoLQmuzyTiLp8h0EULkWS4jHrQNvltv7WL
-	 8kQ23i6YF9GSXneQo7+fKojNR8FMeLKz19COMdZqdfqumGK+mnl1KO1xX6TW1sb8ibN/1
-	 Bbty80zQ45oybsaTsOPmI0yBXMssAb3mQRyl+gL0Kikmb1K///RC5Bd2ss9xr+wnasA==
+	t=1797092716;
+	b=MuGyrQCum5PLHloka3yCOLkmh/1m4sW0cMdqExmhsuj8jpm4Y52FoUgaOWWB2uY4lAMH
+	 1IyfwK9yauIsUPiTDYRHpVVeCpp5rQytIndP3lwJqnC3GkP2urI6SPIuo9hCm/QBu5UGn
+	 ZZ8vB/fOu97e4GkRGC47niraoiY4JRBGabqKCuUI5ZeAD884xQxUlNEdtdgFZ8IfH/VjR
+	 MHnCfMkYFMeFI0KUt/2Ae/6nsN5cUts3HJb9h75xZEeV2KKwIc9xaSSBqLSyPSnwE1PgJ
+	 4xgFeAG2AaqKjl6/ybOhKOgXtqsPbloczfwmE1ktZUt6xd6lYx5nUwOeen54Gp6Ynkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797092709;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797092716;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=X8vMVq7G1smSmEy+kl8cR1fIR2mE+iUabCmb+PfO60Y=;
-	b=pTSgxqOpnPkwTSowguyqJYkICWsCm1uFAdAD0dlIkVc7DAByYM9k4KlDSWajY6rjVaF/
-	 ebC7I6OKqZfXQiVhGGKXZgGclvUUY/zmjyu0yZlRiNfQHfWFzrausmjkDJpwMZeTtGIrh
-	 imRvHO6C14jJVJ0HYBRCRR461w45OPtCm9FgPfaqbm31wzyrDAcCvfJ50+AgkQLfQ8FT/
-	 RLZ0mNcu40+DC/g3A9eHG1RB0yDKfzUVN7wTtC0/XhbKfUmQzXi4FhAJpmCxwqtHjgpgP
-	 /Kjjlm4nta4WL8RA2c/5UopBqJnIbeGXoCRMTe7Yfed4ZhnDjg1ikmJfsMWyLVMJQMw==
+	bh=HpIwEFpBjzLKCVxl7a53d5p8iKOmWPNxbJXtSpYsNXE=;
+	b=QUEWS0KYbBhKqdmvxFPUqMuCDL+Nekp38HID5NGE4sANSJBxMVcsAafbdy0U8WZLapsj
+	 CQjFzqLtI8zFGvmaT53rs681c1Q4TCBEuzFPKF/LaK7DFPlwxxwLRoOLo/QVhWP6n4HXJ
+	 XRXoem4Bxr2C3byvlzwEa+7w7pDEjz5c+PC4DKQBNwHKU6pArono8Nh3YSN1z5Gixt7Qp
+	 T3QtGQBeIJ9DepRBj2wLALV0sUSfGR4R/GcqyHZZJ3uRxDnKccJhyauLx6qdGzqEqFtO5
+	 cgHv85JAOt1LtOlIVxOJxQY6V7z0Uzm/HmrpGh8RjTROA+BrENg3eLOCR5wmBPhUswA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=nB7Ml2PZ;
-	arc=none smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=IF7gy7oB;
+	arc=none smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C27D606A691
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 16:25:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C27D606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F391606A331
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 16:25:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F391606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=nB7Ml2PZ
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6bab377105dso2443337a12.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 08:25:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=IF7gy7oB
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6c3755fe71bso777027a12.0
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 08:25:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797092708; x=1797697508; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1797092714; x=1797697514; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=X8vMVq7G1smSmEy+kl8cR1fIR2mE+iUabCmb+PfO60Y=;
-        b=nB7Ml2PZT/rh3K96oEwu2tKYircsY4HCQHWpyvz6pordna/O/R63tCti16Ld6HZkj0
-         J64hTT2A8+nRlkiC0OdaaV1eWRRMIFLEE7afUPoCES+Uc1WB6rF4PETjtaaqudWx2oWg
-         WoC9VlM1WD+yZzIvtsAOjE1oWuDBHRGZxIcQb4tbHJQkno7NK6UY3Dr/BA21W/yNHSkK
-         KE73Pk4NgHdOlRFjoLW5flLjpQVhi+8PcSiwTYk869M2UQLhtIfhtsKB82KD3aEB4Ga3
-         wljh7CwrdnF6euNQSOU5hKMvCyL7i9AU4PTjf54gsdTGLCz6Y2osnXPU3KDWdl6AzLPh
-         nd3w==
+        bh=HpIwEFpBjzLKCVxl7a53d5p8iKOmWPNxbJXtSpYsNXE=;
+        b=IF7gy7oBTER2hvkIzofUea/i7Z13lEduScVB6rCGxxHK1uxhqA2jUFJFzpgr8jPGUm
+         dbZsZzaz1Yz9DlZpaJIvzloT20w3gK0kcu7zIol9Dss3VS/zKIEyyHwjg8D+SnBy5RUy
+         adSaQrugAMvacDmSIswL5ef9ezo7BYQJUb7mLXMqZ8ejmbcV/m35r+aAcpZ5bnkkL0yW
+         dZqsyTXzupQNLoFSxI+OwcUJqbqPtOwaDVyGb0H2NRH9U4JG7lKcbyY2RZdfBOydDDvk
+         FlcHIIEqBV3Sddeivo5iCIfpoZdfOC0IoYQwUZphoCjLuvbYL1conVhTtsK3MiA7ZOpc
+         FbYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797092708; x=1797697508;
+        d=1e100.net; s=20260707; t=1797092714; x=1797697514;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=X8vMVq7G1smSmEy+kl8cR1fIR2mE+iUabCmb+PfO60Y=;
-        b=uqMKkP0kOx+nsr4L19hFzJbeofOSfeP5gCWldHMA+hXTfSwdh3WXEvaOSlSy8dJC7H
-         Jrw5M691kBxR0GBYZq+nTBXD0vqJnu7izWfv6OLQN9Q9IVpRJgRGi0Wo96qRyboudYnD
-         qXtc8t6SZfTGwFcNA60oB4a7h3PU+DfCNW2Aom82be8kYAsTUsxEcy5XH7yWwWU45K7f
-         fvP+PgOcrZvQpiaRl7wDnrD/Z4btjt7F77btgV9/oIpG6jB2icJ5OWJ5tyFbJRQj5bS5
-         2aDtQnvcupH1wISj++SVaKTdmAncJq/Tc3t/R4tTwhthANxebcWSyPnwXcRgesC8Mtm0
-         tnKw==
-X-Forwarded-Encrypted: i=1; AL+hErGMaZ/6Pc3SQxtVrvAnk1mdCc6XAYSmYHsOxgsfMQwnWyn9xsfM3NA5UU0OPKx8qY400UdfRppkla8M2eI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF+bxzI4WVSMwd410RgceGNQrLk3ag8LXDo1Sw6bHli34lDYejI
-	okmnU8ZFCyx3TwMvQ78O4zGT+eIh8Xw6wB7bYkRWerFCuI/hwMRtncxfcHrhCyQ/Iw==
-X-Gm-Gg: AZFdTZd4XtYBkAHrAWXpv4AJ+n1+IPcs9OPQIBtbuJOgYnlwiXo0lIETscDrLKwS6pi
-	yb6iC+TixEWLzQvxXAhAfcEOJAnGEJsEqPl3SbKJaCBxwhRzWym8o2M7Xv0FBS/lQZ/oeUNA17n
-	GB3t8M+PqYg30O/2LOTiHGHNX9ss7zToYciVUeRd7UBu9mvLceAeqtJJMcCWd6RJOaf2WrPksFm
-	WizavBCluRkGRdmUHbTxQaBQcvHg/0wgIBFDAf1MXzi1D6UMd51flfYxqYafMrCs0tiDCfPIxLh
-	NGImrLukC/j44iei4IkxoD85Wfotesrfqexqoz67QjxV+9Wv4icMK1flmXZNxyHwYCTmp6NGOpn
-	Jyv++0l0+FNtyk838aMtsz1IACrvc6r3qlC7ZUpkAzPqcwtG9tW8zuL+B0tPF5M+n9qRFcrGtmk
-	CCcKOj86DoTiVMfhAvVZgnTiZd6ZWM6Hm0VAs9BghruJGqFXligpYsqc/ivBkVYbRXTFKYrLi2B
-	GIGzDeBO4wMp6LvuS4Rf49Jr80rXUPvJJ0T7spfZxYRudkigarUkwuSj86swzAd1viSK0Gfk95S
-	iOe3/OQH0x869N9UxWRwWxMF2m6oa7BimhFOUcZLmeiK+OZ8VYTJF1JzyRtq4F4rsNHizgwvNoL
-	kw4/tS/WGUw4e2S1nCy1Yt9ocoyFHVpSaFi8o4vsAK71rG4EVJBUQpqTcrqsdy0Lo/3FrZ1m13s
-	l4w00sDOtAoz8JQ7TXLk1Z1afQjy6iez6bwFGijpu2GLRb9jV9I7lG6aaM3oVwRspS7OBQ92KU+
-	wWSELPsVW1E8CZoHneIBTMclkxTzcNktVJYno+A4T306N7sFzz8Hydc1yL/1fK1LsS0wNGaxjcw
-	frwO9jeUJcc=
-X-Received: by 2002:a05:6402:2792:b0:6bb:1309:f0b6 with SMTP id 4fb4d7f45d1cf-6c3c214d56cmr899889a12.1.1797092707514;
-        Sat, 12 Dec 2026 08:25:07 -0800 (PST)
+        bh=HpIwEFpBjzLKCVxl7a53d5p8iKOmWPNxbJXtSpYsNXE=;
+        b=JV0xM4hmtcjjXampaKHdjHPZ6EPYv5YIAYOM4+rbCVTJzS9RHq4laacRTwgTfqOUJ1
+         8NahCiBxKJnVN/4cL55QDVs6dFozSLJJiJl8y2B1O6TyCUc35+p6/Fk2IkfSJ2RJy3Eo
+         CJhNSSVjsp28e1yp3gHfNwtxHmkbBZL+d5aSU6ylursndBFKg5jrFzdNVDlKGcDJFzKi
+         kfW5GKsMKsaPpsM3DT4lJ9fLJd5yV45rcB/BEOnXxGKXRQ/tjm6DzKpWXqCNX7tb+5D9
+         95M087N2qkSfsmGYVr/r/8aiDVhn0gU4hblMQbX6yDZi2njYw+6nWg2Blkf+l3DrhVxd
+         fBDg==
+X-Forwarded-Encrypted: i=1; AL+hErGwK2s1B9tNZmjFEihFSCqmkgbVMG8/xryT/rtqTFOUv0j3jGasZNRuOKpLC5o78AXch61klNnEUXqqZR0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGRyOaUuV2nFhwOvpElg59QzfwStAIoWVsAX7O6O8203fxcFH7/
+	gOfrSwbqhfcnnEyZbtgSc2NgeJCD2L/C8hm9Me2ftcctKUquMgEoprtwvKdCsiAWjXBB0a9pY+u
+	BiutWTSup
+X-Gm-Gg: AZFdTZdfQZqbPR2IPy5Qmi8SISzgCraPmC8zhdBV/sSwPLoQ8rfIxK1gIeMzoEiEpW0
+	vE2bQ6dQugU9KVs3YAofBM7WIvK6FGtmYQGKk9hAhqY6vRojsnvGuMmGNJnlrsjDx1OZbOPvBie
+	VHBsC3nmkldCTCXvetSjbWtofltghLXdGI4Ayg88Pfk7oEs+HoWCltceFf2P5EkflBC+G/tt4Ra
+	Hstw6YYrJtaoh+M13B1ED3EkHgU8WopOetzEanVGo8HiY4tJzj4I9BT3KkiLnGwUegcLisUqKxj
+	0uzF4/t2pgmA89QZr0gf4Rg1FR1bO2+4Zpi1ljvWU6xTNBsrwBPoi2saObr4U5XbuZydJ2nb2BL
+	0/ZHH4h+aJmZzubTJg/cep1l4LBJc8lTCbVxzaANIq8NeUuti5NZlw3A8X9ClexsfWrv2dpWoQg
+	m4xkvCPNHhiyZtUnkxZMJumpTCMFnX9JZT/565KmAZBm+19R4lxrI/Uo0NWvavPfx3fuSdH4CYB
+	hZ6GLp36HsKRVQEdfXHR50qEeGi3GCBxwViCwbqosSQyMbrv+zQ7ao/iyZb9rCbmW7lJ2FGtkHS
+	gKaC8DT1jHOo8xrwK6SBImOwsgD7nUMjdCxnb7PDun6T5pyt0YCEfGC0MiQsNW16RPVxzgXW44Q
+	8rft0+vZbqzv7q1a9HB5tlLJzpKhZZ5gpA4frY1pi6a3sdjbFBDvaW6sLIXvAyCjjJ8gI5Js/If
+	bBYP+8DdR+nCuvgcbZiXDGElRdEuiJaUClePY3zZBn5HCgl/vn8xsR/j4dd/iVYgDWQ+jY18AZh
+	d0NmvDGJPgPtIqp9WJPO12bSM0dH4YFWMlRycY1QLiuO8kXF3YqoIAnTnO7+VRqH8Mew2+Rf1at
+	e7wo7MYteO8=
+X-Received: by 2002:a05:6402:1d48:b0:6bd:7b93:6b93 with SMTP id 4fb4d7f45d1cf-6c3c78eee6amr634234a12.45.1797092713495;
+        Sat, 12 Dec 2026 08:25:13 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([202.71.146.25])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40e5d883esm233190a12.37.2026.12.12.08.25.05
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40e5d883esm233190a12.37.2026.12.12.08.25.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 08:25:06 -0800 (PST)
+        Sat, 12 Dec 2026 08:25:12 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -133,9 +134,9 @@ Cc: davem@davemloft.net,
 	linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v7 1/3] xfrm: make the head private before the output path writes to it
-Date: Sat, 12 Dec 2026 17:24:59 +0100
-Message-ID: <20261212162501.3576906-2-julius@bairaktaris.de>
+Subject: [PATCH net-next v7 3/3] selftests: net: check TCP IP IDs across tunnels after GRO and GSO
+Date: Sat, 12 Dec 2026 17:25:01 +0100
+Message-ID: <20261212162501.3576906-4-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261212162501.3576906-1-julius@bairaktaris.de>
 References: <20261212162501.3576906-1-julius@bairaktaris.de>
@@ -150,77 +151,1231 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-xfrm_output_one() writes into the head of the packet it transforms: the
-BEET mode output writes the new IP header over the start of the old one,
-the transport mode output moves the IP header towards the head to make
-room for ESP, and ESP writes its header behind it. xfrm_output() also
-ORs SKB_GSO_ESP into the shared info of a GSO packet for crypto offload.
-xfrm_skb_check_space() expands the head only when headroom or tailroom
-is short, so a packet that arrives header-cloned is rewritten under its
-clone.
+Send TCP segments with fixed or incrementing IPv4 IDs from a packet
+socket, let GRO on a veth merge them, forward the merged packets into
+IPIP, GRE and VXLAN tunnels over IPv4 and IPv6 and into ESP tunnel and
+transport mode SAs offloaded to netdevsim, with segmentation done in
+software, and check that the IDs of the IPv4 header in front of TCP come
+out as they went in and the IDs of a new outer IPv4 header are unique,
+or for ESP tunnel mode increment within each packet. Also forward a
+VXLAN stream with one header's IDs fixed after decapsulation into IPIP
+and into the ESP SAs, and after fraglist GRO, which records no fixed
+IDs, a VXLAN stream with incrementing IDs into the ESP SAs, forward IPv6
+TCP in IPv4 (6in4) with fixed and incrementing outer IDs, which must
+come out as they went in, and send the merged packets through a tunnel
+that the far end decapsulates without segmenting them before it
+forwards them. The receiver compares the inner ID of each segment, and
+the outer ID of 6in4, with the one the sender wrote for that segment.
 
-An xfrm interface hands the packet it transmits to dst_output(), and a
-packet socket on the interface has taken a clone of it in
-dev_queue_xmit_nit() just before. A packet forwarded into the interface
-keeps the headroom it arrived with, and when it is not CHECKSUM_PARTIAL
-nothing unclones it on the way. With a BEET mode SA, a packet socket
-without a ring then reads IPv4 and IPv6 headers that start with the
-outer destination address and the ESP header.
-
-Let xfrm_skb_check_space() expand a header-cloned head as well. It runs
-before every mode output, type output and offload encapsulation, for
-every mode, family and transform of a bundle. Unclone the GSO packet of
-the crypto offload path before its gso_type is changed, after the
-xfrm_output_gso() return, which segments the packet and frees it.
+The receiver reads a packet ring with room for five times the segments
+of a test, so that it loses none while it is not scheduled, and a test
+fails if the socket dropped a frame. A test where GRO merged nothing is
+skipped.
 
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
 v7:
-- Expand a header-cloned head in xfrm_skb_check_space(), before the mode
-  and type outputs write to it; v6 uncloned only GSO packets of the
-  crypto offload path, for their gso_type (Sashiko).
-- Unclone that GSO packet after the xfrm_output_gso() return, not before
-  it (Sashiko).
-- Subject and message changed with the scope.
-v6: https://lore.kernel.org/netdev/20261206165742.2696132-2-julius@bairaktaris.de/
- net/xfrm/xfrm_output.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+- Build the headers in local structs and copy them into the frame, and
+  copy every header the receiver reads out of the ring; behind the
+  Ethernet header and behind VXLAN they are not 4-byte aligned (Sashiko).
+- Wait for the receiver to exit before writing the timeout message over
+  its output (Sashiko).
+- Skip the ESP cases when the netdevsim ports cannot be linked, as for
+  the other setup steps (Sashiko).
+- Handle "none" in capture() with a receiver option that counts any
+  inner IPv4 header as wrong, and list it in the comment (Sashiko).
+v6:
+- Compare each inner ID with the one the sender wrote for that segment,
+  not only its range (Sashiko).
+- Add ESP tunnel and transport mode cases after VXLAN decapsulation with
+  fixed IDs in the VXLAN header and incrementing inner IDs; no case
+  caught a decapsulation that keeps the outer flag (Sashiko).
+- Name the variant and the reason of every skip (Sashiko).
+- Open the packet socket without a protocol and bind with ETH_P_ALL only
+  in the receiver, after its ring is set up (Sashiko).
+v5:
+- Check the 6in4 outer IDs against the values the sender wrote, not only
+  their number (Sashiko).
+- Add ESP tunnel and transport mode cases after VXLAN decapsulation with
+  fraglist GRO, and an ESP transport mode case after VXLAN
+  decapsulation.
+v4:
+- Read the frames from a PACKET_RX_RING with room for every frame of a
+  case, and fail a case on a socket drop; the socket buffer overflowed
+  on NIPA (Paolo).
+- Add 6in4 cases with fixed and incrementing outer IDs, and an ESP
+  tunnel mode case after VXLAN decapsulation.
+v3:
+- Add an ESP transport mode case.
+- Skip a run without GRO merging before the outer IDs are checked; check
+  that ESP tunnel mode outer IDs increment within each packet (Sashiko).
+- Delete only the netdevsim devices the test created, also from the EXIT
+  trap, before the namespaces (Sashiko).
+- Make the receiver's -c optional (Sashiko).
+- Use slowwait and check_gen_prog from lib.sh; create the netdevsim
+  devices inside their namespace with the new_device write checked
+  (Sashiko).
+- Report a receiver that is not bound within 10 s as such.
+- Fix shellcheck SC2016, wrap lines at 80 columns (NIPA).
+v2: https://lore.kernel.org/netdev/c4f9c977725ee51341ca84dedf2dddb9fcb4e8ea.1794139176.git.julius@bairaktaris.de/
+v3: https://lore.kernel.org/netdev/2f75527eb49d7d4ffec32a61fd7dd080673dc57f.1795284858.git.julius@bairaktaris.de/
+v4: https://lore.kernel.org/netdev/76a1e3c7dfde1c191c0c2aafb3e8bdee28dd0fa4.1795869698.git.julius@bairaktaris.de/
+v6: https://lore.kernel.org/netdev/20261206165742.2696132-4-julius@bairaktaris.de/
+ tools/testing/selftests/net/.gitignore     |   1 +
+ tools/testing/selftests/net/Makefile       |   2 +
+ tools/testing/selftests/net/tcp_fixedid.c  | 573 +++++++++++++++++++++
+ tools/testing/selftests/net/tcp_fixedid.sh | 530 +++++++++++++++++++
+ 4 files changed, 1106 insertions(+)
+ create mode 100644 tools/testing/selftests/net/tcp_fixedid.c
+ create mode 100755 tools/testing/selftests/net/tcp_fixedid.sh
 
-diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
-index 60ffe9549c094..318a4873bbe65 100644
---- a/net/xfrm/xfrm_output.c
-+++ b/net/xfrm/xfrm_output.c
-@@ -34,12 +34,13 @@ static int xfrm_skb_check_space(struct sk_buff *skb)
- 		- skb_headroom(skb);
- 	int ntail = dst->dev->needed_tailroom - skb_tailroom(skb);
- 
--	if (nhead <= 0) {
--		if (ntail <= 0)
--			return 0;
-+	if (nhead < 0)
- 		nhead = 0;
--	} else if (ntail < 0)
-+	if (ntail < 0)
- 		ntail = 0;
-+	/* The mode and type outputs write into the head: make it our own. */
-+	if (!nhead && !ntail && !skb_header_cloned(skb))
-+		return 0;
- 
- 	return pskb_expand_head(skb, nhead, ntail, GFP_ATOMIC);
- }
-@@ -814,6 +815,10 @@ int xfrm_output(struct sock *sk, struct sk_buff *skb)
- 			if (skb->inner_protocol && x->props.mode == XFRM_MODE_TUNNEL)
- 				return xfrm_output_gso(net, sk, skb);
- 
-+			/* The GSO type is in the shared info */
-+			err = skb_header_unclone(skb, GFP_ATOMIC);
-+			if (err)
-+				goto error;
- 			skb_shinfo(skb)->gso_type |= SKB_GSO_ESP;
- 			goto out;
- 		}
-
-base-commit: 82560a7ce5dd73a01856b11124e81fd868e7bf54
+diff --git a/tools/testing/selftests/net/.gitignore b/tools/testing/selftests/net/.gitignore
+index 83d68e2dd4ac2..79a9eb065fbd4 100644
+--- a/tools/testing/selftests/net/.gitignore
++++ b/tools/testing/selftests/net/.gitignore
+@@ -48,6 +48,7 @@ so_rcv_listener
+ stress_reuseport_listen
+ tap
+ tcp_fastopen_backup_key
++tcp_fixedid
+ tcp_inq
+ tcp_mmap
+ tcp_port_share
+diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
+index 7f9f95094e0c4..8e693cfe531ad 100644
+--- a/tools/testing/selftests/net/Makefile
++++ b/tools/testing/selftests/net/Makefile
+@@ -112,6 +112,7 @@ TEST_PROGS := \
+ 	stress_reuseport_listen.sh \
+ 	tcp_ecmp_failover.sh \
+ 	tcp_fastopen_backup_key.sh \
++	tcp_fixedid.sh \
+ 	test_bridge_backup_port.sh \
+ 	test_bridge_neigh_suppress.sh \
+ 	test_ingress_egress_chaining.sh \
+@@ -176,6 +177,7 @@ TEST_GEN_FILES := \
+ 	socket \
+ 	stress_reuseport_listen \
+ 	tcp_fastopen_backup_key \
++	tcp_fixedid \
+ 	tcp_inq \
+ 	tcp_mmap \
+ 	tfo \
+diff --git a/tools/testing/selftests/net/tcp_fixedid.c b/tools/testing/selftests/net/tcp_fixedid.c
+new file mode 100644
+index 0000000000000..d674dbd2e3647
+--- /dev/null
++++ b/tools/testing/selftests/net/tcp_fixedid.c
+@@ -0,0 +1,573 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Send TCP segments with fixed or incrementing IPv4 IDs, optionally in
++ * VXLAN, or IPv6 TCP segments in IPv4 (6in4), and report the IP IDs of TCP
++ * segments received on a device, also inside IPIP, 6in4, GRE, VXLAN or ESP.
++ *
++ * tx: tcp_fixedid -T -i dev -M dmac -s saddr -d daddr [-f] [-n segs]
++ *                 [-b bursts] [-l len] [-V osaddr,odaddr -m inner_dmac [-F]]
++ *     tcp_fixedid -T -i dev -M dmac -P osaddr,odaddr [-F] [-n segs]
++ *                 [-b bursts] [-l len]
++ * rx: tcp_fixedid -R -i dev [-f | -N] [-F | -O] [-c segs] [-w ms] [-l len]
++ *
++ * The receiver prints "ready" once it is bound, then the number of
++ * segments, of segments with an outer IPv4 header, of distinct outer and
++ * inner IDs, of inner IDs the sender did not write (other than the fixed
++ * ID with -f, other than the segment's own incrementing ID with -c and
++ * without -f, the segment found from its TCP sequence number, and every
++ * inner IPv4 header with -N, for segments sent without one), of outer
++ * IDs that are the previous segment's plus one, of frames the socket
++ * dropped, and of outer IDs the sender did not write (other than the fixed
++ * ID with -F, other than the segment's own incrementing ID with -O).
++ * It reads from a PACKET_RX_RING with room for every frame of a run, so
++ * that nothing is dropped while it is not scheduled.
++ * The outer header is the outermost one, the inner header the IPv4 header
++ * in front of TCP; IPv6 TCP segments in 6in4 have only an outer header.
++ */
++
++#include <arpa/inet.h>
++#include <errno.h>
++#include <error.h>
++#include <linux/if_packet.h>
++#include <net/ethernet.h>
++#include <net/if.h>
++#include <netinet/ip.h>
++#include <netinet/ip6.h>
++#include <netinet/tcp.h>
++#include <netinet/udp.h>
++#include <netinet/in.h>
++#include <poll.h>
++#include <stdbool.h>
++#include <stddef.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/mman.h>
++#include <sys/socket.h>
++#include <time.h>
++#include <unistd.h>
++
++#define TEST_PORT	9000
++#define VXLAN_PORT	4789
++#define FIXED_ID	0x1234
++#define INCR_ID		0x1000
++#define OUTER_ID	0x2000
++/* ICV length of rfc4106(gcm(aes)) with a 128 bit tag */
++#define ESP_ICV_LEN	16
++/* receive ring: five times the 400 segments of a test, 1514 byte frames */
++#define RX_FRAMES	2048
++#define RX_FRAME_SIZE	2048
++
++static const char *ifname;
++static bool fixed_id, fixed_outer, incr_outer, no_inner;
++static int segs = 40, bursts = 10, len = 1000, wait_ms = 2000, stop;
++static struct in_addr saddr, daddr, osaddr, odaddr;
++static bool vxlan, sixinfour;
++/* inner addresses of the 6in4 segments */
++static const struct in6_addr saddr6 = { { { 0xfd, 0x09, [15] = 1 } } };
++static const struct in6_addr daddr6 = { { { 0xfd, 0x09, [15] = 2 } } };
++static unsigned char dmac[ETH_ALEN], inner_dmac[ETH_ALEN];
++static unsigned char *ring;
++
++static void parse_mac(const char *s, unsigned char *mac)
++{
++	if (sscanf(s, "%hhx:%hhx:%hhx:%hhx:%hhx:%hhx", &mac[0], &mac[1],
++		   &mac[2], &mac[3], &mac[4], &mac[5]) != 6)
++		error(1, 0, "bad mac %s", s);
++}
++
++static void parse_addr(const char *s, struct in_addr *a)
++{
++	if (inet_pton(AF_INET, s, a) != 1)
++		error(1, 0, "bad address %s", s);
++}
++
++static uint32_t csum_add(uint32_t sum, const void *data, size_t n)
++{
++	const uint8_t *p = data;
++
++	while (n > 1) {
++		sum += (p[0] << 8) | p[1];
++		p += 2;
++		n -= 2;
++	}
++	if (n)
++		sum += p[0] << 8;
++	return sum;
++}
++
++static uint16_t csum_fold(uint32_t sum)
++{
++	while (sum >> 16)
++		sum = (sum & 0xffff) + (sum >> 16);
++	return htons(~sum & 0xffff);
++}
++
++/*
++ * The headers are built in local structs and copied into the frame: behind
++ * the 14 byte Ethernet header, and behind VXLAN, they are not 4-byte
++ * aligned.
++ */
++static void build_ip(unsigned char *p, int proto, int payload, uint16_t id,
++		     struct in_addr s, struct in_addr d)
++{
++	struct iphdr iph = {};
++
++	iph.version = 4;
++	iph.ihl = 5;
++	iph.tot_len = htons(sizeof(iph) + payload);
++	iph.id = htons(id);
++	iph.frag_off = htons(IP_DF);
++	iph.ttl = 64;
++	iph.protocol = proto;
++	iph.saddr = s.s_addr;
++	iph.daddr = d.s_addr;
++	iph.check = csum_fold(csum_add(0, &iph, sizeof(iph)));
++	memcpy(p, &iph, sizeof(iph));
++}
++
++static void build_eth(unsigned char *p, const unsigned char *mac)
++{
++	struct ethhdr *eth = (struct ethhdr *)p;
++
++	memcpy(eth->h_dest, mac, ETH_ALEN);
++	memset(eth->h_source, 0, ETH_ALEN);
++	eth->h_source[0] = 0x02;
++	eth->h_source[5] = 0x01;
++	eth->h_proto = htons(ETH_P_IP);
++}
++
++/*
++ * TCP header and payload of segment @i at @p, with the checksum over them
++ * and the pseudo header sum @sum
++ */
++static void build_th(unsigned char *p, int i, uint32_t sum)
++{
++	struct tcphdr th = {};
++
++	th.source = htons(TEST_PORT + 1);
++	th.dest = htons(TEST_PORT);
++	th.seq = htonl(1 + i * len);
++	th.ack_seq = htonl(1);
++	th.doff = 5;
++	th.ack = 1;
++	th.window = htons(65535);
++	memset(p + sizeof(th), 'a' + i % 26, len);
++	sum = csum_add(sum, &th, sizeof(th));
++	th.check = csum_fold(csum_add(sum, p + sizeof(th), len));
++	memcpy(p, &th, sizeof(th));
++}
++
++/* IPv4 and TCP header plus payload for segment @i at @p */
++static int build_tcp(unsigned char *p, int i, uint16_t id)
++{
++	struct {
++		uint32_t s, d;
++		uint8_t zero, proto;
++		uint16_t len;
++	} ph;	/* 12 bytes, no padding */
++
++	build_ip(p, IPPROTO_TCP, sizeof(struct tcphdr) + len, id, saddr,
++		 daddr);
++
++	ph.s = saddr.s_addr;
++	ph.d = daddr.s_addr;
++	ph.zero = 0;
++	ph.proto = IPPROTO_TCP;
++	ph.len = htons(sizeof(struct tcphdr) + len);
++	build_th(p + sizeof(struct iphdr), i, csum_add(0, &ph, sizeof(ph)));
++
++	return sizeof(struct iphdr) + sizeof(struct tcphdr) + len;
++}
++
++/* IPv6 and TCP header plus payload for segment @i at @p */
++static int build_tcp6(unsigned char *p, int i)
++{
++	struct ip6_hdr ip6h = {};
++	struct {
++		struct in6_addr s, d;
++		uint32_t len;
++		uint8_t zero[3], nxt;
++	} ph;	/* 40 bytes, no padding */
++
++	ip6h.ip6_flow = htonl(6 << 28);
++	ip6h.ip6_plen = htons(sizeof(struct tcphdr) + len);
++	ip6h.ip6_nxt = IPPROTO_TCP;
++	ip6h.ip6_hlim = 64;
++	ip6h.ip6_src = saddr6;
++	ip6h.ip6_dst = daddr6;
++	memcpy(p, &ip6h, sizeof(ip6h));
++
++	memset(&ph, 0, sizeof(ph));
++	ph.s = saddr6;
++	ph.d = daddr6;
++	ph.len = htonl(sizeof(struct tcphdr) + len);
++	ph.nxt = IPPROTO_TCP;
++	build_th(p + sizeof(ip6h), i, csum_add(0, &ph, sizeof(ph)));
++
++	return sizeof(ip6h) + sizeof(struct tcphdr) + len;
++}
++
++static int do_tx(int fd, struct sockaddr_ll *sll)
++{
++	unsigned char buf[ETH_FRAME_LEN + 128];
++	unsigned char *l3 = buf + sizeof(struct ethhdr);
++	int b, s, i = 0, n;
++
++	for (b = 0; b < bursts; b++) {
++		for (s = 0; s < segs; s++, i++) {
++			uint16_t id = fixed_id ? FIXED_ID : INCR_ID + i;
++			uint16_t oid = fixed_outer ? FIXED_ID : OUTER_ID + i;
++
++			build_eth(buf, dmac);
++			if (vxlan) {
++				uint32_t vx[2] = { htonl(0x08000000),
++						   htonl(42 << 8) };
++				unsigned char *l4 = l3 + sizeof(struct iphdr);
++				unsigned char *ieth = l4 +
++						      sizeof(struct udphdr) +
++						      sizeof(vx);
++				struct udphdr uh = {};
++
++				build_eth(ieth, inner_dmac);
++				n = sizeof(struct ethhdr) +
++				    build_tcp(ieth + sizeof(struct ethhdr), i,
++					      id);
++				uh.source = htons(VXLAN_PORT + 1);
++				uh.dest = htons(VXLAN_PORT);
++				uh.len = htons(sizeof(uh) + sizeof(vx) + n);
++				memcpy(l4, &uh, sizeof(uh));
++				memcpy(l4 + sizeof(uh), vx, sizeof(vx));
++				n += sizeof(uh) + sizeof(vx);
++				build_ip(l3, IPPROTO_UDP, n, oid, osaddr,
++					 odaddr);
++				n += sizeof(struct iphdr);
++			} else if (sixinfour) {
++				n = build_tcp6(l3 + sizeof(struct iphdr), i);
++				build_ip(l3, IPPROTO_IPV6, n, oid, osaddr,
++					 odaddr);
++				n += sizeof(struct iphdr);
++			} else {
++				n = build_tcp(l3, i, id);
++			}
++			n += sizeof(struct ethhdr);
++
++			if (sendto(fd, buf, n, 0, (struct sockaddr *)sll,
++				   sizeof(*sll)) != n)
++				error(1, errno, "sendto");
++		}
++		usleep(50000);
++	}
++	return 0;
++}
++
++/*
++ * Find a TCP segment to TEST_PORT and copy its TCP header to @th, the IPv4
++ * header in front of it to @inner4 and the outermost IPv4 header, if that
++ * is another one, to @outer4; a version of 0 marks a header not found. The
++ * headers are copied out of the frame because they are not 4-byte aligned
++ * behind VXLAN.
++ */
++static bool find_tcp(const unsigned char *p, int n, struct tcphdr *th,
++		     struct iphdr *inner4, struct iphdr *outer4)
++{
++	const unsigned char *end = p + n;
++	struct iphdr iph;
++	uint16_t etype;
++	int depth;
++
++	memset(inner4, 0, sizeof(*inner4));
++	memset(outer4, 0, sizeof(*outer4));
++	if (n < ETH_HLEN)
++		return false;
++	memcpy(&etype, p + offsetof(struct ethhdr, h_proto), sizeof(etype));
++	p += ETH_HLEN;
++
++	for (depth = 0; depth < 2; depth++) {
++		const unsigned char *l4;
++		int proto;
++
++		memset(&iph, 0, sizeof(iph));
++		if (etype == htons(ETH_P_IP)) {
++			if (p + sizeof(iph) > end)
++				return false;
++			memcpy(&iph, p, sizeof(iph));
++			proto = iph.protocol;
++			l4 = p + iph.ihl * 4;
++		} else if (etype == htons(ETH_P_IPV6)) {
++			struct ip6_hdr ip6h;
++
++			if (p + sizeof(ip6h) > end)
++				return false;
++			memcpy(&ip6h, p, sizeof(ip6h));
++			proto = ip6h.ip6_nxt;
++			l4 = p + sizeof(ip6h);
++		} else {
++			return false;
++		}
++
++		if (proto == IPPROTO_ESP) {
++			/* SPI, sequence number and the 8 byte IV; netdevsim
++			 * does not encrypt, so the next header field in front
++			 * of the ICV can be read
++			 */
++			if (l4 + 16 > end - ESP_ICV_LEN - 1)
++				return false;
++			proto = end[-ESP_ICV_LEN - 1];
++			l4 += 16;
++		}
++		if (proto == IPPROTO_TCP) {
++			if (l4 + sizeof(*th) > end)
++				return false;
++			memcpy(th, l4, sizeof(*th));
++			if (th->dest != htons(TEST_PORT))
++				return false;
++			*inner4 = iph;
++			return true;
++		}
++		if (!depth)
++			*outer4 = iph;
++
++		/* step over the tunnel header to the next IPv4 header */
++		etype = htons(ETH_P_IP);
++		if (proto == IPPROTO_IPIP) {
++			p = l4;
++		} else if (proto == IPPROTO_IPV6) {
++			etype = htons(ETH_P_IPV6);
++			p = l4;
++		} else if (proto == IPPROTO_GRE) {
++			uint16_t flags;
++
++			if (l4 + 4 > end)
++				return false;
++			flags = (l4[0] << 8) | l4[1];
++			if (((l4[2] << 8) | l4[3]) != ETH_P_IP)
++				return false;
++			p = l4 + 4 + 4 * (!!(flags & 0x8000) +
++					  !!(flags & 0x2000) +
++					  !!(flags & 0x1000));
++		} else if (proto == IPPROTO_UDP) {
++			struct udphdr uh;
++
++			if (l4 + sizeof(uh) + 8 + ETH_HLEN > end)
++				return false;
++			memcpy(&uh, l4, sizeof(uh));
++			if (uh.dest != htons(VXLAN_PORT))
++				return false;
++			p = l4 + sizeof(uh) + 8 + ETH_HLEN;
++		} else {
++			return false;
++		}
++	}
++	return false;
++}
++
++static void count_id(uint8_t *map, unsigned int *distinct, uint16_t id)
++{
++	if (!(map[id / 8] & (1 << (id % 8)))) {
++		map[id / 8] |= 1 << (id % 8);
++		(*distinct)++;
++	}
++}
++
++/* map a TPACKET_V2 receive ring of RX_FRAMES frames, incoming frames only */
++static void rx_setup(int fd)
++{
++	int block = getpagesize(), v = TPACKET_V2, one = 1;
++	struct tpacket_req req = {};
++
++	if (block < RX_FRAME_SIZE)
++		block = RX_FRAME_SIZE;
++	req.tp_block_size = block;
++	req.tp_frame_size = RX_FRAME_SIZE;
++	req.tp_block_nr = RX_FRAMES / (block / RX_FRAME_SIZE);
++	req.tp_frame_nr = RX_FRAMES;
++	if (setsockopt(fd, SOL_PACKET, PACKET_VERSION, &v, sizeof(v)) ||
++	    setsockopt(fd, SOL_PACKET, PACKET_RX_RING, &req, sizeof(req)) ||
++	    setsockopt(fd, SOL_PACKET, PACKET_IGNORE_OUTGOING, &one,
++		       sizeof(one)))
++		error(1, errno, "rx ring");
++	ring = mmap(NULL, (size_t)block * req.tp_block_nr,
++		    PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
++	if (ring == MAP_FAILED)
++		error(1, errno, "mmap");
++}
++
++static int do_rx(int fd)
++{
++	static uint8_t outer_map[8192], inner_map[8192];
++	unsigned int frames = 0, outer4 = 0, outer_ids = 0, inner_ids = 0;
++	unsigned int inner_bad = 0, outer_bad = 0, outer_incr = 0, slot = 0;
++	uint16_t last_outer = 0;
++	struct pollfd pfd = { .fd = fd, .events = POLLIN };
++	struct tpacket_stats st = {};
++	socklen_t sl = sizeof(st);
++
++	if (stop > RX_FRAMES / 2)
++		error(1, 0, "-c %d: more than %d", stop, RX_FRAMES / 2);
++	printf("ready\n");
++	fflush(stdout);
++
++	for (;;) {
++		struct tpacket2_hdr *h = (struct tpacket2_hdr *)
++			(ring + (size_t)slot * RX_FRAME_SIZE);
++		struct iphdr iph, oiph;
++		struct tcphdr th;
++		uint16_t id, seg;
++
++		if (!(__atomic_load_n(&h->tp_status, __ATOMIC_ACQUIRE) &
++		      TP_STATUS_USER)) {
++			/* wait longer for the first segment than later */
++			if (poll(&pfd, 1, frames ? wait_ms : 10 * wait_ms) <= 0)
++				break;
++			/* the device went away (ENETDOWN) */
++			if (pfd.revents & (POLLERR | POLLHUP | POLLNVAL))
++				error(1, 0, "poll: socket error");
++			continue;
++		}
++		if (h->tp_snaplen != h->tp_len)
++			error(1, 0, "frame of %u bytes truncated", h->tp_len);
++		if (!find_tcp((unsigned char *)h + h->tp_mac, h->tp_snaplen,
++			      &th, &iph, &oiph))
++			goto release;
++		frames++;
++		/* the sender's index of this segment */
++		seg = (ntohl(th.seq) - 1) / len;
++		if (iph.version) {
++			id = ntohs(iph.id);
++			count_id(inner_map, &inner_ids, id);
++			if (no_inner || (fixed_id ? id != FIXED_ID :
++			    stop && id != (uint16_t)(INCR_ID + seg)))
++				inner_bad++;
++		}
++		if (oiph.version) {
++			id = ntohs(oiph.id);
++			if (outer4 && id == (uint16_t)(last_outer + 1))
++				outer_incr++;
++			last_outer = id;
++			outer4++;
++			count_id(outer_map, &outer_ids, id);
++			if (fixed_outer ? id != FIXED_ID :
++			    incr_outer && id != (uint16_t)(OUTER_ID + seg))
++				outer_bad++;
++		}
++release:
++		/* the slot is the kernel's again once it is read */
++		__atomic_store_n(&h->tp_status, TP_STATUS_KERNEL,
++				 __ATOMIC_RELEASE);
++		slot = (slot + 1) % RX_FRAMES;
++		if (stop && frames == (unsigned int)stop)
++			break;
++	}
++
++	if (getsockopt(fd, SOL_PACKET, PACKET_STATISTICS, &st, &sl))
++		error(1, errno, "PACKET_STATISTICS");
++	printf("frames %u outer4 %u outer_ids %u inner_ids %u inner_bad %u ",
++	       frames, outer4, outer_ids, inner_ids, inner_bad);
++	printf("outer_incr %u drops %u outer_bad %u\n", outer_incr, st.tp_drops,
++	       outer_bad);
++	return 0;
++}
++
++int main(int argc, char **argv)
++{
++	struct sockaddr_ll sll = {};
++	bool tx = false, rx = false;
++	char *comma;
++	int c, fd;
++
++	while ((c = getopt(argc, argv,
++			   "TRi:M:s:d:fNn:b:l:V:P:m:FOw:c:")) != -1) {
++		switch (c) {
++		case 'T':
++			tx = true;
++			break;
++		case 'R':
++			rx = true;
++			break;
++		case 'i':
++			ifname = optarg;
++			break;
++		case 'M':
++			parse_mac(optarg, dmac);
++			break;
++		case 's':
++			parse_addr(optarg, &saddr);
++			break;
++		case 'd':
++			parse_addr(optarg, &daddr);
++			break;
++		case 'f':
++			fixed_id = true;
++			break;
++		case 'N':
++			no_inner = true;
++			break;
++		case 'n':
++			segs = atoi(optarg);
++			break;
++		case 'b':
++			bursts = atoi(optarg);
++			break;
++		case 'l':
++			len = atoi(optarg);
++			break;
++		case 'V':
++		case 'P':
++			comma = strchr(optarg, ',');
++			if (!comma)
++				error(1, 0, "-%c needs outer saddr,daddr", c);
++			*comma = '\0';
++			parse_addr(optarg, &osaddr);
++			parse_addr(comma + 1, &odaddr);
++			if (c == 'V')
++				vxlan = true;
++			else
++				sixinfour = true;
++			break;
++		case 'm':
++			parse_mac(optarg, inner_dmac);
++			break;
++		case 'F':
++			fixed_outer = true;
++			break;
++		case 'O':
++			incr_outer = true;
++			break;
++		case 'w':
++			wait_ms = atoi(optarg);
++			break;
++		case 'c':
++			stop = atoi(optarg);
++			break;
++		default:
++			error(1, 0, "bad option");
++		}
++	}
++	if (tx == rx || !ifname || len < 1 || len > 1400 || segs < 1 ||
++	    bursts < 1 || (vxlan && sixinfour) ||
++	    (fixed_outer && incr_outer) || (fixed_id && no_inner))
++		error(1, 0, "usage: see the comment at the top of %s",
++		      __FILE__);
++
++	/* no protocol until the ring is set up, and none to send */
++	fd = socket(AF_PACKET, SOCK_RAW, 0);
++	if (fd < 0)
++		error(1, errno, "socket");
++	sll.sll_family = AF_PACKET;
++	sll.sll_protocol = rx ? htons(ETH_P_ALL) : 0;
++	sll.sll_ifindex = if_nametoindex(ifname);
++	if (!sll.sll_ifindex)
++		error(1, errno, "%s", ifname);
++	if (rx)
++		rx_setup(fd);
++	if (bind(fd, (struct sockaddr *)&sll, sizeof(sll)))
++		error(1, errno, "bind");
++	sll.sll_halen = ETH_ALEN;
++	memcpy(sll.sll_addr, dmac, ETH_ALEN);
++
++	c = tx ? do_tx(fd, &sll) : do_rx(fd);
++	close(fd);
++	return c;
++}
+diff --git a/tools/testing/selftests/net/tcp_fixedid.sh b/tools/testing/selftests/net/tcp_fixedid.sh
+new file mode 100755
+index 0000000000000..b6cb0196c0469
+--- /dev/null
++++ b/tools/testing/selftests/net/tcp_fixedid.sh
+@@ -0,0 +1,530 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# Check the IPv4 IDs of a TCP stream that GRO merged and software
++# segmentation split again across a tunnel. A sender in NSRC writes
++# segments with fixed or incrementing IDs onto a veth with GRO on in
++# NRTR, which forwards the merged packets:
++#
++#  encap:       into an IPIP, GRE or VXLAN tunnel over IPv4 or IPv6,
++#               segmented on the underlay towards NMID
++#  decap:       out of VXLAN, received from NSRC with one header fixed and
++#               the other incrementing, into an IPIP tunnel towards NMID
++#  encap+decap: into a tunnel that NMID ends without segmenting, and on
++#               to NDST, segmented there
++#  6in4:        IPv6 TCP in IPv4 with fixed or incrementing outer IDs,
++#               forwarded without decapsulation towards NMID
++#  esp:         into an ESP SA in tunnel or transport mode offloaded to
++#               netdevsim, which segments the packet in software and does
++#               not encrypt it, also after decapsulation out of VXLAN, with
++#               plain and with fraglist GRO, and with the IDs of the VXLAN
++#               header fixed
++#
++# The inner IDs must come out as they went in, the outer IDs of 6in4 as
++# well, and the IDs of a new outer IPv4 header must be unique, or for ESP
++# tunnel mode, whose outer IDs start at 0 for each packet with DF set,
++# increment within each packet. ESP transport mode keeps the sender's IPv4
++# header and its ID. A run in which GRO merged nothing is skipped.
++
++source lib.sh
++
++NSRC=""
++NRTR=""
++NMID=""
++NDST=""
++
++SEGS=40
++BURSTS=10
++TOTAL=$((SEGS * BURSTS))
++INNER_SRC=10.1.0.1
++INNER_DST=10.9.0.2
++VX_MAC=02:00:00:00:00:42
++TUN_MAC=02:00:00:00:00:99
++MID_MAC=02:00:00:00:00:98
++TX=tcp_fixedid
++NSIM_ID=$((RANDOM % 1024 + 1024))
++NSIM_BUS=/sys/bus/netdevsim
++NSIM_IDS=()
++
++NOSEG="tso gso tx-gre-segmentation tx-gre-csum-segmentation
++       tx-ipxip4-segmentation tx-ipxip6-segmentation
++       tx-udp_tnl-segmentation tx-udp_tnl-csum-segmentation"
++
++# nsim_add <id> <ns>: create netdevsim device <id> with one port in <ns>,
++# record <id> for nsim_del and put the port's name in NSIM_DEV
++nsim_add() {
++	NSIM_DEV=""
++	echo "$1 1" | ip netns exec "$2" tee "$NSIM_BUS/new_device" \
++		>/dev/null 2>&1 || return 1
++	NSIM_IDS+=("$1")
++	NSIM_DEV=$(ip netns exec "$2" ls "$NSIM_BUS/devices/netdevsim$1/net")
++	[ -n "$NSIM_DEV" ]
++}
++
++# nsim_del: delete the netdevsim devices that nsim_add created
++nsim_del() {
++	local id
++
++	for id in "${NSIM_IDS[@]}"; do
++		echo "$id" > "$NSIM_BUS/del_device"
++	done
++	NSIM_IDS=()
++}
++
++# nsim_link <ns> <dev> <peer ns> <peer dev>: link two netdevsim ports
++nsim_link() {
++	local ifa ifb fda fdb ret=0
++
++	ifa=$(ip netns exec "$1" cat "/sys/class/net/$2/ifindex") || return 1
++	ifb=$(ip netns exec "$3" cat "/sys/class/net/$4/ifindex") || return 1
++	exec {fda}<"/var/run/netns/$1" || return 1
++	exec {fdb}<"/var/run/netns/$3" || { exec {fda}<&-; return 1; }
++	echo "$fda:$ifa $fdb:$ifb" 2>/dev/null > "$NSIM_BUS/link_device" ||
++		ret=1
++	exec {fda}<&- {fdb}<&-
++	return "$ret"
++}
++
++cleanup() {
++	nsim_del
++	cleanup_all_ns
++	rm -f "$RESULT"
++}
++
++trap cleanup EXIT
++
++# NSRC s0 - r0 NRTR r1 - m1 NMID m2 - d2 NDST
++setup() {
++	setup_ns NSRC NRTR NMID NDST || return "$ksft_skip"
++
++	ip link add s0 netns "$NSRC" type veth peer name r0 netns "$NRTR"
++	ip link add r1 netns "$NRTR" type veth peer name m1 netns "$NMID"
++	ip link add m2 netns "$NMID" type veth peer name d2 netns "$NDST"
++
++	ip -n "$NRTR" addr add 10.1.0.2/24 dev r0
++	ip -n "$NRTR" addr add 10.2.0.1/24 dev r1
++	ip -n "$NRTR" addr add fd02::1/64 dev r1 nodad
++	ip -n "$NMID" addr add 10.2.0.2/24 dev m1
++	ip -n "$NMID" addr add fd02::2/64 dev m1 nodad
++	ip -n "$NMID" addr add 10.4.0.1/24 dev m2
++	ip -n "$NDST" addr add 10.4.0.2/24 dev d2
++	ip -n "$NSRC" link set s0 up
++	ip -n "$NRTR" link set r0 up
++	ip -n "$NRTR" link set r1 up
++	ip -n "$NMID" link set m1 up
++	ip -n "$NMID" link set m2 up
++	ip -n "$NDST" link set d2 up
++
++	ip netns exec "$NRTR" sysctl -qw net.ipv4.ip_forward=1
++	ip netns exec "$NMID" sysctl -qw net.ipv4.ip_forward=1
++	for ns in "$NRTR" "$NMID"; do
++		ip netns exec "$ns" sysctl -qw net.ipv4.conf.all.rp_filter=0 \
++			net.ipv4.conf.default.rp_filter=0
++	done
++
++	# veth passes packets to GRO only if the sender does not do TSO
++	ip netns exec "$NRTR" ethtool -K r0 gro on >/dev/null ||
++		return "$ksft_skip"
++	ip netns exec "$NSRC" ethtool -K s0 tso off >/dev/null ||
++		return "$ksft_skip"
++	# release the sender's segments in bursts for GRO to merge
++	tc -n "$NSRC" qdisc add dev s0 root netem slot 20ms 20ms \
++		packets "$SEGS" || return "$ksft_skip"
++}
++
++# tunnel <ns> <name> <type> <family> <local> <remote>
++tunnel() {
++	local ns=$1 name=$2 type=$3 family=$4 local=$5 remote=$6
++
++	case "$type" in
++	ipip)
++		if [ "$family" = 4 ]; then
++			ip -n "$ns" link add "$name" type ipip \
++				local "$local" remote "$remote"
++		else
++			ip -n "$ns" link add "$name" type ip6tnl mode ipip6 \
++				local "$local" remote "$remote" encaplimit none
++		fi ;;
++	gre)
++		if [ "$family" = 4 ]; then
++			ip -n "$ns" link add "$name" type gre \
++				local "$local" remote "$remote"
++		else
++			ip -n "$ns" link add "$name" type ip6gre \
++				local "$local" remote "$remote" encaplimit none
++		fi ;;
++	vxlan)
++		ip -n "$ns" link add "$name" address "$TUN_MAC" type vxlan \
++			id 7 dstport 4789 local "$local" remote "$remote" \
++			nolearning ;;
++	esac || return 1
++	# no IPv6 link-local traffic in the tx_packets of the tunnel
++	ip netns exec "$ns" sysctl -qw "net.ipv6.conf.$name.disable_ipv6=1"
++	ip -n "$ns" link set "$name" up
++}
++
++# route_into <ns> <dev>: send INNER_DST into <dev>
++route_into() {
++	ip -n "$1" route add "$INNER_DST/32" dev "$2"
++	ip -n "$1" neigh add "$INNER_DST" lladdr "$TUN_MAC" dev "$2" \
++		2>/dev/null
++	return 0
++}
++
++# noseg <ns> <dev>: segment everything in software before <dev>
++noseg() {
++	local f
++
++	for f in $NOSEG; do
++		ip netns exec "$1" ethtool -K "$2" "$f" off >/dev/null 2>&1
++	done
++}
++
++tx_packets() {
++	ip netns exec "$1" cat "/sys/class/net/$2/statistics/tx_packets"
++}
++
++# fwd_packets <ns>: packets forwarded, a GSO packet counting once
++fwd_packets() {
++	ip netns exec "$1" cat /proc/net/snmp | awk '/^Ip: [0-9]/ { print $7 }'
++}
++
++# check <name> <result> <want: fixed|incr|none> <outer: 0|unique|incr|fixed>
++# <sent>: <sent> is the number of packets forwarded, a GSO packet counting
++# once; want none for segments without an inner IPv4 header
++check() {
++	local name=$1 res=$2 want=$3 outer=$4 sent=$5
++	local frames outer_ids inner_ids inner_bad outer_incr drops outer_bad
++	local incr
++
++	read -r _ frames _ _ _ outer_ids _ inner_ids _ inner_bad _ outer_incr \
++		_ drops _ outer_bad <<< "$res"
++	RET=0
++	if [ -z "$outer_bad" ]; then
++		check_err 1 "no result from the receiver${res:+: $res}"
++		log_test "$name"
++		return
++	fi
++	check_err "$drops" "receiver dropped $drops frames"
++	check_err $((frames != TOTAL)) "$frames of $TOTAL segments received"
++	check_err "$inner_bad" "$inner_bad inner IDs not sent"
++	check_err "$outer_bad" "$outer_bad outer IDs not sent"
++	if [ "$want" = fixed ]; then
++		check_err $((inner_ids != 1)) "$inner_ids inner IDs, want 1"
++	elif [ "$want" = incr ]; then
++		check_err $((inner_ids != TOTAL)) \
++			"$inner_ids inner IDs, want $TOTAL"
++	fi
++	# the outer IDs of packets that GRO did not merge show nothing
++	if [ "$RET" -eq 0 ] && [ "$sent" -ge "$TOTAL" ]; then
++		ret_set_ksft_status "$ksft_skip" "GRO did not merge"
++		log_test "$name"
++		return
++	fi
++	if [ "$outer" = unique ]; then
++		check_err $((outer_ids != frames)) \
++			"$outer_ids outer IDs for $frames segments"
++	elif [ "$outer" = fixed ]; then
++		check_err $((outer_ids != 1)) "$outer_ids outer IDs, want 1"
++	elif [ "$outer" = incr ]; then
++		# all but the first segment of each packet
++		incr=$((frames - sent))
++		check_err $((outer_incr < incr)) \
++			"$outer_incr outer IDs increment, want $incr"
++	fi
++	log_test "$name"
++}
++
++# capture <ns> <dev> <want: fixed|incr|none> [<outer: fixed|incr>]: start
++# the receiver in the background, pid in CAP_PID, and wait until it is
++# bound; want none for segments without an inner IPv4 header, which the
++# receiver then counts as an ID not sent; with <outer> it checks the outer
++# IDs against those the sender wrote
++capture() {
++	local f="" o=""
++
++	case "$3" in
++	fixed) f=-f ;;
++	none) f=-N ;;
++	esac
++	[ "$4" = fixed ] && o=-F
++	[ "$4" = incr ] && o=-O
++	: > "$RESULT"
++	ip netns exec "$1" "$TX" -R -i "$2" -c "$TOTAL" -w 3000 $f $o \
++		> "$RESULT" &
++	CAP_PID=$!
++	if ! slowwait 10 grep -q ready "$RESULT"; then
++		# it must not write "ready" over the message
++		kill_process "$CAP_PID"
++		echo "not bound within 10 s" > "$RESULT"
++	fi
++}
++
++run_encap() {
++	local type=$1 family=$2 want=$3
++	local r0mac t0 laddr=10.2.0.1 raddr=10.2.0.2
++	local f=""
++
++	if ! setup; then
++		log_test_skip "encap $type IPv$family, $want: setup"
++		return
++	fi
++	if [ "$family" = 6 ]; then
++		laddr=fd02::1
++		raddr=fd02::2
++	fi
++	if ! tunnel "$NRTR" tun0 "$type" "$family" "$laddr" "$raddr"; then
++		log_test_skip "encap $type IPv$family, $want: no device"
++		cleanup_all_ns
++		return
++	fi
++	route_into "$NRTR" tun0
++	noseg "$NRTR" r1
++
++	r0mac=$(ip -n "$NRTR" -br link show r0 | awk '{ print $3 }')
++	capture "$NMID" m1 "$want"
++	t0=$(tx_packets "$NRTR" tun0)
++	[ "$want" = fixed ] && f=-f
++	ip netns exec "$NSRC" "$TX" -T -i s0 -M "$r0mac" -s "$INNER_SRC" \
++		-d "$INNER_DST" -n "$SEGS" -b "$BURSTS" $f
++	wait "$CAP_PID"
++	check "encap $type IPv$family, $want inner IDs" \
++		"$(tail -n 1 "$RESULT")" "$want" \
++		"$([ "$family" = 4 ] && echo unique || echo 0)" \
++		$(($(tx_packets "$NRTR" tun0) - t0))
++	cleanup_all_ns
++}
++
++# run_decap <fixed: inner|outer>: VXLAN from NSRC, decapsulated in NRTR
++run_decap() {
++	local fixed=$1 want=incr flags=-F
++	local r0mac t0
++
++	setup || { log_test_skip "decap, fixed $fixed: setup"; return; }
++	ip -n "$NRTR" link add vx0 address "$VX_MAC" type vxlan id 42 \
++		dstport 4789 local 10.1.0.2 nolearning ||
++		{ log_test_skip "decap, fixed $fixed: no vxlan device"
++		  cleanup_all_ns; return; }
++	ip -n "$NRTR" addr add 10.3.0.2/24 dev vx0
++	ip -n "$NRTR" link set vx0 up
++	if ! tunnel "$NRTR" tun0 ipip 4 10.2.0.1 10.2.0.2; then
++		log_test_skip "decap, fixed $fixed: no ipip device"
++		cleanup_all_ns
++		return
++	fi
++	route_into "$NRTR" tun0
++	noseg "$NRTR" r1
++
++	if [ "$fixed" = inner ]; then
++		want=fixed
++		flags=-f
++	fi
++	r0mac=$(ip -n "$NRTR" -br link show r0 | awk '{ print $3 }')
++	capture "$NMID" m1 "$want"
++	t0=$(tx_packets "$NRTR" tun0)
++	ip netns exec "$NSRC" "$TX" -T -i s0 -M "$r0mac" -s 10.3.0.1 \
++		-d "$INNER_DST" -n "$SEGS" -b "$BURSTS" \
++		-V 10.1.0.1,10.1.0.2 -m "$VX_MAC" $flags
++	wait "$CAP_PID"
++	check "decap VXLAN with fixed $fixed IDs, into IPIP" \
++		"$(tail -n 1 "$RESULT")" "$want" unique \
++		$(($(tx_packets "$NRTR" tun0) - t0))
++	cleanup_all_ns
++}
++
++# run_encap_decap <type>: NRTR encapsulates, NMID decapsulates the GSO
++# packet without segmenting it and forwards it to NDST
++run_encap_decap() {
++	local type=$1
++	local r0mac t0
++
++	setup || { log_test_skip "encap+decap $type: setup"; return; }
++	if ! tunnel "$NRTR" tun0 "$type" 4 10.2.0.1 10.2.0.2 ||
++	   ! tunnel "$NMID" tun0 "$type" 4 10.2.0.2 10.2.0.1; then
++		log_test_skip "encap+decap $type: no $type device"
++		cleanup_all_ns
++		return
++	fi
++	route_into "$NRTR" tun0
++	# VXLAN drops frames from its own address as loops
++	if [ "$type" = vxlan ]; then
++		ip -n "$NMID" link set tun0 address "$MID_MAC"
++		ip -n "$NRTR" neigh replace "$INNER_DST" lladdr "$MID_MAC" \
++			dev tun0
++	fi
++	ip -n "$NMID" route add "$INNER_DST/32" via 10.4.0.2
++	ip -n "$NDST" addr add "$INNER_DST/32" dev d2
++	noseg "$NMID" m2
++
++	r0mac=$(ip -n "$NRTR" -br link show r0 | awk '{ print $3 }')
++	capture "$NDST" d2 fixed
++	t0=$(tx_packets "$NRTR" tun0)
++	ip netns exec "$NSRC" "$TX" -T -i s0 -M "$r0mac" -s "$INNER_SRC" \
++		-d "$INNER_DST" -n "$SEGS" -b "$BURSTS" -f
++	wait "$CAP_PID"
++	check "encap+decap $type, fixed inner IDs" "$(tail -n 1 "$RESULT")" \
++		fixed 0 $(($(tx_packets "$NRTR" tun0) - t0))
++	cleanup_all_ns
++}
++
++# run_6in4 <outer: fixed|incr>: NRTR forwards IPv6 TCP in IPv4 from NSRC
++# to NMID without decapsulating it
++run_6in4() {
++	local outer=$1 want=unique flags=""
++	local r0mac t0
++
++	setup || { log_test_skip "6in4, $outer outer IDs: setup"; return; }
++	noseg "$NRTR" r1
++	if [ "$outer" = fixed ]; then
++		want=fixed
++		flags=-F
++	fi
++
++	r0mac=$(ip -n "$NRTR" -br link show r0 | awk '{ print $3 }')
++	capture "$NMID" m1 none "$outer"
++	t0=$(fwd_packets "$NRTR")
++	ip netns exec "$NSRC" "$TX" -T -i s0 -M "$r0mac" -P 10.1.0.1,10.2.0.2 \
++		-n "$SEGS" -b "$BURSTS" $flags
++	wait "$CAP_PID"
++	check "6in4, $outer outer IDs" "$(tail -n 1 "$RESULT")" none "$want" \
++		$(($(fwd_packets "$NRTR") - t0))
++	cleanup_all_ns
++}
++
++# run_esp <mode> [vxlan [list|outer]]: NRTR forwards into an ESP SA in
++# tunnel or transport mode, offloaded to a netdevsim port with TSO off and
++# linked to a netdevsim port in NMID; with vxlan the stream comes out of a
++# VXLAN tunnel that NRTR ends, with list after fraglist GRO, with outer
++# with fixed IDs in the VXLAN header only
++run_esp() {
++	local mode=$1 via=$2 opt=$3 want=fixed f=-f
++	local key=0x3132333435363738393031323334353664636261
++	local src=10.5.0.1 dst=10.5.0.2 outer=incr isrc=$INNER_SRC
++	local r0mac rdev mdev t0 name
++	local vxargs=()
++
++	[ "$via" = vxlan ] && isrc=10.3.0.1
++	if [ "$mode" = transport ]; then
++		src=$isrc
++		dst=$INNER_DST
++		outer=0
++	fi
++
++	name="esp $mode offload${via:+ after $via decap}"
++	[ "$opt" = list ] && name="$name, fraglist GRO"
++	[ "$opt" = outer ] && name="$name, fixed outer IDs"
++	setup || { log_test_skip "$name: setup"; return; }
++	if [ "$via" = vxlan ]; then
++		vxargs=(-V "10.1.0.1,10.1.0.2" -m "$VX_MAC")
++		ip -n "$NRTR" link add vx0 address "$VX_MAC" type vxlan id 42 \
++			dstport 4789 local 10.1.0.2 nolearning ||
++			{ log_test_skip "$name: no vxlan device"
++			  cleanup_all_ns; return; }
++		ip -n "$NRTR" addr add 10.3.0.2/24 dev vx0
++		ip -n "$NRTR" link set vx0 up
++	fi
++	# the flag of the removed header must not reach the ESP packet
++	if [ "$opt" = outer ]; then
++		want=incr
++		f=-F
++	fi
++	# fraglist GRO records no fixed IDs: send incrementing ones
++	if [ "$opt" = list ]; then
++		want=incr
++		f=""
++		if ! ip netns exec "$NRTR" ethtool -K r0 rx-gro-list on \
++			>/dev/null; then
++			log_test_skip "$name: no fraglist GRO"
++			cleanup_all_ns
++			return
++		fi
++	fi
++	if ! modprobe -q netdevsim 2>/dev/null &&
++	   [ ! -w "$NSIM_BUS/new_device" ]; then
++		log_test_skip "$name: no netdevsim"
++		cleanup_all_ns
++		return
++	fi
++	if ! nsim_add "$NSIM_ID" "$NRTR"; then
++		log_test_skip "$name: netdevsim"
++		nsim_del
++		cleanup_all_ns
++		return
++	fi
++	rdev=$NSIM_DEV
++	if ! nsim_add $((NSIM_ID + 1)) "$NMID"; then
++		log_test_skip "$name: netdevsim"
++		nsim_del
++		cleanup_all_ns
++		return
++	fi
++	mdev=$NSIM_DEV
++	if ! nsim_link "$NRTR" "$rdev" "$NMID" "$mdev"; then
++		log_test_skip "$name: no netdevsim link"
++		nsim_del
++		cleanup_all_ns
++		return
++	fi
++
++	ip -n "$NRTR" addr add 10.5.0.1/24 dev "$rdev"
++	ip -n "$NMID" addr add 10.5.0.2/24 dev "$mdev"
++	ip -n "$NRTR" link set "$rdev" up
++	ip -n "$NMID" link set "$mdev" up
++	ip -n "$NRTR" neigh add 10.5.0.2 dev "$rdev" lladdr \
++		"$(ip -n "$NMID" -br link show "$mdev" | awk '{ print $3 }')"
++	ip -n "$NRTR" route add "$INNER_DST/32" via 10.5.0.2 dev "$rdev"
++	ip netns exec "$NRTR" ethtool -K "$rdev" tso off >/dev/null
++	if ! ip -n "$NRTR" xfrm state add src "$src" dst "$dst" \
++		proto esp spi 0x100 reqid 1 mode "$mode" \
++		aead 'rfc4106(gcm(aes))' "$key" 128 \
++		offload dev "$rdev" dir out ||
++	   ! ip -n "$NRTR" xfrm policy add dir out \
++		src "$isrc/32" dst "$INNER_DST/32" \
++		tmpl src "$src" dst "$dst" proto esp reqid 1 mode "$mode"; then
++		log_test_skip "$name: no ESP offload"
++		nsim_del
++		cleanup_all_ns
++		return
++	fi
++
++	r0mac=$(ip -n "$NRTR" -br link show r0 | awk '{ print $3 }')
++	capture "$NMID" "$mdev" "$want"
++	t0=$(fwd_packets "$NRTR")
++	ip netns exec "$NSRC" "$TX" -T -i s0 -M "$r0mac" -s "$isrc" \
++		-d "$INNER_DST" -n "$SEGS" -b "$BURSTS" "${vxargs[@]}" $f
++	wait "$CAP_PID"
++	check "$name, $want inner IDs" "$(tail -n 1 "$RESULT")" \
++		"$want" "$outer" $(($(fwd_packets "$NRTR") - t0))
++	nsim_del
++	cleanup_all_ns
++}
++
++require_command ethtool
++require_command tc
++check_gen_prog "$TX"
++
++RESULT=$(mktemp)
++
++for type in ipip gre vxlan; do
++	for family in 4 6; do
++		run_encap "$type" "$family" fixed
++		run_encap "$type" "$family" incr
++	done
++done
++run_decap inner
++run_decap outer
++for type in ipip gre vxlan; do
++	run_encap_decap "$type"
++done
++run_6in4 fixed
++run_6in4 incr
++for mode in tunnel transport; do
++	run_esp "$mode"
++done
++for mode in tunnel transport; do
++	run_esp "$mode" vxlan
++	run_esp "$mode" vxlan list
++	run_esp "$mode" vxlan outer
++done
++
++exit "$EXIT_STATUS"
 -- 
 2.53.0
 
