@@ -1,95 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797084378;
-	b=xiqcfung5BYC6BE5PjqkUc73ivi30zM9WiM5GiKON3PPK05Zqig12Xkc8CwzG3MqcSzs
-	 ZVyXH9EsTWPd+ysYd7ili+VTNov4uRn5/sVAOimeix2p1X+ExncJwzDYearAIDZgZ0Vuo
-	 kAilh5DRIJivaNCTlhHh15yY6zCrvO/wbp5KyFYcSEhs7/wNQ4MxppJPryCr1vPHI/NUV
-	 I73GI+Fim9ntqJR7GeP1muBhUONf13TlW+EYgOdJj1JOyUjorvt0cxis75ATbczKxmMpZ
-	 1EKIfkfejwzSiZsr/tQ+X2ATXpcYQlRt3dFXBFv3x/heLSslKIpGAnjiqMa5dP8z4CQ==
+	t=1797084428;
+	b=J5LCfsX/tc0XO2dE+sg0rjvB6FSPC1zdGUu8EiD81Ncc+reVGAGGa3AWOYm8oGxe/xf2
+	 AZiukkPwhxqYraTrssXpwFdjuBnl8nlkEOvEm3q/AkeK85muucMjB1Mize/hSq++3GmR2
+	 fBegwwwgmiORLCGm5Ai20J/Fz5m6gEiNORHq2UtUqLfpTi472+NnB7EvbJepU1xvm3m+L
+	 m1FpRgTID4ngP5BA5axq/RNB9EgZUmnHkHTpcGTsxbhr+ls+696NDd2TCOxm5p1HYMXOA
+	 hjyn7AQ7wFk2yzuhzDzEs9LPRo6qY18KbYq2Mhx2R4bDmvvxbANWEth7ZycLLF1yLHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797084378;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=uuW7j/KfTAl8mXF2afqzTtvqIGcGmtCPb7KIJWwOM/Q=;
-	b=jYkyE0tL5gUESt0MxG06CibG8IglCAbescJw57Lki1HvQCXVByl2t17yqTqjDVJmGYbU
-	 I4KjUCpl9xa/TDF5tWL09+w6P9oQOodRyhfajjDSYye9vCgHhAa3ijnG5qOPPfkxaEh2f
-	 +iwxT1oFW6emxz80YLo1b7r2dNOza8qFTbLQA10UfK6lazQ+7A4pVsL8/ghZn9r8nT6SK
-	 fhoH/x3Jyszaf8ePE41S5n7LdT95oOItgdTRSXwtud7chsAE084wSWnT7mRqROLg5wZIP
-	 olRKzih91s+VKTFG4jwIsdVBql7Xka65jAIpVwRpdyb78YUm1ZXy2SN8k6PjrTev8WQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797084428;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=AUhp0EzvJFAqITzKcTxBaRu62E7gsoflPhWsXpqbBm8=;
+	b=RF0BLeWQ1W96k5qR4+c94fA4SsUmOIjK9xaAJKDCBJMGNGMEScvEzqG9P/37cQ5ScIGh
+	 B32UbMERfx3jF8aPpKwd+N2usSGs26ERi2P1hz6XjvRW/0W8vGBOJbAH0/Rvin7tnI1Y6
+	 ZLwh+eber0/+dnYVGwwc8a5+6uMoWBdiHPvNBc3RCw7vAcMhAhR7rs8w031tJvSbuykhR
+	 liUpxgYMbl1JHCveIQOJ0SvEqVDhHkGCnGdJfk3lyvnCZdmWmbC8cCS5APAOzERz8hh8H
+	 KHQ02dCg2xIwm6dTDzrvAUBwg5e2RTW1jSsrzIRCxHc1VIkz0TzwSpHOtG8vIOJwS7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IkJS09Ud;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C900606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 14:06:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C900606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=TVKfhTti;
+	arc=none smtp.remote-ip=111.22.67.135
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 47510606A327;
+	Sat, 12 Dec 2026 14:07:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47510606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IkJS09Ud
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso1445005e9.3
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 06:06:18 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=TVKfhTti
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797084377; x=1797689177; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uuW7j/KfTAl8mXF2afqzTtvqIGcGmtCPb7KIJWwOM/Q=;
-        b=IkJS09UdHnSTh08F2fK5BSBtQ/YV6ZiJDCPgFAbc8mKETedkd3NE7HeT/Ar+D2mQch
-         b6oNMcu4DGA1C8JVaC707AdAy1zHUhnWqeGVXPj6H0K19P/QYlmTBOdLwgiqnk5Ja+XQ
-         EgdwK/zuJJrpUgzGXi+YgUmvOal0LT5J/TFQy5jdrDGCWp53HTnCqFglOuVww+qUW+fP
-         CRVEv26BGLEN7dAF1vh9Fr7Kb3Qcchf3GXbGR1cq8wfSP1I6BvcB4ENkjHZp/5p2GJI2
-         9dFXbvvJ06Z4Mw5CMtC3Ti1gINUeQ77wHuQqsiE5EtkvKupwWbVFlhyI2qrJK+flWINT
-         h1og==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797084377; x=1797689177;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uuW7j/KfTAl8mXF2afqzTtvqIGcGmtCPb7KIJWwOM/Q=;
-        b=DJocIH8Me9uqcUhOhURYs5U0H5Cc8/GSsuz/AGoDE37oyAhPe9BDrOlsGyTFI5YzNW
-         0yRdwXx0YMnDb9QFWKp5BsiLq2webkk0fjsl8HBRzSVbrJyrJkLbYHIzmtsPje0PVv7j
-         cKnnOvN+sJxocwhkhSSZ9ab44X9Bv3hqXBsfwelObaIAfc5c6dcYjwZVqFjK7ASqdbaA
-         J++FS5XKcPUiMKO6L0wDgIqxaYTlnaIvxrBXDAu1JMCsIhKwa54MXP6lwUZbWQomOLQB
-         QHvgjh4FxzRLrdtSEWBuccKIXViR8PX+5JR7J2NXfYjZdhP7XdTRL7BMuQCijCj7IuZy
-         R1qQ==
-X-Forwarded-Encrypted: i=1; AL+hErFsAFiVij1Ff6k3AurC/wTPKdFV1xh3hMzaMyTMCVuApdfRIE9sVkzFqutl+wFLIgZrPN4Aw4gXkYJBk1U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+/Dt1VXL85gspXYHgv/zTeFzfxZTr4HQpMGwAqqHM1PVZ4WskZ
-	w0ipFZ1dbGDJc+kzIIneTNMz800mh3zKbU43PD6OwdM2kfnAKLpIudRA
-X-Gm-Gg: AZFdTZekrCP2IRbdlMLnS+EH0QIQK+LnHAhDQsnu2Eupsvb6eNLNlponxBcM7JmrPnc
-	CBCjnWNP39W9oT4HFmpajp3nDWsmnBqleHDP2oyg3BZFG1H3lx9NxjHy1lSWaRgCdG6Ih7Ao+R6
-	3hn3XsU/IQhyFEF6rR1wg3ERbRV9igUdyeRts7Oq6Qy9yMbovjORxDsrYtCyr0x3ii8D+xgweL0
-	DZFR2m0eKtf0srqGB5pSlUGz9ry6mjpvb9Z8OYxdgzKX8VizlPgW5jOmYZfQTOEiv8xL57Pie+J
-	i3zaIkwZYW2hbr/xx7OwM+EdtP1XGoJtitWV+8gAhFzgczCITZEAJrMBuHSqEAfiRbQhh0LYWUi
-	B15JaWld0+I88Wfa9cp+7BV7Lr1F4rFqe+5CZQTm6Qn8sKeN6ziQiAcmSZ9/wl9ioH2qIibi+Fv
-	KZR8fvqlGz/MGW3xLWdIwOzA9o7NWl33GwTyyFsZQVysB7t19f/HeR/40QHWsVFw43A+4rBGO9q
-	FnNgz3kcyuWUWNjtG2of+eVLHL5swyzR/cfOAoxUT8bfRXHjFiA5NLqe54VghxY86oPNGaWFSKN
-	7JQCCIho9E4TWaVWVbbF8wExwzVq2Eip4kk+/c9jtBuKZgS1cZi79f32o3CXtWqs61QA+KC216j
-	ag1s/TfuTYFqLPzAEPS0x8tJkJj7prCW73vBMxAA=
-X-Received: by 2002:a05:600d:110:b0:4bc:39f8:eaf4 with SMTP id 5b1f17b1804b1-4bc39f8ec8fmr970045e9.4.1797084376609;
-        Sat, 12 Dec 2026 06:06:16 -0800 (PST)
-Received: from f.. (cst-prg-94-174.cust.vodafone.cz. [46.135.94.174])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a33c80sm107498575e9.0.2026.12.12.06.06.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 06:06:15 -0800 (PST)
-From: Mateusz Guzik <mjguzik@gmail.com>
-To: brauner@kernel.org
-Cc: viro@zeniv.linux.org.uk,
-	jack@suse.cz,
-	linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	Mateusz Guzik <mjguzik@gmail.com>,
-	kernel test robot <lkp@intel.com>
-Subject: [PATCH v2] fs: fix a sparse warning in fs/filesystems.c
-Date: Sat, 12 Dec 2026 15:06:11 +0100
-Message-ID: <20261212140611.881932-1-mjguzik@gmail.com>
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=TVKfhTti7aKUHyzidVKNuDVbk8cJjzUQ3SrEHNQIYdBxooRjslPkCmZ/zC8/zyOMBuuzhS0DJNj60
+	 kRfqa2q1rHjD5AdIwXjzie7CZUKPxekwYS0GACXlaIzIuf7MDd6v/bag7mpWnUOV7hqr/b9paQPMLM
+	 eoQBd+asiMptkWEE=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app07-12007 (RichMail) with SMTP id 2ee76b1d5502b29-ee90c;
+	Sat, 12 Dec 2026 22:06:58 +0800 (CST)
+X-RM-TRANSID:2ee76b1d5502b29-ee90c
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from  (unknown[8.153.199.75])
+	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b1d54f1c17-de735;
+	Sat, 12 Dec 2026 22:06:58 +0800 (CST)
+X-RM-TRANSID:2ee96b1d54f1c17-de735
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: netdev@vger.kernel.org
+Cc: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	virtualization@lists.linux.dev,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v2 3/3] virtio_net: keep the XDP program across suspend
+Date: Sat, 12 Dec 2026 06:06:41 -0800
+Message-ID: <20261212140643.47640-4-yanhaishuang@cmss.chinamobile.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com>
+References: <20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,31 +86,123 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Fixes: 36b3306779ea ("fs: cache the string generated by reading /proc/filesystems")
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261205021350.CpVtXk0E-lkp@intel.com/
-Signed-off-by: Mateusz Guzik <mjguzik@gmail.com>
+virtnet_freeze() drops the XDP program with the receive queues, and
+virtnet_restore() never installs it again. After resume packets bypass
+the program, so e.g. an XDP_DROP filter stops dropping. Detaching it
+then leaves vi->xdp_enabled set, and "ethtool -K eth0 rx-gro-hw off"
+fails with -EBUSY.
+
+Keep a reference to the program at freeze and install it on all queues
+before the device is opened at restore. Clear the guest offloads again,
+as the reset turned them back on, and drop the queue references if
+virtnet_open() fails.
+
+Found by code review and reproduced in QEMU. With the fix, XDP_DROP
+still drops and XDP_PASS still sees every packet after resume (s2idle
+on arm64 with 1 and 4 queue pairs, S3 and hibernation on x86), and
+rx-gro-hw can be turned off after detaching.
+
+Fixes: f600b6905015 ("virtio_net: Add XDP support")
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 ---
+ drivers/net/virtio_net.c | 40 ++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 38 insertions(+), 2 deletions(-)
 
-- drop the null cast, updated sparse no longer warns on it
-
- fs/filesystems.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/fs/filesystems.c b/fs/filesystems.c
-index a09f4fd95ac0..b15bf7c833ab 100644
---- a/fs/filesystems.c
-+++ b/fs/filesystems.c
-@@ -283,7 +283,8 @@ static __cold noinline int regen_filesystems_string(void)
- 	new->string[newlen] = '\0';
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index fea8ce256eed..158a6171b072 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -401,6 +401,9 @@ struct virtnet_info {
+ 	/* xdp_queue_pairs may be 0, when xdp is already loaded. So add this. */
+ 	bool xdp_enabled;
  
- 	spin_lock(&file_systems_lock);
--	old = file_systems_string;
-+	old = rcu_dereference_protected(file_systems_string,
-+					lockdep_is_held(&file_systems_lock));
++	/* XDP program kept across freeze/restore */
++	struct bpf_prog *frozen_xdp_prog;
++
+ 	/* I like... big packets and I cannot lie! */
+ 	bool big_packets;
  
- 	/*
- 	 * Did someone beat us to it?
+@@ -5806,6 +5809,25 @@ static void virtnet_freeze_down(struct virtio_device *vdev)
+ }
+ 
+ static int init_vqs(struct virtnet_info *vi);
++static int virtnet_clear_guest_offloads(struct virtnet_info *vi);
++static void free_receive_bufs(struct virtnet_info *vi);
++
++static void virtnet_restore_xdp(struct virtnet_info *vi)
++{
++	struct bpf_prog *prog = vi->frozen_xdp_prog;
++	int i;
++
++	if (!prog)
++		return;
++
++	vi->frozen_xdp_prog = NULL;
++	bpf_prog_add(prog, vi->max_queue_pairs - 1);
++	for (i = 0; i < vi->max_queue_pairs; i++)
++		rcu_assign_pointer(vi->rq[i].xdp_prog, prog);
++
++	/* The reset turned the guest offloads back on */
++	virtnet_clear_guest_offloads(vi);
++}
+ 
+ static int virtnet_restore_up(struct virtio_device *vdev)
+ {
+@@ -5825,12 +5847,13 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ 	rtnl_lock();
+ 
+ 	virtnet_send_mac_address(vi, vi->dev->dev_addr);
++	virtnet_restore_xdp(vi);
+ 
+ 	if (netif_running(vi->dev)) {
+ 		err = virtnet_open(vi->dev);
+ 		if (err) {
+ 			rtnl_unlock();
+-			goto err_destroy_pools;
++			goto err_free_bufs;
+ 		}
+ 	}
+ 
+@@ -5846,9 +5869,10 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ 	enable_rx_mode_work(vi);
+ 	return 0;
+ 
+-err_destroy_pools:
++err_free_bufs:
+ 	virtio_reset_device(vdev);
+ 	free_unused_bufs(vi);
++	free_receive_bufs(vi);
+ 	virtnet_destroy_page_pools(vi);
+ 	virtnet_del_vqs(vi);
+ 	return err;
+@@ -5856,6 +5880,10 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ err_del_vqs:
+ 	virtio_reset_device(vdev);
+ 	virtnet_del_vqs(vi);
++	if (vi->frozen_xdp_prog) {
++		bpf_prog_put(vi->frozen_xdp_prog);
++		vi->frozen_xdp_prog = NULL;
++	}
+ 	return err;
+ }
+ 
+@@ -7275,6 +7303,14 @@ static __maybe_unused int virtnet_freeze(struct virtio_device *vdev)
+ 
+ 	virtnet_cpu_notif_remove(vi);
+ 	virtnet_freeze_down(vdev);
++
++	/* remove_vq_common() drops the XDP program, keep it for restore */
++	rtnl_lock();
++	vi->frozen_xdp_prog = rtnl_dereference(vi->rq[0].xdp_prog);
++	if (vi->frozen_xdp_prog)
++		bpf_prog_inc(vi->frozen_xdp_prog);
++	rtnl_unlock();
++
+ 	remove_vq_common(vi);
+ 
+ 	return 0;
 -- 
-2.53.0
+2.43.0
+
+
 
