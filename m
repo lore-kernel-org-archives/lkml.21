@@ -1,70 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.105.129.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797081146;
-	b=jM/WEgcdFYXUmC6Frtt0xkyIF8mdEuR6KBGk2mflI4UPbtUlyHASj0aHUXafwr9N9ZG9
-	 UEZ79UQ99W+CHlrrN6DpTY+4R1e6onQsUmeUqUcDfyjZgKju4f0z1xrrQ50tKBYAFL7+0
-	 jiOwuX1lzeLX3SSPJk1QoeAGftSaqDkjhp+ju4RgTW/OBE0u61O29Fc8KCbM41mbRffD0
-	 oKWU7g+QiKaJp2KnlaxLRCTHUXpETXD2C7UDYaJ5ormJ/4K8bwKCfDikzEoJ8b8ktwuMw
-	 vC8KfUFuhsJnF/L3SAXqE/ex0AXh3ExL5csqasVvVWmy5gPo+RhSIqi/0LI1nm42dtg==
+	t=1797081162;
+	b=zWEF/ivn4kzdzI/gyXJG63pZ4tkpFhJCRyweD2z/Vetz+3tle5LjmdLky2zrTEOOfKb4
+	 8WmFFq6BZoxEye3xfymaYHSCV8mBCsJccKEFbUQ1YU2fliL/0YKvcaAyzVzjJ8MUSf9CT
+	 nsgJeYTzZEi2ZuTPnQHEbdkwDy25Yzfs2MOSMrR+0UyTelQ7kpAoRXpN02GczEJotliko
+	 csSe3p5kBxWIguOWY4XcWa4tf6fO94FhWp9mo0uaumD9yr4ldO6aeGpqLi5D8yi5FLHKc
+	 8cr6f+wduVtazzpd/AdTHkOnjNn4GJLZ/3XczVmPYCTrkMmpAGC+b9kqnhV6F29+xvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797081146;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Originating-IP:Date:
-	 X-CM-HeaderCharset:From:To:Cc:Subject:X-Priority:X-Mailer:
-	 X-CM-CTRLMSGS:Content-Transfer-Encoding:Content-Type:MIME-Version:
-	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-CM-DELIVERINFO:X-Coremail-Antispam;
-	bh=K+m2xSQUbJkzs4jjsOCupSfsSYypng2uQm77MNsS+R0=;
-	b=Iaf6tloTr9YFND6liFxgQKJFJqqt0d3XzmYEsmg0ac9ZEZ4WeH8LBns6vuGWt6Yis0Dw
-	 l/Q4xgdu8MlEmyPh0HWUJEN1SMwqL+/SJL1yHIXCXaIkwbU5oQ2z2Sita1LLIqDIU++C4
-	 O27bbNZ/hjeJo4SBVygDlCXPCiwFIZvB0w05k0I+xJ+wLE6HB8hEfOktrUQa405qnnmgd
-	 cwZnY0bLowehXIQU95CVmAT4h8kxfrqaBNL5CAc0cJC7zbnooAyl9HLIFTYpHof2yvbTO
-	 BgaMZ2COLktmO+e5SxBVqFhCPJmHPXfYtzYIGkuWhHn69lJZt/RVcAfLpr/mU8FtKmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797081162;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=+8K9KKKNh+aSF7j6q8FK1f33Tu/m0cjPA3ON8bKEhBY=;
+	b=446mqw/UpbNlX2GponRQKtYubQusc9fRNssqEt8whUIZhPoViZuT5wTsSy2R0jj2l1zg
+	 QDvG+ubwy4mnhBa05XsHJPp4x8VmN7ekM+cQ0WzOYn6iLGyZ5Ew6q+L7Sd8M/YY7GpX4/
+	 KcAXk1RFhbnmGLd0sqFJN5p7hA4JeX3A/h/riel8A+cd87zumIimc2k67qcEoit4TkWGE
+	 l4jqjfMLvCNu7rk08qEzlzKSPrZQRVTb/YO0Jm0saEzK8iF766mDpsnBWsnHcoTNNeZbN
+	 YLGnGyRFHG0T9jU3Yf42nmkEWk27ax4poWk2rUz87mLJUoDsrT906bhL4X2tdF7uWaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pku.edu.cn;
-	spf=pass smtp.mailfrom=pku.edu.cn;
-	dkim=pass header.d=pku.edu.cn header.i=@pku.edu.cn header.a=rsa-sha256 header.s=dkim header.b=tLgEwuZu;
-	arc=none smtp.remote-ip=162.105.129.180
-Received: from pku.edu.cn (mx17.pku.edu.cn [162.105.129.180])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=aNWWHD18;
+	arc=none smtp.remote-ip=209.85.167.52
+Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 820D2606A31A;
-	Sat, 12 Dec 2026 13:12:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 820D2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E97D606A32C
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 13:12:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E97D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=pku.edu.cn header.i=@pku.edu.cn header.a=rsa-sha256 header.s=dkim header.b=tLgEwuZu
-Received: from pku.edu.cn (unknown [120.244.216.120])
-	by mtasvr (Coremail) with SMTP id _____7Dw_YowSB1rNnUDAA--.7996S3;
-	Sat, 12 Dec 2026 21:12:17 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=aNWWHD18
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5be53e5fce1so2398456e87.1
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 05:12:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=pku.edu.cn; s=dkim; h=Received:Date:From:To:Cc:Subject:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID;
-	bh=K+m2xSQUbJkzs4jjsOCupSfsSYypng2uQm77MNsS+R0=; b=tLgEwuZuIcxk1
-	lj3X6QReFk7LlEJVe80PtiAF4hi0bPlgtm7dBs4UuJrcpqCyOFa5y6onxJNxIKew
-	A6AK7r2dw7pti+9Gkw6IiayjKbbALgnf7FdA0eNwFXOakeTpqzl7hIO2YnrPN7ql
-	ScmXa7ZzGYoYPPQF1fnH2sygyNXsRs=
-Received: from xywang2018$pku.edu.cn ( [120.244.216.120] ) by
- ajax-webmail-front01 (Coremail) ; Sat, 12 Dec 2026 21:11:13 +0800
- (GMT+08:00)
-Date: Sat, 12 Dec 2026 21:11:13 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: "Xinyu Wang" <xywang2018@pku.edu.cn>
-To: "Jacopo Mondi" <jacopo@jmondi.org>,
-	"Mauro Carvalho Chehab" <mchehab@kernel.org>,
-	linux-media@vger.kernel.org, linux-renesas-soc@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	yuanfuxie@stu.pku.edu.cn
-Subject: [PATCH] media: renesas-ceu: free the IRQ before the video device
- release
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2026.1-cmXT5 build
- 20260918(16c4a0c3) Copyright (c) 2002-2026 www.mailtech.cn
- mispb-1ea67e80-64e4-49d5-bd9f-3beeae24b9f2-pku.edu.cn
-X-CM-CTRLMSGS: =?B?cIv5fDiH6nJ5xwDR7hwMki1N8jM=
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+        d=resnulli.us; s=google; t=1797081159; x=1797685959; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+8K9KKKNh+aSF7j6q8FK1f33Tu/m0cjPA3ON8bKEhBY=;
+        b=aNWWHD18KByeoGvPWLDwoWjZVq4FAyJLvKoa0ZbuIDJd9QXs0xoiHZaZkUVsAeVrCk
+         baPt54fjjdJMcGxgpD5upZASXmZczDPeBAC+zcWvakfvFXIt2cO8JN1zJLvxqCatAqx8
+         ojvSSUyizdpf5mtCjiCW+sFMWvWq13H6DhSwPlZaU2N2TgSREOWU5O8GVzXWKqbUHUWm
+         zPPV+YrDPenZT7k1RUNRi6HxhKGMtOYCmLHKSpS69bKgD14fAZwVI3o/iDcXCMDFrq9C
+         eIWOQ2zBnR1x1/9nZkStB8D9tkd31X1UaE2TFpxqFizOYHcVCyTpQ2DWMv71KXu9voML
+         LiVg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797081159; x=1797685959;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+8K9KKKNh+aSF7j6q8FK1f33Tu/m0cjPA3ON8bKEhBY=;
+        b=WjPgRWd7lcP2KEOs4MSQWNEjAE7RvfGKt97VaBGrJuO2+Ow9AWdVZV7gUKLuYIZgbS
+         +ZbX8NIWQzCg5/jfKxRi3t5bntDrwnHbveLoVsoteBVdx2ckjVNujoJsx6RIR5q0BdSk
+         iJt496wXdnGmvT5+OSuNdeNsODP5EbK9RkXFI/Tp7rYF4xSJKFRChsY9o1EOXCrwK0oB
+         80PjIGbBBkfVbr7HIxfI/grhTssMVfs37qtiUbDyJ6ljOcMbx3qeN56UFQWQ07yiUT2k
+         9ScfOll04hb/iWlyaLk/upFyUgFz1ds1/9uEb4Xbt/Mi+oASUP9IjjgE5Jzwvzeeoyfs
+         RjBw==
+X-Forwarded-Encrypted: i=1; AL+hErEqlMWVPf4fZgFEmPmArHAtWw03eXfYZfJgzeeM4JagA+EB7rsQuEoPqDSb7Q1l14+ZPFZRzfidh7K+C/Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFl+EMUmvcKjZzGaXhWgUn7V0ouF+ij/O/fC9CxOFHJ2ZpXTGRW
+	wOen/DdEiGFpsAENPJjCiHYTdGUaf67GBfNGVXjmr6YrupbNuMP3MoB+9EZelo5h52w=
+X-Gm-Gg: AZFdTZeAJFR2mjDhzhrxP+UwxfTJAMdKPBZZOphv9KkZXRVyvJDaLW1mReLzUCyfhsG
+	jS5f5ZvTmbhVyiT9mDpmpOmGGKTfGu8FWBrMHUnWvUVllWtBeCNCc3GPW3x0QWfaRWIoHYoYcV/
+	Zzkjh3cRITdbv2r9lBUy723YzCXc71PCocsEAqTpB+IP47RdYJ2FkCM8zpLaF+LNuQZL3/OajdJ
+	oupTofwFeXF23daqLsCTaHDvJHlgkgrNPqsjuemJlc10NzhuOUWIIS/9qucx8RvPoWhlAY3PoBm
+	EgMc99mfR8cb4RROJp3zwBvsxKOBSCqk1r9REiOAUHfcJSF4s/gTOmCEmSH0+VYs8XXqagaNbpn
+	gDJqXxX31g/8TsMW9CkTXPnA/ujctJUvRqW3KTfiEtN54vCjJ/ZKmGHUKjyUN9Kdeqpd2zlc7Lp
+	XdwR6Zab9gAMAAhsrGV1q9tjEreBJqtSLk4/jvCufRh/bJO/ouVW15vEpJpixCOcKMb/SulPNYF
+	MEyJuJPzae39DIYULFKfDv+viL0XLQ3jNQCSvGdo78qnt/lToPsUHC2kdPm4etER/LtriN4hQiE
+	zy8t62dRjX9heqjS5ZCIsWfdJgEJIbT+ZPyjLWtJrK9ErA/jglCXbq2ewR8=
+X-Received: by 2002:a05:6512:2c90:b0:5c3:9bb4:a30e with SMTP id 2adb3069b0e04-5c51897fae4mr254251e87.56.1797081159190;
+        Sat, 12 Dec 2026 05:12:39 -0800 (PST)
+Received: from localhost ([208.127.45.21])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51af89fc1sm85925e87.22.2026.12.12.05.12.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 05:12:38 -0800 (PST)
+Date: Sat, 12 Dec 2026 14:12:34 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
+	yeoreum.yun@arm.com, dave.jiang@intel.com, nik.borisov@suse.com, 
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 11/15] ctlv: Add operation dispatch
+Message-ID: <ax1HvTr0trz-nl5X@FV6GYCPJ69>
+References: <20261113155515.2510194-1-jiri@resnulli.us>
+ <20261113155515.2510194-12-jiri@resnulli.us>
+ <yq5azeul19kx.fsf@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,86 +107,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <18f9bbe.412b6.1a26a61070d.Coremail.xywang2018@pku.edu.cn>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:5oFpogBHii_xRx1r4XhwAQ--.18874W
-X-CM-SenderInfo: ystqiiirqxkio6sn3hxhgxhubq/1tbiAgETEmsdBioBZwAGs4
-X-CM-DELIVERINFO: =?B?iGVaqaaAH6dYjNjDbLdWX9VB7tuq1FdBLAfzgqlswLboOekkiQzWkXxQs/ykEse+A/
-	76NGDB1V+/qPNYJIXrEi074swlbZuUZYcCD0xVk61Z6bDRDLAxNePD/XZIsf38Pk0YIw7j
-	56cVdxe5NXLvw3NPp79bSPWV4KqN3x2lEo2h008Jy1ZUT2WLMTpxIE68O/gj3A==
-X-Coremail-Antispam: 1Uk129KBj93XoWxGrWrWw13Gw13Zw4UAw4kZrc_yoW5uryrpr
-	W8Ga9rArW8Ga1jgw47Aw409FyrZa1rKw4fCr1vq34xC398GryUtrySvFy5Zay5GrZ5ZFWY
-	yFWFq3yrAayUZFcCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3gc02F40EFcxC0VAKzVAqx4xG6I80ewCY02Avz4vE14v_Xr7v73VFW2AG
-	mfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUO-7kC6x804xWl14x267AKxVW8JVW5JwAFc2x0x2
-	IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC6xCI17AI4xWl
-	84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26F1j6w1UM28EF7xvwVC0I7
-	IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2
-	z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082
-	IY62kv0487Mc804VCY07AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv
-	7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r
-	1j6r4UM4x0Y48IcxkI7VAKI48JM4xvF2IEb7IF0Fy267kGj4kl4wACY4xI67k04243AVAK
-	zVAKj4xxM4xvF2IEb7IF0Fy26I8I3I1lc2xSY4AK67AK6ry8MxAIw28IcxkI7VAKI48JMx
-	C20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAF
-	wI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCI42IY6xIIjxv20xvE14v26r1j6r1xMI
-	IF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4l
-	IxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8Jr1l6VACY4
-	xI67k04243AbIYCTnIWIevJa73UjIFyTuYvjxU2E_MDUUUU
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <yq5azeul19kx.fsf@kernel.org>
 
-Y2V1X3JlbW92ZSgpIGNhbGxzIHZpZGVvX3VucmVnaXN0ZXJfZGV2aWNlKCkgd2hpbGUgdGhlIGlu
-dGVycnVwdCByZXF1ZXN0ZWQKYnkgZGV2bV9yZXF1ZXN0X2lycSgpIGluIGNldV9wcm9iZSgpIGlz
-IHN0aWxsIGluc3RhbGxlZC4gIFdoZW4gdGhlIHZpZGVvCmRldmljZSBpcyBub3QgaGVsZCBvcGVu
-LCB2aWRlb191bnJlZ2lzdGVyX2RldmljZSgpIGRyb3BzIHRoZSBsYXN0CnJlZmVyZW5jZSBhbmQg
-Y2FsbHMgY2V1X3ZkZXZfcmVsZWFzZSgpLCB3aGljaCBmcmVlcyB0aGUgY2V1X2RldmljZS4gIFRo
-ZQpkZXZyZXMgYWN0aW9uIHRoYXQgZnJlZXMgdGhlIGludGVycnVwdCBydW5zIG9ubHkgYWZ0ZXIg
-cmVtb3ZlKCkgcmV0dXJucywKc28gYW4gaW50ZXJydXB0IGFycml2aW5nIGluIHRoYXQgd2luZG93
-IGVudGVycyBjZXVfaXJxKCkgd2l0aCBhIGZyZWVkCmNldV9kZXZpY2U7IHRoZSBoYW5kbGVyIHJl
-YWRzIGNldWRldi0+YmFzZSBhbmQgdGFrZXMgY2V1ZGV2LT5sb2NrLgoKS0FTQU4gcmVwb3J0cyBh
-IHNsYWItdXNlLWFmdGVyLWZyZWUgaW4gY2V1X2lycSgpIHdoZW4gdGhlIENFVSBpbnRlcnJ1cHQK
-aXMgcmFpc2VkIGFmdGVyIHRoZSB2aWRlbyBkZXZpY2UgaGFzIGJlZW4gcmVsZWFzZWQuICBUaGUg
-b2JqZWN0IGlzCmFsbG9jYXRlZCBpbiBjZXVfcHJvYmUoKSwgYW5kIHRoZSBmcmVlIHN0YWNrIGdv
-ZXMgdGhyb3VnaCB0aGUgdmlkZW8KZGV2aWNlIHJlbGVhc2UgcGF0aCB0aGF0IGNhbGxzIGNldV92
-ZGV2X3JlbGVhc2UoKToKCiAgQlVHOiBLQVNBTjogc2xhYi11c2UtYWZ0ZXItZnJlZSBpbiBjZXVf
-aXJxKzB4NDQwLzB4NGYwIFtyZW5lc2FzX2NldV0KICBSZWFkIG9mIHNpemUgOCBhdCBhZGRyIGZm
-ZmY4ODgwMDkwZjRiYjAgYnkgdGFzayBwci90dHlTMC8zNAogIENhbGwgVHJhY2U6CiAgIDxJUlE+
-CiAgIGNldV9pcnErMHg0NDAvMHg0ZjAgW3JlbmVzYXNfY2V1XQogICBfX2hhbmRsZV9pcnFfZXZl
-bnRfcGVyY3B1KzB4MTMzLzB4NTcwCiAgIGhhbmRsZV9pcnFfZXZlbnQrMHhhNC8weDFiMAogICBo
-YW5kbGVfc2ltcGxlX2lycSsweDFjNi8weDI0MAogICBoYW5kbGVfaXJxX2Rlc2MrMHg5ZC8weGQw
-CiAgIHZpcnFfZm4rMHgxZS8weDUwIFtjZXVfc3R1Yl0KICAgX19ocnRpbWVyX3J1bl9xdWV1ZXMr
-MHgyYzQvMHg2YTAKICAgaHJ0aW1lcl9pbnRlcnJ1cHQrMHgzNzkvMHg5ODAKICBBbGxvY2F0ZWQg
-YnkgdGFzayA4NDoKICAgY2V1X3Byb2JlKzB4NGUvMHg5OTAgW3JlbmVzYXNfY2V1XQogIEZyZWVk
-IGJ5IHRhc2sgNzE6CiAgIGtmcmVlKzB4MmQ5LzB4NTAwCiAgIGRldmljZV9yZWxlYXNlKzB4Yzgv
-MHgyNDAKICAga29iamVjdF9wdXQrMHgxNGQvMHgyODAKICAgZGV2aWNlX3JlbGVhc2VfZHJpdmVy
-X2ludGVybmFsKzB4MzM0LzB4NTMwCiAgIHVuYmluZF9zdG9yZSsweGQxLzB4ZjAKCkZyZWUgdGhl
-IGludGVycnVwdCBleHBsaWNpdGx5IGJlZm9yZSB0aGUgdmlkZW8gZGV2aWNlIGlzIHVucmVnaXN0
-ZXJlZCwgc28KdGhlIGhhbmRsZXIgY2FuIG5vIGxvbmdlciBydW4gb25jZSB0aGUgY2V1X2Rldmlj
-ZSBpcyBmcmVlZC4gIFRoZSBkZXZyZXMKZW50cnkgaXMgcmVtb3ZlZCBieSBkZXZtX2ZyZWVfaXJx
-KCksIGFuZCB0aGUgbGF0ZXIgZGV2cmVzX3JlbGVhc2VfYWxsKCkKZG9lcyBub3QgZnJlZSBpdCBh
-IHNlY29uZCB0aW1lLgoKRml4ZXM6IDMyZTVhNzBkYzhmNCAoIm1lZGlhOiBwbGF0Zm9ybTogQWRk
-IFJlbmVzYXMgQ0VVIGRyaXZlciIpCkNjOiBzdGFibGVAdmdlci5rZXJuZWwub3JnClJlcG9ydGVk
-LWJ5OiBZdWFuZnUgWGllIDx5dWFuZnV4aWVAc3R1LnBrdS5lZHUuY24+ClNpZ25lZC1vZmYtYnk6
-IFhpbnl1IFdhbmcgPHh5d2FuZzIwMThAc3R1LnBrdS5lZHUuY24+Ci0tLQogZHJpdmVycy9tZWRp
-YS9wbGF0Zm9ybS9yZW5lc2FzL3JlbmVzYXMtY2V1LmMgfCAgICA1ICsrKysrCiAxIGZpbGUgY2hh
-bmdlZCwgNSBpbnNlcnRpb25zKCspCgpUZXN0ZWQgb24gdjcuNC1yYzYgd2l0aCBDT05GSUdfS0FT
-QU49eSwgQ09ORklHX0RFQlVHX09CSkVDVFM9eSBhbmQKQ09ORklHX0RFQlVHX1NISVJRPXkgaW4g
-UUVNVS4gIEEgdGVzdCBtb2R1bGUgcmVnaXN0ZXJzIGEgcGxhdGZvcm0gZGV2aWNlCmZvciByZW5l
-c2FzLWNldSB3aXRoIGEgNCBLaUIgTU1JTyB3aW5kb3cgYW5kIGEgdmlydHVhbCBpbnRlcnJ1cHQs
-IHBsdXMgYW4KaTJjIHNlbnNvciBzbyB0aGF0IHRoZSBhc3luYyBub3RpZmllciBjb21wbGV0ZXMg
-YW5kIC9kZXYvdmlkZW8wIGFwcGVhcnMuCkEga3JldHByb2JlIHdpZGVucyB0aGUgd2luZG93IGFm
-dGVyIHZpZGVvX3VucmVnaXN0ZXJfZGV2aWNlKCkuICBXaXRob3V0CnRoaXMgcGF0Y2ggdGhlIEtB
-U0FOIHJlcG9ydCBhYm92ZSBhcHBlYXJzIGluIDMgb2YgMyBydW5zOyB3aXRoIGl0IGFwcGxpZWQK
-dGhlIHNhbWUgdHJpZ2dlciBwcm9kdWNlcyBubyByZXBvcnQgKDEgcnVuKS4gIFRoZSBkcml2ZXIg
-aXRzZWxmIGlzCnVubW9kaWZpZWQuICBUaGUgdGVzdCBtb2R1bGUgYW5kIHRoZSByZXByb2R1Y2Vy
-IGNhbiBiZSBwcm92aWRlZCBwcml2YXRlbHkuCkJ1aWxkIGFuZCBjaGVja3BhdGNoLnBsIC0tc3Ry
-aWN0IGFyZSBjbGVhbi4KCmRpZmYgLS1naXQgYS9kcml2ZXJzL21lZGlhL3BsYXRmb3JtL3JlbmVz
-YXMvcmVuZXNhcy1jZXUuYyBiL2RyaXZlcnMvbWVkaWEvcGxhdGZvcm0vcmVuZXNhcy9yZW5lc2Fz
-LWNldS5jCi0tLSBhL2RyaXZlcnMvbWVkaWEvcGxhdGZvcm0vcmVuZXNhcy9yZW5lc2FzLWNldS5j
-CisrKyBiL2RyaXZlcnMvbWVkaWEvcGxhdGZvcm0vcmVuZXNhcy9yZW5lc2FzLWNldS5jCkBAIC0x
-Njk2LDggKzE2OTYsMTIgQEAgc3RhdGljIHZvaWQgY2V1X3JlbW92ZShzdHJ1Y3QgcGxhdGZvcm1f
-ZGV2aWNlICpwZGV2KQogewogCXN0cnVjdCBjZXVfZGV2aWNlICpjZXVkZXYgPSBwbGF0Zm9ybV9n
-ZXRfZHJ2ZGF0YShwZGV2KTsKKwlpbnQgaXJxID0gcGxhdGZvcm1fZ2V0X2lycShwZGV2LCAwKTsK
-IAogCXBtX3J1bnRpbWVfZGlzYWJsZShjZXVkZXYtPmRldik7CiAKKwlpZiAoaXJxID4gMCkKKwkJ
-ZGV2bV9mcmVlX2lycShjZXVkZXYtPmRldiwgaXJxLCBjZXVkZXYpOworCiAJdjRsMl9hc3luY19u
-Zl91bnJlZ2lzdGVyKCZjZXVkZXYtPm5vdGlmaWVyKTsKIAogCXY0bDJfYXN5bmNfbmZfY2xlYW51
-cCgmY2V1ZGV2LT5ub3RpZmllcik7Cgo=
+Fri, Dec 04, 2026 at 02:03:58PM +0100, aneesh.kumar@kernel.org wrote:
+>Jiri Pirko <jiri@resnulli.us> writes:
+>
 
+[..]
+
+>Could we also add a helper here to select the child family's schema when
+>decoding a request extension record?
+
+[..]
+
+>When evidence-get selects the parameters record, its cursor still uses
+>the common attestation schema. That schema does not define the SPDM
+>fields inside the record.
+>
+>Reading those fields therefore triggers WARN_ON_ONCE() in
+>ctlv_message_input_slot()
+
+I checked this a bit more, the posted series only has the reply side.
+The request side is in the branch the cover letter links, in a patch
+that comes after both series:
+
+  ctlv: Add request-side extension reads
+  https://github.com/jpirko/linux_mlxsw/commit/73fc6f5754fbac15a5f782da5798ddbc5dfbdd5a
+
+It adds ctlv_ext_read(). The family that declares the point passes it
+the record it selected from the request, and each family that fills
+the point gets a generated _read() callback, next to _fill(), with the
+cursor rebound to its own fields. That is the schema selection you ask
+for.
+
+The test family in that branch has both ends. ctlv-test declares the
+point, and in drivers/ctlv/tests/ctlv_test.c does:
+
+    ctlv_test_echo_values_extension_get(&extension, request);
+    ctlv_ext_read(ctx, &extension);
+
+ctlv-test-child fills it, and reads its field in
+ctlv_test_child_extension_point_read() in ctlv_test_child.c:
+
+    if (!ctlv_test_child_extension_point_extra_present(record))
+        return;
+    [..] ctlv_test_child_extension_point_extra_get(record) [..]
+
+So for you, evidence-get calls ctlv_ext_read() on the parameters
+record, and the SPDM family reads device-session-id and slot in its
+evidence-parameters _read() callback.
+
+Both callbacks are generated for every point a family fills, so the
+one a point does not need is an empty function, as the TDX family's
+_read() is in that branch.
