@@ -1,78 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797070611;
-	b=mtxSe7EvpvphNxjhwd+XTE9stBlP1nDo2Os5KBDcur1fjTw03MqXtVj2fG0WMZX9PEef
-	 6MLHtAwigti4cuLO90rbfLhAlNOa2Wz9I8Baulrv6EZOZff1RNOoe093DOjH2pYxaw+z/
-	 EExK2Eg799Bl9+wKI1RfzRmVqEFJZG3+dOPq0bUx9p5cF40ZPC2C6Jfl6aTQbJBDZA0lw
-	 tYKFIoBrkHRHnGk8hjL5WMzKEsTLNebBI3H4Bwdi+I2u4mz4+i5fQrgyXvSXl1Xw4e+r5
-	 IkGNczNnnijf3maZjLu63Cqrf8KAKchvzFOwFiUQbzGIRVd3cvlA+CNQicLzVA3WwuA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797070611;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VLym+7hvDucXJsrrQ2CKH1roE1i4Mh9SUZXF3u2Y4aU=;
-	b=Y1kCaH/pO8a+g8HWxr53PVAmFN0TOzZof4mLlUAf0uTrp6sfnbmFJNlSwInywpl8U+n7
-	 Lt0ki9OjS/p+Jfkj5PhZt7JKoT4lG3blpxxv+5TQiquu5q+PX4X0l+goWOfBwgYzg/DL/
-	 k28jdmb8AKz8YJyq33LCVtT2TX9s9jO7pNAYKVjpLuPwnPFh8w11+M48rKfR/AfNVMqf9
-	 FNd3KUSzgDNIgJ5t0czCbMJsL2ztzsJZGAhxjL9rCS6cNKafNULDj3/+ElQVUT1xdD/nZ
-	 0aOtWx9+Cz5QZg8CNvEQUg3f48IF5XxhYRlA9A54Ziz4Q2MKAsJNcbZy+RyaaKu0F6A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VNwmqkAo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.6
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797070607;
+	b=sEGUI+f6Ic0ditToIio63ICQxdYmZSYsF26ZtTDNCLQvO9KlaumCz028qtrQDIGhpkMQ
+	 wB5XmQUR4cdFSaANp2977dmIc4DarLGvxh1ooeR6rr28DtIhrYG7aQaJeZjjaZ5+SpW5C
+	 qpUMDPohj5L5VS+TEgCO7lVDcObVF++yiu/XYc9fpx+0Hxm7PPjCgfxoJDen/gDJO3gyb
+	 AE8SSMfYkmPWUiTDFn/lOBTYCoATrKHXo5YHh/BFDT87e8qHU30UwTYC3TCroOp7oXoha
+	 fcU179hj4yiwECtxfZ/Yd2HZNXgjG/nq4JftuSD3A6yqK+UjoloN9wmA4F4qQfpZoUA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797070607;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=vnS2a44s0FohqWAdtenEvKUjhtY2KbRltsxhwRW5I6Y=;
+	b=U8PtpMdbKivbipd0OIJq22FaV+arDoAR57Fsf+RVrxzT7gxrrnD0izu5TmC+z/WphL7T
+	 wJ/Sdf+u4pm0AAHcAaRB3wFbO1ojF+XZk4GtcPjPOrQEBVe7COmkP/QKXP6iYQ/WS7614
+	 C+O8OlDJ+ySCOtjS1kZeHvuio67It3NHlZPn6zvE2Yx0VExUgXXTX70i9/ptVNglL2CfL
+	 /07BqlR9ShI+sqHZ0Rv8IMr3jkndgb/tb8QZBiPqg3h5w83hEIBnNzg+WGW50FLbIBWG7
+	 sBbta4bQ3BGeg+yvveGxrCGLeW58v6NF4ORYDI6fEWjuadNCYwBYgU3NlA+U7irkQdg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=BU0QofIT;
+	arc=none smtp.remote-ip=220.197.31.6
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0C21606A32C;
-	Sat, 12 Dec 2026 10:16:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B498606A31D;
+	Sat, 12 Dec 2026 10:16:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B498606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VNwmqkAo
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797070611;
-	b=AI+7XhhpsIvpgo9h6WL3vvtqPmEDp8y8eII3wW9ATnCRk0uwCY98OtpsLzgR8+c9gjCS
-	 ldCZn5LCsF7lt2z6jYa+ys1tHzOoH+V4zP6qh/BNU3OcUu7WoQgp9t9PyT4Bg3Ecct9ZU
-	 raP9/T2xXk8desszFKYZFUbNQfjeexHPvYdrAl1kN7e+QhSB1Ie1TQlTDa+HvHU/dforw
-	 DiQSsbWVEcmfBijTjHxy/w8d3skYdpzkIxJTq4tXokhJDRvHnaHlncND8Wj7JK6UoXUWe
-	 1Jk+gF58M1BgBzAuKqpx9ZJPtdw3URawvxS8mibCmQFNpM0K/uFDf/qKKPEGgOcwBGw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797070611;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VLym+7hvDucXJsrrQ2CKH1roE1i4Mh9SUZXF3u2Y4aU=;
-	b=MNHMysv4x639qGtMGwHUTicuSUgfnexg55Zj2F1fBb/0ErpiRZTpV0v/PS9yfLgDdXOR
-	 LCBKlvh6reJoJdFML+GWNosvt0IpBQA6e5EGlcxYoUD2BVjwXnZ4/YcG2t24ccoQfPwki
-	 l46g2s7ubBvHabOqUTyuQExD3eDApu2qYj94wK05A6WzbFbkYh1vb9SLdaWzaUZ3qt0LQ
-	 SAnJRN9mcOr/g6EfzcACzbGuAbTkn2b94YcNYYr1YDH7+F0ScOWSQXxPomv9oHNC35Qyv
-	 t0gfhhQ3fm1G8ecrzigvJhwpWlbzPNB7iW0hQmfs9N0drwlklBvCOzknA0YQSmzkkcg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A2E221F01564;
-	Sat, 12 Dec 2026 10:16:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797070611;
-	bh=VLym+7hvDucXJsrrQ2CKH1roE1i4Mh9SUZXF3u2Y4aU=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=VNwmqkAo0KdTa2QAmFj6iVXJJblvqBv1aynDHbH7HzXjO/IJQ6NiwPPBaEZhGxuFr
-	 jAusig6OcGg32eLf435VbQhZudLzWIajojR5m8xQjJiRR9BpdAwYb5D8QFsL2AxfFQ
-	 40E/k9lzreSG6gNuoqfcyfuNUKcXJZ3+jgna5lsihDWzw6BaYBGZ9ILUyTVn0jaM1Y
-	 yTZkhovW9019PIgkHLZqMwyY5aEQC0ruh65A1H1Ll8DZpIaNGsTuvVKv0ncahQxN8q
-	 3M/UUgqntkcHo/H39UEwK8Z0a4JgfHA+LZydfthlI3YuHrtHtSuWixuxgG4wpi3tEa
-	 dw/feM1baDYAw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EC79A52DDB;
-	Sat, 12 Dec 2026 10:16:49 +0000 (UTC)
-From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
-Date: Sat, 12 Dec 2026 18:16:48 +0800
-Subject: [PATCH] perf/core: Keep context pinned until owner_entry is linked
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=BU0QofIT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=vn
+	S2a44s0FohqWAdtenEvKUjhtY2KbRltsxhwRW5I6Y=; b=BU0QofITCFiPe/S0Hm
+	JEL1a5QaQ7F05WzMUyj+rXlh85iL7rVwu7TtT+c3F8yWdieofI7kij8R3cELr7dv
+	YUVMfvcnAPiJpLeQxxOKxT62hWY1AhUhEBbNdzsfjF5U+erkMwi78fRuyrtvdGjb
+	LPpLRwIMUDAPvnytJ7LNBtw28=
+Received: from pbo.. (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PikvCgD33_faHh1rBfwJFQ--.17169S2;
+	Sat, 12 Dec 2026 18:15:55 +0800 (CST)
+From: Zizhen Liu <pointerliu@126.com>
+To: Jay Vosburgh <jv@jvosburgh.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Jianbo Liu <jianbol@nvidia.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Zizhen Liu <pointerliu@126.com>
+Subject: [PATCH net] bonding: wait for an RCU grace period before freeing slave SA state
+Date: Sat, 12 Dec 2026 18:15:52 +0800
+Message-Id: <20261212101552.1371904-1-pointerliu@126.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,162 +66,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-patch-fix-kern1-perf-remove-on-exec-v1-1-6c8875d3c872@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNwQrCMBCE4Vcpe3bBhGLUVxEP7WZqo5iETVsKp
- e9u1ON3mH82KtCAQtdmI8USSkixwhwakrGLD3Dw1WSP9mSssZy7SUYewsovaDScoQMr3mkBp8h
- YIdw679CfXXvxQrWUFXXwe7nd/y5z/4RM3zTt+wftNplshwAAAA==
-X-Change-ID: 20261212-patch-fix-kern1-perf-remove-on-exec-47d7eb8749dc
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
- Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, 
- James Clark <james.clark@linaro.org>, Marco Elver <elver@google.com>
-Cc: Phat Dinh <phatdt1116@gmail.com>, linux-perf-users@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Pavee Zheng <pavee.zheng@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797070609; l=5817;
- i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
- bh=mWEzPkxXAZ74eiyQnpwOH10m8YE+IKPdz98dpNYLnzE=;
- b=BAXiBomQpYI83PmgfKfpdbpW5pKq0oJRABiSXr92xNBSExJDxr4b1Xr+YPczCqzWI7U2kC/7N
- jTAadLFrFGZA9gcaP6K1Oz6LdwS7VcmEHGpxQ41n+jk/I2471xOIE+X
-X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
- pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
-X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
- auth_id=1729
-X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
-Reply-To: pavee.zheng@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PikvCgD33_faHh1rBfwJFQ--.17169S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxuryUuF1DWrW3Kr1fCw17Jrb_yoW5CFy5pF
+	4DCFyrGryDJw1xWw43WF4xuF98uw13Xay7uFZ8Ja4fuws8Zr9YvFnxWFyUZw15AFWUJr1a
+	qws8W390k3yDGFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zEAR63UUUUU=
+X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBlxzgaGsdHtzMDQAA32
 
-From: Pavee Zheng <pavee.zheng@gmail.com>
+When failing over from an active slave, bond_ipsec_del_sa_all() should wait
+for an RCU grace period between unlinking offloaded SAs via
+xdo_dev_state_delete() and freeing the driver's SA state via
+xdo_dev_state_free().
 
-perf_event_open() holds task->signal->exec_update_lock until after
-event->owner_entry is linked onto current->perf_event_list (as fixed for
-the direct target-exec race by commit 4aa81df6bb45 ("perf/core: Fix UAF
-from remove_on_exec with perf_event_open()")), but still calls
-perf_unpin_context(ctx) before unlocking ctx->mutex and linking
-event->owner_entry.
+Currently, bond_ipsec_del_sa_all() calls xdo_dev_state_delete() and then
+immediately invokes xdo_dev_state_free() for each offloaded SA. Because
+xdo_dev_state_delete() only unlinks the driver's SA state from its lookup
+table while concurrent RX readers still look it up under rcu_read_lock()
+(for example mlx5 in ipsec->sadb), freeing the driver state without an
+intervening RCU grace period causes a slab use-after-free. The core xfrm
+device flush path fixed the same ordering in commit d4a171f1bcd6 ("xfrm:
+Wait for an RCU grace period before freeing device state").
 
-Once ctx->mutex is released with ctx->pin_count == 0, the target task can
-concurrently fork() a child that inherits the event into a cloned child
-context, fast-swap contexts with that child in
-perf_event_context_sched_out() via context_equiv(), and let the child call
-execve(). Because the forked child has its own signal_struct, its
-exec_update_lock is not held by perf_event_open():
+Move deleted SAs onto a temporary list in the first pass, call
+synchronize_rcu() once if any deleted SA requires xdo_dev_state_free(), and
+then restore the entries to bond->ipsec_list and free their driver state.
 
-  Opener                          Target / forked child
-  ------                          ---------------------
-  perf_install_in_context(ctx, ev)
-  perf_unpin_context(ctx)
-  mutex_unlock(&ctx->mutex)
-                                  target: fork() -> child inherits ctx
-                                  sched: context_equiv() swaps ctx to child
-                                  child: execve()
-                                    perf_event_remove_on_exec(ctx)
-                                      perf_remove_from_owner(ev)
-                                        list_del_init(&ev->owner_entry)
-                                        ev->owner = NULL
-  mutex_lock(&current->perf_event_mutex)
-  list_add_tail(&ev->owner_entry,
-                &current->perf_event_list)
-  mutex_unlock(&current->perf_event_mutex)
+Discovered by an LLM-driven Linux kernel vulnerability discovery tool
+developed for academic research, and verified in QEMU on mainline v7.4-rc6.
 
-Because perf_event_alloc() does not initialize event->owner_entry,
-list_del_init() in perf_remove_from_owner() operates on NULL pointers,
-causing list_del corruption under CONFIG_DEBUG_LIST or a NULL pointer
-dereference otherwise. Moreover, perf_remove_from_owner() clears
-event->owner before perf_event_open() adds event->owner_entry to
-current->perf_event_list; when the returned fd is closed, perf_release()
-observes a NULL event->owner, skips unlinking owner_entry, and frees the
-event while it remains linked on current->perf_event_list, leading to a
-use-after-free in subsequent list walks such as perf_event_task_enable()
-or perf_event_exit_task().
-
-Move perf_unpin_context(ctx) after linking event->owner_entry under
-current->perf_event_mutex. Keeping ctx pinned prevents context_equiv()
-from swapping ctx to another task during owner publication while
-preserving the perf_event_mutex -> ctx->mutex lock order and keeping ctx
-referenced by the installed event. Also initialize event->owner_entry in
-perf_event_alloc() alongside the other list heads.
-
-Fixes: 2e498d0a74e5 ("perf: Add support for event removal on exec")
+Fixes: ec13009472f4 ("bonding: implement xdo_dev_state_free and call it after deletion")
 Cc: stable@vger.kernel.org
-Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
+Signed-off-by: Zizhen Liu <pointerliu@126.com>
 ---
-This issue was investigated and the patch drafted with the assistance of
-an AI coding assistant, and the change has been reviewed and verified by
-the submitter.
+ drivers/net/bonding/bond_main.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-Testing:
-- Built arm64 kernel with CONFIG_KASAN=y, CONFIG_DEBUG_LIST=y,
-  CONFIG_LIST_HARDENED=y, CONFIG_PROVE_LOCKING=y, and
-  CONFIG_DEBUG_ATOMIC_SLEEP=y and booted under QEMU (4 vCPUs).
-- Unpatched (tip/perf/urgent 4ce5a917c2c0): pure-userspace reproducer
-  (perf_event_open(inherit=1, remove_on_exec=1) racing fork() +
-  context_equiv() swap + execve() + close() + prctl()) reliably triggered
-  list_del corruption in perf_remove_from_owner() followed by a KASAN
-  slab-use-after-free in perf_event_ctx_lock_nested().
-- Patched: 300/300 race iterations plus remove_on_exec, group event,
-  prctl(), error-path, and owner-exit checks passed with zero KASAN,
-  DEBUG_LIST, or lockdep warnings.
-- Scope note: runtime testing was performed on arm64 QEMU only; x86_64
-  runtime testing and the full perf selftest suite were not run.
----
- kernel/events/core.c | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
-
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 0b015a868df6..9a8dc43fd205 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -13605,6 +13605,7 @@ perf_event_alloc(struct perf_event_attr *attr, int cpu,
- 	init_event_group(event);
- 	INIT_LIST_HEAD(&event->rb_entry);
- 	INIT_LIST_HEAD(&event->active_entry);
-+	INIT_LIST_HEAD(&event->owner_entry);
- 	INIT_LIST_HEAD(&event->addr_filters.list);
- 	INIT_HLIST_NODE(&event->hlist_entry);
- 	INIT_LIST_HEAD(&event->pmu_list);
-@@ -14488,21 +14489,23 @@ SYSCALL_DEFINE5(perf_event_open,
- 	event->owner = current;
+diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+index 042d7c75548f..9fe8d04d6825 100644
+--- a/drivers/net/bonding/bond_main.c
++++ b/drivers/net/bonding/bond_main.c
+@@ -598,7 +598,9 @@ static void bond_ipsec_del_sa_all(struct bonding *bond)
+ 	struct net_device *bond_dev = bond->dev;
+ 	struct net_device *real_dev;
+ 	struct bond_ipsec *ipsec;
++	struct bond_ipsec *tmp;
+ 	struct slave *slave;
++	LIST_HEAD(pending);
  
- 	perf_install_in_context(ctx, event, event->cpu);
--	perf_unpin_context(ctx);
+ 	slave = rtnl_dereference(bond->curr_active_slave);
+ 	real_dev = slave ? slave->dev : NULL;
+@@ -606,7 +608,7 @@ static void bond_ipsec_del_sa_all(struct bonding *bond)
+ 		return;
  
- 	mutex_unlock(&ctx->mutex);
+ 	mutex_lock(&bond->ipsec_lock);
+-	list_for_each_entry(ipsec, &bond->ipsec_list, list) {
++	list_for_each_entry_safe(ipsec, tmp, &bond->ipsec_list, list) {
+ 		if (!ipsec->xs->xso.real_dev)
+ 			continue;
  
- 	/*
--	 * Publish the event on the owner's list before dropping
--	 * exec_update_lock. Otherwise a concurrent exec() can run
--	 * perf_event_remove_on_exec() and clear event->owner before
--	 * owner_entry is linked, leaving an ownerless event on
--	 * current->perf_event_list that perf_release() won't unlink.
-+	 * Publish the event on the owner's list before unpinning @ctx and
-+	 * dropping exec_update_lock. Otherwise a concurrent fork() and
-+	 * context_equiv() fast-swap can move @ctx to a child task whose
-+	 * exec() is not serialized by @task->signal->exec_update_lock,
-+	 * allowing perf_event_remove_on_exec() to clear event->owner before
-+	 * owner_entry is linked.
- 	 */
- 	mutex_lock(&current->perf_event_mutex);
- 	list_add_tail(&event->owner_entry, &current->perf_event_list);
- 	mutex_unlock(&current->perf_event_mutex);
+@@ -627,6 +629,18 @@ static void bond_ipsec_del_sa_all(struct bonding *bond)
+ 								    ipsec->xs);
+ 		spin_unlock_bh(&ipsec->xs->lock);
  
-+	perf_unpin_context(ctx);
++		list_move(&ipsec->list, &pending);
++	}
 +
- 	if (task) {
- 		up_read(&task->signal->exec_update_lock);
- 		put_task_struct(task);
-
----
-base-commit: 4ce5a917c2c09bdf0891365634514a9461629045
-change-id: 20261212-patch-fix-kern1-perf-remove-on-exec-47d7eb8749dc
-
-Best regards,
---  
-Pavee Zheng <pavee.zheng@gmail.com>
-
++	/* xdo_dev_state_free() releases the driver's SA state, which is only
++	 * unlinked from the driver's lookup structures above.  Wait for the
++	 * readers that can still hold a pointer to it.
++	 */
++	if (!list_empty(&pending) && real_dev->xfrmdev_ops->xdo_dev_state_free)
++		synchronize_rcu();
++
++	list_for_each_entry_safe(ipsec, tmp, &pending, list) {
++		list_move(&ipsec->list, &bond->ipsec_list);
+ 		if (real_dev->xfrmdev_ops->xdo_dev_state_free)
+ 			real_dev->xfrmdev_ops->xdo_dev_state_free(real_dev,
+ 								  ipsec->xs);
+-- 
+2.43.0
 
