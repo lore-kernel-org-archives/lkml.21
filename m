@@ -1,53 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797067906;
-	b=OtPw+L48X4sRnUXFipJN/S1kzib8YeCiRdy5DGonNigLSHgGe32jWXUcic3nj6gziMQx
-	 1E3mzIffSKeT4Q3Ah2/nPHJZsTDxfEj9R2jPsaMyFF9yGE7G+D//K/uQfKShSaHMgndmZ
-	 TTAdl3ocxgM1y5cijnGayJLD64ZnP4aBJfEwS2RdFn6dNRDZlgtjESZ1w2RMxPtmpRFRa
-	 cffycMqQpoeC4wI2pN5taV3ZDrmpbvS6HGqP8Q6tg9d3RXrKHkNnWneGCv/Fq/uDh/rup
-	 0ir1njTjhiT2keyGkLlssJFRjJl1YwicDEdTcG55NgqzihuL7zz/ORP/IZDJumHQVcw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067906;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=EKmylOdZuh7ai9ZvSamrzpHKa5JOWe5+ptMrnumOQwI=;
-	b=MOn75r9YwpbqYXAhUMlIpZxxg5Ly18NH3ZSTwmhZivhjuzDVCbUnIYq67RpUNe0tnbFd
-	 E15HoHyy1LIMWgGxyNfxv6YUxF0b/3Hlb4qgMlORoagTxRntJtUabAWPx38hxCjnxQLE5
-	 vw2axxHxC/63hMWS2t9rpMcuNfZ0YhXskaDuxnAiz5Jsf7j8dGFm4YzZlTFnvWpkDNapx
-	 nZWkfaOkMNN3mnljlKUL89hIkr2uc6i48IU5Vo8QAQBd/gO7VLFEug0zIIv7orLHGSGQ8
-	 2eFcMRziDWvRRZ02GMni5AWDLg5oR38ai7J2muzjV1V86rb+6G+RGG7Eeyf80oxAP4w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=SggPkpR7;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797067909;
+	b=gjB+WJjaCWPjfeh8usIpw2NIWyN79f5KvD2Namz55zAMCMvt2XIcBUNFK8lnSrK3jtX+
+	 Ov8wi+CPKIUPZGJeFEnKU13p5bgznIxQqlTuo6mzDRLXHHJeq2PPq7pDSK78aorBVCLjX
+	 vSA0Pn7Leaj3HVqAnWZHnoGS7urAeLgVDDg5MY5qxKirtsWxwFeQbQBMmqEXR/6b4QyVB
+	 L5Oh+EEQF1rtA5j6vkT3go+ZcU6r+ou1WDLjFd9NWZ7fMzdJjQDcW2z7VUPGuXbxLRc04
+	 C+GHa0c56EpsjuR9mEgnrXet1Ep0DwLDj1j5OjXEDKDgdk66Ars4Ga8KL6tQeG9hy1A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067909;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=WfhFNHIeWw6t8tZt/B4697JcapzR85L2hxsNS749fEk=;
+	b=TCnmaMIoWKEXsiOK/QQL4RZtUmRa6nC6mD55XK9R3guRIAbSm6tBkPnFr8kA68naDO2S
+	 KLv6ezXsYKdCywGtb443rcSAoPKUeGjs7tb0xNiFrU8zGRMSG6BISmHS6Rf49KnGW5GIs
+	 ui56PrwBk857orZbZE8SODpZcB+pcvNb9OI3EchY0HDGHZcP7eiJLbBIXtShLZfwWr43D
+	 5blENVcSGwTPFjS/akTNY8ITqLGXTw37dYtWLIZjeZQHjO7M5hFl3u2lsU1tjxS6abiFa
+	 VlFETNBzrnuANZUO4SBCudIA/HU7rjM4UQRId8oAENIQ4vw+Cl3xG50tbhKr1UwWSgA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QAZ4g00Q;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCBAB606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:31:49 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QAZ4g00Q
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797067909;
+	b=vYNwOOC2KtkjGrauBAXuc+ts4ZoV5J/jLFJlAShMcZ4xfjlZq760kT5IDdf2cP6+WHFV
+	 HStoIOJ47uJiDFvc6Zb11zCe3ezkeYXvysvUVlZDurZLBooSM633cfWfhcPySmoww5Gnr
+	 /utFJpcAvOK4NVYaW1ObINT6onV5MFlIL2plCtzO+nLrWDBR4SzQ1UZj6mbubKunn7owX
+	 gY8tEIcvfaSm4ePFwD3pwJj0jzrPRze/vqzKtT4X7Y3Yl9wg4qc79xyY7V0tlhhF55p9g
+	 bHaddQ+Oud9A+rI7l8pXA8syfeJo48MbY6zBM477Rts+96WHv657UDkNRXl6XswKYFw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797067909;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=WfhFNHIeWw6t8tZt/B4697JcapzR85L2hxsNS749fEk=;
+	b=gThwdj7dZYolFE11olNdGT+YK1GBWNpt2gKH/r61xE30zooCqk9mCOs1vhhOXe76Zkll
+	 nNmVu3a2f0JiT9NsaHGb5+BJyumOW2FVGJFR0N6L2wWkiUWbb/GeDYAOB++3KUZ910JEb
+	 RXmHGOfGPMi2/3TyKIpYPDhH1vbopzymDLf5M55yU2SELaIeHKMKYoYO1zPabteALZPev
+	 PHZ2mobq719ny4+sOjSOhrbRMMv0trIhr03SiP+kRxj2T75e6/xzaucly6NISsh0eBFnY
+	 j76T6kCtKf2CMX7rwauoh9vgd0rBCDf5J4P5/wB/GEhWAvXn45/ceoDMSu9u2YJmF7Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A445606A31D;
-	Sat, 12 Dec 2026 09:31:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A445606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=SggPkpR7
-Received: from PKU.. (unknown [61.148.245.227])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad99f9e;
-	Sat, 12 Dec 2026 17:31:42 +0800 (GMT+08:00)
-From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Stuart Hayes <stuart.w.hayes@gmail.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Hao Jiang <haojiang@stu.pku.edu.cn>,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] platform/x86: dcdbas: free SMI buffer in dcdbas_remove()
-Date: Sat, 12 Dec 2026 17:31:41 +0800
-Message-Id: <20261212093141.2754741-1-haojiang@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 4C9511F01564;
+	Sat, 12 Dec 2026 09:31:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797067909;
+	bh=WfhFNHIeWw6t8tZt/B4697JcapzR85L2hxsNS749fEk=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=QAZ4g00QAXqHI7IbR9M508Q5AOxEhdtH2KtQU4m7eqX2OYl9BbVleu2vr7QcvKKX4
+	 IuJ7c6B86znBOnfwr8pCtBEd5nN5jr1CCyRIjnsAVlld6loXetPH/GVgWtCjeeYpP7
+	 0o3LoKPETLZ5RapCDYYIojMsr7G40/yMky/MAyZ2QcfN5DtZTnPbr4g5h65ch2/VaB
+	 DGNVeTq1/7Uc6AaBn4Ud+zJvkYCAdSpcCzYQWKia2birUBzYdrACBBXj9tFRA2a9ln
+	 AtYhkDTRSmlA87tVmP5PYbBQgQ+IDw6a3lSzyC/GIxQuTEjekrLUSl20X3NCvyNzbn
+	 +mA9kKH9RSvXw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 995E652D78;
+	Sat, 12 Dec 2026 09:31:47 +0000 (UTC)
+From: Felix Marti via B4 Relay <devnull+felixmarti.microsoft.com@kernel.org>
+Subject: [PATCH 0/4] i3c: fix IBI slot/workqueue locking, Runtime PM
+ balance, and unregister races
+Date: Sat, 12 Dec 2026 10:31:44 +0100
+Message-Id: <20261212-i3c-core-v1-0-3a2b9a91ae74@microsoft.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,98 +84,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa269980c4103a1kunma68a990811136e
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZS0hKVhlOQx1ISkwfTB8dGVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
-	9ITFVKS0tVSkJLS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=SggPkpR7/Kh1dTei9p7jOkvc+Id/6dWDjSUeTYe2WqaeqC8fO0nbkxoqSgx/GLEEf1WLYL0ICzr46gm74Y0Ovyc11fz0Z3RdqRtLr1ofnyJ4XvmJTpbicssZXwivCalASU+iJ7UwJqDuc8VKIcpsUM4vdB72kEDnSfo5o7OOaU0=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=EKmylOdZuh7ai9ZvSamrzpHKa5JOWe5+ptMrnumOQwI=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQ5AMBCF4avIrDXRIYqriAXtlLFAWkTSuLti+
+ SX/ewE8OSYPTRLA0cme1yVCpgnoqV9GEmyiATMsJUoUnGuhV0fC2KIyqFRdDBXEfHNk+fqu2u6
+ 3P4aZ9P7u4b4fM48gC2wAAAA=
+X-Change-ID: 20261212-i3c-core-df48d27794b8
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Frank Li <Frank.Li@nxp.com>
+Cc: Boris Brezillon <bbrezillon@kernel.org>, 
+ Zbigniew Lukwinski <zbigniew.lukwinski@linux.intel.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, linux-i3c@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Jeremy Kerr <jk@codeconstruct.com.au>, 
+ Matt Johnston <matt@codeconstruct.com.au>, 
+ Felix Marti <felixmarti@microsoft.com>, stable+noautosel@kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797067906; l=3344;
+ i=felixmarti@microsoft.com; s=20261211; h=from:subject:message-id;
+ bh=erdd6wmCUMYrKZvFI0IIFAYotoiH80DKD2f6dq80tU8=;
+ b=Ci1CRnv2MP7aaPWsK/2rIx9xdlkbOR/lr46/ZnNkt1d3haOv9rESwSE8VjDF0FCkdt1S2FgCo
+ b27ERg8MAIsBzwXRD0o8ihvJ2HImYuzdDdlgRgPSxJBNISjgIEnPKGu
+X-Developer-Key: i=felixmarti@microsoft.com; a=ed25519;
+ pk=hM3A8+GJsEIu770/9ZWbWxHKcxd9MHxxBWFymiHoSWg=
+X-Endpoint-Received: by B4 Relay for felixmarti@microsoft.com/20261211 with
+ auth_id=1850
+X-Original-From: Felix Marti <felixmarti@microsoft.com>
+Reply-To: felixmarti@microsoft.com
 
-dcdbas_exit() frees the SMI data buffer with smi_data_buf_free() before
-platform_device_unregister() removes the driver's sysfs attributes.  The
-sysfs store callbacks can still be running at that point, so a write to
-"smi_request" that is in flight while the module is being removed keeps
-using the freed SMI data buffer.  smi_request_store() takes smi_buf.virt
-and then reads smi_cmd->magic from it through dcdbas_smi_request(), which
-is a use-after-free read of the coherent buffer.
+This series targets i3c/next (carrying Fixes tags paired with
+stable+noautosel given the core IBI slot refactoring in patch 1) and
+fixes IBI slot lifetime, Runtime PM accounting, lockdep / deadlock
+inversions across IBI workqueue draining and DAA reattachment, and
+controller unregistration races in the I3C core:
 
-The window is small (the pointer load and the magic read are a few
-instructions apart), but it is reachable.  The report was reproduced on
-Linux 7.4-rc6 (292ac9b693fa) with the unmodified dcdbas module, and the
-same report appears on current mainline (07aa4b02beee), where dcdbas.c
-is unchanged.  A KASAN report in smi_request_store() is included below.
+1. Pre-allocate core IBI work items on struct i3c_device_ibi_info so
+   i3c_master_queue_ibi() copies the bounded IBI payload under
+   rcu_read_lock() + ibi->queue_lock and recycles the controller slot
+   synchronously before returning, defer kfree(ibi) via kfree_rcu(), and
+   set dev->ibi->enabled = true under queue_lock prior to ->enable_ibi()
+   so legitimate early IBIs are not dropped.
+2. Balance !i3c_bus_rpm_ibi_allowed() Runtime PM references across
+   forced IBI teardown, failed duplicate-PID DAA IBI restore, and
+   repeated enable/disable calls.
+3. Drain and destroy per-device IBI workqueues outside bus->lock and
+   desc->ibi_lock across disable_ibi(), free_ibi(), and failed
+   enable_ibi() rollback, and transfer olddev->ibi (preserving its
+   ordered workqueue) directly to newdev across duplicate-PID DAA
+   reattachment (deferring cleanup to reap_ibi_work outside bus->lock if
+   controller re-request fails).
+4. Hold dev->ibi_mutex across tearing down any leaked IBI and clearing
+   dev->desc under i3c_bus_maintenance_lock() during controller
+   unregistration, and guard dev->desc == NULL in i3c_device_get_info()
+   and i3c_device_get_supported_xfer_mode().
 
-Free the SMI data buffer from dcdbas_remove() instead, right after
-sysfs_remove_group().  sysfs_remove_group() drains the in-flight sysfs
-callbacks before it returns and the platform device is still alive
-there, so the buffer can be released safely.  The comment in
-dcdbas_exit() that claims the buffer can only be freed from the module
-exit function is therefore obsolete: sysfs_remove_group() now waits
-for running callbacks and removes the attributes before the buffer is
-released.  dcdbas_exit() no longer frees the buffer and no longer
-dereferences dcdbas_pdev after platform_device_unregister().
+Note on cross-tree interaction (MCTP maintainers Cc'd):
+A companion series for netdev ("net: mctp: i3c: fix locking deadlocks
+and device/bus teardown races") resolves the driver-side mi->lock vs IBI
+drain deadlock in drivers/net/mctp/mctp-i3c.c.
 
-Fixes: 435a80f610b2 ("[PATCH] dcdbas: dcdbas_pdev referenced after platform_device_unregister on exit")
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+Tooling disclosure (Documentation/process/generated-content.rst):
+GitHub Copilot (Claude Opus 5.5) was prompted to audit I3C core IBI/DAA
+locking and controller unbind paths, draft fixes and a loadable mock
+i3c_master_controller stress harness, and perform iterative cold code
+reviews; all changes were reviewed and validated by the author.
+
+Validation:
+- Compile-tested (GCC W=1 per-commit bisect and Clang W=1) across
+  drivers/i3c/ on i3c/next.
+- Pre-fix i3c_generic_ibi_free_pool() WARN_ON and lockdep
+  (wq_completion) -> &i3cbus->lock -> &dev->ibi_lock splat reproduced (1
+  run), and post-fix verified across 5 rounds on an integration kernel
+  under 2-SMP qemu-system-arm (-M ast2600-evb, CONFIG_PROVE_LOCKING=y;
+  no physical I3C hardware attached).
+
+Signed-off-by: Felix Marti <felixmarti@microsoft.com>
 ---
-Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y,
-CONFIG_KASAN_GENERIC=y, CONFIG_DEBUG_SHIRQ=y and CONFIG_PROVE_LOCKING=y.
-With the unmodified module an in-flight write to smi_request reports the
-use-after-free below in 5 of 5 runs (one without the window widened by a
-probe module); with the patch applied the same write in the same window
-reports no use-after-free and no warning in 4 of 4 runs.  A reproducer is
-available privately on request.
+Felix Marti (4):
+      i3c: master: decouple IBI work items from controller slot pools
+      i3c: fix Runtime PM refcount imbalances across IBI lifecycle
+      i3c: drain IBI workqueues outside bus.lock and ibi_lock
+      i3c: serialize dev->desc clear and free leaked IBIs on unregister
 
-[    9.938655] BUG: KASAN: use-after-free in smi_request_store+0xa1/0x120 [dcdbas]
-[    9.938663] Read of size 4 at addr ffff88800c880000 by task sh/94
-[    9.938672] CPU: 1 UID: 0 PID: 94 Comm: sh Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
-[    9.938682] Call Trace:
-[    9.938684]  <TASK>
-[    9.938733]  kasan_check_range+0x39/0x1c0
-[    9.938738]  smi_request_store+0xa1/0x120 [dcdbas]
-[    9.938744]  kernfs_fop_write_iter+0x1ee/0x2a0
-[    9.938753]  vfs_write+0x5f8/0x7c0
-[    9.938768]  ksys_write+0xc4/0x160
-[    9.938789]  do_syscall_64+0x11a/0x610
-[    9.938795]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-[    9.938826] The buggy address belongs to the physical page:
-[    9.938828] page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0xc880
+ drivers/i3c/device.c       | 149 ++++++++++++++++--
+ drivers/i3c/internals.h    |   5 +-
+ drivers/i3c/master.c       | 372 +++++++++++++++++++++++++++++----------------
+ include/linux/i3c/master.h |  51 +++++--
+ 4 files changed, 414 insertions(+), 163 deletions(-)
+---
+base-commit: 7e0cef0dcbe0c561f09e8bbb950617ac36fb7dcb
+change-id: 20261212-i3c-core-df48d27794b8
 
- drivers/platform/x86/dell/dcdbas.c |   10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
-diff --git a/drivers/platform/x86/dell/dcdbas.c b/drivers/platform/x86/dell/dcdbas.c
-index 678f44252..c712fd05e 100644
---- a/drivers/platform/x86/dell/dcdbas.c
-+++ b/drivers/platform/x86/dell/dcdbas.c
-@@ -703,6 +703,8 @@ static void dcdbas_remove(struct platform_device *dev)
- {
- 	unregister_reboot_notifier(&dcdbas_reboot_nb);
- 	sysfs_remove_group(&dev->dev.kobj, &dcdbas_attr_group);
-+
-+	smi_data_buf_free();
- }
- 
- static struct platform_driver dcdbas_driver = {
-@@ -756,14 +758,6 @@ static void __exit dcdbas_exit(void)
- 	 */
- 	unregister_reboot_notifier(&dcdbas_reboot_nb);
- 
--	/*
--	 * We have to free the buffer here instead of dcdbas_remove
--	 * because only in module exit function we can be sure that
--	 * all sysfs attributes belonging to this module have been
--	 * released.
--	 */
--	if (dcdbas_pdev)
--		smi_data_buf_free();
- 	if (bios_buffer)
- 		memunmap(bios_buffer);
- 	platform_device_unregister(dcdbas_pdev_reg);
--- 
-2.43.0
+Best regards,
+--  
+Felix Marti <felixmarti@microsoft.com>
+
+
