@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797048801;
-	b=ZIF0vDhOs3cwOZl0gOlDHibtdkz6yy+21O16m/Y6OZy0Y2G7YHcpFkZxJWLCjWOvSNxH
-	 Q9JtpGXZJ2ujG5LDlePCjnmS+hkXkiScHXJAimQ3qTBhp7ZtXtkODaugoph/LSNzfKQoz
-	 Prh43D7NF6xBHCWYgqGVl5vLioc1bOejpseUqXv5mDHa0BikLSInb9HrlIlWwFJjUgIUe
-	 QXtoIZlBZekJQzNCoVaeKRNmMfqQUCx//dfXNXqeSnjcj/rnfhxqpPT2M20A0ID5VMFIE
-	 LBl4wbMyV7OyK1mcDkXGlZEJRKD5Y9067n+q2Qs+tMUK0VZD4hGlk9dQWzOIp7aXhUg==
+	t=1797048806;
+	b=UgW3ZG+x/9Y4SzIsk6fSDS4fT9Q04uWFYaaHLOfncfuU57SLdDJ/Um5Riwi5aJStrYn6
+	 Wyt4rJj/jmDiB57dOHBebazIE+9FUrlEwmhGJzAMrwGOzi4zxxVh8s0aDnur8aAz9zeJl
+	 bkFyHo22kQe9a6mHETQcSFHxfBlneYcWjQJbotf4yRkvRH+7KQjneVvu2KLF5/aMcHyQq
+	 hrTNv+Axy5idFsnOHX4563lKiiCNn3le6OgS0aKs232+2NpuaMw0kSWZx0xZ9GmAbM1FY
+	 lGcGCwqQiwrI6U7XBfjKpX16jGGbC0iIUePGlqW6M9dZ0NPlGcGK2EnR3+UCUvaMzHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797048801;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797048806;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=hgrNTOxp9xw9QZpM3VLINSFN/VXvcldtJMv7bmeYbjU=;
-	b=WR5iuXO0xIpiNLJbkxA0KvLU0LTjh/ZoanAJOwmy1u4bhB2a1i6YqR0hhnChf157O80B
-	 sir4x3nXYUGcEP07cRp4gmfBigoDh6SlvfLawjUI+DBAZRW+d7A3/laTe18QYa+/YniCY
-	 XctXD/xvtKj4QwbvULIOfxdn02yjW9/DcxjsG7V2XklQ4Z9GXsdaxjMqDXLbudHc3Plk5
-	 siRYmem8NwwnHKnBj39Sq0nHNtb1daocrrgM64RYv8u6M88FHVOe1cpfJqhXtwJDxuq6Z
-	 1moFlyoQQfp/pRFPngEfAhIuo8z2bSrbsccIx4ez5ZkRhpC4Eew9g5DR6g2qmZyCjjg==
+	bh=W1Jned85vM+8bFkN4xTI2+AXu8seWLfeJD/s7WU3qaQ=;
+	b=JCsc40812ADBZ/QDWcQ8/IsBkcCU3MM8nMakbE9On3w9JWbzCrAKsSczkqWHBJU3x4Eq
+	 92xf576S0Rf4sw5P9z1K3i0wyJEDts9Yszgz1Mbz3PB0wl8nqq7Cc4or1OktL4d65BUQQ
+	 y2D/a0qpQqkLTILWgTnum9QM5tAlOmE8WiTCjHonxDkmbl6j09I8WSvL5pUQ/ZdzilZKk
+	 SSokRtUkpNxU8iA5Tb+Q8WtceDMGIm/dq9LHRI6Vy36L+A0ikqGSbe2qU+fivQjsV3z8b
+	 bJPgc1GVars62LEicK/EsW3brX3JXZ/+f2N12rFFBRl/Uo5eA2KctSYULRpQ57uqSVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CV6VOgSe;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="P8gbk/Js";
 	arc=none smtp.remote-ip=192.198.163.14
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 154B8606A331;
-	Sat, 12 Dec 2026 04:13:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 154B8606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DD89606A325;
+	Sat, 12 Dec 2026 04:13:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DD89606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CV6VOgSe
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P8gbk/Js
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797048801; x=1828584801;
+  t=1797048806; x=1828584806;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=hgrNTOxp9xw9QZpM3VLINSFN/VXvcldtJMv7bmeYbjU=;
-  b=CV6VOgSeBZurhLRZJuCNhAx+woB1YE1xCLxivyxIf6UGucljpUWMmajs
-   GiPVQ13QkZsT4zXjEVVmtALQfmn4p542eAH+1UCQ4u7yNgG8cQi9Qw1TR
-   8sk0wdDF2JsnEWMJ8ECBf0GXUZCsBxd1sJ+MzAuSGaxPMxaUGjDVB8xqe
-   +OWuN4d7vyobgFc2Trwiog2O4SyIlgglV2qEI6HNxbXFy0wzjRvusPiP5
-   1a7OrwtApQX/4Xnf2l+OpLRz1VtUGWWVcqcoElsaeUHPxmAcQgdHstRx0
-   cRYCRUrY+lI58eI9uOBUqVD15I2xOdLq/jof3+sXp4h4399Ohdu0i+tbT
-   g==;
-X-CSE-ConnectionGUID: 1OZz/6D+TT+o+xyAs6XECQ==
-X-CSE-MsgGUID: UjpPZ1v0REegdZt7b9yQiw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6053166"
+  bh=W1Jned85vM+8bFkN4xTI2+AXu8seWLfeJD/s7WU3qaQ=;
+  b=P8gbk/JsKsDggLywqOauvQy20TCovtXtMqPwgbUatxhLw2icKPqAJn0s
+   HneSIYyd/D6YRzGFZve7v9Nn6a1M9KcXQDyubmP+kOWX2Kt0CGKt2Ln5w
+   58p2F5zN4qpqh09hKcyJr/TvDmaWyMXK2260zfkXrnYJ0L82uLKPmMPnR
+   uBgzeh/sTJuqjxbCIXruU4JLBiWH0zMI7tDbm7NxteZhpSzgbAixhhkm8
+   5VFZ6bYNRSLLdvDCog3MGQf/DCor3D3vsvvaNlKoEJRPgNGV7fO9qQg4W
+   yXgWF5sBYkbBNOg5fXe+FJ9/la9lKN5gNSdjkaOH44cZyl4lwHRNay9lW
+   w==;
+X-CSE-ConnectionGUID: mnK6U0dzRXK9hf+k6U1gIg==
+X-CSE-MsgGUID: BsLUOIMtT4qDF9OKcgUJfg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6053179"
 X-IronPort-AV: E=Sophos;i="6.29,95,1794902400"; 
-   d="scan'208";a="6053166"
+   d="scan'208";a="6053179"
 Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 20:13:21 -0800
-X-CSE-ConnectionGUID: orejtdYiTQKk3MvS5So8zg==
-X-CSE-MsgGUID: OwEOY2SVT3SP9Ua2K4ATQg==
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 20:13:25 -0800
+X-CSE-ConnectionGUID: wJom9/0ISEKHme9CXv9xeQ==
+X-CSE-MsgGUID: MVIoX6YiTQqYKr5OmvCTnw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,95,1794902400"; 
-   d="scan'208";a="16164265"
+   d="scan'208";a="16164296"
 Received: from allen-box.sh.intel.com ([10.239.48.101])
-  by fmviesa007.fm.intel.com with ESMTP; 11 Dec 2026 20:13:16 -0800
+  by fmviesa007.fm.intel.com with ESMTP; 11 Dec 2026 20:13:21 -0800
 From: Lu Baolu <baolu.lu@linux.intel.com>
 To: iommu@lists.linux.dev,
 	x86@kernel.org,
@@ -84,9 +84,9 @@ Cc: Jason Gunthorpe <jgg@ziepe.ca>,
 	Dave Hansen <dave.hansen@linux.intel.com>,
 	"H . Peter Anvin" <hpa@zytor.com>,
 	Lu Baolu <baolu.lu@linux.intel.com>
-Subject: [PATCH v4 3/6] x86/virt/tdx: Add SEAMCALL wrappers for TDX I/O stack setup
-Date: Sat, 12 Dec 2026 11:59:37 +0800
-Message-ID: <20261212035940.504658-4-baolu.lu@linux.intel.com>
+Subject: [PATCH v4 4/6] x86/virt/tdx: Read global metadata for TDX Connect
+Date: Sat, 12 Dec 2026 11:59:38 +0800
+Message-ID: <20261212035940.504658-5-baolu.lu@linux.intel.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261212035940.504658-1-baolu.lu@linux.intel.com>
 References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
@@ -101,140 +101,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-TDX PCIe link encryption involves an I/O stack containing an IOMMU,
-associated root ports, and IDE key configuration resources. The host
-normally controls these components, but TDX cannot rely on the host
-to protect the configuration used for trusted I/O.
+Add support for reading the global metadata of TDX Connect, which
+includes the information needed to put an Intel IOMMU into TDX mode.
 
-Before TDX-managed link encryption can be established, the I/O stack
-must enter a state where the TDX module controls its protected
-configuration and the host can no longer modify that configuration
-directly. The architecture calls this state TDX mode. The host retains
-control of the existing untrusted DMA path.
+TDX Connect support is optionally enumerated via TDX_FEATURES0. Check
+this feature bit before reading the metadata to avoid causing the entire
+TDX initialization to fail on platforms that do not support it.
 
-TDH.IOMMU.SETUP prepares the I/O stack for both link encryption and
-trusted DMA. As part of this, it initializes the IOMMU's trusted DMA
-resources, including a trusted invalidation queue.
-The host supplies the queue buffers and per-IOMMU metadata pages through
-an IOMMU_MT parameter page.
-
-TDH.IOMMU.CLEAR tears down the TDX-mode state. After it succeeds, the
-host can reclaim the memory supplied for the IOMMU.
-
-Add wrappers for both SEAMCALLs and export them to tdx-host, which
-allocates the memory and issues the calls.
-
-No cache flush is needed before handing the memory to the TDX module,
-as the hardware keeps caches coherent across KeyIDs.
-
-TDH.IOMMU.SETUP and TDH.IOMMU.CLEAR are defined in the Intel TDX
-Connect ABI Specification [1].
-
-[1] https://cdrdv2.intel.com/v1/dl/getContent/858625
+The read value represents the number of pages required for the IOMMU
+metadata. The host will allocate this count of pages and provide them to
+the TDX module when it configures the IOMMU to operate in TDX mode
+via the TDH.IOMMU.SETUP SEAMCALL.
 
 Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
 ---
- arch/x86/include/asm/tdx.h  | 14 ++++++++++++
- arch/x86/virt/vmx/tdx/tdx.h |  2 ++
- arch/x86/virt/vmx/tdx/tdx.c | 43 +++++++++++++++++++++++++++++++++++++
- 3 files changed, 59 insertions(+)
+ arch/x86/include/asm/tdx.h                  |  1 +
+ arch/x86/include/asm/tdx_global_metadata.h  |  5 +++++
+ arch/x86/virt/vmx/tdx/tdx_global_metadata.c | 20 ++++++++++++++++++++
+ 3 files changed, 26 insertions(+)
 
 diff --git a/arch/x86/include/asm/tdx.h b/arch/x86/include/asm/tdx.h
-index 89e7628796b0..5667c5c98c1d 100644
+index 5667c5c98c1d..69ad796d13b3 100644
 --- a/arch/x86/include/asm/tdx.h
 +++ b/arch/x86/include/asm/tdx.h
-@@ -162,6 +162,17 @@ struct tdx_td {
- 	int tdcx_nr_pages;
+@@ -35,6 +35,7 @@
+ 
+ /* Bit definitions of TDX_FEATURES0 metadata field */
+ #define TDX_FEATURES0_TD_PRESERVING	BIT_ULL(1)
++#define TDX_FEATURES0_TDXCONNECT	BIT_ULL(6)
+ #define TDX_FEATURES0_NO_RBP_MOD	BIT_ULL(18)
+ #define TDX_FEATURES0_DYNAMIC_PAMT	BIT_ULL(36)
+ #define TDX_FEATURES0_EXT		BIT_ULL(39)
+diff --git a/arch/x86/include/asm/tdx_global_metadata.h b/arch/x86/include/asm/tdx_global_metadata.h
+index f18e63b671c2..e5e54159ad36 100644
+--- a/arch/x86/include/asm/tdx_global_metadata.h
++++ b/arch/x86/include/asm/tdx_global_metadata.h
+@@ -51,12 +51,17 @@ struct tdx_sys_info_ext {
+ 	u32 required_pages;
  };
  
-+#define TDX_IOMMU_MT_IQ_NR	2
-+#define TDX_IOMMU_MT_MAX_PAGES	(PAGE_SIZE / sizeof(u64) - TDX_IOMMU_MT_IQ_NR)
-+
-+/* IOMMU_MT parameter page for TDH.IOMMU.SETUP (ABI spec Table 3.35). */
-+struct tdx_iommu_mt_param {
-+	u64 iq[TDX_IOMMU_MT_IQ_NR];	/* HPA | number of 4K pages */
-+	u64 mt[TDX_IOMMU_MT_MAX_PAGES];	/* HPA of each metadata page */
++struct tdx_sys_info_connect {
++	u16 iommu_mt_page_count;
 +};
 +
-+static_assert(sizeof(struct tdx_iommu_mt_param) == PAGE_SIZE);
-+
- struct tdx_vp {
- 	/* TDVP root page */
- 	struct page *tdvpr_page;
-@@ -202,6 +213,9 @@ u64 tdh_mem_page_remove(struct tdx_td *td, u64 gpa, enum pg_level level, u64 *ex
- u64 tdh_phymem_cache_wb(bool resume);
- u64 tdh_phymem_page_wbinvd_tdr(struct tdx_td *td);
- u64 tdh_phymem_page_wbinvd_hkid(u64 hkid, kvm_pfn_t pfn);
-+u64 tdh_iommu_setup(u64 reg_base, struct tdx_iommu_mt_param *iommu_mt,
-+		    u64 *tdx_iommu_id);
-+u64 tdh_iommu_clear(u64 tdx_iommu_id);
- #else
- static inline void tdx_init(void) { }
- static inline u32 tdx_get_nr_guest_keyids(void) { return 0; }
-diff --git a/arch/x86/virt/vmx/tdx/tdx.h b/arch/x86/virt/vmx/tdx/tdx.h
-index cac0a5abbff1..693adda89311 100644
---- a/arch/x86/virt/vmx/tdx/tdx.h
-+++ b/arch/x86/virt/vmx/tdx/tdx.h
-@@ -53,6 +53,8 @@
- #define TDH_EXT_INIT			60
- #define TDH_EXT_MEM_ADD			61
- #define TDH_SYS_DISABLE			69
-+#define TDH_IOMMU_SETUP			128
-+#define TDH_IOMMU_CLEAR			129
+ struct tdx_sys_info {
+ 	struct tdx_sys_info_version version;
+ 	struct tdx_sys_info_features features;
+ 	struct tdx_sys_info_tdmr tdmr;
+ 	struct tdx_sys_info_td_ctrl td_ctrl;
+ 	struct tdx_sys_info_td_conf td_conf;
++	struct tdx_sys_info_connect tdx_connect;
+ };
  
- /* TDX page types */
- #define	PT_NDA		0x0
-diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
-index dbe17a136dce..f88f92e0d627 100644
---- a/arch/x86/virt/vmx/tdx/tdx.c
-+++ b/arch/x86/virt/vmx/tdx/tdx.c
-@@ -2558,3 +2558,46 @@ void tdx_sys_disable(void)
- 	if (ret && (ret & TDX_SW_ERROR) != TDX_SW_ERROR)
- 		pr_err("TDH.SYS.DISABLE failed: 0x%016llx\n", ret);
+ #endif
+diff --git a/arch/x86/virt/vmx/tdx/tdx_global_metadata.c b/arch/x86/virt/vmx/tdx/tdx_global_metadata.c
+index 9ab4d021017f..9b46f34cb469 100644
+--- a/arch/x86/virt/vmx/tdx/tdx_global_metadata.c
++++ b/arch/x86/virt/vmx/tdx/tdx_global_metadata.c
+@@ -139,6 +139,20 @@ static __init int get_tdx_sys_info_ext(struct tdx_sys_info_ext *sysinfo_ext)
+ 	return 0;
  }
-+
-+u64 tdh_iommu_setup(u64 reg_base, struct tdx_iommu_mt_param *iommu_mt,
-+		    u64 *tdx_iommu_id)
+ 
++static __init int get_tdx_sys_info_connect(struct tdx_sys_info_connect *sysinfo_connect)
 +{
-+	struct tdx_module_args args = {
-+		.rcx = reg_base,
-+		.rdx = __pa(iommu_mt),
-+	};
-+	u64 ret;
++	int ret;
++	u64 val;
 +
-+	/*
-+	 * Retry only on TDX_INTERRUPTED_RESUMABLE, which guarantees forward
-+	 * progress and leaves all registers but RAX unchanged. Other errors,
-+	 * including TDX_OPERAND_BUSY, are returned to the caller.
-+	 */
-+	do {
-+		ret = seamcall_ret(TDH_IOMMU_SETUP, &args);
-+	} while (ret == TDX_INTERRUPTED_RESUMABLE);
-+
++	ret = read_sys_metadata_field(0x3000000100000003, &val);
 +	if (ret)
 +		return ret;
 +
-+	*tdx_iommu_id = args.rcx;
++	sysinfo_connect->iommu_mt_page_count = val;
 +
 +	return 0;
 +}
-+EXPORT_SYMBOL_FOR_MODULES(tdh_iommu_setup, "tdx-host");
 +
-+u64 tdh_iommu_clear(u64 tdx_iommu_id)
-+{
-+	struct tdx_module_args args = {
-+		.rcx = tdx_iommu_id,
-+	};
-+	u64 ret;
+ static __init int get_tdx_sys_info(struct tdx_sys_info *sysinfo)
+ {
+ 	int ret = 0;
+@@ -164,5 +178,11 @@ static __init int get_tdx_sys_info(struct tdx_sys_info *sysinfo)
+ 	if (!ret && tdx_supports_dynamic_pamt(sysinfo))
+ 		ret = get_tdx_sys_info_tdmr_dpamt(&sysinfo->tdmr);
+ 
++	if (ret)
++		return ret;
 +
-+	/* Same retry policy as tdh_iommu_setup(). */
-+	do {
-+		ret = seamcall(TDH_IOMMU_CLEAR, &args);
-+	} while (ret == TDX_INTERRUPTED_RESUMABLE);
++	if (sysinfo->features.tdx_features0 & TDX_FEATURES0_TDXCONNECT)
++		ret = get_tdx_sys_info_connect(&sysinfo->tdx_connect);
 +
-+	return ret;
-+}
-+EXPORT_SYMBOL_FOR_MODULES(tdh_iommu_clear, "tdx-host");
+ 	return ret;
+ }
 -- 
 2.53.0
 
