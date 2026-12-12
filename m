@@ -1,54 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797076355;
-	b=0H5ib0xAJWaWrkL2pZpvR3VMBqAehPa67vDttxFgYQ60jEYVhpMCzkb9YPee1RTIn7Md
-	 W5QrjxOeDFcqMzPTaCIZDF7mzGc5Ir2CPNorGQgSAzXfihShhGF5UKeymI1bkojCeaEHs
-	 DqZcHmoQMXx8iMMlxOdisMUoHIcb7jaPLlul46J5rVoQEQBjXOdoeGIaZuTJdVnf//Rum
-	 eP4LwQ0sP8KXvmxaeuMN8w5Rs8KL4DlCqh3g9iOMTh14ggpOaa68Fwr8bUOA9eo/w1sQ2
-	 qTlpD/Muh29//y4c8RJHViBECH62TjMbTCzff2JJNJnjRcxomgvkJ3ezUZO0xTmrxiQ==
+	t=1797076628;
+	b=jO6sO72zcC2fWTySyI93LBeJI8u+bqK5Fip//AQBAarqcnDe01QpzThmAo38puCkRf2V
+	 9BaXrJyM+r3UsPii5xSO2gcpbvWuNXKp/vV51RFEjvzesX5VD0PMJOynLs/3tqRRb3GI5
+	 YKu1C6vPMOYm1jCV61LLN383CPaU12wJBTLllyQKumNODGhpoaR+umQUhdKpvCAoFG5xG
+	 BgU9NwAf47/GqEhvF6gRV4Eoc+bygrDDdounbWaDyd8vnCZt/dvPjHz8oYVmG7ErKpDRN
+	 2H/3qGHf842gaVS/9u30v8DwcQ9Pqnrdt4cdsnPWDBJ3Gw1/Kf4S7U0okdK56IFE+VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797076355;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=pKbSITY15I2wEy5QTucs2IcSm7L6Utl9Hza7mlbT+I8=;
-	b=Oi7n3wzrxuncZrDK3fa4U4T6P2YFzPpQ6GP41ziAIaatFasis4Uqrrjv81+3Hg9XtL9o
-	 P1DpAELf04iq2/9qDDE/Hy5Apvxc0jtwvxr9+42TEtaCexVcyVKES9S7OMS6/Orq2Q6JL
-	 e1sPNEBhX6U/YOZkEIzYaRR2/+l2CLQl3jx1m7bqthdWhRASs7IrY/FhajVvBzPCcu23T
-	 HXND6xB2pGL3yrv/PdSko8+kzYuO1nHsyHcgfxtiltUnhp5oGZD3dVFBQKmSW5V3821ES
-	 dPxRSp2yS12RhZF9jXgZ26afdna0735/DcDfGXVUuVzLZ1Mw1aImre/9W+JR2xMNccQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797076628;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=dM3Aa8h9qPYRmXm0x+RRyog3yozASruirdcNMA8KvXE=;
+	b=jeLeSW2QrBCAwQr8y0YpdhXgQYFy619yKiwst087Ekl5fAB6oAksPx9bxzDcvs19FRAi
+	 g7gJ+3XQ0pS+iqTl9BfbFHlP4qlLeR8fJbsloCyKxsrBUDyhyg2WowXWvVrY/jTixA+fb
+	 z0vful/2KSFJ9hovnYRHG7HEcdAgb3CqAIjGRsg0FMnXEVlW3wGRgGQ0GcaJC4QGPdkuN
+	 UqX8MseGFXNAF0YI8OXr66ksMJ4udNz83zzIYnKRIPfiri/dzpE1P1Is9wDIn4Eui4cUf
+	 snDDopzpRUcEFnG6E8NLNcsnPh5VlWprPagXw95R4ze3SOnswr1xTixBOWOHXVU4eBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.130
-Received: from mail-oo2-f2.google.com (mail-oo2-f2.google.com [74.125.231.130])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="aiwMbL/x";
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 903BE606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 11:52:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 903BE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo2-f2.google.com with SMTP id 46e09a7af769-849c2965b9eso532695a34.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 03:52:35 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797076354; x=1797681154;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pKbSITY15I2wEy5QTucs2IcSm7L6Utl9Hza7mlbT+I8=;
-        b=QZgzcefdoNUkGxP0UVFCh5UF0zIxgM06yYMC1POgDEc2COM4bVjHIa7R6swQQVUSzI
-         wopV+c0kaeNCIDnWttet/M+y774l21YVqIPXcFn3RR26cddBj3dN8EkwillmG2ud2tg5
-         cvUXcpIuEb008lPFjikY0r4jpzP1BxE+tLczgYxyjrM2wvc++dcoyzl6YPv1ouyJvby4
-         ZpXzD4i2n2Rs0wbDX/tBvPo9ceDk3qGW1iIWMeYrkeqagZQ0pajgo6F+ivSzFOS6QmGw
-         WxF/+O62toybNelIrei7/9Vs2/LqKDe+CQJe4XYgpJgPOfmfdxo6NS25qCS4Ke8MPsAT
-         wBhQ==
-X-Forwarded-Encrypted: i=1; AL+hErGtUjQATr0VGGBQLEqzw0k1aI0Z5Xm7oIYva5RRiZe+LAzm5hXkPzk/W9RBWd5yLd5a6953Ch3GtOsPqcs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+AqIKHkNfINQ4fWt43jzxD6mjxTVkRivRc5s3bXiNwwkPn9XdA
-	jJzPjYxlunKX/PMx2m5RUPQ+amu6pXGS4Ur6NrcirJ/Jc9VWS3VCEhZ9Eb4W3uDKDQAxQMRw3VI
-	K+rUnAHQkgTYiEkiWyb6LgBOTz5kzlxk3XEVxY4J54gny4HalXOi0uHOuf24=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D248B606A327
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 11:57:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D248B606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aiwMbL/x
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797076627;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dM3Aa8h9qPYRmXm0x+RRyog3yozASruirdcNMA8KvXE=;
+	b=aiwMbL/xLKnFl9kkxQWVL6Bqbf0cBbxmzoW8k3EfirMPLdiDbeHmXS3QQg8VQGNGLceCHG
+	Hzjig3tErlAze3Aohy9eGxeTv7bKP/PNQyNPzflJ4o6Zo4pF/LYsplWnY2rMypDzmrTiYl
+	XIadZSJU0aPGAGz4E4rWsbJSIVB75fM=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-68-2nKfN77GN56PYsj6tHHbkQ-1; Sat,
+ 12 Dec 2026 11:57:03 +0000
+X-MC-Unique: 2nKfN77GN56PYsj6tHHbkQ-1
+X-Mimecast-MFC-AGG-ID: 2nKfN77GN56PYsj6tHHbkQ_1797076620
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 8D55E19560AA;
+	Sat, 12 Dec 2026 11:56:59 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id D02C430002C9;
+	Sat, 12 Dec 2026 11:56:51 +0000 (UTC)
+From: Paolo Bonzini <pbonzini@redhat.com>
+To: David Woodhouse <dwmw2@infradead.org>
+Cc: kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	xen-devel@lists.xenproject.org,
+	x86@kernel.org,
+	Sean Christopherson <seanjc@google.com>,
+	Paul Durrant <paul@xen.org>,
+	Vitaly Kuznetsov <vkuznets@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Juergen Gross <jgross@suse.com>,
+	Boris Ostrovsky <boris.ostrovsky@oracle.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Sascha Bischoff <Sascha.Bischoff@arm.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Jack Allister <jalliste@amazon.com>,
+	Dongli Zhang <dongli.zhang@oracle.com>,
+	joe.jin@oracle.com,
+	David Woodhouse <dwmw@amazon.co.uk>
+Subject: Re: [PATCH v13 13/26] KVM: x86: Keep the master clock trustworthy while the VM has no vCPUs
+Date: Sat, 12 Dec 2026 12:56:48 +0100
+Message-ID: <20261212115650.1387749-1-pbonzini@redhat.com>
+In-Reply-To: <20261111180922.4177927-14-dwmw2@infradead.org>
+References: <20261111180922.4177927-1-dwmw2@infradead.org> <20261111180922.4177927-14-dwmw2@infradead.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,211 +102,174 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:4d0b:b0:71c:5dc6:e36d with SMTP id
- 006d021491bc7-71c6250176fmr641940eaf.86.1797076354553; Sat, 12 Dec 2026
- 03:52:34 -0800 (PST)
-Date: Sat, 12 Dec 2026 03:52:34 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b1d3582.52e61036.2cb50a.0012.GAE@google.com>
-Subject: [syzbot] [x25?] inconsistent lock state in __serial8250_console_fifo_write
-From: syzbot <syzbot+6f96d78f2147721f0005@syzkaller.appspotmail.com>
-To: davem@davemloft.net, duoming@zju.edu.cn, edumazet@kernel.org, 
-	horms@kernel.org, kuba@kernel.org, linma@zju.edu.cn, 
-	linux-kernel@vger.kernel.org, linux-x25@vger.kernel.org, ms@dev.tdt.de, 
-	netdev@vger.kernel.org, pabeni@redhat.com, syzkaller-bugs@googlegroups.com, 
-	willemb@google.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-Hello,
+On Wed, 11 Nov 2026 10:09:09 -0800, David Woodhouse wrote:
+> +		/*
+> +		 * The generation's offset can be reused directly: it is in
+> +		 * this vCPU's scaling domain, because every generation is
+> +		 * opened by a vCPU (the initial VM-creation generation is
+> +		 * not matchable) and set_tsc_khz() derives the scaling
+> +		 * ratio deterministically from the kHz value, so two vCPUs
+> +		 * at the same frequency carry the same ratio.
+> +		 */
 
-syzbot found the following issue on:
+Comment belongs much earlier in the series?
 
-HEAD commit:    d61ae230f2f0 netdevsim: fix the inverted queue count check..
-git tree:       net-next
-console output: https://syzkaller.appspot.com/x/log.txt?x=162546cd580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=e9d235254b80f741
-dashboard link: https://syzkaller.appspot.com/bug?extid=6f96d78f2147721f0005
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+> +	/*
+> +	 * While the VM has no vCPUs, nothing can refresh the snapshot
+> +	 * after a host suspend resets the TSC (both the resume
+> +	 * compensation and the clocksource notifier work through vCPUs),
+> +	 * and firmware may re-init the TSC to an arbitrary value —
+> +	 * including one below master_cycle_now, which would underflow the
+> +	 * delta. Sanity-check the snapshot against the raw clock in that
+> +	 * window, and use the fallback clock rather than return a
 
-Unfortunately, I don't have any reproducer for this issue yet.
+s/in that window/while online_vcpus is 0/
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/eb06c9814b3c/disk-d61ae230.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/40a1c126170e/vmlinux-d61ae230.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/b3da3dfa3724/bzImage-d61ae230.xz
+> +	 * discontinuity flagged KVM_CLOCK_TSC_STABLE.  Both sides of the
+> +	 * comparison derive from one coherent {ns, TSC} sample, so a
+> +	 * preempted reader cannot fake a discrepancy.
 
-The issue was bisected by AI to:
+What does that even mean?!?
 
-commit 7781607938c8371d4c2b243527430241c62e39c2
-Author: Duoming Zhou <duoming@zju.edu.cn>
-Date:   Sat Mar 26 10:43:46 2022 +0000
+Something like "and use the fallback clock if the snapshot and the raw
+clock disagree.  This is better than causing the clock to jump while
+KVM_CLOCK_STABLE is set."  I guess.
 
-    net/x25: Fix null-ptr-deref caused by x25_disconnect
+The second part could be "Both sides of the comparison must derive from
+one coherent {ns, TSC} sample, because the reader could be preempted here".
+But that'd be just stupid to do.  Drop it.
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=c671e51e-8c23-4fcf-8db6-e2aeee82befd
+> +	 * the first vCPU's creation can see online_vcpus already raised
+> +	 * before the postcreate refresh has run and skip the check
+> +	 * against a still-stale snapshot; that narrow window existed in
+> +	 * full before the check did.) Once vCPUs exist
+> +	 * the check must not run: the raw clock's and the masterclock's
+> +	 * multipliers quantize the frequency differently, drifting apart
+> +	 * by ~0.1ppm, which would trip a 1-second threshold after a few
+> +	 * months of an undisturbed snapshot and make the host-side clock
+> +	 * jump while the guest's pvclock sails on.
 
-AI-generated root cause summary:
-x25_kill_by_neigh() in net/x25/af_x25.c acquires the sleeping socket lock via
-lock_sock(s) and release_sock(s), even though it is invoked from softirq
-(bottom-half) context during network packet reception. Specifically,
-lapbeth_napi_poll() -> netif_receive_skb_core() -> x25_lapb_receive_frame()
-calls x25_link_terminated() or x25_receive_data() -> x25_link_control() in
-net/x25/x25_link.c, both of which call x25_kill_by_neigh(). Because lock_sock()
-has mutex semantics (acquiring sk->sk_lock.dep_map with softirqs enabled in
-process context such as x25_bind(), and calling __lock_sock() -> schedule() if
-sk->sk_lock.owned is set), calling it in softirq context violates locking rules
-and triggers lockdep's inconsistent lock state warning ({SOFTIRQ-ON-W} ->
-{IN-SOFTIRQ-W}).
+Ok.
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=6f96d78f2147721f0005
+> +	 * A VM genuinely parked
+> +	 * with no vCPUs for those months serves the fallback clock from
+> +	 * then on — the conservative direction for a snapshot that old.
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+6f96d78f2147721f0005@syzkaller.appspotmail.com
+s/serves/uses/ and no f***ing em-dash.  Again, either this is Claude
+or we found who taught it how to write comments—you. ಠ_ಠ
 
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 7781607938c8 ("net/x25: Fix null-ptr-deref caused by x25_disconnect")
+> +	 */
+> +	if (unlikely(!atomic_read(&kvm->online_vcpus))) {
+> +		u64 chk_tsc, delta;
+> +		s64 chk_ns, diff;
+> +
+> +		if (!kvm_get_time_and_clockread(&chk_ns, &chk_tsc))
+> +			return false;
+> +
+> +		delta = chk_tsc - ka->master_cycle_now;
+> +		if (kvm_caps.has_tsc_control)
+> +			delta = kvm_scale_tsc(delta,
+> +					      ka->master_tsc_scaling_ratio);
+> +		/*
+> +		 * Two-sided compare rather than abs(): abs(S64_MIN) is
+> +		 * S64_MIN again, which would fail open on that one value.
+> +		 */
 
-================================
-WARNING: inconsistent lock state
-syzkaller #0 Not tainted
---------------------------------
-inconsistent {SOFTIRQ-ON-W} -> {IN-SOFTIRQ-W} usage.
-ksoftirqd/0/16 [HC0[0]:SC1[1]:HE1:SE0] takes:
-ffff88807b90a260 (sk_lock-AF_X25){+.?.}-{0:0}, at: lock_sock include/net/sock.h:1743 [inline]
-ffff88807b90a260 (sk_lock-AF_X25){+.?.}-{0:0}, at: x25_kill_by_neigh+0x10d/0x250 net/x25/af_x25.c:1776
-{SOFTIRQ-ON-W} state was registered at:
-  lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
-  lock_sock_nested+0x41/0x100 net/core/sock.c:3925
-  lock_sock include/net/sock.h:1743 [inline]
-  x25_bind+0x209/0x450 net/x25/af_x25.c:692
-  __sys_bind_socket net/socket.c:1947 [inline]
-  __sys_bind+0x2e3/0x410 net/socket.c:1978
-  __do_sys_bind net/socket.c:1983 [inline]
-  __se_sys_bind net/socket.c:1981 [inline]
-  __x64_sys_bind+0x7a/0x90 net/socket.c:1981
-  do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-  do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-irq event stamp: 8907644
-hardirqs last  enabled at (8907644): [<ffffffff818980d6>] __local_bh_enable_ip+0xd6/0x140 kernel/softirq.c:478
-hardirqs last disabled at (8907643): [<ffffffff81898072>] __local_bh_enable_ip+0x72/0x140 kernel/softirq.c:455
-softirqs last  enabled at (8907578): [<ffffffff8189ae16>] run_ksoftirqd+0x36/0x60 kernel/softirq.c:1133
-softirqs last disabled at (8907583): [<ffffffff8189ae16>] run_ksoftirqd+0x36/0x60 kernel/softirq.c:1133
+Pointless since you could do (u64)abs(delta) > NSEC_PER_SEC and that
+would handle S64_MIN.  Drop the comment.
 
-other info that might help us debug this:
- Possible unsafe locking scenario:
+> @@ -10039,8 +10094,19 @@ void kvm_arch_vcpu_postcreate(struct kvm_vcpu *vcpu)
+>  	}
+>  	vcpu_load(vcpu);
+>  	kvm_synchronize_tsc(vcpu, NULL, false);
+> -	if (kvm_check_request(KVM_REQ_MASTERCLOCK_UPDATE, vcpu))
+> +
+> +	/*
+> +	 * Refresh the VM-creation masterclock snapshot (see
+> +	 * kvm_arch_init_vm), synchronously so that it is valid even for
+> +	 * userspace which queries the clock before ever running a vCPU.
+> +	 * Likewise service any masterclock update the synchronization
+> +	 * above requested on this vCPU, which would otherwise languish
+> +	 * until it first enters the guest.
+> +	 */
+> +	if (kvm_check_request(KVM_REQ_MASTERCLOCK_UPDATE, vcpu) ||
+> +	    vcpu->vcpu_idx == 0)
+>  		kvm_update_masterclock(vcpu->kvm, NULL);
+> +
+>  	vcpu_put(vcpu);
+>  
+>  	/* poll control enabled by default */
+> @@ -10510,9 +10576,13 @@ int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
+>  	seqcount_raw_spinlock_init(&kvm->arch.pvclock_sc, &kvm->arch.tsc_write_lock);
+>  	ratelimit_state_init(&kvm->arch.kvmclock_update_rs, HZ, 10);
+>  	ratelimit_set_flags(&kvm->arch.kvmclock_update_rs, RATELIMIT_MSG_ON_RELEASE);
+> -	kvm->arch.kvmclock_offset = -get_kvmclock_base_ns();
+> -	kvm->arch.all_vcpus_matched_freq = true;
+>  
+> +	kvm->arch.default_tsc_khz = max_tsc_khz ? : tsc_khz;
+> +	kvm->arch.apic_bus_cycle_ns = APIC_BUS_CYCLE_NS_DEFAULT;
+> +	kvm->arch.guest_can_read_msr_platform_info = true;
+> +	kvm->arch.enable_pmu = enable_pmu && !kvm->arch.has_protected_pmu;
+> +
+> +	kvm->arch.all_vcpus_matched_freq = true;
+>  	/*
+>  	 * Start with all (zero) vCPUs considered matched, so that a VM whose
+>  	 * vCPUs never reach kvm_track_tsc_matching() — notably when the guest
+> @@ -10529,14 +10599,30 @@ int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
+>  	kvm->arch.cur_tsc_scaling_ratio = kvm_caps.default_tsc_scaling_ratio;
+>  
+>  	raw_spin_lock_irqsave(&kvm->arch.tsc_write_lock, flags);
+> +
+> +	/*
+> +	 * Take the master clock snapshot now, so that KVM_GET_CLOCK works
+> +	 * before any vCPU exists. It is refreshed again when the first
+> +	 * vCPU is created, in case the host clocksource changed (and
+> +	 * changed back) in between: pvclock_gtod_update_fn() does not
+> +	 * notify a VM with no vCPUs.
+> +	 *
+> +	 * No TSC generation is established here: cur_tsc_khz stays zero,
+> +	 * which no vCPU frequency ever equals, so the first vCPU opens
+> +	 * its own generation with its TSC starting at zero, exactly as
+> +	 * it always has.
 
-       CPU0
-       ----
-  lock(sk_lock-AF_X25);
-  <Interrupt>
-    lock(sk_lock-AF_X25);
-NMI backtrace for cpu 0
-CPU: 0 UID: 0 PID: 16 Comm: ksoftirqd/0 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-RIP: 0010:io_serial_out+0x7c/0xc0 drivers/tty/serial/8250/8250_port.c:432
-Code: 4e 41 fc 44 89 f9 d3 e5 49 83 c6 40 4c 89 f0 48 c1 e8 03 42 80 3c 20 00 74 08 4c 89 f7 e8 fc 9a b9 fc 41 03 2e 89 d8 89 ea ee <5b> 41 5c 41 5e 41 5f 5d c3 cc cc cc cc cc 44 89 f9 80 e1 07 38 c1
-RSP: 0018:ffffc90000156ee0 EFLAGS: 00000002
-RAX: 0000000000000049 RBX: 0000000000000049 RCX: 0000000000000000
-RDX: 00000000000003f8 RSI: 0000000000000100 RDI: 0000000000000020
-RBP: 00000000000003f8 R08: 0000000000000100 R09: 0000000000000004
-R10: dffffc0000000000 R11: ffffffff858801a0 R12: dffffc0000000000
-R13: 0000000000000049 R14: ffffffff9c22bf40 R15: 0000000000000000
-FS:  0000000000000000(0000) GS:ffff8881233e3000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007fe2159656c8 CR3: 0000000044722000 CR4: 00000000003526f0
-Call Trace:
- <TASK>
- serial_port_out include/linux/serial_core.h:817 [inline]
- serial8250_console_putchar drivers/tty/serial/8250/8250_port.c:3311 [inline]
- __serial8250_console_fifo_write+0x1e6/0x3e0 drivers/tty/serial/8250/8250_port.c:3383
- serial8250_console_fifo_write drivers/tty/serial/8250/8250_port.c:3402 [inline]
- __serial8250_console_write drivers/tty/serial/8250/8250_port.c:3456 [inline]
- serial8250_console_write+0xa7e/0x1200 drivers/tty/serial/8250/8250_port.c:3520
- nbcon_emit_next_record+0xef5/0x1a90 kernel/printk/nbcon.c:-1
- __nbcon_atomic_flush_pending_con+0x1d2/0x370 kernel/printk/nbcon.c:1592
- nbcon_atomic_flush_pending_con kernel/printk/nbcon.c:1626 [inline]
- __nbcon_atomic_flush_pending+0x37f/0x440 kernel/printk/nbcon.c:1675
- vprintk_emit+0x1a6/0x5f0 kernel/printk/printk.c:2458
- _printk+0xdd/0x130 kernel/printk/printk.c:2504
- print_usage_bug_scenario kernel/locking/lockdep.c:4046 [inline]
- print_usage_bug+0x267/0x2e0 kernel/locking/lockdep.c:4081
- valid_state+0xbe/0xf0 kernel/locking/lockdep.c:4100
- mark_lock_irq+0x36/0x380 kernel/locking/lockdep.c:4311
- mark_lock+0x117/0x190 kernel/locking/lockdep.c:4797
- mark_usage kernel/locking/lockdep.c:-1 [inline]
- __lock_acquire+0x71e/0x2de0 kernel/locking/lockdep.c:5242
- lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
- lock_sock_nested+0x41/0x100 net/core/sock.c:3925
- lock_sock include/net/sock.h:1743 [inline]
- x25_kill_by_neigh+0x10d/0x250 net/x25/af_x25.c:1776
- x25_lapb_receive_frame+0x1a1/0xf80 net/x25/x25_dev.c:138
- __netif_receive_skb_one_core net/core/dev.c:6501 [inline]
- netif_receive_skb_core+0x2a6/0x2b0 net/core/dev.c:6526
- lapbeth_napi_poll+0x42/0x90 drivers/net/wan/lapbether.c:100
- __napi_poll+0xaa/0x330 net/core/dev.c:8066
- napi_poll net/core/dev.c:8129 [inline]
- net_rx_action+0x61d/0xf50 net/core/dev.c:8286
- handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
- run_ksoftirqd+0x36/0x60 kernel/softirq.c:1133
- smpboot_thread_fn+0x5f8/0xb30 kernel/smpboot.c:162
- kthread+0x38b/0x480 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-----------------
-Code disassembly (best guess):
-   0:	4e                   	rex.WRX
-   1:	41 fc                	rex.B cld
-   3:	44 89 f9             	mov    %r15d,%ecx
-   6:	d3 e5                	shl    %cl,%ebp
-   8:	49 83 c6 40          	add    $0x40,%r14
-   c:	4c 89 f0             	mov    %r14,%rax
-   f:	48 c1 e8 03          	shr    $0x3,%rax
-  13:	42 80 3c 20 00       	cmpb   $0x0,(%rax,%r12,1)
-  18:	74 08                	je     0x22
-  1a:	4c 89 f7             	mov    %r14,%rdi
-  1d:	e8 fc 9a b9 fc       	call   0xfcb99b1e
-  22:	41 03 2e             	add    (%r14),%ebp
-  25:	89 d8                	mov    %ebx,%eax
-  27:	89 ea                	mov    %ebp,%edx
-  29:	ee                   	out    %al,(%dx)
-* 2a:	5b                   	pop    %rbx <-- trapping instruction
-  2b:	41 5c                	pop    %r12
-  2d:	41 5e                	pop    %r14
-  2f:	41 5f                	pop    %r15
-  31:	5d                   	pop    %rbp
-  32:	c3                   	ret
-  33:	cc                   	int3
-  34:	cc                   	int3
-  35:	cc                   	int3
-  36:	cc                   	int3
-  37:	cc                   	int3
-  38:	44 89 f9             	mov    %r15d,%ecx
-  3b:	80 e1 07             	and    $0x7,%cl
-  3e:	38 c1                	cmp    %al,%cl
+No comments referring to the past.  Add it to your skill.
 
+> +	 *  Letting it match a VM-creation generation would
+> +	 * make the first vCPU's TSC start at the cycles elapsed since
+> +	 * KVM_CREATE_VM — a silent guest-visible change over an unbounded
+> +	 * window — and would hand it a stale offset when a host suspend
+> +	 * reset the TSC in between, since the backwards-TSC compensation
+> +	 * in kvm_arch_enable_virtualization_cpu() detects the jump only
+> +	 * through existing vCPUs.
 
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+Again, why does it have to be so verbose?
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+"Leave the TSC generation to zero; because cur_tsc_khz is zero, the
+first vCPU will start the first actual generation and the TSC (unless
+it is protected) will be set to 0 at that time, rather than ticking
+from VM creation."  That's it.  As in other cases, no need to describe
+the mountain of consequences coming from a wrong choice.
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+Paolo
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+> +	 */
+> +	kvm->arch.kvmclock_offset = -get_kvmclock_base_ns();
+> +
+>  	pvclock_update_vm_gtod_copy(kvm);
+>  	raw_spin_unlock_irqrestore(&kvm->arch.tsc_write_lock, flags);
+>  
+> -	kvm->arch.default_tsc_khz = max_tsc_khz ? : tsc_khz;
+> -	kvm->arch.apic_bus_cycle_ns = APIC_BUS_CYCLE_NS_DEFAULT;
+> -	kvm->arch.guest_can_read_msr_platform_info = true;
+> -	kvm->arch.enable_pmu = enable_pmu && !kvm->arch.has_protected_pmu;
+> -
+>  #if IS_ENABLED(CONFIG_HYPERV)
+>  	spin_lock_init(&kvm->arch.hv_root_tdp_lock);
+>  	kvm->arch.hv_root_tdp = INVALID_PAGE;
+> -- 
+> 2.43.0
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
