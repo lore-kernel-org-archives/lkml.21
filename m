@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797038891;
-	b=TlOR8PDmpyvNh35Kv9gs7cCbWf6OM0peRl43TMGuErHrkO3VZgz2nmSc1avalnoMP+sx
-	 BFpH2cA2EhrBr4eHb3y8g44dtGoSw0rWkKGg9DGCVPSGubBYZ6eOd8fPKdSTJ/ThgMFTN
-	 vRJwHPjItmWHE9YhleHKgR01tvB/msmbIrCoixA6vj025iNInt8UWW4ERXbemSBWiuH+C
-	 5HWzERF3E9ENNUTcVVAp9yoOwm01YX0IMxdft9wcHipUvm7or+KFWheIGGBPAjzp/th7+
-	 lVmr0lZvYXJZ2HbNEDvkG+9mUBmxAcaLrMBkSFbzeZ9t8Vn96bbtoGrgNUZUCX5GsBQ==
+	t=1797038964;
+	b=q+Icpj+L0FcZhn5jixWbJIH4lwStwhsnhyZS/jIBe3UmiNnQ/mVw387Jyzc4n6P7nLUa
+	 uDvgQcOiCJMfB4IgyR96idXNuWiNLl22xkX393hoXGOBHPyLac+HErq2HXVtLtwjTBKvE
+	 HkqMPddjN4QFwnVYZBGT18jo1OJP8Ce3YamaN1DNvz0kh40ytdjFZhRXLXvHmdIt8wzhu
+	 BdvsVAwdrHHnGgejdRByYOBtwMDNpCRakmA2SDTb4zEJMmZLazK0WRGXVJoNUEAFKh5Md
+	 Ba0d9uPnDPcEIgqlQ0IjdAgsox2K8UqhwkKbJO+uF/SzNJTr3RnhROG+4r9eQjKW/kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797038891;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=K7G89Co39QwwzsaO1XHfGNKBDJd2y6Q5VXgkamQx+0Q=;
-	b=oGGtxEn+xawLk6jfYNdZZMz3HWclT/Vnt+tqIv9xXhOtVpgL6pSaNORnz++/siUriVdJ
-	 /6AD4HnCz5jTpEq8wRm5AhRrD8qXBYsjBE1ktkAO8lzGec47G6Q6NkqKSF7SHmHXPYWP7
-	 1gKf5KJZvvo7SwViBPdtdtsvFLB//YitTpItqXqk28V/cjffiw5uj9BkzQJNLsb2erCMN
-	 mCy3YMU7ZfRCLxK5IQR7h8fjLSL5Zgxti4Olmm4oG66iDvggVjWusKwfuGFKcQatqiJa1
-	 9Al53m7V4m0eU33Q1qevYKc931iIOy+YdaG99QtLNKMFteVIbqnwlsos4WMX1Qb4Lpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797038964;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=nKxyqdQMNk5NqP6HwCxxRoih7komBnZQwXeTw1husI0=;
+	b=IX643jdRtjcU2875+pNUZNUm5Sj2jPSTepDEpdSSyL4dOsmAEbXmnTR9SoJPGPBmreYJ
+	 qUZSX0/1S4PpN0fcCF1INTNayfUgSAWHaK0XD/rFROx6n8RdG8PwjVrdSZmk/IiY2hS7F
+	 Oqfne3BISSxCCoOUwGhN8PCjJJHEn7JfHbkwS0IDZTiNiL6xi/BMQVqnI7AA2xuCRJxkU
+	 yX6Hqpc6CrBWnU0bLsdGV9WzgOoGK0mhF4ohDc+u43qmWbg9fZYLrqmqmS2uDW+b734NR
+	 LibxZaML+U8zwLhXWCFXHwhb2PE3y8gxAD79CNNgtk2oyRK9R0NxQdGazSSJaI52DDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODXvSdNj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=LpHXbEcN;
+	arc=none smtp.remote-ip=115.124.30.112
+Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6BBC606A31A;
-	Sat, 12 Dec 2026 01:28:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01429606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 01:29:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01429606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODXvSdNj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 275661F01564;
-	Sat, 12 Dec 2026 01:28:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797038891;
-	bh=K7G89Co39QwwzsaO1XHfGNKBDJd2y6Q5VXgkamQx+0Q=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ODXvSdNjtv35BXVYXJazv17Rcu03eqz1RsIDoFeAUS2ih8qlxJ8ixUJu82AZp1CY9
-	 FQhjHGuHNZeDFdUcrYlLVPCWmnuKdQ0lnytn1hJv344xK36YCa8iGKN4+ZWW/HVDmS
-	 d8TFWLLugH8ALmjpaFIJlNTSGW2nCCRqwRpzqD0c2SI8UccSFJx0y19BO1hfhxx8o2
-	 di2zwFseyqC9jdD4mIGNt+hevIh0gvKeelNh1ZXG79FMBoycbd9fLKVpM+HckxdFc2
-	 k97tzznKMokMdi2F0TUts41JOuNY+EunHJ70kMmY0pNH5DeHU35SBrnCXxQW4H4Sj8
-	 iGcvMif3gSHSw==
-Date: Sat, 12 Dec 2026 01:28:05 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-iio@vger.kernel.org, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] iio: light: st_uvis25: allocate trigger before
- request_irq
-Message-ID: <20261212012805.714fb2bb@jic23-hlaptop>
-In-Reply-To: <20261211192511.2247936-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261211192511.2247936-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=LpHXbEcN
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797038954; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=nKxyqdQMNk5NqP6HwCxxRoih7komBnZQwXeTw1husI0=;
+	b=LpHXbEcNgQwValEqiyijFQJbx5X7Iv45D7z651/FBsQGbwk+h6OeEaJBVXzsnpBpnYPBn+t1e1tgFdWPj/ZOc2KMr7qVR/xr79B3MujR9DEDDo6MHoy1hU8TM/ONgrQStKLvjwSQNBUMThsR0PKNfHwLWFlZZyfHAeFR5hNCvvA=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=feng.tang@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XH-phsC_1797038953;
+Received: from localhost(mailfrom:feng.tang@linux.alibaba.com fp:SMTPD_---0XH-phsC_1797038953 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Sat, 12 Dec 2026 09:29:13 +0800
+Date: Sat, 12 Dec 2026 09:29:12 +0800
+From: Feng Tang <feng.tang@linux.alibaba.com>
+To: Jia Zhu <zhujia.zj@bytedance.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Lance Yang <lance.yang@linux.dev>, Petr Mladek <pmladek@suse.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Leon Hwang <leon.hwang@linux.dev>,
+	"Paul E . McKenney" <paulmck@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] hung_task: honor the default kernel_sys_info mask
+Message-ID: <axyjaEx1EgPe20Qc@U-2FWC9VHC-2323.local>
+References: <20261211103100.8425-1-zhujia.zj@bytedance.com>
+ <20261211103100.8425-3-zhujia.zj@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,117 +64,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261211103100.8425-3-zhujia.zj@bytedance.com>
 
-On Sat, 12 Dec 2026 03:25:10 +0800
-Yuanfu Xie <yuanfuxie@stu.pku.edu.cn> wrote:
+On Fri, Dec 11, 2026 at 06:31:00PM +0800, Jia Zhu wrote:
+> When hung_task_sys_info is unset, check_hung_uninterruptible_tasks()
+> adds SYS_INFO_LOCKS before calling sys_info(). The nonzero mask bypasses
+> the sys_info(0) fallback, so kernel_sys_info is ignored on hung task
+> reports and before panic().
+> 
+> Add sys_info_with_extra() to keep the default fallback inside sys_info
+> while appending caller-supplied extra bits, and use it in hung_task.
+> 
+> Fixes: 03ef32d665e8 ("sys_info: add a default kernel sys_info mask")
 
-> st_uvis25_allocate_trigger() requests the threaded interrupt before it
-> allocates the trigger whose pointer the handler dereferences:
-> 
-> 	err = devm_request_threaded_irq(dev, hw->irq, NULL,
-> 					st_uvis25_trigger_handler_thread,
-> 					irq_type | IRQF_ONESHOT,
-> 					iio_dev->name, hw);
-> 	if (err)
-> 		return err;
-> 
-> 	hw->trig = devm_iio_trigger_alloc(dev, "%s-trigger",
-> 					  iio_dev->name);
-> 
-> The driver does not set IRQF_NO_AUTOEN, so __setup_irq() calls
-> irq_startup() and the line is live before devm_request_threaded_irq()
-> returns. The interrupt thread can run from that point on: when the
-> STATUS register reports UV_DA it calls iio_trigger_poll_nested(hw->trig),
-> which reads trig->use_count. hw is iio_priv() of a zeroed iio_dev, so
-> hw->trig is NULL in the window before the allocation, and nothing between
-> the handler entry and iio_trigger_poll_nested() checks it.
-> 
-> Allocate the trigger and set its driver data before requesting the
-> interrupt, so the handler always sees a valid hw->trig. The allocation
-> only needs dev and iio_dev->name, both available at that point, and a
-> failure unwinds through devres as before.
-> 
-> Fixes: 3025c8688c1e ("iio: light: add support for UVIS25 sensor")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+The patch looks fine to me. And is this really a fix? I think the commit
+itself provides a basic function for other modules' use, while this
+patch is an improvement for error-dump of task hung.
 
-Patch looks good but much less is needed for description. Something simple along
-the lines of:
+Also just curious, do you use an unified 'kernel_si_mask' to cover
+multiple modules like task-hung, lockup, etc?
 
-The interrupt handler dereferences hw->trig which is allocated after
-the interrupt is enabled. As such a spurious interrupt can dereference
-a NULL pointer.  Reorder so the allocation and setting of the trigger
-drv_data are both done prior to interrupt request.
+Thanks,
+Feng
 
+> Suggested-by: Lance Yang <lance.yang@linux.dev>
+> Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
 > ---
->  drivers/iio/light/st_uvis25_core.c | 14 +++++++-------
->  1 file changed, 7 insertions(+), 7 deletions(-)
+>  include/linux/sys_info.h | 1 +
+>  kernel/hung_task.c       | 7 +++----
+>  lib/sys_info.c           | 7 ++++++-
+>  3 files changed, 10 insertions(+), 5 deletions(-)
 > 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, built with
-> the IIO core as modules and with the st_uvis25 driver unmodified. A test
-> module held the probe for 2 s right after devm_request_threaded_irq() with
-> a kretprobe and raised a virtual interrupt from another CPU every 50 ms in
-> that window: the NULL dereference in iio_trigger_poll_nested() followed by
-> the Oops below appeared in 5/5 runs, with the trace landing in
-> st_uvis25_trigger_handler_thread().
-> 
->  BUG: KASAN: null-ptr-deref in iio_trigger_poll_nested+0x28/0xf0 [industrialio]
->  Read of size 4 at addr 0000000000000500 by task irq/26-uvis25/85
->  Call Trace:
->   <TASK>
->   kasan_report+0x96/0xd0
->   kasan_check_range+0x39/0x1c0
->   iio_trigger_poll_nested+0x28/0xf0 [industrialio]
->   st_uvis25_trigger_handler_thread+0xcb/0xe0 [st_uvis25_core]
->   irq_thread_fn+0x45/0xb0
->   irq_thread+0x275/0x470
->   kthread+0x1dc/0x220
->   ret_from_fork+0x3ca/0x530
->   </TASK>
->  BUG: kernel NULL pointer dereference, address: 0000000000000500
->  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-> 
-> With this patch applied the same test gave no report in 2/2 runs, with 39
-> interrupts injected inside the window each time. The module builds with
-> W=1 and with the default options, zero new warnings, and
-> checkpatch --strict is clean. The patch applies to master b3b75d4f18c4
-> with git am, where the order in st_uvis25_allocate_trigger() is unchanged.
-> 
-> A reproducer is available privately on request.
-> 
-> 
-> diff --git a/drivers/iio/light/st_uvis25_core.c b/drivers/iio/light/st_uvis25_core.c
-> index 94d5261b2663..d9d0ff5d09dc 100644
-> --- a/drivers/iio/light/st_uvis25_core.c
-> +++ b/drivers/iio/light/st_uvis25_core.c
-> @@ -192,13 +192,6 @@ static int st_uvis25_allocate_trigger(struct iio_dev *iio_dev)
->  	if (err < 0)
->  		return err;
+> diff --git a/include/linux/sys_info.h b/include/linux/sys_info.h
+> index a5bc3ea3d44b3..a5d0b1e684f49 100644
+> --- a/include/linux/sys_info.h
+> +++ b/include/linux/sys_info.h
+> @@ -17,6 +17,7 @@
+>  #define SYS_INFO_ALL_BT			0x00000040
+>  #define SYS_INFO_BLOCKED_TASKS		0x00000080
 >  
-> -	err = devm_request_threaded_irq(dev, hw->irq, NULL,
-> -					st_uvis25_trigger_handler_thread,
-> -					irq_type | IRQF_ONESHOT,
-> -					iio_dev->name, hw);
-> -	if (err)
-> -		return err;
-> -
->  	hw->trig = devm_iio_trigger_alloc(dev, "%s-trigger",
->  					  iio_dev->name);
->  	if (!hw->trig)
-> @@ -206,6 +199,13 @@ static int st_uvis25_allocate_trigger(struct iio_dev *iio_dev)
+> +void sys_info_with_extra(unsigned long si_mask, unsigned long extra);
+>  void sys_info(unsigned long si_mask);
+>  unsigned long sys_info_parse_param(char *str);
 >  
->  	iio_trigger_set_drvdata(hw->trig, iio_dev);
+> diff --git a/kernel/hung_task.c b/kernel/hung_task.c
+> index 701abcd0e6e90..a879e24c91cd8 100644
+> --- a/kernel/hung_task.c
+> +++ b/kernel/hung_task.c
+> @@ -317,7 +317,6 @@ static void check_hung_uninterruptible_tasks(unsigned long timeout)
+>  	struct task_struct *g, *t;
+>  	unsigned long this_round_count;
+>  	int need_warning;
+> -	unsigned long si_mask = hung_task_si_mask;
 >  
-> +	err = devm_request_threaded_irq(dev, hw->irq, NULL,
-> +					st_uvis25_trigger_handler_thread,
-> +					irq_type | IRQF_ONESHOT,
-> +					iio_dev->name, hw);
-> +	if (err)
-> +		return err;
-> +
->  	return devm_iio_trigger_register(dev, hw->trig);
+>  	/*
+>  	 * If the system crashed already then all bets are off,
+> @@ -368,13 +367,13 @@ static void check_hung_uninterruptible_tasks(unsigned long timeout)
+>  			this_round_count);
+>  
+>  	if (need_warning || hung_task_call_panic) {
+> -		si_mask |= SYS_INFO_LOCKS;
+> +		unsigned long extra = SYS_INFO_LOCKS;
+>  
+>  		if (sysctl_hung_task_all_cpu_backtrace)
+> -			si_mask |= SYS_INFO_ALL_BT;
+> +			extra |= SYS_INFO_ALL_BT;
+>  
+>  		/* Respect the warning budget unless panicking. */
+> -		sys_info(si_mask);
+> +		sys_info_with_extra(READ_ONCE(hung_task_si_mask), extra);
+>  	}
+>  
+>  	if (hung_task_call_panic)
+> diff --git a/lib/sys_info.c b/lib/sys_info.c
+> index f32a06ec9ed41..dae987ed45877 100644
+> --- a/lib/sys_info.c
+> +++ b/lib/sys_info.c
+> @@ -160,7 +160,12 @@ static void __sys_info(unsigned long si_mask)
+>  		show_state_filter(TASK_UNINTERRUPTIBLE);
 >  }
 >  
-
+> +void sys_info_with_extra(unsigned long si_mask, unsigned long extra)
+> +{
+> +	__sys_info((si_mask ? : READ_ONCE(kernel_si_mask)) | extra);
+> +}
+> +
+>  void sys_info(unsigned long si_mask)
+>  {
+> -	__sys_info(si_mask ? : kernel_si_mask);
+> +	sys_info_with_extra(si_mask, 0);
+>  }
+> -- 
+> 2.39.5 (Apple Git-154)
