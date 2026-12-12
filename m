@@ -1,90 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.35.192.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797074356;
-	b=JIugxZ6HhCJhMLealbIrJ+EZcSC+Ty9WTT6MYHEYWrPTT6dnzW9QaMUB4Zznbiwjks/n
-	 2Fsve2JsqRhjcbrUr+r14FYTpdRPOGONSXsWSjJkPsfFUcvZNAuISVptGibsdg0AEVVlZ
-	 +vDa04TUKk0aPx8jo2tWaWRhE35ZY68EtxEIdJWyaZujHG3VWed8W13VYKj61JY3G+/zk
-	 pCRUOm3PeFd9uMzzDZqBphCDGY65qTeL8WrjtjNw4/43WrqX2IIbsuf9Fcpuv7SD5/Xak
-	 M8Ma83atj9Varb7HlJ/P75Vh5fw+vg2NI6r9OhxXccYTcszbf9TGVTqZuKLzEeh7OrA==
+	t=1797074363;
+	b=WG/rJe986J/uFUSMiRH/BrdzTW0U9A5R8A7J/jjm7AhB0AHN+UaSXjzn/FL4SFe5ccvv
+	 9W+3ZaAzsshrSPOAjpR/ImJNq05k8BnQET1S3gyqkXHzEXsFq97QuQHXiKyw19Wbv9J2P
+	 Wg40kJVe2MbDY+vd7zkHU1q2RzrypRwfE1Tay/fj0Tccv9lNLnCOthJvWgJdMSMxGlFl+
+	 s8JGDOMUDNoKV6K1hcyEYQ/mbZdE+vgZewlgCI7ZGfUVxGXBcj5s/OF60nkgoX1KpJtr4
+	 b25t5Z4dgsv7wuEZLxgnS1MU6aYh+vdBMKLupLb7OPfzMeswOQi2aO2qQY3IG7UI2SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797074356;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=MLiQeMtNGglvuGuskyJF9mShMCi5PpJ7TxJFUncLwQs=;
-	b=HSHEiYKyp+n9/5X4MTX9Yd/pQVQoP7cbhGq+uuVZBNU8LZttiB18O9rvXNzmnJr+3ixs
-	 ztXaafiOs4cH7yd7vECJEJN4kQh5UCi6shXEad3NIqZaoV2QT2ImJt9CiR5PBV5sq0Wye
-	 v7s1sXKTiZZR5mCj/WZm59UyXEJOD7lmHbkFTCgMiM6kcYzrTrryirPigZy/B1HN68SNZ
-	 DRz0VjuFSL5IkfR1ToR1b7D8/7PflOyp9XgcXfGXwGPpolRNfnWJzTf4jK88o7Ju/ygf2
-	 5MG97oI5Ld2YEkkER+KSVE1imnLAiD/2hhCygN230kBW9Jpxxafjw65u2o2xQjIhF1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797074363;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=EEIUKO1//f/r5UN8PccKQEGPp6UdtXvvThpEIY0RWX8=;
+	b=Mm3ItAVsANwiAEwwWmj7gGDyWeHVMMwFwrZAIn4Y/78Y80t4A8nQieiNNDhfAOMkmH5E
+	 KSFt9fp6uEkfxoCVltdn/cfZliZ3gp3sf8/wcAY2nOPTARSaCokV10Ryceu3xKR1xbZkL
+	 Z9TPyqNtCKApeFIRv7kqS1ezB6WvlbWXpAgtrDWwa+h4cMTYEC1iPgryT+db6nejf1IGA
+	 mHqBzLMuoRxowekHMLh0+GNmbl0NPhVEgA0Wr22gLajejfBYdIMhhoY5PCU9ihrLRC/fj
+	 XkO/Zi8dvoxFJS/w3hLqUPU7eXEWW1aVhqGrjr8UKnO/LpqCjtoCBN4EfAJ2NDEqPwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=e8Yua2Fm;
-	arc=none smtp.remote-ip=52.35.192.45
-Received: from pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.35.192.45])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b="a/tuzamo";
+	arc=none smtp.remote-ip=212.227.15.4
+Received: from mout.web.de (mout.web.de [212.227.15.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B04B606A31A;
-	Sat, 12 Dec 2026 11:19:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B04B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35A71606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 11:19:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35A71606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=e8Yua2Fm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797074356; x=1828610356;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=MLiQeMtNGglvuGuskyJF9mShMCi5PpJ7TxJFUncLwQs=;
-  b=e8Yua2FmNeqx+GrHFOXgzBCJuy6+dW5v01rYGg2SBmCcXHJKsFUZyTzq
-   6Qe64TAzzoFUFfGYVJ0I4PKIr+LJK+U/EMiazIMqT7rHD7lkNK8OXpN7f
-   cFZVqYXgtpcYsO70DZByjnG/CF/zkIn1a60UMqw/TdWvuVeP/OqB6YRFu
-   Te8UE6+IznhUdJDjt9/2A9K09U2HX2ZnFLIGtA/Zcac+zFAVl8b2cCgY1
-   JyMssTtxdzkwInM6+faQzB1T68uNhMPWAB8OwaotuHGeZ1N5Eb4ZSxRlq
-   rGsUFnNlzcGhQZB+G9VXafjhWv6iZhUqzduxB/1FC5HxeKhmw34I6JKNA
-   Q==;
-X-CSE-ConnectionGUID: xG0dnMVMTDKPvgB39e1wrA==
-X-CSE-MsgGUID: +gG0/7OSTbeB2ZRz4m0v3g==
-X-IronPort-AV: E=Sophos;i="6.29,96,1794873600"; 
-   d="scan'208";a="36465447"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 11:19:15 +0000
-Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:15166]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.61.172:2525] with esmtp (Farcaster)
- id 0454bf43-27ef-469f-b0a8-aee0a3166105; Sat, 12 Dec 2026 11:19:15 +0000 (UTC)
-X-Farcaster-Flow-ID: 0454bf43-27ef-469f-b0a8-aee0a3166105
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 12 Dec 2026 11:19:15 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 12 Dec 2026 11:19:11 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	<linux-kernel@vger.kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
-	<robin.murphy@arm.com>, Andrew Morton <akpm@linux-foundation.org>, "David
- Hildenbrand" <david@kernel.org>, Mike Rapoport <rppt@kernel.org>, "Jonathan
- Corbet" <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, "Randy
- Dunlap" <rdunlap@infradead.org>, <diapop@amazon.com>, <mancio@amazon.com>,
-	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
-	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
-	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
-Subject: [PATCH v3 08/23] nitro_enclaves: Set up the device state before requesting its interrupts
-Date: Sat, 12 Dec 2026 11:13:58 +0000
-Message-ID: <a71f61bb8d40e987a0938fb42219a477993cebb8.1797067714.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1797062400.git.graf@amazon.com>
-References: <cover.1797062400.git.graf@amazon.com>
+	dkim=pass (2048-bit key, unprotected) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=a/tuzamo
+DKIM2-Signature:  i=1; m=1; t=1797074354;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=web.de;
+ s=s29768273:rsa-sha256:aJCdDMjfFNPck3VONV21IuqAJpTV
+   FwOvkkBb1Le+xQA0xeKwVLlA6ReMCrVf7L+e8khIhJT8hyIlA0a2tcT2j0tEPCBQZ+p2GKc3HfG
+   9Irg6zD75HuXEudkhELtxSjXyJsR1kVSQIqwQe18VuDfir71AAipRWJT7sqL/VOcd+FwPGZTf3g
+   j3ZAJQUUkpXG21Db7ygBzAEXMSY4wMXmg6aplL+NFIi3JeMPBNCgwMoTKYcjblOwum0MMeryBU7
+   Gi5ZKLxjG7k+7GAox4RMHjHPyXuStv6DHVzmUfGfrxbUmEz9W01aEtBgtwQIHqNGp+kPMFCEVzM
+   KIvkFw8HeoN95w==;
+Message-Instance:  m=1;
+ h=sha256:
+   YcbHHjvb74QgQdgq/GpHM+fS2ElKK/fGgb2b6YEj4xA=:
+   FP1zdEtueC7BrbtHXqyPt0BzIHrJQRzpNCzfzAYRCsY=,
+  sha512:
+   B35FOk2q+UfC30DYGYvgHhhkeiOoQW9RRDdxC1dPf5bmHoFrjWPLbeJAmjP0EWvOK/oHEqztFkEGhK/BWoWJmw==:
+   LyCFyhuPKufEvm2sRX98rprOOtWFojpsjEvvDuKjQB317+aH9YBTzQn278Z9UyvqQw1PAeR3p2k93eXUY+pC0Q==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1797074329; x=1797679129; i=markus.elfring@web.de;
+	bh=EEIUKO1//f/r5UN8PccKQEGPp6UdtXvvThpEIY0RWX8=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=a/tuzamoE+xmPImlmBk89wpCK3LN/0CCN3pWowpXcnZj4W43EqXg9yF6F2xCKub6
+	 w7zQZeFM7vUsF/F+kC954ev+Z4f7zd1KJoc9txYDk//qQWcqIv5frWeKPATKQYBPD
+	 r5dRIzVuAIgrdgsCQV0hZ/ywQm4Nququ0YT2abcowCBnE3+Y9vPqHdV8TEKTsYD8M
+	 CRQkF91afEVyBxfhKrtqvpQgLGyqjrxvhVk0VrpCkeYF4oWV8PDzqbCJxJs2q/9SE
+	 Z31qFF1asT9NY1lShpkFG1Ush940mORvq5dwzdJmhyEiLnnK/0qXt9cQIxoXbzs8h
+	 O3PXqxbNqrCmBDpb/A==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb005
+ [213.165.67.108]) with ESMTPSA (Nemesis) id 1MLRYd-1xuHeM2Ivz-00IVT6; Sat, 12
+ Dec 2026 12:18:49 +0100
+Message-ID: <85479559-c822-412c-bef3-03aa3abdc782@web.de>
+Date: Sat, 12 Dec 2026 12:18:37 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,65 +79,157 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+User-Agent: Mozilla Thunderbird
+To: Rosen Penev <rosenp@gmail.com>, linux-watchdog@vger.kernel.org,
+ Chris Packham <chris.packham@alliedtelesis.co.nz>,
+ =?UTF-8?B?R8O8bnRlciBSw7Zjaw==?= <linux@roeck-us.net>,
+ Ezequiel Garcia <ezequiel.garcia@free-electrons.com>,
+ Jason Cooper <jason@lakedaemon.net>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>
+Cc: LKML <linux-kernel@vger.kernel.org>, Wim Van Sebroeck <wim@iguana.be>
+References: <20261211221604.263555-6-rosenp@gmail.com>
+Subject: Re: [PATCH v3 5/5] watchdog: orion: Use devm APIs for clock and
+ watchdog management
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261211221604.263555-6-rosenp@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:33q4xG6HWU6lOptLByb85bummHjT8RWbMDs0fsLDkEPTvX1HSES
+ R9nmnl+QJBbGCn/udvKeqotJDGwfpiJ3OgaIRzWDVVC/cX7Ptsw+g/eIOB7TV1XIDXn1SGB
+ p0HjRPW5jhaa7RyGstT/r1HYPs/DIIkUBq4FW53dtf4znaqQutu6DbU4a9O93T+o2v6/CEY
+ oDUmUfZKEotGnrVdAVC+Q==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:vobeeaW3Ypc=;A9lyzEczh+Ody9Jqh4+myPIWF6I
+ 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
+ lX5g0fyWYvLiZR12Lp+14/UTuAVbCOdey
 
-A nitro_enclaves device left enabled by a previous kernel, for example
-before a kdump capture kernel binds it, may raise an interrupt as soon
-as the driver requests its MSI-X vectors. ne_pci_probe() requests them
-before it initialises the reply wait queue, the enclave list and the
-mutexes the handlers use, so such an interrupt oopses the kernel while
-it binds the device.
+=E2=80=A6
+> +++ b/drivers/watchdog/orion_wdt.c
+> @@ -83,16 +83,9 @@ struct orion_watchdog {
+>  static int orion_wdt_clock_init(struct platform_device *pdev,
+>  				struct orion_watchdog *dev)
+>  {
+> -	int ret;
+> -
+> -	dev->clk =3D clk_get(&pdev->dev, NULL);
+> +	dev->clk =3D devm_clk_get_enabled(&pdev->dev, NULL);
+>  	if (IS_ERR(dev->clk))
+>  		return PTR_ERR(dev->clk);
+> -	ret =3D clk_prepare_enable(dev->clk);
+> -	if (ret) {
+> -		clk_put(dev->clk);
+> -		return ret;
+> -	}
+> =20
+>  	dev->clk_rate =3D clk_get_rate(dev->clk);
+>  	return 0;
+=E2=80=A6
 
-Initialise those fields ahead of ne_setup_msix(). ne_devs.ne_pci_dev
-stays beside misc_register(), because setting it publishes the device to
-the ioctl paths.
+How do you think about to convert the member =E2=80=9Cclk=E2=80=9D of the =
+data structure =E2=80=9Corion_watchdog=E2=80=9D
+to a local variable by another update step?
+https://elixir.bootlin.com/linux/v7.4-rc4/source/drivers/watchdog/orion_wd=
+t.c#L70-L78
 
-Fixes: ad2b6980d0d3 ("nitro_enclaves: Handle PCI device command requests")
-Cc: stable@vger.kernel.org
-Signed-off-by: Alexander Graf <graf@amazon.com>
----
-v1 -> v2:
-
-  - Add the Fixes: tag and Cc: stable (Sashiko)
-
- drivers/virt/nitro_enclaves/ne_pci_dev.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-index af70c9140dfe6..b1ae8a4fdd83c 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-@@ -620,6 +620,13 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 
- 	pci_set_drvdata(pdev, ne_pci_dev);
- 
-+	atomic_set(&ne_pci_dev->cmd_reply_avail, 0);
-+	init_waitqueue_head(&ne_pci_dev->cmd_reply_wait_q);
-+	INIT_LIST_HEAD(&ne_pci_dev->enclaves_list);
-+	mutex_init(&ne_pci_dev->enclaves_list_mutex);
-+	mutex_init(&ne_pci_dev->pci_dev_mutex);
-+	ne_pci_dev->pdev = pdev;
-+
- 	rc = ne_setup_msix(pdev);
- 	if (rc < 0) {
- 		dev_err(&pdev->dev, "Error in pci dev msix setup [rc=%d]\n", rc);
-@@ -636,13 +643,6 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 		goto teardown_msix;
- 	}
- 
--	atomic_set(&ne_pci_dev->cmd_reply_avail, 0);
--	init_waitqueue_head(&ne_pci_dev->cmd_reply_wait_q);
--	INIT_LIST_HEAD(&ne_pci_dev->enclaves_list);
--	mutex_init(&ne_pci_dev->enclaves_list_mutex);
--	mutex_init(&ne_pci_dev->pci_dev_mutex);
--	ne_pci_dev->pdev = pdev;
--
- 	ne_devs.ne_pci_dev = ne_pci_dev;
- 
- 	rc = misc_register(ne_devs.ne_misc_dev);
--- 
-2.47.1
-
+Regards,
+Markus
