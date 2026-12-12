@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797051342;
-	b=sdjcLoN1ay9dyyFH1M++E0EYYoqLEIMtgVtMlrqbNSWkV8rDVko5RogJtkKEp42VYOtz
-	 KEcFahJVDTXn8qvBl5Z81TvpBf6Atu3nD6JkCfr1hD5d4jU+vdQzbSAYb4jynsynMgpAt
-	 PBZd765bGc782cZCOKhpPOhKfLLyms+QBA5+KZVUoqczGgk+P+qB6HnRymFo8km97fk8V
-	 51s40QMD2BLz2S6ZsvxgnIOE7em/oW9z+zXSnCP9fxq2iAS4mvENCuC1kNd3MxbsA84we
-	 9gEqyV121jh0vkZHC1OQ0FOoC0u1BcCnRP85KYNL+A1+sWX6T5SJaggba2LmpRj2w5w==
+	t=1797051347;
+	b=LuiopmREh15ketPlvks5erjjPx6q4Y+cH3wPSoLuVRtZAmFvNHE63A7HRREVmmeNElyq
+	 6OdYVvDfMviSbu8HCamJj6HhwmwM53i/kujY0cRxmJpoBB2dHc3tpSRQmEPgAUxxSdHI6
+	 ISbcFx1kSCDdb7/hQqRqOthYq31HBptaj1LAhEY8DKtqashV3LKUqYJzSbERM+D4p1p6d
+	 VKunI+fj+pi+NdAlOG2ciJHC0P/Vje2wZU3UcqwmYbzkzLHWSEdrAwYL+sSw+PbfnO/NE
+	 +srZJQ3dNFdSV+olSTWge2Kzp1BXNnBpvglR3ANoFPv49dX2GzeEut5sWktI1sIE31w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797051342;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797051347;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UrHI7YNNvyDaOaRWyodE/ptH+oc7j8656A6Z+TXL8U0=;
-	b=i7JisjnbsxLYFjjEChndu7lWxxapwrfAvEcVrtcfsl9DiGW5rfYPi1n1PbFkftov++wp
-	 L3e5sBELlJgyC7sCx/z6rHRx1dzaugsnikIkK5EtHsUyGdzfys9Tg7UmD/Wr1P2UlZ2mc
-	 uI6Tb95IXE6XY4UyAxk4B603jdvfbTC/TlSH7iaNCYUJU53skgKS9UQtxY0lWb0MON43u
-	 wxytrvYrswZ/bGoIQtoBUzUfgwhM+u9rXTgHvpP7YM6ST0/6Wx183XN3cl/siLQhZflh3
-	 sOVQoLcXS84GmW+qjancX9hGGp0nRQ0XFRuzSuEmCfdXgJDIJHKHPwchSY4wo2Kyi7g==
+	bh=qKup7uNv4X6V+KM5FODke+elcIaEsk7xyaKQ9JEziL4=;
+	b=GL+sN1A9EHLOXUKhuDBQODTg5eMEmcxVkLEFET4KkmWQnrmYyq69O8mKpvhzrLyYUlVk
+	 oE9wVeTh7v+y8vW9YuQhp9/axA7H0c0lKJX32RX7zFhsVlnF4L4mxXr8UmUXiL7+uwhf5
+	 qP4dTJaY4FpzQMMXKyRJgarfGYX+mfkvS6BWjz5T3muncOhoZvvoxxDhbMJ7MMPLUjoM1
+	 KfQ2V1/hk3ek6lwOvSpcKfoy3HgZOAHG+oW/O72AcXtq0pHiXJC08HwcpF5T7AV62zauW
+	 BZ1IduXxN3kB+biCm0HI92fpjYHM1cqkSxmun1rHYwPVf7U+wP/ZCMpUsmqXRRTbqZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NKc+xxSA;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JzxE4Srb;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1F58606A688
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 04:55:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1F58606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25BE860A2615
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 04:55:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25BE860A2615
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NKc+xxSA
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f47a869962so6693695ad.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:55:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JzxE4Srb
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f04e3bf46dso13532685ad.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:55:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797051341; x=1797656141; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797051346; x=1797656146; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UrHI7YNNvyDaOaRWyodE/ptH+oc7j8656A6Z+TXL8U0=;
-        b=NKc+xxSAzdNDS8Unl4wAXlpNN3YFpOFrq2mmew8/hoUAXAnATBY9fKnJ+DgW522Zhd
-         wW4mNkZEWpcz6PZwpdgH2UnCqwL3ZazDc28WvMhbRyRcM5ODDpnv5jADwexbtcfimCdX
-         +Ramkjd558EOjG9YaMclaqkbrd7XsaColHIAPkd0sinBJOxlyRdfRjG4PuIRbOe4b5hP
-         OgxC5BRAWEgBsjiZEWLgSSDiWlGTR1fxsUI14r7JXh0mHtAF13DsqVDw1FR9mqn9ZCJK
-         EwYRklFFGYNaAPRx5kZgAYbMK9nHzf2VDIP1SUNOfA6uZUaEJRSFvA6gzMDbaiPXKHjW
-         9Tbw==
+        bh=qKup7uNv4X6V+KM5FODke+elcIaEsk7xyaKQ9JEziL4=;
+        b=JzxE4Srbhea+sBxBJ/Ipa42GqF0M92z4k/jDnQSHPsgwOVIbPgNHV/p2xy9qgj663P
+         B4wzgbwNfNIZvldT8Atarv+w96RBkSx97k4bUEnQJ/kVm/EFCt2yuF60vYYXNXU34JzG
+         WwdPTaAYLCFO91vrtF8zu+LCdj9PIvG7i1QyeB91JRR8JFm8Y88CRhhAyzjaIaMEtt3H
+         R3LYHk6outTgvlxwbPtUu44fM0gojaCdEd1Rc+e80PCoeO80+VO7O3axHSbZyEdDtk/S
+         F6uccaF9IGnvGDoyg/TOPc/iWCUF8g1rt6nvpu8uYAD1COc9BMcP4T/tPaJcwgwbgGF0
+         eR3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797051341; x=1797656141;
+        d=1e100.net; s=20260707; t=1797051346; x=1797656146;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UrHI7YNNvyDaOaRWyodE/ptH+oc7j8656A6Z+TXL8U0=;
-        b=Y24qHMyiZauioaEBkZjGlbDDzeJmh2b7eGavPkEKKqpgNbzpjqLZpzA0uaWm9rn/Ke
-         TlrXuXjOPtpgWSOir5nW5cM65m1Jpaywv3brFeu2EfQjWkiSgX2m9GjXbAt4LOsejpKz
-         RHb1yuCUpZSgK5/mqpjEgeGr9tSoKZuFdFFW+WpIZwHVdTkl1l/4sEmqFZjY/xHHq4OO
-         VdQZcOwl6qSs69OSac/s7JjcqjHMLhypjQp2EllHPXkN56ou8Hc5WhZM5h51oQHg/1gB
-         3i11jW6W+lhA4R4LSfnAQvoBAYXqzJRcp7ztehJQEANci/IvoQPjUGNyxippGmr7q+7B
-         PHoQ==
-X-Forwarded-Encrypted: i=1; AL+hErGYklEkTI18xR1GRHyfuLyPj2OKKwPf6WmmlmlrbfX4CEd5nYgqKXdb7ecnhbOQmOxXC++J2bVHw/uyVv8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEgSc8nGqhOZWbyvk9nACRE78b5XmvKa0Z+u8XqIziWLRF1XJHv
-	I4aubcZbYD0J4gLrB9CI43KhSbzMcpWcW/lNfVaK4t/OkdiRBfsfO9B0HIdpwg==
-X-Gm-Gg: AZFdTZfOlvgpy/M5MfGlsw2WIuUamZJm2V1iLsUQDpislgEdvEdHoKhFqfSe+SlSy8W
-	9PYgu2UEyk9lmWQ5i/eNcdwTIRooF/Yq4difY2bXEtJGeZ78IACMym6vH3rP0p24Qe3uPHVmuUk
-	XpxjG69xvlabub7aKyjg5YMIG29Ss5zFuWIBeYW/DdFv9YAUidqDmDqt7La4tm6N8/U2GMUGbB+
-	X2cikpSKFZw7aUm1nL1Im6+iHwTZmlppXAtjLPPz2h8UA3KH40cKbGyWgOUa6w8ue8DFngONux0
-	ej8P35oIxui0EXZP9rRzlX63q1crjaHxz/nEC1b90QfCGZ86PyBsdB67SUByvhYMa09JJGysqWS
-	i7WuD35PVN2V0pAtmB8gvQaOY7FT/ozYu6udkOYlIhdhuZsilPHEPgBEbM4Gu6xLMg6MfJSjMbl
-	xR76Wy8T2V8r6xXWqK2GdPywkjI/LqXIkN0zRs3sk4JKAaEUevQvrpnmyORkwsps8H0yCJAAfZL
-	707aC8bP8EG8XdNRQpEgiqJGfr9uU87ErnRsP8jrgJmHeCdF/5kF4jgZJqiWHgQNUVTeJlxm//H
-	w3C9dmTxJ/K1Wf8h7pF6Ldi441HrLV/1SC/jBnFPQWydCFmh53ju5OC5Cmp4tTaKsQ5bn3zHsm5
-	j0hdTUB3HwR/YxBLebsdkZ7aQm6sxOakbymUAdjFqHQkp84n1T2L/xDWfWhECS7VNJVCtL/0vGm
-	GCYBQ1MBSuHMWNMDGOELtEkXYIF/041F5sPLtEa4423DNtEt1Ivy680/AQGyA=
-X-Received: by 2002:a17:903:41c2:b0:2ed:69b:9e76 with SMTP id d9443c01a7336-2f4a92b99f2mr91005ad.28.1797051341161;
-        Fri, 11 Dec 2026 20:55:41 -0800 (PST)
+        bh=qKup7uNv4X6V+KM5FODke+elcIaEsk7xyaKQ9JEziL4=;
+        b=HuxnVFATsbI1JPp/WfJjSPXNZmynz6dCmfsch9qHTQwPexWWLiPt/1dc3CKQ7r6vSo
+         02etNd42StUEoDoGYeIgrxWyXUmCtyKAl4jP9CZGfFiWAuXha0O34+do/HZcf/lPn/rh
+         B5TrQz/bMSifEXkT9ERukOHxyfWLTs9ovNAQLM5iUr72GgNOhdzDNOp3OF9D4KLpqX3y
+         hOpYlwovw8lIBV3dIWV8DpdQ+3Y6WDtoDYQbYk9cFSVAsWgR4G0HI2nabgomZCBMgnia
+         mXLSNXnqVda1dMbFsKy1e2oXRa7QTW+Lpj1xj/XPeDo7BVufT/Qeq4CdtEBNbSz9LIyv
+         SLJw==
+X-Forwarded-Encrypted: i=1; AL+hErEk7Av3IYO8HPN/N0zWhVuSgqnbr+3l60r4LhiuW8WBgYP09FzNEw4IKQQTooje8o7gCRCosPwbVxM2BtU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGC2alzMsmisM7m4C1jgT2a5xMr+VTrLcM32+xpZpGLfIwggqFO
+	O+fdTXXgIM56WE2x4loO8rz2qXfDSZUxirzLFqURCh+l+TWuOkX+FtqL
+X-Gm-Gg: AZFdTZchwmpSzY0wR/Q+OvdsCevf1xh2PFYJWjaVBPdZlQlFRfR2XpV1l9zPNfHIy4s
+	sgYosIMJXAGknnrzVknykig4OLn2p6pKU4DkkEIJ1OEs8nvdaV50exvsC0HjVRANxbE2/2MuaJB
+	vaRV5XzB39ZaWTWPDLogABdFnO1Fq7POewpsn6LxNs5qi4rZyTZRT/NLZLsSTMK6KZvKu1VK6o2
+	M7OaCFdSIWLTv7YyNbL05TOOPfPL0p6UzkLAEvjylHvYJ4JqHse5bE3hzaloB0rmKHC2V1Fd0ct
+	mEAxctlAoNRFxbqewkUevoXoYmHnE5vM4nshKTOEoFGGcBcctY4vcxN4jm1orGfUnZp/+hDSP2+
+	JTwZMBj4z4irhnUpYLZBp8TEev4EfKG0mokO4xc4CpjG6fgzfbIoCZ2yLGHSWQ6SbupRCKDlysO
+	o1ZrBw5JhWG8/A6YEiTZ8QwvHunPXhPkczYTbLDWOFPKLJXb09rL3ThcxBxF/zOQrMVIK6kwLVr
+	r5rrlfBvmKizAAJKAgH9EQyHNXUCaIEiQSWQV3Y797t4UZgM+R0KKsrPsKO21GmtUOry/S7PiM3
+	O4FdTckQnpL+ZXAfXBcpqXm6l0oKE1DQBadAyjH4v9hIkHcl1GlI7BJcz59qT9k3mPylIyQqw78
+	8WKNbNlS9DGw5dkRGgkE2lVROLXlhATeJH34jQY24SPU9DPh5UPrae5DM2obDhfcPO4JSfHgBIp
+	3KYHud1LBtycQJfiNaG8+TUneLAD7Bb9yAL2aD+Bsfc9xvqKtl4bLXuUuhnKO0
+X-Received: by 2002:a17:903:32c8:b0:2f1:7883:53fd with SMTP id d9443c01a7336-2f4a951792fmr28245ad.34.1797051346471;
+        Fri, 11 Dec 2026 20:55:46 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a364dsm31399105ad.49.2026.12.11.20.55.39
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a364dsm31399105ad.49.2026.12.11.20.55.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 20:55:40 -0800 (PST)
+        Fri, 11 Dec 2026 20:55:46 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>,
 	Lorenzo Bianconi <lorenzo@kernel.org>,
@@ -94,9 +94,9 @@ Cc: Shayne Chen <shayne.chen@mediatek.com>,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org
-Subject: [PATCH mt76-fixes v3 04/10] wifi: mt76: mt76x02u: stop USB register access after bus hang
-Date: Fri, 11 Dec 2026 20:55:21 -0800
-Message-ID: <20261212045527.1437149-5-rosenp@gmail.com>
+Subject: [PATCH mt76-fixes v3 08/10] wifi: mt76: mt76x2u, mt76x0u: rebind the driver when resume fails
+Date: Fri, 11 Dec 2026 20:55:25 -0800
+Message-ID: <20261212045527.1437149-9-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261212045527.1437149-1-rosenp@gmail.com>
 References: <20261212045527.1437149-1-rosenp@gmail.com>
@@ -111,223 +111,149 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When an MT7612U stops answering control requests, mt76x2u keeps issuing
-them. Each register access then fails only after MT_VEND_REQ_MAX_RETRY
-tries of MT_VEND_REQ_TOUT_MS, about 4 seconds, and the driver never
-gives up on the device:
+When the hardware init fails on resume, mt76x2u and mt76x0u free their
+USB queues with mt76u_queues_deinit(). The device stays registered with
+mac80211 though, which resumes it next and transmits, and the tx worker
+then dereferences the freed URB pointers:
 
-  mt76x2u 2-5.2:1.0: vendor request req:07 off:1718 failed:-110
-  mt76x2u 2-5.2:1.0: vendor request req:07 off:1798 failed:-110
-  mt76x2u 2-5.2:1.0: vendor request req:07 off:1134 failed:-110
-  [... one every ~4 s for as long as the system stays up]
+  mt76x2u 3-10:1.0: error: MCU resp evt:9 seq:1-0
+  Oops: general protection fault, kernel NULL pointer dereference 0x88
+  RIP: 0010:mt76u_tx_queue_skb+0xbe/0x1f0 [mt76_usb]
+   mt76_txq_schedule_pending_wcid+0x207/0x2c0 [mt76]
+   mt76_txq_schedule_pending+0x146/0x1c0 [mt76]
+   mt76_tx_worker+0x27/0x180 [mt76]
 
-The periodic work keeps the device mutex busy with these accesses, so
-the disconnect that follows blocks in mt76x02_ampdu_action() while it
-holds the wiphy lock:
+Keep the queues and set needs_binding on the interface
+instead, like usb-serial does when it can't reset_resume. The USB core
+then unbinds the driver right after resuming the interfaces, which
+frees the queues while unregistering, before mac80211 resumes the
+device, and probes it again in the PM complete phase. A reset queued
+from the resume callback would instead race with the resume of the
+wiphy device: the reset's unbind takes the RTNL lock and then, in
+device_del(), the wiphy device lock, which the PM core holds while
+wiphy_resume() waits for the RTNL lock. Treat a bus hang during the
+init as a failure too, and have the control request timeout handler
+leave the device to the USB core during resume instead of queueing a
+reset: the reset would race with the wiphy resume the same way, and if
+it ran after the device was probed again, it would reset the new
+instance.
 
-  INFO: task kworker/u129:39:9567 blocked for more than 122 seconds.
-   mt76x02_ampdu_action+0x74/0x1f0 [mt76x02_lib]
-   drv_ampdu_action+0xba/0x180 [mac80211]
-   __ieee80211_stop_rx_ba_session+0xc7/0x1a0 [mac80211]
-   __sta_info_destroy_part1+0x59/0x580 [mac80211]
-   __sta_info_flush+0x134/0x270 [mac80211]
-   ieee80211_set_disassoc+0x801/0x8f0 [mac80211]
-   ieee80211_sta_connection_lost+0x5b/0xe0 [mac80211]
-   cfg80211_wiphy_work+0xce/0x1c0 [cfg80211]
+Tested on an MT7612U AP with a connected client by making the init fail
+during a pm_test=devices suspend cycle: the driver was unbound right
+after the failed resume and probed again in the complete phase, with no
+oops or warning, and the new instance worked as an AP once hostapd was
+started on it again (cfg80211 stops APs on suspend without WoWLAN).
+With a control request timeout simulated during the resume instead, no
+reset was queued, the driver was unbound and probed once, and the new
+instance worked as an AP the same way. A timeout injected after a
+successful resume still reset the device. mt76x0u is not tested.
 
-Every nl80211 request for the wiphy then hangs too (iw, wpa_supplicant,
-NetworkManager), and the desktop locks up until a reboot.
-
-mt76u already has a way out: when a driver sets usb.ctrl_timeout, the
-first request that times out on every retry marks the bus hung, and
-later requests fail with -EIO at once. Only mt792x sets it so far, since
-commit e137e5fd245c ("wifi: mt76: mt792x: stop USB register access after
-bus hang"). Set it for mt76x2u and mt76x0u too, to a handler that queues
-a USB reset. The reset unbinds the driver and probes the device again,
-or drops it if it is gone.
-
-Like mt792x, the handler also switches the register accesses to ones
-that read 0 and write nothing. A failed control request reads as ~0,
-which sets every status bit: the tx status worker would spin on a tx
-status FIFO that always looks valid, and keep the reset from unbinding
-the driver, and the loops waiting for busy bits to clear would each run
-until they time out. Also fail MCU messages early once the bus is hung:
-they go over bulk endpoints, so they don't pass the check in
-__mt76u_vendor_request(), and each one could otherwise wait up to two
-seconds for its response. The handler is set only after the device is
-registered, so a device that times out during probe still just fails
-the probe instead of being reset in a loop; it is set under
-usb_ctrl_mtx, as control requests can already run then.
-
-Tested on an MT7612U AP sending TCP to a client by making one vendor
-request report -ETIMEDOUT: the device was reset 0.2 seconds later and
-probed again within 1.5 seconds, no iw call took longer than 0.25
-seconds meanwhile, the kworkers stayed idle, and the AP worked again
-afterwards. The real hang did not happen again in 40
-reassociations under load after the adapter was moved to another USB
-port, so this was not tested against a real hang. mt76x0u is not
-tested.
-
-Fixes: ee676cd5017c ("mt76: add driver code for MT76x2u based devices")
-Fixes: ff69c75ee539 ("mt76x0: usb files")
+Fixes: 9b2fd48d36e2 ("mt76x2u: run device cleanup routine if resume fails")
+Fixes: e30a655ef138 ("mt76x0: move mt76x0_init_hardware in mt76x0_register_device")
+Link: https://github.com/openwrt/mt76/issues/1121
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- .../net/wireless/mediatek/mt76/mt76x0/usb.c   |  2 +
- .../net/wireless/mediatek/mt76/mt76x02_usb.h  |  1 +
- .../wireless/mediatek/mt76/mt76x02_usb_core.c | 86 +++++++++++++++++++
- .../wireless/mediatek/mt76/mt76x02_usb_mcu.c  |  5 ++
- .../net/wireless/mediatek/mt76/mt76x2/usb.c   |  2 +
- 5 files changed, 96 insertions(+)
+ .../net/wireless/mediatek/mt76/mt76x0/usb.c    | 18 +++++++++++++++++-
+ .../wireless/mediatek/mt76/mt76x02_usb_core.c  |  6 ++++++
+ .../net/wireless/mediatek/mt76/mt76x2/usb.c    | 18 +++++++++++++++++-
+ 3 files changed, 40 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/net/wireless/mediatek/mt76/mt76x0/usb.c b/drivers/net/wireless/mediatek/mt76/mt76x0/usb.c
-index 2acce121fb14..8b7a5d883551 100644
+index 8b7a5d883551..23017eaaafff 100644
 --- a/drivers/net/wireless/mediatek/mt76/mt76x0/usb.c
 +++ b/drivers/net/wireless/mediatek/mt76/mt76x0/usb.c
-@@ -279,6 +279,8 @@ static int mt76x0u_probe(struct usb_interface *usb_intf,
+@@ -324,17 +324,33 @@ static int __maybe_unused mt76x0_resume(struct usb_interface *usb_intf)
+ 	struct mt76x02_dev *dev = usb_get_intfdata(usb_intf);
+ 	int ret;
+ 
++	/* Have mt76x02u_ctrl_timeout() leave a hung device to the USB core,
++	 * which unbinds and probes it again for a failed resume.
++	 */
++	set_bit(MT76_STATE_SUSPEND, &dev->mphy.state);
++
+ 	ret = mt76u_resume_rx(&dev->mt76);
  	if (ret < 0)
  		goto err;
  
-+	mt76x02u_set_ctrl_timeout(mdev);
-+
- 	return 0;
+ 	ret = mt76x0u_init_hardware(dev, false);
++	if (!ret && atomic_read(&dev->mt76.bus_hung))
++		ret = -EIO;
+ 	if (ret)
+ 		goto err;
  
++	clear_bit(MT76_STATE_SUSPEND, &dev->mphy.state);
+ 	return 0;
  err:
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76x02_usb.h b/drivers/net/wireless/mediatek/mt76/mt76x02_usb.h
-index 49ab05c1fe73..df612b38884f 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76x02_usb.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt76x02_usb.h
-@@ -22,4 +22,5 @@ int mt76x02u_tx_prepare_skb(struct mt76_dev *mdev, void *data,
- void mt76x02u_tx_complete_skb(struct mt76_dev *mdev, struct mt76_queue_entry *e);
- void mt76x02u_init_beacon_config(struct mt76x02_dev *dev);
- void mt76x02u_exit_beacon_config(struct mt76x02_dev *dev);
-+void mt76x02u_set_ctrl_timeout(struct mt76_dev *mdev);
- #endif /* __MT76x02_USB_H */
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76x02_usb_core.c b/drivers/net/wireless/mediatek/mt76/mt76x02_usb_core.c
-index 3a28a8cc1338..3a3c5ad5b57d 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76x02_usb_core.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt76x02_usb_core.c
-@@ -254,6 +254,92 @@ static void mt76x02u_beacon_enable(struct mt76x02_dev *dev, bool en)
- 		mt76x02u_start_pre_tbtt_timer(dev);
+-	mt76x0u_cleanup(dev);
++	/* The device stays registered with mac80211, which resumes it
++	 * next and sends frames, so the queues must not be freed here.
++	 * Have the USB core unbind the driver instead, which frees them,
++	 * before mac80211 resumes the device, and probe it again once the
++	 * system has resumed.
++	 */
++	dev_err(dev->mt76.dev, "resume failed (%d), probing the device again\n",
++		ret);
++	usb_intf->needs_binding = 1;
+ 	return ret;
  }
  
-+/* Register accesses of a hung device: reads return 0, writes do nothing.
-+ * A failed control request reads as ~0, which would set every status bit:
-+ * the tx status FIFO would always look valid, and loops waiting for busy
-+ * bits to clear would run until they time out.
-+ */
-+static u32 mt76x02u_bus_hung_rr(struct mt76_dev *mdev, u32 offset)
-+{
-+	return 0;
-+}
-+
-+static void mt76x02u_bus_hung_wr(struct mt76_dev *mdev, u32 offset, u32 val)
-+{
-+}
-+
-+static u32 mt76x02u_bus_hung_rmw(struct mt76_dev *mdev, u32 offset,
-+				 u32 mask, u32 val)
-+{
-+	return 0;
-+}
-+
-+static void mt76x02u_bus_hung_write_copy(struct mt76_dev *mdev, u32 offset,
-+					 const void *data, int len)
-+{
-+}
-+
-+static void mt76x02u_bus_hung_read_copy(struct mt76_dev *mdev, u32 offset,
-+					void *data, int len)
-+{
-+	memset(data, 0, len);
-+}
-+
-+static int mt76x02u_bus_hung_wr_rp(struct mt76_dev *mdev, u32 base,
-+				   const struct mt76_reg_pair *rp, int len)
-+{
-+	return 0;
-+}
-+
-+static int mt76x02u_bus_hung_rd_rp(struct mt76_dev *mdev, u32 base,
-+				   struct mt76_reg_pair *rp, int len)
-+{
-+	int i;
-+
-+	for (i = 0; i < len; i++)
-+		rp[i].value = 0;
-+
-+	return 0;
-+}
-+
-+static const struct mt76_bus_ops mt76x02u_bus_hung_ops = {
-+	.rr = mt76x02u_bus_hung_rr,
-+	.wr = mt76x02u_bus_hung_wr,
-+	.rmw = mt76x02u_bus_hung_rmw,
-+	.write_copy = mt76x02u_bus_hung_write_copy,
-+	.read_copy = mt76x02u_bus_hung_read_copy,
-+	.wr_rp = mt76x02u_bus_hung_wr_rp,
-+	.rd_rp = mt76x02u_bus_hung_rd_rp,
-+	.type = MT76_BUS_USB,
-+};
-+
-+/* Called with usb_ctrl_mtx held when a control request has timed out on
-+ * every retry. mt76u has already set bus_hung, so MCU messages fail at
-+ * once; switch the register accesses off too, instead of letting each one
-+ * fail after seconds while the driver and wiphy locks are held. Then reset
-+ * the device: that unbinds and probes it again, or drops it if it is gone
-+ * for good.
-+ */
-+static void mt76x02u_ctrl_timeout(struct mt76_dev *mdev, int err)
-+{
-+	WRITE_ONCE(mdev->bus, &mt76x02u_bus_hung_ops);
-+
-+	dev_warn(mdev->dev, "device stopped responding (%d), resetting it\n",
-+		 err);
-+	usb_queue_reset_device(to_usb_interface(mdev->dev));
-+}
-+
-+/* Set the handler under usb_ctrl_mtx, which control requests run under: the
-+ * device is already registered, so they can run concurrently.
-+ */
-+void mt76x02u_set_ctrl_timeout(struct mt76_dev *mdev)
-+{
-+	mutex_lock(&mdev->usb.usb_ctrl_mtx);
-+	mdev->usb.ctrl_timeout = mt76x02u_ctrl_timeout;
-+	mutex_unlock(&mdev->usb.usb_ctrl_mtx);
-+}
-+EXPORT_SYMBOL_GPL(mt76x02u_set_ctrl_timeout);
-+
- void mt76x02u_init_beacon_config(struct mt76x02_dev *dev)
+diff --git a/drivers/net/wireless/mediatek/mt76/mt76x02_usb_core.c b/drivers/net/wireless/mediatek/mt76/mt76x02_usb_core.c
+index 3a3c5ad5b57d..38432067e54e 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt76x02_usb_core.c
++++ b/drivers/net/wireless/mediatek/mt76/mt76x02_usb_core.c
+@@ -324,6 +324,12 @@ static void mt76x02u_ctrl_timeout(struct mt76_dev *mdev, int err)
  {
- 	static const struct mt76x02_beacon_ops beacon_ops = {
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76x02_usb_mcu.c b/drivers/net/wireless/mediatek/mt76/mt76x02_usb_mcu.c
-index 6f931d483bd6..8a729569e99c 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76x02_usb_mcu.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt76x02_usb_mcu.c
-@@ -79,6 +79,11 @@ __mt76x02u_mcu_send_msg(struct mt76_dev *dev, struct sk_buff *skb,
- 		goto out;
- 	}
+ 	WRITE_ONCE(mdev->bus, &mt76x02u_bus_hung_ops);
  
-+	if (atomic_read(&dev->bus_hung)) {
-+		ret = -EIO;
-+		goto out;
-+	}
++	/* A failed resume has the USB core probe the device again. A reset
++	 * queued here could run after that and reset the new instance.
++	 */
++	if (test_bit(MT76_STATE_SUSPEND, &mdev->phy.state))
++		return;
 +
- 	if (wait_resp) {
- 		seq = ++dev->mcu.msg_seq & 0xf;
- 		if (!seq)
+ 	dev_warn(mdev->dev, "device stopped responding (%d), resetting it\n",
+ 		 err);
+ 	usb_queue_reset_device(to_usb_interface(mdev->dev));
 diff --git a/drivers/net/wireless/mediatek/mt76/mt76x2/usb.c b/drivers/net/wireless/mediatek/mt76/mt76x2/usb.c
-index 3e53b357858c..d92c6f3be983 100644
+index d92c6f3be983..8cdedab6587b 100644
 --- a/drivers/net/wireless/mediatek/mt76/mt76x2/usb.c
 +++ b/drivers/net/wireless/mediatek/mt76/mt76x2/usb.c
-@@ -102,6 +102,8 @@ static int mt76x2u_probe(struct usb_interface *intf,
+@@ -141,18 +141,34 @@ static int __maybe_unused mt76x2u_resume(struct usb_interface *intf)
+ 	struct mt76x02_dev *dev = usb_get_intfdata(intf);
+ 	int err;
+ 
++	/* Have mt76x02u_ctrl_timeout() leave a hung device to the USB core,
++	 * which unbinds and probes it again for a failed resume.
++	 */
++	set_bit(MT76_STATE_SUSPEND, &dev->mphy.state);
++
+ 	err = mt76u_resume_rx(&dev->mt76);
  	if (err < 0)
  		goto err;
  
-+	mt76x02u_set_ctrl_timeout(mdev);
-+
+ 	err = mt76x2u_init_hardware(dev);
++	if (!err && atomic_read(&dev->mt76.bus_hung))
++		err = -EIO;
+ 	if (err < 0)
+ 		goto err;
+ 
++	clear_bit(MT76_STATE_SUSPEND, &dev->mphy.state);
  	return 0;
  
  err:
+-	mt76x2u_cleanup(dev);
++	/* The device stays registered with mac80211, which resumes it
++	 * next and sends frames, so the queues must not be freed here.
++	 * Have the USB core unbind the driver instead, which frees them,
++	 * before mac80211 resumes the device, and probe it again once the
++	 * system has resumed.
++	 */
++	dev_err(dev->mt76.dev, "resume failed (%d), probing the device again\n",
++		err);
++	intf->needs_binding = 1;
+ 	return err;
+ }
+ 
 -- 
 2.56.1
 
