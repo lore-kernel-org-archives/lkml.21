@@ -1,54 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797055819;
-	b=as6uJpOT7v89lhpv+LFyPkXV17IPzDY6HqFOB5Xh/HFN6NCXZ3MZ4Xw4A2X0ZRH0V2Dw
-	 HXjJ6QBmXFbibVb06TtAXM4JDWJ+j0OJm3n6aGhkaGgGStacun+80qamHcOEVAriAmB0N
-	 I5pr5Q8D9tPWXcvChMJa3KaHYiMHAftGk5SOhHCThwTOoVyYzlul6w6tYohU/ftReKA2Z
-	 J/DUEIR8W6jXolljVlyksIs1mhEW17zIhZ57f/ynydeBICpk4XvJwsdoqVsRUGWXoznPo
-	 fzggmPd222YCmrFuzit+mA5y6Aun74hQZtzwTZlm1eOTT+oibuj/11cmZVyrkJKdvEA==
+	t=1797055818;
+	b=Lji0AFl+MlbEhLdJ2dF5DPgGmRrQh17xGfv2rDOOD7AXllw2WXdyJYbstqdkh0rS1Bub
+	 HGdvTwJhw/eyBcNwF6VbIJkRCM6Jb1xmgKxphHRH8BaSsHw9FdaGmbGQoyGOsgpPB586+
+	 gjUrQm5C54ggzWOx/KewmpHeyCK55tHvHztQOkDh/TRfACl7P0r8pgmNno7+XNEMAahiP
+	 CQT0GXgCYqOb4lv0Zd2I6tMRplSaFDRrt93nz7M7yuUhgsV89yDUpwPF3fR6zt/q3bJ2b
+	 ZPx7isIcLd4vYmPuahAzl4IIWOlDzq9T8+lWFb2GlZCsSDYHr4eK1i6+JFfvLPF4C8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797055819;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=/ALnfh826yF1K4WnQ2dRPmqeCkmdDFUV/bQfE8Yv3PE=;
-	b=K31t+qHZmS+woyGtV3fljGAiNGVc/CJLhAtUddkepIQOBJhq+kA2SudV3ecgwTnSBSlT
-	 5ovbmbcix20S+vIDVRJhXKHWjgQPYAmY37zb1GmIHQGeYqWwbUkD9ayfB8gywlZiJMost
-	 GXJ6bru/RDjolqTCxqfFAOhLhPGgqoFs1ZzDTyAKF+3+dmg0/eryxGdeAEGAH1YF/6+W1
-	 JJjkIwwV2gXju+bNmSzfc9Q/9E+Dz0n7P7c90f16vBCWV3ErlYq+rfo8oW/Mv3T7GOuOF
-	 UWfzRFb1dIzejd/MHp32VhrB+sDLGQTVjPPlcHuBWH+boCnQ3i0oLGRhuRVe2EqLw9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797055818;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GQRO4wS6oHZI2D5bEBG2pqjxeBrm0jQcsof56V1UD9g=;
+	b=mrvJ0dwT3Fs3Cl3JFBRn7n+c9GyUNflrqhmusOaa0KK8lIwFJRVTnhhqKn2ad21tTSLF
+	 fxrbFGRvghVXS0NK79FOpXpwUDugFxXm33xU04tHnNoa/zMzDxhedqefQYy5R0GCSfAgE
+	 zOgwykNPajuZ128Mx+w6iqdDihmUzic2a4lt7keWzf5l9EXOHNMT/4BZtnSQNoqEEtMc2
+	 d1PwLXA2u5bpXfvYLJP9The2XvYi2pTuAZIH8Syn2UwS81DCNq6wGZC6uuddj920sHOQC
+	 poa6yFCbZV04FFCdAp0wSWhSTeBujpDhbcIAiuIFMurADCntynnxaUaSS+88SV6rQ8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=p8p69Bq6;
-	arc=none smtp.remote-ip=91.218.175.182
-Received: from mta0.migadu.com (out-182.mta0.migadu.com [91.218.175.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mAtfgiYA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A933E606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 06:10:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A933E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81965606A31A;
+	Sat, 12 Dec 2026 06:10:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=p8p69Bq6
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=eu7h2ODtoWOlZDYK4JxBY4vaIDA7tssj3SRXeb0KvIs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797055815; v=1; x=1797660615;
- b=p8p69Bq6HSxoNS/j7BtwyFN2vG7B5jTiOacWTv6J94KWY6/sBQf6xQRIvbNGns3ivFfLHldE
- jyXQKiclqa6K1/KOmT+jsCF7AaBZSFoDOcM1PYO33glq9UhbdQe46+/1LMCqw34aHLmO/g/gYlP
- 0qagOB3rrameqVbkhcl66y4s=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3fb5390b54219533;
-	Sat, 12 Dec 2026 06:10:13 +0000
-X-Mizu-Trace-ID: 3fb5390b54219533
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <e5469814-27d6-46b2-a19a-b7a2ae860810@linux.dev>
-Date: Sat, 12 Dec 2026 14:10:05 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mAtfgiYA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B01071F01564;
+	Sat, 12 Dec 2026 06:10:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797055818;
+	bh=GQRO4wS6oHZI2D5bEBG2pqjxeBrm0jQcsof56V1UD9g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mAtfgiYA+M9jP3ZaSC/+Kw/JvGr8o+DX+gyFIj6VrfNUIIWxP+CIBkKY4gh65Y/06
+	 +ZK2MK0W3SMuRaSg+BOcIdmETLkrVbNBG/gqgzam5jQAMw3jVT3bKrCX5mw/UCPfGf
+	 J1ZIqzo8bp59jxivdI9dqY0lznNrHaDdDjEDYilVxmDmiC6Ai9LX+W5CgRxKwo601j
+	 i7vXVvPk5VeirG1kdeIg1NTjCiYz/cM3MnfuYNxUDCpFKubP2FBGfx2JUWLY91NO/E
+	 3lV2MQLc7xFXn4BKBiEk7tN0QV6S/pu71Py+wfrboXYDjy55WDRmUu28rXDPe4yUaO
+	 MGy6A1VahsXCw==
+Date: Fri, 11 Dec 2026 22:10:16 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
+	David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>, James Morris <jmorris@namei.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Paul Moore <paul@paul-moore.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>
+Subject: Re: [PATCH] KEYS: keyctl: Decouple public key operations
+Message-ID: <20261212061016.GC15794@sol>
+References: <20261211181216.963169-1-jarkko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,39 +64,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] hung_task: honor the default kernel_sys_info mask
-To: Jia Zhu <zhujia.zj@bytedance.com>, Feng Tang <feng.tang@linux.alibaba.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Petr Mladek
- <pmladek@suse.com>, Masami Hiramatsu <mhiramat@kernel.org>,
- Leon Hwang <leon.hwang@linux.dev>, "Paul E . McKenney" <paulmck@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org
-References: <axyjaEx1EgPe20Qc@U-2FWC9VHC-2323.local>
- <20261212040440.78344-1-zhujia.zj@bytedance.com>
-Content-Language: en-US
-From: Lance Yang <lance.yang@linux.dev>
-In-Reply-To: <20261212040440.78344-1-zhujia.zj@bytedance.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211181216.963169-1-jarkko@kernel.org>
 
-
-
-On 2026/12/12 12:04, Jia Zhu wrote:
-> On Sat, Dec 12, 2026 at 09:29:12AM +0800, Feng Tang wrote:
->> On Fri, Dec 11, 2026 at 06:31:00PM +0800, Jia Zhu wrote:
->>> Fixes: 03ef32d665e8 ("sys_info: add a default kernel sys_info mask")
->>
->> The patch looks fine to me. And is this really a fix? I think the commit
->> itself provides a basic function for other modules' use, while this
->> patch is an improvement for error-dump of task hung.
+On Fri, Dec 11, 2026 at 08:12:16PM +0200, Jarkko Sakkinen wrote:
+> Turris Omnia routers can have an ECDSA-P256 key burned into MCU's flash.
+> The private key has been by the physical construction made  unreadable by
+> the CPU. The board provides operations for signing and public key retrieval
+> through I2C bus, which are in turn enabled by Turris Omnia MCU driver to be
+> keyctl accessible.
 > 
-> 03ef32d665e8 mentions using kernel_sys_info for panic, hung, and lockup,
-> so hung_task ignoring it looked like a fix to me. I'm fine with dropping
-> the Fixes tag.
+> Asymmetric keys and Turris Omnia MCU driver have kconfig-tie only for the
+> sake of providing keyctl pkey operations but have otherwise very little to
+> do with each other. Therefore, it makes sense cut this tie with a kconfig
+> flag, to which both subsystems can then depend on.
+> 
+> Introduce a hidden kconfig flag CONFIG_KEYCTL_PKEY controlling the
+> inclusion of public key operations:
+> 
+> 	-obj-$(CONFIG_ASYMMETRIC_KEY_TYPE) += keyctl_pkey.o
+> 	+obj-$(CONFIG_KEYCTL_PKEY) += keyctl_pkey.o
+> 
+> Introduce also a kconfig flag CONFIG_ASYMMETRIC_KEY_PKEY, which gates
+> keyctl pkey operations from asymmetric keys, and is off-by-default.
+> 
+> On the other side, CONFIG_TURRIS_SIGNING_KEY selects CONFIG_KEYCTL_KEY
+> i.e., it'll be on-by-default.
 
-Let's keep the Fixes tag :)
+This really buries the lede: the important thing is in the fourth
+paragraph.  Maybe mention that first, then only the obscure Turris Omnia
+router stuff afterwards.
 
-With only kernel_sys_info set, hung_task adds SYS_INFO_LOCKS before
-calling sys_info(), so the dump skips the configured default ...
+It would also be worth mentioning in the commit message that the new
+CONFIG_ASYMMETRIC_KEY_PKEY is intentionally off by default, to reduce
+attack surface and to follow the best practice of defaulting features to
+off; and that kernels that support iwd will need to turn it on for now.
 
-Also we can request a stable backport later if needed.
+Actually it would be helpful to mention iwd explicitly in the kconfig
+help text as well, as it's the only notable user of the KEYCTL_PKEY
+UAPIs...
+
+PKCS8_PRIVATE_KEY_PARSER should depend on ASYMMETRIC_KEY_PKEY, as
+Sashiko mentioned.
+
+asymmetric_key_eds_op() could just be made a static function.
+
+Anyway, at a high level this looks good.
+
+- Eric
