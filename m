@@ -1,47 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797091045;
-	b=yvCwaFFnnu1P1ffQb2DXM+JuC25/778nSes65fPnCCao51A/Xpw8dSQCOxzFCaRgSnnl
-	 8I30vmFhVypd22fichu4DDWsrOk+8OIrPBkOMGYg8P6MwnbB3yQmXOligeII16GiGwTBp
-	 cQGgQFIqeyqk0iT0ENV6QZQa+h/kkQ9fJ96A43Sz5vhvbPl+czBqXSAqUNcGv3D15mbRS
-	 rGSwfPWxpJLw4WP9WCOxRLH0MDp8234PzFKdoqIJoMcRZUINwQK2O3lJGS+Q3TJyar07f
-	 5vZV1gtsoryMBXtZxQimpQrwimsjKs8AAaVrNrLXNtlsEXccDP6cw4bvT2G3loDI1tw==
+	t=1797091145;
+	b=KBaOZmlnelTScci34Xu9QKG2PC6JKSNJgRH+czNmDTZCeZNV62IwwlpKRjkFy5w/NqmJ
+	 qqD5tjmVk5EIMfcwOv20BaT6iCg+z8TYnGHx7q3U42SuforuD+ncDCrqlL++3XWXbKM6L
+	 EGB54UIeV5Wi18JdMRIX48D3mogKBd4yaFZWaArGMESNzgpIym8htyZt57G/Wx2hoUwx5
+	 Pa2jcTcezS/gco0GFIU2mxCP+JUIiqHmqcoxvQH0YNWQC+iqcdpAefnF9w+DQ8bc9x7am
+	 MqNeC8uR5lz8dXcy0qj2wNHFezWGI6cipj7wkjPtidUY8men3Z0G6/RrVv/XU74AkGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797091045;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=T4ATd/5syhq/pfoQm4Ej58yQDjeWalx93YweEZWPuLE=;
-	b=onY+A/zZVVwovoYjPn+UiV743iZZrPUcEUAxjGZ24XuGeQd/c5+yxbu4JuoQeC5RjvFa
-	 A9dmqvW5IrznC7h/I6HrjQ5ItVNbQEpSomBUQs8z2Fz9NRK+Bo4NMZAQY4eusSCFaxuJw
-	 QF6yh9MgBa1ws+YlAw6rq+vBVQR4u7pX525lzLqkwc4booekKQkgN0u0H2K+Ani8efM2C
-	 ntXsl5ct0siJ3q+bPbK3HQXyqEXSVXAAgt0XEx/TWjDpXLg6dMclw9RNbeYdRl8RUrQOK
-	 7zPkl/VSs92z2hjyRyq93YDnI0ym5Z2MUkec/D8DUzz2JsVI3S8DG9QYHNMkrpfEI7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797091145;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Scanned-By;
+	bh=Az832DJds8O/V+m73vjpXHnHY7psk5iDMaUR7iGCAQ8=;
+	b=C9JhNi+J6Cnf40Il3BJzb0RVNRv6xlG9npvFotfLZDD9I910MLo8v09xFmaltkhhfYhY
+	 7dL+iB5bJNRjxM1xMO439NrrdeYEmNW4LWJai+rvHY6WMViRIZW4ONm8Gk1trOcFVCuaC
+	 JPp/NykdVfmSN8E2qG0NUlci0/staWAgFfnzO/NXd9uld7MDuMuXWAcpQ3HsCcntwj+02
+	 f1+YPip9L7210/db+rqvqnngelUYvcssPshz/eFF8Tn3XRf9BE5tLJgPxQBnOGTBo+S3S
+	 yobGv3/vc70S2Z2icdHI5l+uK0OhPhGwA9HGoPx89yksQpz1UUs5XKn5Daus09MC3nQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IQirQyxD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="S3L/nfDW";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A035606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 15:57:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE9A7606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 15:59:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE9A7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IQirQyxD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E70E51F00936;
-	Sat, 12 Dec 2026 15:57:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797091045;
-	bh=T4ATd/5syhq/pfoQm4Ej58yQDjeWalx93YweEZWPuLE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=IQirQyxD5gDMWqxIPbHXLEp4VlEPWval4Nf600o8zqx0rWsVk+ezYuoMHuHnD0YLu
-	 6q55jskGB7jGsPGbdkbURzy+zZyzHmLbX8ZcCRbRtl+zMtW7gj1BiHLw7QmIQ4DKlO
-	 uWw8hLOCOs3IyyDzC9ZstE1iGLvLbUD11BLKjNsckuwb/jrvUL5qrQ8IdSfhNQ3Tcp
-	 F0Vbje9mIC4t3Kle6VlgKkhRSuWQYhpafDSZ4BckMy6D7KVAEgAz7Rozt/c0m9ujYe
-	 KZ5Wj1r1BHRmTMjoJcUNlMkcnzbSF73pLq22TKz7XZb1FMbSGnZdPmh5NuZhlk9xi/
-	 wGjCLaJdPiSaA==
-Message-ID: <aed95796-af99-4691-b93d-3998ef04f8f4@kernel.org>
-Date: Sat, 12 Dec 2026 16:57:10 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=S3L/nfDW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797091143;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Az832DJds8O/V+m73vjpXHnHY7psk5iDMaUR7iGCAQ8=;
+	b=S3L/nfDWxyzNbLxeZpbNHl6Nl8gr0MrL9E9XxOpN8cpQJHepy9AGm4mJzWrrty0Uq+J4Bz
+	U2IqrYIpfgrRk+EySYNrM1Gcqvr0Z1+lwtQa0W8uI6LAbF/MylpYtMMLiD8Daox+dgC8uh
+	jp/aGjUyOGiG52ZQTKRbHBZol8Rg66U=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-59-WNq-Sw-lNQWtgaAeOQBFMw-1; Sat,
+ 12 Dec 2026 15:59:00 +0000
+X-MC-Unique: WNq-Sw-lNQWtgaAeOQBFMw-1
+X-Mimecast-MFC-AGG-ID: WNq-Sw-lNQWtgaAeOQBFMw_1797091139
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 80BD918003FD;
+	Sat, 12 Dec 2026 15:58:59 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id C62CF1800351;
+	Sat, 12 Dec 2026 15:58:57 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Sat, 12 Dec 2026 16:58:58 +0100 (CET)
+Date: Sat, 12 Dec 2026 16:58:56 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Josef Bacik <josef@bacik.io>
+Cc: Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] pidfs: don't report ppid 0 for a task being reaped
+Message-ID: <ax1vQOdPl869mgXc@redhat.com>
+References: <20261211-b4-pidfs-ppid-v1-1-222cf81f958f@bacik.io>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,82 +78,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] mm: Zero anon THP tags together with data on fault
-To: =?UTF-8?Q?Pierre-Cl=C3=A9ment_Tosi?= <ptosi@google.com>,
- Zi Yan <ziy@nvidia.com>, Hugh Dickins <hughd@google.com>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Ryan Roberts <ryan.roberts@arm.com>
-Cc: Will Deacon <will@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Baolin Wang <baolin.wang@linux.alibaba.com>,
- Nico Pache <nico.pache@linux.dev>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Mark Rutland <mark.rutland@arm.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Matthew Wilcox <willy@infradead.org>, "Michael S. Tsirkin" <mst@redhat.com>,
- Samridh <samridh@modal.com>, linux-mm@kvack.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261211-mm-zero-thp-tags-with-data-v1-0-7503207c0d31@google.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261211-mm-zero-thp-tags-with-data-v1-0-7503207c0d31@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211-b4-pidfs-ppid-v1-1-222cf81f958f@bacik.io>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-On 12/11/26 20:45, Pierre-Clément Tosi wrote:
-> (Based on my series skipping user folio zeroing with init_on_free=1 [1])
+On 12/11, Josef Bacik wrote:
+>
+> On arm64 PIDFD_GET_INFO can succeed with a ppid of 0 for a task that is
+> being reaped.
+>
+> __change_pid() takes the task off the list of its pid and then clears
+> ->thread_pid.  The ppid reads as 0 once that is NULL.  But nothing orders
+> the two stores or the two loads, so pidfs_task_owns_pid() can still find
+> the task on the list, and then we don't start over.
+
+Confused... can't pidfs_task_owns_pid() simply check
+
+	task_pid(task) == pid;
+
+?
+
+Oleg.
+
+> Fix by starting over if ->thread_pid is NULL as well.  That doesn't need a
+> barrier, the lookup of the ppid has loaded the same pointer before.
+> 
+> Fixes: 172658cf6009 ("pidfs: don't let PIDFD_GET_INFO miss a reaped task")
+> Signed-off-by: Josef Bacik <josef@bacik.io>
+> ---
+> I've seen this in arm64 guests with 6.18, which has that commit, and not
+> any more with this patch.
+> 
+>  fs/pidfs.c | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+> 
+> diff --git a/fs/pidfs.c b/fs/pidfs.c
+> index 8729452293a7c4..7b98739bdc8331 100644
+> --- a/fs/pidfs.c
+> +++ b/fs/pidfs.c
+> @@ -497,8 +497,12 @@ static long pidfd_info(struct file *file, unsigned int cmd, unsigned long arg)
+>  	 * while we were looking at it. Start over: there is exit information
+>  	 * now, or a new task. Don't go by ->thread_pid, exchange_tids()
+>  	 * updates it only after it has moved @pid.
+> +	 *
+> +	 * A NULL ->thread_pid is the exception: the task was reaped. It makes
+> +	 * the ppid read as 0, and can be visible before the task has left @pid.
+>  	 */
+> -	if (!pidfs_task_owns_pid(task, pid) || kinfo.tgid == 0) {
+> +	if (!pidfs_task_owns_pid(task, pid) || !pid_alive(task) ||
+> +	    kinfo.tgid == 0) {
+>  		put_task_struct(task);
+>  		task = NULL;
+>  		memset(&kinfo, 0, sizeof(kinfo));
+> 
+> base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
 > 
 
-Sorry, way to many core-mm changes to optimize an arch feature. We have plenty
-of that already, no thanks.
-
--- 
-Cheers,
-
-David
