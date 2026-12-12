@@ -1,79 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797044308;
-	b=1FbYq3dg858QDVS6kUv6wnexSpEvdbYrJTaDpMvJXc+ev4/V4BToRF5o/MJppBbZVbcx
-	 lEXJpnFe+PJ7O80JFryWhESP9arG5EK8whA9rAVW2KpV3ypV3P3KzOiVdMKqUD6VQ0kwd
-	 4FEDcXOY+OPofMXVXM3Uwli14BPzFbRnhBMnroUyuRLx8zvHzExRUm57bW42ZRD8Auwoc
-	 6ntIYNJflcHy+y4vgc6DE13tGG4EluZgCExT9OAmRoQSW1ndt53zl+h/+2X7NqqNTRCnS
-	 1YZ2CTHZ/GNw5gzcc8S/60zXvVNMWz28eE1opjiEtKJZwRuMtXFbxvDjxojPsqBMCfg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797044308;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aOTjK2By+Lph/6tuVXkGeCM+mGGN8+x7cr0oSoLFUtc=;
-	b=3Tgs20lUqSBlbQPQqx5AHZ0x7Zi38lhf1UCwoBEwkY7PrhOqQAraF9QXf00WfbTB6xTy
-	 890UYMplDZkd4kuohCdxiKfvRSMonVFL0jcWwd25rb33fHFbnF575L2vdA6J7yjqY0ETd
-	 qw1GRuc0LqMc2zdR26aMJJ7OrKErrBe05XK9v+Dq6OJ6WxREoXIuVClxjv9gxHydpw9DF
-	 1yBoWjVhWj1qDBrsGOVf4OGhh59nLOFwGJ4Ejq09aC4rGjuXOzVarNaXOJUpl4/NNMVGi
-	 aH5KYbOd9hIDsOFYd6/9M5YkE50jpUDrojsRVOxAQ0gP/IM4UAxDg7/ZYTMOB+wLtpQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8gZiBHI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76CED606A31D;
-	Sat, 12 Dec 2026 02:58:28 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8gZiBHI
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797044308;
-	b=qRTRYQd4Dt1WZvREgttyJIfB7Wy/GSXyLVrwAJ7kfdm6NVIuD8L5XFBY3ryL6PTe1Q1z
-	 /cGzQLYi50FOU8n8LsW4gAtl7SiXBP4hvQkZ43Z8rbW0Ny+WA7PiNRkChEbWj1GK9c8fr
-	 /0ho2ENuLN1JzyymtEZYgmGM46GjxSafkwgbVqSLG6YVt/BdALshgYihvj94BPB4oEDuu
-	 LHV82Ud6J+RWBNT/HzGzxuF0puOhu269y5PDRLWd/ON4QSwnBRlvfwQSVcK7DZb1EsWUX
-	 igXeCZLhrVJQNRF0jLFRvcRSrGYDFMsrM37S1BQADENkGBE1pc6rCvTInNrkwGxP08Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797044308;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aOTjK2By+Lph/6tuVXkGeCM+mGGN8+x7cr0oSoLFUtc=;
-	b=hAcHxpDjxT1eeSS02AoMetpmzGmAYkoIZJ4S6PkEWOK4/f4Feyr0y/uRQZ0B+RvLqc8h
-	 ev1CGTjHNgT9YMf/oozUymdlBigOFXOu3A8O/8XeDW1g3KJySlMzVsCiQ2nMKf3EZeB11
-	 owrRNsdI/mQ73MrORLhs3DVhyF5hIsc7zPQAwwOhyFuQ475DFPVQ4ocKS6+ayPN+JyugY
-	 a3DJEJG1hs3DtD4sUc0HIdznZiX1Tif0/53g/6O3d3RC26j4ysqy5WsnB1tSHl2fGAFm+
-	 CRi3lUUnaEaORVrpc/uWS3jIiZrwf0jhPI+yHoWXnDj0g75jkkgngloUwDpORkGQ6Jg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797044413;
+	b=MZt4CPeGYqwLsDJ2+8GHjZJMyIu0MG/+6gMRcfEXVRpP4E3H0MOPBxh0ziQ1GK+10G1k
+	 Cdd1Hi4cB+tKeBGtQSCodAhituBu5gkxOBa46V+XkMNhVZnh16DVVx1AA9OatKRZK/J9h
+	 +GCrnMPUOhhIhNjFQGTwwkI9zTl2dLkIOZB9zq/ynZKdK5+DOSN6VjL6HNRNoIXBF/qRh
+	 eETjdEIkG1hQ52joQ952EkAgwmSGvz0zHXNddMpUXjw1axbpaOaUIezBOyLRxIn9pEAtq
+	 lkg4JKoLQdOvG2ywbqnc3m6D22SIdaFSkNyIBJg5IuSXifTIiDes6Baxo8ZzCoE/Bfg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797044413;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=vnpmAoRf0+mOvz7l5c+YXPQX1r+0bjg7yxse4kVqhiY=;
+	b=R/Tbw0AXUQ9C0RGnq8/kn+neg9yZtr8aq/6YmP/x5os0R4r5gw3Paldz/1dFptx7UU0C
+	 iBdncDcPy9ByHXsG7W1EY1zW8c6YfAAhG5rMSGyjVuzd3W6blG4N5OAvKxzLlqPZl4dU1
+	 cwue3B5hsHKzl8F0le+fvCCXUa3jsYCkn0zHZnsvUMuAoiSzFj9cZw+Pf/lnNc55nOtYA
+	 qyF3CQmAI32awaevCbKv5Lgcnwliwzb444up7tECTHuc+VAjoTJDe3mx07duk29Zp5jrR
+	 rgzZNJnCgPMVbr8Tj0TV5xbNcG8klCXmsvngC3Tmls4WgTuCBfAu5Jr5h4H3DHLR3KA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=b8AswlfP;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9606C1F00936;
-	Sat, 12 Dec 2026 02:58:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797044308;
-	bh=aOTjK2By+Lph/6tuVXkGeCM+mGGN8+x7cr0oSoLFUtc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Z8gZiBHIYf66RTtoXvtJdhX8Xt4DlfqNEkaAqifw2wAGu9ZaqwxNBZ6HSc8+4YpSc
-	 ngJuZUqa4gIdxNxkTcPTYNaE64KBrnKAhOmRLTf3ySjJr0U2rZIROoy7XcjhO28xf1
-	 MLXPwS/DpqVo1B0951u1ocFmNIcZnLwQJY/kJ0gkUSWciahXxIDb+6ipYDSLDsMsXR
-	 BDSklaU+dXZpD56248XaA3WKG9OtstsRUg0pwKv+VWX/7VhEUbcmvGV1WygvjMV7pM
-	 Eyti+zKdQ2XutjXc1oBk6ogF5yC+9Umn4JIc03xgrIFOS2y9qOZugmzYKfFLGok21L
-	 yNtto/JAzRppQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E831552C0F;
-	Sat, 12 Dec 2026 02:58:26 +0000 (UTC)
-From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
-Date: Fri, 11 Dec 2026 20:58:27 -0600
-Subject: [PATCH rdma-next] RDMA/core: Use the checked ndev in
- rdma_read_gid_l2_fields()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B62D4606A31A;
+	Sat, 12 Dec 2026 03:00:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B62D4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=b8AswlfP
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a8c8a03;
+	Sat, 12 Dec 2026 11:00:06 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Olivier Moysan <olivier.moysan@foss.st.com>,
+	Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>,
+	Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	linux-sound@vger.kernel.org
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] ASoC: stm32: i2s: register mclk after the regmap
+Date: Sat, 12 Dec 2026 11:00:03 +0800
+Message-ID: <20261212030004.2796758-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,77 +63,130 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-kbug-l2629-v1-1-4db4ef27a31c@illinois.edu>
-X-B4-Tracking: v=1; b=H4sIAFK4HGsC/yWMyw6CMBAAf4Xs2U3alTSUXzEe+lhxUappwZAQ/
- p2qx8lkZoPCWbhA32yQ+SNFXqmCPjUQ7i4NjBIrAykymrTCh18GfJIhi+FsLXfOR9MqqME7803
- W3+wCOU4OE68zXP+qLH7kMH9nsO8HOXnub3kAAAA=
-X-Change-ID: 20261210-kbug-l2629-c399e8abd640
-To: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
-Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Weidong Wang <weidongw@illinois.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797044306; l=1716;
- i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
- bh=bwclRSDr7MDzLYZZ1ix9NuXpdhpKOPO1BB5Trq9wdf0=;
- b=msBuPmiAU1qGdBlV3CWInspdm6QPnq1WAPRnOSlXUVtt2qhq8ILEZDvKZUjSx5Q4rEcUaf2x0
- QZOj7M6nbrpDoSOH2tzJUF7TTobVPaISk6rjcZ/oOY/h9RQTWqsTGfl
-X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
- pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
-X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
- auth_id=1449
-X-Original-From: Weidong Wang <weidongw@illinois.edu>
-Reply-To: weidongw@illinois.edu
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26831875903a1kunm7800788dfe317
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHkgfVkNJTUNMTUofSU1LS1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=b8AswlfPjRp7YeR5V7NT0ODWbAQnVF/0R86rsPRvGD3B8DfdxhYBvxxxqPuiRppT/UKGD0/8rCGoCyMCshuDHVczZz+QNU7Tg4hT2VZCOen6Ouk/femEOJ2FiswwbkHsO42dfmWHjFO0b5kUWoxFSd0FJnEEMwjTF0z4/pQs5Ic=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=vnpmAoRf0+mOvz7l5c+YXPQX1r+0bjg7yxse4kVqhiY=;
+	h=date:mime-version:subject:message-id:from;
 
-From: Weidong Wang <weidongw@illinois.edu>
+stm32_i2s_parse_dt() registers the master clock provider as soon as the
+device tree node has a #clock-cells property:
 
-rdma_read_gid_l2_fields() checks the result of
-rcu_dereference(attr->ndev) for NULL, but then reads attr->ndev a second
-time for netdev_walk_all_lower_dev_rcu(). del_gid() clears attr->ndev
-while the GID attribute is still referenced, so the second read can
-return NULL and the lower device walk oopses on dev->adj_list.
+  /* Register mclk provider if requested */
+  if (of_property_present(np, "#clock-cells")) {
+      ret = stm32_i2s_add_mclk_provider(i2s);
+      if (ret < 0)
+          return ret;
+  }
 
-Pass the already checked ndev instead.
+stm32_i2s_add_mclk_provider() calls devm_clk_hw_register() and then
+devm_of_clk_add_hw_provider(), which links the provider into the global
+of_clk_providers list under of_clk_mutex and returns with that lock
+released. From that point on any clock consumer can look the mclk up and
+enable it. i2s->regmap is only assigned later in stm32_i2s_probe() by
+devm_regmap_init_mmio_clk(), and stm32_i2s_data comes from a zeroing
+allocator, so regmap is NULL while the provider is already visible.
 
-Found by a static analysis tool.
+stm32_i2smclk_enable() and stm32_i2smclk_disable() use i2s->regmap
+directly:
 
-Fixes: 943bd984b108 ("RDMA/core: Allow detaching gid attribute netdevice for RoCE")
-Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+  return regmap_update_bits(i2s->regmap, STM32_I2S_CGFR_REG,
+                            I2S_CGFR_MCKOE, I2S_CGFR_MCKOE);
+
+A consumer that calls clk_prepare_enable() on the mclk before probe
+reaches the regmap assignment therefore dereferences a NULL regmap in
+regmap_update_bits_base(). The trace below is from a 7.4-rc6 KASAN test
+kernel with the unmodified driver module; a test module held probe at the
+provider registration for 1.5 s and a kernel thread called
+clk_prepare_enable() on the mclk in that window, as a device tree
+consumer would:
+
+  BUG: KASAN: null-ptr-deref in regmap_update_bits_base+0x45/0xf0
+  Read of size 8 at addr 0000000000000090 by task repro/86
+  Call Trace:
+  <TASK>
+  regmap_update_bits_base+0x45/0xf0
+  stm32_i2smclk_enable+0x43/0x50 [snd_soc_stm32_i2s]
+  clk_core_enable+0x110/0x340
+  clk_enable+0x30/0x50
+  </TASK>
+  BUG: kernel NULL pointer dereference, address: 0000000000000090
+
+0x90 is the offset of lock in struct regmap. The consumer runs on another
+CPU, and probe holds only the per-device device_lock() while the clock
+core takes its own prepare_lock and enable_lock, so nothing serializes
+the two.
+
+Move the provider registration out of stm32_i2s_parse_dt() to the point in
+stm32_i2s_probe() right after devm_regmap_init_mmio_clk() has succeeded,
+so the mclk never becomes visible to consumers before the regmap it needs
+exists. The registration is still devres managed: a failure there returns
+before probe registers anything else, and the resources taken so far are
+released by devres as before.
+
+Fixes: 8a262e614ef8 ("ASoC: stm32: i2s: add master clock provider")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
+ sound/soc/stm/stm32_i2s.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/infiniband/core/cache.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/infiniband/core/cache.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Tested in a QEMU guest on a 7.4-rc6 KASAN + lockdep kernel, with the
+stm32_i2s module built from unmodified v7.3 source: a test module
+registered a platform device whose node has #clock-cells, held probe at
+devm_of_clk_add_hw_provider() for 1.5 s with a kretprobe, and called
+clk_prepare_enable() on the mclk from a kernel thread on the other CPU in
+that window. The report above appeared in 4/4 runs; with the same change
+applied to the v7.3 source the test gave no report in 2/2 runs and
+clk_prepare_enable() returned 0.
+The patched module built with no new warnings and checkpatch --strict is
+clean. On master b3b75d4f18c4 only git am and checkpatch were run, not a
+build or a boot: the hunk context was adjusted there because 1b207c85551f
+moved the IRQ request out of stm32_i2s_parse_dt(). The 0x90 in the trace
+is the offset of lock in struct regmap in that kernel's layout; it moves
+with the config, for example with DEBUG_LOCK_ALLOC.
+A reproducer is available privately on request.
 
-diff --git a/drivers/infiniband/core/cache.c b/drivers/infiniband/core/cache.c
-index 4e376a866715..972553ef5554 100644
---- a/drivers/infiniband/core/cache.c
-+++ b/drivers/infiniband/core/cache.c
-@@ -1382,8 +1382,8 @@ int rdma_read_gid_l2_fields(const struct ib_gid_attr *attr,
- 			 * device is vlan device, consider vlan id of
- 			 * the lower vlan device for this gid entry.
- 			 */
--			netdev_walk_all_lower_dev_rcu(attr->ndev,
--					get_lower_dev_vlan, &priv);
-+			netdev_walk_all_lower_dev_rcu(ndev, get_lower_dev_vlan,
-+						      &priv);
- 		}
+
+diff --git a/sound/soc/stm/stm32_i2s.c b/sound/soc/stm/stm32_i2s.c
+index 79465be82cb8..d1d04ee25fc8 100644
+--- a/sound/soc/stm/stm32_i2s.c
++++ b/sound/soc/stm/stm32_i2s.c
+@@ -1235,13 +1235,6 @@ static int stm32_i2s_parse_dt(struct platform_device *pdev,
+ 			return ret;
  	}
- 	rcu_read_unlock();
-
----
-base-commit: 2813277c2da4f8fd3d25520aa4d6191512b21f72
-change-id: 20261210-kbug-l2629-c399e8abd640
-
-Best regards,
---  
-Weidong Wang <weidongw@illinois.edu>
+ 
+-	/* Register mclk provider if requested */
+-	if (of_property_present(np, "#clock-cells")) {
+-		ret = stm32_i2s_add_mclk_provider(i2s);
+-		if (ret < 0)
+-			return ret;
+-	}
+-
+ 	/* Reset */
+ 	rst = devm_reset_control_get_optional_exclusive(&pdev->dev, NULL);
+ 	if (IS_ERR(rst))
+@@ -1292,6 +1285,13 @@ static int stm32_i2s_probe(struct platform_device *pdev)
+ 		return dev_err_probe(&pdev->dev, PTR_ERR(i2s->regmap),
+ 				     "Regmap init error\n");
+ 
++	/* Register mclk provider if requested */
++	if (of_property_present(pdev->dev.of_node, "#clock-cells")) {
++		ret = stm32_i2s_add_mclk_provider(i2s);
++		if (ret < 0)
++			return ret;
++	}
++
+ 	irq = platform_get_irq(pdev, 0);
+ 	if (irq < 0)
+ 		return irq;
+-- 
+2.43.0
 
 
