@@ -1,75 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797087812;
-	b=YX53Hr/U1+4pFi5ZVFw9s6B962zsLectZ8IBvzXtfNckvBv9dtp7LEO87pwV9FQciOXx
-	 5Sf4iJALe3Xi7PzrHUYA3qDL0j1lwYobA9ato2sOwz9e7Z2/JYOuOlnE4vvMsrfgUYAoW
-	 vSOv7yjBa+44REoy8pSRRbHMtUw0NC3nOrIchZKHzX+hxcFdPRl3YtL9Zwg3agIRXBJLi
-	 6z0i1AztMErIq4mMtPNx7W++1J/bbI+Lgaha6I88y6hqC84d4jzgHUOD5uwTF1NkYtnFL
-	 9BXKkqOPdlZP+Hzwf3BBULZyEX54RuxsXr8HBVkfVeHxc5ZVoDNHWlt7LK9u7vZirnw==
+	t=1797087831;
+	b=Ng4Mx+QmqvAmQ/tr0lKGqTXZuat7HhQ4fQDSS79oN4ZQhPuun6oJYFNiPDRHTnOlZknO
+	 QFmBTB6w2GsixGHcIRgA55/fv/Jwtq0/XVyxHJjUiQA3GVTvTIdYdJeQxCvuGSJp5buyv
+	 1QrkhLyiPXXQ/l+mFW/IIRMLqn82/IGYwlUYrS4+Vs0OB3iXr3XIPg2VPYyoXC/xGdrnl
+	 jQKKqO1SwyTPRbWUKRTHn0B8pOkBq9q1G8n/p/KZU0IeS1lwFRGnVkscvtlbqzMspLK9g
+	 Xno/2vfFHyCVDm2U7f+IVyfm9dvp4tC/egTu4WfY+0gdPic2wOtWVFoYX+FSZn3xtXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797087812;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=jFx/koM9Ze5IBYJrBuzAc3sg2R060XJn50m5/c80do0=;
-	b=Wo2Mj5KUMbb3FKKDcStetdAW8Ic2GI7IOcfCFhEM8TDKFgPQKrgDbPS+zz4FLFonpORQ
-	 lEQNSgtYY9zBIMxjumm1eEK51RMzMdnD/cMHHMRqrOmjBhqPnO2zpOMZB4yHtl5r6K4vF
-	 1CyR1Ym9yNcLUgDUaPmpN7+/SXZiXs004TdEJV/7jLlkCeciAxVs3IyzqAANf6V5DiACx
-	 GQ975kPQgrvIO56e/wziIAAWsCAafE9xD72p0vN6iXIcRWEW0QqgRrYqoSz7GGIJYgG4d
-	 XggySagySsdDLaT4uWS7z4Ahouz/qGthNdUziyvCQ15kYLtZorlm8+5b8u0pTJKUcpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797087831;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=w45JK94zw6Gv9B/b7jjQbR3dofyjC6TZt9oJEi4Y4sU=;
+	b=vYB4aNCGNW47BCaiwUuOEQxbInInrs4FmxV/ZNj/LqwJdCHVuL9zRZIy26pJa/UPe4eM
+	 rcGXFkDxx5xIbdT40GBQTYs+VtuC8K4cm9Alz9oFJQk0w8G4LVbF2RH4JGuiuBzz8jru+
+	 7yn7uLi+IvDyU9ayd7ccxJtGrl3iNMl2r7x+QpwL0c4A8KQz0jbnD5gxT7JOzwbi37JK4
+	 xWyxqiNQpfa/7BIKa+6i55DOWZaIP7RA0YZI4dkoPOGvzMflLFHAOos5211pNuwqg2Dka
+	 6+stpSEDleDLqqTqUQmVNWivWoqemQ2U4JQEf6WBKMy4Gz5mP2qP1TuTfgPRY5p5SxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G0hpr6qF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Gf5SL6n6;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9191606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 15:03:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB550606A325;
+	Sat, 12 Dec 2026 15:03:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB550606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G0hpr6qF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A50F81F00936;
-	Sat, 12 Dec 2026 15:03:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797087812;
-	bh=jFx/koM9Ze5IBYJrBuzAc3sg2R060XJn50m5/c80do0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=G0hpr6qFVoRMzgDpVhitoRqyUFLv8vjZzRgNKnO41VJlg1evjMQyJ6R81stkGibsj
-	 mMhNpFN7FJ9ODtKnuTmju4i5TQvkOjdXFs7Qs2ilp/7qaEOcrk5IhbSrJa2YrWGaW5
-	 98yr0wz7PmO3QI/WsLvbkm/q9bv905tutnWREg1eGH49sCRc7JVRwpQptA3/u0sBer
-	 Ty6NykmkDjh+IfO4Gdt9nzZFLcMegZAUPDFocwQJlktUX2xKmZgxHm5qHU0wC27vTz
-	 g5rFIfTwyVZXepQQMNlpmkD4JTNFA1mqhTAHS47Fg/sDJNAE3dZHnhe/3y+r+E/jBF
-	 Mek05wnUtnPlQ==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 37AAF198003A;
-	Sat, 12 Dec 2026 10:03:30 -0500 (EST)
-Received: from ams-frontend-01 ([10.64.2.36])
-  by ams-compute-01.internal (MEProxy); Sat, 12 Dec 2026 10:03:30 -0500
-X-ME-Sender: <xms:QWIda3lLlUrBxwodjP6jQjRLA8E3ijuf-Xqbj3fwKjKY-MO1H_YLtQ>
-    <xme:QWIdawY4nxgNrTXZnCS9mIvgBltOmJ1gpW_Ojxy7j7JwhB5taMqCYTcf-r2Z3iuEd
-    hlRniSMazWOe4cE-3fspgczYBmN1D1fi3HhyNjT-qbLAmb4tg8TXSHD>
-X-ME-Received: <xmr:QWIda3PG-XVeF-ig1gX4n488kFb1WfKpT7NyQvzfJJzDoIYfBuAdhLTximUfa-tXTrSC>
-X-ME-Proxy-Cause: dmFkZTGi307j0hxaaLOBAQNP60MdPCE8T8WIO3YmJuDgfEWMtNbABF1F480h+Lm2jJKVu3
-    HuMu8jKHfPdHAAWxXvSt406kOfxxWiULgLDBXSDhVyZANo4wuWKBFKmzk2KZbRSeOXZUUu
-    dR9hoSNDlLq+gwI6wWL96acEYTkOZfvxdC8XDh7OLQTBh7NFlr2DrHCUHB5/UqrBGj8xV+
-    /snorZZ66yZhSBC8vBar2xRRwLPHxrgIDQKtgXRh+Qk8A9gnrMvkMwgTw3KBaHVwSnDM55
-    1lBm3d201LTbEQlH9NJIxf5jC6bVQMyKvxPjLwWBXoAR7h42bvMjFdaPPSTryoop0GDrS6
-    lrjdChfG/gjE1nVquMSojXtdD3n8OpFhqJOqcUb/zdTlWvWYI1qtTe45/U+QSMLt13yO8u
-    Qu+Eu3tbZInHPckANBt3ZL1wyBGvuUj+zvtjpItrys88820EkO6ss+AfnkJX3SMtJ1mTLO
-    DLS+DoXZdGPG5NgycenXoeK8L6i+SRTYy9ZVlgLFZ5Nd7YyFimSos8TId4bwfNNVvqcJMf
-    vWiOWeTZd+2l8G+lh3CioLOktFvtPu8Rj6FP5xCf2cWd611cR5PbaMuIs7WB60w+bkKWTm
-    NMgxpxhBHH5OaLMkipjomLpzv6zPzYuiGR/KVo4oOCflOuOKnGgol5xHuOAQ
-X-ME-Proxy: <xmx:QmIdawcPLy9hJ6apDEkTUqurLemuvnso4eYqmT1asBDhw3T8JU4JnA>
-    <xmx:QmIda9HL-cAXGPE5DFF30ZmvCzcbI0oYEYY2nrbpXQ_qBsJWIJA4rw>
-    <xmx:QmIda7vZi4u3Vo277ic8NppMGcEvInTIbBLwtCYolKRG_LPSxRssvA>
-    <xmx:QmIda3r0jMKR28GK4LmdTjiA1Gy5heClCiBYZ4BLuMWgSITMYOHQpQ>
-    <xmx:QmIdaykyWuJCOy4fn7BjnjQC-hG2EYIg5K8hpOnWDAoKsWapIIl7BSYo>
-Feedback-ID: i78584a88:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 12 Dec 2026 10:03:26 -0500 (EST)
-Message-ID: <7b006d3b-29eb-4bf3-8bd5-f86fae07a79f@kernel.org>
-Date: Sat, 12 Dec 2026 16:03:26 +0100
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Gf5SL6n6
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b06b537;
+	Sat, 12 Dec 2026 23:03:45 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: "Derek J. Clark" <derekjohn.clark@gmail.com>,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] HID: hid-lenovo-go: initialize LED pointer and completion before sysfs
+Date: Sat, 12 Dec 2026 23:03:43 +0800
+Message-ID: <20261212150344.3844351-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,43 +57,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 1/2] drm/tyr: add GPU reset infrastructure
-To: =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>
-Cc: linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
- dri-devel@lists.freedesktop.org, aliceryhl@google.com,
- daniel.almeida@collabora.com, airlied@gmail.com, simona@ffwll.ch,
- ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net,
- bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org,
- tmgross@umich.edu, boris.brezillon@collabora.com
-References: <cover.1797054767.git.work@onurozkan.dev>
- <10208302f3dc352f4132bcf040d1c0d7c637412d.1797054767.git.work@onurozkan.dev>
-From: Danilo Krummrich <dakr@kernel.org>
-Content-Language: en-US
-In-Reply-To: <10208302f3dc352f4132bcf040d1c0d7c637412d.1797054767.git.work@onurozkan.dev>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26ac80fc103a1kunm7feb5a9a120f59
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSE5LVkIaHUxKTEJJS0hDGlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=Gf5SL6n61v7v13PGgJ6fWtD4LNi7hBGB74z1qBdXPqomLPpEiPCgrNsMVyYllRtMWa0dQBxO1R80xNuAEc3XxVvwkr7kWGTVzISHYeRZhvgqVDjvqVxeqpA4MHxXOBxn/Htut7n8mOtjWviheVD6kj74fvudIktsYygr6WdOIXs=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=w45JK94zw6Gv9B/b7jjQbR3dofyjC6TZt9oJEi4Y4sU=;
+	h=date:mime-version:subject:message-id:from;
 
-On 12/12/26 7:33 AM, Onur Özkan wrote:
->  pub(crate) type IoMem<'a> = kernel::io::mem::IoMem<'a, SZ_2M>;
-> @@ -70,6 +65,12 @@ pub(crate) struct TyrDrmRegistrationData<'drm> {
->      /// Parent platform device.
->      pub(crate) pdev: &'drm platform::Device<Bound>,
->  
-> +    // `ResetHandle::drop()` drains queued/running works and this must happen
-> +    // before clocks/regulators are dropped. So keep this field before them to
-> +    // ensure the correct drop order.
-> +    #[pin]
-> +    pub(crate) reset: reset::ResetHandle<'drm>,
-> +
->      /// Firmware sections.
->      #[pin]
->      #[uses('mmu: invariant)]
-> @@ -87,29 +88,12 @@ pub(crate) struct TyrDrmRegistrationData<'drm> {
->      regulators: Mutex<Regulators>,
->  
->      /// GPU MMIO register mapping.
-> -    pub(crate) iomem: IoMem<'drm>,
-> +    pub(crate) iomem: Arc<IoMem<'drm>>,
+hid_go_cfg_probe() creates the gamepad configuration attribute group,
+registers the multicolor LED class device and adds the RGB attribute
+group before drvdata.led_cdev is assigned and
+drvdata.send_cmd_complete is initialized. The sysfs files and the LED
+device are usable as soon as the registration calls return, so a
+process that reads a top-level attribute or writes the LED brightness
+in that window reaches the driver callbacks with the fields not set up.
 
-Why? ResetHandle is pinned in the same struct, please use a borrow instead.
+hid_go_brightness_set() passes drvdata.led_cdev, still NULL, through
+lcdev_to_mccdev() and dereferences mc_cdev->subled_info; with KASAN the
+read is reported at offsetof(struct led_classdev_mc, subled_info), and
+the callback then oopses. mcu_property_out() waits on the all-zero
+drvdata.send_cmd_complete: with CONFIG_DEBUG_LIST and
+CONFIG_BUG_ON_DATA_CORRUPTION the wait ends in "list_add corruption.
+prev is NULL." and a BUG in lib/list_debug.c; without the list checks
+it faults in list_add_tail().
+
+Assign drvdata.led_cdev and initialize the completion before the first
+registration. Both only reference the static go_cdev_rgb object and the
+global drvdata, so nothing else depends on their old position, and the
+error paths still return directly as before.
+
+Fixes: d69ccfcbc955 ("HID: hid-lenovo-go: Add Lenovo Legion Go Series HID Driver")
+Fixes: 325262fa1d2e ("HID: hid-lenovo-go: Add RGB LED control interface")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+
+Tested in an x86_64 QEMU guest on a v7.3 kernel with KASAN, lockdep,
+DEBUG_LIST, DEBUG_SPINLOCK and BUG_ON_DATA_CORRUPTION, using dummy_hcd
+with a configfs f_hid
+gadget that presents the gamepad interface. An environment stub sets
+the IN endpoint address the driver expects and answers
+hid_hw_output_report() the way the device would; a kprobe holds
+led_classdev_register_ext() in the publish window for 3 s while a
+process on the second CPU reads product_version and writes the LED
+brightness.
+
+- unmodified driver: 5/5 runs with both triggers inside the window;
+  the read reports spinlock bad magic, "list_add corruption. prev is
+  NULL." and "kernel BUG at lib/list_debug.c:25" with
+  __wait_for_common <- mcu_property_out <- version_product_mcu_show,
+  and the write reports "BUG: KASAN: null-ptr-deref in
+  hid_go_brightness_set" (8-byte read at 0x2c8,
+  offsetof(struct led_classdev_mc, subled_info)).
+
+- with this patch applied: no report in 3/3 runs; in the two runs that
+  repeated the completion trigger with the matching fixed module, both
+  triggers completed inside the window (the product_version read
+  returns 0, so mcu_property_out() went through the wait; the
+  brightness write succeeds).
+
+The module builds with no new warnings before and after the patch
+(default and W=1, x86_64). checkpatch --strict is clean. On v7.4-rc6
+(292ac9b693fa) and master b3b75d4f18c4 the order is unchanged and the
+patch applies.
+
+A reproducer is available privately on request.
+
+ drivers/hid/hid-lenovo-go.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/hid/hid-lenovo-go.c b/drivers/hid/hid-lenovo-go.c
+index 318b115..026b2c9 100644
+--- a/drivers/hid/hid-lenovo-go.c
++++ b/drivers/hid/hid-lenovo-go.c
+@@ -2365,6 +2365,8 @@ static int hid_go_cfg_probe(struct hid_device *hdev,
+ 	hid_set_drvdata(hdev, &drvdata);
+ 	drvdata.hdev = hdev;
+ 	mutex_init(&drvdata.cfg_mutex);
++	drvdata.led_cdev = &go_cdev_rgb.led_cdev;
++	init_completion(&drvdata.send_cmd_complete);
+ 
+ 	ret = sysfs_create_groups(&hdev->dev.kobj, top_level_attr_groups);
+ 	if (ret) {
+@@ -2386,10 +2388,6 @@ static int hid_go_cfg_probe(struct hid_device *hdev,
+ 		return ret;
+ 	}
+ 
+-	drvdata.led_cdev = &go_cdev_rgb.led_cdev;
+-
+-	init_completion(&drvdata.send_cmd_complete);
+-
+ 	/* Executing calls prior to returning from probe will lock the MCU. Schedule
+ 	 * initial data call after probe has completed and MCU can accept calls.
+ 	 */
+-- 
+2.43.0
+
