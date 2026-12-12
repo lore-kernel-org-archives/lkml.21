@@ -1,101 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797110968;
-	b=HycALC/RxW/G9254JmBDqrP3XNqGjorHjmPPPxrCbFKWMwMa78ppPIX+QBuBjQJtSM2E
-	 oL89zUyHXmGYk4cA6STo4BymyTx8LotTg1x4HuJdHZjR83mHVSWU9Gfmdtsx7IieDxQwP
-	 kLJejgvuKb5ZWdZkWnk3OUQ+DWjKsoFygUfdheb0mlutrfQUuEi0k+ySWo+20j0bAbXlx
-	 58eFQqcRAHv+Ij/yhkPvlsSohpzOZITap6Tlu+NFV3UUKXUobKx3GHjgvfQzCOEA1qIZ1
-	 7qQCdGIW+w3RgMHTp4xuISs0/TfFR+KgYKIoZQgdIDZvInSQRhUAppWYUhmKxcXAXCg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797110968;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Hzy5DRNk/ecSMcI0qKxfqv/Q+pZHjczcWWfmjz1a6uw=;
-	b=ytPqPwTGnVSiIiF1XRTGdm3KdInBl31AAjXiK8IVOwpf1t2lyuzPimNjXnjchd2D/B1Q
-	 SaEnmtoc6bftbjXYz+loOJt3tGnDO51Zec9NibfTrzpX3QwFIIrflOPY2iLQavNGQXtJF
-	 n9nEEJpul9fWQxFwba+r9TcMKpiYVDB+/60O3Ny1r2MainSQRCrdVfr5Im1UaedEJxtJt
-	 HiF96KLqKCG1mjyVCRagUtRhtQuMvs0yfO98V19SYYsEUF4LRYAQVYdI0ReJQDe29ib+6
-	 FPqJ/IHQb6xx9prHfDLjU0Wcq83YVyqiZ8mlZ1hXumJU+xhpH/PuCF2sUtZC0HFE8oA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y44kpbGY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797111007;
+	b=VdQ2465uxrgcwc3m7nKZc1CZzdzcZjEGhnFso5FumQPV33Iu5c5QMSmnR0gBjrf6EYcr
+	 dnEsVbDFrzkjk4yhhtXVTq2oxarTXQjva74092hs6kBGz7mceV00b60IcN9+fCGeiZeHo
+	 FXxI2ck+6gGDpGPVip6V6RR2Sji0Q+qRXBC50+m5cKe7TjOsJrY6hOvDW4/BH17rzRN3y
+	 GwmEVhmmTKPMI4BrQKs/scCzzMesxVDOaGCX29KPh4QXjqsR1XoyGRI/q1/VBwSuEaq/W
+	 RK8YLta4FkUDrrqmHPEyVxX5B5Q7Kjx1iMcw5WM6atnwD00NV71zoO4XV4OoASSoycg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797111007;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=4os/J7hh/NmCEbirKA1Rwjiaj+Iv7zXSPixbbdN5Ibg=;
+	b=dosFEzV5CDduMXBJo1LyS97HOmK7Y84OH3txLf++NJImNpIqMk4W3ainAN9zEEIcoJLg
+	 m+v+O0CP2I3F3bSvr1rj/JX65ZOF8/e2DMxHdAzCj8TWAW9S7gY/GlL5U3xB6L4tiCGCE
+	 rDPtqxcLW9PIgFj74X4KTNicZocoN149MBprEI8/12ReB+BiN34CsHSOKD8vexIf8+kiB
+	 jB2bRjJzHxwjDDp6ai6+C+6jIMfVaUsMG0GxAknmWqA4icrBS/97YMoE32Esu/Z18MvuF
+	 DUie52azHkIo61mjbC2eLaXMOyqKY9kpC4qbfnCiLcbVXqZWtGOtdHXco55kJ+oTCMw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kFcd4/he";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F8BC606A325
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 21:29:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F8BC606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4F3D606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 21:30:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y44kpbGY
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c55e81a4f7aso180638166b.2
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 13:29:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797110967; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KYFqGD+wji0stwCiTiRpfELT1iVWNWGhLkXXDFUbjnuqxkohODX+XdlgDPtB7qPCO3
-         vqP5VD41PzGHuX5nO0MrrGaeicGHdkHepGCJb3UY4JpWjkkpxmLqoLR4nQtsxqUsaN5N
-         ySgyxvVupZBc4wx8rwrYusTL0cZz4L1qirjEbNW2I86VksNHqbHRPxkylAKj1kfMed88
-         cBsxxRp+V1QR0FKFfCBNmO5YlXveAiAQFEd7zkRgmQ+/nMmFe5AcW2cLSyadfKzHu4EN
-         iPU5RHL8tValr0MyeNRHhcy0p7bASiaoziTZdUCpCnSn/Y1URxW7Q7xsLSO9zlRKVWxp
-         lyYw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Hzy5DRNk/ecSMcI0qKxfqv/Q+pZHjczcWWfmjz1a6uw=;
-        fh=XYrbZMx/CrUhUnd2hVT5yoW+UIuwbmO4bvezpZdJjYA=;
-        b=LzD3KTkorzP6Rt/WBSCwEE/UMx6eAdQIkYmVsl9ySuM0iEhh3KJmrMnr9CAWHVBjRy
-         hSQeA7ep5wfsstFw2eD+2gYpkc6BXHOAfceX7TQClNmkB6hLtFrvAjYfHYaYU+Ttkjwk
-         eNr3XIvRjNRJ/4LQIArUOS6K5+1G9KLGPar3gWT6AggOVGM54IQs2l5hPIMOic8+uA45
-         z99ZdlLp7LkWcKBxSlr/KayuRyg0mAoK5SKCDzZsCyqXymgqqsSyvioQumiwM90+zOHN
-         IQZ4BNxxaAIK3Cd3z+2RdoSQkzYGetni0aoGbAXHBHXCBQarj1dHTInczfBWZYT5W150
-         S+vA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797110967; x=1797715767; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Hzy5DRNk/ecSMcI0qKxfqv/Q+pZHjczcWWfmjz1a6uw=;
-        b=Y44kpbGY+xNYrdYOJxpqxfpWaDIm46bqzmmNxT0DgoQMxDZWbMIT+Q9h19gDTl7+lo
-         /7yfojtly2PX+kjZj8vslujnG6Y4DzsXiDbxHREt/3+5nn0szWrocbqdGR+HV7MIkYX4
-         1wb5hmTs+yu2BZ4Tmz6m2ZP+UH/cYY6/eC8TpSJTmLGOyeMxKIVWqBPAUobD0gI27eeE
-         WchIp2SupST1g5136HxLHXWN28xcu31hg3QE7vL3nGVGk3fcwXuh3dMP2z5TVEgLX+lf
-         Acr8xygVeCEys0rl6UDLtzIeDO5dFFUwm2LGsPsFv2IdIrN2xjLqSaQagNLwv8mNSoZA
-         pZ+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797110967; x=1797715767;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Hzy5DRNk/ecSMcI0qKxfqv/Q+pZHjczcWWfmjz1a6uw=;
-        b=fRZiA1obtTqll1BgLcHMqk4NQukRk9QrNxd4FWMITVsm+L0azWt8e0FPMMj2DNDxoB
-         Mll6KnjOTemZG5vxk0pXqzIMxT0wYBdEaNYkAJ10kQJPAonlOVbSZQTZncPRlQb4O95r
-         Z+k6dsAwqgTvyq6FB/eiLedJ4cZ40WpXNAP09ToFHiTAGSxppEnYo7Y+CcFSFXj1OLsM
-         rY0Mzb8YhYOIs/Vgm/iedZPHyWLLVHkV6LwRtK5J0zoDTksOirNspFdnV/yqhyJx6n0c
-         BCtGcjHPlWel1+i4vQtLhmIGspk+tMBuU4OmQf1IK8eBzJrRWJspdv3viSj1NXqo17pC
-         Ix1Q==
-X-Forwarded-Encrypted: i=1; AL+hErFBRDZOsG3UjSDYfFmOUdQTFf5wIW9K/9nhM/COoiwALubyXGcxVEX0MhF+nSshRdKFjYKv0JjpM7/5LjE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF8mr4/l4m3T45QyplHcXUEFwVtOI4QNTGhFbm593NBj59+7N7T
-	UKiLSmZw7hwC0XAFNosAu42q1s99AGmxNxZbCZ+0Nlw/+v3D5LLGX2mIxHszHfJ5mpHwWCTB9q4
-	2jGBFIuHoWlQHy+PduneUBaO0vIgZS48=
-X-Gm-Gg: AZFdTZdczLW6BRaxDk6XVRC4k0X3t+QRoExLmD302/Tie7SMo87ZjQvBXK6IUh0SIUa
-	+wNhANG7y2AILfHfoTaH28DDw38zlx+v/t5khQHFgRfTt7L+m9vhn38vbgd3ob0Z6GHwXOoHZEy
-	0qsgW7yCWpW0wjaM6cq2DMfK8REbTbmfaJ7e3rDVZfBiiteGiQNDFHuJ3aHxEjOD8Y9kuxSCg8L
-	Bqygog7MboPXJEwfcd0K7tBZ9tMeulDRxCMC3DPm0/ohlisEvgmn2vIDoGMm921uqErAbb9and7
-	aeDKDrKfv7D4ven8ztO5hFas18wMr8mXbOUckOXwCZFIv61JCvb27eriBr/N/Ubl2V6i1Di42Yx
-	yUTxk82kLxkJByhzcW3TScW9Syic0tjdpnMz6fSXZSoP0K6dFtIG9Bj4K8mt+IPXfXcB822WNO5
-	FemHD1Hu8hMjH7zM/EKCgL/+eI9g9HR5D1ZKtdQ9t78Owd8FThU1tKe6V8gEcUc5h8G3vMAdDQQ
-	Zvi/ERs5W0iXBbPaxyWmnuKepPJ+0L2ZkpnPuwj
-X-Received: by 2002:a17:906:c116:b0:c55:4633:c206 with SMTP id
- a640c23a62f3a-c55f39b3fb9mr123410766b.31.1797110966379; Sat, 12 Dec 2026
- 13:29:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kFcd4/he
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65D351F01565;
+	Sat, 12 Dec 2026 21:30:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797111006;
+	bh=4os/J7hh/NmCEbirKA1Rwjiaj+Iv7zXSPixbbdN5Ibg=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=kFcd4/he9pBVYKRoIW2xkKUNs2aJvWE81UP+OGvZQbiHUlC9JtZF4WzJPPYOfyEgG
+	 47JkbUOLfCG/YGVYfFJdrPjsI0b050qBtqM8dGsNerCUS/g3+ZrD/mD7NUpS0zVB7V
+	 UW3F2ycgt3iBrebzF9VP7w0SDLOry80ntf54mQteyM+vXDS59aPpH0D9Ce6R5iXkq+
+	 9zqnO/4jGwOQjy/UsoWeGtSh9IlKOLVODHMSk7MTx5ABcU391FLz2sEUowCV9TDxwM
+	 L0doEej83WGTnmWBUPQOqAde4Vr9iDvZmtmI+Qd3KxdB6FBbcZmG85LcyBFzTbQlEe
+	 E3CNK79tTv3BQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B4E3808236;
+	Sat, 12 Dec 2026 21:30:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,93 +53,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209221145.1259129-1-jarkko@kernel.org>
-In-Reply-To: <20261209221145.1259129-1-jarkko@kernel.org>
-From: Dmitry Safonov <0x7f454c46@gmail.com>
-Date: Sat, 12 Dec 2026 21:29:14 +0000
-X-Gm-Features: Aa3M54qHEkclCMtaybo7awQOeSNQhBigqTpGdlfDiNVyROXEt7DL5oe4mX2Vm7A
-Message-ID: <CAJwJo6YVnuhgxevCZ9zZJOKf2vs7xkCw2Mx0Q2FMnkZ2UzQ1uA@mail.gmail.com>
-Subject: Re: [PATCH RESEND] vdso/timens: Publish frozen offsets after vvar initialization
-To: Jarkko Sakkinen <jarkko@kernel.org>, linux-kernel@vger.kernel.org
-Cc: Andy Lutomirski <luto@kernel.org>, linux-fsdevel@vger.kernel.org, 
-	Andrei Vagin <avagin@gmail.com>, Anna-Maria Behnsen <anna-maria@linutronix.de>, 
-	Frederic Weisbecker <frederic@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+Subject: Re: [f2fs-dev] [PATCH RESEND 0/9] f2fs: fix stale data exposure on
+ failed O_DIRECT writes
+From: patchwork-bot+f2fs@kernel.org
+Message-Id: 
+ <179711100515.1495101.2907182916693619227.git-patchwork-notify@kernel.org>
+Date: Sat, 12 Dec 2026 21:30:05 +0000
+References: <20261112143355.2923939-1-jprusakowski@google.com>
+In-Reply-To: <20261112143355.2923939-1-jprusakowski@google.com>
+To: Jan Prusakowski <jprusakowski@google.com>
+Cc: jaegeuk@kernel.org, chao@kernel.org, ebiggers@google.com,
+ linux-kernel@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net
 
-On Wed, 9 Dec 2026 at 22:11, Jarkko Sakkinen <jarkko@kernel.org> wrote:
->
-> Concurrent time threads can see frozen_offsets before vvar_page is
-> published. Synchronize the froze_offset update with smp_load_acquire()
-> and smp_store_release().
->
-> Cc: Andrei Vagin <avagin@gmail.com>
-> Cc: Andy Lutomirski <luto@kernel.org>
-> Cc: Anna-Maria Behnsen <anna-maria@linutronix.de>
-> Cc: Dmitry Safonov <0x7f454c46@gmail.com>
-> Cc: Frederic Weisbecker <frederic@kernel.org>
-> Cc: Thomas Gleixner <tglx@kernel.org>
-> Cc: Vincenzo Frascino <vincenzo.frascino@arm.com>
-> Cc: stable@vger.kernel.org # v5.10+
-> Fixes: afaa7b5ac7c8 ("time: Allocate per-timens vvar page")
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Hello:
 
-acquire/release seem optional to me as it's covered by mutex (yet nice
-for static analysis, so why no).
-Yet, moving frozen_offsets assignment to the end of
-timens_set_vvar_page() seems of more importance to me as it in theory
-prevents observing partly initialised time namespace.
+This series was applied to jaegeuk/f2fs.git (dev)
+by Jaegeuk Kim <jaegeuk@kernel.org>:
 
-Reviewed-by: Dmitry Safonov <0x7f454c46@gmail.com>
+On Thu, 12 Nov 2026 14:33:46 +0000 you wrote:
+> Resending to include Jaegeuk Kim and the mailing lists
+> (linux-f2fs-devel and linux-kernel), which were accidentally omitted
+> from the initial submission. No changes to the patches.
+> 
+> When an O_DIRECT write fails with an I/O error, f2fs can leave the file
+> pointing to blocks that were never written, so reads return whatever the
+> disk contained before, possibly data of a deleted file. xfstests
+> generic/250 and generic/252 check this for direct writes to fallocated
+> blocks under dm-error, and both fail on f2fs. This series fixes them,
+> along with several error handling issues found on the way.
+> 
+> [...]
 
-> ---
-> I found this while working on multi-threaded stategraph driven randomized
-> and artificial container runs for runfd's kselftests. There was no failing
-> case but out of interest I recorded syscall graphs, and was skimming the
-> functions around the near proximity of CLONE_INTO_RUNFD, and spotted
-> this.
->
-> It's alien code to me i.e., false positive risk is high. I merely
-> putting this out as "just in case". Be free to nack.
->  kernel/time/namespace_vdso.c | 8 +++++---
->  1 file changed, 5 insertions(+), 3 deletions(-)
->
-> diff --git a/kernel/time/namespace_vdso.c b/kernel/time/namespace_vdso.c
-> index 5ac7b6a6d3a8..a61e5cb63e41 100644
-> --- a/kernel/time/namespace_vdso.c
-> +++ b/kernel/time/namespace_vdso.c
-> @@ -93,8 +93,8 @@ static void timens_set_vvar_page(struct task_struct *task,
->         if (ns == &init_time_ns)
->                 return;
->
-> -       /* Fast-path, taken by every task in namespace except the first. */
-> -       if (likely(ns->frozen_offsets))
-> +       /* Pairs with the release store below. */
-> +       if (likely(smp_load_acquire(&ns->frozen_offsets)))
->                 return;
->
->         guard(mutex)(&timens_offset_lock);
-> @@ -102,7 +102,6 @@ static void timens_set_vvar_page(struct task_struct *task,
->         if (ns->frozen_offsets)
->                 return;
->
-> -       ns->frozen_offsets = true;
->         vdata = page_address(ns->vvar_page);
->         vc = vdata->clock_data;
->
-> @@ -113,6 +112,9 @@ static void timens_set_vvar_page(struct task_struct *task,
->                 for (i = 0; i < ARRAY_SIZE(vdata->aux_clock_data); i++)
->                         timens_setup_vdso_clock_data(&vdata->aux_clock_data[i], ns);
->         }
-> +
-> +       /* Publish the initialized vvar page to fast-path readers. */
-> +       smp_store_release(&ns->frozen_offsets, true);
->  }
->
->  /*
-> --
-> 2.47.3
->
+Here is the summary with links:
+  - [f2fs-dev,RESEND,1/9] f2fs: compress: avoid sleeping in atomic context in f2fs_decompress_cluster()
+    https://git.kernel.org/jaegeuk/f2fs/c/9b55d6a0e60d
+  - [f2fs-dev,RESEND,2/9] f2fs: compress: abort on read error in prepare_compress_overwrite()
+    (no matching commit)
+  - [f2fs-dev,RESEND,3/9] f2fs: keep old block address when out-of-place write fails to allocate
+    (no matching commit)
+  - [f2fs-dev,RESEND,4/9] f2fs: propagate errors from buffered fallback of O_DIRECT writes
+    (no matching commit)
+  - [f2fs-dev,RESEND,5/9] f2fs: truncate blocks allocated past EOF by a failed direct write
+    (no matching commit)
+  - [f2fs-dev,RESEND,6/9] f2fs: roll back failed block updates of O_DIRECT buffered fallback
+    (no matching commit)
+  - [f2fs-dev,RESEND,7/9] f2fs: roll back failed block updates of direct writes
+    (no matching commit)
+  - [f2fs-dev,RESEND,8/9] f2fs: compress: fix cleanup when a cluster write fails to be submitted
+    (no matching commit)
+  - [f2fs-dev,RESEND,9/9] f2fs: compress: roll back failed cluster writes of O_DIRECT buffered fallback
+    (no matching commit)
 
-Thanks,
-             Dmitry
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
