@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797104198;
-	b=wl+vLHsHwlFn3u79yA1nJeJGz4WZh6uUGipdXIWiPyqtjk2jHUmirR4zI53doGeWChXz
-	 XTmvRrhnTfKtxM8vX7WMFfBAJ9HjPaW+fv+BUp4ZOA//w0602/iAV1pavYoIDSVN6mXcu
-	 gThQs548d8OgNaGfzTjJ2kidBnCJKlAPU+bq5dDht1VrFh/oW1bhy8egUxqelmEjsB8Aw
-	 MWma6SE6612qbUdp3w7+iz0EStPOTwA47C3zCAymOQ0oTzoYLMn/t45rqSmUuydIYLFt9
-	 ApP17qU+i0d3lMDWY8UuVrUuEKLbPLDqtYtV2XWX9cahSPCkZJp4YA5ornrH+lkyX3A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797104198;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KhAW/mC+mITO73ZOz76FPlwI5cKyGfvt06mv9pMHgcI=;
-	b=t1me2G9/3pNNuJrwn5fUywIYcBl9DJoyDzLEyR9d53JoyStI7SjceX+QzxewW3J5wjPW
-	 x9JwWqzPqwNrqxJEnpeCKOWD1VJpIsRStmNYZiKBJkqDX8HNeKPiJjIBNSNAMzZRB8l0u
-	 s8cQd93MyAPTH9962EUfAOVC7XwOWBJigTXW/PRbiIC4+idLEmfcCcyoTPw0DqtkNnrnJ
-	 9Fet7pBlLuD3Dv2kBKCeADiQRdAyfkufNDiTYtNRMgZr0t1rHLTCC8MbLJ/QRPHlQEht8
-	 KgBfM89QQH52Qf9kZHznNpHp6qD3eViVwogr1shVcnpUAP+2yfTK40Atnz5XvFjb96Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j09Q94kO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E75606A31A;
-	Sat, 12 Dec 2026 19:36:38 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j09Q94kO
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797104197;
-	b=b7bnMrFtsir8zrzN70Fm/HzulS197IT4qzv1u9PMKspf9VFWVGYTbgs8FCrXGYw+lVlk
-	 A+xKN6N8rnb2A8TfaW67uFx5ew2p7tQ6Ui8hT7ypEkz2ckynFpYZaAbyFS65t4xVMtyjs
-	 Ac9NMP22YhcfmQtvtimlqU480tiDUvf9YcMS4Yt3ZQ3OaBWnbxwVGSwAVo11LjzMvxQXQ
-	 DD9lMQGwv1eTn/n/Ruv/OMiYxjuX8kX+d2t23RNOThNCe13OatIbsbJBBHqB3U1uITjRc
-	 /YHtG7CC8L/m7EMmni2hngw+UjDPtUNBp+dTqXU3DBBitOL9XFw2aXl90fmQw+UEgGA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797104197;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KhAW/mC+mITO73ZOz76FPlwI5cKyGfvt06mv9pMHgcI=;
-	b=Z1jdBc7ZcpvobXedichJtuxGU44/Up+GPAJlyCYQA5+i/W2U+lvGSPrQXeftt4qlj99R
-	 8hNI30wqf80cwHuyzDlhej/cAZVUdI8+w7FR6lqy2IfV4nH7zS230Kpg8A+kCV41mty0V
-	 TWxg0KYMsRAuhYV0TAqK/WRWdzHMdQaiQcc18UJFGRSK0DSLkOWph0vTZXDpaPmgqkp+l
-	 1Rf2FvUOBzdoAkSdTD1kJGckpdG45ZfHDrx5V4uRUz7jeGGUBqxb3GqFvkY7CdwEYHuWV
-	 jHKtA/Atu34Redl0DJ8b4hCLrUA5Ioz7ZPiDqbCn+1s8quLJFaNejXALwrc1QNNNyVw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.80
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797104386;
+	b=2Ls/CKqfYEDG9CX8VxoEGvxT1870bIZGC7z1hqpyr1XTdidy4o6wPJk1MLIK8zokx2E7
+	 YZkaNsr+sBgrOgWYJ9O2SnQpYeAjKse8SQlVkuck+BZpv5fsWgbWOIltVV3KL8g8fYZQP
+	 o99eeKlNKdd4EAkLfaqHHj/xdNqKzbeHSNLzPd0d+EFpzGdBFBFoae6KK/ZFX+c8+mlyr
+	 QnNs7s9ALt8VevNwmLTv0hndr0aRosbRx+4tXvTlxFFaYc+DRbdL/fwajG7nmFp7rlUqT
+	 rOS9w0gCep00LnY7GD9dvI9QV3gPzJQtIdmiJRJCYVMufin3nCQlJ4XGIoU3XXZw6Zw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797104386;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
+	 In-Reply-To;
+	bh=3NKwV8/y8v8uMzqAhrMArPePSMC8MIlKBYXU7G+1/zo=;
+	b=VSMqSMDYRCKVZlBySfkUjd7iIVreFkZom0ivLFZrgN8CT6iisUzc7zaHb1YJTfkNsEA7
+	 WJekCVjRkkOaJd/TbR0u3DDeaTMEXuZ96QFbTqivvPl6E988AQVyloyN8NGXSzQVXQ+Y9
+	 XLzepTFAiMaLDh45VNt5OTpFB649/Xcgd94ySUN7Mc2sxqxZpHHeRg2tsVDqNp+9zvoSv
+	 9iQCeM1fiHzPR4w6vo52AMxdj0PEOKq1l8cWWv0+s3ZP1UjlhLF7yUzNXTqOWqRnvg0Jn
+	 PNtigddtsfseVxEGJKqDv2d+llOH84z1+e4GmR+PXLW6qlkZNAVvMV0iiPV/6fchHRg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cknow-tech.com;
+	spf=pass smtp.mailfrom=cknow-tech.com;
+	dkim=pass header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=VMQdhqoX;
+	arc=none smtp.remote-ip=91.218.175.80
+Received: from mta0.migadu.com (out-80.mta0.migadu.com [91.218.175.80])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 648811F00936;
-	Sat, 12 Dec 2026 19:36:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797104197;
-	bh=KhAW/mC+mITO73ZOz76FPlwI5cKyGfvt06mv9pMHgcI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=j09Q94kOdiBhmpADRaI3G7qbo/iun5/qiQxZDp/b9nWPEvtBCedQmHmkoqPV5+jGg
-	 89UAdfwLFc48G4zP5nQKiOHCyIt5I56mnDG1VKn4uIUan3VWAr4ACxaZTlwO40OxC3
-	 LHjetnD4U4WClmMRdvG2kRb4UGesRx6KmftZYLfV/Cszz6lOiPf7mCosWpYFnTrkgS
-	 4tcnxpUpWh/Qpo3xWPioC8n26FdJ+R9O+K/L9JJ55P8YybMOpX973N4CinDOtnxm+d
-	 qRxjp3n+9drfLE7slh8tWXEwccPUkR7ddh5zbhm9H/dI0UE7vyu5N6MzQfMMeM7UC9
-	 acGSuog3Hy2Kg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CF96E53036;
-	Sat, 12 Dec 2026 19:36:36 +0000 (UTC)
-From: Etienne Tomiak via B4 Relay <devnull+etienne.tomiak.etk-conseil.fr@kernel.org>
-Date: Sat, 12 Dec 2026 19:36:37 +0000
-Subject: [PATCH v2] of: address: Use pr_debug() for bad cell counts in
- address translation
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D11FB606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 19:39:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D11FB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cknow-tech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cknow-tech.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=VMQdhqoX
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Vlaq2CMZ9kawSH7KWXcqCkJic5jnmm2t5BmI5opoYs4=;
+ c=simple/simple; d=cknow-tech.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797104382; v=1; x=1797709182;
+ b=VMQdhqoXKTm+NP3wiVtAitNCoywH+JzjT5xf7B2JbWVAUbKFqofL6vnuVQdzj018Xu0gSsNf
+ NVnxUWiiCneHs9OZo5fQ8DiM3H3Hu9ATmj0jc7XYy5cpRjz2vprbx3Mhu3i5NStxAXEBqnkIuRJ
+ bOz+9hbo+HAT/FCPyqaTDpFVULINjfRRilNMx7CwJ+ZW5cL+DaqyaqqZU/QoQ3wwVMeuQ68PMvs
+ pN6kx1FmQkidF68Ao51UZfxlUy2JavvS6sLhXpoh+BKpWHpbDoN5xYO7wMh1zJBzCvXQ3P48rdT
+ YLCgnyIZOzg2EUnZsF/ApDOqEQBvjEQhfp62YXUAyQi1Q==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3e67b8941289efdc;
+	Sat, 12 Dec 2026 19:39:42 +0000
+X-Mizu-Trace-ID: 3e67b8941289efdc
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,127 +57,93 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-of-address-size-cells-0-v2-1-2aea4f96976a@etk-conseil.fr>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNyw6CMBBFf4V07Zi28pKV/2FY0HYqo4SaDhKV8
- O8CunV5knvPmQRjJGRRJZOIOBJT6BfQu0TYtukvCOQWFlrqXGl5hOChcS4iMzC9ESx2HYMEowt
- VutShdwexvO8RPT0387n+Mj/MFe2w6tZFSzyE+NrSo1p3v4qSfyujAgW6zE2ms8KZVJ5wuIENP
- SN1ex9FPc/zB2HZYz7VAAAA
-X-Change-ID: 20261209-of-address-size-cells-0-b2718d4defd3
-To: Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
- Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Etienne Tomiak <etienne.tomiak@etk-conseil.fr>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797104196; l=4326;
- i=etienne.tomiak@etk-conseil.fr; s=20261209; h=from:subject:message-id;
- bh=ojCkfXHpFAnXJHKm5PirV7OeyqzMXlg7f2oWUnmz4m4=;
- b=s57LCpVlhj3ESj+kDmEI0vCHEvSVL1MRMjMXGPm1Vf/EGCAshw+L18EuHPuMWWT003QSKxmtO
- T8tLzdJYlefC2zt8M1wsYUDE0NoiV3dOGuhPK+vDij+I/qTDq3arNZ+
-X-Developer-Key: i=etienne.tomiak@etk-conseil.fr; a=ed25519;
- pk=vYV2VVS7RQ0y0K/HmcwUJEhXKIHmz0OzsB1AAMifFmk=
-X-Endpoint-Received: by B4 Relay for etienne.tomiak@etk-conseil.fr/20261209
- with auth_id=1812
-X-Original-From: Etienne Tomiak <etienne.tomiak@etk-conseil.fr>
-Reply-To: etienne.tomiak@etk-conseil.fr
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 12 Dec 2026 20:39:41 +0100
+Message-Id: <DNJ0C3RQWO8T.2U4KCRNB9VKHB@cknow-tech.com>
+Cc: "Sasha Levin" <sashal@kernel.org>, <linux-rockchip@lists.infradead.org>,
+ <stable@vger.kernel.org>, <regressions@lists.linux.dev>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [REGRESSION] mfd: rk8xx: Pinebook Pro (RK3399/RK808) fails to
+ power off completely since v7.3.6
+From: "Diederik de Haas" <diederik@cknow-tech.com>
+To: "Diederik de Haas" <diederik@cknow-tech.com>, "Sally A.haj"
+ <sallysocial-int@yahoo.com>, "Eric Anderson" <ejona86@gmail.com>, "Lee
+ Jones" <lee@kernel.org>, "Heiko Stuebner" <heiko@sntech.de>
+X-Mailer: aerc 0.22.1-1-g4d019fac5ade
+References: <065715c1d0a40709680e50b84bb62803a34da4fb.camel.ref@yahoo.com>
+ <065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com>
+ <DNITPDG39IUP.197T1I5NR2I4Z@cknow-tech.com>
+ <DNIX5J7TLMLW.26H2DY7MLVKW7@cknow-tech.com>
+In-Reply-To: <DNIX5J7TLMLW.26H2DY7MLVKW7@cknow-tech.com>
 
-From: Etienne Tomiak <etienne.tomiak@etk-conseil.fr>
+On Sat Dec 12, 2026 at 6:10 PM CET, Diederik de Haas wrote:
+> On Sat Dec 12, 2026 at 3:27 PM CET, Diederik de Haas wrote:
+>> On Fri Dec 11, 2026 at 7:21 AM CET, Sally A.haj wrote:
+>>> After upgrading from Linux 7.3.5 to 7.3.6 on a Pine64 Pinebook Pro
+>>> (RK3399 + RK808 PMIC), `poweroff` no longer powers the hardware off
+>>> completely.
+>>>
+>>> Symptoms:
+>>> - Userspace shutdown (systemd) completes cleanly in ~4 seconds and the
+>>>   display turns off.
+>>> - However, the board remains partially powered: faint electrical/coil
+>>>   noise is audible from the underside of the laptop, and leaving the
+>>>   laptop powered off for 2-3 days drains the battery to 0% (observed
+>>>   twice: 33% -> 0% over 72h, and 22% -> 0% over 64h).
+>>> - Booting back into 7.3.5 and running `poweroff` powers the laptop off
+>>>   completely (completely silent).
+>>>
+>>> Hardware & environment:
+>>> - Device: Pine64 Pinebook Pro (rk3399-pinebook-pro.dtb)
+>>> - PMIC: Rockchip RK808 on i2c0 (i2c@ff3c0000/pmic@1b, system-power-
+>>> controller)
+>>> - Storage: NVMe SSD (BIWIN CE430T5D100-512G on RK3399 PCIe)
+>>> - Boot: UEFI + GRUB (Debian forky/sid arm64)
+>>> - Last known good: 7.3.5 (Debian linux-image-7.3.5+deb14-arm64 7.3.5-1)
+>>> - First known bad: 7.3.6 (Debian linux-image-7.3.6+deb14-arm64 7.3.6-1)
+>>>
+>>> Suspected commit:
+>>> Between 7.3.5 and 7.3.6, the only rk8xx / rk3399 poweroff change is:
+>>>   128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic
+>>> phase")
+>>>   (backported to 7.3.6 as 725b4ba6e592)
+>>>
+>>> In 7.3.5, rk808_power_off() was registered in
+>>> SYS_OFF_MODE_POWER_OFF_PREPARE (before syscore_shutdown() and
+>>> local_irq_disable()), and cut power cleanly on this RK3399/RK808 board.
+>>> In 7.3.6, registering it in SYS_OFF_MODE_POWER_OFF (atomic phase, using
+>>> i2c-rk3x polling after syscore_shutdown() / local_irq_disable()) fails
+>>> to power off the RK808 rails on Pinebook Pro.
+>>>
+>>> #regzbot introduced: 128115b520c6b61afbffd01809cfc3e8cbb78516
+>>>
+>>> Happy to test patches or collect additional debug output (e.g. console
+>>> logs with `quiet` removed) if helpful.
+>>
+>> On my NanoPi-R5S (RK3568), poweroff does not actually power off my board
+>> with 7.4-rc1 (it actually uses more power then idle :-O)
+>> On a 7.4-rc1 kernel with 128115b520c6 reverted, poweroff does power off
+>> my board again. So that seems to confirm 128115b520c6 as the 'offending'
+>> commit.
+>
+> Just did another test with 128115b520c6 restored and with this patch appl=
+ied:
+> https://lore.kernel.org/linux-i2c/20261127-rk3x-atomic-transfer-fix-v1-1-=
+076c94c07241@collabora.com/
+>
+> That made poweroff succeed too.
 
-Devices created by of_platform_populate() below a node that sits on a
-bus with #size-cells = <0> have "reg" values local to that node: the
-functions of an MFD on I2C, SPI or SPMI that describe register windows,
-or MTD partitions below a NAND chip select. of_device_alloc() (through
-of_address_count()) and of_device_make_bus_id() still try to translate
-them to CPU addresses. The translation fails as expected, but the walk
-up the tree reaches the #size-cells = <0> level and logs an error. For
-example, on the ASUS GT-AC5300 (bcm4908-asus-gt-ac5300.dts):
+I did similar tests on my NanoPC-T6 Plus (RK3588) and with either commit
+128115b520c6 reverted or the above mentioned patch applied on top of 7.4-rc=
+1,
+my NanoPC-T6 Plus powers off properly again, which in turn means the 'power=
+'
+button at the side works again to power it back on.=20
 
-  OF: Bad cell count for /bus@ff800000/nand-controller@1800/nand@0/partitions
+Cheers,
+  Diederik
 
-This is printed twice for each device created from a
-"brcm,bcm4908-firmware" partition, and once more when the NVMEM layout
-device of partition@0 is named with of_device_make_bus_id(). Out of
-tree, the Apple iPad mini 2 prints it nine times at boot for the
-children of its Dialog D2089 PMIC, an I2C device.
-
-The DT is valid. As the comment above __of_translate_address() says,
-crossing a level with #size-cells = 0 means that the address cannot be
-translated. When the node itself sits on such a bus, this is already
-logged at debug level since commit d9c6866be8a1 ("of: kill off
-of_can_translate_address"). Only the check in the upward walk still
-uses pr_err().
-
-Use pr_debug() there too. A bus with a non-zero #size-cells can also
-be non-translatable, so do not single out #size-cells = <0>. The
-translation still returns OF_BAD_ADDR, so device names and resources
-do not change.
-
-Link: https://lore.kernel.org/all/f4d9a3e1-bb7f-353f-44e1-501fd7985b37@gmail.com/
-Suggested-by: Rob Herring <robh@kernel.org>
-Signed-off-by: Etienne Tomiak <etienne.tomiak@etk-conseil.fr>
----
-Testing, on top of robh/for-next:
-- A local OF unittest case (not part of this patch) populates two
-  children of a node on a #size-cells = <0> bus, on QEMU arm64 virt.
-  Without this patch the boot log has 4 "OF: Bad cell count" errors,
-  with v2 none. The device names and resource counts are the same, and
-  the unittest results are the same (438 passed, 0 failed).
-- drivers/of/ builds with W=1 for arm64 and x86_64 without new warnings.
-- The BCM4908 numbers above come from the code and the compiled DTB.
-  They are not tested on hardware.
-
-v1 was also tested on an Apple iPad mini 2, with the OrchardLinux
-kernel (7.3-rc1 based, out of tree), booted from RAM. v2 takes the same
-path for these nodes; it was not run again on that device:
-- The 9 "OF: Bad cell count for .../pmic@3c" errors are gone, and
-  the boot log has no other message at error level or above.
-- The same 11 platform devices are created below the PMIC, with the
-  same names and drivers. Lockdep reports nothing.
-- With dyndbg="file drivers/of/address.c +p", the 9 messages are
-  back at debug level, while translating the 4 child nodes.
-
-The analysis, this patch and its changelog were prepared with the help
-of AI coding assistants: OpenAI Codex (gpt-6.2) for the first analysis,
-and Claude Code (claude-opus-5-5) for this patch, the test case and the
-changelog.
----
-Changes in v2:
-- Use pr_debug() for every bad cell count in the upward walk, not only
-  for #size-cells = <0> (Rob Herring).
-- Reword the commit message accordingly.
-- Link to v1: https://patch.msgid.link/20261210-of-address-size-cells-0-v1-1-286b5257db40@etk-conseil.fr
-
-To: Rob Herring <robh@kernel.org>
-To: Saravana Kannan <saravanak@kernel.org>
-To: Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
----
- drivers/of/address.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/of/address.c b/drivers/of/address.c
-index 499d37cea..f6aceaea4 100644
---- a/drivers/of/address.c
-+++ b/drivers/of/address.c
-@@ -560,7 +560,7 @@ static u64 __of_translate_address(struct device_node *node,
- 			return OF_BAD_ADDR;
- 		pbus->count_cells(dev, &pna, &pns);
- 		if (!OF_CHECK_COUNTS(pna, pns)) {
--			pr_err("Bad cell count for %pOF\n", dev);
-+			pr_debug("Bad cell count for %pOF\n", dev);
- 			return OF_BAD_ADDR;
- 		}
- 
-
----
-base-commit: 630003ff92cf170953cbdfa40408eb9b5f24363c
-change-id: 20261209-of-address-size-cells-0-b2718d4defd3
-
-Best regards,
---  
-Etienne Tomiak <etienne.tomiak@etk-conseil.fr>
-
+>> In case it matters: I'm NOT using (U)EFI on this board.
 
