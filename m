@@ -1,98 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065762;
-	b=02KVimBBnu0l7t29GnJwri6LxOE9GEj42OesUh+Y+3F3Opwg5+r/85+5j/BlpaS1FL/8
-	 5SusYO9DpdWvkYeUIXWQQY1Hj+TthYYFZr4lEdZ5lJpJXbJBhFcz9qsJ3vmnhH0jm4Tgq
-	 HeUPnv5C5VL8bqAPq8UO8c3o6itsAaI6f8Jp+HAyWDPNlS7FKgZGi6qgtRhLPMpeWmd0q
-	 HyCijXbhPT6dLHElMmT/LKflmdWVcXTjshbMgQb+GSRiws4oNgcJtSOze3npvKdncPt1Z
-	 3M0ct44gv0HoMAJE029qBjyuA8ETKn+0vCmlMg8Gz+093YC3AS+MV4B4Jcp3rYmoytA==
+	t=1797065768;
+	b=tIU2gWaXdhXw1vUF9ngRpJA2lfzSzI6GC3EMmtYeltknjdOrYDqKMo053zju4cijVgZc
+	 5vuaxRu+4YWzrsJ5bRY3ARdLUYnm6bwqek89qAOtxbYaJ8SzDg0vbldejYY1JeluxCjnt
+	 zLz0sR2jYtFJE+Xlqiz8b54/de/uIAo6m714FCzNsa3BW7hkyXlWy21Vha/EJiZEFydPa
+	 gRzYUjyVhFNpSioHGgIo+fH+vgp9xEHolXdAFDhAcY009Lff87ZejOk7Hx0s7DprDjRT0
+	 6ff7hPFoWCDX3DGD6tozyAlf0lBSkvEb+mkv0W6JNtTfAvhHUwKp6GFltnWCSyUefVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065768;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
 	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=1gpg9FPUlWj4+g1hdr1PplXBa2msZ4xiIFBAEBNHJxg=;
-	b=xpuzoTDqCqaDHbFQCTarVtrNH0vvynL9/kD7VVnMy7vBkt0zP3/+DZW0TDYHCWwsb7ho
-	 a2K3Cbs+9j6sVYms15c5cabkusgXXJpWdb0YkstRDor7OIh58BRd3vcBnfOhq0KTwP+tz
-	 yELlBj+vplqp8Mtwrttpf9qwKknjeNAVwaMegBTgxzxGqNR+N1sSHZTjrlNOH6ci7H6v5
-	 JCyZcVx29EpwRTKs1rFpMhOxfzeo2YF3plHcl7dZtyNE1BeOk8fZzw1K2/aMzgATkosac
-	 igpFZ82GBdS/rDIy2J9WBEXsvFNOhFGrRx/wd37/a1sg4LdC/UZLtqx5CIg0cP3raeQ==
+	bh=rRBFp7YaWa7d8Mqzz+KbWiWrHr2fdHmDC9YKOpqxAqM=;
+	b=LqWsvxq1T00tznXPordeHJIpbItof9Boq+gRFGfbslOb9jCWi4rR9wOK6Zr+rIBsXdXs
+	 IHSfun9sMv4tFS/YoSpz6EA4DUVsZYN3O6pWewtaW4eLFL5JM+46kLwRIEEP6PfpP5hHo
+	 K+tro0wDiQtT+95S3+D/w96x717bL5sxKil7hbW7KV5NIqmY4jlipOhe373ukhLmjx37E
+	 XfQHMMyhKWmXqRJHkod6huWi+SVeNthuAolVz/hHoeAvlw1ZG8hAM9koApIC9ZRdOxB/5
+	 Szr8VNzQ5KjwBr4MCsUk2g/ey5duzRrlsrI0ofsrMTNgN9DVFkPrXZWv5/so6Q2fnCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=ZuFUL347;
-	arc=none smtp.remote-ip=209.85.216.100
-Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=NaAUKyW3;
+	arc=none smtp.remote-ip=209.85.216.99
+Received: from mail-pj1-f99.google.com (mail-pj1-f99.google.com [209.85.216.99])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14BC7606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 08:56:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14BC7606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25CEB606A325
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 08:56:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25CEB606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=ZuFUL347
-Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so854290a91.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 00:56:00 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=NaAUKyW3
+Received: by mail-pj1-f99.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so1151190a91.1
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 00:56:07 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797065760; x=1797670560;
+        d=1e100.net; s=20260707; t=1797065767; x=1797670567;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1gpg9FPUlWj4+g1hdr1PplXBa2msZ4xiIFBAEBNHJxg=;
-        b=v0Jg6orK6wKiPyC33hTVlvJNquJteTIEmz6brCvfGI8z3dFPifG/F+W1U7c7NQzYJ7
-         uhenSvhQ1BQnN6T+uOe/DnI/cxZxFcOMsaIVTBKng1uRjuVdI8TTzWmbj8TXfVkMgPm9
-         EClWPmUP8yO7R0ZTijAOE3sUqMAqqCOEQ7hthLc1ti4Wh5TB4V97oOXyA++teLfSpJEQ
-         PpnOb9y7pHZGgSKPUpCkpPnK3zpSL4nYXWQ4Dx6x60Z0jkRSfJ8rvJzMO4YoXdTuePqh
-         upvgkvo3hmG4RTX2uRE5EGLfBqqdU2QkyaMR7u5NrG3BTK3TgGlbF8imOnxtLDYWGR5b
-         BJkw==
-X-Forwarded-Encrypted: i=1; AL+hErEDptvFsW0Ao3+7NeXTM5dtIEx7hYTufmCX8txp0cStQ+VOpRvE48XQ9keWrWXAGnTHixGJRtS85b+en1Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFCDo61wXe+c/Z9FMtFHYuGAsdtV1fauvhFfUj2IIz6ZF7NLMU3
-	d/AjuirQGGJk+RTR797tCSGWa8TVkuAYE5RPvnnXModYsuDyN71w2luJwZQs7oXxKsjUL7Sofyv
-	oD4CGk47M3DGhInLDZeuKog43FspZv9I8sQyO12XvicGBnU+1S5/Ff07+xX7wZyYK4tGbrHR6/B
-	9MtHx//wr3vI0kRMptV1gh2msn+4P5ZnsdB8Jo6KMUIJyfezpXFYTXNwVQL/zOlvXleixhDHwxC
-	lArb7HI1SEzswEFrQ==
-X-Gm-Gg: AZFdTZfU9YmJ8Mvi0SthoneI4E3rIEREQjqVvBDWft8nNMrf9VIIJz2VEHJ58Ww0dPV
-	LXXEOoww5nCDhCWtwigrGv5sJicT4Uq3eRkpSFmCSUj4Ogmz2H9v3i09nTZdnfCVtKMOudHE8Pm
-	0VbIN/Xca8y9dYQKGYmLe3slCLkjQ/R8QKRvdjVRFLuP3jpnFnJzST/0g+hv0JAh5Xjt2OheUH7
-	elcR8SQiRxDIhpr6HJhRsKo3s6fqgM4W3jABCUxVKrPKA2228TyCBi0hhYx6YzA/EBgXM2R6Q4L
-	tJT6Lfk0zAkYYVrysVO0dQDk+5l9DDtW53BO+x2Lj79Zj+IOK4YpOoJYJtS7sLLMTtFUKufObus
-	p7ZJRoOgny03Im1hmQoeKqNGZQXp4fSlv1Yy/+KigQ9MFbkJP5wTlZMC1zWAFyDewSKd2nJKrKr
-	dBL3N3r/uheb6x+mVuyfYppOroZXbgsI7JbA==
-X-Received: by 2002:a17:90b:384e:b0:3b5:35eb:5ea4 with SMTP id 98e67ed59e1d1-3b8ea025ba0mr190751a91.55.1797065760284;
-        Sat, 12 Dec 2026 00:56:00 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8bf38498bsm2162131a91.5.2026.12.12.00.55.59
+        bh=rRBFp7YaWa7d8Mqzz+KbWiWrHr2fdHmDC9YKOpqxAqM=;
+        b=e+X/n6P2MmIdOgVWE5eGL1K60nlnEImII9/+scxRyFvEC1Q13M0DAwniuXOunJITPA
+         ZtnWTdU8PY5w97vyCUXE3w7Pkrbkf5R44JQ9QIzuqpQIlq50XcWUQ4tHf7uboyemMrLu
+         RnvHskgFnX2vRiEksiN85fEwiNtWc12h1bmHKLhoLbuNa9hioRTF56wssgVu8LZFFYP5
+         pgKLN4GY1uVOM7b5lEx3MwfDjc2c08azuFqoCSDXmeilgKDQXACrM4wEEU5Oln+B7Y++
+         2OoXx8f6tLIZDrnPUqCR3JJG41LFdyKEWMXsWu+MJN7uvvNJHDfXkDkF2d9JwUMAovP8
+         ut2A==
+X-Forwarded-Encrypted: i=1; AL+hErFiXuyoQ3u5WPGyHvyXCPxnA9j18CgJIFZ8XQ5SrQqghUq07PXbse5CqPykpvcVJngf7v4ehqvr5WSFNGI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKKpICfBFmQwk6o22F4egiA1DG0W/OHXGK/wk+A5UyczcO/+hf
+	rpa64wzi7nmGyo2T8R4h4y+J3uDMBHia5yO0wvhof5vrrHLYvw1NRg/rtEVICCEtkMIcg1qpf4b
+	/CEKnWAIY9BCIgxnC1UYkmWTLDbANuaC54jOlqRjSt1ttEYPiIz3hxNVy886CEgYFfqamJMzQn4
+	hf4x7eu5YaOpwN3wkb47jkrZO40A6H+M8Z3yk+7T0dbFZ+NWjT9Lcas6/w18O7TY/Vs0utUbL20
+	uMTXObcM4nDZXII/A==
+X-Gm-Gg: AZFdTZcsm/YcsNkcpkAAbYaUQOCcb1UaoBBOCUecD9QCtlp7UPgLtqJRFB7IAiGAVeU
+	OT003BL5XbOVY3ZdL7JCEaQlUAbE9K1/hme8pDCbAjvrxOlpIrl+U8Q18MWjTFul2XEDFjTfAZ9
+	XgK60wStxwFayzy+BYzZJ+4aakzjwOd8H6DGbLDrWe03D2INJlP7Oi5LrACARQ4nI9Is/ulpUO3
+	cy7B7mpJbQphiVIQpsXduB5TZ5wSlpGZ8e1Pm/zoHYiVJKcMi4j0S5D8NefWMqQTKqBezpkxC7U
+	7hrD7sbVwXE4NiXcIri0LnvrPuO4gn0fKrbdMp763sjM/PmJiBOmLjGHihBIHSNbqVUZ8kjtHAy
+	D1S2NrFtd8iprY7K35yfvc6MgCiGM/I5OHQ5DmJL+gHpBWCcoKSktDbNGlA==
+X-Received: by 2002:a17:90b:54cc:b0:3b4:1c0c:6863 with SMTP id 98e67ed59e1d1-3b8e9b93902mr244565a91.0.1797065766517;
+        Sat, 12 Dec 2026 00:56:06 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com ([144.49.247.127])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8bf2c7106sm2249129a91.2.2026.12.12.00.56.05
         for <linux-kernel@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sat, 12 Dec 2026 00:56:00 -0800 (PST)
+        Sat, 12 Dec 2026 00:56:06 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-384c78aa0dbso2427834eec.0
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 00:55:59 -0800 (PST)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-389f9f0bdaaso1023791eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 00:56:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797065758; x=1797670558; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1797065764; x=1797670564; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1gpg9FPUlWj4+g1hdr1PplXBa2msZ4xiIFBAEBNHJxg=;
-        b=ZuFUL347iURARFw4ysUzlj0JsxXCQT+Cs6VqO9Slx0R/JjjHKDxVmdl7TQhhU2wbR0
-         GMaj7JtnEWUGhwm3BkIZD0gOlCWtrjOYBcaMueS8IiLzwyzNlFX/nY991fRax1e4QEUo
-         Eirh52bg9WTkHSQu7csAdrT6fyGs/Jzi5hQko=
-X-Forwarded-Encrypted: i=1; AL+hErGFBPFRG7pHtqNH9u4lgt/5f/R9hdWphuVx2lqNyW+6ZDHHN+9DnGei6oqCfOMP5WJ8m3KzGCraBpCPXhc=@vger.kernel.org
-X-Received: by 2002:a05:7300:80ce:b0:389:d38e:935 with SMTP id 5a478bee46e88-389fc964ccemr319317eec.29.1797065757806;
-        Sat, 12 Dec 2026 00:55:57 -0800 (PST)
-X-Received: by 2002:a05:7300:80ce:b0:389:d38e:935 with SMTP id 5a478bee46e88-389fc964ccemr319289eec.29.1797065756901;
-        Sat, 12 Dec 2026 00:55:56 -0800 (PST)
+        bh=rRBFp7YaWa7d8Mqzz+KbWiWrHr2fdHmDC9YKOpqxAqM=;
+        b=NaAUKyW3NFX4yGAKpqaZnm/4/ejJJCNbZ/N2pG0I/AKGRUWaqJP75m6orAkdVI5B3e
+         XZPhVsQDKO+N818kq2qycLXAEPrMaVRJfxufQSg1Vrh66Q4omNPfD8X+sGrkLDomjamu
+         D4ss2r7IAHI40uq+MTLpDBI0RQTWxLsFNVzTs=
+X-Forwarded-Encrypted: i=1; AL+hErEQPI/lMtft1Hv+BgweGJbJRCdtkf6tPiIWCQHa6dY70fdAVIw1dnc5ZnfXyM3COSDpMXJtOAs5RMIntTM=@vger.kernel.org
+X-Received: by 2002:a05:7300:7496:b0:387:6059:8c31 with SMTP id 5a478bee46e88-389fc941d63mr415909eec.21.1797065763162;
+        Sat, 12 Dec 2026 00:56:03 -0800 (PST)
+X-Received: by 2002:a05:7300:7496:b0:387:6059:8c31 with SMTP id 5a478bee46e88-389fc941d63mr415861eec.21.1797065762125;
+        Sat, 12 Dec 2026 00:56:02 -0800 (PST)
 Received: from H5-S1 ([192.19.203.250])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770a967sm5557193eec.26.2026.12.12.00.55.52
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770a967sm5557193eec.26.2026.12.12.00.55.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 00:55:56 -0800 (PST)
+        Sat, 12 Dec 2026 00:56:01 -0800 (PST)
 From: Vikas Gupta <vikas.gupta@broadcom.com>
 To: davem@davemloft.net,
 	edumazet@google.com,
@@ -109,9 +108,9 @@ Cc: netdev@vger.kernel.org,
 	dharmender.garg@broadcom.com,
 	ajit.khaparde@broadcom.com,
 	Vikas Gupta <vikas.gupta@broadcom.com>
-Subject: [PATCH net-next 1/5] bnge: rename bnge_napi to bnge_nq_info and bnapi to bnq
-Date: Sat, 12 Dec 2026 14:25:33 +0530
-Message-ID: <20261212085541.500764-2-vikas.gupta@broadcom.com>
+Subject: [PATCH net-next 2/5] bnge: remove resource reservation from open
+Date: Sat, 12 Dec 2026 14:25:34 +0530
+Message-ID: <20261212085541.500764-3-vikas.gupta@broadcom.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20261212085541.500764-1-vikas.gupta@broadcom.com>
 References: <20261212085541.500764-1-vikas.gupta@broadcom.com>
@@ -127,1420 +126,1500 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-struct bnge_napi holds an NQ together with the rings that it serves.
-NQ0 keeps its instance while the interface is down and no NAPI polls
-it, so the name describes the structure wrongly.
+An open currently asks firmware to reserve rings for the active
+configuration. Reserve one pool at probe instead and carve the default
+rings from it, so open, close and later ring changes need no firmware
+reservation.
 
-Rename the structure to struct bnge_nq_info, the bnapi variables,
-fields and labels to bnq, and the bnapi array in struct bnge_net to
-bnq_array. Rename the helpers for its tx_ring[] array to match:
-bnge_for_each_nq_tx(), BNGE_MAX_TXR_PER_NQ and tx_nq_idx.
-Only names change. There is no functional change.
+Reserve the NQ ceiling first, then allocate PCI MSI-X vectors, size the
+full reservation from the vectors PCI actually granted and read back the
+firmware grant. Probe fails if the grant is below L2's minimum: one
+channel with its RX, AGG and completion rings, one statistics context,
+two VNICs and 16 RSS contexts. The default rings are bounded by what the
+pool supports and committed before the netdev is exposed.
+
+Reserve the function's maximum rings, VNICs and RSS contexts and every
+MSI-X vector PCI grants, so that open, close and later ring changes
+are served from the pool without another firmware reservation.
+
+The default and the NTUPLE VNIC each need a full set of RSS contexts.
+The VNICs and RSS contexts for NTUPLE, aRFS and user RSS contexts come
+from the same pool: a new RSS context is checked against it and nothing
+is reserved from firmware at that time. A kdump kernel also takes the
+whole table.
+
+Always reserve the AGG ring with each RX ring so that enabling LRO,
+GRO-HW or jumbo frames later is satisfied from the pool.
+
+Remove the open-time reservation as part of the switch so it cannot
+resize the grant that backs the pool. Drop ring-group limits from
+this accounting since firmware does not reserve ring groups.
+
+Hold RoCE's TX ring, CQ and statistics contexts back from the pool and
+return them if the auxiliary device cannot be added. RoCE needs three
+NQs; they stay in the pool and are held back from Ethernet. Lay the
+vectors out so neither side moves the other's IRQs: NQ0 in slot 0,
+RoCE upward from slot 1 (three at probe, up to BNGE_MAX_ROCE_MSIX when
+it registers) and the Ethernet data NQs downward from the top.
+
+XDP is not usable yet. Reserve its resources now so that the pool never
+has to be resized when it arrives. XDP takes two TX rings and two CQs
+per RX channel. Its NAPI cannot also serve the channel's regular TX
+rings, so a channel with XDP needs a second NQ and XDP halves the
+channels that the NQs can hold. Keep L2's minimum first, then reserve
+RoCE's share when its rings and NQs fit. XDP attachment and pool
+verification will be handled in a subsequent patch series.
+
+The probe minimum does not include XDP, so a grant that supports
+plain L2 still loads.
 
 Signed-off-by: Vikas Gupta <vikas.gupta@broadcom.com>
 Reviewed-by: Dharmender Garg <dharmender.garg@broadcom.com>
 ---
- .../net/ethernet/broadcom/bnge/bnge_ethtool.c |   6 +-
- .../ethernet/broadcom/bnge/bnge_hwrm_lib.c    |  14 +-
- .../net/ethernet/broadcom/bnge/bnge_netdev.c  | 285 +++++++++---------
- .../net/ethernet/broadcom/bnge/bnge_netdev.h  |  30 +-
- .../net/ethernet/broadcom/bnge/bnge_rmem.c    |   6 +-
- .../net/ethernet/broadcom/bnge/bnge_txrx.c    | 118 ++++----
- .../net/ethernet/broadcom/bnge/bnge_txrx.h    |   2 +-
- 7 files changed, 238 insertions(+), 223 deletions(-)
+ drivers/net/ethernet/broadcom/bnge/bnge.h     |  22 +-
+ .../net/ethernet/broadcom/bnge/bnge_auxr.c    |  21 +-
+ .../net/ethernet/broadcom/bnge/bnge_auxr.h    |   2 +-
+ .../net/ethernet/broadcom/bnge/bnge_core.c    |  46 +-
+ .../ethernet/broadcom/bnge/bnge_hwrm_lib.c    |  31 +-
+ .../net/ethernet/broadcom/bnge/bnge_netdev.c  |  21 +-
+ .../net/ethernet/broadcom/bnge/bnge_resc.c    | 827 ++++++------------
+ .../net/ethernet/broadcom/bnge/bnge_resc.h    |  32 +-
+ 8 files changed, 369 insertions(+), 633 deletions(-)
 
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c b/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
-index 7b1b1a188013..7729ab3fd50f 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
-@@ -351,19 +351,19 @@ static void bnge_get_ethtool_stats(struct net_device *dev,
- 	u32 tpa_stats;
- 	u32 i, j = 0;
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge.h b/drivers/net/ethernet/broadcom/bnge/bnge.h
+index 5e701e39ffac..5299ec43def7 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge.h
++++ b/drivers/net/ethernet/broadcom/bnge/bnge.h
+@@ -13,6 +13,8 @@
+ #include "bnge_resc.h"
+ #include "bnge_auxr.h"
  
--	if (!bn->bnapi) {
-+	if (!bn->bnq_array) {
- 		j += bnge_get_num_ring_stats(bd);
- 		goto skip_ring_stats;
- 	}
- 
- 	tpa_stats = bnge_get_num_tpa_ring_stats(bd);
- 	for (i = 0; i < bd->nq_nr_rings; i++) {
--		struct bnge_napi *bnapi = bn->bnapi[i];
-+		struct bnge_nq_info *bnq = bn->bnq_array[i];
- 		struct bnge_nq_ring_info *nqr;
- 		u64 *sw_stats;
- 		int k;
- 
--		nqr = &bnapi->nq_ring;
-+		nqr = &bnq->nq_ring;
- 		sw_stats = nqr->stats.sw_stats;
- 
- 		if (is_rx_ring(bd, i)) {
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_hwrm_lib.c b/drivers/net/ethernet/broadcom/bnge/bnge_hwrm_lib.c
-index 4d535fdef2fa..6e253369ade4 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_hwrm_lib.c
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_hwrm_lib.c
-@@ -1377,8 +1377,11 @@ void bnge_hwrm_stat_ctx_free(struct bnge_net *bn)
- 
- 	bnge_hwrm_req_hold(bd, req);
- 	for (i = 0; i < bd->nq_nr_rings; i++) {
--		struct bnge_napi *bnapi = bn->bnapi[i];
--		struct bnge_nq_ring_info *nqr = &bnapi->nq_ring;
-+		struct bnge_nq_ring_info *nqr;
-+		struct bnge_nq_info *bnq;
++struct bpf_prog;
 +
-+		bnq = bn->bnq_array[i];
-+		nqr = &bnq->nq_ring;
+ #define DRV_VER_MAJ	1
+ #define DRV_VER_MIN	15
+ #define DRV_VER_UPD	1
+@@ -154,6 +156,8 @@ struct bnge_dev {
+ 	u64			flags;
  
- 		if (nqr->hw_stats_ctx_id != INVALID_STATS_CTX_ID) {
- 			req->stat_ctx_id = cpu_to_le32(nqr->hw_stats_ctx_id);
-@@ -1406,8 +1409,11 @@ int bnge_hwrm_stat_ctx_alloc(struct bnge_net *bn)
+ 	struct bnge_hw_resc	hw_resc;
++	/* Reserved capacity, independent of the active ring counts. */
++	struct bnge_hw_rings	l2_res_pool;
  
- 	resp = bnge_hwrm_req_hold(bd, req);
- 	for (i = 0; i < bd->nq_nr_rings; i++) {
--		struct bnge_napi *bnapi = bn->bnapi[i];
--		struct bnge_nq_ring_info *nqr = &bnapi->nq_ring;
-+		struct bnge_nq_ring_info *nqr;
-+		struct bnge_nq_info *bnq;
+ 	u16			tso_max_segs;
+ 
+@@ -168,12 +172,15 @@ struct bnge_dev {
+ 	u16			rx_nr_rings;
+ 	u16			tx_nr_rings;
+ 	u16			tx_nr_rings_per_tc;
++	u16			tx_nr_rings_xdp;	/* part of tx_nr_rings */
+ 	/* Number of NQs */
+ 	u16			nq_nr_rings;
+ 
+ 	/* Aux device resources */
+ 	u16			aux_num_msix;
+ 	u16			aux_num_stat_ctxs;
++	/* RoCE's TX/CQ/stat share has been taken out of l2_res_pool. */
++	bool			roce_share_held;
+ 
+ 	u16			max_mtu;
+ #define BNGE_MAX_MTU		9500
+@@ -189,6 +196,9 @@ struct bnge_dev {
+ 	u16			max_tpa_v2;
+ #define BNGE_SUPPORTS_TPA(bd)	((bd)->max_tpa_v2)
+ 
++	/* Attached XDP program; each channel then needs XDP TX rings. */
++	struct bpf_prog __rcu	*xdp_prog;
 +
-+		bnq = bn->bnq_array[i];
-+		nqr = &bnq->nq_ring;
- 
- 		req->stats_dma_addr = cpu_to_le64(nqr->stats.hw_stats_map);
- 
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-index 54ea9aa5b0d3..8548f2e616a3 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-@@ -89,12 +89,15 @@ static void bnge_free_ring_stats(struct bnge_net *bn)
- 	struct bnge_dev *bd = bn->bd;
- 	int i;
- 
--	if (!bn->bnapi)
-+	if (!bn->bnq_array)
- 		return;
- 
- 	for (i = 0; i < bd->nq_nr_rings; i++) {
--		struct bnge_napi *bnapi = bn->bnapi[i];
--		struct bnge_nq_ring_info *nqr = &bnapi->nq_ring;
-+		struct bnge_nq_ring_info *nqr;
-+		struct bnge_nq_info *bnq;
-+
-+		bnq = bn->bnq_array[i];
-+		nqr = &bnq->nq_ring;
- 
- 		bnge_free_stats_mem(bn, &nqr->stats);
- 	}
-@@ -118,7 +121,7 @@ void bnge_copy_hw_masks(u64 *mask_arr, __le64 *hw_mask_arr, int count)
- 
- static void bnge_init_stats(struct bnge_net *bn)
- {
--	struct bnge_napi *bnapi = bn->bnapi[0];
-+	struct bnge_nq_info *bnq = bn->bnq_array[0];
- 	struct bnge_nq_ring_info *nqr;
- 	struct bnge_stats_mem *stats;
- 	struct bnge_dev *bd = bn->bd;
-@@ -127,7 +130,7 @@ static void bnge_init_stats(struct bnge_net *bn)
- 	u64 *rx_masks, *tx_masks;
- 	u8 flags;
- 
--	nqr = &bnapi->nq_ring;
-+	nqr = &bnq->nq_ring;
- 	stats = &nqr->stats;
- 	rc = bnge_hwrm_func_qstat_ext(bd, stats);
- 	if (rc) {
-@@ -210,8 +213,11 @@ static int bnge_alloc_ring_stats(struct bnge_net *bn)
- 	size = bd->hw_ring_stats_size;
- 
- 	for (i = 0; i < bd->nq_nr_rings; i++) {
--		struct bnge_napi *bnapi = bn->bnapi[i];
--		struct bnge_nq_ring_info *nqr = &bnapi->nq_ring;
-+		struct bnge_nq_ring_info *nqr;
-+		struct bnge_nq_info *bnq;
-+
-+		bnq = bn->bnq_array[i];
-+		nqr = &bnq->nq_ring;
- 
- 		nqr->stats.len = size;
- 		rc = bnge_alloc_stats_mem(bn, &nqr->stats, !i);
-@@ -360,15 +366,15 @@ static void bnge_accumulate_all_stats(struct bnge_dev *bd)
- 	int i;
- 
- 	for (i = 0; i < bd->nq_nr_rings; i++) {
--		struct bnge_napi *bnapi = bn->bnapi[i];
-+		struct bnge_nq_info *bnq = bn->bnq_array[i];
- 		struct bnge_nq_ring_info *nqr;
- 		struct bnge_stats_mem *stats;
- 
--		nqr = &bnapi->nq_ring;
-+		nqr = &bnq->nq_ring;
- 		stats = &nqr->stats;
- 
- 		if (!ring0_stats)
--			ring0_stats = &bn->bnapi[0]->nq_ring.stats;
-+			ring0_stats = &bn->bnq_array[0]->nq_ring.stats;
- 
- 		__bnge_accumulate_stats(stats->hw_stats, stats->sw_stats,
- 					ring0_stats->hw_masks,
-@@ -516,18 +522,18 @@ static int bnge_alloc_cp_desc_arr(struct bnge_cp_ring_info *cpr, int n)
- 	return -ENOMEM;
+ 	u8                      num_tc;
+ 	u8			max_tc;
+ 	u8			max_lltc;	/* lossless TCs */
+@@ -281,7 +291,6 @@ static inline void bnge_db_write(struct bnge_dev *bd, struct bnge_db_info *db,
  }
  
--static void bnge_free_nq(struct bnge_net *bn, struct bnge_napi *bnapi)
-+static void bnge_free_nq(struct bnge_net *bn, struct bnge_nq_info *bnq)
- {
--	struct bnge_nq_ring_info *nqr = &bnapi->nq_ring;
-+	struct bnge_nq_ring_info *nqr = &bnq->nq_ring;
+ bool bnge_aux_registered(struct bnge_dev *bd);
+-u16 bnge_aux_get_msix(struct bnge_dev *bd);
  
- 	bnge_free_ring(bn->bd, &nqr->ring_struct.ring_mem);
+ /* irq_tbl index of the i-th aux vector, also used as its ring_idx */
+ static inline int bnge_aux_irq_idx(int i)
+@@ -289,15 +298,6 @@ static inline int bnge_aux_irq_idx(int i)
+ 	return BNGE_FIRST_OPEN_NQ + i;
+ }
+ 
+-/* irq_tbl index of NQ nq_idx. @aux_msix is a single bnge_aux_get_msix()
+- * sample shared by all NQs of one allocation.
+- */
+-static inline int bnge_nq_irq_idx(u16 aux_msix, int nq_idx)
+-{
+-	if (nq_idx < BNGE_FIRST_OPEN_NQ)
+-		return nq_idx;
+-
+-	return aux_msix + nq_idx;
+-}
++int bnge_nq_irq_idx(struct bnge_dev *bd, int nq_idx);
+ 
+ #endif /* _BNGE_H_ */
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_auxr.c b/drivers/net/ethernet/broadcom/bnge/bnge_auxr.c
+index d1cc2e8b6e9b..f7b70389b35d 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_auxr.c
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_auxr.c
+@@ -8,6 +8,7 @@
+ #include <linux/interrupt.h>
+ #include <linux/pci.h>
+ #include <linux/netdevice.h>
++#include <net/netdev_lock.h>
+ #include <linux/rtnetlink.h>
+ #include <linux/bitops.h>
+ #include <linux/irq.h>
+@@ -59,9 +60,16 @@ int bnge_register_dev(struct bnge_auxr_dev *auxr_dev,
+ 		goto exit;
+ 	}
+ 
++	rc = bnge_aux_alloc_msix(bd);
++	if (rc)
++		goto exit;
++
+ 	auxr_info = auxr_dev->auxr_info;
+ 	auxr_info->handle = handle;
+ 
++	/* RoCE owns irq_tbl[1 .. aux_num_msix], granted just above. L2's data
++	 * NQs sit above it, so the range cannot change until unregister.
++	 */
+ 	auxr_info->msix_requested = bd->aux_num_msix;
+ 
+ 	bnge_fill_msix_vecs(bd, bd->auxr_dev->msix_info);
+@@ -85,6 +93,9 @@ void bnge_unregister_dev(struct bnge_auxr_dev *auxr_dev)
+ 	if (auxr_info->msix_requested)
+ 		auxr_dev->flags &= ~BNGE_ARDEV_MSIX_ALLOC;
+ 	auxr_info->msix_requested = 0;
++	/* Back to the minimum RoCE keeps while it is not loaded. */
++	if (bnge_is_roce_en(bd))
++		bd->aux_num_msix = BNGE_MIN_ROCE_NQS;
+ 
+ 	mutex_unlock(&auxr_dev->auxr_dev_lock);
+ 	netdev_unlock(bd->netdev);
+@@ -197,7 +208,13 @@ void bnge_rdma_aux_device_add(struct bnge_dev *bd)
+ 	if (rc) {
+ 		dev_warn(bd->dev, "Failed to add auxiliary device for ROCE\n");
+ 		auxiliary_device_uninit(aux_dev);
+-		bd->flags &= ~BNGE_EN_ROCE;
++		/* The netdev is already registered: the resource paths run
++		 * under its ops lock and read the RoCE share, so change it
++		 * under the same lock.
++		 */
++		netdev_lock_ops(bd->netdev);
++		bnge_disable_roce(bd);
++		netdev_unlock_ops(bd->netdev);
+ 		return;
+ 	}
+ 
+@@ -259,5 +276,5 @@ void bnge_rdma_aux_device_init(struct bnge_dev *bd)
+ aux_dev_uninit:
+ 	auxiliary_device_uninit(aux_dev);
+ exit:
+-	bd->flags &= ~BNGE_EN_ROCE;
++	bnge_disable_roce(bd);
+ }
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_auxr.h b/drivers/net/ethernet/broadcom/bnge/bnge_auxr.h
+index 13cb9289f5b8..e67cac2f80a3 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_auxr.h
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_auxr.h
+@@ -6,7 +6,7 @@
+ 
+ #include <linux/auxiliary_bus.h>
+ 
+-#define BNGE_MIN_ROCE_CP_RINGS	2
++#define BNGE_MIN_ROCE_NQS	3
+ #define BNGE_MIN_ROCE_STAT_CTXS	1
+ 
+ #define BNGE_MAX_ROCE_MSIX	64
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_core.c b/drivers/net/ethernet/broadcom/bnge/bnge_core.c
+index c5d51b8ee9d1..8b3535fe5d8b 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_core.c
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_core.c
+@@ -312,29 +312,34 @@ static int bnge_probe_one(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	max_irqs = bnge_get_max_irq(pdev);
+ 	bnge_set_max_func_irqs(bd, max_irqs);
+ 
+-	/* Preserve L2 operation if the additional MPC rings cannot fit. */
+-	if (bnge_is_roce_en(bd) &&
+-	    (bd->hw_resc.max_tx_rings <= 1 ||
+-	     bd->hw_resc.max_cp_rings <= 2)) {
+-		dev_warn(bd->dev,
+-			 "Not enough rings for RoCE MPC, disabling RoCE\n");
+-		bd->flags &= ~BNGE_EN_ROCE;
+-	}
++	/* Probe starts with combined channels. Use their minimum for MSI-X. */
++	bd->flags |= BNGE_EN_SHARED_CHNL;
+ 
+-	bnge_aux_init_dflt_config(bd);
++	rc = bnge_reserve_nq(bd);
++	if (rc) {
++		dev_err(&pdev->dev, "Error reserving NQs rc = %d\n", rc);
++		goto err_fw_reg;
++	}
+ 
+-	rc = bnge_net_init_dflt_config(bd);
++	rc = bnge_alloc_irqs(bd);
+ 	if (rc) {
+-		dev_err(&pdev->dev, "Error setting up default cfg to netdev rc = %d\n",
+-			rc);
++		dev_err(&pdev->dev, "Error IRQ allocation rc = %d\n", rc);
+ 		goto err_fw_reg;
+ 	}
+ 
++	bnge_aux_init_dflt_config(bd);
++	/* Size the full reservation from the vectors PCI actually allocated. */
++	rc = bnge_reserve_resources(bd);
++	if (rc) {
++		dev_err(&pdev->dev, "Error reserving resources rc = %d\n", rc);
++		goto err_free_irq;
++	}
++
+ 	rc = bnge_map_db_bar(bd);
+ 	if (rc) {
+ 		dev_err(&pdev->dev, "Failed mapping doorbell BAR rc = %d, aborting\n",
+ 			rc);
+-		goto err_config_uninit;
++		goto err_free_irq;
+ 	}
+ 
+ #if BITS_PER_LONG == 32
+@@ -343,15 +348,16 @@ static int bnge_probe_one(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 
+ 	bnge_rdma_aux_device_init(bd);
+ 
+-	rc = bnge_alloc_irqs(bd);
++	rc = bnge_net_init_dflt_config(bd);
+ 	if (rc) {
+-		dev_err(&pdev->dev, "Error IRQ allocation rc = %d\n", rc);
++		dev_err(&pdev->dev, "Error setting up default cfg to netdev rc = %d\n",
++			rc);
+ 		goto err_uninit_auxr;
+ 	}
+ 
+ 	rc = bnge_netdev_alloc(bd, max_irqs);
+ 	if (rc)
+-		goto err_free_irq;
++		goto err_config_uninit;
+ 
+ 	bnge_rdma_aux_device_add(bd);
+ 
+@@ -359,14 +365,14 @@ static int bnge_probe_one(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 
+ 	return 0;
+ 
+-err_free_irq:
+-	bnge_free_irqs(bd);
++err_config_uninit:
++	bnge_net_uninit_dflt_config(bd);
+ 
+ err_uninit_auxr:
+ 	bnge_rdma_aux_device_uninit(bd);
+ 
+-err_config_uninit:
+-	bnge_net_uninit_dflt_config(bd);
++err_free_irq:
++	bnge_free_irqs(bd);
+ 
+ err_fw_reg:
+ 	bnge_devlink_unregister(bd);
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_hwrm_lib.c b/drivers/net/ethernet/broadcom/bnge/bnge_hwrm_lib.c
+index 6e253369ade4..9ee644567a75 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_hwrm_lib.c
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_hwrm_lib.c
+@@ -415,8 +415,6 @@ static int bnge_hwrm_get_rings(struct bnge_dev *bd)
+ 	struct bnge_hw_resc *hw_resc = &bd->hw_resc;
+ 	struct hwrm_func_qcfg_output *resp;
+ 	struct hwrm_func_qcfg_input *req;
+-	u16 cp, stats;
+-	u16 rx, tx;
+ 	int rc;
+ 
+ 	rc = bnge_hwrm_req_init(bd, req, HWRM_FUNC_QCFG);
+@@ -433,35 +431,14 @@ static int bnge_hwrm_get_rings(struct bnge_dev *bd)
+ 
+ 	hw_resc->resv_tx_rings = le16_to_cpu(resp->alloc_tx_rings);
+ 	hw_resc->resv_rx_rings = le16_to_cpu(resp->alloc_rx_rings);
+-	hw_resc->resv_hw_ring_grps =
+-		le32_to_cpu(resp->alloc_hw_ring_grps);
+ 	hw_resc->resv_vnics = le16_to_cpu(resp->alloc_vnics);
+ 	hw_resc->resv_rsscos_ctxs = le16_to_cpu(resp->alloc_rsscos_ctx);
+-	cp = le16_to_cpu(resp->alloc_cmpl_rings);
+-	stats = le16_to_cpu(resp->alloc_stat_ctx);
+-	hw_resc->resv_irqs = cp;
+-	rx = hw_resc->resv_rx_rings;
+-	tx = hw_resc->resv_tx_rings;
+-	if (bnge_is_agg_reqd(bd))
+-		rx >>= 1;
+-	/* RoCE ring counts are adjusted after excluding MPC resources. */
+-	if (!bnge_is_roce_en(bd) && cp < (rx + tx)) {
+-		rc = bnge_fix_rings_count(&rx, &tx, cp, false);
+-		if (rc)
+-			goto get_rings_exit;
+-		if (bnge_is_agg_reqd(bd))
+-			rx <<= 1;
+-		hw_resc->resv_rx_rings = rx;
+-		hw_resc->resv_tx_rings = tx;
+-	}
+ 	hw_resc->resv_irqs = le16_to_cpu(resp->alloc_msix);
+-	hw_resc->resv_hw_ring_grps = rx;
+-	hw_resc->resv_cp_rings = cp;
+-	hw_resc->resv_stat_ctxs = stats;
++	hw_resc->resv_cp_rings = le16_to_cpu(resp->alloc_cmpl_rings);
++	hw_resc->resv_stat_ctxs = le16_to_cpu(resp->alloc_stat_ctx);
+ 
+-get_rings_exit:
+ 	bnge_hwrm_req_drop(bd, req);
+-	return rc;
++	return 0;
+ }
+ 
+ static struct hwrm_func_cfg_input *
+@@ -584,7 +561,6 @@ int bnge_hwrm_func_resc_qcaps(struct bnge_dev *bd)
+ 	hw_resc->min_rx_rings = le16_to_cpu(resp->min_rx_rings);
+ 	hw_resc->max_rx_rings = le16_to_cpu(resp->max_rx_rings);
+ 	hw_resc->min_hw_ring_grps = le16_to_cpu(resp->min_hw_ring_grps);
+-	hw_resc->max_hw_ring_grps = le16_to_cpu(resp->max_hw_ring_grps);
+ 	hw_resc->min_l2_ctxs = le16_to_cpu(resp->min_l2_ctxs);
+ 	hw_resc->max_l2_ctxs = le16_to_cpu(resp->max_l2_ctxs);
+ 	hw_resc->min_vnics = le16_to_cpu(resp->min_vnics);
+@@ -593,7 +569,6 @@ int bnge_hwrm_func_resc_qcaps(struct bnge_dev *bd)
+ 	hw_resc->max_stat_ctxs = le16_to_cpu(resp->max_stat_ctx);
+ 
+ 	hw_resc->max_nqs = le16_to_cpu(resp->max_msix);
+-	hw_resc->max_hw_ring_grps = hw_resc->max_rx_rings;
+ 
+ hwrm_func_resc_qcaps_exit:
+ 	bnge_hwrm_req_drop(bd, req);
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
+index 8548f2e616a3..264f29a0ce05 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
+@@ -530,8 +530,7 @@ static void bnge_free_nq(struct bnge_net *bn, struct bnge_nq_info *bnq)
  	bnge_free_nq_desc_arr(nqr);
  }
  
--static int bnge_alloc_nq(struct bnge_net *bn, struct bnge_napi *bnapi,
-+static int bnge_alloc_nq(struct bnge_net *bn, struct bnge_nq_info *bnq,
- 			 u16 aux_msix)
+-static int bnge_alloc_nq(struct bnge_net *bn, struct bnge_nq_info *bnq,
+-			 u16 aux_msix)
++static int bnge_alloc_nq(struct bnge_net *bn, struct bnge_nq_info *bnq)
  {
--	struct bnge_nq_ring_info *nqr = &bnapi->nq_ring;
-+	struct bnge_nq_ring_info *nqr = &bnq->nq_ring;
+ 	struct bnge_nq_ring_info *nqr = &bnq->nq_ring;
  	struct bnge_ring_mem_info *rmem;
- 	struct bnge_ring_struct *ring;
- 	int rc;
-@@ -539,7 +545,7 @@ static int bnge_alloc_nq(struct bnge_net *bn, struct bnge_napi *bnapi,
- 	if (rc)
- 		return rc;
- 
--	nqr->bnapi = bnapi;
-+	nqr->bnq = bnq;
- 	rmem->nr_pages = bn->cp_nr_pages;
- 	rmem->page_size = HW_CMPD_RING_SIZE;
- 	rmem->pg_arr = (void **)nqr->desc_ring;
-@@ -553,7 +559,7 @@ static int bnge_alloc_nq(struct bnge_net *bn, struct bnge_napi *bnapi,
+@@ -559,7 +558,7 @@ static int bnge_alloc_nq(struct bnge_net *bn, struct bnge_nq_info *bnq,
  	}
  
  	ring->fw_ring_id = INVALID_HW_RING_ID_32BIT;
--	ring->map_idx = bnge_nq_irq_idx(aux_msix, bnapi->index);
-+	ring->map_idx = bnge_nq_irq_idx(aux_msix, bnq->index);
+-	ring->map_idx = bnge_nq_irq_idx(aux_msix, bnq->index);
++	ring->map_idx = bnge_nq_irq_idx(bn->bd, bnq->index);
  	return 0;
  }
  
-@@ -563,7 +569,7 @@ static void bnge_free_nqs(struct bnge_net *bn)
- 	int i;
- 
- 	bnge_for_each_open_nq(i, bd)
--		bnge_free_nq(bn, bn->bnapi[i]);
-+		bnge_free_nq(bn, bn->bnq_array[i]);
- }
- 
+@@ -575,15 +574,10 @@ static void bnge_free_nqs(struct bnge_net *bn)
  static int bnge_alloc_nqs(struct bnge_net *bn)
-@@ -577,7 +583,7 @@ static int bnge_alloc_nqs(struct bnge_net *bn)
- 	 */
- 	aux_msix = bnge_aux_get_msix(bd);
+ {
+ 	struct bnge_dev *bd = bn->bd;
+-	u16 aux_msix;
+ 	int i, rc;
+ 
+-	/* RoCE can be disabled concurrently; sample the aux vector count once
+-	 * so every NQ gets a distinct irq_tbl index.
+-	 */
+-	aux_msix = bnge_aux_get_msix(bd);
  	bnge_for_each_open_nq(i, bd) {
--		rc = bnge_alloc_nq(bn, bn->bnapi[i], aux_msix);
-+		rc = bnge_alloc_nq(bn, bn->bnq_array[i], aux_msix);
+-		rc = bnge_alloc_nq(bn, bn->bnq_array[i], aux_msix);
++		rc = bnge_alloc_nq(bn, bn->bnq_array[i]);
  		if (rc)
  			goto err_free_nqs;
  	}
-@@ -585,7 +591,7 @@ static int bnge_alloc_nqs(struct bnge_net *bn)
- 
- err_free_nqs:
- 	while (--i >= BNGE_FIRST_OPEN_NQ)
--		bnge_free_nq(bn, bn->bnapi[i]);
-+		bnge_free_nq(bn, bn->bnq_array[i]);
- 	return rc;
- }
- 
-@@ -595,7 +601,7 @@ static void bnge_free_cp_rings(struct bnge_net *bn)
- 	int i;
- 
- 	for (i = 0; i < bd->nq_nr_rings; i++) {
--		struct bnge_nq_ring_info *nqr = &bn->bnapi[i]->nq_ring;
-+		struct bnge_nq_ring_info *nqr = &bn->bnq_array[i]->nq_ring;
- 		int j;
- 
- 		if (!nqr->cp_ring_arr)
-@@ -649,13 +655,13 @@ static int bnge_alloc_cp_rings(struct bnge_net *bn)
- 
- 	for (i = 0, j = 0; i < bd->nq_nr_rings; i++) {
- 		bool sh = !!(bd->flags & BNGE_EN_SHARED_CHNL);
--		struct bnge_napi *bnapi = bn->bnapi[i];
-+		struct bnge_nq_info *bnq = bn->bnq_array[i];
- 		struct bnge_nq_ring_info *nqr;
- 		struct bnge_cp_ring_info *cpr;
- 		int cp_count = 0, k;
- 		int rx = 0, tx = 0;
- 
--		nqr = &bnapi->nq_ring;
-+		nqr = &bnq->nq_ring;
- 
- 		if (i < bd->rx_nr_rings) {
- 			cp_count++;
-@@ -682,7 +688,7 @@ static int bnge_alloc_cp_rings(struct bnge_net *bn)
- 			if (rc)
- 				goto err_free_cp_rings;
- 
--			cpr->bnapi = bnapi;
-+			cpr->bnq = bnq;
- 			cpr->cp_idx = k;
- 			if (!k && rx) {
- 				bn->rx_ring[i].rx_cpr = cpr;
-@@ -956,7 +962,7 @@ static int bnge_alloc_rx_page_pool(struct bnge_net *bn,
- 	pp.max_len = PAGE_SIZE;
- 	pp.flags = PP_FLAG_DMA_MAP | PP_FLAG_DMA_SYNC_DEV |
- 		   PP_FLAG_ALLOW_UNREADABLE_NETMEM;
--	pp.queue_idx = rxr->bnapi->index;
-+	pp.queue_idx = rxr->bnq->index;
- 
- 	pool = page_pool_create(&pp);
- 	if (IS_ERR(pool))
-@@ -984,8 +990,8 @@ static int bnge_alloc_rx_page_pool(struct bnge_net *bn,
- 
- static void bnge_enable_rx_page_pool(struct bnge_rx_ring_info *rxr)
- {
--	page_pool_enable_direct_recycling(rxr->head_pool, &rxr->bnapi->napi);
--	page_pool_enable_direct_recycling(rxr->page_pool, &rxr->bnapi->napi);
-+	page_pool_enable_direct_recycling(rxr->head_pool, &rxr->bnq->napi);
-+	page_pool_enable_direct_recycling(rxr->page_pool, &rxr->bnq->napi);
- }
- 
- static int bnge_alloc_rx_agg_bmap(struct bnge_net *bn,
-@@ -1087,7 +1093,7 @@ static int bnge_alloc_tx_rings(struct bnge_net *bn)
- 		if (rc)
- 			goto err_free_tx_rings;
- 
--		ring->grp_idx = txr->bnapi->index;
-+		ring->grp_idx = txr->bnq->index;
- 		qidx = bd->tc_to_qidx[j];
- 		ring->queue_id = bd->q_info[qidx].queue_id;
- 		if (BNGE_RING_TO_TC_OFF(bd, i) == (bd->tx_nr_rings_per_tc - 1))
-@@ -1248,8 +1254,8 @@ static void bnge_free_core(struct bnge_net *bn)
- 	kfree(bn->rx_ring);
- 	bn->rx_ring = NULL;
- 	bnge_nq0_clear_rings(bn);
--	kfree(bn->bnapi);
--	bn->bnapi = NULL;
-+	kfree(bn->bnq_array);
-+	bn->bnq_array = NULL;
- }
- 
- static int bnge_alloc_core(struct bnge_net *bn)
-@@ -1257,30 +1263,30 @@ static int bnge_alloc_core(struct bnge_net *bn)
- 	struct bnge_dev *bd = bn->bd;
- 	int i, j, size, arr_size;
- 	int rc = -ENOMEM;
--	void *bnapi;
-+	void *bnq;
- 
--	arr_size = L1_CACHE_ALIGN(sizeof(struct bnge_napi *) *
-+	arr_size = L1_CACHE_ALIGN(sizeof(struct bnge_nq_info *) *
- 			bd->nq_nr_rings);
--	size = L1_CACHE_ALIGN(sizeof(struct bnge_napi));
--	bnapi = kzalloc(arr_size +
--			size * (bd->nq_nr_rings - BNGE_FIRST_OPEN_NQ),
--			GFP_KERNEL);
--	if (!bnapi)
-+	size = L1_CACHE_ALIGN(sizeof(struct bnge_nq_info));
-+	bnq = kzalloc(arr_size +
-+		      size * (bd->nq_nr_rings - BNGE_FIRST_OPEN_NQ),
-+		      GFP_KERNEL);
-+	if (!bnq)
- 		return rc;
- 
--	bn->bnapi = bnapi;
--	bnapi += arr_size;
--	bn->bnapi[0] = bn->nq0;
-+	bn->bnq_array = bnq;
-+	bnq += arr_size;
-+	bn->bnq_array[0] = bn->nq0;
- 	bnge_for_each_open_nq(i, bd) {
--		bn->bnapi[i] = bnapi;
--		bn->bnapi[i]->index = i;
--		bn->bnapi[i]->bn = bn;
--		bnapi += size;
-+		bn->bnq_array[i] = bnq;
-+		bn->bnq_array[i]->index = i;
-+		bn->bnq_array[i]->bn = bn;
-+		bnq += size;
- 	}
- 
- 	bn->rx_ring = kzalloc_objs(struct bnge_rx_ring_info, bd->rx_nr_rings);
- 	if (!bn->rx_ring)
--		goto err_free_bnapi;
-+		goto err_free_bnq;
- 
- 	for (i = 0; i < bd->rx_nr_rings; i++) {
- 		struct bnge_rx_ring_info *rxr = &bn->rx_ring[i];
-@@ -1289,8 +1295,8 @@ static int bnge_alloc_core(struct bnge_net *bn)
- 			BNGE_RMEM_RING_PTE_FLAG;
- 		rxr->rx_agg_ring_struct.ring_mem.flags =
- 			BNGE_RMEM_RING_PTE_FLAG;
--		rxr->bnapi = bn->bnapi[i];
--		bn->bnapi[i]->rx_ring = &bn->rx_ring[i];
-+		rxr->bnq = bn->bnq_array[i];
-+		bn->bnq_array[i]->rx_ring = &bn->rx_ring[i];
- 	}
- 
- 	bn->tx_ring = kzalloc_objs(struct bnge_tx_ring_info, bd->tx_nr_rings);
-@@ -1309,19 +1315,19 @@ static int bnge_alloc_core(struct bnge_net *bn)
- 
- 	for (i = 0; i < bd->tx_nr_rings; i++) {
- 		struct bnge_tx_ring_info *txr = &bn->tx_ring[i];
--		struct bnge_napi *bnapi2;
-+		struct bnge_nq_info *bnq2;
- 		int k;
- 
- 		txr->tx_ring_struct.ring_mem.flags = BNGE_RMEM_RING_PTE_FLAG;
- 		bn->tx_ring_map[i] = i;
- 		k = j + BNGE_RING_TO_TC_OFF(bd, i);
- 
--		bnapi2 = bn->bnapi[k];
-+		bnq2 = bn->bnq_array[k];
- 		txr->txq_index = i;
--		txr->tx_napi_idx =
-+		txr->tx_nq_idx =
- 			BNGE_RING_TO_TC(bd, txr->txq_index);
--		bnapi2->tx_ring[txr->tx_napi_idx] = txr;
--		txr->bnapi = bnapi2;
-+		bnq2->tx_ring[txr->tx_nq_idx] = txr;
-+		txr->bnq = bnq2;
- 	}
- 
- 	rc = bnge_alloc_ring_stats(bn);
-@@ -1388,10 +1394,10 @@ static int bnge_alloc_core(struct bnge_net *bn)
- err_free_rx_ring:
- 	kfree(bn->rx_ring);
- 	bn->rx_ring = NULL;
--err_free_bnapi:
-+err_free_bnq:
- 	bnge_nq0_clear_rings(bn);
--	kfree(bn->bnapi);
--	bn->bnapi = NULL;
-+	kfree(bn->bnq_array);
-+	bn->bnq_array = NULL;
- 	return rc;
- }
- 
-@@ -1426,10 +1432,10 @@ static void bnge_db_cq(struct bnge_net *bn, struct bnge_db_info *db, u32 idx)
- 
- static int bnge_cp_num_to_irq_num(struct bnge_net *bn, int n)
- {
--	struct bnge_napi *bnapi = bn->bnapi[n];
-+	struct bnge_nq_info *bnq = bn->bnq_array[n];
- 	struct bnge_nq_ring_info *nqr;
- 
--	nqr = &bnapi->nq_ring;
-+	nqr = &bnq->nq_ring;
- 
- 	return nqr->ring_struct.map_idx;
- }
-@@ -1440,7 +1446,7 @@ static void bnge_init_cp_rings(struct bnge_net *bn)
- 	int i, j;
- 
- 	for (i = 0; i < bd->nq_nr_rings; i++) {
--		struct bnge_nq_ring_info *nqr = &bn->bnapi[i]->nq_ring;
-+		struct bnge_nq_ring_info *nqr = &bn->bnq_array[i]->nq_ring;
- 
- 		for (j = 0; j < nqr->cp_ring_count; j++) {
- 			struct bnge_cp_ring_info *cpr = &nqr->cp_ring_arr[j];
-@@ -1729,7 +1735,7 @@ static void bnge_init_one_rx_ring_pair(struct bnge_net *bn, int ring_nr)
- 	bnge_init_one_rx_ring_rxbd(bn, rxr);
- 
- 	netif_queue_set_napi(bn->netdev, ring_nr, NETDEV_QUEUE_TYPE_RX,
--			     &rxr->bnapi->napi);
-+			     &rxr->bnq->napi);
- 
- 	bnge_init_one_agg_ring_rxbd(bn, rxr);
- }
-@@ -1776,7 +1782,7 @@ static void bnge_init_tx_rings(struct bnge_net *bn)
- 		ring->fw_ring_id = INVALID_HW_RING_ID_32BIT;
- 
- 		netif_queue_set_napi(bn->netdev, i, NETDEV_QUEUE_TYPE_TX,
--				     &txr->bnapi->napi);
-+				     &txr->bnq->napi);
- 	}
- }
- 
-@@ -1872,9 +1878,9 @@ static int bnge_hwrm_cp_ring_alloc(struct bnge_net *bn,
- 				   struct bnge_cp_ring_info *cpr)
- {
- 	const u32 type = HWRM_RING_ALLOC_CMPL;
--	struct bnge_napi *bnapi = cpr->bnapi;
-+	struct bnge_nq_info *bnq = cpr->bnq;
- 	struct bnge_ring_struct *ring;
--	u32 map_idx = bnapi->index;
-+	u32 map_idx = bnq->index;
- 	int rc;
- 
- 	ring = &cpr->ring_struct;
-@@ -1933,9 +1939,9 @@ static int bnge_hwrm_rx_ring_alloc(struct bnge_net *bn,
- 				   struct bnge_rx_ring_info *rxr)
- {
- 	struct bnge_ring_struct *ring = &rxr->rx_ring_struct;
--	struct bnge_napi *bnapi = rxr->bnapi;
-+	struct bnge_nq_info *bnq = rxr->bnq;
- 	u32 type = HWRM_RING_ALLOC_RX;
--	u32 map_idx = bnapi->index;
-+	u32 map_idx = bnq->index;
- 	int rc;
- 
- 	rc = hwrm_ring_alloc_send_msg(bn, ring, type, map_idx);
-@@ -1948,9 +1954,9 @@ static int bnge_hwrm_rx_ring_alloc(struct bnge_net *bn,
- 	return 0;
- }
- 
--static int bnge_hwrm_nq_alloc(struct bnge_net *bn, struct bnge_napi *bnapi)
-+static int bnge_hwrm_nq_alloc(struct bnge_net *bn, struct bnge_nq_info *bnq)
- {
--	struct bnge_nq_ring_info *nqr = &bnapi->nq_ring;
-+	struct bnge_nq_ring_info *nqr = &bnq->nq_ring;
- 	u32 type = HWRM_RING_ALLOC_NQ;
- 	struct bnge_ring_struct *ring;
- 	unsigned int vector;
-@@ -1974,9 +1980,9 @@ static int bnge_hwrm_nq_alloc(struct bnge_net *bn, struct bnge_napi *bnapi)
- 	return 0;
- }
- 
--static void bnge_hwrm_nq_free(struct bnge_net *bn, struct bnge_napi *bnapi)
-+static void bnge_hwrm_nq_free(struct bnge_net *bn, struct bnge_nq_info *bnq)
- {
--	struct bnge_ring_struct *ring = &bnapi->nq_ring.ring_struct;
-+	struct bnge_ring_struct *ring = &bnq->nq_ring.ring_struct;
- 
- 	if (ring->fw_ring_id == INVALID_HW_RING_ID_32BIT)
- 		return;
-@@ -1994,13 +2000,13 @@ static int bnge_hwrm_ring_alloc(struct bnge_net *bn)
- 
- 	agg_rings = !!(bnge_is_agg_reqd(bd));
- 	bnge_for_each_open_nq(i, bd) {
--		struct bnge_napi *bnapi = bn->bnapi[i];
-+		struct bnge_nq_info *bnq = bn->bnq_array[i];
- 
--		rc = bnge_hwrm_nq_alloc(bn, bnapi);
-+		rc = bnge_hwrm_nq_alloc(bn, bnq);
- 		if (rc)
- 			goto err_out;
- 		bn->grp_info[i].nq_fw_ring_id =
--			(u16)bnapi->nq_ring.ring_struct.fw_ring_id;
-+			(u16)bnq->nq_ring.ring_struct.fw_ring_id;
- 	}
- 
- 	for (i = 0; i < bd->tx_nr_rings; i++) {
-@@ -2018,7 +2024,7 @@ static int bnge_hwrm_ring_alloc(struct bnge_net *bn)
- 		struct bnge_rx_ring_info *rxr = &bn->rx_ring[i];
- 		struct bnge_cp_ring_info *cpr;
- 		struct bnge_ring_struct *ring;
--		struct bnge_napi *bnapi;
-+		struct bnge_nq_info *bnq;
- 		u32 map_idx, type;
- 
- 		rc = bnge_hwrm_rx_ring_alloc(bn, rxr);
-@@ -2029,9 +2035,9 @@ static int bnge_hwrm_ring_alloc(struct bnge_net *bn)
- 			bnge_db_write(bn->bd, &rxr->rx_db, rxr->rx_prod);
- 
- 		cpr = rxr->rx_cpr;
--		bnapi = rxr->bnapi;
-+		bnq = rxr->bnq;
- 		type = HWRM_RING_ALLOC_CMPL;
--		map_idx = bnapi->index;
-+		map_idx = bnq->index;
- 
- 		ring = &cpr->ring_struct;
- 		ring->handle = BNGE_SET_NQ_HDL(cpr);
-@@ -2259,15 +2265,15 @@ static void bnge_disable_int(struct bnge_net *bn)
- 	struct bnge_dev *bd = bn->bd;
- 	int i;
- 
--	if (!bn->bnapi)
-+	if (!bn->bnq_array)
- 		return;
- 
- 	for (i = 0; i < bd->nq_nr_rings; i++) {
--		struct bnge_napi *bnapi = bn->bnapi[i];
-+		struct bnge_nq_info *bnq = bn->bnq_array[i];
- 		struct bnge_nq_ring_info *nqr;
- 		struct bnge_ring_struct *ring;
- 
--		nqr = &bnapi->nq_ring;
-+		nqr = &bnq->nq_ring;
- 		ring = &nqr->ring_struct;
- 
- 		if (ring->fw_ring_id != INVALID_HW_RING_ID_32BIT)
-@@ -2294,10 +2300,10 @@ static void bnge_enable_int(struct bnge_net *bn)
- 	int i;
- 
- 	for (i = 0; i < bd->nq_nr_rings; i++) {
--		struct bnge_napi *bnapi = bn->bnapi[i];
-+		struct bnge_nq_info *bnq = bn->bnq_array[i];
- 		struct bnge_nq_ring_info *nqr;
- 
--		nqr = &bnapi->nq_ring;
-+		nqr = &bnq->nq_ring;
- 		bnge_db_nq_arm(bn, &nqr->nq_db, nqr->nq_raw_cons);
- 	}
- }
-@@ -2311,9 +2317,9 @@ static void bnge_disable_napi(struct bnge_net *bn)
- 		return;
- 
- 	for (i = 0; i < bd->nq_nr_rings; i++) {
--		struct bnge_napi *bnapi = bn->bnapi[i];
-+		struct bnge_nq_info *bnq = bn->bnq_array[i];
- 
--		napi_disable_locked(&bnapi->napi);
-+		napi_disable_locked(&bnq->napi);
- 	}
- 
- 	synchronize_net();
-@@ -2326,12 +2332,12 @@ static void bnge_enable_napi(struct bnge_net *bn)
- 
- 	clear_bit(BNGE_STATE_NAPI_DISABLED, &bn->state);
- 	for (i = 0; i < bd->nq_nr_rings; i++) {
--		struct bnge_napi *bnapi = bn->bnapi[i];
-+		struct bnge_nq_info *bnq = bn->bnq_array[i];
- 
--		bnapi->in_reset = false;
--		bnapi->tx_fault = 0;
-+		bnq->in_reset = false;
-+		bnq->tx_fault = 0;
- 
--		napi_enable_locked(&bnapi->napi);
-+		napi_enable_locked(&bnq->napi);
- 	}
- }
- 
-@@ -2408,7 +2414,7 @@ static void bnge_hwrm_rx_ring_free(struct bnge_net *bn,
- 				   bool close_path)
- {
- 	struct bnge_ring_struct *ring = &rxr->rx_ring_struct;
--	u32 grp_idx = rxr->bnapi->index;
-+	u32 grp_idx = rxr->bnq->index;
- 	u32 cmpl_ring_id;
- 
- 	if (ring->fw_ring_id == INVALID_HW_RING_ID_32BIT)
-@@ -2428,7 +2434,7 @@ static void bnge_hwrm_rx_agg_ring_free(struct bnge_net *bn,
- 				       bool close_path)
- {
- 	struct bnge_ring_struct *ring = &rxr->rx_agg_ring_struct;
--	u32 grp_idx = rxr->bnapi->index;
-+	u32 grp_idx = rxr->bnq->index;
- 	u32 cmpl_ring_id;
- 
- 	if (ring->fw_ring_id == INVALID_HW_RING_ID_32BIT)
-@@ -2478,7 +2484,7 @@ static void bnge_hwrm_ring_free(struct bnge_net *bn, bool close_path)
- 	struct bnge_dev *bd = bn->bd;
- 	int i;
- 
--	if (!bn->bnapi)
-+	if (!bn->bnq_array)
- 		return;
- 
- 	for (i = 0; i < bd->tx_nr_rings; i++)
-@@ -2500,7 +2506,7 @@ static void bnge_hwrm_ring_free(struct bnge_net *bn, bool close_path)
- 	bnge_disable_int_sync(bn);
- 
- 	for (i = 0; i < bd->nq_nr_rings; i++) {
--		struct bnge_nq_ring_info *nqr = &bn->bnapi[i]->nq_ring;
-+		struct bnge_nq_ring_info *nqr = &bn->bnq_array[i]->nq_ring;
- 		int j;
- 
- 		for (j = 0; j < nqr->cp_ring_count && nqr->cp_ring_arr; j++)
-@@ -2508,7 +2514,7 @@ static void bnge_hwrm_ring_free(struct bnge_net *bn, bool close_path)
- 	}
- 
- 	bnge_for_each_open_nq(i, bd) {
--		bnge_hwrm_nq_free(bn, bn->bnapi[i]);
-+		bnge_hwrm_nq_free(bn, bn->bnq_array[i]);
- 		bn->grp_info[i].nq_fw_ring_id = INVALID_HW_RING_ID;
- 	}
- }
-@@ -2709,10 +2715,13 @@ static void bnge_nq0_seed_cpu_rmap(struct bnge_net *bn)
- }
- #endif
- 
--static void bnge_nq_free_irq(struct bnge_net *bn, struct bnge_napi *bnapi)
-+static void bnge_nq_free_irq(struct bnge_net *bn, struct bnge_nq_info *bnq)
- {
--	int map_idx = bnapi->nq_ring.ring_struct.map_idx;
--	struct bnge_irq *irq = &bn->bd->irq_tbl[map_idx];
-+	struct bnge_irq *irq;
-+	int map_idx;
-+
-+	map_idx = bnq->nq_ring.ring_struct.map_idx;
-+	irq = &bn->bd->irq_tbl[map_idx];
- 
- 	if (irq->requested) {
- 		/* Drop the affinity notifier before freeing the IRQ and the
-@@ -2724,27 +2733,27 @@ static void bnge_nq_free_irq(struct bnge_net *bn, struct bnge_napi *bnapi)
- 			free_cpumask_var(irq->cpu_mask);
- 			irq->have_cpumask = 0;
- 		}
--		free_irq(irq->vector, bnapi);
-+		free_irq(irq->vector, bnq);
- 	}
- 
- 	irq->requested = 0;
- }
- 
--static int bnge_nq_request_irq(struct bnge_net *bn, struct bnge_napi *bnapi)
-+static int bnge_nq_request_irq(struct bnge_net *bn, struct bnge_nq_info *bnq)
- {
--	int map_idx = bnapi->nq_ring.ring_struct.map_idx;
-+	int map_idx = bnq->nq_ring.ring_struct.map_idx;
- 	struct bnge_dev *bd = bn->bd;
- 	struct bnge_irq *irq;
- 	int rc;
- 
- 	irq = &bd->irq_tbl[map_idx];
- 
--	rc = request_irq(irq->vector, irq->handler, 0, irq->name, bnapi);
-+	rc = request_irq(irq->vector, irq->handler, 0, irq->name, bnq);
- 	if (rc)
- 		return rc;
- 
- 	irq->requested = 1;
--	irq->ring_nr = bnapi->index;
-+	irq->ring_nr = bnq->index;
- 
- 	/* The affinity notifier keeps the aRFS rmap entry of this ring
- 	 * current. It does not use cpu_mask, so install it independent of
-@@ -2752,14 +2761,14 @@ static int bnge_nq_request_irq(struct bnge_net *bn, struct bnge_napi *bnapi)
- 	 * when it has no rx_ring yet, and its notifier must exist from then
- 	 * on.
- 	 */
--	if (bnapi->rx_ring || bnapi == bn->nq0)
-+	if (bnq->rx_ring || bnq == bn->nq0)
- 		bnge_register_irq_notifier(bn, irq);
- 
- 	if (zalloc_cpumask_var(&irq->cpu_mask, GFP_KERNEL)) {
- 		int numa_node = dev_to_node(&bd->pdev->dev);
- 
- 		irq->have_cpumask = 1;
--		cpumask_set_cpu(cpumask_local_spread(bnapi->index, numa_node),
-+		cpumask_set_cpu(cpumask_local_spread(bnq->index, numa_node),
- 				irq->cpu_mask);
- 		if (irq_set_affinity_and_hint(irq->vector, irq->cpu_mask))
- 			bnge_warn(bd, "Set affinity failed, IRQ = %d\n",
-@@ -2781,7 +2790,7 @@ static void bnge_free_irq(struct bnge_net *bn)
- 	 * persistent and is serialised against the free via rmap_lock instead.
- 	 */
- 	bnge_for_each_open_nq(i, bd)
--		bnge_nq_free_irq(bn, bn->bnapi[i]);
-+		bnge_nq_free_irq(bn, bn->bnq_array[i]);
- 
- 	bnge_free_cpu_rmap(bn);
- }
-@@ -2805,7 +2814,7 @@ static int bnge_request_irq(struct bnge_net *bn)
- 	bnge_nq0_seed_cpu_rmap(bn);
- 
- 	bnge_for_each_open_nq(i, bd) {
--		rc = bnge_nq_request_irq(bn, bn->bnapi[i]);
-+		rc = bnge_nq_request_irq(bn, bn->bnq_array[i]);
- 		if (rc)
- 			goto err_free_irq;
- 	}
-@@ -2924,17 +2933,17 @@ static int bnge_init_chip(struct bnge_net *bn)
- static void bnge_init_napi(struct bnge_net *bn)
- {
- 	struct bnge_dev *bd = bn->bd;
--	struct bnge_napi *bnapi;
-+	struct bnge_nq_info *bnq;
- 	int i;
- 
- 	for (i = 0; i < bd->nq_nr_rings; i++) {
- 		int map_idx;
- 
--		bnapi = bn->bnapi[i];
--		map_idx = bnapi->nq_ring.ring_struct.map_idx;
--		netif_napi_add_config_locked(bn->netdev, &bnapi->napi,
--					     bnge_napi_poll, bnapi->index);
--		netif_napi_set_irq_locked(&bnapi->napi,
-+		bnq = bn->bnq_array[i];
-+		map_idx = bnq->nq_ring.ring_struct.map_idx;
-+		netif_napi_add_config_locked(bn->netdev, &bnq->napi,
-+					     bnge_napi_poll, bnq->index);
-+		netif_napi_set_irq_locked(&bnq->napi,
- 					  bd->irq_tbl[map_idx].vector);
- 	}
- }
-@@ -2950,9 +2959,9 @@ static void bnge_del_napi(struct bnge_net *bn)
- 		netif_queue_set_napi(bn->netdev, i, NETDEV_QUEUE_TYPE_TX, NULL);
- 
- 	for (i = 0; i < bd->nq_nr_rings; i++) {
--		struct bnge_napi *bnapi = bn->bnapi[i];
-+		struct bnge_nq_info *bnq = bn->bnq_array[i];
- 
--		__netif_napi_del_locked(&bnapi->napi);
-+		__netif_napi_del_locked(&bnq->napi);
- 	}
- 
- 	/* Wait for RCU grace period after removing NAPI instances */
-@@ -2963,39 +2972,39 @@ static int bnge_nq0_init(struct bnge_net *bn)
- {
- 	struct bnge_nq_ring_info *nqr;
- 	struct bnge_dev *bd = bn->bd;
--	struct bnge_napi *bnapi;
-+	struct bnge_nq_info *bnq;
- 	struct bnge_irq *irq;
- 	int rc;
- 
- 	/* NQ0 helpers hard-code NQ index 0 */
- 	BUILD_BUG_ON(BNGE_FIRST_OPEN_NQ != 1);
- 
--	bnapi = kzalloc_obj(*bnapi);
--	if (!bnapi)
-+	bnq = kzalloc_obj(*bnq);
-+	if (!bnq)
- 		return -ENOMEM;
- 
--	bnapi->bn = bn;
--	bnapi->index = 0;
--	bn->nq0 = bnapi;
--	nqr = &bnapi->nq_ring;
-+	bnq->bn = bn;
-+	bnq->index = 0;
-+	bn->nq0 = bnq;
-+	nqr = &bnq->nq_ring;
- 
- 	/* NQ0 always sits at irq_tbl[0], independent of the aux vector count.
+@@ -2992,7 +2986,7 @@ static int bnge_nq0_init(struct bnge_net *bn)
  	 * Its ring size is fixed here; a later change to bn->cp_* must
  	 * re-create NQ0.
  	 */
--	rc = bnge_alloc_nq(bn, bnapi, 0);
-+	rc = bnge_alloc_nq(bn, bnq, 0);
+-	rc = bnge_alloc_nq(bn, bnq, 0);
++	rc = bnge_alloc_nq(bn, bnq);
  	if (rc)
--		goto err_free_bnapi;
-+		goto err_free_bnq;
+ 		goto err_free_bnq;
  
- 	irq = &bd->irq_tbl[nqr->ring_struct.map_idx];
- 	irq->handler = bnge_nq0_msix;
- 	snprintf(irq->name, sizeof(irq->name), "%s-nq0", pci_name(bd->pdev));
+@@ -3170,12 +3164,6 @@ static int bnge_open_core(struct bnge_net *bn)
+ 		return rc;
+ 	}
  
--	rc = bnge_nq_request_irq(bn, bnapi);
-+	rc = bnge_nq_request_irq(bn, bnq);
- 	if (rc)
- 		goto err_free_nq;
+-	rc = bnge_reserve_rings(bd);
+-	if (rc) {
+-		netdev_err(bn->netdev, "bnge_reserve_rings err: %d\n", rc);
+-		goto err_if_change;
+-	}
+-
+ 	disable_irq(vector0);
+ 	cancel_work_sync(&bn->nq0_work);
  
--	rc = bnge_hwrm_nq_alloc(bn, bnapi);
-+	rc = bnge_hwrm_nq_alloc(bn, bnq);
- 	if (rc)
- 		goto err_free_irq;
- 
-@@ -3015,13 +3024,13 @@ static int bnge_nq0_init(struct bnge_net *bn)
- 	return 0;
- 
- err_free_hwrm:
--	bnge_hwrm_nq_free(bn, bnapi);
-+	bnge_hwrm_nq_free(bn, bnq);
- err_free_irq:
--	bnge_nq_free_irq(bn, bnapi);
-+	bnge_nq_free_irq(bn, bnq);
- err_free_nq:
--	bnge_free_nq(bn, bnapi);
--err_free_bnapi:
--	kfree(bnapi);
-+	bnge_free_nq(bn, bnq);
-+err_free_bnq:
-+	kfree(bnq);
- 	bn->nq0 = NULL;
+@@ -3243,7 +3231,6 @@ static int bnge_open_core(struct bnge_net *bn)
+ 	/* Drop CQ notifications left by the failed bring-up; re-arms NQ0 */
+ 	bnge_nq0_poll(bn);
+ 	enable_irq(vector0);
+-err_if_change:
+ 	bnge_hwrm_if_change(bd, false);
  	return rc;
  }
-@@ -3034,13 +3043,13 @@ static void bnge_nq0_quiesce(struct bnge_net *bn)
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
+index 1fe2242df738..48863fad0662 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
+@@ -6,6 +6,7 @@
+ #include <linux/pci.h>
+ #include <linux/ethtool.h>
+ #include <linux/netdevice.h>
++#include <net/netdev_lock.h>
  
- static void bnge_nq0_uninit(struct bnge_net *bn)
+ #include "bnge.h"
+ #include "bnge_hwrm.h"
+@@ -14,16 +15,6 @@
+ #include "bnge_vnic.h"
+ #include "bnge_filter.h"
+ 
+-static u16 bnge_num_tx_to_cp(struct bnge_dev *bd, u16 tx)
+-{
+-	u16 tcs = bd->num_tc;
+-
+-	if (!tcs)
+-		tcs = 1;
+-
+-	return tx / tcs;
+-}
+-
+ static u16 bnge_get_max_func_irqs(struct bnge_dev *bd)
  {
--	struct bnge_napi *bnapi = bn->nq0;
-+	struct bnge_nq_info *bnq = bn->nq0;
- 
- 	bnge_nq0_quiesce(bn);
- 
--	bnge_hwrm_nq_free(bn, bnapi);
--	bnge_free_nq(bn, bnapi);
--	kfree(bnapi);
-+	bnge_hwrm_nq_free(bn, bnq);
-+	bnge_free_nq(bn, bnq);
-+	kfree(bnq);
- 	bn->nq0 = NULL;
+ 	struct bnge_hw_resc *hw_resc = &bd->hw_resc;
+@@ -31,66 +22,63 @@ static u16 bnge_get_max_func_irqs(struct bnge_dev *bd)
+ 	return min_t(u16, hw_resc->max_irqs, hw_resc->max_nqs);
  }
  
-@@ -3281,7 +3290,7 @@ static void bnge_get_ring_stats64(struct bnge_dev *bd,
- 	int i;
- 
- 	for (i = 0; i < bd->nq_nr_rings; i++) {
--		struct bnge_napi *bnapi = bn->bnapi[i];
-+		struct bnge_nq_info *bnq = bn->bnq_array[i];
- 		u64 tx_bytes, tx_packets, tx_dropped;
- 		u64 multicast, rx_missed_errors;
- 		struct bnge_nq_ring_info *nqr;
-@@ -3289,7 +3298,7 @@ static void bnge_get_ring_stats64(struct bnge_dev *bd,
- 		unsigned int start;
- 		u64 *sw;
- 
--		nqr = &bnapi->nq_ring;
-+		nqr = &bnq->nq_ring;
- 		sw = nqr->stats.sw_stats;
- 
- 		do {
-@@ -3403,11 +3412,11 @@ static void bnge_save_ring_stats(struct bnge_net *bn)
- 	int i;
- 
- 	for (i = 0; i < bn->bd->nq_nr_rings; i++) {
--		struct bnge_napi *bnapi = bn->bnapi[i];
-+		struct bnge_nq_info *bnq = bn->bnq_array[i];
- 		struct bnge_nq_ring_info *nqr;
- 		u64 *sw;
- 
--		nqr = &bnapi->nq_ring;
-+		nqr = &bnq->nq_ring;
- 		sw = nqr->stats.sw_stats;
- 
- 		rx_save->packets += BNGE_GET_RING_STATS64(sw, rx_ucast_pkts);
-@@ -3525,10 +3534,10 @@ static void bnge_get_queue_stats_rx(struct net_device *dev, int i,
- 	struct bnge_nq_ring_info *nqr;
- 	u64 *sw;
- 
--	if (!bn->bnapi)
-+	if (!bn->bnq_array)
- 		return;
- 
--	nqr = &bn->bnapi[i]->nq_ring;
-+	nqr = &bn->bnq_array[i]->nq_ring;
- 	sw = nqr->stats.sw_stats;
- 
- 	stats->packets = 0;
-@@ -3550,14 +3559,14 @@ static void bnge_get_queue_stats_tx(struct net_device *dev, int i,
- 				    struct netdev_queue_stats_tx *stats)
+-static unsigned int bnge_get_max_func_stat_ctxs(struct bnge_dev *bd)
+-{
+-	return bd->hw_resc.max_stat_ctxs;
+-}
+-
+ bool bnge_aux_has_enough_resources(struct bnge_dev *bd)
  {
- 	struct bnge_net *bn = netdev_priv(dev);
--	struct bnge_napi *bnapi;
-+	struct bnge_nq_info *bnq;
- 	u64 *sw;
+-	unsigned int max_stat_ctxs;
+-
+-	max_stat_ctxs = bnge_get_max_func_stat_ctxs(bd);
+-	if (max_stat_ctxs <= BNGE_MIN_ROCE_STAT_CTXS ||
+-	    bd->nq_nr_rings == max_stat_ctxs)
+-		return false;
+-
+-	return true;
++	return bnge_is_roce_en(bd) &&
++	       bd->aux_num_msix >= BNGE_MIN_ROCE_NQS &&
++	       bd->aux_num_stat_ctxs >= BNGE_MIN_ROCE_STAT_CTXS;
+ }
  
- 	if (!bn->tx_ring)
- 		return;
+-static unsigned int bnge_get_max_func_cp_rings(struct bnge_dev *bd)
++static int bnge_aux_get_dflt_msix(void)
+ {
+-	return bd->hw_resc.max_cp_rings;
++	return clamp_t(int, num_online_cpus() + 1, BNGE_MIN_ROCE_NQS,
++		       BNGE_MAX_ROCE_MSIX);
+ }
  
--	bnapi = bn->tx_ring[bn->tx_ring_map[i]].bnapi;
--	sw = bnapi->nq_ring.stats.sw_stats;
-+	bnq = bn->tx_ring[bn->tx_ring_map[i]].bnq;
-+	sw = bnq->nq_ring.stats.sw_stats;
+-static int bnge_aux_get_dflt_msix(struct bnge_dev *bd)
++/* Each usable vector needs both a PCI allocation and a firmware NQ. */
++static u16 bnge_avail_vectors(struct bnge_dev *bd)
+ {
+-	int roce_msix = BNGE_MAX_ROCE_MSIX;
+-
+-	return min_t(int, roce_msix, num_online_cpus() + 1);
++	return min(bd->irqs_acquired, bd->l2_res_pool.nq);
+ }
  
- 	stats->packets = 0;
- 	stats->packets += BNGE_GET_RING_STATS64(sw, tx_ucast_pkts);
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.h b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.h
-index acd9c5045106..0ac455c0ccb8 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.h
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.h
-@@ -323,9 +323,9 @@ struct bnge_net {
- 	u32			hash_seed;
- 	u64			toeplitz_prefix;
+-u16 bnge_aux_get_msix(struct bnge_dev *bd)
++/* An unloaded auxiliary driver lends its extra NQs to L2. */
++static u16 bnge_l2_nq_limit(struct bnge_dev *bd)
+ {
+-	if (bnge_is_roce_en(bd))
+-		return bd->aux_num_msix;
++	u16 hold = bnge_is_roce_en(bd) ? bd->aux_num_msix : 0;
++	u16 vectors = bnge_avail_vectors(bd);
  
--	/* Lives from probe to remove. bnapi[0] points to it. */
--	struct bnge_napi		*nq0;
--	struct bnge_napi		**bnapi;
-+	/* Lives from probe to remove. bnq_array[0] points to it. */
-+	struct bnge_nq_info		*nq0;
-+	struct bnge_nq_info		**bnq_array;
+-	return 0;
++	return vectors > hold ? vectors - hold : 0;
+ }
  
- 	struct bnge_rx_ring_info	*rx_ring;
- 	struct bnge_tx_ring_info	*tx_ring;
-@@ -453,12 +453,12 @@ void bnge_set_ring_params(struct bnge_dev *bd);
- #define BNGE_MAX_RX_JUM_DESC_CNT	(RX_DESC_CNT * MAX_RX_AGG_PAGES - 1)
- #define BNGE_MAX_TX_DESC_CNT		(TX_DESC_CNT * MAX_TX_PAGES - 1)
+-static void bnge_aux_set_msix_num(struct bnge_dev *bd, u16 num)
++/* NQ0 owns slot 0. The data NQs are anchored at the top of the usable
++ * vectors, so RoCE grows up from slot 1 and L2 grows down without either
++ * having to move an IRQ the other already holds.
++ */
++int bnge_nq_irq_idx(struct bnge_dev *bd, int nq_idx)
+ {
+-	if (bnge_is_roce_en(bd))
+-		bd->aux_num_msix = num;
++	if (nq_idx < BNGE_FIRST_OPEN_NQ)
++		return nq_idx;
++
++	return bnge_avail_vectors(bd) - nq_idx;
+ }
  
--#define BNGE_MAX_TXR_PER_NAPI	8
-+#define BNGE_MAX_TXR_PER_NQ	8
+-static u16 bnge_aux_get_stat_ctxs(struct bnge_dev *bd)
++/* Give RoCE the vectors from slot 1 up to the lowest slot L2's data NQs
++ * hold, at most what it asks for.
++ */
++int bnge_aux_alloc_msix(struct bnge_dev *bd)
+ {
+-	if (bnge_is_roce_en(bd))
+-		return bd->aux_num_stat_ctxs;
++	int lowest = bnge_avail_vectors(bd);
++	int msix;
  
--#define bnge_for_each_napi_tx(iter, bnapi, txr)		\
--	for (iter = 0, txr = (bnapi)->tx_ring[0]; txr;	\
--	     txr = (iter < BNGE_MAX_TXR_PER_NAPI - 1) ?	\
--	     (bnapi)->tx_ring[++iter] : NULL)
-+#define bnge_for_each_nq_tx(iter, bnq, txr)		\
-+	for (iter = 0, txr = (bnq)->tx_ring[0]; txr;	\
-+	     txr = (iter < BNGE_MAX_TXR_PER_NQ - 1) ?	\
-+	     (bnq)->tx_ring[++iter] : NULL)
+-	return 0;
+-}
++	if (bd->nq_nr_rings > BNGE_FIRST_OPEN_NQ)
++		lowest = bnge_nq_irq_idx(bd, bd->nq_nr_rings - 1);
  
- #define DB_EPOCH(db, idx)	(((idx) & (db)->db_epoch_mask) <<	\
- 				 ((db)->db_epoch_shift))
-@@ -499,7 +499,7 @@ struct nqe_cn {
- 				 NQ_CN_TOGGLE_SFT)
+-static void bnge_aux_set_stat_ctxs(struct bnge_dev *bd, u16 num_aux_ctx)
+-{
+-	if (bnge_is_roce_en(bd))
+-		bd->aux_num_stat_ctxs = num_aux_ctx;
+-}
++	msix = min(bnge_aux_get_dflt_msix(), lowest - BNGE_FIRST_OPEN_NQ);
++	if (msix < BNGE_MIN_ROCE_NQS)
++		return -ENOMEM;
  
- struct bnge_cp_ring_info {
--	struct bnge_napi	*bnapi;
-+	struct bnge_nq_info	*bnq;
- 	dma_addr_t		*desc_mapping;
- 	struct tx_cmp		**desc_ring;
- 	struct bnge_ring_struct	ring_struct;
-@@ -514,7 +514,7 @@ struct bnge_cp_ring_info {
+-static u16 bnge_func_stat_ctxs_demand(struct bnge_dev *bd)
+-{
+-	return bd->nq_nr_rings + bnge_aux_get_stat_ctxs(bd);
++	bd->aux_num_msix = msix;
++	return 0;
+ }
+ 
+ static int bnge_get_dflt_aux_stat_ctxs(struct bnge_dev *bd)
+@@ -107,103 +95,6 @@ static int bnge_get_dflt_aux_stat_ctxs(struct bnge_dev *bd)
+ 	return stat_ctx;
+ }
+ 
+-static u16 bnge_nqs_demand(struct bnge_dev *bd)
+-{
+-	return bd->nq_nr_rings + bnge_aux_get_msix(bd);
+-}
+-
+-static u16 bnge_tx_rings_demand(struct bnge_dev *bd)
+-{
+-	u16 tx_rings = bd->tx_nr_rings;
+-
+-	if (bnge_is_roce_en(bd))
+-		tx_rings += 1; /* For MPC TX ring */
+-
+-	return tx_rings;
+-}
+-
+-static u16 bnge_cprs_demand(struct bnge_dev *bd)
+-{
+-	u16 cprs = bd->tx_nr_rings + bd->rx_nr_rings;
+-
+-	if (bnge_is_roce_en(bd))
+-		cprs += 1; /* For MPC CQ ring */
+-
+-	return cprs;
+-}
+-
+-static u16 bnge_get_avail_msix(struct bnge_dev *bd, int num)
+-{
+-	u16 max_irq = bnge_get_max_func_irqs(bd);
+-	u16 total_demand = bd->nq_nr_rings + num;
+-
+-	if (max_irq < total_demand) {
+-		num = max_irq - bd->nq_nr_rings;
+-		if (num <= 0)
+-			return 0;
+-	}
+-
+-	return num;
+-}
+-
+-static u16 bnge_num_cp_to_tx(struct bnge_dev *bd, u16 tx_chunks)
+-{
+-	return tx_chunks * bd->num_tc;
+-}
+-
+-int bnge_fix_rings_count(u16 *rx, u16 *tx, u16 max, bool shared)
+-{
+-	u16 _rx = *rx, _tx = *tx;
+-
+-	if (shared) {
+-		*rx = min_t(u16, _rx, max);
+-		*tx = min_t(u16, _tx, max);
+-	} else {
+-		if (max < 2)
+-			return -ENOMEM;
+-		while (_rx + _tx > max) {
+-			if (_rx > _tx && _rx > 1)
+-				_rx--;
+-			else if (_tx > 1)
+-				_tx--;
+-		}
+-		*rx = _rx;
+-		*tx = _tx;
+-	}
+-
+-	return 0;
+-}
+-
+-static int bnge_adjust_rings(struct bnge_dev *bd, u16 *rx,
+-			     u16 *tx, u16 max_nq, bool sh)
+-{
+-	u16 tx_chunks = bnge_num_tx_to_cp(bd, *tx);
+-
+-	if (tx_chunks != *tx) {
+-		u16 tx_saved = tx_chunks;
+-		int rc;
+-
+-		rc = bnge_fix_rings_count(rx, &tx_chunks, max_nq, sh);
+-		if (rc)
+-			return rc;
+-		if (tx_chunks != tx_saved)
+-			*tx = bnge_num_cp_to_tx(bd, tx_chunks);
+-		return 0;
+-	}
+-
+-	return bnge_fix_rings_count(rx, tx, max_nq, sh);
+-}
+-
+-static unsigned int bnge_get_max_func_rss_ctxs(struct bnge_dev *bd)
+-{
+-	return bd->hw_resc.max_rsscos_ctxs;
+-}
+-
+-static unsigned int bnge_get_max_func_vnics(struct bnge_dev *bd)
+-{
+-	return bd->hw_resc.max_vnics;
+-}
+-
+ int bnge_cal_nr_rss_ctxs(u16 rx_rings)
+ {
+ 	if (!rx_rings)
+@@ -214,48 +105,12 @@ int bnge_cal_nr_rss_ctxs(u16 rx_rings)
+ 		     BNGE_RSS_TABLE_MAX_TBL);
+ }
+ 
+-static u16 bnge_get_total_rss_ctxs(struct bnge_dev *bd,
+-				   struct bnge_hw_rings *hwr)
+-{
+-	u16 rss_ctx = bnge_cal_nr_rss_ctxs(hwr->grp);
+-
+-	rss_ctx *= hwr->vnic;
+-
+-	return rss_ctx;
+-}
+-
+-static u16 bnge_get_total_vnics(struct bnge_dev *bd)
+-{
+-	u16 vnics = BNGE_BASE_VNICS;
+-
+-	if (bd->netdev) {
+-		struct bnge_net *bn = netdev_priv(bd->netdev);
+-
+-		vnics += bn->num_rss_ctx;
+-	}
+-
+-	return vnics;
+-}
+-
+ u32 bnge_get_rxfh_indir_size(struct bnge_dev *bd)
+ {
+ 	return bnge_cal_nr_rss_ctxs(bd->rx_nr_rings) *
+ 	       BNGE_RSS_TABLE_ENTRIES;
+ }
+ 
+-static u16 bnge_get_max_rss_ring(struct bnge_dev *bd)
+-{
+-	u32 i, tbl_size, max_ring = 0;
+-
+-	if (!bd->rss_indir_tbl)
+-		return 0;
+-
+-	tbl_size = bnge_get_rxfh_indir_size(bd);
+-	for (i = 0; i < tbl_size; i++)
+-		max_ring = max_t(u32, max_ring, bd->rss_indir_tbl[i]);
+-	return max_ring;
+-}
+-
+ static void bnge_copy_reserved_rings(struct bnge_dev *bd,
+ 				     struct bnge_hw_rings *hwr)
+ {
+@@ -265,405 +120,283 @@ static void bnge_copy_reserved_rings(struct bnge_dev *bd,
+ 	hwr->rx = hw_resc->resv_rx_rings;
+ 	hwr->nq = hw_resc->resv_irqs;
+ 	hwr->cmpl = hw_resc->resv_cp_rings;
+-	hwr->grp = hw_resc->resv_hw_ring_grps;
+ 	hwr->vnic = hw_resc->resv_vnics;
+ 	hwr->stat = hw_resc->resv_stat_ctxs;
+ 	hwr->rss_ctx = hw_resc->resv_rsscos_ctxs;
+ }
+ 
+-static bool bnge_rings_ok(struct bnge_hw_rings *hwr)
++/* Reserve just the firmware NQ ceiling for the PCI vector allocation. */
++int bnge_reserve_nq(struct bnge_dev *bd)
+ {
+-	/* The default and the NTUPLE VNICs each need a full set of RSS
+-	 * contexts for the final number of ring groups.
+-	 */
+-	return hwr->tx && hwr->rx && hwr->nq && hwr->grp &&
+-	       hwr->vnic >= BNGE_BASE_VNICS && hwr->stat && hwr->cmpl &&
+-	       hwr->rss_ctx >= bnge_cal_nr_rss_ctxs(hwr->grp) * BNGE_BASE_VNICS;
+-}
+-
+-static bool bnge_need_reserve_rings(struct bnge_dev *bd)
+-{
+-	struct bnge_hw_resc *hw_resc = &bd->hw_resc;
+-	u16 cprs = bnge_cprs_demand(bd);
+-	u16 rx = bd->rx_nr_rings, stat;
+-	u16 nqs = bnge_nqs_demand(bd);
+-	struct bnge_hw_rings hwr = {};
+-
+-	if (hw_resc->resv_tx_rings != bnge_tx_rings_demand(bd))
+-		return true;
+-
+-	hwr.grp = bd->rx_nr_rings;
+-	hwr.vnic = bnge_get_total_vnics(bd);
+-
+-	if (bnge_is_agg_reqd(bd))
+-		rx <<= 1;
+-	stat = bnge_func_stat_ctxs_demand(bd);
+-	if (hw_resc->resv_rx_rings != rx || hw_resc->resv_cp_rings != cprs ||
+-	    hw_resc->resv_vnics != hwr.vnic ||
+-	    hw_resc->resv_rsscos_ctxs != bnge_get_total_rss_ctxs(bd, &hwr) ||
+-	    hw_resc->resv_stat_ctxs != stat)
+-		return true;
+-	if (hw_resc->resv_irqs != nqs)
+-		return true;
+-
+-	return false;
+-}
+-
+-int bnge_reserve_rings(struct bnge_dev *bd)
+-{
+-	u16 aux_dflt_msix = bnge_aux_get_dflt_msix(bd);
+-	struct bnge_hw_rings hwr = {0};
+-	u16 rx_rings, old_rx_rings;
+-	u16 nq = bd->nq_nr_rings;
+-	bool indir_lost = false;
+-	u16 aux_msix = 0;
+-	bool rx_changed;
+-	bool sh = false;
+-	u16 tx_cp;
++	struct bnge_hw_rings res = { .nq = bnge_get_max_func_irqs(bd) };
+ 	int rc;
+ 
+-	if (!bnge_need_reserve_rings(bd))
+-		return 0;
+-
+-	if (!bnge_aux_registered(bd)) {
+-		aux_msix = bnge_get_avail_msix(bd, aux_dflt_msix);
+-		if (!aux_msix)
+-			bnge_aux_set_stat_ctxs(bd, 0);
+-
+-		if (aux_msix > aux_dflt_msix)
+-			aux_msix = aux_dflt_msix;
+-		hwr.nq = nq + aux_msix;
+-	} else {
+-		hwr.nq = bnge_nqs_demand(bd);
+-	}
+-
+-	hwr.tx = bnge_tx_rings_demand(bd);
+-	hwr.rx = bd->rx_nr_rings;
+-	if (bd->flags & BNGE_EN_SHARED_CHNL)
+-		sh = true;
+-	hwr.cmpl = bnge_cprs_demand(bd);
+-
+-	hwr.vnic = bnge_get_total_vnics(bd);
+-
+-	if (bnge_is_agg_reqd(bd))
+-		hwr.rx <<= 1;
+-	hwr.grp = bd->rx_nr_rings;
+-	hwr.rss_ctx = bnge_get_total_rss_ctxs(bd, &hwr);
+-	hwr.stat = bnge_func_stat_ctxs_demand(bd);
+-	old_rx_rings = bd->hw_resc.resv_rx_rings;
+-
+-	rc = bnge_hwrm_reserve_rings(bd, &hwr);
+-	if (rc)
+-		return rc;
+-
+-	bnge_copy_reserved_rings(bd, &hwr);
+-
+-	/* Exclude the MPC reservation before adjusting the L2 rings. */
+-	if (bnge_is_roce_en(bd)) {
+-		if (hwr.tx <= 1 || hwr.cmpl <= 2)
+-			return -ENOMEM;
+-		hwr.tx--;
+-		hwr.cmpl--;
+-	}
+-
+-	rx_rings = hwr.rx;
+-	if (bnge_is_agg_reqd(bd)) {
+-		if (hwr.rx >= 2)
+-			rx_rings = hwr.rx >> 1;
+-		else
+-			return -ENOMEM;
+-	}
+-
+-	rx_rings = min_t(u16, rx_rings, hwr.grp);
+-	hwr.nq = min_t(u16, hwr.nq, bd->nq_nr_rings);
+-	if (hwr.stat > bnge_aux_get_stat_ctxs(bd))
+-		hwr.stat -= bnge_aux_get_stat_ctxs(bd);
+-	hwr.nq = min_t(u16, hwr.nq, hwr.stat);
+-
+-	/* Adjust the rings */
+-	rc = bnge_fix_rings_count(&rx_rings, &hwr.tx, hwr.cmpl, false);
++	rc = bnge_hwrm_reserve_rings(bd, &res);
+ 	if (rc)
+ 		return rc;
+-	rc = bnge_adjust_rings(bd, &rx_rings, &hwr.tx, hwr.nq, sh);
+-	if (rc)
+-		return rc;
+-	if (bnge_is_agg_reqd(bd))
+-		hwr.rx = rx_rings << 1;
+-	tx_cp = hwr.tx;
+-	hwr.nq = sh ? max_t(u16, tx_cp, rx_rings) : tx_cp + rx_rings;
+-
+-	/* One ring group per rx ring, so rss_ctx is checked against the final
+-	 * rx ring count. Fail before the driver ring counts (tx, rx and nq) are
+-	 * changed, so that a failed call does not leave reduced counts behind
+-	 * for the next call to find unchanged.
+-	 */
+-	hwr.grp = rx_rings;
+-	if (!bnge_rings_ok(&hwr))
++	if (!bd->hw_resc.resv_irqs)
+ 		return -ENOMEM;
+ 
+-	bd->tx_nr_rings = hwr.tx;
+-	if (!bd->num_tc)
+-		bd->tx_nr_rings_per_tc = bd->tx_nr_rings;
+-
+-	rx_changed = rx_rings != bd->rx_nr_rings;
+-	if (rx_changed) {
+-		dev_warn(bd->dev, "RX rings resv reduced to %d than earlier %d requested\n",
+-			 rx_rings, bd->rx_nr_rings);
+-		indir_lost = bd->netdev &&
+-			     netif_is_rxfh_configured(bd->netdev) &&
+-			     (bnge_cal_nr_rss_ctxs(bd->rx_nr_rings) !=
+-			      bnge_cal_nr_rss_ctxs(rx_rings) ||
+-			      bnge_get_max_rss_ring(bd) >= rx_rings);
+-		bnge_check_rss_ctxs_lost(bd, rx_rings);
+-	}
+-
+-	bd->rx_nr_rings = rx_rings;
+-	bd->nq_nr_rings = hwr.nq;
+-
+-	if (old_rx_rings != bd->hw_resc.resv_rx_rings || rx_changed) {
+-		if (!bd->netdev || indir_lost ||
+-		    !netif_is_rxfh_configured(bd->netdev))
+-			bnge_set_dflt_rss_indir_tbl(bd, NULL);
+-		bnge_refill_dflt_rss_ctxs(bd);
+-	}
+-
+-	/* Notify only now, so the notification reports the new ring count
+-	 * and the reset indirection table.
+-	 */
+-	if (indir_lost)
+-		ethtool_rxfh_indir_lost(bd->netdev);
+-
+-	if (!bnge_aux_registered(bd)) {
+-		u16 resv_msix, resv_ctx, aux_ctxs;
+-		struct bnge_hw_resc *hw_resc;
+-
+-		hw_resc = &bd->hw_resc;
+-		resv_msix = hw_resc->resv_irqs - bd->nq_nr_rings;
+-		aux_msix = min_t(u16, resv_msix, aux_msix);
+-		bnge_aux_set_msix_num(bd, aux_msix);
+-		resv_ctx = hw_resc->resv_stat_ctxs  - bd->nq_nr_rings;
+-		aux_ctxs = min(resv_ctx, bnge_aux_get_stat_ctxs(bd));
+-		bnge_aux_set_stat_ctxs(bd, aux_ctxs);
+-	}
+-
+-	return rc;
++	bd->l2_res_pool.nq = bd->hw_resc.resv_irqs;
++	return 0;
+ }
+ 
+-int bnge_alloc_irqs(struct bnge_dev *bd)
++static u16 bnge_mpc_roce_rings(void)
+ {
+-	u16 aux_msix, tx_cp, num_entries, old_rx;
+-	int i, irqs_demand, rc;
+-	u16 max, min = 1;
++	return BNGE_ROCE_MPC_RINGS;
++}
+ 
+-	irqs_demand = bnge_nqs_demand(bd);
+-	max = bnge_get_max_func_irqs(bd);
+-	if (irqs_demand > max)
+-		irqs_demand = max;
++/* The TX rings, and the same number of CQs, that the MPC channels of every
++ * user hold back from L2. Add the rings of a new MPC user here.
++ */
++static u16 bnge_mpc_total_rings(struct bnge_dev *bd)
++{
++	return bnge_is_roce_en(bd) ? bnge_mpc_roce_rings() : 0;
++}
+ 
+-	if (!(bd->flags & BNGE_EN_SHARED_CHNL))
+-		min = 2;
++static bool bnge_l2_min_ok(const struct bnge_hw_rings *res)
++{
++	return res->nq >= BNGE_MIN_L2_NQS && res->tx >= BNGE_MIN_L2_TX_RINGS &&
++	       res->cmpl >= BNGE_MIN_L2_CMPL_RINGS &&
++	       res->rx >= BNGE_POOL_RX_PER_CHAN &&
++	       res->stat >= BNGE_MIN_L2_STAT_CTXS &&
++	       res->vnic >= BNGE_MIN_L2_VNICS &&
++	       res->rss_ctx >= BNGE_MIN_L2_RSS_CTXS;
++}
+ 
+-	irqs_demand = pci_alloc_irq_vectors(bd->pdev, min, irqs_demand,
+-					    PCI_IRQ_MSIX);
+-	aux_msix = bnge_aux_get_msix(bd);
+-	if (irqs_demand < 0 || irqs_demand < aux_msix + min) {
+-		rc = -ENODEV;
+-		goto err_free_irqs;
+-	}
++static bool bnge_roce_min_ok(const struct bnge_dev *bd,
++			     const struct bnge_hw_rings *res)
++{
++	return res->tx >= BNGE_MIN_L2_TX_RINGS + bnge_mpc_roce_rings() &&
++	       res->cmpl >= BNGE_MIN_L2_CMPL_RINGS + bnge_mpc_roce_rings() &&
++	       res->stat >= BNGE_MIN_L2_STAT_CTXS + bd->aux_num_stat_ctxs &&
++	       res->nq >= BNGE_MIN_L2_NQS + BNGE_MIN_ROCE_NQS;
++}
+ 
+-	num_entries = irqs_demand;
+-	if (pci_msix_can_alloc_dyn(bd->pdev))
+-		num_entries = max;
+-	bd->irq_tbl = kzalloc_objs(*bd->irq_tbl, num_entries);
+-	if (!bd->irq_tbl) {
+-		rc = -ENOMEM;
+-		goto err_free_irqs;
+-	}
++static void bnge_roce_drop(struct bnge_dev *bd)
++{
++	dev_warn(bd->dev, "Insufficient reserved resources for RoCE\n");
++	bd->flags &= ~BNGE_EN_ROCE;
++	bd->aux_num_msix = 0;
++	bd->aux_num_stat_ctxs = 0;
++}
+ 
+-	for (i = 0; i < irqs_demand; i++)
+-		bd->irq_tbl[i].vector = pci_irq_vector(bd->pdev, i);
++/* NQs are shared by TX traffic classes, but each TX ring needs a CQ. Reserve
++ * for the worst case: every channel with TCs and XDP TX rings, and the MPC
++ * rings of every user.
++ */
++static void bnge_build_max_res(struct bnge_dev *bd, struct bnge_hw_rings *res)
++{
++	u8 max_tc = clamp_t(u8, bd->max_tc, 1, BNGE_MAX_QUEUE);
++	struct bnge_hw_resc *hw = &bd->hw_resc;
++	u16 rx_per = BNGE_POOL_RX_PER_CHAN;
++	unsigned int tx, l2_tx, cmpl;
++	u16 rx;
++
++	res->nq = bd->irqs_acquired;
++	rx = min_t(u16, hw->max_rx_rings / rx_per, res->nq);
++	rx = min_t(u16, rx, BNGE_MAX_RSS_TABLE_ENTRIES);
++	res->rx = rx * rx_per;
++	/* XDP TX rings run on the RX channels' NQs and need no NQ of their own. */
++	l2_tx = res->nq * max_tc + rx * BNGE_XDP_TX_PER_NAPI;
++	/* Leave TX rings and CQs for the MPC channels. */
++	tx = l2_tx + bnge_mpc_total_rings(bd);
++	res->tx = min_t(unsigned int, hw->max_tx_rings, tx);
++	cmpl = rx + l2_tx + bnge_mpc_total_rings(bd);
++	res->cmpl = min_t(unsigned int, hw->max_cp_rings, cmpl);
++	res->stat = min_t(unsigned int, res->nq, hw->max_stat_ctxs);
++	res->vnic = hw->max_vnics;
++	res->rss_ctx = hw->max_rsscos_ctxs;
++}
++
++int bnge_reserve_resources(struct bnge_dev *bd)
++{
++	struct bnge_hw_rings res = {};
++	int rc;
+ 
+-	bd->irqs_acquired = irqs_demand;
+-	/* Reduce rings based upon num of vectors allocated.
+-	 * We dont need to consider NQs as they have been calculated
+-	 * and must be more than irqs_demand.
+-	 */
+-	old_rx = bd->rx_nr_rings;
+-	rc = bnge_adjust_rings(bd, &bd->rx_nr_rings,
+-			       &bd->tx_nr_rings,
+-			       irqs_demand - aux_msix, min == 1);
++	bnge_build_max_res(bd, &res);
++	rc = bnge_hwrm_reserve_rings(bd, &res);
+ 	if (rc)
+-		goto err_free_irqs;
++		return rc;
+ 
+-	/* The indirection table may point at rings that were just removed */
+-	if (bd->rx_nr_rings != old_rx)
+-		bnge_set_dflt_rss_indir_tbl(bd, NULL);
++	/* The QCFG reply after FUNC_CFG is the grant for every resource,
++	 * VNICs and RSS contexts included, as in bnxt_en. The pool must not
++	 * claim more than was reserved.
++	 */
++	bnge_copy_reserved_rings(bd, &res);
++	if (!bnge_l2_min_ok(&res))
++		return -ENOMEM;
+ 
+-	tx_cp = bnge_num_tx_to_cp(bd, bd->tx_nr_rings);
+-	bd->nq_nr_rings = (min == 1) ?
+-		max_t(u16, tx_cp, bd->rx_nr_rings) :
+-		tx_cp + bd->rx_nr_rings;
++	/* Preserve L2's minimum and admit RoCE. RoCE's NQs stay in the full
++	 * pool and bnge_l2_nq_limit() holds them from L2.
++	 */
++	if (bnge_is_roce_en(bd)) {
++		if (bnge_roce_min_ok(bd, &res)) {
++			res.tx -= bnge_mpc_roce_rings();
++			res.cmpl -= bnge_mpc_roce_rings();
++			res.stat -= bd->aux_num_stat_ctxs;
++			bd->aux_num_msix = BNGE_MIN_ROCE_NQS;
++			bd->roce_share_held = true;
++		} else {
++			bnge_roce_drop(bd);
++		}
++	}
+ 
+-	/* Readjust tx_nr_rings_per_tc */
+-	if (!bd->num_tc)
+-		bd->tx_nr_rings_per_tc = bd->tx_nr_rings;
++	bd->l2_res_pool = res;
+ 
+ 	return 0;
+-
+-err_free_irqs:
+-	dev_err(bd->dev, "Failed to allocate IRQs err = %d\n", rc);
+-	bnge_free_irqs(bd);
+-	return rc;
+ }
+ 
+-void bnge_free_irqs(struct bnge_dev *bd)
++/* Give rings that were held back from L2 to the pool again. */
++static void bnge_pool_return(struct bnge_dev *bd, u16 tx, u16 cmpl, u16 stat)
+ {
+-	pci_free_irq_vectors(bd->pdev);
+-	kfree(bd->irq_tbl);
+-	bd->irq_tbl = NULL;
++	struct bnge_hw_rings *pool = &bd->l2_res_pool;
++
++	pool->tx += tx;
++	pool->cmpl += cmpl;
++	pool->stat += stat;
+ }
+ 
+-static void _bnge_get_max_rings(struct bnge_dev *bd, u16 *max_rx,
+-				u16 *max_tx, u16 *max_nq)
++/* Give RoCE's TX/CQ/statistics share back to L2 once RoCE is disabled.
++ *
++ * RoCE is enabled only while the device is probed, so nothing can ask for
++ * the share again before a new probe rebuilds the pool from the firmware
++ * grant. A runtime re-enable path would have to carve the share out again.
++ */
++static void bnge_release_roce_share(struct bnge_dev *bd)
+ {
+-	struct bnge_hw_resc *hw_resc = &bd->hw_resc;
+-	u16 max_ring_grps = 0, max_cp;
+-	int rc;
++	if (!bd->roce_share_held)
++		return;
+ 
+-	*max_tx = hw_resc->max_tx_rings;
+-	*max_rx = hw_resc->max_rx_rings;
+-	*max_nq = min_t(int, bnge_get_max_func_irqs(bd),
+-			hw_resc->max_stat_ctxs);
+-	max_ring_grps = hw_resc->max_hw_ring_grps;
+-	if (bnge_is_agg_reqd(bd))
+-		*max_rx >>= 1;
++	/* The flag may already be clear, so count the rings as they were held. */
++	bnge_pool_return(bd, bnge_mpc_roce_rings(), bnge_mpc_roce_rings(),
++			 bd->aux_num_stat_ctxs);
++	bd->aux_num_msix = 0;
++	bd->aux_num_stat_ctxs = 0;
++	bd->roce_share_held = false;
++}
+ 
+-	max_cp = bnge_get_max_func_cp_rings(bd);
++/* Turn RoCE off and give its share back to L2. */
++void bnge_disable_roce(struct bnge_dev *bd)
++{
++	if (bd->netdev)
++		netdev_assert_locked(bd->netdev);
+ 
+-	/* Leave one TX ring and one completion ring for RoCE MPC. */
+-	if (bnge_is_roce_en(bd)) {
+-		if (*max_tx <= 1 || max_cp <= 2) {
+-			*max_rx = 0;
+-			*max_tx = 0;
+-			return;
+-		}
+-		(*max_tx)--;
+-		max_cp--;
+-	}
++	bd->flags &= ~BNGE_EN_ROCE;
++	bnge_release_roce_share(bd);
++}
+ 
+-	/* Fix RX and TX rings according to number of CPs available */
+-	rc = bnge_fix_rings_count(max_rx, max_tx, max_cp, false);
+-	if (rc) {
+-		*max_rx = 0;
+-		*max_tx = 0;
+-	}
++static u16 bnge_pool_channels(struct bnge_dev *bd, bool shared, bool agg)
++{
++	const struct bnge_hw_rings *pool = &bd->l2_res_pool;
++	u16 rx_per = agg ? BNGE_POOL_RX_PER_CHAN : 1;
++	u16 tcs = max_t(u8, bd->num_tc, 1);
++	u16 xdp, nq_per, ch;
++
++	/* Each channel also owns its XDP TX rings and their CQs. */
++	xdp = rcu_access_pointer(bd->xdp_prog) ? BNGE_XDP_TX_PER_NAPI : 0;
++	/* The NAPI of a channel with XDP cannot also serve its regular TX
++	 * rings, so XDP takes a second NQ per channel.
++	 */
++	nq_per = shared ? 1 + !!xdp : 2;
++	ch = bnge_l2_nq_limit(bd) / nq_per;
++
++	ch = min_t(u16, ch, pool->rx / rx_per);
++	ch = min_t(u16, ch, pool->tx / (tcs + xdp));
++	ch = min_t(u16, ch, pool->cmpl / (tcs + 1 + xdp));
++	ch = min_t(u16, ch, pool->stat / nq_per);
++	ch = min_t(u16, ch, BNGE_MAX_RSS_TABLE_ENTRIES);
++	/* Each RSS context addresses one block of the indirection table, and the
++	 * default and the NTUPLE VNIC each need a full set of them.
++	 */
++	while (ch && bnge_cal_nr_rss_ctxs(ch) * BNGE_BASE_VNICS > pool->rss_ctx)
++		ch--;
+ 
+-	*max_rx = min_t(int, *max_rx, max_ring_grps);
+-	*max_rx = min_t(int, *max_rx, BNGE_MAX_RSS_TABLE_ENTRIES);
++	return ch;
+ }
+ 
+-static int bnge_get_max_rings(struct bnge_dev *bd, u16 *max_rx,
+-			      u16 *max_tx, bool shared)
++/* Fewest usable vectors (K) that let L2 load, plus RoCE when it is enabled.
++ * With fewer than that RoCE cannot load, and with none the probe fails.
++ */
++static u16 bnge_min_vectors(struct bnge_dev *bd, bool with_roce)
+ {
+-	u16 rx, tx, nq;
+-
+-	_bnge_get_max_rings(bd, &rx, &tx, &nq);
+-	*max_rx = rx;
+-	*max_tx = tx;
+-	if (!rx || !tx || !nq)
+-		return -ENOMEM;
++	u16 min = bd->flags & BNGE_EN_SHARED_CHNL ? 1 : 2;
+ 
+-	return bnge_fix_rings_count(max_rx, max_tx, nq, shared);
++	return with_roce ? min + BNGE_MIN_ROCE_NQS : min;
+ }
+ 
+-static int bnge_get_dflt_rings(struct bnge_dev *bd, u16 *max_rx, u16 *max_tx,
+-			       bool shared)
++int bnge_alloc_irqs(struct bnge_dev *bd)
+ {
+-	int rc;
++	u16 min = bnge_min_vectors(bd, bnge_is_roce_en(bd));
++	u16 num_entries;
++	int i, vectors;
+ 
+-	rc = bnge_get_max_rings(bd, max_rx, max_tx, shared);
+-	if (rc) {
+-		dev_info(bd->dev, "Not enough rings available\n");
+-		return rc;
++	/* Vectors are allocated once and kept until bnge_free_irqs(). */
++	if (bd->irq_tbl)
++		return 0;
++	vectors = pci_alloc_irq_vectors(bd->pdev, min, bd->l2_res_pool.nq,
++					PCI_IRQ_MSIX);
++	if ((vectors == -ENOSPC || vectors == -ERANGE) &&
++	    bnge_is_roce_en(bd)) {
++		/* Too few vectors for L2 plus RoCE. L2 needs fewer, so retry
++		 * without RoCE rather than failing the probe. Any other error
++		 * is returned to the caller.
++		 */
++		dev_warn(bd->dev, "Not enough MSI-X vectors for RoCE\n");
++		bd->flags &= ~BNGE_EN_ROCE;
++		min = bnge_min_vectors(bd, false);
++		vectors = pci_alloc_irq_vectors(bd->pdev, min,
++						bd->l2_res_pool.nq,
++						PCI_IRQ_MSIX);
+ 	}
++	if (vectors < 0)
++		return vectors;
+ 
+-	if (bnge_is_roce_en(bd)) {
+-		int max_cp, max_stat, max_irq;
+-
+-		/* Reserve minimum resources for RoCE */
+-		max_cp = bnge_get_max_func_cp_rings(bd);
+-		max_stat = bnge_get_max_func_stat_ctxs(bd);
+-		max_irq = bnge_get_max_func_irqs(bd);
+-		if (max_cp <= BNGE_MIN_ROCE_CP_RINGS ||
+-		    max_irq <= BNGE_MIN_ROCE_CP_RINGS ||
+-		    max_stat <= BNGE_MIN_ROCE_STAT_CTXS)
+-			return 0;
+-
+-		max_cp -= BNGE_MIN_ROCE_CP_RINGS;
+-		max_irq -= BNGE_MIN_ROCE_CP_RINGS;
+-		max_stat -= BNGE_MIN_ROCE_STAT_CTXS;
+-		max_cp = min_t(u16, max_cp, max_irq);
+-		max_cp = min_t(u16, max_cp, max_stat);
+-		rc = bnge_adjust_rings(bd, max_rx, max_tx, max_cp, shared);
+-		if (rc)
+-			rc = 0;
++	num_entries = vectors;
++	if (pci_msix_can_alloc_dyn(bd->pdev))
++		num_entries = bd->l2_res_pool.nq;
++	bd->irq_tbl = kzalloc_objs(*bd->irq_tbl, num_entries);
++	if (!bd->irq_tbl) {
++		pci_free_irq_vectors(bd->pdev);
++		return -ENOMEM;
+ 	}
++	for (i = 0; i < vectors; i++)
++		bd->irq_tbl[i].vector = pci_irq_vector(bd->pdev, i);
++	bd->irqs_acquired = vectors;
+ 
+-	return rc;
++	return 0;
+ }
+ 
+-/* In initial default shared ring setting, each shared ring must have a
+- * RX/TX ring pair.
+- */
+-static void bnge_trim_dflt_sh_rings(struct bnge_dev *bd)
++void bnge_free_irqs(struct bnge_dev *bd)
+ {
+-	bd->nq_nr_rings = min_t(u16, bd->tx_nr_rings_per_tc, bd->rx_nr_rings);
+-	bd->rx_nr_rings = bd->nq_nr_rings;
+-	bd->tx_nr_rings_per_tc = bd->nq_nr_rings;
+-	bd->tx_nr_rings = bd->tx_nr_rings_per_tc;
++	pci_free_irq_vectors(bd->pdev);
++	kfree(bd->irq_tbl);
++	bd->irq_tbl = NULL;
++	bd->irqs_acquired = 0;
+ }
+ 
+-static int bnge_net_init_dflt_rings(struct bnge_dev *bd, bool sh)
++static int bnge_net_init_dflt_rings(struct bnge_dev *bd)
+ {
+-	u16 dflt_rings, max_rx_rings, max_tx_rings;
+-	int rc;
+-
+-	if (sh)
+-		bd->flags |= BNGE_EN_SHARED_CHNL;
++	bool shared = bd->flags & BNGE_EN_SHARED_CHNL;
++	u16 channels;
+ 
+-	dflt_rings = netif_get_num_default_rss_queues();
+-
+-	rc = bnge_get_dflt_rings(bd, &max_rx_rings, &max_tx_rings, sh);
+-	if (rc)
+-		return rc;
+-	bd->rx_nr_rings = min_t(u16, dflt_rings, max_rx_rings);
+-	bd->tx_nr_rings_per_tc = min_t(u16, dflt_rings, max_tx_rings);
+-	if (sh)
+-		bnge_trim_dflt_sh_rings(bd);
+-	else
+-		bd->nq_nr_rings = bd->tx_nr_rings_per_tc + bd->rx_nr_rings;
+-	bd->tx_nr_rings = bd->tx_nr_rings_per_tc;
+-
+-	rc = bnge_reserve_rings(bd);
+-	if (rc && rc != -ENODEV)
+-		dev_warn(bd->dev, "Unable to reserve tx rings\n");
+-	bd->tx_nr_rings_per_tc = bd->tx_nr_rings;
+-	if (sh)
+-		bnge_trim_dflt_sh_rings(bd);
+-
+-	/* Rings may have been reduced, re-reserve them again */
+-	if (bnge_need_reserve_rings(bd)) {
+-		rc = bnge_reserve_rings(bd);
+-		if (rc && rc != -ENODEV)
+-			dev_warn(bd->dev, "Fewer rings reservation failed\n");
+-		bd->tx_nr_rings_per_tc = bd->tx_nr_rings;
+-	}
+-	if (rc) {
+-		bd->tx_nr_rings = 0;
+-		bd->rx_nr_rings = 0;
+-	}
++	channels = min_t(u16, netif_get_num_default_rss_queues(),
++			 bnge_pool_channels(bd, shared, true));
++	if (!channels)
++		return -ENOMEM;
++	bd->rx_nr_rings = channels;
++	bd->tx_nr_rings_per_tc = channels;
++	/* XDP TX rings run on the channels' own NQs, so XDP needs shared
++	 * channels.
++	 */
++	bd->tx_nr_rings_xdp = shared && rcu_access_pointer(bd->xdp_prog) ?
++			      channels * BNGE_XDP_TX_PER_NAPI : 0;
++	bd->tx_nr_rings = channels * max_t(u8, bd->num_tc, 1) +
++			  bd->tx_nr_rings_xdp;
++	bd->nq_nr_rings = shared ? channels * (1 + !!bd->tx_nr_rings_xdp) :
++				   channels * 2;
+ 
+-	return rc;
++	return 0;
+ }
+ 
+ static int bnge_alloc_rss_indir_tbl(struct bnge_dev *bd)
+@@ -681,37 +414,38 @@ static int bnge_alloc_rss_indir_tbl(struct bnge_dev *bd)
+ 	return 0;
+ }
+ 
+-/* Check and reserve hardware resources for a new RSS context */
+-bool bnge_rss_ctx_capable(struct bnge_dev *bd)
++/* VNICs in use: the default and the NTUPLE VNIC, plus one per RSS context. */
++static u16 bnge_total_vnics(struct bnge_dev *bd)
+ {
+-	struct bnge_hw_rings hwr = {};
+-	int max_vnics, max_rss_ctxs;
++	u16 vnics = BNGE_BASE_VNICS;
++
++	if (bd->netdev) {
++		struct bnge_net *bn = netdev_priv(bd->netdev);
++
++		vnics += bn->num_rss_ctx;
++	}
++
++	return vnics;
++}
+ 
+-	hwr.grp = bd->rx_nr_rings;
+-	hwr.vnic = bnge_get_total_vnics(bd) + 1;
+-	/* The RSS context count scales with hwr.vnic, set it first */
+-	hwr.rss_ctx = bnge_get_total_rss_ctxs(bd, &hwr);
+-	max_vnics = bnge_get_max_func_vnics(bd);
+-	max_rss_ctxs = bnge_get_max_func_rss_ctxs(bd);
++/* Check that the pool can hold one more RSS context. Every VNIC needs a full
++ * set of RSS contexts for the ring groups. The pool was reserved at probe, so
++ * nothing is reserved from the firmware here.
++ */
++bool bnge_rss_ctx_capable(struct bnge_dev *bd)
++{
++	const struct bnge_hw_rings *pool = &bd->l2_res_pool;
++	u16 vnics = bnge_total_vnics(bd) + 1;
+ 
+-	if (hwr.vnic > max_vnics || hwr.rss_ctx > max_rss_ctxs) {
++	if (vnics > pool->vnic ||
++	    bnge_cal_nr_rss_ctxs(bd->rx_nr_rings) * vnics > pool->rss_ctx) {
+ 		if (bd->rx_nr_rings > 1)
+ 			dev_warn(bd->dev,
+ 				 "Not enough resources to support RSS context\n");
+ 		return false;
+ 	}
+ 
+-	if (hwr.vnic <= bd->hw_resc.resv_vnics &&
+-	    hwr.rss_ctx <= bd->hw_resc.resv_rsscos_ctxs)
+-		return true;
+-
+-	bnge_hwrm_reserve_rings(bd, &hwr);
+-	if (hwr.vnic <= bd->hw_resc.resv_vnics &&
+-	    hwr.rss_ctx <= bd->hw_resc.resv_rsscos_ctxs)
+-		return true;
+-
+-	dev_warn(bd->dev, "Unable to reserve resources to support RSS context\n");
+-	return false;
++	return true;
+ }
+ 
+ int bnge_net_init_dflt_config(struct bnge_dev *bd)
+@@ -722,7 +456,7 @@ int bnge_net_init_dflt_config(struct bnge_dev *bd)
+ 	if (rc)
+ 		return rc;
+ 
+-	rc = bnge_net_init_dflt_rings(bd, true);
++	rc = bnge_net_init_dflt_rings(bd);
+ 	if (rc)
+ 		goto err_free_tbl;
+ 
+@@ -745,6 +479,5 @@ void bnge_net_uninit_dflt_config(struct bnge_dev *bd)
+ 
+ void bnge_aux_init_dflt_config(struct bnge_dev *bd)
+ {
+-	bd->aux_num_msix = bnge_aux_get_dflt_msix(bd);
+ 	bd->aux_num_stat_ctxs = bnge_get_dflt_aux_stat_ctxs(bd);
+ }
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_resc.h b/drivers/net/ethernet/broadcom/bnge/bnge_resc.h
+index be9e753babc8..f300e55ab6e1 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_resc.h
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_resc.h
+@@ -23,8 +23,6 @@ struct bnge_hw_resc {
+ 	u16	max_rx_rings;
+ 	u16	resv_rx_rings;
+ 	u16	min_hw_ring_grps;
+-	u16	max_hw_ring_grps;
+-	u16	resv_hw_ring_grps;
+ 	u16	min_l2_ctxs;
+ 	u16	max_l2_ctxs;
+ 	u16	min_vnics;
+@@ -45,7 +43,6 @@ struct bnge_hw_resc {
+ struct bnge_hw_rings {
+ 	u16 tx;
+ 	u16 rx;
+-	u16 grp;
+ 	u16 nq;
+ 	u16 cmpl;
+ 	u16 stat;
+@@ -71,8 +68,6 @@ struct bnge_irq {
+ 	struct irq_affinity_notify affinity_notify;
  };
  
- struct bnge_nq_ring_info {
--	struct bnge_napi	*bnapi;
-+	struct bnge_nq_info	*bnq;
- 	dma_addr_t		*desc_mapping;
- 	struct nqe_cn		**desc_ring;
- 	struct bnge_ring_struct	ring_struct;
-@@ -530,7 +530,7 @@ struct bnge_nq_ring_info {
- };
+-int bnge_reserve_rings(struct bnge_dev *bd);
+-int bnge_fix_rings_count(u16 *rx, u16 *tx, u16 max, bool shared);
+ int bnge_alloc_irqs(struct bnge_dev *bd);
+ void bnge_free_irqs(struct bnge_dev *bd);
+ int bnge_net_init_dflt_config(struct bnge_dev *bd);
+@@ -83,6 +78,11 @@ int bnge_cal_nr_rss_ctxs(u16 rx_rings);
+ bool bnge_aux_has_enough_resources(struct bnge_dev *bd);
+ bool bnge_rss_ctx_capable(struct bnge_dev *bd);
  
- struct bnge_rx_ring_info {
--	struct bnge_napi	*bnapi;
-+	struct bnge_nq_info	*bnq;
- 	struct bnge_cp_ring_info	*rx_cpr;
- 	u16			rx_prod;
- 	u16			rx_agg_prod;
-@@ -562,13 +562,13 @@ struct bnge_rx_ring_info {
- };
- 
- struct bnge_tx_ring_info {
--	struct bnge_napi	*bnapi;
-+	struct bnge_nq_info	*bnq;
- 	struct bnge_cp_ring_info	*tx_cpr;
- 	u16			tx_prod;
- 	u16			tx_cons;
- 	u16			tx_hw_cons;
- 	u16			txq_index;
--	u8			tx_napi_idx;
-+	u8			tx_nq_idx;
- 	u8			kick_pending;
- 	struct bnge_db_info	tx_db;
- 
-@@ -583,14 +583,14 @@ struct bnge_tx_ring_info {
- 	struct bnge_ring_struct	tx_ring_struct;
- };
- 
--struct bnge_napi {
-+struct bnge_nq_info {
- 	struct napi_struct		napi;
- 	struct bnge_net			*bn;
- 	int				index;
- 
- 	struct bnge_nq_ring_info	nq_ring;
- 	struct bnge_rx_ring_info	*rx_ring;
--	struct bnge_tx_ring_info	*tx_ring[BNGE_MAX_TXR_PER_NAPI];
-+	struct bnge_tx_ring_info	*tx_ring[BNGE_MAX_TXR_PER_NQ];
- 	u8				events;
- #define BNGE_RX_EVENT			1
- #define BNGE_AGG_EVENT			2
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_rmem.c b/drivers/net/ethernet/broadcom/bnge/bnge_rmem.c
-index bbae84b4157e..67d8f73621d8 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_rmem.c
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_rmem.c
-@@ -429,13 +429,13 @@ void bnge_init_ring_struct(struct bnge_net *bn)
- 	int i, j;
- 
- 	for (i = 0; i < bd->nq_nr_rings; i++) {
--		struct bnge_napi *bnapi = bn->bnapi[i];
-+		struct bnge_nq_info *bnq = bn->bnq_array[i];
- 		struct bnge_ring_mem_info *rmem;
- 		struct bnge_rx_ring_info *rxr;
- 		struct bnge_tx_ring_info *txr;
- 		struct bnge_ring_struct *ring;
- 
--		rxr = bnapi->rx_ring;
-+		rxr = bnq->rx_ring;
- 		if (!rxr)
- 			goto skip_rx;
- 
-@@ -458,7 +458,7 @@ void bnge_init_ring_struct(struct bnge_net *bn)
- 		rmem->vmem = (void **)&rxr->rx_agg_buf_ring;
- 
- skip_rx:
--		bnge_for_each_napi_tx(j, bnapi, txr) {
-+		bnge_for_each_nq_tx(j, bnq, txr) {
- 			ring = &txr->tx_ring_struct;
- 			rmem = &ring->ring_mem;
- 			rmem->nr_pages = bn->tx_nr_pages;
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_txrx.c b/drivers/net/ethernet/broadcom/bnge/bnge_txrx.c
-index 183b071641ba..ca4b488a27f7 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_txrx.c
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_txrx.c
-@@ -31,17 +31,17 @@
- 
- irqreturn_t bnge_msix(int irq, void *dev_instance)
++int bnge_reserve_nq(struct bnge_dev *bd);
++int bnge_reserve_resources(struct bnge_dev *bd);
++void bnge_disable_roce(struct bnge_dev *bd);
++int bnge_aux_alloc_msix(struct bnge_dev *bd);
++
+ static inline u32
+ bnge_adjust_pow_two(u32 total_ent, u16 ent_per_blk)
  {
--	struct bnge_napi *bnapi = dev_instance;
-+	struct bnge_nq_info *bnq = dev_instance;
- 	struct bnge_nq_ring_info *nqr;
- 	struct bnge_net *bn;
- 	u32 cons;
- 
--	bn = bnapi->bn;
--	nqr = &bnapi->nq_ring;
-+	bn = bnq->bn;
-+	nqr = &bnq->nq_ring;
- 	cons = RING_CMP(bn, nqr->nq_raw_cons);
- 
- 	prefetch(&nqr->desc_ring[CP_RING(cons)][CP_IDX(cons)]);
--	napi_schedule(&bnapi->napi);
-+	napi_schedule(&bnq->napi);
- 	return IRQ_HANDLED;
+@@ -94,8 +94,26 @@ bnge_adjust_pow_two(u32 total_ent, u16 ent_per_blk)
+ 	return roundup_pow_of_two(blks + 1);
  }
  
-@@ -50,8 +50,8 @@ irqreturn_t bnge_msix(int irq, void *dev_instance)
-  */
- irqreturn_t bnge_nq0_msix(int irq, void *dev_instance)
- {
--	struct bnge_napi *bnapi = dev_instance;
--	struct bnge_net *bn = bnapi->bn;
-+	struct bnge_nq_info *bnq = dev_instance;
-+	struct bnge_net *bn = bnq->bn;
+-#define BNGE_MAX_ROCE_MSIX		64
+-#define BNGE_MIN_ROCE_CP_RINGS		2
+ #define BNGE_MIN_ROCE_STAT_CTXS		1
  
- 	if (test_bit(BNGE_STATE_NQ0_NAPI, &bn->state))
- 		return bnge_msix(irq, dev_instance);
-@@ -84,13 +84,13 @@ static struct rx_agg_cmp *bnge_get_agg(struct bnge_net *bn,
- static void bnge_reuse_rx_agg_bufs(struct bnge_cp_ring_info *cpr, u16 idx,
- 				   u16 start, u32 agg_bufs, bool tpa)
- {
--	struct bnge_napi *bnapi = cpr->bnapi;
--	struct bnge_net *bn = bnapi->bn;
-+	struct bnge_nq_info *bnq = cpr->bnq;
-+	struct bnge_net *bn = bnq->bn;
- 	struct bnge_rx_ring_info *rxr;
- 	u16 prod, sw_prod;
- 	u32 i;
- 
--	rxr = bnapi->rx_ring;
-+	rxr = bnq->rx_ring;
- 	sw_prod = rxr->rx_sw_agg_prod;
- 	prod = rxr->rx_agg_prod;
- 
-@@ -182,13 +182,13 @@ static u32 __bnge_rx_agg_netmems(struct bnge_net *bn,
- 				 u16 idx, u32 agg_bufs, bool tpa,
- 				 struct sk_buff *skb)
- {
--	struct bnge_napi *bnapi = cpr->bnapi;
-+	struct bnge_nq_info *bnq = cpr->bnq;
- 	struct skb_shared_info *shinfo;
- 	struct bnge_rx_ring_info *rxr;
- 	u32 i, total_frag_len = 0;
- 	u16 prod;
- 
--	rxr = bnapi->rx_ring;
-+	rxr = bnq->rx_ring;
- 	prod = rxr->rx_agg_prod;
- 	shinfo = skb_shinfo(skb);
- 
-@@ -266,8 +266,8 @@ static struct sk_buff *bnge_rx_agg_netmems_skb(struct bnge_net *bn,
- static void bnge_sched_reset_rxr(struct bnge_net *bn,
- 				 struct bnge_rx_ring_info *rxr)
- {
--	if (!rxr->bnapi->in_reset) {
--		rxr->bnapi->in_reset = true;
-+	if (!rxr->bnq->in_reset) {
-+		rxr->bnq->in_reset = true;
- 
- 		/* TODO: Initiate reset task */
- 	}
-@@ -278,16 +278,16 @@ static void bnge_sched_reset_txr(struct bnge_net *bn,
- 				 struct bnge_tx_ring_info *txr,
- 				 u16 curr)
- {
--	struct bnge_napi *bnapi = txr->bnapi;
-+	struct bnge_nq_info *bnq = txr->bnq;
- 
--	if (bnapi->tx_fault)
-+	if (bnq->tx_fault)
- 		return;
- 
- 	netdev_err(bn->netdev, "Invalid Tx completion (ring:%d tx_hw_cons:%u cons:%u prod:%u curr:%u)",
- 		   txr->txq_index, txr->tx_hw_cons,
- 		   txr->tx_cons, txr->tx_prod, curr);
- 	WARN_ON_ONCE(1);
--	bnapi->tx_fault = 1;
-+	bnq->tx_fault = 1;
- 	/* TODO: Initiate reset task */
- }
- 
-@@ -365,7 +365,7 @@ static void bnge_tpa_start(struct bnge_net *bn, struct bnge_rx_ring_info *rxr,
- 	agg_id = bnge_tpa_alloc_agg_idx(rxr, agg_id);
- 	if (unlikely(agg_id == INVALID_HW_RING_ID)) {
- 		netdev_warn(bn->netdev, "Unable to allocate agg ID for ring %d, agg 0x%lx\n",
--			    rxr->bnapi->index, TPA_START_AGG_ID(tpa_start));
-+			    rxr->bnq->index, TPA_START_AGG_ID(tpa_start));
- 		bnge_sched_reset_rxr(bn, rxr);
- 		return;
- 	}
-@@ -450,7 +450,7 @@ static void bnge_tpa_agg(struct bnge_net *bn, struct bnge_rx_ring_info *rxr,
- 	if (unlikely(tpa_info->agg_count >= MAX_SKB_FRAGS)) {
- 		netdev_warn(bn->netdev,
- 			    "TPA completion count %d exceeds limit for ring %d\n",
--			    tpa_info->agg_count, rxr->bnapi->index);
-+			    tpa_info->agg_count, rxr->bnq->index);
- 
- 		bnge_sched_reset_rxr(bn, rxr);
- 		return;
-@@ -462,7 +462,7 @@ static void bnge_tpa_agg(struct bnge_net *bn, struct bnge_rx_ring_info *rxr,
- void bnge_reuse_rx_data(struct bnge_rx_ring_info *rxr, u16 cons, void *data)
- {
- 	struct bnge_sw_rx_bd *cons_rx_buf, *prod_rx_buf;
--	struct bnge_net *bn = rxr->bnapi->bn;
-+	struct bnge_net *bn = rxr->bnq->bn;
- 	struct rx_bd *cons_bd, *prod_bd;
- 	u16 prod = rxr->rx_prod;
- 
-@@ -480,22 +480,22 @@ void bnge_reuse_rx_data(struct bnge_rx_ring_info *rxr, u16 cons, void *data)
- 	prod_bd->rx_bd_haddr = cons_bd->rx_bd_haddr;
- }
- 
--static void bnge_deliver_skb(struct bnge_net *bn, struct bnge_napi *bnapi,
-+static void bnge_deliver_skb(struct bnge_net *bn, struct bnge_nq_info *bnq,
- 			     struct sk_buff *skb)
- {
- 	skb_mark_for_recycle(skb);
--	skb_record_rx_queue(skb, bnapi->index);
--	napi_gro_receive(&bnapi->napi, skb);
-+	skb_record_rx_queue(skb, bnq->index);
-+	napi_gro_receive(&bnq->napi, skb);
- }
- 
--static struct sk_buff *bnge_copy_skb(struct bnge_napi *bnapi, u8 *data,
-+static struct sk_buff *bnge_copy_skb(struct bnge_nq_info *bnq, u8 *data,
- 				     unsigned int len, dma_addr_t mapping)
- {
--	struct bnge_net *bn = bnapi->bn;
-+	struct bnge_net *bn = bnq->bn;
- 	struct bnge_dev *bd = bn->bd;
- 	struct sk_buff *skb;
- 
--	skb = napi_alloc_skb(&bnapi->napi, len);
-+	skb = napi_alloc_skb(&bnq->napi, len);
- 	if (!skb)
- 		return NULL;
- 
-@@ -597,7 +597,7 @@ static struct sk_buff *bnge_tpa_end(struct bnge_net *bn,
- 				    struct rx_tpa_end_cmp_ext *tpa_end1,
- 				    u8 *event)
- {
--	struct bnge_napi *bnapi = cpr->bnapi;
-+	struct bnge_nq_info *bnq = cpr->bnq;
- 	struct net_device *dev = bn->netdev;
- 	struct bnge_tpa_info *tpa_info;
- 	struct bnge_rx_ring_info *rxr;
-@@ -608,7 +608,7 @@ static struct sk_buff *bnge_tpa_end(struct bnge_net *bn,
- 	unsigned int len;
- 	void *data;
- 
--	if (unlikely(bnapi->in_reset)) {
-+	if (unlikely(bnq->in_reset)) {
- 		int rc = bnge_discard_rx(bn, cpr, raw_cons, tpa_end);
- 
- 		if (rc < 0)
-@@ -616,7 +616,7 @@ static struct sk_buff *bnge_tpa_end(struct bnge_net *bn,
- 		return NULL;
- 	}
- 
--	rxr = bnapi->rx_ring;
-+	rxr = bnq->rx_ring;
- 	agg_id = TPA_END_AGG_ID(tpa_end);
- 	agg_id = bnge_lookup_agg_idx(rxr, agg_id);
- 	agg_bufs = TPA_END_AGG_BUFS(tpa_end1);
-@@ -645,7 +645,7 @@ static struct sk_buff *bnge_tpa_end(struct bnge_net *bn,
- 	}
- 
- 	if (len <= bn->rx_copybreak) {
--		skb = bnge_copy_skb(bnapi, data_ptr, len, mapping);
-+		skb = bnge_copy_skb(bnq, data_ptr, len, mapping);
- 		if (!skb) {
- 			bnge_abort_tpa(cpr, idx, agg_bufs);
- 			return NULL;
-@@ -821,7 +821,7 @@ static struct sk_buff *bnge_rx_skb(struct bnge_net *bn,
- static int bnge_rx_pkt(struct bnge_net *bn, struct bnge_cp_ring_info *cpr,
- 		       u32 *raw_cons, u8 *event)
- {
--	struct bnge_napi *bnapi = cpr->bnapi;
-+	struct bnge_nq_info *bnq = cpr->bnq;
- 	struct net_device *dev = bn->netdev;
- 	struct bnge_rx_ring_info *rxr;
- 	u32 tmp_raw_cons, flags, misc;
-@@ -837,7 +837,7 @@ static int bnge_rx_pkt(struct bnge_net *bn, struct bnge_cp_ring_info *cpr,
- 	void *data;
- 	int rc = 0;
- 
--	rxr = bnapi->rx_ring;
-+	rxr = bnq->rx_ring;
- 
- 	tmp_raw_cons = *raw_cons;
- 	cp_cons = RING_CMP(bn, tmp_raw_cons);
-@@ -883,7 +883,7 @@ static int bnge_rx_pkt(struct bnge_net *bn, struct bnge_cp_ring_info *cpr,
- 
- 		rc = -ENOMEM;
- 		if (likely(skb)) {
--			bnge_deliver_skb(bn, bnapi, skb);
-+			bnge_deliver_skb(bn, bnq, skb);
- 			rc = 1;
- 		}
- 		*event |= BNGE_RX_EVENT;
-@@ -935,7 +935,7 @@ static int bnge_rx_pkt(struct bnge_net *bn, struct bnge_cp_ring_info *cpr,
- 	dma_addr = rx_buf->mapping;
- 
- 	if (len <= bn->rx_copybreak) {
--		skb = bnge_copy_skb(bnapi, data_ptr, len, dma_addr);
-+		skb = bnge_copy_skb(bnq, data_ptr, len, dma_addr);
- 		bnge_reuse_rx_data(rxr, cons, data);
- 	} else {
- 		skb = bnge_rx_skb(bn, rxr, cons, data, data_ptr, dma_addr, len);
-@@ -988,7 +988,7 @@ static int bnge_rx_pkt(struct bnge_net *bn, struct bnge_cp_ring_info *cpr,
- 		}
- 	}
- 
--	bnge_deliver_skb(bn, bnapi, skb);
-+	bnge_deliver_skb(bn, bnq, skb);
- 	rc = 1;
- 
- next_rx:
-@@ -1110,36 +1110,36 @@ static void __bnge_tx_int(struct bnge_net *bn, struct bnge_tx_ring_info *txr,
- 				    BNGE_DEV_STATE_CLOSING));
- }
- 
--static void bnge_tx_int(struct bnge_net *bn, struct bnge_napi *bnapi,
-+static void bnge_tx_int(struct bnge_net *bn, struct bnge_nq_info *bnq,
- 			int budget)
- {
- 	struct bnge_tx_ring_info *txr;
- 	int i;
- 
--	bnge_for_each_napi_tx(i, bnapi, txr) {
-+	bnge_for_each_nq_tx(i, bnq, txr) {
- 		if (txr->tx_hw_cons != SW_TX_RING(bn, txr->tx_cons))
- 			__bnge_tx_int(bn, txr, budget);
- 	}
- 
--	bnapi->events &= ~BNGE_TX_CMP_EVENT;
-+	bnq->events &= ~BNGE_TX_CMP_EVENT;
- }
- 
--static void __bnge_poll_work_done(struct bnge_net *bn, struct bnge_napi *bnapi,
-+static void __bnge_poll_work_done(struct bnge_net *bn, struct bnge_nq_info *bnq,
- 				  int budget)
- {
--	struct bnge_rx_ring_info *rxr = bnapi->rx_ring;
-+	struct bnge_rx_ring_info *rxr = bnq->rx_ring;
- 
--	if ((bnapi->events & BNGE_TX_CMP_EVENT) && !bnapi->tx_fault)
--		bnge_tx_int(bn, bnapi, budget);
-+	if ((bnq->events & BNGE_TX_CMP_EVENT) && !bnq->tx_fault)
-+		bnge_tx_int(bn, bnq, budget);
- 
--	if ((bnapi->events & BNGE_RX_EVENT)) {
-+	if ((bnq->events & BNGE_RX_EVENT)) {
- 		bnge_db_write(bn->bd, &rxr->rx_db, rxr->rx_prod);
--		bnapi->events &= ~BNGE_RX_EVENT;
-+		bnq->events &= ~BNGE_RX_EVENT;
- 	}
- 
--	if (bnapi->events & BNGE_AGG_EVENT) {
-+	if (bnq->events & BNGE_AGG_EVENT) {
- 		bnge_db_write(bn->bd, &rxr->rx_agg_db, rxr->rx_agg_prod);
--		bnapi->events &= ~BNGE_AGG_EVENT;
-+		bnq->events &= ~BNGE_AGG_EVENT;
- 	}
- }
- 
-@@ -1210,7 +1210,7 @@ static int bnge_hwrm_handler(struct bnge_net *bn, struct tx_cmp *txcmp)
- static int __bnge_poll_work(struct bnge_net *bn, struct bnge_cp_ring_info *cpr,
- 			    int budget)
- {
--	struct bnge_napi *bnapi = cpr->bnapi;
-+	struct bnge_nq_info *bnq = cpr->bnq;
- 	u32 raw_cons = cpr->cp_raw_cons;
- 	struct tx_cmp *txcmp;
- 	int rx_pkts = 0;
-@@ -1240,7 +1240,7 @@ static int __bnge_poll_work(struct bnge_net *bn, struct bnge_cp_ring_info *cpr,
- 			struct bnge_tx_ring_info *txr;
- 			u16 tx_freed;
- 
--			txr = bnapi->tx_ring[TX_OPAQUE_RING(opaque)];
-+			txr = bnq->tx_ring[TX_OPAQUE_RING(opaque)];
- 			event |= BNGE_TX_CMP_EVENT;
- 			if (cmp_type == CMP_TYPE_TX_L2_COAL_CMP)
- 				txr->tx_hw_cons = TX_CMP_SQ_CONS_IDX(txcmp);
-@@ -1288,14 +1288,14 @@ static int __bnge_poll_work(struct bnge_net *bn, struct bnge_cp_ring_info *cpr,
- 	}
- 
- 	cpr->cp_raw_cons = raw_cons;
--	bnapi->events |= event;
-+	bnq->events |= event;
- 	return rx_pkts;
- }
- 
--static void __bnge_poll_cqs_done(struct bnge_net *bn, struct bnge_napi *bnapi,
-+static void __bnge_poll_cqs_done(struct bnge_net *bn, struct bnge_nq_info *bnq,
- 				 u64 dbr_type, int budget)
- {
--	struct bnge_nq_ring_info *nqr = &bnapi->nq_ring;
-+	struct bnge_nq_ring_info *nqr = &bnq->nq_ring;
- 	int i;
- 
- 	for (i = 0; i < nqr->cp_ring_count; i++) {
-@@ -1317,13 +1317,13 @@ static void __bnge_poll_cqs_done(struct bnge_net *bn, struct bnge_napi *bnapi,
- 			cpr->had_work_done = 0;
- 		}
- 	}
--	__bnge_poll_work_done(bn, bnapi, budget);
-+	__bnge_poll_work_done(bn, bnq, budget);
- }
- 
--static int __bnge_poll_cqs(struct bnge_net *bn, struct bnge_napi *bnapi,
-+static int __bnge_poll_cqs(struct bnge_net *bn, struct bnge_nq_info *bnq,
- 			   int budget)
- {
--	struct bnge_nq_ring_info *nqr = &bnapi->nq_ring;
-+	struct bnge_nq_ring_info *nqr = &bnq->nq_ring;
- 	int i, work_done = 0;
- 
- 	for (i = 0; i < nqr->cp_ring_count; i++) {
-@@ -1340,10 +1340,10 @@ static int __bnge_poll_cqs(struct bnge_net *bn, struct bnge_napi *bnapi,
- 
- int bnge_napi_poll(struct napi_struct *napi, int budget)
- {
--	struct bnge_napi *bnapi = container_of(napi, struct bnge_napi, napi);
--	struct bnge_nq_ring_info *nqr = &bnapi->nq_ring;
-+	struct bnge_nq_info *bnq = container_of(napi, struct bnge_nq_info, napi);
-+	struct bnge_nq_ring_info *nqr = &bnq->nq_ring;
- 	u32 raw_cons = nqr->nq_raw_cons;
--	struct bnge_net *bn = bnapi->bn;
-+	struct bnge_net *bn = bnq->bn;
- 	struct bnge_dev *bd = bn->bd;
- 	struct nqe_cn *nqcmp;
- 	int work_done = 0;
-@@ -1351,7 +1351,7 @@ int bnge_napi_poll(struct napi_struct *napi, int budget)
- 
- 	if (nqr->has_more_work) {
- 		nqr->has_more_work = 0;
--		work_done = __bnge_poll_cqs(bn, bnapi, budget);
-+		work_done = __bnge_poll_cqs(bn, bnq, budget);
- 	}
- 
- 	while (1) {
-@@ -1364,7 +1364,7 @@ int bnge_napi_poll(struct napi_struct *napi, int budget)
- 			if (nqr->has_more_work)
- 				break;
- 
--			__bnge_poll_cqs_done(bn, bnapi, DBR_TYPE_CQ_ARMALL,
-+			__bnge_poll_cqs_done(bn, bnq, DBR_TYPE_CQ_ARMALL,
- 					     budget);
- 			nqr->nq_raw_cons = raw_cons;
- 			if (napi_complete_done(napi, work_done))
-@@ -1402,7 +1402,7 @@ int bnge_napi_poll(struct napi_struct *napi, int budget)
- 		raw_cons = NEXT_RAW_CMP(raw_cons);
- 	}
- 
--	__bnge_poll_cqs_done(bn, bnapi, DBR_TYPE_CQ, budget);
-+	__bnge_poll_cqs_done(bn, bnq, DBR_TYPE_CQ, budget);
- 	if (raw_cons != nqr->nq_raw_cons) {
- 		nqr->nq_raw_cons = raw_cons;
- 		BNGE_DB_NQ(bd, &nqr->nq_db, raw_cons);
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_txrx.h b/drivers/net/ethernet/broadcom/bnge/bnge_txrx.h
-index 3db6809499ba..a99063bad8d8 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_txrx.h
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_txrx.h
-@@ -42,7 +42,7 @@ static inline void bnge_db_write_relaxed(struct bnge_net *bn,
- #define TX_OPAQUE_RING_SHIFT	24
- 
- #define SET_TX_OPAQUE(bn, txr, idx, bds)				\
--	(((txr)->tx_napi_idx << TX_OPAQUE_RING_SHIFT) |			\
-+	(((txr)->tx_nq_idx << TX_OPAQUE_RING_SHIFT) |			\
- 	 ((bds) << TX_OPAQUE_BDS_SHIFT) | ((idx) & (bn)->tx_ring_mask))
- 
- #define TX_OPAQUE_IDX(opq)	((opq) & TX_OPAQUE_IDX_MASK)
++/* The pool always holds the AGG ring, so every RX ring counts twice. */
++#define BNGE_POOL_RX_PER_CHAN		2
++/* TX rings, each with its own CQ, that a channel gets while XDP is attached. */
++#define BNGE_XDP_TX_PER_NAPI		2
++
++/* What L2 needs from the grant to run at all: one channel (an RX ring with
++ * its AGG ring, and a CQ each for RX and TX), one statistics context, two
++ * VNICs and 16 RSS contexts. XDP is not needed to run: its rings are reserved
++ * when the grant has them, but they are not part of this minimum.
++ */
++#define BNGE_MIN_L2_NQS		1
++#define BNGE_MIN_L2_TX_RINGS	1
++#define BNGE_MIN_L2_CMPL_RINGS	2	/* RX, TX */
++#define BNGE_MIN_L2_STAT_CTXS	1
++#define BNGE_MIN_L2_VNICS	BNGE_BASE_VNICS
++#define BNGE_MIN_L2_RSS_CTXS	16
++
++/* One TX ring and one CQ for the RoCE driver's mid-path channel (MPC). */
++#define BNGE_ROCE_MPC_RINGS	1
++
+ #endif /* _BNGE_RESC_H_ */
 -- 
 2.52.0
 
