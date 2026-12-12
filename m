@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797045210;
-	b=qTnhndYYUWyZDZATFwnOEe7bDaGp2lmfRgJ25KTmeWukzHS8cIV0ZQ7Emh2VHtxu4Dhu
-	 YWIKYXUfCewhlQn6Z8YyZAvqgsnVDMdz//2hOw0UlR2L/MPBvRd2flhs22/e7YmZ6YQfN
-	 rCC5BuiCvTKgHBrbkBOR7boIsrm37BymZA+QySQpw7xx1FPc3zyvu0mOVE0Th6ZZtfOH0
-	 dOlU/SyZbZCwzkvE9zUDNMmUcAPpbuyaq485aiZsmyePJcJM0zTw2FlShpNtog1zM87Zh
-	 xZ9c1Lz9UrOBT6NaJN/97V6ImtF5uevNfS5qvZ55xDZu9+t0F0SNLzKF/IdV75OpeQQ==
+	b=Iux05+bd1ISP4sMhRR3O6K9smk27UE5zC2jnDXiN0e1rWQ97FWl9UdkxEQ5bDUkPFxPI
+	 H5eSkpfHGgb0fNLEnvGKFgCNk2Ard2xgPx/rvCLTTkNCnDKhqO5mPbvbUwyobrvnLH5+u
+	 Vr4VVQrSrk0+gqfjPtOcui+ShHlYKx/TyczNCz2Q1clOZaGN82hAsYTsmx3vYLNEWZRH6
+	 mInysKXb2KM/1m+53cTfjcr/v7O42KXxVZb9iYZ+Im9rBjD9pE8txbSNdqz8A2EHI6YyK
+	 GdGIilJCpP8YUFc4PVncSQlcEq60/ZitMl0liPq467ACs2BvRZW/TjCWFUTdIKTRq/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797045210;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=XkGIcc4dh8CEMrbkjM/HVEuUrEfoxDf55ad5/HTwMcE=;
-	b=aQrhMXohz5Sr0SQOcMTy4IO3uppHIU9cXdX8M7l2wdnBn7FiMXUCiSjsHpMMVQTnCTMJ
-	 wJI5i+FRdybDMPm9CwzC4Urm4S11xoxYowKxXab0lPX4LtjpZf5RCGuQnDmqW9APwRxWs
-	 3wlaJuVZA/JuXI3GYjDjnxu7NwHXFslJA6UxQFAkh8e9Ojk0le6S/hODAhPtUMh0Uf/2L
-	 7m9lZrWAlc4OKacUQAsgUFRUVSrm0c536TYrTLxWrXf+Cs7tzN7KpZgPTzYbQwARsmAMU
-	 ioGMSVkOYXGu3edp4CaT+ksHFNVDTK00hEQK7C7MKqFd1zn8rp+cQ5fEdTPzPkJjdBw==
+	bh=thqWQ39oV9QdTz2mk/lxxjFIbURLvYgILiIZiYesiIE=;
+	b=CBBkE1QByoiBDvylT+Y1G9WwVYaFkFId+G3VkV+sASTlqFOy5Zj2jhu6sG+baEmEwuYB
+	 klvC6PrGiPSJ/4WIeUim+TSQhIxA7U3KvdYauQ/USbu6L0YGL8TFK7s6jV90mnjqAMZiH
+	 cpz69ikz6j0Jf3rEQgFvGAsb62uQd+td12+y+4l7+juAgQNYjj0cdhKZWZnKwlAcNvuui
+	 O0Zrj7LgjaI9D7iT6owzugHGaD0olhoLXZvw2ujZplDBQ1lKBl4FoCWqOG751quDYCBzZ
+	 y985s+Uw0D6fp1JT8K1jYKoADYGQOuCaxrdAOcmbmDRIKXH5H7y2Hd+s59bI3rKTYkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=USDaEZ7h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jyiwj/zG";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0339E606A6A9;
-	Sat, 12 Dec 2026 03:13:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC9FF606A6BA;
+	Sat, 12 Dec 2026 03:13:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=USDaEZ7h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 339AD1F01572;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jyiwj/zG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DACF71F0157F;
 	Sat, 12 Dec 2026 03:13:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797045209;
-	bh=XkGIcc4dh8CEMrbkjM/HVEuUrEfoxDf55ad5/HTwMcE=;
+	s=k20260515; t=1797045210;
+	bh=thqWQ39oV9QdTz2mk/lxxjFIbURLvYgILiIZiYesiIE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=USDaEZ7h3ZZiFd58N+sasYdHY2thbSGNtS3JmUQJa28iXZrhW92CigcunPUflokRw
-	 nbCXQXHeHWYszGavRk0j1zoemSVXcmd2Ykn67oXYCB8YVkOzRbIqlQpflYEfLSrQbJ
-	 VvE5A1hehCT6F7S7rBozPwAHzLJRtyeNDmck0bW8swq50DrCoTPUGdL55hZbLVEdfH
-	 Vtdh7QpjcAnlPmPyov34u9D8O401zrPuhRcwwC9pTlodSG3NxcHqYplcLbTU3Jk1kQ
-	 92Z4NcT8R5ZXP+S2+5gCtiNOs4gCImSvpJgbLNMN64wyZRv3a84VAvvWPpMkBYACUi
-	 +mnLqHGeszgzw==
+	b=jyiwj/zG1lHkRtMcSrPFJYZP8A2duNiJq+UVsmLz1lvvNWrbihjYlGVSMbcaIR2yB
+	 TGitkeuQmRqTsuaMNb7Nzq6qCZbSYjcMQDP2SnHqzp83HUpuoxp7hVww+Gff7cqNHL
+	 260AviZKPA2cU8R9mQZJz5a0ve4n+AHKksSSegy9ljnOZtd5JPujhvEtuweDjgEb6Z
+	 htMA3S0uLvgGIH1EDFlb1n4s2PEIKT6gHO54SEfryGh16mXW/x35E0a18vvdDtQtxH
+	 NmkbSco4g2iTptd3/3BRqNtgIvL1YwHrtejZ/CELA2F8nmN2byRrNHnKrnHdtz87U/
+	 jwqfwHtNIPFJA==
 From: "Drew Fustini (Tenstorrent)" <fustini@kernel.org>
-Date: Fri, 11 Dec 2026 19:13:19 -0800
-Subject: [PATCH v14 4/5] dt-bindings: cache: Add Tenstorrent Ascalon Shared
- Cache
+Date: Fri, 11 Dec 2026 19:13:20 -0800
+Subject: [PATCH v14 5/5] riscv_cbqri: Add CBQRI capacity allocation
+ platform driver
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-dfustini-atl-sc-cbqri-dt-v14-4-bd3fd85c9eff@kernel.org>
+Message-Id: <20261211-dfustini-atl-sc-cbqri-dt-v14-5-bd3fd85c9eff@kernel.org>
 References: <20261211-dfustini-atl-sc-cbqri-dt-v14-0-bd3fd85c9eff@kernel.org>
 In-Reply-To: <20261211-dfustini-atl-sc-cbqri-dt-v14-0-bd3fd85c9eff@kernel.org>
 To: Adrien Ricciardi <aricciardi@baylibre.com>, 
@@ -88,195 +88,236 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>,
  linux-riscv@lists.infradead.org, x86@kernel.org, devicetree@vger.kernel.org, 
  linux-doc@vger.kernel.org
 X-Mailer: b4 0.16.1-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6361; i=fustini@kernel.org;
- h=from:subject:message-id; bh=JCjLMRy4xmIcW4oJQaqFZXZ0oaDRFZ3z0w/wZaSak78=;
- b=owGbwMvMwCV2+43O4ZsaG3kYT6slMWTL7L72l9fqBd++h58TDeYX1kveXqq7yztk8TQ7vmWBx
- 2su20WWd5SyMIhxMciKKbJs+pB3YYlX6NcF819sg5nDygQyhIGLUwAmcm4Zw/+spNKqcMFHD7JD
- 87VmRVm/fHLr7POO3MdvetsuFp3LkrvP8D/2aNo3O82aY4v38/toG08L1Q0yXif1geVv/yuNwxz
- iQewA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7745; i=fustini@kernel.org;
+ h=from:subject:message-id; bh=Sf71imAZdGcMIob24kEsuNn8oXCzW7S9SZjLwEatMCU=;
+ b=owGbwMvMwCV2+43O4ZsaG3kYT6slMWTL7L72x6lSy+HqAmeGaSUihmkTL0jfZjDLzVzc8WCmW
+ KjuRhOtjlIWBjEuBlkxRZZNH/IuLPEK/bpg/ottMHNYmUCGMHBxCsBEtCwZGXast5vgtc6J0eTD
+ 7f/V3p/7LpRKs/5YtOmm3sXuF/vVd7sxMnQHOVlLFZyYK8QdtugL3xbDG4Izbkf9cVOp3RQtHy6
+ qzgcA
 X-Developer-Key: i=fustini@kernel.org; a=openpgp;
  fpr=1B6F948213EA489734F3997035D5CD577C1E6010
 
-Document the Tenstorrent Ascalon Shared Cache, the L2 cache shared by
-harts in an Ascalon cluster. Its register space contains a RISC-V CBQRI
-capacity controller, so the cache node carries the registers and lists
-riscv,cbqri-capacity-controller after its own compatible.
+Add a platform driver for CBQRI capacity controllers that are part of an
+L2 or L3 cache. It maps the register block named cbqri, looks that cache
+up in cacheinfo, and uses its cache id as the resctrl domain id. The
+controller is then handed to the CBQRI core, which probes its
+capabilities and decides whether to expose it through resctrl.
 
-Describe the properties that CBQRI controllers have in common in
-riscv,cbqri.yaml for device bindings to reference. These are the reg
-entry named cbqri, riscv,cbqri-rcid and riscv,cbqri-mcid.
+A controller that reports version 1.x works with the generic fallback
+riscv,cbqri-capacity-controller compatible. Otherwise a vendor specific
+compatible can enable the CBQRI_QUIRK_VER_0_X flag for controllers that
+implement the v1.0 register layout but incorrectly report v0.x.
 
-Co-developed-by: Adrien Ricciardi <aricciardi@baylibre.com>
-Signed-off-by: Adrien Ricciardi <aricciardi@baylibre.com>
 Signed-off-by: Drew Fustini (Tenstorrent) <fustini@kernel.org>
 ---
-Dropped the Reviewed-by tags from Conor and Zeng Heng in v14,
-since the binding was reworked.
+Dropped the Tested-by tags from Chen Pei and Zeng Heng and the
+Reviewed-by tag from Zeng Heng in v14, since the probe was reworked due
+to the binding changes.
 ---
- .../cache/tenstorrent,ascalon-shared-cache.yaml    | 76 ++++++++++++++++++++++
- .../devicetree/bindings/riscv/riscv,cbqri.yaml     | 58 +++++++++++++++++
- MAINTAINERS                                        |  2 +
- 3 files changed, 136 insertions(+)
+ MAINTAINERS                      |   1 +
+ drivers/resctrl/Kconfig          |  16 +++++
+ drivers/resctrl/Makefile         |   1 +
+ drivers/resctrl/cbqri_capacity.c | 144 +++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 162 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/cache/tenstorrent,ascalon-shared-cache.yaml b/Documentation/devicetree/bindings/cache/tenstorrent,ascalon-shared-cache.yaml
-new file mode 100644
-index 000000000000..98243ef091ee
---- /dev/null
-+++ b/Documentation/devicetree/bindings/cache/tenstorrent,ascalon-shared-cache.yaml
-@@ -0,0 +1,76 @@
-+# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/cache/tenstorrent,ascalon-shared-cache.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Tenstorrent Ascalon Shared Cache
-+
-+maintainers:
-+  - Drew Fustini <fustini@kernel.org>
-+
-+description:
-+  The Ascalon Shared Cache is the L2 cache that the Ascalon harts of a
-+  Tenstorrent SoC share. Its register space contains a RISC-V CBQRI capacity
-+  controller for the cache.
-+
-+select:
-+  properties:
-+    compatible:
-+      contains:
-+        const: tenstorrent,ascalon-shared-cache
-+
-+  required:
-+    - compatible
-+
-+allOf:
-+  - $ref: /schemas/cache-controller.yaml#
-+  - $ref: /schemas/riscv/riscv,cbqri.yaml#
-+
-+properties:
-+  compatible:
-+    items:
-+      - const: tenstorrent,ascalon-shared-cache
-+      - const: riscv,cbqri-capacity-controller
-+      - const: cache
-+
-+  reg:
-+    items:
-+      - description: Control, status and configuration registers
-+      - description: CBQRI capacity controller registers
-+      - description:
-+          All other registers, such as performance counters, debug and error
-+          reporting, and the registers of the other cache slices
-+
-+  reg-names:
-+    items:
-+      - const: ctrl
-+      - const: cbqri
-+      - const: misc
-+
-+  cache-level:
-+    const: 2
-+
-+required:
-+  - compatible
-+  - reg
-+  - cache-level
-+  - cache-unified
-+  - riscv,cbqri-rcid
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    cache-controller@a21a0000 {
-+        compatible = "tenstorrent,ascalon-shared-cache",
-+                     "riscv,cbqri-capacity-controller", "cache";
-+        reg = <0xa21a0000 0xc0>, <0xa21a00c0 0x30>, <0xa21a00f0 0xff10>;
-+        reg-names = "ctrl", "cbqri", "misc";
-+        cache-block-size = <64>;
-+        cache-level = <2>;
-+        cache-sets = <8192>;
-+        cache-size = <0xc00000>;
-+        cache-unified;
-+        riscv,cbqri-rcid = <16>;
-+    };
-diff --git a/Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml b/Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml
-new file mode 100644
-index 000000000000..901699425bba
---- /dev/null
-+++ b/Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml
-@@ -0,0 +1,58 @@
-+# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/riscv/riscv,cbqri.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: RISC-V Capacity and Bandwidth QoS Register Interface (CBQRI) common properties
-+
-+maintainers:
-+  - Drew Fustini <fustini@kernel.org>
-+
-+description: |
-+  The RISC-V CBQRI specification defines capacity-controller and
-+  bandwidth-controller register blocks that allocate cache capacity and memory
-+  bandwidth to resource-control IDs (RCIDs) and monitor usage per
-+  monitoring-counter ID (MCID):
-+  https://github.com/riscv-non-isa/riscv-cbqri/blob/main/riscv-cbqri.pdf
-+
-+  A CBQRI register block is part of the device whose resource it controls,
-+  such as a cache controller. The binding of that device references this
-+  schema for the properties that are common to CBQRI controllers. A device
-+  with a capacity controller lists riscv,cbqri-capacity-controller after its
-+  own compatible and names the reg entry of the CBQRI register block "cbqri".
-+
-+  Allocation and monitoring share one register block, and a controller may
-+  implement either or both. A driver discovers which at runtime from the
-+  capabilities register, so no property declares monitoring support.
-+
-+properties:
-+  reg: true
-+
-+  reg-names:
-+    description:
-+      The entry named "cbqri" is the CBQRI register block.
-+    contains:
-+      const: cbqri
-+
-+  riscv,cbqri-rcid:
-+    $ref: /schemas/types.yaml#/definitions/uint32
-+    minimum: 1
-+    maximum: 4096
-+    description:
-+      The maximum number of RCIDs the controller supports. RCIDs are the
-+      resource-control IDs that allocation operations target.
-+
-+  riscv,cbqri-mcid:
-+    $ref: /schemas/types.yaml#/definitions/uint32
-+    minimum: 1
-+    maximum: 4096
-+    description:
-+      The maximum number of MCIDs the controller supports. MCIDs are the
-+      monitoring-counter IDs that usage-monitoring operations target. Present
-+      on controllers that implement monitoring.
-+
-+required:
-+  - reg-names
-+
-+additionalProperties: true
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 1ba75a57c77b..f1f65bf15f57 100644
+index f1f65bf15f57..7d56e3442b39 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -24137,6 +24137,8 @@ M:	Drew Fustini <fustini@kernel.org>
- R:	yunhui cui <cuiyunhui@bytedance.com>
- L:	linux-riscv@lists.infradead.org
- S:	Supported
-+F:	Documentation/devicetree/bindings/cache/tenstorrent,ascalon-shared-cache.yaml
-+F:	Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml
+@@ -24142,6 +24142,7 @@ F:	Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml
  F:	arch/riscv/include/asm/qos.h
  F:	arch/riscv/include/asm/resctrl.h
  F:	arch/riscv/kernel/qos.c
++F:	drivers/resctrl/cbqri_capacity.c
+ F:	drivers/resctrl/cbqri_devices.c
+ F:	drivers/resctrl/cbqri_internal.h
+ F:	drivers/resctrl/cbqri_resctrl.c
+diff --git a/drivers/resctrl/Kconfig b/drivers/resctrl/Kconfig
+index ed2e4bedb21b..6d607815504c 100644
+--- a/drivers/resctrl/Kconfig
++++ b/drivers/resctrl/Kconfig
+@@ -43,6 +43,22 @@ menuconfig RISCV_CBQRI
+ 	  allocation through the resctrl filesystem at /sys/fs/resctrl when
+ 	  RESCTRL_FS is also enabled.
+ 
++if RISCV_CBQRI
++
++config RISCV_CBQRI_CAPACITY
++	bool "RISC-V CBQRI cache capacity-allocation controller"
++	depends on OF
++	help
++	  Enable driver for a RISC-V CBQRI capacity controller that
++	  governs a CPU cache, matching the "riscv,cbqri-capacity-controller"
++	  compatible. The controller is part of the cache node, which gives the
++	  cache level and id that the driver registers as a resctrl
++	  cache-allocation resource.
++
++	  Say N unless your device tree describes a CBQRI capacity controller.
++
++endif
++
+ config RISCV_CBQRI_RESCTRL_FS
+ 	bool
+ 	default y if RISCV_CBQRI && RESCTRL_FS
+diff --git a/drivers/resctrl/Makefile b/drivers/resctrl/Makefile
+index 9473b47c93d5..6ce2c8fe8cdf 100644
+--- a/drivers/resctrl/Makefile
++++ b/drivers/resctrl/Makefile
+@@ -7,3 +7,4 @@ ccflags-$(CONFIG_ARM64_MPAM_DRIVER_DEBUG)	+= -DDEBUG
+ obj-$(CONFIG_RISCV_CBQRI)			+= cbqri.o
+ cbqri-y						+= cbqri_devices.o
+ cbqri-$(CONFIG_RISCV_CBQRI_RESCTRL_FS)		+= cbqri_resctrl.o
++cbqri-$(CONFIG_RISCV_CBQRI_CAPACITY)		+= cbqri_capacity.o
+diff --git a/drivers/resctrl/cbqri_capacity.c b/drivers/resctrl/cbqri_capacity.c
+new file mode 100644
+index 000000000000..4eb79e4da93f
+--- /dev/null
++++ b/drivers/resctrl/cbqri_capacity.c
+@@ -0,0 +1,144 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Platform driver for a RISC-V CBQRI capacity controller that backs a CPU
++ * cache. The controller is part of the cache node it governs. That node
++ * carries the generic "riscv,cbqri-capacity-controller" compatible and names
++ * the CBQRI register block "cbqri". The driver hands it to the CBQRI core,
++ * which probes the capabilities register and exposes a controller that
++ * supports allocation as the resctrl cache allocation resource for that cache.
++ */
++
++#include <linux/cacheinfo.h>
++#include <linux/cpu.h>
++#include <linux/device-id/of.h>
++#include <linux/err.h>
++#include <linux/ioport.h>
++#include <linux/of.h>
++#include <linux/platform_device.h>
++#include <linux/property.h>
++#include <linux/riscv_cbqri.h>
++#include <linux/types.h>
++
++static int cbqri_capacity_of_cache(struct device *dev, u32 *cache_level,
++				   u32 *cache_id)
++{
++	struct device_node *cache_np = dev->of_node;
++	bool found = false;
++	int cpu, ret;
++
++	ret = of_property_read_u32(cache_np, "cache-level", cache_level);
++	if (ret)
++		return dev_err_probe(dev, ret, "missing cache-level\n");
++
++	if (*cache_level != 2 && *cache_level != 3)
++		return dev_err_probe(dev, -EINVAL,
++				     "unsupported cache-level %u\n",
++				     *cache_level);
++
++	/*
++	 * Associate the controller with its cache instance via cacheinfo.
++	 * The matching cache provides the cache id used as the resctrl
++	 * domain id.
++	 *
++	 * Taking the first leaf at the level is sufficient because a
++	 * unified cache node yields one cacheinfo leaf and
++	 * cache_setup_of_node() walks one cache node per leaf past L1, so
++	 * the first leaf at the level has that level's node as fw_token.
++	 *
++	 * get_cpu_cacheinfo_level() returns the leaf only when cacheinfo
++	 * assigned it an id (CACHE_ID), which the resctrl domain id needs.
++	 */
++	cpus_read_lock();
++	for_each_online_cpu(cpu) {
++		struct cacheinfo *ci = get_cpu_cacheinfo_level(cpu, *cache_level);
++
++		if (ci && ci->fw_token == cache_np) {
++			*cache_id = ci->id;
++			found = true;
++			break;
++		}
++	}
++	cpus_read_unlock();
++
++	if (!found)
++		return dev_err_probe(dev, -ENODEV,
++				     "no online hart reports an L%u cache with a cache id for this node\n",
++				     *cache_level);
++
++	return 0;
++}
++
++static int cbqri_capacity_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct cbqri_controller_info info;
++	struct resource *res;
++	void __iomem *base;
++	u32 rcid_count, cache_level, cache_id;
++	int ret;
++
++	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "cbqri");
++	base = devm_ioremap_resource(dev, res);
++	if (IS_ERR(base))
++		return PTR_ERR(base);
++
++	ret = of_property_read_u32(dev->of_node, "riscv,cbqri-rcid", &rcid_count);
++	if (ret)
++		return dev_err_probe(dev, ret, "missing riscv,cbqri-rcid\n");
++
++	ret = cbqri_capacity_of_cache(dev, &cache_level, &cache_id);
++	if (ret)
++		return ret;
++
++	info = (struct cbqri_controller_info) {
++		.type = CBQRI_CONTROLLER_TYPE_CAPACITY,
++		.base = base,
++		.addr = res->start,
++		.size = resource_size(res),
++		.rcid_count = rcid_count,
++		.cache_id = cache_id,
++		.cache_level = cache_level,
++		.quirks = (uintptr_t)device_get_match_data(dev),
++	};
++
++	ret = riscv_cbqri_register_cc(&info);
++	if (ret)
++		return dev_err_probe(dev, ret,
++				     "failed to register capacity controller\n");
++
++	dev_info(dev, "registered L%u capacity controller at %pa (cache_id=%u, rcid=%u)\n",
++		 cache_level, &info.addr, cache_id, rcid_count);
++
++	return 0;
++}
++
++static const struct of_device_id cbqri_capacity_of_match[] = {
++	{
++		.compatible = "tenstorrent,ascalon-shared-cache",
++		.data = (void *)CBQRI_QUIRK_VER_0_X,
++	},
++	{ .compatible = "riscv,cbqri-capacity-controller" },
++	{}
++};
++MODULE_DEVICE_TABLE(of, cbqri_capacity_of_match);
++
++static struct platform_driver cbqri_capacity_driver = {
++	.probe	= cbqri_capacity_probe,
++	.driver = {
++		.name		= "cbqri-capacity",
++		.of_match_table	= cbqri_capacity_of_match,
++		.probe_type	= PROBE_FORCE_SYNCHRONOUS,
++		/*
++		 * The controller is registered permanently into the
++		 * CBQRI core for the life of the system. Block unbind
++		 * so userspace cannot leave a dangling controller.
++		 */
++		.suppress_bind_attrs = true,
++	},
++};
++
++/*
++ * Register at device_initcall so probe runs before the resctrl glue's
++ * late_initcall, which copies the cbqri_controllers list.
++ */
++builtin_platform_driver(cbqri_capacity_driver);
 
 -- 
 2.43.0
