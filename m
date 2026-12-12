@@ -1,56 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797069166;
-	b=QXgdvBqz7lTFBm/3IA0N6jvux1pqr4dEGLZANu6ApqeKMBvpdUT/J1TkTnagCmioPZSy
-	 zOJ9Lc6W6PKwMBR2+eNF9bvZFp3gihj0Pn2W5g/71uSXzpNRmQE5DQwS5J71cgSf2RNVz
-	 uGZfwv+ZA4jVSxgk8H5QWdcxok3OUGnNNbYf57aUf1se6A8PkCF0+tNTZqJlwZeq2M6h1
-	 W/I1HBAGZ9jRzZ1+BlN78TktvOhPpwA5z4S04+iuLolqBlne1+s8pYC0bFdU+8mlJyF/G
-	 82skZg3ZfQc9xSivN2PZLFswsMcl4aSEgUg9F5w9pdzlIu9bXmSJZYana0Yx8SKHAdA==
+	t=1797069205;
+	b=CsmDJMqSBEr1oDmo0F76Qj42QJpjHq7MHbJTDm1Haetngz2kKkTi7HhrLhq/yYAE0yvn
+	 JPRcEikXPaQBVz/dMb5MJTZQ4CjBnWhwpIf2EL6vZI4TU0pourUq0xbs2iCVHCBFLhdYe
+	 IRQ/dG4eR0Irucq4mptXjZPlfzkHduYgUHohDksbLRxiYf5ieKnfZpoS++yYxdxW+dl7d
+	 /xw2h0FH/WS+66d2jIlGAOmwBKCuL1uOxZrjGaZ3vCpTOP7y14e2H7+gRJmRKEAE+dxiM
+	 haZTapbuvEmCYE+syx8MzY6qH14O4r6X77Cn/i7BvdMrrEcHe6SNqvB+DnywdUwDAOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069166;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Wluk0D3n06WTQTjPtLq01oouzl08PHTnkVtMfkprNzc=;
-	b=g4i7ZZgd4KiA/aQQiYbikkr9p1eDQ2PfQpnBXY7yzpCE93NDSDXOO6VLOUIMj6KT8cKg
-	 tPQb5m5mGIDIsoZUClEE+bmA6k/EyzF0PJLM6VJ0TMuOucDiWq5spgtCD/oGqAjRsOV8/
-	 y0k/zH9nWw+jCSUrlfeWsWyyscSiUnStRpYuJ5EKz0K+8mZV79g9y+CGQFHu2Gdvxolgm
-	 JvuVNn+D86AFiTG281nGnsVYiu27IP2hz/OqstqX997+HxMOzNmGXb4CnvEd1rpeYvgZh
-	 yG7nje6M5GhIemlUMTWF0o5v4sW86VaiPusykf3wVFmKW1maQf2B+vrZIb+5mOB+n6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797069205;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
+	 DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:X-Sender:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=nF91WNEc8mW95N5jVqbpHw3hKqa5N8fr76QuxTxF2OQ=;
+	b=h5Mz6hbANIv6G25X15CRpR03LUFAxWaUmRnffVpKVHg/nFWOBXtm+TX+tO+OqrB8waYE
+	 IYHA6DQU4Kd+uxgpyAQaOhc5WnQmcwjrb0DLBGPVWiz8UHOLhER4rzFodkzuWmns75fb0
+	 C9DuDgwJTnZ/EByy3dcV7n1ouryVvk0GYM8RMkyrzO+qbvDTpP7iKriEh3/lDRo22B3YE
+	 lQiDrF6kOVQpJRLxxM03hshHdvnuRMaymO71FqC2g5p/TqoZ09ikvNb7lox5fBJ0Un8Kf
+	 9DnZTWYBFFz/ewFffNxZbeMO6vdnX+AlJiEahvUS+AKmzYzgQQG64wLTZ20n2P/FlYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7FF3F606A31A;
-	Sat, 12 Dec 2026 09:52:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FF3F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=Wluk0D3n06
-	WTQTjPtLq01oouzl08PHTnkVtMfkprNzc=; b=cb4Cbjs+rsDxV6VCHXdWpHiX2V
-	0OxK3UWbgod9pw4Lmn70nBXMiTFoXAT/9L+EuZbypiAPGGGaYMU7330QB+DU0LBZ
-	5m8J0PndXJWmJgxOVemS6JFF78HFzvypYlXqVnX/4CAWP35Ty0fngtpl5HPmaunu
-	dqbMEQWmNH4lx32fE=
-Received: from q.localdomain (unknown [113.200.174.35])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkDGjMZVGR1rUkAoAA--.35951S2;
-	Sat, 12 Dec 2026 17:52:31 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Dave Airlie <airlied@redhat.com>
-Cc: Thomas Zimmermann <tzimmermann@suse.de>,
-	Jocelyn Falempe <jfalempe@redhat.com>,
-	dri-devel@lists.freedesktop.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH] drm/mgag200: Stop connector polling before device teardown
-Date: Sat, 12 Dec 2026 17:52:20 +0800
-Message-Id: <20261212095220.205207-1-23159100078@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dmarc=pass header.from=vivaldi.net;
+	spf=pass smtp.mailfrom=vivaldi.net;
+	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=ACpDC0Ts;
+	arc=none smtp.remote-ip=31.209.137.12
+Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AD74606A31D;
+	Sat, 12 Dec 2026 09:53:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AD74606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=ACpDC0Ts
+Received: from localhost (localhost [127.0.0.1])
+	by smtp.vivaldi.net (Postfix) with ESMTP id 166E8FCE20;
+	Sat, 12 Dec 2026 09:53:23 +0000 (UTC)
+X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
+Received: from smtp.vivaldi.net ([127.0.0.1])
+ by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 2fTRgIDKx4jy; Sat, 12 Dec 2026 09:53:21 +0000 (UTC)
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net E9C7DFCE14
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
+	s=default; t=1797069200;
+	bh=nF91WNEc8mW95N5jVqbpHw3hKqa5N8fr76QuxTxF2OQ=;
+	h=Date:From:To:Cc:Subject:From;
+	b=ACpDC0TsUAF1Nj3AAh96n0M1M5HISlBswaCbtlIv8NqM5bx/xa6e5zfrJ6K7kqHJF
+	 NzZJ5pcEWzuWKEsLa7UTc0iJVyT+YNaJtDPF9MXMXdLdgf7Z1pvk5T5kjY2juhuroY
+	 EMSQjOomBCSb/CxGuwyXlHOmwvInyeH5UhClC5Z6FYNfHLoaZ5nq3Ct0hSTp78+NwR
+	 u8ffqH5yuSHY18r1iDKUnU6cCqdWqAPb7mREZYR0CHce7wnwh5m5p7FkKmDpm0iRtk
+	 9l0A0S8/qnkQwECW37dB6a3z09Th4taXs8F/UMULF3mDDpnGmqmfnhfq6qd+enU3qb
+	 w93c4AkiDYmig==
+Date: Sat, 12 Dec 2026 09:53:20 +0000
+From: =?UTF-8?Q?=D0=94=D0=B5=D0=BD=D0=B8=D1=81_=D0=AF=D0=BA=D0=BE=D0=B2?=
+ =?UTF-8?Q?=D0=BB=D0=B5=D0=B2?= <mfthesun@vivaldi.net>
+To: Fuwei Xie <12313607@mail.sustech.edu.cn>
+Cc: =?UTF-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>, Hans de Goede
+ <hansg@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
+ <ilpo.jarvinen@linux.intel.com>, Ayman Bagabas <ayman.bagabas@gmail.com>,
+ Guenter Roeck <linux@roeck-us.net>, platform-driver-x86@vger.kernel.org,
+ linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 3/3] platform/x86: huawei-wmi: expose native firmware
+ power profiles
+Message-ID: <e41a20c878ae9606acf35be9b9b4c7ed@vivaldi.net>
+X-Sender: mfthesun@vivaldi.net
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,78 +75,35 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkDGjMZVGR1rUkAoAA--.35951S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7CrWrGFy3Zr43tF45KF1DAwb_yoW8Cw43pF
-	ZxJayjkrZ5tFsrKw45A3W293W5Aa97ZrWxurZ7Xw1Ikrn0yrZ2kryFya4DWF1rArZ5Awnx
-	ZF9Fq3W7CF4UCF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
-	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r4fMxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
-	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
-	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8HE_tUUUUU==
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUFCWscDQBjHgAAsP
 
-The device creation helpers start connector polling before
-drm_dev_register(). If registration fails or the PCI driver is removed,
-the delayed poll work is left active and can outlive the DRM device
-that contains it.
+Hi Fuwei,
 
-Call drm_kms_helper_poll_fini() on registration failure and before
-unregistering the DRM device on removal. This cancels the delayed work
-synchronously before the device and its resources are released.
+I tested your v5 series on the HONOR MagicBook Pro 16 DRA-XX.
 
-Fixes: 2bae076f3e35 ("drm/mgag200: Set .detect_ctx() and enable connector polling")
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
----
- drivers/gpu/drm/mgag200/mgag200_drv.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Using only compatibility adjustments for the older Ubuntu 7.0 WMI
+length/min_event_size API, with explicit length checks, the unchanged
+profile code passed these tests:
 
-diff --git a/drivers/gpu/drm/mgag200/mgag200_drv.c b/drivers/gpu/drm/mgag200/mgag200_drv.c
-index dfae5812284dd05c64017e66feb7968746e79f33..769d15b6ca27db82ef08163949bcfb577ee5acca 100644
---- a/drivers/gpu/drm/mgag200/mgag200_drv.c
-+++ b/drivers/gpu/drm/mgag200/mgag200_drv.c
-@@ -20,6 +20,7 @@
- #include <drm/drm_managed.h>
- #include <drm/drm_module.h>
- #include <drm/drm_print.h>
-+#include <drm/drm_probe_helper.h>
- 
- #include "mgag200_drv.h"
- 
-@@ -275,8 +276,10 @@ mgag200_pci_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	dev = &mdev->base;
- 
- 	ret = drm_dev_register(dev, 0);
--	if (ret)
-+	if (ret) {
-+		drm_kms_helper_poll_fini(dev);
- 		return ret;
-+	}
- 
- 	/*
- 	 * FIXME: A 24-bit color depth does not work with 24 bpp on
-@@ -291,6 +294,7 @@ static void mgag200_pci_remove(struct pci_dev *pdev)
- {
- 	struct drm_device *dev = pci_get_drvdata(pdev);
- 
-+	drm_kms_helper_poll_fini(dev);
- 	drm_dev_unregister(dev);
- 	drm_atomic_helper_shutdown(dev);
- }
--- 
-2.34.1
+- GTUB/STUB registration exposed balanced and performance;
+- balanced/performance reads and writes worked;
+- battery, Fn Lock, and Huawei WMI input worked;
+- Fn+P switched balanced -> performance -> balanced;
+- performance was preserved across s2idle suspend/resume.
 
+I also found a robustness issue. A separate instrumented test module
+forced EC mode 3. The EC accepted it, and the next read returned 3. 
+After
+reloading the module, the initial v5 read returned -ENODATA and
+platform_profile was not registered.
+
+This non-NVIDIA model may never use mode 3 during ordinary Fn+P
+operation, so this is not evidence of a normal failure scenario.
+Nevertheless, accepting 3 as performance, or otherwise handling such an
+EC response without dropping the entire platform_profile interface,
+would make the driver more robust.
+
+I have dropped my competing platform_profile implementation. If v5 lands
+first, I will rebase the remaining work on its WMI bus/reply interface.
+
+Thanks,
+Denis
