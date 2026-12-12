@@ -1,62 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797054791;
-	b=L1FFTZy3zZlupTq6rjRdD5zHuwhofFvg/XUYHL9V7zAwSwqtzUG9ZQWyx2xXI/39DRi+
-	 LRUs1KuxVjq4EvzF2C2HgOt1+OH0KOQZafm4gWKbblkcBcWzAXNMz3l3iXocb0o9+Agid
-	 ig6oiobqgHcMt3my8wBsRZnFjibD/ADBC3GILJ4vy3iH5wmHuvhJl2DnHewWumBkYXLh6
-	 xmJwlcb/TDuUkkoBqJ3P8zuJaM+W/TE3BmpatAkiuPPaYO3P4mE9jSnX7fWhFudBLYfAY
-	 kJG1q3Nk0JWVw0yUmKbr9X0N6zjSdKPDj2qGXjGyZNKQvBF1dYxFgApCmLRo181dVCQ==
+	t=1797055555;
+	b=Swu1o+gHFy22qg1wS0YqQemmSDR/hRK80y7r4R/JywE2C6rFWZHzzbiH5Nooz4CBDY40
+	 FD5d5RVFkUCRFOiPUUuNj879cQLS3SvU2nkr6euL9oZc9UJ7PiUkkK48ncBHch+MR0QnC
+	 zTmvC95qP9huDEzphyH9sdyKd93J5a8mGZxdQ/lYGF/lstHVuLq9sBJkMbA7fJq/JhcWA
+	 sz2EDjFDoBquMrfBYdVux3d0P5WbaDTCcPvD1XIx+dBfL1EyGH1xaFptYgmWLkxtVyhti
+	 zxesew2WXZe9za1FOl4Z4bQBtuWBaWXUIsuU2qAJJG7o3uqiPW0qPbAACsTm4DA4N8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797054791;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=kRDyb6ufb/Z3Itwz0m4s/w69oQywAauKmNgx6Vsh9UM=;
-	b=lsT9Wa+0YcpUADUm/js5KRbKkFfhPjw+OK+t6rm48fqfetdglQFAh5mkPvLauvU5tOrb
-	 FrI9faDqGAhQ+XyVQL8DmgELLOatsMjNPASfQEB2ocKsEMJWPebRxclnTBjLx5GMLLjaU
-	 SRmYJfUv9aew60NAK7t6RA/ht3S1fOZeJW1F7QAqgrDtwfFpDvJ3J5r9BaLFuZoGW1Dh+
-	 5REyQfFftDgwmqoy1jXZiixya9sC1uor1xBvTTy7xLh8ZKo520aoouz7FmlkVF5Cf9ojb
-	 TOB98tQXfBLi7chEsp0ObqU4TUbVo4lOwItpHU0M4WiBY6bF2xAeWSxmAseNEVMv1Tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797055555;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=XEMGNyhYlJ708RLPMsPGh1Nw7tV/QKNIW1K4HyfFbBM=;
+	b=sJcpPnsTLq3CEyMtmIuBYARsEaO7azv/Gbnoru/4krie0dQQ3Hb6D3+3wH4v57yHYntb
+	 c/pjvuE6mqkOYhAjIviFuyq/sWT/MpU6eKWuLBre3l2K/8H3gkllDFMIaLeNwnLqDu2zU
+	 HKyz93KTdolQx48XJGhZb2+h88o9Yo0uSYU/H5DTrG/X8W03nCYr+nhWmNH9lq3uuw1Hm
+	 AoN3+fQqv7IcJBN8tfa/KoClrHfLZkVDwXG/raJTc7/ZzJDQ7ioCWLk7/AvrToF7nFVbL
+	 oRAVeuH8EHPfgjHxh6NJILk6HdZKkBjlyfEGBYF4G3KhdaCE5MDHD7hNTBjrL6lXyZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AerOFC2m;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=rSTBEFTf;
+	arc=none smtp.remote-ip=79.135.106.118
+Received: from mail-106118.protonmail.ch (mail-106118.protonmail.ch [79.135.106.118])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 836D3606A31A;
-	Sat, 12 Dec 2026 05:53:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 836D3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43608606A31A;
+	Sat, 12 Dec 2026 06:05:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43608606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AerOFC2m
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:Content-Type:
-	MIME-Version; bh=kRDyb6ufb/Z3Itwz0m4s/w69oQywAauKmNgx6Vsh9UM=;
-	b=AerOFC2mtuAvw/Y5Qd3pakMEnxLlUm23I6zLAyD5axkQ/mET0cVGNYRbXSI0RD
-	arxntG0AjPUVUdLjDuL1w5qeuHtnte20RLg6Ckp9dBHy0bllBXHun1hTIa04XXOD
-	dMfXipu+Sypj0I7kS2R5RFPaCAXK4S2jsUAbBEhGtZUOc=
-Received: from arm-ubuntu2604-20260523.apptest.webapptest.oraclevcn.com (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3jyb_4Bxrv_x_OQ--.61141S2;
-	Sat, 12 Dec 2026 13:52:03 +0800 (CST)
-From: Yan Junzhe <yan_kernel@163.com>
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
- Jizhou Tong <fqwqf@fqwqf.xyz>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ASoC: codecs: wcd-common: skip the IRQ status read
- without a regmap
-Date: Sat, 12 Dec 2026 13:51:58 +0800
-Message-Id: <179705471883.218501.173821693514611031@163.com>
-In-Reply-To: <20261212-wcd938x-rx-irq-followup-v1-1-11f5c9ed3365@163.com>
-References: <20261212-wcd938x-rx-irq-followup-v1-1-11f5c9ed3365@163.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=rSTBEFTf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797055552; x=1797314752;
+	bh=XEMGNyhYlJ708RLPMsPGh1Nw7tV/QKNIW1K4HyfFbBM=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=rSTBEFTf3pydV9D+t7XdBICBjXOzRR0YD07QP8XowD8fK1w7ErFf3CMld2jvFdcO2
+	 Me3RVYeEgaKbAuLyFHQMBccp2F4oKhphcGTETaeAkcXrOmUiPIGgRkoNB51ErPSzUY
+	 cyNqOGVhN1j+xfBRrSd4xl7aO1AWElCYD7H806bGn5tPUUN5UVez8hnbe2SI+R83hX
+	 I9y26cyBjYc/q/i2du2PIJlk8QX1140DfLth1mc9JOowDpUh0y4d9aiDRVMMGmdi0s
+	 173UjF18mjBWxrDnvDb5KDSwbNBbHVPPE8OgNfLHfJoo1/O71to1ZYxEcWeiA12UtL
+	 xZt925DIuR6uw==
+Date: Sat, 12 Dec 2026 06:05:46 +0000
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Andrea Mastellone <artu72@gmail.com>
+From: Kyle Pepper <cochcoder@proton.me>
+Cc: Marcel Holtmann <marcel@holtmann.org>, linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v6 0/2] Bluetooth: Load LE connection event length hints
+Message-ID: <20261212060523.182077-1-cochcoder@proton.me>
+In-Reply-To: <CABBYNZ+bJHLCgiVzNomSR2m0tO95HQ22KHu1kpv1MnhQ1NoW6w@mail.gmail.com>
+References: <20261210215230.929887-1-cochcoder@proton.me> <CABBYNZ+bJHLCgiVzNomSR2m0tO95HQ22KHu1kpv1MnhQ1NoW6w@mail.gmail.com>
+Feedback-ID: 97716137:user:proton
+X-Pm-Message-ID: 740430a77c75b4581e96001a9b0ed7a5a4db73df
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,22 +64,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wD3jyb_4Bxrv_x_OQ--.61141S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUTiiSUUUUU
-X-CM-SenderInfo: 51dqsyphuqvzi6rwjhhfrp/xtbC-ARbfWsc4QQRyQAA3U
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Hi Luiz and Andrea,
 
-Please disregard this patch.  The RX interrupt path is not reachable on
-the hardware I have, so I cannot provide a reproducer or test it, and
-this version also skips the RX status recheck loop.
+For v7 the CE hint goes into the normal HCI commands for the selected peer.
+That lets userspace choose the hint, and leaves the controller in charge of
+scheduling.
 
-I will follow up with a corrected version if I can get access to a
-WCD938x board with a headset jack.
+While the second patch allows a client to temporarily set a
+connection interval preference. This should stop Andrea's issue of
+the keyboard's L2CAP Connection Parameter Update request overriding
+what was set in userspace. As with this patch it sends 20=E2=80=9320 ms to
+the controller and keeps 20=E2=80=9325 ms in stored parameters and MGMT
+reporting.
 
-Sorry for the noise.
+I verified that the hint propagation works on my MT7922 with 7.5 ms
+hints on both Cochlear links, which negotiated 20 ms and played successfull=
+y.
+
+I also fixed the hint-only Remove Device issue Sashiko reported and
+dropped the independent credit-only change while its reset and
+shutdown issues are open.
+
+I'm hoping that I managed to get both of your points with v7.
+Although I'm sending this very early in the morning so I could've
+very well have misread something.
 
 Thanks,
-Yan
+Kyle
 
