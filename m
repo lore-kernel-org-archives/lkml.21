@@ -1,74 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.210
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797072541;
-	b=rNjTfO2ZDePBLb65MUpdBRvTh9iYSXZbuhUHgvSCFAjXiQx4UiOb4n3GJB928PdoDiZ0
-	 UGryKtv/0ZvI7+8kD4P7PadU0zQkcHrqKh6xqqPz5x6tr6VFBPyVTp5Nt9Px7zPgRZRxP
-	 D1moVW2dYOQqfH4eUUhkF9eESaS3066CKDl18/2BM3H65TJHWfHUnp06XVPO/BRpMGpuO
-	 kszpZu2yN1RwXSuyYzDneV5ld9GtOUbo3gD9W9oku+Bf6YTK43Q0khY6f0+lE20iOPnOM
-	 DBVBUWgrBtdaHh5sm7vQWjaTmWgkBsNi4XzDL5ZuZ9A2jAggY1nJ5haAD0Sr+TzcB2g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797072541;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=YDO7wykxJl9Jl/zm3gAH0fhmQhVBHEEVD4bd7by3i4g=;
-	b=eu3m9v/pK/2nsSu1L25bXtJYYtYDTg8MeM+4hRTOPlWnqAJzLcjDuIRDyzfpCxfyJKPf
-	 4eZSSEWjPmT0CQA4EvLBXAdiNXCC2AHYXFLPJGY5EBHs+HN+Q8VQX9FTkfgaoHrEqd3B/
-	 u4wmctrOL8tVMztXOPx9Pr/+GoHBM4snTxdSeYwiaY9aNHJFJtUi2VvfuPyFm2wMRD/BS
-	 jB8Qklcs80k01WqnhP7qDt2jr75J/mWK8c2SfNJgni2/C2a7EeU9g1MV6Jyk/XLJLAfKm
-	 TCs0HRnYRNTOWge8I4c+R8QUioqcNyU7Lzf7i8m6Qnm6CM5s6qz7I+8Xml6myFuPYKA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=C3SQWTjI;
-	arc=none smtp.remote-ip=203.205.221.210
-Received: from out203-205-221-210.mail.qq.com (out203-205-221-210.mail.qq.com [203.205.221.210])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.162
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797072563;
+	b=NgSWwoSXmdeh879I1waS6+Xat4cftPSFphNuivSV0UhGAyOycY+DktCMkRGOOKmKnFGn
+	 9RHqFqGa/T2aLKz1dUI5DsIIRPbwS/l3Qi/0nC6I4swG8JRsDMvZcSuBxCRf57Cr7dJ0i
+	 dz6q5EIbHJUqFVWsBa074N/OWBAvJ1NcLA2QYBDdu6hdrawVMkufdgvHOFyfzSLgS/TOd
+	 aSpypwqlnTGBLcfPFDlTbNcHcACKIloCwfSccOkOUX6j6B5qckKTm5S60zJdgniNFyol3
+	 ZsanenueqzXTjokJDCaJzNcsAkVgshovd+HJQ1RB8NNsrAPLVX6PlxIvtfQ4n9y+zPQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797072563;
+	h=DMARC-Filter:DKIM-Signature:Date:Subject:In-Reply-To:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:From:To:Cc:Message-ID:
+	 References:X-SimpleLogin-Type:X-SimpleLogin-EmailLog-ID:
+	 X-SimpleLogin-Want-Signing;
+	bh=4fiCjUqnYYkSAZMhfA6DH8R3Ld5SflQUcBLCp0Azf/Q=;
+	b=QyGrXb6t/FjpaAMjdheI9atsWEq8In8JaUbaxnCHrsu1VpGmOgeSO3UZvFLeu/d1s76T
+	 H8DA28zuBe0lcgFqBy7sTP3bjyLXUxFT5lrCxuLl06N9W30HftymwxonDvx3VIVg0lmdB
+	 Pj7wuKSjiFuNlHDtSKl3uEE1ddTaD+3jYpOLn8USasxDk4k9+rPuIeAD7QsKmcF3x1ouE
+	 c+Sd5H6B2BBfRCWQ7/lEjlQoW2jRp6Jm9A51VmJ7WTS/We9Abq/+Qpd0D7Zvx3mHhualJ
+	 CErRF0gcxQfXVNHXMbRifwFIZS6vso0AsQ3eyBH1tr+urIhDMyffy5MW7XdHo7g8Icg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=8alias.com;
+	spf=pass smtp.mailfrom=8alias.com;
+	dkim=pass header.d=8alias.com header.i=@8alias.com header.a=rsa-sha256 header.s=dkim header.b=X5o7jPNp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.162
+Received: from mail-200162.simplelogin.co (mail-200162.simplelogin.co [176.119.200.162])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD4E606A31A;
-	Sat, 12 Dec 2026 10:48:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFD4E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D93E2606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 10:49:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D93E2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=8alias.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8alias.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=C3SQWTjI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797072537; bh=YDO7wykxJl9Jl/zm3gAH0fhmQhVBHEEVD4bd7by3i4g=;
-	h=From:To:Cc:Subject:Date;
-	b=C3SQWTjILKcF9vtwPLmemH+E58KZ5cYZNK7/6DeAWtkpYEI68Uh+/JQ6Una0r31PB
-	 6LX5BwYTiijnmBC+vPc2auZDGfCmoKr0mq3wBzSgfoXG1XVaWlZreT3H+jEfkzHjse
-	 Qbgqzpk3H+DuRy0KxabeLIVcjuq+MBVpjHpF5Puc=
-Received: from localhost.localdomain ([123.116.51.103])
-	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
-	id C302304A; Sat, 12 Dec 2026 18:48:48 +0800
-X-QQ-mid: xmsmtpt1797072528t3uhcvflm
-Message-ID: <tencent_29BA57ECE608623632B86391CABCCAD71F0A@qq.com>
-X-QQ-XMAILINFO: MRMtjO3A6C9XjIvm2fA25/WFEuikLF/ViUtsrohqvzz7GbQDjsdIAoUmwnbHz8
-	 T8gkEm1Wan8TOjOsiFbJaQ7LNZuLPyOEy29efaJSMav9+0oSlCbMs4wbBN3xZ7dC9Xk0seJx1GsV
-	 VCKc/jZkZj6bGlGdKy69RQ5+kSdGXWdxtJlxkz4dpfmL3lZSMqeRvGfAxY6oraTeRxkafCdxHkEd
-	 gcVkD85DkfX5faPHtaigcKT3MjV9WBhO7LTf/ENEfOeHtS+judBmbCmBFYqRpYSemUvA7yoE8gmp
-	 4RjShfUvMiz4C5npxysVPzXQ8wyOQ7K24qfMHLr07J0hFQop7OynyzRr+dKmiq/l3LsGR4drosK+
-	 0+1pEFHl+W7qbJCiYk/wND0QB9kt0bp+oWczDGOBUy2bKPcX+hl5LjtAC80JN4bYnEurhjnrGZRb
-	 0PVrNTzU8oxF5Dnx1VB441Zn6jXaZh6LKX0zzkoiUsfbAwuyTPxe8RuGPTajbsv0snh1UdCd7Zlb
-	 uv8adDQ4PwS9JUllF06FqaaspxD0qHbZIP5tbVMug1FjUVy3dtagQN2vtzGJCrl1EDflIXvrbt8s
-	 B74ky2xNap/aoOVE4zu1a3T8HbMe/pbhovo2CI62Aq1Xmv1TZF1YWgocKada6c2Lvk+4Gnjw4i/t
-	 f5Xj1qtP9tMOWf9AV+j4aM0Otizqc87osvQGyHpUfRL901d4830x/5/6UNxQQySrFtT1lJLR3x6O
-	 yP3TqOw6dDUR3I+b+QXQ0UaoYQLU+PiaqZtfMhYRD3YqYcy9vtKCNxDQaDRPr8QekIO1fff28jAs
-	 TLiLw2LUYydeKINBmAJ0UKrnh+pBGfngNoC810R1WRCi3DnQ++238H4Xek+DYWoZLF6A2C9C4o7E
-	 Ejg0RiDQNtPXbLw28ldrN+jMZXosUf/2K71GlUYvfDotSM5tUGWMNsFNeLztIqxvQniH1nxXg/We
-	 Uoomc6Q3e5thqGmq/kaXQUPwor6CDP3w9Ur21BogN05DXwAjctiVdi2F9jLQgghs3LGOsw3KdQlM
-	 KnKpbx0lpf18jrf+b3ZP3xP2KvDcYGwyZ179yPk/qpl8MuuWEV7akNUgMM9xQ+A08jHZeL3BfZir
-	 M/ub1s
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-From: liushuai <770722922@qq.com>
-To: nathan@kernel.org,
-	nsc@kernel.org
-Cc: linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] scripts: stackusage: propagate the exit status of make
-Date: Sat, 12 Dec 2026 18:48:46 +0800
-X-OQ-MSGID: <20261212104846.30894-1-770722922@qq.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (1024-bit key, unprotected) header.d=8alias.com header.i=@8alias.com header.a=rsa-sha256 header.s=dkim header.b=X5o7jPNp
+ARC-Seal: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626; t=1797072555;
+	cv=none; b=H/h3edvpWIMi84OsdhE7MJKAq3mtdf9kMBIP+SdgV02oVIRtRwmEvOMzNSSbde/9yFpZvxTSwCMuyFtg6TsHnxZCw2pmlXp8ckPcHvrKcBeN/bUwbT8Cuv80IUtli0yCC3VWxz24mNIdaTnygOjybmoYHUFmt2XVDL3MxS+yKLaja6KULEZqMsLo4T416h88VhVj3fuEh36erjqgDhB/Vc40nqfYUFFrFLZy/M99m+YP654xe2EiTqtAuMu/8ukFsFHCE6aSqYrJD8VBDLkAng6V4pgLd+v8f1bodoLvGeUgaoa2pV6ofZRg4pHeM+U6Izxfb9TpgjUQhjOXOIce4g==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626;
+	t=1797072555; c=relaxed/simple;
+	bh=4fiCjUqnYYkSAZMhfA6DH8R3Ld5SflQUcBLCp0Azf/Q=;
+	h=Date:Subject:In-Reply-To:From:To:Cc:References; b=KPrMRqyWCQADKjvvBhCHtnS9JKhM+48Sf1dm9rirWLtMakH1yTrGlWt0UqSSlvtqd3xsH4sq2XoAuWQnp8kECxvtDwVFWpwT5fhnmnSui9RxFzCi8My7PxRWbdT1TF6jDNqdy9CapmTWa2/wQ+QYeCjXw967A9cNhz1c2LG/T878XvWXBe213FPBJ0tohwZpzUPItpOXKaGu5eQAiVe/+uqjmSZPijNKozDkJ+JDIJIFpSlTgClsLWM6vV8BO0gs5OUpXPjj6FJRTSJkAxJl3cXwtmV+TFY91KmtQF+7kP5MLWJuRYOQPciASOokw0WFvfsvP2b8lorNvMxD2EfQcg==
+ARC-Authentication-Results: i=1; mail.protonmail.ch
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=8alias.com; s=dkim;
+	t=1797072555;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4fiCjUqnYYkSAZMhfA6DH8R3Ld5SflQUcBLCp0Azf/Q=;
+	b=X5o7jPNp2VwojmGSumROEVxgHvZvwJwGwB3hpO6BL5rYCqP/Heq6/AE+ZzlY/CcwvB5oWS
+	B83W+U+BfMRG6mFULej7QEo7VacxJxxjkkAZKZ2KxeAbj4lBIfA81/50NnOdPn9/VaEFPU
+	xxUPKzGy71XY5fOhOg0U+kii6TjNM8U=
+Date: Sat, 12 Dec 2026 10:49:03 +0000
+Subject: Re: [PATCH RESEND 6.12.y 0/2] Fix ioremap of addresses above 4 GiB on
+ x86-32 PAE
+In-Reply-To: <179702693895.7.17627505963965946384.1854226271@8alias.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,46 +64,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: =?utf-8?q?Radek_Marci=C5=88a?= <github.unusual340@8alias.com>
+To: Dave Hansen <dave.hansen@intel.com>,Sasha Levin
+ <sashal@kernel.org>,stable@vger.kernel.org
+Cc: Thomas Gleixner <tglx@kernel.org>,Ingo Molnar <mingo@redhat.com>,Borislav
+ Petkov <bp@alien8.de>,Dave Hansen
+ <dave.hansen@linux.intel.com>,x86@kernel.org,Andrew Morton
+ <akpm@linux-foundation.org>,"David Hildenbrand (Red Hat)"
+ <david@kernel.org>,linux-mm@kvack.org,Arnd Bergmann <arnd@arndb.de>,Michael
+ Kelley <mhkelley58@gmail.com>,linux-kernel@vger.kernel.org
+Message-ID: <179707255288.7.15968784572853284861.1855267367@8alias.com>
+References: <179693390501.7.3488757405834672446.1850839084@8alias.com>
+ <2026-12-11-1-daily-reply-0022@kernel.org>
+ <b264c510-1bdb-4b1c-a5e3-43b6b30a4d19@intel.com>
+ <179701735704.6.3040549551865701971.1853860078@8alias.com>
+ <a32fffb6-795b-40b2-a819-0da4f70281df@intel.com>
+ <179701966063.7.4608772741601792994.1853951449@8alias.com>
+ <6b20fa0d-997d-44c9-925c-dfcc1e1e0188@intel.com>
+ <179702693895.7.17627505963965946384.1854226271@8alias.com>
+X-SimpleLogin-Type: Reply
+X-SimpleLogin-EmailLog-ID: 1855267405
+X-SimpleLogin-Want-Signing: yes
 
-When make fails, stackusage continues collecting stack usage data
-and exits with the status of the final echo. This can make a failed
-build look successful to a caller checking the script's exit status.
+> > There's _something_ else in that setup causing this whole mess. I
+> > have run 32-bit kernels under qemu with >=3D4GB of RAM all the time
+> > without issues.
+>=20
+> Incus adds a bunch of virtio devices like virtio_net and virtio_scsi,
+> which got mapped above the 4GB range causing them to fail, and the
+> disk device not being present on the first boot after install.
+>=20
+> By the way, the installer worked fine since it boots the non-PAE
+> kernel (but installs the PAE one).
 
-Save the status of make and return it after writing the report.
-This keeps the stack usage data from files compiled before the
-failure available for inspection.
+I double-checked this to make sure I remember it correctly. Here's the
+reproduction for Incus if anyone is interested (presumably works for
+LXD too); versions tested are Incus 7.7, QEMU 11.1, SeaBIOS 1.17 (this
+version probably the most important).
 
-OpenAI Codex identified the issue, drafted the change and commit
-message, and ran the local tests.
+This assumes the daemon is already set up via incus admin init. The
+Bookworm image can be found here:
+https://cdimage.debian.org/cdimage/archive/12.15.0/i386/iso-cd/
 
-Fixes: 56d4a3814690 ("scripts: add stackusage script")
-Signed-off-by: liushuai <770722922@qq.com>
----
-Tested on macOS with a small Makefile that compiles a C file and
-optionally fails in a subsequent recipe. Both runs produced the same
-stack usage entry. The script returned 0 and 2 respectively. A local
-find wrapper listed .su files without GNU find's timestamp filter.
+incus create deb32 --vm --empty
+incus config set deb32 security.csm=3Dtrue security.secureboot=3Dfalse limi=
+ts.memory=3D4GiB
+incus storage volume import default debian-12.15.0-i386-netinst.iso deb32is=
+o --type=3Diso
+incus config device add deb32 deb32iso disk pool=3Ddefault source=3Ddeb32is=
+o boot.priority=3D10
+incus start deb32 --console=3Dvga
 
- scripts/stackusage | 2 ++
- 1 file changed, 2 insertions(+)
+After the installation finishes, it will fail to reboot into the
+installed system due to the bug. If you want network working in the
+installer, set limits.memory=3D2GiB and raise it to 4GiB once it's
+installed (the installer is non-PAE and some devices will be disabled
+otherwise, that's not this bug).
 
-diff --git a/scripts/stackusage b/scripts/stackusage
-index 56ef1ab67..406539553 100755
---- a/scripts/stackusage
-+++ b/scripts/stackusage
-@@ -23,6 +23,7 @@ then
- fi
- 
- KCFLAGS="${KCFLAGS} -fstack-usage" make "$@"
-+make_status=$?
- 
- # Prepend directory name to file names, remove column information,
- # make file:line/function/size/type properly tab-separated.
-@@ -32,3 +33,4 @@ find . -name '*.su' -newermt "@${now}" -print |                     \
-     sort -k3,3nr > "${outfile}"
- 
- echo "$0: output written to ${outfile}"
-+exit "$make_status"
 
