@@ -1,79 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797068002;
-	b=CfDncZz2Uy6sUrfIeFbumYJb2d6OtQc+QaqKXMnfPxbeMt6kZVdSUCAKctpX6gn1rNRf
-	 qNJWk9WHtLrCgedzi2Oy/0Orc1//Vf5rOgO/XwRjVozMC8LYLPUowPI47G4HOEDAXo+gj
-	 Rokhs5DvBBdLIPyfba3K6BqNj3x0f/A9O2sHtNCZ2zDHVSQsvU+Cg0eA3erxvan47Vtsi
-	 IOAzb9dWTeU67q5Yyt82SbUK01haC9+mCAaLZ5Np1wPPM+91Xwnt8WpQOjzD3PTtJMC7H
-	 t0JiJwYbF2GhIoEMQgONp+ImCmA3gEg6f6mFrLFJ7mG/n2RI+Nu9giM4lU9VSzonLLA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797068002;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=C+jpYYlxfn9NXzgnzg3q1x0kZaqhzYyiwsDjlhKmpFo=;
-	b=Hm09/A/8XLWjFBgXNTDPOiyxw+hwd6KNoQyFDsKNUOipvwXAQZymFNHwpB/fz+xvE2Nq
-	 VU9H0o0j7ZjdZ/yq93gCqLAmxKbsjbRhL57aTqsosPTbGIBbHJ9zUwY10Rb45iIYfp73C
-	 efa4moBrsmDzyXLaORVwKM5OvPkr8LnPf5e/OlGuoQxNtaGxRDQxPiU3LPSSL9cMaylKr
-	 rw05LGTV+9CJZr2fVUdvJvBCY4WY+oHTFkP0GR4QvIJbX7E1WPhC/fZf/pUaS9RRkfCZr
-	 hpF7VG4qqeadizKMkS0PxJ1rQVGR73y9epjLyu9Tyc2OYVblHCpJ7TLp2a/mwY4oHyQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+ohZX3K;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF85606A6A4;
-	Sat, 12 Dec 2026 09:33:22 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+ohZX3K
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797068002;
-	b=RfNVbpIbZY3oqGDdL+1pOFVWT1qc0U79qcQ6aBx/slnmVKtBc/Qa26bs75aJrWfEEbRi
-	 6wxy9HKak6+HSvN+zeK5wDGFljA2FopuU81QxJshH0Ihs3AAcqjoAVzkgr5/bdeBcQb73
-	 yypT3dYehbIuilEU2nocMCycvtC7mFFjepoJ68yycGThGnSjYWFg1obfs4LYW0WoLFJQp
-	 H9aj80IyT8zSPOpEHorq9D/+LHZAqUl1JA0rsxpiFzNrB40B0piJKUqadcUr1WNeo59Qn
-	 q7H3FRTDiop4z1xH2PmzmF1Js/SSW3gcqNeLfv8fEpMcYICCRlG03z5QoEhXFixNxDw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797068002;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=C+jpYYlxfn9NXzgnzg3q1x0kZaqhzYyiwsDjlhKmpFo=;
-	b=PH7e8HHgTNHkxLNVfwP9SmTITWOJQWISeuB8an7WZYDmogFKEcOrQrONEjsqbN9X4UBb
-	 pEusDWsleguPUs76vY4OWX3BWjJJYZZ06SiPMPdxe9dLMeRqWJFQ+dadNZkDpQEjP1zGN
-	 LsSpJAV8Kw9ZvtV+jEL8m9c92HrMbZ+plRjnKQ0FKn0OZwL2LdREvBxi+mhvAzxCpy7eM
-	 76Efpac5d1disggBeBNKQiZk7ftItmLyhlUgV4GdnjkwgHt+yrLC3IVhMXYmDFSg2w/b5
-	 xUwm59o9DUC/funmPadVddWUg69R4Cbj0gacLqq0PLlXigVn/T1fYtTvZPcrRGM8BVQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797068389;
+	b=LAMotckJDGlYo9ruV+DP8pooKsPgSUFDa21WT/I20beBFmXAN7D9K/6bqhGkdplDbwMa
+	 MlQUzrrXKcesyKQ/JKZ6092ja4BHRCTgPXIWw0Do/P94pp7M9Xy/NV0KC57BAGSMZjaKd
+	 eD8Eky/6hOwahltIk2FsjL5FtNeLXEC9m6WnuGvStWW7B8u6fgKW9W3cRL6HjF2JnV24z
+	 8rZ8gG1Wf53heOJ3nffZb2qX2068HHbDx4k3A/G6hccbB3Wuh8iPLimPY/aubDY40v5K2
+	 7N296bynHfHPCalhQs3gapL+ILlN2d5NXAJda2h0YW/edQ8tD8hRN2+mkvySGqCqlwA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797068389;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=0Sme6R52d95kVcQ56lJU9yw4i3oGgzdlVLQ8Ig6xRMI=;
+	b=IrY4tSeflWl5ZBJVnN+k8jnDQ55DptqUzfP4oNd+ZvG4QAETvOx/yh0XshTIIWNScGot
+	 ojfkAs1RBbDwd4ZlzHU+qDlg1yTLDUnaQFaZbu9g3wNgaQSlYE5EIBSuSBEVXnvhsAH1D
+	 YY8715VNR4Vi2am3It4oOvwYZ9jqJ1a4F5C7BiTLHwGq6/I9EW10GENikmTex1Vlj/8MT
+	 NFV2vrQLim0zqS/ul4pjwFBP7SLc98+Q8fjzoVYIeoEa7RXofZd0foMy9JSPGXGV9Jlj6
+	 eKP2ED3+xDZjViODxWUrNdGp1fQd43f2297i0PIiNFKQjjn2WFCJpT06J4J3k8m7CPg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ku6hkX9D;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 97D5E1F0156E;
-	Sat, 12 Dec 2026 09:33:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797068002;
-	bh=C+jpYYlxfn9NXzgnzg3q1x0kZaqhzYyiwsDjlhKmpFo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=M+ohZX3KQ2gFOU7ovqSVUzifpKA20bNwSdzuQez4o+oKRWSbZAwe2jl50CcWZteGa
-	 Yx09cwz9C/jrY8Rr/KFUjf426ySYDYhwb1Zy5VFQF8lLZRizb1bUyI+m7gloIe2gTR
-	 okOYsCB0q4fxSqSi16QLYVsQCXLqH1DBGEetzTu2gvPrOTwwP/MHpmVGyV38VphNHr
-	 /8WoYo0e2MMBs7HGf/dDrlAHEqwZ0UuXgvXuGf+YYnCXM3JFWg5bToN6bA267AMmWu
-	 LBlJ0qUNFSH5SbKsdhK8EGGO96g5Rx56wcOpx+g9jmL/o86NWIRlDLYUiBEAuNNAeu
-	 XPKy6Mk/sCGkw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 22F2C52DB2;
-	Sat, 12 Dec 2026 09:33:21 +0000 (UTC)
-From: Felix Marti via B4 Relay <devnull+felixmarti.microsoft.com@kernel.org>
-Date: Sat, 12 Dec 2026 10:33:19 +0100
-Subject: [PATCH 2/2] i2c: aspeed: unregister adapter and free IRQ before
- asserting reset
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 471AC606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:39:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 471AC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ku6hkX9D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797068388;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0Sme6R52d95kVcQ56lJU9yw4i3oGgzdlVLQ8Ig6xRMI=;
+	b=Ku6hkX9DghKiqdjvNmWKTQ5gI6im7xn60gPSP9IDEFw3igC/zFr/wPLpU+dm80dXUcsrQX
+	uLxnuLY19cXo0a5+0+ep/vNXgxkSXRCynkCN1Xej3NnBRM/+FkuEZZuQCLmcsLgccrNSxE
+	LkDEfX3qjKCQnGuf7ZtXjgfWFb8QLeI=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-280-xrWFAmJwP2SoTZOYIYx4-w-1; Sat,
+ 12 Dec 2026 09:39:43 +0000
+X-MC-Unique: xrWFAmJwP2SoTZOYIYx4-w-1
+X-Mimecast-MFC-AGG-ID: xrWFAmJwP2SoTZOYIYx4-w_1797068380
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id AF9021800354;
+	Sat, 12 Dec 2026 09:39:39 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 995801800447;
+	Sat, 12 Dec 2026 09:39:32 +0000 (UTC)
+From: Paolo Bonzini <pbonzini@redhat.com>
+To: David Woodhouse <dwmw2@infradead.org>
+Cc: kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	xen-devel@lists.xenproject.org,
+	x86@kernel.org,
+	Sean Christopherson <seanjc@google.com>,
+	Paul Durrant <paul@xen.org>,
+	Vitaly Kuznetsov <vkuznets@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Juergen Gross <jgross@suse.com>,
+	Boris Ostrovsky <boris.ostrovsky@oracle.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Sascha Bischoff <Sascha.Bischoff@arm.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Jack Allister <jalliste@amazon.com>,
+	Dongli Zhang <dongli.zhang@oracle.com>,
+	joe.jin@oracle.com,
+	David Woodhouse <dwmw@amazon.co.uk>
+Subject: Re: [PATCH v13 03/26] KVM: x86: Replace nr_vcpus_matched_tsc count with all_vcpus_matched_tsc bool
+Date: Sat, 12 Dec 2026 10:39:29 +0100
+Message-ID: <20261212093931.1356460-1-pbonzini@redhat.com>
+In-Reply-To: <20261111180922.4177927-4-dwmw2@infradead.org>
+References: <20261111180922.4177927-1-dwmw2@infradead.org> <20261111180922.4177927-4-dwmw2@infradead.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,194 +102,223 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-i2c-aspeed-v1-2-eb797754ee51@microsoft.com>
-References: <20261212-i2c-aspeed-v1-0-eb797754ee51@microsoft.com>
-In-Reply-To: <20261212-i2c-aspeed-v1-0-eb797754ee51@microsoft.com>
-To: Ryan Chen <ryan_chen@aspeedtech.com>, 
- Benjamin Herrenschmidt <benh@kernel.crashing.org>, 
- Joel Stanley <joel@jms.id.au>, Andi Shyti <andi.shyti@kernel.org>, 
- Andrew Jeffery <andrew@codeconstruct.com.au>, 
- Billy Tsai <billy_tsai@aspeedtech.com>
-Cc: Brendan Higgins <brendan.higgins@linux.dev>, 
- Tommy Huang <tommy_huang@aspeedtech.com>, linux-i2c@vger.kernel.org, 
- openbmc@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
- linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
- Felix Marti <felixmarti@microsoft.com>, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797068000; l=5436;
- i=felixmarti@microsoft.com; s=20261211; h=from:subject:message-id;
- bh=ozQvJLKXe4RCoeavNa5s9lbwps1YylOfhiOok3TS7wI=;
- b=2WaWHDpQef40/61u/e6t28gU4+qbq2+TTcwO/vUpKZpKGIIyPQoAKi0/g7P8Jf+7d9nPG3kiy
- VrF3+bv58Q1CwLP6UQm1fGbs7VtojddBtzMB8PzCGVTVNC1AnG2RG7G
-X-Developer-Key: i=felixmarti@microsoft.com; a=ed25519;
- pk=hM3A8+GJsEIu770/9ZWbWxHKcxd9MHxxBWFymiHoSWg=
-X-Endpoint-Received: by B4 Relay for felixmarti@microsoft.com/20261211 with
- auth_id=1850
-X-Original-From: Felix Marti <felixmarti@microsoft.com>
-Reply-To: felixmarti@microsoft.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-From: Felix Marti <felixmarti@microsoft.com>
+On Wed, 11 Nov 2026 10:08:59 -0800, David Woodhouse wrote:
+> From: David Woodhouse <dwmw@amazon.co.uk>
+>
+> Comparing nr_vcpus_matched_tsc against kvm->online_vcpus at read time
+> was always racy — a new vCPU can appear between the increment and its
+> first synchronization — and it made "all vCPUs matched" an accident of
+> arithmetic rather than a property with defined semantics. Replace it
+> with a boolean maintained at synchronization time under tsc_write_lock:
+> set in kvm_track_tsc_matching(), cleared when a new generation opens,
+> consumed by pvclock_update_vm_gtod_copy(). The count remains as the
+> input from which the flag is computed, and for the trace event.
+>
+> The consistent interface is the point. The flag starts true at VM
+> creation, so a VM whose vCPUs never synchronize — a protected guest
+> TSC (TDX, SNP Secure TSC) returns early from __kvm_synchronize_tsc() —
+> is eligible for PVCLOCK_TSC_STABLE_BIT by design rather than by luck
+> of the read-time arithmetic, and use_master_clock is true from VM
+> creation on a TSC-clocksource host, before any vCPU exists; later
+> patches build on exactly that. The default scaling ratio must then be
+> initialized too (a zero ratio zeroes tsc_hz and turns the master clock
+> straight back off), and the khz/ratio bookkeeping recorded even for a
+> protected guest TSC: it is host-side state, which a scaled protected
+> guest must not leave at the host's unscaled frequency.
+>
+> The cached state needs care at vCPU creation: the new vCPU is counted
+> in online_vcpus before it is synchronized, and userspace taking
+> vcpu->mutex first can hold that window open across a whole first
+> KVM_RUN. Clear the matched state up front in postcreate — the old
+> read-time comparison failed conservatively false throughout — and let
+> the synchronization (or a racing host-initiated TSC write on the
+> already-live fd) re-latch it; a postcreate aborted by a fatal signal
+> just propagates whatever the state then is with a masterclock update.
+> Only the instants between the online_vcpus increment and the clear
+> remain stale-true.
+>
+> The explicit clear at new-generation start is currently overwritten by
+> the unconditional recompute in kvm_track_tsc_matching(); it is
+> preparation for later patches which consume the previous value.
+>
+> Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
+> ---
+>  arch/x86/include/asm/kvm_host.h |  6 ++-
+>  arch/x86/kvm/x86.c              | 76 +++++++++++++++++++++++++++------
+>  2 files changed, 67 insertions(+), 15 deletions(-)
+>
+> diff --git a/arch/x86/include/asm/kvm_host.h b/arch/x86/include/asm/kvm_host.h
+> index ea48b1949316..18d7bb9fd8d2 100644
+> --- a/arch/x86/include/asm/kvm_host.h
+> +++ b/arch/x86/include/asm/kvm_host.h
+> @@ -1232,8 +1232,9 @@ struct kvm_arch {
+>  	s64 kvmclock_offset;
+>  
+>  	/*
+> -	 * This also protects nr_vcpus_matched_tsc which is read from a
+> -	 * preemption-disabled region, so it must be a raw spinlock.
+> +	 * This also protects nr_vcpus_matched_tsc and
+> +	 * all_vcpus_matched_tsc, which are read from preemption-disabled
+> +	 * regions, so it must be a raw spinlock.
+>  	 */
+>  	raw_spinlock_t tsc_write_lock;
+>  	u32 cur_tsc_khz;
+> @@ -1242,6 +1243,7 @@ struct kvm_arch {
+>  	u64 cur_tsc_write;
+>  	u64 cur_tsc_offset;
+>  	u64 cur_tsc_generation;
+> +	bool all_vcpus_matched_tsc;
+>  	int nr_vcpus_matched_tsc;
+>  
+>  	u32 default_tsc_khz;
+> diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
+> index 12f465040efc..1bb0136042a6 100644
+> --- a/arch/x86/kvm/x86.c
+> +++ b/arch/x86/kvm/x86.c
+> @@ -1125,8 +1125,10 @@ static void kvm_track_tsc_matching(struct kvm_vcpu *vcpu, bool new_generation)
+>  	 * and all vCPUs must have matching TSCs.  Note, the count for matching
+>  	 * vCPUs doesn't include the reference vCPU, hence "+1".
+>  	 */
+> -	bool use_master_clock = (ka->nr_vcpus_matched_tsc + 1 ==
+> -				 atomic_read(&vcpu->kvm->online_vcpus)) &&
+> +	ka->all_vcpus_matched_tsc = (ka->nr_vcpus_matched_tsc + 1 ==
+> +				     atomic_read(&vcpu->kvm->online_vcpus));
+> +
+> +	bool use_master_clock = ka->all_vcpus_matched_tsc &&
+>  				gtod_is_based_on_tsc(gtod->clock.vclock_mode);
+>  
+>  	/*
+> @@ -1327,20 +1329,23 @@ static void __kvm_synchronize_tsc(struct kvm_vcpu *vcpu, u64 offset, u64 tsc,
+>  
+>  	lockdep_assert_held(&kvm->arch.tsc_write_lock);
+>  
+> -	if (vcpu->arch.guest_tsc_protected)
+> -		return;
+> -
+> -	if (user_set_tsc)
+> -		vcpu->kvm->arch.user_set_tsc = true;
+> -
+>  	/*
+> -	 * Track the TSC frequency, scaling ratio, and offset for the current
+> +	 * Track the TSC frequency and scaling ratio for the current
+>  	 * generation. These are used to detect matching TSC writes and to
+> -	 * compute the guest TSC from the host clock.
+> +	 * compute the guest TSC from the host clock. This is host-side
+> +	 * bookkeeping, recorded even for a protected guest TSC — a scaled
+> +	 * protected guest (TDX, SNP Secure TSC) must not leave the master
+> +	 * clock computing with the host's unscaled frequency.
+>  	 */
+>  	kvm->arch.cur_tsc_khz = vcpu->arch.virtual_tsc_khz;
+>  	kvm->arch.cur_tsc_scaling_ratio = vcpu->arch.l1_tsc_scaling_ratio;
+>  
+> +	if (vcpu->arch.guest_tsc_protected)
+> +		return;
+> +
+> +	if (user_set_tsc)
+> +		vcpu->kvm->arch.user_set_tsc = true;
+> +
+>  	vcpu->arch.last_guest_tsc = tsc;
+>  
+>  	/*
+> @@ -1367,6 +1372,7 @@ static void __kvm_synchronize_tsc(struct kvm_vcpu *vcpu, u64 offset, u64 tsc,
+>  		kvm->arch.cur_tsc_write = tsc;
+>  		kvm->arch.cur_tsc_offset = offset;
+>  		kvm->arch.nr_vcpus_matched_tsc = 0;
+> +		kvm->arch.all_vcpus_matched_tsc = false;
+>  	} else if (vcpu->arch.this_tsc_generation != kvm->arch.cur_tsc_generation) {
+>  		kvm->arch.nr_vcpus_matched_tsc++;
+>  	}
+> @@ -1593,8 +1599,7 @@ static void pvclock_update_vm_gtod_copy(struct kvm *kvm)
+>  	bool host_tsc_clocksource, vcpus_matched;
+>  
+>  	lockdep_assert_held(&kvm->arch.tsc_write_lock);
+> -	vcpus_matched = (ka->nr_vcpus_matched_tsc + 1 ==
+> -			atomic_read(&kvm->online_vcpus));
+> +	vcpus_matched = ka->all_vcpus_matched_tsc;
+>  
+>  	/*
+>  	 * If the host uses TSC clock, then passthrough TSC as stable
+> @@ -9584,8 +9589,38 @@ int kvm_arch_vcpu_create(struct kvm_vcpu *vcpu)
+>  
+>  void kvm_arch_vcpu_postcreate(struct kvm_vcpu *vcpu)
+>  {
+> -	if (mutex_lock_killable(&vcpu->mutex))
+> +	struct kvm_arch *ka = &vcpu->kvm->arch;
+> +	unsigned long flags;
+> +
+> +	/*
+> +	 * The new vCPU is already counted in online_vcpus but has not
+> +	 * been synchronized. Clear the cached matched state before
+> +	 * trying the mutex: the old read-time comparison failed
+> +	 * conservatively false throughout this window, and userspace
+> +	 * can hold it open across a whole first KVM_RUN by taking
+> +	 * vcpu->mutex before we do. The synchronization below (or any
+> +	 * racing host-initiated TSC write on the already-live fd)
+> +	 * re-latches the flags. A protected guest TSC never
+> +	 * participates in offset matching, so for it there is nothing
+> +	 * to clear — and no later sync to re-latch.
+> +	 */
+> +	if (!vcpu->arch.guest_tsc_protected) {
+> +		raw_spin_lock_irqsave(&ka->tsc_write_lock, flags);
+> +		WRITE_ONCE(ka->all_vcpus_matched_tsc, false);
+> +		raw_spin_unlock_irqrestore(&ka->tsc_write_lock, flags);
+> +	}
+> +
+> +	if (mutex_lock_killable(&vcpu->mutex)) {
+> +		/*
+> +		 * Aborted by a fatal signal: the synchronization never
+> +		 * ran.
 
-aspeed_i2c_remove_bus() asserts bus->rst before calling
-i2c_del_adapter(&bus->adap) and relies on devm_request_irq() teardown
-after .remove() returns. Upper-layer client .remove() callbacks invoked
-inside i2c_del_adapter() or a late interrupt can therefore access MMIO
-registers while the controller is held in reset. In addition, bus->rst
-is acquired via devm_reset_control_get_shared(), so probe failure after
-aspeed_i2c_init() leaves FUN_CTRL_REG and INTR_CTRL_REG enabled when
-sibling buses keep the shared reset deasserted.
+Sorry for the yak shaving, but let's just not drop mutex_unlock()
+before kvm_arch_vcpu_postcreate().  This was not possible before
+because kvm->lock was not taken and s390 took it in its own
+kvm_arch_vcpu_postcreate().  But that is not a problem anymore!
 
-Unregister the adapter before disabling the controller, ack any latched
-interrupt status, synchronize and free the IRQ via explicit
-request_irq()/free_irq() before asserting bus->rst, check
-reset_control_deassert() and irq_of_parse_and_map() errors in probe, and
-quiesce FUN_CTRL_REG / INTR_CTRL_REG / INTR_STS_REG before asserting
-bus->rst on probe failure.
+> +		 */
+> +		kvm_update_masterclock(vcpu->kvm);
+>  		return;
+> +	}
+>  	vcpu_load(vcpu);
+>  	kvm_synchronize_tsc(vcpu, NULL);
+>  	if (kvm_check_request(KVM_REQ_MASTERCLOCK_UPDATE, vcpu))
+> @@ -10061,6 +10096,21 @@ int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
+>  	ratelimit_set_flags(&kvm->arch.kvmclock_update_rs, RATELIMIT_MSG_ON_RELEASE);
+>  	kvm->arch.kvmclock_offset = -get_kvmclock_base_ns();
+>  
+> +	/*
+> +	 * Start with all (zero) vCPUs considered matched, so that a VM whose
+> +	 * vCPUs never reach kvm_track_tsc_matching() — notably when the guest
+> +	 * TSC is protected (TDX, SNP Secure TSC) and __kvm_synchronize_tsc()
+> +	 * returns early — is still eligible for PVCLOCK_TSC_STABLE_BIT.
 
-Discovered by an AI code review agent and drafted with assistance from
-GitHub Copilot (Claude Opus 5.5) while auditing Aspeed I2C bus teardown;
-the unbind-under-reset race was not triggered directly, and the patch
-was compile-tested (W=1) on i2c/i2c-fixes and regression-tested across
-repeated sysfs unbind/bind cycles on 1e78a080.i2c under 2-SMP
-qemu-system-arm (-M ast2600-evb, CONFIG_PROVE_LOCKING=y; no physical
-AST2400/AST2500/AST2600 silicon attached).
+Ok. :)
 
-Fixes: f327c686d3ba ("i2c: aspeed: added driver for Aspeed I2C")
-Fixes: edd20e95bca4 ("i2c: aspeed: Deassert reset in probe")
-Cc: stable@vger.kernel.org
-Signed-off-by: Felix Marti <felixmarti@microsoft.com>
----
- drivers/i2c/busses/i2c-aspeed.c | 61 +++++++++++++++++++++++++++++++++--------
- 1 file changed, 50 insertions(+), 11 deletions(-)
+> +	 * scaling ratio must then also be initialized: with vcpus_matched
+> +	 * now true here, pvclock_update_vm_gtod_copy() reaches the scaling
+> +	 * path, and a zero ratio would zero tsc_hz and turn the master
+> +	 * clock straight back off (permanently so for protected-TSC guests,
+> +	 * whose syncs return before kvm_track_tsc_matching() ever requests
+> +	 * the masterclock update that would recompute it).
 
-diff --git a/drivers/i2c/busses/i2c-aspeed.c b/drivers/i2c/busses/i2c-aspeed.c
-index 22732409c658..e03b806bc234 100644
---- a/drivers/i2c/busses/i2c-aspeed.c
-+++ b/drivers/i2c/busses/i2c-aspeed.c
-@@ -142,6 +142,7 @@ struct aspeed_i2c_bus {
- 	struct i2c_adapter		adap;
- 	struct device			*dev;
- 	void __iomem			*base;
-+	int				irq;
- 	struct reset_control		*rst;
- 	/* Synchronizes I/O mem access to base. */
- 	spinlock_t			lock;
-@@ -1020,11 +1021,20 @@ static const struct of_device_id aspeed_i2c_bus_of_table[] = {
- };
- MODULE_DEVICE_TABLE(of, aspeed_i2c_bus_of_table);
- 
-+static void aspeed_i2c_quiesce_hw(struct aspeed_i2c_bus *bus)
-+{
-+	writel(0, bus->base + ASPEED_I2C_FUN_CTRL_REG);
-+	writel(0, bus->base + ASPEED_I2C_INTR_CTRL_REG);
-+	writel(0xffffffff, bus->base + ASPEED_I2C_INTR_STS_REG);
-+	readl(bus->base + ASPEED_I2C_INTR_STS_REG);
-+}
-+
- static int aspeed_i2c_probe_bus(struct platform_device *pdev)
- {
- 	const struct of_device_id *match;
- 	struct aspeed_i2c_bus *bus;
- 	struct clk *parent_clk;
-+	unsigned long flags;
- 	int irq, ret;
- 
- 	bus = devm_kzalloc_obj(&pdev->dev, *bus);
-@@ -1048,7 +1058,9 @@ static int aspeed_i2c_probe_bus(struct platform_device *pdev)
- 			"missing or invalid reset controller device tree entry\n");
- 		return PTR_ERR(bus->rst);
- 	}
--	reset_control_deassert(bus->rst);
-+	ret = reset_control_deassert(bus->rst);
-+	if (ret)
-+		return ret;
- 
- 	ret = of_property_read_u32(pdev->dev.of_node,
- 				   "bus-frequency", &bus->bus_frequency);
-@@ -1087,17 +1099,23 @@ static int aspeed_i2c_probe_bus(struct platform_device *pdev)
- 	 */
- 	ret = aspeed_i2c_init(bus, pdev);
- 	if (ret < 0)
--		return ret;
-+		goto err_assert_reset;
- 
- 	irq = irq_of_parse_and_map(pdev->dev.of_node, 0);
--	ret = devm_request_irq(&pdev->dev, irq, aspeed_i2c_bus_irq,
--			       0, dev_name(&pdev->dev), bus);
-+	if (!irq) {
-+		ret = -EINVAL;
-+		goto err_quiesce_hw;
-+	}
-+	bus->irq = irq;
-+
-+	ret = request_irq(irq, aspeed_i2c_bus_irq, 0, dev_name(&pdev->dev),
-+			  bus);
- 	if (ret < 0)
--		return ret;
-+		goto err_quiesce_hw;
- 
- 	ret = i2c_add_adapter(&bus->adap);
- 	if (ret < 0)
--		return ret;
-+		goto err_free_irq;
- 
- 	platform_set_drvdata(pdev, bus);
- 
-@@ -1105,6 +1123,19 @@ static int aspeed_i2c_probe_bus(struct platform_device *pdev)
- 		 bus->adap.nr, irq);
- 
- 	return 0;
-+
-+err_free_irq:
-+	spin_lock_irqsave(&bus->lock, flags);
-+	aspeed_i2c_quiesce_hw(bus);
-+	spin_unlock_irqrestore(&bus->lock, flags);
-+	free_irq(bus->irq, bus);
-+	goto err_assert_reset;
-+
-+err_quiesce_hw:
-+	aspeed_i2c_quiesce_hw(bus);
-+err_assert_reset:
-+	reset_control_assert(bus->rst);
-+	return ret;
- }
- 
- static void aspeed_i2c_remove_bus(struct platform_device *pdev)
-@@ -1112,17 +1143,25 @@ static void aspeed_i2c_remove_bus(struct platform_device *pdev)
- 	struct aspeed_i2c_bus *bus = platform_get_drvdata(pdev);
- 	unsigned long flags;
- 
-+	i2c_del_adapter(&bus->adap);
-+
- 	spin_lock_irqsave(&bus->lock, flags);
- 
--	/* Disable everything. */
--	writel(0, bus->base + ASPEED_I2C_FUN_CTRL_REG);
--	writel(0, bus->base + ASPEED_I2C_INTR_CTRL_REG);
-+	/* Disable everything and clear any latched interrupt status. */
-+	aspeed_i2c_quiesce_hw(bus);
-+	bus->msgs = NULL;
-+	bus->msgs_index = 0;
-+	bus->msgs_count = 0;
-+	bus->master_state = ASPEED_I2C_MASTER_INACTIVE;
-+#if IS_ENABLED(CONFIG_I2C_SLAVE)
-+	bus->slave_state = ASPEED_I2C_SLAVE_INACTIVE;
-+#endif
- 
- 	spin_unlock_irqrestore(&bus->lock, flags);
- 
--	reset_control_assert(bus->rst);
-+	free_irq(bus->irq, bus);
- 
--	i2c_del_adapter(&bus->adap);
-+	reset_control_assert(bus->rst);
- }
- 
- static struct platform_driver aspeed_i2c_bus_driver = {
+Maybe -ETOOMUCHINFO?  A zero ratio would simply be wrong: "a zero ratio
+would result in incorrect (zero) tsc_hz when scaling is supported."  The
+rest is just downhill consequences of the bug, and the more info you put
+the more it's likely to become stale  But fine I guess if you don't want
+to change it.
 
--- 
-Git-157)
+Paolo
 
+> +	 */
+> +	kvm->arch.all_vcpus_matched_tsc = true;
+> +	kvm->arch.cur_tsc_scaling_ratio = kvm_caps.default_tsc_scaling_ratio;
+> +
+>  	raw_spin_lock_irqsave(&kvm->arch.tsc_write_lock, flags);
+>  	pvclock_update_vm_gtod_copy(kvm);
+>  	raw_spin_unlock_irqrestore(&kvm->arch.tsc_write_lock, flags);
+> -- 
+> 2.43.0
 
