@@ -1,79 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797057275;
-	b=WcPR+lgJlRWf7jb7Zd/Ybo7Yz0fRwJNB0payld3hfeewDUHFJkCrrfXFz2xxeHx58NXg
-	 QKptZ62Czv/FI38N/bWeA8zRtXJfIjyBcgSyBdF03tNb9celsunJTB823o36KVwo6Opo1
-	 hhmFF4+HgXGtEzVvs6pJ2eLBsSnI6sQlj3pz4rBo/wQV8AG7/VzqgDDrosi/7FZvOwoCZ
-	 T5niLj5cYLzTLElt9bbj1NZA0x9VDytdXGRgqeMIrRyqEUTfQDsWP7SoTez192e0qlU/3
-	 VuMlD+zeEzLmjCmBd3laVxzcnfLoJdBl7Js1BfJgAm8hHFwbntMhjDrised3lo6guRA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797057275;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xBtJKwksS8OUexzV0/A5wvFabWr0fRp0oVfGCUKlbK4=;
-	b=X3GQoNE5NGUOhXX2dWBjjWZH11zMFrV/oNC9njCGAjdpnOzNDlvvmwKU8VkqUZ1hCAyN
-	 ehkxSVPQXp8Ua7tmvirX0xxmG4PF95gsCnq33OI+Gv907BnNhYv9Js4OWezxPvZxm8aBq
-	 PbCMQ47cOKQ57arVoZY1AktEnrlqldEazWDzIyN47zj5aGIZlmsxTMW3Rv1TcovrHzEql
-	 qUlyubD74wcv4EFFXJs7jQggfzyhYgdg9NFw8uH1b2b+7fuXshOIu1kO3CT2c5PJDXfnp
-	 QPZLw+4mcYUqUxZQCA93SSSiUJl/YuzQ8eNZaFjSI/1aroPBo6uP+y18wSIeFYcb++g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R8GgZP6f;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E033C606A31D;
-	Sat, 12 Dec 2026 06:34:34 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R8GgZP6f
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797057274;
-	b=H3XBHOspO5ZTSX4f9nQ7c/uuogXQy43T2IDE9+4wdRgO3bVVSTT1flP991KYd31oYfwU
-	 nc83RK4WdRBaq29W+80o2h1YoWFA6OYD8s+Gegxb3aG7586eqe8bLSS3lcmoAro9NhlL7
-	 Lrw9FvZqpBcPLz0zLjUo7Zmn5ho0qSCMXBD7Us1LH71785Kn7ldQXLCWQ/aly/4X0LMRA
-	 +xJbfGbjkLUdHP5NTbDRB6loV7gaxYvtSIRnbJYJMHg3Nng0bwGPJgjIm6ge0CRoi3QUW
-	 ENlYh9WD2YKZqTcWNgEErXaEMiDUZr36CJMn3go0CstXdmXIg2+NLHZEok9o9uHW2GA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797057274;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xBtJKwksS8OUexzV0/A5wvFabWr0fRp0oVfGCUKlbK4=;
-	b=FYW8vI20SnB398IndYbJtt43ZzGJoclChF9QaWGwbqeqXIEQ9BUzmmQXRawGRvSrg+ed
-	 YE5USve4XHZsakJk3w1Nyd5dp3JobSuDUaMlg+Z2DP0dmZBV6mqf1T4l+ATFO6hIZ/2RW
-	 f46QU0x2eEx+rwTXCz6GFNackQaYMkNz1T3UYOQE7NuwrpK1vdYkClYdF85U6kEKWNriE
-	 FcL9wHbZFeaJL8uNNpfCjDrXkrpqN7DnLRWhdtTwSFemUn/iUuzk0lZcyddTtUG1XTYu0
-	 VmZx/mpja/7Ym3hlDAvJz1XLP0q/qWl2caFZ948e5XjqfA0QDsyD9imRHM+cZOybGWw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.112
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797057288;
+	b=PaDkWUEDTRjnvILCVhAwG5UeOpZB7quGjMXTndDc9J9t/enQg+iMd2IvKTMP5W1iNwXL
+	 2RJDrMYLXkPXTDb8ISPWBvGaeXpthK8QV7/fN1y5/nRnNaUcW3QdFxmHqqjzbByCk/2NW
+	 qg3i73Oj0nSPBiSXZi47O8fkpSYSq1lP1Omee2AtzUKRFxMaHbMosb8xtxcOmYUEhdW/b
+	 WWGg0CUwkYCdV8TSgs+Qv/EwjTCDFrDhJzq554s/ZyLUKU9RDfBcAdv0Ox2avBOPK8yLe
+	 6p4/RoGRBzeYyjy1dEeUhxnATnZ6CwUPYCLhvSOz2zjhdoyCXR7eMBeNpi6efMOrrpg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797057288;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=S8sBE+Huezrw5LMrWtC19SoPd86fzSBlDZ7jrlgYtOI=;
+	b=HCvQs/z2de5QwJK8EEsbLyUgv2u19yDGh4ChP43VjY1h+jSkiPOhEXIB7TV2JygBnke7
+	 C6qTel4q6k3hgqs1K8PAeEEXbYxh1ZbW7bHJmEkySToSZefdr0ko5HJSui6zmnlC4GtF2
+	 EflL5nKCgFc5OadxfsLsnewH9SEisuonbuBam+dJz4CTdiHCWdJ7/HuN4Ei73eTMQoLhk
+	 728UJMAMZdPclqgom8i40Zjt4fvaQgLgRgDZ2x/PbGNCofEaJBWGuypOTtgea8sev8wqA
+	 DqF6HOZnyoGu1iDTiFcc7vc2SE/6NYPpOQgikdC2ATDxPEqWT4NMMNzDehWOrw5OnqQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=onurozkan.dev;
+	spf=pass smtp.mailfrom=onurozkan.dev;
+	dkim=pass header.d=onurozkan.dev header.i=@onurozkan.dev header.a=rsa-sha256 header.s=protonmail2 header.b="NM/Z0RwM";
+	arc=none smtp.remote-ip=79.135.106.112
+Received: from mail-106112.protonmail.ch (mail-106112.protonmail.ch [79.135.106.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 07A951F01562;
-	Sat, 12 Dec 2026 06:34:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797057274;
-	bh=xBtJKwksS8OUexzV0/A5wvFabWr0fRp0oVfGCUKlbK4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=R8GgZP6f58qMPXebEJtKQBK4hwLxfjebhmtevRWEcnAz4VLkWaw/9X2nDWGB/TyYN
-	 4kFA2FTpj9rZAMX9w9XHVclYMWPRwgyUqWoRzYPJ9CRPpz3QKSm6qWu2quufhYRTmg
-	 PeLnFIvlHcHGWQ3NsahXRAHPD1OO02H9ttEHrQ0qJHIAD50GJDo6+y29pCg5zHYnQH
-	 uV8bJPG0JA8mbtNODNgBH5E6/mEu8tQg2JoPOGvdnHQQ4rY7kU6mRUmGkOui4i3fX3
-	 KfgUt6FLeBrfMemv6W0seGD2j0uz9c9Ikxa2eHjkRaK0ex9xryOsyO4tt+hRJ7cZHq
-	 z1wyz2uTSySig==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8FA8D52CCA;
-	Sat, 12 Dec 2026 06:34:33 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Sat, 12 Dec 2026 09:34:32 +0300
-Subject: [PATCH v15 1/4] mtd: rawnand: Honor controller raw page callbacks
- in ECC_NONE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54F15606A32E
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 06:34:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54F15606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=onurozkan.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=onurozkan.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=onurozkan.dev header.i=@onurozkan.dev header.a=rsa-sha256 header.s=protonmail2 header.b=NM/Z0RwM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=onurozkan.dev;
+	s=protonmail2; t=1797057283; x=1797316483;
+	bh=S8sBE+Huezrw5LMrWtC19SoPd86fzSBlDZ7jrlgYtOI=;
+	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
+	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=NM/Z0RwMnZsKe/ucDIUO/w/aqkEZ1nE2cQ4w7KjCYTnTTcBgWT7E4Ap+NoY5Q6zZi
+	 q1xrSIRkFLEqHKICPOQIQnSd4dhqAZLFFvtvaLY5sGRPx/SUya8Ko62apJc//CD1lp
+	 q1YYMeNvzzADwCsF8MRXvZ5gbG+PxKYm0vJ1jfDI61OoZR8FQxLiYdUisDYW2F2UtR
+	 4SxKkn93eB8tfoXxJFuyIAa38pm/KJaMQLaBf9xsSEHhV1XUM/L53s21Qe5wCJNAmu
+	 lc73HREnXWUJUlVZGvlVFCgUhBeWq4wX2G0a07W6gn9UStU19KubqDPfi5hB35h4Ty
+	 lY4eqYV58M7ag==
+X-Pm-Submission-Id: 4jmc9l2NZqz1DDLH
+From: =?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>
+To: linux-kernel@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	dri-devel@lists.freedesktop.org
+Cc: dakr@kernel.org,
+	aliceryhl@google.com,
+	daniel.almeida@collabora.com,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	ojeda@kernel.org,
+	boqun@kernel.org,
+	gary@garyguo.net,
+	bjorn3_gh@protonmail.com,
+	lossin@kernel.org,
+	a.hindborg@kernel.org,
+	tmgross@umich.edu,
+	boris.brezillon@collabora.com,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>
+Subject: [PATCH v10 0/2] drm/tyr: GPU reset infrastructure
+Date: Sat, 12 Dec 2026 09:33:30 +0300
+Message-ID: <cover.1797054767.git.work@onurozkan.dev>
+X-Mailer: git-send-email 2.51.2
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,70 +76,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-b4-cs7542-nand-v15-1-178a2b9d060e@gmail.com>
-References: <20261212-b4-cs7542-nand-v15-0-178a2b9d060e@gmail.com>
-In-Reply-To: <20261212-b4-cs7542-nand-v15-0-178a2b9d060e@gmail.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-mtd@lists.infradead.org, Markus Elfring <Markus.Elfring@web.de>, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797057272; l=1619;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=ndNMXaNVt0TK7DnNpupiMIoJ+/vj81MtQTfkGEmXoqo=;
- b=tyNdM+fS+WRE6bZoZGOdTsv6pSdAPoFCdoN4gnH7YxOSmWjqFQtkTLZJsZ9Epz6ZVUh2bWyz5
- jatifUJq/6nCJjCiRtMfXaXl7KgdvVPwHksRg4Hy9y9QFogSLhDpmu0
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Reply-To: filipp.dunsky@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Add support for scheduling GPU resets on a dedicated workqueue. Track
+the reset state to avoid queueing another reset while one is already
+pending or in progress.
 
-The ECC_NONE path installs the generic raw page helpers unconditionally.
-These helpers split main and OOB accesses and split the program
-transaction. Controllers which require a single transaction provide
-monolithic raw callbacks, but the ECC_NONE path discards them.
+Use an SRCU based gate with mutex-protected reader admission to block
+hardware accesses while reset work runs and wait for current users
+before resetting.
 
-Keep the controller callbacks when supplied and install the normal
-generic fallbacks otherwise. Use those same raw callbacks for page I/O
-when ECC is disabled. Preserve the existing OOB helpers and geometry.
+Stop new reset requests during teardown and drain any queued or running
+reset work before releasing the device resources.
 
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
----
- drivers/mtd/nand/raw/nand_base.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+This is the initial reset infrastructure only. It is not wired to a reset
+source yet as those will follow in separate work.
 
-diff --git a/drivers/mtd/nand/raw/nand_base.c b/drivers/mtd/nand/raw/nand_base.c
-index fe8c6dcc9c07..200d507b6889 100644
---- a/drivers/mtd/nand/raw/nand_base.c
-+++ b/drivers/mtd/nand/raw/nand_base.c
-@@ -6301,11 +6301,13 @@ static int nand_scan_tail(struct nand_chip *chip)
- 
- 	case NAND_ECC_ENGINE_TYPE_NONE:
- 		pr_warn("NAND_ECC_ENGINE_TYPE_NONE selected by board driver. This is not recommended!\n");
--		ecc->read_page = nand_read_page_raw;
--		ecc->write_page = nand_write_page_raw;
-+		if (!ecc->read_page_raw)
-+			ecc->read_page_raw = nand_read_page_raw;
-+		if (!ecc->write_page_raw)
-+			ecc->write_page_raw = nand_write_page_raw;
-+		ecc->read_page = ecc->read_page_raw;
-+		ecc->write_page = ecc->write_page_raw;
- 		ecc->read_oob = nand_read_oob_std;
--		ecc->read_page_raw = nand_read_page_raw;
--		ecc->write_page_raw = nand_write_page_raw;
- 		ecc->write_oob = nand_write_oob_std;
- 		ecc->size = mtd->writesize;
- 		ecc->bytes = 0;
+Based on drm-rust-next commit dafa9218c3bf ("drm/tyr: reject firmware
+sections with oversized data"), with workqueue v5 [1] and clock
+typestate v7 [2] applied.
 
+Changes since v9:
+- Adapt the reset work item to the ScopedWork API in workqueue v5 [1].
+- Adapt MMIO gating to the pinned firmware and MMU layout.
+- Use the Clk<Enabled> conversion from clock typestate v7 which disables
+  and unprepares clocks on probe failure.
+
+v9: https://lore.kernel.org/r/20261122-tyr-reset-impl-v9-0-ed42d8f513ec@onurozkan.dev/
+[1] https://lore.kernel.org/r/20261211-rust-workqueue-v5-0-c9f03cb01d5b@google.com/
+[2] https://lore.kernel.org/r/20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com/
+
+Onur Özkan (2):
+  drm/tyr: add GPU reset infrastructure
+  drm/tyr: put iomem behind the hardware gate
+
+ drivers/gpu/drm/tyr/driver.rs            |  70 +++----
+ drivers/gpu/drm/tyr/fw.rs                |  20 +-
+ drivers/gpu/drm/tyr/mmu.rs               |   6 +-
+ drivers/gpu/drm/tyr/mmu/address_space.rs |  93 +++++----
+ drivers/gpu/drm/tyr/reset.rs             | 242 +++++++++++++++++++++++
+ drivers/gpu/drm/tyr/reset/hw_gate.rs     | 106 ++++++++++
+ drivers/gpu/drm/tyr/tyr.rs               |   1 +
+ 7 files changed, 448 insertions(+), 90 deletions(-)
+ create mode 100644 drivers/gpu/drm/tyr/reset.rs
+ create mode 100644 drivers/gpu/drm/tyr/reset/hw_gate.rs
+
+
+base-commit: 3eaaee951e45f1d0c3027c59393a9e44748bba6b
+base-tree: https://github.com/onur-ozkan/linux.git tyr/reset-impl
+change-id: 20260813-tyr-reset-impl-93e951f996b4
 -- 
-2.53.0
-
-
+2.51.2
