@@ -1,66 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797063544;
-	b=pvU2q79H5G8ozSpabGg5QGLvEWtSk63u2t2ceOiFtauw5qvVQtyy+wPByhtPCNDiwy/i
-	 tyJHbJnDvlbAFt98c1pDN5YdDLFRdxGtKRZxR4zMswVjFjgknwlHaQwwiHbKNmh6WJ+vq
-	 6l0SgPa2egOlH9Vg+iTccfrysIAniGF8zxhCepR3rBwohuW3hSitPbPkvUXN7woQc3Wbh
-	 MagxThxk2Tni0XYlg50xAWuuxnzsC8CJs91nsPPgdiQMbe+Q+fl+ST/R+4ZRNe+EqVWk0
-	 x2J7FWZ5Li1/fU1+BiSV3cIJpAvfYDq0TMNJPM6kHZA2WLNzWmoOe0rNCrqSJsrqmqg==
+	t=1797063551;
+	b=0plOhvjpWL5MnkT/zUzWU0Cj+Z84uGbjGO7B7LMPvJ+ykKX6vENoZTzN/9ZrF6H1aje0
+	 j0rAbp9fqrYDzZ7Lg3oK+mMOZCh8FF5xgmJ8YW4psB0tcCZUBPJqNe2L5T7WTYutO1+/j
+	 c4VFxY7HOCmQnN0RKtZwHXENITMYIHp3JPbqv+e2+Jwo16WnMpin1l6QPHy5HwD3rRfYN
+	 txHB88se2d4s+Ojbov9TPvFedwvlYRM+HinicR+N1F6mjqVpYsW6cUY1fRcdx2+/wYXCJ
+	 I2pCT5eaTJgBttfGOiHFHmAAkfqkKw9JN17Zqe+3hmZejconavAsPABFJKmKOw4qpQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797063544;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797063551;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
-	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=Zt2hDFfxuVI4d4j/gz0SBS/am/tJ5arcgMNWZJAF/Qg=;
-	b=ALFtKLMoI0U6QA1pQTGxNQKD8EIyhnf72I35zvqdGLl1DXNg7qsvcdJu4g8LRW0QqPD9
-	 PzLDEOxEdHWx9xLFCtAfV91FgaQsxmVC/n3IEtCE0r5z2WJGnnpnBvUKJ+TXJRQjwNsQP
-	 GyI6LSj0GXaE5uFlRfegdVzpSvzpWRLxuc67Brb+w9e2WXgC8FAZF2+/MGbBOVmj+mSZf
-	 1wtDX7L0tkVPcgoY8xBbKPcJ7RgJsXdWmmj/C1tUlj6Ne/yVTvcghUhLAg8A1B0G7+ixo
-	 JzX/2YKLVGdXSJwy1ElHLwxcEgBlgYFvlr6Ubg3jwkEwdf+C69vOrAAAmCpHDRsYYKA==
+	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
+	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
+	 X-Fangmail-MID-QID;
+	bh=k59envlEVTOiO4xv2v1LN6dasYCxOZQ+3qbG6xuYZIA=;
+	b=JVfrMSOHDb96xI3jDQkkR6NXsRIgMY/D7qX0/6ZCLsWlzH22oosbrGBNqkR6eDYK3Z0a
+	 DKh6ZmLeVGn03/GDmm6roXtu7rSI9cTG8M+ltkRqDV1dagz0m/gx8RJs7kD4auK7x54Dy
+	 kM+WYGuODgab+lCEwn5NCGv7FxQAquuvvb1aeP0URr2FTrzCfIWAOtpyEOywqCew25KuT
+	 MqCiW08c8SEVduW1e4ckuQhC53+nm0BmKX91nWsIbq8NvPSaQWN06fWXqBZqpDHy9O9LG
+	 PW7W8BitlVY3nmf1QnoJmwCzMroLL+6bkQ0gMu+9zpmSX1vZeLeOSKytHwvsD0BfUBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=zte.com.cn;
 	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=yrpp7ovh;
-	arc=none smtp.remote-ip=183.62.165.209
-Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=Z+XKaPfS;
+	arc=none smtp.remote-ip=160.30.148.34
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F7F1606A31A;
-	Sat, 12 Dec 2026 08:19:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F7F1606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 840B5606A31A;
+	Sat, 12 Dec 2026 08:19:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 840B5606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=yrpp7ovh
-Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=Z+XKaPfS
+Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jmfV83rm6z4xNt6;
-	Sat, 12 Dec 2026 16:18:56 +0800 (CST)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jmfVH3Jbsz5BNRf;
+	Sat, 12 Dec 2026 16:19:03 +0800 (CST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1797063536;
-	bh=DLmTYmDASHuEEpRoLBDCfSz+IARCfmN3OdUU8qIoSak=;
-	h=Date:From:To:Cc:Subject;
-	b=yrpp7ovhABeelKJhcK2wU2Ib+XFRD3WcfC857v5P/Sc7uqbA+yMmv4E/c/weCVg9y
-	 VstgBI2Hikr6LwXTU7xuwtz7qVe06grysaKIJGh9DGvvXQziM3v2yk4ns29r3Z1uFR
-	 i5Tgq5o7dDy3g8ODeRGj0mwAgrK6O0kige0UAfhkyegGrjEyY+Em1HRYFx3HQbluCJ
-	 R5aDgZNe0Tj/G6QSrm2+Rw6RgjPT/2cxt59Qcjx/Qt83gz3V8PU5nAIhaOITCU0vgI
-	 2zqy74N2JWhicyreAOvui/KYWZzBMCCtEmvqKZUVfTj/2rwuFnxhshC936NSuP/5qQ
-	 f2KMm2aqcFuEw==
-Received: from xaxapp01.zte.com.cn ([10.88.99.176])
-	by mse-fl2.zte.com.cn with SMTP id 6BC8ItvB027235;
-	Sat, 12 Dec 2026 16:18:55 +0800 (+08)
+	s=z202610; t=1797063543;
+	bh=erbB5tFUV2VjuPqVy/A9vsIfFdtX9H3ZE9kfssoYx6A=;
+	h=In-Reply-To:References:Date:From:To:Cc:Subject;
+	b=Z+XKaPfSigZQDCG3iAW8SeRoUj/H9wWZZLA+NTB++jVCnvRpoTG5jEJt9QDq0XYCS
+	 9qg83ne+Mo+LwuhMNh6TYy70ocDVQqKih7wFATKZ1KR7nF0DhDb5F3s0DuMjdqOvou
+	 m4M6FpEeVfqndi8DO/5gyJGdxPNaWwOxYNHTnklh8izjcjFqIMZ9Lc7WrLFHhszA1Q
+	 f7G8HTN8Z97uICJLw1iTMk/YVIwUnutDb4+4DM9HdT0L56N647v08wl8uMNzoh5s1U
+	 6dDnIV8J0dJGSsyGMCi1euqHkiHjEGK5kjkWOk3+q8WZMZ8EM1FB2J7yqhJW+CnIMm
+	 g3H57dri1UL+g==
+Received: from xaxapp04.zte.com.cn ([10.99.98.157])
+	by mse-fl1.zte.com.cn with SMTP id 6BC8Iv4K066300;
+	Sat, 12 Dec 2026 16:18:57 +0800 (+08)
 	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp04[null])
+Received: from mapi (xaxapp02[null])
 	by mapi (Zmail) with MAPI id mid32;
-	Sat, 12 Dec 2026 16:18:57 +0800 (CST)
-X-Zmail-TransId: 2afb6b1d0371731-757e8
+	Sat, 12 Dec 2026 16:18:59 +0800 (CST)
+X-Zmail-TransId: 2afa6b1d0373249-762ff
 X-Mailer: Zmail v1.0
-Message-ID: <202612121618573235BlUtLoTVRlI-1A9g_Rlx@zte.com.cn>
-Date: Sat, 12 Dec 2026 16:18:57 +0800 (CST)
+Message-ID: <202612121618596494VYFLrJyVihfrsUj-XOZy@zte.com.cn>
+In-Reply-To: <202612121618573235BlUtLoTVRlI-1A9g_Rlx@zte.com.cn>
+References: 202612121618573235BlUtLoTVRlI-1A9g_Rlx@zte.com.cn
+Date: Sat, 12 Dec 2026 16:18:59 +0800 (CST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,45 +80,70 @@ Cc: <laurent.pinchart@ideasonboard.com>, <heiko@sntech.de>,
         <linux-kernel@vger.kernel.org>, <linux-gpio@vger.kernel.org>,
         <linux-arm-kernel@lists.infradead.org>,
         <linux-rockchip@lists.infradead.org>
-Subject: =?UTF-8?B?W1BBVENIIHYyIDAvM10gcHdtOiBGaXggZHV0eSByZWFkYmFjaywgY291bnRlciB0cnVuY2F0aW9uIGFuZCBjbG9jayBjbGVhbnVw?=
+Subject: =?UTF-8?B?W1BBVENIIHYyIDEvM10gcHdtOiBhaXJvaGE6IEZpeCAzMiBiaXQgb3ZlcmZsb3cgd2hlbiBjb252ZXJ0aW5nIGR1dHkgdGlja3MgdG8gbnM=?=
 Content-Type: text/plain;
 	charset="UTF-8"
-X-MAIL:mse-fl2.zte.com.cn 6BC8ItvB027235
+X-MAIL:mse-fl1.zte.com.cn 6BC8Iv4K066300
 X-TLS: YES
 X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.133 unknown Sat, 12 Dec 2026 16:18:56 +0800
+X-SOURCE-IP: 10.5.228.132 unknown Sat, 12 Dec 2026 16:19:03 +0800
 X-CLEAN: YES
 X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B1D0370.000/4jmfV83rm6z4xNt6
+X-Fangmail-MID-QID: 6B1D0377.000/4jmfVH3Jbsz5BNRf
 
-These are three independent PWM driver fixes from the five-patch series,
-rebased on pwm/for-next. Each patch can be applied on its own.
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-Changes in v2:
-- Airoha: use one helper for the period conversion, document the period
-  tick bounds raised in review, and promote the operands before the two
-  multiplications.
-- ADP5585 and Rockchip: carry forward the same code.
-- Omit the DesignWare readback fix, which was applied as e6a37a5ed729.
-- Set aside the DesignWare runtime PM fix while Lin Huiyi's patch is
-  under review. It covers the same configuration failure and also
-  handles runtime resume failures in apply and readback.
+airoha_pwm_get_duty_ns_from_ticks() multiplies two u32 operands before
+passing the product to DIV_U64_ROUND_UP(). A 1 s period and a duty count
+of 5 give a product of 5,000,000,000 before division. The 32-bit product
+wraps, yielding a duty time of 2,764,835 ns instead of 19,607,844 ns.
+The helper is also used to compare duty times when choosing a generator
+to reuse.
 
-v1: https://lore.kernel.org/all/20261107000724697MsR-XmE4V-ADPPMr3wGom@zte.com.cn/
-DesignWare PM v2: https://lore.kernel.org/all/20261108151129320DvZcvmWq81VyEepd79a-f@zte.com.cn/
-Lin Huiyi's patch: https://lore.kernel.org/linux-pwm/tencent_D0442326FDC51A1492E1D5828602AE2DD305@qq.com/
+Promote the duty count to u64 before multiplying and keep rounding up.
+Use one helper for the period conversion in both calculations and
+promote the period count before multiplying there. Register readback
+provides at most 255 period ticks, and the apply path caps the period
+at 250 ticks. At 4 ms per tick the largest period conversion is
+1,020,000,000 ns, which fits in u32.
 
-Shao Mingyin (3):
-  pwm: airoha: Fix 32 bit overflow when converting duty ticks to ns
-  pwm: adp5585: Clamp on/off counters to the 16 bit register range
-  pwm: rockchip: Fix pclk leak in get_state error path
+Fixes: b55bbc2872eb ("pwm: airoha: Add support for EN7581 SoC")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+---
+ drivers/pwm/pwm-airoha.c | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
- drivers/pwm/pwm-adp5585.c  |  7 +++++++
- drivers/pwm/pwm-airoha.c   | 15 +++++++--------
- drivers/pwm/pwm-rockchip.c |  6 +++++-
- 3 files changed, 19 insertions(+), 9 deletions(-)
-
-
-base-commit: e6a37a5ed72997d4c5bce4ac35d7cb11b0e99dd9
+diff --git a/drivers/pwm/pwm-airoha.c b/drivers/pwm/pwm-airoha.c
+index 0cf6b011520a..03c2e7a3821e 100644
+--- a/drivers/pwm/pwm-airoha.c
++++ b/drivers/pwm/pwm-airoha.c
+@@ -142,19 +142,18 @@ static u32 airoha_pwm_get_duty_ticks_from_ns(u32 period_ns, u32 duty_ns)
+ 
+ static u32 airoha_pwm_get_period_ns_from_ticks(u32 period_tick)
+ {
+-	return period_tick * AIROHA_PWM_PERIOD_TICK_NS;
++	/*
++	 * Register readback supplies at most 255 ticks, and .apply() caps
++	 * the period at 250 ticks. At 4 ms per tick the result fits in u32.
++	 */
++	return (u64)period_tick * AIROHA_PWM_PERIOD_TICK_NS;
+ }
+ 
+ static u32 airoha_pwm_get_duty_ns_from_ticks(u32 period_tick, u32 duty_tick)
+ {
+-	u32 period_ns = period_tick * AIROHA_PWM_PERIOD_TICK_NS;
++	u32 period_ns = airoha_pwm_get_period_ns_from_ticks(period_tick);
+ 
+-	/*
+-	 * Overflow can't occur in multiplication as duty_tick is just 8 bit
+-	 * and period_ns is clamped to AIROHA_PWM_PERIOD_MAX_NS and fit in a
+-	 * u64.
+-	 */
+-	return DIV_U64_ROUND_UP(duty_tick * period_ns, AIROHA_PWM_DUTY_FULL);
++	return DIV_U64_ROUND_UP((u64)duty_tick * period_ns, AIROHA_PWM_DUTY_FULL);
+ }
+ 
+ static int airoha_pwm_get_bucket(struct airoha_pwm *pc, int bucket,
 -- 
 2.43.0
