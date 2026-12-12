@@ -1,55 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.68.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797074861;
-	b=jpMFmPHtQJ3Q/RapWYujhagN3vor2HC1OVYiPt7zr0fmOKrY0OgYdokJO+d3DwqbwtoM
-	 Pf1i5wascTIYMQQU8ciiQfPQAoAsvwLkacel2Qq0eIvfn1EqzTITKvU27IyMngZpNgbsn
-	 8hi8lwuts6jtq/IMpZ1O9XHgJnpMjqhs+/FMERZICpcYzJcziccSE2Is6EtNGx+NyjFKB
-	 CZBuhHeCk/INwmHXWcbB2Bh5Uf7AcARdszohdd2Fuvt5AMnLYRy3vNeQ5c+vrDGiV+jIS
-	 Yl9zil5qn3PF29PynUrvGXhOAdx9CKw2/pveL5HrFmv+g3178esj0qweLwiIfqaAmQQ==
+	t=1797074882;
+	b=CLjLyOkpJZjZolS+e7N18tazWiqZsWvtgo++2Bhy/rcNmU6Obta2cljPojbbQykUs4jc
+	 p+OXcz2fLe3InzDFJgBOJhpyJETFFxeivyhKXQrjDzvKz3AjxG+p8NrsBDAacQNYQ3v9r
+	 YHF8tzdqGuTw2eIoya689ae257FQaotO16JY4bppjzFhSuHADW2MSiuGDy2K3r7i19D7Y
+	 eIPNyr8k6sg3DQAeXTnCJxaW4DdUJrBz+tHRy4IL/T1ac3+GUtB/Rvkkf3XoViPKv8Nht
+	 4YH2jLI9IrZCpX9buevBcLnWgnQVWHstDU8vbaaFHNt42tDL3xA4XTLqTmDaWPchgYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797074861;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=BKKpzjl7zUgU9l9fmLCEiKv991KWT7l3fT/XexhcKBc=;
-	b=qFDRacbo5ENhMpKfPzr+5VP8SJHinhrzOP6EFnGqQ2SVDjAdpNWJlTIha/+QoN7JTUEm
-	 LS9Pq1cMI684sNjOduIUQozK2klD+RFSiaZIPsWV+Fj/bn8f9zKzN+zjLCyWK7E+7GD71
-	 o8nFt5QtXnsCKNG0K7lJeZsv0i+4NETpdgfwrcGAfJI5KdfXAxUow1+c3t/7L73iJr/GK
-	 GEYt3TwYxVJKXCj9SVssFgajeAZP0xMqhy7NCxV6hrQO7xUEDnDNuAcXpjkR1xbI9zmHP
-	 MYgJZn+b8dxVmb/8OHFAsbtzWM6keTWUs++PAAupRRg1RM90gw1UR5kCIpXkQ97Sydw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797074882;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=QQFIv/ZoL2E7JJBBOCSYM74lUfaPh81BkWxnvE2mlYg=;
+	b=xHKDhZe0UxsSuXdi9/qX3lj/9MYBpFneo3TVctvXCH4zisZ+SHkPZCENySsTBmioMFAC
+	 Dsq/3w4O2j+2ljs3ZL+bxEk8YrF3YqwTwZsuc1CLIICh5+3qDIromxTuVTdHVGZA0qIMW
+	 tfGfwsz3BhCiRC9VdvptBBD9iG6G9PLYlYn9zuzExLpBeKUMhCY0ooZjsPed4Xs1MdukX
+	 MiCa+pFPjAt5vSyw2Z7FX5DeKf18/STHVwBhFu8Woe7G7FrdB1RjnMVetqxZCnl95Jkgt
+	 Q+IMdNAAP+SBfdiiCTKVL7q8jzpF9uizNJF0m/NIKXPK5pcCvCS3w9ccmHj0qzuUyXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O49Nwo/T";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=VgEXlk3Y;
+	arc=none smtp.remote-ip=44.246.68.102
+Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA031606A31D;
-	Sat, 12 Dec 2026 11:27:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DCAC606A32D;
+	Sat, 12 Dec 2026 11:28:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DCAC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O49Nwo/T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49E841F00936;
-	Sat, 12 Dec 2026 11:27:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797074861;
-	bh=BKKpzjl7zUgU9l9fmLCEiKv991KWT7l3fT/XexhcKBc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=O49Nwo/TBxLC6Qiju7V3m1Eezh07w4/bFBpQqJMg+2KrhOth6ZXbkC+Wpkyq1UeYd
-	 OVvopHS0YEywW4dtbQuNa6V71VxPBQ0sAp6sFU1FIu9684O0AIwonW38XsKrJ32GCA
-	 Fj7owhf72xG6FR947El0Jk1xFZkiMeP5VsW+7sbDgk3EPPOpBooIPif+SLm6OOehSm
-	 lmdxp10mavM+g1DTISavgtkW7pF3u1OI0SwwN3BGxy2vov+7KmgCSwoFlOVUMzctoF
-	 a922rommdechbUjOcrOL4iSCp5P3vPQk5Gupm0jxSNwwRPNEulP3LJwJKg+Z0SE/Kw
-	 Ansdq5CKGaduA==
-Message-ID: <sashiko-outbox-265478@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] Input: ps2-gpio - Defer serio interrupt delivery
-Reply-To: sashiko-reviews@lists.linux.dev
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: linux-input@vger.kernel.org, linux-rt-devel@lists.linux.dev, dmitry.torokhov@gmail.com, linux-kernel@vger.kernel.org
-In-Reply-To: <20261212110917.99844-1-shanshanzhang711@gmail.com>
-References: <20261212110917.99844-1-shanshanzhang711@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=VgEXlk3Y
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797074882; x=1828610882;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=QQFIv/ZoL2E7JJBBOCSYM74lUfaPh81BkWxnvE2mlYg=;
+  b=VgEXlk3YdJRQ/gKQvNdI0+tJXw1FSUrFQd3QnShqLw4s6jH4Lh6j3oKK
+   hZtbyoeQyM2k9BzrVQwil0a2VxxVO5F1PSR7BHDutDMGjTvS7qkAh8OEk
+   DKL++BEPj4cDU6EIjTNkYquB1CwelJkAguUdrf+VNDwQAKV8snsLKUJKD
+   HHGxCRJE4f1iypJPlk2vJEvp935bE9v1BhhhwUZS4CBzFLyd+Du9FwgOW
+   oSR1/8vk7sI1Cw2BXEinGJ/c3oukG/ZoPM91Qh7fpFNglAHtjUZPyDkys
+   iNwCnnq6WI4RXqjgp828N6DQvf9dp0wwVjtGrUnwOC3+SzbZr+r/D74ch
+   w==;
+X-CSE-ConnectionGUID: na2G7iBmTnmt6U/bqjJ2MA==
+X-CSE-MsgGUID: rz5qYE/HQSWKiCCfHvDV5A==
+X-IronPort-AV: E=Sophos;i="6.29,96,1794873600"; 
+   d="scan'208";a="36655159"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 11:28:01 +0000
+Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:21479]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.22.197:2525] with esmtp (Farcaster)
+ id 5194c375-c2c3-4732-b908-67209dd69632; Sat, 12 Dec 2026 11:28:01 +0000 (UTC)
+X-Farcaster-Flow-ID: 5194c375-c2c3-4732-b908-67209dd69632
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Sat, 12 Dec 2026 11:28:00 +0000
+Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Sat, 12 Dec 2026 11:27:57 +0000
+From: Alexander Graf <graf@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
+	<arnd@arndb.de>
+CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
+	<linux-kernel@vger.kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
+	<robin.murphy@arm.com>, Andrew Morton <akpm@linux-foundation.org>, "David
+ Hildenbrand" <david@kernel.org>, Mike Rapoport <rppt@kernel.org>, "Jonathan
+ Corbet" <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, <diapop@amazon.com>, <mancio@amazon.com>,
+	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
+	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
+	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
+Subject: [PATCH v3 23/23] nitro_enclaves: Time the wait for the device to turn off by the clock
+Date: Sat, 12 Dec 2026 11:14:13 +0000
+Message-ID: <048b048e427f7c3885abe34ba0503ea6af7587a5.1797067714.git.graf@amazon.com>
+X-Mailer: git-send-email 2.47.1
+In-Reply-To: <cover.1797062400.git.graf@amazon.com>
+References: <cover.1797062400.git.graf@amazon.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,167 +94,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 11:27:40 +0000
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] Input: ps2-gpio: unreset RX kfifo leaks stale bytes and wedges
-  on overflow
-- [Medium] Input: ps2-gpio: workqueue delivery breaks in_task() in
-  ps2_gpio_write()
-- [Medium] input: ps2_gpio_rx_queue() uses 16-entry FIFO on
-  normal-priority workqueue
---
+Unbind, shutdown and the next probe give the nitro_enclaves device
+NE_DEFAULT_TIMEOUT_MSECS, 120 s, to turn off. The device turns off only
+once it has stopped every enclave and scrubbed its memory, which can
+take as long as a single ENCLAVE_STOP. ne_pci_dev_disable() also counts
+the wait in 10 ms steps of msleep_interruptible(). At HZ=100 each step
+sleeps two jiffies, so the wait takes 240 s, and with a signal pending
+it does not sleep at all.
 
-commit b83159f6dea3f871bd66454abaa16d3876cc035b
-Author: ShanShanZhang <shanshanzhang711@gmail.com>
+Allow the device NE_FREE_TIMEOUT_MSECS, 10 minutes, as for ENCLAVE_STOP,
+and poll the register with readx_poll_timeout(), which keeps a ktime
+deadline.
 
-Input: ps2-gpio - Defer serio interrupt delivery
+Kiro, an AI coding assistant, found this while timing an unbind on
+hardware.
 
-This commit buffers completed RX byte/flag pairs from the hardirq handler
-into a kfifo protected by a raw spinlock and defers serio_interrupt()
-delivery to a workqueue item.
+Fixes: 89308c11ae3b ("nitro_enclaves: Init PCI device driver")
+Signed-off-by: Alexander Graf <graf@amazon.com>
+---
+ drivers/virt/nitro_enclaves/ne_pci_dev.c | 21 ++++++++-------------
+ 1 file changed, 8 insertions(+), 13 deletions(-)
 
-> diff --git a/drivers/input/serio/ps2-gpio.c b/drivers/input/serio/ps2-gpi=
-o.c
-> index eae491dda5b0f..a8225615d5bad 100644
-> --- a/drivers/input/serio/ps2-gpio.c
-> +++ b/drivers/input/serio/ps2-gpio.c
+diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
+index 6cb0b11e217ba..2ccc1bb1bf40e 100644
+--- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
++++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
+@@ -9,6 +9,7 @@
+ 
+ #include <linux/delay.h>
+ #include <linux/device.h>
++#include <linux/iopoll.h>
+ #include <linux/list.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
+@@ -550,8 +551,7 @@ static void ne_pci_dev_disable(struct pci_dev *pdev)
+ {
+ 	u8 dev_disable_reply = 0;
+ 	struct ne_pci_dev *ne_pci_dev = pci_get_drvdata(pdev);
+-	const unsigned int sleep_time = 10; /* 10 ms */
+-	unsigned int sleep_time_count = 0;
++	int rc;
+ 
+ 	iowrite8(NE_ENABLE_OFF, ne_pci_dev->iomem_base + NE_ENABLE);
+ 
+@@ -560,17 +560,12 @@ static void ne_pci_dev_disable(struct pci_dev *pdev)
+ 	 * state is not immediately set to disabled and going through a
+ 	 * transitory state of disabling.
+ 	 */
+-	while (sleep_time_count < NE_DEFAULT_TIMEOUT_MSECS) {
+-		dev_disable_reply = ioread8(ne_pci_dev->iomem_base + NE_ENABLE);
+-		if (dev_disable_reply == NE_ENABLE_OFF)
+-			return;
+-
+-		msleep_interruptible(sleep_time);
+-		sleep_time_count += sleep_time;
+-	}
+-
+-	dev_disable_reply = ioread8(ne_pci_dev->iomem_base + NE_ENABLE);
+-	if (dev_disable_reply != NE_ENABLE_OFF)
++	rc = readx_poll_timeout(ioread8, ne_pci_dev->iomem_base + NE_ENABLE,
++				dev_disable_reply,
++				dev_disable_reply == NE_ENABLE_OFF,
++				10 * USEC_PER_MSEC,
++				NE_FREE_TIMEOUT_MSECS * USEC_PER_MSEC);
++	if (rc < 0)
+ 		dev_err(&pdev->dev, "Error in pci dev disable cmd\n");
+ }
+ 
+-- 
+2.47.1
 
-[ ... ]
-
-> @@ -110,6 +122,7 @@ static void ps2_gpio_close(struct serio *serio)
-> =20
->  	flush_delayed_work(&drvdata->tx.work);
->  	disable_irq(drvdata->irq);
-> +	cancel_work_sync(&drvdata->rx.work);
->  }
-
-[Severity: High]
-Can cancelling drvdata->rx.work without resetting drvdata->rx.events leave
-stale bytes in the FIFO or permanently wedge RX after reopen?
-
-If a pending rx.work is cancelled during ps2_gpio_close(), any unread events
-stay in drvdata->rx.events across ps2_gpio_open() and are delivered ahead of
-fresh bytes to the next serio driver session, corrupting PS/2 probe or
-command responses.
-
-If all 16 slots are full when rx.work is cancelled, every byte arriving aft=
-er
-ps2_gpio_open() fails kfifo_put() in ps2_gpio_rx_queue() and returns before
-schedule_work(&drvdata->rx.work).  Nothing else drains the FIFO or schedules
-rx.work, so RX delivery stays wedged until the device is reprobed.
-
-Note also that the commit message says ps2_gpio_close() waits for queued
-delivery, whereas cancel_work_sync() cancels unstarted queued work.  Calling
-kfifo_reset(&drvdata->rx.events) after cancel_work_sync() (or before
-enable_irq() in ps2_gpio_open()) and scheduling rx.work on overflow would
-avoid both issues.
-
-[ ... ]
-
-> @@ -159,6 +172,49 @@ static void ps2_gpio_tx_work_fn(struct work_struct *=
-work)
->  	gpiod_direction_input(drvdata->gpio_clk);
->  }
-> =20
-> +static void ps2_gpio_rx_work_fn(struct work_struct *work)
-> +{
-> +	struct ps2_gpio_data *drvdata =3D container_of(work,
-> +						     struct ps2_gpio_data,
-> +						     rx.work);
-> +	struct ps2_gpio_rx_event event;
-> +	unsigned long irqflags;
-> +	bool have_event;
-> +
-> +	do {
-> +		raw_spin_lock_irqsave(&drvdata->rx.lock, irqflags);
-> +		have_event =3D kfifo_get(&drvdata->rx.events, &event);
-> +		raw_spin_unlock_irqrestore(&drvdata->rx.lock, irqflags);
-> +
-> +		if (!have_event)
-> +			break;
-> +
-> +		serio_interrupt(drvdata->serio, event.byte, event.flags);
-> +	} while (have_event);
-> +}
-
-[Severity: Medium]
-Does calling serio_interrupt() from a kworker break the in_task() check in
-ps2_gpio_write()?
-
-serio_interrupt() holds serio->lock via spin_lock_irqsave() while calling
-serio->drv->interrupt(), but in a workqueue thread in_task() remains true.
-When a bound driver calls serio_write() from its interrupt callback (for
-example, atkbd_handle_frame_error() sending ATKBD_CMD_RESEND),
-ps2_gpio_write() now enters its sleeping branch:
-
-drivers/input/serio/ps2-gpio.c:ps2_gpio_write() {
-	...
-	if (in_task()) {
-		guard(mutex)(&drvdata->tx.mutex);
-
-		__ps2_gpio_write(serio, val);
-		if (!wait_for_completion_timeout(&drvdata->tx.complete,
-						 msecs_to_jiffies(10000)))
-			ret =3D SERIO_TIMEOUT;
-	} else {
-	...
-}
-
-On non-PREEMPT_RT kernels this sleeps in atomic context with local IRQs
-disabled (and can deadlock if the GPIO IRQ is routed to the same CPU); on
-PREEMPT_RT it acquires a sleeping mutex and waits for completion while
-holding a spinlock_t.
-
-During ps2_gpio_close(), because flush_delayed_work(&drvdata->tx.work) and
-disable_irq() run before cancel_work_sync(&drvdata->rx.work), such a write
-from rx.work also stalls close for 10 seconds and re-schedules tx.work after
-it was flushed.
-
-> +
-> +static void ps2_gpio_rx_queue(struct ps2_gpio_data *drvdata,
-> +			      unsigned char byte, unsigned int flags)
-> +{
-> +	struct ps2_gpio_rx_event event =3D {
-> +		.byte =3D byte,
-> +		.flags =3D flags,
-> +	};
-> +	unsigned long irqflags;
-> +	bool queued;
-> +
-> +	raw_spin_lock_irqsave(&drvdata->rx.lock, irqflags);
-> +	queued =3D kfifo_put(&drvdata->rx.events, event);
-> +	raw_spin_unlock_irqrestore(&drvdata->rx.lock, irqflags);
-> +
-> +	if (!queued) {
-> +		dev_err(drvdata->dev, "RX: event queue overflow\n");
-> +		return;
-> +	}
-> +
-> +	schedule_work(&drvdata->rx.work);
-> +}
-
-[Severity: Medium]
-Will a 16-entry FIFO drained on system_percpu_wq overflow under RT or CPU
-load?
-
-At the 16.7 kHz maximum PS/2 clock rate, PS2_GPIO_RX_FIFO_SIZE (16 entries)
-holds only about 10.5 ms of continuous RX data (about 20 ms for a 200 Hz
-4-byte mouse).  Because schedule_work() queues onto normal-priority per-CPU
-system_percpu_wq, any SCHED_FIFO task or threaded IRQ on the IRQ CPU can
-preempt the worker long enough to drop bytes and desynchronize multi-byte
-PS/2 streams.
-
-On overflow, the un-ratelimited dev_err() also runs in the IRQF_NO_THREAD
-hardirq handler on every dropped byte without halting the PS/2 clock,
-risking violation of the 60-100 us inter-bit timing budget.
-
-Using a larger FIFO with a SCHED_FIFO threaded IRQ handler (via
-devm_request_threaded_irq() with IRQF_NO_THREAD and IRQ_WAKE_THREAD) and a
-ratelimited error message would avoid premature drops and hardirq log storm=
-s.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212110917.9984=
-4-1-shanshanzhang711@gmail.com?part=3D1
