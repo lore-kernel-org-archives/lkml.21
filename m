@@ -1,79 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797087883;
-	b=dk2/7d2RqtC3xsKp7q0zy0DJbjoYz1tGIXEJRwjymELoxmkbvFy7L+9LSLdCiQS0APkK
-	 lk8XHYz6PhcFYtoWgpfTkxxF2umd4PHRerELqodz8aSo+lKXnuxXXFoSLbADDeDyCnAbt
-	 B3paaDjgVnjjVdzqRx8P957nOvHHuL9Vm6tPLAsSmseTfd+aAsujbWUmrBDJmK5PhM0Ts
-	 rCac3lWFsc2A0ix/+zsOKrMJ60foFjToKhw8Lc2gfFGqON++LAUuEnTZuL37pNxaWiWc2
-	 PpOSSNpLpkDcvOVOcISqc0vPSsIUGMg2nDwlWnwiW+chVQ9jynAKCOHKco6JZumWRZA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797087883;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4+gV5DiHpED0dChn//y54w3fCcva+Exm4F6ivrb6fGc=;
-	b=pl6z2VibDc0p4gjBMvLMZBoik0TnK1KLp6p/5zGKciy3/HvK/MzkP747VNlKADu2XR4h
-	 NLG0XSbpMv6/j+6SAlIB9xfe2jmbHODd2ij3MPwGHtUn01EBy7MWOeluOyhpYjXNI85q3
-	 tZYqrWITAq+Lf/vFZLpBSDlh0RejfuCLYm0Yy9V+bHEOyusR0baVzt1iFde+dkwPzCjCE
-	 vlHURfWSz6In64Cx4g2wg9k6k3F08Bny5lNB+SJ4LCCwNfXg7jIcFp38zB7QsFo4WDNt1
-	 FrdRv4WubxwUea7FmeIcP9shi5bULoQrcBSYv9It4KS1H4bOB1Bw94R/87AT7GL0kcg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=naKnqDzp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E41606A31A;
-	Sat, 12 Dec 2026 15:04:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=naKnqDzp
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797087883;
-	b=vc7aFP8SC52qD/GvA5BvgrOIOAIHa6ByNKwAq9+dH8uz9Sdr8F1ADBIXieSroD2SHZPf
-	 H2DKDxb8LcTir4CVQl822faFhHestLOuCJNpIEyIRsCUFecjU82OXiEUgxYsU0EIPfISs
-	 Dlz5PB4PkSwH692SAeFbq5Gbd39L5xNH4C9C4/HJ3bma0H5LhW9uDDLuj08M6GxQy3Vrg
-	 8m7x4cRCLSEgf48qIqm1Jyt30zSQbZ1kh57qVgZuXKEMzJbePKL2TH+cnhq+K4n0YxQu4
-	 0vFzmkMmesyXvE+C9+a0miuXAKgCOPGKAZgJ0z6QWULP5Waf/WGC5cxFOWIe/zBdf9w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797087883;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4+gV5DiHpED0dChn//y54w3fCcva+Exm4F6ivrb6fGc=;
-	b=ymQLbzwVbt/ss/rkiHEUXVGbY4J3tSNrjVO+Wjyk0YJfIxG8CHYuknztsN1ABF4mBP/X
-	 FfQjb6zv2vsBuqop2fcWoTBsBBpvI17dmfe5nTvcUJLMt78uh2sSZEBxjZV6q9WtXRhto
-	 yGXmwLcTbacEpYpNNJfIdGw7HquFq0Faad5fD54Pc6OsHFYhh9b4+tauWjShHeQ9/EmxA
-	 Qoy0nUpW8IS6Tg/OPW1P1+mGs2IaKeE4a51e/nC6SOwM22ktoFwpLOFQNX2xuN5JbK5yy
-	 JyGen8I5w/+lCT4Z0pFu04/EnrHRVl/s+UDiv41YwFKlgEcmfkNTr95rMHOk9QeJU2g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797087943;
+	b=c/NdngYsfVMDZPp7qZ/ZLhfAVjkvB/Lrz7l3bl379Lbl2yIdT1BpVImg6bhkyyRr6vH8
+	 4QfQ9rGSQjQ/r9hYRrtNpWb5rsIFKKmv1Qy1id1Dyh8WLh/80L0GD9imNI9RNe5BAfq4L
+	 Pjh3pBANwVW3gD8hdMOj525Euz9iK1PfxlR9G5G9SMgquYKc8LXFFctoK+4+irqL29vys
+	 cGeCQ87g23W0mOmPv+nOTfxCKybbV09WvjSNdh+ct3V6YDNcpEOXCwQE1hjmxuuvmh8jZ
+	 muOaVnxT9cyW/pB+yvYgg4M8df7bbXSwz1QmlXB2DYIQ/JzLE1TuNDpxHJp5FkY6ZlA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797087943;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=Av7o38Ek6+oYkFtY6CmnycY3xZNUlK/EATpxbxG0gXE=;
+	b=g6OWfnQ9V5kHdlY/LCoKCnLPsFY/uCdg5WpWv33ncSUvc/8EJ9ntlmVAaIInTZv0YPgk
+	 PkuH4RaQRpTDpAioSnas/I3M5j7ByJuMrH5Vq/BZV3qA/8G1iIzJ3RtpOIOEGOgYa7LNI
+	 8fDQrDRQZdTKOIdGFRtPLG73DGWShvo7lKYv6oSBGBPXSoLS1hOlVN8gMWPGuhpUOF8Bz
+	 zm8YaslK2FnaFHUYQLTQMPQuAN3KXEq41kAMHVVIFSmtdrxEK7EAlMWswei9mjXlatMDS
+	 8cgaNb/1OkzzgI67c9dV6RVO3H4EaLy3OujsTmrke0E9J6qGObFTnYB8HsMYultrZ2g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=edkjJfmm;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5F8CB1F01562;
-	Sat, 12 Dec 2026 15:04:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797087883;
-	bh=4+gV5DiHpED0dChn//y54w3fCcva+Exm4F6ivrb6fGc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=naKnqDzpyN/fDGxRIRkQ+WJcqDhESbzXT0yExuu33DLTbT3oQ6cABQNyuJ4OUqQP1
-	 4HyCCy+je2EYwbB/WmDH/VtOpHiocpnoOv/n3QsXVYa5GUYvXBhmfVx32ai6U0ZcuM
-	 y85rNvQ9+daQ5suncE1ZIKy/StkyE3tfNqlimmOfK4skbSI++r8VZbDuqZkqBxyMXv
-	 w2o2Q85C0e3r7nVfKpbmABOiZJeCNE8FUUUemS36K3H3Ht2dOqLhIwrwDvaXzE0ISW
-	 hh6QAVRv/Oeo4dCbx/7qv9CeKw3Rbufv8kTGkYDpUUiNszzepWfPFAz8sL6oe9+LaT
-	 HtyJC/Xj3rSog==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CE83F52F30;
-	Sat, 12 Dec 2026 15:04:41 +0000 (UTC)
-From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
-Date: Sat, 12 Dec 2026 23:04:40 +0800
-Subject: [PATCH] io_uring/bpf-ops: serialize bpf_io_unreg() with ring
- teardown
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACDAA606A31D;
+	Sat, 12 Dec 2026 15:05:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACDAA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=edkjJfmm
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b06f42b;
+	Sat, 12 Dec 2026 23:05:38 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Scott Branden <scott.branden@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] misc: bcm-vk: create tty workqueue before requesting its IRQ
+Date: Sat, 12 Dec 2026 23:05:37 +0800
+Message-ID: <20261212150537.3853350-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,182 +56,249 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-patch-fix-vfs2-iouring-bpf-ops-unreg-v1-1-d73c186f46b0@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNQQ7CIBCF4as0s3YSGSMar2JcUBzouADClMak6
- d3Fdvkt3v9WUK7CCo9hhcqLqOTUYU4D+MmlyCjvbqAzWUOGsLjZTxjki0tQQsmtSoo4loC5KLZ
- UOaJlZ6/GE1/uN+ipUrkv9pvn67C28cN+/rdh2367lpIciAAAAA==
-X-Change-ID: 20261212-patch-fix-vfs2-iouring-bpf-ops-unreg-6ea651c2e387
-To: Jens Axboe <axboe@kernel.dk>, Pavel Begunkov <asml.silence@gmail.com>
-Cc: io-uring@vger.kernel.org, bpf@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Pavee Zheng <pavee.zheng@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797087881; l=6786;
- i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
- bh=ZLILoqMu40InYwzJ2/2tFR8nIXbm/4SAg0RiaJ3Hd6w=;
- b=EJ9zHABtBLhaiFeJHCssemgkmP9MS9A6ZKwsSDs+GY1Wi8pDdNSpglb3/WyX9UHc5cegXPxm+
- rlS8n/6SpFgBf2E0e6ht5Xfl/oIUSQxnQ3/Cg+gSNtWo3IS+IUHvoRW
-X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
- pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
-X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
- auth_id=1729
-X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
-Reply-To: pavee.zheng@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26ac9c5a703a1kunm6a695d72121090
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGhhNVk9PQ0NNHkxLHUtNGlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=edkjJfmmVQXXdC/dULMWHjkNfdM0WrXi0kjdyTtmTgO5YjAie4UF4OQn0JWDaRaYzNUOzXeFmXZEPnpSvDphzqktE897lv3LVAo3KPA+37gdacINtUIujRIcR33jktFlWE+jo3nkzUC9VOHAilpfZSZHyRCVAmm4yBDvnFJWFqQ=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=Av7o38Ek6+oYkFtY6CmnycY3xZNUlK/EATpxbxG0gXE=;
+	h=date:mime-version:subject:message-id:from;
 
-From: Pavee Zheng <pavee.zheng@gmail.com>
+bcm_vk_probe() requests up to six MSI-X vectors with IRQF_SHARED up
+front; the loop that arms bcm_vk_tty_irqhandler is at
+drivers/misc/bcm-vk/bcm_vk_dev.c:1386-1393 (master b3b75d4f18c4; the
+file is identical to 292ac9b693fa). vk->tty_wq_thread, the workqueue
+that handler feeds, is only created by bcm_vk_tty_init(), called at
+bcm_vk_dev.c:1448, which runs INIT_WORK() and
+create_singlethread_workqueue() at
+drivers/misc/bcm-vk/bcm_vk_tty.c:279-280.  The handler itself
+(bcm_vk_tty.c:52) calls queue_work(vk->tty_wq_thread, ...) with no guard
+(:56) -- unlike the msgq and notification handlers, it does not check
+bcm_vk_drv_access_ok() first.  misc_register() at bcm_vk_dev.c:1413
+additionally publishes /dev/bcm-vk.N before INIT_WORK() (:1419),
+create_singlethread_workqueue() (:1422) and bcm_vk_msg_init() (:1429),
+so an open() can reach bcm_vk_open()
+(drivers/misc/bcm-vk/bcm_vk_msg.c:974) and the spin_lock(&vk->ctx_lock)
+in bcm_vk_get_ctx() (:218) while that lock and the pid hash lists are
+still zeroed; they are only initialized in bcm_vk_data_init()
+(bcm_vk_msg.c:941-953), reached from bcm_vk_msg_init().
 
-On !PREEMPT_RT, bpf_io_unreg() can race with io_ring_ctx_free() and hit
-a use-after-free on ctx->uring_lock during mutex_unlock().
+Once devm_request_irq() has returned, the tty vector is enabled and an
+interrupt from the card runs bcm_vk_tty_irqhandler() with
+vk->tty_wq_thread == NULL; vk comes from a zeroed allocation
+(bcm_vk_dev.c:1292).  queue_work() ends in __queue_work()
+(kernel/workqueue.c:2416 on master), whose first use of wq reads
+wq->flags (:2428) -- a read through the NULL workqueue pointer.
 
-A mutex must stay allocated until mutex_unlock() has returned.
-bpf_io_unreg() holds no reference on the ring and relies on
-io_unregister_bpf_ops() to serialize against teardown, unlocking
-ctx->uring_lock while still holding io_bpf_ctrl_mutex.  However,
-io_unregister_bpf_ops() first takes ctx->uring_lock without
-io_bpf_ctrl_mutex and returns early when ctx->bpf_ops is NULL.  If
-io_unregister_bpf_ops() contends on ctx->uring_lock while bpf_io_unreg()
-holds it, it can acquire the lock as soon as __mutex_unlock_slowpath()
-clears lock->owner, observe the cleared ctx->bpf_ops, skip
-io_bpf_ctrl_mutex, and free ctx before __mutex_unlock_slowpath()
-acquires lock->wait_lock:
+Trace from a v7.3 KASAN test kernel with an unmodified bcm_vk module.
+The probe thread was held for 1.5 s right after misc_register() by a
+kretprobe test module -- in this driver misc_register() sits between the
+tty IRQ request and bcm_vk_tty_init() -- and a test stub kernel thread
+injected the tty MSI-X interrupt every 20 ms during the hold:
 
-    bpf_io_unreg()                    io_ring_ctx_free()
-    ==============                    ==================
-    mutex_lock(io_bpf_ctrl_mutex)
-    mutex_lock(ctx->uring_lock)
-    io_eject_bpf(ctx)
-                                      io_unregister_bpf_ops(ctx)
-                                        mutex_lock(ctx->uring_lock)
-                                          lock wait_lock
-                                          set MUTEX_FLAG_WAITERS
-    mutex_unlock(ctx->uring_lock)
-      clear owner
-                                          __mutex_trylock() succeeds
-                                          unlock wait_lock
-                                        ctx->bpf_ops is NULL -> return
-                                      ...
-                                      kfree(ctx)
-      lock wait_lock  <-- UAF
+ BUG: KASAN: null-ptr-deref in __queue_work+0x96/0x970
+ Read of size 4 at addr 00000000000001c0 by task bcmvk_stub_fire/98
+ CPU: 1 UID: 0 PID: 98 Comm: bcmvk_stub_fire Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+ Call Trace:
+  <IRQ>
+  __queue_work+0x96/0x970
+  queue_work_on+0x7c/0x80
+  bcm_vk_tty_irqhandler+0x31/0x40 [bcm_vk]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+  handle_edge_irq+0x1a1/0x360
+  handle_irq_desc+0x60/0x80
+  irq_work_single+0x94/0x110
+  irq_work_run_list+0x46/0x60
+  irq_work_run+0x18/0x30
+  sysvec_irq_work+0x6b/0x80
+  </IRQ>
+ BUG: kernel NULL pointer dereference, address: 00000000000001c0
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 
-Since commit a905ff43362e ("io_uring: free the ring from an RCU work"),
-the RCU grace period runs before io_ring_ctx_free() and the final free
-is a plain kfree(ctx), matching the original layout when
-io_unregister_bpf_ops() was introduced.
+0x1c0 is the offset of the flags member of struct workqueue_struct in
+the test kernel.  The fault is taken in hardirq context and the kernel
+panics ("Fatal exception in interrupt"); on a kernel without KASAN the
+same read faults directly.
 
-Record on ctx whether BPF ops have ever been installed in a dedicated
-sticky flag (under CONFIG_IO_URING_BPF_OPS, packing into existing
-padding) and check it in io_unregister_bpf_ops() instead of peeking at
-ctx->bpf_ops under ctx->uring_lock.  Since bpf_io_reg() holds a file
-reference across io_install_bpf(), any write to ctx->bpf_ops_used
-happens before io_ring_ctx_free() runs, so the lockless check is
-race-free.  Rings that never installed BPF ops still avoid the global
-io_bpf_ctrl_mutex (and now skip ctx->uring_lock as well), while rings
-that did install BPF ops always synchronize through io_bpf_ctrl_mutex
-so ctx stays alive until bpf_io_unreg() has returned from
-mutex_unlock(&ctx->uring_lock).
+Request the MSI-X vectors after bcm_vk_tty_init() and the message queue
+init, and register the misc device last, so that an interrupt or an
+open() never reaches state that is not set up yet.  The error paths
+follow the moves: a failed devm_request_irq() or a failed
+misc_register() unwinds through bcm_vk_tty_exit(), the panic notifier,
+the workqueue, the name and the ida and then reaches the IRQ loop, which
+frees exactly the vectors requested so far and, after the handlers are
+stopped, cancels the pending tty work and destroys the workqueue that
+bcm_vk_tty_init() created; a failed bcm_vk_trigger_autoload() now
+deregisters the misc device first; and a failed
+create_singlethread_workqueue() jumps straight to err_kfree_name,
+because at that point nothing has been registered.
 
+Fixes: 91ca10d6fa07 ("misc: bcm-vk: add ttyVK support")
 Cc: stable@vger.kernel.org
-Fixes: 98f37634b12b ("io_uring/bpf-ops: implement bpf ops registration")
-Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-This issue was investigated and the patch drafted with the assistance of
-an AI coding assistant, and the change has been reviewed and verified by
-the submitter.
+ drivers/misc/bcm-vk/bcm_vk_dev.c | 83 +++++++++++++++++---------------
+ 1 file changed, 43 insertions(+), 40 deletions(-)
 
-Design note:
-- A dedicated bool bpf_ops_used packed into existing padding was chosen
-  over a bit in ctx->int_flags because ctx->int_flags has lockless
-  readers on hot paths (e.g. io_uring_enter(), io_req_complete_post(),
-  io_msg_need_remote()), whereas io_install_bpf() writes this state
-  under io_bpf_ctrl_mutex and ctx->uring_lock.
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep.  With
+the bcm_vk module built from an unmodified v7.3 source, a kretprobe test
+module held the probe thread for 1.5 s right after misc_register() and a
+test stub injected the tty MSI-X interrupt every 20 ms inside the hold,
+which produced the report above in 1/1 run.  With this exact patch
+applied, no report in 2/2 runs; /dev/bcm-vk.0 was created,
+/proc/interrupts counted the injected vector and the guest shut down
+normally.  The patched module builds without new warnings (the single
+W=1 warning is the same -Wformat-truncation warning the unmodified
+driver already produces), and checkpatch --strict is clean.  The probe
+order is unchanged on master b3b75d4f18c4, where the patch applies.
 
-Testing:
-- Built arm64 kernel with CONFIG_KASAN=y, CONFIG_PROVE_LOCKING=y,
-  CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_IO_URING_BPF_OPS=y, and
-  CONFIG_PREEMPT_RT disabled (plus W=1 builds of io_uring/bpf-ops.o and
-  io_uring/io_uring.o with CONFIG_IO_URING_BPF_OPS=y and =n) and booted
-  under QEMU (4 vCPUs).
-- Verified with pahole that sizeof(struct io_ring_ctx) remains unchanged
-  (2624 bytes, 41 cachelines) under both CONFIG_IO_URING_BPF_OPS=y and
-  =n, with bpf_ops_used packed alongside poll_multi_queue in the
-  existing padding before iopoll_list.
-- Unpatched (axboe/linux.git io_uring-7.4 b24e8943f901): widening the
-  __mutex_unlock_slowpath() window after clearing lock->owner with a
-  temporary debug delay reproduced BUG: KASAN: slab-use-after-free in
-  _raw_spin_lock_irqsave() <- __mutex_unlock_slowpath() <-
-  bpf_io_unreg() after io_ring_ctx_free_work() freed ctx.
-- Patched: functional checks (BPF ops attach/detach, re-attach, and
-  non-BPF rings), 4x100 race iterations with the same temporary delay,
-  and 4x500 race iterations on the clean patched kernel passed with
-  zero KASAN or lockdep warnings (tainted=0).
-- Scope note: runtime testing was performed on arm64 QEMU only; x86_64
-  runtime testing, CONFIG_PREEMPT_RT, CONFIG_KCSAN, and the liburing
-  test suite were not run.
----
- include/linux/io_uring_types.h |  8 ++++++++
- io_uring/bpf-ops.c             | 14 +++++++-------
- 2 files changed, 15 insertions(+), 7 deletions(-)
+A reproducer is available privately on request.
 
-diff --git a/include/linux/io_uring_types.h b/include/linux/io_uring_types.h
-index 7a835113eac3..4e71b367a84b 100644
---- a/include/linux/io_uring_types.h
-+++ b/include/linux/io_uring_types.h
-@@ -379,6 +379,14 @@ struct io_ring_ctx {
- 		 */
- 		atomic_t		cancel_seq;
+diff --git a/drivers/misc/bcm-vk/bcm_vk_dev.c b/drivers/misc/bcm-vk/bcm_vk_dev.c
+index 88ee3a4..c7debbb 100644
+--- a/drivers/misc/bcm-vk/bcm_vk_dev.c
++++ b/drivers/misc/bcm-vk/bcm_vk_dev.c
+@@ -1364,34 +1364,6 @@ static int bcm_vk_probe(struct pci_dev *pdev, const
+ 		}
+ 	}
  
-+#ifdef CONFIG_IO_URING_BPF_OPS
-+		/*
-+		 * Sticky flag set once BPF ops are installed; placed here to
-+		 * reuse the padding hole before ->iopoll_list.
-+		 */
-+		bool			bpf_ops_used;
-+#endif
-+
- 		/*
- 		 * ->iopoll_list is protected by the ctx->uring_lock for
- 		 * io_uring instances that don't use IORING_SETUP_SQPOLL.
-diff --git a/io_uring/bpf-ops.c b/io_uring/bpf-ops.c
-index 419a515a3a0d..98771f85e900 100644
---- a/io_uring/bpf-ops.c
-+++ b/io_uring/bpf-ops.c
-@@ -198,6 +198,7 @@ static int io_install_bpf(struct io_ring_ctx *ctx, struct io_uring_bpf_ops *ops,
- 	ops->priv = ctx;
- 	ops->link = link;
- 	ctx->bpf_ops = ops;
-+	ctx->bpf_ops_used = true;
- 	ctx->loop_step = ops->loop_step;
- 	return 0;
- }
-@@ -259,14 +260,13 @@ static void bpf_io_unreg(void *kdata, struct bpf_link *link)
- void io_unregister_bpf_ops(struct io_ring_ctx *ctx)
- {
- 	/*
--	 * ->bpf_ops is write protected by io_bpf_ctrl_mutex and uring_lock,
--	 * and read protected by either. Try to avoid taking the global lock
--	 * for rings that never had any bpf installed.
-+	 * Avoid taking the global lock for rings that never had any bpf
-+	 * installed. Once bpf ops have been installed, always synchronize
-+	 * through io_bpf_ctrl_mutex so ctx cannot be freed while
-+	 * bpf_io_unreg() is still unlocking ctx->uring_lock.
- 	 */
--	scoped_guard(mutex, &ctx->uring_lock) {
--		if (!ctx->bpf_ops)
--			return;
+-	for (vk->num_irqs = 0;
+-	     vk->num_irqs < VK_MSIX_MSGQ_MAX;
+-	     vk->num_irqs++) {
+-		err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
+-				       bcm_vk_msgq_irqhandler,
+-				       IRQF_SHARED, DRV_MODULE_NAME, vk);
+-		if (err)
+-			goto err_irq;
 -	}
-+	if (!ctx->bpf_ops_used)
-+		return;
+-	/* one irq for notification from VK */
+-	err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
+-			       bcm_vk_notf_irqhandler,
+-			       IRQF_SHARED, DRV_MODULE_NAME, vk);
+-	if (err)
+-		goto err_irq;
+-	vk->num_irqs++;
+-
+-	for (i = 0;
+-	     (i < VK_MSIX_TTY_MAX) && (vk->num_irqs < irq);
+-	     i++, vk->num_irqs++) {
+-		err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
+-				       bcm_vk_tty_irqhandler,
+-				       IRQF_SHARED, DRV_MODULE_NAME, vk);
+-		if (err)
+-			goto err_irq;
+-		bcm_vk_tty_set_irq_enabled(vk, i);
+-	}
+-
+ 	id = ida_alloc(&bcm_vk_ida, GFP_KERNEL);
+ 	if (id < 0) {
+ 		err = id;
+@@ -1408,13 +1380,7 @@ static int bcm_vk_probe(struct pci_dev *pdev, const
+ 		err = -ENOMEM;
+ 		goto err_ida_remove;
+ 	}
+-	misc_device->fops = &bcm_vk_fops,
+-
+-	err = misc_register(misc_device);
+-	if (err) {
+-		dev_err(dev, "failed to register device\n");
+-		goto err_kfree_name;
+-	}
++	misc_device->fops = &bcm_vk_fops;
  
- 	guard(mutex)(&io_bpf_ctrl_mutex);
- 	guard(mutex)(&ctx->uring_lock);
-
----
-base-commit: b24e8943f90105a06677ab3c187ee8f93a4f2183
-change-id: 20261212-patch-fix-vfs2-iouring-bpf-ops-unreg-6ea651c2e387
-
-Best regards,
---  
-Pavee Zheng <pavee.zheng@gmail.com>
-
-
+ 	INIT_WORK(&vk->wq_work, bcm_vk_wq_handler);
+ 
+@@ -1423,7 +1389,7 @@ static int bcm_vk_probe(struct pci_dev *pdev, const
+ 	if (!vk->wq_thread) {
+ 		dev_err(dev, "Fail to create workqueue thread\n");
+ 		err = -ENOMEM;
+-		goto err_misc_deregister;
++		goto err_kfree_name;
+ 	}
+ 
+ 	err = bcm_vk_msg_init(vk);
+@@ -1449,6 +1415,40 @@ static int bcm_vk_probe(struct pci_dev *pdev, const
+ 	if (err)
+ 		goto err_unregister_panic_notifier;
+ 
++	for (vk->num_irqs = 0;
++	     vk->num_irqs < VK_MSIX_MSGQ_MAX;
++	     vk->num_irqs++) {
++		err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
++				       bcm_vk_msgq_irqhandler,
++				       IRQF_SHARED, DRV_MODULE_NAME, vk);
++		if (err)
++			goto err_bcm_vk_tty_exit;
++	}
++	/* one irq for notification from VK */
++	err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
++			       bcm_vk_notf_irqhandler,
++			       IRQF_SHARED, DRV_MODULE_NAME, vk);
++	if (err)
++		goto err_bcm_vk_tty_exit;
++	vk->num_irqs++;
++
++	for (i = 0;
++	     (i < VK_MSIX_TTY_MAX) && (vk->num_irqs < irq);
++	     i++, vk->num_irqs++) {
++		err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
++				       bcm_vk_tty_irqhandler,
++				       IRQF_SHARED, DRV_MODULE_NAME, vk);
++		if (err)
++			goto err_bcm_vk_tty_exit;
++		bcm_vk_tty_set_irq_enabled(vk, i);
++	}
++
++	err = misc_register(misc_device);
++	if (err) {
++		dev_err(dev, "failed to register device\n");
++		goto err_bcm_vk_tty_exit;
++	}
++
+ 	/*
+ 	 * lets trigger an auto download.  We don't want to do it serially here
+ 	 * because at probing time, it is not supposed to block for a long time.
+@@ -1458,7 +1458,7 @@ static int bcm_vk_probe(struct pci_dev *pdev, const
+ 		if ((boot_status & BOOT_STATE_MASK) == BROM_RUNNING) {
+ 			err = bcm_vk_trigger_autoload(vk);
+ 			if (err)
+-				goto err_bcm_vk_tty_exit;
++				goto err_misc_deregister;
+ 		} else {
+ 			dev_err(dev,
+ 				"Auto-load skipped - BROM not in proper state (0x%x)\n",
+@@ -1473,6 +1473,9 @@ static int bcm_vk_probe(struct pci_dev *pdev, const
+ 
+ 	return 0;
+ 
++err_misc_deregister:
++	misc_deregister(misc_device);
++
+ err_bcm_vk_tty_exit:
+ 	bcm_vk_tty_exit(vk);
+ 
+@@ -1483,9 +1486,6 @@ err_unregister_panic_notifier:
+ err_destroy_workqueue:
+ 	destroy_workqueue(vk->wq_thread);
+ 
+-err_misc_deregister:
+-	misc_deregister(misc_device);
+-
+ err_kfree_name:
+ 	kfree(misc_device->name);
+ 	misc_device->name = NULL;
+@@ -1497,6 +1497,9 @@ err_irq:
+ 	for (i = 0; i < vk->num_irqs; i++)
+ 		devm_free_irq(dev, pci_irq_vector(pdev, i), vk);
+ 
++	if (vk->tty_wq_thread)
++		bcm_vk_tty_wq_exit(vk);
++
+ 	pci_disable_msix(pdev);
+ 	pci_disable_msi(pdev);
+ 
