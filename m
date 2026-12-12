@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797098337;
-	b=buzCJ2zI+OL4XQLQu3jMiZcqAirwNfRD08XedEhui2vzgjVyxbGvOrtmxG5qtf42v78c
-	 vepCj65siu/jND1mjo8ZeSa2eTSypr2HY0g6xT6cRBMcab49+Vv8W9rrdW0vFpz8I5YBo
-	 GpvJR4zFrGwXN0evihjRlBZYk8+k24WMNz3aPAcBXi+HG0jPe8+C4VopvQYYN9lSitHdc
-	 +2uYo72QKHLiCEt8ABtoFWVGudOO4Ge6HaW9pwZIGB5Oxs6jvP1aEmvjt9CzODRIGnLXe
-	 J4n6RRr8BNoQGT3NuPbsVikVx/WOz2bLrynfX2bgWoxktAvohGtR3cd38bkS3cfeWIw==
+	b=i00+xAel0bHUPUI8S2q2xgFzEBGQDOOWI+0d1S7Ll5mqgNj69YFMQ2Q7hzLvdaiqd1Ag
+	 neufxUq8tCm8OMuPJHxaHaOiBc6WAgtfE8Hu2V/EWcbeGdIQIbciywwd7iIm1OQEEQZXP
+	 gTDuvrRmjeTjbUtfTpI6y1i/cG2p/KHS1DAC2s9D8SnI3rATg03p/2Jteutr2hs8XC5zO
+	 7h9AVZCZIBaM/nFKPvA/1ktKrDx4h1Z3OWUw7vZXbWp7SXg/LTvL4eI3HLViMfwhIPxvF
+	 PQYr7JRCpd+udGHeANfmY3gQRDo2AUMdbeMkQgKuYoF1eHnC8is8USusaJjQhT1t44Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797098337;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=VVMRIOhFJ+hV3Iif/c5MhVZmRzHY2nWm2Dko+EJ71QU=;
-	b=bDt/9443buV1VoOF/DQ7gGmAro4BbGG5yu0w2oOecRHgF+c2dpBMy4gJ1p4qKpchCD11
-	 QkuJFWNPIw5oYVFwZ5jey6FkxDZhafLLAqEdaxTtM+qcYkhLPbJ14uuhacWhqEanAzF+e
-	 4vu8rwX50fEP4vuOklrgY4ku2k8W7AV9mnVDG0pcZIcSFIgaNn5sCOYgmaMZtHdTHjZNu
-	 ZMQqI9e7Ko6C0+N4gbknp4yahd1/2gNe0mRbkpbfppv+Q3SarR4PKg9uWSmoVK2zWHNLG
-	 m3TnUCnFXPe6+BJiwNMsSOcyKLid8+BnN6OkCkNSHasbMwPixUGfXzerdQNqKMVCt/A==
+	bh=186m6j07GEgo2qCxn+upgFX0TI0pkRJayDZSGsyP7M8=;
+	b=TQwoK1aGy/4cxEaB0dZWb+zKdvbuCeGp4Y6ZHCy6w4+bVXTak+99i0l0ODV8KB3Nj5qO
+	 GZaVouTGxH3qVBBFEJaNVJmNmjn4hfvK7w1qLLJ7UDNFDLvAycmFPEeWF/ug1YJrZjWe8
+	 4IxK157SVQDibbTp8mqUQ3xLG4Lr+wuHgWIeZFaSZLpDbZLCHFuebYvv2LRDU+Z0DjLiS
+	 R8SEi/KxQuxgKtImDrA6vpoa9NcvBvScgDA4X+IiYFxAH8Wq4Qwmdda8uzJi8TmmnNgdv
+	 Bu+cyXEIDnKCpBo+N4OxlvO732tykibpBSNUtTP8pSxbv5Y5HviIwwtdZaW1V7Sz2Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=stellman-greene.com;
 	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=N4Y+M2V6;
-	arc=none smtp.remote-ip=209.85.219.54
-Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mL7C7ncP;
+	arc=none smtp.remote-ip=209.85.219.47
+Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99C1B606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 17:58:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99C1B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E01A606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 17:58:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E01A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=N4Y+M2V6
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-92125687442so19380166d6.2
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mL7C7ncP
+Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-923e1902276so14549826d6.1
         for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:58:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797098335; x=1797703135; darn=vger.kernel.org;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797098336; x=1797703136; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VVMRIOhFJ+hV3Iif/c5MhVZmRzHY2nWm2Dko+EJ71QU=;
-        b=N4Y+M2V6akFC3GRzzvroko/0g2hiM1jTSi/vJPWPGtD1fH2MvTJeVT86TxPZbIH9BZ
-         8Zl/cgzOxz8efljz7m7du2MtwNBOylaJiEcCjc3n/hBNo7aELRyQGqcge7AqRrS3csxM
-         2mOnJdJYyOYjL9hEFGI4542mwx447ETh8MCxzdPJW7Vbh2row1bYkcldtp3bWAeLC473
-         eHgjgYD7o1gR4LAiPSkWowInIDKXkUbw0vbz+lTUKSREig2Q5vON7a34xslYmYcP4RsU
-         UeMk6UCSWn+44walWf4Ic+kEcyVWoLXosQtK9pR6t15utU+ZCEUkY1ETVIGhPSLuQ2ds
-         Zlwg==
+        bh=186m6j07GEgo2qCxn+upgFX0TI0pkRJayDZSGsyP7M8=;
+        b=mL7C7ncPSaFhg1FiWyneDiZUFcxU0Jxqt/OdBf66g41NoKZTIltIGOQJH5AmGjobGT
+         5YO9gR55iACYPpIMdvFxPa3u86ef7xma0Yi2uZne8CJmrsjSIy+2T5G3Ks9eo8FRbLTh
+         E/aD2WJqqvH+lDznnMwsT20XqM13a99W7vyIz9TlYK/3+wzzmHFAF9mYuqEoby9ZAbLV
+         Y5ffRnPJupg/LqC/KDYtYC+4TBk65GEMYJX8LwXyy5gYF2pOU7dvMoEFfG+apuwxHnsR
+         i/Lr1GG6kBQG0mcx3xNrycWJI7SZyucfCSlKDn4CDRweuKCmQe50zH2AThnScUbzVrc2
+         iXMQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797098335; x=1797703135;
+        d=1e100.net; s=20260707; t=1797098336; x=1797703136;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VVMRIOhFJ+hV3Iif/c5MhVZmRzHY2nWm2Dko+EJ71QU=;
-        b=LTrJAqUMfRa+cHaoB6qPW2x2sHqTj9eQomGX0wdPJAgG8yX00A8AhLhofz0Jc1Ehqj
-         /sZnPhys8imxml0LZkOyPJzJBOZFVwhf3MamJjPpbTD+5VcK13MkBy5ftM2H6TAuBrFD
-         7QyLA/p+O5xZfsfee3k4y9OiVIAd7HMsPrYwRNFovdOYkFyndVW8CmW3uN9cVKalnoqM
-         t4P0w0w2OSo+k7HnDVfSMTXePblPoa4zuPobPK0F7CHPiHs/+QSv6TafACiWqDDGtZK9
-         Dv1guRaF4C2kNwWXAfA4oBFOTtRyWUguiEkGvjTinGozZfqOOZn9mN3cCDu5OmE6qVov
-         4PuQ==
-X-Forwarded-Encrypted: i=1; AL+hErELgetpPp4uYA5nWaFjIeP8/vmNVwepmQ79iOaYAZ0ptnWja0HDFJx5Xw8KErvVMjnxhjBqBqmAu8aKUhU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8m1A/T+10bz6Lf5lkzPbtT1YniBgZCaBENgkkfHi8y8Ud+8RB/
-	Wemhm6UBkTLBzqjMrrAJVuk5qAbmwAr7xwj/jd4topY0u20uBFsuSPk3MEAl0lbCD9o=
-X-Gm-Gg: AZFdTZeWvp/zqAE5eOC/rm3HNbwXRrr1PwGFalB/HKldlNetLrenWnNjRJAdwlPeWJ5
-	lhj20UxAnE1bvqU9CmLAo8xprvLqTpezWB9nUR1BYZhppb7/fmpcMwwWYDEZuA+P0VLCQIEeCAp
-	iMA9mXWaqjDrSEXQ8OEMf0iTEQ+AN7PYsSz0rDlk8GyUweXHD0vtk8vcD+gduYpxtoorAN2fT33
-	wOYz4psDxmzpLqUwdQ3wDA0ebRVCR8sknUDxPRUJE1yLYadWrbBmsuzvP0gCvE86wVl6xLBxOSw
-	bmLScdMlYHnfvTAvW1sEsSr24i8Oe3fE0tXdH9/yL2CLzoyOpQL6kFx4qQV5H0pI1YUuO/2EaJP
-	b03U8zI5/HoN/LLmY5JOqpr/uIVsOcVY5OgFFlgdR+EOs1qzgESzaKhuduX9vVmDmgsx5Aw5nUO
-	XfbzP9Jz6APig/SBvQFv0FTdM1JGbMyupms1zSa/FZibGYuqk5+9nSzcO1YOHtwbxK7Jq4Ba1Zu
-	/lbJaJbFJDmIfsfH4geu8X9GJ4tjZeQZtrG2ynyWRz3YgN0VIDVh1mjAm/s1EybOoQuBQMEyPJO
-	xM8U9StjUbI8mZXYVlGJRJKM0PpnQLtfcFDz2+AQGnryZsqtakZBnDKSYQ0SAqnbbSFdVFajPcF
-	MTw==
-X-Received: by 2002:ac8:5dca:0:b0:55d:1944:a2b9 with SMTP id d75a77b69052e-55eab5c43d1mr26473891cf.51.1797098334000;
-        Sat, 12 Dec 2026 09:58:54 -0800 (PST)
+        bh=186m6j07GEgo2qCxn+upgFX0TI0pkRJayDZSGsyP7M8=;
+        b=uH+ORDQk+TfI4htwvi6j5H5YHz4DzWvY8urrUZvOqpDdWq7hBRr98TSResvyfdXLr1
+         1O06k6pkm4itubu8kvGgoZSa0xSjdQZgvQPII7S4zIugiSbVtyCB7fdwMppyzg9KG/pw
+         fb94j05QITyPbrtUkgAS/S2YjU7h1/Jhgn6rB3fq6ekvFGdYt0b4bc+D5DvORLvc4jy2
+         V4U5Ob839Mejxd9PS9zOE2mqNhctX3QZHIc7bLKhpk7zwS7NI3jVBHp2avG8ovlMSIEV
+         JYoD0WP5LJ7OsTWgT1PR8SYG8sDh5SFDA8+7/CVowho+blVcyb2o88CyMtVwond4N1/f
+         s+9A==
+X-Forwarded-Encrypted: i=1; AL+hErFKmB29B5/Y9ZT2+5w/1n2s/gqdXUYa+3clsqPixirbkc5kMuUX62dG8G28K6AqHSLJzomvhUdNg80Pfw4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHZSkd9gWmeDMk3UDbx/P3toQGZjiPQzpIeQc65nnn3E52ly568
+	0mGofU2Wlue74pAJ1JVeeBvI8LXj6dkasvY8BhpceP4ktfL8R4olv1AZawZRbChQFW0=
+X-Gm-Gg: AZFdTZdpQjKfA50w0v/Ur4QWmD1p2MMeqnNAE74gc9nnh5KpLYE4mg4/35qlp/Rg2Ms
+	OV3cQ5uNE2DOOBzVUSeOStmKgHS62AUhCXW2reJgC0DfnznjUfI4lkGX+8ayFTIvB5Ij4cpnByY
+	uVqBlOzzssiNjGzkp57o0sI+eBCU4pTlhCGfCp7lSlTO8jsElCGSFdhADpUM4MKqm0VLe/XGFgu
+	AlKrqy2a0rgElEnY4H5Wpgpuww/T7wWe3XphuqoLz53IvPdbOWfu/1eKTuQPRb7SmDUxmX9ZLeQ
+	J6z6sx9mnRmU7DNFKavH8chQwVZFGEJ6Wkdk803lurlgJ/6NSha9yqeaatgUMdwc9jNyiUxhKVm
+	aozXkbEvUFH7wHBbFIcnxGqwLgJnG5oTU7i0yhSIFQWn7lq1lOeaSLTtd1mT570cAdT/3IHwsoI
+	uhcbK2o77P2jcfbVGaSOUzyjZfWDA25XLdcbcpu3K75Zmd8wSngSpFtqBBKuGUmW8oq5NEp7Vxv
+	cOtEWYnVL5sajedRa2l62Rs0qCeemA36d6xsFSjhEFiiqR8Rs2O9YgxyEu3rm93SbuqlptEAxZn
+	61qOjJFJGceEQmbKC5bCThvREBgdFxCkuz98EpkV+MFkRs1Qf8gYPumLQa80ccTAY43olTIxtjZ
+	ornw=
+X-Received: by 2002:a05:6214:4012:b0:921:d088:1380 with SMTP id 6a1803df08f44-923f5e051b0mr37361696d6.17.1797098336006;
+        Sat, 12 Dec 2026 09:58:56 -0800 (PST)
 Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:296d:bead:b9ad:301b])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e9a5638d6sm42446631cf.5.2026.12.12.09.58.53
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3ee27d6sm48943346d6.31.2026.12.12.09.58.55
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 12 Dec 2026 09:58:53 -0800 (PST)
+        Sat, 12 Dec 2026 09:58:55 -0800 (PST)
 From: Andrew Stellman <bugs@stellman-greene.com>
-To: Hannes Reinecke <hare@suse.de>,
-	Christoph Hellwig <hch@lst.de>,
+To: Christoph Hellwig <hch@lst.de>,
 	Sagi Grimberg <sagi@grimberg.me>,
 	Chaitanya Kulkarni <kch@nvidia.com>
-Cc: Keith Busch <kbusch@kernel.org>,
+Cc: Hannes Reinecke <hare@suse.de>,
+	Keith Busch <kbusch@kernel.org>,
 	linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] nvmet-auth: keep PSK inputs until AUTH_Success2
-Date: Sat, 12 Dec 2026 12:58:52 -0500
-Message-ID: <20261212175852.36779-1-bugs@stellman-greene.com>
+Subject: [PATCH v2] nvmet: reject TCP ports with TREQ required and no TLS
+Date: Sat, 12 Dec 2026 12:58:54 -0500
+Message-ID: <20261212175854.36801-1-bugs@stellman-greene.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -103,79 +103,66 @@ Content-Transfer-Encoding: 8bit
 
 From: Andrew Stellman <astellman@stellman-greene.com>
 
-nvmet_execute_auth_receive() frees C1, C2 and the session key after
-AUTH_Success1. When a host requests secure channel concatenation with
-bidirectional authentication, nvmet_auth_insert_psk() fails with -EINVAL
-because it no longer has the data it needs to generate the TLS PSK.
-
-If the queue's SC_C requests concatenation, keep C1, C2 and the session
-key until AUTH_Success2. Restart the expiry timer so
-nvmet_auth_expired_work() frees them if AUTH_Success2 never arrives.
-Don't free them if nvmet_execute_auth_send() rejects a command while
-waiting for AUTH_Success2.
+It's possible for a TCP port's configuration to have TREQ set to
+required and SECTYPE set to none. nvmet_enable_port() accepts this
+configuration, leaving the port accepting plaintext connections even
+though discovery tells hosts that they need to use TLS. Have
+nvmet_enable_port() return -EINVAL if a TCP port requires TLS but
+doesn't have TLS 1.3 configured.
 
 The issue was found by Claude Opus 5.5 and Claude Sonnet 5.5 running
 Quality Playbook, an LLM-driven code review tool:
 https://github.com/andrewstellman/quality-playbook
 The fix was drafted with OpenAI GPT-6 (Codex); I wrote this changelog.
 
-Fixes: fa2e0f8bbc68 ("nvmet-tcp: support secure channel concatenation")
+Fixes: eb398812bd04 ("nvmet: Set 'TREQ' to 'required' when TLS is enabled")
 Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 ---
-v2: Use the queue's sc_c instead of ctrl->concat to decide retention.
-v2: Keep the inputs when nvmet_execute_auth_send() rejects a command.
-v2: Rearm auth_expired_work after AUTH_Success1.
-v1: https://lore.kernel.org/all/20261211184452.74067-1-bugs@stellman-greene.com/
+v2: Move the check after the request_module() block so a concurrent
+addr_trtype write can't get past it (reported by Sashiko AI review).
+v1: https://lore.kernel.org/all/20261212032433.8960-1-bugs@stellman-greene.com/
 
-Tested on nvme-7.5 in arm64 QEMU with KASAN and a host patched for
-bidirectional concat: no -EINVAL, also with a test-only rejected Send
-and a forced expiry during AUTH_Success1. No TLS connection completed.
+Tested on nvme-7.5 23d20e47c809: with a private 3-second delay, a
+concurrent addr_trtype write got past v1's check; v2 refused the link.
 
 A reproducer is available on request.
 
- drivers/nvme/target/fabrics-cmd-auth.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ Documentation/ABI/stable/configfs-nvmet | 3 ++-
+ drivers/nvme/target/core.c              | 7 +++++++
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/nvme/target/fabrics-cmd-auth.c b/drivers/nvme/target/fabrics-cmd-auth.c
-index 8b60065cbc2d..c9a8db109607 100644
---- a/drivers/nvme/target/fabrics-cmd-auth.c
-+++ b/drivers/nvme/target/fabrics-cmd-auth.c
-@@ -29,6 +29,7 @@ static void nvmet_auth_expired_work(struct work_struct *work)
- 		 __func__, sq->ctrl->cntlid, sq->qid, sq->dhchap_tid);
- 	sq->dhchap_step = NVME_AUTH_DHCHAP_MESSAGE_NEGOTIATE;
- 	sq->dhchap_tid = -1;
-+	nvmet_auth_sq_free(sq);
- out_unlock:
- 	mutex_unlock(&sq->auth_lock);
- }
-@@ -414,6 +415,8 @@ void nvmet_execute_auth_send(struct nvmet_req *req)
- 		pr_debug("%s: ctrl %d qid %d nvme status %x error loc %d\n",
- 			 __func__, ctrl->cntlid, req->sq->qid,
- 			 status, req->error_loc);
-+	if (status && req->sq->dhchap_step == NVME_AUTH_DHCHAP_MESSAGE_SUCCESS2)
-+		goto complete;
- 	if (req->sq->dhchap_step != NVME_AUTH_DHCHAP_MESSAGE_SUCCESS2 &&
- 	    req->sq->dhchap_step != NVME_AUTH_DHCHAP_MESSAGE_FAILURE2) {
- 		unsigned long auth_expire = min_t(u64, MAX_JIFFY_OFFSET,
-@@ -633,7 +636,17 @@ void nvmet_execute_auth_receive(struct nvmet_req *req)
- 	status = nvmet_copy_to_sgl(req, 0, d, al);
- 	kfree(d);
- done:
--	if (req->sq->dhchap_step == NVME_AUTH_DHCHAP_MESSAGE_SUCCESS2)
-+	if (req->sq->dhchap_step == NVME_AUTH_DHCHAP_MESSAGE_SUCCESS2 &&
-+	    req->sq->sc_c != NVME_AUTH_SECP_NOSC && req->sq->dhchap_s2) {
-+		if (!status) {
-+			unsigned long auth_expire = min_t(u64, MAX_JIFFY_OFFSET,
-+				(u64)(ctrl->kato ? ctrl->kato : 120) * HZ);
+diff --git a/Documentation/ABI/stable/configfs-nvmet b/Documentation/ABI/stable/configfs-nvmet
+index 36b587404ee7..6c2aeebbb9c3 100644
+--- a/Documentation/ABI/stable/configfs-nvmet
++++ b/Documentation/ABI/stable/configfs-nvmet
+@@ -26,7 +26,8 @@ Description:
+ 		addr_treq: Shows or sets the transport security requirements.
+ 		Accepted values: "not specified", "required",
+ 		"not required". For TCP with TLS1.3, "not specified" is
+-		rejected.
++		rejected. A TCP port with "required" needs TLS1.3 to be
++		enabled.
+ 
+ 		All attributes require the port to be disabled before
+ 		modification.
+diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
+index 4a8c1b989f5b..69f9037adea0 100644
+--- a/drivers/nvme/target/core.c
++++ b/drivers/nvme/target/core.c
+@@ -336,6 +336,13 @@ int nvmet_enable_port(struct nvmet_port *port)
+ 		}
+ 	}
+ 
++	if (port->disc_addr.trtype == NVMF_TRTYPE_TCP &&
++	    nvmet_port_secure_channel_required(port) &&
++	    port->disc_addr.tsas.tcp.sectype != NVMF_TCP_SECTYPE_TLS13) {
++		pr_err("TCP port with treq 'required' needs TLS 1.3\n");
++		return -EINVAL;
++	}
 +
-+			req->sq->auth_expiry_active = true;
-+			mod_delayed_work(system_percpu_wq,
-+					 &req->sq->auth_expired_work, auth_expire);
-+		}
-+	} else if (req->sq->dhchap_step == NVME_AUTH_DHCHAP_MESSAGE_SUCCESS2)
- 		nvmet_auth_sq_free(req->sq);
- 	else if (req->sq->dhchap_step == NVME_AUTH_DHCHAP_MESSAGE_FAILURE1) {
- 		nvmet_auth_sq_free(req->sq);
+ 	if (!try_module_get(ops->owner))
+ 		return -EINVAL;
+ 
 -- 
 2.53.0
 
