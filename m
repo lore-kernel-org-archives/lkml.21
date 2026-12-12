@@ -1,104 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797072114;
-	b=Rt2eaSuCdbA8RXAFfBlfjNy6a3x4AeNfrNYw77B7E64+H9lufTIyIp86QcsbVTzqPLOs
-	 hz3dPQR40pGjfnRN7V45dIozuuVl7uAtRRP4l+cnm5pptyhPnC00Z/Z2NXiW6hv13B33p
-	 jbjooaEYKJ7LNFx4t3alfuEzjJ7+/jt8rvWFCK/neQoFpFuVt24azCt7UAU8mzPTXX3GG
-	 17g0xIeaH5OJb9JJFkusZUXvgRYbMw3W6AEwLSPS9uQUB97A13vVWLSzeb8v+gNDi3YU9
-	 3SYZTxQWyWSNPG0+IAEZI9814tPglPu8sXFq4SkQB/IcZRxRZrm7hhZTmpfC5k7MomQ==
+	t=1797072256;
+	b=vUWbHiPCb7RdJ6Cx6Hi2GvwOpm7azj5RS+4ngd+Dc3CulzbocDxiAIRmGFIDdppbdF+2
+	 gFJ7iGl/1A4UKWQT2FQpAGCwchy862QBPE/E6i1MqjLgrnbxHkSen8+CHiftLSRRkAP1l
+	 cWgy40lRTs3QGGxA+QbZuV+8HTfKO8aMUUs8W1Bv83gMvuZJS8Mb5lpD5+YFbjyryLqxs
+	 dDAWAkLmrWwjURAbBiz3r8iTgavAu4MOcB41xRWp9X8EqeenP0ldVHgo8EBJVv6g6GerR
+	 /qvlDXB/Do0gtXJy10qvAYK8zuTvibfC0efw5lVvqDQtDtSB2OF0fElbnQ/Coa87dMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797072114;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=VuoYTJBRgQUIqIq6b8QX2NL6k6kpH79u6SqXcuJoIt0=;
-	b=MFx7aEGoBnvj3OuA6a+UyTulaOs6fiKI/UK9jXxkw7ReN1eN4tikMg6Yr/wuhjR1zXjL
-	 9K2gswvNsMiQCKr0Ri+QmegIgc/U1u1nEWeK9H3tl/gseVsDvUv0SptG5FRuhJLXEOhsn
-	 dsBrZWVuPWZ+WacpygqBEzDMXtLLNHksUDvACoL6Hb8YRs47rUZgFaS5qYwyXAvId5+lh
-	 qdQ4g/A4oXzxA02purw8Yl3PcdhGYGSS7yjxK3FvhkVFXxC8sk109xzYpjnH46aw9zvQD
-	 0gPJezA97gi2wmhieKm9qANHrDLCTTkpgriN0RmBzGl8/QW6dL/Bs7EolbxHNfM4VUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797072256;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=mlWpX54TwOlk86krsY4yGxMENUJQzgOUM0CFd2qg0rE=;
+	b=hP/xdlw+AYonBSWHxg7wGhXoSIKRPixVMbUwm35Apw/f/AbXgI5QL7nTccFjV6KpM+8x
+	 GOWC1rKvr2WV0/tSNu9iD2XHsXruNaGr0OnXFyLotwoH5LegVOqJk9UGnklyYVUTR/oAL
+	 0Djo+l3fhWPuibDr8nisL1HTTwC6h2NMruAOh5hrLhYe75ExrxIaJzlAwqkbTcWHqlwTi
+	 ZeTJtVyW51I0TngD7RHO4cpk09F8UYw6wVoUyx9FcrZf6ociY+hr2sVJkPGpELeg/4blm
+	 Rc/qm5YdXue/8y9hWS31F1+nmFt3PVmkrbVE8G7dI+CpYlvpbZ9uopCQsI1kX6573ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=joKjFRT2;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nbd.name;
+	spf=pass smtp.mailfrom=nbd.name;
+	dkim=pass header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b="LL/bO4VI";
+	arc=none smtp.remote-ip=46.4.11.11
+Received: from nbd.name (nbd.name [46.4.11.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57247606A681
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 10:41:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57247606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CDE1606A327;
+	Sat, 12 Dec 2026 10:44:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CDE1606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nbd.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nbd.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=joKjFRT2
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso844219f8f.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 02:41:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797072113; x=1797676913; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VuoYTJBRgQUIqIq6b8QX2NL6k6kpH79u6SqXcuJoIt0=;
-        b=joKjFRT26AxNB3fYi2n+nJ+mKAYMQrjzvJFHKDm8Kk6ejH0vh48N1YgP+25Q2Zj1vr
-         asv7QLZ7LeDpEAoB1gCDfH4IBtydqbGGuz0TwVnb9+Uyft8fN5bcawRggY/jkFScJ1tH
-         hrQ+0v5VHK7rwI2bY3CaGxkEJSuXJqwyDf+38lolnDx3527bKCAJKYtnmccL5A2yhETe
-         a1xf3Vy7g/GXOHHSvo1vfvKIlXkOCpMzgWQBkcfHpX7+s/XPQGc5d94DFO5efdPzxVyO
-         SUE3fDD/NMjGuKHdFVvi7XmZ13r3OSBGAuTL/4PDYzZsEzBszKvKbf3UOYqWL3+DIZfx
-         IAmA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797072113; x=1797676913;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VuoYTJBRgQUIqIq6b8QX2NL6k6kpH79u6SqXcuJoIt0=;
-        b=fdiYKf33iKU+f8Qbs1La+clFmwU2uH2oHioCg/ytRBybX5kYE+eQ0e4ohuKooDDvSq
-         M5A2hkplT7s4A+1cycxBPLohdpnkhcsLhV+vXFdOh/p5Y/dK/8QomBoGI/KafKC8jH4h
-         e8DJ0Iuo1xcJGLQAQY01GaHLk4rEfhlIOdDAGm/Fu3KB7PE/X7SPGkDjAAHSIE0j1T5X
-         tckvulNtyo/fdSbmRktXamP1MDTiOBAUmSEGjvQ61v+vvvJ8qbUV9Onvl40I0GQ8JLyf
-         kWfjwXw12Xs4vz9GCPlOBAMbQSJ4YTyOv2OLVAJv7Uzx5Le0dBl/Qplkxr9n56yGXPo+
-         ZFdg==
-X-Forwarded-Encrypted: i=1; AL+hErEyeUgiNXY6d6/oLRvDEz22Xs9KDbrF92o/b/i5QStW4MGEjVoo4u6znxs84zcr6qmsWvChOZ8jgcxC968=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0j5mF0Bj2eBRRp+bK2tB7pMZUuVWCBFh9PXWXuM6qFLuZse4+
-	JNh9wkprA7fe1rxOBltwBHP/lUHUYUmT4wIIoSh1e67LelwflJDiAu1A
-X-Gm-Gg: AZFdTZfBjjHJArtm8C9nI3EgnY8CdK50WtQmrPHxkgTX5mQA6CUA2OZQg8v+6Vwu8yk
-	Ek5tCoTef+GuuLc102vMytXz/pNeo8Z3poQQ6s0Pnn6BfAzJwQgv4Qafl2LQZUmIijlHqUwDgfP
-	c5Dx0AJVteXUCaNCRiE7MaahbuYqTfRi51fUepqL8V+2TOa0TuBmYzFZJZulX1N4PPxOjKK8GMB
-	WZdIvxT44tIK+MiG928D6ZdR4m+Swpgb0m9Vnmyig8N2JronWfmLsFLBgECYBuqEHv/JwtZrLcf
-	PZc1xontttz+WN7Mpm1m8sp9HBZZKoz8kTuia31fSuul9ycGAxfMXGZ77Vi2M51E/lyZw7U8Ne7
-	hLiu3S41Pkk893Zv8/jFKSavU14A+OMScfiOJ8NymwmOeFVNR0xOeyMkOOPeVClM7keuSNMI4qD
-	FD4elN4yI20VTf7RCMgU6iYoT3FKdkSqh95Por05P8P6vGg61I1KL9EhR0cAXcpA09/p7I5REGq
-	KPTSbIDm5Zmx3iHTta4R8TJSt6wQU/bCNPoajRMWZi9Fmpa5G24+b0CJwS47E4jqMNuXbPcYWvv
-	tbejcmg528zCeCYPHYzvkfuQsW409Yk8u2Y6FY6+Kdebv9viPhySk/b1xnu9CnrgmpENmLTwKMB
-	RQZ9LtwX0kHpQ3k/Nwxmx4JcZ/e2hxAWBO6h8htoBkSrLcuk/0STPZntAOfEptSxLUGxSdMP5Ei
-	NuzGy/1mjE
-X-Received: by 2002:a05:6000:200f:b0:4a6:60b2:afed with SMTP id ffacd0b85a97d-4e4e472a3ddmr2437585f8f.11.1797072112711;
-        Sat, 12 Dec 2026 02:41:52 -0800 (PST)
-Received: from localhost ([212.253.221.142])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341e7ab52sm11946575f8f.28.2026.12.12.02.41.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:41:52 -0800 (PST)
-From: Ozgun Kultekin <ozgunkultekin@gmail.com>
-To: slava@dubeyko.com,
-	glaubitz@physik.fu-berlin.de,
-	frank.li@vivo.com
-Cc: linux-fsdevel@vger.kernel.org,
-	yangguikun19@qq.com,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	kovalev@altlinux.org,
-	brauner@kernel.org,
-	cengiz.can@canonical.com,
-	Ozgun Kultekin <ozgunkultekin@gmail.com>
-Subject: [PATCH v6 4/4] hfsplus: stop after rejecting an invalid B-tree key
-Date: Sat, 12 Dec 2026 13:41:37 +0300
-Message-ID: <20261212104137.78568-5-ozgunkultekin@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261212104137.78568-1-ozgunkultekin@gmail.com>
-References: <20261127045416.1160-1-ozgunkultekin@gmail.com>
- <20261212104137.78568-1-ozgunkultekin@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=LL/bO4VI
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nbd.name;
+	s=20160729; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
+	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=mlWpX54TwOlk86krsY4yGxMENUJQzgOUM0CFd2qg0rE=; b=LL/bO4VIMNJw0ebcHWTHkcAz6+
+	hugUP/ZBEFyl7Y43Y2vhWW7vf2TM5+rPjfGUVDqtC29igodDDweFaF6f/l57kGqqXTxophIvkIKhS
+	hJrj+jNrPeZk1Cb8wEPnQubHtXm4vuxlQ8c+R+6XXdPWWOLniH99Zb2l/nHi9yCLILTU=;
+Received: from p54a43f01.dip0.t-ipconnect.de ([84.164.63.1] helo=nf.local)
+	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.96)
+	(envelope-from <nbd@nbd.name>)
+	id 1xcKa2-001jCP-1G;
+	Sat, 12 Dec 2026 11:43:54 +0100
+Message-ID: <022782f8-ba17-44cf-af91-40de9c970adb@nbd.name>
+Date: Sat, 12 Dec 2026 11:43:53 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,214 +59,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/10] wifi: mt76: mt7603: add MT7603U USB support
+To: llamapersonaltv@gmail.com, Lorenzo Bianconi <lorenzo@kernel.org>,
+ Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>,
+ Sean Wang <sean.wang@mediatek.com>, Matthias Brugger
+ <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+References: <20261127-mt7603u-v1-0-369bee9846f8@gmail.com>
+Content-Language: en-US
+From: Felix Fietkau <nbd@nbd.name>
+Autocrypt: addr=nbd@nbd.name; keydata=
+ xsDiBEah5CcRBADIY7pu4LIv3jBlyQ/2u87iIZGe6f0f8pyB4UjzfJNXhJb8JylYYRzIOSxh
+ ExKsdLCnJqsG1PY1mqTtoG8sONpwsHr2oJ4itjcGHfn5NJSUGTbtbbxLro13tHkGFCoCr4Z5
+ Pv+XRgiANSpYlIigiMbOkide6wbggQK32tC20QxUIwCg4k6dtV/4kwEeiOUfErq00TVqIiEE
+ AKcUi4taOuh/PQWx/Ujjl/P1LfJXqLKRPa8PwD4j2yjoc9l+7LptSxJThL9KSu6gtXQjcoR2
+ vCK0OeYJhgO4kYMI78h1TSaxmtImEAnjFPYJYVsxrhay92jisYc7z5R/76AaELfF6RCjjGeP
+ wdalulG+erWju710Bif7E1yjYVWeA/9Wd1lsOmx6uwwYgNqoFtcAunDaMKi9xVQW18FsUusM
+ TdRvTZLBpoUAy+MajAL+R73TwLq3LnKpIcCwftyQXK5pEDKq57OhxJVv1Q8XkA9Dn1SBOjNB
+ l25vJDFAT9ntp9THeDD2fv15yk4EKpWhu4H00/YX8KkhFsrtUs69+vZQwc0cRmVsaXggRmll
+ dGthdSA8bmJkQG5iZC5uYW1lPsJgBBMRAgAgBQJGoeQnAhsjBgsJCAcDAgQVAggDBBYCAwEC
+ HgECF4AACgkQ130UHQKnbvXsvgCgjsAIIOsY7xZ8VcSm7NABpi91yTMAniMMmH7FRenEAYMa
+ VrwYTIThkTlQzsFNBEah5FQQCACMIep/hTzgPZ9HbCTKm9xN4bZX0JjrqjFem1Nxf3MBM5vN
+ CYGBn8F4sGIzPmLhl4xFeq3k5irVg/YvxSDbQN6NJv8o+tP6zsMeWX2JjtV0P4aDIN1pK2/w
+ VxcicArw0VYdv2ZCarccFBgH2a6GjswqlCqVM3gNIMI8ikzenKcso8YErGGiKYeMEZLwHaxE
+ Y7mTPuOTrWL8uWWRL5mVjhZEVvDez6em/OYvzBwbkhImrryF29e3Po2cfY2n7EKjjr3/141K
+ DHBBdgXlPNfDwROnA5ugjjEBjwkwBQqPpDA7AYPvpHh5vLbZnVGu5CwG7NAsrb2isRmjYoqk
+ wu++3117AAMFB/9S0Sj7qFFQcD4laADVsabTpNNpaV4wAgVTRHKV/kC9luItzwDnUcsZUPdQ
+ f3MueRJ3jIHU0UmRBG3uQftqbZJj3ikhnfvyLmkCNe+/hXhPu9sGvXyi2D4vszICvc1KL4RD
+ aLSrOsROx22eZ26KqcW4ny7+va2FnvjsZgI8h4sDmaLzKczVRIiLITiMpLFEU/VoSv0m1F4B
+ FtRgoiyjFzigWG0MsTdAN6FJzGh4mWWGIlE7o5JraNhnTd+yTUIPtw3ym6l8P+gbvfoZida0
+ TspgwBWLnXQvP5EDvlZnNaKa/3oBes6z0QdaSOwZCRA3QSLHBwtgUsrT6RxRSweLrcabwkkE
+ GBECAAkFAkah5FQCGwwACgkQ130UHQKnbvW2GgCeMncXpbbWNT2AtoAYICrKyX5R3iMAoMhw
+ cL98efvrjdstUfTCP2pfetyN
+In-Reply-To: <20261127-mt7603u-v1-0-369bee9846f8@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-hfs_bnode_read_key() still zeroes the destination and returns void
-after rejecting a bad length. Its callers then search with that invalid
-key and can update a parent node with it.
+On 27.11.26 09:35, Murad Dadashev via B4 Relay wrote:
+> This series adds support for MT7603U USB 2.0 dongles (0e8d:7603) to the
+> mt7603 driver. It follows the layout of mt7615/mt7663u: the core code
+> moves into a new mt7603-common module, and the PCIe/SoC glue and the
+> new USB driver become separate modules on top of it.
+> 
+> Patches 1-7 prepare the shared code. Apart from the module split, the
+> changes that affect MT7603E and MT76x8 are:
+> 
+> - patch 4 only passes the TSSI enable flag to the firmware when the
+>    eFuse has a TSSI slope. The tested dongle sets the flag without any
+>    TSSI calibration, and the firmware stops transmitting in AP mode
+>    when TSSI is enabled.
+> - patch 5 adds set_antenna with separate TX and RX masks. The tested
+>    dongle loses about half of its two-stream frames on one TX chain;
+>    "iw phy phyX set antenna 1 3" keeps both RX chains and uses one TX
+>    stream.
+> 
+> Everything else that touches shared code only changes behaviour on
+> non-MMIO buses: register access over USB sleeps, so WTBL updates that
+> run in atomic context are deferred to work items, and PCIe-only setup
+> is skipped.
+> 
+> Patch 8 adds the MT7603 queue mapping to mt76-usb, patch 9 adds the
+> USB driver, and patch 10 adds AP mode, using an hrtimer computed from
+> the TSF instead of the pre-TBTT interrupt to refill the hardware beacon
+> and broadcast queues.
+> 
+> The device works with the existing mt7603_e2.bin firmware.
+> 
+> Tested on a 0e8d:7603 dongle on a Raspberry Pi 4, with the series
+> backported to 6.18:
+> - station mode with WPA2 on 2.4 GHz
+> - AP mode with hostapd and WPA2, about 56 Mbit/s in each direction
+>    with a single client at MCS 7
+> 
+> MT7603E and MT76x8 are build tested only, as I do not have that
+> hardware.
+> 
+> Claude Code was used throughout development of this series, for parts
+> of the code and changelogs, and for debugging. I reviewed the patches
+> and tested them on real hardware as described above.
+Please fix the following issues and resubmit:
 
-Return -EINVAL instead, and leave the key buffer untouched. Remove the
-ineffective key_len < 1 check: key_len includes the two-byte key_len
-field, so it is at least 2. Short keys are valid in index nodes, so this
-common helper cannot impose a catalog-key minimum. Propagate the error
-through hfs_brec_insert(), hfs_brec_remove(), and
-hfs_brec_update_parent(). Also propagate hfs_brec_insert() failure when
-writing overflow extents.
+- mt76/Makefile must use CONFIG_MT7603_COMMON.
+- The TSSI check reads 0x076, a 5 GHz field. It may also disable TSSI on 
+MT7603E and MT76x8.
+- set_antenna: chainmask must follow tx_ant. mt76 uses it only for the 
+TX power delta.
+- AP power save on USB:
+   - The deferred PS writes are not ordered against TX.
+   - Filtered frames never return to psq, because USB RX always passes 
+MT_RXQ_MAIN.
+- Work items must synchronise with teardown:
+   - pre_tbtt_work uses vif and wcid across sleeping I/O.
+   - rate_list leaks at disconnect.
+- mt7603u_tx_prepare_skb(): release the pktid on the pad error path.
 
-Restore the original comments in struct hfs_find_data and do not add a
-comment to key_capacity.
+Thanks,
 
-Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
-Signed-off-by: Ozgun Kultekin <ozgunkultekin@gmail.com>
----
- fs/hfsplus/bnode.c      | 10 ++++-----
- fs/hfsplus/brec.c       | 50 ++++++++++++++++++++++++++++++-----------
- fs/hfsplus/extents.c    |  6 +++--
- fs/hfsplus/hfsplus_fs.h | 11 +++++----
- 4 files changed, 51 insertions(+), 26 deletions(-)
-
-diff --git a/fs/hfsplus/bnode.c b/fs/hfsplus/bnode.c
-index d91714e97b..fd7f5da65a 100644
---- a/fs/hfsplus/bnode.c
-+++ b/fs/hfsplus/bnode.c
-@@ -71,8 +71,8 @@ u8 hfs_bnode_read_u8(struct hfs_bnode *node, u32 off)
- 	return data;
- }
- 
--void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off,
--			u32 key_capacity)
-+int hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off,
-+		       u32 key_capacity)
- {
- 	struct hfs_btree *tree;
- 	u32 key_len;
-@@ -85,13 +85,13 @@ void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off,
- 	else
- 		key_len = tree->max_key_len + 2;
- 
--	if (key_len > key_capacity || key_len < 1) {
--		memset(key, 0, key_capacity);
-+	if (key_len > key_capacity) {
- 		pr_err("hfsplus: Invalid key length: %u\n", key_len);
--		return;
-+		return -EINVAL;
- 	}
- 
- 	hfs_bnode_read(node, key, off, key_len);
-+	return 0;
- }
- 
- void hfs_bnode_write(struct hfs_bnode *node, void *buf, u32 off, u32 len)
-diff --git a/fs/hfsplus/brec.c b/fs/hfsplus/brec.c
-index c56ca7a852..634023eddb 100644
---- a/fs/hfsplus/brec.c
-+++ b/fs/hfsplus/brec.c
-@@ -74,7 +74,7 @@ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
- {
- 	struct hfs_btree *tree;
- 	struct hfs_bnode *node, *new_node;
--	int size, key_len, rec;
-+	int size, key_len, rec, res;
- 	int data_off, end_off;
- 	int idx_rec_off, data_rec_off, end_rec_off;
- 	__be32 cnid;
-@@ -148,9 +148,14 @@ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
- 	 * at the start of the node and it is not the new node
- 	 */
- 	if (!rec && new_node != node) {
--		hfs_bnode_read_key(node, fd->search_key, data_off + size,
--				   fd->key_capacity);
--		hfs_brec_update_parent(fd);
-+		res = hfs_bnode_read_key(node, fd->search_key, data_off + size,
-+					 fd->key_capacity);
-+		if (!res)
-+			res = hfs_brec_update_parent(fd);
-+		if (res) {
-+			hfs_bnode_put(new_node);
-+			return res;
-+		}
- 	}
- 
- 	if (new_node) {
-@@ -167,8 +172,13 @@ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
- 		entry_len = sizeof(cnid);
- 
- 		/* get index key */
--		hfs_bnode_read_key(new_node, fd->search_key,
--				   HFS_BNODE_FIRST_REC_OFF, fd->key_capacity);
-+		res = hfs_bnode_read_key(new_node, fd->search_key,
-+					 HFS_BNODE_FIRST_REC_OFF,
-+					 fd->key_capacity);
-+		if (res) {
-+			hfs_bnode_put(new_node);
-+			return res;
-+		}
- 		__hfs_brec_find(fd->bnode, fd, hfs_find_rec_by_key);
- 
- 		hfs_bnode_put(new_node);
-@@ -248,7 +258,7 @@ int hfs_brec_remove(struct hfs_find_data *fd)
- skip:
- 	hfs_bnode_dump(node);
- 	if (!fd->record)
--		hfs_brec_update_parent(fd);
-+		return hfs_brec_update_parent(fd);
- 	return 0;
- }
- 
-@@ -467,22 +477,36 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
- 		}
- 		fd->bnode = hfs_bnode_find(tree, new_node->parent);
- 		/* create index key and entry */
--		hfs_bnode_read_key(new_node, fd->search_key,
--				   HFS_BNODE_FIRST_REC_OFF, fd->key_capacity);
-+		res = hfs_bnode_read_key(new_node, fd->search_key,
-+					 HFS_BNODE_FIRST_REC_OFF,
-+					 fd->key_capacity);
-+		if (res) {
-+			hfs_bnode_put(new_node);
-+			fd->bnode = node;
-+			return res;
-+		}
- 		cnid = cpu_to_be32(new_node->this);
- 
- 		__hfs_brec_find(fd->bnode, fd, hfs_find_rec_by_key);
--		hfs_brec_insert(fd, &cnid, sizeof(cnid));
-+		res = hfs_brec_insert(fd, &cnid, sizeof(cnid));
- 		hfs_bnode_put(fd->bnode);
- 		hfs_bnode_put(new_node);
-+		if (res) {
-+			fd->bnode = node;
-+			return res;
-+		}
- 
- 		if (!rec) {
- 			if (new_node == node)
- 				goto out;
- 			/* restore search_key */
--			hfs_bnode_read_key(node, fd->search_key,
--					   HFS_BNODE_FIRST_REC_OFF,
--					   fd->key_capacity);
-+			res = hfs_bnode_read_key(node, fd->search_key,
-+						 HFS_BNODE_FIRST_REC_OFF,
-+						 fd->key_capacity);
-+			if (res) {
-+				fd->bnode = node;
-+				return res;
-+			}
- 		}
- 		new_node = NULL;
- 	}
-diff --git a/fs/hfsplus/extents.c b/fs/hfsplus/extents.c
-index f910699338..73c4107f82 100644
---- a/fs/hfsplus/extents.c
-+++ b/fs/hfsplus/extents.c
-@@ -105,8 +105,10 @@ static int __hfsplus_ext_write_extent(struct inode *inode,
- 		res = hfs_bmap_reserve(fd->tree, fd->tree->depth + 1);
- 		if (res)
- 			return res;
--		hfs_brec_insert(fd, hip->cached_extents,
--				sizeof(hfsplus_extent_rec));
-+		res = hfs_brec_insert(fd, hip->cached_extents,
-+				      sizeof(hfsplus_extent_rec));
-+		if (res)
-+			return res;
- 		hip->extent_state &= ~(HFSPLUS_EXT_DIRTY | HFSPLUS_EXT_NEW);
- 	} else {
- 		if (res)
-diff --git a/fs/hfsplus/hfsplus_fs.h b/fs/hfsplus/hfsplus_fs.h
-index 43062f056f..12e1481566 100644
---- a/fs/hfsplus/hfsplus_fs.h
-+++ b/fs/hfsplus/hfsplus_fs.h
-@@ -286,15 +286,14 @@ static inline void hfsplus_mark_inode_dirty(struct inode *inode,
- }
- 
- struct hfs_find_data {
--	/* set by hfs_find_init() */
-+	/* filled by caller */
- 	hfsplus_btree_key *search_key;
- 	hfsplus_btree_key *key;
--	struct hfs_btree *tree;
- 	/* filled by find */
-+	struct hfs_btree *tree;
- 	struct hfs_bnode *bnode;
--	/* set by hfs_find_init(): size of each of search_key and key */
- 	u32 key_capacity;
--	/* filled by findrec, reset by hfs_find_result_init() */
-+	/* filled by findrec */
- 	int record;
- 	int keyoffset, keylength;
- 	int entryoffset, entrylength;
-@@ -405,8 +404,8 @@ void hfs_bmap_free(struct hfs_bnode *node);
- void hfs_bnode_read(struct hfs_bnode *node, void *buf, u32 off, u32 len);
- u16 hfs_bnode_read_u16(struct hfs_bnode *node, u32 off);
- u8 hfs_bnode_read_u8(struct hfs_bnode *node, u32 off);
--void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off,
--			u32 key_capacity);
-+int hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off,
-+		       u32 key_capacity);
- void hfs_bnode_write(struct hfs_bnode *node, void *buf, u32 off, u32 len);
- void hfs_bnode_write_u16(struct hfs_bnode *node, u32 off, u16 data);
- void hfs_bnode_clear(struct hfs_bnode *node, u32 off, u32 len);
--- 
-2.39.5
-
+- Felix
