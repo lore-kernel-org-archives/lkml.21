@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797067891;
-	b=2+Wv0UZjFj7TQEufxNnOVWt1q0AoLZCAmBy67hvLNtxALVyJA18iFQqpHAXuEbVyUNW/
-	 Q8Mx2BPoFoh90mwDc6b2xqbbS1//9fT0Uxo+xoF9Gx5tRJAY2QhVH8cT4GPXxte8oeaqJ
-	 lT0xlQ+BkSHU6oYTjoPmKrieow4o2gzcb+BViocZ0WUQy1WtOwoK8AF72p2xrFPOxVUBP
-	 Scx7riECZxfXZgXVy+ryozwPQeR1j9Pd6P19OcTkQbKDlwGsa0YEdDE7r7c4bNAErdq1N
-	 WEECRV9OEw9fpf9N1QxN8ra93s45cqh7985u9TOx7B71dVE12IqMXTSjU76mxI6XzMA==
+	t=1797067896;
+	b=P+sRN8NNcfe2CVqVwwCJvzqpfQcZiMEI3QsP+SAUjeVU4eEbg818OrrBXpKgcjXE6ByF
+	 fIsRym4x+s4K/Ljl16D1ER06P9jdt2u3455BXercCf0BV56yj8QxknPjGNldO23MTaxIq
+	 UVqU5U8tFg6ntojMP0KtcjrtiELWHV1jW+Kmlt1rXj5SRUZcAYwqXslX6UHwTrIGS083C
+	 9vngozfy8c0+ia+532WOQ90dLl8a2tPgmZ24yI3q23sw0b9ZPqDTvb9ktJOb0MGbP9xNd
+	 X9KFPWufPHdGPY7pTwjVNPmagv96+Dm9iCJEuKgLLDOdnai2CLOo8068e3huaibPlGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067891;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067896;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=x6hwdL7prlDO2ROv6vUYCAjN4zUlOyi2j2K5RzAWrAo=;
-	b=4iVcP/3daDIOTiG3qi8Fl6fRZrR1NsbPXGr5JXAEDDrec08qo9jFmhknhp/ffHFmKy3r
-	 lRlYr/cNNoIcX1WQzQC7Hx6aj7yX6NfLq6BieGYfqHH4Osgh1rFdB2qmqzMQkS4ZWZIXY
-	 nOObUp0MVdYo5WXNP7HJfKbUMJvs/o2c4Y6CfD+9rdFJmKclh5s9WHmpxicvpXHTESd2j
-	 ZjQuw9s49dQ8AB2eSTBGROOti9SKueXIfCqDMGKuqK/PJ/dvBOc6t9btqV6pYDhRQYLrn
-	 g3Szd0AeZY2RXEVb8/56Gf1DQuPTb1i0TzHQq+CmXZ9wug9SBwcSvqsxZ3POgyL8H1g==
+	bh=FqQlE0EOU/iqFsATKE0kpbOFQ5sSC4gOqxzlld1vP2w=;
+	b=V+AeM+4tQqd0/EcOLJDH4Etp2GNRoLDaS7PJPNwDwhHuqB4aj172xXHCYcts+DNpT7HQ
+	 wgWd01CJolujk3SkZ325C/bx025pzgR88i2jx9mO260Q64b9XJjOIFsY5xIruI40b7T/C
+	 gLlZr6j5g7u/Ppp9ban9MnkvKcd3d804uJhvrssotSe9OxGPFyZeYE6QfFAQO7b6TVjYS
+	 YNJDMkTW/U7kwcIQK458wGAM2NPk485s6CjxsbClvpfllIvhbh2PVM15y5s/+ZoDOISo3
+	 y3Dixk7N0SAAqJduh0wHIDPcpYkI3bPRvgcZt+1QQi6iurhf9BOZB0tKX2SYVDKu4iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=ZHRvUvws;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=SZ54PNhh;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5FDA606A31A;
-	Sat, 12 Dec 2026 09:31:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5FDA606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4AF6606A32C;
+	Sat, 12 Dec 2026 09:31:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4AF6606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=ZHRvUvws
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=SZ54PNhh
 Received: from PKU.. (unknown [61.148.245.227])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad9a6d6;
-	Sat, 12 Dec 2026 17:31:24 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad99d96;
+	Sat, 12 Dec 2026 17:31:30 +0800 (GMT+08:00)
 From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
+To: Siddharth Vadapalli <s-vadapalli@ti.com>,
+	Roger Quadros <rogerq@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>
 Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
 	Hao Jiang <haojiang@stu.pku.edu.cn>,
+	linux-omap@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net] net: enc28j60: cancel work queues before freeing the netdev
-Date: Sat, 12 Dec 2026 17:31:23 +0800
-Message-Id: <20261212093123.2754510-1-haojiang@stu.pku.edu.cn>
+Subject: [PATCH net] net: davinci_emac: unregister the netdev before DMA teardown
+Date: Sat, 12 Dec 2026 17:31:29 +0800
+Message-Id: <20261212093129.2754599-1-haojiang@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -60,96 +63,96 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26997c89b03a1kunm86caf98111132e
+X-HM-Tid: 0aa26997e04503a1kunm9f0d0f2b111344
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHkpIVh5DHkoeSx5NGBgfSlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSEtCVklNHx9MSkgZGEJCH1YeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
 	9ITFVKS0tVSkJLS1kG
 DKIM-Signature: a=rsa-sha256;
-	b=ZHRvUvwsaF9e+i1JJcrrwTaJ+h1IxnAzI31CjZ2FA399BlyT1jGrZ+xI31Mh5y6RfA9CVLBtl+XabDiuH9/a/L8vyYjd8XH/HFw9bofGqHi5CItUXN+muQABenu8FjZg1abJPtMEs1W56gN0nQJZVxJm7HPamoqrwMfQ637JJ14=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=x6hwdL7prlDO2ROv6vUYCAjN4zUlOyi2j2K5RzAWrAo=;
+	b=SZ54PNhh39aQKfIIKntGcpKQqRUE5KCq3vymhQ5Pa+ho5u4aH3PRNOz/Sfs80KiXPAh6cu1nuw8QpTGyGi3WEmLWoRdJsImw4J3dXP3Qkcrf6w4yRVrva5jjTuUSSs2GbgOY+2LgzmAZxNfT9OnCnd62NI4dCPEB39z1H6jfKQ8=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=FqQlE0EOU/iqFsATKE0kpbOFQ5sSC4gOqxzlld1vP2w=;
 	h=date:mime-version:subject:message-id:from;
 
-enc28j60_remove() frees the net device while the driver's own work items can
-still be pending or running.  It calls unregister_netdev(), free_irq() and
-then free_netdev() (enc28j60.c:1603-1605), and free_netdev() releases the
-netdev private area that holds struct enc28j60_net.  Three works are queued
-from paths that are not synchronised against removal: priv->tx_work from
-enc28j60_send_packet() (:1298, the ndo_start_xmit path), whose handler reads
-priv->tx_skb, priv->msg_enable and priv->netdev through enc28j60_hw_tx();
-priv->restart_work from enc28j60_tx_timeout() (:1321), whose handler
-dereferences priv->netdev and re-opens the device; and priv->setrx_work from
-enc28j60_set_multicast_list() (:1402, the ndo_set_rx_mode path), whose
-handler reads priv->rxfilter, priv->spi and priv->msg_enable and then writes
-the receive filter registers.  A transmit, a tx timeout or a multicast filter
-update that is still pending when the SPI device is unbound therefore runs
-after free_netdev() and reads freed memory.
+davinci_emac_remove() destroys priv->txchan and priv->rxchan, destroys the
+CPDMA controller, and only then calls unregister_netdev().  The net device
+is still registered and up while its DMA channels are gone, so a packet
+transmitted in that window reaches emac_dev_xmit() (ndo_start_xmit) and
+cpdma_chan_submit(priv->txchan) takes the lock of a freed struct
+cpdma_chan.  priv->txchan is not cleared and cpdma_chan_destroy() frees the
+channel immediately with devm_kfree(), so the access is a use-after-free.
 
-Found by a static analysis of device removal ordering in network drivers,
-and validated by reproducing it in QEMU on 7.4.0-rc6 with the unmodified
-driver bound to a fake SPI controller.  The same KASAN report still
-reproduces on origin/master (07aa4b02beee), and enc28j60.c is unchanged
-between 7.4-rc6 and that commit.
+The driver is only usable on DaVinci/OMAP3 ARM platforms
+(CONFIG_COMPILE_TEST builds it elsewhere but does not run it), and the
+window requires a transmit to overlap an unbind, so ordinary testing does
+not hit it.  Found by a static analysis of device removal ordering in
+network drivers and validated by reproducing the use-after-free in QEMU on
+7.4-rc6 with the unmodified driver.  The kernel is not modified: the driver
+is bound to a fake platform device created by a loadable module, and the
+remove path is held open after cpdma_ctlr_destroy() from the test
+environment so that the network stack can transmit inside that window.
 
-Fix this by cancelling all three works with cancel_work_sync() after
-free_irq() and before free_netdev().  The cancels sit in the removal window
-where priv is still valid, so they only wait for a handler that is already
-running; unregister_netdev() has taken the device out of the transmit path,
-deactivated the tx watchdog and removed it from the ndo_set_rx_mode path, and
-free_irq() is ahead of the cancels, so nothing can queue any of the works
-again afterwards.  No lock is added and the change is three lines.
+Call unregister_netdev() before the DMA channels and the controller are
+destroyed.  unregister_netdev() closes the device synchronously:
+dev_deactivate_many() stops the qdisc and synchronizes with outstanding
+transmits, ndo_stop() stops the queues and frees the IRQs, and IFF_UP is
+cleared before it returns.  After that no path can reach ndo_start_xmit()
+and the channels can be destroyed.  The change only moves one statement,
+adds no locking, and remove() runs in process context.
 
-Fixes: 3ec9c11da033 ("add driver for enc28j60 ethernet chip")
+Fixes: 3ef0fdb2342c ("net: davinci_emac: switch to new cpdma layer")
 Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 ---
-Tested in QEMU on 7.4.0-rc6 (x86_64, CONFIG_KASAN=y) with a fake SPI
-controller standing in for the ENC28J60 chip; no real hardware was
-available and the driver itself was not modified in either case.  Without
-the patch, 3 out of 3 runs report the KASAN report below; with the patch,
-3 out of 3 runs report no KASAN report and the unbind completes normally.
-No kernel selftest covers this driver, so the fix was tested against the
-reproducer only.  A reproducer is available privately on request.
+Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y) with a
+fake davinci_emac platform device that supplies an MMIO window, a fixed
+clock, one fake IRQ and a zero-descriptor CPDMA pool; the driver source and
+the module under test were not changed, only the test environment was.  The
+remove() path was held open after cpdma_ctlr_destroy() by a kretprobe in
+the test environment only, and one packet was queued through
+dev_queue_xmit() from another CPU inside that window.  Without this patch
+the KASAN report below appears in 3 of 3 boots.  With the patch the same
+run completes with no report in 2 of 2 boots: the netdev is already down
+when the window opens (flags 0x1002) and dev_queue_xmit() returns
+NET_XMIT_DROP without entering emac_dev_xmit().  A reproducer is available
+privately on request.
 
-[    8.515411] ==================================================================
-[    8.515418] BUG: KASAN: slab-use-after-free in enc28j60_tx_work_handler+0x22b/0x4e0 [enc28j60]
-[    8.515449] Read of size 4 at addr ffff88800c0e8f88 by task kworker/1:0/27
-[    8.515582] Workqueue: events enc28j60_tx_work_handler [enc28j60]
-[    8.515631] Call Trace:
-[    8.515640]  <TASK>
-[    8.515814]  enc28j60_tx_work_handler+0x22b/0x4e0 [enc28j60]
-[    8.515841]  process_one_work+0x5a2/0xcf0
-[    8.515944]  worker_thread+0x30a/0x5a0
- ...
-[    8.516121] Allocated by task 80:
-[    8.516179]  alloc_netdev_mqs+0x78/0x8b0
-[    8.516192]  enc28j60_probe+0x87/0x550 [enc28j60]
- ...
-[    8.516509]  kfree+0x31f/0x500
-[    8.516521]  device_release+0x70/0x100
-[    8.516535]  kobject_put+0xad/0x120
-[    8.516548]  device_release_driver_internal+0x21b/0x2e0
+Frames marked [test_env] in the reports below are from the test helper
+module that models the missing hardware; they are not part of the driver
+under test.
 
-[    8.516656] Last potentially related work creation:
-[    8.516712]  queue_work_on+0x77/0x80
-[    8.516722]  enc28j60_send_packet+0x93/0xa0 [enc28j60]
+[    9.051143] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
+[    9.051161] Read of size 1 at addr ffff88800a6d6c90 by task repro/83
+[...]
+[    9.051430]  cpdma_chan_submit+0x97/0x120 [ti_cpsw_common]
+[    9.051563]  emac_dev_xmit+0xde/0x2f0 [davinci_emac]
+[    9.051587]  dev_hard_start_xmit+0xd0/0x3a0
+[    9.051607]  sch_direct_xmit+0x199/0x490
+[    9.051706]  __dev_queue_xmit+0xabc/0x1ce0
+[    9.051944]  trigger_fn+0x327/0x350 [test_env]
+[    9.052538]  cpdma_chan_destroy+0xa6/0x100 [ti_cpsw_common]
+[    9.052566]  davinci_emac_remove+0x61/0xe0 [davinci_emac]
 
- drivers/net/ethernet/microchip/enc28j60.c | 3 +++
- 1 file changed, 3 insertions(+)
-diff --git a/drivers/net/ethernet/microchip/enc28j60.c b/drivers/net/ethernet/microchip/enc28j60.c
-index d6c949153..fdeb3f64c 100644
---- a/drivers/net/ethernet/microchip/enc28j60.c
-+++ b/drivers/net/ethernet/microchip/enc28j60.c
-@@ -1602,6 +1602,9 @@ static void enc28j60_remove(struct spi_device *spi)
+ drivers/net/ethernet/ti/davinci_emac.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+diff --git a/drivers/net/ethernet/ti/davinci_emac.c b/drivers/net/ethernet/ti/davinci_emac.c
+--- a/drivers/net/ethernet/ti/davinci_emac.c
++++ b/drivers/net/ethernet/ti/davinci_emac.c
+@@ -1997,13 +1997,13 @@
  
- 	unregister_netdev(priv->netdev);
- 	free_irq(spi->irq, priv);
-+	cancel_work_sync(&priv->tx_work);
-+	cancel_work_sync(&priv->restart_work);
-+	cancel_work_sync(&priv->setrx_work);
- 	free_netdev(priv->netdev);
- }
+ 	dev_notice(&ndev->dev, "DaVinci EMAC: davinci_emac_remove()\n");
  
++	unregister_netdev(ndev);
++
+ 	if (priv->txchan)
+ 		cpdma_chan_destroy(priv->txchan);
+ 	if (priv->rxchan)
+ 		cpdma_chan_destroy(priv->rxchan);
+ 	cpdma_ctlr_destroy(priv->dma);
+-
+-	unregister_netdev(ndev);
+ 	of_node_put(priv->phy_node);
+ 	pm_runtime_disable(&pdev->dev);
+ 	if (of_phy_is_fixed_link(np))
 -- 
 2.43.0
