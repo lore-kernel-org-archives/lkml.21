@@ -1,68 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797098831;
-	b=j5mePBSWUVg9yCsWIu/RSjA4Ri+ggCrbso2pGr3rP+3CxdSbXqKF1AZWoeuKVZGXOnog
-	 +6KhiYX0fx71fbUpxFccyMjEjnutsU1mMovDmJY7tvKXAu6NALewIGOtG79VVjARKg3WE
-	 emNXdn7SrukGFP1u32qeIH2OChbbWtohbphXYYczFMX6La2tfCkIeItW58XnkCFmU3+YZ
-	 V47DDVPPMgCDbujpv1+4GbErs+GkwPfv6nAEMMom1PYXdGK+DRAP2hHzzkMyVaapDRNyZ
-	 JbQr1htFrzNDyg1XSyVVOai4KD9x89dhqnF+RjCplTGHXTklMAAICtZ6yrFw2hdTDHg==
+	t=1797098854;
+	b=S0yTNSOlrnb7NBflvvZ5rFLyu22/jzeLXsd43MwvPhTMxHG/JaNe1h7nqK2Q3pbJd2DY
+	 MYlNShSaOrXpi6fQtpufKYJqhfdTZG5USDR4811gSbvBGMXEfgfj5thzmdkF6qehv6i+W
+	 YPAQAyvg7RqqcAtWMybr5rhXlZZh04YhUHmSk4qw/6mfGVYC6XO4sednrjO01C1vTewua
+	 UfE4vbhjH23T36B82GavBAZg7YSCb2bqnrKSSs7Jrx9Tde3vtz/DJSPVBN9vn58cgrYur
+	 NL4m87HnovzGErdr9ROGhe2BW6UpSZ3OGExuLWX1ASrhCGlZU1oIO5gX/mK5Y3AiAPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797098831;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=KfynLCA7cCJeNhS0P0ge1KLOrcCilmNze8JXs6X+ioM=;
-	b=aPLirvUWxO1nZ4+CjPVqaokT50SPBAF8sR6GCOKyi8PdG8uWpVcWmMNyH7jjN1vk/qBI
-	 Y2Xlh20p0mfqJKzpajpJaFzOwnzo+nwar5TY+jd4jYgn/Cr5gBYG2j7GEOz6VkRdsGBsh
-	 G4cA7Vq+BAm60OXlZVtIODNChNrjgTybGNKcHuKtwO16/urUkCwljYrbeeCtFOLEc0Zu1
-	 Q+gO7kzR5UHc+KaOkiZpqomdofND8b0AFUUJKhifmaDI4U84XckceoDHTXvamSvgtWgNz
-	 KPIJEQc2PzC6/cKHU4w/in3bwhdwVLyvAH7+WFmtsckhw7R4t3J7bvY0eStGF+25MkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797098854;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:From:Subject:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=pDpsfZgbDx+AVvMelLJpPaugiXgTqJP/Dzxt4TKXkuI=;
+	b=pHGDt3QiaLh9sCm1vmK/7TSnCva0UkG7CaUkrfhrta8nDXk5DI49T7Cg1c2o4bsfrOnf
+	 iNvLOWHqSk2O6IKlTSylJBVSpLSeuKqzLANbaD3gdwJNBas/NkdZUm6F3u3pGw7aEq5yV
+	 JSUjFcErv7+ApXfoJPitiv71SQp46E4g3prQ+S4rYpvWBE7Sw6zPSq3uXewwQ9xRBtou/
+	 poNEfcS9PWKzjC6+j44lk2Wu/s9rod4k/H/BwzxYEt5U0zCBBxcOe4usb8IDok7h4ebbD
+	 Zr+SY4OpjkUkwsZqQ40Phnuexuw8zw2o5+AN2BZEiOuMNnrsa9Rbywn6K822O9u/90w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nabladev.com;
-	spf=pass smtp.mailfrom=nabladev.com;
-	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=dStsyOF+;
-	arc=none smtp.remote-ip=178.251.229.89
-Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pOqazK5R;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FF6B606A31A;
-	Sat, 12 Dec 2026 18:07:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FF6B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5BB5606A31A;
+	Sat, 12 Dec 2026 18:07:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5BB5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=dStsyOF+
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5572510240C;
-	Sat, 12 Dec 2026 19:06:54 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1797098817; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=KfynLCA7cCJeNhS0P0ge1KLOrcCilmNze8JXs6X+ioM=;
-	b=dStsyOF+9GjpTxUfFZdPLwpUCw5wOsb4ln44PauYmMgt1xWg+ujbkTdqmMppqyARDUpjEt
-	U9V9YRkC2W1nWz4sE4l8iydYIH+9CpA9TI/rdoFBsvO86+XTh4WAK8wNJUigecqCP+xB8N
-	5EqDuizipYfFJeQQbKBKsuM6vnMVdVLO3lYe2q5qr0kW92jpZZVqThTpwHLdC14JIao2Kt
-	IDQ1usrYLpepv/dq+n0gM4j9R6go7xhwE9LyO2Sj4RNlkUwxsLunyq8+294apcqOFG489g
-	oy29r2cE8oqSnfzp2yPrV9fp0i0yOFUp8g9tUQf9jmpm/5C4TIBpSAzX7XHIQQ==
-From: Marek Vasut <marex@nabladev.com>
-To: linux-usb@vger.kernel.org
-Cc: Marek Vasut <marex@nabladev.com>,
-	Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	devicetree@vger.kernel.org,
-	kernel@dh-electronics.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com
-Subject: [PATCH v6] usb: dwc3: dwc3-generic-plat: Add ST STM32MP2 DWC3 xHCI USB controller glue
-Date: Sat, 12 Dec 2026 19:06:30 +0100
-Message-ID: <20261212180652.160145-1-marex@nabladev.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pOqazK5R
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:References:Cc:To:Subject:From:MIME-Version:Date:
+	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
+	bh=pDpsfZgbDx+AVvMelLJpPaugiXgTqJP/Dzxt4TKXkuI=; b=pOqazK5Rcru9WQfBlVbBESiu6A
+	eb7nj4sOfz0PHgQZZ/fvF0FdY5aXmMQB7I/Trjn3zdUQ08YDvnMPjoAbs8GPoA9xSvN1yyOwBLZXz
+	8phcgSRbbnRWeD62uMALjxJE/6anV+JH0ikQZYiI+7QqoJ4htb5eAuHSiGGq+l7Opz2TXPYhT89Kg
+	c3ezQ0oEt7WLFlJQ6lRunBxcSfRydh+9rN2N1qr00fcgCC5phj3OP/uruZ0VMSCqL8U/4c+xkxImV
+	TeIyy0NZ0MGYVE5WdIZSae8/SDJTuBaLkSex6/0pqUbFXzsaup57X/JzXJ0wyXFUjKBlxJlsd37vr
+	jpCayjhg==;
+Received: from [50.53.43.113] (helo=[192.168.254.34])
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xcRVG-00000003ODY-3rbx;
+	Sat, 12 Dec 2026 18:07:26 +0000
+Message-ID: <c7888bdc-5470-4517-9abf-968767d6fd66@infradead.org>
+Date: Sat, 12 Dec 2026 10:07:26 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,133 +58,136 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+From: Randy Dunlap <rdunlap@infradead.org>
+Subject: Re: WARNING: modpost: vmlinux: section mismatch in reference: 0x711c
+ (section: .init.literal) -> ikheaders_cleanup (section: .exit.text)
+To: Christoph Hellwig <hch@lst.de>, kernel test robot <lkp@intel.com>
+Cc: Scott Mayhew <smayhew@redhat.com>, oe-kbuild-all@lists.linux.dev,
+ linux-kernel@vger.kernel.org, Anna Schumaker
+ <anna.schumaker@hammerspace.com>, linux-kbuild@vger.kernel.org,
+ Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>
+References: <20261207171941.O8nx8vgR-lkp@intel.com>
+ <20261211161348.GA26527@lst.de>
+ <0f2e1843-d0aa-4cb2-b85a-7c5241f0af2a@infradead.org>
+Content-Language: en-US
+In-Reply-To: <0f2e1843-d0aa-4cb2-b85a-7c5241f0af2a@infradead.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The ST STM32MP2 SoC contains one instance of DWC3 USB controller with
-glue logic wrapper around it controlled by syscon. Extend the generic
-DWC3 platform driver with ST STM32MP2 glue logic specifics.
 
-Acked-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-Tested-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Signed-off-by: Marek Vasut <marex@nabladev.com>
----
-Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: Conor Dooley <conor+dt@kernel.org>
-Cc: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
-Cc: Marek Vasut <marex@nabladev.com>
-Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
-Cc: Rob Herring <robh@kernel.org>
-Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Cc: devicetree@vger.kernel.org
-Cc: kernel@dh-electronics.com
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-stm32@st-md-mailman.stormreply.com
-Cc: linux-usb@vger.kernel.org
----
-V2: No change
-V3: - Use generic over-current-active-low
-V4: - Include bitfield.h
-    - Split this from series arm64: dts: phy: st: usb: Add STM32MP2 USB support
-      https://lore.kernel.org/all/20260822074816.548662-1-marex@nabladev.com/
-V5: - Reorder usb2only_conf to improve readability
-    - Drop superfluous !!
-    - Add AB from Thinh
-V6: - Rebase on next-20261211
-    - Add AB/TB from Fabrice
----
- drivers/usb/dwc3/dwc3-generic-plat.c | 46 ++++++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
 
-diff --git a/drivers/usb/dwc3/dwc3-generic-plat.c b/drivers/usb/dwc3/dwc3-generic-plat.c
-index ad09065825057..b32fcbf8ce211 100644
---- a/drivers/usb/dwc3/dwc3-generic-plat.c
-+++ b/drivers/usb/dwc3/dwc3-generic-plat.c
-@@ -7,6 +7,7 @@
-  * Inspired by dwc3-qcom.c and dwc3-of-simple.c
-  */
- 
-+#include <linux/bitfield.h>
- #include <linux/clk.h>
- #include <linux/of.h>
- #include <linux/platform_device.h>
-@@ -23,6 +24,12 @@
- #define EIC7700_HSP_AXI_LP_XM_CSYSREQ	BIT(0)
- #define EIC7700_HSP_AXI_LP_XS_CSYSREQ	BIT(16)
- 
-+#define STM32MP2_USB3DRCR_HOST_PORT_POWER_CONTROL_PRESENT	BIT(0)
-+#define STM32MP2_USB3DRCR_OVRCUR_POLARITY			BIT(1)
-+#define STM32MP2_USB3DRCR_VBUSEN_POLARITY			BIT(2)
-+#define STM32MP2_USB3DRCR_USB2ONLYH				BIT(3)
-+#define STM32MP2_USB3DRCR_USB2ONLYD				BIT(4)
-+
- struct dwc3_generic {
- 	struct device		*dev;
- 	struct dwc3		dwc;
-@@ -86,6 +93,39 @@ static int dwc3_spacemit_k1_init(struct dwc3_generic *dwc3g)
- 	return 0;
- }
- 
-+static int dwc3_stm32mp25_init(struct dwc3_generic *dwc3g)
-+{
-+	struct device *dev = dwc3g->dev;
-+	bool ovrcur_polarity_low = device_property_read_bool(dev, "over-current-active-low");
-+	bool prt_pwr_ctrl = device_property_read_bool(dev, "st,enable-port-power-control");
-+	bool vbusen_polarity_low = device_property_read_bool(dev, "st,vbusen-active-low");
-+	bool usb2only_conf = false;
-+	struct regmap *regmap;
-+	u32 drcr;
-+
-+	if (device_property_match_string(dev, "phy-names", "usb3-phy") < 0)
-+		usb2only_conf = true;
-+
-+	regmap = syscon_regmap_lookup_by_phandle_args(dev->of_node, "st,syscfg", 1, &drcr);
-+	if (IS_ERR(regmap))
-+		return dev_err_probe(dev, PTR_ERR(regmap), "No st,syscfg phandle specified\n");
-+
-+	return regmap_update_bits(regmap, drcr,
-+				  STM32MP2_USB3DRCR_HOST_PORT_POWER_CONTROL_PRESENT |
-+				  STM32MP2_USB3DRCR_OVRCUR_POLARITY |
-+				  STM32MP2_USB3DRCR_VBUSEN_POLARITY |
-+				  STM32MP2_USB3DRCR_USB2ONLYD |
-+				  STM32MP2_USB3DRCR_USB2ONLYH,
-+				  FIELD_PREP(STM32MP2_USB3DRCR_HOST_PORT_POWER_CONTROL_PRESENT,
-+					     prt_pwr_ctrl) |
-+				  FIELD_PREP(STM32MP2_USB3DRCR_OVRCUR_POLARITY,
-+					     ovrcur_polarity_low) |
-+				  FIELD_PREP(STM32MP2_USB3DRCR_VBUSEN_POLARITY,
-+					     vbusen_polarity_low) |
-+				  FIELD_PREP(STM32MP2_USB3DRCR_USB2ONLYD, usb2only_conf) |
-+				  FIELD_PREP(STM32MP2_USB3DRCR_USB2ONLYH, usb2only_conf));
-+}
-+
- static int dwc3_generic_probe(struct platform_device *pdev)
- {
- 	const struct dwc3_generic_config *plat_config;
-@@ -232,6 +272,11 @@ static const struct dwc3_generic_config eic7700_dwc3 =  {
- 	.properties = DWC3_DEFAULT_PROPERTIES,
- };
- 
-+static const struct dwc3_generic_config stm32mp25_dwc3 =  {
-+	.init = dwc3_stm32mp25_init,
-+	.properties = DWC3_DEFAULT_PROPERTIES,
-+};
-+
- static const struct of_device_id dwc3_generic_of_match[] = {
- 	{ .compatible = "altr,agilex5-dwc3", },
- 	{ .compatible = "spacemit,k1-dwc3", &spacemit_k1_dwc3},
-@@ -240,6 +285,7 @@ static const struct of_device_id dwc3_generic_of_match[] = {
- 	{ .compatible = "eswin,eic7700-dwc3", &eic7700_dwc3},
- 	{ .compatible = "samsung,exynos8855-dwc3", },
- 	{ .compatible = "starfive,jhb100-dwc3", },
-+	{ .compatible = "st,stm32mp25-dwc3", &stm32mp25_dwc3 },
- 	{ /* sentinel */ }
- };
- MODULE_DEVICE_TABLE(of, dwc3_generic_of_match);
+On 12/11/26 1:30 PM, Randy Dunlap wrote:
+> 
+> 
+> On 12/11/26 8:13 AM, Christoph Hellwig wrote:
+>> I have no idea what this even means.  Adding the kbuild list and the
+>> xtensa maintainers to see if someone understand the warning.
+>>
+>> On Mon, Dec 07, 2026 at 05:23:08PM +0100, kernel test robot wrote:
+>>> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+>>> head:   292ac9b693fa0ccb541abb54c60a8507507ce364
+>>> commit: 65a83a613c4630232fb3e382229719df8558f7ae nfs: split up block layout and SCSI layout support
+>>> date:   9 weeks ago
+>>> config: xtensa-randconfig-r2302-20261205 (https://download.01.org/0day-ci/archive/20261207/20261207171941.O8nx8vgR-lkp@intel.com/config)
+>>> compiler: xtensa-linux-gcc (GCC) 15.3.0
+>>> sparse: v0.6.5-rc1-94-g0d159c10
+>>> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207171941.O8nx8vgR-lkp@intel.com/reproduce)
+>>>
+>>> If you fix the issue in a separate patch/commit (i.e. not just a new version of
+>>> the same patch/commit), kindly add following tags
+>>> | Fixes: 65a83a613c46 ("nfs: split up block layout and SCSI layout support")
+>>> | Reported-by: kernel test robot <lkp@intel.com>
+>>> | Closes: https://lore.kernel.org/oe-kbuild-all/20261207171941.O8nx8vgR-lkp@intel.com/
+>>>
+>>> All warnings (new ones prefixed by >>, old ones prefixed by <<):
+>>>
+>>>>> WARNING: modpost: vmlinux: section mismatch in reference: 0x711c (section: .init.literal) -> ikheaders_cleanup (section: .exit.text)
+
+This issue only happens on ARCH=xtensa and does not happen if the "__ro_after_init"
+is removed in kernel/kheaders.c:
+
+static struct bin_attribute kheaders_attr __ro_after_init =
+	__BIN_ATTR_SIMPLE_RO(kheaders.tar.xz, 0444);
+
+I *guess* that it has something to do with xtensa's vmlinux.lds.S and how it
+dynamically creates one.
+
+It would be helpful if the XTENSA maintainers could jump in here with
+some ideas.
+
+
+>>> WARNING: modpost: vmlinux: section mismatch in reference: trace_define_generic_fields+0xf4 (section: .text.unlikely) -> initcall_level_names (section: .init.data)
+
+At the end of the function trace_define_generic_fields(), objdump lists this:
+
+repo/linux/XTNS/../kernel/trace/trace_events.c:211
+}
+ 188:	0c08                	movi.n	a8, 0
+ 18a:	0c0a                	movi.n	a10, 0
+ 18c:	0c0b                	movi.n	a11, 0
+ 18e:	0c0c                	movi.n	a12, 0
+ 190:	0c0d                	movi.n	a13, 0
+ 192:	0c0e                	movi.n	a14, 0
+ 194:	0c0f                	movi.n	a15, 0
+ 196:	1df0                	retw.n
+ 198:	00000000          	
+			198: R_XTENSA_32	.init.data
+
+It looks to me like having a 0 value after the return is marked as
+data and it points to .init.data offset 0 = initcall_level_names.
+
+I don't know what to do about this.
+AFAIK this section mismatch only shows up on ARCH=xtensa.
+
+>>> WARNING: modpost: vmlinux: section mismatch in reference: nfs4blocklayout_init+0x3c (section: .init.text) -> pnfs_unregister_blocklayout (section: .exit.text)
+> 
+> I can reproduce these section mismatch warnings.
+> 
+> I'm looking into the first (weird) one.
+> The second one (concerning trace) has been around for a long time.
+> 
+> For the third one:
+> pnfs_unregister_blocklayout() should not be marked __exit.
+> 
+> 
+> Also, the stubs for
+> static int __init pnfs_register_blocklayout(void)
+> {
+> 	return 0;
+> }
+> 
+> static void pnfs_unregister_blocklayout(void)
+> {}
+> static int __init pnfs_register_scsilayout(void)
+> {
+> 	return 0;
+> }
+> 
+> static void __exit pnfs_unregister_scsilayout(void)
+> {}
+> 
+> could be static inline functions... optional.
+> 
+> 
+
+I see some other section issues on ARCH=xtensa on some builds
+(using gcc 16.2.0-nolibc from kernel.org crosstools). E.g.:
+
+`.exit.text' referenced in section `.init.literal' of fs/nfs/blocklayout/blocklayout.o: defined in discarded section `.exit.text' of fs/nfs/blocklayout/blocklayout.o
+`.exit.text' referenced in section `.init.text' of fs/nfs/blocklayout/blocklayout.o: defined in discarded section `.exit.text' of fs/nfs/blocklayout/blocklayout.o
+`.exit.text' referenced in section `__jump_table' of fs/ceph/super.o: defined in discarded section `.exit.text' of fs/ceph/super.o
+`.exit.text' referenced in section `__jump_table' of fs/ceph/super.o: defined in discarded section `.exit.text' of fs/ceph/super.o
+`.exit.text' referenced in section `__jump_table' of drivers/target/target_core_configfs.o: defined in discarded section `.exit.text' of drivers/target/target_core_configfs.o
+`.exit.text' referenced in section `__jump_table' of drivers/target/target_core_configfs.o: defined in discarded section `.exit.text' of drivers/target/target_core_configfs.o
+arch/xtensa/kernel/entry.o: in function `fast_syscall_spill_registers':
+/work/lnx/repo/linux-next/XTNS/../arch/xtensa/kernel/entry.S:1436:(.exception.text+0x233): dangerous relocation: windowed longcall crosses 1GB boundary; return may fail: make_task_dead
+`.exit.text' referenced in section `__jump_table' of drivers/net/can/dummy_can.o: defined in discarded section `.exit.text' of drivers/net/can/dummy_can.o
+`.exit.text' referenced in section `__jump_table' of drivers/net/can/dummy_can.o: defined in discarded section `.exit.text' of drivers/net/can/dummy_can.o
+`.exit.text' referenced in section `__jump_table' of net/ceph/ceph_common.o: defined in discarded section `.exit.text' of net/ceph/ceph_common.o
+`.exit.text' referenced in section `__jump_table' of net/ceph/ceph_common.o: defined in discarded section `.exit.text' of net/ceph/ceph_common.o
+
+
 -- 
-2.53.0
+~Randy
 
