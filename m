@@ -1,98 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797070214;
-	b=ltBSbNLgExx6tzJZGSlMiPGbxJdwe0AhsJwprcpP26QVn/DyMUfprV/HsxfM9aHXYdXk
-	 WXsTk+jz3VbhxJHn1R/edrgB8X8dINrnhdsRK2+TPXIT+PlyQF3n2mfnbiaPySFPcl8O8
-	 KGhuiymgfCy+o1D0OxtxAnODIad06TFdyPktywFYTh5zifaD2/NYw8Mesytk8jhLzXXJj
-	 LPzuufikhHFR3AKGMY6+7vgav9h2lTtOIxC61hgFQkT7K4ZAEEHZbYV1YaT7hW4GuSPkG
-	 aKapcrLNinkpdu8F0TG95dzTK1IulBTC0zulhcyqvoaBqrlFqEcQCa423FdfWhW30rQ==
+	t=1797070262;
+	b=nFcxQzwhl7EebPsxbdyrxvKgXRqZKlR/5KV4KK/qSjgiYVLNE9AMqJCBIrIdOc6dK9F8
+	 CWvoqS1YxjYO63yF+a4Fpf065cFzmHbJZUqAIhzwPN26DCZ8EKsj33yhTsGu9Bviq0huF
+	 GpDIvmorwBzaEUR0bZ32OLGfT6n3aXqmfwM/TRf33c0Yxh1kcAiMqqfFr6hGJCYjvqUwS
+	 0EFOoHTZKRHIyA+0RiuPom+hcKVEv6dlZqBZF7gX+16gPKueszrau8+kHNBq6NhOw8SRQ
+	 BQjtdAvB3U0N0fPgegO8+7M801zKG/8lqdllEM5uX/had2m9k5g2wYbNl5y2TqW2HPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797070214;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=KFYTc5auffWtnTTUCJe0CWQ4TxnMg3qcNmsXNH40Rt0=;
-	b=r/7IF+Tnj0fhh/8L4y0AXYmzZt85BeWH0R7GUW6yUAEa95IJG0FtpBX03iPOTQO9cF3G
-	 fKxZ3Ul6THMJ5YmJ78d9SpNmNlnLozn6vsFgIgPfsINAtrpBhGJ60hQAcnFwnslP2h0W4
-	 5wS23mvXoruXbrRgBgBwOLobcFGMkLwMwa+LQZp8v37xE/lA7R1hg74hxJJqao32afkZ+
-	 rjLZ0oSuhKCGlq2MIcnW8gMY+1mxz1G2yvQsOUe/Q4PiJ+nB3w4TUOSrYFYkEhnogYUvg
-	 yxQFYtNVJaQgodAt4vTLZLMdIVNgEh3IGho4Wo0jf6CswC9TFUwxJyrwmBNhRlwIiFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797070262;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=h+CBCkTfV7c+fIDISNupmDUJytUXkbtNvDlrKmWfsgw=;
+	b=ZFucHmS2Hwuxy8cstApn6wu0BS0K1yRa00GFiWhGBUT4MJykjhGVAeyJ3WuVXMw7t7eN
+	 pE6TvarUEeOP2uJJa+OMsKW3K53vPj2JgGmh6AH88WSbpLQbzeGsFyDQcYVX7nnrobP+T
+	 5DoanqDvCWKoaoE3/u4Sz7tb4xkxSTAc/pjK4b9gR/AuHY+hZkCcsQ33u9A9dG277qyol
+	 SOPGUm14GbL+3cGUVQdJV4aAYXgxzyGIe7YoFs0peGwK4mpOlAvNYkYDYPLm3+DcODp+P
+	 ZEX3wsoNTafJpS2xdCK+Sx+FSZtAIen+ABcqknYFrNe0vQ+JF/Q7KHGRTsjy5/cMLng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Of8NXUkh;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SOvjLrhB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E65E2606A329
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 10:10:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E65E2606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06749606A32F;
+	Sat, 12 Dec 2026 10:11:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Of8NXUkh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797070214;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=KFYTc5auffWtnTTUCJe0CWQ4TxnMg3qcNmsXNH40Rt0=;
-	b=Of8NXUkhlSubPCK5dcj9sTTjT4ofQr5l5YkQ9z4p1O6apx8a6Qj/0ovp5w7mKZJogfDmDS
-	5YcSKCwBka3gE2ZWo+Z43Q+YDWgYa7oJxAvvpVRBgdHS+11Tw/7tXuc060YO3npEYTvRdq
-	VQSpTQ5747qeAyG2HHFEDLs1PFVpW4U=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-595-iHsN6tDkN1ab7B0oIhDG0w-1; Sat,
- 12 Dec 2026 10:10:08 +0000
-X-MC-Unique: iHsN6tDkN1ab7B0oIhDG0w-1
-X-Mimecast-MFC-AGG-ID: iHsN6tDkN1ab7B0oIhDG0w_1797070205
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A4F2B1956089;
-	Sat, 12 Dec 2026 10:10:04 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 8BAAC30002D1;
-	Sat, 12 Dec 2026 10:09:57 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: David Woodhouse <dwmw2@infradead.org>
-Cc: kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	xen-devel@lists.xenproject.org,
-	x86@kernel.org,
-	Sean Christopherson <seanjc@google.com>,
-	Paul Durrant <paul@xen.org>,
-	Vitaly Kuznetsov <vkuznets@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Juergen Gross <jgross@suse.com>,
-	Boris Ostrovsky <boris.ostrovsky@oracle.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Sascha Bischoff <Sascha.Bischoff@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Jack Allister <jalliste@amazon.com>,
-	Dongli Zhang <dongli.zhang@oracle.com>,
-	joe.jin@oracle.com,
-	David Woodhouse <dwmw@amazon.co.uk>
-Subject: Re: [PATCH v13 07/26] KVM: x86: Don't latch the Hyper-V TSC page from a superseded snapshot
-Date: Sat, 12 Dec 2026 11:09:55 +0100
-Message-ID: <20261212100956.1370769-1-pbonzini@redhat.com>
-In-Reply-To: <20261111180922.4177927-8-dwmw2@infradead.org>
-References: <20261111180922.4177927-1-dwmw2@infradead.org> <20261111180922.4177927-8-dwmw2@infradead.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SOvjLrhB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D18601F00936;
+	Sat, 12 Dec 2026 10:11:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797070261;
+	bh=h+CBCkTfV7c+fIDISNupmDUJytUXkbtNvDlrKmWfsgw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=SOvjLrhB2wwnGWETMf9wGfKhC7/2TsoN8nK4cEh+ib0gBaETxy2GIvFdQLQiqSYwT
+	 vE87r5QcOzLO8Ri26dEn1pYPOv8MRlopzLGO0lUqT9fS4n3svmoImSsxchPgWSy83E
+	 xFi3vsp1HKmOJVQtWw6wyRCublaKvd8bs0fxGWcajKfXSt5IDP/o4R0tokNXxdnxgo
+	 MjZHBwhvoBiEfe83fZuYKoVNXjFvx2jNgleBpmnJA2widSQ++xwv4G7N0EWEHO0Co8
+	 YjI6iCj6ZYblnutTHsPsKW7tfNfsE/kxjUFxpJ954x+zKIEyIlINu30JxXPc81Zjeq
+	 gDS//z6AGYqqw==
+Subject:
+ Re: [PATCH net-next v7 2/4] r8169: hold MDIO bus lock while loading firmware
+From: netdev-bot+sashiko@kernel.org
+To: javen_xu@realsil.com.cn
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ nb@tipi-net.de, maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, daniel@makrotopia.org, vladimir.oltean@nxp.com
+Date: Sat, 12 Dec 2026 10:11:00 +0000
+Message-ID: <179707026037.3148.5121320282291445197@kernel.org>
+In-Reply-To: <20261208092343.778-3-javen_xu@realsil.com.cn>
+References: <20261208092343.778-3-javen_xu@realsil.com.cn>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,129 +64,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-On Wed, 11 Nov 2026 10:09:03 -0800, David Woodhouse wrote:
-> From: David Woodhouse <dwmw@amazon.co.uk>
->
-> The Hyper-V TSC page is rewritten from kvm_guest_time_update() when its
-> HOST_CHANGED state is set, and latches to HV_TSC_PAGE_SET, which blocks
-> further rewrites. But the state is set before the new pvclock snapshot
-> is published (setting it takes hv_lock, a mutex, so it cannot happen
-> inside the tsc_write_lock section), and nothing validates the snapshot
-> the consumer is holding. Two interleavings latch stale parameters which
-> nothing then rewrites until some unrelated clock event invalidates the
-> page again:
->
->  - A vCPU handling an unrelated KVM_REQ_CLOCK_UPDATE completes its
->    pvclock read, is preempted (or sleeps in kvm_write_guest(), holding
->    hv_lock), a KVM_SET_CLOCK completes meanwhile, and the vCPU then
->    writes the page from the old snapshot and sets HV_TSC_PAGE_SET —
->    consuming the state intended for the new one.
->
->  - The state is consumed legitimately an instant before the publish,
->    writing values which were current at that moment and superseded the
->    next; the CLOCK_UPDATE broadcast which follows the publish finds
->    HV_TSC_PAGE_SET and rewrites nothing.
->
-> For a KVM_SET_CLOCK stepping kvmclock_offset — a live migration
-> restore — the page is left disagreeing with the restored clock by the
-> full step.
->
-> Close the first at the consumer: kvm_hv_setup_tsc_page() revalidates
-> the pvclock seqcount under hv_lock — it must be under the lock, or the
-> consumer could be preempted between a check and the consumption — and
-> requeues the clock update rather than consume the state against a
-> superseded snapshot. Close the second by re-marking the page once the
-> new snapshot is published, with a CLOCK_UPDATE queued on every vCPU
-> behind the re-mark: the broadcast from kvm_end_pvclock_update() can
-> have been entirely consumed by then, and no vCPU in particular is
-> guaranteed to ever run again. The hv_lock mutex which lets a consumer
-> sleep across the whole update is also what serializes its write
-> against the re-mark, so the queued consumer always finds either fresh
-> page contents or the HOST_CHANGED state; guests which never enabled
-> the page skip the broadcast entirely.
->
-> Fixes: cc9cfddb0433 ("KVM: x86: hyper-v: Track Hyper-V TSC page status")
-> Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
-> ---
->  arch/x86/kvm/hyperv.c | 20 ++++++++++++++++++--
->  arch/x86/kvm/hyperv.h | 10 ++++++----
->  arch/x86/kvm/x86.c    | 36 +++++++++++++++++++++++++++++++++++-
->  3 files changed, 59 insertions(+), 7 deletions(-)
->
-> diff --git a/arch/x86/kvm/hyperv.c b/arch/x86/kvm/hyperv.c
-> index 5d2e3617c952..56da410a7f32 100644
-> --- a/arch/x86/kvm/hyperv.c
-> +++ b/arch/x86/kvm/hyperv.c
-> @@ -1182,9 +1182,11 @@ static inline bool tsc_page_update_unsafe(struct kvm_hv *hv)
->  		hv->hv_tsc_emulation_control;
->  }
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
+
+Low priority / nit picks for your consideration:
+
+- [Low] This patch fixes a race that already exists in the tree and that
+  an unprivileged user can trigger, but it is not marked as a fix: there…
+- [Low] The commit message justifies the lock only by saying
+  'rtl_fw_write_firmware() accesses PHY registers directly'.
+
+--
+
+r8169: hold MDIO bus lock while loading firmware
+
+This commit takes the MDIO bus lock around rtl_fw_write_firmware() in
+r8169_apply_firmware(), so other phylib users (hwmon) cannot interleave
+their accesses with the firmware sequence. The lock is released only after
+tp->ocp_base has been restored to OCP_STD_PHY_BASE.
+
+> diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
+> index 1da64c6e39e26..1dc98e9d85d33 100644
+> --- a/drivers/net/ethernet/realtek/r8169_main.c
+> +++ b/drivers/net/ethernet/realtek/r8169_main.c
+> @@ -2686,9 +2686,14 @@ void r8169_apply_firmware(struct rtl8169_private *tp)
 >  
-> -void kvm_hv_setup_tsc_page(struct kvm *kvm,
-> -			   struct pvclock_vcpu_time_info *hv_clock)
-> +void kvm_hv_setup_tsc_page(struct kvm_vcpu *v,
-> +			   struct pvclock_vcpu_time_info *hv_clock,
-> +			   unsigned int seq)
->  {
-> +	struct kvm *kvm = v->kvm;
->  	struct kvm_hv *hv = to_kvm_hv(kvm);
->  	u32 tsc_seq;
->  	u64 gfn;
-> @@ -1202,6 +1204,20 @@ void kvm_hv_setup_tsc_page(struct kvm *kvm,
->  	if (!(hv->hv_tsc_page & HV_X64_MSR_TSC_REFERENCE_ENABLE))
->  		return;
->  
-> +	/*
-> +	 * @hv_clock derives from the pvclock snapshot current at @seq.
-> +	 * Consuming the HOST_CHANGED state against a superseded snapshot
-> +	 * would latch stale parameters as HV_TSC_PAGE_SET, which nothing
-> +	 * then rewrites; the check must be made here, under hv_lock, or
-> +	 * this vCPU could be preempted between a check and the
-> +	 * consumption while an update completes. Leave the state alone
-> +	 * and requeue; the retry reads the new snapshot.
+>  	/* TODO: release firmware if rtl_fw_write_firmware signals failure. */
+>  	if (tp->rtl_fw) {
+> +		/* Keep phylib users (hwmon) off the bus meanwhile. */
 
-	 * @hv_clock derives from the pvclock snapshot current at @seq.
-	 * If the snapshot is stale, the HOST_CHANGED state would become
-	 * HV_TSC_PAGE_SET but no one would trigger another update.
-	 * Check it here under hv_lock, so that hv_tsc_page_status
-	 * is stable.
+[Severity: Low]
 
->  }
->  
-> +/*
-> + * Re-mark the Hyper-V TSC page once a new pvclock snapshot is published:
-> + * the mark made before the update may have been legitimately consumed an
-> + * instant before the publish, writing values the publish then superseded.
-> + * The consumer must be queued after the re-mark: the CLOCK_UPDATE
-> + * broadcast from kvm_end_pvclock_update() can have been entirely consumed
-> + * by the time the re-mark lands, since a consumer may sleep in
-> + * kvm_hv_setup_tsc_page() (hv_lock is a mutex) across the whole update —
-> + * the same sleep which serializes it against this re-mark. Queue on
-> + * every vCPU: any one suffices (the page is VM-wide), but none in
-> + * particular is guaranteed to ever run again.
-> + */
-> +static void kvm_hv_remark_tsc_page(struct kvm *kvm)
+This comment names hwmon as the other phylib user. Is this a race that
+already exists in the tree? If so, should the patch carry a Fixes: tag?
 
-Maybe my English is not too good, but "mark" what?  Just make
-kvm_hv_request_tsc_page_update return the state:
+Commit 33700ca45b7d ("net: phy: realtek: add hwmon support for temp sensor
+on RTL822x") registers a world-readable (0444) temp1_input/temp1_max hwmon
+device on the RTL822x PHYs integrated with r8169. Reading it goes through
+this path:
 
-	guard(mutex)(&hv->hv_lock);
-	if (hv->hv_tsc_page_status == HV_TSC_PAGE_SET &&
-	    !tsc_page_update_unsafe(hv))
-		hv->hv_tsc_page_status = HV_TSC_PAGE_HOST_CHANGED;
+rtl822x_hwmon_read()
+  phy_read_mmd(phydev, MDIO_MMD_VEND2, RTL822X_VND2_TSRR)
+    r8169_mdio_read_reg_c45()
+      r8168_phy_ocp_read()
 
-	return hv->hv_tsc_page_status == HV_TSC_PAGE_HOST_CHANGED;
+That path uses the shared GPHY_OCP register. Only the MDIO bus lock
+serializes it.
 
-and here you don't need a new function:
+Before this patch, r8169_apply_firmware()->rtl_fw_write_firmware() drove
+the same GPHY_OCP register through rtl_writephy()/rtl_readphy() and
+tp->ocp_base without taking that lock. rtl8125b_hw_phy_config(),
+rtl8125d_hw_phy_config(), rtl8126a_hw_phy_config(),
+rtl8127a_1_hw_phy_config() and others reach it through rtl8169_init_phy()
+on ifup, resume and reset.
 
-> +	/* As in kvm_update_masterclock(): re-mark after publishing. */
-> +	kvm_hv_remark_tsc_page(kvm);
+An unprivileged sysfs temperature read during firmware loading could then
+interleave OCP transactions with the PHY patch sequence. That could
+corrupt the PHY firmware patch or return a bogus temperature reading.
 
-	if (kvm_hv_request_tsc_page_update(kvm))
-		kvm_make_all_cpus_request(kvm, KVM_REQ_CLOCK_UPDATE);
+This patch sits in the middle of a net-next PTP series. Would it make
+sense to add "Fixes: 33700ca45b7d" and route the patch to net separately?
+That way stable kernels that carry 33700ca45b7d would get the fix.
 
-Paolo
+> +		if (tp->phydev)
+> +			phy_lock_mdio_bus(tp->phydev);
+>  		rtl_fw_write_firmware(tp, tp->rtl_fw);
+>  		/* At least one firmware doesn't reset tp->ocp_base. */
+>  		tp->ocp_base = OCP_STD_PHY_BASE;
+> +		if (tp->phydev)
+> +			phy_unlock_mdio_bus(tp->phydev);
 
+[Severity: Low]
+
+This isn't a bug, but is the commit message complete? It says:
+
+  rtl_fw_write_firmware() accesses PHY registers directly, bypassing
+  phylib.
+
+rtl_hw_start_8117() also calls r8169_apply_firmware():
+
+drivers/net/ethernet/realtek/r8169_main.c:rtl_hw_start_8117() {
+    ...
+	/* firmware is for MAC only */
+	r8169_apply_firmware(tp);
+}
+
+On that path the firmware goes through mac_mcu_write()/mac_mcu_read() and
+does not touch PHY registers. The PHY MDIO bus lock is still taken
+whenever tp->phydev is set.
+
+On that path, the lock seems to be protecting the shared tp->ocp_base.
+mac_mcu_write() rewrites it:
+
+drivers/net/ethernet/realtek/r8169_main.c:mac_mcu_write() {
+	if (reg == 0x1f) {
+		tp->ocp_base = value << 4;
+		return;
+	}
+    ...
+}
+
+The phylib c22 accessors r8168g_mdio_read()/r8168g_mdio_write() use it
+for every PHY access:
+
+	return r8168_phy_ocp_read(tp, tp->ocp_base + reg * 2);
+
+The "Restore tp->ocp_base before releasing the bus lock" reason appears
+only in the v4 changelog below the "---" line, so it won't be kept in git
+history.
+
+Could the commit message mention the shared tp->ocp_base state? It could
+also say that the lock now covers the RTL8117 MAC hw_start path, not only
+PHY configuration.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208092343.778-1-javen_xu%40realsil.com.cn
