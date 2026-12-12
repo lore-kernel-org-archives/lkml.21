@@ -1,94 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797036224;
-	b=McL2ZPAV7udn0iXROBRA1VeVyB8KHzXJe/FQe0ZbcV0tyhsGNuyW0z8yY7TdWgBH/I+Y
-	 EgRQJuW96xvSS5vG5FHQKOQNI/9s70RQ2+ltyNNKibAaez/UjEk8C/nZsTtUkzmWN8xUy
-	 mjjlWvbofIpKKJe3LQOI/s6o/3tlKeRHqs7vIM9UMv8mV/zSWnOlA1paLT7wws+8kewjm
-	 NqB+ckMDkH8E867pmEOjr41tZuoIFdAeP9wB6pKlkSgaSdIsizgDBOQG5nDm4jeR+Fz4o
-	 wOIcexeQq76WkIjwVcYv5d3LbqxRzQwemJcZ2iiqgq+0PfhOvkUIvEFnb7vsN2xoqFQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797036224;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797036267;
+	b=mrpJmUSneijtlKhSQaPDYkhO6t6h9Xi5ynbS+RfVTegct0Iv7ghLnq+hOFEmLia2bCos
+	 wu0uK8S2fXwzOW+TAkuUl77uA4GncE3dwYX+fmaMl+aIwFQkha7j9LzdL9kSTJ8OcRA2/
+	 n0UAOpMQXMiIoHsu+fONYGSmNLjI1rovMCjxv4cTxzhMVBCQPx4d2nCRS3/Q+A959KKjR
+	 g8g7qPZTnpsNRFPS5OkS2BIUOkyvdffRgCngA8LUo02kRUp6wHgZFFZ/2V/wQN2lp5fE5
+	 yXbeE/uJ78NCmf0J9rigIEw0/y8XYN6bXe2ogrBxKHJZ6kukHaFfzrTfdxHpRqvoE5Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797036267;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=WhGI8Ji9tMJkXgXD7sFotGUdal66OJbP9NAVQ99pyh4=;
-	b=z1y81ylmKIMu2kJuv6uM06/KvTaLkwDGYaQCqkfVCzDDphc8He+YH22VqxLfTU8KRgvB
-	 vD/xHoD+QAFRSe1ph7z1w5qd5KK39XGglR6rPwXob6Y7icAmvLrh2bv4CFEG2zmCCsRYW
-	 mT8y5oWvtv0yzcF8SoT4ciV84lpPnImR5SEE52VIwEOtO/Ozf88dxY9QHwTixClTpH//w
-	 EdQ4l0YETc6Pu3qXwagpUzZS6PrxtfNmtmH95bY+vrzdvDat9EQYImFcOaDhNCiwJzEDo
-	 xtwFSvHObfTV4iy2dSOlJkkRgpApUpSJanRKeTptjq3mSQavIKpmonlyo+ucuoLofMw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mUj6mNYN;
-	arc=none smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ggRggF9NL/IpuZvMQQyuWB6GD6O1TSS6utObhC/qj2M=;
+	b=KdpuB2T6j1XFuB80ubxEkBtodYAq2WSyzwIng9+hOrQz6yHNjNQKAHRYCXQB/L2BvLO6
+	 R+qBApzneb2hXhKwEpOR7jdIQtyRK/IWQTyVAr8Y94ntSXuHI917GPwcad8/nH4RTDZSF
+	 gg/geTkxOf7/d9aaz/XmxvqO79CqUXrLdsU5zFV4s26ZcB4GYtj2BpDAyf+IKMewAGB9o
+	 3Gt6ZXFcn9gCV6JkzGsLJvwU6L8IVPoPuWPam3bPsHdKAR7/7d3sHTWHRyF7esaSmsSYc
+	 TPpC2DG3mOk6cUFj9DqxC59mxmRIspMRHKjUrq6UwR+BV6tAZCQyrHf2yYAOopfX03g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YmiaXcL6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ECAB606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 00:43:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1ECAB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AAC1606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 00:44:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AAC1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mUj6mNYN
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b4c2da74c0so11741277b3.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:43:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YmiaXcL6
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cdac6d19ddaso705660a12.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:44:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797036266; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mM6TycHsuAoG8reHcLESVOdi7Kl7o9N5xeHIZBXLSsflwnTnrUrDMujg3Mpw3WK2vd
+         cwW8gWE6j/8BWU0cvFXbuTGmWcdc9sgop12OlCfS/NywZjkpuAdgoXFwSosQTBbib+wt
+         mQbbb+w0UHPtJ1CzBQ1m0HmFr9z9gLU0jLcdaZPx00KXSFoYnS5f/v0uGj5h78TMw80S
+         nHdJ7du7vW3LM5GekZBw0qjOl90D3GCxoJTkQZtYb56qRqDhLdXzE7pM2kZ/GDwdTfik
+         7o75PohxDDuM35eqNtE+Deoz+5ze7Y2U+J7zBlkU1sNsABp+sBzjCPJism5H4rvvNyMP
+         l2WA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ggRggF9NL/IpuZvMQQyuWB6GD6O1TSS6utObhC/qj2M=;
+        fh=nPz/QAAMti4g/g5CJh7UKam0CaZ5WBSDxJSMrH6NuRQ=;
+        b=b9uFMV2eo0U8mGpfui0sM7Beki9Pqr4dUZuwS2RdQOX5tn8aOuelNaMOVwOPBIunj3
+         5CnR/e4P37asJDlzKYns5xjExTzyD25/VIjfCJNoT4iZHmANQ1RmERvcowUbnViMk1yO
+         /Yxbx2CgIuekRcscRV1adtd2Wehmt9jEj9rFk1TT/dfOQkN0ZfzGxt7LSLW2Wry7lJHE
+         QUzfe2dKX/+dLnXVvUUT7cm2lPAfv+6V3jYMVD2kpudSk99QShFgR+bkQXut1H7ZCeTX
+         sMbdf90z/rSK/89A4gsR41o/Y/uWzk8rd3X6dpwoky2yEXetNUlaPqbnTrD5WdvnCjO0
+         IDkw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1797036223; x=1797641023; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WhGI8Ji9tMJkXgXD7sFotGUdal66OJbP9NAVQ99pyh4=;
-        b=mUj6mNYNA/UPgERsAVs7ZLLoshWaYL4IxaUvYhsfGHmnqNRTLfjYrGuyKTnV7an/xw
-         LP1Bc39kRiF8H4QDJN1gs4k1ss2mxM3LV+Ps4SIeOf7mTei51nkM7BJol53zM3Qjbtc7
-         u8BMIxm0hoo+HuuNaVYeSJi7J7preG3F9ZWju66nUODSJDvBuNdDNwp3lu8Fi/ZueKfV
-         gYwQYv9H84P/YmAYTqwTsdMq+SD6yJaGYDg9fcDQ+acNOJafDwChgFJ6b0BgsOXCL3qB
-         GRhDxxQdmuLqmQJW586FzNovt4eGiNisRTLZNhsfk44We7ngaCYgpNdT4dKZ3t1fdftE
-         Ehog==
+        d=gmail.com; s=20260707; t=1797036266; x=1797641066; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ggRggF9NL/IpuZvMQQyuWB6GD6O1TSS6utObhC/qj2M=;
+        b=YmiaXcL63yAUF/Vio4/UUNiDFERg2TM9wZKRriJ7RctMgaatxDE5PCvA388HLT+a7s
+         bVmHX7QKvwoK+Gv2oDItHHTbC2V7gmHYD9jliMNJr4n/mqrB1q3Snk8V+G119ykfxBRT
+         yhJcZ3qv6xNlfQW/RNNvqvICRQEXdpCFwYJCGd5820GcNY1kBndzwddAG5Dww7PCyBdc
+         70Ic22x63dotCNrrsY1WlDCwmMXHle2Fidw4eI3OUF9D7tM0JrcKWdq3Yy6hrAVTRSAI
+         dLdUhNWg8HDfzn6O/+u0IG3Lp0+u2Tta0xGqXTBFrQjtanDWUVww2pfT2ZfizoEC2aGD
+         K6jw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797036223; x=1797641023;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WhGI8Ji9tMJkXgXD7sFotGUdal66OJbP9NAVQ99pyh4=;
-        b=HYfMp6eeZMTb1mReWSzp8GNedNVx4puXPEruemHaDZuixkoNv84wf55dOTmVeASjxs
-         V4VgIm/1juWYkw7k05eNcMgbPEtUwS6FTvLUDDIsR+LntJ09b7bO/+EAHy4EBT8t8wMc
-         o2p0vhZ6FPliMqiN9gd9nPNFXJZoPikjLj9W4IKxdeCmECHkJAjjDAEUX0BHk4715cQ5
-         gQS9IxF/LDsMlpGH/KvLpKuC3CgCvpne4WA2L6lEfN9GhXqEWFOSj+vySTp3ru2SdPxN
-         RmxpoOIHyZbcWD5ooNefAKkJMGC4cZXRlAx/Sbobi0cauLR/2PauW2wwJ2/JpfT5YX2c
-         TlXQ==
-X-Forwarded-Encrypted: i=1; AL+hErGKuOGtowDPo0w262zss8226S+GWoiCOm0FGjJv+z0Vuc+Cp72WWz8uos4YUDVs8nliL5DNGnZppjTfplA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF6kqUVeaDbVKNfXaorRi2HjPw4oAGYWkhuWW8eFIR57ATNAlX4
-	oBC2UbCGd7urZUKp02WuhnB4oPBD6bHQfe5nqiMJIYPhBnFTNb3uLi/bQQd5+jPmBno=
-X-Gm-Gg: AZFdTZdr0uoOPo6uQbsbHfR+z9e2ChDh0XoLn+h8NDOui4Ui7wixNVSwblOcSYCoeRd
-	NoN6YC/UfQJrlMKRKNbUTw06EHHM7dPzX1/PNAxWy4Rfhzc4rRtRQ+IaNzoztO5M+gTLjkNAPsI
-	Y7UBtRe41BnT01nnmq+8ucU8v5h8G7LmbRrTIOgl/2mVTj6jR6HFwwYSnw6KPqZaqii9SEKoH51
-	dh02HaqsSfY4ffr1uxEnNaaV5Pap+q+YKwrEddWlluXMuuhSufuotYw3giKrng2eX/q8w7BqOxL
-	HynW+5Oj9A1l0gmYWLGCpDd8YXhPW9WQ7VypmcwcWomOddOGA4o+heGKReYP7OaPN9J5uetd6C9
-	ENiNq7dWGy/foZq8WqAdpy0UmYY0anZ0YqHKjLQdnCinfdT8eF60u8xiMdUdP2Mir4/WyPrMHg/
-	d5n5Nx+pgPXs8MrPRru5hDlxVQ9Eltl1f1pppOGhb1ycXvt3mdS/t7HY8q3JdUHQBHqDkmmiwEE
-	CSGcz+Pu/XBDsdUmXKY7W73RH36G6/0AUfzENiHzKBTMK1eSFE3SFvFK+fwxRiQ8GwzO2Rjll0z
-	ZJd4B6A5PYEQIFILv7E6fi9BnNAVfYiVpNDjNb+gy6K3OSK1My3l72qegSOT5oR9OFMZFlhLoUS
-	iKGtooQPEgBqJLglLp/HQmkad7Grra742g9uxwg/tYJGUFFie9v+TnhB82BthK0IFmZJg5A==
-X-Received: by 2002:a05:690e:11c4:b0:67d:c1b0:5f53 with SMTP id 956f58d0204a3-6804fe95d70mr2102620d50.22.1797036223167;
-        Fri, 11 Dec 2026 16:43:43 -0800 (PST)
-Received: from system76-laptop.attlocal.net ([2600:1700:6476:1430:1d2d:7088:668:af4e])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-680508248a2sm2044038d50.3.2026.12.11.16.43.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 16:43:42 -0800 (PST)
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: glaubitz@physik.fu-berlin.de,
-	frank.li@vivo.com
-Cc: linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	vdubeyko@coreweave.com,
-	Viacheslav Dubeyko <slava@dubeyko.com>
-Subject: [PATCH] hfsplus: enable cgroup writeback support
-Date: Fri, 11 Dec 2026 16:43:39 -0800
-Message-ID: <20261212004339.2228209-1-slava@dubeyko.com>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1797036266; x=1797641066;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ggRggF9NL/IpuZvMQQyuWB6GD6O1TSS6utObhC/qj2M=;
+        b=oVt/ymAhmAMkppt8DbO/AJV/rjsolm8f5rtR7JhckQ4rEDkwgy38rhcZWDQFgpGcj8
+         3cDhJBkSeUT62QkqYM+pA2xtvdPi6t9V8ehmENoeN1jWcE0VDIPzIGhv9c3tvIYzcdCr
+         XrZ5Zgqd6IKSQuBSGHWmiuqWoK9nSd1gzjk8Bgz+nJCsREMQeZ1guAHmG1s+9gCevf3L
+         Lrje+FhXHrzN2UEmEViKRxeOMX6b+U0hpaHtrUFZiyCEMsvqGXi1EuCzAHc8r5B4/mus
+         gPDxfLcmorGbfDVr6xTb3qQh+5w8obyDVZd0c81VyKCrhZJXdOMw1CWjSJYys0fPhXiI
+         Yl+g==
+X-Forwarded-Encrypted: i=1; AL+hErGKxLp0tIFpwCM3zF1uqwKNM8LS6ymqmEvquLKO0gNMOcVSVxu2u2T3JxOowcFPsWPo3UdsIOSPiYGRUks=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+PPSzPG9YLH4kHtghjhBsGM5FpoDDJJafQmEW+Fx395gCAyH5e
+	erVxV7db0t7G6S7QdF9PJQfhKo8CC+8xMDzvUc/b2sXJXUlTe6j9p0+MabFCmCF+pEPvlgekPsV
+	EI4RfHbD6zPN4KvBYnZQGpCDj8A/okSI=
+X-Gm-Gg: AZFdTZcZ3aHR5remK9GexGOPzyDtyML2Q8/B4GG9LG0Oj6Ujrtn9y24yDaSCPqsTrqb
+	9cutQv37REF68IsbB9lbO1cqtiDtRKerTjoZJE1jPdMOAssV/2i2Ri7tAZ0gGlw8HI71BwG+IY6
+	0FDpaJaPhC/tJrACoY8ruGvnchqErYEbxZW+lG3DTleRgTRmGgvLGTEPnSX/WSQYLF/9P6ABJa2
+	YzyuLESkIjfO0lMkPuadVGBVeihG3FB5Mrpv241XrupyHW+zcrZzznaa3hPsSw4W5u3PJBDp+Kz
+	sQgwlZHtbmwe/g/MCFbHz6dRrlBhoP/3yBCu1JPym2M8psEKLyZekorsdfqi0IErgC8/yliRkkj
+	7of6tTd636ac5lGrj25qC8fiFwQHwwrjIRTTYhdCAcxsFe1YFJU82uEK03yFAOeQhj6dmEwRgWS
+	ib0Lw4yjoXdoKQ
+X-Received: by 2002:a05:6a20:4305:b0:3e2:7c10:d482 with SMTP id
+ adf61e73a8af0-41f310801a9mr4735323637.16.1797036266435; Fri, 11 Dec 2026
+ 16:44:26 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,49 +105,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261012100816.331033-1-pmazzini@gmail.com> <20261012100816.331033-8-pmazzini@gmail.com>
+ <axyQiPfPj8tBwPPU@zenone.zhora.eu>
+In-Reply-To: <axyQiPfPj8tBwPPU@zenone.zhora.eu>
+From: Pablo Mazzini <pmazzini@gmail.com>
+Date: Sat, 12 Dec 2026 00:44:18 +0000
+X-Gm-Features: Aa3M54pqWbgDnRp0lGnRzDfCc6Pu5PtUmqomHV0xkrRmUtSH0l5bKNlRmlAmcu4
+Message-ID: <CAAxh=jt-0NguWrP66Vm_Xxk9fR9COp7x-e8U+JsKfyEt+vVQBA@mail.gmail.com>
+Subject: Re: [PATCH v4 07/11] dt-bindings: i2c: mv64xxx: add Allwinner B288
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: Conor Dooley <conor+dt@kernel.org>, Gregory CLEMENT <gregory.clement@bootlin.com>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+	Andre Przywara <andre.przywara@arm.com>, devicetree@vger.kernel.org, 
+	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-hfsplus writes file data back with mpage_writepages(), which already
-associates every writeback bio with the cgroup that owns the inode
-(wbc_init_bio()) and charges the written pages to it
-(wbc_account_cgroup_owner()). Its fallback through
-__block_write_full_folio() does the same. But the superblock doesn't
-set SB_I_CGROUPWB, so cgroup writeback is disabled for HFS+. All
-writeback started by the flusher or by fsync() from another cgroup is
-charged to the root cgroup, not to the cgroup that dirtied the pages.
+Hi Andi,
 
-xfstests generic/563 shows it. When a file is written in one cgroup and
-fsync() is called from another, the first cgroup is charged nothing:
+On Sat, Dec 12, 2026 at 01:09:05AM +0100, Andi Shyti wrote:
+> pushed to i2c/i2c.
 
-  write -> read/write
-  read is in range
-  write has value of 0
-  write is NOT in range 15938355.2 .. 17616076.8
+Thanks!
 
-Set SB_I_CGROUPWB, as ext2 does for the same writeback path.
+> What's happening with the rest of the patches?
 
-Signed-off-by: Viacheslav Dubeyko <slava@dubeyko.com>
-cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-cc: Yangtao Li <frank.li@vivo.com>
-cc: linux-fsdevel@vger.kernel.org
----
- fs/hfsplus/super.c | 1 +
- 1 file changed, 1 insertion(+)
+The pin controller needed a pinctrl fix, which Linus applied this week:
 
-diff --git a/fs/hfsplus/super.c b/fs/hfsplus/super.c
-index 71ca14cef3c4..6b23c8285dfc 100644
---- a/fs/hfsplus/super.c
-+++ b/fs/hfsplus/super.c
-@@ -709,6 +709,7 @@ static int hfsplus_fill_super(struct super_block *sb, struct fs_context *fc)
- 	if (!sbi->rsrc_clump_blocks)
- 		sbi->rsrc_clump_blocks = 1;
- 
-+	sb->s_iflags |= SB_I_CGROUPWB;
- 	sb->s_time_gran = NSEC_PER_SEC;
- 	sb->s_time_min = HFS_MIN_TIMESTAMP_SECS;
- 	/*
+https://lore.kernel.org/all/20261210182619.377618-1-pmazzini@gmail.com/
 
-base-commit: 6ff40fdfc7e4ccc6ba7f64d76591ca2c288e49d8
--- 
-2.53.0
+I'll send v6 with the rest after 7.5-rc1.
 
+Pablo
+
+On Sat, Dec 12, 2026 at 12:09=E2=80=AFAM Andi Shyti <andi.shyti@kernel.org>=
+ wrote:
+>
+> Hi Pablo,
+>
+> On Mon, Oct 12, 2026 at 11:08:12AM +0100, Pablo Mazzini wrote:
+> > The B288 controller follows the existing Allwinner variant.
+> >
+> > Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
+> > Acked-by: Andi Shyti <andi.shyti@kernel.org>
+> > Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+>
+> pushed to i2c/i2c.
+>
+> What's happening with the rest of the patches?
+>
+> Andi
