@@ -1,72 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=139.150.92.27
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797049653;
-	b=AxlKrXX8BZqr7ZVpzyfvbaG8WaHzx1JZ437FPyFcFYn88sA4sQ6MHpYJPyn5GUUiRDzb
-	 N/8NPC+bmDpBNjs7NYefyb3jXqagDkumhHqIEJ+CyPeZqiclOPDHEW2xB/Zx3fUSoBtTL
-	 tgtpJxT/h3E6kyXcJR1SagqZnXlRpT3ALnRo2rpPY8vM/1P/NHG1z6lWBoJ+yjwUjTLEo
-	 5hpMV8D24rZE4uErFcrpUHJ32hbnCJFZLHXkQ/XwxHlnWNaNr7b8W3zBa9HTse3xUvdZB
-	 /J49XmP2kCtHeW0hQ4O+brhladzx1tJMbKdBnmB/ugaqVbL1MppRjToSHnn9spzM7ZA==
+	t=1797049710;
+	b=IFeMpfLUVNj/PMMHZRXOrWeWqSHvPcUYO32yjmKuTbpGB1WoHWZZZYU4JqQnftsogpe2
+	 +l5A9+F2mNQJjNCSetc6SgPrj/FE7JVu/uupfuUMWUgX6nMkroMwJt6pRBEVi8Ob9s7TB
+	 eMY0mqnFALS9D4umADWvjPwo26uqBcRSZdKFwvAGDdwgr35Zwsg94z3wYPUE2+XPZ+6W7
+	 hzY5qECmithZ/JfPHZ+gw0Ta3+HUKf5tm8IKpAKnQflEZCrVLOg4yR+lJXofmdIVZA9rV
+	 paIItcLhIht7nlJsDmyWuKsR9+zPfR0dy1NiaohovH0jbMgQxhaGz1FjpvaYUBJqadw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797049653;
-	h=DMARC-Filter:Received:Received:Received:X-Authinfo:
-	 X-Hiworks-Remote-IP:X-Hiworks-User:X-MailFrom-INFO:Received:From:To:
-	 Cc:Subject:In-Reply-To:References:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sNYJ+nx74diYSMmfsFdSgFQsnL8Q15G/8nwv7NTPD9A=;
-	b=H5/DP41+Z8MhLjrL/R5WqatvxWt6Wl+DLw6CdmsfjO78NJUcs5k95DeSKquUlE5NUTZN
-	 1tRHAJq1/ETxEEpr3nkl8uKltMkIQoMT2TCkTseMUUr8DV0KlwPEhJ6J+K8jc3aMTcRJM
-	 lsdfs0iqQ1ozcAgMJ77Qt6zeO2rZcZzZz2+1PvIU86IrYwlDLl508oAIY+Qhitf55wCiF
-	 HkPX7EIs6tBpgQweSbuAe6d6gc24Oe9Gq257WdwgMG1HmEBOGnyiLciB3MS3K5Htss4rK
-	 7dDDPTpGU6VPgt0z3bSBXe0e6F9YsAMKITmKkR5cE1xBFVUhn7JtBP7PSsJZKyb8JqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797049710;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=yw88j3/IIsg+5raDo2BF3MD5y87Mtjn9J786w7BO7MU=;
+	b=ggoL+JDii/ADbZ+cIEJ2tlxUrKy7QH19OhkV/DNaAUr4SJk+vx/UFv3kTvSLhVtA8lVQ
+	 6O7ZH5Ffo4TT+GC//upJ5/SSYVBptV3uD/JeHyqYrSep4uly0YTFy7kSWkC3SDyY/2XjS
+	 xDcvAWCD4uG9X4ZU1Dti9e21RXAkCf5K0Im4LRPu8bJMvClvDlFGGfK+GjancGkE7v1gn
+	 GbYA7tc3iEDDSNs/+G0pN/51lk/n74+odZ2WEq5hTD34ZwH4X6XSQusHD+6eWpQZhYbOT
+	 I3EWJhI6Js4co2bLkwKYxRttZlNeW5aaPJidN+RkQm3ga3RHV72LkHCJeY50NoRQA7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=nirvanahyj.com;
-	spf=pass smtp.mailfrom=nirvanahyj.com;
-	arc=none smtp.remote-ip=139.150.92.27
-Received: from smtp92-27.hiworks.co.kr (smtp92-27.hiworks.co.kr [139.150.92.27])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=emgUD5r9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB745606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 04:27:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB745606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=nirvanahyj.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nirvanahyj.com
-Received: from hi-smtp-node2 (unknown [172.19.0.2])
-	by smtp92-27.hiworks.co.kr (Postfix) with ESMTPS id 4jmYLz1Kcczh5JgV
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 13:27:23 +0900 (KST)
-Received: from hi-smtp-node2 (unknown [192.168.71.87])
-	by hi-smtp-node2 (Postfix) with ESMTP id 4jmYLz0t65zQLN75
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 13:27:23 +0900 (KST)
-Received: from hi-total-node5 (amphora-3294b420-308a-4b9e-8a1d-bf25580dae1f.openstack.gabia.io)
- 	by hi-smtp-node2 with ESMTP id uuofjb3a47jyhmpo;
- 	Sat, 12 Dec 2026 13:27:23 +0900 (KST)
-X-Authinfo: HIWORKS SMTP authenticated <nirvanah@nirvanahyj.com|114.203.237.180|nirvanah@nirvanahyj.com|261212132722_7945135581>
-X-Hiworks-Remote-IP: 114.203.237.180
-X-Hiworks-User: (SASL_USER) nirvanah@nirvanahyj.com
-X-MailFrom-INFO: <country_code:KR|rbl_level:0>
-Received: from [127.0.1.1] (unknown [114.203.237.180])
-	(Authenticated sender: nirvanah@nirvanahyj.com)
-	by hi-total-node5 (Postfix) with ESMTPSA id 4jmYLx4TlvzSq5kC;
-	Sat, 12 Dec 2026 13:27:21 +0900 (KST)
-From: Young-Jun Hong <nirvanah@nirvanahyj.com>
-To: Steven Price <steven.price@arm.com>
-Cc: Boris Brezillon <boris.brezillon@collabora.com>,
- Rob Herring <robh@kernel.org>,
- =?utf-8?q?Adri=C3=A1n?= Larumbe <adrian.larumbe@collabora.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Alexey Sheplyakov <asheplyakov@basealt.ru>,
- Vadim V. Vlasov <vadim.vlasov@elpitech.ru>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 4/4] drm/panfrost: let jobs opt in to all core groups
-In-Reply-To: <20261106054210.2893230-5-nirvanah@nirvanahyj.com>
-References: <20261106054210.2893230-1-nirvanah@nirvanahyj.com>
- <20261106054210.2893230-5-nirvanah@nirvanahyj.com>
-Date: Sat, 12 Dec 2026 13:27:21 +0900
-Message-ID: <179704964131.4108664.16562513180674067083@nirvanahyj.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D35CA606A31A;
+	Sat, 12 Dec 2026 04:28:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=emgUD5r9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C25B1F01562;
+	Sat, 12 Dec 2026 04:28:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797049710;
+	bh=yw88j3/IIsg+5raDo2BF3MD5y87Mtjn9J786w7BO7MU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=emgUD5r9WrHob/JgEO/q/bZFMXtjaCF3tpRjBP/VAT/FR+so4Z03Thvr2AB/2LS55
+	 LwXFQAJQfbWL30oGdrSdBN4WhBbvDBPZJWPx1O0kFFkU/DeCJbUcMLctT8EEUgfE0x
+	 ZnTgoAUlypoSMA5D6EeE9CzQK8pe7Psp9rZBuYYFpadICIAmFqUuFnDrN6hn1BE76A
+	 xLMCMopK7ntXNjVjjR11Y9E7qQ727WWPRCasLbZ2xNnOftH/G/sGDmSjNzfOIrCGFs
+	 a+JfQnQ6IvWesNbuX00PbU4tEoUbPUow+EiKik0eNSdSOaKYAqlfV9UMqdugvGUNF8
+	 LJFFmJW7oC82Q==
+Date: Fri, 11 Dec 2026 20:28:28 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: Alireza Haghdoost <haghdoost@uber.com>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Ian Rogers <irogers@google.com>, Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>, LKML <linux-kernel@vger.kernel.org>,
+	linux-perf-users@vger.kernel.org
+Subject: Re: [PATCH v2 00/26] perf dso: Per-binary-type DSO data cache for
+ lazy symbols
+Message-ID: <axzNbFXFXMyuWGZW@google.com>
+References: <20261210074926.84472-1-namhyung@kernel.org>
+ <CA+w=M=TsT33pbUUO7_Lm62vdG2id=wVDwMAmDfKBJ0OxyD7sNA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,33 +63,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CA+w=M=TsT33pbUUO7_Lm62vdG2id=wVDwMAmDfKBJ0OxyD7sNA@mail.gmail.com>
 
-Hi Steve,
+On Thu, Dec 10, 2026 at 12:27:38PM -0800, Alireza Haghdoost wrote:
+> Hi Namhyung,
+> 
+> On Wed, Dec 9, 2026 at 11:49 PM Namhyung Kim wrote:
+> > * Addressed mailing list feedback from Ian Rogers and Alireza Haghdoost
+> >   by removing the extra per-DSO lazy lock via consistent lock ordering,
+> >   reading the symtab type once per batch, and freeing cached symtab
+> >   pages after full name loading.
+> 
+> Thanks for the quick turnaround. I re-tested v2 on the same base
+> (114463420e8a) since 24 and 26 changed quite a bit from v1.
+> I also ran the concurrent lazy lookup and the new
+> cache tests 40 times under ASan with no failures or hangs.
+> 
+> Same perf script run as before, 3 rounds each:
+> 
+>                        base           v2
+>   eager time           2.18-3.43 s    2.17 s
+>   eager max RSS        332 MiB        332 MiB
+>   lazy time            1.91-2.08 s    1.91-1.97 s
+>   lazy max RSS         182 MiB        182 MiB
+>   lazy openat          1,223          52
+>   lazy pread64         891,775        891,182
+> 
+> Output is identical to base, and the numbers match v1.
+> 
+> So the Tested-by you carried over still holds for v2:
+> 
+> Tested-by: Alireza Haghdoost <haghdoost@uber.com>
 
-After reviewing the test results and the remaining userspace
-requirements, I've decided to withdraw patch 4/4.
-On the Mali-T628 MP6, enabling both core groups improved throughput from
-25.68 to 37.56 GFLOPS (1.46x) with userspace filtering.
-However, enabling both groups without the additional filtering rules
-produced incorrect results in three tests:
+Thanks a lot for your review and test.  I'll send v3 with fixes found by
+Sashiko.
 
-* Read-modify-write (D8): lost updates in 10/10 runs
-* TLS spill test: incorrect results in 2/5 runs
-* CLBlast FP64 replay (P16): mismatches in 56/56 executions
-
-One GPU fault was also observed.
-With userspace filtering enabled, performance remained essentially
-unchanged while all observed correctness failures and GPU faults were
-reduced to zero.
-These results suggest that the kernel opt-in alone is not sufficient.
-Safe use of both non-coherent core groups also requires userspace rules
-to keep certain workloads on core group 0.
-I don't think it makes sense to merge the kernel opt-in before the
-corresponding userspace support is ready.
-I'll withdraw 4/4 for now and revisit dual-core-group support if the
-necessary userspace changes can be developed and reviewed.
-
-Thanks for your feedback.
-
-Best Regards,
-YJ
+Thanks,
+Namhyung
