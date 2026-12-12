@@ -1,104 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.68.73
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797071640;
-	b=L5mUI0yX2aNidT24Lb/WVrwAqwCAsI6xsA9w9lKX4tVeYgqZ0xl1zdjgi8aqrz6yAG9c
-	 gM6GeYZz2+Xt4OxuWIu8rqE+JkkxQb9hB/dpzUBS/9N9rRpMjL8FTgmS66hd94mhxVbqt
-	 6yBarI0kvJG1buhdpfMoN59i5qPflVj8asyMDVBO6e9W/WG9/+/uJdNNOagJcAeN1FEdv
-	 RJVVCkpS6s8Re4qRO2gpqQgu6qgpBh2WS5HOYK6ypkic7ezAECMX0eJ6q4wDCBvdXTU0Z
-	 VlAnb2XmqjYDS3LR7jpAZBjLI783kSw542CAwQqZJ1JVVhhsipdhnPkL+FLJNaf1B6Q==
+	t=1797071676;
+	b=hy5gAlIrrkJFoW93nH4N7oLcv9+1ZpjA5BGoevLhWIMD+AuMwg7EFLi9M+BUkghX4Ceb
+	 q83Kbng2dwRoAxABMA4kzlG0EX0ngOJK9fdEO1AS3w/31YokS2xx5K0Hq6mCVCz/efOzd
+	 ISAAEahF1EEX++dTnsafWIQQS6/RJasgJ1FI8xqpoz3Zq71ols47hZ0STUJI+N7q3T3Bi
+	 32zLg76u55jEBE7q4XbpkR6SfrxfgQ9VZ4mc9frB7eWU3Rs07kzg4rH811ClAkxBWHGSO
+	 HiHlnKiEVTIHV8OZt1KEZ5c0xf4/47CkkaIu4gnHiFTczaFeJ+2zyKAXFOf8vxxmi3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797071640;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=k/xxGiz9+KUwqnmCHnu7k+/MFuONS5x9AWwoOgFX3K4=;
-	b=Y4Cs1AySumUTRIqeQcvbOTKyluDiwageenithPTfncjdtxWTbTvpYODz3/xVyMl7ycPa
-	 PwoxagGiLGWjBa3kMpxNn2w5Vft2k66AsRe6YpqSns1Zcr/Uz2xazNjlbkNPjBFTNIN6h
-	 VhP3ILh1V/0Ud6gILVzPphRHKIrReQyOTmZe3ZsjpGdWh7q/39dj+B/Bq5YktNNtDsZaw
-	 VPrgYJOcGCkSAH/e0pycSeqdyTGRoFfG90wWm2sKjx+QS1p8xhaA4aguoL3uFtystHsfG
-	 AF6FlqH2Zd/eyPBDp+hbUFAaeoW+jvy01tknIeKMJdrZglW+Ctg3yp+56M8P/Aw7zgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797071676;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-JNJ;
+	bh=AmJ5XMzFstpVNtsbz6ScR4d4vVohDZS/WHSQnU2HyhQ=;
+	b=DrwFni52GQyDPQk18jJZBPK13fuWTZ+Bxh4QeAxsnNlaPb1FXCZSAMkX0nvspCU2w390
+	 x51MFhD86HSv3BKizwehjweF+IP4Vg66DUygs6vz4ZkFz8JjqZxgajRBt3dBuvq+fY2pJ
+	 WBQKcgKqneko2ABv5jtSU9fzSrybD9HSgGlQg2RyEQXyBCVyyYZ26kS5Giq4NYtApCDaL
+	 hF0adknqogT8EESQow0UGyvY6GTIilBA/xjPLig7OIRrMMEnlD8XR3ZFo259Ttem6OXZA
+	 0/8GFDR9u419di2UVi1eRV3qCl06BrNo9+15Mrxl8sJ7KwLd7fgeLoPc9LO+iI8hLFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XIWCowUD;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=aurorasilicon.org;
+	spf=pass smtp.mailfrom=aurorasilicon.org;
+	dkim=pass header.d=aurorasilicon.org header.i=@aurorasilicon.org header.a=rsa-sha256 header.s=sig1 header.b=G6DvunWi;
+	arc=none smtp.remote-ip=57.103.68.73
+Received: from outbound.mr.icloud.com (mr-2001c-snip4-11.eps.apple.com [57.103.68.73])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D443606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 10:33:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D443606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A15E3606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 10:34:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A15E3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=aurorasilicon.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aurorasilicon.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XIWCowUD
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so17686735e9.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 02:33:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797071638; x=1797676438; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=k/xxGiz9+KUwqnmCHnu7k+/MFuONS5x9AWwoOgFX3K4=;
-        b=XIWCowUDoGAC1IvTUbMkUHVbMc1MI5RMfWMKUUPAt54phU19KnX0RPw0K6T6MurCGT
-         iZHNrEEf7a+ArS3AI7tSSGWzEm55ew4xPpIaLYV20WIoaJLX0QfdI62FzyGSBxt3MQOF
-         crN8YszyRfqU85eK7GLHoZBgd0yp+dFPTWFSq2JayZZsP7Jdy1sBY2hver+sLQIomKoX
-         9VFTQFGiwKFM4JIAAmb/q4k1D2m1vO+7ziNwJHAtyQgfOzdMc7y/oKH94Ml/sq1PG3yk
-         fi2OSW8xO9uDhc+U2iPtPkw9SUWNDPU0JjOOo+lohlBTQbPK+PJJOMkt5hoaA/6rgamp
-         KaHQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797071638; x=1797676438;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=k/xxGiz9+KUwqnmCHnu7k+/MFuONS5x9AWwoOgFX3K4=;
-        b=benDcqLLTDw+AHOigzQ/qV4eyIHS6iUI1LHPhvdSNatZH47rrQqjYFH7Neshf1FdAG
-         1c0XJl/MihjPHV3J9Z+t1OLCl9pZUNRRtubkE2zIbUw5TCpC7mcTN72XMLidmQz/AhdI
-         2dHGT5GQIEeThn9ADxoxeYeD2keV9CXcItkEz3q0g6aDRsVQgz0JlyXHqAVy6D3xdeOC
-         n68xsswGHRRBMCCo9IpdfgupXaILeFssDp7mXRO4fp4WDJVVxlxVKpdcUGv3YrKOiKdE
-         bFLaIJHUKy8HksIWFPfRuNEYLFimiZZb2BH8a8A6JT4+AR3hFtdnd0GZy4PLjldrbq+M
-         vNUg==
-X-Forwarded-Encrypted: i=1; AL+hErHCrNC3NDufPL0qr36MiJLns44MkJExkL6bRWf4hF0hwkg5PjE22sphKiyU7e6gSNd2c0nO/OfRJrIhGEI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9kEoYWTVk7ORry78f3KCg81KH2eSTAnDhNwGH3csSWMdHLnrg/
-	cNw6fiWLTBhXxkdz6dst1HF/c1b3hvl5q+BaoqWW13uEeiCbSpCH4LNd
-X-Gm-Gg: AZFdTZcPXS7voLIxY1nNUWFbVQwGFbQgVGdoXa2bvdmItAwcDldxYjT++Q/+GL+7wSO
-	YvQzjlU5OMxkErhEEG7UwprlXkdV605xIIY0TXbK/P4JIeMQi1FGENYB54z96FxQyiQXdq6O3mO
-	cVKCHWLRAO4Gpiuz21zmWICf3yEkrWgHXwFphPeMQFcqhqDd6N4Jb5I3i6/bdBIqiHAwNPNa2fr
-	wIltKNiIpmzEoRP5p/BnNIclVn/cVjetPhnLYv+cARGjuSc9ZapQl39KExnEqAt/H400x20TX62
-	Twvv57iZxVDy79humgo85DxhDeB6AtnbQ7asef/jt4UHbZ6VG6/9HwtpdPuZZxVvTt5MYKrTlr2
-	pjI2AgQYbnnXBbQH3GpQvtsQQ5dkMcNFpo8kDrfVbTIf6D3AW2Fefea+BzORRO601VPr1XUF6yS
-	sMZ5sPX0/9g2ndMPnXth7hYzxhXChHJpOTv2xzjA0KO94R9pWEIsI3jMmvReWgD+ptKGzsJtnfb
-	TROdvKApRiW/dVDku++imbiPZx4am4K7ENufQi242SZatErHPHN05cjKIeyk/irnUvJZnzLYQAh
-	IZkm20JSBZRIYeRQIvK/esuhE7C4QR5YLm0xgSNL/bpu5WNQCTN/y5+v5uWqYvKwVa1uReuY5Ow
-	2aGwqmYHmz/n2ua5Jvcfk805er1fE3tUtrNrtvTLU/Rll
-X-Received: by 2002:a05:600c:5490:b0:4bc:1dce:fa58 with SMTP id 5b1f17b1804b1-4bc3689ebf2mr13000715e9.21.1797071638289;
-        Sat, 12 Dec 2026 02:33:58 -0800 (PST)
-Received: from ?IPv6:2a07:7e87:399d:0:3f95:6cc9:d6ee:70ab? ([2a07:7e87:399d:0:3f95:6cc9:d6ee:70ab])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a774a88sm127271725e9.5.2026.12.12.02.33.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:33:57 -0800 (PST)
-Message-ID: <7036417aa17db628d7c1d4b877e10ba6b0bb5dee.camel@gmail.com>
-Subject: Re: [PATCH v5 1/1] Bluetooth: btusb: support larger LE packets on
- TP-Link UB500
-From: Andrea Mastellone <artu72@gmail.com>
-To: cochcoder <cochcoder@proton.me>
-Cc: linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	luiz.dentz@gmail.com, marcel@holtmann.org, colinthart@gmail.com
-Date: Sat, 12 Dec 2026 11:33:56 +0100
-In-Reply-To: <XiL3WQgWHzF_iiLs_Hvc7z3tWgnABTsvWifshMmQpLNNZrXD0tH7BCizKQgIR2sgjygJ-Rfi1DOIUA0ph2wGVqiXNI533EBB9iTfHv-sgL0=@proton.me>
-References: <20261013032742.497402-1-cochcoder@proton.me>
-	 <20261029023235.1280321-1-cochcoder@proton.me>
-	 <20261029023235.1280321-2-cochcoder@proton.me>
-	 <7136cfd8f427b90d6d931a836e93dad5ea6164a0.1793296023.git.cochcoder@proton.me>
-	 <5a7311d6f4cc94931fd753e5fe0d54a2a65f631a.1793315289.git.cochcoder@proton.me>
-	 <282a1c09a1cf5f426d5bda333b39b3a1c3fc207b.camel@gmail.com>
-	 <XiL3WQgWHzF_iiLs_Hvc7z3tWgnABTsvWifshMmQpLNNZrXD0tH7BCizKQgIR2sgjygJ-Rfi1DOIUA0ph2wGVqiXNI533EBB9iTfHv-sgL0=@proton.me>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+	dkim=pass (2048-bit key, unprotected) header.d=aurorasilicon.org header.i=@aurorasilicon.org header.a=rsa-sha256 header.s=sig1 header.b=G6DvunWi
+Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-2a-20-percent-1 (Postfix) with ESMTPS id 219B31800151;
+	Sat, 12 Dec 2026 10:34:33 +0000 (UTC)
+X-ICL-RepId: 01a269d1-9ac2-7597-a73e-a6c0a3842f38
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aurorasilicon.org; s=sig1; t=1797071675; x=1828607675; bh=AmJ5XMzFstpVNtsbz6ScR4d4vVohDZS/WHSQnU2HyhQ=; h=From:Subject:Date:Message-Id:MIME-Version:Content-Type:To:x-icloud-hme; b=G6DvunWih1viqH0Q3LDtpBRE6OigtPZ7yqq620znlrTBP4wGNJ72W//dyb579F5S8jj+sQvIc2eI6g1gXt+QvaXpZS5y617Otj2TuEGnhbWC5Hh6UeaeF6xiZWNQIBtVNL2+D7fVbQDz/Lq+aRcWoVxvY+i8N7zNA/D8xjnVix/G/+sLnl1a7B3fNXSooRx4DS4hNzRB7yGgH8riRW0R4wZkO1CMwCWcs9t6/dj70w3gKVze6z6sOLWVQ5QgtKb156zpZFFmFV//aJV//7v+yKqraRZYlw0y6sF+girP5kP/Bo7hiPVP7ssSdMT+oigp8zhpxFjBQ8z29mRPKssq3Q==
+mail-alias-created-date: 1786334582283
+Received: from [100.86.161.70] (unknown [17.156.200.36])
+	by p00-icloudmta-asmtp-us-west-2a-20-percent-1 (Postfix) with ESMTPSA id 17CC91800205;
+	Sat, 12 Dec 2026 10:34:31 +0000 (UTC)
+From: Ryan Murray <ryan@aurorasilicon.org>
+Subject: [PATCH 0/4] drm/radeon and amdgpu: fix CPU accesses to VRAM on
+ arm64
+Date: Sat, 12 Dec 2026 21:34:27 +1100
+Message-Id: <20261212-patchdrop-drm-radeon-use-i-o-accessors-for-the-vce-gl54y-v1-0-141d39615d7d@aurorasilicon.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,231 +59,160 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WNQQrCMBBFr1KydrAJtohXERfTZNpENCkzbamU3
+ t1Ewb3L9/m8tykhDiTqUm2KaQkSUsygD5WyHuNAEFxmZWrTaqMNjDhZ7ziN4PgJjI5ShFnyDxK
+ gtSSSWKBPDJMnWCzB8GhOLzgTamx1WzfYqKwfmfqwftLX25dl7u5kp9Irjw6ztmOM1pfpVz7+W
+ S4ete9v10JaduwAAAA=
+X-Change-ID: 20261212-patchdrop-drm-radeon-use-i-o-accessors-for-the-vce-gl54y-8ea1a61605a5
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Marek_Ol=C5=A1=C3=A1k?= <maraeo@gmail.com>, 
+ Ryan Murray <ryan@aurorasilicon.org>
+X-Mailer: b4 0.16.0
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA0MiBTYWx0ZWRfX0rzPL8vWt3cY
+ N8xsllCISwb0OJGAU/CFysjVI9akihuwAmoEy0rfO+z21Iv1I0xrZ5Y9fz5oyseeTpVMDE5fpMH
+ J6pjBmcNzJ1EbVr8+F1KZPKen4Z/9WYCmAZG8VdwpLrYq8DGHoyizlMjZLfDRl+9V+WC/mBy8V5
+ rzKRfnaDytDtuk7QXwxoBNeVKBHNXv0kC3veOdkQtUPwnuTTmDjq41LL2x5FgLtM2KbnxNpSTeT
+ zxXlMMCJYDu70wTcnX/5Art4iGLbFDtdKr/0yduhTth46uj+ZOIPVRTUJBAbHALHt3o0HeZc712
+ WNF8QeSzSKuCzblxjsYwLAgn/3yan4Xm14jKAVjA86pvYndxuB4QbSeAI7kwwk=
+X-Proofpoint-GUID: d6jFuYc5zelddBa0W6xhdemc0gt0Xvjh
+X-Authority-Info-Out: v=2.4 cv=NddzRGD4 c=1 sm=1 tr=0 ts=6b1d233a
+ cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
+ a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=HxOO8S7qDNDRVQTpMkN7:22 a=sDovXfaXSf7fhjjRrxC9:22
+ a=CKCxWeCRAAAA:8 a=Odd-irbtAFhHJkxYSJwA:9 a=QEXdDO2ut3YA:10
+ a=98DSvwJP-PC3Li7B9DIO:22
+X-Proofpoint-ORIG-GUID: d6jFuYc5zelddBa0W6xhdemc0gt0Xvjh
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA0MiBTYWx0ZWRfX1NXY25VHHPcs
+ 4ZW5ATesyGNfjjfPlqV/LY0xsa8c08AhygE13VmJ08G1CwXrXvmHWDoAIiljQhqIV24fpBkmYEf
+ c1o5qdWgbzNnEHZ6rIiQHqi4Hksk+Ws=
+X-JNJ: AAAAAAABFVwV4IQAOvIyRk4ZfGX2o0NC/dZYdvGPextRbXwcO87wWlS0DukGG+VBN6VvDs
+ II4Xivxj3KSshaPQsKFhfkSvZXOwMmL/qTSj5jPhc4p9DHqk9o2fMyTD+13dLm/gtKmKQi
+ f91CLLyE6T5R6nZ9vdOF0qOwnXX19l95VP3mqPNTnZl/YU/0cqGWJhZaRUrxDfxw0gMnwx
+ DSp3ToULa2q6pOOWYNaJPjxPWWrN/bxA8fx1JV76sMZ+05MdZYJ3Yd4zj1Qm88qCRqAo5I
+ xCSD7Cgu0cJGVh1ffrH5ev/AtCmeZXC2HQbqXvZAsqbLlWLuijAzRSD2djam+gcw2YtP4O
+ 5lu64GOJ2mj60CnREoLtc2Jzl19FOYYfz2p/4CipWpy4yFa76/stwrOVprnG2P68Kpg5Jh
+ m2L8iZYouG7IgiiSYrnOhSwPqzHc9UmZnu3Yr63hdcDDzPYLrQbvdH9YhrGvUpeDXIPXzr
+ LzsqzsrJYe6xyUzgtQUVVSvsI9I4wnccAFXhx6XfiOEFcokY8YYG1Txp0TJV4H9OYSQemB
+ nijcFyWXGDZVpD12vkCSNXOXd/OV1nITkRohdwM62scEtpKQz3yOXQ26aLZQCIihJ+xRXj
+ DLdD7j9lvU769xvLhxhegWDKZ48H0S24Wg2XkoQc0tRducwGgkAls9cW5Jj83r38jqq3dQ
+ 5TUhCsJRG6crTiZrd75Fc1cLiX+vRC1V2KBMo5/DqotjhhUg80E3iWb/Vm92I4dNkbLiJN
+ gY5dnCqRs7Zu+4meUn3Oeo834lNT3w5ocvTIYF03p7qumVcEgviTNwdTrKB2Zl9uy0ZyvP
+ UsOpn/Fw8G7calyvzbwhzLg+fj9xLF2Y3PIKZ8/pTQtt6QVcz86cNyeyqVb5map7BfoONP
+ 7moSsIpa72kyLPALYcdZhWoBxZ938ZLx1gn/6uMCXjEtXPRO62rm4o4LKVmfGEyy2HjtLT
+ eidT4xYFwTlN2oT/SA7SoqobdoQHrsBAdGJ2RhQSzE8qkVioIqkEdQNACmmPdcug+3HXqr
+ UiywIDaT2fIQ/hRh2fYoyyTJfH1R9cJ96pZ+ETVOdCuqDvH7Zx2GvE9k0IY5zV6Dl1KMer
+ tn3Y4jrbXs2F2irQnHN/QAYpSuSsQg1ZeR2GpMJfQr3aVzDAdqJ/x/KcJ9IhzxpO8MwQRy
+ gWZjiDYUg5sj4gdb4rYz/C12ADfMeTHMbkj2USVkmT5RgAvnReVYhPFmBkrzYtWiXgpBGz
+ yjSGypoOjiIK3F6E4DRNXllY09FSq2LEgNd0i5xwAhbx44dEcAND9IHkUBxgrxNOJ3XnCY
+ 2SHqr9Q480YwlFIrTtFSgc0SB+XHk4Jw8b431N+whF04Rf4PgseY0Uz+PHS/9mIrjid9c3
+ 7dMbe5Mk43hmRnMeckzsexvQScuGxLexpzF6XD2R6/IacTs=
 
+The problem
 
-Hi Kyle,
+radeon and amdgpu write to a few buffers in VRAM with plain memset(),
+memcpy() and pointer stores. Those buffers are reached through the
+PCI BAR, so they are I/O memory. x86 generally tolerates this. arm64
+does not: memset() may zero memory with DC ZVA, and the compiler may
+merge stores into wide or unaligned accesses. Neither is allowed on
+a Device mapping, and DC ZVA also failed on a write-combined BAR
+mapping.
 
-One more data point for when you get to this. Colin 't Hart reported
-yesterday that rtl8761bu_fw.bin 0xdfc6d922 (linux-firmware 20261124)
-makes a BLE mouse on the UB500 disconnect every 1-4 minutes with LL
-Response Timeout (0x22), while the older 0x09a98a6b is stable:
+We hit this with a Hawaii R9 390X (1002:67b0) in a Thunderbolt 5
+enclosure attached to an arm64 host (14-inch MacBook Pro, M5 Pro,
+K114s) running a downstream 7.3.0 kernel:
 
-https://lore.kernel.org/linux-bluetooth/CAMon-aSJKq--_0YtT3+ahOfcoLXzeqgZrd=
-PL4VKq6Gk0a8qHoQ@mail.gmail.com/
+ - radeon panicked with an asynchronous SError while clearing the
+   VCE firmware buffer.
+ - amdgpu took an alignment fault (DC ZVA) clearing the GFX7 HPD
+   EOP buffer, and, once that was fixed, another alignment fault
+   on an eight-byte store at offset 12 while building a UVD message.
 
-My UB500 test of v5 also ran on 0xdfc6d922. So the firmware version
-is worth recording in your N8 tests: part of what I saw (noise on
-one side, about 1.5 credits per packet) may come from the firmware
-and not only from the 27-byte buffers. I have not tried 0x09a98a6b.
+The approach
 
-Colin, I added you for context: this thread is about sending LE ACL
-packets longer than the 27 bytes the UB500 reports, for hearing aid
-audio (ASHA).
+Switch these accesses to the I/O helpers (memset_io(), memcpy_toio(),
+memcpy_fromio(), writel()). Patches 2 to 4 do this only when the
+buffer's live mapping is I/O memory, and keep memset()/memcpy() for
+buffers in system RAM. The bytes written, their offsets and the
+buffer sizes are unchanged.
 
-Thanks,
+ 1. radeon: upload the VCE firmware (including the VCE 1.0
+    signature block used by SI) with I/O helpers. This BO is always
+    pinned in VRAM, so no check is needed. Stands alone.
+ 2. amdgpu: clear the GFX7 HPD EOP buffer with memset_io() when its
+    kmap is I/O memory. Adds a small helper,
+    amdgpu_bo_kmap_is_iomem(), that asks TTM whether the live
+    mapping is I/O.
+ 3. amdgpu: build the UVD create/destroy message headers in RAM and
+    copy them into the BO with the right helper.
+ 4. amdgpu: read the GART reset marker with memcpy_fromio() when
+    the GART table is in VRAM. This one was found by reading the
+    code, not from a crash.
 
-Andrea
+Patches 3 and 4 use the helper from patch 2.
 
-On Thu, 2026-12-10 at 18:17 +0000, cochcoder wrote:
-> Hi Andrea,
-> Thanks for testing this, I only recently gotten my second N8 so I'll
-> definitely look into this on my side as well and fix it when I get
-> time.
-> Thanks,
-> Kyle
->=20
-> -------- Original Message --------
-> On Thursday, 12/10/26 at 11:30 Andrea Mastellone <artu72@gmail.com>
-> wrote:
-> On Thu, 2026-10-29 at 23:08 +0000, Kyle Pepper wrote:
-> > The TP-Link UB500 (2357:0604) reports a 27-byte LE ACL packet
-> > length
-> > and
-> > eight LE packets, although its reported maximum LE TX data length
-> > is
-> > 251 bytes. The small HCI packet length fragments ASHA audio
-> > packets.
-> > Direct controller testing received 251-byte LE HCI packets intact.
-> >=20
-> > Set the host LE ACL MTU to the reported maximum after
-> > initialization
-> > for
-> > the observed 27/eight/eight-available/251 reports. Skip other
-> > reports
-> > without failing controller initialization.
-> >=20
-> > Keep the controller-reported packet count and available credits
-> > unchanged
-> > so transfers can use all eight credits. Leave BR/EDR accounting
-> > unchanged.
-> >=20
-> > Assisted-by: LLM
-> > Signed-off-by: Kyle Pepper <cochcoder@proton.me>
-> > ---
-> > v5:
-> > - Keep the reported eight LE packet credits instead of reducing
-> > them
-> > to
-> > =C2=A0 one, addressing Luiz's throughput concern.
-> > - Keep automatic MTU selection and nonfatal handling of mismatched
-> > reports.
-> >=20
-> > Matched 60-second single-N8 playback tests on the UB500 passed at
-> > host MTU
-> > 167/eight and 251/eight, with CLEAR listening and verified stock
-> > restoration
-> > between tests. The control had 3,236 complete audio SDUs and
-> > 3,262/3,262 HCI
-> > completions; the 251-byte setting had 3,234 SDUs and 3,260/3,260
-> > completions.
-> > Both used whole 167-byte HCI audio packets, reached three
-> > outstanding
-> > packets,
-> > returned all credits and had no socket EAGAIN or disconnection.
-> > PipeWire's
-> > actual SO_SNDBUF stayed 4608. Tests used the exact callback ported
-> > to
-> > the
-> > Arch-based ASHA 7.2.9 kernel; fresh upstream object builds run
-> > before
-> > sending.
-> >=20
-> > An earlier 251/eight trial sounded clear but stalled after about 40
-> > seconds
-> > of audio transmission and ended with HCI Connection Timeout (0x08),
-> > with seven
-> > completions pending. Restoration succeeded. Its cause remains
-> > unexplained;
-> > the successful comparison does not erase that failure.
-> >=20
-> > These are normal single-CI playback results. They do not establish
-> > eight
-> > physical 251-byte slots, mixed BR/EDR+LE capacity, bilateral
-> > recovery,
-> > exceptional congestion behavior, other firmware or long-duration
-> > reliability.
-> >=20
-> > =C2=A0drivers/bluetooth/btusb_main.c | 16 ++++++++++++++++
-> > =C2=A01 file changed, 16 insertions(+)
-> >=20
-> >=20
-> > base-commit: 1081a6ef8f1e0661fd52eb3f878691b0b96cdff9
-> >=20
-> > diff --git a/drivers/bluetooth/btusb_main.c
-> > b/drivers/bluetooth/btusb_main.c
-> > index 92a78a7e6..9cc3dd240 100644
-> > --- a/drivers/bluetooth/btusb_main.c
-> > +++ b/drivers/bluetooth/btusb_main.c
-> > @@ -2972,6 +2972,19 @@ static int btusb_setup_realtek(struct
-> > hci_dev
-> > *hdev)
-> > =C2=A0=09return ret;
-> > =C2=A0}
-> >=20
-> > +static int btusb_ub500_post_init(struct hci_dev *hdev)
-> > +{
-> > +=09if (hdev->le_mtu !=3D 27 ||
-> > +=09=C2=A0=C2=A0=C2=A0 hdev->le_pkts !=3D 8 || hdev->le_cnt !=3D 8 ||
-> > +=09=C2=A0=C2=A0=C2=A0 hdev->le_max_tx_len !=3D 251)
-> > +=09=09return 0;
-> > +
-> > +=09bt_dev_info(hdev, "LE ACL MTU 27 -> %u; LE packets 8
-> > unchanged",
-> > +=09=09=C2=A0=C2=A0=C2=A0 hdev->le_max_tx_len);
-> > +=09hdev->le_mtu =3D hdev->le_max_tx_len;
-> > +=09return 0;
-> > +}
-> > +
-> > =C2=A0static int btusb_recv_event_realtek(struct hci_dev *hdev, struct
-> > sk_buff *skb)
-> > =C2=A0{
-> > =C2=A0=09if (skb->len >=3D HCI_EVENT_HDR_SIZE + 1 &&
-> > @@ -4715,6 +4728,9 @@ static int btusb_probe(struct usb_interface
-> > *intf,
-> > =C2=A0=09=C2=A0=C2=A0=C2=A0 (id->driver_info & BTUSB_REALTEK)) {
-> > =C2=A0=09=09btrtl_set_driver_name(hdev, btusb_driver.name);
-> > =C2=A0=09=09hdev->setup =3D btusb_setup_realtek;
-> > +=09=09if (le16_to_cpu(data->udev->descriptor.idVendor)
-> > =3D=3D
-> > 0x2357 &&
-> > +=09=09=C2=A0=C2=A0=C2=A0 le16_to_cpu(data->udev->descriptor.idProduct)
-> > =3D=3D
-> > 0x0604)
-> > +=09=09=09hdev->post_init =3D btusb_ub500_post_init;
-> > =C2=A0=09=09hdev->shutdown =3D btrtl_shutdown_realtek;
-> > =C2=A0=09=09hdev->reset =3D btusb_rtl_reset;
-> > =C2=A0=09=09hdev->hw_error =3D btusb_rtl_hw_error;
->=20
-> Hi Kyle,
->=20
-> I tested v5 on a UB500 with a binaural pair (Cochlear Nucleus 7 left,
-> Nucleus 8 right). On the host side the patch does what it says, but
-> with this unit the audio did not come through clean, so I cannot give
-> a Tested-by. Details below in case they help.
->=20
-> Setup: Fedora 45, Linux 7.3.8 with btusb rebuilt with v5 (and my
-> bluetooth.ko with the ident-0 fix and a CE length of 3.75 ms), BlueZ
-> 5.88, PipeWire 1.6.12 with the ASHA code of master and !3234. The
-> UB500 was on a USB extension cable about 30 cm from my head, RSSI
-> -50..-56 dBm. The internal AX210 was powered off. The same devices on
-> the AX210 run at 50 packets/s per side with clean audio.
->=20
-> Controller: RTL8761BU, fw 0xdfc6d922. LE Read Buffer Size returned
-> 27 x 8 and LE Read Maximum Data Length 251/251, so the patch applied:
-> "hci1: LE ACL MTU 27 -> 251; LE packets 8 unchanged".
->=20
-> Results (btmon, bpftrace on the L2CAP credits, listening):
->=20
-> 1. N7 + N8: every audio packet went out as one 167-byte ACL packet,
-> =C2=A0=C2=A0 so no fragmentation any more. The N8 dropped with 0x08 one s=
-econd
-> =C2=A0=C2=A0 after the stream started. It was still on LE 1M, the same ca=
-se as
-> =C2=A0=C2=A0 the first-stream failure I described in PipeWire !3234, so n=
-ot
-> =C2=A0=C2=A0 related to this patch. The N7 ran at 50 packets/s with 50
-> =C2=A0=C2=A0 completions and 50 credits returned per second, but I heard =
-only
-> =C2=A0=C2=A0 noise on that side.
->=20
-> 2. N7 alone (1M, it has no 2M): 50/50/50 for the whole test, no
-> =C2=A0=C2=A0 expired packets, no EAGAIN. Speech was audible but very meta=
-llic.
->=20
-> 3. N8 alone, moved to 2M by hand with LE Set PHY before playing: no
-> =C2=A0=C2=A0 disconnection, but only 30-34 packets/s were sent and comple=
-ted
-> =C2=A0=C2=A0 (every third packet expired in PipeWire), and the N8 returne=
-d 45-
-> 51
-> =C2=A0=C2=A0 credits per second, about 1.5 credits per packet sent. On th=
-e
-> AX210
-> =C2=A0=C2=A0 credits always equal packets. Audio: a little noise, then si=
-lence.
->=20
-> Also, with the UB500 the second LE connection did not come up while
-> the first was active: the N8 stayed in LE Create Connection
-> indefinitely while the N7 was connected, and connected as soon as I
-> blocked the N7.
->=20
-> So the link layer looks healthy and the host no longer fragments, but
-> what reaches the devices seems damaged, and the N8 counts more L2CAP
-> PDUs than were sent. This would fit the firmware still using 27-byte
-> LE buffers for host data. I cannot see the air side, so that is only
-> a
-> guess. With more than one packet in flight, consecutive packets would
-> then overwrite each other, which could explain why two devices were
-> worse than one. Your single-N8 runs sounded clear, so firmware
-> version
-> or the number of packets in flight might make the difference. Your
-> earlier 40-second stall may be the same thing.
->=20
-> Differences from your setup that could matter: my host sets a channel
-> classification (14 data channels) and a CE length of 3.75 ms, and my
-> BlueZ does not request 2M. I can repeat the tests without these, or
-> with a debug build if you have one, and I can share the captures.
->=20
-> Thanks,
->=20
-> Andrea
+On x86 the generated instructions for these accesses can change,
+but the data written, the allocations and the reset decisions are
+the same. No map, unmap or free operation is added.
+
+Tool use
+
+LLM coding assistants helped port the fixes to amd-staging-drm-next,
+assist commit messages, and review the series. I have reviewed the changes.
+
+Testing:
+Hardware (downstream 7.3.0 kernel, M5 Pro host, R9 390X over
+Thunderbolt 5): with the downstream versions of these fixes, radeon
+passed all eight ring and eight IB tests and rendered with radeonsi.
+With amdgpu, UVD and VCE initialized, no further IB test error was
+logged, the card rendered with radeonsi and enumerated in RADV.
+
+Not tested on hardware:
+ - This port to amd-staging-drm-next itself. Upstream does not yet
+   support the M5 Pro host, so it could not be booted.
+ - The SI VCE 1.0 upload path in patch 1 (Hawaii uses the other
+   loader).
+ - The GART reset path in patch 4. No reset was reproduced.
+ - Any x86 GCN system.
+
+Build checks: the affected objects were built with GCC and W=1 for
+arm64 and x86_64 after each patch. Sparse and Smatch reported no
+new diagnostics.
+
+To reproduce on a similar setup, build both drivers as modules with
+CONFIG_DRM_AMDGPU_CIK=y, keep them from loading at boot, capture
+output over netconsole, then on separate boots load one driver:
+
+    modprobe radeon cik_support=1
+    modprobe amdgpu cik_support=1
+
+and compare probe and ring/IB results before and after the series.
+
+---
+Ryan Murray (4):
+      drm/radeon: use I/O accessors for the VCE firmware upload
+      drm/amdgpu: clear the GFX7 HPD EOP buffer with I/O accessors
+      drm/amdgpu: use I/O accessors for UVD messages in VRAM
+      drm/amdgpu: use I/O reads for the GART reset marker in VRAM
+
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c | 32 ++++++++-------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_object.h |  8 ++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c    | 62 +++++++++++++++---------------
+ drivers/gpu/drm/amd/amdgpu/gfx_v7_0.c      |  6 ++-
+ drivers/gpu/drm/radeon/radeon_asic.h       |  2 +-
+ drivers/gpu/drm/radeon/radeon_vce.c        |  8 ++--
+ drivers/gpu/drm/radeon/vce_v1_0.c          | 50 ++++++++++++------------
+ 7 files changed, 94 insertions(+), 74 deletions(-)
+---
+base-commit: 64181d5f84b51a3f80b7667ae468891de18a5eb9
+change-id: 20261212-patchdrop-drm-radeon-use-i-o-accessors-for-the-vce-gl54y-8ea1a61605a5
+
+Best regards,
+--  
+Ryan Murray <ryan@aurorasilicon.org>
+
