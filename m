@@ -1,53 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797061209;
-	b=EdEwf4PpYTNYVW65fpLuIVJfOo9G2sVtrIQ6CghDjPh5N7/NNheNQd6OnLlVCY+1Vk92
-	 XKiA6UPyVO1x4soTPpscQBf0NhPx5/jhPifNBjaci5va73Q2hYCEZucQWKwQY0z7ObhIn
-	 e8UfGyCWCO0svWKSuIuDdVNhR9XD5Ua33OadGBs03kCocawFcrJyXikz8aMfO0kTZ4DmV
-	 mVbEHsp9qQxshPuKmyQgYaIAAFs3Uqn9cFMhGL5ehXsj0izdgCgr7+ACmT13wRgu1bFCE
-	 mzHM3ft1S3fEi8HCxKpCbj8jYE8557RqhCYz41k5fs8fM9kRUEA3woxUd6uVopUwGKg==
+	t=1797061230;
+	b=xDVKlzIMdBmzVz5/UZTcYywOkQnNkAIhxq8TWrNBe7Op5+lbSu20InoS7Tm7ExKIT/j/
+	 ivl6V7cgYJvpPlLZ1+OcX9o/o77eVgY2ni5pBAlZrsS6HG74VO0gDhVejMazE4R1RtIuS
+	 EXjC/1/G8HpiM253qSL1E668n9hOSALVe/9S63rbKuUx5gLfhYFnQh9+OZunLbTex61Lz
+	 Vas5Ynn0UqdYkd7E6Yk2gju5LgauvXAXrWJ8Ugi7Y+Ur2FX0U/fxk2i8DLw19UkepSHw1
+	 8B6oLMNI2KLAH3E5ggLS2HbLcZZbbG/4Jav5zaHML+ISnflydHGkAmc/y0J0SaGVdAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797061209;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=cqYBKpIhgMqzrQTlcvqCsm4J6KzIQu+U1vTw0NFjNYk=;
-	b=k+bqujRR/6AdtrsdBuNyKOb5ygTCOuNoHtBk7fnUfa08vnE1g01Ar8y8/fNtoQNxTiTX
-	 ioWB+OlDgLQdOmANFGIYrN7lzHmV+DyLdEEpw8S0WheRUKlZn85HekhSUQUH8pp1ce/wP
-	 fsfvKmsXFGaJZ0L+PP9vpu9YGZ6do/MOqQk1KhHUIE17Kc30ai6pIoxjfuuKwZBNx2uIN
-	 V0OGnupgHIlUNpCjy9gICpzhLMmBK9mVzIAwnWcxKT7v6s/1rTholfrZqky+FhXzIEzv/
-	 0ZbZkmGOC8c9smBn8wrmdNzkTeZiqGH5NUf2HieNcj2ef/yaKu7aTyp1UrETbKpq5yA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797061230;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=jXcaRkRNV0/OVvb2sxKNJXS5EADoyxx9fk4g1i/QsbM=;
+	b=VxDcX3ki+K9VI7jhTaMjZZJt4b4HHjhyXXDoqlWQySFrckfKRlYjVuo382bh25xo08zT
+	 qFNXZhEidCBUCupnHiSGhSTJ/K1VvSO835YmPuNFtFsSLxuxcOn6Dtp1j8G88jjjqfDOg
+	 2HkocV0KuE/rEZaT7/CdDzFYgiy7faDL+r97ZuCnLtfn55jpD0XwU/c1XW75/KwJ47iuw
+	 hkGB8F2Q5P6eutc61dds2aGSqnzc/Vy8o4Zj15qxB0IX7jEP1Tit51y3XEBm/A+iIuzg7
+	 xx/bsS5BgY/dGw2JCcG1BCmxkOTxGyC+vG3mf2GXPYyWVGK8VE35MLD36lAcosnkvjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="SUWS/AEg";
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mz2IHVOr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CFF0606A31A;
-	Sat, 12 Dec 2026 07:40:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CFF0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE07606A31A;
+	Sat, 12 Dec 2026 07:40:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=SUWS/AEg
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ac48fd7;
-	Sat, 12 Dec 2026 15:40:04 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: jorge.lopez2@hp.com
-Cc: hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com,
-	linux@weissschuh.net,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] platform/x86: hp-bioscfg: allocate password data before publishing
-Date: Sat, 12 Dec 2026 15:40:02 +0800
-Message-ID: <20261212074003.3136197-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mz2IHVOr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77E0C1F00936;
+	Sat, 12 Dec 2026 07:40:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797061229;
+	bh=jXcaRkRNV0/OVvb2sxKNJXS5EADoyxx9fk4g1i/QsbM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=mz2IHVOr09sIa/At6OPTzji8nIp1RjZoaJogi77JMktuGfGJvwbSjxTEjl8FRcP1A
+	 aGkJ2i/w8yTQj+b0K2LwkbQT8g/AGUP5cEwt6m5Y09IB0r9o+m/QFgOSq2znsfepWi
+	 qAu6CFdGy4tn/oI06o3ARq0r+16K6RWv/kMsGbk1+8MqAopLQO0ngiFiJhqaK24VR2
+	 YrzGuwcHfYHkKChD6fDjHfL/YuG/JTUUAv1LD4FUKg4Ikf6ZW0Ev803b+112w8ppSp
+	 6Tgr39IsGwPm5Nt7lediWJ9JNmgF8jd4+SmdwsZYDs/kNq7a6SA35b3kBoRTYDmrLn
+	 YJ0I2Tl/e3Irg==
+Message-ID: <sashiko-outbox-265167@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] watchdog: pretimeout: Use raw spinlock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: ShanShanZhang <shanshanzhang711@gmail.com>, linux-watchdog@vger.kernel.org
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261212072755.52338-1-shanshanzhang711@gmail.com>
+References: <20261212072755.52338-1-shanshanzhang711@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,130 +59,145 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26931d9dd03a1kunmc066940510bd22
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSE1CVk1CGh5NHhoZS0wZH1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=SUWS/AEg3qWyEeD2JNDnZSofho33ReQM4WLRTEn47m0Wh0Aiis2RUolrSnbcGGmOb/h3Bk1coCoo0PCPs4SETUDDLkFq5lRLAKxIVHjTst6rLJniOe5ppUkegmBG76bbiiyxi7w7eL0irI7mux0PLMuCTB+JlSyxKp0exvfZZNk=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=cqYBKpIhgMqzrQTlcvqCsm4J6KzIQu+U1vTw0NFjNYk=;
-	h=date:mime-version:subject:message-id:from;
+Date: Sat, 12 Dec 2026 07:40:27 +0000
 
-hp_init() publishes the string, integer, enumeration and ordered-list
-attributes to sysfs before the password attributes are populated.  The
-current_value store callback of a published attribute calls
-hp_set_attribute(), which dereferences bioscfg_drv.password_data in
-hp_get_password_instance_for_type(); the same store callback then calls
-hp_clear_all_credentials(), which dereferences the same pointer.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] watchdog: pretimeout: kfree() called under raw_spin_lock_irq()
+- [High] watchdog: holding raw pretimeout_lock across governor
+  pretimeout() callback
+- [Low] watchdog: pretimeout: inaccurate PREEMPT_RT claims in commit
+  message
+--
 
-hp_alloc_password_data() runs after the other attribute types, outside
-the mutex taken by hp_init_bios_attributes(), and sets
-bioscfg_drv.password_instances_count before assigning
-bioscfg_drv.password_data.  A write that lands between the two
-assignments iterates over a non-zero instance count with a NULL
-password_data pointer and crashes in strcmp():
+commit 21aaba7892ec77bd48226115b5721b0cc286bbdf
+Author: ShanShanZhang <shanshanzhang711@gmail.com>
 
-  BUG: KASAN: null-ptr-deref in strcmp+0x21/0x60
-  Read of size 1 at addr 0000000000000000 by task sh/77
+watchdog: pretimeout: Use raw spinlock
 
-  Call Trace:
-   <TASK>
-   strcmp+0x21/0x60
-   hp_get_password_instance_for_type+0x5d/0x90 [hp_bioscfg]
-   hp_set_attribute+0x32/0x140 [hp_bioscfg]
-   current_value_store+0xfc/0x1c0 [hp_bioscfg]
-   kernfs_fop_write_iter+0x1d7/0x280
-   vfs_write+0x602/0x7d0
-   ksys_write+0xc9/0x160
-   do_syscall_64+0x116/0x5f0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   </TASK>
+This commit converts pretimeout_lock in drivers/watchdog/watchdog_pretimeou=
+t.c
+from a regular spinlock_t to a raw_spinlock_t and updates all of its lock
+and unlock call sites accordingly.
 
-On a kernel without KASAN the same access is a NULL pointer dereference
-oops.
+> watchdog_notify_pretimeout() is exported to watchdog drivers and is not
+> limited to process context.  It is called from hrtimer callbacks, the
+> generic hrtimer-based pretimeout support, softdog, and many hardware
+> watchdog interrupt handlers, including those used by aspeed, dw, imx,
+> keembay, marvell, mediatek, npcm, orion, pm8916, qcom, realtek,
+> renesas, sprd and stm32 devices.
+>
+> On PREEMPT_RT, pretimeout_lock is a sleeping spinlock_t.  Taking it in
+> a hardirq or hrtimer context can trigger sleeping-while-atomic reports,
+> stall the interrupt, or block delivery of a pretimeout event.  That is
+> particularly severe for watchdog handling because the event may be the
+> last diagnostic before a reset and the selected governor may need to
+> log, dump state, or panic.
+>
+> Protect the governor pointer and pretimeout list with a raw spinlock.
+> The governors only log, dump backtraces or panic, and the protected
+> operations are short list and pointer updates.  The raw lock therefore
+> matches the required atomic context without changing non-RT behavior.
 
-Allocate the password data before the first hp_init_bios_attributes()
-call and drop the HPWMI_PASSWORD_TYPE case from
-hp_alloc_attributes_data() so the data is not allocated twice.  On
-allocation failure, unwind through the existing
-err_release_attributes_data path.
+[Severity: Low]
+Are the PREEMPT_RT context claims in the commit message accurate for the
+cited callers?
 
-That path calls hp_exit_sure_start_attributes(), which passed
-bioscfg_drv.sure_start_attr_kobj to sysfs_remove_group() without a NULL
-check.  At that point the kobject is still NULL and sysfs_remove_group()
-dereferences kobj->sd.  Guard it the way
-hp_exit_secure_platform_attributes() already does; this also covers the
-pre-existing error path taken when kset_create_and_add("authentication")
-fails.
+None of the listed in-tree callers run in hardirq or hard-hrtimer context
+on CONFIG_PREEMPT_RT: watchdog_hrtimer_pretimeout and softdog use
+HRTIMER_MODE_REL (softirq on PREEMPT_RT), renesas_wwdt uses a threaded
+IRQ, imx_sc_wdt runs from a workqueue, and the remaining
+devm_request_irq() drivers omit IRQF_NO_THREAD and IRQF_PERCPU so they are
+force-threaded.
 
-Fixes: 8646a3b5ee3a ("platform/x86: hp-bioscfg: passwdobj-attributes")
-Fixes: 63e8f906e94e ("platform/x86: hp-bioscfg: surestart-attributes")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested on Linux v7.3 (KASAN + LOCKDEP) as an out-of-tree build of the
-v7.3 sources, verbatim.  The natural race window is a single kzalloc()
-inside hp_alloc_password_data(); the runs below widen it, using a kprobe
-module that stalls inside that allocation, and an ACPI table providing
-the HP WMI GUIDs so that module load reaches the point where attributes
-are published.  With the unpatched driver, a concurrent write to a
-published current_value attribute during module load crashed the kernel
-in strcmp() via hp_get_password_instance_for_type() on every run (3/3);
-with this patch applied, the same setup runs clean (no KASAN report, no
-oops).  On torvalds/master e844957d87c0 the patch applies with git am
-and passes checkpatch --strict; it was not runtime-tested there (the
-runtime evidence was gathered on v7.3, c03c1a14507d; b83b037f934e and
-e844957d87c0 carry identical blobs for the touched files).  A
-reproducer is available privately on request.
+The last paragraph also states that only short list and pointer updates
+are protected, whereas pretimeout_lock is still held across kfree() in
+watchdog_unregister_pretimeout() and wdd->gov->pretimeout(wdd) in
+watchdog_notify_pretimeout().
 
- drivers/platform/x86/hp/hp-bioscfg/bioscfg.c              | 7 ++++---
- drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c | 5 +++--
- 2 files changed, 7 insertions(+), 5 deletions(-)
+> diff --git a/drivers/watchdog/watchdog_pretimeout.c b/drivers/watchdog/wa=
+tchdog_pretimeout.c
+> index 02e09b9e396da..9a61dd64bbd33 100644
+> --- a/drivers/watchdog/watchdog_pretimeout.c
+> +++ b/drivers/watchdog/watchdog_pretimeout.c
 
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-index 8b24e52653d0..268abf0e3d75 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-@@ -389,9 +389,6 @@ static int hp_alloc_attributes_data(int attr_type)
- 	case HPWMI_ORDERED_LIST_TYPE:
- 		return hp_alloc_ordered_list_data();
- 
--	case HPWMI_PASSWORD_TYPE:
--		return hp_alloc_password_data();
--
- 	default:
- 		return 0;
- 	}
-@@ -1088,6 +1085,10 @@ static int __init hp_init(void)
- 	if (ret)
- 		pr_debug("Failed to create sysfs level attributes\n");
- 
-+	ret = hp_alloc_password_data();
-+	if (ret)
-+		goto err_release_attributes_data;
-+
- 	ret = hp_init_bios_attributes(HPWMI_STRING_TYPE, HP_WMI_BIOS_STRING_GUID);
- 	if (ret)
- 		pr_debug("Failed to populate string type attributes\n");
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c
-index d689ee844be2..b944c85e46d4 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c
-@@ -119,8 +119,9 @@ static const struct attribute_group sure_start_attr_group = {
- 
- void hp_exit_sure_start_attributes(void)
- {
--	sysfs_remove_group(bioscfg_drv.sure_start_attr_kobj,
--			   &sure_start_attr_group);
-+	if (bioscfg_drv.sure_start_attr_kobj)
-+		sysfs_remove_group(bioscfg_drv.sure_start_attr_kobj,
-+				   &sure_start_attr_group);
- }
- 
- int hp_populate_sure_start_data(struct kobject *attr_name_kobj)
--- 
-2.43.0
+[ ... ]
 
+> @@ -103,14 +103,14 @@ void watchdog_notify_pretimeout(struct watchdog_dev=
+ice *wdd)
+>  {
+>  	unsigned long flags;
+> =20
+> -	spin_lock_irqsave(&pretimeout_lock, flags);
+> +	raw_spin_lock_irqsave(&pretimeout_lock, flags);
+>  	if (!wdd->gov) {
+> -		spin_unlock_irqrestore(&pretimeout_lock, flags);
+> +		raw_spin_unlock_irqrestore(&pretimeout_lock, flags);
+>  		return;
+>  	}
+> =20
+>  	wdd->gov->pretimeout(wdd);
+> -	spin_unlock_irqrestore(&pretimeout_lock, flags);
+> +	raw_spin_unlock_irqrestore(&pretimeout_lock, flags);
+>  }
+>  EXPORT_SYMBOL_GPL(watchdog_notify_pretimeout);
+
+[Severity: High]
+Can holding raw pretimeout_lock across wdd->gov->pretimeout(wdd) violate
+raw lock nesting and stall hard IRQs?
+
+When the dump governor is active, pretimeout_dump() calls
+trigger_all_cpu_backtrace().  On sparc64, arch_trigger_cpumask_backtrace()
+acquires the non-raw spinlock_t global_cpu_snapshot_lock, which nests a
+sleeping lock inside raw pretimeout_lock and triggers a lockdep invalid
+wait context splat under CONFIG_PROVE_RAW_LOCK_NESTING.
+
+On CONFIG_PREEMPT_RT, nmi_trigger_cpumask_backtrace() can also busy-wait
+with mdelay(1) for up to 10 seconds (NMI_BT_TIMEOUT_SEC) while hard IRQs
+and preemption are disabled.
+
+On architectures whose backtrace IPI is maskable (such as arm64 without
+SDEI or pseudo-NMI), another CPU spinning in
+watchdog_pretimeout_governor_get() with hard IRQs disabled cannot service
+that IPI until the 10-second timeout expires.
+
+Protecting wdd->gov with RCU and waiting with synchronize_rcu() in
+watchdog_unregister_governor() would avoid holding the raw spinlock across
+the governor callback.
+
+[ ... ]
+
+> @@ -205,7 +205,7 @@ void watchdog_unregister_pretimeout(struct watchdog_d=
+evice *wdd)
+>  	if (!watchdog_have_pretimeout(wdd))
+>  		return;
+> =20
+> -	spin_lock_irq(&pretimeout_lock);
+> +	raw_spin_lock_irq(&pretimeout_lock);
+>  	wdd->gov =3D NULL;
+> =20
+>  	list_for_each_entry_safe(p, t, &pretimeout_list, entry) {
+> @@ -215,5 +215,5 @@ void watchdog_unregister_pretimeout(struct watchdog_d=
+evice *wdd)
+>  			break;
+>  		}
+>  	}
+> -	spin_unlock_irq(&pretimeout_lock);
+> +	raw_spin_unlock_irq(&pretimeout_lock);
+>  }
+
+[Severity: High]
+Does watchdog_unregister_pretimeout() still call kfree(p) while holding
+raw pretimeout_lock?
+
+kfree() enters slab_free() -> free_to_pcs() / __slab_free(), which acquire
+regular spinlock_t locks (such as cpu_sheaves->lock and n->list_lock) that
+can sleep on CONFIG_PREEMPT_RT and trigger lockdep invalid wait context
+reports under CONFIG_PROVE_RAW_LOCK_NESTING.
+
+Saving the unlinked entry in a local pointer and calling kfree() after
+raw_spin_unlock_irq(&pretimeout_lock) avoids freeing under the raw lock.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212072755.5233=
+8-1-shanshanzhang711@gmail.com?part=3D1
