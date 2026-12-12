@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797058676;
-	b=M4J98vsNPwimJYVciUtFoRlC6s6vWz/IrhUEJs4agjIzCcwNHzLRCb1Wc1fCYAWwpOV0
-	 v198em+aF/iy4/fd2VPw1LsA5lwf7ckkiWt/ZTtdqMStE0f0FFQfBrk7vRbnGwqWFCC8N
-	 8v2kAFb7pNwC1qgzPQ/LQ0L7I6O7wzTIVnh1AQQoa1h8Urm9OTRnT40AaxWdmdM87kHbI
-	 sseqLdB4X+dxsF2a8C0KQJsx7mJ5ffFNGiP8PqwP1UXSkAnO+pHtdfV7WK3/AIaG0gRFG
-	 tkKJ0wsO2jPb6XpRHQ20Ugw8s5j+/88Y73x/ML1jx3/ymtDtPuE6L9m0gsjrtxtVysw==
+	t=1797058969;
+	b=MejzX60ermiZm1mNj5lSS6zLhXhgJzN1Fwu79cehKi1V/1bnBGJd9H55rMokBASpHoRP
+	 2kvWZbAYES7CB4WtdXhqJN4RP8+VYrs5n0CrV2iqH0DUwepZesR7Z9+gEqVLWkvPDGWfQ
+	 Uqlt3U9QL2Pjrx8PoxLFh+G7qY3fiWqLfJw+afeMA9b5n9jrSiwhnQOhurpeqidlUDzgu
+	 wm2uFn/M/5DcxfVgPcTgSC6KEXRdYhuL9OUTVMowWRCgidznN/mOZjWLxOqPUuBtZvODB
+	 g1K9HIQ2hgH7PNgFcRHVfvc5rFApspOtRLSoZmQVjyMC2zU0aBccGeDoJDjWsWqHhoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797058676;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Q49yLnJofFP1MH0YHMr9AJGY3CIbW/2gQHL+e2lcMz8=;
-	b=TWJTDeuGh3wxkFUEix6mRZ+kLtSQ8/6YgwcnClk4OAPE8bTJVXVUpCRWJodPprpRInrV
-	 mCkH5ds9x+gr0EAb3KLc3NQ2YCBVyeNif/65Ps5tFkIYF/Jixs+ZsPiDuk3jhhXTkGXq0
-	 sP+HF7uVek4x/vyKmI28zw5E/e7xb+IzVK9DOtYuyj0k7zCJAaY6Xcd04L8AslkNytixl
-	 ESR7mwedyeL4qJPtLnuvMupt/26Izo0a56Mr70vkhPi+Mc3SOIGzao42MsjqCYSczEFVT
-	 mPSD/0KJ8pxYVvUq8gf6MzKHAHZU9AgAhNIP/FuAvIXWYrG6mT/xjtgzUZ6wb5a+k8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797058969;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=Mj5gWy9pMxEEG4ikmk+ga3thTAWrUfk84lsjuabERqk=;
+	b=nwI5e4diB0HEXo6UebpjVx0UfQluH1iz5uHXjLkd/LlkLS0hAOuFaftwEkLDb28p7UYS
+	 I5klkHUP1ECpmxtW8Z+CdtKzPaVO32AybYS/GRLH2hNf3U2PsdgYs0D3Jm5Z3IK5Oa88X
+	 oTjZjr1VuoUKQG6fD74YDZEtmPXmvm9ixFfNrR13KAUyVRwYJUVa1EE0WkG3ynRVUkYPK
+	 NKtOKpJPVwduSp8ki0NSsTlpt8kPF9GPKt+hec2fvhVGuTzRIVruw23t/hzfJoumhz98y
+	 wk6HzfAwqFzv9zSSa1l6hrUjFSTnOyCjcKAhf0GppmXSTIVKgnYVhGYRhYByUA7GGhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=o+4OXLjk;
-	arc=none smtp.remote-ip=95.215.58.49
-Received: from mta1.migadu.com (out-49.mta1.migadu.com [95.215.58.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=codeconstruct.com.au;
+	spf=pass smtp.mailfrom=codeconstruct.com.au;
+	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=CSIVyWTs;
+	arc=none smtp.remote-ip=203.29.241.158
+Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D94E606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 06:57:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D94E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8A12606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 07:02:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8A12606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=o+4OXLjk
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=L592qmodmDpwI0K0YT/4XPpRcbc1x5Zb7MHVNvx3HUU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797058673; v=1; x=1797663473;
- b=o+4OXLjkCSTDP+4M7/TnU+PNUqFejhA4lFLmfiLwBgMg2p3LlZYA8Vp6lGsOST/L/PI+M+FF
- vitjnxrZ+L0pDZeRL8yRGREJSnQomPQvSxtXTSUKV/wHoj/D5rZyhQSCR5h/rLD4bjUQZUJi6kK
- Oa/YyDwoqwiKK1vPZ/8i1/cU=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 8b73e6953f7ea8dd;
-	Sat, 12 Dec 2026 06:57:53 +0000
-X-Mizu-Trace-ID: 8b73e6953f7ea8dd
-X-Migadu-Flow: FLOW_OUT
-From: Lance Yang <lance.yang@linux.dev>
-To: hca@linux.ibm.com,
-	muchun.song@linux.dev
-Cc: akpm@linux-foundation.org,
-	osalvador@suse.de,
-	david@kernel.org,
-	gor@linux.ibm.com,
-	agordeev@linux.ibm.com,
-	borntraeger@linux.ibm.com,
-	svens@linux.ibm.com,
-	gerald.schaefer@linux.ibm.com,
-	luizcap@redhat.com,
-	liam@infradead.org,
-	vbabka@kernel.org,
-	rppt@kernel.org,
-	mhocko@suse.com,
-	arnd@arndb.de,
-	kasan-dev@googlegroups.com,
-	linux-mm@kvack.org,
-	linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/7] mm: make page-table allocation orders generally available
-Date: Sat, 12 Dec 2026 14:57:44 +0800
-Message-ID: <20261212065744.40528-1-lance.yang@linux.dev>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261210115613.2684136-2-hca@linux.ibm.com>
-References: <20261210115613.2684136-2-hca@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=CSIVyWTs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=codeconstruct.com.au; s=2022a; t=1797058966;
+	bh=Mj5gWy9pMxEEG4ikmk+ga3thTAWrUfk84lsjuabERqk=;
+	h=Subject:From:To:Cc:Date;
+	b=CSIVyWTst8G/rQv4Kenikb7SxxfAo0vuhvgoXtcwjNqZboC77gBhZIvdI6qH9pcSP
+	 MBCLWbuCULSLgFRltJQkLFmXFKNniegC49I5kzLhC4YNXwJeORJHvgxrxZpZAFiK5P
+	 2xGeo/wzvZzgktv4t54tAd7CmgXcEypR3oBeJLwQGPvSea7tn1Dg2gks9t7iCiBQET
+	 dWG2vgXExtDV4FF/7fakr2jXJFr294vofSSdwArfhWrbuYPcSB/jiT7zpGLmCqbTeF
+	 ec948ZJXaPAHmGMfV7b9q1q+iSX+0l9cm+Vdx9EHExYSYhiBMp1FhffVf0mDooToxe
+	 Ik29iWT36ncQg==
+Received: from [192.168.68.117] (unknown [180.150.112.139])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 9D7A060866;
+	Sat, 12 Dec 2026 15:02:46 +0800 (AWST)
+Message-ID: <a19015d03d889bffd20be3c6d02d0a24cd2cbcb2.camel@codeconstruct.com.au>
+Subject: [GIT PULL] nuvoton: First batch of ARM devicetree changes for v7.5
+From: Andrew Jeffery <andrew@codeconstruct.com.au>
+To: soc <soc@lists.linux.dev>
+Cc: linux-arm-kernel@lists.infradead.org, openbmc@lists.ozlabs.org, 
+	linux-kernel@vger.kernel.org, Joel Stanley <joel@jms.id.au>
+Date: Sat, 12 Dec 2026 17:32:46 +1030
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,37 +64,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
+Hello SoC maintainers,
 
-On Thu, Dec 10, 2026 at 12:56:07PM +0100, Heiko Carstens wrote:
->From: Muchun Song <songmuchun@bytedance.com>
->
->PMD_TABLE_ORDER and PUD_TABLE_ORDER describe the allocation that
->backs a page-table level, but their defaults live in
->asm-generic/pgalloc.h. Generic page-table users outside that header
->therefore cannot rely on them.
->
->Move the defaults to linux/pgtable.h, add the corresponding P4D order
->and initialization hook, and make the generic P4D allocator honor both.
->Architectures that need multi-page tables can now override the orders
->and initialize the complete allocation, while the default remains
->order zero.
->
->Signed-off-by: Muchun Song <songmuchun@bytedance.com>
->Tested-by: Heiko Carstens <hca@linux.ibm.com>
->Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
->---
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4=
+:
 
-We now have:
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-    Level   Allocation order   Initialization
-    PTE     0                  kernel_pte_init()
-    PMD     PMD_TABLE_ORDER    pmd_init()
-    PUD     PUD_TABLE_ORDER    pud_init()
-    P4D     P4D_TABLE_ORDER    p4d_init()
+are available in the Git repository at:
 
-I like the symmetry, nice work!
+  https://git.kernel.org/pub/scm/linux/kernel/git/bmc/linux.git tags/nuvoto=
+n-arm-7.5-devicetree-0
 
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
+for you to fetch changes up to ab4a5520322a625b314febfd7d695424097fc2b2:
+
+  ARM: dts: nuvoton: npcm7xx: Add nuvoton,sysgcr to watchdog nodes (2026-12=
+-04 11:52:50 +1030)
+
+----------------------------------------------------------------
+nuvoton: First batch of ARM devicetree changes for v7.5
+
+Only a couple of fixes this time around, for the PECI and WDT
+controllers.
+
+----------------------------------------------------------------
+William A. Kennington III (2):
+      ARM: dts: nuvoton: npcm7xx: Fix PECI controller reg offset in APB
+      ARM: dts: nuvoton: npcm7xx: Add nuvoton,sysgcr to watchdog nodes
+
+ arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
