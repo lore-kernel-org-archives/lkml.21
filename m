@@ -1,109 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797085473;
-	b=cAZ2rYvBr5//5BsgAtaWhanIYyv4caCQ7BPYk5Bp0zdZASSZAdAOeOlzhCfNWa6M3nKN
-	 iNjUZHJPSUt6NAT96QWHRm8UDONRNYgK4XiZ8qWbr4IYgPS6uvoUNX+wVoIyXWk9rLW43
-	 di8VAI35i2flW1UWp+5hkijN6ue/k+/TAJLWGue5LfdgNmzN0x6wNOC2iKjw+hW6WYmyp
-	 6NfmzfsnYwGS7ocbS0/eU7CElfAmao9BKUEC5fLdfLzp+7mbT3xq5AZ4btRkd9zGtdLUv
-	 4tMfKT4lpm/jxLXW8h9OCkUwO1KR9GWkjdpEib9Vlw5Zp+Ktf2KNTWU46ubSKnRhNtA==
+	t=1797085577;
+	b=C9+9v3XNMb3iavkz7y6rEa2Tr4fOfqxFyTIPPD50lhtQSTUWCWgyniUmU5orVAF5F12n
+	 A8XqW8T4N//+CEbe78GV9Azi6ZaMDizahoaYWUXjvhaFkNDlqrSCkkKblEAhuOvcdFt0d
+	 dEz5QQomrbYj8J39c7/PA8ki2uqsqS5Sutq8GbFxBMfBwJT9EPJOQUwZJ7YaNcnmcZPmC
+	 KZ5wUw2sIoxVR5wqlDA0oZBDqsfbGyOiOXiUMC6ae6uoiSzvVY4+7UxmN/02pmrBzm3ax
+	 yRVMnYPInjucucBRgdBqjIK0qp2gUAi+3ckFXXYErEyuZU1OPtLZbrJB4NQt78RZxJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797085473;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=5n6M7/WAFLWOPicaFG66egeik7N6VwR0hDbrzrGvIno=;
-	b=Zq2sjrBLnTX0KUb3Mhv/wIGIiZz7ZkZFFBNLMIlCvDxRsHo8wASepgrCiWPtiKQLaxA6
-	 Enc1Z0TV/QtgRpbVXq7yntNNj8Avy562fOWPaRf0wba2BOb4EeKgQfOiSBZYLvHhUoXhY
-	 7ziWZJODcsGcTQzkvCv4c+vE7cInpgEnpAS2rLMeVgM/vtr7haJCGk3GmO/ihsIT5HL2F
-	 0qNA8WKoUlXbgoJ5igiVmH7gP6PDQodj0Z2XqwkFK95uDrTv6TEvAHtCwG5d2sp6XURtD
-	 F7FuMZ6bBe5tbgFTkBfE4MAuPRAjQo0iC/7n8HdmYSymffQt0Z0Fe0iwOJ0/bX+Y4QQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797085577;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=LhDftLj0XMyOZ+/vjlFAqc+VJHWEYjt3AhUIxItOHTI=;
+	b=AipblESXGypyNAAth0BLo+HcI+4fSJcvtjjZDcGKD1XhFVI2l8gbxC8adhH9QBW4qsBx
+	 iT3ZHH15QMNxo4+K2e2FVw+NRaArgfUJaiC3w7nQja8vlPDeNmTnAnAnrLskKUyJxm+kw
+	 VMMUUqME+YGVpr2B/5+lKQxxSuKf1tiRhxNT4rQ/xPwCh6Og7bmAmdFtjsCmYqoKY3EN0
+	 isDkuJl1lPUQM1c3LrXAaRpXGU0FVTAnE3xqcaGxbMTTevXrzyC6XBl5A0gnVl8ZoU9+d
+	 JJClFfmdX//No+LIGsei+FUOuUj7IEBqH4o+OQABvMPdXlw8Wvl0Szdv+wSGa5ksRsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=jaNgynMq;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=SiTFwzD0;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=jaNgynMq;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=SiTFwzD0;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=cnXxb8pi;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36A32606A327;
-	Sat, 12 Dec 2026 14:24:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36A32606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15B18606A31A;
+	Sat, 12 Dec 2026 14:26:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15B18606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=jaNgynMq;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=SiTFwzD0;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=jaNgynMq;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=SiTFwzD0
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 5BE2D1F832;
-	Sat, 12 Dec 2026 14:24:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797085471; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5n6M7/WAFLWOPicaFG66egeik7N6VwR0hDbrzrGvIno=;
-	b=jaNgynMqCBRfXX3ftTWJNesX7uwzdovsuxeTUBMe74PXU+Xa2wqI3RGlKvGp4X6dXLbtcV
-	nJc17/FsLH8N2ytK8LcAmYzuNYN3ddUrV37t+KF2guaLSnb7RtM+fAJt4KGbZh7DU0gB+H
-	JoHfiOXOx53Q9CQ3seApk3RoezSEBwE=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797085471;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5n6M7/WAFLWOPicaFG66egeik7N6VwR0hDbrzrGvIno=;
-	b=SiTFwzD0KqpMNY3N590NcAYgqgQT/rS27LT4xjTRPqj/Y1simQ7+f/+OqET3sdvh5jQb8d
-	qq5W5cfyC9Bx4xDQ==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797085471; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5n6M7/WAFLWOPicaFG66egeik7N6VwR0hDbrzrGvIno=;
-	b=jaNgynMqCBRfXX3ftTWJNesX7uwzdovsuxeTUBMe74PXU+Xa2wqI3RGlKvGp4X6dXLbtcV
-	nJc17/FsLH8N2ytK8LcAmYzuNYN3ddUrV37t+KF2guaLSnb7RtM+fAJt4KGbZh7DU0gB+H
-	JoHfiOXOx53Q9CQ3seApk3RoezSEBwE=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797085471;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5n6M7/WAFLWOPicaFG66egeik7N6VwR0hDbrzrGvIno=;
-	b=SiTFwzD0KqpMNY3N590NcAYgqgQT/rS27LT4xjTRPqj/Y1simQ7+f/+OqET3sdvh5jQb8d
-	qq5W5cfyC9Bx4xDQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id D81A5134B1;
-	Sat, 12 Dec 2026 14:24:30 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id bgvqKR5ZHWskTAAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 14:24:30 +0000
-Date: Sat, 12 Dec 2026 15:24:30 +0100
-Message-ID: <87a4mawp9d.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: aladex@gmail.com
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	linux-input@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v6 0/3] ALSA: usb-audio: Make the EPOS GSX 1000 v2 volume ring work
-In-Reply-To: <20261212-gsx1000-v6-0-70a833d73e24@gmail.com>
-References: <20261212-gsx1000-v6-0-70a833d73e24@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=cnXxb8pi
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=LhDftLj0XMyOZ+/vjlFAqc+VJHWEYjt3AhUIxItOHTI=; b=cnXxb8piLyxt/Z/puUaBtY8I8U
+	0GsNJn8tQkyuKrAtzRgZMrgEdAR+eo/TJ1veHKc544nQrnDH3o1pLPOhtKqzOpwvpVfKhSlEn14Le
+	N1eoTogHXAWTLB92XyUsF57sCI70nrsNWNmh4CmRIzL7k60HylDE93kolJ5tcbcXSf7cwY6Vl0vO6
+	97OvlaNP/wM4a+xlruqtDj7i4KdMPjYPJGd5XHEAHUwY0jV1oE2h/IxHGts4CFghQHmW1IcFxGCAa
+	tJ0oshwNpoU0ybECPn/CI7Tbje+x/HtWIDhhF9sFEZHFQS8gHsF1uCtbmYzkDo0/7yTRtk8kginH6
+	0kQk9rIw==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: Eric Anderson <ejona86@gmail.com>, Lee Jones <lee@kernel.org>,
+ Tobias Schramm <t.schramm@manjaro.org>,
+ Sally Haj <sallysocial-int@yahoo.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>
+Cc: Sasha Levin <sashal@kernel.org>, linux-rockchip@lists.infradead.org,
+ stable@vger.kernel.org, regressions@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+Subject:
+ Re: [REGRESSION] mfd: rk8xx: Pinebook Pro (RK3399/RK808) fails to power off
+ completely since v7.3.6
+Date: Sat, 12 Dec 2026 15:26:07 +0100
+Message-ID: <KCIqOeZDQniCrShAAuf3Ag@sntech.de>
+In-Reply-To: <d4e53c81e2f79ea89d43a1011bc7522af771f967.camel@yahoo.com>
+References:
+ <065715c1d0a40709680e50b84bb62803a34da4fb.camel.ref@yahoo.com>
+ <8HbMsgVVQ-up0D36Q2AbZA@sntech.de>
+ <d4e53c81e2f79ea89d43a1011bc7522af771f967.camel@yahoo.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,80 +68,240 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spam-Flag: NO
-X-Spam-Score: -10.80
-X-Spamd-Result: default: False [-10.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
-	FREEMAIL_CC(0.00)[perex.cz,suse.com,gmail.com,vger.kernel.org];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	RCPT_COUNT_SEVEN(0.00)[7];
-	TO_DN_SOME(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com]
-X-Spam-Level: 
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-On Sat, 12 Dec 2026 11:12:09 +0100,
-Andrei Aleksandrov via B4 Relay wrote:
-> 
-> The volume ring of the EPOS / Sennheiser GSX 1000 v2 has never worked on
-> Linux: turning it makes the volume oscillate or run down, and the usual
-> workaround is to disable it with a hwdb rule [1][2][3]. This series makes
-> it behave as on Windows, based on USB captures of the Windows inbox
-> driver (usbaudio.sys + HID, there is no vendor driver):
-> 
-> - the ring sends HID Vol+/Vol- until the volume the host writes to FU 12
->   matches the ring position, and compares it with 1/256 dB precision;
-> - Windows writes fractional dB values from its 0..100 % scale to
->   channels 1 and 2 of FU 12, in 2 % steps per ring detent.
-> 
-> Patch 1 renames the DualSense input handle connect/disconnect helpers
-> so the GSX quirk can share them. Patch 2 replaces the 1 dB FU 12 volume
-> with a 0..100 control that writes the exact values measured from
-> Windows, with a DB_RANGE TLV fitted to them. Patch 3 answers the ring's
-> Vol+/Vol- in the driver with the Windows step: an input handler with a
-> .filter callback swallows KEY_VOLUMEUP/KEY_VOLUMEDOWN from this card's
-> own HID interface only.
-> 
-> With the TLV, PipeWire and PulseAudio map their volume through the dB
-> curve, so the desktop percent differs from the number on the device
-> display (50 on the device shows as 67 %). I'll propose a udev rule to
-> PipeWire that sets ACP_IGNORE_DB for this device; with that rule the two
-> match, tested here.
-> 
-> Only 1395:00b1 is enabled. The GSX 1000 v1 (005e, 00a0) and GSX 1200
-> (005f, 00a1) are likely similar, but I have no captures of them.
-> 
-> The captures, their decoding and a DKMS package of the same code (in
-> use on 7.3) are at https://github.com/Aladex/epos-gsx.
-> 
-> Disclosure: the reverse engineering and these patches were prepared with
-> the help of an AI coding assistant. I reviewed the code, and I tested it
-> on my own device; the captures are from my hardware.
-> 
-> [1] https://bugs.launchpad.net/bugs/1821496
-> [2] https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/3714
-> [3] https://github.com/evilphish/sennheiser-gsx-1000
-> 
-> Signed-off-by: Andrei Aleksandrov <aladex@gmail.com>
+Hi Sally,
 
-Applied to for-next branch.  Thanks.
+Am Samstag, 12. Dezember 2026, 04:16:58 Mitteleurop=C3=A4ische Normalzeit s=
+chrieb Sally Haj:
+> Hi Heiko,
+>=20
+> Thanks for looking into this! I connected a serial console and checked
+> the registered power-off handlers, and it turns out your SYS_OFF_PRIO
+> suspicion was spot on =E2=80=94 specifically, efi_power_off is preempting
+> rk808_power_off.
+
+Thanks a lot for diving that deep into this.
+
+Just for kicks, can you check what happens when you give the rk808
+poweroff a SYS_OFF_PRIO_FIRMWARE + 2 ?
 
 
-Takashi
+Like right now, psci_sys_poweroff  is running as SYS_OFF_PRIO_DEFAULT
+priority (via the legacy handling) and efi_power_off is trying to get in
+front of acpi as you found out - and we sort of need to be more important
+than all of them .
+
+So it would be interesting to see what happens if we try to get in front
+of efi here ;-) .
+
+
+Because while a revert might be the easy choice, this gets us back to
+where this then fails for someone else again, so we get another commit
+in the (short) future.
+
+In the end a revert might still be the short term "solution" I guess.
+
+
+And for a bit more like 2 years we have [a] doing some of the same, and
+only just stopped because of the missing spi atomic transfer (which I
+implemented last month).
+
+Especially because of the "kill off the board power and the kernel does
+some extra steps after the prepare handler" in that patch message.
+
+
+Also there is [b] to content with - some sleep issue in the i2c transfer
+that would actually send the power-off command to the pmic.
+
+
+Heiko
+
+
+[a] https://lore.kernel.org/all/20240730180903.81688-1-sebastian.reichel@co=
+llabora.com/
+[b] https://lore.kernel.org/linux-i2c/20261127-rk3x-atomic-transfer-fix-v1-=
+1-076c94c07241@collabora.com/
+
+
+> Firmware / boot environment:
+>=20
+> =E2=80=A2 Bootloader: U-Boot 2026.04 (Apr 11 2026) -> UEFI + GRUB
+> =E2=80=A2 Relevant boot dmesg lines on 7.3.6:
+> efi: EFI v2.11 by Das U-Boot
+> efi: RTPROP=3D0xf3ea7040 SMBIOS 3.0=3D0xf4f32000 MOKvar=3D0xf3e60000
+> INITRD=3D0xf3e3c040 RNG=3D0xf3e3b040 MEMRESERVE=3D0xf3e3a040
+> psci: probing for conduit method from DT.
+> psci: PSCIv1.1 detected in firmware.
+> psci: Using standard PSCI v0.2 function IDs
+> psci: MIGRATE_INFO_TYPE not supported.
+> psci: SMC Calling Convention v1.5
+> Remapping and enabling EFI services.
+> rk808-rtc rk808-rtc.2.auto: registered as rtc0
+>=20
+> Serial console shutdown comparison:
+>=20
+> =E2=80=A2 On 7.3.5 (works, cuts power cleanly):
+> Serial output stops immediately after systemd reaches poweroff.target =E2=
+=80=94
+> reboot: Power down is never printed, because rk808_power_off() cuts
+> power during do_kernel_power_off_prepare().
+> =E2=80=A2 On 7.3.6 with loglevel=3D7 (fails to cut power, board remains p=
+artially
+> powered with audible coil noise):
+> [  193.983334] systemd-shutdown[1]: Powering off.
+> [  194.211215] xhci-hcd xhci-hcd.5.auto: remove, state 4
+> ...
+> [  194.226940] kvm: exiting hardware virtualization
+> [  194.228469] reboot: Power down
+> No error or warning is printed after reboot: Power down (nothing from
+> rk808_power_off() or i2c-rk3x).
+>=20
+> Inspecting power_off_handler_list, power_off_prep_handler_list, and
+> pm_power_off via /proc/kcore on 7.3.5 shows:
+>=20
+> pm_power_off =3D psci_sys_poweroff
+> power_off_handler_list (SYS_OFF_MODE_POWER_OFF):
+> prio=3D225  cb=3Defi_power_off        (SYS_OFF_PRIO_FIRMWARE + 1)
+> power_off_prep_handler_list (SYS_OFF_MODE_POWER_OFF_PREPARE):
+> prio=3D192  cb=3Drk808_power_off      (SYS_OFF_PRIO_HIGH)
+>=20
+> So on this UEFI-booted Pinebook Pro:
+>=20
+> =E2=80=A2 efi_shutdown_init() (drivers/firmware/efi/reboot.c) registers
+> efi_power_off in SYS_OFF_MODE_POWER_OFF at priority
+> SYS_OFF_PRIO_FIRMWARE + 1 (225), because arm64's
+> efi_poweroff_required()
+> returns true whenever EFI_RUNTIME_SERVICES is enabled and U-Boot
+> advertises EFI_RT_SUPPORTED_RESET_SYSTEM.
+> =E2=80=A2 Commit 128115b520c6 ("mfd: rk8xx: Register poweroff handler in =
+atomic
+> phase") moved rk808_power_off from SYS_OFF_MODE_POWER_OFF_PREPARE into
+> SYS_OFF_MODE_POWER_OFF at SYS_OFF_PRIO_HIGH (192).
+> =E2=80=A2 Because 225 > 192, efi_power_off now runs before rk808_power_of=
+f.
+> U-Boot's efi_reset_system(EFI_RESET_SHUTDOWN) calls
+> PSCI_0_2_FN_SYSTEM_OFF and spins forever (while (1);). On RK3399,
+> TF-A's rockchip_soc_system_off() only toggles a gpio-poweroff pin
+> (which Pinebook Pro doesn't have; it powers off via RK808 I2C), so it
+> never powers off and never returns to Linux =E2=80=94 rk808_power_off is =
+never
+> reached.
+>=20
+> Before 128115b520c6, this was masked because rk808_power_off ran in
+> SYS_OFF_MODE_POWER_OFF_PREPARE ahead of all SYS_OFF_MODE_POWER_OFF
+> handlers.
+>=20
+> Full dmesg from 7.3.6 is attached, and I'm happy to test any patch.
+> Thanks,
+> Sally
+>=20
+>=20
+> On Fri, 2026-12-11 at 13:05 +0100, Heiko St=C3=BCbner wrote:
+> > Hi,
+> >=20
+> > Am Freitag, 11. Dezember 2026, 07:21:28 Mitteleurop=C3=A4ische Normalze=
+it
+> > schrieb Sally A.haj:
+> > > After upgrading from Linux 7.3.5 to 7.3.6 on a Pine64 Pinebook Pro
+> > > (RK3399 + RK808 PMIC), `poweroff` no longer powers the hardware off
+> > > completely.
+> >=20
+> > This is more of a gathering of infos, where I stepped through the
+> > code to
+> > see what happens where:
+> >=20
+> > - The pinebook pro was added back in 2020 [0] with the
+> >   system-power-controller property already in place
+> > - I assume power-off worked at that point
+> >=20
+> > - Back then the mfd/rk808.c was still using the pm_power_off function
+> >   pointer, it was "only" converted to the sys_off_handler in 2023 [1]
+> > - the pm_power_off callback converts to sys_off_handler in the
+> >   SYS_OFF_MODE_POWER_OFF + SYS_OFF_PRIO_DEFAULT stages [2]
+> >=20
+> > So the only difference is the SYS_OFF_PRIO-level right now, between
+> > working in the beginning and not-working now it seems.
+> >=20
+> > Sadly I don't have a Pinebook Pro myself to see what's up, so kernel
+> > logs would definitly be appreciated.
+> >=20
+> > Ideally also the ones from shutdown itself, but I don't know if you
+> > have a serial console on your device.
+> >=20
+> >=20
+> > Heiko
+> >=20
+> >=20
+> > [0]
+> > https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/comm=
+it/?id=3D5a65505a6988443b211d3bf3f5bb5b79907c33b9
+> > [1]
+> > https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/comm=
+it/?id=3D4fec8a5a85c495851007084e632b7f3f87cb7bdb
+> > [2]
+> > https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree=
+/kernel/reboot.c?id=3D4fec8a5a85c495851007084e632b7f3f87cb7bdb#n650
+> >=20
+> > > Symptoms:
+> > > - Userspace shutdown (systemd) completes cleanly in ~4 seconds and
+> > > the
+> > >   display turns off.
+> > > - However, the board remains partially powered: faint
+> > > electrical/coil
+> > >   noise is audible from the underside of the laptop, and leaving
+> > > the
+> > >   laptop powered off for 2-3 days drains the battery to 0%
+> > > (observed
+> > >   twice: 33% -> 0% over 72h, and 22% -> 0% over 64h).
+> > > - Booting back into 7.3.5 and running `poweroff` powers the laptop
+> > > off
+> > >   completely (completely silent).
+> > >=20
+> > > Hardware & environment:
+> > > - Device: Pine64 Pinebook Pro (rk3399-pinebook-pro.dtb)
+> > > - PMIC: Rockchip RK808 on i2c0 (i2c@ff3c0000/pmic@1b, system-power-
+> > > controller)
+> > > - Storage: NVMe SSD (BIWIN CE430T5D100-512G on RK3399 PCIe)
+> > > - Boot: UEFI + GRUB (Debian forky/sid arm64)
+> > > - Last known good: 7.3.5 (Debian linux-image-7.3.5+deb14-arm64
+> > > 7.3.5-1)
+> > > - First known bad: 7.3.6 (Debian linux-image-7.3.6+deb14-arm64
+> > > 7.3.6-1)
+> > >=20
+> > > Suspected commit:
+> > > Between 7.3.5 and 7.3.6, the only rk8xx / rk3399 poweroff change
+> > > is:
+> > >   128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic
+> > > phase")
+> > >   (backported to 7.3.6 as 725b4ba6e592)
+> > >=20
+> > > In 7.3.5, rk808_power_off() was registered in
+> > > SYS_OFF_MODE_POWER_OFF_PREPARE (before syscore_shutdown() and
+> > > local_irq_disable()), and cut power cleanly on this RK3399/RK808
+> > > board.
+> > > In 7.3.6, registering it in SYS_OFF_MODE_POWER_OFF (atomic phase,
+> > > using
+> > > i2c-rk3x polling after syscore_shutdown() / local_irq_disable())
+> > > fails
+> > > to power off the RK808 rails on Pinebook Pro.
+> > >=20
+> > > #regzbot introduced: 128115b520c6b61afbffd01809cfc3e8cbb78516
+> > >=20
+> > > Happy to test patches or collect additional debug output (e.g.
+> > > console
+> > > logs with `quiet` removed) if helpful.
+> > >=20
+> > > Thanks,
+> > > Sally
+> > >=20
+> >=20
+> >=20
+> >=20
+>=20
+
+
+
+
