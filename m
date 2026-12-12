@@ -1,95 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.76.5.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797048817;
-	b=LWhec+cZZ5s7Vq/ShNS2syNnTs5zGffEBUVkrM4JJGgyPEjnVrTBNFFFzoMCYVd9g+Vg
-	 6ML7RIlu+Y02RBUfPJtnLMF7KrH7iyUuT/3QA+5B13iSS5JL4fQIN7CW0vVdPeTTZcvur
-	 6Mx37bmioG33LJlXB7fqI9hZmVlXO1TIJHvMrsF91o1LrmjJmqeuM1hN6GxnvcXmiSr5+
-	 zWbNDCNuTrsz4j7o6ZMDX2BguLh2mbiIPBe+aDWSqN6ef4wbUOoJUTgikpq4oXpRbA9zV
-	 mJ2kMJ0UM8EtAXt3+fG7+YvUKIwRP3fg8z9aum9Wyd3B5BE2vql5YC+8kqoA24NHi4Q==
+	t=1797048943;
+	b=eUmZnqtNQgqlKgHfsxZyps9ONfvcRw83LvK4mTdcLWOF6QoZbpG/6uP7bzwoNVPjP6YO
+	 yJWCut7AunDIRVwsRsw14xF+HEiGh31ZJoDO8I4rwjqXG15rv2pZhB96icMkPE8oCDQwG
+	 mZSEjWbthCb6c/auFA4q4gJmQI7HAgr31Jcs273ivFrq4R8ZTpGhT6YPQTVkrrE17MLfK
+	 1Bf1jXc7qHslxgbverSpcdTUgGvovBTmE8Dnx944HU73YzuE6guQYf6ewumRfdi3h4yBc
+	 UUzeB36gscdc0rKDK04gZARZxbqCeh22IRvL7IXp6PFffUxkSzDL2GboGcxVz8r12Lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797048817;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=MMf4AxZurEkTvCzRWFN3vYaKKZtrzz1CQgUuyZW83/I=;
-	b=RUlV8Io5oT8/gdmacZYu+0JONkhwvJngvDI8rMtzfystmQRk29x45kp59WM/D14hSVXQ
-	 b151W18FTA4QtKkXdLU2qMCXzfrgY/ctpuHtepDsOjxaPGToqTaxm52HVhoppd3K+LfLk
-	 iPHe5JHkaaZvATcisIlmxoBB4cpYjNZJKMLDpjJ7HzyeNo3zP3ncoSsQkI5DpftGdSzqz
-	 89Hf56q79V5x5MensBBzSFYNntx+6b57ZYUPrrIrSevey7l+GU681uzHzn6+AVSHItjUt
-	 nl+g7hrULB48IkyPkdtHVB0S+SJ+1gKfwxZ1BnoE89rRUZBvhiHEO61GekgmoiyEBxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797048943;
+	h=DMARC-Filter:X-MD-Sfrom:X-MD-SrcIP:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 DKIM-Signature;
+	bh=ge4/EB4xYN6oIti2MEVhb6pZ8lkmifOFuvyuiRG/6bM=;
+	b=odck0SxCOEs2hVUADBJimOT1ygUd5HbsmFqrPqZQ8p3YUxpAiSbE6m1bPDvY/Cd93q5g
+	 KHj+U2kSqKpW/QSWOvSz5fx03FC8Y1fEyd1FMKifPGKfXKUSVI/WPp1zi+wrpBwWXd3Zh
+	 nVsg1LqKQZhxVokEVTrapP4o1tVzUSBDPJRuTPKOSRf9YmELIIBm8dQHKWcmIfPTktQlf
+	 vihGrMJogYPgMie2uvBr1C3gsYcteq2UxpkUgOy3+UBSo/hIboyuFDV0HX/4WPOOo4tCg
+	 rK4ziN17qbftC6PUgAHqjDr1BAE22KOWjDAufhv8wrTk35Dz5hk8ChQy+GYq9u+QVgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=akb0k9Fj;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D7F7606A31D;
-	Sat, 12 Dec 2026 04:13:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D7F7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	dmarc=pass header.from=baidu.com;
+	spf=pass smtp.mailfrom=baidu.com;
+	dkim=pass header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=QNhHvtPy;
+	arc=none smtp.remote-ip=180.76.5.236
+Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
+	by smtp.subspace.kernel.org (Postfix) with SMTP id D287A606A31A;
+	Sat, 12 Dec 2026 04:15:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D287A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=baidu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baidu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=akb0k9Fj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797048816; x=1828584816;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=MMf4AxZurEkTvCzRWFN3vYaKKZtrzz1CQgUuyZW83/I=;
-  b=akb0k9FjJWm1AaVhNeRs0mUR4913ohJZG2KGOwZMhTXzdv84G7dVhW2v
-   0gE60dmQoXlrHu03vcExol7JOyWzZ+4nywaEsmwcVeLKTuKAxGwEFZCgn
-   AakM3UOWdvuWxbcIse6JM84sjjyE+0RUTIGJtVs/+o72DINg+NB/4KUL/
-   CIssh9pE5xrgc2FpWEeVmhrfgWEW5AiORt4jPm/API2HkCTisOE8DTZnQ
-   GRdU6RHiVlvQD2TWIyRlT1nlxAoOtq3dGXrT3o5epz5xRzvS7KtCV8zLd
-   o7trju/d31x8N9B4IoVRG3i/z7qNYB72HzHR5p88F52a0D9h6UnwL2Ts+
-   A==;
-X-CSE-ConnectionGUID: QhkeIG7iRAOBU/+aGV+7Kw==
-X-CSE-MsgGUID: DfTtRaExRFCcZpG9MmXx5Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6053202"
-X-IronPort-AV: E=Sophos;i="6.29,95,1794902400"; 
-   d="scan'208";a="6053202"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 20:13:36 -0800
-X-CSE-ConnectionGUID: ncUmi+yzQgWa3n3/G+KUmQ==
-X-CSE-MsgGUID: iSV11umrSSyzh9SRXjdl3Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,95,1794902400"; 
-   d="scan'208";a="16164335"
-Received: from allen-box.sh.intel.com ([10.239.48.101])
-  by fmviesa007.fm.intel.com with ESMTP; 11 Dec 2026 20:13:31 -0800
-From: Lu Baolu <baolu.lu@linux.intel.com>
-To: iommu@lists.linux.dev,
-	x86@kernel.org,
-	linux-coco@lists.linux.dev,
-	kvm@vger.kernel.org
-Cc: Jason Gunthorpe <jgg@ziepe.ca>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	yilun.xu@linux.intel.com,
-	xiaoyao.li@intel.com,
-	Chao Gao <chao.gao@intel.com>,
-	Binbin Wu <binbin.wu@linux.intel.com>,
-	linux-kernel@vger.kernel.org,
-	Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	Lu Baolu <baolu.lu@linux.intel.com>
-Subject: [PATCH v4 6/6] coco/tdx-host: Enable trusted DMA on IOMMUs on TSM connect
-Date: Sat, 12 Dec 2026 11:59:40 +0800
-Message-ID: <20261212035940.504658-7-baolu.lu@linux.intel.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212035940.504658-1-baolu.lu@linux.intel.com>
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=QNhHvtPy
+X-MD-Sfrom: lirongqing@baidu.com
+X-MD-SrcIP: 172.31.3.11
+From: "Li,Rongqing" <lirongqing@baidu.com>
+To: Bjorn Helgaas <helgaas@kernel.org>
+CC: "Rafael J . Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, "linux-acpi@vger.kernel.org"
+	<linux-acpi@vger.kernel.org>, "linux-pci@vger.kernel.org"
+	<linux-pci@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, Henrique de Moraes Holschuh <hmh@hmh.eng.br>,
+	"ibm-acpi-devel@lists.sourceforge.net" <ibm-acpi-devel@lists.sourceforge.net>
+Subject: =?gb2312?B?tPC4tDogWz8/Pz9dIFJlOiBbUEFUQ0ggdjRdIFBDSS9BQ1BJOiBJbml0aWFs?=
+ =?gb2312?B?aXplIHRoZSBoYW5kbGUgaW4gYWNwaV9nZXRfcmNfcmVzb3VyY2VzKCk=?=
+Thread-Topic: [????] Re: [PATCH v4] PCI/ACPI: Initialize the handle in
+ acpi_get_rc_resources()
+Thread-Index: AQHdh6kcdWZIIuO26kmty4bJv1Zh37dYBxEAgADIAsA=
+Date: Sat, 12 Dec 2026 04:15:20 +0000
+Message-ID: <6eebe14c85a64605957d8dc4ec91d989@baidu.com>
+References: <20261209064657.2127-1-lirongqing@baidu.com>
+ <20261212001802.GA2299406@bhelgaas>
+In-Reply-To: <20261212001802.GA2299406@bhelgaas>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+Content-Type: text/plain; charset="gb2312"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,299 +67,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
+	s=selector1; t=1797048932;
+	bh=ge4/EB4xYN6oIti2MEVhb6pZ8lkmifOFuvyuiRG/6bM=;
+	h=From:To:CC:Subject:Date:Message-ID:Content-Type;
+	b=QNhHvtPyQYkoj/RTA2W8U6C2pD0R+t5yeA43jyEjai8SpfAol8pNLRljqk+OUyPo/
+	 LL8sy1bBuMfmmkq1zw4gvLHyj3nLOMWVP7bab6yWdhI+gYE0oHYfvJz+rlxavMnXoH
+	 rl0zAvjO+vZbz3Lpr+K8rdyRMjIUa/lOJOAkl1It7wcZYpW78lxSZd2zA/cXRU+oDf
+	 nQMY6dC0YaN/+1CSvegKbVvKipAJHWorLXIMt80PwgJSAiMguzSEn7w5t/2Cvdk1Ew
+	 aB0vyo1GSfSsTnGBaqgED9aUrEy/vvDwJzvFXALcjmtqzk2g7Lv9ZNKLxZ9D973LP6
+	 fPDrTIzc9hsJA==
 
-Assigning a device to a TD for private memory access requires DMA from
-that device to be translated by structures controlled by the TDX module.
-An Intel IOMMU with trusted DMA support provides a parallel set of
-translation and invalidation resources for this purpose, initialized
-when TDH.IOMMU.SETUP puts the IOMMU into TDX mode while the host keeps
-the regular translation path.
-
-Issue TDH.IOMMU.SETUP on demand when the first device behind an IOMMU
-connects through the TSM, rather than for every capable IOMMU at probe
-time, to avoid paying the resource cost (TDX metadata pages and half
-of the domain ID space) for unused IOMMUs. A mutex serializes setup so
-concurrent connects behind the same IOMMU set it up only once.
-
-Keep an IOMMU in TDX mode until tdx-host unregisters the TSM, then run
-TDH.IOMMU.CLEAR for each configured IOMMU. Exiting TDX mode on the
-last device disconnect could let the host allocate from the upper domain
-ID range before a reconnect (such as after a link error), causing a
-subsequent TDH.IOMMU.SETUP to fail.
-
-The IOMMU_MT parameter page lists two contiguous buffers for the
-trusted invalidation queue, followed by the metadata pages. The TDX
-module reports how many metadata pages it needs in its global metadata.
-All of them are allocated as one physically contiguous block to keep
-the bookkeeping simple. The parameter page itself is only read by
-TDH.IOMMU.SETUP, so it is freed right after the SEAMCALL.
-
-If TDH.IOMMU.CLEAR fails, leave the IOMMU_MT pages allocated and keep
-the IOMMU acquired in the VT-d driver since the TDX module may still
-reference them; later setup attempts (including after module reload)
-will fail with -EBUSY.
-
-Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
----
- drivers/virt/coco/tdx-host/Kconfig    |   1 +
- drivers/virt/coco/tdx-host/tdx-host.c | 209 ++++++++++++++++++++++++++
- 2 files changed, 210 insertions(+)
-
-diff --git a/drivers/virt/coco/tdx-host/Kconfig b/drivers/virt/coco/tdx-host/Kconfig
-index f8c8cc29d46c..285c36e0c68e 100644
---- a/drivers/virt/coco/tdx-host/Kconfig
-+++ b/drivers/virt/coco/tdx-host/Kconfig
-@@ -2,6 +2,7 @@ config TDX_HOST_SERVICES
- 	tristate
- 	depends on INTEL_TDX_HOST
- 	depends on PCI
-+	depends on INTEL_IOMMU
- 	select FW_LOADER
- 	select FW_UPLOAD
- 	select PCI_TSM
-diff --git a/drivers/virt/coco/tdx-host/tdx-host.c b/drivers/virt/coco/tdx-host/tdx-host.c
-index 592a11756b72..66604705a1e2 100644
---- a/drivers/virt/coco/tdx-host/tdx-host.c
-+++ b/drivers/virt/coco/tdx-host/tdx-host.c
-@@ -4,12 +4,17 @@
-  *
-  * Copyright (C) 2025 Intel Corporation
-  */
-+#define pr_fmt(fmt) "tdx-host: " fmt
- 
- #include <linux/device/faux.h>
-+#include <linux/dmar.h>
- #include <linux/firmware.h>
-+#include <linux/list.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/pci.h>
- #include <linux/pci-tsm.h>
-+#include <linux/sizes.h>
- #include <linux/sysfs.h>
- #include <linux/tsm.h>
- 
-@@ -33,8 +38,211 @@ static struct tdx_tsm_link *to_tdx_tsm_link(struct pci_tsm *tsm)
- 	return container_of(tsm, struct tdx_tsm_link, pci.base_tsm);
- }
- 
-+/* These describe the trusted invalidation queue buffers. */
-+#define IQ_BUFFER_PAGES		2
-+#define IQ_BUFFER_SIZE		(IQ_BUFFER_PAGES * SZ_4K)
-+
-+/*
-+ * struct tdx_iommu - Host state of an IOMMU in TDX mode
-+ * @node: Link in tdx_iommu_list
-+ * @params: IOMMU information from the VT-d driver
-+ * @tdx_iommu_id: Identifier returned by TDH.IOMMU.SETUP
-+ * @mt_pages: Pages handed to the TDX module by TDH.IOMMU.SETUP
-+ * @mt_order: Allocation order of @mt_pages
-+ */
-+struct tdx_iommu {
-+	struct list_head node;
-+	struct dmar_tdx_params params;
-+	u64 tdx_iommu_id;
-+	void *mt_pages;
-+	unsigned int mt_order;
-+};
-+
-+/* Serializes setup so concurrent connects can't set up an IOMMU twice. */
-+static DEFINE_MUTEX(tdx_iommu_lock);
-+static LIST_HEAD(tdx_iommu_list);
-+
-+/* @pages holds the IQ buffers first, followed by the metadata pages. */
-+static void populate_mt_param(struct tdx_iommu_mt_param *param, void *pages,
-+			      unsigned int nr_mt_pages)
-+{
-+	phys_addr_t pa = __pa(pages);
-+	unsigned int i;
-+
-+	for (i = 0; i < TDX_IOMMU_MT_IQ_NR; i++, pa += IQ_BUFFER_SIZE)
-+		param->iq[i] = pa | IQ_BUFFER_PAGES;
-+
-+	for (i = 0; i < nr_mt_pages; i++, pa += SZ_4K)
-+		param->mt[i] = pa;
-+}
-+
-+static struct tdx_iommu *tdx_iommu_find(u64 reg_base_addr)
-+{
-+	struct tdx_iommu *tiommu;
-+
-+	lockdep_assert_held(&tdx_iommu_lock);
-+
-+	list_for_each_entry(tiommu, &tdx_iommu_list, node)
-+		if (tiommu->params.reg_base_addr == reg_base_addr)
-+			return tiommu;
-+
-+	return NULL;
-+}
-+
-+/* Allocate the IOMMU_MT pages and issue TDH.IOMMU.SETUP. */
-+static int tdx_iommu_setup(struct tdx_iommu *tiommu)
-+{
-+	const struct tdx_sys_info *sysinfo = tdx_get_sysinfo();
-+	struct dmar_tdx_params *params = &tiommu->params;
-+	struct tdx_iommu_mt_param *mt_param;
-+	unsigned int nr_mt_pages;
-+	unsigned int mt_order;
-+	struct page *page;
-+	void *mt_pages;
-+	int ret;
-+	u64 r;
-+
-+	if (!sysinfo)
-+		return -ENXIO;
-+
-+	nr_mt_pages = sysinfo->tdx_connect.iommu_mt_page_count;
-+	if (!nr_mt_pages || nr_mt_pages > TDX_IOMMU_MT_MAX_PAGES)
-+		return -EINVAL;
-+
-+	/* Only read by TDH.IOMMU.SETUP; the TDX module doesn't keep it. */
-+	mt_param = kzalloc_obj(*mt_param);
-+	if (!mt_param)
-+		return -ENOMEM;
-+
-+	/* IOMMU_MT is only a few pages, so a single block is enough. */
-+	mt_order = get_order(TDX_IOMMU_MT_IQ_NR * IQ_BUFFER_SIZE +
-+			     nr_mt_pages * SZ_4K);
-+	page = alloc_pages_node(params->node, GFP_KERNEL | __GFP_ZERO, mt_order);
-+	if (!page) {
-+		ret = -ENOMEM;
-+		goto free_mt_param;
-+	}
-+	mt_pages = page_address(page);
-+
-+	populate_mt_param(mt_param, mt_pages, nr_mt_pages);
-+
-+	ret = dmar_tdx_acquire(params);
-+	if (ret)
-+		goto free_pages;
-+
-+	r = tdh_iommu_setup(params->reg_base_addr, mt_param, &tiommu->tdx_iommu_id);
-+	if (r) {
-+		dmar_tdx_release(params);
-+		pr_err("TDH.IOMMU.SETUP failed, regbase 0x%llx status 0x%llx\n",
-+		       params->reg_base_addr, r);
-+		ret = -EIO;
-+		goto free_pages;
-+	}
-+
-+	tiommu->mt_pages = mt_pages;
-+	tiommu->mt_order = mt_order;
-+	kfree(mt_param);
-+
-+	pr_info("Trusted DMA initialized, regbase 0x%llx\n", params->reg_base_addr);
-+
-+	return 0;
-+
-+free_pages:
-+	free_pages((unsigned long)mt_pages, mt_order);
-+free_mt_param:
-+	kfree(mt_param);
-+	return ret;
-+}
-+
-+/* Issue TDH.IOMMU.CLEAR and release what TDH.IOMMU.SETUP took. */
-+static void tdx_iommu_clear(struct tdx_iommu *tiommu)
-+{
-+	u64 r;
-+
-+	r = tdh_iommu_clear(tiommu->tdx_iommu_id);
-+	if (r) {
-+		pr_err("TDH.IOMMU.CLEAR failed, regbase 0x%llx tdx_iommu_id 0x%llx status 0x%llx\n",
-+		       tiommu->params.reg_base_addr, tiommu->tdx_iommu_id, r);
-+		/* The pages stay with the TDX module. */
-+		return;
-+	}
-+
-+	dmar_tdx_release(&tiommu->params);
-+	free_pages((unsigned long)tiommu->mt_pages, tiommu->mt_order);
-+	tiommu->mt_pages = NULL;
-+}
-+
-+/*
-+ * tdx_iommu_enable() - Enable trusted DMA on the IOMMU translating a device
-+ * @pdev: PCI device that will use trusted DMA
-+ *
-+ * The first device behind an IOMMU transitions that IOMMU into TDX mode.
-+ * The IOMMU then stays in TDX mode until tdx_iommu_disable_all(), so
-+ * that reconnecting devices don't repeat the setup.
-+ *
-+ * Return: 0 on success and error number on failure.
-+ */
-+static int tdx_iommu_enable(struct pci_dev *pdev)
-+{
-+	struct dmar_tdx_params params;
-+	struct tdx_iommu *tiommu;
-+	int ret;
-+
-+	ret = dmar_tdx_get_params(pdev, &params);
-+	if (ret)
-+		return ret;
-+
-+	guard(mutex)(&tdx_iommu_lock);
-+
-+	if (tdx_iommu_find(params.reg_base_addr))
-+		return 0;
-+
-+	tiommu = kzalloc_obj(*tiommu);
-+	if (!tiommu)
-+		return -ENOMEM;
-+
-+	tiommu->params = params;
-+	ret = tdx_iommu_setup(tiommu);
-+	if (ret) {
-+		kfree(tiommu);
-+		return ret;
-+	}
-+
-+	list_add(&tiommu->node, &tdx_iommu_list);
-+
-+	return 0;
-+}
-+
-+/*
-+ * tdx_iommu_disable_all() - Take all IOMMUs out of TDX mode
-+ *
-+ * Call this only after the TSM is unregistered, so no device can still
-+ * be using trusted DMA. If TDH.IOMMU.CLEAR fails for an IOMMU, the TDX
-+ * module may still own its IOMMU_MT pages, so they are leaked. The VT-d
-+ * driver then keeps the IOMMU acquired and rejects later setup attempts.
-+ */
-+static void tdx_iommu_disable_all(void)
-+{
-+	struct tdx_iommu *tiommu, *tmp;
-+
-+	guard(mutex)(&tdx_iommu_lock);
-+
-+	list_for_each_entry_safe(tiommu, tmp, &tdx_iommu_list, node) {
-+		tdx_iommu_clear(tiommu);
-+		list_del(&tiommu->node);
-+		kfree(tiommu);
-+	}
-+}
-+
- static int tdx_tsm_link_connect(struct pci_dev *pdev)
- {
-+	int ret;
-+
-+	ret = tdx_iommu_enable(pdev);
-+	if (ret)
-+		return ret;
-+
-+	/* TDISP connect flow isn't complete yet. Leave the IOMMU in TDX mode. */
- 	return -ENXIO;
- }
- 
-@@ -122,6 +330,7 @@ static struct pci_tsm_ops tdx_tsm_link_ops = {
- static void unregister_link_tsm(void *link)
- {
- 	tsm_unregister(link);
-+	tdx_iommu_disable_all();
- }
- 
- static bool tdx_supports_tdisp(const struct tdx_sys_info *sysinfo)
--- 
-2.53.0
-
+PiBbK2NjIEhlbnJpcXVlLCBpYm0tYWNwaS1kZXZlbF0NCj4gDQo+IE9uIFdlZCwgRGVjIDA5LCAy
+MDI2IGF0IDAyOjQ2OjU3UE0gKzA4MDAsIGxpcm9uZ3Fpbmcgd3JvdGU6DQo+ID4gRnJvbTogTGkg
+Um9uZ1FpbmcgPGxpcm9uZ3FpbmdAYmFpZHUuY29tPg0KPiA+DQo+ID4gVGhlIEFSTTY0IGhvc3Qg
+YnJpZGdlIGRyaXZlcnMgZm9yIENhdml1bSBQRU0sIEhpU2lsaWNvbiBhbmQgQW5uYXB1cm5hDQo+
+ID4gTGFicyB1c2UgYWNwaV9nZXRfcmNfcmVzb3VyY2VzKCkgdG8gZmluZCB0aGUgQUNQSSBkZXZp
+Y2UgZGVzY3JpYmluZw0KPiA+IHRoZSBob3N0IGJyaWRnZSByZWdpc3RlcnMgdGhhdCBNQ0ZHIGRv
+ZXMgbm90IGNvdmVyLiAgSXQgbWF0Y2hlcyBieQ0KPiA+IHZlbmRvciBfSElEIGFuZCBieSBfVUlE
+ID09IHRoZSBzZWdtZW50IGZyb20gdGhlIGhvc3QgYnJpZGdlIF9TRUcuDQo+ID4NCj4gPiBJZiBm
+aXJtd2FyZSBwcm92aWRlcyBubyBzdWNoIGRldmljZSwgb3Igb25lIHdpdGhvdXQgYSBtYXRjaGlu
+ZyBfVUlELA0KPiA+IGFjcGlfZ2V0X2RldmljZXMoKSBjb21wbGV0ZXMgdGhlIHdhbGsgd2l0aG91
+dCBhIG1hdGNoLCByZXR1cm5zIEFFX09LDQo+ID4gYW5kIGxlYXZlcyBoYW5kbGUgdW50b3VjaGVk
+LiAgYWNwaV9mZXRjaF9hY3BpX2RldigpIHRoZW4gcGFzc2VzIHRoZQ0KPiA+IHVuaW5pdGlhbGl6
+ZWQgaGFuZGxlIHRvIGFjcGlfZ2V0X2RhdGFfZnVsbCgpLCBhbmQgaXQgaXMgZGVyZWZlcmVuY2Vk
+DQo+ID4gaW4NCj4gPiBhY3BpX25zX3ZhbGlkYXRlX2hhbmRsZSgpIHdoaWxlIHRoZSBob3N0IGJy
+aWRnZSBpcyBlbnVtZXJhdGVkLg0KPiA+DQo+ID4gVGhpcyBpcyBhbiBleHBlY3RlZCBmYWlsdXJl
+IHBhdGgsIG5vdCBqdXN0IGEgZmlybXdhcmUgZGVmZWN0OiBDYXZpdW0NCj4gPiBmYWxscyBiYWNr
+IHRvIGNvbXB1dGluZyB0aGUgUEVNIHJlc291cmNlcyBvbiBvbGQgZmlybXdhcmUsIGFuZCB0aGUN
+Cj4gPiBIaVNpbGljb24gYW5kIEFubmFwdXJuYSBkcml2ZXJzIHNob3VsZCBqdXN0IGZhaWwgcHJv
+YmUuICBXaXRoIHRoZQ0KPiA+IHN0YWxlIGhhbmRsZSBhbGwgdGhyZWUgY3Jhc2ggaW5zdGVhZC4N
+Cj4gPg0KPiA+IEluaXRpYWxpemUgaGFuZGxlIHRvIE5VTEwgc28gYSBtaXNzaW5nIG1hdGNoIGlz
+IHJlamVjdGVkIGJ5DQo+ID4gYWNwaV9nZXRfZGF0YV9mdWxsKCkgYW5kIGNsZWFubHkgdHVybnMg
+aW50byAtRU5PREVWLg0KPiA+DQo+ID4gRm91bmQgYnkgaW5zcGVjdGlvbjsgYSB6ZXJvIGhhbmRs
+ZSBpcyByZWplY3RlZCBieQ0KPiA+IGFjcGlfZ2V0X2RhdGFfZnVsbCgpLCBzbyBidWlsZHMgd2l0
+aCBDT05GSUdfSU5JVF9TVEFDS19BTExfWkVSTyBuZXZlcg0KPiA+IGhpdCB0aGlzLiAgV2l0aCB0
+aGUgZGVmYXVsdCBDT05GSUdfSU5JVF9TVEFDS19OT05FIHRoZSBzbG90IGtlZXBzIGl0cw0KPiA+
+IG9sZCB2YWx1ZSwgYW5kIHdpdGggQ09ORklHX0lOSVRfU1RBQ0tfQUxMX1BBVFRFUk4gdGhlIG9v
+cHMgaXMNCj4gPiBkZXRlcm1pbmlzdGljIG9uIGFmZmVjdGVkIG1hY2hpbmVzLg0KPiANCj4gdHBh
+Y3BpX2FjcGlfaGFuZGxlX2xvY2F0ZSgpIGFsc28gcGFzc2VzIGEgcG9pbnRlciB0byBhbiB1bmlu
+aXRpYWxpemVkIGhhbmRsZQ0KPiBhcyB0aGUgInZvaWQgKipyZXR1cm5fdmFsdWUiIHRvIGFjcGlf
+Z2V0X2RldmljZXMoKS4gIE1heWJlIHRoaXMgcGF0aCBuZXZlcg0KPiBkZXJlZmVyZW5jZXMgdW5p
+bml0aWFsaXplZCBkYXRhLCBidXQgaXQgd291bGQgdGFrZSBzb21lIGFuYWx5c2lzIHRvIHByb3Zl
+IGl0LCBzbw0KPiBpdCBtaWdodCBiZSBzbWFydGVyIHRvIGp1c3QgaW5pdGlhbGl6ZSBpdC4NCj4g
+DQpUaGFua3MgZm9yIHRoZSByZXZpZXcuIEluIHRwYWNwaV9hY3BpX2hhbmRsZV9sb2NhdGUoKSB0
+aGUgc2xvdCBwYXNzZWQgdG8gYWNwaV9nZXRfZGV2aWNlcygpIGlzIGFscmVhZHkgaW5pdGlhbGl6
+ZWQ6IGRldmljZV9mb3VuZCBpcyB6ZXJvZWQgYnkgbWVtc2V0KCZkZXZpY2VfZm91bmQsIDAsIHNp
+emVvZihkZXZpY2VfZm91bmQpKSBiZWZvcmUgdGhlIGNhbGwgKGRyaXZlcnMvcGxhdGZvcm0veDg2
+L2xlbm92by90aGlua3BhZF9hY3BpLmM6Nzk5KSwgc28gYW4gdW5tYXRjaGVkIHdhbGsgbGVhdmVz
+ICpoYW5kbGUgPSBOVUxMIHJhdGhlciB0aGFuIHN0YWxlIGRhdGEuIFRoZSBtZW1zZXQgaGFzIGJl
+ZW4gaW4gcGxhY2Ugc2luY2UgY29tbWl0IDQzN2U0NzBjNGNhOCAoMjAxMCkgYW5kIGlzIHN0aWxs
+IHByZXNlbnQgaW4gbWFpbmxpbmUsIHNvIHRoaXMgcGF0aCBuZXZlciBkZXJlZmVyZW5jZXMgdW5p
+bml0aWFsaXplZCBkYXRhLiBGb3IgYWNwaV9nZXRfZGV2aWNlcygpIGl0c2VsZjogaW5pdGlhbGl6
+aW5nICpyZXR1cm5fdmFsdWUgaW50ZXJuYWxseSB3b3VsZCBjaGFuZ2UgdGhlIGRvY3VtZW50ZWQg
+c2VtYW50aWNzIG9mIHRoaXMgZXhwb3J0ZWQgQUNQSUNBIEFQSSAodGhlIHNsb3QgaXMgb25seSB3
+cml0dGVuIGJ5IHRoZSB1c2VyIGZ1bmN0aW9uIG9uIGVhcmx5IHRlcm1pbmF0aW9uKSwgYW5kIHNl
+dmVyYWwgaW4tdHJlZSBjYWxsZXJzIGxlZ2l0aW1hdGVseSBwYXNzIE5VTEwgdGhlcmU7IHRoZSBj
+YWxsZXItc2lkZSBpbml0aWFsaXphdGlvbiB0aGlzIHBhdGNoIGRvZXMgaXMgdGhlIG1pbmltYWwg
+Y29ycmVjdCBmaXguIA0KDQp0aGFua3MNCg0KW0xpLFJvbmdxaW5nXSANCg0KDQo+IE9yIG1heWJl
+IGFjcGlfZ2V0X2RldmljZXMoKSBzaG91bGQgaW5pdGlhbGl6ZSB0aGUgcmV0dXJuX3ZhbHVlIGl0
+c2VsZiwgYnV0IEkNCj4gaGF2ZW4ndCBpbnZlc3RpZ2F0ZWQgdGhhdCB0byBzZWUgaWYgaXQncyBm
+ZWFzaWJsZSBlaXRoZXIuDQo+IA0KPiA+IEZpeGVzOiAxNjlkZTk2OWMwMTggKCJQQ0kvQUNQSTog
+UHJvdmlkZSBhY3BpX2dldF9yY19yZXNvdXJjZXMoKSBmb3INCj4gPiBBUk02NCBwbGF0Zm9ybSIp
+DQo+ID4gU2lnbmVkLW9mZi1ieTogTGkgUm9uZ1FpbmcgPGxpcm9uZ3FpbmdAYmFpZHUuY29tPg0K
+PiA+IEFja2VkLWJ5OiBSYWZhZWwgSi4gV3lzb2NraSAoSW50ZWwpIDxyYWZhZWxAa2VybmVsLm9y
+Zz4NCj4gPiAtLS0NCj4gPiBEaWZmIHdpdGggdjM6IFJlZmluZSB0aGUgY29tbWl0IG1lc3NhZ2U7
+IERpZmYgd2l0aCB2MjogRHJvcCB0aGUNCj4gPiBleHBsaWNpdCAiaWYgKCFoYW5kbGUpIjsgRGlm
+ZiB3aXRoIHYxOiBBZGQgdGhlIEZpeGVzIHRhZy4NCj4gPg0KPiA+ICBkcml2ZXJzL3BjaS9wY2kt
+YWNwaS5jIHwgMiArLQ0KPiA+ICAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKyksIDEgZGVs
+ZXRpb24oLSkNCj4gPg0KPiA+IGRpZmYgLS1naXQgYS9kcml2ZXJzL3BjaS9wY2ktYWNwaS5jIGIv
+ZHJpdmVycy9wY2kvcGNpLWFjcGkuYyBpbmRleA0KPiA+IDExNTBmMmYuLjMxZTIwOTYgMTAwNjQ0
+DQo+ID4gLS0tIGEvZHJpdmVycy9wY2kvcGNpLWFjcGkuYw0KPiA+ICsrKyBiL2RyaXZlcnMvcGNp
+L3BjaS1hY3BpLmMNCj4gPiBAQCAtODIsNyArODIsNyBAQCBpbnQgYWNwaV9nZXRfcmNfcmVzb3Vy
+Y2VzKHN0cnVjdCBkZXZpY2UgKmRldiwgY29uc3QNCj4gPiBjaGFyICpoaWQsIHUxNiBzZWdtZW50
+LCAgew0KPiA+ICAJc3RydWN0IGFjcGlfZGV2aWNlICphZGV2Ow0KPiA+ICAJYWNwaV9zdGF0dXMg
+c3RhdHVzOw0KPiA+IC0JYWNwaV9oYW5kbGUgaGFuZGxlOw0KPiA+ICsJYWNwaV9oYW5kbGUgaGFu
+ZGxlID0gTlVMTDsNCj4gPiAgCWludCByZXQ7DQo+ID4NCj4gPiAgCXN0YXR1cyA9IGFjcGlfZ2V0
+X2RldmljZXMoaGlkLCBhY3BpX21hdGNoX3JjLCAmc2VnbWVudCwgJmhhbmRsZSk7DQo+ID4gLS0N
+Cj4gPiAyLjkuNA0KPiA+DQo=
