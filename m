@@ -1,57 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797067935;
-	b=WE74Uzd7HrVx+XVM4fU5pyFJC+eztcsZJi6t7FJN3rgMaslVcChuoxv6xUJ+7Ybzai1U
-	 YlfOVlHflpkJRUxqH5eLspv5rAV15BNzjkeybaJJGSL23Yp08n517T20/fhdB7ojNC5TT
-	 lJtEp4dRdf3+f+HnJzOPF8vBfwm5s71ygW7guGT5ojeduVLRfMOl6jmNkcu0JPhFLs/LY
-	 44N9mcfleohyx7a0s+kvZt+romPx6rjIPfIu2T95aw79TCa/xVCWdg/z4PG7rvQHiTS3Y
-	 0g7jEwLql1liF/OFUoIzJQEXoIpB22MLQY2HR6blN4WJkC8m1fl0pdjRHzFNTVXu14w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067935;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=RSIGZ3hPGbCzW/04YpW9+V12luaE3E+Gix1PQMgLRNA=;
-	b=zaNb9YF3lRZJlQqbxl3TKml++wudO7CpTjKeklzroBvcHIKtYFNI1EZbu4xuOuI0g1aA
-	 CebqtsySxt4Pg7Pz3kKFV405CpOeB9mocSH5+FP2ZQoytfOXSz+/QHNCg8rCgPxq1SW1X
-	 F58Elmu9FemW1Z+I6Nf8g60vtDh3jCw8YyT6+lN53OajDt+LY6YkXJCtzj9VGTbZsYJcW
-	 nfG3pxrcs9JTIbaNktgmoNgetYWb4fuu8rrjqREe4IGHwqXQJETFojr05BMQ3iXsbMlZ2
-	 Zcojx0CpWJEUkVY3V+4b0FIbySFgyyPloZkQv51o3VPmZNl/VfgFMg65FcaRdGQYS2Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=K0ei03cY;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797067950;
+	b=tTfHJuV0PoAX1ZhRG9YFL3RWojuh0Q9BmZukU4RpPu7ePqFjmYIqMIXTZO+zowt1mXbd
+	 JjLSFiCPrKDhwG0JBb8RXIFLWKJz0E2jBsBGfekBR7ilfLPmrx6Oy+CjYekavDNrAAxSn
+	 iVvaFqIu1YxuTw5eitbfaOyutgomRsvxu8lya3/iOP/yIGsNtr6XBQ+REo4U1pUGpFWdE
+	 LkC4gJNSQ684XIKUU2sSFb29M0GKBYZYxiaekeuyFhAS9ScNBY/4PofRV1UZ+EKl1sEZu
+	 tVZD6aHUwE49rKXBAh+54a5q+mBD2sJaaG8jFSjcvYAHdFhcTTIJUqhTnDHz1sG/8bw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067950;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=/fEkNyb74ljphY9MISgDV8WwJfBblTO3k6uAv1MJFWE=;
+	b=2aeElJ1JxTmwZWf0aRBV6KYlqkiodq7SZAsvmWx898X+mSNEIE2654Bq3dD+0eXxmBn2
+	 l2YXH83FYZC6jaIc+s9s86xkCBac7K1F1ct2cXuYfQUSJrh6opr29NQdrDaNPJLXNmaXE
+	 LPfNJjvuJv1dVLRWCBPq19XVtxBrefBTfeBIoj3N5ZGQxRhVzF4TiZ4RZMQo+fh4dlycN
+	 adQ1r07xtmNbKF3Ntow8sJ5HKG7EUy/pZF7vmMDWE5c4nTHgSPETPGPxqcvXxZJLl8Yat
+	 wzv7Ai9RVjqVLiN4LOW3I2rvXkemiKeuG8SWdDrVKirZyHkqDtdV4a/HCvApMI7fmEA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FjsMwnKD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52F07606A31D;
+	Sat, 12 Dec 2026 09:32:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FjsMwnKD
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797067949;
+	b=eXR7n2geBOuWBarLVLu3Vn7spwKgzWmnPCiBHwbYrB7zYENVMgXzuTI61Y8W4tv6ZdEz
+	 GFVXdb3BEsq2SFmwG5Z4u6sDON0kuleFkVaKs8bheFH5uAQwd6wr7UC+EVmvQsx8eBu+t
+	 g4aLjWSJTIgp+YMPZBsCGM4NDoUt2y3Euf8bxkTpyIA0wXqDIZqKiS5+oiSYut1dazahU
+	 echuGWQkr74IklKyPRmFfqus1Y/JTiWYFGEiMdY4TNxqt5Xn7t1EfYErbyVsGeL+EBGBg
+	 caa6ZQ9oVpGcmMKXl8A/GizxzpvxnMj/ZBv1oJFNF168KcAtN6xzJoH5ixBnQjIAewQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797067949;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=/fEkNyb74ljphY9MISgDV8WwJfBblTO3k6uAv1MJFWE=;
+	b=gtN3vcts6xyH7mq/8wZ7mQXYS807NQdkqZZiORNuJmbS8ttmaIVS99xe3nphw34JMHdM
+	 YG1GzOrzqWeji4WmwAxx6YvFxqkThKMzEA8+VRmz9b0gU3hxNNWX/i5+cDCk6pg1DLHJS
+	 KWahPF2Zr6asSlsYA3pzBQMX8wFNxRhSGXtOs6INf45pJcQ+mTGaBAFeqtsR/xaVNJ3y7
+	 tNQMhAW+kTfAmru0nXZeLNULbegHBIHj8A4HEorLDuGXPf2lQ/dQGHhD9UBf85KWz6qJX
+	 CRyJGU3xM+4aTd7mTOZm5QRzMEAt+fHaTaphTenelGicZSzPATbGYLCetVzffmRnirQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93C59606A31D;
-	Sat, 12 Dec 2026 09:32:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93C59606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=K0ei03cY
-Received: from PKU.. (unknown [61.148.245.227])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad9c99b;
-	Sat, 12 Dec 2026 17:32:10 +0800 (GMT+08:00)
-From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Ulf Hansson <ulfh@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Hao Jiang <haojiang@stu.pku.edu.cn>,
-	linux-mmc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] mmc: meson-mx-sdio: disable the IRQ before disabling the clocks
-Date: Sat, 12 Dec 2026 17:32:09 +0800
-Message-Id: <20261212093209.2754935-1-haojiang@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 486161F00936;
+	Sat, 12 Dec 2026 09:32:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797067949;
+	bh=/fEkNyb74ljphY9MISgDV8WwJfBblTO3k6uAv1MJFWE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=FjsMwnKD9WqNAOzKa6UtU/2iQbpeWBLXHYcQK5vJbxmhNQ7fecwsd8zvwKmV6c2ia
+	 2FkrxOp069Efm92Ji/8KfozYMnppqBRta82fvFIgEomFiUkeGhJCCdA8wODNqaxscC
+	 lPnEOwGwzOnPyC73Ax2NTbW5EKL0y4Wpvhl+w3t1OuVMCjPA/E5oi0KxWuMhREmi3w
+	 dNqBj4TRDzM0lAEu3cRIODlnATRd6ww/2sfLirxjL6jGFViDNa8RPcso6p767DsR9x
+	 KEZi7eExUhr3ssf8o+YBNBQJiuZUHIDlkVFrDdCuxsScmTAaeo3Thylz7wbpS5uhwF
+	 GcXRiNB2hApSg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C4B1852D73;
+	Sat, 12 Dec 2026 09:32:28 +0000 (UTC)
+From: Felix Marti via B4 Relay <devnull+felixmarti.microsoft.com@kernel.org>
+Subject: [PATCH net 0/4] net: mctp: fix bound-socket lookup race and netdev
+ register rollback
+Date: Sat, 12 Dec 2026 10:32:25 +0100
+Message-Id: <20261212-net-mctp-core-v1-0-3c9878fbb4fd@microsoft.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,130 +84,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa269987b9803a1kunmc40c27111113ba
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTkMfVhofHhlNTksZTUMZH1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
-	9ITFVKS0tVSkJLS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=K0ei03cYWPUHCTo7apWKkJnHbPzevJPBvuAAFaoYSpi9d37VufvORzDc/bBDZ6uHIDNKERAM4XCh/sMIS9V9oBdulV3HQMggFaUu1dsXrsCR1a8oyjw5kCNvOKV2vzckTTqBtxPZCfdQNZ+O2w4ip3XP0i7L2PDfD5f8c5aoCSM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=RSIGZ3hPGbCzW/04YpW9+V12luaE3E+Gix1PQMgLRNA=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWM0QqCQBBFf0XucwPOgGv1K9GDrpON0Cq7awTiv
+ 7vV47ncczYkjaYJ12pD1Lclm0MBPlXwzy6MSjYUhtTiWFgoaKaXzwv5OSrJxZ25bTrH/YDiLFE
+ f9vn1bihX3P9jWvtJff6WsO8Ht9InKXYAAAA=
+X-Change-ID: 20261212-net-mctp-core-2968175a61bd
+To: Jeremy Kerr <jk@codeconstruct.com.au>, 
+ Matt Johnston <matt@codeconstruct.com.au>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Felix Marti <felixmarti@microsoft.com>, stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797067948; l=2447;
+ i=felixmarti@microsoft.com; s=20261211; h=from:subject:message-id;
+ bh=0Kln+cOFmKtOSiVRSrQVIQj+vE7OBbgZVFziWJ9vhug=;
+ b=z2GGYZNJqJE9CBAOvEbeQ/CuZ/tZPFIRYiWNTweop8wInhtk/K+ccLxBMOAvZazVkT+wjWV4V
+ VU07ai5YcyZAZ+c7Sa2j66XPQxheknUnsFr6bFgMk9/i3mrTfmg3q1/
+X-Developer-Key: i=felixmarti@microsoft.com; a=ed25519;
+ pk=hM3A8+GJsEIu770/9ZWbWxHKcxd9MHxxBWFymiHoSWg=
+X-Endpoint-Received: by B4 Relay for felixmarti@microsoft.com/20261211 with
+ auth_id=1850
+X-Original-From: Felix Marti <felixmarti@microsoft.com>
+Reply-To: felixmarti@microsoft.com
 
-meson_mx_mmc_probe() registers the threaded interrupt with
-devm_request_threaded_irq() and meson_mx_mmc_remove() only unregisters it
-implicitly by devres_release_all() after ->remove() has returned.  Since
-commit baa74c214427 ("mmc: meson-mx-sdio: Use devm_mmc_alloc_host()
-helper") the mmc host is a devres allocation of the slot device, so
-of_platform_device_destroy(slot_dev) in meson_mx_mmc_remove() frees the
-host before the IRQ is released.  The following clk_disable_unprepare()
-then reads host->cfg_div_clk from freed memory, and the interrupt handler
-can still be invoked with the freed host as its dev_id.  A successful
-probe followed by unbind therefore triggers a use-after-free every time;
-without KASAN the stale read usually does not fault, which is why this
-stayed unnoticed.  The failed-probe path has the same ordering problem:
-error_disable_div_clk disables cfg_div_clk while the IRQ is still
-registered, and of_platform_device_destroy(&slot_pdev->dev) frees the
-host before devres_release_all() gets to free the IRQ.
+This series fixes two lifetime bugs in the core AF_MCTP stack and adds
+KUnit regression tests for both:
 
-A KASAN report from meson_mx_mmc_remove() is included below.  The same
-ordering shows up as a use-after-free in meson_mx_mmc_irq() when probe
-fails after the interrupt has been registered.
+1. mctp_lookup_bind_details() returns a SOCK_RCU_FREE socket under
+   rcu_read_lock() without checking or pinning sk_refcnt, allowing
+   single-packet delivery onto a dying socket or triggering refcount_t
+   addition-on-zero and underflow warnings in mctp_key_alloc() /
+   mctp_key_unref(). Pin the matched socket with refcount_inc_not_zero()
+   and release it in mctp_dst_input().
+2. Add KUnit coverage (mctp_test_bind_lookup_dying_sk) exercising
+   single-packet and multi-fragment delivery against zero-refcount bound
+   sockets with and without wildcard fallbacks.
+3. mctp_register_netdevice() leaks struct mctp_dev (and its netdev
+   reference) when register_netdevice() fails before NETDEV_REGISTER
+   notifiers run (such as -EEXIST in dev_get_valid_name()). Unwind via
+   mctp_unregister(dev).
+4. Add KUnit coverage (mctp_test_register_netdev_duplicate_name)
+   verifying dev->mctp_ptr and netdev_refcnt_read(dev) on -EEXIST.
 
-Stop the interrupt before the host can go away: in the probe error path,
-disable the IRQ before clk_disable_unprepare(host->cfg_div_clk); in
-remove(), disable the IRQ after mmc_remove_host() and before
-clk_disable_unprepare(host->cfg_div_clk) and of_platform_device_destroy().
-The IRQ stays registered with devm_request_threaded_irq() and is
-released by devres_release_all() after the driver returns; disable_irq()
-keeps meson_mx_mmc_irq() from being invoked in the meantime and waits for
-a handler that is already running.  The disable in remove() is
-deliberately after mmc_remove_host(): that function may issue commands
-and wait for their completion, which needs the interrupt, so the IRQ has
-to stay enabled while the host is removed; the host is still alive and
-the clocks are still on at that point.  In remove(), disable cfg_div_clk
-before of_platform_device_destroy() destroys the slot device that owns
-the host, so the clk_disable_unprepare() no longer reads freed memory
-either.  No explicit free_irq() is needed.
+Tooling disclosure (Documentation/process/generated-content.rst):
+GitHub Copilot (Claude Opus 5.5) was prompted to audit OpenBMC MCTP
+socket and netdev teardown paths for concurrency/lifetime bugs, draft
+fixes and KUnit regression tests, and perform iterative cold code
+reviews; all changes were reviewed and validated by the author.
 
+Validation on net/main:
+- Compile-tested (GCC W=1 per-commit bisect and Clang W=1).
+- KUnit mctp* suite: all tests passing under ARCH=um (CONFIG_KASAN=y)
+  and ARCH=arm (CONFIG_PROVE_LOCKING=y), with revert-falsifiability
+  verified for patches 1 and 3 under ARCH=um (CONFIG_KASAN=y).
 
-Fixes: baa74c214427 ("mmc: meson-mx-sdio: Use devm_mmc_alloc_host() helper")
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+Signed-off-by: Felix Marti <felixmarti@microsoft.com>
 ---
-Tested in QEMU on Linux 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
-x86_64, 2 vCPUs). Without this patch both the failed-probe path and the
-remove path trigger the KASAN reports (3/3 runs each); with disable_irq()
-before the clock is disabled in the error path and after mmc_remove_host()
-in remove(), neither path triggers any report (1/1 run each), while the
-failed-probe window and the interrupt injection inside it are still present
-(the handler is not entered because the IRQ is disabled). A reproducer is
-available privately on request.
+Felix Marti (4):
+      net: mctp: pin bound socket with refcount_inc_not_zero() in lookup
+      net: mctp: test: add KUnit test for dying bound socket lookup
+      net: mctp: clean up mctp_dev when register_netdevice() fails
+      net: mctp: test: add KUnit test for failed mctp_register_netdev() rollback
+
+ net/mctp/device.c          |   7 +-
+ net/mctp/route.c           |  12 +++-
+ net/mctp/test/route-test.c | 157 +++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 174 insertions(+), 2 deletions(-)
+---
+base-commit: 035e8551018552be3eb2fd78c886a0f09d24363e
+change-id: 20261212-net-mctp-core-2968175a61bd
+
+Best regards,
+--  
+Felix Marti <felixmarti@microsoft.com>
 
 
- [   64.148485] BUG: KASAN: slab-use-after-free in meson_mx_mmc_remove+0x70/0x90 [meson_mx_sdio]
- [   64.148494] Read of size 8 at addr ffff88800c28e908 by task sh/2104
- [   64.148516] Call Trace:
- [   64.148519]  <TASK>
- [   64.148569]  meson_mx_mmc_remove+0x70/0x90 [meson_mx_sdio]
- [   64.148574]  device_release_driver_internal+0x21b/0x2e0
- [   64.148583]  unbind_store+0xac/0xb0
- [   64.148696] Allocated by task 36:
- [   64.148715]  devm_mmc_alloc_host+0x55/0x540
- [   64.148722]  meson_mx_mmc_probe+0x17f/0x690 [meson_mx_sdio]
- [   64.148783] Freed by task 2104:
- [   64.148837]  of_platform_device_destroy+0x102/0x120
- [   64.148843]  meson_mx_mmc_remove+0x67/0x90 [meson_mx_sdio]
- [   64.148848]  device_release_driver_internal+0x21b/0x2e0
-
-and from the failed-probe path:
-
- [   13.264241] BUG: KASAN: slab-use-after-free in do_raw_spin_lock+0x69/0x1a0
- [   13.264263] Read of size 4 at addr ffff88800c35a924 by task repro
- ...
- [   13.264518]  meson_mx_mmc_irq+0x7f/0x380 [meson_mx_sdio]
- ...
- [   13.265285]  of_platform_device_destroy+0x102/0x120
- [   13.265299]  meson_mx_mmc_probe+0x2b8/0x690 [meson_mx_sdio]
-
- drivers/mmc/host/meson-mx-sdio.c |    9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/mmc/host/meson-mx-sdio.c b/drivers/mmc/host/meson-mx-sdio.c
-index 5d48c8e7f..e231348b4 100644
---- a/drivers/mmc/host/meson-mx-sdio.c
-+++ b/drivers/mmc/host/meson-mx-sdio.c
-@@ -722,6 +722,8 @@ static int meson_mx_mmc_probe(struct platform_device *pdev)
- 	return 0;
- 
- error_disable_div_clk:
-+	if (irq > 0)
-+		disable_irq(irq);
- 	clk_disable_unprepare(host->cfg_div_clk);
- error_unregister_slot_pdev:
- 	of_platform_device_destroy(&slot_pdev->dev, NULL);
-@@ -732,14 +734,19 @@ static void meson_mx_mmc_remove(struct platform_device *pdev)
- {
- 	struct meson_mx_mmc_host *host = platform_get_drvdata(pdev);
- 	struct device *slot_dev = mmc_dev(host->mmc);
-+	int irq;
- 
- 	timer_delete_sync(&host->cmd_timeout);
- 
- 	mmc_remove_host(host->mmc);
- 
--	of_platform_device_destroy(slot_dev, NULL);
-+	irq = platform_get_irq(pdev, 0);
-+	if (irq > 0)
-+		disable_irq(irq);
- 
- 	clk_disable_unprepare(host->cfg_div_clk);
-+
-+	of_platform_device_destroy(slot_dev, NULL);
- }
- 
- static const struct of_device_id meson_mx_mmc_of_match[] = {
--- 
-2.43.0
