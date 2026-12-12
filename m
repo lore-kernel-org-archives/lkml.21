@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797055990;
-	b=vWXRuhk8AGmi3y6QH2ZRcHIyRk4QJvRZNrfZPieu/D86MCpmRLFGSb/n1PTsYCRnA/Qk
-	 IYlinVpOKPSYYbfXCsRGxFjS/go/ftD566DxkMDLAAZf3hKaqlLdWgJua7Z2ORVPWr15U
-	 P71sdflwtVqwIy34T48HwxmOOh9Za9QdFsBGEWLBiL5rL0BHmQvcM7e8J00UDaRBJ8dFt
-	 DTds9hdzDvT95tpFGVHo13vUqORRijny9tb9jJxEtZub/OxtsNK4oVO63ifkenPnmmR6/
-	 J32m7EML26XN+cSFkk4GkKUstr9q0zR8jVLxm1b9ifmS6U3Ofen8iXMCZlpNGOOb58g==
+	t=1797055992;
+	b=TyV6HMe7LQqOYq/5jNQ/f+UKAU26YIsFs7Ol/boAb0C7uw/8Ff3nXt0Z8uBj7tLzeLWD
+	 /TV9eC7zM9ISJ4JnDeCwQjQimuUvsuGPFCpUI2G/YDKqis27ttECqJAb4o/B6oz2fTtsO
+	 cxpM8OO8BUwPOJl2cWNIt4NFvtgG0ZCWdsqiLQKna1jtLUJbL3H72Vy0jnJcdXE0Z+Y3y
+	 J9OfzpPpTN39knsGYUYSWqWeyMe3Hu09GHRSpuLEFDTCj+6mkWk0TGMZtpIEC98eyytZu
+	 qIM9t1wVa3mGE3JkSloc0O9U06Az47hXQD3z090cYIYrx4p6pbkMH8TfyzOMp/TivKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797055990;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797055992;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=F4BEeBIGNw4QJT7byH4c4QLar/neG5vrFLsjBAGFSyg=;
-	b=o4RiINxo5/YQe+w2dVMDyhHij6Jlm+O47t2R8hP7BWHjVsON/22BMC9vedwT6ptkdfBL
-	 bjMycpRl37emS2s/JlxoZtmSiIvXphWV9ti0x9x1nGi5EoUC+mjhM+Rb10A+S6tYtpPpY
-	 EK3oZH5wh8GyEtsk5pmFfo+AGZMuzBLB6QMmFmsXzIn76rPbzAgnPfq82yb4Kslr55GhQ
-	 lwf1fuXgXG4WYxdf9cdViN7CLo28XYQ+IrRgC8B/CAuxJsT7/08ORNdmB17JFVxzlchzL
-	 qC2avYu69cinfEnkBq5cpgijA4cPvrg0N8OeZUND+Q4gapTfcSI467aTMUe91+NXv7g==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ITol1OfiePNfoEOKvvN03n9JUoXqcPNBFmMUFwE5ZXw=;
+	b=2Ihcah6PpeJ6izWLfnfXf7ew4Sdib8RdZ83s9CiuPMVI6FENtQ4lYVXMfdfZLxkcNAlG
+	 3j1CAP/ZWR6QJHjjCO7siw7UsnTZroPOb5ExUfnNGfeBd08rK+kZWauES2Gx968zndEP+
+	 rlGif4ebCGXXwpPGyBbZwJIya4DbESJ8bjqdiR5mqxKvk8HMb3lUWLywPYArMRjGuq7lz
+	 fA4Ic6SY1/RzSZG7O+jGL0cIFgYQv1Uu+lhZVL90SzBnwAG5ZAMw8EOixioonFOrNg9V0
+	 jXp6Vl3aLOTHi4Rd7499DEz+HvqmKmxq/qWUjgYsFWfxScWfrdeFz9MOU/Vaq2UfSXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JaeiaOUr;
-	arc=none smtp.remote-ip=74.125.229.5
-Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m6IjyPeN;
+	arc=none smtp.remote-ip=74.125.229.7
+Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 426C3606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 06:13:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 426C3606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D139606A682
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 06:13:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D139606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JaeiaOUr
-Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-38741546de9so579293eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 22:13:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m6IjyPeN
+Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-386e226acaaso300339eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 22:13:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797055988; x=1797660788; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=F4BEeBIGNw4QJT7byH4c4QLar/neG5vrFLsjBAGFSyg=;
-        b=JaeiaOUr+qxZXwqiZh6ko4jf117XSvuOKpWfXUzQOlzyHhG1tuH9hMWmSNAP+cV4hZ
-         Y/TmqegUmNJL1j1Mj28fDOtymyOacHRI1RrIWcZrxGFW2Cl63iYAaDQn82jecU6fs87q
-         yCiAY+TQL9jEZetJowfwLMh4pbcPJlELF6lzMDrcceEv5lwU6uN0OkLpwwkuRX81h+0J
-         JuJTcIIjs95p6i4WorVBQf+cH/SYip/FigYDnmPXP6eyqFV1p0Whv7I/Ogoi4pVu7y2P
-         oB/eZ1xMaL9zzBKId+kN/AbyScC3XiemZ2OwRaYc/UOP4Q3TBkhnmi8bb7k5TEBioRvk
-         2iRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797055988; x=1797660788;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797055991; x=1797660791; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=F4BEeBIGNw4QJT7byH4c4QLar/neG5vrFLsjBAGFSyg=;
-        b=jPdWXXAF1uexDV80o0C0CYILkaUoJcR4Yl3G5lkTcA0/cP4m6CFSA49l+OvxkgFmDB
-         WVFVFO0T+kSbvQbIlA5PIshwKoNB2ea2Kf1zwB0lVaoENFfzj5zBQVgu8G3/mzeNyyPg
-         LYSFuQl9JuWsjZZLrCbM6iMQ+gR3eUbKqg/frV2hdOwKt1jDyJtmF31Tzj0WzCSgXL2U
-         Jhi98Sw0V+rmdodOA/RT5Kg7YtekMzDSUGIhoS6WjOJQB9xss8dp6sfuPMEe3cQ7FoXh
-         p3mVuoq5Dkcdd9UcPAZk3e2Rs49UPPGg8BRGda/E50klJjJZnLLf3KI0O00zf4v7n4++
-         lh6Q==
-X-Forwarded-Encrypted: i=1; AL+hErEt76vSI/FDugL5SP3PF/oaT0dkp/E/+iryiYrhCzODq2k/Gurh7QSEsm9J6H96x8GjzXlEO3EZjaLV87Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/j1I+Vit0Ep3jzkPkRJRMsWqrW1Lk7YKlUzVLi20uOKhH+lmCQ
-	gHJojucgm3qq83l+kHTwBdwI1RUyBdMEK1/3ExA97QtTJA2QadzSgRhB
-X-Gm-Gg: AZFdTZcr3OnGG2FJarzHNRJqYHlPB0jtY15G7QXFnlmu3bhhNgXx8hwQMg3b66ss6Ev
-	e14V6q7xlFZ85ocgHbLkTUdewAIS5k5z5x9ApYg/hoj1zbxF6CAe83xLYB3rkGge7a3sWwoQoy5
-	xo4NDkrfo8nLAdbxmb4vDAvs8afMwIz7dpa9I0Gr+XngmBf52N4i0fRD2l9tVbUD+Beak6Xecie
-	oFYSc3bvBaYriN1cvcl4K4MPDlrgr19+ZMCydoMPzteKgPazFJjffLDJeWWnipdClA7rQ38886d
-	tQN1gLCGzbvkk+qG0bgF32Qcgf8cF6feFmWYXnvR7gnrsa625KgOVZVgtztHQdYNVHGpiwoYyJJ
-	0ReJsFyV1XsqZmKJWM1ZhX6RG0U/b2jTYRuUOPgRvKAeJjSjUOX+nra/98N7VpVu0WqC0Raq9Xg
-	ThMKB0uzPdyNX+PaalbrxGr4WhPJ/Ci8mTgZSY0yqbmuiWPkA3Y2EMkG8BMIdfd9wfdwnBuE7R7
-	I4LGP+CGt8/MhuWayjFs4CWcierWwFDF8tJwh3i/pHUcdcEiD+1VoUqMPop4Ha162oKRWRmHmQO
-	zErSLkZi0ClQ5xtkHtTSN57OMT5iemlR0y9LOz6s1n2M0mTVnXVPmVgejWQFbeTzu1AKlau7gFz
-	e80JIsdM=
-X-Received: by 2002:a05:701b:424c:20b0:1b2:4f97:27d7 with SMTP id a92af1059eb24-1b62538f03fmr26403c88.36.1797055988116;
-        Fri, 11 Dec 2026 22:13:08 -0800 (PST)
+        bh=ITol1OfiePNfoEOKvvN03n9JUoXqcPNBFmMUFwE5ZXw=;
+        b=m6IjyPeNygjZQU0mqXrI0wCrgnDER4Is3sHeGVN4hAH0K7qjxtw3PcdW9QwDYNAKrP
+         eqTWkWZUU8V27vpuxRyhsRmWqt3hg+iSKLhn/oNoE24zO97vfWu/rMVl+KkrPo9vQsSo
+         YtJlYdg71HLS9tDY6fsmd065nTCM010VutqWWM7u+EAkOWQnuHcYuth9UPHlNAIWR9l9
+         NzPpIe5UcaR+rCPoKJ8IniEASfGNjcitmq8iFxv/x0lF+X11tiD8xHnxpfRTCpzpnWlV
+         TLLoB5XVj8sA9nzCVhwV9ARqv7Aelb57Ra8jrsZ9DpL5S5Izz8Cdu/EVjLLpR8Jnsci8
+         89fw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797055991; x=1797660791;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ITol1OfiePNfoEOKvvN03n9JUoXqcPNBFmMUFwE5ZXw=;
+        b=NkHvfuTBPl+tvGtDsg0pqtacrNESDMT4M6dnbArxkeGhwkB+sEkN+OltFfYZK2pHBI
+         fGTZ39BHATqSnMw898cIxqQENGHkKKHJdaKuWeQUu1NgQDsVexapXLYusn+3/3TTS6vh
+         wFxnCjj6g+4qdpZnsKLDgM9ZyKnY3obi8iCqpwj2Pjg6PlEjsspSUlGXTUW1t/RfBLHI
+         Gd3EbInbHfS4Wu8xvND7MQjGGvxyaIF+Yvhu1Ms+bYzzUP2IheYfVxVWGtxT4KUwLH73
+         lbY4qZtrtDAOrN1mth7qXh8KECB6EK4aLFNIYF1bok307I2FK4ffc2Ptb1j1TZr6wGal
+         bcuQ==
+X-Forwarded-Encrypted: i=1; AL+hErH1ZRhGZkQnnnDDnSfcdXAd55+SJq1GSjiMXzlQw9yKjZ0/nWU4brd29mrsFjlJpQUlnss2xseucSfvu4M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/W09mCHqYU/XUfVWU01fAgTio3z+QbMPn3Ll8JtTg0t3cTeCr4
+	kEStNdm4ZFIUQ+aJZ2+ngQygMFo3zn5/mUzSHWurR05FpqwWnBhFUKh4
+X-Gm-Gg: AZFdTZcU9AKSkzwPjieUYTwYRiGYOgm03E9UXnV+4Hrdlye5y0SmRl0fVfUGmAwyGao
+	e/03Ar/WXbyjDdqV9cW8k0mEeLQ/LSUrYL46N2utQa5pOa2mI6blBEitHId4gHq9HteBMjFbTT5
+	AQEE5Yv0xkLxhMp2mMsvqE1QEqnxAG9BtSMVUnNIYwTUTenwzvTzJjRkDyKNhbF7mv3INCe9BzT
+	MT+Eftrslvd7g79iGXUPlkvQY+W+u6DqtEyC2thrZnqrnZDeuL2u7B5262/r8m4gupvBW90sdIN
+	9+NUsZhGu0D2fMdexJsxAJQX4wWR7xO1UAfPKVw3kmrpau0nXW3uytPtwxLKnvmlmlbHqlFWSQG
+	O7AU2DPPC++PARwfBaYisgholrHz+KW60pXbOCyDJ7Rp/G0zCW9LexMk3MWZUAumup9sK8ewUN+
+	zhMHjYCuThvnzInd6sjRfn4Dac4+9LM+7GMBdQcA/RWaf0SVVkJizMJqaZ00Ep7DR57x4LBl/h/
+	pZkOnTWkMTcZZY821d1Guv7e23NJcYOHSdhiIlZLeE8yFmd+8famiLdBTFEZVeHnhqlfrmKPtTm
+	9ntFwdgaXdnPyBE8r1gV4GRWPG90ZowrPQxHGiVXyeOs+e073x8ZOmkono25GXjuoaaPFcdhDHp
+	8tiWBUKk=
+X-Received: by 2002:a05:701a:cc1a:10b0:160:a80f:3ed2 with SMTP id a92af1059eb24-1b625190559mr37259c88.10.1797055990480;
+        Fri, 11 Dec 2026 22:13:10 -0800 (PST)
 Received: from zihui.lxd ([137.132.218.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622170382sm2853207c88.15.2026.12.11.22.13.06
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622170382sm2853207c88.15.2026.12.11.22.13.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 22:13:07 -0800 (PST)
+        Fri, 11 Dec 2026 22:13:10 -0800 (PST)
 From: Zihui Guo <youzih27@gmail.com>
 To: Sean Christopherson <seanjc@google.com>,
 	Paolo Bonzini <pbonzini@redhat.com>
@@ -85,10 +86,12 @@ Cc: Chao Gao <chao.gao@intel.com>,
 	Binbin Wu <binbin.wu@linux.intel.com>,
 	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 0/4] KVM: nVMX: Add missing guest-state checks on nested VM-Enter
-Date: Sat, 12 Dec 2026 06:12:59 +0000
-Message-ID: <20261212061303.3478504-1-youzih27@gmail.com>
+Subject: [PATCH v3 1/4] KVM: x86: Reject non-canonical values of IA32_U_CET and IA32_S_CET
+Date: Sat, 12 Dec 2026 06:13:00 +0000
+Message-ID: <20261212061303.3478504-2-youzih27@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261212061303.3478504-1-youzih27@gmail.com>
+References: <20261212061303.3478504-1-youzih27@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,66 +103,126 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Three guest-state checks from SDM Vol. 3C (rev. 093) 29.3.1 are missing
-from nested_vmx_check_guest_state().
+SDM Vol. 4, Table 2-2 says of the EB_LEG_BITMAP_BASE field (bits
+63:12) of IA32_U_CET, which IA32_S_CET shares: "On processors that
+support Intel 64 architecture this value cannot represent a
+non-canonical address."
 
-Patch 1 adds the canonical check of IA32_S_CET. As Chao suggested, v3
-does it in kvm_is_valid_u_s_cet(), so KVM_SET_MSRS now also rejects a
-non-canonical IA32_U_CET or IA32_S_CET, which the SDM (Vol. 4, Table
-2-2) says these MSRs cannot hold. For the nested check, the hardware
-still checks the value on VM-Enter of vmcs02, since KVM loads it
-unchanged, so this only moves the failure to the consistency checks.
-Patch 2 adds msrs_test cases for it.
+kvm_is_valid_u_s_cet() does not check this. With IBT enumerated to the
+guest, bits 63:10 are not reserved, so KVM_SET_MSRS accepts a
+non-canonical value such as 0x0000800000000000 for both MSRs.
 
-Patches 3 and 4 add the HLT checks: SS.DPL must be 0, and only some
-events may be injected. Here the hardware cannot help, because KVM
-emulates the HLT state of L2 and never loads vmcs12's activity state
-into vmcs02, so L1 currently gets a successful VM-Enter where the
-architecture requires a VM-Entry failure. The injected-event check is
-the TODO suggested in [1]. The v3 series [2] adds other activity-state
-checks to the same function, so these patches may need a trivial rebase
-on top of it. A 2019 patch [3] had similar HLT checks and was not
-merged.
+The nested consistency checks use the same helper for vmcs12's
+IA32_S_CET fields. SDM Vol. 3C 29.3.1.1 says: "If the 'load CET state'
+VM-entry control is 1, the IA32_S_CET field and the
+IA32_INTERRUPT_SSP_TABLE_ADDR field must contain canonical addresses."
+The guest's IA32_S_CET is not checked for this, so a non-canonical
+value passes nested_vmx_check_guest_state() and is left to the
+hardware VM-Enter of vmcs02.
 
-Changes in v3:
-- Rebase on kvm-x86/next (c1b9315f601c).
-- Patch 1: check for a canonical value in kvm_is_valid_u_s_cet(),
-  which also covers KVM_SET_MSRS, and move the helper out of line into
-  msrs.c, since the check needs x86.h (Chao).
-- Patch 2: new, msrs_test cases for non-canonical IA32_S_CET and
-  IA32_U_CET values (Chao).
-- Patch 4: fix the comment and the changelog: the saved activity state
-  is derived from vcpu->arch.mp_state (Sashiko).
-- Patch 3: unchanged.
+Check for a canonical value in kvm_is_valid_u_s_cet(). The check needs
+is_noncanonical_msr_address() from x86.h, which includes msrs.h, so
+move the helper out of line into msrs.c. The host's IA32_S_CET is
+already checked to be canonical when the host address-space size is 1
+and to have bits 63:32 clear otherwise, so the common check makes the
+host's separate canonical check redundant; drop it. No functional
+change for the host state.
 
-All four are compile-tested only (x86_64 defconfig with KVM_INTEL and
-KVM_AMD, W=1 on the changed files, no warnings, each patch built on its
-own; msrs_test builds). No machine with KVM access and CET was
-available, so none of them was run, and there are no kvm-unit-tests for
-these cases yet.
+Suggested-by: Chao Gao <chao.gao@intel.com>
+Fixes: 8b59d0275c96 ("KVM: VMX: Emulate read and write to CET MSRs")
+Fixes: 62f7533a6b3a ("KVM: nVMX: Add consistency checks for CET states")
+Signed-off-by: Zihui Guo <youzih27@gmail.com>
+---
+ arch/x86/kvm/msrs.c       | 23 +++++++++++++++++++++++
+ arch/x86/kvm/msrs.h       | 19 +------------------
+ arch/x86/kvm/vmx/nested.c |  9 ++++-----
+ 3 files changed, 28 insertions(+), 23 deletions(-)
 
-v2: https://lore.kernel.org/all/20261207063522.3605425-1-youzih27@gmail.com/
-v1: https://lore.kernel.org/all/20261203053449.25917-1-youzih27@gmail.com/
-
-[1] https://lore.kernel.org/all/atqDVkHjdJ2iF9Uv@google.com/
-[2] https://lore.kernel.org/all/20261022215146.233479-1-amirmohammad.eftekhar@cispa.de/
-[3] https://lore.kernel.org/all/20190819214650.41991-3-nikita.leshchenko@oracle.com/
-
-Zihui Guo (4):
-  KVM: x86: Reject non-canonical values of IA32_U_CET and IA32_S_CET
-  KVM: selftests: Test non-canonical values of IA32_S_CET and IA32_U_CET
-  KVM: nVMX: Reject nested VM-Enter to HLT with a non-zero SS.DPL
-  KVM: nVMX: Check the event injected into the HLT state on nested
-    VM-Enter
-
- arch/x86/kvm/msrs.c                         | 23 ++++++++++
- arch/x86/kvm/msrs.h                         | 19 +-------
- arch/x86/kvm/vmx/nested.c                   | 49 ++++++++++++++++++---
- tools/testing/selftests/kvm/x86/msrs_test.c | 19 ++++++++
- 4 files changed, 85 insertions(+), 25 deletions(-)
-
-
-base-commit: c1b9315f601c33327f94f1bd104b88265432421d
+diff --git a/arch/x86/kvm/msrs.c b/arch/x86/kvm/msrs.c
+index c58889cf36f5..0312708b145d 100644
+--- a/arch/x86/kvm/msrs.c
++++ b/arch/x86/kvm/msrs.c
+@@ -709,6 +709,29 @@ bool kvm_msr_allowed(struct kvm_vcpu *vcpu, u32 index, u32 type)
+ }
+ EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_msr_allowed);
+ 
++bool kvm_is_valid_u_s_cet(struct kvm_vcpu *vcpu, u64 data)
++{
++	if (data & CET_US_RESERVED_BITS)
++		return false;
++	if (!guest_cpu_cap_has(vcpu, X86_FEATURE_SHSTK) &&
++	    (data & CET_US_SHSTK_MASK_BITS))
++		return false;
++	if (!guest_cpu_cap_has(vcpu, X86_FEATURE_IBT) &&
++	    (data & CET_US_IBT_MASK_BITS))
++		return false;
++	if (!IS_ALIGNED(CET_US_LEGACY_BITMAP_BASE(data), 4))
++		return false;
++	/* IBT can be suppressed iff the TRACKER isn't WAIT_ENDBR. */
++	if ((data & CET_SUPPRESS) && (data & CET_WAIT_ENDBR))
++		return false;
++	/* EB_LEG_BITMAP_BASE cannot hold a non-canonical address. */
++	if (is_noncanonical_msr_address(data, vcpu))
++		return false;
++
++	return true;
++}
++EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_is_valid_u_s_cet);
++
+ /*
+  * Write @data into the MSR specified by @index.  Select MSR specific fault
+  * checks are bypassed if @host_initiated is %true.
+diff --git a/arch/x86/kvm/msrs.h b/arch/x86/kvm/msrs.h
+index 7cc182a15b3b..9ff9c8964ab0 100644
+--- a/arch/x86/kvm/msrs.h
++++ b/arch/x86/kvm/msrs.h
+@@ -133,23 +133,6 @@ int kvm_spec_ctrl_test_value(u64 value);
+ #define CET_US_IBT_MASK_BITS		(GENMASK_ULL(5, 2) | GENMASK_ULL(63, 10))
+ #define CET_US_LEGACY_BITMAP_BASE(data)	((data) >> 12)
+ 
+-static inline bool kvm_is_valid_u_s_cet(struct kvm_vcpu *vcpu, u64 data)
+-{
+-	if (data & CET_US_RESERVED_BITS)
+-		return false;
+-	if (!guest_cpu_cap_has(vcpu, X86_FEATURE_SHSTK) &&
+-	    (data & CET_US_SHSTK_MASK_BITS))
+-		return false;
+-	if (!guest_cpu_cap_has(vcpu, X86_FEATURE_IBT) &&
+-	    (data & CET_US_IBT_MASK_BITS))
+-		return false;
+-	if (!IS_ALIGNED(CET_US_LEGACY_BITMAP_BASE(data), 4))
+-		return false;
+-	/* IBT can be suppressed iff the TRACKER isn't WAIT_ENDBR. */
+-	if ((data & CET_SUPPRESS) && (data & CET_WAIT_ENDBR))
+-		return false;
+-
+-	return true;
+-}
++bool kvm_is_valid_u_s_cet(struct kvm_vcpu *vcpu, u64 data);
+ 
+ #endif
+diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
+index d0e09d59c416..b74a8d7e2d2f 100644
+--- a/arch/x86/kvm/vmx/nested.c
++++ b/arch/x86/kvm/vmx/nested.c
+@@ -3203,13 +3203,12 @@ static int nested_vmx_check_host_state(struct kvm_vcpu *vcpu,
+ 			return -EINVAL;
+ 
+ 		/*
+-		 * IA32_S_CET and SSP must be canonical if the host will
+-		 * enter 64-bit mode after VM-exit; otherwise, higher
+-		 * 32-bits must be all 0s.
++		 * SSP must be canonical if the host will enter 64-bit mode
++		 * after VM-exit; otherwise, the higher 32 bits of IA32_S_CET
++		 * and SSP must be all 0s.
+ 		 */
+ 		if (ia32e) {
+-			if (CC(is_noncanonical_msr_address(vmcs12->host_s_cet, vcpu)) ||
+-			    CC(is_noncanonical_msr_address(vmcs12->host_ssp, vcpu)))
++			if (CC(is_noncanonical_msr_address(vmcs12->host_ssp, vcpu)))
+ 				return -EINVAL;
+ 		} else {
+ 			if (CC(vmcs12->host_s_cet >> 32) || CC(vmcs12->host_ssp >> 32))
 -- 
 2.43.0
 
