@@ -1,93 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797085312;
-	b=Kj5ebcq45ZGyMJFeiznYWtINgqOObwFlfi5Zo6zK3RL8TThXy9/qCkvF+dc8aErfL5Ol
-	 +D3yvxTCYtJ9tIf9n4I3Foa40mCpO/x53WavZpGoKf3CMviQmJLd7OXSjHZoPvALIhGll
-	 loSeOuDiihPTpxKB4zmZOk7Iqm/XvcmA6E+UP15gP8KNZEQCxyeJO9s6fKxNaHO9F4ctR
-	 Np6cqH3hH6o8ac0RdIssAv/L4zmXrVIduZKU4K3WLPqa1ldIIvzma6vUcI5BVseMsYZpl
-	 Mm+MCBBxObvQOi73NEAdaDRqOvfYx43gVFCSqcQnVU2Jq3zZXNIwMwWt/hCiKyPwEPA==
+	t=1797085308;
+	b=J03N8lHJv9rQ67y1yckq3WF7gmSRD24yry1+c7eo8Mn07oRPskucC8sawWIZi3TfpvXB
+	 LQYvK/v/1e3DFKWxpu1QPkX0F8CLqgJu1DB+B2TsQ9opAdBt6AjgK3MybbC9qc0W8ctbN
+	 Coc1D+DxVvoG/b4+KgvuICHPayVQ6SqcTCanYIirzJH3FAXwxGodZTljSQGWyf49ZF6QC
+	 xmADZhVF/Ciy2iDMonz69hkkBzzS9QTU6wHqW1Q9bJ3z9DIYi1IAxqAx2/XuGyHTg9Le8
+	 KctpNQ9jVePuGEq+Al4m6wxhFDc99qQVBOL/ARZcVhubSJaS5WQIaHm+7SLIE+GEj4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797085312;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=QGb2TITVP7QJ/QKbujk4O+dbSaGU7yjtJHsX2b5Bz24=;
-	b=e2v+dhBKDYwiz/ufmlOzGlgVTWTMOsmWNwK5WGmvZzjMdphY71e9CrTtVPFfmkKoWl4M
-	 WwuxYyS9t7/ZOd90O97PCz8fjX1YZx7w+BRaEMW77B2jLUPma/38m0D6fo13Xj6urpIc3
-	 ElNd3gR+Z0JT3KLWGojfsj6gZfgVuEZ/wZOORK1I7LD1W+eZReApYLG2XR04P8+vVfWLq
-	 yiyejsXs0E2kQuQikd+hSGkThAwt+Vt/EMN6CC0HDROw6ZwJIZKWfCSDlW4HbPLyFjaS3
-	 6bX/jLt1aO4mZQkWPng/43zrd2IPi7M47jl+BiOTp7jdkAttH5Nq143gRg7eX6GBf5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797085308;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:
+	 X-Spamd-Result:X-Spam-Level:X-Spam-Score;
+	bh=z7A6xWzBqGoRbPxmZfGSzpbEvLFNVOfpiyM1aQvDe58=;
+	b=DZoWzcPCMir1jO9Q3TcimKQsfklMsq48oFVKvgphjiVzgkMbJT46S5HpvlM6nmP27vV5
+	 xhaflNS8A7dJrU4aN1CVGSDw3W0bRCcXzDxP4aLeoX28RN+YGMJB3Pww81PTTjM/r2hE5
+	 +3WOjWIRXztlSkEpUq9nItn9ACdY6JHSiaUTjq2P0JWutuVfeOoZdZpv+QC7dUwWkgc9M
+	 j++mb1+09eygSC5tyJu40LScR6hvaSiHsUnXrBtdPFlXB62yAO7QN4bEiScY3v00xHnNa
+	 QPaAQRS8/uNEBE0uxmwW9adoZ+6DQvupzRv0YEns/2dq/c2OURmQ8EcPuoVQ9bXy9+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=lMxynsn8;
-	arc=none smtp.remote-ip=209.85.167.172
-Received: from mail-oi1-f172.google.com (mail-oi1-f172.google.com [209.85.167.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=CdJvA4ph;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=+d01dRgP;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=fuGtVMn3;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=96sfNGDA;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A0BE606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 14:21:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A0BE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15AB6606A31A;
+	Sat, 12 Dec 2026 14:21:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15AB6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=lMxynsn8
-Received: by mail-oi1-f172.google.com with SMTP id 5614622812f47-4ed6d69bdfaso1202786b6e.3
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 06:21:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1797085311; x=1797690111; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QGb2TITVP7QJ/QKbujk4O+dbSaGU7yjtJHsX2b5Bz24=;
-        b=lMxynsn83dSr9yUPP5H9rUCo10rR31arsSD9b/LfxS4bRUyAnhXP2/TlrNaGt/emUX
-         zb9PnysJTR1eNO6jgicBM+KgIrpJ1L6hb1qVUKIiZ0O+vfUllU3tuw7Y3Du9c+RZ39uY
-         Ixym8eyVN36RtmFlScznc/p+yZTATKbAKT26pSzPISasnSk/8NsfjVa3dwKW69IQuybw
-         NGMJNPK5BDLaAp+KdLKrEC4YtUdlXC66fEXoaHyI5bJNkKvMDxzh+0uwLS2n9Ukps0SH
-         IhR9mjtbuzZ0SsBm9G51BdG5AWAZTIn1TagwuyhB+xbqiBy1kOrFMZsjDFzSTugNS6xN
-         TRSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797085311; x=1797690111;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QGb2TITVP7QJ/QKbujk4O+dbSaGU7yjtJHsX2b5Bz24=;
-        b=T+bwtKllsjMoU62EySQ4xFHmh8bQ8idmpUm3N/EsxJQU8MVIUeEm76KgL+7ovxBibw
-         rMYe+KTDBKs22o8WUwuWJOfoxdeHEk0djdWgr5j5MuQFNZVE0IsZTIPJ80Rv7fRVBzhq
-         Z+vZx1aMYpmEhguWha8PkEm8NAxCd1oZT/5BqergVSImZ4ELCBy9akyboW7tZPLGECZC
-         kTD1ZFQcVZgUjYgPcWGUYQPm6XC/apmGVxc9DJIH1IY3NorLVqQ7IOMYBmP9AV5rtZc5
-         R8hJCjgFmNYPeKmthsni+CZwZviitCZhFW2etZ6Tbz6zpsNjques22Sr0aouRA8+280x
-         X4DA==
-X-Forwarded-Encrypted: i=1; AL+hErEUAcA5MgdUSRFtzyPo/GEyxn44XHSJ7XMwqx3G7TXvn7krZvV2k49N2BPYIxcb6O9mVUqm/y3uXjOs8Nc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/h9CkHQcU/P0kPb+TDVvDq/tstwGHroatr5s1BRMTXHLsOixbu
-	8r/mYCUHDBavRIlpq9OBxQLvOm1/gQ3kl0a0VRIU3FZn/r9qVW5lZ5vmxgPzrSeAUjo=
-X-Gm-Gg: AZFdTZc/6U2mxvkKk19TB81SxeSDCLCTF+ILsHjVNRtTUO8yjiZBz7ZKkS8hw0wBIIO
-	URZ55IFsn/+gUKGqzCSrX4kXjh9RFcMGeSXAJipz8xYc035dX+ZBJ0ZKQMv5y4gCyrq1kRViNSP
-	6sdqO87rVkvzF//5cgbgJ75RnN7nkCpEJH6Uy26o+mfBwvP97SugpmzrPhBNx9tyttVBT9UcJC5
-	tR1ayKD5oqgmgyMNnXd+d46cJrRHnSL3V7V2m53anvcKS6Wz4ZNg0iAWFjKabfidBAT9Y1Y1vhq
-	UZG5WupaFyYiDFLV+0sdht5vsjRhVBMUsLgtkIb+NDuPRacWwYY4Km4uyoU87GqaWxUcStx4yU6
-	sBA96Posn7WcAif+yO6Ifuj44ThgGeHVXvhc2iDndwYVUPi8kBtebmQhuLi77ojEwcaXtP7RIEW
-	87+nc2r/Q6oyBYAXBMH9+GbEdV6adi7W9dvNQiIUALZWMarlFFjbtD/jLDz2ovJZDmA+BrSNAgp
-	s8+0Wfq9KktN2I1hzI58d0l451MHm5KZkaRP6Fh6jaeNMeuGZjBj+V5bCjg0YDiIOEK9jacwlOG
-	VI3L7aKOyXke/DNrsP6B2eFeGO4Yoa9MpQvV
-X-Received: by 2002:a05:6808:bc5:b0:4b9:e88f:89dd with SMTP id 5614622812f47-57fedc7a62cmr1423874b6e.43.1797085311312;
-        Sat, 12 Dec 2026 06:21:51 -0800 (PST)
-Received: from zippy.localdomain ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57fe71b0e78sm1357232b6e.11.2026.12.12.06.21.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 06:21:50 -0800 (PST)
-From: Alex Elder <elder@riscstar.com>
-To: tglx@kernel.org,
-	radu@rendec.net
-Cc: mohd.anwar@oss.qualcomm.com,
-	lorenzo.bianconi@oss.qualcomm.com,
-	danielt@kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] irqchip: include "irq.h" before "irqdesc.h"
-Date: Sat, 12 Dec 2026 08:21:47 -0600
-Message-ID: <20261212142148.687154-1-elder@riscstar.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=CdJvA4ph;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=+d01dRgP;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=fuGtVMn3;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=96sfNGDA
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id EC1AF1F832;
+	Sat, 12 Dec 2026 14:21:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797085306; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=z7A6xWzBqGoRbPxmZfGSzpbEvLFNVOfpiyM1aQvDe58=;
+	b=CdJvA4phRcGvCI37ONsDmIdPwkEpAowA1sAEYBA6xrd2c42vZyBZ1vrcMRlsN4NSHt4CZ+
+	zLK5xk1P/5kgazFX4tghAUIHzIGo/noipfuxjSkmLmsLY09E9fFfFmDyqgPODsWpsCxWs8
+	Y00imZUJcMPCVOK1RA95WIkaYKkdBuo=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797085306;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=z7A6xWzBqGoRbPxmZfGSzpbEvLFNVOfpiyM1aQvDe58=;
+	b=+d01dRgP6paTR8q1p9Is1v3JltCTRS2fRFuUKvdZxVFMZ04GGX9gUJvWyykbzSa+LAExYT
+	Cbt3GfurQZDR0mAg==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=fuGtVMn3;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=96sfNGDA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797085305; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=z7A6xWzBqGoRbPxmZfGSzpbEvLFNVOfpiyM1aQvDe58=;
+	b=fuGtVMn3BUuWW9iS6Y/0MqxJ9Nb/2AMBI3WdhUqZH9kW6Y3AyqHZQXTKli87b0Lc59Sx/b
+	H/A5fDhO23vSrcIJAv9hTC5003tP+5vXC62RbDRYqoMPc2RWlf+2/rhqdbndlDT2xD5CEa
+	QCBqjwZvgqeaQWRSHtaU+pccpQr2Cy0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797085305;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=z7A6xWzBqGoRbPxmZfGSzpbEvLFNVOfpiyM1aQvDe58=;
+	b=96sfNGDAL0dvpvFqksfDR7Qc53QcT3xvSEhrUbA2EEXrFsokNS2/TABtg8hC36bgDawiMI
+	Xek/DMZzMRkQ/aDw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 79E19134B1;
+	Sat, 12 Dec 2026 14:21:45 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id gFDnE3lYHWtzSgAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 14:21:45 +0000
+Date: Sat, 12 Dec 2026 15:21:45 +0100
+Message-ID: <87cxr6wpdy.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	Chris Chiu <chris.chiu@canonical.com>,
+	zhanjun@uniontech.com,
+	kernel@uniontech.com
+Subject: Re: [PATCH RFC v3 0/4] ALSA: usb-audio: allow user-defined mixer volume ranges
+In-Reply-To: <20261211-sound-rfc-v3-0-1b82f044f69d@linux.dev>
+References: <20261211-sound-rfc-v3-0-1b82f044f69d@linux.dev>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,45 +119,85 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Rspamd-Queue-Id: EC1AF1F832
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-12.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RCVD_TLS_ALL(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[12];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received,2a07:de40:b281:104:10:150:64:97:from];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[linux.dev:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:dkim];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Spam-Level: 
+X-Spam-Score: -12.51
 
-My #includes are typically listed in sorted order, and as a
-result, <linux/irqdesc.h> is included before <linux/irq.h>.
+On Fri, 11 Dec 2026 04:52:41 +0100,
+Cryolitia PukNgae wrote:
+> 
+> Some USB audio devices mute the output over part of their reported
+> volume range, as discussed for the ECHO-A quirk [1]. This series lets
+> users determine a usable minimum without rebuilding the driver and
+> provides a table for incorporating the resulting quirks.
+> 
+> Following the v2 feedback, the device-specific range table and the
+> remaining special range quirks are kept in quirk/mixers/range.c. The
+> generic matching and range application stay in mixer.c. The table
+> can set min, max and res, and retains existing name-based matches
+> using glob patterns. The ECHO-A entry demonstrates an interface/unit
+> match for a quirk reported through the module parameter.
+> 
+> The read-only mixer_range module parameter accepts a comma-separated
+> list of VID:PID:IFACE:UNIT:min=VALUE entries. For example:
+> 
+>     snd_usb_audio.mixer_range=3302:12c5:0:16:min=-14464
+> 
+> The rules are applied after the special quirks and static table.
+> Only minimum overrides for ordinary Feature Unit volume controls
+> with standard dB reporting and a range available at probe are
+> supported. Device-specific dB/TLV and minimum-mute quirks remain
+> untouched. The usbmixer proc file also reports the resolution.
+> 
+> The ESS Technology Asus USB DAC (0495:3042) still uses a fixed minimum
+> of -90, based on the original report in commit 4020d1ccbe55.
+> 
+> The series builds with the Arch Linux kernel configuration. The v2
+> parameter was tested on an ECHO-A; the v3 offline regression tests
+> also cover the dB bounds reported by Sashiko.
+> 
+> Codex (GPT-6.2) assisted with the implementation, documentation,
+> commit messages, test harness and revisions based on review feedback.
+> 
+> [1] https://lore.kernel.org/all/20261208-sound-v1-1-07249d6ccc40@linux.dev/
+> 
+> Signed-off-by: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
 
-Unfortunately, <linux/irqdesc.h> does not itself include
-<linux/irq.h>, even though it needs the definition of the
-irq_common_data structure (and other things).  As a result,
-any source file that needs <include/irqdesc.h> must include
-<linux/irq.h> *first*, or errors similar to this arise on
-(at least) the x86_64 build:
+The code changes looks mostly OK, and I guess we can go for
+upstreaming.  Could you submit v4 without RFC after addressing an
+issue suggested by Sashiko?  If it's done quickly, we can take for
+7.5, too.
 
-    In file included from drivers/irqchip/irq-tc9564-msigen.c:5:
-    >> include/linux/irqdesc.h:82:25: error: field 'irq_common_data' has incomplete type
 
-Move the line including <linux/irq.h> up to avoid this issue.
+thanks,
 
-Fixes: 50116671ec439 ("irqchip: Introduce TC9564 SoC MSIGEN support")
-Signed-off-by: Alex Elder <elder@riscstar.com>
----
- drivers/irqchip/irq-tc9564-msigen.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/irqchip/irq-tc9564-msigen.c b/drivers/irqchip/irq-tc9564-msigen.c
-index 7b1fe5554d9a7..489e0dc9400e4 100644
---- a/drivers/irqchip/irq-tc9564-msigen.c
-+++ b/drivers/irqchip/irq-tc9564-msigen.c
-@@ -2,9 +2,9 @@
- 
- #include <linux/clk.h>
- #include <linux/interrupt.h>
-+#include <linux/irq.h>
- #include <linux/irqdesc.h>
- #include <linux/irqdomain.h>
--#include <linux/irq.h>
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/pci.h>
--- 
-2.53.0
-
+Takashi
