@@ -1,94 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797097727;
-	b=Du7oReWvhsdmJJH3wGWNDbOpskEMNX9BAHCHnqvvXG9QGf3EyhxrrWtYcHSRiGf4JOh/
-	 WcbXAqXlEpUdzDpTWOGRjZ8wm1Kkoov7wxy/krtUP+UehjtaOyCxECfhmHDYasZpjTPx6
-	 DoNeFXqrP/vEYeLonaMqMvZjUkqGfm+28hEama8JH0ZGI4lViYPddkpEQmbD9oWMSH8JO
-	 P9SrkBeYB3OdlkO6OoXHa88ZCTU9wz3keOe6ghkrJvWIChQYHD5MYM333F/Wua0+ys4HA
-	 uE996In8D6Z9vUg4IDQLfoSHiI1VZizZZ+Ux6swI40EN2C6u/0mxpayyLvfxzf9yqZQ==
+	t=1797097760;
+	b=1WT0tHmFHPKnJJ7Lek8PNF3xVxDLnHJwI96Pf2YibXSXr2Rrf1PSqHuc65/zlPkB7bVw
+	 Opt55TxfabpjgKborWN15j3RselLOuXGZa4bUZ1oStkI489MgukRB/1eq77yEYrhyc915
+	 hMfkUkVKZDuDBTzrpj1GL6ibRcwYIhy2SLfvqY1jO0wXrsulXL5QA6NORs6OhFCjp3Adw
+	 QdxxVR3UIyIA0eVKMHMbinMPy2LZIr/mf7cvyCJhiQcKN3wzzlQDbki4vGBGRT8J3+ltS
+	 J4lZZzQwqKQGB8matYqdBnoi/KxrYlwxu+Q6sM88PDBaxxt3QNZ5wt+35vVTA4AZUow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797097727;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797097760;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=QmC1OmUtEaxnZqk7MsVAuPEi4EKjbobFzfaYjEmlVvg=;
-	b=krlqSneOCQ288U8a8ow08Q10t8klnKJhXs1mhnMe8uJkgn/+LnKFiFD2l37JZjfqGjBt
-	 o/xPAFtFNF7k8ze3O9wxt0JCc+OEw938dOLTimQnbP3N9oIvUQeO0ewpUOGOenw2m7/qj
-	 hfxZeYgtgYDE9zs/5TdGjXmEt0rKsbP28Omr3zAP2aPnRZAFknVVSXGopUNU7a1LauGat
-	 l2iEugLZZ68d9QZJevulZALwBV+izJoW242I5pTyIUt4MjuoxRYCKAmbhm+SDg0os7+HZ
-	 plfadD4lMakgAVQgqkuTQCJhxrphRFA9h9MShA+zaNlJjrIrMhIa+xRUacRZAOLj+ww==
+	bh=M0U2DQc+G7HuIZD+xBdgvAWB+okddWeQIVOmDSnFIMI=;
+	b=ASph04sOaPXUXmq1OlEwTJz8YMpzEOsvvHtQxTVL+0ZQDsuJ80GV3GSPVknqq47+O0lE
+	 s1go1Lfh6+mfK1baRMJQM5Bmb9DZ8/v/Wuh3sbPZFw4t2hsNKI/ghsBNwAX3dXTkYhpau
+	 0ihBzdsXNJvAEA9ROxtMMAOHtWAaP12xA1jEa3m7FUInw0Y/ojFUQ1nGxeiY7Jy/uTir7
+	 XR6ou9G6q9monovwc42T8KxDYQKnCYzRl8VW7cTGylOx1PKP4mH80pGKaLi6Xa/mTsmk0
+	 UjWyvnncOeQKDMrG/zcl7YhWj2gqC42Z9LqBIMuwU2eSHZePqccoFNKOoUK5UD27myA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YV+Q1nYq;
-	arc=none smtp.remote-ip=209.85.167.170
-Received: from mail-oi1-f170.google.com (mail-oi1-f170.google.com [209.85.167.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g3OVbmyg;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8196606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 17:48:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8196606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38146606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 17:49:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38146606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YV+Q1nYq
-Received: by mail-oi1-f170.google.com with SMTP id 5614622812f47-4b190cdc9feso1216590b6e.0
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:48:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g3OVbmyg
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5d60183f9so3224218c88.1
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:49:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797097726; x=1797702526; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QmC1OmUtEaxnZqk7MsVAuPEi4EKjbobFzfaYjEmlVvg=;
-        b=YV+Q1nYqXT7XvXqMijfWz4c4MCYonFIFOo1f1OwOL4fvOb65oWIfGKazmC7VNeLcC2
-         cfSNiL+TjTGfQV0m9PmFEtvIh8LQvMzv1jd6hpU6eeAzwcNZTkkjVkCoLb7rAZt2qcWw
-         eUncp6UXhKwXHP4yxkqNn/SuaerS3W+Ux3VJQHEIH/lhGSR0pXCE0KqIXJN+aIe1zODy
-         FWVPiyD3W1VkFMHUW/3AM4cgA160opostJP03rAWSsStXs+qjXJIoB+3I0uCLxagf3fd
-         G+E1cGtis7HlnGIPYF7+rjlFANbVK1Fm821OxmwLuzyM1ZZOsBypolruA/l9ZYnMf2wa
-         6idw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797097726; x=1797702526;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797097759; x=1797702559; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QmC1OmUtEaxnZqk7MsVAuPEi4EKjbobFzfaYjEmlVvg=;
-        b=tribqAi80iH2ktk+EI58BBtsziIliw1sUltiJ5ZQzsClkWCiut//JZy6w2cpK0xLV3
-         EH9n54FamHgW+lB4r9TtxYJCAmV1kbGsIJ+4IT3esv97bXo0iooxVt6xKuo/7hwdak5y
-         /w/Ev2OJ23RL5EaDYVY3/pBuIRF+9+5CWJxHWA6hjIAMspNbRKL1hl3xrXUAebcKnsQI
-         8+43ih7rdda74px95idFXRN4PLBi0UY90knp0ueSvZA7rEextaxpNxsKH20Zu1mk/VE1
-         LqM+7GTlpXQp1SHBwTyCqi7DDHCDJ/rDZ895m+XEGO7MM+TGLHA/K90ZnesWOsjOrke2
-         25Pg==
-X-Forwarded-Encrypted: i=1; AL+hErHp0nNj8/xdDzdSItASSmvzWFgCAZizGvapfpeJEtlEaOP+LZvoIG5MH/j5An6wRj+ZGjisPE7fyFlJCDI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z82DgxtOGIOI6Bo614BVEZCZC02rxp6otHAWn+5SrDD/2qvMjJg
-	KcVxEwnS1ESuFzBVDtN9gnbD7sziRgtK74Yr7R3N2xMS87BER32kxCSo
-X-Gm-Gg: AZFdTZfkMwSwSofDc0YXQvNAx49anLj3eOVxzcxgF2B7K03aMRJE/+tTyK67doDY7tR
-	1qa6yxkG/HDCJlCa/Jp01+XIJ+uS1BBTN43XMoij7DrNa/jTVSG86At0MmZSJWq4FlRQdCqToym
-	9a1aWQJSBFS/IxBIJERPxfZ8g1W4xxjK9lcx6NlsMnvkJVMqNRH9hN9D1HUWpV5/F3E4QMVHViF
-	9pHgG3dwlA3+RSazouFrQ288ll9eXII5u4GOpxLFPeZmcOirGILloKpOU42xoBLx0HmpQok3eKl
-	hgPjiM4tKuWB2rrqWRUdKO5/VYwd9r5Y+BIW84nU+qOSpkknmRqWkdRC1aLvdDLosd0neHWmSTt
-	NnhhvdzdZtbXDfW892l9EswViY6RIjEJHjyVcIzte5oPkdK0waa3UChiYUqAeAdxpjKMBMt/qZ9
-	FXqiqJkX4ZaSnpLuMNT/R3F5+2Ircz6NcfQj0MA+DIMsJPPtb+IYARERUhpKPHkygStys/15JNc
-	Qb4XV07bRu36Wi1LOqODNOt5TGk5akN3IYPRFczUxwmeGEFVGSxFXVCxrW9c3kIn+jJyWjAWpDm
-	PxwiKXFFEKumGDLoLws3cEXZUkCMvlCVHIpkRmo9ixGiZgRpw3gnBf1sZOkoRJ8dkJ6+U9D4/oR
-	y3rgkFTvqHw4GJhOP93uLIZUbW9KXkhbrIu6DjZY6feySKnj+CEd8UvE4LF6sDh/af8Yc
-X-Received: by 2002:a05:6808:16a6:b0:57f:5bae:3ca0 with SMTP id 5614622812f47-57fe99b7532mr2365142b6e.21.1797097725680;
-        Sat, 12 Dec 2026 09:48:45 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57fe70ba26esm1732314b6e.5.2026.12.12.09.48.44
+        bh=M0U2DQc+G7HuIZD+xBdgvAWB+okddWeQIVOmDSnFIMI=;
+        b=g3OVbmyg+FS4aBa9Y9A7YTPzr+kH3DKmkNj2v/WpNIuXwXbxy+I8OWD9/61W0cLSd4
+         2xqIDRpr3+qLC5hXhpMfRXy36klmsE/Sj4Onn4ugtyxa+XDxICNGa6RJHeRDZ/qsaJXR
+         Uc7S9sAVc/MVPCQiHfU+PBmIqznEpfnN85At41S03F7HjSBLc5DlS7C7SA/9Mql+tj4X
+         moqi2WWLRg0/mu4gCVlTMsdVMyszQM9FKdRT68SvLNV40iTaIj+xqJOjzspyxzmIU8N6
+         q5v0WfhKAN40oc7ZnJshnYxGhdevoivfkZSrlzMa1LpdQGYFBNh+viLbzcXgavmZHYUQ
+         G9rA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797097759; x=1797702559;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=M0U2DQc+G7HuIZD+xBdgvAWB+okddWeQIVOmDSnFIMI=;
+        b=o0b5Wq/Xs2N7psv9vQl3IESMPfsrOL6R0L0bSSHfz0+WloTGHakxE7RXygTphX92Rt
+         NqwauYuOI0MYtx0Hj7+kNtnEw/676NkJ/j68KUlnDGz2kB5WWXHpb7L+La1+qTj/1JPI
+         yBpYIIeMvo3Y+lDCPvQxG3iCuPxyWopX3Cr4lTiR8/wq5CVgS8Tibmkn/iaPUlgsAlYZ
+         jcZ6HIrb5PifU8QIzXhNBnW4iY6w6q2wePM9d+tKgMCL91Ym84MaRBC0APwRQHVnm/xJ
+         3fiXWlxf1quEsGyXcuIvObopJgk5NCrepw01sgYqIDIjXFEkUeKV8bwJ12QwiazOUEzz
+         9ldA==
+X-Gm-Message-State: APuU4Z8Fu5/+IEfw4yCkvM+OwNHiFifI8UxY/2c55gsXO7Ce0MTLqDkK
+	hkc/aped0l0pee36/rGe39t9fgtUNaq0LM8zmC4E3TKSOZNISDT2wgxK
+X-Gm-Gg: AZFdTZfHeHqx07MhFDMj0RamGInHxmTE6pQSg3nvRk2HOjPjmrx/CY4muw/z1TnNwq5
+	Z/vTzt1QS0J2SHTq2cyy9vdqFUitP+hVQJd1pgco0QsnQRAv5sh+RwUCmDFwlcn2AUbMojp6m62
+	CCa82BqoMCbJT24oGqGi+V0HjbYK9m+YiC5eWupCKZXcV9DCJDYOWWvawdRqibelB+GLYqrobni
+	ZA+Zfl9c3Gjl/EFyubK1KcqNag46OYrXkAnKmUtIl9lV0d6d1lm1ae+qu+DDRlMTjmyv6mqP0Zu
+	qDmdUeZe9yvyTNE5ZeuGGe3pq879AXi4fMSOTMV1RjzAgFwkbBdnC5XMWkARLgdJtXtiiO4+nGR
+	UXLjXaZ7+XwdBikrJp5M0lY1rkFJ+nG9A3dbp55s8ve/D11nEYBl3w99rxdDGNo3znnJcvbgl67
+	SiQb+uD+imBQ2Uua05bUEC1tDdxJ8T1BGZnv7Ti8mhQO2VBAIP50HiYH7EbJjbC0DneGBag/tbo
+	I67vWZbCAbK5OC8uWp3MrqxcQq7Z2V/7RprQwBZJh8d5xdmguW21oru6eNmOysz65ULNhdSZFy1
+	pyntG1vB3qZBM08uUDjWkZUjbQTilfhssyQhjL87IR9oksSqgKB5
+X-Received: by 2002:a05:7300:e402:b0:386:b070:6f1c with SMTP id 5a478bee46e88-389f63830c1mr2948729eec.21.1797097759221;
+        Sat, 12 Dec 2026 09:49:19 -0800 (PST)
+Received: from localhost.localdomain ([2409:40e2:1a0:f106:d368:4364:49b5:6015])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770a967sm10400264eec.26.2026.12.12.09.49.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 09:48:45 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: Juergen Gross <jgross@suse.com>,
-	Stefano Stabellini <sstabellini@kernel.org>
-Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
-	xen-devel@lists.xenproject.org,
-	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH] xen/pvcalls: end the ring grants when create_active() fails
-Date: Sat, 12 Dec 2026 17:48:36 +0000
-Message-ID: <20261212174841.1056612-2-oss.patchbox@gmail.com>
+        Sat, 12 Dec 2026 09:49:18 -0800 (PST)
+From: Sourav Nayak <nonameblank007@gmail.com>
+To: ilpo.jarvinen@linux.intel.com
+Cc: linux-kernel@vger.kernel.org,
+	nonameblank007@gmail.com,
+	platform-driver-x86@vger.kernel.org,
+	Alessandro Sangiuliano <alex22_7@hotmail.com>,
+	Radhey Kalra <radheykalra901@gmail.com>
+Subject: [PATCH v5 0/4] platform/x86: hp-wmi: fix platform profile values, fan freeze, boot initialization profile and s2idle Victus 15-fb0xxx (8A3D)
+Date: Sat, 12 Dec 2026 23:17:59 +0530
+Message-ID: <20261212174803.19785-1-nonameblank007@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261123152917.14260-3-nonameblank007@gmail.com>
+References: <20261123152917.14260-3-nonameblank007@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,50 +101,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-create_active() grants the 16 data pages and the interface page to the
-backend before it sets up the event channel. If that fails, it frees
-only the event channel, and the callers then free the pages with all 17
-grants still active: the refs leak, and the backend can still map the
-pages after they are reused. End the grants as
-pvcalls_front_destroy_active() does.
+changes for v3:
+made patches seprate for clean merge (thought it would be better?)
 
-Fixes: cb1c7d9bbc87 ("xen/pvcalls: implement connect command")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
----
-An LLM helped me write this patch and the reproduction test, and run
-the test.
+- v3 changes are mainly for fan freeze pointed out by ilpo,
+- added a bool in fan profile params struct 'hp_wmi_fan_speed_auto_reapply'
+created a new victus_s_ec_fan_profile_prams with new bool. 
+- also made that bool a wraper and re-made the 'if' statement with it
 
-This applies with or without my earlier patch for this file [1].
+changes for v4:
+as per feedback from ilpo,
 
-Tested on xen/tip for-linus-7.4a 2b66f2cc7532, as an HVM guest under
-QEMU's KVM Xen emulation with a local, test-only pvcalls backend. A test
-module took all free event channels, so pvcalls_front_connect() failed
-in create_active() with -ENOSPC. Two seconds later the backend could map
-17 refs it had never been given, and wrote into them. Without this patch
-(3/3), page_poison=1 then reported "pagealloc: memory corruption" 10
-times. With it (3/3), no new ref could be mapped and nothing was reported.
+- drop tested-by tags from both commits.
+- redo of commit msg for 'fix fan freeze during load for Victus 15-fb0xxx'.
+- redo of commit comment added (on check no warnings were produced).
 
-[1] https://lore.kernel.org/r/20261212155943.905304-2-oss.patchbox@gmail.com
+changes for v5:
+add two new commits from disscussion on thread related to boot profile
+state and s2idle handling.
+https://lore.kernel.org/all/GVXPR03MB115256CD467A5B914F417057EB74F2@GVXPR03MB11525.eurprd03.prod.outlook.com/
 
- drivers/xen/pvcalls-front.c | 3 +++
- 1 file changed, 3 insertions(+)
+- add a seprate check for mapping distinct profiles and add fixes tag,
+  ("platform/x86: hp-wmi: fix platform profile values for Victus 
+  15-fb0xxx (8A3D)")
+  - From feedback of Radhey, Fixes: dcabd63cd12c11 ("platform/x86: 
+    hp-wmi: Add Victus 15-fb0xxx support")
+- add a guard(mutex)(&active_platform_profile_lock) for ("platform/x86:
+  hp-wmi: fix fan freeze during load for Victus 15-fb0xxx (8A3D)")
 
-diff --git a/drivers/xen/pvcalls-front.c b/drivers/xen/pvcalls-front.c
-index 3e7aa807c317..4c2471f6cb00 100644
---- a/drivers/xen/pvcalls-front.c
-+++ b/drivers/xen/pvcalls-front.c
-@@ -455,6 +455,9 @@ static int create_active(struct sock_mapping *map, evtchn_port_t *evtchn)
- out_error:
- 	if (*evtchn > 0)
- 		xenbus_free_evtchn(pvcalls_front_dev, *evtchn);
-+	for (i = 0; i < (1 << PVCALLS_RING_ORDER); i++)
-+		gnttab_end_foreign_access(map->active.ring->ref[i], NULL);
-+	gnttab_end_foreign_access(map->active.ref, NULL);
- 	return ret;
- }
- 
+New Patches:
+Tested-by: Alessandro Sangiuliano <alex22_7@hotmail.com>
+Tested-by: Radhey Kalra <radheykalra901@gmail.com>
 
-base-commit: 2b66f2cc753243a6adb3e9a5c038b0fc59ba7ec9
+Reported-by: Alessandro Sangiuliano <alex22_7@hotmail.com>
+Closes: https://lore.kernel.org/all/GVXPR03MB11525569FC01F3EC3F6C4C885B7562@GVXPR03MB11525.eurprd03.prod.outlook.com/
+- reorder thermal_profile_setup() to start before hp_wmi_hwmon_init() for 
+  ("platform/x86: hp-wmi: fix boot initialization order for Victus 
+  15-fb0xxx (8A3D)")
+  - expects zero regression
+
+Closes: https://lore.kernel.org/all/GVXPR03MB11525E27F42103778B0DA822CB7562@GVXPR03MB11525.eurprd03.prod.outlook.com/
+- handle resume and platform_device -ENVAL in ("platform/x86: hp-wmi: 
+  handle active platform profile in s2idle on Victus 15-fb0xxx (8A3D)")
+
+Sourav Nayak (4):
+  platform/x86: hp-wmi: fix platform profile values for Victus 15-fb0xxx
+    (8A3D)
+  platform/x86: hp-wmi: fix fan freeze during load for Victus 15-fb0xxx
+    (8A3D)
+  platform/x86: hp-wmi: fix boot initialization order for Victus
+    15-fb0xxx (8A3D)
+  platform/x86: hp-wmi: handle active platform profile in s2idle on
+    Victus 15-fb0xxx (8A3D)
+
+ drivers/platform/x86/hp/hp-wmi.c | 84 ++++++++++++++++++++++++++++++--
+ 1 file changed, 80 insertions(+), 4 deletions(-)
+
 -- 
 2.56.1
 
