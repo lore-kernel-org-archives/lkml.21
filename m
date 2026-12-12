@@ -1,84 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797036285;
-	b=JYv9MkTbEbrtrI5jGwrZvO9ZtM0e+Mjs0NEZb7xTFMsw2EO3pphz3oWhkDADLrUmW16E
-	 D6neXponYKsQ8O9Wq0abdDJQszx3HhzOObf7ZIjJP/lKENty41JO1kkIOVYYoz2alx5ZV
-	 4029aehqLtIPkQyI7yb7sywocbKyHz5Y4Tc0+8t8sADmG+B0+WBKWK3CUXsnuf+1BRg63
-	 Ex3/wGmbmg8BVrXtvdW3FK6bP48VHU/g9lexTEmhVIobO6yWOJ8Pr0pbqIYsiI5Aff2sc
-	 N05ltsm3A1bu/ibvGvv+XfMpZYeMTS1syqI+yfJQeCenqNXZ5QznBGi5pVG0eGZMBlA==
+	t=1797036276;
+	b=rvI+sWBBuRZSL72TMBebHtPa5T6b1aHDX9k10/FivaOmn0CtGavu6lHGqBFEeFSOxFWO
+	 TNfFNKe+XCCnDR1W0QK/W8QBeIJoMPtnb5MjZ19T5UPjlgcXHBju6K3s4a9UwuJmqLFJM
+	 e3zCeY8w0yvrbY39kFlPmnMuMmc3BQxjSuoSTdypgpU+NdP0yKtnBnQieqUcQKg2MsR/a
+	 0El7CVjJYcbhiV0FYccoGVn8+hIjoheGryGFMULdY1yB8cD+jRiKPrWUvc7aXj5pcI3dn
+	 9KV2YeCo5h4Aa1tg3QvPe14LRfQ2l2tnQirQqeo4z792ZNwWbHooEPV3tAR/Wv/Lvqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797036285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797036276;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=qFxtXmJP3re2jszJ7vsvkeVsQI+/r44n9TnTSqWsmPs=;
-	b=l0w6SKs7eM9SI7Q6/4sbGq4drqEyIHSusRQ9dCnbvLfxqjceTV+IvaRFVvia33ORUsEp
-	 cdR9olxxDoJl8w0SsTv1snolt5Kp5f8Nrd62wNN1BXCuy0i9BVr+S/Qeou/fKeRoYkYOE
-	 hZCVwZ4PSG/R5+tBWp1TZ+UugUR5zP2NTYFCbcoK5KU2F9qkybgrhlNFLuHMkEjUQSbyj
-	 d9OgcRsSg1g8LogcFA4qmUS04tNmEc4FhadI2po2jSyMi/FQ4uUWsOt9bdO1t+0Z5eZ2b
-	 FUrk6s5BZZwEbfmT1GbviFZrVEsDNeRNJIFyEzUC8F4o9N/D447QPlxb1v+wNWOktAA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=R6YOyA3bko7LzZ7E38NnzJK+qzQobn6TYQNTWubRr08=;
+	b=uUuWWeHxLZaZCUA5xnx6GtVUsJ/fJtXHuMDu069ELhGRGHFYRh/gtyhj01wwHeN7m/gZ
+	 xGWysa7qPhrGYHn9UaGl4aXIKyCOcD0pz2n1uLE+DrFnkBdYkjWJ9xZeMuVHrvxH/HrC+
+	 K3rMTRMidFloAasXrMdve6fjgrE0g3Df+S87/k4z2wF4jMeFD7kQCYX991XMIXRMGP9IJ
+	 aj4eb/Q8JdAK7hZkK9zrGYIkeulSyA+V5yQjbtRYgkHs6On2S4ExP0ntYV/HZ+C36snsD
+	 XqV0ft/xMu0ngdy9El66xed8n+ChFTbauvc3zn4DL4XbGK2qlNFbpOxrX4K9YlHyguw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iHIyinbU;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wtu7PWTw;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E6A606A331
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 00:44:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16E6A606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34343606A325
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 00:44:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34343606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iHIyinbU
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a9be758734so769218f8f.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:44:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wtu7PWTw
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-48e3b22e971so618920f8f.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:44:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797036283; x=1797641083; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qFxtXmJP3re2jszJ7vsvkeVsQI+/r44n9TnTSqWsmPs=;
-        b=iHIyinbUii0S0AjF9BK6J/1R5xDhkfeSai+VTNust9zd3YnqAmiGJv6hkFPbjN4gI1
-         ok9ZupccwWL8RHrUjnzuDNxuJo9dp45LvJLI3LsnzlG+TNB6gVVTsoEtjQVsm7xErmcx
-         zMjVan4VW0UXKM7GRF7KIYQ2j7vlHsS/xLJ3fRWT0lhcyuZZ2jexIBHf0CLUkCi8Y/un
-         74msv1FN1pM9u+mJ0L/i3fKocBAnwu/lFXWFwTA9B699quWhZNF7mtSDraZksh+RREsH
-         o4IFDYRdEvmY/tLY/x/BaoCto4g4R1vX0/vN8qekLxHdz+U5hwEFaOHJYoP+u7b8hYs3
-         Xy2Q==
+        d=gmail.com; s=20260707; t=1797036274; x=1797641074; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=R6YOyA3bko7LzZ7E38NnzJK+qzQobn6TYQNTWubRr08=;
+        b=Wtu7PWTwW4nZs+rRknKaMVFpCpqO6u4uQ1bQ6ZOmIL8ayhTq2F65HUvBZvXx7Vcs4W
+         I9df/y0pN8DQeG5X5CcdMfgG+e58ng0pGAobJTIXBYETh+rWcjmFx+aKKt83p/r6cxaB
+         LLmd8H9JZbrVUhgZA2bm3eV3UBP34o87BPvi/uWhFPD8lXboeIHhKyWa9fw5zsnqUAc0
+         EJSBTgDimh2nZ5E7HESGbRQ8xLIB3pIGtgscKoZlowfHzfFzJxoNVhUZ9cbaa0MrKw5a
+         2XwNSjQjXKrRr6D9NKStHMusVcgwCwpkoCUUiQdeh9lSzkY3pzB9EV2a9T2S/3IBRms6
+         PlYA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797036283; x=1797641083;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qFxtXmJP3re2jszJ7vsvkeVsQI+/r44n9TnTSqWsmPs=;
-        b=sAYzp+dh+Tj9B2SLxhVlfnBB5hj9qMTVrAmlHePROJC64OJ9hlhjdhpdSvybO6EiNV
-         WlguQ318I9a8XDGGCFjxfFAR1S3mc00P5nz7ynky0mPBrjxKFUYS6HyHzdThGBJtsqgQ
-         1z6tG5zXY0BfElzM8dc6rw02WbwtNrHW9t5D5laMcnsPzlwjzznY4bIJ+CPRyIDC5yB5
-         9F1w3AjZ5wDZGbXjXM/R7Ap0rNhtBwycT1eXsXRgghnfLIxG5ceSPKjKc9Jcn3Av5Kjz
-         yitnxuSs1pRGSJMnhTDq3fkMGvpNFirHKpOh8JcCeRcu901UQWQkp2LCz4YNwKz19Wyh
-         gt6g==
-X-Forwarded-Encrypted: i=1; AL+hErHaCeEh/NZMhqh7qmsELCmmCY6Hvgxwi/8VsLGJbnQuNH+cccC71iNf3efCeU3L+x0q7/ClMzUw9OPZXcs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/3OfAM6TnkuromjE4OvEG0a/YukrPCqgB7Z4GSwB91/5YhxFwy
-	WWjDBI410AWV3BA09EX5V7CDZAqenSIefBu3nO0MAW0R2m8rx5Je814=
-X-Gm-Gg: AZFdTZc62dMSsgmGZ6WZjMElOZ0OGsQa5psyQJx75kHlk/UjkM+LD5pqi7OoY5oNFZW
-	NcUZouN3wDdmdYOqFfPStBT/4/xX40ZWSJCM8x4MDj1uJC1EWo+1T/6UpQzsb/+kU89Mdhzar/Q
-	S36A7O9k5P1xsCx0KSCNBuMndsACxk2F/B0eB4Lq9faPnLWL/Fes/YhTAmvSJpq5myrnaKJlwVy
-	F0Pv5ITJoGVa6LJQYPFS3g6pANxaeOD2zZFIPK6aF6GZOiWRuz8nE+z/YCHltjV+AIVIZtr1po2
-	WsQsMoylD3Wv6bC04kT3TYzE8WxHPar7ZT3ZxBPCdWBKoWv/FwHqENVAghfQ72T/mKIs+HFmpFT
-	ffPKHL/ic/emkOsw0ucwHeZhyv1F4t5hiTbfMfrXuEQ1ugL0byWvLh+AbyJIWPG1qkfs/yPSbUF
-	m9a7boA8OHs4tp6d7g6sOrNaTEDTJPyOSQvc9o4mgjunBR2rVDh7no7PKFPv/656u7Xk+eiCedU
-	An0qVv8QFsf7YzCHDy3FU0TvferaELoh1XBWKHNdbgP9Kag4VVd3vupWXcPu8AjyI/0qrZRi1/5
-	jr/GcBNcjI5D1MxbHt7GO0fdj9kXAC8HzKu3VkNzxuGHRtAiHHe0gl6d00DGW/EdhBHPa2WIOLb
-	m7UyLgSRMeKOhn3E+
-X-Received: by 2002:a05:600c:468a:b0:4bc:2553:87af with SMTP id 5b1f17b1804b1-4bc34d7e6cbmr401885e9.33.1797036283493;
-        Fri, 11 Dec 2026 16:44:43 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797036274; x=1797641074;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=R6YOyA3bko7LzZ7E38NnzJK+qzQobn6TYQNTWubRr08=;
+        b=pQv7aqN8LxX4rHw2kMhUIe16hJClDtqEQCmKgmj99XMEbK6iyA3EXPvie/Ujc50EVG
+         b4Vx5L7oAHxRlvG4JgSC+nRLh6aLOJ24RI3KaKvtLPjFe7ZTsWx916T9UYcNjNN4YqbQ
+         pbLmY6ZMkZNQS7MHzcKpqanurbSGvNVbqtK0UJak3arqeJvew7ji4zTE7O+g1g2CS+VR
+         YkQFmxXHkFptCYYD7GfzQXCQUqCWorvLreK/1TBxf7cwIlt8aKNA9WlF3UrANBegR9wL
+         EOsYbKwVloYJ7YhGjCLZjXKE6Nu9tC3gGFNZRd2lgcDLEL7gGGh10w64pwmwILT2gluL
+         UQcg==
+X-Forwarded-Encrypted: i=1; AL+hErEZPPFmYcHaQ+9O9o2lYMhNMyzVENv1wlAmvHjJ6N4q3FPnV76hyj12QOxyPR7skA3seloRoyL0N9vF63g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEjXge/Pt3Sj6erJtP+kDmtUieqD61FczqdZwJySE8O8h/yWBQu
+	cKT1S7CWtC+zN5jHdXNsDa8KjpA1etb2JIVKoSj0RFLIHj6jS6jwE6w=
+X-Gm-Gg: AZFdTZc+IonrAMbefUE28lyWAbcc/UsBhJ0AxBzfPsZktVsDivj90hysQe4cnSf4LCc
+	0oPrWc3YvM0M/VHiB8nja5JspecLRWF6B4bYazA5VM7PuQwAmi7iAXtynQ2kjXGbqgS+qJil8ZL
+	oB5GpY5pLgMFGqM90COTt8/Tnh3osMZSHLjS5nqIfCKCzBR0K6Qyn/xEwhVJpQBfkDOdzPDvI9a
+	cjI5mPAkBnXbQRcnuaPwUcI0shxArcNDYUUbIx+58NsxVHtuv+hJZdeT/w+BwuRjeOW+3fnsNzA
+	4Y+TaGkJ9K8TRHFZlYFsWGg7w3OyI7sV55GptwQ5i8ebik4cUsDm0VOz8R1OvJaEzwXrVnVzQTQ
+	76c9+LUubYCrqSlSo4DAUOb82Vgw2JawC/DKGGZsQ+o9xtsze2coKeacIc3cLpnfR/pXM0s/aa6
+	YGik0+ATcdWhL9WUCxyP34Ram3hw8xqaJA3x5cYSWsscqWHtqt275IHzAsbTmCIxhv2biMnMkeg
+	djR8olNGto7vdstDsIWrSS3NR1ek3YKSUOnJwDltZXM7ybdhIELflpC8BcUx8QH+FTpu+zIzfCn
+	+b4guzv9z0Rjd6aHVB6NhtnwEMcKuPL/ew47tg55uqcg6AbM5OoeM50+9pzI9KEPrz54pfhA
+X-Received: by 2002:adf:e00e:0:10b0:4a6:bc53:246c with SMTP id ffacd0b85a97d-4e4e837f047mr379604f8f.42.1797036274401;
+        Fri, 11 Dec 2026 16:44:34 -0800 (PST)
 Received: from gm-5411 ([193.207.133.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341e7ab52sm9159988f8f.28.2026.12.11.16.44.41
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341e7ab52sm9159988f8f.28.2026.12.11.16.44.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 16:44:43 -0800 (PST)
+        Fri, 11 Dec 2026 16:44:33 -0800 (PST)
 From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 To: Andi Shyti <andi.shyti@kernel.org>
 Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>,
@@ -86,23 +84,11 @@ Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>,
 	Oleksij Rempel <o.rempel@pengutronix.de>,
 	linux-i2c@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Eddie Huang <eddie.huang@mediatek.com>,
-	Wolfram Sang <wsa@kernel.org>,
-	Liguo Zhang <liguo.zhang@mediatek.com>,
-	Xudong Chen <xudong.chen@mediatek.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Jun Gao <jun.gao@mediatek.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH 3/4] i2c: mediatek: reset hardware before unmapping and freeing DMA buffers
-Date: Sat, 12 Dec 2026 01:44:15 +0100
-Message-ID: <20261212004418.25588-4-gianfranco.mariotti94@gmail.com>
+	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Subject: [PATCH 0/4] i2c: fix DMA teardown and bounce-buffer lifetime on transfer errors
+Date: Sat, 12 Dec 2026 01:44:12 +0100
+Message-ID: <20261212004418.25588-1-gianfranco.mariotti94@gmail.com>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261212004418.25588-1-gianfranco.mariotti94@gmail.com>
-References: <20261212004418.25588-1-gianfranco.mariotti94@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,106 +100,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In mtk_i2c_do_transfer(), dma_unmap_single() and
-i2c_put_dma_safe_msg_buf() are called before checking for transfer
-timeouts or ACK errors and before mtk_i2c_init_hw() resets the I2C and
-APDMA engines. On a stalled or NACKed transfer, the live APDMA engine
-remains pointed at an unmapped and kfree()'d bounce buffer until
-mtk_i2c_init_hw() runs; in addition, passing xferred = true
-unconditionally overwrites caller read buffers on failed transfers.
+While debugging a boot-time SLUB kmalloc-32 freelist corruption triggered
+by an I2C DMA read timeout on an arm64 platform (where small kmalloc
+bounce buffers are bounced through SWIOTLB via
+CONFIG_DMA_BOUNCE_UNALIGNED_KMALLOC, so dma_unmap_single(...,
+DMA_FROM_DEVICE) copies data back into the buffer), an audit of
+drivers/i2c/busses/ turned up the same class of DMA teardown and
+i2c_put_dma_safe_msg_buf() ordering bugs in several other bus drivers:
 
-Check for timeout and ACK errors and reset the hardware via
-mtk_i2c_init_hw() before unmapping DMA and releasing the bounce buffers,
-and pass !ret for the xferred argument of i2c_put_dma_safe_msg_buf().
+1. i2c-sh_mobile: calls i2c_put_dma_safe_msg_buf() before
+   sh_mobile_i2c_cleanup_dma() on timeout (and skips DMA cleanup if
+   wait_event_timeout() wakes early on ICSR_TACK).
+2. i2c-mxs: calls i2c_put_dma_safe_msg_buf() before unmapping sg_io or
+   terminating DMA on timeout, calls complete() before mxs_i2c_dma_finish()
+   in the DMA callback, and passes xferred = true unconditionally on error.
+3. i2c-mt65xx: unmaps DMA and frees bounce buffers before mtk_i2c_init_hw()
+   resets the active I2C and APDMA engines on timeout or ACK error, and
+   passes xferred = true unconditionally on failed transfers.
+4. i2c-imx: terminates DMA on timeout without unmapping dma->dma_buf,
+   leaking the DMA mapping (and SWIOTLB slot).
 
-Fixes: ce38815d39ea ("I2C: mediatek: Add driver for MediaTek I2C controller")
-Fixes: fc66b39fe36a ("i2c: mediatek: Use DMA safe buffers for i2c transactions")
-Cc: stable@vger.kernel.org
-Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
----
- drivers/i2c/busses/i2c-mt65xx.c | 41 +++++++++++++++++----------------
- 1 file changed, 21 insertions(+), 20 deletions(-)
+Compile-tested on arm64 against linux-next (next-20261120) with -Werror.
 
-diff --git a/drivers/i2c/busses/i2c-mt65xx.c b/drivers/i2c/busses/i2c-mt65xx.c
-index 45d0d7156d6e9..c276a862c12cb 100644
---- a/drivers/i2c/busses/i2c-mt65xx.c
-+++ b/drivers/i2c/busses/i2c-mt65xx.c
-@@ -1007,6 +1007,7 @@ static int mtk_i2c_do_transfer(struct mtk_i2c *i2c, struct i2c_msg *msgs,
- 	u8 *dma_wr_buf = NULL;
- 	dma_addr_t rpaddr = 0;
- 	dma_addr_t wpaddr = 0;
-+	unsigned long time_left;
- 	int ret;
- 
- 	i2c->irq_stat = 0;
-@@ -1194,47 +1195,47 @@ static int mtk_i2c_do_transfer(struct mtk_i2c *i2c, struct i2c_msg *msgs,
- 	}
- 	mtk_i2c_writew(i2c, start_reg, OFFSET_START);
- 
--	ret = wait_for_completion_timeout(&i2c->msg_complete,
--					  i2c->adap.timeout);
-+	time_left = wait_for_completion_timeout(&i2c->msg_complete,
-+						i2c->adap.timeout);
- 
- 	/* Clear interrupt mask */
- 	mtk_i2c_writew(i2c, ~(restart_flag | I2C_HS_NACKERR | I2C_ACKERR |
- 			    I2C_ARB_LOST | I2C_TRANSAC_COMP), OFFSET_INTR_MASK);
- 
-+	if (time_left == 0) {
-+		dev_dbg(i2c->dev, "addr: %x, transfer timeout\n", msgs->addr);
-+		i2c_dump_register(i2c);
-+		mtk_i2c_init_hw(i2c);
-+		ret = -ETIMEDOUT;
-+	} else if (i2c->irq_stat & (I2C_HS_NACKERR | I2C_ACKERR)) {
-+		dev_dbg(i2c->dev, "addr: %x, transfer ACK error\n", msgs->addr);
-+		mtk_i2c_init_hw(i2c);
-+		ret = -ENXIO;
-+	} else {
-+		ret = 0;
-+	}
-+
- 	if (i2c->op == I2C_MASTER_WR) {
- 		dma_unmap_single(i2c->dev, wpaddr,
- 				 msgs->len, DMA_TO_DEVICE);
- 
--		i2c_put_dma_safe_msg_buf(dma_wr_buf, msgs, true);
-+		i2c_put_dma_safe_msg_buf(dma_wr_buf, msgs, !ret);
- 	} else if (i2c->op == I2C_MASTER_RD) {
- 		dma_unmap_single(i2c->dev, rpaddr,
- 				 msgs->len, DMA_FROM_DEVICE);
- 
--		i2c_put_dma_safe_msg_buf(dma_rd_buf, msgs, true);
-+		i2c_put_dma_safe_msg_buf(dma_rd_buf, msgs, !ret);
- 	} else {
- 		dma_unmap_single(i2c->dev, wpaddr, msgs->len,
- 				 DMA_TO_DEVICE);
- 		dma_unmap_single(i2c->dev, rpaddr, (msgs + 1)->len,
- 				 DMA_FROM_DEVICE);
- 
--		i2c_put_dma_safe_msg_buf(dma_wr_buf, msgs, true);
--		i2c_put_dma_safe_msg_buf(dma_rd_buf, (msgs + 1), true);
-+		i2c_put_dma_safe_msg_buf(dma_wr_buf, msgs, !ret);
-+		i2c_put_dma_safe_msg_buf(dma_rd_buf, (msgs + 1), !ret);
- 	}
- 
--	if (ret == 0) {
--		dev_dbg(i2c->dev, "addr: %x, transfer timeout\n", msgs->addr);
--		i2c_dump_register(i2c);
--		mtk_i2c_init_hw(i2c);
--		return -ETIMEDOUT;
--	}
--
--	if (i2c->irq_stat & (I2C_HS_NACKERR | I2C_ACKERR)) {
--		dev_dbg(i2c->dev, "addr: %x, transfer ACK error\n", msgs->addr);
--		mtk_i2c_init_hw(i2c);
--		return -ENXIO;
--	}
--
--	return 0;
-+	return ret;
- }
- 
- static int mtk_i2c_transfer(struct i2c_adapter *adap,
+Gianfranco Mariotti (4):
+  i2c: sh_mobile: clean up DMA before releasing bounce buffer
+  i2c: mxs: terminate and unmap DMA before releasing bounce buffer
+  i2c: mediatek: reset hardware before unmapping and freeing DMA buffers
+  i2c: imx: unmap DMA buffer on transfer timeout
+
+ drivers/i2c/busses/i2c-imx.c       | 18 ++++++++-----
+ drivers/i2c/busses/i2c-mt65xx.c    | 41 +++++++++++++++---------------
+ drivers/i2c/busses/i2c-mxs.c       |  9 ++++---
+ drivers/i2c/busses/i2c-sh_mobile.c |  6 ++---
+ 4 files changed, 41 insertions(+), 33 deletions(-)
+
+
+base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
 -- 
 2.25.1
 
