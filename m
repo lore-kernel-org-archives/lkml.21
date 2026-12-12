@@ -1,100 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797102478;
-	b=09Qb3GQ2tzETQwCPsXrD/lg7wEC8D/zcfvVkGr4vPNKOFSgWMwYQx7u0dqM4AJy4G8fB
-	 YivpS5QsMA1Ti33HIGF11ugNSmKi+wlkKsDKdJQpsChxjIfbAqbd2wJSkVYJnBs5lP699
-	 Jhl3Vi60/HhuF20iUBlARX6xiRGZFS8NT/hoXkPUl1CQGOaqcU6W5n967n0N27rVZJ6Mv
-	 8XZ6fSNbQUDwOSCUx07617siOOcElfjoE5iTwNUTNGIf3VubpDiPcuxgp4gF2PCV4xeGt
-	 NmCsMCj4BmEwAzMnAge3/Mg/oRBjENqp8kqklUGGb+t9/HyPQfeygUelfEHmanYsf4g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797102478;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=TeNqCXIHVdGFOlt4Kf5SuIghtv9QNWeJQA0ydjElWv8=;
-	b=tDy/yp8X//CEWxGVpAeXpgc/rxRoWw1c/pdz24/z3M+Fw6nKYlYeKgG7UvdScoWJoWi1
-	 lw1MJjRFA8n2tgigt12jDlSl4ZMy/7TU92/oL2Kh/kbJkplgyGgRmcCkJ2lOOFEmOj8eP
-	 TLGBo17rTFs6YeXqM4O68oG8HhwBB5JPVJWbQSMaNQ/y4lC+ex1JynN7FxkIarKnDChYs
-	 SXVUw/OvWGceeUo7GMHEeQXCGqVneh3g6ABnH7vbI73kquRXaZl+VmxSF3a0XJCZY0vdb
-	 06usjALjQRv11AfNbtEwePw2C7RrbM6t+v99EVk3tmVWnXqu2WswYu+1v462ygzBdNg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=utp4wBaA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.88
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797102557;
+	b=DaycG/ll93hMaWSQ2rAka0vlzVSvIxVo+fMnIE9dv+aRDUc2sTmxW4At/uVRpG+E0bak
+	 SBmjkORtIslYSFBBF3hI+3u7/OAZWidNJogAOrCz2Js7tMcEm0tnwJM7uF+mYRPaf4lHd
+	 1zN8dm4L9Qdwu/+1UdoW1/XA5B3ST67CPYi6WTWFzXQW5awj+SiB1+GzkR0BcJ0TjKIE3
+	 sxSR9P1vmXcvPYSvHK+m3f+TrzD76vhEAov8SgjWdLxwBMfot1VsTg0/ml2ifTKPvqSFt
+	 u3A49J3WrzfvWQkJ2HQLHqZM86kDj32FFjvCnhUk4YRO2maluomcB613OmXIMMnIreA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797102557;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=uxUHEK7/kLPn2Lkz1SoAg9fIC9XSflK0jowsovGCAQw=;
+	b=QxXleKEMZeSAgYd61wacZQ8KxRoZe5Es37XikdD8yrNPn9BLw/eaoT95MZvgn9ctxXVO
+	 h/y09WaC06UQHR+6eYxebgEl43k5roKZ1D/1lOFYpaoNaYnIwSkyucOGZLCnJlIZan8Ek
+	 2ebafS3V4HkxZWOHb20fWXX9dMnz76IxG4XYBDnwNvM95t97vJgV7KNYvvaklbSofRIgY
+	 0OSSJEm7XzKU2Iha5Jep1ERYDmfxR+vzZA+gVeLUYpTJEKcCLqVjtPMvf605+e0VAWv2V
+	 r+DgFr8bJINp0lOghXnrArzHbyTwV6Vzsqx58SMnnfxFVJ7TYhxqBMg7+KHlJrB2Gcw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mfthesun.ru;
+	spf=pass smtp.mailfrom=mfthesun.ru;
+	dkim=pass header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=n+pFvgDp;
+	arc=none smtp.remote-ip=93.77.172.88
+Received: from forward503e.mail.yandex.net (forward503e.mail.yandex.net [93.77.172.88])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEE1E606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 19:07:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEE1E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D054606A31A;
+	Sat, 12 Dec 2026 19:09:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D054606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mfthesun.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mfthesun.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=utp4wBaA
-Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-67be4f2f4d4so2424590d50.2
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 11:07:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797102477; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KfqCE4c23gkKr2yUiPMjEIZ2fJJiDF01wvl0B4nfuAx3EAV8yGknlLUHHNPQssSQ7q
-         cx+U5lXwMQE0y/hDSYKui67KAAQMTNw7c7Cuf0tCT/QQfHjlUY8FAFbI3G2/3fB0eM+l
-         PCcoI5ruor1GhULyc5F1Lg8hsKDTed3fora2EMPNc7D0JzsX5lJuQaDeblIcyp41iqvV
-         UYYX/eAKbtFFFg8mUlR+BTqcChOqOoqmt9qZ3JHVPsHB1Draah9wiMLu0lBGJnJO0iPN
-         TlAsXGxEey9yvnsTNkdQhq8eRE4jU/hxpWKQvQALKZLXNzMRaW/zp/ETk+1rq8/6iyJV
-         FOyw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=TeNqCXIHVdGFOlt4Kf5SuIghtv9QNWeJQA0ydjElWv8=;
-        fh=Jt41KnBSJPbrUq7oewtgdFXPAvuqdzrnx3JaJp9qQ40=;
-        b=mm53lUe37sfASuWQLSK5PNY9/cL5leaU4I3gxfVAsAunrxjWXZ9ukX14BrHXiMwO8s
-         qzLWBEwBkTl157N4qdYHWo+2rUaHdqPTxwqwuvS/sZOouVENmljhY3qa/b44vbyyGl3g
-         EAe2S2NMN0GiL0PqfUVBQ8fAKlAOeUE3eu69eoLuvwuU1aY5rNdgVrg5qO5gz0fBA1uA
-         GlW0DkBhV29yR3hRO7KcFYBjOie2FtwMenpQ6HIFk2OCiqFm8d5vF+YXTS2Q/AsPPDnV
-         WkQFsGbRxtJc1PBa+brGRYS0QbX/f+oaYPvOa3/inKuuiJfCq48Y6LOIqxxNvtEEAUJj
-         iUow==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797102477; x=1797707277; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TeNqCXIHVdGFOlt4Kf5SuIghtv9QNWeJQA0ydjElWv8=;
-        b=utp4wBaAxmbodkvFKm9WAKPSKycBqj9qCZD31r/0XwDJ51CKU9JD5x8W/ujBiL4yd1
-         CJWe8UED+zME2ARDiYp+/2nMfy7AVvpR5dzKfyB/hZfLtU9YP5jMd+rrun26gfZESL9q
-         rb83iz+5VCwjWdCFyUloc7KoCz3drZMwiixofW2cJMWBWpZ0z7U9noQqqkNDVtWp81q9
-         rbVEPHIuwzUyH01jlJ813cnh/EeK+YfBRCNnizJ89uqMagUeH+rWv6R7Ey0EGQCSzY4U
-         2Qa37HwemAKSFGySnyCVdfZaE4iitT9gxqrLhpSwmwPdE4Ozlocv+3RJz3PLJ1z2FutE
-         axig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797102477; x=1797707277;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=TeNqCXIHVdGFOlt4Kf5SuIghtv9QNWeJQA0ydjElWv8=;
-        b=yV72JedFROu4iyiTSMcgoaeXiXGtSs4JDlwuM5jTBOvesQ7TBqXzQDeKxAmVUuS/AB
-         TgPLxQflEbsoY+JjQIWOpsIN5jH2p/5E3mwul39Sq8bbkAjbCzQH94xRW2SyRZSW5WVF
-         DMLElA8a6yLzZYkzpzx9WIqNQjFV1eTnzavRCer7imsc5rFWIXs74PFkUC5KEyydC7TR
-         esXWR3Faei5oA17lOci4by4DM/nHfYjcCCqgEd0iAd6lgFBOEYADTre5moFkkTdVWB+/
-         VvhweWp7DX6MdyG2ZWSs4RcCTwxFeQejkWXiKsJ8OnavlY1HBrmejOmGBaQQ+X/qp6o9
-         /MmA==
-X-Forwarded-Encrypted: i=1; AL+hErEahJfLn0pMwU3znLwv3bDgNv4QhYKWFyjQmgWuxjiM+yWoY9DQ/UnnfTZJZEWO6mHt8fdwW/PBfMSPzwo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHAgMCwQ8xQYCs5NJg/i7UYN69wxLHniuW/QHeSrIQJZEll+4AS
-	7KUWm0mnZmFwCgpO2kmN/MSKZ430ZoLBa4kPx4cBps2Xjk+O6k4zyWJ7ajvxaHuT7yfbDhW/V20
-	FPXRHKINyJWqbjp2XMvnfdEwNp2/1/bQ=
-X-Gm-Gg: AZFdTZd+YMSWzvtqInxHuaHoEb/lzEhmYRNpWTG/MkmrNc6HNsBh0p/dRytTsGhs0K5
-	goIxWOXyJL4dHSh4zKjyE0vB1mF9bwa0mfE9r9Z38nigMpilsCottSO6Zd6vaphZhAq+0/naKjh
-	XcI3JKG5WFZQkd0kAoRSZvBKeSs6k8LVnhOWrQmpA0SQ8+Tnc1tGyJ0PO1Cz6Sdm1PiQbxTnAfn
-	SFTKo9TojpGevvCQ49xnM2EmkbIna68lZ2WNMT3XOEBLf2+MGPV49nLwNxJBgxK7DPQPTm0aV4I
-	piWEcyGggIx7wiDY9ct8FYSPiT0zK/bsVWs4PjenrXFJfO5G+CKbg3EiupR7kMG0ROcfuLXrUNM
-	YxusSmiUfiI+6pK7cEWHxxevfiGqjaUfOu3SFGNlXuZhHoAQDapMfGD6LqpBh3FDxejP5nRHSGw
-	==
-X-Received: by 2002:a05:690e:1306:b0:67d:ba39:f922 with SMTP id
- 956f58d0204a3-68067ea9a14mr426031d50.105.1797102476928; Sat, 12 Dec 2026
- 11:07:56 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=n+pFvgDp
+Received: from mail-nwsmtp-smtp-production-main-27 (mail-nwsmtp-smtp-production-main-27.yp-c.yandex.net)
+	by forward503e.mail.yandex.net (postfix) with ESMTPS id 0F7EFC02E7;
+	Sat, 12 Dec 2026 22:09:08 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-27 with ESMTPSA id 39b5fxcbFiE0-338fEi25;
+	Sat, 12 Dec 2026 22:09:07 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mfthesun.ru; s=mail;
+	t=1797102547; bh=uxUHEK7/kLPn2Lkz1SoAg9fIC9XSflK0jowsovGCAQw=;
+	h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
+	b=n+pFvgDpwOkK7V0NL0jME6v9oacGQsle+W9xaEDw3sNO+pt3ADnfWu+x5W/Uy8NMq
+	 9NpFs098Cm5o+LPYWeHKJA8furdHBGJM8yIIBlRhzM+uJz/7GohWkQ0bfwLWAOPpNx
+	 4xG03IKW+Yu8cZg7vjS6Tnsi/f83dNECNLpdiIbw=
+Authentication-Results: mail-nwsmtp-smtp-production-main-27; dkim=pass header.i=@mfthesun.ru
+From: Denis Yakovlev <denis@mfthesun.ru>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	=?UTF-8?q?Eren=20=C3=96zen?= <erenozen@protonmail.com>,
+	Fuwei Xie <12313607@mail.sustech.edu.cn>,
+	Nikita Dubrovskih <testname142@gmail.com>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Denis Yakovlev <mfthesun@vivaldi.net>
+Subject: [PATCH v8 1/4] platform/x86: huawei-wmi: add touchpad toggle keys
+Date: Sat, 12 Dec 2026 22:05:57 +0300
+Message-ID: <20261212190600.370177-2-denis@mfthesun.ru>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261212190600.370177-1-denis@mfthesun.ru>
+References: <20261212190600.370177-1-denis@mfthesun.ru>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,40 +73,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <c445d2af-893b-4249-ae28-765837afb33f@yahoo.com> <09cd394f-d932-4abd-9a07-9308da24a283@yahoo.com>
-In-Reply-To: <09cd394f-d932-4abd-9a07-9308da24a283@yahoo.com>
-From: Gustavo Foletto Mora <gusfmora@gmail.com>
-Date: Sat, 12 Dec 2026 16:07:45 -0300
-X-Gm-Features: Aa3M54oVdQ83Pf7RU5McfLgcnxTKRabhnWaHGaHN3aE5WbqIkoCp3AAarkLdNS0
-Message-ID: <CAK+kzgxo+JOek+W7RAyprDLQBCe-z4tOcBLqi+zN+xJi53f0Qg@mail.gmail.com>
-Subject: Re: [PATCH net-next v23 07/15] net: dsa: realtek: rtl8365mb: add VLAN
- 4k/IVL for family D
-To: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org, 
-	davem@davemloft.net, edumazet@google.com, pabeni@redhat.com, 
-	linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	alvin.sipraga@analog.com, kuncy7@gmail.com, fabianotassotti@gmail.com, 
-	gabonpivovich@gmail.com, contact@c127.dev, o.rempel@pengutronix.de
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Sat, 12 Dec 2026 at 12:31, Mieczyslaw Nalewaj <namiltd@yahoo.com> wrote:
-> The hardware structure of 4K VLAN table entries has changed between
-> silicon families. [...]
+From: Denis Yakovlev <mfthesun@vivaldi.net>
 
-Tested on a TP-Link EX511 v2 (RTL8367S-VB, CPU port 6 over SGMII at 1G
-to an IPQ5018), with v23 applied to OpenWrt's 6.18.44, loopback cables
-between user ports and hosts in network namespaces on the board. All 68
-tests passed.
+On the HONOR MagicBook Pro 16 (2024, DRA-XX) the touchpad key (F3)
+is handled by the embedded controller: it enables or disables the
+touchpad itself and then reports the new state through the HWMI
+event GUID as 0x2a3 (touchpad off) or 0x283 (touchpad on).
 
-With VLAN filtering on, hosts are learned with their VID (IVL); with it
-off, with VID 0 (SVL). Live vlan_filtering toggles in both directions
-took 30-50 ms, and the LUT read back right after each toggle had no row
-left under the old key. A VLAN emptied while filtering was learned
-without a VID once filtering was off. The error paths were not
-exercised.
+Map them to KEY_TOUCHPAD_ON and KEY_TOUCHPAD_OFF so userspace can
+reflect the touchpad state (e.g. desktop OSD).
 
-Full results:
-https://github.com/gusfm/ex511-hwtest/blob/177154d89735290a69ec615484020fe3bb603f98/results/v23/results.md
+Tested on HONOR MagicBook Pro 16 DRA-XX.
 
-Tested-by: Gustavo Foletto Mora <gusfmora@gmail.com>
+Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
+---
+ drivers/platform/x86/huawei-wmi.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
+index 96ee9a97c..6671bdca1 100644
+--- a/drivers/platform/x86/huawei-wmi.c
++++ b/drivers/platform/x86/huawei-wmi.c
+@@ -75,6 +75,7 @@ static struct huawei_wmi *huawei_wmi;
+ static const struct key_entry huawei_wmi_keymap[] = {
+ 	{ KE_KEY,    0x281, { KEY_BRIGHTNESSDOWN } },
+ 	{ KE_KEY,    0x282, { KEY_BRIGHTNESSUP } },
++	{ KE_KEY,    0x283, { KEY_TOUCHPAD_ON } },
+ 	{ KE_KEY,    0x284, { KEY_MUTE } },
+ 	{ KE_KEY,    0x285, { KEY_VOLUMEDOWN } },
+ 	{ KE_KEY,    0x286, { KEY_VOLUMEUP } },
+@@ -91,6 +92,8 @@ static const struct key_entry huawei_wmi_keymap[] = {
+ 	{ KE_IGNORE, 0x293, { KEY_KBDILLUMTOGGLE } },
+ 	{ KE_IGNORE, 0x294, { KEY_KBDILLUMUP } },
+ 	{ KE_IGNORE, 0x295, { KEY_KBDILLUMUP } },
++	/* Touchpad disabled by the EC, see 0x283 */
++	{ KE_KEY,    0x2a3, { KEY_TOUCHPAD_OFF } },
+ 	// Ignore Ambient Light Sensoring
+ 	{ KE_KEY,    0x2c1, { KEY_RESERVED } },
+ 	{ KE_END,	 0 }
+-- 
+2.53.0
+
