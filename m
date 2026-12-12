@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797050139;
-	b=lyb2zTqtZtcXzSyQgkf0JWnEMZU/NfbhVPs1/I6+gurPMtEig4BX3eOdDiFRDV/Fj/Pl
-	 UaOwldxXHYjJx+yvDeXSO5M/+79k321V1bD5jx6DcGdqRPzU7ET2hQJ5PJsvA1+6ffK0c
-	 q6luL/YnUejBpTvsvhMz9BFK2Hec5p8/hpplj7NGuRgB67TzrEwGdYO90Ibh0UQpn28AI
-	 c3b311rbtJh1sTAB8Qj+gimb/RSm6VzaOS//9ud8L123zSeXcs/mdYSZakzUEzJvxbZaV
-	 bzC4s+AzJyPafeNEE9atQl9snEcUWbydwv8KMdslGzOUvtjEaB6ni8i4e6DEbmpw64A==
+	t=1797050140;
+	b=03DbZT3piMjHUn48UV7Fi7g2H5xMcED3TWrsb7AKZFgMRmByzuNNipPg+s0XIGl121Mh
+	 H7V3C3mnP4GxGMi/AFB1/HNLJnVm67goEVXZQLCsuEgijpPzASkdmlZ6yvQ/GTjHe1bVw
+	 Wc5/7tF2cPnqzFollj5qqFH2m59bRnXxXKjBJLqCBAvlgY9PjnBK1PNpHrfZmHEi19j9s
+	 E4ynmqVr+ZdBzqgfpRrhkmfzGwz0y/K6WfcC/XEsPAeKUD+CdUAvLyY7Bf4Mz3qZ+atZH
+	 TIIdrbfSIRYBjjG0n9A9LCCvvIPHGHISFntkVyCWzvyAppZ5FC+zrC+jqWadkmxy74w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797050139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797050140;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=JNitZyzdlEq3BEBh9yHO0Iq+E0qbSJhIjD+dZSdmcV8=;
-	b=2oXKuXhhiYbpDLaB6ZmAX9du/J0cZ+ADaYHI/Xaubf+TPbIdrZXd5+jQLruKTjb41CLN
-	 1qcJGZ1U5UDIDKGK0orFXnbPyb/eK4J+ttP6HQ0ne1PSd/Amm+c0439ZpiopVx5WYgTjF
-	 AkiXR12Jr52+Jd9N5IAB0hUfzDNlb62aWW+YJ4xmlbBddS9EOv7CRe1U6wNeKpfFU1Zi1
-	 3eDgXUmUN0yfgh6j3YqTI2+nWJIetEd1QY7VG/Ze4IXjSjjoDGmUYKNl+2ibnoHo9lBhq
-	 Yu8Ppw5RIDIEVSVLbJsfj5J65dcQLZLr9203eAHZ2Ozkv/gT1DpHzVwJDOhFjtrlATg==
+	bh=L6+9sFNMCa/WkfqDeWKQkn7ip0RIbAzxBb4vF5cZlOA=;
+	b=3sdPK4YrhB6qV+U17d+Zr1nKq3mwFffEjeRXT1gNjxjgUUAPnuzqDNorYSeV9Zc8VlYI
+	 Di385vHmEft0/49r6ehxLbcoZwIaZR0TputfsnvcYeTBHiC2Gx8NaKqRlS8fgA4r/2lgO
+	 jOBYX/mH0c/SMjVyOgTvaYCRQjp1hTvVkuMmd7gx+QJyVmjykYI8FaIlmVMEdY1BI43UW
+	 2QEHUyhA+fglMxR/8te2Z+YpdHgi0+oZNr0VAG1OgTn8i0M6HiVea406rkKAuMFJpRCa/
+	 0BOfX29ozxGWeWFYd+5A7uINBMn6XnndDiO+r4ueXWslzQnpK7B+n5fCcduOMYQB4cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fcfwTvGG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UsStgmmg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C257606A31A;
-	Sat, 12 Dec 2026 04:35:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB87A606A681;
+	Sat, 12 Dec 2026 04:35:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fcfwTvGG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 161021F00936;
-	Sat, 12 Dec 2026 04:35:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UsStgmmg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0F4A1F00936;
+	Sat, 12 Dec 2026 04:35:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797050139;
-	bh=JNitZyzdlEq3BEBh9yHO0Iq+E0qbSJhIjD+dZSdmcV8=;
+	s=k20260515; t=1797050140;
+	bh=L6+9sFNMCa/WkfqDeWKQkn7ip0RIbAzxBb4vF5cZlOA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fcfwTvGG79XopC4F2/Kj3J1ZHVB88l8x5bcdwdKDoZPq35b7xTYrJ65BupO/9ylOg
-	 OCQbLT54w/oEvmdAUmFVstTO3hU6i6h8FGezIVmeQjXFkyNBQKGyFxwceBtq09xwfe
-	 6ajVZhr+zR3dxTK1g/4Zg/sYvsdcFH/Eqhe9bqAQABHH5GCmdqSVL2DWXcuaZQAfY5
-	 CtG7lc+JtFmF0ynATz5n2ao/3z3BoOSQb/FCzKX0p5UJ5Ppbcyr1migs1qZr5OdWZr
-	 jXsV0agay0vbFyN2ZegXrGYBqcZNpjnIp3pXgxyeISkt18qoN+BpJjHOEg+zMu91yg
-	 mJI+U6n/sDzzQ==
-Subject: Re: [PATCH RESEND net-next v7 1/7] dt-bindings: net: ftgmac100: Make
- Aspeed compatibles standalone
+	b=UsStgmmghGUfxXbCjftWYeXVE0Pinwuo3dK5k6SThmNEB8ThARSBDfdS0+Z1ZgvWp
+	 Zih5sj+z6SgmkIwK9JpGS9zvdLNmXCS8XGQ9GmdiMUEB0RLsonIUHRpkeu2xpDtQ3G
+	 8Pogsj031GTlKPLoFhBzQZW2czS8LibD52rmhJqWw5agqNie6/jHAt+/ELg7hFEk8u
+	 mO05ou1fexdyEUhGyLFojdYc7EhmJeRJDS8yaG3SgaPgwWNNkzMLasiYBp6Di4MjCK
+	 bKz4T9KKA4Ypd70Kk2Xzkz55QefYmi2RsxtFsI+0w3VrZdYMyFwEsfSJscoCEpn6x9
+	 5PmQV239iAukw==
+Subject: Re: [PATCH RESEND net-next v7 2/7] dt-bindings: net: ftgmac100: Add
+ AST2700 compatible
 From: netdev-bot+sashiko@kernel.org
 To: jacky_chou@aspeedtech.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, kuba@kernel.org,
@@ -49,10 +49,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, kuba@kernel.org,
  ratbert@faraday-tech.com, edumazet@kernel.org, hkallweit1@gmail.com,
  linux@armlinux.org.uk, netdev@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, conor.dooley@microchip.com
-Date: Sat, 12 Dec 2026 04:35:37 +0000
-Message-ID: <179705013755.3148.16914750160507673059@kernel.org>
-In-Reply-To: <20261208-support_ast2700-v7-1-02c08cf464e5@aspeedtech.com>
-References: <20261208-support_ast2700-v7-1-02c08cf464e5@aspeedtech.com>
+Date: Sat, 12 Dec 2026 04:35:39 +0000
+Message-ID: <179705013918.3148.3048959113520201609@kernel.org>
+In-Reply-To: <20261208-support_ast2700-v7-2-02c08cf464e5@aspeedtech.com>
+References: <20261208-support_ast2700-v7-2-02c08cf464e5@aspeedtech.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -66,10 +66,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
+Critical: 0 · High: 0 · Medium: 2 · Low: 3
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,198 +77,227 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The new last `allOf` entry in
-  Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml (lines…
-- [Low] Changing `properties: compatible` from `oneOf` (generic alone, or
-  Aspeed + `faraday,ftgmac100`) to a flat single-string `enum` (yaml…
-- [Low] The committed message says that if an Aspeed node bound through
-  the generic entry, ftgmac100_probe() would "set…
-- [Low] For aspeed,ast2500-mac and aspeed,ast2600-mac (and
-  aspeed,ast2700-mac by the end of the series), the new entry at…
+- [Medium] `properties: compatible` in faraday,ftgmac100.yaml is now a
+  flat `enum`.
+- [Medium] dt-bindings: net: ftgmac100: missing required clocks breaks
+  faraday,ftgmac100
+- [Low] The commit message's account of driver enforcement is still wrong
+  once the whole series is applied.
+- [Low] Concern: the binding documents aspeed,ast2700-mac, but
+  ftgmac100.c has no match entry, so AST2700 nodes cannot bind.
+- [Low] The AST2700 conditional (faraday,ftgmac100.yaml line 96) uses
+  `oneOf` over `required: [phy-mode]` and `required: [use-ncsi]`.
 
 --
 
-dt-bindings: net: ftgmac100: Make Aspeed compatibles standalone
+dt-bindings: net: ftgmac100: Add AST2700 compatible
 
-This changes the ftgmac100 binding so that aspeed,ast2400-mac,
-aspeed,ast2500-mac and aspeed,ast2600-mac are standalone compatibles
-and no longer need the faraday,ftgmac100 fallback. It also adds
-per-compatible constraints for clocks and clock-names, and updates the
-examples to match.
+This adds aspeed,ast2700-mac to the faraday,ftgmac100 binding. It allows
+the reset line and the one-or-two-clock layout for AST2700. It also
+requires exactly one of phy-mode or use-ncsi on AST2700 nodes.
 
-> The aspeed,ast2400-mac, aspeed,ast2500-mac, and aspeed,ast2600-mac
-> compatibles are currently only valid when paired with the generic
-> "faraday,ftgmac100" fallback: if a node ever bound through the
-> generic entry alone, ftgmac100_probe() would set
-> rxdes0_edorr_mask/txdes0_edotr_mask to BIT(15) instead of the Aspeed
-> BIT(30), skip Aspeed clock setup, and leave the DMA mask too narrow.
+> Require exactly one of "phy-mode" or "use-ncsi" in the device tree
+> when the AST2700 compatible is used. The driver only enforces
+> "phy-mode" when NC-SI is not in use: ftgmac100_probe_dt() takes the
+> NC-SI path before ftgmac100_mii_probe(), where the AST2700 phy-mode
+> check lives, is ever reached.
 
 [Severity: Low]
-Is the "leave the DMA mask too narrow" part right for these three
-compatibles?
+Is this description of where the driver enforces phy-mode accurate?
 
-The EDORR/EDOTR and clock setup differences match ftgmac100_probe().
-However, at this commit there is no dma_set_mask or DMA_BIT_MASK call
-anywhere in drivers/net/ethernet/faraday/.
+The AST2700 phy-mode check in ftgmac100_mii_probe() only arrives later in
+the series, in "net: ftgmac100: Require phy-mode for AST2700". Even with
+that patch applied, the check doesn't look reachable on AST2700.
 
-DMA mask handling only arrives later in the series, in "net: ftgmac100:
-Add AST2700 upper DMA address support". It is gated on a quirk that
-only ftgmac100_match_data_ast2700 sets:
+ftgmac100_probe() only sets up the MDIO bus for the older MACs:
 
-    if (priv->quirks & FTGMAC100_QUIRK_DMA_35BIT) {
-        err = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(35));
+drivers/net/ethernet/faraday/ftgmac100.c:ftgmac100_probe() {
+    ...
+	if (priv->mac_id == FTGMAC100_FARADAY ||
+	    priv->mac_id == FTGMAC100_AST2400 ||
+	    priv->mac_id == FTGMAC100_AST2500) {
+		err = ftgmac100_setup_mdio(netdev);
+    ...
+}
 
-AST2400, AST2500 and AST2600 never change the DMA mask, so binding
-through the generic entry could not leave it too narrow for them.
+So priv->mii_bus stays NULL on AST2700, and ftgmac100_mii_probe() returns
+before it reaches the AST2700 test:
 
-The note below the --- says no kernel plus devicetree combination has
-ever bound through the generic entry. That note won't be in git
-history.
+drivers/net/ethernet/faraday/ftgmac100.c:ftgmac100_mii_probe() {
+    ...
+	if (!priv->mii_bus) {
+		dev_err(priv->dev, "No MDIO bus available\n");
+		return -ENODEV;
+	}
+    ...
+		if (priv->mac_id == FTGMAC100_AST2700) {
+			dev_err(priv->dev, "phy-mode is required for this SoC\n");
+			return -EINVAL;
+    ...
+}
 
-Could the commit message drop the DMA mask clause and include that
-disclaimer?
+The only phy-mode enforcement that actually runs for AST2700 seems to be
+the generic of_get_phy_mode() call inside of_phy_get_and_connect(), on the
+phy-handle/fixed-link path.
+
+Should the commit message point to that path instead? Alternatively,
+should the driver check move to a place where it can run?
 
 > diff --git a/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml b/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
-> index d14410018bcf6..9d352e3686aaf 100644
+> index 9d352e3686aaf..95f4993939cf6 100644
 > --- a/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
 > +++ b/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
-> @@ -11,14 +11,11 @@ maintainers:
->  
->  properties:
->    compatible:
-> -    oneOf:
-> -      - const: faraday,ftgmac100
-> -      - items:
-> -          - enum:
-> -              - aspeed,ast2400-mac
-> -              - aspeed,ast2500-mac
-> -              - aspeed,ast2600-mac
-> -          - const: faraday,ftgmac100
-> +    enum:
-> +      - faraday,ftgmac100
-> +      - aspeed,ast2400-mac
-> +      - aspeed,ast2500-mac
-> +      - aspeed,ast2600-mac
+> @@ -16,6 +16,7 @@ properties:
+>        - aspeed,ast2400-mac
+>        - aspeed,ast2500-mac
+>        - aspeed,ast2600-mac
+> +      - aspeed,ast2700-mac
+
+[Severity: Medium]
+Does this flat enum still accept the existing in-tree Aspeed MAC nodes?
+
+dt-schema treats a bare enum under compatible as a single-item array, so
+it allows only one string. Every in-tree Aspeed MAC node uses the
+two-string fallback form:
+
+arch/arm/boot/dts/aspeed/aspeed-g6.dtsi:
+	compatible = "aspeed,ast2600-mac", "faraday,ftgmac100";
+
+aspeed-g4.dtsi (mac0/mac1), aspeed-g5.dtsi (mac0/mac1) and
+aspeed-g6.dtsi (mac0-mac3) all use this form. Every AST2400/2500/2600
+board includes one of these files.
+
+Won't dtbs_check now report all of these nodes as too long?
+
+The flat enum came from the preceding patch, "dt-bindings: net:
+ftgmac100: Make Aspeed compatibles standalone". This patch extends it and
+describes the result as "consistent with the other Aspeed compatibles".
+The series doesn't touch arch/, so nothing updates these nodes.
+
+Could the dtsi files be updated? Another option is to keep the two-string
+form (the SoC-specific string followed by faraday,ftgmac100) valid next to
+the standalone form.
 
 [Severity: Low]
-With the flat enum, the two-string "aspeed,astXXXX-mac",
-"faraday,ftgmac100" form no longer validates. Every in-tree Aspeed MAC
-node still uses that form.
+At this commit, ftgmac100_of_match[] in ftgmac100.c has no
+aspeed,ast2700-mac entry, so AST2700 nodes wouldn't bind yet.
 
-arch/arm/boot/dts/aspeed/aspeed-g4.dtsi (mac0, mac1):
-    compatible = "aspeed,ast2400-mac", "faraday,ftgmac100";
+The next patch, "net: ftgmac100: Add AST2700 compatible support", adds
+FTGMAC100_AST2700, ftgmac100_match_data_ast2700 and the matching
+ftgmac100_of_match[] entry. It also sets is_aspeed for AST2700.
 
-arch/arm/boot/dts/aspeed/aspeed-g5.dtsi (mac0, mac1):
-    compatible = "aspeed,ast2500-mac", "faraday,ftgmac100";
+This looks like the normal binding-before-driver order. Are the driver
+changes expected to be merged together with this patch?
 
-arch/arm/boot/dts/aspeed/aspeed-g6.dtsi (mac0 to mac3):
-    compatible = "aspeed,ast2600-mac", "faraday,ftgmac100";
-
-Won't dtbs_check now fail for every AST2400/2500/2600 board until these
-.dtsi files are updated?
-
-Runtime binding is not affected, because ftgmac100_of_match still has
-per-SoC entries. The plan to fix the .dtsi files through the Aspeed
-tree only appears in the note below the ---, so the commit message
-does not record this.
-
-Could the commit message mention it?
+>  
+>    reg:
+>      maxItems: 1
 
 [ ... ]
 
+> @@ -79,12 +80,24 @@ allOf:
+>            contains:
+>              enum:
+>                - aspeed,ast2600-mac
+> +              - aspeed,ast2700-mac
+>      then:
+>        properties:
+>          resets: true
+>      else:
+>        properties:
+>          resets: false
 > +  - if:
 > +      properties:
 > +        compatible:
 > +          contains:
-> +            enum:
-> +              - aspeed,ast2500-mac
-> +              - aspeed,ast2600-mac
+> +            const: aspeed,ast2700-mac
 > +    then:
-> +      properties:
-> +        clocks:
-> +          minItems: 1
-> +          maxItems: 2
-> +        clock-names:
-> +          minItems: 1
-> +          maxItems: 2
-> +      required:
-> +        - clocks
+> +      oneOf:
+> +        - required:
+> +            - phy-mode
+> +        - required:
+> +            - use-ncsi
 
 [Severity: Low]
-This block limits clocks and clock-names separately, so can mismatched
-counts still validate? Both of these appear to pass:
+Doesn't oneOf make phy-mode and use-ncsi mutually exclusive here?
 
-  - two clocks with clock-names = "MACCLK"
-  - one clock with clock-names = "MACCLK", "RCLK"
+oneOf fails when both subschemas match, so a node like this would be
+rejected:
 
-The new rule at the end of allOf only requires clock-names to be
-present. It does not require two entries.
-
-The second case already exists in tree. &mac3 in
-aspeed-bmc-ampere-mtmitchell.dts has:
-
-	clock-names = "MACCLK", "RCLK";
+	phy-mode = "rmii";
 	use-ncsi;
 
-It only inherits clocks = <&syscon ASPEED_CLK_GATE_MAC4CLK> from
-aspeed-g6.dtsi.
+The driver accepts this combination. ftgmac100_probe_dt() checks use-ncsi
+first:
 
-In both cases ftgmac100_setup_clk() does this:
+drivers/net/ethernet/faraday/ftgmac100.c:ftgmac100_probe_dt() {
+    ...
+	if (of_get_property(np, "use-ncsi", NULL))
+		return ftgmac100_probe_ncsi(netdev, priv, pdev);
+    ...
+}
 
-    priv->rclk = devm_clk_get_optional_enabled(priv->dev, "RCLK");
+ftgmac100_probe_ncsi() then connects the fixed PHY with
+PHY_INTERFACE_MODE_RMII and never reads phy-mode.
 
-That call returns NULL when no clock exists at that name's index. Probe
-then succeeds, but the RCLK gate is never enabled.
+Several in-tree Aspeed boards already set both properties. Examples are
+aspeed-bmc-asus-x4tf.dts (mac2/mac3), aspeed-bmc-nvidia-gb200nvl-bmc.dts,
+aspeed-bmc-quanta-s6q.dts and aspeed-bmc-inventec-starscream.dts.
 
-The one clock with two names gap existed before this patch. Would
-pairing the counts cover both cases? For example, require clock-names
-minItems 2 when clocks has two items, and the reverse for maxItems 1.
+The rationale in the commit message only calls for at least one of the
+two. Would anyOf fit better? An if on use-ncsi with phy-mode required in
+the else branch would also work.
 
-> +  - if:
-> +      not:
-> +        properties:
-> +          compatible:
-> +            contains:
-> +              enum:
-> +                - aspeed,ast2400-mac
-> +                - aspeed,ast2500-mac
-> +                - aspeed,ast2600-mac
-> +    then:
-> +      properties:
-> +        clocks: false
-> +        clock-names: false
-> +  - if:
-> +      properties:
-> +        clocks:
-> +          minItems: 2
-> +    then:
-> +      required:
-> +        - clock-names
+[ ... ]
+
+> @@ -124,6 +138,7 @@ allOf:
+>                  - aspeed,ast2400-mac
+>                  - aspeed,ast2500-mac
+>                  - aspeed,ast2600-mac
+> +                - aspeed,ast2700-mac
+>      then:
+>        properties:
+>          clocks: false
+>
 
 [Severity: Medium]
-Does this last if also match nodes that have no clocks property? The if
-has no required: [clocks], and in JSON Schema a properties condition
-passes when the property is absent.
+Can a plain faraday,ftgmac100 node still pass validation with the
+clock rules as they stand after this series?
 
-For a plain compatible = "faraday,ftgmac100" node, the block above
-forbids clocks and clock-names. Clocks is therefore always absent, so
-this if always matches and makes clock-names required. The block above
-forbids clock-names, so the two rules contradict each other.
+This block sets clocks: false and clock-names: false for any compatible
+that isn't one of the Aspeed strings, so a faraday,ftgmac100 node has
+to omit both properties. The allOf entry right after it, added in
+"dt-bindings: net: ftgmac100: Make Aspeed compatibles standalone",
+looks like this:
 
-That seems to mean no faraday,ftgmac100 node can pass dtbs_check. This
-includes a node that follows the commit message's "the plain
-faraday,ftgmac100 compatible takes none".
+	- if:
+	    properties:
+	      clocks:
+	        minItems: 2
+	  then:
+	    required:
+	      - clock-names
 
-The driver still binds that compatible on its own through
-ftgmac100_of_match. ftgmac100_probe() only calls ftgmac100_setup_clk()
-when priv->is_aspeed is set, so a node without clocks is valid.
+The if clause has no required: [clocks]. In JSON Schema, properties
+only checks keys that are present. When clocks is absent, the if
+therefore matches vacuously and the then branch requires clock-names.
+That contradicts clock-names: false above. As a result every
+faraday,ftgmac100 node fails dtbs_check, whatever it contains.
 
-The examples only cover aspeed,ast2500-mac, so dt_binding_check
-doesn't catch this. The block is unchanged at the end of the series,
-where only aspeed,ast2700-mac is added to the neighbouring lists.
+There's a second gap in the same rule. When clocks does have two
+entries on AST2500/2600/2700, the then branch only requires clock-names
+to exist. Both the top-level clock-names and the AST2500/2600/2700
+branch allow minItems: 1, so a node with two clocks and only one
+clock-names entry passes. ftgmac100_setup_clk() looks up the RMII
+gate by the name "RCLK". On such a node the second clock would
+silently never be found and enabled.
 
-Would adding required: [clocks] to the if fix this? qca,qca7000.yaml
-and qcom,ipa.yaml already do that.
+This patch extends the exclusion list right above that rule, so
+AST2700 nodes are affected by it too.
+
+Could the if clause gain required: [clocks], and could the then branch
+require two clock-names entries? Alternatively, should the check move
+inside the AST2500/2600/2700 then branch?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208-support_ast2700-v7-0-02c08cf464e5%40aspeedtech.com
