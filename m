@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.37
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797070041;
-	b=ZUd7mPW6Q4lIA2KI6CoJXDni1+TWOYu2VmoZhKg8ywkM8R62WI1S8MoRn3cqrsOSyI7U
-	 7mHgiyWIkxlAB9C8eo/4p843Atu47AqkMTlp2fEI4pn55UvF7ymmgmgPDW+aEIThSDeS+
-	 dhxGOvnDkt2Er+Ynn4Qdmm3jFkIypEtZ1dnILN8zO2/rqMv2VuD0M8oFiHuXBUD6Hdo5U
-	 rnq1eCqeEllx1kxrwtED3dTzmVeS88dk6eCzSLobJG03m2lqQ6BlxVTnZe6lepJKS1yF6
-	 KYtSfMGU1C+UtsamxwtvagoGrzAVtHPSyzhLMewAQsSmyLF1co7wkNf+d9N6tHHVwFA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797070041;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=mLXOvvaMIyLV8/Zl4s049QslXpbUAsHyHyOYcNdbSDo=;
-	b=SeG/bKsKTKMFaaWjaSlDc8FJW/mCHFP3jwFKB88XZgVrezObUGVKjFSrJsrZ9TzqbwM/
-	 kus5/C+xEmjvlTy/aSiKYP9yfyNJGN2bVNqvcCk64lQTE7KFPrRD7AMzHLmr1m0tpbgzb
-	 RY32F29YCGkShzt9VigwZj11WWHQ8q8IJyve9m90KdyfaxZBk5gojVahW7mLcQDQ4wDGm
-	 slpR2TqdsSeP1cgfJVVdAeaIdNU3B1ZdCJv4og74WsZPeuRrEM4eLOfw7o76Q0y3Y+w8B
-	 6Km2psoV5dXXgpIQzV7rm+LffpdfgSO/kTGlKPANDk5SKLw7YYOuowsD24cAL3sThow==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=dZr0EenJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.37
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013037.outbound.protection.outlook.com [40.107.162.37])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797070090;
+	b=AM00y84zHs8x0GFvJiiU9kzCGnUZqI8MlciMW22QNJg9lMyF/nYTyaF1voV/xfMziCcH
+	 R4QbSqcU9IsCDdLwkwPpsPl60kL2I7z22ONnO1O6cRsg1eGeaJGLfKTuVg7gpV/Lx6oTc
+	 88sD/lZpdrkI1GzzQ7R7ZjF+hQulE2p+k77YB0+uM9D3q/TYR2MBTAVo6nNEghS+EFC6U
+	 kiH+y07UlSj1ripcmmnxT0zwYqvTBYWqCZS5uGoccfDGTiGlYYPeQXUPhbK9CwPfobfZw
+	 +ntYzz+UQ0DZ/lvhNZOaDoADsOLKbu5NuLglZIbpk23+My+bnzkq+iBv3PQdq4divNg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797070090;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=C45Jj1off7qgOVgRr7iIQZ2Z+JJoLeKzJEYQBfax2dc=;
+	b=YRAkzBAjBmPcysebK41W/xN1JWoAlEItGYkpY8G6ERMLBOTxtxbjFxx1HxR5QlTmS87D
+	 YisLk9evuHG+fWDy3LBRuu6dog4aBnWD7rhxNkYXpnar7on2WwYTu3qpMPS0RfmOkRpbQ
+	 5E5TvIxpzIyhnuTtbdovn1QFGtxGi2eV9Qi5KDgc+IvQNghqo+sy3jksdM2LvXBHBvr2c
+	 nrEOezSQELONV1GVkQxPjOw4kEwmuIOxGn8ZZqdf/j5jYdbvq61AIzr8einvCC5Q3v9kP
+	 i7+yyJpZRghoZC9HnsnVaa4u2JYLoyaJakQhUzsr6uiZerYZleZJdAsbktRD/PA18Dw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=IXa2a7EH;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B44FD606A31A;
-	Sat, 12 Dec 2026 10:07:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B44FD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FC3C606A31A;
+	Sat, 12 Dec 2026 10:08:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FC3C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=dZr0EenJ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=blIZIIHbFTN6regsRfcVJ2Ji0bjmuK0ZN+RIU+oMTZclIYxtTqinKN+JwKBZ6gTDXQV+drx5ykX78FplGpSCbbo0D9cextVd4QHhBC0VVhH2Kq9R0fiZDOT2otBrVBI4IZMUPpf4PTrpq8MdgPvTYXnnx/UnOqtUjHMWY5yaRm8a4GuCW9B3ma11632pYwJCafqlRMPUsO6i/VBSE0hz4UL9RYEUhQs/BbpLXBF5YwxmcA8fYlmgYk1phIMrplLQJ73Rda1FaO4Q7wme8PtmbTowgrVoUEZkvIQqVaftCDuEWB8kMg/IzSX2PIaqEgqw9qpnaSPCU+nspeCUoNLj0w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mLXOvvaMIyLV8/Zl4s049QslXpbUAsHyHyOYcNdbSDo=;
- b=DITNChHLZhpWiRPPY08MKXflNpi+daUQ4UTebzn72PgVhoWslVY0inBYjfqi/gL5UPeNjGZEpbAECIXG6UrT/GmPvFTR8xgVzaEIIjt17KmkezKQPtmDcR7zPC6lnhH4d0Z3vz0pnqxWjUhkJFEkXl4SUrWSx/6g2qdXjdqhRilBXBDd1gewQLl/MZ8UuZZFOLV0X2Wun3Jd4Cguu6fR77WkPlbXXrDVLKXq2H9ip79wPrITLUOLYbV8xfkTIxyb1+ISLK0Rd4ytW+xaR7n+0Lz5GQe08kNLRl+WixoGWbUrxKlhyNf+bE0cDWkqLWqV29qSMxwbjfbQ2nsuhNgQtw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=mLXOvvaMIyLV8/Zl4s049QslXpbUAsHyHyOYcNdbSDo=;
- b=dZr0EenJo2c/qA8ZGX5UCv0I7q1EgzDzVfzjEXBJAldnmHTJmWX3UlDgPjLXdLpHbVUeMhl7+NrP6fFIHvjBhoFne34vyLCZqiXOpbgsb9Qj//0x/ECiqNrWaH5PDBFrf57sLtpQfDJrd0r/AyjQf/ilkyLYYJwY+t+t9UGETkleFabot2l1P6qfKOUilmDn0pyHEmvhMJQxwPBezQMpTn2Jv2Q96Pvyo6bcFDCRwIm32q3MIh6rlHboUVvz950ZRGoAepQ4+VgRGWOdWVvL28snGV8GT3uhQc/63famaR90CfDKJm6jGCHt/keEjccGFG7280UvJ2w2Zzaw45aFxg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from DBBPR04MB7883.eurprd04.prod.outlook.com (2603:10a6:10:1e9::23)
- by AS8PR04MB8008.eurprd04.prod.outlook.com with HTTP via P2P; Sat, 12 Dec
- 2026 10:07:16 +0000
-Received: from DBBPR04MB7883.eurprd04.prod.outlook.com
- ([fe80::3a91:cf25:36c9:c3bb]) by DBBPR04MB7883.eurprd04.prod.outlook.com
- ([fe80::3a91:cf25:36c9:c3bb%7]) with mapi id 15.21.0709.009; Sat, 12 Dec 2026
- 10:07:16 +0000
-From: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Peng Fan <peng.fan@oss.nxp.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>,
-	linux-crypto@vger.kernel.org,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=IXa2a7EH
+Received: from PKU.. (unknown [223.104.3.225])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70adfc52d;
+	Sat, 12 Dec 2026 18:08:03 +0800 (GMT+08:00)
+From: Hao Jiang <haojiang@stu.pku.edu.cn>
+To: =?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>
+Cc: Hao Jiang <haojiang@stu.pku.edu.cn>,
+	linux-media@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Peng Fan <peng.fan@nxp.com>
-Subject: Re: [PATCH] crypto: mxs-dcp - initialize queues before requesting IRQs
-Date: Sat, 12 Dec 2026 18:03:37 +0800
-Message-ID: <20261212100338.1604031-1-peng.fan@oss.nxp.com>
-X-Mailer: git-send-email 2.51.0
-In-Reply-To: <20261211085759.495219-1-yuanfuxie@stu.pku.edu.cn>
-References:
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SG2PR04CA0203.apcprd04.prod.outlook.com
- (2603:1096:4:187::22) To DBBPR04MB7883.eurprd04.prod.outlook.com
- (2603:10a6:10:1e9::23)
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH v2] media: rcar-isp: manage the RPP lifetime with devres
+Date: Sat, 12 Dec 2026 18:07:57 +0800
+Message-Id: <20261212100757.2779447-1-haojiang@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261211173654.GD2981378@ragnatech.se>
+References: <20261211173654.GD2981378@ragnatech.se>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,79 +61,210 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: DBBPR04MB7883:EE_|AS8PR04MB8008:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 8857f216-98c3-4bbe-84b9-8fd2dd980b14
-request-id: 2d8a4ae7-5054-46f6-2899-08df5837b2e5
-X-MS-Office365-Filtering-Correlation-Id: 2d8a4ae7-5054-46f6-2899-08df5837b2e5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|376014|7416014|1800799024|19092799006|366016|22082099003|18002099003|10067099003|261028144727099003|261022075727099003|261022105027099003|261026140227099003|261009223027099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	MAWcxU+N7T27Frt7oC3LQB5M2wXvaGjUl59XCyug+bUCbQzmtWAq/CM/SsPy/Nx6ruAq1YylovAQSEc1qiJovTrR7oAIV3po8razlibIGx+OhmFA+6pNpeRhgoYfCme55+JqB9HiCzIsfv8ZvdPLot1FINzANu850C+BA0x+efvGej5yeUefJCRimChbptP3REdBrfQ24jFUeivfl8YuvRU9YmfSBvpUhrai3/68t21XWODRPh8oLjDlP4pAZ1AS+zIOAO6jFp/dPPpxoO45q7fJhifhMvNtF9TL4EcMsdDbObIFYyy2+lZKNOXPeBpQ7Fgy4o2JLGGegOOGbTWxl8vKLN1uQGY2N4U/3qIOT2iOsItUfOvn6wjszXyqWjEp/zjnMVqPXh9KYqNzBN56Btd/wn0ZXia+45JqVS1TmJxxThRHTwSn+bXPOdhw3ikOnAj0sD1xpZ85TstzGUhjYzMBVqWTmInaZWaOshUn0RW8dydm2SlPkpXjVRlftX2KH8u6BP00eUKgHFVvU5UIOOXwCFxE0SpEECn06pmTb4HTXUmZhg9f6psXk4jAUXKtQR8rBZhI1OXuB8d05A7Wp8TSc50ilNSTyQ8snk9UNQmJ+wkroFQ+B3KCAgnqLBs9REWbbHmPzNZrdx2C9zjH5OokXMjbbwO5RoZDl0+9KIk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(7416014)(1800799024)(19092799006)(366016)(22082099003)(18002099003)(10067099003)(261028144727099003)(261022075727099003)(261022105027099003)(261026140227099003)(261009223027099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?8eo3kzw2T/nOudpJqgobcmiQbFY9gRxX9f87Sztvtx/wnn2L5zNbXs+iR4NK?=
- =?us-ascii?Q?enR5NARjm9KhS5HN1rl/LskQve5PII5rvE2S3mXHvQbYJ9PEEj5CePApm2Vv?=
- =?us-ascii?Q?3ttlajJO4AlztwZRUuCt+AKE0LjikcDgWQEd6yb0waNL//jMPJybRdWs0vfE?=
- =?us-ascii?Q?2cAY5i0W1FwSRbBBY+zwU9X6L2+zZqKYiydvS0Vo5EMv6bbA43JLcv3mNxHF?=
- =?us-ascii?Q?ko6KWoQkNJXEGch0V1ese64AKHuDl8Z/DoVLpAZq5knO3C6xAa6keuKprbjm?=
- =?us-ascii?Q?2HEczp0N0vbLEppnhjFWUshf0wc3EkFBPJIYau6gAdcpuTxHJOaCP+4lypbg?=
- =?us-ascii?Q?f/E7f0Hr09y4za4oYi3aHpvVYUgnXhMgKuRKPvBmm0EhjEuuFpSU9ESLJQuA?=
- =?us-ascii?Q?ToLc5udLNXurAnPCt/q/ZEOuCVYyK+zPAIY4YHvcl3LU/VWgSE4vNTm0Q5zT?=
- =?us-ascii?Q?XvU0dJp1uaAAUs0V6CptL6lDcW07GSLOJ6ML5eeI1hrNsnrDO4K+DQwkZNXM?=
- =?us-ascii?Q?nW/F1SChxd1x7qS8cq+9ABpM0+mz3L+jSaAEa6lWtMwVG6suR/D55b+sRVMq?=
- =?us-ascii?Q?anY8FAzPcQpoEmyKU6IW01idiIJOuIxtRfMPtRh2lPvJb8uJ7e9083KWHGXF?=
- =?us-ascii?Q?mX0nUFzSQolrgIiP3wIDAtMn2hUjEVHSgrtH+bS8VcWpDqEtFj//XmOC2pGB?=
- =?us-ascii?Q?7z5P4YfPy7am7f9DBaUX1nrgnnr0hDi82m/dNsV58Iz8PwBJ3YGpNGULCqND?=
- =?us-ascii?Q?OOLCxpu6U4Ut8KkrT6s722FuXc8pKSKRjd+CkaUqduTS8wBVVn8xTrZWDQlH?=
- =?us-ascii?Q?Ml1yTJCbHWoRolxLwsibkaX9m5rUPjBLKgFD92pn/KGyx3tZbekC3kHgW1v0?=
- =?us-ascii?Q?dPL1WHRoAypICKEJpyQoodf0z1GZJN/ISYxAn3JtMSFlYEhufkpU4p4ADhL+?=
- =?us-ascii?Q?cT3BLdXCE8NkcKfUIcydCZGVCZlc9SI+tWsRcPndM27vwJLw85f9RmJYMSTQ?=
- =?us-ascii?Q?+t17KKY1SLHSnDn0mRrASn3mvrdtDTmxMatq/DPMwwz0HHmE6SS3yACyGZdb?=
- =?us-ascii?Q?lLd0f/Al2HdvxV68Kagz19T/VeE7hbQqkFsaH5wOQ+cqYcYuOW5sBAVr6gt5?=
- =?us-ascii?Q?YQsYxnF7Skh+KiRRKMztFraUchqVV9qbmi6tU6MnPuXB8cax/n2xTkpqchUl?=
- =?us-ascii?Q?nAdwVKGjuLklEmvKhkc+7vmvUHazcvn9Ofp9/13tbFQIqQDpC+2vOlL/UQ7o?=
- =?us-ascii?Q?XW6MU5W1YpeRyFBzvT7KjtJZH13QNpJmazeO984vZ4P3BYKSNPJ/2qqiCZ5C?=
- =?us-ascii?Q?I+IT0RZVtiPpxWHD/vQbE8LfIuHBife63ONaZCHUTim53HWW36xrVjqnUEOf?=
- =?us-ascii?Q?34xkxX5L/z0b/GyN5eLWb38tPJPyCQ0o66+N0ZERncAQlv70gTlLPbcBqb+W?=
- =?us-ascii?Q?PrmtX66bIwkAIhrEI5MwLZoric21o8wdVkiJnzA2oQIEWMnH4d0O+6eaPqxT?=
- =?us-ascii?Q?oIQpIz/f9abqzdRczYXTR6VA0hqvmgWd0M1lKoGX3mr6UURo2suHXIC7FWlW?=
- =?us-ascii?Q?Y9mATlPP3D+Jsew1sRaq2LpiRQZby/Vh1ULxK4/2zsnX3ims9MJ7ij70GQ4Q?=
- =?us-ascii?Q?8EgZre2FrSopM/FTYa9mQJnauPvqaz0Bq13dUeY11ZEh1otyOrwUaZa3zOd5?=
- =?us-ascii?Q?MPCTwz2BgklZAVYs4FPONLAxc2wPBFITz73CVNNkNMdfU3ThIPkbvOWwnjgq?=
- =?us-ascii?Q?WnPbZYbddVGEXmM3aU/A7HLKgsGNotUlz96K8FOKL8zamxb1sSiy?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2d8a4ae7-5054-46f6-2899-08df5837b2e5
-X-MS-Exchange-CrossTenant-AuthSource: DBBPR04MB7883.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 12 Dec 2026 10:07:16.4311
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: b5mlgtjPXpil1w+yC9JFwNJHg3Fjsl0iS2xRejnC6x9mXwAi76P/y+fPYu/xlRsv81EKkhfqi9xHNH93AgbSc/XqI8DUML96E7pSc8GAViGfpzw3jJFAeQmc3+DHHM6e
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB8008
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa269b9544303a1kunm5e2467cf1130ce
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCT0seVhkeSBoZH01LQ0sfH1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSktPVUhVSUlOWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+	VKS0tVSkJLQlkG
+DKIM-Signature: a=rsa-sha256;
+	b=IXa2a7EHzUXFmNHckuRey7o2riMKScPscllkM5OB6doNv+JQEo2cBmQNrqV+pIvU3LuyVgwsIwlOurNXat6Sc5+iqKYpMTxiE5/5U5rUem68IBOano/4sjgaXCDs06M9tklDwntkTbICVUIyklVefFuOlFUAy9csFvHAWfT4ics=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=C45Jj1off7qgOVgRr7iIQZ2Z+JJoLeKzJEYQBfax2dc=;
+	h=date:mime-version:subject:message-id:from;
 
-On Fri, 11 Dec 2026 16:57:58 +0800 Yuanfu Xie <yuanfuxie@stu.pku.edu.cn> wrote:
+risp_remove() destroys the ISP core while its interrupt handler is still
+registered.  risp_core_probe_resources() requests risp_core_irq() for the
+"core" interrupt with devm_request_irq() and IRQF_SHARED, so the action
+stays live until devres_release_all() runs after risp_remove() returns.
+risp_remove() first calls risp_core_remove(), which frees struct rppx1
+through rppx1_destroy(), while risp_core_irq() passes core->rpp to
+rppx1_interrupt() without checking it.  An interrupt delivered in that
+window, from another device sharing the IRQ line or from the
+CONFIG_DEBUG_SHIRQ call in free_irq(), runs rppx1_interrupt() on the
+freed object.
 
-> mxs_dcp_probe() calls devm_request_irq() for both interrupt lines before
-> the per-channel spinlocks and completions are initialized. The lines are
-> started by request_irq() and mxs_dcp_irq() completes
-> sdcp->completion[chan] whenever the matching MXS_DCP_STAT bit is set, so
-> an interrupt pending at probe time runs complete() on a zero-initialized
-> completion and dereferences a bogus wait list in hardirq context.
-> 
-> The pending status can be left by the bootloader, by kexec, or by a
-> previous user of the block: the driver resets the block and clears
-> MXS_DCP_STAT only after it has requested the interrupts.
-> 
-> Initialize the per-channel state before the interrupts are published.
-> 
-> Fixes: 15b59e7c3733f90ff1f7dd66ad77ae1c90bcdff5 ("crypto: mxs - Add Freescale MXS DCP driver")
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Manage the RPP lifetime with devres instead of freeing the devm IRQ by
+hand: create core->rpp before requesting the IRQ, register rppx1_destroy()
+and put_device() with devm_add_action_or_reset(), then request the IRQ
+last.  Devres actions run in reverse order, so free_irq() runs before
+rppx1_destroy() and the handler cannot reach the freed RPP.  The manual
+rppx1_destroy()/put_device() calls in risp_core_remove() and in the probe
+error paths are dropped; devm_add_action_or_reset() also releases them if
+probe fails after they have been set up.  The -ENODEV paths for devices
+without an ISP core return before any devres action or IRQ is registered.
 
-Reviewed-by: Peng Fan <peng.fan@nxp.com>
+Fixes: af1ffd628adf ("media: rcar-isp: Add Renesas R-Car Image Signal Processor driver")
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+---
+Changes in v2:
+- Keep devm_request_irq() and manage the RPP lifetime with devres instead
+  of calling devm_free_irq() manually: rppx1_create() now runs before the
+  IRQ is requested and rppx1_destroy()/put_device() are registered with
+  devm_add_action_or_reset(), so the IRQ action is released before the RPP.
+- Drop the manual rppx1_destroy()/put_device() calls from
+  risp_core_remove() and the probe error paths.
+
+On the review questions:
+- No interrupt was injected: the report is triggered on a plain rmmod by
+  CONFIG_DEBUG_SHIRQ invoking the shared handler during free_irq().
+  Because the IRQ is registered with IRQF_SHARED, masking the ISP hardware
+  interrupt cannot stop another device on the shared line (or DEBUG_SHIRQ)
+  from invoking risp_core_irq(), and disable_irq() would mask the line for
+  other devices as well.
+- The goal is not to remove devm_ for interrupts; the issue was mixing a
+  devm-managed IRQ with manual teardown of core->rpp.  v2 keeps
+  devm_request_irq() and moves the RPP cleanup into devres so the lifetime
+  order is handled automatically.
+
+Test notes:
+- QEMU, Linux 7.4.0-rc6, CONFIG_KASAN=y and CONFIG_DEBUG_SHIRQ=y, with a
+  fake R-Car ISP platform device and the unmodified rcar-isp driver.
+- The report is reproduced by a plain rmmod: when free_irq() releases the
+  IRQF_SHARED action, the IRQ core invokes the handler once more, after
+  risp_core_remove() has freed core->rpp.  No interrupt is injected.
+- Without the patch the report appears in 3 of 3 runs.  With this version
+  no KASAN report and no warning appears in 2 of 2 runs; unbind completes
+  and the module unloads normally.
+- The probe error paths and the -ENODEV path for devices without an ISP
+  core have been reviewed; those return before any devres action or IRQ is
+  registered.
+
+[   10.940934] BUG: KASAN: slab-use-after-free in rppx1_interrupt+0x1e/0xf0 [dct_rpp_x1]
+[   10.940952] Read of size 8 at addr ffff88800c52a008 by task rmmod/91
+[   10.940961] CPU: 0 UID: 0 PID: 91 Comm: rmmod Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy) 
+[   10.940974] Call Trace:
+[   10.940977]  <TASK>
+[   10.941048]  rppx1_interrupt+0x1e/0xf0 [dct_rpp_x1]
+[   10.941060]  risp_core_irq+0xf4/0x260 [rcar_isp]
+[   10.941102]  free_irq+0x34b/0x4c0
+[   10.941109]  release_nodes+0x55/0x90
+[   10.941116]  devres_release_all+0xe7/0x130
+[   10.941141]  device_release_driver_internal+0x255/0x2e0
+
+[   10.941240] Allocated by task 82:
+[   10.941253]  __kmalloc_cache_noprof+0x235/0x5e0
+[   10.941258]  rppx1_create+0x31/0x690 [dct_rpp_x1]
+[   10.941269]  risp_core_probe+0x2d8/0x590 [rcar_isp]
+[   10.941276]  risp_probe+0x4c4/0x590 [rcar_isp]
+
+[   10.941362] Freed by task 91:
+[   10.941378]  kfree+0x31f/0x500
+[   10.941381]  risp_core_remove+0x93/0xc0 [rcar_isp]
+[   10.941388]  risp_remove+0x32/0x70 [rcar_isp]
+[   10.941418]  which belongs to the cache kmalloc-2k of size 2048
+[   10.941421]  freed 2048-byte region [ffff88800c52a000, ffff88800c52a800)
+
+ drivers/media/platform/renesas/rcar-isp/core.c |   54 ++++++++++++++++--------
+ 1 file changed, 35 insertions(+), 19 deletions(-)
+
+diff --git a/drivers/media/platform/renesas/rcar-isp/core.c b/drivers/media/platform/renesas/rcar-isp/core.c
+index 586a5adbe..acf3683c7 100644
+--- a/drivers/media/platform/renesas/rcar-isp/core.c
++++ b/drivers/media/platform/renesas/rcar-isp/core.c
+@@ -781,12 +781,23 @@ int risp_core_registered(struct rcar_isp_core *core, struct v4l2_subdev *sd)
+ 	return 0;
+ }
+ 
++static void risp_core_put_vspx(void *data)
++{
++	put_device(data);
++}
++
++static void risp_core_destroy_rpp(void *data)
++{
++	rppx1_destroy(data);
++}
++
+ static int risp_core_probe_resources(struct rcar_isp_core *core,
+ 				     struct platform_device *pdev)
+ {
+ 	struct platform_device *vspx;
+ 	struct device_node *of_vspx;
+ 	struct resource *res;
++	int irq;
+ 	int ret;
+ 
+ 	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "core");
+@@ -798,15 +809,10 @@ static int risp_core_probe_resources(struct rcar_isp_core *core,
+ 	if (IS_ERR(core->base))
+ 		return PTR_ERR(core->base);
+ 
+-	ret = platform_get_irq_byname(pdev, "core");
+-	if (ret < 0)
++	irq = platform_get_irq_byname(pdev, "core");
++	if (irq < 0)
+ 		return -ENODEV;
+ 
+-	ret = devm_request_irq(&pdev->dev, ret, risp_core_irq, IRQF_SHARED,
+-			       KBUILD_MODNAME, core);
+-	if (ret)
+-		return ret;
+-
+ 	core->clk = devm_clk_get(&pdev->dev, "core");
+ 	if (IS_ERR(core->clk))
+ 		return -ENODEV;
+@@ -853,6 +859,23 @@ static int risp_core_probe_resources(struct rcar_isp_core *core,
+ 		goto err_put_vspx;
+ 	}
+ 
++	ret = devm_add_action_or_reset(&pdev->dev, risp_core_put_vspx,
++				       &vspx->dev);
++	if (ret) {
++		rppx1_destroy(core->rpp);
++		return ret;
++	}
++
++	ret = devm_add_action_or_reset(&pdev->dev, risp_core_destroy_rpp,
++				       core->rpp);
++	if (ret)
++		return ret;
++
++	ret = devm_request_irq(&pdev->dev, irq, risp_core_irq, IRQF_SHARED,
++			       KBUILD_MODNAME, core);
++	if (ret)
++		return ret;
++
+ 	return 0;
+ 
+ err_put_vspx:
+@@ -877,24 +900,19 @@ int risp_core_probe(struct rcar_isp_core *core, struct platform_device *pdev,
+ 
+ 	ret = v4l2_device_register(core->dev, &core->v4l2_dev);
+ 	if (ret)
+-		goto err_destroy_rpp;
++		return ret;
+ 
+ 	ret = risp_core_create_subdev(core);
+-	if (ret)
+-		goto err_unregister_v4l2;
++	if (ret) {
++		v4l2_device_unregister(&core->v4l2_dev);
++		return ret;
++	}
+ 
+ 	mutex_init(&core->io_lock);
+ 	spin_lock_init(&core->lock);
+ 	INIT_LIST_HEAD(&core->risp_jobs);
+ 
+ 	return 0;
+-
+-err_unregister_v4l2:
+-	v4l2_device_unregister(&core->v4l2_dev);
+-err_destroy_rpp:
+-	rppx1_destroy(core->rpp);
+-	put_device(core->vspx.dev);
+-	return ret;
+ }
+ 
+ void risp_core_remove(struct rcar_isp_core *core)
+@@ -911,6 +929,4 @@ void risp_core_remove(struct rcar_isp_core *core)
+ 	v4l2_device_unregister(&core->v4l2_dev);
+ 
+ 	mutex_destroy(&core->io_lock);
+-	rppx1_destroy(core->rpp);
+-	put_device(core->vspx.dev);
+ }
+-- 
+2.34.1
