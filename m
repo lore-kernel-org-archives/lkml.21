@@ -1,53 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797067533;
-	b=TLDXkqDPjXOUD6SkF7vMAgGNzqPpuh51LYqcqeN9ddDcFiZYsQQYXpJR0M5WAQOVT5nP
-	 lCI1hqtXOQ34+GtGueMy2sNvWniFqfcDX+v/ON9ILlaVoEJQecm8hUXROeMUK1in+0ajm
-	 S1YSJUzA20T7dy/QCBxgElzlVDgQqeS1cyk9LD0De8He5//UAJEXxrsNfHLF9XRqlpGAS
-	 0ATULdJdDU/9lVPfkuOEYWFJYKIVXykxw+jn4+5pbYtSvM8npUJJ3tt1VCAW2kOYK08UI
-	 mLvPQ5DxbSYrPJRHihIe464QJbtPqfDtjb2JlGLb2/6EcBy285hceVLdY71jFKDowcw==
+	t=1797067576;
+	b=oRp5vmd15WiD4b7+W6DuECmitL7R0wVu0mcQ29Qjo/KIbv2Wn4/80u5N2368PqLU4qIV
+	 s/52LSqumMBt8cNCQK3XMCvHWXM0HhsbgARq+XbnZSTItrsK6sv1rWiqq54XzP+cgz+p8
+	 gNuZFVMZg7VCRKUjtnI+wKqZi2srsMHnLmw1wFrxavnylz/oSXrg6xERuUL7jQN+M5YjX
+	 7N4DWMn+95iF0BbUYgOX5KUckiuijcsZGKde/cCRw1jCptTovXit8zEXG6jn9aO7bI/nw
+	 X/KHGtoWaU4ijRrzJiLtNub3Kj/Jb5MK3kjFGAnNC3u2X42X6PFnJPB8P/blRWqy9qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067533;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=/v1ciEdX1cri/Et31E4Vkhu3ls5HeDp4DnhbfeC/xUI=;
-	b=GxtWd9wfLT/Cv+Mk1LBbulPNQeTWUDoR876UNjcfjs4xthCb2NJOJu8zIOvhs8iXPmt6
-	 nB3yTNkm1iR5lykgs9d14r9QzyXM/R0AtBU2BoPXmw/qwD4S8Xd7z5WCpDoP+rks8ayvf
-	 DnPtdb2OFzXb1wj5AlLq1Ikr8cDJpSvThr7drgdr2iLpptInYlqRBkZnRPR7UJN/3FZNs
-	 EiWBnwXTaZli4Uf3bHR5tLRqxs/jnRl+UvfkOagSUiqSqWVjEwtvRirtEGZlsRnp5pfsX
-	 MT2JGY8G3M3818ZEwJQCx9zcOqDSvRJIo1IK1XauGSNBdIpaotRzs08AYNFNhKWRBEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067576;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=JldC/GEZltX/QB/Q+sg1WFubyQnVGhAp/jhsczZbtCg=;
+	b=UJ0WRhwuB5tp+tn1rCZy9Mc8KTQ0UwNPL3r9K66dzhw0kgyhN8hXa1jFw3pIP27MMhcl
+	 Q6MupZGlQirEISg9eMvOx+y185ZQj39/JnPQlcczUiWHspycIrvzsOq6/0Yfw7LR3qBvB
+	 74aCeIZRf+ksw1jDp3nt4WnKPpLcKLQ75q1sfyf70D94cw9Ga9aWlGL+lF/I2Mdjt2Rxu
+	 ksnBtw41y1YHS8xqoBB/UhnW9r9GvRW2YekJQ4Dg3T/YT1frycBs/BOXOMa1B9bWZXd+k
+	 FydEC77qXC6cONWcEl33lFDTq3TGJnlCEjo6iH8/oS+zZZH6OwKGm5gn8xLT7y9qKBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eGTcNXvU;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=Aj3Vyk+g;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=TsxbW52y;
+	arc=none smtp.remote-ip=125.209.209.39
+Received: from cvsmtppost101.wmail.worksmobile.com (cvsmtppost101.wmail.worksmobile.com [125.209.209.39])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 494EA606A327;
-	Sat, 12 Dec 2026 09:25:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 494EA606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED7D606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:26:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BED7D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eGTcNXvU
-Received: from PKU.. (unknown [61.148.245.227])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad85973;
-	Sat, 12 Dec 2026 17:25:26 +0800 (GMT+08:00)
-From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Daniel Scally <dan.scally@ideasonboard.com>,
-	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Hao Jiang <haojiang@stu.pku.edu.cn>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] media: rzv2h-ivc: free the IRQ in remove()
-Date: Sat, 12 Dec 2026 17:25:23 +0800
-Message-Id: <20261212092523.2751465-1-haojiang@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=Aj3Vyk+g;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=TsxbW52y
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1797067573;
+	bh=20E3jf+ZwvW1s/qPaXB34GSzKEKm+jon6dP926mwcPE=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=Aj3Vyk+gQut+gOG6pdIB4iXjbJC6VL9P37y90u+NyccHKyz7Tr8P0eQzux6jPu84j
+	 t5YhmAdmma4DgerRklvH/PcESRnXBujWSLAt0ZFBheCpMKJGMHr5cgu/NX6IE3p3iB
+	 lkPLRhljvirU2DsWtX7osCKSVMrGVOye3qATG7y7SuUypUBL0aCC8f6OzmaE4rHMI0
+	 3AtXEaHgBtLPI1bs9Cf/JQNDjnDFLMarhlGfXt6eXDlRCmdsxEdSKtePiu2vRaOz+U
+	 nRcPyFzRvMK6O4W5nXSXtsPREyFRUmR6hHxPyEjOjya5m/u6bJt8ML0yiZQ4AufTGZ
+	 LDngSxj33ZuMQ==
+Received: from kr1-hmac-real-6 ([10.174.201.129])
+  by cvsmtppost101.wmail.worksmobile.com with ESMTP id 4KYjsX6UQj2rjaWMer6mcw
+  for <linux-kernel@vger.kernel.org>;
+  Sat, 12 Dec 2026 09:26:13 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1797067573; bh=20E3jf+ZwvW1s/qPaXB34GSzKEKm+jon6dP926mwcPE=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=TsxbW52yh1nDjeD5NkNwvWyizswlTMr9kHzf3kSIyYzx59W/byOGd4tivDrxiCUDw
+	 rxmpujSS19gMu2Y/ARBnb1xSJ+SeoP2j0VL1Wo/aw+yh90TIIzSIfKV640u1FB8ICc
+	 g2agNXHRVL1g6QCZat22V7/etyCXwAWkiLIPElSolO+FIr9A7EZsRLBsCha+jCpXjw
+	 oA3T6U1zj4lMdPJ1LRAZ65C3KEO42J7wI2uuF5U+qW6FoRaLjWypFBexBKyQ5Ai6Vp
+	 3IAYX1HFYRrgtwqc43I1s+d9IVFdmCFjiUhToskmqSR+q+I8kVrVFf+YqoTtIOMoPs
+	 wWMGwXVAZrigA==
+X-Session-ID: cXZz8VIPSnS7W22el8P6TQ
+X-Works-Send-Opt: wlnXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA0YKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: sZYqKAblFqJZ+HmZFqu9+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp102.wmail.worksmobile.com with ESMTP id cXZz8VIPSnS7W22el8P6TQ
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Sat, 12 Dec 2026 09:26:12 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Fengguang Wu <fengguang.wu@intel.com>,
+	Tom Zanussi <tom.zanussi@linux.intel.com>,
+	Tom Zanussi <zanussi@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Subject: [PATCH v5 1/2] tracing: Compare more hist field properties for named histograms
+Date: Sat, 12 Dec 2026 18:26:10 +0900
+Message-ID: <c3b7173ae2e8ef7019ff53768d4095dc3f11c27f.1797036808.git.kyuwon.cho@skku.edu>
+In-Reply-To: <cover.1797036808.git.kyuwon.cho@skku.edu>
+References: <cover.1797036808.git.kyuwon.cho@skku.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,208 +94,75 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26992512d03a1kunm4e0c96bd110e4b
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGRlDVhpJGk8ZH04ZHh5ISVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktJQk
-	NDTFVKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=eGTcNXvUCLMF1Cr377df7feB1JhJR8ttLnpRb5CxbilqbiV/ToxHusWjUMmOpeuG+x/o5V6QiyxKKsrVfNaYgUZPDD1YvX9v1Q0P8Qz/QVnkbUttEKzU0CR0IihTJRJwV+vgPc2uB7e50+51g/roxdX5G8RkE32o9q+m6iJIktc=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=/v1ciEdX1cri/Et31E4Vkhu3ls5HeDp4DnhbfeC/xUI=;
-	h=date:mime-version:subject:message-id:from;
 
-rzv2h_ivc_remove() tears the device down without freeing the interrupt
-requested by rzv2h_ivc_runtime_resume().  The handler is normally
-released by rzv2h_ivc_runtime_suspend(), which runs from an autosuspend
-or from the runtime PM cleanup registered with devm_pm_runtime_enable().
-That cleanup is pm_runtime_disable_action(): it first calls
-pm_runtime_dont_use_autosuspend(), which goes through update_autosuspend()
--> rpm_idle() -> rpm_suspend() and can therefore power the device down
-synchronously, and only then calls pm_runtime_disable().  Since
-pm_runtime_autosuspend_expiration() returns 0 once use_autosuspend has
-been cleared, that path enters rzv2h_ivc_runtime_suspend() and releases
-the IRQ after remove() has returned.  It does so only while the device
-has no runtime PM usage references left, however.
+hist_trigger_match() decides whether a new named histogram trigger can
+share the histogram data of an existing trigger. For each field it
+compares only the flags, the event field, the offset, the size, the
+signedness and the variable name. Fields that differ in their function,
+bucket size, operator, constant, type, name, or in the system and event
+of a variable reference compare as equal, and the new trigger then uses
+the fields of the first trigger on the records of its own event.
 
-When the device is still in use at unbind time, for example while a V4L2
-streaming call holds a pm_runtime_resume_and_get() reference, the usage
-counter is non-zero and the devres rpm_idle() does not suspend.  remove()
-then returns with the handler still registered, and the devres cleanup
-that follows unmaps the MMIO region, frees the rzv2h_ivc structure and
-clears the device drvdata, leaving the IRQ action pointing at a detached
-device.
+Compare these properties as well. A folded constant is printed as a
+bare literal and reparsed without a name, so do not compare the name of
+constant fields.
 
-An interrupt delivered in that window enters rzv2h_ivc_isr() with the
-device pointer as context.  dev_get_drvdata() then returns NULL and the
-first statement of the handler, guard(spinlock)(&ivc->spinlock),
-dereferences a NULL-plus-offset address.
+This is also needed by the following patch, which moves these checks
+into a helper that compares the operands of expression fields.
 
-The fault below was reproduced on Linux 7.4-rc6 (292ac9b693fa) and on
-current mainline (07aa4b02beee) with the unmodified rzv2h-ivc module.
-
-Release the IRQ in rzv2h_ivc_remove() before the video device and the
-subdevice are destroyed, exactly once, and serialize the release
-against the runtime PM callbacks: they can run concurrently with
-remove() and both paths call free_irq().
-
-Track with ivc->irq_requested whether the handler is currently
-registered, and protect that state with a dedicated mutex.  It is set
-after request_irq() succeeds in rzv2h_ivc_runtime_resume() and cleared
-after every free_irq().  remove() and rzv2h_ivc_runtime_suspend()
-release the handler through the same helper under that mutex, so
-whichever path runs first frees it and the other one leaves it alone.
-remove() sets ivc->removing under the mutex before it drops the
-handler, and rzv2h_ivc_runtime_resume() returns early instead of
-requesting the IRQ again once removing is set.  The runtime PM cleanup
-can still power the device down afterwards, and free_irq() also waits
-for a running handler.
-
-Fixes: f0b3984d821b ("media: platform: Add Renesas Input Video Control block driver")
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+Fixes: 100719dcef44 ("tracing: Add simple expression support to hist triggers")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
-Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y,
-CONFIG_DEBUG_SHIRQ=y and CONFIG_PROVE_LOCKING=y.  Without the patch the
-fault reproduces in 3/3 runs.  With the patch it does not appear in 2/2
-runs of the original unbind-while-in-use reproduction, in 2/2 runs of a
-variant that runtime-suspends the device before unbinding, in 1/1 run of
-a variant that pins the device suspended with runtime PM disabled, nor
-in 10/10 cycles of a bind/unbind stress test that races a concurrent
-runtime_suspend() against remove().  No attempt to release the IRQ twice
-is logged, and the driver's line is gone from /proc/interrupts after
-unbind.  The change applies unchanged to current mainline
-(07aa4b02beee), where the driver is identical.  A reproducer is
-available privately on request.
+ kernel/trace/trace_events_hist.c | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-[   10.964660] Oops: general protection fault, probably for non-canonical address 0xdffffc00000001ac: 0000 [#1] SMP KASAN NOPTI
-[   10.969754] KASAN: null-ptr-deref in range [0x0000000000000d60-0x0000000000000d67]
-[   10.988864] Call Trace:
-[   10.989536]  __kasan_check_byte+0x14/0x50
-[   10.990129]  lock_acquire+0x106/0x2f0
-[   10.990622]  _raw_spin_lock+0x2c/0x40
-[   10.991513]  rzv2h_ivc_isr+0x26/0x70 [rzv2h_ivc]
-[   10.992548]  __handle_irq_event_percpu+0x110/0x430
-[   10.993521]  handle_irq_event+0x54/0xc0
-[   10.993915]  handle_simple_irq+0xda/0x100
-[   10.994711]  generic_handle_irq_safe+0x47/0x60
-
- drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c | 38 ++++++++++++++++++++++--
- drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc.h     |  3 ++
- 2 files changed, 39 insertions(+), 2 deletions(-)
-diff --git a/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c b/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c
-index e2a14ebeb..80c3edf18 100644
---- a/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c
-+++ b/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c
-@@ -124,15 +124,31 @@ static irqreturn_t rzv2h_ivc_isr(int irq, void *context)
- 	return IRQ_HANDLED;
+diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
+index d4702ad4e003..c8a966b21d82 100644
+--- a/kernel/trace/trace_events_hist.c
++++ b/kernel/trace/trace_events_hist.c
+@@ -6474,6 +6474,14 @@ static bool compatible_field(struct ftrace_event_field *field,
+ 	return true;
  }
  
-+static void rzv2h_ivc_free_irq(struct rzv2h_ivc *ivc)
++static bool compatible_optional_string(const char *str, const char *test_str)
 +{
-+	if (!ivc->irq_requested)
-+		return;
++	if (!str || !test_str)
++		return str == test_str;
 +
-+	free_irq(ivc->irqnum, ivc->dev);
-+	ivc->irq_requested = false;
++	return strcmp(str, test_str) == 0;
 +}
 +
- static int rzv2h_ivc_runtime_resume(struct device *dev)
- {
- 	struct rzv2h_ivc *ivc = dev_get_drvdata(dev);
- 	int ret;
- 
-+	mutex_lock(&ivc->irq_lock);
-+
-+	if (ivc->removing) {
-+		mutex_unlock(&ivc->irq_lock);
-+		return -ENODEV;
-+	}
-+
- 	ret = clk_bulk_prepare_enable(ARRAY_SIZE(ivc->clks), ivc->clks);
- 	if (ret) {
- 		dev_err(ivc->dev, "failed to enable clocks\n");
--		return ret;
-+		goto err_unlock;
+ static bool hist_trigger_match(struct event_trigger_data *data,
+ 			       struct event_trigger_data *data_test,
+ 			       struct event_trigger_data *named_data,
+@@ -6524,6 +6532,27 @@ static bool hist_trigger_match(struct event_trigger_data *data,
+ 		if (key_field->var.name &&
+ 		    strcmp(key_field->var.name, key_field_test->var.name) != 0)
+ 			return false;
++		if (key_field->fn_num != key_field_test->fn_num)
++			return false;
++		if (key_field->buckets != key_field_test->buckets)
++			return false;
++		if (key_field->operator != key_field_test->operator)
++			return false;
++		if (key_field->constant != key_field_test->constant)
++			return false;
++		if (!compatible_optional_string(key_field->type,
++						key_field_test->type))
++			return false;
++		if (!(key_field->flags & HIST_FIELD_FL_CONST) &&
++		    !compatible_optional_string(key_field->name,
++						key_field_test->name))
++			return false;
++		if (!compatible_optional_string(key_field->system,
++						key_field_test->system))
++			return false;
++		if (!compatible_optional_string(key_field->event_name,
++						key_field_test->event_name))
++			return false;
  	}
  
- 	ret = reset_control_bulk_deassert(ARRAY_SIZE(ivc->resets), ivc->resets);
-@@ -150,12 +166,17 @@ static int rzv2h_ivc_runtime_resume(struct device *dev)
- 		goto err_assert_resets;
- 	}
- 
-+	ivc->irq_requested = true;
-+	mutex_unlock(&ivc->irq_lock);
-+
- 	return 0;
- 
- err_assert_resets:
- 	reset_control_bulk_assert(ARRAY_SIZE(ivc->resets), ivc->resets);
- err_disable_clks:
- 	clk_bulk_disable_unprepare(ARRAY_SIZE(ivc->clks), ivc->clks);
-+err_unlock:
-+	mutex_unlock(&ivc->irq_lock);
- 
- 	return ret;
- }
-@@ -164,9 +185,13 @@ static int rzv2h_ivc_runtime_suspend(struct device *dev)
- {
- 	struct rzv2h_ivc *ivc = dev_get_drvdata(dev);
- 
-+	mutex_lock(&ivc->irq_lock);
-+
- 	reset_control_bulk_assert(ARRAY_SIZE(ivc->resets), ivc->resets);
- 	clk_bulk_disable_unprepare(ARRAY_SIZE(ivc->clks), ivc->clks);
--	free_irq(ivc->irqnum, dev);
-+	rzv2h_ivc_free_irq(ivc);
-+
-+	mutex_unlock(&ivc->irq_lock);
- 
- 	return 0;
- }
-@@ -194,6 +219,10 @@ static int rzv2h_ivc_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
- 
-+	ret = devm_mutex_init(dev, &ivc->irq_lock);
-+	if (ret)
-+		return ret;
-+
- 	spin_lock_init(&ivc->spinlock);
- 
- 	ret = rzv2h_ivc_get_hardware_resources(ivc, pdev);
-@@ -221,6 +250,11 @@ static void rzv2h_ivc_remove(struct platform_device *pdev)
- {
- 	struct rzv2h_ivc *ivc = platform_get_drvdata(pdev);
- 
-+	mutex_lock(&ivc->irq_lock);
-+	ivc->removing = true;
-+	rzv2h_ivc_free_irq(ivc);
-+	mutex_unlock(&ivc->irq_lock);
-+
- 	rzv2h_deinit_video_dev_and_queue(ivc);
- 	rzv2h_ivc_deinit_subdevice(ivc);
- }
-diff --git a/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc.h b/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc.h
-index 6f644ba79..2a9338ce2 100644
---- a/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc.h
-+++ b/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc.h
-@@ -88,6 +88,8 @@ struct rzv2h_ivc {
- 	struct clk_bulk_data clks[RZV2H_IVC_NUM_HW_RESOURCES];
- 	struct reset_control_bulk_data resets[RZV2H_IVC_NUM_HW_RESOURCES];
- 	int irqnum;
-+	bool irq_requested;
-+	bool removing;
- 	u8 vvalid_ifp;
- 
- 	struct {
-@@ -116,6 +118,7 @@ struct rzv2h_ivc {
- 
- 	/* Mutex to provide to vb2 */
- 	struct mutex lock;
-+	struct mutex irq_lock;
- 	/* Lock to protect the interrupt counter */
- 	spinlock_t spinlock;
- };
+ 	for (i = 0; i < hist_data->n_sort_keys; i++) {
 -- 
 2.43.0
+
