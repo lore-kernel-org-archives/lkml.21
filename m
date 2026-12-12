@@ -1,106 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797087284;
-	b=tRQzcw8Kr28QWYkeLzXPNNozBkLYDB/2pGleiLIj/FB+qifUIeqJUGwcFUkQTXcin2Ng
-	 GJRv/2N1GRcnqnabwWEfbKRuPZ3rIX++QBremwo78zw6w3fCaX4XJ4XaYSjFsJ38QTGpN
-	 W+Z7bQWgQpZSN6reOln65ckfHv1eXlftLrGi5daABHMm8RapIkrCtcCSc84a+2lziBn1b
-	 Fv/XY/GLSnvJgvIBmNO3j2WU8LD4lAX5CHF3RR9QRRBf1GxlNKfXC5Cgpo6Bix+SFzTDD
-	 zRRsTtEgHWHxPH4DRDNHBx7uF5vHYt9OvFOOPEODo0lPH3Y13FXGoB5idXq614pTERA==
+	t=1797087317;
+	b=sjL7UR9KEgznWbwAsllgpcmSwNd9iEFUgT8y9OLaAuz8koSRB/cfMBRgO0wQ838T5Cfi
+	 zAaZG2rnmYzSFO9HHMDNai4uk0VJ4naEzLoX/Qn4RM/PB2jmUu6yGRM2cEKDQ+jDkKAZW
+	 y4xl5YUD1oDCfaUnec2PlhAUsMLW4Bbaw3Zw02NtuQDpicYdsoPsEwwBuByN1uX36iMZl
+	 sVizjDq7tdF9FJaaZ68Ri61o7gTbTBetquSNgfRWdsklSQ1PM4i/8wxAMh36BUdrqSmjz
+	 gj1tlQ6wo4FVBEzXSWOcU0ZYCx3s61gb9uXo3JNfmRTRj+IBQygNcmKLDlSeyI96P3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797087284;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1jS5kD4wByF8Qzm5J2ZKHYrOsXm4KriDPRQRMQ81YSA=;
-	b=iPJn+DmgcwGQwNXrND7JM0MC7U4Wtbgbufz5EVEO5tBH5BfCRMJvYFi0ip8dWhUxNDD4
-	 GGCIgp+zgfZ1WOfb2oDaHeef1uHakkEYwM8py86hBeirSp3zK5BsNDUK9tti+ULvOkJVs
-	 Ms894JNQ//Lm2ZKsCavXGpTkkJegnIulTydgEERaPmceCm/vtQhJv6k8g2eDbvte/XSwk
-	 qO/o1u7IZaaFJqjI9nlKRJ4kIdcuoYVfM7odw1QRygemJliExU0L0jQ8CIA7QKapy25A6
-	 Qe4dh1naCqZiHQmMu6hk/RA8fdF/DuvmoY694SzOgWYda8OFJaqnObXYRPPzEdlIeaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797087317;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=xv8TG0iUhrJfy4m9MLTXKYIGF+Efv1C/4Tl0tR+daws=;
+	b=DRqUG+dym7+eWQgLWhbDOyLc3ksmT6qe3DhjegGxyXwrniJZoyMKmCycXUwUipUSH8fx
+	 z3+XGg44l1V2wTWxhQwsLn4k50al3t6ltx60kZrm4XVa+vdEsf2TiPdYpDY5snXGnuWib
+	 rwnp/g9aYbbuN9hRDe+tKVZ38RF9Nh8yMaiGteA85qXn6uJv/6q5bLurmxR2nxnM7ubgz
+	 oTGsHuuKiNp0yw/QQY/bUOHXJLxB4OwCu9K1555s73U+3ni78ndXHKMXmgH0wgy/XekEu
+	 vANe8fsnPO4pzMErduvU+6+zm4R9wm1X+x1vxCOEHr0CJPoQKJD8bGmzRe3ibU/qF4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=zg3mapB6;
-	arc=none smtp.remote-ip=209.85.208.47
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="b/CLIIZQ";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=J6lmaz1b;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B026606A32E
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 14:54:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B026606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27389606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 14:55:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27389606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=zg3mapB6
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6c3755fe72aso419953a12.2
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 06:54:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=b/CLIIZQ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=J6lmaz1b
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BC58TKB1069335
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 14:55:16 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=xv8TG0iUhrJfy4m9MLTXKY
+	IGF+Efv1C/4Tl0tR+daws=; b=b/CLIIZQDq77emWw517ZhOLDoPwAnJ5Az+Uzgn
+	AEK8NRiog7N4bUnlbyEPUXZJukPgKJWe9drtDtkfZv0mhcnsB6qzhNQUCC3JBW6f
+	enw9pCOwmN3VYvGjnuDR0umGsZ1QGOd+XUlfgCpR8DU+liJfZbx5KJxOtoybQLkn
+	496nkGOcM+0Tc4q87pWnXkNRX3rNnUpU/3PQ3yZuyO24PluAkad+I6QQVHRev0LN
+	0ftOUegv2ClqJrwXZ/VvD6maSOSaC1kKXeRpXwouTAJZEsUHgR7lCgnZ7tao5x8k
+	FL6fWkyZGnQQnjZIqfFXQO8HF25KAMmcSjpXl9JhU6h1KUkA==
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyjnrwqv-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 14:55:16 +0000 (GMT)
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e410e4b8adso1337971b3a.3
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 06:55:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797087283; x=1797692083; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1jS5kD4wByF8Qzm5J2ZKHYrOsXm4KriDPRQRMQ81YSA=;
-        b=zg3mapB6brlkypEHO2vXkrEZrnUwrlvtwCfIjpIOLKuhh/ca/Rs+rYJx1+rK7CBNr6
-         kEq6U0W2LWQncfq5E+V94NdXlVEy/uXl1POk3fKVfjhoufFKOL99Mm7afoeKdt0avgfG
-         wtJ3oajNcT1MN1qO2k+76MV1cIaZweXMaUa5rr4e2/0MfgXSd0kTQexSW9PDSLCgl/MM
-         CBBLqK1gMcLNSlG+KRFCaB6eoJ0a8I1gcCy4pQZiTY4AXUzHVSnkz3P87nU3bkViWAWI
-         vWMzp56BlMk+TImbLnxxNr+4l0xZ/uG8tkUSEomp03KMzeGrBtjAX6DZIlth61CRECiX
-         910w==
+        d=oss.qualcomm.com; s=google; t=1797087315; x=1797692115; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=xv8TG0iUhrJfy4m9MLTXKYIGF+Efv1C/4Tl0tR+daws=;
+        b=J6lmaz1bGzhnHs+Ovbi/Uft+qHaHdoi3jMV6MKvg0X2TTC3YQr56TslalPx5IGp967
+         aRIDI8X0EI0TlmzacqHy4j2tstilSWu/Pa5qJEG5x6qSclEjfiJ+/a71XxI1B+IuGhOM
+         hFDR7FuctwcFSLP+vCt+ss1O9R8JUdyiP6ZvCXlFe8hnSE/iQgvi9maf6vSwz9Nky3ZS
+         XPzmBwqHPFjkZ+nB+8YrcHSk2PtyQAh7Xsu97Tm1idQ6MpscCx5M7g2EDLi+AlgygY28
+         4I6qs2SmEfJKc+6UMHTZXmeXA1EuFdvl4cNl5ZFhTX7tp8vbreapjtOu612m6cg+GlpH
+         RcUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797087283; x=1797692083;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1jS5kD4wByF8Qzm5J2ZKHYrOsXm4KriDPRQRMQ81YSA=;
-        b=h48PbLaHqVmmQ2eGHp81UM8KS2s4nsiZNy2PIcoQDAF2R1KvrsxSxYa+PpnyYb69Ir
-         w77b/B44m7FLlaKw6o0wXyz5paxE84mN+sT5zJv1+4g6jtnzF4+H/YIlmBXhIUn6J4Da
-         J/TLBfflSwEOBIKzWg13R43KugQTAozdj70Vwmd6UvW6qZ+V7gX7xsvt4694fKq9H196
-         0IfpewnvsPqtia/2pBxgkRKoQ1CDkLLovXzVAiw/MV6hr2HyszfTcpJHprYAYIgbRVT4
-         kezf6d8Cx1vAfBsx9IgDiruBm1QovMaIiew65QPZ65yg6YZvYlhMd7RQ2wrIXfhN/l3+
-         02+g==
-X-Forwarded-Encrypted: i=1; AL+hErHiu+RgxW3oZHXkGB2TADBnuuLDCfdLJA8wQUuGEhzZ1Q4xMEmqRPiZXhOd2bVKUsY8r50pEeYAzcAnzdI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGny+UQkTsdPkOrf/3sYkQ0bV7Bvc52x9inrGGmQEnqkRpPv6Zs
-	fJ6JqfYLpEybPYMmxvVz9yF374PZFe/RR6lD1MUXljnI6ygTMt3zMXoIN2h64dEDZg==
-X-Gm-Gg: AZFdTZfpfyMi7g8e0oqoKPfxlnn3AOXojD/WJjkx+/3HWxUdoMHnx0ReoaxGOZ2TDsf
-	oRa7R7xRBh5rTn2FS6Hi3X1TA5q8f30Jh2UG3A2/xSaOA+Bw2nqiKvnDTytEy9e1TSWE9MTEkZo
-	1tGEvQ5P/VS15QzAfd8282n9JtLfRCMSZN+IHFmymcNyXevJQ0K/FCHvFotAwDRYMiUEcWM2cWx
-	C6b3dygA+/1ERTPmDuql3OfisMDRNZrcMoLJEXmyT2K0Zm0LoZACN4vcGjNthElbZ/OxfOfuEBg
-	7QlgoTrDKBKl7ARyD7Nyd6IpfFIMhyhYQ+rwPqKs5rKlxTMm0oChHO9VDcHsGkayZSh7vVi9tAa
-	WGrBTzsimNuS/E7j7y89OON4GqvI9rk551839MiE5ldmR3K1bwp1yxQ2n/00P3TIbRCNaXUvh+g
-	t/SMcZla6JdQWLR++IDTro/zF3jpevTFxW2+VuYy00QdO0+/Q2WdQlPBz5ToSe3fkTotkEs0GcI
-	4KwnRopMKmiSfj+47L8aaucbZqpkjGy66YAF/Olfcw6tP98unr0SUFEkvfkYO4H9MobwlzrrCfh
-	5Ssn4n29KeDtUepR7V45WNo4UOZebZPDJ07L0SbTpcBjeOhjvQ3mqWSNUyUPyuT8tX9/JdnMTM8
-	qeWa1dfKxIa8Fp5f9L+8G3SDE/FiDhxXNoOk78ObNQ6kjqLmJZ89irknqo2v4mMTbiUrL4u84Ty
-	44t/VyYIsv0ybvbycuQUEeBduvg9y9hVHIqhjhreYLj3wEKWIycdoC7oR+jySAKXYN6DQi6NUWW
-	+ukv56+oDAh5kOEzHvzhD/qPYGh0IQzIdchAMaXn/NA6oJonKKK24qA7sp4ZfSY2xlHqS7RpjZv
-	/ILaSnxnPzpNYt10J+zPCCpc3uxdc28iIU8P/atbnA==
-X-Received: by 2002:a05:6402:4505:b0:6bb:20c0:48f1 with SMTP id 4fb4d7f45d1cf-6c3c6d565a6mr506194a12.31.1797087282925;
-        Sat, 12 Dec 2026 06:54:42 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net (pd9513e7a.dip0.t-ipconnect.de. [217.81.62.122])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40d04b04fsm189184a12.13.2026.12.12.06.54.40
+        d=1e100.net; s=20260707; t=1797087315; x=1797692115;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=xv8TG0iUhrJfy4m9MLTXKYIGF+Efv1C/4Tl0tR+daws=;
+        b=aAvumVMhneU2olzObFzHr0e8fJIQ5FUOmtaHO8dvDtivxqMIwDjULSRCmVvLbTZ+sc
+         NJOLncNBKCIY+RUzM/G6kAEO9RxQC/VgQR5gZJy8EKV4gt7vWbRknmCUJUpRQslN7vBn
+         0xmlEDGUxjLQnwLnN/Paq9YHMi8hslOJZhotBFA5O2TGmFRGPmIV+Ix/Jm6VNOrEbnMu
+         WPLuDZzmjdmWVJneGQJmp5Y+nPL4Bu8ldDcECwAO8CDTzcEYg/04onMJ44/PCXZq+eel
+         stlR1tl3HIOtM5BXeMhssTB5RgF1IOvyDkJfGoYecL5Qi6Xj69N+c/9YkRb0Jju1xStt
+         RLfA==
+X-Forwarded-Encrypted: i=1; AL+hErEfPr6YBlWwe8AOCxhErO0y+R8A+zsImGPyExlUtPhdYeo2ZXAZBKTqoQ5+VW87qBs0A+cYgOb3TwtAbYM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHalxaL46tpCLPk6p/HRQ3x7PkqCAlclyz4sY0KHEb28FN8Jlfb
+	dXpwIKiV8GNNxpN+MOGU7IgrQ3qnVqOT7ija5irYySyvcll/RBV+05aFnQ1C+CeEiNw3knF/v3G
+	JZtSfBNexpEyEAZdaVBgP0iLgRlxLGEqcnfSNMfFkEwQaJieosKXQ8UH0OO4Bc+pTnkg=
+X-Gm-Gg: AZFdTZcanlNNSN0Fchj6bo4rPf1rSM4bQ0TmJDqBiCMd4u8HYgJBXzp1mquVh/jNt9k
+	VwjHR/Z+bUVkRrgkffAVDPLRa1JLxCSz7kJxR8jDPzcmfmsiOoUp8N5SX5TnL9x16A2tv4AZvFk
+	SMjf8B1OuNQrLZ92940ZhAlL5KtQDj9uWPTXasp71IN6U/GCh+HbdzcmRnSmVe/N5AiceI4LIUk
+	CR/5GoG7HKeUG0fMEe3TPn9yLHC/Y/KSEWGxZMBFQ0dQencihTEffwJ8cxBk5W9MpEgTKFbpRmb
+	gHQ5IOiqZbdSu+p6qvb6uDZNwaooTuj3sj/sX35a8E19gf8VU0rIYBPLaVW+V066vb6YCeeix9E
+	LXcwOWlIRYH4/UcUalPF923cLI0lWTxVsUxEyLrxLdU0fdqwp4w4pC52aagh4ACfKgEm+vyukgt
+	NXtg==
+X-Received: by 2002:a17:90b:3b4b:b0:3ad:eb38:9778 with SMTP id 98e67ed59e1d1-3b8e06e309bmr1351416a91.48.1797087315459;
+        Sat, 12 Dec 2026 06:55:15 -0800 (PST)
+X-Received: by 2002:a17:90b:3b4b:b0:3ad:eb38:9778 with SMTP id 98e67ed59e1d1-3b8e06e309bmr1351400a91.48.1797087314925;
+        Sat, 12 Dec 2026 06:55:14 -0800 (PST)
+Received: from hyd-e160-a52-3.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8d710a0f4sm5167941a91.11.2026.12.12.06.55.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 06:54:41 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: linux-hyperv@vger.kernel.org
-Cc: Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	"K. Y. Srinivasan" <kys@microsoft.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Stephen Hemminger <stephen@networkplumber.org>,
-	Miaoqian Lin <linmq006@gmail.com>,
-	Juan Vazquez <juvazq@linux.microsoft.com>,
-	Naman Jain <namjain@linux.microsoft.com>,
-	Erni Sri Satya Vennela <ernis@linux.microsoft.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/2] Drivers: hv: vmbus: free a channel once when its sysfs setup fails
-Date: Sat, 12 Dec 2026 15:54:37 +0100
-Message-ID: <a5bd6d5f3211eb8c0d8110c42c28b00a46f6603e.1797087109.git.julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1797087109.git.julius@bairaktaris.de>
-References: <cover.1797087109.git.julius@bairaktaris.de>
+        Sat, 12 Dec 2026 06:55:14 -0800 (PST)
+From: Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>
+Subject: [PATCH v3 0/3] soundwire: qcom: force runtime suspend across
+ system sleep
+Date: Sat, 12 Dec 2026 20:25:03 +0530
+Message-Id: <20261212-qcom-swr-system-sleep-v3-0-b4d5d0237c39@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,245 +116,120 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAEdgHWsC/4XNwQ6CMAwG4FcxO1tCx5joyfcwHiYUWQIMVkQJ4
+ d0dnDxovDT9m/brLJi8JRan3Sw8jZata0NI9juRV6a9E9giZCFjqRFRQp+7BvjpgSceKLQ1UQe
+ kJCpV6CPlNxFuO0+lfW3u5RpyZXlwftrejLhO/4kjAoLRaLKk1OqQFmfHHPUPU4f1JgpFrPAoP
+ 7Ak/oVJiEGVOjWZzjJMvmHLsrwBgow40w4BAAA=
+To: Srinivas Kandagatla <srini@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+        Bard Liao <yung-chuan.liao@linux.intel.com>,
+        Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>,
+        Sashiko <sashiko-bot@kernel.org>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797087311; l=3224;
+ i=gopi.kanala@oss.qualcomm.com; s=default; h=from:subject:message-id;
+ bh=cUUlwMemdRPp64LQuFRAATxkytOZbh8xesq/bT/E9u8=;
+ b=hMqqw4FBtmWBoL8KVBeZhTAcIOK3k+AZHunjrXreetIjWPAPb9009Ez/bZfQHMmN10xXw82cc
+ MSxBaVI4r3bCFXk+Lf/hXLybmridKzD6Bw6RUsK6IaeU98lOjkXVA9s
+X-Developer-Key: i=gopi.kanala@oss.qualcomm.com; a=ed25519;
+ pk=4bCmbkbT6dfZt13k29qAL6yx8zUQ6p+yOdkRBH8lzXQ=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA1OSBTYWx0ZWRfX2FK3IaOxNrZh
+ 4f8Kul7WdF94BAIi0JpFspxCNyAJALR2IGxN9tbGxO9FSt7+zgRARn1ubUxd5SeAaaJfbXuk44c
+ qkpHAsnayc2BGgBkVFcLjMcIeBySJjZvKqbrnn4w658j2Mymyle8JzFpcI6xIbSN0gTZ3SE/Non
+ lXbwNngsvqINYuDP+vOhi5eW2tZqGP/DDNiKoBGNEyJU7LeTMdbVO4dw4Du+oTOyd6vRWSSXyfW
+ ZL2kBN7a128855UbkwwZCcGddDRhkWe19VsQnVaXuJFNLhppKg9o3IHvyL7gd+PBRoX0LGmLfP4
+ mlmW2hCKFx3oeF5s13+JGWfHSyGPpfQmz+7PreGLw/mEXjfsI4vS3/1FYuLnoQ8vZreh8Dr02rA
+ 8QZkXT/eHZUhU3Ek9Nh1BVzueTwj+er8CNhzOb+yR9QhrSBeALWMuT2jzibzgorfILo/Y1bAjYD
+ tYtj5fOc6CeMLH4jr6A==
+X-Proofpoint-GUID: 0xCOUI2DhAWf0mYGJS1Uvvwn3DNHgaUm
+X-Proofpoint-ORIG-GUID: 0xCOUI2DhAWf0mYGJS1Uvvwn3DNHgaUm
+X-Authority-Analysis: v=2.4 cv=V/joQuni c=1 sm=1 tr=0 ts=6b1d6054 cx=c_pps
+ a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=aC53tySuYqYypJ-LUGwA:9 a=QEXdDO2ut3YA:10
+ a=2VI0MkxyNR6bbpdq8BZq:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA1OSBTYWx0ZWRfX3HlTdDl8yMvS
+ BYOXZX+3mFS0LRkJb97P6BMn2FLIRHj1Abc9xmgUe7DxAj0VDoiHSkv4vj+f4BPt2ko/L05i3E+
+ SB8Rr+roLzn2ofE4DtBpNg4Be163Io4=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 clxscore=1015 impostorscore=0 priorityscore=1501 spamscore=0
+ bulkscore=0 suspectscore=0 adultscore=0 lowpriorityscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612120059
 
-The channel is freed by the release callback of its kobject, which
-vmbus_add_channel_kobj() initializes. When kobject_init_and_add() or
-sysfs_create_group() fails there, it calls kobject_put(), which frees
-the channel (kfree_rcu()), and its callers then use the channel and
-free it again. On the error paths before vmbus_add_channel_kobj(),
-where the kobject was never initialized, free_channel() puts an
-uninitialized kobject: the kobject core warns and the channel is never
-freed.
+The qcom SoundWire controller only has runtime PM callbacks. When
+system suspend starts while the controller is runtime active, it stays
+active for the whole suspend, so the bus clock and hclk keep running.
+On Glymur CRD this keeps CX and DDR from collapsing in s2idle.
 
-When vmbus_device_register() fails, putting the device runs
-vmbus_device_release(), which passes the channel to
-hv_process_channel_removal(); for a channel the host has not rescinded
-that hits BUG_ON(!channel->rescind).
+Patch 1 moves the PM ops to the current macros. Patch 2 fixes a wake
+IRQ that gets masked during system sleep and then stays masked while
+the controller is runtime suspended. Patch 3 forces the controller into
+runtime suspend at system suspend, but only when the bus supports clock
+stop and no stream is set up. The no clock stop path is not changed.
 
-Initialize the kobject when the channel is allocated, so that it holds
-the reference that free_channel() drops on every path, and leave that
-reference to the caller when adding it fails. Remove the attribute
-group only from a channel that is in sysfs.
+Tested on Glymur CRD with next-20261210. The WSA884x speakers are on
+two controllers, and swr2 and swr1 are a multi-master primary and
+dependent:
+- s2idle entered within the autosuspend delay after playback: the
+  speaker controllers stop the bus clock and gate hclk, and playback
+  works after resume.
+- s2idle entered during playback: the speaker controllers are left
+  running, and playback works after resume.
+- s2idle entered with the speaker controllers runtime suspended: no
+  change.
+- In each case the primary is forced into runtime suspend and the
+  dependent follows it. On resume the dependent comes back first, and
+  both runtime suspend again afterwards.
 
-Let the device hold a reference on its channel, dropped in
-vmbus_device_release(), so that hv_dev->channel stays valid as long as
-the device does: vmbus_match() can still run on a device that
-device_del() has removed, from a bus iteration that holds a reference
-on it. On failure vmbus_device_register() leaves the last put_device()
-to its caller, and vmbus_add_channel_work() detaches the channel from
-the device under channel_mutex before dropping it, so that
-vmbus_device_release() removes only a channel that is still attached.
+Patch 2 is not tested, and the problem it fixes was not reproduced, as
+the Glymur DT gives no controller a wake IRQ. With swr2's wake IRQ
+added for a local test, it never fired: the WCD9378 uses simple clock
+stop and does not enable wakes. Sashiko reported the problem in its
+review of v2, and the fix was written with Claude, an AI coding
+assistant.
 
-Fixes: c2e5df616e1a ("vmbus: add per-channel sysfs info")
-Fixes: 8bc69f86328e ("Drivers: hv: vmbus: Fix memory leak in vmbus_add_channel_kobj")
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
+Changes in v3:
+- Add patch 2, unmasking the wake IRQ in system resume when the
+  controller is runtime suspended, as a wake during system sleep only
+  masks it (Sashiko)
+- Rebase on next-20261210. In patch 3, leave the bus checks out for a
+  multi-master dependent, which has no bus of its own, and only force it
+  into runtime suspend if its primary was
+- Link to v2: https://lore.kernel.org/r/20261130-qcom-swr-system-sleep-v2-0-4f65a868813d@oss.qualcomm.com
+
 Changes in v2:
-- The device holds a reference on its channel, dropped in
-  vmbus_device_release(); v1 cleared hv_dev->channel on failure, which
-  vmbus_match() can still dereference (Sashiko).
-- On failure vmbus_device_register() leaves the last put_device() to
-  vmbus_add_channel_work(), which detaches the channel first.
-- Rebased onto hyperv-next.
+- Add a patch moving to the current PM macros (Sashiko)
+- Only force runtime suspend when the bus supports clock stop and no
+  stream is set up, as the no clock stop resume path and set up
+  streams are not re-initialized after a forced suspend (Sashiko)
+- Leave a controller that is already runtime suspended alone, instead
+  of disabling runtime PM for it early (Sashiko)
+- Link to v1: https://lore.kernel.org/r/20261112-qcom-swr-system-sleep-v1-1-a61a83f6475d@oss.qualcomm.com
 
- drivers/hv/channel_mgmt.c | 26 +++++++++++++---------
- drivers/hv/hyperv_vmbus.h |  2 ++
- drivers/hv/vmbus_drv.c    | 47 ++++++++++++++++++++++++++-------------
- 3 files changed, 50 insertions(+), 25 deletions(-)
+---
+Gopi Chandra Sekhar Reddy Kanala (3):
+      soundwire: qcom: use the current PM macros
+      soundwire: qcom: unmask a wake IRQ masked during system sleep
+      soundwire: qcom: force runtime suspend across system sleep
 
-diff --git a/drivers/hv/channel_mgmt.c b/drivers/hv/channel_mgmt.c
-index 8541669af59d2..b5baf3d96e444 100644
---- a/drivers/hv/channel_mgmt.c
-+++ b/drivers/hv/channel_mgmt.c
-@@ -368,6 +368,8 @@ static struct vmbus_channel *alloc_channel(void)
- 
- 	hv_ringbuffer_pre_init(channel);
- 
-+	vmbus_init_channel_kobj(channel);
-+
- 	return channel;
- }
- 
-@@ -513,6 +515,7 @@ static void vmbus_add_channel_work(struct work_struct *work)
- 	struct vmbus_channel *newchannel =
- 		container_of(work, struct vmbus_channel, add_channel_work);
- 	struct vmbus_channel *primary_channel = newchannel->primary_channel;
-+	struct hv_device *device_obj;
- 	bool rescinded;
- 	int ret;
- 
-@@ -554,10 +557,8 @@ static void vmbus_add_channel_work(struct work_struct *work)
- 	 * binding which eventually invokes the device driver's AddDevice()
- 	 * method.
- 	 *
--	 * If vmbus_device_register() fails, the 'device_obj' is freed in
--	 * vmbus_device_release() as called by device_unregister() in the
--	 * error path of vmbus_device_register(). In the outside error
--	 * path, there's no need to free it.
-+	 * If vmbus_device_register() fails, the error path below drops the
-+	 * device after detaching the channel from it.
- 	 */
- 	ret = vmbus_device_register(newchannel->device_obj);
- 
-@@ -574,7 +575,12 @@ static void vmbus_add_channel_work(struct work_struct *work)
- err_deq_chan:
- 	mutex_lock(&vmbus_connection.channel_mutex);
- 
--	/* vmbus_device_register() has freed the device on failure. */
-+	/*
-+	 * Detach the channel from a device that failed to register, so that
-+	 * neither vmbus_device_release() nor vmbus_onoffer_rescind() removes
-+	 * the channel through it.
-+	 */
-+	device_obj = newchannel->device_obj;
- 	newchannel->device_obj = NULL;
- 
- 	/*
-@@ -598,6 +604,10 @@ static void vmbus_add_channel_work(struct work_struct *work)
- 
- 	mutex_unlock(&vmbus_connection.channel_mutex);
- 
-+	/* The device holds a reference on the channel until it is released */
-+	if (device_obj)
-+		put_device(&device_obj->device);
-+
- 	if (rescinded)
- 		return;
- 
-@@ -676,11 +686,7 @@ static void vmbus_process_offer(struct vmbus_channel *newchannel)
- 		if (newchannel->offermsg.offer.sub_channel_index == 0) {
- 			mutex_unlock(&vmbus_connection.channel_mutex);
- 			cpus_read_unlock();
--			/*
--			 * Don't call free_channel(), because newchannel->kobj
--			 * is not initialized yet.
--			 */
--			kfree(newchannel);
-+			free_channel(newchannel);
- 			WARN_ON_ONCE(1);
- 			return;
- 		}
-diff --git a/drivers/hv/hyperv_vmbus.h b/drivers/hv/hyperv_vmbus.h
-index 33923621a5a3f..9ae5138065df6 100644
---- a/drivers/hv/hyperv_vmbus.h
-+++ b/drivers/hv/hyperv_vmbus.h
-@@ -413,6 +413,8 @@ int vmbus_add_channel_kobj(struct hv_device *device_obj,
- 
- void vmbus_remove_channel_attr_group(struct vmbus_channel *channel);
- 
-+void vmbus_init_channel_kobj(struct vmbus_channel *channel);
-+
- void vmbus_channel_map_relid(struct vmbus_channel *channel);
- void vmbus_channel_unmap_relid(struct vmbus_channel *channel);
- 
-diff --git a/drivers/hv/vmbus_drv.c b/drivers/hv/vmbus_drv.c
-index c8330fffb138c..050f01c5b6d8f 100644
---- a/drivers/hv/vmbus_drv.c
-+++ b/drivers/hv/vmbus_drv.c
-@@ -980,9 +980,17 @@ static void vmbus_device_release(struct device *device)
- 
- 	hv_debug_rm_dev_dir(hv_dev);
- 
-+	/*
-+	 * vmbus_add_channel_work() detaches the channel from a device that
-+	 * failed to register and removes the channel itself.
-+	 */
- 	mutex_lock(&vmbus_connection.channel_mutex);
--	hv_process_channel_removal(channel);
-+	if (channel->device_obj == hv_dev)
-+		hv_process_channel_removal(channel);
- 	mutex_unlock(&vmbus_connection.channel_mutex);
-+
-+	/* Taken in vmbus_device_create() */
-+	kobject_put(&channel->kobj);
- 	kfree(hv_dev);
- }
- 
-@@ -2095,22 +2103,19 @@ int vmbus_add_channel_kobj(struct hv_device *dev, struct vmbus_channel *channel)
- 	u32 relid = channel->offermsg.child_relid;
- 	int ret;
- 
-+	/*
-+	 * The reference that keeps the channel alive is taken in
-+	 * vmbus_init_channel_kobj(); on failure the caller drops it with
-+	 * free_channel().
-+	 */
- 	kobj->kset = dev->channels_kset;
--	ret = kobject_init_and_add(kobj, &vmbus_chan_ktype, NULL,
--				   "%u", relid);
--	if (ret) {
--		kobject_put(kobj);
-+	ret = kobject_add(kobj, NULL, "%u", relid);
-+	if (ret)
- 		return ret;
--	}
- 
- 	ret = sysfs_create_group(kobj, &vmbus_chan_group);
--
- 	if (ret) {
--		/*
--		 * The calling functions' error handling paths will cleanup the
--		 * empty channel directory.
--		 */
--		kobject_put(kobj);
-+		kobject_del(kobj);
- 		dev_err(device, "Unable to set up channel sysfs files\n");
- 		return ret;
- 	}
-@@ -2125,7 +2130,16 @@ int vmbus_add_channel_kobj(struct hv_device *dev, struct vmbus_channel *channel)
-  */
- void vmbus_remove_channel_attr_group(struct vmbus_channel *channel)
- {
--	sysfs_remove_group(&channel->kobj, &vmbus_chan_group);
-+	if (channel->kobj.state_in_sysfs)
-+		sysfs_remove_group(&channel->kobj, &vmbus_chan_group);
-+}
-+
-+/*
-+ * vmbus_init_channel_kobj - initialize the kobject that frees the channel
-+ */
-+void vmbus_init_channel_kobj(struct vmbus_channel *channel)
-+{
-+	kobject_init(&channel->kobj, &vmbus_chan_ktype);
- }
- 
- /*
-@@ -2144,6 +2158,8 @@ struct hv_device *vmbus_device_create(const guid_t *type,
- 		return NULL;
- 	}
- 
-+	/* Dropped in vmbus_device_release() */
-+	kobject_get(&channel->kobj);
- 	child_device_obj->channel = channel;
- 	guid_copy(&child_device_obj->dev_type, type);
- 	guid_copy(&child_device_obj->dev_instance, instance);
-@@ -2154,6 +2170,8 @@ struct hv_device *vmbus_device_create(const guid_t *type,
- 
- /*
-  * vmbus_device_register - Register the child device
-+ *
-+ * On failure the caller drops the device with put_device().
-  */
- int vmbus_device_register(struct hv_device *child_device_obj)
- {
-@@ -2179,7 +2197,6 @@ int vmbus_device_register(struct hv_device *child_device_obj)
- 	ret = device_register(&child_device_obj->device);
- 	if (ret) {
- 		pr_err("Unable to register child device\n");
--		put_device(&child_device_obj->device);
- 		return ret;
- 	}
- 
-@@ -2218,7 +2235,7 @@ int vmbus_device_register(struct hv_device *child_device_obj)
- 	kset_unregister(child_device_obj->channels_kset);
- 
- err_dev_unregister:
--	device_unregister(&child_device_obj->device);
-+	device_del(&child_device_obj->device);
- 	return ret;
- }
- 
+ drivers/soundwire/qcom.c | 62 ++++++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 58 insertions(+), 4 deletions(-)
+---
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+change-id: 20261112-qcom-swr-system-sleep-e42144d69ecb
+
+Best regards,
 -- 
-2.53.0
+Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>
 
