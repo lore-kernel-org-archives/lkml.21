@@ -1,94 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797042032;
-	b=JYinpwVEwlBen8FvtnaTRexTYsrhbqGhSxoadYKF1qJ80YiT5rp6OSLzC/shyW+ht2nK
-	 j/2eUXtQVYBzH36k1R64q7IqgkM4JjUYKzdeaGNNqzla2eSvGTq2EarCaQzTvlDcoGYLI
-	 V7yI8Z3ueaAHhkgvNxrSa7ZN/uRUyPxTSAFwYt89Q5C+otmOY6MA19BZkGflZEte5E2QS
-	 2XsDOs4iv+YRuhWmeGa0BVIP2xGaP0knlsp+I+PT9UPz3X1mkqqVR4cwCrOM8xLkcPL0U
-	 JyqYnP6pD8ikm4eB1v59rx+B7HTY8V/UKM9xXsyns/Xee11dMf27uURx94xZN/mptXQ==
+	t=1797042164;
+	b=RK+y0qBZwTCgRxjATza64fOtfm0QZryTCxCiXRsFJ9Dwa/eH2JTzEsbTrnz6OG7SFej6
+	 sPHhY/leZiFnVLKm2Gwn9hD4RE7e5NQUYMUinS8ZB9O9UemWqlwoIu20YwnYvBknnqyaP
+	 jAV7rf2R/ZeW9F/O9aPZaoXv5+nsLMTE2cCWVuKohaQnER2thRFp6jwWHIWhQ8I5dpxph
+	 4G6uOvmk933bxd11XxOTvuUs1h2NrMlYW4oHb4N4MuYqVLW6xH3c/v89T1QAVQJKdp9IW
+	 o6IMlJeWh8NGNALdqoCFpvBjF6RfUSlPhsboGju6iR6gC+WSnfzBNRP0Aks9dCUucVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797042032;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dsN2nEXNG4ZJeY4i7kh1l23etYfR0cWYN748ipzOsBc=;
-	b=sA5AihKPHMi4hYdsbTZSvv4oW3/VKggmXZM6ZBXxyU2llHFpw5l50evwKbek8L0Gx9VS
-	 hTIpBwdYR3alIUNnz8VY9AnMyTAx2+5D/sRAzSsMLEUVO5LDUJZyEkr2WR3fdNSs+E3Gi
-	 XhDTv0Y5eR5AU6ZYSvdJPo6CGK+OKvzmR1+KJuhSjcQTjlnsqdKoTKBLnOFCIeNBMT1tW
-	 xUdoh6OyMiNbsAPLDI3e4i6YuTOkhH/emtslhyYCvnrfgDgG1XGGr3ZvxPBRgF0p+WOoY
-	 vfGhtsFJRJ2wfwta6QMT6rdoD+REGlqHaho+PbttNeER9PvOyT65X2gc7GiofrYSzEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797042164;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=zeV5gD9t5AUamwQ8r9muo88RfBISSBag6lZFDmR9o8o=;
+	b=yXcG1RzulhhjUycyJ71ZqFWMVFdEc69yjibAPPo6S/oS1UCJUKTydX1GyShDaxivSMmF
+	 P12JCTq9S4QGgqsm9v9X8tz8W1RJAq9g2wDQfESzkVgBVF7oxjQXO/kRKR1jznCwCwsc1
+	 wVPRXVtJ7u9jVF4ymc2IO/jNza1HeAX8GRI6a9Ql9rnUWCX8jpLmGTJ/e02LHBn1u7Ebl
+	 Q0A/jQ7783v/W0fEypkSLqVgX0Om71Tb0uOtxHQaKUCBmLLSoVi/XSR9XWIyiMwsj2VIO
+	 4xv8UdiwsF5EXfydIOUwTOpkPWzThLzvq6PXodmlU/d5F1jMqXWr067IEZtlJUCEEeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dB5ePgYD;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NwrlMf4C;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 253CA606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 02:20:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 253CA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C17606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 02:22:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32C17606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dB5ePgYD
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so11793785e9.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:20:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797042030; x=1797646830; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dsN2nEXNG4ZJeY4i7kh1l23etYfR0cWYN748ipzOsBc=;
-        b=dB5ePgYDNYBHZwDgA7BljAEziXt1IWWW0hMfmjh60n/GTy6U17AXJ3y+oZ/5pb3TRO
-         hooekXAaAIH70GsDi9bm/63t/vuBhEngLGmcua7Cmcunoqg8k6oY7g+d1n/POd4r9hRr
-         AS3iSwYG8rHiskJUO32G+NgIihdQgnaK5Sfg9y2f1s0mtvt7G4nTNnHcWysFxAMMEqhU
-         wMJMO/nvrLNkpoDbgBug2CuUTjDZfZV9qNXJSOEvnAQgffds/nwXRJIjiYCKAuJCerkU
-         FZCq4NoqNnTu7tFIKmtiegJE5NBT6G9Ia3bY6YOq3OPZkO30iHqd+1qKuJr5Ocz4w4ZU
-         bUSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797042030; x=1797646830;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dsN2nEXNG4ZJeY4i7kh1l23etYfR0cWYN748ipzOsBc=;
-        b=SbIZ3gbd6PW1WPfKoyjdvNRfClCB8JJ8c3KM93JiYIFQH8LXehHJAfmFsheG+AO9Ua
-         MNyUFL7FO7Yxx6yI3DU2UTFiDkJJv234WvERhWDc2BbMBVK356sNnhoEnsqlgHOUFbod
-         gIt49aYiCKa8mEo1CcuOh5LApO+A11DnDOpw/t2ys4K/5gEalabubZMvzAbBJiEwuYm4
-         bQISF3eCN4mGCaX9+sVhMfWy+g3PFfd6VJpUPsIhFgSHUEcaRy7VIRMGPem3DQu3dR4O
-         2dtE28TPY39tgwoRB+hXI0Mc/iBw++mQDRznOoN1CPo5YevLcOTNZ5u3WfN5DsWQJcsG
-         sGYA==
-X-Forwarded-Encrypted: i=1; AL+hErHJsqq1taGkoIFpxBDF+qongr66mb3B8whrOKY3AR8ERizT5b3S2HG+UwrqHa0g+IULUekGvJDftoCH4YQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9ZfWl6B/GulwsUmsfgH+yaP/ITCqDMT3L/lbxeqNuG3ZWUdyyT
-	OIoL3pKUg9lsrIbavL8Wsk69EWi0vi3C46HCqjKeTK7y0DgP9uzXWxvh
-X-Gm-Gg: AZFdTZdX5XomvWlw21MlZW/fV02hX7nQXNtWRFhoKKL7wa+ctgNWOEwVBl5xF22+ySi
-	osylL2r+N/FK4GRmwLG2GvclGLw7qnYY9Y9ZcIZtTins3mtNdIUH7aGKWPx1csxBTFU1pvxBwwn
-	mqjHNqz6osgUgNDcSbavvGtrm8i2olvG72RY6b5eRlBvuuj7YNZ3WfWQxPE1rFt1+zPAJcYlp2U
-	QOjjzTM7XuBuvOF5Z0y9qHrGuGmKZjS7NnVF3YHZgszmHkJTYlXJiburo1ck9F+o2E+IoxTd8mS
-	Oheqhzu37IxndVmkEX/0MzQfmhT8LKF3vjPu9JwP8MBb4JeK7HS4Mezt4aNbwtFyTuNV6qR9C1N
-	f3Nr6uC6LedH9XuAjOWmKzpzirlT4hy6dC0he3Oz1As37nHMh182XkBnCP2NOujTEaxt5Ctt6Ew
-	YH+Pr4z4uyk9hVB4HlNVAi54aXHlQ5BVHB7819OuiKJnJdPm2FodLyjqfrrpZUBO+zi5N6r+PAr
-	yc/TGBE6oo6NM2arbYXl4AJBcbYCwZBIJemPWa0Q9lsHpxtmlnTQuzKoiVLpHfjIouV9kPl0FBS
-	azklfpRF7gZZLi8ZKm5M3eqK9ZHi3GtQO3F8NeOyaC1vf2uLXQ==
-X-Received: by 2002:a05:600c:6995:b0:4bb:d46d:a400 with SMTP id 5b1f17b1804b1-4bc27a47310mr95062485e9.25.1797042030467;
-        Fri, 11 Dec 2026 18:20:30 -0800 (PST)
-Received: from asusbook.tailf73661.ts.net ([103.167.163.172])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3f7dc4089sm5993449f8f.42.2026.12.11.18.20.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 18:20:30 -0800 (PST)
-From: Abdullah Aamir <abu378072@gmail.com>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: "Luke D . Jones" <luke@ljones.dev>,
-	Denis Benato <denis.benato@linux.dev>,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Abdullah Aamir <abu378072@gmail.com>
-Subject: [PATCH] HID: asus: Support I2C APMD0001 airplane mode LED
-Date: Sat, 12 Dec 2026 07:20:18 +0500
-Message-ID: <20261212022019.54608-1-abu378072@gmail.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NwrlMf4C
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=ze
+	V5gD9t5AUamwQ8r9muo88RfBISSBag6lZFDmR9o8o=; b=NwrlMf4CG9LgFq5Qsh
+	IccbV4KmSqttXWS5glhBSckwHS37eUVJ5+L0h78lMs76EOe5oFrWhZAc2PnE4RXk
+	jSERkBP6wDlz90K2xa4usL44pJNEpBQ4ww9TmkJEWgO0tb0i9KO4uJ+ptTv8NVM2
+	9GPestJpB1JG8lRA0yb8EUcSM=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgDXHyTorxxrvHSqKg--.43196S2;
+	Sat, 12 Dec 2026 10:22:32 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: hirofumi@mail.parknet.co.jp
+Cc: linux-kernel@vger.kernel.org
+Subject: [PATCH v3] fat: zero the unwritten EOF tail once
+Date: Sat, 12 Dec 2026 02:22:32 +0000
+Message-Id: <20261212022232.2151934-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <874icjwpt0.fsf@mail.parknet.co.jp>
+References: <20261210151312.577309-1-shawnq1@163.com> <87v750mnhh.fsf@mail.parknet.co.jp> <20261211160914.1801645-1-shawnq1@163.com> <874icjwpt0.fsf@mail.parknet.co.jp>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,238 +62,138 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PSgvCgDXHyTorxxrvHSqKg--.43196S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxuw13urW7tr4fXw15Wr17Jrb_yoW7AFW5pr
+	y5K3ZakrZ7K34a9rs3Xr1qqw1Sk3WkurW7Ja4S9r1rZF98Zwn2gF90vFyakFWUX3s3Jw40
+	qF4qkFWUur1UJ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U0Xd8UUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8gkIFmscr+np5AAA3Z
 
-Some ASUS laptops such as the ExpertBook P5440FA expose an I2C-HID
-wireless radio control device (APMD0001:00, 0B05:0220) whose 35-byte
-report descriptor defines a Generic Desktop / Wireless Radio Controls
-collection on Report ID 0x04 with:
-- 1-bit relative Input usage 0x000100C6 (HID_GD_RFKILL_BTN), which
-  hid-input already maps to KEY_RFKILL.
-- 1-bit Output usage 0x000100C7 (HID_GD_RFKILL_LED).
+A short buffered write can extend i_size into an already allocated FAT
+block without initializing the bytes between the new EOF and the end of
+that block. A later file-size extension can expose those old contents.
 
-Currently the airplane mode LED on the F2 key never lights up for two
-reasons:
-1. hid-input ignores non-HID_UP_LED output usages, so hid-generic
-   exposes no LED class device.
-2. Although the descriptor declares HID_GD_RFKILL_LED as a 1-bit
-   Output report, the firmware ignores HID_OUTPUT_REPORT writes and
-   instead controls the LED via HID_FEATURE_REPORT (SET_REPORT) on
-   Report ID 0x04 with inverted polarity: [0x04, 0x00] turns the LED
-   on and [0x04, 0x01] turns it off (matching ASUS's older ACPI
-   ATK4001 asus-wireless driver). GET_REPORT returns 0 bytes.
+fat_write_begin() calls cont_write_begin(), which invokes cont_expand_zero()
+to clear a gap from mmu_private to a later write position. In the same-page
+case, it returns without zeroing when the write position is at or before
+mmu_private.
+cont_write_begin() can still round mmu_private up to the block boundary,
+while block_write_begin() reads the existing block and preserves its
+unwritten tail. generic_write_end() then publishes the larger i_size.
 
-Add USB_DEVICE_ID_ASUSTEK_I2C_APMD (0x0220) to hid-asus with a new
-QUIRK_RFKILL_LED flag:
-- Register an "asus::airplane" LED class device using
-  HID_FEATURE_REPORT Report ID 0x04 with default_trigger =
-  "rfkill-none" and LED_CORE_SUSPENDRESUME.
-- Warn and continue if LED initialization fails so KEY_RFKILL input
-  handling remains functional.
-- Keep the existing KEY_RFKILL input handling and device name intact
-  (do not rename it to "Asus Keyboard").
-- Unregister the LED before hid_hw_stop() on remove and probe error.
+Zero and commit the rest of the EOF block in fat_write_end() before
+publishing the new size. Remember the highest zeroed byte and invalidate
+that boundary after a shorter truncate, so repeated short writes do not
+zero the same block repeatedly and later growth clears a newly exposed
+tail.
 
-Tested on ASUS ExpertBook P5440FA (BIOS P5440FA.317): bound hid-asus
-to APMD0001:00 (0B05:0220) and verified /sys/class/leds/asus::airplane
-manual sysfs toggling, automatic rfkill-none trigger syncing with
-rfkill block/unblock, intact APMD0001:00 input name and KEY_RFKILL
-capability, and clean driver unbind (backported to running 7.3 kernel;
-compile-tested against hid/for-next).
-
-Signed-off-by: Abdullah Aamir <abu378072@gmail.com>
+Fixes: d7777a25a07e ("fat: convert to new aops")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
 ---
- drivers/hid/hid-asus.c | 94 ++++++++++++++++++++++++++++++++++++++++--
- drivers/hid/hid-ids.h  |  1 +
- 2 files changed, 92 insertions(+), 3 deletions(-)
+v3:
+- Clarify the fat_write_begin() -> cont_write_begin() -> cont_expand_zero()
+  path: with pos 196 and mmu_private 200 in one page, offset <= zerofrom,
+  so no gap is zeroed; cont_write_begin() still rounds mmu_private to 512.
+- The executable fix is unchanged from v2; v2 KVM runs cover the positive,
+  control, repeated-short-write, shrink/regrow, and cross-block cases.
+- Reproducer: use a FAT16 image with a 200-byte file whose allocated
+  512-byte data block contains 0xa5 after EOF. As uid/gid 1000, call
+  pwrite(fd, data, 16, 196), then ftruncate(fd, 512), remount, and read
+  [212, 512). The baseline returns 300/300 stale 0xa5 bytes; v2 returns
+  0/300 nonzero bytes.
+- Tested: baseline and the v2 functional patch on Linux
+  b3b75d4f18c4fe2f2be3cb718095483d46330808 with x86-64 QEMU/KVM;
+  v3's executable diff is unchanged. The v3 FAT objects also build.
+- Reproduction material: https://gist.github.com/shaos26/312557b21afd56473b5fa6a020407d76
 
-diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index e41874df5..8d0bd7ed4 100644
---- a/drivers/hid/hid-asus.c
-+++ b/drivers/hid/hid-asus.c
-@@ -45,6 +45,8 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
+fs/fat/fat.h   |  1 +
+ fs/fat/file.c  |  4 ++++
+ fs/fat/inode.c | 25 +++++++++++++++++++++++++
+ 3 files changed, 30 insertions(+)
+
+diff --git a/fs/fat/fat.h b/fs/fat/fat.h
+index a8a3ca4f465bf..0dbc27df5a219 100644
+--- a/fs/fat/fat.h
++++ b/fs/fat/fat.h
+@@ -123,6 +123,7 @@ struct msdos_inode_info {
  
- #define E1239T_TP_TOGGLE_REPORT_ID 0x05
- #define T100CHI_MOUSE_REPORT_ID 0x06
-+#define FEATURE_RFKILL_LED_REPORT_ID 0x04
-+#define FEATURE_RFKILL_LED_REPORT_SIZE 2
- #define FEATURE_REPORT_ID 0x0d
- #define INPUT_REPORT_ID 0x5d
- #define FEATURE_KBD_REPORT_ID 0x5a
-@@ -104,6 +106,7 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
- #define QUIRK_HID_FN_LOCK		BIT(14)
- #define QUIRK_FILTER_CAMERA_COMPANION	BIT(15)
- #define QUIRK_ZENBOOK_DUO_KEYBOARD	BIT(16)
-+#define QUIRK_RFKILL_LED		BIT(17)
+ 	/* NOTE: mmu_private is 64bits, so must hold ->i_mutex to access */
+ 	loff_t mmu_private;	/* physically allocated size */
++	loff_t eof_zeroed;	/* end of the zeroed EOF tail */
  
- #define I2C_KEYBOARD_QUIRKS			(QUIRK_FIX_NOTEBOOK_REPORT | \
- 						 QUIRK_NO_INIT_REPORTS | \
-@@ -154,6 +157,11 @@ struct asus_xgm_led {
- 	struct hid_device *hdev;
- };
+ 	int i_start;		/* first cluster or 0 */
+ 	int i_logstart;		/* logical first cluster */
+diff --git a/fs/fat/file.c b/fs/fat/file.c
+index 70583e791bdc7..373a5919642e4 100644
+--- a/fs/fat/file.c
++++ b/fs/fat/file.c
+@@ -416,6 +416,10 @@ void fat_truncate_blocks(struct inode *inode, loff_t offset)
+ 	const unsigned int cluster_size = sbi->cluster_size;
+ 	int nr_clusters;
  
-+struct asus_rfkill_led {
-+	struct led_classdev cdev;
-+	struct hid_device *hdev;
-+};
++	/* A shorter EOF invalidates the recorded zeroed tail. */
++	if (MSDOS_I(inode)->eof_zeroed > offset)
++		MSDOS_I(inode)->eof_zeroed = offset;
 +
- struct asus_touchpad_info {
- 	int max_x;
- 	int max_y;
-@@ -181,6 +189,7 @@ struct asus_drvdata {
- 	struct asus_hid_listener listener;
- 	bool fn_lock;
- 	struct asus_xgm_led *xgm_led;
-+	struct asus_rfkill_led *rfkill_led;
- };
- 
- static int asus_report_battery(struct asus_drvdata *, u8 *, int);
-@@ -1265,6 +1274,34 @@ static int asus_xgm_led_set(struct led_classdev *led_cdev, enum led_brightness v
- 	return 0;
- }
- 
-+static int asus_rfkill_led_set(struct led_classdev *led_cdev,
-+			       enum led_brightness value)
-+{
-+	struct asus_rfkill_led *led =
-+		container_of(led_cdev, struct asus_rfkill_led, cdev);
-+	/* Inverted polarity: 0x00 turns the airplane LED on, 0x01 turns it off */
-+	const u8 buf[FEATURE_RFKILL_LED_REPORT_SIZE] = {
-+		FEATURE_RFKILL_LED_REPORT_ID,
-+		value == LED_OFF ? 0x01 : 0x00,
-+	};
-+	int ret;
-+
-+	ret = asus_kbd_set_report(led->hdev, buf, sizeof(buf));
-+	if (ret < 0) {
-+		if (ret != -ENODEV)
-+			hid_err(led->hdev, "Unable to set rfkill led state: %d\n",
-+				ret);
-+		return ret;
-+	}
-+	if (ret != sizeof(buf)) {
-+		hid_err(led->hdev,
-+			"Unexpected partial transfer for rfkill led: %d\n", ret);
-+		return -EIO;
-+	}
-+
-+	return 0;
-+}
-+
- static int asus_input_configured(struct hid_device *hdev, struct hid_input *hi)
+ 	/*
+ 	 * This protects against truncating a file bigger than it was then
+ 	 * trying to write into the hole.
+diff --git a/fs/fat/inode.c b/fs/fat/inode.c
+index 642e690632d83..84d7777d55f04 100644
+--- a/fs/fat/inode.c
++++ b/fs/fat/inode.c
+@@ -244,7 +244,29 @@ static int fat_write_end(const struct kiocb *iocb,
+ 			 struct folio *folio, void *fsdata)
  {
- 	struct input_dev *input = hi->input;
-@@ -1557,6 +1594,38 @@ asus_xgm_init_err:
- 	return ret;
- }
- 
-+static int asus_rfkill_led_init(struct hid_device *hdev,
-+				struct asus_drvdata *drvdata)
-+{
-+	struct asus_rfkill_led *led;
-+	int ret;
+ 	struct inode *inode = mapping->host;
++	struct msdos_inode_info *ei = MSDOS_I(inode);
++	loff_t new_size = pos + copied;
+ 	int err;
 +
-+	led = devm_kzalloc_obj(&hdev->dev, *led);
-+	if (!led)
-+		return -ENOMEM;
++	/*
++	 * cont_write_begin() calls cont_expand_zero(), but it skips zeroing when
++	 * the write position is at or before mmu_private in the same page. It can
++	 * still round mmu_private to the end of this block, so clear the tail before
++	 * generic_write_end() publishes the new i_size.
++	 */
++	if (copied && new_size > i_size_read(inode) &&
++	    new_size > ei->eof_zeroed) {
++		loff_t zeroed_end = round_up(new_size, i_blocksize(inode));
++		size_t tail_start = offset_in_folio(folio, new_size);
++		size_t tail_end = tail_start + zeroed_end - new_size;
 +
-+	led->hdev = hdev;
-+	led->cdev.name = "asus::airplane";
-+	led->cdev.brightness = LED_OFF;
-+	led->cdev.max_brightness = LED_ON;
-+	led->cdev.brightness_set_blocking = asus_rfkill_led_set;
-+	led->cdev.default_trigger = "rfkill-none";
-+	led->cdev.flags = LED_CORE_SUSPENDRESUME;
-+
-+	ret = asus_rfkill_led_set(&led->cdev, led->cdev.brightness);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_led_classdev_register(&hdev->dev, &led->cdev);
-+	if (ret) {
-+		hid_err(hdev, "Asus failed to register rfkill led: %d\n", ret);
-+		return ret;
++		if (tail_end > tail_start) {
++			folio_zero_range(folio, tail_start, tail_end - tail_start);
++			block_commit_write(folio, tail_start, tail_end);
++		}
++		ei->eof_zeroed = max(ei->eof_zeroed, zeroed_end);
 +	}
 +
-+	drvdata->rfkill_led = led;
-+	return 0;
-+}
-+
- static int __maybe_unused asus_resume(struct hid_device *hdev)
- {
- 	struct asus_drvdata *drvdata = hid_get_drvdata(hdev);
-@@ -1715,6 +1784,14 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 		}
+ 	err = generic_write_end(iocb, mapping, pos, len, copied, folio, fsdata);
+ 	if (err < len)
+ 		fat_write_failed(mapping, pos + len);
+@@ -557,6 +579,7 @@ int fat_fill_inode(struct inode *inode, struct msdos_dir_entry *de)
+ 		inode->i_mapping->a_ops = &fat_aops;
+ 		MSDOS_I(inode)->mmu_private = inode->i_size;
  	}
++	MSDOS_I(inode)->eof_zeroed = inode->i_size;
+ 	if (de->attr & ATTR_SYS) {
+ 		if (sbi->options.sys_immutable)
+ 			inode->i_flags |= S_IMMUTABLE;
+@@ -793,6 +816,7 @@ static struct inode *fat_alloc_inode(struct super_block *sb)
+ 	init_rwsem(&ei->truncate_lock);
+ 	/* Zeroing to allow iput() even if partial initialized inode. */
+ 	ei->mmu_private = 0;
++	ei->eof_zeroed = 0;
+ 	ei->i_start = 0;
+ 	ei->i_logstart = 0;
+ 	ei->i_attrs = 0;
+@@ -1375,6 +1399,7 @@ static int fat_read_root(struct inode *inode)
+ 			   & ~((loff_t)sbi->cluster_size - 1)) >> 9;
+ 	MSDOS_I(inode)->i_logstart = 0;
+ 	MSDOS_I(inode)->mmu_private = inode->i_size;
++	MSDOS_I(inode)->eof_zeroed = inode->i_size;
  
-+	if ((drvdata->quirks & QUIRK_RFKILL_LED) &&
-+	    asus_has_report_id(hdev, FEATURE_RFKILL_LED_REPORT_ID)) {
-+		ret = asus_rfkill_led_init(hdev, drvdata);
-+		if (ret)
-+			hid_warn(hdev, "Failed to initialize rfkill led: %d\n",
-+				 ret);
-+	}
-+
- 	/* Laptops keyboard backlight is always at 0x5a */
- 	if (is_vendor && (drvdata->quirks & QUIRK_USE_KBD_BACKLIGHT) &&
- 	    (asus_has_report_id(hdev, FEATURE_KBD_REPORT_ID)) &&
-@@ -1722,10 +1799,13 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 		hid_warn(hdev, "Failed to initialize backlight.\n");
- 
- 	/*
--	 * For ROG and Zenbook Duo keyboards, skip rename for consistency and
--	 * ->input check as some devices do not have inputs.
-+	 * For ROG, Zenbook Duo keyboards, and standalone RFKILL devices, skip
-+	 * rename for consistency and ->input check as some devices do not have
-+	 * inputs.
- 	 */
--	if (drvdata->quirks & (QUIRK_ROG_NKEY_KEYBOARD | QUIRK_ZENBOOK_DUO_KEYBOARD))
-+	if (drvdata->quirks & (QUIRK_ROG_NKEY_KEYBOARD |
-+			       QUIRK_ZENBOOK_DUO_KEYBOARD |
-+			       QUIRK_RFKILL_LED))
- 		return 0;
- 
- 	/*
-@@ -1755,6 +1835,9 @@ err_stop_hw:
- 	if (drvdata->xgm_led)
- 		devm_led_classdev_unregister(&hdev->dev, &drvdata->xgm_led->cdev);
- 
-+	if (drvdata->rfkill_led)
-+		devm_led_classdev_unregister(&hdev->dev, &drvdata->rfkill_led->cdev);
-+
- 	asus_worker_stop(drvdata->worker);
- 	hid_hw_stop(hdev);
- 	return ret;
-@@ -1770,6 +1853,9 @@ static void asus_remove(struct hid_device *hdev)
- 	if (drvdata->xgm_led)
- 		devm_led_classdev_unregister(&hdev->dev, &drvdata->xgm_led->cdev);
- 
-+	if (drvdata->rfkill_led)
-+		devm_led_classdev_unregister(&hdev->dev, &drvdata->rfkill_led->cdev);
-+
- 	asus_worker_stop(drvdata->worker);
- 	hid_hw_stop(hdev);
- }
-@@ -1909,6 +1995,8 @@ static const struct hid_device_id asus_devices[] = {
- 	  I2C_KEYBOARD_QUIRKS | QUIRK_FILTER_CAMERA_COMPANION },
- 	{ HID_I2C_DEVICE(USB_VENDOR_ID_ASUSTEK,
- 		USB_DEVICE_ID_ASUSTEK_I2C_TOUCHPAD), I2C_TOUCHPAD_QUIRKS },
-+	{ HID_I2C_DEVICE(USB_VENDOR_ID_ASUSTEK,
-+		USB_DEVICE_ID_ASUSTEK_I2C_APMD), QUIRK_RFKILL_LED },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_ASUSTEK,
- 		USB_DEVICE_ID_ASUSTEK_ROG_KEYBOARD1), QUIRK_USE_KBD_BACKLIGHT },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_ASUSTEK,
-diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index f84166707..07180044f 100644
---- a/drivers/hid/hid-ids.h
-+++ b/drivers/hid/hid-ids.h
-@@ -227,6 +227,7 @@
- #define USB_DEVICE_ID_ASUSTEK_I2C_KEYBOARD	0x8585
- #define USB_DEVICE_ID_ASUSTEK_I2C_ZENBOOK_KEYBOARD	0x4b42
- #define USB_DEVICE_ID_ASUSTEK_I2C_TOUCHPAD	0x0101
-+#define USB_DEVICE_ID_ASUSTEK_I2C_APMD		0x0220
- #define USB_DEVICE_ID_ASUSTEK_ROG_KEYBOARD1 0x1854
- #define USB_DEVICE_ID_ASUSTEK_ROG_KEYBOARD2 0x1837
- #define USB_DEVICE_ID_ASUSTEK_ROG_KEYBOARD3 0x1822
--- 
-2.55.0
+ 	fat_save_attrs(inode, ATTR_DIR);
+ 	inode_set_mtime_to_ts(inode,
 
