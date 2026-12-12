@@ -1,79 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797043130;
-	b=KFnUGBQRSVG8yc8Su2B/3wjwCBykvQe580TkMXMoCVJsifmHUxRviAvFLvN8zWmbLDJV
-	 zSfgq7993vdHdR/TJc2eIImdmF+isvylmrzesmy6/Cbkw53znoshXGOd6SDxAUsTvq0PT
-	 9Jdd+LiE/zVF8JD2CL0gaEIbt7oSk1grVD2TxK1wS/OOkunqHvqjL8E9GrNlJmw4wwNUN
-	 Arc47Vqo2Lj+6e1q/nyRMi7OUPPOCPgQ9UQkP+2BHvP7z7FdKlihBgPcKxp27ONQRF/tQ
-	 NlcspRlHkbaMIFMXnvoSdAEBCGMhC6RGMO4lbJ76H/7ri7nC8seq0H3+A8/d+yCWaCA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797043130;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=70VZ0/5DHJHNLvUQ+WTeiSA5ePdPWNVYDdSumdqIHjM=;
-	b=JtMhEK3kwTa0QA34IqJ6RZXrm0gkW+MsqMzMdGdbrRwwt90ZC4FMSTaf9RQ9+j9oWqxs
-	 sCDq79oHb+Ej8qtAorgcLqVh1HCORYVYaLrmaOV96Yn6cPO98T07L+FGUx3gXGTlqGyiy
-	 jjePNBlBKEQ0c/U7Vpcy2DsdIpOSqdzgBKGX+PBL1Dv53D6YMm22VhF14nr0x0LhtyKNF
-	 DZoFAd0WKRllxVmS643wNUh1IEktWSrEFeDmayabvmz3ei4E20U0zU+FwsgC6jqOuPi/1
-	 CP+EOZ8xulScxW/4qvMQ6ZYLwh/iuy/WIg2HW0S5x08nkhDkdeCrDmBPvTpdHFAtptQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Df5pnRoU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D1A4606A31A;
-	Sat, 12 Dec 2026 02:38:49 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Df5pnRoU
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797043129;
-	b=DOBdosYPWGlsuzJxHR9G+brchr3Mt8qPiZT8SjVJ53st9Ie+kmCrBJGelxVfRM69Tf2V
-	 ljW0/DiYhZ82DA+vjzh2Asjhoaaa5wn1le2ynYD9ItxzYFmaJJkvpOCiCkS7mGXyuN7kt
-	 0rJHcikpPjfp78fTy2fUpN3s83yqhad00z2BL6tRY51c0eBIwIiHvU1KpNL9rj0mipfGT
-	 nkZByeBqkTdYCXsSIL2CxB/9+Ai3Ate5ENRlBjBL6S78m82ChHL4pdeqC4tLpVyZmFMlK
-	 v5IEmZ5opebxHOiTsSZD60lM5AaMckpFymsMhE8PIW8bozpezJd9sxjtMjrTI1omD+A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797043129;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797043252;
+	b=Q0ubOYbuZV3oth6e7wkMzPJymLYXJ/Cxb3GFEIFMUGiJ3YOaO6tboXDlVUuyeqGPKCtf
+	 bejrPBiA7tQdgi4JzaaVZJlQmD26IAlDvXXMY72Evlpg8av/wYWlbLmiut2kc3XmbzRYn
+	 fIlRE2lHRgXQtFFXvunBaojaWAkN53CXBA6qCE39LF+NLVpxW5ALlXbJWvEVPcFaXQTCJ
+	 NO0Lf0JSUpdOzW1sfwwBT1Uqf4PFioBpE5azou8/G1V4VUL+DA0qmIffqnAuSKP0FHVCA
+	 QGqO0L8ZQauKxHcG2tYYbxUzychNUNx7eIM9w7r5sgXLEPWEociZMn259hKgy//7TVw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797043252;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=70VZ0/5DHJHNLvUQ+WTeiSA5ePdPWNVYDdSumdqIHjM=;
-	b=sh3LdfIerCpfn31r+5JEF6ONyqDEwnoV2YGnzRlpy3SWgQuC3oan+sQr8bU0s0zbFs8/
-	 +Ip89PL//u9EOtl3HLa85WYVELfok399TrtrRSWkXuOlGLl9Qn4HDXj5/7zhr87qFKcMh
-	 IpbCmz5VC4wtNU8LQyAvTwRF3q5qxSzKr9NZvPSvh88f5al4vmXn0X5JvjVvsCByARKa+
-	 zMG7QZZmw/he4NfFZCCkqyBOUZh3Zi30dMT7mtGM5poauwm6Pfg+N1Oam3ZfdqUiLnrpI
-	 zag3B7yCwQa7CRnNvZUrFlMctQaMJVtOtueLCOy7ftYMkNaOV6rgJQ8U+TBPBF9ZHOA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 X-Developer-Signature:X-Developer-Key;
+	bh=Uk1d4Km/M8Za+zWibnU9RSv92CJQNUJb07dOq860v/Q=;
+	b=KXp4uRoMPDeUKfSiHfBH052R3MxoNQtwfuYR/sxhS9eU6y2MywhehSyPhHhc0KbWxtSl
+	 PE6mPseCGP/v/X5XdO4J5FD2YHU6S/DNtDtEkVKzkPtoWW/veuHAMfjzyj5hEDadQMCCe
+	 0Li0VHtWUtz/14kmcg3FqvEVgimMFYZpWryypA6+utqNOF06HRJbhTioNwGnm29YUn3qb
+	 ScpLxVfl/KQBndFDV0zveeE/430odcknzhy/pqH6XHWq4UQQQIjKJueZgRS9+MC06/6S2
+	 NpMBTPq5iNNW6MrSQnLg9RZrCTWx7BXKs2t41t5HPNzdJqrpVpWpMxaXVBtWYqIGDpA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eofMJFKJ;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 048871F00936;
-	Sat, 12 Dec 2026 02:38:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797043129;
-	bh=70VZ0/5DHJHNLvUQ+WTeiSA5ePdPWNVYDdSumdqIHjM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Df5pnRoUpKOCMUmSxnSq3KL34pxBfkOG8EdKYBMhOBjc9nD5EnamDnQ8L6URAGvdp
-	 xS1xqTqhQHl+aN+nv14enY/mLaqQkXVocF4m3k0Uh8wbdbeW3xdGImWKfhMTBx8dKJ
-	 wyA+jzofwY0mZMkjyiR/HDRSpScUB+sO7j5jh192hTlO8NjvwrD+xL1BNRCJBwnWlk
-	 K8TnZuEScFGUDV8LK4VOvyCrzjcKlKLQHQVKiSSg78F7EJdi+ClcZw6ZWrr/ufeGZS
-	 p6P99CtmWm7MhZkgB0Ddejx3GxJx9nvDIHmSjkGp6pnJMf442UScDCBdhsgNEIfDXc
-	 K15TWc1R5CXlA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5755952BE7;
-	Sat, 12 Dec 2026 02:38:48 +0000 (UTC)
-From: Shigeaki Asai via B4 Relay <devnull+y-asai.0816.docomonet.jp@kernel.org>
-Date: Sat, 12 Dec 2026 11:38:45 +0900
-Subject: [PATCH] media: venus: vdec: clear the last buffer flag on START
- after a seek
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41B02606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 02:40:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41B02606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eofMJFKJ
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f45de3b78eso5041325ad.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:40:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797043251; x=1797648051; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Uk1d4Km/M8Za+zWibnU9RSv92CJQNUJb07dOq860v/Q=;
+        b=eofMJFKJI41ChUVnJbNFf90cIet0bPpwfPS5a+vwlTMvRYaP7tYTaXjZJRdfNKDDe2
+         dWyMv6OoqTik2KG16wXr68ABhQh4jJdtIorI3oJGbAPicS0bVcKhWj8kvKyEsnjXogXd
+         FBNgeMZ50k4CTmvBq+d3iBrbyZmBYdhNnqOcXvYy5ukG+eExOE9J6/hbFH+Vybt/N0ts
+         kddgGZ6+OhaqCYUenk3o8y6PBoPPxuxFr7ryA76zkBexEs8awfpnyYTcsqRds7LKM3Wr
+         IeTClztUslpz5GJAEa+knOcWZwg66sb3x3y00EoI4jrJZ9lYKj1Q1T+71gcO1TrMUzsx
+         hFCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797043251; x=1797648051;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=Uk1d4Km/M8Za+zWibnU9RSv92CJQNUJb07dOq860v/Q=;
+        b=Tti6xPa4BfsQ3yACVDwG1DiiECA9ibJssAFC1GqZdJfBZ2reEcH8Xcq2fsWXXwHake
+         /A+iuQyxepBgWO0FUbHVUdIYBAE86TuvAvpiXDlJaCPMlDDqViAast5FC/oQEQaq0PpO
+         ktdvZPwV8/XUWY9zuEUAEhzk7tdaTvqfJ/GXPwk03KgOYN3eme06t9e33L2ZN7UZUIQh
+         9FnYtjvPGea7jZDv9xBEe7/FIhiYSlfSdTdGoqvEiOzsOvt2lSHA9vKx30J9NNZHpSm9
+         DqAuDuh92y9AfhVBKbzYPwInrhPQs8f5z8NZpqGsMDxiYKVvRvLGHXIpXxuC0amb8EtN
+         5GMQ==
+X-Forwarded-Encrypted: i=1; AL+hErFLKXOpaj/0MYpbMAM2k9zJg85df7IvOhH2fap6+Z+ioLwuSWAZWH4ddDBgzcRn53dL1vdVDugiB40Zpjc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGKHiRCEDgAoZxqB1mkSloXidotM/b4r9qPrs8YNyv3kysnugvx
+	CleQiJzAcnjmv9YdNIYwaEsyEeSrrTFArIfkndALKWNGn6G+VozrSgpT
+X-Gm-Gg: AZFdTZcdOyyJkLLH9pLwRI2ikxPN7SlQt2NoY2nspqbd9JRXGJZEQP/w3wKNbz8hCFR
+	cwTI2X+47lvY3QEQPVnCtNoEKiPo1umRjmJJLJgOzEUI0cz4ILvmG6s64/hqYPYvMwMTkKLH5eW
+	Pplpdbdjk5nF2hNKFXbvLoHvzcs73bgWKr16G4VpOmROibSao+QU+TwmsxqL8ldZLEec5Ff8mMs
+	IMqL4tSC+Y0hBKNj3nSv36rsTMywKBkTQqCAmWVpstO7d9oasIDfOiOlv6VZFFtNyyD8sIXIr6m
+	050r7WbA8Avn0MZ6qg8V/HZq5w7NPyi5Bi+os+SgFlXBAwI205EBKYg77PBuA5/zCO6kFS4QQ0h
+	pZsolJTxVmL/WhGgOksD08O/P9rFATahb1QtsOZPof+BE3FCC/KL8KEVfBlglDVjoSVgUYggdXj
+	Ywifmo07/jJB+txrGBGEZIetdAaoXU87tmZ696thjxAltzrWe33GhqI85nCU7zyxGQyMkDIqsFb
+	YlHN/OKU9+wFer6+mRfhmN1okrPFjyyCuJ5BH9NT+NMulluYc191X2wEVuwykQTyus3/IZAmAi8
+	ZkC8wUCmOEHyDv14DtoVEWD9UBr49/W6yPSO
+X-Received: by 2002:a17:903:234e:b0:2ef:da10:beaa with SMTP id d9443c01a7336-2f49a7d9e2emr18876995ad.1.1797043250871;
+        Fri, 11 Dec 2026 18:40:50 -0800 (PST)
+Received: from [192.168.20.112] ([2400:4050:d860:9700:75bf:9e2e:8ac9:3001])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9ae52asm29953675ad.66.2026.12.11.18.40.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 18:40:50 -0800 (PST)
+From: Masaharu Noguchi <nogunix@gmail.com>
+Date: Sat, 12 Dec 2026 11:40:46 +0900
+Subject: [PATCH v2] mm/zswap: make zswap_pools xarray lock IRQ-safe
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,118 +92,137 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-venus-start-after-seek-v1-1-c41166fb89a5@docomonet.jp>
-X-B4-Tracking: v=1; b=H4sIALSzHGsC/yXMQQrCQAxG4auUrA04kanoVcTF2P7VKIySTEuh9
- O6Odvkt3lvIYQqnc7OQYVLXd64Iu4a6R8p3sPbVJHtpgwThCXl09pKscBoKjB14cYzhGPt4Okg
- rVOOPYdD5P75cN/t4e6Irvxut6xc+YVfMegAAAA==
-X-Change-ID: 20261212-venus-start-after-seek-55175d593262
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
- Bryan O'Donoghue <bod@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Stanimir Varbanov <stanimir.k.varbanov@gmail.com>, 
- Hans Verkuil <hverkuil@kernel.org>, 
- =?utf-8?q?Micha=C5=82_Krawczyk?= <mk@semihalf.com>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Shigeaki Asai <y-asai.0816@docomonet.jp>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797043127; l=3782;
- i=y-asai.0816@docomonet.jp; s=20261004; h=from:subject:message-id;
- bh=btHspP6bSdPrrcufqOnS+RRzVprmaGWinxWX8FA+k8k=;
- b=KpMCD1l6sq2JOd2UcKD3y9FxmHKQiaWTEDhNjA+0C68rnzpqBNod//wQmk1YbJ+y8Z2H5m4sG
- b5FKP6rdBfaA9STyzd29fMS2fFxamMh/Aa1kaBrpJ/lk704lSNXF3cF
-X-Developer-Key: i=y-asai.0816@docomonet.jp; a=ed25519;
- pk=jkd95ViSn8i/X3oPMHYG1A8mae8IOwOKGE64kzLqC5c=
-X-Endpoint-Received: by B4 Relay for y-asai.0816@docomonet.jp/20261004 with
- auth_id=1110
-X-Original-From: Shigeaki Asai <y-asai.0816@docomonet.jp>
-Reply-To: y-asai.0816@docomonet.jp
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261212-zswap-pools-xa-irq-v2-1-ce8a498b9797@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/33NTQ6CMBBA4as0s2aMHX4qXXkPw6LACJMAxdYgS
+ ri7kQO4fYvvbRA5CEewaoPAi0TxE1hFiYKmd1PHKC1YBXSmQpMm/MSXm3H2foi4OpTwwLK+sMm
+ aMi/ZQKJgDnyX9UBvVaKgl/j04X08Fv2rf7lFo8a00HVOmWlTQ9dudDKcGj9Cte/7Fy/PvWm0A
+ AAA
+X-Change-ID: 20261212-zswap-pools-xa-irq-9b8e74c959e7
+To: Johannes Weiner <hannes@cmpxchg.org>, Yosry Ahmed <yosry@kernel.org>, 
+ Nhat Pham <nphamcs@gmail.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Jianyue Wu <wujianyue000@gmail.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com, 
+ Masaharu Noguchi <nogunix@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797043249; l=4856;
+ i=nogunix@gmail.com; s=20261202; h=from:subject:message-id;
+ bh=fFLS8jVmsYb+bd8K3xJA5niHUm58NIv1HjHSMJ4cVzI=;
+ b=6QYAzCl7U81rsrKAZLC/dNccuyszS8YWbvZNavmFfYrdZzR20wOOrwCQRuMdIrOkO9sVdyMO8
+ 68EHwDZhItTBO52/X/zqLtv2yGvoKG43gdTtql4eTi0FEsE6mXPRiat
+X-Developer-Key: i=nogunix@gmail.com; a=ed25519;
+ pk=NgtNsZ+zeVmdqlocewi1nv2/pD3VYxk5S++pnPHKDf8=
 
-From: Shigeaki Asai <y-asai.0816@docomonet.jp>
+zswap_pools is currently initialized with XA_FLAGS_LOCK_BH and updated
+via xa_alloc_bh() and xa_erase_bh(), assuming __zswap_pool_empty() only
+runs in softirq or process context.
 
-If you perform a full drain (receiving the "LAST" buffer) via a STOP
-command, followed by a STREAMOFF/STREAMON cycle on the input (OUTPUT)
-side, and then issue a START command, the CAPTURE queue's DQBUF operation
-will continuously return -EPIPE, resulting in no video frames being
-output.
+However, when zswap_invalidate() is invoked from __remove_mapping() ->
+__swap_cache_do_del_folio() -> __swap_cluster_free_entries() ->
+swap_range_free(), the caller holds swap_cluster_info::lock via
+swap_cluster_get_and_lock_irq() with hardirqs disabled.  If
+zswap_entry_free() drops the last reference to a decommissioned pool in
+this path, percpu_ref_put() invokes __zswap_pool_empty() synchronously
+with hardirqs disabled.  Calling xa_erase_bh() then invokes
+spin_unlock_bh() -> __local_bh_enable_ip(), triggering
+lockdep_assert_irqs_enabled() in kernel/softirq.c.
 
-When the "LAST" buffer is received, a last_buffer_dequeued flag is set.
-While it is the responsibility of the START command to clear this flag,
-the driver only accepts a START command when its state is STOPPED. Since
-the STREAMOFF/STREAMON sequence on the OUTPUT side causes the state to
-transition from STOPPED to SEEK and then to DECODING, the START command
-is ignored, leaving the flag set.
+Convert zswap_pools to XA_FLAGS_LOCK_IRQ, use xa_alloc_irq() in
+zswap_pool_create(), and use xa_lock_irqsave() / __xa_erase() /
+xa_unlock_irqrestore() in __zswap_pool_empty() so erasing preserves the
+caller's IRQ state.
 
-Ensure that the flag is cleared by the START command, provided the system
-is not currently in the middle of a drain (DRAIN state). The state
-transition logic remains unchanged - it only occurs when the system is in
-the STOPPED state.
-
-Affected software is Kodi (which performs a full drain upon seeking,
-restarts only the OUTPUT side, and then resumes via a START command).
-This issue is not expected to occur with standalone FFmpeg or mpv, as
-they do not perform a full drain; GStreamer should follow a different
-path, as it stops both queues.
-
-Tested on a Radxa Dragon Q6A (QCS6490) with Kodi on a 7.4-rc6 kernel
-with David Heidelberg's following two commits (LibreELEC), playing H.264
-and HEVC Main10 content, including seeking and playback to the end.
-  commit 0cafce97b45d ("media: venus: vdec: signal EOS with a real buffer")
-  commit 0fe422727266 ("media: venus: vdec: Start capture after a seek that streams CAPTURE first")
-
-The problem was investigated and this patch was prepared with the help
-of Claude (AI).
-
-Fixes: 50248ad9f190 ("media: venus: dec: Fix handling of the start cmd")
-Signed-off-by: Shigeaki Asai <y-asai.0816@docomonet.jp>
+Reported-by: syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=8c0d16449ca24f4c9d82
+Fixes: 6ff57b96ab6b ("mm/zswap: replace the zswap_pools list with an allocating xarray")
+Signed-off-by: Masaharu Noguchi <nogunix@gmail.com>
 ---
-This fix addresses a different issue than the two patches from David
-Heidelberg (0cafce97b45d and 0fe422727266) that were merged into
-media/next.
-While it involves the same function as 0cafce97b45d
-(vdec_decoder_cmd()), it modifies a different part of it; as for
-0fe422727266, it affects a completely different function.
-This fix applies cleanly on top of the media/next branch that
-already includes both of those patches.
+Note: An LLM (Gemini) was used to help analyze the report and draft the
+patch and commit message; all changes were reviewed, verified (W=1 build
+and ARCH=um lockdep test), and signed off by the submitter.
 ---
- drivers/media/platform/qcom/venus/vdec.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+Changes in v2:
+- Fix typo in Closes: URL (appspotmail.com -> appspot.com).
+- Link to v1: https://lore.kernel.org/r/20261212-zswap-pools-xa-irq-v1-1-361b5247d372@gmail.com
+---
+ mm/zswap.c | 26 +++++++++++++++-----------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/media/platform/qcom/venus/vdec.c b/drivers/media/platform/qcom/venus/vdec.c
-index 4b8bd5cda2db..b645e51de5a3 100644
---- a/drivers/media/platform/qcom/venus/vdec.c
-+++ b/drivers/media/platform/qcom/venus/vdec.c
-@@ -608,12 +608,20 @@ vdec_decoder_cmd(struct file *file, void *fh, struct v4l2_decoder_cmd *cmd)
- 			inst->drain_active = true;
- 		}
- 	} else if (cmd->cmd == V4L2_DEC_CMD_START &&
--		   inst->codec_state == VENUS_DEC_STATE_STOPPED) {
-+		   inst->codec_state != VENUS_DEC_STATE_DRAIN) {
-+		/*
-+		 * A completed drain leaves last_buffer_dequeued set on the
-+		 * CAPTURE queue. If OUTPUT was streamed off and on in the
-+		 * meantime (a seek), the state is no longer STOPPED, but the
-+		 * flag still has to be cleared, or every later DQBUF on
-+		 * CAPTURE fails with -EPIPE and no frame is ever returned.
-+		 */
- 		dst_vq = v4l2_m2m_get_vq(inst->fh.m2m_ctx,
- 					 V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
- 		vb2_clear_last_buffer_dequeued(dst_vq);
+diff --git a/mm/zswap.c b/mm/zswap.c
+index ae19e301fced..c36503ad8aa0 100644
+--- a/mm/zswap.c
++++ b/mm/zswap.c
+@@ -163,13 +163,14 @@ struct zswap_pool {
  
--		inst->codec_state = VENUS_DEC_STATE_DECODING;
-+		if (inst->codec_state == VENUS_DEC_STATE_STOPPED)
-+			inst->codec_state = VENUS_DEC_STATE_DECODING;
- 	}
+ /*
+  * Live pools keyed by id (1..ZSWAP_MAX_POOL_ID).  XA_FLAGS_ALLOC1 keeps id 0
+- * reserved so it is never handed to a live pool.  XA_FLAGS_LOCK_BH makes the
+- * xa_lock softirq-safe: it is taken from __zswap_pool_empty(), which runs from
+- * a percpu_ref release callback in softirq context.
++ * reserved so it is never handed to a live pool.  XA_FLAGS_LOCK_IRQ makes the
++ * xa_lock IRQ-safe: it is taken from __zswap_pool_empty(), which can run from
++ * percpu_ref_put() in hardirq-disabled context (e.g., zswap_invalidate() under
++ * swap_cluster_info::lock) as well as softirq context.
+  */
+ #define ZSWAP_FIRST_POOL_ID 1
+ #define ZSWAP_MAX_POOL_ID U8_MAX
+-static DEFINE_XARRAY_FLAGS(zswap_pools, XA_FLAGS_ALLOC1 | XA_FLAGS_LOCK_BH);
++static DEFINE_XARRAY_FLAGS(zswap_pools, XA_FLAGS_ALLOC1 | XA_FLAGS_LOCK_IRQ);
+ static struct zswap_pool __rcu *zswap_current_pool;
  
- unlock:
+ /* Global LRU lists shared by all zswap pools. */
+@@ -347,12 +348,12 @@ static struct zswap_pool *zswap_pool_create(char *compressor)
+ 
+ 	/*
+ 	 * Publish only after the pool is fully built, so lockless walkers
+-	 * never see a half-initialized pool.  The _bh variant pairs with the
+-	 * softirq-context xa_lock taken in __zswap_pool_empty().
++	 * never see a half-initialized pool.  The _irq variant pairs with the
++	 * IRQ-safe xa_lock taken in __zswap_pool_empty().
+ 	 */
+-	ret = xa_alloc_bh(&zswap_pools, &id, pool,
+-			  XA_LIMIT(ZSWAP_FIRST_POOL_ID, ZSWAP_MAX_POOL_ID),
+-			  GFP_KERNEL);
++	ret = xa_alloc_irq(&zswap_pools, &id, pool,
++			   XA_LIMIT(ZSWAP_FIRST_POOL_ID, ZSWAP_MAX_POOL_ID),
++			   GFP_KERNEL);
+ 	if (ret) {
+ 		if (ret == -EBUSY)
+ 			pr_err("cannot allocate pool id (max %d live pools)\n",
+@@ -436,12 +437,15 @@ static void __zswap_pool_release(struct work_struct *work)
+ static void __zswap_pool_empty(struct percpu_ref *ref)
+ {
+ 	struct zswap_pool *pool;
++	unsigned long flags;
+ 
+ 	pool = container_of(ref, typeof(*pool), ref);
+ 
+ 	WARN_ON(pool == rcu_access_pointer(zswap_current_pool));
+ 
+-	xa_erase_bh(&zswap_pools, pool->idx);
++	xa_lock_irqsave(&zswap_pools, flags);
++	__xa_erase(&zswap_pools, pool->idx);
++	xa_unlock_irqrestore(&zswap_pools, flags);
+ 
+ 	INIT_RCU_WORK(&pool->release_rwork, __zswap_pool_release);
+ 	queue_rcu_work(system_percpu_wq, &pool->release_rwork);
+@@ -499,7 +503,7 @@ static struct zswap_pool *zswap_pool_find_get(char *compressor)
+ 	unsigned long id;
+ 
+ 	/*
+-	 * __zswap_pool_empty() can erase from zswap_pools in softirq while we
++	 * __zswap_pool_empty() can erase from zswap_pools concurrently while we
+ 	 * walk.  rcu_read_lock() keeps the walk consistent and each pool alive
+ 	 * across tryget().  xa_for_each()'s own RCU does not span the loop body.
+ 	 */
 
 ---
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
-change-id: 20261212-venus-start-after-seek-55175d593262
+base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+change-id: 20261212-zswap-pools-xa-irq-9b8e74c959e7
 
 Best regards,
---  
-Shigeaki Asai <y-asai.0816@docomonet.jp>
-
+-- 
+Masaharu Noguchi <nogunix@gmail.com>
 
