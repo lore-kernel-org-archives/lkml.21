@@ -1,121 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797112716;
-	b=QO4B9Ya4PMCRS6aZDZgszjQC+poo/ZEiANc+vNCQu8aPfYFVSLG0nt4We2+95Z8Rjzc/
-	 UTclysvacpwqaXsEUbRPw8qpEZKpw3w3jkHNCNK233Epuz/LizzxO7wK2X2HME3kkDeKc
-	 ez+hC4PDe9z+7d7QpPhvrbbkPIeTNpC5pFlBdxL+ezKjw3meBnsMwnVBsRNoR5igRMuYJ
-	 ZfzaMKRT8+pA1PbLWimVLo+W7t42uZ/W5jD/0Ndyn8zuxKsupwFL9J1sRl9xBFpHXtMeE
-	 fNp+ebpXEF76zyy+M1IJVCyEc4natCX78B+i99V01209nWtWb2rgGI1hs4gxX3L1qXw==
+	t=1797112955;
+	b=AI8EnNzLPdti6QYZE95ZB1wF7/jOiiRok7M3lMy/8olWEUGKTYkQ/C8PgTGLLfuj+1PT
+	 kA/NmmyP3qM9WYpXlsNqq4j7qQzsTnT7vqMAbvsiXdZdQfPUdc5l/SdFfa9fAJpunWtXL
+	 26S4F/d1ZmD5ojVhjuiKJe8znXgn7Btt0Y14e53r6Ujk3MwqZWmnnSYGPAlr0sA9qR1H2
+	 FfD4xvTct5ouvGS+NwqqZqkK7q+GN4/IX4Chpmn0So1YKQz+hA86+EGKXjZunoaIP2pw9
+	 cX1BF/HdqFaQb6LJnvivOrk6Ag6/e1rIpEEZsj9/awwDvLeHoNlESjaYwMpH0ALFupw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797112716;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=/vkqK/Tz6AcOXojfyXQKnKzLac14AX4obzRuqKdZf+Q=;
-	b=GMMWZaBpyPlliG9WCl+Ko9TsDnQ5409/Fo41CxAydbOB7mI/1OXnCwKAvtxzxLuc6h2M
-	 LrJJsnJt8/5riYMCIP+pGXRDsHSb2J0IXRv+iQLaG7sTmf/h7c4cmDVPGQYNzOoPd/0Vv
-	 551wjv7PVpCOlp6euq9XEgAs3fovqv0Lpi9EpEzUBzUnLEVVC3tVq3QhXsZWRwgztSpmU
-	 ZDUlqtR1dcfo5dn+Y7KN8Y1JpPgaC1x9NnURw0JFASFNdRpVqoCn08mMsRg7nURt+Glsk
-	 vhnu61MJuYp12iz57+m1XpfRHg6T4PMvzTTQWhHuohusHKJ6zu8iDf24mCj7HLTe06g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797112955;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=gsR4eixYCSjHoOyzg20/td8yvmLuzbbLNAWE0Fjy8I0=;
+	b=E7gWv8BLZuZFZ9DJyaVOiomgZdlzNJCS3Cn0Q3DI/Chd7ZGF4NWo4NjV061pxGfvbTSN
+	 vw2hBkAaA/gx16Ikdoyhf0ha/6dlI0rqEI2ohv7zirvU4/kgaCF2jXkow77rSNHNhZneV
+	 4Xk8MeIHKZSaZn0xvccRMJs5ZjNlfwT4FlnXtLUYC5uKw1kXtvN19TSa7gy2qU6XiQxPc
+	 X5DscpzRMtmzSiEif9V10mnsHwrNJFzRYpbXqqsC/2yIP7UsmN2Q2mURsyGIXGHm/Yrtt
+	 RljqU1e+F7kpGMWbYH2GjeXBgBm0mY2HhSz2RzvGWIhcTu8cCdFjQMWmDV4qRMHxocA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LVYpS+jq;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SJ21bH5j;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yHSn6nwZ;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 120B5606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 21:58:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 120B5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20485606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 22:02:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20485606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LVYpS+jq;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SJ21bH5j
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCIaUiP4138317
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 21:58:35 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	/vkqK/Tz6AcOXojfyXQKnKzLac14AX4obzRuqKdZf+Q=; b=LVYpS+jqvttT+EZR
-	VjqmvRCLIsX8dwSGVZkWrMJVW0idHuPZ5fhJ//om+0+8OYJizjlR0xSI2h5QCnGH
-	yuYrB3l2febzD+iYBwhne9vLJAtvMdzJ37M18fZvxcdeLd87mWWWRhdpcyPl1bsN
-	50zHp58origVQFnBV+JG4JhGpcTLr9uiLa90Dy120uYAqxN+fEcd8Iq3Btt/1ZoP
-	0XDRmYU6cJU4Cq5g6X237SsywYAxY58H5r9FKHMaPaIwriLBVmvDzbY46CvfrTSB
-	x2GuY4sALrqi0dJxYX8XIXBJiLaXwKXMOTg9U5Ftwu2CpnzMfkvZGM3orTgqjeFP
-	ONI7zQ==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyj31gsx-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 21:58:35 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55f25154c37so233891cf.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 13:58:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yHSn6nwZ
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so1050013f8f.0
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 14:02:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797112714; x=1797717514; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/vkqK/Tz6AcOXojfyXQKnKzLac14AX4obzRuqKdZf+Q=;
-        b=SJ21bH5jpGDZn8kBkJcpdFPtLebgHSQM4DgLPTtKyBIBH/Up+s0id8QcJmNypT7Ec0
-         JpdaWCmtwXv7QAfTnxbGfY5Sp6lbxHnbblC/cXL9svBbOHF4m9iDfBzGAioWpJE4IhIn
-         T6idKICW2/w9tfR8NJm7kYhemncQjFvN2VaAuGRH1nm+K8vLq/+rSVVCopfaO4w9XQFB
-         and5s/WU3ueuLnn/A2BlxhGIKX00H4CWlC+Z2AqXuyUaToy8JAwdYe3oDA1TiE9k8+Qs
-         dzYGvhric+9HKehuEpRy8+LC/DieC21YIRuz/ahAdrkBsi3Qt2Gt95Grst1Lqnymcne6
-         rBUw==
+        d=gmail.com; s=20260707; t=1797112952; x=1797717752; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gsR4eixYCSjHoOyzg20/td8yvmLuzbbLNAWE0Fjy8I0=;
+        b=yHSn6nwZTH8rHT+HRn6W97HuooHme51krBOcb0dB9rkOn61QFmRULmrE7PgmdhYIlj
+         vIupU8SEH7r2c6RLdP39iEHei5ryoIe3sfwAtEkMHa5Jv/N+4z2+kcmQhfv35fwogoIn
+         ubVEnGYF2jrdP1uGGvz3BVcXfMomNsIxvMPkg/cryzYYiPdYkcfiYuxYDGIlGTeZwqVH
+         DGZ7p7gLFGTkU1HshZGq4GdEfxbDhti99VMOiP7yR2ruQGnpNPGUxiLsxiSpXWV+eUuS
+         T1T/9Sg3p6HRh7Px5sXn25BZ1JN10jQQ49xMefJJidLQtAfIvcffv64M0287ASrHtgJj
+         u/7Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797112714; x=1797717514;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=/vkqK/Tz6AcOXojfyXQKnKzLac14AX4obzRuqKdZf+Q=;
-        b=BVzKf+oizn32bey1qoX9n3oXZD98vwHbs1J0az+va1JHix9cgN6GrzWXIGG3s9Im9A
-         LQjzDogPWimskzpdG1c5OTCJ2Usnz4MyBYF2caxkcs8oTwCOTndPodvvAwxdYn8nIPmo
-         GhrnL9RwYkhSpdr8L2GxGf6sIthy7tZARFRrYKCa3G94V76Y9f0CVT1vRUBsvsBw0vJG
-         Fr0v0HQ9SNAdi9iuwzKueX3sQ0mM4PeJaYCpJs+ehdusrU0YIFntmPh4MRhe6a14JY4p
-         VaQdr5xNwvdEuyfnGmGvU8CL97ymU7dH1s9mMHaSjq7OoL+9wxw3VG4owg9LPZ4xi8ot
-         iVcQ==
-X-Forwarded-Encrypted: i=1; AL+hErFevykj+mAL6850f+iR9KUf0DZjHFM2k1uU603EsPGB7qUcQ+Q1qV2KpsffMetTuWI1SR7oZ2LFZ+u4wSo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z97/c/ofR/RhmcFfShBo5+6wHrpG2QeSwE+eOPBmhkyw2rYf421
-	0p8tRFwgueL3YQvVBk/GucZiwbzy3ouhEgyVAs9G6w5R/tqbheVUab3eU9860OLcjaGm95oLyQe
-	GNUQXGiJIBqecPupbLVuEiOTp1yNGPY8cr13j8vCM4/6rH2j3ofCLm+u43RxnkKij6AY=
-X-Gm-Gg: AZFdTZfnmYjuH65EyKlG4gRHB6Rqxb2NNn2ID0BdkLHDioV1D3P2+RyhRuUX6BwIjBZ
-	DnkUJuSokSdYzHEoFs+/0TczjcFeVWSa0IG4ul4p0bILARS7dNc2++yXTOedcYa/2zkwTYJoXbD
-	DzWICeZIlHOOaPCaOefegF+lhtaXFlpdVIj1ANGZY1PX7S/V8uqEOwHzfuUamkWcaPXnOkjgsAb
-	6HX3P/ceCD3jIxRGxOHOQGdWguSKQVO5j+IlMayyE4QipHGd7t8Mj3Zcr8jGrT/ZgjVv0GlzVh9
-	gj40r3KpfHUX0aXtPnrfdHOCtqrhVOfIzTx8J3tDTSBYkY8PEzmHOJAxVHM3ykWe8G6U00iDkog
-	wkfRf6vln93lJJnFGZYTF5O8Ptu0Y23KsI4k8MbL+6IUIKUKvyQiGFRa0dQ2/exO/k23jTr3CF5
-	3KnSvqxc/liTx3Why+4bhdtfpA9+/YkCT408J6ax5A0VEpjQX3IIk9fSK/BpxSGg==
-X-Received: by 2002:ac8:5fc3:0:b0:536:8d0d:2d96 with SMTP id d75a77b69052e-55eab5822bemr36126941cf.13.1797112714134;
-        Sat, 12 Dec 2026 13:58:34 -0800 (PST)
-X-Received: by 2002:ac8:5fc3:0:b0:536:8d0d:2d96 with SMTP id d75a77b69052e-55eab5822bemr36126751cf.13.1797112713650;
-        Sat, 12 Dec 2026 13:58:33 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51afaa8d3sm335757e87.40.2026.12.12.13.58.30
+        d=1e100.net; s=20260707; t=1797112952; x=1797717752;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gsR4eixYCSjHoOyzg20/td8yvmLuzbbLNAWE0Fjy8I0=;
+        b=XwH+p71v059Nmc6od7mLVMLCBc9NilkHqKyehUPJXaG9vyMfSGZ6tBL25xk7Ax/9Ho
+         z/x1ROnhRwl4SoQAQHMsRPa5VjRS12jIFmRh0hI/L5YoxibjDKmQUjX7TyBqlC1VXoSs
+         CEFn+bER/MW31Acjst6NJPToPFxxU3DrC0ktfeniW92jkomXsIV6d0Hm4i6XjGLqbdJt
+         UhQAujrl6J4Oh96oW9RSoyzac0yknzucGfC3W0Xa982H146uliUh4Zi5S7Wxm8g0SMDv
+         7nQufL7oz/N52FC9FFZYcZAiCn4GvkzYOXzoUTRACnZbs3YR/+FqphJJ2dtk5qGkRdxe
+         5mgg==
+X-Forwarded-Encrypted: i=1; AL+hErGxL7+uxOEEcdqrKE9tcuFC0kUi6dSEErTOqTxFNFfAEVeTbwVKuktIxEII6tM4PjkxOoW0b9IhR5lb0Es=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmTDO8AfsXNQXs8fkOeWPakJYUXjj1afE5EqtpPZF+6OVqSWxL
+	nrYdHz8rYY0xE8Uo9X3Z23yNX4JuIVEmKdfDZZjhABrPzuEN/iETg3ov
+X-Gm-Gg: AZFdTZe2kJYj7LEgRJbRvYbF68ePsGuc5Fwy8ojwxtozTs9ykFZF6qIMSMR9UAoxJqe
+	OWMDkO9Mw77tMv4+dbiKm33NQrM7nIXms2WDyuHp2qE0Hcnem9ucXpyC3bg9OR47/SYHHabpyhu
+	nw1673uhyWQjg4KpbqbYhL1vdPx3uciDxnEqWAHI4ZVHw30ww0T2uM+bGVHCba6seviaBQ1NDRV
+	sO3Qz3pLmXTULxJdNIGqSdMOUBAF9lKsAqYM8C455DEq0+VqTsLUYHpsleYSZDVzjqsciemr0Z5
+	mh2PvDG94lYCOLqNZKNbZhrieG5J/yQcCwQBVTHNHUywqyHXBGPfOHyn4iq7s5kTCgg+mrkDUkE
+	ClkS3O/G/M8TW4Ldi/CwGzCdkocJ6nJ/oca9ORPbdU95iBvddfD/m5dl7YnAVt6tn6v03EakZgj
+	IYx1q/0N/4Nc8HyB+9cLJQf+8l5Jvg7gp1qf5Huxkh50QwB7SC1mOWw0jakRuB45tHWqlvM/zkw
+	gOaT4bds873fy/bmuc3H9xbvHf3X/11cNIOg6oL1Mwn+AO8uqlebbtUlR5CL0VULki4aL1FKi6K
+	dbod+a3JHxCv/UwwVAFtP0SeVxf3WV0HnEf3b98SYJnWpU9qKw==
+X-Received: by 2002:a05:6000:4b0d:b0:4af:e519:cce5 with SMTP id ffacd0b85a97d-4e4b198db79mr6706901f8f.3.1797112952204;
+        Sat, 12 Dec 2026 14:02:32 -0800 (PST)
+Received: from m2.. ([37.142.157.219])
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e64c6d92a3sm32466f8f.21.2026.12.12.14.02.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 13:58:32 -0800 (PST)
-Date: Sat, 12 Dec 2026 23:58:29 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: =?utf-8?B?UmFtw7NuIEplc8O6cw==?= Miranda <ramonjesusmiranda@gmail.com>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
-        linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] usb: typec: mux: ps883x: Clear the connection status
- after power-up
-Message-ID: <apgwxjb3l3wx6uxuk5srr3bvhtw4or5x6jjdxqz4neelf5yv27@p2gpmlbvat3q>
-References: <20261212091405.4182165-1-ramonjesusmiranda@gmail.com>
+        Sat, 12 Dec 2026 14:02:31 -0800 (PST)
+From: Michael Zaidman <michael.zaidman@gmail.com>
+To: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Raman Varabets <kernel-linux-20260610-80b7ab08@raman.v1.sg>,
+	Germain Hebert <germain.hebert@ca.abb.com>,
+	Christina Quast <contact@christina-quast.de>,
+	Rio Liu <rio@r26.me>,
+	Bruno Giacomazzi <brunoceg1@gmail.com>,
+	linux-input@vger.kernel.org,
+	linux-serial@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Michael Zaidman <michael.zaidman@gmail.com>,
+	Maarten Brock <Maarten.Brock@sttls.nl>
+Subject: [PATCH v5 00/16] HID: ft260: add UART and GPIO support, plus I2C fixes
+Date: Sun, 13 Dec 2026 00:02:06 +0200
+Message-ID: <20261212220222.26874-1-michael.zaidman@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,65 +109,147 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261212091405.4182165-1-ramonjesusmiranda@gmail.com>
-X-Proofpoint-GUID: W1CeLqXNfTnGpeFQnb0FlcmpJAwYFMck
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA4NyBTYWx0ZWRfXxiwa1FaruO8P
- FCQN0zAr5R7jKGM71dGzk9vpXnZzKa8fZpetke+VRujZlzEh1LVnTUM3S99HGE0oXL7MJhHtg0x
- mYAkI6GPwtVwj8Or7M52f+WB8UhoU+H9IfRfQc2VWICnpqnnFSVIxsOjErBiy8tzhLPWXYvxmKJ
- JpQH0KLdYnDZbn0+AG+GvTl8vW0M+qR1gqsS54ZJi7RABvvEnVsYEBTIJZUdQatsjERGdt5A5ma
- l3837fG3dVYZT4nhzFKSxjREfycRFfZvoO6ADhO1JCj538H581jmzwLgV7FQvX5KJnGHRNryvwF
- 21V+5NmgyOv3rK3493zaMUy7P9Cc3jxhWD949hFEPVMeTAoJNebAeIeBBC4DifBRFFgcAbecSge
- BglWIWQ8U6W3ryjqiq6u8UkDcesYpJX38wCrkblbLzzbk3nTGMSvXf+mteySE2G0O0XOVPfDC8j
- tJNehAlYa8Ub19BtORQ==
-X-Authority-Analysis: v=2.4 cv=M4HYuCws c=1 sm=1 tr=0 ts=6b1dc38b cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=xqWC_Br6kY4A:10 a=8nJEP1OIZ-IA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=NEAV23lmAAAA:8
- a=pGLkceISAAAA:8 a=DbrfgMBqibiiUJuDqIoA:9 a=3ZKOabzyN94A:10 a=wPNLvfGTeEIA:10
- a=a_PwQJl-kcHnX1M80qC6:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA4NyBTYWx0ZWRfXxk9GlNzvrUP/
- D5NHqGfZD45h9Dj6V8V/9lKqGiwRX43buSPkarcoHlV8MI41FttqcbmLIk2x+liHKlYZXNpumIM
- N4m3DQ0Dt8a0Lx8oR1dF32noOY5oZmY=
-X-Proofpoint-ORIG-GUID: W1CeLqXNfTnGpeFQnb0FlcmpJAwYFMck
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 malwarescore=0 priorityscore=1501 phishscore=0
- adultscore=0 impostorscore=0 suspectscore=0 clxscore=1015 bulkscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612120087
 
-On Sat, Dec 12, 2026 at 09:14:05AM +0000, Ramón Jesús Miranda wrote:
-> From: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
-> 
-> Since the retimer is powered off while nothing is connected, it gets its
-> final configuration right after power-up. On a Surface Pro 11, a USB 3
-> device plugged in with the reversed orientation is then not detected at
-> all. The normal orientation works.
-> 
-> Write a disconnected state and wait 10 ms before the real configuration.
+Mainline supports only the FT260's I2C bridge. This series adds the
+UART/TTY interface and GPIO on top of it, and carries the I2C fixes
+made alongside them [1].
 
-PLease check that it doesn't break possible cases when the USB
-thumbdrive is plugged in (and used for booting) with the USB-C being
-loaded as a module.
+Patch 1 is Christina Quast's v4 serial driver, ported to the current
+I2C code. Patch 2 holds the fixes it needed on hardware and the fixes
+for the review findings in the patch 1 code. As agreed with Jiri, the
+series keeps the order in which the code was developed, and each patch
+keeps its own author. So the UART work is split: patches 7 and 8 add
+flow control and the modem pins after the GPIO and I2C patches.
 
-> 
-> sweatshopking reported the problem on the same machine and proposed a
-> similar fix.
-> 
-> Written with the help of an AI coding assistant (Claude).
-> 
-> Link: https://github.com/dwhinham/archiso-aarch64-sp11/issues/42
-> Fixes: b38fa168a848 ("usb: typec: mux: ps883x: Power the retimer off when not in use")
-> Signed-off-by: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
-> ---
-> 
+The v1, v2, v3 and v4 threads:
+https://lore.kernel.org/linux-input/20260822213941.98882-1-michael.zaidman@gmail.com/T/#t
+https://lore.kernel.org/linux-input/20261030223637.86907-1-michael.zaidman@gmail.com/T/#t
+https://lore.kernel.org/linux-input/20261114230800.1344401-1-michael.zaidman@gmail.com/T/#t
+https://lore.kernel.org/linux-input/20261117200423.19561-1-michael.zaidman@gmail.com/T/#t
 
+Changes in v5:
+
+After the review of Linus Walleij [3], v5 drops the four sysfs files
+of patch 3 that selected the pin functions: gpio2_func, gpioa_func,
+gpiog_func and uart_dcd_ri. The gpiochip enables GPIO2, GPIOA and
+GPIOG only when the chip reports them as GPIO at probe.
+
+All 6 issues that Sashiko reported on v4 are fixed. The v5 note of
+each patch lists its changes. In short:
+
+Patch 1:
+The two I2C log changes are left out of this patch. Jiri Slaby
+suggested a separate patch: patch 6 makes the pr_info() change, and
+the hid_err() stays.
+
+Patch 2:
+Fixes for the issues reported by Sashiko on this patch, all in code
+that comes from patch 1:
+- TTY_DRIVER_RESET_SAVED_TERMIOS set, so a replugged chip starts at
+  9600 8N1.
+- xmit_fifo_lock taken with spin_lock_irqsave() at all sites, and
+  write_room() and chars_in_buffer() read the FIFO under it.
+- ft260_uart_install() calls tty_port_install(), and the port is
+  added just before the tty is registered.
+
+Changes suggested by Jiri Slaby in his review of patch 1:
+- Sorted and direct includes.
+- port.xmit_fifo in place of an own kfifo.
+- An XArray in place of the sorted port list. When all tty indexes
+  are in use, the probe fails with -EBUSY in place of -ENOSPC.
+
+Patch 3:
+Fix for the issue reported by Sashiko:
+- No dev->gpio cache.
+
+ft260_gpio_set() uses BIT(offset), as Maarten Brock reported for
+ft260_gpio_output_cfg() in patch 8.
+
+Patch 6:
+Takes the pr_info() change from patch 1. The transport error keeps
+hid_err(), with the text "failed with %d". The subject names the
+transfer trace too.
+
+Patch 8:
+ft260_gpio_output_cfg() uses BIT(offset) (reported by Maarten Brock).
+TIOCMSET reads the FT260_GPIO report, because patch 3 has no
+dev->gpio cache (issue reported by Sashiko on patch 3).
+
+Patch 9:
+gpio2_func, gpioa_func, gpiog_func and uart_dcd_ri are not in its
+attribute groups, because patch 3 no longer adds them. The other
+changes are in the context lines.
+
+Patch 11:
+Fix for the issue reported by Sashiko:
+- The reset work waits for the running probes of the chip before it
+  unbinds the interfaces, and a probe that starts while a reset is
+  pending fails with -ENODEV.
+
+Patch 15:
+Takes chip->gpio_lock around the FT260_GPIO read and write (issue
+reported by Sashiko on patch 3).
+
+Patch 16:
+The spin_lock_irqsave() pairs and the tty_port_tty_get() and
+tty_kref_put() pairs use guards too (suggested by Jiri Slaby).
+
+Patches 4 and 13 change only in the context lines that patches 2 and
+3 changed. Patches 5, 7, 10, 12 and 14 are unchanged from v4.
+
+Testing:
+
+The kernel is built from hid/for-next 720806515cb6 with KASAN,
+PROVE_LOCKING and DEBUG_ATOMIC_SLEEP. The driver is built as a module
+from the last patch.
+
+The pytest suite [2] passed: 189 tests passed and 55 were skipped,
+with no KASAN or lockdep report. 26 of the skipped tests need fault
+injection; they passed with a test-only build of the driver that adds
+it.
+
+For the TN_189 workaround, a HW setup that resets the FT260 chip by
+its RESETN pin ran 14,601 cycles. 180 of them hit the endpoint STALL.
+178 recovered with one USB reset, and 2 with two (details in patch
+11). The run used the driver before the four sysfs files were
+dropped; the drop does not touch the TN_189 code.
+
+Every patch builds with W=1 without warnings. checkpatch --strict
+reports no errors. It warns once, in patch 15, for a quoted kernel log
+line.
+
+[1] https://github.com/MichaelZaidman/hid-ft260
+[2] https://github.com/MichaelZaidman/hid-ft260/tree/main/tests
+[3] https://lore.kernel.org/all/CAD++jLm3C1VZU5OSQ8OV03B-L=f=MjMnH5Sr9DF00cZ-jXKuGQ@mail.gmail.com/
+
+Christina Quast (1):
+  HID: ft260: add serial driver
+
+Michael Zaidman (15):
+  HID: ft260: uart: fix serial driver
+  HID: ft260: add GPIO support
+  HID: ft260: i2c: reduce driver module loading time
+  HID: ft260: fix sysfs store failure notice for big numbers
+  HID: ft260: i2c: reduce bus errors and transfer traces print severity
+  HID: ft260: uart: enable flow control
+  HID: ft260: uart: add modem pins control via ioctl
+  HID: ft260: group sysfs attrs per HID interface
+  HID: ft260: i2c: fix large write transaction failure
+  HID: ft260: workaround for TN_189 errata endpoint STALL after
+    enumeration
+  HID: ft260: i2c: abort in-flight transfers with STOP before reset
+  HID: ft260: i2c: reject an I2C clock outside the supported range
+  HID: ft260: i2c: fix i2c_reset sysfs store return value
+  HID: ft260: i2c: recover a bus held by a slave
+  HID: ft260: use lock guards
+
+ drivers/hid/Kconfig     |   10 +-
+ drivers/hid/hid-ft260.c | 2621 ++++++++++++++++++++++++++++++++++-----
+ 2 files changed, 2332 insertions(+), 299 deletions(-)
+
+
+base-commit: 720806515cb6921ab05caaa6f470f7054b56385e
 -- 
-With best wishes
-Dmitry
+2.43.0
+
