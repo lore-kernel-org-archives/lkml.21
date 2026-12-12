@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.245.243.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797074463;
-	b=BmhN7G7zP3HN+rKpqR0v4mh4z8Zv7Pfl8uK237F4Z0JqIMoDexT690jCLkmzRP/xraEc
-	 IqGRNbkgjrKerU15itBJvAxQ/MpiLRZmfDCn8IgUa+AiK834DCl/dEgb54qQ/fotUu69b
-	 kcbKX1EtFx5ueyZY5doDCzHHObQnVlJtfXtNpmrKFIe+tD9LBC2HiTBN1L+JqzuVDAHGu
-	 jy2s8q1IaniUjDZhp+IcODWsmFmhSi9kwyYHL+CIyBYgsZhC7s6l0pbcQiVe5/lfw17iZ
-	 gXKZWKUOJ5tP/bFyd6nS5DJGQxLfXpY7dfgev5wh5vNmDAI5W9ETIAIwOGwbnEWLwPg==
+	t=1797074474;
+	b=LaVYp9czdKJrAPwIxuUZXCoaaIAaAcAvAJ78o2wxATcL8Zck3nKn7zhyMwVu8KtA1Lgf
+	 SRKrZGzvb5gRyiSxDLStEixO2t8D1LzfhcCDML3+PmgkMheLKUUoN3cBzxBP4eJMdkEQl
+	 BsnBYxnqBVlA5Q4ZKCuzLN7+8OU1CxCkmArOrOzywNtUECKWHZtx4OnVK+L9RLK4HNwri
+	 i4RsK3sJougy0mL2gDb1edNNxSUWi1j7egSjO3oLEPlwnWHgcFLEO5Q6iAfuyqoIFpmmI
+	 mVfBL0MwjbuRAhbeTodHNKnqDUkot1GKnjN5HxbjmrocuqKwZkskqkaRWqxmlaVU7qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797074463;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=o09kp951dSge5sSv0dAxMsZqtfHlwmAY4UklaWLW7Vc=;
-	b=F2VaRHTuxeSLBYnVR9R+cRoZccmeM2jEoHOXLSRcPs1YBQlt47UbcXp694t4pME43EJd
-	 xAb2Zvuz82l9T+IJQO+YjGhmlfEo9EZ3DzVc7tlRJUg14KWhdYLiqNUVcPkfdOeL92Tx4
-	 DBh15WFtTEg/OWjjCz5pY8A7tHYsl8h2Ru0lKTiTAsGM6LDTj+czUvcVAK4QaEdeX51mE
-	 g/sMA4NHYPWHJWFFKrOqc/s5/73W4Q50KiMy+ICbDW72IT3Cn8fLGwSM0gfQSgbZkHCEZ
-	 vbSP6TMl3KJHsTchRv9AImJLYelZJRau6gjXoxpMlKy0VuV55PHtMzHdIdprmxxWJng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797074474;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=28nYJitVv3Rq7so2pll4Yq/UXML5OBZW1lYAar5ywGw=;
+	b=R2EKDRPL/j1eKGNHsJQb+rewiqeTuApJlZW6VvimFdF9N5vgH+MM+TCgy9cDlZIP/+v4
+	 GRuLkgXEq3JNtiE2BeaEEP8/NoW/8f6z83PUmGodsbxp9WuqxwmTbMASYJ+kiUZnCoINN
+	 /IfDl4u7bRhUc2VM/KrlVY7mXA/oyOYzuPtR+zA5NTRxvJ2SiGrdWT0ALLQXBZv73nM2l
+	 zwlNX60CAAqUrHX7c0rNIH0H/9G8SDRsCheVbcSfPZif2O283pPw32YK0WcYv7dhCt7A+
+	 Vjq/+q1/90ed/MyreLtD4NYdPsO0UO8jXIfLU5rb8rNJ4cC1DDNGZz274+b1RyF7dSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=D62zTRpA;
-	arc=none smtp.remote-ip=44.245.243.92
-Received: from pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.245.243.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hDHuN6O3;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36F6A606A32F;
-	Sat, 12 Dec 2026 11:21:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36F6A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26304606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 11:21:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26304606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=D62zTRpA
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hDHuN6O3
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so2398834c88.1
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 03:21:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797074463; x=1828610463;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=o09kp951dSge5sSv0dAxMsZqtfHlwmAY4UklaWLW7Vc=;
-  b=D62zTRpAADSd55VxtarA9ZMHSolqviEBLmN7dGy+vzTKyfNmLAnaz3BT
-   ZyS6AIP1iTDLW+gD4ElATRG4Enu0LBNJCPWFDtYaqBwNYJmpyCRnboIWj
-   spiJRqunTuYGWXynx2gwP70jquuUOSvTQwcFapnHVsF7mm9xzwuEJ73UF
-   t1j4BwOUkRnpceWOTrwJqRopfYNrRsDw4azVb33xTnA2eSi1FdjVs9wl1
-   gmRbX9TX5gnY/MU17UBYR6WQUmAdPviw4/6NN8SzEoJTnkWIHhu/Gnk2O
-   h/9wOVRqPRBbPWHZ2wkzOiE1A64+rXNy0UMi+xfj6WVmo7PlJd3OOfsgR
-   A==;
-X-CSE-ConnectionGUID: HObwWNcOQZi0evNpwQZEOQ==
-X-CSE-MsgGUID: 8wnHg2XoSte0OfyCwZc6nw==
-X-IronPort-AV: E=Sophos;i="6.29,96,1794873600"; 
-   d="scan'208";a="36262610"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 11:21:01 +0000
-Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:4531]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.0.229:2525] with esmtp (Farcaster)
- id e3a10a8c-31cb-4a33-a6c4-e21f7a6635d6; Sat, 12 Dec 2026 11:21:00 +0000 (UTC)
-X-Farcaster-Flow-ID: e3a10a8c-31cb-4a33-a6c4-e21f7a6635d6
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 12 Dec 2026 11:21:01 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 12 Dec 2026 11:20:56 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	<linux-kernel@vger.kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
-	<robin.murphy@arm.com>, Andrew Morton <akpm@linux-foundation.org>, "David
- Hildenbrand" <david@kernel.org>, Mike Rapoport <rppt@kernel.org>, "Jonathan
- Corbet" <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, "Randy
- Dunlap" <rdunlap@infradead.org>, <diapop@amazon.com>, <mancio@amazon.com>,
-	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
-	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
-	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
-Subject: [PATCH v3 11/23] nitro_enclaves: Let the region tracking arrays fall back to vmalloc
-Date: Sat, 12 Dec 2026 11:14:01 +0000
-Message-ID: <86b14972b8a0b70a47d3c899d9d01aa41a4ecd8f.1797067714.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1797062400.git.graf@amazon.com>
-References: <cover.1797062400.git.graf@amazon.com>
+        d=gmail.com; s=20260707; t=1797074473; x=1797679273; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=28nYJitVv3Rq7so2pll4Yq/UXML5OBZW1lYAar5ywGw=;
+        b=hDHuN6O33eZWnRHBdsfzihwNwJAma2Ye8aowAM+rpre9TghGKmR6MT1eGUE7JFcJBW
+         uTXioCKFezlwXXzsuTs8bcCXFNe6VG9T6jmGj6wWztHeDA32KQexEbXyGZfB+RtpC/NS
+         im3rQvtRXL6RDHXrsaFsOtndX6N9Hbi8K6EQ+0BvUloNJeGvddjNzR2d0xF9qROzV7fA
+         X64G3DohKeIQ04VnirWVUfztvbYCfuBSC0cgNlIZZI40kLkDrGy0kxYJkyqZsFP8NiK9
+         FIwi5VDPiNclpuVLzKldIJjtAPfKNr7ZwhJ4r3c9TC18w50NF0YYWDYmPMEFC3kkWkj+
+         1OJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797074473; x=1797679273;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=28nYJitVv3Rq7so2pll4Yq/UXML5OBZW1lYAar5ywGw=;
+        b=FQudf4DrAybt6pJn9lULw84RhTV23rMK4mxJRBnaCTReKNeDITtS1rSA/Xls0BInf/
+         HyC3pdmEnb3fiz5V2Aq8jOdmESzak2mYtm0q6nu+sVg2k2uXD2J86maBuIC6MbyiHm/C
+         nKsB7UG3LLGyMvI+/8KOQ25C8MvuMndEAG+UnwDmO3CD0xVkPQrRy4XnNCKBbTQ5MUZt
+         ql6WEJLec1Cg13WbWDTTqFVX/OxX/iiiy3FnGDnQo1j9aKVPBPaCIglxWfow9NA1LjCp
+         62PEDVeFKpyXTFumc4U+Sa1BS44wYfkscTwyyH5k2CIPje1u1us9nP9aPa9SF0kLD4r9
+         CJ+Q==
+X-Forwarded-Encrypted: i=1; AL+hErHtlViQpH21hVFWPAOQCCbYQ02uEwoMBN1kNtJ8jy5FvWH/+IEMU0mxDqckzRdplOPFMSRBp7EX6VrKx5A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE9o64WrSOs/sCr5NYmZOxaZ90qAW20y2/M6BjQcC6WxaRFSWBn
+	xdrESCYdKcc56F8xaOfyGwKa0FeAErvypzI+XUba/h2ticEB+CXatf7hqCFunMOM
+X-Gm-Gg: AZFdTZeNuYN0pyjXpdvprvfC9dabVnBxMhMMual5P3b37pUmlNz0ZmPocWA1KnrpDoQ
+	8nvfem5caKVBcyfnv49uUCbZXroXSXLirBGKLjW5fTeFPmqHG4q9pIQn5Mc49KLS9nbocWpiIuQ
+	4vCwCPTO7a9gTXKKcPfWnXHMMd9SuJsKgg8JmlzTCQVob6wIuF/J47hsbbIb9dRJE/sUCceMK2h
+	oQHjJgBElSIlPccgA5QZUcnrgaRLnc9PoywTarv9TTS8QWbWPobnhydhxuaEdlee/yceQw5XjNo
+	v66gGRlXswOszARkZhQyz+Ywy6TZdizs2x8sPiQ1KANSjbrECABNFkRvN8JlKsz5H7/dAEl3KUK
+	zwFc7Z7CJZj1WUJMVt+IYxNLJKCSB2nl1MDnXNBnWQ4yIE6KoAGSxQ+8nqvQZPxRU3UCaEthaqi
+	3Nz55FHCgj/p6nPbJzOx7VnBeGb4BuIX31HWcRXXLzbzfRpb9+ioL/w3bw8UgodLigsJd8zT6co
+	VhoPOEVyrcwbXGripladYf5LcTcBzKv5nRotZoJ+BJVk2JfOKgJAzue0JIcfKc2KftuM7d7fmB9
+	Qi5PNRMplVn80T7JW2gZwUH7/T3L7Fm5VACn62WlAsroAGYqSxUTwE619KaHc7o/KwMrskYB5Sf
+	XAlRz/w==
+X-Received: by 2002:a05:7300:b599:b0:387:52b8:e54f with SMTP id 5a478bee46e88-389fc92dd87mr625217eec.10.1797074473027;
+        Sat, 12 Dec 2026 03:21:13 -0800 (PST)
+Received: from [192.168.0.108] ([179.218.228.110])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f6a2sm6098077eec.9.2026.12.12.03.21.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 03:21:12 -0800 (PST)
+From: Fabricio Akio <fabricioakio@gmail.com>
+Subject: [PATCH v4 0/2] usb: gadget: u_serial: Fix the console request's
+ lifetime
+Date: Sat, 12 Dec 2026 08:21:04 -0300
+Message-Id: <20261212-u-serial-console-dequeue-v4-0-c338d10433ad@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,145 +94,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43NQQ6CMBQE0KuYrv2m/bSluPIexgWUj9YgVQpEQ
+ 7i7FBNjXBiXk8y8GVmg1lFg29XIWhpccL6Zg1yvmD3lzZHAlXNmyFHzDA30EBd5DdY3wdcEJd1
+ 66gmqLM14bsikVrN5fm2pcveF3h9eOfTFmWwXvdg4udD59rF8DyL2/rgZBAgopCy1UUbpBHfHS
+ +7qjfUXFm8GfENCIP6AEDgY5FWilMGU9DeUfELqB5TMUCHTSpPkorTiE5qm6QmiBWJTZAEAAA=
+ =
+X-Change-ID: 20260928-u-serial-console-dequeue-f9790a8e87c6
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Neill Kapron <nkapron@google.com>
+Cc: Krystian Kaniewski <krystianmkaniewski@gmail.com>, 
+ Brian Ellis <brianellis@gotenna.com>, Ai Chao <aichao@kylinos.cn>, 
+ Mehmet Fide <mehmet.fide@screeningeagle.com>, 
+ =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
+ Prashanth K <prashanth.k@oss.qualcomm.com>, linux-usb@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Fabricio Akio <fabricioakio@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797074469; l=4432;
+ i=fabricioakio@gmail.com; s=20260928; h=from:subject:message-id;
+ bh=8t4mEoJFSgWuQlHas2EEEggPxAdNbR9yoSZe1uEdxqo=;
+ b=hzrPiPjYM3wftdxPpPkJqsYnXC5YESKbvBiyx9tmPCeXrmeY5W7rjKJ18dBfyWSGnnXYSL9zo
+ EWtIk4CP86yA2bBk5PRtooyQEMkNJOnyaZ2P29NsJ4kgxrd5cn7FX/o
+X-Developer-Key: i=fabricioakio@gmail.com; a=ed25519;
+ pk=TlMUT8bPI/ZQzp2q24BIQTb2qSx/jdUTBlGEXIRCm54=
 
-NE_SET_USER_MEMORY_REGION allocates two tracking arrays that grow with
-the region, and for a large region kzalloc_objs() fails with a WARN.
-Neither needs physically contiguous memory, so allocate both with
-kvzalloc_objs(), with __GFP_NOWARN since a region can push even
-kvmalloc() past its limit.
+The console does not follow the gadget API's rule that a queued
+request belongs to the controller until its completion runs: it reads
+req->length while the request is queued, frees the request right after
+an asynchronous usb_ep_dequeue(), and can free it while
+__gs_console_push() is still queueing it. Patch 2 frees the request
+only once it is back. This also removes the idle dequeue from
+gserial_disconnect() that produced "request ... was not queued" at each
+suspend, which v1 was about. Patch 2 relies on patch 1: the configfs
+console attribute sets and clears port->console outside port_lock,
+which connect and disconnect use to find the console.
 
-kzalloc_objs() also capped both arrays at KMALLOC_MAX_SIZE. Without that
-cap, the region size alone decides how much the kernel allocates before
-it pins the first page. So charge both arrays to the caller's memory
-cgroup, and size the array of physical regions by the number of regions
-the slot can still take. The check against that number moves into the
-loop that fills the array, so the array cannot overflow.
-
-Fixes: 7dc9d4309fdb ("nitro_enclaves: Add logic for setting an enclave memory region")
-Cc: stable@vger.kernel.org
-Signed-off-by: Alexander Graf <graf@amazon.com>
 ---
-v2 -> v3:
+Changes in v4:
+- Patch 2, per Greg Kroah-Hartman's review: document struct gs_console
+  in kernel-doc, with what each lock protects; move busy to the end of
+  the structure, where it leaves no hole; take every lock of the console
+  code with guard() or scoped_guard().
+- Patch 1: unchanged.
+- Link to v3: https://patch.msgid.link/20261125-u-serial-console-dequeue-v3-0-b47f6e401dc1@gmail.com
 
-  - Charge both arrays to the caller's memory cgroup
-  - Size the region array by the regions the slot can still take
+Changes in v3:
+- Patch 2: queue the request under a new lock, cons->tx_lock, which the
+  disconnect also takes, so that a disconnect waits for a queue in
+  progress. In v2, a set_alt could disable and re-enable the endpoint
+  while gs_console_work() was queueing, and the orphaned request was
+  then queued on the new connection, out of reach of gs_console_exit(),
+  as Sashiko found [2]. A failed queue no longer finds the request
+  orphaned, so only the completion frees an orphaned request.
+  gserial_disconnect() disconnects the console after dropping
+  port_lock, since the controller may complete a tty write from inside
+  usb_ep_queue(), and gs_write_complete() takes port_lock.
+- Patch 1: unchanged.
+- Link to v2: https://patch.msgid.link/20261122-u-serial-console-dequeue-v2-0-820f355827e6@gmail.com
 
- drivers/virt/nitro_enclaves/ne_misc_dev.c | 47 ++++++++++++++---------
- 1 file changed, 29 insertions(+), 18 deletions(-)
+Changes in v2:
+- Rework, per Sashiko's review of v1 [1]: instead of skipping the
+  dequeue of an idle request, free the request only once it is back.
+  v1 kept the use-after-free, and could still dequeue a request after a
+  failed queue.
+- New patch 1, for a race the rework depends on.
+- Link to v1: https://patch.msgid.link/20260928-u-serial-console-dequeue-v1-1-b44d68585632@gmail.com
 
-diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index e170c0a523e6e..9582ebdd1e351 100644
---- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -978,6 +978,7 @@ static int ne_set_user_memory_region_ioctl(struct ne_enclave *ne_enclave,
- 	long gup_rc = 0;
- 	unsigned long i = 0;
- 	unsigned long max_nr_pages = 0;
-+	unsigned long max_nr_regions = 0;
- 	unsigned long memory_size = 0;
- 	struct ne_mem_region *ne_mem_region = NULL;
- 	struct pci_dev *pdev = ne_devs.ne_pci_dev->pdev;
-@@ -994,15 +995,25 @@ static int ne_set_user_memory_region_ioctl(struct ne_enclave *ne_enclave,
- 
- 	max_nr_pages = mem_region.memory_size / NE_MIN_MEM_REGION_SIZE;
- 
--	ne_mem_region->pages = kzalloc_objs(*ne_mem_region->pages, max_nr_pages);
-+	/*
-+	 * The slot takes at most max_mem_regions regions, so one entry more
-+	 * than it can still take is enough to see that the region does not fit.
-+	 */
-+	max_nr_regions = max_nr_pages;
-+	if (ne_enclave->max_mem_regions - ne_enclave->nr_mem_regions < max_nr_pages)
-+		max_nr_regions = ne_enclave->max_mem_regions - ne_enclave->nr_mem_regions + 1;
-+
-+	ne_mem_region->pages = kvzalloc_objs(*ne_mem_region->pages, max_nr_pages,
-+					     GFP_KERNEL_ACCOUNT | __GFP_NOWARN);
- 	if (!ne_mem_region->pages) {
- 		rc = -ENOMEM;
- 
- 		goto free_mem_region;
- 	}
- 
--	phys_contig_mem_regions.regions = kzalloc_objs(*phys_contig_mem_regions.regions,
--						       max_nr_pages);
-+	phys_contig_mem_regions.regions = kvzalloc_objs(*phys_contig_mem_regions.regions,
-+							max_nr_regions,
-+							GFP_KERNEL_ACCOUNT | __GFP_NOWARN);
- 	if (!phys_contig_mem_regions.regions) {
- 		rc = -ENOMEM;
- 
-@@ -1049,19 +1060,19 @@ static int ne_set_user_memory_region_ioctl(struct ne_enclave *ne_enclave,
- 		if (rc < 0)
- 			goto put_pages;
- 
--		memory_size += page_size(ne_mem_region->pages[i]);
--	} while (memory_size < mem_region.memory_size);
-+		if ((ne_enclave->nr_mem_regions + phys_contig_mem_regions.num) >
-+		    ne_enclave->max_mem_regions) {
-+			dev_err_ratelimited(ne_misc_dev.this_device,
-+					    "Reached max memory regions %lld\n",
-+					    ne_enclave->max_mem_regions);
- 
--	if ((ne_enclave->nr_mem_regions + phys_contig_mem_regions.num) >
--	    ne_enclave->max_mem_regions) {
--		dev_err_ratelimited(ne_misc_dev.this_device,
--				    "Reached max memory regions %lld\n",
--				    ne_enclave->max_mem_regions);
-+			rc = -NE_ERR_MEM_MAX_REGIONS;
- 
--		rc = -NE_ERR_MEM_MAX_REGIONS;
-+			goto put_pages;
-+		}
- 
--		goto put_pages;
--	}
-+		memory_size += page_size(ne_mem_region->pages[i]);
-+	} while (memory_size < mem_region.memory_size);
- 
- 	for (i = 0; i < phys_contig_mem_regions.num; i++) {
- 		u64 phys_region_addr = phys_contig_mem_regions.regions[i].start;
-@@ -1092,7 +1103,7 @@ static int ne_set_user_memory_region_ioctl(struct ne_enclave *ne_enclave,
- 			dev_err_ratelimited(ne_misc_dev.this_device,
- 					    "Error in slot add mem [rc=%d]\n", rc);
- 
--			kfree(phys_contig_mem_regions.regions);
-+			kvfree(phys_contig_mem_regions.regions);
- 
- 			/*
- 			 * Exit here without put pages as memory regions may
-@@ -1105,7 +1116,7 @@ static int ne_set_user_memory_region_ioctl(struct ne_enclave *ne_enclave,
- 		ne_enclave->nr_mem_regions++;
- 	}
- 
--	kfree(phys_contig_mem_regions.regions);
-+	kvfree(phys_contig_mem_regions.regions);
- 
- 	return 0;
- 
-@@ -1113,8 +1124,8 @@ static int ne_set_user_memory_region_ioctl(struct ne_enclave *ne_enclave,
- 	for (i = 0; i < ne_mem_region->nr_pages; i++)
- 		put_page(ne_mem_region->pages[i]);
- free_mem_region:
--	kfree(phys_contig_mem_regions.regions);
--	kfree(ne_mem_region->pages);
-+	kvfree(phys_contig_mem_regions.regions);
-+	kvfree(ne_mem_region->pages);
- 	kfree(ne_mem_region);
- 
- 	return rc;
-@@ -1504,7 +1515,7 @@ static void ne_enclave_remove_all_mem_region_entries(struct ne_enclave *ne_encla
- 		for (i = 0; i < ne_mem_region->nr_pages; i++)
- 			put_page(ne_mem_region->pages[i]);
- 
--		kfree(ne_mem_region->pages);
-+		kvfree(ne_mem_region->pages);
- 
- 		kfree(ne_mem_region);
- 	}
--- 
-2.47.1
+Tested on a Motorola Moto X4 (XT1900-6, SDM630, dwc3) with linux-next's
+u_serial.c plus this series, built in the sdm660-mainline 7.3.6 tree;
+linux-next itself was only build-tested. With KASAN and the console on
+ttyGS0, the control being the same file without the series:
+- A host bus reset during console output: a slab-use-after-free in
+  dwc3_gadget_giveback() at each of 3 resets without the series, none
+  in 20 with it.
+- The console turned off through configfs with its request queued and
+  the host not reading: the request is cancelled and freed by its
+  completion, with no KASAN report, over 5 rounds. Without the series,
+  KASAN caught dwc3 giving it back after it was freed, in each round.
+- The configfs write racing a host reset, with a delay added inside
+  gs_console_init() and gs_console_exit(): one connect per console,
+  and no request left on a released console. Without patch 1, a second
+  connect or a request on the released console in 10 of 10 rounds.
+- A host reset while gs_console_work() is queueing, with a delay
+  added before usb_ep_queue(): with v2, the orphaned request was queued
+  on the new connection in 5 of 5 rounds. With this series, in the 9
+  rounds of 10 where the reset landed in the delay, the disconnect
+  waited, the queue failed and the disconnect freed the idle request.
+Without KASAN, with console=null so that ttyGS0 is not a console: no
+"was not queued" over three suspends.
+
+[1] https://sashiko.dev/#/patchset/20260928-u-serial-console-dequeue-v1-1-b44d68585632@gmail.com
+[2] https://sashiko.dev/#/patchset/20261122-u-serial-console-dequeue-v2-0-820f355827e6@gmail.com
+
+---
+Fabricio Akio (2):
+      usb: gadget: u_serial: Publish the console only under port_lock
+      usb: gadget: u_serial: Free the console request only once it is back
+
+ drivers/usb/gadget/function/u_serial.c | 261 +++++++++++++++++++++++----------
+ 1 file changed, 185 insertions(+), 76 deletions(-)
+---
+base-commit: 799dd936553182df5770dde7f38d94c8337df75a
+change-id: 20260928-u-serial-console-dequeue-f9790a8e87c6
+
+Best regards,
+--  
+Fabricio Akio <fabricioakio@gmail.com>
 
