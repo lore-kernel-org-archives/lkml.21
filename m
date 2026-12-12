@@ -1,58 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.105.129.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797080701;
-	b=TG94Rzf4U9nqwY42wCXMG8V+70wRKWl12EO/VdAJe39YIobETRnqoo8n49ke1u7dsEgu
-	 m/8O3lluJR4b+cSpeMp55gqxbdOeKbNWsw46Qgmae+cmmHAf1rc6D1B16SQXXjWfbD7qq
-	 qkW6Capx1o60Dj8evmdze/ua9q0PJ0hLApNSKW2dJzlUqATUpteU7bY01zmpdz0jpgQcF
-	 9ub2S8P0pyEasA1aGgANPj2jzzDfgAkjELWqEWtt+2+ltImtpjlKFMxv/8teykY5LNxcF
-	 5c9G4iukIskYwM9W36BVPSo0drszAW+7ALcFWT9HnNAVEiS+ziYgvkTfCU46k7WD9Hg==
+	t=1797081146;
+	b=jM/WEgcdFYXUmC6Frtt0xkyIF8mdEuR6KBGk2mflI4UPbtUlyHASj0aHUXafwr9N9ZG9
+	 UEZ79UQ99W+CHlrrN6DpTY+4R1e6onQsUmeUqUcDfyjZgKju4f0z1xrrQ50tKBYAFL7+0
+	 jiOwuX1lzeLX3SSPJk1QoeAGftSaqDkjhp+ju4RgTW/OBE0u61O29Fc8KCbM41mbRffD0
+	 oKWU7g+QiKaJp2KnlaxLRCTHUXpETXD2C7UDYaJ5ormJ/4K8bwKCfDikzEoJ8b8ktwuMw
+	 vC8KfUFuhsJnF/L3SAXqE/ex0AXh3ExL5csqasVvVWmy5gPo+RhSIqi/0LI1nm42dtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797080701;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=w+MOzOr9oNJn5Q+YSzg011aXKt014ix+89S7HODpCzA=;
-	b=lRASdrdTvzVftE47W21flORWNVoL3l7L5HpuyuOHYPwB+kxdAse10ahXW5HU5tlt+/3W
-	 jIePXmVoL3IAAdJRKtG1hBYkZ8AXLsZ1uJlN2xSk8pJMFOTATDPAX78v/1ib0KG8Cg5r6
-	 SAuHLxMIrxz5yCCSj/YR56GzJ6W7sajunz4C+C1nyOVKDC2rb1hr3si6Ym4ERcNL7ZXHs
-	 jZBOj5WD7iNFVxItVhLDNDhSCEGo71OiXkWoVrVS+NuO4Z/P7qBiGSkaZ58/AgHFiARgk
-	 YqivnRj0g+41zR5TZzhkwj+YXs4LJBf2t1pZeYZB82Xnv2Px6tZNk5ZbzIrBsuWM+yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797081146;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Originating-IP:Date:
+	 X-CM-HeaderCharset:From:To:Cc:Subject:X-Priority:X-Mailer:
+	 X-CM-CTRLMSGS:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-CM-DELIVERINFO:X-Coremail-Antispam;
+	bh=K+m2xSQUbJkzs4jjsOCupSfsSYypng2uQm77MNsS+R0=;
+	b=Iaf6tloTr9YFND6liFxgQKJFJqqt0d3XzmYEsmg0ac9ZEZ4WeH8LBns6vuGWt6Yis0Dw
+	 l/Q4xgdu8MlEmyPh0HWUJEN1SMwqL+/SJL1yHIXCXaIkwbU5oQ2z2Sita1LLIqDIU++C4
+	 O27bbNZ/hjeJo4SBVygDlCXPCiwFIZvB0w05k0I+xJ+wLE6HB8hEfOktrUQa405qnnmgd
+	 cwZnY0bLowehXIQU95CVmAT4h8kxfrqaBNL5CAc0cJC7zbnooAyl9HLIFTYpHof2yvbTO
+	 BgaMZ2COLktmO+e5SxBVqFhCPJmHPXfYtzYIGkuWhHn69lJZt/RVcAfLpr/mU8FtKmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b="UTP+R/QB";
-	arc=none smtp.remote-ip=117.135.210.7
-Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.7])
+	dmarc=pass header.from=pku.edu.cn;
+	spf=pass smtp.mailfrom=pku.edu.cn;
+	dkim=pass header.d=pku.edu.cn header.i=@pku.edu.cn header.a=rsa-sha256 header.s=dkim header.b=tLgEwuZu;
+	arc=none smtp.remote-ip=162.105.129.180
+Received: from pku.edu.cn (mx17.pku.edu.cn [162.105.129.180])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6031606A31A;
-	Sat, 12 Dec 2026 13:04:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6031606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 820D2606A31A;
+	Sat, 12 Dec 2026 13:12:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 820D2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=UTP+R/QB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=w+
-	MOzOr9oNJn5Q+YSzg011aXKt014ix+89S7HODpCzA=; b=UTP+R/QBw1n5h4MD2L
-	dNgImyvam0cX+9QU06zClKLH7C2DmVTt7zuAqayUDTT3u4gSDtArXKQHTGfRXse4
-	rNOKDKg5QhvplGC/hRJzWek/FEvi1m6w2d88tbM9u24s1tVpKF+bwSwU1yt18x5i
-	W7mpwfUANgsly6iz1oq330oSM=
-Received: from pbo.. (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3Nw5rRh1ry_CyFA--.30354S2;
-	Sat, 12 Dec 2026 21:04:44 +0800 (CST)
-From: Zizhen Liu <pointerliu@126.com>
-To: Jan Kara <jack@suse.cz>
-Cc: Ritesh Harjani <ritesh.list@gmail.com>,
-	linux-ext4@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Zizhen Liu <pointerliu@126.com>
-Subject: [PATCH] ext2: don't trace the kiocb after direct I/O was queued
-Date: Sat, 12 Dec 2026 21:04:42 +0800
-Message-Id: <20261212130442.1494142-1-pointerliu@126.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key) header.d=pku.edu.cn header.i=@pku.edu.cn header.a=rsa-sha256 header.s=dkim header.b=tLgEwuZu
+Received: from pku.edu.cn (unknown [120.244.216.120])
+	by mtasvr (Coremail) with SMTP id _____7Dw_YowSB1rNnUDAA--.7996S3;
+	Sat, 12 Dec 2026 21:12:17 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=pku.edu.cn; s=dkim; h=Received:Date:From:To:Cc:Subject:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID;
+	bh=K+m2xSQUbJkzs4jjsOCupSfsSYypng2uQm77MNsS+R0=; b=tLgEwuZuIcxk1
+	lj3X6QReFk7LlEJVe80PtiAF4hi0bPlgtm7dBs4UuJrcpqCyOFa5y6onxJNxIKew
+	A6AK7r2dw7pti+9Gkw6IiayjKbbALgnf7FdA0eNwFXOakeTpqzl7hIO2YnrPN7ql
+	ScmXa7ZzGYoYPPQF1fnH2sygyNXsRs=
+Received: from xywang2018$pku.edu.cn ( [120.244.216.120] ) by
+ ajax-webmail-front01 (Coremail) ; Sat, 12 Dec 2026 21:11:13 +0800
+ (GMT+08:00)
+Date: Sat, 12 Dec 2026 21:11:13 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: "Xinyu Wang" <xywang2018@pku.edu.cn>
+To: "Jacopo Mondi" <jacopo@jmondi.org>,
+	"Mauro Carvalho Chehab" <mchehab@kernel.org>,
+	linux-media@vger.kernel.org, linux-renesas-soc@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+	yuanfuxie@stu.pku.edu.cn
+Subject: [PATCH] media: renesas-ceu: free the IRQ before the video device
+ release
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2026.1-cmXT5 build
+ 20260918(16c4a0c3) Copyright (c) 2002-2026 www.mailtech.cn
+ mispb-1ea67e80-64e4-49d5-bd9f-3beeae24b9f2-pku.edu.cn
+X-CM-CTRLMSGS: =?B?cIv5fDiH6nJ5xwDR7hwMki1N8jM=
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,66 +74,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3Nw5rRh1ry_CyFA--.30354S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Ww4Duw47WryrCF45uFyUWrg_yoW8uFykpr
-	98CF9rWr4kJrWS9FyDGa1UG342ya4kA3y5Xr10vw4YvFWUAwn8G3WxtF1Yyw45ZrZrZ3yY
-	vF4vkr98Ar10vrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0ziYL9UUUUUU=
-X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBqwzOVmsdRmwdeAAA3G
+Message-ID: <18f9bbe.412b6.1a26a61070d.Coremail.xywang2018@pku.edu.cn>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:5oFpogBHii_xRx1r4XhwAQ--.18874W
+X-CM-SenderInfo: ystqiiirqxkio6sn3hxhgxhubq/1tbiAgETEmsdBioBZwAGs4
+X-CM-DELIVERINFO: =?B?iGVaqaaAH6dYjNjDbLdWX9VB7tuq1FdBLAfzgqlswLboOekkiQzWkXxQs/ykEse+A/
+	76NGDB1V+/qPNYJIXrEi074swlbZuUZYcCD0xVk61Z6bDRDLAxNePD/XZIsf38Pk0YIw7j
+	56cVdxe5NXLvw3NPp79bSPWV4KqN3x2lEo2h008Jy1ZUT2WLMTpxIE68O/gj3A==
+X-Coremail-Antispam: 1Uk129KBj93XoWxGrWrWw13Gw13Zw4UAw4kZrc_yoW5uryrpr
+	W8Ga9rArW8Ga1jgw47Aw409FyrZa1rKw4fCr1vq34xC398GryUtrySvFy5Zay5GrZ5ZFWY
+	yFWFq3yrAayUZFcCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3gc02F40EFcxC0VAKzVAqx4xG6I80ewCY02Avz4vE14v_Xr7v73VFW2AG
+	mfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUO-7kC6x804xWl14x267AKxVW8JVW5JwAFc2x0x2
+	IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC6xCI17AI4xWl
+	84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26F1j6w1UM28EF7xvwVC0I7
+	IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2
+	z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082
+	IY62kv0487Mc804VCY07AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv
+	7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r
+	1j6r4UM4x0Y48IcxkI7VAKI48JM4xvF2IEb7IF0Fy267kGj4kl4wACY4xI67k04243AVAK
+	zVAKj4xxM4xvF2IEb7IF0Fy26I8I3I1lc2xSY4AK67AK6ry8MxAIw28IcxkI7VAKI48JMx
+	C20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAF
+	wI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCI42IY6xIIjxv20xvE14v26r1j6r1xMI
+	IF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4l
+	IxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8Jr1l6VACY4
+	xI67k04243AbIYCTnIWIevJa73UjIFyTuYvjxU2E_MDUUUU
 
-ext2_dio_read_iter() and ext2_dio_write_iter() should not dereference iocb
-after iomap_dio_rw() has queued asynchronous direct I/O and returned
--EIOCBQUEUED.
-
-Currently, ext2_dio_read_iter() and ext2_dio_write_iter() unconditionally
-call trace_ext2_dio_read_end(iocb, ...) and
-trace_ext2_dio_write_end(iocb, ...) even when ret == -EIOCBQUEUED. Once
-iomap_dio_rw() queues asynchronous I/O, the completion handler owns iocb
-and callers such as the LIO fileio backend may free the object embedding
-iocb inside ->ki_complete() before iomap_dio_rw() returns. When either end
-tracepoint is enabled, ext2_dio_class TP_fast_assign dereferences
-iocb->ki_filp, iocb->ki_pos, and iocb->ki_flags on freed slab memory,
-matching the bug class fixed in commit a63f17c4caca ("ext4: don't use
-the kiocb after a direct read was queued").
-
-Skip trace_ext2_dio_read_end() and trace_ext2_dio_write_end() when
-iomap_dio_rw() returns -EIOCBQUEUED.
-
-Discovered by an LLM-driven Linux kernel vulnerability discovery tool
-developed for academic research, and verified in QEMU on mainline v7.4-rc6.
-
-Fixes: 6e335cd789be ("ext2: Add direct-io trace points")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zizhen Liu <pointerliu@126.com>
----
- fs/ext2/file.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/fs/ext2/file.c b/fs/ext2/file.c
-index f4607a039b0b..39a5ebe17f25 100644
---- a/fs/ext2/file.c
-+++ b/fs/ext2/file.c
-@@ -57,7 +57,8 @@ static ssize_t ext2_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 	inode_lock_shared(inode);
- 	ret = iomap_dio_rw(iocb, to, ext2_iomap_next, NULL, 0, NULL, 0);
- 	inode_unlock_shared(inode);
--	trace_ext2_dio_read_end(iocb, to, ret);
-+	if (ret != -EIOCBQUEUED)
-+		trace_ext2_dio_read_end(iocb, to, ret);
- 
- 	return ret;
- }
-@@ -169,7 +170,8 @@ out_unlock:
- 	inode_unlock(inode);
- 	if (status)
- 		trace_ext2_dio_write_buff_end(iocb, from, status);
--	trace_ext2_dio_write_end(iocb, from, ret);
-+	if (ret != -EIOCBQUEUED)
-+		trace_ext2_dio_write_end(iocb, from, ret);
- 	return ret;
- }
- 
--- 
-2.43.0
+Y2V1X3JlbW92ZSgpIGNhbGxzIHZpZGVvX3VucmVnaXN0ZXJfZGV2aWNlKCkgd2hpbGUgdGhlIGlu
+dGVycnVwdCByZXF1ZXN0ZWQKYnkgZGV2bV9yZXF1ZXN0X2lycSgpIGluIGNldV9wcm9iZSgpIGlz
+IHN0aWxsIGluc3RhbGxlZC4gIFdoZW4gdGhlIHZpZGVvCmRldmljZSBpcyBub3QgaGVsZCBvcGVu
+LCB2aWRlb191bnJlZ2lzdGVyX2RldmljZSgpIGRyb3BzIHRoZSBsYXN0CnJlZmVyZW5jZSBhbmQg
+Y2FsbHMgY2V1X3ZkZXZfcmVsZWFzZSgpLCB3aGljaCBmcmVlcyB0aGUgY2V1X2RldmljZS4gIFRo
+ZQpkZXZyZXMgYWN0aW9uIHRoYXQgZnJlZXMgdGhlIGludGVycnVwdCBydW5zIG9ubHkgYWZ0ZXIg
+cmVtb3ZlKCkgcmV0dXJucywKc28gYW4gaW50ZXJydXB0IGFycml2aW5nIGluIHRoYXQgd2luZG93
+IGVudGVycyBjZXVfaXJxKCkgd2l0aCBhIGZyZWVkCmNldV9kZXZpY2U7IHRoZSBoYW5kbGVyIHJl
+YWRzIGNldWRldi0+YmFzZSBhbmQgdGFrZXMgY2V1ZGV2LT5sb2NrLgoKS0FTQU4gcmVwb3J0cyBh
+IHNsYWItdXNlLWFmdGVyLWZyZWUgaW4gY2V1X2lycSgpIHdoZW4gdGhlIENFVSBpbnRlcnJ1cHQK
+aXMgcmFpc2VkIGFmdGVyIHRoZSB2aWRlbyBkZXZpY2UgaGFzIGJlZW4gcmVsZWFzZWQuICBUaGUg
+b2JqZWN0IGlzCmFsbG9jYXRlZCBpbiBjZXVfcHJvYmUoKSwgYW5kIHRoZSBmcmVlIHN0YWNrIGdv
+ZXMgdGhyb3VnaCB0aGUgdmlkZW8KZGV2aWNlIHJlbGVhc2UgcGF0aCB0aGF0IGNhbGxzIGNldV92
+ZGV2X3JlbGVhc2UoKToKCiAgQlVHOiBLQVNBTjogc2xhYi11c2UtYWZ0ZXItZnJlZSBpbiBjZXVf
+aXJxKzB4NDQwLzB4NGYwIFtyZW5lc2FzX2NldV0KICBSZWFkIG9mIHNpemUgOCBhdCBhZGRyIGZm
+ZmY4ODgwMDkwZjRiYjAgYnkgdGFzayBwci90dHlTMC8zNAogIENhbGwgVHJhY2U6CiAgIDxJUlE+
+CiAgIGNldV9pcnErMHg0NDAvMHg0ZjAgW3JlbmVzYXNfY2V1XQogICBfX2hhbmRsZV9pcnFfZXZl
+bnRfcGVyY3B1KzB4MTMzLzB4NTcwCiAgIGhhbmRsZV9pcnFfZXZlbnQrMHhhNC8weDFiMAogICBo
+YW5kbGVfc2ltcGxlX2lycSsweDFjNi8weDI0MAogICBoYW5kbGVfaXJxX2Rlc2MrMHg5ZC8weGQw
+CiAgIHZpcnFfZm4rMHgxZS8weDUwIFtjZXVfc3R1Yl0KICAgX19ocnRpbWVyX3J1bl9xdWV1ZXMr
+MHgyYzQvMHg2YTAKICAgaHJ0aW1lcl9pbnRlcnJ1cHQrMHgzNzkvMHg5ODAKICBBbGxvY2F0ZWQg
+YnkgdGFzayA4NDoKICAgY2V1X3Byb2JlKzB4NGUvMHg5OTAgW3JlbmVzYXNfY2V1XQogIEZyZWVk
+IGJ5IHRhc2sgNzE6CiAgIGtmcmVlKzB4MmQ5LzB4NTAwCiAgIGRldmljZV9yZWxlYXNlKzB4Yzgv
+MHgyNDAKICAga29iamVjdF9wdXQrMHgxNGQvMHgyODAKICAgZGV2aWNlX3JlbGVhc2VfZHJpdmVy
+X2ludGVybmFsKzB4MzM0LzB4NTMwCiAgIHVuYmluZF9zdG9yZSsweGQxLzB4ZjAKCkZyZWUgdGhl
+IGludGVycnVwdCBleHBsaWNpdGx5IGJlZm9yZSB0aGUgdmlkZW8gZGV2aWNlIGlzIHVucmVnaXN0
+ZXJlZCwgc28KdGhlIGhhbmRsZXIgY2FuIG5vIGxvbmdlciBydW4gb25jZSB0aGUgY2V1X2Rldmlj
+ZSBpcyBmcmVlZC4gIFRoZSBkZXZyZXMKZW50cnkgaXMgcmVtb3ZlZCBieSBkZXZtX2ZyZWVfaXJx
+KCksIGFuZCB0aGUgbGF0ZXIgZGV2cmVzX3JlbGVhc2VfYWxsKCkKZG9lcyBub3QgZnJlZSBpdCBh
+IHNlY29uZCB0aW1lLgoKRml4ZXM6IDMyZTVhNzBkYzhmNCAoIm1lZGlhOiBwbGF0Zm9ybTogQWRk
+IFJlbmVzYXMgQ0VVIGRyaXZlciIpCkNjOiBzdGFibGVAdmdlci5rZXJuZWwub3JnClJlcG9ydGVk
+LWJ5OiBZdWFuZnUgWGllIDx5dWFuZnV4aWVAc3R1LnBrdS5lZHUuY24+ClNpZ25lZC1vZmYtYnk6
+IFhpbnl1IFdhbmcgPHh5d2FuZzIwMThAc3R1LnBrdS5lZHUuY24+Ci0tLQogZHJpdmVycy9tZWRp
+YS9wbGF0Zm9ybS9yZW5lc2FzL3JlbmVzYXMtY2V1LmMgfCAgICA1ICsrKysrCiAxIGZpbGUgY2hh
+bmdlZCwgNSBpbnNlcnRpb25zKCspCgpUZXN0ZWQgb24gdjcuNC1yYzYgd2l0aCBDT05GSUdfS0FT
+QU49eSwgQ09ORklHX0RFQlVHX09CSkVDVFM9eSBhbmQKQ09ORklHX0RFQlVHX1NISVJRPXkgaW4g
+UUVNVS4gIEEgdGVzdCBtb2R1bGUgcmVnaXN0ZXJzIGEgcGxhdGZvcm0gZGV2aWNlCmZvciByZW5l
+c2FzLWNldSB3aXRoIGEgNCBLaUIgTU1JTyB3aW5kb3cgYW5kIGEgdmlydHVhbCBpbnRlcnJ1cHQs
+IHBsdXMgYW4KaTJjIHNlbnNvciBzbyB0aGF0IHRoZSBhc3luYyBub3RpZmllciBjb21wbGV0ZXMg
+YW5kIC9kZXYvdmlkZW8wIGFwcGVhcnMuCkEga3JldHByb2JlIHdpZGVucyB0aGUgd2luZG93IGFm
+dGVyIHZpZGVvX3VucmVnaXN0ZXJfZGV2aWNlKCkuICBXaXRob3V0CnRoaXMgcGF0Y2ggdGhlIEtB
+U0FOIHJlcG9ydCBhYm92ZSBhcHBlYXJzIGluIDMgb2YgMyBydW5zOyB3aXRoIGl0IGFwcGxpZWQK
+dGhlIHNhbWUgdHJpZ2dlciBwcm9kdWNlcyBubyByZXBvcnQgKDEgcnVuKS4gIFRoZSBkcml2ZXIg
+aXRzZWxmIGlzCnVubW9kaWZpZWQuICBUaGUgdGVzdCBtb2R1bGUgYW5kIHRoZSByZXByb2R1Y2Vy
+IGNhbiBiZSBwcm92aWRlZCBwcml2YXRlbHkuCkJ1aWxkIGFuZCBjaGVja3BhdGNoLnBsIC0tc3Ry
+aWN0IGFyZSBjbGVhbi4KCmRpZmYgLS1naXQgYS9kcml2ZXJzL21lZGlhL3BsYXRmb3JtL3JlbmVz
+YXMvcmVuZXNhcy1jZXUuYyBiL2RyaXZlcnMvbWVkaWEvcGxhdGZvcm0vcmVuZXNhcy9yZW5lc2Fz
+LWNldS5jCi0tLSBhL2RyaXZlcnMvbWVkaWEvcGxhdGZvcm0vcmVuZXNhcy9yZW5lc2FzLWNldS5j
+CisrKyBiL2RyaXZlcnMvbWVkaWEvcGxhdGZvcm0vcmVuZXNhcy9yZW5lc2FzLWNldS5jCkBAIC0x
+Njk2LDggKzE2OTYsMTIgQEAgc3RhdGljIHZvaWQgY2V1X3JlbW92ZShzdHJ1Y3QgcGxhdGZvcm1f
+ZGV2aWNlICpwZGV2KQogewogCXN0cnVjdCBjZXVfZGV2aWNlICpjZXVkZXYgPSBwbGF0Zm9ybV9n
+ZXRfZHJ2ZGF0YShwZGV2KTsKKwlpbnQgaXJxID0gcGxhdGZvcm1fZ2V0X2lycShwZGV2LCAwKTsK
+IAogCXBtX3J1bnRpbWVfZGlzYWJsZShjZXVkZXYtPmRldik7CiAKKwlpZiAoaXJxID4gMCkKKwkJ
+ZGV2bV9mcmVlX2lycShjZXVkZXYtPmRldiwgaXJxLCBjZXVkZXYpOworCiAJdjRsMl9hc3luY19u
+Zl91bnJlZ2lzdGVyKCZjZXVkZXYtPm5vdGlmaWVyKTsKIAogCXY0bDJfYXN5bmNfbmZfY2xlYW51
+cCgmY2V1ZGV2LT5ub3RpZmllcik7Cgo=
 
