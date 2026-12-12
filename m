@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797034082;
-	b=LfdRR73/EuUr8HjlzjFsurxHj2Wi70dbJ+bbH3nktU3BmjSfz5u0DXjEyQ0f9HmqI8MA
-	 2B/sjKce9U6RMEA8D4/dEX5MSqkAc7WM7zHw1aa9Ajd6EN0eiDB11SL8fsaPIDgLblMjI
-	 wmVR1leDQ3BTHHJRVXPr9RhW8Zfd+yeRYOoGPo/tVgBDHgkDBPlJ1M0urTJG9jXk30v1K
-	 RTjxMpS5uVGyvH1SfZSh4L0HKj8y2hYWQG5O0Aw8biLykMotasPlmAZIB4oHvidAiBgVK
-	 5J1cAOGK1ziWTTyIIauDFhTLOX9yW8Iv7iD9LK7h87qtUjGS4lMPd8R/xwC4eM6eI3w==
+	t=1797034083;
+	b=eLNB3EkdVRuYtTXYQfkd3GVZWfW/uGat985gfcSDDPc85eRqrwFJJX/YrCKkJ3g6h9ft
+	 21el9wQo5lb1k36sbph1LErlOlgTtCS14Pj8US8/cpgwLunFhKpdJKA+7zkg/EaLhRDti
+	 4zruyK0JYaLoIRG/Rk4sb5FKtjyoSsV/PmCF8L+Sj9/rv9xwb7VwtrM86PdFDX3Qc2PeO
+	 HSui1t31ijR9egKWQAz+zSroT0z3LVG+IiEKx7ALyNDs2bg1vJhDeSntgfXZALj7LTJlD
+	 muwMnFeB9jmQVIT/CeDpKUgOzZkm/MERjfkjLlYgBGAkGkalTyZ5eOpqNz3a8xIJh2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797034082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797034083;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=wiX3/aMieY8nFRbGM3j+1Og6YROLTwec7tABPnZJXF0=;
-	b=tAUV5FKy5J5Y4wOPPlp3q1ccLPP7NeW4q2PFFvyx/zGZKMfD+5M3k6W33XTl15WSaLEl
-	 8sMIXwTb1zGV4SoBgtZpEpPUjirhtkNbcOS8jHwUceai35Hknb5E+qurhwJlJbqD6ZgLf
-	 +CDFzgMrRnMbTgy31EGQBvFMPvy21hwH7gIE1lVDgSwTleijVrSGr8A66me/uPF/OM2II
-	 tyWi3vZor/B15pxiYH1SNVWa5VcEgoRGX8NXi143eV5g9hvPzlkPlO3FDCk94By2KPJrt
-	 mRQTtjGzKWPIR98ub33LRV4FnIrpVxFnCVQ6ipoguLWRg5+Eu0Eq3m8jJmXfJRBUwiQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=thl2YfitRlww4gn1XarUCetM3dOXOyMVsdivLPE3OkM=;
+	b=KsEcvmvdoRAJJWAyJhW+w2GdlejIBTtOpHhLyr381zjgAIsR589th8r5k72gicT8lN83
+	 ihgnZQABAsPAnSV+JHd38NMEI10hO/3Z7ao5yAKQZm23EiekMtLLEbQdrLjmHOrJ9pwKo
+	 wCxRoEtDHa+zcF6rGP2OSK0gsdAtmKtdwDRSFqA+Pg8vYIcKM34gpHDeEalfQJT+o9t1N
+	 zH3y7zU3jabARB7y1oqczPxR1iUAJYSS3+KMYrtXo1l/qvlFK7kTZpGQB+wLPgrUxgXRD
+	 cOuXRzI75Z/Dpe0EGINFwCzbPklKGHPiIVXtPNqT6KiLeL3mKBCO4TvhPHC1hz78MAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jiaqiyan.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="SxyRlut/";
-	arc=none smtp.remote-ip=209.85.216.71
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Xvi+IoLh;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D714606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 00:08:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D714606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0814F606A327
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 00:08:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0814F606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jiaqiyan.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SxyRlut/
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b539019e1aso1390665a91.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:08:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Xvi+IoLh
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b40e7f4fa2so2117799a91.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:08:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797034081; x=1797638881; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wiX3/aMieY8nFRbGM3j+1Og6YROLTwec7tABPnZJXF0=;
-        b=SxyRlut/j6AUMCuuSXnFNfi1Xu5hYJJPcYpkaCnGkSQ1eVGJ94/uODwG3qLctH+RPL
-         /pRNjnKMmDNgitU/uWV8yRa1VktPw9+q4eRj+unzgynrrc9QW0MivOFQCC7+wezmSYmt
-         gfMmoMIkr1sxraWc+ioYuZDUd2cT/1E6SFTuhXW+kXZUzPtvZnS4QE0qWnO596l7l+Et
-         cNRDZNE6CkfcZDX46OGngJ9oV+fKdjkeJiBR4RjJ02ND+9rcYPOpOjoI0gsxJa0orxHk
-         rlrlvQ0NimMJ7AUdTJB6MuIrWLJBj2Q+7Wvz1Ww5jg4NPsPJ7aNDm2fT1uZguWsru/UY
-         tOzA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797034081; x=1797638881;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797034082; x=1797638882; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=wiX3/aMieY8nFRbGM3j+1Og6YROLTwec7tABPnZJXF0=;
-        b=15LhB1h8OTUtw4KJYmzcejbefEzi6YwWf3kstldwm2K6tDuaLJhQf4OY6J1BvPFAZ3
-         vKmeFtWFi5MNwXkOH7LTnv5+yALzbEFNezTR+9Yx/38HL6/2OqFCsnKMMOyZtzJjI4LY
-         Y80iiRd3MD5xBTeZDztNRx3uemGgWefsKtGCuyzKZjc5myEeDVmu/q5EP2b5elomjzfM
-         dHNmmzNWkk4mjG7Kd8V/Mv+x0jwTpIff3N0QSaiknzWZOtuAtcIUE8IzDq0xZCJALzH2
-         KaIg/GQZTH5NEGrLfT6br94VyZWCryVXEPfDWTgGzIrhuffdS5QJex7pu/ggQ4Pgthj6
-         elnw==
-X-Forwarded-Encrypted: i=1; AL+hErHfah7zR9ddSg/oY/zRAauSZVE153bt1aDnhcPyfcedjtbIATsuc45hqUP+T7pyOhO9Bfylc9us0A1cgLk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+4Pjmwb+AaiJg0SBQm7rj+Bfe6Ja3inyJDTSSRtekDeW0rMEO
-	AVSTokFXcE4ZjvHn8jpMRQKi1ktSoa1aCTluRLJUo6iLwLQO/O1yGlWDEJAh+EIeQRnK0V6MNLZ
-	556KBpntpBOI0iw==
-X-Received: from pjje6.prod.google.com ([2002:a17:90a:6306:b0:3b4:119b:5835])
+        bh=thl2YfitRlww4gn1XarUCetM3dOXOyMVsdivLPE3OkM=;
+        b=Xvi+IoLhUVaU/Idg41UzuKE1x4zJji1KUoL8C3IBXRIXMrtJm4ij4g1AjWdbt4YCxg
+         DaSE5q6G6Z7ZfiZ/9Qm1h5IBo6p8PKd1jfvvMw5TANKt08uk830DRrBa0rzMX/hkNAu7
+         wCphXaq1pIYAVOM0DImY1sjAyLJFg7MfPQMAS5oxFePyGMpDge5c4WTmlZW73H4k7Zeh
+         1Doeoh8lkSw/3GhHWsbT4kO+zJ7YUVCaR5vDQiUF2Lfui6vC/at30ay6i+RLSm8vPOJ7
+         //nd6m8rMiyQaW3ZChegYjkvIUruHZaem/wiOmXzPA+JByXI57Ii0DGDu05wMhBXD2cY
+         TJrA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797034082; x=1797638882;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=thl2YfitRlww4gn1XarUCetM3dOXOyMVsdivLPE3OkM=;
+        b=CDACwcbwreKuomnKrV4uO+Qouv7gGrJEtlZyrGWoW4hnaP+W2j/1bhqKSn6U9IYZAK
+         3TvhOSIe6YssIWK3ZBe5t2im5vwrbMuEu4QXmMBkRXoZtZO76XKV3CGZ/nrCgm8KKNEn
+         vdbrk4PHYwgMdIBkdnFqz7+rrD4NMt4O2ijKpIsj85wJVYwC+OLMRrUE4h+YIpJQI6VW
+         Vw1+8tQVhqWf7IXfBQ2wcNLIrziPeVojfnHgqqHTbDPcGK9CkL4NiQRX4YZvCQft8Hz3
+         kvcBoH/Rf+Jys1cift3tmXvt6R0cWKL1acpAuuU6jZZBXQimfseUCp2f+YjP+MG1S3KX
+         rMsA==
+X-Forwarded-Encrypted: i=1; AL+hErE3/5RNOfsHmd0ky15ACAOKn2jV3KdLRoBdXWyiTaB+N4dtbgaYBAVThTLObzIkwLSinCk5pn2QQRjYCOQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG50n8wtSVPHRQ2isZVpfltbU+2du3OjlXcp+PsefWs5USzx82o
+	bdjZmcYrCrCGLlxqvfuNofCluqEfcJ4kvVxtPEFdec7ey8B3YR9pMOWNqbz8IFoj+9/BOYPVFNT
+	8CDBl91luMTu7Gw==
+X-Received: from pjh4.prod.google.com ([2002:a17:90b:3f84:b0:3b3:87bf:2187])
  (user=jiaqiyan job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:5690:b0:3b3:b417:607e with SMTP id 98e67ed59e1d1-3b8ba7d7237mr3585541a91.44.1797034080569;
- Fri, 11 Dec 2026 16:08:00 -0800 (PST)
-Date: Sat, 12 Dec 2026 00:07:57 +0000
+ 2002:a17:90b:52c7:b0:3b0:9a0d:b825 with SMTP id 98e67ed59e1d1-3b8ba827659mr3974628a91.45.1797034082170;
+ Fri, 11 Dec 2026 16:08:02 -0800 (PST)
+Date: Sat, 12 Dec 2026 00:07:59 +0000
+In-Reply-To: <20261212000759.1879770-1-jiaqiyan@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,9 +79,11 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261212000759.1879770-1-jiaqiyan@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261212000759.1879770-1-jiaqiyan@google.com>
-Subject: [PATCH v1 0/2] Buddy allocator rejects high-order folio with HWPoison page(s)
+Message-ID: <20261212000759.1879770-3-jiaqiyan@google.com>
+Subject: [PATCH v1 2/2] selftests/mm: add hard memory failure anonymous
+ HugeTLB test
 From: Jiaqi Yan <jiaqiyan@google.com>
 To: David Hildenbrand <david@kernel.org>, Miaohe Lin <linmiaohe@huawei.com>
 Cc: Andrew Morton <akpm@linux-foundation.org>, Naoya Horiguchi <nao.horiguchi@gmail.com>, 
@@ -96,153 +101,217 @@ Cc: Andrew Morton <akpm@linux-foundation.org>, Naoya Horiguchi <nao.horiguchi@gm
 	linux-kselftest@vger.kernel.org, Jiaqi Yan <jiaqiyan@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-When a high-order folio is freed, __free_pages_prepare() only keeps an
-order-0 HWPoison page out of the buddy allocator. A high-order folio
-that has HWPoison pages goes to the buddy allocator as is, and its
-HWPoison pages can be handed out again, to either the kernel or
-userspace. This happens at least when:
+Add the anon_hugetlb testcase to validate memory failure recovery for an
+anonymous HugeTLB page of the default hugepage size. It injects a memory
+error into the hugepage with MADV_HWPOISON, and checks that:
 
-- A HugeTLB folio with HWPoison pages is dissolved, either by
-  memory_failure(), which then races to take the raw HWPoison page off
-  the buddy allocator, or outside memory_failure(), e.g. when shrinking
-  the HugeTLB pool, where nobody takes it off.
+- MADV_HWPOISON returns 0, i.e. memory_failure() reports MF_RECOVERED
+  after unmapping and dissolving the hugepage.
 
-- A THP fails to be split by memory_failure() and is freed later, when
-  its owners are gone.
+- Accessing the hugepage delivers SIGBUS with BUS_MCEERR_AR, for the
+  whole hugepage.
 
-This series is the fix part split out of "Only free healthy pages in
-high-order folio" v7 [1], as suggested by David [2]: instead of freeing
-the healthy pages of such a folio, keep the whole folio out of the
-buddy allocator.
+- HardwareCorrupted only increases by one raw page.
 
-Patch 1 checks PageHWPoison() pages in the loop where
-__free_pages_prepare() already checks every tail page of a high-order
-folio, and if there is any, returns false after the folio's metadata
-is reset, without sanitizing the pages. Since the raw HWPoison page of
-a dissolved HugeTLB folio no longer reaches the buddy allocator,
-memory_failure() reports MF_RECOVERED once dissolve_free_hugetlb_folio()
-succeeds, instead of trying take_page_off_buddy() and reporting
-MF_FAILED.
+- The hugepage is no longer in the HugeTLB pool: nr_hugepages drops by
+  one.
 
-Patch 2 adds an anon_hugetlb testcase to selftests/mm/memory-failure,
-which checks that MADV_HWPOISON recovers, and that the whole hugepage
-leaves the HugeTLB pool without any of its pages reaching the buddy
-allocator.
+- The raw HWPoison page is neither a HugeTLB page nor in the buddy
+  allocator, and no page of the hugepage is in the buddy allocator,
+  i.e. the whole hugepage is kept out of the buddy allocator.
 
-Intended leak
-=============
+memory_failure() sends SIGBUS before MADV_HWPOISON returns, and the
+SIGBUS handler jumps over the code that would check the return value.
+So while injecting, the handler only records the siginfo without
+jumping.
 
-Keeping the whole folio out of the buddy allocator leaks it: one memory
-error now costs the whole folio, e.g. 1G for a 1G HugeTLB hugepage,
-instead of one 4K page. This is intended. HugeTLB already leaks a
-hugepage on purpose when its raw error pages are not reliably known
-(raw_hwp_unreliable), and handing out a page with an uncorrectable
-memory error, which may crash the kernel or corrupt user data, is much
-worse than losing the memory. Recycling the healthy pages of such a
-folio is left for future work on top of this series, reworking what
-v7 [1] proposed.
+To tell a freed page apart from a HugeTLB page, and to check whether a
+page is free, add KPF_HUGE and KPF_BUDDY to vm_util.h.
 
-HugeTLB pages from hugetlb_cma
-==============================
+Each run leaks one hugepage on purpose, 2M with the default hugepage
+size on x86_64: unpoison_memory() only clears PG_hwpoison of the raw
+page, and never returns the hugepage to the buddy allocator.
 
-This also applies to HugeTLB pages allocated from hugetlb_cma: they
-are compound, so cma_release_frozen() frees them with
-free_frozen_pages() as one high-order folio, and the whole folio is
-kept out of the buddy allocator.
+The MADV_SOFT variant is not supported yet.
 
-cma_release_frozen() still clears the whole range in the CMA bitmap,
-as it does today when only the raw HWPoison page is taken off the
-buddy allocator. hugetlb_cma only serves gigantic page allocations,
-so the CMA range containing a HWPoison page was already unusable, and
-still is with this series: a later cma_alloc() may pick the range,
-but alloc_contig_frozen_range() fails in test_pages_isolated() with
--EBUSY, and cma_range_alloc() moves on to the next range. CMA never
-hands out the HWPoison page or the leaked pages. The failed attempt
-is actually cheaper than before: no page in the range can be in use,
-so there is nothing to migrate, and
-__test_page_isolated_in_pageblock() stops at the first pfn instead of
-at the HWPoison page.
+The testcase was written with an AI assistant based on a test I wrote
+from scratch [1]; I reviewed and tested it.
 
-Similarly, cma_release_frozen() adds the whole range back to
-cma->available_count, as /sys/kernel/mm/cma/<name>/available_pages.
-The value is the same before and after this series, so the
-"count > cma->available_count" early exit in cma_range_alloc()
-behaves the same too. What changes is how far it is from the memory
-that is actually free: for each HWPoison folio, it over-reports by
-the number of HWPoison pages today, and by the whole folio
-(262144 pages, i.e. 1G, for a 1G hugepage) with this series.
-/proc/meminfo's CmaFree only counts pages in the buddy allocator,
-so it remains accurate.
+[1] https://lore.kernel.org/linux-mm/20261110053331.2708996-4-jiaqiyan@google.com
 
-Known regression: memory hot-remove
-===================================
-
-Although simpler than [1], this series regresses offlining a memory block
-that contains a HWPoison folio.
-
-Today, the folio is freed to the buddy allocator, and either
-memory_failure() takes the raw HWPoison page off it, or for a THP the
-HWPoison page sits in a free buddy page. offline_pages() handles such
-a block fine: start_isolate_page_range() and test_pages_isolated() treat
-a HWPoison page as removable in PB_ISOLATE_MODE_MEM_OFFLINE, and
-__offline_isolated_pages() skips it and takes the rest off the buddy
-allocator.
-
-With this series, the healthy pages of the leaked folio have a refcount
-of 0, and are neither in the buddy allocator nor HWPoison. They pass
-start_isolate_page_range() (a page with a refcount of 0 is considered
-movable), and scan_movable_pages() finds nothing to migrate, but
-__test_page_isolated_in_pageblock() stops at the first of them, so
-test_pages_isolated() fails with -EBUSY. offline_pages() then retries
-scan_movable_pages(), dissolve_free_hugetlb_folios() and
-test_pages_isolated() until signal_pending() lets it back off, or
-retries forever for a caller that never gets a signal.
-
-A possible fix is to mark each healthy page of the leaked folio
-PageOffline with a refcount of 0, and remove them from the managed
-pages, when __free_pages_prepare() rejects the folio. That is what
-memory offlining expects from pages that a driver (e.g. a balloon)
-took away: scan_movable_pages(), test_pages_isolated() and
-__offline_isolated_pages() skip PageOffline pages with a refcount of 0
-in PB_ISOLATE_MODE_MEM_OFFLINE, while alloc_contig_range() still never
-hands them out. It is not part of this series, to keep the fix small,
-and because it gives PageOffline a new user that is not a driver.
-
-Recycling the healthy pages of the folio and isolating only the
-HWPoison pages (the aforementioned future work [1]) also avoids this
-regression, as offlining then sees the same free buddy pages and
-isolated HWPoison pages as today.
-
-I will appreciate feedback on this.
-
-Testing
-=======
-
-On an x86_64 host, with this series on top of mm-unstable:
-
-- selftests/mm/memory-failure, all testcases, with
-  vm.hugetlb_optimize_vmemmap=1 and =0 (2M default hugepage size):
-  11 passed, 1 skipped (madv_soft.anon_hugetlb, soft offline is not
-  covered by the new test).
-
-- memory_failure.madv_hard.anon_hugetlb, 20 runs in a row, each leaking
-  a 2M hugepage.
-
-[1] https://lore.kernel.org/linux-mm/20261110053331.2708996-1-jiaqiyan@google.com
-[2] https://lore.kernel.org/linux-mm/b6e83318-7964-45a5-8fca-5ff9c755d5a3@kernel.org
-
-Jiaqi Yan (2):
-  mm/page_alloc: reject whole folio if it contains HWPoison page
-  selftests/mm: add hard memory failure anonymous HugeTLB test
-
- mm/memory-failure.c                         | 20 ++---
- mm/page_alloc.c                             | 10 +++
+Assisted-by: Antigravity:claude-opus-5-5
+Signed-off-by: Jiaqi Yan <jiaqiyan@google.com>
+---
  tools/testing/selftests/mm/memory-failure.c | 95 ++++++++++++++++++++-
  tools/testing/selftests/mm/vm_util.h        |  2 +
- 4 files changed, 109 insertions(+), 18 deletions(-)
+ 2 files changed, 93 insertions(+), 4 deletions(-)
 
-base-commit: 0ea6dc8c4a2192227ec25768625686b8fcd5cb09
-
+diff --git a/tools/testing/selftests/mm/memory-failure.c b/tools/testing/selftests/mm/memory-failure.c
+index 135a2e8069ba..4a043554c740 100644
+--- a/tools/testing/selftests/mm/memory-failure.c
++++ b/tools/testing/selftests/mm/memory-failure.c
+@@ -27,6 +27,7 @@ enum inject_type {
+ 
+ enum result_type {
+ 	MADV_HARD_ANON,
++	MADV_HARD_ANON_HUGETLB,
+ 	MADV_HARD_CLEAN_PAGECACHE,
+ 	MADV_HARD_DIRTY_PAGECACHE,
+ 	MADV_HARD_CLEAN_SHMEM,
+@@ -41,9 +42,14 @@ enum result_type {
+ 
+ static jmp_buf signal_jmp_buf;
+ static siginfo_t siginfo;
++/* If set, only record the SIGBUS siginfo, without jumping. */
++static volatile sig_atomic_t sigbus_record_only;
+ const char *pagemap_proc = "/proc/self/pagemap";
+ const char *kpageflags_proc = "/proc/kpageflags";
+ 
++/* HugeTLB settings will be automatically restored when test exits. */
++HUGETLB_SETUP_DEFAULT_PAGES(1)
++
+ FIXTURE(memory_failure)
+ {
+ 	unsigned long page_size;
+@@ -85,7 +91,8 @@ FIXTURE_VARIANT_ADD(memory_failure, madv_soft)
+ static void sigbus_action(int signo, siginfo_t *si, void *args)
+ {
+ 	memcpy(&siginfo, si, sizeof(siginfo_t));
+-	siglongjmp(signal_jmp_buf, 1);
++	if (!sigbus_record_only)
++		siglongjmp(signal_jmp_buf, 1);
+ }
+ 
+ static int setup_sighandler(void)
+@@ -175,6 +182,7 @@ static void check(struct __test_metadata *_metadata, FIXTURE_DATA(memory_failure
+ 		ASSERT_NE(pagemap_get_pfn(self->pagemap_fd, vaddr), self->pfn);
+ 		break;
+ 	case MADV_HARD_ANON:
++	case MADV_HARD_ANON_HUGETLB:
+ 	case MADV_HARD_DIRTY_PAGECACHE:
+ 	case MADV_HARD_DIRTY_SHMEM:
+ 	case READ_ERROR:
+@@ -187,8 +195,12 @@ static void check(struct __test_metadata *_metadata, FIXTURE_DATA(memory_failure
+ 		ASSERT_EQ(1UL << siginfo.si_addr_lsb, self->page_size);
+ 		ASSERT_EQ(siginfo.si_addr, vaddr);
+ 
+-		/* XXX Check backing pte is hwpoison entry when supported. */
+-		ASSERT_TRUE(pagemap_is_swapped(self->pagemap_fd, vaddr));
++		/*
++		 * XXX Check backing pte is hwpoison entry when supported.
++		 * pagemap_hugetlb_range() doesn't report swap entries.
++		 */
++		if (type != MADV_HARD_ANON_HUGETLB)
++			ASSERT_TRUE(pagemap_is_swapped(self->pagemap_fd, vaddr));
+ 		break;
+ 	default:
+ 		SKIP(return, "unexpected inject type %d.\n", type);
+@@ -196,7 +208,12 @@ static void check(struct __test_metadata *_metadata, FIXTURE_DATA(memory_failure
+ 
+ 	/* Check if the value of HardwareCorrupted has increased. */
+ 	ASSERT_EQ(get_hardware_corrupted_size(&size), 0);
+-	ASSERT_EQ(size, self->corrupted_size + self->page_size / 1024);
++	if (type == MADV_HARD_ANON_HUGETLB) {
++		/* Only the raw page is HWPoison, not the whole hugepage. */
++		ASSERT_EQ(size, self->corrupted_size + getpagesize() / 1024);
++	} else {
++		ASSERT_EQ(size, self->corrupted_size + self->page_size / 1024);
++	}
+ 
+ 	/* Check if HWPoison flag is set. */
+ 	ASSERT_EQ(pageflags_get(self->pfn, self->kpageflags_fd, &pfn_flags), 0);
+@@ -261,6 +278,76 @@ TEST_F(memory_failure, anon)
+ 	ASSERT_EQ(munmap(addr, self->page_size), 0);
+ }
+ 
++/*
++ * Inject a memory error into an anonymous HugeTLB page. memory_failure()
++ * unmaps and dissolves the hugepage, and the whole hugepage is kept out
++ * of the buddy allocator because one of its pages is HWPoison.
++ *
++ * Each run leaks one hugepage on purpose (2M with the default hugepage
++ * size on x86_64): unpoison_memory() only clears PG_hwpoison of the raw
++ * page, and never returns the hugepage to the buddy allocator.
++ */
++TEST_F(memory_failure, anon_hugetlb)
++{
++	unsigned long nr_hugetlb_pages, nr_pages, i;
++	uint64_t pfn_flags;
++	char *addr;
++	int ret, err;
++
++	if (variant->type == MADV_SOFT)
++		SKIP(return, "Soft offline test is not implemented.\n");
++
++	self->page_size = default_huge_page_size();
++	if (!self->page_size)
++		SKIP(return, "HugeTLB is not supported.\n");
++
++	addr = mmap(0, self->page_size, PROT_READ | PROT_WRITE,
++		    MAP_ANONYMOUS | MAP_PRIVATE | MAP_HUGETLB, -1, 0);
++	if (addr == MAP_FAILED)
++		SKIP(return, "mmap failed, not enough HugeTLB pages.\n");
++	memset(addr, 0xce, self->page_size);
++	nr_hugetlb_pages = hugetlb_nr_default_pages();
++
++	prepare(_metadata, self, addr);
++
++	ret = sigsetjmp(signal_jmp_buf, 1);
++	if (!self->injection_attempted) {
++		self->injection_attempted = true;
++		/*
++		 * memory_failure() sends SIGBUS before MADV_HWPOISON returns,
++		 * so only record it to check the return value: 0 means
++		 * memory_failure() recovered from the error.
++		 */
++		sigbus_record_only = 1;
++		err = variant->inject(self, addr);
++		sigbus_record_only = 0;
++		ASSERT_EQ(err, 0);
++		/* Accessing the HWPoison hugepage gets SIGBUS again. */
++		memset(&siginfo, 0, sizeof(siginfo));
++		FORCE_READ(*addr);
++	}
++
++	check(_metadata, self, addr, MADV_HARD_ANON_HUGETLB, ret);
++
++	/* The hugepage is no longer in the HugeTLB pool. */
++	ASSERT_EQ(hugetlb_nr_default_pages(), nr_hugetlb_pages - 1);
++
++	/* The raw HWPoison page is neither HugeTLB nor free. */
++	ASSERT_EQ(pageflags_get(self->pfn, self->kpageflags_fd, &pfn_flags), 0);
++	ASSERT_EQ(pfn_flags & (KPF_HWPOISON | KPF_HUGE | KPF_BUDDY),
++		  KPF_HWPOISON);
++
++	/* No page of the hugepage is freed to the buddy allocator. */
++	nr_pages = self->page_size / getpagesize();
++	for (i = 0; i < nr_pages; i++) {
++		ASSERT_EQ(pageflags_get(self->pfn + i, self->kpageflags_fd,
++					&pfn_flags), 0);
++		ASSERT_EQ(pfn_flags & KPF_BUDDY, 0);
++	}
++
++	ASSERT_EQ(munmap(addr, self->page_size), 0);
++}
++
+ static int prepare_file(const char *fname, unsigned long size)
+ {
+ 	int fd;
+diff --git a/tools/testing/selftests/mm/vm_util.h b/tools/testing/selftests/mm/vm_util.h
+index d32cb79d9905..19d3b46125e5 100644
+--- a/tools/testing/selftests/mm/vm_util.h
++++ b/tools/testing/selftests/mm/vm_util.h
+@@ -22,8 +22,10 @@
+ #define PM_SWAP                       BIT_ULL(62)
+ #define PM_PRESENT                    BIT_ULL(63)
+ 
++#define KPF_BUDDY                     BIT_ULL(10)
+ #define KPF_COMPOUND_HEAD             BIT_ULL(15)
+ #define KPF_COMPOUND_TAIL             BIT_ULL(16)
++#define KPF_HUGE                      BIT_ULL(17)
+ #define KPF_UNEVICTABLE               BIT_ULL(18)
+ #define KPF_HWPOISON                  BIT_ULL(19)
+ #define KPF_THP                       BIT_ULL(22)
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
