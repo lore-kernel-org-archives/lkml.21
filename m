@@ -1,69 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.44.14.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797099314;
-	b=egmo4cA5l6Np2IbWRxoplbOFHWsyegesJrct+GLbwyKPGsBGS6vtSS+e+6SQSeyyH7c/
-	 OB+Xx/w3tQeDiivsy6xjYm4JwXyWSXF8pDtnfCg9ZzIkRpBi8Yeh6TnHrIxhWMcJsuCQP
-	 a34FlLMdvfT7XL/A7cYvlcHsmb16Jc+HzZyKsRV+5PnZ1es/ZrOyjtydjUaRit8AUSIAr
-	 wK+DAXQ7RbXe1wJWn5g2acOTOh3HdjEtZRcDyxEdCQ58ybZ3Tih1kc8025I0+aGcWb3rG
-	 vblMBbZkdDNOinh1SD2N6JHXuRzITwdvTUvOYq0GjxxoaH/PZwdrZ8aYHYdcysmZr7A==
+	t=1797099352;
+	b=aCXep7eVAE85o6Gp5syeQZcezSesklriACe+YGjKLniaxEE0tDKFKEhttkfzUnOEU6KK
+	 +3YTdBX/mJl4gfKx6OiQj0mzZ6JmG32v9qqMbtUiLUhKKURNdtpKVJuu74Db14GOzpdwA
+	 hwwbug8xOxz+8OTooieUxZ+QXW5ZMk/y157fXfjqw7gndL/sJoFjpyFn0Jyj0k50tcbpX
+	 FWjWurIOuM9Xs3GvvEtfFsY9Hy4XDYoNJVQzLIzcJEtbdonIFSx/zlB0Q925a1u0t5o0p
+	 4mc44VNmhtUF7zI8odVXoi6GRNRyN4J1H4LALjL0xy6WNVVcEWMA874gyrL7x7AW10w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797099314;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=zSSCJw+kYraMZ1eIcWnUi8Dm1qPn432CiPXw2SuYAwA=;
-	b=g/oIREFoCnhvEVb7M3/DKF+1Awls9mJH8FcB8iUOkjLXgERTX/ZobpFAjPYJNMwXxJtz
-	 Ut7cLtgF5LcXeNiJ40q0a6MNv1eUy8MYIMyuJDAV7Y8I8OoezkKzgv+ruU+kvb/FtRSRQ
-	 xrq6bkTRWVPf/j7IoCt1kU2US7jFSGDpp5VDSC4zas6RTaAz15SROdpTFPzrHWPLvyuhO
-	 exkcdgasxpvmK5kmFs3BuA63cDPiqqfaKLOGoKQgYywwNkiLP/scIOAk8tCNF56dG3cqG
-	 taFSnAioXP6nslag68n5WzTL/sdjrCyGOOLbmGZUO3JF52Z2EdUBVYLn+/PKfQaXALw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797099352;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=p1G8bYLmff+PBVCUFj0q4JArIJT9Y3+Kz0BQwbB6m+I=;
+	b=zaxrakMjV9fycm350lBGbpJWNbVHy8QoOQ+NdKLRSaZqrPaz3xwQ2T2GDoP7qLpe7ybW
+	 aK1EcPMfj7TgsXjDQCzQzr4zYJc20LObdeM8Cu8hSWP4HkG5mOssHSYfN14XAlc89Lii2
+	 phIUMBBrAZBjO0wSs0PAeG/VtA0CdaVOAORbjBgHoFwme5XkaSBEuhf3VQa53Jh/boDHT
+	 2y7TBaUgBi9yn9Ar+1TQF5O0NMi5LEgQPdNCtymz2QkoHrJBd0/RIF48NAJZX2XCUCiS8
+	 OEIqgK5WJIrJAeMTDpM4UPKuI/vbpMNgwlMoRYYNnksGO1oJMLG4N+pV2Cm5xXlhZFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mfthesun.ru;
-	spf=pass smtp.mailfrom=mfthesun.ru;
-	dkim=pass header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=arensGtk;
-	arc=none smtp.remote-ip=31.44.14.20
-Received: from forward504d.mail.yandex.net (forward504d.mail.yandex.net [31.44.14.20])
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=ELBSOYKm;
+	arc=none smtp.remote-ip=109.224.244.20
+Received: from mail-24420.protonmail.ch (mail-24420.protonmail.ch [109.224.244.20])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59D51606A31A;
-	Sat, 12 Dec 2026 18:15:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59D51606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mfthesun.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mfthesun.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E90C9606A31A;
+	Sat, 12 Dec 2026 18:15:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E90C9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=arensGtk
-Received: from mail-nwsmtp-smtp-production-main-94 (mail-nwsmtp-smtp-production-main-94.yp-c.yandex.net)
-	by forward504d.mail.yandex.net (postfix) with ESMTPS id 943C31003AE;
-	Sat, 12 Dec 2026 21:15:03 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-94 with ESMTPSA id 0FarG8br68c0-5rqyaDbC;
-	Sat, 12 Dec 2026 21:15:02 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mfthesun.ru; s=mail;
-	t=1797099302; bh=zSSCJw+kYraMZ1eIcWnUi8Dm1qPn432CiPXw2SuYAwA=;
-	h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
-	b=arensGtkMZiMa8Qzr3l98XpVlfy8i05tztaPJvFrJsVy3TqD8HTQxTiOiazAmrmvi
-	 WWr0m9qW+bVgPNHQ0sXSsLxpGmRHtoqFEUqgo/GZ270e1sK44LwgYeETQfqKpiQhrD
-	 vNyZWiqraQHbHk9ACBjHSzwjO/g0/eLpGB2Jdzy0=
-Authentication-Results: mail-nwsmtp-smtp-production-main-94; dkim=pass header.i=@mfthesun.ru
-From: Denis Yakovlev <denis@mfthesun.ru>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	=?UTF-8?q?Eren=20=C3=96zen?= <erenozen@protonmail.com>,
-	Fuwei Xie <12313607@mail.sustech.edu.cn>,
-	Nikita Dubrovskih <testname142@gmail.com>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Denis Yakovlev <mfthesun@vivaldi.net>
-Subject: [PATCH v7 2/4] platform/x86: huawei-wmi: add keyboard backlight LED and timeout
-Date: Sat, 12 Dec 2026 21:08:41 +0300
-Message-ID: <20261212180843.352993-3-denis@mfthesun.ru>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212180843.352993-1-denis@mfthesun.ru>
-References: <20261212180843.352993-1-denis@mfthesun.ru>
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=ELBSOYKm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1797099348; x=1797358548;
+	bh=p1G8bYLmff+PBVCUFj0q4JArIJT9Y3+Kz0BQwbB6m+I=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=ELBSOYKmIEDYcLGHwZ7JEWXpCQqowyBUGbu83gc2eGwfIVIJwS+AAyRvvf1N/iw/J
+	 6X0KwS0Jp63L9zr09kUIrv47k30JpCkRZmZqP6PGFWep1aLSAyhwMKsjmsX638qfgl
+	 BSg3v2K8PI5epVGSu71GIr7BRXDkDEYaxqQFXWLNaxgOnWxIz+P+mEDvijYNAMQdVg
+	 KyrQ2Ny6W/FpAEHTdZWbZL9dwbInSFACb+K3udO79ftKA7LK6YXeRc0LOl6yP2OYhm
+	 /LrlvfkpnDkqdGUSrve6OqLgreLg5+hylMUfqceNXqR/CWWAin5ZJdcjhf3qwYqAg1
+	 v95pPlkPkxHpg==
+Date: Sat, 12 Dec 2026 18:15:38 +0000
+To: "D. Wythe" <alibuda@linux.alibaba.com>, Dust Li <dust.li@linux.alibaba.com>, Sidraya Jayagond <sidraya@linux.ibm.com>, Mahanta Jambigi <mjambigi@linux.ibm.com>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
+From: Yun Wang <arsenova@a7snv.com>
+Cc: Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>, Simon Horman <horms@kernel.org>, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, furina.see.fun@gmail.com
+Subject: [PATCH net] net/smc: reject CLC ACCEPT with version greater than SMC_V2
+Message-ID: <20261212181528.2778191-1-arsenova@a7snv.com>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: 820cf233f6b4be14187c6f11496df9e73cce412c
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,398 +61,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Denis Yakovlev <mfthesun@vivaldi.net>
+A malicious or misbehaving peer can send a CLC ACCEPT with
+hdr.version > SMC_V2 (3..15) and typev1 =3D=3D SMC_TYPE_D. Because
+smc_clc_wait_msg() only rejects version < SMC_V1 and
+smc_connect_check_aclc() checks aclc->hdr.version >=3D SMC_V2, the
+message is accepted and passed to smc_connect_ism() with
+ini->smcd_version clamped to SMC_V2.
 
-HONOR MagicBook laptops such as the MagicBook Pro 16 (2024, DRA-XX)
-control keyboard backlight via the HWMI methods \GKBM (0x1306), \SKBM
-(0x1406), \GKBT (0x1206) and \SKBT (0x1106), and emit WMI events
-0x2b1-0x2b4 when Fn+Space cycles modes (off, low, high, auto).
+Inside smc_connect_ism(), however, the V2 setup block is guarded by
+aclc->hdr.version =3D=3D SMC_V2, so smc_v2_determine_accepted_chid(),
+gid_ext, and first-contact extension handling are skipped entirely.
+This leaves ini->ism_selected at its default value of 0, which is the
+V1 device slot. On clients with only V2 ISM devices (such as
+CONFIG_DIBS_LO=3Dy loopback ISM or any PNETID-less V2-only ISM device),
+ini->ism_dev[0] is NULL, leading to a NULL pointer dereference in
+smc_conn_create() / smc_lgr_create():
 
-Register a platform::kbd_backlight LED class device with max_brightness=2
-(0=off, 1=low, 2=high) using LED_BRIGHT_HW_CHANGED when \GKBM/\SKBM
-are present and report a known mode, and expose stop_timeout when
-\GKBT/\SKBT are present.
+  BUG: kernel NULL pointer dereference, address: 0000000000000060
+  #PF: supervisor write access in kernel mode
+  #PF: error_code(0x0002) - not-present page
+  Oops: Oops: 0002 [#1] SMP NOPTI
+  RIP: 0010:_raw_spin_lock_bh+0x1c/0x30
+  Call Trace:
+   <TASK>
+   smc_conn_create+0x392/0x9c0
+   __smc_connect+0xcf8/0x1320
+   smc_connect+0x1bc/0x230
+   __sys_connect+0xc9/0x130
+   __x64_sys_connect+0x18/0x20
+   do_syscall_64+0xd1/0x4c0
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+   </TASK>
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-Raw EC modes, including AUTO, are preserved across suspend/resume using
-driver PM callbacks. The stop_timeout ABI accepts decimal values with
-s/m/h/d suffixes and reads back in seconds with an s suffix.
+Even when ini->ism_dev[0] is non-NULL, skipping the V2 block selects
+the wrong device slot and skips gid_ext and first-contact validation.
 
-Tested on HONOR MagicBook Pro 16 DRA-XX.
+Note that commit 277740023def ("net/smc: reject CHID-0 ACCEPT that
+matches an empty ism_dev slot") added a check inside
+smc_v2_determine_accepted_chid(), which only covers version =3D=3D SMC_V2
+and is bypassed when hdr.version > SMC_V2.
 
-Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
+Since a Linux SMC client never proposes a version higher than SMC_V2,
+reject any CLC ACCEPT with aclc->hdr.version > SMC_V2 in
+smc_connect_check_aclc() with SMC_CLC_DECL_VERSMISMAT so the client
+sends a CLC DECLINE and falls back to TCP. Leave smc_clc_wait_msg()
+unchanged so servers can continue to accept higher-version PROPOSAL
+messages and downgrade them to SMC_V2.
+
+SMC-R ACCEPT messages with version > SMC_V2 will now also decline and
+fall back to TCP instead of proceeding as SMC_V2. That is intentional:
+smc_connect_rdma() passes aclc->hdr.version straight to
+smc_clc_send_confirm(), so proceeding would echo an undefined CLC
+version back to the peer in the CONFIRM message.
+
+Validated without modifying the kernel in a QEMU VM (CONFIG_SMC=3Dy,
+CONFIG_DIBS_LO=3Dy, CONFIG_TUN=3Dy). The reproducer is a plain AF_SMC
+client and a userspace TUN peer doing:
+
+ 1. create a TUN device with 10.99.0.1/24; the peer address
+    10.99.0.2 is emulated by the userspace process itself,
+    which reads and writes raw IP/TCP frames on the TUN fd
+ 2. echo the SMC TCP option in the SYN-ACK
+ 3. read the CLC PROPOSAL (192 bytes) and reply with a 78-byte SMC-D
+    ACCEPT with hdr.version =3D 3, typev1 =3D SMC_TYPE_D, typev2 =3D 0 and
+    d1.chid =3D 0
+ 4. connect() to 10.99.0.2:12345 via AF_SMC; with the bug the client
+    panics, with the fix it sends a 44-byte V2 DECLINE and falls back
+    to TCP
+
+The fix was tested against this reproducer in the same QEMU VM (no SMC
+selftests exist under tools/testing/selftests/net/): the client now
+replies with the V2 CLC DECLINE (peer_diagnosis 0x030c0000,
+SMC_CLC_DECL_VERSMISMAT), falls back to TCP, and completes data
+transfer with no Oops or warnings.
+
+Fixes: a7c9c5f4af7f ("net/smc: CLC accept / confirm V2")
+Cc: stable@vger.kernel.org
+Assisted-by: DeepSeek:deepseek-v4.1-flash-1017
+Signed-off-by: Yun Wang <arsenova@a7snv.com>
 ---
- .../testing/sysfs-class-led-driver-huawei-wmi |  12 +
- drivers/platform/x86/huawei-wmi.c             | 280 +++++++++++++++++-
- 2 files changed, 284 insertions(+), 8 deletions(-)
- create mode 100644 Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
+ net/smc/af_smc.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi b/Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
-new file mode 100644
-index 000000000..11757daa7
---- /dev/null
-+++ b/Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
-@@ -0,0 +1,12 @@
-+What:		/sys/class/leds/platform::kbd_backlight/stop_timeout
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	platform-driver-x86@vger.kernel.org
-+Description:
-+		Read/write keyboard backlight auto-off timeout, provided by
-+		the huawei-wmi driver. Accepted values are 0..65535 seconds,
-+		with an optional suffix: 's' (seconds), 'm' (minutes),
-+		'h' (hours), or 'd' (days). Values are parsed in decimal.
-+		Writing 0 or 0s disables automatic turn-off. Reading returns
-+		the timeout in seconds followed by 's' (for example, "30s").
-+		Exposed only when the ACPI \GKBT and \SKBT methods are present.
-diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
-index 6671bdca1..2305d8b5a 100644
---- a/drivers/platform/x86/huawei-wmi.c
-+++ b/drivers/platform/x86/huawei-wmi.c
-@@ -39,6 +39,10 @@ enum {
- 	FN_LOCK_GET			= 0x00000604, /* \GFRS */
- 	FN_LOCK_SET			= 0x00000704, /* \SFRS */
- 	MICMUTE_LED_SET			= 0x00000b04, /* \SMLS */
-+	KBDLIGHT_TIMEOUT_SET		= 0x00001106, /* \SKBT */
-+	KBDLIGHT_TIMEOUT_GET		= 0x00001206, /* \GKBT */
-+	KBDLIGHT_MODE_GET		= 0x00001306, /* \GKBM */
-+	KBDLIGHT_MODE_SET		= 0x00001406, /* \SKBM */
- };
- 
- union hwmi_arg {
-@@ -65,6 +69,8 @@ struct huawei_wmi {
- 
- 	struct huawei_wmi_debug debug;
- 	struct led_classdev cdev;
-+	struct led_classdev kbd_cdev;
-+	bool kbd_available;
- 	struct device *dev;
- 
- 	struct mutex wmi_lock;
-@@ -94,6 +100,11 @@ static const struct key_entry huawei_wmi_keymap[] = {
- 	{ KE_IGNORE, 0x295, { KEY_KBDILLUMUP } },
- 	/* Touchpad disabled by the EC, see 0x283 */
- 	{ KE_KEY,    0x2a3, { KEY_TOUCHPAD_OFF } },
-+	/* Keyboard backlight mode changed by the EC (Fn+Space) */
-+	{ KE_IGNORE, 0x2b1, { KEY_KBDILLUMTOGGLE } },
-+	{ KE_IGNORE, 0x2b2, { KEY_KBDILLUMTOGGLE } },
-+	{ KE_IGNORE, 0x2b3, { KEY_KBDILLUMTOGGLE } },
-+	{ KE_IGNORE, 0x2b4, { KEY_KBDILLUMTOGGLE } },
- 	// Ignore Ambient Light Sensoring
- 	{ KE_KEY,    0x2c1, { KEY_RESERVED } },
- 	{ KE_END,	 0 }
-@@ -311,6 +322,236 @@ static int huawei_wmi_micmute_led_set(struct led_classdev *led_cdev,
- 	}
- }
- 
-+#define HWMI_KBD_MODE_OFF	0x02
-+#define HWMI_KBD_MODE_LOW	0x03
-+#define HWMI_KBD_MODE_HIGH	0x04
-+#define HWMI_KBD_MODE_AUTO	0x10
-+
-+static int huawei_wmi_kbd_mode_to_brightness(u8 mode)
-+{
-+	switch (mode) {
-+	case HWMI_KBD_MODE_OFF:
-+		return 0;
-+	case HWMI_KBD_MODE_LOW:
-+	case HWMI_KBD_MODE_AUTO:
-+		return 1;
-+	case HWMI_KBD_MODE_HIGH:
-+		return 2;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int huawei_wmi_kbd_mode_get(u8 *mode)
-+{
-+	u8 ret[0x100] = { 0 };
-+	int err;
-+
-+	err = huawei_wmi_cmd(KBDLIGHT_MODE_GET, ret, sizeof(ret));
-+	if (err)
-+		return err;
-+
-+	*mode = ret[1];
-+	return 0;
-+}
-+
-+static int huawei_wmi_kbd_mode_set(u8 mode)
-+{
-+	union hwmi_arg arg;
-+
-+	arg.cmd = KBDLIGHT_MODE_SET;
-+	arg.args[2] = mode;
-+	return huawei_wmi_cmd(arg.cmd, NULL, 0);
-+}
-+
-+static enum led_brightness huawei_wmi_kbd_led_get(struct led_classdev *led_cdev)
-+{
-+	u8 mode;
-+	int b;
-+
-+	if (huawei_wmi_kbd_mode_get(&mode))
-+		return 0;
-+
-+	b = huawei_wmi_kbd_mode_to_brightness(mode);
-+	return b < 0 ? 0 : b;
-+}
-+
-+static int huawei_wmi_kbd_led_set(struct led_classdev *led_cdev,
-+				  enum led_brightness brightness)
-+{
-+	static const u8 modes[] = {
-+		HWMI_KBD_MODE_OFF, HWMI_KBD_MODE_LOW, HWMI_KBD_MODE_HIGH,
-+	};
-+
-+	if (brightness >= ARRAY_SIZE(modes))
-+		return -EINVAL;
-+
-+	return huawei_wmi_kbd_mode_set(modes[brightness]);
-+}
-+
-+static int huawei_wmi_kbd_timeout_get(u16 *seconds)
-+{
-+	u8 ret[0x100] = { 0 };
-+	int err;
-+
-+	err = huawei_wmi_cmd(KBDLIGHT_TIMEOUT_GET, ret, sizeof(ret));
-+	if (err)
-+		return err;
-+
-+	*seconds = ret[1] | (ret[2] << 8);
-+	return 0;
-+}
-+
-+static int huawei_wmi_kbd_timeout_set(u16 seconds)
-+{
-+	union hwmi_arg arg;
-+
-+	arg.cmd = KBDLIGHT_TIMEOUT_SET;
-+	arg.args[2] = seconds & 0xff;
-+	arg.args[3] = (seconds >> 8) & 0xff;
-+	return huawei_wmi_cmd(arg.cmd, NULL, 0);
-+}
-+
-+static ssize_t stop_timeout_show(struct device *dev,
-+				 struct device_attribute *attr, char *buf)
-+{
-+	u16 seconds = 0;
-+	int err;
-+
-+	err = huawei_wmi_kbd_timeout_get(&seconds);
-+	if (err)
-+		return err;
-+
-+	return sysfs_emit(buf, "%us\n", seconds);
-+}
-+
-+static ssize_t stop_timeout_store(struct device *dev,
-+				  struct device_attribute *attr,
-+				  const char *buf, size_t count)
-+{
-+	u32 multiplier = 1;
-+	u32 seconds = 0;
-+	size_t len = count;
-+	u32 max;
-+	int err;
-+	size_t i;
-+
-+	if (len && buf[len - 1] == '\n')
-+		len--;
-+
-+	if (len) {
-+		switch (buf[len - 1]) {
-+		case 's':
-+			len--;
-+			break;
-+		case 'm':
-+			multiplier = 60;
-+			len--;
-+			break;
-+		case 'h':
-+			multiplier = 3600;
-+			len--;
-+			break;
-+		case 'd':
-+			multiplier = 86400;
-+			len--;
-+			break;
-+		}
-+	}
-+
-+	if (!len)
-+		return -EINVAL;
-+
-+	max = U16_MAX / multiplier;
-+	for (i = 0; i < len; i++) {
-+		u32 digit;
-+
-+		if (buf[i] < '0' || buf[i] > '9')
-+			return -EINVAL;
-+
-+		digit = buf[i] - '0';
-+		if (seconds > max / 10 ||
-+		    (seconds == max / 10 && digit > max % 10))
-+			return -ERANGE;
-+		seconds = seconds * 10 + digit;
-+	}
-+
-+	err = huawei_wmi_kbd_timeout_set(seconds * multiplier);
-+	if (err)
-+		return err;
-+
-+	return count;
-+}
-+
-+static DEVICE_ATTR_RW(stop_timeout);
-+
-+static umode_t huawei_wmi_kbd_attr_is_visible(struct kobject *kobj,
-+					      struct attribute *attr, int n)
-+{
-+	if (!acpi_has_method(NULL, "\\GKBT") || !acpi_has_method(NULL, "\\SKBT"))
-+		return 0;
-+
-+	return attr->mode;
-+}
-+
-+static struct attribute *huawei_wmi_kbd_attrs[] = {
-+	&dev_attr_stop_timeout.attr,
-+	NULL
-+};
-+
-+static const struct attribute_group huawei_wmi_kbd_group = {
-+	.is_visible = huawei_wmi_kbd_attr_is_visible,
-+	.attrs = huawei_wmi_kbd_attrs,
-+};
-+
-+static const struct attribute_group *huawei_wmi_kbd_groups[] = {
-+	&huawei_wmi_kbd_group,
-+	NULL
-+};
-+
-+static void huawei_wmi_kbd_led_setup(struct device *dev)
-+{
-+	struct huawei_wmi *huawei = dev_get_drvdata(dev);
-+	u8 mode = 0;
-+	int err;
-+
-+	huawei->kbd_available = false;
-+
-+	if (!acpi_has_method(NULL, "\\GKBM") || !acpi_has_method(NULL, "\\SKBM"))
-+		return;
-+
-+	err = huawei_wmi_kbd_mode_get(&mode);
-+	if (err || huawei_wmi_kbd_mode_to_brightness(mode) < 0)
-+		return;
-+	huawei->kbd_cdev.name = "platform::kbd_backlight";
-+	huawei->kbd_cdev.max_brightness = 2;
-+	huawei->kbd_cdev.brightness_set_blocking = huawei_wmi_kbd_led_set;
-+	huawei->kbd_cdev.brightness_get = huawei_wmi_kbd_led_get;
-+	huawei->kbd_cdev.flags = LED_BRIGHT_HW_CHANGED | LED_CORE_SUSPENDRESUME;
-+	huawei->kbd_cdev.groups = huawei_wmi_kbd_groups;
-+
-+	if (!devm_led_classdev_register(dev, &huawei->kbd_cdev))
-+		huawei->kbd_available = true;
-+}
-+
-+static void huawei_wmi_kbd_led_notify(int code)
-+{
-+	static const u8 modes[] = {
-+		HWMI_KBD_MODE_OFF, HWMI_KBD_MODE_LOW,
-+		HWMI_KBD_MODE_HIGH, HWMI_KBD_MODE_AUTO,
-+	};
-+	int b;
-+
-+	if (!huawei_wmi || !huawei_wmi->kbd_available)
-+		return;
-+
-+	b = huawei_wmi_kbd_mode_to_brightness(modes[code - 0x2b1]);
-+	if (b < 0)
-+		return;
-+
-+	led_classdev_notify_brightness_hw_changed(&huawei_wmi->kbd_cdev, b);
-+}
-+
- static void huawei_wmi_leds_setup(struct device *dev)
+diff --git a/net/smc/af_smc.c b/net/smc/af_smc.c
+index bfc0c7e71a12..7f97bbda4c59 100644
+--- a/net/smc/af_smc.c
++++ b/net/smc/af_smc.c
+@@ -1504,6 +1504,9 @@ static int smc_connect_ism(struct smc_sock *smc,
+ static int smc_connect_check_aclc(struct smc_init_info *ini,
+ =09=09=09=09  struct smc_clc_msg_accept_confirm *aclc)
  {
- 	struct huawei_wmi *huawei = dev_get_drvdata(dev);
-@@ -827,6 +1068,9 @@ static void huawei_wmi_process_key(struct input_dev *idev, int code)
- 		kfree(response.pointer);
- 	}
- 
-+	if (code >= 0x2b1 && code <= 0x2b4)
-+		huawei_wmi_kbd_led_notify(code);
++=09if (aclc->hdr.version > SMC_V2)
++=09=09return SMC_CLC_DECL_VERSMISMAT;
 +
- 	key = sparse_keymap_entry_from_scancode(idev, code);
- 	if (!key) {
- 		dev_info(&idev->dev, "Unknown key pressed, code: 0x%04x\n", code);
-@@ -902,28 +1146,46 @@ static int huawei_wmi_probe(struct platform_device *pdev)
- 	platform_set_drvdata(pdev, huawei_wmi);
- 	huawei_wmi->dev = &pdev->dev;
- 
-+	if (wmi_has_guid(HWMI_METHOD_GUID)) {
-+		mutex_init(&huawei_wmi->wmi_lock);
-+
-+		huawei_wmi_leds_setup(&pdev->dev);
-+		huawei_wmi_kbd_led_setup(&pdev->dev);
-+		huawei_wmi_fn_lock_setup(&pdev->dev);
-+		huawei_wmi_battery_setup(&pdev->dev);
-+		huawei_wmi_debugfs_setup(&pdev->dev);
-+	}
-+
- 	while (*guid->guid_string) {
- 		if (wmi_has_guid(guid->guid_string)) {
- 			err = huawei_wmi_input_setup(&pdev->dev, guid->guid_string);
- 			if (err) {
- 				dev_err(&pdev->dev, "Failed to setup input on %s\n", guid->guid_string);
--				return err;
-+				goto err_input;
- 			}
- 		}
- 
- 		guid++;
- 	}
- 
--	if (wmi_has_guid(HWMI_METHOD_GUID)) {
--		mutex_init(&huawei_wmi->wmi_lock);
-+	return 0;
- 
--		huawei_wmi_leds_setup(&pdev->dev);
--		huawei_wmi_fn_lock_setup(&pdev->dev);
--		huawei_wmi_battery_setup(&pdev->dev);
--		huawei_wmi_debugfs_setup(&pdev->dev);
-+err_input:
-+	while (guid > huawei_wmi_events_id_table) {
-+		guid--;
-+		if (wmi_has_guid(guid->guid_string))
-+			huawei_wmi_input_exit(&pdev->dev, guid->guid_string);
- 	}
- 
--	return 0;
-+	huawei_wmi->kbd_available = false;
-+
-+	if (wmi_has_guid(HWMI_METHOD_GUID)) {
-+		huawei_wmi_debugfs_exit(&pdev->dev);
-+		huawei_wmi_battery_exit(&pdev->dev);
-+		huawei_wmi_fn_lock_exit(&pdev->dev);
-+	}
-+
-+	return err;
- }
- 
- static void huawei_wmi_remove(struct platform_device *pdev)
-@@ -937,6 +1199,8 @@ static void huawei_wmi_remove(struct platform_device *pdev)
- 		guid++;
- 	}
- 
-+	huawei_wmi->kbd_available = false;
-+
- 	if (wmi_has_guid(HWMI_METHOD_GUID)) {
- 		huawei_wmi_debugfs_exit(&pdev->dev);
- 		huawei_wmi_battery_exit(&pdev->dev);
--- 
-2.53.0
+ =09if (aclc->hdr.version >=3D SMC_V2) {
+ =09=09if ((aclc->hdr.typev1 =3D=3D SMC_TYPE_R &&
+ =09=09     !smcr_indicated(ini->smc_type_v2)) ||
+--=20
+2.56.1
+
 
