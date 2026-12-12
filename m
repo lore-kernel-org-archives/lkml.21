@@ -1,109 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.252.153.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797034736;
-	b=N4wALHMmBlgbfptCcnUXD3brnoOhuxsNu+uM9vIDaNSN3msfGFYpb31/C9YOCwEl/qPg
-	 fpr36PzYqZHyfOTzNO/sx2+EC4DIP4dHgVfespPaQfNmr4/syyhrs9/wQVmI1JQidbG4m
-	 0N7NYy9ymD482KsjpKjCn1/LVMbqhymTbxJOdjuyNpeP7QDrN74hkJZZtuDArt86az+dy
-	 3FWLmqNIW4HZsDNAA4W0ybntyVuRyxLTg5FZUYyEn1fX1aLYFKKgMtdc//EtUC0PRM9Pv
-	 3rXRxQQ6IC5o76MeBEfenhJmlTUXPsg+QEzMRcpGoFVFBXhXPTPz1rJJ1wtoAaaTHTQ==
+	t=1797035045;
+	b=Cx2p3g8SWDbzOtVipp5fRa7zD0gcqqa1d/zRgJG3I+LVYuMo5DtHuHMVbwhKRLoNa2mc
+	 NRCSKj5u3KaP+BUOFtAL6EHL49NIrytYvEGrHIeL6M40LAXhCs+12MwRd7giH514AMdG7
+	 tnGuOkIDh62qYQJYBU6QCxk550hh5mU+Go1MLiIxT02zFvqfX9r0Qb1PYV2IsUB0Kw0eM
+	 NA2VRGrSMY3tYZ9fOQCRqPkvh/C5QRt6VLbpbTo0epzLvvmX/PnfOJ1IhwJE12d/RUmU6
+	 m6tZg+6NwfWgrfhA/vbXGYUVO5LnJ0jttwrrbE5T0CN4OesS1E2ZayaqwxHUnFFmUHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797034736;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=hOx+dM1+/U8TZbktRgg1wL5nTUJ8R8/4fwklhYIWtvc=;
-	b=SzySc7YhBXuu/I3A1VpfMTiE673+9SFb7RG+rbC5KdOeAtGYBqd5cunzYFQyChQV1AIK
-	 /bv8EMVdpZo2P280RUeaiWXqae2NyKLvJbZnsqBVzGBq+chjoKyGZpzhxBFmCUNKBL986
-	 mPnADXVMiClbt5yznibEIW+vzBpTQ5cNnY2bBLPY86Yp67KvpEM8alGP0sI6fFJqmIx5+
-	 kJK1SybvCX0I4GzJ9nOYLtkTF2NV+u8yYmF4iD0c90kMiWSUUOZ4CtydpwR53QP9IOSnF
-	 pwMgJ+EOYZ11ZPg60ZI+0dagenNGvxdIpDDp5RjN8NtKE66N9wlrRhR+RNyF0Zll0+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797035045;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Riseup-User-ID:Received:
+	 Message-ID:Date:MIME-Version:To:Cc:References:Subject:
+	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type;
+	bh=JCRz6Y7IagWHiu6GFJpKegCZF6FSXc0+xPDR/PnmBrY=;
+	b=IHI+4l7c/yoXCZaHEzLGbWUyphmp/ph1QfalvBh3ATh8Ko3Eg0h2BOhwtpzL90ZxX37V
+	 W41JaayHJmS5GQRgSnMDB5CRUWkNGPOF4SBQqLuimUJtm38U9wUhoNSkr7jNjfR/gISYo
+	 9m5jxXf92Yl5qZoWK3Iz4A+ja7ivVp9gGaA+s8qBsKD5+8cP1kqv8uhKNggTyEfdUDMUT
+	 bH0dDZ9BDRaHeFexL5yeypdnbs3NaQcw2TUo75/obXz6fLsQnpNbXc7B5RpaR7gFqOXcj
+	 c7CcTt8b3YLgSUT3RAoFRW1OclMNciZ7OhDRnuZYZpkJXdhzaXjtQLNmQ1bvB7VczJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=QzMwY82Z;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=riseup.net;
+	spf=pass smtp.mailfrom=riseup.net;
+	dkim=pass header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b="LGQcnV/p";
+	arc=none smtp.remote-ip=198.252.153.6
+Received: from mx0.riseup.net (mx0.riseup.net [198.252.153.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 243F8606A327
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 00:18:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 243F8606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42086606A31A;
+	Sat, 12 Dec 2026 00:24:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42086606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riseup.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riseup.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=QzMwY82Z
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso3029462c88.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:18:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797034734; x=1797639534; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hOx+dM1+/U8TZbktRgg1wL5nTUJ8R8/4fwklhYIWtvc=;
-        b=QzMwY82Z2i1mf5QFZAwYHTrAhIVrgh1iskwpuynXBgHxKwjeejwUpzcDGjex0oijyD
-         CSw9VClZEoM4IqIoaJsR2v81z4H03yBOl8e1tWS9QytKWkX16TQWN1io6sFdyYks3rUM
-         wXZBbCbAuI4AitpM3WdYR7lw9qBDpFwUUVD5w=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797034734; x=1797639534;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=hOx+dM1+/U8TZbktRgg1wL5nTUJ8R8/4fwklhYIWtvc=;
-        b=vPQ5uTuyt4tOXb91rK6XDz0FnKhZ3QzwtTginrISoCiNH/OhjQCxjHKj8sseqILUcB
-         cBMe5ozRK2ZMfCowthy5Qf4m0o96IpUuVWP+IRhAASGWZPDJsxHyimhRBN3VoScTxEWD
-         Q9oyUHuv7QqM7UjtnQAJ250uF8QUDqBKZ72lOv0Yz+ByhMKj4dl/zB72NmLf3dJnG78M
-         Y/+kBO1/Z103WO70laynPY7thpx3RMBRop8d3ow4pkWPsg6bBKZqQfjVSRorVWQpssJ3
-         wUxmp0SGPThxllM8P51En+3Icz0v5MZI8kixN11k2aLyuxVr5FEmNFtxCnRhWYxpOFV4
-         7lnw==
-X-Forwarded-Encrypted: i=1; AL+hErF3lzi2QwQznkfB9lBmFAIFLafRaAcJd3wG5x3zgYvUxMjbgujmFPTGhNI+ZVzOYndWP4IVFy1hV45YYrU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/d6/mJekyTZFR1DspWBAZx3eLSb3LCtEkvaV9xVH6QaIslzV0b
-	QALVqVA0fq7/PS/TinDuAK4n20bQPjMgzltTJvwQfQsJxN5sALftGdC6HU2AWnQ7xA==
-X-Gm-Gg: AZFdTZdMrpE2X/qj4EU5PFUSoE0k2dmCEtg7ZOiDZl58c5/HyYYbCrHG/P3kJqpPJ5+
-	Tv6YgsZfsojGk/E0FIl6VZG60HamMXXLo9vlLJATjKBDEuzISCNPv1nOxkn/Hq5MnrWW6uDtHoc
-	cAS8gDpWRY+5YSnRuVeZaNt6ldqcrK4VzLVoGZBfuseGE8yml1k7T4Nluu4GoTmxx8fM10f1vNM
-	CWM5isCbprONzebk3VKPXsXV0Mpll3h1nb7Lh17Pi1LCE70FNE8VtyabzUWZYRLba/h6uz00zyA
-	aBbqg09TaHZmOp39ncRL1J2Zu4s+v+FPuRCyAiaUzNaGGTspJwJPW8Dz1VUEhIG/T8lzaZTLEMK
-	1Pr9cS6panyvPKQ15PoMDMPTN2e3OdOZMnYlWwi9VjPo0y9c7RqUexXeP2y6iX9yviwMb18YqJk
-	vVSdEPIETene2RJEUWZUrE3cu8d78phLTwNhaP6GAHJzcYsBU+hv6AWH4LdJ/Q18az9JXS70ORe
-	ZIiOMgx3Je4iAbsIotMxGFSnmCE3yfRWIrZvqRiEk5fa8dDtCl38KLF4dCsFdhtDz8QhO74H8pE
-	+9uQ+hA6aZHd/0VBSGesi4pf3HX9w4+2Woqe5YhMt9VlEfsIYJxIIKCK4wzS1bPg6zJH/dkUIVb
-	QrLEGY01SfPb4kg==
-X-Received: by 2002:a05:701b:2406:b0:1b2:559b:67ed with SMTP id a92af1059eb24-1b621bd190emr256146c88.26.1797034734065;
-        Fri, 11 Dec 2026 16:18:54 -0800 (PST)
-Received: from localhost ([2a00:79e0:2e7c:8:216c:74e7:c388:89e3])
-        by smtp.gmail.com with UTF8SMTPSA id a92af1059eb24-1b622068077sm707194c88.2.2026.12.11.16.18.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 16:18:53 -0800 (PST)
-Date: Fri, 11 Dec 2026 16:18:51 -0800
-From: Brian Norris <briannorris@chromium.org>
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Radu Rendec <radu@rendec.net>,
-	Jakub =?utf-8?B?R8WCb3dhY2tp?= <jglow@google.com>,
-	linux-clk@vger.kernel.org, Douglas Anderson <dianders@chromium.org>,
-	devicetree@vger.kernel.org, linux-pm@vger.kernel.org,
-	Mariano Marciello <mmarciello@google.com>,
-	google-soc@lists.linux.dev
-Subject: Re: [PATCH v2 3/9] pmdomain: google: Add CPM power-domain driver
-Message-ID: <axyS6z5thLT99u0h@google.com>
-References: <20261125000349.3385325-1-briannorris@chromium.org>
- <20261124160343.v2.3.I42273470eab028b2ae2e128d338783b5bdcb4e55@changeid>
- <CAPx+jO_Pjjqu3usy1XczyvMOH-Q+tgkZZF5xfTBpxFDJsAAgiA@mail.gmail.com>
- <axsFEJe0WMpfkRtH@google.com>
- <CAPx+jO_n4JfHynP982fyUNq32m=HFnzo-6biweDZtCnkPWqc8w@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b=LGQcnV/p
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=riseup.net; s=squak;
+	t=1797035039; bh=JCRz6Y7IagWHiu6GFJpKegCZF6FSXc0+xPDR/PnmBrY=;
+	h=Date:To:Cc:References:Subject:From:In-Reply-To:From;
+	b=LGQcnV/pROsn7hVzGOckOJl9NVJ0NjAlBw5StLFRC74d0Pn2wMGv4uhu7xj1RfwuH
+	 3jlldD3sIaOETUu4tAqQNkzzj/sG4SRTt8tP6uC+oPUltUBUew2J9QK20BsuBJJ7Dp
+	 k9CR+AEliz+n9H2rD9mfoAniFrwk6IK2m4+i/f8Y=
+Received: from fews03-sea.riseup.net (fews03-sea-pn.riseup.net [10.0.1.153])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx0.riseup.net (Postfix) with ESMTPS id 4jmRy72cQpz9s6j;
+	Sat, 12 Dec 2026 00:23:59 +0000 (UTC)
+X-Riseup-User-ID: E3ED730D3B72044FEC35B0FA84827B02DC49B6C06F5E6E1414A05DAAFC0D6383
+Received: from [127.0.0.1] (localhost [127.0.0.1])
+	 by fews03-sea.riseup.net (Postfix) with ESMTPSA id 4jmRy551hBz1xs2;
+	Sat, 12 Dec 2026 00:23:57 +0000 (UTC)
+Message-ID: <372124e9-3c2d-4cc5-afeb-5fba4a5d32fa@riseup.net>
+Date: Sat, 12 Dec 2026 00:23:49 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,278 +60,201 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAPx+jO_n4JfHynP982fyUNq32m=HFnzo-6biweDZtCnkPWqc8w@mail.gmail.com>
+To: ckeepax@opensource.cirrus.com
+Cc: broonie@kernel.org, lgirdwood@gmail.com, linux-sound@vger.kernel.org,
+ linux-kernel@vger.kernel.org, patches@opensource.cirrus.com
+References: <20261209112127.3269002-1-ckeepax@opensource.cirrus.com>
+ <axlCcWKwd2vSnWhe@opensource.cirrus.com>
+ <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
+ <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
+Subject: Re: [PATCH] ASoC: wm8731: Power blocks before ACTIVE and OUTPD
+Content-Language: en-US
+From: Rafael Diniz <rafael@riseup.net>
+Autocrypt: addr=rafael@riseup.net; keydata=
+ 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
+In-Reply-To: <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------XoUzjRz1Vw0YY0X2RmhEPX1F"
 
-Hi Ulf,
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------XoUzjRz1Vw0YY0X2RmhEPX1F
+Content-Type: multipart/mixed; boundary="------------BIDnWBzr3Ruxj3b4ukDDRUhG";
+ protected-headers="v1"; hp="clear"
+Message-ID: <372124e9-3c2d-4cc5-afeb-5fba4a5d32fa@riseup.net>
+Date: Sat, 12 Dec 2026 00:23:49 +0000
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+To: ckeepax@opensource.cirrus.com
+Cc: broonie@kernel.org, lgirdwood@gmail.com, linux-sound@vger.kernel.org,
+ linux-kernel@vger.kernel.org, patches@opensource.cirrus.com
+References: <20261209112127.3269002-1-ckeepax@opensource.cirrus.com>
+ <axlCcWKwd2vSnWhe@opensource.cirrus.com>
+ <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
+ <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
+Subject: Re: [PATCH] ASoC: wm8731: Power blocks before ACTIVE and OUTPD
+Content-Language: en-US
+From: Rafael Diniz <rafael@riseup.net>
+Autocrypt: addr=rafael@riseup.net; keydata=
+ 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
+In-Reply-To: <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
 
-On Fri, Dec 11, 2026 at 11:55:19AM +0100, Ulf Hansson wrote:
-> On Thu, Dec 10, 2026 at 9:01 PM Brian Norris <briannorris@chromium.org> wrote:
-> >
-> > Hi Ulf,
-> >
-> > On Thu, Dec 10, 2026 at 03:58:20PM +0100, Ulf Hansson wrote:
-> > > On Wed, Nov 25, 2026 at 1:07 AM Brian Norris <briannorris@chromium.org> wrote:
-> > > >
-> > > > The Central Power Manager (CPM) is a co-processor on the Google Tensor
-> > > > SoCs, as used on Pixel phones. Among other features, CPM manages most of
-> > > > the power domains on these SoCs. We talk to the CPM over a pair of
-> > > > mailboxes, and we hide many of these details beneath a
-> > > > cpm_send_message() API.
-> > > >
-> > > > Tensor SoCs consist of various regions called Subsystem Wrappers
-> > > > (SSWRP). SSWRPs and their sub-domains can be powered on and off by
-> > > > interfacing with the Local Power and Clock Manager (LPCM) associated
-> > > > with each SSWRP. Thus, the power-domain mapping tends to consist of a
-> > > > "LPCM ID" (the SSWRP) and a "subdomain ID", although the mappings are
-> > > > complicated enough we simply expose a single "power domain ID" in the
-> > > > device tree binding, and figure out the rest of the details by per-SoC
-> > > > tables.
-> > > >
-> > > > Most of the complexity in this driver is in the hardware tables, and the
-> > > > mappings between domains.
-> > > >
-> > > > Because it may be useful both for reviewers familiar with the downstream
-> > > > Linux support for these devices, or for future developers looking at
-> > > > adapting/improving/adding further features later on, it's worth noting
-> > > > some major deviations from the downstream drivers:
-> > > >
-> > > >  * Use auxiliary_bus. The whole CPM-interface structure was reworked for
-> > > >    upstream Linux, so rather than a bunch of DT nodes and platform
-> > > >    devices, most/all CPM services are simply instantiated as auxiliary
-> > > >    devices from the CPM driver, and share the same CPM DT node.
-> > > >
-> > > >  * As a corollary to the DT restructuring: we eliminate the use of
-> > > >    per-domain DT nodes. Downstream DTs would describe each power domain
-> > > >    as its own node (with #power-domain-cells = <0>), and a variety of
-> > > >    custom DT properties ("irq-safe", "always-on"). These are all encoded
-> > > >    in the driver's per-SoC tables instead, and devices simply use a
-> > > >    single cell (power domain ID) to refer to which domain they use.
-> > > >
-> > > >  * Use devm more heavily
-> > > >
-> > > >  * Drop 'no-auto-resume' feature. This was a Pixel optimization to avoid
-> > > >    excessive power-on latency during system resume. It required unsound
-> > > >    overrides to basic genpd functionality. I assume it should be
-> > > >    replaced by more aggressive use of direct-complete eventually.
-> > > >
-> > > >  * Drop CPM_LGA_LSIO_S_CLI_GPIO_IRQ_SAFE_ID,
-> > > >    CPM_LGA_LSIO_N_CLI_GPIO_IRQ_SAFE_ID, and
-> > > >    CPM_LGA_LSIO_E_CLI_GPIO_IRQ_SAFE_ID. They were not actually used
-> > > >    downstream.
-> > > >
-> > > >  * Drop debugfs test helpers
-> > > >
-> > > >  * Replace a downstream "GENPD_FLAG_ALWAYS_ON" (but only during system
-> > > >    suspend) feature with simply applying GENPD_FLAG_ACTIVE_WAKEUP to the
-> > > >    SSWRP_AOC domain. This domain is for an "Always On Compute" subsystem
-> > > >    on the SoC, but it also can be powered off temporarily for reset or
-> > > >    similar. Any drivers for this component should simply manage its
-> > > >    wakeup status properly, to ensure it stays "on" in the appropriate
-> > > >    system suspend states.
-> > > >
-> > > > Signed-off-by: Brian Norris <briannorris@chromium.org>
-> > > > ---
-> > > >
-> > > > Changes in v2:
-> > > >  * Move pmdomain per-SoC info from .h to .c file
-> > > >  * Remove custom pmdomain debugfs 'state' (get/set on/off) file
-> > > >  * Restructure pmdomain SoC tables for simplicity and readability
-> > > >  * adapt to cpm_* interface changes (devm_cpm_register_rx_callback(),
-> > > >    ...)
-> >
-> >
-> > > > diff --git a/drivers/pmdomain/google/cpm-power-lga.c b/drivers/pmdomain/google/cpm-power-lga.c
-> > > > new file mode 100644
-> > >
-> > > [...]
-> > >
-> > > > +static const struct cpm_power_domain_desc lga_pm_domains[] = {
-> > > > +       [PD_SSWRP_AOC] = {
-> > > > +               .name = "sswrp-aoc-pd",
-> > > > +               .type = CPM_PD_LPB,
-> > > > +               .lpb_id = LPB_ID_AOC,
-> > > > +               .flags = GENPD_FLAG_ACTIVE_WAKEUP,
-> > > > +               .on_at_init = true,
-> > > > +       },
-> > > > +       [PD_AOC_CORE] = {
-> > > > +               .name = "aoc-core-pd",
-> > > > +               .type = CPM_PD_LPCM,
-> > > > +               .lpcm_id = LPCM_GENPD_SSWRP_AOC,
-> > > > +               .subdomain_id = SUB_AOC_CORE,
-> > > > +               .on_at_init = true,
-> > > > +               .parent_id = PD_SSWRP_AOC,
-> > >
-> > > I think it's better to model the PM domain hierarchy properly with
-> > > separate PM domains/genpds.
-> >
-> > To be clear, I think I'm already doing this? See how cpm-power.c
-> > registers all domains (pm_genpd_init()) and then for those with
-> > .parent_id, locates the proper parent and calls
-> > pm_genpd_add_subdomain().
-> >
-> > > Moreover, we have generic power domain DT
-> > > bindings to use to describe parent/childs domains, I think it would be
-> > > better to use them rather than hard coding them here.
-> >
-> > May I ask: why? It feels like this complicates things (see below), and
-> > I'm not sure where it really reduces hard coding or makes things more
-> > flexible -- we need fairly large tables of fixed per-SoC details in
-> > either case, but now we need to split them across DT and driver, and
-> > avoid any mismatches.
-> >
-> > Is the main advantage in utilizing shared registration code (at the
-> > expense of a more complex DT binding)?
-> 
-> By describing them in DT, we can allow fw_devlink to see them and all
-> that comes with it.
+--------------BIDnWBzr3Ruxj3b4ukDDRUhG
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: base64
 
-What are those benefits? Notably, I think you're not actually suggesting
-a new 'struct device' in here, and fw_devlink only operates at that
-level. So I don't think there are any new devlinks here that didn't
-already exist.
+T24gV2VkLCBEZWMgMDksIDIwMjYgYXQgMTI6MjA6MTdQTSArMDAwMCwgTWFyayBCcm93biB3
+cm90ZToNCj4gT24gV2VkLCBEZWMgMDksIDIwMjYgYXQgMTE6NTg6NDFBTSArMDAwMCwgQ2hh
+cmxlcyBLZWVwYXggd3JvdGU6DQo+DQo+ID4gUHJvYmFibHkgYSBiaXQgb2YgYSBxdWVzdGlv
+biBpZiBvbmUgd2FudHMgdGhlIGNvbnZlcnRlcnMgdG8gcG93ZXINCj4gPiB1cCBpbiB0aGF0
+IGNhc2UgYXMgd2VsbCwgc2luY2UgSSBndWVzcyBpdCBtaWdodCB3ZWxsIG1ha2Ugc2Vuc2UN
+Cj4gPiB0byBzdGFydCBhIGNhcHR1cmUgZnJvbSB0aGUgbGluZSBieXBhc3MgY2FzZS4NCj4N
+Cj4gPiBJbiB3aGljaCBjYXNlIHRoZSBDb252ZXJ0ZXJzIFBvd2VyIHdpZGdldCBwcm9iYWJs
+eSBuZWVkcyBsaW5rZWQNCj4gPiB0byBPdXRwdXQgTWl4ZXIgdG9vLiBCdXQgbGV0IG1lIGtu
+b3cgd2hhdCB5b3UgdGhpbmsuDQo+DQo+IEkgZG9uJ3Qgc3VwZXIgY2FyZSBidXQgdGhlIGNh
+cHR1cmUgYW5kIGJ5cGFzcyBjYXNlIGRvZXMgc291bmQgbGlrZSBhDQo+IHBsYXVzaWJsZSB0
+aGluZyB5b3UgbWlnaHQgd2FudCB0byBkbyAocmVjb3JkIGFuZCBtb25pdG9yKS4NCg0KVGhh
+bmtzIENoYXJsZXMsIHRoaXMgd29ya3MgaGVyZSBhbmQgaXMgbXVjaCBzaW1wbGVyIHRoYW4g
+bXkgdjYsIHNvDQpwbGVhc2UgZHJvcCB2NiBpbiBmYXZvdXIgb2YgdGhpcyBwYXRjaC4NCg0K
+SSB0ZXN0ZWQgaXQgdGhlIHNhbWUgd2F5IGFzIHY2LCBvbiB0aGUgQXVkaW9JbmplY3RvciBj
+YXJkIChjb2RlYyBhcw0KY2xvY2sgcHJvdmlkZXIsIDk2IGtIeiwgUzMyX0xFKTogYSByZWdp
+c3RlciB0cmFjZSwgdGhlbiAzMCByZXN0YXJ0cw0Kb2Ygb3VyIGRhZW1vbiwgYnVpbHQgd2l0
+aG91dCBpdHMgdXNlci1zcGFjZSB3b3JrYXJvdW5kLiBBbGwgMzAgaGVhcmQNCnRoZSB0ZXN0
+IHRyYW5zbWlzc2lvbiwgZXZlcnkgZnJhbWUgb2YgaXQuDQoNClRoZSB3cml0ZXMgdG8gUjYg
+YW5kIFI5LCBzdGFydGluZyBmcm9tIFI2ID0gN2U6DQoNCiAgIGNhcHR1cmUgYWxvbmU6ICBS
+NiA1ZSAoT1NDKSwgNTIgKEFEQywgREFDKSwgUjkgMQ0KICAgICAgICAgICBlbmRzOiAgIFI5
+IDAsIFI2IDVlLCA3ZQ0KICAgcGxheWJhY2sgYWxvbmU6IFI2IDVlLCA1MiwgUjkgMSwgUjYg
+NDIgKE9VVFBEKQ0KICAgICAgICAgICBlbmRzOiAgIFI2IDUyLCBSOSAwLCBSNiA1ZSwgN2UN
+CiAgIGEgc2Vjb25kIHN0cmVhbSBzdGFydGluZyBvciBzdG9wcGluZyB1bmRlciB0aGUgZmly
+c3Q6IG5vIHdyaXRlcw0KICAgYnlwYXNzIGFsb25lOiAgIFI2IDZlIChPVVRQRCkgYW5kIGJh
+Y2ssIFI5IHVudG91Y2hlZA0KDQpUaGUgbGluZSBpbnB1dCBpcyBuZXZlciBwb3dlcmVkIGRv
+d24gb24gdGhpcyBjYXJkICh0aGUgbWFjaGluZSBkcml2ZXINCmluIHRoZSBSYXNwYmVycnkg
+UGkgdHJlZSBoYXMgaXRzIExpbmUgSW4gcm91dGUgdGhlIHdyb25nIHdheSByb3VuZCksIHNv
+DQp0aGUgdHJhY2UgY2FuJ3Qgc2hvdyBMSU5FSU5QRCwgYW5kIHRoZSBtaWMgd2Fzbid0IHNl
+bGVjdGVkLiBGcm9tIHRoZQ0KY29kZSBib3RoIGFyZSB3cml0dGVuIGluIHRoZSBzYW1lIFI2
+IHdyaXRlIGFzIEFEQ1BEL0RBQ1BELCBiZWZvcmUNCkFDVElWRSwgd2hpY2ggaXMgd2hhdCB3
+ZSB3YW50Lg0KDQpSZWNvcmQgYW5kIG1vbml0b3IgYWxyZWFkeSB3b3JrcyB3aXRoIHRoZSBw
+YXRjaCBhcyBpdCBpcy4gV2l0aCB0aGUNCmJ5cGFzcyBvbiwgYSBjYXB0dXJlIHdyaXRlcyBS
+NiA0ZSAoT1NDKSwgNDIgKEFEQywgREFDKSwgdGhlbiBSOSAxLCBhbmQNCnRha2VzIHRoZW0g
+ZG93biBpbiByZXZlcnNlIHdoZW4gaXQgc3RvcHMsIGxlYXZpbmcgdGhlIG91dHB1dHMgdXAu
+DQpUdXJuaW5nIHRoZSBieXBhc3Mgb24gYW5kIG9mZiB1bmRlciBhIHJ1bm5pbmcgY2FwdHVy
+ZSB3cml0ZXMgT1VUUEQNCm9ubHkuDQoNClNvIEknZCBsZWF2ZSB0aGUgcm91dGVzIGFzIHRo
+ZXkgYXJlLiBUaGUgYnlwYXNzIGlzIGFuYWxvZyBhbmQgZG9lc24ndA0KbmVlZCB0aGUgaW50
+ZXJmYWNlOyB0aGUgZHJpdmVyIG5ldmVyIHNldCBBQ1RJVkUgZm9yIGl0IGJlZm9yZSBlaXRo
+ZXIuDQpMaW5raW5nIEFDVElWRSBhbG9uZSB0byB0aGUgT3V0cHV0IE1peGVyIHdvdWxkIGJy
+aW5nIGJhY2sgdGhlIHByb2JsZW0NCnRoaXMgcGF0Y2ggZml4ZXM6IHdpdGggdGhlIGJ5cGFz
+cyBvbiwgQUNUSVZFIHdvdWxkIGJlIHNldCB3aGlsZSB0aGUNCmNvbnZlcnRlcnMgYXJlIGRv
+d24sIGFuZCBhIGNhcHR1cmUgc3RhcnRlZCBsYXRlciB3b3VsZCBwb3dlciB0aGUgQURDDQph
+bmQgREFDIHdpdGggQUNUSVZFIGFscmVhZHkgc2V0LiBMaW5raW5nIGJvdGggQUNUSVZFIGFu
+ZCBDb252ZXJ0ZXJzDQpQb3dlciB0byB0aGUgT3V0cHV0IE1peGVyIHdvdWxkIGJlIGNvcnJl
+Y3QsIGJ1dCBpdCBrZWVwcyBib3RoDQpjb252ZXJ0ZXJzIHBvd2VyZWQgd2hlbmV2ZXIgb25s
+eSB0aGUgYnlwYXNzIGlzIGluIHVzZSwgYW5kIGEgY2FwdHVyZQ0KYnJpbmdzIHRoZW0gdXAg
+aW4gdGhlIHJpZ2h0IG9yZGVyIGFueXdheS4NCg0KVGVzdGVkLWJ5OiBSYWZhZWwgRGluaXog
+PHJhZmFlbEByaXNldXAubmV0Pg0KDQpUaGFua3MsDQpSYWZhZWwNCg==
 
-> > > Please see the power-domains-child-ids DT property along with the
-> > > genpd of helper function of_genpd_add_child_ids().
-> >
-> > I'm not sure if I understand your full suggestion, so I'd like to map
-> > out what I'm interpreting, and see whether the implications make sense.
-> >
-> > For the DT: it currently looks like:
-> >
-> >         cpm: power-controller {
-> >                 compatible = "google,lga-cpm";
-> >                 #power-domain-cells = <1>;
-> >                 #clock-cells = <1>;
-> >                 ...
-> >                 // potentially future additions, where CPM may control
-> >                 // an external PMIC or other components:
-> >                 pmic {
-> >                         ...
-> >                         regulators { ... };
-> >                         ...
-> >                 };
-> >         };
-> >
-> > I think you're essentially requesting:
-> >
-> >         cpm: system-controller {
-> >                 compatible = "google,lga-cpm";
-> >                 #clock-cells = <1>;
-> >                 ...
-> >                 cpm_pd: power-controller {
-> >                         // does this need its own 'compatible' ?
-> >
-> >                         #power-domain-cells = <1>;
-> >                         power-domains = <&cpm_pd PD_SSWRP_AOC>, /* ~21 more entries */ ...;
-> >                         power-domains-child-ids = <PD_AOC_CORE>, /* ~21 more entries */ ...;
-> >                 };
-> 
-> No, this looks awkward. The node has a cyclic dependency to itself.
+--------------BIDnWBzr3Ruxj3b4ukDDRUhG--
 
-Notably, the only current DTS user (commit d6ee7c681427 ("ARM: dts:
-ux500: Add power domains"), in linux-next) also has cyclic
-dependencies...
+--------------XoUzjRz1Vw0YY0X2RmhEPX1F
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
 
-> Instead, the "cpm: system-controller" is probably the correct place to
-> specify the parent domain with a #power-domain-cells = <1>.
-> 
-> Then for the child power domains, a child node in DT should be used.
-> Along the lines of:
-> 
-> cpm_pd_child: power-controller {
->       #power-domain-cells = <1>;
->       power-domains = <&cpm PD_SSWRP_AOC>, /* ~21 more entries */ ...;
->       power-domains-child-ids = <PD_AOC_CORE>, /* ~21 more entries */ ...;
-> };
+-----BEGIN PGP SIGNATURE-----
 
-Hmm, I'm still not sure how that one will turn out. The hierarchy here
-is up to 4 levels deep, so that's a lot of new artificial
-power-controller nodes. And it means my genpd driver now has to
-dynamically walk its descendants to create a bunch of providers.
+wsF5BAABCAAjFiEEhwy1rTUmyiCmsezSosoy7GG8TlwFAmsclBYFAwAAAAAACgkQosoy7GG8Tlzt
+hQ/+JEQ1deGFKXmkVCF5V3FZUz7pebfzhkf5SYAkTmnZcafcxGspH10EfQy6F5P4e4DlTk/4PoJx
+3fkj0V17IH8pwFoWuB9NVKCNcv1DoDNhtQPrbpDgUFQX9Tih71Dc83eq9XGvVxmXC+s/RolCl0d5
+C+s8E+jreM/DNqyy5Fq3p2MtSYWDJQjIYwtExiDI1R3GlTcG90GQymKOAs9xQAgFbsr0hRjm4mph
+rJd9gvJZP5wsmS2jAbePcxQFmvOgvw7FcybFOW2kO2yaTe+doQ7lzLyuplZByV+XB+gGvNkO4uKr
+UlmZkmJ8WVOu9IK770ZYnah9O2Tm+DkPbuqvBv3L6ZoJNKHj3LQKSXIfaN35DU/skG/dotJa5M+/
+3bSoKu3mcOAl+rITS6KMZnynIT9IuZXTgChY0NZBm8smI/5NnhZiN44DU2Ma5QY2hXoE6I+V2hJM
+/gs2SGLpleQ0R4SzQNoUfmTnsCYcedksE7Vl6TkywyE/AzBoan4Fa8nQy9x0NQNgx7sfKGLv2iFv
+WR0dz2XpWBD6nxd5CaYlQz/aAU4j95iIGVGadx3NprT8AWDr/lmPXK2hGbtqrhbIbf6rqyGPWsNO
+ogFbKGde8JET/EISzkDPF0wUSPv670FqsomqY0shMv2vpIyqkZ7OF/mF7gMgmSz0bkQI0Phh+XSP
+UCM=
+=vvqM
+-----END PGP SIGNATURE-----
 
-And it again makes it even harder for the clock driver to find the
-correct power controller node. (Or, perhaps I'm doing it all wrong in
-patch 4?)
-
-All in all, it feels like power-domains-child-ids is most relevant for a
-cross-provider hierarchy, and not necessarily for an intra-provider
-hierarchy.
-
-> >
-> >                 // potentially future additions, where CPM may control
-> >                 // an external PMIC or other components:
-> >                 pmic {
-> >                         ...
-> >                 };
-> >         };
-> >
-> > Notably, this requires a new node because I do not want 'cpm' to have
-> > its own 'power-domains' property -- doing so would create ambiguity for
-> > the other functions within this multi-device (i.e., it would appear to
-> > be describing domains that should also attach to the clock controller,
-> > reset controller, irqchip, ...).
-> 
-> Not sure what the problem is with that. We have plenty of cases where
-> a device node represents a provider of multiple types (clks,
-> power-domain, reset, etc).
-
-I was specifically talking about the 'power-domains' property, as placed
-on the same node as the clock controller.
-
-In such a case auxiliary_bus_probe() -> dev_pm_domain_attach() would
-(try to) attach those domains to all of the above devices, which is
-semantically wrong (even though it will fail, as there is likely more
-than 1 domain entry).
-
-But I see you were suggesting inventing new DT nodes for these
-sub-power-controllers. So that concern is not relevant.
-
-> In many of those case, it also make sense to spin of an auxiliary
-> device/driver per provider type from the parent platform driver.
-> Except that it makes sense from high level point of view, it also
-> allows us to put the clock driver in the clock subsystem and the
-> power-domain driver in pmdomain subsystem, for example. You should
-> probably do that here as well, if it makes sense of course.
-
-To be clear, this series already uses auxiliary devices for its genpd
-provider, clock, irqchip, and reset drivers.
-
-> > Is this structure what you're looking for?
-> >
-> > If so:
-> >
-> > This adds a little complication to clock handling. CPM clocks have a
-> > dependency on power domains. This is easily expressed today, where
-> > clocks come from the same 'cpm' node and can simply look up their known
-> > firmware-ID -> PD-ID mapping directly on the same node. Now, they need
-> > to find the 'cpm_pd' subnode for this. Doable, but would require
-> > teaching multiple drivers to memorize the 'power-controller' subnode
-> > name or some similar scheme. Is this what you'd like to see?
-
-I don't think you addressed this point. Specifically, see
-cpm_clk_attach_pd() in patch 4. This is much more difficult to do with
-your suggested DT structure.
-
-Brian
-
-> > (Or alternatives that seem worse: expose each clock as its own node,
-> > solely to attach 'power-domains' properties to them.)
-> >
-> > For of_genpd_add_child_ids(): because these will be self-referential /
-> > intra-provider children, it requires that we expose PDs
-> > (of_genpd_add_provider_onecell()) before linking the parents properly
-> > (of_genpd_add_child_ids()). That seems dangerous, and a regression from
-> > the current driver proposal. (We could possibly special-case
-> > 'parent_args.np == np', but this gets messy if you start assuming
-> > genpd_xlate_onecell()... If I'm going this route, I'll see if I can fix
-> > this.)
-> >
-> > Let me know your thoughts, and I can try to prep v3.
-> 
-> See above.
-> 
-> Kind regards
-> Uffe
+--------------XoUzjRz1Vw0YY0X2RmhEPX1F--
