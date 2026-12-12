@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797091637;
-	b=49PgQjpdFRK07MOZNHaVzCed5XtVxgSJCqjWN55O74f9oVCgfr6iqQ/nJOEPEyc4aw+Z
-	 TUyx/Zu7PbhxM0gxzlpXGZ6WDe/tiLia1ulx6tlhivj0GCl3h6hcPhLIoyWF8yJUIKUgV
-	 TCwbzjsJHMnsO7+6Emlwcprh6gfalhz5LhQp9gp880z10kMu9xcmbeWbqo2Wj3lTQelDR
-	 X3ARbuhBUB/17NVFZ6IlG5ZgEoykVbs/fjRuykoPa8ySXfuMiwT7r2n1l8+JfIL1R1ox+
-	 c0AdNyH+pO/Cw/UmLsgdvsuAJNBlinFVSbYgcj0NCgKqnNSEfk63HoAIKw365c5cGEw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797091637;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=CIgxbDrHtB4qzlJuHtPedRj3ffYPHSXdmtmT1Ol/EEI=;
-	b=K4chAjmxj1JqehKyiuToYGxzj11iVb2M7D/8Q/rrpAYvVZOSTu7Oke4BzgMfEfVtsTnY
-	 p2uVH/XIPmY1s/wS8XzT02PAq+3f6HaP93TrKlbeQ2tLA5PxprzNWGBWGLz0Zk3e5CzRk
-	 eI6fAd5Og0YautnVDMFWd5AhN2KIXXT9Lf3xGRLKm+K/o5KwKiF5lytIwPWsLHQK4+3C/
-	 jfLLV3rvSNfFqZcXvUsfsutv9Mm49LaXjY88OwXY7rNRpHv0fpDZvCi0nvw2jCLJmU9qz
-	 511IPHmC0bdhcpjVXed4VPVpBFwdLLPHpt5ZQyEaQsFcRlXgPvvtp0R+ca7kqR4OPrw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hnjOMstx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.45
-Received: from mail-ua1-f45.google.com (mail-ua1-f45.google.com [209.85.222.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.167
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797091677;
+	b=letlDm15DnF0OLPwdUggM33IXKR4/G3jkceFcOKsMTiGjkfV3UgNuA/TIoaOl4vVR3Ef
+	 ewOjm8ILyiMUTfTC42sWDY08JEB9UJUyUkPM1/7JsC7Up5/RQBhC5gUEqzcs/kCmu6hu9
+	 2zC46RItwyCcwhGDKng9bgGHf4RCbuv/2/sBzAbbVLOaRq8kVLam0hwgtpgsrL356naFq
+	 szB4PwheFqFMfxCAPcJ3eAwkMuVS9zhquzsPMB/v7Kk3eGqnRjvuLo9No0xBJurOkepk3
+	 pMnOmw0z6NewQkLufwOlO8/1NOJLPSrQUgo9JWPuDebP+MoU/KSFyr2z28luYxQML7A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797091677;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BQjG1YMU84atX3J7f5qMmQ6ITthv/EKtrQgSP5l9QJM=;
+	b=BOBCyEC3Vf1tEZjAgERyhsJkd0vb3L0O66NnDlQkLfvz80Yo/ax2sgtYVnyeOKXiYRkI
+	 goHXYT+UOj2mvmeeMwKBWzinnz/2mlkhg3x4FbkRrdQ8+MOi9t7uxPtZkgYHnvtWO1ytZ
+	 9VDLpLFp+22naylf99SlojXhUa3E/1HVfnqdWm5YFyJcMKX/9j01UVbEvpVB9pxUpofnQ
+	 luhpa1Q9JqneRdoFYfcy8yHTQlt0+mFQQgOLNmpFAvCDOq8BxHfV4vy8QwI52zG256dJG
+	 HC8KKzU7Jb8vLytcpOZSC6GDtTnq0c71BEi/kKJHBoJvDrYusWzWt87Gg31+sHWZQ/A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=J428J+Ir;
+	arc=none smtp.remote-ip=185.70.43.167
+Received: from mail-43167.protonmail.ch (mail-43167.protonmail.ch [185.70.43.167])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70EF9606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 16:07:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70EF9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA648606A325;
+	Sat, 12 Dec 2026 16:07:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA648606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hnjOMstx
-Received: by mail-ua1-f45.google.com with SMTP id a1e0cc1a2514c-9a0ee496e6cso57312241.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 08:07:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797091636; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jNdwdMPAhs+LxkwDdtx7JexQjaxz+jABirNT59Tt0ZsbGVJ4GqKgBjDd1c/T167J0U
-         k4BvQGV1rm1DvV2E4dqdi9OwyKShLK6+JjxrdF0UHINY9Tv1QrpszsTawckOwTBPbnvz
-         b0HRQ9hDuLbDpTRlEsEKZG4Wp9CGdlfZMm37q5OSefHq2fZ28jM4cWd+INAW8c+dC007
-         azPOxgChI6VaE2eHNVshMnmAzEjpSAFBGgBdU6CeVVDy7xBdM3gbyC9d0SltgVYI8LoD
-         nj9B6iASSC1nvlryzMPvaqfdVfkdhXJWS3obi8GD80NqmUTJVvNEroz7vsDerKODRRm3
-         D1UQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=CIgxbDrHtB4qzlJuHtPedRj3ffYPHSXdmtmT1Ol/EEI=;
-        fh=4mYeBNXv/gqC8gn6zWVTr0JkCRCe73r+YGsQcGUykP8=;
-        b=YIM3y+3Uqi2QI/uYcog3E9j2BNzzoYOnLyIhYuCZCgu0l1GxwWZLds9I9wa0YNbxxA
-         MSVzyzVxVF5FlJa9ErWuu/tbsi8szdDAW6VSp+q+lNwAv/Zh/zyF5PsQr2TYijxOsB0F
-         wLXn6HapQ4toDwIoaSaiCKu2Er3r7o7vrgnVFXnylXL8TPsHAIoEhQ9IlLRVi5l5LYF0
-         ESXKnrSawlxCNDkcj576yskTwuuEg3faZtX+cngDnE60DN5RC2kCGxkiQ3EGiti7PJGK
-         /BaXpMBMYQKBG03FBfQvqB3MA9qWb59Ng2k2nnLTP/uYDoV9Ge9uqjBtRQJBLh4Z5FX4
-         xwDA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797091636; x=1797696436; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CIgxbDrHtB4qzlJuHtPedRj3ffYPHSXdmtmT1Ol/EEI=;
-        b=hnjOMstxsKNvHUTxs+k72BW/4rXgeEyVU0QHtACdlqaKQwvHU8wBGlFGSVZ5xKG2kD
-         Hz0396oEF0nK/6DMxRTh+AgO3+TUxsUYDebLF9eIeggFUVGYpdvEB0zFDNY5f9oS0qYz
-         lbFxNSAqlgOq7CiwDQ0SQ6tBwERgB7lBFf5TkIgh0/ttuZj5CCo60di1T28AWrek8guv
-         5HEIo3OkxlLuRZfC69mIM49cHtFEXZMk8yq2I56yCbJ22c25n1fGyYuwde/78UKXc9Bi
-         NtLzqwVbtTv8Fs+3Gy+mbhseqrNZ3LxOytG1zGlIkBcWaezbtyxfgdbl7C03FjLMR/7q
-         gfEg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797091636; x=1797696436;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=CIgxbDrHtB4qzlJuHtPedRj3ffYPHSXdmtmT1Ol/EEI=;
-        b=LYVTOtnBLNwM/oNchqtRBZfX2KrPjIpRor8RFiINW45PTVkXnksGeBo3exY0xPFNj2
-         6vheLz1yVMxrYC7cP8Sdgj8r9GkJiO/CfG8Qyz8lZq7881lg6m34285xgTFu4g68F8VI
-         LELzmopuAUQG96kLvYK0wynsw5k9oHXMjiUCClPoJndRrr41jcEM3kfm5I++FdYmvy6H
-         FDHG0yQH1ClpYuBn1ultO3mI1b66sk2vX89aVTSB2VhMl5JidE/1KUZ6O2lLCRWQAjwA
-         CtPLnA48Qs8QJ29jM+0Qdt9ifCXNC7poCjVgBgGpAkkPPTkXEnwLXvI2dDGpBzO+cGKE
-         Ujjw==
-X-Forwarded-Encrypted: i=1; AL+hErFwVs2sxYBGuygUOdsSU2etPsBXtcM8YirqTOnZCoeGygrYJl6SZCEj8IbjMfHhKW9V7yIhLGKm0bt+Kl0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHDEPgxXYNmVyggGNabNIwA5rodCfqkVNtwrb8Ugvunmxmh+7rt
-	1hgW2VgCaz8clo7Y1opAbAnH6ZKJgrHDiWRhMnjaUeXPNY3WjgtXWhnl+o2Qva0cp8Q7uMS7AE/
-	hZsbFuiF3uDutwrfw/ZbpZtW/ay+45SQ=
-X-Gm-Gg: AZFdTZfyGCpscypq6fx4awHbnJBt7Q1Ihw0O5ZPOAMaAeV4ZPv0PE8iBAbEOGKWJYyw
-	Upiw+GRG/Ipqu+iW081EjEz+wdY+DiHAJ79gbFnkWyKPH+4mixlZPRXctIPgqgxNATbl+KpqU9K
-	grkB8kTkjM311yXoD9ZAu4LtnqYiA852OMT3FbR6x0Y5Jg6SeL4GmPp96QC1OjZOfIGdj2yO1bl
-	SaUQ4B4VmDQzbq3IazNgy1x63p1d2PntvTYTl7EvD5zltf6eWvxov3gFpIef966O2DpLsdLmmne
-	jLuVmD4H1kj3T+hvdduXpZjPZnFkOAlI3clKrN/dCkXJeijkkpyzzx30EL2SbVOtGP4YHMg9y+G
-	h1FkB66TtJlz//h+eHhXbpQTcB2pJoL0IY0l2KR2cwFXr+GTRtzQZEWQP5rglnc6aqeaiQ2e7v3
-	tLsW7pCDQdb2bh/ET907bqtyc+//yEDdA2hPGRzZfRQArmncetwUuiAUKZTb03lQVPDi0ZrdCcP
-	opidZI=
-X-Received: by 2002:a05:6102:a1db:20b0:7db:1a6d:5b2a with SMTP id
- ada2fe7eead31-7db869eb8c8mr1299669137.0.1797091636177; Sat, 12 Dec 2026
- 08:07:16 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=J428J+Ir
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797091674; x=1797350874;
+	bh=BQjG1YMU84atX3J7f5qMmQ6ITthv/EKtrQgSP5l9QJM=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=J428J+IrdVFeJNeoQy6dpAxY1kdVTCOGf4hRiHtbSKhVJmAPRhyh7xk2M88CmeqK3
+	 R9PzBhkkBS9v8b8Xhygfz6i/X7GfmXacm1dY61F0GY+arn7RDld2a1AC2ctGwuMOBV
+	 PW7AMjF0ftd/NlyIdbPz1eVo1HXkCdeqw4QgulwgNcPrw9e8MxeOt0pBLtdoCQTlZX
+	 wNgvNjyxF4at8YY7UZCpyB6P05NGedv5j0feNZwc+JOdSLTK1R+Hng9CvKbgs+pJFb
+	 dIkBCTvwSkGfDl6bfp8hVk97CE/lAjWcF6Rz0fB/9f+ubc87/EktVI62I9mkLN7bs9
+	 wgBf0Xz4FgcZg==
+Date: Sat, 12 Dec 2026 16:07:42 +0000
+To: "netdev@vger.kernel.org" <netdev@vger.kernel.org>
+From: John <therealgraysky@proton.me>
+Cc: Daniel Golle <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, SkyLake Huang <SkyLake.Huang@mediatek.com>, Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>
+Subject: [PATCH net-next] net: phy: mediatek: add LED polarity support for MT7988
+Message-ID: <gf65re3MhJh6eIAiPTwnrURhbPOcakgfN3eBmqb6I6zzulF2Efjj8xQzbnjpy3HJhUfjCn_16eE5vI6Sp0S8x-L9JsvXACyQdm2F5d0oUjY=@proton.me>
+Feedback-ID: 47473199:user:proton
+X-Pm-Message-ID: caaa4ff79fc4b1d8039db49cd92f237f4026fb6b
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,22 +61,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211202743.72134-1-ayushkumar2.0ds@gmail.com> <20261212004454.18773a0b@jic23-hlaptop>
-In-Reply-To: <20261212004454.18773a0b@jic23-hlaptop>
-From: AYUSH KUMAR <ayushkumar2.0ds@gmail.com>
-Date: Sat, 12 Dec 2026 21:37:04 +0530
-X-Gm-Features: Aa3M54pXdEzf9uCEqcPER4_qlJv8Wn5F0iowoYsr0Q-tHwy1szACTmXXqPkd01Q
-Message-ID: <CANGTaSrgkebpVNsjeqUAV7cciLZhiqweXDk+Xf3u3Tru3_M3kw@mail.gmail.com>
-Subject: Re: [PATCH] iio: accel: adxl313: fix out-of-bounds read of sampling_frequency
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: lucas.p.stankus@gmail.com, dlechner@baylibre.com, nuno.sa@analog.com, 
-	andy@kernel.org, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, 12 Dec 2026 06:15, Jonathan Cameron wrote:
-> Already have a fix applied for this from Lee Jones.
->
-> Makes sure to do a quick query of lore.kernel.org before posting.
+From: John Audia <therealgraysky@proton.me>
+The MT7988 built-in GbE PHY driver sets each LED's polarity at probe
+time: LED0 from the bootstrap value of its pin and LED1 from a fixed
+mask. Boards whose LED wiring doesn't match end up with LEDs lit while
+the link is down, e.g. when a strap level is set by a resistor rather
+than by the LED on that pin. The generic DT "active-low" and
+"active-high" properties can't correct this, because the driver has
+no .led_polarity_set and of_phy_led() then fails the PHY probe.
 
-Sorry, I missed it. Dropping this one, and I will check lore first next
-time.
+Add .led_polarity_set for MT7988. phylib calls it from of_phy_leds()
+after the driver probe, so a DT polarity overrides the probe-time
+value. LEDs without a polarity property are unchanged.
+
+On MT7988, MTK_PHY_LED_ON_POLARITY set means active-high. The
+bootstrap code sets it when the strap reads 0, i.e. when the LED pulls
+the pin to GND and must be driven high to light, and the Airoha
+EN8811H uses the same sense. AN7581 uses the opposite sense, so the
+two callbacks are kept separate.
+
+Signed-off-by: John Audia <therealgraysky@proton.me>
+---
+ drivers/net/phy/mediatek/mtk-ge-soc.c | 31 +++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+
+diff --git a/drivers/net/phy/mediatek/mtk-ge-soc.c b/drivers/net/phy/mediat=
+ek/mtk-ge-soc.c
+index 9ba2a812c52e..026ac20d5fe7 100644
+--- a/drivers/net/phy/mediatek/mtk-ge-soc.c
++++ b/drivers/net/phy/mediatek/mtk-ge-soc.c
+@@ -1329,6 +1329,36 @@ static int mt7988_phy_fix_leds_polarities(struct phy=
+_device *phydev)
+ =09return 0;
+ }
+=20
++/* On MT7988, MTK_PHY_LED_ON_POLARITY set means the LED is active-high,
++ * matching the bootstrap logic above. This is the opposite of the sense
++ * used by an7581_phy_led_polarity_set().
++ */
++static int mt7988_phy_led_polarity_set(struct phy_device *phydev, int inde=
+x,
++=09=09=09=09       unsigned long modes)
++{
++=09u16 val =3D 0;
++=09u32 mode;
++
++=09if (index >=3D MTK_PHY_MAX_LEDS)
++=09=09return -EINVAL;
++
++=09for_each_set_bit(mode, &modes, __PHY_LED_MODES_NUM) {
++=09=09switch (mode) {
++=09=09case PHY_LED_ACTIVE_HIGH:
++=09=09=09val =3D MTK_PHY_LED_ON_POLARITY;
++=09=09=09break;
++=09=09case PHY_LED_ACTIVE_LOW:
++=09=09=09break;
++=09=09default:
++=09=09=09return -EINVAL;
++=09=09}
++=09}
++
++=09return phy_modify_mmd(phydev, MDIO_MMD_VEND2, index ?
++=09=09=09      MTK_PHY_LED1_ON_CTRL : MTK_PHY_LED0_ON_CTRL,
++=09=09=09      MTK_PHY_LED_ON_POLARITY, val);
++}
++
+ static int mt7988_phy_probe_shared(struct phy_device *phydev)
+ {
+ =09struct device_node *np =3D dev_of_node(&phydev->mdio.bus->dev);
+@@ -1525,6 +1555,7 @@ static struct phy_driver mtk_socphy_driver[] =3D {
+ =09=09.led_hw_is_supported =3D mt798x_phy_led_hw_is_supported,
+ =09=09.led_hw_control_set =3D mt798x_phy_led_hw_control_set,
+ =09=09.led_hw_control_get =3D mt798x_phy_led_hw_control_get,
++=09=09.led_polarity_set =3D mt7988_phy_led_polarity_set,
+ =09},
+ =09{
+ =09=09PHY_ID_MATCH_EXACT(MTK_GPHY_ID_EN7528),
+--=20
+2.56.1
+
+
